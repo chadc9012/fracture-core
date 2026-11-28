@@ -25,5 +25,19 @@ func _init() -> void:
 	# the written beats still work without a voice
 	var w := Cutscene.beat("NOVA", "Hold out until the fog thins.", 4.0, Vector3.ZERO)
 	ok = ok and not w.has("line") and float(w.seconds) == 4.0
+	# the Fracture Descent is part of the main story (Nov 24): every NOVA line it plays — the quests' lines and its
+	# written beats — is voiced (data/dialogue/descent_lines.json, Nov 28)
+	var src := FileAccess.get_file_as_string("res://scripts/mission/descent.gd")
+	var rx := RegEx.create_from_string('"line": "((?:[^"\\\\]|\\\\.)*)"|Cutscene\\.beat\\("NOVA", "((?:[^"\\\\]|\\\\.)*)"')
+	var fd := 0
+	for m in rx.search_all(src):
+		var t := m.get_string(1) if m.get_string(1) != "" else m.get_string(2)
+		var id := Lines.find("NOVA", t)
+		var here := id != "" and ResourceLoader.exists(Lines.path(id))
+		if not here:
+			print("descent line not voiced: ", t)
+		ok = ok and here
+		fd += 1
+	ok = ok and fd >= 18
 	print("cutscene test: " + str(ok))
 	quit(0 if ok else 1)

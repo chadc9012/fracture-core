@@ -1,0 +1,95 @@
+{
+ "about": "The Fracture Descent's NOVA lines (scripts/mission/descent.gd: the quests' lines and the cutscene beats), voiced by tools/make_voices.py since the Descent joined the main story (Nov 28).",
+ "lines": [
+  {
+   "id": "FD_001",
+   "speaker": "NOVA",
+   "text": "Past the city limits the Verdant Forest is fractured too — its wildlife corrupted, aggressive, and drawn to you specifically."
+  },
+  {
+   "id": "FD_002",
+   "speaker": "NOVA",
+   "text": "The signal isn't natural. Something built it, and it wants you to find the source."
+  },
+  {
+   "id": "FD_003",
+   "speaker": "NOVA",
+   "text": "The treeline ends where the fog begins — the Shrouded Swamps, the forest's corrupted twin."
+  },
+  {
+   "id": "FD_004",
+   "speaker": "NOVA",
+   "text": "Bio-tech mutation thick enough to breathe. Something in the reeds is watching you cross."
+  },
+  {
+   "id": "FD_005",
+   "speaker": "NOVA",
+   "text": "Neon City: the Syndicate's corporate war-machine, sold as civilization. You just tripped a wire."
+  },
+  {
+   "id": "FD_006",
+   "speaker": "NOVA",
+   "text": "Full lockdown. Every drone in the district is hunting one signature — a Resonant Carrier. You."
+  },
+  {
+   "id": "FD_007",
+   "speaker": "NOVA",
+   "text": "Massive life-form on the long-range scan. Thermal reading is impossible. It appears to be burning without consuming oxygen."
+  },
+  {
+   "id": "FD_008",
+   "speaker": "NOVA",
+   "text": "That was not a Fracture creature. It can wait. The signal from the source points deeper into the forest: Eldergrove."
+  },
+  {
+   "id": "FD_009",
+   "speaker": "NOVA",
+   "text": "Hold out until the fog thins, then find the Drowned Relay. It is what the signal was feeding."
+  },
+  {
+   "id": "FD_010",
+   "speaker": "NOVA",
+   "text": "The Blackout Protocol terminal is in the Underlink. Stay on it while I pull the archive — the district will notice."
+  },
+  {
+   "id": "FD_011",
+   "speaker": "NOVA",
+   "text": "The Stitched Neon Core is ahead. Hold the breach through the lockdown; something older than the Syndicate is waiting behind it."
+  },
+  {
+   "id": "FD_012",
+   "speaker": "NOVA",
+   "text": "Archive open. One file survived the purge: a research log, stamped World Anchor Project."
+  },
+  {
+   "id": "FD_013",
+   "speaker": "NOVA",
+   "text": "So the Fracture was anchored on purpose. Somebody built the thing that broke the world."
+  },
+  {
+   "id": "FD_014",
+   "speaker": "NOVA",
+   "text": "Core open. There is a recording wired into it — Vanguard, old. Serik Vale."
+  },
+  {
+   "id": "FD_015",
+   "speaker": "NOVA",
+   "text": "Something under the core just powered up. The lockdown has a warden, and it has your signature."
+  },
+  {
+   "id": "FD_016",
+   "speaker": "NOVA",
+   "text": "It is calling every drone in the district. Break the frame and the lockdown dies with it."
+  },
+  {
+   "id": "FD_017",
+   "speaker": "NOVA",
+   "text": "Frame down. The lockdown is losing the thread — drones are dropping out of the hunt one by one."
+  },
+  {
+   "id": "FD_018",
+   "speaker": "NOVA",
+   "text": "Neon City just forgot your signature. Let us not give it a reason to remember."
+  }
+ ]
+}
