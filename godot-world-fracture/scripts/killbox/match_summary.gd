@@ -81,6 +81,12 @@ func _ready() -> void:
 		col_v.add_child(board)
 		for ti in teams.size():
 			board.add_child(_team(teams[ti], WIN if (ti == 0) == won else Color(0.65, 0.72, 0.8)))
+	# ranked: the league, the points and what made them (rank_strip.gd)
+	if data.has("ranked"):
+		_gap(col_v, 4)
+		var rs = load("res://scripts/killbox/rank_strip.gd").new()
+		rs.result = data.ranked
+		col_v.add_child(rs)
 	# what it paid
 	_gap(col_v, 6)
 	var pay := HBoxContainer.new()

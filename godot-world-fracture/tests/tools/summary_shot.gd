@@ -25,6 +25,10 @@ func _init() -> void:
 		s.data = { "result": "VICTORY" if won else "DEFEAT", "won": won, "score": "50  –  42" if won else "38  –  50", "sub": "Clash · Kaiju Complex",
 			"teams": [{ "name": "Your squad", "rows": us }, { "name": "Rivals", "rows": them }],
 			"stats": [["KILLS", "14"], ["DEATHS", "6"], ["K/D", "2.3"], ["SCORE", "1400"]], "nex": 600, "xp": 450, "loot": "Void Sceptre (183 power)" if won else "", "leave_text": "LEAVE THE KILLBOX" }
+		if OS.get_cmdline_user_args().has("ranked"):
+			# a ranked win from Bronze I into Silver (ranked.gd)
+			s.data.ranked = load("res://scripts/killbox/ranked.gd").play({ "ranked": { "season": int(load("res://scripts/progress/season_pass.gd").current().id), "rp": 960, "peak": 960, "played": 9, "wins": 5 } }, true, false, 6)
+			s.data.sub = "RANKED  ·  " + String(s.data.sub)
 	get_root().add_child(s)
 
 func _process(_dt: float) -> bool:

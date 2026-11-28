@@ -62,6 +62,10 @@ func _ready() -> void:
 	en.step(en.down + 0.1)
 	v.controls.show_hull(1.0, 0.0, en.down)
 	ok(v.controls._death == null, "the card clears when you stand")
+	# a Ranked match: the end screen carries the points (ranked.gd, rank_strip.gd); the profile is put back after
+	var Gear = load("res://scripts/gear/gear_store.gd")
+	var was: Dictionary = Gear.profile_load()
+	v.ranked = true
 	v.match_state.over = true
 	v.match_state.winner = "us"
 	v._finish()
@@ -72,6 +76,10 @@ func _ready() -> void:
 	ok("VICTORY" in texts, "it says VICTORY")
 	ok("MATCH MVP" in texts, "it names an MVP")
 	ok("YOUR SQUAD" in texts and "RIVALS" in texts, "both sides' scoreboards")
+	var strip: Array = s.find_children("*", "HBoxContainer", true, false).filter(func(n): return n.get_script() == load("res://scripts/killbox/rank_strip.gd"))
+	ok(strip.size() == 1 and texts.any(func(t): return String(t).ends_with(" RP")), "a ranked match shows the points it moved")
+	ok(int(Gear.profile_load().get("ranked", {}).get("played", 0)) == int(was.get("ranked", {}).get("played", 0)) + 1, "and counts in the profile")
+	Gear.profile_save(was)
 	var leave: Button = s.find_children("*", "Button", true, false)[0]
 	var left := [false]
 	v.closed.connect(func(): left[0] = true)

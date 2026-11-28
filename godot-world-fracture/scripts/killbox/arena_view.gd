@@ -47,6 +47,8 @@ var arena_id := ""
 var mode_id := "clash"
 ## the frame locked in on the hero select ("" keeps the saved character's)
 var hero := ""
+## a Ranked match (ranked.gd): the RANKED switch on the arena picker; the end screen shows the points
+var ranked := false
 ## the last round banner put up (tests look for it)
 var round_banner: Control
 ## an online match between players (online_pvp.gd): no bots on either side. Off: VS BOTS, the bot teams as before
@@ -115,6 +117,22 @@ func _pick() -> void:
 	sub.custom_minimum_size = Vector2(492, 0)
 	sub.modulate = Color(0.8, 0.85, 0.9)
 	box.add_child(sub)
+	# Ranked (the owner's PvP board; The Finals' leagues): your rank, and the switch that makes the next match count
+	var Ranked = load("res://scripts/killbox/ranked.gd")
+	var rk: Dictionary = Ranked.rank(int(Ranked.state(Gear.profile_load()).rp))
+	var rb := Button.new()
+	rb.toggle_mode = true
+	rb.button_pressed = ranked
+	rb.custom_minimum_size = Vector2(0, 52)
+	rb.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	rb.add_theme_color_override("font_color", rk.color)
+	rb.add_theme_color_override("font_pressed_color", rk.color)
+	var show_rb := func(): rb.text = ("◆ RANKED  ·  ON  —  %s" if rb.button_pressed else "◇ RANKED  ·  OFF  —  %s") % String(rk.name)
+	show_rb.call()
+	rb.toggled.connect(func(on: bool):
+		ranked = on
+		show_rb.call())
+	box.add_child(rb)
 	for id in Arena.arena_ids():
 		var a := Arena.new(id)
 		var b := Button.new()
@@ -992,12 +1010,20 @@ func _finish() -> void:
 		teams.append({ "name": "Your squad", "rows": _tally.values().filter(func(r): return int(r.team) == 1) })
 		teams.append({ "name": "Rivals", "rows": _tally.values().filter(func(r): return int(r.team) != 1) })
 	var me: Dictionary = _tally.player
+	var rank_result := {}
+	if ranked:
+		var pr := Gear.profile_load()
+		rank_result = load("res://scripts/killbox/ranked.gd").play(pr, won, draw, int(match_state.player_kills))
+		Gear.profile_save(pr)
 	var summary = load("res://scripts/killbox/match_summary.gd").new()
 	summary.data = { "result": "VICTORY" if won else ("DRAW" if draw else "DEFEAT"), "won": won, "draw": draw,
 		"score": "%d  –  %d" % [match_state.us, match_state.them], "sub": "%s · %s" % [String(match_state.mode.name), String(arena.def.get("name", ""))],
 		"teams": teams, "stats": [["KILLS", str(int(match_state.player_kills))], ["DEATHS", str(int(match_state.player_deaths))],
 			["K/D", "%.1f" % (float(match_state.player_kills) / maxf(float(match_state.player_deaths), 1.0))], ["SCORE", str(int(me.k) * 100)]],
 		"nex": nex, "xp": xp, "loot": loot, "leave_text": "LEAVE THE KILLBOX" }
+	if not rank_result.is_empty():
+		summary.data.ranked = rank_result
+		summary.data.sub = "RANKED  ·  " + String(summary.data.sub)
 	summary.leave.connect(func(): closed.emit())
 	_done_panel = summary
 	controls.add_child(summary)
