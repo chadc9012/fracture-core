@@ -28,6 +28,7 @@ const MINIGUN_RANGE := 150.0
 const MINIGUN_DAMAGE := 12.0
 const MINIGUN_RATE := 22.0
 const FortJet := preload("res://scripts/military/fort_jet.gd")
+const TankGunner := preload("res://scripts/military/tank_gunner.gd")
 
 ## the wire: x -260..260, z -520..300; the gate on the south side at x = GATE_X; the road runs out to z = ROAD_END
 const WIRE := Rect2(-260, -520, 520, 820)
@@ -59,6 +60,7 @@ var gunplay: Node3D
 var enemies: Node3D
 var rides: Rides
 var air := FortJet.new()     # the apron fighters you can steal and fly
+var tank_gun := TankGunner.new()   # the drivable Goliath's turret, cannon and missile pod
 var _mg_t := 0.0             # the Humvee minigun (_minigun): next round, spin-up, heat, overheat lockout, hits
 var _mg_spin := 0.0
 var _mg_heat := 0.0
@@ -1007,6 +1009,11 @@ func _process(dt: float) -> void:
 			prompt = "UP TO CLIMB" if not air.airborne() and air.state.speed > 30.0 else ""
 	elif rides.driving():
 		rides.step(dt, operator, controls, enemies.enemies)
+		gunplay.ordnance.step(dt)
+		if rides.car != null and String(rides.car.node.get_meta("vehicle", "")) == "goliath-tank":
+			tank_gun.step(dt, rides.car.node, rides.car, cam, controls, gunplay.ordnance, obstacles, enemies.enemies)
+			if controls.cannon() and stars == 0 and operator.position.distance_to(Vector3(GATE_X, 0, GATE_Z)) < 420.0:
+				_raise(1, "Shots fired at a military installation")
 		if rides.car != null and rides.car.node.get_meta("minigun", false):
 			_minigun(dt)
 			if controls.cannon() and stars == 0 and operator.position.distance_to(Vector3(GATE_X, 0, GATE_Z)) < 420.0:
@@ -1044,7 +1051,10 @@ func _process(dt: float) -> void:
 				rides.enter(rc, operator, controls)
 				gunplay.set_holstered(true)
 				controls.set_armed(false)
-				controls.set_armed_vehicle(bool(rc.get_meta("minigun", false)))
+				var tank := String(rc.get_meta("vehicle", "")) == "goliath-tank" and tank_gun.arm(rc)
+				controls.set_armed_vehicle(bool(rc.get_meta("minigun", false)) or tank)
+				if tank and stars < 3:
+					_raise(3, "Main battle tank stolen")
 		elif operator.position.z > ROAD_END - 15.0:
 			prompt = "LEAVE FORT KESSLER"
 			if controls.take_enter():

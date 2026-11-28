@@ -36,6 +36,26 @@ func _process(_d: float) -> void:
 			_v.controls._brake_held = k > 110 and k < 175
 			_v.controls.move = Vector2(-0.5 if k > 160 else 0.0, 1)
 			_v._process(0.05)
+	if _n == 5 and OS.get_environment("WF_FORT") == "tank":
+		# the Goliath in the motor pool firing up the road toward the gate
+		_v.set_process(false)
+		_v.controls.scripted = true
+		for c in _v.rides.parked:
+			if String(c.get_meta("vehicle", "")) == "goliath-tank":
+				_v.operator.position = c.position + Vector3(3, 0, 0)
+				break
+		_v.controls._enter = true
+		_v._process(0.05)
+	if _n > 5 and _n < 70 and OS.get_environment("WF_FORT") == "tank":
+		var tk: Node3D = _v.rides.car.node
+		_v.operator.cam_yaw = atan2(tk.position.x - GATE_X_SHOT, tk.position.z - 300.0)
+		_v.controls._cannon_held = _n == 40 or _n == 58
+		_v._process(0.016)
+	if _n == 70 and OS.get_environment("WF_FORT") == "tank":
+		get_viewport().get_texture().get_image().save_png("%s-tank.png" % _out)
+		get_tree().quit()
+	if _n >= 5 and OS.get_environment("WF_FORT") == "tank":
+		return
 	if _n == 5 and OS.get_environment("WF_FORT") == "mg":
 		# the Humvee minigun at the gate, firing on the garrison
 		_v.set_process(false)
