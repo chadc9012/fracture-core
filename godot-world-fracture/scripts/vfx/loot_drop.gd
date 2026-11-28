@@ -19,7 +19,7 @@ static func spawn(parent: Node3D, at: Vector3, rarity: String, target: Node3D = 
 	root.global_position = at + Vector3(0, 0.3, 0)
 	# the shard: a stretched octahedron (two square pyramids), unshaded core inside a glowing shell
 	var shard := MeshInstance3D.new()
-	shard.mesh = _octa()
+	var octa := _octa()
 	var core := StandardMaterial3D.new()
 	core.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	core.albedo_color = col.lightened(0.35)
@@ -27,7 +27,8 @@ static func spawn(parent: Node3D, at: Vector3, rarity: String, target: Node3D = 
 	core.emission = col
 	core.emission_energy_multiplier = 3.0
 	core.cull_mode = BaseMaterial3D.CULL_DISABLED
-	shard.material_override = core
+	octa.surface_set_material(0, core)   # on the mesh, not material_override: freed mid-flight with its world (the raid's
+	shard.mesh = octa                    # _exit_tree) an override material was looked up after release ("material is null")
 	shard.scale = Vector3.ONE * 0.01
 	root.add_child(shard)
 	var light := OmniLight3D.new()
@@ -54,7 +55,7 @@ static func spawn(parent: Node3D, at: Vector3, rarity: String, target: Node3D = 
 		bm.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 		bm.cull_mode = BaseMaterial3D.CULL_DISABLED
 		bm.albedo_color = Color(col.r, col.g, col.b, 0.55)
-		beam.material_override = bm
+		cm.material = bm
 		beam.position = Vector3(0, cm.height * 0.5 - 0.3, 0)
 		root.add_child(beam)
 	# pop up, spin, bob
