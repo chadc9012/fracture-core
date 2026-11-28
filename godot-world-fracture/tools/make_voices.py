@@ -220,6 +220,11 @@ def load_lines():
     if os.path.exists(uniq):
         for l in json.load(open(uniq))["lines"]:
             lines.append(dict(l))
+    # the Fracture Descent's NOVA lines (the road out of Nexus, between Missions 10 and 11)
+    fd = os.path.join(ROOT, "data", "dialogue", "descent_lines.json")
+    if os.path.exists(fd):
+        for l in json.load(open(fd))["lines"]:
+            lines.append({"id": l["id"], "speaker": l["speaker"], "text": l["text"]})
     # the people's talk lines (tools/people_lines.py → data/dialogue/people.json), one voice per job
     people = os.path.join(ROOT, "data", "dialogue", "people.json")
     if os.path.exists(people):

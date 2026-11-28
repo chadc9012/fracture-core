@@ -27428,6 +27428,150 @@
 ""
 ]
 },
+"FD_001": {
+"speaker": "NOVA",
+"text": "Past the city limits the Verdant Forest is fractured too — its wildlife corrupted, aggressive, and drawn to you specifically.",
+"dur": 6.29,
+"variants": [
+""
+]
+},
+"FD_002": {
+"speaker": "NOVA",
+"text": "The signal isn't natural. Something built it, and it wants you to find the source.",
+"dur": 4.19,
+"variants": [
+""
+]
+},
+"FD_003": {
+"speaker": "NOVA",
+"text": "The treeline ends where the fog begins — the Shrouded Swamps, the forest's corrupted twin.",
+"dur": 5.0,
+"variants": [
+""
+]
+},
+"FD_004": {
+"speaker": "NOVA",
+"text": "Bio-tech mutation thick enough to breathe. Something in the reeds is watching you cross.",
+"dur": 4.41,
+"variants": [
+""
+]
+},
+"FD_005": {
+"speaker": "NOVA",
+"text": "Neon City: the Syndicate's corporate war-machine, sold as civilization. You just tripped a wire.",
+"dur": 5.46,
+"variants": [
+""
+]
+},
+"FD_006": {
+"speaker": "NOVA",
+"text": "Full lockdown. Every drone in the district is hunting one signature — a Resonant Carrier. You.",
+"dur": 5.19,
+"variants": [
+""
+]
+},
+"FD_007": {
+"speaker": "NOVA",
+"text": "Massive life-form on the long-range scan. Thermal reading is impossible. It appears to be burning without consuming oxygen.",
+"dur": 7.0,
+"variants": [
+""
+]
+},
+"FD_008": {
+"speaker": "NOVA",
+"text": "That was not a Fracture creature. It can wait. The signal from the source points deeper into the forest: Eldergrove.",
+"dur": 6.2,
+"variants": [
+""
+]
+},
+"FD_009": {
+"speaker": "NOVA",
+"text": "Hold out until the fog thins, then find the Drowned Relay. It is what the signal was feeding.",
+"dur": 4.39,
+"variants": [
+""
+]
+},
+"FD_010": {
+"speaker": "NOVA",
+"text": "The Blackout Protocol terminal is in the Underlink. Stay on it while I pull the archive — the district will notice.",
+"dur": 6.07,
+"variants": [
+""
+]
+},
+"FD_011": {
+"speaker": "NOVA",
+"text": "The Stitched Neon Core is ahead. Hold the breach through the lockdown; something older than the Syndicate is waiting behind it.",
+"dur": 5.63,
+"variants": [
+""
+]
+},
+"FD_012": {
+"speaker": "NOVA",
+"text": "Archive open. One file survived the purge: a research log, stamped World Anchor Project.",
+"dur": 5.57,
+"variants": [
+""
+]
+},
+"FD_013": {
+"speaker": "NOVA",
+"text": "So the Fracture was anchored on purpose. Somebody built the thing that broke the world.",
+"dur": 4.28,
+"variants": [
+""
+]
+},
+"FD_014": {
+"speaker": "NOVA",
+"text": "Core open. There is a recording wired into it — Vanguard, old. Serik Vale.",
+"dur": 4.35,
+"variants": [
+""
+]
+},
+"FD_015": {
+"speaker": "NOVA",
+"text": "Something under the core just powered up. The lockdown has a warden, and it has your signature.",
+"dur": 4.34,
+"variants": [
+""
+]
+},
+"FD_016": {
+"speaker": "NOVA",
+"text": "It is calling every drone in the district. Break the frame and the lockdown dies with it.",
+"dur": 4.25,
+"variants": [
+""
+]
+},
+"FD_017": {
+"speaker": "NOVA",
+"text": "Frame down. The lockdown is losing the thread — drones are dropping out of the hunt one by one.",
+"dur": 4.74,
+"variants": [
+""
+]
+},
+"FD_018": {
+"speaker": "NOVA",
+"text": "Neon City just forgot your signature. Let us not give it a reason to remember.",
+"dur": 4.11,
+"variants": [
+""
+]
+},
 "P_rosa_fracture_1": {
 "speaker": "ROSA DELGADO",
 "text": "The morning it happened I was steaming milk. The jug just… kept steaming, no heat under it. I still have the jug.",
@@ -37365,6 +37509,24 @@
 "THE IRON BEHEMOTH|ACKNOWLEDGED.": "U18_015",
 "NOVA|It shut itself off. It accepted the order.": "U18_016",
 "MARSHAL DRAEV|Operator, my lookouts say the complex went quiet. You did it. Bring back some of that alloy, would you. We've earned it.": "U18_017",
+"NOVA|Past the city limits the Verdant Forest is fractured too — its wildlife corrupted, aggressive, and drawn to you specifically.": "FD_001",
+"NOVA|The signal isn't natural. Something built it, and it wants you to find the source.": "FD_002",
+"NOVA|The treeline ends where the fog begins — the Shrouded Swamps, the forest's corrupted twin.": "FD_003",
+"NOVA|Bio-tech mutation thick enough to breathe. Something in the reeds is watching you cross.": "FD_004",
+"NOVA|Neon City: the Syndicate's corporate war-machine, sold as civilization. You just tripped a wire.": "FD_005",
+"NOVA|Full lockdown. Every drone in the district is hunting one signature — a Resonant Carrier. You.": "FD_006",
+"NOVA|Massive life-form on the long-range scan. Thermal reading is impossible. It appears to be burning without consuming oxygen.": "FD_007",
+"NOVA|That was not a Fracture creature. It can wait. The signal from the source points deeper into the forest: Eldergrove.": "FD_008",
+"NOVA|Hold out until the fog thins, then find the Drowned Relay. It is what the signal was feeding.": "FD_009",
+"NOVA|The Blackout Protocol terminal is in the Underlink. Stay on it while I pull the archive — the district will notice.": "FD_010",
+"NOVA|The Stitched Neon Core is ahead. Hold the breach through the lockdown; something older than the Syndicate is waiting behind it.": "FD_011",
+"NOVA|Archive open. One file survived the purge: a research log, stamped World Anchor Project.": "FD_012",
+"NOVA|So the Fracture was anchored on purpose. Somebody built the thing that broke the world.": "FD_013",
+"NOVA|Core open. There is a recording wired into it — Vanguard, old. Serik Vale.": "FD_014",
+"NOVA|Something under the core just powered up. The lockdown has a warden, and it has your signature.": "FD_015",
+"NOVA|It is calling every drone in the district. Break the frame and the lockdown dies with it.": "FD_016",
+"NOVA|Frame down. The lockdown is losing the thread — drones are dropping out of the hunt one by one.": "FD_017",
+"NOVA|Neon City just forgot your signature. Let us not give it a reason to remember.": "FD_018",
 "ROSA DELGADO|The morning it happened I was steaming milk. The jug just… kept steaming, no heat under it. I still have the jug.": "P_rosa_fracture_1",
 "ROSA DELGADO|Everyone's got a Fracture story. Mine is boring and I'd like to keep it that way.": "P_rosa_fracture_2",
 "ROSA DELGADO|Best corner in Nexus. Sun till two, shade after, and the monorail doesn't rattle the cups any more.": "P_rosa_place_1",
