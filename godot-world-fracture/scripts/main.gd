@@ -59,6 +59,7 @@ var driving: Control
 
 func _ready() -> void:
 	preload("res://scripts/front/settings_store.gd").apply_orientation()   # the player's saved screen orientation
+	preload("res://scripts/phone.gd").apply_global()   # the tier's shadow filter (realism pass, Nov 24)
 	# the UI is laid out for a 540 px wide portrait phone; turned sideways the same rule would shrink every button to half
 	# its size, so the design size turns with the screen (540 × 1170 upright, 1170 × 540 on its side)
 	get_tree().root.size_changed.connect(_fit_design_size)
@@ -290,14 +291,19 @@ func _street_door(id: String) -> void:
 		"rift":
 			view = BossArena.new()
 		"descent":
-			# the crash-site transport: Chapter 1 — The Aftershock (the owner's Nov 22 screenplays), then the original story —
-			# Act 1's descent, then the campaign's missions 02–25 once the act is cleared
+			# the crash-site transport: the main story (Chapter 1 — The Aftershock, the owner's Nov 22 screenplays, to Mission 70)
 			view = _story_view()
 		"apartment":
 			view = Mission01.new()
 			view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		"fort":
 			view = preload("res://scripts/military/fort_view.gd").new()
+		"overlook":
+			# the Highlands Overlook (overlook.gd): Nexus on foot, from the crag's cap
+			view = ArrivalView.new()
+			view.dest = "NXC"
+			view.region_id = "nexus"
+			view.on_cap = true
 		"airport":
 			# the city's own airport: Neon City International from Neon City's street, Nexus City International otherwise
 			view = _airport_view("NEC" if street.style == "neon" else "NXC", false)
@@ -355,6 +361,8 @@ func _show_from_street(view: Control) -> void:
 		view.outside.connect(_walk_out.bind(view))
 	if view.has_signal("roll_on"):
 		view.roll_on.connect(_roll_on.bind(view))
+	if view.has_signal("story_next"):
+		view.story_next.connect(_roll_on.bind(view))
 	if view.has_signal("unique_called"):
 		view.unique_called.connect(_unique_called.bind(view))
 	add_child(view)
@@ -365,22 +373,24 @@ func _airport_view(code: String, arriving: bool) -> Control:
 	v.arriving = arriving
 	return v
 
-## the story the crash-site door opens: Chapter 1 until it is done, then Act 1, then missions 02–25
+## the story the crash-site door opens: the main story, Missions 2–70, and nothing after it (owner, Nov 24: "we shouldn't
+## be moving backwards, no duplicate missions" — it used to roll on into the original campaign, which starts again at
+## Mission 02 and retells the same arc; the original set and Act 1's descent are no longer on the story path)
+## Mission 1 first: until it has been played through (profile `m1_drop`, set at its end) the door opens the apartment
 func _story_view() -> Control:
-	# the main story until it is done — unless the player stepped out into the original campaign from a chapter card
-	# (profile `story_line`), which then plays until it is done
-	var line := ""
 	var pf := FileAccess.open("user://profile.json", FileAccess.READ)
 	if pf:
 		var pd: Variant = JSON.parse_string(pf.get_as_text())
-		if pd is Dictionary:
-			line = String(pd.get("story_line", ""))
-	var original_done := FileAccess.file_exists("user://campaign.json") and Campaign.next_mission() == ""
-	if not Aftershock.finished() and (line != "original" or original_done):
-		return Aftershock.new()
-	return Campaign.new() if Descent.chapter_cleared() else Descent.new()
+		if pd is Dictionary and (pd as Dictionary).get("m1_drop", false) == true:
+			# the Fracture Descent is the road out of Nexus between Mission 10 and Mission 11 (owner, Nov 24: fold it in)
+			if ((pd as Dictionary).get("aftershock_done", []) as Array).has("10") and not Descent.chapter_cleared():
+				return Descent.new()
+			return Aftershock.new()
+	var m1: Control = Mission01.new()
+	m1.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	return m1
 
-## Chapter 1 done: the story rolls straight on into the original set, over the same hidden street
+## the story goes on in the same place: Mission 01 → the main story, over the same hidden street
 func _roll_on(from_view: Control) -> void:
 	if _from_street != from_view:
 		return
@@ -437,6 +447,7 @@ func _title_action(action: String) -> void:
 			_loading("nexus", func(): _open_street(true, "nexus", true))
 		"new":
 			_close_title()
+			_back_to_title = true
 			_open_creator(true)
 		"modes":
 			_close_title()
@@ -457,6 +468,7 @@ func _title_action(action: String) -> void:
 			_open_overlay("res://scripts/progress/season_view.gd")
 		"cloud":
 			_close_title()
+			_back_to_title = true
 			_open_cloud()
 
 func _open_settings() -> void:
@@ -526,6 +538,7 @@ func _open_descent() -> void:
 		return
 	descent = Descent.new()
 	descent.closed.connect(_close_descent)
+	descent.roll_on.connect(_close_descent)   # played from the globe: CONTINUE comes back here; the street door goes on
 	add_child(descent)
 	planet_view.set_process(false)
 
@@ -677,7 +690,7 @@ func _open_cloud() -> void:
 	cloud_panel = CloudPanel.new()
 	cloud_panel.cloud = cloud
 	cloud_panel.closed.connect(_close_cloud)
-	add_child(cloud_panel)
+	_overlays.add_child(cloud_panel)     # over the globe's own UI layers, so nothing shows or taps through
 	planet_view.set_process(false)
 
 func _close_cloud() -> void:
@@ -685,6 +698,14 @@ func _close_cloud() -> void:
 		cloud_panel.queue_free()
 		cloud_panel = null
 	planet_view.set_process(true)
+	_return_to_title()
+
+## ACCOUNT and NEW GAME opened from the title come back to it on BACK (owner, Nov 28: "Account setup needs a back button")
+var _back_to_title := false
+func _return_to_title() -> void:
+	if _back_to_title:
+		_back_to_title = false
+		_open_title()
 
 ## a background sync when signed in (the files may have changed while a view was open)
 func _sync_later() -> void:
@@ -698,8 +719,9 @@ func _open_creator(first := false) -> void:
 	creator = CharacterCreator.new()
 	creator.onboarding = first
 	creator.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	creator.closed.connect(_close_creator)
+	creator.closed.connect(func() -> void: _close_creator(); _return_to_title())
 	creator.confirmed.connect(func(_l: Dictionary) -> void:
+		_back_to_title = false
 		var was_first: bool = creator.onboarding
 		_close_creator()
 		if was_first:
@@ -715,9 +737,19 @@ func _open_mission() -> void:
 	mission = Mission01.new()
 	mission.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mission.closed.connect(_close_mission)
+	mission.story_next.connect(_mission_on_to_story)
 	add_child(mission)
 	planet_view.set_process(false)
 	planet_view.visible = false
+
+## Mission 1 done and the player went straight on: the city opens (home), and Mission 2 over it
+func _mission_on_to_story() -> void:
+	_mission_from_onboarding = false
+	_close_mission()
+	_open_street(true, "nexus", true)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_street_door("descent")
 
 func _close_mission() -> void:
 	if mission:
@@ -765,89 +797,6 @@ func _close_map() -> void:
 		region_map = null
 	planet_view.visible = true
 	planet_view.set_process(true)
-
-# ----------------------------------------------------------------------------------------------------- pause (Esc / Start)
-const PauseMenu := preload("res://scripts/front/pause_menu.gd")
-const ACTIVITY := { "descent": "Story", "campaign": "Campaign", "arena_view": "Killbox", "royale_view": "Fracture Royale",
-	"boss_arena": "Rift Gate", "raid_view": "Raid", "street_slice": "The City", "race_view": "Race", "skyways_view": "Skyways",
-	"mission_01": "Mission 01", "drive_view": "Driving", "speedway_view": "Speedway", "track_view": "Track" }
-var pause_menu: Control
-var _pause_mouse := Input.MOUSE_MODE_VISIBLE
-
-## what is being played now (the view a pause would stop), or null at the globe, the title and the menus
-func _playing() -> Control:
-	if title or creator or settings_view or _overlay_view or journal_view or triumphs_view or profile_view:
-		return null
-	if modes:
-		return modes.view if modes.view and modes.view.has_signal("closed") else null
-	for v in [mission, descent, boss_arena, killbox, royale, race_view, skyways, street, driving]:
-		if v and is_instance_valid(v) and (v as Node).has_signal("closed"):
-			return v
-	return null
-
-func _unhandled_input(e: InputEvent) -> void:
-	var esc := (e is InputEventKey and (e as InputEventKey).pressed and not (e as InputEventKey).echo and (e as InputEventKey).keycode == KEY_ESCAPE) \
-		or (e is InputEventJoypadButton and (e as InputEventJoypadButton).pressed and (e as InputEventJoypadButton).button_index == JOY_BUTTON_START)
-	if esc and pause_menu == null and _playing() != null:
-		get_viewport().set_input_as_handled()
-		open_pause()
-
-## Titanfall 2's pause over the view being played (scripts/front/pause_menu.gd)
-func open_pause() -> void:
-	var v := _playing()
-	if v == null or pause_menu:
-		return
-	pause_menu = PauseMenu.new()
-	var kind := String((v.get_script() as Script).resource_path.get_file().get_basename())
-	var what := String(ACTIVITY.get(kind, kind.capitalize()))
-	var q: Variant = v.get("quest")
-	if q is Dictionary and (q as Dictionary).has("title"):
-		what += "  ·  " + String(q.title)
-	pause_menu.activity = what
-	var tr: Variant = v.get("_objective")
-	if tr is Control and tr.get("text") is String:
-		pause_menu.objective = String(tr.text)
-	# live = other players are actually there: story co-op with company (coop.count() counts you), an online Killbox
-	# match, the street's online session. A story merely open to co-op (descent.online) still pauses.
-	var cp: Variant = v.get("coop")
-	if cp is Node and (cp as Node).has_method("count"):
-		pause_menu.live = int(cp.count()) > 1
-	elif kind == "arena_view":
-		pause_menu.live = bool(v.get("online"))
-	else:
-		pause_menu.live = v.get("online") is Node
-	_pause_mouse = Input.mouse_mode
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	if not pause_menu.live:
-		get_tree().paused = true
-	pause_menu.resume.connect(close_pause)
-	pause_menu.quit.connect(func():
-		close_pause()
-		if v.has_method("_save"):
-			v._save()
-		v.closed.emit())
-	pause_menu.open.connect(func(what_: String):
-		match what_:
-			"settings": _open_settings()
-			"journal": _open_quest_journal()
-			"skills": _open_overlay("res://scripts/progress/skills_view.gd")
-			"season": _open_overlay("res://scripts/progress/season_view.gd")
-		var panel: Node = { "settings": settings_view, "journal": journal_view }.get(what_, _overlay_view)
-		if panel:
-			# the menu steps aside while the panel is up, and comes back when it closes
-			pause_menu.visible = false
-			panel.tree_exited.connect(func():
-				if pause_menu:
-					pause_menu.visible = true)
-	)
-	_overlays.add_child(pause_menu)
-
-func close_pause() -> void:
-	if pause_menu:
-		pause_menu.queue_free()
-		pause_menu = null
-	get_tree().paused = false
-	Input.mouse_mode = _pause_mouse
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST or what == NOTIFICATION_WM_CLOSE_REQUEST:
@@ -1653,6 +1602,7 @@ func _write_perf(file: String, opts: Array, times: Array[float]) -> void:
 	}
 	out["heaviest"] = _heaviest_geometry()
 	out["most_drawn"] = _most_drawn()
+	out["on_screen"] = _on_screen()
 	var f := FileAccess.open(file, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(out))
@@ -1682,6 +1632,58 @@ func _heaviest_geometry() -> Array:
 			"range": gi.visibility_range_end})
 	rows.sort_custom(func(a, b): return a.tris > b.tris)
 	return rows.slice(0, 12)
+
+## what the camera actually draws (phone pass, Nov 24): every geometry under a rendering viewport whose box is in the
+## current camera's frustum and inside its visibility range, triangles and surfaces summed by model — `heaviest` counts
+## whole trees, LOD copies and hidden views included, so it pointed at the wrong things
+func _on_screen() -> Array:
+	var groups := {}
+	var stack: Array[Node] = [get_tree().root]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is SubViewport and (n as SubViewport).render_target_update_mode == SubViewport.UPDATE_DISABLED:
+			continue
+		if n is CanvasItem and not (n as CanvasItem).visible:
+			continue
+		for c in n.get_children():
+			stack.append(c)
+		if not (n is GeometryInstance3D) or not (n as Node3D).is_visible_in_tree():
+			continue
+		var gi := n as GeometryInstance3D
+		var cam := gi.get_viewport().get_camera_3d() if gi.get_viewport() else null
+		if cam == null:
+			continue
+		var mesh: Mesh = null
+		var count := 1
+		if gi is MeshInstance3D:
+			mesh = (gi as MeshInstance3D).mesh
+		elif gi is MultiMeshInstance3D and (gi as MultiMeshInstance3D).multimesh:
+			var mm := (gi as MultiMeshInstance3D).multimesh
+			mesh = mm.mesh
+			count = mm.visible_instance_count if mm.visible_instance_count >= 0 else mm.instance_count
+		if mesh == null:
+			continue
+		var box := gi.global_transform * gi.get_aabb()
+		var d := cam.global_position.distance_to(box.get_center())
+		if gi.visibility_range_end > 0.0 and d > gi.visibility_range_end + gi.visibility_range_end_margin:
+			continue
+		if d < gi.visibility_range_begin - gi.visibility_range_begin_margin:
+			continue
+		var inside := true
+		for pl in cam.get_frustum():
+			if pl.distance_to(box.get_support(-pl.normal)) > 0.0:
+				inside = false
+				break
+		if not inside:
+			continue
+		var key := "%s %s" % [mesh.resource_path.get_file() if mesh.resource_path != "" else (mesh.resource_name if mesh.resource_name != "" else String(n.get_parent().name).left(20)), "(mm)" if gi is MultiMeshInstance3D else ""]
+		var row: Dictionary = groups.get(key, { "what": key, "tris": 0, "surfaces": 0, "shadow": gi.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF })
+		row.tris += _mesh_tris(mesh) * count
+		row.surfaces += mesh.get_surface_count()
+		groups[key] = row
+	var rows: Array = groups.values()
+	rows.sort_custom(func(a, b): return a.tris > b.tris)
+	return rows.slice(0, 20)
 
 ## separate (non-instanced) mesh nodes grouped by their parent's name and mesh class: what costs draw calls one by one
 func _most_drawn() -> Array:

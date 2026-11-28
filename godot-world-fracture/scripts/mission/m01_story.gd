@@ -13,8 +13,8 @@ const MORNING := [
 	{ "id": "dress", "label": "Get dressed", "hint": "Wardrobe · bedroom" },
 	{ "id": "breakfast", "label": "Make breakfast", "hint": "Kitchen island" },
 	{ "id": "phone", "label": "Check your messages", "hint": "Phone · by the sofa" },
-	{ "id": "mail", "label": "Pick up the envelope", "hint": "Under the front door" },
-	{ "id": "news", "label": "Watch the morning news", "hint": "The TV wall" },
+	{ "id": "mail", "label": "Pick up the envelope", "hint": "Hall table · by the front door" },
+	{ "id": "news", "label": "Watch the morning news", "hint": "The TV wall · last" },
 ]
 ## the news is the last thing: it is what the Fracture interrupts
 const LAST := "news"

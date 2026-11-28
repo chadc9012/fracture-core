@@ -7,7 +7,9 @@ signal play(id: String)
 signal closed
 
 const SideMission := preload("res://scripts/mission/side_mission.gd")
-const TITLES := { "character": "CHARACTER QUESTS", "faction": "FACTION MISSIONS", "event": "WORLD EVENTS" }
+const Army := preload("res://scripts/military/army.gd")
+const Gear := preload("res://scripts/gear/gear_store.gd")
+const TITLES := { "character": "CHARACTER QUESTS", "faction": "FACTION MISSIONS", "army": "THE ARMY · FRONTIER DEFENSE INITIATIVE (optional)", "event": "WORLD EVENTS" }
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -42,22 +44,29 @@ func _ready() -> void:
 	var p: Dictionary = SideMission._profile()
 	var story_done: Array = p.get("aftershock_done", [])
 	var choice := String(p.get("a05_choice", ""))
-	for cat in ["character", "faction", "event"]:
+	for cat in ["character", "faction", "army", "event"]:
 		var h := Label.new()
 		h.text = TITLES[cat]
 		h.add_theme_font_size_override("font_size", 18)
 		h.modulate = Color(0.55, 0.85, 1.0)
 		list.add_child(h)
+		if cat == "army":
+			_army_row(list, p)
 		for m in SideMission.missions():
 			if String(m.get("category", "")) != cat:
 				continue
 			var open := SideMission.is_open(m, story_done, choice)
+			var ranked := Army.mission_open(m, p)
 			var done := SideMission.is_done(String(m.id))
 			var b := Button.new()
 			var who := String(m.get("giver", "")).capitalize()
 			var tag := ("✓ " if done else "") + String(m.title)
 			if not open:
 				tag = "🔒 " + String(m.title) + "  · after Mission " + String(m.get("after", "")).trim_prefix("0")
+			elif not ranked:
+				var a: Dictionary = m.get("army", {})
+				tag = ("✓ " + String(m.title) + "  · you serve already") if a.has("enlist") else ("🔒 " + String(m.title) + "  · needs the rank of " + Army.RANKS[int(a.get("needs", 1))])
+				open = false
 			b.text = "%s\n%s%s · %s" % [tag, (who + " · ") if who != "" else "", String(m.get("region", "")), String(m.get("beat", ""))]
 			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			b.custom_minimum_size = Vector2(0, 58)
@@ -67,3 +76,29 @@ func _ready() -> void:
 			var id := String(m.id)
 			b.pressed.connect(func(): play.emit(id))
 			list.add_child(b)
+
+## your standing in the army, and the way out of it
+func _army_row(list: Control, p: Dictionary) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	list.add_child(row)
+	var l := Label.new()
+	l.text = ("Serving · %s · Fort Kessler signs out %s" % [Army.title(p), "its jets, tank and trucks" if Army.cleared(p, "jet") else ("its tank and trucks" if Army.cleared(p, "tank") else "its trucks and Humvees")]) if Army.enlisted(p) else "Not enlisted. Joining is up to you: start with The Recruiting Desk."
+	l.modulate = Color(0.85, 0.9, 0.7)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	row.add_child(l)
+	if Army.enlisted(p):
+		var d := Button.new()
+		d.text = "DISCHARGE"
+		d.custom_minimum_size = Vector2(150, 40)
+		d.pressed.connect(func():
+			if d.text == "DISCHARGE":
+				d.text = "SURE? TAP AGAIN"
+				return
+			var pp := Gear.profile_load()
+			Army.discharge(pp)
+			Gear.profile_save(pp)
+			l.text = "Honourably discharged. The recruiting desk is open if you want back in."
+			d.queue_free())
+		row.add_child(d)

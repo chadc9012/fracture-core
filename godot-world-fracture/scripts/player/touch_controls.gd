@@ -6,6 +6,7 @@ const UiTheme := preload("res://scripts/ui/ui_theme.gd")
 const HULL_W := 220.0
 const HULL_SEGS := 10
 const BoardHud := preload("res://scripts/player/board_hud.gd")
+const PauseMenu := preload("res://scripts/front/pause_menu.gd")
 ## the game screen from the owner's boards (board_hud.gd): weapon card, compass + place + quest, operator plate.
 ## Views set `hud.place`, `hud.set_quest(...)`, `hud.hull_max` / `hud.shield_max`; the old readouts stay as data.
 var hud: Control
@@ -318,10 +319,39 @@ func _ready() -> void:
 		add_child(sp)
 		_super_button = sp
 	_hud()
+	_pause_button()
 	if touch_ui:
 		_layout_ready()
 	if not touch_ui and not scripted:
-		toast.call_deferred("Click to aim with the mouse · Esc frees the cursor")
+		toast.call_deferred("Click to aim with the mouse · Esc frees the cursor · P pauses")
+
+## ⏸ in the top-right corner of every view that wears these controls (owner, Nov 28: "In game needs a pause button for
+## offline"); pause_menu.gd stops the tree offline. P on a keyboard, START on a pad.
+var pause_button: Button
+func _pause_button() -> void:
+	var b := Button.new()
+	b.text = "II"
+	b.tooltip_text = "Pause"
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(42, 42)
+	b.add_theme_font_size_override("font_size", 18)
+	b.modulate = Color(1, 1, 1, 0.85)
+	b.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	b.position = Vector2(-392, 82)    # under the left end of the operator plate; the corner is ✎ HUD and the street's ☰
+	b.pressed.connect(open_pause)
+	add_child(b)
+	pause_button = b
+
+func open_pause() -> void:
+	fire = false
+	_capture(false)
+	PauseMenu.open(get_tree())
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	var k := event as InputEventKey
+	if k and k.pressed and not k.echo and k.keycode == KEY_P and is_visible_in_tree():
+		open_pause()
+		get_viewport().set_input_as_handled()
 
 ## crosshair, the weapon's name and its magazine
 func _hud() -> void:
@@ -781,7 +811,7 @@ func set_mode(m: String) -> void:
 		_block_held = false
 	var armed_drive := drive and armed_vehicle
 	if _cannon_button:
-		_cannon_button.visible = armed_drive
+		_cannon_button.visible = armed_drive or (fly and armed_vehicle)    # a fighter's nose gun (fort_jet.gd)
 		_cannon_held = false
 	if _missile_button:
 		_missile_button.visible = armed_drive
@@ -1221,6 +1251,11 @@ func _exit_tree() -> void:
 
 ## while the mouse is taken every move looks and the left button fires (the cursor is hidden, so nothing else is clicked)
 func _input(event: InputEvent) -> void:
+	if not touch_ui and not _captured and event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo \
+			and (event as InputEventKey).keycode == KEY_ESCAPE and is_visible_in_tree() and not get_tree().root.has_node("PauseMenu"):
+		open_pause()      # Esc frees the cursor first; a second Esc pauses
+		get_viewport().set_input_as_handled()
+		return
 	if touch_ui or not _captured:
 		return
 	if not is_visible_in_tree():
@@ -1809,6 +1844,9 @@ func _pad(dt: float) -> void:
 				_pad_fire = false
 		return
 	var id: int = pads[0]
+	if _pad_edge(JOY_BUTTON_START, Input.is_joy_button_pressed(id, JOY_BUTTON_START)) and is_visible_in_tree():
+		open_pause()
+		return
 	var lx := Input.get_joy_axis(id, JOY_AXIS_LEFT_X)
 	var ly := Input.get_joy_axis(id, JOY_AXIS_LEFT_Y)
 	var rx := Input.get_joy_axis(id, JOY_AXIS_RIGHT_X)

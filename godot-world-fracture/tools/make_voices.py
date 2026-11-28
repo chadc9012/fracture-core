@@ -127,6 +127,9 @@ CAST = {
     "LIGHTHOUSE KEEPER": (LT, 780, "plain"),
     "RANGER": (LT, 375, "plain"),
     "MEDIC": (LT, 300, "plain"),
+    # the army (tools/campaign/side/army.py)
+    "DRILL SERGEANT KOVAC": (LT, 346, "plain"), "COLONEL ASHER": (LT, 585, "plain"),
+    "PRIVATE TEO MARSH": (LT, 30, "plain"), "LIEUTENANT REYES": (LT, 60, "plain"),
     # the unique encounters (tools/campaign/unique/encounters.py)
     "NARRATOR": (LT, 330, "plain"),
     "DARK KNIGHT": (LT, 765, "crown"), "SERIK VALE": (LT, 765, "plain"), "SERIK VALE (RECORDING)": (LT, 765, "radio"),
@@ -220,6 +223,11 @@ def load_lines():
     if os.path.exists(uniq):
         for l in json.load(open(uniq))["lines"]:
             lines.append(dict(l))
+    # the Fracture Descent's NOVA lines (the road out of Nexus, between Missions 10 and 11)
+    fd = os.path.join(ROOT, "data", "dialogue", "descent_lines.json")
+    if os.path.exists(fd):
+        for l in json.load(open(fd))["lines"]:
+            lines.append({"id": l["id"], "speaker": l["speaker"], "text": l["text"]})
     # the people's talk lines (tools/people_lines.py → data/dialogue/people.json), one voice per job
     people = os.path.join(ROOT, "data", "dialogue", "people.json")
     if os.path.exists(people):

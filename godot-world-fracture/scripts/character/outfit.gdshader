@@ -148,6 +148,10 @@ vec3 bumped(vec3 n, vec3 pos, float h, float strength) {
 
 void fragment() {
 	// glTF stores texture coordinates with V flipped (1 - v): undone here
+	// the body's own neck above the collar line is a ragged edge under the scanned head: character_rig.gd `_neck` draws
+	// the neck there now (owner, Nov 28: "operator necks dont show up")
+	if (zone == 0 && 1.0 - UV.y > neck - 0.012) discard;
+	if (zone >= 2 && 1.0 - UV.y > neck + 0.004) discard;     // the garment's ragged spikes up the neck: a clean collar line
 	int part = part_of(UV.x, 1.0 - UV.y, UV2.x, 1.0 - UV2.y);
 	vec3 c = (part == SKIN) ? skin : pal[part];
 	if (zone >= 5 && 1.0 - UV.y > 0.0 && UV2.x > 0.3) c = chest_print(c, part, UV.x, 1.0 - UV.y);

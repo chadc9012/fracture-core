@@ -137,7 +137,7 @@ MISSIONS = [
     {"id": "E15", "title": "Dead Air", "category": "event", "region": "Nexus City", "world": "nexus", "after": "08",
      "beat": "Radio Free Nexus goes silent mid-broadcast", "chapters": [
         {"id": "E15A", "title": "Static", "location": "EXT. NEXUS — THE RELAY TOWERS", "kind": "trace", "start": "nexus-central-plaza", "label": "Find out why the free radio stopped",
-         "open": L("RADIO FREE NEXUS", "...water at the harbour... shelter at — ")
+         "open": L("RADIO FREE NEXUS", "...water at the harbour... shelter at —")
          + L(N, "The broadcast cut out. All three relays. Something is sitting on them."),
          "close": L("RADIO FREE NEXUS", "...sorry about that, Nexus. A little technical difficulty with a very large bird. We're back. You're not alone.")}
         ,

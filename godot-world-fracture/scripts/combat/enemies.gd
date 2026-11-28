@@ -27,6 +27,7 @@ const Sound := preload("res://scripts/audio/sound.gd")
 
 const Player := preload("res://scripts/player/operator_player.gd")
 const CharacterStore := preload("res://scripts/character/character_store.gd")
+const Catalog := preload("res://scripts/character/catalog.gd")
 const Gunplay := preload("res://scripts/combat/gunplay.gd")
 const Weapons := preload("res://scripts/combat/weapons.gd")
 const Clips := preload("res://scripts/character/combat_clips.gd")
@@ -34,7 +35,7 @@ const Clips := preload("res://scripts/character/combat_clips.gd")
 const TYPES := {
 	"scout": { "name": "Data Drone Scout", "frame": "cipher", "plating": "graphite", "optics": "cyan", "hull": 55.0, "range": 14.0, "speed": 0.75, "damage": 6.0, "cool": 1.4, "burst": 3, "spread": 0.05, "melee": false, "fly": 0.0, "weapon": "rifle.glb", "scale": 1.0, "poise": 40.0, "evade": 0.35, "guard": "", "role": "flank", "aggro": 0.6 },
 	# a person, not a drone (Fort Kessler's garrison, owner Nov 23: "soldiers ... military"): a human body in `outfit`
-	"soldier": { "name": "Soldier", "frame": "cipher", "outfit": "npc-army", "plating": "", "optics": "", "hull": 70.0, "range": 22.0, "speed": 0.8, "damage": 7.0, "cool": 1.3, "burst": 3, "spread": 0.045, "melee": false, "fly": 0.0, "weapon": "rifle.glb", "scale": 1.0, "poise": 45.0, "evade": 0.25, "guard": "", "role": "assault", "aggro": 0.7 },
+	"soldier": { "name": "Soldier", "frame": "cipher", "model": "army", "outfit": "npc-army", "plating": "", "optics": "", "hull": 70.0, "range": 22.0, "speed": 0.8, "damage": 7.0, "cool": 1.3, "burst": 3, "spread": 0.045, "melee": false, "fly": 0.0, "weapon": "rifle.glb", "scale": 1.0, "poise": 45.0, "evade": 0.25, "guard": "", "role": "assault", "aggro": 0.7 },
 	"elite": { "name": "Data Drone Elite", "frame": "goliath", "plating": "cobalt", "optics": "amber", "hull": 160.0, "range": 10.0, "speed": 0.55, "damage": 9.0, "cool": 1.8, "burst": 4, "spread": 0.07, "melee": false, "fly": 0.0, "weapon": "rifle-fusion.glb", "scale": 1.08, "shield": 30.0, "poise": 110.0, "evade": 0.0, "guard": "brace", "role": "assault", "aggro": 0.8 },
 	"executor": { "name": "Executor", "frame": "nyx", "plating": "crimson", "optics": "red", "hull": 150.0, "range": 1.8, "speed": 1.0, "damage": 16.0, "cool": 1.1, "burst": 1, "spread": 0.0, "melee": true, "fly": 0.0, "weapon": "", "scale": 1.0, "poise": 70.0, "evade": 0.25, "guard": "block", "combo": 3, "role": "assault", "aggro": 1.0 },
 	"marksman": { "name": "Grid Marksman", "frame": "cipher", "plating": "ivory", "optics": "violet", "hull": 45.0, "range": 30.0, "speed": 0.6, "damage": 28.0, "cool": 3.2, "burst": 1, "spread": 0.012, "melee": false, "fly": 0.0, "weapon": "rifle-sniper.glb", "scale": 1.0, "poise": 35.0, "evade": 0.5, "guard": "", "role": "cover", "aggro": 0.2 },
@@ -119,6 +120,19 @@ func shield_frac() -> float:
 ## the operator's hull, damage this frame for the HUD flash, and the down state
 var hull := 100.0
 const HULL_MAX := 100.0
+## Enemy level (owner pick, Nov 24: "Enemy level scaling"): PvE hostiles meet the operator at its level, Destiny's way,
+## so a level's +4 hull (Progression) does not turn the city harmless. Per level past 1: their hits land LEVEL_DAMAGE
+## harder (three-quarters of what the level's hull buys — levelling still pays a little) and they carry LEVEL_HULL more
+## hull and shield (gear damage, up to ×1.7, still speeds kills up). Capped at LEVEL_CAP. The PvE views set `level`
+## (street_slice / descent / boss_arena); the Killbox and Royale leave it at 1 — PvP is level-flat.
+const LEVEL_CAP := 50
+const LEVEL_DAMAGE := 0.021
+const LEVEL_HULL := 0.01
+var level := 1
+static func level_damage(l: int) -> float:
+	return 1.0 + LEVEL_DAMAGE * float(clampi(l, 1, LEVEL_CAP) - 1)
+static func level_hull(l: int) -> float:
+	return 1.0 + LEVEL_HULL * float(clampi(l, 1, LEVEL_CAP) - 1)
 ## the hull the operator can have, armour included (street_slice _fit_gear)
 var hull_max := HULL_MAX
 var hurt := 0.0
@@ -179,7 +193,15 @@ func setup(p: Node3D, g: Node3D) -> void:
 
 ## spawns one enemy of `type` at `at` with a patrol beat (world points it walks between)
 ## a team colour band on a bot's body (Killbox): a tint over the plating
-func _tint(e: Enemy, c: Color) -> void:
+## who wears which authored soldier: [model, frame, body] (catalog.gd model_path); a type not listed keeps its look
+const SUITS := {
+	"scout": ["nexus-infantry", "cipher", "male"],      # Meshy, Nov 24, from the enemies board's Nexus Infantry
+	"marksman": ["nexus-infantry", "cipher", "male"],
+	"elite": ["titan", "goliath", "male"],
+	"executor": ["warlock", "cipher", "female"],
+}
+
+func _tint(e: Enemy, c: Color, strength := 0.55) -> void:
 	e.tint = c
 	var rig: Node3D = e.mover.rig
 	if not rig or not rig.body_root:
@@ -192,7 +214,7 @@ func _tint(e: Enemy, c: Color) -> void:
 			var base: Material = mi.mesh.surface_get_material(i)
 			if base is StandardMaterial3D:
 				var m := (base as StandardMaterial3D).duplicate() as StandardMaterial3D
-				m.albedo_color = Color(1, 1, 1).lerp(c * 1.5, 0.55)
+				m.albedo_color = Color(1, 1, 1).lerp(c * 1.5, strength)
 				mi.set_surface_override_material(i, m)
 
 func spawn(type: String, at: Vector3, beat: Array = [], team := -1) -> Enemy:
@@ -213,7 +235,15 @@ func spawn(type: String, at: Vector3, beat: Array = [], team := -1) -> Enemy:
 	e.mover.cam_yaw = 0.0
 	if e.def.frame != "":
 		var look := CharacterStore.clean({ "frame": e.def.frame, "body": "robot", "skin": e.def.plating, "eyes": e.def.optics })
-		if e.def.has("outfit"):
+		if SUITS.has(type):
+			# the armoured troopers wear the authored Meshy soldiers, as the enemies board draws the Nexus Forces (owner,
+			# Nov 24: "Characters and guns" — the chrome robot bodies with egg heads read as toys)
+			var suit: Array = SUITS[type]
+			look = CharacterStore.clean({ "frame": suit[1], "body": suit[2], "model": suit[0] })
+		if e.def.has("model") and ResourceLoader.exists(Catalog.model_path(String(e.def.model))):
+			# a whole Meshy person (Fort Kessler's camo soldier, Nov 24), rigged in Meshy with its walk and run
+			look = CharacterStore.clean({ "frame": e.def.frame, "body": "male", "model": String(e.def.model) })
+		elif e.def.has("outfit"):
 			look = CharacterStore.clean({ "frame": e.def.frame, "body": "male", "outfit": String(e.def.outfit),
 				"skin": ["natural", "tan", "brown", "deep", "fair"][_rng.randi() % 5] })
 		e.mover.build(look)
@@ -223,9 +253,11 @@ func spawn(type: String, at: Vector3, beat: Array = [], team := -1) -> Enemy:
 		if team >= 0:
 			e.team = team
 			_tint(e, team_color(team))
+		elif SUITS.has(type):
+			_tint(e, Color(String(Catalog.find("plating", e.def.plating).get("hex", "#8b929c"))), 0.35)
 	else:
 		_drone_body(e)
-	var hard := hp_mult if e.team != operator_team else 1.0
+	var hard := (hp_mult if e.team != operator_team else 1.0) * level_hull(level)
 	e.target = Gunplay.Target.new(_box(e), float(e.def.hull) * hard, null)
 	e.target.shield_max = float(e.def.get("shield", 0.0)) * hard
 	e.target.shield = e.target.shield_max
@@ -784,6 +816,7 @@ func _hit_operator(damage: float, src := Vector3.INF, melee := false, attacker: 
 		damage = close.incoming(damage, src, melee, attacker)
 		if damage <= 0.0:
 			return
+	damage *= level_damage(level)   # the hostile's level (a boss's too: it hits through here)
 	_operator_flinch(damage, src, melee)
 	since_hit = 0.0
 	operator_hit.emit(damage)

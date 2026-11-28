@@ -69,6 +69,8 @@ const EXTRAS := {
 	"UNKNOWN SOLDIER": ["npc-swat", "male", "athletic", 1.0], "QUEEN SELENE (RECORDING)": ["npc-beige-suit", "female", "slim", 1.0],
 	"KING AVARON (RECORDING)": ["npc-elder", "male", "heavy", 1.0], "UNKNOWN WOMAN": ["npc-summer", "female", "slim", 1.0],
 	"FALSE SAINT": ["npc-elder", "female", "slim", 1.0],
+	"DRILL SERGEANT KOVAC": ["npc-army", "male", "heavy", 1.0], "COLONEL ASHER": ["npc-army", "female", "athletic", 1.0],
+	"PRIVATE TEO MARSH": ["npc-army", "male", "slim", 1.0], "LIEUTENANT REYES": ["npc-army", "female", "athletic", 1.0],
 	"LIGHTHOUSE KEEPER": ["npc-fisherman", "male", "heavy", 1.0], "AUREN (MEMORY)": ["npc-hunter", "male", "athletic", 1.0],
 	"TUROG (MEMORY)": ["npc-leather", "male", "heavy", 1.0], "UNBOUND ELDER": ["npc-elder", "female", "slim", 1.0],
 }

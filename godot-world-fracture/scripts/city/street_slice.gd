@@ -48,6 +48,8 @@ const DOORS := [
 	# the city parking garage's door, at its lot (infrastructure.gd LOTS "parkade", block -2)
 	{ "id": "parking", "label": "UNDERGROUND PARKING", "x": -1.0, "z": -615.0, "color": Color(1.0, 0.85, 0.2), "kind": "door", "style": "any" },
 	# the metro: a glass entrance pavilion on the walk, down to the Central Line platform (interiors.gd "metro")
+	# the funicular up to the Highlands Overlook (owner's pick, Nov 24; overlook.gd) — Nexus's street only
+	{ "id": "overlook", "label": "HIGHLANDS FUNICULAR", "x": 1.0, "z": 128.0, "color": Color(0.55, 0.95, 0.7), "kind": "stop", "style": "nexus" },
 	{ "id": "metro", "label": "METRO · CENTRAL LINE", "x": 1.0, "z": -118.0, "color": Color(0.3, 0.75, 1.0), "kind": "metro", "style": "any" },
 ]
 var _door_spots: Array = []     # [{id, label, pos}]
@@ -593,6 +595,7 @@ func _fit_gear() -> void:
 	OutfitLook.apply(operator.rig, Gear.outfit(str(gear.get("outfit", ""))))
 	if enemies:
 		enemies.hull_max = Enemies.HULL_MAX + Gear.hull_bonus(gear) + Progression.hull_bonus(Gear.profile_load())   # armour and level
+		enemies.level = Progression.level_for(int(Gear.profile_load().get("xp", 0)))   # hostiles meet the operator at its level
 		enemies.hull = minf(enemies.hull, enemies.hull_max)
 
 func open_inventory() -> void:
@@ -1393,6 +1396,8 @@ func _lod(path: String, full: Node3D, holder: Node3D) -> void:
 		return
 	if not _cache.has(lp):
 		_cache[lp] = load(lp)
+	if not (_cache[lp] is PackedScene):
+		return      # listed but not imported (a fresh checkout before the import pass): the full model stands alone
 	var lod := (_cache[lp] as PackedScene).instantiate() as Node3D
 	lod.scale = full.scale
 	lod.position = full.position

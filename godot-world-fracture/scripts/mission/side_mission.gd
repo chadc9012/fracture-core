@@ -6,11 +6,15 @@ extends "res://scripts/mission/campaign.gd"
 ## MISSIONS board (side_board.gd); set `SideMission.pending` to the mission's id before `new()`.
 
 const SIDE_DATA := "res://data/dialogue/side_missions.json"
+const Army := preload("res://scripts/military/army.gd")
 static var pending := ""
 var mission_id := ""
 
 func _init() -> void:
 	mission_id = pending
+	# the recruiting desk starts fresh every time you come back to it (you may have walked away last time)
+	if (mission_of(mission_id).get("army", {}) as Dictionary).has("enlist"):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(_save_path()))
 	super()
 
 ## only this mission's chapters
@@ -33,6 +37,26 @@ func _done_key() -> String:
 
 func _choice_key(mission: String) -> String:
 	return "s%s_choice" % mission
+
+## the army line (tools/campaign/side/army.py): a clear gives its rank — the recruiting desk only if you chose to enlist;
+## walking away leaves R01 off `side_done`, so the desk stays open to come back to
+func _mission_done(mission: String, title: String) -> void:
+	super(mission, title)
+	var a: Dictionary = mission_of(mission).get("army", {})
+	if a.is_empty():
+		return
+	var p := _profile()
+	if a.has("enlist") and String(p.get(_choice_key(mission), "")) != String(a.enlist):
+		var done: Array = p.get(_done_key(), [])
+		done.erase(mission)
+		p[_done_key()] = done
+		p.erase(_choice_key(mission))
+		_profile_save(p)
+		controls.toast("The recruiting desk stays open · SIDE MISSIONS → THE ARMY")
+		return
+	for l in Army.promote(p, int(a.get("rank", 0)), mission):
+		controls.toast(String(l))
+	_profile_save(p)
 
 func _chapter_done() -> void:
 	_set_waypoint(Vector3.ZERO, false)
@@ -79,6 +103,10 @@ static func is_open(m: Dictionary, story_done: Array, choice: String) -> bool:
 		return false
 	var until := String(m.get("until", ""))
 	return until == "" or not story_done.has(until)
+
+## the army line also wants its rank (army.gd `mission_open`)
+static func army_open(m: Dictionary) -> bool:
+	return Army.mission_open(m, _profile())
 
 static func is_done(id: String) -> bool:
 	return (_profile().get("side_done", []) as Array).has(id)

@@ -139,6 +139,8 @@ render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabl
 uniform vec3 col = vec3(0.3, 0.9, 1.0);
 uniform float spin = 0.4;
 uniform float lines = 0.0;   // 1: draw latitude/longitude lines (the globe)
+uniform float gain = 1.0;    // overall brightness (the cities' rooftop place markers run at half)
+uniform float near = 0.0;    // fades out inside this many metres of the camera (0: never), so a big one never fills the view
 varying vec3 lp;
 void vertex() {
 	float a = TIME * spin;
@@ -158,18 +160,30 @@ void fragment() {
 	}
 	float flick = 0.85 + 0.15 * step(0.5, fract(sin(floor(TIME * 12.0)) * 431.7));
 	float band = step(0.97, fract(wp.y * 0.6 + TIME * 0.35));   // a brighter band sweeping up now and then
-	ALBEDO = col * (0.18 + fres * 1.2 + grid * 0.9 + band * 0.6) * scan * flick;
+	float fade = near > 0.0 ? smoothstep(near * 0.45, near, length(VERTEX)) : 1.0;
+	ALBEDO = col * (0.18 + fres * 1.2 + grid * 0.9 + band * 0.6) * scan * flick * gain * fade;
 }"""
 
 const BEAM := """shader_type spatial;
 render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
 uniform vec3 col = vec3(0.3, 0.9, 1.0);
+uniform float gain = 1.0;
+uniform float near = 0.0;
 void fragment() {
 	// UV.y runs down the cone: bright at the projector, gone at the top
 	float edge = pow(1.0 - abs(dot(normalize(NORMAL), normalize(VIEW))), 1.5);
 	float fall = smoothstep(0.0, 1.0, UV.y);
-	ALBEDO = col * fall * (0.06 + edge * 0.25);
+	float fade = near > 0.0 ? smoothstep(near * 0.45, near, length(VERTEX)) : 1.0;
+	ALBEDO = col * fall * (0.06 + edge * 0.25) * gain * fade;
 }"""
+
+## soften a hologram already built: `gain` its brightness, `near` the metres from the camera inside which it fades away
+static func soften(holo: Node3D, gain: float, near: float) -> void:
+	for mi in holo.find_children("*", "MeshInstance3D", true, false):
+		var m := (mi as MeshInstance3D).material_override as ShaderMaterial
+		if m and m.shader and (m.shader.code.contains("uniform float gain")):
+			m.set_shader_parameter("gain", gain)
+			m.set_shader_parameter("near", near)
 
 static func hologram(kind := "globe", col := Color(0.3, 0.9, 1.0), h := 3.0) -> Node3D:
 	var root := Node3D.new()

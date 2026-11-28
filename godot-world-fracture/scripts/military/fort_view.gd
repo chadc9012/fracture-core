@@ -22,6 +22,14 @@ const Gear := preload("res://scripts/gear/gear_store.gd")
 const OutfitLook := preload("res://scripts/gear/outfit_look.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 const Rides := preload("res://scripts/killbox/royale_rides.gd")
+const Army := preload("res://scripts/military/army.gd")
+
+const MIL := "res://models/military/"
+const MINIGUN_RANGE := 150.0
+const MINIGUN_DAMAGE := 12.0
+const MINIGUN_RATE := 22.0
+const FortJet := preload("res://scripts/military/fort_jet.gd")
+const TankGunner := preload("res://scripts/military/tank_gunner.gd")
 
 ## the wire: x -260..260, z -520..300; the gate on the south side at x = GATE_X; the road runs out to z = ROAD_END
 const WIRE := Rect2(-260, -520, 520, 820)
@@ -36,6 +44,8 @@ const APRON := Rect2(-40, -300, 124, 360)
 const HANGAR_Z := [-260.0, -180.0, -100.0, -20.0]
 const HANGAR_X := -112.0
 const TOWER := Vector3(-30, 0, 110)
+const TOWER_H := 34.0
+const HANGAR_YAW := PI * 0.5   # the Meshy hangar faces +z; turned so its doors face the apron (+x)
 const SPAWN := Vector3(GATE_X, 0, 395)
 const WARN_S := 6.0
 const LOSE_S := 16.0
@@ -50,6 +60,13 @@ var controls: Control
 var gunplay: Node3D
 var enemies: Node3D
 var rides: Rides
+var air := FortJet.new()     # the apron fighters you can steal and fly
+var tank_gun := TankGunner.new()   # the drivable Goliath's turret, cannon and missile pod
+var _mg_t := 0.0             # the Humvee minigun (_minigun): next round, spin-up, heat, overheat lockout, hits
+var _mg_spin := 0.0
+var _mg_heat := 0.0
+var _mg_jam := 0.0
+var _mg_hits := 0
 var obstacles: Array[AABB] = []
 var stars := 0
 var _warn := 0.0
@@ -65,10 +82,20 @@ var _vp: SubViewport
 var _rng := RandomNumberGenerator.new()
 var _wasted := 0.0
 var _near := ""
+var _hs := PackedFloat32Array()   # the ranges' heights (terrain())
+var _hs_cells := 1
+var _hs_size := 1.0
+
+## a soldier of the Frontier Defense Initiative (the ARMY side missions, army.gd): the gate lets you in, the range is yours to
+## shoot on, and the motor pool and the apron sign out what your rank allows; putting a soldier down still sets the base
+## on you
+var soldier := {}
+var _welcomed := false
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_rng.seed = 5150
+	soldier = Gear.profile_load()
 	var svc := SubViewportContainer.new()
 	svc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	svc.stretch = true
@@ -225,6 +252,31 @@ func _mm(mesh: Mesh, mat: Material, xfs: Array, shadows := true) -> void:
 	world.add_child(mi)
 
 ## the valley floor: dry scrub and dirt for kilometres round the base
+## a Meshy model from models/military/ (Nov 24: hangar, control-tower), fitted so its longest side is `span` metres
+## (or its height `tall` metres when given), standing on the ground at `at`, turned `yaw`. null when the file is missing.
+func _model(file: String, at: Vector3, yaw: float, span := 0.0, tall := 0.0) -> Node3D:
+	var path := MIL + file
+	if not ResourceLoader.exists(path):
+		return null
+	var n := (load(path) as PackedScene).instantiate() as Node3D
+	world.add_child(n)
+	var box := AABB()
+	var first := true
+	for mi in n.find_children("*", "MeshInstance3D", true, false):
+		var b: AABB = n.global_transform.affine_inverse() * (mi as MeshInstance3D).global_transform * (mi as MeshInstance3D).get_aabb()
+		box = b if first else box.merge(b)
+		first = false
+	var k := 1.0
+	if tall > 0.0 and box.size.y > 0.01:
+		k = tall / box.size.y
+	elif span > 0.0 and maxf(box.size.x, box.size.z) > 0.01:
+		k = span / maxf(box.size.x, box.size.z)
+	n.scale = Vector3.ONE * k
+	n.rotation.y = yaw
+	var c := box.get_center() * k
+	n.position = at - Vector3(c.x, 0, c.z).rotated(Vector3.UP, yaw) - Vector3(0, box.position.y * k, 0)
+	return n
+
 func _land() -> void:
 	_plane(Vector2(3600, 3600), Vector3(0, -0.02, -100), Look.scrub())
 
@@ -255,6 +307,9 @@ func _ranges() -> void:
 			var north := 1.0 + 0.6 * clampf(-(z + 300.0) / 1500.0, 0.0, 1.0)
 			var h := rise * rise * (380.0 + 420.0 * absf(ridge.get_noise_2d(x, z))) * north * (0.65 + 0.7 * (n.get_noise_2d(x, z) * 0.5 + 0.5))
 			hs[j * (cells + 1) + i] = h - 4.0 * (1.0 - rise)
+	_hs = hs
+	_hs_cells = cells
+	_hs_size = size
 	for j in cells:
 		for i in cells:
 			var x0 := -size * 0.5 + i * step
@@ -271,6 +326,22 @@ func _ranges() -> void:
 	mi.material_override = Look.range_rock()
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	world.add_child(mi)
+
+## the land's height at x, z: the valley floor (0) or the ranges' heightfield (what a jet flies into)
+func terrain(x: float, z: float) -> float:
+	if _hs.is_empty():
+		return 0.0
+	var step := _hs_size / _hs_cells
+	var fx := clampf((x + _hs_size * 0.5) / step, 0.0, _hs_cells - 0.001)
+	var fz := clampf((z + 100.0 + _hs_size * 0.5) / step, 0.0, _hs_cells - 0.001)
+	var i := int(fx)
+	var j := int(fz)
+	var tx := fx - i
+	var tz := fz - j
+	var w := _hs_cells + 1
+	var a := lerpf(_hs[j * w + i], _hs[j * w + i + 1], tx)
+	var b := lerpf(_hs[(j + 1) * w + i], _hs[(j + 1) * w + i + 1], tx)
+	return maxf(0.0, lerpf(a, b, tz))
 
 # ------------------------------------------------------------------------------------------------ the airfield
 
@@ -359,6 +430,11 @@ func _hangars() -> void:
 		var d := 56.0      # along x
 		var h := 15.0
 		var c := Vector3(HANGAR_X, 0, z)
+		# the Meshy hangar (arched corrugated roof, sliding doors) with its doors to the apron (+x); the primitive one
+		# below when the model is missing
+		if _model("hangar.glb", c, HANGAR_YAW, w):
+			obstacles.append(AABB(c - Vector3(d * 0.5, 0, w * 0.5), Vector3(d, h, w)))
+			continue
 		_box(Vector3(d, h, w), c + Vector3(0, h * 0.5, 0), walls, true)
 		# the curved roof: a shallow drum along x
 		var drum := _cyl(w * 0.62, d + 1.0, c + Vector3(0, h - w * 0.62 + 6.0, 0), roof, -1.0, 40)
@@ -399,6 +475,11 @@ func _tower() -> void:
 		_box(Vector3(2.2, 1.3, 0.1), TOWER + Vector3(2.0 + k * 3.4, 4.2, 8.02), Look.glass())
 	var side := 7.0
 	var band := 3.2
+	# the Meshy tower (banded shaft, glass cab, radar); the primitive one below when the model is missing
+	if _model("control-tower.glb", TOWER, 0.0, 0.0, TOWER_H):
+		obstacles.append(AABB(TOWER - Vector3(side * 0.5, 0, side * 0.5), Vector3(side, TOWER_H, side)))
+		_tower_old()
+		return
 	for k2 in 7:
 		_box(Vector3(side, band, side), TOWER + Vector3(0, band * 0.5 + k2 * band, 0), red if k2 % 2 == 0 else white, k2 == 0)
 	var top := 7 * band
@@ -415,7 +496,10 @@ func _tower() -> void:
 	var dish := _cyl(1.6, 0.4, TOWER + Vector3(-1.5, top + 5.6, -1.5), Look.flat(Color(0.92, 0.92, 0.9), 0.5), 0.6)
 	dish.rotation.x = 0.9
 	_cyl(0.2, 0.2, TOWER + Vector3(1.5, top + 13.6, 0), Look.flat(Color(1.0, 0.1, 0.05), 0.4, 0.0, 6.0))
-	# a second, older tower by the hangars, the frames' grey one
+	_tower_old()
+
+## a second, older tower by the hangars, the frames' grey one
+func _tower_old() -> void:
 	var old := TOWER + Vector3(-70.0, 0, 70.0)
 	_box(Vector3(9.0, 16.0, 9.0), old + Vector3(0, 8.0, 0), Look.render_wall(Color(0.74, 0.7, 0.62)), true)
 	_box(Vector3(10.4, 3.0, 10.4), old + Vector3(0, 17.5, 0), Look.glass(Color(0.22, 0.3, 0.34)))
@@ -595,12 +679,34 @@ func _park(file: String, id: String, length: float, at: Vector3, yaw: float, dri
 		rides.parked.erase(n)
 		var box := AABB(at - Vector3(length * 0.35, 0, length * 0.35), Vector3(length * 0.7, 3.0, length * 0.7))
 		obstacles.append(box)
+		n.set_meta("box", box)
 	return n
 
+## the base's fighter: the Meshy olive-green jet (Nov 24) when it is in, else the fleet's Vanguard
+static func jet_file() -> String:
+	return "military-jet.glb" if ResourceLoader.exists(Rides.FLEET + "military-jet.glb") else "vanguard-jet.glb"
+
 func _vehicles() -> void:
+	var jf := jet_file()
 	for k in 3:
-		_park("vanguard-jet.glb", "vanguard-jet", 17.0, Vector3(55.0, 0, APRON.position.y + 40.0 + k * 45.0), -PI * 0.5)
-	_park("vanguard-jet.glb", "vanguard-jet", 17.0, Vector3(HANGAR_X + 10.0, 0, HANGAR_Z[1]), PI * 0.5)
+		var j := _park(jf, "vanguard-jet", 19.0, Vector3(55.0, 0, APRON.position.y + 40.0 + k * 45.0), -PI * 0.5)
+		if j:
+			air.parked.append(j)
+	_park(jf, "vanguard-jet", 19.0, Vector3(HANGAR_X + 10.0, 0, HANGAR_Z[1]), PI * 0.5)
+	# Humvees: two at the gate, a line in the motor pool, one on the apron road (drivable)
+	if ResourceLoader.exists(Rides.FLEET + "humvee.glb"):
+		var hv: Array[Node3D] = []
+		hv.append(_park("humvee.glb", "offroad-truck", 4.9, Vector3(GATE_X + 14.0, 0, GATE_Z - 30.0), PI * 0.5, true))
+		_park("humvee.glb", "offroad-truck", 4.9, Vector3(GATE_X - 14.0, 0, GATE_Z - 30.0), -PI * 0.5)
+		for k2 in 3:
+			var h := _park("humvee.glb", "offroad-truck", 4.9, Vector3(GATE_X + 36.0 + k2 * 7.0, 0, 62.0), 0.0, k2 == 0)
+			if k2 == 0:
+				hv.append(h)
+		hv.append(_park("humvee.glb", "offroad-truck", 4.9, Vector3(TAXI_X - 20.0, 0, 20.0), PI, true))
+		# the drivable ones carry the roof minigun
+		for h2 in hv:
+			if h2:
+				h2.set_meta("minigun", true)
 	_park("rift-helicopter.glb", "rift-helicopter", 16.0, Vector3(10.0, 0, 120.0), 0.4)
 	_park("goliath-tank.glb", "goliath-tank", 8.5, Vector3(GATE_X - 8.0, 0, 60.0), 0.0, true)
 	_park("goliath-tank.glb", "goliath-tank", 8.5, Vector3(GATE_X + 8.0, 0, 60.0), 0.0)
@@ -724,8 +830,80 @@ func _respawn() -> void:
 # ------------------------------------------------------------------------------------------------ the jets
 
 ## a jet in low along the runway, guns on the operator as it passes; its model is the fleet's Vanguard
+## the Humvee's roof minigun (owner, Nov 23 — the frames' military; "minigun" was the next step offered): FIRE (the CANNON
+## button on the phone) spins it up and it sprays where the camera looks, MINIGUN_RATE rounds a second, a little
+## spread, out to MINIGUN_RANGE; six seconds of fire overheats it and it stops to cool
+func _minigun(dt: float) -> void:
+	if _mg_jam > 0.0:
+		_mg_jam -= dt
+		_mg_heat = maxf(0.0, _mg_heat - dt * 0.4)
+		return
+	if not controls.cannon():
+		_mg_spin = maxf(0.0, _mg_spin - dt * 2.0)
+		_mg_heat = maxf(0.0, _mg_heat - dt * 0.4)
+		return
+	_mg_spin = minf(1.0, _mg_spin + dt * 2.5)     # under half a second to spin up
+	if _mg_spin < 0.6:
+		return
+	_mg_t -= dt
+	var rounds := 0
+	while _mg_t <= 0.0:
+		_mg_t += 1.0 / MINIGUN_RATE
+		rounds += 1
+	for r in rounds:
+		_mg_heat += 1.0 / (MINIGUN_RATE * 6.0)    # six seconds of fire from cold
+		if _mg_heat >= 1.0:
+			_mg_jam = 2.5
+			_mg_spin = 0.0
+			controls.toast("MINIGUN OVERHEATED")
+			return
+		_mg_round()
+	if rounds > 0:
+		Sound.sfx("heavy", -12.0)
+
+## one round: along the camera's heading, lifted or dipped onto whatever stands in a narrow cone (the turret's
+## gunner tracks for you on the phone), else into the ground ahead
+func _mg_round() -> void:
+	var muzzle: Vector3 = rides.car.node.position + Vector3(0, 2.4, 0)
+	var look := -cam.global_transform.basis.z
+	var flat := Vector3(look.x, 0, look.z).normalized()
+	flat = flat.rotated(Vector3.UP, randf_range(-0.012, 0.012))
+	var best: Variant = null
+	var best_t := MINIGUN_RANGE
+	for e in enemies.enemies:
+		if not e.target.alive() or e.team == enemies.operator_team:
+			continue
+		var c: Vector3 = e.mover.position + Vector3(0, 1.0, 0)
+		var to := Vector3(c.x - muzzle.x, 0, c.z - muzzle.z)
+		var t := to.dot(flat)
+		if t < 1.0 or t > best_t:
+			continue
+		if (to - flat * t).length() < 0.8 + t * 0.03:
+			best = e
+			best_t = t
+	var hit: Vector3
+	if best != null:
+		hit = best.mover.position + Vector3(randf_range(-0.3, 0.3), 1.0 + randf_range(-0.4, 0.4), randf_range(-0.3, 0.3))
+		best.target.take(MINIGUN_DAMAGE)
+		_mg_hits += 1
+	else:
+		hit = muzzle + flat * randf_range(25.0, 60.0)
+		hit.y = 0.05
+	gunplay.spark(hit, best != null)
+	if randf() < 0.5:
+		gunplay.tracer(muzzle + flat * 1.2, hit)
+
+## a flight that ended in a building or the ground: the jet is gone and so, most likely, are you
+func _jet_down() -> void:
+	air.crashed = false
+	gunplay.spark(operator.position + Vector3(0, 1, 0), false)
+	gunplay.set_holstered(false)
+	controls.set_armed(true)
+	controls.toast("CRASHED")
+	enemies._hit_operator(enemies.hull_max * 0.9)
+
 func _send_jet() -> void:
-	var path := "res://models/fleet/vanguard-jet.glb"
+	var path := Rides.FLEET + jet_file()
 	if not ResourceLoader.exists(path):
 		return
 	var j := (load(path) as PackedScene).instantiate() as Node3D
@@ -737,7 +915,7 @@ func _send_jet() -> void:
 		box = b if first else box.merge(b)
 		first = false
 	if maxf(box.size.x, box.size.z) > 0.01:
-		j.scale = Vector3.ONE * (17.0 / maxf(box.size.x, box.size.z))
+		j.scale = Vector3.ONE * (19.0 / maxf(box.size.x, box.size.z))
 	var me := operator.position
 	var dir := Vector3(0, 0, -1) if _rng.randf() < 0.5 else Vector3(0, 0, 1)
 	var from := Vector3(me.x + _rng.randf_range(-20, 20), 45.0, me.z) - dir * 700.0
@@ -825,12 +1003,34 @@ func _process(dt: float) -> void:
 		if not e.target.alive() and e.target.down <= 0.0:
 			e.target.down = 1e9
 	var prompt := ""
-	if rides.driving():
+	if air.flying():
+		air.step(dt, operator, controls, obstacles, enemies.enemies, gunplay.spark, terrain)
+		if air.crashed:
+			_jet_down()
+		elif not air.airborne() and absf(air.state.speed) < 4.0:
+			prompt = "EXIT"
+			if controls.take_enter():
+				air.exit(operator, controls)
+				gunplay.set_holstered(false)
+				controls.set_armed(true)
+		else:
+			prompt = "UP TO CLIMB" if not air.airborne() and air.state.speed > 30.0 else ""
+	elif rides.driving():
 		rides.step(dt, operator, controls, enemies.enemies)
+		gunplay.ordnance.step(dt)
+		if rides.car != null and String(rides.car.node.get_meta("vehicle", "")) == "goliath-tank":
+			tank_gun.step(dt, rides.car.node, rides.car, cam, controls, gunplay.ordnance, obstacles, enemies.enemies)
+			if controls.cannon() and stars == 0 and not Army.enlisted(soldier) and operator.position.distance_to(Vector3(GATE_X, 0, GATE_Z)) < 420.0:
+				_raise(1, "Shots fired at a military installation")
+		if rides.car != null and rides.car.node.get_meta("minigun", false):
+			_minigun(dt)
+			if controls.cannon() and stars == 0 and not Army.enlisted(soldier) and operator.position.distance_to(Vector3(GATE_X, 0, GATE_Z)) < 420.0:
+				_raise(1, "Shots fired at a military installation")
 		if absf(rides.car.speed) < 4.0:
 			prompt = "EXIT"
 			if controls.take_enter():
 				rides.exit(operator, controls)
+				controls.set_armed_vehicle(false)
 				gunplay.set_holstered(false)
 				controls.set_armed(true)
 	else:
@@ -838,25 +1038,51 @@ func _process(dt: float) -> void:
 		if controls.take_next():
 			gunplay.next_weapon()
 		gunplay.step(dt, cam, controls.fire, controls.take_reload(), Vector2(operator.velocity.x, operator.velocity.z).length())
+		var jet := air.near(operator.position)
 		var rc := rides.near(operator.position)
-		if rc != null:
+		if jet != null:
+			prompt = "FLY"
+			if controls.take_enter():
+				# its parking box goes with it
+				if jet.has_meta("box"):
+					obstacles.erase(jet.get_meta("box"))
+					jet.remove_meta("box")
+				air.enter(jet, operator, controls)
+				gunplay.set_holstered(true)
+				controls.set_armed(false)
+				controls.fire = false
+				if Army.cleared(soldier, "jet"):
+					controls.toast("Signed out to %s · Kessler tower, you're cleared" % Army.title(soldier))
+				elif stars < 3:
+					_raise(3, "Military aircraft stolen" + (" · jets need the rank of Lieutenant" if Army.enlisted(soldier) else ""))
+		elif rc != null:
 			prompt = "DRIVE"
 			if controls.take_enter():
 				rides.enter(rc, operator, controls)
 				gunplay.set_holstered(true)
 				controls.set_armed(false)
+				var tank := String(rc.get_meta("vehicle", "")) == "goliath-tank" and tank_gun.arm(rc)
+				controls.set_armed_vehicle(bool(rc.get_meta("minigun", false)) or tank)
+				if tank and Army.cleared(soldier, "tank"):
+					controls.toast("Signed out to %s · the tank is yours" % Army.title(soldier))
+				elif tank and stars < 3:
+					_raise(3, "Main battle tank stolen" + (" · the tank needs the rank of Sergeant" if Army.enlisted(soldier) else ""))
 		elif operator.position.z > ROAD_END - 15.0:
 			prompt = "LEAVE FORT KESSLER"
 			if controls.take_enter():
 				closed.emit()
 				return
 		# a shot fired near the garrison: a star
-		if controls.fire and stars == 0 and operator.position.distance_to(Vector3(GATE_X, 0, GATE_Z)) < 420.0:
+		if controls.fire and stars == 0 and not Army.enlisted(soldier) and operator.position.distance_to(Vector3(GATE_X, 0, GATE_Z)) < 420.0:
 			_raise(1, "Shots fired at a military installation")
 	enemies.step(dt)
 	# the gate and the warning
 	var inside := inside_wire(operator.position)
-	if stars == 0:
+	if stars == 0 and Army.enlisted(soldier):
+		if inside and not _welcomed:
+			_welcomed = true
+			controls.toast("GATE · Welcome back, %s. Fort Kessler is yours to walk." % Army.title(soldier))
+	elif stars == 0:
 		if inside:
 			_warn += dt
 			if _warn > 0.2 and _warn - dt <= 0.2:

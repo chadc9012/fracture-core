@@ -292,6 +292,14 @@
 "_r"
 ]
 },
+"M01X_BRIDGE": {
+"speaker": "NOVA",
+"text": "Wait. A second surge. One point eight kilometres out. Brace—",
+"dur": 3.96,
+"variants": [
+""
+]
+},
 "M01_001": {
 "speaker": "NEWS",
 "text": "Good morning, Nexus City. Overnight, residents reported unusual lights over the harbor.",
@@ -4482,8 +4490,8 @@
 },
 "A02_005": {
 "speaker": "PLAYER",
-"text": "A what?",
-"dur": 0.79,
+"text": "Another one?",
+"dur": 1.04,
 "variants": [
 "_m",
 "_f",
@@ -23320,8 +23328,8 @@
 },
 "SE15_001": {
 "speaker": "RADIO FREE NEXUS",
-"text": "...water at the harbour... shelter at — ",
-"dur": 1.76,
+"text": "...water at the harbour... shelter at —",
+"dur": 1.7,
 "variants": [
 ""
 ]
@@ -24610,6 +24618,776 @@
 "_m",
 "_f",
 "_r"
+]
+},
+"SR01_001": {
+"speaker": "NOVA",
+"text": "The Frontier Defense Initiative is recruiting. Sergeant Imani asked for you by name.",
+"dur": 4.6,
+"variants": [
+""
+]
+},
+"SR01_002": {
+"speaker": "PLAYER",
+"text": "Recruiting me?",
+"dur": 1.08,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SR01_003": {
+"speaker": "NOVA",
+"text": "She says it's an offer, not an order. That's unusual for her.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"SR01_004": {
+"speaker": "SERGEANT IMANI",
+"text": "Operator. Sit. This won't take long, and you can say no.",
+"dur": 4.77,
+"variants": [
+""
+]
+},
+"SR01_005": {
+"speaker": "SERGEANT IMANI",
+"text": "You've been fighting for the Initiative for weeks without a rank, a number, or anyone obliged to come and get you when it goes wrong.",
+"dur": 8.44,
+"variants": [
+""
+]
+},
+"SR01_006": {
+"speaker": "SERGEANT IMANI",
+"text": "Sign, and that changes. You train at the Calibration Range, you serve out of Fort Kessler, and when you're pinned in a crater, a whole army comes looking.",
+"dur": 11.12,
+"variants": [
+""
+]
+},
+"SR01_007": {
+"speaker": "PLAYER",
+"text": "And when Voss gives an order I don't like?",
+"dur": 2.27,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SR01_008": {
+"speaker": "SERGEANT IMANI",
+"text": "Then you say so, to his face, the way I do. We're soldiers, not machines. That's the whole point of us.",
+"dur": 9.01,
+"variants": [
+""
+]
+},
+"SR01_009": {
+"speaker": "SERGEANT IMANI",
+"text": "The pay is fair. The coffee is terrible. The people are the best I've ever known.",
+"dur": 5.67,
+"variants": [
+""
+]
+},
+"SR01_010": {
+"speaker": "PLAYER",
+"text": "Where do I sign?",
+"dur": 1.16,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SR01_011": {
+"speaker": "SERGEANT IMANI",
+"text": "Bottom line. Print your name, and the name of whoever we should call.",
+"dur": 4.85,
+"variants": [
+""
+]
+},
+"SR01_012": {
+"speaker": "SERGEANT IMANI",
+"text": "Welcome to the Frontier Defense Initiative, Recruit. Report to Drill Sergeant Kovac at the Calibration Range. Don't be late. He takes it personally.",
+"dur": 11.63,
+"variants": [
+""
+]
+},
+"SR01_013": {
+"speaker": "NOVA",
+"text": "Congratulations. I've updated your records. You are now, legally, somebody's problem.",
+"dur": 4.68,
+"variants": [
+""
+]
+},
+"SR01_014": {
+"speaker": "PLAYER",
+"text": "Not today. I'm not ready to wear anyone's colours.",
+"dur": 2.92,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SR01_015": {
+"speaker": "SERGEANT IMANI",
+"text": "Fair. Better a straight no than a soldier who doesn't want to be here.",
+"dur": 5.0,
+"variants": [
+""
+]
+},
+"SR01_016": {
+"speaker": "SERGEANT IMANI",
+"text": "The desk isn't going anywhere. Neither am I. When you're ready, you know where to find me.",
+"dur": 5.79,
+"variants": [
+""
+]
+},
+"SR02_001": {
+"speaker": "NOVA",
+"text": "The Calibration Range. Recruits are already lined up. You're the only one who's been in a real fight.",
+"dur": 4.89,
+"variants": [
+""
+]
+},
+"SR02_002": {
+"speaker": "PRIVATE TEO MARSH",
+"text": "You're the operator, right? Teo Marsh. I'm from the Harbor District. I've never fired anything bigger than a flare gun.",
+"dur": 6.21,
+"variants": [
+""
+]
+},
+"SR02_003": {
+"speaker": "DRILL SERGEANT KOVAC",
+"text": "Recruits! I don't care what you did out there. In here you are all exactly as useless as each other.",
+"dur": 6.03,
+"variants": [
+""
+]
+},
+"SR02_004": {
+"speaker": "DRILL SERGEANT KOVAC",
+"text": "Operator. I've read your file. Impressive. It means nothing on my range. You'll learn our way, then you can do it your way.",
+"dur": 7.25,
+"variants": [
+""
+]
+},
+"SR02_005": {
+"speaker": "DRILL SERGEANT KOVAC",
+"text": "Live-fire course. Targets pop, you put them down. Miss and the whole squad runs it again.",
+"dur": 6.34,
+"variants": [
+""
+]
+},
+"SR02_006": {
+"speaker": "PRIVATE TEO MARSH",
+"text": "No pressure, then.",
+"dur": 1.17,
+"variants": [
+""
+]
+},
+"SR02_007": {
+"speaker": "DRILL SERGEANT KOVAC",
+"text": "Course is hot! Move like you mean it! Short bursts, check your corners, call your reloads!",
+"dur": 5.02,
+"variants": [
+""
+]
+},
+"SR02_008": {
+"speaker": "PRIVATE TEO MARSH",
+"text": "Reloading! Is that how you say it? Reloading!",
+"dur": 2.83,
+"variants": [
+""
+]
+},
+"SR02_009": {
+"speaker": "DRILL SERGEANT KOVAC",
+"text": "Adequate. Marsh, you shot a target that was already down. Twice.",
+"dur": 4.09,
+"variants": [
+""
+]
+},
+"SR02_010": {
+"speaker": "PRIVATE TEO MARSH",
+"text": "It looked like it was getting up, Sergeant.",
+"dur": 1.9,
+"variants": [
+""
+]
+},
+"SR02_011": {
+"speaker": "DRILL SERGEANT KOVAC",
+"text": "...Good instinct. Bad aim. We'll fix the aim.",
+"dur": 2.91,
+"variants": [
+""
+]
+},
+"SR02_012": {
+"speaker": "DRILL SERGEANT KOVAC",
+"text": "Night exercise. The rift-runners from the old quarry come out after dark. Tonight that's not a drill.",
+"dur": 6.02,
+"variants": [
+""
+]
+},
+"SR02_013": {
+"speaker": "DRILL SERGEANT KOVAC",
+"text": "Hold the line until dawn. Nobody goes home alone.",
+"dur": 3.54,
+"variants": [
+""
+]
+},
+"SR02_014": {
+"speaker": "PRIVATE TEO MARSH",
+"text": "Sergeant, is it supposed to be this many?",
+"dur": 2.21,
+"variants": [
+""
+]
+},
+"SR02_015": {
+"speaker": "DRILL SERGEANT KOVAC",
+"text": "No, Marsh. Shoot faster.",
+"dur": 2.11,
+"variants": [
+""
+]
+},
+"SR02_016": {
+"speaker": "DRILL SERGEANT KOVAC",
+"text": "Dawn. Everybody's breathing. That's a pass.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"SR02_017": {
+"speaker": "DRILL SERGEANT KOVAC",
+"text": "Fall in. Uniforms and tags from the quartermaster. You graduate at noon.",
+"dur": 4.73,
+"variants": [
+""
+]
+},
+"SR02_018": {
+"speaker": "DRILL SERGEANT KOVAC",
+"text": "Private. Of everyone I've trained, you're the one I worried about least, and that worries me. Don't get comfortable.",
+"dur": 5.43,
+"variants": [
+""
+]
+},
+"SR02_019": {
+"speaker": "PRIVATE TEO MARSH",
+"text": "We made it. We actually made it. My mum's going to cry.",
+"dur": 3.49,
+"variants": [
+""
+]
+},
+"SR02_020": {
+"speaker": "MILITARY RADIO",
+"text": "All new privates, report to Fort Kessler for assignment. Colonel Asher commanding.",
+"dur": 4.49,
+"variants": [
+""
+]
+},
+"SR03_001": {
+"speaker": "NOVA",
+"text": "Colonel Asher commands Fort Kessler. She came out to the forward outpost to brief your patrol herself.",
+"dur": 4.85,
+"variants": [
+""
+]
+},
+"SR03_002": {
+"speaker": "COLONEL ASHER",
+"text": "Private. Marsh. You're both mine now. Welcome to the Wastelands.",
+"dur": 4.51,
+"variants": [
+""
+]
+},
+"SR03_003": {
+"speaker": "COLONEL ASHER",
+"text": "The Old Highway carries every crate that keeps Fort Kessler fed. Raiders out of the camps have cut it three times this month.",
+"dur": 8.03,
+"variants": [
+""
+]
+},
+"SR03_004": {
+"speaker": "COLONEL ASHER",
+"text": "Patrol the road. Find where they're hitting us from. If they shoot, you shoot back. If they run, let them; I want them scared, not martyred.",
+"dur": 8.19,
+"variants": [
+""
+]
+},
+"SR03_005": {
+"speaker": "PRIVATE TEO MARSH",
+"text": "Ma'am, how many raiders are we talking?",
+"dur": 2.28,
+"variants": [
+""
+]
+},
+"SR03_006": {
+"speaker": "COLONEL ASHER",
+"text": "Enough that I'm sending the operator with you, Marsh.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"SR03_007": {
+"speaker": "PRIVATE TEO MARSH",
+"text": "Big sky out here. Nothing to hide behind. I don't like it.",
+"dur": 3.51,
+"variants": [
+""
+]
+},
+"SR03_008": {
+"speaker": "NOVA",
+"text": "Burned-out trucks ahead. Fresh tracks leading off toward the raider camps.",
+"dur": 3.89,
+"variants": [
+""
+]
+},
+"SR03_009": {
+"speaker": "NOVA",
+"text": "Three of the convoy's trucks. Emptied. The tracks go north.",
+"dur": 3.33,
+"variants": [
+""
+]
+},
+"SR03_010": {
+"speaker": "PRIVATE TEO MARSH",
+"text": "They took the medical crates too. Who steals medicine?",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"SR03_011": {
+"speaker": "PLAYER",
+"text": "Somebody who needs it. Or somebody who sells it.",
+"dur": 2.7,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SR03_012": {
+"speaker": "MILITARY RADIO",
+"text": "Patrol, Kessler. You're cleared to engage. Bring the crates home if you can.",
+"dur": 4.04,
+"variants": [
+""
+]
+},
+"SR03_013": {
+"speaker": "PRIVATE TEO MARSH",
+"text": "Contact! Contact left! I said it right, didn't I?",
+"dur": 3.39,
+"variants": [
+""
+]
+},
+"SR03_014": {
+"speaker": "PRIVATE TEO MARSH",
+"text": "They're running. They're actually running.",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"SR03_015": {
+"speaker": "NOVA",
+"text": "The medical crates are here. Unopened. They hadn't found a buyer yet.",
+"dur": 3.72,
+"variants": [
+""
+]
+},
+"SR03_016": {
+"speaker": "COLONEL ASHER",
+"text": "Good work, both of you. Crates home, nobody lost. That's how I like my patrols.",
+"dur": 5.42,
+"variants": [
+""
+]
+},
+"SR03_017": {
+"speaker": "COLONEL ASHER",
+"text": "Private, you're a Corporal now. Marsh is yours. Bring him back every time.",
+"dur": 4.56,
+"variants": [
+""
+]
+},
+"SR04_001": {
+"speaker": "MILITARY RADIO",
+"text": "All units, all units. Fracture surge, inbound from the Crater. Grid-Iron checkpoint is the only thing between it and the refugee road.",
+"dur": 7.48,
+"variants": [
+""
+]
+},
+"SR04_002": {
+"speaker": "COLONEL ASHER",
+"text": "Corporal, the checkpoint's yours. Three squads, two hundred refugees behind you, and no tank until the surge is past.",
+"dur": 7.8,
+"variants": [
+""
+]
+},
+"SR04_003": {
+"speaker": "PLAYER",
+"text": "How long?",
+"dur": 0.77,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SR04_004": {
+"speaker": "COLONEL ASHER",
+"text": "Long enough that I'm not going to say it out loud.",
+"dur": 2.64,
+"variants": [
+""
+]
+},
+"SR04_005": {
+"speaker": "PRIVATE TEO MARSH",
+"text": "Corporal? The refugees are asking if they should keep walking or stay put.",
+"dur": 3.98,
+"variants": [
+""
+]
+},
+"SR04_006": {
+"speaker": "PLAYER",
+"text": "Keep walking. We'll stay put.",
+"dur": 1.85,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SR04_007": {
+"speaker": "NOVA",
+"text": "Here it comes. The air's bending. Things are coming through the bend.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"SR04_008": {
+"speaker": "PRIVATE TEO MARSH",
+"text": "Squads are set! Everyone's looking at you, Corporal!",
+"dur": 2.81,
+"variants": [
+""
+]
+},
+"SR04_009": {
+"speaker": "NOVA",
+"text": "The surge is breaking up. The bend is closing.",
+"dur": 2.59,
+"variants": [
+""
+]
+},
+"SR04_010": {
+"speaker": "PRIVATE TEO MARSH",
+"text": "Is that it? Is it over? Everyone's still here. Everyone's still here!",
+"dur": 4.26,
+"variants": [
+""
+]
+},
+"SR04_011": {
+"speaker": "COLONEL ASHER",
+"text": "Checkpoint, Kessler. The refugee road is clear. All two hundred.",
+"dur": 4.77,
+"variants": [
+""
+]
+},
+"SR04_012": {
+"speaker": "COLONEL ASHER",
+"text": "Sergeant. That's your rank now, and the tank in my motor pool is yours to sign out. Try to bring it back with paint on it.",
+"dur": 6.79,
+"variants": [
+""
+]
+},
+"SR05_001": {
+"speaker": "MILITARY RADIO",
+"text": "Mayday, mayday, Kessler Two-One is down near the Crater, I can't feel my leg, I've got company coming...",
+"dur": 6.61,
+"variants": [
+""
+]
+},
+"SR05_002": {
+"speaker": "COLONEL ASHER",
+"text": "That's Lieutenant Reyes. Best pilot I have. Sergeant, go and get her.",
+"dur": 5.05,
+"variants": [
+""
+]
+},
+"SR05_003": {
+"speaker": "PRIVATE TEO MARSH",
+"text": "Sergeant, I'm coming with you. Don't argue.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"SR05_004": {
+"speaker": "NOVA",
+"text": "Wreckage. And a lot of tracks circling it.",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"SR05_005": {
+"speaker": "LIEUTENANT REYES",
+"text": "Took you long enough. They've been circling for an hour. They know I'm out of rounds.",
+"dur": 3.93,
+"variants": [
+""
+]
+},
+"SR05_006": {
+"speaker": "LIEUTENANT REYES",
+"text": "Here they come. Give me a sidearm, I can still shoot sitting down.",
+"dur": 4.09,
+"variants": [
+""
+]
+},
+"SR05_007": {
+"speaker": "PRIVATE TEO MARSH",
+"text": "Ma'am, here. It's loaded. I checked twice.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"SR05_008": {
+"speaker": "LIEUTENANT REYES",
+"text": "Good shooting. Both of you. Now somebody carry me, I've done enough walking for one war.",
+"dur": 4.95,
+"variants": [
+""
+]
+},
+"SR05_009": {
+"speaker": "LIEUTENANT REYES",
+"text": "You know what I miss? Flying. Not the crash. The flying.",
+"dur": 3.83,
+"variants": [
+""
+]
+},
+"SR05_010": {
+"speaker": "PLAYER",
+"text": "You'll be back up there.",
+"dur": 1.19,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SR05_011": {
+"speaker": "LIEUTENANT REYES",
+"text": "You too, Sergeant, if I have anything to do with it.",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"SR05_012": {
+"speaker": "COLONEL ASHER",
+"text": "Reyes is in surgery. She'll fly again. She's already arguing with the surgeons, which is a good sign.",
+"dur": 6.85,
+"variants": [
+""
+]
+},
+"SR05_013": {
+"speaker": "COLONEL ASHER",
+"text": "She also filed a recommendation. It's for you. Lieutenant.",
+"dur": 4.64,
+"variants": [
+""
+]
+},
+"SR05_014": {
+"speaker": "LIEUTENANT REYES",
+"text": "I told her you'd be wasted on the ground. The jets at Kessler will answer to you now. Bring one back in one piece. Unlike me.",
+"dur": 6.56,
+"variants": [
+""
+]
+},
+"SR06_001": {
+"speaker": "NOVA",
+"text": "The raiders have rebuilt. They've found a war-machine in the old military salvage and they've given it a crew.",
+"dur": 5.09,
+"variants": [
+""
+]
+},
+"SR06_002": {
+"speaker": "COLONEL ASHER",
+"text": "Lieutenant, they're dug in at the Hollow Crown with something that used to be ours. A siege-frame, the old Iron-Breaker pattern.",
+"dur": 9.28,
+"variants": [
+""
+]
+},
+"SR06_003": {
+"speaker": "COLONEL ASHER",
+"text": "You're leading the assault. Not following, leading. Corporal Marsh is your second.",
+"dur": 4.88,
+"variants": [
+""
+]
+},
+"SR06_004": {
+"speaker": "PRIVATE TEO MARSH",
+"text": "Corporal? Me? Since when?",
+"dur": 2.27,
+"variants": [
+""
+]
+},
+"SR06_005": {
+"speaker": "COLONEL ASHER",
+"text": "Since your lieutenant put the paperwork in a week ago. Try to look less surprised in front of the troops.",
+"dur": 5.6,
+"variants": [
+""
+]
+},
+"SR06_006": {
+"speaker": "PRIVATE TEO MARSH",
+"text": "Company's in position, Lieutenant. Your call.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"SR06_007": {
+"speaker": "PLAYER",
+"text": "On me. Nobody gets left behind.",
+"dur": 2.35,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SR06_008": {
+"speaker": "NOVA",
+"text": "The defenders are breaking. The siege-frame is powering up.",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"SR06_009": {
+"speaker": "PRIVATE TEO MARSH",
+"text": "That's not a machine, that's a building with legs!",
+"dur": 2.32,
+"variants": [
+""
+]
+},
+"SR06_010": {
+"speaker": "NOVA",
+"text": "Old Initiative armour. Its joints were always the weak point. Some things never change.",
+"dur": 4.56,
+"variants": [
+""
+]
+},
+"SR06_011": {
+"speaker": "PRIVATE TEO MARSH",
+"text": "It's down! Company, it's down!",
+"dur": 2.11,
+"variants": [
+""
+]
+},
+"SR06_012": {
+"speaker": "COLONEL ASHER",
+"text": "Hollow Crown is ours. No dead. I've stopped being surprised by you, which surprises me.",
+"dur": 6.1,
+"variants": [
+""
+]
+},
+"SR06_013": {
+"speaker": "COLONEL ASHER",
+"text": "Captain. It suits you. Fort Kessler is as much yours as mine now.",
+"dur": 4.27,
+"variants": [
+""
+]
+},
+"SR06_014": {
+"speaker": "SERGEANT IMANI",
+"text": "Told you the coffee was terrible. Told you the people were worth it. Congratulations, Captain.",
+"dur": 6.45,
+"variants": [
+""
+]
+},
+"SR06_015": {
+"speaker": "PRIVATE TEO MARSH",
+"text": "Captain. Captain! My mum's going to cry again.",
+"dur": 2.98,
+"variants": [
+""
 ]
 },
 "U01_001": {
@@ -27416,6 +28194,150 @@
 "speaker": "MARSHAL DRAEV",
 "text": "Operator, my lookouts say the complex went quiet. You did it. Bring back some of that alloy, would you. We've earned it.",
 "dur": 6.9,
+"variants": [
+""
+]
+},
+"FD_001": {
+"speaker": "NOVA",
+"text": "Past the city limits the Verdant Forest is fractured too — its wildlife corrupted, aggressive, and drawn to you specifically.",
+"dur": 6.29,
+"variants": [
+""
+]
+},
+"FD_002": {
+"speaker": "NOVA",
+"text": "The signal isn't natural. Something built it, and it wants you to find the source.",
+"dur": 4.19,
+"variants": [
+""
+]
+},
+"FD_003": {
+"speaker": "NOVA",
+"text": "The treeline ends where the fog begins — the Shrouded Swamps, the forest's corrupted twin.",
+"dur": 5.0,
+"variants": [
+""
+]
+},
+"FD_004": {
+"speaker": "NOVA",
+"text": "Bio-tech mutation thick enough to breathe. Something in the reeds is watching you cross.",
+"dur": 4.41,
+"variants": [
+""
+]
+},
+"FD_005": {
+"speaker": "NOVA",
+"text": "Neon City: the Syndicate's corporate war-machine, sold as civilization. You just tripped a wire.",
+"dur": 5.46,
+"variants": [
+""
+]
+},
+"FD_006": {
+"speaker": "NOVA",
+"text": "Full lockdown. Every drone in the district is hunting one signature — a Resonant Carrier. You.",
+"dur": 5.19,
+"variants": [
+""
+]
+},
+"FD_007": {
+"speaker": "NOVA",
+"text": "Massive life-form on the long-range scan. Thermal reading is impossible. It appears to be burning without consuming oxygen.",
+"dur": 7.0,
+"variants": [
+""
+]
+},
+"FD_008": {
+"speaker": "NOVA",
+"text": "That was not a Fracture creature. It can wait. The signal from the source points deeper into the forest: Eldergrove.",
+"dur": 6.2,
+"variants": [
+""
+]
+},
+"FD_009": {
+"speaker": "NOVA",
+"text": "Hold out until the fog thins, then find the Drowned Relay. It is what the signal was feeding.",
+"dur": 4.39,
+"variants": [
+""
+]
+},
+"FD_010": {
+"speaker": "NOVA",
+"text": "The Blackout Protocol terminal is in the Underlink. Stay on it while I pull the archive — the district will notice.",
+"dur": 6.07,
+"variants": [
+""
+]
+},
+"FD_011": {
+"speaker": "NOVA",
+"text": "The Stitched Neon Core is ahead. Hold the breach through the lockdown; something older than the Syndicate is waiting behind it.",
+"dur": 5.63,
+"variants": [
+""
+]
+},
+"FD_012": {
+"speaker": "NOVA",
+"text": "Archive open. One file survived the purge: a research log, stamped World Anchor Project.",
+"dur": 5.57,
+"variants": [
+""
+]
+},
+"FD_013": {
+"speaker": "NOVA",
+"text": "So the Fracture was anchored on purpose. Somebody built the thing that broke the world.",
+"dur": 4.28,
+"variants": [
+""
+]
+},
+"FD_014": {
+"speaker": "NOVA",
+"text": "Core open. There is a recording wired into it — Vanguard, old. Serik Vale.",
+"dur": 4.35,
+"variants": [
+""
+]
+},
+"FD_015": {
+"speaker": "NOVA",
+"text": "Something under the core just powered up. The lockdown has a warden, and it has your signature.",
+"dur": 4.34,
+"variants": [
+""
+]
+},
+"FD_016": {
+"speaker": "NOVA",
+"text": "It is calling every drone in the district. Break the frame and the lockdown dies with it.",
+"dur": 4.25,
+"variants": [
+""
+]
+},
+"FD_017": {
+"speaker": "NOVA",
+"text": "Frame down. The lockdown is losing the thread — drones are dropping out of the hunt one by one.",
+"dur": 4.74,
+"variants": [
+""
+]
+},
+"FD_018": {
+"speaker": "NOVA",
+"text": "Neon City just forgot your signature. Let us not give it a reason to remember.",
+"dur": 4.11,
 "variants": [
 ""
 ]
@@ -32502,8 +33424,8 @@
 },
 "P_rook_news_unbound": {
 "speaker": "MECHANIC ROOK",
-"text": "Vyrak's been circling the garage. It knows something about your companion. It won't say. Dragons.",
-"dur": 5.29,
+"text": "Your companion talked to my truck's radio last night. Fixed a fault I've chased for a year. Didn't ask. Didn't say thanks.",
+"dur": 6.28,
 "variants": [
 ""
 ]
@@ -32606,8 +33528,8 @@
 },
 "P_zahra_news_unbound": {
 "speaker": "ZAHRA HADDAD",
-"text": "Vyrak says your companion is old. Dragons don't say old lightly.",
-"dur": 3.83,
+"text": "Old traders say your companion is older than the Fracture. Out here, old things that still work are worth more than water.",
+"dur": 6.04,
 "variants": [
 ""
 ]
@@ -34217,6 +35139,7 @@
 "NOVA|Every city on this world woke up somewhere new this morning.": "M01X_WORLD_1",
 "NOVA|Nexus was only the first to notice.": "M01X_WORLD_2",
 "PLAYER|Then we'd better find out where we are.": "M01X_WORLD_3",
+"NOVA|Wait. A second surge. One point eight kilometres out. Brace—": "M01X_BRIDGE",
 "NEWS|Good morning, Nexus City. Overnight, residents reported unusual lights over the harbor.": "M01_001",
 "PLAYER|Another ordinary morning. That would be nice.": "M01_002",
 "NEWS|Officials say there is no cause for alarm—": "M01_003",
@@ -34702,7 +35625,7 @@
 "NOVA|Your biometric readings are unstable. Please respond.": "A02_002",
 "PLAYER|What the hell happened?": "A02_003",
 "NOVA|A Fracture event has occurred approximately 1.8 kilometres from your current position.": "A02_004",
-"PLAYER|A what?": "A02_005",
+"PLAYER|Another one?": "A02_005",
 "NOVA|I am detecting an anomalous energy signature across the entire city.": "A02_006",
 "PLAYER|People are still inside those buildings!": "A02_007",
 "NOVA|Correct. Approximately 340 civilians remain inside the immediate danger zone.": "A02_008",
@@ -36870,7 +37793,7 @@
 "PLAYER|It's one of them. Welcome.": "SE14_003",
 "CIVILIAN|We didn't know if anyone would be on this side.": "SE14_004",
 "NOVA|There always will be, now. That's what kept means.": "SE14_005",
-"RADIO FREE NEXUS|...water at the harbour... shelter at — ": "SE15_001",
+"RADIO FREE NEXUS|...water at the harbour... shelter at —": "SE15_001",
 "NOVA|The broadcast cut out. All three relays. Something is sitting on them.": "SE15_002",
 "RADIO FREE NEXUS|...sorry about that, Nexus. A little technical difficulty with a very large bird. We're back. You're not alone.": "SE15_003",
 "ELDER MAREN|Every tree flowered at dawn. All of them. Even the dead ones.": "SE16_001",
@@ -37022,6 +37945,99 @@
 "RANGER|The herd's through. Thank you.": "SE12_005",
 "NOVA|There are calves. Hundreds. Walking north.": "SE12_006",
 "PLAYER|Good luck to them.": "SE12_007",
+"NOVA|The Frontier Defense Initiative is recruiting. Sergeant Imani asked for you by name.": "SR01_001",
+"PLAYER|Recruiting me?": "SR01_002",
+"NOVA|She says it's an offer, not an order. That's unusual for her.": "SR01_003",
+"SERGEANT IMANI|Operator. Sit. This won't take long, and you can say no.": "SR01_004",
+"SERGEANT IMANI|You've been fighting for the Initiative for weeks without a rank, a number, or anyone obliged to come and get you when it goes wrong.": "SR01_005",
+"SERGEANT IMANI|Sign, and that changes. You train at the Calibration Range, you serve out of Fort Kessler, and when you're pinned in a crater, a whole army comes looking.": "SR01_006",
+"PLAYER|And when Voss gives an order I don't like?": "SR01_007",
+"SERGEANT IMANI|Then you say so, to his face, the way I do. We're soldiers, not machines. That's the whole point of us.": "SR01_008",
+"SERGEANT IMANI|The pay is fair. The coffee is terrible. The people are the best I've ever known.": "SR01_009",
+"PLAYER|Where do I sign?": "SR01_010",
+"SERGEANT IMANI|Bottom line. Print your name, and the name of whoever we should call.": "SR01_011",
+"SERGEANT IMANI|Welcome to the Frontier Defense Initiative, Recruit. Report to Drill Sergeant Kovac at the Calibration Range. Don't be late. He takes it personally.": "SR01_012",
+"NOVA|Congratulations. I've updated your records. You are now, legally, somebody's problem.": "SR01_013",
+"PLAYER|Not today. I'm not ready to wear anyone's colours.": "SR01_014",
+"SERGEANT IMANI|Fair. Better a straight no than a soldier who doesn't want to be here.": "SR01_015",
+"SERGEANT IMANI|The desk isn't going anywhere. Neither am I. When you're ready, you know where to find me.": "SR01_016",
+"NOVA|The Calibration Range. Recruits are already lined up. You're the only one who's been in a real fight.": "SR02_001",
+"PRIVATE TEO MARSH|You're the operator, right? Teo Marsh. I'm from the Harbor District. I've never fired anything bigger than a flare gun.": "SR02_002",
+"DRILL SERGEANT KOVAC|Recruits! I don't care what you did out there. In here you are all exactly as useless as each other.": "SR02_003",
+"DRILL SERGEANT KOVAC|Operator. I've read your file. Impressive. It means nothing on my range. You'll learn our way, then you can do it your way.": "SR02_004",
+"DRILL SERGEANT KOVAC|Live-fire course. Targets pop, you put them down. Miss and the whole squad runs it again.": "SR02_005",
+"PRIVATE TEO MARSH|No pressure, then.": "SR02_006",
+"DRILL SERGEANT KOVAC|Course is hot! Move like you mean it! Short bursts, check your corners, call your reloads!": "SR02_007",
+"PRIVATE TEO MARSH|Reloading! Is that how you say it? Reloading!": "SR02_008",
+"DRILL SERGEANT KOVAC|Adequate. Marsh, you shot a target that was already down. Twice.": "SR02_009",
+"PRIVATE TEO MARSH|It looked like it was getting up, Sergeant.": "SR02_010",
+"DRILL SERGEANT KOVAC|...Good instinct. Bad aim. We'll fix the aim.": "SR02_011",
+"DRILL SERGEANT KOVAC|Night exercise. The rift-runners from the old quarry come out after dark. Tonight that's not a drill.": "SR02_012",
+"DRILL SERGEANT KOVAC|Hold the line until dawn. Nobody goes home alone.": "SR02_013",
+"PRIVATE TEO MARSH|Sergeant, is it supposed to be this many?": "SR02_014",
+"DRILL SERGEANT KOVAC|No, Marsh. Shoot faster.": "SR02_015",
+"DRILL SERGEANT KOVAC|Dawn. Everybody's breathing. That's a pass.": "SR02_016",
+"DRILL SERGEANT KOVAC|Fall in. Uniforms and tags from the quartermaster. You graduate at noon.": "SR02_017",
+"DRILL SERGEANT KOVAC|Private. Of everyone I've trained, you're the one I worried about least, and that worries me. Don't get comfortable.": "SR02_018",
+"PRIVATE TEO MARSH|We made it. We actually made it. My mum's going to cry.": "SR02_019",
+"MILITARY RADIO|All new privates, report to Fort Kessler for assignment. Colonel Asher commanding.": "SR02_020",
+"NOVA|Colonel Asher commands Fort Kessler. She came out to the forward outpost to brief your patrol herself.": "SR03_001",
+"COLONEL ASHER|Private. Marsh. You're both mine now. Welcome to the Wastelands.": "SR03_002",
+"COLONEL ASHER|The Old Highway carries every crate that keeps Fort Kessler fed. Raiders out of the camps have cut it three times this month.": "SR03_003",
+"COLONEL ASHER|Patrol the road. Find where they're hitting us from. If they shoot, you shoot back. If they run, let them; I want them scared, not martyred.": "SR03_004",
+"PRIVATE TEO MARSH|Ma'am, how many raiders are we talking?": "SR03_005",
+"COLONEL ASHER|Enough that I'm sending the operator with you, Marsh.": "SR03_006",
+"PRIVATE TEO MARSH|Big sky out here. Nothing to hide behind. I don't like it.": "SR03_007",
+"NOVA|Burned-out trucks ahead. Fresh tracks leading off toward the raider camps.": "SR03_008",
+"NOVA|Three of the convoy's trucks. Emptied. The tracks go north.": "SR03_009",
+"PRIVATE TEO MARSH|They took the medical crates too. Who steals medicine?": "SR03_010",
+"PLAYER|Somebody who needs it. Or somebody who sells it.": "SR03_011",
+"MILITARY RADIO|Patrol, Kessler. You're cleared to engage. Bring the crates home if you can.": "SR03_012",
+"PRIVATE TEO MARSH|Contact! Contact left! I said it right, didn't I?": "SR03_013",
+"PRIVATE TEO MARSH|They're running. They're actually running.": "SR03_014",
+"NOVA|The medical crates are here. Unopened. They hadn't found a buyer yet.": "SR03_015",
+"COLONEL ASHER|Good work, both of you. Crates home, nobody lost. That's how I like my patrols.": "SR03_016",
+"COLONEL ASHER|Private, you're a Corporal now. Marsh is yours. Bring him back every time.": "SR03_017",
+"MILITARY RADIO|All units, all units. Fracture surge, inbound from the Crater. Grid-Iron checkpoint is the only thing between it and the refugee road.": "SR04_001",
+"COLONEL ASHER|Corporal, the checkpoint's yours. Three squads, two hundred refugees behind you, and no tank until the surge is past.": "SR04_002",
+"COLONEL ASHER|Long enough that I'm not going to say it out loud.": "SR04_004",
+"PRIVATE TEO MARSH|Corporal? The refugees are asking if they should keep walking or stay put.": "SR04_005",
+"PLAYER|Keep walking. We'll stay put.": "SR04_006",
+"NOVA|Here it comes. The air's bending. Things are coming through the bend.": "SR04_007",
+"PRIVATE TEO MARSH|Squads are set! Everyone's looking at you, Corporal!": "SR04_008",
+"NOVA|The surge is breaking up. The bend is closing.": "SR04_009",
+"PRIVATE TEO MARSH|Is that it? Is it over? Everyone's still here. Everyone's still here!": "SR04_010",
+"COLONEL ASHER|Checkpoint, Kessler. The refugee road is clear. All two hundred.": "SR04_011",
+"COLONEL ASHER|Sergeant. That's your rank now, and the tank in my motor pool is yours to sign out. Try to bring it back with paint on it.": "SR04_012",
+"MILITARY RADIO|Mayday, mayday, Kessler Two-One is down near the Crater, I can't feel my leg, I've got company coming...": "SR05_001",
+"COLONEL ASHER|That's Lieutenant Reyes. Best pilot I have. Sergeant, go and get her.": "SR05_002",
+"PRIVATE TEO MARSH|Sergeant, I'm coming with you. Don't argue.": "SR05_003",
+"NOVA|Wreckage. And a lot of tracks circling it.": "SR05_004",
+"LIEUTENANT REYES|Took you long enough. They've been circling for an hour. They know I'm out of rounds.": "SR05_005",
+"LIEUTENANT REYES|Here they come. Give me a sidearm, I can still shoot sitting down.": "SR05_006",
+"PRIVATE TEO MARSH|Ma'am, here. It's loaded. I checked twice.": "SR05_007",
+"LIEUTENANT REYES|Good shooting. Both of you. Now somebody carry me, I've done enough walking for one war.": "SR05_008",
+"LIEUTENANT REYES|You know what I miss? Flying. Not the crash. The flying.": "SR05_009",
+"PLAYER|You'll be back up there.": "SR05_010",
+"LIEUTENANT REYES|You too, Sergeant, if I have anything to do with it.": "SR05_011",
+"COLONEL ASHER|Reyes is in surgery. She'll fly again. She's already arguing with the surgeons, which is a good sign.": "SR05_012",
+"COLONEL ASHER|She also filed a recommendation. It's for you. Lieutenant.": "SR05_013",
+"LIEUTENANT REYES|I told her you'd be wasted on the ground. The jets at Kessler will answer to you now. Bring one back in one piece. Unlike me.": "SR05_014",
+"NOVA|The raiders have rebuilt. They've found a war-machine in the old military salvage and they've given it a crew.": "SR06_001",
+"COLONEL ASHER|Lieutenant, they're dug in at the Hollow Crown with something that used to be ours. A siege-frame, the old Iron-Breaker pattern.": "SR06_002",
+"COLONEL ASHER|You're leading the assault. Not following, leading. Corporal Marsh is your second.": "SR06_003",
+"PRIVATE TEO MARSH|Corporal? Me? Since when?": "SR06_004",
+"COLONEL ASHER|Since your lieutenant put the paperwork in a week ago. Try to look less surprised in front of the troops.": "SR06_005",
+"PRIVATE TEO MARSH|Company's in position, Lieutenant. Your call.": "SR06_006",
+"PLAYER|On me. Nobody gets left behind.": "SR06_007",
+"NOVA|The defenders are breaking. The siege-frame is powering up.": "SR06_008",
+"PRIVATE TEO MARSH|That's not a machine, that's a building with legs!": "SR06_009",
+"NOVA|Old Initiative armour. Its joints were always the weak point. Some things never change.": "SR06_010",
+"PRIVATE TEO MARSH|It's down! Company, it's down!": "SR06_011",
+"COLONEL ASHER|Hollow Crown is ours. No dead. I've stopped being surprised by you, which surprises me.": "SR06_012",
+"COLONEL ASHER|Captain. It suits you. Fort Kessler is as much yours as mine now.": "SR06_013",
+"SERGEANT IMANI|Told you the coffee was terrible. Told you the people were worth it. Congratulations, Captain.": "SR06_014",
+"PRIVATE TEO MARSH|Captain. Captain! My mum's going to cry again.": "SR06_015",
 "NOVA|Idris Bello. Solar engineer. He's the one who noticed the noon loss.": "U01_001",
 "IDRIS BELLO|You came. Good. Look at this graph. Every day at noon, a dip. Same shape, to the second.": "U01_002",
 "PLAYER|Weather?": "U01_003",
@@ -37356,6 +38372,24 @@
 "THE IRON BEHEMOTH|ACKNOWLEDGED.": "U18_015",
 "NOVA|It shut itself off. It accepted the order.": "U18_016",
 "MARSHAL DRAEV|Operator, my lookouts say the complex went quiet. You did it. Bring back some of that alloy, would you. We've earned it.": "U18_017",
+"NOVA|Past the city limits the Verdant Forest is fractured too — its wildlife corrupted, aggressive, and drawn to you specifically.": "FD_001",
+"NOVA|The signal isn't natural. Something built it, and it wants you to find the source.": "FD_002",
+"NOVA|The treeline ends where the fog begins — the Shrouded Swamps, the forest's corrupted twin.": "FD_003",
+"NOVA|Bio-tech mutation thick enough to breathe. Something in the reeds is watching you cross.": "FD_004",
+"NOVA|Neon City: the Syndicate's corporate war-machine, sold as civilization. You just tripped a wire.": "FD_005",
+"NOVA|Full lockdown. Every drone in the district is hunting one signature — a Resonant Carrier. You.": "FD_006",
+"NOVA|Massive life-form on the long-range scan. Thermal reading is impossible. It appears to be burning without consuming oxygen.": "FD_007",
+"NOVA|That was not a Fracture creature. It can wait. The signal from the source points deeper into the forest: Eldergrove.": "FD_008",
+"NOVA|Hold out until the fog thins, then find the Drowned Relay. It is what the signal was feeding.": "FD_009",
+"NOVA|The Blackout Protocol terminal is in the Underlink. Stay on it while I pull the archive — the district will notice.": "FD_010",
+"NOVA|The Stitched Neon Core is ahead. Hold the breach through the lockdown; something older than the Syndicate is waiting behind it.": "FD_011",
+"NOVA|Archive open. One file survived the purge: a research log, stamped World Anchor Project.": "FD_012",
+"NOVA|So the Fracture was anchored on purpose. Somebody built the thing that broke the world.": "FD_013",
+"NOVA|Core open. There is a recording wired into it — Vanguard, old. Serik Vale.": "FD_014",
+"NOVA|Something under the core just powered up. The lockdown has a warden, and it has your signature.": "FD_015",
+"NOVA|It is calling every drone in the district. Break the frame and the lockdown dies with it.": "FD_016",
+"NOVA|Frame down. The lockdown is losing the thread — drones are dropping out of the hunt one by one.": "FD_017",
+"NOVA|Neon City just forgot your signature. Let us not give it a reason to remember.": "FD_018",
 "ROSA DELGADO|The morning it happened I was steaming milk. The jug just… kept steaming, no heat under it. I still have the jug.": "P_rosa_fracture_1",
 "ROSA DELGADO|Everyone's got a Fracture story. Mine is boring and I'd like to keep it that way.": "P_rosa_fracture_2",
 "ROSA DELGADO|Best corner in Nexus. Sun till two, shade after, and the monorail doesn't rattle the cups any more.": "P_rosa_place_1",
@@ -37988,7 +39022,7 @@
 "MECHANIC ROOK|Raiders hit a convoy past the mesas. The storm got them first. The storm's on nobody's side.": "P_rook_news_start",
 "MECHANIC ROOK|A Nexus captain wants trucks that'll cross the dunes. I told her the trucks are fine. The drivers aren't.": "P_rook_news_allied",
 "MECHANIC ROOK|News from the cities: masks, crowds, politics. Out here the sand doesn't care what you wear.": "P_rook_news_masks",
-"MECHANIC ROOK|Vyrak's been circling the garage. It knows something about your companion. It won't say. Dragons.": "P_rook_news_unbound",
+"MECHANIC ROOK|Your companion talked to my truck's radio last night. Fixed a fault I've chased for a year. Didn't ask. Didn't say thanks.": "P_rook_news_unbound",
 "MECHANIC ROOK|Storm's calmer. Convoys are through. I've got time to fix my own truck. First time in a year.": "P_rook_news_kept",
 "ZAHRA HADDAD|The caravan was three days out when the sky cracked. We saw it from the dunes. We kept walking. What else?": "P_zahra_fracture_1",
 "ZAHRA HADDAD|The Fracture made water the only currency. I sell water. Draw your own conclusions.": "P_zahra_fracture_2",
@@ -38001,7 +39035,7 @@
 "ZAHRA HADDAD|The caravan's late. Sandstorm or raiders. Either way, prices go up.": "P_zahra_news_start",
 "ZAHRA HADDAD|A Nexus captain's buying water by the truck. For a district. I asked which. She said 'mine'.": "P_zahra_news_allied",
 "ZAHRA HADDAD|Cities have masks. Deserts have sand. The sand's more honest.": "P_zahra_news_masks",
-"ZAHRA HADDAD|Vyrak says your companion is old. Dragons don't say old lightly.": "P_zahra_news_unbound",
+"ZAHRA HADDAD|Old traders say your companion is older than the Fracture. Out here, old things that still work are worth more than water.": "P_zahra_news_unbound",
 "ZAHRA HADDAD|Caravans on time. Water's cheaper. I'm making less. I don't mind. Write that down; it won't last.": "P_zahra_news_kept",
 "IDRIS BELLO|Every panel on the array lit up purple. Fed the grid at ten times rating. For a minute. Then they sulked for a week.": "P_idris_fracture_1",
 "IDRIS BELLO|The Fracture made the sun louder. The arrays hear it. I clean them at dawn so they can listen.": "P_idris_fracture_2",

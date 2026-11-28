@@ -8,13 +8,17 @@ extends "res://scripts/city/street_slice.gd"
 ## owner's reference frame, keyboard + mouse or touch.
 
 signal finished
+## the player chose to go straight on into the main story (Mission 2 — No Way Back): main.gd opens it
+signal story_next
 
 const TouchPad := preload("res://scripts/player/touch_controls.gd")
 const Story := preload("res://scripts/mission/m01_story.gd")
+const TvStation := preload("res://scripts/city/tv_station.gd")
 const Player := preload("res://scripts/mission/player.gd")
 const Echo := preload("res://scripts/mission/echo.gd")
 const Rig := preload("res://scripts/character/character_rig.gd")
 const CStore := preload("res://scripts/character/character_store.gd")
+const Outfits := preload("res://scripts/character/outfits.gd")
 const Materials := preload("res://scripts/city/materials.gd")
 const Cutscene := preload("res://scripts/cinema/cutscene.gd")
 const AbilityFx := preload("res://scripts/vfx/ability_fx.gd")
@@ -562,7 +566,7 @@ func _apartment() -> void:
 		_ball(0.12, c + Vector3(-6.4 + dx2, 0.75, -3.4), flat(Color(1.0, 0.85, 0.6), 0.3, 0.0, 4.0))
 	_solid(Vector3(2.6, 2.6, 0.7), c + Vector3(-6.3, 1.3, 4.8), frame)
 	_box(Vector3(0.02, 2.4, 0.02), c + Vector3(-6.3, 1.3, 4.44), flat(Color(0.8, 0.7, 0.5), 0.3, 0.9))
-	_interact("apt", c + Vector3(-6.3, 0, 3.9), 1.6, "Get dressed", func() -> void: _morning("dress"), func() -> bool: return _todo("dress"), "dress")
+	_interact("apt", c + Vector3(-6.3, 0, 3.9), 1.6, "Get dressed", _wardrobe, func() -> bool: return _todo("dress"), "dress")
 	# living room: rug, L sofa, coffee table with the phone, TV wall (Haven Home pieces replace the apartment's own)
 	var rug_id: String = haven.get("rug", "")
 	if rug_id == "rug-wool":
@@ -642,10 +646,18 @@ func _apartment() -> void:
 	_interact("apt", c + Vector3(2.4, 0, -0.3), 1.6, "Check your messages", func() -> void: _morning("phone"), func() -> bool: return _todo("phone"), "phone")
 	# the TV wall on the east wall
 	_box(Vector3(0.3, 2.8, 5.0), c + Vector3(7.8, 1.4, -0.5), Materials.pbr("wood_floor", Color(0.3, 0.22, 0.16), 1.2, 0.6))
-	var tv := _box(Vector3(0.05, 1.5, 2.7), c + Vector3(7.62, 1.6, -0.5), _news_mat())
+	_box(Vector3(0.05, 1.56, 2.76), c + Vector3(7.62, 1.6, -0.5), flat(Color(0.03, 0.03, 0.035), 0.3, 0.4))
+	# the screen is its own quad facing the room (a box face only shows a third of its texture)
+	var tv := MeshInstance3D.new()
+	var q := QuadMesh.new()
+	q.size = Vector2(2.66, 1.48)
+	tv.mesh = q
+	tv.material_override = _news_mat()
+	tv.position = c + Vector3(7.592, 1.6, -0.5)
+	tv.rotation.y = -PI / 2
 	tv.name = "TV"
-	_text("NEXUS NEWS", c + Vector3(7.58, 2.2, -0.5), -PI / 2, Color(1.0, 1.0, 1.0), 48, 0.006)
-	_interact("apt", c + Vector3(6.6, 0, -0.5), 1.8, "Watch the morning news", func() -> void: _morning("news"), func() -> bool: return _todo("news"), "news")
+	_root().add_child(tv)
+	_interact("apt", c + Vector3(6.6, 0, -0.5), 1.8, "Watch TV", _watch_tv, func() -> bool: return story.phase == "MORNING", "news")
 	# kitchen (south-east): counter run, island, stools, fridge, pendants
 	var cab := Materials.pbr("wood_floor", Color(0.25, 0.25, 0.27), 1.0, 0.6)
 	_solid(Vector3(5.0, 0.95, 0.7), c + Vector3(4.6, 0.48, 5.1), cab)
@@ -667,11 +679,13 @@ func _apartment() -> void:
 	# the door to the corridor, and the number
 	_box(Vector3(1.1, 2.3, 0.1), c + Vector3(1.0, 1.15, 5.42), Materials.pbr("wood_floor", Color(0.2, 0.15, 0.12), 1.0, 0.5))
 	_text("12-04", c + Vector3(1.0, 2.55, 5.36), PI, GOLD, 48, 0.006)
-	var envelope := _box(Vector3(0.24, 0.01, 0.16), c + Vector3(0.6, 0.01, 4.95), flat(Color(0.95, 0.93, 0.88), 0.7))
-	envelope.rotation.y = 0.4
-	_interact("apt", c + Vector3(0.4, 0, 4.4), 1.0, "Pick up the envelope", func() -> void:
-		envelope.visible = false
-		_morning("mail"), func() -> bool: return _todo("mail"), "mail")
+	# the hall console under the art, two metres in from the door: the envelope slipped under the door was put here, so
+	# its spot no longer sits on top of the door's (owner, Nov 28: "the envelope is to close to the front door")
+	var console_m := Materials.pbr("wood_floor", Color(0.32, 0.22, 0.15), 1.0, 0.5)
+	_solid(Vector3(1.3, 0.82, 0.38), c + Vector3(-2.0, 0.41, 5.2), console_m)
+	var envelope := _box(Vector3(0.3, 0.012, 0.2), c + Vector3(-2.0, 0.83, 5.12), flat(Color(0.97, 0.95, 0.9), 0.6, 0.0, 0.25))
+	envelope.rotation.y = 0.35
+	_interact("apt", c + Vector3(-2.0, 0, 4.45), 1.1, "Open the envelope", func() -> void: _letter(envelope), func() -> bool: return _todo("mail"), "mail")
 	_interact("apt", c + Vector3(1.0, 0, 4.8), 1.4, "Go out to the corridor", func() -> void: _go_room("hall", HALL + Vector3(1.0, 0, -6.0), 0.0), func() -> bool: return true, "to_hall")
 
 var _news: ShaderMaterial
@@ -684,12 +698,11 @@ shader_type spatial;
 render_mode unshaded;
 uniform float alarm = 0.0;
 uniform float noise = 0.0;
+uniform sampler2D screen : source_color, filter_linear;
 void fragment() {
+	// the TV station's broadcast (tv_station.gd)
 	vec2 uv = UV;
-	vec3 bg = mix(vec3(0.05, 0.12, 0.3), vec3(0.1, 0.25, 0.5), uv.y);
-	float ticker = step(uv.y, 0.16) * (0.6 + 0.4 * step(0.5, fract(uv.x * 12.0 + TIME * 0.6)));
-	float anchor = smoothstep(0.2, 0.18, length((uv - vec2(0.3, 0.55)) * vec2(1.0, 1.6)));
-	vec3 c = bg + vec3(0.9, 0.2, 0.25) * ticker * 0.5 + vec3(0.8, 0.7, 0.6) * anchor;
+	vec3 c = texture(screen, uv).rgb;
 	c = mix(c, vec3(1.0, 0.1, 0.1) * (0.5 + 0.5 * sin(TIME * 8.0)), alarm);
 	// the signal lost: snow and rolling bars
 	float sn = fract(sin(dot(floor(uv * vec2(160.0, 90.0)) + floor(TIME * 24.0), vec2(12.9898, 78.233))) * 43758.5453);
@@ -699,7 +712,194 @@ void fragment() {
 """
 	_news = ShaderMaterial.new()
 	_news.shader = sh
+	_news.set_shader_parameter("screen", TvStation.shared(get_tree()).texture())
 	return _news
+
+# --------------------------------------------------------------------------------------------- the apartment's things
+## an overlay over the 3D view that holds the player still while it is open (the wardrobe, the letter, the TV)
+func _overlay() -> Control:
+	_busy = true
+	op.frozen = true
+	op.move = Vector2.ZERO
+	op.fire_held = false
+	_release_mouse()
+	var o := Control.new()
+	o.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	o.mouse_filter = Control.MOUSE_FILTER_STOP
+	hud.add_child(o)
+	return o
+
+func _overlay_done(o: Control) -> void:
+	if is_instance_valid(o):
+		o.queue_free()
+	op.frozen = false
+	_busy = false
+	_overlay_finish = Callable()
+
+## what the open overlay's own finishing button does (DONE / KEEP IT / CLOSE): the play test presses it this way
+var _overlay_finish := Callable()
+func close_overlay() -> void:
+	if _overlay_finish.is_valid():
+		var f := _overlay_finish
+		_overlay_finish = Callable()
+		f.call()
+
+## the wardrobe (owner, Nov 28: "You cant choose a outfit from wardrobe in mission one"): every street outfit the body
+## wears, tried on as you tap it; DONE keeps it on the saved look, so the city sees it too
+func _wardrobe() -> void:
+	var look: Dictionary = CStore.load_look() if CStore.exists() else CStore.default_look()
+	var body := String(look.get("body", "male"))
+	if body == "robot":
+		_morning("dress")
+		return
+	var start := String(look.get("outfit", ""))
+	var o := _overlay()
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.35)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	o.add_child(dim)
+	var panel := PanelContainer.new()
+	panel.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+	panel.offset_left = -330
+	panel.offset_top = 12
+	panel.offset_bottom = -12
+	panel.offset_right = -12
+	o.add_child(panel)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	panel.add_child(v)
+	var t := Label.new()
+	t.text = "WARDROBE"
+	t.add_theme_font_size_override("font_size", 22)
+	v.add_child(t)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(scroll)
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(list)
+	var pick := { "id": start }
+	var buttons: Array = []
+	for id: String in Outfits.ids():
+		if id.begins_with("npc-") or id.begins_with("uniform-"):
+			continue
+		var of: Dictionary = Outfits.find(id)
+		var only := String(of.get("for", ""))
+		if only != "" and only != body:
+			continue
+		var b := Button.new()
+		b.text = String(of.get("name", id))
+		b.toggle_mode = true
+		b.button_pressed = id == start or (start == "" and id == Outfits.default_for(body))
+		b.custom_minimum_size = Vector2(0, 44)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.pressed.connect(func() -> void:
+			pick.id = id
+			for x: Button in buttons:
+				x.button_pressed = x == b
+			if op.rig and op.rig.has_method("dress"):
+				op.rig.dress(id))
+		buttons.append(b)
+		list.add_child(b)
+	var done := Button.new()
+	done.text = "DONE"
+	done.custom_minimum_size = Vector2(0, 52)
+	var finish := func() -> void:
+		var l: Dictionary = CStore.load_look() if CStore.exists() else look
+		if String(pick.id) != "":
+			l.outfit = String(pick.id)
+			CStore.save_look(l)
+		_overlay_done(o)
+		_morning("dress")
+	done.pressed.connect(finish)
+	_overlay_finish = finish
+	v.add_child(done)
+	# the body turns to the camera while choosing, so the outfit is seen from the front
+	op.snap_camera(op.yaw_pivot.rotation.y)
+	op.rig.rotation.y = op.yaw_pivot.rotation.y
+
+## the envelope (owner: "nothing shows up when you click on it"): the envelope with your name, then the black card
+func _letter(envelope: Node3D) -> void:
+	envelope.visible = false
+	var o := _overlay()
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.7)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	o.add_child(dim)
+	var look: Dictionary = CStore.load_look() if CStore.exists() else {}
+	var who := String(look.get("name", "")).strip_edges()
+	var card := Panel.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.96, 0.94, 0.88)
+	sb.set_corner_radius_all(4)
+	sb.shadow_size = 18
+	sb.shadow_color = Color(0, 0, 0, 0.6)
+	card.add_theme_stylebox_override("panel", sb)
+	card.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	card.custom_minimum_size = Vector2(420, 260)
+	card.position = -Vector2(210, 150)
+	o.add_child(card)
+	var name_l := Label.new()
+	name_l.text = who if who != "" else "Resident, 12-04"
+	name_l.add_theme_font_size_override("font_size", 30)
+	name_l.add_theme_color_override("font_color", Color(0.12, 0.1, 0.1))
+	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	name_l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	card.add_child(name_l)
+	var note := Label.new()
+	note.text = "No stamp. No sender."
+	note.add_theme_color_override("font_color", Color(0.4, 0.36, 0.32))
+	note.position = Vector2(20, 220)
+	card.add_child(note)
+	var btn := Button.new()
+	btn.text = "OPEN IT"
+	btn.custom_minimum_size = Vector2(200, 52)
+	btn.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	btn.position = Vector2(-100, -80)
+	o.add_child(btn)
+	var stage := { "n": 0 }
+	_overlay_finish = func() -> void:
+		_overlay_done(o)
+		_morning("mail")
+	btn.pressed.connect(func() -> void:
+		stage.n += 1
+		if stage.n == 1:
+			sb.bg_color = Color(0.03, 0.03, 0.035)
+			sb.border_color = Color(0.75, 0.6, 0.3)
+			sb.set_border_width_all(2)
+			name_l.text = "RESONANCE"
+			name_l.add_theme_color_override("font_color", Color(0.9, 0.78, 0.45))
+			name_l.add_theme_font_size_override("font_size", 40)
+			note.text = ""
+			btn.text = "KEEP IT"
+		else:
+			_overlay_done(o)
+			_morning("mail"))
+
+## the TV (owner, Nov 28: "nothing shows up on TV … Create tv shows"): the station full screen with its channels. The
+## morning news, once the rest of the morning is done, is where the Fracture cuts in.
+func _watch_tv() -> void:
+	var st = TvStation.shared(get_tree())
+	var o := _overlay()
+	var w: Control = st.watch(o)
+	var news_now: bool = _todo("news") and story.news_ready()
+	if news_now:
+		st.set_channel(0)
+		get_tree().create_timer(8.0).timeout.connect(func() -> void:
+			if is_instance_valid(o):
+				_overlay_done(o)
+				_morning("news"))
+	_overlay_finish = func() -> void:
+		w.emit_signal("closed")
+		w.queue_free()
+	w.connect("closed", func() -> void:
+		_overlay_done(o)
+		if _todo("news") and story.news_ready():
+			_morning("news")
+		elif _todo("news"):
+			_say([["", "The morning news is at the top of the hour. Get ready first."]]))
 
 func _hallway() -> void:
 	var c := HALL
@@ -1394,7 +1594,8 @@ func _on_phase() -> void:
 		await _play_checkpoint()
 		_mission_complete()
 
-## Missions 04 and 05 (the owner's Phase 3 scenes, scripts/cinema/scenes.gd): Captain Rourke's Vanguard checkpoint at the
+## The checkpoint and command scenes (the owner's Phase 3 scenes, scripts/cinema/scenes.gd — once titled Missions 04 and
+## 05 of the original set; retitled Nov 24 so they do not clash with the main story's own Missions 4 and 5): Captain Rourke's Vanguard checkpoint at the
 ## Breach once the street is clear — the checkpoint, NOVA in the medical tent, the terms of protection, then the temporary
 ## command and the relief line, where the player chooses to work with Rourke's team or stay independent. The choice is kept in
 ## the profile (`m05_choice`, synced with the cloud save) and the scenes play once; a replay of Mission 01 skips them.
@@ -1406,8 +1607,8 @@ func _play_checkpoint() -> void:
 	var face := atan2(p.x - at.x, p.z - at.z)
 	if not _npcs.has("vale"):
 		_npc("vale", "m-stern", "male", "goliath", at, face)
-	await _play_cine(Scenes.cinema_shots(Scenes.chain("04"), p, at, "MISSION 04  ·  CHECKPOINT"))
-	await _play_cine(Scenes.cinema_shots(Scenes.chain("05"), p, at, "MISSION 05  ·  COMMAND"))
+	await _play_cine(Scenes.cinema_shots(Scenes.chain("04"), p, at, "THE CHECKPOINT"))
+	await _play_cine(Scenes.cinema_shots(Scenes.chain("05"), p, at, "COMMAND"))
 	var ask := Choice.new()
 	add_child(ask)
 	_release_mouse()
@@ -1443,6 +1644,17 @@ func _mission_complete() -> void:
 	_complete.visible = true
 	_release_mouse()
 	finished.emit()
+
+## CONTINUE THE STORY: the second surge knocks the operator out, and the main story picks them up
+func _to_mission_2() -> void:
+	_complete.visible = false
+	_say([["NOVA", "Wait. A second surge. One point eight kilometres out. Brace—"]], true)
+	await get_tree().create_timer(3.2).timeout
+	var tw := create_tween()
+	tw.tween_property(_fade, "color:a", 1.0, 0.8)
+	await tw.finished
+	await get_tree().create_timer(0.6).timeout
+	story_next.emit()
 
 # --------------------------------------------------------------------------------------------- effects
 func _on_fired(from: Vector3, to: Vector3, hit: Object) -> void:
@@ -1852,7 +2064,15 @@ func _build_hud() -> void:
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 12)
 	cv.add_child(row)
-	var cont := Data.button("FREE ROAM", true)
+	# straight on into the main story (owner, Nov 24: Mission 1 is waking up in the apartment, and the story goes on
+	# from it): NOVA's warning of the second surge, a blackout, then Mission 2 — No Way Back opens on "Operator? Can you
+	# hear me?"
+	var story_btn := Data.button("CONTINUE THE STORY", true)
+	story_btn.custom_minimum_size = Vector2(220, 50)
+	story_btn.pressed.connect(_to_mission_2)
+	cv.add_child(story_btn)
+	cv.move_child(story_btn, 2)
+	var cont := Data.button("FREE ROAM")
 	cont.custom_minimum_size = Vector2(160, 50)
 	cont.pressed.connect(func() -> void: _complete.visible = false)
 	row.add_child(cont)
@@ -2110,6 +2330,21 @@ func shot(moment: String) -> void:
 			_go_room("lounge", LOUNGE + Vector3(2.0, 0, 3.0), 1.22, false)
 		"apt2":
 			_go_room("apt", APT + Vector3(6.5, 0, 3.8), 0.76, false)
+		# the apartment's things (Nov 28): the TV wall, watching it, the letter, the wardrobe, the hall console
+		"tv":
+			_go_room("apt", APT + Vector3(4.2, 0, -0.5), -PI / 2, false)
+		"tvwatch", "letter", "wardrobe":
+			_go_room("apt", APT + Vector3(-5.0, 0, 3.4), PI * 0.75, false)
+			await get_tree().process_frame
+			match moment:
+				"tvwatch":
+					_watch_tv()
+				"letter":
+					_letter(Node3D.new())
+				"wardrobe":
+					_wardrobe()
+		"console":
+			_go_room("apt", APT + Vector3(-2.0, 0, 2.2), PI, false)
 		"cine", "dazed", "surge", "anchor", "done":
 			for s: String in ["dress", "breakfast", "phone", "mail", "news"]:
 				story.mark(s, 0.0)

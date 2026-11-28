@@ -920,8 +920,12 @@ static func landmark_fx(r: Node) -> void:
 				if b2.distance_to(at) < 25.0:
 					top = maxf(top, r._h(b2.x, b2.y) + r._bh(bd))
 			var kind := "globe" if cat in ["park", "landmark", "university", "civic", "research"] else ("figure" if cat in ["store", "mall"] else "emblem")
-			var hg := Fx.hologram(kind, cols[holos % cols.size()], 20.0)
+			# 12 m, half bright and fading as you come close (owner, Nov 28: "Some buildings … don't show up" — at 20 m the
+			# globe's additive light clipped to a white orb that covered the block from the street)
+			var hg := Fx.hologram(kind, cols[holos % cols.size()], 12.0)
+			Fx.soften(hg, 0.5, 70.0)
 			hg.position = Vector3(at.x, top + 0.2, at.y)
+			hg.add_to_group("place_holo")   # the overlook's VIEW hides them: from the crag they read as white orbs over the city
 			r._world.add_child(hg)
 			holos += 1
 
