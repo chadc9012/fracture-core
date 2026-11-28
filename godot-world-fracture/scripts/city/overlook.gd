@@ -158,6 +158,12 @@ func _begin_view() -> void:
 	if bc is Node3D and (bc as Node3D).visible:
 		(bc as Node3D).visible = false   # the waypoint's beam and orb hung over the city in the frame
 		_hidden.append(bc)
+	# the places' rooftop holograms (region_flora, 20 m beams with a globe) blew out to white orbs over the skyline from
+	# up here, and the view names the same places with its own marks
+	for n in host.get_tree().get_nodes_in_group("place_holo"):
+		if n is Node3D and (n as Node3D).visible:
+			(n as Node3D).visible = false
+			_hidden.append(n)
 
 var _hidden: Array = []
 func _end_view() -> void:
