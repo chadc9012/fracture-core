@@ -259,6 +259,8 @@ func _attach_head(body_head: int) -> void:
 	hroot.free()
 	if body_head < 0:
 		return
+	if not robot:
+		_neck(body_head)
 	# hair and gear on the body's Head bone, built in head space and placed where the head's own Head bone rests
 	var att := BoneAttachment3D.new()
 	att.bone_idx = body_head
@@ -550,6 +552,96 @@ static func _sample_skin(m: Material) -> Variant:
 	var l := 0.3 * c.r + 0.59 * c.g + 0.11 * c.b
 	c = c.lerp(Color(l, l, l), 0.35) * 1.1
 	return Color(minf(c.r, 1.0), minf(c.g, 1.0), minf(c.b, 1.0))
+
+## The neck (owner, Nov 28: "Male and female operator necks dont show up, robot is fine"): the bodies' necks stop at the
+## Head bone and the scanned heads lose their own neck stub under the jaw (_trim_collar), so between collar and chin there
+## was a band of nothing. A skinned tube in the skin tone fills it: its foot rides the Neck bone, its top rides the Head
+## bone and tucks up inside the skull, so it bends with a turn of the head instead of poking through the jaw.
+var neck_mesh: MeshInstance3D
+func _neck(head_b: int) -> void:
+	var neck_b := _bone(skeleton, "Neck")
+	if neck_b < 0:
+		return
+	var rn := skeleton.get_bone_global_rest(neck_b)
+	var rh := skeleton.get_bone_global_rest(head_b)
+	var a := rn.origin
+	var b := rh.origin
+	var span := a.distance_to(b)
+	if span < 1e-4:
+		return
+	var up := (b - a) / span
+	var side := up.cross(Vector3.FORWARD).normalized()
+	if side.length() < 0.5:
+		side = Vector3.RIGHT
+	var fwd := side.cross(up).normalized()
+	var female := String(look.get("body", "male")) == "female"
+	var r := span * (0.66 if female else 0.78)
+	# rings: [height along the neck in spans, radius × r, weight on the Head bone]
+	# the foot flares down under the collar (it covers the body's ragged neck edge there), the top tapers inside the skull
+	var rings := [[-1.1, 1.62, 0.0], [-0.55, 1.3, 0.0], [0.0, 1.1, 0.0], [0.5, 1.0, 0.0], [1.0, 0.96, 0.55], [1.55, 0.88, 1.0], [2.0, 0.66, 1.0]]
+	var seg := 16
+	var vs := PackedVector3Array()
+	var ns := PackedVector3Array()
+	var bones := PackedInt32Array()
+	var wts := PackedFloat32Array()
+	for ring: Array in rings:
+		var c := a + up * span * float(ring[0])
+		for k in seg:
+			var ang := k * TAU / seg
+			var dir := side * cos(ang) + fwd * sin(ang) * 0.92
+			vs.append(c + dir * r * float(ring[1]))
+			ns.append(dir.normalized())
+			var wh := float(ring[2])
+			bones.append_array([0, 1, 0, 0])
+			wts.append_array([1.0 - wh, wh, 0.0, 0.0])
+	var idx := PackedInt32Array()
+	for i in rings.size() - 1:
+		for k in seg:
+			var p0 := i * seg + k
+			var p1 := i * seg + (k + 1) % seg
+			var q0 := p0 + seg
+			var q1 := p1 + seg
+			idx.append_array([p0, q0, p1, p1, q0, q1])
+	var arr := []
+	arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = vs
+	arr[Mesh.ARRAY_NORMAL] = ns
+	arr[Mesh.ARRAY_BONES] = bones
+	arr[Mesh.ARRAY_WEIGHTS] = wts
+	arr[Mesh.ARRAY_INDEX] = idx
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	# which way the triangles face: outward from the axis, or they are culled from the front
+	var tri_n := (vs[idx[1]] - vs[idx[0]]).cross(vs[idx[2]] - vs[idx[0]])
+	if tri_n.dot(ns[idx[0]]) < 0.0:
+		for t in range(0, idx.size(), 3):
+			var tmp := idx[t + 1]
+			idx[t + 1] = idx[t + 2]
+			idx[t + 2] = tmp
+		arr[Mesh.ARRAY_INDEX] = idx
+		m = ArrayMesh.new()
+		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	var sk := Skin.new()
+	sk.add_bind(neck_b, rn.affine_inverse())
+	sk.add_bind(head_b, rh.affine_inverse())
+	neck_mesh = MeshInstance3D.new()
+	neck_mesh.name = "Neck"
+	neck_mesh.mesh = m
+	neck_mesh.skin = sk
+	var mat := StandardMaterial3D.new()
+	# between the body's skin tone and the face's own (the scan's skin), so the neck joins both
+	var tone := _scalp_tone()
+	if _tex_skin != null:
+		tone = tone.lerp(_tex_skin, 0.5)
+	tone = tone.darkened(0.08)
+	mat.albedo_color = tone
+	mat.roughness = 0.55
+	mat.metallic_specular = 0.4
+	mat.backlight_enabled = true
+	mat.backlight = tone * 0.3
+	neck_mesh.material_override = mat
+	skeleton.add_child(neck_mesh)
+	neck_mesh.skeleton = neck_mesh.get_path_to(skeleton)
 
 ## a bare scalp's colour: the chosen skin tone, the head's own skin, or a warm tone at its skin brightness
 func _scalp_tone() -> Color:
