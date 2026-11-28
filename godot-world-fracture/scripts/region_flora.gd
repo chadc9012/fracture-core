@@ -922,6 +922,7 @@ static func landmark_fx(r: Node) -> void:
 			var kind := "globe" if cat in ["park", "landmark", "university", "civic", "research"] else ("figure" if cat in ["store", "mall"] else "emblem")
 			var hg := Fx.hologram(kind, cols[holos % cols.size()], 20.0)
 			hg.position = Vector3(at.x, top + 0.2, at.y)
+			hg.add_to_group("place_holo")   # the overlook's VIEW hides them: from the crag they read as white orbs over the city
 			r._world.add_child(hg)
 			holos += 1
 
