@@ -2,7 +2,8 @@ extends Control
 ## The inventory and wardrobe screen (the Dec 4 plan, phase 3), sized for the phone: the worn slots down the left, the bag for
 ## the picked slot on the right (tap to wear), the operator's power at the top, and for armour slots a transmog row — which
 ## set's look the slot wears. Works on a gear_store.gd save Dictionary and emits `changed` after every edit so the scene can
-## save it and refit the guns.
+## save it and refit the guns. Each bag piece shows its rarity in its colour and has a SCRAP button (unworn pieces only)
+## that pays Nex into the profile; opening the screen pays out what the full bag auto-scrapped (gear_store.gd _trim_bag).
 
 signal closed
 signal changed
@@ -17,6 +18,7 @@ var _slots: VBoxContainer
 var _bag: VBoxContainer
 var _title: Label
 var _transmog: OptionButton
+var _note := ""
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -67,6 +69,12 @@ func _ready() -> void:
 	_bag.add_theme_constant_override("separation", 6)
 	scroll.add_child(_bag)
 	resized.connect(func(): row.size = Vector2(size.x - 32, size.y - 90))
+	var p := Gear.profile_load()
+	var paid := Gear.claim_pending(gear, p)
+	if paid > 0:
+		Gear.profile_save(p)
+		_note = "Full bag scrapped its weakest pieces · +%d Nex" % paid
+		changed.emit()
 	refresh()
 
 func refresh() -> void:
@@ -84,7 +92,7 @@ func refresh() -> void:
 			b.modulate = Color(0.6, 1.0, 0.85)
 		b.pressed.connect(func(): slot = s; refresh())
 		_slots.add_child(b)
-	_title.text = "%s · %d in the bag" % [String(Gear.SLOT_NAME[slot]).to_upper(), Gear.in_slot(gear, slot).size()]
+	_title.text = "%s · %d in the bag  (%d / %d total)%s" % [String(Gear.SLOT_NAME[slot]).to_upper(), Gear.in_slot(gear, slot).size(), gear.items.size(), Gear.BAG_MAX, ("\n" + _note) if _note != "" else ""]
 	# transmog for armour slots: the sets' looks
 	_transmog.visible = slot in Gear.ARMOR_SLOTS
 	if _transmog.visible:
@@ -100,18 +108,24 @@ func refresh() -> void:
 		c.queue_free()
 	for it in Gear.in_slot(gear, slot):
 		var wornit: bool = gear.equipped.get(slot, "") == it.id
+		var line := HBoxContainer.new()
+		line.add_theme_constant_override("separation", 6)
 		var b := Button.new()
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var extra: String = ""
 		if it.get("set", "") != "":
 			extra = " · " + String(Gear.armor_set(it.set).name)
 		elif it.get("cls", "") != "":
 			extra = " · " + String(Gear.data().classLabel.get(it.cls, it.cls))
-		b.text = "%s%s\n%d power · %s%s" % [it.name, "  (worn)" if wornit else "", int(it.power), String(it.element).capitalize(), extra]
+		b.text = "%s%s\n%s · %d power · %s%s" % [it.name, "  (worn)" if wornit else "", Gear.rarity(it).to_upper(), int(it.power), String(it.element).capitalize(), extra]
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.custom_minimum_size = Vector2(0, 56)
 		b.add_theme_font_size_override("font_size", 14)
+		var rc := Gear.rarity_color(it)
+		b.add_theme_color_override("font_color", rc)
+		b.add_theme_color_override("font_hover_color", rc.lightened(0.2))
 		if wornit:
-			b.modulate = Color(0.6, 1.0, 0.85)
+			b.modulate = Color(0.75, 1.0, 0.9)
 		b.pressed.connect(func():
 			if wornit:
 				Gear.unequip(gear, slot)
@@ -119,7 +133,22 @@ func refresh() -> void:
 				Gear.equip(gear, it.id)
 			changed.emit()
 			refresh())
-		_bag.add_child(b)
+		line.add_child(b)
+		var sc := Button.new()
+		sc.custom_minimum_size = Vector2(96, 56)
+		sc.add_theme_font_size_override("font_size", 12)
+		sc.text = "SCRAP\n+%d Nex" % Gear.scrap_value(it)
+		sc.disabled = wornit
+		sc.pressed.connect(func():
+			var p := Gear.profile_load()
+			var n := Gear.scrap(gear, p, String(it.id))
+			if n > 0:
+				Gear.profile_save(p)
+				_note = "Scrapped %s · +%d Nex" % [it.name, n]
+				changed.emit()
+			refresh())
+		line.add_child(sc)
+		_bag.add_child(line)
 
 func _pick_transmog(index: int) -> void:
 	var sets: Array = Gear.data().get("armorSets", [])

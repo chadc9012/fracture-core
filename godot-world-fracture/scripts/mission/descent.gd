@@ -25,6 +25,7 @@ const TouchControls := preload("res://scripts/player/touch_controls.gd")
 const Gunplay := preload("res://scripts/combat/gunplay.gd")
 const Enemies := preload("res://scripts/combat/enemies.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
+const LootDrop := preload("res://scripts/vfx/loot_drop.gd")
 const OutfitLook := preload("res://scripts/gear/outfit_look.gd")
 const SAVE := "user://quests.json"
 const REGION := "veridan"
@@ -285,7 +286,9 @@ func _set_waypoint(p: Vector3, on: bool) -> void:
 	l.position.y = 2.0
 	waypoint_node.add_child(l)
 
-func _on_kill(_t: Variant) -> void:
+func _on_kill(t: Variant) -> void:
+	# kills drop loot here as on the city street (Nov 28 loot check: the Descent's troopers dropped nothing)
+	_kill_drop(t)
 	if quest.is_empty():
 		return
 	if quest.kind == "kills":
@@ -293,6 +296,35 @@ func _on_kill(_t: Variant) -> void:
 		if int(progress.kills) >= int(quest.amount):
 			_complete()
 	_refresh()
+
+## a kill's roll: troopers the loot pool's 18%, elites 40%; a drop rises where the body fell and flies in
+func _kill_drop(t: Variant) -> void:
+	var e: Variant = t.get_meta("enemy") if t is Object and t.has_meta("enemy") else null
+	if e == null:
+		return
+	var source := "elite" if String(e.type) in ["elite", "executor"] else "enemy"
+	var gear := Gear.load_save()
+	var p := Gear.profile_load()
+	var it := Gear.roll_drop(gear, source, randf(), Gear.operator_power(gear, int(p.level)), randi())
+	if it.is_empty():
+		return
+	Gear.save(gear)
+	var at: Vector3 = t.node.global_position if t.node and t.node.is_inside_tree() else operator.global_position
+	LootDrop.spawn(operator.get_parent() as Node3D, at, Gear.rarity(it), operator)
+	controls.toast("Picked up %s · %d" % [it.name, int(it.power)])
+
+## a story boss always drops from the boss pool (the boss arena does; here the kill only paid the quest's 40% roll)
+var _boss_loot_paid := false
+func _boss_drop(at: Vector3, res_lines: Array) -> void:
+	var gear := Gear.load_save()
+	var p := Gear.profile_load()
+	var it := Gear.roll_drop(gear, "boss", 0.0, Gear.operator_power(gear, int(p.level)), randi())
+	if it.is_empty():
+		return
+	Gear.save(gear)
+	_boss_loot_paid = true
+	LootDrop.spawn(operator.get_parent() as Node3D, at, Gear.rarity(it), operator)
+	res_lines.append("LOOT · %s (%d power)" % [String(it.name), int(it.power)])
 
 var _guards: Array = []      # the source's guards: fd-03 is done when all three are down
 var _respawn_t := 0.0
@@ -305,9 +337,10 @@ func _complete() -> void:
 	var p := Gear.profile_load()
 	var res := Progression.grant(p, "quest", int(quest.nex), int(quest.xp), "%s complete" % String(quest.title))
 	Gear.profile_save(p)
-	# a quest drops from the elite pool
+	# a quest drops from the elite pool (not again when its boss just paid the boss pool)
 	var gear := Gear.load_save()
-	var it := Gear.roll_drop(gear, "elite", randf(), Gear.operator_power(gear, int(p.level)), randi())
+	var it := {} if _boss_loot_paid else Gear.roll_drop(gear, "elite", randf(), Gear.operator_power(gear, int(p.level)), randi())
+	_boss_loot_paid = false
 	if not it.is_empty():
 		Gear.save(gear)
 		res.lines.append("LOOT · %s (%d power)" % [String(it.name), int(it.power)])
@@ -721,6 +754,7 @@ func _on_vyrak_down(_id: String, reward: Dictionary) -> void:
 	clears["vyrak"] = int(clears.get("vyrak", 0)) + 1
 	p.boss_clears = clears
 	Gear.profile_save(p)
+	_boss_drop(boss.global_position, res.lines)
 	for l in res.lines:
 		controls.toast(String(l))
 	var look: Vector3 = boss.position

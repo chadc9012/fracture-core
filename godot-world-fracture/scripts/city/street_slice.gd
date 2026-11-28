@@ -91,6 +91,7 @@ const TouchControls = preload("res://scripts/player/touch_controls.gd")
 const Gunplay = preload("res://scripts/combat/gunplay.gd")
 const Enemies = preload("res://scripts/combat/enemies.gd")
 const Gear = preload("res://scripts/gear/gear_store.gd")
+const LootDrop = preload("res://scripts/vfx/loot_drop.gd")
 const StreetCar = preload("res://scripts/driving/street_car.gd")
 const Traffic = preload("res://scripts/driving/traffic.gd")
 var traffic: Node3D
@@ -494,11 +495,13 @@ func _after_enemies() -> void:
 	gunplay.killed.connect(func(t: Variant) -> void:
 		var e: Variant = t.get_meta("enemy") if t.has_meta("enemy") else null
 		var source := "enemy"
-		if e != null and e.type == "elite":
+		if e != null and String(e.type) in ["elite", "executor"]:
 			source = "elite"
-		var it := Gear.roll_drop(gear, source, randf(), Gear.operator_power(gear), randi())
+		var it := Gear.roll_drop(gear, source, randf(), Gear.operator_power(gear, int(wallet.get("level", 1))), randi())
 		if not it.is_empty():
 			Gear.save(gear)
+			if t.node and t.node.is_inside_tree():
+				LootDrop.spawn(world, t.node.global_position, Gear.rarity(it), operator)
 			controls.toast("Picked up %s · %d" % [it.name, int(it.power)]))
 	var inv := Button.new()
 	inv.text = "INVENTORY"
@@ -541,6 +544,7 @@ func open_inventory() -> void:
 		return
 	inventory_overlay = InventoryView.new()
 	inventory_overlay.gear = gear
+	inventory_overlay.level = int(wallet.get("level", 1))
 	inventory_overlay.closed.connect(close_inventory)
 	inventory_overlay.changed.connect(func(): Gear.save(gear); _fit_gear())
 	add_child(inventory_overlay)
@@ -551,6 +555,7 @@ func close_inventory() -> void:
 		inventory_overlay.queue_free()
 		inventory_overlay = null
 	controls.visible = true
+	wallet = Gear.profile_load()   # scrapping in the bag pays Nex into the profile
 
 ## world boxes the operator slides around: the props and buildings (`size` meta from prop()), the parked cars, and the
 ## facade line where no building stands (the block's ends); the garage lot stays open

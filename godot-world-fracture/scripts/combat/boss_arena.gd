@@ -14,6 +14,7 @@ const TouchControls := preload("res://scripts/player/touch_controls.gd")
 const Gunplay := preload("res://scripts/combat/gunplay.gd")
 const Enemies := preload("res://scripts/combat/enemies.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
+const LootDrop := preload("res://scripts/vfx/loot_drop.gd")
 const OutfitLook := preload("res://scripts/gear/outfit_look.gd")
 const Boss := preload("res://scripts/combat/boss.gd")
 const BossView := preload("res://scripts/combat/boss_view.gd")
@@ -195,6 +196,8 @@ func _on_killed(id: String, reward: Dictionary) -> void:
 		Gear.save(gear)
 		drop_line = "\n%s (%d power)" % [String(it.name), int(it.power)]
 		res.lines.append("LOOT · %s" % String(it.name))
+		if is_instance_valid(boss) and boss.is_inside_tree():
+			LootDrop.spawn(operator.get_parent() as Node3D, boss.global_position, Gear.rarity(it), operator)
 	for l in res.lines:
 		controls.toast(String(l))
 	var panel := PanelContainer.new()

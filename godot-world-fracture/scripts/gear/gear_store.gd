@@ -50,7 +50,7 @@ static func save(d: Dictionary) -> void:
 
 ## drops unknown slots and dangling equips
 static func clean(d: Dictionary) -> Dictionary:
-	var out := { "items": [], "equipped": {}, "transmog": {}, "outfit": str(d.get("outfit", "")), "next_id": int(d.get("next_id", 1)), "outfits": [], "furniture": [] }
+	var out := { "items": [], "equipped": {}, "transmog": {}, "outfit": str(d.get("outfit", "")), "next_id": int(d.get("next_id", 1)), "outfits": [], "furniture": [], "pending_nex": maxi(0, int(d.get("pending_nex", 0))) }
 	for o in d.get("outfits", []):
 		if o is String and not outfit(o).is_empty() and o not in out.outfits:
 			out.outfits.append(o)
@@ -156,27 +156,48 @@ static func loadout(d: Dictionary) -> Array:
 	return out
 
 ## a drop from the catalogue: enemies roll the loot pool, elites and bosses the boss pool too; `roll` is one uniform 0..1.
-## Chance 18% / 40% / 100%; the power band sits around the operator's own. Returns the item added, or {} for no drop.
+## Chance 18% / 40% / 100%; the power band sits around the operator's own. A third of drops are armour; a weapon drop picks
+## its slot first by WEAPON_WEIGHT (the catalogue's loot pool is half melee and has only three Energy / Power guns, so
+## picking straight from it left the gun slots that matter in a fight almost never upgraded — Nov 28 loot check). Every
+## drop carries a rarity. A full bag (BAG_MAX) scraps its weakest unworn piece for Nex (pending_nex, paid on the next
+## inventory visit). Returns the item added, or {} for no drop.
+const WEAPON_WEIGHT := { "primary": 40.0, "secondary": 25.0, "heavy": 20.0, "melee": 15.0 }
+const BAG_MAX := 150
+const RARITY_ORDER := ["common", "uncommon", "rare", "epic", "exotic"]
+const RARITY_COLOR := { "common": Color(0.82, 0.84, 0.86), "uncommon": Color(0.45, 0.85, 0.5), "rare": Color(0.4, 0.65, 1.0), "epic": Color(0.75, 0.45, 1.0), "exotic": Color(1.0, 0.82, 0.3) }
 static func roll_drop(d: Dictionary, source: String, roll: float, op_power: float, rng_seed: int) -> Dictionary:
 	var chance := 1.0 if source == "boss" else (0.4 if source == "elite" else 0.18)
 	if roll >= chance:
 		return {}
-	var pool: Array = []
+	var by_slot := {}
 	for w in data().get("weapons", []):
 		if w.via == "loot" or (source != "enemy" and w.via == "boss"):
-			pool.append(w)
-	# a third of drops are armour pieces from the sets
+			if not by_slot.has(w.slot):
+				by_slot[w.slot] = []
+			by_slot[w.slot].append(w)
 	var sets: Array = data().get("armorSets", [])
 	var r := RandomNumberGenerator.new()
 	r.seed = rng_seed
 	var it: Dictionary
-	if r.randf() < 0.33 and not sets.is_empty():
+	if (r.randf() < 0.33 or by_slot.is_empty()) and not sets.is_empty():
 		var s: Dictionary = sets[r.randi() % sets.size()]
 		var slot: String = ARMOR_SLOTS[r.randi() % ARMOR_SLOTS.size()]
-		it = { "name": s.pieces[slot], "slot": slot, "element": s.element, "set": s.id, "frame": "", "cls": "" }
-	elif not pool.is_empty():
+		var rar := "epic" if source == "boss" else ("rare" if source == "elite" or r.randf() < 0.5 else "uncommon")
+		it = { "name": s.pieces[slot], "slot": slot, "element": s.element, "set": s.id, "frame": "", "cls": "", "rarity": rar }
+	elif not by_slot.is_empty():
+		var total := 0.0
+		for sl in by_slot:
+			total += float(WEAPON_WEIGHT.get(sl, 10.0))
+		var pick := r.randf() * total
+		var slot := ""
+		for sl in by_slot:
+			slot = sl
+			pick -= float(WEAPON_WEIGHT.get(sl, 10.0))
+			if pick < 0.0:
+				break
+		var pool: Array = by_slot[slot]
 		var w: Dictionary = pool[r.randi() % pool.size()]
-		it = { "name": w.name, "slot": w.slot, "element": w.element, "frame": w.frame, "cls": w.cls, "rarity": w.rarity }
+		it = { "name": w.name, "slot": w.slot, "element": w.element, "frame": w.frame, "cls": w.cls, "rarity": str(w.get("rarity", "rare")) }
 	else:
 		return {}
 	it.id = "drop-%d" % int(d.next_id)
@@ -185,7 +206,59 @@ static func roll_drop(d: Dictionary, source: String, roll: float, op_power: floa
 	it.level = 1
 	it.source = "Drop"
 	d.items.append(it)
+	_trim_bag(d, it.id)
 	return it
+
+## a piece's rarity, lower case ("" items from older saves count as rare)
+static func rarity(it: Dictionary) -> String:
+	var r := str(it.get("rarity", "")).to_lower()
+	return r if r in RARITY_ORDER else "rare"
+
+static func rarity_color(it: Dictionary) -> Color:
+	return RARITY_COLOR[rarity(it)]
+
+## what scrapping a piece pays: 10 Nex + a fifth of its power, doubled for epic, four times for exotic
+static func scrap_value(it: Dictionary) -> int:
+	var mult := { "common": 1.0, "uncommon": 1.0, "rare": 1.25, "epic": 2.0, "exotic": 4.0 }
+	return int(round((10.0 + float(it.get("power", 0)) / 5.0) * float(mult[rarity(it)])))
+
+static func is_worn(d: Dictionary, id: String) -> bool:
+	for slot in d.equipped:
+		if str(d.equipped[slot]) == id:
+			return true
+	return false
+
+## scraps an unworn piece into the profile's Nex; returns the Nex paid (0: worn or unknown, kept)
+static func scrap(d: Dictionary, profile: Dictionary, id: String) -> int:
+	var it := item(d, id)
+	if it.is_empty() or is_worn(d, id):
+		return 0
+	d.items.erase(it)
+	var nex := scrap_value(it)
+	profile.nex = int(profile.get("nex", 0)) + nex
+	return nex
+
+## the bag past BAG_MAX: the weakest unworn non-exotic piece (never `keep`) goes, its scrap value banked in pending_nex
+static func _trim_bag(d: Dictionary, keep: String) -> void:
+	while d.items.size() > BAG_MAX:
+		var worst: Dictionary = {}
+		for x in d.items:
+			if x.id == keep or is_worn(d, x.id) or rarity(x) == "exotic":
+				continue
+			if worst.is_empty() or int(x.power) < int(worst.power):
+				worst = x
+		if worst.is_empty():
+			return
+		d.items.erase(worst)
+		d.pending_nex = int(d.get("pending_nex", 0)) + scrap_value(worst)
+
+## pays the bag's auto-scrap Nex into the profile; returns what it paid
+static func claim_pending(d: Dictionary, profile: Dictionary) -> int:
+	var n := int(d.get("pending_nex", 0))
+	if n > 0:
+		profile.nex = int(profile.get("nex", 0)) + n
+		d.pending_nex = 0
+	return n
 
 # --------------------------------------------------------------------------------------------- shops (the mall)
 const PROFILE := "user://profile.json"

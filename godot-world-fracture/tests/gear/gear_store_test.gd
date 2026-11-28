@@ -66,5 +66,40 @@ func _init() -> void:
 	r8 = r8 and int(prof.nex) == 20000 - 9750 and int(bought.power) == 165 and bought.source == "Rusty Trigger" and Gear.equip(d, bought.id)
 	print("court shops (stock, prices, buying): ", r8)
 	ok = ok and r8
+	# the loot fixes (Nov 28): the weapon mix favours the gun slots, every drop has a rarity, scrapping pays and keeps
+	# worn pieces, a full bag scraps its weakest unworn piece into pending Nex
+	var dl := Gear.fresh()
+	var counts := {}
+	var rar_ok := true
+	for i in 3000:
+		var x := Gear.roll_drop(dl, "boss", 0.0, 150.0, 9000 + i)
+		counts[x.slot] = int(counts.get(x.slot, 0)) + 1
+		rar_ok = rar_ok and Gear.rarity(x) == str(x.get("rarity", "")).to_lower()
+	var weapons := int(counts.get("primary", 0)) + int(counts.get("secondary", 0)) + int(counts.get("heavy", 0)) + int(counts.get("melee", 0))
+	var r9: bool = rar_ok and float(counts.get("melee", 0)) / weapons < 0.22 and float(counts.get("secondary", 0)) / weapons > 0.18 and float(counts.get("heavy", 0)) / weapons > 0.13
+	print("weapon mix and rarities: ", r9, " ", counts)
+	ok = ok and r9
+	var ds := Gear.fresh()
+	var pf := { "nex": 0 }
+	var worn_id: String = str(ds.equipped.primary)
+	var spare := Gear.roll_drop(ds, "boss", 0.0, 150.0, 77)
+	var paid_worn := Gear.scrap(ds, pf, worn_id)
+	var paid := Gear.scrap(ds, pf, spare.id)
+	var r10: bool = paid_worn == 0 and not Gear.item(ds, worn_id).is_empty() and paid == Gear.scrap_value(spare) and paid > 0 and int(pf.nex) == paid and Gear.item(ds, spare.id).is_empty()
+	print("scrap pays and keeps worn pieces: ", r10, " +", paid)
+	ok = ok and r10
+	var db := Gear.fresh()
+	for i in Gear.BAG_MAX + 10:
+		Gear.roll_drop(db, "boss", 0.0, 150.0, 20000 + i)
+	var still_worn := true
+	for sl in db.equipped:
+		still_worn = still_worn and not Gear.item(db, str(db.equipped[sl])).is_empty()
+	var pend := int(db.get("pending_nex", 0))
+	var pf2 := { "nex": 5 }
+	var claimed := Gear.claim_pending(db, pf2)
+	var kept := Gear.clean(JSON.parse_string(JSON.stringify({ "items": [], "equipped": {}, "pending_nex": 42 })))
+	var r11: bool = db.items.size() == Gear.BAG_MAX and still_worn and pend > 0 and claimed == pend and int(pf2.nex) == 5 + pend and int(db.pending_nex) == 0 and int(kept.pending_nex) == 42
+	print("full bag scraps its weakest piece: ", r11, " bag ", db.items.size(), " pending ", pend)
+	ok = ok and r11
 	print("Gear store test: ", ok)
 	quit(0 if ok else 1)
