@@ -19,6 +19,8 @@ func use_tag(tag: String) -> void:
 			ok(not m._focus.is_empty() and m._focus.tag == tag, "can use '%s' in %s" % [tag, m.room])
 			m._use()
 			await get_tree().process_frame
+			m.close_overlay()        # the wardrobe / the letter / the TV: what their DONE / KEEP IT / CLOSE does
+			await get_tree().process_frame
 			var t := Time.get_ticks_msec()
 			while (m._busy or m._fade.color.a > 0.01) and Time.get_ticks_msec() - t < 5000:
 				await get_tree().process_frame
