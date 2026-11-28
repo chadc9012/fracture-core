@@ -10,7 +10,7 @@ def pack(path, line_key="lines"):
     lines = {l["id"]: [l["speaker"], l["text"]] for l in d[line_key]}
     out = []
     for m in d["missions"]:
-        rec = {k: m.get(k) for k in ("id", "title", "region", "beat", "chapter", "category", "giver", "after", "until", "faction") if m.get(k) is not None}
+        rec = {k: m.get(k) for k in ("id", "title", "region", "beat", "chapter", "category", "giver", "after", "until", "faction", "army") if m.get(k) is not None}
         rec["scenes"] = []
         for c in m["chapters"]:
             sc = {"id": c["id"], "title": c["title"], "loc": c.get("location", ""), "kind": c["kind"], "label": c.get("label", ""),

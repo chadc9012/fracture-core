@@ -14,6 +14,7 @@ func _ready() -> void:
 	for i in 3:
 		await get_tree().process_frame
 	v.set_process(false)
+	v.soldier = {}     # a civilian, whatever the save on this machine says (army.gd)
 	v.controls.scripted = true
 	var hostile := func() -> int:
 		var n := 0

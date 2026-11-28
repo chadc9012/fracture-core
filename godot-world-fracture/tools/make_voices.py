@@ -127,6 +127,9 @@ CAST = {
     "LIGHTHOUSE KEEPER": (LT, 780, "plain"),
     "RANGER": (LT, 375, "plain"),
     "MEDIC": (LT, 300, "plain"),
+    # the army (tools/campaign/side/army.py)
+    "DRILL SERGEANT KOVAC": (LT, 346, "plain"), "COLONEL ASHER": (LT, 585, "plain"),
+    "PRIVATE TEO MARSH": (LT, 30, "plain"), "LIEUTENANT REYES": (LT, 60, "plain"),
     # the unique encounters (tools/campaign/unique/encounters.py)
     "NARRATOR": (LT, 330, "plain"),
     "DARK KNIGHT": (LT, 765, "crown"), "SERIK VALE": (LT, 765, "plain"), "SERIK VALE (RECORDING)": (LT, 765, "radio"),

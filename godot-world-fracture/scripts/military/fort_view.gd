@@ -22,6 +22,7 @@ const Gear := preload("res://scripts/gear/gear_store.gd")
 const OutfitLook := preload("res://scripts/gear/outfit_look.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 const Rides := preload("res://scripts/killbox/royale_rides.gd")
+const Army := preload("res://scripts/military/army.gd")
 
 const MIL := "res://models/military/"
 const MINIGUN_RANGE := 150.0
@@ -85,9 +86,16 @@ var _hs := PackedFloat32Array()   # the ranges' heights (terrain())
 var _hs_cells := 1
 var _hs_size := 1.0
 
+## a soldier of the Frontier Defense Initiative (the ARMY side missions, army.gd): the gate lets you in, the range is yours to
+## shoot on, and the motor pool and the apron sign out what your rank allows; putting a soldier down still sets the base
+## on you
+var soldier := {}
+var _welcomed := false
+
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_rng.seed = 5150
+	soldier = Gear.profile_load()
 	var svc := SubViewportContainer.new()
 	svc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	svc.stretch = true
@@ -1012,11 +1020,11 @@ func _process(dt: float) -> void:
 		gunplay.ordnance.step(dt)
 		if rides.car != null and String(rides.car.node.get_meta("vehicle", "")) == "goliath-tank":
 			tank_gun.step(dt, rides.car.node, rides.car, cam, controls, gunplay.ordnance, obstacles, enemies.enemies)
-			if controls.cannon() and stars == 0 and operator.position.distance_to(Vector3(GATE_X, 0, GATE_Z)) < 420.0:
+			if controls.cannon() and stars == 0 and not Army.enlisted(soldier) and operator.position.distance_to(Vector3(GATE_X, 0, GATE_Z)) < 420.0:
 				_raise(1, "Shots fired at a military installation")
 		if rides.car != null and rides.car.node.get_meta("minigun", false):
 			_minigun(dt)
-			if controls.cannon() and stars == 0 and operator.position.distance_to(Vector3(GATE_X, 0, GATE_Z)) < 420.0:
+			if controls.cannon() and stars == 0 and not Army.enlisted(soldier) and operator.position.distance_to(Vector3(GATE_X, 0, GATE_Z)) < 420.0:
 				_raise(1, "Shots fired at a military installation")
 		if absf(rides.car.speed) < 4.0:
 			prompt = "EXIT"
@@ -1043,8 +1051,10 @@ func _process(dt: float) -> void:
 				gunplay.set_holstered(true)
 				controls.set_armed(false)
 				controls.fire = false
-				if stars < 3:
-					_raise(3, "Military aircraft stolen")
+				if Army.cleared(soldier, "jet"):
+					controls.toast("Signed out to %s · Kessler tower, you're cleared" % Army.title(soldier))
+				elif stars < 3:
+					_raise(3, "Military aircraft stolen" + (" · jets need the rank of Lieutenant" if Army.enlisted(soldier) else ""))
 		elif rc != null:
 			prompt = "DRIVE"
 			if controls.take_enter():
@@ -1053,20 +1063,26 @@ func _process(dt: float) -> void:
 				controls.set_armed(false)
 				var tank := String(rc.get_meta("vehicle", "")) == "goliath-tank" and tank_gun.arm(rc)
 				controls.set_armed_vehicle(bool(rc.get_meta("minigun", false)) or tank)
-				if tank and stars < 3:
-					_raise(3, "Main battle tank stolen")
+				if tank and Army.cleared(soldier, "tank"):
+					controls.toast("Signed out to %s · the tank is yours" % Army.title(soldier))
+				elif tank and stars < 3:
+					_raise(3, "Main battle tank stolen" + (" · the tank needs the rank of Sergeant" if Army.enlisted(soldier) else ""))
 		elif operator.position.z > ROAD_END - 15.0:
 			prompt = "LEAVE FORT KESSLER"
 			if controls.take_enter():
 				closed.emit()
 				return
 		# a shot fired near the garrison: a star
-		if controls.fire and stars == 0 and operator.position.distance_to(Vector3(GATE_X, 0, GATE_Z)) < 420.0:
+		if controls.fire and stars == 0 and not Army.enlisted(soldier) and operator.position.distance_to(Vector3(GATE_X, 0, GATE_Z)) < 420.0:
 			_raise(1, "Shots fired at a military installation")
 	enemies.step(dt)
 	# the gate and the warning
 	var inside := inside_wire(operator.position)
-	if stars == 0:
+	if stars == 0 and Army.enlisted(soldier):
+		if inside and not _welcomed:
+			_welcomed = true
+			controls.toast("GATE · Welcome back, %s. Fort Kessler is yours to walk." % Army.title(soldier))
+	elif stars == 0:
 		if inside:
 			_warn += dt
 			if _warn > 0.2 and _warn - dt <= 0.2:
