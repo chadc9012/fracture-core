@@ -423,6 +423,7 @@ func _title_action(action: String) -> void:
 			_open_street(true, "nexus", true)
 		"new":
 			_close_title()
+			_back_to_title = true
 			_open_creator(true)
 		"modes":
 			_close_title()
@@ -435,6 +436,7 @@ func _title_action(action: String) -> void:
 			_open_profile()
 		"cloud":
 			_close_title()
+			_back_to_title = true
 			_open_cloud()
 
 func _open_settings() -> void:
@@ -622,7 +624,7 @@ func _open_cloud() -> void:
 	cloud_panel = CloudPanel.new()
 	cloud_panel.cloud = cloud
 	cloud_panel.closed.connect(_close_cloud)
-	add_child(cloud_panel)
+	_overlays.add_child(cloud_panel)     # over the globe's own UI layers, so nothing shows or taps through
 	planet_view.set_process(false)
 
 func _close_cloud() -> void:
@@ -630,6 +632,14 @@ func _close_cloud() -> void:
 		cloud_panel.queue_free()
 		cloud_panel = null
 	planet_view.set_process(true)
+	_return_to_title()
+
+## ACCOUNT and NEW GAME opened from the title come back to it on BACK (owner, Nov 28: "Account setup needs a back button")
+var _back_to_title := false
+func _return_to_title() -> void:
+	if _back_to_title:
+		_back_to_title = false
+		_open_title()
 
 ## a background sync when signed in (the files may have changed while a view was open)
 func _sync_later() -> void:
@@ -643,8 +653,9 @@ func _open_creator(first := false) -> void:
 	creator = CharacterCreator.new()
 	creator.onboarding = first
 	creator.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	creator.closed.connect(_close_creator)
+	creator.closed.connect(func() -> void: _close_creator(); _return_to_title())
 	creator.confirmed.connect(func(_l: Dictionary) -> void:
+		_back_to_title = false
 		var was_first: bool = creator.onboarding
 		_close_creator()
 		if was_first:

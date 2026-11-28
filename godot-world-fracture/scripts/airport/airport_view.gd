@@ -1640,7 +1640,10 @@ const LINER_LOD_M := 120.0
 func _liner_lod(lp: String, full: Node3D, holder: Node3D) -> void:
 	if not ResourceLoader.exists(lp):
 		return
-	var lod := (load(lp) as PackedScene).instantiate() as Node3D
+	var ps := load(lp) as PackedScene
+	if not ps:
+		return
+	var lod := ps.instantiate() as Node3D
 	lod.transform = full.transform
 	holder.add_child(lod)
 	holder.set_meta("dynamic", true)   # StaticBatch would fold both copies into a MultiMesh and lose the ranges

@@ -1383,6 +1383,8 @@ func _lod(path: String, full: Node3D, holder: Node3D) -> void:
 		return
 	if not _cache.has(lp):
 		_cache[lp] = load(lp)
+	if not (_cache[lp] is PackedScene):
+		return      # listed but not imported (a fresh checkout before the import pass): the full model stands alone
 	var lod := (_cache[lp] as PackedScene).instantiate() as Node3D
 	lod.scale = full.scale
 	lod.position = full.position

@@ -15,7 +15,9 @@ const Merge := preload("res://scripts/cloud/cloud_merge.gd")
 const URL := "https://gonsxecjmpemkguhheal.supabase.co"
 const KEY := "sb_publishable_3JNGD-S_XEMNHahvllbxXg_bWPWegFs"
 const SESSION := "user://session.json"
-const FILES := { "profile": "user://profile.json", "character": "user://character.json", "inventory": "user://inventory.json", "mission01": "user://mission01.json", "quests": "user://quests.json", "npcs": "user://npcs.json" }
+## every save the account carries (owner, Nov 28: "saved profiles" — the story, garage, street career and raid progress
+## stayed on the phone; the web merge keeps any Godot file by its own `updated`, so adding one needs no web change)
+const FILES := { "profile": "user://profile.json", "character": "user://character.json", "inventory": "user://inventory.json", "mission01": "user://mission01.json", "quests": "user://quests.json", "npcs": "user://npcs.json", "aftershock": "user://aftershock.json", "campaign": "user://campaign.json", "garage": "user://garage.json", "street_career": "user://street_career.json", "raids": "user://raids.json", "drive_records": "user://drive_records.json", "royale_kit": "user://royale_kit.json", "nav": "user://nav.json" }
 
 signal status_changed(text: String)
 const LOCAL_PORT := 4321

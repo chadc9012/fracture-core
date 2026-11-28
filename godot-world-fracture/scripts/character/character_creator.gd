@@ -21,7 +21,7 @@ const FACE_TABS := ["FACE", "SCULPT", "SKIN", "HAIR", "BEARD & MARKS"]
 
 var look: Dictionary = {}
 var tab := "BODY"
-## first run: no BACK, only CONFIRM
+## first run (NEW GAME): BACK returns to the title, CONFIRM goes on into Mission 01
 var onboarding := false
 var rig: Node3D
 var cam: Camera3D
@@ -120,11 +120,10 @@ func _ready() -> void:
 	_name.add_theme_font_size_override("font_size", 16)
 	_name.text_changed.connect(func(t: String) -> void: look.name = t)
 	foot.add_child(_name)
-	if not onboarding:
-		var back := Data.button("BACK")
-		back.custom_minimum_size = Vector2(90, 46)
-		back.pressed.connect(func() -> void: closed.emit())
-		foot.add_child(back)
+	var back := Data.button("BACK")
+	back.custom_minimum_size = Vector2(90, 46)
+	back.pressed.connect(func() -> void: closed.emit())
+	foot.add_child(back)
 	var ok := Data.button("CONFIRM", true)
 	ok.custom_minimum_size = Vector2(120, 46)
 	ok.pressed.connect(_confirm)
