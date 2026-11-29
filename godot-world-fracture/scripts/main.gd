@@ -281,6 +281,8 @@ func _street_door(id: String) -> void:
 			# the crash-site transport: the main story (Chapter 1 — The Aftershock, the owner's Nov 22 screenplays, to Mission 70)
 			view = _story_view()
 		"apartment":
+			# after Mission 1 the door is your home: sleep and save (mission_01.gd `home`)
+			Mission01.home = Mission01.done_before()
 			view = Mission01.new()
 			view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		"fort":
@@ -315,6 +317,8 @@ func _show_from_street(view: Control) -> void:
 		var come_back: String = String(_from_street.get("return_style")) if _from_street.get("return_style") != null else ""
 		# the metro rides you down the avenue: the view says where you come up (interior_view.gd `exit_at`)
 		var come_up: Variant = _from_street.get("exit_at")
+		# slept at home: the street outside at the hour you woke (mission_01.gd `wake_night`)
+		var woke: Variant = _from_street.get("wake_night")
 		_from_street.queue_free()
 		_from_street = null
 		Sound.loops_stop()
@@ -330,6 +334,8 @@ func _show_from_street(view: Control) -> void:
 			street.sound_on()
 			if come_up is Vector3 and come_up != Vector3.INF:
 				street.come_up_at(come_up)
+			if woke is bool and bool(woke) != street.night:
+				street.toggle_night.emit()
 		_sync_later())
 	if view.has_signal("flew"):
 		view.flew.connect(_flown.bind(view))
@@ -1292,7 +1298,7 @@ func _shoot(path: String, opts: Array) -> void:
 		if String(o).begins_with("killbox"):
 			killbox = ArenaView.new()
 			killbox.arena_id = "kaiju-complex"
-			for mid in ["dominion", "freefall", "lockdown", "ascendancy", "extraction", "ranked"]:
+			for mid in ["dominion", "freefall", "lockdown", "ascendancy", "extraction", "ranked", "harvest"]:
 				if String(o).contains(mid):
 					killbox.mode_id = mid
 			for id in ["fracture-floor", "killbox-prime", "skydock", "neon-yard", "glass-spire", "riverfront", "solara-outpost", "frostveil-ring", "thalassia-dome", "void-rift", "foundry-row", "sanctum", "rig-nine"]:
@@ -1386,6 +1392,9 @@ func _shoot(path: String, opts: Array) -> void:
 		# bolt: the region's lightning strikes at once and stays lit (Storm Islands, swamps)
 		if String(o) == "bolt":
 			preload("res://scripts/region_weather.gd").hold = true
+		# weather:<type> holds that weather (scripts/world/weather.gd TYPES: rain, thunderstorm, fog, sandstorm, ...)
+		if String(o).begins_with("weather:"):
+			preload("res://scripts/world/weather.gd").forced = String(o).substr(8)
 		if String(o) == "3d" and region_map:
 			_open_3d(region_map.map_id, null, false)
 		if String(o).begins_with("street:") and region_map:

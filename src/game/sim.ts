@@ -77,6 +77,7 @@ import { freshDamageNumbers, pruneDamage, recordDamage, type DamageNumbers } fro
 import type { FrameId } from "./weapon-classes";
 import type { ClassId } from "./loadout";
 import { PARTICIPATION_HITS, SCENARIO_LOOT, rollScenario, type ScenarioClaim } from "./scenario-loot";
+import { canSummon, emptyLairText, getLiveBoard } from "./unique-claims";
 import { attunedElement, gimmickMultiplier, type DamageElement } from "./scenario-gimmicks";
 import { fireRound, splashDamage, stepRound, type Burst, type OrdnanceDef, type Round } from "./ordnance";
 import { LAUNCHERS, pickLockTarget, type LauncherId } from "./launchers";
@@ -985,6 +986,8 @@ export function summonBoss(sim: WorldSim, regionId: string, x: number, z: number
 /** Spawns a Unique Scenario encounter (unique-scenarios.ts) — a one-off boss with a real gimmick
  * instead of just reskinned stats; see that file for what `scenarioId` changes about combat. */
 export function summonScenarioBoss(sim: WorldSim, scenario: UniqueScenario, x: number, z: number, extra?: Partial<Machine>): boolean {
+  // one-claim Uniques (unique-claims.ts): once any Operator or party has claimed it, the lair is empty for everyone
+  if (!canSummon(getLiveBoard(), scenario.id)) { alert(sim, emptyLairText(getLiveBoard(), scenario.id)); return false; }
   const m = sim.machines.find((candidate) => !candidate.alive);
   if (!m) return false;
   Object.assign(m, { alive: true, react: undefined, x, z, y: walkHeight(x, z) + 5, hp: BOSS_HP.scenario * (sim.challenge?.enemyHp ?? 1), maxHp: BOSS_HP.scenario * (sim.challenge?.enemyHp ?? 1), phase: 0 as BossPhaseIndex, rot: 0, scale: 2.5, zone: scenario.regionId, cool: 2, elite: true, boss: true, profile: scenario.bossName, kind: factionOf(scenario.regionId), drop: scenario.drop as MaterialId, kx: 0, kz: 0, poiseState: INITIAL_POISE, scenarioId: scenario.id, scenarioRun: `${scenario.id}-${Date.now().toString(36)}-${(sim.nextHitId++).toString(36)}-${Math.random().toString(36).slice(2, 8)}`, playerHits: 0, gimmickHistory: [], attuned: undefined, encounter: undefined, decoy: undefined, living: undefined, nemesis: undefined, nemesisWeak: undefined, nemesisDamage: undefined, vulnUntil: 0, vulnMult: 1, ...extra });

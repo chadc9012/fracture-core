@@ -710,3 +710,15 @@ mark) / BLADE DANCE (six dashes through the nearest foes, untouchable); CIPHER A
 GRAVITY WELL (a field at the crosshair that pulls and holds) / RESONANCE BLAST (the charge and a 10 m blast). Phone: the
 three ability buttons (A1, A2, SUPER) wear their names and charge; desk: 1 / 2 / 3.
 
+
+**Story weapon rewards (Nov 28).** The 22 catalogue mission/quest weapons that nothing paid are now earned over the main story
+(`scripts/gear/mission_weapons.gd`, hooked in `aftershock.gd` `_mission_done`): first clear of Missions 06, 10, 12, 17, 20, 24, 26, 28,
+31, 35, 38, 39, 41, 45, 49, 52, 54, 57, 60, 63, 66, 70 pays one each (2-3 a chapter, epics in Chapters 1-2, exotics after, melee and
+primary alternating, power operator +10..16 for epics and +20..49 for exotics). Saves that already cleared a mission are back-filled.
+The twelve campaign exotics are paid too: the Fracture Descent's fd-02 to fd-07 (Lightbringer, Eclipse SMG, Doombringer, Soulpiercer,
+Dominator, Worldbreaker) and the first kill of five story bosses (Fracture Commander: Light of Solara; Siege Beast: Thunder Lord;
+Ascendant Construct: Ashfang; Archive Warden: Silent Horizon; Vael-Turog: Gravity Lance; Severant: World Ender). Nine new boss-drop
+exotics (Vanta Repeater, Skitter, Last Word, Hush, Gravedigger, Avalanche, Prism Breaker, Solstice Cannon, Redline) and every named
+exotic carry a fixed signature perk (weapons.gd SIGNATURE: arc/plasma Tempest, void/cryo Devour, thermal/kinetic Overcharge). Test:
+`godot --headless --path godot-world-fracture --script res://tests/gear/mission_weapons_test.gd` (not yet run: no Godot in the sandbox;
+the data rules were checked with a script).

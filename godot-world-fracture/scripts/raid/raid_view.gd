@@ -827,7 +827,7 @@ func _process(dt: float) -> void:
 		var mv: Vector2 = controls.move
 		if autopilot:
 			mv = Vector2.ZERO
-		operator.step(dt, mv, controls.take_look(), controls.take_jump(), controls.sprint)
+		operator.step(dt, mv, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
 		if controls.take_next():
 			gunplay.next_weapon()
 		gunplay.step(dt, cam, controls.fire, controls.take_reload(), Vector2(operator.velocity.x, operator.velocity.z).length())

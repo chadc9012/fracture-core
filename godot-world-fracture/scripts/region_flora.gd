@@ -99,7 +99,110 @@ static func tree_lods(kind: String, height: float) -> Array:
 	if full == null or cards == null:
 		return []
 	_matte_cards(cards)
+	_sway(full, height)
+	_sway(cards, height, true)
 	return [[full, Phone.tree_detail_range()], [cards, 900.0]]
+
+## Trees in the wind (owner, Nov 28 "Add wind a breeze"): the Meshy tree's own materials become a shader that leans the
+## crown downwind and lets the leaves flutter, by the `wind` shader global (scripts/world/weather.gd) — the trunk's foot
+## stays put. Same textures, colour, normal map, roughness and alpha cut-out. Done once per cached mesh.
+const WeatherRules := preload("res://scripts/world/weather.gd")
+static var _sway_shaders := {}
+
+static func _sway(mesh: Mesh, height: float, cards := false) -> void:
+	if mesh == null or mesh.has_meta("sway"):
+		return
+	mesh.set_meta("sway", true)
+	for i in mesh.get_surface_count():
+		var m := mesh.surface_get_material(i) as BaseMaterial3D
+		if m == null:
+			continue
+		var cut := m.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED
+		var sm := ShaderMaterial.new()
+		sm.shader = _sway_shader(cut, m.cull_mode == BaseMaterial3D.CULL_DISABLED)
+		sm.set_shader_parameter("albedo", m.albedo_color)
+		sm.set_shader_parameter("has_tex", m.albedo_texture != null)
+		if m.albedo_texture:
+			sm.set_shader_parameter("albedo_tex", m.albedo_texture)
+		var nt: Texture2D = m.normal_texture if m.normal_enabled else null
+		sm.set_shader_parameter("has_normal", nt != null)
+		if nt:
+			sm.set_shader_parameter("normal_tex", nt)
+			sm.set_shader_parameter("normal_scale", m.normal_scale)
+		sm.set_shader_parameter("rough", m.roughness)
+		# roughness and metal as the StandardMaterial reads them: each from its own texture and channel, or flat
+		var chan := [Vector4(1, 0, 0, 0), Vector4(0, 1, 0, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 0, 1), Vector4(0.2126, 0.7152, 0.0722, 0)]
+		sm.set_shader_parameter("has_rough_tex", m.roughness_texture != null)
+		if m.roughness_texture:
+			sm.set_shader_parameter("rough_tex", m.roughness_texture)
+			sm.set_shader_parameter("rough_chan", chan[int(m.roughness_texture_channel)])
+		sm.set_shader_parameter("has_metal_tex", m.metallic_texture != null)
+		if m.metallic_texture:
+			sm.set_shader_parameter("metal_tex", m.metallic_texture)
+			sm.set_shader_parameter("metal_chan", chan[int(m.metallic_texture_channel)])
+		sm.set_shader_parameter("metal", m.metallic)
+		sm.set_shader_parameter("spec", m.metallic_specular)
+		sm.set_shader_parameter("scissor", m.alpha_scissor_threshold if m.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR else 0.5)
+		sm.set_shader_parameter("tree_h", height)
+		sm.set_shader_parameter("cards", cards)
+		mesh.surface_set_material(i, sm)
+
+static func _sway_shader(cut: bool, two_sided: bool) -> Shader:
+	var key := "%s:%s" % [cut, two_sided]
+	if _sway_shaders.has(key):
+		return _sway_shaders[key]
+	var sh := Shader.new()
+	sh.code = "shader_type spatial;\nrender_mode " + ("cull_disabled" if two_sided else "cull_back") + ";\n" + WeatherRules.WIND_GLSL + """
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_enable;
+uniform vec4 albedo : source_color = vec4(1.0);
+uniform bool has_tex = false;
+uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform bool has_normal = false;
+uniform float normal_scale = 1.0;
+uniform float rough = 1.0;
+uniform float spec = 0.5;
+uniform float metal = 0.0;
+uniform bool has_rough_tex = false;
+uniform sampler2D rough_tex : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform vec4 rough_chan = vec4(1.0, 0.0, 0.0, 0.0);
+uniform bool has_metal_tex = false;
+uniform sampler2D metal_tex : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform vec4 metal_chan = vec4(1.0, 0.0, 0.0, 0.0);
+uniform float scissor = 0.5;
+uniform float tree_h = 10.0;
+// leaf cards (tools/tree_cards.py): the horizontal crown card samples the atlas's lower half (glTF flips V). Seen from
+// below or edge-on it read as black sheets through the forest (Nov 28 "clean up those scenes"): it shows only to a
+// camera looking down on it.
+uniform bool cards = false;
+varying vec3 wpos;
+void vertex() {
+	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	float sc = length(MODEL_MATRIX[1].xyz);
+	float h = clamp(VERTEX.y / tree_h, 0.0, 1.3);
+	vec2 push = wind_push(MODEL_MATRIX[3].xyz, h, tree_h * sc);
+	// the leaves flutter on top of the lean
+	float fl = sin(TIME * (5.0 + wind.z * 6.0) + VERTEX.x * 3.1 + VERTEX.z * 2.7) * 0.015 * h * tree_h * sc * (0.2 + wind.z);
+	vec3 wo = vec3(push.x + fl * wind.x, 0.0, push.y + fl * wind.y);
+	VERTEX += transpose(mat3(MODEL_MATRIX)) * wo / max(dot(MODEL_MATRIX[0].xyz, MODEL_MATRIX[0].xyz), 1e-4);
+}
+void fragment() {
+	vec4 c = albedo;
+	if (has_tex) { c *= texture(albedo_tex, UV); }
+	if (cards) {
+		vec3 to_cam = normalize(CAMERA_POSITION_WORLD - wpos);
+		if (UV.y > 0.5) {
+			c.a *= smoothstep(0.35, 0.6, to_cam.y);
+		}
+	}
+	ALBEDO = c.rgb;
+""" + ("	ALPHA = c.a;\n	ALPHA_SCISSOR_THRESHOLD = scissor;\n" if cut else "") + """	if (has_normal) { NORMAL_MAP = texture(normal_tex, UV).rgb; NORMAL_MAP_DEPTH = normal_scale; }
+	ROUGHNESS = has_rough_tex ? rough * dot(texture(rough_tex, UV), rough_chan) : rough;
+	METALLIC = has_metal_tex ? metal * dot(texture(metal_tex, UV), metal_chan) : metal;
+	SPECULAR = spec;
+}
+"""
+	_sway_shaders[key] = sh
+	return sh
 
 const Phone := preload("res://scripts/phone.gd")
 
@@ -168,6 +271,8 @@ static func plant(r: Node, trees: Array[Transform3D]) -> Array[Transform3D]:
 				var far := glb_mesh("res://models/city/palm-lod.glb", 11.0, glb_mesh("res://models/city/palm.glb", 11.0))   # the LOD file has no textures: the city palm lends its own
 				for j in 3:
 					var mesh := glb_mesh("res://models/foliage/palm-%s.glb" % ["a", "b", "c"][j], 11.0)
+					_sway(mesh, 11.0)   # palms bend in the wind too
+					_sway(far, 11.0)
 					var xs: Array[Transform3D] = []
 					xs.assign(parts[j])
 					if mesh != null and not xs.is_empty():
@@ -498,14 +603,15 @@ static func bamboo_material() -> ShaderMaterial:
 	var sh := Shader.new()
 	sh.code = """shader_type spatial;
 render_mode cull_disabled;
+""" + WeatherRules.WIND_GLSL + """
 varying float hy;
 varying float tuft;
 void vertex() {
 	hy = VERTEX.y;
 	tuft = length(VERTEX.xz) > 0.25 ? 1.0 : 0.0;
-	// the clump sways from the ground up
-	float sway = sin(TIME * 1.3 + NODE_POSITION_WORLD.x * 0.2) * 0.012 * hy * hy * 0.1;
-	VERTEX.x += sway;
+	// the clump sways from the ground up, downwind (scripts/world/weather.gd)
+	vec2 push = wind_push(MODEL_MATRIX[3].xyz, clamp(hy / 8.0, 0.0, 1.2), 8.0);
+	VERTEX.xz += push;
 }
 void fragment() {
 	float node = smoothstep(0.04, 0.0, abs(fract(hy * 0.9) - 0.5) - 0.46);
@@ -920,7 +1026,10 @@ static func landmark_fx(r: Node) -> void:
 				if b2.distance_to(at) < 25.0:
 					top = maxf(top, r._h(b2.x, b2.y) + r._bh(bd))
 			var kind := "globe" if cat in ["park", "landmark", "university", "civic", "research"] else ("figure" if cat in ["store", "mall"] else "emblem")
-			var hg := Fx.hologram(kind, cols[holos % cols.size()], 20.0)
+			# 12 m, half bright and fading as you come close (owner, Nov 28: "Some buildings … don't show up" — at 20 m the
+			# globe's additive light clipped to a white orb that covered the block from the street)
+			var hg := Fx.hologram(kind, cols[holos % cols.size()], 12.0)
+			Fx.soften(hg, 0.5, 70.0)
 			hg.position = Vector3(at.x, top + 0.2, at.y)
 			hg.add_to_group("place_holo")   # the overlook's VIEW hides them: from the crag they read as white orbs over the city
 			r._world.add_child(hg)

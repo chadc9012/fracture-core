@@ -207,6 +207,9 @@ func _build_overlay() -> void:
 	var s := Label.new()
 	var now := Time.get_datetime_dict_from_system()
 	s.text = "%s · %02d:%02d" % [String(spot.sub), int(now.hour), int(now.minute)]
+	var wl: String = region.weather_line() if region.has_method("weather_line") else ""
+	if wl != "":
+		s.text += "\n" + wl
 	s.modulate = Color(0.75, 0.88, 1.0)
 	v.add_child(s)
 	var back := Button.new()
@@ -216,15 +219,15 @@ func _build_overlay() -> void:
 	back.pressed.connect(_end_view)
 	_overlay.add_child(back)
 	# the places in view
-	var m: Dictionary = Data.map(map_id)
+	var m: Dictionary = _data().map(map_id)
 	for row in NEAR:
 		var at := _near_point(m, String(row[0]))
 		if at != Vector3.INF:
 			_mark(String(row[1]), "", at)
-	var home: Dictionary = Data.continent(_continent_of(map_id))
+	var home: Dictionary = _data().continent(_continent_of(map_id))
 	if not home.is_empty():
 		for row in FAR:
-			var to: Dictionary = Data.continent(String(row[0]))
+			var to: Dictionary = _data().continent(String(row[0]))
 			if to.is_empty():
 				continue
 			var bd := bearing(home, to)
@@ -269,7 +272,7 @@ func _near_point(m: Dictionary, key: String) -> Vector3:
 	return Vector3.INF
 
 func _continent_of(id: String) -> String:
-	for c in Data.continents():
+	for c in _data().continents():
 		if (c.get("maps", []) as Array).has(id):
 			return String(c.id)
 	return ""
@@ -319,3 +322,8 @@ func shown() -> Array:
 		if (mk[0] as Label).visible:
 			out.append((mk[0] as Label).text.get_slice("\n", 0).trim_prefix("◆ "))
 	return out
+
+## the Data autoload, found at run time: naming the autoload made every script that loads this one (data.gd preloads it
+## for the POI) fail to compile in the `--script` tests, which run without autoloads (the wardrobe and clothing tests)
+func _data() -> Node:
+	return get_tree().root.get_node("Data")

@@ -124,7 +124,7 @@ func _process(dt: float) -> void:
 		var want: float = atan2(to.x, to.z) if to.length() < 4.0 else float(st.yaw)
 		m.heading = lerp_angle(m.heading, want, minf(1.0, 5.0 * dt))
 		m.step(dt, Vector2.ZERO, Vector2.ZERO, false, false)
-	operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint)
+	operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
 	if not _look.is_empty():
 		cam.position = _look[0]
 		cam.look_at(_look[1])

@@ -5,6 +5,8 @@
  * Future raids join RAID_INSTANCES with their own off-map site. */
 import { HOLLOW_STAR_SITE } from "./hollow-star-site";
 import { HOLLOW_STAR_ID } from "./hollow-star-data";
+import { ASHEN_CHOIR_SITE } from "./ashen-choir-site";
+import { ASHEN_CHOIR_ID } from "./ashen-choir-data";
 import { WORLD_RADIUS } from "./world";
 import { TERMINALS, arrivalPoint } from "./travel";
 
@@ -22,6 +24,7 @@ export type RaidInstance = {
 
 export const RAID_INSTANCES: readonly RaidInstance[] = [
   { id: HOLLOW_STAR_ID, name: "The Hollow Star", scenarioId: "astravore", site: HOLLOW_STAR_SITE, entrance: "Nexus City · Subterranean Fracture", homeRegion: "nexus" },
+  { id: ASHEN_CHOIR_ID, name: "The Ashen Choir", scenarioId: "cantor", site: ASHEN_CHOIR_SITE, entrance: "The Cinderfall · Burned Cathedral", homeRegion: "nexus" },
 ];
 export const raidById = (id: string) => RAID_INSTANCES.find((r) => r.id === id) ?? null;
 

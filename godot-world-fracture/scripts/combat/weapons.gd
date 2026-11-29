@@ -153,15 +153,24 @@ const PERKS := {
 	"devour":        { "name": "Devour", "text": "Kills restore shield and hull", "exotic": true },
 }
 const EXOTIC_PERKS := ["overcharge", "tempest", "devour"]
+## the named exotics' own signature (Nov 28): arc and plasma weapons chain (Tempest), void and cryo ones feed on kills (Devour),
+## thermal and kinetic ones build to the big hit (Overcharge); an exotic not named here rolls one by its id
+const SIGNATURE := {
+	"Vanta Repeater": "devour", "Skitter": "tempest", "Last Word": "overcharge", "Hush": "devour", "Gravedigger": "overcharge", "Avalanche": "devour",
+	"Prism Breaker": "tempest", "Solstice Cannon": "overcharge", "Redline": "overcharge",
+	"Lightbringer": "tempest", "Eclipse SMG": "overcharge", "Doombringer": "overcharge", "Soulpiercer": "devour", "Dominator": "tempest",
+	"Worldbreaker": "overcharge", "Light of Solara": "tempest", "Silent Horizon": "devour", "Thunder Lord": "tempest", "Gravity Lance": "devour",
+	"World Ender": "overcharge", "Aether Rifle": "tempest", "Reality-Shift Carbine": "devour", "Echo Lance": "tempest", "Fracture Core Shard": "devour",
+}
 
 ## a worn item's perks, fixed by its id (so the same rifle always rolls the same): two from the frame's pool, and an
 ## exotic's signature perk first
-static func item_perks(item_id: String, frame: String, rarity := "") -> Array:
+static func item_perks(item_id: String, frame: String, rarity := "", item_name := "") -> Array:
 	var pool: Array = (FRAMES[known(frame)].get("perks", []) as Array).duplicate()
 	var out: Array = []
 	var h := absi(item_id.hash())
 	if rarity == "exotic":
-		out.append(EXOTIC_PERKS[h % EXOTIC_PERKS.size()])
+		out.append(String(SIGNATURE.get(item_name, EXOTIC_PERKS[h % EXOTIC_PERKS.size()])))
 	for k in 2:
 		if pool.is_empty():
 			break

@@ -29,6 +29,9 @@ def pack(path, line_key="lines"):
 
 
 data = {"main": pack("aftershock.json"), "side": pack("side_missions.json"), "unique": pack("unique_encounters.json")}
+# the side missions grouped as the board shows them
+_order = {"character": 0, "faction": 1, "army": 2, "event": 3}
+data["side"].sort(key=lambda r: (_order.get(r.get("category"), 9), r["id"]))
 # the hidden encounters: how each is found and what it takes (tools/campaign/unique/encounters.py)
 uq = json.load(open(os.path.join(ROOT, "data", "dialogue", "unique_encounters.json")))
 by_mission = {e["mission"]: e for e in uq["encounters"]}

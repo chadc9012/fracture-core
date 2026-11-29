@@ -190,5 +190,37 @@ func _init() -> void:
 	r7 = r7 and ry2.over and ry2.winner == "them" and ry2.reason.begins_with("Eliminated · placed 20 of 20")
 	print("Fracture Royale: circle phases, storm damage, waves every 40 s, the lobby empties, placement on death: ", r7, " alive ", ry.alive)
 	ok = ok and r7
+	# Shard Harvest: kills score nothing; a kill drops the fallen fighter's shard; the other team takes it for a point, its
+	# own team denies it; the operator gets it on a tie; unreached shards fade after SHARD_LIFE; first to 60
+	var hv := Match.new(Arena.mode("harvest"), [])
+	var r8: bool = hv.kind == "harvest" and hv.target() == 60
+	hv.score(1, true)
+	r8 = r8 and hv.us == 0 and hv.player_kills == 1
+	hv.drop_shard(10.0, 0.0, 0)    # a rival fell at (10, 0)
+	hv.drop_shard(-10.0, 0.0, 1)   # one of ours at (-10, 0)
+	hv.drop_shard(30.0, 30.0, 0)   # one nobody reaches
+	var units := [{ "id": "player", "team": 1, "x": 10.5, "z": 0.0, "alive": true }, { "id": "bot-2", "team": 0, "x": 10.5, "z": 0.0, "alive": true },
+		{ "id": "bot-7", "team": 1, "x": -10.0, "z": 1.0, "alive": true }]
+	hv.tick(0.05, {}, 1, 1, units)
+	r8 = r8 and hv.us == 1 and hv.them == 0 and hv.player_taken == 1 and hv.shards.size() == 1
+	# bot-7 stood on our own shard: denied, no point to anyone
+	r8 = r8 and hv.harvest_events.size() == 2 and String(hv.harvest_events[0].kind) == "taken" and String(hv.harvest_events[1].kind) == "denied"
+	var dead_rival := [{ "id": "bot-2", "team": 0, "x": 30.0, "z": 30.0, "alive": false }]
+	hv.tick(0.05, {}, 1, 1, dead_rival)
+	r8 = r8 and hv.shards.size() == 1   # the fallen don't pick up
+	hv.tick(Match.SHARD_LIFE, {}, 1, 1, [])
+	r8 = r8 and hv.shards.is_empty() and hv.us == 1
+	# a rival takes one of ours: their point
+	hv.drop_shard(0.0, 0.0, 1)
+	hv.tick(0.05, {}, 1, 1, [{ "id": "bot-2", "team": 0, "x": 0.5, "z": 0.5, "alive": true }])
+	r8 = r8 and hv.them == 1
+	for i in 59:
+		hv.drop_shard(0.0, 0.0, 0)
+		hv.tick(0.05, {}, 1, 1, [{ "id": "player", "team": 1, "x": 0.0, "z": 0.0, "alive": true }])
+	r8 = r8 and hv.over and hv.winner == "us" and hv.us == 60
+	var arena_k := Arena.new("kaiju-complex")
+	r8 = r8 and "harvest" in arena_k.def.modes
+	print("Shard Harvest: kills drop shards, take to score, deny your own, fade, first to 60: ", r8, " us ", hv.us, " them ", hv.them)
+	ok = ok and r8
 	print("Modes test: ", ok)
 	quit(0 if ok else 1)

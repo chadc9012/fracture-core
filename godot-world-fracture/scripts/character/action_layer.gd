@@ -75,6 +75,10 @@ func play(name: String, clip: Dictionary, speed := 1.0, seconds := -1.0) -> void
 	if was == "":
 		c.w = 0.0
 
+## a stance that replaces another one already showing cross-fades from it over XFADE seconds (movement pass, Nov 28:
+## crouch → crouch walk → crouch aim popped from pose to pose); the old one keeps playing underneath until the new one is in
+const XFADE := 0.22
+
 func stance(name: String, clip: Dictionary = {}) -> void:
 	var c: Dictionary = _ch.stance
 	if name == String(c.name) and float(c.want) > 0.0:
@@ -82,6 +86,9 @@ func stance(name: String, clip: Dictionary = {}) -> void:
 	if name == "" or clip.is_empty():
 		c.want = 0.0
 		return
+	if String(c.name) != "" and float(c.w) > 0.05 and not (c.clip as Dictionary).is_empty():
+		c.prev = { "clip": c.clip, "t": c.t, "len": c.len }
+		c.xf = 0.0
 	c.name = name
 	c.clip = clip
 	c.t = 0.0
@@ -126,7 +133,8 @@ func apply(dt: float) -> void:
 		if String(c.name) == "":
 			continue
 		var target := float(c.want)
-		c.w = move_toward(float(c.w), target, dt / (FADE_IN if target > float(c.w) else FADE_OUT))
+		var clip_fade := float((c.clip as Dictionary).get("fade", FADE_IN))
+		c.w = move_toward(float(c.w), target, dt / (clip_fade if target > float(c.w) else maxf(FADE_OUT, clip_fade)))
 		if float(c.w) <= 0.0 and target <= 0.0:
 			if key == "action":
 				finished.emit(String(c.name))
@@ -147,7 +155,19 @@ func apply(dt: float) -> void:
 			while int(c.fired) < evs.size() and float(evs[int(c.fired)][0]) <= u:
 				event.emit(String(evs[int(c.fired)][1]))
 				c.fired = int(c.fired) + 1
-		_write(sk, Clips.sample(clip, u), String(clip.get("mask", "full")), float(c.w))
+		var w_new := float(c.w)
+		if key == "stance" and c.has("prev"):
+			# the stance being replaced, still playing, under the new one easing in
+			var pv: Dictionary = c.prev
+			pv.t = float(pv.t) + dt
+			var pclip: Dictionary = pv.clip
+			var pu := fposmod(float(pv.t) / maxf(float(pv.len), 1e-3), 1.0) if bool(pclip.get("loop", false)) else minf(1.0, float(pv.t) / maxf(float(pv.len), 1e-3))
+			_write(sk, Clips.sample(pclip, pu), String(pclip.get("mask", "full")), float(c.w))
+			c.xf = minf(1.0, float(c.xf) + dt / XFADE)
+			w_new = float(c.w) * float(c.xf)
+			if float(c.xf) >= 1.0:
+				c.erase("prev")
+		_write(sk, Clips.sample(clip, u), String(clip.get("mask", "full")), w_new)
 
 func _allowed(mask: String, param: String) -> bool:
 	match mask:

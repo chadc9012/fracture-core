@@ -71,6 +71,13 @@ var touch := false
 var _mouse_captured := false
 ## the cinematics (m01_cinema.gd on cutscene.gd); tests and shot captures set skip_cinema to jump straight past them
 static var skip_cinema := false
+## home (owner, Nov 28, GTA's sleep-and-save): after Mission 1, the street's Apartment 12-04 door opens the apartment as
+## your home — no alarm, no story — with the bed to sleep in (SLEEP: until morning or until night, the GTA cut from
+## asleep to up, the game saved) and the front door back out to the street at the hour you woke. main.gd sets it.
+static var home := false
+## the hour you woke at, for the street you walk back out to (main.gd reads it when the view closes); null if you didn't sleep
+var wake_night: Variant = null
+var _home := false
 var _cs: Control
 var _cine_props := {}
 var _stairwell := {}
@@ -107,12 +114,25 @@ var _fire_btn: Button
 var _btns: Array = []
 var _keys := {}
 
+## Loading (owner, Nov 28: "loading in the first mission before you get into apartment"): the whole street, the four
+## interiors and the cinematic's props were built in one frame of _ready, so the phone showed a frozen screen for seconds
+## before the apartment. Now a loading card is up first, the build runs a step a frame with its bar filling, and the card
+## fades once the apartment has drawn (the first frame compiles the shaders). `built` / `is_built` tell callers.
+signal built
+var is_built := false
+var _loading: Control
+var _load_bar: ColorRect
+
 func _ready() -> void:
 	_rng.seed = 2207
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	touch = DisplayServer.is_touchscreen_available() or OS.has_feature("mobile")
+	_loading_card()
+	await get_tree().process_frame
+	await get_tree().process_frame
 	_load_profile()
 	var svc := SubViewportContainer.new()
+	move_child(_loading, -1)
 	svc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	svc.stretch = true
 	add_child(svc)
@@ -129,12 +149,15 @@ func _ready() -> void:
 	world = street_root
 	_environment()
 	_street()
+	await _step(0.15)
 	_buildings()
+	await _step(0.3)
 	_skyline()
 	_props()
 	_cars()
 	_residences_front()
 	_street_collision()
+	await _step(0.45)
 	for c in street_root.get_children():
 		if c is WorldEnvironment:
 			street_env = (c as WorldEnvironment).environment
@@ -147,10 +170,12 @@ func _ready() -> void:
 	world = int_root
 	_interior_env()
 	_apartment()
+	await _step(0.6)
 	_hallway()
 	_lounge()
 	_lobby()
 	_interior_skyline()
+	await _step(0.75)
 	_cine_props = { "cracks": Cinema.window_cracks(self), "tear": Cinema.sky_tear(self), "nova": Cinema.nova_ui(self, APT + Vector3(5.0, 0, -2.4)) }
 	_cine_props.sleeper = Cinema.sleeper(self)
 	_stairwell = Cinema.stairwell(self)
@@ -173,6 +198,8 @@ func _ready() -> void:
 	_cine_cam.far = 2500.0
 	street_root.add_child(_cine_cam)
 	_build_hud()
+	move_child(_loading, -1)
+	await _step(0.9)
 	_cs = Cutscene.new()
 	add_child(_cs)
 	_cs.cam = _cine_cam
@@ -182,7 +209,13 @@ func _ready() -> void:
 	add_child(_siren)
 	_load()
 	op.dress(story.powers() == 0)   # at home in regular clothes until the Fracture
-	if story.phase == "DONE":
+	_home = home
+	home = false
+	if _home:
+		_go_room("apt", APT + Vector3(-1.2, 0, 3.4), PI * 0.8, false)
+		op.set_powers(story.powers())
+		_say([["", "Apartment 12-04. Home. The bed's where you left it."]])
+	elif story.phase == "DONE":
 		_go_street(RES_DOOR + Vector3(3, 0, 0), -PI / 2, false)
 		_set_fracture(true)
 		op.set_powers(3)
@@ -196,6 +229,63 @@ func _ready() -> void:
 		else:
 			_say([["", "Apartment 12-04. Morning light through the glass. Just another day in Nexus City."]])
 	_update_hud()
+	await _step(1.0)
+	# two drawn frames under the card (the first compiles the room's shaders), then it fades
+	await get_tree().process_frame
+	await get_tree().process_frame
+	is_built = true
+	built.emit()
+	var tw := create_tween()
+	tw.tween_property(_loading, "modulate:a", 0.0, 0.45)
+	tw.tween_callback(_loading.queue_free)
+
+func _step(f: float) -> void:
+	if _load_bar:
+		_load_bar.size.x = 360.0 * f
+	await get_tree().process_frame
+
+func _loading_card() -> void:
+	_loading = Control.new()
+	_loading.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_loading.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(_loading)
+	var bg := ColorRect.new()
+	bg.color = Color(0.02, 0.025, 0.04)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_loading.add_child(bg)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_loading.add_child(center)
+	var box := VBoxContainer.new()
+	box.custom_minimum_size = Vector2(360, 0)
+	box.add_theme_constant_override("separation", 10)
+	center.add_child(box)
+	var m := Label.new()
+	m.text = "MISSION 01"
+	m.add_theme_font_size_override("font_size", 14)
+	m.modulate = Color(0.55, 0.75, 1.0)
+	box.add_child(m)
+	var t := Label.new()
+	t.text = "THE FRACTURE"
+	t.add_theme_font_size_override("font_size", 34)
+	box.add_child(t)
+	var w := Label.new()
+	w.text = "Nexus City Residences · Apartment 12-04"
+	w.modulate = Color(0.8, 0.82, 0.88)
+	box.add_child(w)
+	var track := ColorRect.new()
+	track.color = Color(1, 1, 1, 0.12)
+	track.custom_minimum_size = Vector2(360, 4)
+	box.add_child(track)
+	_load_bar = ColorRect.new()
+	_load_bar.color = GOLD
+	_load_bar.size = Vector2(0, 4)
+	track.add_child(_load_bar)
+	var l := Label.new()
+	l.text = "LOADING"
+	l.add_theme_font_size_override("font_size", 12)
+	l.modulate = Color(1, 1, 1, 0.5)
+	box.add_child(l)
 
 # --------------------------------------------------------------------------------------------- saving
 func _load() -> void:
@@ -686,7 +776,9 @@ func _apartment() -> void:
 	var envelope := _box(Vector3(0.3, 0.012, 0.2), c + Vector3(-2.0, 0.83, 5.12), flat(Color(0.97, 0.95, 0.9), 0.6, 0.0, 0.25))
 	envelope.rotation.y = 0.35
 	_interact("apt", c + Vector3(-2.0, 0, 4.45), 1.1, "Open the envelope", func() -> void: _letter(envelope), func() -> bool: return _todo("mail"), "mail")
-	_interact("apt", c + Vector3(1.0, 0, 4.8), 1.4, "Go out to the corridor", func() -> void: _go_room("hall", HALL + Vector3(1.0, 0, -6.0), 0.0), func() -> bool: return true, "to_hall")
+	_interact("apt", c + Vector3(1.0, 0, 4.8), 1.4, "Go out to the corridor", func() -> void: _go_room("hall", HALL + Vector3(1.0, 0, -6.0), 0.0), func() -> bool: return not _home, "to_hall")
+	_interact("apt", c + Vector3(1.0, 0, 4.8), 1.4, "Out to the street", func() -> void: _release_mouse(); closed.emit(), func() -> bool: return _home, "home_out")
+	_interact("apt", c + Vector3(-4.6, 0, -1.6), 1.7, "Sleep", _sleep_menu, func() -> bool: return _home, "sleep")
 
 var _news: ShaderMaterial
 func _news_mat() -> ShaderMaterial:
@@ -1142,6 +1234,48 @@ func _play_opening() -> void:
 		return   # stopped by a jump to another moment
 	_set_world(false)
 	_say([["", "Apartment 12-04. Just another day in Nexus City."]])
+
+# --------------------------------------------------------------------------------------------- home: sleep and save
+var _sleep_panel: Control
+## SLEEP on the home bed: until morning or until night
+func _sleep_menu() -> void:
+	if _sleep_panel or _busy:
+		return
+	_release_mouse()
+	_sleep_panel = PanelContainer.new()
+	_sleep_panel.set_anchors_preset(Control.PRESET_CENTER)
+	_sleep_panel.position = Vector2(-160, -110)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	_sleep_panel.add_child(v)
+	var t := Label.new()
+	t.text = "SLEEP\nThe game is saved when you wake."
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(t)
+	for opt: Array in [["UNTIL MORNING", false], ["UNTIL NIGHT", true], ["NOT NOW", null]]:
+		var b := Button.new()
+		b.text = String(opt[0])
+		b.custom_minimum_size = Vector2(320, 48)
+		var night: Variant = opt[1]
+		b.pressed.connect(func() -> void:
+			_sleep_panel.queue_free()
+			_sleep_panel = null
+			if night != null:
+				_sleep(bool(night)))
+		v.add_child(b)
+	hud.add_child(_sleep_panel)
+
+## lie down, the night (or the day) goes by, up again — and the game saved
+func _sleep(until_night: bool) -> void:
+	await _play_cine(Cinema.sleep_cycle(self, until_night))
+	_sleeping(false)
+	wake_night = until_night
+	_load_profile()
+	profile["home_time"] = "night" if until_night else "day"
+	profile["slept"] = int(profile.get("slept", 0)) + 1
+	_save_profile()
+	_save()
+	_say([["", "GAME SAVED · %s in Apartment 12-04." % ("Night" if until_night else "Morning")]])
 
 ## the opening's sleeper in the bed while the operator is "asleep" (the playable body hides), and back
 func _sleeping(on: bool) -> void:
@@ -1718,6 +1852,8 @@ func _camera_punch(strength: float) -> void:
 
 # --------------------------------------------------------------------------------------------- the frame loop
 func _process(delta: float) -> void:
+	if not is_built:
+		return
 	_now += delta
 	# subtitles
 	if _line_t > 0.0:
@@ -1862,6 +1998,8 @@ func _read_input() -> void:
 	op.run = _keys.get(KEY_SHIFT, false) or _joy_vec.length() > 0.85
 
 func _input(e: InputEvent) -> void:
+	if not is_built:
+		return
 	if e is InputEventKey:
 		var k := e as InputEventKey
 		_keys[k.keycode] = k.pressed
@@ -2272,6 +2410,8 @@ func _draw_minimap() -> void:
 # --------------------------------------------------------------------------------------------- shots (testing)
 ## jump straight to a moment: "apt", "lobby", "hall", "lounge", "street", "cine", "dazed", "surge", "anchor", "done"
 func shot(moment: String) -> void:
+	if not is_built:
+		await built
 	_cs.stop()
 	# cutscene captures: "op-2" plays the opening from its third shot, "fr-5" the Fracture from its sixth, "fp-4" the
 	# stairwell, "nw-1" the new world
@@ -2345,6 +2485,15 @@ func shot(moment: String) -> void:
 					_wardrobe()
 		"console":
 			_go_room("apt", APT + Vector3(-2.0, 0, 2.2), PI, false)
+		# the opening's sleeper, held still: "sleep" over the pillow, "sleepwide" from the bedroom door, "sleepside" level
+		"sleep", "sleepwide", "sleepside", "sleeptop":
+			_go_room("apt", APT + Vector3(-2.0, 0, 2.2), PI, false)
+			_sleeping(true)
+			var h := Cinema.sleep_head_at(self)
+			var from: Vector3 = { "sleep": h + Vector3(1.8, 1.05, 1.6), "sleepwide": APT + Vector3(-3.2, 2.0, 0.2), "sleepside": h + Vector3(3.6, 0.9, 1.4), "sleeptop": h + Vector3(3.0, 0.2, 0.9) }[moment]
+			_cine_cam.global_position = from
+			_cine_cam.look_at(h + Vector3(0, -0.2, 0.5) if moment == "sleep" else (h + Vector3(0, -0.1, 0.9) if moment == "sleeptop" else h + Vector3(0, -0.25, 0.9)))
+			_cine_cam.current = true
 		"cine", "dazed", "surge", "anchor", "done":
 			for s: String in ["dress", "breakfast", "phone", "mail", "news"]:
 				story.mark(s, 0.0)

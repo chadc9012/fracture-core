@@ -2,6 +2,7 @@
  * framed node beside the destination it belongs to, a hover card, and a full launch screen. Pure data + status; the screen
  * is in DestinationMap.tsx. Dungeons launch straight into their descent (descent-runtime.ts `launch`); the raid launches
  * its off-map instance (raid-instances.ts) — neither can be started by walking up to it except a dungeon's own world gate. */
+import { DUNGEONS } from "./dungeons";
 import { RANKS, SIGNATURE_DUNGEONS, buildDescent, dayOf, gatesForDay, shownDepth, type FractureGate, type RiftRank, type SignatureDungeon } from "./fracture-gates";
 import { CHAMPION_NAME, LIVES, clearedTodayKey, sealKey, tierPlan, type ChampionType, type Seal } from "./descent-run";
 import { RAID_INSTANCES, raidArrival, type RaidInstance } from "./raid-instances";
@@ -41,7 +42,7 @@ const DUNGEON_AT: Record<string, { x: number; y: number }> = {
   "iron-grave": { x: 1408, y: 326 }, "eternal-whiteout": { x: 770, y: 120 }, "crucible-fallen": { x: 1024, y: 116 },
   "sublevel-protocol": { x: 790, y: 604 }, "forgotten-foundation": { x: 1004, y: 404 }, "abyssal-vault": { x: 454, y: 590 },
 };
-const RAID_AT: Record<string, { x: number; y: number }> = { [HOLLOW_STAR_ID]: { x: 868, y: 196 } };
+const RAID_AT: Record<string, { x: number; y: number }> = { [HOLLOW_STAR_ID]: { x: 868, y: 196 }, "ashen-choir": { x: 800, y: 200 } };
 const RAID_DESTINATION: Record<string, DestinationId> = { [HOLLOW_STAR_ID]: "nexus" };
 
 export const MAP_NODES: readonly MapNode[] = [
@@ -143,7 +144,7 @@ export type RaidBrief = {
 export function raidBrief(p: Pick<PlayerProgression, "earnedRewards" | "dungeonClears">, raidId: string): RaidBrief | null {
   const raid = RAID_INSTANCES.find((r) => r.id === raidId);
   if (!raid) return null;
-  const def = HOLLOW_STAR; // the only raid; a second raid adds its own definition here
+  const def = DUNGEONS.find((d) => d.id === raidId) ?? HOLLOW_STAR;
   return {
     raid, encounters: def.stages.map((s) => ({ id: s.id, name: s.name, room: s.room ?? "" })), boss: def.boss, fireteam: RAID_VARIANTS.STANDARD.party,
     challengeFireteam: RAID_VARIANTS.CHALLENGE.party, duration: def.duration, cleared: (p.dungeonClears?.[raidId] ?? 0) > 0,

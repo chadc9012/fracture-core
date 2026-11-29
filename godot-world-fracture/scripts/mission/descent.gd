@@ -32,6 +32,7 @@ const Gunplay := preload("res://scripts/combat/gunplay.gd")
 const Enemies := preload("res://scripts/combat/enemies.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
 const Merchants := preload("res://scripts/npc/merchants.gd")
+const MissionWeapons := preload("res://scripts/gear/mission_weapons.gd")
 const Encounters := preload("res://scripts/mission/encounters.gd")
 const OutfitLook := preload("res://scripts/gear/outfit_look.gd")
 const SAVE := "user://quests.json"
@@ -64,6 +65,10 @@ var gunplay: Node3D
 var enemies: Node3D
 var progress := { "done": [], "current": "fd-02", "kills": 0, "relay": 0, "timer": 0.0, "wave": 0, "stage": 0 }
 var world_id := ""
+## the deserts are the Fracture Raiders' ground: their grunts stand in for the Nexus scouts there (enemies.gd "raider")
+const RAIDER_LANDS := ["wastelands", "ember", "crystal-badlands"]
+func _who(t: String) -> String:
+	return "raider" if t == "scout" and world_id in RAIDER_LANDS else t
 var cutscene: Control
 var boss: Node3D
 var _terminal: Node3D
@@ -433,8 +438,12 @@ func _complete() -> void:
 	var p := Gear.profile_load()
 	var res := Progression.grant(p, "quest", int(quest.nex), int(quest.xp), "%s complete" % String(quest.title))
 	Gear.profile_save(p)
-	# a quest drops from the elite pool
+	# a quest drops from the elite pool, and a Fracture Descent chapter pays its exotic (gear/mission_weapons.gd)
 	var gear := Gear.load_save()
+	var xw := MissionWeapons.grant_extra(gear, id, Gear.operator_power(gear, int(p.level)))
+	if not xw.is_empty():
+		Gear.save(gear)
+		res.lines.append("EXOTIC · %s (%d power)" % [String(xw.name), int(xw.power)])
 	var it := Gear.roll_drop(gear, "elite", randf(), Gear.operator_power(gear, int(p.level)), randi())
 	if not it.is_empty():
 		Gear.save(gear)
@@ -560,7 +569,7 @@ func _process(dt: float) -> void:
 			if gunplay:
 				gunplay.resupply()
 			operator.velocity = Vector3.ZERO
-	operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint)
+	operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
 	if beacon:
 		beacon.step(dt, operator)
 	if controls.take_next():
@@ -641,7 +650,7 @@ func _process(dt: float) -> void:
 					progress.wave = int(progress.wave) + 1
 					for k in 3:
 						var a := _rng.randf() * TAU
-						var e: RefCounted = enemies.spawn("drone" if k < 2 else "scout", _on_ground(waypoint + Vector3(cos(a), 0, sin(a)) * 26.0))
+						var e: RefCounted = enemies.spawn(_who("drone" if k < 2 else "scout"), _on_ground(waypoint + Vector3(cos(a), 0, sin(a)) * 26.0))
 						e.state = Enemies.State.ENGAGE
 						e.stays_down = true
 					controls.toast("HEAT %d · the district answers" % mini(int(progress.wave), 5))
@@ -686,7 +695,7 @@ func _spawn_guards() -> void:
 	_set_waypoint(_relays[2], true)
 	for k in 3:
 		var a := k * TAU / 3.0
-		var e: RefCounted = enemies.spawn("marksman" if k == 0 else "scout", _on_ground(_relays[2] + Vector3(cos(a), 0, sin(a)) * 12.0))
+		var e: RefCounted = enemies.spawn(_who("marksman" if k == 0 else "scout"), _on_ground(_relays[2] + Vector3(cos(a), 0, sin(a)) * 12.0))
 		e.stays_down = true      # a shot guard stays down (they used to stand again 8 s later)
 		_guards.append(e)
 
@@ -710,7 +719,7 @@ func _spawn_patrol(scout: bool) -> void:
 		return
 	var a := _rng.randf() * TAU
 	var at := _on_ground(operator.position + Vector3(cos(a), 0, sin(a)) * _rng.randf_range(28.0, 42.0))
-	var e: RefCounted = enemies.spawn("scout" if scout else "executor", at)
+	var e: RefCounted = enemies.spawn(_who("scout" if scout else "executor"), at)
 	e.state = Enemies.State.ALERT
 	e.timer = 0.3
 	_refresh()
@@ -777,7 +786,7 @@ func _spawn_guards_at(at: Vector3) -> void:
 		return
 	for k in 3:
 		var a := k * TAU / 3.0
-		var e: RefCounted = enemies.spawn("marksman" if k == 0 else "scout", _on_ground(at + Vector3(cos(a), 0, sin(a)) * 12.0))
+		var e: RefCounted = enemies.spawn(_who("marksman" if k == 0 else "scout"), _on_ground(at + Vector3(cos(a), 0, sin(a)) * 12.0))
 		e.stays_down = true
 		_guards.append(e)
 
@@ -852,7 +861,7 @@ func _spawn_core_wave(n: int) -> void:
 	var types: Array = roster[clampi(n - 1, 0, roster.size() - 1)]
 	for k in types.size():
 		var a := _rng.randf() * TAU
-		var e: RefCounted = enemies.spawn(String(types[k]), _on_ground(waypoint + Vector3(cos(a), 0, sin(a)) * _rng.randf_range(22.0, 32.0)))
+		var e: RefCounted = enemies.spawn(_who(String(types[k])), _on_ground(waypoint + Vector3(cos(a), 0, sin(a)) * _rng.randf_range(22.0, 32.0)))
 		e.state = Enemies.State.ENGAGE
 		e.stays_down = true      # a wave is beaten when it is down, it does not stand again
 

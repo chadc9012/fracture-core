@@ -232,7 +232,7 @@ function RaidView({ progression, onDeploy }: { progression: PlayerProgression; o
       </section>
       {RAID_INSTANCES.map((raid) => {
         const def = DUNGEONS.find((d) => d.id === raid.id);
-        const go = () => { const a = raidArrival(raid); setRaidLaunchTier(hollowStarTierUnlocked(progression, tierId) ? tierId : "normal"); onDeploy({ id: `raid:${raid.id}`, name: raid.name, sub: `Raid · ${raid.entrance}`, color: "#a970ff", x: a.x, z: a.z }); };
+        const go = () => { const a = raidArrival(raid); setRaidLaunchTier(raid.id === HOLLOW_STAR_ID && hollowStarTierUnlocked(progression, tierId) ? tierId : "normal"); onDeploy({ id: `raid:${raid.id}`, name: raid.name, sub: `Raid · ${raid.entrance}`, color: "#a970ff", x: a.x, z: a.z }); };
         return (
           <div key={raid.id} className="mt-6 grid gap-4 lg:grid-cols-3">
             <section className="border border-foreground/15 bg-background/60 p-5 lg:col-span-2">
@@ -251,7 +251,7 @@ function RaidView({ progression, onDeploy }: { progression: PlayerProgression; o
             <section className="flex flex-col border border-foreground/15 bg-background/60 p-5">
               <p className="ui-kicker">Final boss</p>
               <p className="mt-1 font-mono uppercase">{def?.boss ?? raid.name}</p>
-              <p className="mt-3 text-sm text-muted-foreground">In this build the live raid is its final chamber: you are dropped into Astravore's arena. The encounters before it run as a fireteam simulation in the Operations hub until online fireteams arrive.</p>
+              <p className="mt-3 text-sm text-muted-foreground">In this build the live raid is its final chamber: you are dropped into the boss's arena. The encounters before it run as a fireteam simulation in the Operations hub until online fireteams arrive.</p>
               {raid.id === HOLLOW_STAR_ID && <div className="mt-3">
                 <p className="ui-kicker">Difficulty</p>
                 <div className="mt-2 grid grid-cols-2 gap-2">{RAID_TIERS.map((t) => {

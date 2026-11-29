@@ -36,6 +36,31 @@ func _process(_d: float) -> void:
 			_v.controls._brake_held = k > 110 and k < 175
 			_v.controls.move = Vector2(-0.5 if k > 160 else 0.0, 1)
 			_v._process(0.05)
+	var mode := OS.get_environment("WF_FORT")
+	if _n == 5 and mode in ["board", "convoy"]:
+		_v.set_process(false)
+		_v.controls.scripted = true
+		if mode == "board":
+			_v.operator.position = _v.OPS_BOARD + Vector3(-1.5, 0, 5)
+			_v.operator.cam_yaw = 0.0
+			_v._process(0.05)
+			_v.ops.open_board()
+		else:
+			_v.ops.start("convoy")
+			_v.enemies.hull = 1e9
+			_v.operator.position = Vector3(_v.GATE_X - 14.0, 0, _v.GATE_Z - 40.0)
+			for k in 200:
+				_v._process(0.05)
+	if _n > 5 and _n < 50 and mode in ["board", "convoy"]:
+		if mode == "convoy":
+			var c0: Node3D = _v.ops._convoy[0].node
+			_v.operator.cam_yaw = atan2(_v.operator.position.x - c0.position.x, _v.operator.position.z - c0.position.z)
+		_v._process(0.016)
+	if _n == 50 and mode in ["board", "convoy"]:
+		get_viewport().get_texture().get_image().save_png("%s-%s.png" % [_out, mode])
+		get_tree().quit()
+	if _n >= 5 and mode in ["board", "convoy"]:
+		return
 	if _n == 5 and OS.get_environment("WF_FORT") == "tank":
 		# the Goliath in the motor pool firing up the road toward the gate
 		_v.set_process(false)

@@ -821,7 +821,7 @@ func _process(dt: float) -> void:
 				gunplay.set_holstered(true)
 				controls.set_armed(false)
 	if phase == "" and knocked <= 0.0 and not rides.driving() and not match_state.over:
-		operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint)
+		operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
 		if controls.take_next():
 			gunplay.next_weapon()
 		gunplay.step(dt, region.camera(), controls.fire, controls.take_reload(), Vector2(operator.velocity.x, operator.velocity.z).length())

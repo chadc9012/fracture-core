@@ -11,6 +11,10 @@ extends RefCounted
 ##   extract Extraction — a data core drops in the middle; a team standing on it unopposed for PICK_TIME takes it, the
 ##          carrier runs it to their own pad (PAD_RADIUS), it drops where the carrier goes down, lies RESET_AFTER then goes
 ##          home; kills do not score; first to `target` extractions (pvp.ts stepExtract).
+##   harvest Shard Harvest (the PvP doc's kill-confirmed mode, owner "next" Nov 28) — an elimination scores nothing by itself:
+##          it drops a shard where the fighter fell (`drop_shard`, the fallen fighter's team). A fighter of the other team who
+##          reaches it within SHARD_PICK takes it and scores a point; a fighter of the shard's own team takes it to deny that
+##          point. A shard nobody reaches fades after SHARD_LIFE. First to `target` shards. Fed `units` like Extraction.
 ##   royale Fracture Royale — twenty squads of three on open ground inside a closing circle (pvp.ts ROYALE: five phases,
 ##          each held PHASE_HOLD then shrunk over PHASE_SHRINK toward FINAL_RADIUS; outside it the fracture burns
 ##          DAMAGE_PER_S by phase). No respawns. `alive` is the lobby: your eliminations take players out, the rest fall
@@ -28,6 +32,9 @@ const PICK_RADIUS := 2.5
 const PICK_TIME := 1.2
 const PAD_RADIUS := 4.0
 const RESET_AFTER := 15.0
+## Shard Harvest: how close you must come to take a shard, and how long one lies before it fades
+const SHARD_PICK := 1.8
+const SHARD_LIFE := 30.0
 ## Fracture Royale (pvp.ts ROYALE)
 const START_RADIUS := 230.0
 const FINAL_RADIUS := 18.0
@@ -68,6 +75,13 @@ var round_reset := false
 var core := { "x": 0.0, "z": 0.0, "holder": -1, "carrier": "", "pick": 0.0, "idle": 0.0, "home": Vector2.ZERO, "pad_us": Vector2.ZERO, "pad_them": Vector2.ZERO }
 ## the last thing that happened to the core, for the HUD and the toasts (cleared by the view)
 var core_event := ""
+## harvest: the shards lying on the field — {id, x, z, team (whose fighter fell: 1 us / 0 them), age} — and the tallies;
+## `harvest_events` lists what happened since the view last read it ({kind: "taken" / "lost" / "denied" / "denied_us", by})
+var shards: Array = []
+var harvest_events: Array = []
+var player_taken := 0
+var player_denied := 0
+var _shard_id := 0
 ## royale: the lobby still standing, the circle now, its phase, whether it is closing, the next squad's timer
 var alive := 0
 var radius := START_RADIUS
@@ -119,10 +133,10 @@ func score(team: int, by_player := false, who := "") -> void:
 		_ffa_totals()
 		_check()
 		return
-	if kind == "rounds" or kind == "extract":
+	if kind == "rounds" or kind == "extract" or kind == "harvest":
 		if by_player:
 			player_kills += 1
-		return   # rounds are won by wipes and objectives, Extraction by the core, not kills
+		return   # rounds are won by wipes and objectives, Extraction by the core, Shard Harvest by shards, not kills
 	if kind == "royale":
 		# a rival down is one fewer in the lobby (an ally down is your squad's loss, counted by the view)
 		if team == 1:
@@ -225,6 +239,8 @@ func tick(dt: float, presence: Dictionary = {}, alive_us := 1, alive_them := 1, 
 			_step_rounds(dt, presence, alive_us, alive_them)
 		"extract":
 			_step_extract(dt, units)
+		"harvest":
+			_step_harvest(dt, units)
 		"royale":
 			_step_royale(dt)
 	if time_limit() > 0.0 and clock >= time_limit():
@@ -457,3 +473,58 @@ func clock_text() -> String:
 		return "R%d  %d:%02d" % [round, int(left / 60.0), int(fmod(left, 60.0))]
 	var left2 := maxf(0.0, time_limit() - clock) if time_limit() > 0.0 else clock
 	return "%d:%02d" % [int(left2 / 60.0), int(fmod(left2, 60.0))]
+
+# --------------------------------------------------------------------------------------------- Shard Harvest
+
+## a fighter of `team` (1 us / 0 them) went down at (x, z): their shard drops there. `from` is the fallen fighter's unit id —
+## they can never take their own shard (in the frame they fall the view may still count them standing on it)
+func drop_shard(x: float, z: float, team: int, from := "") -> void:
+	if kind != "harvest" or over:
+		return
+	_shard_id += 1
+	shards.append({ "id": _shard_id, "x": x, "z": z, "team": team, "age": 0.0, "from": from })
+
+## each shard goes to the nearest living fighter within SHARD_PICK (the operator first on a tie): the other team scores it,
+## its own team denies it; unreached shards fade after SHARD_LIFE
+func _step_harvest(dt: float, units: Array) -> void:
+	for sh in shards.duplicate():
+		sh.age = float(sh.age) + dt
+		var best: Variant = null
+		var best_d := SHARD_PICK
+		for u in units:
+			if not bool(u.get("alive", true)) or (String(sh.get("from", "")) != "" and String(u.id) == String(sh.from)):
+				continue
+			var d := Vector2(float(u.x) - float(sh.x), float(u.z) - float(sh.z)).length()
+			if d < best_d or (best != null and is_equal_approx(d, best_d) and String(u.id) == "player"):
+				best_d = d
+				best = u
+		if best != null:
+			shards.erase(sh)
+			var team := int(best.team)
+			var by := String(best.id)
+			if team != int(sh.team):
+				if team == 1:
+					us += 1
+				else:
+					them += 1
+				if by == "player":
+					player_taken += 1
+				harvest_events.append({ "kind": "taken" if team == 1 else "lost", "by": by })
+			else:
+				if by == "player":
+					player_denied += 1
+				harvest_events.append({ "kind": "denied" if team == 1 else "denied_us", "by": by })
+			_check()
+		elif float(sh.age) >= SHARD_LIFE:
+			shards.erase(sh)
+
+## the HUD line for Shard Harvest
+func harvest_text() -> String:
+	var ours := 0
+	var theirs := 0
+	for sh in shards:
+		if int(sh.team) == 1:
+			ours += 1
+		else:
+			theirs += 1
+	return "%d to take · %d to deny" % [theirs, ours]

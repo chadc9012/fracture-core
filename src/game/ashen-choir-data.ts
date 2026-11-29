@@ -1,5 +1,5 @@
 /** Raid 02 · The Ashen Choir: the second raid, as a dungeon-engine definition (data only). It runs as a fireteam simulation in the
- * Operations hub (no live arena yet); its weekly lockout, encounter drops and difficulty tiers share the Hollow Star's machinery (raid-lockout.ts). */
+ * Operations hub and, for its final chamber, as a live arena (ashen-choir-site.ts, AshenChoirArena.tsx: the Cantor); its weekly lockout, encounter drops and difficulty tiers share the Hollow Star's machinery (raid-lockout.ts). */
 import type { DungeonDefinition } from "./dungeons";
 
 export const ASHEN_CHOIR_ID = "ashen-choir";

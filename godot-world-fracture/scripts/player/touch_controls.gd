@@ -14,6 +14,13 @@ var hud: Control
 var move := Vector2.ZERO
 var look_delta := Vector2.ZERO
 var sprint := false
+## crouch (movement pass, Nov 28; operator_player.gd `step`'s `crouch`): a toggle — CROUCH on the phone, X on a keyboard,
+## the right stick's click on a pad. A jump or a new sprint stands back up; pressed at a run it is a slide that ends in
+## the crouch (the phone's SPRINT toggle lets go)
+var crouch := false
+var _crouch_button: Button
+var _x_was := false
+var _shift_was := false
 var fire := false
 var _jump := false
 var _enter := false
@@ -182,15 +189,22 @@ func _ready() -> void:
 		var jump := _button("JUMP")
 		jump.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 		jump.position = Vector2(-120, -140)
-		bind(jump, func(): _jump = true; _brake_held = true, func(): _brake_held = false)
+		bind(jump, func(): _jump = true; _brake_held = true; stand_up(), func(): _brake_held = false)
 		add_child(jump)
 		_jump_button = jump
 		var run := _button("SPRINT")
 		run.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 		run.position = Vector2(-120, -230)
-		bind(run, func(): _sprint_held = not _sprint_held; _lit(run, _sprint_held))
+		bind(run, func(): _sprint_held = not _sprint_held; _lit(run, _sprint_held); if _sprint_held: stand_up())
 		add_child(run)
 		_sprint_button = run
+		var cr := _button("CROUCH")
+		cr.custom_minimum_size = Vector2(104, 48)
+		cr.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+		cr.position = Vector2(-120, -58)
+		bind(cr, func(): toggle_crouch())
+		add_child(cr)
+		_crouch_button = cr
 		var ent := _button("ENTER")
 		ent.custom_minimum_size = Vector2(150, 64)
 		ent.set_anchors_preset(Control.PRESET_CENTER)
@@ -535,6 +549,10 @@ func set_mode(m: String) -> void:
 		_lit(_gas_button, false)
 	if _stick_label:
 		_stick_label.text = "STEER" if drive else ("FLY" if fly else "MOVE")
+	if _crouch_button:
+		_crouch_button.visible = not drive and not fly
+	if drive or fly:
+		stand_up()
 	for b in [_reload_button, _swap_button, _grenade_button, _cycle_button, _grapple_button]:
 		if b:
 			b.visible = not drive and not fly and weapons_out and not simple()
@@ -782,6 +800,26 @@ func _button(text: String) -> Button:
 	b.modulate = Color(1, 1, 1, 0.85)
 	return b
 
+## crouch on / off (CROUCH, X, the right stick's click); crouching at a run lets go of the phone's SPRINT toggle, so the
+## slide it starts ends in the crouch
+func toggle_crouch() -> void:
+	if mode != "foot":
+		return
+	crouch = not crouch
+	if crouch and _sprint_held:
+		_sprint_held = false
+		if _sprint_button:
+			_lit(_sprint_button, false)
+	if _crouch_button:
+		_lit(_crouch_button, crouch)
+
+func stand_up() -> void:
+	if not crouch:
+		return
+	crouch = false
+	if _crouch_button:
+		_lit(_crouch_button, false)
+
 ## the jump press since the last call
 func take_jump() -> bool:
 	var j := _jump
@@ -822,7 +860,8 @@ func _process(_dt: float) -> void:
 	if scripted:
 		return
 	if touch_ui:
-		sprint = _sprint_held or (simple() and mode == "foot" and move.length() > 0.92)
+		# the simple screen sprints at the stick's edge, but not while crouched: full stick is the crouch walk then
+		sprint = _sprint_held or (simple() and mode == "foot" and move.length() > 0.92 and not crouch)
 		_pad(_dt)
 		return
 	# keyboard
@@ -831,8 +870,15 @@ func _process(_dt: float) -> void:
 	k.y = (1.0 if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP) else 0.0) - (1.0 if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN) else 0.0)
 	move = k.limit_length(1.0)
 	sprint = Input.is_key_pressed(KEY_SHIFT)
+	if sprint and not _shift_was:
+		stand_up()
+	_shift_was = sprint
+	if Input.is_key_pressed(KEY_X) and not _x_was and mode == "foot":
+		toggle_crouch()
+	_x_was = Input.is_key_pressed(KEY_X)
 	if Input.is_key_pressed(KEY_SPACE) and not _space_was:
 		_jump = true
+		stand_up()
 	_space_was = Input.is_key_pressed(KEY_SPACE)
 	if Input.is_key_pressed(KEY_R) and not _r_was:
 		_reload = true
@@ -1021,7 +1067,7 @@ func _pad(dt: float) -> void:
 	var stick := Vector2(lx, -ly)
 	var look := Vector2(rx, ry)
 	var any := stick.length() > PAD_DEAD or look.length() > PAD_DEAD or lt > 0.3 or rt > 0.3
-	for b in [JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_LEFT_STICK]:
+	for b in [JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_LEFT_STICK, JOY_BUTTON_RIGHT_STICK]:
 		any = any or Input.is_joy_button_pressed(id, b)
 	if not any and not _pad_used:
 		return
@@ -1046,9 +1092,16 @@ func _pad(dt: float) -> void:
 		_pad_fire = f
 	_pad_ads = lt > 0.4
 	if Input.is_joy_button_pressed(id, JOY_BUTTON_LEFT_STICK):
+		if _pad_edge(JOY_BUTTON_LEFT_STICK, true):
+			stand_up()
 		sprint = true
+	else:
+		_pad_edge(JOY_BUTTON_LEFT_STICK, false)
+	if _pad_edge(JOY_BUTTON_RIGHT_STICK, Input.is_joy_button_pressed(id, JOY_BUTTON_RIGHT_STICK)):
+		toggle_crouch()
 	if _pad_edge(JOY_BUTTON_A, Input.is_joy_button_pressed(id, JOY_BUTTON_A)):
 		_jump = true
+		stand_up()
 	if _pad_edge(JOY_BUTTON_B, Input.is_joy_button_pressed(id, JOY_BUTTON_B)):
 		_dodge = true
 	if _pad_edge(JOY_BUTTON_X, Input.is_joy_button_pressed(id, JOY_BUTTON_X)):

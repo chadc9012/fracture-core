@@ -38,6 +38,49 @@ const SHARED := {
 		[0.3, { "drop": 0.24, "lean": 22, "rt": [48, 6], "lt": [48, 6], "rk": 86, "lk": 86, "ra": [20, 0, 30], "la": [20, 0, 30], "re": 40, "le": 40 }],
 		[1.0, { "drop": 0.0, "lean": 0, "rt": [0, 0], "lt": [0, 0], "rk": 0, "lk": 0, "ra": [8, 0, 0], "la": [8, 0, 0], "re": 15, "le": 15 }]] },
 	"sprint_lean": { "len": 1.0, "mask": "spine", "loop": true, "keys": [[0.0, { "lean": 13, "head": -8 }], [1.0, { "lean": 13, "head": -8 }]] },
+	# movement pass (Nov 28, operator_player.gd): the crouch held still and walked (hips and legs only — the arms stay with
+	# what plays underneath), the same with the gun at the ready, and the slide / vault / mantle one-offs
+	"crouch": { "len": 2.6, "mask": "full", "loop": true, "fade": 0.2, "keys": [
+		[0.0, { "drop": 0.42, "fwd": -0.06, "lean": 22, "head": -16, "twist": 4, "rt": [76, 8], "lt": [34, 12], "rk": 108, "lk": 92, "ra": [26, 12, 8], "re": 38, "la": [22, 14, 8], "le": 42 }],
+		[0.5, { "drop": 0.44, "fwd": -0.07, "lean": 24, "head": -14, "twist": 2, "rt": [77, 8], "lt": [35, 12], "rk": 110, "lk": 94, "ra": [28, 12, 8], "re": 42, "la": [24, 14, 8], "le": 46 }],
+		[1.0, { "drop": 0.42, "fwd": -0.06, "lean": 22, "head": -16, "twist": 4, "rt": [76, 8], "lt": [34, 12], "rk": 108, "lk": 92, "ra": [26, 12, 8], "re": 38, "la": [22, 14, 8], "le": 42 }]] },
+	# the crouch walk: low heel-to-toe steps, the hips bobbing at each plant, the shoulders turning against the legs and
+	# the arms swinging a little against them
+	"crouch_walk": { "len": 1.0, "mask": "full", "loop": true, "fade": 0.2, "keys": [
+		[0.0, { "drop": 0.36, "fwd": -0.04, "lean": 24, "head": -16, "twist": -7, "hr": 3, "rt": [80, 6], "lt": [18, 6], "rk": 96, "lk": 70, "ra": [8, 10, 10], "re": 40, "la": [40, 14, 8], "le": 48 }],
+		[0.25, { "drop": 0.42, "fwd": -0.05, "lean": 25, "head": -15, "twist": 0, "hr": 0, "rt": [52, 6], "lt": [50, 6], "rk": 112, "lk": 112, "ra": [24, 12, 9], "re": 44, "la": [24, 12, 9], "le": 44 }],
+		[0.5, { "drop": 0.36, "fwd": -0.04, "lean": 24, "head": -16, "twist": 7, "hr": -3, "rt": [18, 6], "lt": [80, 6], "rk": 70, "lk": 96, "ra": [40, 14, 8], "re": 48, "la": [8, 10, 10], "le": 40 }],
+		[0.75, { "drop": 0.42, "fwd": -0.05, "lean": 25, "head": -15, "twist": 0, "hr": 0, "rt": [50, 6], "lt": [52, 6], "rk": 112, "lk": 112, "ra": [24, 12, 9], "re": 44, "la": [24, 12, 9], "le": 44 }],
+		[1.0, { "drop": 0.36, "fwd": -0.04, "lean": 24, "head": -16, "twist": -7, "hr": 3, "rt": [80, 6], "lt": [18, 6], "rk": 96, "lk": 70, "ra": [8, 10, 10], "re": 40, "la": [40, 14, 8], "le": 48 }]] },
+	# the same with the gun up at the ready: the arms hold READY, the chest a little more upright to see over cover
+	"crouch_aim": { "len": 2.6, "mask": "full", "loop": true, "fade": 0.2, "keys": [
+		[0.0, { "drop": 0.42, "fwd": -0.06, "lean": 14, "head": -8, "twist": 6, "rt": [76, 8], "lt": [34, 12], "rk": 108, "lk": 92, "ra": [55, 22, 0], "re": 75, "la": [48, 38, 0], "le": 65 }],
+		[0.5, { "drop": 0.43, "fwd": -0.07, "lean": 15, "head": -7, "twist": 5, "rt": [77, 8], "lt": [35, 12], "rk": 109, "lk": 93, "ra": [56, 22, 0], "re": 76, "la": [49, 38, 0], "le": 66 }],
+		[1.0, { "drop": 0.42, "fwd": -0.06, "lean": 14, "head": -8, "twist": 6, "rt": [76, 8], "lt": [34, 12], "rk": 108, "lk": 92, "ra": [55, 22, 0], "re": 75, "la": [48, 38, 0], "le": 65 }]] },
+	"crouch_aim_walk": { "len": 1.0, "mask": "full", "loop": true, "fade": 0.2, "keys": [
+		[0.0, { "drop": 0.36, "fwd": -0.04, "lean": 16, "head": -8, "twist": 4, "hr": 3, "rt": [80, 6], "lt": [18, 6], "rk": 96, "lk": 70, "ra": [55, 22, 0], "re": 75, "la": [48, 38, 0], "le": 65 }],
+		[0.25, { "drop": 0.42, "fwd": -0.05, "lean": 17, "head": -8, "twist": 6, "hr": 0, "rt": [52, 6], "lt": [50, 6], "rk": 112, "lk": 112, "ra": [55, 22, 0], "re": 75, "la": [48, 38, 0], "le": 65 }],
+		[0.5, { "drop": 0.36, "fwd": -0.04, "lean": 16, "head": -8, "twist": 8, "hr": -3, "rt": [18, 6], "lt": [80, 6], "rk": 70, "lk": 96, "ra": [55, 22, 0], "re": 75, "la": [48, 38, 0], "le": 65 }],
+		[0.75, { "drop": 0.42, "fwd": -0.05, "lean": 17, "head": -8, "twist": 6, "hr": 0, "rt": [50, 6], "lt": [52, 6], "rk": 112, "lk": 112, "ra": [55, 22, 0], "re": 75, "la": [48, 38, 0], "le": 65 }],
+		[1.0, { "drop": 0.36, "fwd": -0.04, "lean": 16, "head": -8, "twist": 4, "hr": 3, "rt": [80, 6], "lt": [18, 6], "rk": 96, "lk": 70, "ra": [55, 22, 0], "re": 75, "la": [48, 38, 0], "le": 65 }]] },
+	# the slide: down onto the left hip, the right leg out ahead, the left tucked under, leaning back, a hand trailing
+	"slide": { "len": 0.85, "mask": "full", "keys": [
+		[0.0, { "drop": 0.1, "lean": 10, "hp": 0, "rt": [20, 0], "lt": [10, 0], "rk": 30, "lk": 30 }],
+		[0.18, { "drop": 0.78, "lean": -22, "hp": -18, "hr": 8, "head": 14, "rt": [78, 4], "lt": [40, 14], "rk": 12, "lk": 118, "la": [-30, 0, 40], "le": 20 }],
+		[0.8, { "drop": 0.74, "lean": -18, "hp": -14, "hr": 8, "head": 12, "rt": [72, 4], "lt": [44, 14], "rk": 16, "lk": 112, "la": [-26, 0, 38], "le": 24 }],
+		[1.0, { "drop": 0.44, "lean": 14, "hp": 0, "hr": 0, "head": -8, "rt": [70, 6], "lt": [28, 8], "rk": 104, "lk": 96, "la": [10, 0, 5], "le": 20 }]] },
+	# the vault: the left hand down on the top, both legs swung through to the right side, landing on the right foot
+	"vault": { "len": 0.5, "mask": "full", "keys": [
+		[0.0, { "drop": 0.0, "lean": 10, "rt": [30, 0], "lt": [10, 0], "rk": 30, "lk": 20, "la": [40, 0, 10], "le": 20 }],
+		[0.3, { "drop": 0.12, "lean": 26, "side": 14, "hr": -14, "rt": [70, 22], "lt": [62, 24], "rk": 90, "lk": 96, "la": [72, 10, 4], "le": 8, "ra": [20, 0, 50], "re": 30 }],
+		[0.62, { "drop": 0.08, "lean": 16, "side": 10, "hr": -10, "rt": [50, 18], "lt": [30, 20], "rk": 40, "lk": 70, "la": [60, 8, 10], "le": 10, "ra": [20, 0, 46], "re": 30 }],
+		[1.0, { "drop": 0.14, "lean": 12, "side": 0, "hr": 0, "rt": [30, 4], "lt": [10, 4], "rk": 40, "lk": 30, "la": [10, 0, 6], "le": 20, "ra": [10, 0, 6], "re": 20 }]] },
+	# the mantle: both hands up on the edge, the body hauled up, the right knee onto the top, standing
+	"mantle": { "len": 0.78, "mask": "full", "keys": [
+		[0.0, { "drop": 0.1, "lean": 6, "head": -20, "ra": [150, 0, 20], "la": [150, 0, 20], "re": 20, "le": 20, "rt": [10, 0], "lt": [0, 0], "rk": 20, "lk": 10 }],
+		[0.35, { "drop": 0.0, "lean": 20, "head": -6, "ra": [70, 10, 30], "la": [70, 10, 30], "re": 70, "le": 70, "rt": [20, 0], "lt": [-10, 0], "rk": 40, "lk": 20 }],
+		[0.62, { "drop": 0.3, "lean": 34, "head": 0, "ra": [30, 0, 40], "la": [30, 0, 40], "re": 30, "le": 30, "rt": [96, 6], "lt": [10, 4], "rk": 120, "lk": 30 }],
+		[1.0, { "drop": 0.0, "lean": 4, "head": 0, "ra": [8, 0, 0], "la": [8, 0, 0], "re": 15, "le": 15, "rt": [0, 0], "lt": [0, 0], "rk": 0, "lk": 0 }]] },
 	# hit reactions: a flinch, a stagger (stumbles back, arms thrown out), a knockdown that ends on the ground, the get-up
 	"hit": { "len": 0.32, "mask": "upper", "keys": [
 		[0.0, {}], [0.25, { "lean": -14, "head": -16, "twist": 8, "ra": [20, 0, 22], "la": [20, 0, 22], "re": 45, "le": 45 }], [1.0, {}]] },

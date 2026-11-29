@@ -16,6 +16,7 @@ import { THALASSIA_CENTER } from "./thalassia-site";
 import { VYRAK } from "./sky-sovereign";
 import { NEON_CENTER } from "./living-world";
 import { HOLLOW_STAR_SITE } from "./hollow-star-site";
+import { ASHEN_CHOIR_SITE } from "./ashen-choir-site";
 
 export type UniqueScenario = {
   id: string;
@@ -312,6 +313,22 @@ export const UNIQUE_SCENARIOS: readonly UniqueScenario[] = [
     outsideWindowMult: 0.1,
     rewardCredits: 6000,
     lairAt: { x: HOLLOW_STAR_SITE.x, z: HOLLOW_STAR_SITE.z },
+    mapRegion: "nexus",
+    raid: true,
+  },
+  {
+    id: "cantor",
+    gimmick: "poise",
+    taunt: "\"Sing it with me. Every voice that stops is a voice I keep.\"",
+    name: "Raid Boss: The Cantor of Ash",
+    regionId: "nexus",
+    bossName: "The Cantor of Ash",
+    drop: "anomalyCarbon",
+    briefing: "A burned server cathedral's last voice, still singing the old protocol over the dead. Its resonance shield turns almost everything until a verse ends and the voice is exposed. Read each tell, stay out of the sound, and strike in the opening.",
+    tell: "The Cantor draws breath and the ash hangs still, then every bell in the cathedral leans toward it before the verse lands.",
+    outsideWindowMult: 0.1,
+    rewardCredits: 6000,
+    lairAt: { x: ASHEN_CHOIR_SITE.x, z: ASHEN_CHOIR_SITE.z },
     mapRegion: "nexus",
     raid: true,
   },

@@ -198,8 +198,42 @@ const ASTRAVORE: EncounterDef = {
   ],
 };
 
+/** Raid 02's final boss (ashen-choir-data.ts holds the raid rules; this is the 3D fight). Phases follow the raid design: First Verse,
+ * The Bells Answer, Split Choir, Last Verse. Not modelled in this single-player build: the two teams of the split choir (the burning
+ * and the silent half appear as ring hazards) and the bell ropes (the tolling bells are timed hazards instead). */
+const CANTOR: EncounterDef = {
+  scenarioId: "cantor",
+  victory: "Survive the last verse and strike the exposed voice to silence the Cantor of Ash.",
+  attacks: {
+    "sound-ring": A({ id: "sound-ring", kind: "SLAM", label: "Sound Ring", tell: "The Cantor holds a note - a ring of sound rolls out from the altar. Leave the circle.", tellTime: 1.5, damage: 14, minRange: 0, maxRange: 40, radius: 15, recovery: 2.0, window: 2.4 }),
+    "ash-wave": A({ id: "ash-wave", kind: "FAN", label: "Ash Wave", tell: "A wave of ash gathers and tracks you. Break the line.", tellTime: 1.2, damage: 12, minRange: 10, maxRange: 80, arc: 0.3, reach: 74, recovery: 1.6, window: 1.8 }),
+    "call-thralls": A({ id: "call-thralls", kind: "SUMMON", label: "Refrain", tell: "The Cantor sings a refrain - ash thralls climb out of the floor.", tellTime: 1.4, damage: 0, minRange: 0, maxRange: 90, recovery: 1.5, window: 1.8,
+      summon: [{ profile: "Ash Thrall", kind: "OVERCLOCKED", count: 4, hp: 3, scale: 0.9 }] }),
+    "call-wardens": A({ id: "call-wardens", kind: "SUMMON", label: "Call the Wardens", tell: "The choir answers - a Choir Warden and two Cinder Cantrix step out of the smoke.", tellTime: 1.6, damage: 0, minRange: 0, maxRange: 90, recovery: 1.6, window: 1.8,
+      summon: [{ profile: "Choir Warden", kind: "VANGUARD", count: 1, hp: 12, scale: 1.6, elite: true }, { profile: "Cinder Cantrix", kind: "RAIDER", count: 2, hp: 4, scale: 1.1 }] }),
+    "bell-toll": A({ id: "bell-toll", kind: "FIELD", label: "Bell Toll", tell: "The bells begin to toll - the ground under each one is about to ring out.", tellTime: 1.4, damage: 0, minRange: 0, maxRange: 90, recovery: 1.4, window: 1.6,
+      zones: { kind: "DAMAGE", radius: 8, dps: 11, count: 4, arm: 1.6, life: 9, place: "RING", ringRadius: 30, name: "Tolling bell" } }),
+    "burning-half": A({ id: "burning-half", kind: "FIELD", label: "Burning Half", tell: "The Cantor sings two lines at once - half the nave ignites. Stand in the silence.", tellTime: 1.5, damage: 0, minRange: 0, maxRange: 90, recovery: 1.5, window: 1.7,
+      zones: { kind: "DAMAGE", radius: 10, dps: 10, count: 3, arm: 1.4, life: 12, place: "RING", ringRadius: 22, name: "Burning choir" } }),
+    "searing-hymn": A({ id: "searing-hymn", kind: "FIELD", label: "Searing Hymn", tell: "The hymn climbs - rings of cinders sweep the nave. Move with the gaps.", tellTime: 1.3, damage: 0, minRange: 0, maxRange: 90, recovery: 1.4, window: 1.8,
+      zones: { kind: "DAMAGE", radius: 7, dps: 13, count: 3, arm: 1.2, life: 12, place: "ORBIT", ringRadius: 20, orbitSpeed: 0.45, name: "Searing hymn" } }),
+    ashfall: A({ id: "ashfall", kind: "FIELD", label: "Ashfall", tell: "The altar burns down - ash falls where you stand.", tellTime: 1.2, damage: 0, minRange: 0, maxRange: 90, recovery: 1.3, window: 1.5,
+      zones: { kind: "DAMAGE", radius: 6, dps: 12, count: 3, arm: 1.4, life: 8, place: "PLAYER", ringRadius: 14, name: "Ashfall" } }),
+    "last-verse": A({ id: "last-verse", kind: "SLAM", label: "The Last Verse", tell: "THE LAST VERSE - the whole cathedral rings. Run to the edge!", tellTime: 2.6, damage: 30, minRange: 0, maxRange: 120, radius: 28, recovery: 0.8, window: 0 }),
+  },
+  phases: [
+    { id: "first-verse", name: "First Verse", below: 1, nova: "NOVA: It sings in waves. Read the ring and the ash, then hit the opening.", attacks: ["sound-ring", "ash-wave", "call-thralls"], gap: 1.8 },
+    { id: "bells-answer", name: "The Bells Answer", below: 0.7, nova: "NOVA: The bells are answering. Keep off the tolling ground and clear the thralls.", attacks: ["bell-toll", "sound-ring", "call-thralls", "ash-wave"], gap: 1.5 },
+    { id: "split-choir", name: "Split Choir", below: 0.4, nova: "NOVA: Two lines at once. The burning ground is the wrong half - keep moving to clear floor.", attacks: ["burning-half", "call-wardens", "searing-hymn", "ash-wave", "sound-ring"], gap: 1.3,
+      arena: { kind: "DAMAGE", radius: 8, dps: 6, count: 4, arm: 2.5, life: 1e9, place: "RING", ringRadius: 38, name: "Cinder floor" } },
+    { id: "last-verse", name: "Last Verse", below: 0.15, nova: "NOVA: The altar is burning down. Survive the last verse and the voice is open.", attacks: ["ashfall", "searing-hymn", "call-thralls", "sound-ring"], gap: 1.1,
+      arena: { kind: "DAMAGE", radius: 9, dps: 8, count: 5, arm: 2.0, life: 1e9, place: "RING", ringRadius: 38, name: "Burning altar" },
+      finale: { attack: "last-verse", window: 6, floorHp: 3, nova: "NOVA: THE VOICE IS EXPOSED - everything into it, now!" } },
+  ],
+};
+
 export const ENCOUNTERS: Readonly<Record<string, EncounterDef>> = {
-  "dark-knight": DARK_KNIGHT, "rime-alpha": RIME_ALPHA, "drowned-monarch": DROWNED_MONARCH, "hollow-saint": HOLLOW_SAINT, vaelith: VAELITH, vyrak: VYRAK, astravore: ASTRAVORE,
+  "dark-knight": DARK_KNIGHT, "rime-alpha": RIME_ALPHA, "drowned-monarch": DROWNED_MONARCH, "hollow-saint": HOLLOW_SAINT, vaelith: VAELITH, vyrak: VYRAK, astravore: ASTRAVORE, cantor: CANTOR,
 };
 export const encounterFor = (scenarioId: string | undefined): EncounterDef | undefined => (scenarioId ? ENCOUNTERS[scenarioId] : undefined);
 

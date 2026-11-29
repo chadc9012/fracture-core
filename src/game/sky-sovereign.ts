@@ -95,6 +95,8 @@ export const dragoniteGear = (cls: ClassId): GearItem[] => SLOTS.map((slot) => (
   rarity: "EXOTIC", setId: "dragons-covenant", source: "A Unique, slain",
 }));
 export const SLAIN_DRAGONITE = 8;
+/** the Unique's own weapon (the catalogue's "unique" greatsword, melee slot): only this kill pays it */
+export const VYRAK_FANG: GearItem = { id: "unique:cat-vyrak-s-fang", name: "Vyrak's Fang", slot: "melee", power: 340, level: 1, element: "THERMAL", rarity: "EXOTIC", source: "A Unique, slain" };
 
 /** The kill, once per account. Pays the winning class's Dragonite set, Dragonite and the title, and stamps when and by whom. */
 export function recordSovereignSlain(p: PlayerProgression, cls: ClassId | null, now: number, callsign: string): { progression: PlayerProgression; slain: boolean } {
@@ -107,7 +109,7 @@ export function recordSovereignSlain(p: PlayerProgression, cls: ClassId | null, 
     progression: {
       ...p,
       earnedRewards: [...p.earnedRewards, SLAIN_KEY, `${SLAIN_AT_PREFIX}${Math.floor(now)}:${sign}`, TITLE_KEY],
-      inventory: [...p.inventory, ...gear],
+      inventory: [...p.inventory, ...gear, ...(owned.has(VYRAK_FANG.id) ? [] : [VYRAK_FANG])],
       materials: { ...p.materials, dragonite: (p.materials.dragonite ?? 0) + SLAIN_DRAGONITE },
     },
   };

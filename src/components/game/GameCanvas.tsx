@@ -1,5 +1,6 @@
 import { EMPTY_FLEET } from "@/game/fleet";
 import "./text-font";
+import { CANTOR_SCENARIO_ID, applyCantorKill } from "@/game/ashen-choir-raid";
 import { ASTRAVORE_SCENARIO_ID, applyAstravoreKill, hasStarbreaker, hollowStarNews } from "@/game/hollow-star-raid";
 import { FOUND_KEY as STORM_FOUND, stormPrompt, stormStep } from "@/game/storm-quests";
 import { DANCE_VENUES, danceBest, recordDance } from "@/game/dance";
@@ -115,6 +116,8 @@ import { grantScenarioReward, planScenarioRewardCards, type RewardCard } from "@
 import { scenarioById } from "@/game/unique-scenarios";
 import { claimDrops } from "@/game/inventory";
 import { brandAshenMark, markAnnouncementSeen, slainAt, worldAnnouncement, worldFirstBanner, VYRAK as SOVEREIGN, type WorldFirst } from "@/game/sky-sovereign";
+import { awardClaimTitle, claimAnnouncement, claimLostBanner, claimWonBanner, cleanCallsign, isClaimable, markClaimSeen, pendingAnnouncements } from "@/game/unique-claims";
+import { claimUnique, refreshClaimBoard } from "@/game/unique-claims-client";
 import { ShopWindow } from "./ShopWindow";
 import { HousingPanel } from "./HousingPanel";
 import { interiorById } from "@/game/interiors";
@@ -665,11 +668,24 @@ export function GameCanvas() {
     const line = recapDue(lastPlayed.current, Date.now()) ? recapLine(progression) : null;
     if (line) speakVoice({ id: "return-recap", scope: "recap", speaker: "NOVA", text: line, priority: "story" });
     // a Unique slain somewhere in the world (sky-sovereign.ts): the announcement shows once, on entering the world
-    void fetchWorldFirst().then((first) => {
-      const news = worldAnnouncement(progressionRef.current, first);
-      if (news) { setWorldNews(news); setProgression((cur) => markAnnouncementSeen(cur)); }
+    void refreshClaimBoard().then((board) => {
+      // one-claim Uniques (unique-claims.ts): every claim this save has not been told about, once each, oldest first
+      const [next] = board ? pendingAnnouncements(progressionRef.current, board) : [];
+      if (next) { setWorldNews(claimAnnouncement(next)); setProgression((cur) => markClaimSeen(cur, next.uniqueId)); }
+      // a Vyrak kill from before the claim board existed lives only in the saves (world-firsts route)
+      if (board?.["vyrak"]) return;
+      void fetchWorldFirst().then((first) => {
+        const news = worldAnnouncement(progressionRef.current, first);
+        if (news) { setWorldNews(news); setProgression((cur) => markAnnouncementSeen(cur)); }
+      });
     });
   }, [phase, progression]);
+  // keep the lair gate fresh while playing: a claim made elsewhere empties the lair within a minute
+  useEffect(() => {
+    if (phase !== "world") return;
+    const id = window.setInterval(() => { void refreshClaimBoard(); }, 60000);
+    return () => window.clearInterval(id);
+  }, [phase]);
   const [introElapsed, setIntroElapsed] = useCountedState("introElapsed", 0);
 
   useEffect(() => saveProgression(progression), [progression]);
@@ -1353,6 +1369,8 @@ export function GameCanvas() {
   const showScenarioRewards = (drops: { scenarioClaim?: Parameters<typeof grantScenarioReward>[1] }[]) => {
     const plan = planScenarioRewardCards(progressionRef.current, drops, shownRewardRuns.current);
     const last = plan[plan.length - 1];
+    // Raid 02's boss (ashen-choir-raid.ts): the kill is a clear of the Ashen Choir on the launched tier, on top of the Vestment card
+    if (plan.some((p) => p.scenarioId === CANTOR_SCENARIO_ID)) { const tierNow = getRaidLaunchTier(); const r = applyCantorKill(progressionRef.current, Date.now(), tierNow); const raidNex = nexBalance(r.progress.nexLedger) - nexBalance(progressionRef.current.nexLedger); const had = new Set(progressionRef.current.inventory.map((g) => `${g.id}@${g.power}`)); const dropped = r.progress.inventory.filter((g) => !had.has(`${g.id}@${g.power}`)).map((g) => g.name); if (raidNex > 0 || dropped.length) showLivingToast(`Raid cleared${raidNex > 0 ? ` · NΞ ${raidNex.toLocaleString("en-US")}` : ""}${dropped.length ? ` · dropped ${dropped.join(", ")}` : ""}`); setProgression((current) => applyCantorKill(current, Date.now(), tierNow).progress); }
     // Raid 01's boss: the raid's own rewards (Starbreaker on the first kill) ride on the same confirmed claim
     let first = false;
     if (plan.some((p) => p.scenarioId === ASTRAVORE_SCENARIO_ID)) { const tierNow = getRaidLaunchTier(); const r = applyAstravoreKill(progressionRef.current, Date.now(), tierNow); first = r.firstKill; const raidNex = nexBalance(r.progress.nexLedger) - nexBalance(progressionRef.current.nexLedger); const had = new Set(progressionRef.current.inventory.map((g) => `${g.id}@${g.power}`)); const dropped = r.progress.inventory.filter((g) => !had.has(`${g.id}@${g.power}`)).map((g) => g.name); if (raidNex > 0 || dropped.length) showLivingToast(`Raid cleared${raidNex > 0 ? ` · NΞ ${raidNex.toLocaleString("en-US")}` : ""}${dropped.length ? ` · dropped ${dropped.join(", ")}` : ""}`); setProgression((current) => applyAstravoreKill(current, Date.now(), tierNow).progress); }
@@ -1363,6 +1381,26 @@ export function GameCanvas() {
       if (mine) void fetchWorldFirst().then((firstKill) => { setWorldNews(worldFirstBanner(firstKill, mine)); setProgression((cur) => markAnnouncementSeen(cur)); });
     }, 1500);
     if (last) setRewardCards({ title: `${scenarioById(last.scenarioId)?.name ?? "Scenario"}${first ? " · Title earned: Starbreaker" : ""}`, cards: plan.flatMap((p) => p.cards) });
+  };
+  /** One-claim Uniques (unique-claims.ts): a claimable Unique's kill pays nothing until the server accepts it as the one claim.
+   * Won: the rewards and the claim title are paid and every player is told. Lost (someone claimed it first, even a second ago): the
+   * claim rewards are not paid. Unreachable (offline, signed out): the kill pays like any scenario, but nothing is claimed. */
+  const onDropsGated = (drops: Parameters<typeof claimDrops>[1]) => {
+    const isHeld = (d: Parameters<typeof claimDrops>[1][number]) => !!d.scenarioClaim && isClaimable(d.scenarioClaim.scenarioId) && d.scenarioClaim.participated;
+    const held = drops.filter(isHeld);
+    const open: typeof drops = held.length ? drops.map((d) => { if (!isHeld(d)) return d; const { scenarioClaim: _held, ...rest } = d; return rest as typeof d; }) : drops;
+    showScenarioRewards(open);
+    setProgression((current) => claimDrops(current, open));
+    for (const d of held) {
+      const id = d.scenarioClaim!.scenarioId;
+      const callsign = cleanCallsign((progressionRef.current.character as { appearance?: { callsign?: string } } | null)?.appearance?.callsign);
+      void claimUnique(id, callsign).then((r) => {
+        if (r.status === "lost") { setWorldNews(claimLostBanner(r.claim)); setProgression((cur) => markClaimSeen(cur, id)); return; }
+        showScenarioRewards([d]);
+        setProgression((current) => claimDrops(current, [d]));
+        if (r.status === "won") { setWorldNews(claimWonBanner(r.claim)); setProgression((cur) => awardClaimTitle(cur, id)); }
+      });
+    }
   };
   // Story scenarios (vaelith.ts): branching conversations never block play (Esc / B skips); every effect goes through the pure story reducers
   const [storyGraph, setStoryGraph] = useCountedState<DialogueGraph | null>("storyGraph", null);
@@ -1726,7 +1764,7 @@ export function GameCanvas() {
       >
         <color attach="background" args={["#bfe4f2"]} />
         <Suspense fallback={<WorldLoading />}>
-            <Profiler id="scene" onRender={onProf}><Scene powers={powers} breach={breach} onBreachEvent={onBreachEvent} onDiscovery={prologue ? undefined : onDiscovery} onStuntPoints={(points) => setProgression((cur) => payStunts(cur, new Date().toISOString().slice(0, 10), points))} onWorldBoss={(id) => setProgression((cur) => payWorldBoss(cur, id))} onArrest={(fine) => setProgression((cur) => ({ ...cur, nexLedger: payFine(cur.nexLedger ?? {}, fine, nexBalance(cur.nexLedger ?? {}), Date.now()) }))} onAshenMark={() => setProgression((cur) => brandAshenMark(cur).progression)} activity={activity} onActivityChange={onActivityChange} openedCaches={openedToday} onStoryEvent={recordStory} onLiving={recordLiving} onWaste={recordWaste} onDescent={recordFractureDescent} summonNemesis={summonNemesis} onHud={setHud} onDrops={(drops) => { showScenarioRewards(drops); setProgression((current) => claimDrops(current, drops)); }} gear={progression} settings={liveSettings} onCameraPreference={(firstPerson) => { window.localStorage.setItem("world-fracture-camera", firstPerson ? "first" : "third"); setSettings((current) => ({ ...current, firstPersonDefault: firstPerson })); }} playerClass={cls} subclassId={subclass} appearance={appearance} bodyType={bodyType} vehicleId={vehicleId} vehicleUnlocked={vehicleUnlocked} activeBuild={progression.activeBuild} abilityBranches={progression.abilityBranches} tutorial={tutorial} onTutorialEvent={recordTutorial} mission={mission} onMissionEvent={recordMission} relay={relay} onRelayEvent={recordRelay} blackout={blackout} onBlackoutEvent={recordBlackout} neonCore={neonCore} onNeonCoreEvent={recordNeonCore} solarArray={solarArray} onSolarArrayEvent={recordSolarArray} coreNode={coreNode} onCoreNodeEvent={recordCoreNode} zoneRuns={zoneRuns} onZoneEvent={recordZone} descent={descent} onDescentEvent={recordDescent} systemCore={systemCore} onSystemCoreEvent={recordSystemCore} awakening={awakening} onAwakeningEvent={recordAwakening} onXP={recordXP} weaponOrder={carriedWeapons(activeLoadout(progression, progression.identityClass ?? cls).slots)} travelTo={travelTo} introPlayback={showIntro ? { elapsed: introElapsed, totalSeconds: introTotalSeconds() } : cineId ? { elapsed: cineProgress * introTotalSeconds(), totalSeconds: introTotalSeconds() } : null} armorState={hud.hp < 35 ? "FRACTURE" : hud.heat > 65 ? "ASCENDANT" : hud.heat > 15 ? "ACTIVE" : "STABLE"} /></Profiler>
+            <Profiler id="scene" onRender={onProf}><Scene powers={powers} breach={breach} onBreachEvent={onBreachEvent} onDiscovery={prologue ? undefined : onDiscovery} onStuntPoints={(points) => setProgression((cur) => payStunts(cur, new Date().toISOString().slice(0, 10), points))} onWorldBoss={(id) => setProgression((cur) => payWorldBoss(cur, id))} onArrest={(fine) => setProgression((cur) => ({ ...cur, nexLedger: payFine(cur.nexLedger ?? {}, fine, nexBalance(cur.nexLedger ?? {}), Date.now()) }))} onAshenMark={() => setProgression((cur) => brandAshenMark(cur).progression)} activity={activity} onActivityChange={onActivityChange} openedCaches={openedToday} onStoryEvent={recordStory} onLiving={recordLiving} onWaste={recordWaste} onDescent={recordFractureDescent} summonNemesis={summonNemesis} onHud={setHud} onDrops={onDropsGated} gear={progression} settings={liveSettings} onCameraPreference={(firstPerson) => { window.localStorage.setItem("world-fracture-camera", firstPerson ? "first" : "third"); setSettings((current) => ({ ...current, firstPersonDefault: firstPerson })); }} playerClass={cls} subclassId={subclass} appearance={appearance} bodyType={bodyType} vehicleId={vehicleId} vehicleUnlocked={vehicleUnlocked} activeBuild={progression.activeBuild} abilityBranches={progression.abilityBranches} tutorial={tutorial} onTutorialEvent={recordTutorial} mission={mission} onMissionEvent={recordMission} relay={relay} onRelayEvent={recordRelay} blackout={blackout} onBlackoutEvent={recordBlackout} neonCore={neonCore} onNeonCoreEvent={recordNeonCore} solarArray={solarArray} onSolarArrayEvent={recordSolarArray} coreNode={coreNode} onCoreNodeEvent={recordCoreNode} zoneRuns={zoneRuns} onZoneEvent={recordZone} descent={descent} onDescentEvent={recordDescent} systemCore={systemCore} onSystemCoreEvent={recordSystemCore} awakening={awakening} onAwakeningEvent={recordAwakening} onXP={recordXP} weaponOrder={carriedWeapons(activeLoadout(progression, progression.identityClass ?? cls).slots)} travelTo={travelTo} introPlayback={showIntro ? { elapsed: introElapsed, totalSeconds: introTotalSeconds() } : cineId ? { elapsed: cineProgress * introTotalSeconds(), totalSeconds: introTotalSeconds() } : null} armorState={hud.hp < 35 ? "FRACTURE" : hud.heat > 65 ? "ASCENDANT" : hud.heat > 15 ? "ACTIVE" : "STABLE"} /></Profiler>
           <WorldMountedSignal onChange={setWorldMounted} />
         </Suspense>
         {post && (

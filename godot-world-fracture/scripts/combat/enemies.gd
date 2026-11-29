@@ -36,6 +36,8 @@ const TYPES := {
 	"scout": { "name": "Data Drone Scout", "frame": "cipher", "plating": "graphite", "optics": "cyan", "hull": 55.0, "range": 14.0, "speed": 0.75, "damage": 6.0, "cool": 1.4, "burst": 3, "spread": 0.05, "melee": false, "fly": 0.0, "weapon": "rifle.glb", "scale": 1.0, "poise": 40.0, "evade": 0.35, "guard": "", "role": "flank", "aggro": 0.6 },
 	# a person, not a drone (Fort Kessler's garrison, owner Nov 23: "soldiers ... military"): a human body in `outfit`
 	"soldier": { "name": "Soldier", "frame": "cipher", "model": "army", "outfit": "npc-army", "plating": "", "optics": "", "hull": 70.0, "range": 22.0, "speed": 0.8, "damage": 7.0, "cool": 1.3, "burst": 3, "spread": 0.045, "melee": false, "fly": 0.0, "weapon": "rifle.glb", "scale": 1.0, "poise": 45.0, "evade": 0.25, "guard": "", "role": "assault", "aggro": 0.7 },
+	# the Fracture Raiders' grunt (Meshy, Nov 28, from the enemies board): scavengers in the deserts (descent.gd RAIDER_LANDS)
+	"raider": { "name": "Raider Grunt", "frame": "cipher", "model": "raider-grunt", "outfit": "npc-army", "plating": "", "optics": "", "hull": 65.0, "range": 16.0, "speed": 0.85, "damage": 7.0, "cool": 1.2, "burst": 4, "spread": 0.06, "melee": false, "fly": 0.0, "weapon": "rifle.glb", "scale": 1.0, "poise": 40.0, "evade": 0.3, "guard": "", "role": "flank", "aggro": 0.85 },
 	"elite": { "name": "Data Drone Elite", "frame": "goliath", "plating": "cobalt", "optics": "amber", "hull": 160.0, "range": 10.0, "speed": 0.55, "damage": 9.0, "cool": 1.8, "burst": 4, "spread": 0.07, "melee": false, "fly": 0.0, "weapon": "rifle-fusion.glb", "scale": 1.08, "shield": 30.0, "poise": 110.0, "evade": 0.0, "guard": "brace", "role": "assault", "aggro": 0.8 },
 	"executor": { "name": "Executor", "frame": "nyx", "plating": "crimson", "optics": "red", "hull": 150.0, "range": 1.8, "speed": 1.0, "damage": 16.0, "cool": 1.1, "burst": 1, "spread": 0.0, "melee": true, "fly": 0.0, "weapon": "", "scale": 1.0, "poise": 70.0, "evade": 0.25, "guard": "block", "combo": 3, "role": "assault", "aggro": 1.0 },
 	"marksman": { "name": "Grid Marksman", "frame": "cipher", "plating": "ivory", "optics": "violet", "hull": 45.0, "range": 30.0, "speed": 0.6, "damage": 28.0, "cool": 3.2, "burst": 1, "spread": 0.012, "melee": false, "fly": 0.0, "weapon": "rifle-sniper.glb", "scale": 1.0, "poise": 35.0, "evade": 0.5, "guard": "", "role": "cover", "aggro": 0.2 },
@@ -283,6 +285,12 @@ func _arm(e: Enemy) -> void:
 			e.held.rotation.y = PI
 			att.add_child(e.held)
 			e.held.add_child((load(path) as PackedScene).instantiate())
+			# aimed in world space once the skeleton has its pose for the frame: aimed before the walk / run moved the hand,
+			# the rifle swung with the arm and pointed at the ground or the sky (owner, Nov 28: "guns are still rendering
+			# backwards")
+			e.held.top_level = true
+			e.set_meta("hand_bone", i)
+			sk.skeleton_updated.connect(_aim_gun.bind(e))
 			return
 
 ## a hovering surveillance drone: a disc, a lens and four rotor pods
@@ -351,16 +359,21 @@ func step(dt: float) -> void:
 ## fixed angle it followed the walk and run clips' arm swing and pointed behind the back or at the sky (owner, Nov 23:
 ## "NPCs and other characters gun still flipped backwards"); now it aims at the foe in a fight, else down the heading
 func _aim_gun(e: Enemy) -> void:
-	if not e.held or not e.held.is_inside_tree() or not e.mover.visible or e.state == State.DOWN:
+	if not e.held or not e.held.is_inside_tree() or not e.mover.visible:
 		return
-	var hand := e.held.get_parent() as Node3D
-	if not hand:
+	var sk: Skeleton3D = e.mover.rig.skeleton if e.mover.rig else null
+	if not sk or not e.has_meta("hand_bone"):
 		return
-	var at := hand.global_position
+	var hand: Transform3D = sk.global_transform * sk.get_bone_global_pose(int(e.get_meta("hand_bone")))
+	var at: Vector3 = hand.origin
+	if e.state == State.DOWN:
+		# falling: the rifle goes down with the hand, as it was mounted (stock in the palm)
+		e.held.global_transform = Transform3D(hand.basis.orthonormalized() * Basis(Vector3.UP, PI), at)
+		return
 	var dir := Vector3.ZERO
 	if e.state == State.ENGAGE or e.state == State.ALERT:
 		var foe: Variant = e.get_meta("foe") if e.has_meta("foe") else null
-		var aim: Vector3 = (player.global_position if foe == null else (foe as Enemy).mover.global_position) + Vector3(0, 1.1, 0)
+		var aim: Vector3 = (player.global_position if foe == null else (foe as Enemy).mover.global_position) + Vector3(0, _aim_y(player if foe == null else (foe as Enemy).mover), 0)
 		dir = aim - at
 		dir.y = clampf(dir.y, -dir.length() * 0.6, dir.length() * 0.6)
 	if dir.length() < 0.5:
@@ -369,7 +382,7 @@ func _aim_gun(e: Enemy) -> void:
 	dir = dir.normalized()
 	if absf(dir.y) > 0.98:
 		return
-	e.held.global_transform = Transform3D(Basis.looking_at(-dir, Vector3.UP), at)
+	e.held.global_transform = Transform3D(Basis.looking_at(dir, Vector3.UP), at)
 
 func _step_enemy(e: Enemy, dt: float) -> void:
 	if e.has_meta("puppet"):
@@ -451,7 +464,7 @@ func _step_enemy(e: Enemy, dt: float) -> void:
 	var cl: Node = gunplay.get("close") if gunplay else null
 	if foe == null and cl and cl.abilities and float(cl.abilities.cloaked) > 0.0:
 		sight = minf(sight, 2.5)
-	var sees := dist < sight and foe_up and _clear(m.position + Vector3(0, 1.4, 0), foe_pos + Vector3(0, 1.2, 0))
+	var sees := dist < sight and foe_up and _clear(m.position + Vector3(0, 1.4, 0), foe_pos + Vector3(0, _aim_y(player if foe == null else (foe as Enemy).mover) + 0.1, 0))
 	e.set_meta("foe", foe)
 	var move := Vector2.ZERO
 	var sprint := false
@@ -710,14 +723,21 @@ func _attack(e: Enemy, dist: float) -> void:
 
 func _muzzle(e: Enemy) -> Vector3:
 	if e.held:
-		return e.held.global_transform * Vector3(0, 0.07, 0.8)
+		return e.held.global_transform * Vector3(0, 0.07, -0.8)
 	return e.mover.position + Vector3(0, 1.3 if e.def.fly <= 0.0 else -0.05, 0)
+
+## the height on a body that fire aims at and sight lines look for: the operator's own (operator_player.gd `aim_y`,
+## lower crouched or sliding — the movement pass, Nov 28: crouching behind a waist-high box hides you), 1.1 m otherwise
+static func _aim_y(body: Variant) -> float:
+	if body is Node and (body as Node).has_method("aim_y"):
+		return float((body as Node).call("aim_y"))
+	return 1.1
 
 ## one bolt at the operator: a hit when the line passes within the body's radius, else a miss into the scene
 func _shoot(e: Enemy) -> void:
 	var from := _muzzle(e)
 	var foe: Variant = e.get_meta("foe") if e.has_meta("foe") else null
-	var aim: Vector3 = (player.position if foe == null else (foe as Enemy).mover.position) + Vector3(0, 1.1, 0)
+	var aim: Vector3 = (player.position if foe == null else (foe as Enemy).mover.position) + Vector3(0, _aim_y(player if foe == null else (foe as Enemy).mover), 0)
 	var dir := (aim - from).normalized()
 	var side := dir.cross(Vector3.UP).normalized()
 	var up := side.cross(dir)

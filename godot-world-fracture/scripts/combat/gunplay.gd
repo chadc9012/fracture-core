@@ -96,6 +96,9 @@ var warm := 0.0               # seconds since the last shot, for the combat clip
 var kills := 0
 ## no weapon in hand: before Mission 01's Fracture arms the operator the street is walked unarmed (owner, Nov 9)
 var holstered := false
+var _aim_cam: Camera3D     # the camera of the last step: the rifle is pointed again once the skeleton has posed
+var _hand_bone := -1
+var _posed_sk: Skeleton3D    # the skeleton whose skeleton_updated points the gun (connected once, remounts reuse it)
 ## aim help: shots go to a live foe within this many degrees of the crosshair (on by default on a touch screen)
 var assist_deg := 7.0 if (DisplayServer.is_touchscreen_available() or OS.has_feature("mobile")) else 0.0
 var shots_fired := 0
@@ -214,6 +217,13 @@ func _mount() -> void:
 	_held.scale = Vector3.ONE / maxf(ws, 1e-4)
 	_held.rotation.y = PI
 	_hand.add_child(_held)
+	# aimed in world space once the skeleton has the frame's pose (enemies.gd `_aim_gun` does the same): aimed before the
+	# walk / run moved the hand, the rifle swung with the arm (owner, Nov 28: "guns are still rendering backwards")
+	_held.top_level = true
+	_hand_bone = hb
+	if _posed_sk != sk:
+		_posed_sk = sk
+		sk.skeleton_updated.connect(func() -> void: _point_gun(_aim_cam))
 	_rack = Node3D.new()
 	_rack.top_level = true
 	add_child(_rack)
@@ -362,7 +372,8 @@ func _point_gun(cam: Camera3D) -> void:
 		lm0.visible = not stow
 	if stow:
 		return
-	var at := _hand.global_position
+	var sk := _hand.get_parent() as Skeleton3D
+	var at: Vector3 = (sk.global_transform * sk.get_bone_global_pose(_hand_bone).origin) if sk and _hand_bone >= 0 else _hand.global_position
 	var dir := aim_point(cam) - at
 	if dir.length() < 2.5:
 		# a wall or a body right in front: aiming at that point from the hand swung the rifle across the chest (Killbox
@@ -371,7 +382,7 @@ func _point_gun(cam: Camera3D) -> void:
 	dir = dir.normalized()
 	if absf(dir.y) > 0.98:
 		return
-	var b := Basis.looking_at(-dir, Vector3.UP)
+	var b := Basis.looking_at(dir, Vector3.UP)
 	var g: Weapons.Gun = gun()
 	if g.reloading > 0.0:
 		# the reload tilt: the gun rolls onto its side and dips (the LMG lifts) while the hands work, out and back in
@@ -380,6 +391,8 @@ func _point_gun(cam: Camera3D) -> void:
 		var pitch := (-0.35 if g.frame == "LMG" else (0.2 if g.frame == "SIDEARM" else 0.45)) * w
 		var roll := (0.15 if g.frame in ["HEAVY", "LMG"] else 0.7) * w
 		b = b * Basis(Vector3(0, 0, 1), roll) * Basis(Vector3(1, 0, 0), pitch)
+	if g.frame == "BOW":
+		b = b * Basis(Vector3.UP, PI)     # the built bow faces +Z (string drawn back down -Z); the GLB guns face -Z
 	_held.global_transform = Transform3D(b, at)
 	if g.frame == "BOW" and lm0:
 		var pull: float = g.draw_frac()
@@ -450,7 +463,7 @@ func set_loadout(list: Array) -> void:
 		g.mult = float(w.mult)
 		g.element = String(w.get("element", "KINETIC")).to_upper()
 		g.rarity = String(w.get("rarity", ""))
-		g.perks = Weapons.item_perks(String(w.get("id", w.name)), f, g.rarity)
+		g.perks = Weapons.item_perks(String(w.get("id", w.name)), f, g.rarity, String(w.name))
 		guns.append(g)
 	current = 0
 	for i in guns.size():
@@ -468,11 +481,11 @@ func next_weapon() -> void:
 	_show_current()
 	_card()
 
-## the muzzle, world space (the viewmodel's muzzle sits 0.8 m down the barrel, further for the sniper)
+## the muzzle, world space: 0.8 m down the barrel (-Z: every weapon GLB points its muzzle down -Z), further for the sniper
 func muzzle() -> Vector3:
 	if _held:
 		var dz := 0.8 + float(gun().def().muzzle_dz)
-		return _held.global_transform * Vector3(0, 0.07, dz)
+		return _held.global_transform * Vector3(0, 0.07, dz if gun().frame == "BOW" else -dz)
 	return player.eye() + Vector3(0, -0.2, 0)
 
 ## where the crosshair points: the camera's forward ray, stopped by the first obstacle or target, else far away
@@ -557,6 +570,7 @@ func step(dt: float, cam: Camera3D, trigger: bool, reload: bool, moving_speed: f
 		player.armed_pose = not holstered
 	if trigger and assist_deg > 0.0 and not holstered:
 		_pull_aim(dt, cam)
+	_aim_cam = cam
 	_point_gun(cam)
 	if holstered:
 		trigger = false
@@ -1145,13 +1159,13 @@ func _place_holsters() -> void:
 			var up := (spine.basis.y).normalized() if spine.basis.y.length() > 0.1 else Vector3.UP
 			var at: Vector3 = spine.origin - up * 0.06 + back * 0.28
 			var dir := (up * 0.78 - right * 0.62).normalized()
-			var bs := Basis.looking_at(-dir, -fwd)
+			var bs := Basis.looking_at(dir, -fwd)
 			var mid: Vector3 = m.get_meta("mid", Vector3.ZERO)
 			m.global_transform = Transform3D(bs, at - bs * mid)
 		else:
 			var at2: Vector3 = sk.global_transform * sk.get_bone_global_pose(_thigh_bone).origin + right * 0.17 - Vector3.UP * 0.14
 			var dir2 := (-Vector3.UP + fwd * 0.12).normalized()
-			m.global_transform = Transform3D(Basis.looking_at(-dir2, fwd), at2)
+			m.global_transform = Transform3D(Basis.looking_at(dir2, fwd), at2)
 
 ## the model's own box (its meshes, in the model's space)
 static func _model_box(m: Node3D) -> AABB:
@@ -1191,7 +1205,7 @@ func _attach(m: Node3D, f: String) -> void:
 		lens.albedo_color = Color(1.0, 0.15, 0.1)
 		_part(m, Vector3(0.012, 0.012, 0.004), Vector3(0, b.end.y + 0.03, zo - 0.046), lens)
 	if f in LASER:
-		var z_front := b.end.z - b.size.z * 0.22
+		var z_front := b.position.z + b.size.z * 0.22     # the front: the models point their barrel down -Z
 		var y_low := b.position.y + b.size.y * 0.32
 		_part(m, Vector3(0.028, 0.028, 0.07), Vector3(0, y_low, z_front), dark)
 		var beam := MeshInstance3D.new()
@@ -1206,9 +1220,9 @@ func _attach(m: Node3D, f: String) -> void:
 		beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		# a pivot at the module's front: scaling its z stretches the beam forward along the barrel
 		var pivot := Node3D.new()
-		pivot.position = Vector3(0, y_low, z_front + 0.035)
+		pivot.position = Vector3(0, y_low, z_front - 0.035)
 		m.add_child(pivot)
-		beam.position = Vector3(0, 0, 0.5)
+		beam.position = Vector3(0, 0, -0.5)
 		pivot.add_child(beam)
 		pivot.visible = false
 		m.set_meta("laser", pivot)

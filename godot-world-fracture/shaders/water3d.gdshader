@@ -11,6 +11,7 @@ uniform vec3 sky_col : source_color = vec3(0.55, 0.68, 0.82);
 uniform float clarity = 0.72;
 uniform float foam = 1.0;
 uniform float wave = 1.0;          // calmer lakes and bog pools set it lower
+global uniform vec4 wind;      // scripts/world/weather.gd: the sea gets up with the wind
 uniform sampler2D depth_tex : hint_depth_texture, filter_linear;
 
 float hash2(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
@@ -31,10 +32,12 @@ void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
 void fragment() {
 	float t = TIME;
 	vec2 p = wp.xz;
-	vec2 g = slope(p, vec2(t * 0.05, t * 0.03), 0.035) * 0.55 * wave       // swell
-		+ slope(p, vec2(-t * 0.16, t * 0.11), 0.16) * 0.32 * wave            // chop
-		+ slope(p, vec2(t * 0.42, -t * 0.35), 0.62) * 0.16                   // ripples
-		+ slope(p, vec2(-t * 0.9, -t * 0.7), 2.3) * 0.05;                    // sparkle
+	float rough = 0.55 + wind.z * 1.6;              // calm in a breeze, whitecaps in a gale
+	vec2 down = -wind.xy;                           // noise drifts against p: the waves run downwind
+	vec2 g = slope(p, vec2(t * 0.05, t * 0.03) + down * t * 0.04 * rough, 0.035) * 0.55 * wave * mix(0.8, 1.6, wind.z)   // swell
+		+ slope(p, vec2(-t * 0.16, t * 0.11) + down * t * 0.12 * rough, 0.16) * 0.32 * wave * rough                      // chop
+		+ slope(p, vec2(t * 0.42, -t * 0.35) + down * t * 0.3, 0.62) * 0.16 * mix(0.7, 1.4, wind.z)                     // ripples
+		+ slope(p, vec2(-t * 0.9, -t * 0.7), 2.3) * 0.05;                                                              // sparkle
 	vec3 n = normalize(vec3(-g.x, 1.0, -g.y));
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 	// how much water lies between the surface and what is behind it
@@ -57,7 +60,7 @@ void fragment() {
 	// foam: a broken band along the shore, and on the crests in deep water a few flecks
 	float band = 1.0 - smoothstep(0.0, 1.4, thick);
 	float broken = smoothstep(0.35, 0.75, vnoise(p * 1.4 + vec2(t * 0.3, -t * 0.2)) + band * 0.5);
-	float crest = smoothstep(0.82, 0.95, vnoise(p * 0.22 + vec2(t * 0.08, t * 0.05))) * smoothstep(0.6, 1.0, deep) * 0.35;
+	float crest = smoothstep(0.82 - wind.z * 0.22, 0.95 - wind.z * 0.12, vnoise(p * 0.22 + vec2(t * 0.08, t * 0.05))) * smoothstep(0.6, 1.0, deep) * 0.35;
 	float f = clamp(band * broken + crest * wave, 0.0, 1.0) * foam;
 	c = mix(c, vec3(0.92, 0.95, 0.97), f);
 	ALBEDO = c;

@@ -30,6 +30,8 @@ const MINIGUN_DAMAGE := 12.0
 const MINIGUN_RATE := 22.0
 const FortJet := preload("res://scripts/military/fort_jet.gd")
 const TankGunner := preload("res://scripts/military/tank_gunner.gd")
+const FortOps := preload("res://scripts/military/fort_ops.gd")
+const OPS_BOARD := Vector3(GATE_X + 12.0, 0, GATE_Z + 88.0)    # the OPS board by the road outside the gate
 
 ## the wire: x -260..260, z -520..300; the gate on the south side at x = GATE_X; the road runs out to z = ROAD_END
 const WIRE := Rect2(-260, -520, 520, 820)
@@ -62,6 +64,8 @@ var enemies: Node3D
 var rides: Rides
 var air := FortJet.new()     # the apron fighters you can steal and fly
 var tank_gun := TankGunner.new()   # the drivable Goliath's turret, cannon and missile pod
+var ops := FortOps.new()           # the OPS board's scenarios (fort_ops.gd)
+var _banner_t := 0.0
 var _mg_t := 0.0             # the Humvee minigun (_minigun): next round, spin-up, heat, overheat lockout, hits
 var _mg_spin := 0.0
 var _mg_heat := 0.0
@@ -159,6 +163,8 @@ func _ready() -> void:
 	rides = Rides.new()
 	_vehicles()
 	_hud()
+	ops.setup(self)
+	_ops_board()
 	Sound.loops_stop()
 	Sound.ambience("wasteland-wind", -12.0)
 	controls.toast("FORT KESSLER · RESTRICTED MILITARY AREA")
@@ -513,6 +519,10 @@ func _barracks() -> void:
 	var roof := Look.flat(Color(0.32, 0.32, 0.33), 0.9)
 	for i in 3:
 		var c := Vector3(GATE_X + 46.0, 0, 210.0 - i * 44.0)
+		# the Meshy barracks block (Nov 28) when it is in, else the primitive one
+		if _model("barracks.glb", c, 0.0, 60.0):
+			obstacles.append(AABB(c - Vector3(30.0, 0, 8.0), Vector3(60.0, 7.0, 16.0)))
+			continue
 		_box(Vector3(60.0, 6.0, 16.0), c + Vector3(0, 3.0, 0), wall, true)
 		_box(Vector3(61.0, 0.4, 17.0), c + Vector3(0, 6.2, 0), roof)
 		for k in 12:
@@ -521,6 +531,13 @@ func _barracks() -> void:
 		_box(Vector3(2.4, 2.6, 0.12), c + Vector3(0, 1.3, 8.05), Look.flat(Color(0.25, 0.3, 0.25), 0.6))
 		for k2 in 3:
 			_box(Vector3(1.6, 1.0, 1.4), c + Vector3(-18.0 + k2 * 18.0, 6.9, 0), Look.flat(Color(0.6, 0.6, 0.6), 0.5, 0.6))
+	# guard towers in the corners of the wire, and the cargo plane on the apron (Meshy, Nov 28; none when missing)
+	for corner in [Vector3(WIRE.position.x + 8.0, 0, WIRE.position.y + 8.0), Vector3(WIRE.end.x - 8.0, 0, WIRE.position.y + 8.0),
+			Vector3(WIRE.position.x + 8.0, 0, GATE_Z - 12.0), Vector3(WIRE.end.x - 8.0, 0, GATE_Z - 12.0)]:
+		if _model("watchtower.glb", corner, atan2(corner.x, corner.z), 0.0, 12.0):
+			obstacles.append(AABB(corner - Vector3(2.0, 0, 2.0), Vector3(4.0, 12.0, 4.0)))
+	if _model("cargo-plane.glb", Vector3(28.0, 0, -40.0), PI * 0.5, 36.0):
+		obstacles.append(AABB(Vector3(28.0, 0, -40.0) - Vector3(16.0, 0, 3.0), Vector3(32.0, 6.0, 6.0)))
 	# the motor pool: an open steel shed over the vehicles
 	var mp := Vector3(GATE_X + 10.0, 0, 60.0)
 	for k3 in 5:
@@ -648,6 +665,23 @@ func _gate() -> void:
 		for s3 in [-1.0, 1.0]:
 			_box(Vector3(0.6, 0.85, 3.6), c + Vector3(s3 * 7.5, 0.42, 14.0 + k3 * 4.0), concrete, true)
 
+## the OPS board (fort_ops.gd): a lit noticeboard on two posts by the road, where the scenarios start
+func _ops_board() -> void:
+	for s2 in [-1.0, 1.0]:
+		_box(Vector3(0.2, 2.6, 0.2), OPS_BOARD + Vector3(s2 * 1.4, 1.3, 0), Look.flat(Color(0.3, 0.3, 0.3), 0.6, 0.6), false, world)
+	_box(Vector3(3.2, 1.8, 0.15), OPS_BOARD + Vector3(0, 2.1, 0), Look.flat(Color(0.14, 0.17, 0.12), 0.8), true, world)
+	var l := Label3D.new()
+	l.text = "OPS\nFIVE SCENARIOS"
+	l.font_size = 72
+	l.pixel_size = 0.008
+	l.modulate = Color(1.0, 0.86, 0.45)
+	l.position = OPS_BOARD + Vector3(0, 2.2, 0.1)
+	world.add_child(l)
+	var l2 := l.duplicate() as Label3D
+	l2.position = OPS_BOARD + Vector3(0, 2.2, -0.1)
+	l2.rotation.y = PI
+	world.add_child(l2)
+
 ## the yard: sandbags, crates, fuel drums, floodlight masts, a few portable cabins
 func _yard_props() -> void:
 	var sand := Look.flat(Color(0.66, 0.6, 0.46), 0.95)
@@ -707,7 +741,15 @@ func _vehicles() -> void:
 		for h2 in hv:
 			if h2:
 				h2.set_meta("minigun", true)
-	_park("rift-helicopter.glb", "rift-helicopter", 16.0, Vector3(10.0, 0, 120.0), 0.4)
+	# the gunship on its pad by the tower: the Meshy attack helicopter (Nov 28) when it is in, else the fleet's Rift
+	if ResourceLoader.exists(Rides.FLEET + "attack-helicopter.glb"):
+		_park("attack-helicopter.glb", "rift-helicopter", 15.0, Vector3(10.0, 0, 120.0), 0.4)
+	else:
+		_park("rift-helicopter.glb", "rift-helicopter", 16.0, Vector3(10.0, 0, 120.0), 0.4)
+	# troop trucks by the barracks (Meshy, Nov 28), one drivable
+	if ResourceLoader.exists(Rides.FLEET + "troop-truck.glb"):
+		for k4 in 3:
+			_park("troop-truck.glb", "offroad-truck", 8.0, Vector3(GATE_X + 86.0, 0, 190.0 - k4 * 44.0), PI, k4 == 0)
 	_park("goliath-tank.glb", "goliath-tank", 8.5, Vector3(GATE_X - 8.0, 0, 60.0), 0.0, true)
 	_park("goliath-tank.glb", "goliath-tank", 8.5, Vector3(GATE_X + 8.0, 0, 60.0), 0.0)
 	_park("goliath-tank.glb", "goliath-tank", 8.5, Vector3(GATE_X + 24.0, 0, 60.0), 0.0)
@@ -808,7 +850,9 @@ func _on_soldier_down(e: RefCounted, _by: int, by_player: bool) -> void:
 	_raise(maxi(stars + 1, 2), "Soldier down · the base is on alert")
 
 func _on_operator_down() -> void:
+	ops.on_wasted()
 	_wasted = 3.0
+	_banner.add_theme_color_override("font_color", Color(0.85, 0.12, 0.1))
 	_banner.text = "WASTED"
 	_banner.visible = true
 
@@ -881,6 +925,23 @@ func _mg_round() -> void:
 		if (to - flat * t).length() < 0.8 + t * 0.03:
 			best = e
 			best_t = t
+	var extra: Variant = null
+	for x in ops.targets():
+		var cx: Vector3 = x.pos + Vector3(0, 1.0, 0)
+		var tox := Vector3(cx.x - muzzle.x, 0, cx.z - muzzle.z)
+		var tx := tox.dot(flat)
+		if tx > 1.0 and tx < best_t and (tox - flat * tx).length() < 2.2 + tx * 0.03:
+			best_t = tx
+			extra = x
+	if extra != null:
+		best = null
+		extra.target.take(MINIGUN_DAMAGE)
+		_mg_hits += 1
+		var hx: Vector3 = extra.pos + Vector3(randf_range(-1.5, 1.5), randf_range(0.6, 1.8), randf_range(-1.5, 1.5))
+		gunplay.spark(hx, false)
+		if randf() < 0.5:
+			gunplay.tracer(muzzle + flat * 1.2, hx)
+		return
 	var hit: Vector3
 	if best != null:
 		hit = best.mover.position + Vector3(randf_range(-0.3, 0.3), 1.0 + randf_range(-0.4, 0.4), randf_range(-0.3, 0.3))
@@ -892,6 +953,47 @@ func _mg_round() -> void:
 	gunplay.spark(hit, best != null)
 	if randf() < 0.5:
 		gunplay.tracer(muzzle + flat * 1.2, hit)
+
+## into a ride (the motor pool's, an OPS start): holster, the vehicle's guns armed. True when it is the armed tank
+func _enter_ride(rc: Node3D) -> bool:
+	rides.enter(rc, operator, controls)
+	gunplay.set_holstered(true)
+	controls.set_armed(false)
+	var tank := String(rc.get_meta("vehicle", "")) == "goliath-tank" and tank_gun.arm(rc)
+	controls.set_armed_vehicle(bool(rc.get_meta("minigun", false)) or tank)
+	return tank
+
+## an OPS start: out of any ride or jet, the stars and the alarm cleared, the survivors back on their beats, full hull
+func _reset_base() -> void:
+	if air.flying():
+		air.exit(operator, controls)
+	if rides.driving():
+		rides.exit(operator, controls)
+		controls.set_armed_vehicle(false)
+	gunplay.set_holstered(false)
+	controls.set_armed(true)
+	for e in enemies.enemies:
+		if e.type == "soldier" and e.target.alive():
+			e.team = enemies.operator_team
+			e.state = Enemies.State.PATROL
+			e.goal = null
+	stars = 0
+	_warn = 0.0
+	_unseen = 0.0
+	for jt in _jets:
+		(jt.node as Node3D).queue_free()
+	_jets.clear()
+	enemies.down = 0.0
+	enemies.hull = enemies.hull_max
+	enemies.shield = enemies.shield_max
+	_banner.visible = false
+	_draw_stars()
+
+func _banner_show(text: String, col: Color) -> void:
+	_banner.text = text
+	_banner.add_theme_color_override("font_color", col)
+	_banner.visible = true
+	_banner_t = 3.0
 
 ## a flight that ended in a building or the ground: the jet is gone and so, most likely, are you
 func _jet_down() -> void:
@@ -1002,6 +1104,9 @@ func _process(dt: float) -> void:
 	for e in enemies.enemies:
 		if not e.target.alive() and e.target.down <= 0.0:
 			e.target.down = 1e9
+	for x in ops.targets():
+		if not x.target.alive() and x.target.down <= 0.0:
+			x.target.down = 1e9
 	var prompt := ""
 	if air.flying():
 		air.step(dt, operator, controls, obstacles, enemies.enemies, gunplay.spark, terrain)
@@ -1034,7 +1139,7 @@ func _process(dt: float) -> void:
 				gunplay.set_holstered(false)
 				controls.set_armed(true)
 	else:
-		operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint)
+		operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
 		if controls.take_next():
 			gunplay.next_weapon()
 		gunplay.step(dt, cam, controls.fire, controls.take_reload(), Vector2(operator.velocity.x, operator.velocity.z).length())
@@ -1058,15 +1163,15 @@ func _process(dt: float) -> void:
 		elif rc != null:
 			prompt = "DRIVE"
 			if controls.take_enter():
-				rides.enter(rc, operator, controls)
-				gunplay.set_holstered(true)
-				controls.set_armed(false)
-				var tank := String(rc.get_meta("vehicle", "")) == "goliath-tank" and tank_gun.arm(rc)
-				controls.set_armed_vehicle(bool(rc.get_meta("minigun", false)) or tank)
+				var tank := _enter_ride(rc)
 				if tank and Army.cleared(soldier, "tank"):
 					controls.toast("Signed out to %s · the tank is yours" % Army.title(soldier))
 				elif tank and stars < 3:
 					_raise(3, "Main battle tank stolen" + (" · the tank needs the rank of Sergeant" if Army.enlisted(soldier) else ""))
+		elif Vector2(operator.position.x - OPS_BOARD.x, operator.position.z - OPS_BOARD.z).length() < 4.0:
+			prompt = "OPS BOARD"
+			if controls.take_enter():
+				ops.open_board()
 		elif operator.position.z > ROAD_END - 15.0:
 			prompt = "LEAVE FORT KESSLER"
 			if controls.take_enter():
@@ -1076,6 +1181,11 @@ func _process(dt: float) -> void:
 		if controls.fire and stars == 0 and not Army.enlisted(soldier) and operator.position.distance_to(Vector3(GATE_X, 0, GATE_Z)) < 420.0:
 			_raise(1, "Shots fired at a military installation")
 	enemies.step(dt)
+	ops.step(dt)
+	if _banner_t > 0.0:
+		_banner_t -= dt
+		if _banner_t <= 0.0 and _wasted <= 0.0:
+			_banner.visible = false
 	# the gate and the warning
 	var inside := inside_wire(operator.position)
 	if stars == 0 and Army.enlisted(soldier):
@@ -1087,7 +1197,7 @@ func _process(dt: float) -> void:
 			_warn += dt
 			if _warn > 0.2 and _warn - dt <= 0.2:
 				controls.toast("RESTRICTED AREA · LEAVE NOW OR YOU WILL BE FIRED UPON")
-			if _warn >= WARN_S:
+			if _warn >= WARN_S and not ops.stealth():
 				_raise(1, "Trespassing on a military base")
 		else:
 			_warn = maxf(0.0, _warn - dt * 2.0)
@@ -1105,7 +1215,7 @@ func _process(dt: float) -> void:
 		if inside and _warn > WARN_S + 45.0 and stars < 4:
 			_raise(stars + 1, "More units responding")
 			_warn = WARN_S + 21.0
-		if not inside and not _seen():
+		if not inside and not _seen() and not ops.pinned():
 			_unseen += dt
 			if _unseen > LOSE_S + stars * 3.0:
 				_lose()
