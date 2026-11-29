@@ -202,7 +202,7 @@ func _tube(bearing: float, to: Vector2, end_off: float, y_off: float, kind: Stri
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_custom_data = true
-	var pm := _box(1.5, 1.0, 4.2)
+	var pm := _box(0.35, 0.35, 7.0)   # a maglev light pulse, not a vehicle
 	mm.mesh = pm
 	mm.instance_count = pods
 	for i in pods:
@@ -309,30 +309,15 @@ func _habitats() -> void:
 # ---------------------------------------------------------------- hover traffic
 
 func _traffic() -> void:
-	# hover cars on lanes over the city and out between the lands: orbit-shader bodies with their lamps lit
-	var amber := Reef._shader_mat_static(Reef.ORBIT_SHADER, {"body": Color(1.0, 0.75, 0.3), "belly": Color(1.0, 0.95, 0.8), "glow": 0.9, "lamp_gain": 0.0, "wag": 0.0, "sweep": 0.2, "length_m": 1.0}, _mats)
-	var cyan := Reef._shader_mat_static(Reef.ORBIT_SHADER, {"body": Color(0.4, 0.95, 1.0), "belly": Color(0.85, 1.0, 1.0), "glow": 0.9, "lamp_gain": 0.0, "wag": 0.0, "sweep": 0.2, "length_m": 1.0}, _mats)
-	var mesh := _box(0.9, 0.32, 2.2)
-	var lanes := [[26.0, 0.35, 5.0, amber, 26], [40.0, 0.2, 5.0, cyan, 22], [58.0, 0.14, 6.0, amber, 18], [86.0, 0.09, 9.0, cyan, 14]]
+	# hover traffic on lanes over the city: the build's own hover car (models/fleet/hover-car.glb), a few per lane
+	var scene := load("res://models/fleet/hover-car.glb") as PackedScene
+	if scene == null:
+		return
+	var lanes := [[26.0, 0.30, 6, 30.0], [40.0, 0.2, 5, 30.0], [58.0, 0.14, 4, 12.0]]
 	for lane in lanes:
-		var rad: float = lane[0]
-		var n := maxi(int(round(int(lane[4]) * _budget)), 6)
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.use_custom_data = true
-		mm.mesh = mesh
-		mm.instance_count = n
-		var alt: float = 30.0 if rad < 50.0 else (12.0 if rad < 80.0 else 28.0)
-		for i in n:
-			mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * _rng.randf_range(0.9, 1.4)), Vector3.ZERO))
-			# lanes alternate direction by the sign of the speed
-			var spd: float = float(lane[1]) * _rng.randf_range(0.9, 1.1) * (1.0 if i % 2 == 0 else -1.0)
-			mm.set_instance_custom_data(i, Color(_rng.randf() * TAU, rad + (i % 3 - 1) * float(lane[2]) * 0.3, spd, alt + (i % 4) * 2.2))
-		var mi := MultiMeshInstance3D.new()
-		mi.multimesh = mm
-		mi.material_override = lane[3]
-		mi.position = Vector3(_dome.x, _deck_y, _dome.y)
-		mi.custom_aabb = AABB(Vector3(-rad - 20, -10, -rad - 20), Vector3(rad * 2 + 40, 90, rad * 2 + 40))
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		_root.add_child(mi)
+		var n := maxi(int(round(int(lane[2]) * _budget)), 2)
+		var holder: Node3D = preload("res://scripts/vfx/orbit_cars.gd").new()
+		holder.position = Vector3(_dome.x, _deck_y, _dome.y)
+		_root.add_child(holder)
+		holder.setup(scene, n, float(lane[0]), float(lane[3]), float(lane[1]), 4.6, _rng)
 		counts["traffic"] = int(counts.get("traffic", 0)) + n

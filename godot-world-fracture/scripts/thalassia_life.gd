@@ -383,8 +383,8 @@ func _ray_again(pts: Array) -> Mesh:
 	return st.commit()
 
 func _clownfish() -> void:
-	var mat := _mat(Color(1.0, 0.45, 0.08), Color(1.0, 0.8, 0.5), 0.45, 1.0, 12.0, 0.4, 0.0, 0.5)
-	var blue := _mat(Color(0.15, 0.45, 0.95), Color(0.6, 0.85, 1.0), 0.45, 1.0, 12.0, 0.5, 0.0, 0.5)
+	var mat := Reef._shader_mat_static(Reef.ORBIT_SHADER, {"body": Color(1.0, 0.45, 0.08), "belly": Color(1.0, 0.8, 0.5), "glow": 0.45, "wag": 1.0, "wag_speed": 12.0, "sweep": 0.4, "length_m": 0.5, "pattern": 1}, _mats)
+	var blue := Reef._shader_mat_static(Reef.ORBIT_SHADER, {"body": Color(0.15, 0.45, 0.95), "belly": Color(0.6, 0.85, 1.0), "glow": 0.45, "wag": 1.0, "wag_speed": 12.0, "sweep": 0.5, "length_m": 0.5, "pattern": 2}, _mats)
 	var mesh := _fish(0.11, 0.17, 0.12, 0.15, false, 0.09)
 	for k in _n(10):
 		_group("reef_fish", mesh, mat if k % 3 else blue, _spot("coral", 870 + k, 95.0), _n(9), Vector2(0.3, 0.55), _rng.randf_range(1.6, 4.0), 0.8, 0.5, 2.0, 0.8, 90.0)

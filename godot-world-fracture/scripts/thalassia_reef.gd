@@ -54,6 +54,7 @@ func build(root: Node3D, m: Dictionary, h: Callable, dome: Vector2, dome_r: floa
 	_giants()
 	_snow()
 	_shafts()
+	_bubbles()
 
 # ---------------------------------------------------------------- shaders
 
@@ -116,6 +117,10 @@ uniform float sweep = 1.0;
 uniform float length_m = 1.0;
 varying float vup;
 varying float vlamp;
+varying vec3 icol;
+varying float zpos;
+uniform float tint_mix = 0.0;
+uniform int pattern = 0;
 uniform float lamp_gain = 2.5;
 void vertex() {
 	float ph = INSTANCE_CUSTOM.x;
@@ -130,6 +135,8 @@ void vertex() {
 	float yaw = -a + 1.5707963 + (spd < 0.0 ? 3.1415927 : 0.0);
 	mat3 ry = mat3(vec3(cos(yaw), 0.0, -sin(yaw)), vec3(0.0, 1.0, 0.0), vec3(sin(yaw), 0.0, cos(yaw)));
 	vec3 off = vec3(cos(a) * rad, yo + sin(a * 1.7 + ph) * sweep, sin(a) * rad);
+	icol = COLOR.rgb;
+	zpos = VERTEX.z;
 	float sc = length(MODEL_MATRIX[0].xyz);
 	VERTEX = ry * v + off / sc;
 	NORMAL = ry * NORMAL;
@@ -137,7 +144,20 @@ void vertex() {
 	vlamp = UV.x;
 }
 void fragment() {
-	vec3 c = mix(body, belly, smoothstep(0.1, -0.5, vup));
+	vec3 b0 = mix(body, icol, tint_mix);
+	vec3 c = mix(b0, belly, smoothstep(0.1, -0.5, vup));
+	if (pattern == 1) {
+		c = mix(c, vec3(0.97, 0.97, 0.95), smoothstep(0.55, 0.62, abs(sin(zpos * 16.0 + 0.6))) * step(-0.25, zpos) * step(zpos, 0.3));
+		c *= 1.0 - 0.7 * smoothstep(0.82, 0.9, abs(sin(zpos * 16.0 + 0.6))) * step(-0.25, zpos) * step(zpos, 0.3);
+	} else if (pattern == 2) {
+		float sp = sin(zpos * 31.0) * sin(vup * 9.0 + zpos * 17.0);
+		c *= 1.0 - 0.35 * smoothstep(0.55, 0.75, sp) * smoothstep(0.25, -0.2, vup);
+	} else if (pattern == 3) {
+		c = mix(c, c * 0.45, smoothstep(0.1, 0.4, vup) * 0.8);
+		c += vec3(0.4, 0.7, 1.0) * smoothstep(0.93, 1.0, sin(zpos * 22.0)) * 0.4 * smoothstep(0.0, 0.3, vup);
+	}
+	// eye: a dark bead near the snout on each flank
+	c = mix(c, vec3(0.02), smoothstep(0.03, 0.015, length(vec2(abs(zpos + 0.36), vup * 0.4))) * step(-0.43, zpos) * step(zpos, -0.3));
 	ALBEDO = c;
 	EMISSION = c * glow + vec3(1.0, 0.85, 0.35) * vlamp * lamp_gain;
 	ROUGHNESS = 0.55;
@@ -542,7 +562,7 @@ func _reef() -> void:
 func _kelp() -> void:
 	var kelp_mat := _shader_mat(REEF_SHADER, {"glow": 0.22, "sway": 1.4, "rough": 0.8})
 	var xf: Array[Transform3D] = []
-	for p in _spots("kelp", 520, 200):
+	for p in _spots("kelp", 900, 200):
 		var hh := _rng.randf_range(7.0, 19.0)
 		xf.append(_xf(p, Vector3(_rng.randf_range(0.8, 1.6), hh, 1.0)))
 	# outside the valley a thin scatter of single stalks along the whole belt
@@ -896,24 +916,28 @@ func _fish_mesh() -> Mesh:
 	return st.commit()
 
 func _fish() -> void:
-	var mat := _shader_mat(ORBIT_SHADER, {"body": Color(0.35, 0.65, 0.85), "belly": Color(0.9, 0.95, 1.0), "glow": 0.3, "wag": 1.0, "wag_speed": 9.0, "sweep": 1.4, "length_m": 0.5})
-	var gold := _shader_mat(ORBIT_SHADER, {"body": Color(0.98, 0.7, 0.2), "belly": Color(1.0, 0.92, 0.7), "glow": 0.35, "wag": 1.0, "wag_speed": 10.0, "sweep": 1.0, "length_m": 0.5})
+	var mat := _shader_mat(ORBIT_SHADER, {"body": Color(0.35, 0.65, 0.85), "belly": Color(0.9, 0.95, 1.0), "glow": 0.3, "wag": 1.0, "wag_speed": 9.0, "sweep": 1.4, "length_m": 0.5, "tint_mix": 0.85, "pattern": 3})
+	var gold := _shader_mat(ORBIT_SHADER, {"body": Color(0.98, 0.7, 0.2), "belly": Color(1.0, 0.92, 0.7), "glow": 0.35, "wag": 1.0, "wag_speed": 10.0, "sweep": 1.0, "length_m": 0.5, "tint_mix": 0.85, "pattern": 2})
+	var fish_pal := [Color(0.3, 0.6, 0.95), Color(0.95, 0.75, 0.2), Color(0.2, 0.85, 0.7), Color(0.9, 0.35, 0.5), Color(0.6, 0.7, 0.95)]
 	var mesh := _fish_mesh()
-	var schools := maxi(int(round(10.0 * _budget)), 4)
+	var schools := maxi(int(round(16.0 * _budget)), 5)
 	for sc in schools:
 		var land: Dictionary = Seabed.SECTORS[sc % Seabed.SECTORS.size()]
 		var sp := Seabed.spots(String(land.id), 1, 700 + sc, _dome_r, _half, _dome_r + 10.0)
 		var p: Vector2 = sp[0] if sp.size() > 0 else Vector2(_dome_r + 40.0, 0)
-		var n := maxi(int(round(36.0 * _budget)), 12)
+		var n := maxi(int(round(70.0 * _budget)), 20)
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_custom_data = true
+		mm.use_colors = true
 		mm.mesh = mesh
 		mm.instance_count = n
+		var school_col: Color = fish_pal[sc % fish_pal.size()]
 		var rad_c := _rng.randf_range(5.0, 11.0)
 		var spd := _rng.randf_range(0.35, 0.6)
 		for i in n:
 			mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * _rng.randf_range(0.9, 1.8)), Vector3.ZERO))
+			mm.set_instance_color(i, school_col.lerp(Color.WHITE, _rng.randf() * 0.25))
 			mm.set_instance_custom_data(i, Color(_rng.randf() * 0.5 + float(i) * 0.02, rad_c + _rng.randf_range(-2.2, 2.2), spd * _rng.randf_range(0.9, 1.1), _rng.randf_range(-1.8, 1.8)))
 		var mi := MultiMeshInstance3D.new()
 		mi.multimesh = mm
@@ -1094,8 +1118,8 @@ func _snow() -> void:
 
 func _shafts() -> void:
 	# soft shafts of sunlight slanting down through the water over the dome and the reef
-	var mat := _shader_mat(SHAFT_SHADER, {"strength": 0.16})
-	var n := 6 if _budget > 0.5 else 3
+	var mat := _shader_mat(SHAFT_SHADER, {"strength": 0.22})
+	var n := 14 if _budget > 0.5 else 6
 	for i in n:
 		var a := TAU * float(i) / n + 0.4
 		var d := _rng.randf_range(_dome_r * 0.5, _dome_r * 1.5)
@@ -1115,3 +1139,38 @@ func _shafts() -> void:
 		mi.look_at_from_position(mid, mid + Vector3(0, 0, 0) + Vector3(-mid.x, 0, -mid.z).normalized(), Vector3.UP)
 		_root.add_child(mi)
 	counts["shafts"] = n
+
+func _bubbles() -> void:
+	# columns of bubbles rising from vents in the floor: a stream of small bright beads that wobble and swell as they climb
+	var mt := StandardMaterial3D.new()
+	mt.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mt.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mt.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	mt.albedo_color = Color(0.8, 0.95, 1.0, 0.55)
+	var q := QuadMesh.new()
+	q.size = Vector2(0.28, 0.28)
+	q.material = mt
+	var spots: Array[Vector2] = []
+	for sec: String in ["coral", "ruins", "kelp", "caverns", "basin"]:
+		spots.append_array(_spots(sec, 3, 990 + sec.length(), 95.0))
+	for p in spots:
+		var pt := GPUParticles3D.new()
+		pt.position = Vector3(p.x, _g(p) + 0.2, p.y)
+		pt.amount = maxi(int(40.0 * _budget), 14)
+		pt.lifetime = 7.0
+		pt.visibility_aabb = AABB(Vector3(-4, -1, -4), Vector3(8, 34, 8))
+		var pm := ParticleProcessMaterial.new()
+		pm.direction = Vector3(0, 1, 0)
+		pm.spread = 6.0
+		pm.initial_velocity_min = 3.0
+		pm.initial_velocity_max = 4.6
+		pm.gravity = Vector3(0.1, 0.0, 0.05)
+		pm.scale_min = 0.4
+		pm.scale_max = 1.4
+		pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
+		pm.emission_sphere_radius = 0.5
+		pt.process_material = pm
+		pt.draw_pass_1 = q
+		pt.visibility_range_end = 120.0
+		_root.add_child(pt)
+		counts["bubbles"] = int(counts.get("bubbles", 0)) + 1

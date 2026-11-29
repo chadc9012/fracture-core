@@ -793,15 +793,15 @@ func _style_for(id: String) -> Dictionary:
 				"amb": 0.5, "sat": 1.12, "exp": 0.6, "sky": "day"}, true)   # Nov 21: the ground washed out at street level
 		"thalassia":
 			# the city inside the dome carries its own lights: a dimmer, bluer deep so they read (it was blown out to white)
-			s.merge({"fog": "#06465e", "fog_d": 0.009, "sun": 0.45, "sun_col": "#a8e6ff", "sun_el": 70.0, "amb": 0.45, "amb_col": "#2f86a6", "planet": false, "under": true, "night": 0.6, "exp": 0.8, "tint": Vector3(1.9, 1.8, 1.55)}, true)
+			s.merge({"fog": "#07506c", "fog_d": 0.018, "sun": 0.45, "sun_col": "#a8e6ff", "sun_el": 70.0, "amb": 0.45, "amb_col": "#2f86a6", "planet": false, "under": true, "night": 0.6, "exp": 0.8, "tint": Vector3(1.9, 1.8, 1.55)}, true)
 	return s
 
 func _build_env() -> void:
 	var we := WorldEnvironment.new()
 	_env = Environment.new()
 	if _style.under:
-		_env.background_mode = Environment.BG_COLOR
-		_env.background_color = Color(_style.fog)
+		_env.background_mode = Environment.BG_SKY
+		_env.sky = preload("res://scripts/vfx/sea_sky.gd").sky(Color("#52d2e6"), Color(_style.fog), Color("#020f22"))
 	else:
 		_env.background_mode = Environment.BG_SKY
 		var sky := Sky.new()
@@ -837,7 +837,7 @@ func _build_env() -> void:
 	_env.fog_enabled = true
 	_env.fog_light_color = Color(_style.fog)
 	_env.fog_density = _style.fog_d * 0.4
-	_env.fog_sky_affect = 0.15
+	_env.fog_sky_affect = 0.0 if _style.under else 0.15
 	_env.fog_aerial_perspective = 0.4
 	_env.glow_enabled = true
 	_env.glow_intensity = 0.45 + _style.neon * 0.25
