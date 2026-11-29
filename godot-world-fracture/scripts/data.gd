@@ -26,6 +26,45 @@ func _ready() -> void:
 	styles = _json(GEN + "styles.json")
 	var idx = _json(GEN + "maps/index.json")
 	map_index = idx if idx is Array else []
+	_apply_layout()
+
+## The globe's layout (owner, Nov 29: "spread out regions more continents ... so they space out on map"):
+## data/planet_layout.json moves every continent so they cover the whole planet, promotes the lands that sat inside
+## another continent (Goldenreach, Eldergrove, the Riverdale Heartlands, Frostveil, Aurora Gate, Horizon Gate, Skyhaven,
+## the Azure Isles) to continents of their own, and places the oceans. Everything that reads lat / lon (the globe, air
+## routes, the overlook's horizon bearings) follows it.
+func _apply_layout() -> void:
+	var lay = _json("res://data/planet_layout.json")
+	if not (lay is Dictionary) or not planet.has("continents"):
+		return
+	var conts: Array = planet.continents
+	var by_id := {}
+	for c in conts:
+		by_id[c.id] = c
+	for id in lay.get("maps", {}):
+		if by_id.has(id):
+			by_id[id].maps = lay.maps[id]
+	var n := conts.size()
+	for a in lay.get("add", []):
+		var c: Dictionary = (a as Dictionary).duplicate(true)
+		n += 1
+		c.n = n
+		# its places: the map's own points of interest
+		var places := []
+		for m in c.get("maps", []):
+			for poi in (_json(GEN + "maps/%s.json" % m) if FileAccess.file_exists(GEN + "maps/%s.json" % m) else {}).get("pois", []):
+				places.append({ "name": poi.name, "kind": String(poi.get("cat", "POI")).to_upper(), "live": true })
+		c.places = places.slice(0, 10)
+		conts.append(c)
+		by_id[c.id] = c
+	for id in lay.get("positions", {}):
+		if by_id.has(id):
+			by_id[id].lat = float(lay.positions[id][0])
+			by_id[id].lon = float(lay.positions[id][1])
+	for o in planet.get("oceans", []):
+		if lay.get("oceans", {}).has(o.id):
+			o.lat = float(lay.oceans[o.id][0])
+			o.lon = float(lay.oceans[o.id][1])
 
 # ---------------------------------------------------------------- render quality (phone vs PC)
 

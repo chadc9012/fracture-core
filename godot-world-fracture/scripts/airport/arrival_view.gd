@@ -28,6 +28,8 @@ var dest := "THA"
 ## walk a map straight from the street rather than off a flight (the HIGHLANDS FUNICULAR door: "nexus" with `on_cap`)
 var region_id := ""
 var on_cap := false
+## fast travel from the planet map (planet_view.gd): land at this place on the map (a poi id; "" = the airport / centre)
+var spawn_poi := ""
 var overlook: Node     # scripts/city/overlook.gd, on a map that has a lookout crag
 var region: Control
 var operator: Node3D
@@ -66,6 +68,9 @@ func _ready() -> void:
 	var start: Variant = null
 	for poi in Data.map(id).get("pois", []):
 		if String(poi.id).contains("airport") or String(poi.get("kind", "")).to_lower() == "airport":
+			start = Vector2(float(poi.x), float(poi.z))
+	for poi in Data.map(id).get("pois", []):
+		if spawn_poi != "" and String(poi.id) == spawn_poi:
 			start = Vector2(float(poi.x), float(poi.z))
 	region.show_region(id, start, Region3D.Mode.PLAY)
 	map_id = id

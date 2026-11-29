@@ -1,0 +1,255 @@
+{
+ "_about": "Godot globe layout (owner, Nov 29: spread the regions over more continents). data.gd applies it over generated/planet.json: positions for every continent, the lands promoted to continents of their own (`add`, with the maps they take from their old parent), the oceans' label positions. tools/planet/bake_planet.py paints textures/planet/veyra.jpg from it.",
+ "positions": {
+  "nexus-city": [
+   14,
+   -4
+  ],
+  "neon-city": [
+   2,
+   34
+  ],
+  "verdant-forest": [
+   20,
+   70
+  ],
+  "thalassia": [
+   -34,
+   118
+  ],
+  "frost-spire": [
+   66,
+   20
+  ],
+  "scorched-plains": [
+   -10,
+   -58
+  ],
+  "wastelands": [
+   -26,
+   4
+  ],
+  "crystal-badlands": [
+   26,
+   -92
+  ],
+  "storm-islands": [
+   40,
+   152
+  ],
+  "shattered-reefs": [
+   46,
+   -146
+  ],
+  "ember-peaks": [
+   -44,
+   -100
+  ],
+  "shrouded-swamps": [
+   -50,
+   52
+  ],
+  "goldenreach": [
+   40,
+   32
+  ],
+  "eldergrove": [
+   8,
+   116
+  ],
+  "heartlands": [
+   44,
+   -42
+  ],
+  "frostveil": [
+   68,
+   112
+  ],
+  "aurora-gate": [
+   70,
+   -96
+  ],
+  "horizon-gate": [
+   -30,
+   -160
+  ],
+  "skyhaven": [
+   12,
+   168
+  ],
+  "azure-isles": [
+   -8,
+   -128
+  ]
+ },
+ "maps": {
+  "verdant-forest": [
+   "veridan"
+  ],
+  "frost-spire": [
+   "frostspire"
+  ],
+  "wastelands": [
+   "wastelands"
+  ],
+  "storm-islands": [
+   "storm"
+  ],
+  "shattered-reefs": [
+   "shattered-reefs"
+  ]
+ },
+ "add": [
+  {
+   "id": "goldenreach",
+   "name": "Goldenreach",
+   "tagline": "Harvest · Plenty",
+   "epithet": "Harvest · Plenty · Home",
+   "tier": "CORE",
+   "world": "aetheria",
+   "capital": "Harvest Hollow",
+   "climate": "Temperate plains",
+   "color": "#e9c75a",
+   "maps": [
+    "goldenreach"
+   ],
+   "look": "Rolling wheat country of windmills, orchards and ranches north of Neon City, where the old roads still run to the lake."
+  },
+  {
+   "id": "eldergrove",
+   "name": "Eldergrove",
+   "tagline": "Roots · Memory",
+   "epithet": "Roots · Memory · Silence",
+   "tier": "CORE",
+   "world": "aetheria",
+   "capital": "Eldergrove",
+   "climate": "Ancient forest",
+   "color": "#3fae6a",
+   "maps": [
+    "eldergrove"
+   ],
+   "look": "A forest older than the Fracture: giant trees, mossy ruins and an airfield cut into the canopy."
+  },
+  {
+   "id": "heartlands",
+   "name": "Riverdale Heartlands",
+   "tagline": "Towns · Rivers",
+   "epithet": "Towns · Rivers · Old Roads",
+   "tier": "CORE",
+   "world": "aetheria",
+   "capital": "Riverdale",
+   "climate": "Temperate",
+   "color": "#8fd18a",
+   "maps": [
+    "riverdale",
+    "old-harrow"
+   ],
+   "look": "River towns and the walled market town of Old Harrow, with its guildhall, cathedral and quest board."
+  },
+  {
+   "id": "frostveil",
+   "name": "Frostveil Ice Cap",
+   "tagline": "Ice · Endurance",
+   "epithet": "Ice · Endurance · Light",
+   "tier": "CORE",
+   "world": "frosthelm",
+   "capital": "Frostveil Station",
+   "climate": "Polar ice cap",
+   "color": "#dff2ff",
+   "maps": [
+    "frostveil"
+   ],
+   "look": "A white shelf of ice and research stations at the top of the world."
+  },
+  {
+   "id": "aurora-gate",
+   "name": "Aurora Gate",
+   "tagline": "Lights · Passage",
+   "epithet": "Lights · Passage · Wonder",
+   "tier": "CORE",
+   "world": "frosthelm",
+   "capital": "Aurora Gate",
+   "climate": "Polar night",
+   "color": "#8affd8",
+   "maps": [
+    "aurora-gate"
+   ],
+   "look": "A night land of snow under the aurora, with its own airport at the edge of the ice."
+  },
+  {
+   "id": "horizon-gate",
+   "name": "Horizon Gate",
+   "tagline": "Canyons · Sunset",
+   "epithet": "Canyons · Sunset · Frontier",
+   "tier": "CORE",
+   "world": "kharos",
+   "capital": "Horizon Gate",
+   "climate": "Arid badlands",
+   "color": "#ff9a5a",
+   "maps": [
+    "horizon-gate"
+   ],
+   "look": "Red-rock canyons and mesas at the far edge of the desert, always at sunset."
+  },
+  {
+   "id": "skyhaven",
+   "name": "Skyhaven",
+   "tagline": "Wind · Height",
+   "epithet": "Wind · Height · Freedom",
+   "tier": "EXPANSION",
+   "world": "aetheria",
+   "capital": "Skyhaven",
+   "climate": "Floating isles",
+   "color": "#bfe3ff",
+   "maps": [
+    "skyhaven"
+   ],
+   "look": "Islands adrift above the Echo Ocean: sky-docks, wind turbines, an abbey and the edge of the world."
+  },
+  {
+   "id": "azure-isles",
+   "name": "Azure Isles",
+   "tagline": "Lagoons · Trade",
+   "epithet": "Lagoons · Trade · Sun",
+   "tier": "CORE",
+   "world": "aetheria",
+   "capital": "Azure Marina",
+   "climate": "Tropical islands",
+   "color": "#3fd8f0",
+   "maps": [
+    "azure-isles"
+   ],
+   "look": "Turquoise lagoons, a marina and shipyard, an old fort and the reef wall."
+  }
+ ],
+ "oceans": {
+  "aurora": [
+   84,
+   0
+  ],
+  "fracture": [
+   -12,
+   -24
+  ],
+  "solara": [
+   -64,
+   -20
+  ],
+  "silent": [
+   -4,
+   80
+  ],
+  "obsidian": [
+   14,
+   -122
+  ],
+  "tempest": [
+   34,
+   112
+  ],
+  "echo": [
+   -14,
+   170
+  ]
+ }
+}

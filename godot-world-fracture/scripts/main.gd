@@ -77,6 +77,7 @@ func _ready() -> void:
 	planet_view = PlanetView.new()
 	planet_view.set_anchors_preset(Control.PRESET_FULL_RECT)
 	planet_view.open_map.connect(_open_map)
+	planet_view.fast_travel.connect(_fast_travel)
 	add_child(planet_view)
 	# the director's menu (Nov 18, the owner: "clean up the map tab, it's too cluttered … like Destiny and GTA"): the globe
 	# stands alone; every shortcut that sat over it lives behind ☰ MENU, two columns in a panel at the bottom left
@@ -211,6 +212,31 @@ func _dock_add(b: Button) -> void:
 	b.custom_minimum_size.x = 220
 	b.pressed.connect(func(): _dock_panel.visible = false)
 	_dock.add_child(b)
+
+## FAST TRAVEL from the planet map (owner, Nov 29): that region on foot, at the place picked; leaving it comes back to the
+## planet with that continent as "you are here"
+var _travel: Control
+func _fast_travel(map_id: String, poi_id: String) -> void:
+	if _travel or Data.map(map_id).is_empty():
+		return
+	_dock_panel.visible = false
+	var v := ArrivalView.new()
+	v.dest = "NXC"
+	v.region_id = map_id
+	v.spawn_poi = poi_id
+	v.closed.connect(func():
+		if _travel:
+			_travel.queue_free()
+		_travel = null
+		Sound.loops_stop()
+		planet_view.set_here_map(map_id)
+		planet_view.visible = true
+		planet_view.set_process(true))
+	_travel = v
+	planet_view.visible = false
+	planet_view.set_process(false)
+	Sound.loops_stop()
+	add_child(v)
 
 func _open_map(map_id: String) -> void:
 	if region_map:
