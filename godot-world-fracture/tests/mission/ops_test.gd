@@ -76,5 +76,14 @@ func _init() -> void:
 	ghost_seen.ghosted = false
 	ok(Ops.payout(job, ghost_seen, 200, Ops.score(job, ghost_seen, 100.0)).fee == 130, "a GHOST run that was seen loses the stealth pay")
 
+	# Destiny's read: ranks, elemental shields, engrams, the banner's Power, the boss mechanic
+	ok(Ops.tier("elite", false) == "major" and Ops.tier("scout", false) == "minor" and Ops.tier("scout", true) == "champion", "minors, majors and champions by type")
+	ok(Ops.shield_mult("ARC", "ARC") == Ops.SHIELD_MATCH and Ops.shield_mult("ARC", "KINETIC") == Ops.SHIELD_OFF, "an Arc shield pops ×3 to Arc, takes less from the rest")
+	ok(Ops.engram("minor", 0.5) == "" and Ops.engram("champion", 0.9) == "legendary" and Ops.engram("boss", 0.1) == "exotic", "engrams by rank: minors rarely, champions always, a boss maybe Exotic")
+	ok(Ops.recommended_power("fd-07") == 135 and Ops.recommended_power("42") == 310, "the recommended Power climbs with the story")
+	var mechs := {}
+	for m in ["01", "02", "03", "04", "05", "06", "07", "08", "fd-07", "U03"]:
+		mechs[Ops.boss_mechanic(m)] = true
+	ok(mechs.has("plates") and mechs.has("motes"), "bosses break their ward by plates or by banking motes")
 	print("ops: %d failed" % fails)
 	quit(1 if fails else 0)

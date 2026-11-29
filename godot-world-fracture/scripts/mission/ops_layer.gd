@@ -59,6 +59,18 @@ var _ward_fx: MeshInstance3D
 var _report_t := 0.0
 var _rng := RandomNumberGenerator.new()
 var _hooked: Node3D              # the gunplay whose signals are connected
+## Destiny's read (owner, Nov 29: "make this more like destiny"): ops_hud.gd draws the bars, numbers, boss bar, banners
+var hud: Control
+var engrams: Array = []          # on the ground: { at, node, rarity }
+var mechanic := ""               # the boss ward's: "plates" or "motes"
+var motes: Array = []            # MOTES: Light on the ground { at, node }
+var carried := 0
+var banked := 0
+var _well: Node3D
+var _add_t := 0.0
+var _boss_done := false
+var _boss_ref: Node3D
+var _banner_due := false
 
 func setup(h: Node) -> void:
 	host = h
@@ -75,6 +87,9 @@ func setup(h: Node) -> void:
 	_line.size = Vector2(330, 0)
 	add_child(_line)
 	_rng.randomize()
+	hud = preload("res://scripts/mission/ops_hud.gd").new()
+	add_child(hud)
+	hud.setup(self)
 	_hook()
 
 func _hook() -> void:
@@ -94,6 +109,9 @@ func begin(q: Dictionary, mission: String, world: String) -> void:
 		_line.visible = false
 		return
 	job.title = String(q.get("title", q.get("id", "")))
+	job.mechanic = Ops.boss_mechanic(mission)
+	mechanic = String(job.mechanic)
+	_banner_due = true
 	_start_job(q)
 	_card_due = true
 
@@ -132,6 +150,11 @@ func _start_job(q: Dictionary) -> void:
 	_rot_t = 0.0
 	_capsule_t = 8.0
 	_side_done = false
+	engrams.clear()
+	carried = 0
+	banked = 0
+	_boss_done = false
+	mechanic = String(job.get("mechanic", "plates"))
 	phase_t = 0.0
 	plate_i = 0
 	plate_hold = 0.0
@@ -142,7 +165,7 @@ func _start_job(q: Dictionary) -> void:
 	var gp: Node3D = host.get("gunplay")
 	_shots0 = int(gp.shots_fired) if gp else 0
 	stats = { "time": 0.0, "kills": 0, "heads": 0, "melee": 0, "element": 0, "deaths": 0, "taken": 0.0, "champions": 0,
-		"approach": "", "ghosted": false, "integrity": 100.0, "side": false }
+		"approach": "", "ghosted": false, "integrity": 100.0, "side": false, "engrams": [] }
 	# everything already on the field counts as seen: GHOST / LOUD / NETRUN only shape what comes in after the brief
 	if en:
 		for e in en.enemies:
@@ -227,6 +250,7 @@ func choose(a: String) -> void:
 		return
 	approach = a
 	stats.approach = a
+	_card_due = false
 	if card:
 		card.queue_free()
 		card = null
@@ -258,7 +282,15 @@ func step(dt: float) -> void:
 	var op: Node3D = host.get("operator")
 	if en == null or op == null:
 		return
-	if _card_due and not _scene_on():
+	if _banner_due and not _scene_on():
+		_banner_due = false
+		var t := String(job.get("title", ""))
+		var bits := t.split(" · ")
+		t = bits[bits.size() - 1]
+		var where := _place_name(String(job.world))
+		hud.banner(t.to_upper(), "%s  ·  %s  ·  Recommended Power %d" % [where, String(Ops.TYPES[String(job.type)].name), Ops.recommended_power(String(job.mission))], Color(1, 1, 1), 4.5)
+	# the contract comes after the banner (Destiny opens on the mission's name)
+	if _card_due and not _scene_on() and hud.get("_banner") == null:
 		_show_card()
 	if card:
 		card.visible = not _scene_on()
@@ -292,6 +324,10 @@ func step(dt: float) -> void:
 			Sound.sfx("capture", -6.0)
 	_champions(en)
 	_boss_ward(dt, op)
+	_pick_engrams(dt, op)
+	for e in en.enemies:
+		if e.target.has_meta("shield_el"):
+			e.target.set_meta("sh_last", e.target.shield)
 	if Engine.get_process_frames() % 6 == 0:
 		_paint()
 
@@ -319,6 +355,12 @@ func _treat_new(en: Node3D) -> void:
 	for e in fresh:
 		if approach == "ghost" and not detected:
 			e.state = Enemies.State.PATROL
+		if String(e.type) in Ops.MAJORS and not jacked:
+			# a major's elemental shield (Destiny): its own element pops it ×3 and it bursts when it breaks
+			e.target.set_meta("shield_el", Ops.shield_element(_rng.randi()))
+			e.target.shield_max = e.target.max_hp * Ops.SHIELD_SHARE
+			e.target.shield = e.target.shield_max
+			e.target.set_meta("sh_last", e.target.shield)
 		if jacked:
 			e.target.shield = 0.0
 			e.target.shield_max = 0.0
@@ -462,7 +504,15 @@ func relay_upload(dt: float) -> bool:
 	return false
 
 # --------------------------------------------------------------------------------------------- champions
+## champions come on their own schedule; off only for the story-chain tests (descent_play), which test the chain, not
+## the bot's counters (ops_play checks champions)
+var champions_on := true
+## the boss ward likewise (ops_play checks the plates and the Light; descent_play's bot fights the chain's bosses plain)
+var wards_on := true
+
 func _champions(en: Node3D) -> void:
+	if not champions_on:
+		return
 	var list: Array = job.get("champions", [])
 	if _champ_i >= list.size():
 		return
@@ -526,28 +576,48 @@ func _the_boss() -> Node3D:
 
 func _boss_ward(dt: float, op: Node3D) -> void:
 	var b := _the_boss()
+	if not wards_on and b != null and b.rules != null and not b.rules.dead:
+		b.rules.warded = false
+		return
+	if b != _boss_ref:
+		_boss_ref = b      # a new boss: its encounter starts over
+		_boss_done = false
+	if b != null and b.rules != null and b.rules.dead and not _boss_done:
+		# the boss down: ENCOUNTER COMPLETE, and it drops its engram
+		_boss_done = true
+		_clear_plates()
+		_clear_well()
+		hud.banner("ENCOUNTER COMPLETE", String(b.rules.def.name), Color(1.0, 0.85, 0.35), 3.5)
+		_drop_engram(b.position + Vector3(0, 1.0, 0), Ops.engram("boss", _rng.randf()))
+		return
 	if b == null or b.rules == null or b.rules.dead or String(b.rules.gimmick) != "":
-		if plates.size() > 0 and (b == null or b.rules == null or b.rules.dead):
+		if b == null or b.rules == null or b.rules.dead:
 			_clear_plates()
+			_clear_well()
 		return
 	if float(b.rules.hull) <= float(b.rules.hull_max) * Ops.WARD_FLOOR:
 		if b.rules.warded:
 			b.rules.warded = false
 			_clear_plates()
-			_toast("THE WARD FAILS · finish it")
+			_clear_well()
+			_toast("FINAL STAND · the ward fails — finish it")
+			hud.banner("FINAL STAND", String(b.rules.def.name), Color(1.0, 0.5, 0.2), 2.5)
 		return
-	if plates.is_empty() and phase_t <= 0.0:
-		_lay_plates(b)
+	if plates.is_empty() and _well == null and phase_t <= 0.0:
+		_lay_mechanic(b)
 	if phase_t > 0.0:
 		phase_t -= dt
 		b.rules.warded = false
 		if phase_t <= 0.0:
-			_toast("THE WARD RETURNS · back to the plates")
-			_lay_plates(b)
+			_toast("THE WARD RETURNS · " + ("back to the plates" if mechanic == "plates" else "gather the Light again"))
+			_lay_mechanic(b)
 		_ward_visible(b, false)
 		return
 	b.rules.warded = true
 	_ward_visible(b, true)
+	if mechanic == "motes":
+		_motes_step(dt, op, b)
+		return
 	if plate_i < plates.size():
 		var p: Dictionary = plates[plate_i]
 		if Vector2(op.position.x - p.at.x, op.position.z - p.at.z).length() < 2.4:
@@ -562,13 +632,134 @@ func _boss_ward(dt: float, op: Node3D) -> void:
 					_toast("PLATE %d / %d · next one's lit" % [plate_i, plates.size()])
 				else:
 					_clear_plates()
-					phase_t = Ops.DAMAGE_PHASE
-					b.rules.warded = false
-					_ward_visible(b, false)
-					_toast("WARD BROKEN · DAMAGE PHASE — pour it on")
-					Sound.sfx("portal", -2.0)
+					_damage_phase(b)
 		else:
 			plate_hold = maxf(0.0, plate_hold - dt * 0.5)
+
+func _damage_phase(b: Node3D) -> void:
+	phase_t = Ops.DAMAGE_PHASE
+	b.rules.warded = false
+	_ward_visible(b, false)
+	_toast("WARD BROKEN · DAMAGE PHASE — pour it on")
+	hud.banner("DAMAGE PHASE", "the ward is down", Color(1.0, 0.85, 0.3), 1.8)
+	Sound.sfx("portal", -2.0)
+
+func _lay_mechanic(b: Node3D) -> void:
+	if mechanic == "motes":
+		_clear_well()
+		var a := _rng.randf() * TAU
+		_well = _pillar(_gnd(b.position + Vector3(cos(a), 0, sin(a)) * 12.0), Color(0.85, 0.95, 1.0), "WELL OF LIGHT", 4.5)
+		banked = 0
+		_add_t = 0.0
+		_toast("WARDED · its adds carry Light — bank %d at the well" % Ops.MOTES)
+	else:
+		_lay_plates(b)
+
+## MOTES: adds drop Light, you carry it to the well; three banked break the ward. Adds come while it's warded.
+func _motes_step(dt: float, op: Node3D, b: Node3D) -> void:
+	for m in motes.duplicate():
+		if Vector2(op.position.x - m.at.x, op.position.z - m.at.z).length() < 2.2:
+			carried += 1
+			(m.node as Node3D).queue_free()
+			motes.erase(m)
+			_toast("LIGHT · carrying %d" % carried)
+			Sound.sfx("capture", -8.0)
+	if _well and carried > 0 and Vector2(op.position.x - _well.position.x, op.position.z - _well.position.z).length() < 3.0:
+		banked += carried
+		carried = 0
+		_toast("BANKED · %d / %d" % [mini(banked, Ops.MOTES), Ops.MOTES])
+		Sound.sfx("portal", -6.0)
+		if banked >= Ops.MOTES:
+			_clear_well()
+			_damage_phase(b)
+			return
+	_add_t -= dt
+	var en: Node3D = host.get("enemies")
+	var live := 0
+	for e in en.enemies:
+		# the boss's own adds: the district's drones hovering 100 m out don't carry its Light
+		if e.team == 0 and e.state != Enemies.State.DOWN and e.mover.position.distance_to(b.position) < 30.0:
+			live += 1
+	if _add_t <= 0.0 and live < 2:
+		_add_t = 9.0
+		for k in 2:
+			var a := _rng.randf() * TAU
+			var e: RefCounted = en.spawn(_who("scout"), _gnd(b.position + Vector3(cos(a), 0, sin(a)) * 10.0))
+			e.state = Enemies.State.ENGAGE
+			e.stays_down = true
+			e.target.set_meta("light_carrier", true)
+			_seen[e] = true
+
+func _clear_well() -> void:
+	if _well and is_instance_valid(_well):
+		_well.queue_free()
+	_well = null
+	for m in motes:
+		if is_instance_valid(m.node):
+			(m.node as Node3D).queue_free()
+	motes.clear()
+	carried = 0
+
+func _drop_mote(at: Vector3) -> void:
+	var n := Node3D.new()
+	n.position = _gnd(at) + Vector3(0, 0.9, 0)
+	var mi := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 0.28
+	sm.height = 0.56
+	mi.mesh = sm
+	mi.material_override = _glow(Color(0.9, 0.97, 1.0), 4.0)
+	n.add_child(mi)
+	var l := OmniLight3D.new()
+	l.light_energy = 2.5
+	l.omni_range = 5.0
+	n.add_child(l)
+	_world().add_child(n)
+	motes.append({ "at": n.position, "node": n })
+
+# --------------------------------------------------------------------------------------------- engrams
+func _drop_engram(at: Vector3, rarity: String) -> void:
+	if rarity == "" or host.get("region") == null:
+		return
+	var n := Node3D.new()
+	n.position = _gnd(at) + Vector3(0, 0.8, 0)
+	var c: Color = Ops.ENGRAM_COLORS[rarity]
+	for k in 2:
+		var mi := MeshInstance3D.new()
+		var pm := PrismMesh.new()
+		pm.size = Vector3(0.42, 0.42, 0.42)
+		mi.mesh = pm
+		mi.material_override = _glow(c, 3.0)
+		if k == 1:
+			mi.rotation_degrees = Vector3(180, 0, 0)
+			mi.position.y = -0.42
+		n.add_child(mi)
+	var l := OmniLight3D.new()
+	l.light_color = c
+	l.light_energy = 2.0
+	l.omni_range = 4.0
+	n.add_child(l)
+	_world().add_child(n)
+	engrams.append({ "at": n.position, "node": n, "rarity": rarity })
+	Sound.sfx("capture", -10.0)
+
+## engrams spin, drift to you inside 6 m and are picked up inside 1.6 m
+func _pick_engrams(dt: float, op: Node3D) -> void:
+	for g in engrams.duplicate():
+		var n: Node3D = g.node
+		if not is_instance_valid(n):
+			engrams.erase(g)
+			continue
+		n.rotate_y(dt * 2.0)
+		var to: Vector3 = op.position + Vector3(0, 1.0, 0) - n.position
+		if to.length() < 6.0:
+			n.position += to.normalized() * minf(to.length(), dt * 9.0)
+		if to.length() < 1.6:
+			(stats.engrams as Array).append(String(g.rarity))
+			_toast("%s ENGRAM" % String(g.rarity).to_upper())
+			Sound.sfx("capture", -4.0)
+			n.queue_free()
+			engrams.erase(g)
 
 func _lay_plates(b: Node3D) -> void:
 	_clear_plates()
@@ -619,7 +810,12 @@ void fragment() {
 
 # --------------------------------------------------------------------------------------------- hits and kills
 func _on_hit(t: Gunplay.Target, dmg: float, head: bool) -> void:
-	if job.is_empty() or dmg <= 0.0:
+	if dmg <= 0.0:
+		return
+	if job.is_empty():
+		# between jobs the numbers still fly (Destiny shows them everywhere); the job's rules wait for a job
+		if hud and not t.has_meta("ops_cell"):
+			hud.number(t.box.get_center() + Vector3(0, t.box.size.y * 0.5, 0), dmg, head)
 		return
 	var gp: Node3D = host.get("gunplay")
 	var kind := String(gp.hit_kind)
@@ -627,6 +823,31 @@ func _on_hit(t: Gunplay.Target, dmg: float, head: bool) -> void:
 	var hit := { "ads": float(gp.ads), "kind": kind, "frame": String(g.frame) if g else "", "head": head,
 		"element": (String(g.element) if g else "KINETIC") if kind == "" else kind }
 	_last_head[t] = head
+	# the elemental shield (Destiny): what the hit took off it, ×3 to its own element, half to anything else; it bursts
+	# when it breaks, catching whatever stands next to it
+	var shield_el := String(t.get_meta("shield_el", ""))
+	var on_shield := 0.0
+	if shield_el != "":
+		on_shield = maxf(0.0, float(t.get_meta("sh_last", t.shield)) - t.shield)
+		if on_shield > 0.0:
+			var k := Ops.shield_mult(shield_el, String(hit.element))
+			if k > 1.0:
+				t.shield = maxf(0.0, t.shield - on_shield * (k - 1.0))
+			else:
+				t.shield = minf(t.shield_max, t.shield + on_shield * (1.0 - k))
+			on_shield *= k
+			t.set_meta("sh_last", t.shield)
+			if t.shield <= 0.0:
+				_shield_burst(t, shield_el)
+		else:
+			t.set_meta("sh_last", t.shield)
+	if hud:
+		var top := t.box.get_center() + Vector3(0, t.box.size.y * 0.5, 0)
+		var shown := on_shield if on_shield > 0.0 else dmg
+		var wb := _the_boss() if t.has_meta("boss") else null
+		if wb and wb.rules and bool(wb.rules.warded):
+			shown *= float(wb.rules.WARD_MULT)     # the ward eats the rest: the number says so
+		hud.number(top, shown, head, shield_el if on_shield > 0.0 else "")
 	if t.has_meta("champion"):
 		var c := String(t.get_meta("champion"))
 		if t.stun <= 0.0:
@@ -654,6 +875,21 @@ func _on_hit(t: Gunplay.Target, dmg: float, head: bool) -> void:
 	else:
 		t.take(dmg * extra)
 
+func _shield_burst(t: Gunplay.Target, el: String) -> void:
+	t.remove_meta("shield_el")
+	var at := t.box.get_center()
+	_toast("%s SHIELD BROKEN" % el)
+	Sound.sfx("explosion", -8.0)
+	var c: Color = hud.SHIELD_C.get(el, Color(0.6, 0.85, 1.0)) if hud else Color(0.6, 0.85, 1.0)
+	var gp: Node3D = host.get("gunplay")
+	if gp and gp.has_method("debris"):
+		gp.debris(at, Vector3(1.2, 1.2, 1.2), c)
+	for e in host.get("enemies").enemies:
+		if e.team == 0 and e.target != t and e.target.alive() and e.mover.position.distance_to(at) < Ops.SHIELD_BURST_R:
+			e.target.take(Ops.SHIELD_BURST, true)
+			if hud:
+				hud.number(e.target.box.get_center() + Vector3(0, 1, 0), Ops.SHIELD_BURST, false, el)
+
 func _on_killed(t: Gunplay.Target) -> void:
 	if job.is_empty():
 		return
@@ -663,6 +899,10 @@ func _on_killed(t: Gunplay.Target) -> void:
 	var e: Variant = t.get_meta("enemy") if t.has_meta("enemy") else null
 	if e == null or e.team != 0:
 		return
+	# Destiny's drops: an engram by the kill's rank; Light from an add while a motes ward is up
+	_drop_engram(t.box.get_center(), Ops.engram(Ops.tier(String(e.type), t.has_meta("champion")), _rng.randf()))
+	if mechanic == "motes" and _well != null and phase_t <= 0.0 and (t.has_meta("light_carrier") or _rng.randf() < Ops.MOTE_CHANCE):
+		_drop_mote(t.box.get_center())
 	stats.kills = int(stats.kills) + 1
 	if bool(_last_head.get(t, false)):
 		stats.heads = int(stats.heads) + 1
@@ -718,6 +958,23 @@ func finish(base_nex := 150) -> Array:
 		drops.append("elite")
 		lines.append("✓ DATA VAULT · opened undetected")
 	drops.push_front(String(pay.chest))
+	# a boss that fell straight into the chapter's closing scene: its engram goes in with the rest
+	var fb := _the_boss()
+	if fb and fb.rules and fb.rules.dead and not _boss_done:
+		_boss_done = true
+		var br := Ops.engram("boss", _rng.randf())
+		if br != "":
+			(stats.engrams as Array).append(br)
+	# the engrams picked up (and any still lying in reach), decrypted here: Legendary from the elite pool, Exotic the boss's
+	for g in engrams:
+		(stats.engrams as Array).append(String(g.rarity))
+	var eg: Array = stats.get("engrams", [])
+	for r in eg:
+		drops.append("boss" if String(r) == "exotic" else "elite")
+	if not eg.is_empty():
+		var nl := eg.filter(func(r): return r == "legendary").size()
+		var nx := eg.filter(func(r): return r == "exotic").size()
+		lines.append("ENGRAMS · %s" % ", ".join(([("%d Legendary" % nl)] if nl > 0 else []) + ([("%d Exotic" % nx)] if nx > 0 else [])))
 	var p := Gear.profile_load()
 	var res := Progression.grant(p, "ops", nex, xp, "%s rank %s" % [title, String(sc.rank)])
 	Gear.profile_save(p)
@@ -726,7 +983,7 @@ func finish(base_nex := 150) -> Array:
 	var got: Array = []
 	for i in drops.size():
 		# the chest (first) always opens on something; rotation and side drops roll their pool
-		var it := Gear.roll_drop(gear, String(drops[i]), 0.0 if i == 0 else _rng.randf(), power, _rng.randi())
+		var it := Gear.roll_drop(gear, String(drops[i]), 0.0 if (i == 0 or i >= drops.size() - eg.size()) else _rng.randf(), power, _rng.randi())
 		if not it.is_empty():
 			got.append("%s (%d)" % [String(it.name), int(it.power)])
 	if not got.is_empty():
@@ -735,6 +992,8 @@ func finish(base_nex := 150) -> Array:
 	if not got.is_empty():
 		lines.append("CHEST · " + ", ".join(got))
 	_report(lines, String(sc.rank))
+	if hud:
+		hud.banner("MISSION COMPLETE" if scenario_row.is_empty() else "SCENARIO COMPLETE", "%s  ·  Rank %s" % [title, String(sc.rank)], Color(1.0, 0.85, 0.35), 3.5)
 	for l in res.lines:
 		_toast(String(l))
 	job = {}
@@ -789,6 +1048,8 @@ func _report(lines: Array, rank: String) -> void:
 	Sound.sfx("capture", -2.0)
 
 func _process(dt: float) -> void:
+	if hud:
+		hud.step(dt)
 	if report_panel and _report_t > 0.0:
 		_report_t -= dt
 		if _report_t <= 0.0:
@@ -815,7 +1076,9 @@ func _paint() -> void:
 		l2.append("Rotation %s in %d s" % [Ops.rotation(rotations.size() + 1), int(Ops.ROTATION - _rot_t)])
 	if approach == "netrun" and not jacked and _uplink:
 		l2.append("Jack the uplink %d m" % int(Vector2(host.operator.position.x - _uplink.position.x, host.operator.position.z - _uplink.position.z).length()))
-	if not plates.is_empty():
+	if _well != null:
+		l2.append("WARDED · Light banked %d / %d · carrying %d" % [banked, Ops.MOTES, carried])
+	elif not plates.is_empty():
 		l2.append("WARDED · plate %d / %d" % [plate_i + 1, plates.size()])
 	elif phase_t > 0.0:
 		l2.append("DAMAGE PHASE %d s" % int(phase_t))
@@ -832,6 +1095,15 @@ func _gnd(p: Vector3) -> Vector3:
 
 func _who(t: String) -> String:
 	return host._who(t) if host.has_method("_who") else t
+
+## the world's own name (the map's "name": Verdant Forest, not veridan)
+func _place_name(world: String) -> String:
+	var data: Node = get_node_or_null("/root/Data")
+	if data and data.has_method("map"):
+		var n := String(data.map(world).get("name", ""))
+		if n != "":
+			return n
+	return world.replace("-", " ").capitalize()
 
 func _wp() -> Vector3:
 	var w: Variant = host.get("waypoint")
@@ -964,6 +1236,11 @@ func _clear_props() -> void:
 			(c.node as Node3D).queue_free()
 	_capsules.clear()
 	_clear_plates()
+	_clear_well()
+	for g in engrams:
+		if is_instance_valid(g.node):
+			(g.node as Node3D).queue_free()
+	engrams.clear()
 	if _uplink and is_instance_valid(_uplink):
 		_uplink.queue_free()
 	_uplink = null

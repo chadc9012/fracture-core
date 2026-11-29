@@ -22,6 +22,9 @@ func _clean() -> void:
 func _open() -> void:
 	d = Descent.new()
 	add_child(d)
+	# the chain, not the mission layer's champions (tests/mission/ops_play.tscn fights those with their counters)
+	d.ops.champions_on = false
+	d.ops.wards_on = false
 	for i in 5:
 		await get_tree().process_frame
 
@@ -190,12 +193,12 @@ func _walk_until(to: Vector3, near: float, label: String, stop: Callable) -> boo
 
 ## shoot every live enemy within reach until none are left or `secs` passes (0: only while one is close and alive)
 ## `hold`: an objective to stay by (the core's waves) — chase no further than 20 m from it, walk back when drawn off
-func _fight(secs: float, hold := Vector3.INF) -> int:
+func _fight(secs: float, hold := Vector3.INF, only: Array = []) -> int:
 	var shots := 0
 	var t := 0.0
 	var blocked := 0.0
 	while true:
-		var live: Array = d.enemies.enemies.filter(func(e) -> bool: return e.state != Enemies.State.DOWN)
+		var live: Array = d.enemies.enemies.filter(func(e) -> bool: return e.state != Enemies.State.DOWN and (only.is_empty() or only.has(e)))
 		live.sort_custom(func(a, b) -> bool: return a.mover.position.distance_to(d.operator.position) < b.mover.position.distance_to(d.operator.position))
 		if live.is_empty() or (secs <= 0.0 and live[0].mover.position.distance_to(d.operator.position) > 45.0):
 			break
@@ -217,7 +220,9 @@ func _fight(secs: float, hold := Vector3.INF) -> int:
 			var to := Vector2(e.mover.position.x - d.operator.position.x, e.mover.position.z - d.operator.position.z)
 			d.operator.cam_yaw = atan2(-to.x, -to.y)
 			d.controls.move = Vector2(0, 1)
-		elif near < 6.0 and champ != "overload":
+		elif near < 6.0 and champ == "":
+			# (a champion that follows you is stood against: backing off one for 2 minutes walked the bot 200 m off the
+			# source's guards, Nov 29)
 			var away: Vector2 = Vector2(d.operator.position.x - e.mover.position.x, d.operator.position.z - e.mover.position.z)
 			d.operator.cam_yaw = atan2(away.x, away.y)
 			d.controls.move = Vector2(0, -1)
@@ -298,7 +303,17 @@ func _ready() -> void:
 		d.controls.move = Vector2.ZERO
 		ok(int(d.progress.relay) > r, "relay %d uploaded and locked (%.0f s)" % [r + 1, up])
 	ok(int(d.progress.relay) >= 3 or d.quest.get("id", "") == "fd-04", "all three relays locked")
-	await _fight(120.0)
+	# the source's guards: a marksman under its elemental shield and two scouts, with whatever else the forest sends
+	# (and since Nov 29 a champion) — fought in windows until they're down, up to five minutes
+	var gt := 0.0
+	while d.quest.get("id", "") == "fd-03" and gt < 300.0:
+		# held at the source: the forest's respawning patrols pulled the nearest-first bot 200 m off it, and a checkpoint
+		# respawn stands it up far away (Nov 29) — set down at the source again, as the core's waves do (_to_core)
+		if d.operator.position.distance_to(d._relays[2]) > 60.0:
+			d.operator.position = d._on_ground(d._relays[2] + Vector3(6, 0, 6))
+			d.operator.velocity = Vector3.ZERO
+		gt += 0.05 * float(await _fight(10.0, d._relays[2])) + 0.05
+		await get_tree().process_frame
 	for i in 5:
 		await get_tree().process_frame
 	ok(d.quest.get("id", "") == "fd-04", "fd-03 cleared: the source's guards are down")
@@ -370,21 +385,18 @@ func _ready() -> void:
 	var at_core := await _walk_to(d.waypoint, 10.0, "the core")
 	if not at_core:
 		d.operator.position = d.waypoint + Vector3(4, 0, 4)
-	for w in 3:
-		# the next wave comes 14 s after the last is down, while you hold the core: back to it, then wait in sim time
+	# the waves (and the job's champions — ops_layer.gd DEFENSE) until the core opens: the next wave comes 14 s after the
+	# last is down while you hold the core, so fight what's up, hold the core when nothing is, until the Warden wakes
+	var lt := 0.0
+	while d.boss == null and not d.cutscene.playing and lt < 900.0:
 		if d.waypoint.distance_to(d.operator.position) > 10.0:
 			await _to_core()
-		var wt := 0.0
-		while wt < 40.0 and d.enemies.enemies.filter(func(e) -> bool: return e.state != Enemies.State.DOWN).size() == 0 and not d.cutscene.playing:
+		var n := await _fight(20.0, d.waypoint)
+		lt += 0.05 * float(n)
+		if n == 0:
+			d.controls.move = Vector2.ZERO
 			await get_tree().process_frame
-			wt += minf(get_process_delta_time(), 0.05)
-		await _fight(150.0, d.waypoint)    # (troopers take two to three times the bullets since the Nov 22 balance pass)
-		await _frames(3)
-	if d.waypoint.distance_to(d.operator.position) > 10.0:
-		await _to_core()
-	# mop up: the last wave's elite and marksman outlast one fight window since the Nov 22 balance pass
-	if d.boss == null and not d.cutscene.playing:
-		await _fight(240.0, d.waypoint)
+			lt += minf(get_process_delta_time(), 0.05)
 	var survivors: Array = d.enemies.enemies.filter(func(e) -> bool: return e.state != Enemies.State.DOWN)
 	if not survivors.is_empty():
 		print("  left standing: %s · ammo %s" % [str(survivors.map(func(e): return "%s %.0f hp at %.0f m" % [e.type, e.target.hp, e.mover.position.distance_to(d.operator.position)])), d.gunplay.gun().ammo_text()])
@@ -403,7 +415,9 @@ func _ready() -> void:
 	var bt := 0.0
 	var seen := [0, 0]     # frames with / without a line on the Warden, for the failure line
 	var back_in := 0
-	while d.boss and not d.boss.rules.dead and bt < 400.0:
+	# (up to 800 s: since Nov 29 the Warden is warded — Destiny-style — and only takes its full damage in the phases the
+	# plates or the banked Light open)
+	while d.boss and not d.boss.rules.dead and bt < 800.0:
 		# the middle of its hit box, and only with a clear line: with the core or a building between them the whole
 		# bag went into the wall (Nov 23: 568 shots, Vyrak untouched) — a player steps round, so the test circles
 		var to: Vector3 = d.boss.target.box.get_center() if d.boss.target else d.boss.position + Vector3(0, 2.0, 0)
@@ -432,6 +446,37 @@ func _ready() -> void:
 				d.enemies.hull = d.enemies.hull_max
 				d.enemies.down = 0.0
 			continue
+		# WARDED by Light (ops_layer.gd motes): shoot the adds that carry it, pick it up, bank it at the well
+		if d.ops and d.ops._well != null:
+			var goal := Vector3.INF
+			if not d.ops.motes.is_empty():
+				goal = d.ops.motes[0].at
+				for m in d.ops.motes:
+					if (m.at as Vector3).distance_to(d.operator.position) < goal.distance_to(d.operator.position):
+						goal = m.at
+			elif d.ops.carried > 0:
+				goal = d.ops._well.position
+			# nothing to carry yet: the Light carriers are the targets (the Warden itself shrugs it all off)
+			var carriers: Array = d.enemies.enemies.filter(func(e) -> bool: return e.state != Enemies.State.DOWN and e.target.has_meta("light_carrier"))
+			if goal == Vector3.INF and not carriers.is_empty():
+				d.controls.sprint = false
+				bt += 0.05 * float(await _fight(3.0, d.boss.position, carriers)) + 0.05
+				if d.enemies.down > 0.0:
+					d.enemies.hull = d.enemies.hull_max
+					d.enemies.down = 0.0
+				continue
+			if goal != Vector3.INF:
+				var to_g := Vector2(goal.x - d.operator.position.x, goal.z - d.operator.position.z)
+				d.controls.fire = false
+				d.operator.cam_yaw = atan2(-to_g.x, -to_g.y)
+				d.controls.move = Vector2(0, 1) if to_g.length() > 1.0 else Vector2.ZERO
+				d.controls.sprint = true
+				await get_tree().process_frame
+				bt += minf(get_process_delta_time(), 0.05)
+				if d.enemies.down > 0.0:
+					d.enemies.hull = d.enemies.hull_max
+					d.enemies.down = 0.0
+				continue
 		d.controls.sprint = false
 		# aim first (the stick walks where the camera looks), close in past 24 m
 		if not sees:

@@ -136,8 +136,8 @@ const CHAMPIONS := {
 	"overload": { "name": "OVERLOAD CHAMPION", "counter": "a melee blow shorts it out", "color": Color(0.55, 0.45, 1.0) },
 	"unstoppable": { "name": "UNSTOPPABLE CHAMPION", "counter": "a grenade or a heavy frame breaks its charge", "color": Color(1.0, 0.6, 0.15) },
 }
-const CHAMPION_HULL := 4.0     # × the type's hull
-const CHAMPION_REFUND := 0.85  # what an uncountered hit gives back
+const CHAMPION_HULL := 3.0     # × the type's hull
+const CHAMPION_REFUND := 0.6   # what an uncountered hit gives back (killable the long way; the counter is the fast way)
 const CHAMPION_STUN := 5.0     # seconds open after its counter lands
 const HEAVY_FRAMES := ["SNIPER", "HEAVY", "SHOTGUN", "ROCKET", "GL", "FUSION", "LMG"]
 ## does this hit counter that champion? `hit` = {ads, kind (MELEE / GRENADE / element), frame}
@@ -185,8 +185,8 @@ static func modifier_extra(mod: String, hit: Dictionary) -> float:
 const PLATES := 3
 const PLATE_HOLD := 2.5
 const PLATE_RING := 14.0      # metres from the boss's ground
-const DAMAGE_PHASE := 18.0
-const WARD_FLOOR := 0.1       # under this hull fraction the ward stays down: the final stand
+const DAMAGE_PHASE := 25.0
+const WARD_FLOOR := 0.2       # under this hull fraction the ward stays down: the final stand
 static func plates_for(approach: String) -> int:
 	return PLATES - 1 if approach == "netrun" else PLATES
 
@@ -207,6 +207,57 @@ const ROTATIONS := ["A", "A", "B", "C"]
 const ROTATION_PAY := { "A": [60, 40, ""], "B": [120, 80, "enemy"], "C": [220, 140, "elite"] }
 static func rotation(n: int) -> String:
 	return String(ROTATIONS[(maxi(n, 1) - 1) % ROTATIONS.size()])
+
+# --------------------------------------------------------------------------------------------- Destiny's combat read
+## (owner, Nov 29: "make this more like destiny") — what a fight shows and drops, the way Destiny reads:
+##   RANKS: minors (red bar), majors (yellow bar and name, an ELEMENTAL SHIELD), champions, the boss (the bar across the
+##   bottom with its phase notches). A shield of an element pops ×3 to that element and bursts when it breaks, hurting
+##   what stands near; anything else lands at half on it.
+##   ENGRAMS drop and are picked up by walking over them; the report decrypts them (Legendary: the elite pool, Exotic:
+##   the boss pool). Every job opens on a mission banner (destination, type, recommended Power) and ends on MISSION
+##   COMPLETE.
+##   A boss's ward breaks by one of two encounter mechanics: PLATES (stand on them in order) or MOTES (adds drop Light;
+##   bank three at the well).
+const MAJORS := ["elite", "executor", "brute"]     # the marksman is a minor: a sniper, as Destiny's Vandals
+const SHIELD_ELEMENTS := ["ARC", "THERMAL", "VOID"]
+const SHIELD_SHARE := 0.4     # a major's shield, as a share of its hull
+const SHIELD_MATCH := 3.0     # what the shield's own element does to it
+const SHIELD_OFF := 0.75     # anything else, on the shield
+const SHIELD_BURST := 60.0    # the burst when it breaks (damage)
+const SHIELD_BURST_R := 6.0
+static func tier(type: String, champion: bool) -> String:
+	if champion:
+		return "champion"
+	return "major" if type in MAJORS else "minor"
+static func shield_element(salt: int) -> String:
+	return String(SHIELD_ELEMENTS[salt % SHIELD_ELEMENTS.size()])
+## what a hit does to an elemental shield: the share of `dmg` it should have done (the hit already did 1×)
+static func shield_mult(shield_el: String, hit_el: String) -> float:
+	return SHIELD_MATCH if hit_el == shield_el else SHIELD_OFF
+
+const ENGRAM_CHANCE := { "minor": 0.05, "major": 0.3, "champion": 1.0, "boss": 1.0 }
+const EXOTIC_CHANCE := { "minor": 0.0, "major": 0.04, "champion": 0.15, "boss": 0.35 }
+## an engram's rarity for a kill of that tier from one uniform roll: "" none, "legendary", "exotic"
+static func engram(tier_name: String, roll: float) -> String:
+	if roll >= float(ENGRAM_CHANCE.get(tier_name, 0.0)):
+		return ""
+	return "exotic" if roll < float(EXOTIC_CHANCE.get(tier_name, 0.0)) else "legendary"
+const ENGRAM_COLORS := { "legendary": Color(0.62, 0.3, 1.0), "exotic": Color(1.0, 0.82, 0.25) }
+
+## the recommended Power on the mission banner: rises with the story (a mission's number, a Descent chapter's)
+static func recommended_power(mission: String) -> int:
+	var digits := ""
+	for ch in mission:
+		if ch >= "0" and ch <= "9":
+			digits += ch
+	var n := int(digits) if digits != "" else 1
+	return 100 + 5 * clampi(n, 1, 80)
+
+## which encounter mechanic a boss's ward uses
+const MOTES := 3
+const MOTE_CHANCE := 0.6      # an add drops a mote of Light while the ward is up
+static func boss_mechanic(mission: String) -> String:
+	return "plates" if _hash(mission + ":ward") % 2 == 0 else "motes"
 
 # --------------------------------------------------------------------------------------------- the job
 ## everything a chapter's job is, fixed by its ids so a reload plays the same job

@@ -509,6 +509,18 @@ func next_weapon() -> void:
 	_show_current()
 	_card()
 
+## where a round leaves from: the muzzle, or the eye when the muzzle is pushed into a wall (shouldered up against a
+## building's corner every round went into the wall at 0 m while the target stood in plain view 10 m off — the Lockdown
+## Warden, Nov 29)
+func _shot_origin() -> Vector3:
+	var from := muzzle()
+	if player and player.has_method("eye"):
+		var eye: Vector3 = player.eye()
+		for b in obstacles:
+			if (b as AABB).has_point(from) or (b as AABB).intersects_segment(eye, from):
+				return eye
+	return from
+
 ## the muzzle, world space: 0.8 m down the barrel (-Z: every weapon GLB points its muzzle down -Z), further for the sniper
 func muzzle() -> Vector3:
 	if _held:
@@ -706,7 +718,7 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 	warm = 0.0
 	player.combat_hold = 1.5
 	var d: Dictionary = gun().def()
-	var from := muzzle()
+	var from := _shot_origin()
 	var to := aim_point(cam)
 	var dir := (to - from).normalized()
 	# standing still steadies the gun toward its aimed spread; running opens it to the hip spread
@@ -831,7 +843,7 @@ func _launch(cam: Camera3D) -> void:
 	warm = 0.0
 	player.combat_hold = 1.5
 	var g: Weapons.Gun = gun()
-	var from := muzzle()
+	var from := _shot_origin()
 	var dir := (aim_point(cam) - from).normalized()
 	var proj: Dictionary = g.def().projectile
 	if String(proj.kind) == "gl":

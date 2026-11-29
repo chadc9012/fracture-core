@@ -39,7 +39,13 @@ func _ready() -> void:
 	var o: Control = d.ops
 	ok(o != null and not o.job.is_empty(), "fd-02 opens as a job")
 	ok(String(o.job.type) == "exterminate" and String(o.job.handle) == "OLD HESPER", "an EXTERMINATE contract off Old Hesper's board (%s, %s)" % [o.job.get("type", ""), o.job.get("handle", "")])
-	ok(o.card != null and o.card.is_inside_tree(), "her contract card is up once the opening scene is done")
+	ok(o.hud.banner_text().contains("FIRST RESONANCE") and o.hud.banner_text().contains("Recommended Power"), "it opens on the mission banner: %s" % o.hud.banner_text())
+	o.hud._banner_t = 0.01     # the banner's four seconds (headless frames run faster than real time)
+	for i in 30:
+		await get_tree().process_frame
+		if o.card:
+			break
+	ok(o.card != null and o.card.is_inside_tree(), "her contract card comes up after the banner")
 	var card_text := " ".join(o.card.find_children("*", "Label", true, false).map(func(l): return (l as Label).text))
 	ok(card_text.contains("Hesper") or card_text.contains("forest"), "it reads as her brief")
 	var buttons: Array = o.card.find_children("*", "Button", true, false).map(func(b): return (b as Button).text)
@@ -92,7 +98,49 @@ func _ready() -> void:
 	d.gunplay.killed.emit(c.target)
 	ok(int(o.stats.champions) == 1, "CHAMPION DOWN counts")
 
-	# the boss's ward and plates
+	# the mission banner opened the job (Destiny: the destination, the type, the recommended Power)
+	ok(o.hud != null, "the Destiny read is up (bars, numbers, banners)")
+	# an elemental shield on a major: its own element ×3, a different one at half, a burst when it breaks
+	var mj: RefCounted = d.enemies.spawn("elite", d._on_ground(d.operator.position + Vector3(8, 0, 0)))
+	mj.state = Enemies.State.PATROL
+	await _frames(2)
+	var sel := String(mj.target.get_meta("shield_el", ""))
+	ok(sel in Ops.SHIELD_ELEMENTS and mj.target.shield > 0.0, "a major comes in under an elemental shield (%s, %.0f)" % [sel, mj.target.shield])
+	var near_minor: RefCounted = d.enemies.spawn("scout", mj.mover.position + Vector3(1.5, 0, 0))
+	near_minor.state = Enemies.State.PATROL
+	await _frames(2)
+	var sh0: float = mj.target.shield
+	var gun = d.gunplay.gun()
+	var el0 := String(gun.element)
+	gun.element = sel
+	mj.target.take(5.0)
+	d.gunplay.hit.emit(mj.target, 5.0, false)
+	ok(sh0 - mj.target.shield >= 14.5, "its own element pops it ×3 (%.0f off for 5)" % (sh0 - mj.target.shield))
+	gun.element = "KINETIC" if sel != "KINETIC" else "VOID"
+	var sh1: float = mj.target.shield
+	mj.target.take(5.0)
+	d.gunplay.hit.emit(mj.target, 5.0, false)
+	ok(sh1 - mj.target.shield > 0.5 and sh1 - mj.target.shield < 4.5, "another element lands for less on it (%.2f off for 5)" % (sh1 - mj.target.shield))
+	gun.element = sel
+	var minor_hp: float = near_minor.target.hp
+	var left: float = mj.target.shield
+	mj.target.take(left / 3.0 + 1.0)
+	d.gunplay.hit.emit(mj.target, left / 3.0 + 1.0, false)
+	ok(not mj.target.has_meta("shield_el") and near_minor.target.hp < minor_hp, "it breaks and bursts on the minor beside it (%.0f -> %.0f)" % [minor_hp, near_minor.target.hp])
+	gun.element = el0
+	ok(o.hud.numbers.size() > 0, "every hit throws a number (%d up)" % o.hud.numbers.size())
+	# engrams: a champion always drops one; walking over it picks it up
+	var eg0: int = (o.stats.engrams as Array).size()
+	o._drop_engram(d.operator.position + Vector3(3, 0, 0), "legendary")
+	ok(o.engrams.size() >= 1, "a Legendary engram drops")
+	for i in 120:
+		await get_tree().process_frame
+		if o.engrams.is_empty():
+			break
+	ok((o.stats.engrams as Array).size() > eg0, "it drifts in and is picked up")
+
+	# the boss's ward and plates (this one breaks by plates; the motes mechanic is checked further down)
+	o.mechanic = "plates"
 	d._summon_warden()
 	await _frames(3)
 	ok(d.boss != null and d.boss.rules.warded and o.plates.size() == Ops.PLATES, "the Warden comes in WARDED, %d plates laid" % o.plates.size())
@@ -143,6 +191,28 @@ func _ready() -> void:
 		await get_tree().process_frame
 		t2 += 1
 	ok(int(d.progress.relay) == 1, "upload done: relay 1 locks (%d frames)" % t2)
+
+	# the motes mechanic: adds carry Light, three banked at the well break the ward
+	o.mechanic = "motes"
+	if d.boss:
+		d.boss.queue_free()
+		d.boss = null
+	d._summon_warden()
+	await _frames(3)
+	ok(d.boss != null and o._well != null and d.boss.rules.warded, "a ward that breaks by Light: the WELL OF LIGHT stands")
+	for k in Ops.MOTES:
+		o._drop_mote(d.operator.position + Vector3(1, 0, 0))
+	await _frames(3)
+	ok(o.carried == Ops.MOTES, "three motes picked up (%d)" % o.carried)
+	d.operator.position = o._well.position
+	await _frames(3)
+	ok(o.phase_t > 0.0 and not d.boss.rules.warded, "banked at the well: DAMAGE PHASE")
+	ok(o.hud.banner_text().contains("DAMAGE PHASE"), "with its banner")
+	d.boss.rules.hit(1e9)
+	await _frames(3)
+	await _no_scene()
+	await _frames(3)
+	ok(o.hud.banner_text().contains("COMPLETE"), "the boss down: the encounter's banner (%s)" % o.hud.banner_text())
 
 	# a Unique Scenario plays as a job when no story job runs
 	o.abort()
