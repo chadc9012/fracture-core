@@ -402,7 +402,7 @@ func _crabs() -> void:
 		_group("crab", mesh, tan, _spot("trench", 900 + k, 100.0), 1, Vector2(1.6, 2.2), 3.0, 0.5, 0.08, 0.2, 0.0, 120.0)
 
 func _floor_life() -> void:
-	var shader := Reef.REEF_SHADER
+	var shader: String = Reef.REEF_SHADER
 	var star_mat := Reef._shader_mat_static(shader, {"glow": 0.2, "rough": 0.8, "tip": 0.0}, _mats)
 	var xf: Array[Transform3D] = []
 	var cols: Array[Color] = []
@@ -421,7 +421,84 @@ func _floor_life() -> void:
 			var s := _rng.randf_range(0.5, 1.1)
 			ux.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(s, s, s)), Vector3(p.x, _g(p) + 0.1, p.y)))
 			ucols.append(upal[_rng.randi() % upal.size()])
+	# the floor's own detail: pebbles, scallop shells, anemones, giant clams, sea fans, glowing plankton, bubble vents
+	var peb_x: Array[Transform3D] = []
+	var peb_c: Array[Color] = []
+	for k in _n(420):
+		var a := _rng.randf() * TAU
+		var d := _rng.randf_range(_dome_r + 6.0, _half * 1.3)
+		var p := Vector2(cos(a), sin(a)) * d
+		if absf(p.x) > _half - 3.0 or absf(p.y) > _half - 3.0:
+			continue
+		var s := _rng.randf_range(0.15, 0.55)
+		peb_x.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(s * 1.4, s, s)), Vector3(p.x, _g(p) - s * 0.2, p.y)))
+		var gv := _rng.randf_range(0.18, 0.42)
+		peb_c.append(Color(gv * 0.9, gv, gv * 1.05))
+	_multi("pebble", _blob(1.0, 0.7, 1.0, 4), peb_x, peb_c, Reef._shader_mat_static(shader, {"glow": 0.02, "rough": 0.95}, _mats), 90.0)
+	var sh_x: Array[Transform3D] = []
+	var sh_c: Array[Color] = []
+	for sec: String in ["coral", "ruins", "kelp", "basin"]:
+		for p in Seabed.spots(sec, _n(46), 950 + sec.length(), _dome_r, _half, 90.0):
+			var s := _rng.randf_range(0.25, 0.6)
+			sh_x.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU) * Basis(Vector3.RIGHT, _rng.randf_range(-0.4, 0.4)) * Basis.from_scale(Vector3(s, s * 0.5, s)), Vector3(p.x, _g(p) + 0.05, p.y)))
+			sh_c.append([Color(0.95, 0.8, 0.7), Color(0.9, 0.55, 0.5), Color(0.95, 0.92, 0.8)][_rng.randi() % 3])
+	_multi("shell", _blob(1.0, 0.6, 0.85, 6, 9.0), sh_x, sh_c, Reef._shader_mat_static(shader, {"glow": 0.12, "rough": 0.5, "tip": 0.0}, _mats), 90.0)
+	var an_x: Array[Transform3D] = []
+	var an_c: Array[Color] = []
+	for p in Seabed.spots("coral", _n(60), 960, _dome_r, _half, 92.0):
+		var s := _rng.randf_range(0.8, 1.7)
+		an_x.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(s, s, s)), Vector3(p.x, _g(p), p.y)))
+		an_c.append([Color(0.9, 0.35, 0.7), Color(0.4, 0.85, 0.6), Color(0.95, 0.6, 0.3)][_rng.randi() % 3])
+	_multi("anemone", _anemone_mesh(), an_x, an_c, Reef._shader_mat_static(shader, {"glow": 0.5, "sway": 0.5, "tip": 0.7, "rough": 0.6}, _mats), 100.0)
+	var cl_x: Array[Transform3D] = []
+	var cl_c: Array[Color] = []
+	for p in Seabed.spots("coral", _n(14), 961, _dome_r, _half, 95.0) + Seabed.spots("ruins", _n(8), 962, _dome_r, _half, 95.0):
+		var s := _rng.randf_range(1.2, 2.6)
+		cl_x.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(s, s, s)), Vector3(p.x, _g(p) + 0.1, p.y)))
+		cl_c.append([Color(0.25, 0.7, 0.55), Color(0.35, 0.5, 0.85), Color(0.6, 0.3, 0.7)][_rng.randi() % 3])
+	_multi("giant_clam", _blob(0.9, 0.55, 0.7, 9, 7.0), cl_x, cl_c, Reef._shader_mat_static(shader, {"glow": 0.9, "rough": 0.5, "tip": 0.0}, _mats), 110.0)
 	_multi("urchin", _urchin_mesh(), ux, ucols, Reef._shader_mat_static(shader, {"glow": 0.12, "rough": 0.7, "tip": 0.6}, _mats), 100.0)
+
+func _blob(sx: float, sy: float, sz: float, seed_v: int, ridges := 0.0) -> Mesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rings := 6
+	var segs := 9
+	var pts: Array = []
+	for i in rings + 1:
+		var lat := PI * 0.5 * i / rings
+		var row: Array = []
+		for j in segs + 1:
+			var lon := TAU * j / segs
+			var rr := 1.0 + (Seabed.noise(cos(lon) * 2.0 + seed_v, sin(lon) * 2.0 + lat, seed_v) - 0.5) * 0.45
+			if ridges > 0.0:
+				rr *= 1.0 + 0.1 * sin(lon * ridges)   # a scallop's ribs
+			row.append(Vector3(cos(lon) * cos(lat) * sx, sin(lat) * sy, sin(lon) * cos(lat) * sz) * rr)
+		pts.append(row)
+	for i in rings:
+		for j in segs:
+			var a: Vector3 = pts[i][j]
+			var b: Vector3 = pts[i][j + 1]
+			var c: Vector3 = pts[i + 1][j + 1]
+			var d: Vector3 = pts[i + 1][j]
+			for e in [a, b, c, a, c, d]:
+				st.set_color(Color(0, 0, 0))
+				st.set_uv(Vector2(0.5, clampf(e.y / maxf(sy, 0.001), 0.0, 1.0)))
+				st.set_normal((e / Vector3(sx, maxf(sy, 0.001), sz)).normalized())
+				st.add_vertex(e)
+	return st.commit()
+
+func _anemone_mesh() -> Mesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var r := RandomNumberGenerator.new()
+	r.seed = 8
+	for k in 16:
+		var a := TAU * k / 16.0 + r.randf() * 0.3
+		var base := Vector3(cos(a) * 0.12, 0, sin(a) * 0.12)
+		var tip := base + Vector3(cos(a) * r.randf_range(0.1, 0.3), r.randf_range(0.5, 0.85), sin(a) * r.randf_range(0.1, 0.3))
+		Reef._tube(st, base, tip, 0.035, 0.012, 4, 0.0, 1.0)
+	return st.commit()
 
 func _multi(kind: String, mesh: Mesh, xf: Array[Transform3D], cols: Array[Color], mat: Material, range_m: float) -> void:
 	if xf.is_empty():

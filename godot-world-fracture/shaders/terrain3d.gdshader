@@ -16,6 +16,7 @@ uniform int i_dirt = -1; uniform int i_crop = -1;
 uniform vec3 tint = vec3(1.0); // the region's earth (the Wastelands' red ground)
 uniform float embers = 0.0; // smouldering specks in the ash (Ember Peaks at night)
 uniform float bog = 0.0;
+uniform float sea = 0.0; // the sea floor (Thalassia): ripples, silt, shell flecks, rock strata, caustics
 // contact shadow under buildings and set pieces (realism pass, Nov 24): a soft occlusion map over the region (region_3d
 // `_contact_occlusion`), white open sky to dark under a footprint — the towers stood on the ground like boxes set on a table
 uniform sampler2D occ_tex : filter_linear, repeat_disable, hint_default_white;
@@ -195,6 +196,29 @@ void fragment() {
 		rough = mix(rough, 0.9, bare);
 	} else {
 		c += vec3(16.0, 15.0, 14.0) / 255.0 * grain;
+	}
+	if (sea > 0.5) {
+		float steep = 1.0 - normalize(wnorm).y;
+		float warp = vnoise(w * 0.11) * 9.0;
+		float rip = sin((w.x * 0.82 + w.y * 0.57) * 1.7 + warp);
+		float rip2 = sin((w.x * -0.4 + w.y * 0.9) * 0.9 + warp * 0.6);
+		c *= 1.0 + 0.11 * rip + 0.06 * rip2;
+		float silt = smoothstep(0.52, 0.74, vnoise(w * 0.07 + 5.0) * 0.65 + vnoise(w * 0.31) * 0.35);
+		c = mix(c, c * vec3(0.55, 0.62, 0.7), silt * 0.7);
+		float shell = step(0.988, hash2(floor(w * 5.0)));
+		c += vec3(0.5, 0.45, 0.4) * shell * 0.5;
+		float pebble = step(0.97, hash2(floor(w * 2.2 + 17.0))) * smoothstep(0.3, 0.5, vnoise(w * 1.9));
+		c = mix(c, vec3(0.22, 0.26, 0.3), pebble * 0.7);
+		// steep faces are bare rock with strata that follow the contours
+		float strata = 0.5 + 0.5 * sin(w.x * 0.3 + w.y * 0.22 + vnoise(w * 0.4) * 5.0) ;
+		float rock = smoothstep(0.16, 0.34, steep);
+		c = mix(c, vec3(0.16, 0.22, 0.27) * (0.65 + 0.6 * strata) * (0.8 + 0.4 * vnoise(w * 0.9)), rock);
+		rough = mix(0.75, 0.95, rock);
+		// caustics: the sun's net of light drifting over the floor
+		float k1 = 1.0 - abs(vnoise(w * 0.33 + vec2(TIME * 0.17, -TIME * 0.11)) * 2.0 - 1.0);
+		float k2 = 1.0 - abs(vnoise(w * 0.47 + vec2(-TIME * 0.13, TIME * 0.19) + 7.0) * 2.0 - 1.0);
+		float caus = pow(k1 * k2, 6.0) * 1.6;
+		c += vec3(0.35, 0.7, 0.75) * caus * (1.0 - rock);
 	}
 	float occ = mix(1.0, texture(occ_tex, (wpos - bounds.xy) / bounds.z).r, occ_amt);
 	ALBEDO = clamp(c * tint * mix(0.55, 1.0, occ), 0.0, 1.0);

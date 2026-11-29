@@ -334,22 +334,26 @@ func _branching_coral(seed_v: int) -> Mesh:
 		_branch(st, r, Vector3(r.randf_range(-0.3, 0.3), 0, r.randf_range(-0.3, 0.3)), lean, 1.0, 0.16, 3, 0.0, 2)
 	return st.commit()
 
+func _fan_branch(st: SurfaceTool, r: RandomNumberGenerator, at: Vector3, ang: float, length: float, rad: float, depth: int, h0: float) -> void:
+	# a sea fan: branches that fork in one plane (x/y), thinning, with a slight ripple in z
+	var dir := Vector3(sin(ang), cos(ang), r.randf_range(-0.08, 0.08)).normalized()
+	var tip := at + dir * length
+	var h1 := minf(h0 + length / 2.4, 1.0)
+	_tube(st, at, tip, rad, rad * 0.7, 4, h0, h1)
+	if depth <= 0:
+		return
+	for k in 2:
+		_fan_branch(st, r, tip, ang + (0.5 if k == 0 else -0.5) + r.randf_range(-0.15, 0.15), length * r.randf_range(0.66, 0.8), rad * 0.7, depth - 1, h1)
+	if depth > 1 and r.randf() < 0.6:
+		_fan_branch(st, r, tip, ang + r.randf_range(-0.12, 0.12), length * 0.75, rad * 0.7, depth - 2, h1)
+
 func _fan_coral() -> Mesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var seg := 16
-	for i in seg:
-		var a0 := PI * i / seg
-		var a1 := PI * (i + 1) / seg
-		var w := func(a: float) -> Vector3: return Vector3(cos(a) * 1.0, sin(a) * 1.1 + 0.2, sin(a * 5.0) * 0.06)
-		var p0: Vector3 = w.call(a0)
-		var p1: Vector3 = w.call(a1)
-		var c := Vector3(0, 0.0, 0)
-		for e in [[c, 0.0], [p0, 1.0], [p1, 1.0]]:
-			st.set_color(Color(e[1] * 0.4, 0, 0))
-			st.set_uv(Vector2(0.5, e[1]))
-			st.set_normal(Vector3.BACK)
-			st.add_vertex(e[0])
+	var r := RandomNumberGenerator.new()
+	r.seed = 55
+	for k in 5:
+		_fan_branch(st, r, Vector3((k - 2) * 0.1, 0, 0), (k - 2) * 0.32, 0.5, 0.045, 4, 0.0)
 	return st.commit()
 
 func _lump(seed_v: int, ridges: float, squash: float) -> Mesh:

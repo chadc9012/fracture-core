@@ -946,6 +946,7 @@ func _build_ground() -> void:
 	mat.set_shader_parameter("bog", float(_style.get("bog", 0.0)))
 	mat.set_shader_parameter("embers", float(_style.get("embers", 0.0)))
 	mat.set_shader_parameter("tint", _style.get("tint", Vector3.ONE))
+	mat.set_shader_parameter("sea", 1.0 if _style.get("under", false) else 0.0)
 	var occ := _contact_occlusion()
 	if occ:
 		mat.set_shader_parameter("occ_tex", occ)
