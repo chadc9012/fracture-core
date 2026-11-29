@@ -133,11 +133,19 @@ func _run() -> void:
 			_clear_hostiles()
 			await _frames(10)
 	_check("both anchors break and wake the last lift", v.anchors_broken() == 2)
-	v.operator.position = (v.set_d.end as Vector3) + Vector3(0, 0.2, 0)
-	v.operator.velocity = Vector3.ZERO
-	v._safe = v.operator.position
-	await _frames(30)
-	_check("the core floor clears the descent", v.cleared and v.stage == 3)
+	# ride the last lift down: stand on it at the west walkway's level until it reaches the floor
+	var last: Dictionary = v.lifts[3]
+	var cen: Vector2 = (last.rect as Rect2).get_center()
+	for q in 120:
+		if v.cleared:
+			break
+		if q < 3:
+			v.operator.position = Vector3(cen.x, float(last.y), cen.y)
+			v.operator.velocity = Vector3.ZERO
+			v._safe = v.operator.position
+		_clear_hostiles()
+		await _frames(10)
+	_check("the last lift carries you to the core floor and clears the descent", v.cleared and v.stage == 3, "y %.1f lift %.1f" % [v.operator.position.y, float(last.y)])
 	# the Archive Guardian
 	await _frames(int(5.5 * 60))
 	_check("the Archive Guardian wakes in the Buried Index", v.stage == 4 and v.boss != null and v.set_d.root.name == "BuriedIndex")

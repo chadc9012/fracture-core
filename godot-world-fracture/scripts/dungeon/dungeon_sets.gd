@@ -788,7 +788,7 @@ static func core_shaft(world: Node3D) -> Dictionary:
 	return {
 		"root": root, "spawn": Vector3(-HS + B + 2.0, 0.0, -HS + B * 0.5), "floor": 0.0, "sea": -40.0, "ground": ground, "boxes": boxes,
 		"floors": [], "bounds": Rect2(-HS + 0.3, -HS + 0.3, HS * 2.0 - 0.6, HS * 2.0 - 0.6), "lifts": lifts, "walks": walks,
-		"anchors": anchors, "end": Vector3(0, -40.0, HS - 3.0), "bottom": -40.0,
+		"anchors": anchors, "end": Vector3(-HS + B * 0.5, -40.0, -HS + B * 0.5), "bottom": -40.0,
 		"env": { "sky_top": Color(0.1, 0.24, 0.58), "sky_horizon": Color(0.7, 0.6, 0.5), "ground": Color(0.12, 0.1, 0.08),
 			"ambient": Color(0.22, 0.3, 0.5), "ambient_e": 0.7, "fog": Color(0.24, 0.3, 0.42), "fog_d": 0.006, "haze": Color(0.85, 0.66, 0.44) },
 	}

@@ -623,7 +623,9 @@ func _step_shaft(dt: float) -> void:
 		for k in 3:
 			if _hostiles() < MAX_HOSTILE:
 				_spawn("scout", _safe + Vector3(_rng.randf_range(-2.0, 2.0), 0, 0) + (Vector3.FORWARD.rotated(Vector3.UP, _rng.randf() * TAU) * 6.0))
-	if all_broken and operator.position.y < float(set_d.bottom) + 0.5 and operator.grounded:
+	# the last lift carries you down to the core floor: arriving there clears the descent
+	var last: Dictionary = lifts[lifts.size() - 1]
+	if all_broken and (last.rect as Rect2).has_point(Vector2(operator.position.x, operator.position.z)) and operator.position.y < float(set_d.bottom) + 0.6:
 		_clear()
 
 func anchors_broken() -> int:
@@ -1185,6 +1187,8 @@ func _refresh() -> void:
 
 # --------------------------------------------------------------------------------------------- frame
 func _process(dt: float) -> void:
+	if operator == null:
+		return    # still on the picker
 	dt = minf(dt, 0.05)
 	enemies.step(dt)
 	if autopilot:
