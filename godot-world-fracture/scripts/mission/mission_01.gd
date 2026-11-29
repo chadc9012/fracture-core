@@ -2345,6 +2345,15 @@ func shot(moment: String) -> void:
 					_wardrobe()
 		"console":
 			_go_room("apt", APT + Vector3(-2.0, 0, 2.2), PI, false)
+		# the opening's sleeper, held still: "sleep" over the pillow, "sleepwide" from the bedroom door, "sleepside" level
+		"sleep", "sleepwide", "sleepside", "sleeptop":
+			_go_room("apt", APT + Vector3(-2.0, 0, 2.2), PI, false)
+			_sleeping(true)
+			var h := Cinema.sleep_head_at(self)
+			var from: Vector3 = { "sleep": h + Vector3(1.0, 0.62, 0.7), "sleepwide": APT + Vector3(-3.2, 2.0, 0.2), "sleepside": h + Vector3(3.6, 0.9, 1.4), "sleeptop": h + Vector3(3.0, 0.2, 0.9) }[moment]
+			_cine_cam.global_position = from
+			_cine_cam.look_at(h if moment == "sleep" else (h + Vector3(0, -0.1, 0.9) if moment == "sleeptop" else h + Vector3(0, -0.25, 0.9)))
+			_cine_cam.current = true
 		"cine", "dazed", "surge", "anchor", "done":
 			for s: String in ["dress", "breakfast", "phone", "mail", "news"]:
 				story.mark(s, 0.0)
