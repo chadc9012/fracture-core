@@ -152,7 +152,9 @@ static func bevel_box(size: Vector3, b: float) -> ArrayMesh:
 			var t := bb
 			bb = d
 			d = t
-		for v in [a, bb, cc, a, cc, d]:
+		# Godot's front faces wind clockwise seen from outside: with the counter-clockwise order the box showed its inside
+		# faces (a floor's underside, lit from below: black)
+		for v in [a, cc, bb, a, d, cc]:
 			st.set_normal(nrm)
 			st.add_vertex(v)
 	var tri := func(a: Vector3, bb: Vector3, cc: Vector3) -> void:
@@ -162,7 +164,7 @@ static func bevel_box(size: Vector3, b: float) -> ArrayMesh:
 			var t := bb
 			bb = cc
 			cc = t
-		for v in [a, bb, cc]:
+		for v in [a, cc, bb]:
 			st.set_normal(nrm)
 			st.add_vertex(v)
 	for ax in 3:

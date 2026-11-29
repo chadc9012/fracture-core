@@ -224,7 +224,7 @@ static func memory_stacks(world: Node3D) -> Dictionary:
 	world.add_child(root)
 	var sandstone := Kit.stone(Color(0.7, 0.57, 0.43), 3.0)
 	var basalt := Kit.stone(Color(0.2, 0.19, 0.2), 2.0, 0.75)
-	var paving := Kit.paving(Color(0.55, 0.5, 0.46), 4.0, 0.5)
+	var paving := Kit.paving(Color(0.86, 0.8, 0.74), 4.0, 0.26)   # polished: it mirrors the tablets
 	var cyan := Kit.glyph(Color(0.35, 0.85, 1.0), 2.4)
 	var amber := Kit.glyph(Color(1.0, 0.62, 0.25), 2.0)
 	var L := 72.0
@@ -353,8 +353,8 @@ static func memory_stacks(world: Node3D) -> Dictionary:
 		for sd in [-1.0, 1.0]:
 			var o := OmniLight3D.new()
 			o.light_color = Color(0.3, 0.8, 1.0)
-			o.light_energy = 1.3
-			o.omni_range = 10.0
+			o.light_energy = 3.6
+			o.omni_range = 11.0
 			o.position = Vector3(sd * (aisle * 0.5 - 0.6), 2.6, -4.0 - k * 12.0)
 			root.add_child(o)
 	var ro := OmniLight3D.new()
@@ -364,6 +364,15 @@ static func memory_stacks(world: Node3D) -> Dictionary:
 	ro.position = relay_at + Vector3(0, 5.0, 2.0)
 	root.add_child(ro)
 	Kit.dust(root, Vector3(0, 8.0, -L * 0.5), Vector3(8.0, 7.0, L * 0.5), Color(0.75, 0.85, 1.0, 0.6), 300)
+	# one box-projected reflection probe over the aisle: the polished floor mirrors the tablet walls and the sun blades
+	var probe := ReflectionProbe.new()
+	probe.size = Vector3(W, H, L + 8.0)
+	probe.position = Vector3(0, H * 0.5, -L * 0.5)
+	probe.box_projection = true
+	probe.update_mode = ReflectionProbe.UPDATE_ONCE
+	probe.intensity = 1.0
+	probe.max_distance = 120.0
+	root.add_child(probe)
 	# where the defenders hold: four lines down the aisle
 	var groups := []
 	for k in 4:
@@ -373,7 +382,7 @@ static func memory_stacks(world: Node3D) -> Dictionary:
 		"floors": [Rect2(-W * 0.5, -L - 4.0, W, L + 8.0)], "bounds": Rect2(-W * 0.5 + 1.0, -L - 3.0, W - 2.0, L + 6.0),
 		"groups": groups, "shutters": shutters, "relay": relay_at + Vector3(0, 0, 2.6), "end": relay_at,
 		"env": { "sky_top": Color(0.08, 0.18, 0.45), "sky_horizon": Color(0.6, 0.52, 0.45), "ground": Color(0.15, 0.12, 0.1),
-			"ambient": Color(0.18, 0.26, 0.48), "fog": Color(0.2, 0.28, 0.42), "fog_d": 0.006, "haze": Color(0.85, 0.66, 0.44) },
+			"ambient": Color(0.2, 0.28, 0.5), "ambient_e": 0.6, "fog": Color(0.2, 0.28, 0.42), "fog_d": 0.006, "haze": Color(0.85, 0.66, 0.44) },
 	}
 
 ## the environment for a set, lit like a cinematic shooter: a saturated sky in the openings that also fills the shadows
@@ -394,7 +403,7 @@ static func environment(world: Node3D, e: Dictionary) -> WorldEnvironment:
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = e.ambient
-	env.ambient_light_energy = 0.32
+	env.ambient_light_energy = float(e.get("ambient_e", 0.32))
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
 	env.tonemap_exposure = 0.85
