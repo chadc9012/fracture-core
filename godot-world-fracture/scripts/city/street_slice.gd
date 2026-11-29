@@ -296,6 +296,7 @@ func _ready() -> void:
 	world.add_child(cam)
 	cam.current = true
 	look_from(Vector3(ROAD_W * 0.5 + 3.4, 1.7, 30.0), Vector3(ROAD_W * 0.5 - 3.0, 4.0, -40.0))
+	_weather_setup()
 	if walk:
 		_spawn_player()
 	sound_on()
@@ -1320,6 +1321,24 @@ func _day_probe() -> void:
 	rp.max_distance = 400.0
 	rp.intensity = 0.9
 	world.add_child(rp)
+
+## the city's weather (owner, Nov 28 "Add wind a breeze and all weather types"; scripts/world/weather.gd): the same
+## region_weather.gd node the regions use, over the street's own sun and sky — rain, fog, storms with lightning over
+## the towers, the wind in the palms and banners' shaders. Nexus and Neon share the city climate; the coast its own.
+const StreetWeather := preload("res://scripts/region_weather.gd")
+const WEATHER_REGION := { "nexus": "nexus", "neon": "neon-city", "coast": "azure-isles" }
+var weather: Node3D
+func _weather_setup() -> void:
+	weather = StreetWeather.new()
+	world.add_child(weather)
+	var env: Environment = null
+	for c in world.get_children():
+		if c is WorldEnvironment:
+			env = (c as WorldEnvironment).environment
+	weather.ground_at = func(_x: float, _z: float) -> float: return 0.0
+	weather.focus_at = func() -> Vector3: return cam.global_position - cam.global_basis.z * 220.0
+	weather.setup(String(WEATHER_REGION.get(style, "nexus")), env, false)
+	weather.follow(cam)
 
 func _wet_night() -> void:
 	var half := ROAD_W * 0.5

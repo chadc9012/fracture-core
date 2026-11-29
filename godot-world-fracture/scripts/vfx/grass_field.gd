@@ -24,7 +24,7 @@ uniform vec3 tip_col : source_color = vec3(0.55, 0.62, 0.28);
 uniform vec3 dry_col : source_color = vec3(0.62, 0.56, 0.3);
 uniform float radius = 26.0;
 uniform vec3 centre = vec3(0.0);
-uniform float wind = 1.0;
+global uniform vec4 wind;   // scripts/world/weather.gd: x, y = where it blows, z = strength, w = gust
 varying float vh;
 varying float vtint;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -39,10 +39,15 @@ void vertex() {
 	VERTEX.y *= grow;
 	VERTEX.xz *= mix(0.4, 1.0, grow);
 	// wind: gusts rolling across the field, more at the tips
-	float gust = vnoise(root.xz * 0.06 + vec2(TIME * 0.35, TIME * 0.2));
-	float sway = (sin(TIME * 2.1 + root.x * 0.7 + root.z * 0.5) * 0.35 + gust * 1.2) * wind;
-	VERTEX.x += sway * 0.22 * vh * vh;
-	VERTEX.z += sway * 0.12 * vh * vh;
+	// gusts roll across the field downwind; a breeze stirs it, a gale lays it over
+	float w = wind.z;
+	float gust = vnoise(root.xz * 0.06 - wind.xy * TIME * (0.4 + w * 2.0));
+	float flick = sin(TIME * (2.1 + w * 3.0) + root.x * 0.7 + root.z * 0.5);
+	float push = (0.15 + w * 1.6) * (0.4 + gust * (0.8 + wind.w * 0.6)) + flick * (0.12 + w * 0.3);
+	vec2 off = wind.xy * push * 0.35 * vh * vh;
+	// the push is in the world; each blade is turned and scaled, so take it into the blade's own frame
+	vec3 wo = vec3(off.x, -length(off) * 0.35 * vh, off.y);   // laid over, the blade is shorter
+	VERTEX += transpose(mat3(MODEL_MATRIX)) * wo / max(dot(MODEL_MATRIX[0].xyz, MODEL_MATRIX[0].xyz), 1e-4);
 	vtint = hash(root.xz) * 0.6 + vnoise(root.xz * 0.05) * 0.8;
 }
 void fragment() {

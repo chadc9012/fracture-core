@@ -95,6 +95,11 @@ func _sovereign_slain() -> void:
 		first_time.yes = true
 		var lines := Encounters.clear(p, Sovereign.ID)
 		lines.append("Title earned: " + Sovereign.TITLE)
+		var gear := Gear.load_save()
+		var fang := MissionWeapons.grant_unique(gear, "cat-vyrak-s-fang", Gear.operator_power(gear, int(p.get("level", 1))))
+		if not fang.is_empty():
+			Gear.save(gear)
+			lines.append("EXOTIC · %s (%d power)" % [String(fang.name), int(fang.power)])
 		return lines):
 		controls.toast(String(l))
 	_complete()

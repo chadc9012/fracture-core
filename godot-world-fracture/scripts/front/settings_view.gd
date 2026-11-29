@@ -108,6 +108,22 @@ func _ready() -> void:
 		gore_buttons.append(gb)
 		grow.add_child(gb)
 	box.add_child(grow)
+	# the weather (scripts/world/weather.gd): LIVE follows each region's climate on the clock; any type holds everywhere
+	var wl := Label.new()
+	wl.text = "Weather"
+	wl.add_theme_font_size_override("font_size", 14)
+	box.add_child(wl)
+	var wx := OptionButton.new()
+	wx.custom_minimum_size = Vector2(320, 44)
+	var Wx := preload("res://scripts/world/weather.gd")
+	wx.add_item("LIVE (by region and time)")
+	var cur := String(s.get("weather", "live"))
+	for k in Wx.ORDER:
+		wx.add_item(Wx.label(k))
+		if k == cur:
+			wx.select(wx.item_count - 1)
+	wx.item_selected.connect(func(i: int): Store.set_value("weather", "live" if i == 0 else String(Wx.ORDER[i - 1])))
+	box.add_child(wx)
 	var perf := CheckButton.new()
 	perf.text = "Frame-time readout (fps · ms · draws · tris · vram)"
 	perf.button_pressed = bool(s.get("perf_readout", false))

@@ -9,7 +9,7 @@
 import type { DamageElement, WeaponManifestItem, WeaponTier } from "./equipment";
 
 export type CatalogRarity = "common" | "uncommon" | "rare" | "epic" | "exotic";
-export type CatalogSource = "shop" | "loot" | "mission" | "boss" | "quest";
+export type CatalogSource = "shop" | "loot" | "mission" | "boss" | "quest" | "unique";
 export type CatalogClass = "melee" | "sword" | "greatsword" | "katana" | "dagger" | "axe" | "warhammer" | "polearm" | "staff" | "bow" | "pistol" | "smg" | "ar" | "auto" | "lmg" | "sniper" | "fusion" | "shotgun" | "crossbow" | "launcher" | "special" | "relic";
 export type CatalogWeapon = WeaponManifestItem & { rarity: CatalogRarity; via: CatalogSource; cls: CatalogClass };
 
@@ -23,7 +23,7 @@ const SHEET: Record<CatalogClass, Row[]> = {
   melee: [["Razor Fang", "common", "shop", "KINETIC"], ["Storm Katana", "rare", "loot", "ARC"], ["Void Saber", "epic", "boss", "VOID"], ["Solara Blade", "exotic", "quest", "THERMAL"]],
   // the owner's "Expanded Equipment, Weapons & Seasonal Collections" board (Nov 1): melee families, bows, staves and relics
   sword: [["Vanguard Sabre", "common", "shop", "KINETIC"], ["Steel Fang", "common", "shop", "KINETIC"], ["Arc Edge", "uncommon", "loot", "ARC"], ["Emberbrand", "rare", "loot", "THERMAL"], ["Frostbite Blade", "rare", "loot", "CRYO"], ["Nightfall Sword", "epic", "boss", "VOID"], ["Sunforged Blade", "epic", "mission", "THERMAL"], ["Starfall Edge", "exotic", "quest", "PLASMA"], ["Pulse Sabre", "uncommon", "loot", "ARC"]],
-  greatsword: [["Bulwark Claymore", "common", "shop", "KINETIC"], ["Ironjaw Greatsword", "uncommon", "loot", "KINETIC"], ["Glacier Cleaver", "rare", "loot", "CRYO"], ["Stormbreaker", "rare", "loot", "ARC"], ["Voidrend Greatsword", "epic", "boss", "VOID"], ["Magma Executioner", "epic", "boss", "THERMAL"], ["Ashfang", "exotic", "quest", "THERMAL"], ["Worldsplitter", "exotic", "quest", "PLASMA"], ["Tundra Greatsword", "uncommon", "loot", "CRYO"]],
+  greatsword: [["Bulwark Claymore", "common", "shop", "KINETIC"], ["Ironjaw Greatsword", "uncommon", "loot", "KINETIC"], ["Glacier Cleaver", "rare", "loot", "CRYO"], ["Stormbreaker", "rare", "loot", "ARC"], ["Voidrend Greatsword", "epic", "boss", "VOID"], ["Magma Executioner", "epic", "boss", "THERMAL"], ["Ashfang", "exotic", "quest", "THERMAL"], ["Vyrak's Fang", "exotic", "unique", "THERMAL"], ["Worldsplitter", "exotic", "quest", "PLASMA"], ["Tundra Greatsword", "uncommon", "loot", "CRYO"]],
   katana: [["Neon Katana", "common", "shop", "KINETIC"], ["Ashen Katana", "uncommon", "loot", "THERMAL"], ["Rime Katana", "rare", "loot", "CRYO"], ["Static Katana", "rare", "loot", "ARC"], ["Shadow Katana", "epic", "boss", "VOID"], ["Phase Katana", "epic", "mission", "PLASMA"], ["Fracture Edge", "exotic", "quest", "VOID"], ["Dawnbreaker Katana", "exotic", "quest", "THERMAL"], ["Midnight Katana", "epic", "boss", "VOID"]],
   dagger: [["Scrap Shiv", "common", "shop", "KINETIC"], ["Viper Fang", "common", "shop", "KINETIC"], ["Spark Dirk", "uncommon", "loot", "ARC"], ["Venom Stiletto", "rare", "loot", "VOID"], ["Cinder Dagger", "rare", "loot", "THERMAL"], ["Nightshade", "epic", "boss", "VOID"], ["Hollow Needle", "epic", "boss", "CRYO"], ["Whisper of Solara", "exotic", "quest", "PLASMA"], ["Static Kris", "uncommon", "loot", "ARC"]],
   axe: [["Scrapper Axe", "common", "shop", "KINETIC"], ["Ironhead Hatchet", "common", "shop", "KINETIC"], ["Frostcleaver", "uncommon", "loot", "CRYO"], ["Thunder Axe", "rare", "loot", "ARC"], ["Magma Splitter", "rare", "loot", "THERMAL"], ["Voidhewer", "epic", "boss", "VOID"], ["Reaver's Twin Axes", "epic", "boss", "KINETIC"], ["Sunder of Pyrrath", "exotic", "quest", "THERMAL"]],
@@ -44,7 +44,7 @@ const SHEET: Record<CatalogClass, Row[]> = {
   launcher: [["Breach GL", "rare", "loot", "KINETIC"], ["Cataclysm", "epic", "boss", "THERMAL"], ["World Ender", "exotic", "quest", "PLASMA"], ["Pipe Launcher", "common", "shop", "KINETIC"], ["Cryo Mortar", "rare", "loot", "CRYO"], ["Hellburst", "epic", "boss", "THERMAL"], ["Solstice Cannon", "exotic", "boss", "THERMAL"]],
   special: [["Arc Disruptor", "rare", "loot", "ARC"], ["Solar Eruption", "epic", "boss", "THERMAL"], ["Void Reaper", "epic", "boss", "VOID"], ["Light of Solara", "exotic", "quest", "PLASMA"], ["Plasma Cutter", "uncommon", "loot", "PLASMA"], ["Frost Emitter", "rare", "loot", "CRYO"], ["Singularity Beam", "epic", "boss", "PLASMA"]],
 };
-const SOURCE_LABEL: Record<CatalogSource, string> = { shop: "Buy · weekly weapon stock", loot: "Loot · enemy drops", mission: "Missions", boss: "Boss drop", quest: "Quest reward" };
+const SOURCE_LABEL: Record<CatalogSource, string> = { shop: "Buy · weekly weapon stock", loot: "Loot · enemy drops", mission: "Missions", boss: "Boss drop", quest: "Quest reward", unique: "Unique encounter" };
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 export const WEAPON_CATALOG: readonly CatalogWeapon[] = (Object.entries(SHEET) as [CatalogClass, Row[]][]).flatMap(([cls, rows]) => rows.map(([name, rarity, via, element]) => ({

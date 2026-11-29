@@ -83,6 +83,8 @@ func _initialize() -> void:
 		if (String(w.via) == "quest" or String(w.via) == "mission") and not all_ids.has(String(w.id)):
 			quests += 1
 	ok(quests == 0, "every mission and quest weapon in the catalogue now has a source")
+	var fang := MW.grant_unique(d, "cat-vyrak-s-fang", 120.0)
+	ok(not fang.is_empty() and fang.name == "Vyrak's Fang" and int(fang.power) == 180 and MW.grant_unique(d, "cat-vyrak-s-fang", 120.0).is_empty(), "the Unique's weapon is paid once")
 	var Weapons := preload("res://scripts/combat/weapons.gd")
 	ok(Weapons.item_perks("drop-1", "AUTO", "exotic", "Skitter")[0] == "tempest" and Weapons.item_perks("drop-9", "AUTO", "exotic", "Hush")[0] == "devour", "named exotics carry their own signature perk")
 	print("mission weapons test: %d failed" % failed)

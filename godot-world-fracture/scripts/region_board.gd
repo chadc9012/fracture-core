@@ -771,12 +771,17 @@ static func _glow_shrooms(r: Node, rng: RandomNumberGenerator, n: int) -> void:
 	cap.material = mat
 	var xf: Array[Transform3D] = []
 	var half: float = r.span() * 0.5
+	if r._seg_grid.is_empty():
+		r._index_segments()
 	for i in n:
 		var c := Vector2(rng.randf_range(-0.85, 0.85), rng.randf_range(-0.85, 0.85)) * half
 		if not _clear_of_places(r, c, 12.0) or r.over_water(c.x, c.y):
 			continue
 		for j in 7:
 			var p := c + Vector2(rng.randf_range(-3, 3), rng.randf_range(-3, 3))
+			# off the roads and trails (they sat in the middle of the Verdant path, Nov 28)
+			if not r._lamp_ok(p):
+				continue
 			var s := rng.randf_range(0.5, 1.6)
 			xf.append(Transform3D(Basis.IDENTITY.scaled(Vector3(s, s * rng.randf_range(0.8, 1.4), s)), Vector3(p.x, r._h(p.x, p.y) + 0.15 * s, p.y)))
 	r._multimesh(cap, xf, null, 260.0, false)
