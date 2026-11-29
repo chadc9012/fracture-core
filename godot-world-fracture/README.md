@@ -662,7 +662,19 @@ stall, two officers, a hacker, a mechanic, a courier, an arcade attendant, a str
 are the dialogue draft's own people speaking its lines (`tier: 3`, talk.gd `CANON`, ★ on the tag): Captain Rourke on the
 Nexus plaza once Mission 05's choice is made (`needs: m05_choice`; she greets you by that choice) and Fixer Sable in a
 Neon City alley at night (her jobs pay ×3 and add notoriety). The regions have people too (`people.gd` REGIONS, met in each airport's halls and forecourt, the Verdant Forest on arrival): Pilot Neri, dock hand Coral and vendor Mae at Thalassia Coast; Mechanic Rook, Zahra and Idris at Solmara; Ranger Kest, Anya and Lars at Frostveil; Marshal Draev (who patrols), Ruth and Gus at Obsidian Reach; Kiri, Leilani and Sol at the Azure Isles; the Wanderer, Brann and Ines at the Shattered Expanse; Warden Ilya and Scout Mira in the Verdant Forest. ★ characters speak the dialogue draft's lines by band. Shot: `--shot <png> airport:<code>:land:<s>[:x,y,z:tx,ty,tz]`. Tests: `--script res://tests/npc/npc_test.gd`, `res://tests/npc/npc_play.tscn`. Shots:
-`--shot <png> slicedaywalk:npc=<id>:hour=<h>[:talk]`.
+`--shot <png> slicedaywalk:npc=<id>:hour=<h>[:talk|:browse|:chat=<other>]`.
+
+**Living shopkeepers and street life** (owner, Nov 28: "make shops and NPCs more like Shangri-La Frontier, more life
+like"). The people who keep a counter sell from it themselves while on shift — Rosa's coffee, Theo's food stall, Marcus at
+the garage, Jade's outfits at Block Supply, Lin's noodles and Dex's repair stall in Neon City (`scripts/npc/merchants.gd`):
+TALK → BROWSE shows their wares at *their* price for you (wary +20 %, friend −10 %, close friend −20 %), a few of each a
+day (sold out until tomorrow's restock), one haggle a day whose answer stands, "the usual?" once they know what you buy,
+and a ★ item kept under the counter for close friends. What you buy does something: well fed / feasted / plated raise
+your health in the missions, caffeinated / overclocked quicken your run — for a while of real time (profile `buffs`,
+applied by `descent.gd` through `player.gd` `max_hp` / `run_mult`). The people have lives with each other
+(`scripts/npc/street_life.gd` TIES: regulars, friends, colleagues, rivals, family, a crush): when two who know each other
+are out, one off work walks over and they talk in speech bubbles you overhear within 15 m; friends call your name as you
+pass; and you can ask someone about the person they know. Test: `res://tests/npc/street_life_play.tscn`.
 
 ## Distance LODs for the Meshy models
 

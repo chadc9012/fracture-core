@@ -151,6 +151,9 @@ var _air_t := 0.0
 ## Every rule reads the same obstacle boxes the mover slides around; nothing here is a physics body.
 const CROUCH_SPEED := 1.75
 const SLIDE_T := 0.85
+## the Running Slide clip: started just before its drop, at the rate that brings it back up as SLIDE_T ends
+const SLIDE_CLIP_FROM := 0.1
+const SLIDE_CLIP_SPEED := 1.5
 const SLIDE_BOOST := 1.12
 const VAULT_MAX := 1.3
 const VAULT_DEPTH := 1.7
@@ -452,7 +455,14 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 			slide_t = SLIDE_T
 			_slide_dir = Vector3(velocity.x, 0, velocity.z).normalized()
 			_slide_v = maxf(run_speed * SLIDE_BOOST, SPRINT)
-			if rig and rig.has_method("act"):
+			if _mocap() and rig.anim.has_animation(MoveClips.key("slide")):
+				# the captured slide (Running Slide): from the drop to the rise, stretched over SLIDE_T
+				var k := MoveClips.key("slide")
+				rig.anim.speed_scale = 1.0
+				rig.anim.play(k, 0.08, SLIDE_CLIP_SPEED)
+				rig.anim.seek(SLIDE_CLIP_FROM, true)
+				_clip = k
+			elif rig and rig.has_method("act"):
 				rig.act("slide", SLIDE_T)
 			if cam:
 				Sound.sfx("land", -10.0, 0.1)
@@ -703,6 +713,8 @@ func _animate(speed: float, sprint: bool) -> void:
 			want = "sprint_lean"
 		if want != rig.action.stance_name():
 			rig.hold(want)
+	if slide_t > 0.0 and _clip == MoveClips.key("slide"):
+		return   # the captured slide plays out; the crouch takes over as it ends
 	var clip := idle_clip if rig.anim.has_animation(idle_clip) else "idle"
 	var crouch_clip := crouched and not guard and _mocap()
 	if crouch_clip:

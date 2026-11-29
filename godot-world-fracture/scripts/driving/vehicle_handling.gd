@@ -28,7 +28,7 @@ const BY_ID := {
 	"revenant-tank": "TANK", "aegis-siege-breaker": "TANK", "warden-mech": "TANK",
 	"skyhawk": "JET", "riftwing": "JET", "solara-falcon": "JET", "thunderbolt-a7": "JET", "nimbus-cargo": "JET",
 	"starliner-shuttle": "JET", "valkyrie-vtol": "HELI", "horizon-dropship": "HELI",
-	"corsair-speedboat": "BOAT", "leviathan-yacht": "BOAT", "abyssal-carrier": "BOAT", "deepfin-explorer": "SUB", "tidehunter-sub": "SUB",
+	"corsair-speedboat": "BOAT", "leviathan-yacht": "BOAT", "aurora-megayacht": "BOAT", "tempest-megayacht": "BOAT", "solstice-megayacht": "BOAT", "obsidian-megayacht": "BOAT", "abyssal-carrier": "BOAT", "deepfin-explorer": "SUB", "tidehunter-sub": "SUB",
 }
 
 ## the fleet's speed / handling multipliers (vehicles.ts) for the hulls this view flies and sails
@@ -36,7 +36,7 @@ const FLEET_SPEED := { "rift-helicopter": 1.12, "vanguard-jet": 1.8, "scrap-patr
 	# the roster boards (Nov 15): until Nov 18 these all flew at the airship's 62 m/s
 	"skyhawk": 1.4, "thunderbolt-a7": 1.5, "riftwing": 1.6, "solara-falcon": 1.65, "void-skimmer": 1.9,
 	"nimbus-cargo": 1.2, "starliner-shuttle": 1.35, "valkyrie-vtol": 1.05, "horizon-dropship": 0.95,
-	"corsair-speedboat": 1.0, "leviathan-yacht": 0.7, "abyssal-carrier": 0.6, "deepfin-explorer": 0.75 }
+	"corsair-speedboat": 1.0, "leviathan-yacht": 0.7, "aurora-megayacht": 0.65, "tempest-megayacht": 0.65, "solstice-megayacht": 0.62, "obsidian-megayacht": 0.62, "abyssal-carrier": 0.6, "deepfin-explorer": 0.75 }
 
 static func profile(kind: String) -> Dictionary:
 	return HANDLING.get(kind, HANDLING.OFFROAD)

@@ -109,6 +109,7 @@ static func apply(car: Node3D, parts: Dictionary, base_paint: String, tune := {}
 			"ride": _ride(car, float(look.drop))
 			"aero": _aero(kit, f, look, carbon if look.get("carbon", false) else paint_mat)
 			"decal": _decal(kit, f, String(look.style), Catalog.tune_clean(tune))
+			"vinyl": _vinyl(car, f, String(look.style), Color(String(Catalog.tune_clean(tune).decal_color)))
 			"cage": _cage(kit, f, steel)
 	# the free tuning: ride height on top of any suspension drop, rim size and camber on the wheels
 	var t := Catalog.tune_clean(tune)
@@ -368,6 +369,7 @@ static func _ride(car: Node3D, drop: float) -> void:
 
 static func _reset_materials(car: Node3D) -> void:
 	for mi in _meshes(car):
+		mi.material_overlay = null   # a vinyl
 		for i in mi.mesh.get_surface_count():
 			mi.set_surface_override_material(i, null)
 	var body := car.find_child("Body", true, false)
@@ -456,6 +458,94 @@ static func _decal(kit: Node3D, f: Dictionary, style: String, t: Dictionary) -> 
 		l.transform = Transform3D(Basis(f.fwd * -s, Vector3.UP, f.right * s), at)
 		into.add_child(l)
 	_merge(holder, into, m)
+
+## a vinyl (NFSU2's flames, tribal blades, zigzag, splash, side stripes) painted over the body by a shader overlay:
+## the pattern is worked out in the car's own frame (nose to tail, sill to roof) and only on the flanks, so it lies on
+## any model, the Meshy cars' single baked-paint mesh included. No geometry is added.
+const VINYL_SHADER := """
+shader_type spatial;
+render_mode blend_mix, depth_draw_never, cull_back;
+uniform mat4 to_car;
+uniform vec3 c;
+uniform vec3 fwd;
+uniform vec3 right;
+uniform float hl;
+uniform float floor_y;
+uniform float height;
+uniform vec4 tint : source_color;
+uniform int style;
+varying vec3 pc;
+varying vec3 nc;
+void vertex() {
+	pc = (to_car * vec4(VERTEX, 1.0)).xyz;
+	nc = normalize(mat3(to_car) * NORMAL);
+	VERTEX += NORMAL * 0.003;
+}
+float h(float n) { return fract(sin(n * 91.7) * 43758.5); }
+void fragment() {
+	float u = dot(pc - c, fwd) / hl;            // +1 nose, -1 tail
+	float t = clamp((1.0 - u) * 0.5, 0.0, 1.0); // 0 nose .. 1 tail
+	float v = (pc.y - floor_y) / height;          // 0 sill .. 1 roof
+	float side = abs(dot(nc, right));
+	float m = 0.0;
+	if (style == 0) {        // flames: tongues licking back from the nose
+		// pointed tongues trailing back from the front wheel, tallest at the nose
+		// (from behind the front wheel, where the door starts, back to the rear arch)
+		float k = (t - 0.2) / 0.62;
+		float fade = clamp(1.0 - k, 0.0, 1.0);
+		float saw = 1.0 - fract(k * 6.0 + 0.2);
+		float tongue = fade * (0.35 + 0.65 * saw * saw);
+		m = step(0.0, k) * step(k, 1.0) * step(0.3, v) * step(v, 0.3 + 0.4 * tongue);
+	} else if (style == 1) { // tribal: sharp blades along the flank
+		float blade = pow(abs(sin(t * 15.0)), 3.0);
+		m = step(abs(v - 0.42), 0.03 + 0.13 * blade) * step(0.06, t) * step(t, 0.94);
+	} else if (style == 2) { // zigzag: a lightning line nose to tail
+		float tri = abs(fract(t * 7.0) - 0.5) * 2.0;
+		m = step(abs(v - (0.3 + 0.22 * tri)), 0.035) * step(0.04, t) * step(t, 0.96);
+	} else if (style == 3) { // splash: blobs scattered over the back half
+		vec2 g = vec2(t * 14.0, v * 6.0);
+		vec2 id = floor(g);
+		vec2 f = fract(g) - 0.5;
+		float r = 0.18 + 0.3 * h(id.x * 7.0 + id.y * 13.0);
+		m = step(length(f), r) * step(0.35, t) * step(0.12, v) * step(v, 0.7);
+	} else {                 // two stripes along the flank
+		m = (step(abs(v - 0.36), 0.025) + step(abs(v - 0.46), 0.012)) * step(0.03, t) * step(t, 0.97);
+	}
+	// only the flat of the flanks, and never over the wheels (a Meshy car is one mesh, wheels and all)
+	m *= smoothstep(0.65, 0.8, side);
+	float arch = max(step(0.07, t) * step(t, 0.33), step(0.67, t) * step(t, 0.93));
+	m *= 1.0 - arch * step(v, 0.5);
+	m *= step(0.1, v) * step(0.06, t) * step(t, 0.94);
+	if (m < 0.5) { discard; }
+	ALBEDO = tint.rgb;
+	ROUGHNESS = 0.3;
+	METALLIC = 0.1;
+	CLEARCOAT = 1.0;
+	CLEARCOAT_ROUGHNESS = 0.06;
+}
+"""
+const VINYL_STYLES := ["flames", "tribal", "zigzag", "splash", "stripe"]
+static var _vinyl_shader: Shader
+
+static func _vinyl(car: Node3D, f: Dictionary, style: String, col: Color) -> void:
+	if _vinyl_shader == null:
+		_vinyl_shader = Shader.new()
+		_vinyl_shader.code = VINYL_SHADER
+	for mi in _meshes(car):
+		if String(mi.name).begins_with("Wheel") or String(mi.get_parent().name).begins_with("Wheel"):
+			continue
+		var m := ShaderMaterial.new()
+		m.shader = _vinyl_shader
+		m.set_shader_parameter("to_car", _rel(car, mi))
+		m.set_shader_parameter("c", f.c)
+		m.set_shader_parameter("fwd", f.fwd)
+		m.set_shader_parameter("right", f.right)
+		m.set_shader_parameter("hl", maxf(float(f.hl), 0.1))
+		m.set_shader_parameter("floor_y", float(f.floor))
+		m.set_shader_parameter("height", maxf(float(f.top) - float(f.floor), 0.1))
+		m.set_shader_parameter("tint", col)
+		m.set_shader_parameter("style", maxi(0, VINYL_STYLES.find(style)))
+		mi.material_overlay = m
 
 ## every box under `holder` into one mesh on `into` (the holder goes)
 static func _merge(holder: Node3D, into: Node3D, mat: Material) -> void:

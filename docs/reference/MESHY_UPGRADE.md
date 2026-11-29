@@ -138,3 +138,20 @@ models/foliage/conifer-cards.glb 13.0`.
 | Model | From | Steps | Gate | In game |
 | --- | --- | --- | --- | --- |
 | nexus-infantry.glb | enemies board, Nexus Forces → Nexus Infantry | Meshy agent: concept sheet, isolated A-pose front, image-to-3D (Meshy 7.1, 4K PBR), remesh 10.3k tris, biped rig (groin marker moved to the crotch), GLB Mixamo with Walking / Running; tools/meshy_prep_rig.py 2048 | PASS (base detail 0.056) | enemies.gd SUITS: scout, marksman |
+
+## Underground tuners and the super mega yachts (Nov 28, owner: racing "like NFS underground 2 … and cars"; yachts "i like all 4")
+
+Concepts: Nano Banana Pro, 16:9, one per prompt ("fictional … no logos, no badges"); image-to-3D at the account's
+settings that day (Meshy 7.5 / Ultra 2K / 4K textures, ~95 credits each); downloaded GLB → `decimate_glb.py` 80k →
+`import-meshy.py` (cars `--match fleet/tuner.glb --tex 2048`, yachts `--match craft/leviathan-yacht.glb --tex 4096`).
+
+| Model | Gate | In game |
+| --- | --- | --- |
+| fleet/kaiju-gt.glb (orange widebody, tribal vinyl) | PASS (base detail 0.040) | catalog SHOWROOM "underground"; street-race rival |
+| fleet/nightfall-gt.glb (blue coupe, flames + stripes) | PASS (0.034) | catalog SHOWROOM; street-race rival |
+| fleet/phantom-fastback.glb (black fastback, neon vinyl) | PASS (0.056) | catalog SHOWROOM; street-race rival |
+| fleet/volt-hatch.glb (lime hatch) | PASS (0.040) | catalog SHOWROOM; street-life rival |
+| craft/aurora-megayacht.glb, tempest-, solstice-, obsidian- | PASS | skyways_view CRAFT (BOAT, 70-75 m, seaport:nexus) |
+
+Note for the owner: three of the four car concepts came out close to real production cars (a muscle fastback, a
+German coupe, a Japanese sports coupe) despite the "fictional" prompt — worth a look before a commercial release.

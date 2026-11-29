@@ -22,7 +22,17 @@ const Gear := preload("res://scripts/gear/gear_store.gd")
 const Progression := preload("res://scripts/progress/progression.gd")
 const Nexus := preload("res://scripts/city/nexus_districts.gd")
 const FLEET := "res://models/fleet/"
-const RIVAL_FILES := ["concept-gt.glb", "street-racer-lod.glb", "muscle-car-lod.glb"]
+const RaceHud := preload("res://scripts/racing/race_hud.gd")
+## the NFSU2 disciplines that race a real pack (Nov 28): the rivals are spawned and driven, places are the finishing order
+const PACK_KINDS := ["drag", "streetx", "outrun"]
+const OUTRUN_GAP := 300.0
+var rhud: Control                 # race_hud.gd: tach, gear, shift light, NOS, place
+var shift_button: Button          # the drag's SHIFT (Space / E on a keyboard)
+var _gear := 1
+var _shift_boost := 0.0
+var _shift_down := false
+var _outrun_place := 0
+const RIVAL_FILES := ["kaiju-gt.glb", "nightfall-gt.glb", "phantom-fastback.glb", "volt-hatch.glb"]   # the underground tuners (Nov 28)
 const POLICE_FILE := "security-suv.glb"
 const PARKED := AABB(Vector3(0, -1000, 0), Vector3(0.1, 0.1, 0.1))
 const MEET_R := 7.0
@@ -123,7 +133,7 @@ func busy() -> bool:
 
 # --------------------------------------------------------------------------------------------- the meets
 static func route_for(e: Dictionary) -> RefCounted:
-	if String(e.kind) == "sprint":
+	if String(e.kind) == "sprint" or String(e.kind) == "drag":
 		return Route.sprint(float(e.z0), float(e.z1))
 	return Route.loop(float(e.z_hi), float(e.z_lo), int(e.get("laps", 1)), float(e.at))
 
@@ -192,6 +202,9 @@ func refresh_markers() -> void:
 		match String(e.kind):
 			"sprint": what = "%.1f km sprint" % (float(mk.length) / 1000.0)
 			"drift": what = "drift battle · %d laps" % int(e.laps)
+			"drag": what = "drag · %d m" % int(float(mk.length))
+			"streetx": what = "Street X · %d laps" % int(e.laps)
+			"outrun": what = "outrun · get %d m clear" % int(OUTRUN_GAP)
 			_: what = "%d lap%s · %.1f km" % [int(e.laps), "" if int(e.laps) == 1 else "s", float(mk.length) / 1000.0]
 		var lbl: Label3D = mk.label
 		lbl.text = "%s\n%s · %s%s" % [String(e.name).to_upper(), "UNDERGROUND" if not bool(e.legal) else "SANCTIONED", what,
@@ -457,6 +470,18 @@ func begin(id: String, custom := {}, race_id := "", entrants: Array = [], names:
 	gates.append(route.length - 1.0)
 	gate_i = 0
 	_build_gates()
+	# the pack: drag, Street X and outrun race real rivals off the grid behind you
+	_gear = 1
+	_shift_boost = 0.0
+	_outrun_place = 0
+	if String(ev.kind) in PACK_KINDS:
+		var crew: Array = ev.get("rivals", [])
+		for i in crew.size():
+			rivals.append(_spawn_rival(i + 1, String(crew[i])))
+	var signed: String = career.sign_next()
+	if signed != "":
+		career.save()
+		slice.controls.toast("SPONSOR · %s signs you — %s" % [signed.to_upper(), career.sponsor_line().to_lower()])
 	_zones = []
 	for z in route.ends:
 		_zones.append(Vector2(float(z), 26.0))
@@ -613,7 +638,17 @@ func _step_race(dt: float, car: RefCounted) -> void:
 		_build_gates()
 	if String(ev.kind) == "drift":
 		_drift(dt, car)
+	elif String(ev.kind) == "drag":
+		_drag(dt, car)
 	_drive_rivals(dt)
+	if String(ev.kind) == "outrun" and finished_at < 0.0 and not rivals.is_empty():
+		var gap: float = along - float(rivals[0].along)
+		if gap >= OUTRUN_GAP or gap <= -OUTRUN_GAP:
+			_outrun_place = 1 if gap > 0.0 else 2
+			finished_at = time
+			finishers.append("You")
+			_finish()
+			return
 	if rid != "" and slice.get("online"):
 		_pos_t -= dt
 		if _pos_t <= 0.0:
@@ -789,6 +824,36 @@ func _drift(dt: float, car: RefCounted) -> void:
 			_chain_pts = 0.0
 			_chain = 0.0
 
+## the drag: you shift. Each gear holds the car to its band of the top speed (the rev limiter) until you press SHIFT;
+## a shift near the redline is PERFECT (a burst of extra pull), a good one helps a little, an early one bogs the car down
+func _drag(dt: float, car: RefCounted) -> void:
+	var top := maxf(float(car.profile.get("max_speed", 30.0)), 1.0)
+	var bands: Array = RaceHud.GEARS
+	var lo: float = float(bands[_gear - 1]) * top
+	var hi: float = float(bands[mini(_gear, bands.size() - 1)]) * top
+	if _gear < 6 and car.speed > hi:
+		car.speed = hi    # on the limiter
+	if _shift_boost > 0.0:
+		_shift_boost -= dt
+		car.speed = minf(car.speed + float(car.profile.get("acceleration", 10.0)) * 0.55 * dt, hi if _gear < 6 else top * 1.05)
+	var pressed := (shift_button and shift_button.button_pressed) or Input.is_key_pressed(KEY_SPACE) or Input.is_key_pressed(KEY_E)
+	if autopilot and _gear < 6 and car.speed >= hi * 0.97:
+		pressed = true
+	if pressed and not _shift_down and _gear < 6:
+		var r := clampf((car.speed - lo) / maxf(hi - lo, 0.1), 0.0, 1.0)
+		if r >= 0.86:
+			_shift_boost = 1.4
+			slice.controls.toast("PERFECT SHIFT")
+			Sound.sfx("confirm", -8.0)
+		elif r >= 0.7:
+			_shift_boost = 0.6
+			slice.controls.toast("GOOD SHIFT")
+		else:
+			car.speed *= 0.96
+			slice.controls.toast("EARLY SHIFT")
+		_gear += 1
+	_shift_down = pressed
+
 func multiplier() -> float:
 	return 1.0 + minf(_chain / 2.0, 4.0)
 
@@ -800,11 +865,21 @@ func _finish() -> void:
 		for t in ev.targets:
 			if float(t) > drift_score:
 				place += 1
+	elif String(ev.kind) == "outrun" and _outrun_place > 0:
+		place = _outrun_place
+	elif String(ev.kind) in PACK_KINDS:
+		# the finishing order: every rival over the line before you is a place
+		place = 1
+		for r in rivals:
+			if float(r.finished_at) >= 0.0:
+				place += 1
+		place = mini(place, (ev.prize as Array).size())
 	elif players_in.is_empty():
 		place = _clock_place()
 	else:
 		place = finishers.find("You") + 1
 	var got: Dictionary = career.finish(ev_id, place, ev if ev_id == "" else {})
+	var sp: Dictionary = career.sponsor_win() if place == 1 else {}
 	career.save()
 	var pr := Gear.profile_load()
 	Progression.grant(pr, "street_race", int(got.nex), 120, String(ev.name))
@@ -817,6 +892,14 @@ func _finish() -> void:
 	elif players_in.is_empty():
 		line += "\n%s · the meet's pace %s" % [fmt(time), fmt(par_time())]
 	line += "\n+%d Nex · +%d REP" % [int(got.nex), int(got.rep)]
+	if not sp.is_empty():
+		if bool(sp.done):
+			var pr2 := Gear.profile_load()
+			Progression.grant(pr2, "sponsor", int(sp.bonus), 0, String(sp.name))
+			Gear.profile_save(pr2)
+			line += "\n%s CONTRACT DONE · +%d Nex · +%d REP" % [String(sp.name).to_upper(), int(sp.bonus), int(sp.rep)]
+		else:
+			line += "\n%s · %d more win%s for the bonus" % [String(sp.name).to_upper(), int(sp.left), "" if int(sp.left) == 1 else "s"]
 	if String(got.tier_up) != "":
 		line += "\nYOU'RE NOW %s — %s" % [String(got.tier_up), String(Career.TIERS[career.tier()].line).to_lower()]
 	show_result(line, Color(1.0, 0.85, 0.3) if place == 1 else Color(1, 1, 1))
@@ -1087,6 +1170,21 @@ func _ui() -> void:
 	result.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	result.visible = false
 	slice.add_child(result)
+	rhud = RaceHud.new()
+	rhud.visible = false
+	slice.add_child(rhud)
+	shift_button = Button.new()
+	shift_button.text = "SHIFT ▲"
+	shift_button.add_theme_font_size_override("font_size", 26)
+	shift_button.custom_minimum_size = Vector2(150, 96)
+	shift_button.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	shift_button.offset_left = -75
+	shift_button.offset_right = 75
+	shift_button.offset_top = -230
+	shift_button.offset_bottom = -134
+	shift_button.focus_mode = Control.FOCUS_NONE
+	shift_button.visible = false
+	slice.add_child(shift_button)
 
 func show_result(text: String, c: Color) -> void:
 	result.text = text
@@ -1115,7 +1213,27 @@ func _update_hud(dt: float) -> void:
 			else:
 				lines.append("P%d / %d   GATE %d / %d   %s" % [position_now(), players_in.size() + 1, gate_i, gates.size(), fmt(time)])
 			lines.append("%.1f km to go" % (maxf(0.0, route.length - along) / 1000.0))
+	if state == "racing" and String(ev.kind) == "outrun" and not rivals.is_empty():
+		var gap: float = along - float(rivals[0].along)
+		lines.append("%s %d m  ·  %d m to break away" % ["LEAD" if gap >= 0.0 else "BEHIND", int(absf(gap)), int(OUTRUN_GAP)])
+	if state == "racing" and String(ev.kind) == "drag":
+		lines.append("GEAR %d · SHIFT near the red" % _gear)
 	hud.text = "\n".join(lines)
+	var car: RefCounted = slice.driving_car
+	var racing := (state == "racing" or state == "countdown") and car != null
+	rhud.visible = racing
+	shift_button.visible = racing and String(ev.kind) == "drag" and _gear < 6
+	if racing:
+		var d := { "speed": car.speed, "top": float(car.profile.get("max_speed", 30.0)), "throttle": slice.controls.move.y,
+			"nos": car.nos_tank, "has_nos": float(car.profile.get("nos", 0.0)) > 0.0, "boosting": car.boosting,
+			"place": position_now(), "cars": rivals.size() + players_in.size() + 1,
+			"lap": mini(int(along / maxf(route.length, 1.0) * int(ev.get("laps", 1))) + 1, int(ev.get("laps", 1))), "laps": int(ev.get("laps", 1)),
+			"lap_time": fmt(time), "best": "", "extra": career.sponsor_line() }
+		if String(ev.kind) == "drag":
+			d["gear"] = _gear
+		rhud.set_data(d, dt)
+		if state == "countdown":
+			rhud.show_banner(str(clampi(int(ceil(countdown - 0.5)), 1, 3)) if countdown > 0.5 else "GO")
 	heat_row.visible = heat.active()
 	if heat.active():
 		var evading := heat.unseen > 0.0

@@ -22,12 +22,19 @@ const SessionStore := preload("res://scripts/driving/drive_session_store.gd")
 const Materials := preload("res://scripts/city/materials.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 const PackVenue := preload("res://scripts/racing/pack_venue.gd")
+const RaceFx := preload("res://scripts/racing/race_fx.gd")
+const GarageKit := preload("res://scripts/garage/garage_kit.gd")
+const RaceHud := preload("res://scripts/racing/race_hud.gd")
+var rhud: Control   # race_hud.gd: tach, gear, shift light, NOS, position
+var fx: Node   # race_fx.gd: the NFSU2 night, the cars' lights and the speed pass (owner, Nov 28)
 const FLEET := "res://models/fleet/"
 const PROFILE := "user://profile.json"
 const RIVAL_FILES := ["muscle-car-lod.glb", "street-racer-lod.glb", "concept-gt.glb"]
 const RIVAL_NAMES := ["K. Voss", "Mara Lin", "D. Okafor"]
 ## the street racers (Neon Night Circuit)
 const STREET_NAMES := ["Ghost", "Vex", "Nightjar"]
+## the street crews drive the underground tuners (Nov 28)
+const STREET_FILES := ["kaiju-gt.glb", "nightfall-gt.glb", "phantom-fastback.glb"]
 
 var track_id := "nexus-speedway"
 ## the lobby's lap pick (0: the track's own); Track Pack tracks offer the board's range
@@ -64,6 +71,7 @@ var lights: Array = []
 var finish_panel: Control
 var _rng := RandomNumberGenerator.new()
 var _prize_paid := false
+var _hud_extra := ""
 ## shots and tests: the player's car drives itself like a rival
 var autopilot := false
 
@@ -85,6 +93,9 @@ func _ready() -> void:
 	svc.add_child(vp)
 	world = Node3D.new()
 	vp.add_child(world)
+	fx = RaceFx.new()
+	add_child(fx)
+	fx.make_overlay(self)   # over the 3D, under every HUD piece added below
 	# you race the car you last drove (drive_session.json), the tuner until then
 	var last: String = String(SessionStore.load_data().last_vehicle)
 	if last != "" and not Catalog.vehicle(last).is_empty():
@@ -93,7 +104,7 @@ func _ready() -> void:
 	if track.pack():
 		pass
 	elif track.street():
-		_night()
+		fx.night(world)
 		_build_streets()
 	else:
 		_environment()
@@ -136,9 +147,11 @@ func _ready() -> void:
 	hud.add_theme_constant_override("shadow_offset_x", 1)
 	hud.add_theme_constant_override("shadow_offset_y", 1)
 	add_child(hud)
+	rhud = RaceHud.new()
+	add_child(rhud)
 	board = Label.new()
-	board.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	board.position = Vector2(-230, 60)
+	# the running order on the left under the position (top right is the profile chip and the map)
+	board.position = Vector2(18, 218)
 	board.add_theme_font_size_override("font_size", 15)
 	board.modulate = Color(1.0, 1.0, 1.0)
 	board.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
@@ -386,7 +399,7 @@ func _build_streets() -> void:
 	var pave := Materials.pbr("brushed_concrete", Color(0.32, 0.31, 0.34), 3.0, 0.7)
 	var g := track.bounds(120.0)
 	_box(Vector3(g.size.x, 0.1, g.size.y), Vector3(g.get_center().x, -0.06, g.get_center().y), pave)
-	var asphalt := Materials.pbr("asphalt_02", Color(0.42, 0.42, 0.46), 4.0, 0.35)
+	var asphalt := RaceFx.wet(Materials.pbr("asphalt_02", Color(0.42, 0.42, 0.46), 4.0, 0.35))
 	var paint := _mat(Color(0.9, 0.9, 0.85), 0.5)
 	var barrier := Materials.pbr("concrete_floor", Color(0.7, 0.7, 0.68), 1.0, 0.8)
 	var stripe := [_mat(Color(0.85, 0.12, 0.1), 0.6), _mat(Color(0.92, 0.92, 0.9), 0.6)]
@@ -495,6 +508,12 @@ func _spawn_car(file: String, at: Transform3D, vehicle: String) -> RefCounted:
 	else:
 		push_warning("race: no model for %s (%s)" % [vehicle, path])
 		node = Node3D.new()
+	if vehicle != "" and file == String(Catalog.vehicle(vehicle).get("model", "")):
+		# your car races as you built it in the garage: paint, finish, body kit, wheels, underglow, decals
+		world.add_child(node)
+		var gs := GarageState.load_or_fresh()
+		GarageKit.apply(node, gs.installed(vehicle), String(Catalog.vehicle(vehicle).get("paint", "#808080")), gs.tune(vehicle))
+		world.remove_child(node)
 	StreetCar.face_forward(node)
 	StaticBatch.compact(node)
 	world.add_child(node)
@@ -552,6 +571,23 @@ func _grid() -> void:
 	cam_yaw = player.yaw()
 	_mount_rider()
 	_mud()
+	_dress_cars()
+
+## the cars' lamps, clear coat, underglow and tail streaks (race_fx.gd); rivals glow in neon on a street race, you in
+## your garage underglow (cyan when none is fitted)
+func _dress_cars() -> void:
+	var street := track.street()
+	for i in rivals.size():
+		fx.dress(world, rivals[i].sc, false, fx.neon(i) if street else Color(0, 0, 0, 0), String(rivals[i].entry.name))
+	var mine := Color(0, 0, 0, 0)
+	if street:
+		mine = Color(0.19, 0.89, 1.0)
+		var gs := GarageState.load_or_fresh()
+		var glow := String(gs.installed(vehicle_id).get("underglow", ""))
+		var it: Dictionary = Catalog.item(glow) if glow != "" else {}
+		if not it.is_empty() and it.has("look"):
+			mine = Color(String(it.look.get("color", "#30e3ff")))
+	fx.dress(world, player, true, mine)
 
 # --------------------------------------------------------------------------------------------- race classes
 ## the owner's racing direction (Nov 1): cars, motorcycles and off-road. The class is the vehicle you bring:
@@ -575,6 +611,8 @@ func _rival_files() -> Array:
 			return BIKE_RIVALS
 		"offroad":
 			return OFFROAD_RIVALS
+	if track.street():
+		return STREET_FILES
 	return RIVAL_FILES
 
 ## a rival rider's look: a civilian frame and face, seeded by the slot so the same rider turns up at the same track
@@ -967,12 +1005,15 @@ func _process(dt: float) -> void:
 				(l.material_override as StandardMaterial3D).emission = Color(0.1, 0.9, 0.2)
 				(l.material_override as StandardMaterial3D).emission_energy_multiplier = 3.0
 			race.start()
+			rhud.show_banner("GO")
 			# the owner's campaign draft: a rival's needle on the street, NOVA on the line (VEHICLES_005 / 004)
 			if _barks == null:
 				_barks = preload("res://scripts/cinema/barks.gd").new()
 				add_child(_barks)
 			_barks.say("VEHICLES_005" if track.street() else "VEHICLES_004")
 		hud.text = "GET READY" if countdown > 0.5 else "GO"
+		hud.visible = false
+		rhud.show_banner(str(clampi(int(ceil(countdown)), 1, 3)) if countdown > 0.0 else "GO")
 		_place_camera(dt)
 		return
 	# the player's car
@@ -1052,6 +1093,7 @@ func _process(dt: float) -> void:
 	if room and not was_done and float(me.finished_at) >= 0.0:
 		room.send("fin", { "t": snappedf(float(me.finished_at), 0.01) })
 	var place := race.position_of(me)
+	hud.visible = false
 	hud.text = "P%d / %d   LAP %d / %d   %s\n%d km/h%s" % [place, race.entries.size(), mini(me.laps + 1, race.laps_to_go), race.laps_to_go, _fmt(race.time - me.lap_start), int(absf(player.speed) * 3.6), ("   best " + _fmt(me.best_lap)) if me.best_lap > 0.0 else ""]
 	if track.pack():
 		# the owner's checkpoints passed this lap, and the distance left in the race
@@ -1064,6 +1106,11 @@ func _process(dt: float) -> void:
 		if race.finish_frac < 1.0:
 			left = maxf(0.0, race.finish_frac * track.length - d_now)
 		hud.text += "   CP %d / %d   %.1f km to go" % [cp, _cp.size(), left / 1000.0]
+		_hud_extra = "CP %d/%d · %.1f KM TO GO" % [cp, _cp.size(), left / 1000.0]
+	rhud.set_data({ "speed": player.speed, "top": float(player.profile.get("max_speed", 30.0)), "throttle": throttle,
+		"nos": player.nos_tank, "has_nos": float(player.profile.get("nos", 0.0)) > 0.0, "boosting": player.boosting,
+		"place": place, "cars": race.entries.size(), "lap": mini(me.laps + 1, race.laps_to_go), "laps": race.laps_to_go,
+		"lap_time": _fmt(race.time - me.lap_start), "best": _fmt(me.best_lap) if me.best_lap > 0.0 else "", "extra": _hud_extra }, dt)
 	var lines: Array = []
 	var i := 1
 	for e in race.order():
@@ -1160,6 +1207,8 @@ func _place_camera(dt: float) -> void:
 	var vs := get_viewport_rect().size
 	cam.keep_aspect = Camera3D.KEEP_WIDTH if vs.y > vs.x else Camera3D.KEEP_HEIGHT
 	cam.fov = 78.0 if vs.y > vs.x else 62.0
+	if fx and player:
+		fx.step(minf(dt, 0.05), cam, player)
 
 static func _fmt(t: float) -> String:
 	if t <= 0.0:
