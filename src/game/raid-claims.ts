@@ -9,7 +9,7 @@ import { claimDungeonClear } from "./dungeon-claims";
 import { RAID_TIERS, recordTierClear, tierById, tierUnlocked } from "./difficulty-ladder";
 import { CHALLENGE_RAID_MULT } from "./activity-payouts";
 import { HOLLOW_STAR_ID, RAID_VARIANTS, canClaimHollowStarTier, claimHollowStarTierClear, collectHollowStarEncounters, hollowStarTierUnlocked, type RaidVariant } from "./hollow-star-raid";
-import { claimEncounters, clearedStages, lockedOut, markCleared, raidRoster } from "./raid-lockout";
+import { attuneBonus, isAttuned, claimEncounters, clearedStages, lockedOut, markCleared, raidRoster } from "./raid-lockout";
 
 type P = PlayerProgression;
 export const raidTierUnlocked = (p: Pick<P, "earnedRewards" | "dungeonClears">, raidId: string, tierId: string) =>
@@ -28,7 +28,7 @@ export function collectRaidEncounters(p: P, raidId: string, variant: RaidVariant
 }
 
 /** Claim a finished run on a tier: every encounter not yet cleared this week pays and rolls, the raid is locked until Monday, the tier is recorded. */
-export function claimRaidTierClear(p: P, raidId: string, variant: RaidVariant, secretsFound: readonly string[], tierId: string, challenge = false, now = Date.now()): P {
+function claimRaidTierClearBase(p: P, raidId: string, variant: RaidVariant, secretsFound: readonly string[], tierId: string, challenge = false, now = Date.now()): P {
   if (raidId === HOLLOW_STAR_ID) return claimHollowStarTierClear(p, variant, secretsFound, tierId, challenge, now);
   if (!canClaimRaidTier(p, raidId, tierId, now)) return p;
   const tier = tierById("raid", tierId), def = DUNGEONS.find((d) => d.id === raidId);
@@ -41,5 +41,14 @@ export function claimRaidTierClear(p: P, raidId: string, variant: RaidVariant, s
     materials: { ...next.materials, anomalyCarbon: (next.materials.anomalyCarbon ?? 0) + 2 * tier.rank },
   };
   return recordTierClear(markCleared(next, tierId, now, raidId), raidId, tier.id);
+}
+
+export { attuneKey, isAttuned, attuneRaid, attuneBonus } from "./raid-lockout";
+
+/** Claim a finished run on a tier. An attuned run (approach cleared this week on this tier) pays the attunement bonus once on top. */
+export function claimRaidTierClear(p: P, raidId: string, variant: RaidVariant, secretsFound: readonly string[], tierId: string, challenge = false, now = Date.now()): P {
+  const next = claimRaidTierClearBase(p, raidId, variant, secretsFound, tierId, challenge, now);
+  if (next === p || !isAttuned(p, raidId, tierId, now)) return next;
+  return { ...next, fractureShards: next.fractureShards + attuneBonus(tierId) };
 }
 export { RAID_TIERS, clearedStages };

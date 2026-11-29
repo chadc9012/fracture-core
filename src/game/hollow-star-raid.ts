@@ -15,7 +15,7 @@ import { canClaimDungeon, claimDungeonClear, dungeonClaimKey } from "./dungeon-c
 import { gameTick } from "./quests";
 import { CHALLENGE_RAID_MULT } from "./activity-payouts";
 import { RAID_TIERS, recordTierClear, tierById, tierUnlocked } from "./difficulty-ladder";
-import { RAID_STAGE_IDS, claimEncounters, lockedOut, markCleared } from "./raid-lockout";
+import { RAID_STAGE_IDS, attuneBonus, claimEncounters, isAttuned, lockedOut, markCleared } from "./raid-lockout";
 import type { GearItem } from "./inventory";
 
 export { HOLLOW_STAR, HOLLOW_STAR_ID };
@@ -215,7 +215,7 @@ export const ASTRAVORE_SCENARIO_ID = "astravore";
 /** Killing Astravore in the world (the unique-scenario fight, scenario-encounters.ts) pays the raid's own extras on top of its
  * signature gear: Starbreaker, the blueprint and the regalia on the first kill, a smaller repeat payout after. Call it once per
  * confirmed kill (the reward plan already guarantees one call per run id). */
-export function applyAstravoreKill(p: PlayerProgression, now = Date.now(), tierId: string = RAID_TIERS[0]!.id): { progress: PlayerProgression; firstKill: boolean } {
+function applyAstravoreKillBase(p: PlayerProgression, now = Date.now(), tierId: string = RAID_TIERS[0]!.id): { progress: PlayerProgression; firstKill: boolean } {
   // a harder tier pays its own encounters; one the player has not opened counts as Normal
   const tier = tierById("raid", tierId);
   if (tier.rank > 0 && hollowStarTierUnlocked(p, tier.id)) return { progress: claimHollowStarTierClear(p, "STANDARD", [], tier.id, false, now), firstKill: false };
@@ -236,4 +236,12 @@ export function applyAstravoreKill(p: PlayerProgression, now = Date.now(), tierI
     dungeonClears: { ...p.dungeonClears, [HOLLOW_STAR_ID]: (p.dungeonClears[HOLLOW_STAR_ID] ?? 0) + 1 },
   };
   return { progress: gameTick(recordTierClear(kept, HOLLOW_STAR_ID, RAID_TIERS[0]!.id), { type: "DUNGEON_CLEARED", dungeonId: HOLLOW_STAR_ID }), firstKill };
+}
+
+/** Astravore's live kill; an attuned run (approach trial cleared this week on this tier) adds the attunement bonus once on top of what the kill paid. */
+export function applyAstravoreKill(p: PlayerProgression, now = Date.now(), tierId: string = RAID_TIERS[0]!.id): { progress: PlayerProgression; firstKill: boolean } {
+  const r = applyAstravoreKillBase(p, now, tierId);
+  const tier = tierById("raid", tierId).id;
+  if (r.progress === p || !isAttuned(p, HOLLOW_STAR_ID, tier, now)) return r;
+  return { ...r, progress: { ...r.progress, fractureShards: r.progress.fractureShards + attuneBonus(tier) } };
 }

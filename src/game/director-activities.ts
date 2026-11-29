@@ -13,6 +13,7 @@ import { thalassiaElevator } from "./travel";
 import type { PlayerProgression } from "./progression";
 import { PAYOUTS } from "./activity-payouts";
 import { parseStrikeRun, strikeRank, strikeSiteById } from "./strike-sites";
+import { parseTrialRun, raidTrialById, trialRank } from "./raid-trials";
 import { PARKOUR_NAME, PUZZLE_NAME, TRIAL_COUNTS, trialDifficulty, trialOf } from "./descent-trials";
 import { rankPayMult } from "./dungeon-rewards";
 import { setForRegion } from "./armor-sets";
@@ -59,6 +60,8 @@ export const nodesFor = (dest: DestinationId) => MAP_NODES.filter((n) => n.desti
 export function launchGate(dungeonId: string, now: number): FractureGate | null {
   const run = parseStrikeRun(dungeonId); // a playable strike, `<strike>@<tier>`: a gate made for it at the tier's rank
   if (run) { const s = strikeSiteById(run.strikeId)!, day = dayOf(now); return { id: `${s.id}@${run.tierId}:${day}`, dungeonId: s.id, day, x: 0, z: 0, y: 0, shownRank: strikeRank(run.tierId), trueRank: strikeRank(run.tierId), sealed: true }; }
+  const tr = parseTrialRun(dungeonId); // a raid approach, `<approach>@<tier>`
+  if (tr) { const s = raidTrialById(tr.trialId)!, day = dayOf(now); return { id: `${s.id}@${tr.tierId}:${day}`, dungeonId: s.id, day, x: 0, z: 0, y: 0, shownRank: trialRank(tr.tierId), trueRank: trialRank(tr.tierId), sealed: true }; }
   const d = SIGNATURE_DUNGEONS.find((x) => x.id === dungeonId);
   if (!d) return null;
   const today = gatesForDay(now).find((g) => g.dungeonId === dungeonId);

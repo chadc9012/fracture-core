@@ -114,6 +114,91 @@ func progress() -> float:
 func busy() -> bool:
 	return current() != ""
 
+## --- captured clips (move_clips.gd): sampled straight onto the skeleton under the stance and action channels, over the
+## AnimationPlayer's walk / run / idle (which keeps running underneath: bones a clip lacks stay as it leaves them). One
+## playing, the one it replaced fading out under it.
+var _mo := { "name": "", "anim": null, "t": 0.0, "speed": 1.0, "w": 0.0, "want": 0.0, "fade": 0.18, "bones": [] }
+var _mo_prev := {}
+
+## plays `anim` (a MoveClips.clip) as `name`; the same name already playing only takes the new speed
+func mocap(name: String, anim: Animation, speed := 1.0, fade := 0.18, from := 0.0) -> void:
+	if anim == null:
+		return
+	if name == String(_mo.name) and float(_mo.want) > 0.0:
+		_mo.speed = speed
+		return
+	if String(_mo.name) != "" and float(_mo.w) > 0.02:
+		_mo_prev = _mo.duplicate()
+	else:
+		_mo_prev = {}
+	var sk := _sk()
+	var bones: Array = []
+	for t in anim.get_track_count():
+		bones.append(sk.find_bone(String(anim.track_get_path(t))) if sk else -1)
+	_mo = { "name": name, "anim": anim, "t": from, "speed": speed, "w": 0.0,
+		"want": 1.0, "fade": maxf(fade, 0.0), "bones": bones }
+	if fade <= 0.0:
+		_mo.w = 1.0
+
+func mocap_stop(fade := 0.18) -> void:
+	_mo.want = 0.0
+	_mo.fade = fade
+	if fade <= 0.0:
+		_mo.w = 0.0
+		_mo.name = ""
+
+func mocap_speed(speed: float) -> void:
+	_mo.speed = speed
+
+## the captured clip playing ("" when none)
+func mocap_name() -> String:
+	return String(_mo.name) if float(_mo.want) > 0.0 else ""
+
+func _mocap_step(sk: Skeleton3D, c: Dictionary, dt: float, fading_in: bool) -> bool:
+	var a: Animation = c.anim
+	if a == null:
+		return false
+	var f := float(c.fade)
+	if fading_in:
+		c.w = move_toward(float(c.w), float(c.want), dt / f) if f > 0.0 else float(c.want)
+	var t := float(c.t) + dt * float(c.speed)
+	if a.loop_mode == Animation.LOOP_NONE:
+		t = minf(t, a.length)
+	else:
+		t = fposmod(t, maxf(a.length, 1e-3))
+	c.t = t
+	var w := float(c.w)
+	if w <= 0.0:
+		return float(c.want) > 0.0
+	var bones: Array = c.bones
+	for i in a.get_track_count():
+		var b := int(bones[i])
+		if b < 0:
+			continue
+		if a.track_get_type(i) == Animation.TYPE_ROTATION_3D:
+			_set_rot(sk, b, a.rotation_track_interpolate(i, t), w)
+		else:
+			var at := a.position_track_interpolate(i, t)
+			var base := sk.get_bone_pose_position(b)
+			# the slide's track keeps only the hips' height: its x / z stay the walk's
+			var to := Vector3(base.x, at.y, base.z) if absf(at.x) < 1e-6 and absf(at.z) < 1e-6 else at
+			sk.set_bone_pose_position(b, base.lerp(to, w))
+	return true
+
+func _mocap_apply(sk: Skeleton3D, dt: float) -> void:
+	if not _mo_prev.is_empty():
+		# the clip being replaced keeps playing at full weight under the new one until it is in
+		_mo_prev.w = float(_mo_prev.w) if float(_mo.w) < 1.0 else 0.0
+		_mocap_step(sk, _mo_prev, dt, false)
+		if float(_mo.w) >= 1.0:
+			_mo_prev = {}
+	if String(_mo.name) == "":
+		return
+	_mocap_step(sk, _mo, dt, true)
+	if float(_mo.want) <= 0.0 and float(_mo.w) <= 0.0:
+		_mo.name = ""
+		_mo.anim = null
+
 func _process_modification_with_delta(delta: float) -> void:
 	if manual:
 		return
@@ -128,6 +213,7 @@ func apply(dt: float) -> void:
 	var sk := _sk()
 	if not sk or not _built:
 		return
+	_mocap_apply(sk, dt)
 	for key in ["stance", "action"]:
 		var c: Dictionary = _ch[key]
 		if String(c.name) == "":

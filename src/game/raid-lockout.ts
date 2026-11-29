@@ -125,3 +125,12 @@ export function claimEncounters<P extends Save>(p: P, tierId: string, stageIds?:
   return { progression: cur, stages, paid, drops, parts };
 }
 export { RAID_TIERS };
+
+/** the week's approach-trial attunement for a raid on a tier (an approach clear records it; the raid's claim on that tier pays for it) */
+export const attuneKey = (raidId: string, tierId: string, now: number) => `raid-attune:${raidId}:${tierId}:${weekKey(now)}`;
+export const isAttuned = (p: { earnedRewards: readonly string[] }, raidId: string, tierId: string, now = Date.now()) => p.earnedRewards.includes(attuneKey(raidId, tierId, now));
+export const attuneRaid = <T extends { earnedRewards: readonly string[] }>(p: T, raidId: string, tierId: string, now = Date.now()): T =>
+  isAttuned(p, raidId, tierId, now) ? p : { ...p, earnedRewards: [...p.earnedRewards, attuneKey(raidId, tierId, now)] };
+/** shards an attuned clear adds on top of the raid's own pay */
+export const attuneBonus = (tierId: string) => 6 * (1 + (RAID_TIERS.find((x) => x.id === tierId)?.rank ?? 0));
+
