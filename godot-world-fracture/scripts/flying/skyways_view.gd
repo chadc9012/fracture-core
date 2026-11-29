@@ -42,6 +42,9 @@ const CRAFT := {
 	"corsair-speedboat": { "name": "Corsair Speedboat", "kind": "BOAT", "poi": "seaport:nexus", "length": 12.0, "model": "craft/corsair-speedboat.glb" },
 	"leviathan-yacht": { "name": "Leviathan Yacht", "kind": "BOAT", "poi": "seaport:nexus", "length": 45.0, "model": "craft/leviathan-yacht.glb" },
 	"abyssal-carrier": { "name": "Abyssal Carrier", "kind": "BOAT", "poi": "seaport:nexus", "length": 60.0, "model": "craft/abyssal-carrier.glb" },
+	# Nov 28 (owner: "i want more weapons and armor and vehicles"): from Meshy, fitted by tools/fit_meshy_vehicle.py
+	"wraith-ah9": { "name": "Wraith AH-9", "kind": "HELI", "poi": "nexus-airport", "length": 14.0, "model": "craft/wraith-ah9.glb" },
+	"aurora-superyacht": { "name": "Aurora Superyacht", "kind": "BOAT", "poi": "seaport:nexus", "length": 40.0, "model": "craft/aurora-superyacht.glb" },
 	"deepfin-explorer": { "name": "Deepfin Explorer", "kind": "SUB", "poi": "seaport:nexus", "length": 10.0, "model": "craft/deepfin-explorer.glb" },
 }
 

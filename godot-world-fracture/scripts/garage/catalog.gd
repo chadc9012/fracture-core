@@ -30,6 +30,9 @@ const VEHICLES := [
 ## the showroom row; the rows marked `street` in SHOWROOM_CATS also run in traffic and park on the street — the rest
 ## (hyper, super, sports, bikes, military) are only ever yours by buying them.
 const SHOWROOM := [
+	# Nov 28 (owner: "i want more weapons and armor and vehicles"): a mid-engine hypercar from Meshy, fitted by
+	# tools/fit_meshy_vehicle.py
+	{ "id": "nocturne-x", "name": "Nocturne X", "cat": "hyper", "cls": "super", "price": 32000, "model": "res://models/fleet/showroom/nocturne-x.glb", "stats": { "speed": 98, "accel": 96, "handling": 85, "armor": 12 } },
 	{ "id": "void-chaser", "name": "Void Chaser", "cat": "hyper", "cls": "super", "price": 30000, "model": "res://models/fleet/showroom/void-chaser.glb", "stats": { "speed": 97, "accel": 95, "handling": 84, "armor": 12 } },
 	{ "id": "zenith-v12", "name": "Zenith V12", "cat": "hyper", "cls": "super", "price": 28000, "model": "res://models/fleet/showroom/zenith-v12.glb", "stats": { "speed": 96, "accel": 94, "handling": 82, "armor": 12 } },
 	{ "id": "eclipse-gtr", "name": "Eclipse GT-R", "cat": "hyper", "cls": "super", "price": 27000, "model": "res://models/fleet/showroom/eclipse-gtr.glb", "stats": { "speed": 95, "accel": 94, "handling": 83, "armor": 12 } },

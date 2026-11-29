@@ -81,6 +81,7 @@ const AIRCRAFT := {
 	"solara-falcon": { "name": "Solara Falcon", "price": 20000, "model": "craft/solara-falcon.glb" },
 	"thunderbolt-a7": { "name": "Thunderbolt A-7", "price": 22000, "model": "craft/thunderbolt-a7.glb" },
 	"void-skimmer": { "name": "Void-Skimmer Prototype", "price": 30000 },
+	"wraith-ah9": { "name": "Wraith AH-9", "price": 12000, "model": "craft/wraith-ah9.glb" },
 }
 ## where weapons may be out: the airstrip (apron, taxiways, runway) and inside a hangar you own; never landside, in the
 ## terminal, the shops or the gate lounges
