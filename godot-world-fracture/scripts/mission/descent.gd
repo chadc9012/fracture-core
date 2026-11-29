@@ -70,6 +70,14 @@ var world_id := ""
 ## Only the Wastelands: the script's fights there are raiders (Mission 44's gate road, the army's raider camps and the
 ## warlord's war-machine, R03 / R06); Ember's are the Choir and the foundry guard, the Crystal Badlands' the Ascendancy
 const RAIDER_LANDS := ["wastelands"]
+## the Wastelands' kills chapters end on the raider captain (enemies.gd "captain"): he comes out four kills from the end
+## and the chapter waits for him
+var _captain: RefCounted = null
+var _captain_out := false
+
+func _captain_alive() -> bool:
+	return _captain != null and _captain.state != Enemies.State.DOWN and _captain.target.alive()
+
 func _who(t: String) -> String:
 	if world_id not in RAIDER_LANDS:
 		return t
@@ -345,6 +353,8 @@ func _begin(id: String) -> void:
 	if String(quest.world) != world_id:
 		_travel(String(quest.world), String(quest.start))
 	controls.toast("%s · %s" % [String(quest.id).to_upper(), quest.title])
+	_captain = null
+	_captain_out = false
 	if id == "fd-02":
 		# Mara's crash-site line, recorded (audio/voices)
 		Sound.voice("mara-crash-site")
@@ -425,7 +435,7 @@ func _on_kill(_t: Variant) -> void:
 		return
 	if quest.kind == "kills":
 		progress.kills = int(progress.kills) + 1
-		if int(progress.kills) >= int(quest.amount):
+		if int(progress.kills) >= int(quest.amount) and not _captain_alive():
 			_complete()
 	_refresh()
 
@@ -628,7 +638,15 @@ func _process(dt: float) -> void:
 		"kills":
 			# patrols come out of the trees two at a time until the count is met
 			_spawn_t -= dt
-			if _spawn_t <= 0.0 and _alive() < 2 and int(progress.kills) + _alive() < int(quest.amount) + 1:
+			if world_id in RAIDER_LANDS and not _captain_out and int(progress.kills) >= int(quest.amount) - 4:
+				_captain_out = true
+				var a := _rng.randf() * TAU
+				_captain = enemies.spawn("captain", _on_ground(operator.position + Vector3(cos(a), 0, sin(a)) * 30.0))
+				_captain.state = Enemies.State.ALERT
+				_captain.timer = 0.3
+				controls.toast("The raider captain is coming for you")
+				_refresh()
+			elif _spawn_t <= 0.0 and _alive() < 2 and int(progress.kills) + _alive() < int(quest.amount) + 1:
 				_spawn_patrol(_rng.randf() < 0.75)
 				_spawn_t = 6.0
 		"trace":
