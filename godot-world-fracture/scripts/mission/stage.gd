@@ -35,7 +35,7 @@ const ROOMS := ["zero_point", "choir_hall", "witness_vault", "astryan_hall", "co
 const SKY := ["void"]
 
 ## who speaks without a body in the scene (a radio, a broadcast, a voice in the dark): the camera holds the set
-const VOICES := ["MILITARY RADIO", "UNKNOWN VOICE", "GLOBAL BROADCAST", "ARCHIVE RECORDING", "MEMORY", "ENGINE VOICE", "COUNCILLOR", "CHOIR VOICE", "THE ECHO", "SEVENTH PROTOCOL", "RADIO FREE NEXUS",
+const VOICES := ["MILITARY RADIO", "UNKNOWN VOICE", "GLOBAL BROADCAST", "ARCHIVE RECORDING", "MEMORY", "ENGINE VOICE", "COUNCILLOR", "CHOIR VOICE", "SEVENTH PROTOCOL", "RADIO FREE NEXUS",
 	# the unique encounters (tools/campaign/unique/encounters.py): the narrator, logs, transmissions and recordings
 	"NARRATOR", "FORTRESS RECORDING", "ANCHOR CONTINUITY RECORD", "THALASSIAN ARCHIVE", "SURVEY LOG", "UNKNOWN WOMAN (TRANSMISSION)",
 	"UNKNOWN MAN (TRANSMISSION)", "SERIK VALE (RECORDING)", "RESEARCH DIRECTOR (RECORDING)", "RESEARCHER (RECORDING)", "ELIAN (RECORDING)"]
@@ -75,6 +75,8 @@ const EXTRAS := {
 	"TUROG (MEMORY)": ["npc-leather", "male", "heavy", 1.0], "UNBOUND ELDER": ["npc-elder", "female", "slim", 1.0],
 	# the First War's legends as whole Meshy bodies (Nov 28, docs/story/first-war), rigged in Meshy with walk and run
 	"VEILED SOVEREIGN": ["", "female", "slim", 1.0, "veiled-sovereign"],
+	# the First Consciousness: silver locks and beard, white and gold robes, a warm gold light about him (_person)
+	"THE ECHO": ["", "male", "athletic", 1.0, "echo-before-names"],
 }
 
 ## the look a speaker wears: their people.gd row when they have one, else their EXTRAS row (a civilian for anyone else)
@@ -1645,6 +1647,13 @@ func _person(s: String, at: Vector3) -> Node3D:
 		b.rig.rotation = Vector3(-PI * 0.5, yaw_of(90.0), 0)
 	if s in HOLO:
 		_holo(b, Color(0.35, 0.8, 1.0))
+	if s == "THE ECHO":
+		var glow := OmniLight3D.new()
+		glow.light_color = Color(1.0, 0.82, 0.45)
+		glow.light_energy = 1.6
+		glow.omni_range = 5.0
+		b.add_child(glow)
+		glow.position = Vector3(0, 1.4, 0.8)
 	b.set_meta("who", s)
 	return b
 
