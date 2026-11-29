@@ -8,7 +8,7 @@ extends SceneTree
 const Rig := preload("res://scripts/character/character_rig.gd")
 const Catalog := preload("res://scripts/character/catalog.gd")
 const Store := preload("res://scripts/character/character_store.gd")
-const SETS := ["nexus-enforcer", "neon-ghost", "obsidian-titan", "crimson-ronin", "verdant-warden", "frostwrought-aegis", "cinder-vanguard", "desert-viper", "void-serpent"]
+const SETS := ["nexus-enforcer", "neon-ghost", "obsidian-titan", "crimson-ronin", "verdant-warden", "frostwrought-aegis", "cinder-vanguard", "desert-viper", "void-serpent", "titan-bulwark", "ghost-recon", "solar-sentinel"]
 
 var fails := 0
 
