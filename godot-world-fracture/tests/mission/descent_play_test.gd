@@ -74,6 +74,10 @@ func _round(from: Vector3, to: Vector3) -> Vector2:
 		var best_c := b
 		var best_len := INF
 		for c: Vector2 in [Vector2(lo.x - 1.2, lo.y - 1.2), Vector2(hi.x + 1.2, lo.y - 1.2), Vector2(lo.x - 1.2, hi.y + 1.2), Vector2(hi.x + 1.2, hi.y + 1.2)]:
+			# the corner it stands on is no way round: the walk aimed at its own feet and stalled there (a checkpoint
+			# respawn beside the Verdant Forest's spires, Nov 28)
+			if a.distance_to(c) < 1.5:
+				continue
 			# a corner it can walk straight to
 			var blocked := false
 			for k in 9:
@@ -372,11 +376,13 @@ func _ready() -> void:
 		d.cutscene._end()
 	# the Warden: shot through the gunplay path until it falls
 	var bt := 0.0
+	var seen := [0, 0]     # frames with / without a line on the Warden, for the failure line
 	while d.boss and not d.boss.rules.dead and bt < 400.0:
 		# the middle of its hit box, and only with a clear line: with the core or a building between them the whole
 		# bag went into the wall (Nov 23: 568 shots, Vyrak untouched) — a player steps round, so the test circles
 		var to: Vector3 = d.boss.target.box.get_center() if d.boss.target else d.boss.position + Vector3(0, 2.0, 0)
 		var sees: bool = d.enemies._clear(d.operator.position + Vector3(0, 1.5, 0), to)
+		seen[0 if sees else 1] += 1
 		# aim first (the stick walks where the camera looks), close in past 24 m
 		if not sees:
 			# no line: walk round whatever is between (the core, a tower) towards it, the way _walk_to does — the old
@@ -409,6 +415,19 @@ func _ready() -> void:
 	d.controls.fire = false
 	if d.boss and not d.boss.rules.dead:
 		print("     Warden hull %s, %.0f m off, operator at %s, guns %s, shots %d hits %d, deaths %d" % [str(d.boss.rules.get("hull")), d.boss.position.distance_to(d.operator.position), str(d.operator.position.round()), str(d.gunplay.guns.map(func(g): return "%s %d/%d" % [g.frame, g.mag, g.reserve])), d.gunplay.shots_fired, d.gunplay.hits_landed, d.enemies.deaths])
+		# what a shot from here meets first: the muzzle, the box that stops it, the boss box
+		var m: Vector3 = d.gunplay.muzzle()
+		var aim: Vector3 = d.boss.target.box.get_center() if d.boss.target else d.boss.position
+		var dir := (aim - m).normalized()
+		var best := INF
+		var bi := -1
+		for i in d.gunplay.obstacles.size():
+			var p: Variant = d.gunplay.obstacles[i].intersects_ray(m, dir)
+			if p != null and m.distance_to(p) < best:
+				best = m.distance_to(p)
+				bi = i
+		print("     line on the Warden %d frames, none %d" % [seen[0], seen[1]])
+		print("     muzzle %s (eye %s), boss box %s at %.1f m, first obstacle #%d %s at %.1f m" % [str(m), str(d.operator.eye()), str(d.boss.target.box if d.boss.target else null), m.distance_to(aim), bi, str(d.gunplay.obstacles[bi]) if bi >= 0 else "-", best])
 	ok(d.boss != null and d.boss.rules.dead, "the Lockdown Warden broken (%.0f s)" % bt)
 	for i in 10:
 		await get_tree().process_frame
