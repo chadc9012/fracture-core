@@ -1464,7 +1464,20 @@ func _build_trees() -> void:
 		else:
 			# the region's species mix (oak, cherry, baobab, bamboo, alien flora); the conifers take what is left
 			var pines := Flora.plant(self, trees)
-			Flora.roots(self, trees)
+			# the deserts keep their baobabs and palms but grow no pines in the sand (a lone green pine stood in the
+			# Wastelands sandstorm, Nov 28 "clean up those scenes"); the root flares go only under the trees that stand
+			if map_id in ["wastelands", "horizon-gate", "solara"] and not pines.is_empty():
+				var gone := {}
+				for t in pines:
+					gone[t.origin] = true
+				var standing: Array[Transform3D] = []
+				for t in trees:
+					if not gone.has(t.origin):
+						standing.append(t)
+				pines = [] as Array[Transform3D]
+				Flora.roots(self, standing)
+			else:
+				Flora.roots(self, trees)
 			if not pines.is_empty():
 				# the Meshy pine near, its leaf cards beyond (Flora.tree_lods; the 1k / 340-triangle remeshes read as
 				# grey shards, so the far trees are the pine's own rendered silhouette on crossed cards)
@@ -2624,7 +2637,74 @@ func _add_road_net(id: String) -> void:
 	if extra.is_empty():
 		return
 	m = m.duplicate()
-	m.roads = (m.get("roads", []) as Array) + extra
+	m.roads = (m.get("roads", []) as Array) + _off_existing(m.get("roads", []), extra)
+
+## The generated roads (gen_road_net.gd) sometimes run right beside a road the map already has, leaving two ribbons with
+## a strip of grass and a green spike between them (the Verdant trail, Nov 28 "clean up those scenes"): a generated
+## road keeps only the stretches that are off the existing roads, plus the one segment that joins each stretch on.
+## Highways are left whole (they ride their own deck). Map units are metres.
+static func _off_existing(roads: Array, extra: Array) -> Array:
+	var grid := {}
+	for r in roads:
+		var pts: Array = r.get("pts", [])
+		var hw := float(r.get("w", 4.0)) * 0.5
+		for i in pts.size() - 1:
+			var a := Vector2(pts[i][0], pts[i][1])
+			var b := Vector2(pts[i + 1][0], pts[i + 1][1])
+			for gj in range(floori((minf(a.y, b.y) - hw) / 32.0), floori((maxf(a.y, b.y) + hw) / 32.0) + 1):
+				for gi in range(floori((minf(a.x, b.x) - hw) / 32.0), floori((maxf(a.x, b.x) + hw) / 32.0) + 1):
+					var key := Vector2i(gi, gj)
+					if not grid.has(key):
+						grid[key] = []
+					grid[key].append([a, b, hw])
+	var near := func(q: Vector2, reach: float) -> bool:
+		for gj in range(-1, 2):
+			for gi in range(-1, 2):
+				for sg in grid.get(Vector2i(floori(q.x / 32.0) + gi, floori(q.y / 32.0) + gj), []):
+					var a: Vector2 = sg[0]
+					var ab: Vector2 = sg[1] - a
+					var t := 0.0 if ab.length_squared() < 0.001 else clampf((q - a).dot(ab) / ab.length_squared(), 0.0, 1.0)
+					if q.distance_to(a + ab * t) < float(sg[2]) + reach:
+						return true
+		return false
+	var out := []
+	for r in extra:
+		if String(r.get("cls", "")) == "highway":
+			out.append(r)
+			continue
+		var pts: Array = r.get("pts", [])
+		var reach := float(r.get("w", 4.0)) * 0.5 + 3.0
+		# walk the road every 4 m; a point is "on" an existing road when its ribbon would touch one
+		var dense: Array = []
+		for i in pts.size() - 1:
+			var a := Vector2(pts[i][0], pts[i][1])
+			var b := Vector2(pts[i + 1][0], pts[i + 1][1])
+			var n := maxi(1, ceili(a.distance_to(b) / 4.0))
+			for k in n:
+				dense.append(a.lerp(b, float(k) / n))
+		if pts.size() > 0:
+			dense.append(Vector2(pts[-1][0], pts[-1][1]))
+		var on: Array[bool] = []
+		for q in dense:
+			on.append(near.call(q, reach))
+		var run: Array = []
+		for i in dense.size():
+			# keep a point that is off the roads, or that joins a kept neighbour on (so the stretch meets the road)
+			var keep := not on[i] or (i > 0 and not on[i - 1]) or (i + 1 < dense.size() and not on[i + 1])
+			if keep:
+				run.append([dense[i].x, dense[i].y])
+			elif run.size() >= 2:
+				var piece: Dictionary = r.duplicate()
+				piece.pts = run
+				out.append(piece)
+				run = []
+			else:
+				run = []
+		if run.size() >= 2:
+			var piece2: Dictionary = r.duplicate()
+			piece2.pts = run
+			out.append(piece2)
+	return out
 
 ## the highways (exported and generated): a deck that rides the ground but never dips with it — dips and water are
 ## crossed on fill (retaining walls) or a bridge (piers), never in a cutting — with jersey barriers, lane paint, a

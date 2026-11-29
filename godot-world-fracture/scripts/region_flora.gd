@@ -100,7 +100,7 @@ static func tree_lods(kind: String, height: float) -> Array:
 		return []
 	_matte_cards(cards)
 	_sway(full, height)
-	_sway(cards, height)
+	_sway(cards, height, true)
 	return [[full, Phone.tree_detail_range()], [cards, 900.0]]
 
 ## Trees in the wind (owner, Nov 28 "Add wind a breeze"): the Meshy tree's own materials become a shader that leans the
@@ -109,7 +109,7 @@ static func tree_lods(kind: String, height: float) -> Array:
 const WeatherRules := preload("res://scripts/world/weather.gd")
 static var _sway_shaders := {}
 
-static func _sway(mesh: Mesh, height: float) -> void:
+static func _sway(mesh: Mesh, height: float, cards := false) -> void:
 	if mesh == null or mesh.has_meta("sway"):
 		return
 	mesh.set_meta("sway", true)
@@ -144,6 +144,7 @@ static func _sway(mesh: Mesh, height: float) -> void:
 		sm.set_shader_parameter("spec", m.metallic_specular)
 		sm.set_shader_parameter("scissor", m.alpha_scissor_threshold if m.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR else 0.5)
 		sm.set_shader_parameter("tree_h", height)
+		sm.set_shader_parameter("cards", cards)
 		mesh.surface_set_material(i, sm)
 
 static func _sway_shader(cut: bool, two_sided: bool) -> Shader:
@@ -169,7 +170,13 @@ uniform sampler2D metal_tex : hint_default_white, filter_linear_mipmap, repeat_e
 uniform vec4 metal_chan = vec4(1.0, 0.0, 0.0, 0.0);
 uniform float scissor = 0.5;
 uniform float tree_h = 10.0;
+// leaf cards (tools/tree_cards.py): the horizontal crown card samples the atlas's lower half (glTF flips V). Seen from
+// below or edge-on it read as black sheets through the forest (Nov 28 "clean up those scenes"): it shows only to a
+// camera looking down on it.
+uniform bool cards = false;
+varying vec3 wpos;
 void vertex() {
+	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	float sc = length(MODEL_MATRIX[1].xyz);
 	float h = clamp(VERTEX.y / tree_h, 0.0, 1.3);
 	vec2 push = wind_push(MODEL_MATRIX[3].xyz, h, tree_h * sc);
@@ -181,6 +188,12 @@ void vertex() {
 void fragment() {
 	vec4 c = albedo;
 	if (has_tex) { c *= texture(albedo_tex, UV); }
+	if (cards) {
+		vec3 to_cam = normalize(CAMERA_POSITION_WORLD - wpos);
+		if (UV.y > 0.5) {
+			c.a *= smoothstep(0.35, 0.6, to_cam.y);
+		}
+	}
 	ALBEDO = c.rgb;
 """ + ("	ALPHA = c.a;\n	ALPHA_SCISSOR_THRESHOLD = scissor;\n" if cut else "") + """	if (has_normal) { NORMAL_MAP = texture(normal_tex, UV).rgb; NORMAL_MAP_DEPTH = normal_scale; }
 	ROUGHNESS = has_rough_tex ? rough * dot(texture(rough_tex, UV), rough_chan) : rough;
