@@ -1,0 +1,66 @@
+extends Node
+## Plays the Burial Gates stage headless: walks from the spawn through the kerb gap onto the first landing, seals all
+## three gates at their consoles, reaches the Burial Gate (clear + pay); then a full sand gauge fails and restarts.
+const View := preload("res://scripts/dungeon/dungeon_view.gd")
+var v: Control
+var ok := true
+
+func _check(name: String, cond: bool, detail := "") -> void:
+	ok = ok and cond
+	print(name, ": ", cond, ("  " + detail) if detail != "" else "")
+
+func _ready() -> void:
+	v = View.new()
+	v.autopilot = true
+	add_child(v)
+	_run()
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+## steer the operator toward a point with the stick (the camera faces -z: stick y is -z, x is +x)
+func _walk_to(p: Vector3, max_frames := 900) -> bool:
+	for i in max_frames:
+		var d := Vector2(p.x - v.operator.position.x, p.z - v.operator.position.z)
+		if d.length() < 0.6:
+			v.controls.move = Vector2.ZERO
+			return true
+		var dir := d.normalized()
+		var yaw: float = v.operator.cam_yaw
+		# stick -> world in operator_player: forward = (-sin yaw, -cos yaw), right = (cos yaw, -sin yaw)
+		var fwd := Vector2(-sin(yaw), -cos(yaw))
+		var right := Vector2(cos(yaw), -sin(yaw))
+		v.controls.move = Vector2(dir.dot(right), dir.dot(fwd)).limit_length(1.0)
+		await get_tree().process_frame
+	v.controls.move = Vector2.ZERO
+	return false
+
+func _run() -> void:
+	await _frames(20)
+	_check("the stage opens", v.gates.size() == 3 and v.pressure < 5.0 and not v.cleared, "%d gates" % v.gates.size())
+	# walk: down the causeway to the first landing, through the kerb gap, to the console
+	var c0: Vector3 = v.gates[0].console
+	var reached := await _walk_to(Vector3(0, 0, c0.z))
+	reached = reached and await _walk_to(c0 + Vector3(1.0, 0, 0))
+	_check("walks through the kerb gap onto the first landing", reached and absf(v.operator.position.y) < 0.05, str(v.operator.position))
+	await _frames(int((View.SEAL_T + 0.6) * 60))
+	_check("standing at the console seals its gate", v.gates[0].sealed and v.sealed_count() == 1, "%d sealed" % v.sealed_count())
+	for i in [1, 2]:
+		v.operator.position = v.gates[i].console + Vector3(0.5, 0, 0)
+		v.operator.velocity = Vector3.ZERO
+		await _frames(int((View.SEAL_T + 0.6) * 60))
+	_check("all three gates sealed", v.sealed_count() == 3, "%d sealed, pressure %.0f" % [v.sealed_count(), v.pressure])
+	v.operator.position = v.set_d.end + Vector3(0, 0, 2.0)
+	await _frames(10)
+	_check("the Burial Gate clears the stage", v.cleared)
+	# a new run: a full gauge fails and restarts the stage
+	v.cleared = false
+	v._restart()
+	v.pressure = 99.95
+	await _frames(10)
+	var failed: bool = v.failed
+	await _frames(int(4.5 * 60))
+	_check("a full sand gauge restarts the stage", failed and not v.failed and v.pressure < 5.0 and v.sealed_count() == 0)
+	print("Dungeon play: ", ok)
+	get_tree().quit(0 if ok else 1)

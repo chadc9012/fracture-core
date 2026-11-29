@@ -23,6 +23,7 @@ const Arena := preload("res://scripts/killbox/arena.gd")
 const RaceView := preload("res://scripts/racing/race_view.gd")
 const Track := preload("res://scripts/racing/track.gd")
 const RaidView := preload("res://scripts/raid/raid_view.gd")
+const DungeonView := preload("res://scripts/dungeon/dungeon_view.gd")
 const HollowStar := preload("res://scripts/raid/hollow_star.gd")
 const PICS := "res://textures/ui/modes/"
 
@@ -32,6 +33,8 @@ const MODES := [
 	  "blurb": "Six a side on the rooftops of Neon City. Every elimination scores; first to 75.", "tags": ["Team Deathmatch", "Multi-level", "Dynamic events"] },
 	{ "id": "raids", "name": "RAIDS", "plate": "RAID 01", "accent": Color(0.7, 0.45, 1.0), "sub": "Six-player fireteams · 3.8 km down",
 	  "blurb": "The Hollow Star: hold the Broken Gate, then break Astravore before the machine overloads.", "tags": ["Fireteam of 6", "Checkpoints", "Exotic drops"] },
+	{ "id": "dungeons", "name": "DUNGEONS", "plate": "DUNGEON 01", "accent": Color(1.0, 0.72, 0.35), "sub": "Sunken Arcology Vaults · solo",
+	  "blurb": "A pre-Fracture city sinking into the sand. Seal the flood gates before the causeway is buried.", "tags": ["Burial Gates", "Sand pressure", "Nex + XP"] },
 	{ "id": "races", "name": "RACES", "plate": "CIRCUITS", "accent": Color(0.3, 0.9, 1.0), "sub": "Venues · street circuits · online",
 	  "blurb": "Your garage build against other players: the Speedway, Neon City's night streets, the long tracks.", "tags": ["Your garage car", "Other players", "Prize Nex"] },
 ]
@@ -313,6 +316,8 @@ func open_mode(id: String) -> void:
 			_raids()
 		"races":
 			_races()
+		"dungeons":
+			_host(DungeonView.new())
 
 # --------------------------------------------------------------------------------------------- PvP
 

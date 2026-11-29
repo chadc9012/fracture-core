@@ -40,17 +40,32 @@ static func burial_gates(world: Node3D) -> Dictionary:
 		var side := -1.0 if i % 2 == 0 else 1.0
 		Kit.drift(root, Vector3(side * rng.randf_range(cw * 0.5 + 3.5, W * 0.5 - 2.0), -2.2, -rng.randf_range(4.0, L)), rng.randf_range(6.0, 12.0), rng.randf_range(2.5, 4.0), rng.randf_range(0.8, 1.9), rng.randf_range(-0.3, 0.3), sand)
 	Kit.slab(root, Vector3(cw, 2.4, L + 6.0), Vector3(0, -1.2, -L * 0.5 + 1.0), paving, 0.08)
+	# the kerbs, broken where a landing leads off to a flood gate
+	# the gates sit midway between column pairs (columns every 9 m from z -5), so a landing is clear of the bases
+	var gate_z := { -1.0: [-9.5, -36.5], 1.0: [-27.5] }
 	for s in [-1.0, 1.0]:
-		Kit.slab(root, Vector3(0.7, 0.9, L + 6.0), Vector3(s * (cw * 0.5 - 0.35), 0.45, -L * 0.5 + 1.0), basalt, 0.08)
-		var kl := MeshInstance3D.new()
-		var q := QuadMesh.new()
-		q.size = Vector2(L + 6.0, 0.06)
-		kl.mesh = q
-		kl.material_override = cyan
-		kl.rotation = Vector3(0, PI * 0.5 * s, 0)
-		kl.position = Vector3(s * (cw * 0.5 - 0.71), 0.6, -L * 0.5 + 1.0)
-		root.add_child(kl)
-		boxes.append(AABB(Vector3(-cw * 0.5 if s < 0.0 else cw * 0.5 - 0.7, 0, -L - 2.0), Vector3(0.7, 0.9, L + 6.0)))
+		var cuts: Array = gate_z[s]
+		var z0 := 4.0
+		var spans := []
+		for gz: float in cuts:
+			spans.append([z0, gz + 2.3])
+			z0 = gz - 2.3
+		spans.append([z0, -L - 2.0])
+		var kx: float = s * (cw * 0.5 - 0.35)
+		for sp in spans:
+			var za: float = sp[0]
+			var zb: float = sp[1]
+			var ln := za - zb
+			Kit.slab(root, Vector3(0.7, 0.9, ln), Vector3(kx, 0.45, (za + zb) * 0.5), basalt, 0.08)
+			var kl := MeshInstance3D.new()
+			var q := QuadMesh.new()
+			q.size = Vector2(ln, 0.06)
+			kl.mesh = q
+			kl.material_override = cyan
+			kl.rotation = Vector3(0, PI * 0.5 * s, 0)
+			kl.position = Vector3(s * (cw * 0.5 - 0.71), 0.6, (za + zb) * 0.5)
+			root.add_child(kl)
+			boxes.append(AABB(Vector3(kx - 0.35, 0, zb), Vector3(0.7, 0.9, ln)))
 	# paving joints: darker cross bands every 4 m
 	for k in int(L / 4.0):
 		Kit.slab(root, Vector3(cw - 1.4, 0.04, 0.12), Vector3(0, 0.005, -2.0 - k * 4.0), basalt, 0.0, 0.0, false)
@@ -105,14 +120,14 @@ static func burial_gates(world: Node3D) -> Dictionary:
 	Kit.dust(root, Vector3(0, 5.0, -18.0), Vector3(10.0, 5.0, 16.0), Color(0.75, 0.8, 0.85, 0.5), 180)
 	# the flood gates: three round seals, two on the left wall and one on the right, each over a landing off the causeway
 	var gates := []
-	for g in [[-1.0, -14.0], [1.0, -30.0], [-1.0, -40.0]]:
+	for g in [[-1.0, -9.5], [1.0, -27.5], [-1.0, -36.5]]:
 		var s: float = g[0]
 		var z: float = g[1]
 		var fg := Kit.seal_gate(root, Vector3(s * (W * 0.5 - 0.2), 4.2, z), -s * PI * 0.5, 3.4, sandstone, basalt, amber)
 		fg.name = "FloodGate%d" % gates.size()
 		# a landing bridging the causeway to the gate
-		Kit.slab(root, Vector3(W * 0.5 - cw * 0.5 - 0.4, 0.8, 5.0), Vector3(s * (W * 0.25 + cw * 0.25), -0.4, z), paving, 0.08)
-		var console := Kit.slab(root, Vector3(1.2, 1.3, 0.8), Vector3(s * (W * 0.5 - 2.6), 0.65, z + 1.6), basalt, 0.08)
+		Kit.slab(root, Vector3(W * 0.5 - cw * 0.5 - 0.4, 0.8, 4.6), Vector3(s * (W * 0.25 + cw * 0.25), -0.4, z), paving, 0.08)
+		var console := Kit.slab(root, Vector3(1.2, 1.3, 0.8), Vector3(s * (W * 0.5 - 2.6), 0.65, z + 1.4), basalt, 0.08)
 		console.name = "Console%d" % gates.size()
 		var screen := MeshInstance3D.new()
 		var sq := QuadMesh.new()
@@ -122,8 +137,8 @@ static func burial_gates(world: Node3D) -> Dictionary:
 		screen.position = Vector3(0, 0.45, 0.41)
 		screen.rotation.x = -0.5
 		console.add_child(screen)
-		gates.append({ "gate": fg, "console": Vector3(s * (W * 0.5 - 2.6), 0.0, z + 1.6) })
-		boxes.append(AABB(Vector3(s * (W * 0.5 - 2.6) - 0.6, 0, z + 1.2), Vector3(1.2, 1.3, 0.8)))
+		gates.append({ "gate": fg, "console": Vector3(s * (W * 0.5 - 2.6), 0.0, z + 0.3) })
+		boxes.append(AABB(Vector3(s * (W * 0.5 - 2.6) - 0.6, 0, z + 1.0), Vector3(1.2, 1.3, 0.8)))
 	# lights (owner, Nov 29: "fix lighting to look and feel like destiny" — cinematic contrast): a hot gold key from the
 	# sun through the lattice, shadows filled cool blue from the sky and a cool counter-light (no shadow), warm bounce off
 	# the sunlit floor (faked GI: low, wide, shadowless), cyan glyph light by the gates, the open roof washed sky-blue
@@ -182,7 +197,11 @@ static func burial_gates(world: Node3D) -> Dictionary:
 	boxes.append(AABB(Vector3(-W * 0.5, -3.0, -L - 3.0), Vector3(W, H, 1.0)))
 	return {
 		"root": root, "spawn": Vector3(0, 0.0, -2.0), "floor": 0.0, "boxes": boxes, "gates": gates,
-		"bounds": Rect2(-cw * 0.5, -L - 1.5, cw, L + 6.0), "end": Vector3(0, 0, -L + 1.0),
+		"bounds": Rect2(-W * 0.5 + 0.6, -L - 1.5, W - 1.2, L + 6.0), "end": Vector3(0, 0, -L + 1.0),
+		# where the floor is at y 0 (the causeway and the gate landings); the sand sea elsewhere is 2.2 m down
+		"floors": [Rect2(-cw * 0.5, -L - 2.0, cw, L + 6.0), Rect2(-W * 0.5 + 0.4, -11.8, W * 0.5 - cw * 0.5, 4.6),
+			Rect2(cw * 0.5, -29.8, W * 0.5 - cw * 0.5 - 0.4, 4.6), Rect2(-W * 0.5 + 0.4, -38.8, W * 0.5 - cw * 0.5, 4.6)],
+		"sea": -2.2,
 		"env": { "sky_top": Color(0.1, 0.24, 0.58), "sky_horizon": Color(0.78, 0.66, 0.52), "ground": Color(0.2, 0.15, 0.11),
 			"ambient": Color(0.22, 0.32, 0.56), "fog": Color(0.28, 0.36, 0.52), "fog_d": 0.0035, "haze": Color(0.85, 0.66, 0.44) },
 	}
