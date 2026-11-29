@@ -98,7 +98,7 @@ uniform float sweep = 1.0;
 uniform float length_m = 1.0;
 varying float vup;
 varying float vlamp;
-uniform float spots = 0.0;
+uniform float lamp_gain = 2.5;
 void vertex() {
 	float ph = INSTANCE_CUSTOM.x;
 	float rad = INSTANCE_CUSTOM.y;
@@ -121,7 +121,7 @@ void vertex() {
 void fragment() {
 	vec3 c = mix(body, belly, smoothstep(0.1, -0.5, vup));
 	ALBEDO = c;
-	EMISSION = c * glow + vec3(1.0, 0.85, 0.35) * vlamp * 2.5;
+	EMISSION = c * glow + vec3(1.0, 0.85, 0.35) * vlamp * lamp_gain;
 	ROUGHNESS = 0.55;
 }
 """

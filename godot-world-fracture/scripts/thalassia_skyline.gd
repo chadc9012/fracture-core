@@ -222,7 +222,7 @@ func _tube(bearing: float, to: Vector2, end_off: float, y_off: float, kind: Stri
 func _skyways() -> void:
 	# a lit ring walkway high over the city, on slender masts, and four spokes to a hub over the plaza
 	var deck := _mat("sk_deck", Color(0.62, 0.74, 0.82), 0.1, 0.4, 0.4)
-	var lamp := _mat("sk_lamp", Color(0.5, 0.95, 1.0), 2.4, 0.0, 0.4)
+	var lamp := _mat("sk_lamp", Color(0.5, 0.95, 1.0), 1.1, 0.0, 0.4)
 	var y := _deck_y + 24.0
 	var r := _dome_r * 0.6
 	var segs := 40
@@ -310,8 +310,8 @@ func _habitats() -> void:
 
 func _traffic() -> void:
 	# hover cars on lanes over the city and out between the lands: orbit-shader bodies with their lamps lit
-	var amber := Reef._shader_mat_static(Reef.ORBIT_SHADER, {"body": Color(1.0, 0.75, 0.3), "belly": Color(1.0, 0.95, 0.8), "glow": 1.6, "wag": 0.0, "sweep": 0.2, "length_m": 1.0}, _mats)
-	var cyan := Reef._shader_mat_static(Reef.ORBIT_SHADER, {"body": Color(0.4, 0.95, 1.0), "belly": Color(0.85, 1.0, 1.0), "glow": 1.6, "wag": 0.0, "sweep": 0.2, "length_m": 1.0}, _mats)
+	var amber := Reef._shader_mat_static(Reef.ORBIT_SHADER, {"body": Color(1.0, 0.75, 0.3), "belly": Color(1.0, 0.95, 0.8), "glow": 0.9, "lamp_gain": 0.0, "wag": 0.0, "sweep": 0.2, "length_m": 1.0}, _mats)
+	var cyan := Reef._shader_mat_static(Reef.ORBIT_SHADER, {"body": Color(0.4, 0.95, 1.0), "belly": Color(0.85, 1.0, 1.0), "glow": 0.9, "lamp_gain": 0.0, "wag": 0.0, "sweep": 0.2, "length_m": 1.0}, _mats)
 	var mesh := _box(0.9, 0.32, 2.2)
 	var lanes := [[26.0, 0.35, 5.0, amber, 26], [40.0, 0.2, 5.0, cyan, 22], [58.0, 0.14, 6.0, amber, 18], [86.0, 0.09, 9.0, cyan, 14]]
 	for lane in lanes:
