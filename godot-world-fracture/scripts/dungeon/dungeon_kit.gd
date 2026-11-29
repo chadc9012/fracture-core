@@ -1,0 +1,479 @@
+extends RefCounted
+## The dungeon look kit (owner, Nov 28: "make them look like destiny or Shanghai-la frontier" — taken as a style brief:
+## monumental scale, carved monoliths, light falling in shafts through broken ceilings, glyph light, dust; every piece and
+## name is our own). Builders add finished pieces under a parent: chamfered slabs (bevelled edges catch the light, so a
+## block never reads as a raw primitive), fluted columns, carved walls in courses with recessed panels and glyph strips,
+## light shafts, dust, falling sand, dunes. Phone-safe: no volumetric fog or screen-space effects are needed for the look —
+## the shafts and dust are meshes and particles that every renderer draws.
+
+const Materials := preload("res://scripts/city/materials.gd")
+
+# --- materials ---------------------------------------------------------------------------------------------------------
+
+static var _cache := {}
+
+## the carved stone of a dungeon (sandstone, basalt, ice-stone …): the PBR concrete set under a tint, at true scale
+static func stone(tint: Color, tile := 3.0, rough := 0.9) -> BaseMaterial3D:
+	return Materials.pbr("brushed_concrete", tint, tile, rough)
+
+## polished floor stone (the marble set under a tint)
+static func floor_stone(tint: Color, tile := 4.0) -> BaseMaterial3D:
+	return Materials.pbr("marble_01", tint, tile, 0.7)
+
+static func sand(tint: Color) -> BaseMaterial3D:
+	return Materials.surface("concrete_floor", tint, 1.6, 1.0)
+
+## glyph light: an emissive line that breathes and has a slow bright scan running through it
+static func glyph(col: Color, power := 3.0) -> ShaderMaterial:
+	var key := "glyph|%s|%s" % [col.to_html(), power]
+	if _cache.has(key):
+		return _cache[key]
+	var sh := Shader.new()
+	sh.code = """
+shader_type spatial;
+render_mode unshaded, cull_disabled;
+uniform vec4 col : source_color;
+uniform float power = 3.0;
+varying vec3 wp;
+void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+void fragment() {
+	float breathe = 0.75 + 0.25 * sin(TIME * 1.3 + wp.x * 0.15 + wp.z * 0.11);
+	float scan = smoothstep(0.92, 1.0, fract(wp.y * 0.08 - TIME * 0.18 + wp.x * 0.02));
+	ALBEDO = col.rgb * power * (breathe + scan * 2.5);
+}
+"""
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.set_shader_parameter("col", col)
+	m.set_shader_parameter("power", power)
+	_cache[key] = m
+	return m
+
+## a light shaft: additive, brightest down its axis, fading toward its ends and its edges, motes drifting through it
+static func shaft_mat(col: Color, strength := 0.55) -> ShaderMaterial:
+	var key := "shaft|%s|%s" % [col.to_html(), strength]
+	if _cache.has(key):
+		return _cache[key]
+	var sh := Shader.new()
+	sh.code = """
+shader_type spatial;
+render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
+uniform vec4 col : source_color;
+uniform float strength = 0.55;
+varying float along;
+varying vec3 lp;
+float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float n(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+void vertex() { along = UV.y; lp = VERTEX; }
+void fragment() {
+	float edge = pow(clamp(abs(dot(normalize(NORMAL), normalize(VIEW))), 0.0, 1.0), 2.2);
+	float ends = smoothstep(0.0, 0.12, along) * smoothstep(1.0, 0.55, along);
+	float streak = 0.65 + 0.35 * n(vec2(atan(lp.x, lp.z) * 3.0, along * 2.0 - TIME * 0.05));
+	float motes = smoothstep(0.93, 1.0, n(vec2(atan(lp.x, lp.z) * 18.0, along * 40.0 + TIME * 0.6)));
+	ALBEDO = col.rgb * strength * edge * ends * (streak + motes * 1.5);
+}
+"""
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.set_shader_parameter("col", col)
+	m.set_shader_parameter("strength", strength)
+	_cache[key] = m
+	return m
+
+## falling sand: a ribbon of streaks scrolling down
+static func sandfall_mat(col: Color) -> ShaderMaterial:
+	var key := "sandfall|%s" % col.to_html()
+	if _cache.has(key):
+		return _cache[key]
+	var sh := Shader.new()
+	sh.code = """
+shader_type spatial;
+render_mode blend_mix, cull_disabled, depth_draw_never, shadows_disabled;
+uniform vec4 col : source_color;
+float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float n(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+void fragment() {
+	float s = n(vec2(UV.x * 14.0, UV.y * 3.0 + TIME * 2.2)) * n(vec2(UV.x * 40.0, UV.y * 9.0 + TIME * 3.1));
+	float side = smoothstep(0.0, 0.3, UV.x) * smoothstep(1.0, 0.7, UV.x);
+	float fade = smoothstep(0.0, 0.08, UV.y) * smoothstep(1.0, 0.85, UV.y);
+	ALBEDO = col.rgb;
+	ROUGHNESS = 1.0;
+	ALPHA = clamp(s * 2.2 * side * fade, 0.0, 0.9);
+}
+"""
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.set_shader_parameter("col", col)
+	_cache[key] = m
+	return m
+
+# --- meshes ------------------------------------------------------------------------------------------------------------
+
+static var _mesh := {}
+
+## a box with chamfered edges (bevel `b` metres), so its silhouette and edges catch the light
+static func bevel_box(size: Vector3, b: float) -> ArrayMesh:
+	var key := "bb|%s|%s" % [size, b]
+	if _mesh.has(key):
+		return _mesh[key]
+	b = minf(b, minf(size.x, minf(size.y, size.z)) * 0.3)
+	var h := size * 0.5
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# a convex hull of 24 points (each corner pulled in by b along two axes) triangulated by faces: the 6 big faces,
+	# 12 edge chamfers and 8 corner triangles
+	var c := func(sx: float, sy: float, sz: float, ax: int) -> Vector3:
+		var p := Vector3(sx * h.x, sy * h.y, sz * h.z)
+		if ax != 0: p.x -= sx * b
+		if ax != 1: p.y -= sy * b
+		if ax != 2: p.z -= sz * b
+		return p
+	var quad := func(a: Vector3, bb: Vector3, cc: Vector3, d: Vector3) -> void:
+		var nrm := (bb - a).cross(cc - a).normalized()
+		var mid := (a + bb + cc + d) * 0.25
+		if nrm.dot(mid) < 0.0:
+			nrm = -nrm
+			var t := bb
+			bb = d
+			d = t
+		for v in [a, bb, cc, a, cc, d]:
+			st.set_normal(nrm)
+			st.add_vertex(v)
+	var tri := func(a: Vector3, bb: Vector3, cc: Vector3) -> void:
+		var nrm := (bb - a).cross(cc - a).normalized()
+		if nrm.dot(a + bb + cc) < 0.0:
+			nrm = -nrm
+			var t := bb
+			bb = cc
+			cc = t
+		for v in [a, bb, cc]:
+			st.set_normal(nrm)
+			st.add_vertex(v)
+	for ax in 3:
+		for s in [-1.0, 1.0]:
+			var pts := []
+			for u in [-1.0, 1.0]:
+				for v in [-1.0, 1.0]:
+					var sx: float = s if ax == 0 else u
+					var sy: float = s if ax == 1 else (u if ax != 0 else v)
+					var sz: float = s if ax == 2 else v
+					pts.append(c.call(sx, sy, sz, ax))
+			quad.call(pts[0], pts[1], pts[3], pts[2])
+	# edge chamfers: for each pair of axes, the strip between the two faces
+	for a1 in 3:
+		for a2 in range(a1 + 1, 3):
+			var a3 := 3 - a1 - a2
+			for s1 in [-1.0, 1.0]:
+				for s2 in [-1.0, 1.0]:
+					var pts := []
+					for s3 in [-1.0, 1.0]:
+						for which in [a1, a2]:
+							var sg := [0.0, 0.0, 0.0]
+							sg[a1] = s1
+							sg[a2] = s2
+							sg[a3] = s3
+							pts.append(c.call(sg[0], sg[1], sg[2], which))
+					quad.call(pts[0], pts[1], pts[3], pts[2])
+	for sx in [-1.0, 1.0]:
+		for sy in [-1.0, 1.0]:
+			for sz in [-1.0, 1.0]:
+				tri.call(c.call(sx, sy, sz, 0), c.call(sx, sy, sz, 1), c.call(sx, sy, sz, 2))
+	var m := st.commit()
+	_mesh[key] = m
+	return m
+
+## a fluted column shaft (flutes cut into a cylinder), `r` radius, `h` tall, standing on y = 0
+static func fluted(r: float, h: float, flutes := 16) -> ArrayMesh:
+	var key := "fl|%s|%s|%s" % [r, h, flutes]
+	if _mesh.has(key):
+		return _mesh[key]
+	var seg := flutes * 6
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var ring := []
+	for i in seg + 1:
+		var a := TAU * float(i) / seg
+		var k := 1.0 - 0.07 * pow(maxf(0.0, cos(a * flutes)), 2.0)
+		ring.append(Vector2(cos(a), sin(a)) * r * k)
+	for i in seg:
+		var p0: Vector2 = ring[i]
+		var p1: Vector2 = ring[i + 1]
+		var n0 := Vector3(p0.x, 0, p0.y).normalized()
+		var n1 := Vector3(p1.x, 0, p1.y).normalized()
+		var v := [Vector3(p0.x, 0, p0.y), Vector3(p1.x, 0, p1.y), Vector3(p1.x, h, p1.y), Vector3(p0.x, h, p0.y)]
+		var ns := [n0, n1, n1, n0]
+		for j in [0, 2, 1, 0, 3, 2]:
+			st.set_normal(ns[j])
+			st.add_vertex(v[j])
+	var m := st.commit()
+	_mesh[key] = m
+	return m
+
+## the same stone a shade lighter or darker, so stacked courses read as separate blocks
+static func _varied(mat: Material, rng: RandomNumberGenerator) -> Material:
+	if not (mat is BaseMaterial3D):
+		return mat
+	var b := mat as BaseMaterial3D
+	var k: float = [0.82, 0.9, 1.0, 1.08][rng.randi() % 4]
+	if k == 1.0:
+		return mat
+	var key := "var|%d|%s" % [mat.get_instance_id(), k]
+	if _cache.has(key):
+		return _cache[key]
+	var m := b.duplicate() as BaseMaterial3D
+	m.albedo_color = Color(b.albedo_color.r * k, b.albedo_color.g * k, b.albedo_color.b * k * (0.97 if k < 1.0 else 1.0))
+	_cache[key] = m
+	return m
+
+# --- pieces ------------------------------------------------------------------------------------------------------------
+
+static func slab(p: Node3D, size: Vector3, pos: Vector3, mat: Material, bevel := 0.06, yaw := 0.0, shadow := true) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.mesh = bevel_box(size, bevel)
+	mi.material_override = mat
+	mi.position = pos
+	mi.rotation.y = yaw
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	p.add_child(mi)
+	return mi
+
+## a column: stepped plinth, fluted shaft with a glyph band, stepped capital; `broken` snaps it at that height
+static func column(p: Node3D, at: Vector3, r: float, h: float, mat: Material, trim: Material, glow: Material, broken := 0.0) -> Node3D:
+	var n := Node3D.new()
+	n.position = at
+	p.add_child(n)
+	var base_h := r * 0.9
+	slab(n, Vector3(r * 3.0, base_h * 0.5, r * 3.0), Vector3(0, base_h * 0.25, 0), trim, 0.05)
+	slab(n, Vector3(r * 2.6, base_h * 0.5, r * 2.6), Vector3(0, base_h * 0.75, 0), mat, 0.05)
+	var shaft_h := (broken if broken > 0.0 else h) - base_h - (0.0 if broken > 0.0 else r * 1.1)
+	var sh := MeshInstance3D.new()
+	sh.mesh = fluted(r, shaft_h)
+	sh.material_override = mat
+	sh.position.y = base_h
+	n.add_child(sh)
+	# a glyph band a third of the way up, set in a dark collar
+	var band_y := base_h + shaft_h * 0.32
+	if band_y < base_h + shaft_h - 0.5:
+		var collar := MeshInstance3D.new()
+		var cm := CylinderMesh.new()
+		cm.top_radius = r * 1.04
+		cm.bottom_radius = r * 1.04
+		cm.height = 0.7
+		cm.radial_segments = 48
+		collar.mesh = cm
+		collar.material_override = trim
+		collar.position.y = band_y
+		n.add_child(collar)
+		var line := MeshInstance3D.new()
+		var lm := CylinderMesh.new()
+		lm.top_radius = r * 1.055
+		lm.bottom_radius = r * 1.055
+		lm.height = 0.08
+		lm.radial_segments = 48
+		lm.cap_top = false
+		lm.cap_bottom = false
+		line.mesh = lm
+		line.material_override = glow
+		line.position.y = band_y
+		line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		n.add_child(line)
+	if broken <= 0.0:
+		slab(n, Vector3(r * 2.4, r * 0.4, r * 2.4), Vector3(0, h - r * 0.9, 0), trim, 0.05)
+		slab(n, Vector3(r * 3.0, r * 0.6, r * 3.0), Vector3(0, h - r * 0.35, 0), mat, 0.06)
+	else:
+		# the snapped top: a tilted drum lying at its foot
+		var drum := MeshInstance3D.new()
+		drum.mesh = fluted(r, r * 1.6)
+		drum.material_override = mat
+		drum.position = Vector3(r * 2.4, r, r * 0.6)
+		drum.rotation = Vector3(PI * 0.5, 0.4, 0.15)
+		n.add_child(drum)
+	return n
+
+## a carved wall face `w` wide and `h` tall facing +z (rotate with `yaw`): stacked courses of differing depth, recessed
+## panels between pilasters, a glyph strip down each pilaster and a frieze course near the top
+static func carved_wall(p: Node3D, w: float, h: float, at: Vector3, yaw: float, mat: Material, trim: Material, glow: Material, rng: RandomNumberGenerator) -> Node3D:
+	var n := Node3D.new()
+	n.position = at
+	n.rotation.y = yaw
+	p.add_child(n)
+	slab(n, Vector3(w, h, 1.6), Vector3(0, h * 0.5, -0.8), mat, 0.04)        # the wall mass
+	var bay := 6.0
+	var bays := maxi(1, int(round(w / bay)))
+	bay = w / bays
+	for i in bays + 1:
+		var x := -w * 0.5 + i * bay
+		slab(n, Vector3(1.1, h, 0.9), Vector3(x, h * 0.5, 0.35), trim, 0.06)      # pilaster
+		var gl := MeshInstance3D.new()
+		var q := QuadMesh.new()
+		q.size = Vector2(0.09, h * 0.62)
+		gl.mesh = q
+		gl.material_override = glow
+		gl.position = Vector3(x, h * 0.42, 0.81)
+		gl.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		n.add_child(gl)
+	for i in bays:
+		var x := -w * 0.5 + (i + 0.5) * bay
+		# a recessed panel: frame stones around a deeper face, stacked courses inside
+		var ph := h * 0.55
+		var py := h * 0.12
+		slab(n, Vector3(bay - 1.6, 0.5, 0.5), Vector3(x, py, 0.1), trim, 0.04)
+		slab(n, Vector3(bay - 1.6, 0.5, 0.5), Vector3(x, py + ph, 0.1), trim, 0.04)
+		var cy := py + 0.5
+		while cy < py + ph - 0.6:
+			var ch := rng.randf_range(0.9, 1.6)
+			ch = minf(ch, py + ph - 0.25 - cy)
+			slab(n, Vector3(bay - 2.0, ch - 0.06, 0.3 + rng.randf() * 0.25), Vector3(x + rng.randf_range(-0.05, 0.05), cy + ch * 0.5, -0.05), _varied(mat, rng), 0.03)
+			cy += ch
+	# the frieze: a deep course with a glyph line under it
+	slab(n, Vector3(w + 0.4, 1.4, 1.3), Vector3(0, h * 0.8, 0.45), trim, 0.08)
+	var fl := MeshInstance3D.new()
+	var fq := QuadMesh.new()
+	fq.size = Vector2(w, 0.07)
+	fl.mesh = fq
+	fl.material_override = glow
+	fl.position = Vector3(0, h * 0.8 - 0.8, 1.11)
+	fl.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	n.add_child(fl)
+	slab(n, Vector3(w + 0.8, 0.8, 1.6), Vector3(0, h - 0.4, 0.2), mat, 0.08)
+	return n
+
+## a shaft of light from `top` down to `bottom`, `r0` wide at the top and `r1` at the bottom
+static func light_shaft(p: Node3D, top: Vector3, bottom: Vector3, r0: float, r1: float, col: Color, strength := 0.55) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = r0
+	cm.bottom_radius = r1
+	cm.height = top.distance_to(bottom)
+	cm.radial_segments = 32
+	cm.cap_top = false
+	cm.cap_bottom = false
+	mi.mesh = cm
+	mi.material_override = shaft_mat(col, strength)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	p.add_child(mi)
+	mi.position = (top + bottom) * 0.5    # set pieces hang off a root at the origin
+	var up := (top - bottom).normalized()
+	var side := up.cross(Vector3.FORWARD if absf(up.dot(Vector3.FORWARD)) < 0.9 else Vector3.RIGHT).normalized()
+	mi.basis = Basis(side, up, side.cross(up)).orthonormalized()
+	return mi
+
+## dust motes drifting in a box round `center`
+static func dust(p: Node3D, center: Vector3, extent: Vector3, col: Color, amount := 220) -> GPUParticles3D:
+	if OS.has_environment("NODUST"):
+		return null
+	var gp := GPUParticles3D.new()
+	gp.amount = amount
+	gp.lifetime = 9.0
+	gp.preprocess = 9.0
+	gp.visibility_aabb = AABB(-extent, extent * 2.0)
+	var pm := ParticleProcessMaterial.new()
+	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	pm.emission_box_extents = extent
+	pm.direction = Vector3(0.3, -0.2, 0.1)
+	pm.spread = 180.0
+	pm.initial_velocity_min = 0.03
+	pm.initial_velocity_max = 0.18
+	pm.gravity = Vector3(0, -0.02, 0)
+	pm.scale_min = 0.6
+	pm.scale_max = 1.4
+	gp.process_material = pm
+	var q := QuadMesh.new()
+	q.size = Vector2(0.035, 0.035)
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.albedo_color = col
+	q.material = m
+	gp.draw_pass_1 = q
+	gp.position = center
+	p.add_child(gp)
+	return gp
+
+## sand pouring from `top` down to the floor, `w` wide, with a mound where it lands
+static func sandfall(p: Node3D, top: Vector3, floor_y: float, w: float, col: Color, sand_mat: Material) -> void:
+	var h := top.y - floor_y
+	for k in 2:
+		var mi := MeshInstance3D.new()
+		var q := QuadMesh.new()
+		q.size = Vector2(w, h)
+		mi.mesh = q
+		mi.material_override = sandfall_mat(col)
+		mi.position = Vector3(top.x, floor_y + h * 0.5, top.z)
+		mi.rotation.y = k * PI * 0.5
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		p.add_child(mi)
+	mound(p, Vector3(top.x, floor_y, top.z), w * 2.6, w * 0.8, sand_mat)
+
+## a smooth heap of sand
+static func mound(p: Node3D, at: Vector3, r: float, h: float, mat: Material) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = r
+	sm.height = h * 2.0
+	sm.radial_segments = 32
+	sm.rings = 12
+	sm.is_hemisphere = true
+	mi.mesh = sm
+	mi.material_override = mat
+	mi.position = at + Vector3(0, -0.05, 0)
+	p.add_child(mi)
+	return mi
+
+## a drift of sand banked against a wall: a long, low, half-buried ellipsoid
+static func drift(p: Node3D, at: Vector3, length: float, depth: float, h: float, yaw: float, mat: Material) -> MeshInstance3D:
+	var mi := mound(p, at, 1.0, 1.0, mat)
+	mi.scale = Vector3(length * 0.5, h, depth * 0.5)
+	mi.rotation.y = yaw
+	return mi
+
+## a round sealed gate in a wall: a stone disc in a stepped frame, a glyph ring and spokes; returns the ring material
+## node so a stage can light it up when sealed / opened
+static func seal_gate(p: Node3D, at: Vector3, yaw: float, r: float, mat: Material, trim: Material, glow: Material) -> Node3D:
+	var n := Node3D.new()
+	n.position = at
+	n.rotation.y = yaw
+	p.add_child(n)
+	for k in 3:
+		var t := MeshInstance3D.new()
+		var tm := TorusMesh.new()
+		tm.inner_radius = r * (1.0 + k * 0.12)
+		tm.outer_radius = r * (1.12 + k * 0.12)
+		tm.rings = 48
+		tm.ring_segments = 8
+		t.mesh = tm
+		t.material_override = trim if k != 1 else mat
+		t.rotation.x = PI * 0.5
+		t.position.z = 0.15 - k * 0.12
+		n.add_child(t)
+	var disc := MeshInstance3D.new()
+	var dm := CylinderMesh.new()
+	dm.top_radius = r
+	dm.bottom_radius = r
+	dm.height = 0.5
+	dm.radial_segments = 48
+	disc.mesh = dm
+	disc.material_override = mat
+	disc.rotation.x = PI * 0.5
+	n.add_child(disc)
+	var ring := MeshInstance3D.new()
+	var rm := TorusMesh.new()
+	rm.inner_radius = r * 0.62
+	rm.outer_radius = r * 0.66
+	rm.rings = 64
+	rm.ring_segments = 6
+	ring.mesh = rm
+	ring.material_override = glow
+	ring.rotation.x = PI * 0.5
+	ring.position.z = 0.27
+	ring.name = "Ring"
+	n.add_child(ring)
+	for i in 6:
+		var a := TAU * i / 6.0
+		var sp := slab(n, Vector3(0.12, r * 0.55, 0.06), Vector3(cos(a), sin(a), 0) * r * 0.32 + Vector3(0, 0, 0.27), glow, 0.0)
+		sp.rotation.z = a - PI * 0.5
+	return n
