@@ -14,14 +14,14 @@ const Set := preload("res://scripts/vfx/fracture_set.gd")
 
 ## per map: what the frontier adds (rock colour, cap colour, how much of each)
 const LANDS := {
-	"veridan": {"rock": Color(0.58, 0.57, 0.5), "cap": Color(0.3, 0.48, 0.16), "spires": 22, "arches": 2, "islets": 4, "terraces": 1, "gorge": ""},
-	"eldergrove": {"rock": Color(0.55, 0.55, 0.48), "cap": Color(0.28, 0.46, 0.15), "spires": 18, "arches": 2, "islets": 3, "terraces": 1, "gorge": ""},
-	"riverdale": {"rock": Color(0.6, 0.58, 0.52), "cap": Color(0.34, 0.5, 0.18), "spires": 12, "arches": 1, "islets": 2, "terraces": 1, "gorge": ""},
+	"veridan": {"rock": Color(0.58, 0.57, 0.5), "cap": Color(0.27, 0.37, 0.15), "spires": 22, "arches": 2, "islets": 4, "terraces": 1, "gorge": ""},
+	"eldergrove": {"rock": Color(0.55, 0.55, 0.48), "cap": Color(0.26, 0.36, 0.14), "spires": 18, "arches": 2, "islets": 3, "terraces": 1, "gorge": ""},
+	"riverdale": {"rock": Color(0.6, 0.58, 0.52), "cap": Color(0.3, 0.39, 0.17), "spires": 12, "arches": 1, "islets": 2, "terraces": 1, "gorge": ""},
 	"solara": {"rock": Color(0.76, 0.42, 0.26), "cap": Color(0.62, 0.5, 0.3), "spires": 16, "arches": 3, "islets": 0, "terraces": 0, "gorge": "amber"},
 	"frostspire": {"rock": Color(0.5, 0.53, 0.58), "cap": Color(0.92, 0.95, 1.0), "spires": 14, "arches": 1, "islets": 0, "terraces": 0, "gorge": "ice"},
 	"frostveil": {"rock": Color(0.5, 0.53, 0.58), "cap": Color(0.92, 0.95, 1.0), "spires": 12, "arches": 1, "islets": 0, "terraces": 0, "gorge": "ice"},
-	"crystal-badlands": {"rock": Color(0.36, 0.33, 0.4), "cap": Color(0.32, 0.42, 0.2), "spires": 16, "arches": 2, "islets": 4, "terraces": 0, "gorge": "violet"},
-	"azure-isles": {"rock": Color(0.62, 0.6, 0.55), "cap": Color(0.26, 0.5, 0.18), "spires": 10, "arches": 2, "islets": 2, "terraces": 0, "gorge": ""},
+	"crystal-badlands": {"rock": Color(0.36, 0.33, 0.4), "cap": Color(0.28, 0.34, 0.18), "spires": 16, "arches": 2, "islets": 4, "terraces": 0, "gorge": "violet"},
+	"azure-isles": {"rock": Color(0.62, 0.6, 0.55), "cap": Color(0.25, 0.38, 0.16), "spires": 10, "arches": 2, "islets": 2, "terraces": 0, "gorge": ""},
 }
 
 const GORGE_COLS := {"ice": Color(0.45, 0.85, 1.0), "violet": Color(0.7, 0.35, 1.0), "amber": Color(1.0, 0.7, 0.3)}
@@ -30,6 +30,8 @@ static func build(r: Node, rng: RandomNumberGenerator) -> void:
 	var land: Dictionary = LANDS.get(String(r.map_id), {})
 	if land.is_empty():
 		return
+	var before: int = r._world.get_child_count()
+	r.set_meta("frontier_clear", [])
 	var rock := rock_material(land.rock, land.cap)
 	var cap := cap_material(land.cap)
 	var half: float = r.span() * 0.5
@@ -42,6 +44,7 @@ static func build(r: Node, rng: RandomNumberGenerator) -> void:
 	for i in int(land.islets):
 		var at := Board._open_spot(r, Vector2(rng.randf_range(-0.6, 0.6), rng.randf_range(-0.6, 0.6)) * half, 160.0, 50.0)
 		islet(r, at, rng.randf_range(16.0, 30.0), rng.randf_range(70.0, 130.0), rock, cap, rng)
+		_clear(r, at, 30.0)
 		if i == 0:
 			Board.spot(r, "islet", at, 90.0)
 	for i in int(land.arches):
@@ -57,6 +60,29 @@ static func build(r: Node, rng: RandomNumberGenerator) -> void:
 		var at := Board._open_spot(r, Vector2(rng.randf_range(-0.5, 0.5), rng.randf_range(-0.5, 0.5)) * half, 200.0, 90.0)
 		gorge(r, at, rng.randf() * PI, rock, GORGE_COLS[land.gorge], rng)
 		Board.spot(r, "gorge", at, 40.0)
+	_clear_trees(r, r.get_meta("frontier_clear", []), before)
+
+## the forest stood thick round the new rock and hid it from the ground: every tree instance (the multimeshes built before
+## the landforms) inside a landform's clearing is scaled to nothing, so each stands in a glade with a view to it
+static func _clear_trees(r: Node, circles: Array, before: int) -> void:
+	if circles.is_empty():
+		return
+	for i in mini(before, r._world.get_child_count()):
+		var mmi := r._world.get_child(i) as MultiMeshInstance3D
+		if mmi == null or mmi.multimesh == null:
+			continue
+		var mm := mmi.multimesh
+		for k in mm.instance_count:
+			var t := mmi.transform * mm.get_instance_transform(k)
+			for c: Vector3 in circles:
+				if Vector2(t.origin.x - c.x, t.origin.z - c.y).length() < c.z:
+					mm.set_instance_transform(k, Transform3D(Basis().scaled(Vector3.ZERO), t.origin))
+					break
+
+static func _clear(r: Node, at: Vector2, rad: float) -> void:
+	var a: Array = r.get_meta("frontier_clear", [])
+	a.append(Vector3(at.x, at.y, rad))
+	r.set_meta("frontier_clear", a)
 
 ## the quarter of the map with the fewest places in it (the forest needs room), its middle pulled a little inward
 static func _open_quarter(r: Node, rng: RandomNumberGenerator, half: float) -> Vector2:
@@ -106,6 +132,7 @@ static func spire_forest(r: Node, c: Vector2, rad: float, n: int, rock: Material
 		var h := rng.randf_range(50.0, 110.0) + mid * rng.randf_range(20.0, 80.0)
 		var top := _spire(r, rs, cs, at, sr, h, rng)
 		r.extra_boxes.append(AABB(Vector3(at.x - sr * 0.8, top.y - h - 10.0, at.y - sr * 0.8), Vector3(sr * 1.6, h + 10.0, sr * 1.6)))
+		_clear(r, at, sr + 14.0)
 		# a few trees on the cap
 		if String(land.get("gorge", "")) != "ice":
 			for k in rng.randi_range(1, 3):
@@ -244,7 +271,8 @@ float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
 void fragment() {
 	float n = vn(wp.xz * 0.08) * 0.6 + vn(wp.xz * 0.5) * 0.3 + vn(wp.xz * 3.0) * 0.1;
-	ALBEDO = col * (0.78 + 0.4 * n);
+	ALBEDO = col * (0.75 + 0.35 * n);
+	SPECULAR = 0.2;
 	ROUGHNESS = 0.95;
 }"""
 	var m := ShaderMaterial.new()
@@ -323,6 +351,7 @@ static func arch(r: Node, at: Vector2, width: float, yaw: float, rock: Material,
 			cs.add_index(b0 + 1)
 	cs.set_meta("n", 1)
 	_add(r, cs, cap, false)
+	_clear(r, at, width * 0.75)
 	# the legs block the way
 	for foot in [a, b]:
 		var gy: float = r._h(foot.x, foot.y)
@@ -426,6 +455,7 @@ static func terraces(r: Node, at: Vector2, rock: Material, cap: Material, rng: R
 		fall.rotation.y = atan2(dir.x, dir.y)
 		root.add_child(fall)
 		r.extra_boxes.append(AABB(Vector3(p.x - rad * 0.7, top - h - 4.0, p.y - rad * 0.7), Vector3(rad * 1.4, h + 4.0, rad * 1.4)))
+	_clear(r, at - dir * 22.0, 70.0)
 	var mist := Board._mist(Color(0.9, 0.95, 1.0), 12.0)
 	var mp := at + dir * 34.0
 	mist.position = Vector3(mp.x, r._h(mp.x, mp.y) + 1.0, mp.y)
@@ -452,6 +482,7 @@ static func gorge(r: Node, at: Vector2, yaw: float, rock: Material, col: Color, 
 			r.extra_boxes.append(AABB(Vector3(p.x - sr * 0.7, r._h(p.x, p.y) - 4.0, p.y - sr * 0.7), Vector3(sr * 1.4, h, sr * 1.4)))
 	_add(r, rs, rock, true)
 	_add(r, cs, rock, false)
+	_clear(r, at, 90.0)
 	var holder := Node3D.new()
 	r._world.add_child(holder)
 	var ground := func(x: float, z: float) -> float: return r._h(x, z)
