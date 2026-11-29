@@ -29,5 +29,13 @@ func _init() -> void:
 	for k in ["shark", "hammerhead", "dolphin", "turtle", "whale", "giant_squid", "anglerfish", "moray", "octopus", "stingray", "reef_fish", "crab", "starfish", "urchin"]:
 		check(int(l.counts.get(k, 0)) > 0, "life: %s (%d)" % [k, int(l.counts.get(k, 0))])
 	check(root2.get_child_count() < 120, "life: %d nodes" % root2.get_child_count())
+	var Sky := load("res://scripts/thalassia_skyline.gd")
+	var root3 := Node3D.new()
+	get_root().add_child(root3)
+	var sk = Sky.new()
+	sk.build(root3, {"bounds": {"span": 320.0}}, flat, Vector2.ZERO, 85.0)
+	for k in ["pylons", "tubes", "pods", "skyways", "trident", "habitats", "traffic"]:
+		check(int(sk.counts.get(k, 0)) > 0, "skyline: %s (%d)" % [k, int(sk.counts.get(k, 0))])
+	check(root3.get_child_count() < 90, "skyline: %d nodes" % root3.get_child_count())
 	print("reef test: %d failed" % failed)
 	quit(1 if failed > 0 else 0)

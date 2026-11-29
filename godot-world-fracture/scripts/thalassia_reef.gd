@@ -109,7 +109,7 @@ void vertex() {
 	float side = v.x;
 	v.y += flap * sin(TIME * 1.7 - abs(side) * 0.45 + ph) * abs(side);
 	v.x += wag * sin(TIME * wag_speed + v.z * 3.5 + ph) * smoothstep(0.0, 1.0, (v.z / length_m) * 0.5 + 0.5) * 0.6;
-	float yaw = -a + 1.5707963;
+	float yaw = -a + 1.5707963 + (spd < 0.0 ? 3.1415927 : 0.0);
 	mat3 ry = mat3(vec3(cos(yaw), 0.0, -sin(yaw)), vec3(0.0, 1.0, 0.0), vec3(sin(yaw), 0.0, cos(yaw)));
 	vec3 off = vec3(cos(a) * rad, yo + sin(a * 1.7 + ph) * sweep, sin(a) * rad);
 	float sc = length(MODEL_MATRIX[0].xyz);
