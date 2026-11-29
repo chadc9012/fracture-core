@@ -792,7 +792,7 @@ func _style_for(id: String) -> Dictionary:
 				"amb": 0.5, "sat": 1.12, "exp": 0.6, "sky": "day"}, true)   # Nov 21: the ground washed out at street level
 		"thalassia":
 			# the city inside the dome carries its own lights: a dimmer, bluer deep so they read (it was blown out to white)
-			s.merge({"fog": "#06465e", "fog_d": 0.009, "sun": 0.45, "sun_col": "#a8e6ff", "sun_el": 70.0, "amb": 0.45, "amb_col": "#2f86a6", "planet": false, "under": true, "night": 0.6, "exp": 0.8}, true)
+			s.merge({"fog": "#06465e", "fog_d": 0.009, "sun": 0.45, "sun_col": "#a8e6ff", "sun_el": 70.0, "amb": 0.45, "amb_col": "#2f86a6", "planet": false, "under": true, "night": 0.6, "exp": 0.8, "tint": Vector3(1.9, 1.8, 1.55)}, true)
 	return s
 
 func _build_env() -> void:
