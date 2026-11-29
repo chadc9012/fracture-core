@@ -634,6 +634,8 @@ func _life(dt: float) -> void:
 		if n.bubble_t > 0.0:
 			n.bubble_t -= dt
 			n.bubble.visible = n.bubble_t > 0.0 and (operator == null or n.mover.position.distance_to(operator.position) < OVERHEAR_R)
+		if n.bubble.visible:
+			n.tag.visible = false   # the bubble speaks for them; the name tag would sit under it
 	_chat_cool -= dt
 	if _chat_cool <= 0.0 and chats.size() < 2:
 		_chat_cool = 5.0

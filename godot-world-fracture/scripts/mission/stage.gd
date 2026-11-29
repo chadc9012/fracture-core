@@ -264,6 +264,18 @@ func label(text: String, x: float, y: float, z: float, c: Color, size := 64, deg
 
 ## a model from the build, its longest side fitted to `fit` metres, standing on its base
 func model(path: String, x: float, y: float, z: float, fit: float, deg := 0.0, solid := true) -> Node3D:
+	if path.get_file() == "street-lamp.glb":
+		# the clean-built post (clean_props.gd): the Meshy lamp's mesh read as black static (owner, Nov 28)
+		var post := Node3D.new()
+		_root.add_child(post)
+		post.add_child(preload("res://scripts/city/clean_props.gd").lamp_post(false, 1.0))
+		post.global_position = p(x, y, z)
+		post.rotation.y = yaw_of(deg)
+		post.scale = Vector3.ONE * (fit / 6.9)
+		if solid:
+			var at := post.global_position
+			_solid(AABB(Vector3(at.x - 0.2, at.y, at.z - 0.2), Vector3(0.4, fit, 0.4)))
+		return post
 	if not ResourceLoader.exists(path):
 		return null
 	var ps := load(path) as PackedScene

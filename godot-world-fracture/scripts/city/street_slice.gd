@@ -1363,6 +1363,8 @@ func _wet_night() -> void:
 ## a Meshy prop scaled so its height is `height` metres, base on the ground, centred on x/z
 ## Meshy props whose meshes are torn (open faces, glass panes in shards): left out until they are remade; every caller
 ## builds without them (owner's phone test, Nov 9)
+const CleanProps := preload("res://scripts/city/clean_props.gd")
+const PeoplePlaces := preload("res://scripts/npc/people.gd")
 const SHATTERED := ["planter.glb", "bus-shelter.glb", "apartment.glb", "brick.glb", "office.glb", "deco.glb", "villa.glb"]
 func prop(file: String, height: float, pos: Vector3, yaw_deg := 0.0) -> Node3D:
 	if file.get_file() in SHATTERED:
@@ -1828,7 +1830,13 @@ func _props() -> void:
 				else:
 					_palm_fallback(Vector3(edge, 0.18, z))
 			elif ResourceLoader.exists(MODELS + "street-lamp.glb"):
-				prop("street-lamp.glb", 6.5, Vector3(edge, 0.18, z), 90.0 * side + 180.0)
+				# the post built clean (clean_props.gd; the Meshy lamp read as black static — owner, Nov 28)
+				var post := Node3D.new()
+				post.add_child(CleanProps.lamp_post(night, -side))
+				post.position = Vector3(edge, 0.18, z)
+				post.set_meta("size", Vector3(0.6, 6.6, 0.6))
+				post.set_meta("file", "street-lamp.glb")
+				_root().add_child(post)
 				if night:
 					var lamp := OmniLight3D.new()
 					lamp.light_color = Color(1.0, 0.72, 0.45)   # sodium orange (Nov 15 boards)
@@ -2312,10 +2320,13 @@ func _dressing() -> void:
 				holder.add_child(txt)
 		zb += 24.0
 		i += 1
-	# cherry blossoms on the Nexus strip: a dark trunk and a cloud of pink, between the palms
+	# street trees on the Nexus strip, between the palms: the Meshy broadleaf (the regions' oak, swaying in the wind, its
+	# card cut-out at a distance). They were "cherry blossoms" of four pink spheres on a box trunk — the owner, Nov 28:
+	# "what is that pink thing"
 	if style == "nexus":
+		var flora = load("res://scripts/region_flora.gd")
+		var lods: Array = flora.tree_lods("broadleaf", 1.0)
 		var bark := flat(Color(0.16, 0.12, 0.1), 0.9)
-		var bloom := flat(Color(0.98, 0.55, 0.75), 0.9, 0.0, 0.25)
 		var zt := -LENGTH * 0.5 + 20.0
 		var k := 0
 		while zt < LENGTH * 0.5 - 10.0:
@@ -2325,19 +2336,36 @@ func _dressing() -> void:
 				k += 1
 				continue
 			var at := Vector3(side * (half + WALK_W - 1.9), 0.18, zt)
-			_box(Vector3(0.35, 2.8, 0.35), at + Vector3(0, 1.4, 0), bark)
+			# not over a place the people work or sit (people.gd PLACES: the café terrace, the stalls …)
+			var busy_spot := false
+			if _tile_k == 0:
+				for pl in PeoplePlaces.PLACES.values():
+					if signf(float(pl.side)) == side and absf(float(pl.z) - zt) < 8.0:
+						busy_spot = true
+			if busy_spot:
+				zt += 36.0
+				k += 1
+				continue
 			_tree_feet.append(at)
-			for b in 4:
-				var mi := MeshInstance3D.new()
-				var sm := SphereMesh.new()
-				sm.radius = _rng.randf_range(1.1, 1.7)
-				sm.height = sm.radius * 1.8
-				sm.radial_segments = 10
-				sm.rings = 5
-				mi.mesh = sm
-				mi.material_override = bloom
-				mi.position = at + Vector3(_rng.randf_range(-1.0, 1.0), 3.1 + _rng.randf_range(0.0, 1.2), _rng.randf_range(-1.0, 1.0))
-				_root().add_child(mi)
+			if lods.is_empty():
+				_box(Vector3(0.35, 2.8, 0.35), at + Vector3(0, 1.4, 0), bark)
+			else:
+				var h := _rng.randf_range(5.5, 6.8)
+				var from := 0.0
+				for lv in lods:
+					var mi := MeshInstance3D.new()
+					mi.mesh = lv[0]
+					mi.position = at
+					mi.rotation.y = _rng.randf() * TAU
+					mi.scale = Vector3.ONE * h
+					# the full tree out to 45 m on the street (the regions' phone ranges are for forests of them)
+					var to := 45.0 if from == 0.0 else float(lv[1])
+					mi.visibility_range_begin = from
+					mi.visibility_range_end = to
+					if from > 0.0:
+						mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+					from = to
+					_root().add_child(mi)
 			zt += 36.0
 			k += 1
 	# the monorail: a beam at 13 m over the far lane on pylons every 30 m (the train runs on the hub block)

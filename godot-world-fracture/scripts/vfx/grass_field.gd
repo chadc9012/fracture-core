@@ -11,6 +11,8 @@ const Phone := preload("res://scripts/phone.gd")
 
 var can_grow: Callable
 var ground: Callable
+var world_off := Vector2.ZERO   # the host's local → world offset (the ground shader's rows are in world metres)
+var kind_at: Callable          # optional: (lx, lz) -> 1 grass / 2 crop (grain in rows) / 3 forest floor (sparser, darker)
 var radius := 26.0
 var spacing := 0.75
 var _last := Vector3(INF, 0, INF)
@@ -25,8 +27,11 @@ uniform vec3 dry_col : source_color = vec3(0.62, 0.56, 0.3);
 uniform float radius = 26.0;
 uniform vec3 centre = vec3(0.0);
 global uniform vec4 wind;   // scripts/world/weather.gd: x, y = where it blows, z = strength, w = gust
+uniform vec3 crop_base : source_color = vec3(0.35, 0.3, 0.12);
+uniform vec3 crop_tip : source_color = vec3(0.85, 0.72, 0.36);
 varying float vh;
 varying float vtint;
+varying float vkind;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vnoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
@@ -49,30 +54,39 @@ void vertex() {
 	vec3 wo = vec3(off.x, -length(off) * 0.35 * vh, off.y);   // laid over, the blade is shorter
 	VERTEX += transpose(mat3(MODEL_MATRIX)) * wo / max(dot(MODEL_MATRIX[0].xyz, MODEL_MATRIX[0].xyz), 1e-4);
 	vtint = hash(root.xz) * 0.6 + vnoise(root.xz * 0.05) * 0.8;
+	vkind = INSTANCE_CUSTOM.r;
 }
 void fragment() {
-	vec3 c = mix(base_col, tip_col, smoothstep(0.0, 1.0, vh));
-	c = mix(c, dry_col * mix(0.6, 1.0, vh), smoothstep(0.75, 1.15, vtint) * 0.7);
-	c *= 0.75 + 0.4 * fract(vtint * 7.3);
+	// the blade roots in the ground's own colour (base_col is the cover's ground colour, set by the host) and lightens
+	// toward the tip, so a tuft grows out of the sward rather than standing on it as a dark spike (Nov 28)
+	bool crop = vkind > 0.4 && vkind < 0.6;
+	bool rows = vkind > 0.3 && vkind < 0.4;   // a field's green rows: green whatever the season
+	vec3 b = crop ? crop_base : (rows ? vec3(0.12, 0.2, 0.05) : base_col);
+	vec3 t = crop ? crop_tip : (rows ? vec3(0.4, 0.55, 0.2) : tip_col);
+	vec3 c = mix(b, t, smoothstep(0.05, 1.0, vh));
+	c = mix(c, dry_col * mix(0.7, 1.0, vh), smoothstep(0.8, 1.2, vtint) * (crop ? 0.2 : 0.5));
+	c *= 0.82 + 0.3 * fract(vtint * 7.3);
+	if (vkind > 0.6) { c *= 0.85; }   // the forest floor, under the canopy
 	ALBEDO = c;
 	ROUGHNESS = 0.75;
 	SPECULAR = 0.3;
 	BACKLIGHT = vec3(0.35, 0.45, 0.15) * vh;   // sun through the blades
-	AO = mix(0.45, 1.0, vh);
+	AO = mix(0.7, 1.0, vh);
 	AO_LIGHT_AFFECT = 0.6;
 }
 """
 
-func setup(grow: Callable, ground_at: Callable, base: Color, tip: Color, dry := Color(0.62, 0.56, 0.3)) -> void:
+func setup(grow: Callable, ground_at: Callable, base: Color, tip: Color, dry := Color(0.62, 0.56, 0.3), kind := Callable()) -> void:
 	can_grow = grow
 	ground = ground_at
+	kind_at = kind
 	var tier := Phone.tier()
 	if tier == "low":
 		visible = false
 		set_process(false)
 		return
 	radius = 34.0 if tier in ["high", "ultra"] else 24.0
-	spacing = 0.62 if tier in ["high", "ultra"] else 0.8
+	spacing = 0.55 if tier in ["high", "ultra"] else 0.72
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_mat = ShaderMaterial.new()
 	_mat.shader = Shader.new()
@@ -84,9 +98,18 @@ func setup(grow: Callable, ground_at: Callable, base: Color, tip: Color, dry := 
 	material_override = _mat
 	multimesh = MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.use_custom_data = true
 	multimesh.mesh = clump()
 	multimesh.instance_count = 0
 	name = "GrassField"
+
+## the colours, when the season turns (region_3d.gd _apply_season)
+func colours(base: Color, tip: Color, crop_base: Color, crop_tip: Color) -> void:
+	if _mat:
+		_mat.set_shader_parameter("base_col", base)
+		_mat.set_shader_parameter("tip_col", tip)
+		_mat.set_shader_parameter("crop_base", crop_base)
+		_mat.set_shader_parameter("crop_tip", crop_tip)
 
 ## five tapered blades leaning out from a point, 0.35-0.6 m tall (UV.y = height along the blade)
 static func clump() -> Mesh:
@@ -96,7 +119,7 @@ static func clump() -> Mesh:
 		var a := k * TAU / 5.0 + 0.4 * k
 		var h := 0.38 + 0.05 * ((k * 7) % 5)
 		var lean := Vector3(cos(a), 0, sin(a)) * (0.08 + 0.03 * (k % 3))
-		var side := Vector3(-sin(a), 0, cos(a)) * 0.022
+		var side := Vector3(-sin(a), 0, cos(a)) * 0.016
 		var off := Vector3(cos(a), 0, sin(a)) * 0.04
 		var p0 := off - side
 		var p1 := off + side
@@ -130,6 +153,7 @@ func _process(_dt: float) -> void:
 
 func _fill(c: Vector3) -> void:
 	var xfs: Array[Transform3D] = []
+	var kinds: PackedFloat32Array = []
 	var i0 := floori((c.x - radius) / spacing)
 	var i1 := ceili((c.x + radius) / spacing)
 	var j0 := floori((c.z - radius) / spacing)
@@ -144,12 +168,35 @@ func _fill(c: Vector3) -> void:
 				continue
 			if not can_grow.call(x, z):
 				continue
+			var kd := int(kind_at.call(x, z)) if kind_at.is_valid() else 1
+			if kd == 0:
+				continue   # bare (a ploughed field)
 			var s := 0.55 + fmod(hsh * 5.1, 1.0) * 0.65
-			var b := Basis(Vector3.UP, hsh * TAU).scaled(Vector3(s, s * (0.8 + fmod(hsh * 3.3, 1.0) * 0.5), s))
+			var tall := 0.8 + fmod(hsh * 3.3, 1.0) * 0.5
+			if kd in [2, 4, 5, 6] or kd == 7 or kd == 8:
+				# grain (2, 5) and stubble (4, 6) stand in the field's rows, on the ground's crests (terrain3d.gdshader i_crop:
+				# every 0.85 m, at a quarter period), across x (2, 4) or z (5, 6); a host world offset aligns them
+				var jit := (fmod(hsh * 9.1, 1.0) - 0.5) * 0.1
+				if kd == 2 or kd == 4 or kd == 7:
+					x = (round((x + world_off.x) / 0.85 - 0.25) + 0.25) * 0.85 - world_off.x + jit
+				else:
+					z = (round((z + world_off.y) / 0.85 - 0.25) + 0.25) * 0.85 - world_off.y + jit
+				if kd == 2 or kd == 5:
+					s = 0.8 + fmod(hsh * 5.1, 1.0) * 0.25
+					tall = 1.9 + fmod(hsh * 3.3, 1.0) * 0.3
+				elif kd == 7 or kd == 8:
+					tall = 1.1
+				else:
+					tall = 0.45
+			elif kd == 3 and fmod(hsh * 2.7, 1.0) < 0.5:
+				continue   # the forest floor: half as much, in the shade
+			var b := Basis(Vector3.UP, hsh * TAU).scaled(Vector3(s, s * tall, s))
 			xfs.append(Transform3D(b, Vector3(x, ground.call(x, z) - 0.02, z)))
+			kinds.append(0.5 if kd in [2, 4, 5, 6] else (0.8 if kd == 3 else (0.35 if kd == 7 or kd == 8 else 0.2)))
 	multimesh.instance_count = xfs.size()
 	for k in xfs.size():
 		multimesh.set_instance_transform(k, xfs[k])
+		multimesh.set_instance_custom_data(k, Color(kinds[k], 0, 0, 0))
 
 static func _hash(i: int, j: int) -> float:
 	var h := (i * 73856093) ^ (j * 19349663)

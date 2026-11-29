@@ -12,6 +12,7 @@ uniform int i_forest; uniform int i_dense; uniform int i_marsh; uniform int i_me
 uniform int i_desert; uniform int i_dunes; uniform int i_sandstone; uniform int i_wash; uniform int i_lava; uniform int i_magma;
 uniform int i_urban; uniform int i_paved; uniform int i_town; uniform int i_snow; uniform int i_ice; uniform int i_crystal; uniform int i_rift;
 uniform int i_ash = -1; uniform int i_basalt = -1;
+uniform int i_dirt = -1; uniform int i_crop = -1;
 uniform vec3 tint = vec3(1.0); // the region's earth (the Wastelands' red ground)
 uniform float embers = 0.0; // smouldering specks in the ash (Ember Peaks at night)
 uniform float bog = 0.0;
@@ -44,6 +45,9 @@ void fragment() {
 	float tm = bounds.z * texel.x;   // metres per texel
 	vec2 q = wpos / tm;
 	vec2 j = vec2(vnoise(q * 0.7) + 0.5 * vnoise(q * 2.3 + 3.1), vnoise(q * 0.7 + 17.0) + 0.5 * vnoise(q * 2.3 + 9.7)) / 1.5 - 0.5;
+	// and a slower wander on top, so a field's or a dirt yard's straight map edge comes out ragged (owner, Nov 28: "grass
+	// and dirt don't look right" — a ploughed square sat on the meadow with ruler edges)
+	j += (vec2(vnoise(q * 0.21 + 5.0), vnoise(q * 0.21 + 11.0)) - 0.5) * 1.3;
 	vec2 px = (UV + j * texel * 1.8) * sz - 0.5;
 	vec2 f = fract(px);
 	vec2 b0 = (floor(px) + 0.5) * texel;
@@ -72,7 +76,61 @@ void fragment() {
 			rough = mix(0.95, 0.04, pool);
 		}
 	} else if (cover == i_meadow || cover == i_grass || cover == i_scrub) {
-		c += (vec3(22.0, 24.0, 10.0) * (vnoise(w * 0.06) - 0.5) + vec3(14.0, 14.0, 8.0) * grain) / 255.0;
+		// a sward, not a painted floor (Nov 28): broad greener and drier swathes, tufts at a stride's scale, the grain of
+		// the blades, and thin bare earth showing between the tufts where it's driest (more of it in the scrub)
+		float patchy = vnoise(w * 0.05) * 0.6 + vnoise(w * 0.016 + 3.0) * 0.4;
+		float tufts = vnoise(w * 1.6) * 0.55 + vnoise(w * 4.1 + 7.0) * 0.3 + vnoise(w * 10.5) * 0.15;
+		float streak = vnoise(vec2(w.x * 8.0, w.y * 2.0) + vnoise(w * 0.45) * 3.0);
+		vec3 lush = c * vec3(0.84, 1.04, 0.8);
+		vec3 dry = mix(c, vec3(0.6, 0.55, 0.36), 0.4);
+		c = mix(lush, dry, smoothstep(0.35, 0.85, patchy));
+		c *= 0.8 + 0.32 * tufts + 0.12 * (streak - 0.5);
+		float bare_g = smoothstep(0.66, 0.84, vnoise(w * 0.85 + 13.0) * 0.7 + patchy * 0.35 + (cover == i_scrub ? 0.18 : -0.08));
+		c = mix(c, vec3(0.34, 0.27, 0.19) * (0.8 + 0.4 * tufts), bare_g * 0.5);
+		rough = 0.95;
+	} else if (cover == i_crop) {
+		// farmland: fields of their own (a hash per 55 m plot) — ripe grain, green rows, fresh ploughing or stubble —
+		// with furrows running one way or the other across each, and the darker soil between the rows
+		// (a plot's kind is a low-discrepancy sequence over its index, so region_3d.gd crop_plot() agrees on the CPU)
+		vec2 plot = floor(w / 55.0);
+		float ph = fract(plot.x * 0.56984029 + plot.y * 0.75487766 + 0.71);
+		float kind = fract(plot.x * 0.75487766 + plot.y * 0.56984029 + 0.13);
+		float u = ph > 0.5 ? w.x : w.y;
+		float rows = 0.5 + 0.5 * sin(u * 6.2832 / 0.85);   // crests at u = (k + 0.25) * 0.85: where the grass field plants the rows
+		float fine = vnoise(w * 6.0) * 0.6 + vnoise(w * 15.0) * 0.4;
+		vec3 soil = vec3(0.29, 0.21, 0.14) * (0.85 + 0.3 * fine);
+		vec3 crop;
+		float cover_amt;
+		if (kind < 0.4) {
+			crop = c * (0.85 + 0.25 * fine);                         // ripe grain, the palette's gold (it turns with the season)
+			cover_amt = 0.92;
+		} else if (kind < 0.68) {
+			crop = mix(c, vec3(0.3, 0.42, 0.16), 0.75) * (0.85 + 0.3 * fine);   // green rows
+			cover_amt = 0.7;
+		} else if (kind < 0.86) {
+			crop = soil * 1.25;                                        // fresh ploughing: ridges and furrows
+			cover_amt = 0.5;
+		} else {
+			crop = mix(c, soil, 0.45) * (0.8 + 0.4 * fine);           // stubble
+			cover_amt = 0.8;
+		}
+		// the furrow shows between the rows but the field still reads as its crop from a stride away
+		c = mix(mix(crop, soil, 0.65), crop, smoothstep(1.0 - cover_amt - 0.2, 1.0 - cover_amt + 0.35, rows));
+		c *= 0.92 + 0.16 * vnoise(w * 0.07);
+		rough = 0.96;
+	} else if (cover == i_dirt) {
+		// bare earth: clods, damp darker patches, scattered stones, and the grass creeping back in at the edges
+		float clod = vnoise(w * 2.6) * 0.6 + vnoise(w * 7.0) * 0.4;
+		float damp = smoothstep(0.45, 0.75, vnoise(w * 0.08 + 2.0));
+		float stone = step(0.982, hash2(floor(w * 6.0)));
+		c *= 0.8 + 0.32 * clod;
+		c = mix(c, c * 0.62, damp * 0.6);
+		c = mix(c, vec3(0.58, 0.56, 0.52) * (0.8 + 0.4 * clod), stone * 0.75);
+		float creep = smoothstep(0.62, 0.86, vnoise(w * 0.33 + 9.0) * 0.8 + vnoise(w * 1.9) * 0.2);
+		if (i_grass >= 0) {
+			c = mix(c, pal[i_grass] * (0.75 + 0.35 * clod), creep * 0.6);
+		}
+		rough = 0.97;
 	} else if (cover == i_desert || cover == i_dunes || cover == i_sandstone || cover == i_wash) {
 		float rip = sin(w.x * 0.5 + w.y * 0.3 + vnoise(w * 0.03) * 8.0);
 		c += (vec3(8.0, 6.0, 4.0) * rip + vec3(12.0, 10.0, 8.0) * grain) / 255.0;
