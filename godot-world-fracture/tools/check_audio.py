@@ -45,7 +45,7 @@ def main():
         if abs(y[0] - y[-1]) > max(0.05, typical * 3):
             problems.append("loop %s clicks at its seam (%.3f)" % (n, abs(y[0] - y[-1])))
     idx = json.load(open(os.path.join(ROOT, "data", "dialogue", "voices.json")))["lines"]
-    for name in ("aftershock.json", "side_missions.json", "unique_encounters.json", "people.json"):
+    for name in ("aftershock.json", "side_missions.json", "unique_encounters.json", "duty_lines.json", "people.json"):
         p = os.path.join(ROOT, "data", "dialogue", name)
         if not os.path.exists(p):
             continue

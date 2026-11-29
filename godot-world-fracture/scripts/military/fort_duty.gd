@@ -35,6 +35,14 @@ const PATROL := [Vector3(-240.0, 0, 120.0), Vector3(-240.0, 0, -260.0), Vector3(
 const CHECK_R := 12.0
 const WAVES := [4, 5, 6]
 const SQUAD_SPOTS := [Vector3(-2.2, 0, 2.0), Vector3(2.2, 0, 2.0)]
+## the fire team by name (owner, Nov 28): Teo Marsh from the ARMY side missions — a Corporal once R06 made him one —
+## and Dana Kim; a name over each head, and their voiced barks (tools/duty_lines.py → data/dialogue/duty_lines.json)
+const TEAM := [
+	{ "who": "teo", "name": "TEO MARSH", "colour": Color(0.75, 1.0, 0.65) },
+	{ "who": "kim", "name": "DANA KIM", "colour": Color(0.65, 0.9, 1.0) },
+]
+const BARKS := "res://data/dialogue/duty_lines.json"
+static var _barks: Dictionary = {}
 
 var v: Control               # fort_view.gd
 var duty := {}               # the running duty's row of DUTIES, or {}
@@ -57,6 +65,8 @@ var _raiders: Array = []
 var _wave := 0
 var _wave_t := 0.0
 var _rng := RandomNumberGenerator.new()
+var _bark_t := 0.0
+var _contact := false
 
 func setup(view: Control) -> void:
 	v = view
@@ -183,8 +193,10 @@ func start(id: String) -> void:
 			v.operator.heading = 0.0
 	v.operator.velocity = Vector3.ZERO
 	_fall_in()
+	_contact = false
 	v.controls.toast("%s · %s" % [duty.name, duty.brief])
 	Sound.sfx("confirm", -6.0)
+	bark("start_" + id, "teo")
 	_draw()
 
 func end(how: String, note := "") -> void:
@@ -210,6 +222,8 @@ func end(how: String, note := "") -> void:
 	elif how == "failed":
 		v._banner_show("DUTY FAILED", Color(0.9, 0.2, 0.15))
 		v.controls.toast("%s · %s" % [name, note])
+	if how != "":
+		bark("win" if how == "won" else "fail")
 	_clear_range()
 	for r in _raiders:
 		if r.target.alive():
@@ -224,6 +238,7 @@ func on_wasted() -> void:
 		end("failed", "WASTED")
 
 func step(dt: float) -> void:
+	_bark_t = maxf(0.0, _bark_t - dt)
 	# the garrison takes a soldier for one of its own — except while an OPS scenario runs (those are an outsider's)
 	v.enemies.operator_is_ally = Army.enlisted(v.soldier) and not v.ops.active()
 	_follow()
@@ -278,7 +293,52 @@ func _fall_in() -> void:
 		var e: RefCounted = v.enemies.spawn("soldier", at, [at], v.enemies.operator_team)
 		e.stays_down = true
 		e.set_meta("squad", true)     # fort_view.gd: a fire team member going down never raises the base
+		e.set_meta("who", String(TEAM[k].who))
+		var tag := Label3D.new()
+		tag.text = "%s %s" % [rank_of(String(TEAM[k].who)), String(TEAM[k].name)]
+		tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		tag.no_depth_test = true
+		tag.fixed_size = true
+		tag.pixel_size = 0.0007
+		tag.font_size = 26
+		tag.outline_size = 8
+		tag.modulate = TEAM[k].colour
+		tag.position = Vector3(0, 1.95, 0)
+		tag.name = "Callsign"
+		e.mover.add_child(tag)
 		squad.append(e)
+
+## Teo is a Corporal once the operator has made him one (R06: Captain); Kim stays a Private
+func rank_of(who: String) -> String:
+	return "CPL" if who == "teo" and Army.rank(v.soldier) >= 6 else "PVT"
+
+## a voiced line from the fire team for `event` (one speaker, chosen in turn), with its words on the toast
+func bark(event: String, who := "") -> void:
+	if _barks.is_empty():
+		var f := FileAccess.open(BARKS, FileAccess.READ)
+		var d: Variant = JSON.parse_string(f.get_as_text()) if f else null
+		if d is Dictionary:
+			for l in d.lines:
+				var k := "%s:%s" % [l.who, l.event]
+				if not _barks.has(k):
+					_barks[k] = []
+				_barks[k].append(l)
+	var alive: Array = []
+	for e in squad:
+		if e.target.alive():
+			alive.append(String(e.get_meta("who", "")))
+	if alive.is_empty():
+		return
+	if who == "" or not alive.has(who):
+		who = alive[_rng.randi() % alive.size()]
+	var opts: Array = _barks.get("%s:%s" % [who, event], [])
+	if opts.is_empty():
+		return
+	var l: Dictionary = opts[_rng.randi() % opts.size()]
+	Sound.voice(String(l.id))
+	var nm := "TEO" if who == "teo" else "KIM"
+	v.controls.toast("%s · %s" % [nm, String(l.text)])
+	_bark_t = 6.0
 
 func _dismiss() -> void:
 	for e in squad:
@@ -385,6 +445,8 @@ func _step_patrol(_dt: float) -> void:
 		if Vector2(v.operator.position.x - c.x, v.operator.position.z - c.z).length() < CHECK_R:
 			_check += 1
 			Sound.sfx("confirm", -8.0)
+			if _check < PATROL.size() and _bark_t <= 0.0:
+				bark("checkpoint")
 			if _check >= PATROL.size():
 				_breach = true
 				_check = PATROL.size() - 1
@@ -412,6 +474,8 @@ func _step_gate(dt: float) -> void:
 			_spawn_raiders(n, Vector3(v.GATE_X, 0, v.ROAD_END - 10.0), Vector3(v.GATE_X, 0, v.GATE_Z))
 
 func _spawn_raiders(n: int, at: Vector3, toward: Vector3) -> void:
+	bark("contact", "kim" if _contact else "teo")
+	_contact = true
 	for k in n:
 		var p := at + Vector3(_rng.randf_range(-12.0, 12.0), 0, _rng.randf_range(-6.0, 6.0))
 		var e: RefCounted = v.enemies.spawn("raider", p, [toward], 0)

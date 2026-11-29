@@ -1,0 +1,153 @@
+{
+ "version": 1,
+ "source": "tools/duty_lines.py",
+ "lines": [
+  {
+   "id": "D_teo_start_range_1",
+   "speaker": "PRIVATE TEO MARSH",
+   "text": "Range day. Try not to show me up too badly, boss.",
+   "who": "teo",
+   "event": "start_range"
+  },
+  {
+   "id": "D_teo_start_range_2",
+   "speaker": "PRIVATE TEO MARSH",
+   "text": "Kovac says I'm still a disgrace on the range. I'm a smaller disgrace now.",
+   "who": "teo",
+   "event": "start_range"
+  },
+  {
+   "id": "D_kim_start_range_1",
+   "speaker": "PRIVATE DANA KIM",
+   "text": "Lanes are hot. Short bursts, call your reloads.",
+   "who": "kim",
+   "event": "start_range"
+  },
+  {
+   "id": "D_teo_start_patrol_1",
+   "speaker": "PRIVATE TEO MARSH",
+   "text": "North wire again. I'll watch the left, you watch the scenery.",
+   "who": "teo",
+   "event": "start_patrol"
+  },
+  {
+   "id": "D_teo_start_patrol_2",
+   "speaker": "PRIVATE TEO MARSH",
+   "text": "Big sky, long fence. My favourite kind of boring.",
+   "who": "teo",
+   "event": "start_patrol"
+  },
+  {
+   "id": "D_kim_start_patrol_1",
+   "speaker": "PRIVATE DANA KIM",
+   "text": "Kim, on your right. Keep the fence on our left and we'll see them first.",
+   "who": "kim",
+   "event": "start_patrol"
+  },
+  {
+   "id": "D_teo_start_gate_1",
+   "speaker": "PRIVATE TEO MARSH",
+   "text": "Raiders on the road. Same as always: we hold, they leave.",
+   "who": "teo",
+   "event": "start_gate"
+  },
+  {
+   "id": "D_teo_start_gate_2",
+   "speaker": "PRIVATE TEO MARSH",
+   "text": "Gate duty. Somebody tell them we're closed.",
+   "who": "teo",
+   "event": "start_gate"
+  },
+  {
+   "id": "D_kim_start_gate_1",
+   "speaker": "PRIVATE DANA KIM",
+   "text": "Garrison's set on the wall. We take the road.",
+   "who": "kim",
+   "event": "start_gate"
+  },
+  {
+   "id": "D_teo_checkpoint_1",
+   "speaker": "PRIVATE TEO MARSH",
+   "text": "Checkpoint clear. Nothing but wind.",
+   "who": "teo",
+   "event": "checkpoint"
+  },
+  {
+   "id": "D_teo_checkpoint_2",
+   "speaker": "PRIVATE TEO MARSH",
+   "text": "Fence is good here. On to the next.",
+   "who": "teo",
+   "event": "checkpoint"
+  },
+  {
+   "id": "D_kim_checkpoint_1",
+   "speaker": "PRIVATE DANA KIM",
+   "text": "Clear. Moving.",
+   "who": "kim",
+   "event": "checkpoint"
+  },
+  {
+   "id": "D_teo_contact_1",
+   "speaker": "PRIVATE TEO MARSH",
+   "text": "Contact! Contact front! I said it right that time!",
+   "who": "teo",
+   "event": "contact"
+  },
+  {
+   "id": "D_teo_contact_2",
+   "speaker": "PRIVATE TEO MARSH",
+   "text": "Here they come. Stay on me!",
+   "who": "teo",
+   "event": "contact"
+  },
+  {
+   "id": "D_kim_contact_1",
+   "speaker": "PRIVATE DANA KIM",
+   "text": "Eyes on! Engaging!",
+   "who": "kim",
+   "event": "contact"
+  },
+  {
+   "id": "D_kim_contact_2",
+   "speaker": "PRIVATE DANA KIM",
+   "text": "Raiders, twelve o'clock!",
+   "who": "kim",
+   "event": "contact"
+  },
+  {
+   "id": "D_teo_win_1",
+   "speaker": "PRIVATE TEO MARSH",
+   "text": "That's the job. Coffee's on me. It's terrible, but it's on me.",
+   "who": "teo",
+   "event": "win"
+  },
+  {
+   "id": "D_teo_win_2",
+   "speaker": "PRIVATE TEO MARSH",
+   "text": "Everyone's still here. I'll never get tired of saying that.",
+   "who": "teo",
+   "event": "win"
+  },
+  {
+   "id": "D_kim_win_1",
+   "speaker": "PRIVATE DANA KIM",
+   "text": "Clean. Nobody's bleeding. I'll take it.",
+   "who": "kim",
+   "event": "win"
+  },
+  {
+   "id": "D_teo_fail_1",
+   "speaker": "PRIVATE TEO MARSH",
+   "text": "We'll get it next time. We always get it next time.",
+   "who": "teo",
+   "event": "fail"
+  },
+  {
+   "id": "D_kim_fail_1",
+   "speaker": "PRIVATE DANA KIM",
+   "text": "Regroup. Again.",
+   "who": "kim",
+   "event": "fail"
+  }
+ ]
+}

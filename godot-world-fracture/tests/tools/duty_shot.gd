@@ -22,7 +22,8 @@ func _process(_d: float) -> void:
 		_v.enemies.hull = 1e9
 		_v.operator.position = FortDuty.BOARD + Vector3(1.0, 0, 7.0)
 		_v.operator.heading = 0.0
-		_v.operator.cam_yaw = PI * 0.85
+		_v.operator.cam_yaw = PI * 0.92
+		_v.operator.position += Vector3(0, 0, 0)
 		_v.duty._fall_in()
 	if _n > 5 and _n < 60:
 		_v._process(0.016)

@@ -36,6 +36,18 @@ func _ready() -> void:
 	# the range
 	v.duty.start("range")
 
+	var tags: Array = []
+	for e in v.duty.squad:
+		var l: Label3D = e.mover.get_node_or_null("Callsign")
+		tags.append(l.text if l else "")
+	check("the fire team by name: %s" % str(tags), tags == ["PVT TEO MARSH", "PVT DANA KIM"])
+	var Lines := load("res://scripts/cinema/lines.gd")
+	var unvoiced := []
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/dialogue/duty_lines.json"))
+	for l in d.lines:
+		if not Lines.has(String(l.id)):
+			unvoiced.append(l.id)
+	check("every bark is voiced (%d)" % d.lines.size(), unvoiced.is_empty() and d.lines.size() >= 20)
 	check("RANGE QUALIFICATION: on the line, a fire team of two on your side", v.duty.active() and v.duty.squad.size() == 2 and v.duty.squad.all(func(e): return e.team == v.enemies.operator_team))
 	var guard := 0
 	while v.duty.active() and guard < 4000:
@@ -90,6 +102,8 @@ func _ready() -> void:
 					r.target.take(9999.0)
 	check("three waves held at the gate (%s, wave %d)" % [v.duty.result, waves], v.duty.result == "won" and waves == 3 and v.stars == 0)
 	check("each duty counted on the profile", FortDuty.clears(v.soldier, "patrol") == 1 and FortDuty.clears(v.soldier, "gate") == 1)
+	v.soldier["army"]["rank"] = 6
+	check("a Captain's Teo is a Corporal", v.duty.rank_of("teo") == "CPL" and v.duty.rank_of("kim") == "PVT")
 	# wasted fails it
 	v.duty.start("range")
 	v.duty.on_wasted()
