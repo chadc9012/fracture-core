@@ -523,6 +523,7 @@ func show_region(id: String, at: Variant = null, start_mode: Mode = Mode.CITY, s
 		if _world != w:
 			return
 	_build_roads()
+	_build_tracks()
 	_build_highways()
 	_dress_bridges()
 	if CITY_ROAD_MARKINGS:
@@ -929,7 +930,7 @@ func _build_ground() -> void:
 	for pair in [["i_forest", "forest"], ["i_dense", "denseForest"], ["i_marsh", "marsh"], ["i_meadow", "meadow"], ["i_grass", "grass"], ["i_scrub", "scrub"],
 			["i_desert", "desert"], ["i_dunes", "dunes"], ["i_sandstone", "sandstone"], ["i_wash", "wash"], ["i_lava", "lava"], ["i_magma", "magma"],
 			["i_urban", "urban"], ["i_paved", "paved"], ["i_town", "town"], ["i_snow", "snow"], ["i_ice", "ice"], ["i_crystal", "crystal"], ["i_rift", "rift"],
-			["i_ash", "ash"], ["i_basalt", "basalt"]]:
+			["i_ash", "ash"], ["i_basalt", "basalt"], ["i_dirt", "dirt"], ["i_crop", "crop"]]:
 		mat.set_shader_parameter(pair[0], covers.find(pair[1]))
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
@@ -1170,14 +1171,102 @@ func _bh(bd: Array) -> float:
 		return float(bd[8])
 	return 3.5 + 120.0 * pow(float(bd[6]), 1.6)
 
+## dirt tracks and footpaths (Nov 28, "grass and dirt don't look right": a farm track was a flat brown strip with ruler
+## edges): a ribbon hugging the ground whose shader wears two wheel ruts and a grass crown down a track, a worn path
+## down a trail, soil with stones, and edges that fray into the grass instead of stopping
+const TRACK_SHADER := """
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back;
+uniform vec3 soil : source_color = vec3(0.42, 0.33, 0.22);
+uniform vec3 verge : source_color = vec3(0.32, 0.4, 0.2);
+uniform float ruts = 1.0;          // 1 a track (two ruts, grass down the middle), 0 a footpath
+float h2(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
+float vn(vec2 p) { vec2 i = floor(p), f = fract(p), s = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h2(i), h2(i + vec2(1, 0)), s.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), s.x), s.y); }
+varying vec3 wp;
+void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+void fragment() {
+	float u = UV.x;                     // 0..1 across
+	float a = abs(u - 0.5) * 2.0;       // 0 centre .. 1 edge
+	vec2 w = wp.xz;
+	float n = vn(w * 1.3) * 0.6 + vn(w * 4.0) * 0.4;
+	float crown = (1.0 - smoothstep(0.12, 0.3, a)) * ruts;          // grass down the middle of a track
+	float rut = ruts * (1.0 - smoothstep(0.0, 0.16, abs(a - 0.55)));  // the wheel lines
+	vec3 c = soil * (0.78 + 0.35 * n);
+	c = mix(c, c * 0.68, rut);                                        // darker, packed
+	vec2 sc = w * 9.0;
+	float stone = step(0.97, h2(floor(sc))) * (1.0 - smoothstep(0.18, 0.34, length(fract(sc) - 0.5)));
+	c = mix(c, vec3(0.55, 0.53, 0.5) * (0.8 + 0.4 * n), stone * 0.7 * (1.0 - rut));   // small stones
+	c = mix(c, verge * (0.75 + 0.4 * n), crown * smoothstep(0.35, 0.65, n + 0.2));
+	// the edge frays: grass tufts reach in, the soil thins out
+	float edge = smoothstep(0.62, 1.0, a + (n - 0.5) * 0.45);
+	c = mix(c, verge * (0.8 + 0.3 * n), edge * 0.6);
+	ALBEDO = c;
+	ROUGHNESS = 0.97;
+	ALPHA = 1.0 - smoothstep(0.78, 1.0, a + (n - 0.5) * 0.35);
+}
+"""
+func _build_tracks() -> void:
+	var gr: Array = Data.styles.satColor.get("grass", [86, 110, 54])
+	var verge := Color(gr[0] / 255.0, gr[1] / 255.0, gr[2] / 255.0) * 0.85
+	for cls in ["track", "trail"]:
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var any := false
+		for r in m.roads:
+			if String(r.cls) != cls:
+				continue
+			var pts: Array = r.pts
+			if pts.size() < 2:
+				continue
+			# a little wider than the map's line, so the frayed edge has room
+			var w := maxf(1.2, float(r.w)) * 1.25
+			var line: Array[Vector2] = []
+			for i in pts.size() - 1:
+				var a := _loc(pts[i][0], pts[i][1])
+				var b := _loc(pts[i + 1][0], pts[i + 1][1])
+				var steps := maxi(1, int(a.distance_to(b) / 3.0))
+				for k in steps:
+					line.append(a.lerp(b, float(k) / steps))
+			line.append(_loc(pts[-1][0], pts[-1][1]))
+			for i in line.size() - 1:
+				var a := line[i]
+				var b := line[i + 1]
+				var d := (b - a).normalized()
+				var nrm := Vector2(-d.y, d.x) * w / 2.0
+				var q := [Vector3(a.x - nrm.x, _h(a.x - nrm.x, a.y - nrm.y) + 0.05, a.y - nrm.y), Vector3(a.x + nrm.x, _h(a.x + nrm.x, a.y + nrm.y) + 0.05, a.y + nrm.y),
+					Vector3(b.x + nrm.x, _h(b.x + nrm.x, b.y + nrm.y) + 0.05, b.y + nrm.y), Vector3(b.x - nrm.x, _h(b.x - nrm.x, b.y - nrm.y) + 0.05, b.y - nrm.y)]
+				var uvs := [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]
+				# wound to face up (the first cut faced down and the ribbon lit black from above)
+				for t in [[0, 2, 1], [0, 3, 2]]:
+					for vi in t:
+						st.set_uv(uvs[vi])
+						st.set_normal(Vector3.UP)
+						st.add_vertex(q[vi])
+				any = true
+		if not any:
+			continue
+		var mat := ShaderMaterial.new()
+		mat.shader = Shader.new()
+		mat.shader.code = TRACK_SHADER
+		var sc := Color(ROAD[cls]).lightened(0.12)
+		mat.set_shader_parameter("soil", sc)
+		mat.set_shader_parameter("verge", verge)
+		mat.set_shader_parameter("ruts", 1.0 if cls == "track" else 0.0)
+		var mi := MeshInstance3D.new()
+		mi.mesh = st.commit()
+		mi.material_override = mat
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_world.add_child(mi)
+
 func _build_roads() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var any := false
 	for r in m.roads:
 		var cls: String = r.cls
-		if not ROAD.has(cls) or cls == "highway":
-			continue   # highways: _build_highways (raised deck, barriers, paint)
+		if not ROAD.has(cls) or cls == "highway" or cls == "track" or cls == "trail":
+			continue   # highways: _build_highways (raised deck, barriers, paint); dirt tracks and trails: _build_tracks
 		var pts: Array = r.pts
 		if pts.size() < 2:
 			continue
@@ -1766,6 +1855,9 @@ func _apply_season() -> void:
 			c = c.lerp(Vector3(0.88, 0.9, 0.94), 0.55)
 		pal[i] = c
 	_ground_mat.set_shader_parameter("pal", pal)
+	if _grass_field and is_instance_valid(_grass_field):
+		var col := _grass_colours()
+		_grass_field.colours(col[0], col[1], col[2], col[3])
 
 ## the Storm Islands: torn-off chunks of land in the sky. Each has a jagged rock underside that tapers to a broken point,
 ## a slightly domed grass top with pines and boulders, and hangs over a sea that runs out to the haze.
@@ -2348,6 +2440,12 @@ var _cover_w := 0
 func surface(lx: float, lz: float) -> String:
 	if _off_map(lx, lz) or over_water(lx, lz):
 		return "step_water"
+	return String(STEP_FOR.get(cover_at(lx, lz), "step"))
+
+## the map's land cover under a point ("grass", "crop", "dirt" …; "" off the map or without data)
+func cover_at(lx: float, lz: float) -> String:
+	if _off_map(lx, lz):
+		return ""
 	if _cover_w == 0:
 		var img := Data.image("maps/%s.data.pngb" % map_id)
 		if img == null:
@@ -2358,12 +2456,12 @@ func surface(lx: float, lz: float) -> String:
 			_cover_w = img.get_width()
 			_cover_bytes = img.get_data()
 	if _cover_w <= 0:
-		return "step"
+		return ""
 	var i := clampi(int((lx / _span + 0.5) * _cover_w), 0, _cover_w - 1)
 	var j := clampi(int((lz / _span + 0.5) * _cover_w), 0, _cover_w - 1)
 	var covers: Array = Data.styles.get("covers", [])
 	var cv := int(_cover_bytes[(j * _cover_w + i) * 3])
-	return String(STEP_FOR.get(String(covers[cv]) if cv < covers.size() else "", "step"))
+	return String(covers[cv]) if cv < covers.size() else ""
 func over_water(lx: float, lz: float) -> bool:
 	if _off_map(lx, lz):
 		return true
@@ -2602,14 +2700,53 @@ func _build_grass_field() -> void:
 							_road_mask[jj * _road_mask_n + ii] = 1
 	var g := preload("res://scripts/vfx/grass_field.gd").new()
 	_world.add_child(g)
-	var tip := Color(0.44, 0.5, 0.22)
-	var base := Color(0.07, 0.12, 0.035)
-	if season == 2:
-		tip = Color(0.75, 0.6, 0.25)
-	elif map_id in ["solara", "wastelands", "horizon-gate", "crystal-badlands"]:
-		tip = Color(0.68, 0.62, 0.34)
-		base = Color(0.2, 0.2, 0.08)
-	g.setup(_grass_here, func(x: float, z: float) -> float: return _ground(x, z), base, tip)
+	_grass_field = g
+	g.world_off = Vector2(_ox, _oz)
+	var col := _grass_colours()
+	g.setup(_grass_here, func(x: float, z: float) -> float: return _ground(x, z), col[0], col[1], Color(0.62, 0.56, 0.3), _grass_kind)
+	g.colours(col[0], col[1], col[2], col[3])
+
+var _grass_field: Node
+## the farmland plot's kind at a world point, as terrain3d.gdshader picks it (0..1: grain, green rows, ploughing, stubble)
+static func crop_plot(wx: float, wz: float) -> float:
+	var plot := (Vector2(wx, wz) / 55.0).floor()
+	return fposmod(plot.x * 0.75487766 + plot.y * 0.56984029 + 0.13, 1.0)
+## which way the plot's rows run: true = crests at fixed x (rows along z)
+static func crop_rows_x(wx: float, wz: float) -> bool:
+	var plot := (Vector2(wx, wz) / 55.0).floor()
+	return fposmod(plot.x * 0.56984029 + plot.y * 0.75487766 + 0.71, 1.0) > 0.5
+## the blades' colours from the ground's own (the palette as the season has it): rooted in the sward's colour, lighter
+## at the tip; the grain in the fields from the crop colour (Nov 28 — the blades were a fixed dark green on any ground)
+func _grass_colours() -> Array:
+	var covers: Array = Data.styles.get("covers", [])
+	var pal: PackedVector3Array = _ground_mat.get_shader_parameter("pal") if _ground_mat else PackedVector3Array()
+	var gi := covers.find("grass")
+	var ci := covers.find("crop")
+	var gv: Vector3 = pal[gi] if gi >= 0 and gi < pal.size() else Vector3(0.34, 0.43, 0.21)
+	var cv: Vector3 = pal[ci] if ci >= 0 and ci < pal.size() else Vector3(0.75, 0.64, 0.27)
+	var tv := _style.get("tint", Vector3.ONE) as Vector3
+	var g := Color(gv.x * tv.x, gv.y * tv.y, gv.z * tv.z)
+	var c := Color(cv.x * tv.x, cv.y * tv.y, cv.z * tv.z)
+	return [g.darkened(0.1), g.lightened(0.32), c.darkened(0.4), c.lightened(0.15)]
+
+## what grows here for the grass field: 2 grain in a field, 3 the forest floor, 1 grass
+func _grass_kind(lx: float, lz: float) -> int:
+	var cv := cover_at(lx, lz)
+	if cv == "crop":
+		# the same plots as the ground shader's farmland (terrain3d.gdshader i_crop): grain stands only where the plot
+		# is ripe grain or green rows (green blades), none on fresh ploughing, short on stubble
+		var k := crop_plot(lx + _ox, lz + _oz)
+		var rx := crop_rows_x(lx + _ox, lz + _oz)
+		if k < 0.4:
+			return 2 if rx else 5      # grain, in rows
+		if k < 0.68:
+			return 7 if rx else 8      # green rows: green blades, in rows
+		if k < 0.86:
+			return 0                   # fresh ploughing: bare
+		return 4 if rx else 6          # stubble
+	if cv == "forest" or cv == "denseForest":
+		return 3
+	return 1
 
 ## circles (local x, z, radius) the region's set pieces stand on, where no grass grows (region_board.gd: the overlook
 ## crag — blades sprouted out of its bare rock cap)
