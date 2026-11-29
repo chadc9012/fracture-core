@@ -43,6 +43,9 @@ class Npc:
 	var greet_cool := 0.0
 	var chat: Dictionary = {}  # the conversation they're in with someone else (street_life.gd), shared by both
 	var path: Array = []       # waypoints after `goal` (out to the sidewalk's walking line, along it, back in)
+	var umbrella: Node3D       # carries one (about half the people who aren't behind a counter), opened in the rain
+	var sheltering := false    # stood in under the awnings out of the rain
+	var rain_cool := 0.0
 
 var npcs := {}                 # id -> Npc
 var state: Dictionary
@@ -70,6 +73,11 @@ var _tie_last := {}         # "a|b" -> seconds of street time when they last tal
 var _tie_n := {}            # "a|b" -> which exchange next
 var _clock := 0.0
 var _me := ""               # the operator's name, as people call it out
+## the weather (street_slice.gd sets it from region_weather.gd): () -> 0..1 how hard it's raining
+var rain_amount: Callable
+var _rain := 0.0
+var _rain_n := 0
+const RAIN_ON := 0.3
 const CHAT_GAP := 150.0     # a pair doesn't repeat themselves for this long
 const OVERHEAR_R := 15.0
 
@@ -115,6 +123,10 @@ func _schedule() -> void:
 	for id in npcs.keys():
 		var n: Npc = npcs[id]
 		if not want.has(id):
+			if not n.leaving and operator and n.mover.position.distance_to(operator.position) < OVERHEAR_R:
+				# packing up: they say so (street_life.gd CLOSE_LINES), in their own voice when you're near
+				var cl := Life.close_line(String(n.p.get("personality", "warm")))
+				_show_bubble(n, cl, maxf(3.0, _speak(id, cl, n.mover.position) + 0.4))
 			n.leaving = true
 			n.goal = Vector3(n.mover.position.x, 0, _span.y - 2.0 if n.mover.position.z > 0.0 else _span.x + 2.0)
 			if not on_avenue():
@@ -176,6 +188,11 @@ func _spawn(o: Dictionary) -> void:
 	n.bubble.visible = false
 	n.mover.add_child(n.bubble)
 	n.greet_cool = 8.0 + float(absi(hash(String(p.id))) % 20)
+	n.rain_cool = 3.0 + float(absi(hash(String(p.id) + "r")) % 25)
+	if absi(hash(String(p.id) + "u")) % 100 < 55 and String(p.get("job", "")) not in ["beat cop", "patrol officer"]:
+		n.umbrella = _umbrella(absi(hash(String(p.id))) % UMBRELLA_COLS.size())
+		n.umbrella.visible = false
+		n.mover.add_child(n.umbrella)
 	npcs[String(p.id)] = n
 	_retag(n)
 
@@ -297,6 +314,8 @@ func _step_one(n: Npc, dt: float) -> void:
 	var mag := 0.0
 	if walking:
 		mag = (1.0 if n.scare > 0.0 else 0.38) if n.activity != "route" else 0.5
+		if _rain > RAIN_ON and n.umbrella == null and n.scare <= 0.0:
+			mag = maxf(mag, 0.62)   # no umbrella: a hunched trot through the rain
 		if not n.chat.is_empty():
 			mag = maxf(mag, 0.5)   # off to see a friend: a purposeful walk
 		if to.length() < 2.0:
@@ -646,6 +665,7 @@ func _free_to_chat(n: Npc) -> bool:
 ## over to the other), play the ones going on, and greet the operator in passing
 func _life(dt: float) -> void:
 	_clock += dt
+	_weather(dt)
 	for n in npcs.values():
 		n.greet_cool = maxf(0.0, n.greet_cool - dt)
 		if n.bubble_t > 0.0:
@@ -680,6 +700,8 @@ func _tie_key(a: String, b: String) -> String:
 	return a + "|" + b if a < b else b + "|" + a
 
 func _try_chat() -> void:
+	if _rain > RAIN_ON:
+		return   # nobody stops to chat in the rain
 	var free: Array = []
 	for id in npcs:
 		if _free_to_chat(npcs[id]):
@@ -782,3 +804,83 @@ func _walk_to(n: Npc, to: Vector3, short: float) -> void:
 	var lane_from := signf(from.x) * (_walk_x - 1.0)
 	n.goal = Vector3(lane_from, 0, from.z)
 	n.path = [Vector3(lane_from, 0, to.z), Vector3(lane, 0, to.z), Vector3(lerpf(lane, end.x, 0.65), 0, end.z)] if signf(lane) != signf(lane_from) else [Vector3(lane, 0, to.z), Vector3(lerpf(lane, end.x, 0.65), 0, end.z)]
+
+# --------------------------------------------------------------------------------------------- the weather on them
+## the rain (street_slice.gd rain_amount): umbrellas open, those without one and with nowhere they must be step in under
+## the awnings by the shopfronts (and back out when it stops), the rest hurry; now and then someone says what they
+## think of it, in their own voice if you're near (street_life.gd RAIN_LINES)
+const UMBRELLA_COLS := [Color(0.08, 0.08, 0.1), Color(0.55, 0.08, 0.1), Color(0.1, 0.22, 0.45), Color(0.85, 0.75, 0.2), Color(0.12, 0.35, 0.22), Color(0.55, 0.55, 0.58)]
+static var _umb_mesh: ArrayMesh
+static var _umb_mats: Array = []
+
+func _umbrella(ci: int) -> Node3D:
+	if _umb_mesh == null:
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var seg := 8
+		var r := 0.56
+		for i in seg:
+			var a0 := TAU * i / seg
+			var a1 := TAU * (i + 1) / seg
+			var p0 := Vector3(cos(a0) * r, 0.0, sin(a0) * r)
+			var p1 := Vector3(cos(a1) * r, 0.0, sin(a1) * r)
+			var top := Vector3(0, 0.24, 0)
+			# each panel bellies a little between its ribs
+			var mid := (p0 + p1) * 0.5 * 0.96 + Vector3(0, 0.05, 0)
+			for t in [[top, p0, mid], [top, mid, p1], [p0, mid, mid + Vector3(0, -0.02, 0)]]:
+				for v in t:
+					st.add_vertex(v)
+		st.generate_normals()
+		_umb_mesh = st.commit()
+		var stick := CylinderMesh.new()
+		stick.top_radius = 0.012
+		stick.bottom_radius = 0.012
+		stick.height = 0.85
+		stick.radial_segments = 6
+		var st2 := SurfaceTool.new()
+		st2.begin(Mesh.PRIMITIVE_TRIANGLES)
+		st2.append_from(stick, 0, Transform3D(Basis(), Vector3(0, -0.2, 0)))
+		st2.commit(_umb_mesh)
+		for c in UMBRELLA_COLS:
+			var m := StandardMaterial3D.new()
+			m.albedo_color = c
+			m.roughness = 0.35
+			m.cull_mode = BaseMaterial3D.CULL_DISABLED
+			_umb_mats.append(m)
+	var mi := MeshInstance3D.new()
+	mi.mesh = _umb_mesh
+	mi.set_surface_override_material(0, _umb_mats[ci])
+	var dark := StandardMaterial3D.new()
+	dark.albedo_color = Color(0.1, 0.1, 0.1)
+	mi.set_surface_override_material(1, dark)
+	mi.position = Vector3(0.12, 2.05, 0.08)
+	mi.rotation = Vector3(0.08, 0, -0.1)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi
+
+func _weather(dt: float) -> void:
+	var r := float(rain_amount.call()) if rain_amount.is_valid() else 0.0
+	_rain = r
+	var wet := r > RAIN_ON
+	for id in npcs:
+		var n: Npc = npcs[id]
+		if n.umbrella:
+			n.umbrella.visible = wet and n.mover.visible
+		# under the awnings: off-duty people with no umbrella (not at a counter, not walking a beat or a route)
+		var should := wet and n.umbrella == null and n.activity in ["sit", "shop", "wait", "play"] and not n.leaving and n.chat.is_empty() and on_avenue()
+		if should and not n.sheltering:
+			n.sheltering = true
+			var side := signf(n.mover.position.x) if absf(n.mover.position.x) > 0.5 else 1.0
+			_walk_to(n, Vector3(side * (_walk_x + 2.4), 0, n.mover.position.z + float(absi(hash(id)) % 5) - 2.0), 0.0)
+		elif not should and n.sheltering:
+			n.sheltering = false
+			if not n.leaving:
+				_walk_to(n, _spot(n.place, id), 0.0)
+		# a word about it, now and then, near you
+		if wet:
+			n.rain_cool -= dt
+			if n.rain_cool <= 0.0 and operator and n.chat.is_empty() and n.bubble_t <= 0.0 and n.mover.position.distance_to(operator.position) < OVERHEAR_R:
+				n.rain_cool = 70.0 + float(absi(hash(id + str(_rain_n))) % 60)
+				_rain_n += 1
+				var line := Life.rain_line(String(n.p.get("personality", "warm")), _rain_n)
+				_show_bubble(n, line, maxf(2.8, _speak(id, line, n.mover.position) + 0.3))

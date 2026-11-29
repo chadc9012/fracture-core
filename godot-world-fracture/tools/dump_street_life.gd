@@ -33,6 +33,13 @@ func _initialize() -> void:
 		for k in ["Cash first. What do you want?", "For you? I've got something under the counter today.", "Take a look — it's all fresh today.",
 				"Sold out — come back tomorrow, I restock first thing.", "We already shook on it. Fifteen off, today only.", "Asked and answered. Prices are on the board."]:
 			_add(lines, seen, "SH_%s_say_%d" % [id, k.length()], id, k)
+	# everyone on the streets: their rain lines and their packing-up line, in their own voice
+	for p in People.PEOPLE + People.NEON:
+		var pid := String(p.id)
+		var pers := String(p.get("personality", "warm"))
+		for i in (Life.RAIN_LINES.get(pers, Life.RAIN_LINES.warm) as Array).size():
+			_add(lines, seen, "SW_%s_%d" % [pid, i], pid, Life.rain_line(pers, i))
+		_add(lines, seen, "SC_%s" % pid, pid, Life.close_line(pers))
 	var f := FileAccess.open("res://data/dialogue/street_life.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify({ "source": "tools/dump_street_life.gd (street_life.gd TIES, merchants.gd)", "lines": lines }, "\t"))
 	print("street_life.json: %d lines" % lines.size())

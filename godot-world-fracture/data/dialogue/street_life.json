@@ -1175,6 +1175,1086 @@
 			"person": "dex",
 			"speaker": "DEX OKORO",
 			"text": "Asked and answered. Prices are on the board."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SW_rosa_0",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Oh, here it comes. Get under cover, love!"
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SW_rosa_1",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Rain again. Good for the plants, I suppose."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SC_rosa",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "That's me done for today. Get home safe!"
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SW_marcus_0",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Great. Just great."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SW_marcus_1",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Rain. Of course."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SC_marcus",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Done. Night."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SW_dana_0",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "This coat was not cheap."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SW_dana_1",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "Honestly, this city."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SC_dana",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "That will do for today."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SW_luis_0",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "The one day I wash the car."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SW_luis_1",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "Even the sky's given up on us."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SC_luis",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "Another day survived. Barely."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SW_priya_0",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "Did anyone see this on the forecast? Because I didn't."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SW_priya_1",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "Typical. Left my umbrella at home, didn't I."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SC_priya",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "Right, that's me — same time tomorrow, don't you forget."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SW_theo_0",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Did anyone see this on the forecast? Because I didn't."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SW_theo_1",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Typical. Left my umbrella at home, didn't I."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SC_theo",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Right, that's me — same time tomorrow, don't you forget."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SW_jade_0",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Ha! Free shower!"
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SW_jade_1",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Puddle-jumping weather!"
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SC_jade",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Shift's over! See you tomorrow!"
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SW_samuel_0",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "Did anyone see this on the forecast? Because I didn't."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SW_samuel_1",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "Typical. Left my umbrella at home, didn't I."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SC_samuel",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "Right, that's me — same time tomorrow, don't you forget."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SW_nina_0",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "This coat was not cheap."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SW_nina_1",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "Honestly, this city."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SC_nina",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "That will do for today."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SW_kofi_0",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "The one day I wash the car."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SW_kofi_1",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "Even the sky's given up on us."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SC_kofi",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "Another day survived. Barely."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SW_elena_0",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "Oh no, my hair…"
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SW_elena_1",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "…I'll just wait it out."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SC_elena",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "Um — bye, see you…"
+		},
+		{
+			"age": 24,
+			"body": "male",
+			"id": "SW_ravi_0",
+			"person": "ravi",
+			"speaker": "RAVI SHAH",
+			"text": "Is that thunder? That's thunder."
+		},
+		{
+			"age": 24,
+			"body": "male",
+			"id": "SW_ravi_1",
+			"person": "ravi",
+			"speaker": "RAVI SHAH",
+			"text": "I hate when it gets dark like this."
+		},
+		{
+			"age": 24,
+			"body": "male",
+			"id": "SC_ravi",
+			"person": "ravi",
+			"speaker": "RAVI SHAH",
+			"text": "Home before dark, home before dark…"
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SW_tony_0",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "Great. Just great."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SW_tony_1",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "Rain. Of course."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SC_tony",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "Done. Night."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SW_mei_0",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Ha! Free shower!"
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SW_mei_1",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Puddle-jumping weather!"
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SC_mei",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Shift's over! See you tomorrow!"
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SW_jonah_0",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "Oh no, my hair…"
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SW_jonah_1",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "…I'll just wait it out."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SC_jonah",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "Um — bye, see you…"
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SW_vale_0",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "This coat was not cheap."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SW_vale_1",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "Honestly, this city."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SC_vale",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "That will do for today."
+		},
+		{
+			"age": 49,
+			"body": "male",
+			"id": "SW_voss_0",
+			"person": "voss",
+			"speaker": "COMMANDER ELIAS VOSS",
+			"text": "Great. Just great."
+		},
+		{
+			"age": 49,
+			"body": "male",
+			"id": "SW_voss_1",
+			"person": "voss",
+			"speaker": "COMMANDER ELIAS VOSS",
+			"text": "Rain. Of course."
+		},
+		{
+			"age": 49,
+			"body": "male",
+			"id": "SC_voss",
+			"person": "voss",
+			"speaker": "COMMANDER ELIAS VOSS",
+			"text": "Done. Night."
+		},
+		{
+			"age": 38,
+			"body": "female",
+			"id": "SW_seraphine_0",
+			"person": "seraphine",
+			"speaker": "DR. SERAPHINE VALE",
+			"text": "This coat was not cheap."
+		},
+		{
+			"age": 38,
+			"body": "female",
+			"id": "SW_seraphine_1",
+			"person": "seraphine",
+			"speaker": "DR. SERAPHINE VALE",
+			"text": "Honestly, this city."
+		},
+		{
+			"age": 38,
+			"body": "female",
+			"id": "SC_seraphine",
+			"person": "seraphine",
+			"speaker": "DR. SERAPHINE VALE",
+			"text": "That will do for today."
+		},
+		{
+			"age": 55,
+			"body": "female",
+			"id": "SW_ward_0",
+			"person": "ward",
+			"speaker": "DIRECTOR HELENA WARD",
+			"text": "The one day I wash the car."
+		},
+		{
+			"age": 55,
+			"body": "female",
+			"id": "SW_ward_1",
+			"person": "ward",
+			"speaker": "DIRECTOR HELENA WARD",
+			"text": "Even the sky's given up on us."
+		},
+		{
+			"age": 55,
+			"body": "female",
+			"id": "SC_ward",
+			"person": "ward",
+			"speaker": "DIRECTOR HELENA WARD",
+			"text": "Another day survived. Barely."
+		},
+		{
+			"age": 36,
+			"body": "male",
+			"id": "SW_kael_0",
+			"person": "kael",
+			"speaker": "KAEL DRAVEN",
+			"text": "The one day I wash the car."
+		},
+		{
+			"age": 36,
+			"body": "male",
+			"id": "SW_kael_1",
+			"person": "kael",
+			"speaker": "KAEL DRAVEN",
+			"text": "Even the sky's given up on us."
+		},
+		{
+			"age": 36,
+			"body": "male",
+			"id": "SC_kael",
+			"person": "kael",
+			"speaker": "KAEL DRAVEN",
+			"text": "Another day survived. Barely."
+		},
+		{
+			"age": 61,
+			"body": "male",
+			"id": "SW_rainer_0",
+			"person": "rainer",
+			"speaker": "GENERAL MARCUS RAINER",
+			"text": "This coat was not cheap."
+		},
+		{
+			"age": 61,
+			"body": "male",
+			"id": "SW_rainer_1",
+			"person": "rainer",
+			"speaker": "GENERAL MARCUS RAINER",
+			"text": "Honestly, this city."
+		},
+		{
+			"age": 61,
+			"body": "male",
+			"id": "SC_rainer",
+			"person": "rainer",
+			"speaker": "GENERAL MARCUS RAINER",
+			"text": "That will do for today."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SW_cole_0",
+			"person": "cole",
+			"speaker": "CAPTAIN ADRIAN COLE",
+			"text": "Oh, here it comes. Get under cover, love!"
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SW_cole_1",
+			"person": "cole",
+			"speaker": "CAPTAIN ADRIAN COLE",
+			"text": "Rain again. Good for the plants, I suppose."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SC_cole",
+			"person": "cole",
+			"speaker": "CAPTAIN ADRIAN COLE",
+			"text": "That's me done for today. Get home safe!"
+		},
+		{
+			"age": 40,
+			"body": "female",
+			"id": "SW_ilyra_0",
+			"person": "ilyra",
+			"speaker": "ILYRA SEN",
+			"text": "Oh, here it comes. Get under cover, love!"
+		},
+		{
+			"age": 40,
+			"body": "female",
+			"id": "SW_ilyra_1",
+			"person": "ilyra",
+			"speaker": "ILYRA SEN",
+			"text": "Rain again. Good for the plants, I suppose."
+		},
+		{
+			"age": 40,
+			"body": "female",
+			"id": "SC_ilyra",
+			"person": "ilyra",
+			"speaker": "ILYRA SEN",
+			"text": "That's me done for today. Get home safe!"
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SW_auren_0",
+			"person": "auren",
+			"speaker": "AUREN THALE",
+			"text": "The one day I wash the car."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SW_auren_1",
+			"person": "auren",
+			"speaker": "AUREN THALE",
+			"text": "Even the sky's given up on us."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SC_auren",
+			"person": "auren",
+			"speaker": "AUREN THALE",
+			"text": "Another day survived. Barely."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SW_nyx_0",
+			"person": "nyx",
+			"speaker": "NYX",
+			"text": "The one day I wash the car."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SW_nyx_1",
+			"person": "nyx",
+			"speaker": "NYX",
+			"text": "Even the sky's given up on us."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SC_nyx",
+			"person": "nyx",
+			"speaker": "NYX",
+			"text": "Another day survived. Barely."
+		},
+		{
+			"age": 34,
+			"body": "male",
+			"id": "SW_goliath_0",
+			"person": "goliath",
+			"speaker": "MARCUS \"GOLIATH\" REYES",
+			"text": "Oh, here it comes. Get under cover, love!"
+		},
+		{
+			"age": 34,
+			"body": "male",
+			"id": "SW_goliath_1",
+			"person": "goliath",
+			"speaker": "MARCUS \"GOLIATH\" REYES",
+			"text": "Rain again. Good for the plants, I suppose."
+		},
+		{
+			"age": 34,
+			"body": "male",
+			"id": "SC_goliath",
+			"person": "goliath",
+			"speaker": "MARCUS \"GOLIATH\" REYES",
+			"text": "That's me done for today. Get home safe!"
+		},
+		{
+			"age": 30,
+			"body": "male",
+			"id": "SW_cipher_0",
+			"person": "cipher",
+			"speaker": "ARI \"CIPHER\" VOLK",
+			"text": "This coat was not cheap."
+		},
+		{
+			"age": 30,
+			"body": "male",
+			"id": "SW_cipher_1",
+			"person": "cipher",
+			"speaker": "ARI \"CIPHER\" VOLK",
+			"text": "Honestly, this city."
+		},
+		{
+			"age": 30,
+			"body": "male",
+			"id": "SC_cipher",
+			"person": "cipher",
+			"speaker": "ARI \"CIPHER\" VOLK",
+			"text": "That will do for today."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SW_crane_0",
+			"person": "crane",
+			"speaker": "PREFECT LYSANDER CRANE",
+			"text": "This coat was not cheap."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SW_crane_1",
+			"person": "crane",
+			"speaker": "PREFECT LYSANDER CRANE",
+			"text": "Honestly, this city."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SC_crane",
+			"person": "crane",
+			"speaker": "PREFECT LYSANDER CRANE",
+			"text": "That will do for today."
+		},
+		{
+			"age": 58,
+			"body": "female",
+			"id": "SW_oda_0",
+			"person": "oda",
+			"speaker": "CHIEF ODA",
+			"text": "Great. Just great."
+		},
+		{
+			"age": 58,
+			"body": "female",
+			"id": "SW_oda_1",
+			"person": "oda",
+			"speaker": "CHIEF ODA",
+			"text": "Rain. Of course."
+		},
+		{
+			"age": 58,
+			"body": "female",
+			"id": "SC_oda",
+			"person": "oda",
+			"speaker": "CHIEF ODA",
+			"text": "Done. Night."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SW_gloria_0",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "Great. Just great."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SW_gloria_1",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "Rain. Of course."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SC_gloria",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "Done. Night."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SW_vesper_0",
+			"person": "vesper",
+			"speaker": "VESPER",
+			"text": "Did anyone see this on the forecast? Because I didn't."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SW_vesper_1",
+			"person": "vesper",
+			"speaker": "VESPER",
+			"text": "Typical. Left my umbrella at home, didn't I."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SC_vesper",
+			"person": "vesper",
+			"speaker": "VESPER",
+			"text": "Right, that's me — same time tomorrow, don't you forget."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SW_kai_0",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "This coat was not cheap."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SW_kai_1",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "Honestly, this city."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SC_kai",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "That will do for today."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SW_vex_0",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "Great. Just great."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SW_vex_1",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "Rain. Of course."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SC_vex",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "Done. Night."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SW_hana_0",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "Did anyone see this on the forecast? Because I didn't."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SW_hana_1",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "Typical. Left my umbrella at home, didn't I."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SC_hana",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "Right, that's me — same time tomorrow, don't you forget."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SW_dex_0",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "The one day I wash the car."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SW_dex_1",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Even the sky's given up on us."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SC_dex",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Another day survived. Barely."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SW_lin_0",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Oh, here it comes. Get under cover, love!"
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SW_lin_1",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Rain again. Good for the plants, I suppose."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SC_lin",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "That's me done for today. Get home safe!"
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SW_rhea_0",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "This coat was not cheap."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SW_rhea_1",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "Honestly, this city."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SC_rhea",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "That will do for today."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SW_marco_0",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "The one day I wash the car."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SW_marco_1",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "Even the sky's given up on us."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SC_marco",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "Another day survived. Barely."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SW_juno_0",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "Is that thunder? That's thunder."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SW_juno_1",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "I hate when it gets dark like this."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SC_juno",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "Home before dark, home before dark…"
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SW_silas_0",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "This coat was not cheap."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SW_silas_1",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "Honestly, this city."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SC_silas",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "That will do for today."
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SW_tasha_0",
+			"person": "tasha",
+			"speaker": "TASHA GREENE",
+			"text": "Ha! Free shower!"
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SW_tasha_1",
+			"person": "tasha",
+			"speaker": "TASHA GREENE",
+			"text": "Puddle-jumping weather!"
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SC_tasha",
+			"person": "tasha",
+			"speaker": "TASHA GREENE",
+			"text": "Shift's over! See you tomorrow!"
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SW_benny_0",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "Did anyone see this on the forecast? Because I didn't."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SW_benny_1",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "Typical. Left my umbrella at home, didn't I."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SC_benny",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "Right, that's me — same time tomorrow, don't you forget."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SW_ivy_0",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Ha! Free shower!"
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SW_ivy_1",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Puddle-jumping weather!"
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SC_ivy",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Shift's over! See you tomorrow!"
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SW_moss_0",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "The one day I wash the car."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SW_moss_1",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "Even the sky's given up on us."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SC_moss",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "Another day survived. Barely."
+		},
+		{
+			"age": 38,
+			"body": "female",
+			"id": "SW_sable_0",
+			"person": "sable",
+			"speaker": "FIXER SABLE",
+			"text": "The one day I wash the car."
+		},
+		{
+			"age": 38,
+			"body": "female",
+			"id": "SW_sable_1",
+			"person": "sable",
+			"speaker": "FIXER SABLE",
+			"text": "Even the sky's given up on us."
+		},
+		{
+			"age": 38,
+			"body": "female",
+			"id": "SC_sable",
+			"person": "sable",
+			"speaker": "FIXER SABLE",
+			"text": "Another day survived. Barely."
 		}
 	],
 	"source": "tools/dump_street_life.gd (street_life.gd TIES, merchants.gd)"

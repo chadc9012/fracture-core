@@ -153,3 +153,33 @@ static func short(name: String) -> String:
 	if w.size() >= 2 and w[0] in ["Officer", "Captain", "Dr.", "Director", "Commander", "General", "Prefect", "Chief", "Fixer", "Big", "Old"]:
 		return w[0] + " " + w[w.size() - 1]
 	return w[0] if w.size() > 0 else name
+
+## what they say when it rains on them, by personality (voiced per person: data/dialogue/street_life.json SW_)
+const RAIN_LINES := {
+	"warm": ["Oh, here it comes. Get under cover, love!", "Rain again. Good for the plants, I suppose."],
+	"cheerful": ["Ha! Free shower!", "Puddle-jumping weather!"],
+	"chatty": ["Did anyone see this on the forecast? Because I didn't.", "Typical. Left my umbrella at home, didn't I."],
+	"gruff": ["Great. Just great.", "Rain. Of course."],
+	"proud": ["This coat was not cheap.", "Honestly, this city."],
+	"cynical": ["The one day I wash the car.", "Even the sky's given up on us."],
+	"shy": ["Oh no, my hair…", "…I'll just wait it out."],
+	"nervous": ["Is that thunder? That's thunder.", "I hate when it gets dark like this."],
+}
+## what they say packing up at the end of the day, by personality (SC_)
+const CLOSE_LINES := {
+	"warm": "That's me done for today. Get home safe!",
+	"cheerful": "Shift's over! See you tomorrow!",
+	"chatty": "Right, that's me — same time tomorrow, don't you forget.",
+	"gruff": "Done. Night.",
+	"proud": "That will do for today.",
+	"cynical": "Another day survived. Barely.",
+	"shy": "Um — bye, see you…",
+	"nervous": "Home before dark, home before dark…",
+}
+
+static func rain_line(personality: String, n: int) -> String:
+	var ls: Array = RAIN_LINES.get(personality, RAIN_LINES.warm)
+	return String(ls[posmod(n, ls.size())])
+
+static func close_line(personality: String) -> String:
+	return String(CLOSE_LINES.get(personality, CLOSE_LINES.warm))
