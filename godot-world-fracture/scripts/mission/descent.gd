@@ -67,11 +67,13 @@ var progress := { "done": [], "current": "fd-02", "kills": 0, "relay": 0, "timer
 var world_id := ""
 ## the deserts are the Fracture Raiders' ground: their grunts and brutes stand in for the Nexus scouts and elites there
 ## (enemies.gd "raider", "brute")
-const RAIDER_LANDS := ["wastelands", "ember", "crystal-badlands"]
+## Only the Wastelands: the script's fights there are raiders (Mission 44's gate road, the army's raider camps and the
+## warlord's war-machine, R03 / R06); Ember's are the Choir and the foundry guard, the Crystal Badlands' the Ascendancy
+const RAIDER_LANDS := ["wastelands"]
 func _who(t: String) -> String:
 	if world_id not in RAIDER_LANDS:
 		return t
-	return {"scout": "raider", "elite": "brute"}.get(t, t)
+	return {"scout": "raider", "elite": "brute", "executor": "brute"}.get(t, t)
 var cutscene: Control
 var boss: Node3D
 var scenarios: Control        # scenario_runner.gd

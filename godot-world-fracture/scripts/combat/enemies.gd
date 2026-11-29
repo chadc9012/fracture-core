@@ -42,7 +42,7 @@ const TYPES := {
 	# laying down fire for the grunts (descent.gd RAIDER_LANDS: in place of the Nexus elite there)
 	"brute": { "name": "Raider Brute", "frame": "goliath", "model": "raider-brute", "outfit": "npc-army", "plating": "", "optics": "", "hull": 170.0, "range": 18.0, "speed": 0.55, "damage": 5.0, "cool": 1.7, "burst": 8, "spread": 0.08, "melee": false, "fly": 0.0, "weapon": "heavy.glb", "scale": 1.0, "poise": 120.0, "evade": 0.0, "guard": "brace", "role": "suppress", "aggro": 0.75 },
 	"elite": { "name": "Nexus Heavy", "frame": "goliath", "plating": "cobalt", "optics": "amber", "hull": 160.0, "range": 10.0, "speed": 0.55, "damage": 9.0, "cool": 1.8, "burst": 4, "spread": 0.07, "melee": false, "fly": 0.0, "weapon": "rifle-fusion.glb", "tint": 0.12, "scale": 1.0, "shield": 30.0, "poise": 110.0, "evade": 0.0, "guard": "brace", "role": "assault", "aggro": 0.8 },
-	"executor": { "name": "Executor", "frame": "nyx", "plating": "crimson", "optics": "red", "hull": 150.0, "range": 1.8, "speed": 1.0, "damage": 16.0, "cool": 1.1, "burst": 1, "spread": 0.0, "melee": true, "fly": 0.0, "weapon": "", "scale": 1.0, "poise": 70.0, "evade": 0.25, "guard": "block", "combo": 3, "role": "assault", "aggro": 1.0 },
+	"executor": { "name": "Nexus Executor", "frame": "nyx", "plating": "crimson", "optics": "red", "hull": 150.0, "range": 1.8, "speed": 1.0, "damage": 16.0, "cool": 1.1, "burst": 1, "spread": 0.0, "melee": true, "fly": 0.0, "weapon": "", "tint": 0.15, "scale": 1.0, "poise": 70.0, "evade": 0.25, "guard": "block", "combo": 3, "role": "assault", "aggro": 1.0 },
 	"marksman": { "name": "Nexus Sniper", "frame": "cipher", "plating": "ivory", "optics": "violet", "hull": 45.0, "range": 30.0, "speed": 0.6, "damage": 28.0, "cool": 3.2, "burst": 1, "spread": 0.012, "melee": false, "fly": 0.0, "weapon": "rifle-sniper.glb", "tint": 0.1, "scale": 1.0, "poise": 35.0, "evade": 0.5, "guard": "", "role": "cover", "aggro": 0.2 },
 	"drone": { "name": "Surveillance Drone", "frame": "", "plating": "", "optics": "cyan", "hull": 22.0, "range": 9.0, "speed": 0.9, "damage": 3.0, "cool": 0.9, "burst": 2, "spread": 0.06, "melee": false, "fly": 4.0, "weapon": "", "scale": 1.0, "poise": 25.0, "evade": 0.0, "guard": "", "role": "suppress", "aggro": 0.5 },
 }
@@ -195,7 +195,7 @@ const SUITS := {
 	"scout": ["nexus-infantry", "cipher", "male"],      # Meshy, Nov 24, from the enemies board's Nexus Infantry
 	"marksman": ["nexus-sniper", "cipher", "male"],      # Meshy, Nov 28: the Nexus Sniper (ghillie cloak), same board
 	"elite": ["nexus-heavy", "goliath", "male"],         # Meshy, Nov 28: the Nexus Heavy (powered armour), same board
-	"executor": ["warlock", "cipher", "female"],
+	"executor": ["nexus-executor", "nyx", "female"],     # Meshy, Nov 29: the Nexus Executor (black / crimson, arm blades)
 }
 
 func _tint(e: Enemy, c: Color, strength := 0.55) -> void:
