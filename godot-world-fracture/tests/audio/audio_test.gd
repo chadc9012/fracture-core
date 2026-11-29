@@ -11,7 +11,7 @@ var a: Node
 
 func _init() -> void:
 	var r := Radio.new()
-	ok = ok and Radio.stations().size() == 7 and Radio.station_ids()[0] == "hiphop"
+	ok = ok and Radio.stations().size() == 8 and Radio.station_ids()[0] == "hiphop"
 	# every path the data names ships
 	var missing: Array[String] = []
 	for s in Radio.stations():
@@ -43,7 +43,27 @@ func _init() -> void:
 	for i in 9:
 		id = Radio.next_station(id)
 		dial.append(id)
-	ok = ok and dial[0] == "hiphop" and dial[6] == "comedy" and dial[7] == "" and dial[8] == "hiphop"
+	ok = ok and dial[0] == "hiphop" and dial[6] == "comedy" and dial[7] == "pirate" and dial[8] == ""
+	# the pirate station (Nov 29): its ID, then a record, then the DJ after every record, naming what's really on
+	r.tune("pirate")
+	var ps: Array[String] = []
+	var dj_lines: Array[String] = []
+	for i in 9:
+		var now := r.on_air()
+		ps.append("ID" if bool(now.ident) else ("DJ" if bool(now.get("dj", false)) else ("AD" if bool(now.advertisement) else "REC")))
+		if bool(now.get("dj", false)):
+			dj_lines.append(r.line())
+			ok = ok and ResourceLoader.exists(String(now.path))
+		r.advance()
+	ok = ok and ps == ["ID", "REC", "DJ", "REC", "DJ", "REC", "DJ", "REC", "DJ"]
+	ok = ok and dj_lines.size() == 4 and dj_lines[0].begins_with("PIRATE 88.3") and dj_lines[0] != dj_lines[1]
+	ok = ok and Radio.pirate_line("exotic", 7).contains("exotic at Rusty Trigger: ") and Radio.pirate_line("contraband", 7).contains("Street Skates")
+	var mixed := {}
+	for t in Radio.station_def("pirate").tracks:
+		mixed[String(t.artist)] = true
+	ok = ok and mixed.size() >= 2
+	if not ok:
+		print("pirate: ", ps, dj_lines)
 	# off: nothing on air
 	r.tune("")
 	ok = ok and r.on_air().is_empty() and r.line() == "RADIO OFF"

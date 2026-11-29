@@ -19,6 +19,8 @@ const StreetCar := preload("res://scripts/driving/street_car.gd")
 const StaticBatch := preload("res://scripts/static_batch.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
+const JSR := preload("res://scripts/ui/jsr_style.gd")
+const Graffiti := preload("res://scripts/vfx/graffiti.gd")
 const Progression := preload("res://scripts/progress/progression.gd")
 const Nexus := preload("res://scripts/city/nexus_districts.gd")
 const FLEET := "res://models/fleet/"
@@ -187,7 +189,26 @@ func _markers() -> void:
 		label.visibility_range_begin = 16.0   # up close it filled the left of the screen over the HUD (polish, Nov 21)
 		label.visibility_range_end = 45.0
 		root.add_child(label)
-		markers.append({ "id": id, "root": root, "pos": root.position, "mat": mat, "beam": beam, "label": label, "length": route_for(e).race_length() })
+		# a painted wall by the meet, against the west facade (owner, Nov 29: "Jetset radio style"; and so a meet is seen
+		# from down the street): a concrete slab with a crew's piece on it
+		var wx: float = -(float(slice.ROAD_W) * 0.5 + float(slice.WALK_W) - 0.18)
+		var wall := MeshInstance3D.new()
+		var wb := BoxMesh.new()
+		wb.size = Vector3(0.3, 3.6, 11.0)
+		wall.mesh = wb
+		var wm := StandardMaterial3D.new()
+		wm.albedo_color = Color(0.42, 0.41, 0.4)
+		wm.roughness = 0.95
+		wall.material_override = wm
+		wall.position = Vector3(wx, 1.8, float(e.at))
+		slice.world.add_child(wall)
+		Graffiti.piece(slice.world, Graffiti.pick(String(id)), Vector3(wx + 0.15, 1.9, float(e.at)), Vector3.RIGHT, 9.6, 0.03)
+		var gm := {}
+		if slice.get("gps"):
+			# each meet on the GPS, pinned to the rim (owner, Nov 29: race meets were "hard to find")
+			gm = { "p": Vector2(0.0, float(e.at)), "color": Color.WHITE, "label": "Race", "pin": true, "near": 400.0 }
+			slice.gps.marks.append(gm)
+		markers.append({ "id": id, "root": root, "pos": root.position, "mat": mat, "beam": beam, "label": label, "length": route_for(e).race_length(), "gps": gm })
 	refresh_markers()
 
 ## the meets' colours and words follow the ladder: pink underground, cyan sanctioned, grey until you've the reputation
@@ -211,6 +232,11 @@ func refresh_markers() -> void:
 			"" if open else "\nNEEDS " + String(Career.TIERS[int(e.tier)].name)]
 		lbl.modulate = c.lightened(0.35)
 		(mk.root as Node3D).visible = state == ""
+		var gm: Dictionary = mk.get("gps", {})
+		if not gm.is_empty():
+			gm.color = c
+			gm.label = ("Race · " + String(e.name)).substr(0, 22) if state == "" else ""
+			gm.pin = state == ""
 
 func _offer_text() -> String:
 	if offer == "":
@@ -622,6 +648,7 @@ func _step_race(dt: float, car: RefCounted) -> void:
 			state = "racing"
 			Sound.sfx("confirm", -2.0)
 			if not bool(ev.legal):
+				heat.scanner = Gear.has_contraband(Gear.load_save(), "scanner")
 				heat.start(int(ev.get("heat", 1)))
 				_block_t = 25.0
 		return
@@ -1169,6 +1196,11 @@ func _ui() -> void:
 	result.add_theme_constant_override("shadow_offset_y", 2)
 	result.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	result.visible = false
+	# the street look (owner, Nov 29: "Jetset radio style"): the results in loud outlined capitals
+	JSR.title(result, 34)
+	result.uppercase = true
+	JSR.title(hud, 20)
+	hud.uppercase = true
 	slice.add_child(result)
 	rhud = RaceHud.new()
 	rhud.visible = false

@@ -1,0 +1,84 @@
+{
+ "name": "Pirate 88.3 \u00b7 Rooftop Signal",
+ "dj": "DJ Volta",
+ "ident": {
+  "title": "Station ID",
+  "artist": "DJ Volta",
+  "path": "res://audio/radio/pirate/ident.ogg",
+  "text": "You're locked to eighty eight point three. Rooftop Signal. Pirate radio, no license, no apologies. This is DJ Volta, and the city is ours tonight."
+ },
+ "segments": [
+  {
+   "id": "exotic-1",
+   "topic": "exotic",
+   "text": "Listen up. Rusty Trigger just got a crate in. One piece, this week only. You know the alley. Don't make me say it twice.",
+   "path": "res://audio/radio/pirate/exotic-1.ogg"
+  },
+  {
+   "id": "race-1",
+   "topic": "race",
+   "text": "Engines on the avenue tonight. The meets are pinned on your map. Win one, and I'll say your name on air.",
+   "path": "res://audio/radio/pirate/race-1.ogg"
+  },
+  {
+   "id": "hot-1",
+   "topic": "hot",
+   "text": "Fell off a convoy, if you know what I mean. Hot iron at the black market, cheap. Grab it before the owners come looking.",
+   "path": "res://audio/radio/pirate/hot-1.ogg"
+  },
+  {
+   "id": "skate-1",
+   "topic": "skate",
+   "text": "Skaters! Race is on, east sidewalk, right by the spawn. Grind the rails, tag the walls, beat the clock. Gold pays.",
+   "path": "res://audio/radio/pirate/skate-1.ogg"
+  },
+  {
+   "id": "street-1",
+   "topic": "street",
+   "text": "They paint over it. We paint it back. That's the deal, and we never miss a day.",
+   "path": "res://audio/radio/pirate/street-1.ogg"
+  },
+  {
+   "id": "contraband-1",
+   "topic": "contraband",
+   "text": "Hey, skaters. Rusty's selling skates with grind plates. Lace up and take the sidewalks back.",
+   "path": "res://audio/radio/pirate/contraband-1.ogg"
+  },
+  {
+   "id": "exotic-2",
+   "topic": "exotic",
+   "text": "Something strange behind the counter at Rusty Trigger's. One week, then it's gone. Bring Nex. Leave the questions.",
+   "path": "res://audio/radio/pirate/exotic-2.ogg"
+  },
+  {
+   "id": "race-2",
+   "topic": "race",
+   "text": "Street meet is live. Bring something fast, and keep it off the radar. Heat's up, you run, you hide, you lose them.",
+   "path": "res://audio/radio/pirate/race-2.ogg"
+  },
+  {
+   "id": "contraband-2",
+   "topic": "contraband",
+   "text": "Police scanner at the black market. Hear them coming before they ever see you.",
+   "path": "res://audio/radio/pirate/contraband-2.ogg"
+  },
+  {
+   "id": "skate-2",
+   "topic": "skate",
+   "text": "Somebody went gold on the sidewalk course and I want a rematch. Rooftop Signal says, go faster.",
+   "path": "res://audio/radio/pirate/skate-2.ogg"
+  },
+  {
+   "id": "hot-2",
+   "topic": "hot",
+   "text": "New boxes at the black market every morning. No receipts, no warranty, no problem.",
+   "path": "res://audio/radio/pirate/hot-2.ogg"
+  },
+  {
+   "id": "street-2",
+   "topic": "street",
+   "text": "Rooftop Signal, broadcasting from somewhere you will never find. Stay loud, Nexus City.",
+   "path": "res://audio/radio/pirate/street-2.ogg"
+  }
+ ]
+}

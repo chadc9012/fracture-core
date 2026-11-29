@@ -85,8 +85,13 @@ func _build_gps(span: Vector2) -> void:
 				var mz := k * LENGTH
 				gps.lines.append({ "a": Vector2(sd * Nexus.FACADE, mz), "b": Vector2(sd * Nexus.MOUTH_OUT, mz), "w": 10.0, "color": walk_c })
 				gps.lines.append({ "a": Vector2(sd * (Nexus.MOUTH_OUT + Nexus.COURT_OUT) * 0.5, mz - Nexus.COURT_HALF), "b": Vector2(sd * (Nexus.MOUTH_OUT + Nexus.COURT_OUT) * 0.5, mz + Nexus.COURT_HALF), "w": Nexus.COURT_OUT - Nexus.MOUTH_OUT, "color": Color(0.2, 0.26, 0.3, 0.9) })
-				var nm := String(Nexus.NAMES.get(String(Nexus.COURTS[k][0 if sd < 0.0 else 1]), ""))
-				gps.marks.append({ "p": Vector2(sd * (Nexus.MOUTH_OUT + Nexus.COURT_OUT) * 0.5, mz), "color": Color(0.75, 0.85, 1.0, 0.9), "label": nm.capitalize().substr(0, 18), "near": 120.0 })
+				var cid := String(Nexus.COURTS[k][0 if sd < 0.0 else 1])
+				var nm := String(Nexus.NAMES.get(cid, ""))
+				if cid == "rusty":
+					# the black market: always on the dial, pinned to the rim (owner, Nov 29: "hard to find")
+					gps.marks.append({ "p": Vector2(sd * (Nexus.COURT_OUT - 6.0), mz), "color": Color(1.0, 0.25, 0.3), "label": "Black market", "pin": true, "always": true })
+				else:
+					gps.marks.append({ "p": Vector2(sd * (Nexus.MOUTH_OUT + Nexus.COURT_OUT) * 0.5, mz), "color": Color(0.75, 0.85, 1.0, 0.9), "label": nm.capitalize().substr(0, 18), "near": 120.0 })
 	for d in DOORS:
 		if String(d.get("style", "nexus")) != "any" and String(d.get("style", "nexus")) != style:
 			continue
@@ -352,6 +357,18 @@ func _ready() -> void:
 	sports.add_theme_color_override("font_color", Color(0.1, 0.85, 1.0))
 	sports.pressed.connect(open_sports)
 	_bar().add_child(sports)
+	if style == "nexus":
+		# the black market straight from the menu (owner, Nov 29: "hard to find / get to"): you're stood at its door
+		var bm := Button.new()
+		bm.text = "BLACK MARKET · RUSTY TRIGGER"
+		bm.add_theme_color_override("font_color", Color(1.0, 0.3, 0.35))
+		bm.pressed.connect(go_to_black_market)
+		_bar().add_child(bm)
+	var sk := Button.new()
+	sk.text = "SKATE RACE"
+	sk.add_theme_color_override("font_color", Color(1.0, 0.86, 0.1))
+	sk.pressed.connect(start_skate)
+	_bar().add_child(sk)
 	_bar().move_child(back, 0)
 	move_child(_menu_btn, -1)   # over the touch controls, which fill the screen
 	move_child(_menu, -1)
@@ -446,6 +463,8 @@ func _spawn_player() -> void:
 	gunplay.setup(operator, operator.obstacles)
 	_spawn = operator.position
 	_build_gps(span)
+	cel = CelPost.new()
+	cam.add_child(cel)
 	armed = force_armed or story_armed()
 	# two practice dummies by the garage, and the block's cyber troopers (enemies.gd) further down
 	for spot in [Vector3(half + 1.6, 0.18, 19.0), Vector3(half + 4.5, 0.18, -2.0)]:
@@ -554,6 +573,14 @@ func _after_enemies() -> void:
 	life = StreetLife.new()
 	add_child(life)
 	life.setup(self)
+	# skate races on the sidewalks (skate_race.gd): the meet is a door spot, ENTER starts it
+	skate = SkateRace.new()
+	add_child(skate)
+	skate.setup(self)
+	_door_spots.append(skate.door_spot())
+	skate.finished.connect(func(line: String) -> void:
+		if controls:
+			controls.toast(line))
 	gunplay.killed.connect(func(t: Variant) -> void:
 		var e: Variant = t.get_meta("enemy") if t.has_meta("enemy") else null
 		var source := "enemy"
@@ -834,6 +861,8 @@ func _process(dt: float) -> void:
 	WetNight.follow(_rain, cam)
 	if not operator or not controls:
 		return
+	if cel:
+		cel.on = cel_forced or in_black_market() or (life != null and life.busy()) or (skate != null and skate.busy())
 	if mall_overlay or casino_overlay or sports_overlay or garage_overlay or inventory_overlay or shop_overlay:
 		return
 	if enemies:
@@ -893,7 +922,10 @@ func _process(dt: float) -> void:
 			# in a conversation: the operator stands still and nothing else takes input
 			operator.step(minf(dt, 0.05), Vector2.ZERO, Vector2.ZERO, false, false)
 			return
-	operator.step(minf(dt, 0.05), controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
+	var jumped: bool = controls.take_jump()
+	operator.step(minf(dt, 0.05), controls.move, controls.take_look(), jumped, controls.sprint, controls.crouch)
+	if skate:
+		skate.step(minf(dt, 0.05), jumped)
 	if not _look_pts.is_empty():
 		cam.position = _look_pts[0]
 		cam.look_at(_look_pts[1])
@@ -924,6 +956,8 @@ func _process(dt: float) -> void:
 	var door_id := ""
 	var door_label := ""
 	for d in _door_spots:
+		if String(d.id) == "skate" and skate and skate.busy():
+			continue     # racing: the meet's ENTER would call it off
 		if Vector2(operator.position.x - (d.pos as Vector3).x, operator.position.z - (d.pos as Vector3).z).length() < 3.6:
 			door_id = String(d.id)
 			door_label = String(d.label)
@@ -2624,6 +2658,8 @@ func _enter_door(id: String) -> void:
 			open_sports()
 		"apex", "rusty":
 			open_shop(id)
+		"skate":
+			start_skate()
 		"block":
 			open_clothes("block")
 		"forge":
@@ -2839,6 +2875,46 @@ func close_shop() -> void:
 		_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 
 ## puts the operator at a Nexus district court's entrance, facing in (the --shot hook and tests)
+## the street look (vfx/cel_post.gd, owner Nov 29 "Jetset radio style"): on in the black market's alley and in the races
+const CelPost := preload("res://scripts/vfx/cel_post.gd")
+var cel: MeshInstance3D
+var cel_forced := false
+var skate: Node = null      # racing/skate_race.gd, on the sidewalks
+const SkateRace := preload("res://scripts/racing/skate_race.gd")
+
+## in Rusty Trigger's alley (the tile-1 court on the far side)
+func in_black_market() -> bool:
+	if style != "nexus" or not operator:
+		return false
+	var p := operator.position
+	return p.x < -Nexus.MOUTH_OUT + 4.0 and absf(p.z - District.tile_z(1)) < Nexus.COURT_HALF
+
+## stands the operator at Rusty Trigger's door, facing it, with the ENTER prompt in reach (on foot only)
+## the skate race: from its meet ring, or the ☰ menu (which walks you to the ring first)
+func start_skate() -> void:
+	if not skate or not operator:
+		return
+	if skate.busy():
+		skate.stop()
+		if controls:
+			controls.toast("Skate race · called off")
+		return
+	var why: String = skate.begin()
+	if why != "" and controls:
+		controls.toast(why)
+
+func go_to_black_market() -> bool:
+	if not operator or driving_car or not go_to_court("rusty"):
+		return false
+	var p := operator.position
+	var sd := signf(p.x)
+	operator.position = Vector3(sd * (Nexus.COURT_OUT - 7.0), 0.18, p.z)
+	operator.heading = PI * 0.5 * sd
+	operator.cam_yaw = operator.heading + PI
+	if controls:
+		controls.toast("Rusty Trigger · no questions asked")
+	return true
+
 func go_to_court(id: String, want_side := 0.0) -> bool:
 	for k in Nexus.COURTS:
 		for i in 2:

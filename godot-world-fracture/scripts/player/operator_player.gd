@@ -141,6 +141,8 @@ var ads_blend := 0.0
 ## the worn hidden class's pace (feats.gd: the Bulwark is slower, the Riftwalker quicker); set by gunplay for the
 ## player's own body only
 var speed_mult := 1.0
+## a held pose that outranks the moves' own (the skate race's "skate" / "grind", racing/skate_race.gd); "" = none
+var stance_override := ""
 var _air_t := 0.0
 
 # ------------------------------------------------------------------------------------------- movement pass (Nov 28)
@@ -763,7 +765,9 @@ func _animate(speed: float, sprint: bool) -> void:
 		# the held pose under the moves: the guard, the gun at the ready (or at the sights) in a fight, the sprint lean
 		var want := ""
 		var aiming := armed_pose and (sights or combat_hold > 0.0)
-		if crouched and not guard and _mocap():
+		if stance_override != "":
+			want = stance_override
+		elif crouched and not guard and _mocap():
 			want = ""    # the captured crouch clips below carry the whole body
 		elif crouched and not guard:
 			if speed > 0.3:

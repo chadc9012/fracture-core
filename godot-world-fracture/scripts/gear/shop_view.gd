@@ -7,6 +7,7 @@ signal closed
 signal changed
 
 const Gear := preload("res://scripts/gear/gear_store.gd")
+const JSR := preload("res://scripts/ui/jsr_style.gd")
 
 var shop := "nova"          # "nova" | "haven" (the mall), "apex" | "rusty" (the Nexus avenue's court shops)
 var op_power := 100.0       # what a bought weapon or armour piece rolls around (gear_store.buy_offer)
@@ -19,10 +20,13 @@ var _list: VBoxContainer
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var bg := ColorRect.new()
-	bg.color = Color(0.02, 0.03, 0.05, 0.96)
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
+	if shop == "rusty":
+		JSR.backdrop(self, 3)     # the black market in the street look (jsr_style.gd)
+	else:
+		var bg := ColorRect.new()
+		bg.color = Color(0.02, 0.03, 0.05, 0.96)
+		bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		add_child(bg)
 	var head := HBoxContainer.new()
 	head.position = Vector2(16, 14)
 	head.add_theme_constant_override("separation", 14)
@@ -40,6 +44,11 @@ func _ready() -> void:
 	_nex = Label.new()
 	_nex.add_theme_font_size_override("font_size", 18)
 	head.add_child(_nex)
+	if shop == "rusty":
+		JSR.button(close, JSR.YELLOW)
+		title.text = "RUSTY TRIGGER · BLACK MARKET"
+		JSR.title(title, 30, JSR.PINK)
+		JSR.title(_nex, 22, JSR.LIME)
 	_line = Label.new()
 	_line.position = Vector2(16, 66)
 	_line.modulate = Color(0.6, 1.0, 0.85)
@@ -67,8 +76,10 @@ func refresh() -> void:
 			var worn: bool = gear.outfit == o.id
 			var tag: String = "worn" if worn else ("owned · tap to wear" if owned else ("%d Nex" % int(o.price) if o.price != null else String(o.source)))
 			_list.add_child(_row("%s · %s" % [o.name, o.style], String(o.blurb) + (("  (" + String(o.source) + ")") if not owned else ""), tag, worn, func(): _line.text = Gear.buy_outfit(gear, profile, String(o.id)); changed.emit(); refresh()))
-	elif shop == "apex" or shop == "rusty":
-		_line.text = _line.text if _line.text != "" else ("Today's stock · new each day" if shop == "apex" else "Boss-grade, no questions · stock turns over daily")
+	elif shop == "rusty":
+		_rusty_rows()
+	elif shop == "apex":
+		_line.text = _line.text if _line.text != "" else "Today's stock · new each day"
 		for o in Gear.shop_stock(shop, Gear.today()):
 			var kind := ("%s · %s" % [Gear.SLOT_NAME.get(String(o.slot), String(o.slot)), String(o.rarity).capitalize()])
 			_list.add_child(_row("%s · %s" % [o.name, kind], "%s · rolls ~%d power" % [String(o.element).capitalize(), int(op_power) + int(Gear.SHOPS[shop].bonus)], "%d Nex" % int(o.price), false, func(): _line.text = Gear.buy_offer(gear, profile, shop, o, op_power); changed.emit(); refresh()))
@@ -87,3 +98,37 @@ func _row(title: String, blurb: String, tag: String, lit: bool, on: Callable) ->
 		b.modulate = Color(0.6, 1.0, 0.85)
 	b.pressed.connect(on)
 	return b
+
+## Rusty Trigger's shelves (Nov 29): boss-pool epics, hot loot off a convoy, the week's exotic, contraband
+func _rusty_rows() -> void:
+	if _line.text == "":
+		_line.text = "NO QUESTIONS · STOCK TURNS OVER DAILY, THE EXOTIC WEEKLY"
+	JSR.title(_line, 16, JSR.YELLOW)
+	var stock := Gear.shop_stock("rusty", Gear.today())
+	var groups := [
+		["THE GOOD STUFF · BOSS-GRADE", JSR.PINK, func(o): return o.kind == "weapon" and not o.get("hot", false) and not o.get("exotic", false)],
+		["FELL OFF A CONVOY · CHEAP, NO BONUS", JSR.ORANGE, func(o): return o.get("hot", false)],
+		["THIS WEEK ONLY · EXOTIC", JSR.PURPLE, func(o): return o.get("exotic", false)],
+		["CONTRABAND · KEEPS FOR GOOD", JSR.CYAN, func(o): return o.kind == "contraband"],
+	]
+	var bonus := int(Gear.SHOPS.rusty.bonus)
+	for g in groups:
+		var head := JSR.sticker(String(g[0]), g[1], 18)
+		head.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		_list.add_child(head)
+		for o in stock:
+			if not (g[2] as Callable).call(o):
+				continue
+			var tag := "%d Nex" % int(o.price)
+			var blurb := ""
+			var lit := false
+			if o.kind == "contraband":
+				lit = Gear.has_contraband(gear, String(o.id))
+				tag = "OWNED" if lit else tag
+				blurb = String(o.line)
+			else:
+				var kind := "%s · %s" % [Gear.SLOT_NAME.get(String(o.slot), String(o.slot)), String(o.rarity).capitalize()]
+				blurb = "%s · %s · rolls ~%d power" % [kind, String(o.element).capitalize(), int(op_power) + (0 if o.get("hot", false) else bonus)]
+			var b := _row(String(o.name).to_upper(), blurb, tag, lit, func(): _line.text = Gear.buy_offer(gear, profile, "rusty", o, op_power); changed.emit(); refresh())
+			JSR.button(b, (g[1] as Color).lightened(0.35) if not lit else JSR.LIME, 15)
+			_list.add_child(b)

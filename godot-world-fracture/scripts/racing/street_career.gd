@@ -247,6 +247,8 @@ class Heat:
 	var pursuit := 0.0
 	var unseen := 0.0
 	var bust := 0.0
+	## the black market's Police Scanner (gear_store.gd CONTRABAND "scanner"): you hear them coming, the heat cools 1.5x as fast
+	var scanner := false
 
 	func active() -> bool:
 		return level > 0
@@ -277,7 +279,7 @@ class Heat:
 				pursuit = 0.0
 				return "up"
 			return ""
-		unseen += dt * (2.0 if hiding else 1.0)
+		unseen += dt * (2.0 if hiding else 1.0) * (1.5 if scanner else 1.0)
 		if unseen >= cool_needed():
 			last_level = level
 			level = 0

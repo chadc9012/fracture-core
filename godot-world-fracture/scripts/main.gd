@@ -930,6 +930,30 @@ func _shoot(path: String, opts: Array) -> void:
 				street.operator.position = Vector3(-10.0, 0.18, -40.6)
 				street.operator.heading = PI * 1.5
 				street.operator.cam_yaw = PI * 0.5
+			# slicewalk:blackmarket  stands at Rusty Trigger's door (the ☰ BLACK MARKET entry); slicewalk:cel forces the street look on
+			if String(o).contains("blackmarket"):
+				street.go_to_black_market()
+				street.controls.move = Vector2.ZERO
+				street._look_pts = []   # the chase camera, not the look-dev one
+			# slicewalk:skate[=grind]  the skate race on (no skates needed for the shot), past the countdown; =grind drops
+			# the operator onto the first rail
+			if String(o).contains("skate") and street.skate:
+				street.skate.free_pass = true
+				street.skate.begin()
+				street.skate.state = "racing"
+				street.controls.move = Vector2.ZERO
+				if not String(o).contains("look="):
+					street._look_pts = []
+				street.operator.cam_yaw = 0.45      # behind and to the road side
+				street.operator.cam_pitch = -0.12
+				if String(o).contains("skate=grind"):
+					var rl: Dictionary = street.skate.rails[0]
+					street.operator.position = (rl.a as Vector3).lerp(rl.b, 0.3) + Vector3(0.2, 0.4, 0)
+					street.operator.grounded = false
+					street.operator.velocity = ((rl.b as Vector3) - (rl.a as Vector3)).normalized() * 11.0
+			if String(o).contains(":cel"):
+				street.cel_forced = true
+				street.cel.snap(true)
 			# slicewalk:court=<id>[:still]  starts at a Nexus district court's side street (nexus_districts.gd COURTS ids) and walks in
 			if String(o).contains("court="):
 				street.go_to_court(String(o).split("court=")[1].split(":")[0])

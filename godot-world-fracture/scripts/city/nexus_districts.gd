@@ -167,6 +167,7 @@ var id := ""
 var accent := Color.WHITE
 
 const Catalog := preload("res://scripts/garage/catalog.gd")
+const Graffiti := preload("res://scripts/vfx/graffiti.gd")
 
 func _init(slice, tile: int, sd: float) -> void:
 	s = slice
@@ -632,9 +633,14 @@ func _rusty() -> void:
 	for i in 5:
 		block(Vector3(1.2, 0.14 * (1 + i % 3), 1.0), 60.0 + i * 3.0, -46.0, flat(Color(0.45, 0.35, 0.22), 0.95), 0.18, false)
 	prop("wreck.glb", 1.5, 76.0, 46.0, 30.0)
-	for i in 5:
-		var c: Color = [Color(1.0, 0.2, 0.6), Color(0.2, 1.0, 0.6), Color(1.0, 0.8, 0.1), Color(0.3, 0.6, 1.0), Color(1.0, 0.3, 0.1)][i]
-		s._box(Vector3(6.0, 2.4, 0.08), at(56.0 + i * 15.0, (COURT_HALF - 0.08) * (1.0 if i % 2 == 0 else -1.0), 2.6), flat(c * 0.4, 0.8, 0.0, 0.6 if s.night else 0.1))
+	# the walls are painted (owner, Nov 29: "Jetset radio style"): the street crews' pieces down both sides of the alley and
+	# the shop's own name over its door (vfx/graffiti.gd, textures from tools/make_graffiti.py)
+	var tags := ["neon-rats", "outlaw", "grind-kings", "zap", "fracture", "rush", "no-questions", "neon-rats"]
+	for i in tags.size():
+		var zw := (COURT_HALF - 0.12) * (1.0 if i % 2 == 0 else -1.0)
+		Graffiti.piece(s._root(), String(tags[i]), at(50.0 + i * 9.5, zw, 2.2 + (i % 3) * 0.5), Vector3(0, 0, -signf(zw)), 7.5 + (i % 2) * 2.0, (float(i % 3) - 1.0) * 0.05)
+	Graffiti.piece(s._root(), "rusty", at(COURT_OUT - 0.32, -9.0, 4.0), Vector3(-side, 0, 0), 9.0, 0.04)
+	Graffiti.piece(s._root(), "no-questions", at(COURT_OUT - 0.32, 10.5, 2.6), Vector3(-side, 0, 0), 8.0, -0.05)
 	vehicle("raider-buggy.glb", 4.5, 88.0, 48.0, 140.0)
 	lamp(COURT_OUT - 6.0, 0.0, 5.0, accent, 2.6, 20.0)
 	lamp(70.0, 0.0, 6.0, Color(1.0, 0.6, 0.3), 1.2, 24.0)
@@ -684,6 +690,9 @@ func _warrens() -> void:
 	# hab blocks inside the court too: two stacks with a gap to walk through
 	block(Vector3(22.0, 30.0, 34.0), 104.0, -34.0, hab2)
 	block(Vector3(22.0, 26.0, 34.0), 104.0, 34.0, hab)
+	# the Warrens are the crews' ground: pieces on the hab fronts at street level (vfx/graffiti.gd)
+	for gz: float in [-42.0, -26.0, 26.0, 42.0]:
+		Graffiti.piece(s._root(), Graffiti.pick("warrens%d" % int(gz)), at(104.0 - 11.06, gz, 2.4), Vector3(-side, 0, 0), 7.0, 0.03 * signf(gz))
 	# fire stairs zig-zagging up the blocks, AC units, laundry strung between them
 	var rail := flat(Color(0.15, 0.15, 0.16), 0.5, 0.8)
 	for zz: float in [-34.0, 34.0]:

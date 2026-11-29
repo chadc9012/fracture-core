@@ -33,7 +33,7 @@ static func fresh() -> Dictionary:
 		var it: Dictionary = (g as Dictionary).duplicate()
 		items.append(it)
 		equipped[it.slot] = it.id
-	return { "items": items, "equipped": equipped, "transmog": {}, "outfit": "", "next_id": 1, "outfits": [], "furniture": [] }
+	return { "items": items, "equipped": equipped, "transmog": {}, "outfit": "", "next_id": 1, "outfits": [], "furniture": [], "contraband": [] }
 
 static func load_save() -> Dictionary:
 	var f := FileAccess.open(PATH, FileAccess.READ)
@@ -50,7 +50,10 @@ static func save(d: Dictionary) -> void:
 
 ## drops unknown slots and dangling equips
 static func clean(d: Dictionary) -> Dictionary:
-	var out := { "items": [], "equipped": {}, "transmog": {}, "outfit": str(d.get("outfit", "")), "next_id": int(d.get("next_id", 1)), "outfits": [], "furniture": [] }
+	var out := { "items": [], "equipped": {}, "transmog": {}, "outfit": str(d.get("outfit", "")), "next_id": int(d.get("next_id", 1)), "outfits": [], "furniture": [], "contraband": [] }
+	for cid in d.get("contraband", []):
+		if cid is String and CONTRABAND.has(cid) and cid not in out.contraband:
+			out.contraband.append(cid)
 	for o in d.get("outfits", []):
 		if o is String and not outfit(o).is_empty() and o not in out.outfits:
 			out.outfits.append(o)
@@ -280,8 +283,23 @@ const RARITY_PRICE := { "common": 600, "uncommon": 1400, "rare": 3000, "epic": 6
 const ARMOR_PRICE := 1800
 const SHOPS := {
 	"apex": { "name": "Apex Gear", "weapons": 8, "armor": 4, "rarities": ["common", "uncommon", "rare"], "via": ["shop", "loot"], "markup": 1.0, "bonus": 5 },
-	"rusty": { "name": "Rusty Trigger", "weapons": 4, "armor": 0, "rarities": ["epic"], "via": ["boss"], "markup": 1.5, "bonus": 15 },
+	"rusty": { "name": "Rusty Trigger", "weapons": 6, "armor": 0, "rarities": ["epic"], "via": ["boss"], "markup": 1.5, "bonus": 15,
+		"hot": 3, "exotic": true },
 }
+## Rusty Trigger's deeper shelves (owner, Nov 29: "black market … too little to do"): "hot" loot — rare guns that fell off
+## a convoy, cheap but no shop bonus — and one exotic a week at a heavy mark-up, beside the boss-pool epics
+const HOT_MARKUP := 0.7
+const EXOTIC_MARKUP := 2.2
+## contraband: kept for good in the gear save (`contraband`), each bought once. What they do lives where they are used:
+## the scanner in street_career.gd Heat (`scanner`), the skates in racing/skate_race.gd
+const CONTRABAND := {
+	"scanner": { "name": "Police Scanner", "line": "Hear the units coming: you shake the heat half again as fast", "price": 9000 },
+	"skates": { "name": "Street Skates", "line": "Inline skates with a grind plate: the skate races on the avenue", "price": 2500 },
+	"skates-pro": { "name": "Overdrive Skates", "line": "Pro frames, hot bearings: faster skating and longer grinds", "price": 7500, "needs": "skates" },
+}
+
+static func has_contraband(d: Dictionary, id: String) -> bool:
+	return id in d.get("contraband", [])
 
 static func _daily_order(ids: Array, day: int, salt: String) -> Array:
 	var keyed: Array = []
@@ -306,6 +324,25 @@ static func shop_stock(shop: String, day: int) -> Array:
 	for w in _daily_order(pool, day, shop).slice(0, int(spec.weapons)):
 		out.append({ "offer": "w:" + String(w.id), "kind": "weapon", "name": w.name, "slot": w.slot, "rarity": w.rarity, "element": w.element, "frame": w.frame, "cls": w.cls,
 			"price": int(round(float(RARITY_PRICE.get(String(w.rarity), 3000)) * float(spec.markup))) })
+	if int(spec.get("hot", 0)) > 0:
+		var hot: Array = []
+		for w in data().get("weapons", []):
+			if String(w.rarity) == "rare" and String(w.via) == "loot":
+				hot.append(w)
+		for w in _daily_order(hot, day, shop + "-hot").slice(0, int(spec.hot)):
+			out.append({ "offer": "h:" + String(w.id), "kind": "weapon", "hot": true, "name": w.name, "slot": w.slot, "rarity": w.rarity, "element": w.element, "frame": w.frame, "cls": w.cls,
+				"price": int(round(float(RARITY_PRICE.rare) * HOT_MARKUP)) })
+	if bool(spec.get("exotic", false)):
+		var ex: Array = []
+		for w in data().get("weapons", []):
+			if String(w.rarity) == "exotic" and String(w.via) == "boss":
+				ex.append(w)
+		for w in _daily_order(ex, int(day / 7), shop + "-exotic").slice(0, 1):
+			out.append({ "offer": "x:" + String(w.id), "kind": "weapon", "exotic": true, "name": w.name, "slot": w.slot, "rarity": w.rarity, "element": w.element, "frame": w.frame, "cls": w.cls,
+				"price": int(round(float(RARITY_PRICE.exotic) * EXOTIC_MARKUP)) })
+		for cid in CONTRABAND:
+			var c: Dictionary = CONTRABAND[cid]
+			out.append({ "offer": "c:" + cid, "kind": "contraband", "id": cid, "name": c.name, "line": c.line, "price": int(c.price), "needs": String(c.get("needs", "")) })
 	if int(spec.armor) > 0:
 		var pieces: Array = []
 		for st in data().get("armorSets", []):
@@ -323,6 +360,19 @@ static func buy_offer(d: Dictionary, profile: Dictionary, shop: String, offer: D
 	if spec.is_empty() or offer.is_empty():
 		return "Not for sale"
 	var price := int(offer.price)
+	if String(offer.get("kind", "")) == "contraband":
+		var cid := String(offer.id)
+		if not d.has("contraband"):
+			d.contraband = []
+		if cid in d.contraband:
+			return "You already have the %s" % offer.name
+		if String(offer.get("needs", "")) != "" and String(offer.needs) not in d.contraband:
+			return "Needs the %s first" % String(CONTRABAND[String(offer.needs)].name)
+		if int(profile.nex) < price:
+			return "Needs %d Nex (you have %d)" % [price, int(profile.nex)]
+		profile.nex = int(profile.nex) - price
+		d.contraband.append(cid)
+		return "Bought the %s · -%d Nex" % [offer.name, price]
 	if int(profile.nex) < price:
 		return "Needs %d Nex (you have %d)" % [price, int(profile.nex)]
 	profile.nex = int(profile.nex) - price
@@ -333,7 +383,7 @@ static func buy_offer(d: Dictionary, profile: Dictionary, shop: String, offer: D
 		it.rarity = offer.rarity
 	it.id = "shop-%d" % int(d.next_id)
 	d.next_id = int(d.next_id) + 1
-	it.power = int(clampf(op_power + float(spec.bonus), 80.0, 500.0))
+	it.power = int(clampf(op_power + (0.0 if bool(offer.get("hot", false)) else float(spec.bonus)), 80.0, 500.0))
 	it.level = 1
 	it.source = String(spec.name)
 	d.items.append(it)

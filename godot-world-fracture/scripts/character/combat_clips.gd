@@ -63,6 +63,16 @@ const SHARED := {
 		[0.5, { "drop": 0.36, "fwd": -0.04, "lean": 16, "head": -8, "twist": 8, "hr": -3, "rt": [18, 6], "lt": [80, 6], "rk": 70, "lk": 96, "ra": [55, 22, 0], "re": 75, "la": [48, 38, 0], "le": 65 }],
 		[0.75, { "drop": 0.42, "fwd": -0.05, "lean": 17, "head": -8, "twist": 6, "hr": 0, "rt": [50, 6], "lt": [52, 6], "rk": 112, "lk": 112, "ra": [55, 22, 0], "re": 75, "la": [48, 38, 0], "le": 65 }],
 		[1.0, { "drop": 0.36, "fwd": -0.04, "lean": 16, "head": -8, "twist": 4, "hr": 3, "rt": [80, 6], "lt": [18, 6], "rk": 96, "lk": 70, "ra": [55, 22, 0], "re": 75, "la": [48, 38, 0], "le": 65 }]] },
+	# skating (Nov 29, racing/skate_race.gd): the inline stride — bent low, each leg pushing out to the side and back in
+	# turn while the arms swing across the body; and the grind — crouched on the rail, side-on, arms out for balance
+	"skate": { "len": 1.1, "mask": "full", "loop": true, "fade": 0.25, "keys": [
+		[0.0, { "drop": 0.2, "lean": 26, "head": -18, "twist": -10, "rt": [30, 4], "lt": [-14, 26], "rk": 50, "lk": 22, "ra": [-30, 0, 14], "re": 25, "la": [40, 30, 10], "le": 40 }],
+		[0.5, { "drop": 0.2, "lean": 26, "head": -18, "twist": 10, "rt": [-14, 26], "lt": [30, 4], "rk": 22, "lk": 50, "ra": [40, 30, 10], "re": 40, "la": [-30, 0, 14], "le": 25 }],
+		[1.0, { "drop": 0.2, "lean": 26, "head": -18, "twist": -10, "rt": [30, 4], "lt": [-14, 26], "rk": 50, "lk": 22, "ra": [-30, 0, 14], "re": 25, "la": [40, 30, 10], "le": 40 }]] },
+	"grind": { "len": 1.6, "mask": "full", "loop": true, "fade": 0.12, "keys": [
+		[0.0, { "drop": 0.3, "lean": 14, "head": -6, "twist": 38, "hy": 30, "side": 6, "rt": [44, 10], "lt": [30, 14], "rk": 70, "lk": 54, "ra": [10, 0, 82], "re": 10, "la": [16, 0, 76], "le": 14 }],
+		[0.5, { "drop": 0.33, "lean": 16, "head": -4, "twist": 40, "hy": 30, "side": 8, "rt": [46, 10], "lt": [32, 14], "rk": 74, "lk": 58, "ra": [4, 0, 88], "re": 6, "la": [20, 0, 70], "le": 18 }],
+		[1.0, { "drop": 0.3, "lean": 14, "head": -6, "twist": 38, "hy": 30, "side": 6, "rt": [44, 10], "lt": [30, 14], "rk": 70, "lk": 54, "ra": [10, 0, 82], "re": 10, "la": [16, 0, 76], "le": 14 }]] },
 	# the slide: down onto the left hip, the right leg out ahead, the left tucked under, leaning back, a hand trailing
 	"slide": { "len": 0.85, "mask": "full", "keys": [
 		[0.0, { "drop": 0.1, "lean": 10, "hp": 0, "rt": [20, 0], "lt": [10, 0], "rk": 30, "lk": 30 }],

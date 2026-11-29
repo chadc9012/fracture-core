@@ -52,11 +52,22 @@ func _init() -> void:
 	var apex2 := Gear.shop_stock("apex", 20000)
 	var apex3 := Gear.shop_stock("apex", 20001)
 	var rusty := Gear.shop_stock("rusty", 20000)
-	var r8: bool = apex.size() == 12 and str(apex) == str(apex2) and str(apex) != str(apex3) and rusty.size() == 4
-	for o in rusty:
+	# Rusty Trigger (Nov 29): six boss epics, three hot rares, the week's exotic and the contraband
+	var epics := rusty.filter(func(o): return o.kind == "weapon" and not o.get("hot", false) and not o.get("exotic", false))
+	var hot := rusty.filter(func(o): return o.get("hot", false))
+	var exo := rusty.filter(func(o): return o.get("exotic", false))
+	var cb := rusty.filter(func(o): return o.kind == "contraband")
+	var r8: bool = apex.size() == 12 and str(apex) == str(apex2) and str(apex) != str(apex3) and epics.size() == 6 and hot.size() == 3 and exo.size() == 1 and cb.size() == Gear.CONTRABAND.size()
+	for o in epics:
 		r8 = r8 and o.rarity == "epic" and int(o.price) == 9750
+	for o in hot:
+		r8 = r8 and o.rarity == "rare" and int(o.price) == 2100
+	r8 = r8 and exo[0].rarity == "exotic" and int(exo[0].price) == 30800
+	# the exotic holds for the week, the epics turn over by the day
+	var week := Gear.shop_stock("rusty", 20001).filter(func(o): return o.get("exotic", false))
+	r8 = r8 and (int(20000 / 7) != int(20001 / 7) or week[0].name == exo[0].name)
+	var dear: Dictionary = epics[0]
 	var prof := { "nex": 2000 }
-	var dear: Dictionary = rusty[0]
 	var count: int = d.items.size()
 	var refused := Gear.buy_offer(d, prof, "rusty", dear, 150.0)
 	r8 = r8 and d.items.size() == count and int(prof.nex) == 2000 and refused.begins_with("Needs")
@@ -64,7 +75,24 @@ func _init() -> void:
 	Gear.buy_offer(d, prof, "rusty", dear, 150.0)
 	var bought: Dictionary = d.items[d.items.size() - 1]
 	r8 = r8 and int(prof.nex) == 20000 - 9750 and int(bought.power) == 165 and bought.source == "Rusty Trigger" and Gear.equip(d, bought.id)
+	# hot loot rolls at the operator's power, no shop bonus
+	prof.nex = 5000
+	Gear.buy_offer(d, prof, "rusty", hot[0], 150.0)
+	r8 = r8 and int(d.items[d.items.size() - 1].power) == 150 and int(prof.nex) == 2900
 	print("court shops (stock, prices, buying): ", r8)
 	ok = ok and r8
+	# contraband: bought once, kept, the pro skates need the street skates, a clean round trip keeps them
+	var skates: Dictionary = cb.filter(func(o): return o.id == "skates")[0]
+	var pro: Dictionary = cb.filter(func(o): return o.id == "skates-pro")[0]
+	prof.nex = 20000
+	var no_pro := Gear.buy_offer(d, prof, "rusty", pro, 150.0)
+	var yes := Gear.buy_offer(d, prof, "rusty", skates, 150.0)
+	var again := Gear.buy_offer(d, prof, "rusty", skates, 150.0)
+	var r9: bool = no_pro.begins_with("Needs the") and yes.begins_with("Bought") and again.begins_with("You already") and int(prof.nex) == 17500
+	r9 = r9 and Gear.has_contraband(d, "skates") and not Gear.has_contraband(d, "skates-pro")
+	var round := Gear.clean(JSON.parse_string(JSON.stringify(d)))
+	r9 = r9 and Gear.has_contraband(round, "skates") and Gear.clean({ "contraband": ["skates", "nope"] }).contraband == ["skates"]
+	print("contraband (once, needs, kept): ", r9)
+	ok = ok and r9
 	print("Gear store test: ", ok)
 	quit(0 if ok else 1)

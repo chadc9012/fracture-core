@@ -101,6 +101,15 @@ func _run() -> void:
 		res = h.step(0.25, true, true, false)
 		t += 0.25
 	ok(res == "busted" and absf(t - 3.0) < 0.3, "held stopped by a unit for 3s is a bust")
+	var hs := Career.Heat.new()
+	hs.scanner = true
+	hs.start(2)
+	t = 0.0
+	res = ""
+	while res == "" and t < 60.0:
+		res = hs.step(0.5, false, false, false)
+		t += 0.5
+	ok(res == "escaped" and absf(t - 8.0) < 0.6, "with the black market's scanner the 12 s cool-off takes 8 s (%.1fs)" % t)
 
 	# ---- the lines
 	var lp: RefCounted = Route.loop(420.0, -420.0, 2, 60.0)

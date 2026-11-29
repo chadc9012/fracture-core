@@ -279,6 +279,11 @@ func _draw_dial() -> void:
 	cands.sort_custom(func(x, y): return x[0] < y[0])
 	for e in cands.slice(0, 3):
 		named[e[1]] = true
+	# marks that must always be found (owner, Nov 29: the black market and the race meets were "hard to find"): named
+	# wherever they are, and pinned to the rim with their label when off the dial
+	for i in marks.size():
+		if (marks[i] as Dictionary).get("always", false):
+			named[i] = true
 	for mi in marks.size():
 		var mk: Dictionary = marks[mi]
 		if mk.has("node"):
@@ -292,8 +297,13 @@ func _draw_dial() -> void:
 			if not mk.get("pin", false):
 				continue
 			dp = c + (dp - c).limit_length(r - 8.0)
-		_dial.draw_circle(dp, 3.5, col)
-		if named.has(mi) and dp.distance_to(c) < r - 14.0:
+		var big: bool = mk.get("always", false)
+		if big:
+			_dial.draw_colored_polygon(PackedVector2Array([dp + Vector2(0, -6), dp + Vector2(6, 0), dp + Vector2(0, 6), dp + Vector2(-6, 0)]), col)
+			_dial.draw_polyline(PackedVector2Array([dp + Vector2(0, -6), dp + Vector2(6, 0), dp + Vector2(0, 6), dp + Vector2(-6, 0), dp + Vector2(0, -6)]), Color(0, 0, 0, 0.85), 1.5)
+		else:
+			_dial.draw_circle(dp, 3.5, col)
+		if named.has(mi) and (dp.distance_to(c) < r - 14.0 or big):
 			var lt := _short(String(mk.label))
 			var lw := ThemeDB.fallback_font.get_string_size(lt, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
 			var lpos := dp + Vector2(6, 4) if dp.x < c.x + 10.0 else dp + Vector2(-6 - lw, 4)
