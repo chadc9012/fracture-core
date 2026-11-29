@@ -302,6 +302,17 @@ func _step_one(n: Npc, dt: float) -> void:
 		if to.length() < 2.0:
 			mag *= 0.6
 	var stick := Vector2(to.x, -to.y).normalized() * mag if walking else Vector2.ZERO
+	if walking:
+		# room for the others on the way (they walked through each other, operators and NPCs pass, Nov 28)
+		var push := Vector2.ZERO
+		for o: Npc in npcs.values():
+			if o == n:
+				continue
+			var d := Vector2(m.position.x - o.mover.position.x, m.position.z - o.mover.position.z)
+			if d.length() < 0.9 and d.length() > 0.001:
+				push += d.normalized() * (0.9 - d.length())
+		if push != Vector2.ZERO:
+			stick = (stick + Vector2(push.x, -push.y) * mag * 1.6).limit_length(maxf(mag, 0.3))
 	m.step(dt, stick, Vector2.ZERO, false, false)
 	m.visible = m.position.z >= _span.x - 2.0 and m.position.z <= _span.y + 2.0
 

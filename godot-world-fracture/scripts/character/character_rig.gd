@@ -83,6 +83,7 @@ func build(new_look: Dictionary, animate := true) -> void:
 	if anim and skeleton and anim.has_animation("idle"):
 		StandIdle.install(anim, skeleton)
 		WorkIdle.install(anim, skeleton)
+	_body_key = hero if hero != "" else Catalog.body_path(look.frame, look.body, bool(look.get("civ", false)))
 	if anim and animate and anim.has_animation("idle"):
 		anim.get_animation("idle").loop_mode = Animation.LOOP_LINEAR
 		anim.play("idle")
@@ -100,6 +101,70 @@ func build(new_look: Dictionary, animate := true) -> void:
 	_attach_head(hb)
 	if bool(look.get("civ", false)) and String(look.get("body", "")) != "robot":
 		dress(String(look.get("outfit", "")))
+
+## How fast a walk or run clip carries the planted foot back at speed_scale 1, in m/s for this body as it stands now
+## (0 when unknown). operator_player.gd plays the clip at the body's speed over this, so the feet stay planted: the clips
+## cover 1.1–1.4 m/s walking and 2–3 m/s running, and were played as if they covered 2.3 and 5.4 — the feet skated
+## (operators and NPCs pass, Nov 28).
+static var _strides := {}
+var _body_key := ""
+func clip_speed(clip: String) -> float:
+	if not anim or not skeleton or not skeleton.is_inside_tree():
+		return 0.0
+	if not _strides.has(_body_key):
+		# measured once per body, the first time one moves (the seek needs the skeleton in the tree), then the clip that
+		# was playing is put back where it was
+		var cur := String(anim.current_animation)
+		var at := anim.current_animation_position if cur != "" else 0.0
+		_strides[_body_key] = _measure_strides()
+		if cur != "":
+			anim.play(cur)
+			anim.seek(at, true)
+	var v := float((_strides[_body_key] as Dictionary).get(clip, 0.0))
+	if v <= 0.0:
+		return 0.0
+	return v * skeleton.global_transform.basis.get_scale().z
+
+## the walk and run strides in the skeleton's own units: the median speed of a foot along the ground while it is down
+## (within 2 cm of its lowest), over one loop — a run's flight phase moves the lower foot forward, so "the lower foot"
+## alone measured nonsense there
+func _measure_strides() -> Dictionary:
+	var out := {}
+	var feet: Array[int] = []
+	for i in skeleton.get_bone_count():
+		var n := String(skeleton.get_bone_name(i))
+		if n.ends_with("LeftFoot") or n.ends_with("RightFoot"):
+			feet.append(i)
+	if feet.size() != 2:
+		return out
+	for clip in ["walk", "run"]:
+		if not anim.has_animation(clip):
+			continue
+		var len := anim.get_animation(clip).length
+		var n := 60
+		var track := {}
+		anim.play(clip)
+		for k in n + 1:
+			anim.seek(len * k / n, true)
+			skeleton.force_update_all_bone_transforms()
+			for f in feet:
+				if not track.has(f):
+					track[f] = []
+				track[f].append(skeleton.get_bone_global_pose(f).origin)
+		anim.stop()
+		var speeds: Array[float] = []
+		for f in feet:
+			var ps: Array = track[f]
+			var lo := INF
+			for p: Vector3 in ps:
+				lo = minf(lo, p.y)
+			for k in range(1, ps.size()):
+				if ps[k].y < lo + 0.02 and ps[k - 1].y < lo + 0.02:
+					speeds.append(Vector2(ps[k].x - ps[k - 1].x, ps[k].z - ps[k - 1].z).length() / (len / n))
+		if speeds.size() > 4:
+			speeds.sort()
+			out[clip] = speeds[speeds.size() / 2]
+	return out
 
 ## the operator's class for the combat clips: goliath / nyx / cipher (robots and civilians fight as their frame)
 func combat_class() -> String:

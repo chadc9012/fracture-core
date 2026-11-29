@@ -818,6 +818,10 @@ func _process(dt: float) -> void:
 	if crowd and operator:
 		crowd.set_player(operator.position)
 	if civilians:
+		# a car at speed: walkers in its path jump clear (civilians.gd danger); the street car moves along -basis.z
+		if driving_car and absf(float(driving_car.speed)) > 4.0:
+			var cn: Node3D = driving_car.node
+			civilians.danger(cn.position, -cn.global_transform.basis.z * float(driving_car.speed))
 		civilians.step(minf(dt, 0.05))
 		if gunplay and gunplay.shots_fired != _shots_seen:
 			_shots_seen = gunplay.shots_fired

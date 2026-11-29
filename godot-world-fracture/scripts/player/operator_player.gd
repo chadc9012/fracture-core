@@ -723,7 +723,7 @@ func _animate(speed: float, sprint: bool) -> void:
 			clip = MoveClips.key("crouch_walk_rifle" if armed_pose else "crouch_walk")
 		else:
 			clip = MoveClips.key(("crouch_aim" if (sights or combat_hold > 0.0) else "crouch_rifle") if armed_pose else "crouch")
-	elif speed > 3.2:
+	elif speed > 2.5:     # past a brisk walk the run takes over (the walk clip covers ~1.35 m/s: at 3.2 it would be at 2.4×)
 		clip = "run"
 	elif speed > 0.3:
 		clip = "walk"
@@ -736,11 +736,13 @@ func _animate(speed: float, sprint: bool) -> void:
 		_clip = clip
 	if _clip == MoveClips.key("crouch_walk") or _clip == MoveClips.key("crouch_walk_rifle"):
 		anim.speed_scale = clampf(speed / CROUCH_SPEED, 0.6, 1.4)
-	elif _clip == "run":
-		# the stride matches the ground covered (the clip ran at one rate from 3.2 to 7.2 m/s: the feet skated)
-		anim.speed_scale = clampf(speed / RUN, 0.72, 1.35)
-	elif _clip == "walk":
-		anim.speed_scale = clampf(speed / WALK, 0.6, 1.4)
+	elif _clip == "run" or _clip == "walk":
+		# the stride matches the ground covered: the speed over what the body's own clip covers (character_rig
+		# clip_speed), so the planted foot stays put; the old fixed rates (speed / RUN, speed / WALK) skated the feet
+		var natural: float = rig.clip_speed(_clip)
+		if natural <= 0.0:
+			natural = RUN if _clip == "run" else WALK
+		anim.speed_scale = clampf(speed / natural, 0.5, 2.4)
 	else:
 		anim.speed_scale = 1.0
 

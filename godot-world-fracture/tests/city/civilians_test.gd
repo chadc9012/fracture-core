@@ -59,7 +59,61 @@ func _init() -> void:
 	r4 = r4 and (z0 - w1.mover.position.z) > 1.8   # faster than a stroll over a second
 	print("scattered walkers hurry away: ", r4, " ", z0 - w1.mover.position.z)
 	ok = ok and r4
+	# a busy sidewalk with lamp posts and a bench in the lanes (operators and NPCs pass, Nov 28): they pass each other
+	# without walking through one another and step round the furniture instead of turning back at it
+	var r5 := _busy_sidewalk()
+	print("a busy sidewalk: no walking through each other, round the furniture: ", r5)
+	ok = ok and r5
+	# a car coming down the sidewalk: the walker in its path jumps clear
+	var w2: Walker = civ.walkers[2]
+	w2.pause = 0.0
+	var x0: float = w2.mover.position.x
+	for i in 30:
+		civ.danger(w2.mover.position - Vector3(0, 0, 9.0 - i * 0.3), Vector3(0, 0, 12.0))
+		civ.step(1.0 / 30.0)
+	var r6: bool = absf(w2.mover.position.x - x0) > 1.0
+	print("jumps clear of a car: ", r6, " ", absf(w2.mover.position.x - x0))
+	ok = ok and r6
 	print("Civilians test: ", ok)
 	quit(0 if ok else 1)
 
 const Walker := Civilians.Walker
+
+func _busy_sidewalk() -> bool:
+	var root := Node3D.new()
+	get_root().add_child(root)
+	var op := Player.new()
+	root.add_child(op)
+	op.position = Vector3(-11.5, 0.18, 500.0)
+	var civ := Civilians.new()
+	root.add_child(civ)
+	var boxes: Array[AABB] = []
+	for k in 6:
+		boxes.append(AABB(Vector3(11.0, 0, -25.0 + k * 9.0), Vector3(0.3, 4.0, 0.3)))     # lamp posts in the lanes
+	boxes.append(AABB(Vector3(12.0, 0, 3.0), Vector3(0.6, 0.5, 2.0)))                    # a bench
+	civ.setup(op, boxes, Rect2(-20, -200, 40, 400), func(_x: float, _z: float) -> float: return 0.18, -35.0, 35.0, 12, 5)
+	for w in civ.walkers:      # everyone on the one sidewalk
+		w.side = 1.0
+		w.mover.position.x = 11.5 + randf_range(-1.0, 1.0)
+	var through := 0
+	var frames := 0
+	var turns := 0
+	var dirs: Array = []
+	for w in civ.walkers:
+		dirs.append(w.dir)
+	for i in 900:
+		civ.step(1.0 / 30.0)
+		for a in civ.walkers.size():
+			var wa: Walker = civ.walkers[a]
+			if wa.dir != dirs[a]:
+				if wa.mover.position.z > -27.0 and wa.mover.position.z < 27.0:
+					turns += 1
+				dirs[a] = wa.dir
+			for b in range(a + 1, civ.walkers.size()):
+				var d: Vector3 = wa.mover.position - civ.walkers[b].mover.position
+				frames += 1
+				if Vector2(d.x, d.z).length() < 0.4:
+					through += 1
+	print("   walking through each other: %.2f%% of pair-frames, turned back mid-block %d times" % [100.0 * through / frames, turns])
+	root.queue_free()
+	return float(through) / frames < 0.004 and turns <= 3

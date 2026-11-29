@@ -32,6 +32,10 @@ class Walker:
 	var pause := 0.0
 	var scare := 0.0
 	var going := 0.0             # seconds since the last turn (a stalled walker turns back)
+	var dodge := 0.0             # a sidestep round a box ahead (metres across, toward the kerb or the wall)
+	var look_t := 0.0            # when the path ahead is checked next
+	var swerve := 0.0            # seconds left jumping clear of a car
+	var swerve_x := 0.0
 
 var walkers: Array[Walker] = []
 var span_lo := -100.0
@@ -151,35 +155,115 @@ func scatter(at: Vector3, radius := 12.0) -> void:
 			w.scare = 4.0
 			w.dir = 1.0 if w.mover.position.z > at.z else -1.0
 
+## a car coming at speed (the driven car, police): walkers in its path ahead jump clear to the side, hurrying
+func danger(at: Vector3, vel: Vector3) -> void:
+	var sp := Vector2(vel.x, vel.z).length()
+	if sp < 4.0:
+		return
+	var fwd := Vector3(vel.x, 0, vel.z) / sp
+	for w in walkers:
+		var d := w.mover.position - at
+		d.y = 0.0
+		var ahead := d.dot(fwd)
+		var across := d - fwd * ahead
+		if ahead > -1.0 and ahead < 2.0 + sp * 1.2 and across.length() < 3.0:
+			w.swerve = 1.4
+			w.scare = maxf(w.scare, 2.0)
+			var away := across.normalized() if across.length() > 0.2 else Vector3(-fwd.z, 0, fwd.x)
+			w.swerve_x = signf(away.x if absf(away.x) > 0.1 else w.side)
+
+## The street's walkers, one step. On the sidewalk they keep right of whoever comes the other way (a lane each way),
+## give each other room and slow behind someone slower, see a box (a bench, a lamp, a planter) coming and step round it
+## instead of walking into it and turning back, and jump clear of a car (danger). Before the pass (operators and NPCs,
+## Nov 28) they walked through each other and turned round at every lamp post.
 func step(dt: float) -> void:
 	for w in walkers:
 		var m: Node3D = w.mover
 		w.scare = maxf(0.0, w.scare - dt)
+		w.swerve = maxf(0.0, w.swerve - dt)
 		if w.pause > 0.0:
 			w.pause -= dt
 			m.step(dt, Vector2.ZERO, Vector2.ZERO, false, false)
 			continue
-		# turn back at the span's ends; a box in the way is walked round toward the kerb
+		# turn back at the span's ends
 		if (w.dir > 0 and m.position.z > span_hi - 6.0) or (w.dir < 0 and m.position.z < span_lo + 6.0):
 			w.dir = -w.dir
 			w.going = 0.0
+			w.dodge = 0.0
 			w.pause = _rng.randf_range(0.3, 1.2)
 		var speed := HURRY if w.scare > 0.0 else w.speed
-		var toward_line := (w.side * walk_x - m.position.x) * 0.4
+		# keep right: facing +z the right hand is -x, so each way has its own half of the sidewalk
+		var lane := w.side * walk_x - w.dir * 0.7
+		w.look_t -= dt
+		if w.look_t <= 0.0:
+			w.look_t = 0.25 + _rng.randf() * 0.1
+			w.dodge = _sidestep(w, lane)
+		var target_x := lane + w.dodge
+		if w.swerve > 0.0:
+			target_x = m.position.x + w.swerve_x * 2.0
+		var toward_line := (target_x - m.position.x) * 0.6
+		# the others: room to the side, and no walking up the back of someone slower
+		for o in walkers:
+			if o == w:
+				continue
+			var d: Vector3 = m.position - o.mover.position
+			if absf(d.z) > 1.6 or absf(d.x) > 1.2:
+				continue
+			var ahead := -d.z * w.dir         # > 0: they are in front of me
+			if ahead > 0.0 and absf(d.x) < 0.6:
+				if o.dir == w.dir:
+					speed = minf(speed, maxf(o.speed * 0.95, 0.6)) if ahead < 1.2 else speed
+				else:
+					toward_line += signf(d.x if absf(d.x) > 0.05 else -w.dir) * 0.9
+			elif absf(d.z) < 0.7:
+				toward_line += signf(d.x if absf(d.x) > 0.05 else w.side) * 0.5 * (1.2 - absf(d.x))
 		# give the operator room
 		if player:
 			var d := m.position - player.position
 			d.y = 0.0
 			if d.length() < 1.6:
 				toward_line += signf(d.x if absf(d.x) > 0.05 else w.side) * 1.0
-		var want := Vector2(clampf(toward_line, -0.6, 0.6), -w.dir)   # cam_yaw 0: stick y walks -z
+		var want := Vector2(clampf(toward_line, -0.8, 0.8), -w.dir)   # cam_yaw 0: stick y walks -z
 		# the mover's stick bands: under 0.6 it walks at WALK × stick, above it runs at RUN × stick
 		var mag := speed / Player.WALK if speed <= Player.WALK * 0.6 else speed / Player.RUN
 		m.step(dt, want.normalized() * mag, Vector2.ZERO, false, false)
 		w.going += dt
-		if w.going > 0.6 and Vector2(m.velocity.x, m.velocity.z).length() < 0.15:
-			# blocked by a box or another walker: turn round after a moment
+		if w.going > 1.2 and Vector2(m.velocity.x, m.velocity.z).length() < 0.15:
+			# boxed in all the same: turn round after a moment
 			w.pause = 0.4
 			w.dir = -w.dir
 			w.going = 0.0
+			w.dodge = 0.0
 		m.visible = m.position.z >= span_lo and m.position.z <= span_hi
+
+## the way round the nearest box ahead in this walker's lane (0 when the way is clear): across to whichever side of
+## it is nearer, staying on the sidewalk
+func _sidestep(w: Walker, lane: float) -> float:
+	var p: Vector3 = w.mover.position
+	var x := lane + w.dodge
+	var best := INF
+	var out := 0.0
+	var walk_lo := w.side * walk_x - 2.6
+	var walk_hi := w.side * walk_x + 2.6
+	for b in _boxes:
+		if b.size.y < 0.25 or b.position.y > 1.6:
+			continue
+		# ahead within 2.5 m, across within the body's width of the lane
+		var dz := (b.position.z + b.size.z * 0.5 - p.z) * w.dir
+		var depth := b.size.z * 0.5 + 2.5
+		if dz < -b.size.z * 0.5 or dz > depth:
+			continue
+		if b.position.x > maxf(x, p.x) + 0.45 or b.end.x < minf(x, p.x) - 0.45:
+			continue
+		if dz >= best:
+			continue
+		var left := b.position.x - 0.5
+		var right := b.end.x + 0.5
+		var ok_l := left > walk_lo
+		var ok_r := right < walk_hi
+		if not ok_l and not ok_r:
+			continue      # it fills the sidewalk: the stall check turns them round
+		var go := left if (ok_l and (not ok_r or absf(left - x) < absf(right - x))) else right
+		best = dz
+		out = go - lane
+	return out
