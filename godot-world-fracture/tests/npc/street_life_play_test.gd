@@ -211,6 +211,35 @@ func _street() -> void:
 	ok(prof.has("buffs") and int(prof.buffs.get("buzz", 0)) > int(Time.get_unix_time_from_system()), "and you walk away caffeinated")
 	ok(String((n._panel.find_child("Say", true, false) as Label).text).contains("Heart in the foam"), "she hands it over in her own words")
 	n._close()
+	# the rain on them: umbrellas up, the ones without step in under the awnings, someone says what they think of it
+	if n.npcs["samuel"].umbrella:
+		n.npcs["samuel"].umbrella.queue_free()
+		n.npcs["samuel"].umbrella = null   # Samuel left his at home today
+	n.rain_amount = func() -> float: return 1.0
+	n.step(0.05)
+	ok(n.npcs["samuel"].sheltering, "Samuel, sitting out with no umbrella, gets up to shelter")
+	var umbs: Array = n.npcs.values().filter(func(x): return x.umbrella != null)
+	ok(not umbs.is_empty() and umbs.all(func(x): return x.umbrella.visible), "in the rain the umbrellas open (%d of %d people carry one)" % [umbs.size(), n.npcs.size()])
+	var shelter: Array = n.npcs.values().filter(func(x): return x.sheltering)
+	var should: Array = n.npcs.values().filter(func(x): return x.umbrella == null and x.activity in ["sit", "shop", "wait", "play"] and not x.leaving)
+	ok(shelter.size() == should.size(), "everyone off duty without an umbrella heads for the awnings (%d)" % shelter.size())
+	for x in shelter:
+		ok(absf(x.goal.x) > 10.0 or not x.path.is_empty(), "%s walks in toward the shopfronts" % x.p.name)
+	var rosa_n = n.npcs["rosa"]
+	rosa_n.rain_cool = 0.0
+	rosa_n.bubble_t = 0.0
+	rosa_n.chat = {}
+	st.operator.position = rosa_n.mover.position + Vector3(2, 0, 2)
+	n.step(0.05)
+	ok(Life.RAIN_LINES.warm.has(String(rosa_n.bubble.text)), "Rosa says what she thinks of it: \"%s\"" % rosa_n.bubble.text)
+	n.rain_amount = func() -> float: return 0.0
+	n.step(0.05)
+	ok(umbs.all(func(x): return not x.umbrella.visible) and n.npcs.values().all(func(x): return not x.sheltering), "when it stops the umbrellas close and they go back to their day")
+	# packing up: Rosa says goodbye as her shift ends, if you're near
+	rosa_n.bubble_t = 0.0
+	n.hour_override = 15.5   # between her café shift and the mall: she goes
+	n._schedule()
+	ok(rosa_n.leaving and String(rosa_n.bubble.text) == Life.close_line("warm"), "at the end of her shift Rosa packs up: \"%s\"" % rosa_n.bubble.text)
 	# off shift, no counter
 	n.hour_override = 21.0
 	n._schedule()

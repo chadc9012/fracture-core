@@ -36445,6 +36445,1086 @@
 "variants": [
 ""
 ]
+},
+"SW_rosa_0": {
+"speaker": "ROSA DELGADO",
+"text": "Oh, here it comes. Get under cover, love!",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"SW_rosa_1": {
+"speaker": "ROSA DELGADO",
+"text": "Rain again. Good for the plants, I suppose.",
+"dur": 2.63,
+"variants": [
+""
+]
+},
+"SC_rosa": {
+"speaker": "ROSA DELGADO",
+"text": "That's me done for today. Get home safe!",
+"dur": 2.39,
+"variants": [
+""
+]
+},
+"SW_marcus_0": {
+"speaker": "MARCUS OKAFOR",
+"text": "Great. Just great.",
+"dur": 1.34,
+"variants": [
+""
+]
+},
+"SW_marcus_1": {
+"speaker": "MARCUS OKAFOR",
+"text": "Rain. Of course.",
+"dur": 1.55,
+"variants": [
+""
+]
+},
+"SC_marcus": {
+"speaker": "MARCUS OKAFOR",
+"text": "Done. Night.",
+"dur": 1.22,
+"variants": [
+""
+]
+},
+"SW_dana_0": {
+"speaker": "OFFICER DANA KIM",
+"text": "This coat was not cheap.",
+"dur": 1.77,
+"variants": [
+""
+]
+},
+"SW_dana_1": {
+"speaker": "OFFICER DANA KIM",
+"text": "Honestly, this city.",
+"dur": 1.6,
+"variants": [
+""
+]
+},
+"SC_dana": {
+"speaker": "OFFICER DANA KIM",
+"text": "That will do for today.",
+"dur": 1.39,
+"variants": [
+""
+]
+},
+"SW_luis_0": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "The one day I wash the car.",
+"dur": 2.09,
+"variants": [
+""
+]
+},
+"SW_luis_1": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "Even the sky's given up on us.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"SC_luis": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "Another day survived. Barely.",
+"dur": 2.4,
+"variants": [
+""
+]
+},
+"SW_priya_0": {
+"speaker": "PRIYA RAMAN",
+"text": "Did anyone see this on the forecast? Because I didn't.",
+"dur": 3.04,
+"variants": [
+""
+]
+},
+"SW_priya_1": {
+"speaker": "PRIYA RAMAN",
+"text": "Typical. Left my umbrella at home, didn't I.",
+"dur": 3.07,
+"variants": [
+""
+]
+},
+"SC_priya": {
+"speaker": "PRIYA RAMAN",
+"text": "Right, that's me — same time tomorrow, don't you forget.",
+"dur": 3.89,
+"variants": [
+""
+]
+},
+"SW_theo_0": {
+"speaker": "THEO BRANDT",
+"text": "Did anyone see this on the forecast? Because I didn't.",
+"dur": 3.35,
+"variants": [
+""
+]
+},
+"SW_theo_1": {
+"speaker": "THEO BRANDT",
+"text": "Typical. Left my umbrella at home, didn't I.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"SC_theo": {
+"speaker": "THEO BRANDT",
+"text": "Right, that's me — same time tomorrow, don't you forget.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"SW_jade_0": {
+"speaker": "JADE WALKER",
+"text": "Ha! Free shower!",
+"dur": 1.54,
+"variants": [
+""
+]
+},
+"SW_jade_1": {
+"speaker": "JADE WALKER",
+"text": "Puddle-jumping weather!",
+"dur": 1.75,
+"variants": [
+""
+]
+},
+"SC_jade": {
+"speaker": "JADE WALKER",
+"text": "Shift's over! See you tomorrow!",
+"dur": 1.89,
+"variants": [
+""
+]
+},
+"SW_samuel_0": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "Did anyone see this on the forecast? Because I didn't.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"SW_samuel_1": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "Typical. Left my umbrella at home, didn't I.",
+"dur": 2.89,
+"variants": [
+""
+]
+},
+"SC_samuel": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "Right, that's me — same time tomorrow, don't you forget.",
+"dur": 3.97,
+"variants": [
+""
+]
+},
+"SW_nina_0": {
+"speaker": "NINA PETROVA",
+"text": "This coat was not cheap.",
+"dur": 1.66,
+"variants": [
+""
+]
+},
+"SW_nina_1": {
+"speaker": "NINA PETROVA",
+"text": "Honestly, this city.",
+"dur": 1.69,
+"variants": [
+""
+]
+},
+"SC_nina": {
+"speaker": "NINA PETROVA",
+"text": "That will do for today.",
+"dur": 1.6,
+"variants": [
+""
+]
+},
+"SW_kofi_0": {
+"speaker": "KOFI MENSAH",
+"text": "The one day I wash the car.",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"SW_kofi_1": {
+"speaker": "KOFI MENSAH",
+"text": "Even the sky's given up on us.",
+"dur": 1.87,
+"variants": [
+""
+]
+},
+"SC_kofi": {
+"speaker": "KOFI MENSAH",
+"text": "Another day survived. Barely.",
+"dur": 1.87,
+"variants": [
+""
+]
+},
+"SW_elena_0": {
+"speaker": "ELENA CRUZ",
+"text": "Oh no, my hair…",
+"dur": 1.46,
+"variants": [
+""
+]
+},
+"SW_elena_1": {
+"speaker": "ELENA CRUZ",
+"text": "…I'll just wait it out.",
+"dur": 1.27,
+"variants": [
+""
+]
+},
+"SC_elena": {
+"speaker": "ELENA CRUZ",
+"text": "Um — bye, see you…",
+"dur": 1.64,
+"variants": [
+""
+]
+},
+"SW_ravi_0": {
+"speaker": "RAVI SHAH",
+"text": "Is that thunder? That's thunder.",
+"dur": 1.77,
+"variants": [
+""
+]
+},
+"SW_ravi_1": {
+"speaker": "RAVI SHAH",
+"text": "I hate when it gets dark like this.",
+"dur": 2.09,
+"variants": [
+""
+]
+},
+"SC_ravi": {
+"speaker": "RAVI SHAH",
+"text": "Home before dark, home before dark…",
+"dur": 2.42,
+"variants": [
+""
+]
+},
+"SW_tony_0": {
+"speaker": "BIG TONY RUSSO",
+"text": "Great. Just great.",
+"dur": 1.46,
+"variants": [
+""
+]
+},
+"SW_tony_1": {
+"speaker": "BIG TONY RUSSO",
+"text": "Rain. Of course.",
+"dur": 1.44,
+"variants": [
+""
+]
+},
+"SC_tony": {
+"speaker": "BIG TONY RUSSO",
+"text": "Done. Night.",
+"dur": 1.13,
+"variants": [
+""
+]
+},
+"SW_mei_0": {
+"speaker": "MEI LIN",
+"text": "Ha! Free shower!",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"SW_mei_1": {
+"speaker": "MEI LIN",
+"text": "Puddle-jumping weather!",
+"dur": 1.91,
+"variants": [
+""
+]
+},
+"SC_mei": {
+"speaker": "MEI LIN",
+"text": "Shift's over! See you tomorrow!",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"SW_jonah_0": {
+"speaker": "JONAH PRICE",
+"text": "Oh no, my hair…",
+"dur": 1.12,
+"variants": [
+""
+]
+},
+"SW_jonah_1": {
+"speaker": "JONAH PRICE",
+"text": "…I'll just wait it out.",
+"dur": 1.44,
+"variants": [
+""
+]
+},
+"SC_jonah": {
+"speaker": "JONAH PRICE",
+"text": "Um — bye, see you…",
+"dur": 2.02,
+"variants": [
+""
+]
+},
+"SW_vale_0": {
+"speaker": "CAPTAIN ROURKE",
+"text": "This coat was not cheap.",
+"dur": 1.59,
+"variants": [
+""
+]
+},
+"SW_vale_1": {
+"speaker": "CAPTAIN ROURKE",
+"text": "Honestly, this city.",
+"dur": 1.69,
+"variants": [
+""
+]
+},
+"SC_vale": {
+"speaker": "CAPTAIN ROURKE",
+"text": "That will do for today.",
+"dur": 1.42,
+"variants": [
+""
+]
+},
+"SW_voss_0": {
+"speaker": "COMMANDER ELIAS VOSS",
+"text": "Great. Just great.",
+"dur": 1.34,
+"variants": [
+""
+]
+},
+"SW_voss_1": {
+"speaker": "COMMANDER ELIAS VOSS",
+"text": "Rain. Of course.",
+"dur": 1.55,
+"variants": [
+""
+]
+},
+"SC_voss": {
+"speaker": "COMMANDER ELIAS VOSS",
+"text": "Done. Night.",
+"dur": 1.22,
+"variants": [
+""
+]
+},
+"SW_seraphine_0": {
+"speaker": "DR. SERAPHINE VALE",
+"text": "This coat was not cheap.",
+"dur": 1.63,
+"variants": [
+""
+]
+},
+"SW_seraphine_1": {
+"speaker": "DR. SERAPHINE VALE",
+"text": "Honestly, this city.",
+"dur": 2.11,
+"variants": [
+""
+]
+},
+"SC_seraphine": {
+"speaker": "DR. SERAPHINE VALE",
+"text": "That will do for today.",
+"dur": 1.56,
+"variants": [
+""
+]
+},
+"SW_ward_0": {
+"speaker": "DIRECTOR HELENA WARD",
+"text": "The one day I wash the car.",
+"dur": 1.76,
+"variants": [
+""
+]
+},
+"SW_ward_1": {
+"speaker": "DIRECTOR HELENA WARD",
+"text": "Even the sky's given up on us.",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"SC_ward": {
+"speaker": "DIRECTOR HELENA WARD",
+"text": "Another day survived. Barely.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"SW_kael_0": {
+"speaker": "KAEL DRAVEN",
+"text": "The one day I wash the car.",
+"dur": 2.09,
+"variants": [
+""
+]
+},
+"SW_kael_1": {
+"speaker": "KAEL DRAVEN",
+"text": "Even the sky's given up on us.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"SC_kael": {
+"speaker": "KAEL DRAVEN",
+"text": "Another day survived. Barely.",
+"dur": 2.4,
+"variants": [
+""
+]
+},
+"SW_rainer_0": {
+"speaker": "GENERAL MARCUS RAINER",
+"text": "This coat was not cheap.",
+"dur": 1.48,
+"variants": [
+""
+]
+},
+"SW_rainer_1": {
+"speaker": "GENERAL MARCUS RAINER",
+"text": "Honestly, this city.",
+"dur": 1.24,
+"variants": [
+""
+]
+},
+"SC_rainer": {
+"speaker": "GENERAL MARCUS RAINER",
+"text": "That will do for today.",
+"dur": 1.31,
+"variants": [
+""
+]
+},
+"SW_cole_0": {
+"speaker": "CAPTAIN ADRIAN COLE",
+"text": "Oh, here it comes. Get under cover, love!",
+"dur": 2.56,
+"variants": [
+""
+]
+},
+"SW_cole_1": {
+"speaker": "CAPTAIN ADRIAN COLE",
+"text": "Rain again. Good for the plants, I suppose.",
+"dur": 2.81,
+"variants": [
+""
+]
+},
+"SC_cole": {
+"speaker": "CAPTAIN ADRIAN COLE",
+"text": "That's me done for today. Get home safe!",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"SW_ilyra_0": {
+"speaker": "ILYRA SEN",
+"text": "Oh, here it comes. Get under cover, love!",
+"dur": 2.55,
+"variants": [
+""
+]
+},
+"SW_ilyra_1": {
+"speaker": "ILYRA SEN",
+"text": "Rain again. Good for the plants, I suppose.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"SC_ilyra": {
+"speaker": "ILYRA SEN",
+"text": "That's me done for today. Get home safe!",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"SW_auren_0": {
+"speaker": "AUREN THALE",
+"text": "The one day I wash the car.",
+"dur": 1.74,
+"variants": [
+""
+]
+},
+"SW_auren_1": {
+"speaker": "AUREN THALE",
+"text": "Even the sky's given up on us.",
+"dur": 1.9,
+"variants": [
+""
+]
+},
+"SC_auren": {
+"speaker": "AUREN THALE",
+"text": "Another day survived. Barely.",
+"dur": 2.36,
+"variants": [
+""
+]
+},
+"SW_nyx_0": {
+"speaker": "NYX",
+"text": "The one day I wash the car.",
+"dur": 2.27,
+"variants": [
+""
+]
+},
+"SW_nyx_1": {
+"speaker": "NYX",
+"text": "Even the sky's given up on us.",
+"dur": 2.38,
+"variants": [
+""
+]
+},
+"SC_nyx": {
+"speaker": "NYX",
+"text": "Another day survived. Barely.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"SW_goliath_0": {
+"speaker": "MARCUS \"GOLIATH\" REYES",
+"text": "Oh, here it comes. Get under cover, love!",
+"dur": 2.6,
+"variants": [
+""
+]
+},
+"SW_goliath_1": {
+"speaker": "MARCUS \"GOLIATH\" REYES",
+"text": "Rain again. Good for the plants, I suppose.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"SC_goliath": {
+"speaker": "MARCUS \"GOLIATH\" REYES",
+"text": "That's me done for today. Get home safe!",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"SW_cipher_0": {
+"speaker": "ARI \"CIPHER\" VOLK",
+"text": "This coat was not cheap.",
+"dur": 1.53,
+"variants": [
+""
+]
+},
+"SW_cipher_1": {
+"speaker": "ARI \"CIPHER\" VOLK",
+"text": "Honestly, this city.",
+"dur": 1.59,
+"variants": [
+""
+]
+},
+"SC_cipher": {
+"speaker": "ARI \"CIPHER\" VOLK",
+"text": "That will do for today.",
+"dur": 1.56,
+"variants": [
+""
+]
+},
+"SW_crane_0": {
+"speaker": "PREFECT LYSANDER CRANE",
+"text": "This coat was not cheap.",
+"dur": 1.52,
+"variants": [
+""
+]
+},
+"SW_crane_1": {
+"speaker": "PREFECT LYSANDER CRANE",
+"text": "Honestly, this city.",
+"dur": 1.56,
+"variants": [
+""
+]
+},
+"SC_crane": {
+"speaker": "PREFECT LYSANDER CRANE",
+"text": "That will do for today.",
+"dur": 1.68,
+"variants": [
+""
+]
+},
+"SW_oda_0": {
+"speaker": "CHIEF ODA",
+"text": "Great. Just great.",
+"dur": 1.62,
+"variants": [
+""
+]
+},
+"SW_oda_1": {
+"speaker": "CHIEF ODA",
+"text": "Rain. Of course.",
+"dur": 1.74,
+"variants": [
+""
+]
+},
+"SC_oda": {
+"speaker": "CHIEF ODA",
+"text": "Done. Night.",
+"dur": 1.51,
+"variants": [
+""
+]
+},
+"SW_gloria_0": {
+"speaker": "GLORIA HAYNES",
+"text": "Great. Just great.",
+"dur": 1.38,
+"variants": [
+""
+]
+},
+"SW_gloria_1": {
+"speaker": "GLORIA HAYNES",
+"text": "Rain. Of course.",
+"dur": 1.55,
+"variants": [
+""
+]
+},
+"SC_gloria": {
+"speaker": "GLORIA HAYNES",
+"text": "Done. Night.",
+"dur": 1.34,
+"variants": [
+""
+]
+},
+"SW_vesper_0": {
+"speaker": "VESPER",
+"text": "Did anyone see this on the forecast? Because I didn't.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"SW_vesper_1": {
+"speaker": "VESPER",
+"text": "Typical. Left my umbrella at home, didn't I.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"SC_vesper": {
+"speaker": "VESPER",
+"text": "Right, that's me — same time tomorrow, don't you forget.",
+"dur": 4.69,
+"variants": [
+""
+]
+},
+"SW_kai_0": {
+"speaker": "KAI TANAKA",
+"text": "This coat was not cheap.",
+"dur": 1.78,
+"variants": [
+""
+]
+},
+"SW_kai_1": {
+"speaker": "KAI TANAKA",
+"text": "Honestly, this city.",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"SC_kai": {
+"speaker": "KAI TANAKA",
+"text": "That will do for today.",
+"dur": 1.38,
+"variants": [
+""
+]
+},
+"SW_vex_0": {
+"speaker": "VEX MORALES",
+"text": "Great. Just great.",
+"dur": 1.56,
+"variants": [
+""
+]
+},
+"SW_vex_1": {
+"speaker": "VEX MORALES",
+"text": "Rain. Of course.",
+"dur": 1.35,
+"variants": [
+""
+]
+},
+"SC_vex": {
+"speaker": "VEX MORALES",
+"text": "Done. Night.",
+"dur": 1.26,
+"variants": [
+""
+]
+},
+"SW_hana_0": {
+"speaker": "HANA SATO",
+"text": "Did anyone see this on the forecast? Because I didn't.",
+"dur": 3.19,
+"variants": [
+""
+]
+},
+"SW_hana_1": {
+"speaker": "HANA SATO",
+"text": "Typical. Left my umbrella at home, didn't I.",
+"dur": 2.79,
+"variants": [
+""
+]
+},
+"SC_hana": {
+"speaker": "HANA SATO",
+"text": "Right, that's me — same time tomorrow, don't you forget.",
+"dur": 2.49,
+"variants": [
+""
+]
+},
+"SW_dex_0": {
+"speaker": "DEX OKORO",
+"text": "The one day I wash the car.",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"SW_dex_1": {
+"speaker": "DEX OKORO",
+"text": "Even the sky's given up on us.",
+"dur": 1.87,
+"variants": [
+""
+]
+},
+"SC_dex": {
+"speaker": "DEX OKORO",
+"text": "Another day survived. Barely.",
+"dur": 1.87,
+"variants": [
+""
+]
+},
+"SW_lin_0": {
+"speaker": "LIN YUE",
+"text": "Oh, here it comes. Get under cover, love!",
+"dur": 2.34,
+"variants": [
+""
+]
+},
+"SW_lin_1": {
+"speaker": "LIN YUE",
+"text": "Rain again. Good for the plants, I suppose.",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"SC_lin": {
+"speaker": "LIN YUE",
+"text": "That's me done for today. Get home safe!",
+"dur": 2.11,
+"variants": [
+""
+]
+},
+"SW_rhea_0": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "This coat was not cheap.",
+"dur": 1.51,
+"variants": [
+""
+]
+},
+"SW_rhea_1": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "Honestly, this city.",
+"dur": 1.53,
+"variants": [
+""
+]
+},
+"SC_rhea": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "That will do for today.",
+"dur": 1.51,
+"variants": [
+""
+]
+},
+"SW_marco_0": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "The one day I wash the car.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"SW_marco_1": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "Even the sky's given up on us.",
+"dur": 2.41,
+"variants": [
+""
+]
+},
+"SC_marco": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "Another day survived. Barely.",
+"dur": 2.34,
+"variants": [
+""
+]
+},
+"SW_juno_0": {
+"speaker": "JUNO PARK",
+"text": "Is that thunder? That's thunder.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"SW_juno_1": {
+"speaker": "JUNO PARK",
+"text": "I hate when it gets dark like this.",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"SC_juno": {
+"speaker": "JUNO PARK",
+"text": "Home before dark, home before dark…",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"SW_silas_0": {
+"speaker": "SILAS CRANE",
+"text": "This coat was not cheap.",
+"dur": 1.49,
+"variants": [
+""
+]
+},
+"SW_silas_1": {
+"speaker": "SILAS CRANE",
+"text": "Honestly, this city.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"SC_silas": {
+"speaker": "SILAS CRANE",
+"text": "That will do for today.",
+"dur": 1.56,
+"variants": [
+""
+]
+},
+"SW_tasha_0": {
+"speaker": "TASHA GREENE",
+"text": "Ha! Free shower!",
+"dur": 1.64,
+"variants": [
+""
+]
+},
+"SW_tasha_1": {
+"speaker": "TASHA GREENE",
+"text": "Puddle-jumping weather!",
+"dur": 1.84,
+"variants": [
+""
+]
+},
+"SC_tasha": {
+"speaker": "TASHA GREENE",
+"text": "Shift's over! See you tomorrow!",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"SW_benny_0": {
+"speaker": "BENNY REYES",
+"text": "Did anyone see this on the forecast? Because I didn't.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"SW_benny_1": {
+"speaker": "BENNY REYES",
+"text": "Typical. Left my umbrella at home, didn't I.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"SC_benny": {
+"speaker": "BENNY REYES",
+"text": "Right, that's me — same time tomorrow, don't you forget.",
+"dur": 2.7,
+"variants": [
+""
+]
+},
+"SW_ivy_0": {
+"speaker": "IVY CHEN",
+"text": "Ha! Free shower!",
+"dur": 1.84,
+"variants": [
+""
+]
+},
+"SW_ivy_1": {
+"speaker": "IVY CHEN",
+"text": "Puddle-jumping weather!",
+"dur": 1.48,
+"variants": [
+""
+]
+},
+"SC_ivy": {
+"speaker": "IVY CHEN",
+"text": "Shift's over! See you tomorrow!",
+"dur": 2.0,
+"variants": [
+""
+]
+},
+"SW_moss_0": {
+"speaker": "OLD MOSS",
+"text": "The one day I wash the car.",
+"dur": 1.98,
+"variants": [
+""
+]
+},
+"SW_moss_1": {
+"speaker": "OLD MOSS",
+"text": "Even the sky's given up on us.",
+"dur": 1.87,
+"variants": [
+""
+]
+},
+"SC_moss": {
+"speaker": "OLD MOSS",
+"text": "Another day survived. Barely.",
+"dur": 2.13,
+"variants": [
+""
+]
+},
+"SW_sable_0": {
+"speaker": "FIXER SABLE",
+"text": "The one day I wash the car.",
+"dur": 2.4,
+"variants": [
+""
+]
+},
+"SW_sable_1": {
+"speaker": "FIXER SABLE",
+"text": "Even the sky's given up on us.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"SC_sable": {
+"speaker": "FIXER SABLE",
+"text": "Another day survived. Barely.",
+"dur": 2.27,
+"variants": [
+""
+]
 }
 },
 "by_text": {
@@ -40741,6 +41821,141 @@
 "DEX OKORO|Take a look — it's all fresh today.": "SH_dex_say_35",
 "DEX OKORO|Sold out — come back tomorrow, I restock first thing.": "SH_dex_say_53",
 "DEX OKORO|We already shook on it. Fifteen off, today only.": "SH_dex_say_48",
-"DEX OKORO|Asked and answered. Prices are on the board.": "SH_dex_say_44"
+"DEX OKORO|Asked and answered. Prices are on the board.": "SH_dex_say_44",
+"ROSA DELGADO|Oh, here it comes. Get under cover, love!": "SW_rosa_0",
+"ROSA DELGADO|Rain again. Good for the plants, I suppose.": "SW_rosa_1",
+"ROSA DELGADO|That's me done for today. Get home safe!": "SC_rosa",
+"MARCUS OKAFOR|Great. Just great.": "SW_marcus_0",
+"MARCUS OKAFOR|Rain. Of course.": "SW_marcus_1",
+"MARCUS OKAFOR|Done. Night.": "SC_marcus",
+"OFFICER DANA KIM|This coat was not cheap.": "SW_dana_0",
+"OFFICER DANA KIM|Honestly, this city.": "SW_dana_1",
+"OFFICER DANA KIM|That will do for today.": "SC_dana",
+"OFFICER LUIS MORENO|The one day I wash the car.": "SW_luis_0",
+"OFFICER LUIS MORENO|Even the sky's given up on us.": "SW_luis_1",
+"OFFICER LUIS MORENO|Another day survived. Barely.": "SC_luis",
+"PRIYA RAMAN|Did anyone see this on the forecast? Because I didn't.": "SW_priya_0",
+"PRIYA RAMAN|Typical. Left my umbrella at home, didn't I.": "SW_priya_1",
+"PRIYA RAMAN|Right, that's me — same time tomorrow, don't you forget.": "SC_priya",
+"THEO BRANDT|Did anyone see this on the forecast? Because I didn't.": "SW_theo_0",
+"THEO BRANDT|Typical. Left my umbrella at home, didn't I.": "SW_theo_1",
+"THEO BRANDT|Right, that's me — same time tomorrow, don't you forget.": "SC_theo",
+"JADE WALKER|Ha! Free shower!": "SW_jade_0",
+"JADE WALKER|Puddle-jumping weather!": "SW_jade_1",
+"JADE WALKER|Shift's over! See you tomorrow!": "SC_jade",
+"SAMUEL ADEYEMI|Did anyone see this on the forecast? Because I didn't.": "SW_samuel_0",
+"SAMUEL ADEYEMI|Typical. Left my umbrella at home, didn't I.": "SW_samuel_1",
+"SAMUEL ADEYEMI|Right, that's me — same time tomorrow, don't you forget.": "SC_samuel",
+"NINA PETROVA|This coat was not cheap.": "SW_nina_0",
+"NINA PETROVA|Honestly, this city.": "SW_nina_1",
+"NINA PETROVA|That will do for today.": "SC_nina",
+"KOFI MENSAH|The one day I wash the car.": "SW_kofi_0",
+"KOFI MENSAH|Even the sky's given up on us.": "SW_kofi_1",
+"KOFI MENSAH|Another day survived. Barely.": "SC_kofi",
+"ELENA CRUZ|Oh no, my hair…": "SW_elena_0",
+"ELENA CRUZ|…I'll just wait it out.": "SW_elena_1",
+"ELENA CRUZ|Um — bye, see you…": "SC_elena",
+"RAVI SHAH|Is that thunder? That's thunder.": "SW_ravi_0",
+"RAVI SHAH|I hate when it gets dark like this.": "SW_ravi_1",
+"RAVI SHAH|Home before dark, home before dark…": "SC_ravi",
+"BIG TONY RUSSO|Great. Just great.": "SW_tony_0",
+"BIG TONY RUSSO|Rain. Of course.": "SW_tony_1",
+"BIG TONY RUSSO|Done. Night.": "SC_tony",
+"MEI LIN|Ha! Free shower!": "SW_mei_0",
+"MEI LIN|Puddle-jumping weather!": "SW_mei_1",
+"MEI LIN|Shift's over! See you tomorrow!": "SC_mei",
+"JONAH PRICE|Oh no, my hair…": "SW_jonah_0",
+"JONAH PRICE|…I'll just wait it out.": "SW_jonah_1",
+"JONAH PRICE|Um — bye, see you…": "SC_jonah",
+"CAPTAIN ROURKE|This coat was not cheap.": "SW_vale_0",
+"CAPTAIN ROURKE|Honestly, this city.": "SW_vale_1",
+"CAPTAIN ROURKE|That will do for today.": "SC_vale",
+"COMMANDER ELIAS VOSS|Great. Just great.": "SW_voss_0",
+"COMMANDER ELIAS VOSS|Rain. Of course.": "SW_voss_1",
+"COMMANDER ELIAS VOSS|Done. Night.": "SC_voss",
+"DR. SERAPHINE VALE|This coat was not cheap.": "SW_seraphine_0",
+"DR. SERAPHINE VALE|Honestly, this city.": "SW_seraphine_1",
+"DR. SERAPHINE VALE|That will do for today.": "SC_seraphine",
+"DIRECTOR HELENA WARD|The one day I wash the car.": "SW_ward_0",
+"DIRECTOR HELENA WARD|Even the sky's given up on us.": "SW_ward_1",
+"DIRECTOR HELENA WARD|Another day survived. Barely.": "SC_ward",
+"KAEL DRAVEN|The one day I wash the car.": "SW_kael_0",
+"KAEL DRAVEN|Even the sky's given up on us.": "SW_kael_1",
+"KAEL DRAVEN|Another day survived. Barely.": "SC_kael",
+"GENERAL MARCUS RAINER|This coat was not cheap.": "SW_rainer_0",
+"GENERAL MARCUS RAINER|Honestly, this city.": "SW_rainer_1",
+"GENERAL MARCUS RAINER|That will do for today.": "SC_rainer",
+"CAPTAIN ADRIAN COLE|Oh, here it comes. Get under cover, love!": "SW_cole_0",
+"CAPTAIN ADRIAN COLE|Rain again. Good for the plants, I suppose.": "SW_cole_1",
+"CAPTAIN ADRIAN COLE|That's me done for today. Get home safe!": "SC_cole",
+"ILYRA SEN|Oh, here it comes. Get under cover, love!": "SW_ilyra_0",
+"ILYRA SEN|Rain again. Good for the plants, I suppose.": "SW_ilyra_1",
+"ILYRA SEN|That's me done for today. Get home safe!": "SC_ilyra",
+"AUREN THALE|The one day I wash the car.": "SW_auren_0",
+"AUREN THALE|Even the sky's given up on us.": "SW_auren_1",
+"AUREN THALE|Another day survived. Barely.": "SC_auren",
+"NYX|The one day I wash the car.": "SW_nyx_0",
+"NYX|Even the sky's given up on us.": "SW_nyx_1",
+"NYX|Another day survived. Barely.": "SC_nyx",
+"MARCUS \"GOLIATH\" REYES|Oh, here it comes. Get under cover, love!": "SW_goliath_0",
+"MARCUS \"GOLIATH\" REYES|Rain again. Good for the plants, I suppose.": "SW_goliath_1",
+"MARCUS \"GOLIATH\" REYES|That's me done for today. Get home safe!": "SC_goliath",
+"ARI \"CIPHER\" VOLK|This coat was not cheap.": "SW_cipher_0",
+"ARI \"CIPHER\" VOLK|Honestly, this city.": "SW_cipher_1",
+"ARI \"CIPHER\" VOLK|That will do for today.": "SC_cipher",
+"PREFECT LYSANDER CRANE|This coat was not cheap.": "SW_crane_0",
+"PREFECT LYSANDER CRANE|Honestly, this city.": "SW_crane_1",
+"PREFECT LYSANDER CRANE|That will do for today.": "SC_crane",
+"CHIEF ODA|Great. Just great.": "SW_oda_0",
+"CHIEF ODA|Rain. Of course.": "SW_oda_1",
+"CHIEF ODA|Done. Night.": "SC_oda",
+"GLORIA HAYNES|Great. Just great.": "SW_gloria_0",
+"GLORIA HAYNES|Rain. Of course.": "SW_gloria_1",
+"GLORIA HAYNES|Done. Night.": "SC_gloria",
+"VESPER|Did anyone see this on the forecast? Because I didn't.": "SW_vesper_0",
+"VESPER|Typical. Left my umbrella at home, didn't I.": "SW_vesper_1",
+"VESPER|Right, that's me — same time tomorrow, don't you forget.": "SC_vesper",
+"KAI TANAKA|This coat was not cheap.": "SW_kai_0",
+"KAI TANAKA|Honestly, this city.": "SW_kai_1",
+"KAI TANAKA|That will do for today.": "SC_kai",
+"VEX MORALES|Great. Just great.": "SW_vex_0",
+"VEX MORALES|Rain. Of course.": "SW_vex_1",
+"VEX MORALES|Done. Night.": "SC_vex",
+"HANA SATO|Did anyone see this on the forecast? Because I didn't.": "SW_hana_0",
+"HANA SATO|Typical. Left my umbrella at home, didn't I.": "SW_hana_1",
+"HANA SATO|Right, that's me — same time tomorrow, don't you forget.": "SC_hana",
+"DEX OKORO|The one day I wash the car.": "SW_dex_0",
+"DEX OKORO|Even the sky's given up on us.": "SW_dex_1",
+"DEX OKORO|Another day survived. Barely.": "SC_dex",
+"LIN YUE|Oh, here it comes. Get under cover, love!": "SW_lin_0",
+"LIN YUE|Rain again. Good for the plants, I suppose.": "SW_lin_1",
+"LIN YUE|That's me done for today. Get home safe!": "SC_lin",
+"OFFICER RHEA BANKS|This coat was not cheap.": "SW_rhea_0",
+"OFFICER RHEA BANKS|Honestly, this city.": "SW_rhea_1",
+"OFFICER RHEA BANKS|That will do for today.": "SC_rhea",
+"OFFICER MARCO DIAZ|The one day I wash the car.": "SW_marco_0",
+"OFFICER MARCO DIAZ|Even the sky's given up on us.": "SW_marco_1",
+"OFFICER MARCO DIAZ|Another day survived. Barely.": "SC_marco",
+"JUNO PARK|Is that thunder? That's thunder.": "SW_juno_0",
+"JUNO PARK|I hate when it gets dark like this.": "SW_juno_1",
+"JUNO PARK|Home before dark, home before dark…": "SC_juno",
+"SILAS CRANE|This coat was not cheap.": "SW_silas_0",
+"SILAS CRANE|Honestly, this city.": "SW_silas_1",
+"SILAS CRANE|That will do for today.": "SC_silas",
+"TASHA GREENE|Ha! Free shower!": "SW_tasha_0",
+"TASHA GREENE|Puddle-jumping weather!": "SW_tasha_1",
+"TASHA GREENE|Shift's over! See you tomorrow!": "SC_tasha",
+"BENNY REYES|Did anyone see this on the forecast? Because I didn't.": "SW_benny_0",
+"BENNY REYES|Typical. Left my umbrella at home, didn't I.": "SW_benny_1",
+"BENNY REYES|Right, that's me — same time tomorrow, don't you forget.": "SC_benny",
+"IVY CHEN|Ha! Free shower!": "SW_ivy_0",
+"IVY CHEN|Puddle-jumping weather!": "SW_ivy_1",
+"IVY CHEN|Shift's over! See you tomorrow!": "SC_ivy",
+"OLD MOSS|The one day I wash the car.": "SW_moss_0",
+"OLD MOSS|Even the sky's given up on us.": "SW_moss_1",
+"OLD MOSS|Another day survived. Barely.": "SC_moss",
+"FIXER SABLE|The one day I wash the car.": "SW_sable_0",
+"FIXER SABLE|Even the sky's given up on us.": "SW_sable_1",
+"FIXER SABLE|Another day survived. Barely.": "SC_sable"
 }
 }

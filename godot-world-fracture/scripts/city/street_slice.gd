@@ -538,6 +538,7 @@ func _after_enemies() -> void:
 		npcs = NpcStreet.new()
 		world.add_child(npcs)
 		npcs.setup(operator, controls, self, operator.obstacles, operator.bounds, operator.ground_at, 11.5, Vector2(-128.0, 128.0), style)
+		npcs.rain_amount = func() -> float: return float(weather.shown.get("rain", 0.0)) if weather and not weather.shown.is_empty() else (1.0 if _rain else 0.0)
 	_apply_district(first_plan)
 	# street racing life (street_life.gd): the city's race meets on the avenue, challenges, the police
 	# other players (online_world.gd): before the street life, which races them
