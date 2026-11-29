@@ -519,6 +519,10 @@ func _barracks() -> void:
 	var roof := Look.flat(Color(0.32, 0.32, 0.33), 0.9)
 	for i in 3:
 		var c := Vector3(GATE_X + 46.0, 0, 210.0 - i * 44.0)
+		# the Meshy barracks block (Nov 28) when it is in, else the primitive one
+		if _model("barracks.glb", c, 0.0, 60.0):
+			obstacles.append(AABB(c - Vector3(30.0, 0, 8.0), Vector3(60.0, 7.0, 16.0)))
+			continue
 		_box(Vector3(60.0, 6.0, 16.0), c + Vector3(0, 3.0, 0), wall, true)
 		_box(Vector3(61.0, 0.4, 17.0), c + Vector3(0, 6.2, 0), roof)
 		for k in 12:
@@ -527,6 +531,13 @@ func _barracks() -> void:
 		_box(Vector3(2.4, 2.6, 0.12), c + Vector3(0, 1.3, 8.05), Look.flat(Color(0.25, 0.3, 0.25), 0.6))
 		for k2 in 3:
 			_box(Vector3(1.6, 1.0, 1.4), c + Vector3(-18.0 + k2 * 18.0, 6.9, 0), Look.flat(Color(0.6, 0.6, 0.6), 0.5, 0.6))
+	# guard towers in the corners of the wire, and the cargo plane on the apron (Meshy, Nov 28; none when missing)
+	for corner in [Vector3(WIRE.position.x + 8.0, 0, WIRE.position.y + 8.0), Vector3(WIRE.end.x - 8.0, 0, WIRE.position.y + 8.0),
+			Vector3(WIRE.position.x + 8.0, 0, GATE_Z - 12.0), Vector3(WIRE.end.x - 8.0, 0, GATE_Z - 12.0)]:
+		if _model("watchtower.glb", corner, atan2(corner.x, corner.z), 0.0, 12.0):
+			obstacles.append(AABB(corner - Vector3(2.0, 0, 2.0), Vector3(4.0, 12.0, 4.0)))
+	if _model("cargo-plane.glb", Vector3(28.0, 0, -40.0), PI * 0.5, 36.0):
+		obstacles.append(AABB(Vector3(28.0, 0, -40.0) - Vector3(16.0, 0, 3.0), Vector3(32.0, 6.0, 6.0)))
 	# the motor pool: an open steel shed over the vehicles
 	var mp := Vector3(GATE_X + 10.0, 0, 60.0)
 	for k3 in 5:
@@ -730,7 +741,15 @@ func _vehicles() -> void:
 		for h2 in hv:
 			if h2:
 				h2.set_meta("minigun", true)
-	_park("rift-helicopter.glb", "rift-helicopter", 16.0, Vector3(10.0, 0, 120.0), 0.4)
+	# the gunship on its pad by the tower: the Meshy attack helicopter (Nov 28) when it is in, else the fleet's Rift
+	if ResourceLoader.exists(Rides.FLEET + "attack-helicopter.glb"):
+		_park("attack-helicopter.glb", "rift-helicopter", 15.0, Vector3(10.0, 0, 120.0), 0.4)
+	else:
+		_park("rift-helicopter.glb", "rift-helicopter", 16.0, Vector3(10.0, 0, 120.0), 0.4)
+	# troop trucks by the barracks (Meshy, Nov 28), one drivable
+	if ResourceLoader.exists(Rides.FLEET + "troop-truck.glb"):
+		for k4 in 3:
+			_park("troop-truck.glb", "offroad-truck", 8.0, Vector3(GATE_X + 86.0, 0, 190.0 - k4 * 44.0), PI, k4 == 0)
 	_park("goliath-tank.glb", "goliath-tank", 8.5, Vector3(GATE_X - 8.0, 0, 60.0), 0.0, true)
 	_park("goliath-tank.glb", "goliath-tank", 8.5, Vector3(GATE_X + 8.0, 0, 60.0), 0.0)
 	_park("goliath-tank.glb", "goliath-tank", 8.5, Vector3(GATE_X + 24.0, 0, 60.0), 0.0)
