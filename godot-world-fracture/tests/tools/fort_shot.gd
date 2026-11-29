@@ -55,6 +55,10 @@ func _process(_d: float) -> void:
 				_v.controls._jump = true
 	if _n > 5 and _n < 50 and mode in ["night", "halo", "chute"]:
 		_v._process(0.016)
+		if OS.get_environment("WF_SIDE") != "":
+			# side on: the canopy's profile
+			_v.operator.cam_yaw = _v.operator.heading + PI * float(OS.get_environment("WF_SIDE"))
+			_v.operator._place_camera(0.016)
 	if _n == 50 and mode in ["night", "halo", "chute"]:
 		get_viewport().get_texture().get_image().save_png("%s-%s.png" % [_out, mode])
 		get_tree().quit()

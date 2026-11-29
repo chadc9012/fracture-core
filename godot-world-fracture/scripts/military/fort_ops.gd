@@ -656,44 +656,85 @@ func _land(_soft: bool) -> void:
 	v.gunplay.set_holstered(false)
 	v.controls.set_armed(true)
 
+const CHUTE_GLB := "res://models/military/parachute.glb"   # the Meshy canopy (olive ram-air, 9 cells, its lines)
+
 func _canopy_show(on: bool) -> void:
 	if on and _canopy == null:
-		# a ram-air canopy: a long shallow arc of olive cells over the jumper, on four lines
 		_canopy = Node3D.new()
-		var m := StandardMaterial3D.new()
-		m.albedo_color = Color(0.32, 0.36, 0.22)
-		m.cull_mode = BaseMaterial3D.CULL_DISABLED
-		var arc := SphereMesh.new()
-		arc.radius = 3.6
-		arc.height = 2.4
-		arc.is_hemisphere = true
-		arc.radial_segments = 24
-		arc.rings = 6
-		var wing := MeshInstance3D.new()
-		wing.mesh = arc
-		wing.material_override = m
-		wing.scale = Vector3(1.0, 0.45, 0.42)
-		wing.position = Vector3(0, 6.2, 0)
-		_canopy.add_child(wing)
-		var lm := StandardMaterial3D.new()
-		lm.albedo_color = Color(0.1, 0.1, 0.1)
-		# from the wing's tips down to the harness at the shoulders
-		for sx in [-1.0, 1.0]:
-			var top := Vector3(sx * 3.2, 6.2, 0)
-			var low := Vector3(sx * 0.3, 1.5, 0)
-			var line := MeshInstance3D.new()
-			var cyl := CylinderMesh.new()
-			cyl.top_radius = 0.02
-			cyl.bottom_radius = 0.02
-			cyl.height = top.distance_to(low)
-			line.mesh = cyl
-			line.material_override = lm
-			line.position = (top + low) * 0.5
-			line.rotation.z = -atan2(top.x - low.x, top.y - low.y)
-			_canopy.add_child(line)
-		v.operator.add_child(_canopy)
+		if ResourceLoader.exists(CHUTE_GLB):
+			# the Meshy canopy: its riser at the harness on the shoulders, the span across the jumper, carried on the
+			# rig so it turns with the heading
+			var m: Node3D = (load(CHUTE_GLB) as PackedScene).instantiate()
+			_canopy.add_child(m)
+			var box := AABB()
+			var first := true
+			for mi: MeshInstance3D in m.find_children("*", "MeshInstance3D", true, false):
+				var bb: AABB = _rel(mi, m) * mi.get_aabb()
+				box = bb if first else box.merge(bb)
+				first = false
+			# the riser: where the lowest vertices gather (the canopy leans, so not the box's middle)
+			var foot := Vector3.ZERO
+			var n := 0
+			for mi: MeshInstance3D in m.find_children("*", "MeshInstance3D", true, false):
+				var xf := _rel(mi, m)
+				for si in mi.mesh.get_surface_count():
+					var verts: PackedVector3Array = mi.mesh.surface_get_arrays(si)[Mesh.ARRAY_VERTEX]
+					for vtx in verts:
+						var w := xf * vtx
+						if w.y < box.position.y + 0.25:
+							foot += w
+							n += 1
+			foot = foot / float(n) if n > 0 else box.get_center()
+			# the Meshy model's cell mouths face +z; a ram-air flies mouths first, so it turns to face the heading (-z)
+			m.rotation.y = PI
+			m.position = Vector3(foot.x, 1.45 - box.position.y, foot.z)
+		else:
+			_canopy.add_child(_canopy_simple())
+		(v.operator.rig if v.operator.rig else v.operator).add_child(_canopy)
 	if _canopy:
 		_canopy.visible = on
+
+## a mesh's transform relative to `root` (the model's own frame, before it is in the tree)
+func _rel(n: Node3D, root: Node3D) -> Transform3D:
+	var t := Transform3D.IDENTITY
+	var cur: Node = n
+	while cur != null and cur != root:
+		t = (cur as Node3D).transform * t
+		cur = cur.get_parent()
+	return t
+
+## the stand-in before the Meshy canopy was in: a shallow olive arc on two lines
+func _canopy_simple() -> Node3D:
+	var root := Node3D.new()
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.32, 0.36, 0.22)
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var arc := SphereMesh.new()
+	arc.radius = 3.6
+	arc.height = 2.4
+	arc.is_hemisphere = true
+	var wing := MeshInstance3D.new()
+	wing.mesh = arc
+	wing.material_override = m
+	wing.scale = Vector3(1.0, 0.45, 0.42)
+	wing.position = Vector3(0, 6.2, 0)
+	root.add_child(wing)
+	var lm := StandardMaterial3D.new()
+	lm.albedo_color = Color(0.1, 0.1, 0.1)
+	for sx in [-1.0, 1.0]:
+		var top := Vector3(sx * 3.2, 6.2, 0)
+		var low := Vector3(sx * 0.3, 1.5, 0)
+		var line := MeshInstance3D.new()
+		var cyl := CylinderMesh.new()
+		cyl.top_radius = 0.02
+		cyl.bottom_radius = 0.02
+		cyl.height = top.distance_to(low)
+		line.mesh = cyl
+		line.material_override = lm
+		line.position = (top + low) * 0.5
+		line.rotation.z = -atan2(top.x - low.x, top.y - low.y)
+		root.add_child(line)
+	return root
 
 func _step_halo(dt: float) -> void:
 	if falling() or not _landed:
