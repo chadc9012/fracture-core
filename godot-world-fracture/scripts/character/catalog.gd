@@ -68,13 +68,24 @@ const REAL_FOR := ["male", "female"]
 static func is_real_body(path: String) -> bool:
 	return path.get_file().begins_with("real-")
 
-static func body_path(frame: String, body: String, civ := false, real_ok := true) -> String:
+## the Meshy armour body for a set and build, "" when that set has none yet
+static func armour_body(set_id: String, body: String) -> String:
+	var p := "res://models/operators/bodies/real-armour-%s-%s.glb" % [set_id, body]
+	return p if set_id != "" and body in REAL_FOR and ResourceLoader.exists(p) else ""
+
+static func body_path(frame: String, body: String, civ := false, real_ok := true, armour := "") -> String:
 	# in regular clothes (the creator, home in Mission 01): the same build dressed in a sweater, jeans and trainers
 	# (scripts/build-operator-civilian.py); a robot has no other clothes
 	if civ and body != "robot":
 		# a real person in real clothes from the neck down (tools/headless_person.py, from the city's Meshy people):
 		# the painted-on clothes read as a bodysuit (owner, Nov 18)
 		var real := "res://models/operators/bodies/real-%s.glb" % body
+		# armour you can see (Nov 28, owner: "i want more weapons and armor"): a worn set with its own Meshy body
+		# (models/operators/bodies/real-armour-<set>-<body>.glb, armour_body()) is that body, real-body rules and all
+		if armour != "":
+			var worn := armour_body(armour, body)
+			if worn != "":
+				return worn
 		# the woman's is her own Meshy person (Nov 23: grey zip hoodie, black joggers, white trainers, hair tied back so
 		# nothing falls over the shoulders), made for this — the city's civ-business had long hair fused into her jacket
 		if REAL_BODIES and real_ok and body in REAL_FOR and ResourceLoader.exists(real):

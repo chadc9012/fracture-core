@@ -71,7 +71,7 @@ func build(new_look: Dictionary, animate := true) -> void:
 	# fitting-room trial, and the city's people dressed by outfit) keeps the painted body that can wear any outfit
 	var outfit := String(look.get("outfit", ""))
 	var own_clothes := outfit == "" or outfit == Outfits.default_for(String(look.get("body", "male")))
-	var ps: PackedScene = load(hero if hero != "" else Catalog.body_path(look.frame, look.body, bool(look.get("civ", false)), own_clothes and not bool(look.get("npc", false))))
+	var ps: PackedScene = load(hero if hero != "" else Catalog.body_path(look.frame, look.body, bool(look.get("civ", false)), own_clothes and not bool(look.get("npc", false)), String(look.get("armour_set", ""))))
 	body_root = ps.instantiate()
 	add_child(body_root)
 	skeleton = _find(body_root, "Skeleton3D")

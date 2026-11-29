@@ -10,6 +10,7 @@ const Sound := preload("res://scripts/audio/sound.gd")
 const Rig := preload("res://scripts/character/character_rig.gd")
 const Settings := preload("res://scripts/front/settings_store.gd")
 const CharacterStore := preload("res://scripts/character/character_store.gd")
+const Catalog := preload("res://scripts/character/catalog.gd")
 
 const WALK := 2.3
 const RUN := 5.4
@@ -96,6 +97,16 @@ func build(look: Dictionary = {}) -> void:
 	var l: Dictionary = look if not look.is_empty() else CharacterStore.load_look()
 	if civilian:
 		l = preload("res://scripts/character/wardrobe.gd").civ(l)
+	else:
+		# in a fight, a worn armour set that has its own Meshy body (catalog.gd armour_body) is worn as that real body:
+		# the same rules as the everyday real clothes (face, skin tone, neck), so it goes through the civ look
+		var Gear = load("res://scripts/gear/gear_store.gd")
+		var chest: Dictionary = Gear.worn(Gear.load_save(), "chest")
+		var set_id := String(chest.get("set", ""))
+		if Catalog.armour_body(set_id, String(l.get("body", "male"))) != "":
+			l = preload("res://scripts/character/wardrobe.gd").civ(l)
+			l.armour_set = set_id
+			l.outfit = ""
 	rig.build(l)
 	rig.rotation.y = heading
 
