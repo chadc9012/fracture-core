@@ -116,6 +116,17 @@ func _rules() -> void:
 	Memory.person(gs, "rosa").met = true
 	Memory.person(gs, "rosa").affinity = 40
 	ok(Life.pass_line(gs, "rosa", "warm", "Ash", 9.0) == "Hey, Ash!", "a friend calls your name")
+	# every line they say to each other and over their counters is voiced, in the speaker's own voice
+	# (tools/dump_street_life.gd → data/dialogue/street_life.json → tools/make_voices.py)
+	var Lines = load("res://scripts/cinema/lines.gd")
+	var sl: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/dialogue/street_life.json"))
+	var unvoiced: Array = []
+	for l in sl.lines:
+		var lid := String(Lines.find(String(l.speaker), String(l.text)))
+		if lid == "" or not ResourceLoader.exists(String(Lines.path(lid))):
+			unvoiced.append(l.id)
+	ok(sl.lines.size() > 100 and unvoiced.is_empty(), "all %d street and counter lines are voiced%s" % [sl.lines.size(), "" if unvoiced.is_empty() else ": not " + str(unvoiced.slice(0, 5))])
+	ok(Lines.find("SAMUEL ADEYEMI", "Rosa, the usual, if you would.") != "", "Samuel's line to Rosa is found by his name and words")
 
 func _street() -> void:
 	CharacterStore.save_look(CharacterStore.default_look())

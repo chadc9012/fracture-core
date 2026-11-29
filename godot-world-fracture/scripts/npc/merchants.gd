@@ -129,6 +129,12 @@ static func left(s: Dictionary, id: String, ware: String, today: String) -> int:
 static func haggled(s: Dictionary, id: String, today: String) -> String:
 	return String(book(s, id, today).get("haggle", ""))
 
+## what they say to a haggle, by personality (voiced: data/dialogue/street_life.json)
+const HAGGLE_YES := { "warm": "Oh, go on then — fifteen off, just for today.", "cheerful": "Ha! You're good at this. Fifteen off!", "chatty": "You remind me of my cousin. Fine, fine — fifteen off today.",
+		"gruff": "…Fifteen off. Don't make it a habit.", "proud": "I don't usually. Today, fifteen off.", "cynical": "Somebody taught you well. Fifteen off.", "shy": "Um — okay. Fifteen off?", "nervous": "Sure, sure, fifteen off, just — sure." }
+const HAGGLE_NO := { "warm": "Sorry, love, I can't go lower. Margins.", "cheerful": "Nice try! Prices are prices.", "chatty": "If I gave everyone a discount I'd be eating my own stock.",
+		"gruff": "No.", "proud": "My prices are fair. They stay.", "cynical": "Everyone's a negotiator. No.", "shy": "I — can't, sorry.", "nervous": "The boss would — no, I can't, sorry." }
+
 ## the odds a haggle works: how they feel about you, then who they are
 static func haggle_odds(s: Dictionary, id: String) -> float:
 	var a := float(Memory.affinity(s, id))
@@ -149,12 +155,8 @@ static func haggle(s: Dictionary, id: String, today: String) -> Dictionary:
 	b.haggle = "yes" if ok else "no"
 	if not ok:
 		Memory.nudge(s, id, -2.0, "haggled hard")
-	var yes := { "warm": "Oh, go on then — fifteen off, just for today.", "cheerful": "Ha! You're good at this. Fifteen off!", "chatty": "You remind me of my cousin. Fine, fine — fifteen off today.",
-		"gruff": "…Fifteen off. Don't make it a habit.", "proud": "I don't usually. Today, fifteen off.", "cynical": "Somebody taught you well. Fifteen off.", "shy": "Um — okay. Fifteen off?", "nervous": "Sure, sure, fifteen off, just — sure." }
-	var no := { "warm": "Sorry, love, I can't go lower. Margins.", "cheerful": "Nice try! Prices are prices.", "chatty": "If I gave everyone a discount I'd be eating my own stock.",
-		"gruff": "No.", "proud": "My prices are fair. They stay.", "cynical": "Everyone's a negotiator. No.", "shy": "I — can't, sorry.", "nervous": "The boss would — no, I can't, sorry." }
 	var pers := String(p.get("personality", "warm"))
-	return { "ok": ok, "line": String((yes if ok else no).get(pers, "Fifteen off." if ok else "No.")) }
+	return { "ok": ok, "line": String((HAGGLE_YES if ok else HAGGLE_NO).get(pers, "Fifteen off." if ok else "No.")) }
 
 ## what they say when you open the counter: the usual, or what's good today
 static func pitch(s: Dictionary, id: String, today: String) -> String:
