@@ -54,7 +54,7 @@ const EXTRAS := {
 	"DR. CROSS": ["npc-doctor", "male", "athletic", 1.0], "CIVILIAN": ["npc-tee-jeans", "female", "slim", 1.0],
 	"MEDIC": ["npc-paramedic", "female", "athletic", 1.0], "CRANE": ["npc-beige-suit", "male", "slim", 1.0],
 	"OREN VASQ": ["npc-all-black", "male", "athletic", 1.0], "ILYRA SEN": ["npc-summer", "female", "slim", 1.0],
-	"AUREN THALE": ["npc-elder", "male", "heavy", 1.0], "ELDER MAREN": ["npc-hunter", "female", "heavy", 1.0],
+	"AUREN THALE": ["npc-elder", "male", "heavy", 1.0, "auren-thale"], "ELDER MAREN": ["npc-hunter", "female", "heavy", 1.0],
 	"TRADER": ["npc-apron", "male", "heavy", 1.0], "RANGER": ["npc-hunter", "male", "athletic", 1.0],
 	"GOLIATH": ["", "male", "heavy", 1.0, "titan"], "NYX": ["", "female", "slim", 1.0, "hunter"],
 	"CIPHER": ["", "male", "slim", 1.0, "warlock"], "COLLECTOR": ["npc-all-black", "male", "athletic", 1.0],
@@ -107,8 +107,9 @@ static func scale_of(s: String) -> float:
 	return float(e[3]) if e.size() > 3 else 1.0
 
 static func is_operator(s: String) -> bool:
-	var e: Array = EXTRAS.get(s, [])
-	return e.size() > 4
+	# the three Operators wear their class bodies (EXTRAS' fifth field); the First War's legends carry a whole-character
+	# model there too but are not Operators
+	return s in ["GOLIATH", "NYX", "CIPHER"]
 
 ## the figures beyond the Fracture and the things that fight you: a model, its height, a glow
 const FIGURES := {
