@@ -20,6 +20,8 @@ const Catalog := preload("res://scripts/character/catalog.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
 const Encounters := preload("res://scripts/mission/encounters.gd")
 const Phone := preload("res://scripts/phone.gd")
+const Merchants := preload("res://scripts/npc/merchants.gd")
+const Life := preload("res://scripts/npc/street_life.gd")
 
 const TALK_R := 2.4
 const TAG_R := 12.0
@@ -36,6 +38,11 @@ class Npc:
 	var wait := 0.0
 	var scare := 0.0
 	var leaving := false       # their shift ended: walk off down the avenue, then go
+	var bubble: Label3D        # what they're saying out loud (to each other, or to you in passing)
+	var bubble_t := 0.0
+	var greet_cool := 0.0
+	var chat: Dictionary = {}  # the conversation they're in with someone else (street_life.gd), shared by both
+	var path: Array = []       # waypoints after `goal` (out to the sidewalk's walking line, along it, back in)
 
 var npcs := {}                 # id -> Npc
 var state: Dictionary
@@ -56,6 +63,15 @@ var _resched := 0.0
 var _scare_cool := 0.0
 var _panel: Control
 var _cop_coming := ""
+# the people's lives with each other (street_life.gd): conversations going on, and when each tie last talked
+var chats: Array = []
+var _chat_cool := 4.0
+var _tie_last := {}         # "a|b" -> seconds of street time when they last talked
+var _tie_n := {}            # "a|b" -> which exchange next
+var _clock := 0.0
+var _me := ""               # the operator's name, as people call it out
+const CHAT_GAP := 150.0     # a pair doesn't repeat themselves for this long
+const OVERHEAR_R := 15.0
 
 func setup(op: Node3D, ctl: Control, panel_parent: Control, boxes: Array[AABB], b: Rect2, ground: Callable, walk_x: float, span: Vector2, which := "nexus") -> void:
 	if profile.is_empty():
@@ -144,6 +160,22 @@ func _spawn(o: Dictionary) -> void:
 	n.tag.no_depth_test = false
 	n.tag.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	n.mover.add_child(n.tag)
+	n.bubble = Label3D.new()
+	n.bubble.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	n.bubble.font_size = 40
+	n.bubble.pixel_size = 0.0034
+	n.bubble.outline_size = 16
+	n.bubble.no_depth_test = true          # read over a tree or a parasol, like a speech bubble
+	n.bubble.render_priority = 10
+	n.bubble.outline_modulate = Color(0.02, 0.03, 0.06, 0.95)
+	n.bubble.modulate = Color(1.0, 0.97, 0.86)
+	n.bubble.width = 520.0
+	n.bubble.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	n.bubble.position = Vector3(0, 2.4, 0)
+	n.bubble.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	n.bubble.visible = false
+	n.mover.add_child(n.bubble)
+	n.greet_cool = 8.0 + float(absi(hash(String(p.id))) % 20)
 	npcs[String(p.id)] = n
 	_retag(n)
 
@@ -207,15 +239,25 @@ func step(dt: float) -> void:
 		if operator:
 			n.tag.visible = n.mover.position.distance_to(operator.position) < TAG_R
 	for id in gone:
+		_end_chat_of(id)
 		(npcs[id] as Npc).mover.queue_free()
 		npcs.erase(id)
 	_police(dt)
+	_life(dt)
 
 func _step_one(n: Npc, dt: float) -> void:
 	var m: Node3D = n.mover
 	n.scare = maxf(0.0, n.scare - dt)
 	if busy and _panel and _panel.get_meta("npc", "") == String(n.p.id):
 		_face(m, operator.position)
+		m.step(dt, Vector2.ZERO, Vector2.ZERO, false, false)
+		return
+	if not n.chat.is_empty() and String(n.chat.stage) == "talk" and n.scare <= 0.0:
+		# turned to whoever they're talking to; the plain stand (a hand on the counter would face the avenue)
+		var other: Npc = npcs.get(String(n.chat.b) if String(n.chat.a) == String(n.p.id) else String(n.chat.a))
+		if other:
+			_face(m, other.mover.position)
+		m.idle_clip = "idle"
 		m.step(dt, Vector2.ZERO, Vector2.ZERO, false, false)
 		return
 	# where to: a route stop, a beat end, or their place
@@ -231,6 +273,8 @@ func _step_one(n: Npc, dt: float) -> void:
 			"route":
 				var stops: Array = n.p.get("route", [n.place])
 				n.goal = _spot(String(stops[n.leg % stops.size()]), String(n.p.id))
+	if not n.path.is_empty() and Vector2(n.goal.x - m.position.x, n.goal.z - m.position.z).length() < 0.8:
+		n.goal = n.path.pop_front()
 	var to := Vector2(n.goal.x - m.position.x, n.goal.z - m.position.z)
 	if n.scare > 0.0:
 		to = Vector2(m.position.x - operator.position.x, m.position.z - operator.position.z).normalized() * 10.0
@@ -253,6 +297,8 @@ func _step_one(n: Npc, dt: float) -> void:
 	var mag := 0.0
 	if walking:
 		mag = (1.0 if n.scare > 0.0 else 0.38) if n.activity != "route" else 0.5
+		if not n.chat.is_empty():
+			mag = maxf(mag, 0.5)   # off to see a friend: a purposeful walk
 		if to.length() < 2.0:
 			mag *= 0.6
 	var stick := Vector2(to.x, -to.y).normalized() * mag if walking else Vector2.ZERO
@@ -381,6 +427,7 @@ func _open(id: String, text: String, law: bool) -> void:
 	box.add_theme_constant_override("separation", 8)
 	_panel.add_child(box)
 	var head := Label.new()
+	head.name = "Head"
 	var a := Memory.affinity(state, id)
 	head.text = "%s · %s   [%s %d]" % [String(p.name), String(p.job), Memory.band(a).to_upper(), a]
 	head.add_theme_font_size_override("font_size", 18)
@@ -394,6 +441,7 @@ func _open(id: String, text: String, law: bool) -> void:
 	say.add_theme_font_size_override("font_size", 17)
 	box.add_child(say)
 	var row := HFlowContainer.new()
+	row.name = "Row"
 	row.add_theme_constant_override("h_separation", 8)
 	row.add_theme_constant_override("v_separation", 8)
 	box.add_child(row)
@@ -410,6 +458,16 @@ func _open(id: String, text: String, law: bool) -> void:
 			var lid := Talk.topic_id(p, String(ask[0]), state, today(), profile)
 			if lid != "":
 				_button(row, String(ask[1]), func(): _say_line(lid))
+		# a shopkeeper on shift sells from their counter (merchants.gd)
+		if Merchants.keeps_shop(id) and npcs.has(id) and (npcs[id] as Npc).activity == "work":
+			_button(row, "Browse — " + Merchants.stall(id), func(): _browse(id))
+		# who they know out here today (street_life.gd)
+		for t in Life.ties_of(id):
+			var other := String(t[1]) if String(t[0]) == id else String(t[0])
+			if npcs.has(other) and bool(Memory.person(state, other).met):
+				var oname := String(People.by_id(other).name)
+				_button(row, "About %s?" % Life.short(oname), func(): _say(Life.about(id, other, oname)))
+				break
 		var e: Dictionary = state.errand
 		if not e.is_empty() and String(e.to) == id:
 			_button(row, "Here — %s, from %s" % [String(e.item), String(People.by_id(String(e.from)).name).get_slice(" ", 0)], func(): _deliver(id))
@@ -495,3 +553,200 @@ func _close() -> void:
 	busy = false
 	if controls:
 		controls.visible = true
+
+# --------------------------------------------------------------------------------------------- shops (merchants.gd)
+## the counter: what they say, their wares at today's price for you, a haggle, back to talking
+func _browse(id: String, said := "") -> void:
+	var t := today()
+	_open(id, said if said != "" else Merchants.pitch(state, id, t), false)
+	var row := _panel.find_child("Row", true, false) as Control
+	for c in row.get_children():
+		c.queue_free()
+	var prof := Gear.profile_load()
+	var head := _panel.find_child("Head", true, false) as Label
+	head.text += "   ·   %d Nex" % int(prof.get("nex", 0))
+	var gear := Gear.load_save()
+	for w in Merchants.wares(state, id, t):
+		var owned: bool = String(w.kind) == "outfit" and String(w.id) in (gear.outfits as Array)
+		var tag := ("owned" if owned else ("sold out" if int(w.left) <= 0 else "%d Nex%s" % [int(w.cost), ("" if int(w.cost) == int(w.price) else "  (was %d)" % int(w.price))]))
+		var fx := String(Merchants.EFFECTS.get(String(w.get("effect", "")), {}).get("blurb", ""))
+		if fx != "":
+			fx += " for %d min" % int(w.get("minutes", 0))
+		var label := "%s%s — %s%s" % ["★ " if bool(w.get("regulars", false)) else "", String(w.name), tag, ("\n" + fx + ("  · %d left" % int(w.left) if String(w.kind) == "ware" and int(w.left) > 0 else "")) if fx != "" else ""]
+		var wid := String(w.id)
+		_button(row, label, func(): _buy(id, wid))
+		var b := row.get_child(row.get_child_count() - 1) as Button
+		b.disabled = owned or int(w.left) <= 0
+	if Merchants.haggled(state, id, t) == "":
+		_button(row, "Any chance of a deal?", func(): _haggle(id))
+	_button(row, "← Talk", func(): talk(id))
+	_button(row, "Bye", _close)
+
+func _buy(id: String, ware: String) -> void:
+	var prof := Gear.profile_load()
+	var gear := Gear.load_save()
+	var r := Merchants.buy(state, id, ware, today(), prof, now(), gear)
+	if bool(r.ok):
+		Gear.profile_save(prof)
+		Gear.save(gear)
+		Memory.save_state(state)
+		Sound.sfx("confirm", -6.0)
+		if controls:
+			controls.toast("−%d Nex%s" % [int(r.paid), ("  ·  " + String(r.effect)) if String(r.effect) != "" else ""])
+		if npcs.has(id):
+			_retag(npcs[id])
+	_browse(id, String(r.line))
+
+func _haggle(id: String) -> void:
+	var r := Merchants.haggle(state, id, today())
+	Memory.save_state(state)
+	if npcs.has(id):
+		_retag(npcs[id])
+	_browse(id, String(r.line))
+
+# --------------------------------------------------------------------------------------------- lives (street_life.gd)
+func _show_bubble(n: Npc, text: String, secs: float) -> void:
+	n.bubble.text = text
+	n.bubble_t = secs
+	n.bubble.visible = operator == null or n.mover.position.distance_to(operator.position) < OVERHEAR_R
+
+func _free_to_chat(n: Npc) -> bool:
+	return n.chat.is_empty() and not n.leaving and n.scare <= 0.0 and n.mover.visible and n.activity not in ["patrol", "route"] \
+		and not (busy and _panel and _panel.get_meta("npc", "") == String(n.p.id)) and String(n.p.id) != _cop_coming
+
+## people's lives between them: start a conversation now and then between two who know each other (one off work walks
+## over to the other), play the ones going on, and greet the operator in passing
+func _life(dt: float) -> void:
+	_clock += dt
+	for n in npcs.values():
+		n.greet_cool = maxf(0.0, n.greet_cool - dt)
+		if n.bubble_t > 0.0:
+			n.bubble_t -= dt
+			n.bubble.visible = n.bubble_t > 0.0 and (operator == null or n.mover.position.distance_to(operator.position) < OVERHEAR_R)
+	_chat_cool -= dt
+	if _chat_cool <= 0.0 and chats.size() < 2:
+		_chat_cool = 5.0
+		_try_chat()
+	for c in chats.duplicate():
+		_run_chat(c, dt)
+	# in passing: someone who knows you says so (once in a while each)
+	if operator and not busy:
+		if _me == "":
+			_me = String(CharacterStore.load_look().get("name", "")).strip_edges()
+			if _me == "":
+				_me = "Operator"
+		var me := _me
+		for id in npcs:
+			var n: Npc = npcs[id]
+			if n.greet_cool > 0.0 or not n.chat.is_empty() or n.leaving or n.bubble_t > 0.0:
+				continue
+			if n.mover.position.distance_to(operator.position) < 4.5:
+				n.greet_cool = 150.0
+				var line := Life.pass_line(state, id, String(n.p.get("personality", "")), me, hour())
+				if line != "":
+					_show_bubble(n, line, 2.8)
+
+func _tie_key(a: String, b: String) -> String:
+	return a + "|" + b if a < b else b + "|" + a
+
+func _try_chat() -> void:
+	var free: Array = []
+	for id in npcs:
+		if _free_to_chat(npcs[id]):
+			free.append(id)
+	var best: Array = []
+	for t in Life.pairs(free):
+		var k := _tie_key(String(t[0]), String(t[1]))
+		if _clock - float(_tie_last.get(k, -CHAT_GAP)) < CHAT_GAP:
+			continue
+		best = t
+		break
+	if best.is_empty():
+		return
+	var a: Npc = npcs[String(best[0])]
+	var b: Npc = npcs[String(best[1])]
+	var d := a.mover.position.distance_to(b.mover.position)
+	var walker := ""
+	if d > 3.0:
+		# someone who isn't tied to a counter walks over; two people both at work only talk across a few metres
+		for pair in [[b, a], [a, b]]:
+			var w: Npc = pair[0]
+			if w.activity in ["sit", "shop", "wait", "play"]:
+				walker = String(w.p.id)
+				break
+		if walker == "" and d > 7.0:
+			return
+	var k := _tie_key(String(best[0]), String(best[1]))
+	var c := { "a": String(best[0]), "b": String(best[1]), "lines": Life.exchange(best, int(_tie_n.get(k, 0))), "i": -1, "t": 0.0,
+		"stage": "walk" if walker != "" else "talk", "walker": walker, "age": 0.0 }
+	_tie_n[k] = int(_tie_n.get(k, 0)) + 1
+	_tie_last[k] = _clock
+	a.chat = c
+	b.chat = c
+	chats.append(c)
+	if walker != "":
+		var w: Npc = npcs[walker]
+		var host: Npc = b if walker == String(a.p.id) else a
+		_walk_to(w, host.mover.position, 1.3)
+
+func _run_chat(c: Dictionary, dt: float) -> void:
+	c.age = float(c.age) + dt
+	if not npcs.has(String(c.a)) or not npcs.has(String(c.b)):
+		_end_chat(c)
+		return
+	var a: Npc = npcs[String(c.a)]
+	var b: Npc = npcs[String(c.b)]
+	if a.leaving or b.leaving or a.scare > 0.0 or b.scare > 0.0 or float(c.age) > 60.0:
+		_end_chat(c)
+		return
+	if String(c.stage) == "walk":
+		var w: Npc = npcs[String(c.walker)]
+		var host: Npc = b if String(c.walker) == String(c.a) else a
+		if w.path.is_empty() and w.mover.position.distance_to(host.mover.position) < 2.4:
+			c.stage = "talk"
+		return
+	c.t = float(c.t) - dt
+	if float(c.t) > 0.0:
+		return
+	c.i = int(c.i) + 1
+	var lines: Array = c.lines
+	if int(c.i) >= lines.size():
+		_end_chat(c)
+		return
+	var who: Npc = npcs.get(String(lines[c.i][0]))
+	var text := String(lines[c.i][1])
+	var secs := 2.4 + text.length() * 0.045
+	c.t = secs + 0.35
+	if who:
+		_show_bubble(who, text, secs)
+
+func _end_chat(c: Dictionary) -> void:
+	chats.erase(c)
+	for id in [String(c.a), String(c.b)]:
+		if npcs.has(id):
+			var n: Npc = npcs[id]
+			n.chat = {}
+			if id == String(c.walker) and not n.leaving:
+				_walk_to(n, _spot(n.place, id), 0.0)   # back to where they were
+
+func _end_chat_of(id: String) -> void:
+	if npcs.has(id) and not (npcs[id] as Npc).chat.is_empty():
+		_end_chat((npcs[id] as Npc).chat)
+
+## a walk on the avenue goes out to the sidewalk's walking line (where the beat cops walk, clear of café tables and
+## doorways), along it, and in to `to` (stopping `short` of it); off the avenue, straight there
+func _walk_to(n: Npc, to: Vector3, short: float) -> void:
+	var from := n.mover.position
+	var end := to
+	if short > 0.0:
+		var off := from - to
+		off.y = 0.0
+		end = to + (off.normalized() if off.length() > 0.1 else Vector3(1, 0, 0)) * short
+	if not on_avenue():
+		n.goal = end
+		n.path = []
+		return
+	var lane := signf(to.x if absf(to.x) > 0.1 else from.x) * (_walk_x - 1.0)
+	var lane_from := signf(from.x) * (_walk_x - 1.0)
+	n.goal = Vector3(lane_from, 0, from.z)
+	n.path = [Vector3(lane_from, 0, to.z), Vector3(lane, 0, to.z), Vector3(lerpf(lane, end.x, 0.65), 0, end.z)] if signf(lane) != signf(lane_from) else [Vector3(lane, 0, to.z), Vector3(lerpf(lane, end.x, 0.65), 0, end.z)]

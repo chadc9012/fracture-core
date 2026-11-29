@@ -19,7 +19,7 @@ const ITEMS := [
 ]
 
 static func blank() -> Dictionary:
-	return { "people": {}, "notoriety": 0.0, "notoriety_at": 0, "warned": false, "errand": {} }
+	return { "people": {}, "notoriety": 0.0, "notoriety_at": 0, "warned": false, "errand": {}, "shops": {} }
 
 static func load_state() -> Dictionary:
 	var f := FileAccess.open(PATH, FileAccess.READ)
@@ -43,6 +43,8 @@ static func tidy(s: Dictionary) -> Dictionary:
 		s.people = {}
 	if not (s.errand is Dictionary):
 		s.errand = {}
+	if not (s.shops is Dictionary):
+		s.shops = {}   # the shopkeepers' day books (merchants.gd)
 	return s
 
 static func person(s: Dictionary, id: String) -> Dictionary:
