@@ -73,11 +73,15 @@ const EXTRAS := {
 	"PRIVATE TEO MARSH": ["npc-army", "male", "slim", 1.0], "LIEUTENANT REYES": ["npc-army", "female", "athletic", 1.0],
 	"LIGHTHOUSE KEEPER": ["npc-fisherman", "male", "heavy", 1.0], "AUREN (MEMORY)": ["npc-hunter", "male", "athletic", 1.0],
 	"TUROG (MEMORY)": ["npc-leather", "male", "heavy", 1.0], "UNBOUND ELDER": ["npc-elder", "female", "slim", 1.0],
+	# the First War's legends as whole Meshy bodies (Nov 28, docs/story/first-war), rigged in Meshy with walk and run
+	"VEILED SOVEREIGN": ["", "female", "slim", 1.0, "veiled-sovereign"],
 }
 
 ## the look a speaker wears: their people.gd row when they have one, else their EXTRAS row (a civilian for anyone else)
 static func look_of(s: String) -> Dictionary:
-	if s == "VEILED SOVEREIGN":
+	# the Veiled Sovereign wears her own Meshy body (Nov 28, the First War character board: hood, silver-white braids,
+	# bronze and silver armour, the green-lit cloak) when it is in; before it, Seraphine's look stood in
+	if s == "VEILED SOVEREIGN" and not ResourceLoader.exists("res://models/characters/veiled-sovereign.glb"):
 		s = "SERAPHINE"
 	var pid := s.to_lower().get_slice(" ", s.get_slice_count(" ") - 1)
 	if PERSONS.has(s):

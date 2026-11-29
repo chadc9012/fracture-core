@@ -156,7 +156,7 @@ func _make_rifle() -> void:
 	rifle.position = Vector3(0.0, 0.1, 0.05)
 	rifle.rotation_degrees = Vector3(0, 0, -90)
 	att.add_child(rifle)
-	# the worn weapon's authored model when it exists (gunplay.gd's mount: bone scale undone, barrel along the bone's +z)
+	# the worn weapon's authored model when it exists (gunplay.gd's mount: bone scale undone; the models point their barrel down -Z)
 	var model_path: String = "res://models/weapons/" + String(Weapons.FRAMES[frame].model)
 	if ResourceLoader.exists(model_path):
 		var held := Node3D.new()
@@ -167,7 +167,7 @@ func _make_rifle() -> void:
 		rifle.visible = false
 		rifle.set_meta("authored", held)
 		muzzle = Node3D.new()
-		muzzle.position = Vector3(0, 0.07, 0.8 + float(Weapons.FRAMES[frame].muzzle_dz))
+		muzzle.position = Vector3(0, 0.07, -(0.8 + float(Weapons.FRAMES[frame].muzzle_dz)))
 		held.add_child(muzzle)
 		_flash = OmniLight3D.new()
 		_flash.light_color = Color(1.0, 0.8, 0.5)
@@ -345,7 +345,7 @@ func _point_rifle() -> void:
 	var dir := (target - at).normalized()
 	if absf(dir.y) > 0.98:
 		return
-	held.global_transform = Transform3D(Basis.looking_at(-dir, Vector3.UP), at)
+	held.global_transform = Transform3D(Basis.looking_at(dir, Vector3.UP), at)
 
 func _play(nm: String) -> void:
 	if _anim == nm or not rig.anim or not rig.anim.has_animation(nm):

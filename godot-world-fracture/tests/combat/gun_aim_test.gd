@@ -1,6 +1,7 @@
 extends SceneTree
 ## enemies.gd: a bot's rifle points down its heading on patrol and at its foe in a fight, never behind its back (owner,
-## Nov 23: "NPCs and other characters gun still flipped backwards"). The barrel is the held node's +Z (gunplay's mount).
+## Nov 23: "NPCs and other characters gun still flipped backwards"). The barrel is the held node's -Z: the rifle GLBs point their muzzle down -Z, the stock at +Z (Nov 28: the old +Z
+## check passed while every gun was drawn stock-first).
 const Player = preload("res://scripts/player/operator_player.gd")
 const Gunplay = preload("res://scripts/combat/gunplay.gd")
 const Enemies = preload("res://scripts/combat/enemies.gd")
@@ -36,7 +37,7 @@ func _process(dt: float) -> bool:
 		for e in bots:
 			if not e.held or not e.held.is_inside_tree() or e.state == Enemies.State.DOWN:
 				continue
-			var fwd: Vector3 = e.held.global_transform.basis.z.normalized()
+			var fwd: Vector3 = -e.held.global_transform.basis.z.normalized()
 			if e.state == Enemies.State.PATROL:
 				var h: float = e.mover.heading
 				worst_patrol = minf(worst_patrol, fwd.dot(Vector3(sin(h), 0, cos(h))))
@@ -47,9 +48,40 @@ func _process(dt: float) -> bool:
 	if frame == 60 * 3:
 		p.position = Vector3(0, 0, -30)     # walk into their sight
 	if frame >= 60 * 8:
-		var ok := armed > 0 and worst_patrol > 0.8 and worst_fight > 0.7
+		var stock := _stock_at_plus_z("res://models/weapons/rifle.glb")
+		print("rifle.glb stock at +Z (muzzle -Z): ", stock)
+		var ok := stock and armed > 0 and worst_patrol > 0.8 and worst_fight > 0.7
 		print("bot guns: samples ", armed, " worst patrol dot ", snappedf(worst_patrol, 0.01), " worst fight dot ", snappedf(worst_fight, 0.01))
 		print("Gun aim test: ", ok)
 		quit(0 if ok else 1)
 		return true
 	return false
+
+## the model's own convention: the stock end (+Z) is the tall end, the muzzle (-Z) the thin one
+func _stock_at_plus_z(path: String) -> bool:
+	var m: Node3D = (load(path) as PackedScene).instantiate()
+	var pts: Array[Vector3] = []
+	for mi in m.find_children("*", "MeshInstance3D", true, false):
+		var xf: Transform3D = (mi as MeshInstance3D).transform
+		var pa: Node = mi.get_parent()
+		while pa != m and pa is Node3D:
+			xf = (pa as Node3D).transform * xf
+			pa = pa.get_parent()
+		for v in (mi as MeshInstance3D).mesh.get_faces():
+			pts.append(xf * v)
+	m.free()
+	var lo := INF
+	var hi := -INF
+	for p3 in pts:
+		lo = minf(lo, p3.z)
+		hi = maxf(hi, p3.z)
+	var span := hi - lo
+	var h := func(a: float, b: float) -> float:
+		var y0 := INF
+		var y1 := -INF
+		for p3 in pts:
+			if p3.z >= a and p3.z <= b:
+				y0 = minf(y0, p3.y)
+				y1 = maxf(y1, p3.y)
+		return y1 - y0
+	return h.call(hi - span * 0.15, hi) > h.call(lo, lo + span * 0.15) * 1.3
