@@ -47,6 +47,7 @@ var map_id := ""
 # view keeps an enemies node (empty until a scenario runs). `world_id`, `boss`, `coop` are what the runner reads.
 var enemies: Node3D
 var scenarios: Control
+var ops: Control       # the mission layer (ops_layer.gd): a scenario out here plays as a job
 var world_id := ""
 var boss: Node3D = null
 var coop: Node = null
@@ -117,6 +118,9 @@ func _ready() -> void:
 	scenarios = preload("res://scripts/mission/scenario_runner.gd").new()
 	add_child(scenarios)
 	scenarios.setup(self)
+	ops = preload("res://scripts/mission/ops_layer.gd").new()
+	add_child(ops)
+	ops.setup(self)
 	OutfitLook.apply(operator.rig, Gear.outfit(str(gear.get("outfit", ""))))
 	armed = StreetSlice.force_armed or StreetSlice.story_armed()
 	gunplay.set_holstered(not armed)
@@ -191,6 +195,7 @@ func _process(dt: float) -> void:
 			operator.velocity = Vector3.ZERO
 			gunplay.resupply()
 	scenarios.step(dt)
+	ops.step(dt)
 	var g = gunplay.gun()
 	controls.weapon_name.text = g.display_name() if armed else "UNARMED"
 	controls.ammo.text = ("RELOADING" if g.reloading > 0.0 else g.ammo_text()) if armed else ""

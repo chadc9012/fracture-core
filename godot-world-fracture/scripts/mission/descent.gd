@@ -77,6 +77,9 @@ func _who(t: String) -> String:
 var cutscene: Control
 var boss: Node3D
 var scenarios: Control        # scenario_runner.gd
+## the mission layer (ops_layer.gd, owner Nov 29: "feel like destiny and cyberpunk and war frame"): every combat
+## chapter is a job — a fixer's contract and approach, a mission type, champions, the boss ward, a report and a chest
+var ops: Control
 var _terminal: Node3D
 var _wave_t := 0.0
 var _seen := {}           # cutscenes shown this session, by key
@@ -129,6 +132,9 @@ func _ready() -> void:
 	_coop_paint()
 	cutscene = Cutscene.new()
 	add_child(cutscene)
+	ops = preload("res://scripts/mission/ops_layer.gd").new()
+	add_child(ops)
+	ops.setup(self)
 	_begin(progress.current)
 
 ## the chain (the campaign runner, scripts/mission/campaign.gd, extends this with its own)
@@ -262,6 +268,8 @@ func _hud_for_scene() -> void:
 			n.visible = not on
 func _teardown_world() -> void:
 	_coop_stop()
+	if ops:
+		ops.abort()
 	if scenarios:
 		scenarios.queue_free()
 		scenarios = null
@@ -370,6 +378,13 @@ func _begin(id: String) -> void:
 			_set_waypoint(_edge, true)
 	_refresh()
 	_coop_start()
+	if ops:
+		# after a subclass's own _begin has placed its waypoint, boss and talker
+		call_deferred("_ops_begin")
+
+func _ops_begin() -> void:
+	if ops and authority() and not quest.is_empty() and region != null:
+		ops.begin(quest, String(quest.get("mission", quest.get("id", ""))), world_id)
 
 func _set_waypoint(p: Vector3, on: bool) -> void:
 	waypoint = p
@@ -449,6 +464,8 @@ func _complete() -> void:
 	if coop and coop.leader:
 		coop.send("done", { "id": id })
 	progress.done.append(id)
+	if ops:
+		ops.finish(int(quest.get("nex", 150)))
 	var p := Gear.profile_load()
 	var res := Progression.grant(p, "quest", int(quest.nex), int(quest.xp), "%s complete" % String(quest.title))
 	Gear.profile_save(p)
@@ -594,6 +611,8 @@ func _process(dt: float) -> void:
 	controls.ammo.text = ("RELOADING" if g.reloading > 0.0 else g.ammo_text())
 	if scenarios and authority():
 		scenarios.step(dt)
+	if ops and authority():
+		ops.step(dt)
 	if quest.is_empty():
 		return
 	if _pending_done != "" and not _busy():
@@ -614,7 +633,8 @@ func _process(dt: float) -> void:
 				_spawn_t = 6.0
 		"trace":
 			var d := Vector2(waypoint.x - operator.position.x, waypoint.z - operator.position.z).length()
-			if int(progress.relay) < 3 and _near(waypoint, 6.0):
+			# a relay locks once its upload is done (ops_layer.gd MOBILE DEFENSE: stand on it under fire)
+			if int(progress.relay) < 3 and _near(waypoint, 6.0) and (ops == null or not authority() or ops.relay_upload(dt)):
 				progress.relay = int(progress.relay) + 1
 				controls.toast("Relay %d locked · the signal runs on" % int(progress.relay))
 				if int(progress.relay) < 3:
@@ -983,6 +1003,8 @@ func coop_ready(lead: bool, first: bool) -> void:
 		controls.toast("Co-op · you lead this chapter now")
 	elif coop and coop.count() > 1:
 		controls.toast("Co-op · you lead · %d players" % coop.count())
+	if ops and ops.job.is_empty():
+		_ops_begin()     # the chapter's job starts with whoever leads it
 	match String(quest.get("kind", "")):
 		"trace":
 			if int(progress.relay) >= 3:

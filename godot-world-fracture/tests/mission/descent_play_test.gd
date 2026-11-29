@@ -205,7 +205,19 @@ func _fight(secs: float, hold := Vector3.INF) -> int:
 		d.controls.move = Vector2.ZERO
 		# step back from one that is on top of us (the camera sits behind the shoulder: point blank it aims past it)
 		var near: float = e.mover.position.distance_to(d.operator.position)
-		if near < 6.0:
+		# a champion (ops_layer.gd) is fought with its counter, as a player learns to: an Overload one up close with the
+		# blade, an Unstoppable one with a grenade (a Barrier one breaks to the shots down the sights below)
+		var champ := String(e.target.get_meta("champion")) if e.target.has_meta("champion") else ""
+		if champ != "" and e.target.stun <= 0.0:
+			if champ == "unstoppable" and Engine.get_process_frames() % 90 == 0:
+				d.controls._grenade = true
+			elif champ == "overload" and near < 2.8:
+				d.controls._melee = true
+		if champ == "overload" and e.target.stun <= 0.0 and near >= 2.8:
+			var to := Vector2(e.mover.position.x - d.operator.position.x, e.mover.position.z - d.operator.position.z)
+			d.operator.cam_yaw = atan2(-to.x, -to.y)
+			d.controls.move = Vector2(0, 1)
+		elif near < 6.0 and champ != "overload":
 			var away: Vector2 = Vector2(d.operator.position.x - e.mover.position.x, d.operator.position.z - e.mover.position.z)
 			d.operator.cam_yaw = atan2(away.x, away.y)
 			d.controls.move = Vector2(0, -1)
@@ -270,8 +282,21 @@ func _ready() -> void:
 		ok(reached, "relay %d reached on foot" % (r + 1))
 		if not reached:
 			d.operator.position = d.waypoint      # keep going to test the rest of the chain
-		for i in 4:
+		# MOBILE DEFENSE (ops_layer.gd): the relay locks once its upload is done — stand on it, shoot what comes
+		var relay := Vector3(d.waypoint)
+		var up := 0.0
+		while int(d.progress.relay) == r and d.quest.get("id", "") == "fd-03" and up < 120.0:
+			if Vector2(d.operator.position.x - relay.x, d.operator.position.z - relay.z).length() > 3.0:
+				var back := Vector2(relay.x - d.operator.position.x, relay.z - d.operator.position.z)
+				d.operator.cam_yaw = atan2(-back.x, -back.y)
+				d.controls.move = Vector2(0, 1)
+			else:
+				d.controls.move = Vector2.ZERO
+				await _fight(0.5, relay)
 			await get_tree().process_frame
+			up += minf(get_process_delta_time(), 0.05)
+		d.controls.move = Vector2.ZERO
+		ok(int(d.progress.relay) > r, "relay %d uploaded and locked (%.0f s)" % [r + 1, up])
 	ok(int(d.progress.relay) >= 3 or d.quest.get("id", "") == "fd-04", "all three relays locked")
 	await _fight(120.0)
 	for i in 5:
@@ -377,12 +402,37 @@ func _ready() -> void:
 	# the Warden: shot through the gunplay path until it falls
 	var bt := 0.0
 	var seen := [0, 0]     # frames with / without a line on the Warden, for the failure line
+	var back_in := 0
 	while d.boss and not d.boss.rules.dead and bt < 400.0:
 		# the middle of its hit box, and only with a clear line: with the core or a building between them the whole
 		# bag went into the wall (Nov 23: 568 shots, Vyrak untouched) — a player steps round, so the test circles
 		var to: Vector3 = d.boss.target.box.get_center() if d.boss.target else d.boss.position + Vector3(0, 2.0, 0)
 		var sees: bool = d.enemies._clear(d.operator.position + Vector3(0, 1.5, 0), to)
 		seen[0 if sees else 1] += 1
+		# stood back up at a checkpoint 100 m off, behind Neon City's blocks the bot cannot path through: set down at the
+		# fight again, as _to_core does for the waves (a player runs back; the test's walk cannot)
+		if d.boss.position.distance_to(d.operator.position) > 60.0:
+			d.operator.position = d._on_ground(d.boss.position + Vector3(0, 0, 18.0))
+			d.operator.velocity = Vector3.ZERO
+			back_in += 1
+		# WARDED (ops_layer.gd): the lit plates first, in order — shots into the ward are a tenth of themselves
+		if d.ops and not d.ops.plates.is_empty() and d.ops.plate_i < d.ops.plates.size():
+			var pt: Vector3 = d.ops.plates[d.ops.plate_i].at
+			var to_p := Vector2(pt.x - d.operator.position.x, pt.z - d.operator.position.z)
+			d.controls.fire = false
+			if to_p.length() > 1.2:
+				d.operator.cam_yaw = atan2(-to_p.x, -to_p.y)
+				d.controls.move = Vector2(0, 1)
+				d.controls.sprint = true
+			else:
+				d.controls.move = Vector2.ZERO
+			await get_tree().process_frame
+			bt += minf(get_process_delta_time(), 0.05)
+			if d.enemies.down > 0.0:
+				d.enemies.hull = d.enemies.hull_max
+				d.enemies.down = 0.0
+			continue
+		d.controls.sprint = false
 		# aim first (the stick walks where the camera looks), close in past 24 m
 		if not sees:
 			# no line: walk round whatever is between (the core, a tower) towards it, the way _walk_to does — the old
@@ -426,7 +476,7 @@ func _ready() -> void:
 			if p != null and m.distance_to(p) < best:
 				best = m.distance_to(p)
 				bi = i
-		print("     line on the Warden %d frames, none %d" % [seen[0], seen[1]])
+		print("     line on the Warden %d frames, none %d, set back at the fight %d times" % [seen[0], seen[1], back_in])
 		print("     muzzle %s (eye %s), boss box %s at %.1f m, first obstacle #%d %s at %.1f m" % [str(m), str(d.operator.eye()), str(d.boss.target.box if d.boss.target else null), m.distance_to(aim), bi, str(d.gunplay.obstacles[bi]) if bi >= 0 else "-", best])
 	ok(d.boss != null and d.boss.rules.dead, "the Lockdown Warden broken (%.0f s)" % bt)
 	for i in 10:

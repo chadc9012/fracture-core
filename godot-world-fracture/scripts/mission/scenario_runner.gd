@@ -187,6 +187,10 @@ func _accept() -> void:
 	_close_banner()
 	_start_goal(running.goal)
 	_toast(("EX SCENARIO · " if running.rank == "ex" else "UNIQUE SCENARIO · ") + String(running.name))
+	# played as a job on the mission layer (ops_layer.gd): its type's rules, two bonuses, a champion on an EX, the report
+	var ops: Variant = host.get("ops")
+	if ops:
+		ops.scenario(running)
 
 # --------------------------------------------------------------------------------------------- the goal
 func _start_goal(g: Dictionary) -> void:
@@ -286,6 +290,9 @@ func _done() -> void:
 	for l in lines:
 		_toast(String(l))
 	Sound.sfx("capture", 0.0)
+	var ops: Variant = host.get("ops")
+	if ops and not ops.scenario_row.is_empty():
+		ops.finish(int(running.get("reward", {}).get("nex", 300)))
 	_end()
 
 func _fail(why: String) -> void:
@@ -293,6 +300,9 @@ func _fail(why: String) -> void:
 	Scenarios.cool(prof, String(running.id), int(Time.get_unix_time_from_system()))
 	Gear.profile_save(prof)
 	_toast("SCENARIO FAILED — %s" % why)
+	var ops: Variant = host.get("ops")
+	if ops and not ops.scenario_row.is_empty():
+		ops.abort()
 	_end()
 
 func _end() -> void:

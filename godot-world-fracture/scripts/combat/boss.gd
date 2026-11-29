@@ -127,6 +127,10 @@ const ATTUNE_EVERY := 9.0
 const CLOSE_RANGE := 12.0
 const TRIAL_FLOOR := 0.45
 var gimmick := ""
+## the mission layer's WARD (ops_layer.gd, Destiny-style): while up, hits land ×WARD_MULT (poise still builds); the
+## plates take it down for a damage phase
+const WARD_MULT := 0.1
+var warded := false
 var attune_elements: Array = ["KINETIC", "MELEE"]
 var attuned := "KINETIC"
 var familiar := {}
@@ -230,6 +234,8 @@ func hit(damage: float, kind := "", dist := 0.0) -> float:
 	if dead:
 		return 0.0
 	var g := gimmick_mult(kind, dist)
+	if warded:
+		g *= WARD_MULT
 	if gimmick == "adaptive":
 		familiar[kind] = float(familiar.get(kind, 0.0)) + damage
 	if gimmick == "closing" and dist > CLOSE_RANGE:
