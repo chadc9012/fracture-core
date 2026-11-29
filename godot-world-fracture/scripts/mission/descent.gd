@@ -31,6 +31,7 @@ const TouchControls := preload("res://scripts/player/touch_controls.gd")
 const Gunplay := preload("res://scripts/combat/gunplay.gd")
 const Enemies := preload("res://scripts/combat/enemies.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
+const MissionWeapons := preload("res://scripts/gear/mission_weapons.gd")
 const Encounters := preload("res://scripts/mission/encounters.gd")
 const OutfitLook := preload("res://scripts/gear/outfit_look.gd")
 const SAVE := "user://quests.json"
@@ -428,8 +429,12 @@ func _complete() -> void:
 	var p := Gear.profile_load()
 	var res := Progression.grant(p, "quest", int(quest.nex), int(quest.xp), "%s complete" % String(quest.title))
 	Gear.profile_save(p)
-	# a quest drops from the elite pool
+	# a quest drops from the elite pool, and a Fracture Descent chapter pays its exotic (gear/mission_weapons.gd)
 	var gear := Gear.load_save()
+	var xw := MissionWeapons.grant_extra(gear, id, Gear.operator_power(gear, int(p.level)))
+	if not xw.is_empty():
+		Gear.save(gear)
+		res.lines.append("EXOTIC · %s (%d power)" % [String(xw.name), int(xw.power)])
 	var it := Gear.roll_drop(gear, "elite", randf(), Gear.operator_power(gear, int(p.level)), randi())
 	if not it.is_empty():
 		Gear.save(gear)

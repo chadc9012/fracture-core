@@ -66,5 +66,24 @@ func _initialize() -> void:
 	var n: int = d.items.size()
 	var got := MW.backfill(d, ["06", "10", "12", "99"], 120.0)
 	ok(got.size() == 2 and d.items.size() == n + 2 and MW.backfill(d, ["06", "10", "12"], 120.0).is_empty(), "the backfill pays only the earlier clears still missing")
+	# the twelve campaign exotics: each once, from the Descent chapters and the story bosses, none twice over the 22 above
+	var all_ids := {}
+	for r in MW.ORDER:
+		all_ids[String(r[1])] = true
+	var xbad := 0
+	for r in MW.EXTRA:
+		if all_ids.has(String(r[1])) or not rarity_of.has(String(r[1])) or rarity_of[String(r[1])] != "exotic":
+			xbad += 1
+		all_ids[String(r[1])] = true
+	ok(MW.EXTRA.size() == 12 and xbad == 0, "12 more exotics, none shared with the 22")
+	var xi := MW.grant_extra(d, "fd-02", 120.0)
+	ok(not xi.is_empty() and xi.name == "Lightbringer" and int(xi.power) == 144 and MW.grant_extra(d, "fd-02", 120.0).is_empty() and MW.grant_extra(d, "fd-99", 120.0).is_empty(), "a Descent chapter pays its exotic once")
+	var quests := 0
+	for w in Gear.data().weapons:
+		if (String(w.via) == "quest" or String(w.via) == "mission") and not all_ids.has(String(w.id)):
+			quests += 1
+	ok(quests == 0, "every mission and quest weapon in the catalogue now has a source")
+	var Weapons := preload("res://scripts/combat/weapons.gd")
+	ok(Weapons.item_perks("drop-1", "AUTO", "exotic", "Skitter")[0] == "tempest" and Weapons.item_perks("drop-9", "AUTO", "exotic", "Hush")[0] == "devour", "named exotics carry their own signature perk")
 	print("mission weapons test: %d failed" % failed)
 	quit(failed)

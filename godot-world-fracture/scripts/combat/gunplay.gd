@@ -450,7 +450,7 @@ func set_loadout(list: Array) -> void:
 		g.mult = float(w.mult)
 		g.element = String(w.get("element", "KINETIC")).to_upper()
 		g.rarity = String(w.get("rarity", ""))
-		g.perks = Weapons.item_perks(String(w.get("id", w.name)), f, g.rarity)
+		g.perks = Weapons.item_perks(String(w.get("id", w.name)), f, g.rarity, String(w.name))
 		guns.append(g)
 	current = 0
 	for i in guns.size():

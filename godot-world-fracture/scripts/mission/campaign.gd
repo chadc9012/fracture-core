@@ -396,6 +396,12 @@ func _on_boss_down(bid: String, reward: Dictionary) -> void:
 	clears[bid] = int(clears.get(bid, 0)) + 1
 	p.boss_clears = clears
 	Gear.profile_save(p)
+	if first:
+		var gear := Gear.load_save()
+		var xw := MissionWeapons.grant_extra(gear, bid, Gear.operator_power(gear, int(p.level)))
+		if not xw.is_empty():
+			Gear.save(gear)
+			res.lines.append("EXOTIC · %s (%d power)" % [String(xw.name), int(xw.power)])
 	for l in res.lines:
 		controls.toast(String(l))
 	_complete()

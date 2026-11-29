@@ -65,7 +65,6 @@ func _begin(id: String) -> void:
 	super(id)
 
 const DescentRun := preload("res://scripts/mission/descent.gd")
-const MissionWeapons := preload("res://scripts/gear/mission_weapons.gd")
 
 ## after Mission 10 the story leaves Nexus through the fractured forest (the Fracture Descent, fd-02 to fd-07) before
 ## Chapter 2 opens in Eldergrove — the card hands over to it

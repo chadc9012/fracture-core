@@ -25,6 +25,21 @@ const ORDER := [
 	["63", "cat-worldsplitter"], ["66", "cat-reality-shift-carbine"], ["70", "cat-solara-blade"],
 ]
 
+## the twelve campaign exotics, paid by the Fracture Descent's chapters and the story bosses' first kills: [key, weapon, power bonus]
+const EXTRA := [
+	["fracture-commander", "cat-light-of-solara", 20], ["siege-beast", "cat-thunder-lord", 22],
+	["fd-02", "cat-lightbringer", 24], ["fd-03", "cat-eclipse-smg", 26], ["fd-04", "cat-doombringer", 28],
+	["fd-05", "cat-soulpiercer", 30], ["fd-06", "cat-dominator", 32], ["fd-07", "cat-worldbreaker", 34],
+	["archive-warden", "cat-silent-horizon", 38], ["ascendant-construct", "cat-ashfang", 40], ["vael-turog", "cat-gravity-lance", 42], ["severant-final", "cat-world-ender", 48],
+]
+
+## pays a Descent chapter's or a story boss's exotic (first time only: the item id is the key); returns the item or {}
+static func grant_extra(d: Dictionary, key: String, op_power: float) -> Dictionary:
+	for r in EXTRA:
+		if String(r[0]) == key:
+			return _pay(d, String(r[1]), op_power + float(r[2]), "Story · %s" % key)
+	return {}
+
 ## the catalogue id a mission pays, or "" for none
 static func weapon_of(mission: String) -> String:
 	for r in ORDER:
@@ -67,13 +82,18 @@ static func has(d: Dictionary, weapon_id: String) -> bool:
 ## pays a mission's weapon into the bag unless it is already there; returns the item, or {} (no weapon / already held)
 static func grant(d: Dictionary, mission: String, op_power: float) -> Dictionary:
 	var wid := weapon_of(mission)
-	if wid == "" or has(d, wid):
+	if wid == "":
+		return {}
+	return _pay(d, wid, op_power + float(bonus(mission)), "Story · Mission %s" % mission)
+
+static func _pay(d: Dictionary, wid: String, power: float, source: String) -> Dictionary:
+	if has(d, wid):
 		return {}
 	var w := _def(wid)
 	if w.is_empty():
 		return {}
 	var it := { "id": "quest-" + wid, "name": w.name, "slot": w.slot, "element": w.element, "frame": str(w.get("frame", "")), "cls": str(w.get("cls", "")),
-		"rarity": w.rarity, "power": int(clampf(op_power + float(bonus(mission)), 80.0, 500.0)), "level": 1, "source": "Story · Mission %s" % mission }
+		"rarity": w.rarity, "power": int(clampf(power, 80.0, 500.0)), "level": 1, "source": source }
 	d.items.append(it)
 	return it
 
