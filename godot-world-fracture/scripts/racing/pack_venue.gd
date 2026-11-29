@@ -296,12 +296,14 @@ func _scenery() -> void:
 			# review, Nov 24); the primitives stay as the fallback when a model is missing
 			_scatter(_stand_mesh(), 600.0, track.width * 0.5 + 14.0, track.width * 0.5 + 15.0, Vector3.ONE, Vector3.ONE)
 			var built := 0
-			var spread: float = {"low": 2.0, "medium": 1.4}.get(Phone.tier(), 1.0)   # phones: fewer blocks (7k triangles each)
+			var spread: float = {"low": 2.0, "medium": 1.4}.get(Phone.tier(), 1.0)   # phones: fewer blocks (8k triangles each)
+			# and nearer: at the full 1.8 km a phone still drew ~1.4M triangles of city (Nov 29 measure)
+			var city_reach: float = {"low": 650.0, "medium": 900.0}.get(Phone.tier(), 0.0)
 			# the realistic modern city's buildings (Nov 28), their real heights in metres
 			for b in [["city-brick-corner", 19.0, 24.0], ["city-limestone-mid", 26.0, 32.0], ["city-glass-shops", 16.0, 20.0], ["city-artdeco", 38.0, 48.0], ["city-hq-glass", 32.0, 42.0], ["city-res-tower", 50.0, 66.0], ["city-hotel-tower", 55.0, 80.0], ["city-glass-tower", 70.0, 95.0]]:
 				var m := _model("res://models/buildings/%s" % b[0])
 				if m:
-					_scatter(m, (520.0 if float(b[2]) > 60.0 else 300.0) * spread, 100.0, 210.0, Vector3.ONE * float(b[1]), Vector3.ONE * float(b[2]), false, true, 400.0)
+					_scatter(m, (520.0 if float(b[2]) > 60.0 else 300.0) * spread, 100.0, 210.0, Vector3.ONE * float(b[1]), Vector3.ONE * float(b[2]), false, true, 400.0, city_reach)
 					built += 1
 			if built == 0:
 				_scatter(_block_mesh(Color(0.75, 0.76, 0.8)), 70.0, 60.0, 160.0, Vector3(16, 14, 16), Vector3(34, 60, 34))
@@ -352,7 +354,8 @@ func _scenery() -> void:
 ## never on the road (a lap that comes back near itself would put a tower on the other leg)
 ## `uniform`: one scale on all three axes (a model keeps its proportions; the stretched ones read as boxes)
 ## `piece`: the multimesh block size (smaller blocks cull closer to what is in view)
-func _scatter(mesh: Mesh, every: float, near: float, far: float, lo: Vector3, hi: Vector3, regular := false, uniform := false, piece := 2000.0) -> void:
+## `draw_to`: how far the blocks stay drawn (0: the venue's DRAW)
+func _scatter(mesh: Mesh, every: float, near: float, far: float, lo: Vector3, hi: Vector3, regular := false, uniform := false, piece := 2000.0, draw_to := 0.0) -> void:
 	var xf: Array = []
 	var ext := mesh.get_aabb().size
 	var d := _rng.randf() * every
@@ -378,10 +381,10 @@ func _scatter(mesh: Mesh, every: float, near: float, far: float, lo: Vector3, hi
 			var yaw := atan2(-s * side.x, -s * side.z) if regular else _rng.randf() * TAU
 			xf.append(Transform3D(Basis(Vector3.UP, yaw).scaled(sc), Vector3(p.x, y, p.z)))
 		d += every * (1.0 if regular else _rng.randf_range(0.6, 1.4))
-	_multi(mesh, xf, piece)
+	_multi(mesh, xf, piece, draw_to)
 
 ## one MultiMeshInstance3D per 2 km of lap, so the far ones aren't drawn
-func _multi(mesh: Mesh, xf: Array, piece: float) -> void:
+func _multi(mesh: Mesh, xf: Array, piece: float, draw_to := 0.0) -> void:
 	var groups := {}
 	for t: Transform3D in xf:
 		var k := Vector2i(int(floor(t.origin.x / piece)), int(floor(t.origin.z / piece)))
@@ -402,7 +405,7 @@ func _multi(mesh: Mesh, xf: Array, piece: float) -> void:
 		var mmi := MultiMeshInstance3D.new()
 		mmi.multimesh = mm
 		mmi.position = org
-		mmi.visibility_range_end = DRAW + piece * 0.7
+		mmi.visibility_range_end = (draw_to if draw_to > 0.0 else DRAW) + piece * 0.7
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mmi)
 		scenery += 1
