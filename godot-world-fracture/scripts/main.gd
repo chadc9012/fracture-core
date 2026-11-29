@@ -1272,7 +1272,7 @@ func _shoot(path: String, opts: Array) -> void:
 		if String(o).begins_with("killbox"):
 			killbox = ArenaView.new()
 			killbox.arena_id = "kaiju-complex"
-			for mid in ["dominion", "freefall", "lockdown", "ascendancy", "extraction", "ranked"]:
+			for mid in ["dominion", "freefall", "lockdown", "ascendancy", "extraction", "ranked", "harvest"]:
 				if String(o).contains(mid):
 					killbox.mode_id = mid
 			for id in ["fracture-floor", "killbox-prime", "skydock", "neon-yard", "glass-spire", "riverfront", "solara-outpost", "frostveil-ring", "thalassia-dome", "void-rift", "foundry-row", "sanctum", "rig-nine"]:

@@ -599,6 +599,8 @@ func _on_bot_down(e: RefCounted, by_team: int, by_player: bool) -> void:
 		match_state.score(1, by_player)
 	else:
 		match_state.score(0)
+	if match_state.kind == "harvest":
+		match_state.drop_shard(en.mover.position.x, en.mover.position.z, int(en.team), String(_bot_ids.get(en, "")))
 	if not match_state.is_rounds():
 		_respawn_bot(e)
 
@@ -635,6 +637,8 @@ func _on_operator_down() -> void:
 		match_state.score(0, false, killer)
 	elif match_state.kind != "rounds":
 		match_state.score(0)
+	if match_state.kind == "harvest":
+		match_state.drop_shard(operator.position.x, operator.position.z, 1, "player")
 	match_state.player_died()
 	if not match_state.is_rounds():
 		_respawn_t = 4.0
@@ -729,6 +733,17 @@ func _steer_bots() -> void:
 				e.goal = Vector3(at.x, e.mover.position.y, at.y) + Vector3(randf() - 0.5, 0, randf() - 0.5) * 8.0 if randf() < 0.2 else e.goal
 			else:
 				e.goal = Vector3(at.x, e.mover.position.y, at.y)
+		elif match_state.kind == "harvest":
+			# the nearest shard within reach (theirs to score, their own to deny); none near, they fight
+			var best: Variant = null
+			var best_d := HARVEST_REACH
+			for sh in match_state.shards:
+				var at2 := Vector3(float(sh.x), e.mover.position.y, float(sh.z))
+				var d2: float = e.mover.position.distance_to(at2)
+				if d2 < best_d:
+					best_d = d2
+					best = at2
+			e.goal = best
 		else:
 			e.goal = null
 
@@ -755,9 +770,11 @@ func _process(dt: float) -> void:
 	for z in match_state.zones:
 		owners_before.append(int(z.owner))
 	var was_over: bool = match_state.over
-	match_state.tick(dt, _presence(), alive_us, enemies.alive_on(0), _units() if match_state.kind == "extract" else [])
+	match_state.tick(dt, _presence(), alive_us, enemies.alive_on(0), _units() if match_state.kind in ["extract", "harvest"] else [])
 	if match_state.kind == "extract":
 		_extract_frame()
+	elif match_state.kind == "harvest":
+		_harvest_frame(dt)
 	for i in match_state.zones.size():
 		if int(match_state.zones[i].owner) != owners_before[i]:
 			Sound.sfx("capture" if int(match_state.zones[i].owner) == 1 else "buzzer", -6.0)
@@ -837,6 +854,8 @@ func _hud_line() -> String:
 			return "ROUNDS %d – %d   ·   %s   ·   %s" % [m.us_rounds, m.them_rounds, alive, m.clock_text()]
 		"extract":
 			return "US %d   THEM %d   ·   %s   ·   %s" % [m.us, m.them, m.core_text(), m.clock_text()]
+		"harvest":
+			return "US %d   THEM %d   ·   %s   ·   %s" % [m.us, m.them, m.harvest_text(), m.clock_text()]
 	return "US %d   THEM %d   ·   %s" % [m.us, m.them, m.clock_text()]
 
 func _board_text() -> String:
@@ -858,6 +877,8 @@ func _board_text() -> String:
 		for z in m.zones:
 			owned += "%s:%s " % [String(z.id), "us" if int(z.owner) == 1 else ("them" if int(z.owner) == 0 else "—")]
 		return "%s\n%s\nyou: %d kills · %d deaths" % [head, owned, m.player_kills, m.player_deaths]
+	if m.kind == "harvest":
+		return "%s\nyou: %d kills · %d deaths\nshards: %d taken · %d denied" % [head, m.player_kills, m.player_deaths, m.player_taken, m.player_denied]
 	if m.kind == "rounds":
 		var role := ("ATTACK" if m.attacking else "DEFEND") if String(m.mode.id) == "lockdown" else ("ZONE OPEN" if m.objective_open() else "wipe them")
 		return "%s\n%s\nyou: %d kills" % [head, role, m.player_kills]
@@ -868,6 +889,8 @@ func _finish() -> void:
 	var won := match_state.winner == "us"
 	# the purse: a win pays 250 + 25 a kill (to 600), a loss 100 + 15 a kill (to 300); XP likewise
 	var kills := int(match_state.player_kills)
+	if match_state.kind == "harvest":
+		kills += int(match_state.player_taken)   # a shard taken counts like a kill in the purse
 	var nex := mini(250 + 25 * kills, 600) if won else mini(100 + 15 * kills, 300)
 	var xp := mini(200 + 20 * kills, 450) if won else mini(80 + 10 * kills, 220)
 	var p := Gear.profile_load()
@@ -979,3 +1002,67 @@ func _extract_frame() -> void:
 		elif ev == "Core taken" or ev == "They have the core":
 			Sound.sfx("pickup", -6.0)
 		match_state.core_event = ""
+
+# --------------------------------------------------------------------------------------------- Shard Harvest
+## how far a bot will run for a shard instead of fighting
+const HARVEST_REACH := 22.0
+## shard id → its node: a spinning crystal, red for a rival's (take it: a point), your trim colour for your team's (deny it)
+var _shard_nodes := {}
+
+func _harvest_frame(dt: float) -> void:
+	var live := {}
+	for sh in match_state.shards:
+		var id := int(sh.id)
+		live[id] = true
+		var n: Node3D = _shard_nodes.get(id)
+		if n == null:
+			n = _shard_node(int(sh.team) == 0)
+			world.add_child(n)
+			_shard_nodes[id] = n
+		var top: float = arena.surface_at(float(sh.x), float(sh.z))
+		if top == -INF:
+			top = 0.0
+		var t := float(sh.age)
+		n.position = Vector3(float(sh.x), top + 0.9 + sin(t * 3.0) * 0.12, float(sh.z))
+		n.rotation.y += dt * 2.4
+		# the last five seconds it blinks before it fades
+		n.visible = t < Match.SHARD_LIFE - 5.0 or fmod(t, 0.4) < 0.25
+	for id in _shard_nodes.keys():
+		if not live.has(id):
+			_shard_nodes[id].queue_free()
+			_shard_nodes.erase(id)
+	for ev in match_state.harvest_events:
+		match String(ev.kind):
+			"taken":
+				if String(ev.by) == "player":
+					controls.toast("Shard taken +1")
+				Sound.sfx("pickup", -6.0)
+			"lost":
+				Sound.sfx("buzzer", -14.0)
+			"denied":
+				if String(ev.by) == "player":
+					controls.toast("Denied")
+				Sound.sfx("pickup", -10.0)
+	match_state.harvest_events.clear()
+
+func _shard_node(theirs: bool) -> Node3D:
+	var root := Node3D.new()
+	var col: Color = Color(1.0, 0.35, 0.3) if theirs else look.trim[0]
+	var mi := MeshInstance3D.new()
+	var pm := PrismMesh.new()
+	pm.size = Vector3(0.45, 0.6, 0.45)
+	mi.mesh = pm
+	mi.material_override = _mat(col, 0.2, 0.3, 3.0)
+	root.add_child(mi)
+	var low := MeshInstance3D.new()
+	low.mesh = pm
+	low.material_override = mi.material_override
+	low.rotation.z = PI
+	low.position.y = -0.6
+	root.add_child(low)
+	var light := OmniLight3D.new()
+	light.light_color = col
+	light.light_energy = 1.6
+	light.omni_range = 5.0
+	root.add_child(light)
+	return root
