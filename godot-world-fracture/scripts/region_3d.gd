@@ -478,6 +478,7 @@ func show_region(id: String, at: Variant = null, start_mode: Mode = Mode.CITY, s
 	_load_heights()
 	if id == "thalassia":
 		_flatten_city_dome()
+		_shape_seabed()
 	_style = _style_for(id)
 	_decks.clear()
 	_deck_grid_n = -1
@@ -552,6 +553,8 @@ func show_region(id: String, at: Variant = null, start_mode: Mode = Mode.CITY, s
 	_build_ruins()
 	if id == "thalassia":
 		preload("res://scripts/thalassia_city.gd").new().build(_world, m, _loc, _h)
+		if sea_dome_r > 0.0:
+			preload("res://scripts/thalassia_reef.gd").new().build(_world, m, _h, sea_dome, sea_dome_r)
 	if staged:
 		await get_tree().process_frame
 		if _world != w:
@@ -630,6 +633,24 @@ func _flatten_city_dome() -> void:
 					top = maxf(top, _heights[j * _hn + i])
 		for k in cells:
 			_heights[k] = top + 0.6
+
+## Thalassia's seven lands carved into the seabed round the dome (scripts/world/seabed.gd): the Coralreef Range, the
+## Abyssal Trench, Kelpwood Valley, Leviathan Basin, Crystal Caverns, the Sunken Ruins' terraces. The dome's own ground
+## stays as `_flatten_city_dome` made it.
+var sea_dome := Vector2.ZERO   # Thalassia's dome: centre in local metres, radius
+var sea_dome_r := 0.0
+func _shape_seabed() -> void:
+	var Seabed := preload("res://scripts/world/seabed.gd")
+	for r in m.get("rings", []):
+		if r[3] == "dome" and float(r[2]) > sea_dome_r:
+			sea_dome = _loc(r[0], r[1])
+			sea_dome_r = float(r[2])
+	if sea_dome_r <= 0.0:
+		return
+	for j in _hn:
+		for i in _hn:
+			var rel := Vector2((float(i) / (_hn - 1) - 0.5) * _span, (float(j) / (_hn - 1) - 0.5) * _span) - sea_dome
+			_heights[j * _hn + i] = Seabed.shape(rel, _heights[j * _hn + i], sea_dome_r)
 
 ## ground height at a local point (metres from the region's centre), bilinear on the grid
 func _h(lx: float, lz: float) -> float:
