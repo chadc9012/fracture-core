@@ -11,6 +11,8 @@ import { ashenChoirGroundLevel, ashenChoirWeight, hollowStarWeight, walkHeight }
 import { DEFAULT_PROGRESSION } from "./progression";
 import { lockedOut } from "./raid-lockout";
 import { raidBrief } from "./director-activities";
+import { raidTierUnlocked, canClaimRaidTier } from "./raid-claims";
+import { raidBossHealthScale, raidBossDamageScale, setRaidLaunchTier, getRaidLaunchTier } from "./raid-launch";
 
 const NOW = Date.UTC(2026, 10, 30, 12);
 const fresh = () => ({ ...DEFAULT_PROGRESSION, pocketClass: "TITAN" as const });
@@ -134,5 +136,30 @@ describe("the Cantor in the sim", () => {
     const claims = sim.drops.filter((d) => d.scenarioClaim);
     expect(claims).toHaveLength(1);
     expect(claims[0]!.scenarioClaim!.scenarioId).toBe("cantor");
+  });
+
+  it("Heroic opens after a Normal clear, pays its own bonus and has its own weekly lockout", () => {
+    const base = fresh();
+    expect(raidTierUnlocked(base, ASHEN_CHOIR_ID, "heroic")).toBe(false);
+    // a tier that is not open pays nothing, even if the kill claims it
+    expect(applyCantorKill(base, NOW, "heroic").progress).toEqual(base);
+    const n = applyCantorKill(base, NOW, "normal").progress;
+    expect(raidTierUnlocked(n, ASHEN_CHOIR_ID, "heroic")).toBe(true);
+    expect(canClaimRaidTier(n, ASHEN_CHOIR_ID, "heroic", NOW)).toBe(true);
+    expect(canClaimRaidTier(n, ASHEN_CHOIR_ID, "normal", NOW)).toBe(false);
+    const h = applyCantorKill(n, NOW, "heroic");
+    expect(h.firstKill).toBe(false);
+    expect(h.progress.fractureShards).toBeGreaterThan(n.fractureShards);
+    expect(canClaimRaidTier(h.progress, ASHEN_CHOIR_ID, "heroic", NOW)).toBe(false);
+    expect(raidTierUnlocked(h.progress, ASHEN_CHOIR_ID, "mastery")).toBe(true);
+  });
+
+  it("the launch tier scales the Cantor's health and the damage you take", () => {
+    expect(raidBossHealthScale("heroic")).toBeGreaterThan(1);
+    expect(raidBossDamageScale("heroic")).toBeGreaterThan(1);
+    setRaidLaunchTier("mastery");
+    expect(getRaidLaunchTier()).toBe("mastery");
+    expect(raidBossHealthScale(getRaidLaunchTier())).toBeGreaterThan(raidBossHealthScale("heroic"));
+    setRaidLaunchTier("normal");
   });
 });
