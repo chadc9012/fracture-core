@@ -96,6 +96,11 @@ var _hs_size := 1.0
 ## shoot on, and the motor pool and the apron sign out what your rank allows; putting a soldier down still sets the base
 ## on you
 var soldier := {}
+var _env: Environment
+var _sun: DirectionalLight3D
+var _day_sky: Material
+var _night_lights: Array[Light3D] = []
+var night := false
 var _welcomed := false
 
 func _ready() -> void:
@@ -199,6 +204,8 @@ func _environment() -> void:
 	env.fog_density = 0.00016
 	env.fog_aerial_perspective = 0.2
 	env.fog_sky_affect = 0.1
+	_env = env
+	_day_sky = s.sky_material
 	var we := WorldEnvironment.new()
 	we.environment = env
 	world.add_child(we)
@@ -210,6 +217,47 @@ func _environment() -> void:
 	sun.directional_shadow_max_distance = 160.0
 	Phone.fit_sun(sun)
 	world.add_child(sun)
+	_sun = sun
+
+## NIGHT RAID's dark (fort_ops.gd): a moonlit sky, a cold low moon for the sun, the haze gone navy and sodium floodlights
+## at the gate, the tower, the hangar row and the motor pool; off again restores the midday
+func set_night(on: bool) -> void:
+	if on == night or _env == null:
+		return
+	night = on
+	var moon_rot := Vector3(-38, 60, 0)
+	if on:
+		_env.sky.sky_material = load("res://scripts/region_sky.gd").make("moon", { "top": "#050a1c", "hor": "#1c2a4a", "fog": "#0e1628", "sun_col": "#9fb4ff" },
+			Basis.from_euler(moon_rot * PI / 180.0).z)
+		_env.ambient_light_energy = 0.22
+		_env.fog_light_color = Color(0.08, 0.11, 0.2)
+		_env.tonemap_exposure = 1.0
+		_sun.rotation_degrees = moon_rot
+		_sun.light_energy = 0.32
+		_sun.light_color = Color(0.62, 0.72, 1.0)
+		if _night_lights.is_empty():
+			var spots := [Vector3(GATE_X + 10, 9, GATE_Z - 8), TOWER + Vector3(0, 14, 14), Vector3(GATE_X + 14, 9, 52),
+				Vector3(HANGAR_X + 30, 10, HANGAR_Z[1]), Vector3(HANGAR_X + 30, 10, HANGAR_Z[3]), Vector3(30, 10, -52), Vector3(RUNWAY_X, 8, 200)]
+			for at in spots:
+				var l := OmniLight3D.new()
+				l.position = at
+				l.omni_range = 38.0
+				l.light_energy = 2.6
+				l.light_color = Color(1.0, 0.72, 0.38)
+				world.add_child(l)
+				_night_lights.append(l)
+		for l in _night_lights:
+			l.visible = true
+	else:
+		_env.sky.sky_material = _day_sky
+		_env.ambient_light_energy = 0.6
+		_env.fog_light_color = Color(0.66, 0.76, 0.88)
+		_env.tonemap_exposure = 0.85
+		_sun.rotation_degrees = Vector3(-52, -35, 0)
+		_sun.light_energy = 1.7
+		_sun.light_color = Color(1.0, 0.96, 0.88)
+		for l in _night_lights:
+			l.visible = false
 
 func _plane(size: Vector2, pos: Vector3, mat: Material, parent: Node3D = null) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
@@ -693,7 +741,7 @@ func _ops_board() -> void:
 		_box(Vector3(0.2, 2.6, 0.2), OPS_BOARD + Vector3(s2 * 1.4, 1.3, 0), Look.flat(Color(0.3, 0.3, 0.3), 0.6, 0.6), false, world)
 	_box(Vector3(3.2, 1.8, 0.15), OPS_BOARD + Vector3(0, 2.1, 0), Look.flat(Color(0.14, 0.17, 0.12), 0.8), true, world)
 	var l := Label3D.new()
-	l.text = "OPS\nFIVE SCENARIOS"
+	l.text = "OPS\nSEVEN SCENARIOS"
 	l.font_size = 72
 	l.pixel_size = 0.008
 	l.modulate = Color(1.0, 0.86, 0.45)
@@ -1162,6 +1210,8 @@ func _process(dt: float) -> void:
 				controls.set_armed_vehicle(false)
 				gunplay.set_holstered(false)
 				controls.set_armed(true)
+	elif ops.falling():
+		ops.step_fall(dt)
 	else:
 		operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
 		if controls.take_next():

@@ -37,6 +37,29 @@ func _process(_d: float) -> void:
 			_v.controls.move = Vector2(-0.5 if k > 160 else 0.0, 1)
 			_v._process(0.05)
 	var mode := OS.get_environment("WF_FORT")
+	# NIGHT RAID (by the tower's floodlight) and HALO DROP (freefall, then under the canopy)
+	if _n == 5 and mode in ["night", "halo", "chute"]:
+		_v.set_process(false)
+		_v.controls.scripted = true
+		_v.enemies.hull = 1e9
+		if mode == "night":
+			_v.ops.start("night")
+			_v.operator.position = _v.TOWER + Vector3(30, 0, 40)
+			_v.operator.cam_yaw = atan2(30.0, 40.0)
+		else:
+			_v.ops.start("halo")
+			for k in 60:
+				_v._process(0.05)
+			if mode == "chute":
+				_v.operator.position = _v.ops.HALO_MARK + Vector3(60, 180, 90)
+				_v.controls._jump = true
+	if _n > 5 and _n < 50 and mode in ["night", "halo", "chute"]:
+		_v._process(0.016)
+	if _n == 50 and mode in ["night", "halo", "chute"]:
+		get_viewport().get_texture().get_image().save_png("%s-%s.png" % [_out, mode])
+		get_tree().quit()
+	if _n >= 5 and mode in ["night", "halo", "chute"]:
+		return
 	if _n == 5 and mode in ["board", "convoy"]:
 		_v.set_process(false)
 		_v.controls.scripted = true
