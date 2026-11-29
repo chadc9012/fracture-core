@@ -14,7 +14,7 @@ static func burial_gates(world: Node3D) -> Dictionary:
 	var root := Node3D.new()
 	root.name = "BurialGates"
 	world.add_child(root)
-	var sandstone := Kit.stone(Color(0.86, 0.72, 0.55), 3.0)
+	var sandstone := Kit.stone(Color(0.8, 0.63, 0.45), 3.0)
 	var basalt := Kit.stone(Color(0.28, 0.25, 0.23), 2.0, 0.8)
 	var paving := Kit.stone(Color(0.92, 0.8, 0.64), 4.0, 0.7)
 	var sand := Kit.sand(Color(0.9, 0.74, 0.52))
@@ -95,7 +95,7 @@ static func burial_gates(world: Node3D) -> Dictionary:
 		var b := Kit.slab(root, Vector3(rng.randf_range(4.0, 8.0), 1.4, 1.4), Vector3(-W * 0.5 + 3.0 + k * 6.0, H - 3.0, roof_end - rng.randf_range(0.5, 3.5)), basalt, 0.08)
 		b.rotation.x = rng.randf_range(-0.25, 0.1)
 	# the sun: shafts through the open roof onto the causeway and the sand, sand pouring off the broken edge
-	var sun_col := Color(1.0, 0.82, 0.55)
+	var sun_col := Color(1.0, 0.76, 0.45)
 	Kit.light_shaft(root, Vector3(2.0, H + 4.0, -50.0), Vector3(-1.0, 0.0, -44.0), 7.0, 5.0, sun_col, 0.26)
 	Kit.light_shaft(root, Vector3(-7.0, H + 4.0, -58.0), Vector3(-9.0, -2.0, -53.0), 4.5, 3.6, sun_col, 0.22)
 	Kit.light_shaft(root, Vector3(8.0, H + 4.0, -45.0), Vector3(7.0, -2.0, -40.0), 3.0, 2.6, sun_col, 0.18)
@@ -124,57 +124,114 @@ static func burial_gates(world: Node3D) -> Dictionary:
 		console.add_child(screen)
 		gates.append({ "gate": fg, "console": Vector3(s * (W * 0.5 - 2.6), 0.0, z + 1.6) })
 		boxes.append(AABB(Vector3(s * (W * 0.5 - 2.6) - 0.6, 0, z + 1.2), Vector3(1.2, 1.3, 0.8)))
-	# lights: the sun (warm, steep, through the hole), a cool bounce, warm pools under the shafts, cyan by the glyphs
+	# lights (owner, Nov 29: "fix lighting to look and feel like destiny" — cinematic contrast): a hot gold key from the
+	# sun through the lattice, shadows filled cool blue from the sky and a cool counter-light (no shadow), warm bounce off
+	# the sunlit floor (faked GI: low, wide, shadowless), cyan glyph light by the gates, the open roof washed sky-blue
 	var sun := DirectionalLight3D.new()
-	sun.light_color = Color(1.0, 0.86, 0.66)
-	sun.light_energy = 3.2
+	sun.light_color = Color(1.0, 0.76, 0.46)
+	sun.light_energy = 4.2
 	sun.shadow_enabled = true
+	sun.shadow_blur = 1.4
 	sun.directional_shadow_max_distance = 90.0
 	sun.rotation = Vector3(deg_to_rad(-58.0), deg_to_rad(-62.0), 0)    # high and across the hall, through the lattice
 	root.add_child(sun)
+	var fill := DirectionalLight3D.new()
+	fill.light_color = Color(0.42, 0.58, 1.0)
+	fill.light_energy = 0.3
+	fill.shadow_enabled = false
+	fill.rotation = Vector3(deg_to_rad(-25.0), deg_to_rad(118.0), 0)   # from the other side, low: blue rims on the stone
+	root.add_child(fill)
+	for k in 5:
+		var o := OmniLight3D.new()     # warm bounce off the sun-striped causeway
+		o.light_color = Color(1.0, 0.62, 0.36)
+		o.light_energy = 0.7
+		o.omni_range = 15.0
+		o.omni_attenuation = 1.4
+		o.position = Vector3(2.0, 1.2, -4.0 - k * 9.0)
+		root.add_child(o)
 	for pz in [-44.0, -54.0]:
-		var o := OmniLight3D.new()
-		o.light_color = Color(1.0, 0.75, 0.45)
-		o.light_energy = 1.4
-		o.omni_range = 16.0
-		o.position = Vector3(0, 3.0, pz)
+		var o := OmniLight3D.new()     # the sunlit floor under the fallen roof throws gold back up
+		o.light_color = Color(1.0, 0.7, 0.4)
+		o.light_energy = 1.6
+		o.omni_range = 18.0
+		o.position = Vector3(0, 1.5, pz)
 		root.add_child(o)
-	for k in 4:
-		var o := OmniLight3D.new()
-		o.light_color = Color(0.4, 0.8, 1.0)
-		o.light_energy = 0.35
-		o.omni_range = 7.0
-		o.position = Vector3(0, 2.0, -6.0 - k * 9.0)
+	var sky_wash := SpotLight3D.new()  # the open sky over the ruin end: the shaded stone there goes blue
+	sky_wash.light_color = Color(0.45, 0.62, 1.0)
+	sky_wash.light_energy = 1.0
+	sky_wash.spot_range = 40.0
+	sky_wash.spot_angle = 55.0
+	sky_wash.position = Vector3(0, H + 6.0, -50.0)
+	sky_wash.rotation.x = -PI * 0.5
+	root.add_child(sky_wash)
+	for g in gates:
+		var o := OmniLight3D.new()     # each flood gate's console glows cyan on its landing
+		o.light_color = Color(0.3, 0.85, 1.0)
+		o.light_energy = 1.2
+		o.omni_range = 8.0
+		o.position = (g.console as Vector3) + Vector3(0, 2.0, 0)
 		root.add_child(o)
+	var gate_light := OmniLight3D.new()   # the Burial Gate's ring
+	gate_light.light_color = Color(0.35, 0.8, 1.0)
+	gate_light.light_energy = 2.0
+	gate_light.omni_range = 14.0
+	gate_light.position = Vector3(0, 7.5, -L + 1.0)
+	root.add_child(gate_light)
 	for c in cols:
 		boxes.append(AABB(c - Vector3(1.9, 0, 1.9), Vector3(3.8, H, 3.8)))
 	boxes.append(AABB(Vector3(-W * 0.5, -3.0, -L - 3.0), Vector3(W, H, 1.0)))
 	return {
 		"root": root, "spawn": Vector3(0, 0.0, -2.0), "floor": 0.0, "boxes": boxes, "gates": gates,
 		"bounds": Rect2(-cw * 0.5, -L - 1.5, cw, L + 6.0), "end": Vector3(0, 0, -L + 1.0),
-		"env": { "bg": Color(0.16, 0.13, 0.11), "ambient": Color(0.42, 0.38, 0.36), "fog": Color(0.6, 0.48, 0.36), "fog_d": 0.005 },
+		"env": { "sky_top": Color(0.1, 0.24, 0.58), "sky_horizon": Color(0.78, 0.66, 0.52), "ground": Color(0.2, 0.15, 0.11),
+			"ambient": Color(0.22, 0.32, 0.56), "fog": Color(0.28, 0.36, 0.52), "fog_d": 0.0035, "haze": Color(0.85, 0.66, 0.44) },
 	}
 
 ## the environment for a set: dusk-dim ambient, dusty fog, filmic tonemap with glow so the glyphs and shafts bloom
+## the environment for a set, lit like a cinematic shooter: a saturated sky in the openings that also fills the shadows
+## blue, layered haze (cool fog in the depth, a warm glow toward the sun, a low bank over the floor), filmic tonemapping
+## with strong bloom so glyphs and sunlit edges flare, and a touch more contrast and saturation than neutral
 static func environment(world: Node3D, e: Dictionary) -> WorldEnvironment:
 	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = e.bg
+	var sky_mat := ProceduralSkyMaterial.new()
+	sky_mat.sky_top_color = e.get("sky_top", Color(0.1, 0.24, 0.58))
+	sky_mat.sky_horizon_color = e.get("sky_horizon", Color(0.7, 0.62, 0.55))
+	sky_mat.ground_bottom_color = e.get("ground", Color(0.2, 0.15, 0.11))
+	sky_mat.ground_horizon_color = e.get("sky_horizon", Color(0.7, 0.62, 0.55))
+	sky_mat.sun_angle_max = 8.0
+	sky_mat.energy_multiplier = 1.4
+	var sky := Sky.new()
+	sky.sky_material = sky_mat
+	env.background_mode = Environment.BG_SKY
+	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = e.ambient
-	env.ambient_light_energy = 0.4
-	env.tonemap_mode = Environment.TONE_MAPPER_AGX if Environment.TONE_MAPPER_AGX >= 0 else Environment.TONE_MAPPER_FILMIC
-	env.tonemap_exposure = 0.95
+	env.ambient_light_energy = 0.32
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	env.tonemap_mode = Environment.TONE_MAPPER_AGX
+	env.tonemap_exposure = 0.85
+	env.tonemap_white = 6.0
 	env.fog_enabled = true
 	env.fog_light_color = e.fog
+	env.fog_light_energy = 0.32
 	env.fog_density = e.fog_d
-	env.fog_sun_scatter = 0.25
+	env.fog_sun_scatter = 0.55        # the haze lights up gold looking toward the sun
+	env.fog_aerial_perspective = 0.35
+	env.fog_height = 1.0              # a denser bank over the floor and the sand
+	env.fog_height_density = 0.025
 	env.glow_enabled = true
-	env.glow_intensity = 0.9
-	env.glow_bloom = 0.08
-	env.glow_hdr_threshold = 1.1
+	env.glow_intensity = 1.1
+	env.glow_strength = 1.05
+	env.glow_bloom = 0.07
+	env.glow_hdr_threshold = 1.05
+	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_ADDITIVE
+	for lv in 7:
+		env.set_glow_level(lv, lv >= 2 and lv <= 5)
+	env.adjustment_enabled = true
+	env.adjustment_contrast = 1.12
+	env.adjustment_saturation = 1.2
 	env.ssao_enabled = true        # Forward+ only; the phone's renderer ignores it
-	env.ssao_intensity = 1.6
+	env.ssao_intensity = 1.8
 	var we := WorldEnvironment.new()
 	we.environment = env
 	world.add_child(we)
