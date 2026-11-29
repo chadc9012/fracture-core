@@ -443,6 +443,34 @@ static func _fit_skin(skin: Skin, sk: Skeleton3D) -> Skin:
 		out.set_bind_pose(i, skin.get_bind_pose(head_i))
 	return out
 
+## the turn from a bone's rest frame in the head scan's skeleton to the same bone's in the body's, when they differ by
+## more than ALIGN_DEG: Meshy's short 28-bone rig (Frostwrought Aegis man, Nov 29) rests its Neck and Head at other
+## angles than the Mixamo rig the heads are skinned to, and the head came out tipped back. Identity otherwise, so the
+## bodies the heads were fitted on are left exactly as they were
+const ALIGN_DEG := 10.0
+static func _turn_from(head_basis: Basis, body_basis: Basis) -> Transform3D:
+	var t := body_basis.orthonormalized().inverse() * head_basis.orthonormalized()
+	return Transform3D(t, Vector3.ZERO) if rad_to_deg(t.get_rotation_quaternion().get_angle()) > ALIGN_DEG else Transform3D.IDENTITY
+
+## the head's binds turned into the body's bone frames (see _turn_from)
+static func _align_binds(skin: Skin, hsk: Skeleton3D, sk: Skeleton3D) -> Skin:
+	if skin == null or hsk == null or sk == null:
+		return skin
+	var out: Skin = null
+	for i in skin.get_bind_count():
+		var nm := String(skin.get_bind_name(i))
+		var hb := hsk.find_bone(nm)
+		var bb := sk.find_bone(nm)
+		if hb < 0 or bb < 0:
+			continue
+		var turn := _turn_from(hsk.get_bone_global_rest(hb).basis, sk.get_bone_global_rest(bb).basis)
+		if turn == Transform3D.IDENTITY:
+			continue
+		if out == null:
+			out = skin.duplicate()
+		out.set_bind_pose(i, turn * skin.get_bind_pose(i))
+	return out if out != null else skin
+
 ## the head scans' leftover scraps (the cut collar and headset): small loose pieces low on the head, out past the jaw
 ## and ears and behind them, which no colour rule caught — specks beside the ears and shreds at the back of the neck
 ## (owner, Nov 18). Pieces are found by shared positions in head space; the eyes, teeth and lashes (small pieces too)
@@ -568,7 +596,8 @@ func _attach_head(body_head: int) -> void:
 	head_mesh = MeshInstance3D.new()
 	head_mesh.name = "Head"
 	head_mesh.mesh = mesh
-	head_mesh.skin = _fit_skin(src.skin, skeleton)
+	head_mesh.skin = _align_binds(_fit_skin(src.skin, skeleton), hsk, skeleton)
+	var head_turn := _turn_from(head_rest.basis, skeleton.get_bone_global_rest(body_head).basis) if body_head >= 0 else Transform3D.IDENTITY
 	skeleton.add_child(head_mesh)
 	head_mesh.skeleton = head_mesh.get_path_to(skeleton)
 	hroot.free()
@@ -579,7 +608,7 @@ func _attach_head(body_head: int) -> void:
 	att.bone_idx = body_head
 	skeleton.add_child(att)
 	var holder := Node3D.new()
-	holder.transform = head_rest.affine_inverse() * Transform3D(Basis.from_scale(Vector3.ONE * unit * _head_scale), head_rest.origin + _head_drop - cal * unit * _head_scale)
+	holder.transform = head_turn * head_rest.affine_inverse() * Transform3D(Basis.from_scale(Vector3.ONE * unit * _head_scale), head_rest.origin + _head_drop - cal * unit * _head_scale)
 	att.add_child(holder)
 	var hb := HairBuilder.new()
 	hb.fit_skull(head_pts)
