@@ -10,7 +10,10 @@ const SAVE := "user://nav.json"
 static func _load() -> Dictionary:
 	var f := FileAccess.open(SAVE, FileAccess.READ)
 	if f:
-		var v: Variant = JSON.parse_string(f.get_as_text())
+		var text := f.get_as_text()
+		if text.strip_edges() == "":
+			return {}       # an empty save (a sync or a write cut short): no waypoint, and no parse error every frame
+		var v: Variant = JSON.parse_string(text)
 		if v is Dictionary:
 			return v
 	return {}
