@@ -54,7 +54,30 @@ func _run() -> void:
 	v.operator.position = v.set_d.end + Vector3(0, 0, 2.0)
 	await _frames(10)
 	_check("the Burial Gate clears the stage", v.cleared)
+	# on to the Archive Corridors: the next set replaces this one
+	await _frames(int(5.5 * 60))
+	_check("the next stage opens", v.stage == 1 and not v.cleared and v.groups.size() == 4 and v.set_d.root.name == "MemoryStacks", "stage %d" % v.stage)
+	var walked := await _walk_to(Vector3(0, 0, -6.0))
+	_check("walks down the aisle", walked)
+	var dropped := false
+	for i in 4:
+		var g: Dictionary = v.groups[i]
+		v.operator.position = (g.at as Vector3) + Vector3(0, 0, 10.0)
+		v.operator.velocity = Vector3.ZERO
+		await _frames(6)
+		if i > 0 and int(g.box) >= 0:
+			dropped = true
+		for e in g.spawned:
+			e.target.take(99999.0)     # the line shot down, kept down as gunplay's own kill does
+			e.target.down = INF
+		await _frames(20)
+	_check("each defender line wakes and is cleared; ambush shutters drop and lift", v.groups_done() == 4 and dropped and v.obstacles[v.obstacles.size() - 1].position.y < -100.0, "%d cleared" % v.groups_done())
+	v.operator.position = v.set_d.relay
+	v.operator.velocity = Vector3.ZERO
+	await _frames(int((View.RELAY_T + 0.8) * 60))
+	_check("holding the memory relay clears the Archive Corridors", v.cleared and v.stage == 1)
 	# a new run: a full gauge fails and restarts the stage
+	v.stage = 0
 	v.cleared = false
 	v._restart()
 	v.pressure = 99.95
