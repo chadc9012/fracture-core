@@ -155,6 +155,7 @@ func gun() -> Weapons.Gun:
 	return guns[current]
 
 func setup(p: Node3D, boxes: Array[AABB]) -> void:
+	add_to_group("gunplay")
 	player = p
 	obstacles = boxes
 	for f in Weapons.ORDER:
@@ -181,6 +182,14 @@ func setup(p: Node3D, boxes: Array[AABB]) -> void:
 		if not (t.has_meta("cover_box") or t.has_meta("prop")):
 			_marker("kill")
 			Sound.sfx("kill_confirm", -3.0, 0.02))
+
+## the character menu changed the worn weapons: a view armed from the gear (set_loadout) takes the new loadout
+var _from_gear := false
+func reload_gear() -> void:
+	if _from_gear:
+		var G := preload("res://scripts/gear/gear_store.gd")
+		set_loadout(G.loadout(G.load_save()))
+		_from_gear = true
 
 ## the operator's rig was rebuilt (new clothes): the guns go back on the new skeleton
 func remount() -> void:
@@ -454,6 +463,7 @@ func set_holstered(on: bool) -> void:
 func set_loadout(list: Array) -> void:
 	if list.is_empty():
 		return
+	_from_gear = true     # every caller passes gear_store.gd loadout (reload_gear)
 	var was := gun().frame if not guns.is_empty() else ""
 	guns.clear()
 	for w in list:
@@ -471,6 +481,18 @@ func set_loadout(list: Array) -> void:
 			current = i
 			break
 	_show_current()
+
+## draw weapon `i` (the weapon wheel, front/weapon_wheel.gd)
+func select_weapon(i: int) -> void:
+	if i < 0 or i >= guns.size() or i == current:
+		return
+	if player and player.rig and player.rig.action and player.rig.action.current() == "reload":
+		player.rig.action.stop()
+	gun().cancel_reload()
+	current = i
+	gun().draw()
+	_show_current()
+	_card()
 
 func next_weapon() -> void:
 	if player and player.rig and player.rig.action and player.rig.action.current() == "reload":

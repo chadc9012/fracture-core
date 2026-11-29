@@ -478,6 +478,7 @@ func show_region(id: String, at: Variant = null, start_mode: Mode = Mode.CITY, s
 	_load_heights()
 	if id == "thalassia":
 		_flatten_city_dome()
+		_shape_seabed()
 	_style = _style_for(id)
 	_decks.clear()
 	_deck_grid_n = -1
@@ -552,6 +553,8 @@ func show_region(id: String, at: Variant = null, start_mode: Mode = Mode.CITY, s
 	_build_ruins()
 	if id == "thalassia":
 		preload("res://scripts/thalassia_city.gd").new().build(_world, m, _loc, _h)
+		if sea_dome_r > 0.0:
+			preload("res://scripts/thalassia_reef.gd").new().build(_world, m, _h, sea_dome, sea_dome_r)
 	if staged:
 		await get_tree().process_frame
 		if _world != w:
@@ -630,6 +633,24 @@ func _flatten_city_dome() -> void:
 					top = maxf(top, _heights[j * _hn + i])
 		for k in cells:
 			_heights[k] = top + 0.6
+
+## Thalassia's seven lands carved into the seabed round the dome (scripts/world/seabed.gd): the Coralreef Range, the
+## Abyssal Trench, Kelpwood Valley, Leviathan Basin, Crystal Caverns, the Sunken Ruins' terraces. The dome's own ground
+## stays as `_flatten_city_dome` made it.
+var sea_dome := Vector2.ZERO   # Thalassia's dome: centre in local metres, radius
+var sea_dome_r := 0.0
+func _shape_seabed() -> void:
+	var Seabed := preload("res://scripts/world/seabed.gd")
+	for r in m.get("rings", []):
+		if r[3] == "dome" and float(r[2]) > sea_dome_r:
+			sea_dome = _loc(r[0], r[1])
+			sea_dome_r = float(r[2])
+	if sea_dome_r <= 0.0:
+		return
+	for j in _hn:
+		for i in _hn:
+			var rel := Vector2((float(i) / (_hn - 1) - 0.5) * _span, (float(j) / (_hn - 1) - 0.5) * _span) - sea_dome
+			_heights[j * _hn + i] = Seabed.shape(rel, _heights[j * _hn + i], sea_dome_r)
 
 ## ground height at a local point (metres from the region's centre), bilinear on the grid
 func _h(lx: float, lz: float) -> float:
@@ -1427,9 +1448,10 @@ const TOWN_MAPS := ["old-harrow", "goldenreach"]
 ## (never taller than the map's height for it). Houses, industry, garages, transport and domes stay as they were.
 ## Near: the 60k model; past CITY_LOD_M its 8k LOD in the same textures. At night the street's facade shader lights
 ## the windows.
-const CITY_USES := ["apartment", "store", "mall", "office", "civic", "school", "entertainment"]
+const CITY_USES := ["apartment", "store", "mall", "office", "civic", "school", "entertainment", "industrial", "garage", "transport"]   # + the city's yards, garages and stations (Nov 29: "remove any of the old buildings")
 const CITY_LOD_M := 70.0
 const CITY_BY_HEIGHT := [
+	[12.0, ["city-glass-shops"]],
 	[24.0, ["city-brick-corner", "city-glass-shops"]],
 	[34.0, ["city-limestone-mid", "city-brick-corner"]],
 	[50.0, ["city-artdeco", "city-hq-glass"]],
@@ -1463,7 +1485,7 @@ func _city_mesh(file: String) -> Array:
 	return _city_cache[file]
 
 func _city_eligible(hx: float, hz: float, use: String, hgt: float) -> bool:
-	return use in CITY_USES and not (map_id in TOWN_MAPS) and not (map_id in ["wastelands", "ember"]) and minf(hx, hz) >= 2.4 and hgt >= 8.0
+	return use in CITY_USES and not (map_id in TOWN_MAPS) and not (map_id in ["wastelands", "ember"]) and minf(hx, hz) >= 1.5 and hgt >= 4.0
 
 func _city_building(p: Vector2, hx: float, hz: float, yaw: float, use: String, hgt: float) -> bool:
 	if not _city_eligible(hx, hz, use, hgt):

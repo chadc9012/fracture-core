@@ -119,10 +119,19 @@ func _ready() -> void:
 	var op_button := Data.button("OPERATOR", true)
 	op_button.custom_minimum_size = Vector2(0, 48)
 	op_button.pressed.connect(_open_creator)
+	# the character menu (front/character_menu.gd): gear, armour style, clothes, appearance — as in every view
+	var char_b := Data.button("CHARACTER · GEAR", true)
+	char_b.custom_minimum_size = Vector2(0, 48)
+	char_b.pressed.connect(func() -> void: load("res://scripts/front/character_menu.gd").open(get_tree()))
+	_dock_add(char_b)
 	# cloud save (scripts/cloud): sign-in and sync from the globe; a sync runs on launch and whenever a view closes
 	cloud = CloudSave.new()
 	cloud.add_to_group("cloud")    # online.gd takes your account id from it
 	add_child(cloud)
+	var life_button := Data.button("LIFE · BUSINESS · CREW · FAMILY · FACTION", true)
+	life_button.custom_minimum_size = Vector2(0, 48)
+	life_button.pressed.connect(_open_life)
+	_dock_add(life_button)
 	var cloud_button := Data.button("CLOUD", true)
 	cloud_button.custom_minimum_size = Vector2(0, 48)
 	cloud_button.pressed.connect(_open_cloud)
@@ -464,6 +473,17 @@ func _open_profile() -> void:
 		profile_view.queue_free()
 		profile_view = null)
 	_overlays.add_child(profile_view)
+
+var life_view: Control
+## LIFE (progress/life_view.gd): the sandbox's ventures, from the globe
+func _open_life() -> void:
+	if life_view:
+		return
+	life_view = preload("res://scripts/progress/life_view.gd").new()
+	life_view.closed.connect(func():
+		life_view.queue_free()
+		life_view = null)
+	_overlays.add_child(life_view)
 
 func _close_street() -> void:
 	if street:
@@ -1247,6 +1267,11 @@ func _shoot(path: String, opts: Array) -> void:
 			_open_settings()
 		if String(o) == "operator":
 			_open_profile()
+		if String(o).begins_with("life"):
+			_open_life()
+			if String(o).contains(":"):
+				life_view.tab = String(o).get_slice(":", 1).to_upper()
+				life_view._build()
 		# creator[:<tab>]  the operator creator on a tab (body by default)
 		if String(o).begins_with("creator"):
 			_open_creator()

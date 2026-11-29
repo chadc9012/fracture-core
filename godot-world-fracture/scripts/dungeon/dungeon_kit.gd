@@ -16,6 +16,20 @@ static var _cache := {}
 static func stone(tint: Color, tile := 3.0, rough := 0.9) -> BaseMaterial3D:
 	return Materials.pbr("brushed_concrete", tint, tile, rough)
 
+## stone for floors: the same set without its AO/roughness/metal map — seen from above, its AO channel went near black
+## and the aisle lights and the ambient never showed on the floor
+static func paving(tint: Color, tile := 4.0, rough := 0.55) -> BaseMaterial3D:
+	var key := "paving|%s|%s|%s" % [tint.to_html(), tile, rough]
+	if _cache.has(key):
+		return _cache[key]
+	var m := stone(tint, tile, rough).duplicate() as BaseMaterial3D
+	if m is ORMMaterial3D:
+		(m as ORMMaterial3D).orm_texture = null
+	m.roughness = rough
+	m.metallic = 0.0
+	_cache[key] = m
+	return m
+
 ## polished floor stone (the marble set under a tint)
 static func floor_stone(tint: Color, tile := 4.0) -> BaseMaterial3D:
 	return Materials.pbr("marble_01", tint, tile, 0.7)

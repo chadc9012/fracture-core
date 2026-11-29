@@ -466,9 +466,32 @@ func build(look: Dictionary = {}) -> void:
 	# the Ashen Mark (sky_sovereign.gd): survivors of the Sky Sovereign carry his ash on the left shoulder until he falls
 	rig.ashen_mark(Sovereign.is_marked(preload("res://scripts/gear/gear_store.gd").profile_load()))
 
+## the character menu changed the clothes, the appearance or the armour style: the body is rebuilt in the same way it was
+## built (in armour, out of uniform, a hero suit) with the saved look's style keys, and its guns go back in hand
+const STYLE_KEYS := ["hair", "hairColor", "beard", "marks", "outfit", "hat", "eyes", "wear"]
+func restyle(saved: Dictionary, armour_style := "") -> void:
+	if not rig:
+		return
+	var l: Dictionary = rig.look.duplicate(true)
+	for k in STYLE_KEYS:
+		if saved.has(k):
+			l[k] = saved[k]
+	if bool(l.get("civ", false)):
+		l = preload("res://scripts/character/wardrobe.gd").civ(l)
+	var was_visible := rig.visible
+	build(l)
+	rig.visible = was_visible
+	if not civilian and not bool(l.get("civ", false)):
+		var G := preload("res://scripts/gear/gear_store.gd")
+		preload("res://scripts/gear/outfit_look.gd").apply(rig, G.outfit(armour_style))
+	for gp in get_tree().get_nodes_in_group("gunplay"):
+		if gp.get("player") == self and gp.has_method("remount"):
+			gp.remount()
+
 func attach_camera(c: Camera3D) -> void:
 	cam = c
 	parkour = true
+	add_to_group("operator_body")    # the character menu (front/character_menu.gd) re-dresses the player's own body
 	cam_yaw = heading + PI    # behind the body
 	_place_camera(1.0)
 

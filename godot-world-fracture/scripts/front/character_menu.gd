@@ -1,0 +1,831 @@
+extends CanvasLayer
+## The character menu (owner, Nov 29: "a menu like destiny" → "Start and create inventory system" → "Should work more
+## like destiny and GTA"). One screen over any view that wears the on-foot controls (touch_controls.gd's GEAR button, I or
+## Tab on a keyboard, BACK / SELECT on a pad, CHARACTER in the pause menu, the street's INVENTORY, the globe's ☰ MENU).
+##   CHARACTER   Destiny's screen: the operator in the middle, the four weapons down the left, the five armour pieces
+##               down the right. Tap a slot: the bag for it pops up as cards (the worn one first, rarity in colour, power
+##               up or down against it); tap a card to INSPECT it — the weapon's ten-stat card with bars against the worn
+##               one, its perks and element, or the armour's set and its 2- and 4-piece bonuses — and EQUIP. Under the
+##               operator: the set bonuses that are live and the armour style.
+##   OUTFITS     GTA's wardrobe: SAVED OUTFITS (save what you have on — clothes and armour style — name it, put it back on
+##               in one tap, delete it), then everything you own piece by piece, and the armour styles.
+##   APPEARANCE  hair, hair colour, facial hair and markings (free, as a barber would be).
+## Buying stays in the shops. Offline it pauses the game. Every change saves at once (user://inventory.json,
+## user://character.json); on close the live view catches up (`_catch_up`).
+
+signal closed
+
+const Gear := preload("res://scripts/gear/gear_store.gd")
+const Store := preload("res://scripts/character/character_store.gd")
+const Catalog := preload("res://scripts/character/catalog.gd")
+const Wardrobe := preload("res://scripts/character/wardrobe.gd")
+const Progression := preload("res://scripts/progress/progression.gd")
+const OutfitLook := preload("res://scripts/gear/outfit_look.gd")
+const Weapons := preload("res://scripts/combat/weapons.gd")
+const Player := preload("res://scripts/player/operator_player.gd")
+
+const TABS := ["CHARACTER", "OUTFITS", "APPEARANCE"]
+const RARITY := { "exotic": Color(1.0, 0.8, 0.25), "legendary": Color(0.72, 0.45, 1.0), "epic": Color(0.72, 0.45, 1.0),
+	"rare": Color(0.35, 0.62, 1.0), "uncommon": Color(0.4, 0.85, 0.45), "common": Color(0.82, 0.84, 0.88) }
+const ELEMENT := { "KINETIC": Color(0.92, 0.9, 0.85), "THERMAL": Color(1.0, 0.5, 0.15), "ARC": Color(0.45, 0.85, 1.0),
+	"VOID": Color(0.7, 0.35, 1.0), "CRYO": Color(0.6, 0.9, 1.0), "PLASMA": Color(1.0, 0.35, 0.7), "BIO": Color(0.45, 0.9, 0.4) }
+## the stat bars on a weapon card (Weapons.stats), in Destiny's order
+const BARS := [["damage", "Impact"], ["range", "Range"], ["stability", "Stability"], ["handling", "Handling"],
+	["reload", "Reload Speed"], ["accuracy", "Accuracy"]]
+const LOOKS := [["hair", "hair", "HAIR"], ["hairColor", "hairColors", "HAIR COLOUR"], ["beard", "beards", "FACIAL HAIR"]]
+const MAX_OUTFITS := 10
+const OUTFIT_KEYS := ["outfit", "hat", "eyes", "wear"]
+
+var gear: Dictionary
+var look: Dictionary
+var profile: Dictionary
+var tab := "CHARACTER"
+var slot := "primary"
+var picking := false        # the bag for `slot` is up
+var inspect_id := ""        # the card being inspected
+var civ := false            # the preview out of uniform (OUTFITS / APPEARANCE) or in armour
+var gear_dirty := false
+var look_dirty := false
+var _froze := false
+
+var _head: Label
+var _sub: Label
+var _tabs: HBoxContainer
+var _stage_box: Control          # CHARACTER: the operator with the slot columns
+var _left: VBoxContainer
+var _right: VBoxContainer
+var _under: Label
+var _page: VBoxContainer         # OUTFITS / APPEARANCE: the operator smaller, the list under it
+var _list: VBoxContainer
+var _scroll: ScrollContainer
+var _note: Label
+var _picker: PanelContainer
+var _frame: SubViewportContainer
+var _view: SubViewport
+var _stage: Node3D
+var _model: Node3D
+var _cam: Camera3D
+var _spin := 0.0
+var _drag := false
+
+static func open(tree: SceneTree) -> Node:
+	var existing := tree.root.get_node_or_null("CharacterMenu")
+	if existing:
+		return existing
+	var m = load("res://scripts/front/character_menu.gd").new()
+	m.name = "CharacterMenu"
+	tree.root.add_child(m)
+	return m
+
+static func is_open(tree: SceneTree) -> bool:
+	return tree.root.has_node("CharacterMenu")
+
+func _ready() -> void:
+	layer = 88
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	gear = Gear.load_save()
+	look = Store.load_look()
+	look.erase("hero")
+	profile = Gear.profile_load()
+	_build_ui()
+	_build_stage()
+	show_tab("CHARACTER")
+	var online: bool = load("res://scripts/front/pause_menu.gd").is_online(get_tree())
+	if not online and not get_tree().paused:
+		get_tree().paused = true
+		_froze = true
+
+# --- layout ------------------------------------------------------------------------------------------------------------
+
+func _build_ui() -> void:
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(root)
+	var bg := ColorRect.new()
+	bg.color = Color(0.03, 0.045, 0.07)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.add_child(bg)
+	var col := VBoxContainer.new()
+	col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	col.offset_left = 12
+	col.offset_right = -12
+	col.offset_top = 10
+	col.offset_bottom = -10
+	col.add_theme_constant_override("separation", 8)
+	root.add_child(col)
+	# header: who, class, level, power, Nex · CLOSE
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 10)
+	col.add_child(top)
+	var who := VBoxContainer.new()
+	who.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(who)
+	_head = Label.new()
+	_head.add_theme_font_size_override("font_size", 24)
+	who.add_child(_head)
+	_sub = Label.new()
+	_sub.add_theme_font_size_override("font_size", 14)
+	_sub.modulate = Color(0.7, 0.82, 0.95)
+	who.add_child(_sub)
+	var close := Button.new()
+	close.text = "✕"
+	close.tooltip_text = "Close (Esc)"
+	close.custom_minimum_size = Vector2(52, 48)
+	close.add_theme_font_size_override("font_size", 20)
+	close.pressed.connect(close_menu)
+	top.add_child(close)
+	# Destiny's top nav
+	_tabs = HBoxContainer.new()
+	_tabs.add_theme_constant_override("separation", 4)
+	col.add_child(_tabs)
+	for t in TABS:
+		var b := Button.new()
+		b.text = t
+		b.toggle_mode = true
+		b.focus_mode = Control.FOCUS_NONE
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.custom_minimum_size = Vector2(0, 44)
+		b.add_theme_font_size_override("font_size", 14)
+		b.pressed.connect(func() -> void: show_tab(t))
+		_tabs.add_child(b)
+	# the operator, turning (drag to turn); on CHARACTER the slot columns sit either side of them
+	_stage_box = Control.new()
+	_stage_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_stage_box.custom_minimum_size = Vector2(0, 300)
+	col.add_child(_stage_box)
+	_frame = SubViewportContainer.new()
+	_frame.stretch = true
+	_frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_frame.gui_input.connect(_stage_input)
+	_stage_box.add_child(_frame)
+	_view = SubViewport.new()
+	_view.own_world_3d = true
+	_view.transparent_bg = true
+	_view.msaa_3d = Viewport.MSAA_2X
+	_frame.add_child(_view)
+	_left = VBoxContainer.new()
+	_left.set_anchors_and_offsets_preset(Control.PRESET_LEFT_WIDE)
+	_left.offset_right = 118
+	_left.add_theme_constant_override("separation", 6)
+	_left.alignment = BoxContainer.ALIGNMENT_CENTER
+	_stage_box.add_child(_left)
+	_right = VBoxContainer.new()
+	_right.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+	_right.offset_left = -118
+	_right.add_theme_constant_override("separation", 6)
+	_right.alignment = BoxContainer.ALIGNMENT_CENTER
+	_stage_box.add_child(_right)
+	_under = Label.new()
+	_under.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_under.offset_top = -64
+	_under.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_under.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_under.add_theme_font_size_override("font_size", 12)
+	_under.modulate = Color(0.7, 0.9, 0.8)
+	_under.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stage_box.add_child(_under)
+	# the list pages (OUTFITS, APPEARANCE) and the CHARACTER tab's style row
+	_note = Label.new()
+	_note.add_theme_font_size_override("font_size", 13)
+	_note.modulate = Color(0.65, 0.78, 0.9)
+	_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(_note)
+	_scroll = ScrollContainer.new()
+	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	col.add_child(_scroll)
+	_list = VBoxContainer.new()
+	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_list.add_theme_constant_override("separation", 6)
+	_scroll.add_child(_list)
+	# the bag / inspect sheet over the lower half (CHARACTER)
+	_picker = PanelContainer.new()
+	_picker.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_picker.offset_top = -620
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.04, 0.06, 0.1, 0.97)
+	sb.border_color = Color(0.3, 0.6, 0.9, 0.6)
+	sb.border_width_top = 2
+	sb.content_margin_left = 12
+	sb.content_margin_right = 12
+	sb.content_margin_top = 10
+	sb.content_margin_bottom = 10
+	_picker.add_theme_stylebox_override("panel", sb)
+	_picker.visible = false
+	root.add_child(_picker)
+
+func _build_stage() -> void:
+	_stage = Node3D.new()
+	_view.add_child(_stage)
+	var env := Environment.new()
+	env.background_mode = Environment.BG_CLEAR_COLOR
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.72, 0.78, 0.9)
+	env.ambient_light_energy = 0.75
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	var we := WorldEnvironment.new()
+	we.environment = env
+	_stage.add_child(we)
+	var key := DirectionalLight3D.new()
+	key.rotation_degrees = Vector3(-28, 30, 0)
+	key.light_energy = 1.4
+	_stage.add_child(key)
+	var rim := DirectionalLight3D.new()
+	rim.rotation_degrees = Vector3(-15, 200, 0)
+	rim.light_energy = 0.9
+	rim.light_color = Color(0.55, 0.8, 1.0)
+	_stage.add_child(rim)
+	var floor_ring := MeshInstance3D.new()
+	var disc := CylinderMesh.new()
+	disc.top_radius = 0.55
+	disc.bottom_radius = 0.55
+	disc.height = 0.02
+	floor_ring.mesh = disc
+	var fm := StandardMaterial3D.new()
+	fm.albedo_color = Color(0.25, 0.75, 1.0, 0.25)
+	fm.emission_enabled = true
+	fm.emission = Color(0.2, 0.6, 1.0)
+	fm.emission_energy_multiplier = 0.6
+	fm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	floor_ring.mesh.surface_set_material(0, fm)
+	_stage.add_child(floor_ring)
+	_cam = Camera3D.new()
+	_cam.fov = 30
+	_stage.add_child(_cam)
+	_cam.current = true
+	_frame_camera()
+
+func _frame_camera() -> void:
+	if not _cam:
+		return
+	_cam.position = Vector3(0, 1.0, 4.4 if tab == "CHARACTER" else 3.6)
+	_cam.look_at(Vector3(0, 0.92, 0))
+
+## the operator as the menu shows them: in armour (their frame's suit, the worn style's colours) or out of uniform in
+## the clothes they have on
+func _dress_model() -> void:
+	if _model:
+		_model.queue_free()
+	_model = Player.new()
+	_model.civilian = civ
+	_stage.add_child(_model)
+	var l := look.duplicate(true)
+	if not civ:
+		l.hero = true
+	_model.build(l)
+	_model.rotation.y = _spin
+	if not civ and _model.rig:
+		OutfitLook.apply(_model.rig, Gear.outfit(str(gear.get("outfit", ""))))
+
+func _process(dt: float) -> void:
+	if _model and not _drag:
+		_spin += dt * 0.3
+	if _model:
+		_model.rotation.y = _spin
+
+func _stage_input(e: InputEvent) -> void:
+	if e is InputEventMouseButton:
+		_drag = (e as InputEventMouseButton).pressed
+	elif e is InputEventScreenTouch:
+		_drag = (e as InputEventScreenTouch).pressed
+	elif e is InputEventMouseMotion and _drag:
+		_spin += (e as InputEventMouseMotion).relative.x * 0.012
+	elif e is InputEventScreenDrag:
+		_spin += (e as InputEventScreenDrag).relative.x * 0.012
+
+# --- tabs ------------------------------------------------------------------------------------------------------------
+
+func show_tab(t: String) -> void:
+	tab = t
+	picking = false
+	inspect_id = ""
+	var want_civ := t != "CHARACTER"
+	if want_civ != civ or not _model:
+		civ = want_civ
+		_dress_model()
+	_frame_camera()
+	_refresh()
+	_scroll.scroll_vertical = 0
+
+func _refresh() -> void:
+	var level := Progression.level_for(int(profile.get("xp", 0)))
+	var frame := Catalog.find("frames", String(look.get("frame", "goliath")))
+	var name_s := String(look.get("name", "")).strip_edges()
+	_head.text = (name_s if name_s != "" else "OPERATOR").to_upper()
+	_sub.text = "%s · LEVEL %d · ✦ %d · %d NEX" % [String(frame.get("class", "")), level,
+		int(Gear.operator_power(gear, level)), int(profile.get("nex", 0))]
+	for b: Button in _tabs.get_children():
+		b.button_pressed = b.text == tab
+	for c in _list.get_children():
+		c.queue_free()
+	var on_char := tab == "CHARACTER"
+	_left.visible = on_char
+	_right.visible = on_char
+	_under.visible = on_char
+	_stage_box.custom_minimum_size = Vector2(0, 560 if on_char else 300)
+	_stage_box.size_flags_vertical = Control.SIZE_EXPAND_FILL if on_char else Control.SIZE_FILL
+	_scroll.size_flags_vertical = Control.SIZE_FILL if on_char else Control.SIZE_EXPAND_FILL
+	_scroll.custom_minimum_size = Vector2(0, 120 if on_char else 0)
+	match tab:
+		"CHARACTER":
+			_character_tab()
+		"OUTFITS":
+			_outfits_tab()
+		"APPEARANCE":
+			_appearance_tab()
+	_picker_refresh()
+
+func _heading(text: String, into: Control = null) -> void:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", 15)
+	l.modulate = Color(0.55, 0.85, 1.0)
+	(into if into else _list).add_child(l)
+
+func _row(text: String, on: bool, tint: Color, act: Callable, height := 52, into: Control = null) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.clip_text = true
+	b.custom_minimum_size = Vector2(0, height)
+	b.add_theme_font_size_override("font_size", 14)
+	b.focus_mode = Control.FOCUS_NONE
+	b.modulate = Color(0.55, 1.0, 0.8) if on else tint
+	b.pressed.connect(act)
+	(into if into else _list).add_child(b)
+	return b
+
+## a slot tile: the rarity as the tile's colour, the element as its stripe, the name and power
+func _tile(s: String) -> Button:
+	var it := Gear.worn(gear, s)
+	var b := Button.new()
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(112, 76)
+	b.clip_text = true
+	b.add_theme_font_size_override("font_size", 11)
+	var sb := StyleBoxFlat.new()
+	var rc: Color = RARITY.get(String(it.get("rarity", "")).to_lower(), RARITY.common) if not it.is_empty() else Color(0.3, 0.33, 0.38)
+	sb.bg_color = Color(rc.r * 0.28, rc.g * 0.28, rc.b * 0.28, 0.92)
+	sb.border_color = Color(0.55, 1.0, 0.8) if (picking and s == slot) else rc
+	sb.set_border_width_all(3 if (picking and s == slot) else 1)
+	sb.border_width_left = 6
+	if not it.is_empty():
+		sb.border_color = Color(0.55, 1.0, 0.8) if (picking and s == slot) else ELEMENT.get(String(it.get("element", "KINETIC")).to_upper(), rc)
+	sb.set_corner_radius_all(4)
+	b.add_theme_stylebox_override("normal", sb)
+	b.add_theme_stylebox_override("hover", sb)
+	b.add_theme_stylebox_override("pressed", sb)
+	b.text = "%s\n%s\n%s" % [String(Gear.SLOT_NAME[s]).to_upper(), String(it.get("name", "—")), ("✦ %d" % int(it.power)) if not it.is_empty() else ""]
+	b.pressed.connect(func() -> void:
+		slot = s
+		picking = true
+		inspect_id = ""
+		_refresh())
+	return b
+
+func _character_tab() -> void:
+	for c in _left.get_children() + _right.get_children():
+		c.queue_free()
+	for s in Gear.WEAPON_SLOTS:
+		_left.add_child(_tile(s))
+	for s in Gear.ARMOR_SLOTS:
+		_right.add_child(_tile(s))
+	_under.text = _set_bonus_text()
+	_note.text = "Tap a slot to see what you carry for it."
+	var style := Gear.outfit(str(gear.get("outfit", "")))
+	_row("ARMOUR STYLE · %s  ›" % String(style.get("name", "Standard issue")), false, RARITY.common,
+		func() -> void: show_tab("OUTFITS"), 46)
+
+## the armour sets' bonuses that are live (Destiny's set bonuses): two pieces, four pieces
+func _set_bonus_text() -> String:
+	var count := {}
+	for s in Gear.ARMOR_SLOTS:
+		var it := Gear.worn(gear, s)
+		if not it.is_empty() and String(it.get("set", "")) != "":
+			count[it.set] = int(count.get(it.set, 0)) + 1
+	var lines: Array = []
+	for id in count:
+		var st := Gear.armor_set(String(id))
+		var n: int = count[id]
+		if n >= 2:
+			lines.append("%s %d/5 · %s%s" % [st.get("name", id), n, String(st.get("two", {}).get("name", "")),
+				(" + " + String(st.get("four", {}).get("name", ""))) if n >= 4 else ""])
+	return "\n".join(lines) if not lines.is_empty() else "No set bonus — wear 2 pieces of a set."
+
+# --- the bag and the inspect card (CHARACTER) ---------------------------------------------------------------------------
+
+func _picker_refresh() -> void:
+	for c in _picker.get_children():
+		c.queue_free()
+	_picker.visible = tab == "CHARACTER" and picking
+	if not _picker.visible:
+		return
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	_picker.add_child(v)
+	var bar := HBoxContainer.new()
+	v.add_child(bar)
+	var t := Label.new()
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	t.add_theme_font_size_override("font_size", 17)
+	bar.add_child(t)
+	var back := Button.new()
+	back.text = "‹ BACK" if inspect_id != "" else "✕"
+	back.custom_minimum_size = Vector2(80, 42)
+	back.focus_mode = Control.FOCUS_NONE
+	back.pressed.connect(func() -> void:
+		if inspect_id != "":
+			inspect_id = ""
+		else:
+			picking = false
+		_refresh())
+	bar.add_child(back)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(scroll)
+	var body := VBoxContainer.new()
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation", 6)
+	scroll.add_child(body)
+	if inspect_id != "":
+		var it := _item(inspect_id)
+		t.text = String(it.get("name", "")).to_upper()
+		_inspect(body, it)
+		return
+	var bag := Gear.in_slot(gear, slot)
+	var worn_id := String(gear.equipped.get(slot, ""))
+	bag.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if (String(a.id) == worn_id) != (String(b.id) == worn_id):
+			return String(a.id) == worn_id
+		return float(a.power) > float(b.power))
+	t.text = "%s · %d CARRIED" % [String(Gear.SLOT_NAME[slot]).to_upper(), bag.size()]
+	if bag.is_empty():
+		_heading("Nothing for this slot yet: enemies, bosses, chests and the shops drop gear.", body)
+		return
+	var worn_p := float(Gear.worn(gear, slot).get("power", 0.0))
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 6)
+	body.add_child(grid)
+	for it: Dictionary in bag:
+		var on := String(it.id) == worn_id
+		var b := Button.new()
+		b.focus_mode = Control.FOCUS_NONE
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.custom_minimum_size = Vector2(0, 92)
+		b.clip_text = true
+		b.add_theme_font_size_override("font_size", 12)
+		var rc: Color = RARITY.get(String(it.get("rarity", "")).to_lower(), RARITY.common)
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(rc.r * 0.3, rc.g * 0.3, rc.b * 0.3, 0.95)
+		sb.border_color = Color(0.55, 1.0, 0.8) if on else ELEMENT.get(String(it.get("element", "KINETIC")).to_upper(), rc)
+		sb.set_border_width_all(3 if on else 1)
+		sb.border_width_left = 6
+		sb.set_corner_radius_all(4)
+		b.add_theme_stylebox_override("normal", sb)
+		b.add_theme_stylebox_override("hover", sb)
+		b.add_theme_stylebox_override("pressed", sb)
+		var d := float(it.power) - worn_p
+		var arrow := "" if on else ("  ▲%d" % int(d) if d > 0.5 else ("  ▼%d" % int(-d) if d < -0.5 else ""))
+		b.text = "%s\n✦ %d%s\n%s" % [it.name, int(it.power), arrow, "EQUIPPED" if on else String(it.get("rarity", "")).capitalize()]
+		b.pressed.connect(func() -> void:
+			inspect_id = String(it.id)
+			_refresh())
+		grid.add_child(b)
+
+func _item(id: String) -> Dictionary:
+	for it: Dictionary in gear.get("items", []):
+		if String(it.id) == id:
+			return it
+	return {}
+
+## Destiny's inspect: power against the worn one, the weapon's stat bars (the worn one's value marked) and perks, or the
+## armour's set and its bonuses; then EQUIP (or TAKE OFF for the worn piece)
+func _inspect(body: VBoxContainer, it: Dictionary) -> void:
+	var worn := Gear.worn(gear, slot)
+	var on := String(worn.get("id", "")) == String(it.id)
+	var rar := String(it.get("rarity", "common"))
+	var head := Label.new()
+	head.text = "%s %s · %s\n✦ %d POWER%s" % [rar.capitalize(), String(Gear.SLOT_NAME[slot]).to_lower() + (" weapon" if slot in Gear.WEAPON_SLOTS else ""), String(it.get("element", "KINETIC")).capitalize(),
+		int(it.power), "" if (on or worn.is_empty()) else "   (worn: %d)" % int(worn.power)]
+	head.modulate = RARITY.get(rar.to_lower(), RARITY.common)
+	head.add_theme_font_size_override("font_size", 15)
+	body.add_child(head)
+	if slot in Gear.WEAPON_SLOTS:
+		var st := _weapon_stats(it)
+		var ws := _weapon_stats(worn) if not worn.is_empty() else {}
+		var cat := Label.new()
+		cat.text = "%s · %d RPM · %d mag" % [String(st.category).to_upper(), int(st.fire_rate), int(st.magazine)]
+		cat.add_theme_font_size_override("font_size", 13)
+		body.add_child(cat)
+		for row: Array in BARS:
+			body.add_child(_stat_bar(String(row[1]), int(st.get(row[0], 0)), int(ws.get(row[0], -1)) if not on else -1))
+		var perks: Array = Weapons.item_perks(String(it.id), Weapons.frame_for(it), rar.to_lower(), String(it.name))
+		if not perks.is_empty():
+			_heading("PERKS", body)
+		for p in perks:
+			var pd: Dictionary = Weapons.PERKS.get(p, {})
+			var l := Label.new()
+			l.text = "◆ %s — %s" % [pd.get("name", p), pd.get("text", "")]
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			l.add_theme_font_size_override("font_size", 13)
+			if pd.get("exotic", false):
+				l.modulate = RARITY.exotic
+			body.add_child(l)
+	else:
+		var st := Gear.armor_set(String(it.get("set", "")))
+		if not st.is_empty():
+			_heading(String(st.name).to_upper(), body)
+			for k in ["two", "four"]:
+				var bonus: Dictionary = st.get(k, {})
+				var l := Label.new()
+				l.text = "%s · %s — %s" % ["2 pieces" if k == "two" else "4 pieces", bonus.get("name", ""), bonus.get("description", "")]
+				l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				l.add_theme_font_size_override("font_size", 13)
+				body.add_child(l)
+	var act := Button.new()
+	act.text = "TAKE OFF" if on else "EQUIP"
+	act.custom_minimum_size = Vector2(0, 56)
+	act.add_theme_font_size_override("font_size", 18)
+	act.focus_mode = Control.FOCUS_NONE
+	act.pressed.connect(func() -> void:
+		if on:
+			Gear.unequip(gear, slot)
+		else:
+			Gear.equip(gear, String(it.id))
+		inspect_id = ""
+		picking = false
+		_gear_saved())
+	body.add_child(act)
+
+func _weapon_stats(it: Dictionary) -> Dictionary:
+	var w := it.duplicate()
+	w.slot = slot
+	var f := Weapons.frame_for(w)
+	return Weapons.stats(f, Gear.damage_mult(float(it.get("power", 100))), String(it.get("element", "KINETIC")).to_upper())
+
+## a stat bar: the value, and a tick where the worn weapon's value sits (green past it, red short of it)
+func _stat_bar(name: String, value: int, worn: int) -> Control:
+	var h := HBoxContainer.new()
+	var l := Label.new()
+	l.text = name
+	l.custom_minimum_size = Vector2(120, 0)
+	l.add_theme_font_size_override("font_size", 13)
+	h.add_child(l)
+	var track := ColorRect.new()
+	track.color = Color(1, 1, 1, 0.1)
+	track.custom_minimum_size = Vector2(0, 14)
+	track.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	track.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(track)
+	var fill := ColorRect.new()
+	fill.color = Color(0.9, 0.93, 0.97)
+	fill.set_anchors_preset(Control.PRESET_LEFT_WIDE)
+	fill.anchor_right = clampf(value / 100.0, 0.0, 1.0)
+	track.add_child(fill)
+	if worn >= 0 and worn != value:
+		var diff := ColorRect.new()
+		diff.color = Color(0.35, 0.95, 0.5) if value > worn else Color(0.95, 0.3, 0.3)
+		diff.anchor_left = clampf(minf(value, worn) / 100.0, 0.0, 1.0)
+		diff.anchor_right = clampf(maxf(value, worn) / 100.0, 0.0, 1.0)
+		diff.anchor_bottom = 1.0
+		track.add_child(diff)
+	var n := Label.new()
+	n.text = str(value)
+	n.custom_minimum_size = Vector2(34, 0)
+	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	n.add_theme_font_size_override("font_size", 13)
+	h.add_child(n)
+	return h
+
+# --- OUTFITS (GTA's wardrobe) --------------------------------------------------------------------------------------------
+
+func _outfits_tab() -> void:
+	_note.text = "Save what you have on as an outfit and put it back on in one tap. Buy more in the clothing stores."
+	_heading("SAVED OUTFITS")
+	var saved: Array = look.get("saved_outfits", [])
+	for i in saved.size():
+		var o: Dictionary = saved[i]
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 6)
+		_list.add_child(h)
+		var on := _wearing_saved(o)
+		var wear := Button.new()
+		wear.text = "%s%s\n%s" % [String(o.get("name", "Outfit")), "   ✓" if on else "", _outfit_line(o)]
+		wear.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		wear.clip_text = true
+		wear.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		wear.custom_minimum_size = Vector2(0, 56)
+		wear.add_theme_font_size_override("font_size", 14)
+		wear.focus_mode = Control.FOCUS_NONE
+		if on:
+			wear.modulate = Color(0.55, 1.0, 0.8)
+		wear.pressed.connect(func() -> void: wear_saved(i))
+		h.add_child(wear)
+		var del := Button.new()
+		del.text = "✕"
+		del.tooltip_text = "Delete this outfit (tap twice)"
+		del.custom_minimum_size = Vector2(52, 56)
+		del.focus_mode = Control.FOCUS_NONE
+		del.pressed.connect(func() -> void:
+			if del.text == "✕":
+				del.text = "DEL?"
+				return
+			delete_saved(i))
+		h.add_child(del)
+	if saved.size() < MAX_OUTFITS:
+		_row("＋ SAVE WHAT I'M WEARING", false, Color(0.7, 0.95, 1.0), func() -> void: save_current(), 50)
+	else:
+		_heading("Ten outfits saved — delete one to save another.")
+	# the armour's colours
+	_heading("ARMOUR STYLE")
+	var cur := str(gear.get("outfit", ""))
+	_row("Standard issue", cur == "", RARITY.common, func() -> void: Gear.wear_outfit(gear, ""); _gear_saved(), 44)
+	for id in gear.get("outfits", []):
+		var st := Gear.outfit(String(id))
+		if st.is_empty():
+			continue
+		_row("%s — %s" % [st.name, String(st.get("blurb", ""))], cur == String(id), RARITY.common, func() -> void:
+			Gear.wear_outfit(gear, String(id))
+			_gear_saved(), 48)
+	# piece by piece
+	for kind in Wardrobe.KINDS:
+		var owned: Array = []
+		for it: Dictionary in Wardrobe.ITEMS:
+			if it.kind == kind and Wardrobe.owns(look, String(it.id)):
+				owned.append(it)
+		if owned.is_empty():
+			continue
+		_heading(String(Wardrobe.KIND_NAME[kind]))
+		if kind == "hat" or kind == "eyes":
+			_row("None", String(look.get(kind, "none")) == "none", RARITY.common, func() -> void:
+				look[kind] = "none"
+				_look_saved(), 44)
+		for it: Dictionary in owned:
+			var on := Wardrobe.wearing(look, String(it.id))
+			_row(Wardrobe.item_name(it) + ("   ✓" if on else ""), on, RARITY.common, func() -> void:
+				Wardrobe.put_on(look, String(it.id))
+				_look_saved(), 46)
+
+func _outfit_line(o: Dictionary) -> String:
+	var parts: Array = [Wardrobe.item_name(Wardrobe.item(String(o.get("outfit", ""))))]
+	if String(o.get("hat", "none")) != "none":
+		parts.append(Wardrobe.item_name(Wardrobe.item(String(o.hat))))
+	if String(o.get("eyes", "none")) != "none":
+		parts.append(Wardrobe.item_name(Wardrobe.item(String(o.eyes))))
+	var st := Gear.outfit(String(o.get("style", "")))
+	parts.append("armour: " + String(st.get("name", "standard")))
+	return " · ".join(parts)
+
+func _wearing_saved(o: Dictionary) -> bool:
+	for k in OUTFIT_KEYS:
+		if str(look.get(k, "")) != str(o.get(k, "")):
+			return false
+	return str(gear.get("outfit", "")) == str(o.get("style", ""))
+
+## GTA's "save outfit": what's on now (clothes, headwear, eyewear, jewellery and the armour style)
+func save_current() -> void:
+	var saved: Array = look.get("saved_outfits", []).duplicate(true)
+	if saved.size() >= MAX_OUTFITS:
+		return
+	var o := { "name": "Outfit %d" % (saved.size() + 1), "style": str(gear.get("outfit", "")) }
+	for k in OUTFIT_KEYS:
+		o[k] = look.get(k, "none" if k in ["hat", "eyes"] else ([] if k == "wear" else ""))
+		if o[k] is Array:
+			o[k] = (o[k] as Array).duplicate()
+	saved.append(o)
+	look.saved_outfits = saved
+	_look_saved()
+
+func wear_saved(i: int) -> void:
+	var saved: Array = look.get("saved_outfits", [])
+	if i < 0 or i >= saved.size():
+		return
+	var o: Dictionary = saved[i]
+	for k in OUTFIT_KEYS:
+		var id: Variant = o.get(k)
+		# only what is still owned goes on (an outfit saved before a shop changed its stock keeps what it can)
+		if k == "wear":
+			look.wear = (id as Array).filter(func(w: Variant) -> bool: return Wardrobe.owns(look, String(w))) if id is Array else []
+		elif String(id) in ["", "none"] or Wardrobe.owns(look, String(id)):
+			look[k] = id
+	if str(o.get("style", "")) == "" or str(o.get("style", "")) in gear.get("outfits", []):
+		Gear.wear_outfit(gear, str(o.get("style", "")))
+		Gear.save(gear)
+		gear_dirty = true
+	_look_saved()
+
+func delete_saved(i: int) -> void:
+	var saved: Array = look.get("saved_outfits", []).duplicate(true)
+	if i >= 0 and i < saved.size():
+		saved.remove_at(i)
+		look.saved_outfits = saved
+		_look_saved()
+
+# --- APPEARANCE ---------------------------------------------------------------------------------------------------------
+
+func _appearance_tab() -> void:
+	if String(look.get("body", "")) == "robot":
+		_note.text = "Plating and optics are set in the creator (☰ MENU → OPERATOR)."
+		return
+	_note.text = "Free restyle. Face, body and skin stay as created (☰ MENU → OPERATOR to remake them)."
+	for row: Array in LOOKS:
+		var key: String = row[0]
+		var opts: Array = Catalog.hair_for(String(look.body)) if row[1] == "hair" else Catalog.list(String(row[1]))
+		if key == "beard" and String(look.body) == "female":
+			continue
+		_heading(String(row[2]))
+		var pick := OptionButton.new()
+		pick.custom_minimum_size = Vector2(0, 48)
+		pick.add_theme_font_size_override("font_size", 15)
+		pick.focus_mode = Control.FOCUS_NONE
+		for i in opts.size():
+			pick.add_item(String(opts[i].get("label", opts[i].id)), i)
+			if String(opts[i].id) == String(look.get(key, "")):
+				pick.select(i)
+		pick.item_selected.connect(func(i: int) -> void:
+			look[key] = String(opts[i].id)
+			_look_saved())
+		_list.add_child(pick)
+	_heading("MARKINGS (up to %d)" % int(Catalog.data().get("maxMarkings", 4)))
+	var marks: Array = look.get("marks", [])
+	for m: Dictionary in Catalog.list("markings"):
+		var on := String(m.id) in marks
+		_row(String(m.label) + ("   ✓" if on else ""), on, RARITY.common, func() -> void:
+			var ms: Array = look.get("marks", []).duplicate()
+			if String(m.id) in ms:
+				ms.erase(String(m.id))
+			elif ms.size() < int(Catalog.data().get("maxMarkings", 4)):
+				ms.append(String(m.id))
+			look.marks = ms
+			_look_saved(), 44)
+
+# --- saving ------------------------------------------------------------------------------------------------------------
+
+func _gear_saved() -> void:
+	Gear.save(gear)
+	gear_dirty = true
+	_dress_model()
+	_refresh()
+
+func _look_saved() -> void:
+	look = Store.clean(look)
+	Store.save_look(look)
+	look_dirty = true
+	_dress_model()
+	_refresh()
+
+func _unhandled_input(event: InputEvent) -> void:
+	var k := event as InputEventKey
+	if k and k.pressed and not k.echo and k.keycode in [KEY_ESCAPE, KEY_I, KEY_TAB]:
+		if picking and k.keycode == KEY_ESCAPE:
+			picking = false
+			inspect_id = ""
+			_refresh()
+		else:
+			close_menu()
+		get_viewport().set_input_as_handled()
+	var j := event as InputEventJoypadButton
+	if j and j.pressed and j.button_index in [JOY_BUTTON_BACK, JOY_BUTTON_B]:
+		if picking and j.button_index == JOY_BUTTON_B:
+			picking = false
+			inspect_id = ""
+			_refresh()
+		else:
+			close_menu()
+		get_viewport().set_input_as_handled()
+
+func close_menu() -> void:
+	if is_queued_for_deletion():
+		return
+	if _froze:
+		get_tree().paused = false
+		_froze = false
+	_catch_up()
+	closed.emit()
+	queue_free()
+
+## the view underneath takes the changes: every `gear` dictionary a view holds is refreshed in place (a view that later
+## saves its copy must not undo the menu), gunplay re-reads the worn guns, and the player's body is re-dressed
+func _catch_up() -> void:
+	if gear_dirty:
+		var fresh := Gear.load_save()
+		for n in get_tree().root.find_children("*", "", true, false):
+			if n == self or not ("gear" in n):
+				continue
+			var g: Variant = n.get("gear")
+			if g is Dictionary and (g as Dictionary).has("equipped") and not is_same(g, gear):
+				(g as Dictionary).clear()
+				(g as Dictionary).merge(fresh.duplicate(true))
+		get_tree().call_group("gunplay", "reload_gear")
+	if gear_dirty or look_dirty:
+		for b in get_tree().get_nodes_in_group("operator_body"):
+			if is_instance_valid(b) and b.has_method("restyle"):
+				b.restyle(look, str(gear.get("outfit", "")))
+
+func _exit_tree() -> void:
+	if _froze and get_tree():
+		get_tree().paused = false

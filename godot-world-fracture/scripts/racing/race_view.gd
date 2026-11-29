@@ -467,9 +467,9 @@ func _build_streets() -> void:
 			var kinds: Array = CITY_NEAR if near < 40.0 else CITY_FAR
 			var kind: String = kinds[_rng.randi() % kinds.size()]
 			var toward_r: Vector3 = track.at(float(track.nearest(p)[0])) - p
-			# only the rows you see from the road get a model (60 m); the blocks behind them stay dark boxes, their
-			# windows lit, so a lap's thousand lots do not cost a thousand 8k-triangle buildings
-			if near < 60.0 and _lot(kind, p, atan2(toward_r.x, toward_r.z)):
+			# every lot takes a model (Nov 29: "remove any of the old buildings"); the 120 m cells drawn within 420 m keep
+			# a lap's thousand lots from all drawing at once
+			if _lot(kind, p, atan2(toward_r.x, toward_r.z)):
 				continue   # the model has its own windows (lit at night by the facade shader)
 			else:
 				_box(Vector3(13, h, 13), p + Vector3(0, h * 0.5, 0), facade_mats[_rng.randi() % 3])
@@ -577,7 +577,7 @@ func _place_lots() -> void:
 			var mmi := MultiMeshInstance3D.new()
 			mmi.multimesh = mm
 			mmi.position = org
-			mmi.visibility_range_end = 420.0
+			mmi.visibility_range_end = 340.0 if Phone.tier() == "high" else 260.0   # every lot a model: 3.0M triangles at 420 m
 			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			mmi.set_meta("dynamic", true)   # StaticBatch leaves it be
 			world.add_child(mmi)
