@@ -134,7 +134,7 @@ func _ready() -> void:
 	enemies.bot_down.connect(_on_bot_down)
 	var gear := Gear.load_save()
 	gunplay.set_loadout(Gear.loadout(gear))
-	enemies.hull_max = Enemies.HULL_MAX + Gear.hull_bonus(gear) + Progression.hull_bonus(Gear.profile_load())
+	enemies.hull_max = (Enemies.HULL_MAX + Gear.hull_bonus(gear) + Progression.hull_bonus(Gear.profile_load())) * float(enemies.gunplay.feats.get("hull", 1.0) if enemies.gunplay else 1.0)
 	OutfitLook.apply(operator.rig, Gear.outfit(str(gear.get("outfit", ""))))
 	gunplay.set_holstered(false)
 	controls.set_armed(true)

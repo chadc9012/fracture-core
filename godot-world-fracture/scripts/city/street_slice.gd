@@ -50,6 +50,8 @@ const DOORS := [
 	# the metro: a glass entrance pavilion on the walk, down to the Central Line platform (interiors.gd "metro")
 	# the funicular up to the Highlands Overlook (owner's pick, Nov 24; overlook.gd) — Nexus's street only
 	{ "id": "overlook", "label": "HIGHLANDS FUNICULAR", "x": 1.0, "z": 128.0, "color": Color(0.55, 0.95, 0.7), "kind": "stop", "style": "nexus" },
+	# the forge (owner, Nov 29: Overgeared's legendary crafting; forge.gd / legend_view.gd), on the walk past the mall
+	{ "id": "forge", "label": "THE ANVIL · FORGE", "x": -1.0, "z": -132.0, "color": Color(1.0, 0.55, 0.2), "kind": "door", "style": "any" },
 	{ "id": "metro", "label": "METRO · CENTRAL LINE", "x": 1.0, "z": -118.0, "color": Color(0.3, 0.75, 1.0), "kind": "metro", "style": "any" },
 ]
 var _door_spots: Array = []     # [{id, label, pos}]
@@ -206,6 +208,7 @@ var _bike := false              # the driven vehicle is a bike: the rider shows,
 var _near_car: Node3D
 const InventoryView = preload("res://scripts/gear/inventory_view.gd")
 const ProfileView := preload("res://scripts/progress/profile_view.gd")
+const LegendView := preload("res://scripts/progress/legend_view.gd")
 const CivicProps := preload("res://scripts/city/civic_props.gd")
 const OutfitLook = preload("res://scripts/gear/outfit_look.gd")
 var wallet: Dictionary = {}   # the profile (xp, nex, level) while the street is open; mission_01.gd has its own `profile`
@@ -574,6 +577,11 @@ func _after_enemies() -> void:
 	lf.text = "LIFE"
 	lf.pressed.connect(open_life)
 	_bar().add_child(lf)
+	# the World Story, the hidden classes and techniques, the forge (legend_view.gd)
+	var lg := Button.new()
+	lg.text = "LEGEND"
+	lg.pressed.connect(func() -> void: open_legend("story"))
+	_bar().add_child(lg)
 	# turn the screen without the phone's rotation lock in the way: AUTO → LANDSCAPE → PORTRAIT
 	var rot := Button.new()
 	rot.text = "⟳ " + String(Settings.get_value("orientation")).to_upper()
@@ -582,6 +590,19 @@ func _after_enemies() -> void:
 
 var profile_overlay: Control
 ## the operator panel (progress/profile_view.gd) over the street; the wallet reloads on close since goals may have paid
+var legend_overlay: Control
+
+func open_legend(page: String) -> void:
+	if legend_overlay:
+		return
+	legend_overlay = LegendView.new()
+	legend_overlay.page = page
+	legend_overlay.closed.connect(func():
+		legend_overlay.queue_free()
+		legend_overlay = null
+		wallet = Gear.profile_load())
+	add_child(legend_overlay)
+
 func open_profile() -> void:
 	if profile_overlay:
 		return
@@ -611,7 +632,7 @@ func _fit_gear() -> void:
 		controls.set_armed(armed)
 	OutfitLook.apply(operator.rig, Gear.outfit(str(gear.get("outfit", ""))))
 	if enemies:
-		enemies.hull_max = Enemies.HULL_MAX + Gear.hull_bonus(gear) + Progression.hull_bonus(Gear.profile_load())   # armour and level
+		enemies.hull_max = (Enemies.HULL_MAX + Gear.hull_bonus(gear) + Progression.hull_bonus(Gear.profile_load())) * float(enemies.gunplay.feats.get("hull", 1.0) if enemies.gunplay else 1.0)   # armour and level
 		enemies.level = Progression.level_for(int(Gear.profile_load().get("xp", 0)))   # hostiles meet the operator at its level
 		enemies.hull = minf(enemies.hull, enemies.hull_max)
 
@@ -2599,6 +2620,8 @@ func _enter_door(id: String) -> void:
 			open_shop(id)
 		"block":
 			open_clothes("block")
+		"forge":
+			open_legend("forge")
 		"cylinder":
 			open_garage("ironworks")     # Cylinder & Co: heavy, off-road and armour work
 		_:

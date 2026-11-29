@@ -12,6 +12,7 @@ const Gear := preload("res://scripts/gear/gear_store.gd")
 const BossView := preload("res://scripts/combat/boss_view.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 const Enemies := preload("res://scripts/combat/enemies.gd")
+const WorldStory := preload("res://scripts/progress/world_story.gd")
 
 var host: Node
 var offer: Dictionary = {}
@@ -27,6 +28,8 @@ var _spawned: Array = []
 var _boss: Node3D
 var _boss_down := false
 var _wave_t := 0.0
+var _story := -1               # the World Story page, read from the profile once a minute
+var _story_at := 0
 var _wave_i := 0
 var _mark: Vector3 = Vector3.INF
 var _beam: MeshInstance3D
@@ -106,6 +109,8 @@ func context() -> Dictionary:
 		"hull": host.enemies.hull / maxf(host.enemies.hull_max, 1.0),
 		"streak": streak,
 		"still": still,
+		# the World Story's page (world_story.gd): some scenarios wait for the whole world to reach it
+		"story": _story_stage(),
 	}
 
 # --------------------------------------------------------------------------------------------- the offer
@@ -339,3 +344,11 @@ func _ground(p: Vector3) -> Vector3:
 func _toast(t: String) -> void:
 	if host.controls and host.controls.has_method("toast"):
 		host.controls.toast(t)
+
+## the World Story's page (world_story.gd), read from the profile at most once a minute (this runs every second)
+func _story_stage() -> int:
+	var now := Time.get_ticks_msec()
+	if _story < 0 or now - _story_at > 60000:
+		_story = WorldStory.stage(Gear.profile_load())
+		_story_at = now
+	return _story

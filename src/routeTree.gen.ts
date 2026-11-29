@@ -14,6 +14,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ApiUniqueClaimsRouteImport } from './routes/api/unique-claims'
 import { Route as ApiVoiceRouteImport } from './routes/api/voice'
 import { Route as ApiWorldFirstsRouteImport } from './routes/api/world-firsts'
+import { Route as ApiWorldStoryRouteImport } from './routes/api/world-story'
 import { Route as DevAssetsRouteImport } from './routes/dev.assets'
 import { Route as DevMapsRouteImport } from './routes/dev.maps'
 import { Route as DevShowroomRouteImport } from './routes/dev.showroom'
@@ -43,6 +44,11 @@ const ApiWorldFirstsRoute = ApiWorldFirstsRouteImport.update({
   path: '/api/world-firsts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiWorldStoryRoute = ApiWorldStoryRouteImport.update({
+  id: '/api/world-story',
+  path: '/api/world-story',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DevAssetsRoute = DevAssetsRouteImport.update({
   id: '/dev/assets',
   path: '/dev/assets',
@@ -65,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/api/unique-claims': typeof ApiUniqueClaimsRoute
   '/api/voice': typeof ApiVoiceRoute
   '/api/world-firsts': typeof ApiWorldFirstsRoute
+  '/api/world-story': typeof ApiWorldStoryRoute
   '/dev/assets': typeof DevAssetsRoute
   '/dev/maps': typeof DevMapsRoute
   '/dev/showroom': typeof DevShowroomRoute
@@ -75,6 +82,7 @@ export interface FileRoutesByTo {
   '/api/unique-claims': typeof ApiUniqueClaimsRoute
   '/api/voice': typeof ApiVoiceRoute
   '/api/world-firsts': typeof ApiWorldFirstsRoute
+  '/api/world-story': typeof ApiWorldStoryRoute
   '/dev/assets': typeof DevAssetsRoute
   '/dev/maps': typeof DevMapsRoute
   '/dev/showroom': typeof DevShowroomRoute
@@ -86,6 +94,7 @@ export interface FileRoutesById {
   '/api/unique-claims': typeof ApiUniqueClaimsRoute
   '/api/voice': typeof ApiVoiceRoute
   '/api/world-firsts': typeof ApiWorldFirstsRoute
+  '/api/world-story': typeof ApiWorldStoryRoute
   '/dev/assets': typeof DevAssetsRoute
   '/dev/maps': typeof DevMapsRoute
   '/dev/showroom': typeof DevShowroomRoute
@@ -98,6 +107,7 @@ export interface FileRouteTypes {
     | '/api/unique-claims'
     | '/api/voice'
     | '/api/world-firsts'
+    | '/api/world-story'
     | '/dev/assets'
     | '/dev/maps'
     | '/dev/showroom'
@@ -108,6 +118,7 @@ export interface FileRouteTypes {
     | '/api/unique-claims'
     | '/api/voice'
     | '/api/world-firsts'
+    | '/api/world-story'
     | '/dev/assets'
     | '/dev/maps'
     | '/dev/showroom'
@@ -118,6 +129,7 @@ export interface FileRouteTypes {
     | '/api/unique-claims'
     | '/api/voice'
     | '/api/world-firsts'
+    | '/api/world-story'
     | '/dev/assets'
     | '/dev/maps'
     | '/dev/showroom'
@@ -129,6 +141,7 @@ export interface RootRouteChildren {
   ApiUniqueClaimsRoute: typeof ApiUniqueClaimsRoute
   ApiVoiceRoute: typeof ApiVoiceRoute
   ApiWorldFirstsRoute: typeof ApiWorldFirstsRoute
+  ApiWorldStoryRoute: typeof ApiWorldStoryRoute
   DevAssetsRoute: typeof DevAssetsRoute
   DevMapsRoute: typeof DevMapsRoute
   DevShowroomRoute: typeof DevShowroomRoute
@@ -171,6 +184,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiWorldFirstsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/world-story': {
+      id: '/api/world-story'
+      path: '/api/world-story'
+      fullPath: '/api/world-story'
+      preLoaderRoute: typeof ApiWorldStoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dev/assets': {
       id: '/dev/assets'
       path: '/dev/assets'
@@ -201,6 +221,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiUniqueClaimsRoute: ApiUniqueClaimsRoute,
   ApiVoiceRoute: ApiVoiceRoute,
   ApiWorldFirstsRoute: ApiWorldFirstsRoute,
+  ApiWorldStoryRoute: ApiWorldStoryRoute,
   DevAssetsRoute: DevAssetsRoute,
   DevMapsRoute: DevMapsRoute,
   DevShowroomRoute: DevShowroomRoute,

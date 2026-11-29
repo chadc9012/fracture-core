@@ -13,6 +13,7 @@ const Lines := preload("res://scripts/cinema/lines.gd")
 signal killed(boss_id: String, reward: Dictionary)
 
 const Boss := preload("res://scripts/combat/boss.gd")
+const Feats := preload("res://scripts/progress/feats.gd")
 const Gunplay := preload("res://scripts/combat/gunplay.gd")
 const Enemies := preload("res://scripts/combat/enemies.gd")
 const MODELS := "res://models/bosses/"
@@ -58,6 +59,9 @@ func setup(boss_id: String, at: Vector3, op: Node3D, g: Node3D, en: Node3D, grou
 		rules.hull = rules.hull_max
 	operator = op
 	gunplay = g
+	# the hidden techniques watch the fight: Clean Slate (no hit taken), the Bulwark (no dodge) — feats.gd
+	if not echo:
+		Feats.note_boss_start(boss_id)
 	enemies = en
 	ground_at = ground
 	size = float(rules.def.size)
@@ -294,6 +298,8 @@ func step(dt: float) -> void:
 						Sound.sfx("explosion", -2.0)
 					Sound.sfx("confirm", -4.0)
 					_ring.visible = false
+					if not echo:
+						Feats.note_boss_down(rules.id)
 					killed.emit(rules.id, rules.reward())
 	# the breath keeps burning while it lasts
 	if _breath_t > 0.0:

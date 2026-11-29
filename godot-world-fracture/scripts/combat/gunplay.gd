@@ -14,6 +14,7 @@ const Weapons := preload("res://scripts/combat/weapons.gd")
 const Grenades := preload("res://scripts/combat/grenades.gd")
 const CloseCombat := preload("res://scripts/combat/close_combat.gd")
 const HeavyWeapons := preload("res://scripts/combat/heavy_weapons.gd")
+const Feats := preload("res://scripts/progress/feats.gd")
 ## Tracer's mark: a marked Target takes this much more from every bolt and grenade
 const MARK_MULT := 1.33
 const MODELS := "res://models/weapons/"
@@ -83,6 +84,8 @@ var player: Node3D            # operator_player.gd
 var grenades: Node3D
 ## melee, dodge, block and parry (close_combat.gd), stepped here so every combat view has them with no wiring
 var close: Node3D
+## the worn hidden class and the known techniques (feats.gd mods), read once at setup
+var feats: Dictionary = {}
 var roster: Node = null
 ## off while unarmed (holstered) or in a view that wants no grenades
 var grenades_on := true
@@ -161,6 +164,9 @@ func setup(p: Node3D, boxes: Array[AABB]) -> void:
 	for f in Weapons.ORDER:
 		guns.append(Weapons.Gun.new(f))
 	_rng.seed = 7
+	feats = Feats.mods(Feats.profile())
+	if "speed_mult" in p:
+		p.speed_mult = float(feats.get("speed", 1.0))
 	_mount()
 	grenades = Grenades.new()
 	add_child(grenades)
@@ -708,6 +714,7 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 	var spread := float(d.spread) * lerpf(float(d.ads_spread), 1.0, steady)
 	# down the sights the gun holds its aimed spread (a little looser on the move); the string's bloom opens it a touch
 	spread = lerpf(spread, float(d.spread) * float(d.ads_spread) * (1.0 + 0.4 * steady), ads)
+	spread *= lerpf(1.0, float(feats.get("ads_spread", 1.0)), ads)    # the Deadeye holds steadier down the sights
 	spread *= 1.0 + minf(gun().shot_i, 8) * 0.03 * (1.0 - float(d.get("stability", 50)) / 100.0)
 	var side := dir.cross(Vector3.UP).normalized()
 	var up := side.cross(dir)
@@ -759,6 +766,10 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 				dmg *= 1.3
 				_still_ads = 0.0
 			dmg *= g.on_hit(head)
+			# the hidden class / techniques (feats.gd): Deadeye and Crown Shot on the head, Last Stand and the Bulwark's weight
+			if head:
+				dmg *= float(feats.get("head", 1.0))
+			dmg *= feat_out()
 		var energy: bool = g.frame == "FUSION" or g.element != "KINETIC"
 		var res: Dictionary = hit_t.take(dmg, energy, float(el.shield) if g.element != "KINETIC" else 1.5)
 		if not cover:
@@ -803,6 +814,7 @@ func _down_target(t: Target, at: Vector3, head: bool) -> void:
 		if g.has_perk("devour") and roster and float(roster.down) <= 0.0:
 			roster.hull = minf(float(roster.hull_max), float(roster.hull) + 25.0)
 			roster.shield = float(roster.shield_max)
+	_feat_kill(t, "GUN", head)
 	killed.emit(t)
 
 ## the gun's kick (weapons.gd recoil_kick): up into the camera's pitch, which settles back, and a sideways drift into
@@ -956,6 +968,7 @@ func grenade_hit(t: Target, dmg: float, at: Vector3) -> void:
 	if not t.alive():
 		return
 	dmg *= MARK_MULT if t.mark > 0.0 else 1.0
+	dmg *= float(feats.get("grenade_damage", 1.0)) * feat_out()
 	var res: Dictionary = t.take(dmg, false)
 	if float(res.shield) > 0.0:
 		_shield_flash(t, bool(res.broke))
@@ -970,6 +983,7 @@ func grenade_hit(t: Target, dmg: float, at: Vector3) -> void:
 		kills += 1
 		Sound.sfx_at("down", at, player.position if player else at, -4.0)
 		scavenge(t)
+		_feat_kill(t, "GRENADE", false)
 		killed.emit(t)
 
 ## a melee blow (close_combat.gd): the same hit / killed path as a bolt, plus the shove and the poise it carries
@@ -977,6 +991,7 @@ func melee_hit(t: Target, dmg: float, at: Vector3, knock_v: Vector3, poise: floa
 	if not t.alive():
 		return
 	dmg *= MARK_MULT if t.mark > 0.0 else 1.0
+	dmg *= feat_out()
 	var res: Dictionary = t.take(dmg, energy)
 	if float(res.shield) > 0.0:
 		_shield_flash(t, bool(res.broke))
@@ -999,7 +1014,28 @@ func melee_hit(t: Target, dmg: float, at: Vector3, knock_v: Vector3, poise: floa
 		scavenge(t)
 		if not guns.is_empty():
 			gun().on_kill(false, true)
+		_feat_kill(t, "FINISHER" if close and close.phase == "finisher" else "MELEE", false)
 		killed.emit(t)
+
+## leaving a fight: what the hidden classes / techniques counted is written down, and the next view reads the profile fresh
+func _exit_tree() -> void:
+	Feats.forget()
+
+## what the hidden class / techniques add to everything the operator deals now (feats.gd out_mult: Last Stand under
+## 20% hull, the Bulwark's 6% per 100 hull carried)
+func feat_out() -> float:
+	if feats.is_empty() or roster == null:
+		return 1.0
+	var hm := maxf(float(roster.hull_max), 1.0)
+	return Feats.out_mult(feats, float(roster.hull) / hm, hm)
+
+## a hostile downed by the operator: the hidden classes and techniques count it (feats.gd), and it may salvage alloy.
+## Only real foes count — a Killbox prop, broken cover or a range target does not.
+func _feat_kill(t: Target, kind: String, head: bool) -> void:
+	if t.has_meta("enemy") or t.has_meta("boss"):
+		Feats.note_kill(kind, head, Feats.now_s(), randf())
+		if close and bool(feats.get("dodge_refund", false)) and Feats.now_s() - float(Feats.live.dodge_at) <= 2.0:
+			close.refund_dodge()
 
 func tracer(from: Vector3, to: Vector3, col := Color(1.0, 0.85, 0.55)) -> void:
 	var mi := MeshInstance3D.new()

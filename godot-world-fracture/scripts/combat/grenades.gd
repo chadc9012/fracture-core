@@ -101,12 +101,18 @@ var pouch := {}
 var live: Array = []
 ## off for tests and shots: the choice is not written to disk
 var persist := true
+## the Siegebreaker (feats.gd): recharge rate and blast reach, from gunplay.feats
+var recharge_rate := 1.0
+var reach_mult := 1.0
 var _fx: Array = []          # { node, t, life, grow }
 var _mats := {}
 
 func setup(g: Node3D) -> void:
 	gunplay = g
 	top_level = true     # grenades live in world space whatever gunplay hangs off
+	if g.get("feats") is Dictionary:
+		recharge_rate = float(g.feats.get("grenade_rate", 1.0))
+		reach_mult = float(g.feats.get("blast", 1.0))
 	var look: Dictionary = {}
 	if g.player and g.player.get("rig") and g.player.rig and g.player.rig.get("look") is Dictionary:
 		look = g.player.rig.look
@@ -165,7 +171,7 @@ func step(dt: float, cam: Camera3D, throw := false, cycle_now := false) -> void:
 		var dir := -cam.global_transform.basis.z
 		if not throw_along(hand + Vector3(dir.x, 0, dir.z).normalized() * 0.5, dir):
 			Sound.sfx("dry", -6.0)
-	step_pouch(pouch, dt)
+	step_pouch(pouch, dt * recharge_rate)
 	for gr in live.duplicate():
 		_step_one(gr, dt)
 	_step_fx(dt)
@@ -243,6 +249,9 @@ func _move(t, by: Vector3) -> void:
 
 func _blast(gr: Dictionary) -> void:
 	var g: Dictionary = GRENADES[gr.kind]
+	if reach_mult != 1.0:
+		g = g.duplicate()
+		g.radius = float(g.radius) * reach_mult
 	for t in _near(gr.pos, float(g.radius)):
 		var d := _flat(t, gr.pos)
 		_hurt(t, blast_damage(g, d), gr.pos)

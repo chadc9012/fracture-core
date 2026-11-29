@@ -1,6 +1,7 @@
 extends Node3D
 const Progression := preload("res://scripts/progress/progression.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
+const Feats := preload("res://scripts/progress/feats.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 ## Enemies on foot (the Dec 4 plan, phase 2): Nexus City's cyber troopers (the web game's OVERCLOCKED faction, sim.ts),
 ## five types built on the robot operator bodies so they walk, run and fight with real clips, moved by the same rules as
@@ -339,6 +340,13 @@ func _drone_body(e: Enemy) -> void:
 
 func step(dt: float) -> void:
 	since_hit += dt
+	# the hidden techniques' clocks (feats.gd): Last Stand counts seconds under a tenth of the hull
+	if gunplay and not gunplay.feats.is_empty():
+		Feats.note_tick(dt, hull / maxf(hull_max, 1.0), down <= 0.0)
+		# an unlock mid-fight is told at once, on the views' goal toast
+		if not Feats._news.is_empty():
+			for l in Feats.pending():
+				goal_done.emit(String(l))
 	spawn_guard = maxf(0.0, spawn_guard - dt)
 	hurt = maxf(0.0, hurt - dt * 3.0)
 	if down > 0.0:
@@ -347,7 +355,7 @@ func step(dt: float) -> void:
 			hull = hull_max
 			shield = shield_max
 			spawn_guard = SPAWN_GUARD
-	elif since_hit > SHIELD_DELAY and shield < shield_max:
+	elif since_hit > SHIELD_DELAY * _shield_delay() and shield < shield_max:
 		shield = minf(shield_max, shield + SHIELD_RATE * dt)
 	elif since_hit > 4.0:
 		hull = minf(hull_max, hull + 12.0 * dt)
@@ -831,6 +839,7 @@ func _hit_operator(damage: float, src := Vector3.INF, melee := false, attacker: 
 	damage *= level_damage(level)   # the hostile's level (a boss's too: it hits through here)
 	_operator_flinch(damage, src, melee)
 	since_hit = 0.0
+	Feats.note_hit_taken()          # a hit breaks a parry run and spoils a clean boss (feats.gd)
 	operator_hit.emit(damage)
 	var chest: Vector3 = player.position + Vector3(0, 1.2, 0)
 	if shield > 0.0:
@@ -856,6 +865,10 @@ func _hit_operator(damage: float, src := Vector3.INF, melee := false, attacker: 
 		deaths += 1
 		Sound.sfx("down", -2.0)
 		operator_down.emit()
+
+## Clean Slate (feats.gd) brings the shield's recharge forward
+func _shield_delay() -> float:
+	return float(gunplay.feats.get("shield_delay", 1.0)) if gunplay and gunplay.feats is Dictionary else 1.0
 
 func _on_target_killed(_t: Gunplay.Target) -> void:
 	pass

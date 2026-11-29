@@ -109,7 +109,7 @@ func _ready() -> void:
 	enemies = Enemies.new()
 	region.world().add_child(enemies)
 	enemies.setup(operator, gunplay)
-	enemies.hull_max = Enemies.HULL_MAX + Gear.hull_bonus(gear) + Progression.hull_bonus(Gear.profile_load())
+	enemies.hull_max = (Enemies.HULL_MAX + Gear.hull_bonus(gear) + Progression.hull_bonus(Gear.profile_load())) * float(enemies.gunplay.feats.get("hull", 1.0) if enemies.gunplay else 1.0)
 	enemies.hull = enemies.hull_max
 	enemies.level = Progression.level_for(int(Gear.profile_load().get("xp", 0)))
 	enemies.operator_down.connect(func(): _respawn_t = 5.0)

@@ -138,6 +138,9 @@ var sights := false
 ## aiming down sights, 0..1 (gunplay.gd eases it by the gun's handling): the camera tucks in over the shoulder and the
 ## body slows to a walk-strafe, the way an over-the-shoulder shooter aims
 var ads_blend := 0.0
+## the worn hidden class's pace (feats.gd: the Bulwark is slower, the Riftwalker quicker); set by gunplay for the
+## player's own body only
+var speed_mult := 1.0
 var _air_t := 0.0
 
 # ------------------------------------------------------------------------------------------- movement pass (Nov 28)
@@ -532,6 +535,7 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 	if crouched:
 		top = CROUCH_SPEED
 	top *= lerpf(1.0, 0.55, ads_blend)
+	top *= speed_mult
 	var target := want.normalized() * top * mag if mag > 0.02 else Vector3.ZERO
 	var rate := ACCEL if mag > 0.02 else DECEL
 	if locked > 0.0:

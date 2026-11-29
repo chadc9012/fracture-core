@@ -144,7 +144,7 @@ func _ready() -> void:
 	enemies.bot_down.connect(_on_bot_down)
 	var gear := Gear.load_save()
 	gunplay.set_loadout(Gear.loadout(gear))
-	enemies.hull_max = Enemies.HULL_MAX + Gear.hull_bonus(gear) + Progression.hull_bonus(Gear.profile_load())   # armour and level
+	enemies.hull_max = (Enemies.HULL_MAX + Gear.hull_bonus(gear) + Progression.hull_bonus(Gear.profile_load())) * float(enemies.gunplay.feats.get("hull", 1.0) if enemies.gunplay else 1.0)   # armour and level
 	enemies.hull = enemies.hull_max
 	OutfitLook.apply(operator.rig, Gear.outfit(str(gear.get("outfit", ""))))
 	# the fireteam: five bots, each holding a pylon or a conduit between fights (online: the leader's, once it is known)

@@ -14,7 +14,8 @@ extends RefCounted
 ##   when: worlds [..], hours [from, to) on the device clock (wraps midnight), weather [..] (world/weather.gd types),
 ##         near [poi id, metres], near_spot [landform, metres] (region_board / frontier_land spots: spires, islet,
 ##         arch, gorge, terraces, falls0…), alone, hull_below, hull_above (fractions), streak (kills since last hit), still
-##         (seconds stood in place), after (a scenario already cleared), chance (per second once the rest hold)
+##         (seconds stood in place), after (a scenario already cleared), story (the World Story's page the whole world must
+##         have reached, world_story.gd), chance (per second once the rest hold)
 ##   goal kinds: survive {secs, waves: [types]}, hunt {type, count, secs}, duel {type, name, hull, secs},
 ##               reach {metres, secs, then: goal}, boss {id, secs}
 
@@ -100,6 +101,17 @@ const SCENARIOS := [
 		"when": { "hull_below": 0.15, "streak": 3, "chance": 1.0 },
 		"goal": { "kind": "survive", "secs": 60.0, "waves": ["scout", "raider", "scout", "raider"] },
 		"reward": { "nex": 800, "xp": 600, "title": "Unbroken" } },
+	# the World Story's first page (world_story.gd, "I · The Tides Answer") opens these for everyone
+	{ "id": "tide-wardens", "name": "The Tide Wardens", "rank": "unique",
+		"teaser": "The rifts woke when the world fought back. Now their wardens walk the dunes at dusk, counting who is left.",
+		"when": { "worlds": ["solara"], "hours": [18, 23], "story": 1, "chance": 0.3 },
+		"goal": { "kind": "survive", "secs": 90.0, "waves": ["raider", "drone", "brute", "raider", "elite"] },
+		"reward": { "nex": 1400, "xp": 1000 } },
+	{ "id": "riftborn-herald", "name": "The Riftborn Herald", "rank": "ex",
+		"teaser": "Something answers for all the rifts at once. It has come to see which of you turned the tide.",
+		"when": { "worlds": ["crystal-badlands", "frostspire", "frostveil"], "hull_above": 0.8, "story": 1, "after": "tide-wardens", "chance": 0.25 },
+		"goal": { "kind": "boss", "id": "harbinger", "secs": 220.0 },
+		"reward": { "nex": 3200, "xp": 2400, "title": "Tidebreaker" } },
 ]
 
 static func row(id: String) -> Dictionary:
@@ -154,6 +166,8 @@ static func conditions_met(p: Dictionary, s: Dictionary, ctx: Dictionary) -> boo
 	if w.has("still") and float(ctx.get("still", 0.0)) < float(w.still):
 		return false
 	if w.has("after") and not is_done(p, String(w.after)):
+		return false
+	if w.has("story") and int(ctx.get("story", 0)) < int(w.story):
 		return false
 	if float(ctx.get("hull", 1.0)) <= 0.0:
 		return false

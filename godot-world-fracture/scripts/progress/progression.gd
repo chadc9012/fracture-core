@@ -6,6 +6,10 @@ extends RefCounted
 ## kept as a ledger, and three **daily goals** picked from the pool by the day (UTC) count the modes you play and pay a
 ## bonus once each. Pure and headless-testable: nothing here touches a scene; the views toast what `grant` returns.
 
+const Forge := preload("res://scripts/progress/forge.gd")
+const WorldStory := preload("res://scripts/progress/world_story.gd")
+const Feats := preload("res://scripts/progress/feats.gd")
+
 const XP_PER_LEVEL := 400
 const HULL_PER_LEVEL := 4.0
 const LEDGER := 20
@@ -107,6 +111,14 @@ static func grant(p: Dictionary, source: String, nex: int, xp: int, note := "", 
 	lines.append("%s+%d Nex · +%d XP" % [(note + " — ") if note != "" else "", nex, xp])
 	for g in goals:
 		lines.append("DAILY GOAL · %s — +%d Nex, +%d XP" % [String(g.label), int(g.nex), int(g.xp)])
+	# the forge's materials and blueprints (forge.gd), the World Story's share (world_story.gd), and any hidden class or
+	# technique the fight just unlocked (feats.gd) — all by the payment's source
+	for l in Forge.reward(p, source, randf(), randi()):
+		lines.append(String(l))
+	for l in WorldStory.contribute(p, source):
+		lines.append(String(l))
+	for l in Feats.pending():
+		lines.append(String(l))
 	if after > before:
 		lines.append("LEVEL %d — +%d power, +%d hull" % [after, 2 * (after - before), int(HULL_PER_LEVEL * (after - before))])
 	return { "nex": nex, "xp": xp, "level": after, "leveled": after > before, "lines": lines, "goals": goals }

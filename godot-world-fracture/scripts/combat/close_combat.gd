@@ -20,6 +20,7 @@ const Clips := preload("res://scripts/character/combat_clips.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
 const AbilityFx := preload("res://scripts/vfx/ability_fx.gd")
 const Abilities := preload("res://scripts/combat/abilities.gd")
+const Feats := preload("res://scripts/progress/feats.gd")
 
 const HEAVY_HOLD := 0.32       # seconds MELEE is held before it is a heavy
 const COMBO_GRACE := 0.35      # seconds after a swing ends that a press carries the chain on
@@ -98,6 +99,10 @@ var parries := 0
 var finishers := 0
 var dodges := 0
 var blocked := 0.0
+## the hidden class and techniques (feats.gd mods, from gunplay.feats): the guard, the dodge, the parry and the counter
+var feats: Dictionary = {}
+## dodge charges with the class (the Bulwark has none, the Riftwalker one more)
+var max_charges := 1
 
 func setup(g: Node3D) -> void:
 	gunplay = g
@@ -114,8 +119,10 @@ func _read_class() -> void:
 	kit = KITS.get(cls, KITS.goliath)
 	if abilities:
 		abilities.cls = cls
-	charges = int(kit.dodge.charges)
-	guard_max = float(kit.block.guard)
+	feats = gunplay.feats if gunplay and gunplay.feats is Dictionary else {}
+	max_charges = maxi(0, int(kit.dodge.charges) + int(feats.get("dodge", 0)))
+	charges = max_charges
+	guard_max = float(kit.block.guard) * float(feats.get("guard", 1.0))
 	guard = guard_max
 	weapon = {}
 	var save := Gear.load_save()
@@ -163,10 +170,10 @@ func step(dt: float, cam: Camera3D) -> void:
 	counter = maxf(0.0, counter - dt)
 	deflect = maxf(0.0, deflect - dt)
 	_dodge_cool = maxf(0.0, _dodge_cool - dt)
-	if _dodge_cool <= 0.0 and charges < int(kit.dodge.charges):
+	if _dodge_cool <= 0.0 and charges < max_charges:
 		charges += 1
-		if charges < int(kit.dodge.charges):
-			_dodge_cool = float(kit.dodge.cool)
+		if charges < max_charges:
+			_dodge_cool = float(kit.dodge.cool) * float(feats.get("dodge_cool", 1.0))
 	_guard_broken = maxf(0.0, _guard_broken - dt)
 	if abilities:
 		abilities.step(dt)
@@ -316,8 +323,9 @@ func _dodge(cam: Camera3D, c: Node) -> void:
 	player.dodge(dir, float(d.dist), float(d.time), float(d.iframes))
 	charges -= 1
 	if _dodge_cool <= 0.0:
-		_dodge_cool = float(d.cool)
+		_dodge_cool = float(d.cool) * float(feats.get("dodge_cool", 1.0))
 	dodges += 1
+	Feats.note_dodge(Feats.now_s())
 	if cls == "cipher" and player.rig and is_inside_tree():
 		# the blink: afterimages along the slide
 		AbilityFx.dash(get_parent(), player.rig, dir.normalized(), kit.color, null)
@@ -397,7 +405,7 @@ func _finisher_target() -> Variant:
 ## the blow lands: every foe inside the reach and the arc
 func _land() -> void:
 	var spec := _spec
-	var dmg: float = float(spec.dmg) * float(weapon.get("damage", 1.0)) * (2.0 if counter > 0.0 else 1.0) * (float(abilities.melee_mult()) if abilities else 1.0)
+	var dmg: float = float(spec.dmg) * float(weapon.get("damage", 1.0)) * (float(feats.get("counter", 2.0)) if counter > 0.0 else 1.0) * (float(abilities.melee_mult()) if abilities else 1.0) * float(feats.get("melee", 1.0))
 	var reach := float(spec.get("reach", FINISH_REACH)) + float(weapon.get("reach", 0.0)) * 0.6
 	var arc := deg_to_rad(float(spec.get("arc", 120.0))) * 0.5
 	var fwd := _fwd()
@@ -434,6 +442,11 @@ func _land() -> void:
 		deflect = float(weapon.deflect)
 	if phase == "finisher":
 		player.add_shake(0.7)
+		# Gravedigger (feats.gd): a finisher mends the hull
+		var heal := float(feats.get("finisher_heal", 0.0))
+		var r: Node = gunplay.roster if gunplay else null
+		if heal > 0.0 and landed > 0 and r and float(r.down) <= 0.0:
+			r.hull = minf(float(r.hull_max), float(r.hull) + heal)
 		var sw: Variant = weapon.get("shockwave", null)
 		if sw is Dictionary:
 			_shockwave(sw as Dictionary)
@@ -503,10 +516,12 @@ func incoming(damage: float, src: Vector3, melee: bool, attacker: Variant = null
 	if not frontal:
 		return damage
 	var b: Dictionary = kit.block
-	if _block_t <= float(b.parry):
+	if _block_t <= float(b.parry) * float(feats.get("parry_window", 1.0)):
 		# the parry: nothing through, the counter readied, a melee attacker thrown off balance
 		parries += 1
 		counter = COUNTER_S
+		Feats.note_parry()
+		guard = minf(guard_max, guard + float(feats.get("counter_guard", 0.0)))
 		Sound.sfx("parry", -2.0)
 		player.add_shake(0.2)
 		if player.rig and player.rig.action:
@@ -518,11 +533,16 @@ func incoming(damage: float, src: Vector3, melee: bool, attacker: Variant = null
 				var tg = attacker.target
 				tg.impact += 500.0
 				tg.knock += (_fwd() * 3.0)
+				# the Bulwark's parry hits back (feats.gd parry_strike)
+				var strike := float(feats.get("parry_strike", 0.0))
+				if strike > 0.0 and tg.alive() and gunplay:
+					gunplay.melee_hit(tg, strike, tg.box.get_center(), _fwd() * 2.0, 60.0, true, bool(kit.energy))
 		_block_t = 99.0
 		return 0.0
 	var stop := damage * float(b.reduce)
 	guard -= stop * float(b.drain)
 	blocked += stop
+	Feats.note_block(stop)
 	Sound.sfx("block", -4.0, 0.1)
 	if guard <= 0.0:
 		# the guard breaks: the body staggers, open for a moment
@@ -537,4 +557,8 @@ func incoming(damage: float, src: Vector3, melee: bool, attacker: Variant = null
 
 ## the read-out for the HUD: guard share, dodge charges, the chain step, the counter
 func hud() -> Dictionary:
-	return { "guard": guard / maxf(guard_max, 1.0), "charges": charges, "max_charges": int(kit.dodge.charges), "combo": combo if phase == "light" else -1, "counter": counter > 0.0, "finish": _finisher_target() != null and phase == "" }
+	return { "guard": guard / maxf(guard_max, 1.0), "charges": charges, "max_charges": max_charges, "combo": combo if phase == "light" else -1, "counter": counter > 0.0, "finish": _finisher_target() != null and phase == "" }
+
+## the Riftwalker's kill right after a dodge gives the charge back (gunplay._feat_kill)
+func refund_dodge() -> void:
+	charges = mini(max_charges, charges + 1)
