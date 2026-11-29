@@ -152,6 +152,10 @@ signal remote_hit(e: Enemy, damage: float)
 signal shot(from: Vector3, to: Vector3, team: int)
 ## the operator's team for Killbox (bots of this team never target the operator)
 var operator_team := 1
+## the operator's side treats the operator as one of its own (Fort Kessler with an enlisted soldier): a bot of
+## `operator_team` with no bot to fight turns to watch the operator but never engages them. Off by default: the base's
+## calm garrison closes in on an outsider (GHOST RECON depends on it). A fire team (meta "squad") is always an ally.
+var operator_is_ally := false
 ## which bot last hit each bot, for the kill credit
 var _last_hitter := {}
 ## Killbox rounds: downed bots stay down until revive_all()
@@ -444,6 +448,12 @@ func _step_enemy(e: Enemy, dt: float) -> void:
 	to_player.y = 0.0
 	var dist := to_player.length()
 	var foe_up := (foe == null and down <= 0.0) or (foe != null and (foe as Enemy).target.alive())
+	# a bot on the operator's own side with no bot to fight only looks at the operator — it turns to watch (Fort Kessler's
+	# GHOST RECON spots you by it; a fire team, meta "squad", doesn't stop to stare) but never engages: the garrison and a soldier's fire team stood next to an enlisted
+	# operator and shot them (Nov 28)
+	var friendly := foe == null and e.team == operator_team and (operator_is_ally or e.has_meta("squad"))
+	if friendly and e.state == State.ENGAGE:
+		e.state = State.PATROL
 	# Shroud smoke (grenades.gd): nothing sees into or out of it past SMOKE_SIGHT of its range
 	var sight := SIGHT
 	var gr: Node = gunplay.get("grenades") if gunplay else null
@@ -468,13 +478,19 @@ func _step_enemy(e: Enemy, dt: float) -> void:
 					e.beat_i = (e.beat_i + 1) % e.beat.size()
 			else:
 				move = _toward(d) * (0.8 if e.goal != null else 0.4)
-			if sees:
+			if sees and not (friendly and e.has_meta("squad")):
 				e.state = State.ALERT
 				e.timer = ALERT_BEAT
 		State.ALERT:
 			e.timer -= dt
 			_face(e, to_player)
-			if e.timer <= 0.0:
+			if e.timer <= 0.0 and friendly:
+				# it keeps watching while you are in sight, and goes back to its round when you are not
+				if sees:
+					e.timer = ALERT_BEAT
+				else:
+					e.state = State.PATROL
+			elif e.timer <= 0.0:
 				e.state = State.ENGAGE
 				e.strafe = 1.0 if _rng.randf() < 0.5 else -1.0
 		State.ENGAGE:

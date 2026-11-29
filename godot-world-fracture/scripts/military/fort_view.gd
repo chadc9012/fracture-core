@@ -31,6 +31,7 @@ const MINIGUN_RATE := 22.0
 const FortJet := preload("res://scripts/military/fort_jet.gd")
 const TankGunner := preload("res://scripts/military/tank_gunner.gd")
 const FortOps := preload("res://scripts/military/fort_ops.gd")
+const FortDuty := preload("res://scripts/military/fort_duty.gd")
 const OPS_BOARD := Vector3(GATE_X + 12.0, 0, GATE_Z + 88.0)    # the OPS board by the road outside the gate
 
 ## the wire: x -260..260, z -520..300; the gate on the south side at x = GATE_X; the road runs out to z = ROAD_END
@@ -65,6 +66,7 @@ var rides: Rides
 var air := FortJet.new()     # the apron fighters you can steal and fly
 var tank_gun := TankGunner.new()   # the drivable Goliath's turret, cannon and missile pod
 var ops := FortOps.new()           # the OPS board's scenarios (fort_ops.gd)
+var duty := FortDuty.new()         # a soldier's DUTY ROSTER at the barracks (fort_duty.gd)
 var _banner_t := 0.0
 var _mg_t := 0.0             # the Humvee minigun (_minigun): next round, spin-up, heat, overheat lockout, hits
 var _mg_spin := 0.0
@@ -165,6 +167,9 @@ func _ready() -> void:
 	_hud()
 	ops.setup(self)
 	_ops_board()
+	duty.setup(self)
+	duty.uniform()
+	_duty_board()
 	Sound.loops_stop()
 	Sound.ambience("wasteland-wind", -12.0)
 	controls.toast("FORT KESSLER · RESTRICTED MILITARY AREA")
@@ -665,6 +670,23 @@ func _gate() -> void:
 		for s3 in [-1.0, 1.0]:
 			_box(Vector3(0.6, 0.85, 3.6), c + Vector3(s3 * 7.5, 0.42, 14.0 + k3 * 4.0), concrete, true)
 
+## the DUTY ROSTER (fort_duty.gd): a green noticeboard on the first barracks' front, for soldiers of the FDI
+func _duty_board() -> void:
+	var b: Vector3 = FortDuty.BOARD
+	for s2 in [-1.0, 1.0]:
+		_box(Vector3(0.2, 2.6, 0.2), b + Vector3(s2 * 1.4, 1.3, 0), Look.flat(Color(0.3, 0.3, 0.3), 0.6, 0.6), false, world)
+	_box(Vector3(3.2, 1.8, 0.15), b + Vector3(0, 2.1, 0), Look.flat(Color(0.1, 0.2, 0.1), 0.8), true, world)
+	for face in [0.1, -0.1]:
+		var l := Label3D.new()
+		l.text = "DUTY ROSTER\nFRONTIER DEFENSE"
+		l.font_size = 64
+		l.pixel_size = 0.006
+		l.modulate = Color(0.7, 1.0, 0.6)
+		l.position = b + Vector3(0, 2.2, face)
+		if face < 0.0:
+			l.rotation.y = PI
+		world.add_child(l)
+
 ## the OPS board (fort_ops.gd): a lit noticeboard on two posts by the road, where the scenarios start
 func _ops_board() -> void:
 	for s2 in [-1.0, 1.0]:
@@ -845,12 +867,14 @@ func _reinforce(dt: float) -> void:
 		have += 1
 
 func _on_soldier_down(e: RefCounted, _by: int, by_player: bool) -> void:
-	if not by_player:
+	# a raider (the duty roster's) is fair game; only a soldier of the garrison raises the base
+	if not by_player or e.type != "soldier" or e.has_meta("squad"):
 		return
 	_raise(maxi(stars + 1, 2), "Soldier down · the base is on alert")
 
 func _on_operator_down() -> void:
 	ops.on_wasted()
+	duty.on_wasted()
 	_wasted = 3.0
 	_banner.add_theme_color_override("font_color", Color(0.85, 0.12, 0.1))
 	_banner.text = "WASTED"
@@ -1171,7 +1195,13 @@ func _process(dt: float) -> void:
 		elif Vector2(operator.position.x - OPS_BOARD.x, operator.position.z - OPS_BOARD.z).length() < 4.0:
 			prompt = "OPS BOARD"
 			if controls.take_enter():
+				if duty.active():
+					duty.end("")
 				ops.open_board()
+		elif Army.enlisted(soldier) and Vector2(operator.position.x - FortDuty.BOARD.x, operator.position.z - FortDuty.BOARD.z).length() < 4.0:
+			prompt = "DUTY ROSTER"
+			if controls.take_enter():
+				duty.open_board()
 		elif operator.position.z > ROAD_END - 15.0:
 			prompt = "LEAVE FORT KESSLER"
 			if controls.take_enter():
@@ -1182,6 +1212,7 @@ func _process(dt: float) -> void:
 			_raise(1, "Shots fired at a military installation")
 	enemies.step(dt)
 	ops.step(dt)
+	duty.step(dt)
 	if _banner_t > 0.0:
 		_banner_t -= dt
 		if _banner_t <= 0.0 and _wasted <= 0.0:
