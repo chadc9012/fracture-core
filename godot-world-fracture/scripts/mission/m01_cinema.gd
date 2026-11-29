@@ -238,7 +238,7 @@ static func stairwell(m: Node) -> Dictionary:
 ## the operator asleep in the bedroom's bed for the opening (owner, Nov 10: "have the operator wake up in bed"): the
 ## player's own build in regular clothes (the civ body), asleep on top of the covers the way GTA's sleep scenes have it
 ## (owner, Nov 28, with those frames: the old sleeper lay inside the mattress under a floating purple quilt, head through
-## the pillows). On the back on top of the covers, head on the bed's own pillow, face to the ceiling; it lies on the
+## the pillows). Curled on the right side on top of the covers, head on the bed's own pillow, face to the wall; it lies on the
 ## surface the bed actually has (`BEDS`: the Meshy bed.glb measured with tests/tools/_bed_probe.gd, Haven's platform
 ## bed, the fallback box bed). The opening cuts from them asleep to them up and standing by the bed.
 ## Hidden until the opening asks for it.
@@ -249,11 +249,15 @@ const BEDS := {
 	"platform": { "covers": 0.62, "pillow": 0.72, "pillow_z": -0.85, "pillows": false },
 	"box": { "covers": 0.81, "pillow": 0.93, "pillow_z": -0.85, "pillows": false },
 }
-## on the back, settled: arms loose at the sides, one knee a little up, the chin a little down on the pillow
-const SLEEP_POSE := { "len": 4.0, "mask": "full", "loop": true, "keys": [
-	[0.0, { "lean": 0, "head": 8, "head_turn": -35, "rt": [8, 6], "lt": [2, 4], "rk": 18, "lk": 6, "ra": [-4, -6, 4], "re": 12, "la": [-4, -6, 4], "le": 10 }],
-	[0.5, { "lean": 1, "head": 9, "head_turn": -35, "rt": [8, 6], "lt": [2, 4], "rk": 18, "lk": 6, "ra": [-4, -6, 4], "re": 13, "la": [-4, -6, 4], "le": 11 }],
-	[1.0, { "lean": 0, "head": 8, "head_turn": -35, "rt": [8, 6], "lt": [2, 4], "rk": 18, "lk": 6, "ra": [-4, -6, 4], "re": 12, "la": [-4, -6, 4], "le": 10 }]] }
+## curled on the right side (the GTA sleep): knees drawn up, the top arm over the body, the under arm folded up by the
+## face, the head tucked onto the pillow; turned to the wall, since these faces have no eyelids to close
+const SIDE_POSE := { "len": 4.0, "mask": "full", "loop": true, "keys": [
+	[0.0, { "lean": 14, "head": 16, "rt": [42, 4], "lt": [58, -22], "rk": 70, "lk": 86, "ra": [85, 10, 0], "re": 120, "la": [40, 30, 0], "le": 40 }],
+	[0.5, { "lean": 15, "head": 17, "rt": [42, 4], "lt": [58, -22], "rk": 70, "lk": 86, "ra": [85, 10, 0], "re": 120, "la": [40, 30, 0], "le": 42 }],
+	[1.0, { "lean": 14, "head": 16, "rt": [42, 4], "lt": [58, -22], "rk": 70, "lk": 86, "ra": [85, 10, 0], "re": 120, "la": [40, 30, 0], "le": 40 }]] }
+## the body's right side down onto the bed, its up to the headboard (−z), its front to the wall (−x): the rig faces +z
+## and its left is +x (tests/tools/_sleep_probe.gd)
+const SIDE_BASIS := Basis(Vector3(0, 1, 0), Vector3(0, 0, -1), Vector3(-1, 0, 0))
 
 static func bed_kind(m: Node) -> String:
 	if String(m._haven().get("bed", "")) == "bed-platform":
@@ -279,14 +283,13 @@ static func sleeper(m: Node) -> Node3D:
 		rig.anim.play("idle")
 		rig.anim.speed_scale = 0.35    # slow breathing under the pose
 	if rig.action:
-		rig.action.stance("sleep", SLEEP_POSE)
-	# on the back: the body's up to the headboard (−z), face to the ceiling; a few degrees head-up, so the head rests on
-	# the pillow while the back and legs rest on the covers
-	# (the body's line sits ~0.06 m in front of the back: measured off the rendered body; the head ~1.58 m up it)
-	var tilt := asin(clampf((float(bed.pillow) - float(bed.covers) + 0.05) / 1.58, 0.0, 0.5))
-	rig.rotation = Vector3(-PI * 0.5 + tilt, 0, 0)
+		rig.action.stance("sleep", SIDE_POSE)
+	# on the right side, a few degrees head-up so the head rests on the pillow while the hip and knees rest on the covers;
+	# the right shoulder and hip stand ~0.17 m out from the body's line, the head's centre 1.55 m up it
+	var tilt := atan2(float(bed.pillow) - float(bed.covers) - 0.06, 1.5)
+	rig.basis = SIDE_BASIS.rotated(Vector3(1, 0, 0), tilt)
 	var head_z := bed_at.z + float(bed.pillow_z)
-	rig.position = Vector3(bed_at.x + 0.25, float(bed.covers) + 0.01, head_z + 1.58 * cos(tilt))
+	rig.position = Vector3(bed_at.x + 0.15, float(bed.covers) + 0.13, head_z + 1.55 * cos(tilt))
 	if not bool(bed.pillows):
 		var pillow := MeshInstance3D.new()
 		var pm := BoxMesh.new()
@@ -296,14 +299,14 @@ static func sleeper(m: Node) -> Node3D:
 		pillow.position = Vector3(bed_at.x + 0.1, (float(bed.pillow) + float(bed.covers)) * 0.5 - 0.02, head_z)
 		holder.add_child(pillow)
 	holder.visible = false
-	var head := Vector3(bed_at.x + 0.25, float(bed.pillow) + 0.12, head_z)
+	var head := Vector3(bed_at.x + 0.15, float(bed.pillow) + 0.08, head_z)
 	holder.set_meta("head", head)
 	return holder
 
 ## where the sleeping head is, for the opening's camera
 static func sleep_head_at(m: Node) -> Vector3:
 	var bed: Dictionary = BEDS[bed_kind(m)]
-	return m.APT + Vector3(-6.4 + 0.25, float(bed.pillow) + 0.12, -2.6 + float(bed.pillow_z))
+	return m.APT + Vector3(-6.4 + 0.15, float(bed.pillow) + 0.08, -2.6 + float(bed.pillow_z))
 
 # ---------------------------------------------------------------- the shots
 
@@ -330,11 +333,34 @@ static func opening(m: Node) -> Array:
 			"title": ["APARTMENT 12-04", "NEXUS CITY RESIDENCES"], "title_at": 2.2, "title_for": 4.0,
 			"lines": ["M01X_RADIO_02"], "line_at": 1.6 },
 		# over the pillow: the alarm keeps on; then black
-		{ "dur": 4.0, "pos": [sleep_head + Vector3(1.5, 0.9, 1.1), sleep_head + Vector3(1.0, 0.62, 0.7)], "look": [sleep_head + Vector3(0, -0.05, 0.3), sleep_head], "fov": 38.0,
+		{ "dur": 4.0, "pos": [sleep_head + Vector3(2.3, 1.35, 2.1), sleep_head + Vector3(1.8, 1.05, 1.6)], "look": [sleep_head + Vector3(0, -0.25, 0.7), sleep_head + Vector3(0, -0.2, 0.5)], "fov": 40.0,
 			"sfx": [[0.4, "phone_alarm", -4.0]], "fade_out": 0.7 },
 		# up: standing by the bed, a look out at the morning
 		{ "dur": 4.5, "fade_in": 0.7,
 			"on": [[0.0, func() -> void: m._sleeping(false)]],
+			"pos": [func() -> Vector3: return _head(m) + Vector3(0.9, 0.05, 1.6), func() -> Vector3: return _head(m) + Vector3(0.6, 0.1, 1.1)],
+			"look": [func() -> Vector3: return _head(m), func() -> Vector3: return _head(m) + Vector3(-0.4, 0.2, -6.0)], "fov": 40.0 },
+	]
+
+## home (after Mission 1): SLEEP on the bed — lie down, the hours go by over the pillow, up again by the bed (the GTA
+## sleep-and-save cut). mission_01.gd `_sleep` saves after it.
+static func sleep_cycle(m: Node, until_night: bool) -> Array:
+	var c: Vector3 = m.APT
+	var head: Vector3 = sleep_head_at(m)
+	return [
+		{ "dur": 3.2, "fade_in": 0.6,
+			"on": [[0.0, func() -> void: m._cine_cam.current = true; m._sleeping(true)]],
+			"pos": [c + Vector3(-3.0, 2.1, 0.4), c + Vector3(-3.6, 1.9, -0.2)], "look": [head + Vector3(0, -0.3, 0.9), head + Vector3(0, -0.2, 0.6)], "fov": [50.0, 44.0],
+			"title": ["SLEEP", "UNTIL NIGHT" if until_night else "UNTIL MORNING"], "title_at": 0.6, "title_for": 2.2 },
+		{ "dur": 3.4, "pos": [head + Vector3(2.3, 1.35, 2.1), head + Vector3(1.8, 1.05, 1.6)], "look": [head + Vector3(0, -0.25, 0.7), head + Vector3(0, -0.2, 0.5)], "fov": 40.0,
+			"title": ["8 HOURS LATER", "NIGHT · NEXUS CITY" if until_night else "MORNING · NEXUS CITY"], "title_at": 0.8, "title_for": 2.2,
+			"sfx": [[2.4, "phone_alarm", -10.0]], "fade_out": 0.7 },
+		{ "dur": 3.2, "fade_in": 0.7,
+			"on": [[0.0, func() -> void:
+				m._sleeping(false)
+				m.op.global_position = c + Vector3(-5.4, 0.05, -1.0)
+				m.op.velocity = Vector3.ZERO
+				m.op.snap_camera(-1.25)]],
 			"pos": [func() -> Vector3: return _head(m) + Vector3(0.9, 0.05, 1.6), func() -> Vector3: return _head(m) + Vector3(0.6, 0.1, 1.1)],
 			"look": [func() -> Vector3: return _head(m), func() -> Vector3: return _head(m) + Vector3(-0.4, 0.2, -6.0)], "fov": 40.0 },
 	]
