@@ -49,6 +49,7 @@ func _apply_layout() -> void:
 		var c: Dictionary = (a as Dictionary).duplicate(true)
 		n += 1
 		c.n = n
+		c.promoted = true   # not in the owner's painting: the globe names it with its marker
 		# its places: the map's own points of interest
 		var places := []
 		for m in c.get("maps", []):

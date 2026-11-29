@@ -9,7 +9,8 @@ const Phone := preload("res://scripts/phone.gd")
 ## for each kind of place) and FAST TRAVEL, which puts you on foot at the place you picked (main.gd `_fast_travel` →
 ## arrival_view.gd `spawn_poi`), or MAP for the region's 2D map. Tap open sea or ✕ to close the panel. Air routes show
 ## only from the continent you picked. The surface is tools/planet/bake_planet.py's painting of data/planet_layout.json
-## (twenty continents over the whole planet, no lettering in the art: the names are the markers').
+## (the owner's painted continents cut from their board art and spread over the planet, each with its painted name; the
+## eight lands promoted to continents are cut from unnamed painted land and named by their markers).
 
 signal open_map(map_id: String)
 signal fast_travel(map_id: String, poi_id: String)
@@ -295,7 +296,8 @@ func _place_labels() -> void:
 			if q.intersects(rect.grow(4.0)):
 				free = false
 				break
-		lab.visible = free or c.id == selected
+		# the twelve painted continents carry their names in the owner's art: their markers name them only when picked
+		lab.visible = (free and c.get("promoted", false)) or c.id == selected
 		if lab.visible:
 			placed.append(rect)
 		b.queue_redraw()
