@@ -117,7 +117,9 @@ static func step(p: Dictionary, st: State, input: Dictionary, env: Dictionary, t
 		var surface := float(env.get("water", 0.0)) + 0.6
 		if float(p.climb) > 0.0:
 			st.vy = (ascend - descend) * float(p.climb)
-			st.y = clampf(st.y + st.vy * dt, floor_h + 1.2, surface)
+			# the surface wins over shallows (as vehicle-handling.ts: min(surface, max(floor + 1.2, y))) — clampf with the
+			# floor above the surface lifted a sub 21 m into the air over a beach (beta check, Nov 28)
+			st.y = minf(surface, maxf(floor_h + 1.2, st.y + st.vy * dt))
 		else:
 			st.y = surface
 			st.vy = 0.0

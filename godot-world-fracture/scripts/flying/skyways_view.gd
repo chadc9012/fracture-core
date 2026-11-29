@@ -126,10 +126,14 @@ var start_region := ""
 var _anchor := Vector3.ZERO     # the current frame's anchor on the unit sphere (Vector3.ZERO: no world flight)
 var _site: Dictionary = {}      # the region map built under you ({} over the open sea)
 var _world_t := 0.0
+var _deep: ColorRect           # a dived sub: the sea's colour over the view (under the HUD)
+var _deep_fog := {}            # the region's fog before the dive, put back on surfacing
+var _edge_t := 0.0          # a boat at the edge of the region's water: the warning's cooldown
 var touring := false            # left the starting region: the ring course is gone, the HUD shows where you are
 var gps: Control
 
 func _ready() -> void:
+	process_priority = 10   # after the region's weather, which rewrites the fog each frame (_underwater_look)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if craft_id == "":
 		_pick()
@@ -694,6 +698,16 @@ func _process(dt: float) -> void:
 	var before := hull.position
 	var want := before + fwd * state.speed * dt
 	want.y = state.y
+	# a shore is solid for a boat or sub: the hull stops at the water's edge instead of creeping up the beach on its
+	# throttle (a sub crawled 25 m inland at 2 m/s, beta check Nov 28); reverse or a turn takes it off again
+	if String(profile.mode) == "WATER" and region.over_water(before.x, before.z) and not region.over_water(want.x, want.z):
+		want.x = before.x
+		want.z = before.z
+		state.speed = 0.0
+		_edge_t -= dt
+		if _edge_t <= 0.0:
+			_edge_t = 6.0
+			controls.toast("Aground — reverse or turn off the shore")
 	# buildings are solid for anything below their roofs
 	var crashed := false
 	for b in _boxes:
@@ -728,8 +742,18 @@ func _process(dt: float) -> void:
 			want = hull.position
 	else:
 		var half: float = airspace_half()
-		want.x = clampf(want.x, -half, half)
-		want.z = clampf(want.z, -half, half)
+		var held := Vector2(clampf(want.x, -half, half), clampf(want.z, -half, half))
+		if held != Vector2(want.x, want.z):
+			# the edge of the region's water holds the hull like a sea wall: the way comes off (the speed read 46 m/s
+			# while a speedboat sat still in the corner, beta check Nov 28) and the helm is told to turn back
+			var moved := Vector2(held.x - hull.position.x, held.y - hull.position.z).length()
+			state.speed = signf(state.speed) * minf(absf(state.speed), moved / maxf(dt, 1e-4))
+			_edge_t -= dt
+			if _edge_t <= 0.0:
+				_edge_t = 6.0
+				controls.toast("Open sea beyond the harbour limits — turn back")
+		want.x = held.x
+		want.z = held.y
 	hull.position = want
 	hull.rotation = Vector3(state.pitch, state.yaw, state.roll)
 	if race:
@@ -764,6 +788,11 @@ func _process(dt: float) -> void:
 	if cam_pos.y > hull.position.y + cd.y + 10.0:
 		# the ground behind rises into the camera: pull in toward the craft instead of looking from the hillside
 		cam_pos = hull.position + back * cd.x * 0.4 + Vector3(0, cd.y, 0)
+	var dived: bool = String(profile.mode) == "WATER" and hull.position.y < region.water_level() - 1.0
+	if dived:
+		# a dived sub (owner, Nov 28 beta: "underwater"): the camera goes down with it, under the surface and over the bed
+		cam_pos = hull.position + back * cd.x * 0.7 + Vector3(0, 1.0, 0)
+		cam_pos.y = minf(region.water_level() - 0.5, maxf(region.terrain(cam_pos.x, cam_pos.z) + 0.8, cam_pos.y))
 	if look_dev != Vector3.ZERO:
 		# a look-dev camera (main.gd shot hook skyways:…:side): a fixed offset from the hull, looking at its middle
 		cam.position = hull.position + look_dev
@@ -786,7 +815,45 @@ func _process(dt: float) -> void:
 		line3 = "AIR RACE  P%d / %d%s   %d:%02d" % [race.place(), rows.size(), board, int(clock / 60.0), int(fmod(clock, 60.0))]
 	if touring:
 		line3 = "%s   HDG %03d %s" % [place_name().to_upper(), int(rad_to_deg(Geo.yaw_to_heading(state.yaw))), Geo.compass(Geo.yaw_to_heading(state.yaw))]
-	_hud.text = "%s\nSPD %3d m/s   ALT %4d m   HULL %d%%%s\n%s" % [String(CRAFT[craft_id].name), int(absf(state.speed)), int(maxf(0.0, alt)), int(hull_hp * 100), ("   FUEL %d%%" % int(ceil(fuel))) if from_hangar else "", line3]
+	var height := ("DEPTH %3d m" % int(ceil(region.water_level() - hull.position.y))) if dived else ("ALT %4d m" % int(maxf(0.0, alt)))
+	_hud.text = "%s\nSPD %3d m/s   %s   HULL %d%%%s\n%s" % [String(CRAFT[craft_id].name), int(absf(state.speed)), height, int(hull_hp * 100), ("   FUEL %d%%" % int(ceil(fuel))) if from_hangar else "", line3]
+	_underwater_look()
+
+## under the surface the sea closes in: a blue-green wash over the view and a short, dense fog in the sea's colour (the
+## region's weather writes its fog first each frame: this view runs after it, process_priority); surfacing puts both back
+func _underwater_look() -> void:
+	var env: Environment = region._env if region else null
+	var under: bool = cam != null and region != null and cam.global_position.y < region.water_level() - 0.05
+	if under:
+		if _deep == null:
+			_deep = ColorRect.new()
+			_deep.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			_deep.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			add_child(_deep)
+			move_child(_deep, 0)
+		var depth := clampf((region.water_level() - cam.global_position.y) / 12.0, 0.0, 1.0)
+		_deep.color = Color(0.02, 0.2, 0.26, 0.28 + depth * 0.22)
+		_deep.visible = true
+		if env:
+			if _deep_fog.is_empty():
+				_deep_fog = { "on": env.fog_enabled, "col": env.fog_light_color, "d": env.fog_density, "sky": env.fog_sky_affect }
+			env.fog_enabled = true
+			env.fog_light_color = Color(0.03, 0.22, 0.28)
+			env.fog_density = 0.045 + depth * 0.03
+			env.fog_sky_affect = 1.0
+	else:
+		if _deep:
+			_deep.visible = false
+		if env and not _deep_fog.is_empty():
+			env.fog_enabled = bool(_deep_fog.on)
+			env.fog_light_color = _deep_fog.col
+			env.fog_density = float(_deep_fog.d)
+			env.fog_sky_affect = float(_deep_fog.sky)
+			_deep_fog = {}
+
+## true while the view is under the surface (a dived sub's camera)
+func underwater() -> bool:
+	return _deep != null and _deep.visible
 
 ## the hangar aircraft's condition and tank go back to the profile (once: on the exit, a wreck, or the view closing)
 func _save_upkeep() -> void:
