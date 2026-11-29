@@ -22,7 +22,8 @@ uniform float armpit = 0.1;
 uniform int pieces = 0;
 // a crop top: the torso is bare below this height above the hip line (-1: covered)
 uniform float crop = -1.0;
-uniform float button = -9.0;      // a buttoned jacket: the shirt panel shows only above this height (formal wear, Nov 23)
+uniform float button = -9.0;
+const float COLLAR = 0.05;        // how far down the neck's foot the collar band reaches (body heights)      // a buttoned jacket: the shirt panel shows only above this height (formal wear, Nov 23)
 
 varying flat int zone;
 varying float jit;
@@ -46,7 +47,9 @@ const int PRINT2 = 26; const int PRINT = 27; const int POCKET_EDGE = 28; const i
 
 // lat: across the body; hh: height above the hip line; front / outn: the rest normal toward the front / the outside
 int part_of(float lat, float hh, float front, float outn) {
-	if (zone == 0) return SKIN;
+	// the body's skin at the foot of the neck, under the collar: its triangles come through the neckline in ragged
+	// shards (operators and NPCs pass, Nov 28), so the collar band is dressed as the torso there, all the way round
+	if (zone == 0 && !(hh > neck - COLLAR && hh > shoulder)) return SKIN;   // (in the band, on to the torso's own parts below)
 	if (zone == 1) {
 		float h = hh - floor_h;
 		if (h < 0.016) return SOLE;
@@ -150,8 +153,8 @@ void fragment() {
 	// glTF stores texture coordinates with V flipped (1 - v): undone here
 	// the body's own neck above the collar line is a ragged edge under the scanned head: character_rig.gd `_neck` draws
 	// the neck there now (owner, Nov 28: "operator necks dont show up")
-	if (zone == 0 && 1.0 - UV.y > neck - 0.012) discard;
-	if (zone >= 2 && 1.0 - UV.y > neck + 0.004) discard;     // the garment's ragged spikes up the neck: a clean collar line
+	// one collar line for skin and garment alike: the skin under it is dressed as the top (part_of), so no hole opens
+	if ((zone == 0 || zone >= 2) && 1.0 - UV.y > neck + 0.004) discard;     // the garment's ragged spikes up the neck: a clean collar line
 	int part = part_of(UV.x, 1.0 - UV.y, UV2.x, 1.0 - UV2.y);
 	vec3 c = (part == SKIN) ? skin : pal[part];
 	if (zone >= 5 && 1.0 - UV.y > 0.0 && UV2.x > 0.3) c = chest_print(c, part, UV.x, 1.0 - UV.y);

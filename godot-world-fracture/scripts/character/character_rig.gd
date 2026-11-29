@@ -151,6 +151,9 @@ func dress(outfit_id: String) -> void:
 				(mi as MeshInstance3D).material_override = Outfits.piece_material(mat, kind)
 		else:
 			(mi as MeshInstance3D).material_override = mat
+	_outfit_mat = mat
+	if neck_mesh and neck_collar:
+		neck_mesh.set_surface_override_material(0, mat)
 
 ## a head cut from one frame can carry binds to bones another frame's skeleton lacks (the Warlock frame's coat bones,
 ## Bone_0xx): those verts would stay frozen at rest while the body moves, and the engine logs an error per bind. Each
@@ -230,7 +233,7 @@ func _attach_head(body_head: int) -> void:
 			head_pts.append(p)
 		arr[Mesh.ARRAY_VERTEX] = vs
 		if not robot:
-			_trim_collar(arr, custom, src_mesh.surface_get_material(s))
+			_trim_collar(arr, custom, src_mesh.surface_get_material(s), String(look.get("body", "")) == "female")
 		if sculpt:
 			arr[Mesh.ARRAY_NORMAL] = _normals(vs, arr[Mesh.ARRAY_INDEX], arr[Mesh.ARRAY_NORMAL])
 		built.append([arr, custom, s])
@@ -270,6 +273,7 @@ func _attach_head(body_head: int) -> void:
 	att.add_child(holder)
 	var hb := HairBuilder.new()
 	hb.fit_skull(head_pts)
+	hb.back = _back_profile(skeleton.get_bone_global_rest(body_head) * holder.transform, hb.centre.y, String(look.get("head", "")))
 
 	var style := Catalog.find("hair", look.hair)
 	var hair_hex: Variant = Catalog.swatch("hairColors", look.hairColor)
@@ -366,7 +370,12 @@ func _head_material(m: Material, robot: bool) -> Material:
 		return _two_sided(d)
 	var std := m as StandardMaterial3D
 	var head_def := Catalog.head(look.body, look.head)
-	_skin_lum = float(head_def.get("skinLum", 0.2))
+	# the retint scales the swatch by each texel's brightness over the head's own skin brightness, so that brightness has to
+	# be the texture's: the catalog's skinLum (the web's numbers) was off by up to 3× for some heads, and NPCs came out
+	# chalk white, neon orange or black (operators and NPCs pass, Nov 28). Measured from the texture; the catalog's is
+	# the fallback.
+	var measured := _measured_lum(m)
+	_skin_lum = measured if measured > 0.0 else float(head_def.get("skinLum", 0.2))
 	if _skin_lum <= 0.0:
 		_skin_lum = 0.2
 	var style := Catalog.find("hair", look.hair)
@@ -386,8 +395,8 @@ func _head_material(m: Material, robot: bool) -> Material:
 	mat.set_shader_parameter("roughness_v", std.roughness)
 	mat.set_shader_parameter("skin_lum", _skin_lum)
 	if tone != null:
-		var t: Color = tone
-		mat.set_shader_parameter("skin", Vector3(t.srgb_to_linear().r, t.srgb_to_linear().g, t.srgb_to_linear().b))
+		var t: Color = _true_skin(tone).srgb_to_linear()
+		mat.set_shader_parameter("skin", Vector3(t.r, t.g, t.b))
 	var hc: Variant = Catalog.swatch("hairColors", look.hairColor)
 	var h: Color = (hc if hc != null else Color("#120f0e")).srgb_to_linear()
 	mat.set_shader_parameter("hair", Vector3(h.r, h.g, h.b))
@@ -402,7 +411,7 @@ var _tex_skin: Variant = null
 ## The scanned heads are busts that end in a scrap of the armour collar they were made with: a grey flared ring under the
 ## jaw. The old body's thick neck hid it; on the MakeHuman bodies it stood out round every neck (GTA pass, Nov 22). Its
 ## triangles go: below the jaw and behind the chin, where the head's own texture is mid grey — not skin (warm), not hair (black).
-static func _trim_collar(arr: Array, head_space: PackedFloat32Array, m: Material) -> void:
+static func _trim_collar(arr: Array, head_space: PackedFloat32Array, m: Material, beardless := false) -> void:
 	var std := m as StandardMaterial3D
 	var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
 	var uvs: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV] if arr[Mesh.ARRAY_TEX_UV] != null else PackedVector2Array()
@@ -422,10 +431,10 @@ static func _trim_collar(arr: Array, head_space: PackedFloat32Array, m: Material
 		if y < -0.004 and head_space[k * 4 + 2] < 0.04:
 			gone[k] = 1
 			continue
-		if y < 0.03 and absf(head_space[k * 4]) > 0.075:   # under the jaw and wider than it: the collar's side flaps
+		if (y < 0.03 and absf(head_space[k * 4]) > 0.075) or (y < 0.012 and absf(head_space[k * 4]) > 0.058):   # under the jaw and wider than it: the collar's side flaps
 			gone[k] = 1
 			continue
-		if y > 0.05 or head_space[k * 4 + 2] > 0.03:      # below the jaw line, and behind the chin (beards stay)
+		if y > 0.05:
 			continue
 		var uv := uvs[k]
 		var c := img.get_pixel(clampi(int(uv.x * w), 0, w - 1), clampi(int(uv.y * h), 0, h - 1))
@@ -433,6 +442,18 @@ static func _trim_collar(arr: Array, head_space: PackedFloat32Array, m: Material
 		var mn := minf(c.r, minf(c.g, c.b))
 		var sat := (mx - mn) / (mx + 1e-4)
 		var lum := 0.3 * c.r + 0.59 * c.g + 0.11 * c.b
+		# the women's heads (no beard under the chin) end in a dark leather collar trimmed in red that sits right under the
+		# jaw, where the rules below keep it as hair: anything near black or deep red under the jaw, in front (hair hangs at
+		# the sides and back), goes
+		# behind the neck, under the skull: near-black scraps of the collar and the scan's nape hanging past the neck tube
+		if y < 0.04 and head_space[k * 4 + 2] < -0.02 and lum < 0.06:
+			gone[k] = 1
+			continue
+		if beardless and y < 0.012 and head_space[k * 4 + 2] > 0.0 and absf(head_space[k * 4]) < 0.065 and ((lum < 0.075) or (c.r > c.g * 1.8 and sat > 0.45 and lum < 0.35)):
+			gone[k] = 1
+			continue
+		if head_space[k * 4 + 2] > 0.03:                  # below the jaw line, and behind the chin (beards stay)
+			continue
 		# grey cloth / plate: darker than skin, lighter than black hair, without skin's warmth; or a deep dyed red (the
 		# women's heads end in a red collar); or anything flaring out past the neck well below the jaw
 		var r := Vector2(head_space[k * 4], head_space[k * 4 + 2]).length()
@@ -444,7 +465,63 @@ static func _trim_collar(arr: Array, head_space: PackedFloat32Array, m: Material
 			keep.append(idx[t])
 			keep.append(idx[t + 1])
 			keep.append(idx[t + 2])
+	# what the cut leaves floating: slivers of the collar round the neck, stray scraps beside the ears (operators and
+	# NPCs pass, Nov 28) — any island under 2 % of the head's own skin goes
+	# and any smaller shell that lies wholly below the cheekbones (a separate collar ring round the neck, up to a tenth of
+	# the head: m-goliath's is 181 triangles)
+	var isl := _islands(keep, arr[Mesh.ARRAY_VERTEX])
+	var big := 0
+	for i: Array in isl:
+		big = maxi(big, i.size())
+	if isl.size() > 1:
+		var clean := PackedInt32Array()
+		for i: Array in isl:
+			if i.size() * 50 < big:
+				continue
+			if i.size() < big and i.size() * 10 < big:
+				var top := -INF
+				for t: int in i:
+					for j in 3:
+						top = maxf(top, head_space[keep[t * 3 + j] * 4 + 1])
+				if top < 0.06:
+					continue
+			for t: int in i:
+				clean.append(keep[t * 3])
+				clean.append(keep[t * 3 + 1])
+				clean.append(keep[t * 3 + 2])
+		keep = clean
 	arr[Mesh.ARRAY_INDEX] = keep
+
+## the triangles of a mesh in connected islands (vertices split at UV seams are welded by position): an Array of
+## Arrays of triangle numbers
+static func _islands(idx: PackedInt32Array, vs: PackedVector3Array) -> Array:
+	var weld := {}
+	var root := PackedInt32Array()
+	root.resize(vs.size())
+	for k in vs.size():
+		var key := Vector3i((vs[k] * 20000.0).round())
+		if not weld.has(key):
+			weld[key] = k
+		root[k] = weld[key]
+	var parent := {}
+	var find := func(f: Callable, a: int) -> int:
+		var r := a
+		while parent.get(r, r) != r:
+			r = parent[r]
+		return r
+	for t in range(0, idx.size(), 3):
+		var a: int = find.call(find, root[idx[t]])
+		for j in [1, 2]:
+			var b: int = find.call(find, root[idx[t + j]])
+			if a != b:
+				parent[b] = a
+	var groups := {}
+	for t in range(0, idx.size(), 3):
+		var g: int = find.call(find, root[idx[t]])
+		if not groups.has(g):
+			groups[g] = []
+		groups[g].append(t / 3)
+	return groups.values()
 
 ## The scan's hair, found by its texture (not skin-coloured) in the hair's region of the head (above the brow, over the
 ## temples, behind the ears), the flag smoothed over neighbouring vertices so its edge is a soft line, then pressed onto
@@ -515,6 +592,39 @@ static func _press_hair(arr: Array, hs: PackedFloat32Array, m: Material, skull: 
 	arr[Mesh.ARRAY_VERTEX] = vs
 	arr[Mesh.ARRAY_NORMAL] = _normals(vs, idx, arr[Mesh.ARRAY_NORMAL])
 
+## the head texture's skin brightness as the skin shader sees it (linear, the median over skin-like texels), cached per
+## texture; 0 when the image can't be read
+static var _lum_cache := {}
+static func _measured_lum(m: Material) -> float:
+	var std := m as StandardMaterial3D
+	if not std or not std.albedo_texture:
+		return 0.0
+	var key := std.albedo_texture.resource_path if std.albedo_texture.resource_path != "" else str(std.albedo_texture.get_rid())
+	if _lum_cache.has(key):
+		return _lum_cache[key]
+	var img := std.albedo_texture.get_image()
+	if not img or (img.is_compressed() and img.decompress() != OK):
+		return 0.0
+	img = img.duplicate()
+	img.resize(96, 96, Image.INTERPOLATE_BILINEAR)
+	var ls: Array[float] = []
+	for y in 96:
+		for x in 96:
+			var c := img.get_pixel(x, y).srgb_to_linear()
+			var mx := maxf(c.r, maxf(c.g, c.b))
+			var mn := minf(c.r, minf(c.g, c.b))
+			var sat := (mx - mn) / (mx + 1e-4)
+			var l := 0.3 * c.r + 0.59 * c.g + 0.11 * c.b
+			# the shader's own skin test (skin_shader.gd `k`)
+			if c.r - c.b > 0.05 and sat > 0.25 and sat < 0.78 and l > 0.035 and c.b <= c.g + 0.04:
+				ls.append(l)
+	var out := 0.0
+	if ls.size() > 50:
+		ls.sort()
+		out = ls[int(ls.size() * 0.6)]
+	_lum_cache[key] = out
+	return out
+
 static func _sample_skin(m: Material) -> Variant:
 	var std := m as StandardMaterial3D
 	if not std or not std.albedo_texture:
@@ -553,11 +663,96 @@ static func _sample_skin(m: Material) -> Variant:
 	c = c.lerp(Color(l, l, l), 0.35) * 1.1
 	return Color(minf(c.r, 1.0), minf(c.g, 1.0), minf(c.b, 1.0))
 
+## one stretch of the neck tube between rings (see _neck); `fabric` gives the vertices the outfit shader's coordinates for
+## the top just under the collar (zone 5, front / side by the ring angle)
+func _neck_tube(rings: Array, a: Vector3, up: Vector3, side: Vector3, fwd: Vector3, span: float, r: float, fabric: bool) -> Array:
+	var seg := 16
+	var vs := PackedVector3Array()
+	var ns := PackedVector3Array()
+	var bones := PackedInt32Array()
+	var wts := PackedFloat32Array()
+	var cols := PackedColorArray()
+	var uv := PackedVector2Array()
+	var uv2 := PackedVector2Array()
+	var neck_h := float(Outfits.landmarks("civ-%s-%s" % [look.get("frame", ""), look.get("body", "")]).get("neck", 0.29))
+	for ring: Array in rings:
+		# low on the neck the throat sits back and the tube is flatter front to back, so it stays inside a hood's ring
+		var low := clampf(1.0 - float(ring[0]) / 0.6, 0.0, 1.0) if not fabric else 0.0
+		var c := a + up * span * float(ring[0]) - fwd * r * 0.14 * low
+		for k in seg:
+			var ang := k * TAU / seg
+			var dir := side * cos(ang) + fwd * sin(ang) * (0.92 - 0.14 * low)
+			vs.append(c + dir * r * float(ring[1]))
+			ns.append(dir.normalized())
+			var wh := float(ring[2])
+			bones.append_array([0, 1, 0, 0])
+			wts.append_array([1.0 - wh, wh, 0.0, 0.0])
+			if fabric:
+				# zone 5 in red (zone × 20 / 255), mid jitter, no forward offset; UV = (across, 1 − height), UV2 = (front, 1 − out)
+				cols.append(Color(100.0 / 255.0, 0.5, 0.5))
+				uv.append(Vector2(cos(ang) * 0.06, 1.0 - (neck_h - 0.015)))
+				uv2.append(Vector2(sin(ang), 1.0))
+	var idx := PackedInt32Array()
+	for i in rings.size() - 1:
+		for k in seg:
+			var p0 := i * seg + k
+			var p1 := i * seg + (k + 1) % seg
+			var q0 := p0 + seg
+			var q1 := p1 + seg
+			idx.append_array([p0, q0, p1, p1, q0, q1])
+	# which way the triangles face: outward from the axis, or they are culled from the front
+	var tri_n := (vs[idx[1]] - vs[idx[0]]).cross(vs[idx[2]] - vs[idx[0]])
+	if tri_n.dot(ns[idx[0]]) < 0.0:
+		for t in range(0, idx.size(), 3):
+			var tmp := idx[t + 1]
+			idx[t + 1] = idx[t + 2]
+			idx[t + 2] = tmp
+	var arr := []
+	arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = vs
+	arr[Mesh.ARRAY_NORMAL] = ns
+	arr[Mesh.ARRAY_BONES] = bones
+	arr[Mesh.ARRAY_WEIGHTS] = wts
+	arr[Mesh.ARRAY_INDEX] = idx
+	if fabric:
+		arr[Mesh.ARRAY_COLOR] = cols
+		arr[Mesh.ARRAY_TEX_UV] = uv
+		arr[Mesh.ARRAY_TEX_UV2] = uv2
+	return arr
+
+## The body's back in the hair's space: for each 4 cm band below the head, the back surface's depth (the furthest-back
+## body vertex near the spine) — long hair lies on it (hair_builder.gd `curtain`). Cached per body and head.
+static var _back_cache := {}
+func _back_profile(hair_to_skel: Transform3D, top: float, head_id: String) -> Dictionary:
+	var key := "%s|%s|%s" % [look.get("frame", ""), look.get("body", ""), head_id]
+	if _back_cache.has(key):
+		return _back_cache[key]
+	var inv := hair_to_skel.affine_inverse()
+	var out := {}
+	for mi in _body_meshes:
+		if not is_instance_valid(mi) or String((mi as Node).name).begins_with("Piece_"):
+			continue
+		var m: Mesh = (mi as MeshInstance3D).mesh
+		if m == null:
+			continue
+		var vs: PackedVector3Array = m.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		var step := maxi(1, vs.size() / 12000)
+		for k in range(0, vs.size(), step):
+			var h := inv * vs[k]
+			if absf(h.x) > 0.05 or h.y > top - 0.08 or h.y < top - 0.6:
+				continue
+			var band := int(floor(h.y / 0.04))
+			out[band] = minf(float(out.get(band, INF)), h.z)
+	_back_cache[key] = out
+	return out
+
 ## The neck (owner, Nov 28: "Male and female operator necks dont show up, robot is fine"): the bodies' necks stop at the
 ## Head bone and the scanned heads lose their own neck stub under the jaw (_trim_collar), so between collar and chin there
 ## was a band of nothing. A skinned tube in the skin tone fills it: its foot rides the Neck bone, its top rides the Head
 ## bone and tucks up inside the skull, so it bends with a turn of the head instead of poking through the jaw.
 var neck_mesh: MeshInstance3D
+var neck_collar := false
+var _outfit_mat: ShaderMaterial
 func _neck(head_b: int) -> void:
 	var neck_b := _bone(skeleton, "Neck")
 	if neck_b < 0:
@@ -577,50 +772,16 @@ func _neck(head_b: int) -> void:
 	var female := String(look.get("body", "male")) == "female"
 	var r := span * (0.66 if female else 0.78)
 	# rings: [height along the neck in spans, radius × r, weight on the Head bone]
-	# the foot flares down under the collar (it covers the body's ragged neck edge there), the top tapers inside the skull
-	var rings := [[-1.1, 1.62, 0.0], [-0.55, 1.3, 0.0], [0.0, 1.1, 0.0], [0.5, 1.0, 0.0], [1.0, 0.96, 0.55], [1.55, 0.88, 1.0], [2.0, 0.66, 1.0]]
-	var seg := 16
-	var vs := PackedVector3Array()
-	var ns := PackedVector3Array()
-	var bones := PackedInt32Array()
-	var wts := PackedFloat32Array()
-	for ring: Array in rings:
-		var c := a + up * span * float(ring[0])
-		for k in seg:
-			var ang := k * TAU / seg
-			var dir := side * cos(ang) + fwd * sin(ang) * 0.92
-			vs.append(c + dir * r * float(ring[1]))
-			ns.append(dir.normalized())
-			var wh := float(ring[2])
-			bones.append_array([0, 1, 0, 0])
-			wts.append_array([1.0 - wh, wh, 0.0, 0.0])
-	var idx := PackedInt32Array()
-	for i in rings.size() - 1:
-		for k in seg:
-			var p0 := i * seg + k
-			var p1 := i * seg + (k + 1) % seg
-			var q0 := p0 + seg
-			var q1 := p1 + seg
-			idx.append_array([p0, q0, p1, p1, q0, q1])
-	var arr := []
-	arr.resize(Mesh.ARRAY_MAX)
-	arr[Mesh.ARRAY_VERTEX] = vs
-	arr[Mesh.ARRAY_NORMAL] = ns
-	arr[Mesh.ARRAY_BONES] = bones
-	arr[Mesh.ARRAY_WEIGHTS] = wts
-	arr[Mesh.ARRAY_INDEX] = idx
+	# The foot flares out under the collar and fills the body's open neckline; it is a surface of its own that wears the
+	# outfit's fabric (dress() gives it the body's outfit material, its vertices say "the top, just under the collar"), so
+	# it reads as the neckline's rim. In skin it came out through every collar as a pale bib (operators and NPCs pass,
+	# Nov 28). The neck above it is skin and tapers up inside the skull.
+	var collar := [[-1.1, 1.62, 0.0], [-0.55, 1.3, 0.0], [-0.3, 1.16, 0.0]]
+	var bare := [[-0.3, 1.16, 0.0], [0.0, 1.1, 0.0], [0.5, 1.0, 0.0], [1.0, 0.96, 0.55], [1.55, 0.88, 1.0], [2.0, 0.66, 1.0]]
 	var m := ArrayMesh.new()
-	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-	# which way the triangles face: outward from the axis, or they are culled from the front
-	var tri_n := (vs[idx[1]] - vs[idx[0]]).cross(vs[idx[2]] - vs[idx[0]])
-	if tri_n.dot(ns[idx[0]]) < 0.0:
-		for t in range(0, idx.size(), 3):
-			var tmp := idx[t + 1]
-			idx[t + 1] = idx[t + 2]
-			idx[t + 2] = tmp
-		arr[Mesh.ARRAY_INDEX] = idx
-		m = ArrayMesh.new()
-		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	for part in 2:
+		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _neck_tube(collar if part == 0 else bare, a, up, side, fwd, span, r, part == 0))
+	neck_collar = true
 	var sk := Skin.new()
 	sk.add_bind(neck_b, rn.affine_inverse())
 	sk.add_bind(head_b, rh.affine_inverse())
@@ -630,24 +791,42 @@ func _neck(head_b: int) -> void:
 	neck_mesh.skin = sk
 	var mat := StandardMaterial3D.new()
 	# between the body's skin tone and the face's own (the scan's skin), so the neck joins both
+	# a chosen skin tone is what the face is retinted to, so the neck takes it; a head left as modelled, its own skin
 	var tone := _scalp_tone()
-	if _tex_skin != null:
-		tone = tone.lerp(_tex_skin, 0.5)
-	tone = tone.darkened(0.08)
+	if _tex_skin != null and Catalog.swatch("skin", look.skin) == null:
+		tone = tone.lerp(_tex_skin, 0.75)
+	# _sample_skin greys the face's colour for the arms' sake; the neck sits against the face itself, so it takes some
+	# of that warmth back (it read mauve beside the women's faces), a little darker in the jaw's shadow
+	tone = Color.from_hsv(tone.h, minf(tone.s * 1.3, 1.0), tone.v * 0.94)
 	mat.albedo_color = tone
 	mat.roughness = 0.55
 	mat.metallic_specular = 0.4
 	mat.backlight_enabled = true
 	mat.backlight = tone * 0.3
-	neck_mesh.material_override = mat
+	neck_mesh.set_surface_override_material(0, _outfit_mat if _outfit_mat else mat)
+	neck_mesh.set_surface_override_material(1, mat)
 	skeleton.add_child(neck_mesh)
 	neck_mesh.skeleton = neck_mesh.get_path_to(skeleton)
+
+## A skin swatch as a surface colour. The swatches are how skin should look on screen, and used straight as albedo they
+## were far too bright and too saturated once lit: porcelain is 0.71 linear, brighter than paper; the scanned heads'
+## own skin is 0.22–0.36. NPCs came out chalk white, neon orange or flat black (operators and NPCs pass, Nov 28). So the
+## brightness is mapped onto real skin albedo (≈0.08 very dark … 0.4 very light: darker read as flat black) and the colour toned down by a fifth.
+static func _true_skin(c: Color) -> Color:
+	var lin := c.srgb_to_linear()
+	var l := 0.3 * lin.r + 0.59 * lin.g + 0.11 * lin.b
+	if l <= 1e-4:
+		return c
+	var target := 0.06 + 0.45 * pow(l, 0.9)     # deep 0.08 · tan 0.18 · fair 0.32 · porcelain 0.39
+	var out := lin * (target / l)
+	out = out.lerp(Color(target, target, target), 0.2)
+	return Color(clampf(out.r, 0.0, 1.0), clampf(out.g, 0.0, 1.0), clampf(out.b, 0.0, 1.0)).linear_to_srgb()
 
 ## a bare scalp's colour: the chosen skin tone, the head's own skin, or a warm tone at its skin brightness
 func _scalp_tone() -> Color:
 	var tone: Variant = Catalog.swatch("skin", look.skin)
 	if tone != null:
-		return tone
+		return _true_skin(tone)
 	if _tex_skin != null:
 		return _tex_skin
 	return Color(_skin_lum * 1.9, _skin_lum * 1.35, _skin_lum * 1.05).linear_to_srgb()

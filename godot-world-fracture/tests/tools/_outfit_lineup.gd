@@ -31,6 +31,9 @@ func _ready() -> void:
 		m.position = Vector3((i - (ids.size() - 1) * 0.5) * 0.95, 0, 0)
 		m.build(lk)
 		m.cam_yaw = PI
+		if OS.has_environment("NONECK"):      # look-dev: without character_rig's neck tube
+			for h in m.find_children("Neck", "MeshInstance3D", true, false):
+				(h as Node3D).visible = false
 		if OS.has_environment("NOHEAD"):      # look-dev: the body's own neck, with the head hidden
 			for h in m.find_children("Head", "MeshInstance3D", true, false):
 				(h as Node3D).visible = false

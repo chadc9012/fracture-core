@@ -12,6 +12,9 @@ var centre := Vector3(0, 0.09, -0.005)
 var radii := Vector3(0.085, 0.11, 0.1)
 var az_front := 0.1
 var az_back := 0.1
+## the wearer's back below the head, in this space: 4 cm band (floor(y / 0.04)) → the back surface's z (character_rig.gd
+## `_back_profile`); empty when unknown
+var back := {}
 
 # geometry accumulator
 var _v := PackedVector3Array()
@@ -320,12 +323,30 @@ func curtain(length: float, waves: float, span: float, side: int, seed: float) -
 		var n := outward(top)
 		n.y = 0
 		n = n.normalized()
+		# past the jaw the hair lies over the shoulders onto the back: below the head every strand is drawn onto the upper
+		# back (sides back behind the shoulders, the back forward off the skull's curve) and a little closer together. Falling straight down, it hung off the head as a stiff square
+		# board, through the shoulders and out past the back (operators and NPCs pass, Nov 28)
 		var pts: Array[Vector3] = []
-		for i in 7:
-			var t := i / 6.0
+		for i in 9:
+			var t := i / 8.0
 			var wave := sin(t * PI * 2.2 + j) * 0.012 * waves * t if waves != 0.0 else 0.0
-			pts.append(top + n * (0.008 + t * 0.03 + wave) + Vector3(0, -length * t, 0))
+			var p := top + n * (0.008 + t * 0.022 + wave) + Vector3(0, -length * t, 0)
+			var drop := maxf(0.0, top.y - p.y - 0.07)
+			var w := smoothstep(0.0, 0.1, drop)
+			p.x = lerpf(p.x, p.x * 0.78, w)
+			var bz := back_at(p.y)
+			if not is_nan(bz):
+				p.z = lerpf(p.z, bz - 0.014 - 0.01 * absf(p.x) / 0.1, w)   # on the back, not standing off it
+			pts.append(p)
 		strand(pts, 0.011, seed + j, 0.007)
+
+## the back's depth at a height (see `back`), NAN when it isn't known there
+func back_at(y: float) -> float:
+	var b := int(floor(y / 0.04))
+	for d in [0, 1, -1, 2, -2]:
+		if back.has(b + d):
+			return float(back[b + d])
+	return NAN
 
 func tufts(count: int, length: float, radius: float, seed: float, spiky: bool, curl: bool) -> void:
 	var rs := roots(count, seed)

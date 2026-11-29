@@ -68,7 +68,9 @@ static func _marking(m: Dictionary) -> String:
 			var colour := "vec3(0.55, 0.06, 0.04)" if m.id == "paint-warstripes" else ("vec3(0.85, 0.84, 0.8)" if m.id == "paint-cheekbars" else "vec3(0.03, 0.03, 0.035)")
 			return "\t{ float a = %s * (0.85 + 0.15 * wf_hash(floor(q * 600.0))); col = mix(col, %s * (0.7 + 0.3 * l / max(skin_lum, 0.02)), a * 0.92); }\n" % [a, colour]
 		"freckle":
-			return "\t{ float a = %s; float h = wf_hash(floor(q * 520.0)); float spot = step(0.78, h) * a; col = mix(col, c * vec3(0.62, 0.5, 0.42), spot * 0.8); }\n" % a
+			# soft round spots of a few sizes, each a little off its cell's centre; the old square-cell flecks read as
+			# pixel blocks on every freckled face (operators and NPCs pass, Nov 28)
+			return "\t{ float a = %s; vec3 g = q * 330.0; vec3 cell = floor(g); float h = wf_hash(cell); vec3 o = vec3(wf_hash(cell + 7.1), wf_hash(cell + 3.3), wf_hash(cell + 5.9)) * 0.5 + 0.25; float d = length(g - cell - o); float rad = 0.14 + 0.16 * wf_hash(cell + 1.7); float spot = step(0.72, h) * (1.0 - smoothstep(rad * 0.5, rad, d)) * a; col = mix(col, col * vec3(0.7, 0.58, 0.5), spot * 0.7); }\n" % a
 	return ""
 
 ## hair_mode: 0 keep the cut head's hair, 1 bald (scalp hair to skin), 2 recolour/cut it for a built style
