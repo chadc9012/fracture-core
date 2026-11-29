@@ -295,7 +295,7 @@ func _process(dt: float) -> void:
 		if npcs.busy:
 			operator.step(dt, Vector2.ZERO, Vector2.ZERO, false, false)
 			return
-	operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint)
+	operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
 	if not _look.is_empty():
 		cam.position = _look[0]
 		cam.look_at(_look[1])

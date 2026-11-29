@@ -136,6 +136,222 @@ var sights := false
 var ads_blend := 0.0
 var _air_t := 0.0
 
+# ------------------------------------------------------------------------------------------- movement pass (Nov 28)
+## The owner, Nov 28: "lets work on combat and movement" (movement here; combat stays with the combat session). The
+## operator's own body (`parkour`, set by attach_camera — walkers and bots sharing this mover skip all of it) stands on
+## box tops, crouches, slides out of a sprint, vaults low cover and climbs onto ledges:
+##   crouch   the crouch input held / toggled: CROUCH_SPEED, the camera and the body lowered, `aim_y()` low so a waist-high
+##            box hides the operator from enemy fire (enemies.gd aims at `aim_y`)
+##   slide    crouch pressed at a run: SLIDE_T seconds carried along the run's line, steering a little, ending in a crouch
+##   vault    JUMP (or a sprint) into a box whose top is STEP..VAULT_MAX above the feet and no deeper than VAULT_DEPTH, with
+##            ground to land on beyond: over it in VAULT_T, a hand on the top
+##   mantle   JUMP into a box whose top is up to MANTLE_MAX above the feet (or a ledge met in the air up to LEDGE_AIR above
+##            them) with room to stand on top: hauled up onto it in MANTLE_T
+## Every rule reads the same obstacle boxes the mover slides around; nothing here is a physics body.
+const CROUCH_SPEED := 1.75
+const SLIDE_T := 0.85
+const SLIDE_BOOST := 1.12
+const VAULT_MAX := 1.3
+const VAULT_DEPTH := 1.7
+const VAULT_T := 0.5
+const MANTLE_MAX := 2.35
+const LEDGE_AIR := 1.85
+const MANTLE_T := 0.78
+const REACH := 0.55          # how far past the body's edge a ledge is felt for
+const HEADROOM := 1.7        # clear height needed to stand on a top
+var parkour := false
+var crouched := false
+var slide_t := 0.0
+var _slide_dir := Vector3.ZERO
+var _slide_v := 0.0
+var _crouch_was := false
+var _crouch_k := 0.0         # 0 standing .. 1 crouched, eased (camera and aim height)
+## a vault or a mantle in progress: "" when none
+var traverse := ""
+var _tr_t := 0.0
+var _tr_len := 1.0
+var _tr_from := Vector3.ZERO
+var _tr_to := Vector3.ZERO
+var _tr_peak := 0.0
+var _tr_exit := 0.0          # flat speed carried on after it
+## the boxes within NEAR_R of the body, gathered once a frame (the street holds ~1,000; every parkour check reads these)
+const NEAR_R := 4.5
+var _near: Array[AABB] = []
+var _near_at := Vector3.INF
+
+func _gather_near() -> void:
+	_near.clear()
+	_near_at = position
+	var x0 := position.x - NEAR_R
+	var x1 := position.x + NEAR_R
+	var z0 := position.z - NEAR_R
+	var z1 := position.z + NEAR_R
+	for box in obstacles:
+		if box.end.x < x0 or box.position.x > x1 or box.end.z < z0 or box.position.z > z1:
+			continue
+		_near.append(box)
+
+## the boxes to test around (x, z): the frame's near list when (x, z) is inside it, else every box
+func _boxes_near(x: float, z: float) -> Array[AABB]:
+	if _near_at != Vector3.INF and absf(x - _near_at.x) < NEAR_R - 1.0 and absf(z - _near_at.z) < NEAR_R - 1.0:
+		return _near
+	return obstacles
+
+## where an enemy aims and looks for the body: the chest standing, lower crouched, lower still sliding
+func aim_y() -> float:
+	if slide_t > 0.0:
+		return 0.5
+	return lerpf(1.1, 0.62, _crouch_k)
+
+func sliding() -> bool:
+	return slide_t > 0.0
+
+func traversing() -> bool:
+	return traverse != ""
+
+## the floor under (x, z) for a body whose feet are at `y`: the scene's ground, or the top of a box the feet are on
+## (a crate, a car roof, a ledge climbed onto) when that top is within a step of the feet. Only the operator's body uses
+## box tops; everyone else walks the ground as before.
+func floor_at(x: float, z: float, y: float) -> float:
+	var g := ground_at.call(x, z) as float
+	if not parkour:
+		return g
+	var m := RADIUS * 0.5
+	for box in _boxes_near(x, z):
+		var top := box.end.y
+		if top <= g or top > y + STEP + 0.02:
+			continue
+		if x < box.position.x - m or x > box.end.x + m or z < box.position.z - m or z > box.end.z + m:
+			continue
+		g = top
+	return g
+
+## the first box face ahead along `dir` that a body at feet height `y` meets within REACH of its edge: the box, its top
+## above the feet, the point on the face and how deep the box runs along `dir` from there. Empty when nothing is there.
+func _ledge_ahead(dir: Vector3, y: float) -> Dictionary:
+	var o := Vector2(position.x, position.z)
+	var d := Vector2(dir.x, dir.z).normalized()
+	var reach := RADIUS + REACH
+	var best := {}
+	var best_t := INF
+	for box in _boxes_near(position.x, position.z):
+		var rise := box.end.y - y
+		if rise <= STEP or rise > MANTLE_MAX + 0.6 or box.position.y > y + 1.0:
+			continue
+		# the flat ray from the body's centre into the box's footprint (slab test)
+		var t0 := -INF
+		var t1 := INF
+		var ok := true
+		for ax in 2:
+			var oa := o.x if ax == 0 else o.y
+			var da := d.x if ax == 0 else d.y
+			var lo := box.position.x if ax == 0 else box.position.z
+			var hi := box.end.x if ax == 0 else box.end.z
+			if absf(da) < 1e-5:
+				if oa < lo or oa > hi:
+					ok = false
+					break
+			else:
+				var a := (lo - oa) / da
+				var b := (hi - oa) / da
+				t0 = maxf(t0, minf(a, b))
+				t1 = minf(t1, maxf(a, b))
+		if not ok or t1 < maxf(t0, 0.0) or t0 > reach or t0 < -0.05:
+			continue
+		if t0 < best_t:
+			best_t = t0
+			best = { "box": box, "rise": rise, "t": maxf(t0, 0.0), "depth": t1 - maxf(t0, 0.0) }
+	return best
+
+## no box overlaps the upright body standing with feet at `p` (from a little above the feet up to HEADROOM)
+func _room_at(p: Vector3) -> bool:
+	if p.x < bounds.position.x + RADIUS or p.x > bounds.end.x - RADIUS or p.z < bounds.position.y + RADIUS or p.z > bounds.end.y - RADIUS:
+		return false
+	var r := RADIUS * 0.8
+	for box in _boxes_near(p.x, p.z):
+		if box.end.y <= p.y + STEP or box.position.y >= p.y + HEADROOM:
+			continue
+		if p.x > box.position.x - r and p.x < box.end.x + r and p.z > box.position.z - r and p.z < box.end.z + r:
+			return false
+	return true
+
+## a vault or a mantle off the box ahead, if one fits: true when it started
+func _try_traverse(dir: Vector3, airborne: bool, auto := false) -> bool:
+	if not parkour or traversing() or dir.length() < 0.1:
+		return false
+	dir = Vector3(dir.x, 0, dir.z).normalized()
+	var l := _ledge_ahead(dir, position.y)
+	if l.is_empty():
+		return false
+	var box: AABB = l.box
+	var rise := float(l.rise)
+	var face := position + dir * float(l.t)
+	# over it: a low box, shallow enough to clear, ground beyond within a metre and a half of the feet
+	if not airborne and rise <= VAULT_MAX and float(l.depth) <= VAULT_DEPTH:
+		var land := face + dir * (float(l.depth) + RADIUS + 0.35)
+		land.y = ground_at.call(land.x, land.z) as float
+		land.y = floor_at(land.x, land.z, land.y)
+		if absf(land.y - position.y) <= 1.5 and _room_at(land):
+			_start_traverse("vault", land, box.end.y + 0.3, VAULT_T, maxf(Vector2(velocity.x, velocity.z).length(), RUN * 0.8))
+			return true
+	if auto:
+		return false
+	# onto it: the top in reach (from the ground, or met in the air), standing room on it
+	var reach := LEDGE_AIR if airborne else MANTLE_MAX
+	if rise <= reach and rise > (0.6 if airborne else STEP):
+		var on := face + dir * minf(maxf(float(l.depth) * 0.5, 0.0), RADIUS + 0.3)
+		on.y = box.end.y
+		if float(l.depth) >= RADIUS * 1.2 and _room_at(on):
+			_start_traverse("mantle", on, box.end.y, MANTLE_T * clampf(rise / MANTLE_MAX, 0.65, 1.0), 0.0)
+			return true
+	return false
+
+func _start_traverse(kind: String, to: Vector3, peak: float, seconds: float, exit_speed: float) -> void:
+	traverse = kind
+	_tr_t = 0.0
+	_tr_len = seconds
+	_tr_from = position
+	_tr_to = to
+	_tr_peak = peak
+	_tr_exit = exit_speed
+	slide_t = 0.0
+	grounded = false
+	y_vel = 0.0
+	heading = atan2(to.x - position.x, to.z - position.z)
+	if rig and rig.has_method("act"):
+		rig.act(kind, seconds)
+	if cam:
+		Sound.sfx("jump", -12.0, 0.1)
+
+func _step_traverse(dt: float) -> void:
+	_tr_t += dt
+	var u := clampf(_tr_t / maxf(_tr_len, 0.01), 0.0, 1.0)
+	var p := Vector3.ZERO
+	if traverse == "vault":
+		# across in one smooth pass, an arc over the top
+		var s := u * u * (3.0 - 2.0 * u)
+		p = _tr_from.lerp(_tr_to, s)
+		var base := lerpf(_tr_from.y, _tr_to.y, s)
+		var top := maxf(_tr_peak, maxf(_tr_from.y, _tr_to.y))
+		p.y = base + (top - base) * sin(u * PI)
+	else:
+		# hauled up first (the hands on the edge), then the body steps in over the top
+		var up := clampf(u / 0.62, 0.0, 1.0)
+		var over := clampf((u - 0.35) / 0.65, 0.0, 1.0)
+		p = _tr_from.lerp(_tr_to, over * over * (3.0 - 2.0 * over))
+		p.y = lerpf(_tr_from.y, _tr_to.y, 1.0 - (1.0 - up) * (1.0 - up))
+	velocity = (p - position) / maxf(dt, 1e-3)
+	position = p
+	if u >= 1.0:
+		var dir := Vector3(_tr_to.x - _tr_from.x, 0, _tr_to.z - _tr_from.z).normalized()
+		traverse = ""
+		position = _tr_to
+		grounded = true
+		y_vel = 0.0
+		velocity = dir * _tr_exit
+		if cam:
+			Sound.sfx("land", -12.0)
+
 func dodge(dir: Vector3, dist: float, seconds: float, inv: float) -> void:
 	dir.y = 0.0
 	if dir.length() < 0.1:
@@ -180,11 +396,15 @@ func build(look: Dictionary = {}) -> void:
 
 func attach_camera(c: Camera3D) -> void:
 	cam = c
+	parkour = true
 	cam_yaw = heading + PI    # behind the body
 	_place_camera(1.0)
 
-## `move`: x right / y forward on the screen, relative to the camera; `look`: drag in px
-func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool) -> void:
+## `move`: x right / y forward on the screen, relative to the camera; `look`: drag in px; `crouch` the crouch input
+## (held or toggled by the controls — touch_controls.gd `crouch`)
+func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, crouch := false) -> void:
+	if parkour:
+		_gather_near()
 	# look
 	var sens := Settings.sensitivity()
 	cam_yaw -= look.x * 0.0045 * sens
@@ -194,7 +414,26 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool) -> 
 	var right := Vector3(cos(cam_yaw), 0, -sin(cam_yaw))
 	var want := (fwd * move.y + right * move.x)
 	var mag := minf(want.length(), 1.0)
+	# crouch (movement pass): a press at a run starts a slide; a sprint stands the body back up
+	var crouch_edge := crouch and not _crouch_was
+	_crouch_was = crouch
+	if parkour:
+		var run_speed := Vector2(velocity.x, velocity.z).length()
+		if crouch_edge and grounded and slide_t <= 0.0 and not traversing() and locked <= 0.0 and dodge_t <= 0.0 and run_speed > RUN * 0.9:
+			slide_t = SLIDE_T
+			_slide_dir = Vector3(velocity.x, 0, velocity.z).normalized()
+			_slide_v = maxf(run_speed * SLIDE_BOOST, SPRINT)
+			if rig and rig.has_method("act"):
+				rig.act("slide", SLIDE_T)
+			if cam:
+				Sound.sfx("land", -10.0, 0.1)
+		crouched = crouch and grounded and not (sprint and mag > 0.6 and slide_t <= 0.0)
+	else:
+		crouched = false
+	_crouch_k = move_toward(_crouch_k, 1.0 if (crouched or slide_t > 0.0) else 0.0, dt * 6.0)
 	var top := (SPRINT if sprint and ads_blend < 0.5 else RUN) if mag > 0.6 else WALK
+	if crouched:
+		top = CROUCH_SPEED
 	top *= lerpf(1.0, 0.55, ads_blend)
 	var target := want.normalized() * top * mag if mag > 0.02 else Vector3.ZERO
 	var rate := ACCEL if mag > 0.02 else DECEL
@@ -212,6 +451,18 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool) -> 
 		var k := clampf(dodge_t / maxf(dodge_len, 0.01), 0.0, 1.0)
 		flat = dodge_dir * dodge_speed * (0.55 + 0.9 * k)
 		jump = false
+		slide_t = 0.0
+	elif slide_t > 0.0:
+		# the slide carries the run's speed down its line, steering only a little, and fades into the crouch; a jump
+		# springs out of it at that speed
+		slide_t = maxf(0.0, slide_t - dt)
+		if mag > 0.02:
+			_slide_dir = _slide_dir.lerp(want.normalized(), minf(1.0, 1.4 * dt)).normalized()
+		flat = _slide_dir * _slide_v * (0.35 + 0.65 * slide_t / SLIDE_T)
+		if jump:
+			slide_t = 0.0
+			if rig and rig.action and rig.action.current() == "slide":
+				rig.action.stop()
 	if knock_v.length() > 0.05:
 		flat += knock_v
 		knock_v = knock_v.move_toward(Vector3.ZERO, 14.0 * dt)
@@ -221,6 +472,8 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool) -> 
 		# in a fight the body faces where the camera looks and strafes, the way a shooter plays; it no longer turns to
 		# face the camera when the stick pulls back
 		heading = lerp_angle(heading, cam_yaw + PI, minf(1.0, TURN * dt))
+	elif slide_t > 0.0:
+		heading = lerp_angle(heading, atan2(_slide_dir.x, _slide_dir.z), minf(1.0, TURN * dt))
 	elif mag > 0.02:
 		var want_heading := atan2(want.x, want.z)
 		heading = lerp_angle(heading, want_heading, minf(1.0, TURN * dt))
@@ -232,8 +485,26 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool) -> 
 		_animate(GRAPPLE_V, true)
 		_place_camera(dt)
 		return
+	# a vault or a mantle carries the body on its own path until it lands
+	if parkour and not traversing() and locked <= 0.0 and dodge_t <= 0.0:
+		var ahead := want.normalized() if mag > 0.1 else Vector3(sin(heading), 0, cos(heading))
+		if grounded and jump and _try_traverse(ahead, false):
+			jump = false
+		elif grounded and sprint and mag > 0.6 and slide_t <= 0.0 and _try_traverse(ahead, false, true):
+			pass   # a sprint into low cover goes over it
+		elif not grounded and mag > 0.5 and y_vel < 3.0 and _try_traverse(ahead, true):
+			pass   # a ledge met in the air is caught and climbed
+	if traversing():
+		_step_traverse(dt)
+		if rig:
+			rig.rotation.y = heading
+			rig.rotation.x = 0.0
+			rig.rotation.z = 0.0
+		_animate(RUN, false)
+		_place_camera(dt)
+		return
 	# vertical
-	var gy := ground_at.call(position.x, position.z) as float
+	var gy := floor_at(position.x, position.z, position.y)
 	var was_grounded := grounded
 	if grounded and jump:
 		y_vel = JUMP_V
@@ -256,10 +527,12 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool) -> 
 	var nx := position.x + flat.x * dt
 	var nz := position.z + flat.z * dt
 	var p := _slide(Vector2(nx, nz), Vector2(position.x, position.z), ny)
+	if slide_t > 0.0 and (p - Vector2(position.x, position.z)).length() < flat.length() * dt * 0.3:
+		slide_t = 0.0   # slid into something: the slide ends there
 	nx = p.x
 	nz = p.y
 	# a kerb or a low ledge is stepped onto; a drop is just a fall
-	var g2 := ground_at.call(nx, nz) as float
+	var g2 := floor_at(nx, nz, ny)
 	if grounded and g2 > ny and g2 - ny <= STEP:
 		ny = g2
 	elif grounded and g2 < ny - 0.02:
@@ -382,7 +655,13 @@ func _animate(speed: float, sprint: bool) -> void:
 	if rig.action:
 		# the held pose under the moves: the guard, the gun at the ready (or at the sights) in a fight, the sprint lean
 		var want := ""
-		if guard:
+		var aiming := armed_pose and (sights or combat_hold > 0.0)
+		if crouched and not guard:
+			if speed > 0.3:
+				want = "crouch_aim_walk" if aiming else "crouch_walk"
+			else:
+				want = "crouch_aim" if aiming else "crouch"
+		elif guard:
 			want = "block"
 		elif armed_pose and sights:
 			want = "aim_sights"
@@ -415,7 +694,7 @@ func _animate(speed: float, sprint: bool) -> void:
 func _place_camera(dt: float) -> void:
 	if not cam:
 		return
-	var pivot := position + cam_pivot
+	var pivot := position + cam_pivot - Vector3(0, 0.5 * _crouch_k, 0)
 	var pitch := clampf(cam_pitch + recoil, -0.9, 0.6)
 	var back := Vector3(sin(cam_yaw) * cos(pitch), -sin(pitch), cos(cam_yaw) * cos(pitch))
 	var side := Vector3(cos(cam_yaw), 0, -sin(cam_yaw)) * CAM_SIDE

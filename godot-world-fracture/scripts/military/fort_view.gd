@@ -1139,7 +1139,7 @@ func _process(dt: float) -> void:
 				gunplay.set_holstered(false)
 				controls.set_armed(true)
 	else:
-		operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint)
+		operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
 		if controls.take_next():
 			gunplay.next_weapon()
 		gunplay.step(dt, cam, controls.fire, controls.take_reload(), Vector2(operator.velocity.x, operator.velocity.z).length())

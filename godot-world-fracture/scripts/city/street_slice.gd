@@ -847,7 +847,7 @@ func _process(dt: float) -> void:
 			# in a conversation: the operator stands still and nothing else takes input
 			operator.step(minf(dt, 0.05), Vector2.ZERO, Vector2.ZERO, false, false)
 			return
-	operator.step(minf(dt, 0.05), controls.move, controls.take_look(), controls.take_jump(), controls.sprint)
+	operator.step(minf(dt, 0.05), controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
 	if not _look_pts.is_empty():
 		cam.position = _look_pts[0]
 		cam.look_at(_look_pts[1])

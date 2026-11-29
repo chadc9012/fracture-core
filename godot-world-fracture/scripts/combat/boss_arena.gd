@@ -168,7 +168,7 @@ func _process(dt: float) -> void:
 		if _respawn_t <= 0.0:
 			operator.position = region.stand_point()
 			operator.velocity = Vector3.ZERO
-	operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint)
+	operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
 	if controls.take_next():
 		gunplay.next_weapon()
 	gunplay.step(dt, region.camera(), controls.fire, controls.take_reload(), Vector2(operator.velocity.x, operator.velocity.z).length())

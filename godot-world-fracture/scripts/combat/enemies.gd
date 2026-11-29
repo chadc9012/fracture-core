@@ -360,7 +360,7 @@ func _aim_gun(e: Enemy) -> void:
 	var dir := Vector3.ZERO
 	if e.state == State.ENGAGE or e.state == State.ALERT:
 		var foe: Variant = e.get_meta("foe") if e.has_meta("foe") else null
-		var aim: Vector3 = (player.global_position if foe == null else (foe as Enemy).mover.global_position) + Vector3(0, 1.1, 0)
+		var aim: Vector3 = (player.global_position if foe == null else (foe as Enemy).mover.global_position) + Vector3(0, _aim_y(player if foe == null else (foe as Enemy).mover), 0)
 		dir = aim - at
 		dir.y = clampf(dir.y, -dir.length() * 0.6, dir.length() * 0.6)
 	if dir.length() < 0.5:
@@ -451,7 +451,7 @@ func _step_enemy(e: Enemy, dt: float) -> void:
 	var cl: Node = gunplay.get("close") if gunplay else null
 	if foe == null and cl and cl.abilities and float(cl.abilities.cloaked) > 0.0:
 		sight = minf(sight, 2.5)
-	var sees := dist < sight and foe_up and _clear(m.position + Vector3(0, 1.4, 0), foe_pos + Vector3(0, 1.2, 0))
+	var sees := dist < sight and foe_up and _clear(m.position + Vector3(0, 1.4, 0), foe_pos + Vector3(0, _aim_y(player if foe == null else (foe as Enemy).mover) + 0.1, 0))
 	e.set_meta("foe", foe)
 	var move := Vector2.ZERO
 	var sprint := false
@@ -713,11 +713,18 @@ func _muzzle(e: Enemy) -> Vector3:
 		return e.held.global_transform * Vector3(0, 0.07, 0.8)
 	return e.mover.position + Vector3(0, 1.3 if e.def.fly <= 0.0 else -0.05, 0)
 
+## the height on a body that fire aims at and sight lines look for: the operator's own (operator_player.gd `aim_y`,
+## lower crouched or sliding — the movement pass, Nov 28: crouching behind a waist-high box hides you), 1.1 m otherwise
+static func _aim_y(body: Variant) -> float:
+	if body is Node and (body as Node).has_method("aim_y"):
+		return float((body as Node).call("aim_y"))
+	return 1.1
+
 ## one bolt at the operator: a hit when the line passes within the body's radius, else a miss into the scene
 func _shoot(e: Enemy) -> void:
 	var from := _muzzle(e)
 	var foe: Variant = e.get_meta("foe") if e.has_meta("foe") else null
-	var aim: Vector3 = (player.position if foe == null else (foe as Enemy).mover.position) + Vector3(0, 1.1, 0)
+	var aim: Vector3 = (player.position if foe == null else (foe as Enemy).mover.position) + Vector3(0, _aim_y(player if foe == null else (foe as Enemy).mover), 0)
 	var dir := (aim - from).normalized()
 	var side := dir.cross(Vector3.UP).normalized()
 	var up := side.cross(dir)

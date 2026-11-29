@@ -560,7 +560,7 @@ func _process(dt: float) -> void:
 			if gunplay:
 				gunplay.resupply()
 			operator.velocity = Vector3.ZERO
-	operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint)
+	operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
 	if beacon:
 		beacon.step(dt, operator)
 	if controls.take_next():

@@ -132,7 +132,7 @@ func _process(dt: float) -> void:
 			npcs.gunfire(operator.position)
 	if overlook and overlook.step(dt):
 		return
-	operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint)
+	operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
 	if beacon:
 		beacon.step(dt, operator)
 	if Engine.get_process_frames() % 30 == 0:
