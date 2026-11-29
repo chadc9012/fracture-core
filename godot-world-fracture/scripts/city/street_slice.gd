@@ -92,6 +92,7 @@ const Gunplay = preload("res://scripts/combat/gunplay.gd")
 const Enemies = preload("res://scripts/combat/enemies.gd")
 const Gear = preload("res://scripts/gear/gear_store.gd")
 const LootDrop = preload("res://scripts/vfx/loot_drop.gd")
+const LootChests = preload("res://scripts/loot/loot_chests.gd")
 const StreetCar = preload("res://scripts/driving/street_car.gd")
 const Traffic = preload("res://scripts/driving/traffic.gd")
 var traffic: Node3D
@@ -153,6 +154,16 @@ static func hull_perf(id: String) -> Dictionary:
 	var fleet := float(Handling.FLEET_SPEED.get(id, 1.0))
 	return { "max_speed": Handling.BASE_SPEED * float(p.top) * fleet * 0.55, "acceleration": float(p.accel) * 0.35, "steering": float(p.steer), "braking": float(p.brake) * 0.4, "pivot": bool(p.pivot), "hover": kind == "RACER" and id.contains("hover") }
 var parked: Array[Node3D] = []
+var chests: Node3D               # loot_chests.gd: the hub's world chests (refill each day)
+var _near_chest := ""
+## the hub's chests (x side, z): on the walk between the kerb and the building line, clear of the doors, the court
+## mouths, benches, kiosks, drinks machines and bikes; one Elite chest by the Rift Gate
+const CHEST_SPOTS := [
+	{ "id": "hub-a", "side": -1.0, "z": -60.0, "kind": "supply" },
+	{ "id": "hub-b", "side": 1.0, "z": 32.0, "kind": "supply" },
+	{ "id": "hub-c", "side": -1.0, "z": 92.0, "kind": "elite" },
+	{ "id": "hub-d", "side": 1.0, "z": -118.0, "kind": "supply" },
+]
 var driving_car: RefCounted
 var _near_car: Node3D
 const InventoryView = preload("res://scripts/gear/inventory_view.gd")
@@ -492,6 +503,7 @@ func _after_enemies() -> void:
 	life = StreetLife.new()
 	add_child(life)
 	life.setup(self)
+	_place_chests()
 	gunplay.killed.connect(func(t: Variant) -> void:
 		var e: Variant = t.get_meta("enemy") if t.has_meta("enemy") else null
 		var source := "enemy"
@@ -518,6 +530,20 @@ func _after_enemies() -> void:
 	_bar().add_child(rot)
 
 var profile_overlay: Control
+## world chests on the hub's walks (loot_chests.gd), placed on the walk's own height
+func _place_chests() -> void:
+	if chests:
+		return
+	var spots: Array = []
+	var half := ROAD_W * 0.5
+	for c in CHEST_SPOTS:
+		var x := float(c.side) * (half + 4.0)
+		var y: float = operator.ground_at.call(x, float(c.z)) if operator.ground_at.is_valid() else 0.18
+		spots.append({ "id": "%s-%s" % [style, c.id], "pos": Vector3(x, y, float(c.z)), "kind": c.kind, "yaw": PI * 0.5 * float(c.side) })
+	chests = LootChests.new()
+	world.add_child(chests)
+	chests.setup(operator, "street", spots)
+
 ## the operator panel (progress/profile_view.gd) over the street; the wallet reloads on close since goals may have paid
 func open_profile() -> void:
 	if profile_overlay:
@@ -820,18 +846,27 @@ func _process(dt: float) -> void:
 			door_id = String(d.id)
 			door_label = String(d.label)
 			break
-	# a named person within reach comes after a door, before a car
-	var npc_id: String = npcs.near(operator.position) if npcs and door_id == "" else ""
-	if door_id != _near_door or near != _near_car or npc_id != _near_npc:
+	# a world chest within reach comes after a door; a named person after that, before a car
+	var chest_id: String = chests.near(operator.position) if chests and door_id == "" else ""
+	var npc_id: String = npcs.near(operator.position) if npcs and door_id == "" and chest_id == "" else ""
+	if door_id != _near_door or near != _near_car or npc_id != _near_npc or chest_id != _near_chest:
 		_near_door = door_id
 		_near_car = near
 		_near_npc = npc_id
-		controls.prompt(("ENTER " + door_label) if door_id != "" else (npcs.label_for(npc_id) if npc_id != "" else (((("LOCKED · " if bool(near.get_meta("locked", false)) else "ENTER ") + _car_name(near))) if near else "")))
+		_near_chest = chest_id
+		controls.prompt(("ENTER " + door_label) if door_id != "" else (chests.label(chest_id) if chest_id != "" else (npcs.label_for(npc_id) if npc_id != "" else (((("LOCKED · " if bool(near.get_meta("locked", false)) else "ENTER ") + _car_name(near))) if near else ""))))
 	# one ENTER press, read once: a door within reach takes it, else a car (reading it twice ate every press on the way
 	# to the car check, so no car could be entered once the hub doors arrived)
 	var pressed_enter: bool = controls.take_enter()
 	if pressed_enter and door_id != "":
 		_enter_door(door_id)
+		return
+	if pressed_enter and chest_id != "":
+		var res: Dictionary = chests.open(chest_id, gear, Gear.operator_power(gear, int(wallet.get("level", 1))))
+		LootChests.pay(res, controls)
+		wallet = Gear.profile_load()
+		controls.prompt("")
+		_near_chest = ""
 		return
 	if pressed_enter and npc_id != "":
 		controls.prompt("")

@@ -33,7 +33,7 @@ static func fresh() -> Dictionary:
 		var it: Dictionary = (g as Dictionary).duplicate()
 		items.append(it)
 		equipped[it.slot] = it.id
-	return { "items": items, "equipped": equipped, "transmog": {}, "outfit": "", "next_id": 1, "outfits": [], "furniture": [] }
+	return { "items": items, "equipped": equipped, "transmog": {}, "outfit": "", "next_id": 1, "outfits": [], "furniture": [], "caches": {}, "chests": {} }
 
 static func load_save() -> Dictionary:
 	var f := FileAccess.open(PATH, FileAccess.READ)
@@ -50,7 +50,13 @@ static func save(d: Dictionary) -> void:
 
 ## drops unknown slots and dangling equips
 static func clean(d: Dictionary) -> Dictionary:
-	var out := { "items": [], "equipped": {}, "transmog": {}, "outfit": str(d.get("outfit", "")), "next_id": int(d.get("next_id", 1)), "outfits": [], "furniture": [], "pending_nex": maxi(0, int(d.get("pending_nex", 0))) }
+	var out := { "items": [], "equipped": {}, "transmog": {}, "outfit": str(d.get("outfit", "")), "next_id": int(d.get("next_id", 1)), "outfits": [], "furniture": [], "pending_nex": maxi(0, int(d.get("pending_nex", 0))), "caches": {}, "chests": {} }
+	for kind in d.get("caches", {}):
+		if CACHES.has(kind) and int(d.caches[kind]) > 0:
+			out.caches[kind] = int(d.caches[kind])
+	var ch: Variant = d.get("chests", {})
+	if ch is Dictionary and ch.has("day"):
+		out.chests = { "day": int(ch.day), "opened": (ch.get("opened", []) as Array).filter(func(x: Variant) -> bool: return x is String) }
 	for o in d.get("outfits", []):
 		if o is String and not outfit(o).is_empty() and o not in out.outfits:
 			out.outfits.append(o)
@@ -259,6 +265,82 @@ static func claim_pending(d: Dictionary, profile: Dictionary) -> int:
 		profile.nex = int(profile.get("nex", 0)) + n
 		d.pending_nex = 0
 	return n
+
+# --------------------------------------------------------------------------------------------- caches and chests
+## Loot boxes (owner, Nov 28: "Make loot boxes" → world chests + earned caches; no real money, nothing sold): a cache is a
+## sealed box in the bag (`caches` in inventory.json: kind → count) opened from the inventory, or the contents of a world
+## chest (scripts/loot/loot_chests.gd) opened where it stands. Opening rolls `items` pieces through roll_drop (the first
+## from `best`, the rest from `pool`) at `bonus` power over the operator, plus a Nex purse the caller pays through
+## Progression.grant(…, "cache", …). Earned: a Supply Cache every level, a Fracture Cache every fifth (Progression.grant
+## banks them in the profile's `caches_earned`, claim_caches moves them into the bag), an Elite Cache per quest.
+const CACHES := {
+	"supply": { "name": "Supply Cache", "items": 2, "pool": "enemy", "best": "elite", "bonus": 0.0, "nex": [60, 120], "color": Color(0.4, 0.65, 1.0) },
+	"elite": { "name": "Elite Cache", "items": 3, "pool": "elite", "best": "boss", "bonus": 5.0, "nex": [150, 260], "color": Color(0.75, 0.45, 1.0) },
+	"fracture": { "name": "Fracture Cache", "items": 3, "pool": "boss", "best": "boss", "bonus": 15.0, "nex": [320, 520], "color": Color(1.0, 0.82, 0.3) },
+}
+const CACHE_ORDER := ["fracture", "elite", "supply"]
+
+static func cache_count(d: Dictionary, kind: String) -> int:
+	return int((d.get("caches", {}) as Dictionary).get(kind, 0))
+
+static func add_cache(d: Dictionary, kind: String, n := 1) -> void:
+	if not CACHES.has(kind):
+		return
+	var c: Dictionary = d.get("caches", {})
+	c[kind] = maxi(0, int(c.get(kind, 0)) + n)
+	d.caches = c
+
+## the boxes Progression banked in the profile (level-ups) move into the bag; returns [kind, …] moved
+static func claim_caches(d: Dictionary, profile: Dictionary) -> Array:
+	var moved: Array = []
+	var earned: Dictionary = profile.get("caches_earned", {})
+	for kind in earned:
+		var n := int(earned[kind])
+		if n > 0 and CACHES.has(kind):
+			add_cache(d, kind, n)
+			for i in n:
+				moved.append(kind)
+	profile.caches_earned = {}
+	return moved
+
+## rolls a box's contents into the bag: { name, kind, items: [item…], nex } ({} for an unknown kind). Does not spend a
+## cache from the bag: open_cache does that.
+static func roll_cache(d: Dictionary, kind: String, op_power: float, rng_seed: int) -> Dictionary:
+	if not CACHES.has(kind):
+		return {}
+	var c: Dictionary = CACHES[kind]
+	var r := RandomNumberGenerator.new()
+	r.seed = rng_seed
+	var got: Array = []
+	for i in int(c.items):
+		var src := String(c.best) if i == 0 else String(c.pool)
+		var it := roll_drop(d, src, 0.0, op_power + float(c.bonus), r.randi())
+		if not it.is_empty():
+			it.source = String(c.name)
+			got.append(it)
+	return { "name": String(c.name), "kind": kind, "items": got, "nex": r.randi_range(int(c.nex[0]), int(c.nex[1])) }
+
+## opens one of the bag's caches of `kind`: {} when there is none
+static func open_cache(d: Dictionary, kind: String, op_power: float, rng_seed: int) -> Dictionary:
+	if cache_count(d, kind) <= 0:
+		return {}
+	add_cache(d, kind, -1)
+	return roll_cache(d, kind, op_power, rng_seed)
+
+## world chests refill each day: `chests` = { day, opened: [id…] } in inventory.json
+static func chest_opened(d: Dictionary, id: String, day: int) -> bool:
+	var c: Dictionary = d.get("chests", {})
+	return int(c.get("day", -1)) == day and id in (c.get("opened", []) as Array)
+
+static func mark_chest(d: Dictionary, id: String, day: int) -> void:
+	var c: Dictionary = d.get("chests", {})
+	if int(c.get("day", -1)) != day:
+		c = { "day": day, "opened": [] }
+	var o: Array = c.get("opened", [])
+	if id not in o:
+		o.append(id)
+	c.opened = o
+	d.chests = c
 
 # --------------------------------------------------------------------------------------------- shops (the mall)
 const PROFILE := "user://profile.json"

@@ -26,6 +26,7 @@ const Gunplay := preload("res://scripts/combat/gunplay.gd")
 const Enemies := preload("res://scripts/combat/enemies.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
 const LootDrop := preload("res://scripts/vfx/loot_drop.gd")
+const LootChests := preload("res://scripts/loot/loot_chests.gd")
 const OutfitLook := preload("res://scripts/gear/outfit_look.gd")
 const SAVE := "user://quests.json"
 const REGION := "veridan"
@@ -147,6 +148,7 @@ func _setup_world(world: String, start_poi: String) -> void:
 		wildlife.night = float(region._style.get("night", 0.0)) > 0.5
 		wildlife.populate(Vector2(operator.position.x, operator.position.z))
 	enemies.operator_down.connect(func(): _respawn_t = 5.0)
+	_place_chests()
 	var gear := Gear.load_save()
 	gunplay.set_loadout(Gear.loadout(gear))
 	enemies.hull_max = Enemies.HULL_MAX + Gear.hull_bonus(gear) + Progression.hull_bonus(Gear.profile_load())   # armour and level
@@ -186,6 +188,7 @@ func _teardown_world() -> void:
 	gunplay = null
 	enemies = null
 	wildlife = null
+	chests = null   # freed with the region's world
 	boss = null
 	_terminal = null
 	waypoint_node = null
@@ -326,6 +329,51 @@ func _boss_drop(at: Vector3, res_lines: Array) -> void:
 	LootDrop.spawn(operator.get_parent() as Node3D, at, Gear.rarity(it), operator)
 	res_lines.append("LOOT · %s (%d power)" % [String(it.name), int(it.power)])
 
+## world chests (loot_chests.gd) scattered on land round where the chapter starts, the same spots each visit to a world:
+## four Supply chests and two Elite ones, 30–170 m out, never over water
+var chests: Node3D
+func _place_chests() -> void:
+	var r := RandomNumberGenerator.new()
+	r.seed = hash(world_id)
+	var spots: Array = []
+	var origin := operator.position
+	var tries := 0
+	while spots.size() < 6 and tries < 60:
+		tries += 1
+		var a := r.randf() * TAU
+		var dist := r.randf_range(30.0, 170.0)
+		var p := _on_ground(origin + Vector3(cos(a), 0, sin(a)) * dist)
+		if region.over_water(p.x, p.z) or region.swim_surface(p.x, p.z) > -INF:
+			continue
+		var clear := true
+		for b: AABB in operator.obstacles:
+			if b.grow(1.5).has_point(Vector3(p.x, b.position.y + b.size.y * 0.5, p.z)):
+				clear = false
+				break
+		if not clear:
+			continue
+		spots.append({ "id": "c%d" % spots.size(), "pos": p, "kind": "elite" if spots.size() >= 4 else "supply", "yaw": r.randf() * TAU })
+	chests = LootChests.new()
+	region.world().add_child(chests)
+	chests.setup(operator, "descent-" + world_id, spots)
+
+var _near_chest := ""
+## the chest within reach: its prompt, and ENTER opens it
+func _step_chests() -> void:
+	if chests == null:
+		return
+	var id: String = chests.near(operator.position)
+	if id != _near_chest:
+		_near_chest = id
+		controls.prompt(chests.label(id))
+	if id != "" and controls.take_enter():
+		var gear := Gear.load_save()
+		var p := Gear.profile_load()
+		var res: Dictionary = chests.open(id, gear, Gear.operator_power(gear, int(p.level)))
+		LootChests.pay(res, controls)
+		controls.prompt("")
+		_near_chest = ""
+
 var _guards: Array = []      # the source's guards: fd-03 is done when all three are down
 var _respawn_t := 0.0
 
@@ -342,8 +390,11 @@ func _complete() -> void:
 	var it := {} if _boss_loot_paid else Gear.roll_drop(gear, "elite", randf(), Gear.operator_power(gear, int(p.level)), randi())
 	_boss_loot_paid = false
 	if not it.is_empty():
-		Gear.save(gear)
 		res.lines.append("LOOT · %s (%d power)" % [String(it.name), int(it.power)])
+	# every quest also hands over an Elite Cache, opened from the inventory (gear_store.gd CACHES)
+	Gear.add_cache(gear, "elite")
+	res.lines.append("ELITE CACHE · open it in the inventory")
+	Gear.save(gear)
 	for l in res.lines:
 		controls.toast(String(l))
 	Sound.sfx("confirm", -3.0)
@@ -454,6 +505,7 @@ func _process(dt: float) -> void:
 	var g = gunplay.gun()
 	controls.weapon_name.text = g.display_name()
 	controls.ammo.text = ("RELOADING" if g.reloading > 0.0 else g.ammo_text())
+	_step_chests()
 	if quest.is_empty():
 		return
 	match String(quest.kind):

@@ -101,5 +101,29 @@ func _init() -> void:
 	var r11: bool = db.items.size() == Gear.BAG_MAX and still_worn and pend > 0 and claimed == pend and int(pf2.nex) == 5 + pend and int(db.pending_nex) == 0 and int(kept.pending_nex) == 42
 	print("full bag scraps its weakest piece: ", r11, " bag ", db.items.size(), " pending ", pend)
 	ok = ok and r11
+	# loot boxes (Nov 28): caches in the bag, earned on level-up, rolled into the bag; world chests once a day
+	var dc := Gear.fresh()
+	var prof2 := { "xp": 0, "nex": 0 }
+	var Prog = load("res://scripts/progress/progression.gd")
+	var g5: Dictionary = Prog.grant(prof2, "quest", 0, Prog.total_for_level(5), "test")
+	var moved := Gear.claim_caches(dc, prof2)
+	var r12: bool = g5.leveled and moved.size() == 4 and Gear.cache_count(dc, "supply") == 3 and Gear.cache_count(dc, "fracture") == 1 and (prof2.caches_earned as Dictionary).is_empty()
+	var n0: int = dc.items.size()
+	var opened := Gear.open_cache(dc, "fracture", 150.0, 5)
+	r12 = r12 and opened.items.size() == 3 and dc.items.size() == n0 + 3 and Gear.cache_count(dc, "fracture") == 0 and int(opened.nex) >= 320 and int(opened.nex) <= 520
+	for ci in opened.items:
+		r12 = r12 and int(ci.power) >= 150 and ci.source == "Fracture Cache"
+	r12 = r12 and Gear.open_cache(dc, "fracture", 150.0, 6).is_empty()
+	var dc2 := Gear.clean(JSON.parse_string(JSON.stringify(dc)))
+	r12 = r12 and Gear.cache_count(dc2, "supply") == 3
+	print("caches: earned on level-up, opened into the bag: ", r12, " ", moved)
+	ok = ok and r12
+	var dch := Gear.fresh()
+	Gear.mark_chest(dch, "street:a", 100)
+	var r13: bool = Gear.chest_opened(dch, "street:a", 100) and not Gear.chest_opened(dch, "street:b", 100) and not Gear.chest_opened(dch, "street:a", 101)
+	Gear.mark_chest(dch, "street:b", 101)
+	r13 = r13 and not Gear.chest_opened(dch, "street:a", 101) and Gear.chest_opened(Gear.clean(JSON.parse_string(JSON.stringify(dch))), "street:b", 101)
+	print("world chests refill each day: ", r13)
+	ok = ok and r13
 	print("Gear store test: ", ok)
 	quit(0 if ok else 1)

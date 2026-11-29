@@ -109,6 +109,14 @@ static func grant(p: Dictionary, source: String, nex: int, xp: int, note := "", 
 		lines.append("DAILY GOAL · %s — +%d Nex, +%d XP" % [String(g.label), int(g.nex), int(g.xp)])
 	if after > before:
 		lines.append("LEVEL %d — +%d power, +%d hull" % [after, 2 * (after - before), int(HULL_PER_LEVEL * (after - before))])
+		# a Supply Cache every level, a Fracture Cache every fifth (gear_store.gd CACHES; claimed into the bag by
+		# Gear.claim_caches when the inventory opens — the profile cannot reach the gear save from here)
+		var earned: Dictionary = p.get("caches_earned", {})
+		for lv in range(before + 1, after + 1):
+			var kind := "fracture" if lv % 5 == 0 else "supply"
+			earned[kind] = int(earned.get(kind, 0)) + 1
+			lines.append("%s CACHE · reached level %d — open it in the inventory" % ["FRACTURE" if kind == "fracture" else "SUPPLY", lv])
+		p.caches_earned = earned
 	return { "nex": nex, "xp": xp, "level": after, "leveled": after > before, "lines": lines, "goals": goals }
 
 ## one line for a HUD or the title: "LV 4 · 1,250 NEX"
