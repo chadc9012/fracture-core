@@ -232,18 +232,19 @@ func _g(p: Vector2) -> float:
 	return float(_h.call(p.x, p.y))
 
 func _put(mesh: Mesh, pos: Vector3, mat: Material, rot := Vector3.ZERO, scl := Vector3.ONE) -> void:
-	if not _batches.has(mat):
-		_batches[mat] = []
-	_batches[mat].append([mesh, Transform3D(Basis.from_euler(rot) * Basis.from_scale(scl), pos)])
+	var key := str(mat.get_instance_id()) + mesh.get_class()
+	if not _batches.has(key):
+		_batches[key] = {"mat": mat, "items": []}
+	_batches[key].items.append([mesh, Transform3D(Basis.from_euler(rot) * Basis.from_scale(scl), pos)])
 
 func _flush() -> void:
-	for mat in _batches:
+	for key in _batches:
 		var st := SurfaceTool.new()
-		for piece in _batches[mat]:
+		for piece in _batches[key].items:
 			st.append_from(piece[0], 0, piece[1])
 		var mi := MeshInstance3D.new()
 		mi.mesh = st.commit()
-		mi.material_override = mat
+		mi.material_override = _batches[key].mat
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_root.add_child(mi)
 	_batches.clear()
@@ -391,8 +392,8 @@ func _kelp_blade() -> Mesh:
 	for i in segs:
 		var f0 := float(i) / segs
 		var f1 := float(i + 1) / segs
-		var w0 := 0.34 * (1.0 - f0 * 0.75)
-		var w1 := 0.34 * (1.0 - f1 * 0.75)
+		var w0 := 0.16 * (1.0 - f0 * 0.75)
+		var w1 := 0.16 * (1.0 - f1 * 0.75)
 		var x0 := sin(f0 * 2.6) * 0.18
 		var x1 := sin(f1 * 2.6) * 0.18
 		var q := [Vector3(x0 - w0, f0, 0), Vector3(x0 + w0, f0, 0), Vector3(x1 + w1, f1, 0), Vector3(x1 - w1, f1, 0)]
