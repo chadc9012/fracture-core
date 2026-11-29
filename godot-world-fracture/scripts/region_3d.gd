@@ -555,6 +555,7 @@ func show_region(id: String, at: Variant = null, start_mode: Mode = Mode.CITY, s
 		preload("res://scripts/thalassia_city.gd").new().build(_world, m, _loc, _h)
 		if sea_dome_r > 0.0:
 			preload("res://scripts/thalassia_reef.gd").new().build(_world, m, _h, sea_dome, sea_dome_r)
+			preload("res://scripts/thalassia_life.gd").new().build(_world, m, _h, sea_dome, sea_dome_r)
 	if staged:
 		await get_tree().process_frame
 		if _world != w:

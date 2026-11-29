@@ -21,5 +21,13 @@ func _init() -> void:
 		check(int(c.get(k, 0)) > 0, "%s placed (%d)" % [k, int(c.get(k, 0))])
 	check(root.has_meta("arcology"), "arcology marked")
 	check(root.get_child_count() < 140, "%d nodes under the root (merged)" % root.get_child_count())
+	var Life := load("res://scripts/thalassia_life.gd")
+	var root2 := Node3D.new()
+	get_root().add_child(root2)
+	var l = Life.new()
+	l.build(root2, {"bounds": {"span": 320.0}}, flat, Vector2.ZERO, 85.0)
+	for k in ["shark", "hammerhead", "dolphin", "turtle", "whale", "giant_squid", "anglerfish", "moray", "octopus", "stingray", "reef_fish", "crab", "starfish", "urchin"]:
+		check(int(l.counts.get(k, 0)) > 0, "life: %s (%d)" % [k, int(l.counts.get(k, 0))])
+	check(root2.get_child_count() < 120, "life: %d nodes" % root2.get_child_count())
 	print("reef test: %d failed" % failed)
 	quit(1 if failed > 0 else 0)

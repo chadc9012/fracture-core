@@ -97,6 +97,8 @@ uniform float wag_speed = 7.0;
 uniform float sweep = 1.0;
 uniform float length_m = 1.0;
 varying float vup;
+varying float vlamp;
+uniform float spots = 0.0;
 void vertex() {
 	float ph = INSTANCE_CUSTOM.x;
 	float rad = INSTANCE_CUSTOM.y;
@@ -110,14 +112,16 @@ void vertex() {
 	float yaw = -a + 1.5707963;
 	mat3 ry = mat3(vec3(cos(yaw), 0.0, -sin(yaw)), vec3(0.0, 1.0, 0.0), vec3(sin(yaw), 0.0, cos(yaw)));
 	vec3 off = vec3(cos(a) * rad, yo + sin(a * 1.7 + ph) * sweep, sin(a) * rad);
-	VERTEX = ry * v + off;
+	float sc = length(MODEL_MATRIX[0].xyz);
+	VERTEX = ry * v + off / sc;
 	NORMAL = ry * NORMAL;
 	vup = NORMAL.y;
+	vlamp = UV.x;
 }
 void fragment() {
 	vec3 c = mix(body, belly, smoothstep(0.1, -0.5, vup));
 	ALBEDO = c;
-	EMISSION = c * glow;
+	EMISSION = c * glow + vec3(1.0, 0.85, 0.35) * vlamp * 2.5;
 	ROUGHNESS = 0.55;
 }
 """
@@ -142,7 +146,7 @@ void vertex() {
 void fragment() {
 	float fres = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 1.6);
 	ALBEDO = vcol * (0.35 + 0.9 * fres) * (1.0 - vh * 0.6);
-	ALPHA = 0.5 + 0.45 * fres - vh * 0.3;
+	ALPHA = (0.5 + 0.45 * fres - vh * 0.3) * smoothstep(1.5, 9.0, length(VERTEX));
 }
 """
 
@@ -193,6 +197,19 @@ func _shader_mat(code: String, params := {}) -> ShaderMaterial:
 	for k in params:
 		mt.set_shader_parameter(k, params[k])
 	_mats[key] = mt
+	return mt
+
+static func _shader_mat_static(code: String, params: Dictionary, cache: Dictionary) -> ShaderMaterial:
+	var key := str(code.hash()) + str(params)
+	if cache.has(key):
+		return cache[key]
+	var sh := Shader.new()
+	sh.code = code
+	var mt := ShaderMaterial.new()
+	mt.shader = sh
+	for k in params:
+		mt.set_shader_parameter(k, params[k])
+	cache[key] = mt
 	return mt
 
 func _std(key: String, col: Color, glow := 0.0, rough := 0.85, metal := 0.0) -> StandardMaterial3D:
