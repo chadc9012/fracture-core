@@ -71,6 +71,9 @@ static func length_of(name: String) -> float:
 
 ## copies every clip into `anim` (the body's AnimationPlayer driving `sk`); clips already there are left alone
 static func install(anim: AnimationPlayer, sk: Skeleton3D) -> void:
+	# NOMOCAP=1 leaves the key-posed fallback on (to compare, or to rule the clips out of a crash)
+	if OS.has_environment("NOMOCAP"):
+		return
 	var root := anim.get_node_or_null(anim.root_node)
 	if root == null:
 		return
