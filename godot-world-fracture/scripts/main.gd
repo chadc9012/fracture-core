@@ -871,7 +871,7 @@ func _shoot(path: String, opts: Array) -> void:
 				street.go_to_court(String(o).split("court=")[1].split(":")[0])
 				if String(o).contains("still"):
 					street.controls.move = Vector2.ZERO
-			# slicewalk:npc=<id>[:hour=<h>][:talk]  stands by one of Nexus City's named people (scripts/npc/) at that hour, and
+			# slicewalk:npc=<id>[:hour=<h>][:talk|:browse|:chat=<other>]  stands by one of Nexus City's named people (scripts/npc/) at that hour, and
 			# optionally opens a conversation
 			if String(o).contains("npc=") and street.npcs:
 				var nid := String(o).split("npc=")[1].split(":")[0]
@@ -887,10 +887,30 @@ func _shoot(path: String, opts: Array) -> void:
 					street.operator.position = at
 					street.operator.heading = atan2(nm.position.x - at.x, nm.position.z - at.z)
 					street.operator.cam_yaw = street.operator.heading + PI
-					if String(o).contains(":talk"):
+					# :chat=<other>  the two of them mid-conversation (street_life.gd), the other stood beside, speech bubbles up
+					if String(o).contains(":chat=") and street.npcs.npcs.has(String(o).split(":chat=")[1].split(":")[0]):
+						var oid := String(o).split(":chat=")[1].split(":")[0]
+						var on: Node3D = street.npcs.npcs[oid].mover
+						on.position = nm.position + Vector3(signf(nm.position.x) * -1.4, 0, -1.2)
+						street.npcs.npcs[oid].goal = on.position
+						street.npcs.npcs[oid].path = []
+						street.operator.position = nm.position + Vector3(-signf(nm.position.x) * 4.5, 0, 4.0)
+						street.operator.heading = atan2(nm.position.x - street.operator.position.x, nm.position.z - street.operator.position.z)
+						street.operator.cam_yaw = street.operator.heading + PI
+						street.look_from(nm.position + Vector3(-signf(nm.position.x) * 3.6, 1.9, 5.2), nm.position + Vector3(-signf(nm.position.x) * 0.7, 1.7, -0.6))
+						var t: Array = street.npcs.Life.tie(nid, oid)
+						if not t.is_empty():
+							var c := { "a": String(t[0]), "b": String(t[1]), "lines": street.npcs.Life.exchange(t, 0), "i": -1, "t": 0.0, "stage": "talk", "walker": "", "age": 0.0 }
+							street.npcs.npcs[nid].chat = c
+							street.npcs.npcs[oid].chat = c
+							street.npcs.chats.append(c)
+							street.npcs._chat_cool = 999.0
+					if String(o).contains(":talk") or String(o).contains(":browse"):
 						for k in 3:
 							await get_tree().process_frame
 						street.npcs.talk(nid)
+						if String(o).contains(":browse"):
+							street.npcs._browse(nid)
 			# slicewalk:tank walks the operator to the Goliath tank by the garage and climbs in (then drives)
 			if String(o).contains("walk:tank"):
 				for c in street.parked:

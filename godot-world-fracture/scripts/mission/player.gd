@@ -58,6 +58,8 @@ var look_delta := Vector2.ZERO  # pixels this frame
 
 var powers := 0
 var hp := 100.0
+var max_hp := 100.0     # raised by a well-fed / plated buff (scripts/npc/merchants.gd apply_to)
+var run_mult := 1.0     # a coffee or a stim from a shopkeeper quickens the run
 var hp_floor := 0.0
 var ammo := MAG
 var reserve := 210
@@ -265,7 +267,7 @@ func _physics_process(delta: float) -> void:
 	var wish := basis_y * Vector3(move.x, 0, -move.y)
 	if wish.length() > 1.0:
 		wish = wish.normalized()
-	var speed := RUN if run and not fire_held else WALK
+	var speed := RUN * run_mult if run and not fire_held else WALK
 	grapple_cd = maxf(0.0, grapple_cd - delta)
 	if grappling():
 		_step_grapple(delta)
@@ -328,8 +330,8 @@ func _physics_process(delta: float) -> void:
 			reload()
 	# health comes back after a few quiet seconds
 	_since_hurt += delta
-	if _since_hurt > 4.0 and hp < 100.0:
-		hp = minf(100.0, hp + 12.0 * delta)
+	if _since_hurt > 4.0 and hp < max_hp:
+		hp = minf(max_hp, hp + 12.0 * delta)
 
 ## the authored rifle points down the camera's line from the hand (the walk and run clips swing an empty hand, which
 ## left the gun pointing at the sky or hanging upside down; owner's phone test, Nov 9)
@@ -452,7 +454,7 @@ func _step_grapple(delta: float) -> void:
 	if to.length() < 1.6 or _grapple_t > 2.2 or (_grapple_t > 0.25 and get_slide_collision_count() > 0 and velocity.length() < 2.0):
 		_grapple_anchor = Vector3.INF
 		grapple_cd = 1.0
-		var flat := Vector3(velocity.x, 0, velocity.z).limit_length(RUN * 1.3)
+		var flat := Vector3(velocity.x, 0, velocity.z).limit_length(RUN * run_mult * 1.3)
 		velocity = Vector3(flat.x, maxf(velocity.y * 0.5, 2.5), flat.z)
 		if _cable:
 			_cable.visible = false

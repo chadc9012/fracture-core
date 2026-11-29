@@ -31,6 +31,7 @@ const TouchControls := preload("res://scripts/player/touch_controls.gd")
 const Gunplay := preload("res://scripts/combat/gunplay.gd")
 const Enemies := preload("res://scripts/combat/enemies.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
+const Merchants := preload("res://scripts/npc/merchants.gd")
 const Encounters := preload("res://scripts/mission/encounters.gd")
 const OutfitLook := preload("res://scripts/gear/outfit_look.gd")
 const SAVE := "user://quests.json"
@@ -162,6 +163,10 @@ func _setup_world(world: String, start_poi: String) -> void:
 	operator.position = region.stand_point()
 	operator.civilian = false   # the armour is for the fights (streetwear in the city)
 	operator.build()
+	# what the shopkeepers sold you (merchants.gd): well fed, caffeinated, plated — for a while of real time
+	var buffs := Merchants.apply_to(operator, Gear.profile_load(), int(Time.get_unix_time_from_system()))
+	if not (buffs.labels as Array).is_empty() and controls and controls.has_method("toast"):
+		controls.toast.call_deferred(" · ".join(PackedStringArray(buffs.labels)))
 	operator.attach_camera(region.camera())
 	region.camera().current = true
 	_gps = preload("res://scripts/nav/gps.gd").attach(self, region, operator)   # the GPS (owner, Nov 18)
