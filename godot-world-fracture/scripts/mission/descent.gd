@@ -65,10 +65,13 @@ var gunplay: Node3D
 var enemies: Node3D
 var progress := { "done": [], "current": "fd-02", "kills": 0, "relay": 0, "timer": 0.0, "wave": 0, "stage": 0 }
 var world_id := ""
-## the deserts are the Fracture Raiders' ground: their grunts stand in for the Nexus scouts there (enemies.gd "raider")
+## the deserts are the Fracture Raiders' ground: their grunts and brutes stand in for the Nexus scouts and elites there
+## (enemies.gd "raider", "brute")
 const RAIDER_LANDS := ["wastelands", "ember", "crystal-badlands"]
 func _who(t: String) -> String:
-	return "raider" if t == "scout" and world_id in RAIDER_LANDS else t
+	if world_id not in RAIDER_LANDS:
+		return t
+	return {"scout": "raider", "elite": "brute"}.get(t, t)
 var cutscene: Control
 var boss: Node3D
 var scenarios: Control        # scenario_runner.gd

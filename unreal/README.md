@@ -3,6 +3,10 @@
 UE 5.8, Windows, C++. The web build in `../src` stays the reference implementation: every rule ported here is
 golden-tested against the TypeScript code it came from, and that code stays authoritative until the port matches it.
 
+## Steam (PC) version
+This project is the Steam release (owner, Nov 28 2026). Steam, achievements, the SETTINGS menu (F10 / Esc) and the
+Windows packaging and upload scripts are described in `steam/README.md`.
+
 ## Layout
 
 ```

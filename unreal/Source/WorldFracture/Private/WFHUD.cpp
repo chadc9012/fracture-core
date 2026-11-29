@@ -25,6 +25,9 @@
 #include "WFActivitySubsystem.h"
 #include "Core/WFJsCompat.h"
 #include "WFShopSubsystem.h"
+#include "WFGameUserSettings.h"
+#include "Kismet/KismetSystemLibrary.h"
+#include "InputCoreTypes.h"
 
 namespace
 {
@@ -47,6 +50,8 @@ void AWFHUD::BeginPlay()
 		Progression->OnMissionPaid.AddDynamic(this, &AWFHUD::HandleMissionPaid);
 	}
 	if (UWFQuestSubsystem* Quests = Game->GetSubsystem<UWFQuestSubsystem>()) Quests->OnQuestCompleted.AddDynamic(this, &AWFHUD::HandleQuestCompleted);
+	// first launch on a PC: Unreal's benchmark picks the graphics preset (Steam version)
+	if (UWFGameUserSettings* Settings = UWFGameUserSettings::Get()) Settings->FirstRunSetup();
 }
 
 void AWFHUD::Toast(const FString& Text, const FLinearColor& Color)
@@ -84,6 +89,18 @@ void AWFHUD::DrawHUD()
 	Super::DrawHUD();
 	if (!Canvas) return;
 	const float W = Canvas->ClipX, H = Canvas->ClipY;
+
+	// SETTINGS: F10 opens and closes it, Esc closes it (PC / Steam)
+	if (APlayerController* SettingsPC = GetOwningPlayerController())
+	{
+		if (SettingsPC->WasInputKeyJustPressed(EKeys::F10)) SetSettingsOpen(!bSettingsOpen);
+		else if (bSettingsOpen && SettingsPC->WasInputKeyJustPressed(EKeys::Escape)) SetSettingsOpen(false);
+	}
+	if (bSettingsOpen)
+	{
+		DrawSettings(W, H);
+		return;
+	}
 
 	// boss panel: name, health, encounter phase, and the attack being wound up (encounter-sim.ts windupHud)
 	if (const AWFGameMode* Mode = GetWorld()->GetAuthGameMode<AWFGameMode>())
@@ -526,6 +543,17 @@ void AWFHUD::DrawTouchControls(float W, float H)
 void AWFHUD::NotifyHitBoxClick(FName HitBox)
 {
 	Super::NotifyHitBoxClick(HitBox);
+	const FString BoxText = HitBox.ToString();
+	if (BoxText.StartsWith(TEXT("SET<_")))
+	{
+		SettingsClick(FName(*BoxText.Mid(5)), true);
+		return;
+	}
+	if (BoxText.StartsWith(TEXT("SET_")))
+	{
+		SettingsClick(FName(*BoxText.Mid(4)), false);
+		return;
+	}
 	const FName BoxName = HitBox;
 	const APlayerController* PC = GetOwningPlayerController();
 	UInputAction* Action = TouchActionFor(BoxName);
@@ -559,4 +587,164 @@ void AWFHUD::EndPlay(const EEndPlayReason::Type Reason)
 {
 	for (const FName& Id : HeldIds()) ReleaseTouch(Id); // never leave fire or sprint held
 	Super::EndPlay(Reason);
+}
+
+// ---------------------------------------------------------------------------------------------------- SETTINGS (PC)
+
+namespace
+{
+	const TCHAR* QualityNames[] = { TEXT("LOW"), TEXT("MEDIUM"), TEXT("HIGH"), TEXT("EPIC"), TEXT("CINEMATIC") };
+	const int32 FrameCaps[] = { 30, 60, 120, 144, 165, 240, 0 };
+	const TCHAR* SettingsRows[] = { TEXT("QUALITY"), TEXT("DISPLAY"), TEXT("RESOLUTION"), TEXT("SCALE"), TEXT("VSYNC"), TEXT("FPS"), TEXT("RAYTRACING"), TEXT("DETECT"), TEXT("CLOSE") };
+}
+
+void AWFHUD::SetSettingsOpen(bool bOpen)
+{
+	bSettingsOpen = bOpen;
+	APlayerController* PC = GetOwningPlayerController();
+	if (!PC) return;
+	PC->bShowMouseCursor = bOpen;
+	PC->bEnableClickEvents = bOpen || WantsTouchControls();
+	if (bOpen)
+	{
+		PC->SetIgnoreLookInput(true);
+		PC->SetIgnoreMoveInput(true);
+		FInputModeGameAndUI Mode;
+		Mode.SetHideCursorDuringCapture(false);
+		PC->SetInputMode(Mode);
+	}
+	else
+	{
+		PC->ResetIgnoreLookInput();
+		PC->ResetIgnoreMoveInput();
+		PC->SetInputMode(FInputModeGameOnly());
+		if (UWFGameUserSettings* Settings = UWFGameUserSettings::Get()) Settings->SaveSettings();
+	}
+}
+
+void AWFHUD::DrawSettings(float W, float H)
+{
+	UWFGameUserSettings* S = UWFGameUserSettings::Get();
+	const float PW = 620.f, RowH = 44.f;
+	const int32 Rows = UE_ARRAY_COUNT(SettingsRows);
+	const float PH = 110.f + Rows * RowH;
+	const float X = (W - PW) * 0.5f, Y = FMath::Max(20.f, (H - PH) * 0.5f);
+	DrawRect(FLinearColor(0.f, 0.f, 0.f, 0.55f), 0, 0, W, H);
+	DrawRect(FLinearColor(0.02f, 0.05f, 0.09f, 0.94f), X, Y, PW, PH);
+	DrawRect(Cyan, X, Y, PW, 2.f);
+	Line(TEXT("SETTINGS"), X + 28.f, Y + 22.f, Cyan, 1.5f);
+	Line(TEXT("click a row to change it  -  F10 / Esc to close"), X + 28.f, Y + 58.f, Soft, 0.85f);
+	if (!S) return;
+	auto Value = [S](const FString& Row) -> FString
+	{
+		if (Row == TEXT("QUALITY"))
+		{
+			const int32 Q = S->GetOverallScalabilityLevel();
+			return Q >= 0 && Q < 5 ? FString(QualityNames[Q]) : FString(TEXT("CUSTOM"));
+		}
+		if (Row == TEXT("DISPLAY"))
+		{
+			switch (S->GetFullscreenMode())
+			{
+			case EWindowMode::Fullscreen: return TEXT("FULLSCREEN");
+			case EWindowMode::WindowedFullscreen: return TEXT("BORDERLESS");
+			default: return TEXT("WINDOWED");
+			}
+		}
+		if (Row == TEXT("RESOLUTION")) { const FIntPoint R = S->GetScreenResolution(); return FString::Printf(TEXT("%d x %d"), R.X, R.Y); }
+		if (Row == TEXT("SCALE")) return FString::Printf(TEXT("%d %%  (TSR)"), FMath::RoundToInt32(S->GetResolutionScalePercent()));
+		if (Row == TEXT("VSYNC")) return S->IsVSyncEnabled() ? TEXT("ON") : TEXT("OFF");
+		if (Row == TEXT("FPS")) { const float L = S->GetFrameRateLimit(); return L <= 0.f ? FString(TEXT("UNLIMITED")) : FString::Printf(TEXT("%d"), FMath::RoundToInt32(L)); }
+		if (Row == TEXT("RAYTRACING")) return UWFGameUserSettings::RayTracingSupported() ? (S->GetRayTracing() ? TEXT("ON") : TEXT("OFF")) : TEXT("NOT SUPPORTED");
+		return FString();
+	};
+	const TMap<FString, FString> Labels = {
+		{TEXT("QUALITY"), TEXT("Graphics quality")}, {TEXT("DISPLAY"), TEXT("Display mode")}, {TEXT("RESOLUTION"), TEXT("Resolution")},
+		{TEXT("SCALE"), TEXT("Render scale")}, {TEXT("VSYNC"), TEXT("V-Sync")}, {TEXT("FPS"), TEXT("Frame rate limit")},
+		{TEXT("RAYTRACING"), TEXT("Ray-traced lighting")}, {TEXT("DETECT"), TEXT("Auto-detect best settings")}, {TEXT("CLOSE"), TEXT("Close")},
+	};
+	for (int32 I = 0; I < Rows; ++I)
+	{
+		const FString Row = SettingsRows[I];
+		const float RY = Y + 96.f + I * RowH;
+		const bool bAction = Row == TEXT("DETECT") || Row == TEXT("CLOSE");
+		DrawRect(FLinearColor(1.f, 1.f, 1.f, I % 2 ? 0.03f : 0.06f), X + 16.f, RY, PW - 32.f, RowH - 6.f);
+		Line(Labels.FindRef(Row), X + 32.f, RY + 9.f, bAction ? Gold : Soft, 1.05f);
+		if (!bAction)
+		{
+			Line(TEXT("<"), X + PW - 280.f, RY + 9.f, Cyan, 1.05f);
+			Line(Value(Row), X + PW - 250.f, RY + 9.f, Cyan, 1.05f);
+			Line(TEXT(">"), X + PW - 48.f, RY + 9.f, Cyan, 1.05f);
+			// the left third of the value steps back, the rest steps on
+			AddHitBox(FVector2D(X + PW - 290.f, RY), FVector2D(60.f, RowH - 6.f), FName(*(TEXT("SET<_") + Row)), true, 3);
+			AddHitBox(FVector2D(X + 16.f, RY), FVector2D(PW - 306.f, RowH - 6.f), FName(*(TEXT("SET_") + Row)), true, 2);
+			AddHitBox(FVector2D(X + PW - 230.f, RY), FVector2D(214.f, RowH - 6.f), FName(*(TEXT("SET_") + Row + TEXT("#"))), true, 2);
+		}
+		else
+		{
+			AddHitBox(FVector2D(X + 16.f, RY), FVector2D(PW - 32.f, RowH - 6.f), FName(*(TEXT("SET_") + Row)), true, 2);
+		}
+	}
+}
+
+void AWFHUD::SettingsClick(FName RowName, bool bBack)
+{
+	UWFGameUserSettings* S = UWFGameUserSettings::Get();
+	FString Row = RowName.ToString();
+	Row.RemoveFromEnd(TEXT("#"));
+	if (!S) return;
+	const int32 Step = bBack ? -1 : 1;
+	if (Row == TEXT("CLOSE")) { SetSettingsOpen(false); return; }
+	if (Row == TEXT("DETECT"))
+	{
+		S->RunHardwareBenchmark();
+		S->ApplyHardwareBenchmarkResults();
+		if (S->GetOverallScalabilityLevel() > 3) S->SetOverallScalabilityLevel(3);
+	}
+	else if (Row == TEXT("QUALITY"))
+	{
+		const int32 Q = FMath::Max(0, S->GetOverallScalabilityLevel());
+		S->SetOverallScalabilityLevel((Q + Step + 5) % 5);
+	}
+	else if (Row == TEXT("DISPLAY"))
+	{
+		const EWindowMode::Type Order[] = { EWindowMode::Windowed, EWindowMode::WindowedFullscreen, EWindowMode::Fullscreen };
+		int32 I = 0;
+		for (int32 K = 0; K < 3; ++K) if (Order[K] == S->GetFullscreenMode()) I = K;
+		const EWindowMode::Type Next = Order[(I + Step + 3) % 3];
+		S->SetFullscreenMode(Next);
+		// borderless runs at the desktop's own resolution
+		if (Next == EWindowMode::WindowedFullscreen) S->SetScreenResolution(S->GetDesktopResolution());
+	}
+	else if (Row == TEXT("RESOLUTION"))
+	{
+		TArray<FIntPoint> Res;
+		UKismetSystemLibrary::GetSupportedFullscreenResolutions(Res);
+		if (Res.Num() > 0)
+		{
+			int32 I = Res.IndexOfByKey(S->GetScreenResolution());
+			I = I == INDEX_NONE ? Res.Num() - 1 : (I + Step + Res.Num()) % Res.Num();
+			S->SetScreenResolution(Res[I]);
+		}
+	}
+	else if (Row == TEXT("SCALE"))
+	{
+		float P = S->GetResolutionScalePercent() + Step * 5.f;
+		if (P > 100.f) P = 50.f;
+		if (P < 50.f) P = 100.f;
+		S->SetResolutionScalePercent(P);
+	}
+	else if (Row == TEXT("VSYNC")) S->SetVSyncEnabled(!S->IsVSyncEnabled());
+	else if (Row == TEXT("FPS"))
+	{
+		const int32 N = UE_ARRAY_COUNT(FrameCaps);
+		int32 I = N - 1;
+		for (int32 K = 0; K < N; ++K) if (FMath::RoundToInt32(S->GetFrameRateLimit()) == FrameCaps[K]) I = K;
+		S->SetFrameRateLimit(float(FrameCaps[(I + Step + N) % N]));
+	}
+	else if (Row == TEXT("RAYTRACING"))
+	{
+		if (UWFGameUserSettings::RayTracingSupported()) S->SetRayTracing(!S->GetRayTracing());
+	}
+	S->ApplySettings(false);
 }

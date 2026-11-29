@@ -19,6 +19,15 @@ public class WorldFracture : ModuleRules
 			"AIModule",
 			"Json",
 			"WorldFractureCore",
+			"RenderCore", // UWFGameUserSettings asks whether ray tracing is compiled in
+			"OnlineSubsystem", // UWFSteamSubsystem: achievements, presence, the Steam name (Steam version)
+			"OnlineSubsystemUtils",
+			"CoreOnline", // FUniqueNetId
 		});
+		// Steam itself is loaded at run time where the plugin exists (PC); phones fall back to no online subsystem
+		if (Target.Platform == UnrealTargetPlatform.Win64 || Target.Platform == UnrealTargetPlatform.Mac || Target.Platform == UnrealTargetPlatform.Linux)
+		{
+			DynamicallyLoadedModuleNames.Add("OnlineSubsystemSteam");
+		}
 	}
 }
