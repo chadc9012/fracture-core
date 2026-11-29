@@ -28,6 +28,7 @@ func _ready() -> void:
 	var only := OS.get_environment("LINE")
 	if only != "original":
 		await _run(Aftershock, BETA_LAST)
+		await _run_descent()
 	if only != "main":
 		await _run(Campaign, "")
 	print("beta run test: " + str(fails == 0))
@@ -87,6 +88,28 @@ func _run(line: GDScript, last: String) -> void:
 	print("     %s: %d missions, %d chapters in %.0f s" % [name, missions.size(), seen.size(), (Time.get_ticks_msec() - t0) / 1000.0])
 	await _close()
 
+## the Fracture Descent (fd-02 to fd-07), the road out of Nexus the main story hands over to after Mission 10: every quest
+## through the same objective loop, to its end card
+func _run_descent() -> void:
+	_line = Descent
+	_clean()
+	await _open()
+	var ids: Array = Descent.QUESTS.map(func(q): return String(q.id))
+	var stuck := ""
+	var t0 := Time.get_ticks_msec()
+	while d and String(d.progress.current) != d.ACT_END:
+		var id := String(d.quest.get("id", ""))
+		if id == "":
+			break
+		if not await _play_chapter(id):
+			stuck = id
+			break
+	ok(stuck == "", "Fracture Descent: no quest stalls%s" % ("" if stuck == "" else ": stuck on %s (%s)" % [stuck, _state()]))
+	ok(d != null and (d.progress.done as Array) == ids, "Fracture Descent: every quest done in order: %s" % str(d.progress.done if d else []))
+	ok(Descent.chapter_cleared(), "Fracture Descent: cleared, so the story goes on to Chapter 2")
+	print("     Fracture Descent: %d quests in %.0f s" % [ids.size(), (Time.get_ticks_msec() - t0) / 1000.0])
+	await _close()
+
 ## a chapter's title card: CONTINUE THE STORY; the Fracture Descent's card (after Mission 10) hands over to the Descent,
 ## which descent_play plays: here it is marked cleared and the story comes back for Chapter 2, as the game does
 func _cards() -> void:
@@ -129,7 +152,7 @@ func _play_chapter(id: String) -> bool:
 			d.cutscene._end()
 			await _frames(2)
 			continue
-		if d.choice_view and d.choice_view.visible and not picked:
+		if "choice_view" in d and d.choice_view and d.choice_view.visible and not picked:
 			picked = true
 			var def: Dictionary = d._quest_def(id)
 			var opts: Array = def.get("options", [])
@@ -137,7 +160,7 @@ func _play_chapter(id: String) -> bool:
 			d.choice_view.chosen.emit(String(opts[0][0]) if not opts.is_empty() else "a")
 			await _frames(2)
 			continue
-		if d.race_view:
+		if "race_view" in d and d.race_view:
 			# a story race: race_play / racing tests drive the race itself; here the grid is handed the win
 			ok(d.race_view.track_id != "", "%s opens its race on %s" % [id, d.race_view.track_id])
 			d._raced = id
