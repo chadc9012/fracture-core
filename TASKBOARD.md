@@ -14,7 +14,7 @@ web-build (`src/`) feature work beyond verification and fixes.
 Append a row under *Claimed*, with your session link and the date, then push. Move it to *Done* with the commit when it lands.
 Rows are the lock; `git fetch` before you claim.
 
-**Finish first (owner, Nov 29 02:52: "make sure other sessions finish each task first").** One open claim per session.
+**Finish first (owner, Nov 29 02:52: "make sure other sessions finish each task first"; again 09:37: "tell each session to finish each task completely before starting new").** One open claim per session. Also in `CLAUDE.md`, which every session loads.
 Before you claim anything new, finish every row you already hold: land it, tests passing, row moved to *Done* with the commit.
 If you hold more than one open row, work them in the order they were claimed and claim nothing else until they are all done.
 A new owner ask that arrives while you hold an open row goes into your row as "next", not a new claim, unless the owner says to drop the current one.
