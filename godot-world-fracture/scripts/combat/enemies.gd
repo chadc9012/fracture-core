@@ -303,9 +303,36 @@ func _arm(e: Enemy) -> void:
 			return
 
 ## a hovering surveillance drone: a disc, a lens and four rotor pods
+## the Meshy surveillance drone (Nov 29, the enemies board): its camera eye turned to the mover's +Z, about DRONE_SPAN wide
+const DRONE_MODEL := "res://models/military/nexus-drone.glb"
+const DRONE_YAW := PI / 2.0   # the model looks down -X
+const DRONE_SPAN := 1.15
+
 func _drone_body(e: Enemy) -> void:
 	var n := Node3D.new()
 	e.mover.add_child(n)
+	if ResourceLoader.exists(DRONE_MODEL):
+		var m: Node3D = (load(DRONE_MODEL) as PackedScene).instantiate()
+		var box := AABB()
+		var first := true
+		for mi in m.find_children("*", "MeshInstance3D", true, false):
+			var b: AABB = (mi as MeshInstance3D).get_aabb()
+			var xf: Transform3D = (mi as MeshInstance3D).transform
+			var pa: Node = mi.get_parent()
+			while pa != m and pa is Node3D:
+				xf = (pa as Node3D).transform * xf
+				pa = pa.get_parent()
+			b = xf * b
+			box = b if first else box.merge(b)
+			first = false
+		var k := DRONE_SPAN / maxf(maxf(box.size.x, box.size.z), 0.01)
+		m.scale = Vector3.ONE * k
+		m.rotation.y = DRONE_YAW
+		m.position = Basis(Vector3.UP, DRONE_YAW) * (-box.get_center() * k)
+		n.add_child(m)
+		e.hover = float(e.def.fly)
+		return
+	# fallback while the model is missing: the old primitive drone
 	var body := StandardMaterial3D.new()
 	body.albedo_color = Color(0.16, 0.17, 0.2)
 	body.metallic = 0.7

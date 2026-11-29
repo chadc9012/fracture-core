@@ -82,7 +82,7 @@ func _initialize() -> void:
 func _process(_dt: float) -> bool:
 	frame += 1
 	if frame == 2:
-		cam.look_at(Vector3(0, 1.1, 0))
+		cam.look_at(Vector3(0, float(OS.get_environment("LOOKY")) if OS.has_environment("LOOKY") else 1.1, 0))
 	en.step(1.0 / 60.0)
 	if not OS.has_environment("FREE"):
 		for e in bots:
