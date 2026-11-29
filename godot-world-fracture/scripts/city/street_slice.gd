@@ -568,6 +568,11 @@ func _after_enemies() -> void:
 	op.text = "OPERATOR"
 	op.pressed.connect(open_profile)
 	_bar().add_child(op)
+	# LIFE (progress/life.gd): businesses, a crew, a family, a faction — the sandbox, open from the start
+	var lf := Button.new()
+	lf.text = "LIFE"
+	lf.pressed.connect(open_life)
+	_bar().add_child(lf)
 	# turn the screen without the phone's rotation lock in the way: AUTO → LANDSCAPE → PORTRAIT
 	var rot := Button.new()
 	rot.text = "⟳ " + String(Settings.get_value("orientation")).to_upper()
@@ -585,6 +590,18 @@ func open_profile() -> void:
 		profile_overlay = null
 		wallet = Gear.profile_load())
 	add_child(profile_overlay)
+
+var life_overlay: Control
+## the LIFE panel over the street; the wallet reloads on close (collections and buys move Nex)
+func open_life() -> void:
+	if life_overlay:
+		return
+	life_overlay = preload("res://scripts/progress/life_view.gd").new()
+	life_overlay.closed.connect(func():
+		life_overlay.queue_free()
+		life_overlay = null
+		wallet = Gear.profile_load())
+	add_child(life_overlay)
 
 func _fit_gear() -> void:
 	gunplay.set_loadout(Gear.loadout(gear))
