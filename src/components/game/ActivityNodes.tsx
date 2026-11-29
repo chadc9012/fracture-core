@@ -204,7 +204,7 @@ export function ActivityLaunch({ node, progression, onDeploy, onBack, active = t
 
   return (
     <section className="wf-launch wf-dest-in" aria-label={`${title} launch`} style={{ ["--node" as string]: color }}>
-      <img src={heroArt(node.art)} alt="" className="absolute inset-0 size-full object-cover" draggable={false} />
+      {heroArt(node.art) && <img src={heroArt(node.art)} alt="" className="absolute inset-0 size-full object-cover" draggable={false} />}
       <div className="wf-launch-shade" />
       <div className="relative flex h-full flex-col px-[calc(var(--u)*3.2)] pb-[calc(var(--u)*1.6)] pt-[calc(var(--u)*5.2)]">
         <div className="flex min-h-0 flex-1 gap-[calc(var(--u)*3)]">

@@ -1,5 +1,6 @@
 import { EMPTY_FLEET } from "@/game/fleet";
 import "./text-font";
+import { CANTOR_SCENARIO_ID, applyCantorKill } from "@/game/ashen-choir-raid";
 import { ASTRAVORE_SCENARIO_ID, applyAstravoreKill, hasStarbreaker, hollowStarNews } from "@/game/hollow-star-raid";
 import { FOUND_KEY as STORM_FOUND, stormPrompt, stormStep } from "@/game/storm-quests";
 import { DANCE_VENUES, danceBest, recordDance } from "@/game/dance";
@@ -1368,6 +1369,8 @@ export function GameCanvas() {
   const showScenarioRewards = (drops: { scenarioClaim?: Parameters<typeof grantScenarioReward>[1] }[]) => {
     const plan = planScenarioRewardCards(progressionRef.current, drops, shownRewardRuns.current);
     const last = plan[plan.length - 1];
+    // Raid 02's boss (ashen-choir-raid.ts): the kill is a clear of the Ashen Choir on the launched tier, on top of the Vestment card
+    if (plan.some((p) => p.scenarioId === CANTOR_SCENARIO_ID)) { const tierNow = getRaidLaunchTier(); const r = applyCantorKill(progressionRef.current, Date.now(), tierNow); const raidNex = nexBalance(r.progress.nexLedger) - nexBalance(progressionRef.current.nexLedger); const had = new Set(progressionRef.current.inventory.map((g) => `${g.id}@${g.power}`)); const dropped = r.progress.inventory.filter((g) => !had.has(`${g.id}@${g.power}`)).map((g) => g.name); if (raidNex > 0 || dropped.length) showLivingToast(`Raid cleared${raidNex > 0 ? ` · NΞ ${raidNex.toLocaleString("en-US")}` : ""}${dropped.length ? ` · dropped ${dropped.join(", ")}` : ""}`); setProgression((current) => applyCantorKill(current, Date.now(), tierNow).progress); }
     // Raid 01's boss: the raid's own rewards (Starbreaker on the first kill) ride on the same confirmed claim
     let first = false;
     if (plan.some((p) => p.scenarioId === ASTRAVORE_SCENARIO_ID)) { const tierNow = getRaidLaunchTier(); const r = applyAstravoreKill(progressionRef.current, Date.now(), tierNow); first = r.firstKill; const raidNex = nexBalance(r.progress.nexLedger) - nexBalance(progressionRef.current.nexLedger); const had = new Set(progressionRef.current.inventory.map((g) => `${g.id}@${g.power}`)); const dropped = r.progress.inventory.filter((g) => !had.has(`${g.id}@${g.power}`)).map((g) => g.name); if (raidNex > 0 || dropped.length) showLivingToast(`Raid cleared${raidNex > 0 ? ` · NΞ ${raidNex.toLocaleString("en-US")}` : ""}${dropped.length ? ` · dropped ${dropped.join(", ")}` : ""}`); setProgression((current) => applyAstravoreKill(current, Date.now(), tierNow).progress); }

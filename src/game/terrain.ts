@@ -1,4 +1,5 @@
 import { HOLLOW_STAR_SITE } from "./hollow-star-site";
+import { ASHEN_CHOIR_SITE } from "./ashen-choir-site";
 import { CRASH_SITE, trailMask } from "./verdant";
 import { districtDeckAt } from "./district-decks";
 import { forestRelief, openWoods, IMPACT_PIT } from "./forest-relief";
@@ -177,7 +178,7 @@ function detailHeight(x: number, z: number): number {
   if (suburb <= 0) return 0;
   const town = 1 - riverdaleWeight(x, z);
   if (town <= 0) return 0;
-  const arena = 1 - hollowStarWeight(x, z); // Astravore's arena is graded level
+  const arena = (1 - hollowStarWeight(x, z)) * (1 - ashenChoirWeight(x, z)); // the raid arenas are graded level
   if (arena <= 0) return 0;
   return (fbm(x * 0.04 + 11, z * 0.04 - 5, 2) - 0.5) * 2 * DETAIL_AMP * city * open * suburb * arena * town;
 }
@@ -212,6 +213,17 @@ export function hollowStarGroundLevel(): number {
   if (hollowStarLevel === null) hollowStarLevel = Math.max(WATER_LEVEL + 2, landformAt(HOLLOW_STAR_SITE.x, HOLLOW_STAR_SITE.z));
   return hollowStarLevel;
 }
+/** 1 on the Ashen Choir arena (ashen-choir-site.ts), easing to 0 over its fade, so the cathedral floor and the fight stand on level ground */
+export function ashenChoirWeight(x: number, z: number): number {
+  if (WORLD_SCALE === 1) return 0;
+  const d = Math.hypot(x - ASHEN_CHOIR_SITE.x, z - ASHEN_CHOIR_SITE.z);
+  return d >= ASHEN_CHOIR_SITE.r + ASHEN_CHOIR_SITE.fade ? 0 : 1 - smoothstep(ASHEN_CHOIR_SITE.r, ASHEN_CHOIR_SITE.r + ASHEN_CHOIR_SITE.fade, d);
+}
+let ashenChoirLevel: number | null = null;
+export function ashenChoirGroundLevel(): number {
+  if (ashenChoirLevel === null) ashenChoirLevel = Math.max(WATER_LEVEL + 2, landformAt(ASHEN_CHOIR_SITE.x, ASHEN_CHOIR_SITE.z));
+  return ashenChoirLevel;
+}
 /** 1 on Riverdale's graded ground (world.ts RIVERDALE), easing to 0 over its fade */
 export function riverdaleWeight(x: number, z: number): number {
   if (WORLD_SCALE === 1) return 0;
@@ -244,6 +256,8 @@ function preBankHeight(x: number, z: number): number {
   if (s > 0) h += (suburbGroundLevel() - h) * s;
   const a = hollowStarWeight(x, z);
   if (a > 0) h += (hollowStarGroundLevel() - h) * a;
+  const ac = ashenChoirWeight(x, z);
+  if (ac > 0) h += (ashenChoirGroundLevel() - h) * ac;
   const t = riverdaleWeight(x, z);
   if (t > 0) h += (riverdaleGroundLevel() - h) * t;
   return h;
