@@ -17,6 +17,7 @@ extends RefCounted
 ##   mantle_low           mantle_low.fbx            no     Climbing Onto A Box Or Short Fence
 ##   mantle_high          mantle_high.fbx           no     Pulling Up To A Ledge
 ##   ledge_catch          ledge_catch.fbx           no     Braced Hang To Crouch
+##   slide                slide.fbx                 no     Running Slide (keeps the hips' drop; its travel is the mover's)
 const DIR := "res://models/operators/moves/"
 const CLIPS := {
 	"crouch": ["crouch.fbx", true],
@@ -28,6 +29,7 @@ const CLIPS := {
 	"mantle_low": ["mantle_low.fbx", false],
 	"mantle_high": ["mantle_high.fbx", false],
 	"ledge_catch": ["ledge_catch.fbx", false],
+	"slide": ["slide.fbx", false, true],
 }
 const HIPS := "mixamorig_Hips"
 ## the clips go in their own library on each body's AnimationPlayer ("moves/crouch"): the body's "" library is the imported
@@ -107,12 +109,14 @@ static func install(anim: AnimationPlayer, sk: Skeleton3D) -> void:
 			a.track_set_path(t, NodePath(prefix + ":" + bone))
 			var ty := a.track_get_type(t)
 			if ty == Animation.TYPE_POSITION_3D:
-				if bone != HIPS or not looped:
+				var keep_y: bool = CLIPS[name].size() > 2 and bool(CLIPS[name][2])
+				if bone != HIPS or not (looped or keep_y):
 					a.remove_track(t)    # only the in-place clips keep the hips' height (the crouch); the rest is the mover's
 					continue
 				for i in a.track_get_key_count(t):
 					var v: Vector3 = a.track_get_key_value(t, i)
-					a.track_set_key_value(t, i, Vector3(v.x * k, v.y * k, v.z * k))
+					# a travelling clip (the slide) keeps only the hips' drop: the mover carries the body along the ground
+					a.track_set_key_value(t, i, Vector3(0.0, v.y * k, 0.0) if keep_y else Vector3(v.x * k, v.y * k, v.z * k))
 			elif ty == Animation.TYPE_SCALE_3D:
 				a.remove_track(t)
 		a.loop_mode = Animation.LOOP_LINEAR if looped else Animation.LOOP_NONE
