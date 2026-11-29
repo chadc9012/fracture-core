@@ -351,6 +351,9 @@ func _residential(at: Vector2) -> void:
 # ---------------------------------------------------------------- outside the glass
 
 func _seabed(c: Vector2, r: float) -> void:
+	# retired (Nov 29): the seabed is thalassia_reef.gd's now; these flat coral cones and kelp sticks read as spikes next to it
+	if true:
+		return
 	var rocks: Array[Transform3D] = []
 	var kelp: Array[Transform3D] = []
 	var coral: Array[Transform3D] = []

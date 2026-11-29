@@ -205,9 +205,9 @@ void fragment() {
 		c *= 1.0 + 0.11 * rip + 0.06 * rip2;
 		float silt = smoothstep(0.52, 0.74, vnoise(w * 0.07 + 5.0) * 0.65 + vnoise(w * 0.31) * 0.35);
 		c = mix(c, c * vec3(0.55, 0.62, 0.7), silt * 0.7);
-		float shell = step(0.988, hash2(floor(w * 5.0)));
+		float shell = step(0.988, hash2(floor(w * 5.0))) * (1.0 - smoothstep(0.12, 0.3, length(fract(w * 5.0) - 0.5)));
 		c += vec3(0.5, 0.45, 0.4) * shell * 0.5;
-		float pebble = step(0.97, hash2(floor(w * 2.2 + 17.0))) * smoothstep(0.3, 0.5, vnoise(w * 1.9));
+		float pebble = step(0.97, hash2(floor(w * 2.2 + 17.0))) * (1.0 - smoothstep(0.18, 0.4, length(fract(w * 2.2 + 17.0) - 0.5)));
 		c = mix(c, vec3(0.22, 0.26, 0.3), pebble * 0.7);
 		// steep faces are bare rock with strata that follow the contours
 		float strata = 0.5 + 0.5 * sin(w.x * 0.3 + w.y * 0.22 + vnoise(w * 0.4) * 5.0) ;
