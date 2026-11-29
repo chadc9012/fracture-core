@@ -63,7 +63,7 @@ func _initialize() -> void:
 	var it := MW.grant(d, "06", 120.0)
 	ok(not it.is_empty() and it.name == "Phase Katana" and it.slot == "melee" and int(it.power) == 130, "a first clear pays the weapon at operator power + 10")
 	ok(MW.grant(d, "06", 120.0).is_empty() and MW.grant(d, "07", 120.0).is_empty(), "paid once, and a mission with none pays none")
-	var n := d.items.size()
+	var n: int = d.items.size()
 	var got := MW.backfill(d, ["06", "10", "12", "99"], 120.0)
 	ok(got.size() == 2 and d.items.size() == n + 2 and MW.backfill(d, ["06", "10", "12"], 120.0).is_empty(), "the backfill pays only the earlier clears still missing")
 	print("mission weapons test: %d failed" % failed)

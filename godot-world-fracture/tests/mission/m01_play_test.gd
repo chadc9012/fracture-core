@@ -32,8 +32,7 @@ func _ready() -> void:
 	Mission.skip_cinema = true
 	m = Mission.new()
 	add_child(m)
-	await get_tree().process_frame
-	await get_tree().process_frame
+	await m.built        # the mission builds behind its loading card, a step a frame
 	ok(m.room == "apt" and m.story.phase == "MORNING", "wakes in 12-04")
 	await use_tag("news")
 	ok(m.story.phase == "MORNING" and not m.story.done.has("news"), "the news waits")

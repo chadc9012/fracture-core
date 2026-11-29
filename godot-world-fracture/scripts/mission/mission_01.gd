@@ -107,12 +107,25 @@ var _fire_btn: Button
 var _btns: Array = []
 var _keys := {}
 
+## Loading (owner, Nov 28: "loading in the first mission before you get into apartment"): the whole street, the four
+## interiors and the cinematic's props were built in one frame of _ready, so the phone showed a frozen screen for seconds
+## before the apartment. Now a loading card is up first, the build runs a step a frame with its bar filling, and the card
+## fades once the apartment has drawn (the first frame compiles the shaders). `built` / `is_built` tell callers.
+signal built
+var is_built := false
+var _loading: Control
+var _load_bar: ColorRect
+
 func _ready() -> void:
 	_rng.seed = 2207
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	touch = DisplayServer.is_touchscreen_available() or OS.has_feature("mobile")
+	_loading_card()
+	await get_tree().process_frame
+	await get_tree().process_frame
 	_load_profile()
 	var svc := SubViewportContainer.new()
+	move_child(_loading, -1)
 	svc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	svc.stretch = true
 	add_child(svc)
@@ -129,12 +142,15 @@ func _ready() -> void:
 	world = street_root
 	_environment()
 	_street()
+	await _step(0.15)
 	_buildings()
+	await _step(0.3)
 	_skyline()
 	_props()
 	_cars()
 	_residences_front()
 	_street_collision()
+	await _step(0.45)
 	for c in street_root.get_children():
 		if c is WorldEnvironment:
 			street_env = (c as WorldEnvironment).environment
@@ -147,10 +163,12 @@ func _ready() -> void:
 	world = int_root
 	_interior_env()
 	_apartment()
+	await _step(0.6)
 	_hallway()
 	_lounge()
 	_lobby()
 	_interior_skyline()
+	await _step(0.75)
 	_cine_props = { "cracks": Cinema.window_cracks(self), "tear": Cinema.sky_tear(self), "nova": Cinema.nova_ui(self, APT + Vector3(5.0, 0, -2.4)) }
 	_cine_props.sleeper = Cinema.sleeper(self)
 	_stairwell = Cinema.stairwell(self)
@@ -173,6 +191,8 @@ func _ready() -> void:
 	_cine_cam.far = 2500.0
 	street_root.add_child(_cine_cam)
 	_build_hud()
+	move_child(_loading, -1)
+	await _step(0.9)
 	_cs = Cutscene.new()
 	add_child(_cs)
 	_cs.cam = _cine_cam
@@ -196,6 +216,63 @@ func _ready() -> void:
 		else:
 			_say([["", "Apartment 12-04. Morning light through the glass. Just another day in Nexus City."]])
 	_update_hud()
+	await _step(1.0)
+	# two drawn frames under the card (the first compiles the room's shaders), then it fades
+	await get_tree().process_frame
+	await get_tree().process_frame
+	is_built = true
+	built.emit()
+	var tw := create_tween()
+	tw.tween_property(_loading, "modulate:a", 0.0, 0.45)
+	tw.tween_callback(_loading.queue_free)
+
+func _step(f: float) -> void:
+	if _load_bar:
+		_load_bar.size.x = 360.0 * f
+	await get_tree().process_frame
+
+func _loading_card() -> void:
+	_loading = Control.new()
+	_loading.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_loading.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(_loading)
+	var bg := ColorRect.new()
+	bg.color = Color(0.02, 0.025, 0.04)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_loading.add_child(bg)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_loading.add_child(center)
+	var box := VBoxContainer.new()
+	box.custom_minimum_size = Vector2(360, 0)
+	box.add_theme_constant_override("separation", 10)
+	center.add_child(box)
+	var m := Label.new()
+	m.text = "MISSION 01"
+	m.add_theme_font_size_override("font_size", 14)
+	m.modulate = Color(0.55, 0.75, 1.0)
+	box.add_child(m)
+	var t := Label.new()
+	t.text = "THE FRACTURE"
+	t.add_theme_font_size_override("font_size", 34)
+	box.add_child(t)
+	var w := Label.new()
+	w.text = "Nexus City Residences · Apartment 12-04"
+	w.modulate = Color(0.8, 0.82, 0.88)
+	box.add_child(w)
+	var track := ColorRect.new()
+	track.color = Color(1, 1, 1, 0.12)
+	track.custom_minimum_size = Vector2(360, 4)
+	box.add_child(track)
+	_load_bar = ColorRect.new()
+	_load_bar.color = GOLD
+	_load_bar.size = Vector2(0, 4)
+	track.add_child(_load_bar)
+	var l := Label.new()
+	l.text = "LOADING"
+	l.add_theme_font_size_override("font_size", 12)
+	l.modulate = Color(1, 1, 1, 0.5)
+	box.add_child(l)
 
 # --------------------------------------------------------------------------------------------- saving
 func _load() -> void:
@@ -1718,6 +1795,8 @@ func _camera_punch(strength: float) -> void:
 
 # --------------------------------------------------------------------------------------------- the frame loop
 func _process(delta: float) -> void:
+	if not is_built:
+		return
 	_now += delta
 	# subtitles
 	if _line_t > 0.0:
@@ -1862,6 +1941,8 @@ func _read_input() -> void:
 	op.run = _keys.get(KEY_SHIFT, false) or _joy_vec.length() > 0.85
 
 func _input(e: InputEvent) -> void:
+	if not is_built:
+		return
 	if e is InputEventKey:
 		var k := e as InputEventKey
 		_keys[k.keycode] = k.pressed
@@ -2272,6 +2353,8 @@ func _draw_minimap() -> void:
 # --------------------------------------------------------------------------------------------- shots (testing)
 ## jump straight to a moment: "apt", "lobby", "hall", "lounge", "street", "cine", "dazed", "surge", "anchor", "done"
 func shot(moment: String) -> void:
+	if not is_built:
+		await built
 	_cs.stop()
 	# cutscene captures: "op-2" plays the opening from its third shot, "fr-5" the Fracture from its sixth, "fp-4" the
 	# stairwell, "nw-1" the new world
