@@ -22,6 +22,8 @@ import { RAID_STAGE_IDS, clearedStages, featuredStage, lockedOut } from "@/game/
 import { weeklyRaidChallenge } from "@/game/difficulty-ladder";
 import { RAID_TIERS } from "@/game/difficulty-ladder";
 import { setRaidLaunchTier } from "@/game/raid-launch";
+import { trialOfRaid, trialRunId } from "@/game/raid-trials";
+import { isAttuned } from "@/game/raid-lockout";
 import { STRIKE_MODE_NAME, STRIKE_SITES, strikeRegionOf, strikeRunId } from "@/game/strike-sites";
 import { strikeTierUnlocked, weeklyStrike } from "@/game/strikes";
 import { STRIKE_TIERS, tierById } from "@/game/difficulty-ladder";
@@ -260,6 +262,17 @@ function RaidView({ progression, onDeploy }: { progression: PlayerProgression; o
                 <p className="mt-2 text-[10px] text-muted-foreground">Encounters reset every Monday. Each one drops its own gear.</p>
                 {raid.id === HOLLOW_STAR_ID && <p className="mt-1 text-[10px] text-primary">Weekly challenge · {weeklyRaidChallenge(Date.now()).name}: {weeklyRaidChallenge(Date.now()).effect} Featured encounter: {HOLLOW_STAR.stages.find((x) => x.id === featuredStage(Date.now()))?.name}</p>}
               </div>
+              {(() => {
+                const tr = trialOfRaid(raid.id), region = REGIONS.find((r) => r.id === raid.homeRegion);
+                if (!tr || !region) return null;
+                const tier = raidTierUnlocked(progression, raid.id, tierId) ? tierId : "normal", attuned = isAttuned(progression, raid.id, tier);
+                const approach = () => onDeploy({ id: `dungeon:${trialRunId(tr.id, tier)}`, name: tr.name, sub: `Raid approach · ${tr.place}`, color: tr.theme.glow, x: region.x + 24, z: region.z + 24 });
+                return <div className="mt-4 border border-foreground/15 p-3">
+                  <p className="ui-kicker">Approach trial · climb and drop</p>
+                  <p className="mt-1 text-[10px] text-muted-foreground">A parkour floor, a puzzle floor and a gatekeeper. Clear it to attune to this raid on {tier} for the week: the raid then pays a shard bonus.</p>
+                  <Button size="sm" variant="outline" className="mt-2 font-mono uppercase tracking-widest" onClick={approach}>{attuned ? "Attuned · run again" : "Run the approach"}</Button>
+                </div>;
+              })()}
               <Button className="mt-4 font-mono uppercase tracking-widest" onClick={go}><Swords /> Launch raid</Button>
             </section>
           </div>
