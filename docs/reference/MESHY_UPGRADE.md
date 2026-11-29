@@ -181,3 +181,10 @@ height, fitted to the footprint, the map's slim 6 m towers taking the glass / re
 stretched up to 1.8x; full model to 70 m, its LOD past; no near shadows at night or below the high tier (Nexus street
 view 2.69M → 0.91M triangles). Also nexus_districts `tile_skyline` (the avenue's distant towers) and the drive block's
 two rows (driving/city_buildings.gd).
+
+Nov 29 ("Remove any of the old buildings that I didn't like and replace them"): the old building models are deleted
+(models/buildings nexus-civic-a/b/c, nexus-terrace-a/b, nexus-spire, neon-v-A..F, neon-block-a/b, neon-tower-a/b/c,
+riverdale-corner; models/city apartment, brick, deco, office, villa — none referenced after the swap); every Neon race
+lot takes a model (cells drawn within 340 m, 260 m below the high tier); the regions' city yards, garages and stations
+and footprints down to 1.5 m take them too; every street's buildings light their windows at night. Kept: the
+half-timbered towns (Old Harrow, Goldenreach), the scrap outposts (Wastelands, Ember), houses and domes.

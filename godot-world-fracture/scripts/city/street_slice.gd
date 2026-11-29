@@ -1365,7 +1365,7 @@ func _wet_night() -> void:
 ## builds without them (owner's phone test, Nov 9)
 const CleanProps := preload("res://scripts/city/clean_props.gd")
 const PeoplePlaces := preload("res://scripts/npc/people.gd")
-const SHATTERED := ["planter.glb", "bus-shelter.glb", "apartment.glb", "brick.glb", "office.glb", "deco.glb", "villa.glb"]
+const SHATTERED := ["planter.glb", "bus-shelter.glb"]   # (the Nov 9 Meshy blocks are deleted: the realistic city replaced them, Nov 29)
 func prop(file: String, height: float, pos: Vector3, yaw_deg := 0.0) -> Node3D:
 	if file.get_file() in SHATTERED:
 		return null
@@ -1493,8 +1493,8 @@ func _buildings() -> void:
 			var h: float = float(pick[1]) * _rng.randf_range(0.92, 1.1)
 			# Meshy models face +z; turning by -90 * side faces them across the street
 			var b := prop(String(pick[0]), h, Vector3(side * half, 0.0, z), -90.0 * side)
-			if b and night and style == "nexus":
-				_night_facade(b)
+			if b and night:
+				_night_facade(b)   # every street's buildings light their own windows at night (the realistic city, Nov 29)
 			var width := 18.0
 			if b:
 				var size: Vector3 = b.get_meta("size")
@@ -1505,9 +1505,6 @@ func _buildings() -> void:
 					_casino_at = b.position
 					# the tower rises behind the podium, its foot clear of the podium's back
 					_casino_tower = CasinoTower.build(world, Vector3(side * (half + size.z + CasinoTower.RADIUS + 4.0), 0.0, b.position.z))
-				if style == "nexus" and String(pick[0]) == "apartment.glb":
-					# street-level shops on the apartment blocks
-					prop("shopfront.glb", 5.2, Vector3(side * (half + 4.0), 0.18, b.position.z), -90.0 * side)
 			z += width + _rng.randf_range(0.0, 1.5)
 			k += 1
 
