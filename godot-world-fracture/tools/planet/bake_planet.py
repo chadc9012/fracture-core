@@ -3,8 +3,9 @@
 map looks" -> continents looked fake, "bring back my art").
 
 The owner's board painting (public/maps/globe/veyra.jpg, exported as generated/veyra.jpgb) has all twelve continents
-painted on one side of the planet, the rest filler. This cuts each continent out of the painting - land only, its
-painted name and icon with it - and lays it down at its spread position from data/planet_layout.json, keeping its
+painted on one side of the planet, the rest filler. clean_art.py paints its name boxes and badges out (Nov 29, "fix
+and clean up": moved round the globe they were cut off and soft, and doubled the markers' names); this cuts each
+continent out of the cleaned painting - land only - and lays it down at its spread position from data/planet_layout.json, keeping its
 shape and north-up (an azimuthal-equidistant move round the sphere, so it looks on the globe as it did). The eight
 lands promoted to continents of their own are cut from unnamed painted land of the right kind (mirrored, so they do not
 read as copies). Under them, an ocean in the painting's own navy and turquoise, shallows round every coast, wisps of
@@ -107,7 +108,13 @@ def sample(img, lat, lon):
 
 
 def main():
-    art_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "generated/veyra.jpgb")
+    # the owner's painting with its lettering painted out (clean_art.py; made on the spot when missing)
+    art_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "generated/veyra_clean.png")
+    if not os.path.exists(art_path):
+        sys.path.insert(0, HERE)
+        import clean_art
+        sys.argv = [sys.argv[0]]
+        clean_art.main()
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "textures/planet/veyra.jpg")
     art = np.asarray(Image.open(io.BytesIO(open(art_path, "rb").read())).convert("RGB"), np.float32) / 255.0
     lay = json.load(open(os.path.join(ROOT, "data/planet_layout.json")))
@@ -162,9 +169,10 @@ def main():
         landness = 1.0 - sea if kind == "land" else np.ones_like(r)
         bright = (r + g + b) / 3
         landness = np.maximum(landness, np.clip((bright - 0.7) * 5, 0, 1))  # snow and ice are land
-        # the fade starts past 80 % of the reach (the painted names sit inside it) and wanders with noise there
-        rag = (fine[m] - 0.5) * 0.35 + (wisp[m] - 0.5) * 0.2
-        edge = np.clip((reach * (1.0 + rag) - d[m]) / (reach * 0.2), 0, 1)
+        # a coast, not a disc: the painting's land runs on into its neighbours, so the cut wanders well inside the reach
+        # with two scales of noise and fades over a short band
+        rag = (fine[m] - 0.5) * 0.9 + (wisp[m] - 0.5) * 0.5
+        edge = np.clip((reach * (0.8 + rag) - d[m]) / (reach * 0.12), 0, 1)
         a = landness * edge
         cur = land_alpha[m]
         take = a > cur
