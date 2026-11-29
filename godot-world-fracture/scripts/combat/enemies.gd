@@ -285,6 +285,12 @@ func _arm(e: Enemy) -> void:
 			e.held.rotation.y = PI
 			att.add_child(e.held)
 			e.held.add_child((load(path) as PackedScene).instantiate())
+			# aimed in world space once the skeleton has its pose for the frame: aimed before the walk / run moved the hand,
+			# the rifle swung with the arm and pointed at the ground or the sky (owner, Nov 28: "guns are still rendering
+			# backwards")
+			e.held.top_level = true
+			e.set_meta("hand_bone", i)
+			sk.skeleton_updated.connect(_aim_gun.bind(e))
 			return
 
 ## a hovering surveillance drone: a disc, a lens and four rotor pods
@@ -353,12 +359,17 @@ func step(dt: float) -> void:
 ## fixed angle it followed the walk and run clips' arm swing and pointed behind the back or at the sky (owner, Nov 23:
 ## "NPCs and other characters gun still flipped backwards"); now it aims at the foe in a fight, else down the heading
 func _aim_gun(e: Enemy) -> void:
-	if not e.held or not e.held.is_inside_tree() or not e.mover.visible or e.state == State.DOWN:
+	if not e.held or not e.held.is_inside_tree() or not e.mover.visible:
 		return
-	var hand := e.held.get_parent() as Node3D
-	if not hand:
+	var sk: Skeleton3D = e.mover.rig.skeleton if e.mover.rig else null
+	if not sk or not e.has_meta("hand_bone"):
 		return
-	var at := hand.global_position
+	var hand: Transform3D = sk.global_transform * sk.get_bone_global_pose(int(e.get_meta("hand_bone")))
+	var at: Vector3 = hand.origin
+	if e.state == State.DOWN:
+		# falling: the rifle goes down with the hand, as it was mounted (stock in the palm)
+		e.held.global_transform = Transform3D(hand.basis.orthonormalized() * Basis(Vector3.UP, PI), at)
+		return
 	var dir := Vector3.ZERO
 	if e.state == State.ENGAGE or e.state == State.ALERT:
 		var foe: Variant = e.get_meta("foe") if e.has_meta("foe") else null
@@ -371,7 +382,7 @@ func _aim_gun(e: Enemy) -> void:
 	dir = dir.normalized()
 	if absf(dir.y) > 0.98:
 		return
-	e.held.global_transform = Transform3D(Basis.looking_at(-dir, Vector3.UP), at)
+	e.held.global_transform = Transform3D(Basis.looking_at(dir, Vector3.UP), at)
 
 func _step_enemy(e: Enemy, dt: float) -> void:
 	if e.has_meta("puppet"):
@@ -712,7 +723,7 @@ func _attack(e: Enemy, dist: float) -> void:
 
 func _muzzle(e: Enemy) -> Vector3:
 	if e.held:
-		return e.held.global_transform * Vector3(0, 0.07, 0.8)
+		return e.held.global_transform * Vector3(0, 0.07, -0.8)
 	return e.mover.position + Vector3(0, 1.3 if e.def.fly <= 0.0 else -0.05, 0)
 
 ## the height on a body that fire aims at and sight lines look for: the operator's own (operator_player.gd `aim_y`,
