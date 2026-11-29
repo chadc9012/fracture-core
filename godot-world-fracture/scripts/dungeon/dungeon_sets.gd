@@ -144,7 +144,9 @@ static func burial_gates(world: Node3D) -> Dictionary:
 	# the sunlit floor (faked GI: low, wide, shadowless), cyan glyph light by the gates, the open roof washed sky-blue
 	var sun := DirectionalLight3D.new()
 	sun.light_color = Color(1.0, 0.76, 0.46)
-	sun.light_energy = 4.2
+	# the phone's renderer (mobile) drew the same sun about half as bright as the desktop ones: the gold stripes went dim
+	var mobile := RenderingServer.get_current_rendering_method() == "mobile"
+	sun.light_energy = 4.2 * (1.7 if mobile else 1.0)
 	sun.shadow_enabled = true
 	sun.shadow_blur = 1.4
 	sun.directional_shadow_max_distance = 90.0
