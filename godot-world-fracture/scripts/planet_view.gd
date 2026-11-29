@@ -7,8 +7,8 @@ const Phone := preload("res://scripts/phone.gd")
 ## a pinch or + / −), every continent is a marker with its name, and nothing else sits on the globe until you pick one.
 ## Tap a continent and the travel panel slides in — its regions, the places in each (a GTA-style list with a marker
 ## for each kind of place) and FAST TRAVEL, which puts you on foot at the place you picked (main.gd `_fast_travel` →
-## arrival_view.gd `spawn_poi`), or MAP for the region's 2D map. Tap open sea or ✕ to close the panel. Air routes show
-## only from the continent you picked. The surface is tools/planet/bake_planet.py's painting of data/planet_layout.json
+## arrival_view.gd `spawn_poi`), or MAP for the region's 2D map. Tap open sea or ✕ to close the panel. No route lines
+## are drawn (Nov 29). The surface is tools/planet/bake_planet.py's painting of data/planet_layout.json
 ## (the owner's painted continents cut from their board art, its lettering painted out, and spread over the planet; the
 ## markers name every continent).
 
@@ -174,11 +174,10 @@ func _build_globe(area: Control) -> void:
 	_cam.fov = 38
 	_cam.near = 0.05
 	_vp.add_child(_cam)
-	# overlay: the selected continent's routes, ocean names and the markers in screen space
+	# overlay: ocean names and the markers in screen space (no route lines: owner, Nov 29 "remove dotted lines from map")
 	_overlay = Control.new()
 	_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_overlay.draw.connect(_draw_overlay)
 	area.add_child(_overlay)
 	for o in Data.planet.get("oceans", []):
 		var l := Data.label(String(o.name).to_upper(), 10, Color(0.62, 0.78, 0.95, 0.5))
@@ -270,7 +269,6 @@ func _process(delta: float) -> void:
 	_cam.position = _cam_dir * _dist
 	_cam.look_at(Vector3.ZERO, Vector3.UP if absf(_cam_dir.y) < 0.98 else Vector3.FORWARD)
 	_place_labels()
-	_overlay.queue_redraw()
 
 func _visible_at(p: Vector3) -> float:
 	return p.normalized().dot(_cam_dir)
@@ -309,44 +307,6 @@ func _place_labels() -> void:
 			l.position = _cam.unproject_position(p) - l.size / 2
 			l.modulate.a = clampf((f - 0.3) / 0.3, 0.0, 1.0)
 
-## the picked continent's air routes only: dashed great-circle arcs, hidden behind the planet
-func _draw_overlay() -> void:
-	if selected == "":
-		return
-	for r in Data.planet.get("routes", []):
-		if r[0] != selected and r[1] != selected:
-			continue
-		var a = Data.continent(r[0])
-		var b = Data.continent(r[1])
-		if a.is_empty() or b.is_empty():
-			continue
-		var A := Data.lat_lon_to_vec(a.lat, a.lon)
-		var B := Data.lat_lon_to_vec(b.lat, b.lon)
-		var arc := A.angle_to(B)
-		var prev: Variant = null
-		for i in 41:
-			var t := i / 40.0
-			var p := A.slerp(B, t) * (1.01 + sin(PI * t) * arc * 0.09)
-			var s := _cam.unproject_position(p)
-			var vis := not _occluded(p)
-			if prev != null and vis and i % 2 == 0:
-				_overlay.draw_line(prev, s, Color(0.8, 0.92, 1.0, 0.55), 1.5, true)
-			prev = s if vis else null
-
-## is a point behind the planet as the camera sees it (the line of sight meets the sphere first)?
-func _occluded(p: Vector3) -> bool:
-	var c := _cam.position
-	var d := p - c
-	var a := d.dot(d)
-	var b := 2.0 * c.dot(d)
-	var cc := c.dot(c) - 1.0
-	var disc := b * b - 4.0 * a * cc
-	if disc < 0.0:
-		return false
-	var t := (-b - sqrt(disc)) / (2.0 * a)
-	return t > 0.0 and t < 0.999
-
-## pick a continent: the globe turns to it and the travel panel opens on its first region
 func select(id: String) -> void:
 	var c = Data.continent(id)
 	if c.is_empty():
