@@ -10,7 +10,7 @@ const Sound := preload("res://scripts/audio/sound.gd")
 ##   scout     Data Drone Scout    cipher-robot   rifle, keeps 14 m, strafes            hull 30
 ##   elite     Data Drone Elite    goliath-robot  heavy bursts, walks in to 10 m        hull 60
 ##   executor  Executor            nyx-robot      blade, runs you down, swings at 2 m   hull 50
-##   marksman  Grid Marksman       cipher-robot   one hard shot, holds 30 m             hull 30
+##   marksman  Nexus Sniper        cipher-robot   one hard shot, holds 30 m             hull 30
 ##   drone     Surveillance Drone  built          hovers at 4 m, weak zaps              hull 15
 ##
 ## Fighting moves (Nov 22, owner: "enemy melee attacks and defensive behavior"): every hit carries poise; past the type's
@@ -40,7 +40,7 @@ const TYPES := {
 	"raider": { "name": "Raider Grunt", "frame": "cipher", "model": "raider-grunt", "outfit": "npc-army", "plating": "", "optics": "", "hull": 65.0, "range": 16.0, "speed": 0.85, "damage": 7.0, "cool": 1.2, "burst": 4, "spread": 0.06, "melee": false, "fly": 0.0, "weapon": "rifle.glb", "scale": 1.0, "poise": 40.0, "evade": 0.3, "guard": "", "role": "flank", "aggro": 0.85 },
 	"elite": { "name": "Data Drone Elite", "frame": "goliath", "plating": "cobalt", "optics": "amber", "hull": 160.0, "range": 10.0, "speed": 0.55, "damage": 9.0, "cool": 1.8, "burst": 4, "spread": 0.07, "melee": false, "fly": 0.0, "weapon": "rifle-fusion.glb", "scale": 1.08, "shield": 30.0, "poise": 110.0, "evade": 0.0, "guard": "brace", "role": "assault", "aggro": 0.8 },
 	"executor": { "name": "Executor", "frame": "nyx", "plating": "crimson", "optics": "red", "hull": 150.0, "range": 1.8, "speed": 1.0, "damage": 16.0, "cool": 1.1, "burst": 1, "spread": 0.0, "melee": true, "fly": 0.0, "weapon": "", "scale": 1.0, "poise": 70.0, "evade": 0.25, "guard": "block", "combo": 3, "role": "assault", "aggro": 1.0 },
-	"marksman": { "name": "Grid Marksman", "frame": "cipher", "plating": "ivory", "optics": "violet", "hull": 45.0, "range": 30.0, "speed": 0.6, "damage": 28.0, "cool": 3.2, "burst": 1, "spread": 0.012, "melee": false, "fly": 0.0, "weapon": "rifle-sniper.glb", "scale": 1.0, "poise": 35.0, "evade": 0.5, "guard": "", "role": "cover", "aggro": 0.2 },
+	"marksman": { "name": "Nexus Sniper", "frame": "cipher", "plating": "ivory", "optics": "violet", "hull": 45.0, "range": 30.0, "speed": 0.6, "damage": 28.0, "cool": 3.2, "burst": 1, "spread": 0.012, "melee": false, "fly": 0.0, "weapon": "rifle-sniper.glb", "tint": 0.1, "scale": 1.0, "poise": 35.0, "evade": 0.5, "guard": "", "role": "cover", "aggro": 0.2 },
 	"drone": { "name": "Surveillance Drone", "frame": "", "plating": "", "optics": "cyan", "hull": 22.0, "range": 9.0, "speed": 0.9, "damage": 3.0, "cool": 0.9, "burst": 2, "spread": 0.06, "melee": false, "fly": 4.0, "weapon": "", "scale": 1.0, "poise": 25.0, "evade": 0.0, "guard": "", "role": "suppress", "aggro": 0.5 },
 }
 const SIGHT := 40.0
@@ -190,7 +190,7 @@ func setup(p: Node3D, g: Node3D) -> void:
 ## who wears which authored soldier: [model, frame, body] (catalog.gd model_path); a type not listed keeps its look
 const SUITS := {
 	"scout": ["nexus-infantry", "cipher", "male"],      # Meshy, Nov 24, from the enemies board's Nexus Infantry
-	"marksman": ["nexus-infantry", "cipher", "male"],
+	"marksman": ["nexus-sniper", "cipher", "male"],      # Meshy, Nov 28: the Nexus Sniper (ghillie cloak), same board
 	"elite": ["titan", "goliath", "male"],
 	"executor": ["warlock", "cipher", "female"],
 }
@@ -248,7 +248,7 @@ func spawn(type: String, at: Vector3, beat: Array = [], team := -1) -> Enemy:
 			e.team = team
 			_tint(e, team_color(team))
 		elif SUITS.has(type):
-			_tint(e, Color(String(Catalog.find("plating", e.def.plating).get("hex", "#8b929c"))), 0.35)
+			_tint(e, Color(String(Catalog.find("plating", e.def.plating).get("hex", "#8b929c"))), float(e.def.get("tint", 0.35)))
 	else:
 		_drone_body(e)
 	e.target = Gunplay.Target.new(_box(e), float(e.def.hull) * level_hull(level), null)
