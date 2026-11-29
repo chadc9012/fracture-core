@@ -37,6 +37,12 @@ void vertex() {
 	wnorm = NORMAL;   // the ground mesh is unrotated: its normals are world normals
 }
 
+float sea_h(vec2 w) {
+	float warp = vnoise(w * 0.11) * 9.0;
+	return 0.11 * sin((w.x * 0.82 + w.y * 0.57) * 1.7 + warp) + 0.06 * sin((w.x * -0.4 + w.y * 0.9) * 0.9 + warp * 0.6)
+		+ 0.18 * vnoise(w * 0.9) + 0.09 * vnoise(w * 2.7) + 0.05 * vnoise(w * 7.3);
+}
+
 void fragment() {
 	// dither the lookup by a texel so cover edges read as ragged ground, not pixels (the index itself must stay exact)
 	// The stepped edges still showed from the ground (polish, Nov 21), so: warp the lookup at the texel's own scale, blend
@@ -198,6 +204,11 @@ void fragment() {
 		c += vec3(16.0, 15.0, 14.0) / 255.0 * grain;
 	}
 	if (sea > 0.5) {
+		// micro-relief: the ripples, grain and pits bend the normal so the light picks the floor out in detail
+		vec2 e = vec2(0.35, 0.0);
+		float h0 = sea_h(w);
+		vec2 g = vec2(sea_h(w + e.xy) - h0, sea_h(w + e.yx) - h0) / 0.35;
+		NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(-g.x, 0.0, -g.y, 0.0)).xyz * 0.9);
 		float steep = 1.0 - normalize(wnorm).y;
 		float warp = vnoise(w * 0.11) * 9.0;
 		float rip = sin((w.x * 0.82 + w.y * 0.57) * 1.7 + warp);

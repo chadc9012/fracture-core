@@ -65,8 +65,19 @@ uniform float sway = 0.0;
 uniform float rough = 0.7;
 uniform float tip = 0.0;
 varying vec3 vcol;
+varying vec3 wp;
+varying vec3 wn;
+uniform float caus = 0.5;
+float h3(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float n3(vec3 p) {
+	vec3 i = floor(p); vec3 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y),
+		mix(mix(h3(i + vec3(0, 0, 1)), h3(i + vec3(1, 0, 1)), f.x), mix(h3(i + vec3(0, 1, 1)), h3(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}
 void vertex() {
 	vcol = INSTANCE_CUSTOM.rgb;
+	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	if (sway > 0.0) {
 		float h = COLOR.r;
 		vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -77,7 +88,14 @@ void vertex() {
 }
 void fragment() {
 	float g = mix(0.55, 1.0, UV.y);
-	vec3 c = vcol * g;
+	// surface grain: mottling, pits and polyp dots in world space so every instance differs, plus the sun's net on top faces
+	float mott = n3(wp * 0.9) * 0.6 + n3(wp * 3.1) * 0.3 + n3(wp * 9.0) * 0.1;
+	float dots = smoothstep(0.62, 0.8, n3(wp * 7.0));
+	vec3 c = vcol * g * (0.8 + 0.6 * mott) * (1.0 - 0.28 * dots);
+	c = mix(c, c * vec3(1.15, 1.05, 0.9), smoothstep(0.55, 0.9, n3(wp * 0.35)));
+	float k1 = 1.0 - abs(n3(vec3(wp.x * 0.33 + TIME * 0.17, wp.z * 0.33 - TIME * 0.11, 3.0)) * 2.0 - 1.0);
+	float k2 = 1.0 - abs(n3(vec3(wp.x * 0.47 - TIME * 0.13, wp.z * 0.47 + TIME * 0.19, 9.0)) * 2.0 - 1.0);
+	c += vec3(0.3, 0.65, 0.7) * pow(k1 * k2, 6.0) * 1.5 * caus * clamp(wn.y, 0.0, 1.0);
 	c = mix(c, vec3(1.0, 0.95, 0.85), tip * smoothstep(0.82, 1.0, UV.y));
 	ALBEDO = c;
 	EMISSION = c * glow * (0.6 + 0.8 * UV.y);
@@ -483,11 +501,11 @@ func _xf(p: Vector2, scale: Vector3, yaw := -1.0, sink := 0.0) -> Transform3D:
 	return Transform3D(Basis(Vector3.UP, (_rng.randf() * TAU) if yaw < 0.0 else yaw).scaled(scale), Vector3(p.x, y, p.y))
 
 func _reef() -> void:
-	var coral_mat := _shader_mat(REEF_SHADER, {"glow": 0.28, "rough": 0.6, "tip": 0.0})
+	var coral_mat := _shader_mat(REEF_SHADER, {"glow": 0.45, "rough": 0.6, "tip": 0.0})
 	var palette := [Color(0.98, 0.42, 0.36), Color(0.95, 0.25, 0.6), Color(0.62, 0.35, 0.95), Color(0.2, 0.85, 0.8), Color(0.98, 0.78, 0.25), Color(0.95, 0.55, 0.2)]
 	for variant in 3:
 		var xf: Array[Transform3D] = []
-		for p in _spots("coral", 46, 100 + variant):
+		for p in _spots("coral", 70, 100 + variant):
 			var s := _rng.randf_range(1.4, 3.6)
 			xf.append(_xf(p, Vector3(s, s * _rng.randf_range(0.9, 1.5), s)))
 		_multi("coral", _branching_coral(10 + variant), xf, _colors(palette, xf.size()), coral_mat, 190.0)

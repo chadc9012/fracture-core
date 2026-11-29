@@ -424,7 +424,7 @@ func _floor_life() -> void:
 	# the floor's own detail: pebbles, scallop shells, anemones, giant clams, sea fans, glowing plankton, bubble vents
 	var peb_x: Array[Transform3D] = []
 	var peb_c: Array[Color] = []
-	for k in _n(420):
+	for k in _n(800):
 		var a := _rng.randf() * TAU
 		var d := _rng.randf_range(_dome_r + 6.0, _half * 1.3)
 		var p := Vector2(cos(a), sin(a)) * d
