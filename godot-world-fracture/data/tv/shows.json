@@ -1,253 +1,3999 @@
 {
-  "note": "Original fictional television for World Fracture. No real brands, no protected characters. Each episode is a list of scenes; a scene is a place card and spoken lines [speaker, text]. Voiced by tools/make_tv_voices.py into audio/tv/<show>_<ep>_<line>.ogg.",
-  "shows": [
+ "note": "Original fictional television for World Fracture (owner's lineup, Nov 29: ten shows). No real brands, no protected characters. An episode is a list of scenes; a scene is a place card and spoken lines [speaker, text]. Voiced by tools/make_tv_voices.py into audio/tv/<show>_<ep>_<line>.ogg.",
+ "shows": [
+  {
+   "id": "last-district",
+   "title": "The Last District",
+   "channel": "NEXUS DRAMA",
+   "look": "noir",
+   "genre": "Crime / Drama",
+   "blurb": "Detective Marcus Vale joins the Central District precinct, partners with Renee Cross and finds a corruption case that reaches the lieutenant's office.",
+   "episodes": [
     {
-      "id": "morning-desk", "title": "The Morning Desk", "channel": "NEXUS NEWS 24", "look": "news", "genre": "News",
-      "blurb": "Nexus City wakes up with Priya Anand and Tom Ruiz: headlines, weather and one story that should not be funny.",
-      "episodes": [
-        { "title": "The Flicker", "scenes": [
-          ["Studio A", [["PRIYA", "Good morning, Nexus City. If your lights blinked at four this morning, you were not dreaming."], ["TOM", "The grid says maintenance. The grid says that every time. We asked what kind of maintenance and got a very long hold tune."], ["PRIYA", "Crews are working near the stability towers in the Central District. Expect more flickers through the afternoon."]]],
-          ["Central District", [["REPORTER_ALI", "I am standing under tower seven. A technician told me not to stand under tower seven."], ["TOM", "Did you move?"], ["REPORTER_ALI", "I moved with great dignity."]]],
-          ["Studio A", [["PRIYA", "Metro Line Three is running on time. Please enjoy that sentence, it may not last."], ["TOM", "Weather after the break. It is clear. Suspiciously clear."]]]
-        ]},
-        { "title": "The Parking Dispute", "scenes": [
-          ["Studio A", [["TOM", "A Solara landlord and a tenant are in a legal fight over one parking space and an ancient delivery van."], ["PRIYA", "The van has not moved in eleven years. It has since grown a small tree."]]],
-          ["Haven Court", [["REPORTER_ALI", "The tenant claims squatter's rights over the space. The landlord claims the tree is a tenant too."], ["LANDLORD", "I am not renting to a tree. That is not a lease. That is a forest."], ["TENANT", "The tree pays on time. You cannot say that about the others."]]],
-          ["Studio A", [["PRIYA", "A judge will decide on Friday."], ["TOM", "My money is on the tree."]]]
-        ]},
-        { "title": "Lights Over Frostveil", "scenes": [
-          ["Studio A", [["PRIYA", "Rangers in Frostveil report a green aurora brighter than any on record."], ["TOM", "Scientists are on their way. So are about four hundred people with cameras."]]],
-          ["Frostveil Ridge", [["REPORTER_ALI", "It is minus six, I cannot feel my face, and the sky is doing something extraordinary."], ["DR_HALE", "This is not a normal aurora. The colour is wrong, and it is moving against the wind."], ["REPORTER_ALI", "Is that dangerous, Doctor?"], ["DR_HALE", "It is beautiful. Those are not always different things."]]],
-          ["Studio A", [["TOM", "We will stay on this one."], ["PRIYA", "And we will keep our hats on."]]]
-        ]},
-        { "title": "Market Watch", "scenes": [
-          ["Studio A", [["PRIYA", "The Nex held steady this morning. Solara solar shares rose four per cent on the new array."], ["TOM", "In other news, a man in Neon City has sold a single left shoe for nine thousand Nex."]]],
-          ["Exchange Floor", [["BROKER", "It is a very good shoe. It has provenance. It was worn once, at a very important run."], ["REPORTER_ALI", "Where is the right shoe?"], ["BROKER", "We do not discuss the right shoe."]]],
-          ["Studio A", [["TOM", "Financial advice: do not buy the shoe."], ["PRIYA", "That is not financial advice, that is just advice."]]]
-        ]},
-        { "title": "The Last Broadcast of the Week", "scenes": [
-          ["Studio A", [["PRIYA", "Friday. We made it, Nexus City."], ["TOM", "We have a quiet news day, which means something is about to happen."]]],
-          ["Newsroom", [["PRODUCER", "Breaking. A flock of drones has delivered four thousand pizzas to the wrong building."], ["TOM", "Which building?"], ["PRODUCER", "The courthouse. During a trial."]]],
-          ["Studio A", [["PRIYA", "The jury has reportedly reached a verdict. It is mushroom."], ["TOM", "That is all for this week. Be kind to the grid."]]]
-        ]}
+     "title": "New Blood",
+     "scenes": [
+      [
+       "Downtown street — 6:15 AM",
+       [
+        [
+         "",
+         "Wide aerial shot of a city waking up. Traffic moves through wet streets. Police sirens echo in the distance."
+        ],
+        [
+         "NEWS_REPORTER",
+         "Another night of violence in the Central District. City officials promise changes, but residents say they've heard those promises before."
+        ],
+        [
+         "",
+         "Cut to a police cruiser speeding past camera."
+        ],
+        [
+         "",
+         "Inside the cruiser, Detective Renee Cross listens to the radio."
+        ],
+        [
+         "DISPATCH",
+         "Units responding to a reported break-in at the Riverside Storage Facility."
+        ],
+        [
+         "RENEE",
+         "Of course. Can't even finish my coffee."
+        ],
+        [
+         "",
+         "She turns on the siren."
+        ],
+        [
+         "",
+         "TITLE: THE LAST DISTRICT"
+        ]
+       ],
+       50
+      ],
+      [
+       "Central District Police Precinct",
+       [
+        [
+         "",
+         "Marcus Vale enters the precinct wearing a new detective badge. Officers move around him, phones ring, and paperwork covers the desks."
+        ],
+        [
+         "MARCUS",
+         "Detective Marcus Vale. I'm supposed to report to Lieutenant Harris."
+        ],
+        [
+         "",
+         "A tired officer looks up."
+        ],
+        [
+         "OFFICER",
+         "You're the new guy?"
+        ],
+        [
+         "MARCUS",
+         "That's what they told me."
+        ],
+        [
+         "OFFICER",
+         "Well, welcome to the circus."
+        ],
+        [
+         "",
+         "Lieutenant Harris steps out of his office."
+        ],
+        [
+         "HARRIS",
+         "Vale. My office. Now."
+        ],
+        [
+         "",
+         "Marcus follows him."
+        ],
+        [
+         "HARRIS",
+         "I read your file. Good record. Good training. But this district isn't your training academy."
+        ],
+        [
+         "MARCUS",
+         "I understand, sir."
+        ],
+        [
+         "HARRIS",
+         "No, you don't. Around here, every case has a complication, every witness has a reason to disappear, and everybody knows somebody."
+        ],
+        [
+         "",
+         "He hands Marcus a case folder."
+        ],
+        [
+         "HARRIS",
+         "Let's see how you handle your first morning."
+        ]
+       ],
+       70
+      ],
+      [
+       "Riverside Storage Facility",
+       [
+        [
+         "",
+         "Marcus and Renee arrive at a storage facility. Police tape blocks the entrance."
+        ],
+        [
+         "RENEE",
+         "You're Vale?"
+        ],
+        [
+         "MARCUS",
+         "That's me."
+        ],
+        [
+         "RENEE",
+         "Cross. Try not to touch anything."
+        ],
+        [
+         "",
+         "They walk inside. A storage unit has been forced open. Boxes are scattered across the floor."
+        ],
+        [
+         "MARCUS",
+         "What was stolen?"
+        ],
+        [
+         "RENEE",
+         "That's the problem. The owner says nothing was taken."
+        ],
+        [
+         "MARCUS",
+         "Then why break in?"
+        ],
+        [
+         "",
+         "Renee points toward an empty metal case."
+        ],
+        [
+         "RENEE",
+         "Somebody wanted whatever was in here."
+        ],
+        [
+         "",
+         "Marcus notices a small security camera facing the hallway."
+        ],
+        [
+         "MARCUS",
+         "Let's get the footage."
+        ],
+        [
+         "RENEE",
+         "Already requested. Don't get excited. This place's cameras haven't worked in three months."
+        ],
+        [
+         "",
+         "Marcus looks toward the broken lock."
+        ],
+        [
+         "MARCUS",
+         "Then somebody knew exactly where to go."
+        ],
+        [
+         "",
+         "Renee looks at him for a moment."
+        ],
+        [
+         "RENEE",
+         "Maybe the new guy isn't completely useless."
+        ]
+       ],
+       85
+      ],
+      [
+       "Precinct interrogation room",
+       [
+        [
+         "",
+         "An employee from the storage facility sits across from Marcus and Renee."
+        ],
+        [
+         "MARCUS",
+         "You said you closed the building at midnight?"
+        ],
+        [
+         "EMPLOYEE",
+         "That's right."
+        ],
+        [
+         "RENEE",
+         "Then how did someone get inside without triggering the alarm?"
+        ],
+        [
+         "EMPLOYEE",
+         "I don't know."
+        ],
+        [
+         "MARCUS",
+         "Who else has access?"
+        ],
+        [
+         "",
+         "The employee hesitates."
+        ],
+        [
+         "EMPLOYEE",
+         "Management. Security. A few people."
+        ],
+        [
+         "MARCUS",
+         "Names."
+        ],
+        [
+         "",
+         "The employee looks at Renee, then back at Marcus."
+        ],
+        [
+         "EMPLOYEE",
+         "Victor Kane."
+        ],
+        [
+         "",
+         "Renee's expression changes."
+        ],
+        [
+         "MARCUS",
+         "Who's Victor Kane?"
+        ],
+        [
+         "RENEE",
+         "Someone you don't want noticing you."
+        ]
+       ],
+       80
+      ],
+      [
+       "Precinct parking garage",
+       [
+        [
+         "",
+         "Marcus walks toward his car. His phone vibrates. Unknown number."
+        ],
+        [
+         "",
+         "Text Message: \"Stop asking about Riverside.\""
+        ],
+        [
+         "",
+         "He looks around the garage."
+        ],
+        [
+         "",
+         "Another message arrives."
+        ],
+        [
+         "",
+         "Text Message: \"First day. Don't make it your last.\""
+        ],
+        [
+         "",
+         "Marcus turns and sees a black SUV leaving the garage."
+        ],
+        [
+         "",
+         "He tries to get a look at the driver, but the vehicle disappears around the corner."
+        ],
+        [
+         "",
+         "Renee approaches."
+        ],
+        [
+         "RENEE",
+         "Everything okay?"
+        ],
+        [
+         "MARCUS",
+         "Yeah. Just a wrong number."
+        ],
+        [
+         "",
+         "Renee notices his expression."
+        ],
+        [
+         "RENEE",
+         "Listen, Vale. This district has a way of testing people. Don't let it make you stupid."
+        ]
+       ],
+       75
+      ],
+      [
+       "Unknown office — Night",
+       [
+        [
+         "",
+         "An expensive office overlooking the city. Victor Kane stands near the window. A man in a dark suit approaches."
+        ],
+        [
+         "MAN",
+         "The police were at Riverside."
+        ],
+        [
+         "VICTOR",
+         "Which police?"
+        ],
+        [
+         "MAN",
+         "Two detectives. One of them is new."
+        ],
+        [
+         "VICTOR",
+         "Name?"
+        ],
+        [
+         "MAN",
+         "Marcus Vale."
+        ],
+        [
+         "",
+         "Victor pauses."
+        ],
+        [
+         "VICTOR",
+         "Find out who sent him."
+        ],
+        [
+         "",
+         "The man nods and leaves."
+        ],
+        [
+         "",
+         "Victor looks out over the city."
+        ],
+        [
+         "VICTOR",
+         "Everybody wants to clean up this district. Nobody understands what keeps it standing."
+        ],
+        [
+         "",
+         "Camera slowly pulls back from the office window."
+        ],
+        [
+         "",
+         "Marcus and Renee investigate the disappearance of a businessman whose connections reach deeper into the district than anyone expected."
+        ]
+       ],
+       60
+      ],
+      [
+       "End Credits",
+       [
+        [
+         "",
+         "Next episode: Missing. Marcus and Renee investigate the disappearance of a businessman whose connections reach deeper into the district than anyone expected."
+        ]
+       ],
+       12
       ]
+     ]
     },
     {
-      "id": "grid-racing", "title": "Grid Racing Tonight", "channel": "GRID RACING", "look": "racing", "genre": "Sport",
-      "blurb": "The Nexus Grand Prix season, lap by lap, with Dante Cole in the booth and Lena Voss on the pit wall.",
-      "episodes": [
-        { "title": "Qualifying Night", "scenes": [
-          ["The Booth", [["DANTE", "Welcome to the Nexus Grand Prix. Twelve laps, one circuit, and a city that will not stop honking."], ["LENA", "Qualifying is where the bold ones show up. Vex is on provisional pole by a tenth."]]],
-          ["Pit Wall", [["LENA", "Kairo is on a hot lap. Sector one is purple. Sector two is purple. He is having a very good evening."], ["KAIRO", "Radio check. The car is happy. I am happy. Please do not ask me how."]]],
-          ["The Booth", [["DANTE", "And that is the lap. Kairo takes pole by four hundredths."], ["LENA", "Four hundredths. Less time than it takes to read this sentence."]]]
-        ]},
-        { "title": "Lap One", "scenes": [
-          ["The Booth", [["DANTE", "Lights out and away we go. Vex has a flying start. Kairo is boxed in on the inside."], ["LENA", "Turn three is going to be messy. It is always messy."]]],
-          ["Turn Three", [["DANTE", "Contact! Luna Reyes is sideways, Drake is through, and the marshals are very busy."], ["LUNA", "I am fine. The wall is also fine. We talked about it."]]],
-          ["The Booth", [["LENA", "Safety car. That bunches the field and resets everything."], ["DANTE", "Which is exactly what Silas needed."]]]
-        ]},
-        { "title": "The Undercut", "scenes": [
-          ["Pit Wall", [["LENA", "Lap six. Silas is in early. That is the undercut, and it is a big gamble."], ["SILAS", "New tyres on. Tell me the gap."], ["ENGINEER", "Two point one. You are going to catch him by lap nine."]]],
-          ["The Booth", [["DANTE", "Fresh rubber, clear air. Silas is setting purple laps."], ["LENA", "Vex has to respond or lose the lead on strategy alone."]]],
-          ["Pit Wall", [["ENGINEER", "Box, box, box."], ["VEX", "Copy. Pitting. Do not drop the wheel nut."], ["ENGINEER", "Please do not say that out loud."]]]
-        ]},
-        { "title": "Rain Over the Harbour", "scenes": [
-          ["The Booth", [["DANTE", "The sky has opened over the harbour. The track is wet. This is going to get interesting."], ["LENA", "Slicks are about to become very bad ideas."]]],
-          ["Harbour Straight", [["DANTE", "Noor is the first to the pits for intermediates. Brave. Or confused."], ["NOOR", "The grip is better than it looks. Tell the others nothing."]]],
-          ["The Booth", [["LENA", "She is gaining two seconds a lap. The call was brilliant."], ["DANTE", "Never doubt Noor. Or umbrellas."]]]
-        ]},
-        { "title": "Grand Finale", "scenes": [
-          ["The Booth", [["DANTE", "Final lap of the Nexus Grand Prix. Kairo leads, Silas is half a second behind."], ["LENA", "Everything comes down to the last chicane."]]],
-          ["Last Chicane", [["SILAS", "I see the gap. I see the gap. I am going for the gap."], ["KAIRO", "Do not go for the gap."], ["DANTE", "They touch! They are both through! Kairo by a nose!"]]],
-          ["Podium", [["KAIRO", "I would like to thank my team, my car, and the chicane for being so wide."], ["SILAS", "I would like to thank no one. Next year."]]]
-        ]}
+     "title": "Missing",
+     "scenes": [
+      [
+       "Central District Police Precinct — Morning",
+       [
+        [
+         "",
+         "The precinct is busy. Marcus sits at his desk reviewing the Riverside case."
+        ],
+        [
+         "RENEE",
+         "You ever sleep, rookie?"
+        ],
+        [
+         "MARCUS",
+         "Not when somebody sends me threats."
+        ],
+        [
+         "RENEE",
+         "Welcome to the district."
+        ],
+        [
+         "",
+         "Lieutenant Harris walks over and drops a folder on the desk."
+        ],
+        [
+         "HARRIS",
+         "Businessman named Daniel Mercer. Missing since last night. Wife says he never came home."
+        ],
+        [
+         "MARCUS",
+         "Any connection to Riverside?"
+        ],
+        [
+         "HARRIS",
+         "That's what you're going to find out."
+        ]
+       ],
+       55
+      ],
+      [
+       "Daniel Mercer's residence",
+       [
+        [
+         "",
+         "Marcus and Renee arrive at a large modern home. Daniel's wife, Laura, lets them inside."
+        ],
+        [
+         "LAURA",
+         "He always calls me when he's running late. Last night, nothing."
+        ],
+        [
+         "RENEE",
+         "Did he mention having problems with anyone?"
+        ],
+        [
+         "LAURA",
+         "He was worried about a business deal. He said someone wanted him to sign something."
+        ],
+        [
+         "MARCUS",
+         "Who?"
+        ],
+        [
+         "LAURA",
+         "He wouldn't tell me."
+        ],
+        [
+         "",
+         "Marcus notices a shattered glass near the office doorway."
+        ],
+        [
+         "MARCUS",
+         "Was this broken when you found the house?"
+        ],
+        [
+         "LAURA",
+         "No. I cleaned everything before bed."
+        ],
+        [
+         "",
+         "Renee looks toward the open office door."
+        ],
+        [
+         "RENEE",
+         "Somebody was here."
+        ]
+       ],
+       70
+      ],
+      [
+       "Downtown parking garage",
+       [
+        [
+         "",
+         "The detectives review a parking attendant's security footage."
+        ],
+        [
+         "ATTENDANT",
+         "Mr. Mercer parked here around nine. Left his car, got into another vehicle."
+        ],
+        [
+         "MARCUS",
+         "Did you see who was driving?"
+        ],
+        [
+         "ATTENDANT",
+         "Black SUV. Windows were tinted."
+        ],
+        [
+         "",
+         "The footage shows Daniel approaching the SUV. Before he gets inside, he looks over his shoulder."
+        ],
+        [
+         "RENEE",
+         "Pause it."
+        ],
+        [
+         "",
+         "The attendant freezes the image."
+        ],
+        [
+         "RENEE",
+         "Look at the passenger."
+        ],
+        [
+         "MARCUS",
+         "That's Victor Kane's security chief."
+        ],
+        [
+         "",
+         "Renee closes the laptop."
+        ],
+        [
+         "RENEE",
+         "We need to be careful with this."
+        ]
+       ],
+       80
+      ],
+      [
+       "Restaurant — Afternoon",
+       [
+        [
+         "",
+         "Marcus meets an informant at a quiet restaurant."
+        ],
+        [
+         "INFORMANT",
+         "Mercer wasn't just doing business. He was keeping records."
+        ],
+        [
+         "MARCUS",
+         "Records of what?"
+        ],
+        [
+         "INFORMANT",
+         "Payments. Names. People who shouldn't be getting paid."
+        ],
+        [
+         "MARCUS",
+         "Where are the records?"
+        ],
+        [
+         "INFORMANT",
+         "If I knew that, I wouldn't be sitting here talking to you."
+        ],
+        [
+         "",
+         "The informant slides a small key across the table."
+        ],
+        [
+         "INFORMANT",
+         "Storage locker. Don't tell anyone I gave you that."
+        ],
+        [
+         "",
+         "Marcus picks up the key."
+        ],
+        [
+         "INFORMANT",
+         "And detective? If Kane knows you're looking, you're already late."
+        ]
+       ],
+       75
+      ],
+      [
+       "Riverside Storage Facility — Evening",
+       [
+        [
+         "",
+         "Marcus and Renee return to Riverside. The key opens a locker near the back."
+        ],
+        [
+         "",
+         "Inside are folders, a laptop, and photographs."
+        ],
+        [
+         "MARCUS",
+         "This is more than a missing person."
+        ],
+        [
+         "",
+         "Renee opens a folder and finds a list of payments."
+        ],
+        [
+         "RENEE",
+         "These names. Some of them work for the city."
+        ],
+        [
+         "",
+         "A phone begins ringing inside the locker."
+        ],
+        [
+         "",
+         "Marcus answers."
+        ],
+        [
+         "UNKNOWN_VOICE",
+         "You detectives really don't know when to stop."
+        ],
+        [
+         "MARCUS",
+         "Where's Daniel Mercer?"
+        ],
+        [
+         "UNKNOWN_VOICE",
+         "Ask your lieutenant."
+        ],
+        [
+         "",
+         "The call ends."
+        ],
+        [
+         "",
+         "Marcus and Renee exchange a look."
+        ]
+       ],
+       75
+      ],
+      [
+       "Lieutenant Harris's office — Night",
+       [
+        [
+         "",
+         "Marcus enters Harris's office and places a copy of the payment list on the desk."
+        ],
+        [
+         "MARCUS",
+         "Somebody inside this department is connected to Kane."
+        ],
+        [
+         "HARRIS",
+         "Watch your accusations."
+        ],
+        [
+         "MARCUS",
+         "Someone told the caller about our investigation."
+        ],
+        [
+         "",
+         "Harris stares at him."
+        ],
+        [
+         "HARRIS",
+         "Go home, Vale. That's an order."
+        ],
+        [
+         "",
+         "Marcus leaves. Harris waits until the door closes, then picks up his phone."
+        ],
+        [
+         "HARRIS",
+         "They found the locker."
+        ]
+       ],
+       40
+      ],
+      [
+       "Unknown warehouse — Night",
+       [
+        [
+         "",
+         "Daniel Mercer sits in a dark room, bruised but alive. A figure places a glass of water on the table."
+        ],
+        [
+         "DANIEL",
+         "They have the records?"
+        ],
+        [
+         "FIGURE",
+         "Not all of them."
+        ],
+        [
+         "DANIEL",
+         "Then you don't understand. If those names get out, everybody goes down."
+        ],
+        [
+         "",
+         "The figure walks away."
+        ],
+        [
+         "",
+         "Daniel looks toward the door."
+        ],
+        [
+         "DANIEL",
+         "Somebody has to tell them about Harris."
+        ],
+        [
+         "",
+         "Marcus begins to suspect that the corruption reaches inside his own precinct."
+        ]
+       ],
+       25
+      ],
+      [
+       "End Credits",
+       [
+        [
+         "",
+         "Next episode: Dirty Badge. Marcus begins to suspect that the corruption reaches inside his own precinct."
+        ]
+       ],
+       12
       ]
+     ]
     },
     {
-      "id": "wild-fracture", "title": "Wild Fracture", "channel": "WILD FRACTURE", "look": "wild", "genre": "Nature documentary",
-      "blurb": "Sir Edmund Pryce explores the strange new wildlife that grew up around the Fracture.",
-      "episodes": [
-        { "title": "Dusk in the Verdant Forest", "scenes": [
-          ["Verdant Forest", [["NARRATOR", "Dusk in the Verdant Forest. For the creatures that live here, the day is only beginning."], ["NARRATOR", "Since the Fracture, the canopy grows faster than any forest on record."]]],
-          ["The River", [["NARRATOR", "A herd moves along the river. The young stay in the middle, where it is safest."], ["NARRATOR", "Above them, the eagles circle. They have learned to ride the warm air off the rift."]]],
-          ["Night", [["NARRATOR", "Night brings the hunters. Nothing in this forest wastes a sound."]]]
-        ]},
-        { "title": "The Glass Deer", "scenes": [
-          ["Crystal Badlands", [["NARRATOR", "Here in the Crystal Badlands, evolution has taken a very sparkly turn."], ["NARRATOR", "This is the glass deer. Its antlers grow from the same crystal that covers the valley."]]],
-          ["The Ridge", [["NARRATOR", "At dawn, the stag lowers its antlers into the light. The valley lights up with a thousand small rainbows."], ["NARRATOR", "He is not showing off. Well. He is a little bit showing off."]]],
-          ["The Herd", [["NARRATOR", "The does are unimpressed. They have seen this all before."]]]
-        ]},
-        { "title": "Frostveil After Dark", "scenes": [
-          ["Frostveil", [["NARRATOR", "Minus twenty at night. Frostveil is no place for the unprepared."], ["NARRATOR", "The snow foxes hunt by sound alone, listening for movement beneath the ice."]]],
-          ["The Ice Shelf", [["NARRATOR", "A fox leaps, and dives headfirst through the crust. A perfect strike. Then a long, unhappy pause."], ["NARRATOR", "Nature is rarely dignified."]]],
-          ["Aurora", [["NARRATOR", "Above them, the green lights turn the night to a slow, silent fire."]]]
-        ]},
-        { "title": "The Reef That Walks", "scenes": [
-          ["Azure Isles", [["NARRATOR", "In the Azure Isles, the reef does something no reef should. It moves."], ["NARRATOR", "Every spring, the coral colonies march ashore on thousands of tiny legs."]]],
-          ["The Shallows", [["NARRATOR", "They are in no hurry. The journey takes eleven days, and there is a great deal of bickering."], ["NARRATOR", "The scientists call it the Parade. The crabs call it a commute."]]],
-          ["The Beach", [["NARRATOR", "By morning, the beach is a garden. By evening, it is the ocean again."]]]
-        ]},
-        { "title": "What the Fracture Left", "scenes": [
-          ["Rift Edge", [["NARRATOR", "At the edge of the Fracture, the air hums. Nothing here should be alive."], ["NARRATOR", "And yet, in the cold light of the rift, something has made a home."]]],
-          ["The Nest", [["NARRATOR", "A hatchling stirs. It has the wings of a bird and the eyes of something older."], ["NARRATOR", "Its mother watches the horizon. She has learned to be afraid of the sky."]]],
-          ["Farewell", [["NARRATOR", "The world broke. The wild kept going. Perhaps that is the oldest story there is."]]]
-        ]}
+     "title": "Dirty Badge",
+     "scenes": [
+      [
+       "Central District Precinct — Morning",
+       [
+        [
+         "",
+         "Marcus sits at his desk staring at the payment records. Renee walks in carrying coffee."
+        ],
+        [
+         "RENEE",
+         "You look like you lost a fight with a computer."
+        ],
+        [
+         "MARCUS",
+         "Somebody knew we were going to Riverside before we got there."
+        ],
+        [
+         "RENEE",
+         "Could've been the informant."
+        ],
+        [
+         "MARCUS",
+         "The call came after we found the locker."
+        ],
+        [
+         "",
+         "Renee puts her coffee down."
+        ],
+        [
+         "RENEE",
+         "You're saying somebody in this building is feeding Kane information?"
+        ],
+        [
+         "MARCUS",
+         "I'm saying we can't trust everybody."
+        ],
+        [
+         "",
+         "Across the room, Officer Blake watches them."
+        ]
+       ],
+       55
+      ],
+      [
+       "Police records room",
+       [
+        [
+         "",
+         "Marcus searches the department's access logs."
+        ],
+        [
+         "RECORDS_CLERK",
+         "You need authorization for those files."
+        ],
+        [
+         "MARCUS",
+         "I'm investigating a leak."
+        ],
+        [
+         "RECORDS_CLERK",
+         "Then you need authorization from Lieutenant Harris."
+        ],
+        [
+         "MARCUS",
+         "Of course I do."
+        ],
+        [
+         "",
+         "The clerk looks nervous."
+        ],
+        [
+         "RECORDS_CLERK",
+         "Detective, some of these records were already accessed."
+        ],
+        [
+         "MARCUS",
+         "By who?"
+        ],
+        [
+         "",
+         "The clerk turns the monitor."
+        ],
+        [
+         "",
+         "An officer's credentials appear."
+        ],
+        [
+         "MARCUS",
+         "Blake."
+        ]
+       ],
+       70
+      ],
+      [
+       "Precinct parking lot",
+       [
+        [
+         "",
+         "Marcus catches Officer Blake walking toward his vehicle."
+        ],
+        [
+         "MARCUS",
+         "Blake. We need to talk."
+        ],
+        [
+         "BLAKE",
+         "About what?"
+        ],
+        [
+         "MARCUS",
+         "Riverside. The case files."
+        ],
+        [
+         "BLAKE",
+         "Everybody accesses case files."
+        ],
+        [
+         "MARCUS",
+         "Not everybody accesses them before an investigation."
+        ],
+        [
+         "",
+         "Blake steps closer."
+        ],
+        [
+         "BLAKE",
+         "You think I'm dirty?"
+        ],
+        [
+         "MARCUS",
+         "I think you know something."
+        ],
+        [
+         "BLAKE",
+         "You don't know this district. You don't know who's watching you. And you definitely don't know what you're stepping into."
+        ],
+        [
+         "",
+         "Blake gets into his car and drives away."
+        ]
+       ],
+       80
+      ],
+      [
+       "Small apartment — Afternoon",
+       [
+        [
+         "",
+         "Renee interviews Blake's former partner, Officer Cole."
+        ],
+        [
+         "COLE",
+         "Blake's been different for months."
+        ],
+        [
+         "RENEE",
+         "Different how?"
+        ],
+        [
+         "COLE",
+         "Showing up with money. Taking vacations. Buying stuff he couldn't afford."
+        ],
+        [
+         "RENEE",
+         "Did he mention Kane?"
+        ],
+        [
+         "",
+         "Cole looks toward the window."
+        ],
+        [
+         "COLE",
+         "Not directly."
+        ],
+        [
+         "RENEE",
+         "Then why are you nervous?"
+        ],
+        [
+         "COLE",
+         "Because I told him to stop. And he told me I'd regret it."
+        ]
+       ],
+       75
+      ],
+      [
+       "Precinct evidence room",
+       [
+        [
+         "",
+         "Marcus and Renee compare Blake's access records with the payment list."
+        ],
+        [
+         "MARCUS",
+         "Blake accessed the records, but he didn't access the Riverside footage."
+        ],
+        [
+         "RENEE",
+         "Then somebody else did."
+        ],
+        [
+         "",
+         "Marcus notices another access record."
+        ],
+        [
+         "MARCUS",
+         "Harris."
+        ],
+        [
+         "",
+         "Renee stares at the screen."
+        ],
+        [
+         "RENEE",
+         "That can't be right."
+        ],
+        [
+         "MARCUS",
+         "His credentials accessed the case file three times."
+        ],
+        [
+         "",
+         "They hear footsteps outside the room."
+        ],
+        [
+         "",
+         "Marcus closes the file."
+        ],
+        [
+         "RENEE",
+         "Don't say anything yet."
+        ]
+       ],
+       75
+      ],
+      [
+       "Lieutenant Harris's office",
+       [
+        [
+         "",
+         "Harris sits behind his desk. Marcus and Renee stand in front of him."
+        ],
+        [
+         "HARRIS",
+         "I hear you're questioning officers."
+        ],
+        [
+         "MARCUS",
+         "We're following evidence."
+        ],
+        [
+         "HARRIS",
+         "Evidence doesn't always tell you the whole story."
+        ],
+        [
+         "RENEE",
+         "Then tell us the rest."
+        ],
+        [
+         "",
+         "Harris stands."
+        ],
+        [
+         "HARRIS",
+         "Some cases are bigger than two detectives. If you keep pushing, you'll get people hurt."
+        ],
+        [
+         "MARCUS",
+         "People are already getting hurt."
+        ],
+        [
+         "",
+         "Harris looks at Marcus."
+        ],
+        [
+         "HARRIS",
+         "Then decide whether you want to be detectives or heroes."
+        ]
+       ],
+       40
+      ],
+      [
+       "Downtown street — Night",
+       [
+        [
+         "",
+         "Marcus leaves the precinct. Across the street, a man takes a photograph of him."
+        ],
+        [
+         "",
+         "The man sends a text."
+        ],
+        [
+         "",
+         "Text: \"Vale is digging.\""
+        ],
+        [
+         "",
+         "The reply arrives."
+        ],
+        [
+         "",
+         "Text: \"Let him.\""
+        ],
+        [
+         "",
+         "The man looks up toward a building."
+        ],
+        [
+         "",
+         "Text: \"Until he finds the wrong thing.\""
+        ],
+        [
+         "",
+         "Cut to black."
+        ],
+        [
+         "",
+         "Marcus goes undercover during a weapons deal, unaware that the operation has been compromised."
+        ]
+       ],
+       25
+      ],
+      [
+       "End Credits",
+       [
+        [
+         "",
+         "Next episode: The Exchange. Marcus goes undercover during a weapons deal, unaware that the operation has been compromised."
+        ]
+       ],
+       12
       ]
+     ]
     },
     {
-      "id": "killbox-live", "title": "Killbox Live", "channel": "KILLBOX LIVE", "look": "killbox", "genre": "Arena sport",
-      "blurb": "Team arena combat from the Fracture Floor, called by Rex Navarro and Jade Okonkwo-Reyes.",
-      "episodes": [
-        { "title": "Opening Night", "scenes": [
-          ["Broadcast Deck", [["REX", "Welcome to Killbox Live! Two teams, one arena, and a zone that is smaller than your patience."], ["JADE", "Nyx-7 and Razorback open the season. Fan favourites against fan favourites."]]],
-          ["The Floor", [["REX", "Round one! Razorback pushes the east deck. Nyx-7 flanks through the vents."], ["JADE", "Oh, that is a clean split. He did not even see her."]]],
-          ["Broadcast Deck", [["REX", "Nyx-7 takes it three to two!"], ["JADE", "Somebody check on Razorback. He is staring at a wall."]]]
-        ]},
-        { "title": "The Zone Closes", "scenes": [
-          ["Broadcast Deck", [["JADE", "Ninety seconds left. The zone is shrinking. Every position is a bad one."], ["REX", "That is the beauty of it, Jade. Pain, with a countdown."]]],
-          ["The Floor", [["REX", "Halcyon holds the centre alone! Ironside is coming up behind!"], ["HALCYON", "Do not look behind you. Do not look behind you. Look behind you."]]],
-          ["Broadcast Deck", [["JADE", "Both eliminated by the zone. A draw. Nobody wins. Everyone loses. Wonderful."]]]
-        ]},
-        { "title": "Underdog", "scenes": [
-          ["Broadcast Deck", [["REX", "Ghostline are ranked last. They have lost eleven straight. Their coach is wearing a very brave tie."], ["JADE", "A tie can only do so much."]]],
-          ["The Floor", [["REX", "Ghostline pushes! Cipher-One is overwhelmed! No, wait! A trap! A trap in the vent!"], ["GHOSTLINE", "I told them. I told them about the vent."]]],
-          ["Broadcast Deck", [["REX", "An upset! Ghostline wins! Somebody get that coach a better tie!"]]]
-        ]},
-        { "title": "Rivalry Round", "scenes": [
-          ["Broadcast Deck", [["JADE", "Volt and Ironside have a history. Three seasons, two broken trophies, and one very awkward wedding."], ["REX", "Today it ends. One of them leaves with pride. The other leaves with a bill."]]],
-          ["The Floor", [["VOLT", "You still owe me for the trophy."], ["IRONSIDE", "You broke it first."], ["VOLT", "It was a very fragile trophy."]]],
-          ["Broadcast Deck", [["REX", "Ironside wins in overtime. The wedding invitation is in the mail."]]]
-        ]},
-        { "title": "The Final", "scenes": [
-          ["Broadcast Deck", [["REX", "The Fracture Floor final! Nyx-7 against Halcyon, everything on the line."], ["JADE", "The best two squads. The smallest zone. The loudest crowd in Nexus."]]],
-          ["The Floor", [["REX", "Match point! Nyx-7 sprints the bridge! Halcyon fires! A miss! And the crowd goes wild!"], ["NYX7", "Tell my mother I am on television. Tell her I am not hurt. Tell her I am a little hurt."]]],
-          ["Trophy Stage", [["JADE", "Nyx-7, champion of the season. How do you feel?"], ["NYX7", "Like I could sleep for a week. Or take on the whole arena again. Ask me tomorrow."]]]
-        ]}
+     "title": "The Exchange",
+     "scenes": [
+      [
+       "Police precinct — Night",
+       [
+        [
+         "",
+         "Renee places photographs on a conference table. Marcus studies them."
+        ],
+        [
+         "RENEE",
+         "Tomorrow night. Warehouse on the east side. Kane's people are moving something."
+        ],
+        [
+         "MARCUS",
+         "And you want me inside?"
+        ],
+        [
+         "RENEE",
+         "You look like somebody who could belong there."
+        ],
+        [
+         "MARCUS",
+         "That's supposed to be a compliment?"
+        ],
+        [
+         "",
+         "Lieutenant Harris enters."
+        ],
+        [
+         "HARRIS",
+         "This operation is strictly controlled. Nobody moves without authorization."
+        ],
+        [
+         "MARCUS",
+         "Understood."
+        ],
+        [
+         "",
+         "Harris looks directly at Renee."
+        ],
+        [
+         "HARRIS",
+         "Make sure your detective understands."
+        ]
+       ],
+       60
+      ],
+      [
+       "Eastside industrial district — Night",
+       [
+        [
+         "",
+         "Rain falls over an industrial warehouse. Marcus exits a black sedan wearing a dark jacket."
+        ],
+        [
+         "",
+         "A guard approaches."
+        ],
+        [
+         "GUARD",
+         "You're late."
+        ],
+        [
+         "MARCUS",
+         "Traffic."
+        ],
+        [
+         "GUARD",
+         "Phone."
+        ],
+        [
+         "",
+         "Marcus hands over his phone."
+        ],
+        [
+         "GUARD",
+         "You're going to meet somebody. Don't ask questions."
+        ],
+        [
+         "",
+         "Marcus enters the warehouse."
+        ],
+        [
+         "",
+         "Inside, several men stand around crates. A man named Darius approaches."
+        ],
+        [
+         "DARIUS",
+         "You're the new contact?"
+        ],
+        [
+         "MARCUS",
+         "Depends who's asking."
+        ],
+        [
+         "DARIUS",
+         "Smart mouth. I like that."
+        ]
+       ],
+       70
+      ],
+      [
+       "Warehouse interior",
+       [
+        [
+         "",
+         "Darius walks Marcus toward a table."
+        ],
+        [
+         "DARIUS",
+         "People in this city talk too much. That's why business gets complicated."
+        ],
+        [
+         "MARCUS",
+         "I'm here to do business."
+        ],
+        [
+         "DARIUS",
+         "Then let's keep it simple."
+        ],
+        [
+         "",
+         "Darius opens a case containing a collection of documents and a storage drive."
+        ],
+        [
+         "MARCUS",
+         "What's this?"
+        ],
+        [
+         "DARIUS",
+         "Insurance."
+        ],
+        [
+         "MARCUS",
+         "Against what?"
+        ],
+        [
+         "DARIUS",
+         "People who think they're untouchable."
+        ],
+        [
+         "",
+         "Marcus recognizes a name on one of the documents: Daniel Mercer."
+        ],
+        [
+         "MARCUS",
+         "Where is Mercer?"
+        ],
+        [
+         "",
+         "Darius stops smiling."
+        ],
+        [
+         "DARIUS",
+         "That's not part of your business."
+        ]
+       ],
+       85
+      ],
+      [
+       "Warehouse loading bay",
+       [
+        [
+         "",
+         "Outside, Renee monitors the operation from a parked vehicle."
+        ],
+        [
+         "RENEE",
+         "Vale, report."
+        ],
+        [
+         "",
+         "No response."
+        ],
+        [
+         "RENEE",
+         "Marcus, do you copy?"
+        ],
+        [
+         "",
+         "Inside, a guard approaches Marcus."
+        ],
+        [
+         "GUARD",
+         "Something's wrong. We got a call."
+        ],
+        [
+         "DARIUS",
+         "From who?"
+        ],
+        [
+         "GUARD",
+         "Police."
+        ],
+        [
+         "",
+         "Darius looks at Marcus."
+        ],
+        [
+         "DARIUS",
+         "You know what? I don't think you're here for business."
+        ],
+        [
+         "",
+         "Marcus reaches for his concealed radio."
+        ],
+        [
+         "MARCUS",
+         "Renee, I've been made."
+        ],
+        [
+         "",
+         "Darius signals the guards."
+        ]
+       ],
+       75
+      ],
+      [
+       "Warehouse and loading yard",
+       [
+        [
+         "",
+         "An alarm sounds. Marcus runs through the warehouse as the guards pursue him."
+        ],
+        [
+         "",
+         "He ducks behind a stack of crates."
+        ],
+        [
+         "RENEE",
+         "Marcus, get to the east exit!"
+        ],
+        [
+         "MARCUS",
+         "Working on it!"
+        ],
+        [
+         "",
+         "He reaches the loading yard. Renee pulls up in her car."
+        ],
+        [
+         "RENEE",
+         "Get in!"
+        ],
+        [
+         "",
+         "Marcus jumps into the passenger seat. They speed away."
+        ],
+        [
+         "MARCUS",
+         "Somebody gave them the operation."
+        ],
+        [
+         "RENEE",
+         "I know."
+        ],
+        [
+         "MARCUS",
+         "You knew?"
+        ],
+        [
+         "RENEE",
+         "I suspected it. Now I know."
+        ]
+       ],
+       80
+      ],
+      [
+       "Safe apartment — Late night",
+       [
+        [
+         "",
+         "Marcus and Renee examine the storage drive."
+        ],
+        [
+         "MARCUS",
+         "There's a list of payments, shipments, and names."
+        ],
+        [
+         "RENEE",
+         "Can you open the last folder?"
+        ],
+        [
+         "",
+         "Marcus opens it."
+        ],
+        [
+         "",
+         "A photograph appears on screen. It shows Lieutenant Harris meeting Victor Kane."
+        ],
+        [
+         "",
+         "Marcus goes quiet."
+        ],
+        [
+         "MARCUS",
+         "That's our lieutenant."
+        ],
+        [
+         "RENEE",
+         "Now we know who's been protecting Kane."
+        ],
+        [
+         "",
+         "The laptop screen suddenly goes black."
+        ],
+        [
+         "MARCUS",
+         "What happened?"
+        ],
+        [
+         "",
+         "An incoming message appears."
+        ],
+        [
+         "",
+         "Message: \"WE KNOW YOU HAVE IT.\""
+        ]
+       ],
+       45
+      ],
+      [
+       "Victor Kane's office — Night",
+       [
+        [
+         "",
+         "Victor stands in his office. Darius enters."
+        ],
+        [
+         "DARIUS",
+         "The detective escaped."
+        ],
+        [
+         "VICTOR",
+         "Did he get the drive?"
+        ],
+        [
+         "DARIUS",
+         "Yes."
+        ],
+        [
+         "",
+         "Victor looks toward the city."
+        ],
+        [
+         "VICTOR",
+         "Then we stop playing games."
+        ],
+        [
+         "",
+         "He picks up his phone."
+        ],
+        [
+         "VICTOR",
+         "Bring Mercer in. Tonight."
+        ],
+        [
+         "",
+         "Cut to a dark warehouse. Daniel Mercer looks up as the door opens."
+        ],
+        [
+         "",
+         "Marcus and Renee must expose the corruption and rescue Daniel Mercer before Victor Kane makes his final move."
+        ]
+       ],
+       35
+      ],
+      [
+       "End Credits",
+       [
+        [
+         "",
+         "Next episode: Last Stand. Marcus and Renee must expose the corruption and rescue Daniel Mercer before Victor Kane makes his final move."
+        ]
+       ],
+       12
       ]
+     ]
     },
     {
-      "id": "ashfall-row", "title": "Ashfall Row", "channel": "NEXUS DRAMA", "look": "noir", "genre": "Crime drama",
-      "blurb": "Detective Mara Quill works the rough end of the city under a sky that never quite clears.",
-      "episodes": [
-        { "title": "Cold Open", "scenes": [
-          ["Ashfall Row, Night", [["QUILL", "Rain on the neon, rain on the glass. It was the kind of night where the city forgets your name."], ["OFFICER", "Detective, we have a body behind the noodle bar."], ["QUILL", "Of course we do."]]],
-          ["Behind the Noodle Bar", [["COWELL", "No wallet, no phone, and a very expensive left shoe."], ["QUILL", "Where is the right shoe?"], ["COWELL", "That is the question, is it not?"]]],
-          ["Quill's Car", [["QUILL", "Every story starts with a shoe. This one will end with a lie."]]]
-        ]},
-        { "title": "The Informant", "scenes": [
-          ["The Blue Lantern Bar", [["QUILL", "You said you had a name."], ["INFORMANT", "I have a name, a rumour, and a very large drink. Which do you want first?"], ["QUILL", "The name."]]],
-          ["Alley", [["INFORMANT", "They call him the Cartographer. He does not draw maps. He makes places disappear."], ["QUILL", "Where does he work?"], ["INFORMANT", "Wherever the lights flicker."]]],
-          ["Quill's Car", [["QUILL", "The lights flicker everywhere in this city. That is the problem."]]]
-        ]},
-        { "title": "The Cartographer", "scenes": [
-          ["Warehouse 9", [["QUILL", "Police. Hands where I can see them."], ["CARTOGRAPHER", "Detective Quill. I have been drawing you for weeks. Your coat is a very difficult shape."]]],
-          ["Warehouse 9", [["CARTOGRAPHER", "Every block you walk, every door you open, I have already drawn it. You are a line on my page."], ["QUILL", "Then draw this. Put the pen down."]]],
-          ["Rooftop", [["COWELL", "He is in custody. He asked for a pencil. I did not give him a pencil."], ["QUILL", "Good. Never give him a pencil."]]]
-        ]},
-        { "title": "Dirty Hands", "scenes": [
-          ["Precinct Eleven", [["CHIEF", "Quill. In my office. Now."], ["QUILL", "Chief. If this is about the car, I can explain the car."], ["CHIEF", "It is about the Cartographer's map. It has a name on it. It is yours."]]],
-          ["Interview Room", [["QUILL", "The map was a forgery. Somebody planted it."], ["CHIEF", "Then who?"], ["QUILL", "Somebody in this building."]]],
-          ["Corridor", [["COWELL", "Whatever it costs, I will stand with you."], ["QUILL", "It will cost a lot, partner. Pick a good coat."]]]
-        ]},
-        { "title": "Last Light on Ashfall", "scenes": [
-          ["Precinct Eleven", [["QUILL", "I know who planted the map. It was you, Chief."], ["CHIEF", "Quill. Think very carefully about what you say next."]]],
-          ["Rooftop, Dawn", [["CHIEF", "I did what I had to do. The city does not run on clean hands."], ["QUILL", "Then it does not run for much longer."]]],
-          ["Ashfall Row, Dawn", [["QUILL", "The rain stopped. It does that, sometimes. The city does not thank you for it, but you notice."]]]
-        ]}
+     "title": "Last Stand",
+     "scenes": [
+      [
+       "Safe apartment — 8:00 PM",
+       [
+        [
+         "",
+         "Marcus studies the photograph of Harris and Victor Kane."
+        ],
+        [
+         "MARCUS",
+         "We take this to Internal Affairs."
+        ],
+        [
+         "RENEE",
+         "And what happens when Harris hears about it before we get there?"
+        ],
+        [
+         "MARCUS",
+         "We can't keep running."
+        ],
+        [
+         "RENEE",
+         "Then we stop running. But we're doing this carefully."
+        ],
+        [
+         "",
+         "Marcus notices a location hidden in the files."
+        ],
+        [
+         "MARCUS",
+         "East Harbor. That's where they're holding Mercer."
+        ],
+        [
+         "RENEE",
+         "Then that's where we're going."
+        ]
+       ],
+       60
+      ],
+      [
+       "Victor Kane's office",
+       [
+        [
+         "",
+         "Victor watches the city through his office window. Harris enters."
+        ],
+        [
+         "HARRIS",
+         "The detectives have the records."
+        ],
+        [
+         "VICTOR",
+         "Then get them back."
+        ],
+        [
+         "HARRIS",
+         "I can't keep covering for you."
+        ],
+        [
+         "VICTOR",
+         "You've been covering for yourself since the beginning."
+        ],
+        [
+         "",
+         "Victor places an envelope on the desk."
+        ],
+        [
+         "VICTOR",
+         "Everything you've done is in there. Don't make me remind you."
+        ],
+        [
+         "",
+         "Harris picks up the envelope."
+        ],
+        [
+         "HARRIS",
+         "This ends tonight."
+        ]
+       ],
+       60
+      ],
+      [
+       "Abandoned shipping warehouse",
+       [
+        [
+         "",
+         "Marcus and Renee arrive outside the warehouse."
+        ],
+        [
+         "RENEE",
+         "Two guards at the front. Another near the loading entrance."
+        ],
+        [
+         "MARCUS",
+         "There's a side door."
+        ],
+        [
+         "RENEE",
+         "Stay close. We get Mercer and leave."
+        ],
+        [
+         "",
+         "They enter quietly. Inside, Daniel Mercer is tied to a chair."
+        ],
+        [
+         "DANIEL",
+         "You're police?"
+        ],
+        [
+         "MARCUS",
+         "Yes. We're getting you out."
+        ],
+        [
+         "DANIEL",
+         "You don't understand. Harris is involved. He's been working with Kane for years."
+        ],
+        [
+         "RENEE",
+         "We know."
+        ],
+        [
+         "",
+         "The warehouse lights suddenly switch on."
+        ],
+        [
+         "DARIUS",
+         "Well, look who came back."
+        ]
+       ],
+       85
+      ],
+      [
+       "Warehouse interior",
+       [
+        [
+         "",
+         "Darius and several guards surround the detectives."
+        ],
+        [
+         "DARIUS",
+         "You two are becoming a problem."
+        ],
+        [
+         "MARCUS",
+         "Then you should've picked a different line of work."
+        ],
+        [
+         "",
+         "Darius signals his men. A fight breaks out."
+        ],
+        [
+         "",
+         "Marcus takes cover while Renee frees Daniel. The detectives work together to get him toward the loading exit."
+        ],
+        [
+         "RENEE",
+         "Move! Now!"
+        ],
+        [
+         "",
+         "Darius blocks their path."
+        ],
+        [
+         "DARIUS",
+         "You're not leaving with him."
+        ],
+        [
+         "",
+         "Marcus steps forward."
+        ],
+        [
+         "MARCUS",
+         "Watch me."
+        ],
+        [
+         "",
+         "After a brief struggle, Darius is disarmed. The detectives escape with Daniel."
+        ]
+       ],
+       90
+      ],
+      [
+       "Central District Precinct",
+       [
+        [
+         "",
+         "Marcus, Renee, and Daniel arrive at the precinct. Harris is waiting."
+        ],
+        [
+         "HARRIS",
+         "Put your weapons down."
+        ],
+        [
+         "RENEE",
+         "You're finished, Harris."
+        ],
+        [
+         "HARRIS",
+         "You don't know what you're doing."
+        ],
+        [
+         "MARCUS",
+         "We have the records. We have Mercer. It's over."
+        ],
+        [
+         "",
+         "Harris looks at Daniel."
+        ],
+        [
+         "HARRIS",
+         "You should've stayed quiet."
+        ],
+        [
+         "",
+         "Daniel steps forward."
+        ],
+        [
+         "DANIEL",
+         "I was quiet long enough."
+        ],
+        [
+         "",
+         "Harris slowly removes his badge and places it on the desk."
+        ],
+        [
+         "HARRIS",
+         "You think arresting me fixes this district?"
+        ],
+        [
+         "MARCUS",
+         "No. But it's a start."
+        ]
+       ],
+       75
+      ],
+      [
+       "Downtown street",
+       [
+        [
+         "",
+         "Police vehicles arrive outside Victor Kane's office. Officers enter the building."
+        ],
+        [
+         "",
+         "Victor stands in his office, watching the city."
+        ],
+        [
+         "OFFICER",
+         "Victor Kane. You're under arrest."
+        ],
+        [
+         "",
+         "Victor calmly turns around."
+        ],
+        [
+         "VICTOR",
+         "You have no idea who you're working for."
+        ],
+        [
+         "",
+         "The officers escort him out."
+        ],
+        [
+         "",
+         "Across the street, Marcus watches from beside Renee."
+        ],
+        [
+         "RENEE",
+         "Feel good?"
+        ],
+        [
+         "MARCUS",
+         "Not really."
+        ],
+        [
+         "RENEE",
+         "Good. Means you understand."
+        ]
+       ],
+       60
+      ],
+      [
+       "Central District Precinct — Morning",
+       [
+        [
+         "",
+         "Marcus enters the precinct. Officers greet him. Renee places a coffee on his desk."
+        ],
+        [
+         "MARCUS",
+         "Is this a peace offering?"
+        ],
+        [
+         "RENEE",
+         "Don't get used to it."
+        ],
+        [
+         "",
+         "Marcus notices an envelope on his desk."
+        ],
+        [
+         "",
+         "Inside is a photograph of Victor Kane shaking hands with an unknown government official."
+        ],
+        [
+         "",
+         "On the back, a handwritten message reads:"
+        ],
+        [
+         "",
+         "Marcus looks toward Renee."
+        ],
+        [
+         "MARCUS",
+         "Looks like we're not finished."
+        ],
+        [
+         "RENEE",
+         "We never were."
+        ],
+        [
+         "",
+         "Camera pulls away from the precinct windows toward the city skyline."
+        ]
+       ],
+       50
+      ],
+      [
+       "End Credits",
+       [
+        [
+         "",
+         "Season 1 complete. Season 2: Someone with influence far beyond Victor Kane has taken an interest in Marcus Vale."
+        ]
+       ],
+       12
       ]
-    },
-    {
-      "id": "rent-control", "title": "Rent Control", "channel": "NEXUS COMEDY", "look": "sitcom", "genre": "Sitcom",
-      "blurb": "Four tenants, one landlord and one apartment building that is definitely haunted by someone who owes money.",
-      "episodes": [
-        { "title": "The Leak", "scenes": [
-          ["Apartment 4B", [["DEV", "There is a drip in my ceiling."], ["MAYA", "That is not a drip. That is the upstairs neighbour's bath."], ["DEV", "Does the upstairs neighbour know?"], ["MAYA", "The upstairs neighbour is the landlord."]]],
-          ["The Lobby", [["MR_BRODY", "A leak is a feature. It gives the building character."], ["DEV", "It is giving the building a lake."]]],
-          ["Apartment 4B", [["DEV", "We are going to need a bigger bucket."], ["MAYA", "We are going to need a better lawyer."]]]
-        ]},
-        { "title": "Quiet Hours", "scenes": [
-          ["The Stairwell", [["TESSA", "Quiet hours begin at ten. It is ten oh one. Who is playing the trombone?"], ["DEV", "That is not a trombone. That is Maya's alarm clock."]]],
-          ["Apartment 4B", [["MAYA", "It is an alarm for my meeting."], ["TESSA", "Your meeting is at nine. It is ten oh two."], ["MAYA", "I set it very early."]]],
-          ["The Lobby", [["MR_BRODY", "Quiet hours are a recommendation. Please be loud somewhere else."]]]
-        ]},
-        { "title": "Roommate Wanted", "scenes": [
-          ["Apartment 4B", [["MAYA", "Our spare room is empty. We need a roommate who is tidy, quiet and has an excellent credit score."], ["DEV", "Or a houseplant. A houseplant is also quiet."]]],
-          ["The Interview", [["APPLICANT", "I have no credit history, no job and a snake. But I am very clean."], ["DEV", "How big is the snake?"], ["APPLICANT", "He is a large boy."]]],
-          ["Apartment 4B", [["MAYA", "We are getting the houseplant."], ["DEV", "Agreed. I am naming it Gerald."]]]
-        ]},
-        { "title": "Rooftop Party", "scenes": [
-          ["The Rooftop", [["TESSA", "A rooftop party is a bold idea. The roof has no railing."], ["DEV", "It has a very sturdy chair. That counts as a railing."]]],
-          ["The Rooftop", [["MR_BRODY", "I have invited my entire family. Eighty people. They bring their own chairs."], ["MAYA", "Please do not bring the chairs."]]],
-          ["The Lobby", [["TESSA", "The roof is holding. The chairs are holding. Somehow, we are holding."]]]
-        ]},
-        { "title": "The Eviction Notice", "scenes": [
-          ["The Lobby", [["MR_BRODY", "Residents. I have terrible news. The building is being sold."], ["DEV", "Sold to who?"], ["MR_BRODY", "To a very polite company called Solara Living."]]],
-          ["Apartment 4B", [["MAYA", "We have thirty days. We could fight it."], ["TESSA", "Or we could leave. Quietly."], ["DEV", "Gerald would never leave."]]],
-          ["The Rooftop", [["MR_BRODY", "I will miss you all. Even the trombone."], ["MAYA", "It was an alarm clock."], ["MR_BRODY", "I know. I will miss it anyway."]]]
-        ]}
-      ]
-    },
-    {
-      "id": "last-call", "title": "Last Call with Dex Mallory", "channel": "NEXUS LATE", "look": "studio", "genre": "Late-night talk",
-      "blurb": "Dex Mallory, a band called the Idle Hands and a guest who never answers a question straight.",
-      "episodes": [
-        { "title": "Monologue", "scenes": [
-          ["The Late Studio", [["DEX", "Good evening, Nexus City. I am Dex Mallory and this is Last Call. Please enjoy yourselves and tip your drone."], ["DEX", "The grid flickered again this week. Officials say it is maintenance. My landlord says that about everything."]]],
-          ["The Desk", [["DEX", "A man in Solara sold his left shoe for nine thousand Nex. He is now looking for the right shoe. He found it. It was on his foot."]]],
-          ["The Band", [["DEX", "Ladies and gentlemen, the Idle Hands! If they play badly, that is a bit. If they play well, that is a surprise."]]]
-        ]},
-        { "title": "Celebrity Guest", "scenes": [
-          ["The Desk", [["DEX", "My first guest is a legend of the Grid Racing circuit. Please welcome Kairo Okafor!"], ["KAIRO", "Hello, Dex. Thank you. It is good to be seated."]]],
-          ["The Interview", [["DEX", "You won the Grand Prix. How does it feel?"], ["KAIRO", "Fast. And then very still."], ["DEX", "Deep. Truly deep."]]],
-          ["The Desk", [["DEX", "Kairo, thank you. We will be right back with someone who does not drive."]]]
-        ]},
-        { "title": "Mystery Guest", "scenes": [
-          ["The Desk", [["DEX", "Our next guest requested a mask and a voice changer. Please welcome the Hooded Visitor!"], ["VISITOR", "Hello. I am a person. I do not have any secrets."]]],
-          ["The Interview", [["DEX", "What do you do?"], ["VISITOR", "I handle logistics. For people. That are in places. Sometimes."], ["DEX", "That is the most honest answer I have had all week."]]],
-          ["The Desk", [["DEX", "We will be right back. Please do not follow the Visitor home."]]]
-        ]},
-        { "title": "Audience Questions", "scenes": [
-          ["The Late Studio", [["DEX", "Tonight, you ask the questions. Sir in the third row. Go ahead."], ["AUDIENCE_1", "Why is the grid so unreliable?"], ["DEX", "It is a very old grid. It is tired. We should all be kinder to it."]]],
-          ["The Late Studio", [["AUDIENCE_2", "Do you ever get nervous?"], ["DEX", "Every night. Then I remember the band is behind me and it all becomes a funeral."], ["BANDLEADER", "We heard that."]]],
-          ["The Desk", [["DEX", "That is the show. Be good to each other. Or at least, be good to your landlord."]]]
-        ]},
-        { "title": "The Last Last Call", "scenes": [
-          ["The Late Studio", [["DEX", "Friends, this is the final episode of the season. I would like to say something heartfelt."], ["DEX", "I have nothing. I have a joke about a shoe."]]],
-          ["The Desk", [["DEX", "Thank you to the band, the crew and the one drone who always delivers my coffee."], ["BANDLEADER", "We will miss you, Dex."], ["DEX", "I am on again on Monday."]]],
-          ["The Late Studio", [["DEX", "Goodnight, Nexus City. May your lights stay on and your landlord stay quiet."]]]
-        ]}
-      ]
-    },
-    {
-      "id": "fracture-kitchen", "title": "Fracture Kitchen", "channel": "HAVEN HOME", "look": "kitchen", "genre": "Cooking competition",
-      "blurb": "Chef Imogen Sato and Chef Bruno Castell judge home cooks working with ingredients the Fracture left behind.",
-      "episodes": [
-        { "title": "The Mystery Basket", "scenes": [
-          ["The Kitchen", [["IMOGEN", "Welcome to Fracture Kitchen. Tonight, our cooks open the mystery basket."], ["BRUNO", "Inside, a glowing mushroom, a jar of something blue and a very confused crab."]]],
-          ["The Stations", [["COOK_ARI", "The crab is looking at me. I do not think it wants to be a starter."], ["IMOGEN", "Ari, the crab is not part of the dish. It is a guest."]]],
-          ["The Judges' Table", [["BRUNO", "The mushroom risotto is excellent. The crab is still unclaimed."]]]
-        ]},
-        { "title": "Street Food Showdown", "scenes": [
-          ["The Kitchen", [["IMOGEN", "Today is street food. Thirty minutes. One cart. No fear."], ["COOK_DEV", "I have never made a street food. I have only eaten them."]]],
-          ["The Stations", [["COOK_MAYA", "Noodle skewers with a tamarind glaze. It is going to be loud."], ["BRUNO", "Loud is good. Burnt is not loud. Burnt is silent."]]],
-          ["The Judges' Table", [["IMOGEN", "Maya, this is the best dish of the week."], ["COOK_MAYA", "Do I get the crab?"], ["IMOGEN", "No one gets the crab."]]]
-        ]},
-        { "title": "The Dessert Fracture", "scenes": [
-          ["The Kitchen", [["BRUNO", "Dessert round. Each of you must build something that falls apart on purpose."], ["COOK_ARI", "I do that by accident every day."]]],
-          ["The Stations", [["COOK_DEV", "I am making a collapsing chocolate dome. Please do not breathe on it."], ["IMOGEN", "We are breathing normally, Dev."]]],
-          ["The Judges' Table", [["BRUNO", "Dev's dome stayed together right up to the end. Then it did not. Perfectly timed."]]]
-        ]},
-        { "title": "Family Recipe", "scenes": [
-          ["The Kitchen", [["IMOGEN", "Today, each of you cooks the dish your family made when you were small."], ["COOK_MAYA", "My grandmother's rice. She never wrote it down."]]],
-          ["The Stations", [["COOK_ARI", "My mother's soup. It is mostly patience."], ["BRUNO", "That is the hardest ingredient to measure."]]],
-          ["The Judges' Table", [["IMOGEN", "Maya, your rice tastes like a place. I have never been there, and I miss it."]]]
-        ]},
-        { "title": "The Grand Final", "scenes": [
-          ["The Kitchen", [["IMOGEN", "The final three. A five-course menu. Three hours. One crab, finally."], ["BRUNO", "Cooks, you may begin."]]],
-          ["The Stations", [["COOK_DEV", "I am cooking the crab. The crab has accepted this."], ["COOK_ARI", "I am not cooking the crab. I am the crab's lawyer."]]],
-          ["The Winner's Table", [["IMOGEN", "The winner of Fracture Kitchen is Maya!"], ["COOK_MAYA", "I would like to thank my grandmother, and the crab, for staying out of my way."], ["BRUNO", "The crab is walking out of the studio. He seems fine with it."]]]
-        ]}
-      ]
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "id": "rent-is-due",
+   "title": "Rent Is Due",
+   "channel": "NEXUS COMEDY",
+   "look": "sitcom",
+   "genre": "Comedy",
+   "blurb": "Four tenants, one landlord and a building that is definitely haunted by someone who owes money.",
+   "episodes": [
+    {
+     "title": "The Leak",
+     "scenes": [
+      [
+       "Apartment 4B",
+       [
+        [
+         "DEV",
+         "There is a drip in my ceiling."
+        ],
+        [
+         "MAYA",
+         "That is not a drip. That is the upstairs neighbour's bath."
+        ],
+        [
+         "DEV",
+         "Does the upstairs neighbour know?"
+        ],
+        [
+         "MAYA",
+         "The upstairs neighbour is the landlord."
+        ]
+       ]
+      ],
+      [
+       "The Lobby",
+       [
+        [
+         "MR_BRODY",
+         "A leak is a feature. It gives the building character."
+        ],
+        [
+         "DEV",
+         "It is giving the building a lake."
+        ]
+       ]
+      ],
+      [
+       "Apartment 4B",
+       [
+        [
+         "DEV",
+         "We are going to need a bigger bucket."
+        ],
+        [
+         "MAYA",
+         "We are going to need a better lawyer."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "Quiet Hours",
+     "scenes": [
+      [
+       "The Stairwell",
+       [
+        [
+         "TESSA",
+         "Quiet hours begin at ten. It is ten oh one. Who is playing the trombone?"
+        ],
+        [
+         "DEV",
+         "That is not a trombone. That is Maya's alarm clock."
+        ]
+       ]
+      ],
+      [
+       "Apartment 4B",
+       [
+        [
+         "MAYA",
+         "It is an alarm for my meeting."
+        ],
+        [
+         "TESSA",
+         "Your meeting is at nine. It is ten oh two."
+        ],
+        [
+         "MAYA",
+         "I set it very early."
+        ]
+       ]
+      ],
+      [
+       "The Lobby",
+       [
+        [
+         "MR_BRODY",
+         "Quiet hours are a recommendation. Please be loud somewhere else."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "Roommate Wanted",
+     "scenes": [
+      [
+       "Apartment 4B",
+       [
+        [
+         "MAYA",
+         "Our spare room is empty. We need a roommate who is tidy, quiet and has an excellent credit score."
+        ],
+        [
+         "DEV",
+         "Or a houseplant. A houseplant is also quiet."
+        ]
+       ]
+      ],
+      [
+       "The Interview",
+       [
+        [
+         "APPLICANT",
+         "I have no credit history, no job and a snake. But I am very clean."
+        ],
+        [
+         "DEV",
+         "How big is the snake?"
+        ],
+        [
+         "APPLICANT",
+         "He is a large boy."
+        ]
+       ]
+      ],
+      [
+       "Apartment 4B",
+       [
+        [
+         "MAYA",
+         "We are getting the houseplant."
+        ],
+        [
+         "DEV",
+         "Agreed. I am naming it Gerald."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "Rooftop Party",
+     "scenes": [
+      [
+       "The Rooftop",
+       [
+        [
+         "TESSA",
+         "A rooftop party is a bold idea. The roof has no railing."
+        ],
+        [
+         "DEV",
+         "It has a very sturdy chair. That counts as a railing."
+        ]
+       ]
+      ],
+      [
+       "The Rooftop",
+       [
+        [
+         "MR_BRODY",
+         "I have invited my entire family. Eighty people. They bring their own chairs."
+        ],
+        [
+         "MAYA",
+         "Please do not bring the chairs."
+        ]
+       ]
+      ],
+      [
+       "The Lobby",
+       [
+        [
+         "TESSA",
+         "The roof is holding. The chairs are holding. Somehow, we are holding."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "Rent Is Due",
+     "scenes": [
+      [
+       "The Lobby",
+       [
+        [
+         "MR_BRODY",
+         "Residents. I have terrible news. The rent is due."
+        ],
+        [
+         "DEV",
+         "It is due every month. That is not news."
+        ],
+        [
+         "MR_BRODY",
+         "It is due today. In cash. In person. For all of you."
+        ]
+       ]
+      ],
+      [
+       "Apartment 4B",
+       [
+        [
+         "MAYA",
+         "I have eleven Nex and a coupon for soup."
+        ],
+        [
+         "TESSA",
+         "I have forty Nex and Gerald."
+        ],
+        [
+         "DEV",
+         "Gerald is a houseplant. He cannot pay."
+        ]
+       ]
+      ],
+      [
+       "The Rooftop",
+       [
+        [
+         "MR_BRODY",
+         "I will accept payment in snacks. Just this once."
+        ],
+        [
+         "MAYA",
+         "This is the nicest he has ever been."
+        ],
+        [
+         "DEV",
+         "Gerald approves."
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "signal-lost",
+   "title": "Signal Lost",
+   "channel": "NEXUS MYSTERY",
+   "look": "signal",
+   "genre": "Sci-Fi / Mystery",
+   "blurb": "The crew of Relay Station Kestrel keeps hearing a transmission that has not been sent yet.",
+   "episodes": [
+    {
+     "title": "Dead Air",
+     "scenes": [
+      [
+       "Kestrel Control Room",
+       [
+        [
+         "RHYS",
+         "Station log, day forty. The relay array is healthy. Every channel is clean. Except one."
+        ],
+        [
+         "KOA",
+         "Channel nine is receiving. Nobody is transmitting."
+        ],
+        [
+         "RHYS",
+         "Then what is that?"
+        ]
+       ]
+      ],
+      [
+       "Kestrel Control Room",
+       [
+        [
+         "THE_SIGNAL",
+         "Kestrel. Kestrel. Do not answer the next call."
+        ],
+        [
+         "KOA",
+         "It knows our station name."
+        ],
+        [
+         "HOLLIS",
+         "Everybody stay calm. Calm is a procedure."
+        ]
+       ]
+      ],
+      [
+       "The Corridor",
+       [
+        [
+         "RHYS",
+         "Koa. Timestamp that message."
+        ],
+        [
+         "KOA",
+         "It is stamped tomorrow."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "Tomorrow's News",
+     "scenes": [
+      [
+       "Kestrel Control Room",
+       [
+        [
+         "KOA",
+         "I decoded the next one. It is a weather report. For this station. For tomorrow."
+        ],
+        [
+         "HOLLIS",
+         "Weather in space? It is always the same."
+        ],
+        [
+         "KOA",
+         "It says a hull breach at oh four hundred."
+        ]
+       ]
+      ],
+      [
+       "The Airlock",
+       [
+        [
+         "RHYS",
+         "It is oh three fifty-eight. Nothing is leaking. Nothing is wrong."
+        ],
+        [
+         "HOLLIS",
+         "Then we are fine."
+        ]
+       ]
+      ],
+      [
+       "The Airlock",
+       [
+        [
+         "THE_SIGNAL",
+         "Breach."
+        ],
+        [
+         "KOA",
+         "Did you hear that? Something just breached."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "The Second Operator",
+     "scenes": [
+      [
+       "Kestrel Control Room",
+       [
+        [
+         "HOLLIS",
+         "Roll call. Rhys. Koa. Hollis. And one more name on the log."
+        ],
+        [
+         "RHYS",
+         "There are three of us."
+        ],
+        [
+         "HOLLIS",
+         "The log says four. The fourth has been signing in for a week."
+        ]
+       ]
+      ],
+      [
+       "The Mess Hall",
+       [
+        [
+         "KOA",
+         "Somebody has been eating our rations. Somebody has been writing in my notebook."
+        ],
+        [
+         "RHYS",
+         "In what handwriting?"
+        ],
+        [
+         "KOA",
+         "Mine."
+        ]
+       ]
+      ],
+      [
+       "The Corridor",
+       [
+        [
+         "THE_SIGNAL",
+         "You are not the first crew."
+        ],
+        [
+         "RHYS",
+         "Hollis, switch the array off."
+        ],
+        [
+         "HOLLIS",
+         "If I switch it off, we lose the only light we have."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "The Last Transmission",
+     "scenes": [
+      [
+       "Kestrel Control Room",
+       [
+        [
+         "RHYS",
+         "I found the origin. The signal is coming from inside the array. From us."
+        ],
+        [
+         "KOA",
+         "We are transmitting to ourselves?"
+        ],
+        [
+         "RHYS",
+         "We will, tomorrow."
+        ]
+       ]
+      ],
+      [
+       "The Array",
+       [
+        [
+         "HOLLIS",
+         "If we send the message tomorrow, we create the warning today. If we do not, we never hear it."
+        ],
+        [
+         "KOA",
+         "That is circular."
+        ],
+        [
+         "HOLLIS",
+         "That is the whole station."
+        ]
+       ]
+      ],
+      [
+       "Kestrel Control Room",
+       [
+        [
+         "RHYS",
+         "Message ready. Everything we need to say. In case the next crew can hear us."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "Signal Found",
+     "scenes": [
+      [
+       "Kestrel Control Room",
+       [
+        [
+         "KOA",
+         "The loop is closing. The signal is stronger. It is not a warning. It is a message of welcome."
+        ],
+        [
+         "HOLLIS",
+         "Welcome to what?"
+        ]
+       ]
+      ],
+      [
+       "The Array",
+       [
+        [
+         "THE_SIGNAL",
+         "Hello, Kestrel. We have been waiting for you to answer."
+        ],
+        [
+         "RHYS",
+         "Who is we?"
+        ]
+       ]
+      ],
+      [
+       "Kestrel Control Room",
+       [
+        [
+         "THE_SIGNAL",
+         "You will find us when you stop listening to the dark. Good night, Kestrel."
+        ],
+        [
+         "KOA",
+         "Dead air. Beautiful, perfect dead air."
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "high-life",
+   "title": "High Life",
+   "channel": "NEXUS LIFESTYLE",
+   "look": "luxe",
+   "genre": "Reality / Lifestyle",
+   "blurb": "Five households on Skyline Row, one rooftop club and a great deal of expensive champagne.",
+   "episodes": [
+    {
+     "title": "Skyline Row",
+     "scenes": [
+      [
+       "The Penthouse",
+       [
+        [
+         "NARRATOR",
+         "Welcome to Skyline Row, where the view costs more than the building."
+        ],
+        [
+         "CELESTE",
+         "I do not need a view. I need a view of other people's views."
+        ]
+       ]
+      ],
+      [
+       "The Terrace",
+       [
+        [
+         "BARON",
+         "I have just bought a very small private island. It is not even an island. It is a rock with ambition."
+        ],
+        [
+         "JUNO",
+         "How much was the rock?"
+        ],
+        [
+         "BARON",
+         "One does not discuss the rock."
+        ]
+       ]
+      ],
+      [
+       "The Penthouse",
+       [
+        [
+         "NARRATOR",
+         "Tonight, the neighbours will gather. Nobody will be honest. Everyone will be wearing silk."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "The Dinner Party",
+     "scenes": [
+      [
+       "The Penthouse",
+       [
+        [
+         "CELESTE",
+         "Eight courses, a live quartet and a seating chart arranged by astrological compatibility."
+        ],
+        [
+         "MARCUS",
+         "I am sitting next to a Scorpio. I think she is plotting."
+        ],
+        [
+         "JUNO",
+         "She is. It is her whole personality."
+        ]
+       ]
+      ],
+      [
+       "The Dining Room",
+       [
+        [
+         "BARON",
+         "A toast. To our friendship. To the view. To whoever invited the mayor."
+        ],
+        [
+         "CELESTE",
+         "I invited the mayor."
+        ],
+        [
+         "BARON",
+         "Then I am afraid we have a problem."
+        ]
+       ]
+      ],
+      [
+       "The Terrace",
+       [
+        [
+         "NARRATOR",
+         "The soup was cold. So, by the end of the evening, were the guests."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "The Rooftop Club",
+     "scenes": [
+      [
+       "Cloud Nine Club",
+       [
+        [
+         "JUNO",
+         "Membership is invitation only. Fifty thousand Nex a year, plus a very strict handshake."
+        ],
+        [
+         "MARCUS",
+         "What is the handshake?"
+        ],
+        [
+         "JUNO",
+         "I cannot tell you. That is the handshake."
+        ]
+       ]
+      ],
+      [
+       "The Bar",
+       [
+        [
+         "BARON",
+         "I have been refused entry for wearing the wrong shade of white."
+        ],
+        [
+         "CELESTE",
+         "Baron. It was ivory. It is a very obvious ivory."
+        ]
+       ]
+      ],
+      [
+       "The Terrace",
+       [
+        [
+         "NARRATOR",
+         "Reputation is a currency. On Skyline Row, it is also a bad investment."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "The Feud",
+     "scenes": [
+      [
+       "The Penthouse",
+       [
+        [
+         "CELESTE",
+         "Juno told the entire building that my sculpture is a copy."
+        ],
+        [
+         "JUNO",
+         "It is a copy of a sculpture that is already a copy. I said it as a compliment."
+        ],
+        [
+         "MARCUS",
+         "I think she said it with a gift basket."
+        ]
+       ]
+      ],
+      [
+       "The Lobby",
+       [
+        [
+         "BARON",
+         "Ladies. Please. We are a community."
+        ],
+        [
+         "CELESTE",
+         "We are a gated community. Which means someone is gated out."
+        ]
+       ]
+      ],
+      [
+       "The Terrace",
+       [
+        [
+         "NARRATOR",
+         "By midnight, three households were no longer speaking. By morning, they were all speaking to the press."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "Season Finale",
+     "scenes": [
+      [
+       "The Penthouse",
+       [
+        [
+         "CELESTE",
+         "A year on Skyline Row. I have gained a view, lost four friends and found a very good sculptor."
+        ],
+        [
+         "JUNO",
+         "We are still here."
+        ]
+       ]
+      ],
+      [
+       "The Rooftop",
+       [
+        [
+         "MARCUS",
+         "To the neighbours. To the rock. To whatever it is we have built."
+        ],
+        [
+         "BARON",
+         "The rock is now an island. I have been told I may keep the name."
+        ]
+       ]
+      ],
+      [
+       "The Terrace",
+       [
+        [
+         "NARRATOR",
+         "High life is a lovely place to visit. Few people ever leave. Fewer still come down for air."
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "underground",
+   "title": "Underground",
+   "channel": "NEXUS ARENA",
+   "look": "pit",
+   "genre": "Action / Sports",
+   "blurb": "The Cellar League: unlicensed fights under Neon City, called by Marcus Boone and Dani Vega.",
+   "episodes": [
+    {
+     "title": "Open Doors",
+     "scenes": [
+      [
+       "The Cellar",
+       [
+        [
+         "BOONE",
+         "Welcome to the Cellar League! No sponsors, no referees and a very loud boiler."
+        ],
+        [
+         "VEGA",
+         "Tonight's main event. Ghost Ruiz against the champion, Tank."
+        ]
+       ]
+      ],
+      [
+       "The Ring",
+       [
+        [
+         "BOONE",
+         "Bell! Tank charges! Ghost slips the jab and lands a body shot!"
+        ],
+        [
+         "VEGA",
+         "He moves like he is not even in the ring."
+        ]
+       ]
+      ],
+      [
+       "The Cellar",
+       [
+        [
+         "BOONE",
+         "Ruiz by decision! The crowd is on its feet, and the boiler is, too."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "The Debt",
+     "scenes": [
+      [
+       "The Back Room",
+       [
+        [
+         "RUIZ",
+         "I owe the house forty thousand Nex. If I lose Saturday, I owe them my hands."
+        ],
+        [
+         "COACH_MIRA",
+         "Then you will not lose Saturday."
+        ]
+       ]
+      ],
+      [
+       "The Gym",
+       [
+        [
+         "RUIZ",
+         "I cannot see out of my left eye."
+        ],
+        [
+         "COACH_MIRA",
+         "Then hit everything that is on your right."
+        ]
+       ]
+      ],
+      [
+       "The Cellar",
+       [
+        [
+         "VEGA",
+         "A fighter with nothing to lose is either a legend or a funeral."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "The Challenger",
+     "scenes": [
+      [
+       "The Cellar",
+       [
+        [
+         "BOONE",
+         "A new face tonight. Nobody knows her name. She entered under 'Moth'."
+        ],
+        [
+         "VEGA",
+         "Moth is a very small name for a very large right hook."
+        ]
+       ]
+      ],
+      [
+       "The Ring",
+       [
+        [
+         "BOONE",
+         "Moth is dancing around Tank. Tank swings and misses. Moth lands. Tank is down!"
+        ],
+        [
+         "VEGA",
+         "Nobody warned him about the Moth."
+        ]
+       ]
+      ],
+      [
+       "The Back Room",
+       [
+        [
+         "MOTH",
+         "I am not here for the money. I am here for the name."
+        ],
+        [
+         "COACH_MIRA",
+         "That is the most expensive reason."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "Raid",
+     "scenes": [
+      [
+       "The Cellar",
+       [
+        [
+         "BOONE",
+         "Ladies and gentlemen, the lights! The police are upstairs!"
+        ],
+        [
+         "VEGA",
+         "Everyone out the back! Take the boiler!"
+        ]
+       ]
+      ],
+      [
+       "The Tunnels",
+       [
+        [
+         "RUIZ",
+         "Moth! This way. I know the tunnels."
+        ],
+        [
+         "MOTH",
+         "Why are you helping me?"
+        ],
+        [
+         "RUIZ",
+         "You owe me a rematch."
+        ]
+       ]
+      ],
+      [
+       "The Street",
+       [
+        [
+         "COACH_MIRA",
+         "They will shut it down by dawn. They will open it again by dusk."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "The Final Bell",
+     "scenes": [
+      [
+       "The Cellar",
+       [
+        [
+         "BOONE",
+         "The Cellar League final! Ghost Ruiz against Moth, with the debt, the name and the whole basement at stake!"
+        ],
+        [
+         "VEGA",
+         "I have been doing this for twelve years. I have never been this nervous."
+        ]
+       ]
+      ],
+      [
+       "The Ring",
+       [
+        [
+         "BOONE",
+         "Round five! Both are exhausted! Moth with the hook! Ruiz drops! He is up!"
+        ],
+        [
+         "RUIZ",
+         "I owe them my hands. But my feet are my own."
+        ]
+       ]
+      ],
+      [
+       "The Cellar",
+       [
+        [
+         "VEGA",
+         "Ruiz by knockout. The debt is paid. The name is earned. Good night, Cellar!"
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "after-midnight",
+   "title": "After Midnight",
+   "channel": "NEXUS LATE",
+   "look": "horror",
+   "genre": "Horror",
+   "blurb": "Five stories from the hours when the city's lights flicker. Hosted by a voice that would rather not be here.",
+   "episodes": [
+    {
+     "title": "The Night Shift",
+     "scenes": [
+      [
+       "The Host",
+       [
+        [
+         "THE_HOST",
+         "Good evening. It is a few minutes after midnight. That is the hour when things notice you."
+        ],
+        [
+         "THE_HOST",
+         "Tonight's story takes place in a parking garage. You may wish to leave your car at home."
+        ]
+       ]
+      ],
+      [
+       "Garage Level Four",
+       [
+        [
+         "MO",
+         "Level four. Quiet. Camera three is flickering again."
+        ],
+        [
+         "MO",
+         "There is a shape on the screen. Standing by a car. It does not move. It is looking at the camera."
+        ]
+       ]
+      ],
+      [
+       "Garage Level Four",
+       [
+        [
+         "MO",
+         "The shape was on camera three. Now it is on camera two. Now it is on camera one."
+        ],
+        [
+         "MO",
+         "It is walking toward me. Except I am in the office. And so is it."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "The Elevator",
+     "scenes": [
+      [
+       "The Host",
+       [
+        [
+         "THE_HOST",
+         "Some buildings have thirteen floors. Some have fourteen. This one has a floor that is not on the sign."
+        ]
+       ]
+      ],
+      [
+       "Haven Tower",
+       [
+        [
+         "INES",
+         "Floor twelve. Floor thirteen. Floor thirteen is not on the panel. But the elevator is stopping."
+        ],
+        [
+         "INES",
+         "The doors are open. There is a hallway. It is exactly my own hallway. But the numbers are wrong."
+        ]
+       ]
+      ],
+      [
+       "Floor Thirteen",
+       [
+        [
+         "INES",
+         "Someone is calling my name from my own apartment. In my own voice."
+        ],
+        [
+         "THE_HOST",
+         "Do not answer a voice that sounds like you. It has a very good reason to be there."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "The Radio",
+     "scenes": [
+      [
+       "The Host",
+       [
+        [
+         "THE_HOST",
+         "An old radio will pick up stations that have not been broadcast for years. Occasionally, they are still on the air."
+        ]
+       ]
+      ],
+      [
+       "The Attic",
+       [
+        [
+         "PAUL",
+         "My grandfather's radio. It was in the attic. It is playing a station called Fracture FM. Nineteen sixty-one."
+        ],
+        [
+         "PAUL",
+         "The announcer says tonight's caller is a man in an attic. He is describing everything I am doing."
+        ]
+       ]
+      ],
+      [
+       "The Attic",
+       [
+        [
+         "PAUL",
+         "He says he is standing behind me. I will not turn around."
+        ],
+        [
+         "THE_HOST",
+         "Never turn around. The radio has already told you who is there."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "The Lighthouse",
+     "scenes": [
+      [
+       "The Host",
+       [
+        [
+         "THE_HOST",
+         "A lighthouse keeps ships from the rocks. This one does the opposite."
+        ]
+       ]
+      ],
+      [
+       "The Lighthouse",
+       [
+        [
+         "KEEPER_JUDE",
+         "The lamp is on. I did not switch it on. It has been burning since sundown, and the rocks are very quiet."
+        ],
+        [
+         "KEEPER_JUDE",
+         "There is a ship out there. It is not on the chart. The crew is waving. All of them. All at once."
+        ]
+       ]
+      ],
+      [
+       "The Lighthouse",
+       [
+        [
+         "KEEPER_JUDE",
+         "They are not waving. They are drowning. They have been drowning for a hundred years."
+        ],
+        [
+         "THE_HOST",
+         "A lighthouse keeps its light for the lost. Even when they would rather it did not."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "The Last Broadcast",
+     "scenes": [
+      [
+       "The Host",
+       [
+        [
+         "THE_HOST",
+         "This is our last story of the season. It is about me. I have been in this studio for a very long time."
+        ]
+       ]
+      ],
+      [
+       "The Studio",
+       [
+        [
+         "THE_HOST",
+         "There is no one else in the building. No producer. No engineer. Only the red light that says we are on the air."
+        ],
+        [
+         "THE_HOST",
+         "I cannot remember what I looked like. I only know that my voice is still working."
+        ]
+       ]
+      ],
+      [
+       "The Studio",
+       [
+        [
+         "THE_HOST",
+         "If you are listening, please change the channel. And please, do not turn the lights off. Good night."
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "redline",
+   "title": "Redline",
+   "channel": "NEXUS SPEED",
+   "look": "street",
+   "genre": "Street Racing",
+   "blurb": "The Nova Street Crew chases the Redline Cup across the city, one illegal lap at a time.",
+   "episodes": [
+    {
+     "title": "Cold Start",
+     "scenes": [
+      [
+       "Pop's Garage",
+       [
+        [
+         "NICO",
+         "The Redline Cup. Thirty crews, one city, no rules. Pop, is the car ready?"
+        ],
+        [
+         "POP",
+         "The car is ready. The brakes are a rumour. Drive carefully."
+        ],
+        [
+         "SABLE",
+         "I do not drive carefully. I drive correctly."
+        ]
+       ]
+      ],
+      [
+       "The Starting Line",
+       [
+        [
+         "SABLE",
+         "Lights are green. Three, two, one. Go."
+        ],
+        [
+         "NICO",
+         "She is already gone."
+        ]
+       ]
+      ],
+      [
+       "The Highway",
+       [
+        [
+         "SABLE",
+         "Two hundred kilometres an hour. The city is a smear. I love this city."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "Tunnel Run",
+     "scenes": [
+      [
+       "The Tunnel",
+       [
+        [
+         "RAFE",
+         "Sable. You are in my lane. That is the only lane I have ever owned."
+        ],
+        [
+         "SABLE",
+         "Then buy a bigger lane."
+        ]
+       ]
+      ],
+      [
+       "The Tunnel",
+       [
+        [
+         "NICO",
+         "Rafe is boxing you in. Left. Left. Your other left."
+        ],
+        [
+         "SABLE",
+         "I know which left."
+        ]
+       ]
+      ],
+      [
+       "The Exit",
+       [
+        [
+         "SABLE",
+         "Out of the tunnel. Rafe is behind me. The tunnel is behind me. Everything is behind me."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "The Tune",
+     "scenes": [
+      [
+       "Pop's Garage",
+       [
+        [
+         "POP",
+         "I have swapped the turbo, retuned the fuel map and replaced the clutch with a very strong opinion."
+        ],
+        [
+         "NICO",
+         "Will it hold?"
+        ],
+        [
+         "POP",
+         "It will hold until it does not."
+        ]
+       ]
+      ],
+      [
+       "The Dyno",
+       [
+        [
+         "SABLE",
+         "Six hundred horsepower. It is shaking the garage."
+        ],
+        [
+         "POP",
+         "Please do not rev it. The roof is a rental."
+        ]
+       ]
+      ],
+      [
+       "Pop's Garage",
+       [
+        [
+         "NICO",
+         "Tonight, we race for the pink slip. Ours or theirs."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "Pink Slip",
+     "scenes": [
+      [
+       "The Docks",
+       [
+        [
+         "RAFE",
+         "Your car or mine. Winner takes the slip."
+        ],
+        [
+         "SABLE",
+         "I do not lose my car."
+        ],
+        [
+         "RAFE",
+         "Everyone says that before they lose their car."
+        ]
+       ]
+      ],
+      [
+       "The Docks",
+       [
+        [
+         "NICO",
+         "Five laps around the container yard. No lights. No mercy. Go."
+        ],
+        [
+         "POP",
+         "I can hear the engine. It sounds like regret."
+        ]
+       ]
+      ],
+      [
+       "The Finish",
+       [
+        [
+         "SABLE",
+         "Rafe's car is on the pier. Mine is on the line. Pop, I need a new bumper."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "The Redline",
+     "scenes": [
+      [
+       "Redline Cup Final",
+       [
+        [
+         "NICO",
+         "Thirty crews started. Two remain. Nova Street against Rafe's Iron Saints."
+        ],
+        [
+         "SABLE",
+         "One lap. The whole city. Whoever lifts first loses."
+        ]
+       ]
+      ],
+      [
+       "The Final Lap",
+       [
+        [
+         "RAFE",
+         "Sable! You will not make the last corner!"
+        ],
+        [
+         "SABLE",
+         "I always make the last corner."
+        ]
+       ]
+      ],
+      [
+       "The Podium",
+       [
+        [
+         "NICO",
+         "Redline Cup champions! The Nova Street Crew!"
+        ],
+        [
+         "POP",
+         "I would like to thank the clutch. It held. Barely. Spiritually."
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "world-tonight",
+   "title": "World Tonight",
+   "channel": "NEXUS NEWS 24",
+   "look": "news",
+   "genre": "Satirical News",
+   "blurb": "Gideon Marsh and Lola Park report the news the way it actually felt.",
+   "episodes": [
+    {
+     "title": "The Flicker",
+     "scenes": [
+      [
+       "Studio A",
+       [
+        [
+         "GIDEON",
+         "Good evening, Nexus City. If your lights blinked at four this morning, you were not dreaming."
+        ],
+        [
+         "LOLA",
+         "The grid says maintenance. The grid says that every time. We asked what kind and got a very long hold tune."
+        ]
+       ]
+      ],
+      [
+       "Central District",
+       [
+        [
+         "REPORTER_ALI",
+         "I am standing under tower seven. A technician told me not to stand under tower seven."
+        ],
+        [
+         "GIDEON",
+         "Did you move?"
+        ],
+        [
+         "REPORTER_ALI",
+         "I moved with great dignity."
+        ]
+       ]
+      ],
+      [
+       "Studio A",
+       [
+        [
+         "LOLA",
+         "Metro Line Three is on time. Please enjoy that sentence, it may not last."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "The Parking Dispute",
+     "scenes": [
+      [
+       "Studio A",
+       [
+        [
+         "GIDEON",
+         "A Solara landlord and a tenant are in a legal fight over one parking space and an ancient delivery van."
+        ],
+        [
+         "LOLA",
+         "The van has not moved in eleven years. It has since grown a small tree."
+        ]
+       ]
+      ],
+      [
+       "Haven Court",
+       [
+        [
+         "LANDLORD",
+         "I am not renting to a tree. That is not a lease. That is a forest."
+        ],
+        [
+         "TENANT",
+         "The tree pays on time. You cannot say that about the others."
+        ]
+       ]
+      ],
+      [
+       "Studio A",
+       [
+        [
+         "GIDEON",
+         "A judge will decide on Friday. My money is on the tree."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "Market Watch",
+     "scenes": [
+      [
+       "Studio A",
+       [
+        [
+         "LOLA",
+         "The Nex held steady this morning. Solara solar shares rose four per cent on the new array."
+        ],
+        [
+         "GIDEON",
+         "A man in Neon City sold a single left shoe for nine thousand Nex."
+        ]
+       ]
+      ],
+      [
+       "Exchange Floor",
+       [
+        [
+         "BROKER",
+         "It is a very good shoe. It has provenance. It was worn once, at a very important run."
+        ],
+        [
+         "REPORTER_ALI",
+         "Where is the right shoe?"
+        ],
+        [
+         "BROKER",
+         "We do not discuss the right shoe."
+        ]
+       ]
+      ],
+      [
+       "Studio A",
+       [
+        [
+         "GIDEON",
+         "Financial advice: do not buy the shoe."
+        ],
+        [
+         "LOLA",
+         "That is not financial advice. That is just advice."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "Lights Over Frostveil",
+     "scenes": [
+      [
+       "Studio A",
+       [
+        [
+         "LOLA",
+         "Rangers in Frostveil report a green aurora brighter than any on record."
+        ],
+        [
+         "GIDEON",
+         "Scientists are on their way. So are four hundred people with cameras."
+        ]
+       ]
+      ],
+      [
+       "Frostveil Ridge",
+       [
+        [
+         "REPORTER_ALI",
+         "It is minus six, I cannot feel my face, and the sky is doing something extraordinary."
+        ],
+        [
+         "DR_HALE",
+         "This is not a normal aurora. The colour is wrong, and it is moving against the wind."
+        ],
+        [
+         "REPORTER_ALI",
+         "Is that dangerous, Doctor?"
+        ],
+        [
+         "DR_HALE",
+         "It is beautiful. Those are not always different things."
+        ]
+       ]
+      ],
+      [
+       "Studio A",
+       [
+        [
+         "GIDEON",
+         "We will stay on this one."
+        ],
+        [
+         "LOLA",
+         "And we will keep our hats on."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "Pizza Verdict",
+     "scenes": [
+      [
+       "Newsroom",
+       [
+        [
+         "PRODUCER",
+         "Breaking. A flock of drones delivered four thousand pizzas to the wrong building."
+        ],
+        [
+         "GIDEON",
+         "Which building?"
+        ],
+        [
+         "PRODUCER",
+         "The courthouse. During a trial."
+        ]
+       ]
+      ],
+      [
+       "Studio A",
+       [
+        [
+         "LOLA",
+         "The jury has reportedly reached a verdict. It is mushroom."
+        ],
+        [
+         "GIDEON",
+         "We will have more at eleven. And at eleven oh five, if the pizza arrives."
+        ]
+       ]
+      ],
+      [
+       "Studio A",
+       [
+        [
+         "LOLA",
+         "Good night, Nexus City. Be kind to the grid."
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "house-full-of-fools",
+   "title": "House Full of Fools",
+   "channel": "NEXUS COMEDY",
+   "look": "house",
+   "genre": "Comedy",
+   "blurb": "The Castellano family: two parents, two kids, one uncle and a house that has never once been quiet.",
+   "episodes": [
+    {
+     "title": "Dinner Is Served",
+     "scenes": [
+      [
+       "The Kitchen",
+       [
+        [
+         "ROSA",
+         "Dinner is at six. Everyone will sit. Everyone will eat. Nobody will explain why the dog is wearing a tie."
+        ],
+        [
+         "WALT",
+         "He looked cold."
+        ],
+        [
+         "PIP",
+         "He is a dog, Dad. He has a coat."
+        ]
+       ]
+      ],
+      [
+       "The Dining Room",
+       [
+        [
+         "UNCLE_LENNY",
+         "I have invented a soup that tastes like pizza."
+        ],
+        [
+         "DOT",
+         "Is it soup? Or is it a pizza that gave up?"
+        ],
+        [
+         "UNCLE_LENNY",
+         "It is a spiritual soup."
+        ]
+       ]
+      ],
+      [
+       "The Kitchen",
+       [
+        [
+         "ROSA",
+         "Everybody out of my kitchen. Except the dog."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "The Remote",
+     "scenes": [
+      [
+       "The Living Room",
+       [
+        [
+         "WALT",
+         "The remote has gone missing. Someone in this house has taken the remote."
+        ],
+        [
+         "PIP",
+         "I have not touched the remote."
+        ],
+        [
+         "DOT",
+         "It is in Uncle Lenny's soup."
+        ]
+       ]
+      ],
+      [
+       "The Kitchen",
+       [
+        [
+         "UNCLE_LENNY",
+         "It is a very good soup. It has a remote. It has vitamins."
+        ],
+        [
+         "ROSA",
+         "Lenny. Fish it out."
+        ]
+       ]
+      ],
+      [
+       "The Living Room",
+       [
+        [
+         "WALT",
+         "The remote is wet. The television is broken. We have no choice. We must talk to each other."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "Road Trip",
+     "scenes": [
+      [
+       "The Driveway",
+       [
+        [
+         "WALT",
+         "Everybody in the car. We are going to the lake. It is a four-hour drive and I have packed zero snacks."
+        ],
+        [
+         "ROSA",
+         "You packed zero snacks on purpose."
+        ],
+        [
+         "WALT",
+         "It builds character."
+        ]
+       ]
+      ],
+      [
+       "The Highway",
+       [
+        [
+         "PIP",
+         "Are we there yet?"
+        ],
+        [
+         "DOT",
+         "We have not left the driveway."
+        ],
+        [
+         "UNCLE_LENNY",
+         "I have a snack. It is soup."
+        ]
+       ]
+      ],
+      [
+       "The Lake",
+       [
+        [
+         "ROSA",
+         "We are here. Nobody speak. Look at the water. It is very quiet."
+        ],
+        [
+         "WALT",
+         "It is the most beautiful thing I have ever seen."
+        ],
+        [
+         "DOT",
+         "Dad, you are standing on the dog."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "Parent Teacher Night",
+     "scenes": [
+      [
+       "The School",
+       [
+        [
+         "MS_ALDER",
+         "Mr. and Mrs. Castellano. Pip has been selling homework answers to the other students."
+        ],
+        [
+         "WALT",
+         "Is he good at it?"
+        ],
+        [
+         "ROSA",
+         "Walt."
+        ]
+       ]
+      ],
+      [
+       "The Classroom",
+       [
+        [
+         "PIP",
+         "It was a service. I provided value."
+        ],
+        [
+         "MS_ALDER",
+         "The answers were wrong."
+        ],
+        [
+         "PIP",
+         "The pricing was very fair."
+        ]
+       ]
+      ],
+      [
+       "The Car",
+       [
+        [
+         "ROSA",
+         "He is going to run a company one day."
+        ],
+        [
+         "WALT",
+         "He is going to run from one first."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "Holiday Special",
+     "scenes": [
+      [
+       "The Living Room",
+       [
+        [
+         "ROSA",
+         "It is the holiday. Everyone will be nice. Everyone will hug. Everyone will pretend the soup is good."
+        ],
+        [
+         "UNCLE_LENNY",
+         "The soup is wonderful."
+        ]
+       ]
+      ],
+      [
+       "The Dining Room",
+       [
+        [
+         "WALT",
+         "A toast. To the family. To the house. To whoever fixed the television."
+        ],
+        [
+         "DOT",
+         "I fixed it. With glue."
+        ]
+       ]
+      ],
+      [
+       "The Living Room",
+       [
+        [
+         "ROSA",
+         "It is quiet. Everyone is asleep. The dog is wearing the tie. I would not change a single thing."
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "no-angels",
+   "title": "No Angels",
+   "channel": "NEXUS SOCIAL",
+   "look": "confess",
+   "genre": "Reality / Social Drama",
+   "blurb": "Six strangers, one house in Neon City, no phones and a confessional booth that never stops recording.",
+   "episodes": [
+    {
+     "title": "Move In Day",
+     "scenes": [
+      [
+       "The House",
+       [
+        [
+         "HOST_VANE",
+         "Welcome to No Angels. Six strangers. One house. Nobody leaves until the final vote."
+        ],
+        [
+         "KIRA",
+         "I am here to win. I am not here to make friends."
+        ],
+        [
+         "DESMOND",
+         "That is exactly what a person who wants to make friends says."
+        ]
+       ]
+      ],
+      [
+       "The Confessional",
+       [
+        [
+         "KIRA",
+         "I like Sol. Sol is calm. Calm people are dangerous."
+        ],
+        [
+         "SOL",
+         "I have a plan. I am not going to tell you the plan. It is a very good plan."
+        ]
+       ]
+      ],
+      [
+       "The House",
+       [
+        [
+         "BEA",
+         "There are only five bedrooms and six of us. Somebody is sleeping in the pool house."
+        ],
+        [
+         "HOST_VANE",
+         "Choose wisely."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "The First Vote",
+     "scenes": [
+      [
+       "The Living Room",
+       [
+        [
+         "DESMOND",
+         "We need to vote someone out. I nominate nobody. I nominate silence."
+        ],
+        [
+         "KIRA",
+         "That is a vote for yourself."
+        ],
+        [
+         "DESMOND",
+         "It is a vote for harmony."
+        ]
+       ]
+      ],
+      [
+       "The Confessional",
+       [
+        [
+         "BEA",
+         "I voted for Kira. She is too sure about everything. Sure people crack."
+        ],
+        [
+         "KIRA",
+         "If Bea votes for me, I will make her a very uncomfortable friend."
+        ]
+       ]
+      ],
+      [
+       "The Living Room",
+       [
+        [
+         "HOST_VANE",
+         "The votes are in. The first angel to leave the house is Desmond."
+        ],
+        [
+         "DESMOND",
+         "I was a very good silence."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "The Alliance",
+     "scenes": [
+      [
+       "The Kitchen",
+       [
+        [
+         "SOL",
+         "Kira. Bea. We should form an alliance. The three of us against the two who are left."
+        ],
+        [
+         "KIRA",
+         "Who is left?"
+        ],
+        [
+         "SOL",
+         "Mo and Jax. They are loud. They are dangerous."
+        ]
+       ]
+      ],
+      [
+       "The Confessional",
+       [
+        [
+         "BEA",
+         "I do not trust Sol. He smiles too slowly."
+        ],
+        [
+         "KIRA",
+         "I do not trust anyone. That is why I am the only one I can trust."
+        ]
+       ]
+      ],
+      [
+       "The Pool House",
+       [
+        [
+         "MO_RELL",
+         "I heard the alliance. I heard all of it. The pool house has very thin walls."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "The Betrayal",
+     "scenes": [
+      [
+       "The Living Room",
+       [
+        [
+         "SOL",
+         "I voted for Bea. I am sorry. It was strategic."
+        ],
+        [
+         "BEA",
+         "You are not sorry. You are a very good liar."
+        ],
+        [
+         "SOL",
+         "Thank you."
+        ]
+       ]
+      ],
+      [
+       "The Confessional",
+       [
+        [
+         "KIRA",
+         "I knew Sol would do it. I let him. A trap only works if the other person sets it."
+        ],
+        [
+         "MO_RELL",
+         "Now I am the only one who knows everything. I will use it wisely. Or very loudly."
+        ]
+       ]
+      ],
+      [
+       "The Kitchen",
+       [
+        [
+         "HOST_VANE",
+         "Three angels remain. Only one will leave with the prize."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "Final Vote",
+     "scenes": [
+      [
+       "The Living Room",
+       [
+        [
+         "HOST_VANE",
+         "The final vote. Kira, Sol and Mo. The jury has returned."
+        ],
+        [
+         "KIRA",
+         "I played hard. I played honest. Mostly honest."
+        ]
+       ]
+      ],
+      [
+       "The Confessional",
+       [
+        [
+         "SOL",
+         "I lied, I schemed, I built an alliance. If I lose, it was worth it."
+        ],
+        [
+         "MO_RELL",
+         "I told the truth. In a house of liars, that is a very cunning plan."
+        ]
+       ]
+      ],
+      [
+       "The House",
+       [
+        [
+         "HOST_VANE",
+         "The winner of No Angels is Mo Rell."
+        ],
+        [
+         "MO_RELL",
+         "I would like to thank the thin walls."
+        ],
+        [
+         "HOST_VANE",
+         "Good night, angels. There are none."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "title": "The Reunion",
+     "scenes": [
+      [
+       "Reunion Stage",
+       [
+        [
+         "HOST_VANE",
+         "Welcome back to No Angels: The Reunion. Six strangers, one season and a very large screen."
+        ],
+        [
+         "DESMOND",
+         "I was voted out first. I would like that on the record as an injustice."
+        ],
+        [
+         "HOST_VANE",
+         "It is on the record. It is also on the screen."
+        ]
+       ]
+      ],
+      [
+       "Reunion Stage",
+       [
+        [
+         "HOST_VANE",
+         "Clip one. The first vote. Desmond nominates silence."
+        ],
+        [
+         "KIRA",
+         "I stand by what I said. A vote for silence is a vote for yourself."
+        ],
+        [
+         "DESMOND",
+         "It was a vote for harmony. You were never going to understand harmony."
+        ]
+       ]
+      ],
+      [
+       "Reunion Stage",
+       [
+        [
+         "HOST_VANE",
+         "Clip two. The alliance in the kitchen. Sol proposes the three of you against Mo and Jax."
+        ],
+        [
+         "MO_RELL",
+         "The pool house has very thin walls. I will say it again. Very thin."
+        ],
+        [
+         "SOL",
+         "I would like it noted that I never lied in that clip."
+        ],
+        [
+         "BEA",
+         "You lied in the next one."
+        ]
+       ]
+      ],
+      [
+       "Reunion Stage",
+       [
+        [
+         "HOST_VANE",
+         "Clip three. The betrayal. Sol votes for Bea."
+        ],
+        [
+         "BEA",
+         "Watch his face. He is smiling slowly. I told you. I told all of you."
+        ],
+        [
+         "SOL",
+         "It was strategic. I said sorry. Look at the clip. I said sorry."
+        ]
+       ]
+      ],
+      [
+       "Reunion Stage",
+       [
+        [
+         "KIRA",
+         "I will say this once. I never trusted anybody in that house. And I was right about every single one of you."
+        ],
+        [
+         "MO_RELL",
+         "Including me?"
+        ],
+        [
+         "KIRA",
+         "Especially you. You won."
+        ]
+       ]
+      ],
+      [
+       "Reunion Stage",
+       [
+        [
+         "HOST_VANE",
+         "One last question. Who was the real angel of the season?"
+        ],
+        [
+         "DESMOND",
+         "Nobody. The show is called No Angels."
+        ],
+        [
+         "HOST_VANE",
+         "Good night. Please do not follow each other home."
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ]
 }

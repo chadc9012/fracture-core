@@ -4,8 +4,8 @@ extends SubViewport
 ## for a lit screen face). One station runs for the whole game, so every TV in a scene shows the same broadcast and costs
 ## one small viewport. `watch(parent)` opens it full screen with CH ◀ ▶, GUIDE and CLOSE.
 ##
-## Shows (owner, Nov 29: "so players can watch tv like GTA on down time … about 8 shows and 5 episodes each"): data/tv/shows.json
-## holds eight original shows of five episodes. GUIDE lists them; an episode plays as a title card, then its scenes line by line
+## Shows (owner, Nov 29: "so players can watch tv like GTA on down time … about 8 shows and 5 episodes each", then the owner's own lineup of ten): data/tv/shows.json
+## holds the owner's ten shows (five episodes each, six for No Angels with its reunion special). GUIDE lists them; an episode plays as a title card, then its scenes line by line
 ## (place, speaker, caption) over the show's look, voiced from audio/tv/<show>_<ep>_<line>.ogg when the clip ships (a line
 ## with no clip is timed by its length). The next episode of the show follows; watched episodes are kept in user://tv_seen.json.
 ## `play_episode(show, ep)`, `stop_episode()`, signals `episode_changed(text)` / `episode_finished(show_id, ep)`.
@@ -92,6 +92,13 @@ const LOOK_COL := {
 	"sitcom": [Color(0.86, 0.72, 0.52), Color(0.9, 0.38, 0.22)],
 	"studio": [Color(0.09, 0.05, 0.2), Color(1.0, 0.76, 0.2)],
 	"kitchen": [Color(0.88, 0.86, 0.8), Color(0.8, 0.36, 0.14)],
+	"signal": [Color(0.02, 0.07, 0.08), Color(0.3, 1.0, 0.7)],
+	"luxe": [Color(0.12, 0.08, 0.16), Color(0.95, 0.8, 0.45)],
+	"pit": [Color(0.07, 0.05, 0.04), Color(1.0, 0.45, 0.1)],
+	"horror": [Color(0.03, 0.02, 0.03), Color(0.75, 0.1, 0.1)],
+	"street": [Color(0.03, 0.03, 0.06), Color(1.0, 0.2, 0.15)],
+	"house": [Color(0.8, 0.84, 0.7), Color(0.25, 0.55, 0.7)],
+	"confess": [Color(0.1, 0.04, 0.12), Color(1.0, 0.3, 0.55)],
 }
 
 var shows: Array = []
@@ -368,12 +375,31 @@ static func load_shows() -> Array:
 	return []
 
 ## an episode's scenes as one list of {place, who, text}, in order
+## (a scene's optional third entry is its runtime in seconds: the lines are spaced out to fill it; a line with no speaker is a
+## stage direction, shown on screen and not voiced)
 static func flatten(episode: Dictionary) -> Array:
 	var out: Array = []
 	for sc: Array in episode.get("scenes", []):
+		var first := out.size()
+		var est := 0.0
 		for l: Array in sc[1]:
-			out.append({ "place": String(sc[0]), "who": String(l[0]), "text": String(l[1]) })
+			out.append({ "place": String(sc[0]), "who": String(l[0]), "text": String(l[1]), "pause": 0.0 })
+			est += estimate(String(l[1]))
+		var n: int = (sc[1] as Array).size()
+		if sc.size() > 2 and n > 0 and float(sc[2]) > est:
+			var gap := (float(sc[2]) - est) / n
+			for k in n:
+				out[first + k].pause = gap
 	return out
+
+## seconds a line holds with no clip: reading time
+static func estimate(text: String) -> float:
+	return maxf(2.6, text.length() * 0.055 + 1.2)
+
+## how long a line holds: its clip (when it has one) plus a beat, plus the scene's share of its runtime
+static func line_len(ln: Dictionary, clip_secs: float) -> float:
+	var base := clip_secs + 0.6 if clip_secs > 0.0 else estimate(String(ln.text))
+	return base + float(ln.get("pause", 0.0))
 
 static func voice_file(show_id: String, ep: int, line: int) -> String:
 	return VOICE_PATH % [show_id, ep, line]
@@ -441,11 +467,10 @@ func _step_episode(dt: float) -> void:
 	_ep.i = n
 	_ep.t = 0.0
 	var ln: Dictionary = lines[n]
-	var secs := maxf(2.6, String(ln.text).length() * 0.055 + 1.2)
-	var voiced := Sound.voice_path(voice_file(String(shows[_ep.si].id), int(_ep.ei) + 1, n + 1))
-	if voiced > 0.0:
-		secs = voiced + 0.6
-	_ep.len = secs
+	var voiced := 0.0
+	if not String(ln.who).is_empty():
+		voiced = Sound.voice_path(voice_file(String(shows[_ep.si].id), int(_ep.ei) + 1, n + 1))
+	_ep.len = line_len(ln, voiced)
 
 func _finish_episode() -> void:
 	var si: int = _ep.si
@@ -479,17 +504,28 @@ func _episode_frame() -> void:
 		"noir": _set_noir(base, acc)
 		"sitcom": _set_sitcom(base, acc)
 		"studio": _set_studio(base, acc)
+		"signal": _set_signal(base, acc)
+		"luxe": _set_luxe(base, acc)
+		"pit": _set_pit(base, acc)
+		"horror": _set_horror(base, acc)
+		"street": _set_street(base, acc)
+		"house": _set_sitcom(base, acc)
+		"confess": _set_confess(base, acc)
 		_: _set_kitchen(base, acc)
+	if not String(ln.who).is_empty() and look == "noir":
+		_silhouettes(String(ln.who), acc)
 	# the place card, the speaker's name and the caption
 	_pic.draw_rect(Rect2(0, 0, 8, H), acc)
 	_pic.draw_rect(Rect2(24, 258, 14 + 7.4 * String(ln.place).length(), 20), Color(0, 0, 0, 0.7))
 	_txt(String(ln.place).to_upper(), Vector2(30, 273), 12, Color(1, 1, 1, 0.9))
+	var action := String(ln.who).is_empty()
 	var who := String(ln.who).replace("_", " ").to_upper()
-	var tag := Color.from_hsv(float(posmod(hash(String(ln.who)), 360)) / 360.0, 0.55, 1.0)
+	var tag := Color(0.6, 0.65, 0.75) if action else Color.from_hsv(float(posmod(hash(String(ln.who)), 360)) / 360.0, 0.55, 1.0)
 	_pic.draw_rect(Rect2(24, 282, W - 48, 70), Color(0.02, 0.02, 0.04, 0.95))
 	_pic.draw_rect(Rect2(24, 282, 6, 70), tag)
-	_txt(who, Vector2(40, 300), 13, tag)
-	_pic.draw_multiline_string(_font, Vector2(40, 320), String(ln.text), HORIZONTAL_ALIGNMENT_LEFT, W - 84, 15, 2, Color.WHITE)
+	_txt("SCENE" if action else who, Vector2(40, 300), 13, tag)
+	_pic.draw_multiline_string(_font, Vector2(40, 320), String(ln.text), HORIZONTAL_ALIGNMENT_LEFT, W - 84, 15, 2, Color(0.82, 0.86, 0.95) if action else Color.WHITE)
+
 	# the bar: how far through the episode
 	var n := float((_ep.lines as Array).size())
 	_pic.draw_rect(Rect2(0, H - 4, W, 4), Color(0, 0, 0, 0.5))
@@ -514,7 +550,41 @@ func _set_news(base: Color, acc: Color) -> void:
 	_pic.draw_rect(Rect2(120, 236, 400, 28), Color(0.15, 0.18, 0.25))
 	_pic.draw_rect(Rect2(0, 262, W, 8), acc)
 
+func show_look() -> String:
+	return String(shows[_ep.si].look) if not _ep.is_empty() else ""
+
+## the room behind a noir scene, from its place card: an office or the precinct, a warehouse or garage, else the rainy street
+func _noir_room() -> String:
+	if _ep.is_empty() or int(_ep.i) < 0:
+		return "street"
+	var pl := String(((_ep.lines as Array)[_ep.i] as Dictionary).place).to_lower()
+	for w in ["warehouse", "storage", "garage", "loading", "yard", "harbor"]:
+		if pl.contains(w):
+			return "warehouse"
+	for w in ["precinct", "office", "records", "interrogation", "evidence", "apartment", "residence", "restaurant", "room"]:
+		if pl.contains(w):
+			return "office"
+	return "street"
+
+## whoever is speaking, as a lit silhouette on one side of the frame (a different side and skin tone per name)
+func _silhouettes(who: String, acc: Color) -> void:
+	var h := absi(hash(who))
+	var x := 170.0 if h % 2 == 0 else 470.0
+	var skin := Color.from_hsv(0.07, 0.35 + float(h % 3) * 0.08, 0.3 + float(h % 4) * 0.07)
+	var bob := sin(t * 7.0) * 1.5
+	_pic.draw_colored_polygon(PackedVector2Array([Vector2(x - 66, 282), Vector2(x - 44, 214 + bob), Vector2(x + 44, 214 + bob), Vector2(x + 66, 282)]), Color(0.05, 0.06, 0.1))
+	_pic.draw_circle(Vector2(x, 186 + bob), 25, skin)
+	_pic.draw_rect(Rect2(x - 26, 158 + bob, 52, 14), Color(0.05, 0.04, 0.05))
+	_pic.draw_rect(Rect2(x - 2, 214 + bob, 4, 40), Color(acc, 0.55))
+
 func _set_noir(base: Color, acc: Color) -> void:
+	match _noir_room():
+		"office":
+			_noir_office(base, acc)
+			return
+		"warehouse":
+			_noir_warehouse(base, acc)
+			return
 	_pic.draw_rect(Rect2(0, 0, W, H), base)
 	# the window: a skyline of lit panes behind rain
 	for k in 14:
@@ -528,6 +598,34 @@ func _set_noir(base: Color, acc: Color) -> void:
 		var x := fposmod(d * 53.0 + t * 40.0, W)
 		var y := fposmod(d * 29.0 + t * 380.0, 270.0)
 		_pic.draw_line(Vector2(x, y), Vector2(x - 4, y + 16), Color(0.7, 0.8, 1.0, 0.35), 1)
+
+func _noir_office(base: Color, acc: Color) -> void:
+	# a precinct office: a blind of light across the wall, a desk, a lamp
+	_pic.draw_rect(Rect2(0, 0, W, H), Color(0.09, 0.08, 0.1))
+	_pic.draw_rect(Rect2(0, 230, W, 130), Color(0.13, 0.1, 0.09))
+	_pic.draw_rect(Rect2(380, 40, 190, 150), Color(0.03, 0.05, 0.1))
+	for k in 9:
+		_pic.draw_rect(Rect2(380, 44.0 + k * 17.0, 190, 6), Color(0.5, 0.6, 0.8, 0.45))
+	_pic.draw_rect(Rect2(60, 200, 300, 14), Color(0.2, 0.14, 0.1))
+	_pic.draw_rect(Rect2(80, 214, 10, 40), Color(0.2, 0.14, 0.1))
+	_pic.draw_rect(Rect2(330, 214, 10, 40), Color(0.2, 0.14, 0.1))
+	_pic.draw_circle(Vector2(300, 176), 20, Color(1.0, 0.85, 0.5, 0.18))
+	_pic.draw_rect(Rect2(296, 180, 4, 20), Color(0.35, 0.35, 0.38))
+	_pic.draw_rect(Rect2(0, 0, 8, H), acc)
+
+func _noir_warehouse(base: Color, acc: Color) -> void:
+	# a warehouse or garage: concrete pillars, hanging lamps, a pool of light on the floor
+	_pic.draw_rect(Rect2(0, 0, W, H), Color(0.05, 0.05, 0.07))
+	_pic.draw_rect(Rect2(0, 240, W, 120), Color(0.1, 0.1, 0.12))
+	for k in 5:
+		_pic.draw_rect(Rect2(40.0 + k * 140.0, 40, 26, 200), Color(0.12, 0.12, 0.15))
+	for k in 3:
+		var lx := 140.0 + k * 180.0
+		_pic.draw_line(Vector2(lx, 0), Vector2(lx, 60), Color(0.3, 0.3, 0.3), 2)
+		_pic.draw_circle(Vector2(lx, 66), 10, Color(1.0, 0.85, 0.55, 0.9 - 0.25 * float(fposmod(sin(t * 11.0 + k) * 31.0, 1.0) > 0.85)))
+		_pic.draw_colored_polygon(PackedVector2Array([Vector2(lx - 8, 70), Vector2(lx + 8, 70), Vector2(lx + 70, 250), Vector2(lx - 70, 250)]), Color(1.0, 0.85, 0.55, 0.06))
+	for k in 6:
+		_pic.draw_rect(Rect2(60.0 + k * 90.0, 224, 52, 26), Color(0.22, 0.17, 0.1))
 
 func _set_sitcom(base: Color, acc: Color) -> void:
 	_pic.draw_rect(Rect2(0, 0, W, H), base)
@@ -551,6 +649,99 @@ func _set_studio(base: Color, acc: Color) -> void:
 	_pic.draw_rect(Rect2(170, 214, 300, 46), Color(0.3, 0.18, 0.1))
 	_pic.draw_circle(Vector2(240, 190), 20, Color(0.55, 0.4, 0.32))
 	_pic.draw_circle(Vector2(400, 190), 20, Color(0.5, 0.36, 0.28))
+
+func _set_signal(base: Color, acc: Color) -> void:
+	# the relay station's control room: a wall of scopes, a glitching waveform, a porthole of stars
+	_pic.draw_rect(Rect2(0, 0, W, H), base)
+	for k in 4:
+		var r := Rect2(40.0 + k * 150.0, 60, 130, 90)
+		_pic.draw_rect(r, Color(0.02, 0.12, 0.1))
+		var pts := PackedVector2Array()
+		for x in 14:
+			pts.append(Vector2(r.position.x + x * r.size.x / 13.0, r.get_center().y + sin(x * 1.3 + t * (2.0 + k)) * 24.0 * (0.4 + 0.6 * fposmod(sin(t * 3.0 + k) * 9.0, 1.0))))
+		_pic.draw_polyline(pts, acc, 2)
+	_pic.draw_circle(Vector2(320, 205), 42, Color(0.01, 0.02, 0.06))
+	for k in 18:
+		_pic.draw_circle(Vector2(320.0 + sin(k * 5.1) * 34.0, 205.0 + cos(k * 3.3) * 34.0), 1.2, Color(1, 1, 1, 0.8))
+	_pic.draw_arc(Vector2(320, 205), 42, 0, TAU, 32, Color(0.35, 0.4, 0.45), 5)
+	for k in 5:
+		_pic.draw_rect(Rect2(0, fposmod(t * 90.0 + k * 61.0, 280.0), W, 2), Color(acc, 0.12))
+
+func _set_luxe(base: Color, acc: Color) -> void:
+	# a penthouse terrace at dusk: the skyline through glass, a champagne tower, string lights
+	_pic.draw_rect(Rect2(0, 0, W, H), base)
+	for k in 20:
+		var bh := 40.0 + 120.0 * fposmod(sin(k * 4.3) * 41.0, 1.0)
+		_pic.draw_rect(Rect2(k * 32.0, 220 - bh, 30, bh), Color(0.16, 0.12, 0.26))
+		_pic.draw_rect(Rect2(k * 32.0 + 6, 226 - bh, 4, 4), Color(acc, 0.9))
+	_pic.draw_rect(Rect2(0, 220, W, 140), Color(0.2, 0.15, 0.2))
+	_pic.draw_rect(Rect2(0, 216, W, 6), acc)
+	for k in 12:
+		_pic.draw_circle(Vector2(30.0 + k * 54.0, 40 + sin(k + t) * 4.0), 5, Color(1.0, 0.9, 0.6, 0.9))
+	for r in 4:
+		for c in r + 1:
+			_pic.draw_rect(Rect2(300.0 - r * 12.0 + c * 24.0, 150.0 + r * 16.0, 14, 14), Color(acc, 0.7))
+
+func _set_pit(base: Color, acc: Color) -> void:
+	# a basement fight pit: bare bulbs, a rope ring, the crowd's heads along the wall
+	_pic.draw_rect(Rect2(0, 0, W, H), base)
+	_pic.draw_rect(Rect2(0, 160, W, 200), Color(0.15, 0.11, 0.09))
+	for k in 30:
+		_pic.draw_circle(Vector2(10.0 + k * 22.0, 150.0 + sin(t * 3.0 + k) * 5.0), 9, Color(0.1, 0.06, 0.05))
+	for k in 3:
+		_pic.draw_circle(Vector2(120.0 + k * 200.0, 36), 14, Color(1.0, 0.8, 0.4, 0.5 + 0.2 * sin(t * 4.0 + k)))
+		_pic.draw_line(Vector2(120.0 + k * 200.0, 0), Vector2(120.0 + k * 200.0, 28), Color(0.3, 0.3, 0.3), 2)
+	_pic.draw_rect(Rect2(150, 190, 340, 70), Color(0.26, 0.2, 0.16))
+	for k in 3:
+		_pic.draw_line(Vector2(150, 188.0 - k * 22.0), Vector2(490, 188.0 - k * 22.0), acc, 3)
+	for px in [220.0, 420.0]:
+		_pic.draw_circle(Vector2(px + sin(t * 2.0) * 8.0, 168), 16, Color(0.5, 0.36, 0.28))
+		_pic.draw_rect(Rect2(px - 18 + sin(t * 2.0) * 8.0, 184, 36, 50), Color(0.15, 0.15, 0.2))
+
+func _set_horror(base: Color, acc: Color) -> void:
+	# a corridor with a flickering light and a figure at the far door
+	_pic.draw_rect(Rect2(0, 0, W, H), base)
+	var lit := 0.35 + 0.65 * float(fposmod(sin(t * 17.0) * 43.0, 1.0) > 0.3)
+	for k in 8:
+		var inset := k * 34.0
+		_pic.draw_rect(Rect2(inset, inset * 0.55, W - inset * 2.0, H - inset * 1.1), Color(0.07, 0.06, 0.07).lerp(Color(0.02, 0.02, 0.03), k / 8.0), false, 2)
+	_pic.draw_rect(Rect2(270, 120, 100, 150), Color(0.01, 0.01, 0.02))
+	var fy := 130.0 + sin(t * 0.8) * 3.0
+	_pic.draw_circle(Vector2(320, fy), 10, Color(0.06, 0.06, 0.08))
+	_pic.draw_rect(Rect2(310, fy + 8, 20, 70), Color(0.06, 0.06, 0.08))
+	_pic.draw_circle(Vector2(320, 14), 28, Color(1.0, 0.9, 0.7, 0.16 * lit))
+	_pic.draw_rect(Rect2(0, 0, W, H), Color(acc, 0.04 * lit))
+
+func _set_street(base: Color, acc: Color) -> void:
+	# a night road in motion: lane lines streaming past, a skyline, tail lights ahead
+	_pic.draw_rect(Rect2(0, 0, W, H), base)
+	for k in 14:
+		var bh := 30.0 + 100.0 * fposmod(sin(k * 6.1) * 37.0, 1.0)
+		_pic.draw_rect(Rect2(k * 48.0, 160 - bh, 44, bh), Color(0.08, 0.07, 0.13))
+	_pic.draw_colored_polygon(PackedVector2Array([Vector2(0, H), Vector2(W, H), Vector2(360, 160), Vector2(280, 160)]), Color(0.1, 0.1, 0.12))
+	for k in 8:
+		var d := fposmod(t * 1.4 + k / 8.0, 1.0)
+		var y := 160.0 + d * d * 200.0
+		var w := 3.0 + d * 12.0
+		_pic.draw_rect(Rect2(320.0 - w * 0.5, y, w, 6.0 + d * 30.0), Color(1, 1, 1, 0.55))
+	_pic.draw_rect(Rect2(290, 190, 60, 24), Color(0.12, 0.12, 0.14))
+	_pic.draw_circle(Vector2(298, 202), 5, acc)
+	_pic.draw_circle(Vector2(342, 202), 5, acc)
+	for k in 16:
+		var x := fposmod(k * 71.0 - t * 500.0, W)
+		_pic.draw_line(Vector2(x, 262.0 + sin(k) * 10.0), Vector2(x + 50, 262.0 + sin(k) * 10.0), Color(1, 1, 1, 0.12), 1)
+
+func _set_confess(base: Color, acc: Color) -> void:
+	# the confessional booth: a sofa, a lit ON AIR sign, a single hot light and the mic on its arm
+	_pic.draw_rect(Rect2(0, 0, W, H), base)
+	_pic.draw_rect(Rect2(0, 230, W, 130), base.darkened(0.3))
+	_pic.draw_rect(Rect2(150, 170, 340, 70), acc.darkened(0.3))
+	_pic.draw_rect(Rect2(140, 130, 360, 50), acc.darkened(0.15))
+	_pic.draw_rect(Rect2(250, 40, 140, 38), Color(acc, 0.7 + 0.3 * sin(t * 3.0)))
+	_txt("RECORDING", Vector2(268, 66), 18, Color.WHITE)
+	_pic.draw_circle(Vector2(560, 100), 7, Color(0.2, 0.2, 0.22))
+	_pic.draw_line(Vector2(560, 100), Vector2(520, 140), Color(0.3, 0.3, 0.32), 3)
+	_pic.draw_circle(Vector2(320, 200), 30, Color(1.0, 0.85, 0.6, 0.08))
 
 func _set_kitchen(base: Color, acc: Color) -> void:
 	_pic.draw_rect(Rect2(0, 0, W, H), base)

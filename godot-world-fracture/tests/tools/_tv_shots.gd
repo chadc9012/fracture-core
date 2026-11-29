@@ -7,8 +7,8 @@ func _init() -> void:
 	root.add_child(st)
 	await process_frame
 	for si in st.shows.size():
-		for tag in ["title", "line"]:
-			st.play_episode(si, 1)
+		for tag in ["line"]:
+			st.play_episode(si, 0)
 			if tag == "line":
 				st._step_episode(5.0)
 				st._step_episode(0.1)

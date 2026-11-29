@@ -15,17 +15,24 @@ OUT = os.path.join(ROOT, "audio", "tv")
 # speaker -> (libritts speaker id, length_scale)
 CAST = {
     # women
-    "PRIYA": (14, 1.0), "LENA": (62, 1.0), "JADE": (98, 0.97), "QUILL": (140, 1.08), "MAYA": (188, 0.98), "TESSA": (242, 1.0),
-    "IMOGEN": (290, 1.0), "COOK_MAYA": (344, 1.0), "LUNA": (440, 0.95), "NOOR": (524, 1.0), "DR_HALE": (596, 1.04),
-    "TENANT": (650, 1.0), "AUDIENCE_2": (698, 1.0), "COOK_ARI": (746, 0.97),
+    "CELESTE": (98, 1.0), "JUNO": (128, 0.97), "VEGA": (158, 0.97),
+    "COACH_MIRA": (188, 1.05), "MOTH": (224, 1.0), "MAYA": (242, 0.98), "TESSA": (266, 1.0), "LOLA": (302, 0.98),
+    "DR_HALE": (344, 1.04), "TENANT": (440, 1.0), "INES": (470, 1.0), "ROSA": (524, 1.0), "DOT": (596, 0.92),
+    "MS_ALDER": (626, 1.02), "KIRA": (650, 0.97), "BEA": (698, 1.0), "SABLE": (746, 0.95),     "KOA": (830, 0.98), "HOST_VANE": (872, 0.98), "RHYS": (56, 1.04),
+    # The Last District (the owner's scripts)
+    "RENEE": (14, 1.02), "LAURA": (62, 1.0), "DISPATCH": (794, 1.0), "NEWS_REPORTER": (518, 0.98), "EMPLOYEE": (512, 1.0),
+    "MARCUS": (8, 1.0), "HARRIS": (20, 1.12), "VICTOR": (32, 1.08), "DARIUS": (50, 0.97), "DANIEL": (428, 1.0),
+    "BLAKE": (410, 1.0), "COLE": (416, 1.0), "GUARD": (458, 1.05), "OFFICER": (464, 1.0), "MAN": (476, 1.05),
+    "ATTENDANT": (482, 1.0), "INFORMANT": (488, 1.05), "FIGURE": (494, 1.1), "UNKNOWN_VOICE": (500, 1.18),
+    "RECORDS_CLERK": (506, 1.0),
     # men
-    "TOM": (8, 1.0), "REPORTER_ALI": (50, 0.95), "LANDLORD": (110, 1.05), "BROKER": (134, 0.98), "PRODUCER": (200, 1.0),
-    "DANTE": (272, 0.95), "KAIRO": (326, 1.0), "SILAS": (350, 1.02), "ENGINEER": (374, 1.0), "VEX": (398, 0.97),
-    "NARRATOR": (416, 1.14), "REX": (458, 0.9), "HALCYON": (476, 1.0), "GHOSTLINE": (494, 1.0), "VOLT": (512, 0.96),
-    "IRONSIDE": (542, 1.08), "NYX7": (578, 0.95), "OFFICER": (608, 1.0), "COWELL": (686, 1.0), "INFORMANT": (722, 1.05),
-    "CARTOGRAPHER": (752, 1.12), "CHIEF": (776, 1.1), "DEV": (806, 0.98), "MR_BRODY": (824, 1.08), "APPLICANT": (848, 1.0),
-    "DEX": (878, 0.98), "VISITOR": (890, 1.12), "AUDIENCE_1": (86, 1.0), "BANDLEADER": (284, 1.0), "BRUNO": (308, 1.02),
-    "COOK_DEV": (404, 0.98),
+    "DEV": (86, 0.98),
+    "MR_BRODY": (92, 1.08), "APPLICANT": (104, 1.0), "LANDLORD": (110, 1.05), "BROKER": (116, 0.98), "PRODUCER": (122, 1.0),
+    "REPORTER_ALI": (134, 0.95), "GIDEON": (146, 1.0), "HOLLIS": (152, 1.06), "BARON": (200, 1.06), "MARCUS": (212, 0.98),
+    "THE_SIGNAL": (248, 1.2), "PAUL": (272, 1.0), "KEEPER_JUDE": (284, 1.1), "MO": (296, 1.0), "THE_HOST": (308, 1.15),
+    "NARRATOR": (320, 1.0), "BOONE": (326, 0.9), "RUIZ": (332, 1.0), "NICO": (338, 0.97), "POP": (350, 1.1),
+    "RAFE": (362, 0.97), "WALT": (368, 1.0), "UNCLE_LENNY": (374, 1.0), "PIP": (386, 0.92), "DESMOND": (392, 1.0),
+    "SOL": (398, 1.05), "MO_RELL": (404, 0.98),
 }
 
 def main() -> None:
@@ -49,6 +56,8 @@ def main() -> None:
             for sc in ep["scenes"]:
                 for who, text in sc[1]:
                     n += 1
+                    if not who:
+                        continue
                     out = os.path.join(OUT, "%s_%d_%02d.ogg" % (sh["id"], ei, n))
                     if os.path.exists(out) and not force:
                         continue

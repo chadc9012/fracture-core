@@ -13,8 +13,8 @@ func _fail(msg: String) -> void:
 
 func _init() -> void:
 	var shows := Tv.load_shows()
-	if shows.size() != 8:
-		_fail("8 shows, got %d" % shows.size())
+	if shows.size() != 10:
+		_fail("10 shows, got %d" % shows.size())
 	var ids := {}
 	for sh: Dictionary in shows:
 		if ids.has(sh.id):
@@ -22,24 +22,26 @@ func _init() -> void:
 		ids[sh.id] = true
 		if not Tv.LOOK_COL.has(String(sh.look)):
 			_fail("no look for " + String(sh.id))
-		if (sh.episodes as Array).size() != 5:
+		if (sh.episodes as Array).size() < 5:
 			_fail("%s has %d episodes" % [sh.id, (sh.episodes as Array).size()])
 		for e: Dictionary in sh.episodes:
 			var lines := Tv.flatten(e)
 			var ei: int = (sh.episodes as Array).find(e) + 1
 			for k in lines.size():
+				if String((lines[k] as Dictionary).who).is_empty():
+					continue
 				if not FileAccess.file_exists(Tv.voice_file(String(sh.id), ei, k + 1)):
 					_fail("no voice clip %s" % Tv.voice_file(String(sh.id), ei, k + 1))
 			if lines.size() < 4:
 				_fail("%s / %s is too short" % [sh.id, e.title])
 			for l: Dictionary in lines:
-				if String(l.who).is_empty() or String(l.text).length() < 8:
+				if String(l.text).length() < 8:
 					_fail("empty line in %s / %s" % [sh.id, e.title])
 	# a station plays an episode: title card, every line in order, then the show's next episode
 	var st := Tv.new()
 	root.add_child(st)
 	await process_frame
-	if st.shows.size() != 8:
+	if st.shows.size() != 10:
 		_fail("the station did not load the shows")
 	if not st.play_episode(0, 3):
 		_fail("play_episode refused a real episode")
