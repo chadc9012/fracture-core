@@ -53,7 +53,7 @@ const EXTRAS := {
 	"SOLDIER": ["npc-swat", "male", "heavy", 1.0], "SCIENTIST": ["npc-doctor", "male", "slim", 1.0],
 	"DR. CROSS": ["npc-doctor", "male", "athletic", 1.0], "CIVILIAN": ["npc-tee-jeans", "female", "slim", 1.0],
 	"MEDIC": ["npc-paramedic", "female", "athletic", 1.0], "CRANE": ["npc-beige-suit", "male", "slim", 1.0],
-	"OREN VASQ": ["npc-all-black", "male", "athletic", 1.0], "ILYRA SEN": ["npc-summer", "female", "slim", 1.0],
+	"OREN VASQ": ["npc-all-black", "male", "athletic", 1.0], "ILYRA SEN": ["npc-summer", "female", "slim", 1.0, "ilyra-sen"],
 	"AUREN THALE": ["npc-elder", "male", "heavy", 1.0, "auren-thale"], "ELDER MAREN": ["npc-hunter", "female", "heavy", 1.0],
 	"TRADER": ["npc-apron", "male", "heavy", 1.0], "RANGER": ["npc-hunter", "male", "athletic", 1.0],
 	"GOLIATH": ["", "male", "heavy", 1.0, "titan"], "NYX": ["", "female", "slim", 1.0, "hunter"],
