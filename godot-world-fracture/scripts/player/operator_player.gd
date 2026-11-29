@@ -182,16 +182,20 @@ var _tr_exit := 0.0          # flat speed carried on after it
 ## (a 3.8 s ledge pull-up) and a fight wants them quicker, so the move's time is the clip's length over this
 var _tr_clip := ""
 const MOCAP_SPEED := { "vault": 1.5, "mantle_low": 1.5, "mantle_high": 2.0, "ledge_catch": 1.1 }
-var _moves_in := false
-
-## the mocap movement clips (move_clips.gd) on the operator's own body, once; walkers and bots never load them
+## the mocap movement clips (move_clips.gd) on the operator's own body, played by its action layer; walkers and bots
+## never load them
 func _mocap() -> bool:
-	if not parkour or not rig or not rig.anim:
+	return parkour and rig != null and rig.action != null and rig.skeleton != null and MoveClips.has("crouch")
+
+func _mocap_play(name: String, speed := 1.0, fade := 0.18, from := 0.0) -> bool:
+	if not _mocap() or not MoveClips.has(name):
 		return false
-	if not _moves_in and rig.skeleton:
-		MoveClips.install(rig.anim, rig.skeleton)
-		_moves_in = true
-	return rig.anim.has_animation(MoveClips.key("crouch"))
+	rig.action.mocap(name, MoveClips.clip(name, rig.skeleton), speed, fade, from)
+	return true
+
+func _mocap_off(fade := 0.18) -> void:
+	if rig and rig.action and rig.action.mocap_name() != "":
+		rig.action.mocap_stop(fade)
 ## the boxes within NEAR_R of the body, gathered once a frame (the street holds ~1,000; every parkour check reads these)
 const NEAR_R := 4.5
 var _near: Array[AABB] = []
@@ -327,14 +331,10 @@ func _try_traverse(dir: Vector3, airborne: bool, auto := false) -> bool:
 
 func _start_traverse(kind: String, to: Vector3, peak: float, seconds: float, exit_speed: float, clip := "") -> void:
 	_tr_clip = ""
-	if clip != "" and _mocap() and rig.anim.has_animation(MoveClips.key(clip)):
+	var sp := float(MOCAP_SPEED.get(clip, 1.0))
+	if clip != "" and _mocap_play(clip, sp, 0.1):
 		# the captured move sets the time; the body's path is stretched over it
-		var k := MoveClips.key(clip)
-		var sp := float(MOCAP_SPEED.get(clip, 1.0))
-		seconds = rig.anim.get_animation(k).length / sp
-		rig.anim.speed_scale = 1.0
-		rig.anim.play(k, 0.1, sp)
-		_clip = k
+		seconds = MoveClips.length_of(clip) / sp
 		_tr_clip = clip
 	traverse = kind
 	_tr_t = 0.0
@@ -376,6 +376,8 @@ func _step_traverse(dt: float) -> void:
 	if u >= 1.0:
 		var dir := Vector3(_tr_to.x - _tr_from.x, 0, _tr_to.z - _tr_from.z).normalized()
 		traverse = ""
+		if _tr_clip != "":
+			_mocap_off(0.2)
 		_tr_clip = ""
 		position = _tr_to
 		grounded = true
@@ -455,13 +457,8 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 			slide_t = SLIDE_T
 			_slide_dir = Vector3(velocity.x, 0, velocity.z).normalized()
 			_slide_v = maxf(run_speed * SLIDE_BOOST, SPRINT)
-			if _mocap() and rig.anim.has_animation(MoveClips.key("slide")):
-				# the captured slide (Running Slide): from the drop to the rise, stretched over SLIDE_T
-				var k := MoveClips.key("slide")
-				rig.anim.speed_scale = 1.0
-				rig.anim.play(k, 0.08, SLIDE_CLIP_SPEED)
-				rig.anim.seek(SLIDE_CLIP_FROM, true)
-				_clip = k
+			if _mocap_play("slide", SLIDE_CLIP_SPEED, 0.08, SLIDE_CLIP_FROM):
+				pass   # the captured slide (Running Slide): from the drop to the rise, stretched over SLIDE_T
 			elif rig and rig.has_method("act"):
 				rig.act("slide", SLIDE_T)
 			if cam:
@@ -713,16 +710,23 @@ func _animate(speed: float, sprint: bool) -> void:
 			want = "sprint_lean"
 		if want != rig.action.stance_name():
 			rig.hold(want)
-	if slide_t > 0.0 and _clip == MoveClips.key("slide"):
+	if slide_t > 0.0 and rig.action and rig.action.mocap_name() == "slide":
 		return   # the captured slide plays out; the crouch takes over as it ends
 	var clip := idle_clip if rig.anim.has_animation(idle_clip) else "idle"
 	var crouch_clip := crouched and not guard and _mocap()
 	if crouch_clip:
 		# the captured crouch: the rifle set with a gun out, aiming crouched when the sights are up or in a fight
+		var mo := ""
 		if speed > 0.3:
-			clip = MoveClips.key("crouch_walk_rifle" if armed_pose else "crouch_walk")
+			mo = "crouch_walk_rifle" if armed_pose else "crouch_walk"
 		else:
-			clip = MoveClips.key(("crouch_aim" if (sights or combat_hold > 0.0) else "crouch_rifle") if armed_pose else "crouch")
+			mo = ("crouch_aim" if (sights or combat_hold > 0.0) else "crouch_rifle") if armed_pose else "crouch"
+		var msp := clampf(speed / CROUCH_SPEED, 0.6, 1.4) if speed > 0.3 else 1.0
+		_mocap_play(mo, msp)
+	else:
+		_mocap_off()
+	if crouch_clip:
+		pass   # the body's own clip underneath: the idle
 	elif speed > 3.2:
 		clip = "run"
 	elif speed > 0.3:
@@ -734,9 +738,7 @@ func _animate(speed: float, sprint: bool) -> void:
 		anim.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 		anim.play(clip, 0.18)
 		_clip = clip
-	if _clip == MoveClips.key("crouch_walk") or _clip == MoveClips.key("crouch_walk_rifle"):
-		anim.speed_scale = clampf(speed / CROUCH_SPEED, 0.6, 1.4)
-	elif _clip == "run":
+	if _clip == "run":
 		# the stride matches the ground covered (the clip ran at one rate from 3.2 to 7.2 m/s: the feet skated)
 		anim.speed_scale = clampf(speed / RUN, 0.72, 1.35)
 	elif _clip == "walk":
