@@ -12,23 +12,114 @@ const Materials := preload("res://scripts/city/materials.gd")
 
 static var _cache := {}
 
-## the carved stone of a dungeon (sandstone, basalt, ice-stone …): the PBR concrete set under a tint, at true scale
-static func stone(tint: Color, tile := 3.0, rough := 0.9) -> BaseMaterial3D:
-	return Materials.pbr("brushed_concrete", tint, tile, rough)
-
-## stone for floors: the same set without its AO/roughness/metal map — seen from above, its AO channel went near black
-## and the aisle lights and the ambient never showed on the floor
-static func paving(tint: Color, tile := 4.0, rough := 0.55) -> BaseMaterial3D:
-	var key := "paving|%s|%s|%s" % [tint.to_html(), tile, rough]
+## cut stone (owner, Nov 29: "give this more detail it just looks like colorful lines no texture"): one shader for every
+## stone surface — world-space masonry (courses of blocks with staggered joints cut in, a different shade per block,
+## chipped edges), the concrete scan as grain at two scales, relief from the grain and the joints (bump from screen
+## derivatives, so it needs no tangents), grime darkening toward the floor and sand settled on the tops.
+##   course: block height (m) · block: block length (m) · ground: the floor's y (grime starts there)
+static func masonry(tint: Color, course := 1.1, block := 2.4, rough := 0.85, ground := 0.0, sand_on_top := 0.55, bump := 1.0) -> ShaderMaterial:
+	var key := "mason|%s|%s|%s|%s|%s|%s|%s" % [tint.to_html(), course, block, rough, ground, sand_on_top, bump]
 	if _cache.has(key):
 		return _cache[key]
-	var m := stone(tint, tile, rough).duplicate() as BaseMaterial3D
-	if m is ORMMaterial3D:
-		(m as ORMMaterial3D).orm_texture = null
-	m.roughness = rough
-	m.metallic = 0.0
+	if not _cache.has("mason_shader"):
+		var sh := Shader.new()
+		sh.code = MASONRY_GLSL
+		_cache["mason_shader"] = sh
+	var m := ShaderMaterial.new()
+	m.shader = _cache["mason_shader"]
+	m.set_shader_parameter("grain", load("res://textures/pbr/brushed_concrete_diff.jpg"))
+	m.set_shader_parameter("grain2", load("res://textures/pbr/concrete_floor_diff.jpg"))
+	m.set_shader_parameter("tint", tint)
+	m.set_shader_parameter("course", course)
+	m.set_shader_parameter("block", block)
+	m.set_shader_parameter("rough", rough)
+	m.set_shader_parameter("ground", ground)
+	m.set_shader_parameter("sand_amt", sand_on_top)
+	m.set_shader_parameter("bump", bump)
 	_cache[key] = m
 	return m
+
+const MASONRY_GLSL := """
+shader_type spatial;
+render_mode diffuse_burley;
+uniform sampler2D grain : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D grain2 : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec4 tint : source_color;
+uniform float course = 1.1;
+uniform float block = 2.4;
+uniform float rough = 0.85;
+uniform float ground = 0.0;
+uniform float sand_amt = 0.55;
+uniform float bump = 1.0;
+varying vec3 wp;
+varying vec3 wn;
+float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float vn(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
+void vertex() {
+	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+void fragment() {
+	vec3 an = abs(wn);
+	// the face's own plane: walls run along x or z with y up; tops and floors lie in x / z
+	vec2 uv;
+	float top = 0.0;
+	if (an.y > 0.65) { uv = wp.xz; top = 1.0; }
+	else if (an.x > an.z) { uv = vec2(wp.z, wp.y); }
+	else { uv = vec2(wp.x, wp.y); }
+	// masonry: courses with staggered joints (floors: square slabs)
+	float ch = top > 0.5 ? block : course;
+	float row = floor(uv.y / ch);
+	float off = mod(row, 2.0) * 0.5 * block;
+	float col = floor((uv.x + off) / block);
+	vec2 cell = vec2((uv.x + off) / block - col, uv.y / ch - row);
+	vec2 edge = min(cell, 1.0 - cell) * vec2(block, ch);
+	float ed = min(edge.x, edge.y);
+	float chip = vn(uv * 3.1) * 0.035;
+	float joint = 1.0 - smoothstep(0.012, 0.05 + chip, ed);
+	float bevel = 1.0 - smoothstep(0.05, 0.16, ed);
+	float bid = h1(vec2(col, row) + floor(wp.y * 0.0) + 7.31);
+	// grain: two scales of the scans, plus broad blotches
+	vec3 g1 = texture(grain, uv / 1.6).rgb;
+	vec3 g2 = texture(grain2, uv / 5.0 + bid).rgb;
+	float blot = vn(uv * 0.35 + bid * 3.0);
+	vec3 base = tint.rgb * (0.62 + 0.55 * g1) * (0.8 + 0.4 * g2.g);
+	base *= mix(0.84, 1.14, bid) * mix(0.9, 1.06, blot);
+	base = mix(base, base * vec3(1.06, 0.98, 0.9), step(0.82, bid));        // a few warmer blocks
+	base = mix(base, base * 1.1, bevel * (1.0 - joint) * 0.5);               // worn, lighter arrises
+	base *= mix(1.0, 0.32, joint);                                           // the joints, deep and dark
+	// grime toward the floor, dust in the joints near it
+	float low = 1.0 - smoothstep(0.0, 2.4, wp.y - ground);
+	base *= 1.0 - low * 0.38 * (0.6 + 0.4 * vn(uv * 1.7));
+	// sand settled on upward faces
+	float sandm = smoothstep(0.65, 0.95, wn.y) * sand_amt * smoothstep(0.35, 0.75, vn(uv * 0.9) + 0.25);
+	base = mix(base, vec3(0.86, 0.72, 0.52) * (0.85 + 0.3 * g1.r), sandm);
+	ALBEDO = base;
+	ROUGHNESS = clamp(rough + joint * 0.1 - sandm * 0.05, 0.0, 1.0);
+	SPECULAR = 0.35;
+	// relief: height from the grain and the joints, turned into a normal from screen derivatives
+	float hgt = (g1.r * 0.6 + g2.g * 0.25) * 0.022 * bump - joint * 0.03 - bevel * 0.004;
+	vec3 dpdx = dFdx(VERTEX);
+	vec3 dpdy = dFdy(VERTEX);
+	float dhx = dFdx(hgt);
+	float dhy = dFdy(hgt);
+	vec3 r1 = cross(dpdy, NORMAL);
+	vec3 r2 = cross(NORMAL, dpdx);
+	float det = dot(dpdx, r1);
+	vec3 grad = sign(det) * (dhx * r1 + dhy * r2);
+	NORMAL = normalize(abs(det) * NORMAL - grad * 6.0);
+}
+"""
+
+## the carved stone of a dungeon: masonry under a tint; `tile` is the block length
+static func stone(tint: Color, tile := 3.0, rough := 0.88, ground := 0.0) -> Material:
+	# big ashlar: monumental walls are a few large blocks a course, not brickwork
+	return masonry(tint, clampf(tile * 0.55, 0.9, 1.9), tile * 1.25, rough, ground)
+
+## stone for floors: big square paving slabs, a little smoother
+static func paving(tint: Color, tile := 4.0, rough := 0.55, ground := 0.0) -> Material:
+	return masonry(tint, 1.0, tile * 0.5, rough, ground, 0.35, 0.7)
 
 ## polished floor stone (the marble set under a tint)
 static func floor_stone(tint: Color, tile := 4.0) -> BaseMaterial3D:
@@ -365,9 +456,11 @@ static func carved_wall(p: Node3D, w: float, h: float, at: Vector3, yaw: float, 
 	for i in bays + 1:
 		var x := -w * 0.5 + i * bay
 		slab(n, Vector3(1.1, h, 0.9), Vector3(x, h * 0.5, 0.35), trim, 0.06)      # pilaster
+		if i % 2 == 1:
+			continue    # a glyph strip on every other pilaster: the lines were crowding out the stone
 		var gl := MeshInstance3D.new()
 		var q := QuadMesh.new()
-		q.size = Vector2(0.09, h * 0.62)
+		q.size = Vector2(0.06, h * 0.4)
 		gl.mesh = q
 		gl.material_override = glow
 		gl.position = Vector3(x, h * 0.42, 0.81)
@@ -467,6 +560,16 @@ static func sandfall(p: Node3D, top: Vector3, floor_y: float, w: float, col: Col
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		p.add_child(mi)
 	mound(p, Vector3(top.x, floor_y, top.z), w * 2.6, w * 0.8, sand_mat)
+
+## rubble: broken blocks of `mat` scattered round `at` within `r`, tilted and half sunk into the floor at `floor_y`
+static func rubble(p: Node3D, at: Vector3, r: float, count: int, mat: Material, rng: RandomNumberGenerator, big := 1.0) -> void:
+	for i in count:
+		var a := rng.randf() * TAU
+		var d := sqrt(rng.randf()) * r
+		var sz := Vector3(rng.randf_range(0.25, 0.9), rng.randf_range(0.2, 0.6), rng.randf_range(0.25, 0.8)) * big * (2.0 if rng.randf() < 0.12 else 1.0)
+		var piece := slab(p, sz, at + Vector3(cos(a) * d, sz.y * 0.25, sin(a) * d), mat, minf(sz.y, sz.x) * 0.18, rng.randf() * TAU)
+		piece.rotation.x = rng.randf_range(-0.5, 0.5)
+		piece.rotation.z = rng.randf_range(-0.5, 0.5)
 
 ## a smooth heap of sand
 static func mound(p: Node3D, at: Vector3, r: float, h: float, mat: Material) -> MeshInstance3D:

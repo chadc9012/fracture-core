@@ -14,8 +14,8 @@ static func burial_gates(world: Node3D) -> Dictionary:
 	var root := Node3D.new()
 	root.name = "BurialGates"
 	world.add_child(root)
-	var sandstone := Kit.stone(Color(0.8, 0.63, 0.45), 3.0)
-	var basalt := Kit.stone(Color(0.28, 0.25, 0.23), 2.0, 0.8)
+	var sandstone := Kit.stone(Color(0.8, 0.63, 0.45), 3.0, 0.88, -2.2)
+	var basalt := Kit.stone(Color(0.28, 0.25, 0.23), 2.0, 0.8, -2.2)
 	var paving := Kit.paving(Color(0.92, 0.8, 0.64), 4.0, 0.7)
 	var sand := Kit.sand(Color(0.9, 0.74, 0.52))
 	var cyan := Kit.glyph(Color(0.35, 0.85, 1.0), 2.6)
@@ -107,6 +107,14 @@ static func burial_gates(world: Node3D) -> Dictionary:
 		# fallen roof slabs, tilted into the sand
 		var sl := Kit.slab(root, Vector3(rng.randf_range(5.0, 9.0), 1.0, rng.randf_range(3.0, 6.0)), Vector3(rng.randf_range(-12.0, 12.0) if k % 2 == 0 else rng.randf_range(6.0, 13.0) * (1 if k % 3 == 0 else -1), -1.4, roof_end - rng.randf_range(2.0, 22.0)), sandstone, 0.12)
 		sl.rotation = Vector3(rng.randf_range(-0.4, 0.4), rng.randf() * PI, rng.randf_range(-0.35, 0.35))
+	# rubble where the roof came down, at the feet of the broken columns, and a little along the causeway's edges
+	for k in 6:
+		Kit.rubble(root, Vector3(rng.randf_range(-3.5, 3.5), 0.0, roof_end - 2.0 - k * 4.0), 2.2, 7, sandstone, rng)
+	for c in [Vector3(-9.5, -2.2, -50.0), Vector3(9.5, -2.2, -59.0), Vector3(-9.5, -2.2, -59.0)]:
+		Kit.rubble(root, c, 3.0, 9, sandstone, rng, 1.4)
+	for k in 10:
+		var side := -1.0 if k % 2 == 0 else 1.0
+		Kit.rubble(root, Vector3(side * 3.6, 0.0, -3.0 - k * 6.0 - rng.randf() * 3.0), 0.7, 3, basalt, rng, 0.6)
 	# the broken edge of the roof: jagged beams sticking out
 	for k in 5:
 		var b := Kit.slab(root, Vector3(rng.randf_range(4.0, 8.0), 1.4, 1.4), Vector3(-W * 0.5 + 3.0 + k * 6.0, H - 3.0, roof_end - rng.randf_range(0.5, 3.5)), basalt, 0.08)
@@ -276,6 +284,14 @@ static func memory_stacks(world: Node3D) -> Dictionary:
 								continue    # gaps where tablets were pulled, or never lit
 							tablets.append(Vector3(fx, ty + 0.3, zc - stack_len * 0.5 + 0.9 + tz * 1.64))
 							tablet_rot.append(face)
+	# stone fallen from the stacks into the cross aisles, a few pulled tablets lying dark on the floor
+	for k in 5:
+		var zc := -6.0 - k * 14.0 + 3.0 + 2.0
+		for sd in [-1.0, 1.0]:
+			Kit.rubble(root, Vector3(sd * (aisle * 0.5 + 4.0), 0.0, zc), 1.8, 6, basalt, rng, 0.9)
+			for t in 3:
+				var tb := Kit.slab(root, Vector3(0.9, 0.06, 0.5), Vector3(sd * (aisle * 0.5 - 0.4 - rng.randf() * 1.2), 0.03, zc + rng.randf_range(-2.0, 2.0)), basalt, 0.01, rng.randf() * TAU)
+				tb.rotation.x = rng.randf_range(-0.1, 0.1)
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_colors = true
@@ -470,6 +486,10 @@ static func synthesis_reservoir(world: Node3D) -> Dictionary:
 			band.material_override = amber
 			band.position.y = y - 0.9
 			root.add_child(band)
+	# stone fallen from the dome onto the ring walkway, against the wall
+	for i in 8:
+		var a := TAU * (i + rng.randf() * 0.6) / 8.0
+		Kit.rubble(root, Vector3(sin(a) * (R - 1.6), 0.0, cos(a) * (R - 1.6)), 1.3, 6, sandstone, rng, 0.9)
 	# three spokes from the ring to the vent, each with a node platform half way
 	var nodes := []
 	for k in 3:
