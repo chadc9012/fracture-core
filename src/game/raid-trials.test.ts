@@ -16,11 +16,13 @@ const NOW = Date.UTC(2026, 10, 30, 12);
 const fresh = () => ({ ...DEFAULT_PROGRESSION, pocketClass: "TITAN" as const });
 
 describe("raid approach trials", () => {
-  it("every raid instance has one approach, with a parkour floor, a puzzle floor and a boss", () => {
+  it("every raid instance has one approach: a combat floor, a parkour or puzzle trial, and a boss", () => {
     for (const r of RAID_INSTANCES) {
       const t = trialOfRaid(r.id)!;
       expect(t).toBeTruthy();
-      expect(t.kinds).toEqual(["PARKOUR", "PUZZLE", "BOSS"]);
+      expect(t.kinds[0]).toBe("ENCOUNTER");
+      expect(["PARKOUR", "PUZZLE"]).toContain(t.kinds[1]);
+      expect(t.kinds[2]).toBe("BOSS");
       expect(dungeonById(t.id)).toBe(t);
     }
     expect(new Set(RAID_TRIALS.map((t) => t.id)).size).toBe(RAID_TRIALS.length);
@@ -29,7 +31,7 @@ describe("raid approach trials", () => {
   it("builds exactly three floors in that order, at the tier's rank", () => {
     for (const t of RAID_TRIALS) {
       const layout = buildDescent(t.id, "C");
-      expect(layout.tiers.map((x) => x.kind)).toEqual(["PARKOUR", "PUZZLE", "BOSS"]);
+      expect(layout.tiers.map((x) => x.kind)).toEqual(["ENCOUNTER", t.kinds[1], "BOSS"]);
     }
     for (const tier of RAID_TIERS) expect(tierOfTrialRank(trialRank(tier.id))).toBe(tier.id);
   });

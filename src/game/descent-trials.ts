@@ -36,6 +36,9 @@ export const DUNGEON_TRIALS: Readonly<Record<string, DungeonTrial>> = {
   "strike-bloom": { puzzle: "BEACONS", parkour: "ASCENT", hardness: 0.25 },
   "strike-drowned-relay": { puzzle: "SEQUENCE", parkour: "ASCENT", hardness: 0.4 },
   "strike-skyline-override": { puzzle: "RELAY", parkour: "GAP_RUN", hardness: 0.42 },
+  // the raid approaches (raid-trials.ts): a climb for the Hollow Star, a bell sequence for the Ashen Choir
+  "approach-hollow-star": { puzzle: "RELAY", parkour: "ASCENT", hardness: 0.58 },
+  "approach-ashen-choir": { puzzle: "SEQUENCE", parkour: "GAP_RUN", hardness: 0.48 },
 };
 export const trialOf = (dungeonId: string): DungeonTrial => DUNGEON_TRIALS[dungeonId] ?? { puzzle: "SEQUENCE", parkour: "GAP_RUN", hardness: 0.5 };
 const RANKS = ["F", "E", "D", "C", "B", "A", "S"] as const;

@@ -7,15 +7,15 @@ import { HOLLOW_STAR_ID } from "./hollow-star-raid";
 import { ASHEN_CHOIR_ID } from "./ashen-choir-data";
 
 export type RaidTrial = SignatureDungeon & { raidId: string; kinds: readonly [TierKind, TierKind, TierKind] };
-const trial = (raidId: string, s: Omit<SignatureDungeon, "regionId" | "sealed" | "floors" | "rank">): RaidTrial =>
-  ({ ...s, raidId, regionId: null, sealed: true, rank: "D", floors: [3, 3], kinds: ["PARKOUR", "PUZZLE", "BOSS"] });
+const trial = (raidId: string, trialKind: "PARKOUR" | "PUZZLE", s: Omit<SignatureDungeon, "regionId" | "sealed" | "floors" | "rank">): RaidTrial =>
+  ({ ...s, raidId, regionId: null, sealed: true, rank: "D", floors: [3, 3], kinds: ["ENCOUNTER", trialKind, "BOSS"] });
 
 export const RAID_TRIALS: readonly RaidTrial[] = [
-  trial(HOLLOW_STAR_ID, { id: "approach-hollow-star", name: "The Hollow Star · Approach", place: "Nexus City · Subterranean Fracture",
+  trial(HOLLOW_STAR_ID, "PARKOUR", { id: "approach-hollow-star", name: "The Hollow Star · Approach", place: "Nexus City · Subterranean Fracture",
     look: "Collapsed service shafts and shifting platforms over the dark: you climb down to the star's chamber.",
     theme: { fog: "#05050f", stone: "#232638", trim: "#3d4266", glow: "#a970ff", light: "#8a5aff" },
     gatekeeper: "Shaft Warden", boss: "Shaft Warden", bossMechanic: "Break the warden's plating while the platforms hold.", depth: 150, areas: ["The Shafts", "Falling Platforms", "The Lock", "The Threshold"], roster: ["Sentinels", "Brutes"] }),
-  trial(ASHEN_CHOIR_ID, { id: "approach-ashen-choir", name: "The Ashen Choir · Approach", place: "The Cinderfall · Burned Cathedral",
+  trial(ASHEN_CHOIR_ID, "PUZZLE", { id: "approach-ashen-choir", name: "The Ashen Choir · Approach", place: "The Cinderfall · Burned Cathedral",
     look: "Charred rafters and a bell loft over a drop: you climb, then fall, into the nave.",
     theme: { fog: "#140805", stone: "#33241c", trim: "#5b3a28", glow: "#ff8a3a", light: "#ff6a20" },
     gatekeeper: "Bell Warden", boss: "Bell Warden", bossMechanic: "Ring the bells in order, then break the warden.", depth: 150, areas: ["The Rafters", "Bell Loft", "The Lock", "The Nave Door"], roster: ["Cinder husks", "Brutes"] }),

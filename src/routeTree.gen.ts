@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ApiUniqueClaimsRouteImport } from './routes/api/unique-claims'
 import { Route as ApiVoiceRouteImport } from './routes/api/voice'
 import { Route as ApiWorldFirstsRouteImport } from './routes/api/world-firsts'
 import { Route as DevAssetsRouteImport } from './routes/dev.assets'
@@ -25,6 +26,11 @@ const IndexRoute = IndexRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUniqueClaimsRoute = ApiUniqueClaimsRouteImport.update({
+  id: '/api/unique-claims',
+  path: '/api/unique-claims',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiVoiceRoute = ApiVoiceRouteImport.update({
@@ -56,6 +62,7 @@ const DevShowroomRoute = DevShowroomRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/api/unique-claims': typeof ApiUniqueClaimsRoute
   '/api/voice': typeof ApiVoiceRoute
   '/api/world-firsts': typeof ApiWorldFirstsRoute
   '/dev/assets': typeof DevAssetsRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/api/unique-claims': typeof ApiUniqueClaimsRoute
   '/api/voice': typeof ApiVoiceRoute
   '/api/world-firsts': typeof ApiWorldFirstsRoute
   '/dev/assets': typeof DevAssetsRoute
@@ -75,6 +83,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/api/unique-claims': typeof ApiUniqueClaimsRoute
   '/api/voice': typeof ApiVoiceRoute
   '/api/world-firsts': typeof ApiWorldFirstsRoute
   '/dev/assets': typeof DevAssetsRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/reset-password'
+    | '/api/unique-claims'
     | '/api/voice'
     | '/api/world-firsts'
     | '/dev/assets'
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/reset-password'
+    | '/api/unique-claims'
     | '/api/voice'
     | '/api/world-firsts'
     | '/dev/assets'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/reset-password'
+    | '/api/unique-claims'
     | '/api/voice'
     | '/api/world-firsts'
     | '/dev/assets'
@@ -114,6 +126,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiUniqueClaimsRoute: typeof ApiUniqueClaimsRoute
   ApiVoiceRoute: typeof ApiVoiceRoute
   ApiWorldFirstsRoute: typeof ApiWorldFirstsRoute
   DevAssetsRoute: typeof DevAssetsRoute
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/unique-claims': {
+      id: '/api/unique-claims'
+      path: '/api/unique-claims'
+      fullPath: '/api/unique-claims'
+      preLoaderRoute: typeof ApiUniqueClaimsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/voice': {
@@ -178,6 +198,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ApiUniqueClaimsRoute: ApiUniqueClaimsRoute,
   ApiVoiceRoute: ApiVoiceRoute,
   ApiWorldFirstsRoute: ApiWorldFirstsRoute,
   DevAssetsRoute: DevAssetsRoute,

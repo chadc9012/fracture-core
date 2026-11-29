@@ -269,7 +269,7 @@ function RaidView({ progression, onDeploy }: { progression: PlayerProgression; o
                 const approach = () => onDeploy({ id: `dungeon:${trialRunId(tr.id, tier)}`, name: tr.name, sub: `Raid approach · ${tr.place}`, color: tr.theme.glow, x: region.x + 24, z: region.z + 24 });
                 return <div className="mt-4 border border-foreground/15 p-3">
                   <p className="ui-kicker">Approach trial · climb and drop</p>
-                  <p className="mt-1 text-[10px] text-muted-foreground">A parkour floor, a puzzle floor and a gatekeeper. Clear it to attune to this raid on {tier} for the week: the raid then pays a shard bonus.</p>
+                  <p className="mt-1 text-[10px] text-muted-foreground">A combat approach, a trial floor (a climb-and-drop for the Hollow Star, a bell puzzle for the Ashen Choir) and a gatekeeper. Clear it to attune to this raid on {tier} for the week: the raid then pays a shard bonus.</p>
                   <Button size="sm" variant="outline" className="mt-2 font-mono uppercase tracking-widest" onClick={approach}>{attuned ? "Attuned · run again" : "Run the approach"}</Button>
                 </div>;
               })()}
