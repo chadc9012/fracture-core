@@ -73,6 +73,8 @@ func step(dt: float) -> void:
 	_tick = 1.0
 	if host.get("boss") != null or (host.has_method("_scene_on") and host._scene_on()):
 		return
+	if host.get("armed") == false:
+		return     # holstered (arrival_view before the story arms the operator): nobody ambushes an unarmed operator
 	var prof := Gear.profile_load()
 	var s := Scenarios.check(prof, context(), int(Time.get_unix_time_from_system()), _rng.randf())
 	if not s.is_empty():
@@ -89,7 +91,13 @@ func context() -> Dictionary:
 	var weather := ""
 	if host.region.get("_weather") and host.region._weather:
 		weather = String(host.region._weather.current.get("type", ""))
+	var spots := {}
+	var bs: Dictionary = host.region.get_meta("board_spots", {})
+	for k in bs:
+		var v: Vector3 = bs[k]
+		spots[k] = Vector2(host.operator.position.x - v.x, host.operator.position.z - v.z).length()
 	return {
+		"spot_dist": spots,
 		"world": world,
 		"hour": int(Time.get_datetime_dict_from_system().hour),
 		"weather": weather,

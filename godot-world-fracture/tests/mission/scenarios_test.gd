@@ -36,6 +36,12 @@ func _init() -> void:
 	var dying := { "world": "neon-city", "hour": 12, "weather": "clear", "poi_dist": {}, "hull": 0.1, "streak": 3 }
 	ok(S.check(p, dying, 3200, 0.5).get("id", "") == "second-wind", "nearly down and still fighting offers Second Wind anywhere")
 	ok(S.tally(p) == Vector2i(2, S.SCENARIOS.size()), "tally counts the clears")
+	var gorge := { "world": "crystal-badlands", "hour": 12, "weather": "clear", "poi_dist": {}, "spot_dist": { "gorge": 60.0 }, "hull": 1.0, "streak": 5 }
+	ok(S.check(p, gorge, 3300, 0.5).get("id", "") == "convergence-echo", "five clean kills by the violet gorge offers Convergence Echo")
+	gorge.spot_dist = { "gorge": 400.0 }
+	ok(S.check(p, gorge, 3300, 0.5).is_empty(), "not away from the gorge")
+	var dusk := { "world": "solara", "hour": 18, "weather": "clear", "poi_dist": {}, "spot_dist": { "spires": 90.0 }, "hull": 1.0, "still": 7.0 }
+	ok(S.check(p, dusk, 3300, 0.1).get("id", "") == "pinnacle-watch", "sunset, standing still among the Solara pinnacles offers Pinnacle Watch")
 	for s in S.SCENARIOS:
 		ok(["unique", "ex"].has(String(s.rank)) and s.has("goal") and s.has("reward"), "%s is a whole row" % s.id)
 	print("scenarios: %d failed" % fails)

@@ -21,6 +21,8 @@ const NpcStreet := preload("res://scripts/npc/npc_street.gd")
 const People := preload("res://scripts/npc/people.gd")
 const Encounters := preload("res://scripts/mission/encounters.gd")
 const Sovereign := preload("res://scripts/mission/sky_sovereign.gd")
+const Enemies := preload("res://scripts/combat/enemies.gd")
+const Progression := preload("res://scripts/progress/progression.gd")
 
 var dest := "THA"
 ## walk a map straight from the street rather than off a flight (the HIGHLANDS FUNICULAR door: "nexus" with `on_cap`)
@@ -39,6 +41,14 @@ var _shots := 0
 var _panel: Control
 var beacon: Node3D     # the map's waypoint (waypoint_beacon.gd)
 var map_id := ""
+# the Unique Scenarios (scenario_runner.gd, Nov 28): the land you flew to has its own; they bring their own foes, so this
+# view keeps an enemies node (empty until a scenario runs). `world_id`, `boss`, `coop` are what the runner reads.
+var enemies: Node3D
+var scenarios: Control
+var world_id := ""
+var boss: Node3D = null
+var coop: Node = null
+var _respawn_t := 0.0
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -90,6 +100,17 @@ func _ready() -> void:
 		npcs.setup(operator, controls, self, operator.obstacles, operator.bounds, operator.ground_at, 11.5, Vector2(-100000.0, 100000.0), dest)
 	var gear := Gear.load_save()
 	gunplay.set_loadout(Gear.loadout(gear))
+	enemies = Enemies.new()
+	region.world().add_child(enemies)
+	enemies.setup(operator, gunplay)
+	enemies.hull_max = Enemies.HULL_MAX + Gear.hull_bonus(gear) + Progression.hull_bonus(Gear.profile_load())
+	enemies.hull = enemies.hull_max
+	enemies.level = Progression.level_for(int(Gear.profile_load().get("xp", 0)))
+	enemies.operator_down.connect(func(): _respawn_t = 5.0)
+	world_id = id
+	scenarios = preload("res://scripts/mission/scenario_runner.gd").new()
+	add_child(scenarios)
+	scenarios.setup(self)
 	OutfitLook.apply(operator.rig, Gear.outfit(str(gear.get("outfit", ""))))
 	armed = StreetSlice.force_armed or StreetSlice.story_armed()
 	gunplay.set_holstered(not armed)
@@ -155,6 +176,15 @@ func _process(dt: float) -> void:
 	if controls.take_next():
 		gunplay.next_weapon()
 	gunplay.step(dt, region.camera(), controls.fire and armed, controls.take_reload(), Vector2(operator.velocity.x, operator.velocity.z).length())
+	enemies.step(dt)
+	controls.show_hull(enemies.hull / enemies.hull_max, enemies.hurt, enemies.down, enemies.shield_frac(), enemies.hull_max, enemies.shield_max)
+	if _respawn_t > 0.0:
+		_respawn_t -= dt
+		if _respawn_t <= 0.0:
+			operator.position = enemies.respawn_point(region.stand_point())
+			operator.velocity = Vector3.ZERO
+			gunplay.resupply()
+	scenarios.step(dt)
 	var g = gunplay.gun()
 	controls.weapon_name.text = g.display_name() if armed else "UNARMED"
 	controls.ammo.text = ("RELOADING" if g.reloading > 0.0 else g.ammo_text()) if armed else ""

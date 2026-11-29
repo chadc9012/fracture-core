@@ -12,7 +12,8 @@ extends RefCounted
 ##
 ## A row: id, name, rank (unique|ex), teaser (the banner's line), when {conditions}, goal {kind, ...}, reward.
 ##   when: worlds [..], hours [from, to) on the device clock (wraps midnight), weather [..] (world/weather.gd types),
-##         near [poi id, metres], alone, hull_below, hull_above (fractions), streak (kills since last hit), still
+##         near [poi id, metres], near_spot [landform, metres] (region_board / frontier_land spots: spires, islet,
+##         arch, gorge, terraces, falls0…), alone, hull_below, hull_above (fractions), streak (kills since last hit), still
 ##         (seconds stood in place), after (a scenario already cleared), chance (per second once the rest hold)
 ##   goal kinds: survive {secs, waves: [types]}, hunt {type, count, secs}, duel {type, name, hull, secs},
 ##               reach {metres, secs, then: goal}, boss {id, secs}
@@ -58,6 +59,42 @@ const SCENARIOS := [
 		"when": { "worlds": ["neon-city"], "weather": ["rain", "thunderstorm", "drizzle"], "streak": 5, "after": "last-train", "chance": 1.0 },
 		"goal": { "kind": "boss", "id": "crystal-stalker", "secs": 200.0 },
 		"reward": { "nex": 3000, "xp": 2200, "title": "Raincutter" } },
+	# ---- the frontier landforms (frontier_land.gd), in the lands you fly to (arrival_view.gd hosts these)
+	{ "id": "pinnacle-watch", "name": "Pinnacle Watch", "rank": "unique",
+		"teaser": "The sun is going down behind the pinnacles and you have stood here long enough to be noticed. Dune raiders use the spires for cover.",
+		"when": { "worlds": ["solara"], "hours": [17, 21], "near_spot": ["spires", 160.0], "still": 6.0, "chance": 0.5 },
+		"goal": { "kind": "survive", "secs": 75.0, "waves": ["raider", "raider", "marksman", "raider"] },
+		"reward": { "nex": 1100, "xp": 800 } },
+	{ "id": "red-arch", "name": "The Red Arch Gauntlet", "rank": "ex",
+		"teaser": "Under the great arch, in a sandstorm, the one who rules these raiders steps out to see who scattered them.",
+		"when": { "worlds": ["solara"], "weather": ["sandstorm"], "near_spot": ["arch", 90.0], "after": "pinnacle-watch", "chance": 1.0 },
+		"goal": { "kind": "duel", "type": "elite", "name": "The Dune Warden", "hull": 8.0, "secs": 160.0 },
+		"reward": { "nex": 3000, "xp": 2200, "title": "Arch-Breaker" } },
+	{ "id": "crystal-choir", "name": "The Crystal Choir", "rank": "unique",
+		"teaser": "The gorge's crystals are humming in the snow. Something is singing back to them — and drones are coming to listen.",
+		"when": { "worlds": ["frostspire", "frostveil"], "weather": ["snow", "blizzard", "fog"], "near_spot": ["gorge", 120.0], "chance": 0.5 },
+		"goal": { "kind": "hunt", "type": "drone", "count": 6, "secs": 100.0 },
+		"reward": { "nex": 1100, "xp": 800 } },
+	{ "id": "rime-gorge", "name": "Night of the Rime Gorge", "rank": "ex",
+		"teaser": "The choir is silent. In the small hours, alone in the gorge, you hear what it was singing to.",
+		"when": { "worlds": ["frostspire", "frostveil"], "hours": [0, 5], "alone": true, "near_spot": ["gorge", 120.0], "after": "crystal-choir", "chance": 1.0 },
+		"goal": { "kind": "boss", "id": "siege-beast", "secs": 200.0 },
+		"reward": { "nex": 3200, "xp": 2300, "title": "Rimewalker" } },
+	{ "id": "falling-islet", "name": "Under the Falling Islet", "rank": "unique",
+		"teaser": "Rain off the hanging island — and something dropped with it. A light is burning where it landed. Get there first.",
+		"when": { "worlds": ["veridan", "riverdale", "azure-isles"], "weather": ["rain", "drizzle", "thunderstorm"], "near_spot": ["islet", 140.0], "chance": 0.5 },
+		"goal": { "kind": "reach", "metres": 150.0, "secs": 50.0, "then": { "kind": "survive", "secs": 50.0, "waves": ["scout", "drone", "scout"] } },
+		"reward": { "nex": 1100, "xp": 800 } },
+	{ "id": "tidewatch", "name": "Tidewatch", "rank": "unique",
+		"teaser": "Dawn on the isles, and a raiding crew has come ashore under the arch while the harbour sleeps.",
+		"when": { "worlds": ["azure-isles"], "hours": [5, 9], "near_spot": ["arch", 160.0], "chance": 0.5 },
+		"goal": { "kind": "hunt", "type": "raider", "count": 5, "secs": 110.0 },
+		"reward": { "nex": 1000, "xp": 750 } },
+	{ "id": "convergence-echo", "name": "Convergence Echo", "rank": "ex",
+		"teaser": "Five clean kills by the violet gorge. The Fracture has started copying how you fight — and now the copy wants a turn.",
+		"when": { "worlds": ["crystal-badlands"], "near_spot": ["gorge", 140.0], "streak": 5, "chance": 1.0 },
+		"goal": { "kind": "boss", "id": "harbinger", "secs": 200.0 },
+		"reward": { "nex": 3400, "xp": 2400, "title": "Echo-Breaker" } },
 	{ "id": "second-wind", "name": "Second Wind", "rank": "unique",
 		"teaser": "Hull failing, still on your feet, still fighting. Whatever is out there wants to see if you break.",
 		"when": { "hull_below": 0.15, "streak": 3, "chance": 1.0 },
@@ -101,6 +138,10 @@ static func conditions_met(p: Dictionary, s: Dictionary, ctx: Dictionary) -> boo
 	if w.has("near"):
 		var d: Dictionary = ctx.get("poi_dist", {})
 		if not d.has(String(w.near[0])) or float(d[String(w.near[0])]) > float(w.near[1]):
+			return false
+	if w.has("near_spot"):
+		var sd: Dictionary = ctx.get("spot_dist", {})
+		if not sd.has(String(w.near_spot[0])) or float(sd[String(w.near_spot[0])]) > float(w.near_spot[1]):
 			return false
 	if w.get("alone", false) and not bool(ctx.get("alone", true)):
 		return false
