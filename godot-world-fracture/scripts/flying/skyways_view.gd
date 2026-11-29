@@ -45,6 +45,7 @@ const CRAFT := {
 	# Nov 28 (owner: "i want more weapons and armor and vehicles"): from Meshy, fitted by tools/fit_meshy_vehicle.py
 	"wraith-ah9": { "name": "Wraith AH-9", "kind": "HELI", "poi": "nexus-airport", "length": 14.0, "model": "craft/wraith-ah9.glb" },
 	"aurora-superyacht": { "name": "Aurora Superyacht", "kind": "BOAT", "poi": "seaport:nexus", "length": 40.0, "model": "craft/aurora-superyacht.glb" },
+	"tidewalker-hovercraft": { "name": "Tidewalker Hovercraft", "kind": "BOAT", "poi": "seaport:nexus", "length": 18.0, "model": "craft/tidewalker-hovercraft.glb" },
 	"deepfin-explorer": { "name": "Deepfin Explorer", "kind": "SUB", "poi": "seaport:nexus", "length": 10.0, "model": "craft/deepfin-explorer.glb" },
 }
 

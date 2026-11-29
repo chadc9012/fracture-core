@@ -38,6 +38,8 @@ const SHOWROOM := [
 	{ "id": "eclipse-gtr", "name": "Eclipse GT-R", "cat": "hyper", "cls": "super", "price": 27000, "model": "res://models/fleet/showroom/eclipse-gtr.glb", "stats": { "speed": 95, "accel": 94, "handling": 83, "armor": 12 } },
 	{ "id": "venom-rs", "name": "Venom RS", "cat": "super", "cls": "super", "price": 18000, "model": "res://models/fleet/showroom/venom-rs.glb", "stats": { "speed": 90, "accel": 88, "handling": 80, "armor": 14 } },
 	{ "id": "hyperion-x", "name": "Hyperion X", "cat": "super", "cls": "super", "price": 17000, "model": "res://models/fleet/showroom/hyperion-x.glb", "stats": { "speed": 89, "accel": 87, "handling": 81, "armor": 14 } },
+	# Nov 29: a Meshy police interceptor, decommissioned and sold on
+	{ "id": "nexus-interceptor", "name": "Nexus PD Interceptor", "cat": "sports", "cls": "street", "price": 9500, "model": "res://models/fleet/showroom/nexus-interceptor.glb", "stats": { "speed": 82, "accel": 80, "handling": 76, "armor": 30 } },
 	{ "id": "crimson-z", "name": "Crimson Z", "cat": "sports", "cls": "street", "price": 8500, "model": "res://models/fleet/armored-muscle.glb", "stats": { "speed": 80, "accel": 78, "handling": 80, "armor": 18 } },
 	{ "id": "nightshade", "name": "Nightshade", "cat": "tuner", "cls": "street", "price": 4600, "model": "res://models/fleet/showroom/nightshade.glb", "stats": { "speed": 62, "accel": 64, "handling": 64, "armor": 26 } },
 	{ "id": "civic-rover", "name": "Civic Rover", "cat": "luxury", "cls": "street", "price": 3200, "model": "res://models/fleet/luxury-sedan.glb", "stats": { "speed": 60, "accel": 56, "handling": 60, "armor": 22 } },
@@ -48,6 +50,8 @@ const SHOWROOM := [
 	{ "id": "behemoth-crusher", "name": "Behemoth-Crusher V16", "cat": "offroad", "cls": "offroad", "price": 9800, "model": "res://models/fleet/showroom/behemoth-crusher.glb", "stats": { "speed": 50, "accel": 56, "handling": 40, "armor": 66 } },
 	{ "id": "sandstalker-atv", "name": "Sandstalker ATV", "cat": "offroad", "cls": "offroad", "price": 2600, "model": "res://models/fleet/showroom/sandstalker-atv.glb", "stats": { "speed": 56, "accel": 66, "handling": 70, "armor": 10 } },
 	{ "id": "dune-stalker-trike", "name": "Dune-Stalker Trike", "cat": "offroad", "cls": "offroad", "price": 3000, "model": "res://models/fleet/showroom/dune-stalker-trike.glb", "stats": { "speed": 62, "accel": 68, "handling": 62, "armor": 10 } },
+	# Nov 29: a Meshy superbike (owner: "i want more weapons and armor and vehicles")
+	{ "id": "viper-rr", "name": "Viper RR", "cat": "bike", "cls": "bike", "price": 6500, "model": "res://models/fleet/showroom/viper-rr.glb", "stats": { "speed": 92, "accel": 94, "handling": 82, "armor": 6 } },
 	{ "id": "nomad-bike", "name": "Nomad Bike", "cat": "bike", "cls": "bike", "price": 3400, "model": "res://models/fleet/showroom/nomad-bike.glb", "stats": { "speed": 80, "accel": 84, "handling": 74, "armor": 6 } },
 	{ "id": "shadow-r1", "name": "Shadow R1", "cat": "bike", "cls": "bike", "price": 4200, "model": "res://models/fleet/showroom/shadow-r1.glb", "stats": { "speed": 86, "accel": 88, "handling": 76, "armor": 6 } },
 	{ "id": "tempest-900", "name": "Tempest 900", "cat": "bike", "cls": "bike", "price": 3800, "model": "res://models/fleet/showroom/tempest-900.glb", "stats": { "speed": 82, "accel": 84, "handling": 78, "armor": 6 } },

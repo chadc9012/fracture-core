@@ -23,7 +23,7 @@ func _initialize() -> void:
 		check(ResourceLoader.exists(Skyways.model_of(id)), "craft model for " + id)
 	for id: String in Airport.AIRCRAFT:
 		check(Skyways.CRAFT.has(id), id + " for sale is a craft you can fly")
-	var fresh := { "res://models/fleet/showroom/nocturne-x.glb": 4.6, "res://models/fleet/craft/wraith-ah9.glb": 14.0, "res://models/fleet/craft/aurora-superyacht.glb": 40.0 }
+	var fresh := { "res://models/fleet/showroom/nocturne-x.glb": 4.6, "res://models/fleet/craft/wraith-ah9.glb": 14.0, "res://models/fleet/craft/aurora-superyacht.glb": 40.0, "res://models/fleet/showroom/viper-rr.glb": 2.1, "res://models/fleet/showroom/nexus-interceptor.glb": 4.9, "res://models/fleet/craft/tidewalker-hovercraft.glb": 18.0 }
 	for path: String in fresh:
 		var n: Node3D = (load(path) as PackedScene).instantiate()
 		var box := AABB()
