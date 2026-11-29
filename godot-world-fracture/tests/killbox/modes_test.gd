@@ -222,5 +222,47 @@ func _init() -> void:
 	r8 = r8 and "harvest" in arena_k.def.modes
 	print("Shard Harvest: kills drop shards, take to score, deny your own, fade, first to 60: ", r8, " us ", hv.us, " them ", hv.them)
 	ok = ok and r8
+	# Convoy: the truck rolls with an escort and no defender, holds contested or blocked, creeps back to its checkpoint when
+	# left alone, the halves swap who pushes and the route's direction, the further push wins
+	var cv := Match.new(Arena.mode("convoy"), [])
+	cv.set_route([[0, 90], [0, 0], [0, -90]])
+	var r9: bool = cv.kind == "convoy" and is_equal_approx(cv.route_length(), 180.0) and cv.attackers == 1
+	var esc := func(at: Vector2, team: int, id := "e") -> Dictionary: return { "id": id, "team": team, "x": at.x, "z": at.y, "alive": true }
+	for i in 100:
+		cv.tick(0.05, {}, 1, 1, [esc.call(cv.truck_at(), 1)])
+	r9 = r9 and absf(cv.progress - Match.CONVOY_SPEED * 5.0) < 0.2 and cv.truck_state == "rolling" and cv.us == int(cv.progress)
+	var p0: float = cv.progress
+	for i in 40:
+		cv.tick(0.05, {}, 1, 1, [esc.call(cv.truck_at(), 1), esc.call(cv.truck_at(), 0, "d")])
+	r9 = r9 and is_equal_approx(cv.progress, p0) and cv.truck_state == "contested"
+	for i in 40:
+		cv.tick(0.05, { "truck_blocked": true }, 1, 1, [esc.call(cv.truck_at(), 1)])
+	r9 = r9 and is_equal_approx(cv.progress, p0) and cv.truck_state == "blocked"
+	# three escorts: 40% faster than one
+	var p1: float = cv.progress
+	for i in 20:
+		cv.tick(0.05, {}, 1, 1, [esc.call(cv.truck_at(), 1, "a"), esc.call(cv.truck_at(), 1, "b"), esc.call(cv.truck_at(), 1, "c")])
+	r9 = r9 and absf((cv.progress - p1) - Match.CONVOY_SPEED * 1.4) < 0.05
+	# push past the first checkpoint (60 m), then leave it: it creeps back, but not past the checkpoint
+	while cv.progress < 70.0:
+		cv.tick(0.05, {}, 1, 1, [esc.call(cv.truck_at(), 1)])
+	r9 = r9 and is_equal_approx(cv.checkpoint, 60.0)
+	for i in 600:
+		cv.tick(0.05, {}, 1, 1, [])
+	r9 = r9 and is_equal_approx(cv.progress, 60.0) and cv.us == 70
+	# the half runs out: sides swap, the truck starts again from the other end
+	cv.half_clock = cv.half_time() - 0.01
+	cv.tick(0.05, {}, 1, 1, [])
+	r9 = r9 and cv.half == 2 and cv.attackers == 0 and cv.round_reset and cv.progress == 0.0 and cv.truck_at().y > 89.0 == false and cv.truck_at().y < -89.0
+	for i in 100:
+		cv.tick(0.05, {}, 1, 1, [])   # the half-time pause
+	# they push 71 m: past our 70, it's over at once
+	while not cv.over:
+		cv.tick(0.05, {}, 1, 1, [esc.call(cv.truck_at(), 0)])
+	r9 = r9 and cv.over and cv.winner == "them" and cv.them >= 70
+	var arena_cs := Arena.new("celestial-span")
+	r9 = r9 and "convoy" in arena_cs.def.modes and not ("convoy" in Arena.new("kaiju-complex").def.modes) and arena_cs.def.convoy.size() >= 2
+	print("Convoy: rolls with escorts, holds contested or blocked, creeps back to its checkpoint, halves swap, further push wins: ", r9, " us ", cv.us, " them ", cv.them)
+	ok = ok and r9
 	print("Modes test: ", ok)
 	quit(0 if ok else 1)

@@ -15,6 +15,7 @@ signal closed
 const Arena := preload("res://scripts/killbox/arena.gd")
 const Look := preload("res://scripts/killbox/arena_look.gd")
 const Match := preload("res://scripts/killbox/killbox_match.gd")
+const StreetCar := preload("res://scripts/driving/street_car.gd")
 const Player := preload("res://scripts/player/operator_player.gd")
 const TouchControls := preload("res://scripts/player/touch_controls.gd")
 const Gunplay := preload("res://scripts/combat/gunplay.gd")
@@ -34,6 +35,7 @@ const LOOKS := {
 	"solara-outpost": { "trim": [Color(1.0, 0.6, 0.2), Color(0.95, 0.95, 0.9), Color(0.3, 0.6, 1.0)], "facade": Color(0.82, 0.72, 0.55), "roof": Color(0.8, 0.68, 0.48), "sky": Color(0.45, 0.68, 0.9), "fog": Color(0.92, 0.84, 0.7), "sign": "SOLARA", "sign_color": Color(1.0, 0.6, 0.2) },
 	"frostveil-ring": { "trim": [Color(0.37, 0.88, 1.0), Color(1.0, 0.76, 0.48), Color(0.3, 0.95, 0.6)], "facade": Color(0.23, 0.27, 0.33), "roof": Color(0.75, 0.8, 0.86), "sky": Color(0.05, 0.09, 0.2), "fog": Color(0.55, 0.65, 0.78), "sign": "FROSTVEIL", "sign_color": Color(0.37, 0.88, 1.0) },
 	"thalassia-dome": { "trim": [Color(0.16, 1.0, 0.82), Color(0.62, 0.96, 1.0), Color(1.0, 0.23, 0.16)], "facade": Color(0.23, 0.27, 0.31), "roof": Color(0.82, 0.85, 0.88), "sky": Color(0.01, 0.1, 0.15), "fog": Color(0.05, 0.28, 0.36), "sign": "THALASSIA", "sign_color": Color(0.16, 1.0, 0.82) },
+	"celestial-span": { "trim": [Color(0.22, 0.85, 1.0), Color(1.0, 0.3, 0.85), Color(1.0, 0.78, 0.5)], "facade": Color(0.12, 0.12, 0.16), "roof": Color(0.3, 0.3, 0.33), "sky": Color(0.32, 0.2, 0.36), "fog": Color(0.55, 0.38, 0.42), "sign": "CELESTIAL SPAN", "sign_color": Color(0.22, 0.85, 1.0) },
 	"foundry": { "trim": [Color(1.0, 0.55, 0.15), Color(1.0, 0.85, 0.3), Color(0.95, 0.25, 0.15)], "facade": Color(0.42, 0.33, 0.28), "roof": Color(0.34, 0.33, 0.32), "sky": Color(0.3, 0.46, 0.68), "fog": Color(0.78, 0.76, 0.72), "sign": "FOUNDRY ROW", "sign_color": Color(1.0, 0.55, 0.15) },
 	"sanctum": { "trim": [Color(1.0, 0.8, 0.35), Color(0.3, 0.95, 0.85), Color(0.95, 0.9, 1.0)], "facade": Color(0.5, 0.46, 0.42), "roof": Color(0.46, 0.43, 0.42), "sky": Color(0.07, 0.06, 0.26), "fog": Color(0.5, 0.3, 0.42), "sign": "SANCTUM", "sign_color": Color(1.0, 0.8, 0.35) },
 	"rig": { "trim": [Color(1.0, 0.5, 0.1), Color(1.0, 0.85, 0.2), Color(0.3, 0.85, 1.0)], "facade": Color(0.25, 0.27, 0.3), "roof": Color(0.3, 0.31, 0.33), "sky": Color(0.12, 0.1, 0.3), "fog": Color(0.95, 0.5, 0.28), "sign": "RIG NINE", "sign_color": Color(1.0, 0.5, 0.1) },
@@ -181,6 +183,8 @@ func _start() -> void:
 		# the core drops at the arena's objective, each team extracts at the middle of its own spawns (killbox-arenas.ts)
 		var obj: Array = arena.def.get("objective", [0, 0])
 		match_state.set_sites(Vector2(float(obj[0]), float(obj[1])), _spawn_mid("us"), _spawn_mid("them"))
+	if match_state.kind == "convoy":
+		match_state.set_route(arena.def.get("convoy", [[0, 20], [0, -20]]))
 	var bg := ColorRect.new()
 	bg.color = Color(0.02, 0.02, 0.04)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -274,6 +278,8 @@ func _start() -> void:
 		_objective_marker()
 	if match_state.kind == "extract":
 		_extract_props()
+	elif match_state.kind == "convoy":
+		_convoy_props()
 	hud = Label.new()
 	hud.position = Vector2(16, 118)   # under the hull bar, the weapon line and the ammo (touch_controls.gd)
 	hud.add_theme_font_size_override("font_size", 22)
@@ -744,6 +750,16 @@ func _steer_bots() -> void:
 					best_d = d2
 					best = at2
 			e.goal = best
+		elif match_state.kind == "convoy":
+			# most of each team works the truck (the pushers stand by it, the defenders in its way); the rest roam and fight
+			var tat: Vector2 = match_state.truck_at()
+			var ahead: Vector2 = tat + match_state.truck_dir() * (2.0 if e.team == match_state.attackers else 5.0)
+			var slot := int(e.get_meta("slot", 0))
+			if slot % 3 != 2:
+				var jitter := Vector2(cos(slot * 2.1), sin(slot * 2.1)) * 2.5
+				e.goal = Vector3(ahead.x + jitter.x, e.mover.position.y, ahead.y + jitter.y)
+			else:
+				e.goal = null
 		else:
 			e.goal = null
 
@@ -756,6 +772,9 @@ func _new_round() -> void:
 	enemies.down = 0.0
 	operator.position = arena.spawn("us")
 	operator.velocity = Vector3.ZERO
+	if match_state.kind == "convoy":
+		controls.toast("%s · Half 2 — %s" % [match_state.reason, "ESCORT the convoy" if match_state.attackers == 1 else "STOP their convoy"])
+		return
 	var role := ""
 	if String(match_state.mode.id) == "lockdown":
 		role = " — ATTACK the objective" if match_state.attacking else " — DEFEND the objective"
@@ -770,11 +789,16 @@ func _process(dt: float) -> void:
 	for z in match_state.zones:
 		owners_before.append(int(z.owner))
 	var was_over: bool = match_state.over
-	match_state.tick(dt, _presence(), alive_us, enemies.alive_on(0), _units() if match_state.kind in ["extract", "harvest"] else [])
+	var pres := _presence()
+	if match_state.kind == "convoy":
+		pres["truck_blocked"] = _truck_blocked()
+	match_state.tick(dt, pres, alive_us, enemies.alive_on(0), _units() if match_state.kind in ["extract", "harvest", "convoy"] else [])
 	if match_state.kind == "extract":
 		_extract_frame()
 	elif match_state.kind == "harvest":
 		_harvest_frame(dt)
+	elif match_state.kind == "convoy":
+		_convoy_frame(dt)
 	for i in match_state.zones.size():
 		if int(match_state.zones[i].owner) != owners_before[i]:
 			Sound.sfx("capture" if int(match_state.zones[i].owner) == 1 else "buzzer", -6.0)
@@ -783,7 +807,7 @@ func _process(dt: float) -> void:
 	if match_state.round_reset:
 		Sound.sfx("buzzer", -4.0)
 		_new_round()
-	var paused: bool = match_state.is_rounds() and match_state.round_over > 0.0
+	var paused: bool = (match_state.is_rounds() or match_state.kind == "convoy") and match_state.round_over > 0.0
 	if not paused:
 		enemies.step(dt)
 	_steer_bots()
@@ -856,6 +880,8 @@ func _hud_line() -> String:
 			return "US %d   THEM %d   ·   %s   ·   %s" % [m.us, m.them, m.core_text(), m.clock_text()]
 		"harvest":
 			return "US %d   THEM %d   ·   %s   ·   %s" % [m.us, m.them, m.harvest_text(), m.clock_text()]
+		"convoy":
+			return "US %d m   THEM %d m   ·   %s   ·   %s" % [m.us, m.them, m.convoy_text(), m.clock_text()]
 	return "US %d   THEM %d   ·   %s" % [m.us, m.them, m.clock_text()]
 
 func _board_text() -> String:
@@ -877,6 +903,8 @@ func _board_text() -> String:
 		for z in m.zones:
 			owned += "%s:%s " % [String(z.id), "us" if int(z.owner) == 1 else ("them" if int(z.owner) == 0 else "—")]
 		return "%s\n%s\nyou: %d kills · %d deaths" % [head, owned, m.player_kills, m.player_deaths]
+	if m.kind == "convoy":
+		return "Convoy · half %d\n%s\nyou: %d kills · %d deaths" % [m.half, "you escort" if m.attackers == 1 else "you defend", m.player_kills, m.player_deaths]
 	if m.kind == "harvest":
 		return "%s\nyou: %d kills · %d deaths\nshards: %d taken · %d denied" % [head, m.player_kills, m.player_deaths, m.player_taken, m.player_denied]
 	if m.kind == "rounds":
@@ -1066,3 +1094,78 @@ func _shard_node(theirs: bool) -> Node3D:
 	light.omni_range = 5.0
 	root.add_child(light)
 	return root
+
+# --------------------------------------------------------------------------------------------- Convoy
+const FLEET := "res://models/fleet/"
+var _truck: Node3D
+var _truck_ring: MeshInstance3D
+
+## the convoy truck (the fleet's War Rig, 9 m long, not a model of our own) and the ring that shows who holds it
+func _convoy_props() -> void:
+	var path: String = FLEET + "war-rig.glb"
+	_truck = Node3D.new()
+	world.add_child(_truck)
+	if ResourceLoader.exists(path):
+		var n := (load(path) as PackedScene).instantiate() as Node3D
+		_truck.add_child(n)
+		StreetCar.face_forward(n)
+		var box := AABB()
+		var first := true
+		for mi in n.find_children("*", "MeshInstance3D", true, false):
+			var b: AABB = n.global_transform.affine_inverse() * (mi as MeshInstance3D).global_transform * (mi as MeshInstance3D).get_aabb()
+			box = b if first else box.merge(b)
+			first = false
+		var longest := maxf(box.size.x, box.size.z)
+		if longest > 0.01:
+			n.scale = Vector3.ONE * (9.0 / longest)
+	_truck_ring = MeshInstance3D.new()
+	var tm := TorusMesh.new()
+	tm.inner_radius = Match.CONVOY_RADIUS - 0.25
+	tm.outer_radius = Match.CONVOY_RADIUS
+	tm.rings = 64
+	_truck_ring.mesh = tm
+	_truck_ring.material_override = _mat(look.trim[1], 0.5, 0.0, 1.6)
+	world.add_child(_truck_ring)
+	var l3 := Label3D.new()
+	l3.text = "CONVOY"
+	l3.font_size = 110
+	l3.pixel_size = 0.01
+	l3.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	l3.position.y = 5.2
+	l3.modulate = look.trim[1]
+	_truck.add_child(l3)
+	_convoy_frame(0.0)
+
+## the truck follows the rules down the route; the ring shows its state (rolling in the pushers' colour, red when held)
+func _convoy_frame(_dt: float) -> void:
+	if _truck == null:
+		return
+	var at: Vector2 = match_state.truck_at()
+	var dir: Vector2 = match_state.truck_dir()
+	var top: float = arena.surface_at(at.x, at.y)
+	if top == -INF:
+		top = 0.0
+	_truck.position = Vector3(at.x, top, at.y)
+	_truck.rotation.y = atan2(dir.x, dir.y)
+	_truck_ring.position = Vector3(at.x, top + 0.06, at.y)
+	_truck_ring.rotation.y = _truck.rotation.y
+	var st := String(match_state.truck_state)
+	var ours: bool = match_state.attackers == 1
+	var c: Color = (Color(0.25, 0.6, 1.0) if ours else Color(1.0, 0.45, 0.3)) if st == "rolling" else (Color(1.0, 0.85, 0.3) if st in ["contested", "blocked"] else Color(0.6, 0.62, 0.68))
+	(_truck_ring.material_override as StandardMaterial3D).albedo_color = c
+	(_truck_ring.material_override as StandardMaterial3D).emission = c
+	if match_state.convoy_event != "":
+		controls.toast(match_state.convoy_event)
+		Sound.sfx("capture" if match_state.convoy_event.begins_with("Checkpoint") or match_state.convoy_event.begins_with("The convoy") else "buzzer", -6.0)
+		match_state.convoy_event = ""
+
+## the Span Collapse's wreckage (or any raised shifter) standing just ahead of the truck holds it
+func _truck_blocked() -> bool:
+	# anything standing in the next 2-7 m of its way (the truck's nose is ~4.5 m ahead of its middle)
+	for b in arena.shifter_boxes(_shifted):
+		var g: AABB = b.grow(1.0)
+		for k in 6:
+			var ahead: Vector2 = match_state.truck_at() + match_state.truck_dir() * (2.0 + k)
+			if ahead.x >= g.position.x and ahead.x <= g.end.x and ahead.y >= g.position.z and ahead.y <= g.end.z:
+				return true
+	return false

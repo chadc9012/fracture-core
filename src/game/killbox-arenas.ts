@@ -41,7 +41,7 @@ import type { SolidBox } from "./environment-collision";
 import type { PvpModeId } from "./pvp";
 import type { Wall } from "./walls";
 
-export type ArenaId = "kaiju-complex" | "fracture-floor" | "killbox-prime" | "skydock" | "neon-yard" | "glass-spire" | "riverfront" | "solara-outpost" | "frostveil-ring" | "thalassia-dome" | "void-rift" | "foundry-row" | "sanctum" | "rig-nine";
+export type ArenaId = "kaiju-complex" | "fracture-floor" | "killbox-prime" | "skydock" | "neon-yard" | "glass-spire" | "riverfront" | "solara-outpost" | "frostveil-ring" | "thalassia-dome" | "void-rift" | "foundry-row" | "sanctum" | "rig-nine" | "celestial-span";
 /** an axis-aligned roof: x0..x1 by z0..z1 in arena space (m), its surface `top` m above the arena base */
 export type ArenaRoof = { id: string; name: string; x0: number; x1: number; z0: number; z1: number; top: number };
 /** a straight walkway along z (bridges cross the street) or x (stairs between roofs): from `top` at the low-coordinate end to `topB` */
@@ -60,7 +60,7 @@ export type KillboxArena = {
   /** where it hangs in the world (x, z) and the height of its street level */
   site: { x: number; z: number }; base: number;
   /** how KillboxArena.tsx dresses it */
-  look: "neon-rooftops" | "nexus-grid" | "prime-roof" | "skydock" | "neon-yard" | "glass-spire" | "riverfront" | "solara-outpost" | "frostveil-ring" | "thalassia-dome" | "void-rift" | "foundry" | "sanctum" | "rig";
+  look: "neon-rooftops" | "nexus-grid" | "prime-roof" | "skydock" | "neon-yard" | "glass-spire" | "riverfront" | "solara-outpost" | "frostveil-ring" | "thalassia-dome" | "void-rift" | "foundry" | "sanctum" | "rig" | "celestial-span";
   roofs: readonly ArenaRoof[]; walks: readonly ArenaWalk[]; cover: readonly ArenaCover[]; ledges: readonly ArenaWall[];
   shifters: readonly ArenaShifter[];
   /** team spawns (arena space): "us" is the player's side; free-for-all uses both */
@@ -71,6 +71,8 @@ export type KillboxArena = {
   killPlane: number;
   fracture: FractureEvent;
   modes: readonly PvpModeId[];
+  /** Convoy (Godot game, killbox_match.gd kind "convoy"): the truck's route, arena space, from your side's end to theirs */
+  convoy?: readonly (readonly [number, number])[];
 };
 
 /** arenas hang here: above the pocket rooms' 600 m would be fine too, but this keeps them clear of every far-view layer */
@@ -901,7 +903,79 @@ export const RIG_NINE: KillboxArena = {
   modes: ["clash", "dominion", "freefall", "lockdown", "ascendancy", "extraction", "ranked"],
 };
 
-export const ARENAS: Readonly<Record<ArenaId, KillboxArena>> = { "kaiju-complex": KAIJU_COMPLEX, "fracture-floor": FRACTURE_FLOOR, "killbox-prime": KILLBOX_PRIME, skydock: SKYDOCK, "neon-yard": NEON_YARD, "glass-spire": GLASS_SPIRE, riverfront: RIVERFRONT, "solara-outpost": SOLARA_OUTPOST, "frostveil-ring": FROSTVEIL_RING, "thalassia-dome": THALASSIA_DOME, "void-rift": VOID_RIFT, "foundry-row": FOUNDRY_ROW, sanctum: SANCTUM, "rig-nine": RIG_NINE };
+/* ---------------- Celestial Span ---------------- */
+
+// The Celestial Bridge between Nexus City (north, your end) and Neon City (south), the first large map (the Killbox PvP doc,
+// Nov 28). A 28 m road deck runs 160 m between two tower plazas; each plaza has a raised terrace by its tower with a stair. A
+// maintenance catwalk hangs 5 m below the deck on each side, 8 m out, with three stairs down from the deck per side, so the
+// fight runs in three lanes: the deck (cars, a bus, the pylons) and the two catwalks. The Span Collapse buckles the middle
+// span: wreckage rises right across the deck either side of the centre, so the only way over is down the catwalks, and the
+// pocket in the middle (zone B) is reached up the stairs at the centre.
+const CS_ROOFS: ArenaRoof[] = [
+  { id: "deck", name: "Span Deck", x0: -14, x1: 14, z0: -80, z1: 80, top: 20 },
+  { id: "north-plaza", name: "Nexus Tower Plaza", x0: -22, x1: 22, z0: 80, z1: 100, top: 20 },
+  { id: "south-plaza", name: "Neon Tower Plaza", x0: -22, x1: 22, z0: -100, z1: -80, top: 20 },
+  { id: "north-terrace", name: "Nexus Tower Terrace", x0: 8, x1: 22, z0: 88, z1: 100, top: 24 },
+  { id: "south-terrace", name: "Neon Tower Terrace", x0: -22, x1: -8, z0: -100, z1: -88, top: 24 },
+  { id: "east-catwalk", name: "East Catwalk", x0: 22, x1: 26, z0: -70, z1: 70, top: 15 },
+  { id: "west-catwalk", name: "West Catwalk", x0: -26, x1: -22, z0: -70, z1: 70, top: 15 },
+];
+const CS_WALKS: ArenaWalk[] = [
+  // the catwalk stairs: east at z 50, 0, -40; west the same turned round the centre (z -50, 0, 40)
+  ...[50, 0, -40].flatMap((z, i) => [
+    { id: `east-stair-${i}`, x: 18, z, along: "x" as const, length: 8.4, width: 3, top: 20, topB: 15, rails: true },
+    { id: `west-stair-${i}`, x: -18, z: -z, along: "x" as const, length: 8.4, width: 3, top: 15, topB: 20, rails: true },
+  ]),
+  { id: "north-terrace-stair", x: 4, z: 94, along: "x", length: 8.4, width: 3, top: 20, topB: 24, rails: true },
+  { id: "south-terrace-stair", x: -4, z: -94, along: "x", length: 8.4, width: 3, top: 24, topB: 20, rails: true },
+];
+const CS_LEDGES: ArenaWall[] = [
+  ...ledgeRing(8, 22, 88, 100, 19.5, 24, [{ side: "w", from: 92.5, to: 95.5 }, { side: "s", from: 8, to: 22 }, { side: "e", from: 88, to: 100 }]),
+  ...ledgeRing(-22, -8, -100, -88, 19.5, 24, [{ side: "e", from: -95.5, to: -92.5 }, { side: "n", from: -22, to: -8 }, { side: "w", from: -100, to: -88 }]),
+];
+const CS_COVER: ArenaCover[] = pointPair<ArenaCover>([
+  // the deck: a stranded bus, abandoned cars, jersey barriers, the bridge pylons, the toll booths
+  { id: "bus", kind: "container", x: -7, z: 30, w: 2.8, d: 11, h: 3.2 },
+  { id: "car-a", kind: "barrier", x: 6, z: 58, w: 2, d: 4.4, h: 1.5 },
+  { id: "car-b", kind: "barrier", x: -3, z: 14, w: 2, d: 4.4, h: 1.5 },
+  { id: "jersey-a", kind: "barrier", x: 8, z: 20, w: 3, d: 1, h: 1.1 },
+  { id: "jersey-b", kind: "barrier", x: -9, z: 64, w: 3, d: 1, h: 1.1 },
+  { id: "pylon-w", kind: "pillar", x: -12, z: 45, w: 2.2, d: 2.2, h: 7 },
+  { id: "pylon-e", kind: "pillar", x: 12, z: 45, w: 2.2, d: 2.2, h: 7 },
+  { id: "toll-w", kind: "console", x: -10, z: 72, w: 2, d: 2, h: 2.6 },
+  { id: "toll-e", kind: "console", x: 2, z: 72, w: 2, d: 2, h: 2.6 },
+  // the plazas
+  { id: "planter", kind: "planter", x: -16, z: 90, w: 3, d: 3, h: 1 },
+  { id: "plaza-sign", kind: "sign", x: 13, z: 83, w: 5, d: 1, h: 2.2 },
+  // the catwalks
+  { id: "catwalk-crate", kind: "crate", x: 24, z: 30, w: 1.6, d: 1.6, h: 1.2 },
+  { id: "catwalk-crate-b", kind: "crate", x: -24, z: 22, w: 1.6, d: 1.6, h: 1.2 },
+  { id: "catwalk-box", kind: "vent", x: 24, z: -20, w: 1.6, d: 2, h: 1.3 },
+]);
+const CS_SHIFTERS: ArenaShifter[] = pointPair<ArenaShifter>([
+  // the wreckage that rises right across the deck when the middle span buckles…
+  { id: "wreck", x: 0, z: 6, w: 27.6, d: 1.5, h: 4.5, phase: "down" },
+  // …and the lane barricades the quake throws down
+  { id: "barricade", x: 0, z: 40, w: 4, d: 1, h: 1.4, phase: "up" },
+]);
+
+export const CELESTIAL_SPAN: KillboxArena = {
+  id: "celestial-span", name: "Celestial Span", region: "Celestial Bridge · Nexus–Neon", size: "large",
+  blurb: "The Celestial Bridge at dusk, Nexus City at one end and Neon City at the other. Fight down the deck through the stranded traffic, or take the maintenance catwalks slung under its sides. When the middle span buckles, wreckage closes the deck and the catwalks are the only way across.",
+  site: { x: 2900, z: 1180 }, base: ARENA_ALTITUDE, look: "celestial-span",
+  roofs: CS_ROOFS, walks: CS_WALKS, cover: CS_COVER, ledges: CS_LEDGES, shifters: CS_SHIFTERS,
+  spawns: {
+    us: [[-14, 92], [-6, 90], [-2, 96], [6, 86], [-18, 84], [2, 84]],
+    them: [[14, -92], [6, -90], [2, -96], [-6, -86], [18, -84], [-2, -84]],
+  },
+  zones: [{ id: "A", dx: -24, dz: 0 }, { id: "B", dx: 0, dz: 0 }, { id: "C", dx: 24, dz: 0 }], objective: [0, 0],
+  killPlane: 9,
+  fracture: { name: "Span Collapse", brief: "The middle span buckles: wreckage rises right across the deck either side of the centre and the lane barricades go down. Only the catwalks cross until it settles.", first: 90, every: 150, length: 30, warn: 12, visibility: 0.8 },
+  modes: ["clash", "dominion", "freefall", "extraction", "ranked"],
+  convoy: [[0, 88], [0, 60], [-4, 40], [0, 20], [0, -20], [4, -40], [0, -60], [0, -88]],
+};
+
+export const ARENAS: Readonly<Record<ArenaId, KillboxArena>> = { "kaiju-complex": KAIJU_COMPLEX, "fracture-floor": FRACTURE_FLOOR, "killbox-prime": KILLBOX_PRIME, skydock: SKYDOCK, "neon-yard": NEON_YARD, "glass-spire": GLASS_SPIRE, riverfront: RIVERFRONT, "solara-outpost": SOLARA_OUTPOST, "frostveil-ring": FROSTVEIL_RING, "thalassia-dome": THALASSIA_DOME, "void-rift": VOID_RIFT, "foundry-row": FOUNDRY_ROW, sanctum: SANCTUM, "rig-nine": RIG_NINE, "celestial-span": CELESTIAL_SPAN };
 export const arenaById = (id: string | undefined): KillboxArena | undefined => (id && id in ARENAS ? ARENAS[id as ArenaId] : undefined);
 /** every arena a mode plays on, in rotation order; empty = it plays in the open world (Fracture Royale, the old duels) */
 /** Extraction's sites on an arena: the core drops in on the objective, and each team's pad is the middle of its spawns */

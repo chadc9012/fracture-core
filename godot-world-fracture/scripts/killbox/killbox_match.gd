@@ -15,6 +15,13 @@ extends RefCounted
 ##          it drops a shard where the fighter fell (`drop_shard`, the fallen fighter's team). A fighter of the other team who
 ##          reaches it within SHARD_PICK takes it and scores a point; a fighter of the shard's own team takes it to deny that
 ##          point. A shard nobody reaches fades after SHARD_LIFE. First to `target` shards. Fed `units` like Extraction.
+##   convoy Convoy (the PvP doc's payload escort, owner "next" Nov 28) — an armoured truck on the arena's route. Two halves of
+##          `halfTime`: your team escorts it in the first (along the route), the rivals in the second (the route reversed).
+##          It rolls while an attacker stands within CONVOY_RADIUS and no defender does (faster with more escorts), holds
+##          while contested or while the arena blocks it (`presence.truck_blocked`: the Span Collapse wreckage), and creeps
+##          back toward its last checkpoint (every third of the route) when left alone CONVOY_IDLE s. A half ends at the end
+##          of the route or the half's clock. `us` / `them` are the metres each side pushed; the further push wins, both
+##          to the end → the faster one. Kills do not score. Fed `units` like Extraction.
 ##   royale Fracture Royale — twenty squads of three on open ground inside a closing circle (pvp.ts ROYALE: five phases,
 ##          each held PHASE_HOLD then shrunk over PHASE_SHRINK toward FINAL_RADIUS; outside it the fracture burns
 ##          DAMAGE_PER_S by phase). No respawns. `alive` is the lobby: your eliminations take players out, the rest fall
@@ -35,6 +42,13 @@ const RESET_AFTER := 15.0
 ## Shard Harvest: how close you must come to take a shard, and how long one lies before it fades
 const SHARD_PICK := 1.8
 const SHARD_LIFE := 30.0
+## Convoy: the truck's reach, its speed with one escort (each more adds 20%, to three), how fast it creeps back when left
+## alone and after how long, the pause between the halves
+const CONVOY_RADIUS := 6.0
+const CONVOY_SPEED := 2.4
+const CONVOY_BACK := 0.6
+const CONVOY_IDLE := 6.0
+const HALF_PAUSE := 4.0
 ## Fracture Royale (pvp.ts ROYALE)
 const START_RADIUS := 230.0
 const FINAL_RADIUS := 18.0
@@ -82,6 +96,20 @@ var harvest_events: Array = []
 var player_taken := 0
 var player_denied := 0
 var _shard_id := 0
+## convoy: the route (your end → theirs, arena space), the half, which team pushes (1 us / 0 them), the truck's progress
+## along the attackers' route (m), its checkpoint, idle timer, state ("rolling" / "contested" / "stopped" / "blocked" /
+## "rolling back"), each side's push (m) and the time it took to reach the end (INF if it did not); `convoy_event` for the view
+var route: Array[Vector2] = []
+var half := 1
+var half_clock := 0.0
+var attackers := 1
+var progress := 0.0
+var checkpoint := 0.0
+var truck_idle := 0.0
+var truck_state := "stopped"
+var pushed := { 1: 0.0, 0: 0.0 }
+var finish := { 1: INF, 0: INF }
+var convoy_event := ""
 ## royale: the lobby still standing, the circle now, its phase, whether it is closing, the next squad's timer
 var alive := 0
 var radius := START_RADIUS
@@ -133,7 +161,7 @@ func score(team: int, by_player := false, who := "") -> void:
 		_ffa_totals()
 		_check()
 		return
-	if kind == "rounds" or kind == "extract" or kind == "harvest":
+	if kind == "rounds" or kind == "extract" or kind == "harvest" or kind == "convoy":
 		if by_player:
 			player_kills += 1
 		return   # rounds are won by wipes and objectives, Extraction by the core, Shard Harvest by shards, not kills
@@ -241,6 +269,8 @@ func tick(dt: float, presence: Dictionary = {}, alive_us := 1, alive_them := 1, 
 			_step_extract(dt, units)
 		"harvest":
 			_step_harvest(dt, units)
+		"convoy":
+			_step_convoy(dt, units, bool(presence.get("truck_blocked", false)))
 		"royale":
 			_step_royale(dt)
 	if time_limit() > 0.0 and clock >= time_limit():
@@ -468,6 +498,9 @@ func _check(timed := false) -> void:
 		winner = "draw"
 
 func clock_text() -> String:
+	if kind == "convoy":
+		var hl := maxf(0.0, half_time() - half_clock)
+		return "H%d  %d:%02d" % [half, int(hl / 60.0), int(fmod(hl, 60.0))]
 	if kind == "rounds":
 		var left := maxf(0.0, round_time() - round_clock)
 		return "R%d  %d:%02d" % [round, int(left / 60.0), int(fmod(left, 60.0))]
@@ -528,3 +561,132 @@ func harvest_text() -> String:
 		else:
 			theirs += 1
 	return "%d to take · %d to deny" % [theirs, ours]
+
+# --------------------------------------------------------------------------------------------- Convoy
+
+func half_time() -> float:
+	return float(mode.get("halfTime", 210))
+
+## the route as given (your end → theirs); the second half runs it the other way
+func set_route(points: Array) -> void:
+	route.clear()
+	for p in points:
+		route.append(Vector2(float(p[0]), float(p[1])))
+
+func route_length() -> float:
+	var n := 0.0
+	for i in route.size() - 1:
+		n += route[i].distance_to(route[i + 1])
+	return n
+
+## the route the pushing team drives: yours as given, theirs reversed
+func _leg() -> Array[Vector2]:
+	if attackers == 1:
+		return route
+	var r: Array[Vector2] = route.duplicate()
+	r.reverse()
+	return r
+
+## where the truck stands, and the way it faces (unit vector)
+func truck_at() -> Vector2:
+	return _along(progress)[0]
+
+func truck_dir() -> Vector2:
+	return _along(progress)[1]
+
+func _along(d: float) -> Array:
+	var leg := _leg()
+	if leg.size() < 2:
+		return [Vector2.ZERO, Vector2(0, -1)]
+	var left := d
+	for i in leg.size() - 1:
+		var seg := leg[i].distance_to(leg[i + 1])
+		if left <= seg or i == leg.size() - 2:
+			var dir := (leg[i + 1] - leg[i]).normalized()
+			return [leg[i] + dir * minf(left, seg), dir]
+		left -= seg
+	return [leg[leg.size() - 1], Vector2(0, -1)]
+
+func _step_convoy(dt: float, units: Array, blocked: bool) -> void:
+	if round_over > 0.0:
+		round_over = maxf(0.0, round_over - dt)
+		return
+	half_clock += dt
+	var at := truck_at()
+	var esc := 0
+	var dfd := 0
+	for u in units:
+		if not bool(u.get("alive", true)):
+			continue
+		if Vector2(float(u.x), float(u.z)).distance_to(at) <= CONVOY_RADIUS:
+			if int(u.team) == attackers:
+				esc += 1
+			else:
+				dfd += 1
+	var total := route_length()
+	if blocked:
+		truck_state = "blocked"
+	elif esc > 0 and dfd > 0:
+		truck_state = "contested"
+		truck_idle = 0.0
+	elif esc > 0:
+		truck_state = "rolling"
+		truck_idle = 0.0
+		progress = minf(total, progress + CONVOY_SPEED * (1.0 + 0.2 * (mini(esc, 3) - 1)) * dt)
+		var third := total / 3.0
+		var reached := floorf(progress / third + 1e-4) * third
+		if reached > checkpoint + 1e-3 and progress < total:
+			checkpoint = reached
+			convoy_event = "Checkpoint reached" if attackers == 1 else "They reached a checkpoint"
+	else:
+		truck_idle += dt
+		truck_state = "stopped"
+		if truck_idle > CONVOY_IDLE and progress > checkpoint:
+			truck_state = "rolling back"
+			progress = maxf(checkpoint, progress - CONVOY_BACK * dt)
+	pushed[attackers] = maxf(float(pushed[attackers]), progress)
+	us = int(floor(float(pushed[1])))
+	them = int(floor(float(pushed[0])))
+	if progress >= total - 0.01:
+		finish[attackers] = half_clock
+		_end_half("The convoy made it through" if attackers == 1 else "Their convoy made it through")
+		return
+	# the second half is decided early once the pushers go further than the first half's push (and it did not finish)
+	if half == 2 and is_inf(float(finish[1 - attackers])) and float(pushed[attackers]) > float(pushed[1 - attackers]) + 0.01:
+		_end_convoy()
+		return
+	if half_clock >= half_time():
+		_end_half("Time — the convoy stopped at %d m" % int(progress))
+
+func _end_half(why: String) -> void:
+	reason = why
+	convoy_event = why
+	if half == 1:
+		half = 2
+		attackers = 1 - attackers
+		half_clock = 0.0
+		progress = 0.0
+		checkpoint = 0.0
+		truck_idle = 0.0
+		truck_state = "stopped"
+		round_over = HALF_PAUSE
+		round_reset = true
+		return
+	_end_convoy()
+
+func _end_convoy() -> void:
+	over = true
+	var a := float(pushed[1])
+	var b := float(pushed[0])
+	if absf(a - b) > 0.01:
+		winner = "us" if a > b else "them"
+	elif float(finish[1]) != float(finish[0]):
+		winner = "us" if float(finish[1]) < float(finish[0]) else "them"
+	else:
+		winner = "draw"
+	reason = "Pushed %d m to their %d m" % [int(a), int(b)]
+
+## the HUD line for Convoy
+func convoy_text() -> String:
+	var role := "ESCORT" if attackers == 1 else "STOP IT"
+	return "%s · %d / %d m · %s" % [role, int(progress), int(route_length()), truck_state.to_upper()]

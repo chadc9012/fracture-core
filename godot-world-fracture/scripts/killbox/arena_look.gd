@@ -20,6 +20,8 @@ const SCENES := {
 	"foundry": { "kind": "town", "day": true, "ledge": "facade", "ground_y": 20.0, "ground": Color(0.3, 0.28, 0.26), "sun": Color(1.0, 0.94, 0.84), "sun_e": 1.2, "amb": Color(0.6, 0.64, 0.72), "amb_e": 0.7, "stars": 0.0 },
 	"sanctum": { "kind": "spires", "ground_y": 20.0, "ground": Color(0.24, 0.21, 0.26), "sun": Color(1.0, 0.72, 0.5), "sun_e": 1.1, "amb": Color(0.42, 0.34, 0.5), "amb_e": 1.1, "stars": 0.7 },
 	"rig": { "kind": "ocean", "day": true, "ledge": "ribbed", "legs": true, "water": true, "ground": Color(0.03, 0.07, 0.1), "sun": Color(1.0, 0.62, 0.38), "sun_e": 1.2, "amb": Color(0.5, 0.36, 0.38), "amb_e": 1.0, "stars": 0.25 },
+	# the Celestial Bridge at dusk over the strait: Nexus City's towers off the north end, Neon City's off the south
+	"celestial-span": { "kind": "city", "far": true, "water": true, "ground": Color(0.03, 0.07, 0.12), "sun": Color(1.0, 0.62, 0.42), "sun_e": 1.0, "amb": Color(0.34, 0.26, 0.46), "amb_e": 1.15, "stars": 0.35 },
 	"void-rift": { "kind": "void", "ground": Color(0.02, 0.0, 0.04), "sun": Color(0.7, 0.5, 1.0), "sun_e": 0.8, "amb": Color(0.28, 0.14, 0.42), "amb_e": 1.3, "stars": 1.0 },
 }
 
@@ -38,6 +40,7 @@ const ORBS := {
 	"foundry": [Vector3(0.5, 0.62, -0.6), Color(3.0, 2.8, 2.3), 0.04, 0.0],
 	"sanctum": [Vector3(-0.25, 0.3, -0.92), Color(1.0, 0.82, 0.5), 0.14, 1.0],
 	"rig": [Vector3(0.15, 0.09, -0.98), Color(3.0, 1.5, 0.6), 0.075, 0.0],
+	"celestial-span": [Vector3(-0.95, 0.08, -0.25), Color(3.0, 1.6, 0.8), 0.07, 0.0],
 }
 
 static func scene(look_id: String) -> Dictionary:
@@ -646,6 +649,43 @@ static func _set_piece(world: Node3D, look_id: String, look: Dictionary, c: Vect
 				_part(world, _cyl(13.0, hh, 5.0), p2 + Vector3(0, hh * 0.5, 0), facade(look, 0.6, 1.5))
 				_part(world, _cyl(0.5, 40.0, 0.1), p2 + Vector3(0, hh + 20.0, 0), flat(t0, 0.4, 0.0, 5.0))
 				_torus(world, p2 + Vector3(0, hh - 2.0, 0), 6.5, 0.7, Vector3.ZERO, flat(t0, 0.4, 0.0, 5.0))
+		"celestial-span":
+			# the rest of the Celestial Bridge: the deck runs on to both shores on piers, two suspension towers rise from the
+			# pylons with lit cables fanning down to the deck, and the piers stand in the water far below
+			var steel2 := flat(Color(0.16, 0.17, 0.2), 0.55, 0.6)
+			var conc := flat(Color(0.32, 0.31, 0.33), 0.9)
+			for sgn3: float in [-1.0, 1.0]:
+				# the approach spans beyond each plaza, out to the city
+				_part(world, _b(Vector3(28.0, 2.5, 300.0)), Vector3(o.x, 18.6, o.z + sgn3 * 252.0), conc)
+				for k7 in 6:
+					var pz := o.z + sgn3 * (115.0 + k7 * 46.0)
+					_part(world, _b(Vector3(10.0, 22.0, 6.0)), Vector3(o.x, 6.0, pz), conc)
+				# a suspension tower over each pair of pylons: two legs, a crossbeam, a beacon
+				var tz := o.z + sgn3 * 45.0
+				for lx: float in [-12.0, 12.0]:
+					_part(world, _b(Vector3(2.4, 66.0, 2.4)), Vector3(o.x + lx, 53.0, tz), steel2)
+					_part(world, _b(Vector3(4.0, 22.0, 4.0)), Vector3(o.x + lx, 8.0, tz), conc)
+				for cy: float in [62.0, 84.0]:
+					_part(world, _b(Vector3(26.0, 2.2, 2.2)), Vector3(o.x, cy, tz), steel2)
+				_part(world, _b(Vector3(1.2, 1.2, 1.2)), Vector3(o.x, 87.0, tz), flat(Color(1.0, 0.15, 0.1), 0.5, 0.0, 6.0))
+				# the cables: from the tower top down to the deck edges, fanning both ways along the span
+				var lit: Color = t0 if sgn3 > 0.0 else t1
+				for lx2: float in [-12.0, 12.0]:
+					for k8 in 7:
+						for dirz: float in [-1.0, 1.0]:
+							var top2 := Vector3(o.x + lx2, 84.0 - k8 * 2.5, tz)
+							var foot2 := Vector3(o.x + lx2 * 1.12, 21.0, tz + dirz * (8.0 + k8 * 5.5))
+							var cab := _part(world, _b(Vector3(0.18, top2.distance_to(foot2), 0.18)), (top2 + foot2) * 0.5, flat(lit, 0.4, 0.0, 2.2))
+							cab.rotation.x = -atan2(foot2.z - top2.z, top2.y - foot2.y)
+			# lamp posts down both edges of the deck
+			var lamps: Array = []
+			var heads: Array = []
+			for lz3 in range(-76, 77, 16):
+				for lx3: float in [-13.4, 13.4]:
+					lamps.append(Transform3D(Basis.IDENTITY.scaled(Vector3(0.2, 7.0, 0.2)), Vector3(o.x + lx3, 23.5, o.z + lz3)))
+					heads.append(Transform3D(Basis.IDENTITY.scaled(Vector3(0.9, 0.3, 0.5)), Vector3(o.x + lx3 * 0.95, 27.0, o.z + lz3)))
+			_mm(world, BoxMesh.new(), steel2, lamps)
+			_mm(world, BoxMesh.new(), flat(Color(1.0, 0.85, 0.6), 0.4, 0.0, 4.0), heads)
 		"riverfront":
 			# the bridge across the water, cables lit
 			var dark := flat(Color(0.1, 0.1, 0.13), 0.6, 0.5)
