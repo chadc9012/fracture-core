@@ -45,6 +45,11 @@ const CRAFT := {
 	"starliner-shuttle": { "name": "Starliner Shuttle", "kind": "JET", "poi": "nexus-airport", "length": 37.0, "model": "craft/starliner-shuttle.glb" },
 	"corsair-speedboat": { "name": "Corsair Speedboat", "kind": "BOAT", "poi": "seaport:nexus", "length": 12.0, "model": "craft/corsair-speedboat.glb" },
 	"leviathan-yacht": { "name": "Leviathan Yacht", "kind": "BOAT", "poi": "seaport:nexus", "length": 45.0, "model": "craft/leviathan-yacht.glb" },
+	# the owner's super mega yachts (Nov 24 "make super mega yachts", "i like all 4"): Meshy, Ultra 2K, 80k triangles
+	"aurora-megayacht": { "name": "Aurora Megayacht", "kind": "BOAT", "poi": "seaport:nexus", "length": 70.0, "model": "craft/aurora-megayacht.glb" },
+	"tempest-megayacht": { "name": "Tempest Megayacht", "kind": "BOAT", "poi": "seaport:nexus", "length": 70.0, "model": "craft/tempest-megayacht.glb" },
+	"solstice-megayacht": { "name": "Solstice Megayacht", "kind": "BOAT", "poi": "seaport:nexus", "length": 75.0, "model": "craft/solstice-megayacht.glb" },
+	"obsidian-megayacht": { "name": "Obsidian Megayacht", "kind": "BOAT", "poi": "seaport:nexus", "length": 75.0, "model": "craft/obsidian-megayacht.glb" },
 	"abyssal-carrier": { "name": "Abyssal Carrier", "kind": "BOAT", "poi": "seaport:nexus", "length": 60.0, "model": "craft/abyssal-carrier.glb" },
 	"deepfin-explorer": { "name": "Deepfin Explorer", "kind": "SUB", "poi": "seaport:nexus", "length": 10.0, "model": "craft/deepfin-explorer.glb" },
 }

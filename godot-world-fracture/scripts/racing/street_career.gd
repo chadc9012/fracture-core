@@ -51,6 +51,20 @@ const EVENTS := {
 	"nexus-grand-prix": { "name": "Nexus Supercar Championship", "city": "nexus", "at": -60.0, "tier": 4, "legal": true,
 		"kind": "loop", "z_hi": 1660.0, "z_lo": -1660.0, "laps": 4, "rivals": ["K. Voss", "Mara Lin", "D. Okafor"], "skill": 0.96,
 		"prize": [10000, 5000, 2500, 800], "rep": [1500, 800, 450, 150] },
+	# Need for Speed Underground 2's other disciplines (owner, Nov 28): a drag down the avenue (you shift the gears), Street X
+	# (a short, tight loop with the full pack, four laps) and an outrun (one rival on the open line: get 300 m clear)
+	"neon-drag": { "name": "Underpass Drag", "city": "neon", "at": 100.0, "tier": 1, "legal": false, "heat": 1,
+		"kind": "drag", "z0": 100.0, "z1": -700.0, "rivals": ["Kilo"], "skill": 0.92,
+		"prize": [1200, 400], "rep": [200, 60] },
+	"neon-streetx": { "name": "Street X: Neon Hairpins", "city": "neon", "at": 125.0, "tier": 2, "legal": true,
+		"kind": "streetx", "z_hi": 260.0, "z_lo": -260.0, "laps": 4, "rivals": ["Ryu", "Sable", "Vex"], "skill": 0.88,
+		"prize": [2600, 1300, 600, 200], "rep": [340, 190, 110, 40] },
+	"neon-outrun": { "name": "Outrun: the Ghost Line", "city": "neon", "at": -85.0, "tier": 2, "legal": false, "heat": 1,
+		"kind": "outrun", "z_hi": 1640.0, "z_lo": -1640.0, "laps": 2, "rivals": ["Nightjar"], "skill": 0.9,
+		"prize": [2200, 300], "rep": [300, 40] },
+	"nexus-quarter": { "name": "Quarter-Mile Classic", "city": "nexus", "at": 100.0, "tier": 0, "legal": true,
+		"kind": "drag", "z0": 100.0, "z1": -302.0, "rivals": ["Mara Lin"], "skill": 0.86,
+		"prize": [700, 250], "rep": [110, 40] },
 	"coast-boardwalk": { "name": "Boardwalk Sprint", "city": "coast", "at": 60.0, "tier": 0, "legal": false, "heat": 1,
 		"kind": "sprint", "z0": 60.0, "z1": 1640.0, "rivals": ["Marlin", "Juno"], "skill": 0.8,
 		"prize": [650, 320, 140], "rep": [110, 65, 35] },
@@ -58,6 +72,55 @@ const EVENTS := {
 		"kind": "loop", "z_hi": 1640.0, "z_lo": -1640.0, "laps": 2, "rivals": ["Marlin", "Juno", "Reef"], "skill": 0.86,
 		"prize": [1600, 800, 400, 150], "rep": [240, 140, 80, 30] },
 }
+
+## sponsors, as NFSU2 signs you as your reputation grows: a contract asks for so many wins, and pays a bonus when they're
+## in. One contract at a time; the next sponsor up the ladder signs you when the last one is done.
+const SPONSORS := [
+	{ "id": "volt-energy", "name": "Volt Energy Drink", "tier": 1, "wins": 3, "bonus": 2500, "rep": 250 },
+	{ "id": "neonwerks", "name": "NeonWerks Lighting", "tier": 2, "wins": 4, "bonus": 6000, "rep": 450 },
+	{ "id": "hexa-tyres", "name": "Hexa Tyres", "tier": 3, "wins": 5, "bonus": 12000, "rep": 800 },
+	{ "id": "fracture-motorsport", "name": "Fracture Motorsport", "tier": 4, "wins": 6, "bonus": 25000, "rep": 1500 },
+]
+var sponsor := ""          # the contract you're on ("" none)
+var sponsor_wins := 0
+var sponsors_done: Array = []
+
+static func sponsor_def(id: String) -> Dictionary:
+	for s in SPONSORS:
+		if String(s.id) == id:
+			return s
+	return {}
+
+## sign the next sponsor if you're free and have the reputation: the contract's name, or ""
+func sign_next() -> String:
+	if sponsor != "":
+		return ""
+	for s in SPONSORS:
+		if not sponsors_done.has(String(s.id)) and tier() >= int(s.tier):
+			sponsor = String(s.id)
+			sponsor_wins = 0
+			return String(s.name)
+	return ""
+
+## a race won counts toward the contract: {done: bool, name, bonus, rep, left}
+func sponsor_win() -> Dictionary:
+	if sponsor == "":
+		return {}
+	var s := sponsor_def(sponsor)
+	sponsor_wins += 1
+	if sponsor_wins >= int(s.wins):
+		sponsors_done.append(sponsor)
+		sponsor = ""
+		sponsor_wins = 0
+		rep += int(s.rep)
+		return { "done": true, "name": String(s.name), "bonus": int(s.bonus), "rep": int(s.rep), "left": 0 }
+	return { "done": false, "name": String(s.name), "bonus": 0, "rep": 0, "left": int(s.wins) - sponsor_wins }
+
+func sponsor_line() -> String:
+	if sponsor == "":
+		return ""
+	var s := sponsor_def(sponsor)
+	return "%s · %d / %d wins" % [String(s.name).to_upper(), sponsor_wins, int(s.wins)]
 
 ## where it saves (tests point it elsewhere)
 var path := SAVE_PATH
@@ -142,7 +205,8 @@ func escaped(level: int) -> int:
 	return got
 
 func to_dict() -> Dictionary:
-	return { "rep": rep, "wins": wins, "races": races, "busts": busts, "escapes": escapes, "best": best }
+	return { "rep": rep, "wins": wins, "races": races, "busts": busts, "escapes": escapes, "best": best,
+		"sponsor": sponsor, "sponsor_wins": sponsor_wins, "sponsors_done": sponsors_done }
 
 func from_dict(d: Dictionary) -> void:
 	rep = maxi(0, int(d.get("rep", 0)))
@@ -152,6 +216,10 @@ func from_dict(d: Dictionary) -> void:
 	escapes = int(d.get("escapes", 0))
 	var b: Variant = d.get("best", {})
 	best = b if b is Dictionary else {}
+	sponsor = String(d.get("sponsor", ""))
+	sponsor_wins = int(d.get("sponsor_wins", 0))
+	var sd: Variant = d.get("sponsors_done", [])
+	sponsors_done = sd if sd is Array else []
 
 func save() -> void:
 	var f := FileAccess.open(path, FileAccess.WRITE)

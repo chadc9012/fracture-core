@@ -36,6 +36,13 @@ const SHOWROOM := [
 	{ "id": "venom-rs", "name": "Venom RS", "cat": "super", "cls": "super", "price": 18000, "model": "res://models/fleet/showroom/venom-rs.glb", "stats": { "speed": 90, "accel": 88, "handling": 80, "armor": 14 } },
 	{ "id": "hyperion-x", "name": "Hyperion X", "cat": "super", "cls": "super", "price": 17000, "model": "res://models/fleet/showroom/hyperion-x.glb", "stats": { "speed": 89, "accel": 87, "handling": 81, "armor": 14 } },
 	{ "id": "crimson-z", "name": "Crimson Z", "cat": "sports", "cls": "street", "price": 8500, "model": "res://models/fleet/armored-muscle.glb", "stats": { "speed": 80, "accel": 78, "handling": 80, "armor": 18 } },
+	# the underground tuners (owner, Nov 28: racing "like NFS Underground 2 … and cars"): made in Meshy from four concept
+	# renders (Nano Banana Pro) at Ultra 2K, decimated to 80k triangles, 2K textures through the pixelation gate. Only
+	# yours by buying them, and the crews' cars on the street circuits (race_view / street_life RIVAL_FILES)
+	{ "id": "kaiju-gt", "name": "Kaiju GT Widebody", "cat": "underground", "cls": "street", "price": 9500, "model": "res://models/fleet/kaiju-gt.glb", "stats": { "speed": 84, "accel": 82, "handling": 78, "armor": 16 } },
+	{ "id": "nightfall-gt", "name": "Nightfall GT", "cat": "underground", "cls": "street", "price": 8800, "model": "res://models/fleet/nightfall-gt.glb", "stats": { "speed": 82, "accel": 78, "handling": 80, "armor": 18 } },
+	{ "id": "phantom-fastback", "name": "Phantom Fastback", "cat": "underground", "cls": "muscle", "price": 8200, "model": "res://models/fleet/phantom-fastback.glb", "stats": { "speed": 86, "accel": 84, "handling": 62, "armor": 24 } },
+	{ "id": "volt-hatch", "name": "Volt Hatch", "cat": "underground", "cls": "street", "price": 5200, "model": "res://models/fleet/volt-hatch.glb", "stats": { "speed": 70, "accel": 76, "handling": 82, "armor": 18 } },
 	{ "id": "nightshade", "name": "Nightshade", "cat": "tuner", "cls": "street", "price": 4600, "model": "res://models/fleet/showroom/nightshade.glb", "stats": { "speed": 62, "accel": 64, "handling": 64, "armor": 26 } },
 	{ "id": "civic-rover", "name": "Civic Rover", "cat": "luxury", "cls": "street", "price": 3200, "model": "res://models/fleet/luxury-sedan.glb", "stats": { "speed": 60, "accel": 56, "handling": 60, "armor": 22 } },
 	{ "id": "atlas-overland", "name": "Atlas Overland", "cat": "suv", "cls": "offroad", "price": 5600, "model": "res://models/fleet/showroom/atlas-overland.glb", "stats": { "speed": 56, "accel": 52, "handling": 50, "armor": 44 } },
@@ -66,7 +73,7 @@ const SHOWROOM := [
 ## showroom rows in order: id, label, whether its cars also drive / park on the street
 const SHOWROOM_CATS := [
 	["hyper", "HYPERCARS", false], ["super", "SUPERCARS", false], ["sports", "SPORTS", false],
-	["tuner", "TUNERS", true], ["suv", "SUVs", true], ["offroad", "OFF-ROAD", true], ["luxury", "LUXURY", true],
+	["underground", "UNDERGROUND", false], ["tuner", "TUNERS", true], ["suv", "SUVs", true], ["offroad", "OFF-ROAD", true], ["luxury", "LUXURY", true],
 	["bike", "BIKES", false], ["truck", "TRUCKS", true], ["van", "VANS", true],
 	["heavy", "HEAVY", false], ["military", "MILITARY", false],
 ]
@@ -112,9 +119,9 @@ static func id_for_model(path: String) -> String:
 ## `rep`: reputation needed to deal with it at all; `accent`: its neon.
 const SHOPS := [
 	{ "id": "nexus-customs", "name": "Nexus Customs", "city": "Nexus City", "blurb": "Everyday repairs, body kits, paint and wheels.", "slots": ["front", "rear", "skirts", "fenders", "spoiler", "aero", "hood", "exhaust", "wheels", "tyres", "brakes", "decals", "interior", "paint", "finish", "tint"], "mult": 1.0, "rep": 0, "accent": "#3fd0ff", "repairs": true },
-	{ "id": "neon-performance", "name": "Neon Performance", "city": "Neon City", "blurb": "Racing upgrades, exotic body kits and lighting.", "slots": ["front", "rear", "skirts", "fenders", "spoiler", "aero", "exhaust", "wheels", "engine", "turbo", "gearbox", "brakes", "suspension", "tyres", "nitrous", "electronics", "underglow", "decals", "interior", "paint", "finish"], "mult": 1.15, "rep": 1, "accent": "#ff3fb4", "repairs": true },
+	{ "id": "neon-performance", "name": "Neon Performance", "city": "Neon City", "blurb": "Racing upgrades, exotic body kits and lighting.", "slots": ["front", "rear", "skirts", "fenders", "spoiler", "aero", "exhaust", "wheels", "engine", "turbo", "gearbox", "brakes", "suspension", "tyres", "nitrous", "electronics", "underglow", "vinyl", "tint", "decals", "interior", "paint", "finish"], "mult": 1.15, "rep": 1, "accent": "#ff3fb4", "repairs": true },
 	{ "id": "ironworks", "name": "Ironworks Garage", "city": "The Wastelands", "blurb": "Off-road gear, armour and reinforced parts.", "slots": ["bullbar", "roof", "armor", "glass", "suspension", "tyres", "wheels", "paint", "finish"], "mult": 0.95, "rep": 1, "accent": "#ff9a2e", "repairs": true },
-	{ "id": "sunset-kustoms", "name": "Sunset Kustoms", "city": "Coastline", "blurb": "Candy paint, chrome wheels and low stance.", "slots": ["front", "rear", "skirts", "spoiler", "wheels", "suspension", "underglow", "tint", "decals", "interior", "paint", "finish"], "mult": 1.05, "rep": 0, "accent": "#ffb347", "repairs": true },
+	{ "id": "sunset-kustoms", "name": "Sunset Kustoms", "city": "Coastline", "blurb": "Candy paint, chrome wheels and low stance.", "slots": ["front", "rear", "skirts", "spoiler", "wheels", "suspension", "underglow", "tint", "vinyl", "decals", "interior", "paint", "finish"], "mult": 1.05, "rep": 0, "accent": "#ffb347", "repairs": true },
 	{ "id": "fracture-dynamics", "name": "Fracture Dynamics", "city": "Aegis Spire", "blurb": "Advanced futuristic modifications.", "slots": ["fracture", "shield", "engine", "underglow", "finish"], "mult": 1.35, "rep": 2, "accent": "#9f6bff", "repairs": false },
 ]
 
@@ -128,7 +135,7 @@ const SLOTS := {
 	"brakes": ["PERFORMANCE", "Brakes"], "suspension": ["PERFORMANCE", "Suspension"],
 	"armor": ["ARMOUR", "Body armour"], "glass": ["ARMOUR", "Bulletproof glass"],
 	"aero": ["BODY KIT", "Aero package"], "nitrous": ["PERFORMANCE", "Nitrous"], "electronics": ["PERFORMANCE", "Electronics"],
-	"decals": ["DECALS", "Decals and livery"], "interior": ["INTERIOR", "Interior"],
+	"decals": ["DECALS", "Decals and livery"], "vinyl": ["DECALS", "Vinyls"], "interior": ["INTERIOR", "Interior"],
 	"underglow": ["LIGHTS", "Underglow"], "tint": ["LIGHTS", "Window tint"],
 	"fracture": ["FRACTURE MODS", "Fracture core"], "shield": ["FRACTURE MODS", "Shield emitter"],
 	"paint": ["PAINT", "Colour"], "finish": ["PAINT", "Finish"],
@@ -183,6 +190,18 @@ const PARTS := [
 	{ "id": "glow-cyan", "slot": "underglow", "name": "Cyan underglow", "price": 700, "fits": ALL, "stats": {}, "look": { "kind": "underglow", "color": "#30e3ff" } },
 	{ "id": "glow-magenta", "slot": "underglow", "name": "Magenta underglow", "price": 700, "fits": ALL, "stats": {}, "look": { "kind": "underglow", "color": "#ff2fb0" } },
 	{ "id": "glow-violet", "slot": "underglow", "name": "Fracture violet underglow", "price": 900, "fits": ALL, "stats": {}, "look": { "kind": "underglow", "color": "#9c5bff" } },
+	# NFSU2's vinyls, underglow colours and tints (owner, Nov 28): vinyls are painted on the body by a shader
+	# (garage_kit.gd _vinyl, in the decal colour), so they lie on any model, the Meshy cars' baked paint included
+	{ "id": "vinyl-flames", "slot": "vinyl", "name": "Flame tongues", "price": 1400, "fits": ALL, "stats": {}, "look": { "kind": "vinyl", "style": "flames" } },
+	{ "id": "vinyl-tribal", "slot": "vinyl", "name": "Tribal blades", "price": 1600, "fits": ALL, "stats": {}, "look": { "kind": "vinyl", "style": "tribal" } },
+	{ "id": "vinyl-zigzag", "slot": "vinyl", "name": "Lightning zigzag", "price": 1200, "fits": ALL, "stats": {}, "look": { "kind": "vinyl", "style": "zigzag" } },
+	{ "id": "vinyl-splash", "slot": "vinyl", "name": "Paint splash", "price": 1800, "fits": ALL, "stats": {}, "look": { "kind": "vinyl", "style": "splash" } },
+	{ "id": "vinyl-stripe", "slot": "vinyl", "name": "Twin side stripes", "price": 900, "fits": ALL, "stats": {}, "look": { "kind": "vinyl", "style": "stripe" } },
+	{ "id": "glow-green", "slot": "underglow", "name": "Toxic green underglow", "price": 700, "fits": ALL, "stats": {}, "look": { "kind": "underglow", "color": "#39ff6a" } },
+	{ "id": "glow-orange", "slot": "underglow", "name": "Sunset orange underglow", "price": 700, "fits": ALL, "stats": {}, "look": { "kind": "underglow", "color": "#ff8a1f" } },
+	{ "id": "glow-red", "slot": "underglow", "name": "Red underglow", "price": 700, "fits": ALL, "stats": {}, "look": { "kind": "underglow", "color": "#ff2a3a" } },
+	{ "id": "tint-smoke", "slot": "tint", "name": "Smoke tint", "price": 350, "fits": CARS, "stats": {}, "look": { "kind": "glass", "color": "#2a2e33" } },
+	{ "id": "tint-blue", "slot": "tint", "name": "Mirror blue tint", "price": 650, "fits": CARS, "stats": {}, "look": { "kind": "glass", "color": "#14304f" } },
 	{ "id": "tint-dark", "slot": "tint", "name": "Limo tint", "price": 500, "fits": CARS, "stats": {}, "look": { "kind": "glass", "color": "#0b0d10" } },
 	# from the owner's garage file (Nov 11): the drive-changing ones carry `tune` — nos (nitrous: bigger = longer, harder
 	# boost), slide (the car lets its tail out: drift parts), grip (sticks harder through corners: slicks), launch (a
@@ -225,6 +244,7 @@ const FINISHES := [
 	{ "id": "finish-metallic", "name": "Metallic", "price": 800, "metal": 0.75, "rough": 0.28, "coat": 1.0 },
 	{ "id": "finish-matte", "name": "Matte", "price": 1200, "metal": 0.05, "rough": 0.85, "coat": 0.0 },
 	{ "id": "finish-pearl", "name": "Pearlescent", "price": 2400, "metal": 0.55, "rough": 0.18, "coat": 1.0, "rep": 1 },
+	{ "id": "finish-candy", "name": "Candy", "price": 3200, "metal": 0.6, "rough": 0.1, "coat": 1.0, "rep": 1 },
 	{ "id": "finish-chrome", "name": "Chrome", "price": 9000, "metal": 1.0, "rough": 0.05, "coat": 0.4, "rep": 2 },
 ]
 ## one-tap body-kit presets (owner's Nexus Customs sheets: Street, Racing and Widebody kits); the order takes every piece that

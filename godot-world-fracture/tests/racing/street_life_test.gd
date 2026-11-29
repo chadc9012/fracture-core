@@ -50,9 +50,23 @@ func _run() -> void:
 	c.finish("neon-backstreet", 1)
 	var g3: Dictionary = c.finish("neon-backstreet", 2)
 	ok(String(g3.tier_up) == "ROOKIE" and c.unlocked("neon-midnight"), "climbing a rung says so and opens its races (%d rep)" % c.rep)
+	# ---- sponsors (Nov 28): ROOKIE signs the first contract, its wins pay the bonus, the next signs after
+	var s := Career.new()
+	s.path = TEST_SAVE
+	ok(s.sign_next() == "", "no sponsor for an unknown")
+	s.rep = 300
+	ok(s.sign_next() == "Volt Energy Drink" and s.sponsor_line().contains("0 / 3"), "a ROOKIE is signed by the first sponsor")
+	s.sponsor_win()
+	s.sponsor_win()
+	var sw: Dictionary = s.sponsor_win()
+	ok(bool(sw.done) and int(sw.bonus) == 2500 and s.sponsor == "" and s.sponsors_done.has("volt-energy"), "three wins close the contract and pay its bonus")
+	ok(s.sign_next() == "", "the next sponsor wants a higher rung")
+	var round: Dictionary = Career.new().to_dict()
+	ok(round.has("sponsor") and round.has("sponsors_done"), "the contract saves with the career")
+	ok(String(Career.event("neon-drag").kind) == "drag" and String(Career.event("neon-streetx").kind) == "streetx" and String(Career.event("neon-outrun").kind) == "outrun", "the drag, Street X and outrun meets exist")
 	var b: Dictionary = c.busted(2, 300)
 	ok(int(b.fine) == 300 and int(b.rep) == 160, "a bust fines (no more than you hold) and costs reputation")
-	ok(Career.events_for("neon").size() == 5 and Career.events_for("nexus").size() == 4, "Neon City holds the underground, Nexus the sanctioned")
+	ok(Career.events_for("neon").size() == 8 and Career.events_for("nexus").size() == 5, "Neon City holds the underground, Nexus the sanctioned (with the drag, Street X and outrun since Nov 28)")
 	var legal_police := false
 	for id in Career.EVENTS:
 		if bool(Career.EVENTS[id].legal) and Career.EVENTS[id].has("heat"):
@@ -134,7 +148,7 @@ func _run() -> void:
 	await frames(10)
 	var st = main.street
 	var life = st.life if st else null
-	ok(life != null and life.markers.size() == 5, "five meets stand on Neon City's avenue")
+	ok(life != null and life.markers.size() == 8, "eight meets stand on Neon City's avenue")
 	if life == null:
 		_done()
 		return
