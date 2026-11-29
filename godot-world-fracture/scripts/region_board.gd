@@ -46,6 +46,9 @@ static func build(r: Node) -> void:
 			_shattered(r, rng)
 		"azure-isles":
 			_azure(r, rng)
+	# the frontier landforms (owner, Nov 28: "terrain like Shangri-la frontier"; frontier_land.gd — loaded here, not
+	# preloaded: it preloads this script for the shared pieces)
+	load("res://scripts/frontier_land.gd").build(r, rng)
 	# a crag with a lookout on its cap where the map has one (scripts/city/overlook.gd SPOTS: the Nexus Highlands)
 	if not Overlook.spot_for(String(r.map_id)).is_empty():
 		_overlook(r, rng)
