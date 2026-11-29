@@ -1000,6 +1000,8 @@ func _build_buildings() -> void:
 		var yaw: float = bd[4]
 		var use: String = bd[5]
 		var hgt := _bh(bd)
+		if _city_building(p, hx, hz, yaw, use, hgt):
+			continue   # a real building stands on the footprint (the realistic modern city, Nov 29)
 		var c := cos(yaw)
 		var s := sin(yaw)
 		var corners: Array[Vector2] = []
@@ -1081,8 +1083,8 @@ func _build_buildings() -> void:
 		var cols := [Color(0.2, 0.9, 1.0), Color(1.0, 0.18, 0.66), Color(0.7, 0.4, 1.0), Color(1.0, 0.8, 0.3)]
 		var i := 0
 		for bd in m.buildings:
-			if _bh(bd) < 40.0:
-				continue
+			if _bh(bd) < 40.0 or _city_eligible(float(bd[2]), float(bd[3]), String(bd[5]), _bh(bd)):
+				continue   # (a real building there wears its own facade)
 			var p := _loc(bd[0], bd[1])
 			var top := _h(p.x, p.y) + _bh(bd)
 			var y := top - 6.0 - (i % 3) * 9.0
@@ -1418,6 +1420,104 @@ func _pitched(use: String, hgt: float, hx: float, hz: float) -> bool:
 
 ## the half-timbered towns: building3d.gdshader `town` facades, tiled roofs with eaves
 const TOWN_MAPS := ["old-harrow", "goldenreach"]
+
+## the realistic modern city across the regions (owner, Nov 29: "Add more of these buildings across game"): every
+## city-use footprint (apartments, shops, malls, offices, civic, schools, venues) outside the half-timbered towns and the
+## scrap outposts takes one of the eight Meshy buildings, picked by its height and scaled to sit inside its footprint
+## (never taller than the map's height for it). Houses, industry, garages, transport and domes stay as they were.
+## Near: the 60k model; past CITY_LOD_M its 8k LOD in the same textures. At night the street's facade shader lights
+## the windows.
+const CITY_USES := ["apartment", "store", "mall", "office", "civic", "school", "entertainment"]
+const CITY_LOD_M := 70.0
+const CITY_BY_HEIGHT := [
+	[24.0, ["city-brick-corner", "city-glass-shops"]],
+	[34.0, ["city-limestone-mid", "city-brick-corner"]],
+	[50.0, ["city-artdeco", "city-hq-glass"]],
+	[72.0, ["city-res-tower", "city-hq-glass"]],
+	[9999.0, ["city-hotel-tower", "city-glass-tower"]],
+]
+var _city_cache := {}
+
+func _city_mesh(file: String) -> Array:
+	if _city_cache.has(file):
+		return _city_cache[file]
+	var base := "res://models/buildings/%s" % file
+	var full := Flora.glb_mesh(base + ".glb", 1.0)
+	var lod: Mesh = Flora.glb_mesh(base + "-lod.glb", 1.0, full) if full else null
+	if full and _style.night > 0.5:
+		var SS = load("res://scripts/city/street_slice.gd")
+		var lit: Array = []
+		for mm in [full, lod]:
+			if mm == null:
+				lit.append(null)
+				continue
+			var c := (mm as ArrayMesh).duplicate() as ArrayMesh
+			for si in c.get_surface_count():
+				var src := c.surface_get_material(si) as StandardMaterial3D
+				if src and src.albedo_texture:
+					c.surface_set_material(si, SS._night_facade_material(src))
+			lit.append(c)
+		full = lit[0]
+		lod = lit[1]
+	_city_cache[file] = [full, lod]
+	return _city_cache[file]
+
+func _city_eligible(hx: float, hz: float, use: String, hgt: float) -> bool:
+	return use in CITY_USES and not (map_id in TOWN_MAPS) and not (map_id in ["wastelands", "ember"]) and minf(hx, hz) >= 2.4 and hgt >= 8.0
+
+func _city_building(p: Vector2, hx: float, hz: float, yaw: float, use: String, hgt: float) -> bool:
+	if not _city_eligible(hx, hz, use, hgt):
+		return false
+	var kinds: Array = []
+	for row in CITY_BY_HEIGHT:
+		if hgt <= float(row[0]):
+			kinds = row[1]
+			break
+	# the map's slender towers (6 m footprints, 30-110 m tall) take the two slimmest towers
+	var slender := hgt / (2.0 * minf(hx, hz)) > 4.0
+	if slender:
+		kinds = ["city-glass-tower", "city-res-tower"]
+	var seed := int(absf(p.x * 13.0 + p.y * 7.0))
+	var file: String = kinds[seed % kinds.size()]
+	var meshes := _city_mesh(file)
+	if meshes[0] == null:
+		return false
+	var a: AABB = (meshes[0] as Mesh).get_aabb()
+	# fit inside the footprint, no taller than the map asks
+	var s := minf(minf(hx * 2.0 / maxf(a.size.x, 0.01), hz * 2.0 / maxf(a.size.z, 0.01)), hgt * 1.1 / maxf(a.size.y, 0.01))
+	var stretch := 1.0
+	if slender:
+		# a slim tower spreads to 2.2x its footprint and stands up to 1.8x taller than its proportions, short of the
+		# map's height (the curtain wall carries a taller storey; no tower is as slim as the map's)
+		s = minf(minf(hx * 4.4 / maxf(a.size.x, 0.01), hz * 4.4 / maxf(a.size.z, 0.01)), hgt / maxf(a.size.y, 0.01))
+		stretch = clampf(hgt / maxf(a.size.y * s, 0.01), 1.0, 1.8)
+	var base := INF
+	for q in [Vector2(-hx, -hz), Vector2(hx, -hz), Vector2(hx, hz), Vector2(-hx, hz)]:
+		var c := cos(yaw)
+		var sn := sin(yaw)
+		base = minf(base, _h(p.x + q.x * c + q.y * sn, p.y - q.x * sn + q.y * c))
+	var holder := Node3D.new()
+	holder.position = Vector3(p.x, base - 0.3, p.y)
+	holder.rotation.y = yaw
+	holder.scale = Vector3(s, s * stretch, s)
+	holder.set_meta("dynamic", true)   # StaticBatch leaves it be
+	var near := MeshInstance3D.new()
+	near.mesh = meshes[0]
+	if _style.night > 0.5 or Phone.tier() != "high":
+		near.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF   # a night tower's shadow is unseen and costs it 3x
+	var far := MeshInstance3D.new()
+	far.mesh = meshes[1] if meshes[1] else meshes[0]
+	if meshes[1]:
+		near.visibility_range_end = CITY_LOD_M
+		near.visibility_range_end_margin = 10.0
+		near.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
+		far.visibility_range_begin = CITY_LOD_M
+		far.visibility_range_begin_margin = 10.0
+		far.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		holder.add_child(far)
+	holder.add_child(near)
+	_world.add_child(holder)
+	return true
 
 func _gable(st: SurfaceTool, c: Array[Vector2], top: float, hx: float, hz: float, wall: Color, seed: float) -> void:
 	const ROOFS := [Color("#8e4a33"), Color("#6b3a2c"), Color("#4b5058"), Color("#5e4a3a"), Color("#9a5a3c")]

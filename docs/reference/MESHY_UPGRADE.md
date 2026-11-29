@@ -175,4 +175,9 @@ visible gain; the Nov 9 blocks crinkled because they were cut to a few thousand)
 | buildings/city-hotel-tower.glb (curved hotel tower, porte-cochere) | 80 m | Neon street, Neon race, Grand Prix, airports |
 | buildings/city-glass-tower.glb (blue glass office skyscraper) | 90 m | Nexus street, Neon race, Grand Prix, airports |
 
-Not yet: the region maps' procedural buildings (region_3d `_build_buildings`, thousands of footprints from map data).
+Nov 29 ("Add more of these buildings across game"): region_3d `_city_building` puts them on every city-use footprint
+(apartments, shops, malls, offices, civic, schools, venues) outside the half-timbered towns and scrap outposts — picked by
+height, fitted to the footprint, the map's slim 6 m towers taking the glass / residential towers spread to 2.2x and
+stretched up to 1.8x; full model to 70 m, its LOD past; no near shadows at night or below the high tier (Nexus street
+view 2.69M → 0.91M triangles). Also nexus_districts `tile_skyline` (the avenue's distant towers) and the drive block's
+two rows (driving/city_buildings.gd).

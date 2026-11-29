@@ -920,10 +920,16 @@ static func south_quay(slice, z_local: float) -> void:
 
 ## distant towers behind a tile's courts: the skyline down the whole avenue, not only round the hub
 static func tile_skyline(slice, rng: RandomNumberGenerator) -> void:
+	# the realistic modern city's towers (Nov 29, "Add more of these buildings across game"): far off, so their 8k LODs
+	const TOWERS := ["city-glass-tower", "city-hotel-tower", "city-res-tower", "city-hq-glass", "city-artdeco"]
 	for i in 6:
 		var sd := -1.0 if i % 2 == 0 else 1.0
 		var h := rng.randf_range(70.0, 200.0)
 		var w := rng.randf_range(20.0, 34.0)
+		var at := Vector3(sd * rng.randf_range(175.0, 260.0), 0.0, rng.randf_range(-110.0, 110.0))
+		var t: Node3D = slice.prop("../buildings/%s.glb" % TOWERS[(i + int(absf(at.z))) % TOWERS.size()], clampf(h * 0.6, 50.0, 110.0), at, -90.0 * sd)
+		if t:
+			continue
 		var glass := Color(0.24 + 0.1 * rng.randf(), 0.34 + 0.08 * rng.randf(), 0.46 + 0.08 * rng.randf())
 		var m := facade(Color(snappedf(glass.r, 0.05), snappedf(glass.g, 0.05), snappedf(glass.b, 0.05)), 0.22 if slice.night else 0.05, 0.9 if slice.night else 0.35)
-		slice._box(Vector3(w, h, w), Vector3(sd * rng.randf_range(175.0, 260.0), h * 0.5, rng.randf_range(-110.0, 110.0)), m)
+		slice._box(Vector3(w, h, w), Vector3(at.x, h * 0.5, at.z), m)
