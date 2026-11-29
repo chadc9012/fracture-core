@@ -40,6 +40,10 @@ static func grant_extra(d: Dictionary, key: String, op_power: float) -> Dictiona
 			return _pay(d, String(r[1]), op_power + float(r[2]), "Story · %s" % key)
 	return {}
 
+## a Unique's own weapon (Vyrak's Fang): power +60 over the operator's, once
+static func grant_unique(d: Dictionary, weapon_id: String, op_power: float) -> Dictionary:
+	return _pay(d, weapon_id, op_power + 60.0, "A Unique, slain")
+
 ## the catalogue id a mission pays, or "" for none
 static func weapon_of(mission: String) -> String:
 	for r in ORDER:

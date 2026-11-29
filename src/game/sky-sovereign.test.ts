@@ -93,4 +93,9 @@ describe("nothing brings him up", () => {
   test("his lair never reaches the map", () => {
     for (const p of [loadProgression(), recordSovereignSlain(loadProgression(), "TITAN", 1, "A").progression]) expect(JSON.stringify(regionActivities(p, "solara")).toLowerCase()).not.toContain("vyrak");
   });
+  test("the kill also pays Vyrak's Fang, once", () => {
+    const base = { inventory: [], earnedRewards: [], materials: {} } as unknown as import("./progression").PlayerProgression;
+    const r = recordSovereignSlain(base, null, 1000, "A");
+    expect(r.progression.inventory.some((g) => g.name === "Vyrak's Fang" && g.slot === "melee")).toBe(true);
+  });
 });
