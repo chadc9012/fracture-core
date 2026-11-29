@@ -1427,9 +1427,10 @@ const TOWN_MAPS := ["old-harrow", "goldenreach"]
 ## (never taller than the map's height for it). Houses, industry, garages, transport and domes stay as they were.
 ## Near: the 60k model; past CITY_LOD_M its 8k LOD in the same textures. At night the street's facade shader lights
 ## the windows.
-const CITY_USES := ["apartment", "store", "mall", "office", "civic", "school", "entertainment"]
+const CITY_USES := ["apartment", "store", "mall", "office", "civic", "school", "entertainment", "industrial", "garage", "transport"]   # + the city's yards, garages and stations (Nov 29: "remove any of the old buildings")
 const CITY_LOD_M := 70.0
 const CITY_BY_HEIGHT := [
+	[12.0, ["city-glass-shops"]],
 	[24.0, ["city-brick-corner", "city-glass-shops"]],
 	[34.0, ["city-limestone-mid", "city-brick-corner"]],
 	[50.0, ["city-artdeco", "city-hq-glass"]],
@@ -1463,7 +1464,7 @@ func _city_mesh(file: String) -> Array:
 	return _city_cache[file]
 
 func _city_eligible(hx: float, hz: float, use: String, hgt: float) -> bool:
-	return use in CITY_USES and not (map_id in TOWN_MAPS) and not (map_id in ["wastelands", "ember"]) and minf(hx, hz) >= 2.4 and hgt >= 8.0
+	return use in CITY_USES and not (map_id in TOWN_MAPS) and not (map_id in ["wastelands", "ember"]) and minf(hx, hz) >= 1.5 and hgt >= 4.0
 
 func _city_building(p: Vector2, hx: float, hz: float, yaw: float, use: String, hgt: float) -> bool:
 	if not _city_eligible(hx, hz, use, hgt):
