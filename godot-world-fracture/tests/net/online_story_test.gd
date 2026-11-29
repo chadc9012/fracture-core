@@ -118,6 +118,9 @@ func _run() -> void:
 	var b2 := await _view("bob", "Bob", "fd-07", { "wave": 3 })
 	ok(await _wait(func(): return b2.coop and b2.coop.decided and not b2.coop.leader), "Bob follows her into the core")
 	ok(await _wait(func(): return b2.boss != null and b2.boss.echo), "the Warden stands on Bob's screen as an echo of Alice's")
+	# the mission layer (179af5b7) wards the Warden behind its plates (boss.gd WARD_MULT, a tenth of the damage) until a
+	# damage phase: this check is about Bob's rounds reaching Alice's boss, so open the phase first
+	a2.boss.rules.warded = false
 	var h0: float = a2.boss.rules.hull
 	b2.gunplay.hit.emit(b2.boss.target, 300.0, false)
 	ok(await _wait(func(): return a2.boss.rules.hull < h0 - 100.0), "Bob's rounds come off Alice's Warden (%.0f → %.0f)" % [h0, a2.boss.rules.hull])

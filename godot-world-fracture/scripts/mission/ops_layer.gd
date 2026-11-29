@@ -659,7 +659,8 @@ func _on_killed(t: Gunplay.Target) -> void:
 		return
 	if t.has_meta("ops_cell"):
 		return
-	var e: Variant = t.get_meta("enemy", null)
+	# (get_meta with a null default still errors on a missing key in Godot 4: ask first)
+	var e: Variant = t.get_meta("enemy") if t.has_meta("enemy") else null
 	if e == null or e.team != 0:
 		return
 	stats.kills = int(stats.kills) + 1
