@@ -46,6 +46,8 @@ func _ready() -> void:
 	var titles: Array = p.get("titles", [])
 	if not titles.is_empty():
 		_line(box, "Titles: " + ", ".join(PackedStringArray(titles)), 13, Color(0.95, 0.8, 0.4))
+	var sc: Vector2i = preload("res://scripts/mission/scenarios.gd").tally(p)
+	_line(box, "Unique Scenarios cleared: %d / %d" % [sc.x, sc.y], 13, Color(1.0, 0.82, 0.35))
 	_h(box, "TODAY'S GOALS", 20)
 	for g in Progression.daily(p):
 		var row := HBoxContainer.new()

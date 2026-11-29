@@ -71,6 +71,7 @@ func _who(t: String) -> String:
 	return "raider" if t == "scout" and world_id in RAIDER_LANDS else t
 var cutscene: Control
 var boss: Node3D
+var scenarios: Control        # scenario_runner.gd
 var _terminal: Node3D
 var _wave_t := 0.0
 var _seen := {}           # cutscenes shown this session, by key
@@ -217,6 +218,10 @@ func _setup_world(world: String, start_poi: String) -> void:
 	_terminal = null
 	boss = null
 	waypoint_node = null
+	# the Unique Scenarios (scenarios.gd, owner Nov 28): bonus quests that offer themselves when odd conditions line up
+	scenarios = preload("res://scripts/mission/scenario_runner.gd").new()
+	add_child(scenarios)
+	scenarios.setup(self)
 
 ## where a quest's site stands: out along the chapter's direction, on land, inside the map — the relay 120 m into the
 ## swamp, the terminal and the core 60 m into the city so they stay among the blocks
@@ -251,6 +256,9 @@ func _hud_for_scene() -> void:
 			n.visible = not on
 func _teardown_world() -> void:
 	_coop_stop()
+	if scenarios:
+		scenarios.queue_free()
+		scenarios = null
 	if _gps:
 		_gps.queue_free()
 		_gps = null
@@ -578,6 +586,8 @@ func _process(dt: float) -> void:
 	var g = gunplay.gun()
 	controls.weapon_name.text = g.display_name()
 	controls.ammo.text = ("RELOADING" if g.reloading > 0.0 else g.ammo_text())
+	if scenarios and authority():
+		scenarios.step(dt)
 	if quest.is_empty():
 		return
 	if _pending_done != "" and not _busy():
