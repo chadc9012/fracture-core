@@ -280,6 +280,8 @@ func _ready() -> void:
 	_hub_dressing()
 	if style != "coast":
 		_doors()
+		# LIFE in the street (progress/life_world.gd): your businesses, your crew on its turf, your spouse at home
+		preload("res://scripts/progress/life_world.gd").build(self)
 	_civic_life()
 	Infra.build(self, 0, world)    # the hub block's crossing (infrastructure.gd)
 	if night:
@@ -2605,6 +2607,10 @@ func come_up_at(p: Vector3) -> void:
 	controls.toast("METRO · %s" % ("SOUTH END" if p.z > 0.0 else "NORTH END"))
 
 func _enter_door(id: String) -> void:
+	if id.begins_with("life:"):
+		preload("res://scripts/progress/life_world.gd").enter(self, id)
+		_near_door = ""      # the prompt redraws with the till's new figure
+		return
 	controls.prompt("")
 	Sound.sfx("portal" if id == "rift" else "door", -4.0)
 	match id:
