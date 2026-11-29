@@ -59,6 +59,9 @@ func _ready() -> void:
 			head = ((hm[0] as Node3D).global_transform * ab.get_center()).y
 		cam.position = m.position + Vector3(0, head - 0.05, 1.3)
 		cam.look_at(m.position + Vector3(0, head - 0.12, 0))
+		if OS.has_environment("FULL"):      # [FULL=1]: the whole body
+			cam.position = m.position + Vector3(0, 1.0, 4.2)
+			cam.look_at(m.position + Vector3(0, 0.9, 0))
 		for k in 3:
 			for e2 in ms:
 				(e2[0] as Node3D).call("step", 0.05, Vector2.ZERO, Vector2.ZERO, false, false)

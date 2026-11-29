@@ -73,8 +73,27 @@ static func body_path(frame: String, body: String, civ := false) -> String:
 ## from the NPC lineup board, rigged there on the Mixamo skeleton and textured back by tools/meshy_bake_rig.py. The
 ## armoured operators wear the board's three suits — Titan on the heavy male frame, Hunter on the slim female frame,
 ## Warlock on the athletic female frame — and a look can name any of them with "model" (the city's people do).
-const HEROES := { "goliath-male": "titan", "nyx-female": "hunter", "cipher-female": "warlock" }
+const HEROES := { "goliath-male": "titan", "nyx-female": "hunter", "cipher-female": "warlock",
+	# the other frames wear the nearest of the three suits rather than a built body (owner, Nov 28: "use the models i gave")
+	"cipher-male": "titan", "nyx-male": "titan", "goliath-female": "warlock" }
 const PEOPLE := { "male": ["civ-tee"], "female": ["civ-business"], "police": ["police"] }
+## named people who have a Meshy model of their own (people.gd id → models/characters/<id>.glb)
+const NAMED := { "auren": "auren-thale", "ilyra": "ilyra-sen" }
+const UNIFORMED := ["npc-police", "npc-security", "npc-swat"]
+const MILITARY := ["npc-army", "npc-hunter"]
+
+## The owner's whole Meshy person for anyone in the city (owner, Nov 28: "use the models i gave", after the built bodies
+## and scanned heads kept coming out wrong): a named person's own model, the soldiers in camo, the beat cop, else the
+## everyday man or woman. Never "" for a person body.
+static func person_model(body: String, outfit := "", person_id := "") -> String:
+	if NAMED.has(person_id) and ResourceLoader.exists(model_path(String(NAMED[person_id]))):
+		return String(NAMED[person_id])
+	if outfit in MILITARY:
+		return "army" if body == "male" else "hunter"   # the camo soldier is a man; a woman in service wears the Hunter suit
+	if outfit in UNIFORMED and body == "male":
+		return "police"
+	var ids: Array = PEOPLE.get(body, PEOPLE.male)
+	return String(ids[absi(hash(person_id + outfit)) % ids.size()])
 
 static func model_path(id: String) -> String:
 	return "res://models/characters/%s.glb" % id

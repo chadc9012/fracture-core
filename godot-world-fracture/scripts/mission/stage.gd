@@ -100,6 +100,8 @@ static func look_of(s: String) -> Dictionary:
 		look.outfit = String(e[0])
 	if e.size() > 4:
 		look.model = String(e[4])
+	else:
+		look.model = (load("res://scripts/character/catalog.gd") as GDScript).person_model(String(e[1]), String(e[0]), pid)    # the owner's Meshy people (Nov 28)
 	return CharacterStore.clean(look)
 
 static func scale_of(s: String) -> float:

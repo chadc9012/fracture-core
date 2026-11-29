@@ -195,8 +195,8 @@ static func look_for(p: Dictionary) -> Dictionary:
 	var faces: Array = Catalog.faces(body)
 	if not faces.is_empty():
 		look = CharacterStore.apply_face(look, String(faces[absi(hash(String(p.id))) % faces.size()].id))
-	if People.is_police(p) and body == "male":
-		look.model = "police"    # the Meshy-made beat cop (catalog.gd PEOPLE)
+	# the owner's Meshy people, never a built body (catalog.gd person_model; owner, Nov 28: "use the models i gave")
+	look.model = Catalog.person_model(body, "npc-police" if People.is_police(p) else String(p.get("outfit", "")), String(p.id))
 	return look
 
 ## the name tag: name and job once you've met (a "?" until then), ✉ when they're your errand's recipient, ! when

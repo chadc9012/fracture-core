@@ -1141,6 +1141,7 @@ func _staff() -> void:
 		var faces: Array = Catalog.faces(body)
 		if not faces.is_empty():
 			look = Store.apply_face(look, String(faces[(k * 7 + hash(v.code)) % faces.size()].id))
+		look.model = Catalog.person_model(body, String(sp[2]), "%s-%d" % [v.code, k])    # the owner's Meshy people (Nov 28)
 		var p: Node3D = Player.new()
 		p.set_meta("dynamic", true)
 		v.world.add_child(p)

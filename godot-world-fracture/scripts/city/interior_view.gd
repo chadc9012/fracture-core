@@ -305,6 +305,7 @@ func staff(list: Array) -> void:
 		var faces: Array = Catalog.faces(body)
 		if not faces.is_empty():
 			look = CharacterStore.apply_face(look, String(faces[absi(hash(key + "f")) % faces.size()].id))
+		look.model = Catalog.person_model(body, String(e[2]), key)    # the owner's Meshy people (Nov 28)
 		var m := Player.new()
 		world.add_child(m)
 		m.bounds = room
