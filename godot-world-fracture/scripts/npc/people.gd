@@ -265,7 +265,11 @@ static func available(p: Dictionary, profile: Dictionary) -> bool:
 		if done.has(String(span[0])) and (String(span[1]) == "" or not done.has(String(span[1]))):
 			return false
 	if need.contains(":"):
-		return (profile.get(need.get_slice(":", 0), []) as Array).has(need.get_slice(":", 1))
+		if (profile.get(need.get_slice(":", 0), []) as Array).has(need.get_slice(":", 1)):
+			return true
+		# (owner, Nov 28) someone who waited on a main-story mission is also out for whoever has the influence for it
+		return need.get_slice(":", 0) == "aftershock_done" and not profile.is_empty() \
+			and load("res://scripts/progress/influence.gd").score(profile) >= load("res://scripts/progress/influence.gd").needs(need.get_slice(":", 1))
 	return need == "" or String(profile.get(need, "")) != ""
 
 static func tier(p: Dictionary) -> int:

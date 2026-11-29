@@ -1,6 +1,6 @@
 extends SceneTree
 ## Look-dev for the restyled panels: the operator panel and a shop.
-##   xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1600x738 --script res://tests/tools/panel_shot.gd -- out.png profile|nova|haven|apex|rusty
+##   xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1600x738 --script res://tests/tools/panel_shot.gd -- out.png profile|board|nova|haven|apex|rusty
 const ProfileView := preload("res://scripts/progress/profile_view.gd")
 const ShopView := preload("res://scripts/gear/shop_view.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
@@ -14,6 +14,8 @@ func _init() -> void:
 	var which: String = args[1] if args.size() > 1 else "profile"
 	if which == "profile":
 		get_root().add_child(ProfileView.new())
+	elif which == "board":
+		get_root().add_child(load("res://scripts/mission/side_board.gd").new())
 	else:
 		var v := ShopView.new()
 		v.shop = which

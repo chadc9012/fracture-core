@@ -10,6 +10,7 @@ signal closed
 const Progression := preload("res://scripts/progress/progression.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
 const UiTheme := preload("res://scripts/ui/ui_theme.gd")
+const Influence := preload("res://scripts/progress/influence.gd")
 const COL_W := 720.0
 
 var _col: VBoxContainer
@@ -103,6 +104,8 @@ func _ready() -> void:
 	if not titles.is_empty():
 		_col.add_child(_label("TITLES   " + "   ·   ".join(PackedStringArray(titles)).to_upper(), 600, 2, 13, UiTheme.GOLD))
 
+	_influence(p)
+
 	_section("TODAY'S PURSUITS")
 	for g in Progression.daily(p):
 		var row := HBoxContainer.new()
@@ -149,6 +152,43 @@ func _ready() -> void:
 		_col.add_child(row)
 		_line()
 	_gap(40)
+
+## INFLUENCE (owner, Nov 28): the score, its tier and the bar to the next, what it's made of, and what it opens
+func _influence(p: Dictionary) -> void:
+	_section("INFLUENCE")
+	var sc := Influence.score(p)
+	var tier := Influence.tier(sc)
+	var nxt := -1
+	for t in Influence.TIERS:
+		if int(t.at) > sc:
+			nxt = int(t.at)
+			break
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	_col.add_child(row)
+	var big := _label(_thousands(sc), 700, 0, 34, Color(0.85, 0.65, 1.0))
+	row.add_child(big)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 4)
+	row.add_child(v)
+	v.add_child(_label(tier, 700, 5, 15, Color(0.85, 0.65, 1.0)))
+	var lo := 0
+	for t in Influence.TIERS:
+		if int(t.at) <= sc:
+			lo = int(t.at)
+	v.add_child(_bar(1.0 if nxt < 0 else float(sc - lo) / float(nxt - lo), Color(0.85, 0.65, 1.0), 4))
+	v.add_child(_label("the top of the city" if nxt < 0 else "%d to %s" % [nxt - sc, Influence.tier(nxt)], 500, 0, 12, UiTheme.INK_DIM))
+	var bits := PackedStringArray()
+	for x in Influence.parts(p):
+		bits.append("%s %d" % [String(x[0]), int(x[1])])
+	var made := _label("  ·  ".join(bits) if not bits.is_empty() else "Everything you do counts: levels, missions, races, the Killbox, money, cars.", 500, 0, 12, UiTheme.INK_DIM)
+	made.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_col.add_child(made)
+	var opens := _label("No mission is required. Influence opens what the story would — side jobs, people, rumours (%d per story mission) — and Nex buys a side job's lead outright." % Influence.PER_MISSION, 500, 0, 12, UiTheme.INK)
+	opens.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_col.add_child(opens)
 
 func _label(t: String, weight: int, spacing: int, px: int, col: Color) -> Label:
 	var l := Label.new()
