@@ -562,7 +562,7 @@ func _after_enemies() -> void:
 			controls.toast("Picked up %s · %d" % [it.name, int(it.power)]))
 	var inv := Button.new()
 	inv.text = "INVENTORY"
-	inv.pressed.connect(open_inventory)
+	inv.pressed.connect(func() -> void: controls.open_character())    # the character menu (front/character_menu.gd)
 	_bar().add_child(inv)
 	var op := Button.new()
 	op.text = "OPERATOR"

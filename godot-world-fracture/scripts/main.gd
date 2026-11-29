@@ -119,6 +119,11 @@ func _ready() -> void:
 	var op_button := Data.button("OPERATOR", true)
 	op_button.custom_minimum_size = Vector2(0, 48)
 	op_button.pressed.connect(_open_creator)
+	# the character menu (front/character_menu.gd): gear, armour style, clothes, appearance — as in every view
+	var char_b := Data.button("CHARACTER · GEAR", true)
+	char_b.custom_minimum_size = Vector2(0, 48)
+	char_b.pressed.connect(func() -> void: load("res://scripts/front/character_menu.gd").open(get_tree()))
+	_dock_add(char_b)
 	# cloud save (scripts/cloud): sign-in and sync from the globe; a sync runs on launch and whenever a view closes
 	cloud = CloudSave.new()
 	cloud.add_to_group("cloud")    # online.gd takes your account id from it

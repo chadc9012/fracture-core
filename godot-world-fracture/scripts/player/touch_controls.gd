@@ -2,6 +2,7 @@ extends Control
 const Settings := preload("res://scripts/front/settings_store.gd")
 const BoardHud := preload("res://scripts/player/board_hud.gd")
 const PauseMenu := preload("res://scripts/front/pause_menu.gd")
+const CharacterMenu := preload("res://scripts/front/character_menu.gd")
 ## the game screen from the owner's boards (board_hud.gd): weapon card, compass + place + quest, operator plate.
 ## Views set `hud.place`, `hud.set_quest(...)`, `hud.hull_max` / `hud.shield_max`; the old readouts stay as data.
 var hud: Control
@@ -324,6 +325,27 @@ func _pause_button() -> void:
 	b.pressed.connect(open_pause)
 	add_child(b)
 	pause_button = b
+	# the character menu (front/character_menu.gd: gear, armour style, clothes, appearance) beside it; I / Tab, pad BACK
+	var c := Button.new()
+	c.text = "GEAR"
+	c.tooltip_text = "Character (I)"
+	c.focus_mode = Control.FOCUS_NONE
+	c.custom_minimum_size = Vector2(58, 42)
+	c.add_theme_font_size_override("font_size", 13)
+	c.modulate = Color(1, 1, 1, 0.85)
+	c.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	c.position = Vector2(-458, 82)
+	c.pressed.connect(open_character)
+	add_child(c)
+	character_button = c
+
+var character_button: Button
+func open_character() -> void:
+	if CharacterMenu.is_open(get_tree()) or get_tree().root.has_node("PauseMenu"):
+		return
+	fire = false
+	_capture(false)
+	CharacterMenu.open(get_tree())
 
 func open_pause() -> void:
 	fire = false
@@ -334,6 +356,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
 	if k and k.pressed and not k.echo and k.keycode == KEY_P and is_visible_in_tree():
 		open_pause()
+		get_viewport().set_input_as_handled()
+	elif k and k.pressed and not k.echo and k.keycode in [KEY_I, KEY_TAB] and is_visible_in_tree() and not scripted:
+		open_character()
 		get_viewport().set_input_as_handled()
 
 ## crosshair, the weapon's name and its magazine
@@ -1057,6 +1082,9 @@ func _pad(dt: float) -> void:
 	var id: int = pads[0]
 	if _pad_edge(JOY_BUTTON_START, Input.is_joy_button_pressed(id, JOY_BUTTON_START)) and is_visible_in_tree():
 		open_pause()
+		return
+	if _pad_edge(JOY_BUTTON_BACK, Input.is_joy_button_pressed(id, JOY_BUTTON_BACK)) and is_visible_in_tree():
+		open_character()
 		return
 	var lx := Input.get_joy_axis(id, JOY_AXIS_LEFT_X)
 	var ly := Input.get_joy_axis(id, JOY_AXIS_LEFT_Y)
