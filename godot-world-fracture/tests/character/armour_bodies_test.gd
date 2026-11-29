@@ -8,7 +8,7 @@ extends SceneTree
 const Rig := preload("res://scripts/character/character_rig.gd")
 const Catalog := preload("res://scripts/character/catalog.gd")
 const Store := preload("res://scripts/character/character_store.gd")
-const SETS := ["nexus-enforcer", "neon-ghost", "obsidian-titan", "crimson-ronin", "verdant-warden", "frostwrought-aegis"]
+const SETS := ["nexus-enforcer", "neon-ghost", "obsidian-titan", "crimson-ronin", "verdant-warden", "frostwrought-aegis", "cinder-vanguard", "desert-viper", "void-serpent"]
 
 var fails := 0
 
@@ -35,6 +35,13 @@ func _initialize() -> void:
 			check(r.skeleton != null, set_id + " " + body + " skeleton")
 			check(r.anim != null and r.anim.has_animation("idle") and r.anim.has_animation("walk") and r.anim.has_animation("run"), set_id + " " + body + " clips")
 			check(r.head_point.y > 1.3 and r.head_point.y < 2.1, set_id + " " + body + " head height %.2f" % r.head_point.y)
+			if Catalog.armour_covers_skin(set_id, path):
+				# covered hands: no skin tint over the armour (it turned Desert Viper's fatigues pink)
+				var tinted := false
+				for mi: MeshInstance3D in r.skeleton.find_children("*", "MeshInstance3D", true, false):
+					if mi.name != "Head" and mi.mesh and mi.get_surface_override_material_count() > 0 and mi.get_surface_override_material(0) is ShaderMaterial:
+						tinted = true
+				check(not tinted, set_id + " " + body + " keeps its own colours")
 			if shot != "":
 				await _shot(r, shot + "/" + set_id + "-" + body + ".png")
 			r.free()

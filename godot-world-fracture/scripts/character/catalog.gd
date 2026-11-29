@@ -73,6 +73,14 @@ static func armour_body(set_id: String, body: String) -> String:
 	var p := "res://models/operators/bodies/real-armour-%s-%s.glb" % [set_id, body]
 	return p if set_id != "" and body in REAL_FOR and ResourceLoader.exists(p) else ""
 
+## armour sets whose bodies cover the hands and forearms (gloves, gauntlets, sleeves): the real-body skin tint learns
+## the body's skin from those texels, and on these it took the sand fatigues and the gauntlets for skin and turned the
+## armour the face's tone (Desert Viper came out pink, Nov 29). Their bodies keep their own colours
+const ARMOUR_COVERED := ["cinder-vanguard", "desert-viper"]
+
+static func armour_covers_skin(set_id: String, path: String) -> bool:
+	return set_id in ARMOUR_COVERED and path.get_file().begins_with("real-armour-")
+
 static func body_path(frame: String, body: String, civ := false, real_ok := true, armour := "") -> String:
 	# in regular clothes (the creator, home in Mission 01): the same build dressed in a sweater, jeans and trainers
 	# (scripts/build-operator-civilian.py); a robot has no other clothes

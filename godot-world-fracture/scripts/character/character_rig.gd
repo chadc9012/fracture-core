@@ -101,7 +101,7 @@ func build(new_look: Dictionary, animate := true) -> void:
 	if bool(look.get("civ", false)) and String(look.get("body", "")) != "robot":
 		if not real_body:
 			dress(String(look.get("outfit", "")))
-		else:
+		elif not Catalog.armour_covers_skin(String(look.get("armour_set", "")), ps.resource_path):
 			_tint_real_skin()
 		# the throat between the face's jaw and the collar (the real bodies' own necks are mostly the head they had)
 		_neck_tube(hb)
