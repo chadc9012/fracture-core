@@ -78,7 +78,9 @@ const HEROES := { "goliath-male": "titan", "nyx-female": "hunter", "cipher-femal
 	"cipher-male": "titan", "nyx-male": "titan", "goliath-female": "warlock" }
 const PEOPLE := { "male": ["civ-tee"], "female": ["civ-business"], "police": ["police"] }
 ## named people who have a Meshy model of their own (people.gd id → models/characters/<id>.glb)
-const NAMED := { "auren": "auren-thale", "ilyra": "ilyra-sen" }
+const NAMED := { "auren": "auren-thale", "ilyra": "ilyra-sen",
+	# the main cast (Nov 28, whole Meshy characters, rigged with idle, walk and run)
+	"seraphine": "seraphine-vale", "voss": "elias-voss", "kael": "kael-draven", "oda": "chief-oda", "crane": "crane" }
 const UNIFORMED := ["npc-police", "npc-security", "npc-swat"]
 const MILITARY := ["npc-army", "npc-hunter"]
 
