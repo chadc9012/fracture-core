@@ -80,7 +80,10 @@ const PEOPLE := { "male": ["civ-tee"], "female": ["civ-business"], "police": ["p
 ## named people who have a Meshy model of their own (people.gd id → models/characters/<id>.glb)
 const NAMED := { "auren": "auren-thale", "ilyra": "ilyra-sen",
 	# the main cast (Nov 28, whole Meshy characters, rigged with idle, walk and run)
-	"seraphine": "seraphine-vale", "voss": "elias-voss", "kael": "kael-draven", "oda": "chief-oda", "crane": "crane" }
+	"seraphine": "seraphine-vale", "voss": "elias-voss", "kael": "kael-draven", "oda": "chief-oda", "crane": "crane",
+	# LIFE's people (Nov 29): the ten you can spend time with and marry, on the street and at home
+	"rosa": "rosa-delgado", "nina": "nina-petrova", "elena": "elena-cruz", "tasha": "tasha-greene", "hana": "hana-sato",
+	"marcus": "marcus-okafor", "kai": "kai-tanaka", "dex": "dex-okoro", "lin": "lin-yue", "samuel": "samuel-adeyemi" }
 const UNIFORMED := ["npc-police", "npc-security", "npc-swat"]
 const MILITARY := ["npc-army", "npc-hunter"]
 

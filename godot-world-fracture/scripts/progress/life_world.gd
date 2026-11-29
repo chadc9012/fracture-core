@@ -18,12 +18,14 @@ const CharacterRig := preload("res://scripts/character/character_rig.gd")
 
 ## where each business stands: [side, z] on the avenue, clear of the hub's doors on both streets
 const SLOTS := {
-	"food-truck": [1.0, -56.0], "cafe": [-1.0, -132.0], "car-wash": [1.0, 44.0], "garage": [-1.0, 80.0],
+	"food-truck": [1.0, -56.0], "cafe": [-1.0, -149.0], "car-wash": [1.0, 44.0], "garage": [-1.0, 80.0],
 	"arcade": [1.0, -142.0], "nightclub": [-1.0, -62.0], "security": [1.0, 146.0], "arms": [-1.0, 140.0],
 }
 const CREW_AT := [1.0, 112.0]
 const FAMILY_AT := [-1.0, 44.0]
 const CITY := { "nexus": "Nexus City", "neon": "Neon City" }
+## which of life.gd's CHILD_NAMES are girls (the rest are boys)
+const GIRLS := ["Maya", "Zuri", "Iris", "Juno"]
 
 ## the businesses this street shows: owned, and of this city
 static func here(p: Dictionary, style: String) -> Array:
@@ -189,6 +191,14 @@ static func _family(s: Node, f: Dictionary, pos: Vector3, side: float) -> void:
 	_person(h, NpcStreet.look_for(who), Vector3(0, 0, -0.6))
 	var kids: Array = f.get("kids", [])
 	var line := String(who.name)
+	var shown := 0
+	for k in kids:
+		# the children beside them (the Meshy boy and girl, by the child's name), when the models are in
+		var model := "child-girl" if String(k.name) in GIRLS else "child-boy"
+		if ResourceLoader.exists(Catalog.model_path(model)):
+			shown += 1
+			var side_x := 0.75 * (1.0 if shown % 2 == 1 else -1.0) * float((shown + 1) / 2)
+			_person(h, { "frame": "nyx", "body": "female" if model == "child-girl" else "male", "model": model }, Vector3(side_x, 0, -0.4))
 	if not kids.is_empty():
-		line += " · " + ", ".join(PackedStringArray(kids.map(func(k): return String(k.name)))) + " at home"
+		line += " · " + ", ".join(PackedStringArray(kids.map(func(k): return String(k.name))))
 	_label(h, "♥ " + line, 2.35, Color(1.0, 0.72, 0.8), 40)
