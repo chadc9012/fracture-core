@@ -188,3 +188,18 @@ riverdale-corner; models/city apartment, brick, deco, office, villa — none ref
 lot takes a model (cells drawn within 340 m, 260 m below the high tier); the regions' city yards, garages and stations
 and footprints down to 1.5 m take them too; every street's buildings light their windows at night. Kept: the
 half-timbered towns (Old Harrow, Goldenreach), the scrap outposts (Wastelands, Ember), houses and domes.
+
+## The hovercraft (Nov 29, asset gap 3's last vehicle)
+
+Concept: Nano Banana Pro, 16:9, one image ("original design … no text, no logos"); Image to 3D at Meshy 7.5 / Ultra 2K
+(1.25M triangles) → `decimate_glb.py` 60k → `import-meshy.py --match craft/corsair-speedboat.glb --length 6 --tex 2048`
+→ `tools/turn_glb.py` (it came out bow-aft). A two-seater, so 6 m long, not the 9 m first tried (it dwarfed the cars).
+
+| Model | Gate | In game |
+| --- | --- | --- |
+| craft/skirmisher-hovercraft.glb (teal / white, orange stripes, twin ducted fans) | PASS (base detail 0.024) | skyways_view CRAFT (HOVERCRAFT, seaport:nexus); the Azure Hover Challenge's three rivals |
+
+Handling: `vehicle_handling.gd` HOVERCRAFT (mode HOVER) rides `HOVER_RIDE` over the sea or the land, whichever is higher;
+low grip, so its course lags the nose in a turn (`State.course`, `Handling.heading`), and it glides off the throttle.
+Banks cost it way; Skyways stops it at a rise steeper than `HOVER_MAX_SLOPE` (a quay wall). `tests/flying/hovercraft_play.tscn`
+runs it out of the seaport, up a Nexus beach and on into the city.

@@ -52,6 +52,8 @@ const CRAFT := {
 	"obsidian-megayacht": { "name": "Obsidian Megayacht", "kind": "BOAT", "poi": "seaport:nexus", "length": 75.0, "model": "craft/obsidian-megayacht.glb" },
 	"abyssal-carrier": { "name": "Abyssal Carrier", "kind": "BOAT", "poi": "seaport:nexus", "length": 60.0, "model": "craft/abyssal-carrier.glb" },
 	"deepfin-explorer": { "name": "Deepfin Explorer", "kind": "SUB", "poi": "seaport:nexus", "length": 10.0, "model": "craft/deepfin-explorer.glb" },
+	# asset gap 3's last vehicle (Nov 29): a true hovercraft, Meshy — off the slipway, over the harbour and up the beach
+	"skirmisher-hovercraft": { "name": "Skirmisher Hovercraft", "kind": "HOVERCRAFT", "poi": "seaport:nexus", "length": 6.0, "model": "craft/skirmisher-hovercraft.glb" },
 }
 
 ## a craft's model file (its own `model` under the fleet folder, else <id>.glb)
@@ -191,13 +193,13 @@ func _pick() -> void:
 	box.add_child(back)
 
 ## the engine loop per craft kind (audio/sfx)
-const ENGINE := { "HELI": "rotor", "JET": "jet", "AIRSHIP": "hover", "BOAT": "engine", "SUB": "hover" }
+const ENGINE := { "HELI": "rotor", "JET": "jet", "AIRSHIP": "hover", "BOAT": "engine", "SUB": "hover", "HOVERCRAFT": "hover" }
 
 func _start() -> void:
 	var c: Dictionary = CRAFT[craft_id]
 	profile = Handling.profile(String(c.kind))
 	Sound.loop("craft", String(ENGINE.get(String(c.kind), "engine")), -10.0, 0.9)
-	Sound.loop("wind", "water" if String(c.kind) in ["BOAT", "SUB"] else "wind", -20.0, 1.0)
+	Sound.loop("wind", "water" if String(c.kind) in ["BOAT", "SUB", "HOVERCRAFT"] else "wind", -20.0, 1.0)
 	top_speed = Handling.BASE_SPEED * float(Handling.FLEET_SPEED.get(craft_id, 1.0))
 	# the Aviation Hangar's work on this aircraft (facility.gd): engine, avionics, gear, cockpit, airframe
 	var fs := Facility.apply_flight(profile, top_speed, GarageState.load_or_fresh(), craft_id)
@@ -246,10 +248,11 @@ func _start() -> void:
 		hull_hp = maxf(0.2, Air.condition(pr, craft_id) / 100.0)
 		fuel = float(Air.fuel(pr, craft_id))
 	var sp: Vector3 = region.stand_point()
-	var water := String(profile.mode) == "WATER"
+	# a hovercraft starts on the water like a boat (it leaves from the seaport) but is never held to it
+	var water := String(profile.mode) in ["WATER", "HOVER"]
 	pad = _clear_spot(sp, water)
 	state = Handling.State.new()
-	state.y = pad.y + (0.6 if water else Handling.RIDE)
+	state.y = pad.y + _ride()
 	# face open water (boats) or the long way across the map (aircraft): the direction with the most clear run
 	state.yaw = _open_heading(pad, water)
 	hull.position = Vector3(pad.x, state.y, pad.z)
@@ -519,7 +522,7 @@ func _mark_next() -> void:
 		m.emission = c
 
 func _try_exit() -> void:
-	var ex := Handling.can_exit(profile, state, region.over_water(hull.position.x, hull.position.z) and String(profile.mode) != "WATER")
+	var ex := Handling.can_exit(profile, state, region.over_water(hull.position.x, hull.position.z) and String(profile.mode) != "WATER" or String(profile.mode) == "HOVER" and region.over_water(hull.position.x, hull.position.z))
 	if bool(ex.ok) and touring and String(profile.mode) == "AIR" and (_site.is_empty() or region.over_water(hull.position.x, hull.position.z)):
 		ex = { "ok": false, "reason": "Out at sea — set it down on land to get out" }
 	if bool(ex.ok) and from_hangar and region_id != start_region:
@@ -687,6 +690,14 @@ func _process(dt: float) -> void:
 		"floor": region.terrain(px, pz) if String(profile.mode) == "WATER" else region.ground(px, pz),
 		"water": region.water_level(), "over_water": region.over_water(px, pz),
 	}
+	# a hovercraft feels the rise ahead of it: a bank costs it way (Handling's slope drag), a wall stops it below
+	var bank := 0.0
+	if String(profile.mode) == "HOVER":
+		var ahead := Handling.heading(state) * signf(state.speed if state.speed != 0.0 else 1.0) * 3.0
+		var base := maxf(region.ground(px, pz), region.water_level() if region.over_water(px, pz) else -INF)
+		var base_ahead := maxf(region.ground(px + ahead.x, pz + ahead.z), region.water_level() if region.over_water(px + ahead.x, pz + ahead.z) else -INF)
+		bank = (base_ahead - base) / 3.0
+		env.slope = maxf(0.0, bank)
 	# aircraft on the ground stand on building roofs too
 	if String(profile.mode) == "AIR":
 		for b in _boxes:
@@ -694,7 +705,7 @@ func _process(dt: float) -> void:
 				env.floor = maxf(float(env.floor), b.end.y)
 	Handling.step(profile, state, input, env, top_speed, dt)
 	# move along the heading
-	var fwd := Vector3(-sin(state.yaw), 0, -cos(state.yaw))
+	var fwd := Handling.heading(state)   # the yaw, or a hovercraft's sliding course
 	var before := hull.position
 	var want := before + fwd * state.speed * dt
 	want.y = state.y
@@ -708,6 +719,14 @@ func _process(dt: float) -> void:
 		if _edge_t <= 0.0:
 			_edge_t = 6.0
 			controls.toast("Aground — reverse or turn off the shore")
+	if String(profile.mode) == "HOVER" and bank > Handling.HOVER_MAX_SLOPE and absf(state.speed) > 0.5:
+		want.x = before.x
+		want.z = before.z
+		state.speed *= 0.3
+		_edge_t -= dt
+		if _edge_t <= 0.0:
+			_edge_t = 6.0
+			controls.toast("Too steep for the cushion — find a beach or a ramp")
 	# buildings are solid for anything below their roofs
 	var crashed := false
 	for b in _boxes:
@@ -760,7 +779,7 @@ func _process(dt: float) -> void:
 		race.step(dt)
 	# rings
 	if not finished and not rings.is_empty():
-		if state.airborne or String(profile.mode) == "WATER":
+		if state.airborne or String(profile.mode) in ["WATER", "HOVER"]:
 			clock += dt
 		var r: Dictionary = rings[next_ring]
 		if hull.position.distance_to(r.pos) < RING_R:
@@ -865,9 +884,18 @@ func _save_upkeep() -> void:
 	Air.set_fuel(pr, craft_id, int(floor(fuel)))
 	Gear.profile_save(pr)
 
+## how high the hull sits over its pad: on the water, on its cushion, or on its gear
+func _ride() -> float:
+	match String(profile.mode):
+		"WATER":
+			return 0.6
+		"HOVER":
+			return Handling.HOVER_RIDE
+	return Handling.RIDE
+
 func _reset(why: String) -> void:
 	state = Handling.State.new()
-	state.y = pad.y + (0.6 if String(profile.mode) == "WATER" else Handling.RIDE)
+	state.y = pad.y + _ride()
 	hull.position = Vector3(pad.x, state.y, pad.z)
 	hull_hp = 0.35 if from_hangar else 1.0   # your own aircraft comes back to the pad patched, not new (the hangar repairs it)
 	controls.toast(why)

@@ -690,7 +690,11 @@ func race_class() -> String:
 		return "offroad"
 	return "street"
 
+## the water lap's grid: the Skirmisher hovercraft (Meshy, Nov 29), the real thing the lap was drawn for
+const HOVER_RIVALS := ["craft/skirmisher-hovercraft.glb", "craft/skirmisher-hovercraft.glb", "craft/skirmisher-hovercraft.glb"]
 func _rival_files() -> Array:
+	if bool(track.def.get("hover", false)) and race_class() == "street" and ResourceLoader.exists(FLEET + HOVER_RIVALS[0]):
+		return HOVER_RIVALS
 	match race_class():
 		"bike":
 			return BIKE_RIVALS

@@ -1322,7 +1322,7 @@ func _shoot(path: String, opts: Array) -> void:
 		if String(o).begins_with("skyways"):
 			skyways = SkywaysView.new()
 			skyways.craft_id = "rift-helicopter"
-			for pair in [["jet", "vanguard-jet"], ["boat", "scrap-patrol-boat"], ["sub", "hydro-sub-skiff"], ["airship", "leviathan"]]:
+			for pair in [["jet", "vanguard-jet"], ["boat", "scrap-patrol-boat"], ["sub", "hydro-sub-skiff"], ["airship", "leviathan"], ["hover", "skirmisher-hovercraft"]]:
 				if String(o).contains(String(pair[0])):
 					skyways.craft_id = String(pair[1])
 			skyways.closed.connect(_close_skyways)

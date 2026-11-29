@@ -90,5 +90,36 @@ func _init() -> void:
 	r6 = r6 and H.kind_of("rift-helicopter") == "HELI" and H.kind_of("vanguard-jet") == "JET" and H.kind_of("tuner") == "OFFROAD"
 	print("exit rules, cameras, kinds by hull: ", r6)
 	ok = ok and r6
+	# hovercraft: rides its cushion over the sea, runs straight up a beach and on over land (never aground), and its
+	# course lags the nose in a fast turn (it slides), while at a crawl the course is the nose
+	var hov := H.profile(H.kind_of("skirmisher-hovercraft"))
+	var hs := H.State.new()
+	var hsea := { "floor": -12.0, "water": 0.0, "over_water": true, "grip": 1.0 }
+	for i in 240:
+		H.step(hov, hs, { "throttle": 1.0 }, hsea, H.BASE_SPEED * 0.95, dt)
+	var r7 := absf(hs.y - H.HOVER_RIDE) < 0.15 and hs.speed > 25.0 and not hs.blocked
+	var hland := { "floor": 3.0, "water": 0.0, "over_water": false, "grip": 1.0 }
+	var v0 := hs.speed
+	for i in 120:
+		H.step(hov, hs, { "throttle": 1.0 }, hland, H.BASE_SPEED * 0.95, dt)
+	r7 = r7 and absf(hs.y - (3.0 + H.HOVER_RIDE)) < 0.2 and not hs.blocked and hs.speed >= v0 * 0.9
+	for i in 30:
+		H.step(hov, hs, { "throttle": 1.0, "steer": 1.0 }, hland, H.BASE_SPEED * 0.95, dt)
+	var lag := absf(angle_difference(hs.course, hs.yaw))
+	r7 = r7 and lag > 0.15
+	var crawl := H.State.new()
+	H.step(hov, crawl, { "steer": 1.0 }, hland, H.BASE_SPEED * 0.95, dt)
+	r7 = r7 and crawl.course == crawl.yaw and H.kind_of("skirmisher-hovercraft") == "HOVERCRAFT"
+	# off the throttle it glides on much further than a car
+	var glide := H.State.new()
+	glide.speed = 30.0
+	var cg := H.State.new()
+	cg.speed = 30.0
+	for i in 120:
+		H.step(hov, glide, {}, hland, H.BASE_SPEED * 0.95, dt)
+		H.step(car, cg, {}, hland, H.BASE_SPEED, dt)
+	r7 = r7 and glide.speed > cg.speed * 1.5
+	print("hovercraft rides sea and land, slides in a turn, glides: ", r7, " lag ", lag, " glide ", glide.speed, " car ", cg.speed)
+	ok = ok and r7
 	print("Handling test: ", ok)
 	quit(0 if ok else 1)
