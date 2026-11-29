@@ -7,6 +7,7 @@ signal closed
 
 const Progression := preload("res://scripts/progress/progression.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
+const Influence := preload("res://scripts/progress/influence.gd")
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -46,6 +47,21 @@ func _ready() -> void:
 	var titles: Array = p.get("titles", [])
 	if not titles.is_empty():
 		_line(box, "Titles: " + ", ".join(PackedStringArray(titles)), 13, Color(0.95, 0.8, 0.4))
+	# INFLUENCE (owner, Nov 28): the score and its tier, what it's made of, what it opens
+	var inf := Influence.score(p)
+	var nxt := -1
+	for t in Influence.TIERS:
+		if int(t.at) > inf:
+			nxt = int(t.at)
+			break
+	_h(box, "INFLUENCE", 20)
+	_line(box, "%d · %s%s" % [inf, Influence.tier(inf), "" if nxt < 0 else "  (%d to %s)" % [nxt - inf, Influence.tier(nxt)]], 18, Color(0.85, 0.65, 1.0))
+	var bits := PackedStringArray()
+	for x in Influence.parts(p):
+		bits.append("%s %d" % [String(x[0]), int(x[1])])
+	if not bits.is_empty():
+		_line(box, " · ".join(bits), 12, Color(0.6, 0.65, 0.75))
+	_line(box, "No mission is required. Influence opens what the story would — side jobs, people, rumours (%d per story mission) — and Nex buys a side job's lead outright." % Influence.PER_MISSION, 13, Color(0.8, 0.85, 0.9))
 	_h(box, "TODAY'S GOALS", 20)
 	for g in Progression.daily(p):
 		var row := HBoxContainer.new()
