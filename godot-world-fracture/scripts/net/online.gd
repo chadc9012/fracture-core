@@ -23,31 +23,43 @@ static var url_override := ""
 static func live() -> bool:
 	return enabled and (url_override != "" or DisplayServer.get_name() != "headless")
 
+static var _node: Node
+## made ready to use at once (its identity and socket node exist before it is in the tree) and added to the root
+## deferred: a view that asks for it while the root is still adding its children (a mission opened in the same frame
+## as the scene that holds it) made add_child fail with "Parent node is busy" and left online play without a node
 static func shared(tree: SceneTree) -> Node:
+	if _node and is_instance_valid(_node):
+		return _node
 	var n := tree.root.get_node_or_null("Online")
 	if n == null:
 		n = load("res://scripts/net/online.gd").new()
 		n.name = "Online"
-		tree.root.add_child(n)
+		n._setup(tree)
+		tree.root.add_child.call_deferred(n)
+	_node = n
 	return n
 
 func _ready() -> void:
+	if rt == null:
+		_setup(get_tree())
+
+func _setup(tree: SceneTree) -> void:
 	rt = Realtime.new()
 	rt.name = "Realtime"
 	if url_override != "":
 		rt.url = url_override
 	add_child(rt)
-	_identity()
+	_identity(tree)
 	rt.me = id
 
-func _identity() -> void:
+func _identity(tree: SceneTree) -> void:
 	var d := {}
 	var f := FileAccess.open(SAVE, FileAccess.READ)
 	if f:
 		var v: Variant = JSON.parse_string(f.get_as_text())
 		if v is Dictionary:
 			d = v
-	var cloud: Node = get_tree().get_first_node_in_group("cloud")
+	var cloud: Node = tree.get_first_node_in_group("cloud")
 	var uid := ""
 	if cloud and cloud.has_method("signed_in") and cloud.signed_in():
 		uid = String(cloud.session.get("user_id", ""))

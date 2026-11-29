@@ -43,6 +43,13 @@ var _charge_dir := Vector3.ZERO
 var _spikes: Array = []
 var _marks: Array = []
 
+## the ground under (x, z) for feet at `y`: the operator's `ground_below` (region decks only count from their height,
+## so a boss under an overpass is not stood on top of it — Nov 28), else the scene's ground
+func _ground(x: float, z: float, y: float) -> float:
+	if operator and operator.get("ground_below") is Callable and (operator.ground_below as Callable).is_valid():
+		return float(operator.ground_below.call(x, z, y))
+	return float(ground_at.call(x, z))
+
 func setup(boss_id: String, at: Vector3, op: Node3D, g: Node3D, en: Node3D, ground: Callable) -> void:
 	rules = Boss.new(boss_id)
 	# a boss meets the operator at its level too (enemies.gd LEVEL_HULL; its hits scale through _hit_operator)
@@ -189,7 +196,7 @@ func _leash_adds() -> void:
 		if Vector2(off.x, off.z).length() > ADD_LEASH:
 			var a := atan2(off.z, off.x) + k * 0.6
 			var at := position + Vector3(cos(a), 0, sin(a)) * (size + 6.0)
-			at.y = float(ground_at.call(at.x, at.z))
+			at.y = _ground(at.x, at.z, position.y)
 			add.mover.position = at
 			add.state = Enemies.State.ENGAGE
 			k += 1
@@ -221,7 +228,7 @@ func step(dt: float) -> void:
 				break
 		if not blocked:
 			position = np
-	position.y = float(ground_at.call(position.x, position.z))
+	position.y = _ground(position.x, position.z, position.y)
 	target.set_meta("staggered", rules.staggered())
 	target.box = AABB(position + Vector3(-size * 0.35, 0, -size * 0.35), Vector3(size * 0.7, size, size * 0.7))
 	if _anim:
@@ -256,7 +263,7 @@ func step(dt: float) -> void:
 				for i in n:
 					var a := TAU * i / maxf(1.0, float(n))
 					var at := position + Vector3(cos(a), 0, sin(a)) * (size + 3.0)
-					at.y = float(ground_at.call(at.x, at.z))
+					at.y = _ground(at.x, at.z, position.y)
 					var add: RefCounted = enemies.spawn(String(e.type), at, [], 0)
 					add.state = Enemies.State.ENGAGE
 					_adds.append(add)
@@ -442,7 +449,7 @@ func _telegraph(attack: String, _seconds: float) -> void:
 			for i in n:
 				var off := Vector3.ZERO if i == 0 else Vector3(cos(TAU * i / maxf(n - 1, 1)), 0, sin(TAU * i / maxf(n - 1, 1))) * 3.2
 				var at: Vector3 = operator.position + off
-				at.y = float(ground_at.call(at.x, at.z)) + 0.1
+				at.y = _ground(at.x, at.z, position.y) + 0.1
 				_spikes.append(at)
 				_mark_circle(at, float(Boss.ATTACKS.SPIKES.radius))
 

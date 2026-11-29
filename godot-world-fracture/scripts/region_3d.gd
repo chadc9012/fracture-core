@@ -2421,6 +2421,15 @@ func ground(lx: float, lz: float) -> float:
 	if _off_map(lx, lz):
 		return _water + 0.4
 	return _ground(lx, lz)
+
+## the ground under (x, z) for a body whose feet are at `y`: a highway or bridge deck counts only when the feet are at
+## its height or above (within DECK_REACH below it, for the ramps) — `ground` takes the highest deck, so walking under
+## an overpass lifted the operator 17 m up onto it (Neon City, the Descent's walk to the core, Nov 28)
+const DECK_REACH := 1.5
+func ground_below(lx: float, lz: float, y: float) -> float:
+	if _off_map(lx, lz):
+		return _water + 0.4
+	return _ground(lx, lz, y)
 ## the terrain height alone (below the water where the sea is) and the sea level, for boats and subs
 func terrain(lx: float, lz: float) -> float:
 	if _off_map(lx, lz):
@@ -2589,7 +2598,7 @@ func _in_building(q: Vector2) -> bool:
 	return false
 
 ## where you stand in Street View: the ground, an island top in the sky, or the deck over water
-func _ground(lx: float, lz: float) -> float:
+func _ground(lx: float, lz: float, feet := INF) -> float:
 	var fl := _floating_top(lx + _ox, lz + _oz)
 	if fl > -INF:
 		return fl
@@ -2605,7 +2614,9 @@ func _ground(lx: float, lz: float) -> float:
 		var ab := e - a
 		var t := clampf((Vector2(lx, lz) - a).dot(ab) / maxf(ab.length_squared(), 0.01), 0.0, 1.0)
 		if Vector2(lx, lz).distance_to(a + ab * t) <= float(b[4]):
-			g = maxf(g, lerpf(float(b[2]), float(b[3]), t) + 0.12)
+			var dy := lerpf(float(b[2]), float(b[3]), t) + 0.12
+			if dy <= feet + DECK_REACH:
+				g = maxf(g, dy)
 	return g
 ## the ground's contact shadow (realism pass, Nov 24; terrain3d.gdshader occ_tex): every building's footprint dark, fading
 ## out over a few metres round it (wider round taller ones) — a soft occlusion map at ~1 m a texel, max 512², built

@@ -36,6 +36,9 @@ var bounds := Rect2(-1000, -1000, 2000, 2000)
 var obstacles: Array[AABB] = []
 ## ground height under (x, z); set by the scene
 var ground_at: Callable = func(_x: float, _z: float) -> float: return 0.0
+## the ground for feet at a height (x, z, y): a region's `ground_below`, so a deck overhead is not stood on from under
+## it; when unset, `ground_at`
+var ground_below: Callable
 ## what the feet land on (region_3d.gd `surface`): the footstep cue; unset = the paving step
 var surface_at: Callable
 ## a body without the camera (an enemy, a story person walking) is heard from here when it's set — its steps within
@@ -104,7 +107,7 @@ func _step_grapple(dt: float) -> void:
 	var v := to.normalized() * GRAPPLE_V
 	var nx := position.x + v.x * dt
 	var nz := position.z + v.z * dt
-	var ny := maxf(position.y + v.y * dt, (ground_at.call(nx, nz) as float))
+	var ny := maxf(position.y + v.y * dt, floor_at(nx, nz, position.y))
 	var p := _slide(Vector2(nx, nz), Vector2(position.x, position.z), ny)
 	var moved := Vector2(p.x - position.x, p.y - position.z).length()
 	velocity = v
@@ -271,7 +274,7 @@ func traversing() -> bool:
 ## (a crate, a car roof, a ledge climbed onto) when that top is within a step of the feet. Only the operator's body uses
 ## box tops; everyone else walks the ground as before.
 func floor_at(x: float, z: float, y: float) -> float:
-	var g := ground_at.call(x, z) as float
+	var g := (ground_below.call(x, z, y) as float) if ground_below.is_valid() else (ground_at.call(x, z) as float)
 	if not parkour:
 		return g
 	var m := RADIUS * 0.5
@@ -347,8 +350,7 @@ func _try_traverse(dir: Vector3, airborne: bool, auto := false) -> bool:
 	# over it: a low box, shallow enough to clear, ground beyond within a metre and a half of the feet
 	if not airborne and rise <= VAULT_MAX and float(l.depth) <= VAULT_DEPTH:
 		var land := face + dir * (float(l.depth) + RADIUS + 0.35)
-		land.y = ground_at.call(land.x, land.z) as float
-		land.y = floor_at(land.x, land.z, land.y)
+		land.y = floor_at(land.x, land.z, position.y)
 		if absf(land.y - position.y) <= 1.5 and _room_at(land):
 			_start_traverse("vault", land, box.end.y + 0.3, VAULT_T, maxf(Vector2(velocity.x, velocity.z).length(), RUN * 0.8), "vault")
 			return true
