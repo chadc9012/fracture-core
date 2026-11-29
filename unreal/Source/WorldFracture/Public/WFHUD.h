@@ -22,6 +22,10 @@ public:
 	virtual void NotifyHitBoxClick(FName HitBox) override;
 	virtual void NotifyHitBoxRelease(FName HitBox) override;
 	void Toast(const FString& Text, const FLinearColor& Color);
+	/** the SETTINGS panel (PC: F10 or Esc): graphics preset, display mode, resolution, render scale, v-sync, frame cap,
+	 *  ray tracing, auto-detect (UWFGameUserSettings). Opening it frees the mouse; closing hands it back to the game. */
+	void SetSettingsOpen(bool bOpen);
+	bool IsSettingsOpen() const { return bSettingsOpen; }
 
 private:
 	UFUNCTION() void HandleMissionPaid(const FString& MissionId, double Factor, bool bFirstClear);
@@ -31,6 +35,10 @@ private:
 	UFUNCTION() void HandleQuestCompleted(const FString& QuestId);
 
 	void Line(const FString& Text, float X, float Y, const FLinearColor& Color, float Scale = 1.f);
+	bool bSettingsOpen = false;
+	void DrawSettings(float W, float H);
+	/** a row of the panel was clicked: step its value (bBack: the "<" side) and apply */
+	void SettingsClick(FName Row, bool bBack);
 	bool WantsTouchControls() const;
 	/** the touch button's action on whatever is possessed: the Operator on foot, the vehicle while driving */
 	class UInputAction* TouchActionFor(FName Id) const;

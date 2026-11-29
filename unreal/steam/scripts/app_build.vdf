@@ -1,0 +1,15 @@
+"AppBuild"
+{
+	// World Fracture on Steam. Replace 480 (Valve's test app) with the App ID Steamworks gave World Fracture, and the
+	// depot id below with the Windows depot it created (usually App ID + 1).
+	"AppID" "480"
+	"Desc" "World Fracture PC build"
+	"ContentRoot" "..\content\Windows\"
+	"BuildOutput" "..\output\"
+	// new builds go to the beta branch first; set it live in Steamworks after testing
+	"SetLive" "beta"
+	"Depots"
+	{
+		"481" "depot_windows.vdf"
+	}
+}
