@@ -143,6 +143,10 @@ func _ready() -> void:
 	side.custom_minimum_size = Vector2(0, 48)
 	side.pressed.connect(_open_side_board)
 	_dock_add(side)
+	var fam := Data.button("HOME & FAMILY · live anywhere, with anyone", true)
+	fam.custom_minimum_size = Vector2(0, 48)
+	fam.pressed.connect(_open_home)
+	_dock_add(fam)
 	var enc := Data.button("ENCOUNTER JOURNAL · the hidden unique encounters", true)
 	enc.custom_minimum_size = Vector2(0, 48)
 	enc.pressed.connect(_open_journal)
@@ -475,6 +479,15 @@ func _open_descent() -> void:
 	descent.roll_on.connect(_close_descent)   # played from the globe: CONTINUE comes back here; the street door goes on
 	add_child(descent)
 	planet_view.set_process(false)
+
+## HOME & FAMILY (scripts/life/home_view.gd, owner Nov 28: "a family anywhere")
+var home_view: Control
+func _open_home() -> void:
+	if home_view:
+		return
+	home_view = load("res://scripts/life/home_view.gd").new()
+	home_view.closed.connect(func(): home_view.queue_free(); home_view = null)
+	add_child(home_view)
 
 ## the side missions (scripts/mission/side_board.gd → side_mission.gd): the board, then one mission over the globe
 var side_board: Control
