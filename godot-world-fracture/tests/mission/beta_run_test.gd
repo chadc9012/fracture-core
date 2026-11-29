@@ -37,6 +37,12 @@ func _ready() -> void:
 func _run(line: GDScript, last: String) -> void:
 	_line = line
 	_clean()
+	var from := OS.get_environment("START")   # look-dev: begin the main story at a chapter (its earlier ones counted done)
+	if from != "" and line == Aftershock:
+		var ids: Array = Aftershock.new().chapters.map(func(c): return String(c.id))
+		var f := FileAccess.open("user://aftershock.json", FileAccess.WRITE)
+		f.store_string(JSON.stringify({ "done": ids.slice(0, ids.find(from)), "current": from, "kills": 0, "relay": 0, "timer": 0.0, "wave": 0, "stage": 0 }))
+		f = null
 	await _open()
 	var name := "main story" if line == Aftershock else "original campaign"
 	var missions: Array = []
@@ -107,7 +113,7 @@ func _cards() -> void:
 func _state() -> String:
 	if d == null:
 		return "no runner"
-	return "kind %s, progress %s, waypoint %s, op %s, boss %s, scene %s, alive %d, spawn_t %.1f, enemies %d" % [String(d.quest.get("kind_real", d.quest.kind)), str(d.progress), str(d.waypoint.round()), str(d.operator.position.round()), str(d.boss != null and not d.boss.rules.dead), str(d.cutscene.playing), d._alive(), d._spawn_t, d.enemies.enemies.size()]
+	return "card %s, kind %s, progress %s, waypoint %s, op %s, boss %s, scene %s, alive %d, spawn_t %.1f, enemies %d" % [str("_card" in d and d._card != null), String(d.quest.get("kind_real", d.quest.kind)), str(d.progress.current), str(d.waypoint.round()), str(d.operator.position.round()), str(d.boss != null and not d.boss.rules.dead), str(d.cutscene.playing), d._alive(), d._spawn_t, d.enemies.enemies.size()]
 
 ## drives the chapter `id` until the runner moves on; false when it never does
 func _play_chapter(id: String) -> bool:
@@ -115,8 +121,10 @@ func _play_chapter(id: String) -> bool:
 	var t := 0.0
 	while t < STALL:
 		t += minf(get_process_delta_time(), 0.05)
-		if d == null or d._done_panel != null or String(d.quest.get("id", "")) != id:
+		if d == null or d._done_panel != null or String(d.quest.get("id", "")) != id or String(d.progress.current) == d.ACT_END:
 			return true
+		if "_card" in d and d._card != null:
+			return true   # a chapter card: _cards() takes it
 		if d.cutscene and d.cutscene.playing:
 			d.cutscene._end()
 			await _frames(2)
