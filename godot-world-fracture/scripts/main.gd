@@ -149,6 +149,10 @@ func _ready() -> void:
 	fam.custom_minimum_size = Vector2(0, 48)
 	fam.pressed.connect(_open_home)
 	_dock_add(fam)
+	var emp := Data.button("EMPIRE · businesses, your crew, the factions", true)
+	emp.custom_minimum_size = Vector2(0, 48)
+	emp.pressed.connect(_open_empire)
+	_dock_add(emp)
 	var enc := Data.button("ENCOUNTER JOURNAL · the hidden unique encounters", true)
 	enc.custom_minimum_size = Vector2(0, 48)
 	enc.pressed.connect(_open_journal)
@@ -554,6 +558,15 @@ func _open_home() -> void:
 	home_view = load("res://scripts/life/home_view.gd").new()
 	home_view.closed.connect(func(): home_view.queue_free(); home_view = null)
 	add_child(home_view)
+
+## EMPIRE (scripts/life/empire_view.gd, owner Nov 28: "start a business or a gang … join or start a Fraction")
+var empire_view: Control
+func _open_empire() -> void:
+	if empire_view:
+		return
+	empire_view = load("res://scripts/life/empire_view.gd").new()
+	empire_view.closed.connect(func(): empire_view.queue_free(); empire_view = null)
+	add_child(empire_view)
 
 ## the side missions (scripts/mission/side_board.gd → side_mission.gd): the board, then one mission over the globe
 var side_board: Control
