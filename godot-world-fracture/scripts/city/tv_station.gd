@@ -2,7 +2,13 @@ extends SubViewport
 ## World Fracture television (owner, Nov 28: "nothing shows up on TV … Create tv shows for tv"): six channels drawn live
 ## into a 640×360 texture any screen in the game can wear (`TvStation.shared(tree)` → `texture()`, or `screen_material()`
 ## for a lit screen face). One station runs for the whole game, so every TV in a scene shows the same broadcast and costs
-## one small viewport. `watch(parent)` opens it full screen with CH ◀ ▶ and CLOSE.
+## one small viewport. `watch(parent)` opens it full screen with CH ◀ ▶, GUIDE and CLOSE.
+##
+## Shows (owner, Nov 29: "so players can watch tv like GTA on down time … about 8 shows and 5 episodes each"): data/tv/shows.json
+## holds eight original shows of five episodes. GUIDE lists them; an episode plays as a title card, then its scenes line by line
+## (place, speaker, caption) over the show's look, voiced from audio/tv/<show>_<ep>_<line>.ogg when the clip ships (a line
+## with no clip is timed by its length). The next episode of the show follows; watched episodes are kept in user://tv_seen.json.
+## `play_episode(show, ep)`, `stop_episode()`, signals `episode_changed(text)` / `episode_finished(show_id, ep)`.
 ##
 ## Channels and their shows, in the world's own voice (no real brands, no protected characters):
 ##   NEXUS NEWS 24   the morning desk: headlines with a lower third, the ticker, the weather map
@@ -68,6 +74,29 @@ var _pic: Control
 var _ads: Array = []
 var _font: Font
 signal channel_changed(name: String)
+signal episode_changed(text: String)
+signal episode_finished(show_id: String, ep: int)
+
+const Sound := preload("res://scripts/audio/sound.gd")
+const SHOWS_PATH := "res://data/tv/shows.json"
+const SEEN_PATH := "user://tv_seen.json"
+const VOICE_PATH := "res://audio/tv/%s_%d_%02d.ogg"
+const TITLE_S := 3.5
+## the sets the four new looks draw (news, racing, killbox and wild reuse the channel art): [base, accent]
+const LOOK_COL := {
+	"news": [Color(0.06, 0.16, 0.38), Color(0.85, 0.12, 0.18)],
+	"racing": [Color(0.05, 0.05, 0.08), Color(1.0, 0.72, 0.1)],
+	"killbox": [Color(0.08, 0.02, 0.12), Color(0.2, 0.95, 1.0)],
+	"wild": [Color(0.1, 0.16, 0.1), Color(0.95, 0.75, 0.35)],
+	"noir": [Color(0.03, 0.04, 0.08), Color(0.95, 0.25, 0.32)],
+	"sitcom": [Color(0.86, 0.72, 0.52), Color(0.9, 0.38, 0.22)],
+	"studio": [Color(0.09, 0.05, 0.2), Color(1.0, 0.76, 0.2)],
+	"kitchen": [Color(0.88, 0.86, 0.8), Color(0.8, 0.36, 0.14)],
+}
+
+var shows: Array = []
+var _ep: Dictionary = {}
+var _seen: Dictionary = {}
 
 func _ready() -> void:
 	size = Vector2i(W, H)
@@ -76,6 +105,8 @@ func _ready() -> void:
 	disable_3d = true
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_font = ThemeDB.fallback_font
+	shows = load_shows()
+	_seen = _load_seen()
 	for a: Array in ADS:
 		var tex: Texture2D = load(a[0]) if ResourceLoader.exists(a[0]) else null
 		_ads.append(tex)
@@ -96,6 +127,8 @@ func screen_material() -> StandardMaterial3D:
 	return m
 
 func set_channel(i: int) -> void:
+	_ep = {}
+	Sound.voice_stop()
 	channel = posmod(i, CHANNELS.size())
 	t = 0.0
 	channel_changed.emit(String(CHANNELS[channel].name))
@@ -105,6 +138,8 @@ func channel_id() -> String:
 
 func _process(dt: float) -> void:
 	t += dt
+	if not _ep.is_empty():
+		_step_episode(dt)
 	_pic.queue_redraw()
 
 # ----------------------------------------------------------------------------------------------------- drawing
@@ -113,6 +148,11 @@ func _txt(s: String, p: Vector2, size_px: int, col: Color, width := -1.0, align 
 
 func _paint() -> void:
 	var ch: Dictionary = CHANNELS[channel]
+	if not _ep.is_empty():
+		_episode_frame()
+		_pic.draw_rect(Rect2(W - 190, 12, 178, 26), Color(0, 0, 0, 0.45))
+		_txt(String(shows[_ep.si].channel), Vector2(W - 184, 31), 14, Color(1, 1, 1, 0.9))
+		return
 	match String(ch.id):
 		"news": _news(ch)
 		"racing": _racing(ch)
@@ -317,6 +357,213 @@ func _adbreak(ch: Dictionary) -> void:
 	_txt(String(a[1]), Vector2(24, 304), 26, Color.WHITE)
 	_txt(String(a[2]), Vector2(24, 334), 15, Color(1, 1, 1, 0.85))
 
+
+# ----------------------------------------------------------------------------------------------------- the shows
+static func load_shows() -> Array:
+	if not FileAccess.file_exists(SHOWS_PATH):
+		return []
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(SHOWS_PATH))
+	if d is Dictionary and (d as Dictionary).get("shows") is Array:
+		return (d as Dictionary).shows
+	return []
+
+## an episode's scenes as one list of {place, who, text}, in order
+static func flatten(episode: Dictionary) -> Array:
+	var out: Array = []
+	for sc: Array in episode.get("scenes", []):
+		for l: Array in sc[1]:
+			out.append({ "place": String(sc[0]), "who": String(l[0]), "text": String(l[1]) })
+	return out
+
+static func voice_file(show_id: String, ep: int, line: int) -> String:
+	return VOICE_PATH % [show_id, ep, line]
+
+func _load_seen() -> Dictionary:
+	if not FileAccess.file_exists(SEEN_PATH):
+		return {}
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(SEEN_PATH))
+	return d if d is Dictionary else {}
+
+func _save_seen() -> void:
+	var f := FileAccess.open(SEEN_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(_seen))
+
+func seen(show_id: String, ep: int) -> bool:
+	return _seen.has("%s:%d" % [show_id, ep])
+
+func playing() -> bool:
+	return not _ep.is_empty()
+
+## "THE MORNING DESK · E2 The Parking Dispute"
+func now_playing() -> String:
+	if _ep.is_empty():
+		return ""
+	var sh: Dictionary = shows[_ep.si]
+	return "%s · E%d %s" % [String(sh.title), int(_ep.ei) + 1, String(sh.episodes[_ep.ei].title)]
+
+func play_episode(si: int, ei: int) -> bool:
+	if si < 0 or si >= shows.size():
+		return false
+	var eps: Array = shows[si].episodes
+	if ei < 0 or ei >= eps.size():
+		return false
+	var lines := flatten(eps[ei])
+	if lines.is_empty():
+		return false
+	Sound.voice_stop()
+	_ep = { "si": si, "ei": ei, "lines": lines, "i": -1, "t": 0.0, "len": TITLE_S }
+	t = 0.0
+	episode_changed.emit(now_playing())
+	return true
+
+func stop_episode() -> void:
+	if _ep.is_empty():
+		return
+	_ep = {}
+	Sound.voice_stop()
+	channel_changed.emit(String(CHANNELS[channel].name))
+
+## skip to the next line (or the next episode at the last line)
+func skip_line() -> void:
+	if not _ep.is_empty():
+		_ep.t = float(_ep.len)
+
+func _step_episode(dt: float) -> void:
+	_ep.t = float(_ep.t) + dt
+	if float(_ep.t) < float(_ep.len):
+		return
+	var n: int = int(_ep.i) + 1
+	var lines: Array = _ep.lines
+	if n >= lines.size():
+		_finish_episode()
+		return
+	_ep.i = n
+	_ep.t = 0.0
+	var ln: Dictionary = lines[n]
+	var secs := maxf(2.6, String(ln.text).length() * 0.055 + 1.2)
+	var voiced := Sound.voice_path(voice_file(String(shows[_ep.si].id), int(_ep.ei) + 1, n + 1))
+	if voiced > 0.0:
+		secs = voiced + 0.6
+	_ep.len = secs
+
+func _finish_episode() -> void:
+	var si: int = _ep.si
+	var ei: int = _ep.ei
+	var sid := String(shows[si].id)
+	_seen["%s:%d" % [sid, ei]] = true
+	_save_seen()
+	episode_finished.emit(sid, ei)
+	if ei + 1 < (shows[si].episodes as Array).size():
+		play_episode(si, ei + 1)
+	else:
+		stop_episode()
+
+# ----------------------------------------------------------------------------------------------------- an episode on screen
+func _episode_frame() -> void:
+	var sh: Dictionary = shows[_ep.si]
+	var look := String(sh.look)
+	var col: Array = LOOK_COL.get(look, LOOK_COL.news)
+	var base: Color = col[0]
+	var acc: Color = col[1]
+	var i: int = _ep.i
+	if i < 0:
+		_title_card(sh, base, acc)
+		return
+	var ln: Dictionary = (_ep.lines as Array)[i]
+	match look:
+		"news": _set_news(base, acc)
+		"racing": _racing({ "a": base, "b": acc })
+		"killbox": _killbox({ "a": base, "b": acc })
+		"wild": _wild({ "a": base, "b": acc })
+		"noir": _set_noir(base, acc)
+		"sitcom": _set_sitcom(base, acc)
+		"studio": _set_studio(base, acc)
+		_: _set_kitchen(base, acc)
+	# the place card, the speaker's name and the caption
+	_pic.draw_rect(Rect2(0, 0, 8, H), acc)
+	_pic.draw_rect(Rect2(24, 258, 14 + 7.4 * String(ln.place).length(), 20), Color(0, 0, 0, 0.7))
+	_txt(String(ln.place).to_upper(), Vector2(30, 273), 12, Color(1, 1, 1, 0.9))
+	var who := String(ln.who).replace("_", " ").to_upper()
+	var tag := Color.from_hsv(float(posmod(hash(String(ln.who)), 360)) / 360.0, 0.55, 1.0)
+	_pic.draw_rect(Rect2(24, 282, W - 48, 70), Color(0.02, 0.02, 0.04, 0.95))
+	_pic.draw_rect(Rect2(24, 282, 6, 70), tag)
+	_txt(who, Vector2(40, 300), 13, tag)
+	_pic.draw_multiline_string(_font, Vector2(40, 320), String(ln.text), HORIZONTAL_ALIGNMENT_LEFT, W - 84, 15, 2, Color.WHITE)
+	# the bar: how far through the episode
+	var n := float((_ep.lines as Array).size())
+	_pic.draw_rect(Rect2(0, H - 4, W, 4), Color(0, 0, 0, 0.5))
+	_pic.draw_rect(Rect2(0, H - 4, W * (i + 1) / n, 4), acc)
+
+func _title_card(sh: Dictionary, base: Color, acc: Color) -> void:
+	var a := clampf(minf(float(_ep.t) / 0.5, (TITLE_S - float(_ep.t)) / 0.5), 0.0, 1.0)
+	_pic.draw_rect(Rect2(0, 0, W, H), base.darkened(0.6))
+	_pic.draw_rect(Rect2(0, 150, W, 4), Color(acc, a))
+	_txt(String(sh.title).to_upper(), Vector2(40, 130), 34, Color(1, 1, 1, a), W - 80)
+	_txt("EPISODE %d" % (int(_ep.ei) + 1), Vector2(40, 190), 15, Color(acc, a))
+	_txt(String(sh.episodes[_ep.ei].title), Vector2(40, 222), 24, Color(1, 1, 1, a), W - 80)
+	_txt("%s · %s" % [String(sh.genre), String(sh.channel)], Vector2(40, 262), 14, Color(1, 1, 1, 0.7 * a))
+
+func _set_news(base: Color, acc: Color) -> void:
+	_pic.draw_rect(Rect2(0, 0, W, H), base)
+	for k in 9:
+		_pic.draw_rect(Rect2(20.0 + k * 70.0, 40, 50, 170), Color(0.12, 0.3, 0.6, 0.35 + 0.2 * sin(t * 0.7 + k)))
+	for ax in [220.0, 420.0]:
+		_pic.draw_circle(Vector2(ax, 128), 28, Color(0.55, 0.4, 0.32))
+		_pic.draw_colored_polygon(PackedVector2Array([Vector2(ax - 58, 262), Vector2(ax - 38, 164), Vector2(ax + 38, 164), Vector2(ax + 58, 262)]), Color(0.1, 0.12, 0.18))
+	_pic.draw_rect(Rect2(120, 236, 400, 28), Color(0.15, 0.18, 0.25))
+	_pic.draw_rect(Rect2(0, 262, W, 8), acc)
+
+func _set_noir(base: Color, acc: Color) -> void:
+	_pic.draw_rect(Rect2(0, 0, W, H), base)
+	# the window: a skyline of lit panes behind rain
+	for k in 14:
+		var bh := 70.0 + 120.0 * fposmod(sin(k * 12.9898) * 43.7, 1.0)
+		_pic.draw_rect(Rect2(20.0 + k * 44.0, 250 - bh, 38, bh), Color(0.07, 0.08, 0.13))
+		for w in 5:
+			if fposmod(sin(k * 7.1 + w) * 91.0, 1.0) > 0.55:
+				_pic.draw_rect(Rect2(26.0 + k * 44.0, 258 - bh + w * 18, 6, 8), Color(1.0, 0.8, 0.4, 0.8))
+	_pic.draw_rect(Rect2(500, 70, 110, 34), Color(acc, 0.85 + 0.15 * sin(t * 9.0)))
+	for d in 70:
+		var x := fposmod(d * 53.0 + t * 40.0, W)
+		var y := fposmod(d * 29.0 + t * 380.0, 270.0)
+		_pic.draw_line(Vector2(x, y), Vector2(x - 4, y + 16), Color(0.7, 0.8, 1.0, 0.35), 1)
+
+func _set_sitcom(base: Color, acc: Color) -> void:
+	_pic.draw_rect(Rect2(0, 0, W, H), base)
+	_pic.draw_rect(Rect2(0, 230, W, 130), base.darkened(0.25))
+	_pic.draw_rect(Rect2(60, 50, 150, 110), Color(0.6, 0.8, 0.95))
+	_pic.draw_rect(Rect2(133, 50, 4, 110), base.darkened(0.3))
+	_pic.draw_rect(Rect2(300, 150, 250, 80), acc.darkened(0.2))
+	_pic.draw_rect(Rect2(290, 120, 270, 42), acc)
+	_pic.draw_rect(Rect2(580, 90, 12, 140), Color(0.3, 0.2, 0.15))
+	_pic.draw_circle(Vector2(586, 86), 24, Color(1.0, 0.92, 0.6))
+
+func _set_studio(base: Color, acc: Color) -> void:
+	_pic.draw_rect(Rect2(0, 0, W, H), base)
+	_pic.draw_rect(Rect2(110, 40, 420, 150), Color(0.05, 0.1, 0.25))
+	for k in 16:
+		var bh := 20.0 + 100.0 * fposmod(sin(k * 3.7) * 47.0, 1.0)
+		_pic.draw_rect(Rect2(110.0 + k * 26.0, 190 - bh, 24, bh), Color(0.1, 0.12, 0.3))
+		_pic.draw_rect(Rect2(116.0 + k * 26.0, 196 - bh, 4, 4), Color(acc, 0.9))
+	_pic.draw_rect(Rect2(0, 0, 90, H), base.darkened(0.3))
+	_pic.draw_rect(Rect2(W - 90, 0, 90, H), base.darkened(0.3))
+	_pic.draw_rect(Rect2(170, 214, 300, 46), Color(0.3, 0.18, 0.1))
+	_pic.draw_circle(Vector2(240, 190), 20, Color(0.55, 0.4, 0.32))
+	_pic.draw_circle(Vector2(400, 190), 20, Color(0.5, 0.36, 0.28))
+
+func _set_kitchen(base: Color, acc: Color) -> void:
+	_pic.draw_rect(Rect2(0, 0, W, H), base)
+	_pic.draw_rect(Rect2(0, 200, W, 160), Color(0.45, 0.42, 0.4))
+	_pic.draw_rect(Rect2(0, 196, W, 8), acc)
+	for k in 5:
+		_pic.draw_circle(Vector2(80.0 + k * 120.0, 70), 22, Color(0.55, 0.55, 0.6))
+		_pic.draw_rect(Rect2(78.0 + k * 120.0, 30, 4, 18), Color(0.3, 0.3, 0.33))
+	for k in 6:
+		var y := 190.0 - fposmod(t * 30.0 + k * 22.0, 120.0)
+		_pic.draw_circle(Vector2(300.0 + sin(t + k) * 18.0 + k * 6.0, y), 6, Color(1, 1, 1, 0.25))
+	_pic.draw_rect(Rect2(250, 150, 140, 50), Color(0.35, 0.35, 0.4))
+
 # ----------------------------------------------------------------------------------------------------- watching
 ## the full-screen set: the picture, CH ◀ ▶, the channel's name, CLOSE. Returns the overlay (signal `closed` on it).
 func watch(parent: Node) -> Control:
@@ -350,7 +597,8 @@ func watch(parent: Node) -> Control:
 	b_prev.custom_minimum_size = Vector2(110, 48)
 	b_prev.pressed.connect(func(): set_channel(channel - 1))
 	bar.add_child(b_prev)
-	name_l.custom_minimum_size = Vector2(240, 48)
+	name_l.custom_minimum_size = Vector2(300, 48)
+	name_l.clip_text = true
 	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	name_l.text = "%d · %s" % [CHANNELS[channel].num, CHANNELS[channel].name]
@@ -360,13 +608,83 @@ func watch(parent: Node) -> Control:
 	b_next.custom_minimum_size = Vector2(110, 48)
 	b_next.pressed.connect(func(): set_channel(channel + 1))
 	bar.add_child(b_next)
+	var b_guide := Button.new()
+	b_guide.text = "GUIDE"
+	b_guide.custom_minimum_size = Vector2(110, 48)
+	b_guide.pressed.connect(func(): _guide(o))
+	bar.add_child(b_guide)
 	var close := Button.new()
 	close.text = "CLOSE"
 	close.custom_minimum_size = Vector2(120, 48)
 	close.pressed.connect(func():
+		stop_episode()
 		o.emit_signal("closed")
 		o.queue_free())
 	bar.add_child(close)
 	channel_changed.connect(func(n: String): if is_instance_valid(name_l): name_l.text = "%d · %s" % [CHANNELS[channel].num, n])
+	episode_changed.connect(func(n: String): if is_instance_valid(name_l): name_l.text = n)
 	parent.add_child(o)
 	return o
+
+## the TV guide: every show with its five episodes (✓ = watched); choosing one plays it and closes the guide
+func _guide(parent: Control) -> void:
+	var g := Control.new()
+	g.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	g.mouse_filter = Control.MOUSE_FILTER_STOP
+	var bg := ColorRect.new()
+	bg.color = Color(0.02, 0.02, 0.05, 0.96)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	g.add_child(bg)
+	var head := Label.new()
+	head.text = "TV GUIDE"
+	head.position = Vector2(24, 12)
+	head.add_theme_font_size_override("font_size", 26)
+	g.add_child(head)
+	var back := Button.new()
+	back.text = "BACK"
+	back.custom_minimum_size = Vector2(110, 44)
+	back.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	back.offset_left = -134
+	back.offset_top = 10
+	back.offset_right = -24
+	back.offset_bottom = 54
+	back.pressed.connect(func(): g.queue_free())
+	g.add_child(back)
+	var sc := ScrollContainer.new()
+	sc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	sc.offset_top = 64
+	sc.offset_left = 24
+	sc.offset_right = -24
+	sc.offset_bottom = -12
+	g.add_child(sc)
+	var box := VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_theme_constant_override("separation", 6)
+	sc.add_child(box)
+	for si in shows.size():
+		var sh: Dictionary = shows[si]
+		var title := Label.new()
+		title.text = "%s   ·   %s · %s" % [String(sh.title).to_upper(), String(sh.genre), String(sh.channel)]
+		title.add_theme_font_size_override("font_size", 18)
+		title.add_theme_color_override("font_color", (LOOK_COL.get(String(sh.look), LOOK_COL.news) as Array)[1])
+		box.add_child(title)
+		var blurb := Label.new()
+		blurb.text = String(sh.blurb)
+		blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		blurb.custom_minimum_size = Vector2(560, 0)
+		blurb.add_theme_font_size_override("font_size", 13)
+		box.add_child(blurb)
+		var eps: Array = sh.episodes
+		for ei in eps.size():
+			var b := Button.new()
+			b.text = "%s  E%d · %s" % ["✓" if seen(String(sh.id), ei) else "▶", ei + 1, String(eps[ei].title)]
+			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			b.custom_minimum_size = Vector2(0, 40)
+			b.pressed.connect(func():
+				play_episode(si, ei)
+				g.queue_free())
+			box.add_child(b)
+		var gap := Control.new()
+		gap.custom_minimum_size = Vector2(0, 10)
+		box.add_child(gap)
+	parent.add_child(g)

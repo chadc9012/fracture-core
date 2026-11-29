@@ -747,7 +747,7 @@ func _apartment() -> void:
 	tv.rotation.y = -PI / 2
 	tv.name = "TV"
 	_root().add_child(tv)
-	_interact("apt", c + Vector3(6.6, 0, -0.5), 1.8, "Watch TV", _watch_tv, func() -> bool: return story.phase == "MORNING", "news")
+	_interact("apt", c + Vector3(6.6, 0, -0.5), 1.8, "Watch TV", _watch_tv, func() -> bool: return story.phase == "MORNING" or _home, "news")
 	# kitchen (south-east): counter run, island, stools, fridge, pendants
 	var cab := Materials.pbr("wood_floor", Color(0.25, 0.25, 0.27), 1.0, 0.6)
 	_solid(Vector3(5.0, 0.95, 0.7), c + Vector3(4.6, 0.48, 5.1), cab)

@@ -1,0 +1,253 @@
+{
+  "note": "Original fictional television for World Fracture. No real brands, no protected characters. Each episode is a list of scenes; a scene is a place card and spoken lines [speaker, text]. Voiced by tools/make_tv_voices.py into audio/tv/<show>_<ep>_<line>.ogg.",
+  "shows": [
+    {
+      "id": "morning-desk", "title": "The Morning Desk", "channel": "NEXUS NEWS 24", "look": "news", "genre": "News",
+      "blurb": "Nexus City wakes up with Priya Anand and Tom Ruiz: headlines, weather and one story that should not be funny.",
+      "episodes": [
+        { "title": "The Flicker", "scenes": [
+          ["Studio A", [["PRIYA", "Good morning, Nexus City. If your lights blinked at four this morning, you were not dreaming."], ["TOM", "The grid says maintenance. The grid says that every time. We asked what kind of maintenance and got a very long hold tune."], ["PRIYA", "Crews are working near the stability towers in the Central District. Expect more flickers through the afternoon."]]],
+          ["Central District", [["REPORTER_ALI", "I am standing under tower seven. A technician told me not to stand under tower seven."], ["TOM", "Did you move?"], ["REPORTER_ALI", "I moved with great dignity."]]],
+          ["Studio A", [["PRIYA", "Metro Line Three is running on time. Please enjoy that sentence, it may not last."], ["TOM", "Weather after the break. It is clear. Suspiciously clear."]]]
+        ]},
+        { "title": "The Parking Dispute", "scenes": [
+          ["Studio A", [["TOM", "A Solara landlord and a tenant are in a legal fight over one parking space and an ancient delivery van."], ["PRIYA", "The van has not moved in eleven years. It has since grown a small tree."]]],
+          ["Haven Court", [["REPORTER_ALI", "The tenant claims squatter's rights over the space. The landlord claims the tree is a tenant too."], ["LANDLORD", "I am not renting to a tree. That is not a lease. That is a forest."], ["TENANT", "The tree pays on time. You cannot say that about the others."]]],
+          ["Studio A", [["PRIYA", "A judge will decide on Friday."], ["TOM", "My money is on the tree."]]]
+        ]},
+        { "title": "Lights Over Frostveil", "scenes": [
+          ["Studio A", [["PRIYA", "Rangers in Frostveil report a green aurora brighter than any on record."], ["TOM", "Scientists are on their way. So are about four hundred people with cameras."]]],
+          ["Frostveil Ridge", [["REPORTER_ALI", "It is minus six, I cannot feel my face, and the sky is doing something extraordinary."], ["DR_HALE", "This is not a normal aurora. The colour is wrong, and it is moving against the wind."], ["REPORTER_ALI", "Is that dangerous, Doctor?"], ["DR_HALE", "It is beautiful. Those are not always different things."]]],
+          ["Studio A", [["TOM", "We will stay on this one."], ["PRIYA", "And we will keep our hats on."]]]
+        ]},
+        { "title": "Market Watch", "scenes": [
+          ["Studio A", [["PRIYA", "The Nex held steady this morning. Solara solar shares rose four per cent on the new array."], ["TOM", "In other news, a man in Neon City has sold a single left shoe for nine thousand Nex."]]],
+          ["Exchange Floor", [["BROKER", "It is a very good shoe. It has provenance. It was worn once, at a very important run."], ["REPORTER_ALI", "Where is the right shoe?"], ["BROKER", "We do not discuss the right shoe."]]],
+          ["Studio A", [["TOM", "Financial advice: do not buy the shoe."], ["PRIYA", "That is not financial advice, that is just advice."]]]
+        ]},
+        { "title": "The Last Broadcast of the Week", "scenes": [
+          ["Studio A", [["PRIYA", "Friday. We made it, Nexus City."], ["TOM", "We have a quiet news day, which means something is about to happen."]]],
+          ["Newsroom", [["PRODUCER", "Breaking. A flock of drones has delivered four thousand pizzas to the wrong building."], ["TOM", "Which building?"], ["PRODUCER", "The courthouse. During a trial."]]],
+          ["Studio A", [["PRIYA", "The jury has reportedly reached a verdict. It is mushroom."], ["TOM", "That is all for this week. Be kind to the grid."]]]
+        ]}
+      ]
+    },
+    {
+      "id": "grid-racing", "title": "Grid Racing Tonight", "channel": "GRID RACING", "look": "racing", "genre": "Sport",
+      "blurb": "The Nexus Grand Prix season, lap by lap, with Dante Cole in the booth and Lena Voss on the pit wall.",
+      "episodes": [
+        { "title": "Qualifying Night", "scenes": [
+          ["The Booth", [["DANTE", "Welcome to the Nexus Grand Prix. Twelve laps, one circuit, and a city that will not stop honking."], ["LENA", "Qualifying is where the bold ones show up. Vex is on provisional pole by a tenth."]]],
+          ["Pit Wall", [["LENA", "Kairo is on a hot lap. Sector one is purple. Sector two is purple. He is having a very good evening."], ["KAIRO", "Radio check. The car is happy. I am happy. Please do not ask me how."]]],
+          ["The Booth", [["DANTE", "And that is the lap. Kairo takes pole by four hundredths."], ["LENA", "Four hundredths. Less time than it takes to read this sentence."]]]
+        ]},
+        { "title": "Lap One", "scenes": [
+          ["The Booth", [["DANTE", "Lights out and away we go. Vex has a flying start. Kairo is boxed in on the inside."], ["LENA", "Turn three is going to be messy. It is always messy."]]],
+          ["Turn Three", [["DANTE", "Contact! Luna Reyes is sideways, Drake is through, and the marshals are very busy."], ["LUNA", "I am fine. The wall is also fine. We talked about it."]]],
+          ["The Booth", [["LENA", "Safety car. That bunches the field and resets everything."], ["DANTE", "Which is exactly what Silas needed."]]]
+        ]},
+        { "title": "The Undercut", "scenes": [
+          ["Pit Wall", [["LENA", "Lap six. Silas is in early. That is the undercut, and it is a big gamble."], ["SILAS", "New tyres on. Tell me the gap."], ["ENGINEER", "Two point one. You are going to catch him by lap nine."]]],
+          ["The Booth", [["DANTE", "Fresh rubber, clear air. Silas is setting purple laps."], ["LENA", "Vex has to respond or lose the lead on strategy alone."]]],
+          ["Pit Wall", [["ENGINEER", "Box, box, box."], ["VEX", "Copy. Pitting. Do not drop the wheel nut."], ["ENGINEER", "Please do not say that out loud."]]]
+        ]},
+        { "title": "Rain Over the Harbour", "scenes": [
+          ["The Booth", [["DANTE", "The sky has opened over the harbour. The track is wet. This is going to get interesting."], ["LENA", "Slicks are about to become very bad ideas."]]],
+          ["Harbour Straight", [["DANTE", "Noor is the first to the pits for intermediates. Brave. Or confused."], ["NOOR", "The grip is better than it looks. Tell the others nothing."]]],
+          ["The Booth", [["LENA", "She is gaining two seconds a lap. The call was brilliant."], ["DANTE", "Never doubt Noor. Or umbrellas."]]]
+        ]},
+        { "title": "Grand Finale", "scenes": [
+          ["The Booth", [["DANTE", "Final lap of the Nexus Grand Prix. Kairo leads, Silas is half a second behind."], ["LENA", "Everything comes down to the last chicane."]]],
+          ["Last Chicane", [["SILAS", "I see the gap. I see the gap. I am going for the gap."], ["KAIRO", "Do not go for the gap."], ["DANTE", "They touch! They are both through! Kairo by a nose!"]]],
+          ["Podium", [["KAIRO", "I would like to thank my team, my car, and the chicane for being so wide."], ["SILAS", "I would like to thank no one. Next year."]]]
+        ]}
+      ]
+    },
+    {
+      "id": "wild-fracture", "title": "Wild Fracture", "channel": "WILD FRACTURE", "look": "wild", "genre": "Nature documentary",
+      "blurb": "Sir Edmund Pryce explores the strange new wildlife that grew up around the Fracture.",
+      "episodes": [
+        { "title": "Dusk in the Verdant Forest", "scenes": [
+          ["Verdant Forest", [["NARRATOR", "Dusk in the Verdant Forest. For the creatures that live here, the day is only beginning."], ["NARRATOR", "Since the Fracture, the canopy grows faster than any forest on record."]]],
+          ["The River", [["NARRATOR", "A herd moves along the river. The young stay in the middle, where it is safest."], ["NARRATOR", "Above them, the eagles circle. They have learned to ride the warm air off the rift."]]],
+          ["Night", [["NARRATOR", "Night brings the hunters. Nothing in this forest wastes a sound."]]]
+        ]},
+        { "title": "The Glass Deer", "scenes": [
+          ["Crystal Badlands", [["NARRATOR", "Here in the Crystal Badlands, evolution has taken a very sparkly turn."], ["NARRATOR", "This is the glass deer. Its antlers grow from the same crystal that covers the valley."]]],
+          ["The Ridge", [["NARRATOR", "At dawn, the stag lowers its antlers into the light. The valley lights up with a thousand small rainbows."], ["NARRATOR", "He is not showing off. Well. He is a little bit showing off."]]],
+          ["The Herd", [["NARRATOR", "The does are unimpressed. They have seen this all before."]]]
+        ]},
+        { "title": "Frostveil After Dark", "scenes": [
+          ["Frostveil", [["NARRATOR", "Minus twenty at night. Frostveil is no place for the unprepared."], ["NARRATOR", "The snow foxes hunt by sound alone, listening for movement beneath the ice."]]],
+          ["The Ice Shelf", [["NARRATOR", "A fox leaps, and dives headfirst through the crust. A perfect strike. Then a long, unhappy pause."], ["NARRATOR", "Nature is rarely dignified."]]],
+          ["Aurora", [["NARRATOR", "Above them, the green lights turn the night to a slow, silent fire."]]]
+        ]},
+        { "title": "The Reef That Walks", "scenes": [
+          ["Azure Isles", [["NARRATOR", "In the Azure Isles, the reef does something no reef should. It moves."], ["NARRATOR", "Every spring, the coral colonies march ashore on thousands of tiny legs."]]],
+          ["The Shallows", [["NARRATOR", "They are in no hurry. The journey takes eleven days, and there is a great deal of bickering."], ["NARRATOR", "The scientists call it the Parade. The crabs call it a commute."]]],
+          ["The Beach", [["NARRATOR", "By morning, the beach is a garden. By evening, it is the ocean again."]]]
+        ]},
+        { "title": "What the Fracture Left", "scenes": [
+          ["Rift Edge", [["NARRATOR", "At the edge of the Fracture, the air hums. Nothing here should be alive."], ["NARRATOR", "And yet, in the cold light of the rift, something has made a home."]]],
+          ["The Nest", [["NARRATOR", "A hatchling stirs. It has the wings of a bird and the eyes of something older."], ["NARRATOR", "Its mother watches the horizon. She has learned to be afraid of the sky."]]],
+          ["Farewell", [["NARRATOR", "The world broke. The wild kept going. Perhaps that is the oldest story there is."]]]
+        ]}
+      ]
+    },
+    {
+      "id": "killbox-live", "title": "Killbox Live", "channel": "KILLBOX LIVE", "look": "killbox", "genre": "Arena sport",
+      "blurb": "Team arena combat from the Fracture Floor, called by Rex Navarro and Jade Okonkwo-Reyes.",
+      "episodes": [
+        { "title": "Opening Night", "scenes": [
+          ["Broadcast Deck", [["REX", "Welcome to Killbox Live! Two teams, one arena, and a zone that is smaller than your patience."], ["JADE", "Nyx-7 and Razorback open the season. Fan favourites against fan favourites."]]],
+          ["The Floor", [["REX", "Round one! Razorback pushes the east deck. Nyx-7 flanks through the vents."], ["JADE", "Oh, that is a clean split. He did not even see her."]]],
+          ["Broadcast Deck", [["REX", "Nyx-7 takes it three to two!"], ["JADE", "Somebody check on Razorback. He is staring at a wall."]]]
+        ]},
+        { "title": "The Zone Closes", "scenes": [
+          ["Broadcast Deck", [["JADE", "Ninety seconds left. The zone is shrinking. Every position is a bad one."], ["REX", "That is the beauty of it, Jade. Pain, with a countdown."]]],
+          ["The Floor", [["REX", "Halcyon holds the centre alone! Ironside is coming up behind!"], ["HALCYON", "Do not look behind you. Do not look behind you. Look behind you."]]],
+          ["Broadcast Deck", [["JADE", "Both eliminated by the zone. A draw. Nobody wins. Everyone loses. Wonderful."]]]
+        ]},
+        { "title": "Underdog", "scenes": [
+          ["Broadcast Deck", [["REX", "Ghostline are ranked last. They have lost eleven straight. Their coach is wearing a very brave tie."], ["JADE", "A tie can only do so much."]]],
+          ["The Floor", [["REX", "Ghostline pushes! Cipher-One is overwhelmed! No, wait! A trap! A trap in the vent!"], ["GHOSTLINE", "I told them. I told them about the vent."]]],
+          ["Broadcast Deck", [["REX", "An upset! Ghostline wins! Somebody get that coach a better tie!"]]]
+        ]},
+        { "title": "Rivalry Round", "scenes": [
+          ["Broadcast Deck", [["JADE", "Volt and Ironside have a history. Three seasons, two broken trophies, and one very awkward wedding."], ["REX", "Today it ends. One of them leaves with pride. The other leaves with a bill."]]],
+          ["The Floor", [["VOLT", "You still owe me for the trophy."], ["IRONSIDE", "You broke it first."], ["VOLT", "It was a very fragile trophy."]]],
+          ["Broadcast Deck", [["REX", "Ironside wins in overtime. The wedding invitation is in the mail."]]]
+        ]},
+        { "title": "The Final", "scenes": [
+          ["Broadcast Deck", [["REX", "The Fracture Floor final! Nyx-7 against Halcyon, everything on the line."], ["JADE", "The best two squads. The smallest zone. The loudest crowd in Nexus."]]],
+          ["The Floor", [["REX", "Match point! Nyx-7 sprints the bridge! Halcyon fires! A miss! And the crowd goes wild!"], ["NYX7", "Tell my mother I am on television. Tell her I am not hurt. Tell her I am a little hurt."]]],
+          ["Trophy Stage", [["JADE", "Nyx-7, champion of the season. How do you feel?"], ["NYX7", "Like I could sleep for a week. Or take on the whole arena again. Ask me tomorrow."]]]
+        ]}
+      ]
+    },
+    {
+      "id": "ashfall-row", "title": "Ashfall Row", "channel": "NEXUS DRAMA", "look": "noir", "genre": "Crime drama",
+      "blurb": "Detective Mara Quill works the rough end of the city under a sky that never quite clears.",
+      "episodes": [
+        { "title": "Cold Open", "scenes": [
+          ["Ashfall Row, Night", [["QUILL", "Rain on the neon, rain on the glass. It was the kind of night where the city forgets your name."], ["OFFICER", "Detective, we have a body behind the noodle bar."], ["QUILL", "Of course we do."]]],
+          ["Behind the Noodle Bar", [["COWELL", "No wallet, no phone, and a very expensive left shoe."], ["QUILL", "Where is the right shoe?"], ["COWELL", "That is the question, is it not?"]]],
+          ["Quill's Car", [["QUILL", "Every story starts with a shoe. This one will end with a lie."]]]
+        ]},
+        { "title": "The Informant", "scenes": [
+          ["The Blue Lantern Bar", [["QUILL", "You said you had a name."], ["INFORMANT", "I have a name, a rumour, and a very large drink. Which do you want first?"], ["QUILL", "The name."]]],
+          ["Alley", [["INFORMANT", "They call him the Cartographer. He does not draw maps. He makes places disappear."], ["QUILL", "Where does he work?"], ["INFORMANT", "Wherever the lights flicker."]]],
+          ["Quill's Car", [["QUILL", "The lights flicker everywhere in this city. That is the problem."]]]
+        ]},
+        { "title": "The Cartographer", "scenes": [
+          ["Warehouse 9", [["QUILL", "Police. Hands where I can see them."], ["CARTOGRAPHER", "Detective Quill. I have been drawing you for weeks. Your coat is a very difficult shape."]]],
+          ["Warehouse 9", [["CARTOGRAPHER", "Every block you walk, every door you open, I have already drawn it. You are a line on my page."], ["QUILL", "Then draw this. Put the pen down."]]],
+          ["Rooftop", [["COWELL", "He is in custody. He asked for a pencil. I did not give him a pencil."], ["QUILL", "Good. Never give him a pencil."]]]
+        ]},
+        { "title": "Dirty Hands", "scenes": [
+          ["Precinct Eleven", [["CHIEF", "Quill. In my office. Now."], ["QUILL", "Chief. If this is about the car, I can explain the car."], ["CHIEF", "It is about the Cartographer's map. It has a name on it. It is yours."]]],
+          ["Interview Room", [["QUILL", "The map was a forgery. Somebody planted it."], ["CHIEF", "Then who?"], ["QUILL", "Somebody in this building."]]],
+          ["Corridor", [["COWELL", "Whatever it costs, I will stand with you."], ["QUILL", "It will cost a lot, partner. Pick a good coat."]]]
+        ]},
+        { "title": "Last Light on Ashfall", "scenes": [
+          ["Precinct Eleven", [["QUILL", "I know who planted the map. It was you, Chief."], ["CHIEF", "Quill. Think very carefully about what you say next."]]],
+          ["Rooftop, Dawn", [["CHIEF", "I did what I had to do. The city does not run on clean hands."], ["QUILL", "Then it does not run for much longer."]]],
+          ["Ashfall Row, Dawn", [["QUILL", "The rain stopped. It does that, sometimes. The city does not thank you for it, but you notice."]]]
+        ]}
+      ]
+    },
+    {
+      "id": "rent-control", "title": "Rent Control", "channel": "NEXUS COMEDY", "look": "sitcom", "genre": "Sitcom",
+      "blurb": "Four tenants, one landlord and one apartment building that is definitely haunted by someone who owes money.",
+      "episodes": [
+        { "title": "The Leak", "scenes": [
+          ["Apartment 4B", [["DEV", "There is a drip in my ceiling."], ["MAYA", "That is not a drip. That is the upstairs neighbour's bath."], ["DEV", "Does the upstairs neighbour know?"], ["MAYA", "The upstairs neighbour is the landlord."]]],
+          ["The Lobby", [["MR_BRODY", "A leak is a feature. It gives the building character."], ["DEV", "It is giving the building a lake."]]],
+          ["Apartment 4B", [["DEV", "We are going to need a bigger bucket."], ["MAYA", "We are going to need a better lawyer."]]]
+        ]},
+        { "title": "Quiet Hours", "scenes": [
+          ["The Stairwell", [["TESSA", "Quiet hours begin at ten. It is ten oh one. Who is playing the trombone?"], ["DEV", "That is not a trombone. That is Maya's alarm clock."]]],
+          ["Apartment 4B", [["MAYA", "It is an alarm for my meeting."], ["TESSA", "Your meeting is at nine. It is ten oh two."], ["MAYA", "I set it very early."]]],
+          ["The Lobby", [["MR_BRODY", "Quiet hours are a recommendation. Please be loud somewhere else."]]]
+        ]},
+        { "title": "Roommate Wanted", "scenes": [
+          ["Apartment 4B", [["MAYA", "Our spare room is empty. We need a roommate who is tidy, quiet and has an excellent credit score."], ["DEV", "Or a houseplant. A houseplant is also quiet."]]],
+          ["The Interview", [["APPLICANT", "I have no credit history, no job and a snake. But I am very clean."], ["DEV", "How big is the snake?"], ["APPLICANT", "He is a large boy."]]],
+          ["Apartment 4B", [["MAYA", "We are getting the houseplant."], ["DEV", "Agreed. I am naming it Gerald."]]]
+        ]},
+        { "title": "Rooftop Party", "scenes": [
+          ["The Rooftop", [["TESSA", "A rooftop party is a bold idea. The roof has no railing."], ["DEV", "It has a very sturdy chair. That counts as a railing."]]],
+          ["The Rooftop", [["MR_BRODY", "I have invited my entire family. Eighty people. They bring their own chairs."], ["MAYA", "Please do not bring the chairs."]]],
+          ["The Lobby", [["TESSA", "The roof is holding. The chairs are holding. Somehow, we are holding."]]]
+        ]},
+        { "title": "The Eviction Notice", "scenes": [
+          ["The Lobby", [["MR_BRODY", "Residents. I have terrible news. The building is being sold."], ["DEV", "Sold to who?"], ["MR_BRODY", "To a very polite company called Solara Living."]]],
+          ["Apartment 4B", [["MAYA", "We have thirty days. We could fight it."], ["TESSA", "Or we could leave. Quietly."], ["DEV", "Gerald would never leave."]]],
+          ["The Rooftop", [["MR_BRODY", "I will miss you all. Even the trombone."], ["MAYA", "It was an alarm clock."], ["MR_BRODY", "I know. I will miss it anyway."]]]
+        ]}
+      ]
+    },
+    {
+      "id": "last-call", "title": "Last Call with Dex Mallory", "channel": "NEXUS LATE", "look": "studio", "genre": "Late-night talk",
+      "blurb": "Dex Mallory, a band called the Idle Hands and a guest who never answers a question straight.",
+      "episodes": [
+        { "title": "Monologue", "scenes": [
+          ["The Late Studio", [["DEX", "Good evening, Nexus City. I am Dex Mallory and this is Last Call. Please enjoy yourselves and tip your drone."], ["DEX", "The grid flickered again this week. Officials say it is maintenance. My landlord says that about everything."]]],
+          ["The Desk", [["DEX", "A man in Solara sold his left shoe for nine thousand Nex. He is now looking for the right shoe. He found it. It was on his foot."]]],
+          ["The Band", [["DEX", "Ladies and gentlemen, the Idle Hands! If they play badly, that is a bit. If they play well, that is a surprise."]]]
+        ]},
+        { "title": "Celebrity Guest", "scenes": [
+          ["The Desk", [["DEX", "My first guest is a legend of the Grid Racing circuit. Please welcome Kairo Okafor!"], ["KAIRO", "Hello, Dex. Thank you. It is good to be seated."]]],
+          ["The Interview", [["DEX", "You won the Grand Prix. How does it feel?"], ["KAIRO", "Fast. And then very still."], ["DEX", "Deep. Truly deep."]]],
+          ["The Desk", [["DEX", "Kairo, thank you. We will be right back with someone who does not drive."]]]
+        ]},
+        { "title": "Mystery Guest", "scenes": [
+          ["The Desk", [["DEX", "Our next guest requested a mask and a voice changer. Please welcome the Hooded Visitor!"], ["VISITOR", "Hello. I am a person. I do not have any secrets."]]],
+          ["The Interview", [["DEX", "What do you do?"], ["VISITOR", "I handle logistics. For people. That are in places. Sometimes."], ["DEX", "That is the most honest answer I have had all week."]]],
+          ["The Desk", [["DEX", "We will be right back. Please do not follow the Visitor home."]]]
+        ]},
+        { "title": "Audience Questions", "scenes": [
+          ["The Late Studio", [["DEX", "Tonight, you ask the questions. Sir in the third row. Go ahead."], ["AUDIENCE_1", "Why is the grid so unreliable?"], ["DEX", "It is a very old grid. It is tired. We should all be kinder to it."]]],
+          ["The Late Studio", [["AUDIENCE_2", "Do you ever get nervous?"], ["DEX", "Every night. Then I remember the band is behind me and it all becomes a funeral."], ["BANDLEADER", "We heard that."]]],
+          ["The Desk", [["DEX", "That is the show. Be good to each other. Or at least, be good to your landlord."]]]
+        ]},
+        { "title": "The Last Last Call", "scenes": [
+          ["The Late Studio", [["DEX", "Friends, this is the final episode of the season. I would like to say something heartfelt."], ["DEX", "I have nothing. I have a joke about a shoe."]]],
+          ["The Desk", [["DEX", "Thank you to the band, the crew and the one drone who always delivers my coffee."], ["BANDLEADER", "We will miss you, Dex."], ["DEX", "I am on again on Monday."]]],
+          ["The Late Studio", [["DEX", "Goodnight, Nexus City. May your lights stay on and your landlord stay quiet."]]]
+        ]}
+      ]
+    },
+    {
+      "id": "fracture-kitchen", "title": "Fracture Kitchen", "channel": "HAVEN HOME", "look": "kitchen", "genre": "Cooking competition",
+      "blurb": "Chef Imogen Sato and Chef Bruno Castell judge home cooks working with ingredients the Fracture left behind.",
+      "episodes": [
+        { "title": "The Mystery Basket", "scenes": [
+          ["The Kitchen", [["IMOGEN", "Welcome to Fracture Kitchen. Tonight, our cooks open the mystery basket."], ["BRUNO", "Inside, a glowing mushroom, a jar of something blue and a very confused crab."]]],
+          ["The Stations", [["COOK_ARI", "The crab is looking at me. I do not think it wants to be a starter."], ["IMOGEN", "Ari, the crab is not part of the dish. It is a guest."]]],
+          ["The Judges' Table", [["BRUNO", "The mushroom risotto is excellent. The crab is still unclaimed."]]]
+        ]},
+        { "title": "Street Food Showdown", "scenes": [
+          ["The Kitchen", [["IMOGEN", "Today is street food. Thirty minutes. One cart. No fear."], ["COOK_DEV", "I have never made a street food. I have only eaten them."]]],
+          ["The Stations", [["COOK_MAYA", "Noodle skewers with a tamarind glaze. It is going to be loud."], ["BRUNO", "Loud is good. Burnt is not loud. Burnt is silent."]]],
+          ["The Judges' Table", [["IMOGEN", "Maya, this is the best dish of the week."], ["COOK_MAYA", "Do I get the crab?"], ["IMOGEN", "No one gets the crab."]]]
+        ]},
+        { "title": "The Dessert Fracture", "scenes": [
+          ["The Kitchen", [["BRUNO", "Dessert round. Each of you must build something that falls apart on purpose."], ["COOK_ARI", "I do that by accident every day."]]],
+          ["The Stations", [["COOK_DEV", "I am making a collapsing chocolate dome. Please do not breathe on it."], ["IMOGEN", "We are breathing normally, Dev."]]],
+          ["The Judges' Table", [["BRUNO", "Dev's dome stayed together right up to the end. Then it did not. Perfectly timed."]]]
+        ]},
+        { "title": "Family Recipe", "scenes": [
+          ["The Kitchen", [["IMOGEN", "Today, each of you cooks the dish your family made when you were small."], ["COOK_MAYA", "My grandmother's rice. She never wrote it down."]]],
+          ["The Stations", [["COOK_ARI", "My mother's soup. It is mostly patience."], ["BRUNO", "That is the hardest ingredient to measure."]]],
+          ["The Judges' Table", [["IMOGEN", "Maya, your rice tastes like a place. I have never been there, and I miss it."]]]
+        ]},
+        { "title": "The Grand Final", "scenes": [
+          ["The Kitchen", [["IMOGEN", "The final three. A five-course menu. Three hours. One crab, finally."], ["BRUNO", "Cooks, you may begin."]]],
+          ["The Stations", [["COOK_DEV", "I am cooking the crab. The crab has accepted this."], ["COOK_ARI", "I am not cooking the crab. I am the crab's lawyer."]]],
+          ["The Winner's Table", [["IMOGEN", "The winner of Fracture Kitchen is Maya!"], ["COOK_MAYA", "I would like to thank my grandmother, and the crab, for staying out of my way."], ["BRUNO", "The crab is walking out of the studio. He seems fine with it."]]]
+        ]}
+      ]
+    }
+  ]
+}
