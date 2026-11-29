@@ -93,14 +93,24 @@ static func mission_of(id: String) -> Dictionary:
 
 ## open when the main story has finished its `after` mission (a faction's own missions open three missions earlier,
 ## after Mission 5, for whoever stood with it), and not yet past its `until`
-static func is_open(m: Dictionary, story_done: Array, choice: String) -> bool:
+## the story mission still in front of `m` ("" when the story has opened it) — the faction line waits on Mission 05's
+## choice (yours at 05, the others' at 08)
+static func gate(m: Dictionary, story_done: Array, choice: String) -> String:
 	var after := String(m.get("after", ""))
 	if String(m.get("faction", "")) != "" and String(m.faction) == choice and story_done.has("05"):
 		after = "05" if after == "05" or after == "08" else after
 	elif String(m.get("faction", "")) != "" and after == "05":
 		after = "08"
-	if after != "" and not story_done.has(after):
-		return false
+	return "" if after == "" or story_done.has(after) else after
+
+## (owner, Nov 28: the story is not the only key — influence.gd: enough influence, or the lead bought with Nex, opens it
+## too; `p` is the profile those read, {} for the story alone)
+static func is_open(m: Dictionary, story_done: Array, choice: String, p := {}) -> bool:
+	var after := gate(m, story_done, choice)
+	if after != "":
+		var Influence = load("res://scripts/progress/influence.gd")
+		if p.is_empty() or not (Influence.has_lead(p, String(m.get("id", ""))) or Influence.score(p) >= Influence.needs(after)):
+			return false
 	var until := String(m.get("until", ""))
 	return until == "" or not story_done.has(until)
 
