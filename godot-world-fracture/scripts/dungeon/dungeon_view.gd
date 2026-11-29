@@ -562,13 +562,9 @@ func _step_shaft(dt: float) -> void:
 		var edge: MeshInstance3D = (l.node as Node3D).get_node("Edge")
 		edge.material_override = Kit.glyph(Color(0.35, 0.85, 1.0), 3.0) if l.wait > 0.0 and not locked else Kit.glyph(Color(1.0, 0.4, 0.25) if locked else Color(0.3, 0.4, 0.5), 1.2)
 	# where the operator stands: remember it; a fall of more than 6 m puts them back there
+	# (a lift's rider counts as standing: it is carried down, not falling)
 	if operator.grounded:
-		var on_lift := false
-		for l in lifts:
-			if (l.rect as Rect2).has_point(Vector2(operator.position.x, operator.position.z)):
-				on_lift = true
-		if not on_lift:
-			_safe = operator.position
+		_safe = operator.position
 	if operator.position.y < _safe.y - 6.0:
 		operator.position = _safe
 		operator.velocity = Vector3.ZERO
