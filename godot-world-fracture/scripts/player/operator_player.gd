@@ -8,6 +8,7 @@ const Sound := preload("res://scripts/audio/sound.gd")
 ## follow the speed. `sprint` runs faster. Whoever owns the scene gives it `ground_at`, `obstacles` and `bounds`.
 
 const Rig := preload("res://scripts/character/character_rig.gd")
+const MoveClips := preload("res://scripts/character/move_clips.gd")
 const Sovereign := preload("res://scripts/mission/sky_sovereign.gd")
 const Settings := preload("res://scripts/front/settings_store.gd")
 const CharacterStore := preload("res://scripts/character/character_store.gd")
@@ -174,6 +175,20 @@ var _tr_from := Vector3.ZERO
 var _tr_to := Vector3.ZERO
 var _tr_peak := 0.0
 var _tr_exit := 0.0          # flat speed carried on after it
+## the mocap clip playing for the traversal ("" = the key-posed one), and how fast each is played: the captures run long
+## (a 3.8 s ledge pull-up) and a fight wants them quicker, so the move's time is the clip's length over this
+var _tr_clip := ""
+const MOCAP_SPEED := { "vault": 1.5, "mantle_low": 1.5, "mantle_high": 2.0, "ledge_catch": 1.1 }
+var _moves_in := false
+
+## the mocap movement clips (move_clips.gd) on the operator's own body, once; walkers and bots never load them
+func _mocap() -> bool:
+	if not parkour or not rig or not rig.anim:
+		return false
+	if not _moves_in and rig.skeleton:
+		MoveClips.install(rig.anim, rig.skeleton)
+		_moves_in = true
+	return rig.anim.has_animation(MoveClips.key("crouch"))
 ## the boxes within NEAR_R of the body, gathered once a frame (the street holds ~1,000; every parkour check reads these)
 const NEAR_R := 4.5
 var _near: Array[AABB] = []
@@ -292,7 +307,7 @@ func _try_traverse(dir: Vector3, airborne: bool, auto := false) -> bool:
 		land.y = ground_at.call(land.x, land.z) as float
 		land.y = floor_at(land.x, land.z, land.y)
 		if absf(land.y - position.y) <= 1.5 and _room_at(land):
-			_start_traverse("vault", land, box.end.y + 0.3, VAULT_T, maxf(Vector2(velocity.x, velocity.z).length(), RUN * 0.8))
+			_start_traverse("vault", land, box.end.y + 0.3, VAULT_T, maxf(Vector2(velocity.x, velocity.z).length(), RUN * 0.8), "vault")
 			return true
 	if auto:
 		return false
@@ -302,11 +317,22 @@ func _try_traverse(dir: Vector3, airborne: bool, auto := false) -> bool:
 		var on := face + dir * minf(maxf(float(l.depth) * 0.5, 0.0), RADIUS + 0.3)
 		on.y = box.end.y
 		if float(l.depth) >= RADIUS * 1.2 and _room_at(on):
-			_start_traverse("mantle", on, box.end.y, MANTLE_T * clampf(rise / MANTLE_MAX, 0.65, 1.0), 0.0)
+			var clip := "ledge_catch" if airborne else ("mantle_low" if rise <= 1.5 else "mantle_high")
+			_start_traverse("mantle", on, box.end.y, MANTLE_T * clampf(rise / MANTLE_MAX, 0.65, 1.0), 0.0, clip)
 			return true
 	return false
 
-func _start_traverse(kind: String, to: Vector3, peak: float, seconds: float, exit_speed: float) -> void:
+func _start_traverse(kind: String, to: Vector3, peak: float, seconds: float, exit_speed: float, clip := "") -> void:
+	_tr_clip = ""
+	if clip != "" and _mocap() and rig.anim.has_animation(MoveClips.key(clip)):
+		# the captured move sets the time; the body's path is stretched over it
+		var k := MoveClips.key(clip)
+		var sp := float(MOCAP_SPEED.get(clip, 1.0))
+		seconds = rig.anim.get_animation(k).length / sp
+		rig.anim.speed_scale = 1.0
+		rig.anim.play(k, 0.1, sp)
+		_clip = k
+		_tr_clip = clip
 	traverse = kind
 	_tr_t = 0.0
 	_tr_len = seconds
@@ -318,8 +344,10 @@ func _start_traverse(kind: String, to: Vector3, peak: float, seconds: float, exi
 	grounded = false
 	y_vel = 0.0
 	heading = atan2(to.x - position.x, to.z - position.z)
-	if rig and rig.has_method("act"):
+	if _tr_clip == "" and rig and rig.has_method("act"):
 		rig.act(kind, seconds)
+	elif rig and rig.action:
+		rig.hold("")    # the capture takes the whole body: no held pose over it
 	if cam:
 		Sound.sfx("jump", -12.0, 0.1)
 
@@ -345,6 +373,7 @@ func _step_traverse(dt: float) -> void:
 	if u >= 1.0:
 		var dir := Vector3(_tr_to.x - _tr_from.x, 0, _tr_to.z - _tr_from.z).normalized()
 		traverse = ""
+		_tr_clip = ""
 		position = _tr_to
 		grounded = true
 		y_vel = 0.0
@@ -500,7 +529,8 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 			rig.rotation.y = heading
 			rig.rotation.x = 0.0
 			rig.rotation.z = 0.0
-		_animate(RUN, false)
+		if _tr_clip == "":
+			_animate(RUN, false)
 		_place_camera(dt)
 		return
 	# vertical
@@ -656,7 +686,9 @@ func _animate(speed: float, sprint: bool) -> void:
 		# the held pose under the moves: the guard, the gun at the ready (or at the sights) in a fight, the sprint lean
 		var want := ""
 		var aiming := armed_pose and (sights or combat_hold > 0.0)
-		if crouched and not guard:
+		if crouched and not guard and _mocap():
+			want = ""    # the captured crouch clips below carry the whole body
+		elif crouched and not guard:
 			if speed > 0.3:
 				want = "crouch_aim_walk" if aiming else "crouch_walk"
 			else:
@@ -672,7 +704,14 @@ func _animate(speed: float, sprint: bool) -> void:
 		if want != rig.action.stance_name():
 			rig.hold(want)
 	var clip := idle_clip if rig.anim.has_animation(idle_clip) else "idle"
-	if speed > 3.2:
+	var crouch_clip := crouched and not guard and _mocap()
+	if crouch_clip:
+		# the captured crouch: the rifle set with a gun out, aiming crouched when the sights are up or in a fight
+		if speed > 0.3:
+			clip = MoveClips.key("crouch_walk_rifle" if armed_pose else "crouch_walk")
+		else:
+			clip = MoveClips.key(("crouch_aim" if (sights or combat_hold > 0.0) else "crouch_rifle") if armed_pose else "crouch")
+	elif speed > 3.2:
 		clip = "run"
 	elif speed > 0.3:
 		clip = "walk"
@@ -683,7 +722,9 @@ func _animate(speed: float, sprint: bool) -> void:
 		anim.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 		anim.play(clip, 0.18)
 		_clip = clip
-	if _clip == "run":
+	if _clip == MoveClips.key("crouch_walk") or _clip == MoveClips.key("crouch_walk_rifle"):
+		anim.speed_scale = clampf(speed / CROUCH_SPEED, 0.6, 1.4)
+	elif _clip == "run":
 		# the stride matches the ground covered (the clip ran at one rate from 3.2 to 7.2 m/s: the feet skated)
 		anim.speed_scale = clampf(speed / RUN, 0.72, 1.35)
 	elif _clip == "walk":
