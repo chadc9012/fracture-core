@@ -172,8 +172,47 @@ func _mount() -> void:
 		var m := (load(path) as PackedScene).instantiate() as Node3D
 		_held.add_child(m)
 		_models[f] = m
+		m.set_meta("frame", String(f))
 		_attach(m, String(f))
+	_ensure_models()
 	_show_current()
+
+## the items' own models (gear_store.gd model_for: weapon_models.json) beside the frames' — loaded once, kept by file
+func _ensure_models() -> void:
+	if not _held:
+		return
+	for g in guns:
+		if g.model == "" or _models.has(g.model):
+			continue
+		var path: String = MODELS + g.model
+		if not ResourceLoader.exists(path):
+			continue
+		var m := (load(path) as PackedScene).instantiate() as Node3D
+		_held.add_child(m)
+		m.set_meta("frame", g.frame)
+		_models[g.model] = m
+	_mount_melee()
+
+## the key a gun's model is kept under: its own file when loaded, else its frame
+func key_of(g: Weapons.Gun) -> String:
+	return g.model if g.model != "" and _models.has(g.model) else g.frame
+
+## the worn melee weapon (gear_store.gd melee_model), slung across the back on the left (there is no melee attack yet;
+## the Fracture Blade is the slice's option-1 melee)
+var melee_model := ""
+var _melee: Node3D
+func set_melee(file: String) -> void:
+	melee_model = file
+	_mount_melee()
+
+func _mount_melee() -> void:
+	if _melee and is_instance_valid(_melee):
+		_melee.queue_free()
+	_melee = null
+	if melee_model == "" or not _rack or not ResourceLoader.exists(MODELS + melee_model):
+		return
+	_melee = (load(MODELS + melee_model) as PackedScene).instantiate() as Node3D
+	_rack.add_child(_melee)
 
 ## aim help on a touch screen while the trigger is held: the camera eases toward the nearest live foe within 14° of the
 ## crosshair, faster the closer it already is (a thumb cannot track a strafing trooper the way a mouse can)
@@ -222,7 +261,7 @@ func _point_gun(cam: Camera3D) -> void:
 		return
 	_held.global_transform = Transform3D(Basis.looking_at(-dir, Vector3.UP), at)
 	# the laser on the gun in hand reaches to where it points, while the gun is in the fight
-	var lm: Node3D = _models.get(gun().frame)
+	var lm: Node3D = _models.get(key_of(gun()))
 	if lm and lm.has_meta("laser"):
 		var beam: Node3D = lm.get_meta("laser")
 		beam.visible = warm < 2.0
@@ -236,19 +275,20 @@ func _show_current() -> void:
 	_slung.clear()
 	var carried := {}
 	for g in guns:
-		carried[g.frame] = true
+		carried[key_of(g)] = true
 	var back_taken := false
 	var thigh_taken := false
 	for f in _models:
 		var m: Node3D = _models[f]
 		var place := ""
+		var fr := String(m.get_meta("frame", f))
 		if not holstered and carried.has(f):
-			if f == gun().frame:
+			if f == key_of(gun()):
 				place = "hand"
-			elif f in ["SIDEARM", "SMG"] and not thigh_taken and _thigh_bone >= 0:
+			elif fr in ["SIDEARM", "SMG"] and not thigh_taken and _thigh_bone >= 0:
 				place = "thigh"
 				thigh_taken = true
-			elif not (f in ["SIDEARM", "SMG"]) and not back_taken and _spine_bone >= 0:
+			elif not (fr in ["SIDEARM", "SMG"]) and not back_taken and _spine_bone >= 0:
 				place = "back"
 				back_taken = true
 		var parent: Node3D = _held if place == "hand" or place == "" else _rack
@@ -277,7 +317,12 @@ func set_loadout(list: Array) -> void:
 		var g := Weapons.Gun.new(Weapons.known(String(w.frame)))
 		g.label = String(w.name)
 		g.mult = float(w.mult)
+		g.model = String(w.get("model", ""))
 		guns.append(g)
+	# the worn melee weapon rides the back (gear_store.gd model_for); the save is read here so every view gets it
+	var GearStore = load("res://scripts/gear/gear_store.gd")
+	melee_model = GearStore.model_for(GearStore.worn(GearStore.load_save(), "melee"))
+	_ensure_models()
 	current = 0
 	for i in guns.size():
 		if guns[i].frame == was:
@@ -709,7 +754,7 @@ func aim_at(t: Target, cam: Camera3D) -> void:
 # --------------------------------------------------------------------------------------------- combat details (§5)
 ## worn guns follow the body: the back's gun diagonal across the shoulder blades, barrel up; the thigh's barrel down
 func _place_holsters() -> void:
-	if _slung.is_empty() or not player or not player.rig or not player.rig.skeleton:
+	if (_slung.is_empty() and _melee == null) or not player or not player.rig or not player.rig.skeleton:
 		return
 	var sk: Skeleton3D = player.rig.skeleton
 	var fwd: Vector3 = player.rig.global_transform.basis.z
@@ -718,6 +763,11 @@ func _place_holsters() -> void:
 		return
 	fwd = fwd.normalized()
 	var right := fwd.cross(Vector3.UP)
+	if _melee and is_instance_valid(_melee) and _spine_bone >= 0:
+		# across the back the other way from a slung long gun: grip over the right shoulder, blade down to the left hip
+		var mat: Vector3 = sk.global_transform * sk.get_bone_global_pose(_spine_bone).origin - fwd * 0.24
+		var mdir := (Vector3.UP * 0.8 + right * 0.6).normalized()
+		_melee.global_transform = Transform3D(Basis.looking_at(-mdir, -fwd), mat + mdir * 0.3)
 	for f in _slung:
 		var m: Node3D = _models[f]
 		if _slung[f] == "back":

@@ -61,6 +61,8 @@ class Gun:
 	## the worn item's name and damage multiplier (gear_store.gd loadout); the frame's own when bare
 	var label := ""
 	var mult := 1.0
+	## the item's own model (models/weapons/<file>, gear_store.gd model_for); "" = the frame's
+	var model := ""
 	func _init(f: String) -> void:
 		frame = f
 		mag = int(FRAMES[f].mag)
