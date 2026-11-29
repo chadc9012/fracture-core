@@ -25,6 +25,8 @@ const TouchControls := preload("res://scripts/player/touch_controls.gd")
 const Gunplay := preload("res://scripts/combat/gunplay.gd")
 const Enemies := preload("res://scripts/combat/enemies.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
+const LootDrop := preload("res://scripts/vfx/loot_drop.gd")
+const LootChests := preload("res://scripts/loot/loot_chests.gd")
 const OutfitLook := preload("res://scripts/gear/outfit_look.gd")
 const SAVE := "user://quests.json"
 const REGION := "veridan"
@@ -122,7 +124,7 @@ func _setup_world(world: String, start_poi: String) -> void:
 	region.world().add_child(operator)
 	var half: float = region.span() * 0.5 - 20.0
 	operator.bounds = Rect2(-half, -half, half * 2.0, half * 2.0)
-	operator.ground_at = func(x: float, z: float) -> float: return region.ground(x, z)
+	region.fit_walker(operator)
 	operator.obstacles = region.building_boxes()
 	operator.position = region.stand_point()
 	operator.civilian = false   # the armour is for the fights (streetwear in the city)
@@ -146,6 +148,7 @@ func _setup_world(world: String, start_poi: String) -> void:
 		wildlife.night = float(region._style.get("night", 0.0)) > 0.5
 		wildlife.populate(Vector2(operator.position.x, operator.position.z))
 	enemies.operator_down.connect(func(): _respawn_t = 5.0)
+	_place_chests()
 	var gear := Gear.load_save()
 	gunplay.set_loadout(Gear.loadout(gear))
 	enemies.hull_max = Enemies.HULL_MAX + Gear.hull_bonus(gear) + Progression.hull_bonus(Gear.profile_load())   # armour and level
@@ -185,6 +188,7 @@ func _teardown_world() -> void:
 	gunplay = null
 	enemies = null
 	wildlife = null
+	chests = null   # freed with the region's world
 	boss = null
 	_terminal = null
 	waypoint_node = null
@@ -285,7 +289,9 @@ func _set_waypoint(p: Vector3, on: bool) -> void:
 	l.position.y = 2.0
 	waypoint_node.add_child(l)
 
-func _on_kill(_t: Variant) -> void:
+func _on_kill(t: Variant) -> void:
+	# kills drop loot here as on the city street (Nov 28 loot check: the Descent's troopers dropped nothing)
+	_kill_drop(t)
 	if quest.is_empty():
 		return
 	if quest.kind == "kills":
@@ -293,6 +299,80 @@ func _on_kill(_t: Variant) -> void:
 		if int(progress.kills) >= int(quest.amount):
 			_complete()
 	_refresh()
+
+## a kill's roll: troopers the loot pool's 18%, elites 40%; a drop rises where the body fell and flies in
+func _kill_drop(t: Variant) -> void:
+	var e: Variant = t.get_meta("enemy") if t is Object and t.has_meta("enemy") else null
+	if e == null:
+		return
+	var source := "elite" if String(e.type) in ["elite", "executor"] else "enemy"
+	var gear := Gear.load_save()
+	var p := Gear.profile_load()
+	var it := Gear.roll_drop(gear, source, randf(), Gear.operator_power(gear, int(p.level)), randi())
+	if it.is_empty():
+		return
+	Gear.save(gear)
+	var at: Vector3 = t.node.global_position if t.node and t.node.is_inside_tree() else operator.global_position
+	LootDrop.spawn(operator.get_parent() as Node3D, at, Gear.rarity(it), operator)
+	controls.toast("Picked up %s · %d" % [it.name, int(it.power)])
+
+## a story boss always drops from the boss pool (the boss arena does; here the kill only paid the quest's 40% roll)
+var _boss_loot_paid := false
+func _boss_drop(at: Vector3, res_lines: Array) -> void:
+	var gear := Gear.load_save()
+	var p := Gear.profile_load()
+	var it := Gear.roll_drop(gear, "boss", 0.0, Gear.operator_power(gear, int(p.level)), randi())
+	if it.is_empty():
+		return
+	Gear.save(gear)
+	_boss_loot_paid = true
+	LootDrop.spawn(operator.get_parent() as Node3D, at, Gear.rarity(it), operator)
+	res_lines.append("LOOT · %s (%d power)" % [String(it.name), int(it.power)])
+
+## world chests (loot_chests.gd) scattered on land round where the chapter starts, the same spots each visit to a world:
+## four Supply chests and two Elite ones, 30–170 m out, never over water
+var chests: Node3D
+func _place_chests() -> void:
+	var r := RandomNumberGenerator.new()
+	r.seed = hash(world_id)
+	var spots: Array = []
+	var origin := operator.position
+	var tries := 0
+	while spots.size() < 6 and tries < 60:
+		tries += 1
+		var a := r.randf() * TAU
+		var dist := r.randf_range(30.0, 170.0)
+		var p := _on_ground(origin + Vector3(cos(a), 0, sin(a)) * dist)
+		if region.over_water(p.x, p.z) or region.swim_surface(p.x, p.z) > -INF:
+			continue
+		var clear := true
+		for b: AABB in operator.obstacles:
+			if b.grow(1.5).has_point(Vector3(p.x, b.position.y + b.size.y * 0.5, p.z)):
+				clear = false
+				break
+		if not clear:
+			continue
+		spots.append({ "id": "c%d" % spots.size(), "pos": p, "kind": "elite" if spots.size() >= 4 else "supply", "yaw": r.randf() * TAU })
+	chests = LootChests.new()
+	region.world().add_child(chests)
+	chests.setup(operator, "descent-" + world_id, spots)
+
+var _near_chest := ""
+## the chest within reach: its prompt, and ENTER opens it
+func _step_chests() -> void:
+	if chests == null:
+		return
+	var id: String = chests.near(operator.position)
+	if id != _near_chest:
+		_near_chest = id
+		controls.prompt(chests.label(id))
+	if id != "" and controls.take_enter():
+		var gear := Gear.load_save()
+		var p := Gear.profile_load()
+		var res: Dictionary = chests.open(id, gear, Gear.operator_power(gear, int(p.level)))
+		LootChests.pay(res, controls)
+		controls.prompt("")
+		_near_chest = ""
 
 var _guards: Array = []      # the source's guards: fd-03 is done when all three are down
 var _respawn_t := 0.0
@@ -305,12 +385,16 @@ func _complete() -> void:
 	var p := Gear.profile_load()
 	var res := Progression.grant(p, "quest", int(quest.nex), int(quest.xp), "%s complete" % String(quest.title))
 	Gear.profile_save(p)
-	# a quest drops from the elite pool
+	# a quest drops from the elite pool (not again when its boss just paid the boss pool)
 	var gear := Gear.load_save()
-	var it := Gear.roll_drop(gear, "elite", randf(), Gear.operator_power(gear, int(p.level)), randi())
+	var it := {} if _boss_loot_paid else Gear.roll_drop(gear, "elite", randf(), Gear.operator_power(gear, int(p.level)), randi())
+	_boss_loot_paid = false
 	if not it.is_empty():
-		Gear.save(gear)
 		res.lines.append("LOOT · %s (%d power)" % [String(it.name), int(it.power)])
+	# every quest also hands over an Elite Cache, opened from the inventory (gear_store.gd CACHES)
+	Gear.add_cache(gear, "elite")
+	res.lines.append("ELITE CACHE · open it in the inventory")
+	Gear.save(gear)
 	for l in res.lines:
 		controls.toast(String(l))
 	Sound.sfx("confirm", -3.0)
@@ -399,6 +483,8 @@ func _process(dt: float) -> void:
 		enemies.step(dt)
 		if boss:
 			boss.step(dt)
+		if gunplay:
+			gunplay.fade(dt)   # tracers fired as the scene starts go out under it
 		return
 	enemies.step(dt)
 	if boss:
@@ -412,12 +498,14 @@ func _process(dt: float) -> void:
 			operator.position = _respawn_point()
 			operator.velocity = Vector3.ZERO
 	operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint)
+	controls.water_label(operator.swimming, operator.diving)
 	if controls.take_next():
 		gunplay.next_weapon()
 	gunplay.step(dt, region.camera(), controls.fire, controls.take_reload(), Vector2(operator.velocity.x, operator.velocity.z).length())
 	var g = gunplay.gun()
 	controls.weapon_name.text = g.display_name()
 	controls.ammo.text = ("RELOADING" if g.reloading > 0.0 else g.ammo_text())
+	_step_chests()
 	if quest.is_empty():
 		return
 	match String(quest.kind):
@@ -718,6 +806,7 @@ func _on_vyrak_down(_id: String, reward: Dictionary) -> void:
 	clears["vyrak"] = int(clears.get("vyrak", 0)) + 1
 	p.boss_clears = clears
 	Gear.profile_save(p)
+	_boss_drop(boss.global_position, res.lines)
 	for l in res.lines:
 		controls.toast(String(l))
 	var look: Vector3 = boss.position

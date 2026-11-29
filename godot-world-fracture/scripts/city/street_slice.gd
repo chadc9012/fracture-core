@@ -91,6 +91,8 @@ const TouchControls = preload("res://scripts/player/touch_controls.gd")
 const Gunplay = preload("res://scripts/combat/gunplay.gd")
 const Enemies = preload("res://scripts/combat/enemies.gd")
 const Gear = preload("res://scripts/gear/gear_store.gd")
+const LootDrop = preload("res://scripts/vfx/loot_drop.gd")
+const LootChests = preload("res://scripts/loot/loot_chests.gd")
 const StreetCar = preload("res://scripts/driving/street_car.gd")
 const Traffic = preload("res://scripts/driving/traffic.gd")
 var traffic: Node3D
@@ -152,6 +154,16 @@ static func hull_perf(id: String) -> Dictionary:
 	var fleet := float(Handling.FLEET_SPEED.get(id, 1.0))
 	return { "max_speed": Handling.BASE_SPEED * float(p.top) * fleet * 0.55, "acceleration": float(p.accel) * 0.35, "steering": float(p.steer), "braking": float(p.brake) * 0.4, "pivot": bool(p.pivot), "hover": kind == "RACER" and id.contains("hover") }
 var parked: Array[Node3D] = []
+var chests: Node3D               # loot_chests.gd: the hub's world chests (refill each day)
+var _near_chest := ""
+## the hub's chests (x side, z): on the walk between the kerb and the building line, clear of the doors, the court
+## mouths, benches, kiosks, drinks machines and bikes; one Elite chest by the Rift Gate
+const CHEST_SPOTS := [
+	{ "id": "hub-a", "side": -1.0, "z": -60.0, "kind": "supply" },
+	{ "id": "hub-b", "side": 1.0, "z": 32.0, "kind": "supply" },
+	{ "id": "hub-c", "side": -1.0, "z": 92.0, "kind": "elite" },
+	{ "id": "hub-d", "side": 1.0, "z": -118.0, "kind": "supply" },
+]
 var driving_car: RefCounted
 var _near_car: Node3D
 const InventoryView = preload("res://scripts/gear/inventory_view.gd")
@@ -245,7 +257,10 @@ func _ready() -> void:
 	cam.far = 1500.0
 	world.add_child(cam)
 	cam.current = true
-	look_from(Vector3(ROAD_W * 0.5 + 3.4, 1.7, 30.0), Vector3(ROAD_W * 0.5 - 3.0, 4.0, -40.0))
+	# the opening frame only — not look_from, whose points are held every frame over the follow camera (that pinned the
+	# walking camera here for good, Nov 11 – Nov 22: the operator walked out of shot)
+	cam.position = Vector3(ROAD_W * 0.5 + 3.4, 1.7, 30.0)
+	cam.look_at(Vector3(ROAD_W * 0.5 - 3.0, 4.0, -40.0))
 	if walk:
 		_spawn_player()
 	sound_on()
@@ -388,9 +403,8 @@ func _spawn_player() -> void:
 	gunplay.setup(operator, operator.obstacles)
 	_spawn = operator.position
 	armed = force_armed or story_armed()
-	# two practice dummies by the garage, and the block's cyber troopers (enemies.gd) further down
-	for spot in [Vector3(half + 1.6, 0.18, 19.0), Vector3(half + 4.5, 0.18, -2.0)]:
-		gunplay.add_dummy(spot)
+	# the block's cyber troopers (enemies.gd) further down. (Two practice dummies used to stand on the sidewalk by the
+	# garage: orange boxes on posts in the middle of the city's main avenue; owner's video, Nov 17)
 	enemies = Enemies.new()
 	world.add_child(enemies)
 	enemies.setup(operator, gunplay)
@@ -489,14 +503,17 @@ func _after_enemies() -> void:
 	life = StreetLife.new()
 	add_child(life)
 	life.setup(self)
+	_place_chests()
 	gunplay.killed.connect(func(t: Variant) -> void:
 		var e: Variant = t.get_meta("enemy") if t.has_meta("enemy") else null
 		var source := "enemy"
-		if e != null and e.type == "elite":
+		if e != null and String(e.type) in ["elite", "executor"]:
 			source = "elite"
-		var it := Gear.roll_drop(gear, source, randf(), Gear.operator_power(gear), randi())
+		var it := Gear.roll_drop(gear, source, randf(), Gear.operator_power(gear, int(wallet.get("level", 1))), randi())
 		if not it.is_empty():
 			Gear.save(gear)
+			if t.node and t.node.is_inside_tree():
+				LootDrop.spawn(world, t.node.global_position, Gear.rarity(it), operator)
 			controls.toast("Picked up %s · %d" % [it.name, int(it.power)]))
 	var inv := Button.new()
 	inv.text = "INVENTORY"
@@ -513,6 +530,20 @@ func _after_enemies() -> void:
 	_bar().add_child(rot)
 
 var profile_overlay: Control
+## world chests on the hub's walks (loot_chests.gd), placed on the walk's own height
+func _place_chests() -> void:
+	if chests:
+		return
+	var spots: Array = []
+	var half := ROAD_W * 0.5
+	for c in CHEST_SPOTS:
+		var x := float(c.side) * (half + 4.0)
+		var y: float = operator.ground_at.call(x, float(c.z)) if operator.ground_at.is_valid() else 0.18
+		spots.append({ "id": "%s-%s" % [style, c.id], "pos": Vector3(x, y, float(c.z)), "kind": c.kind, "yaw": PI * 0.5 * float(c.side) })
+	chests = LootChests.new()
+	world.add_child(chests)
+	chests.setup(operator, "street", spots)
+
 ## the operator panel (progress/profile_view.gd) over the street; the wallet reloads on close since goals may have paid
 func open_profile() -> void:
 	if profile_overlay:
@@ -539,6 +570,7 @@ func open_inventory() -> void:
 		return
 	inventory_overlay = InventoryView.new()
 	inventory_overlay.gear = gear
+	inventory_overlay.level = int(wallet.get("level", 1))
 	inventory_overlay.closed.connect(close_inventory)
 	inventory_overlay.changed.connect(func(): Gear.save(gear); _fit_gear())
 	add_child(inventory_overlay)
@@ -549,6 +581,7 @@ func close_inventory() -> void:
 		inventory_overlay.queue_free()
 		inventory_overlay = null
 	controls.visible = true
+	wallet = Gear.profile_load()   # scrapping in the bag pays Nex into the profile
 
 ## world boxes the operator slides around: the props and buildings (`size` meta from prop()), the parked cars, and the
 ## facade line where no building stands (the block's ends); the garage lot stays open
@@ -767,6 +800,8 @@ func _process(dt: float) -> void:
 		_drive(minf(dt, 0.05))
 		if life:
 			life.step(minf(dt, 0.05))
+		if gunplay:
+			gunplay.fade(minf(dt, 0.05))   # the enemies' tracers fade while you drive
 		return
 	if life:
 		life.step(minf(dt, 0.05))
@@ -811,18 +846,27 @@ func _process(dt: float) -> void:
 			door_id = String(d.id)
 			door_label = String(d.label)
 			break
-	# a named person within reach comes after a door, before a car
-	var npc_id: String = npcs.near(operator.position) if npcs and door_id == "" else ""
-	if door_id != _near_door or near != _near_car or npc_id != _near_npc:
+	# a world chest within reach comes after a door; a named person after that, before a car
+	var chest_id: String = chests.near(operator.position) if chests and door_id == "" else ""
+	var npc_id: String = npcs.near(operator.position) if npcs and door_id == "" and chest_id == "" else ""
+	if door_id != _near_door or near != _near_car or npc_id != _near_npc or chest_id != _near_chest:
 		_near_door = door_id
 		_near_car = near
 		_near_npc = npc_id
-		controls.prompt(("ENTER " + door_label) if door_id != "" else (npcs.label_for(npc_id) if npc_id != "" else (((("LOCKED · " if bool(near.get_meta("locked", false)) else "ENTER ") + _car_name(near))) if near else "")))
+		_near_chest = chest_id
+		controls.prompt(("ENTER " + door_label) if door_id != "" else (chests.label(chest_id) if chest_id != "" else (npcs.label_for(npc_id) if npc_id != "" else (((("LOCKED · " if bool(near.get_meta("locked", false)) else "ENTER ") + _car_name(near))) if near else ""))))
 	# one ENTER press, read once: a door within reach takes it, else a car (reading it twice ate every press on the way
 	# to the car check, so no car could be entered once the hub doors arrived)
 	var pressed_enter: bool = controls.take_enter()
 	if pressed_enter and door_id != "":
 		_enter_door(door_id)
+		return
+	if pressed_enter and chest_id != "":
+		var res: Dictionary = chests.open(chest_id, gear, Gear.operator_power(gear, int(wallet.get("level", 1))))
+		LootChests.pay(res, controls)
+		wallet = Gear.profile_load()
+		controls.prompt("")
+		_near_chest = ""
 		return
 	if pressed_enter and npc_id != "":
 		controls.prompt("")
@@ -2453,8 +2497,7 @@ func enter_car(c: Node3D) -> void:
 		Sound.radio_on(saved)
 	_radio_button.visible = true
 	if controls.touch_ui and controls._enter_button:
-		controls._enter_button.text = "EXIT"
-		controls._enter_button.visible = true
+		controls.prompt("EXIT")   # sized to its text (a long prompt before left a screen-wide EXIT)
 
 func exit_car() -> void:
 	if life:

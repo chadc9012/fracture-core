@@ -36,6 +36,8 @@ const FAMILIES: Record<ArmorFamily, { slots: [string, string, string, string, st
     ["wasteland-ranger", "Wasteland Ranger", "#a07a4a", "Scavenged armor and ammo belts.", "KINETIC", ["Make Do", { regen: 0.8 }], ["Long Haul", { regen: 1, moveSpeed: 0.04 }], ["patrol", "story"], 1],
     ["nightfall-operator", "Nightfall Operator", "#20262e", "Matte black with low-profile lighting.", "ARC", ["Dead Eye", { weaponDamage: 0.07 }], ["Lights Out", { weaponDamage: 0.08, moveSpeed: 0.03 }], ["elite", "secret"], 3],
     ["aegis-battalion", "Aegis Battalion", "#b0b8c0", "Advanced military exoskeleton.", "ARC", ["Battalion Shield", { resist: 0.06 }], ["Heavy Support", { resist: 0.06, weaponDamage: 0.08 }], ["public-event", "elite"], 4],
+    ["nexus-enforcer", "Nexus Enforcer", "#2a4a8a", "Riot-grade plate in Nexus PD blue.", "KINETIC", ["Riot Line", { resist: 0.08 }], ["Hold Fast", { resist: 0.08, regen: 0.8 }], ["elite", "patrol"], 3, "heavy"],
+    ["desert-viper", "Desert Viper", "#c8a46a", "Sand-coloured light plates and a shemagh.", "THERMAL", ["Heat Shimmer", { moveSpeed: 0.06 }], ["Sidewinder", { moveSpeed: 0.05, weaponDamage: 0.06 }], ["patrol", "story"], 2, "light"],
   ] },
   ninja: { slots: ["Mask", "Wraps", "Garb", "Leggings", "Sash"], specs: [
     ["shadow-veil", "Shadow Veil", "#1a1c24", "Layered black fabric, hidden plates.", "ARC", ["Unseen", { moveSpeed: 0.05 }], ["Veil Walk", { moveSpeed: 0.05, slideBoost: 0.12 }], ["secret", "patrol"], 2],
@@ -52,6 +54,7 @@ const FAMILIES: Record<ArmorFamily, { slots: [string, string, string, string, st
     ["eclipse-sentinel", "Eclipse Sentinel", "#7a3aff", "Black and violet void armor.", "ARC", ["Umbra", { weaponDamage: 0.06 }], ["Event Horizon", { weaponDamage: 0.06, resist: 0.06 }], ["elite", "dungeon"], null],
     ["nova-sentinel", "Nova Sentinel", "#d8faff", "White and cyan amplifier armor.", "ARC", ["Amplify", { abilityRecharge: 0.1 }], ["Supernova", { abilityRecharge: 0.12 }], ["story", "elite"], 4],
     ["prismatic-vanguard", "Prismatic Vanguard", "#ff7ad8", "Multicolor reactive plating.", "ARC", ["Spectrum", { abilityRecharge: 0.05, weaponDamage: 0.04 }], ["Full Spectrum", { abilityRecharge: 0.06, resist: 0.05, moveSpeed: 0.03 }], ["raid"], null],
+    ["storm-sentinel", "Storm Sentinel", "#ffe24a", "Yellow and steel lightning-rod armour.", "ARC", ["Conductor", { abilityRecharge: 0.08 }], ["Overcharge", { abilityRecharge: 0.08, weaponDamage: 0.06 }], ["public-event", "elite"], 4],
   ] },
   street: { slots: ["Cap", "Gloves", "Jacket", "Joggers", "Bag"], specs: [
     ["neon-phantom", "Neon Phantom", "#ff2fd0", "Technical streetwear, luminous piping.", "ARC", ["Night Sprint", { moveSpeed: 0.07 }], ["Rooftop Flow", { moveSpeed: 0.06, slideBoost: 0.15 }], ["parkour", "patrol"], 2],
@@ -60,6 +63,7 @@ const FAMILIES: Record<ArmorFamily, { slots: [string, string, string, string, st
     ["chrome-rebel", "Chrome Rebel", "#c8d0dc", "Metallic streetwear, custom plates.", "KINETIC", ["Quick Draw", { weaponDamage: 0.05, moveSpeed: 0.03 }], ["Rebel Yell", { weaponDamage: 0.07, moveSpeed: 0.04 }], ["patrol", "race"], 2],
     ["ghostline", "Ghostline", "#9aa4b0", "Minimalist urban tactical clothing.", "ARC", ["Blend In", { slideBoost: 0.1 }], ["Gone", { moveSpeed: 0.06, slideBoost: 0.1 }], ["parkour", "secret"], 3],
     ["aftershock", "Aftershock", "#e0502a", "Heavy streetwear, impact protection.", "KINETIC", ["Brace", { resist: 0.07 }], ["Shockwave", { resist: 0.06, weaponDamage: 0.06 }], ["public-event", "black-market"], 5],
+    ["neon-ghost", "Neon Ghost", "#8a3aff", "Hooded jacket with violet light seams.", "ARC", ["Flicker", { moveSpeed: 0.06 }], ["Afterimage", { slideBoost: 0.15, weaponDamage: 0.05 }], ["parkour", "black-market"], 3],
   ] },
   exotic: { slots: ["Crown", "Grasps", "Core", "Striders", "Relic"], specs: [
     ["null-sovereign", "Null Sovereign", "#00e0ff", "Black armor, cyan reactor.", "ARC", ["Null Field", { abilityRecharge: 0.08 }], ["Sovereign Stun", { abilityRecharge: 0.08, resist: 0.06 }], ["raid"], null],
@@ -68,6 +72,7 @@ const FAMILIES: Record<ArmorFamily, { slots: [string, string, string, string, st
     ["starfall-monarch", "Starfall Monarch", "#ffe08a", "Cosmic metal and floating fragments.", "ARC", ["Starlight", { abilityRecharge: 0.1 }], ["Monarch's Fall", { abilityRecharge: 0.12, weaponDamage: 0.05 }], ["raid"], null],
     ["abyssal-warden", "Abyssal Warden", "#1a5a7a", "Pressure-resistant deep-sea armor.", "CRYO", ["Pressure Seal", { resist: 0.08 }], ["Abyss Hunter", { resist: 0.06, regen: 1 }], ["dungeon", "secret"], null],
     ["chrono-revenant", "Chrono Revenant", "#b0ff6a", "Time-distorted armor with trails.", "ARC", ["Borrowed Time", { abilityRecharge: 0.1 }], ["Rewind", { abilityRecharge: 0.1, regen: 1 }], ["raid", "secret"], null],
+    ["glacial-revenant", "Glacial Revenant", "#9ad8ff", "Ice-cased plate that never thaws.", "CRYO", ["Frostbite", { resist: 0.08 }], ["Winter's Grip", { resist: 0.06, weaponDamage: 0.08 }], ["dungeon", "secret"], null],
   ] },
   // the owner's "Expanded Equipment" board (Nov 1): the class sets with full visuals, and the named sets beside them. Ashen
   // Covenant and Warden are not repeated here: the Ashen Choir raid set and the Verdant Warden regional set already are them.
@@ -77,6 +82,7 @@ const FAMILIES: Record<ArmorFamily, { slots: [string, string, string, string, st
     ["warlock-arcanist", "Warlock Arcanist", "#7a3aff", "Violet-lit robes and plates for magic and control.", "ARC", ["Attunement", { abilityRecharge: 0.1 }], ["Dominion", { abilityRecharge: 0.1, weaponDamage: 0.05 }], ["elite", "story"], 4, "tech"],
     ["goliath-wrathguard", "Goliath Wrathguard", "#b0222e", "Red and black war plate: power, hybrid, relentless.", "THERMAL", ["Wrath", { weaponDamage: 0.08 }], ["Juggernaut", { weaponDamage: 0.08, resist: 0.07 }], ["elite", "public-event"], 4, "heavy"],
     ["frostveil-knight", "Frostveil Knight", "#9fd8ff", "Ice-crystal plate from the Winter collection.", "CRYO", ["Rime Ward", { resist: 0.08 }], ["Winter's Reign", { resist: 0.07, abilityRecharge: 0.06 }], ["public-event"], null, "royal"],
+    ["obsidian-titan", "Obsidian Titan", "#2a2026", "Volcanic black plate veined with ember light.", "THERMAL", ["Magma Core", { resist: 0.09 }], ["Eruption", { weaponDamage: 0.1, resist: 0.06 }], ["raid"], null, "heavy"],
   ] },
   legend: { slots: ["Crown", "Grasps", "Carapace", "Striders", "Sigil"], specs: [
     ["dragonite", "Dragonite", "#d13a2a", "Scale plate forged from Vyrak's shed Dragonite.", "THERMAL", ["Dragon Scale", { resist: 0.08 }], ["Dragonfire", { weaponDamage: 0.12 }], ["secret", "elite"], null, "tribal"],

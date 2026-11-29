@@ -283,6 +283,7 @@ func _on_boss_down(bid: String, reward: Dictionary) -> void:
 	clears[bid] = int(clears.get(bid, 0)) + 1
 	p.boss_clears = clears
 	Gear.profile_save(p)
+	_boss_drop(boss.global_position, res.lines)
 	for l in res.lines:
 		controls.toast(String(l))
 	_complete()

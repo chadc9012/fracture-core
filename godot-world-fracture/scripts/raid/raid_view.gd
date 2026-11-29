@@ -22,6 +22,7 @@ const TouchControls := preload("res://scripts/player/touch_controls.gd")
 const Gunplay := preload("res://scripts/combat/gunplay.gd")
 const Enemies := preload("res://scripts/combat/enemies.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
+const LootDrop := preload("res://scripts/vfx/loot_drop.gd")
 const OutfitLook := preload("res://scripts/gear/outfit_look.gd")
 const Materials := preload("res://scripts/city/materials.gd")
 const VOID_TINT := Color(0.55, 0.2, 1.0)
@@ -790,6 +791,8 @@ func _process(dt: float) -> void:
 		if controls.take_next():
 			gunplay.next_weapon()
 		gunplay.step(dt, cam, controls.fire, controls.take_reload(), Vector2(operator.velocity.x, operator.velocity.z).length())
+	else:
+		gunplay.fade(dt)
 	var g = gunplay.gun()
 	controls.weapon_name.text = g.display_name()
 	controls.ammo.text = ("RELOADING" if g.reloading > 0.0 else g.ammo_text())
@@ -1099,6 +1102,15 @@ func _raid_cleared() -> void:
 		gear.next_id = int(gear.next_id) + 1
 		Gear.save(gear)
 		extra = "\nEXOTIC  %s\nTITLE  %s" % [rw.item, rw.title]
+		LootDrop.spawn(world, boss_body.global_position, "exotic", operator)
+	else:
+		# a repeat clear drops from the boss pool (Nov 28 loot check: repeats paid only Nex and XP)
+		var gear := Gear.load_save()
+		var it := Gear.roll_drop(gear, "boss", 0.0, Gear.operator_power(gear, int(p.level)), randi())
+		if not it.is_empty():
+			Gear.save(gear)
+			extra = "\n%s  %s (%d power)" % [Gear.rarity(it).to_upper(), it.name, int(it.power)]
+			LootDrop.spawn(world, boss_body.global_position, Gear.rarity(it), operator)
 	boss_body.visible = false
 	_end_panel("ASTRAVORE FALLS", "Raid 01 · The Hollow Star cleared%s\n+%d Nex   +%d XP%s" % [" — FIRST CLEAR" if first else "", int(rw.nex), int(rw.xp), extra], "LEAVE THE RAID", func(): closed.emit())
 

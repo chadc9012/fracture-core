@@ -62,10 +62,42 @@ static func swatch(key: String, id: String) -> Variant:
 	var hex: String = s.get("hex", "")
 	return Color(hex) if hex != "" else null
 
-static func body_path(frame: String, body: String, civ := false) -> String:
+const REAL_BODIES := true
+const REAL_FOR := ["male", "female"]
+
+static func is_real_body(path: String) -> bool:
+	return path.get_file().begins_with("real-")
+
+## the Meshy armour body for a set and build, "" when that set has none yet
+static func armour_body(set_id: String, body: String) -> String:
+	var p := "res://models/operators/bodies/real-armour-%s-%s.glb" % [set_id, body]
+	return p if set_id != "" and body in REAL_FOR and ResourceLoader.exists(p) else ""
+
+## armour sets whose bodies cover the hands and forearms (gloves, gauntlets, sleeves): the real-body skin tint learns
+## the body's skin from those texels, and on these it took the sand fatigues and the gauntlets for skin and turned the
+## armour the face's tone (Desert Viper came out pink, Nov 29). Their bodies keep their own colours
+const ARMOUR_COVERED := ["cinder-vanguard", "desert-viper", "titan-bulwark", "ghost-recon", "solar-sentinel"]
+
+static func armour_covers_skin(set_id: String, path: String) -> bool:
+	return set_id in ARMOUR_COVERED and path.get_file().begins_with("real-armour-")
+
+static func body_path(frame: String, body: String, civ := false, real_ok := true, armour := "") -> String:
 	# in regular clothes (the creator, home in Mission 01): the same build dressed in a sweater, jeans and trainers
 	# (scripts/build-operator-civilian.py); a robot has no other clothes
 	if civ and body != "robot":
+		# a real person in real clothes from the neck down (tools/headless_person.py, from the city's Meshy people):
+		# the painted-on clothes read as a bodysuit (owner, Nov 18)
+		var real := "res://models/operators/bodies/real-%s.glb" % body
+		# armour you can see (Nov 28, owner: "i want more weapons and armor"): a worn set with its own Meshy body
+		# (models/operators/bodies/real-armour-<set>-<body>.glb, armour_body()) is that body, real-body rules and all
+		if armour != "":
+			var worn := armour_body(armour, body)
+			if worn != "":
+				return worn
+		# the woman's is her own Meshy person (Nov 23: grey zip hoodie, black joggers, white trainers, hair tied back so
+		# nothing falls over the shoulders), made for this — the city's civ-business had long hair fused into her jacket
+		if REAL_BODIES and real_ok and body in REAL_FOR and ResourceLoader.exists(real):
+			return real
 		return "res://models/operators/bodies/civ-%s-%s.glb" % [frame, body]
 	return "res://models/operators/bodies/%s-%s.glb" % [frame, body]
 
@@ -74,7 +106,7 @@ static func body_path(frame: String, body: String, civ := false) -> String:
 ## armoured operators wear the board's three suits — Titan on the heavy male frame, Hunter on the slim female frame,
 ## Warlock on the athletic female frame — and a look can name any of them with "model" (the city's people do).
 const HEROES := { "goliath-male": "titan", "nyx-female": "hunter", "cipher-female": "warlock" }
-const PEOPLE := { "male": ["civ-tee"], "female": ["civ-business"], "police": ["police"] }
+const PEOPLE := { "male": ["civ-tee", "people-beige-suit", "people-hoodie-backpack"], "female": ["civ-business", "people-crop-jeans", "people-sundress"], "police": ["police"] }
 
 static func model_path(id: String) -> String:
 	return "res://models/characters/%s.glb" % id

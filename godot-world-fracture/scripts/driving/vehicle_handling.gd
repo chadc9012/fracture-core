@@ -28,7 +28,7 @@ const BY_ID := {
 	"revenant-tank": "TANK", "aegis-siege-breaker": "TANK", "warden-mech": "TANK",
 	"skyhawk": "JET", "riftwing": "JET", "solara-falcon": "JET", "thunderbolt-a7": "JET", "nimbus-cargo": "JET",
 	"starliner-shuttle": "JET", "valkyrie-vtol": "HELI", "horizon-dropship": "HELI",
-	"corsair-speedboat": "BOAT", "leviathan-yacht": "BOAT", "abyssal-carrier": "BOAT", "deepfin-explorer": "SUB", "tidehunter-sub": "SUB",
+	"corsair-speedboat": "BOAT", "aurora-superyacht": "BOAT", "tidewalker-hovercraft": "BOAT", "wraith-ah9": "HELI", "leviathan-yacht": "BOAT", "abyssal-carrier": "BOAT", "deepfin-explorer": "SUB", "tidehunter-sub": "SUB",
 }
 
 ## the fleet's speed / handling multipliers (vehicles.ts) for the hulls this view flies and sails

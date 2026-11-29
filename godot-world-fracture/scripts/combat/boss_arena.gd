@@ -14,6 +14,7 @@ const TouchControls := preload("res://scripts/player/touch_controls.gd")
 const Gunplay := preload("res://scripts/combat/gunplay.gd")
 const Enemies := preload("res://scripts/combat/enemies.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
+const LootDrop := preload("res://scripts/vfx/loot_drop.gd")
 const OutfitLook := preload("res://scripts/gear/outfit_look.gd")
 const Boss := preload("res://scripts/combat/boss.gd")
 const BossView := preload("res://scripts/combat/boss_view.gd")
@@ -97,7 +98,7 @@ func _start() -> void:
 	region.world().add_child(operator)
 	var half: float = region.span() * 0.5 - 20.0
 	operator.bounds = Rect2(-half, -half, half * 2.0, half * 2.0)
-	operator.ground_at = func(x: float, z: float) -> float: return region.ground(x, z)
+	region.fit_walker(operator)
 	operator.obstacles = region.building_boxes()
 	operator.position = region.stand_point()
 	operator.civilian = false   # the armour is for the fights (streetwear in the city)
@@ -159,6 +160,7 @@ func _process(dt: float) -> void:
 			operator.position = region.stand_point()
 			operator.velocity = Vector3.ZERO
 	operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint)
+	controls.water_label(operator.swimming, operator.diving)
 	if controls.take_next():
 		gunplay.next_weapon()
 	gunplay.step(dt, region.camera(), controls.fire, controls.take_reload(), Vector2(operator.velocity.x, operator.velocity.z).length())
@@ -194,6 +196,8 @@ func _on_killed(id: String, reward: Dictionary) -> void:
 		Gear.save(gear)
 		drop_line = "\n%s (%d power)" % [String(it.name), int(it.power)]
 		res.lines.append("LOOT · %s" % String(it.name))
+		if is_instance_valid(boss) and boss.is_inside_tree():
+			LootDrop.spawn(operator.get_parent() as Node3D, boss.global_position, Gear.rarity(it), operator)
 	for l in res.lines:
 		controls.toast(String(l))
 	var panel := PanelContainer.new()
