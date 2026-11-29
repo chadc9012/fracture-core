@@ -630,6 +630,474 @@ static func synthesis_reservoir(world: Node3D) -> Dictionary:
 			"ambient": Color(0.2, 0.3, 0.52), "ambient_e": 0.75, "fog": Color(0.22, 0.32, 0.48), "fog_d": 0.005, "haze": Color(0.85, 0.66, 0.44) },
 	}
 
+## the light rig shared by the later sets: a sun (or a cold sky light), a cool counter-fill, the given warm or coloured
+## point lights; phones get the sun boosted (the mobile renderer drew it about half as bright)
+static func _lights(root: Node3D, sun_col: Color, sun_e: float, sun_rot: Vector3, fill_col: Color, points: Array) -> void:
+	var mobile := RenderingServer.get_current_rendering_method() == "mobile"
+	var sun := DirectionalLight3D.new()
+	sun.light_color = sun_col
+	sun.light_energy = sun_e * (1.7 if mobile else 1.0)
+	sun.shadow_enabled = true
+	sun.shadow_blur = 1.2
+	sun.directional_shadow_max_distance = 90.0
+	sun.rotation = sun_rot
+	root.add_child(sun)
+	var fill := DirectionalLight3D.new()
+	fill.light_color = fill_col
+	fill.light_energy = 0.32
+	fill.rotation = Vector3(deg_to_rad(-22.0), sun_rot.y + PI * 0.8, 0)
+	root.add_child(fill)
+	for pt in points:   # [position, colour, energy, range]
+		var o := OmniLight3D.new()
+		o.position = pt[0]
+		o.light_color = pt[1]
+		o.light_energy = pt[2]
+		o.omni_range = pt[3]
+		root.add_child(o)
+
+static func _probe(root: Node3D, size: Vector3, at: Vector3) -> void:
+	var probe := ReflectionProbe.new()
+	probe.size = size
+	probe.position = at
+	probe.box_projection = true
+	probe.update_mode = ReflectionProbe.UPDATE_ONCE
+	root.add_child(probe)
+
+## Sunken Arcology Vaults · Core Shaft Descent (the Vertical Transit Core): a square shaft 28 m across falling 40 m to the
+## core's floor. A walkway runs along each wall, each 10 m lower than the last (north at 0, east −10, south −20, west −30);
+## the corners are lifts that carry you down to the next walkway. Two anchor locks — great clamps holding the shaft's
+## spine — stand on the east and west walkways; the last lift (north-west, down to the floor) will not run until both are
+## broken. Light comes down the shaft from far above.
+static func core_shaft(world: Node3D) -> Dictionary:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7731
+	var root := Node3D.new()
+	root.name = "CoreShaft"
+	world.add_child(root)
+	var sandstone := Kit.stone(Color(0.74, 0.6, 0.45), 3.0, 0.88, -40.0)
+	var basalt := Kit.stone(Color(0.22, 0.2, 0.21), 2.0, 0.78, -40.0)
+	var paving := Kit.paving(Color(0.84, 0.76, 0.64), 4.0, 0.45, -40.0)
+	var cyan := Kit.glyph(Color(0.35, 0.85, 1.0), 2.6)
+	var amber := Kit.glyph(Color(1.0, 0.62, 0.25), 2.2)
+	var red := Kit.glyph(Color(1.0, 0.3, 0.2), 2.6)
+	var HS := 14.0         # half the shaft
+	var B := 5.0           # walkway width
+	var boxes: Array[AABB] = []
+	var levels := [0.0, -10.0, -20.0, -30.0]
+	# the walls, 60 m tall, from the floor up
+	for i in 4:
+		var a := PI * 0.5 * i
+		Kit.carved_wall(root, HS * 2.0 + 2.0, 60.0, Vector3(sin(a) * (HS + 0.8), -40.0, cos(a) * (HS + 0.8)), a + PI, sandstone, basalt, amber, rng)
+	# the floor of the core
+	Kit.slab(root, Vector3(HS * 2.0, 1.0, HS * 2.0), Vector3(0, -40.5, 0), paving, 0.03)
+	# walkways: north (z −HS..−HS+B) at 0, east (x HS−B..HS) at −10, south at −20, west at −30; corners are lifts
+	var walks := [
+		{ "rect": Rect2(-HS + B, -HS, HS * 2.0 - 2.0 * B, B), "y": 0.0, "rail": [Vector3(-HS + B, 0, -HS + B), Vector3(HS - B, 0, -HS + B)] },
+		{ "rect": Rect2(HS - B, -HS + B, B, HS * 2.0 - 2.0 * B), "y": -10.0, "rail": [Vector3(HS - B, -10, -HS + B), Vector3(HS - B, -10, HS - B)] },
+		{ "rect": Rect2(-HS + B, HS - B, HS * 2.0 - 2.0 * B, B), "y": -20.0, "rail": [Vector3(-HS + B, -20, HS - B), Vector3(HS - B, -20, HS - B)] },
+		{ "rect": Rect2(-HS, -HS + B, B, HS * 2.0 - 2.0 * B), "y": -30.0, "rail": [Vector3(-HS + B, -30, -HS + B), Vector3(-HS + B, -30, HS - B)] },
+	]
+	for w in walks:
+		var r: Rect2 = w.rect
+		var y: float = w.y
+		# the walkway on corbels: a deck, a deep fascia under it and brackets into the wall
+		Kit.slab(root, Vector3(r.size.x, 1.2, r.size.y), Vector3(r.get_center().x, y - 0.6, r.get_center().y), paving, 0.04)
+		var fx: Vector3 = (w.rail[0] + w.rail[1]) * 0.5
+		boxes.append(Kit.rail(root, w.rail[0], w.rail[1], 1.0, basalt, cyan))
+		for k in 5:
+			var t := (k + 0.5) / 5.0
+			var at: Vector3 = (w.rail[0] as Vector3).lerp(w.rail[1], t)
+			var out := (Vector3(at.x, 0, at.z) - Vector3(fx.x, 0, fx.z)).normalized()
+			Kit.slab(root, Vector3(1.0, 3.0, 1.0), Vector3(at.x + sign(r.get_center().x) * 0.0, y - 2.6, at.z), basalt, 0.08)
+	# lifts at the corners: NE (0 → −10), SE (−10 → −20), SW (−20 → −30), NW (−30 → −40, locked until the anchors break)
+	var lifts := []
+	var corners := [Vector2(HS - B * 0.5, -HS + B * 0.5), Vector2(HS - B * 0.5, HS - B * 0.5), Vector2(-HS + B * 0.5, HS - B * 0.5), Vector2(-HS + B * 0.5, -HS + B * 0.5)]
+	for i in 4:
+		var c: Vector2 = corners[i]
+		var top: float = levels[i]
+		var bot: float = top - 10.0
+		var deck := Node3D.new()
+		deck.position = Vector3(c.x, top, c.y)
+		deck.name = "Lift%d" % i
+		root.add_child(deck)
+		Kit.slab(deck, Vector3(B - 0.3, 0.8, B - 0.3), Vector3(0, -0.4, 0), basalt, 0.08)
+		var edge := MeshInstance3D.new()
+		var tm := TorusMesh.new()
+		tm.inner_radius = B * 0.42
+		tm.outer_radius = B * 0.46
+		tm.rings = 48
+		tm.ring_segments = 4
+		edge.mesh = tm
+		edge.material_override = cyan
+		edge.position.y = 0.03
+		edge.name = "Edge"
+		deck.add_child(edge)
+		# the lift's guide rails up the corner
+		for q in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
+			var gx: float = c.x + q.x * (B * 0.5 + 0.1)
+			var gz: float = c.y + q.y * (B * 0.5 + 0.1)
+			if absf(gx) > HS - 0.3 or absf(gz) > HS - 0.3:
+				Kit.slab(root, Vector3(0.3, 12.0, 0.3), Vector3(gx, bot + 4.0, gz), basalt, 0.04)
+		lifts.append({ "node": deck, "rect": Rect2(c.x - B * 0.5, c.y - B * 0.5, B, B), "top": top, "bot": bot, "y": top, "dir": -1.0, "wait": 2.0, "locked": i == 3 })
+	# the anchor locks: a clamp of black stone round a burning core, on the east and west walkways
+	var anchors := []
+	for a in [Vector3(HS - B * 0.5, -10.0, 0.0), Vector3(-HS + B * 0.5, -30.0, 0.0)]:
+		var n := Node3D.new()
+		n.position = a + Vector3(signf(a.x) * 1.4, 0, 0)
+		root.add_child(n)
+		Kit.slab(n, Vector3(1.6, 4.0, 3.6), Vector3(0, 2.0, 0), basalt, 0.12)
+		Kit.slab(n, Vector3(2.0, 0.8, 4.2), Vector3(0, 4.2, 0), sandstone, 0.1)
+		var core := MeshInstance3D.new()
+		var cs := SphereMesh.new()
+		cs.radius = 0.7
+		cs.height = 1.4
+		core.mesh = cs
+		core.material_override = red
+		core.position = Vector3(-signf(a.x) * 0.9, 2.2, 0)
+		n.add_child(core)
+		var o := OmniLight3D.new()
+		o.light_color = Color(1.0, 0.35, 0.2)
+		o.light_energy = 2.2
+		o.omni_range = 8.0
+		o.position = core.position
+		n.add_child(o)
+		boxes.append(AABB(n.position - Vector3(0.8, 0, 1.8) + Vector3(0, 0, 0), Vector3(1.6, 4.4, 3.6)))
+		anchors.append({ "at": a, "core": core, "light": o, "node": n })
+	# the exit: a sealed door in the south wall at the floor
+	var door := Kit.seal_gate(root, Vector3(0, -34.5, HS + 0.3), PI, 4.0, sandstone, basalt, amber)
+	door.name = "CoreDoor"
+	# rubble on the floor and the walkways, shafts of light down the middle
+	Kit.rubble(root, Vector3(0, -40.0, 0), 9.0, 26, sandstone, rng, 1.4)
+	for w in walks:
+		Kit.rubble(root, Vector3((w.rect as Rect2).get_center().x, w.y, (w.rect as Rect2).get_center().y), 1.6, 5, basalt, rng, 0.7)
+	Kit.light_shaft(root, Vector3(2.0, 22.0, -1.0), Vector3(-1.0, -40.0, 1.5), 5.0, 6.5, Color(1.0, 0.8, 0.5), 0.12)
+	Kit.dust(root, Vector3(0, -12.0, 0), Vector3(10.0, 26.0, 10.0), Color(0.9, 0.85, 0.75, 0.6), 420)
+	_lights(root, Color(1.0, 0.78, 0.5), 3.8, Vector3(deg_to_rad(-84.0), deg_to_rad(-25.0), 0), Color(0.42, 0.58, 1.0), [
+		[Vector3(0, -6.0, -HS + 2.5), Color(1.0, 0.66, 0.36), 2.2, 12.0], [Vector3(HS - 2.5, -16.0, 0), Color(1.0, 0.66, 0.36), 2.2, 12.0],
+		[Vector3(0, -26.0, HS - 2.5), Color(1.0, 0.66, 0.36), 2.2, 12.0], [Vector3(-HS + 2.5, -36.0, 0), Color(1.0, 0.66, 0.36), 2.2, 12.0],
+		[Vector3(0, -37.0, 0), Color(0.35, 0.8, 1.0), 2.5, 18.0]])
+	var ground := func(x: float, z: float) -> float:
+		for l in lifts:
+			if (l.rect as Rect2).has_point(Vector2(x, z)):
+				return float(l.y)
+		for w in walks:
+			if (w.rect as Rect2).has_point(Vector2(x, z)):
+				return float(w.y)
+		return -40.0
+	boxes.append(AABB(Vector3(-HS, -41.0, -HS - 1.0), Vector3(HS * 2.0, 70.0, 0.6)))
+	return {
+		"root": root, "spawn": Vector3(-HS + B + 2.0, 0.0, -HS + B * 0.5), "floor": 0.0, "sea": -40.0, "ground": ground, "boxes": boxes,
+		"floors": [], "bounds": Rect2(-HS + 0.3, -HS + 0.3, HS * 2.0 - 0.6, HS * 2.0 - 0.6), "lifts": lifts, "walks": walks,
+		"anchors": anchors, "end": Vector3(0, -40.0, HS - 3.0), "bottom": -40.0,
+		"env": { "sky_top": Color(0.1, 0.24, 0.58), "sky_horizon": Color(0.7, 0.6, 0.5), "ground": Color(0.12, 0.1, 0.08),
+			"ambient": Color(0.22, 0.3, 0.5), "ambient_e": 0.7, "fog": Color(0.24, 0.3, 0.42), "fog_d": 0.006, "haze": Color(0.85, 0.66, 0.44) },
+	}
+
+## a round boss arena: floor `r` metres across under carved walls, a ring of columns, four anchors (pillars) at the
+## quarters; `theme` picks the stone, the floor and the light
+static func _arena(world: Node3D, name: String, theme: String, seed_n: int) -> Dictionary:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_n
+	var root := Node3D.new()
+	root.name = name
+	world.add_child(root)
+	var R := 22.0
+	var H := 26.0
+	var wall: Material
+	var trim: Material
+	var floor_m: Material
+	var glow: Material
+	var accent: Material
+	var key_col := Color(1.0, 0.78, 0.5)
+	var env := {}
+	match theme:
+		"ice":
+			wall = Kit.ice(Color(0.6, 0.8, 0.95))
+			trim = Kit.stone(Color(0.42, 0.48, 0.56), 2.0, 0.6)
+			floor_m = Kit.ice(Color(0.4, 0.56, 0.72))
+			glow = Kit.glyph(Color(0.5, 0.85, 1.0), 2.4)
+			accent = Kit.glyph(Color(1.0, 0.55, 0.25), 2.6)
+			key_col = Color(0.75, 0.85, 1.0)
+			env = { "sky_top": Color(0.06, 0.12, 0.3), "sky_horizon": Color(0.5, 0.62, 0.78), "ground": Color(0.1, 0.12, 0.16),
+				"ambient": Color(0.35, 0.48, 0.7), "ambient_e": 0.75, "fog": Color(0.55, 0.66, 0.8), "fog_d": 0.012, "haze": Color(0.7, 0.8, 1.0) }
+		"temple":
+			wall = Kit.stone(Color(0.42, 0.5, 0.44), 3.0, 0.9, -1.0)
+			trim = Kit.stone(Color(0.2, 0.24, 0.22), 2.0, 0.8, -1.0)
+			floor_m = Kit.paving(Color(0.5, 0.56, 0.5), 4.0, 0.35, -1.0)
+			glow = Kit.glyph(Color(0.45, 1.0, 0.8), 2.4)
+			accent = Kit.glyph(Color(0.85, 0.6, 1.0), 2.6)
+			key_col = Color(0.85, 0.95, 0.8)
+			env = { "sky_top": Color(0.08, 0.16, 0.2), "sky_horizon": Color(0.4, 0.5, 0.45), "ground": Color(0.06, 0.08, 0.07),
+				"ambient": Color(0.25, 0.4, 0.42), "ambient_e": 0.7, "fog": Color(0.24, 0.36, 0.34), "fog_d": 0.016, "haze": Color(0.6, 0.85, 0.7) }
+		_:
+			wall = Kit.stone(Color(0.78, 0.62, 0.45), 3.0)
+			trim = Kit.stone(Color(0.22, 0.2, 0.2), 2.0, 0.78)
+			floor_m = Kit.paving(Color(0.88, 0.76, 0.6), 4.0, 0.5)
+			glow = Kit.glyph(Color(0.35, 0.85, 1.0), 2.6)
+			accent = Kit.glyph(Color(1.0, 0.62, 0.25), 2.4)
+			env = { "sky_top": Color(0.1, 0.24, 0.58), "sky_horizon": Color(0.75, 0.62, 0.5), "ground": Color(0.15, 0.12, 0.1),
+				"ambient": Color(0.24, 0.32, 0.52), "ambient_e": 0.65, "fog": Color(0.28, 0.34, 0.46), "fog_d": 0.006, "haze": Color(0.85, 0.66, 0.44) }
+	var boxes: Array[AABB] = []
+	# the floor: rings of slabs round a raised centre
+	Kit.slab(root, Vector3(R * 2.2, 1.0, R * 2.2), Vector3(0, -0.5, 0), floor_m, 0.03)
+	var ring := MeshInstance3D.new()
+	var rt := TorusMesh.new()
+	rt.inner_radius = 6.0
+	rt.outer_radius = 6.15
+	rt.rings = 96
+	rt.ring_segments = 4
+	ring.mesh = rt
+	ring.material_override = glow
+	ring.position.y = 0.02
+	root.add_child(ring)
+	for i in 12:
+		var a := TAU * i / 12.0
+		var w := 2.0 * R * tan(PI / 12.0) + 0.8
+		Kit.carved_wall(root, w, H, Vector3(sin(a) * R, 0.0, cos(a) * R), a + PI, wall, trim, accent, rng)
+		boxes.append(AABB(Vector3(sin(a) * (R + 0.4), 0, cos(a) * (R + 0.4)) - Vector3(3.6, 0, 3.6), Vector3(7.2, H, 7.2)))
+	# the ring of columns, some broken
+	for i in 10:
+		var a := TAU * (i + 0.5) / 10.0
+		var at := Vector3(sin(a) * (R - 4.0), 0, cos(a) * (R - 4.0))
+		Kit.column(root, at, 1.0, H - 4.0, wall, trim, glow, rng.randf_range(6.0, 11.0) if i % 3 == 1 else 0.0)
+		boxes.append(AABB(at - Vector3(1.5, 0, 1.5), Vector3(3.0, H, 3.0)))
+	# four anchors at the quarters: obelisks with a core
+	var anchors := []
+	for i in 4:
+		var a := TAU * i / 4.0 + PI * 0.25
+		var at := Vector3(sin(a) * 12.0, 0, cos(a) * 12.0)
+		Kit.slab(root, Vector3(2.4, 0.8, 2.4), at + Vector3(0, 0.4, 0), trim, 0.08)
+		Kit.slab(root, Vector3(1.4, 6.0, 1.4), at + Vector3(0, 3.8, 0), wall, 0.1)
+		var core := MeshInstance3D.new()
+		var cs := SphereMesh.new()
+		cs.radius = 0.55
+		cs.height = 1.1
+		core.mesh = cs
+		core.material_override = glow
+		core.position = at + Vector3(0, 7.4, 0)
+		root.add_child(core)
+		boxes.append(AABB(at - Vector3(1.2, 0, 1.2), Vector3(2.4, 7.0, 2.4)))
+		anchors.append({ "at": at, "core": core })
+	Kit.rubble(root, Vector3.ZERO, R - 6.0, 22, trim, rng, 1.0)
+	Kit.light_shaft(root, Vector3(0, H + 8.0, 0), Vector3(0, 0, 0), 6.0, 5.0, key_col, 0.18)
+	Kit.dust(root, Vector3(0, 8.0, 0), Vector3(16.0, 8.0, 16.0), Color(key_col, 0.6), 300)
+	var pts := []
+	for i in 6:
+		var a := TAU * i / 6.0
+		pts.append([Vector3(sin(a) * (R - 3.0), 4.0, cos(a) * (R - 3.0)), Color(1.0, 0.62, 0.32) if theme != "ice" else Color(0.5, 0.8, 1.0), 2.0, 12.0])
+	_lights(root, key_col, 2.4 if theme == "ice" else 3.6, Vector3(deg_to_rad(-74.0), deg_to_rad(-30.0), 0), Color(0.42, 0.58, 1.0), pts)
+	_probe(root, Vector3(R * 2.0, H, R * 2.0), Vector3(0, H * 0.5, 0))
+	return {
+		"root": root, "spawn": Vector3(0, 0, R - 6.0), "floor": 0.0, "sea": 0.0, "boxes": boxes,
+		"floors": [Rect2(-R, -R, R * 2.0, R * 2.0)], "bounds": Rect2(-R + 2.0, -R + 2.0, R * 2.0 - 4.0, R * 2.0 - 4.0),
+		"anchors": anchors, "boss_at": Vector3(0, 0, -8.0), "end": Vector3.ZERO, "env": env, "R": R,
+	}
+
+## Sunken Arcology Vaults · the Buried Index: the Archive Guardian's hall
+static func buried_index(world: Node3D) -> Dictionary:
+	var d := _arena(world, "BuriedIndex", "sand", 8841)
+	var sand := Kit.sand(Color(0.9, 0.74, 0.52))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 8842
+	for i in 8:
+		var a := TAU * (i + 0.3) / 8.0
+		Kit.drift(d.root, Vector3(sin(a) * 17.0, 0.0, cos(a) * 17.0), rng.randf_range(5.0, 9.0), 3.0, rng.randf_range(0.6, 1.4), a, sand)
+	return d
+
+## Glacial Crevasse Network · The Last Heatline: a crevasse 80 m long between walls of blue ice, a path of packed snow down
+## its floor; four thermal vents along it (iron grates over a red glow) must be woken in order, the cold eating at you
+## between them
+static func heatline(world: Node3D) -> Dictionary:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 9113
+	var root := Node3D.new()
+	root.name = "Heatline"
+	world.add_child(root)
+	var ice := Kit.ice(Color(0.6, 0.8, 0.95))
+	var iron := Kit.stone(Color(0.22, 0.22, 0.24), 1.5, 0.6)
+	var snow := Kit.paving(Color(0.9, 0.94, 1.0), 3.0, 0.7)
+	var ember := Kit.glyph(Color(1.0, 0.45, 0.15), 3.0)
+	var L := 80.0
+	var boxes: Array[AABB] = []
+	Kit.slab(root, Vector3(14.0, 1.0, L + 10.0), Vector3(0, -0.5, -L * 0.5), snow, 0.03)
+	# the crevasse walls: leaning slabs of ice in two staggered rows, taller further in
+	for sd in [-1.0, 1.0]:
+		var z := 4.0
+		while z > -L - 4.0:
+			var w := rng.randf_range(5.0, 9.0)
+			var h := rng.randf_range(16.0, 30.0)
+			var sl := Kit.slab(root, Vector3(rng.randf_range(3.0, 6.0), h, w), Vector3(sd * rng.randf_range(7.5, 9.0), h * 0.5 - 1.0, z - w * 0.5), ice, 0.4)
+			sl.rotation.z = -sd * rng.randf_range(0.05, 0.22)
+			sl.rotation.y = rng.randf_range(-0.12, 0.12)
+			z -= w * 0.85
+		boxes.append(AABB(Vector3(sd * 6.5 - (0.0 if sd > 0 else 1.0), 0, -L - 6.0), Vector3(1.0, 30.0, L + 12.0)))
+	# ice bridges across overhead, snow drifts and fallen blocks
+	for k in 4:
+		var b := Kit.slab(root, Vector3(18.0, 2.0, 3.0), Vector3(0, rng.randf_range(16.0, 22.0), -10.0 - k * 18.0), ice, 0.5)
+		b.rotation.z = rng.randf_range(-0.12, 0.12)
+	for k in 10:
+		Kit.drift(root, Vector3((-1.0 if k % 2 == 0 else 1.0) * rng.randf_range(4.0, 5.5), 0.0, -rng.randf_range(2.0, L)), rng.randf_range(4.0, 8.0), 2.5, rng.randf_range(0.5, 1.3), rng.randf_range(-0.3, 0.3), snow)
+	Kit.rubble(root, Vector3(0, 0, -L * 0.5), 5.0, 20, ice, rng, 1.2)
+	# the vents
+	var vents := []
+	for k in 4:
+		var at := Vector3((-1.0 if k % 2 == 0 else 1.0) * 2.5, 0.0, -12.0 - k * 18.0)
+		Kit.slab(root, Vector3(3.6, 0.5, 3.6), at + Vector3(0, 0.25, 0), iron, 0.08)
+		for q in 4:
+			Kit.slab(root, Vector3(0.18, 0.08, 3.0), at + Vector3(-1.2 + q * 0.8, 0.52, 0), iron, 0.0)
+		var glow := MeshInstance3D.new()
+		var gq := PlaneMesh.new()
+		gq.size = Vector2(3.0, 3.0)
+		glow.mesh = gq
+		glow.material_override = Kit.glyph(Color(0.25, 0.3, 0.4), 0.8)
+		glow.position = at + Vector3(0, 0.46, 0)
+		root.add_child(glow)
+		var o := OmniLight3D.new()
+		o.light_color = Color(1.0, 0.5, 0.2)
+		o.light_energy = 0.0
+		o.omni_range = 10.0
+		o.position = at + Vector3(0, 1.5, 0)
+		root.add_child(o)
+		vents.append({ "at": at, "glow": glow, "light": o })
+	var exit := Kit.seal_gate(root, Vector3(0, 6.0, -L - 2.0), 0.0, 4.5, iron, iron, ember)
+	exit.name = "HeatGate"
+	Kit.dust(root, Vector3(0, 6.0, -L * 0.5), Vector3(6.0, 6.0, L * 0.5), Color(0.95, 0.97, 1.0, 0.8), 500)   # snowfall
+	_lights(root, Color(0.75, 0.85, 1.0), 2.6, Vector3(deg_to_rad(-70.0), deg_to_rad(15.0), 0), Color(0.5, 0.62, 0.9), [])
+	return {
+		"root": root, "spawn": Vector3(0, 0, 2.0), "floor": 0.0, "sea": 0.0, "boxes": boxes,
+		"floors": [Rect2(-7.0, -L - 5.0, 14.0, L + 10.0)], "bounds": Rect2(-5.6, -L - 1.0, 11.2, L + 4.0), "vents": vents, "end": Vector3(0, 0, -L + 1.0),
+		"env": { "sky_top": Color(0.06, 0.12, 0.3), "sky_horizon": Color(0.55, 0.66, 0.8), "ground": Color(0.1, 0.12, 0.16),
+			"ambient": Color(0.38, 0.5, 0.72), "ambient_e": 0.75, "fog": Color(0.62, 0.72, 0.85), "fog_d": 0.014, "haze": Color(0.8, 0.88, 1.0) },
+	}
+
+## Glacial Crevasse Network · Absolute Zero: Rimeheart's frozen hall, cold vents at the quarters
+static func absolute_zero(world: Node3D) -> Dictionary:
+	return _arena(world, "AbsoluteZero", "ice", 9220)
+
+## Sunken Temple of Echoes · What the Temple Remembers: a drowned nave; four switch pedestals on islands of stone
+## in shallow glowing water; a memory plays the order they were pressed in, long ago
+static func temple_memory(world: Node3D) -> Dictionary:
+	var d := _arena(world, "TempleMemory", "temple", 9551)
+	var water := MeshInstance3D.new()
+	var wm := PlaneMesh.new()
+	wm.size = Vector2(44.0, 44.0)
+	wm.subdivide_width = 32
+	wm.subdivide_depth = 32
+	water.mesh = wm
+	water.material_override = Kit.data_water(Color(0.3, 0.9, 0.7), 0.0)
+	water.position.y = 0.08
+	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	d.root.add_child(water)
+	var stone := Kit.stone(Color(0.42, 0.5, 0.44), 3.0, 0.9)
+	var switches := []
+	for i in 4:
+		var a := TAU * i / 4.0
+		var at := Vector3(sin(a) * 9.0, 0.0, cos(a) * 9.0)
+		Kit.slab(d.root, Vector3(4.0, 0.6, 4.0), at + Vector3(0, 0.3, 0), stone, 0.08)
+		var top := MeshInstance3D.new()
+		var tm := CylinderMesh.new()
+		tm.top_radius = 1.1
+		tm.bottom_radius = 1.2
+		tm.height = 0.25
+		tm.radial_segments = 32
+		top.mesh = tm
+		top.material_override = Kit.stone(Color(0.3, 0.36, 0.33), 1.0, 0.7)
+		top.position = at + Vector3(0, 0.72, 0)
+		d.root.add_child(top)
+		switches.append({ "at": at, "top": top })
+	d.switches = switches
+	return d
+
+## Sunken Temple of Echoes · Drowned Procession: a flooded hall crossed on stepping stones — 7 rows of 4 — to the far
+## stair; one stone a row is safe, the rest sink. An echo walks the safe path a beat ahead of you.
+static func drowned_procession(world: Node3D) -> Dictionary:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 9662
+	var root := Node3D.new()
+	root.name = "DrownedProcession"
+	world.add_child(root)
+	var stone := Kit.stone(Color(0.42, 0.5, 0.44), 3.0, 0.9, -1.2)
+	var dark := Kit.stone(Color(0.2, 0.24, 0.22), 2.0, 0.8, -1.2)
+	var floor_m := Kit.paving(Color(0.5, 0.56, 0.5), 4.0, 0.4, -1.2)
+	var glow := Kit.glyph(Color(0.45, 1.0, 0.8), 2.4)
+	var accent := Kit.glyph(Color(0.85, 0.6, 1.0), 2.4)
+	var L := 44.0
+	var W := 22.0
+	var boxes: Array[AABB] = []
+	Kit.slab(root, Vector3(W, 1.0, L + 16.0), Vector3(0, -1.7, -L * 0.5), dark, 0.03)
+	var water := MeshInstance3D.new()
+	var wm := PlaneMesh.new()
+	wm.size = Vector2(W, L + 16.0)
+	wm.subdivide_width = 24
+	wm.subdivide_depth = 48
+	water.mesh = wm
+	water.material_override = Kit.data_water(Color(0.3, 0.9, 0.7), 0.0)
+	water.position = Vector3(0, -0.5, -L * 0.5)
+	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(water)
+	for sd in [-1.0, 1.0]:
+		Kit.carved_wall(root, L + 16.0, 22.0, Vector3(sd * W * 0.5, -1.2, -L * 0.5), -sd * PI * 0.5, stone, dark, accent, rng)
+		boxes.append(AABB(Vector3(sd * W * 0.5 - (1.0 if sd > 0 else 0.0), -2.0, -L - 8.0), Vector3(1.0, 24.0, L + 16.0)))
+	# the near and far landings
+	Kit.slab(root, Vector3(W - 2.0, 1.4, 6.0), Vector3(0, -0.7, 3.0), floor_m, 0.06)
+	Kit.slab(root, Vector3(W - 2.0, 1.4, 8.0), Vector3(0, -0.7, -L - 4.0), floor_m, 0.06)
+	var exit := Kit.seal_gate(root, Vector3(0, 5.0, -L - 7.5), 0.0, 4.0, stone, dark, glow)
+	exit.name = "ProcessionGate"
+	# the stones: 7 rows of 4; the safe path wanders one column at a time
+	var rows := []
+	var col := rng.randi_range(0, 3)
+	for r in 7:
+		var z := -3.0 - r * 5.5
+		var safe := col
+		var stones := []
+		for c in 4:
+			var at := Vector3(-6.3 + c * 4.2, 0.0, z)
+			var st := Kit.slab(root, Vector3(2.8, 1.6, 2.8), at + Vector3(0, -0.8, 0), stone, 0.12)
+			stones.append({ "at": at, "node": st, "sunk": false, "t": -1.0 })
+		rows.append({ "z": z, "safe": safe, "stones": stones })
+		col = clampi(col + rng.randi_range(-1, 1), 0, 3)
+	# an echo: a figure of light that walks the path
+	var echo := MeshInstance3D.new()
+	var cm := CapsuleMesh.new()
+	cm.radius = 0.35
+	cm.height = 1.8
+	echo.mesh = cm
+	echo.material_override = Kit.glyph(Color(0.6, 1.0, 0.9), 2.2)
+	echo.position = Vector3(0, 0.9, 1.0)
+	echo.name = "Echo"
+	root.add_child(echo)
+	Kit.dust(root, Vector3(0, 4.0, -L * 0.5), Vector3(9.0, 4.0, L * 0.5), Color(0.7, 1.0, 0.85, 0.6), 300)
+	_lights(root, Color(0.85, 0.95, 0.8), 2.8, Vector3(deg_to_rad(-68.0), deg_to_rad(20.0), 0), Color(0.4, 0.6, 0.9), [
+		[Vector3(0, 3.0, -8.0), Color(0.4, 1.0, 0.8), 2.0, 14.0], [Vector3(0, 3.0, -24.0), Color(0.4, 1.0, 0.8), 2.0, 14.0], [Vector3(0, 3.0, -40.0), Color(0.4, 1.0, 0.8), 2.0, 14.0]])
+	var ground := func(x: float, z: float) -> float:
+		if z > -0.2 or z < -L - 0.2:
+			return 0.0
+		for row in rows:
+			if absf(z - float(row.z)) < 1.45:
+				for stn in row.stones:
+					if absf(x - (stn.at as Vector3).x) < 1.45:
+						return -1.2 if stn.sunk else 0.0
+		return -1.2
+	return {
+		"root": root, "spawn": Vector3(0, 0, 3.0), "floor": 0.0, "sea": -1.2, "ground": ground, "boxes": boxes,
+		"floors": [], "bounds": Rect2(-W * 0.5 + 1.2, -L - 7.0, W - 2.4, L + 13.0), "rows": rows, "echo": echo, "end": Vector3(0, 0, -L - 3.0),
+		"env": { "sky_top": Color(0.08, 0.16, 0.2), "sky_horizon": Color(0.4, 0.5, 0.45), "ground": Color(0.06, 0.08, 0.07),
+			"ambient": Color(0.25, 0.4, 0.42), "ambient_e": 0.7, "fog": Color(0.24, 0.36, 0.34), "fog_d": 0.016, "haze": Color(0.6, 0.85, 0.7) },
+	}
+
+## Sunken Temple of Echoes · Before and After: the Antiphon's sanctum
+static func antiphon_sanctum(world: Node3D) -> Dictionary:
+	var d := _arena(world, "AntiphonSanctum", "temple", 9773)
+	var water := MeshInstance3D.new()
+	var wm := PlaneMesh.new()
+	wm.size = Vector2(44.0, 44.0)
+	water.mesh = wm
+	water.material_override = Kit.data_water(Color(0.3, 0.9, 0.7), 0.0)
+	water.position.y = 0.05
+	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	d.root.add_child(water)
+	return d
+
 ## the environment for a set, lit like a cinematic shooter: a saturated sky in the openings that also fills the shadows
 ## blue, layered haze (cool fog in the depth, a warm glow toward the sun, a low bank over the floor), filmic tonemapping
 ## with strong bloom so glyphs and sunlit edges flare, and a touch more contrast and saturation than neutral
@@ -688,5 +1156,19 @@ static func build(set: String, world: Node3D) -> Dictionary:
 			return memory_stacks(world)
 		"synthesis_reservoir":
 			return synthesis_reservoir(world)
+		"core_shaft":
+			return core_shaft(world)
+		"buried_index":
+			return buried_index(world)
+		"heatline":
+			return heatline(world)
+		"absolute_zero":
+			return absolute_zero(world)
+		"temple_memory":
+			return temple_memory(world)
+		"drowned_procession":
+			return drowned_procession(world)
+		"antiphon_sanctum":
+			return antiphon_sanctum(world)
 	push_error("no dungeon set " + set)
 	return {}

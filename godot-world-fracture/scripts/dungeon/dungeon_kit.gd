@@ -216,8 +216,8 @@ void fragment() {
 
 ## data flood: the reservoir's glowing liquid — a deep cyan surface with a slow grid of data running across it and bright
 ## crests, slightly see-through so the floor below shows near the edges
-static func data_water(col: Color) -> ShaderMaterial:
-	var key := "datawater|%s" % col.to_html()
+static func data_water(col: Color, grid_amt := 1.0) -> ShaderMaterial:
+	var key := "datawater|%s|%s" % [col.to_html(), grid_amt]
 	if _cache.has(key):
 		return _cache[key]
 	var sh := Shader.new()
@@ -225,6 +225,7 @@ static func data_water(col: Color) -> ShaderMaterial:
 shader_type spatial;
 render_mode blend_mix, cull_disabled, depth_draw_opaque;
 uniform vec4 col : source_color;
+uniform float grid_amt = 1.0;
 varying vec3 wp;
 float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -242,7 +243,7 @@ void fragment() {
 	float crest = smoothstep(0.78, 0.97, n(p * 0.6 + TIME * 0.35));
 	float deep = n(p * 0.12 - TIME * 0.02);
 	ALBEDO = col.rgb * 0.06;
-	EMISSION = col.rgb * (0.18 + deep * 0.3 + grid * 1.1 + crest * 0.7 + flow * 0.18);
+	EMISSION = col.rgb * (0.18 + deep * 0.3 + grid * 1.1 * grid_amt + crest * 0.7 + flow * 0.18);
 	ROUGHNESS = 0.08;
 	METALLIC = 0.0;
 	SPECULAR = 0.8;
@@ -252,6 +253,67 @@ void fragment() {
 	var m := ShaderMaterial.new()
 	m.shader = sh
 	m.set_shader_parameter("col", col)
+	m.set_shader_parameter("grid_amt", grid_amt)
+	_cache[key] = m
+	return m
+
+## glacier ice: pale blue at the surface going deep blue inside, a bright rim where it turns from the eye, a web of
+## white fractures through it and frost settled on the tops; a little glow of its own so it reads in the dark
+static func ice(tint := Color(0.62, 0.82, 0.95)) -> ShaderMaterial:
+	var key := "ice|%s" % tint.to_html()
+	if _cache.has(key):
+		return _cache[key]
+	var sh := Shader.new()
+	sh.code = """
+shader_type spatial;
+render_mode diffuse_burley;
+uniform vec4 tint : source_color;
+uniform sampler2D grain : source_color, filter_linear_mipmap, repeat_enable;
+varying vec3 wp;
+varying vec3 wn;
+float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+vec2 h2(vec2 p) { return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453); }
+float cracks(vec2 p) {
+	vec2 i = floor(p); vec2 f = fract(p);
+	float d1 = 9.0; float d2 = 9.0;
+	for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+		vec2 o = vec2(float(x), float(y));
+		float d = length(o + h2(i + o) - f);
+		if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) { d2 = d; }
+	}
+	return 1.0 - smoothstep(0.0, 0.05, d2 - d1);
+}
+void vertex() {
+	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+void fragment() {
+	vec3 an = abs(wn);
+	vec2 uv = an.y > 0.6 ? wp.xz : (an.x > an.z ? wp.zy : wp.xy);
+	float c = max(cracks(uv * 0.45), cracks(uv * 1.3) * 0.6);
+	float g = texture(grain, uv / 2.5).r;
+	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
+	vec3 deep = vec3(0.05, 0.22, 0.42);
+	vec3 base = mix(deep, tint.rgb, 0.45 + 0.35 * g);
+	base = mix(base, vec3(0.92, 0.97, 1.0), c * 0.75);
+	float frost = smoothstep(0.6, 0.95, wn.y);
+	base = mix(base, vec3(0.9, 0.95, 1.0), frost * 0.8);
+	ALBEDO = base;
+	ROUGHNESS = mix(0.12, 0.6, max(c, frost));
+	SPECULAR = 0.7;
+	EMISSION = (deep * 0.35 + vec3(0.5, 0.8, 1.0) * fres * 0.5) * (1.0 - frost * 0.6);
+	float hgt = g * 0.02 - c * 0.015;
+	vec3 dpdx = dFdx(VERTEX); vec3 dpdy = dFdy(VERTEX);
+	vec3 r1 = cross(dpdy, NORMAL); vec3 r2 = cross(NORMAL, dpdx);
+	float det = dot(dpdx, r1);
+	vec3 grad = sign(det) * (dFdx(hgt) * r1 + dFdy(hgt) * r2);
+	NORMAL = normalize(abs(det) * NORMAL - grad * 6.0);
+}
+"""
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.set_shader_parameter("tint", tint)
+	m.set_shader_parameter("grain", load("res://textures/pbr/concrete_floor_diff.jpg"))
 	_cache[key] = m
 	return m
 
@@ -560,6 +622,24 @@ static func sandfall(p: Node3D, top: Vector3, floor_y: float, w: float, col: Col
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		p.add_child(mi)
 	mound(p, Vector3(top.x, floor_y, top.z), w * 2.6, w * 0.8, sand_mat)
+
+## a rail of `mat` from a to b (a low wall the mover slides along), returned as its box for the obstacle list
+static func rail(p: Node3D, a: Vector3, b: Vector3, h: float, mat: Material, glow: Material = null) -> AABB:
+	var mid := (a + b) * 0.5
+	var d := b - a
+	var along_x := absf(d.x) >= absf(d.z)
+	var size := Vector3(absf(d.x) if along_x else 0.5, h, 0.5 if along_x else absf(d.z))
+	slab(p, size, mid + Vector3(0, h * 0.5, 0), mat, 0.06)
+	if glow:
+		var gl := MeshInstance3D.new()
+		var q := BoxMesh.new()
+		q.size = Vector3(size.x + 0.02, 0.05, size.z + 0.02)
+		gl.mesh = q
+		gl.material_override = glow
+		gl.position = mid + Vector3(0, h + 0.03, 0)
+		gl.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		p.add_child(gl)
+	return AABB(mid - Vector3(size.x, 0, size.z) * 0.5 + Vector3(0, a.y, 0) * 0.0, size)
 
 ## rubble: broken blocks of `mat` scattered round `at` within `r`, tilted and half sunk into the floor at `floor_y`
 static func rubble(p: Node3D, at: Vector3, r: float, count: int, mat: Material, rng: RandomNumberGenerator, big := 1.0) -> void:

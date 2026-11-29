@@ -17,13 +17,32 @@ const OutfitLook := preload("res://scripts/gear/outfit_look.gd")
 const Progression := preload("res://scripts/progress/progression.gd")
 const Phone := preload("res://scripts/phone.gd")
 
-const DUNGEON := "Sunken Arcology Vaults"
-## the dungeon's stages in order (src/game/dungeons.ts arcology_vaults): set, name, kind of objective, pay
-const STAGES := [
-	{ "set": "burial_gates", "name": "Burial Gates", "kind": "gates", "nex": 300, "xp": 600 },
-	{ "set": "memory_stacks", "name": "Archive Corridors", "kind": "groups", "nex": 350, "xp": 700 },
-	{ "set": "synthesis_reservoir", "name": "Data Flood Chambers", "kind": "nodes", "nex": 400, "xp": 800 },
-]
+## the three dungeons and their stages in order (src/game/dungeons.ts): set, name, kind of objective, pay; a boss stage
+## names its hull (a boss.gd row, used as is), the name it goes by here and the dungeon's own mechanic round it
+const DUNGEONS := {
+	"arcology_vaults": { "name": "Sunken Arcology Vaults", "region": "Solara Desert", "gauge": "SAND PRESSURE",
+		"blurb": "A pre-Fracture city sinking through a live sand-entombment protocol.", "stages": [
+		{ "set": "burial_gates", "name": "Burial Gates", "kind": "gates", "nex": 300, "xp": 600 },
+		{ "set": "memory_stacks", "name": "Archive Corridors", "kind": "groups", "nex": 350, "xp": 700 },
+		{ "set": "synthesis_reservoir", "name": "Data Flood Chambers", "kind": "nodes", "nex": 400, "xp": 800, "gauge": "DATA FLOOD" },
+		{ "set": "core_shaft", "name": "Core Shaft Descent", "kind": "shaft", "nex": 400, "xp": 800, "gauge": "SHAFT COLLAPSE" },
+		{ "set": "buried_index", "name": "Archive Guardian", "kind": "boss", "boss": "archive-warden", "title": "Archive Guardian", "mech": "archive", "nex": 1500, "xp": 1000, "gauge": "ENTOMBMENT" },
+	] },
+	"glacial-crevasse": { "name": "Glacial Crevasse Network", "region": "Frostspire Mountains", "gauge": "EXPOSURE",
+		"blurb": "A thermal network trapped beneath the endgame stronghold.", "stages": [
+		{ "set": "heatline", "name": "The Last Heatline", "kind": "vents", "nex": 400, "xp": 800 },
+		{ "set": "absolute_zero", "name": "Absolute Zero", "kind": "boss", "boss": "rime-alpha", "title": "Rimeheart, the Cold-Adapted", "mech": "rime", "nex": 1200, "xp": 900 },
+	] },
+	"temple-echoes": { "name": "Sunken Temple of Echoes", "region": "Shrouded Swamps", "gauge": "ECHO DRIFT",
+		"blurb": "A drowned sanctuary replaying memories from before the Collapse.", "stages": [
+		{ "set": "temple_memory", "name": "What the Temple Remembers", "kind": "sequence", "nex": 350, "xp": 700 },
+		{ "set": "drowned_procession", "name": "Drowned Procession", "kind": "procession", "nex": 350, "xp": 700 },
+		{ "set": "antiphon_sanctum", "name": "Before and After", "kind": "boss", "boss": "harbinger", "title": "The Antiphon, One Beat Apart", "mech": "antiphon", "nex": 1400, "xp": 1000, "gauge": "DESYNC" },
+	] },
+}
+const ORDER := ["arcology_vaults", "glacial-crevasse", "temple-echoes"]
+const BossView := preload("res://scripts/combat/boss_view.gd")
+const Boss := preload("res://scripts/combat/boss.gd")
 const SYNC_T := 8.0          # seconds at the right node to synchronise it
 const FALSE_T := 1.5         # seconds at the wrong node before the false sequence surges the flood
 const FLOOD_T := 210.0       # seconds for the data flood to rise from 0 to 100 %
@@ -39,8 +58,24 @@ const PRESSURE_T := 170.0    # seconds for the sand pressure to go from 0 to 100
 const SEAL_RELIEF := 18.0    # % the pressure drops when a gate is sealed
 const WAVE_T := 15.0
 const MAX_HOSTILE := 5
-## the stage to start at (tests and checkpoints)
+## which dungeon ("" opens the picker) and the stage to start at (tests and checkpoints)
+var dungeon_id := ""
 var stage := 0
+var boss: Node3D
+var boss_t := 0.0            # the boss mechanic's clock
+var _mech := {}              # the boss mechanic's state
+var lifts: Array = []
+var anchors: Array = []
+var _safe := Vector3.ZERO    # the last place stood on (a fall into the shaft puts you back here)
+var _rock_t := 6.0
+var _rock := {}
+var vents: Array = []
+var seq: Array = []
+var seq_i := 0
+var _on_switch := -1
+var _show_t := 1.0
+var rows: Array = []
+var _echo_t := 0.0
 
 ## tests and shots: the operator can't go down
 var autopilot := false
@@ -95,6 +130,44 @@ func _ready() -> void:
 	cam.far = 400.0
 	world.add_child(cam)
 	cam.current = true
+	if dungeon_id == "":
+		_picker()
+		return
+	_start()
+
+## the DUNGEONS board: pick one of the three
+func _picker() -> void:
+	var bg := ColorRect.new()
+	bg.color = Color(0.04, 0.05, 0.08, 0.92)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+	var v := VBoxContainer.new()
+	v.set_anchors_preset(Control.PRESET_CENTER)
+	v.position = Vector2(-260, -200)
+	v.custom_minimum_size = Vector2(520, 0)
+	v.add_theme_constant_override("separation", 10)
+	bg.add_child(v)
+	var t := _label(24, Color(1.0, 0.8, 0.5))
+	t.text = "DUNGEONS"
+	v.add_child(t)
+	for id in ORDER:
+		var d: Dictionary = DUNGEONS[id]
+		var b := Button.new()
+		var clears := int((Gear.profile_load().get("dungeon_clears", {}) as Dictionary).get(id, 0))
+		b.text = "%s  ·  %s\n%s%s" % [String(d.name).to_upper(), String(d.region), String(d.blurb), ("\ncleared ×%d" % clears) if clears > 0 else ""]
+		b.custom_minimum_size = Vector2(520, 78)
+		b.pressed.connect(func():
+			dungeon_id = id
+			bg.queue_free()
+			_start())
+		v.add_child(b)
+	var back := Button.new()
+	back.text = "BACK"
+	back.custom_minimum_size = Vector2(520, 44)
+	back.pressed.connect(func(): closed.emit())
+	v.add_child(back)
+
+func _start() -> void:
 	_build()
 	controls = TouchControls.new()
 	add_child(controls)
@@ -123,19 +196,42 @@ func _ready() -> void:
 	enemies.hull = enemies.hull_max
 	OutfitLook.apply(operator.rig, Gear.outfit(str(gear.get("outfit", ""))))
 	_hud()
+	_spawn_boss()
 	_intro()
 
+func _d() -> Dictionary:
+	return DUNGEONS[dungeon_id]
+
+func _stages() -> Array:
+	return _d().stages
+
 func _st() -> Dictionary:
-	return STAGES[stage]
+	return _stages()[stage]
+
+func _dname() -> String:
+	return String(_d().name)
+
+func _gauge_name() -> String:
+	return String(_st().get("gauge", _d().gauge))
 
 func _intro() -> void:
 	match String(_st().kind):
 		"gates":
-			controls.toast("%s · %s — seal the three flood gates before the sand buries the causeway" % [DUNGEON, _st().name])
+			controls.toast("%s · %s — seal the three flood gates before the sand buries the causeway" % [_dname(), _st().name])
 		"groups":
-			controls.toast("%s · %s — clear the defenders down the stacks and secure the memory relay" % [DUNGEON, _st().name])
+			controls.toast("%s · %s — clear the defenders down the stacks and secure the memory relay" % [_dname(), _st().name])
 		"nodes":
-			controls.toast("%s · %s — synchronise the three nodes in the lit order; vent the flood at the centre" % [DUNGEON, _st().name])
+			controls.toast("%s · %s — synchronise the three nodes in the lit order; vent the flood at the centre" % [_dname(), _st().name])
+		"shaft":
+			controls.toast("%s · %s — ride the lifts down, break both anchor locks, reach the core floor" % [_dname(), _st().name])
+		"vents":
+			controls.toast("%s · %s — wake the thermal vents in order; stand in their heat or freeze" % [_dname(), _st().name])
+		"sequence":
+			controls.toast("%s · %s — watch the memory light the switches, then step on them in the same order" % [_dname(), _st().name])
+		"procession":
+			controls.toast("%s · %s — follow the echo across the stones, one beat behind; the wrong stones sink" % [_dname(), _st().name])
+		"boss":
+			controls.toast("%s · %s" % [_dname(), String(_st().title)])
 
 func _build() -> void:
 	if set_d.has("root"):
@@ -168,6 +264,43 @@ func _build() -> void:
 	vent_t = 0.0
 	vent_cool = 0.0
 	_light_nodes()
+	lifts = set_d.get("lifts", [])
+	for l in lifts:
+		l.y = l.top
+		l.dir = -1.0
+		l.wait = 2.5
+	anchors.clear()
+	for a in set_d.get("anchors", []):
+		var d: Dictionary = (a as Dictionary).duplicate()
+		d.broken = false
+		d.t = 0.0
+		d.guard = false
+		anchors.append(d)
+	_safe = set_d.spawn
+	_rock = {}
+	_rock_t = 6.0
+	vents.clear()
+	for v in set_d.get("vents", []):
+		var d: Dictionary = (v as Dictionary).duplicate()
+		d.lit = false
+		d.t = 0.0
+		vents.append(d)
+	seq = []
+	if set_d.has("switches"):
+		var pool := [0, 1, 2, 3]
+		pool.shuffle()
+		seq = pool
+	seq_i = 0
+	_on_switch = -1
+	_show_t = 1.0
+	rows = set_d.get("rows", [])
+	for r in rows:
+		for stn in r.stones:
+			stn.sunk = false
+			stn.t = -1.0
+	_echo_t = 0.0
+	boss_t = 0.0
+	_mech = {}
 	pressure = 0.0
 	_wave_t = 4.0
 
@@ -193,9 +326,25 @@ func _step_stage(dt: float) -> void:
 	if String(_st().kind) == "groups":
 		_step_groups(dt)
 		return
-	if String(_st().kind) == "nodes":
-		_step_nodes(dt)
-		return
+	match String(_st().kind):
+		"nodes":
+			_step_nodes(dt)
+			return
+		"shaft":
+			_step_shaft(dt)
+			return
+		"vents":
+			_step_vents(dt)
+			return
+		"sequence":
+			_step_sequence(dt)
+			return
+		"procession":
+			_step_procession(dt)
+			return
+		"boss":
+			_step_boss(dt)
+			return
 	var open := sealed_count() == gates.size()
 	if not open:
 		# the sand rises slower with each gate shut
@@ -383,6 +532,444 @@ func _light_nodes() -> void:
 			(r as MeshInstance3D).material_override = m
 		(nd.light as OmniLight3D).light_color = col
 
+# --------------------------------------------------------------------------------------------- Core Shaft Descent
+const LIFT_SPEED := 1.8      # m/s
+const LIFT_WAIT := 2.5
+const ANCHOR_T := 4.0
+const SHAFT_T := 240.0       # seconds for SHAFT COLLAPSE from 0 to 100 %
+const ROCK_EVERY := 7.0
+const ROCK_WARN := 1.6
+
+## lifts shuttle between their walkways (the last waits at the top until both anchors are broken); an anchor breaks
+## after ANCHOR_T at it, a brute guard comes when you near it; stones fall at marked spots near you; a fall into the
+## shaft puts you back where you last stood. Both anchors down and the core floor reached clears it.
+func _step_shaft(dt: float) -> void:
+	pressure = minf(100.0, pressure + dt * 100.0 / SHAFT_T)
+	if pressure >= 100.0:
+		_fail()
+		return
+	var all_broken := anchors_broken() == anchors.size()
+	for l in lifts:
+		var locked: bool = l.locked and not all_broken
+		if l.wait > 0.0:
+			l.wait -= dt
+		elif not locked:
+			l.y = clampf(float(l.y) + float(l.dir) * LIFT_SPEED * dt, float(l.bot), float(l.top))
+			if l.y <= l.bot or l.y >= l.top:
+				l.dir = -float(l.dir)
+				l.wait = LIFT_WAIT
+		(l.node as Node3D).position.y = l.y
+		var edge: MeshInstance3D = (l.node as Node3D).get_node("Edge")
+		edge.material_override = Kit.glyph(Color(0.35, 0.85, 1.0), 3.0) if l.wait > 0.0 and not locked else Kit.glyph(Color(1.0, 0.4, 0.25) if locked else Color(0.3, 0.4, 0.5), 1.2)
+	# where the operator stands: remember it; a fall of more than 6 m puts them back there
+	if operator.grounded:
+		var on_lift := false
+		for l in lifts:
+			if (l.rect as Rect2).has_point(Vector2(operator.position.x, operator.position.z)):
+				on_lift = true
+		if not on_lift:
+			_safe = operator.position
+	if operator.position.y < _safe.y - 6.0:
+		operator.position = _safe
+		operator.velocity = Vector3.ZERO
+		if not autopilot:
+			enemies.burn(enemies.hull_max * 0.15)
+		controls.toast("You fell · back on the ledge")
+	# anchors
+	var line := ""
+	for a in anchors:
+		if a.broken:
+			continue
+		var at: Vector3 = a.at
+		var near := Vector2(operator.position.x - at.x, operator.position.z - at.z).length()
+		var level := absf(operator.position.y - at.y) < 1.6
+		if level and near < 12.0 and not a.guard:
+			a.guard = true
+			_spawn("brute", at + Vector3(0, 0, 3.0 if at.z <= 0.0 else -3.0))
+			_spawn("scout", at + Vector3(0, 0, -5.0))
+		if level and near < 2.8 and enemies.down <= 0.0:
+			a.t += dt
+			line = "BREAKING THE ANCHOR · %d %%" % int(100.0 * a.t / ANCHOR_T)
+			if a.t >= ANCHOR_T:
+				a.broken = true
+				(a.core as MeshInstance3D).material_override = Kit.glyph(Color(0.2, 0.2, 0.22), 0.4)
+				(a.light as OmniLight3D).light_energy = 0.0
+				pressure = minf(100.0, pressure + 8.0)    # the shaft shudders
+				var left := anchors.size() - anchors_broken()
+				controls.toast(("Anchor broken · %d to go" % left) if left > 0 else "Both anchors broken · the last lift wakes")
+				_refresh()
+		else:
+			a.t = maxf(0.0, a.t - dt * 0.5)
+	_seal_label.text = line
+	# falling stones round the operator
+	_rock_t -= dt
+	if _rock.is_empty() and _rock_t <= 0.0 and operator.grounded:
+		_rock_t = ROCK_EVERY * (1.0 - pressure / 200.0)
+		var at := operator.position + Vector3(_rng.randf_range(-1.5, 1.5), 0.02, _rng.randf_range(-1.5, 1.5))
+		_rock = { "at": at, "t": ROCK_WARN, "mark": _ring_mark(at, 2.0, Color(1.0, 0.45, 0.2)) }
+	if not _rock.is_empty():
+		_rock.t -= dt
+		if _rock.t <= 0.0:
+			var at: Vector3 = _rock.at
+			(_rock.mark as Node).queue_free()
+			Kit.rubble(set_d.root, at, 1.2, 4, Kit.stone(Color(0.74, 0.6, 0.45), 3.0), _rng, 0.8)
+			if Vector2(operator.position.x - at.x, operator.position.z - at.z).length() < 2.0 and absf(operator.position.y - at.y) < 2.0 and not autopilot:
+				enemies.burn(enemies.hull_max * 0.2)
+			_rock = {}
+	# a tracker swarm every so often, on the walkway you are on
+	_wave_t -= dt
+	if _wave_t <= 0.0:
+		_wave_t = 20.0
+		for k in 3:
+			if _hostiles() < MAX_HOSTILE:
+				_spawn("scout", _safe + Vector3(_rng.randf_range(-2.0, 2.0), 0, 0) + (Vector3.FORWARD.rotated(Vector3.UP, _rng.randf() * TAU) * 6.0))
+	if all_broken and operator.position.y < float(set_d.bottom) + 0.5 and operator.grounded:
+		_clear()
+
+func anchors_broken() -> int:
+	var n := 0
+	for a in anchors:
+		if a.broken:
+			n += 1
+	return n
+
+## a warning ring on the ground at `at`
+func _ring_mark(at: Vector3, r: float, col: Color) -> MeshInstance3D:
+	var m := MeshInstance3D.new()
+	var t := TorusMesh.new()
+	t.inner_radius = r - 0.12
+	t.outer_radius = r
+	t.rings = 48
+	t.ring_segments = 4
+	m.mesh = t
+	m.material_override = Kit.glyph(col, 3.0)
+	m.position = at + Vector3(0, 0.05, 0)
+	set_d.root.add_child(m)
+	return m
+
+# --------------------------------------------------------------------------------------------- The Last Heatline
+const HEAT_T := 3.0          # seconds at the next vent to wake it
+const COLD_T := 120.0        # seconds of cold from 0 to 100 % exposure
+const WARM := 9.0            # % a second a lit vent takes off within WARM_R
+const WARM_R := 3.8
+
+func _step_vents(dt: float) -> void:
+	var warm := false
+	for v in vents:
+		if v.lit and Vector2(operator.position.x - v.at.x, operator.position.z - v.at.z).length() < WARM_R:
+			warm = true
+	pressure = clampf(pressure + dt * (-WARM if warm else 100.0 / COLD_T), 0.0, 100.0)
+	if pressure >= 100.0:
+		_fail()
+		return
+	var next := -1
+	for i in vents.size():
+		if not vents[i].lit:
+			next = i
+			break
+	var line := ""
+	if next >= 0:
+		var v: Dictionary = vents[next]
+		var d := Vector2(operator.position.x - v.at.x, operator.position.z - v.at.z).length()
+		(v.glow as MeshInstance3D).material_override = Kit.glyph(Color(1.0, 0.6, 0.3) if fmod(boss_t, 1.0) < 0.5 else Color(0.35, 0.3, 0.3), 1.6)
+		if d < 2.2 and enemies.down <= 0.0:
+			v.t += dt
+			line = "WAKING THE VENT · %d %%" % int(100.0 * v.t / HEAT_T)
+			if v.t >= HEAT_T:
+				v.lit = true
+				(v.glow as MeshInstance3D).material_override = Kit.glyph(Color(1.0, 0.45, 0.15), 3.2)
+				(v.light as OmniLight3D).light_energy = 3.0
+				var left := vents.size() - vents_lit()
+				controls.toast(("Vent burning · %d to go" % left) if left > 0 else "The heatline is alive · the gate thaws")
+				_refresh()
+		else:
+			v.t = maxf(0.0, v.t - dt)
+	boss_t += dt
+	_seal_label.text = line
+	_wave_t -= dt
+	if _wave_t <= 0.0:
+		_wave_t = 18.0
+		for t in ["scout", "raider"]:
+			if _hostiles() < MAX_HOSTILE:
+				_spawn(t, Vector3(_rng.randf_range(-3.0, 3.0), 0, operator.position.z - 22.0))
+	if next < 0:
+		var end: Vector3 = set_d.end
+		if operator.position.z < end.z + 3.0:
+			_clear()
+
+func vents_lit() -> int:
+	var n := 0
+	for v in vents:
+		if v.lit:
+			n += 1
+	return n
+
+# --------------------------------------------------------------------------------------------- What the Temple Remembers
+const SHOW_EVERY := 12.0
+const DRIFT_T := 240.0
+
+## the memory lights the switches in its order every SHOW_EVERY s; step onto them in that order (a wrong one slips the
+## memory: drift +15 and you start again)
+func _step_sequence(dt: float) -> void:
+	pressure = minf(100.0, pressure + dt * 100.0 / DRIFT_T)
+	if pressure >= 100.0:
+		_fail()
+		return
+	var sw: Array = set_d.switches
+	_show_t -= dt
+	var showing := -1
+	if _show_t <= 0.0:
+		var into := -_show_t
+		var step := int(into / 1.0)
+		if step < seq.size():
+			showing = int(seq[step])
+		if into > SHOW_EVERY:
+			_show_t = 0.0
+	for i in sw.size():
+		var lit := i == showing or (seq_i > 0 and seq.slice(0, seq_i).has(i))
+		(sw[i].top as MeshInstance3D).material_override = Kit.glyph(Color(0.5, 1.0, 0.85), 3.2) if lit else Kit.stone(Color(0.3, 0.36, 0.33), 1.0, 0.7)
+	# stepping onto a switch (edge-triggered)
+	var on := -1
+	for i in sw.size():
+		var at: Vector3 = sw[i].at
+		if Vector2(operator.position.x - at.x, operator.position.z - at.z).length() < 1.5:
+			on = i
+	if on >= 0 and on != _on_switch:
+		if on == int(seq[seq_i]):
+			seq_i += 1
+			if seq_i >= seq.size():
+				controls.toast("The temple remembers · the way opens")
+				_clear()
+				return
+			controls.toast("Remembered · %d of %d" % [seq_i, seq.size()])
+		else:
+			seq_i = 0
+			pressure = minf(100.0, pressure + 15.0)
+			controls.toast("The memory slips · start again")
+		_refresh()
+	_on_switch = on
+	_wave_t -= dt
+	if _wave_t <= 0.0:
+		_wave_t = 25.0
+		if _hostiles() < 3:
+			_spawn("scout", Vector3(_rng.randf_range(-12.0, 12.0), 0, -14.0))
+
+# --------------------------------------------------------------------------------------------- Drowned Procession
+const BEAT := 1.4
+const SINK_T := 0.6
+const RISE_T := 6.0
+
+## the echo walks the safe stones one row a beat, near landing to far, then waits and walks again; a wrong stone sinks
+## under you after SINK_T (and comes back up after RISE_T); the water drifts you. The far landing clears it.
+func _step_procession(dt: float) -> void:
+	var wet: bool = operator.position.y < -0.6
+	pressure = minf(100.0, pressure + dt * (100.0 / 200.0 + (6.0 if wet else 0.0)))
+	if pressure >= 100.0:
+		_fail()
+		return
+	if wet and not autopilot:
+		enemies.burn(dt * enemies.hull_max * 0.02)
+	_echo_t += dt
+	var path: Array = [Vector3(0, 0, 1.0)]
+	for r in rows:
+		path.append((r.stones[int(r.safe)].at as Vector3))
+	path.append(set_d.end)
+	var cycle := (path.size() + 2) * BEAT
+	var tt := fmod(_echo_t, cycle) / BEAT
+	var i0 := mini(int(tt), path.size() - 1)
+	var i1 := mini(i0 + 1, path.size() - 1)
+	var f := clampf(tt - i0, 0.0, 1.0)
+	var hop := sin(f * PI) * 0.6
+	var echo: Node3D = set_d.echo
+	echo.position = (path[i0] as Vector3).lerp(path[i1], smoothstep(0.2, 0.8, f)) + Vector3(0, 0.9 + hop, 0)
+	for r in rows:
+		for c in r.stones.size():
+			var stn: Dictionary = r.stones[c]
+			var at: Vector3 = stn.at
+			var on_it := absf(operator.position.x - at.x) < 1.45 and absf(operator.position.z - at.z) < 1.45 and operator.position.y > -0.3
+			if c != int(r.safe) and on_it and not stn.sunk and stn.t < 0.0:
+				stn.t = 0.0
+			if stn.t >= 0.0:
+				stn.t += dt
+				if not stn.sunk and stn.t >= SINK_T:
+					stn.sunk = true
+					create_tween().tween_property(stn.node, "position:y", -2.2, 0.4)
+				if stn.sunk and stn.t >= SINK_T + RISE_T:
+					stn.sunk = false
+					stn.t = -1.0
+					create_tween().tween_property(stn.node, "position:y", -0.8, 0.8)
+	if operator.position.z < (set_d.end as Vector3).z + 1.0 and operator.grounded and operator.position.y > -0.3:
+		_clear()
+
+# --------------------------------------------------------------------------------------------- the bosses
+const BOSS_FAIL_T := 300.0   # seconds of the stage gauge from 0 to 100 % in a boss fight
+const SAND_EVERY := 9.0
+const VENT_EVERY := 12.0
+const VENT_BLOW := 8.0
+const BEAT_T := 4.0
+const SYNC_W := 1.3
+
+func _spawn_boss() -> void:
+	if boss and is_instance_valid(boss):
+		boss.queue_free()
+	boss = null
+	if String(_st().kind) != "boss" or operator == null:
+		return
+	boss = BossView.new()
+	world.add_child(boss)
+	boss.setup(String(_st().boss), set_d.boss_at, operator, gunplay, enemies, _ground_at)
+	boss.toast = func(t: String) -> void: controls.toast(t)
+	boss.killed.connect(_on_boss_killed)
+
+func _step_boss(dt: float) -> void:
+	if boss == null or not is_instance_valid(boss):
+		return
+	boss.step(dt)
+	var r = boss.rules
+	if r.dead:
+		return
+	boss_t += dt
+	var frac: float = r.hull / r.hull_max
+	var rate := 100.0 / BOSS_FAIL_T
+	var line := ""
+	match String(_st().mech):
+		"archive":
+			# I Index · II Redaction: sand walls fall on two marked quarters · III Revision: it adapts once ·
+			# IV Final Record: the index is warded until two anchors break, and the entombment quickens
+			if frac < 0.75:
+				var t := float(_mech.get("sand_t", 3.0)) - dt
+				if not _mech.has("lanes") and t <= 0.0:
+					var qs := [0, 1, 2, 3]
+					qs.shuffle()
+					_mech.lanes = [qs[0], qs[1]]
+					_mech.warn = 2.5
+					_mech.marks = []
+					for q in _mech.lanes:
+						var a := TAU * (int(q) + 0.5) / 4.0
+						_mech.marks.append(_ring_mark(Vector3(sin(a), 0, cos(a)) * 11.0, 6.0, Color(1.0, 0.7, 0.3)))
+					controls.toast("REDACTION · sand walls coming — get out of the lit quarters")
+				if _mech.has("lanes"):
+					_mech.warn = float(_mech.warn) - dt
+					if _mech.warn <= 0.0:
+						var mine := _quarter(operator.position)
+						if (_mech.lanes as Array).has(mine) and not autopilot:
+							enemies.burn(enemies.hull_max * 0.25)
+						for m in _mech.marks:
+							(m as Node).queue_free()
+						_mech.erase("lanes")
+						t = SAND_EVERY
+				_mech.sand_t = t
+			if frac < 0.45 and not _mech.get("revised", false):
+				_mech.revised = true
+				r.gimmick = "adaptive"
+				controls.toast("REVISION · the Guardian calibrates to you — change how you hit it")
+			if frac < 0.15:
+				rate *= 3.0
+				if not _mech.has("final"):
+					_mech.final = true
+					_mech.broken = []
+					r.warded = true
+					controls.toast("FINAL RECORD · the index is sealed — break two anchors to expose it")
+				if r.warded:
+					for i in [0, 2]:
+						if (_mech.broken as Array).has(i):
+							continue
+						var at: Vector3 = anchors[i].at
+						if Vector2(operator.position.x - at.x, operator.position.z - at.z).length() < 3.0:
+							_mech["t%d" % i] = float(_mech.get("t%d" % i, 0.0)) + dt
+							line = "BREAKING THE ANCHOR · %d %%" % int(100.0 * float(_mech["t%d" % i]) / 3.0)
+							if float(_mech["t%d" % i]) >= 3.0:
+								(_mech.broken as Array).append(i)
+								(anchors[i].core as MeshInstance3D).material_override = Kit.glyph(Color(0.2, 0.2, 0.22), 0.4)
+								if (_mech.broken as Array).size() >= 2:
+									r.warded = false
+									controls.toast("The index is exposed · finish it")
+					if r.warded:
+						for i in [0, 2]:
+							if not (_mech.broken as Array).has(i):
+								(anchors[i].core as MeshInstance3D).material_override = Kit.glyph(Color(1.0, 0.4, 0.2), 3.0 if fmod(boss_t, 0.6) < 0.3 else 1.2)
+		"rime":
+			# a cold vent wakes every VENT_EVERY s; stand at it to choke it, or it blows and the cold bites
+			rate = 100.0 / 150.0
+			if not _mech.has("vent"):
+				_mech.vent_t = float(_mech.get("vent_t", 6.0)) - dt
+				if _mech.vent_t <= 0.0:
+					var i := _rng.randi_range(0, anchors.size() - 1)
+					_mech.vent = i
+					_mech.blow = VENT_BLOW
+					_mech.hold = 0.0
+					(anchors[i].core as MeshInstance3D).material_override = Kit.glyph(Color(0.8, 0.95, 1.0), 4.0)
+					controls.toast("A cold vent wakes · choke it before it blows")
+			else:
+				var i := int(_mech.vent)
+				var at: Vector3 = anchors[i].at
+				_mech.blow = float(_mech.blow) - dt
+				if Vector2(operator.position.x - at.x, operator.position.z - at.z).length() < 3.0 and enemies.down <= 0.0:
+					_mech.hold = float(_mech.hold) + dt
+					line = "CHOKING THE VENT · %d %%" % int(100.0 * float(_mech.hold) / 2.5)
+				if float(_mech.hold) >= 2.5:
+					pressure = maxf(0.0, pressure - 12.0)
+					controls.toast("Vent choked")
+					_vent_off(i)
+				elif float(_mech.blow) <= 0.0:
+					pressure = minf(100.0, pressure + 20.0)
+					if not autopilot:
+						enemies.burn(enemies.hull_max * 0.1)
+					controls.toast("The vent blows · the cold bites")
+					_vent_off(i)
+		"antiphon":
+			# a beat every BEAT_T s; for SYNC_W after it the Antiphon is in step with its echo and can be hurt
+			rate = 100.0 / 200.0
+			var into := fmod(boss_t, BEAT_T)
+			var open := into < SYNC_W
+			r.warded = not open
+			# the centre ring flares on the beat
+			var ring_on := open
+			if ring_on != bool(_mech.get("ring", false)):
+				_mech.ring = ring_on
+				for a in anchors:
+					(a.core as MeshInstance3D).material_override = Kit.glyph(Color(0.6, 1.0, 0.85) if open else Color(0.85, 0.6, 1.0), 4.0 if open else 1.2)
+			line = "IN SYNC · HIT IT NOW" if open else "…out of step…"
+			var last := float(_mech.get("hull", r.hull))
+			if open and r.hull < last:
+				pressure = maxf(0.0, pressure - (last - r.hull) / r.hull_max * 100.0 * 0.6)
+			_mech.hull = r.hull
+	pressure = minf(100.0, pressure + dt * rate)
+	_seal_label.text = line
+	_boss_line(r)
+	if pressure >= 100.0:
+		_fail()
+
+func _vent_off(i: int) -> void:
+	(anchors[i].core as MeshInstance3D).material_override = Kit.glyph(Color(0.5, 0.85, 1.0), 2.4)
+	_mech.erase("vent")
+	_mech.vent_t = VENT_EVERY
+
+## which quarter of the arena a point is in (0..3, the sand walls' lanes)
+func _quarter(p: Vector3) -> int:
+	return int(floor(fposmod(atan2(p.x, p.z), TAU) / (TAU / 4.0))) % 4
+
+func _boss_line(r) -> void:
+	var blocks := int(round(r.hull / r.hull_max * 20.0))
+	var state := "STAGGERED" if r.staggered() else ("WEAK POINT" if r.weak_point() else ("WARDED" if r.warded else "ENGAGED"))
+	_objective.text = "%s\n%s %d%%  ·  %s" % [String(_st().title), "█".repeat(blocks) + "░".repeat(20 - blocks), int(r.hull / r.hull_max * 100.0), state]
+
+func _on_boss_killed(_id: String, _reward: Dictionary) -> void:
+	if cleared:
+		return
+	var gear := Gear.load_save()
+	var p := Gear.profile_load()
+	var it := Gear.roll_drop(gear, "boss", 0.0, Gear.operator_power(gear, int(p.get("level", 1))), randi())
+	if not it.is_empty():
+		Gear.save(gear)
+		controls.toast("LOOT · %s" % String(it.name))
+	var clears: Dictionary = p.get("dungeon_clears", {})
+	clears[dungeon_id] = int(clears.get(dungeon_id, 0)) + 1
+	p.dungeon_clears = clears
+	Gear.profile_save(p)
+	controls.toast("%s DEFEATED" % String(_st().title).to_upper())
+	_clear()
+
 func groups_done() -> int:
 	var n := 0
 	for g in groups:
@@ -440,16 +1027,39 @@ func _clear() -> void:
 	cleared = true
 	var st := _st()
 	var p := Gear.profile_load()
-	var res := Progression.grant(p, "dungeon", int(st.nex), int(st.xp), "%s · %s" % [DUNGEON, st.name])
+	var res := Progression.grant(p, "dungeon", int(st.nex), int(st.xp), "%s · %s" % [_dname(), st.name])
 	Gear.profile_save(p)
 	for line in res.get("lines", []):
 		controls.toast(String(line))
 	controls.toast("STAGE CLEAR · %s" % st.name)
-	if stage + 1 < STAGES.size():
-		_objective.text = "Stage clear · on to %s" % String(STAGES[stage + 1].name)
+	if stage + 1 < _stages().size():
+		_objective.text = "Stage clear · on to %s" % String(_stages()[stage + 1].name)
 	else:
-		_objective.text = "Stage clear · the Core Shaft and the Archive Guardian lie below (coming next)"
+		_objective.text = "%s CLEARED" % _dname().to_upper()
+		_finish_panel()
 	_end_t = 5.0
+
+## the dungeon is done: what it paid, and the way out
+func _finish_panel() -> void:
+	var panel := PanelContainer.new()
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.position = Vector2(-190, -70)
+	var v := VBoxContainer.new()
+	panel.add_child(v)
+	var t := _label(22, Color(1.0, 0.85, 0.55))
+	var nex := 0
+	var xp := 0
+	for st in _stages():
+		nex += int(st.nex)
+		xp += int(st.xp)
+	t.text = "%s CLEARED\n%d stages  ·  +%d Nex  +%d XP in all" % [_dname().to_upper(), _stages().size(), nex, xp]
+	v.add_child(t)
+	var b := Button.new()
+	b.text = "LEAVE THE DUNGEON"
+	b.custom_minimum_size = Vector2(340, 48)
+	b.pressed.connect(func(): closed.emit())
+	v.add_child(b)
+	add_child(panel)
 
 ## the next stage: its set replaces this one, the operator starts at its spawn
 func _advance() -> void:
@@ -463,7 +1073,8 @@ func _advance() -> void:
 	operator.bounds = set_d.bounds
 	operator.position = set_d.spawn
 	operator.velocity = Vector3.ZERO
-	_title.text = "%s  ·  %s" % [DUNGEON.to_upper(), String(_st().name).to_upper()]
+	_spawn_boss()
+	_title.text = "%s  ·  %s" % [_dname().to_upper(), String(_st().name).to_upper()]
 	_refresh()
 	_intro()
 
@@ -482,6 +1093,7 @@ func _restart() -> void:
 	operator.position = set_d.spawn
 	operator.velocity = Vector3.ZERO
 	enemies.hull = enemies.hull_max
+	_spawn_boss()
 	_refresh()
 
 func _hostiles() -> int:
@@ -504,7 +1116,7 @@ func _hud() -> void:
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(top)
 	_title = _label(13, Color(1.0, 0.8, 0.5))
-	_title.text = "%s  ·  %s" % [DUNGEON.to_upper(), String(_st().name).to_upper()]
+	_title.text = "%s  ·  %s" % [_dname().to_upper(), String(_st().name).to_upper()]
 	top.add_child(_title)
 	_objective = _label(17, Color(0.95, 0.97, 1.0))
 	top.add_child(_objective)
@@ -545,6 +1157,22 @@ func _label(size: int, col: Color) -> Label:
 func _refresh() -> void:
 	if cleared:
 		return
+	match String(_st().kind):
+		"shaft":
+			var left := anchors.size() - anchors_broken()
+			_objective.text = ("Break the anchor locks · %d of %d" % [anchors_broken(), anchors.size()]) if left > 0 else "Ride the last lift to the core floor"
+			return
+		"vents":
+			_objective.text = ("Wake the thermal vents · %d of %d" % [vents_lit(), vents.size()]) if vents_lit() < vents.size() else "Through the thawed gate"
+			return
+		"sequence":
+			_objective.text = "Repeat the memory · %d of %d" % [seq_i, seq.size()]
+			return
+		"procession":
+			_objective.text = "Follow the echo across the stones"
+			return
+		"boss":
+			return
 	if String(_st().kind) == "nodes":
 		_objective.text = "Synchronise the nodes in order · %d of %d" % [nodes_synced(), nodes.size()]
 		return
@@ -572,7 +1200,7 @@ func _process(dt: float) -> void:
 		_end_t -= dt
 		if _end_t <= 0.0 and failed:
 			_restart()
-		elif _end_t <= 0.0 and cleared and stage + 1 < STAGES.size():
+		elif _end_t <= 0.0 and cleared and stage + 1 < _stages().size():
 			_advance()
 	for e in enemies.enemies:
 		if e.state == Enemies.State.PATROL and e.team == 0:
@@ -588,5 +1216,5 @@ func _process(dt: float) -> void:
 	_step_stage(dt)
 	_gauge.size.x = 300.0 * pressure / 100.0
 	_gauge.color = Color(1.0, 0.62, 0.25).lerp(Color(1.0, 0.25, 0.15), pressure / 100.0)
-	var hz := "DATA FLOOD" if String(_st().kind) == "nodes" else "SAND PRESSURE"
+	var hz := _gauge_name()
 	_gauge_label.text = "%s  %d %%" % [hz, int(pressure)] if (gates.is_empty() or sealed_count() < gates.size()) else "%s HELD" % hz

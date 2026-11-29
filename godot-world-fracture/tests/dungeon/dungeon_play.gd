@@ -11,6 +11,7 @@ func _check(name: String, cond: bool, detail := "") -> void:
 
 func _ready() -> void:
 	v = View.new()
+	v.dungeon_id = "arcology_vaults"
 	v.autopilot = true
 	add_child(v)
 	_run()
@@ -35,6 +36,13 @@ func _walk_to(p: Vector3, max_frames := 900) -> bool:
 		await get_tree().process_frame
 	v.controls.move = Vector2.ZERO
 	return false
+
+## the fight around the objective is won: everything hostile is shot down
+func _clear_hostiles() -> void:
+	for e in v.enemies.enemies:
+		if e.target.alive():
+			e.target.take(99999.0)
+			e.target.down = INF
 
 func _run() -> void:
 	await _frames(20)
@@ -105,10 +113,61 @@ func _run() -> void:
 			await _frames(10)
 	_check("the nodes synchronised in order clear the chambers", v.nodes_synced() == 3 and v.cleared and v.stage == 2 and first == v.order[0])
 	_check("the floor of the reservoir: walkways at 0, the flood below", v._ground_at(0, 23.5) == 0.0 and v._ground_at(0, 2.0) == 0.0 and v._ground_at(10.0, -2.0) < -0.5)
+	# on to the Core Shaft Descent
+	await _frames(int(5.5 * 60))
+	_check("the shaft opens", v.stage == 3 and v.lifts.size() == 4 and v.anchors.size() == 2, "stage %d" % v.stage)
+	var y0: float = v.lifts[0].y
+	await _frames(int(4.0 * 60))
+	_check("the lifts run; the last one waits locked at the top", v.lifts[0].y < y0 - 1.0 and v.lifts[3].y == v.lifts[3].top, "lift 0 %.1f -> %.1f" % [y0, v.lifts[0].y])
+	# a fall into the shaft puts the operator back on the ledge
+	v.operator.position = Vector3(0, 0.0, 0)
+	v.operator.velocity = Vector3.ZERO
+	await _frames(150)
+	_check("a fall into the shaft puts you back on the ledge", v.operator.position.y > -1.0, str(v.operator.position))
+	for i in 2:
+		var a: Dictionary = v.anchors[i]
+		for q in int((View.ANCHOR_T + 0.6) * 6):
+			v.operator.position = (a.at as Vector3) + Vector3(0, 0.0, 1.2)
+			v.operator.velocity = Vector3.ZERO
+			v._safe = v.operator.position
+			_clear_hostiles()
+			await _frames(10)
+	_check("both anchors break and wake the last lift", v.anchors_broken() == 2)
+	v.operator.position = (v.set_d.end as Vector3) + Vector3(0, 0.2, 0)
+	v.operator.velocity = Vector3.ZERO
+	v._safe = v.operator.position
+	await _frames(30)
+	_check("the core floor clears the descent", v.cleared and v.stage == 3)
+	# the Archive Guardian
+	await _frames(int(5.5 * 60))
+	_check("the Archive Guardian wakes in the Buried Index", v.stage == 4 and v.boss != null and v.set_d.root.name == "BuriedIndex")
+	var r = v.boss.rules
+	r.hull = r.hull_max * 0.7
+	await _frames(int(3.5 * 60))
+	_check("Redaction: sand walls mark two quarters", v._mech.has("lanes") or v._mech.has("sand_t"))
+	r.hull = r.hull_max * 0.4
+	await _frames(10)
+	_check("Revision: the Guardian adapts once", r.gimmick == "adaptive")
+	r.hull = r.hull_max * 0.1
+	await _frames(10)
+	_check("Final Record: the index is warded", r.warded)
+	for i in [0, 2]:
+		for q in 24:
+			v.operator.position = (v.anchors[i].at as Vector3) + Vector3(0, 0, 1.6)
+			v.operator.velocity = Vector3.ZERO
+			_clear_hostiles()
+			await _frames(10)
+	_check("two anchors expose the index", not r.warded)
+	var clears0: int = int((v.Gear.profile_load().get("dungeon_clears", {}) as Dictionary).get("arcology_vaults", 0))
+	r.hit(r.hull_max * 3.0)
+	await _frames(60)
+	var clears1: int = int((v.Gear.profile_load().get("dungeon_clears", {}) as Dictionary).get("arcology_vaults", 0))
+	_check("the Guardian falls and the Arcology is cleared", v.cleared and clears1 == clears0 + 1, "clears %d -> %d" % [clears0, clears1])
 	# a new run: a full gauge fails and restarts the stage
 	v.stage = 0
 	v.cleared = false
 	v._restart()
+	await _frames(5)
 	v.pressure = 99.95
 	await _frames(10)
 	var failed: bool = v.failed
