@@ -150,8 +150,13 @@ FALLBACK = (LT, 885, "plain")
 # the named people (people.json): a LibriTTS speaker per person, fixed by their id, from pools that sound their body
 # and age (young / grown / older), so Rosa always sounds like Rosa
 VOICE_POOLS = {
-    "female": {"young": [15, 60, 240, 345, 480], "grown": [120, 225, 300, 450, 585], "older": [690, 735, 810, 885]},
-    "male": {"young": [30, 75, 195, 405, 495], "grown": [105, 180, 270, 540, 600], "older": [346, 660, 780, 840]},
+    # measured, not guessed (Nov 28): each LibriTTS speaker voiced one line and its median pitch taken — the old pools
+    # were picked by id and half of them were the other body (Rosa spoke at 118 Hz, Marcus at 220). Young / grown /
+    # older by pitch within the body: higher for the young, lower for the older
+    "female": {"young": [372, 12, 180, 840, 60, 558, 396, 378], "grown": [492, 348, 258, 450, 564, 234, 546, 228],
+               "older": [366, 768, 756, 894, 582, 312, 282]},
+    "male": {"young": [72, 528, 402, 264, 318, 78, 690, 816], "grown": [720, 858, 822, 600, 660, 750, 198, 222],
+             "older": [498, 90, 132, 342, 288, 432, 738]},
 }
 
 
@@ -233,11 +238,19 @@ def load_lines():
     if os.path.exists(fd):
         for l in json.load(open(fd))["lines"]:
             lines.append({"id": l["id"], "speaker": l["speaker"], "text": l["text"]})
-    # the people's talk lines (tools/people_lines.py → data/dialogue/people.json), one voice per job
+    # the people's talk lines (tools/people_lines.py → data/dialogue/people.json): each person their own voice from their
+    # body and age (person_voice). Until Nov 28 the person / body / age were dropped here, so all 65 people spoke in the
+    # one fallback voice — Rosa sounded like Marcus.
     people = os.path.join(ROOT, "data", "dialogue", "people.json")
     if os.path.exists(people):
         for l in json.load(open(people))["lines"]:
-            lines.append({"id": l["id"], "speaker": l["speaker"], "text": l["text"]})
+            lines.append({"id": l["id"], "speaker": l["speaker"], "text": l["text"], "person": l.get("person", ""), "body": l.get("body", ""), "age": l.get("age", 35)})
+    # the people's lives with each other and their counters (tools/dump_street_life.gd → data/dialogue/street_life.json):
+    # the same person, the same voice
+    sl = os.path.join(ROOT, "data", "dialogue", "street_life.json")
+    if os.path.exists(sl):
+        for l in json.load(open(sl))["lines"]:
+            lines.append({"id": l["id"], "speaker": l["speaker"], "text": l["text"], "person": l.get("person", ""), "body": l.get("body", ""), "age": l.get("age", 35)})
     return lines
 
 

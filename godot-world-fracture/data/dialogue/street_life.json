@@ -1,0 +1,1181 @@
+{
+	"lines": [
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SL_rosa_samuel_0_0",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "Rosa, the usual, if you would."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SL_rosa_samuel_0_1",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Already pouring it, Mr Adeyemi. Extra hot."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SL_rosa_samuel_0_2",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "You spoil me. My students never did."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SL_rosa_samuel_1_0",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Did you finish the crossword?"
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SL_rosa_samuel_1_1",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "Seventeen across defeats me. 'Broken world', eight letters."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SL_rosa_samuel_1_2",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "…Fracture?"
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SL_rosa_samuel_1_3",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "Hm. Too soon, I think."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SL_marcus_priya_0_0",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "Spark plugs, two boxes, signed for. You owe me a coffee."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SL_marcus_priya_0_1",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "I owe you nothing. Leave them by the lift."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SL_marcus_priya_1_0",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "You're late."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SL_marcus_priya_1_1",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "The Skyways lane was shut again. Drones."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SL_marcus_priya_1_2",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Hmph. Next time cut through the plaza."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SL_theo_jonah_0_0",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Kid! You eaten today?"
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SL_theo_jonah_0_1",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "I'm fine, Theo, honestly."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SL_theo_jonah_0_2",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "That wasn't a yes. Sit. Tacos."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SL_theo_jonah_1_0",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "Learned a new one. Want to hear it?"
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SL_theo_jonah_1_1",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "After the rush. Play it for the queue — they tip better hungry."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SL_dana_luis_0_0",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "Quiet day. One fender-bender, one lost dog."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SL_dana_luis_0_1",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "Quiet days make me nervous."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SL_dana_luis_0_2",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "Everything makes you nervous, Luis."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SL_dana_luis_1_0",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "Any trouble?"
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SL_dana_luis_1_1",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "The Operator was in again. Kept their head down."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SL_dana_luis_1_2",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "For now."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SL_jade_mei_0_0",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Mei! Seats for Friday?"
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SL_jade_mei_0_1",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Front row. Don't tell my manager."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SL_jade_mei_0_2",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "My lips are sealed. And stitched. New collection."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SL_jade_mei_1_0",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Is that jacket from your shop?"
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SL_jade_mei_1_1",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Staff discount. Don't look at the price tag, it'll hurt."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SL_nina_jade_0_0",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "I see Block Supply is still… open."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SL_nina_jade_0_1",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Still cheaper than the Galleria, too."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SL_nina_jade_0_2",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "Quality costs, darling."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SL_nina_jade_1_0",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Lovely scarf, Nina. We had it last season."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SL_nina_jade_1_1",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "And I'm wearing it this one. That's the difference."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SL_kofi_tony_0_0",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "Russo. Recruiting?"
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SL_kofi_tony_0_1",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "Consulting. Import, export."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SL_kofi_tony_0_2",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "Of what?"
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SL_kofi_tony_0_3",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "Opportunity."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SL_elena_samuel_0_0",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "Elena, you look tired, child."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SL_elena_samuel_0_1",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "Double shift, Uncle. The Fracture wards are full again."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SL_elena_samuel_0_2",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "Then sit with me a minute. Just one."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SL_rosa_marcus_0_0",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Coffee. Black."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SL_rosa_marcus_0_1",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "You always say that like I'll forget."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SL_rosa_marcus_0_2",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "…You never do."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SL_rosa_marcus_0_3",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "No. I never do."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SL_gloria_marcus_0_0",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "My crane's hydraulics are crying again, Wrench."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SL_gloria_marcus_0_1",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Bring it in after six. And stop overloading it."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SL_vale_dana_0_0",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "Officer Kim. Anything on the Rift side?"
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SL_vale_dana_0_1",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "Lights in the fog again, Captain. Nobody went in."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SL_vale_dana_0_2",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "Good. Keep it that way."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SL_lin_ivy_0_0",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Lin! Arcade's dead, I'm starving."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SL_lin_ivy_0_1",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Sit. Milk tea's already made — I saw you coming."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SL_lin_ivy_1_0",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "You're going to ruin your eyes on those machines."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SL_lin_ivy_1_1",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "That's why I come here. Your broth fixes everything."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SL_dex_kai_0_0",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "Dex, the nav keeps rebooting at the tunnel."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SL_dex_kai_0_1",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Because you're running pirated firmware, Kai."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SL_dex_kai_0_2",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "…Can you fix it?"
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SL_dex_kai_0_3",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "For double."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SL_vex_hana_0_0",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "Vex, two on the list, they're with me."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SL_vex_hana_0_1",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "They're with you every night, Hana."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SL_vex_hana_0_2",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "I'm very popular."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SL_silas_vex_0_0",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "Table six is counting cards."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SL_silas_vex_0_1",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "Want them out?"
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SL_silas_vex_0_2",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "Let them win one more. Then out."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SL_rhea_marco_0_0",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "Night shift's all yours, Diaz."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SL_rhea_marco_0_1",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "Anything I should know?"
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SL_rhea_marco_0_2",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "The market's buzzing. Somebody's selling what they shouldn't."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SL_benny_lin_0_0",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "Lin, delivery! And one pork bun, I'm dying."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SL_benny_lin_0_1",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "You're always dying, Benny. Here."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SL_moss_juno_0_0",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "The machines are dreaming, girl. Can you hear them?"
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SL_moss_juno_0_1",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "…Every night, actually."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SL_moss_juno_0_2",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "Then you know."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SL_dex_lin_0_0",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Your fryer's fan is rattling again."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SL_dex_lin_0_1",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "I'll look at it after close. Payment in dumplings."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SL_dex_lin_0_2",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Deal."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SH_rosa_flat_white",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Careful, it's hot. Heart in the foam, no charge for that."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SH_rosa_double_shot",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Two shots. Don't run into any walls."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SH_rosa_burrito",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Eggs, peppers, the good salsa. Eat it warm."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SH_rosa_cinnamon_roll",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Last of this morning's batch. Lucky you."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SH_rosa_cortado",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Don't tell anyone I make these. Seriously."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SH_rosa_haggle_yes",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Oh, go on then — fifteen off, just for today."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SH_rosa_haggle_no",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Sorry, love, I can't go lower. Margins."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SH_rosa_outfit",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Good pick. That one's going to look sharp on you."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SH_rosa_say_29",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Cash first. What do you want?"
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SH_rosa_say_52",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "For you? I've got something under the counter today."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SH_rosa_say_35",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Take a look — it's all fresh today."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SH_rosa_say_53",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Sold out — come back tomorrow, I restock first thing."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SH_rosa_say_48",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "We already shook on it. Fifteen off, today only."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SH_rosa_say_44",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Asked and answered. Prices are on the board."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SH_theo_tacos",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Lime's on the side. Napkins — take more napkins."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SH_theo_skewers",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Off the coals this minute. Mind your fingers."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SH_theo_lemonade",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Squeezed it myself. Arms like a weightlifter now."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SH_theo_stew",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Family recipe. No, I won't tell you what's in it."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SH_theo_haggle_yes",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "You remind me of my cousin. Fine, fine — fifteen off today."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SH_theo_haggle_no",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "If I gave everyone a discount I'd be eating my own stock."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SH_theo_outfit",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Good pick. That one's going to look sharp on you."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SH_theo_say_29",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Cash first. What do you want?"
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SH_theo_say_52",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "For you? I've got something under the counter today."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SH_theo_say_35",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Take a look — it's all fresh today."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SH_theo_say_53",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Sold out — come back tomorrow, I restock first thing."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SH_theo_say_48",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "We already shook on it. Fifteen off, today only."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SH_theo_say_44",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Asked and answered. Prices are on the board."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SH_marcus_patch_kit",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Ceramic weave. Slap it over the chest plate, it'll hold."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SH_marcus_shop_coffee",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "It's been on the hot plate since six. Builds character."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SH_marcus_rig_plate",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Cut it off a Defense truck. You didn't get it from me."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SH_marcus_haggle_yes",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "…Fifteen off. Don't make it a habit."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SH_marcus_haggle_no",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "No."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SH_marcus_outfit",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Good pick. That one's going to look sharp on you."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SH_marcus_say_29",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Cash first. What do you want?"
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SH_marcus_say_52",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "For you? I've got something under the counter today."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SH_marcus_say_35",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Take a look — it's all fresh today."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SH_marcus_say_53",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Sold out — come back tomorrow, I restock first thing."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SH_marcus_say_48",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "We already shook on it. Fifteen off, today only."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SH_marcus_say_44",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Asked and answered. Prices are on the board."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SH_jade_haggle_yes",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Ha! You're good at this. Fifteen off!"
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SH_jade_haggle_no",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Nice try! Prices are prices."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SH_jade_outfit",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Good pick. That one's going to look sharp on you."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SH_jade_say_29",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Cash first. What do you want?"
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SH_jade_say_52",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "For you? I've got something under the counter today."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SH_jade_say_35",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Take a look — it's all fresh today."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SH_jade_say_53",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Sold out — come back tomorrow, I restock first thing."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SH_jade_say_48",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "We already shook on it. Fifteen off, today only."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SH_jade_say_44",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Asked and answered. Prices are on the board."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SH_lin_dan_dan",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Chilli oil's the house one. Slurping is polite here."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SH_lin_pork_buns",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Steamer's still going. Blow on them first."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SH_lin_milk_tea",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Extra pearls. You look like you need them."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SH_lin_midnight_broth",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Simmered since yesterday. For the ones who come back."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SH_lin_haggle_yes",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Oh, go on then — fifteen off, just for today."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SH_lin_haggle_no",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Sorry, love, I can't go lower. Margins."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SH_lin_outfit",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Good pick. That one's going to look sharp on you."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SH_lin_say_29",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Cash first. What do you want?"
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SH_lin_say_52",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "For you? I've got something under the counter today."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SH_lin_say_35",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Take a look — it's all fresh today."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SH_lin_say_53",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Sold out — come back tomorrow, I restock first thing."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SH_lin_say_48",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "We already shook on it. Fifteen off, today only."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SH_lin_say_44",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Asked and answered. Prices are on the board."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SH_dex_stim",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Legal-ish. Don't take two."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SH_dex_plate_gel",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Fills the cracks in your armour. Smells like burnt sugar."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SH_dex_ghost_chip",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "I wrote the firmware. Nobody else has one. Keep it that way."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SH_dex_haggle_yes",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Somebody taught you well. Fifteen off."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SH_dex_haggle_no",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Everyone's a negotiator. No."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SH_dex_outfit",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Good pick. That one's going to look sharp on you."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SH_dex_say_29",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Cash first. What do you want?"
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SH_dex_say_52",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "For you? I've got something under the counter today."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SH_dex_say_35",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Take a look — it's all fresh today."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SH_dex_say_53",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Sold out — come back tomorrow, I restock first thing."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SH_dex_say_48",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "We already shook on it. Fifteen off, today only."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SH_dex_say_44",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Asked and answered. Prices are on the board."
+		}
+	],
+	"source": "tools/dump_street_life.gd (street_life.gd TIES, merchants.gd)"
+}

@@ -570,6 +570,8 @@ func _close() -> void:
 func _browse(id: String, said := "") -> void:
 	var t := today()
 	_open(id, said if said != "" else Merchants.pitch(state, id, t), false)
+	if said == "":
+		_speak(id, Merchants.pitch(state, id, t))
 	var row := _panel.find_child("Row", true, false) as Control
 	for c in row.get_children():
 		c.queue_free()
@@ -607,6 +609,7 @@ func _buy(id: String, ware: String) -> void:
 		if npcs.has(id):
 			_retag(npcs[id])
 	_browse(id, String(r.line))
+	_speak(id, String(r.line))
 
 func _haggle(id: String) -> void:
 	var r := Merchants.haggle(state, id, today())
@@ -614,8 +617,22 @@ func _haggle(id: String) -> void:
 	if npcs.has(id):
 		_retag(npcs[id])
 	_browse(id, String(r.line))
+	_speak(id, String(r.line))
 
 # --------------------------------------------------------------------------------------------- lives (street_life.gd)
+## a person's line out loud, in their own voice (data/dialogue/street_life.json and people.json, tools/make_voices.py),
+## when it is voiced and you're close enough to hear it; returns the recording's length (0: not played)
+const HEAR_R := 11.0
+func _speak(id: String, text: String, at := Vector3.INF) -> float:
+	if operator and at.is_finite() and at.distance_to(operator.position) > HEAR_R:
+		return 0.0
+	var meta: Dictionary = Talk.people_data().get("people", {}).get(id, {})
+	var nm := String(meta.get("name", People.by_id(id).get("name", ""))).to_upper()
+	var lid := Lines.find(nm, text)
+	if lid == "":
+		return 0.0
+	return Sound.voice_path(Lines.path(lid))
+
 func _show_bubble(n: Npc, text: String, secs: float) -> void:
 	n.bubble.text = text
 	n.bubble_t = secs
@@ -729,9 +746,11 @@ func _run_chat(c: Dictionary, dt: float) -> void:
 	var who: Npc = npcs.get(String(lines[c.i][0]))
 	var text := String(lines[c.i][1])
 	var secs := 2.4 + text.length() * 0.045
-	c.t = secs + 0.35
 	if who:
+		# in their own voice when you're near; the line lasts as long as the recording
+		secs = maxf(secs, _speak(String(lines[c.i][0]), text, who.mover.position) + 0.3)
 		_show_bubble(who, text, secs)
+	c.t = secs + 0.35
 
 func _end_chat(c: Dictionary) -> void:
 	chats.erase(c)
