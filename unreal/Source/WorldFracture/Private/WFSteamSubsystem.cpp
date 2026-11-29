@@ -143,7 +143,7 @@ void UWFSteamSubsystem::Write(const FString& Id)
 	const FUniqueNetIdPtr Me = User();
 	if (!Achievements.IsValid() || !Me.IsValid()) return;
 	FOnlineAchievementsWritePtr WriteObject = MakeShared<FOnlineAchievementsWrite, ESPMode::ThreadSafe>();
-	WriteObject->SetFloatStat(FName(*Id), 100.0f);
+	WriteObject->SetFloatStat(Id, 100.0f);
 	FOnlineAchievementsWriteRef WriteRef = WriteObject.ToSharedRef();
 	Unlocked.Add(Id);
 	Achievements->WriteAchievements(*Me, WriteRef, FOnAchievementsWrittenDelegate::CreateLambda([Id](const FUniqueNetId&, bool bOk)
