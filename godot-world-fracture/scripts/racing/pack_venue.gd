@@ -8,6 +8,8 @@ extends Node3D
 ## race_view.gd hosts it (track.pack()); `follow(p)` each frame. Nothing here collides: off the road, the car slows.
 
 const Track := preload("res://scripts/racing/track.gd")
+const Flora := preload("res://scripts/region_flora.gd")
+const Phone := preload("res://scripts/phone.gd")
 const CHUNK := 400.0
 const SAMPLE := 8.0
 const DRAW := 1800.0
@@ -289,9 +291,27 @@ func _scenery() -> void:
 			_scatter(_lamp_mesh(Color(0.3, 0.85, 1.0)), 50.0, track.width * 0.5 + 1.5, track.width * 0.5 + 1.6, Vector3.ONE, Vector3.ONE, true)
 			_scatter(_tower_mesh(), 140.0, 90.0, 260.0, Vector3(20, 40, 20), Vector3(40, 140, 40))
 		"circuit":
+			# the Grand Prix runs through Nexus City: the Meshy Nexus buildings (their 7k-triangle LODs in the full
+			# models' textures) and the forest's leaf-card trees, where it had grey boxes and green cones (owner's look
+			# review, Nov 24); the primitives stay as the fallback when a model is missing
 			_scatter(_stand_mesh(), 600.0, track.width * 0.5 + 14.0, track.width * 0.5 + 15.0, Vector3.ONE, Vector3.ONE)
-			_scatter(_block_mesh(Color(0.75, 0.76, 0.8)), 70.0, 60.0, 160.0, Vector3(16, 14, 16), Vector3(34, 60, 34))
-			_scatter(_tree_mesh(Color(0.22, 0.45, 0.2)), 30.0, track.width * 0.5 + 18.0, 55.0, Vector3(0.8, 0.8, 0.8), Vector3(1.4, 1.6, 1.4))
+			var built := 0
+			var spread: float = {"low": 2.0, "medium": 1.4}.get(Phone.tier(), 1.0)   # phones: fewer blocks (7k triangles each)
+			for b in [["nexus-civic-a", 28.0, 40.0], ["nexus-civic-b", 26.0, 38.0], ["nexus-civic-c", 34.0, 50.0], ["nexus-terrace-a", 22.0, 30.0], ["nexus-terrace-b", 20.0, 28.0], ["nexus-spire", 60.0, 90.0]]:
+				var m := _model("res://models/buildings/%s" % b[0])
+				if m:
+					_scatter(m, (480.0 if b[0] == "nexus-spire" else 260.0) * spread, 100.0, 210.0, Vector3.ONE * float(b[1]), Vector3.ONE * float(b[2]), false, true, 400.0)
+					built += 1
+			if built == 0:
+				_scatter(_block_mesh(Color(0.75, 0.76, 0.8)), 70.0, 60.0, 160.0, Vector3(16, 14, 16), Vector3(34, 60, 34))
+			var trees := 0
+			for k in ["broadleaf", "birch", "conifer"]:
+				var c := _cards(k)
+				if c:
+					_scatter(c, 75.0, track.width * 0.5 + 16.0, 60.0, Vector3.ONE * 9.0, Vector3.ONE * 15.0, false, true)
+					trees += 1
+			if trees == 0:
+				_scatter(_tree_mesh(Color(0.22, 0.45, 0.2)), 30.0, track.width * 0.5 + 18.0, 55.0, Vector3(0.8, 0.8, 0.8), Vector3(1.4, 1.6, 1.4))
 		"highway":
 			_scatter(_lamp_mesh(Color(1.0, 0.8, 0.5)), 60.0, track.width * 0.5 + 1.5, track.width * 0.5 + 1.6, Vector3.ONE, Vector3.ONE, true)
 			_scatter(_tree_mesh(Color(0.35, 0.42, 0.2)), 35.0, track.width * 0.5 + 12.0, 120.0, Vector3(0.8, 0.8, 0.8), Vector3(1.6, 1.8, 1.6))
@@ -329,8 +349,11 @@ func _scenery() -> void:
 
 ## `mesh` every ~`every` metres, both sides, between `near` and `far` from the centre, scaled between lo..hi;
 ## never on the road (a lap that comes back near itself would put a tower on the other leg)
-func _scatter(mesh: Mesh, every: float, near: float, far: float, lo: Vector3, hi: Vector3, regular := false) -> void:
+## `uniform`: one scale on all three axes (a model keeps its proportions; the stretched ones read as boxes)
+## `piece`: the multimesh block size (smaller blocks cull closer to what is in view)
+func _scatter(mesh: Mesh, every: float, near: float, far: float, lo: Vector3, hi: Vector3, regular := false, uniform := false, piece := 2000.0) -> void:
 	var xf: Array = []
+	var ext := mesh.get_aabb().size
 	var d := _rng.randf() * every
 	while d < track.length:
 		var c := track.at(d)
@@ -340,7 +363,9 @@ func _scatter(mesh: Mesh, every: float, near: float, far: float, lo: Vector3, hi
 			var p := c + side * s * off
 			var r := _rng.randf()
 			var sc := Vector3(lerpf(lo.x, hi.x, r), lerpf(lo.y, hi.y, _rng.randf()), lerpf(lo.z, hi.z, r))
-			var reach := maxf(sc.x, sc.z) * 0.5 + track.width * 0.5 + 3.0
+			if uniform:
+				sc = Vector3.ONE * sc.x
+			var reach := maxf(ext.x * sc.x, ext.z * sc.z) * 0.5 + track.width * 0.5 + 3.0
 			if not regular and track.distance_to_road(p, reach + 1.0) < reach:
 				continue
 			if regular and track.distance_to_road(p, track.width) < track.width * 0.5 + 0.5:
@@ -352,7 +377,7 @@ func _scatter(mesh: Mesh, every: float, near: float, far: float, lo: Vector3, hi
 			var yaw := atan2(-s * side.x, -s * side.z) if regular else _rng.randf() * TAU
 			xf.append(Transform3D(Basis(Vector3.UP, yaw).scaled(sc), Vector3(p.x, y, p.z)))
 		d += every * (1.0 if regular else _rng.randf_range(0.6, 1.4))
-	_multi(mesh, xf, 2000.0)
+	_multi(mesh, xf, piece)
 
 ## one MultiMeshInstance3D per 2 km of lap, so the far ones aren't drawn
 func _multi(mesh: Mesh, xf: Array, piece: float) -> void:
@@ -391,6 +416,22 @@ func _merged(parts: Array) -> Mesh:
 		st.set_material(p[2])
 		st.commit(mesh)
 	return mesh
+
+## a Meshy model as one mesh 1 m tall standing on y 0: its `-lod.glb` wearing the full model's textures (a LOD file
+## carries none), or the full model when there is no LOD
+func _model(base: String) -> Mesh:
+	var full := Flora.glb_mesh(base + ".glb", 1.0)
+	if full == null:
+		return null
+	var lod := Flora.glb_mesh(base + "-lod.glb", 1.0, full)
+	return lod if lod else full
+
+## a forest tree's leaf cards (8 triangles, the tree's own silhouette), 1 m tall, matte as in the forests
+func _cards(kind: String) -> Mesh:
+	var c := Flora.glb_mesh("res://models/foliage/%s-cards.glb" % kind, 1.0)
+	if c:
+		Flora._matte_cards(c)
+	return c
 
 func _box_m(size: Vector3) -> BoxMesh:
 	var b := BoxMesh.new()

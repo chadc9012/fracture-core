@@ -26,6 +26,19 @@ func coop_chain() -> String:
 func _done_key() -> String:
 	return "aftershock_done"
 
+## a story mission's first clear pays its weapon (gear/mission_weapons.gd): the bag also gets any earlier clear's it is missing
+func _mission_done(mission: String, title: String) -> void:
+	super(mission, title)
+	var done: Array = _profile().get(_done_key(), [])
+	var gear := Gear.load_save()
+	var got := MissionWeapons.backfill(gear, done, Gear.operator_power(gear, int(Gear.profile_load().get("level", 1))))
+	if got.is_empty():
+		return
+	Gear.save(gear)
+	for it in got:
+		controls.toast("WEAPON · %s (%s, %d power)" % [String(it.name), String(it.rarity), int(it.power)])
+	Sound.sfx("confirm", -3.0)
+
 func _choice_key(mission: String) -> String:
 	return "a%s_choice" % mission
 
@@ -52,6 +65,7 @@ func _begin(id: String) -> void:
 	super(id)
 
 const DescentRun := preload("res://scripts/mission/descent.gd")
+const MissionWeapons := preload("res://scripts/gear/mission_weapons.gd")
 
 ## after Mission 10 the story leaves Nexus through the fractured forest (the Fracture Descent, fd-02 to fd-07) before
 ## Chapter 2 opens in Eldergrove — the card hands over to it
