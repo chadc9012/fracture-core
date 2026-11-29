@@ -7,7 +7,8 @@ const Rig := preload("res://scripts/character/character_rig.gd")
 const Catalog := preload("res://scripts/character/catalog.gd")
 const FaceMorphs := preload("res://scripts/character/face_morphs.gd")
 const PATH := "user://character.json"
-const WILD_HEADS := ["m-nomad"]
+## heads whose own hair is part of the scan and too complex to cut away (Nomad; the Meshy-rigged board heads, Nov 28)
+const WILD_HEADS := ["m-nomad", "m-jaxon", "m-ren", "m-dante", "m-kai", "f-raven", "f-zuri", "f-sera", "f-maya", "f-sol", "f-mei", "f-silver", "m-cole", "f-nia", "f-zara"]
 
 
 static func default_look() -> Dictionary:
