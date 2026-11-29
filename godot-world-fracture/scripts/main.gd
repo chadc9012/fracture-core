@@ -29,6 +29,7 @@ const AirportView := preload("res://scripts/airport/airport_view.gd")
 const ArrivalView := preload("res://scripts/airport/arrival_view.gd")
 var boss_arena: Control
 const Title := preload("res://scripts/front/title.gd")
+const LoadingCard := preload("res://scripts/ui/loading_card.gd")
 const SettingsView := preload("res://scripts/front/settings_view.gd")
 const PerfHud := preload("res://scripts/front/perf_hud.gd")
 const ProfileView := preload("res://scripts/progress/profile_view.gd")
@@ -72,6 +73,7 @@ func _ready() -> void:
 	# adds later and under the frame-time readout
 	_overlays = CanvasLayer.new()
 	_overlays.layer = 50
+	_overlays.process_mode = Node.PROCESS_MODE_ALWAYS   # the panels the pause menu opens work while the game is paused
 	add_child(_overlays)
 	add_child(PerfHud.new())   # the frame-time readout over everything (settings: perf_hud)
 	planet_view = PlanetView.new()
@@ -143,6 +145,10 @@ func _ready() -> void:
 	side.custom_minimum_size = Vector2(0, 48)
 	side.pressed.connect(_open_side_board)
 	_dock_add(side)
+	var fam := Data.button("HOME & FAMILY · live anywhere, with anyone", true)
+	fam.custom_minimum_size = Vector2(0, 48)
+	fam.pressed.connect(_open_home)
+	_dock_add(fam)
 	var enc := Data.button("ENCOUNTER JOURNAL · the hidden unique encounters", true)
 	enc.custom_minimum_size = Vector2(0, 48)
 	enc.pressed.connect(_open_journal)
@@ -193,6 +199,17 @@ func _ready() -> void:
 	var i := args.find("--shot")
 	if i >= 0 and i + 1 < args.size():
 		_shoot.call_deferred(args[i + 1], args.slice(i + 2))
+
+## puts the place's loading card up, lets it be drawn, builds the place under it (`then`), and fades the card away
+func _loading(place: String, then: Callable, named := "") -> void:
+	var card := LoadingCard.new()
+	card.place = place
+	card.title_override = named
+	_overlays.add_child(card)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	then.call()
+	card.finish()
 
 ## a director shortcut into the ☰ MENU column (it closes the menu when pressed)
 func _dock_add(b: Button) -> void:
@@ -302,11 +319,22 @@ func _street_door(id: String) -> void:
 				view.style = street.style
 	if view == null:
 		return
-	street.visible = false
-	street.set_process(false)
-	street._vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	street.sound_off()
-	_show_from_street(view)
+	# Destiny's loading card while the place builds (scripts/ui/loading_card.gd); interiors carry their own name
+	var place := id
+	var named := ""
+	if id == "airport" and street.style == "neon":
+		named = "Neon City International"
+	if not LoadingCard.PLACES.has(place):
+		place = "interior"
+		named = String(preload("res://scripts/city/interiors.gd").DOORS.get(id, ""))
+	_loading(place, func():
+		if not street:
+			return
+		street.visible = false
+		street.set_process(false)
+		street._vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		street.sound_off()
+		_show_from_street(view), named)
 
 ## puts a system over the hidden street; closing it brings the street back (in the city you left from, if you flew)
 func _show_from_street(view: Control) -> void:
@@ -420,7 +448,7 @@ func _title_action(action: String) -> void:
 	match action:
 		"continue":
 			_close_title()
-			_open_street(true, "nexus", true)
+			_loading("nexus", func(): _open_street(true, "nexus", true))
 		"new":
 			_close_title()
 			_back_to_title = true
@@ -434,6 +462,14 @@ func _title_action(action: String) -> void:
 			_open_settings()
 		"operator":
 			_open_profile()
+		"triumphs":
+			_open_triumphs()
+		"journal":
+			_open_quest_journal()
+		"skills":
+			_open_overlay("res://scripts/progress/skills_view.gd")
+		"season":
+			_open_overlay("res://scripts/progress/season_view.gd")
 		"cloud":
 			_close_title()
 			_back_to_title = true
@@ -459,6 +495,40 @@ func _open_profile() -> void:
 		profile_view = null)
 	_overlays.add_child(profile_view)
 
+## any full-screen panel with a `closed` signal over whatever is open (the skill tree, …)
+var _overlay_view: Control
+func _open_overlay(path: String) -> void:
+	if _overlay_view:
+		return
+	_overlay_view = load(path).new()
+	_overlay_view.closed.connect(func():
+		_overlay_view.queue_free()
+		_overlay_view = null)
+	_overlays.add_child(_overlay_view)
+
+## Cyberpunk's Journal over whatever is open (scripts/progress/journal_view.gd)
+var journal_view: Control
+func _open_quest_journal() -> void:
+	if journal_view:
+		return
+	journal_view = load("res://scripts/progress/journal_view.gd").new()
+	journal_view.closed.connect(func():
+		journal_view.queue_free()
+		journal_view = null)
+	_overlays.add_child(journal_view)
+
+## Destiny's Triumphs and Collections over whatever is open (scripts/progress/triumphs_view.gd)
+var triumphs_view: Control
+func _open_triumphs(t := "triumphs") -> void:
+	if triumphs_view:
+		return
+	triumphs_view = load("res://scripts/progress/triumphs_view.gd").new()
+	triumphs_view.tab = t
+	triumphs_view.closed.connect(func():
+		triumphs_view.queue_free()
+		triumphs_view = null)
+	_overlays.add_child(triumphs_view)
+
 func _close_street() -> void:
 	if street:
 		street.queue_free()
@@ -475,6 +545,15 @@ func _open_descent() -> void:
 	descent.roll_on.connect(_close_descent)   # played from the globe: CONTINUE comes back here; the street door goes on
 	add_child(descent)
 	planet_view.set_process(false)
+
+## HOME & FAMILY (scripts/life/home_view.gd, owner Nov 28: "a family anywhere")
+var home_view: Control
+func _open_home() -> void:
+	if home_view:
+		return
+	home_view = load("res://scripts/life/home_view.gd").new()
+	home_view.closed.connect(func(): home_view.queue_free(); home_view = null)
+	add_child(home_view)
 
 ## the side missions (scripts/mission/side_board.gd → side_mission.gd): the board, then one mission over the globe
 var side_board: Control
@@ -1221,6 +1300,15 @@ func _shoot(path: String, opts: Array) -> void:
 			_open_settings()
 		if String(o) == "operator":
 			_open_profile()
+		# triumphs | collections  the Triumphs screen on that tab
+		if String(o) == "triumphs" or String(o) == "collections":
+			_open_triumphs(String(o))
+		if String(o) == "quests":
+			_open_quest_journal()
+		if String(o) == "skills":
+			_open_overlay("res://scripts/progress/skills_view.gd")
+		if String(o) == "season":
+			_open_overlay("res://scripts/progress/season_view.gd")
 		# creator[:<tab>]  the operator creator on a tab (body by default)
 		if String(o).begins_with("creator"):
 			_open_creator()

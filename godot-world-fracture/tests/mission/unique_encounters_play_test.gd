@@ -59,8 +59,11 @@ func _rules() -> void:
 	# Vyrak is a Unique (owner, Nov 23: "Think Shanghai-la frontier"): no clue of any kind points at him
 	var vy := Encounters.by_id("vyrak")
 	ok(bool(vy.get("unique", false)) and (vy.clues as Array).is_empty() and String(vy.trigger) == "", "Vyrak is a Unique: no clues, no trigger text")
-	var p := { "aftershock_done": _story_to(14) }
-	ok(Encounters.sense(p, "solara", Encounters.pois("solara")["cb-refraction-city"]).is_empty(), "no clue before the story reaches it (Unbroken Glass opens after Mission 15)")
+	# (owner, Nov 28: no mission walls) the story is one key: influence (15 a story mission) or power opens the rumours too —
+	# five missions in is still too early for Mission 15's lair, fourteen in has earned the influence for it
+	var p := { "aftershock_done": _story_to(5) }
+	ok(Encounters.sense(p, "solara", Encounters.pois("solara")["cb-refraction-city"]).is_empty(), "no clue before the story or your influence reaches it (Unbroken Glass: Mission 15 or 225 influence)")
+	ok(Encounters.is_open({ "aftershock_done": _story_to(14) }, Encounters.by_id("unbroken-glass")), "fourteen missions in, the influence has opened it early")
 	p.aftershock_done = _story_to(15)
 	var t1 := Encounters.sense(p, "solara", Encounters.pois("solara")["cb-refraction-city"] + Vector2(10, 0))
 	ok(not t1.is_empty() and Encounters.has_key(p, "enc-clue:unbroken-glass:site"), "standing near the lair records the site clue, as the web's key")

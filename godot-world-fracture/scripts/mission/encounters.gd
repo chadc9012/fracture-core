@@ -86,9 +86,11 @@ static func is_done(p: Dictionary, eid: String) -> bool:
 	return has_key(p, done_key(eid))
 
 ## the main story has reached the place where its rumours start
+## (owner, Nov 28: the story is not the only key — enough influence or operator power opens the rumours too; the clues
+## and the encounter's own secret conditions still have to be found and met: influence.gd `open_encounter`)
 static func is_open(p: Dictionary, e: Dictionary) -> bool:
 	var after := String(e.get("after", ""))
-	return after == "" or (p.get("aftershock_done", []) as Array).has(after)
+	return after == "" or (p.get("aftershock_done", []) as Array).has(after) or load("res://scripts/progress/influence.gd").open_encounter(p, after)
 
 ## records a clue (idempotent). {"new": bool, "discovered": bool, "toast": [lines]}
 static func record_clue(p: Dictionary, eid: String, cid: String) -> Dictionary:
