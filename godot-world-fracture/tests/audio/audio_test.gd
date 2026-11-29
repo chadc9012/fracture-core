@@ -11,11 +11,11 @@ var a: Node
 
 func _init() -> void:
 	var r := Radio.new()
-	ok = ok and Radio.stations().size() == 7 and Radio.station_ids()[0] == "hiphop"
+	ok = ok and Radio.stations().size() == 9 and Radio.station_ids()[0] == "hiphop"
 	# every path the data names ships
 	var missing: Array[String] = []
 	for s in Radio.stations():
-		if s.ident is Dictionary and not ResourceLoader.exists(String(s.ident.path)):
+		if s.get("ident") is Dictionary and not ResourceLoader.exists(String(s.ident.path)):
 			missing.append(String(s.ident.path))
 		for t in s.tracks:
 			if not ResourceLoader.exists(String(t.path)):
@@ -37,13 +37,13 @@ func _init() -> void:
 		r.advance()
 	ok = ok and seq[0] == "ID" and seq[1] == "Brooklyn, Stand Tall" and seq[2] == "Bodega Gate" and seq[3] == "AD" and seq[4] == "Write Your Own Name" and seq[5] == "We Keep Rolling" and seq[6] == "AD" and seq[7] == "Facetime"
 	ok = ok and r.line().begins_with("BLOCK SIGNAL · Kinggg Dream — ")
-	# the dial: hiphop → rock → ... → comedy → off → hiphop
+	# the dial: hiphop → rock → ... → comedy → Velvet Hours → Calle Fuego → off → hiphop
 	var id := ""
 	var dial: Array[String] = []
-	for i in 9:
+	for i in 11:
 		id = Radio.next_station(id)
 		dial.append(id)
-	ok = ok and dial[0] == "hiphop" and dial[6] == "comedy" and dial[7] == "" and dial[8] == "hiphop"
+	ok = ok and dial[0] == "hiphop" and dial[6] == "comedy" and dial[7] == "rnb" and dial[8] == "latin" and dial[9] == "" and dial[10] == "hiphop"
 	# off: nothing on air
 	r.tune("")
 	ok = ok and r.on_air().is_empty() and r.line() == "RADIO OFF"
