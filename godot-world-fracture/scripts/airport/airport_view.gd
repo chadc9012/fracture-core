@@ -1973,19 +1973,18 @@ func _craft_model(id: String, length: float) -> Node3D:
 func _skyline() -> void:
 	if String(look.skyline) == "":
 		return
-	var files := ["nexus-spire", "nexus-civic-a", "nexus-civic-b", "nexus-civic-c", "nexus-terrace-a", "nexus-terrace-b"] if not night else \
-		["neon-tower-a", "neon-tower-b", "neon-tower-c", "neon-v-A", "neon-v-B", "neon-v-C"]
+	var files := ["city-glass-tower", "city-res-tower", "city-hotel-tower", "city-hq-glass", "city-artdeco", "city-limestone-mid"]   # the realistic modern city (Nov 28)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7 if night else 3
 	for k in (14 if Phone.tier() == "high" else 8):
 		var f: String = files[k % files.size()]
-		var m := _model("res://models/buildings/%s.glb" % f)
+		var m: Node3D = load("res://scripts/airport/airport_dressing.gd")._city_lod(self, "res://models/buildings/%s" % f)
 		if not m:
 			continue
 		var x := -560.0 + k * (80.0 if Phone.tier() == "high" else 140.0) + rng.randf_range(-20, 20)
 		m.position = Vector3(x, 0, -720.0 - rng.randf_range(0, 260))
 		m.rotation.y = rng.randf_range(0, TAU)
-		var s := rng.randf_range(2.6, 3.4)
+		var s := rng.randf_range(1.1, 1.45)   # the city models stand at their real heights (the old ones were a third)
 		m.scale = Vector3(s, s, s)     # its own proportions (the stretched ones read as boxes, Nov 18)
 		m.set_meta("skyline", true)    # airport_dressing.gd glazes it
 		static_root.add_child(m)

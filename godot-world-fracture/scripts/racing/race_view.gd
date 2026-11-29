@@ -25,6 +25,14 @@ const PackVenue := preload("res://scripts/racing/pack_venue.gd")
 const RaceFx := preload("res://scripts/racing/race_fx.gd")
 const GarageKit := preload("res://scripts/garage/garage_kit.gd")
 const RaceHud := preload("res://scripts/racing/race_hud.gd")
+const Flora := preload("res://scripts/region_flora.gd")
+const StreetSlice := preload("res://scripts/city/street_slice.gd")
+## the city's realistic modern buildings (owner, Nov 28: "i dont like how buildings look" → a realistic modern city):
+## [file under models/buildings/, near the road or behind]. Lots near the road take the low and mid-rises, the far ones
+## the towers. Each kind is one MultiMesh of its LOD in the full model's textures.
+const CITY_NEAR := ["city-brick-corner", "city-limestone-mid", "city-glass-shops", "city-artdeco"]
+const CITY_FAR := ["city-glass-tower", "city-res-tower", "city-hq-glass", "city-hotel-tower"]
+var _lots := {}      # kind -> [Transform3D]
 var rhud: Control   # race_hud.gd: tach, gear, shift light, NOS, position
 var fx: Node   # race_fx.gd: the NFSU2 night, the cars' lights and the speed pass (owner, Nov 28)
 const FLEET := "res://models/fleet/"
@@ -455,7 +463,16 @@ func _build_streets() -> void:
 				continue
 			var near := float(track.nearest(p)[1])
 			var h := _rng.randf_range(14.0, 34.0) if near < 40.0 else _rng.randf_range(30.0, 70.0)
-			_box(Vector3(13, h, 13), p + Vector3(0, h * 0.5, 0), facade_mats[_rng.randi() % 3])
+			# a real building on the lot, facing the road (a plain box only if the models are missing)
+			var kinds: Array = CITY_NEAR if near < 40.0 else CITY_FAR
+			var kind: String = kinds[_rng.randi() % kinds.size()]
+			var toward_r: Vector3 = track.at(float(track.nearest(p)[0])) - p
+			# only the rows you see from the road get a model (60 m); the blocks behind them stay dark boxes, their
+			# windows lit, so a lap's thousand lots do not cost a thousand 8k-triangle buildings
+			if near < 60.0 and _lot(kind, p, atan2(toward_r.x, toward_r.z)):
+				continue   # the model has its own windows (lit at night by the facade shader)
+			else:
+				_box(Vector3(13, h, 13), p + Vector3(0, h * 0.5, 0), facade_mats[_rng.randi() % 3])
 			if near > 45.0:
 				continue
 			# lit windows on the face toward the road, a neon sign on some
@@ -479,6 +496,7 @@ func _build_streets() -> void:
 					l.omni_range = 16.0
 					l.position = sp + face * 2.0
 					world.add_child(l)
+	_place_lots()
 	# the start line and a banner over it
 	var s0 := track.at(float(track.def.start))
 	var f0 := track.dir_at(float(track.def.start))
@@ -496,6 +514,73 @@ func _build_streets() -> void:
 	banner.position = s0 + Vector3(0, 8.4, 0)
 	banner.rotation.y = atan2(f0.x, f0.z) + PI
 	world.add_child(banner)
+
+## a building model on a 13 m lot: scaled to fit the lot, its height whatever its proportions make it (`_lot_h`)
+var _lot_h := 0.0
+static var _city_mesh := {}
+func _city(kind: String) -> Mesh:
+	if _city_mesh.has(kind):
+		return _city_mesh[kind]
+	var base := "res://models/buildings/%s" % kind
+	var full := Flora.glb_mesh(base + ".glb", 1.0)
+	var m: Mesh = null
+	if full:
+		m = Flora.glb_mesh(base + "-lod.glb", 1.0, full)
+		if m == null:
+			m = full
+	if m:
+		# Neon City races run at night: the street's night facade (walls darker, the model's own glass lit room by room)
+		var lit := (m as ArrayMesh).duplicate() as ArrayMesh
+		for si in lit.get_surface_count():
+			var src := lit.surface_get_material(si) as StandardMaterial3D
+			if src and src.albedo_texture:
+				lit.surface_set_material(si, StreetSlice._night_facade_material(src))
+		m = lit
+	_city_mesh[kind] = m
+	return m
+
+func _lot(kind: String, p: Vector3, yaw: float) -> bool:
+	var m := _city(kind)
+	if m == null:
+		return false
+	var a := m.get_aabb()
+	var s := 13.0 / maxf(maxf(a.size.x, a.size.z), 0.01)
+	_lot_h = a.size.y * s
+	if not _lots.has(kind):
+		_lots[kind] = []
+	(_lots[kind] as Array).append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * s), p))
+	return true
+
+## one MultiMesh per kind; the night lights the windows (street_slice's facade shader would be per material: here the
+## city glows from its signs and lamps, the buildings' own texture carries the windows)
+func _place_lots() -> void:
+	const CELL := 120.0
+	for kind in _lots:
+		# in 120 m cells, each drawn only within 420 m, so only the blocks round the car cost anything
+		var cells := {}
+		for t: Transform3D in _lots[kind]:
+			var key := Vector2i(floori(t.origin.x / CELL), floori(t.origin.z / CELL))
+			if not cells.has(key):
+				cells[key] = []
+			(cells[key] as Array).append(t)
+		for key in cells:
+			var list: Array = cells[key]
+			var org := Vector3((key.x + 0.5) * CELL, 0, (key.y + 0.5) * CELL)
+			var mm := MultiMesh.new()
+			mm.transform_format = MultiMesh.TRANSFORM_3D
+			mm.mesh = _city(kind)
+			mm.instance_count = list.size()
+			for i in list.size():
+				var t: Transform3D = list[i]
+				t.origin -= org
+				mm.set_instance_transform(i, t)
+			var mmi := MultiMeshInstance3D.new()
+			mmi.multimesh = mm
+			mmi.position = org
+			mmi.visibility_range_end = 420.0
+			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mmi.set_meta("dynamic", true)   # StaticBatch leaves it be
+			world.add_child(mmi)
 
 # --------------------------------------------------------------------------------------------- the cars
 func _spawn_car(file: String, at: Transform3D, vehicle: String) -> RefCounted:

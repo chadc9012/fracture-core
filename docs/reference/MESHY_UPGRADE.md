@@ -156,3 +156,23 @@ settings that day (Meshy 7.5 / Ultra 2K / 4K textures, ~95 credits each); downlo
 
 Note for the owner: three of the four car concepts came out close to real production cars (a muscle fastback, a
 German coupe, a Japanese sports coupe) despite the "fictional" prompt — worth a look before a commercial release.
+
+## Realistic modern city buildings (Nov 28, owner: "i dont like how buildings look" → all of them, realistic modern)
+
+Concepts: Nano Banana Pro 3:4, "realistic architectural visualisation of a single fictional building … no text, no logos";
+image-to-3D at the account's settings (Meshy 7.5, Ultra 2K, 4K textures); `decimate_glb.py` 60k (150k compared: no
+visible gain; the Nov 9 blocks crinkled because they were cut to a few thousand) → `import-meshy.py --height H --tex 4096`
+→ `tools/make_lod.py 8000` (`-lod.glb`, no textures, the full model's materials at load). All eight PASS.
+
+| Model | Height | Used by |
+| --- | --- | --- |
+| buildings/city-brick-corner.glb (red-brick walk-up, fire escapes, awnings) | 21 m | streets, Neon race, Grand Prix |
+| buildings/city-glass-shops.glb (glass and aluminium retail block) | 18 m | streets, Neon race, Grand Prix |
+| buildings/city-limestone-mid.glb (limestone mid-rise, shops below) | 28 m | streets, Neon race, Grand Prix, airports |
+| buildings/city-artdeco.glb (limestone art-deco office) | 48 m | streets, Neon race, Grand Prix, airports |
+| buildings/city-hq-glass.glb (dark glass HQ, white fins) | 42 m | streets, Neon race, Grand Prix, airports |
+| buildings/city-res-tower.glb (residential tower, balconies) | 66 m | streets, Neon race, Grand Prix, airports |
+| buildings/city-hotel-tower.glb (curved hotel tower, porte-cochere) | 80 m | Neon street, Neon race, Grand Prix, airports |
+| buildings/city-glass-tower.glb (blue glass office skyscraper) | 90 m | Nexus street, Neon race, Grand Prix, airports |
+
+Not yet: the region maps' procedural buildings (region_3d `_build_buildings`, thousands of footprints from map data).

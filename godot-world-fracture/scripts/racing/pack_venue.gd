@@ -297,10 +297,11 @@ func _scenery() -> void:
 			_scatter(_stand_mesh(), 600.0, track.width * 0.5 + 14.0, track.width * 0.5 + 15.0, Vector3.ONE, Vector3.ONE)
 			var built := 0
 			var spread: float = {"low": 2.0, "medium": 1.4}.get(Phone.tier(), 1.0)   # phones: fewer blocks (7k triangles each)
-			for b in [["nexus-civic-a", 28.0, 40.0], ["nexus-civic-b", 26.0, 38.0], ["nexus-civic-c", 34.0, 50.0], ["nexus-terrace-a", 22.0, 30.0], ["nexus-terrace-b", 20.0, 28.0], ["nexus-spire", 60.0, 90.0]]:
+			# the realistic modern city's buildings (Nov 28), their real heights in metres
+			for b in [["city-brick-corner", 19.0, 24.0], ["city-limestone-mid", 26.0, 32.0], ["city-glass-shops", 16.0, 20.0], ["city-artdeco", 38.0, 48.0], ["city-hq-glass", 32.0, 42.0], ["city-res-tower", 50.0, 66.0], ["city-hotel-tower", 55.0, 80.0], ["city-glass-tower", 70.0, 95.0]]:
 				var m := _model("res://models/buildings/%s" % b[0])
 				if m:
-					_scatter(m, (480.0 if b[0] == "nexus-spire" else 260.0) * spread, 100.0, 210.0, Vector3.ONE * float(b[1]), Vector3.ONE * float(b[2]), false, true, 400.0)
+					_scatter(m, (520.0 if float(b[2]) > 60.0 else 300.0) * spread, 100.0, 210.0, Vector3.ONE * float(b[1]), Vector3.ONE * float(b[2]), false, true, 400.0)
 					built += 1
 			if built == 0:
 				_scatter(_block_mesh(Color(0.75, 0.76, 0.8)), 70.0, 60.0, 160.0, Vector3(16, 14, 16), Vector3(34, 60, 34))

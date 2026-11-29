@@ -958,12 +958,29 @@ func _market() -> void:
 			awn.rotation.x = -0.25
 	v._text("LOCAL MARKET & DINING", Vector3(19.0, 4.6, -10.0), 70, Color(1.0, 0.85, 0.5), 0.0, null, true)
 
+## a city building as its LOD wearing the full model's materials (a LOD file carries no textures)
+static func _city_lod(v, base: String) -> Node3D:
+	var lod: Node3D = v._model(base + "-lod.glb")
+	var full: Node3D = v._model(base + ".glb")
+	if lod == null:
+		return full
+	if full:
+		var fm: Array = full.find_children("*", "MeshInstance3D", true, false)
+		var lm: Array = lod.find_children("*", "MeshInstance3D", true, false)
+		if not fm.is_empty() and not lm.is_empty():
+			var src: Mesh = (fm[0] as MeshInstance3D).mesh
+			var dst := lm[0] as MeshInstance3D
+			for si in mini(src.get_surface_count(), dst.mesh.get_surface_count()):
+				dst.set_surface_override_material(si, src.surface_get_material(si))
+		full.free()
+	return lod
+
 ## the boards' city behind the field: a second, taller row of towers beyond the first (the downtown, tallest in the
 ## middle), a cluster off to the west as the Nexus sheet has it, and a blue-hazed ridge of hills behind it all.
 ## Building models only (models/buildings), each stood on the ground at its own proportions.
 func _city_backdrop() -> void:
-	var files := ["nexus-spire", "nexus-civic-a", "nexus-civic-b", "nexus-civic-c", "nexus-terrace-a", "nexus-terrace-b"] if style == "nexus" else \
-		["neon-tower-a", "neon-tower-b", "neon-tower-c", "neon-v-A", "neon-v-B", "neon-v-C"]
+	# the realistic modern city's towers (Nov 28), drawn by their 8k LODs in the full models' textures
+	var files := ["city-glass-tower", "city-res-tower", "city-hotel-tower", "city-hq-glass", "city-artdeco", "city-limestone-mid"]
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 211
 	var n := 22 if Phone.tier() == "high" else (12 if Phone.tier() == "medium" else 0)
@@ -977,12 +994,12 @@ func _city_backdrop() -> void:
 	for k in (8 if Phone.tier() == "high" else (4 if Phone.tier() == "medium" else 0)):
 		spots.append([Vector3(-760.0 - rng.randf_range(0, 220), 0, -260.0 - k * 70.0), rng.randf_range(2.6, 3.6)])
 	for i in spots.size():
-		var m: Node3D = v._model("res://models/buildings/%s.glb" % files[(i * 5) % files.size()])
+		var m: Node3D = _city_lod(v, "res://models/buildings/%s" % files[(i * 5) % files.size()])
 		if m == null:
 			continue
 		m.position = spots[i][0]
 		m.rotation.y = rng.randf_range(0, TAU)
-		var sc: float = spots[i][1]
+		var sc: float = float(spots[i][1]) * 0.42   # the city models stand at their real heights (the old ones were a third)
 		m.scale = Vector3(sc, sc, sc)
 		m.set_meta("skyline", true)
 		v.static_root.add_child(m)

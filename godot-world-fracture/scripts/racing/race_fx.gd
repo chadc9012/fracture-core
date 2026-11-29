@@ -59,7 +59,7 @@ func night(world: Node3D) -> WorldEnvironment:
 	env.tonemap_white = 6.0
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.32, 0.12, 0.42)
-	env.fog_density = 0.0055
+	env.fog_density = 0.0035
 	env.fog_sky_affect = 0.35
 	env.glow_enabled = true
 	env.glow_intensity = 1.1

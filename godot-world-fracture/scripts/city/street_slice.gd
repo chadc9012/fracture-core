@@ -1463,14 +1463,16 @@ static func _aabb(n: Node) -> AABB:
 # --------------------------------------------------------------------------------------------- buildings
 func _buildings() -> void:
 	var half := ROAD_W * 0.5 + WALK_W
-	# which blocks line the street, and how tall each kind stands (m). The Meshy blocks (office, brick, deco, villa,
-	# apartment, riverdale) are out (bug sweep and the owner's phone test, Nov 9): their meshes are torn, their facades
-	# crinkle like foil and simplified for the phone they shatter; the fleet's own towers stand in.
-	var kinds: Array = [["../buildings/nexus-civic-b.glb", 22.0], ["../buildings/nexus-civic-a.glb", 22.0], ["../buildings/nexus-civic-c.glb", 34.0], ["../buildings/nexus-terrace-a.glb", 18.0], ["../buildings/nexus-terrace-b.glb", 16.0], ["../buildings/nexus-civic-a.glb", 24.0], ["../buildings/nexus-spire.glb", 40.0], ["../buildings/nexus-civic-b.glb", 26.0]]
+	# which blocks line the street, and how tall each kind stands (m). A realistic modern city since Nov 28 (the owner:
+	# "i dont like how buildings look" → realistic modern): eight Meshy buildings made from architectural renders, kept at
+	# 60k triangles (the Nov 9 blocks crinkled because they were cut to a few thousand) with 8k LODs past LOD_M —
+	# brick walk-ups with shops, limestone and art-deco mid-rises, a glass retail block, a dark-glass HQ, a residential
+	# tower, a hotel and a glass office tower. Neon City keeps its neon in the signs and the night, not in the buildings.
+	var kinds: Array = [["../buildings/city-brick-corner.glb", 21.0], ["../buildings/city-limestone-mid.glb", 28.0], ["../buildings/city-glass-shops.glb", 18.0], ["../buildings/city-artdeco.glb", 40.0], ["../buildings/city-brick-corner.glb", 23.0], ["../buildings/city-hq-glass.glb", 34.0], ["../buildings/city-limestone-mid.glb", 30.0], ["../buildings/city-res-tower.glb", 52.0], ["../buildings/city-glass-shops.glb", 20.0], ["../buildings/city-glass-tower.glb", 70.0]]
 	if style == "coast":
-		kinds = [["../buildings/nexus-terrace-a.glb", 15.0], ["../buildings/nexus-terrace-b.glb", 14.0], ["../buildings/neon-v-F.glb", 18.0], ["../buildings/nexus-terrace-b.glb", 12.0]]
+		kinds = [["../buildings/city-glass-shops.glb", 15.0], ["../buildings/city-brick-corner.glb", 16.0], ["../buildings/city-limestone-mid.glb", 20.0], ["../buildings/city-glass-shops.glb", 14.0]]
 	elif style == "neon":
-		kinds = [["../buildings/neon-v-D.glb", 22.0], ["../buildings/neon-v-A.glb", 24.0], ["../buildings/neon-v-E.glb", 26.0], ["../buildings/neon-block-a.glb", 24.0], ["../buildings/neon-v-C.glb", 30.0], ["../buildings/neon-tower-a.glb", 34.0], ["../buildings/neon-block-b.glb", 22.0], ["../buildings/neon-tower-b.glb", 36.0]]
+		kinds = [["../buildings/city-brick-corner.glb", 22.0], ["../buildings/city-glass-shops.glb", 20.0], ["../buildings/city-limestone-mid.glb", 26.0], ["../buildings/city-hotel-tower.glb", 46.0], ["../buildings/city-brick-corner.glb", 20.0], ["../buildings/city-hq-glass.glb", 34.0], ["../buildings/city-artdeco.glb", 38.0], ["../buildings/city-res-tower.glb", 50.0]]
 	var k := 0
 	for side: float in [-1.0, 1.0]:
 		var z := -LENGTH * 0.5 + 6.0
