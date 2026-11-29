@@ -3,6 +3,7 @@ const Sound := preload("res://scripts/audio/sound.gd")
 const Phone := preload("res://scripts/phone.gd")
 const Flora := preload("res://scripts/region_flora.gd")
 const Weather := preload("res://scripts/region_weather.gd")
+const WeatherRules := preload("res://scripts/world/weather.gd")
 const Barks := preload("res://scripts/cinema/barks.gd")
 ## A region in 3D (owner's map packs: "3D City" and "Street View"), built from the same data as its map: the ground from the
 ## exported height grid, coloured by land cover; the sea; every building extruded to its height with floors and windows; the
@@ -566,6 +567,7 @@ func show_region(id: String, at: Variant = null, start_mode: Mode = Mode.CITY, s
 	_world.add_child(_weather)
 	_weather.setup(id, _env, current_season() == 3 and id not in NO_WINTER)
 	_weather.follow(_cam)
+	_weather.changed.connect(_weather_toast)
 	_open_sea = false
 	_land.clear()
 	for ch in _world.get_children():
@@ -1658,11 +1660,17 @@ func _tree_material(cold: bool) -> Material:
 	var mat := ShaderMaterial.new()
 	var sh := Shader.new()
 	sh.code = """shader_type spatial;
+""" + WeatherRules.WIND_GLSL + """
 uniform float cold = 0.0;
 uniform int season = 1;        // 0 spring, 1 summer, 2 autumn, 3 winter
 uniform float evergreen = 0.0; // the tropics and the deserts don't turn
 varying float hy;
-void vertex() { hy = VERTEX.y; }
+void vertex() {
+	hy = VERTEX.y;
+	// the crown leans downwind (scripts/world/weather.gd); the trunk's foot stays put
+	vec2 push = wind_push(MODEL_MATRIX[3].xyz, clamp(VERTEX.y / 10.0, 0.0, 1.2), 10.0 * length(MODEL_MATRIX[1].xyz));
+	VERTEX += transpose(mat3(MODEL_MATRIX)) * vec3(push.x, 0.0, push.y) / max(dot(MODEL_MATRIX[0].xyz, MODEL_MATRIX[0].xyz), 1e-4);
+}
 void fragment() {
 	float n = fract(sin(dot(floor(NODE_POSITION_WORLD.xz), vec2(12.9898, 78.233))) * 43758.5453);
 	vec3 leaf = mix(vec3(0.1, 0.2, 0.09), vec3(0.22, 0.32, 0.13), n);
@@ -1688,6 +1696,33 @@ static func current_season() -> int:
 		return season
 	var month := int(Time.get_date_dict_from_system().month)
 	return [3, 3, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3][month - 1]
+
+## the weather in force, for a HUD line ("RAIN · 6 m/s"; "" before the region is up)
+func weather_line() -> String:
+	return _weather.line() if _weather else ""
+
+## a new weather setting in: its name fades in and out at the top of the view (not the first one, on arrival)
+var _toast: Label
+var _toast_tw: Tween
+func _weather_toast(name: String) -> void:
+	if _toast == null:
+		_toast = Label.new()
+		_toast.add_theme_font_size_override("font_size", 15)
+		_toast.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+		_toast.add_theme_constant_override("outline_size", 4)
+		_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_toast.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+		_toast.position.y = 92.0
+		_toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_toast)
+	_toast.text = "WEATHER · " + name
+	_toast.modulate.a = 0.0
+	if _toast_tw:
+		_toast_tw.kill()
+	_toast_tw = create_tween()
+	_toast_tw.tween_property(_toast, "modulate:a", 1.0, 0.6)
+	_toast_tw.tween_interval(3.5)
+	_toast_tw.tween_property(_toast, "modulate:a", 0.0, 1.0)
 
 ## recolour for the season: the ground's growing covers (green in spring, gold and rust in autumn, under snow in winter
 ## where winter comes) and every tree material; nothing is rebuilt

@@ -308,6 +308,8 @@ SOUNDS = {
     # when a car's locks open
     # a burning car (fx/burnt.gd, Nov 15): low roar under crackles and pops, made to loop
     "fire": lambda: finish(fire_loop(), peak=0.7, drive=1.2),
+    "rain": lambda: finish(rain_loop(), peak=0.6, drive=1.1),
+    "thunder": lambda: finish(thunder(), peak=0.9, drive=1.5),
     "car_alarm": lambda: finish(car_alarm(), peak=0.4, drive=1.0),
     "car_chirp": lambda: finish(car_chirp(), peak=0.7, drive=1.1),
     # Nov 11 (owner: "Work on the tanks shooting missiles gun shooting audio ... should feel like call of duty fort nite"):
@@ -349,6 +351,36 @@ def fire_loop(d=4.0):
     w = np.linspace(0, 1, f)
     x[:f] = x[:f] * w + x[-f:] * (1 - w)
     return x[:-f]
+
+
+def rain_loop(d=6.0):
+    """Steady rain (weather, Nov 28): a broad hiss of drops, a soft low wash under it and a scatter of nearer patters;
+    the ends crossfade so it wraps without a seam."""
+    n = int(d * SR)
+    hiss = bp(noise(d), 1200, 7500) * 0.55
+    wash = lp(noise(d), 400, 2) * 0.6
+    wash *= 0.85 + 0.15 * np.sin(2 * np.pi * 0.23 * t(d))
+    patter = np.zeros(n)
+    for _ in range(1400):
+        i = int(rng.uniform(0, n - 400))
+        L = int(rng.uniform(40, 260))
+        b = bp(noise(L / SR), 2500, 9000)
+        patter[i:i + len(b)] += b * np.exp(-np.arange(len(b)) / (L * 0.15)) * rng.uniform(0.1, 0.6)
+    x = hiss + wash + patter * 0.5
+    f = int(0.4 * SR)
+    w = np.linspace(0, 1, f)
+    x[:f] = x[:f] * w + x[-f:] * (1 - w)
+    return x[:-f]
+
+
+def thunder(d=5.0):
+    """A thunderclap after a strike (weather, Nov 28): a sharp crack, then a long rolling rumble that breaks up as it
+    dies away."""
+    crack = hp(noise(0.25), 900) * env(0.25, 0.002, 0.08)
+    rumble = lp(noise(d), 120, 2) * 2.4 + lp(noise(d), 380, 2) * 0.6
+    roll = np.clip(0.6 + 0.4 * np.sin(2 * np.pi * 1.3 * t(d)) * np.sin(2 * np.pi * 0.47 * t(d) + 0.8), 0.2, 1.0)
+    shape = env(d, 0.06, 1.6, 0.8)
+    return mix(d, (0.0, crack, 0.9), (0.03, rumble * roll * shape, 1.0))
 
 
 def car_alarm(d=2.4):

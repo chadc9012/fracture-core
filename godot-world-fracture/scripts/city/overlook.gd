@@ -207,6 +207,9 @@ func _build_overlay() -> void:
 	var s := Label.new()
 	var now := Time.get_datetime_dict_from_system()
 	s.text = "%s · %02d:%02d" % [String(spot.sub), int(now.hour), int(now.minute)]
+	var wl: String = region.weather_line() if region.has_method("weather_line") else ""
+	if wl != "":
+		s.text += "\n" + wl
 	s.modulate = Color(0.75, 0.88, 1.0)
 	v.add_child(s)
 	var back := Button.new()

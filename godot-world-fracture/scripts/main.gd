@@ -1366,6 +1366,9 @@ func _shoot(path: String, opts: Array) -> void:
 		# bolt: the region's lightning strikes at once and stays lit (Storm Islands, swamps)
 		if String(o) == "bolt":
 			preload("res://scripts/region_weather.gd").hold = true
+		# weather:<type> holds that weather (scripts/world/weather.gd TYPES: rain, thunderstorm, fog, sandstorm, ...)
+		if String(o).begins_with("weather:"):
+			preload("res://scripts/world/weather.gd").forced = String(o).substr(8)
 		if String(o) == "3d" and region_map:
 			_open_3d(region_map.map_id, null, false)
 		if String(o).begins_with("street:") and region_map:
