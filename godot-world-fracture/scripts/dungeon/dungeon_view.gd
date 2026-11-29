@@ -22,7 +22,15 @@ const DUNGEON := "Sunken Arcology Vaults"
 const STAGES := [
 	{ "set": "burial_gates", "name": "Burial Gates", "kind": "gates", "nex": 300, "xp": 600 },
 	{ "set": "memory_stacks", "name": "Archive Corridors", "kind": "groups", "nex": 350, "xp": 700 },
+	{ "set": "synthesis_reservoir", "name": "Data Flood Chambers", "kind": "nodes", "nex": 400, "xp": 800 },
 ]
+const SYNC_T := 8.0          # seconds at the right node to synchronise it
+const FALSE_T := 1.5         # seconds at the wrong node before the false sequence surges the flood
+const FLOOD_T := 210.0       # seconds for the data flood to rise from 0 to 100 %
+const VENT_T := 2.0          # seconds on the vent to open it
+const VENT_COOL := 25.0
+const VENT_RELIEF := 25.0
+const FLOOD_DPS := 6.0       # hull a second standing in the data
 const GROUP_TYPES := [["raider", "brute", "scout"], ["raider", "marksman", "scout", "brute"], ["brute", "raider", "elite"], ["elite", "marksman", "brute", "raider"]]
 const RELAY_T := 6.0         # seconds on the memory relay to secure it
 const SEAL_T := 3.0          # seconds at a console to seal its gate
@@ -49,6 +57,10 @@ var gates: Array = []          # [{gate, console, sealed, t}]
 var groups: Array = []         # [{at, spawned: [Enemy], done, shutter}]
 var relay_t := 0.0
 var _relay_on := false
+var nodes: Array = []          # [{at, synced, t, false_t, …set's node}]
+var order: Array = []          # the sequence the nodes must be synced in
+var vent_t := 0.0
+var vent_cool := 0.0
 var pressure := 0.0            # %
 var cleared := false
 var failed := false
@@ -122,6 +134,8 @@ func _intro() -> void:
 			controls.toast("%s · %s — seal the three flood gates before the sand buries the causeway" % [DUNGEON, _st().name])
 		"groups":
 			controls.toast("%s · %s — clear the defenders down the stacks and secure the memory relay" % [DUNGEON, _st().name])
+		"nodes":
+			controls.toast("%s · %s — synchronise the three nodes in the lit order; vent the flood at the centre" % [DUNGEON, _st().name])
 
 func _build() -> void:
 	if set_d.has("root"):
@@ -142,10 +156,24 @@ func _build() -> void:
 		groups.append({ "at": set_d.groups[i], "spawned": [], "woke": false, "done": false, "shutter": sh[i] if i < sh.size() else {}, "box": -1 })
 	relay_t = 0.0
 	_relay_on = false
+	nodes.clear()
+	for nd in set_d.get("nodes", []):
+		var d: Dictionary = (nd as Dictionary).duplicate()
+		d.synced = false
+		d.t = 0.0
+		d.false_t = 0.0
+		nodes.append(d)
+	order = [0, 1, 2]
+	order.shuffle()
+	vent_t = 0.0
+	vent_cool = 0.0
+	_light_nodes()
 	pressure = 0.0
 	_wave_t = 4.0
 
 func _ground_at(x: float, z: float) -> float:
+	if set_d.has("ground"):
+		return (set_d.ground as Callable).call(x, z)
 	for r: Rect2 in set_d.floors:
 		if r.has_point(Vector2(x, z)):
 			return float(set_d.floor)
@@ -164,6 +192,9 @@ func _step_stage(dt: float) -> void:
 		return
 	if String(_st().kind) == "groups":
 		_step_groups(dt)
+		return
+	if String(_st().kind) == "nodes":
+		_step_nodes(dt)
 		return
 	var open := sealed_count() == gates.size()
 	if not open:
@@ -248,6 +279,110 @@ func _spawn(type: String, at: Vector3, beat: Array = [], team := 0):
 	e.stays_down = true
 	return e
 
+## Data Flood Chambers: the nodes must be synchronised in the order the lit one shows (standing at it SYNC_T while a
+## suppressor pair comes, an adaptive elite after the second); standing at another one surges the flood (the false
+## sequence). The flood rises the whole time and lifts the water; the vent in the middle drains it, then cools.
+func _step_nodes(dt: float) -> void:
+	pressure = minf(100.0, pressure + dt * 100.0 / FLOOD_T)
+	var flood: MeshInstance3D = set_d.flood
+	flood.position.y = lerpf(-0.9, -0.12, pressure / 100.0)
+	if pressure >= 100.0:
+		_fail()
+		return
+	if operator.position.y < -0.4 and not autopilot:
+		enemies.hull = maxf(0.0, enemies.hull - FLOOD_DPS * dt)     # the data burns
+	var next := next_node()
+	var line := ""
+	for i in nodes.size():
+		var nd: Dictionary = nodes[i]
+		if nd.synced:
+			continue
+		var at: Vector3 = nd.at
+		var on: bool = Vector2(operator.position.x - at.x, operator.position.z - at.z).length() < 3.2 and enemies.down <= 0.0
+		if i == next:
+			if on:
+				if nd.t <= 0.0:
+					for t in ["marksman", "marksman"] + (["elite"] if nodes_synced() == 1 else []):
+						# they come up the spokes and the ring toward the node
+						var a := _rng.randf() * TAU
+						_spawn(String(t), Vector3(sin(a), 0, cos(a)) * 23.0)
+				nd.t += dt
+				line = "SYNCHRONISING NODE · %d %%" % int(100.0 * nd.t / SYNC_T)
+				if nd.t >= SYNC_T:
+					_sync(i)
+			else:
+				nd.t = maxf(0.0, nd.t - dt * 0.3)
+		elif on:
+			nd.false_t += dt
+			line = "WRONG NODE"
+			if nd.false_t >= FALSE_T:
+				nd.false_t = 0.0
+				pressure = minf(100.0, pressure + 15.0)
+				controls.toast("FALSE SEQUENCE · the flood surges")
+		else:
+			nd.false_t = 0.0
+	# the vent
+	vent_cool = maxf(0.0, vent_cool - dt)
+	var vent: Vector3 = set_d.vent
+	var at_vent := Vector2(operator.position.x - vent.x, operator.position.z - vent.z).length() < 3.0
+	if at_vent and vent_cool <= 0.0:
+		vent_t += dt
+		line = "OPENING THE VENT · %d %%" % int(100.0 * vent_t / VENT_T)
+		if vent_t >= VENT_T:
+			vent_t = 0.0
+			vent_cool = VENT_COOL
+			pressure = maxf(0.0, pressure - VENT_RELIEF)
+			controls.toast("Pressure vented · the flood drops")
+	else:
+		vent_t = 0.0
+	var vr: MeshInstance3D = set_d.root.get_node("VentRing")
+	vr.material_override = Kit.glyph(Color(0.35, 0.85, 1.0), 2.6) if vent_cool <= 0.0 else Kit.glyph(Color(0.3, 0.32, 0.4), 0.6)
+	_seal_label.text = line
+	if nodes_synced() == nodes.size():
+		_clear()
+
+func next_node() -> int:
+	if nodes.size() != order.size():
+		return -1
+	for i in order:
+		if not nodes[i].synced:
+			return int(i)
+	return -1
+
+func nodes_synced() -> int:
+	var n := 0
+	for nd in nodes:
+		if nd.synced:
+			n += 1
+	return n
+
+func _sync(i: int) -> void:
+	nodes[i].synced = true
+	pressure = maxf(0.0, pressure - 10.0)
+	var left := nodes.size() - nodes_synced()
+	controls.toast(("Node synchronised · %d to go" % left) if left > 0 else "All three nodes in sync")
+	_light_nodes()
+	_refresh()
+
+## synced nodes burn cyan, the next one in the sequence pulses white-gold, the rest are dim amber
+func _light_nodes() -> void:
+	var next := next_node()
+	for i in nodes.size():
+		var nd: Dictionary = nodes[i]
+		var col := Color(1.0, 0.55, 0.2)
+		var p := 1.2
+		if nd.synced:
+			col = Color(0.35, 0.85, 1.0)
+			p = 3.4
+		elif i == next:
+			col = Color(1.0, 0.9, 0.65)
+			p = 4.0
+		var m := Kit.glyph(col, p)
+		(nd.core as MeshInstance3D).material_override = m
+		for r in nd.rings:
+			(r as MeshInstance3D).material_override = m
+		(nd.light as OmniLight3D).light_color = col
+
 func groups_done() -> int:
 	var n := 0
 	for g in groups:
@@ -313,7 +448,7 @@ func _clear() -> void:
 	if stage + 1 < STAGES.size():
 		_objective.text = "Stage clear · on to %s" % String(STAGES[stage + 1].name)
 	else:
-		_objective.text = "Stage clear · the Core Shaft and the Archive Guardian lie below"
+		_objective.text = "Stage clear · the Core Shaft and the Archive Guardian lie below (coming next)"
 	_end_t = 5.0
 
 ## the next stage: its set replaces this one, the operator starts at its spawn
@@ -410,6 +545,9 @@ func _label(size: int, col: Color) -> Label:
 func _refresh() -> void:
 	if cleared:
 		return
+	if String(_st().kind) == "nodes":
+		_objective.text = "Synchronise the nodes in order · %d of %d" % [nodes_synced(), nodes.size()]
+		return
 	if String(_st().kind) == "groups":
 		var left := groups.size() - groups_done()
 		_objective.text = ("Clear the defenders · %d of %d" % [groups_done(), groups.size()]) if left > 0 else "Secure the memory relay"
@@ -450,4 +588,5 @@ func _process(dt: float) -> void:
 	_step_stage(dt)
 	_gauge.size.x = 300.0 * pressure / 100.0
 	_gauge.color = Color(1.0, 0.62, 0.25).lerp(Color(1.0, 0.25, 0.15), pressure / 100.0)
-	_gauge_label.text = "SAND PRESSURE  %d %%" % int(pressure) if (gates.is_empty() or sealed_count() < gates.size()) else "SAND PRESSURE HELD"
+	var hz := "DATA FLOOD" if String(_st().kind) == "nodes" else "SAND PRESSURE"
+	_gauge_label.text = "%s  %d %%" % [hz, int(pressure)] if (gates.is_empty() or sealed_count() < gates.size()) else "%s HELD" % hz

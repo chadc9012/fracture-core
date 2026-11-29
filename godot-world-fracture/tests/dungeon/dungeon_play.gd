@@ -76,6 +76,35 @@ func _run() -> void:
 	v.operator.velocity = Vector3.ZERO
 	await _frames(int((View.RELAY_T + 0.8) * 60))
 	_check("holding the memory relay clears the Archive Corridors", v.cleared and v.stage == 1)
+	# on to the Data Flood Chambers
+	await _frames(int(5.5 * 60))
+	_check("the reservoir opens", v.stage == 2 and v.nodes.size() == 3 and v.set_d.root.name == "SynthesisReservoir", "stage %d" % v.stage)
+	var first: int = v.next_node()
+	var wrong: int = v.order[1]
+	v.operator.position = v.nodes[wrong].at
+	v.operator.velocity = Vector3.ZERO
+	var p0: float = v.pressure
+	await _frames(int((View.FALSE_T + 0.4) * 60))
+	_check("the wrong node surges the flood", v.pressure > p0 + 12.0 and not v.nodes[wrong].synced, "%.0f -> %.0f" % [p0, v.pressure])
+	v.operator.position = v.set_d.vent
+	v.pressure = 60.0
+	var p1: float = v.pressure
+	await _frames(int((View.VENT_T + 0.4) * 60))
+	_check("the vent drains the flood, then cools", v.pressure < p1 - 20.0 and v.vent_cool > 0.0, "%.0f -> %.0f" % [p1, v.pressure])
+	for k in 3:
+		var i: int = v.next_node()
+		# the fight at each node is won: its attackers are shot down as they come (a knock-back mid-sync carried the
+		# operator off the platform; the stage, not the fight, is what is tested here)
+		for q in int((View.SYNC_T + 0.6) * 6):
+			v.operator.position = v.nodes[i].at
+			v.operator.velocity = Vector3.ZERO
+			for e in v.enemies.enemies:
+				if e.target.alive():
+					e.target.take(99999.0)
+					e.target.down = INF
+			await _frames(10)
+	_check("the nodes synchronised in order clear the chambers", v.nodes_synced() == 3 and v.cleared and v.stage == 2 and first == v.order[0])
+	_check("the floor of the reservoir: walkways at 0, the flood below", v._ground_at(0, 23.5) == 0.0 and v._ground_at(0, 2.0) == 0.0 and v._ground_at(10.0, -2.0) < -0.5)
 	# a new run: a full gauge fails and restarts the stage
 	v.stage = 0
 	v.cleared = false

@@ -123,6 +123,47 @@ void fragment() {
 	_cache[key] = m
 	return m
 
+## data flood: the reservoir's glowing liquid — a deep cyan surface with a slow grid of data running across it and bright
+## crests, slightly see-through so the floor below shows near the edges
+static func data_water(col: Color) -> ShaderMaterial:
+	var key := "datawater|%s" % col.to_html()
+	if _cache.has(key):
+		return _cache[key]
+	var sh := Shader.new()
+	sh.code = """
+shader_type spatial;
+render_mode blend_mix, cull_disabled, depth_draw_opaque;
+uniform vec4 col : source_color;
+varying vec3 wp;
+float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float n(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+void vertex() {
+	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	VERTEX.y += (n(wp.xz * 0.35 + TIME * 0.25) - 0.5) * 0.12;
+}
+void fragment() {
+	vec2 p = wp.xz;
+	float r = length(p);
+	float flow = n(vec2(r * 0.6 - TIME * 0.6, atan(p.y, p.x) * 6.0));
+	vec2 g = abs(fract(p * 0.25 + vec2(TIME * 0.03, 0.0)) - 0.5);
+	float grid = smoothstep(0.485, 0.5, max(g.x, g.y)) * smoothstep(0.35, 0.8, flow);
+	float crest = smoothstep(0.78, 0.97, n(p * 0.6 + TIME * 0.35));
+	float deep = n(p * 0.12 - TIME * 0.02);
+	ALBEDO = col.rgb * 0.06;
+	EMISSION = col.rgb * (0.18 + deep * 0.3 + grid * 1.1 + crest * 0.7 + flow * 0.18);
+	ROUGHNESS = 0.08;
+	METALLIC = 0.0;
+	SPECULAR = 0.8;
+	ALPHA = 0.88;
+}
+"""
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.set_shader_parameter("col", col)
+	_cache[key] = m
+	return m
+
 # --- meshes ------------------------------------------------------------------------------------------------------------
 
 static var _mesh := {}
@@ -173,7 +214,9 @@ static func bevel_box(size: Vector3, b: float) -> ArrayMesh:
 			for u in [-1.0, 1.0]:
 				for v in [-1.0, 1.0]:
 					var sx: float = s if ax == 0 else u
-					var sy: float = s if ax == 1 else (u if ax != 0 else v)
+					# the two free axes take u and v in order: (s, u, v) · (u, s, v) · (u, v, s) — x and z faces had both free
+					# axes on v, came out with no area and the blocks' sides were missing
+					var sy: float = s if ax == 1 else (u if ax == 0 else v)
 					var sz: float = s if ax == 2 else v
 					pts.append(c.call(sx, sy, sz, ax))
 			quad.call(pts[0], pts[1], pts[3], pts[2])

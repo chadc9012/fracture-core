@@ -382,7 +382,232 @@ static func memory_stacks(world: Node3D) -> Dictionary:
 		"floors": [Rect2(-W * 0.5, -L - 4.0, W, L + 8.0)], "bounds": Rect2(-W * 0.5 + 1.0, -L - 3.0, W - 2.0, L + 6.0),
 		"groups": groups, "shutters": shutters, "relay": relay_at + Vector3(0, 0, 2.6), "end": relay_at,
 		"env": { "sky_top": Color(0.08, 0.18, 0.45), "sky_horizon": Color(0.6, 0.52, 0.45), "ground": Color(0.15, 0.12, 0.1),
-			"ambient": Color(0.2, 0.28, 0.5), "ambient_e": 0.6, "fog": Color(0.2, 0.28, 0.42), "fog_d": 0.006, "haze": Color(0.85, 0.66, 0.44) },
+			"ambient": Color(0.2, 0.28, 0.5), "ambient_e": 0.7, "fog": Color(0.2, 0.28, 0.42), "fog_d": 0.006, "haze": Color(0.85, 0.66, 0.44) },
+	}
+
+## Sunken Arcology Vaults · Data Flood Chambers (the Synthesis Reservoir): a round reservoir 52 m across under a corbelled
+## dome, flooded with glowing data. A ring walkway runs round the wall; three spokes lead in to three submerged nodes
+## (pylons in rings, half under the flood) and on to the pressure vent in the middle, where the sun falls straight down
+## through the oculus. The flood rises with the DATA FLOOD gauge; standing in it hurts.
+static func synthesis_reservoir(world: Node3D) -> Dictionary:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 6620
+	var root := Node3D.new()
+	root.name = "SynthesisReservoir"
+	world.add_child(root)
+	var sandstone := Kit.stone(Color(0.74, 0.6, 0.45), 3.0)
+	var basalt := Kit.stone(Color(0.2, 0.19, 0.2), 2.0, 0.75)
+	var paving := Kit.paving(Color(0.86, 0.78, 0.66), 4.0, 0.35)
+	var cyan := Kit.glyph(Color(0.35, 0.85, 1.0), 2.6)
+	var amber := Kit.glyph(Color(1.0, 0.62, 0.25), 2.2)
+	var R := 26.0          # wall radius
+	var r_walk := 21.0     # inner edge of the ring walkway
+	var H := 30.0
+	var boxes: Array[AABB] = []
+	# the reservoir bed and the flood over it
+	Kit.slab(root, Vector3(2.0 * R, 1.0, 2.0 * R), Vector3(0, -2.6, 0), basalt, 0.05)
+	var water := MeshInstance3D.new()
+	var wm := PlaneMesh.new()
+	wm.size = Vector2(2.0 * R, 2.0 * R)
+	wm.subdivide_width = 48
+	wm.subdivide_depth = 48
+	water.mesh = wm
+	water.material_override = Kit.data_water(Color(0.3, 0.85, 1.0))
+	water.position.y = -0.9
+	water.name = "Flood"
+	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(water)
+	# the ring walkway in 24 segments, a kerb on its inner edge with a glyph line
+	var seg := 24
+	for i in seg:
+		var a := TAU * (i + 0.5) / seg
+		var mid := (r_walk + R) * 0.5
+		var arc := TAU * mid / seg + 0.2
+		var piece := Kit.slab(root, Vector3(arc, 1.6, R - r_walk), Vector3(sin(a) * mid, -0.8, cos(a) * mid), paving, 0.03)
+		piece.rotation.y = a
+		# leave the kerb open where the spokes meet the ring
+		var spoke := false
+		for k in 3:
+			if absf(angle_difference(a, TAU * k / 3.0)) < 0.2:
+				spoke = true
+		if not spoke:
+			var kerb := Kit.slab(root, Vector3(arc, 0.8, 0.5), Vector3(sin(a) * (r_walk + 0.25), 0.4, cos(a) * (r_walk + 0.25)), basalt, 0.05)
+			kerb.rotation.y = a
+			boxes.append(AABB(Vector3(sin(a) * (r_walk + 0.25), 0, cos(a) * (r_walk + 0.25)) - Vector3(1.6, 0, 1.6), Vector3(3.2, 0.8, 3.2)))
+	var ring_line := MeshInstance3D.new()
+	var rl := TorusMesh.new()
+	rl.inner_radius = r_walk + 0.48
+	rl.outer_radius = r_walk + 0.56
+	rl.rings = 96
+	rl.ring_segments = 4
+	ring_line.mesh = rl
+	ring_line.material_override = cyan
+	ring_line.position.y = 0.62
+	root.add_child(ring_line)
+	# the wall: carved faces round the circle, and the corbelled dome — rings of slabs stepping inward to the oculus
+	for i in 12:
+		var a := TAU * i / 12.0
+		var w := 2.0 * R * tan(PI / 12.0) + 0.6
+		Kit.carved_wall(root, w, H * 0.55, Vector3(sin(a) * R, -1.6, cos(a) * R), a + PI, sandstone, basalt, amber, rng)
+		boxes.append(AABB(Vector3(sin(a) * (R + 0.5), 0, cos(a) * (R + 0.5)) - Vector3(3.5, 0, 3.5), Vector3(7.0, H, 7.0)))
+	var tiers := 9
+	for t in tiers:
+		var rr := R - 1.0 - t * (R - 7.0) / tiers
+		var y := H * 0.55 - 1.6 + t * 1.9
+		var n := maxi(10, int(TAU * rr / 4.0))
+		for i in n:
+			var a := TAU * (i + 0.5 * (t % 2)) / n
+			var sl := Kit.slab(root, Vector3(TAU * rr / n + 0.15, 1.9, 3.4), Vector3(sin(a) * rr, y, cos(a) * rr), sandstone if t % 3 != 2 else basalt, 0.07)
+			sl.rotation.y = a
+		if t % 3 == 1:
+			var band := MeshInstance3D.new()
+			var bt := TorusMesh.new()
+			bt.inner_radius = rr - 1.78
+			bt.outer_radius = rr - 1.7
+			bt.rings = 96
+			bt.ring_segments = 4
+			band.mesh = bt
+			band.material_override = amber
+			band.position.y = y - 0.9
+			root.add_child(band)
+	# three spokes from the ring to the vent, each with a node platform half way
+	var nodes := []
+	for k in 3:
+		var a := TAU * k / 3.0
+		var dir := Vector3(sin(a), 0, cos(a))
+		for j in 4:
+			var d := 4.5 + j * 4.2
+			var sp := Kit.slab(root, Vector3(3.2, 1.6, 4.4), dir * d + Vector3(0, -0.8, 0), paving, 0.03)
+			sp.rotation.y = a
+		var np: Vector3 = dir * 12.5
+		var plat := Kit.slab(root, Vector3(6.4, 1.6, 6.4), np + Vector3(0, -0.85, 0), paving, 0.05)
+		plat.rotation.y = a + PI * 0.25
+		# the node: a pylon standing in the flood beside the platform, rings round it
+		var pyl_at := np + Vector3(sin(a + PI * 0.5), 0, cos(a + PI * 0.5)) * 3.6
+		Kit.slab(root, Vector3(3.2, 1.6, 3.2), pyl_at + Vector3(0, -0.4, 0), sandstone, 0.12)
+		Kit.slab(root, Vector3(2.2, 9.0, 2.2), pyl_at + Vector3(0, 2.5, 0), basalt, 0.14)
+		Kit.slab(root, Vector3(2.8, 0.7, 2.8), pyl_at + Vector3(0, 7.0, 0), sandstone, 0.1)
+		var cap := MeshInstance3D.new()
+		var cm := SphereMesh.new()
+		cm.radius = 0.95
+		cm.height = 1.9
+		cap.mesh = cm
+		cap.material_override = amber
+		cap.position = pyl_at + Vector3(0, 8.4, 0)
+		cap.name = "NodeCore%d" % k
+		root.add_child(cap)
+		var rings := []
+		for q in 3:
+			var ring := MeshInstance3D.new()
+			var tm := TorusMesh.new()
+			tm.inner_radius = 1.9 + q * 0.6
+			tm.outer_radius = 2.02 + q * 0.6
+			tm.rings = 48
+			tm.ring_segments = 4
+			ring.mesh = tm
+			ring.material_override = amber
+			ring.position = pyl_at + Vector3(0, 1.0 + q * 2.0, 0)
+			ring.name = "NodeRing%d_%d" % [k, q]
+			root.add_child(ring)
+			rings.append(ring)
+		# the node's number in the sequence: that many short glyph bars on the platform's edge
+		var light := OmniLight3D.new()
+		light.light_color = Color(1.0, 0.62, 0.3)
+		light.light_energy = 2.0
+		light.omni_range = 10.0
+		light.position = pyl_at + Vector3(0, 4.0, 0)
+		light.name = "NodeLight%d" % k
+		root.add_child(light)
+		boxes.append(AABB(pyl_at - Vector3(1.6, 0, 1.6), Vector3(3.2, 9.0, 3.2)))
+		nodes.append({ "at": np, "pylon": pyl_at, "core": cap, "rings": rings, "light": light })
+	# the pressure vent in the middle: a round dais with a glyph ring and a column of light going up into the sun
+	var vent := Vector3.ZERO
+	var dais := MeshInstance3D.new()
+	var dm := CylinderMesh.new()
+	dm.top_radius = 3.6
+	dm.bottom_radius = 4.0
+	dm.height = 1.6
+	dm.radial_segments = 48
+	dais.mesh = dm
+	dais.material_override = paving
+	dais.position = Vector3(0, -0.8, 0)
+	root.add_child(dais)
+	var vring := MeshInstance3D.new()
+	var vt := TorusMesh.new()
+	vt.inner_radius = 2.2
+	vt.outer_radius = 2.35
+	vt.rings = 64
+	vt.ring_segments = 4
+	vring.mesh = vt
+	vring.material_override = cyan
+	vring.position.y = 0.03
+	vring.name = "VentRing"
+	root.add_child(vring)
+	var mobile := RenderingServer.get_current_rendering_method() == "mobile"
+	var top := H * 0.55 - 1.6 + tiers * 1.9
+	Kit.light_shaft(root, Vector3(0, top + 6.0, 0), Vector3(0, -0.5, 0), 5.0, 3.6, Color(1.0, 0.8, 0.5), 0.3)
+	Kit.dust(root, Vector3(0, 10.0, 0), Vector3(16.0, 10.0, 16.0), Color(0.8, 0.9, 1.0, 0.6), 360)
+	# light: the sun almost straight down through the oculus, a cool fill, the flood's cyan glow from below
+	var sun := DirectionalLight3D.new()
+	sun.light_color = Color(1.0, 0.78, 0.5)
+	sun.light_energy = 4.0 * (1.7 if mobile else 1.0)
+	sun.shadow_enabled = true
+	sun.shadow_blur = 1.2
+	sun.directional_shadow_max_distance = 80.0
+	sun.rotation = Vector3(deg_to_rad(-80.0), deg_to_rad(-30.0), 0)
+	root.add_child(sun)
+	var fill := DirectionalLight3D.new()
+	fill.light_color = Color(0.42, 0.58, 1.0)
+	fill.light_energy = 0.3
+	fill.rotation = Vector3(deg_to_rad(-20.0), deg_to_rad(150.0), 0)
+	root.add_child(fill)
+	for i in 6:
+		var a := TAU * i / 6.0 + 0.5
+		var o := OmniLight3D.new()         # the flood lights the walkway and the wall from below
+		o.light_color = Color(0.3, 0.85, 1.0)
+		o.light_energy = 2.6
+		o.omni_range = 15.0
+		o.position = Vector3(sin(a) * 15.0, 2.6, cos(a) * 15.0)
+		root.add_child(o)
+	for i in 12:
+		var a := TAU * (i + 0.5) / 12.0
+		var o := OmniLight3D.new()         # warm lamps on the wall over the ring walkway
+		o.light_color = Color(1.0, 0.66, 0.36)
+		o.light_energy = 1.8
+		o.omni_range = 9.0
+		o.position = Vector3(sin(a) * (R - 1.6), 3.4, cos(a) * (R - 1.6))
+		root.add_child(o)
+	var probe := ReflectionProbe.new()
+	probe.size = Vector3(2.0 * R, H, 2.0 * R)
+	probe.position = Vector3(0, H * 0.5 - 2.0, 0)
+	probe.box_projection = true
+	probe.update_mode = ReflectionProbe.UPDATE_ONCE
+	root.add_child(probe)
+	var spawn := Vector3(0, 0, R - 2.5)
+	var ground := func(x: float, z: float) -> float:
+		var r := Vector2(x, z).length()
+		if r >= r_walk - 0.2 and r <= R:
+			return 0.0
+		if r <= 4.0:
+			return 0.0
+		for nd in nodes:
+			var at: Vector3 = nd.at
+			if Vector2(x - at.x, z - at.z).length() <= 3.4:
+				return 0.0
+		for k in 3:
+			var a := TAU * k / 3.0
+			var dir := Vector2(sin(a), cos(a))
+			var along := Vector2(x, z).dot(dir)
+			var off := absf(Vector2(x, z).dot(Vector2(dir.y, -dir.x)))
+			if along > 2.0 and along < r_walk + 0.5 and off < 1.6:
+				return 0.0
+		return -0.9
+	return {
+		"root": root, "spawn": spawn, "floor": 0.0, "sea": -0.9, "ground": ground, "boxes": boxes,
+		"floors": [], "bounds": Rect2(-R + 0.5, -R + 0.5, 2.0 * R - 1.0, 2.0 * R - 1.0), "nodes": nodes, "vent": vent,
+		"flood": water, "end": vent,
+		"env": { "sky_top": Color(0.1, 0.24, 0.58), "sky_horizon": Color(0.7, 0.6, 0.5), "ground": Color(0.15, 0.12, 0.1),
+			"ambient": Color(0.2, 0.3, 0.52), "ambient_e": 0.75, "fog": Color(0.22, 0.32, 0.48), "fog_d": 0.005, "haze": Color(0.85, 0.66, 0.44) },
 	}
 
 ## the environment for a set, lit like a cinematic shooter: a saturated sky in the openings that also fills the shadows
@@ -403,10 +628,10 @@ static func environment(world: Node3D, e: Dictionary) -> WorldEnvironment:
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = e.ambient
-	env.ambient_light_energy = float(e.get("ambient_e", 0.32))
+	env.ambient_light_energy = float(e.get("ambient_e", 0.55))
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
-	env.tonemap_exposure = 0.85
+	env.tonemap_exposure = 1.0
 	env.tonemap_white = 6.0
 	env.fog_enabled = true
 	env.fog_light_color = e.fog
@@ -441,5 +666,7 @@ static func build(set: String, world: Node3D) -> Dictionary:
 			return burial_gates(world)
 		"memory_stacks":
 			return memory_stacks(world)
+		"synthesis_reservoir":
+			return synthesis_reservoir(world)
 	push_error("no dungeon set " + set)
 	return {}
