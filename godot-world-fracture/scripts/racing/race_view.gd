@@ -644,6 +644,10 @@ func _grid() -> void:
 	var files := _rival_files()
 	for i in 3:
 		var sc := _spawn_car(files[i], track.grid(i), "")
+		# a rival is seen from behind and ahead, never in your lap: its 80-100k board model steps down to its import
+		# LODs as soon as a parked car does (car_detail.gd), not at full detail across the whole grid
+		for mi: MeshInstance3D in sc.node.find_children("*", "MeshInstance3D", true, false):
+			mi.lod_bias = RIVAL_LOD_BIAS
 		var names: Array = track.def.get("rivals", STREET_NAMES if track.street() else RIVAL_NAMES)
 		var e := race.add(String(names[i]))
 		e["node"] = sc.node
@@ -690,6 +694,7 @@ func race_class() -> String:
 		return "offroad"
 	return "street"
 
+const RIVAL_LOD_BIAS := 0.3
 ## the water lap's grid: the Skirmisher hovercraft (Meshy, Nov 29), the real thing the lap was drawn for
 const HOVER_RIVALS := ["craft/skirmisher-hovercraft.glb", "craft/skirmisher-hovercraft.glb", "craft/skirmisher-hovercraft.glb"]
 func _rival_files() -> Array:

@@ -231,10 +231,10 @@ func _fast_travel(map_id: String, poi_id: String) -> void:
 		Sound.loops_stop()
 		planet_view.set_here_map(map_id)
 		planet_view.visible = true
-		planet_view.set_process(true))
+		_planet_live(true))
 	_travel = v
 	planet_view.visible = false
-	planet_view.set_process(false)
+	_planet_live(false)
 	Sound.loops_stop()
 	add_child(v)
 
@@ -248,7 +248,7 @@ func _open_map(map_id: String) -> void:
 	add_child(region_map)
 	region_map.show_map(map_id)
 	planet_view.visible = false
-	planet_view.set_process(false)
+	_planet_live(false)
 
 func _open_3d(map_id: String, at: Variant, street: bool) -> void:
 	_close_3d()
@@ -274,7 +274,7 @@ func _open_drive() -> void:
 	driving.set_anchors_preset(Control.PRESET_FULL_RECT)
 	driving.closed.connect(_close_drive)
 	add_child(driving)
-	planet_view.set_process(false)
+	_planet_live(false)
 
 var street: Control
 ## Nexus City opens at night (the owner's Nov 8 references: neon, wet streets, the spire's rings); DAY toggles it back
@@ -298,7 +298,7 @@ func _open_street(night := true, style := "nexus", walk := true) -> void:
 	street.closed.connect(_close_street)
 	street.door.connect(_street_door)
 	add_child(street)
-	planet_view.set_process(false)
+	_planet_live(false)
 
 ## a hub door on the street: the street waits (hidden, not processing) while the mode runs, then comes back
 func _street_door(id: String) -> void:
@@ -449,13 +449,13 @@ func _open_title() -> void:
 	title = Title.new()
 	title.pressed.connect(_title_action)
 	_overlays.add_child(title)
-	planet_view.set_process(false)
+	_planet_live(false)
 
 func _close_title() -> void:
 	if title:
 		title.queue_free()
 		title = null
-	planet_view.set_process(true)
+	_planet_live(true)
 
 func _title_action(action: String) -> void:
 	match action:
@@ -516,7 +516,7 @@ func _close_street() -> void:
 		street.queue_free()
 		street = null
 	Sound.ambience("")
-	planet_view.set_process(true)
+	_planet_live(true)
 	_sync_later()
 
 func _open_descent() -> void:
@@ -526,7 +526,7 @@ func _open_descent() -> void:
 	descent.closed.connect(_close_descent)
 	descent.roll_on.connect(_close_descent)   # played from the globe: CONTINUE comes back here; the street door goes on
 	add_child(descent)
-	planet_view.set_process(false)
+	_planet_live(false)
 
 ## the side missions (scripts/mission/side_board.gd → side_mission.gd): the board, then one mission over the globe
 var side_board: Control
@@ -549,7 +549,7 @@ func _open_side(id: String) -> void:
 	descent = SideMission.new()
 	descent.closed.connect(_close_descent)
 	add_child(descent)
-	planet_view.set_process(false)
+	_planet_live(false)
 
 ## the hidden unique encounters (scripts/mission/encounter_journal.gd → unique_encounter.gd)
 var journal: Control
@@ -573,7 +573,7 @@ func _open_unique(mission: String, rematch := false) -> void:
 	descent = Unique.new()
 	descent.closed.connect(_close_descent)
 	add_child(descent)
-	planet_view.set_process(false)
+	_planet_live(false)
 
 ## the Sky Sovereign came down over a free-roam view (sky_sovereign.gd): the view sleeps under his fight and wakes after
 var _under_unique: Control
@@ -595,8 +595,19 @@ func _close_descent() -> void:
 		if _under_unique.has_method("refresh_mark"):
 			_under_unique.refresh_mark()
 	_under_unique = null
-	planet_view.set_process(true)
+	_planet_live(true)
 	_sync_later()
+
+## the planet under a view: paused, and its 3D no longer drawn (a full-screen view over it does not stop its SubViewport
+## rendering — the race paid for a hidden planet every frame, ~0.7M primitives on a phone, Nov 29); live again, both back.
+## The viewport keeps its last frame, so a view that leaves the planet showing round it shows it still.
+func _planet_live(on: bool) -> void:
+	if planet_view == null:
+		return
+	planet_view.set_process(on)
+	var vp: Variant = planet_view.get("_vp")
+	if vp is SubViewport:
+		(vp as SubViewport).render_target_update_mode = SubViewport.UPDATE_ALWAYS if on else SubViewport.UPDATE_DISABLED
 
 func _open_race(track_id := "") -> void:
 	if race_view:
@@ -606,12 +617,13 @@ func _open_race(track_id := "") -> void:
 		race_view.track_id = track_id
 	race_view.closed.connect(_close_race)
 	add_child(race_view)
-	planet_view.set_process(false)
+	_planet_live(false)
 
 func _close_race() -> void:
 	if race_view:
 		race_view.queue_free()
 		race_view = null
+	_planet_live(true)   # the race opens from the planet's RACE button; back to a live globe
 
 ## Game Modes: the hub hosts the PvP, Raids and Races views itself (scripts/modes/modes_hub.gd)
 func _open_modes() -> void:
@@ -620,13 +632,13 @@ func _open_modes() -> void:
 	modes = ModesHub.new()
 	modes.closed.connect(_close_modes)
 	add_child(modes)
-	planet_view.set_process(false)
+	_planet_live(false)
 
 func _close_modes() -> void:
 	if modes:
 		modes.queue_free()
 		modes = null
-	planet_view.set_process(true)
+	_planet_live(true)
 	_sync_later()
 
 ## the Killbox: Kaiju Complex, Clash against bots (scripts/killbox/)
@@ -667,7 +679,7 @@ func _close_killbox() -> void:
 	if killbox:
 		killbox.queue_free()
 		killbox = null
-	planet_view.set_process(true)
+	_planet_live(true)
 	_sync_later()
 
 func _open_cloud() -> void:
@@ -677,13 +689,13 @@ func _open_cloud() -> void:
 	cloud_panel.cloud = cloud
 	cloud_panel.closed.connect(_close_cloud)
 	_overlays.add_child(cloud_panel)     # over the globe's own UI layers, so nothing shows or taps through
-	planet_view.set_process(false)
+	_planet_live(false)
 
 func _close_cloud() -> void:
 	if cloud_panel:
 		cloud_panel.queue_free()
 		cloud_panel = null
-	planet_view.set_process(true)
+	_planet_live(true)
 	_return_to_title()
 
 ## ACCOUNT and NEW GAME opened from the title come back to it on BACK (owner, Nov 28: "Account setup needs a back button")
@@ -714,7 +726,7 @@ func _open_creator(first := false) -> void:
 			_mission_from_onboarding = true
 			_open_mission())
 	add_child(creator)
-	planet_view.set_process(false)
+	_planet_live(false)
 
 var mission: Control
 func _open_mission() -> void:
@@ -725,7 +737,7 @@ func _open_mission() -> void:
 	mission.closed.connect(_close_mission)
 	mission.story_next.connect(_mission_on_to_story)
 	add_child(mission)
-	planet_view.set_process(false)
+	_planet_live(false)
 	planet_view.visible = false
 
 ## Mission 1 done and the player went straight on: the city opens (home), and Mission 2 over it
@@ -742,7 +754,7 @@ func _close_mission() -> void:
 		mission.queue_free()
 		mission = null
 	planet_view.visible = true
-	planet_view.set_process(true)
+	_planet_live(true)
 	_sync_later()
 	if _mission_from_onboarding:
 		# the opening done: the city is home
@@ -753,14 +765,14 @@ func _close_creator() -> void:
 	if creator:
 		creator.queue_free()
 		creator = null
-	planet_view.set_process(true)
+	_planet_live(true)
 	_sync_later()
 
 func _close_drive() -> void:
 	if driving:
 		driving.queue_free()
 		driving = null
-	planet_view.set_process(true)
+	_planet_live(true)
 
 func _open_garage() -> void:
 	if garage:
@@ -769,20 +781,20 @@ func _open_garage() -> void:
 	garage.set_anchors_preset(Control.PRESET_FULL_RECT)
 	garage.closed.connect(_close_garage)
 	add_child(garage)
-	planet_view.set_process(false)
+	_planet_live(false)
 
 func _close_garage() -> void:
 	if garage:
 		garage.queue_free()
 		garage = null
-	planet_view.set_process(true)
+	_planet_live(true)
 
 func _close_map() -> void:
 	if region_map:
 		region_map.queue_free()
 		region_map = null
 	planet_view.visible = true
-	planet_view.set_process(true)
+	_planet_live(true)
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST or what == NOTIFICATION_WM_CLOSE_REQUEST:
@@ -1199,7 +1211,7 @@ func _shoot(path: String, opts: Array) -> void:
 			aft.closed.connect(_close_descent)
 			descent = aft
 			add_child(aft)
-			planet_view.set_process(false)
+			_planet_live(false)
 			if not String(o).contains("scene") and aft.cutscene and aft.cutscene.playing:
 				aft.cutscene._end()
 			if String(o).contains("close"):
@@ -1238,7 +1250,7 @@ func _shoot(path: String, opts: Array) -> void:
 			camp.closed.connect(_close_descent)
 			descent = camp
 			add_child(camp)
-			planet_view.set_process(false)
+			_planet_live(false)
 			if not String(o).contains("scene") and camp.cutscene and camp.cutscene.playing:
 				camp.cutscene._end()
 		# descent[:fight|:wild]  the Fracture Descent in the Verdant Forest; :fight sprints and fires; :wild stands by the deer herd
