@@ -75,6 +75,7 @@ var _clock := 0.0
 var _me := ""               # the operator's name, as people call it out
 ## the weather (street_slice.gd sets it from region_weather.gd): () -> 0..1 how hard it's raining
 var rain_amount: Callable
+var gossip_always := false   # tests: every talk turns to you
 var _rain := 0.0
 var _rain_n := 0
 const RAIN_ON := 0.3
@@ -729,8 +730,19 @@ func _try_chat() -> void:
 		if walker == "" and d > 7.0:
 			return
 	var k := _tie_key(String(best[0]), String(best[1]))
-	var c := { "a": String(best[0]), "b": String(best[1]), "lines": Life.exchange(best, int(_tie_n.get(k, 0))), "i": -1, "t": 0.0,
-		"stage": "walk" if walker != "" else "talk", "walker": walker, "age": 0.0 }
+	var lines := Life.exchange(best, int(_tie_n.get(k, 0)))
+	# now and then (every third talk) the talk turns to you, if one of them knows you (street_life.gd GOSSIP)
+	var about_you := ""
+	if int(_tie_n.get(k, 0)) % 3 == 1 or gossip_always:
+		for knower in [String(best[0]), String(best[1])]:
+			var topic := Life.gossip_topic(state, knower, Memory.notoriety(state, now()))
+			if topic != "":
+				var other := String(best[1]) if knower == String(best[0]) else String(best[0])
+				lines = Life.gossip(topic, knower, other, int(_tie_n.get(k, 0)))
+				about_you = knower
+				break
+	var c := { "a": String(best[0]), "b": String(best[1]), "lines": lines, "i": -1, "t": 0.0,
+		"stage": "walk" if walker != "" else "talk", "walker": walker, "age": 0.0, "about_you": about_you }
 	_tie_n[k] = int(_tie_n.get(k, 0)) + 1
 	_tie_last[k] = _clock
 	a.chat = c
@@ -776,6 +788,11 @@ func _run_chat(c: Dictionary, dt: float) -> void:
 
 func _end_chat(c: Dictionary) -> void:
 	chats.erase(c)
+	# they were talking about you and here you are
+	var knower := String(c.get("about_you", ""))
+	if knower != "" and int(c.i) >= 1 and operator and npcs.has(knower) and (npcs[knower] as Npc).mover.position.distance_to(operator.position) < 6.0:
+		var kn: Npc = npcs[knower]
+		_show_bubble(kn, Life.SPEAK_OF, maxf(2.5, _speak(knower, Life.SPEAK_OF, kn.mover.position) + 0.3))
 	for id in [String(c.a), String(c.b)]:
 		if npcs.has(id):
 			var n: Npc = npcs[id]

@@ -187,6 +187,37 @@ func _street() -> void:
 	ok(walked, "Samuel walks over to her counter to talk (%.1f m apart)" % samuel.position.distance_to(rosa.position))
 	ok(said.size() >= 2, "you overhear it in speech bubbles: %s" % str(said))
 	ok(n.chats.is_empty() and n.npcs["samuel"].chat.is_empty(), "and when it's done they go back to their day")
+	# they talk about you: Rosa knows you as a customer; Samuel walks over and the talk turns to the Operator, and as
+	# you walk up she says so
+	Memory.person(n.state, "rosa").met = true
+	(Memory.person(n.state, "rosa").log as Array).append("bought flat white")
+	ok(Life.gossip_topic(n.state, "rosa") == "customer", "Rosa remembers you as a customer")
+	ok(Life.gossip_topic(Memory.blank(), "rosa") == "", "someone who's never met you has nothing to say about you")
+	n.gossip_always = true
+	for k in n._tie_last.keys():
+		n._tie_last.erase(k)
+	n._chat_cool = 0.0
+	n.npcs["samuel"].chat = {}
+	n.npcs["rosa"].chat = {}
+	n.chats.clear()
+	st.operator.position = rosa.position + Vector3(2.0, 0, 3.0)
+	var heard: Array = []
+	var gossiped := false
+	for i in 1600:
+		n.step(0.05)
+		if not n.chats.is_empty() and String(n.chats[0].get("about_you", "")) == "rosa":
+			gossiped = true
+		for id in ["rosa", "samuel"]:
+			if n.npcs[id].bubble.visible and not heard.has(n.npcs[id].bubble.text):
+				heard.append(n.npcs[id].bubble.text)
+		if gossiped and n.chats.is_empty():
+			n.step(0.05)
+			break
+		if i % 10 == 0:
+			await get_tree().process_frame
+	ok(gossiped and heard.any(func(t): return String(t).contains("Operator")), "the talk turns to you: %s" % str(heard))
+	ok(String(n.npcs["rosa"].bubble.text) == Life.SPEAK_OF, "and as you stand there: \"%s\"" % n.npcs["rosa"].bubble.text)
+	n.gossip_always = false
 	# Rosa greets you in passing once you're friends
 	var me := String(CharacterStore.load_look().get("name", "Operator"))
 	Memory.person(n.state, "samuel").met = true
