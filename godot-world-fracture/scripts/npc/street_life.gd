@@ -183,3 +183,61 @@ static func rain_line(personality: String, n: int) -> String:
 
 static func close_line(personality: String) -> String:
 	return String(CLOSE_LINES.get(personality, CLOSE_LINES.warm))
+
+# --------------------------------------------------------------------------------------------- they talk about you
+## when two who know each other meet and one of them knows you, now and then the talk turns to you — what you've done
+## out here, as they saw it (memory.gd: what you bought, a hard haggle, an errand, trouble on the street). "a" is the
+## one who knows you. Voiced per person (SG_); "Speak of the devil" if you walk up while they're at it.
+const GOSSIP := {
+	"trouble": [
+		[["a", "Did you hear about the shooting by the plaza? The Operator again."], ["b", "That one's going to get somebody hurt."]],
+		[["a", "The Operator had the police on the avenue yesterday."], ["b", "Can't say I'm surprised."]],
+	],
+	"customer": [
+		[["a", "The Operator's been buying from me. Regular as clockwork."], ["b", "Good customer?"], ["a", "Pays on time. That's all I ask."]],
+		[["a", "You know the Operator? Bought half my stock this week."], ["b", "Must be hungry work, whatever they do."]],
+	],
+	"haggler": [
+		[["a", "The Operator tried to haggle me down. Me!"], ["b", "Did it work?"], ["a", "…Don't ask."]],
+	],
+	"helped": [
+		[["a", "The Operator ran a delivery for me. Didn't even ask what was in it."], ["b", "Huh. Decent of them."]],
+		[["a", "I owe the Operator one, you know. Helped me out."], ["b", "Then you'd better pay it back."]],
+	],
+	"friend": [
+		[["a", "The Operator stopped by again. I like them."], ["b", "You like everyone."], ["a", "Not everyone."]],
+		[["a", "If you see the Operator, tell them to come by."], ["b", "You two are getting close, huh?"]],
+	],
+	"new": [
+		[["a", "Have you met the new Operator? Quiet type."], ["b", "Quiet's fine. Quiet doesn't break things."]],
+	],
+}
+const SPEAK_OF := "Oh — speak of the devil."
+
+## what one person would say about you, from what they remember (empty: they've nothing to say)
+static func gossip_topic(s: Dictionary, id: String, notoriety := 0.0) -> String:
+	var p := Memory.person(s, id)
+	if not bool(p.get("met", false)):
+		return ""
+	var log := " ".join(PackedStringArray((p.get("log", []) as Array).map(func(x): return String(x))))
+	if notoriety > 30.0 or log.contains("scared") or log.contains("fine") or log.contains("arrest"):
+		return "trouble"
+	if log.contains("haggled hard"):
+		return "haggler"
+	if log.contains("errand:") or log.contains("delivered:"):
+		return "helped"
+	if log.contains("bought"):
+		return "customer"
+	if Memory.band(int(p.affinity)) in ["friend", "close"]:
+		return "friend"
+	return "new"
+
+## a gossip exchange as [[id, line], …] with `knower` speaking the "a" lines
+static func gossip(topic: String, knower: String, other: String, n: int) -> Array:
+	var ex: Array = GOSSIP.get(topic, [])
+	if ex.is_empty():
+		return []
+	var out: Array = []
+	for l in ex[posmod(n, ex.size())]:
+		out.append([knower if String(l[0]) == "a" else other, String(l[1])])
+	return out

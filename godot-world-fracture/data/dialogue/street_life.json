@@ -1843,6 +1843,5382 @@
 		{
 			"age": 34,
 			"body": "female",
+			"id": "SG_rosa_trouble_0_0",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_trouble_0_1",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_trouble_1_0",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_trouble_1_1",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_customer_0_0",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_customer_0_1",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Good customer?"
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_customer_0_2",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_customer_1_0",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_customer_1_1",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_haggler_0_0",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_haggler_0_1",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Did it work?"
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_haggler_0_2",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_helped_0_0",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_helped_0_1",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_helped_1_0",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_helped_1_1",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_friend_0_0",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_friend_0_1",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "You like everyone."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_friend_0_2",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Not everyone."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_friend_1_0",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_friend_1_1",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_new_0_0",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_new_0_1",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 34,
+			"body": "female",
+			"id": "SG_rosa_devil",
+			"person": "rosa",
+			"speaker": "ROSA DELGADO",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_trouble_0_0",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_trouble_0_1",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_trouble_1_0",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_trouble_1_1",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_customer_0_0",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_customer_0_1",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "Good customer?"
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_customer_0_2",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_customer_1_0",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_customer_1_1",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_haggler_0_0",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_haggler_0_1",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "Did it work?"
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_haggler_0_2",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_helped_0_0",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_helped_0_1",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_helped_1_0",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_helped_1_1",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_friend_0_0",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_friend_0_1",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "You like everyone."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_friend_0_2",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "Not everyone."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_friend_1_0",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_friend_1_1",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_new_0_0",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_new_0_1",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 63,
+			"body": "male",
+			"id": "SG_samuel_devil",
+			"person": "samuel",
+			"speaker": "SAMUEL ADEYEMI",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_trouble_0_0",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_trouble_0_1",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_trouble_1_0",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_trouble_1_1",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_customer_0_0",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_customer_0_1",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Good customer?"
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_customer_0_2",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_customer_1_0",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_customer_1_1",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_haggler_0_0",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_haggler_0_1",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Did it work?"
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_haggler_0_2",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_helped_0_0",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_helped_0_1",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_helped_1_0",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_helped_1_1",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_friend_0_0",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_friend_0_1",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "You like everyone."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_friend_0_2",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Not everyone."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_friend_1_0",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_friend_1_1",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_new_0_0",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_new_0_1",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marcus_devil",
+			"person": "marcus",
+			"speaker": "MARCUS OKAFOR",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_trouble_0_0",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_trouble_0_1",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_trouble_1_0",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_trouble_1_1",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_customer_0_0",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_customer_0_1",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "Good customer?"
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_customer_0_2",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_customer_1_0",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_customer_1_1",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_haggler_0_0",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_haggler_0_1",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "Did it work?"
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_haggler_0_2",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_helped_0_0",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_helped_0_1",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_helped_1_0",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_helped_1_1",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_friend_0_0",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_friend_0_1",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "You like everyone."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_friend_0_2",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "Not everyone."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_friend_1_0",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_friend_1_1",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_new_0_0",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_new_0_1",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 26,
+			"body": "female",
+			"id": "SG_priya_devil",
+			"person": "priya",
+			"speaker": "PRIYA RAMAN",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_trouble_0_0",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_trouble_0_1",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_trouble_1_0",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_trouble_1_1",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_customer_0_0",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_customer_0_1",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Good customer?"
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_customer_0_2",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_customer_1_0",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_customer_1_1",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_haggler_0_0",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_haggler_0_1",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Did it work?"
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_haggler_0_2",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_helped_0_0",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_helped_0_1",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_helped_1_0",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_helped_1_1",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_friend_0_0",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_friend_0_1",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "You like everyone."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_friend_0_2",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Not everyone."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_friend_1_0",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_friend_1_1",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_new_0_0",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_new_0_1",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 58,
+			"body": "male",
+			"id": "SG_theo_devil",
+			"person": "theo",
+			"speaker": "THEO BRANDT",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_trouble_0_0",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_trouble_0_1",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_trouble_1_0",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_trouble_1_1",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_customer_0_0",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_customer_0_1",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "Good customer?"
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_customer_0_2",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_customer_1_0",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_customer_1_1",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_haggler_0_0",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_haggler_0_1",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "Did it work?"
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_haggler_0_2",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_helped_0_0",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_helped_0_1",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_helped_1_0",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_helped_1_1",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_friend_0_0",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_friend_0_1",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "You like everyone."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_friend_0_2",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "Not everyone."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_friend_1_0",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_friend_1_1",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_new_0_0",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_new_0_1",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 19,
+			"body": "male",
+			"id": "SG_jonah_devil",
+			"person": "jonah",
+			"speaker": "JONAH PRICE",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_trouble_0_0",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_trouble_0_1",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_trouble_1_0",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_trouble_1_1",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_customer_0_0",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_customer_0_1",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "Good customer?"
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_customer_0_2",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_customer_1_0",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_customer_1_1",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_haggler_0_0",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_haggler_0_1",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "Did it work?"
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_haggler_0_2",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_helped_0_0",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_helped_0_1",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_helped_1_0",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_helped_1_1",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_friend_0_0",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_friend_0_1",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "You like everyone."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_friend_0_2",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "Not everyone."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_friend_1_0",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_friend_1_1",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_new_0_0",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_new_0_1",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 29,
+			"body": "female",
+			"id": "SG_dana_devil",
+			"person": "dana",
+			"speaker": "OFFICER DANA KIM",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_trouble_0_0",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_trouble_0_1",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_trouble_1_0",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_trouble_1_1",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_customer_0_0",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_customer_0_1",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "Good customer?"
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_customer_0_2",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_customer_1_0",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_customer_1_1",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_haggler_0_0",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_haggler_0_1",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "Did it work?"
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_haggler_0_2",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_helped_0_0",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_helped_0_1",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_helped_1_0",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_helped_1_1",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_friend_0_0",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_friend_0_1",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "You like everyone."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_friend_0_2",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "Not everyone."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_friend_1_0",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_friend_1_1",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_new_0_0",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_new_0_1",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 45,
+			"body": "male",
+			"id": "SG_luis_devil",
+			"person": "luis",
+			"speaker": "OFFICER LUIS MORENO",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_trouble_0_0",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_trouble_0_1",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_trouble_1_0",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_trouble_1_1",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_customer_0_0",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_customer_0_1",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Good customer?"
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_customer_0_2",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_customer_1_0",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_customer_1_1",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_haggler_0_0",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_haggler_0_1",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Did it work?"
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_haggler_0_2",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_helped_0_0",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_helped_0_1",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_helped_1_0",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_helped_1_1",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_friend_0_0",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_friend_0_1",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "You like everyone."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_friend_0_2",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Not everyone."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_friend_1_0",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_friend_1_1",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_new_0_0",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_new_0_1",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 22,
+			"body": "female",
+			"id": "SG_jade_devil",
+			"person": "jade",
+			"speaker": "JADE WALKER",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_trouble_0_0",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_trouble_0_1",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_trouble_1_0",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_trouble_1_1",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_customer_0_0",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_customer_0_1",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Good customer?"
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_customer_0_2",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_customer_1_0",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_customer_1_1",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_haggler_0_0",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_haggler_0_1",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Did it work?"
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_haggler_0_2",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_helped_0_0",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_helped_0_1",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_helped_1_0",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_helped_1_1",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_friend_0_0",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_friend_0_1",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "You like everyone."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_friend_0_2",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Not everyone."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_friend_1_0",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_friend_1_1",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_new_0_0",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_new_0_1",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SG_mei_devil",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_trouble_0_0",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_trouble_0_1",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_trouble_1_0",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_trouble_1_1",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_customer_0_0",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_customer_0_1",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "Good customer?"
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_customer_0_2",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_customer_1_0",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_customer_1_1",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_haggler_0_0",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_haggler_0_1",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "Did it work?"
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_haggler_0_2",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_helped_0_0",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_helped_0_1",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_helped_1_0",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_helped_1_1",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_friend_0_0",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_friend_0_1",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "You like everyone."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_friend_0_2",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "Not everyone."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_friend_1_0",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_friend_1_1",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_new_0_0",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_new_0_1",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_nina_devil",
+			"person": "nina",
+			"speaker": "NINA PETROVA",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_trouble_0_0",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_trouble_0_1",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_trouble_1_0",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_trouble_1_1",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_customer_0_0",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_customer_0_1",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "Good customer?"
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_customer_0_2",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_customer_1_0",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_customer_1_1",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_haggler_0_0",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_haggler_0_1",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "Did it work?"
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_haggler_0_2",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_helped_0_0",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_helped_0_1",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_helped_1_0",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_helped_1_1",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_friend_0_0",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_friend_0_1",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "You like everyone."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_friend_0_2",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "Not everyone."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_friend_1_0",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_friend_1_1",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_new_0_0",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_new_0_1",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 38,
+			"body": "male",
+			"id": "SG_kofi_devil",
+			"person": "kofi",
+			"speaker": "KOFI MENSAH",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_trouble_0_0",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_trouble_0_1",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_trouble_1_0",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_trouble_1_1",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_customer_0_0",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_customer_0_1",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "Good customer?"
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_customer_0_2",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_customer_1_0",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_customer_1_1",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_haggler_0_0",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_haggler_0_1",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "Did it work?"
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_haggler_0_2",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_helped_0_0",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_helped_0_1",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_helped_1_0",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_helped_1_1",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_friend_0_0",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_friend_0_1",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "You like everyone."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_friend_0_2",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "Not everyone."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_friend_1_0",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_friend_1_1",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_new_0_0",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_new_0_1",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 50,
+			"body": "male",
+			"id": "SG_tony_devil",
+			"person": "tony",
+			"speaker": "BIG TONY RUSSO",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_trouble_0_0",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_trouble_0_1",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_trouble_1_0",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_trouble_1_1",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_customer_0_0",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_customer_0_1",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "Good customer?"
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_customer_0_2",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_customer_1_0",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_customer_1_1",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_haggler_0_0",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_haggler_0_1",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "Did it work?"
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_haggler_0_2",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_helped_0_0",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_helped_0_1",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_helped_1_0",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_helped_1_1",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_friend_0_0",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_friend_0_1",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "You like everyone."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_friend_0_2",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "Not everyone."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_friend_1_0",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_friend_1_1",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_new_0_0",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_new_0_1",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 27,
+			"body": "female",
+			"id": "SG_elena_devil",
+			"person": "elena",
+			"speaker": "ELENA CRUZ",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_trouble_0_0",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_trouble_0_1",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_trouble_1_0",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_trouble_1_1",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_customer_0_0",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_customer_0_1",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "Good customer?"
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_customer_0_2",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_customer_1_0",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_customer_1_1",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_haggler_0_0",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_haggler_0_1",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "Did it work?"
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_haggler_0_2",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_helped_0_0",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_helped_0_1",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_helped_1_0",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_helped_1_1",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_friend_0_0",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_friend_0_1",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "You like everyone."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_friend_0_2",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "Not everyone."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_friend_1_0",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_friend_1_1",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_new_0_0",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_new_0_1",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 52,
+			"body": "female",
+			"id": "SG_gloria_devil",
+			"person": "gloria",
+			"speaker": "GLORIA HAYNES",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_trouble_0_0",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_trouble_0_1",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_trouble_1_0",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_trouble_1_1",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_customer_0_0",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_customer_0_1",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "Good customer?"
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_customer_0_2",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_customer_1_0",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_customer_1_1",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_haggler_0_0",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_haggler_0_1",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "Did it work?"
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_haggler_0_2",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_helped_0_0",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_helped_0_1",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_helped_1_0",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_helped_1_1",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_friend_0_0",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_friend_0_1",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "You like everyone."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_friend_0_2",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "Not everyone."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_friend_1_0",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_friend_1_1",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_new_0_0",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_new_0_1",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 44,
+			"body": "female",
+			"id": "SG_vale_devil",
+			"person": "vale",
+			"speaker": "CAPTAIN ROURKE",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_trouble_0_0",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_trouble_0_1",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_trouble_1_0",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_trouble_1_1",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_customer_0_0",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_customer_0_1",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Good customer?"
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_customer_0_2",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_customer_1_0",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_customer_1_1",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_haggler_0_0",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_haggler_0_1",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Did it work?"
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_haggler_0_2",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_helped_0_0",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_helped_0_1",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_helped_1_0",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_helped_1_1",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_friend_0_0",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_friend_0_1",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "You like everyone."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_friend_0_2",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Not everyone."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_friend_1_0",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_friend_1_1",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_new_0_0",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_new_0_1",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 45,
+			"body": "female",
+			"id": "SG_lin_devil",
+			"person": "lin",
+			"speaker": "LIN YUE",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_trouble_0_0",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_trouble_0_1",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_trouble_1_0",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_trouble_1_1",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_customer_0_0",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_customer_0_1",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Good customer?"
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_customer_0_2",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_customer_1_0",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_customer_1_1",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_haggler_0_0",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_haggler_0_1",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Did it work?"
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_haggler_0_2",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_helped_0_0",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_helped_0_1",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_helped_1_0",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_helped_1_1",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_friend_0_0",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_friend_0_1",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "You like everyone."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_friend_0_2",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Not everyone."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_friend_1_0",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_friend_1_1",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_new_0_0",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_new_0_1",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SG_ivy_devil",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_trouble_0_0",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_trouble_0_1",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_trouble_1_0",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_trouble_1_1",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_customer_0_0",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_customer_0_1",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Good customer?"
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_customer_0_2",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_customer_1_0",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_customer_1_1",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_haggler_0_0",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_haggler_0_1",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Did it work?"
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_haggler_0_2",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_helped_0_0",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_helped_0_1",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_helped_1_0",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_helped_1_1",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_friend_0_0",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_friend_0_1",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "You like everyone."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_friend_0_2",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Not everyone."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_friend_1_0",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_friend_1_1",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_new_0_0",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_new_0_1",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 33,
+			"body": "male",
+			"id": "SG_dex_devil",
+			"person": "dex",
+			"speaker": "DEX OKORO",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_trouble_0_0",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_trouble_0_1",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_trouble_1_0",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_trouble_1_1",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_customer_0_0",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_customer_0_1",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "Good customer?"
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_customer_0_2",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_customer_1_0",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_customer_1_1",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_haggler_0_0",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_haggler_0_1",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "Did it work?"
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_haggler_0_2",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_helped_0_0",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_helped_0_1",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_helped_1_0",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_helped_1_1",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_friend_0_0",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_friend_0_1",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "You like everyone."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_friend_0_2",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "Not everyone."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_friend_1_0",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_friend_1_1",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_new_0_0",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_new_0_1",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 27,
+			"body": "male",
+			"id": "SG_kai_devil",
+			"person": "kai",
+			"speaker": "KAI TANAKA",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_trouble_0_0",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_trouble_0_1",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_trouble_1_0",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_trouble_1_1",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_customer_0_0",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_customer_0_1",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "Good customer?"
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_customer_0_2",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_customer_1_0",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_customer_1_1",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_haggler_0_0",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_haggler_0_1",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "Did it work?"
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_haggler_0_2",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_helped_0_0",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_helped_0_1",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_helped_1_0",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_helped_1_1",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_friend_0_0",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_friend_0_1",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "You like everyone."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_friend_0_2",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "Not everyone."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_friend_1_0",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_friend_1_1",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_new_0_0",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_new_0_1",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 30,
+			"body": "female",
+			"id": "SG_vex_devil",
+			"person": "vex",
+			"speaker": "VEX MORALES",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_trouble_0_0",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_trouble_0_1",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_trouble_1_0",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_trouble_1_1",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_customer_0_0",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_customer_0_1",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "Good customer?"
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_customer_0_2",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_customer_1_0",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_customer_1_1",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_haggler_0_0",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_haggler_0_1",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "Did it work?"
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_haggler_0_2",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_helped_0_0",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_helped_0_1",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_helped_1_0",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_helped_1_1",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_friend_0_0",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_friend_0_1",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "You like everyone."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_friend_0_2",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "Not everyone."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_friend_1_0",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_friend_1_1",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_new_0_0",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_new_0_1",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 24,
+			"body": "female",
+			"id": "SG_hana_devil",
+			"person": "hana",
+			"speaker": "HANA SATO",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_trouble_0_0",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_trouble_0_1",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_trouble_1_0",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_trouble_1_1",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_customer_0_0",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_customer_0_1",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "Good customer?"
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_customer_0_2",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_customer_1_0",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_customer_1_1",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_haggler_0_0",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_haggler_0_1",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "Did it work?"
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_haggler_0_2",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_helped_0_0",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_helped_0_1",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_helped_1_0",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_helped_1_1",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_friend_0_0",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_friend_0_1",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "You like everyone."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_friend_0_2",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "Not everyone."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_friend_1_0",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_friend_1_1",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_new_0_0",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_new_0_1",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 52,
+			"body": "male",
+			"id": "SG_silas_devil",
+			"person": "silas",
+			"speaker": "SILAS CRANE",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_trouble_0_0",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_trouble_0_1",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_trouble_1_0",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_trouble_1_1",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_customer_0_0",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_customer_0_1",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "Good customer?"
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_customer_0_2",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_customer_1_0",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_customer_1_1",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_haggler_0_0",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_haggler_0_1",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "Did it work?"
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_haggler_0_2",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_helped_0_0",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_helped_0_1",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_helped_1_0",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_helped_1_1",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_friend_0_0",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_friend_0_1",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "You like everyone."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_friend_0_2",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "Not everyone."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_friend_1_0",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_friend_1_1",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_new_0_0",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_new_0_1",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 36,
+			"body": "female",
+			"id": "SG_rhea_devil",
+			"person": "rhea",
+			"speaker": "OFFICER RHEA BANKS",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_trouble_0_0",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_trouble_0_1",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_trouble_1_0",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_trouble_1_1",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_customer_0_0",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_customer_0_1",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "Good customer?"
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_customer_0_2",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_customer_1_0",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_customer_1_1",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_haggler_0_0",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_haggler_0_1",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "Did it work?"
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_haggler_0_2",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_helped_0_0",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_helped_0_1",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_helped_1_0",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_helped_1_1",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_friend_0_0",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_friend_0_1",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "You like everyone."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_friend_0_2",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "Not everyone."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_friend_1_0",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_friend_1_1",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_new_0_0",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_new_0_1",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 41,
+			"body": "male",
+			"id": "SG_marco_devil",
+			"person": "marco",
+			"speaker": "OFFICER MARCO DIAZ",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_trouble_0_0",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_trouble_0_1",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_trouble_1_0",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_trouble_1_1",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_customer_0_0",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_customer_0_1",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "Good customer?"
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_customer_0_2",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_customer_1_0",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_customer_1_1",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_haggler_0_0",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_haggler_0_1",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "Did it work?"
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_haggler_0_2",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_helped_0_0",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_helped_0_1",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_helped_1_0",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_helped_1_1",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_friend_0_0",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_friend_0_1",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "You like everyone."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_friend_0_2",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "Not everyone."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_friend_1_0",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_friend_1_1",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_new_0_0",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_new_0_1",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 23,
+			"body": "male",
+			"id": "SG_benny_devil",
+			"person": "benny",
+			"speaker": "BENNY REYES",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_trouble_0_0",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_trouble_0_1",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_trouble_1_0",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_trouble_1_1",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_customer_0_0",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_customer_0_1",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "Good customer?"
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_customer_0_2",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_customer_1_0",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_customer_1_1",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_haggler_0_0",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_haggler_0_1",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "Did it work?"
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_haggler_0_2",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_helped_0_0",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_helped_0_1",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_helped_1_0",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_helped_1_1",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_friend_0_0",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_friend_0_1",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "You like everyone."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_friend_0_2",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "Not everyone."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_friend_1_0",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_friend_1_1",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_new_0_0",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_new_0_1",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 70,
+			"body": "male",
+			"id": "SG_moss_devil",
+			"person": "moss",
+			"speaker": "OLD MOSS",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_trouble_0_0",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "Did you hear about the shooting by the plaza? The Operator again."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_trouble_0_1",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "That one's going to get somebody hurt."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_trouble_1_0",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "The Operator had the police on the avenue yesterday."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_trouble_1_1",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "Can't say I'm surprised."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_customer_0_0",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "The Operator's been buying from me. Regular as clockwork."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_customer_0_1",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "Good customer?"
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_customer_0_2",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "Pays on time. That's all I ask."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_customer_1_0",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "You know the Operator? Bought half my stock this week."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_customer_1_1",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "Must be hungry work, whatever they do."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_haggler_0_0",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "The Operator tried to haggle me down. Me!"
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_haggler_0_1",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "Did it work?"
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_haggler_0_2",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "…Don't ask."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_helped_0_0",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "The Operator ran a delivery for me. Didn't even ask what was in it."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_helped_0_1",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "Huh. Decent of them."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_helped_1_0",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "I owe the Operator one, you know. Helped me out."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_helped_1_1",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "Then you'd better pay it back."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_friend_0_0",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "The Operator stopped by again. I like them."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_friend_0_1",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "You like everyone."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_friend_0_2",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "Not everyone."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_friend_1_0",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "If you see the Operator, tell them to come by."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_friend_1_1",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "You two are getting close, huh?"
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_new_0_0",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "Have you met the new Operator? Quiet type."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_new_0_1",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "Quiet's fine. Quiet doesn't break things."
+		},
+		{
+			"age": 19,
+			"body": "female",
+			"id": "SG_juno_devil",
+			"person": "juno",
+			"speaker": "JUNO PARK",
+			"text": "Oh — speak of the devil."
+		},
+		{
+			"age": 34,
+			"body": "female",
 			"id": "SW_rosa_0",
 			"person": "rosa",
 			"speaker": "ROSA DELGADO",

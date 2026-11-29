@@ -33,6 +33,18 @@ func _initialize() -> void:
 		for k in ["Cash first. What do you want?", "For you? I've got something under the counter today.", "Take a look — it's all fresh today.",
 				"Sold out — come back tomorrow, I restock first thing.", "We already shook on it. Fifteen off, today only.", "Asked and answered. Prices are on the board."]:
 			_add(lines, seen, "SH_%s_say_%d" % [id, k.length()], id, k)
+	# the people in a tie talk about you to each other (either side of any exchange), and "speak of the devil"
+	var tied := {}
+	for t in Life.TIES:
+		tied[String(t[0])] = true
+		tied[String(t[1])] = true
+	for pid in tied:
+		for topic in Life.GOSSIP:
+			var exs: Array = Life.GOSSIP[topic]
+			for e in exs.size():
+				for i in (exs[e] as Array).size():
+					_add(lines, seen, "SG_%s_%s_%d_%d" % [pid, topic, e, i], pid, String(exs[e][i][1]))
+		_add(lines, seen, "SG_%s_devil" % pid, pid, Life.SPEAK_OF)
 	# everyone on the streets: their rain lines and their packing-up line, in their own voice
 	for p in People.PEOPLE + People.NEON:
 		var pid := String(p.id)
