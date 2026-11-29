@@ -41,7 +41,7 @@ static func parts(p: Dictionary, extra := {}) -> Array:
 		army = int(load("res://scripts/military/army.gd").rank(p)) if load("res://scripts/military/army.gd").enlisted(p) else 0
 	var trophies := int(extra.get("triumph_score", -1))
 	if trophies < 0:
-		trophies = int(load("res://scripts/progress/triumphs.gd").score(p))
+		trophies = int(load("res://scripts/progress/triumphs.gd").score(p)) if ResourceLoader.exists("res://scripts/progress/triumphs.gd") else 0
 	var out: Array = [
 		["LEVEL", lv * 15], ["STORY MISSIONS", story * 20], ["SIDE JOBS", side * 25], ["BOSSES", bosses * 40],
 		["RAIDS", raids * 150], ["STREET REPUTATION", rep / 5], ["KILLBOX LEAGUE", rp / 10], ["TRIUMPHS", trophies / 2],
