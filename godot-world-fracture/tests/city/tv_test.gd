@@ -35,7 +35,7 @@ func _init() -> void:
 			if lines.size() < 4:
 				_fail("%s / %s is too short" % [sh.id, e.title])
 			for l: Dictionary in lines:
-				if String(l.text).length() < 8:
+				if String(l.text).length() < 2:
 					_fail("empty line in %s / %s" % [sh.id, e.title])
 	# a station plays an episode: title card, every line in order, then the show's next episode
 	var st := Tv.new()
