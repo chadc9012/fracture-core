@@ -74,8 +74,6 @@ var _regions_box: Control
 var _legend: Control
 var _route := PackedVector2Array()
 var _route_key := ""
-var _flights: Array = []      # [{from: Vector2 map, dir: Vector2, name, code}]
-var _t := 0.0
 const WP_COL := Color(0.95, 0.3, 0.85)
 const Waypoint := preload("res://scripts/nav/waypoint.gd")
 
@@ -247,16 +245,9 @@ func show_map(id: String) -> void:
 	for ch in _chips.get_children():
 		ch.add_theme_color_override("font_color", Data.GOLD if ch.get_meta("id") == id else Data.TEXT)
 	_build_filters()
-	_flights = _air_routes()
 	_route_key = ""
 	_sub_line()
 	_redraw()
-
-func _process(dt: float) -> void:
-	# the planes along the air routes move
-	if not _flights.is_empty() and visible:
-		_t += dt
-		_vec.queue_redraw()
 
 func _sub_line() -> void:
 	var w := Waypoint.get_waypoint()
@@ -264,38 +255,6 @@ func _sub_line() -> void:
 		_sub.text = "%s · ◆ %s" % [m.sub, String(w.get("name", "")) if String(w.get("name", "")) != "" else "waypoint set"]
 	else:
 		_sub.text = m.sub
-
-## the air routes from this region (the planet's routes, generated/planet.json): one line per destination out of the
-## region's airport, leaving the way the destination lies on the globe
-func _air_routes() -> Array:
-	var out: Array = []
-	var here: Dictionary = {}
-	for c in Data.continents():
-		if map_id in c.get("maps", []):
-			here = c
-	if here.is_empty():
-		return out
-	var port: Variant = null
-	for p in m.pois:
-		if String(p.cat) in ["airport", "terminal"] or String(p.id).contains("airport"):
-			port = Vector2(float(p.x), float(p.z))
-			break
-	if port == null:
-		return out
-	for r in Data.planet.get("routes", []):
-		var other := ""
-		if String(r[0]) == String(here.id):
-			other = String(r[1])
-		elif String(r[1]) == String(here.id):
-			other = String(r[0])
-		if other == "":
-			continue
-		var c2: Dictionary = Data.continent(other)
-		if c2.is_empty():
-			continue
-		var dir := Vector2(wrapf(float(c2.lon) - float(here.lon), -180.0, 180.0), -(float(c2.lat) - float(here.lat))).normalized()
-		out.append({ "from": port, "dir": dir, "name": String(c2.name) })
-	return out
 
 ## open filling the screen (a portrait phone would otherwise show water above and below the square map)
 func _fit() -> void:
@@ -439,7 +398,7 @@ func _draw_vectors() -> void:
 		match r[3]:
 			"hazard":
 				_vec.draw_circle(c, rad, Color("#d93025", 0.1))
-				_dashed_arc(c, rad, Color("#d93025", 0.75))
+				_vec.draw_arc(c, rad, 0, TAU, 48, Color("#d93025", 0.75), 1.5, true)
 			"arena":
 				_vec.draw_circle(c, rad, Color("#e8d6b8"))
 				_vec.draw_arc(c, rad, 0, TAU, 48, Color("#a07444"), 2.0, true)
@@ -447,7 +406,7 @@ func _draw_vectors() -> void:
 				_vec.draw_circle(c, maxf(3.0, rad), Color("#e2e6ea"))
 				_vec.draw_arc(c, maxf(3.0, rad), 0, TAU, 32, Color("#8f969d"), 1.5, true)
 			"fence":
-				_dashed_arc(c, rad, Color("#8d6e63"))
+				_vec.draw_arc(c, rad, 0, TAU, 48, Color("#8d6e63"), 1.2, true)
 			"dome":
 				_vec.draw_circle(c, rad, Color("#c9ecf5", 0.85))
 				_vec.draw_arc(c, rad, 0, TAU, 48, Color("#5fb4cc"), 1.5, true)
@@ -469,7 +428,8 @@ func _draw_vectors() -> void:
 			var casing := Color(r.color) if r.color != "" else Color(st[1])
 			if layer == "casing":
 				if style == "dash" or style == "dot":
-					_dashed_poly(pts, casing, clampf(w, 1.2, 4.0), 6.0 if style == "dash" else 2.0, 5.0 if style == "dash" else 7.0)
+					# thin solid lines, never dashes (owner, Nov 29: "remove dotted lines from map")
+					_vec.draw_polyline(pts, casing, clampf(w, 1.2, 4.0) * (0.6 if style == "dot" else 0.8), true)
 				elif not sat or r.color != "":
 					_vec.draw_polyline(pts, Color("#10151a") if not sat and r.color == "" else casing, w + 2.0, true)
 			elif style != "dash" and style != "dot":
@@ -480,7 +440,7 @@ func _draw_vectors() -> void:
 					fill = Color("#f2c94c") if r.cls == "highway" else (Color("#b48a5a") if r.cls == "boardwalk" else (Color("#55595e") if r.cls == "runway" else Color("#d9d4c8")))
 					fill.a = 0.85
 				if style == "rail":
-					_dashed_poly(pts, Color.WHITE, maxf(1.0, w * 0.45), 8.0, 6.0)
+					_vec.draw_polyline(pts, Color(1, 1, 1, 0.75), maxf(1.0, w * 0.35), true)
 				else:
 					_vec.draw_polyline(pts, fill, w if not sat else maxf(1.2, w * 0.7), true)
 	# buildings
@@ -583,46 +543,9 @@ func _draw_vectors() -> void:
 	_vec.draw_line(Vector2(18, y), Vector2(18 + step * k, y), Color(0.8, 0.85, 0.9), 2.0)
 	_vec.draw_string(_font, Vector2(18, y - 4), ("%d km" % int(step / 1000)) if step >= 1000 else ("%d m" % int(step)), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.8, 0.85, 0.9))
 
-## the navigation layer: the air routes out of the airport, the route to the waypoint, the waypoint, you
+## the navigation layer: the route to the waypoint, the waypoint, you
 func _draw_nav(k: float) -> void:
 	var sz := _area.size
-	var taken: Array = []
-	# air routes: a dashed arc from the airport to the map's edge the destination's way, a plane gliding along it
-	for f in _flights:
-		var a := w2s((f.from as Vector2).x, (f.from as Vector2).y)
-		var dir: Vector2 = f.dir
-		var L := sz.length()
-		var b := a + dir * L
-		var side := Vector2(-dir.y, dir.x)
-		var pts := PackedVector2Array()
-		for i in 25:
-			var t := float(i) / 24.0
-			pts.append(a.lerp(b, t) + side * sin(t * PI) * L * 0.08)
-		var fc := Color(0.55, 0.85, 1.0, 0.75)
-		_dashed_poly(pts, fc, 2.0, 10.0, 7.0)
-		var tt := fmod(_t * 0.08 + float(_flights.find(f)) * 0.17, 1.0)
-		var pi := int(tt * 23.0)
-		var pp := pts[pi].lerp(pts[pi + 1], tt * 23.0 - pi)
-		var ang := (pts[pi + 1] - pts[pi]).angle()
-		_vec.draw_set_transform(pp, ang + PI / 2.0, Vector2.ONE)
-		_vec.draw_string(_font, Vector2(-7, 6), "✈", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.75, 0.92, 1.0))
-		_vec.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-		# the destination's name where the line leaves the screen
-		var edge := pts[0]
-		for q in pts:
-			if Rect2(Vector2(10, 10), sz - Vector2(20, 20)).has_point(q):
-				edge = q
-		var txt := "✈ " + String(f.name)
-		var ts := _font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 12)
-		var lp := (edge - dir * 26.0 - Vector2(ts.x / 2.0, 0)).clamp(Vector2(6, 16), sz - Vector2(ts.x + 6, 6))
-		for tries in 8:
-			var rr := Rect2(lp - Vector2(0, 13), ts + Vector2(0, 2))
-			if not taken.any(func(q): return (q as Rect2).intersects(rr)):
-				break
-			lp.y += 15.0 if lp.y < sz.y - 40.0 else -15.0
-		taken.append(Rect2(lp - Vector2(0, 13), ts + Vector2(0, 2)))
-		_vec.draw_string_outline(_font, lp, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0.02, 0.04, 0.07))
-		_vec.draw_string(_font, lp, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.65, 0.88, 1.0))
 	var w := Waypoint.get_waypoint()
 	var here := Waypoint.get_here()
 	var has_w := String(w.get("map", "")) == map_id
@@ -653,23 +576,6 @@ func _draw_nav(k: float) -> void:
 		_vec.draw_colored_polygon(tri, Color.WHITE)
 		tri.append(tri[0])
 		_vec.draw_polyline(tri, Color(0, 0, 0, 0.8), 1.5, true)
-
-func _dashed_poly(pts: PackedVector2Array, col: Color, w: float, dash: float, gap: float) -> void:
-	for i in pts.size() - 1:
-		var a := pts[i]
-		var b := pts[i + 1]
-		var L := a.distance_to(b)
-		var t := 0.0
-		while t < L:
-			var e := minf(L, t + dash)
-			_vec.draw_line(a.lerp(b, t / L), a.lerp(b, e / L), col, w, true)
-			t += dash + gap
-
-func _dashed_arc(c: Vector2, r: float, col: Color) -> void:
-	var n := int(clampf(r * 0.6, 16, 160))
-	for i in n:
-		if i % 2 == 0:
-			_vec.draw_arc(c, r, TAU * i / n, TAU * (i + 1) / n, 3, col, 1.5, true)
 
 # ---------------- input ----------------
 
