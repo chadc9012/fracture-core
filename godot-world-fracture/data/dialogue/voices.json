@@ -36350,6 +36350,670 @@
 ""
 ]
 },
+"SH_tasha_nitro_soda": {
+"speaker": "TASHA GREENE",
+"text": "Blue raspberry. Your tongue'll match the neon.",
+"dur": 2.79,
+"variants": [
+""
+]
+},
+"SH_tasha_patch_roll": {
+"speaker": "TASHA GREENE",
+"text": "Same stuff I wrap the bumpers in. It'll stop a round or two.",
+"dur": 4.04,
+"variants": [
+""
+]
+},
+"SH_tasha_pit_lunch": {
+"speaker": "TASHA GREENE",
+"text": "I made two. Don't tell Benny there was a second one.",
+"dur": 2.98,
+"variants": [
+""
+]
+},
+"SH_tasha_haggle_yes": {
+"speaker": "TASHA GREENE",
+"text": "Ha! You're good at this. Fifteen off!",
+"dur": 2.72,
+"variants": [
+""
+]
+},
+"SH_tasha_haggle_no": {
+"speaker": "TASHA GREENE",
+"text": "Nice try! Prices are prices.",
+"dur": 2.42,
+"variants": [
+""
+]
+},
+"SH_tasha_outfit": {
+"speaker": "TASHA GREENE",
+"text": "Good pick. That one's going to look sharp on you.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"SH_tasha_say_29": {
+"speaker": "TASHA GREENE",
+"text": "Cash first. What do you want?",
+"dur": 2.02,
+"variants": [
+""
+]
+},
+"SH_tasha_say_52": {
+"speaker": "TASHA GREENE",
+"text": "For you? I've got something under the counter today.",
+"dur": 2.91,
+"variants": [
+""
+]
+},
+"SH_tasha_say_35": {
+"speaker": "TASHA GREENE",
+"text": "Take a look — it's all fresh today.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"SH_tasha_say_53": {
+"speaker": "TASHA GREENE",
+"text": "Sold out — come back tomorrow, I restock first thing.",
+"dur": 3.33,
+"variants": [
+""
+]
+},
+"SH_tasha_say_48": {
+"speaker": "TASHA GREENE",
+"text": "We already shook on it. Fifteen off, today only.",
+"dur": 3.28,
+"variants": [
+""
+]
+},
+"SH_tasha_say_44": {
+"speaker": "TASHA GREENE",
+"text": "Asked and answered. Prices are on the board.",
+"dur": 2.59,
+"variants": [
+""
+]
+},
+"SH_mei_sports_drink": {
+"speaker": "MEI LIN",
+"text": "Electrolytes! The scoreboard says you need them.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"SH_mei_protein_bar": {
+"speaker": "MEI LIN",
+"text": "Chocolate peanut. It's the good one.",
+"dur": 1.96,
+"variants": [
+""
+]
+},
+"SH_mei_team_shake": {
+"speaker": "MEI LIN",
+"text": "The players get these. You didn't get it from me!",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"SH_mei_haggle_yes": {
+"speaker": "MEI LIN",
+"text": "Ha! You're good at this. Fifteen off!",
+"dur": 2.28,
+"variants": [
+""
+]
+},
+"SH_mei_haggle_no": {
+"speaker": "MEI LIN",
+"text": "Nice try! Prices are prices.",
+"dur": 2.28,
+"variants": [
+""
+]
+},
+"SH_mei_outfit": {
+"speaker": "MEI LIN",
+"text": "Good pick. That one's going to look sharp on you.",
+"dur": 2.45,
+"variants": [
+""
+]
+},
+"SH_mei_say_29": {
+"speaker": "MEI LIN",
+"text": "Cash first. What do you want?",
+"dur": 1.78,
+"variants": [
+""
+]
+},
+"SH_mei_say_52": {
+"speaker": "MEI LIN",
+"text": "For you? I've got something under the counter today.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"SH_mei_say_35": {
+"speaker": "MEI LIN",
+"text": "Take a look — it's all fresh today.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"SH_mei_say_53": {
+"speaker": "MEI LIN",
+"text": "Sold out — come back tomorrow, I restock first thing.",
+"dur": 3.19,
+"variants": [
+""
+]
+},
+"SH_mei_say_48": {
+"speaker": "MEI LIN",
+"text": "We already shook on it. Fifteen off, today only.",
+"dur": 2.83,
+"variants": [
+""
+]
+},
+"SH_mei_say_44": {
+"speaker": "MEI LIN",
+"text": "Asked and answered. Prices are on the board.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"SH_ivy_energy_can": {
+"speaker": "IVY CHEN",
+"text": "Cherry Overload. Nobody's ever finished two.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"SH_ivy_nachos": {
+"speaker": "IVY CHEN",
+"text": "Extra cheese. Wipe your fingers before you touch my machines.",
+"dur": 3.93,
+"variants": [
+""
+]
+},
+"SH_ivy_haggle_yes": {
+"speaker": "IVY CHEN",
+"text": "Ha! You're good at this. Fifteen off!",
+"dur": 2.81,
+"variants": [
+""
+]
+},
+"SH_ivy_haggle_no": {
+"speaker": "IVY CHEN",
+"text": "Nice try! Prices are prices.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"SH_ivy_outfit": {
+"speaker": "IVY CHEN",
+"text": "Good pick. That one's going to look sharp on you.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"SH_ivy_say_29": {
+"speaker": "IVY CHEN",
+"text": "Cash first. What do you want?",
+"dur": 1.94,
+"variants": [
+""
+]
+},
+"SH_ivy_say_52": {
+"speaker": "IVY CHEN",
+"text": "For you? I've got something under the counter today.",
+"dur": 2.79,
+"variants": [
+""
+]
+},
+"SH_ivy_say_35": {
+"speaker": "IVY CHEN",
+"text": "Take a look — it's all fresh today.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"SH_ivy_say_53": {
+"speaker": "IVY CHEN",
+"text": "Sold out — come back tomorrow, I restock first thing.",
+"dur": 3.15,
+"variants": [
+""
+]
+},
+"SH_ivy_say_48": {
+"speaker": "IVY CHEN",
+"text": "We already shook on it. Fifteen off, today only.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"SH_ivy_say_44": {
+"speaker": "IVY CHEN",
+"text": "Asked and answered. Prices are on the board.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"SH_zahra_dates": {
+"speaker": "ZAHRA HADDAD",
+"text": "From my cousin's grove. Sweeter than anything in the city.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"SH_zahra_mint_tea": {
+"speaker": "ZAHRA HADDAD",
+"text": "Hot tea in the desert cools you down. Trust me.",
+"dur": 3.24,
+"variants": [
+""
+]
+},
+"SH_zahra_spiced_lamb": {
+"speaker": "ZAHRA HADDAD",
+"text": "My mother's spice mix. Don't ask, she won't tell me either.",
+"dur": 3.9,
+"variants": [
+""
+]
+},
+"SH_zahra_saffron_cake": {
+"speaker": "ZAHRA HADDAD",
+"text": "One a day, for friends. Today, that's you.",
+"dur": 2.6,
+"variants": [
+""
+]
+},
+"SH_zahra_haggle_yes": {
+"speaker": "ZAHRA HADDAD",
+"text": "You remind me of my cousin. Fine, fine — fifteen off today.",
+"dur": 3.85,
+"variants": [
+""
+]
+},
+"SH_zahra_haggle_no": {
+"speaker": "ZAHRA HADDAD",
+"text": "If I gave everyone a discount I'd be eating my own stock.",
+"dur": 4.15,
+"variants": [
+""
+]
+},
+"SH_zahra_outfit": {
+"speaker": "ZAHRA HADDAD",
+"text": "Good pick. That one's going to look sharp on you.",
+"dur": 2.6,
+"variants": [
+""
+]
+},
+"SH_zahra_say_29": {
+"speaker": "ZAHRA HADDAD",
+"text": "Cash first. What do you want?",
+"dur": 1.91,
+"variants": [
+""
+]
+},
+"SH_zahra_say_52": {
+"speaker": "ZAHRA HADDAD",
+"text": "For you? I've got something under the counter today.",
+"dur": 2.77,
+"variants": [
+""
+]
+},
+"SH_zahra_say_35": {
+"speaker": "ZAHRA HADDAD",
+"text": "Take a look — it's all fresh today.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"SH_zahra_say_53": {
+"speaker": "ZAHRA HADDAD",
+"text": "Sold out — come back tomorrow, I restock first thing.",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"SH_zahra_say_48": {
+"speaker": "ZAHRA HADDAD",
+"text": "We already shook on it. Fifteen off, today only.",
+"dur": 2.98,
+"variants": [
+""
+]
+},
+"SH_zahra_say_44": {
+"speaker": "ZAHRA HADDAD",
+"text": "Asked and answered. Prices are on the board.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"SH_kiri_rations": {
+"speaker": "KIRI TANE",
+"text": "Military surplus. Tastes like cardboard, keeps you going.",
+"dur": 3.8,
+"variants": [
+""
+]
+},
+"SH_kiri_ceramic_plate": {
+"speaker": "KIRI TANE",
+"text": "Fell off a supply drop. Probably.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"SH_kiri_haggle_yes": {
+"speaker": "KIRI TANE",
+"text": "Somebody taught you well. Fifteen off.",
+"dur": 2.47,
+"variants": [
+""
+]
+},
+"SH_kiri_haggle_no": {
+"speaker": "KIRI TANE",
+"text": "Everyone's a negotiator. No.",
+"dur": 2.39,
+"variants": [
+""
+]
+},
+"SH_kiri_outfit": {
+"speaker": "KIRI TANE",
+"text": "Good pick. That one's going to look sharp on you.",
+"dur": 2.75,
+"variants": [
+""
+]
+},
+"SH_kiri_say_29": {
+"speaker": "KIRI TANE",
+"text": "Cash first. What do you want?",
+"dur": 1.66,
+"variants": [
+""
+]
+},
+"SH_kiri_say_52": {
+"speaker": "KIRI TANE",
+"text": "For you? I've got something under the counter today.",
+"dur": 2.7,
+"variants": [
+""
+]
+},
+"SH_kiri_say_35": {
+"speaker": "KIRI TANE",
+"text": "Take a look — it's all fresh today.",
+"dur": 2.26,
+"variants": [
+""
+]
+},
+"SH_kiri_say_53": {
+"speaker": "KIRI TANE",
+"text": "Sold out — come back tomorrow, I restock first thing.",
+"dur": 3.26,
+"variants": [
+""
+]
+},
+"SH_kiri_say_48": {
+"speaker": "KIRI TANE",
+"text": "We already shook on it. Fifteen off, today only.",
+"dur": 2.89,
+"variants": [
+""
+]
+},
+"SH_kiri_say_44": {
+"speaker": "KIRI TANE",
+"text": "Asked and answered. Prices are on the board.",
+"dur": 2.6,
+"variants": [
+""
+]
+},
+"SH_leilani_coconut": {
+"speaker": "LEILANI KAHALE",
+"text": "Straw's paper. We look after the reef here.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"SH_leilani_poke": {
+"speaker": "LEILANI KAHALE",
+"text": "Caught this morning, by Sol, out past the point.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"SH_leilani_sunset_plate": {
+"speaker": "LEILANI KAHALE",
+"text": "For guests who come back. Watch the sun go down while you eat it.",
+"dur": 3.49,
+"variants": [
+""
+]
+},
+"SH_leilani_haggle_yes": {
+"speaker": "LEILANI KAHALE",
+"text": "Ha! You're good at this. Fifteen off!",
+"dur": 2.55,
+"variants": [
+""
+]
+},
+"SH_leilani_haggle_no": {
+"speaker": "LEILANI KAHALE",
+"text": "Nice try! Prices are prices.",
+"dur": 2.55,
+"variants": [
+""
+]
+},
+"SH_leilani_outfit": {
+"speaker": "LEILANI KAHALE",
+"text": "Good pick. That one's going to look sharp on you.",
+"dur": 2.6,
+"variants": [
+""
+]
+},
+"SH_leilani_say_29": {
+"speaker": "LEILANI KAHALE",
+"text": "Cash first. What do you want?",
+"dur": 1.91,
+"variants": [
+""
+]
+},
+"SH_leilani_say_52": {
+"speaker": "LEILANI KAHALE",
+"text": "For you? I've got something under the counter today.",
+"dur": 2.77,
+"variants": [
+""
+]
+},
+"SH_leilani_say_35": {
+"speaker": "LEILANI KAHALE",
+"text": "Take a look — it's all fresh today.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"SH_leilani_say_53": {
+"speaker": "LEILANI KAHALE",
+"text": "Sold out — come back tomorrow, I restock first thing.",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"SH_leilani_say_48": {
+"speaker": "LEILANI KAHALE",
+"text": "We already shook on it. Fifteen off, today only.",
+"dur": 2.98,
+"variants": [
+""
+]
+},
+"SH_leilani_say_44": {
+"speaker": "LEILANI KAHALE",
+"text": "Asked and answered. Prices are on the board.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"SH_brann_trail_mix": {
+"speaker": "BRANN HALE",
+"text": "Nuts, raisins, and a lot of chocolate. Don't tell the hikers.",
+"dur": 3.64,
+"variants": [
+""
+]
+},
+"SH_brann_thermos": {
+"speaker": "BRANN HALE",
+"text": "It's strong. It has to be, up there.",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"SH_brann_climbing_plate": {
+"speaker": "BRANN HALE",
+"text": "Made for rockfall. Works on bullets, I'm told.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"SH_brann_haggle_yes": {
+"speaker": "BRANN HALE",
+"text": "…Fifteen off. Don't make it a habit.",
+"dur": 1.81,
+"variants": [
+""
+]
+},
+"SH_brann_haggle_no": {
+"speaker": "BRANN HALE",
+"text": "No.",
+"dur": 0.5,
+"variants": [
+""
+]
+},
+"SH_brann_outfit": {
+"speaker": "BRANN HALE",
+"text": "Good pick. That one's going to look sharp on you.",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"SH_brann_say_29": {
+"speaker": "BRANN HALE",
+"text": "Cash first. What do you want?",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"SH_brann_say_52": {
+"speaker": "BRANN HALE",
+"text": "For you? I've got something under the counter today.",
+"dur": 2.45,
+"variants": [
+""
+]
+},
+"SH_brann_say_35": {
+"speaker": "BRANN HALE",
+"text": "Take a look — it's all fresh today.",
+"dur": 1.81,
+"variants": [
+""
+]
+},
+"SH_brann_say_53": {
+"speaker": "BRANN HALE",
+"text": "Sold out — come back tomorrow, I restock first thing.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"SH_brann_say_48": {
+"speaker": "BRANN HALE",
+"text": "We already shook on it. Fifteen off, today only.",
+"dur": 2.96,
+"variants": [
+""
+]
+},
+"SH_brann_say_44": {
+"speaker": "BRANN HALE",
+"text": "Asked and answered. Prices are on the board.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
 "SH_dex_stim": {
 "speaker": "DEX OKORO",
 "text": "Legal-ish. Don't take two.",
@@ -41810,6 +42474,89 @@
 "LIN YUE|Sold out — come back tomorrow, I restock first thing.": "SH_lin_say_53",
 "LIN YUE|We already shook on it. Fifteen off, today only.": "SH_lin_say_48",
 "LIN YUE|Asked and answered. Prices are on the board.": "SH_lin_say_44",
+"TASHA GREENE|Blue raspberry. Your tongue'll match the neon.": "SH_tasha_nitro_soda",
+"TASHA GREENE|Same stuff I wrap the bumpers in. It'll stop a round or two.": "SH_tasha_patch_roll",
+"TASHA GREENE|I made two. Don't tell Benny there was a second one.": "SH_tasha_pit_lunch",
+"TASHA GREENE|Ha! You're good at this. Fifteen off!": "SH_tasha_haggle_yes",
+"TASHA GREENE|Nice try! Prices are prices.": "SH_tasha_haggle_no",
+"TASHA GREENE|Good pick. That one's going to look sharp on you.": "SH_tasha_outfit",
+"TASHA GREENE|Cash first. What do you want?": "SH_tasha_say_29",
+"TASHA GREENE|For you? I've got something under the counter today.": "SH_tasha_say_52",
+"TASHA GREENE|Take a look — it's all fresh today.": "SH_tasha_say_35",
+"TASHA GREENE|Sold out — come back tomorrow, I restock first thing.": "SH_tasha_say_53",
+"TASHA GREENE|We already shook on it. Fifteen off, today only.": "SH_tasha_say_48",
+"TASHA GREENE|Asked and answered. Prices are on the board.": "SH_tasha_say_44",
+"MEI LIN|Electrolytes! The scoreboard says you need them.": "SH_mei_sports_drink",
+"MEI LIN|Chocolate peanut. It's the good one.": "SH_mei_protein_bar",
+"MEI LIN|The players get these. You didn't get it from me!": "SH_mei_team_shake",
+"MEI LIN|Ha! You're good at this. Fifteen off!": "SH_mei_haggle_yes",
+"MEI LIN|Nice try! Prices are prices.": "SH_mei_haggle_no",
+"MEI LIN|Good pick. That one's going to look sharp on you.": "SH_mei_outfit",
+"MEI LIN|Cash first. What do you want?": "SH_mei_say_29",
+"MEI LIN|For you? I've got something under the counter today.": "SH_mei_say_52",
+"MEI LIN|Take a look — it's all fresh today.": "SH_mei_say_35",
+"MEI LIN|Sold out — come back tomorrow, I restock first thing.": "SH_mei_say_53",
+"MEI LIN|We already shook on it. Fifteen off, today only.": "SH_mei_say_48",
+"MEI LIN|Asked and answered. Prices are on the board.": "SH_mei_say_44",
+"IVY CHEN|Cherry Overload. Nobody's ever finished two.": "SH_ivy_energy_can",
+"IVY CHEN|Extra cheese. Wipe your fingers before you touch my machines.": "SH_ivy_nachos",
+"IVY CHEN|Ha! You're good at this. Fifteen off!": "SH_ivy_haggle_yes",
+"IVY CHEN|Nice try! Prices are prices.": "SH_ivy_haggle_no",
+"IVY CHEN|Good pick. That one's going to look sharp on you.": "SH_ivy_outfit",
+"IVY CHEN|Cash first. What do you want?": "SH_ivy_say_29",
+"IVY CHEN|For you? I've got something under the counter today.": "SH_ivy_say_52",
+"IVY CHEN|Take a look — it's all fresh today.": "SH_ivy_say_35",
+"IVY CHEN|Sold out — come back tomorrow, I restock first thing.": "SH_ivy_say_53",
+"IVY CHEN|We already shook on it. Fifteen off, today only.": "SH_ivy_say_48",
+"IVY CHEN|Asked and answered. Prices are on the board.": "SH_ivy_say_44",
+"ZAHRA HADDAD|From my cousin's grove. Sweeter than anything in the city.": "SH_zahra_dates",
+"ZAHRA HADDAD|Hot tea in the desert cools you down. Trust me.": "SH_zahra_mint_tea",
+"ZAHRA HADDAD|My mother's spice mix. Don't ask, she won't tell me either.": "SH_zahra_spiced_lamb",
+"ZAHRA HADDAD|One a day, for friends. Today, that's you.": "SH_zahra_saffron_cake",
+"ZAHRA HADDAD|You remind me of my cousin. Fine, fine — fifteen off today.": "SH_zahra_haggle_yes",
+"ZAHRA HADDAD|If I gave everyone a discount I'd be eating my own stock.": "SH_zahra_haggle_no",
+"ZAHRA HADDAD|Good pick. That one's going to look sharp on you.": "SH_zahra_outfit",
+"ZAHRA HADDAD|Cash first. What do you want?": "SH_zahra_say_29",
+"ZAHRA HADDAD|For you? I've got something under the counter today.": "SH_zahra_say_52",
+"ZAHRA HADDAD|Take a look — it's all fresh today.": "SH_zahra_say_35",
+"ZAHRA HADDAD|Sold out — come back tomorrow, I restock first thing.": "SH_zahra_say_53",
+"ZAHRA HADDAD|We already shook on it. Fifteen off, today only.": "SH_zahra_say_48",
+"ZAHRA HADDAD|Asked and answered. Prices are on the board.": "SH_zahra_say_44",
+"KIRI TANE|Military surplus. Tastes like cardboard, keeps you going.": "SH_kiri_rations",
+"KIRI TANE|Fell off a supply drop. Probably.": "SH_kiri_ceramic_plate",
+"KIRI TANE|Somebody taught you well. Fifteen off.": "SH_kiri_haggle_yes",
+"KIRI TANE|Everyone's a negotiator. No.": "SH_kiri_haggle_no",
+"KIRI TANE|Good pick. That one's going to look sharp on you.": "SH_kiri_outfit",
+"KIRI TANE|Cash first. What do you want?": "SH_kiri_say_29",
+"KIRI TANE|For you? I've got something under the counter today.": "SH_kiri_say_52",
+"KIRI TANE|Take a look — it's all fresh today.": "SH_kiri_say_35",
+"KIRI TANE|Sold out — come back tomorrow, I restock first thing.": "SH_kiri_say_53",
+"KIRI TANE|We already shook on it. Fifteen off, today only.": "SH_kiri_say_48",
+"KIRI TANE|Asked and answered. Prices are on the board.": "SH_kiri_say_44",
+"LEILANI KAHALE|Straw's paper. We look after the reef here.": "SH_leilani_coconut",
+"LEILANI KAHALE|Caught this morning, by Sol, out past the point.": "SH_leilani_poke",
+"LEILANI KAHALE|For guests who come back. Watch the sun go down while you eat it.": "SH_leilani_sunset_plate",
+"LEILANI KAHALE|Ha! You're good at this. Fifteen off!": "SH_leilani_haggle_yes",
+"LEILANI KAHALE|Nice try! Prices are prices.": "SH_leilani_haggle_no",
+"LEILANI KAHALE|Good pick. That one's going to look sharp on you.": "SH_leilani_outfit",
+"LEILANI KAHALE|Cash first. What do you want?": "SH_leilani_say_29",
+"LEILANI KAHALE|For you? I've got something under the counter today.": "SH_leilani_say_52",
+"LEILANI KAHALE|Take a look — it's all fresh today.": "SH_leilani_say_35",
+"LEILANI KAHALE|Sold out — come back tomorrow, I restock first thing.": "SH_leilani_say_53",
+"LEILANI KAHALE|We already shook on it. Fifteen off, today only.": "SH_leilani_say_48",
+"LEILANI KAHALE|Asked and answered. Prices are on the board.": "SH_leilani_say_44",
+"BRANN HALE|Nuts, raisins, and a lot of chocolate. Don't tell the hikers.": "SH_brann_trail_mix",
+"BRANN HALE|It's strong. It has to be, up there.": "SH_brann_thermos",
+"BRANN HALE|Made for rockfall. Works on bullets, I'm told.": "SH_brann_climbing_plate",
+"BRANN HALE|…Fifteen off. Don't make it a habit.": "SH_brann_haggle_yes",
+"BRANN HALE|No.": "SH_brann_haggle_no",
+"BRANN HALE|Good pick. That one's going to look sharp on you.": "SH_brann_outfit",
+"BRANN HALE|Cash first. What do you want?": "SH_brann_say_29",
+"BRANN HALE|For you? I've got something under the counter today.": "SH_brann_say_52",
+"BRANN HALE|Take a look — it's all fresh today.": "SH_brann_say_35",
+"BRANN HALE|Sold out — come back tomorrow, I restock first thing.": "SH_brann_say_53",
+"BRANN HALE|We already shook on it. Fifteen off, today only.": "SH_brann_say_48",
+"BRANN HALE|Asked and answered. Prices are on the board.": "SH_brann_say_44",
 "DEX OKORO|Legal-ish. Don't take two.": "SH_dex_stim",
 "DEX OKORO|Fills the cracks in your armour. Smells like burnt sugar.": "SH_dex_plate_gel",
 "DEX OKORO|I wrote the firmware. Nobody else has one. Keep it that way.": "SH_dex_ghost_chip",
