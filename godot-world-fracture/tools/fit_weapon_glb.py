@@ -1,7 +1,7 @@
 """Fits a Meshy weapon GLB to the game's hand-held convention, the one models/weapons/rifle.glb follows:
 the barrel (or blade) points down Blender +Y (glTF -Z), up is +Z, and the origin sits where the hand holds it, in metres.
 
-    blender -b -P tools/fit_weapon_glb.py -- <in.glb> <out.glb> <kind> <length_m> [flip]
+    blender -b -P tools/fit_weapon_glb.py -- <in.glb> <out.glb> <kind> <length_m> [flip] [grip=<fraction>]
 
 kind  gun    — the grip is the lowest-hanging part; the origin goes at the grip's centre along the barrel axis, 45 % up
                the body; the muzzle is the end farther from the grip
@@ -10,6 +10,8 @@ kind  gun    — the grip is the lowest-hanging part; the origin goes at the gri
       sword  — the blade is the longer side of the widest point (the guard); the hand holds just below the guard
 length the model's real length along the barrel / haft, metres
 flip   turns it end for end when the automatic pick of the front got it wrong (check with scripts/render-glb.py)
+grip=F (gun) puts the hand F of the length in from the butt instead of at the lowest-hanging part, for a gun whose
+       lowest part is not its grip (a bipod under the barrel pulls the automatic pick forward)
 
 Meshy's image-to-3D output comes as one mesh at about unit size, lying along whichever horizontal axis the picture
 showed it along. Materials and textures are kept as they are.
@@ -22,7 +24,8 @@ from mathutils import Matrix, Vector
 argv = [a for a in sys.argv[1:] if a != "--"]
 argv = argv[argv.index(next(a for a in argv if a.endswith(".glb"))):]
 src, dst, kind, length = argv[0], argv[1], argv[2], float(argv[3])
-flip = len(argv) > 4 and argv[4] == "flip"
+flip = "flip" in argv[4:]
+grip_at = next((float(a.split("=")[1]) for a in argv[4:] if a.startswith("grip=")), None)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=src)
@@ -91,6 +94,9 @@ else:  # sword
     hold = Vector(((lo.x + hi.x) * 0.5, widest_y - front * 0.06 * L, (lo.z + hi.z) * 0.5))
 if flip:
     front = -front
+if kind == "gun" and grip_at is not None:
+    butt = lo.y if front > 0 else hi.y
+    hold = Vector(((lo.x + hi.x) * 0.5, butt + front * grip_at * L, hold.z))
 
 scale = length / L
 xf = Matrix.Scale(scale, 4) @ Matrix.Translation(-hold)
