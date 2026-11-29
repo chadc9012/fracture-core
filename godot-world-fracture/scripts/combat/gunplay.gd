@@ -482,6 +482,18 @@ func set_loadout(list: Array) -> void:
 			break
 	_show_current()
 
+## draw weapon `i` (the weapon wheel, front/weapon_wheel.gd)
+func select_weapon(i: int) -> void:
+	if i < 0 or i >= guns.size() or i == current:
+		return
+	if player and player.rig and player.rig.action and player.rig.action.current() == "reload":
+		player.rig.action.stop()
+	gun().cancel_reload()
+	current = i
+	gun().draw()
+	_show_current()
+	_card()
+
 func next_weapon() -> void:
 	if player and player.rig and player.rig.action and player.rig.action.current() == "reload":
 		player.rig.action.stop()

@@ -59,7 +59,7 @@ func _ready() -> void:
 		_done(kept)
 		return
 	check("offline it pauses the game", get_tree().paused)
-	check("out of uniform, the preview is too (%s)" % m.civ, m.civ)
+	check("CHARACTER shows the operator in armour (civ %s)" % m.civ, not m.civ)
 	for t in Menu.TABS:
 		m.show_tab(t)
 		await get_tree().process_frame
@@ -69,8 +69,18 @@ func _ready() -> void:
 				await get_tree().process_frame
 			get_viewport().get_texture().get_image().save_png("%s_%s.png" % [OS.get_environment("OUT"), t.to_lower()])
 	# equip the primary that isn't worn
-	m.show_tab("GEAR")
+	m.show_tab("CHARACTER")
 	m.slot = "primary"
+	m.picking = true
+	m._refresh()
+	check("a slot's bag pops up", m._picker.visible and m._picker.get_child_count() > 0)
+	m.inspect_id = String(Gear.in_slot(m.gear, "primary")[0].id)
+	m._refresh()
+	await get_tree().process_frame
+	if OS.has_environment("OUT"):
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s_inspect.png" % OS.get_environment("OUT"))
 	var other := ""
 	for it: Dictionary in Gear.in_slot(m.gear, "primary"):
 		if it.id != m.gear.equipped.get("primary", ""):
@@ -90,7 +100,24 @@ func _ready() -> void:
 	if glasses != "":
 		m.look.eyes = glasses
 		m._look_saved()
+	m.show_tab("APPEARANCE")
 	check("the menu shows the new hair on its operator", String(m._model.rig.look.hair) == new_hair)
+	# GTA's saved outfits: save what's on, change, put the saved one back on
+	m.show_tab("OUTFITS")
+	var was_outfit := String(m.look.outfit)
+	m.save_current()
+	check("SAVE WHAT I'M WEARING keeps an outfit", (m.look.get("saved_outfits", []) as Array).size() == 1)
+	for it: Dictionary in preload("res://scripts/character/wardrobe.gd").ITEMS:
+		if it.kind == "outfit" and int(it.price) == 0 and String(it.id) != was_outfit:
+			preload("res://scripts/character/wardrobe.gd").put_on(m.look, String(it.id))
+			break
+	m._look_saved()
+	m.wear_saved(0)
+	check("the saved outfit goes back on in one tap (%s)" % m.look.outfit, String(m.look.outfit) == was_outfit)
+	if OS.has_environment("OUT"):
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s_saved.png" % OS.get_environment("OUT"))
 	m.close_menu()
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -103,6 +130,27 @@ func _ready() -> void:
 	if glasses != "":
 		check("and the glasses (%s)" % op.rig.look.get("accessory", ""), String(op.rig.look.get("accessory", "")) == glasses)
 	check("the body is still the player's (in the group, camera kept)", op.is_in_group("operator_body") and op.cam == cam)
+	# GTA's weapon wheel: hold SWAP, the world slows, aim at a weapon, let go to draw it
+	var start: int = int(gp.current)
+	controls._swap_down("touch")
+	controls._swap_at -= 1000
+	controls._process(0.016)
+	check("held SWAP opens the weapon wheel over %d guns" % gp.guns.size(), controls._wheel != null and controls._wheel.visible)
+	check("the world slows while it's up", Engine.time_scale < 0.5)
+	var want: int = (start + 1) % int(gp.guns.size())
+	var n_g: int = gp.guns.size()
+	var a: float = want * TAU / n_g
+	controls._wheel.aim(Vector2(sin(a), -cos(a)) * 120.0)
+	if OS.has_environment("OUT"):
+		for i in 3:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s_wheel.png" % OS.get_environment("OUT"))
+	controls._swap_up("touch")
+	check("let go: the picked gun is drawn (%d → %d)" % [start, gp.current], int(gp.current) == want)
+	check("and time runs again", is_equal_approx(Engine.time_scale, 1.0))
+	controls._swap_down("touch")
+	controls._swap_up("touch")
+	check("a quick tap still steps to the next weapon", controls.take_next())
 	_done(kept)
 
 func _done(kept: Dictionary) -> void:

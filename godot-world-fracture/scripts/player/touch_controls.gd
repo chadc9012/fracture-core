@@ -3,6 +3,7 @@ const Settings := preload("res://scripts/front/settings_store.gd")
 const BoardHud := preload("res://scripts/player/board_hud.gd")
 const PauseMenu := preload("res://scripts/front/pause_menu.gd")
 const CharacterMenu := preload("res://scripts/front/character_menu.gd")
+const WeaponWheel := preload("res://scripts/front/weapon_wheel.gd")
 ## the game screen from the owner's boards (board_hud.gd): weapon card, compass + place + quest, operator plate.
 ## Views set `hud.place`, `hud.set_quest(...)`, `hud.hull_max` / `hud.shield_max`; the old readouts stay as data.
 var hud: Control
@@ -233,7 +234,7 @@ func _ready() -> void:
 		nx.custom_minimum_size = Vector2(104, 56)
 		nx.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 		nx.position = Vector2(-120, -365)
-		bind(nx, func(): _next = true)
+		bind(nx, func(): _swap_down("touch"), func(): _swap_up("touch"), _wheel_drag)
 		add_child(nx)
 		_swap_button = nx
 		var ml := _button("MELEE")
@@ -340,6 +341,31 @@ func _pause_button() -> void:
 	character_button = c
 
 var character_button: Button
+
+## SWAP held past WHEEL_HOLD_MS opens GTA's weapon wheel (front/weapon_wheel.gd); let go to draw the one picked. A quick
+## tap steps to the next weapon, as before. "touch" / "key" (Q) / "pad" (Y).
+const WHEEL_HOLD_MS := 280
+var _wheel: Control
+var _swap_from := ""
+var _swap_at := 0
+var _y_was := false
+func _swap_down(src: String) -> void:
+	if _swap_from == "":
+		_swap_from = src
+		_swap_at = Time.get_ticks_msec()
+
+func _wheel_drag(rel: Vector2) -> void:
+	if _wheel and _wheel.visible:
+		_wheel.aim(rel)
+
+func _swap_up(src: String) -> void:
+	if src != _swap_from:
+		return
+	_swap_from = ""
+	if _wheel and _wheel.visible:
+		_wheel.close_wheel(true)
+	else:
+		_next = true
 func open_character() -> void:
 	if CharacterMenu.is_open(get_tree()) or get_tree().root.has_node("PauseMenu"):
 		return
@@ -872,6 +898,14 @@ func _horn() -> void:
 
 func _process(_dt: float) -> void:
 	_horn()
+	if _swap_from != "" and (_wheel == null or not _wheel.visible) and Time.get_ticks_msec() - _swap_at > WHEEL_HOLD_MS:
+		var g := WeaponWheel.find_gunplay(get_tree())
+		if g:
+			if _wheel == null:
+				_wheel = WeaponWheel.new()
+				add_child(_wheel)
+			fire = false
+			_wheel.open_on(g)
 	if _hit_t > 0.0:
 		_hit_t -= _dt
 		if _hitmark:
@@ -909,7 +943,9 @@ func _process(_dt: float) -> void:
 		_reload = true
 	_r_was = Input.is_key_pressed(KEY_R)
 	if Input.is_key_pressed(KEY_Q) and not _q_was:
-		_next = true
+		_swap_down("key")
+	elif not Input.is_key_pressed(KEY_Q) and _q_was:
+		_swap_up("key")
 	_q_was = Input.is_key_pressed(KEY_Q)
 	if Input.is_key_pressed(KEY_J) and not _j_was:
 		_grenade = true
@@ -974,6 +1010,10 @@ func _input(event: InputEvent) -> void:
 	if not touch_ui and not _captured and event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo \
 			and (event as InputEventKey).keycode == KEY_ESCAPE and is_visible_in_tree() and not get_tree().root.has_node("PauseMenu"):
 		open_pause()      # Esc frees the cursor first; a second Esc pauses
+		get_viewport().set_input_as_handled()
+		return
+	if _wheel and _wheel.visible and event is InputEventMouseMotion:
+		_wheel.aim((event as InputEventMouseMotion).relative)
 		get_viewport().set_input_as_handled()
 		return
 	if touch_ui or not _captured:
@@ -1094,6 +1134,11 @@ func _pad(dt: float) -> void:
 	var rt := Input.get_joy_axis(id, JOY_AXIS_TRIGGER_RIGHT)
 	var stick := Vector2(lx, -ly)
 	var look := Vector2(rx, ry)
+	if _wheel and _wheel.visible:      # the right stick picks on the weapon wheel, the camera holds still
+		_wheel.aim_dir(Vector2(rx, ry))
+		look = Vector2.ZERO
+		rx = 0.0
+		ry = 0.0
 	var any := stick.length() > PAD_DEAD or look.length() > PAD_DEAD or lt > 0.3 or rt > 0.3
 	for b in [JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_LEFT_STICK, JOY_BUTTON_RIGHT_STICK]:
 		any = any or Input.is_joy_button_pressed(id, b)
@@ -1135,8 +1180,12 @@ func _pad(dt: float) -> void:
 	if _pad_edge(JOY_BUTTON_X, Input.is_joy_button_pressed(id, JOY_BUTTON_X)):
 		_reload = true
 		_enter = true          # X also opens doors / cars, as A does on many pads' "interact"
-	if _pad_edge(JOY_BUTTON_Y, Input.is_joy_button_pressed(id, JOY_BUTTON_Y)):
-		_next = true
+	var y_on := Input.is_joy_button_pressed(id, JOY_BUTTON_Y)
+	if y_on and not _y_was:
+		_swap_down("pad")
+	elif not y_on and _y_was:
+		_swap_up("pad")
+	_y_was = y_on
 	var rb := Input.is_joy_button_pressed(id, JOY_BUTTON_RIGHT_SHOULDER)
 	if _pad_edge(JOY_BUTTON_RIGHT_SHOULDER, rb):
 		_melee = true
