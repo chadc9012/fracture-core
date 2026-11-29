@@ -37110,6 +37110,5382 @@
 ""
 ]
 },
+"SG_rosa_trouble_0_0": {
+"speaker": "ROSA DELGADO",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.62,
+"variants": [
+""
+]
+},
+"SG_rosa_trouble_0_1": {
+"speaker": "ROSA DELGADO",
+"text": "That one's going to get somebody hurt.",
+"dur": 2.13,
+"variants": [
+""
+]
+},
+"SG_rosa_trouble_1_0": {
+"speaker": "ROSA DELGADO",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"SG_rosa_trouble_1_1": {
+"speaker": "ROSA DELGADO",
+"text": "Can't say I'm surprised.",
+"dur": 1.61,
+"variants": [
+""
+]
+},
+"SG_rosa_customer_0_0": {
+"speaker": "ROSA DELGADO",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"SG_rosa_customer_0_1": {
+"speaker": "ROSA DELGADO",
+"text": "Good customer?",
+"dur": 1.17,
+"variants": [
+""
+]
+},
+"SG_rosa_customer_0_2": {
+"speaker": "ROSA DELGADO",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.32,
+"variants": [
+""
+]
+},
+"SG_rosa_customer_1_0": {
+"speaker": "ROSA DELGADO",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"SG_rosa_customer_1_1": {
+"speaker": "ROSA DELGADO",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"SG_rosa_haggler_0_0": {
+"speaker": "ROSA DELGADO",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"SG_rosa_haggler_0_1": {
+"speaker": "ROSA DELGADO",
+"text": "Did it work?",
+"dur": 0.92,
+"variants": [
+""
+]
+},
+"SG_rosa_haggler_0_2": {
+"speaker": "ROSA DELGADO",
+"text": "…Don't ask.",
+"dur": 0.96,
+"variants": [
+""
+]
+},
+"SG_rosa_helped_0_0": {
+"speaker": "ROSA DELGADO",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.66,
+"variants": [
+""
+]
+},
+"SG_rosa_helped_0_1": {
+"speaker": "ROSA DELGADO",
+"text": "Huh. Decent of them.",
+"dur": 1.56,
+"variants": [
+""
+]
+},
+"SG_rosa_helped_1_0": {
+"speaker": "ROSA DELGADO",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.96,
+"variants": [
+""
+]
+},
+"SG_rosa_helped_1_1": {
+"speaker": "ROSA DELGADO",
+"text": "Then you'd better pay it back.",
+"dur": 1.53,
+"variants": [
+""
+]
+},
+"SG_rosa_friend_0_0": {
+"speaker": "ROSA DELGADO",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"SG_rosa_friend_0_1": {
+"speaker": "ROSA DELGADO",
+"text": "You like everyone.",
+"dur": 1.38,
+"variants": [
+""
+]
+},
+"SG_rosa_friend_0_2": {
+"speaker": "ROSA DELGADO",
+"text": "Not everyone.",
+"dur": 1.16,
+"variants": [
+""
+]
+},
+"SG_rosa_friend_1_0": {
+"speaker": "ROSA DELGADO",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"SG_rosa_friend_1_1": {
+"speaker": "ROSA DELGADO",
+"text": "You two are getting close, huh?",
+"dur": 1.6,
+"variants": [
+""
+]
+},
+"SG_rosa_new_0_0": {
+"speaker": "ROSA DELGADO",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.55,
+"variants": [
+""
+]
+},
+"SG_rosa_new_0_1": {
+"speaker": "ROSA DELGADO",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"SG_rosa_devil": {
+"speaker": "ROSA DELGADO",
+"text": "Oh — speak of the devil.",
+"dur": 1.68,
+"variants": [
+""
+]
+},
+"SG_samuel_trouble_0_0": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.2,
+"variants": [
+""
+]
+},
+"SG_samuel_trouble_0_1": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "That one's going to get somebody hurt.",
+"dur": 1.96,
+"variants": [
+""
+]
+},
+"SG_samuel_trouble_1_0": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 2.75,
+"variants": [
+""
+]
+},
+"SG_samuel_trouble_1_1": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "Can't say I'm surprised.",
+"dur": 1.73,
+"variants": [
+""
+]
+},
+"SG_samuel_customer_0_0": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"SG_samuel_customer_0_1": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "Good customer?",
+"dur": 0.98,
+"variants": [
+""
+]
+},
+"SG_samuel_customer_0_2": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.32,
+"variants": [
+""
+]
+},
+"SG_samuel_customer_1_0": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"SG_samuel_customer_1_1": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.49,
+"variants": [
+""
+]
+},
+"SG_samuel_haggler_0_0": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"SG_samuel_haggler_0_1": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "Did it work?",
+"dur": 0.86,
+"variants": [
+""
+]
+},
+"SG_samuel_haggler_0_2": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "…Don't ask.",
+"dur": 0.84,
+"variants": [
+""
+]
+},
+"SG_samuel_helped_0_0": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.65,
+"variants": [
+""
+]
+},
+"SG_samuel_helped_0_1": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "Huh. Decent of them.",
+"dur": 1.4,
+"variants": [
+""
+]
+},
+"SG_samuel_helped_1_0": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"SG_samuel_helped_1_1": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "Then you'd better pay it back.",
+"dur": 1.41,
+"variants": [
+""
+]
+},
+"SG_samuel_friend_0_0": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.63,
+"variants": [
+""
+]
+},
+"SG_samuel_friend_0_1": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "You like everyone.",
+"dur": 1.23,
+"variants": [
+""
+]
+},
+"SG_samuel_friend_0_2": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "Not everyone.",
+"dur": 1.08,
+"variants": [
+""
+]
+},
+"SG_samuel_friend_1_0": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.85,
+"variants": [
+""
+]
+},
+"SG_samuel_friend_1_1": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "You two are getting close, huh?",
+"dur": 1.56,
+"variants": [
+""
+]
+},
+"SG_samuel_new_0_0": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.28,
+"variants": [
+""
+]
+},
+"SG_samuel_new_0_1": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.55,
+"variants": [
+""
+]
+},
+"SG_samuel_devil": {
+"speaker": "SAMUEL ADEYEMI",
+"text": "Oh — speak of the devil.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"SG_marcus_trouble_0_0": {
+"speaker": "MARCUS OKAFOR",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"SG_marcus_trouble_0_1": {
+"speaker": "MARCUS OKAFOR",
+"text": "That one's going to get somebody hurt.",
+"dur": 1.89,
+"variants": [
+""
+]
+},
+"SG_marcus_trouble_1_0": {
+"speaker": "MARCUS OKAFOR",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 3.22,
+"variants": [
+""
+]
+},
+"SG_marcus_trouble_1_1": {
+"speaker": "MARCUS OKAFOR",
+"text": "Can't say I'm surprised.",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"SG_marcus_customer_0_0": {
+"speaker": "MARCUS OKAFOR",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"SG_marcus_customer_0_1": {
+"speaker": "MARCUS OKAFOR",
+"text": "Good customer?",
+"dur": 1.15,
+"variants": [
+""
+]
+},
+"SG_marcus_customer_0_2": {
+"speaker": "MARCUS OKAFOR",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.1,
+"variants": [
+""
+]
+},
+"SG_marcus_customer_1_0": {
+"speaker": "MARCUS OKAFOR",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 2.85,
+"variants": [
+""
+]
+},
+"SG_marcus_customer_1_1": {
+"speaker": "MARCUS OKAFOR",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.41,
+"variants": [
+""
+]
+},
+"SG_marcus_haggler_0_0": {
+"speaker": "MARCUS OKAFOR",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"SG_marcus_haggler_0_1": {
+"speaker": "MARCUS OKAFOR",
+"text": "Did it work?",
+"dur": 0.87,
+"variants": [
+""
+]
+},
+"SG_marcus_haggler_0_2": {
+"speaker": "MARCUS OKAFOR",
+"text": "…Don't ask.",
+"dur": 1.01,
+"variants": [
+""
+]
+},
+"SG_marcus_helped_0_0": {
+"speaker": "MARCUS OKAFOR",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.79,
+"variants": [
+""
+]
+},
+"SG_marcus_helped_0_1": {
+"speaker": "MARCUS OKAFOR",
+"text": "Huh. Decent of them.",
+"dur": 1.45,
+"variants": [
+""
+]
+},
+"SG_marcus_helped_1_0": {
+"speaker": "MARCUS OKAFOR",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"SG_marcus_helped_1_1": {
+"speaker": "MARCUS OKAFOR",
+"text": "Then you'd better pay it back.",
+"dur": 1.51,
+"variants": [
+""
+]
+},
+"SG_marcus_friend_0_0": {
+"speaker": "MARCUS OKAFOR",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.68,
+"variants": [
+""
+]
+},
+"SG_marcus_friend_0_1": {
+"speaker": "MARCUS OKAFOR",
+"text": "You like everyone.",
+"dur": 1.31,
+"variants": [
+""
+]
+},
+"SG_marcus_friend_0_2": {
+"speaker": "MARCUS OKAFOR",
+"text": "Not everyone.",
+"dur": 1.37,
+"variants": [
+""
+]
+},
+"SG_marcus_friend_1_0": {
+"speaker": "MARCUS OKAFOR",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.75,
+"variants": [
+""
+]
+},
+"SG_marcus_friend_1_1": {
+"speaker": "MARCUS OKAFOR",
+"text": "You two are getting close, huh?",
+"dur": 1.87,
+"variants": [
+""
+]
+},
+"SG_marcus_new_0_0": {
+"speaker": "MARCUS OKAFOR",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"SG_marcus_new_0_1": {
+"speaker": "MARCUS OKAFOR",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"SG_marcus_devil": {
+"speaker": "MARCUS OKAFOR",
+"text": "Oh — speak of the devil.",
+"dur": 1.85,
+"variants": [
+""
+]
+},
+"SG_priya_trouble_0_0": {
+"speaker": "PRIYA RAMAN",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.6,
+"variants": [
+""
+]
+},
+"SG_priya_trouble_0_1": {
+"speaker": "PRIYA RAMAN",
+"text": "That one's going to get somebody hurt.",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"SG_priya_trouble_1_0": {
+"speaker": "PRIYA RAMAN",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 2.88,
+"variants": [
+""
+]
+},
+"SG_priya_trouble_1_1": {
+"speaker": "PRIYA RAMAN",
+"text": "Can't say I'm surprised.",
+"dur": 1.56,
+"variants": [
+""
+]
+},
+"SG_priya_customer_0_0": {
+"speaker": "PRIYA RAMAN",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 3.17,
+"variants": [
+""
+]
+},
+"SG_priya_customer_0_1": {
+"speaker": "PRIYA RAMAN",
+"text": "Good customer?",
+"dur": 1.13,
+"variants": [
+""
+]
+},
+"SG_priya_customer_0_2": {
+"speaker": "PRIYA RAMAN",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"SG_priya_customer_1_0": {
+"speaker": "PRIYA RAMAN",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 3.04,
+"variants": [
+""
+]
+},
+"SG_priya_customer_1_1": {
+"speaker": "PRIYA RAMAN",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.4,
+"variants": [
+""
+]
+},
+"SG_priya_haggler_0_0": {
+"speaker": "PRIYA RAMAN",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"SG_priya_haggler_0_1": {
+"speaker": "PRIYA RAMAN",
+"text": "Did it work?",
+"dur": 0.91,
+"variants": [
+""
+]
+},
+"SG_priya_haggler_0_2": {
+"speaker": "PRIYA RAMAN",
+"text": "…Don't ask.",
+"dur": 0.98,
+"variants": [
+""
+]
+},
+"SG_priya_helped_0_0": {
+"speaker": "PRIYA RAMAN",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.84,
+"variants": [
+""
+]
+},
+"SG_priya_helped_0_1": {
+"speaker": "PRIYA RAMAN",
+"text": "Huh. Decent of them.",
+"dur": 1.22,
+"variants": [
+""
+]
+},
+"SG_priya_helped_1_0": {
+"speaker": "PRIYA RAMAN",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.81,
+"variants": [
+""
+]
+},
+"SG_priya_helped_1_1": {
+"speaker": "PRIYA RAMAN",
+"text": "Then you'd better pay it back.",
+"dur": 1.62,
+"variants": [
+""
+]
+},
+"SG_priya_friend_0_0": {
+"speaker": "PRIYA RAMAN",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.75,
+"variants": [
+""
+]
+},
+"SG_priya_friend_0_1": {
+"speaker": "PRIYA RAMAN",
+"text": "You like everyone.",
+"dur": 1.24,
+"variants": [
+""
+]
+},
+"SG_priya_friend_0_2": {
+"speaker": "PRIYA RAMAN",
+"text": "Not everyone.",
+"dur": 1.18,
+"variants": [
+""
+]
+},
+"SG_priya_friend_1_0": {
+"speaker": "PRIYA RAMAN",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"SG_priya_friend_1_1": {
+"speaker": "PRIYA RAMAN",
+"text": "You two are getting close, huh?",
+"dur": 1.75,
+"variants": [
+""
+]
+},
+"SG_priya_new_0_0": {
+"speaker": "PRIYA RAMAN",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.43,
+"variants": [
+""
+]
+},
+"SG_priya_new_0_1": {
+"speaker": "PRIYA RAMAN",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"SG_priya_devil": {
+"speaker": "PRIYA RAMAN",
+"text": "Oh — speak of the devil.",
+"dur": 1.61,
+"variants": [
+""
+]
+},
+"SG_theo_trouble_0_0": {
+"speaker": "THEO BRANDT",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.85,
+"variants": [
+""
+]
+},
+"SG_theo_trouble_0_1": {
+"speaker": "THEO BRANDT",
+"text": "That one's going to get somebody hurt.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"SG_theo_trouble_1_0": {
+"speaker": "THEO BRANDT",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 3.17,
+"variants": [
+""
+]
+},
+"SG_theo_trouble_1_1": {
+"speaker": "THEO BRANDT",
+"text": "Can't say I'm surprised.",
+"dur": 1.67,
+"variants": [
+""
+]
+},
+"SG_theo_customer_0_0": {
+"speaker": "THEO BRANDT",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 3.66,
+"variants": [
+""
+]
+},
+"SG_theo_customer_0_1": {
+"speaker": "THEO BRANDT",
+"text": "Good customer?",
+"dur": 1.19,
+"variants": [
+""
+]
+},
+"SG_theo_customer_0_2": {
+"speaker": "THEO BRANDT",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.56,
+"variants": [
+""
+]
+},
+"SG_theo_customer_1_0": {
+"speaker": "THEO BRANDT",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 3.26,
+"variants": [
+""
+]
+},
+"SG_theo_customer_1_1": {
+"speaker": "THEO BRANDT",
+"text": "Must be hungry work, whatever they do.",
+"dur": 3.0,
+"variants": [
+""
+]
+},
+"SG_theo_haggler_0_0": {
+"speaker": "THEO BRANDT",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 3.36,
+"variants": [
+""
+]
+},
+"SG_theo_haggler_0_1": {
+"speaker": "THEO BRANDT",
+"text": "Did it work?",
+"dur": 1.08,
+"variants": [
+""
+]
+},
+"SG_theo_haggler_0_2": {
+"speaker": "THEO BRANDT",
+"text": "…Don't ask.",
+"dur": 1.05,
+"variants": [
+""
+]
+},
+"SG_theo_helped_0_0": {
+"speaker": "THEO BRANDT",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 4.48,
+"variants": [
+""
+]
+},
+"SG_theo_helped_0_1": {
+"speaker": "THEO BRANDT",
+"text": "Huh. Decent of them.",
+"dur": 1.48,
+"variants": [
+""
+]
+},
+"SG_theo_helped_1_0": {
+"speaker": "THEO BRANDT",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 3.26,
+"variants": [
+""
+]
+},
+"SG_theo_helped_1_1": {
+"speaker": "THEO BRANDT",
+"text": "Then you'd better pay it back.",
+"dur": 1.59,
+"variants": [
+""
+]
+},
+"SG_theo_friend_0_0": {
+"speaker": "THEO BRANDT",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.74,
+"variants": [
+""
+]
+},
+"SG_theo_friend_0_1": {
+"speaker": "THEO BRANDT",
+"text": "You like everyone.",
+"dur": 1.28,
+"variants": [
+""
+]
+},
+"SG_theo_friend_0_2": {
+"speaker": "THEO BRANDT",
+"text": "Not everyone.",
+"dur": 1.23,
+"variants": [
+""
+]
+},
+"SG_theo_friend_1_0": {
+"speaker": "THEO BRANDT",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"SG_theo_friend_1_1": {
+"speaker": "THEO BRANDT",
+"text": "You two are getting close, huh?",
+"dur": 1.81,
+"variants": [
+""
+]
+},
+"SG_theo_new_0_0": {
+"speaker": "THEO BRANDT",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.36,
+"variants": [
+""
+]
+},
+"SG_theo_new_0_1": {
+"speaker": "THEO BRANDT",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"SG_theo_devil": {
+"speaker": "THEO BRANDT",
+"text": "Oh — speak of the devil.",
+"dur": 1.73,
+"variants": [
+""
+]
+},
+"SG_jonah_trouble_0_0": {
+"speaker": "JONAH PRICE",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.19,
+"variants": [
+""
+]
+},
+"SG_jonah_trouble_0_1": {
+"speaker": "JONAH PRICE",
+"text": "That one's going to get somebody hurt.",
+"dur": 2.0,
+"variants": [
+""
+]
+},
+"SG_jonah_trouble_1_0": {
+"speaker": "JONAH PRICE",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"SG_jonah_trouble_1_1": {
+"speaker": "JONAH PRICE",
+"text": "Can't say I'm surprised.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"SG_jonah_customer_0_0": {
+"speaker": "JONAH PRICE",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 3.13,
+"variants": [
+""
+]
+},
+"SG_jonah_customer_0_1": {
+"speaker": "JONAH PRICE",
+"text": "Good customer?",
+"dur": 1.15,
+"variants": [
+""
+]
+},
+"SG_jonah_customer_0_2": {
+"speaker": "JONAH PRICE",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.26,
+"variants": [
+""
+]
+},
+"SG_jonah_customer_1_0": {
+"speaker": "JONAH PRICE",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 3.0,
+"variants": [
+""
+]
+},
+"SG_jonah_customer_1_1": {
+"speaker": "JONAH PRICE",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.38,
+"variants": [
+""
+]
+},
+"SG_jonah_haggler_0_0": {
+"speaker": "JONAH PRICE",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.96,
+"variants": [
+""
+]
+},
+"SG_jonah_haggler_0_1": {
+"speaker": "JONAH PRICE",
+"text": "Did it work?",
+"dur": 0.95,
+"variants": [
+""
+]
+},
+"SG_jonah_haggler_0_2": {
+"speaker": "JONAH PRICE",
+"text": "…Don't ask.",
+"dur": 0.92,
+"variants": [
+""
+]
+},
+"SG_jonah_helped_0_0": {
+"speaker": "JONAH PRICE",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.76,
+"variants": [
+""
+]
+},
+"SG_jonah_helped_0_1": {
+"speaker": "JONAH PRICE",
+"text": "Huh. Decent of them.",
+"dur": 1.25,
+"variants": [
+""
+]
+},
+"SG_jonah_helped_1_0": {
+"speaker": "JONAH PRICE",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"SG_jonah_helped_1_1": {
+"speaker": "JONAH PRICE",
+"text": "Then you'd better pay it back.",
+"dur": 1.56,
+"variants": [
+""
+]
+},
+"SG_jonah_friend_0_0": {
+"speaker": "JONAH PRICE",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.72,
+"variants": [
+""
+]
+},
+"SG_jonah_friend_0_1": {
+"speaker": "JONAH PRICE",
+"text": "You like everyone.",
+"dur": 1.23,
+"variants": [
+""
+]
+},
+"SG_jonah_friend_0_2": {
+"speaker": "JONAH PRICE",
+"text": "Not everyone.",
+"dur": 1.09,
+"variants": [
+""
+]
+},
+"SG_jonah_friend_1_0": {
+"speaker": "JONAH PRICE",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.89,
+"variants": [
+""
+]
+},
+"SG_jonah_friend_1_1": {
+"speaker": "JONAH PRICE",
+"text": "You two are getting close, huh?",
+"dur": 1.64,
+"variants": [
+""
+]
+},
+"SG_jonah_new_0_0": {
+"speaker": "JONAH PRICE",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.49,
+"variants": [
+""
+]
+},
+"SG_jonah_new_0_1": {
+"speaker": "JONAH PRICE",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"SG_jonah_devil": {
+"speaker": "JONAH PRICE",
+"text": "Oh — speak of the devil.",
+"dur": 2.02,
+"variants": [
+""
+]
+},
+"SG_dana_trouble_0_0": {
+"speaker": "OFFICER DANA KIM",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.35,
+"variants": [
+""
+]
+},
+"SG_dana_trouble_0_1": {
+"speaker": "OFFICER DANA KIM",
+"text": "That one's going to get somebody hurt.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"SG_dana_trouble_1_0": {
+"speaker": "OFFICER DANA KIM",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 3.34,
+"variants": [
+""
+]
+},
+"SG_dana_trouble_1_1": {
+"speaker": "OFFICER DANA KIM",
+"text": "Can't say I'm surprised.",
+"dur": 1.54,
+"variants": [
+""
+]
+},
+"SG_dana_customer_0_0": {
+"speaker": "OFFICER DANA KIM",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"SG_dana_customer_0_1": {
+"speaker": "OFFICER DANA KIM",
+"text": "Good customer?",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"SG_dana_customer_0_2": {
+"speaker": "OFFICER DANA KIM",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.42,
+"variants": [
+""
+]
+},
+"SG_dana_customer_1_0": {
+"speaker": "OFFICER DANA KIM",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 2.85,
+"variants": [
+""
+]
+},
+"SG_dana_customer_1_1": {
+"speaker": "OFFICER DANA KIM",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.42,
+"variants": [
+""
+]
+},
+"SG_dana_haggler_0_0": {
+"speaker": "OFFICER DANA KIM",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.64,
+"variants": [
+""
+]
+},
+"SG_dana_haggler_0_1": {
+"speaker": "OFFICER DANA KIM",
+"text": "Did it work?",
+"dur": 1.1,
+"variants": [
+""
+]
+},
+"SG_dana_haggler_0_2": {
+"speaker": "OFFICER DANA KIM",
+"text": "…Don't ask.",
+"dur": 0.99,
+"variants": [
+""
+]
+},
+"SG_dana_helped_0_0": {
+"speaker": "OFFICER DANA KIM",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.98,
+"variants": [
+""
+]
+},
+"SG_dana_helped_0_1": {
+"speaker": "OFFICER DANA KIM",
+"text": "Huh. Decent of them.",
+"dur": 1.32,
+"variants": [
+""
+]
+},
+"SG_dana_helped_1_0": {
+"speaker": "OFFICER DANA KIM",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"SG_dana_helped_1_1": {
+"speaker": "OFFICER DANA KIM",
+"text": "Then you'd better pay it back.",
+"dur": 1.69,
+"variants": [
+""
+]
+},
+"SG_dana_friend_0_0": {
+"speaker": "OFFICER DANA KIM",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.68,
+"variants": [
+""
+]
+},
+"SG_dana_friend_0_1": {
+"speaker": "OFFICER DANA KIM",
+"text": "You like everyone.",
+"dur": 1.4,
+"variants": [
+""
+]
+},
+"SG_dana_friend_0_2": {
+"speaker": "OFFICER DANA KIM",
+"text": "Not everyone.",
+"dur": 1.39,
+"variants": [
+""
+]
+},
+"SG_dana_friend_1_0": {
+"speaker": "OFFICER DANA KIM",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"SG_dana_friend_1_1": {
+"speaker": "OFFICER DANA KIM",
+"text": "You two are getting close, huh?",
+"dur": 1.64,
+"variants": [
+""
+]
+},
+"SG_dana_new_0_0": {
+"speaker": "OFFICER DANA KIM",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"SG_dana_new_0_1": {
+"speaker": "OFFICER DANA KIM",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"SG_dana_devil": {
+"speaker": "OFFICER DANA KIM",
+"text": "Oh — speak of the devil.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"SG_luis_trouble_0_0": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.33,
+"variants": [
+""
+]
+},
+"SG_luis_trouble_0_1": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "That one's going to get somebody hurt.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"SG_luis_trouble_1_0": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 3.51,
+"variants": [
+""
+]
+},
+"SG_luis_trouble_1_1": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "Can't say I'm surprised.",
+"dur": 1.66,
+"variants": [
+""
+]
+},
+"SG_luis_customer_0_0": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 3.43,
+"variants": [
+""
+]
+},
+"SG_luis_customer_0_1": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "Good customer?",
+"dur": 1.1,
+"variants": [
+""
+]
+},
+"SG_luis_customer_0_2": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.28,
+"variants": [
+""
+]
+},
+"SG_luis_customer_1_0": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 3.11,
+"variants": [
+""
+]
+},
+"SG_luis_customer_1_1": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.45,
+"variants": [
+""
+]
+},
+"SG_luis_haggler_0_0": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"SG_luis_haggler_0_1": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "Did it work?",
+"dur": 0.89,
+"variants": [
+""
+]
+},
+"SG_luis_haggler_0_2": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "…Don't ask.",
+"dur": 0.94,
+"variants": [
+""
+]
+},
+"SG_luis_helped_0_0": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.86,
+"variants": [
+""
+]
+},
+"SG_luis_helped_0_1": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "Huh. Decent of them.",
+"dur": 1.63,
+"variants": [
+""
+]
+},
+"SG_luis_helped_1_0": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.88,
+"variants": [
+""
+]
+},
+"SG_luis_helped_1_1": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "Then you'd better pay it back.",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"SG_luis_friend_0_0": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.75,
+"variants": [
+""
+]
+},
+"SG_luis_friend_0_1": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "You like everyone.",
+"dur": 1.34,
+"variants": [
+""
+]
+},
+"SG_luis_friend_0_2": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "Not everyone.",
+"dur": 1.11,
+"variants": [
+""
+]
+},
+"SG_luis_friend_1_0": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"SG_luis_friend_1_1": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "You two are getting close, huh?",
+"dur": 1.74,
+"variants": [
+""
+]
+},
+"SG_luis_new_0_0": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.62,
+"variants": [
+""
+]
+},
+"SG_luis_new_0_1": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"SG_luis_devil": {
+"speaker": "OFFICER LUIS MORENO",
+"text": "Oh — speak of the devil.",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"SG_jade_trouble_0_0": {
+"speaker": "JADE WALKER",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.19,
+"variants": [
+""
+]
+},
+"SG_jade_trouble_0_1": {
+"speaker": "JADE WALKER",
+"text": "That one's going to get somebody hurt.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"SG_jade_trouble_1_0": {
+"speaker": "JADE WALKER",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 2.72,
+"variants": [
+""
+]
+},
+"SG_jade_trouble_1_1": {
+"speaker": "JADE WALKER",
+"text": "Can't say I'm surprised.",
+"dur": 1.49,
+"variants": [
+""
+]
+},
+"SG_jade_customer_0_0": {
+"speaker": "JADE WALKER",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"SG_jade_customer_0_1": {
+"speaker": "JADE WALKER",
+"text": "Good customer?",
+"dur": 1.18,
+"variants": [
+""
+]
+},
+"SG_jade_customer_0_2": {
+"speaker": "JADE WALKER",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"SG_jade_customer_1_0": {
+"speaker": "JADE WALKER",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"SG_jade_customer_1_1": {
+"speaker": "JADE WALKER",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"SG_jade_haggler_0_0": {
+"speaker": "JADE WALKER",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.6,
+"variants": [
+""
+]
+},
+"SG_jade_haggler_0_1": {
+"speaker": "JADE WALKER",
+"text": "Did it work?",
+"dur": 0.88,
+"variants": [
+""
+]
+},
+"SG_jade_haggler_0_2": {
+"speaker": "JADE WALKER",
+"text": "…Don't ask.",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"SG_jade_helped_0_0": {
+"speaker": "JADE WALKER",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"SG_jade_helped_0_1": {
+"speaker": "JADE WALKER",
+"text": "Huh. Decent of them.",
+"dur": 1.53,
+"variants": [
+""
+]
+},
+"SG_jade_helped_1_0": {
+"speaker": "JADE WALKER",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.96,
+"variants": [
+""
+]
+},
+"SG_jade_helped_1_1": {
+"speaker": "JADE WALKER",
+"text": "Then you'd better pay it back.",
+"dur": 1.32,
+"variants": [
+""
+]
+},
+"SG_jade_friend_0_0": {
+"speaker": "JADE WALKER",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.4,
+"variants": [
+""
+]
+},
+"SG_jade_friend_0_1": {
+"speaker": "JADE WALKER",
+"text": "You like everyone.",
+"dur": 1.31,
+"variants": [
+""
+]
+},
+"SG_jade_friend_0_2": {
+"speaker": "JADE WALKER",
+"text": "Not everyone.",
+"dur": 1.05,
+"variants": [
+""
+]
+},
+"SG_jade_friend_1_0": {
+"speaker": "JADE WALKER",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"SG_jade_friend_1_1": {
+"speaker": "JADE WALKER",
+"text": "You two are getting close, huh?",
+"dur": 1.7,
+"variants": [
+""
+]
+},
+"SG_jade_new_0_0": {
+"speaker": "JADE WALKER",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.28,
+"variants": [
+""
+]
+},
+"SG_jade_new_0_1": {
+"speaker": "JADE WALKER",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"SG_jade_devil": {
+"speaker": "JADE WALKER",
+"text": "Oh — speak of the devil.",
+"dur": 1.81,
+"variants": [
+""
+]
+},
+"SG_mei_trouble_0_0": {
+"speaker": "MEI LIN",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"SG_mei_trouble_0_1": {
+"speaker": "MEI LIN",
+"text": "That one's going to get somebody hurt.",
+"dur": 1.91,
+"variants": [
+""
+]
+},
+"SG_mei_trouble_1_0": {
+"speaker": "MEI LIN",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 2.72,
+"variants": [
+""
+]
+},
+"SG_mei_trouble_1_1": {
+"speaker": "MEI LIN",
+"text": "Can't say I'm surprised.",
+"dur": 1.53,
+"variants": [
+""
+]
+},
+"SG_mei_customer_0_0": {
+"speaker": "MEI LIN",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"SG_mei_customer_0_1": {
+"speaker": "MEI LIN",
+"text": "Good customer?",
+"dur": 1.1,
+"variants": [
+""
+]
+},
+"SG_mei_customer_0_2": {
+"speaker": "MEI LIN",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.17,
+"variants": [
+""
+]
+},
+"SG_mei_customer_1_0": {
+"speaker": "MEI LIN",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 2.77,
+"variants": [
+""
+]
+},
+"SG_mei_customer_1_1": {
+"speaker": "MEI LIN",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.0,
+"variants": [
+""
+]
+},
+"SG_mei_haggler_0_0": {
+"speaker": "MEI LIN",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.55,
+"variants": [
+""
+]
+},
+"SG_mei_haggler_0_1": {
+"speaker": "MEI LIN",
+"text": "Did it work?",
+"dur": 0.92,
+"variants": [
+""
+]
+},
+"SG_mei_haggler_0_2": {
+"speaker": "MEI LIN",
+"text": "…Don't ask.",
+"dur": 0.92,
+"variants": [
+""
+]
+},
+"SG_mei_helped_0_0": {
+"speaker": "MEI LIN",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"SG_mei_helped_0_1": {
+"speaker": "MEI LIN",
+"text": "Huh. Decent of them.",
+"dur": 1.33,
+"variants": [
+""
+]
+},
+"SG_mei_helped_1_0": {
+"speaker": "MEI LIN",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.77,
+"variants": [
+""
+]
+},
+"SG_mei_helped_1_1": {
+"speaker": "MEI LIN",
+"text": "Then you'd better pay it back.",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"SG_mei_friend_0_0": {
+"speaker": "MEI LIN",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"SG_mei_friend_0_1": {
+"speaker": "MEI LIN",
+"text": "You like everyone.",
+"dur": 1.11,
+"variants": [
+""
+]
+},
+"SG_mei_friend_0_2": {
+"speaker": "MEI LIN",
+"text": "Not everyone.",
+"dur": 1.22,
+"variants": [
+""
+]
+},
+"SG_mei_friend_1_0": {
+"speaker": "MEI LIN",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.45,
+"variants": [
+""
+]
+},
+"SG_mei_friend_1_1": {
+"speaker": "MEI LIN",
+"text": "You two are getting close, huh?",
+"dur": 1.73,
+"variants": [
+""
+]
+},
+"SG_mei_new_0_0": {
+"speaker": "MEI LIN",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"SG_mei_new_0_1": {
+"speaker": "MEI LIN",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.41,
+"variants": [
+""
+]
+},
+"SG_mei_devil": {
+"speaker": "MEI LIN",
+"text": "Oh — speak of the devil.",
+"dur": 1.42,
+"variants": [
+""
+]
+},
+"SG_nina_trouble_0_0": {
+"speaker": "NINA PETROVA",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.47,
+"variants": [
+""
+]
+},
+"SG_nina_trouble_0_1": {
+"speaker": "NINA PETROVA",
+"text": "That one's going to get somebody hurt.",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"SG_nina_trouble_1_0": {
+"speaker": "NINA PETROVA",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 3.05,
+"variants": [
+""
+]
+},
+"SG_nina_trouble_1_1": {
+"speaker": "NINA PETROVA",
+"text": "Can't say I'm surprised.",
+"dur": 1.55,
+"variants": [
+""
+]
+},
+"SG_nina_customer_0_0": {
+"speaker": "NINA PETROVA",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 3.26,
+"variants": [
+""
+]
+},
+"SG_nina_customer_0_1": {
+"speaker": "NINA PETROVA",
+"text": "Good customer?",
+"dur": 1.16,
+"variants": [
+""
+]
+},
+"SG_nina_customer_0_2": {
+"speaker": "NINA PETROVA",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.26,
+"variants": [
+""
+]
+},
+"SG_nina_customer_1_0": {
+"speaker": "NINA PETROVA",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 2.92,
+"variants": [
+""
+]
+},
+"SG_nina_customer_1_1": {
+"speaker": "NINA PETROVA",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"SG_nina_haggler_0_0": {
+"speaker": "NINA PETROVA",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"SG_nina_haggler_0_1": {
+"speaker": "NINA PETROVA",
+"text": "Did it work?",
+"dur": 0.91,
+"variants": [
+""
+]
+},
+"SG_nina_haggler_0_2": {
+"speaker": "NINA PETROVA",
+"text": "…Don't ask.",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"SG_nina_helped_0_0": {
+"speaker": "NINA PETROVA",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.97,
+"variants": [
+""
+]
+},
+"SG_nina_helped_0_1": {
+"speaker": "NINA PETROVA",
+"text": "Huh. Decent of them.",
+"dur": 1.53,
+"variants": [
+""
+]
+},
+"SG_nina_helped_1_0": {
+"speaker": "NINA PETROVA",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"SG_nina_helped_1_1": {
+"speaker": "NINA PETROVA",
+"text": "Then you'd better pay it back.",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"SG_nina_friend_0_0": {
+"speaker": "NINA PETROVA",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.55,
+"variants": [
+""
+]
+},
+"SG_nina_friend_0_1": {
+"speaker": "NINA PETROVA",
+"text": "You like everyone.",
+"dur": 1.44,
+"variants": [
+""
+]
+},
+"SG_nina_friend_0_2": {
+"speaker": "NINA PETROVA",
+"text": "Not everyone.",
+"dur": 1.12,
+"variants": [
+""
+]
+},
+"SG_nina_friend_1_0": {
+"speaker": "NINA PETROVA",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.83,
+"variants": [
+""
+]
+},
+"SG_nina_friend_1_1": {
+"speaker": "NINA PETROVA",
+"text": "You two are getting close, huh?",
+"dur": 1.84,
+"variants": [
+""
+]
+},
+"SG_nina_new_0_0": {
+"speaker": "NINA PETROVA",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.55,
+"variants": [
+""
+]
+},
+"SG_nina_new_0_1": {
+"speaker": "NINA PETROVA",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"SG_nina_devil": {
+"speaker": "NINA PETROVA",
+"text": "Oh — speak of the devil.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"SG_kofi_trouble_0_0": {
+"speaker": "KOFI MENSAH",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.19,
+"variants": [
+""
+]
+},
+"SG_kofi_trouble_0_1": {
+"speaker": "KOFI MENSAH",
+"text": "That one's going to get somebody hurt.",
+"dur": 1.98,
+"variants": [
+""
+]
+},
+"SG_kofi_trouble_1_0": {
+"speaker": "KOFI MENSAH",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 2.77,
+"variants": [
+""
+]
+},
+"SG_kofi_trouble_1_1": {
+"speaker": "KOFI MENSAH",
+"text": "Can't say I'm surprised.",
+"dur": 1.47,
+"variants": [
+""
+]
+},
+"SG_kofi_customer_0_0": {
+"speaker": "KOFI MENSAH",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"SG_kofi_customer_0_1": {
+"speaker": "KOFI MENSAH",
+"text": "Good customer?",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"SG_kofi_customer_0_2": {
+"speaker": "KOFI MENSAH",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.24,
+"variants": [
+""
+]
+},
+"SG_kofi_customer_1_0": {
+"speaker": "KOFI MENSAH",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"SG_kofi_customer_1_1": {
+"speaker": "KOFI MENSAH",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.11,
+"variants": [
+""
+]
+},
+"SG_kofi_haggler_0_0": {
+"speaker": "KOFI MENSAH",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.63,
+"variants": [
+""
+]
+},
+"SG_kofi_haggler_0_1": {
+"speaker": "KOFI MENSAH",
+"text": "Did it work?",
+"dur": 0.91,
+"variants": [
+""
+]
+},
+"SG_kofi_haggler_0_2": {
+"speaker": "KOFI MENSAH",
+"text": "…Don't ask.",
+"dur": 0.97,
+"variants": [
+""
+]
+},
+"SG_kofi_helped_0_0": {
+"speaker": "KOFI MENSAH",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.64,
+"variants": [
+""
+]
+},
+"SG_kofi_helped_0_1": {
+"speaker": "KOFI MENSAH",
+"text": "Huh. Decent of them.",
+"dur": 1.24,
+"variants": [
+""
+]
+},
+"SG_kofi_helped_1_0": {
+"speaker": "KOFI MENSAH",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.55,
+"variants": [
+""
+]
+},
+"SG_kofi_helped_1_1": {
+"speaker": "KOFI MENSAH",
+"text": "Then you'd better pay it back.",
+"dur": 1.68,
+"variants": [
+""
+]
+},
+"SG_kofi_friend_0_0": {
+"speaker": "KOFI MENSAH",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"SG_kofi_friend_0_1": {
+"speaker": "KOFI MENSAH",
+"text": "You like everyone.",
+"dur": 1.27,
+"variants": [
+""
+]
+},
+"SG_kofi_friend_0_2": {
+"speaker": "KOFI MENSAH",
+"text": "Not everyone.",
+"dur": 1.08,
+"variants": [
+""
+]
+},
+"SG_kofi_friend_1_0": {
+"speaker": "KOFI MENSAH",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"SG_kofi_friend_1_1": {
+"speaker": "KOFI MENSAH",
+"text": "You two are getting close, huh?",
+"dur": 1.64,
+"variants": [
+""
+]
+},
+"SG_kofi_new_0_0": {
+"speaker": "KOFI MENSAH",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.19,
+"variants": [
+""
+]
+},
+"SG_kofi_new_0_1": {
+"speaker": "KOFI MENSAH",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.47,
+"variants": [
+""
+]
+},
+"SG_kofi_devil": {
+"speaker": "KOFI MENSAH",
+"text": "Oh — speak of the devil.",
+"dur": 1.7,
+"variants": [
+""
+]
+},
+"SG_tony_trouble_0_0": {
+"speaker": "BIG TONY RUSSO",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.2,
+"variants": [
+""
+]
+},
+"SG_tony_trouble_0_1": {
+"speaker": "BIG TONY RUSSO",
+"text": "That one's going to get somebody hurt.",
+"dur": 1.96,
+"variants": [
+""
+]
+},
+"SG_tony_trouble_1_0": {
+"speaker": "BIG TONY RUSSO",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 2.75,
+"variants": [
+""
+]
+},
+"SG_tony_trouble_1_1": {
+"speaker": "BIG TONY RUSSO",
+"text": "Can't say I'm surprised.",
+"dur": 1.73,
+"variants": [
+""
+]
+},
+"SG_tony_customer_0_0": {
+"speaker": "BIG TONY RUSSO",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"SG_tony_customer_0_1": {
+"speaker": "BIG TONY RUSSO",
+"text": "Good customer?",
+"dur": 0.98,
+"variants": [
+""
+]
+},
+"SG_tony_customer_0_2": {
+"speaker": "BIG TONY RUSSO",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.32,
+"variants": [
+""
+]
+},
+"SG_tony_customer_1_0": {
+"speaker": "BIG TONY RUSSO",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"SG_tony_customer_1_1": {
+"speaker": "BIG TONY RUSSO",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.49,
+"variants": [
+""
+]
+},
+"SG_tony_haggler_0_0": {
+"speaker": "BIG TONY RUSSO",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"SG_tony_haggler_0_1": {
+"speaker": "BIG TONY RUSSO",
+"text": "Did it work?",
+"dur": 0.86,
+"variants": [
+""
+]
+},
+"SG_tony_haggler_0_2": {
+"speaker": "BIG TONY RUSSO",
+"text": "…Don't ask.",
+"dur": 0.84,
+"variants": [
+""
+]
+},
+"SG_tony_helped_0_0": {
+"speaker": "BIG TONY RUSSO",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.65,
+"variants": [
+""
+]
+},
+"SG_tony_helped_0_1": {
+"speaker": "BIG TONY RUSSO",
+"text": "Huh. Decent of them.",
+"dur": 1.4,
+"variants": [
+""
+]
+},
+"SG_tony_helped_1_0": {
+"speaker": "BIG TONY RUSSO",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"SG_tony_helped_1_1": {
+"speaker": "BIG TONY RUSSO",
+"text": "Then you'd better pay it back.",
+"dur": 1.41,
+"variants": [
+""
+]
+},
+"SG_tony_friend_0_0": {
+"speaker": "BIG TONY RUSSO",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.63,
+"variants": [
+""
+]
+},
+"SG_tony_friend_0_1": {
+"speaker": "BIG TONY RUSSO",
+"text": "You like everyone.",
+"dur": 1.23,
+"variants": [
+""
+]
+},
+"SG_tony_friend_0_2": {
+"speaker": "BIG TONY RUSSO",
+"text": "Not everyone.",
+"dur": 1.08,
+"variants": [
+""
+]
+},
+"SG_tony_friend_1_0": {
+"speaker": "BIG TONY RUSSO",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.85,
+"variants": [
+""
+]
+},
+"SG_tony_friend_1_1": {
+"speaker": "BIG TONY RUSSO",
+"text": "You two are getting close, huh?",
+"dur": 1.56,
+"variants": [
+""
+]
+},
+"SG_tony_new_0_0": {
+"speaker": "BIG TONY RUSSO",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.28,
+"variants": [
+""
+]
+},
+"SG_tony_new_0_1": {
+"speaker": "BIG TONY RUSSO",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.55,
+"variants": [
+""
+]
+},
+"SG_tony_devil": {
+"speaker": "BIG TONY RUSSO",
+"text": "Oh — speak of the devil.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"SG_elena_trouble_0_0": {
+"speaker": "ELENA CRUZ",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.6,
+"variants": [
+""
+]
+},
+"SG_elena_trouble_0_1": {
+"speaker": "ELENA CRUZ",
+"text": "That one's going to get somebody hurt.",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"SG_elena_trouble_1_0": {
+"speaker": "ELENA CRUZ",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 2.88,
+"variants": [
+""
+]
+},
+"SG_elena_trouble_1_1": {
+"speaker": "ELENA CRUZ",
+"text": "Can't say I'm surprised.",
+"dur": 1.56,
+"variants": [
+""
+]
+},
+"SG_elena_customer_0_0": {
+"speaker": "ELENA CRUZ",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 3.17,
+"variants": [
+""
+]
+},
+"SG_elena_customer_0_1": {
+"speaker": "ELENA CRUZ",
+"text": "Good customer?",
+"dur": 1.13,
+"variants": [
+""
+]
+},
+"SG_elena_customer_0_2": {
+"speaker": "ELENA CRUZ",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"SG_elena_customer_1_0": {
+"speaker": "ELENA CRUZ",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 3.04,
+"variants": [
+""
+]
+},
+"SG_elena_customer_1_1": {
+"speaker": "ELENA CRUZ",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.4,
+"variants": [
+""
+]
+},
+"SG_elena_haggler_0_0": {
+"speaker": "ELENA CRUZ",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"SG_elena_haggler_0_1": {
+"speaker": "ELENA CRUZ",
+"text": "Did it work?",
+"dur": 0.91,
+"variants": [
+""
+]
+},
+"SG_elena_haggler_0_2": {
+"speaker": "ELENA CRUZ",
+"text": "…Don't ask.",
+"dur": 0.98,
+"variants": [
+""
+]
+},
+"SG_elena_helped_0_0": {
+"speaker": "ELENA CRUZ",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.84,
+"variants": [
+""
+]
+},
+"SG_elena_helped_0_1": {
+"speaker": "ELENA CRUZ",
+"text": "Huh. Decent of them.",
+"dur": 1.22,
+"variants": [
+""
+]
+},
+"SG_elena_helped_1_0": {
+"speaker": "ELENA CRUZ",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.81,
+"variants": [
+""
+]
+},
+"SG_elena_helped_1_1": {
+"speaker": "ELENA CRUZ",
+"text": "Then you'd better pay it back.",
+"dur": 1.62,
+"variants": [
+""
+]
+},
+"SG_elena_friend_0_0": {
+"speaker": "ELENA CRUZ",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.75,
+"variants": [
+""
+]
+},
+"SG_elena_friend_0_1": {
+"speaker": "ELENA CRUZ",
+"text": "You like everyone.",
+"dur": 1.24,
+"variants": [
+""
+]
+},
+"SG_elena_friend_0_2": {
+"speaker": "ELENA CRUZ",
+"text": "Not everyone.",
+"dur": 1.18,
+"variants": [
+""
+]
+},
+"SG_elena_friend_1_0": {
+"speaker": "ELENA CRUZ",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"SG_elena_friend_1_1": {
+"speaker": "ELENA CRUZ",
+"text": "You two are getting close, huh?",
+"dur": 1.75,
+"variants": [
+""
+]
+},
+"SG_elena_new_0_0": {
+"speaker": "ELENA CRUZ",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.43,
+"variants": [
+""
+]
+},
+"SG_elena_new_0_1": {
+"speaker": "ELENA CRUZ",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"SG_elena_devil": {
+"speaker": "ELENA CRUZ",
+"text": "Oh — speak of the devil.",
+"dur": 1.61,
+"variants": [
+""
+]
+},
+"SG_gloria_trouble_0_0": {
+"speaker": "GLORIA HAYNES",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 2.91,
+"variants": [
+""
+]
+},
+"SG_gloria_trouble_0_1": {
+"speaker": "GLORIA HAYNES",
+"text": "That one's going to get somebody hurt.",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"SG_gloria_trouble_1_0": {
+"speaker": "GLORIA HAYNES",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"SG_gloria_trouble_1_1": {
+"speaker": "GLORIA HAYNES",
+"text": "Can't say I'm surprised.",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"SG_gloria_customer_0_0": {
+"speaker": "GLORIA HAYNES",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 3.07,
+"variants": [
+""
+]
+},
+"SG_gloria_customer_0_1": {
+"speaker": "GLORIA HAYNES",
+"text": "Good customer?",
+"dur": 1.1,
+"variants": [
+""
+]
+},
+"SG_gloria_customer_0_2": {
+"speaker": "GLORIA HAYNES",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.17,
+"variants": [
+""
+]
+},
+"SG_gloria_customer_1_0": {
+"speaker": "GLORIA HAYNES",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 2.77,
+"variants": [
+""
+]
+},
+"SG_gloria_customer_1_1": {
+"speaker": "GLORIA HAYNES",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.55,
+"variants": [
+""
+]
+},
+"SG_gloria_haggler_0_0": {
+"speaker": "GLORIA HAYNES",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"SG_gloria_haggler_0_1": {
+"speaker": "GLORIA HAYNES",
+"text": "Did it work?",
+"dur": 0.94,
+"variants": [
+""
+]
+},
+"SG_gloria_haggler_0_2": {
+"speaker": "GLORIA HAYNES",
+"text": "…Don't ask.",
+"dur": 0.91,
+"variants": [
+""
+]
+},
+"SG_gloria_helped_0_0": {
+"speaker": "GLORIA HAYNES",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.55,
+"variants": [
+""
+]
+},
+"SG_gloria_helped_0_1": {
+"speaker": "GLORIA HAYNES",
+"text": "Huh. Decent of them.",
+"dur": 1.39,
+"variants": [
+""
+]
+},
+"SG_gloria_helped_1_0": {
+"speaker": "GLORIA HAYNES",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.83,
+"variants": [
+""
+]
+},
+"SG_gloria_helped_1_1": {
+"speaker": "GLORIA HAYNES",
+"text": "Then you'd better pay it back.",
+"dur": 1.48,
+"variants": [
+""
+]
+},
+"SG_gloria_friend_0_0": {
+"speaker": "GLORIA HAYNES",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"SG_gloria_friend_0_1": {
+"speaker": "GLORIA HAYNES",
+"text": "You like everyone.",
+"dur": 1.24,
+"variants": [
+""
+]
+},
+"SG_gloria_friend_0_2": {
+"speaker": "GLORIA HAYNES",
+"text": "Not everyone.",
+"dur": 1.08,
+"variants": [
+""
+]
+},
+"SG_gloria_friend_1_0": {
+"speaker": "GLORIA HAYNES",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"SG_gloria_friend_1_1": {
+"speaker": "GLORIA HAYNES",
+"text": "You two are getting close, huh?",
+"dur": 1.69,
+"variants": [
+""
+]
+},
+"SG_gloria_new_0_0": {
+"speaker": "GLORIA HAYNES",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"SG_gloria_new_0_1": {
+"speaker": "GLORIA HAYNES",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"SG_gloria_devil": {
+"speaker": "GLORIA HAYNES",
+"text": "Oh — speak of the devil.",
+"dur": 2.0,
+"variants": [
+""
+]
+},
+"SG_vale_trouble_0_0": {
+"speaker": "CAPTAIN ROURKE",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.13,
+"variants": [
+""
+]
+},
+"SG_vale_trouble_0_1": {
+"speaker": "CAPTAIN ROURKE",
+"text": "That one's going to get somebody hurt.",
+"dur": 1.88,
+"variants": [
+""
+]
+},
+"SG_vale_trouble_1_0": {
+"speaker": "CAPTAIN ROURKE",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 2.98,
+"variants": [
+""
+]
+},
+"SG_vale_trouble_1_1": {
+"speaker": "CAPTAIN ROURKE",
+"text": "Can't say I'm surprised.",
+"dur": 1.54,
+"variants": [
+""
+]
+},
+"SG_vale_customer_0_0": {
+"speaker": "CAPTAIN ROURKE",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"SG_vale_customer_0_1": {
+"speaker": "CAPTAIN ROURKE",
+"text": "Good customer?",
+"dur": 0.96,
+"variants": [
+""
+]
+},
+"SG_vale_customer_0_2": {
+"speaker": "CAPTAIN ROURKE",
+"text": "Pays on time. That's all I ask.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"SG_vale_customer_1_0": {
+"speaker": "CAPTAIN ROURKE",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"SG_vale_customer_1_1": {
+"speaker": "CAPTAIN ROURKE",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.13,
+"variants": [
+""
+]
+},
+"SG_vale_haggler_0_0": {
+"speaker": "CAPTAIN ROURKE",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.64,
+"variants": [
+""
+]
+},
+"SG_vale_haggler_0_1": {
+"speaker": "CAPTAIN ROURKE",
+"text": "Did it work?",
+"dur": 0.89,
+"variants": [
+""
+]
+},
+"SG_vale_haggler_0_2": {
+"speaker": "CAPTAIN ROURKE",
+"text": "…Don't ask.",
+"dur": 0.82,
+"variants": [
+""
+]
+},
+"SG_vale_helped_0_0": {
+"speaker": "CAPTAIN ROURKE",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.39,
+"variants": [
+""
+]
+},
+"SG_vale_helped_0_1": {
+"speaker": "CAPTAIN ROURKE",
+"text": "Huh. Decent of them.",
+"dur": 1.34,
+"variants": [
+""
+]
+},
+"SG_vale_helped_1_0": {
+"speaker": "CAPTAIN ROURKE",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"SG_vale_helped_1_1": {
+"speaker": "CAPTAIN ROURKE",
+"text": "Then you'd better pay it back.",
+"dur": 1.51,
+"variants": [
+""
+]
+},
+"SG_vale_friend_0_0": {
+"speaker": "CAPTAIN ROURKE",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"SG_vale_friend_0_1": {
+"speaker": "CAPTAIN ROURKE",
+"text": "You like everyone.",
+"dur": 1.44,
+"variants": [
+""
+]
+},
+"SG_vale_friend_0_2": {
+"speaker": "CAPTAIN ROURKE",
+"text": "Not everyone.",
+"dur": 1.06,
+"variants": [
+""
+]
+},
+"SG_vale_friend_1_0": {
+"speaker": "CAPTAIN ROURKE",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.63,
+"variants": [
+""
+]
+},
+"SG_vale_friend_1_1": {
+"speaker": "CAPTAIN ROURKE",
+"text": "You two are getting close, huh?",
+"dur": 1.75,
+"variants": [
+""
+]
+},
+"SG_vale_new_0_0": {
+"speaker": "CAPTAIN ROURKE",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.42,
+"variants": [
+""
+]
+},
+"SG_vale_new_0_1": {
+"speaker": "CAPTAIN ROURKE",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"SG_vale_devil": {
+"speaker": "CAPTAIN ROURKE",
+"text": "Oh — speak of the devil.",
+"dur": 1.51,
+"variants": [
+""
+]
+},
+"SG_lin_trouble_0_0": {
+"speaker": "LIN YUE",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"SG_lin_trouble_0_1": {
+"speaker": "LIN YUE",
+"text": "That one's going to get somebody hurt.",
+"dur": 1.91,
+"variants": [
+""
+]
+},
+"SG_lin_trouble_1_0": {
+"speaker": "LIN YUE",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 2.72,
+"variants": [
+""
+]
+},
+"SG_lin_trouble_1_1": {
+"speaker": "LIN YUE",
+"text": "Can't say I'm surprised.",
+"dur": 1.53,
+"variants": [
+""
+]
+},
+"SG_lin_customer_0_0": {
+"speaker": "LIN YUE",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"SG_lin_customer_0_1": {
+"speaker": "LIN YUE",
+"text": "Good customer?",
+"dur": 1.1,
+"variants": [
+""
+]
+},
+"SG_lin_customer_0_2": {
+"speaker": "LIN YUE",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.17,
+"variants": [
+""
+]
+},
+"SG_lin_customer_1_0": {
+"speaker": "LIN YUE",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 2.77,
+"variants": [
+""
+]
+},
+"SG_lin_customer_1_1": {
+"speaker": "LIN YUE",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.0,
+"variants": [
+""
+]
+},
+"SG_lin_haggler_0_0": {
+"speaker": "LIN YUE",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.55,
+"variants": [
+""
+]
+},
+"SG_lin_haggler_0_1": {
+"speaker": "LIN YUE",
+"text": "Did it work?",
+"dur": 0.92,
+"variants": [
+""
+]
+},
+"SG_lin_haggler_0_2": {
+"speaker": "LIN YUE",
+"text": "…Don't ask.",
+"dur": 0.92,
+"variants": [
+""
+]
+},
+"SG_lin_helped_0_0": {
+"speaker": "LIN YUE",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"SG_lin_helped_0_1": {
+"speaker": "LIN YUE",
+"text": "Huh. Decent of them.",
+"dur": 1.33,
+"variants": [
+""
+]
+},
+"SG_lin_helped_1_0": {
+"speaker": "LIN YUE",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.77,
+"variants": [
+""
+]
+},
+"SG_lin_helped_1_1": {
+"speaker": "LIN YUE",
+"text": "Then you'd better pay it back.",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"SG_lin_friend_0_0": {
+"speaker": "LIN YUE",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"SG_lin_friend_0_1": {
+"speaker": "LIN YUE",
+"text": "You like everyone.",
+"dur": 1.11,
+"variants": [
+""
+]
+},
+"SG_lin_friend_0_2": {
+"speaker": "LIN YUE",
+"text": "Not everyone.",
+"dur": 1.22,
+"variants": [
+""
+]
+},
+"SG_lin_friend_1_0": {
+"speaker": "LIN YUE",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.45,
+"variants": [
+""
+]
+},
+"SG_lin_friend_1_1": {
+"speaker": "LIN YUE",
+"text": "You two are getting close, huh?",
+"dur": 1.73,
+"variants": [
+""
+]
+},
+"SG_lin_new_0_0": {
+"speaker": "LIN YUE",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"SG_lin_new_0_1": {
+"speaker": "LIN YUE",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.41,
+"variants": [
+""
+]
+},
+"SG_lin_devil": {
+"speaker": "LIN YUE",
+"text": "Oh — speak of the devil.",
+"dur": 1.42,
+"variants": [
+""
+]
+},
+"SG_ivy_trouble_0_0": {
+"speaker": "IVY CHEN",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.56,
+"variants": [
+""
+]
+},
+"SG_ivy_trouble_0_1": {
+"speaker": "IVY CHEN",
+"text": "That one's going to get somebody hurt.",
+"dur": 2.19,
+"variants": [
+""
+]
+},
+"SG_ivy_trouble_1_0": {
+"speaker": "IVY CHEN",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"SG_ivy_trouble_1_1": {
+"speaker": "IVY CHEN",
+"text": "Can't say I'm surprised.",
+"dur": 1.7,
+"variants": [
+""
+]
+},
+"SG_ivy_customer_0_0": {
+"speaker": "IVY CHEN",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 3.43,
+"variants": [
+""
+]
+},
+"SG_ivy_customer_0_1": {
+"speaker": "IVY CHEN",
+"text": "Good customer?",
+"dur": 1.17,
+"variants": [
+""
+]
+},
+"SG_ivy_customer_0_2": {
+"speaker": "IVY CHEN",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.28,
+"variants": [
+""
+]
+},
+"SG_ivy_customer_1_0": {
+"speaker": "IVY CHEN",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"SG_ivy_customer_1_1": {
+"speaker": "IVY CHEN",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"SG_ivy_haggler_0_0": {
+"speaker": "IVY CHEN",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"SG_ivy_haggler_0_1": {
+"speaker": "IVY CHEN",
+"text": "Did it work?",
+"dur": 0.88,
+"variants": [
+""
+]
+},
+"SG_ivy_haggler_0_2": {
+"speaker": "IVY CHEN",
+"text": "…Don't ask.",
+"dur": 0.95,
+"variants": [
+""
+]
+},
+"SG_ivy_helped_0_0": {
+"speaker": "IVY CHEN",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"SG_ivy_helped_0_1": {
+"speaker": "IVY CHEN",
+"text": "Huh. Decent of them.",
+"dur": 1.38,
+"variants": [
+""
+]
+},
+"SG_ivy_helped_1_0": {
+"speaker": "IVY CHEN",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"SG_ivy_helped_1_1": {
+"speaker": "IVY CHEN",
+"text": "Then you'd better pay it back.",
+"dur": 1.67,
+"variants": [
+""
+]
+},
+"SG_ivy_friend_0_0": {
+"speaker": "IVY CHEN",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"SG_ivy_friend_0_1": {
+"speaker": "IVY CHEN",
+"text": "You like everyone.",
+"dur": 1.31,
+"variants": [
+""
+]
+},
+"SG_ivy_friend_0_2": {
+"speaker": "IVY CHEN",
+"text": "Not everyone.",
+"dur": 1.38,
+"variants": [
+""
+]
+},
+"SG_ivy_friend_1_0": {
+"speaker": "IVY CHEN",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.85,
+"variants": [
+""
+]
+},
+"SG_ivy_friend_1_1": {
+"speaker": "IVY CHEN",
+"text": "You two are getting close, huh?",
+"dur": 1.6,
+"variants": [
+""
+]
+},
+"SG_ivy_new_0_0": {
+"speaker": "IVY CHEN",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"SG_ivy_new_0_1": {
+"speaker": "IVY CHEN",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.56,
+"variants": [
+""
+]
+},
+"SG_ivy_devil": {
+"speaker": "IVY CHEN",
+"text": "Oh — speak of the devil.",
+"dur": 1.66,
+"variants": [
+""
+]
+},
+"SG_dex_trouble_0_0": {
+"speaker": "DEX OKORO",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.19,
+"variants": [
+""
+]
+},
+"SG_dex_trouble_0_1": {
+"speaker": "DEX OKORO",
+"text": "That one's going to get somebody hurt.",
+"dur": 1.98,
+"variants": [
+""
+]
+},
+"SG_dex_trouble_1_0": {
+"speaker": "DEX OKORO",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 2.77,
+"variants": [
+""
+]
+},
+"SG_dex_trouble_1_1": {
+"speaker": "DEX OKORO",
+"text": "Can't say I'm surprised.",
+"dur": 1.47,
+"variants": [
+""
+]
+},
+"SG_dex_customer_0_0": {
+"speaker": "DEX OKORO",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"SG_dex_customer_0_1": {
+"speaker": "DEX OKORO",
+"text": "Good customer?",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"SG_dex_customer_0_2": {
+"speaker": "DEX OKORO",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.24,
+"variants": [
+""
+]
+},
+"SG_dex_customer_1_0": {
+"speaker": "DEX OKORO",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"SG_dex_customer_1_1": {
+"speaker": "DEX OKORO",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.11,
+"variants": [
+""
+]
+},
+"SG_dex_haggler_0_0": {
+"speaker": "DEX OKORO",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.63,
+"variants": [
+""
+]
+},
+"SG_dex_haggler_0_1": {
+"speaker": "DEX OKORO",
+"text": "Did it work?",
+"dur": 0.91,
+"variants": [
+""
+]
+},
+"SG_dex_haggler_0_2": {
+"speaker": "DEX OKORO",
+"text": "…Don't ask.",
+"dur": 0.97,
+"variants": [
+""
+]
+},
+"SG_dex_helped_0_0": {
+"speaker": "DEX OKORO",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.64,
+"variants": [
+""
+]
+},
+"SG_dex_helped_0_1": {
+"speaker": "DEX OKORO",
+"text": "Huh. Decent of them.",
+"dur": 1.24,
+"variants": [
+""
+]
+},
+"SG_dex_helped_1_0": {
+"speaker": "DEX OKORO",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.55,
+"variants": [
+""
+]
+},
+"SG_dex_helped_1_1": {
+"speaker": "DEX OKORO",
+"text": "Then you'd better pay it back.",
+"dur": 1.68,
+"variants": [
+""
+]
+},
+"SG_dex_friend_0_0": {
+"speaker": "DEX OKORO",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"SG_dex_friend_0_1": {
+"speaker": "DEX OKORO",
+"text": "You like everyone.",
+"dur": 1.27,
+"variants": [
+""
+]
+},
+"SG_dex_friend_0_2": {
+"speaker": "DEX OKORO",
+"text": "Not everyone.",
+"dur": 1.08,
+"variants": [
+""
+]
+},
+"SG_dex_friend_1_0": {
+"speaker": "DEX OKORO",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"SG_dex_friend_1_1": {
+"speaker": "DEX OKORO",
+"text": "You two are getting close, huh?",
+"dur": 1.64,
+"variants": [
+""
+]
+},
+"SG_dex_new_0_0": {
+"speaker": "DEX OKORO",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.19,
+"variants": [
+""
+]
+},
+"SG_dex_new_0_1": {
+"speaker": "DEX OKORO",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.47,
+"variants": [
+""
+]
+},
+"SG_dex_devil": {
+"speaker": "DEX OKORO",
+"text": "Oh — speak of the devil.",
+"dur": 1.7,
+"variants": [
+""
+]
+},
+"SG_kai_trouble_0_0": {
+"speaker": "KAI TANAKA",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.19,
+"variants": [
+""
+]
+},
+"SG_kai_trouble_0_1": {
+"speaker": "KAI TANAKA",
+"text": "That one's going to get somebody hurt.",
+"dur": 1.92,
+"variants": [
+""
+]
+},
+"SG_kai_trouble_1_0": {
+"speaker": "KAI TANAKA",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"SG_kai_trouble_1_1": {
+"speaker": "KAI TANAKA",
+"text": "Can't say I'm surprised.",
+"dur": 1.46,
+"variants": [
+""
+]
+},
+"SG_kai_customer_0_0": {
+"speaker": "KAI TANAKA",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 2.98,
+"variants": [
+""
+]
+},
+"SG_kai_customer_0_1": {
+"speaker": "KAI TANAKA",
+"text": "Good customer?",
+"dur": 1.04,
+"variants": [
+""
+]
+},
+"SG_kai_customer_0_2": {
+"speaker": "KAI TANAKA",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.24,
+"variants": [
+""
+]
+},
+"SG_kai_customer_1_0": {
+"speaker": "KAI TANAKA",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"SG_kai_customer_1_1": {
+"speaker": "KAI TANAKA",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.43,
+"variants": [
+""
+]
+},
+"SG_kai_haggler_0_0": {
+"speaker": "KAI TANAKA",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.56,
+"variants": [
+""
+]
+},
+"SG_kai_haggler_0_1": {
+"speaker": "KAI TANAKA",
+"text": "Did it work?",
+"dur": 0.86,
+"variants": [
+""
+]
+},
+"SG_kai_haggler_0_2": {
+"speaker": "KAI TANAKA",
+"text": "…Don't ask.",
+"dur": 0.98,
+"variants": [
+""
+]
+},
+"SG_kai_helped_0_0": {
+"speaker": "KAI TANAKA",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"SG_kai_helped_0_1": {
+"speaker": "KAI TANAKA",
+"text": "Huh. Decent of them.",
+"dur": 1.48,
+"variants": [
+""
+]
+},
+"SG_kai_helped_1_0": {
+"speaker": "KAI TANAKA",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.53,
+"variants": [
+""
+]
+},
+"SG_kai_helped_1_1": {
+"speaker": "KAI TANAKA",
+"text": "Then you'd better pay it back.",
+"dur": 1.45,
+"variants": [
+""
+]
+},
+"SG_kai_friend_0_0": {
+"speaker": "KAI TANAKA",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"SG_kai_friend_0_1": {
+"speaker": "KAI TANAKA",
+"text": "You like everyone.",
+"dur": 1.2,
+"variants": [
+""
+]
+},
+"SG_kai_friend_0_2": {
+"speaker": "KAI TANAKA",
+"text": "Not everyone.",
+"dur": 1.08,
+"variants": [
+""
+]
+},
+"SG_kai_friend_1_0": {
+"speaker": "KAI TANAKA",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.59,
+"variants": [
+""
+]
+},
+"SG_kai_friend_1_1": {
+"speaker": "KAI TANAKA",
+"text": "You two are getting close, huh?",
+"dur": 1.61,
+"variants": [
+""
+]
+},
+"SG_kai_new_0_0": {
+"speaker": "KAI TANAKA",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.21,
+"variants": [
+""
+]
+},
+"SG_kai_new_0_1": {
+"speaker": "KAI TANAKA",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"SG_kai_devil": {
+"speaker": "KAI TANAKA",
+"text": "Oh — speak of the devil.",
+"dur": 1.98,
+"variants": [
+""
+]
+},
+"SG_vex_trouble_0_0": {
+"speaker": "VEX MORALES",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"SG_vex_trouble_0_1": {
+"speaker": "VEX MORALES",
+"text": "That one's going to get somebody hurt.",
+"dur": 1.91,
+"variants": [
+""
+]
+},
+"SG_vex_trouble_1_0": {
+"speaker": "VEX MORALES",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 2.72,
+"variants": [
+""
+]
+},
+"SG_vex_trouble_1_1": {
+"speaker": "VEX MORALES",
+"text": "Can't say I'm surprised.",
+"dur": 1.53,
+"variants": [
+""
+]
+},
+"SG_vex_customer_0_0": {
+"speaker": "VEX MORALES",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"SG_vex_customer_0_1": {
+"speaker": "VEX MORALES",
+"text": "Good customer?",
+"dur": 1.1,
+"variants": [
+""
+]
+},
+"SG_vex_customer_0_2": {
+"speaker": "VEX MORALES",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.17,
+"variants": [
+""
+]
+},
+"SG_vex_customer_1_0": {
+"speaker": "VEX MORALES",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 2.77,
+"variants": [
+""
+]
+},
+"SG_vex_customer_1_1": {
+"speaker": "VEX MORALES",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.0,
+"variants": [
+""
+]
+},
+"SG_vex_haggler_0_0": {
+"speaker": "VEX MORALES",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.55,
+"variants": [
+""
+]
+},
+"SG_vex_haggler_0_1": {
+"speaker": "VEX MORALES",
+"text": "Did it work?",
+"dur": 0.92,
+"variants": [
+""
+]
+},
+"SG_vex_haggler_0_2": {
+"speaker": "VEX MORALES",
+"text": "…Don't ask.",
+"dur": 0.92,
+"variants": [
+""
+]
+},
+"SG_vex_helped_0_0": {
+"speaker": "VEX MORALES",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"SG_vex_helped_0_1": {
+"speaker": "VEX MORALES",
+"text": "Huh. Decent of them.",
+"dur": 1.33,
+"variants": [
+""
+]
+},
+"SG_vex_helped_1_0": {
+"speaker": "VEX MORALES",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.77,
+"variants": [
+""
+]
+},
+"SG_vex_helped_1_1": {
+"speaker": "VEX MORALES",
+"text": "Then you'd better pay it back.",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"SG_vex_friend_0_0": {
+"speaker": "VEX MORALES",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"SG_vex_friend_0_1": {
+"speaker": "VEX MORALES",
+"text": "You like everyone.",
+"dur": 1.11,
+"variants": [
+""
+]
+},
+"SG_vex_friend_0_2": {
+"speaker": "VEX MORALES",
+"text": "Not everyone.",
+"dur": 1.22,
+"variants": [
+""
+]
+},
+"SG_vex_friend_1_0": {
+"speaker": "VEX MORALES",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.45,
+"variants": [
+""
+]
+},
+"SG_vex_friend_1_1": {
+"speaker": "VEX MORALES",
+"text": "You two are getting close, huh?",
+"dur": 1.73,
+"variants": [
+""
+]
+},
+"SG_vex_new_0_0": {
+"speaker": "VEX MORALES",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"SG_vex_new_0_1": {
+"speaker": "VEX MORALES",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.41,
+"variants": [
+""
+]
+},
+"SG_vex_devil": {
+"speaker": "VEX MORALES",
+"text": "Oh — speak of the devil.",
+"dur": 1.42,
+"variants": [
+""
+]
+},
+"SG_hana_trouble_0_0": {
+"speaker": "HANA SATO",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"SG_hana_trouble_0_1": {
+"speaker": "HANA SATO",
+"text": "That one's going to get somebody hurt.",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"SG_hana_trouble_1_0": {
+"speaker": "HANA SATO",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"SG_hana_trouble_1_1": {
+"speaker": "HANA SATO",
+"text": "Can't say I'm surprised.",
+"dur": 1.67,
+"variants": [
+""
+]
+},
+"SG_hana_customer_0_0": {
+"speaker": "HANA SATO",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"SG_hana_customer_0_1": {
+"speaker": "HANA SATO",
+"text": "Good customer?",
+"dur": 1.09,
+"variants": [
+""
+]
+},
+"SG_hana_customer_0_2": {
+"speaker": "HANA SATO",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.09,
+"variants": [
+""
+]
+},
+"SG_hana_customer_1_0": {
+"speaker": "HANA SATO",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"SG_hana_customer_1_1": {
+"speaker": "HANA SATO",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.32,
+"variants": [
+""
+]
+},
+"SG_hana_haggler_0_0": {
+"speaker": "HANA SATO",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"SG_hana_haggler_0_1": {
+"speaker": "HANA SATO",
+"text": "Did it work?",
+"dur": 0.94,
+"variants": [
+""
+]
+},
+"SG_hana_haggler_0_2": {
+"speaker": "HANA SATO",
+"text": "…Don't ask.",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"SG_hana_helped_0_0": {
+"speaker": "HANA SATO",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.83,
+"variants": [
+""
+]
+},
+"SG_hana_helped_0_1": {
+"speaker": "HANA SATO",
+"text": "Huh. Decent of them.",
+"dur": 1.49,
+"variants": [
+""
+]
+},
+"SG_hana_helped_1_0": {
+"speaker": "HANA SATO",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.83,
+"variants": [
+""
+]
+},
+"SG_hana_helped_1_1": {
+"speaker": "HANA SATO",
+"text": "Then you'd better pay it back.",
+"dur": 1.67,
+"variants": [
+""
+]
+},
+"SG_hana_friend_0_0": {
+"speaker": "HANA SATO",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"SG_hana_friend_0_1": {
+"speaker": "HANA SATO",
+"text": "You like everyone.",
+"dur": 1.44,
+"variants": [
+""
+]
+},
+"SG_hana_friend_0_2": {
+"speaker": "HANA SATO",
+"text": "Not everyone.",
+"dur": 1.15,
+"variants": [
+""
+]
+},
+"SG_hana_friend_1_0": {
+"speaker": "HANA SATO",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.4,
+"variants": [
+""
+]
+},
+"SG_hana_friend_1_1": {
+"speaker": "HANA SATO",
+"text": "You two are getting close, huh?",
+"dur": 1.68,
+"variants": [
+""
+]
+},
+"SG_hana_new_0_0": {
+"speaker": "HANA SATO",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.6,
+"variants": [
+""
+]
+},
+"SG_hana_new_0_1": {
+"speaker": "HANA SATO",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"SG_hana_devil": {
+"speaker": "HANA SATO",
+"text": "Oh — speak of the devil.",
+"dur": 1.45,
+"variants": [
+""
+]
+},
+"SG_silas_trouble_0_0": {
+"speaker": "SILAS CRANE",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.43,
+"variants": [
+""
+]
+},
+"SG_silas_trouble_0_1": {
+"speaker": "SILAS CRANE",
+"text": "That one's going to get somebody hurt.",
+"dur": 2.06,
+"variants": [
+""
+]
+},
+"SG_silas_trouble_1_0": {
+"speaker": "SILAS CRANE",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 2.81,
+"variants": [
+""
+]
+},
+"SG_silas_trouble_1_1": {
+"speaker": "SILAS CRANE",
+"text": "Can't say I'm surprised.",
+"dur": 1.39,
+"variants": [
+""
+]
+},
+"SG_silas_customer_0_0": {
+"speaker": "SILAS CRANE",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 3.17,
+"variants": [
+""
+]
+},
+"SG_silas_customer_0_1": {
+"speaker": "SILAS CRANE",
+"text": "Good customer?",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"SG_silas_customer_0_2": {
+"speaker": "SILAS CRANE",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.19,
+"variants": [
+""
+]
+},
+"SG_silas_customer_1_0": {
+"speaker": "SILAS CRANE",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"SG_silas_customer_1_1": {
+"speaker": "SILAS CRANE",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.38,
+"variants": [
+""
+]
+},
+"SG_silas_haggler_0_0": {
+"speaker": "SILAS CRANE",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"SG_silas_haggler_0_1": {
+"speaker": "SILAS CRANE",
+"text": "Did it work?",
+"dur": 0.83,
+"variants": [
+""
+]
+},
+"SG_silas_haggler_0_2": {
+"speaker": "SILAS CRANE",
+"text": "…Don't ask.",
+"dur": 0.95,
+"variants": [
+""
+]
+},
+"SG_silas_helped_0_0": {
+"speaker": "SILAS CRANE",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.73,
+"variants": [
+""
+]
+},
+"SG_silas_helped_0_1": {
+"speaker": "SILAS CRANE",
+"text": "Huh. Decent of them.",
+"dur": 1.47,
+"variants": [
+""
+]
+},
+"SG_silas_helped_1_0": {
+"speaker": "SILAS CRANE",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"SG_silas_helped_1_1": {
+"speaker": "SILAS CRANE",
+"text": "Then you'd better pay it back.",
+"dur": 1.61,
+"variants": [
+""
+]
+},
+"SG_silas_friend_0_0": {
+"speaker": "SILAS CRANE",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"SG_silas_friend_0_1": {
+"speaker": "SILAS CRANE",
+"text": "You like everyone.",
+"dur": 1.25,
+"variants": [
+""
+]
+},
+"SG_silas_friend_0_2": {
+"speaker": "SILAS CRANE",
+"text": "Not everyone.",
+"dur": 1.24,
+"variants": [
+""
+]
+},
+"SG_silas_friend_1_0": {
+"speaker": "SILAS CRANE",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.64,
+"variants": [
+""
+]
+},
+"SG_silas_friend_1_1": {
+"speaker": "SILAS CRANE",
+"text": "You two are getting close, huh?",
+"dur": 1.66,
+"variants": [
+""
+]
+},
+"SG_silas_new_0_0": {
+"speaker": "SILAS CRANE",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.23,
+"variants": [
+""
+]
+},
+"SG_silas_new_0_1": {
+"speaker": "SILAS CRANE",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"SG_silas_devil": {
+"speaker": "SILAS CRANE",
+"text": "Oh — speak of the devil.",
+"dur": 1.87,
+"variants": [
+""
+]
+},
+"SG_rhea_trouble_0_0": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.56,
+"variants": [
+""
+]
+},
+"SG_rhea_trouble_0_1": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "That one's going to get somebody hurt.",
+"dur": 2.19,
+"variants": [
+""
+]
+},
+"SG_rhea_trouble_1_0": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"SG_rhea_trouble_1_1": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "Can't say I'm surprised.",
+"dur": 1.7,
+"variants": [
+""
+]
+},
+"SG_rhea_customer_0_0": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 3.43,
+"variants": [
+""
+]
+},
+"SG_rhea_customer_0_1": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "Good customer?",
+"dur": 1.17,
+"variants": [
+""
+]
+},
+"SG_rhea_customer_0_2": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.28,
+"variants": [
+""
+]
+},
+"SG_rhea_customer_1_0": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"SG_rhea_customer_1_1": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"SG_rhea_haggler_0_0": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"SG_rhea_haggler_0_1": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "Did it work?",
+"dur": 0.88,
+"variants": [
+""
+]
+},
+"SG_rhea_haggler_0_2": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "…Don't ask.",
+"dur": 0.95,
+"variants": [
+""
+]
+},
+"SG_rhea_helped_0_0": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"SG_rhea_helped_0_1": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "Huh. Decent of them.",
+"dur": 1.38,
+"variants": [
+""
+]
+},
+"SG_rhea_helped_1_0": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"SG_rhea_helped_1_1": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "Then you'd better pay it back.",
+"dur": 1.67,
+"variants": [
+""
+]
+},
+"SG_rhea_friend_0_0": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"SG_rhea_friend_0_1": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "You like everyone.",
+"dur": 1.31,
+"variants": [
+""
+]
+},
+"SG_rhea_friend_0_2": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "Not everyone.",
+"dur": 1.38,
+"variants": [
+""
+]
+},
+"SG_rhea_friend_1_0": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.85,
+"variants": [
+""
+]
+},
+"SG_rhea_friend_1_1": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "You two are getting close, huh?",
+"dur": 1.6,
+"variants": [
+""
+]
+},
+"SG_rhea_new_0_0": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"SG_rhea_new_0_1": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.56,
+"variants": [
+""
+]
+},
+"SG_rhea_devil": {
+"speaker": "OFFICER RHEA BANKS",
+"text": "Oh — speak of the devil.",
+"dur": 1.66,
+"variants": [
+""
+]
+},
+"SG_marco_trouble_0_0": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.86,
+"variants": [
+""
+]
+},
+"SG_marco_trouble_0_1": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "That one's going to get somebody hurt.",
+"dur": 2.42,
+"variants": [
+""
+]
+},
+"SG_marco_trouble_1_0": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 3.28,
+"variants": [
+""
+]
+},
+"SG_marco_trouble_1_1": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "Can't say I'm surprised.",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"SG_marco_customer_0_0": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 3.93,
+"variants": [
+""
+]
+},
+"SG_marco_customer_0_1": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "Good customer?",
+"dur": 1.22,
+"variants": [
+""
+]
+},
+"SG_marco_customer_0_2": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.59,
+"variants": [
+""
+]
+},
+"SG_marco_customer_1_0": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"SG_marco_customer_1_1": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.75,
+"variants": [
+""
+]
+},
+"SG_marco_haggler_0_0": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 3.47,
+"variants": [
+""
+]
+},
+"SG_marco_haggler_0_1": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "Did it work?",
+"dur": 1.05,
+"variants": [
+""
+]
+},
+"SG_marco_haggler_0_2": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "…Don't ask.",
+"dur": 1.08,
+"variants": [
+""
+]
+},
+"SG_marco_helped_0_0": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 4.48,
+"variants": [
+""
+]
+},
+"SG_marco_helped_0_1": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "Huh. Decent of them.",
+"dur": 1.68,
+"variants": [
+""
+]
+},
+"SG_marco_helped_1_0": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"SG_marco_helped_1_1": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "Then you'd better pay it back.",
+"dur": 1.63,
+"variants": [
+""
+]
+},
+"SG_marco_friend_0_0": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "The Operator stopped by again. I like them.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"SG_marco_friend_0_1": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "You like everyone.",
+"dur": 1.75,
+"variants": [
+""
+]
+},
+"SG_marco_friend_0_2": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "Not everyone.",
+"dur": 1.19,
+"variants": [
+""
+]
+},
+"SG_marco_friend_1_0": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"SG_marco_friend_1_1": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "You two are getting close, huh?",
+"dur": 1.98,
+"variants": [
+""
+]
+},
+"SG_marco_new_0_0": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.77,
+"variants": [
+""
+]
+},
+"SG_marco_new_0_1": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"SG_marco_devil": {
+"speaker": "OFFICER MARCO DIAZ",
+"text": "Oh — speak of the devil.",
+"dur": 2.23,
+"variants": [
+""
+]
+},
+"SG_benny_trouble_0_0": {
+"speaker": "BENNY REYES",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.51,
+"variants": [
+""
+]
+},
+"SG_benny_trouble_0_1": {
+"speaker": "BENNY REYES",
+"text": "That one's going to get somebody hurt.",
+"dur": 2.02,
+"variants": [
+""
+]
+},
+"SG_benny_trouble_1_0": {
+"speaker": "BENNY REYES",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 3.33,
+"variants": [
+""
+]
+},
+"SG_benny_trouble_1_1": {
+"speaker": "BENNY REYES",
+"text": "Can't say I'm surprised.",
+"dur": 1.73,
+"variants": [
+""
+]
+},
+"SG_benny_customer_0_0": {
+"speaker": "BENNY REYES",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 3.04,
+"variants": [
+""
+]
+},
+"SG_benny_customer_0_1": {
+"speaker": "BENNY REYES",
+"text": "Good customer?",
+"dur": 1.2,
+"variants": [
+""
+]
+},
+"SG_benny_customer_0_2": {
+"speaker": "BENNY REYES",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.13,
+"variants": [
+""
+]
+},
+"SG_benny_customer_1_0": {
+"speaker": "BENNY REYES",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 2.96,
+"variants": [
+""
+]
+},
+"SG_benny_customer_1_1": {
+"speaker": "BENNY REYES",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"SG_benny_haggler_0_0": {
+"speaker": "BENNY REYES",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"SG_benny_haggler_0_1": {
+"speaker": "BENNY REYES",
+"text": "Did it work?",
+"dur": 0.88,
+"variants": [
+""
+]
+},
+"SG_benny_haggler_0_2": {
+"speaker": "BENNY REYES",
+"text": "…Don't ask.",
+"dur": 1.06,
+"variants": [
+""
+]
+},
+"SG_benny_helped_0_0": {
+"speaker": "BENNY REYES",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.83,
+"variants": [
+""
+]
+},
+"SG_benny_helped_0_1": {
+"speaker": "BENNY REYES",
+"text": "Huh. Decent of them.",
+"dur": 1.52,
+"variants": [
+""
+]
+},
+"SG_benny_helped_1_0": {
+"speaker": "BENNY REYES",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"SG_benny_helped_1_1": {
+"speaker": "BENNY REYES",
+"text": "Then you'd better pay it back.",
+"dur": 1.53,
+"variants": [
+""
+]
+},
+"SG_benny_friend_0_0": {
+"speaker": "BENNY REYES",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.47,
+"variants": [
+""
+]
+},
+"SG_benny_friend_0_1": {
+"speaker": "BENNY REYES",
+"text": "You like everyone.",
+"dur": 1.2,
+"variants": [
+""
+]
+},
+"SG_benny_friend_0_2": {
+"speaker": "BENNY REYES",
+"text": "Not everyone.",
+"dur": 1.08,
+"variants": [
+""
+]
+},
+"SG_benny_friend_1_0": {
+"speaker": "BENNY REYES",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"SG_benny_friend_1_1": {
+"speaker": "BENNY REYES",
+"text": "You two are getting close, huh?",
+"dur": 1.67,
+"variants": [
+""
+]
+},
+"SG_benny_new_0_0": {
+"speaker": "BENNY REYES",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.55,
+"variants": [
+""
+]
+},
+"SG_benny_new_0_1": {
+"speaker": "BENNY REYES",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"SG_benny_devil": {
+"speaker": "BENNY REYES",
+"text": "Oh — speak of the devil.",
+"dur": 1.81,
+"variants": [
+""
+]
+},
+"SG_moss_trouble_0_0": {
+"speaker": "OLD MOSS",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.55,
+"variants": [
+""
+]
+},
+"SG_moss_trouble_0_1": {
+"speaker": "OLD MOSS",
+"text": "That one's going to get somebody hurt.",
+"dur": 2.21,
+"variants": [
+""
+]
+},
+"SG_moss_trouble_1_0": {
+"speaker": "OLD MOSS",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 3.13,
+"variants": [
+""
+]
+},
+"SG_moss_trouble_1_1": {
+"speaker": "OLD MOSS",
+"text": "Can't say I'm surprised.",
+"dur": 1.69,
+"variants": [
+""
+]
+},
+"SG_moss_customer_0_0": {
+"speaker": "OLD MOSS",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 3.39,
+"variants": [
+""
+]
+},
+"SG_moss_customer_0_1": {
+"speaker": "OLD MOSS",
+"text": "Good customer?",
+"dur": 1.05,
+"variants": [
+""
+]
+},
+"SG_moss_customer_0_2": {
+"speaker": "OLD MOSS",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.34,
+"variants": [
+""
+]
+},
+"SG_moss_customer_1_0": {
+"speaker": "OLD MOSS",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 3.34,
+"variants": [
+""
+]
+},
+"SG_moss_customer_1_1": {
+"speaker": "OLD MOSS",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.38,
+"variants": [
+""
+]
+},
+"SG_moss_haggler_0_0": {
+"speaker": "OLD MOSS",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.9,
+"variants": [
+""
+]
+},
+"SG_moss_haggler_0_1": {
+"speaker": "OLD MOSS",
+"text": "Did it work?",
+"dur": 0.99,
+"variants": [
+""
+]
+},
+"SG_moss_haggler_0_2": {
+"speaker": "OLD MOSS",
+"text": "…Don't ask.",
+"dur": 0.97,
+"variants": [
+""
+]
+},
+"SG_moss_helped_0_0": {
+"speaker": "OLD MOSS",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.99,
+"variants": [
+""
+]
+},
+"SG_moss_helped_0_1": {
+"speaker": "OLD MOSS",
+"text": "Huh. Decent of them.",
+"dur": 1.54,
+"variants": [
+""
+]
+},
+"SG_moss_helped_1_0": {
+"speaker": "OLD MOSS",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.74,
+"variants": [
+""
+]
+},
+"SG_moss_helped_1_1": {
+"speaker": "OLD MOSS",
+"text": "Then you'd better pay it back.",
+"dur": 1.52,
+"variants": [
+""
+]
+},
+"SG_moss_friend_0_0": {
+"speaker": "OLD MOSS",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.7,
+"variants": [
+""
+]
+},
+"SG_moss_friend_0_1": {
+"speaker": "OLD MOSS",
+"text": "You like everyone.",
+"dur": 1.28,
+"variants": [
+""
+]
+},
+"SG_moss_friend_0_2": {
+"speaker": "OLD MOSS",
+"text": "Not everyone.",
+"dur": 1.16,
+"variants": [
+""
+]
+},
+"SG_moss_friend_1_0": {
+"speaker": "OLD MOSS",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"SG_moss_friend_1_1": {
+"speaker": "OLD MOSS",
+"text": "You two are getting close, huh?",
+"dur": 1.75,
+"variants": [
+""
+]
+},
+"SG_moss_new_0_0": {
+"speaker": "OLD MOSS",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.53,
+"variants": [
+""
+]
+},
+"SG_moss_new_0_1": {
+"speaker": "OLD MOSS",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"SG_moss_devil": {
+"speaker": "OLD MOSS",
+"text": "Oh — speak of the devil.",
+"dur": 1.85,
+"variants": [
+""
+]
+},
+"SG_juno_trouble_0_0": {
+"speaker": "JUNO PARK",
+"text": "Did you hear about the shooting by the plaza? The Operator again.",
+"dur": 3.19,
+"variants": [
+""
+]
+},
+"SG_juno_trouble_0_1": {
+"speaker": "JUNO PARK",
+"text": "That one's going to get somebody hurt.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"SG_juno_trouble_1_0": {
+"speaker": "JUNO PARK",
+"text": "The Operator had the police on the avenue yesterday.",
+"dur": 2.72,
+"variants": [
+""
+]
+},
+"SG_juno_trouble_1_1": {
+"speaker": "JUNO PARK",
+"text": "Can't say I'm surprised.",
+"dur": 1.49,
+"variants": [
+""
+]
+},
+"SG_juno_customer_0_0": {
+"speaker": "JUNO PARK",
+"text": "The Operator's been buying from me. Regular as clockwork.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"SG_juno_customer_0_1": {
+"speaker": "JUNO PARK",
+"text": "Good customer?",
+"dur": 1.18,
+"variants": [
+""
+]
+},
+"SG_juno_customer_0_2": {
+"speaker": "JUNO PARK",
+"text": "Pays on time. That's all I ask.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"SG_juno_customer_1_0": {
+"speaker": "JUNO PARK",
+"text": "You know the Operator? Bought half my stock this week.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"SG_juno_customer_1_1": {
+"speaker": "JUNO PARK",
+"text": "Must be hungry work, whatever they do.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"SG_juno_haggler_0_0": {
+"speaker": "JUNO PARK",
+"text": "The Operator tried to haggle me down. Me!",
+"dur": 2.6,
+"variants": [
+""
+]
+},
+"SG_juno_haggler_0_1": {
+"speaker": "JUNO PARK",
+"text": "Did it work?",
+"dur": 0.88,
+"variants": [
+""
+]
+},
+"SG_juno_haggler_0_2": {
+"speaker": "JUNO PARK",
+"text": "…Don't ask.",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"SG_juno_helped_0_0": {
+"speaker": "JUNO PARK",
+"text": "The Operator ran a delivery for me. Didn't even ask what was in it.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"SG_juno_helped_0_1": {
+"speaker": "JUNO PARK",
+"text": "Huh. Decent of them.",
+"dur": 1.53,
+"variants": [
+""
+]
+},
+"SG_juno_helped_1_0": {
+"speaker": "JUNO PARK",
+"text": "I owe the Operator one, you know. Helped me out.",
+"dur": 2.96,
+"variants": [
+""
+]
+},
+"SG_juno_helped_1_1": {
+"speaker": "JUNO PARK",
+"text": "Then you'd better pay it back.",
+"dur": 1.32,
+"variants": [
+""
+]
+},
+"SG_juno_friend_0_0": {
+"speaker": "JUNO PARK",
+"text": "The Operator stopped by again. I like them.",
+"dur": 2.4,
+"variants": [
+""
+]
+},
+"SG_juno_friend_0_1": {
+"speaker": "JUNO PARK",
+"text": "You like everyone.",
+"dur": 1.31,
+"variants": [
+""
+]
+},
+"SG_juno_friend_0_2": {
+"speaker": "JUNO PARK",
+"text": "Not everyone.",
+"dur": 1.05,
+"variants": [
+""
+]
+},
+"SG_juno_friend_1_0": {
+"speaker": "JUNO PARK",
+"text": "If you see the Operator, tell them to come by.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"SG_juno_friend_1_1": {
+"speaker": "JUNO PARK",
+"text": "You two are getting close, huh?",
+"dur": 1.7,
+"variants": [
+""
+]
+},
+"SG_juno_new_0_0": {
+"speaker": "JUNO PARK",
+"text": "Have you met the new Operator? Quiet type.",
+"dur": 2.28,
+"variants": [
+""
+]
+},
+"SG_juno_new_0_1": {
+"speaker": "JUNO PARK",
+"text": "Quiet's fine. Quiet doesn't break things.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"SG_juno_devil": {
+"speaker": "JUNO PARK",
+"text": "Oh — speak of the devil.",
+"dur": 1.81,
+"variants": [
+""
+]
+},
 "SW_rosa_0": {
 "speaker": "ROSA DELGADO",
 "text": "Oh, here it comes. Get under cover, love!",
@@ -42569,6 +47945,678 @@
 "DEX OKORO|Sold out — come back tomorrow, I restock first thing.": "SH_dex_say_53",
 "DEX OKORO|We already shook on it. Fifteen off, today only.": "SH_dex_say_48",
 "DEX OKORO|Asked and answered. Prices are on the board.": "SH_dex_say_44",
+"ROSA DELGADO|Did you hear about the shooting by the plaza? The Operator again.": "SG_rosa_trouble_0_0",
+"ROSA DELGADO|That one's going to get somebody hurt.": "SG_rosa_trouble_0_1",
+"ROSA DELGADO|The Operator had the police on the avenue yesterday.": "SG_rosa_trouble_1_0",
+"ROSA DELGADO|Can't say I'm surprised.": "SG_rosa_trouble_1_1",
+"ROSA DELGADO|The Operator's been buying from me. Regular as clockwork.": "SG_rosa_customer_0_0",
+"ROSA DELGADO|Good customer?": "SG_rosa_customer_0_1",
+"ROSA DELGADO|Pays on time. That's all I ask.": "SG_rosa_customer_0_2",
+"ROSA DELGADO|You know the Operator? Bought half my stock this week.": "SG_rosa_customer_1_0",
+"ROSA DELGADO|Must be hungry work, whatever they do.": "SG_rosa_customer_1_1",
+"ROSA DELGADO|The Operator tried to haggle me down. Me!": "SG_rosa_haggler_0_0",
+"ROSA DELGADO|Did it work?": "SG_rosa_haggler_0_1",
+"ROSA DELGADO|…Don't ask.": "SG_rosa_haggler_0_2",
+"ROSA DELGADO|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_rosa_helped_0_0",
+"ROSA DELGADO|Huh. Decent of them.": "SG_rosa_helped_0_1",
+"ROSA DELGADO|I owe the Operator one, you know. Helped me out.": "SG_rosa_helped_1_0",
+"ROSA DELGADO|Then you'd better pay it back.": "SG_rosa_helped_1_1",
+"ROSA DELGADO|The Operator stopped by again. I like them.": "SG_rosa_friend_0_0",
+"ROSA DELGADO|You like everyone.": "SG_rosa_friend_0_1",
+"ROSA DELGADO|Not everyone.": "SG_rosa_friend_0_2",
+"ROSA DELGADO|If you see the Operator, tell them to come by.": "SG_rosa_friend_1_0",
+"ROSA DELGADO|You two are getting close, huh?": "SG_rosa_friend_1_1",
+"ROSA DELGADO|Have you met the new Operator? Quiet type.": "SG_rosa_new_0_0",
+"ROSA DELGADO|Quiet's fine. Quiet doesn't break things.": "SG_rosa_new_0_1",
+"ROSA DELGADO|Oh — speak of the devil.": "SG_rosa_devil",
+"SAMUEL ADEYEMI|Did you hear about the shooting by the plaza? The Operator again.": "SG_samuel_trouble_0_0",
+"SAMUEL ADEYEMI|That one's going to get somebody hurt.": "SG_samuel_trouble_0_1",
+"SAMUEL ADEYEMI|The Operator had the police on the avenue yesterday.": "SG_samuel_trouble_1_0",
+"SAMUEL ADEYEMI|Can't say I'm surprised.": "SG_samuel_trouble_1_1",
+"SAMUEL ADEYEMI|The Operator's been buying from me. Regular as clockwork.": "SG_samuel_customer_0_0",
+"SAMUEL ADEYEMI|Good customer?": "SG_samuel_customer_0_1",
+"SAMUEL ADEYEMI|Pays on time. That's all I ask.": "SG_samuel_customer_0_2",
+"SAMUEL ADEYEMI|You know the Operator? Bought half my stock this week.": "SG_samuel_customer_1_0",
+"SAMUEL ADEYEMI|Must be hungry work, whatever they do.": "SG_samuel_customer_1_1",
+"SAMUEL ADEYEMI|The Operator tried to haggle me down. Me!": "SG_samuel_haggler_0_0",
+"SAMUEL ADEYEMI|Did it work?": "SG_samuel_haggler_0_1",
+"SAMUEL ADEYEMI|…Don't ask.": "SG_samuel_haggler_0_2",
+"SAMUEL ADEYEMI|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_samuel_helped_0_0",
+"SAMUEL ADEYEMI|Huh. Decent of them.": "SG_samuel_helped_0_1",
+"SAMUEL ADEYEMI|I owe the Operator one, you know. Helped me out.": "SG_samuel_helped_1_0",
+"SAMUEL ADEYEMI|Then you'd better pay it back.": "SG_samuel_helped_1_1",
+"SAMUEL ADEYEMI|The Operator stopped by again. I like them.": "SG_samuel_friend_0_0",
+"SAMUEL ADEYEMI|You like everyone.": "SG_samuel_friend_0_1",
+"SAMUEL ADEYEMI|Not everyone.": "SG_samuel_friend_0_2",
+"SAMUEL ADEYEMI|If you see the Operator, tell them to come by.": "SG_samuel_friend_1_0",
+"SAMUEL ADEYEMI|You two are getting close, huh?": "SG_samuel_friend_1_1",
+"SAMUEL ADEYEMI|Have you met the new Operator? Quiet type.": "SG_samuel_new_0_0",
+"SAMUEL ADEYEMI|Quiet's fine. Quiet doesn't break things.": "SG_samuel_new_0_1",
+"SAMUEL ADEYEMI|Oh — speak of the devil.": "SG_samuel_devil",
+"MARCUS OKAFOR|Did you hear about the shooting by the plaza? The Operator again.": "SG_marcus_trouble_0_0",
+"MARCUS OKAFOR|That one's going to get somebody hurt.": "SG_marcus_trouble_0_1",
+"MARCUS OKAFOR|The Operator had the police on the avenue yesterday.": "SG_marcus_trouble_1_0",
+"MARCUS OKAFOR|Can't say I'm surprised.": "SG_marcus_trouble_1_1",
+"MARCUS OKAFOR|The Operator's been buying from me. Regular as clockwork.": "SG_marcus_customer_0_0",
+"MARCUS OKAFOR|Good customer?": "SG_marcus_customer_0_1",
+"MARCUS OKAFOR|Pays on time. That's all I ask.": "SG_marcus_customer_0_2",
+"MARCUS OKAFOR|You know the Operator? Bought half my stock this week.": "SG_marcus_customer_1_0",
+"MARCUS OKAFOR|Must be hungry work, whatever they do.": "SG_marcus_customer_1_1",
+"MARCUS OKAFOR|The Operator tried to haggle me down. Me!": "SG_marcus_haggler_0_0",
+"MARCUS OKAFOR|Did it work?": "SG_marcus_haggler_0_1",
+"MARCUS OKAFOR|…Don't ask.": "SG_marcus_haggler_0_2",
+"MARCUS OKAFOR|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_marcus_helped_0_0",
+"MARCUS OKAFOR|Huh. Decent of them.": "SG_marcus_helped_0_1",
+"MARCUS OKAFOR|I owe the Operator one, you know. Helped me out.": "SG_marcus_helped_1_0",
+"MARCUS OKAFOR|Then you'd better pay it back.": "SG_marcus_helped_1_1",
+"MARCUS OKAFOR|The Operator stopped by again. I like them.": "SG_marcus_friend_0_0",
+"MARCUS OKAFOR|You like everyone.": "SG_marcus_friend_0_1",
+"MARCUS OKAFOR|Not everyone.": "SG_marcus_friend_0_2",
+"MARCUS OKAFOR|If you see the Operator, tell them to come by.": "SG_marcus_friend_1_0",
+"MARCUS OKAFOR|You two are getting close, huh?": "SG_marcus_friend_1_1",
+"MARCUS OKAFOR|Have you met the new Operator? Quiet type.": "SG_marcus_new_0_0",
+"MARCUS OKAFOR|Quiet's fine. Quiet doesn't break things.": "SG_marcus_new_0_1",
+"MARCUS OKAFOR|Oh — speak of the devil.": "SG_marcus_devil",
+"PRIYA RAMAN|Did you hear about the shooting by the plaza? The Operator again.": "SG_priya_trouble_0_0",
+"PRIYA RAMAN|That one's going to get somebody hurt.": "SG_priya_trouble_0_1",
+"PRIYA RAMAN|The Operator had the police on the avenue yesterday.": "SG_priya_trouble_1_0",
+"PRIYA RAMAN|Can't say I'm surprised.": "SG_priya_trouble_1_1",
+"PRIYA RAMAN|The Operator's been buying from me. Regular as clockwork.": "SG_priya_customer_0_0",
+"PRIYA RAMAN|Good customer?": "SG_priya_customer_0_1",
+"PRIYA RAMAN|Pays on time. That's all I ask.": "SG_priya_customer_0_2",
+"PRIYA RAMAN|You know the Operator? Bought half my stock this week.": "SG_priya_customer_1_0",
+"PRIYA RAMAN|Must be hungry work, whatever they do.": "SG_priya_customer_1_1",
+"PRIYA RAMAN|The Operator tried to haggle me down. Me!": "SG_priya_haggler_0_0",
+"PRIYA RAMAN|Did it work?": "SG_priya_haggler_0_1",
+"PRIYA RAMAN|…Don't ask.": "SG_priya_haggler_0_2",
+"PRIYA RAMAN|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_priya_helped_0_0",
+"PRIYA RAMAN|Huh. Decent of them.": "SG_priya_helped_0_1",
+"PRIYA RAMAN|I owe the Operator one, you know. Helped me out.": "SG_priya_helped_1_0",
+"PRIYA RAMAN|Then you'd better pay it back.": "SG_priya_helped_1_1",
+"PRIYA RAMAN|The Operator stopped by again. I like them.": "SG_priya_friend_0_0",
+"PRIYA RAMAN|You like everyone.": "SG_priya_friend_0_1",
+"PRIYA RAMAN|Not everyone.": "SG_priya_friend_0_2",
+"PRIYA RAMAN|If you see the Operator, tell them to come by.": "SG_priya_friend_1_0",
+"PRIYA RAMAN|You two are getting close, huh?": "SG_priya_friend_1_1",
+"PRIYA RAMAN|Have you met the new Operator? Quiet type.": "SG_priya_new_0_0",
+"PRIYA RAMAN|Quiet's fine. Quiet doesn't break things.": "SG_priya_new_0_1",
+"PRIYA RAMAN|Oh — speak of the devil.": "SG_priya_devil",
+"THEO BRANDT|Did you hear about the shooting by the plaza? The Operator again.": "SG_theo_trouble_0_0",
+"THEO BRANDT|That one's going to get somebody hurt.": "SG_theo_trouble_0_1",
+"THEO BRANDT|The Operator had the police on the avenue yesterday.": "SG_theo_trouble_1_0",
+"THEO BRANDT|Can't say I'm surprised.": "SG_theo_trouble_1_1",
+"THEO BRANDT|The Operator's been buying from me. Regular as clockwork.": "SG_theo_customer_0_0",
+"THEO BRANDT|Good customer?": "SG_theo_customer_0_1",
+"THEO BRANDT|Pays on time. That's all I ask.": "SG_theo_customer_0_2",
+"THEO BRANDT|You know the Operator? Bought half my stock this week.": "SG_theo_customer_1_0",
+"THEO BRANDT|Must be hungry work, whatever they do.": "SG_theo_customer_1_1",
+"THEO BRANDT|The Operator tried to haggle me down. Me!": "SG_theo_haggler_0_0",
+"THEO BRANDT|Did it work?": "SG_theo_haggler_0_1",
+"THEO BRANDT|…Don't ask.": "SG_theo_haggler_0_2",
+"THEO BRANDT|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_theo_helped_0_0",
+"THEO BRANDT|Huh. Decent of them.": "SG_theo_helped_0_1",
+"THEO BRANDT|I owe the Operator one, you know. Helped me out.": "SG_theo_helped_1_0",
+"THEO BRANDT|Then you'd better pay it back.": "SG_theo_helped_1_1",
+"THEO BRANDT|The Operator stopped by again. I like them.": "SG_theo_friend_0_0",
+"THEO BRANDT|You like everyone.": "SG_theo_friend_0_1",
+"THEO BRANDT|Not everyone.": "SG_theo_friend_0_2",
+"THEO BRANDT|If you see the Operator, tell them to come by.": "SG_theo_friend_1_0",
+"THEO BRANDT|You two are getting close, huh?": "SG_theo_friend_1_1",
+"THEO BRANDT|Have you met the new Operator? Quiet type.": "SG_theo_new_0_0",
+"THEO BRANDT|Quiet's fine. Quiet doesn't break things.": "SG_theo_new_0_1",
+"THEO BRANDT|Oh — speak of the devil.": "SG_theo_devil",
+"JONAH PRICE|Did you hear about the shooting by the plaza? The Operator again.": "SG_jonah_trouble_0_0",
+"JONAH PRICE|That one's going to get somebody hurt.": "SG_jonah_trouble_0_1",
+"JONAH PRICE|The Operator had the police on the avenue yesterday.": "SG_jonah_trouble_1_0",
+"JONAH PRICE|Can't say I'm surprised.": "SG_jonah_trouble_1_1",
+"JONAH PRICE|The Operator's been buying from me. Regular as clockwork.": "SG_jonah_customer_0_0",
+"JONAH PRICE|Good customer?": "SG_jonah_customer_0_1",
+"JONAH PRICE|Pays on time. That's all I ask.": "SG_jonah_customer_0_2",
+"JONAH PRICE|You know the Operator? Bought half my stock this week.": "SG_jonah_customer_1_0",
+"JONAH PRICE|Must be hungry work, whatever they do.": "SG_jonah_customer_1_1",
+"JONAH PRICE|The Operator tried to haggle me down. Me!": "SG_jonah_haggler_0_0",
+"JONAH PRICE|Did it work?": "SG_jonah_haggler_0_1",
+"JONAH PRICE|…Don't ask.": "SG_jonah_haggler_0_2",
+"JONAH PRICE|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_jonah_helped_0_0",
+"JONAH PRICE|Huh. Decent of them.": "SG_jonah_helped_0_1",
+"JONAH PRICE|I owe the Operator one, you know. Helped me out.": "SG_jonah_helped_1_0",
+"JONAH PRICE|Then you'd better pay it back.": "SG_jonah_helped_1_1",
+"JONAH PRICE|The Operator stopped by again. I like them.": "SG_jonah_friend_0_0",
+"JONAH PRICE|You like everyone.": "SG_jonah_friend_0_1",
+"JONAH PRICE|Not everyone.": "SG_jonah_friend_0_2",
+"JONAH PRICE|If you see the Operator, tell them to come by.": "SG_jonah_friend_1_0",
+"JONAH PRICE|You two are getting close, huh?": "SG_jonah_friend_1_1",
+"JONAH PRICE|Have you met the new Operator? Quiet type.": "SG_jonah_new_0_0",
+"JONAH PRICE|Quiet's fine. Quiet doesn't break things.": "SG_jonah_new_0_1",
+"JONAH PRICE|Oh — speak of the devil.": "SG_jonah_devil",
+"OFFICER DANA KIM|Did you hear about the shooting by the plaza? The Operator again.": "SG_dana_trouble_0_0",
+"OFFICER DANA KIM|That one's going to get somebody hurt.": "SG_dana_trouble_0_1",
+"OFFICER DANA KIM|The Operator had the police on the avenue yesterday.": "SG_dana_trouble_1_0",
+"OFFICER DANA KIM|Can't say I'm surprised.": "SG_dana_trouble_1_1",
+"OFFICER DANA KIM|The Operator's been buying from me. Regular as clockwork.": "SG_dana_customer_0_0",
+"OFFICER DANA KIM|Good customer?": "SG_dana_customer_0_1",
+"OFFICER DANA KIM|Pays on time. That's all I ask.": "SG_dana_customer_0_2",
+"OFFICER DANA KIM|You know the Operator? Bought half my stock this week.": "SG_dana_customer_1_0",
+"OFFICER DANA KIM|Must be hungry work, whatever they do.": "SG_dana_customer_1_1",
+"OFFICER DANA KIM|The Operator tried to haggle me down. Me!": "SG_dana_haggler_0_0",
+"OFFICER DANA KIM|Did it work?": "SG_dana_haggler_0_1",
+"OFFICER DANA KIM|…Don't ask.": "SG_dana_haggler_0_2",
+"OFFICER DANA KIM|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_dana_helped_0_0",
+"OFFICER DANA KIM|Huh. Decent of them.": "SG_dana_helped_0_1",
+"OFFICER DANA KIM|I owe the Operator one, you know. Helped me out.": "SG_dana_helped_1_0",
+"OFFICER DANA KIM|Then you'd better pay it back.": "SG_dana_helped_1_1",
+"OFFICER DANA KIM|The Operator stopped by again. I like them.": "SG_dana_friend_0_0",
+"OFFICER DANA KIM|You like everyone.": "SG_dana_friend_0_1",
+"OFFICER DANA KIM|Not everyone.": "SG_dana_friend_0_2",
+"OFFICER DANA KIM|If you see the Operator, tell them to come by.": "SG_dana_friend_1_0",
+"OFFICER DANA KIM|You two are getting close, huh?": "SG_dana_friend_1_1",
+"OFFICER DANA KIM|Have you met the new Operator? Quiet type.": "SG_dana_new_0_0",
+"OFFICER DANA KIM|Quiet's fine. Quiet doesn't break things.": "SG_dana_new_0_1",
+"OFFICER DANA KIM|Oh — speak of the devil.": "SG_dana_devil",
+"OFFICER LUIS MORENO|Did you hear about the shooting by the plaza? The Operator again.": "SG_luis_trouble_0_0",
+"OFFICER LUIS MORENO|That one's going to get somebody hurt.": "SG_luis_trouble_0_1",
+"OFFICER LUIS MORENO|The Operator had the police on the avenue yesterday.": "SG_luis_trouble_1_0",
+"OFFICER LUIS MORENO|Can't say I'm surprised.": "SG_luis_trouble_1_1",
+"OFFICER LUIS MORENO|The Operator's been buying from me. Regular as clockwork.": "SG_luis_customer_0_0",
+"OFFICER LUIS MORENO|Good customer?": "SG_luis_customer_0_1",
+"OFFICER LUIS MORENO|Pays on time. That's all I ask.": "SG_luis_customer_0_2",
+"OFFICER LUIS MORENO|You know the Operator? Bought half my stock this week.": "SG_luis_customer_1_0",
+"OFFICER LUIS MORENO|Must be hungry work, whatever they do.": "SG_luis_customer_1_1",
+"OFFICER LUIS MORENO|The Operator tried to haggle me down. Me!": "SG_luis_haggler_0_0",
+"OFFICER LUIS MORENO|Did it work?": "SG_luis_haggler_0_1",
+"OFFICER LUIS MORENO|…Don't ask.": "SG_luis_haggler_0_2",
+"OFFICER LUIS MORENO|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_luis_helped_0_0",
+"OFFICER LUIS MORENO|Huh. Decent of them.": "SG_luis_helped_0_1",
+"OFFICER LUIS MORENO|I owe the Operator one, you know. Helped me out.": "SG_luis_helped_1_0",
+"OFFICER LUIS MORENO|Then you'd better pay it back.": "SG_luis_helped_1_1",
+"OFFICER LUIS MORENO|The Operator stopped by again. I like them.": "SG_luis_friend_0_0",
+"OFFICER LUIS MORENO|You like everyone.": "SG_luis_friend_0_1",
+"OFFICER LUIS MORENO|Not everyone.": "SG_luis_friend_0_2",
+"OFFICER LUIS MORENO|If you see the Operator, tell them to come by.": "SG_luis_friend_1_0",
+"OFFICER LUIS MORENO|You two are getting close, huh?": "SG_luis_friend_1_1",
+"OFFICER LUIS MORENO|Have you met the new Operator? Quiet type.": "SG_luis_new_0_0",
+"OFFICER LUIS MORENO|Quiet's fine. Quiet doesn't break things.": "SG_luis_new_0_1",
+"OFFICER LUIS MORENO|Oh — speak of the devil.": "SG_luis_devil",
+"JADE WALKER|Did you hear about the shooting by the plaza? The Operator again.": "SG_jade_trouble_0_0",
+"JADE WALKER|That one's going to get somebody hurt.": "SG_jade_trouble_0_1",
+"JADE WALKER|The Operator had the police on the avenue yesterday.": "SG_jade_trouble_1_0",
+"JADE WALKER|Can't say I'm surprised.": "SG_jade_trouble_1_1",
+"JADE WALKER|The Operator's been buying from me. Regular as clockwork.": "SG_jade_customer_0_0",
+"JADE WALKER|Good customer?": "SG_jade_customer_0_1",
+"JADE WALKER|Pays on time. That's all I ask.": "SG_jade_customer_0_2",
+"JADE WALKER|You know the Operator? Bought half my stock this week.": "SG_jade_customer_1_0",
+"JADE WALKER|Must be hungry work, whatever they do.": "SG_jade_customer_1_1",
+"JADE WALKER|The Operator tried to haggle me down. Me!": "SG_jade_haggler_0_0",
+"JADE WALKER|Did it work?": "SG_jade_haggler_0_1",
+"JADE WALKER|…Don't ask.": "SG_jade_haggler_0_2",
+"JADE WALKER|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_jade_helped_0_0",
+"JADE WALKER|Huh. Decent of them.": "SG_jade_helped_0_1",
+"JADE WALKER|I owe the Operator one, you know. Helped me out.": "SG_jade_helped_1_0",
+"JADE WALKER|Then you'd better pay it back.": "SG_jade_helped_1_1",
+"JADE WALKER|The Operator stopped by again. I like them.": "SG_jade_friend_0_0",
+"JADE WALKER|You like everyone.": "SG_jade_friend_0_1",
+"JADE WALKER|Not everyone.": "SG_jade_friend_0_2",
+"JADE WALKER|If you see the Operator, tell them to come by.": "SG_jade_friend_1_0",
+"JADE WALKER|You two are getting close, huh?": "SG_jade_friend_1_1",
+"JADE WALKER|Have you met the new Operator? Quiet type.": "SG_jade_new_0_0",
+"JADE WALKER|Quiet's fine. Quiet doesn't break things.": "SG_jade_new_0_1",
+"JADE WALKER|Oh — speak of the devil.": "SG_jade_devil",
+"MEI LIN|Did you hear about the shooting by the plaza? The Operator again.": "SG_mei_trouble_0_0",
+"MEI LIN|That one's going to get somebody hurt.": "SG_mei_trouble_0_1",
+"MEI LIN|The Operator had the police on the avenue yesterday.": "SG_mei_trouble_1_0",
+"MEI LIN|Can't say I'm surprised.": "SG_mei_trouble_1_1",
+"MEI LIN|The Operator's been buying from me. Regular as clockwork.": "SG_mei_customer_0_0",
+"MEI LIN|Good customer?": "SG_mei_customer_0_1",
+"MEI LIN|Pays on time. That's all I ask.": "SG_mei_customer_0_2",
+"MEI LIN|You know the Operator? Bought half my stock this week.": "SG_mei_customer_1_0",
+"MEI LIN|Must be hungry work, whatever they do.": "SG_mei_customer_1_1",
+"MEI LIN|The Operator tried to haggle me down. Me!": "SG_mei_haggler_0_0",
+"MEI LIN|Did it work?": "SG_mei_haggler_0_1",
+"MEI LIN|…Don't ask.": "SG_mei_haggler_0_2",
+"MEI LIN|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_mei_helped_0_0",
+"MEI LIN|Huh. Decent of them.": "SG_mei_helped_0_1",
+"MEI LIN|I owe the Operator one, you know. Helped me out.": "SG_mei_helped_1_0",
+"MEI LIN|Then you'd better pay it back.": "SG_mei_helped_1_1",
+"MEI LIN|The Operator stopped by again. I like them.": "SG_mei_friend_0_0",
+"MEI LIN|You like everyone.": "SG_mei_friend_0_1",
+"MEI LIN|Not everyone.": "SG_mei_friend_0_2",
+"MEI LIN|If you see the Operator, tell them to come by.": "SG_mei_friend_1_0",
+"MEI LIN|You two are getting close, huh?": "SG_mei_friend_1_1",
+"MEI LIN|Have you met the new Operator? Quiet type.": "SG_mei_new_0_0",
+"MEI LIN|Quiet's fine. Quiet doesn't break things.": "SG_mei_new_0_1",
+"MEI LIN|Oh — speak of the devil.": "SG_mei_devil",
+"NINA PETROVA|Did you hear about the shooting by the plaza? The Operator again.": "SG_nina_trouble_0_0",
+"NINA PETROVA|That one's going to get somebody hurt.": "SG_nina_trouble_0_1",
+"NINA PETROVA|The Operator had the police on the avenue yesterday.": "SG_nina_trouble_1_0",
+"NINA PETROVA|Can't say I'm surprised.": "SG_nina_trouble_1_1",
+"NINA PETROVA|The Operator's been buying from me. Regular as clockwork.": "SG_nina_customer_0_0",
+"NINA PETROVA|Good customer?": "SG_nina_customer_0_1",
+"NINA PETROVA|Pays on time. That's all I ask.": "SG_nina_customer_0_2",
+"NINA PETROVA|You know the Operator? Bought half my stock this week.": "SG_nina_customer_1_0",
+"NINA PETROVA|Must be hungry work, whatever they do.": "SG_nina_customer_1_1",
+"NINA PETROVA|The Operator tried to haggle me down. Me!": "SG_nina_haggler_0_0",
+"NINA PETROVA|Did it work?": "SG_nina_haggler_0_1",
+"NINA PETROVA|…Don't ask.": "SG_nina_haggler_0_2",
+"NINA PETROVA|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_nina_helped_0_0",
+"NINA PETROVA|Huh. Decent of them.": "SG_nina_helped_0_1",
+"NINA PETROVA|I owe the Operator one, you know. Helped me out.": "SG_nina_helped_1_0",
+"NINA PETROVA|Then you'd better pay it back.": "SG_nina_helped_1_1",
+"NINA PETROVA|The Operator stopped by again. I like them.": "SG_nina_friend_0_0",
+"NINA PETROVA|You like everyone.": "SG_nina_friend_0_1",
+"NINA PETROVA|Not everyone.": "SG_nina_friend_0_2",
+"NINA PETROVA|If you see the Operator, tell them to come by.": "SG_nina_friend_1_0",
+"NINA PETROVA|You two are getting close, huh?": "SG_nina_friend_1_1",
+"NINA PETROVA|Have you met the new Operator? Quiet type.": "SG_nina_new_0_0",
+"NINA PETROVA|Quiet's fine. Quiet doesn't break things.": "SG_nina_new_0_1",
+"NINA PETROVA|Oh — speak of the devil.": "SG_nina_devil",
+"KOFI MENSAH|Did you hear about the shooting by the plaza? The Operator again.": "SG_kofi_trouble_0_0",
+"KOFI MENSAH|That one's going to get somebody hurt.": "SG_kofi_trouble_0_1",
+"KOFI MENSAH|The Operator had the police on the avenue yesterday.": "SG_kofi_trouble_1_0",
+"KOFI MENSAH|Can't say I'm surprised.": "SG_kofi_trouble_1_1",
+"KOFI MENSAH|The Operator's been buying from me. Regular as clockwork.": "SG_kofi_customer_0_0",
+"KOFI MENSAH|Good customer?": "SG_kofi_customer_0_1",
+"KOFI MENSAH|Pays on time. That's all I ask.": "SG_kofi_customer_0_2",
+"KOFI MENSAH|You know the Operator? Bought half my stock this week.": "SG_kofi_customer_1_0",
+"KOFI MENSAH|Must be hungry work, whatever they do.": "SG_kofi_customer_1_1",
+"KOFI MENSAH|The Operator tried to haggle me down. Me!": "SG_kofi_haggler_0_0",
+"KOFI MENSAH|Did it work?": "SG_kofi_haggler_0_1",
+"KOFI MENSAH|…Don't ask.": "SG_kofi_haggler_0_2",
+"KOFI MENSAH|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_kofi_helped_0_0",
+"KOFI MENSAH|Huh. Decent of them.": "SG_kofi_helped_0_1",
+"KOFI MENSAH|I owe the Operator one, you know. Helped me out.": "SG_kofi_helped_1_0",
+"KOFI MENSAH|Then you'd better pay it back.": "SG_kofi_helped_1_1",
+"KOFI MENSAH|The Operator stopped by again. I like them.": "SG_kofi_friend_0_0",
+"KOFI MENSAH|You like everyone.": "SG_kofi_friend_0_1",
+"KOFI MENSAH|Not everyone.": "SG_kofi_friend_0_2",
+"KOFI MENSAH|If you see the Operator, tell them to come by.": "SG_kofi_friend_1_0",
+"KOFI MENSAH|You two are getting close, huh?": "SG_kofi_friend_1_1",
+"KOFI MENSAH|Have you met the new Operator? Quiet type.": "SG_kofi_new_0_0",
+"KOFI MENSAH|Quiet's fine. Quiet doesn't break things.": "SG_kofi_new_0_1",
+"KOFI MENSAH|Oh — speak of the devil.": "SG_kofi_devil",
+"BIG TONY RUSSO|Did you hear about the shooting by the plaza? The Operator again.": "SG_tony_trouble_0_0",
+"BIG TONY RUSSO|That one's going to get somebody hurt.": "SG_tony_trouble_0_1",
+"BIG TONY RUSSO|The Operator had the police on the avenue yesterday.": "SG_tony_trouble_1_0",
+"BIG TONY RUSSO|Can't say I'm surprised.": "SG_tony_trouble_1_1",
+"BIG TONY RUSSO|The Operator's been buying from me. Regular as clockwork.": "SG_tony_customer_0_0",
+"BIG TONY RUSSO|Good customer?": "SG_tony_customer_0_1",
+"BIG TONY RUSSO|Pays on time. That's all I ask.": "SG_tony_customer_0_2",
+"BIG TONY RUSSO|You know the Operator? Bought half my stock this week.": "SG_tony_customer_1_0",
+"BIG TONY RUSSO|Must be hungry work, whatever they do.": "SG_tony_customer_1_1",
+"BIG TONY RUSSO|The Operator tried to haggle me down. Me!": "SG_tony_haggler_0_0",
+"BIG TONY RUSSO|Did it work?": "SG_tony_haggler_0_1",
+"BIG TONY RUSSO|…Don't ask.": "SG_tony_haggler_0_2",
+"BIG TONY RUSSO|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_tony_helped_0_0",
+"BIG TONY RUSSO|Huh. Decent of them.": "SG_tony_helped_0_1",
+"BIG TONY RUSSO|I owe the Operator one, you know. Helped me out.": "SG_tony_helped_1_0",
+"BIG TONY RUSSO|Then you'd better pay it back.": "SG_tony_helped_1_1",
+"BIG TONY RUSSO|The Operator stopped by again. I like them.": "SG_tony_friend_0_0",
+"BIG TONY RUSSO|You like everyone.": "SG_tony_friend_0_1",
+"BIG TONY RUSSO|Not everyone.": "SG_tony_friend_0_2",
+"BIG TONY RUSSO|If you see the Operator, tell them to come by.": "SG_tony_friend_1_0",
+"BIG TONY RUSSO|You two are getting close, huh?": "SG_tony_friend_1_1",
+"BIG TONY RUSSO|Have you met the new Operator? Quiet type.": "SG_tony_new_0_0",
+"BIG TONY RUSSO|Quiet's fine. Quiet doesn't break things.": "SG_tony_new_0_1",
+"BIG TONY RUSSO|Oh — speak of the devil.": "SG_tony_devil",
+"ELENA CRUZ|Did you hear about the shooting by the plaza? The Operator again.": "SG_elena_trouble_0_0",
+"ELENA CRUZ|That one's going to get somebody hurt.": "SG_elena_trouble_0_1",
+"ELENA CRUZ|The Operator had the police on the avenue yesterday.": "SG_elena_trouble_1_0",
+"ELENA CRUZ|Can't say I'm surprised.": "SG_elena_trouble_1_1",
+"ELENA CRUZ|The Operator's been buying from me. Regular as clockwork.": "SG_elena_customer_0_0",
+"ELENA CRUZ|Good customer?": "SG_elena_customer_0_1",
+"ELENA CRUZ|Pays on time. That's all I ask.": "SG_elena_customer_0_2",
+"ELENA CRUZ|You know the Operator? Bought half my stock this week.": "SG_elena_customer_1_0",
+"ELENA CRUZ|Must be hungry work, whatever they do.": "SG_elena_customer_1_1",
+"ELENA CRUZ|The Operator tried to haggle me down. Me!": "SG_elena_haggler_0_0",
+"ELENA CRUZ|Did it work?": "SG_elena_haggler_0_1",
+"ELENA CRUZ|…Don't ask.": "SG_elena_haggler_0_2",
+"ELENA CRUZ|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_elena_helped_0_0",
+"ELENA CRUZ|Huh. Decent of them.": "SG_elena_helped_0_1",
+"ELENA CRUZ|I owe the Operator one, you know. Helped me out.": "SG_elena_helped_1_0",
+"ELENA CRUZ|Then you'd better pay it back.": "SG_elena_helped_1_1",
+"ELENA CRUZ|The Operator stopped by again. I like them.": "SG_elena_friend_0_0",
+"ELENA CRUZ|You like everyone.": "SG_elena_friend_0_1",
+"ELENA CRUZ|Not everyone.": "SG_elena_friend_0_2",
+"ELENA CRUZ|If you see the Operator, tell them to come by.": "SG_elena_friend_1_0",
+"ELENA CRUZ|You two are getting close, huh?": "SG_elena_friend_1_1",
+"ELENA CRUZ|Have you met the new Operator? Quiet type.": "SG_elena_new_0_0",
+"ELENA CRUZ|Quiet's fine. Quiet doesn't break things.": "SG_elena_new_0_1",
+"ELENA CRUZ|Oh — speak of the devil.": "SG_elena_devil",
+"GLORIA HAYNES|Did you hear about the shooting by the plaza? The Operator again.": "SG_gloria_trouble_0_0",
+"GLORIA HAYNES|That one's going to get somebody hurt.": "SG_gloria_trouble_0_1",
+"GLORIA HAYNES|The Operator had the police on the avenue yesterday.": "SG_gloria_trouble_1_0",
+"GLORIA HAYNES|Can't say I'm surprised.": "SG_gloria_trouble_1_1",
+"GLORIA HAYNES|The Operator's been buying from me. Regular as clockwork.": "SG_gloria_customer_0_0",
+"GLORIA HAYNES|Good customer?": "SG_gloria_customer_0_1",
+"GLORIA HAYNES|Pays on time. That's all I ask.": "SG_gloria_customer_0_2",
+"GLORIA HAYNES|You know the Operator? Bought half my stock this week.": "SG_gloria_customer_1_0",
+"GLORIA HAYNES|Must be hungry work, whatever they do.": "SG_gloria_customer_1_1",
+"GLORIA HAYNES|The Operator tried to haggle me down. Me!": "SG_gloria_haggler_0_0",
+"GLORIA HAYNES|Did it work?": "SG_gloria_haggler_0_1",
+"GLORIA HAYNES|…Don't ask.": "SG_gloria_haggler_0_2",
+"GLORIA HAYNES|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_gloria_helped_0_0",
+"GLORIA HAYNES|Huh. Decent of them.": "SG_gloria_helped_0_1",
+"GLORIA HAYNES|I owe the Operator one, you know. Helped me out.": "SG_gloria_helped_1_0",
+"GLORIA HAYNES|Then you'd better pay it back.": "SG_gloria_helped_1_1",
+"GLORIA HAYNES|The Operator stopped by again. I like them.": "SG_gloria_friend_0_0",
+"GLORIA HAYNES|You like everyone.": "SG_gloria_friend_0_1",
+"GLORIA HAYNES|Not everyone.": "SG_gloria_friend_0_2",
+"GLORIA HAYNES|If you see the Operator, tell them to come by.": "SG_gloria_friend_1_0",
+"GLORIA HAYNES|You two are getting close, huh?": "SG_gloria_friend_1_1",
+"GLORIA HAYNES|Have you met the new Operator? Quiet type.": "SG_gloria_new_0_0",
+"GLORIA HAYNES|Quiet's fine. Quiet doesn't break things.": "SG_gloria_new_0_1",
+"GLORIA HAYNES|Oh — speak of the devil.": "SG_gloria_devil",
+"CAPTAIN ROURKE|Did you hear about the shooting by the plaza? The Operator again.": "SG_vale_trouble_0_0",
+"CAPTAIN ROURKE|That one's going to get somebody hurt.": "SG_vale_trouble_0_1",
+"CAPTAIN ROURKE|The Operator had the police on the avenue yesterday.": "SG_vale_trouble_1_0",
+"CAPTAIN ROURKE|Can't say I'm surprised.": "SG_vale_trouble_1_1",
+"CAPTAIN ROURKE|The Operator's been buying from me. Regular as clockwork.": "SG_vale_customer_0_0",
+"CAPTAIN ROURKE|Good customer?": "SG_vale_customer_0_1",
+"CAPTAIN ROURKE|Pays on time. That's all I ask.": "SG_vale_customer_0_2",
+"CAPTAIN ROURKE|You know the Operator? Bought half my stock this week.": "SG_vale_customer_1_0",
+"CAPTAIN ROURKE|Must be hungry work, whatever they do.": "SG_vale_customer_1_1",
+"CAPTAIN ROURKE|The Operator tried to haggle me down. Me!": "SG_vale_haggler_0_0",
+"CAPTAIN ROURKE|Did it work?": "SG_vale_haggler_0_1",
+"CAPTAIN ROURKE|…Don't ask.": "SG_vale_haggler_0_2",
+"CAPTAIN ROURKE|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_vale_helped_0_0",
+"CAPTAIN ROURKE|Huh. Decent of them.": "SG_vale_helped_0_1",
+"CAPTAIN ROURKE|I owe the Operator one, you know. Helped me out.": "SG_vale_helped_1_0",
+"CAPTAIN ROURKE|Then you'd better pay it back.": "SG_vale_helped_1_1",
+"CAPTAIN ROURKE|The Operator stopped by again. I like them.": "SG_vale_friend_0_0",
+"CAPTAIN ROURKE|You like everyone.": "SG_vale_friend_0_1",
+"CAPTAIN ROURKE|Not everyone.": "SG_vale_friend_0_2",
+"CAPTAIN ROURKE|If you see the Operator, tell them to come by.": "SG_vale_friend_1_0",
+"CAPTAIN ROURKE|You two are getting close, huh?": "SG_vale_friend_1_1",
+"CAPTAIN ROURKE|Have you met the new Operator? Quiet type.": "SG_vale_new_0_0",
+"CAPTAIN ROURKE|Quiet's fine. Quiet doesn't break things.": "SG_vale_new_0_1",
+"CAPTAIN ROURKE|Oh — speak of the devil.": "SG_vale_devil",
+"LIN YUE|Did you hear about the shooting by the plaza? The Operator again.": "SG_lin_trouble_0_0",
+"LIN YUE|That one's going to get somebody hurt.": "SG_lin_trouble_0_1",
+"LIN YUE|The Operator had the police on the avenue yesterday.": "SG_lin_trouble_1_0",
+"LIN YUE|Can't say I'm surprised.": "SG_lin_trouble_1_1",
+"LIN YUE|The Operator's been buying from me. Regular as clockwork.": "SG_lin_customer_0_0",
+"LIN YUE|Good customer?": "SG_lin_customer_0_1",
+"LIN YUE|Pays on time. That's all I ask.": "SG_lin_customer_0_2",
+"LIN YUE|You know the Operator? Bought half my stock this week.": "SG_lin_customer_1_0",
+"LIN YUE|Must be hungry work, whatever they do.": "SG_lin_customer_1_1",
+"LIN YUE|The Operator tried to haggle me down. Me!": "SG_lin_haggler_0_0",
+"LIN YUE|Did it work?": "SG_lin_haggler_0_1",
+"LIN YUE|…Don't ask.": "SG_lin_haggler_0_2",
+"LIN YUE|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_lin_helped_0_0",
+"LIN YUE|Huh. Decent of them.": "SG_lin_helped_0_1",
+"LIN YUE|I owe the Operator one, you know. Helped me out.": "SG_lin_helped_1_0",
+"LIN YUE|Then you'd better pay it back.": "SG_lin_helped_1_1",
+"LIN YUE|The Operator stopped by again. I like them.": "SG_lin_friend_0_0",
+"LIN YUE|You like everyone.": "SG_lin_friend_0_1",
+"LIN YUE|Not everyone.": "SG_lin_friend_0_2",
+"LIN YUE|If you see the Operator, tell them to come by.": "SG_lin_friend_1_0",
+"LIN YUE|You two are getting close, huh?": "SG_lin_friend_1_1",
+"LIN YUE|Have you met the new Operator? Quiet type.": "SG_lin_new_0_0",
+"LIN YUE|Quiet's fine. Quiet doesn't break things.": "SG_lin_new_0_1",
+"LIN YUE|Oh — speak of the devil.": "SG_lin_devil",
+"IVY CHEN|Did you hear about the shooting by the plaza? The Operator again.": "SG_ivy_trouble_0_0",
+"IVY CHEN|That one's going to get somebody hurt.": "SG_ivy_trouble_0_1",
+"IVY CHEN|The Operator had the police on the avenue yesterday.": "SG_ivy_trouble_1_0",
+"IVY CHEN|Can't say I'm surprised.": "SG_ivy_trouble_1_1",
+"IVY CHEN|The Operator's been buying from me. Regular as clockwork.": "SG_ivy_customer_0_0",
+"IVY CHEN|Good customer?": "SG_ivy_customer_0_1",
+"IVY CHEN|Pays on time. That's all I ask.": "SG_ivy_customer_0_2",
+"IVY CHEN|You know the Operator? Bought half my stock this week.": "SG_ivy_customer_1_0",
+"IVY CHEN|Must be hungry work, whatever they do.": "SG_ivy_customer_1_1",
+"IVY CHEN|The Operator tried to haggle me down. Me!": "SG_ivy_haggler_0_0",
+"IVY CHEN|Did it work?": "SG_ivy_haggler_0_1",
+"IVY CHEN|…Don't ask.": "SG_ivy_haggler_0_2",
+"IVY CHEN|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_ivy_helped_0_0",
+"IVY CHEN|Huh. Decent of them.": "SG_ivy_helped_0_1",
+"IVY CHEN|I owe the Operator one, you know. Helped me out.": "SG_ivy_helped_1_0",
+"IVY CHEN|Then you'd better pay it back.": "SG_ivy_helped_1_1",
+"IVY CHEN|The Operator stopped by again. I like them.": "SG_ivy_friend_0_0",
+"IVY CHEN|You like everyone.": "SG_ivy_friend_0_1",
+"IVY CHEN|Not everyone.": "SG_ivy_friend_0_2",
+"IVY CHEN|If you see the Operator, tell them to come by.": "SG_ivy_friend_1_0",
+"IVY CHEN|You two are getting close, huh?": "SG_ivy_friend_1_1",
+"IVY CHEN|Have you met the new Operator? Quiet type.": "SG_ivy_new_0_0",
+"IVY CHEN|Quiet's fine. Quiet doesn't break things.": "SG_ivy_new_0_1",
+"IVY CHEN|Oh — speak of the devil.": "SG_ivy_devil",
+"DEX OKORO|Did you hear about the shooting by the plaza? The Operator again.": "SG_dex_trouble_0_0",
+"DEX OKORO|That one's going to get somebody hurt.": "SG_dex_trouble_0_1",
+"DEX OKORO|The Operator had the police on the avenue yesterday.": "SG_dex_trouble_1_0",
+"DEX OKORO|Can't say I'm surprised.": "SG_dex_trouble_1_1",
+"DEX OKORO|The Operator's been buying from me. Regular as clockwork.": "SG_dex_customer_0_0",
+"DEX OKORO|Good customer?": "SG_dex_customer_0_1",
+"DEX OKORO|Pays on time. That's all I ask.": "SG_dex_customer_0_2",
+"DEX OKORO|You know the Operator? Bought half my stock this week.": "SG_dex_customer_1_0",
+"DEX OKORO|Must be hungry work, whatever they do.": "SG_dex_customer_1_1",
+"DEX OKORO|The Operator tried to haggle me down. Me!": "SG_dex_haggler_0_0",
+"DEX OKORO|Did it work?": "SG_dex_haggler_0_1",
+"DEX OKORO|…Don't ask.": "SG_dex_haggler_0_2",
+"DEX OKORO|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_dex_helped_0_0",
+"DEX OKORO|Huh. Decent of them.": "SG_dex_helped_0_1",
+"DEX OKORO|I owe the Operator one, you know. Helped me out.": "SG_dex_helped_1_0",
+"DEX OKORO|Then you'd better pay it back.": "SG_dex_helped_1_1",
+"DEX OKORO|The Operator stopped by again. I like them.": "SG_dex_friend_0_0",
+"DEX OKORO|You like everyone.": "SG_dex_friend_0_1",
+"DEX OKORO|Not everyone.": "SG_dex_friend_0_2",
+"DEX OKORO|If you see the Operator, tell them to come by.": "SG_dex_friend_1_0",
+"DEX OKORO|You two are getting close, huh?": "SG_dex_friend_1_1",
+"DEX OKORO|Have you met the new Operator? Quiet type.": "SG_dex_new_0_0",
+"DEX OKORO|Quiet's fine. Quiet doesn't break things.": "SG_dex_new_0_1",
+"DEX OKORO|Oh — speak of the devil.": "SG_dex_devil",
+"KAI TANAKA|Did you hear about the shooting by the plaza? The Operator again.": "SG_kai_trouble_0_0",
+"KAI TANAKA|That one's going to get somebody hurt.": "SG_kai_trouble_0_1",
+"KAI TANAKA|The Operator had the police on the avenue yesterday.": "SG_kai_trouble_1_0",
+"KAI TANAKA|Can't say I'm surprised.": "SG_kai_trouble_1_1",
+"KAI TANAKA|The Operator's been buying from me. Regular as clockwork.": "SG_kai_customer_0_0",
+"KAI TANAKA|Good customer?": "SG_kai_customer_0_1",
+"KAI TANAKA|Pays on time. That's all I ask.": "SG_kai_customer_0_2",
+"KAI TANAKA|You know the Operator? Bought half my stock this week.": "SG_kai_customer_1_0",
+"KAI TANAKA|Must be hungry work, whatever they do.": "SG_kai_customer_1_1",
+"KAI TANAKA|The Operator tried to haggle me down. Me!": "SG_kai_haggler_0_0",
+"KAI TANAKA|Did it work?": "SG_kai_haggler_0_1",
+"KAI TANAKA|…Don't ask.": "SG_kai_haggler_0_2",
+"KAI TANAKA|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_kai_helped_0_0",
+"KAI TANAKA|Huh. Decent of them.": "SG_kai_helped_0_1",
+"KAI TANAKA|I owe the Operator one, you know. Helped me out.": "SG_kai_helped_1_0",
+"KAI TANAKA|Then you'd better pay it back.": "SG_kai_helped_1_1",
+"KAI TANAKA|The Operator stopped by again. I like them.": "SG_kai_friend_0_0",
+"KAI TANAKA|You like everyone.": "SG_kai_friend_0_1",
+"KAI TANAKA|Not everyone.": "SG_kai_friend_0_2",
+"KAI TANAKA|If you see the Operator, tell them to come by.": "SG_kai_friend_1_0",
+"KAI TANAKA|You two are getting close, huh?": "SG_kai_friend_1_1",
+"KAI TANAKA|Have you met the new Operator? Quiet type.": "SG_kai_new_0_0",
+"KAI TANAKA|Quiet's fine. Quiet doesn't break things.": "SG_kai_new_0_1",
+"KAI TANAKA|Oh — speak of the devil.": "SG_kai_devil",
+"VEX MORALES|Did you hear about the shooting by the plaza? The Operator again.": "SG_vex_trouble_0_0",
+"VEX MORALES|That one's going to get somebody hurt.": "SG_vex_trouble_0_1",
+"VEX MORALES|The Operator had the police on the avenue yesterday.": "SG_vex_trouble_1_0",
+"VEX MORALES|Can't say I'm surprised.": "SG_vex_trouble_1_1",
+"VEX MORALES|The Operator's been buying from me. Regular as clockwork.": "SG_vex_customer_0_0",
+"VEX MORALES|Good customer?": "SG_vex_customer_0_1",
+"VEX MORALES|Pays on time. That's all I ask.": "SG_vex_customer_0_2",
+"VEX MORALES|You know the Operator? Bought half my stock this week.": "SG_vex_customer_1_0",
+"VEX MORALES|Must be hungry work, whatever they do.": "SG_vex_customer_1_1",
+"VEX MORALES|The Operator tried to haggle me down. Me!": "SG_vex_haggler_0_0",
+"VEX MORALES|Did it work?": "SG_vex_haggler_0_1",
+"VEX MORALES|…Don't ask.": "SG_vex_haggler_0_2",
+"VEX MORALES|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_vex_helped_0_0",
+"VEX MORALES|Huh. Decent of them.": "SG_vex_helped_0_1",
+"VEX MORALES|I owe the Operator one, you know. Helped me out.": "SG_vex_helped_1_0",
+"VEX MORALES|Then you'd better pay it back.": "SG_vex_helped_1_1",
+"VEX MORALES|The Operator stopped by again. I like them.": "SG_vex_friend_0_0",
+"VEX MORALES|You like everyone.": "SG_vex_friend_0_1",
+"VEX MORALES|Not everyone.": "SG_vex_friend_0_2",
+"VEX MORALES|If you see the Operator, tell them to come by.": "SG_vex_friend_1_0",
+"VEX MORALES|You two are getting close, huh?": "SG_vex_friend_1_1",
+"VEX MORALES|Have you met the new Operator? Quiet type.": "SG_vex_new_0_0",
+"VEX MORALES|Quiet's fine. Quiet doesn't break things.": "SG_vex_new_0_1",
+"VEX MORALES|Oh — speak of the devil.": "SG_vex_devil",
+"HANA SATO|Did you hear about the shooting by the plaza? The Operator again.": "SG_hana_trouble_0_0",
+"HANA SATO|That one's going to get somebody hurt.": "SG_hana_trouble_0_1",
+"HANA SATO|The Operator had the police on the avenue yesterday.": "SG_hana_trouble_1_0",
+"HANA SATO|Can't say I'm surprised.": "SG_hana_trouble_1_1",
+"HANA SATO|The Operator's been buying from me. Regular as clockwork.": "SG_hana_customer_0_0",
+"HANA SATO|Good customer?": "SG_hana_customer_0_1",
+"HANA SATO|Pays on time. That's all I ask.": "SG_hana_customer_0_2",
+"HANA SATO|You know the Operator? Bought half my stock this week.": "SG_hana_customer_1_0",
+"HANA SATO|Must be hungry work, whatever they do.": "SG_hana_customer_1_1",
+"HANA SATO|The Operator tried to haggle me down. Me!": "SG_hana_haggler_0_0",
+"HANA SATO|Did it work?": "SG_hana_haggler_0_1",
+"HANA SATO|…Don't ask.": "SG_hana_haggler_0_2",
+"HANA SATO|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_hana_helped_0_0",
+"HANA SATO|Huh. Decent of them.": "SG_hana_helped_0_1",
+"HANA SATO|I owe the Operator one, you know. Helped me out.": "SG_hana_helped_1_0",
+"HANA SATO|Then you'd better pay it back.": "SG_hana_helped_1_1",
+"HANA SATO|The Operator stopped by again. I like them.": "SG_hana_friend_0_0",
+"HANA SATO|You like everyone.": "SG_hana_friend_0_1",
+"HANA SATO|Not everyone.": "SG_hana_friend_0_2",
+"HANA SATO|If you see the Operator, tell them to come by.": "SG_hana_friend_1_0",
+"HANA SATO|You two are getting close, huh?": "SG_hana_friend_1_1",
+"HANA SATO|Have you met the new Operator? Quiet type.": "SG_hana_new_0_0",
+"HANA SATO|Quiet's fine. Quiet doesn't break things.": "SG_hana_new_0_1",
+"HANA SATO|Oh — speak of the devil.": "SG_hana_devil",
+"SILAS CRANE|Did you hear about the shooting by the plaza? The Operator again.": "SG_silas_trouble_0_0",
+"SILAS CRANE|That one's going to get somebody hurt.": "SG_silas_trouble_0_1",
+"SILAS CRANE|The Operator had the police on the avenue yesterday.": "SG_silas_trouble_1_0",
+"SILAS CRANE|Can't say I'm surprised.": "SG_silas_trouble_1_1",
+"SILAS CRANE|The Operator's been buying from me. Regular as clockwork.": "SG_silas_customer_0_0",
+"SILAS CRANE|Good customer?": "SG_silas_customer_0_1",
+"SILAS CRANE|Pays on time. That's all I ask.": "SG_silas_customer_0_2",
+"SILAS CRANE|You know the Operator? Bought half my stock this week.": "SG_silas_customer_1_0",
+"SILAS CRANE|Must be hungry work, whatever they do.": "SG_silas_customer_1_1",
+"SILAS CRANE|The Operator tried to haggle me down. Me!": "SG_silas_haggler_0_0",
+"SILAS CRANE|Did it work?": "SG_silas_haggler_0_1",
+"SILAS CRANE|…Don't ask.": "SG_silas_haggler_0_2",
+"SILAS CRANE|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_silas_helped_0_0",
+"SILAS CRANE|Huh. Decent of them.": "SG_silas_helped_0_1",
+"SILAS CRANE|I owe the Operator one, you know. Helped me out.": "SG_silas_helped_1_0",
+"SILAS CRANE|Then you'd better pay it back.": "SG_silas_helped_1_1",
+"SILAS CRANE|The Operator stopped by again. I like them.": "SG_silas_friend_0_0",
+"SILAS CRANE|You like everyone.": "SG_silas_friend_0_1",
+"SILAS CRANE|Not everyone.": "SG_silas_friend_0_2",
+"SILAS CRANE|If you see the Operator, tell them to come by.": "SG_silas_friend_1_0",
+"SILAS CRANE|You two are getting close, huh?": "SG_silas_friend_1_1",
+"SILAS CRANE|Have you met the new Operator? Quiet type.": "SG_silas_new_0_0",
+"SILAS CRANE|Quiet's fine. Quiet doesn't break things.": "SG_silas_new_0_1",
+"SILAS CRANE|Oh — speak of the devil.": "SG_silas_devil",
+"OFFICER RHEA BANKS|Did you hear about the shooting by the plaza? The Operator again.": "SG_rhea_trouble_0_0",
+"OFFICER RHEA BANKS|That one's going to get somebody hurt.": "SG_rhea_trouble_0_1",
+"OFFICER RHEA BANKS|The Operator had the police on the avenue yesterday.": "SG_rhea_trouble_1_0",
+"OFFICER RHEA BANKS|Can't say I'm surprised.": "SG_rhea_trouble_1_1",
+"OFFICER RHEA BANKS|The Operator's been buying from me. Regular as clockwork.": "SG_rhea_customer_0_0",
+"OFFICER RHEA BANKS|Good customer?": "SG_rhea_customer_0_1",
+"OFFICER RHEA BANKS|Pays on time. That's all I ask.": "SG_rhea_customer_0_2",
+"OFFICER RHEA BANKS|You know the Operator? Bought half my stock this week.": "SG_rhea_customer_1_0",
+"OFFICER RHEA BANKS|Must be hungry work, whatever they do.": "SG_rhea_customer_1_1",
+"OFFICER RHEA BANKS|The Operator tried to haggle me down. Me!": "SG_rhea_haggler_0_0",
+"OFFICER RHEA BANKS|Did it work?": "SG_rhea_haggler_0_1",
+"OFFICER RHEA BANKS|…Don't ask.": "SG_rhea_haggler_0_2",
+"OFFICER RHEA BANKS|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_rhea_helped_0_0",
+"OFFICER RHEA BANKS|Huh. Decent of them.": "SG_rhea_helped_0_1",
+"OFFICER RHEA BANKS|I owe the Operator one, you know. Helped me out.": "SG_rhea_helped_1_0",
+"OFFICER RHEA BANKS|Then you'd better pay it back.": "SG_rhea_helped_1_1",
+"OFFICER RHEA BANKS|The Operator stopped by again. I like them.": "SG_rhea_friend_0_0",
+"OFFICER RHEA BANKS|You like everyone.": "SG_rhea_friend_0_1",
+"OFFICER RHEA BANKS|Not everyone.": "SG_rhea_friend_0_2",
+"OFFICER RHEA BANKS|If you see the Operator, tell them to come by.": "SG_rhea_friend_1_0",
+"OFFICER RHEA BANKS|You two are getting close, huh?": "SG_rhea_friend_1_1",
+"OFFICER RHEA BANKS|Have you met the new Operator? Quiet type.": "SG_rhea_new_0_0",
+"OFFICER RHEA BANKS|Quiet's fine. Quiet doesn't break things.": "SG_rhea_new_0_1",
+"OFFICER RHEA BANKS|Oh — speak of the devil.": "SG_rhea_devil",
+"OFFICER MARCO DIAZ|Did you hear about the shooting by the plaza? The Operator again.": "SG_marco_trouble_0_0",
+"OFFICER MARCO DIAZ|That one's going to get somebody hurt.": "SG_marco_trouble_0_1",
+"OFFICER MARCO DIAZ|The Operator had the police on the avenue yesterday.": "SG_marco_trouble_1_0",
+"OFFICER MARCO DIAZ|Can't say I'm surprised.": "SG_marco_trouble_1_1",
+"OFFICER MARCO DIAZ|The Operator's been buying from me. Regular as clockwork.": "SG_marco_customer_0_0",
+"OFFICER MARCO DIAZ|Good customer?": "SG_marco_customer_0_1",
+"OFFICER MARCO DIAZ|Pays on time. That's all I ask.": "SG_marco_customer_0_2",
+"OFFICER MARCO DIAZ|You know the Operator? Bought half my stock this week.": "SG_marco_customer_1_0",
+"OFFICER MARCO DIAZ|Must be hungry work, whatever they do.": "SG_marco_customer_1_1",
+"OFFICER MARCO DIAZ|The Operator tried to haggle me down. Me!": "SG_marco_haggler_0_0",
+"OFFICER MARCO DIAZ|Did it work?": "SG_marco_haggler_0_1",
+"OFFICER MARCO DIAZ|…Don't ask.": "SG_marco_haggler_0_2",
+"OFFICER MARCO DIAZ|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_marco_helped_0_0",
+"OFFICER MARCO DIAZ|Huh. Decent of them.": "SG_marco_helped_0_1",
+"OFFICER MARCO DIAZ|I owe the Operator one, you know. Helped me out.": "SG_marco_helped_1_0",
+"OFFICER MARCO DIAZ|Then you'd better pay it back.": "SG_marco_helped_1_1",
+"OFFICER MARCO DIAZ|The Operator stopped by again. I like them.": "SG_marco_friend_0_0",
+"OFFICER MARCO DIAZ|You like everyone.": "SG_marco_friend_0_1",
+"OFFICER MARCO DIAZ|Not everyone.": "SG_marco_friend_0_2",
+"OFFICER MARCO DIAZ|If you see the Operator, tell them to come by.": "SG_marco_friend_1_0",
+"OFFICER MARCO DIAZ|You two are getting close, huh?": "SG_marco_friend_1_1",
+"OFFICER MARCO DIAZ|Have you met the new Operator? Quiet type.": "SG_marco_new_0_0",
+"OFFICER MARCO DIAZ|Quiet's fine. Quiet doesn't break things.": "SG_marco_new_0_1",
+"OFFICER MARCO DIAZ|Oh — speak of the devil.": "SG_marco_devil",
+"BENNY REYES|Did you hear about the shooting by the plaza? The Operator again.": "SG_benny_trouble_0_0",
+"BENNY REYES|That one's going to get somebody hurt.": "SG_benny_trouble_0_1",
+"BENNY REYES|The Operator had the police on the avenue yesterday.": "SG_benny_trouble_1_0",
+"BENNY REYES|Can't say I'm surprised.": "SG_benny_trouble_1_1",
+"BENNY REYES|The Operator's been buying from me. Regular as clockwork.": "SG_benny_customer_0_0",
+"BENNY REYES|Good customer?": "SG_benny_customer_0_1",
+"BENNY REYES|Pays on time. That's all I ask.": "SG_benny_customer_0_2",
+"BENNY REYES|You know the Operator? Bought half my stock this week.": "SG_benny_customer_1_0",
+"BENNY REYES|Must be hungry work, whatever they do.": "SG_benny_customer_1_1",
+"BENNY REYES|The Operator tried to haggle me down. Me!": "SG_benny_haggler_0_0",
+"BENNY REYES|Did it work?": "SG_benny_haggler_0_1",
+"BENNY REYES|…Don't ask.": "SG_benny_haggler_0_2",
+"BENNY REYES|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_benny_helped_0_0",
+"BENNY REYES|Huh. Decent of them.": "SG_benny_helped_0_1",
+"BENNY REYES|I owe the Operator one, you know. Helped me out.": "SG_benny_helped_1_0",
+"BENNY REYES|Then you'd better pay it back.": "SG_benny_helped_1_1",
+"BENNY REYES|The Operator stopped by again. I like them.": "SG_benny_friend_0_0",
+"BENNY REYES|You like everyone.": "SG_benny_friend_0_1",
+"BENNY REYES|Not everyone.": "SG_benny_friend_0_2",
+"BENNY REYES|If you see the Operator, tell them to come by.": "SG_benny_friend_1_0",
+"BENNY REYES|You two are getting close, huh?": "SG_benny_friend_1_1",
+"BENNY REYES|Have you met the new Operator? Quiet type.": "SG_benny_new_0_0",
+"BENNY REYES|Quiet's fine. Quiet doesn't break things.": "SG_benny_new_0_1",
+"BENNY REYES|Oh — speak of the devil.": "SG_benny_devil",
+"OLD MOSS|Did you hear about the shooting by the plaza? The Operator again.": "SG_moss_trouble_0_0",
+"OLD MOSS|That one's going to get somebody hurt.": "SG_moss_trouble_0_1",
+"OLD MOSS|The Operator had the police on the avenue yesterday.": "SG_moss_trouble_1_0",
+"OLD MOSS|Can't say I'm surprised.": "SG_moss_trouble_1_1",
+"OLD MOSS|The Operator's been buying from me. Regular as clockwork.": "SG_moss_customer_0_0",
+"OLD MOSS|Good customer?": "SG_moss_customer_0_1",
+"OLD MOSS|Pays on time. That's all I ask.": "SG_moss_customer_0_2",
+"OLD MOSS|You know the Operator? Bought half my stock this week.": "SG_moss_customer_1_0",
+"OLD MOSS|Must be hungry work, whatever they do.": "SG_moss_customer_1_1",
+"OLD MOSS|The Operator tried to haggle me down. Me!": "SG_moss_haggler_0_0",
+"OLD MOSS|Did it work?": "SG_moss_haggler_0_1",
+"OLD MOSS|…Don't ask.": "SG_moss_haggler_0_2",
+"OLD MOSS|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_moss_helped_0_0",
+"OLD MOSS|Huh. Decent of them.": "SG_moss_helped_0_1",
+"OLD MOSS|I owe the Operator one, you know. Helped me out.": "SG_moss_helped_1_0",
+"OLD MOSS|Then you'd better pay it back.": "SG_moss_helped_1_1",
+"OLD MOSS|The Operator stopped by again. I like them.": "SG_moss_friend_0_0",
+"OLD MOSS|You like everyone.": "SG_moss_friend_0_1",
+"OLD MOSS|Not everyone.": "SG_moss_friend_0_2",
+"OLD MOSS|If you see the Operator, tell them to come by.": "SG_moss_friend_1_0",
+"OLD MOSS|You two are getting close, huh?": "SG_moss_friend_1_1",
+"OLD MOSS|Have you met the new Operator? Quiet type.": "SG_moss_new_0_0",
+"OLD MOSS|Quiet's fine. Quiet doesn't break things.": "SG_moss_new_0_1",
+"OLD MOSS|Oh — speak of the devil.": "SG_moss_devil",
+"JUNO PARK|Did you hear about the shooting by the plaza? The Operator again.": "SG_juno_trouble_0_0",
+"JUNO PARK|That one's going to get somebody hurt.": "SG_juno_trouble_0_1",
+"JUNO PARK|The Operator had the police on the avenue yesterday.": "SG_juno_trouble_1_0",
+"JUNO PARK|Can't say I'm surprised.": "SG_juno_trouble_1_1",
+"JUNO PARK|The Operator's been buying from me. Regular as clockwork.": "SG_juno_customer_0_0",
+"JUNO PARK|Good customer?": "SG_juno_customer_0_1",
+"JUNO PARK|Pays on time. That's all I ask.": "SG_juno_customer_0_2",
+"JUNO PARK|You know the Operator? Bought half my stock this week.": "SG_juno_customer_1_0",
+"JUNO PARK|Must be hungry work, whatever they do.": "SG_juno_customer_1_1",
+"JUNO PARK|The Operator tried to haggle me down. Me!": "SG_juno_haggler_0_0",
+"JUNO PARK|Did it work?": "SG_juno_haggler_0_1",
+"JUNO PARK|…Don't ask.": "SG_juno_haggler_0_2",
+"JUNO PARK|The Operator ran a delivery for me. Didn't even ask what was in it.": "SG_juno_helped_0_0",
+"JUNO PARK|Huh. Decent of them.": "SG_juno_helped_0_1",
+"JUNO PARK|I owe the Operator one, you know. Helped me out.": "SG_juno_helped_1_0",
+"JUNO PARK|Then you'd better pay it back.": "SG_juno_helped_1_1",
+"JUNO PARK|The Operator stopped by again. I like them.": "SG_juno_friend_0_0",
+"JUNO PARK|You like everyone.": "SG_juno_friend_0_1",
+"JUNO PARK|Not everyone.": "SG_juno_friend_0_2",
+"JUNO PARK|If you see the Operator, tell them to come by.": "SG_juno_friend_1_0",
+"JUNO PARK|You two are getting close, huh?": "SG_juno_friend_1_1",
+"JUNO PARK|Have you met the new Operator? Quiet type.": "SG_juno_new_0_0",
+"JUNO PARK|Quiet's fine. Quiet doesn't break things.": "SG_juno_new_0_1",
+"JUNO PARK|Oh — speak of the devil.": "SG_juno_devil",
 "ROSA DELGADO|Oh, here it comes. Get under cover, love!": "SW_rosa_0",
 "ROSA DELGADO|Rain again. Good for the plants, I suppose.": "SW_rosa_1",
 "ROSA DELGADO|That's me done for today. Get home safe!": "SC_rosa",
