@@ -71,11 +71,11 @@ func _init() -> void:
 	p.queue_free()
 
 	# --- a slide into a wall stops there
-	p = _body([AABB(Vector3(-3, 0, -6), Vector3(6, 3, 1))])
-	_run(p, 25, Vector2(0, 1), -1, true, false)
+	p = _body([AABB(Vector3(-3, 0, -8.5), Vector3(6, 3, 1))])
+	_run(p, 70, Vector2(0, 1), -1, true, false)
 	p.step(DT, Vector2(0, 1), Vector2.ZERO, false, true, true)
 	_run(p, 60, Vector2(0, 1), -1, false, true)
-	_check("a slide ends against a wall", not p.sliding() and absf(p.position.z - (-5.0 + Player.RADIUS)) < 0.02, str(p.position))
+	_check("a slide ends against a wall", not p.sliding() and absf(p.position.z - (-7.5 + Player.RADIUS)) < 0.02, str(p.position))
 	p.queue_free()
 
 	# --- vault: JUMP at a 1 m crate 0.6 m deep goes over it and lands on the far side
@@ -91,7 +91,7 @@ func _init() -> void:
 	# --- a sprint into the same crate vaults it without a press
 	p = _body([AABB(Vector3(-1.5, 0, -8.6), Vector3(3, 1.0, 0.6))])
 	var went_over := false
-	for i in 120:
+	for i in 170:
 		p.step(DT, Vector2(0, 1), Vector2.ZERO, false, true, false)
 		went_over = went_over or p.traverse == "vault"
 	_check("a sprint vaults low cover", went_over and p.position.z < -9.5, str(p.position))
@@ -108,8 +108,8 @@ func _init() -> void:
 	_check("mantles onto a ledge and walks on it", mantling and up_top and absf(p.position.y - 1.8) < 1e-3 and p.position.z < -5.2, str(p.position))
 	p.queue_free()
 
-	# --- a ledge too high from the ground is caught at the top of a jump (2.6 m: over MANTLE_MAX, within LEDGE_AIR in the air)
-	p = _body([AABB(Vector3(-3, 0, -8), Vector3(6, 2.6, 3))])
+	# --- a ledge too high from the ground is caught at the top of a jump (2.45 m: over MANTLE_MAX, within LEDGE_AIR in the air)
+	p = _body([AABB(Vector3(-3, 0, -8), Vector3(6, 2.45, 3))])
 	_walk_to(p, -5.0)
 	var first_jump: bool
 	p.step(DT, Vector2(0, 1), Vector2.ZERO, true, false, false)
@@ -118,7 +118,7 @@ func _init() -> void:
 	for i in 60:
 		p.step(DT, Vector2(0, 1), Vector2.ZERO, false, false, false)
 		caught = caught or p.traverse == "mantle"
-	_check("jumps and catches a high ledge", first_jump and caught and absf(p.position.y - 2.6) < 1e-3 and p.grounded, str(p.position))
+	_check("jumps and catches a high ledge", first_jump and caught and absf(p.position.y - 2.45) < 1e-3 and p.grounded, str(p.position))
 	p.queue_free()
 
 	# --- a wall too tall is a plain jump; a ledge with no headroom is not climbed
@@ -142,6 +142,33 @@ func _init() -> void:
 	_run(p, 70, Vector2(0, 1), 10, true, true)
 	_check("a walker keeps the old rules", absf(p.position.y) < 1e-3 or not p.grounded, str(p.position))
 	_check("a walker never crouches or vaults", not p.crouched and not p.traversing() and absf(p.aim_y() - 1.1) < 1e-3)
+	p.queue_free()
+
+	# --- weight (Nov 28, "floaty, no weight"): a run is built up over most of a second, a sprint stops over half a second
+	# and more, and a hard turn at a sprint swings round in an arc instead of snapping
+	p = _body([])
+	var t_run := 0
+	for i in 120:
+		p.step(DT, Vector2(0, 1), Vector2.ZERO, false, false, false)
+		if Vector2(p.velocity.x, p.velocity.z).length() >= Player.RUN * 0.95:
+			t_run = i
+			break
+	_run(p, 120, Vector2(0, 1), -1, true)
+	var t_stop := 0
+	for i in 120:
+		p.step(DT, Vector2.ZERO, Vector2.ZERO, false, false, false)
+		if Vector2(p.velocity.x, p.velocity.z).length() < 0.1:
+			t_stop = i
+			break
+	_check("builds speed and sheds it with weight", t_run * DT > 0.5 and t_run * DT < 1.0 and t_stop * DT > 0.5 and t_stop * DT < 0.9, "run in %.2f s, sprint stops in %.2f s" % [t_run * DT, t_stop * DT])
+	_run(p, 120, Vector2(0, 1), -1, true)
+	var h0: float = p.heading
+	_run(p, 6, Vector2(1, 0), -1, true)
+	var swung := absf(angle_difference(h0, p.heading))
+	_run(p, 90, Vector2(1, 0), -1, true)
+	var done := absf(angle_difference(h0, p.heading))
+	_check("a sprint turns in an arc", swung < 0.5 and done > 1.3, "after 0.1 s %.2f rad, after 1.6 s %.2f rad" % [swung, done])
+	_check("the jump is a body's jump", Player.P_JUMP_V * Player.P_JUMP_V / (2.0 * Player.P_GRAVITY) < 0.6, "")
 	p.queue_free()
 
 	print("Movement test: ", ok)

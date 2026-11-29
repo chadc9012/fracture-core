@@ -159,7 +159,7 @@ const VAULT_MAX := 1.3
 const VAULT_DEPTH := 1.7
 const VAULT_T := 0.5
 const MANTLE_MAX := 2.35
-const LEDGE_AIR := 1.85
+const LEDGE_AIR := 2.05
 const MANTLE_T := 0.78
 const REACH := 0.55          # how far past the body's edge a ledge is felt for
 const HEADROOM := 1.7        # clear height needed to stand on a top
@@ -182,6 +182,42 @@ var _tr_exit := 0.0          # flat speed carried on after it
 ## (a 3.8 s ledge pull-up) and a fight wants them quicker, so the move's time is the clip's length over this
 var _tr_clip := ""
 const MOCAP_SPEED := { "vault": 1.5, "mantle_low": 1.5, "mantle_high": 2.0, "ledge_catch": 1.1 }
+## --- weight (owner, Nov 28: "floaty, no weight"): the player's own body (parkour) builds speed and sheds it like a
+## person, not a cursor — a run is reached in ~0.7 s and a sprint ~1 s after that, a sprint takes ~0.6 s to stop, the
+## direction of travel swings round at a rate that falls with speed (a wide arc at a sprint) and a hard reversal at speed
+## brakes first. Walkers and bots keep ACCEL / DECEL / TURN.
+const P_ACCEL := 7.8          # m/s² from a stand up to RUN
+const P_SPRINT_ACCEL := 3.6   # m/s² from RUN up to SPRINT
+const P_DECEL := 11.0         # m/s² braking with the stick let go
+const P_TURN_SLOW := 9.0      # rad/s the travel direction swings at walking pace
+const P_TURN_FAST := 2.8      # … and at a full sprint
+const P_REVERSE := 2.0        # rad: a change of direction past this at speed brakes before it turns
+const P_FACE := 10.0          # rad/s the body turns to face its travel
+const P_JUMP_V := 4.7         # the player's jump: ~0.5 m off the ground, a body's jump, not a hop to the first floor
+const P_GRAVITY := 22.0
+
+func _weighted(v: Vector3, target: Vector3, dt: float) -> Vector3:
+	var speed := v.length()
+	var want := target.length()
+	if want < 0.02:
+		return v.move_toward(Vector3.ZERO, P_DECEL * dt)
+	var dir_want := target / want
+	if speed < 0.4:
+		# from a stand the first step goes where the stick points
+		return dir_want * minf(want, speed + P_ACCEL * dt)
+	var dir := v / speed
+	var ang := dir.signed_angle_to(dir_want, Vector3.UP)
+	if absf(ang) > P_REVERSE and speed > RUN * 0.6:
+		# a hard reversal at speed: plant and brake before turning
+		return v.move_toward(Vector3.ZERO, P_DECEL * 1.3 * dt)
+	var turn := lerpf(P_TURN_SLOW, P_TURN_FAST, clampf((speed - WALK) / (SPRINT - WALK), 0.0, 1.0)) * dt
+	dir = dir.rotated(Vector3.UP, clampf(ang, -turn, turn))
+	var acc := P_ACCEL if speed < RUN else P_SPRINT_ACCEL
+	var to := minf(want, speed + acc * dt) if want > speed else maxf(want, speed - P_DECEL * dt)
+	# a tight turn bleeds speed
+	to *= 1.0 - minf(0.35, absf(ang) * 0.12 * dt * 10.0) if absf(ang) > 0.6 else 1.0
+	return dir * to
+
 ## the mocap movement clips (move_clips.gd) on the operator's own body, played by its action layer; walkers and bots
 ## never load them
 func _mocap() -> bool:
@@ -480,6 +516,8 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 	elif guard:
 		target = target.limit_length(WALK)
 	var flat := Vector3(velocity.x, 0, velocity.z).move_toward(target, rate * dt)
+	if parkour and locked <= 0.0 and not guard and not (combat_hold > 0.0 and not sprint) and ads_blend < 0.5:
+		flat = _weighted(Vector3(velocity.x, 0, velocity.z), target, dt)
 	iframes = maxf(0.0, iframes - dt)
 	if dodge_t > 0.0:
 		dodge_t = maxf(0.0, dodge_t - dt)
@@ -510,6 +548,9 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 		heading = lerp_angle(heading, cam_yaw + PI, minf(1.0, TURN * dt))
 	elif slide_t > 0.0:
 		heading = lerp_angle(heading, atan2(_slide_dir.x, _slide_dir.z), minf(1.0, TURN * dt))
+	elif parkour and Vector2(flat.x, flat.z).length() > 1.2 and not crouched:
+		# the player's body faces where it is actually going: it arcs through a turn instead of snapping round
+		heading = lerp_angle(heading, atan2(flat.x, flat.z), minf(1.0, P_FACE * dt))
 	elif mag > 0.02:
 		var want_heading := atan2(want.x, want.z)
 		heading = lerp_angle(heading, want_heading, minf(1.0, TURN * dt))
@@ -544,7 +585,7 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 	var gy := floor_at(position.x, position.z, position.y)
 	var was_grounded := grounded
 	if grounded and jump:
-		y_vel = JUMP_V
+		y_vel = P_JUMP_V if parkour else JUMP_V
 		grounded = false
 		_air_t = 0.0
 		if rig and rig.has_method("act") and not (rig.action and rig.action.busy()):
@@ -552,7 +593,7 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 		if cam:
 			Sound.sfx("jump", -10.0)
 	if not grounded:
-		y_vel -= GRAVITY * dt
+		y_vel -= (P_GRAVITY if parkour else GRAVITY) * dt
 	var ny := position.y + y_vel * dt
 	if ny <= gy and y_vel <= 0.0:
 		ny = gy
