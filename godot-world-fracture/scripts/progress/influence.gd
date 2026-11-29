@@ -8,7 +8,7 @@ extends RefCounted
 ##   NEX        (side missions) buy the lead outright — Mission N's gate costs N × LEAD_NEX
 ##   POWER      (hidden encounters) your operator's power is high enough — 100 + N × 4
 ## Influence is earned by everything, not just the story: your level, missions of any kind, bosses and raids, street
-## reputation, your Killbox league, triumphs, the army, the cars you own, the money you hold, your homes and family.
+## reputation, your Killbox league, triumphs, the army, the cars you own, the money you hold, your homes and family, your businesses, crew and faction.
 ## Pure rules over the profile (bought leads in `profile.leads`); the views call `open_*` and show `why_*`.
 const Progression := preload("res://scripts/progress/progression.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
@@ -48,6 +48,7 @@ static func parts(p: Dictionary, extra := {}) -> Array:
 		["ARMY RANK", army * 40], ["GARAGE", cars * 30], ["WEALTH", mini(int(p.get("nex", 0)) / 100, 300)],
 	]
 	out.append_array(load("res://scripts/life/family.gd").influence_parts(p))   # PROPERTY, FAMILY
+	out.append_array(load("res://scripts/life/empire.gd").influence_parts(p))   # BUSINESSES, CREW, FACTION
 	return out.filter(func(x): return int(x[1]) > 0)
 
 static var _cache_key := ""
