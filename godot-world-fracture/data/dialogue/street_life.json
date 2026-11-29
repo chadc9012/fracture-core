@@ -1081,6 +1081,670 @@
 			"text": "Asked and answered. Prices are on the board."
 		},
 		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_tasha_nitro_soda",
+			"person": "tasha",
+			"speaker": "TASHA GREENE",
+			"text": "Blue raspberry. Your tongue'll match the neon."
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_tasha_patch_roll",
+			"person": "tasha",
+			"speaker": "TASHA GREENE",
+			"text": "Same stuff I wrap the bumpers in. It'll stop a round or two."
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_tasha_pit_lunch",
+			"person": "tasha",
+			"speaker": "TASHA GREENE",
+			"text": "I made two. Don't tell Benny there was a second one."
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_tasha_haggle_yes",
+			"person": "tasha",
+			"speaker": "TASHA GREENE",
+			"text": "Ha! You're good at this. Fifteen off!"
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_tasha_haggle_no",
+			"person": "tasha",
+			"speaker": "TASHA GREENE",
+			"text": "Nice try! Prices are prices."
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_tasha_outfit",
+			"person": "tasha",
+			"speaker": "TASHA GREENE",
+			"text": "Good pick. That one's going to look sharp on you."
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_tasha_say_29",
+			"person": "tasha",
+			"speaker": "TASHA GREENE",
+			"text": "Cash first. What do you want?"
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_tasha_say_52",
+			"person": "tasha",
+			"speaker": "TASHA GREENE",
+			"text": "For you? I've got something under the counter today."
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_tasha_say_35",
+			"person": "tasha",
+			"speaker": "TASHA GREENE",
+			"text": "Take a look — it's all fresh today."
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_tasha_say_53",
+			"person": "tasha",
+			"speaker": "TASHA GREENE",
+			"text": "Sold out — come back tomorrow, I restock first thing."
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_tasha_say_48",
+			"person": "tasha",
+			"speaker": "TASHA GREENE",
+			"text": "We already shook on it. Fifteen off, today only."
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_tasha_say_44",
+			"person": "tasha",
+			"speaker": "TASHA GREENE",
+			"text": "Asked and answered. Prices are on the board."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_mei_sports_drink",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Electrolytes! The scoreboard says you need them."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_mei_protein_bar",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Chocolate peanut. It's the good one."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_mei_team_shake",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "The players get these. You didn't get it from me!"
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_mei_haggle_yes",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Ha! You're good at this. Fifteen off!"
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_mei_haggle_no",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Nice try! Prices are prices."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_mei_outfit",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Good pick. That one's going to look sharp on you."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_mei_say_29",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Cash first. What do you want?"
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_mei_say_52",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "For you? I've got something under the counter today."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_mei_say_35",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Take a look — it's all fresh today."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_mei_say_53",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Sold out — come back tomorrow, I restock first thing."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_mei_say_48",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "We already shook on it. Fifteen off, today only."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_mei_say_44",
+			"person": "mei",
+			"speaker": "MEI LIN",
+			"text": "Asked and answered. Prices are on the board."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SH_ivy_energy_can",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Cherry Overload. Nobody's ever finished two."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SH_ivy_nachos",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Extra cheese. Wipe your fingers before you touch my machines."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SH_ivy_haggle_yes",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Ha! You're good at this. Fifteen off!"
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SH_ivy_haggle_no",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Nice try! Prices are prices."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SH_ivy_outfit",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Good pick. That one's going to look sharp on you."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SH_ivy_say_29",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Cash first. What do you want?"
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SH_ivy_say_52",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "For you? I've got something under the counter today."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SH_ivy_say_35",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Take a look — it's all fresh today."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SH_ivy_say_53",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Sold out — come back tomorrow, I restock first thing."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SH_ivy_say_48",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "We already shook on it. Fifteen off, today only."
+		},
+		{
+			"age": 31,
+			"body": "female",
+			"id": "SH_ivy_say_44",
+			"person": "ivy",
+			"speaker": "IVY CHEN",
+			"text": "Asked and answered. Prices are on the board."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_zahra_dates",
+			"person": "zahra",
+			"speaker": "ZAHRA HADDAD",
+			"text": "From my cousin's grove. Sweeter than anything in the city."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_zahra_mint_tea",
+			"person": "zahra",
+			"speaker": "ZAHRA HADDAD",
+			"text": "Hot tea in the desert cools you down. Trust me."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_zahra_spiced_lamb",
+			"person": "zahra",
+			"speaker": "ZAHRA HADDAD",
+			"text": "My mother's spice mix. Don't ask, she won't tell me either."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_zahra_saffron_cake",
+			"person": "zahra",
+			"speaker": "ZAHRA HADDAD",
+			"text": "One a day, for friends. Today, that's you."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_zahra_haggle_yes",
+			"person": "zahra",
+			"speaker": "ZAHRA HADDAD",
+			"text": "You remind me of my cousin. Fine, fine — fifteen off today."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_zahra_haggle_no",
+			"person": "zahra",
+			"speaker": "ZAHRA HADDAD",
+			"text": "If I gave everyone a discount I'd be eating my own stock."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_zahra_outfit",
+			"person": "zahra",
+			"speaker": "ZAHRA HADDAD",
+			"text": "Good pick. That one's going to look sharp on you."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_zahra_say_29",
+			"person": "zahra",
+			"speaker": "ZAHRA HADDAD",
+			"text": "Cash first. What do you want?"
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_zahra_say_52",
+			"person": "zahra",
+			"speaker": "ZAHRA HADDAD",
+			"text": "For you? I've got something under the counter today."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_zahra_say_35",
+			"person": "zahra",
+			"speaker": "ZAHRA HADDAD",
+			"text": "Take a look — it's all fresh today."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_zahra_say_53",
+			"person": "zahra",
+			"speaker": "ZAHRA HADDAD",
+			"text": "Sold out — come back tomorrow, I restock first thing."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_zahra_say_48",
+			"person": "zahra",
+			"speaker": "ZAHRA HADDAD",
+			"text": "We already shook on it. Fifteen off, today only."
+		},
+		{
+			"age": 35,
+			"body": "female",
+			"id": "SH_zahra_say_44",
+			"person": "zahra",
+			"speaker": "ZAHRA HADDAD",
+			"text": "Asked and answered. Prices are on the board."
+		},
+		{
+			"age": 37,
+			"body": "male",
+			"id": "SH_kiri_rations",
+			"person": "kiri",
+			"speaker": "KIRI TANE",
+			"text": "Military surplus. Tastes like cardboard, keeps you going."
+		},
+		{
+			"age": 37,
+			"body": "male",
+			"id": "SH_kiri_ceramic_plate",
+			"person": "kiri",
+			"speaker": "KIRI TANE",
+			"text": "Fell off a supply drop. Probably."
+		},
+		{
+			"age": 37,
+			"body": "male",
+			"id": "SH_kiri_haggle_yes",
+			"person": "kiri",
+			"speaker": "KIRI TANE",
+			"text": "Somebody taught you well. Fifteen off."
+		},
+		{
+			"age": 37,
+			"body": "male",
+			"id": "SH_kiri_haggle_no",
+			"person": "kiri",
+			"speaker": "KIRI TANE",
+			"text": "Everyone's a negotiator. No."
+		},
+		{
+			"age": 37,
+			"body": "male",
+			"id": "SH_kiri_outfit",
+			"person": "kiri",
+			"speaker": "KIRI TANE",
+			"text": "Good pick. That one's going to look sharp on you."
+		},
+		{
+			"age": 37,
+			"body": "male",
+			"id": "SH_kiri_say_29",
+			"person": "kiri",
+			"speaker": "KIRI TANE",
+			"text": "Cash first. What do you want?"
+		},
+		{
+			"age": 37,
+			"body": "male",
+			"id": "SH_kiri_say_52",
+			"person": "kiri",
+			"speaker": "KIRI TANE",
+			"text": "For you? I've got something under the counter today."
+		},
+		{
+			"age": 37,
+			"body": "male",
+			"id": "SH_kiri_say_35",
+			"person": "kiri",
+			"speaker": "KIRI TANE",
+			"text": "Take a look — it's all fresh today."
+		},
+		{
+			"age": 37,
+			"body": "male",
+			"id": "SH_kiri_say_53",
+			"person": "kiri",
+			"speaker": "KIRI TANE",
+			"text": "Sold out — come back tomorrow, I restock first thing."
+		},
+		{
+			"age": 37,
+			"body": "male",
+			"id": "SH_kiri_say_48",
+			"person": "kiri",
+			"speaker": "KIRI TANE",
+			"text": "We already shook on it. Fifteen off, today only."
+		},
+		{
+			"age": 37,
+			"body": "male",
+			"id": "SH_kiri_say_44",
+			"person": "kiri",
+			"speaker": "KIRI TANE",
+			"text": "Asked and answered. Prices are on the board."
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_leilani_coconut",
+			"person": "leilani",
+			"speaker": "LEILANI KAHALE",
+			"text": "Straw's paper. We look after the reef here."
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_leilani_poke",
+			"person": "leilani",
+			"speaker": "LEILANI KAHALE",
+			"text": "Caught this morning, by Sol, out past the point."
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_leilani_sunset_plate",
+			"person": "leilani",
+			"speaker": "LEILANI KAHALE",
+			"text": "For guests who come back. Watch the sun go down while you eat it."
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_leilani_haggle_yes",
+			"person": "leilani",
+			"speaker": "LEILANI KAHALE",
+			"text": "Ha! You're good at this. Fifteen off!"
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_leilani_haggle_no",
+			"person": "leilani",
+			"speaker": "LEILANI KAHALE",
+			"text": "Nice try! Prices are prices."
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_leilani_outfit",
+			"person": "leilani",
+			"speaker": "LEILANI KAHALE",
+			"text": "Good pick. That one's going to look sharp on you."
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_leilani_say_29",
+			"person": "leilani",
+			"speaker": "LEILANI KAHALE",
+			"text": "Cash first. What do you want?"
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_leilani_say_52",
+			"person": "leilani",
+			"speaker": "LEILANI KAHALE",
+			"text": "For you? I've got something under the counter today."
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_leilani_say_35",
+			"person": "leilani",
+			"speaker": "LEILANI KAHALE",
+			"text": "Take a look — it's all fresh today."
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_leilani_say_53",
+			"person": "leilani",
+			"speaker": "LEILANI KAHALE",
+			"text": "Sold out — come back tomorrow, I restock first thing."
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_leilani_say_48",
+			"person": "leilani",
+			"speaker": "LEILANI KAHALE",
+			"text": "We already shook on it. Fifteen off, today only."
+		},
+		{
+			"age": 28,
+			"body": "female",
+			"id": "SH_leilani_say_44",
+			"person": "leilani",
+			"speaker": "LEILANI KAHALE",
+			"text": "Asked and answered. Prices are on the board."
+		},
+		{
+			"age": 42,
+			"body": "male",
+			"id": "SH_brann_trail_mix",
+			"person": "brann",
+			"speaker": "BRANN HALE",
+			"text": "Nuts, raisins, and a lot of chocolate. Don't tell the hikers."
+		},
+		{
+			"age": 42,
+			"body": "male",
+			"id": "SH_brann_thermos",
+			"person": "brann",
+			"speaker": "BRANN HALE",
+			"text": "It's strong. It has to be, up there."
+		},
+		{
+			"age": 42,
+			"body": "male",
+			"id": "SH_brann_climbing_plate",
+			"person": "brann",
+			"speaker": "BRANN HALE",
+			"text": "Made for rockfall. Works on bullets, I'm told."
+		},
+		{
+			"age": 42,
+			"body": "male",
+			"id": "SH_brann_haggle_yes",
+			"person": "brann",
+			"speaker": "BRANN HALE",
+			"text": "…Fifteen off. Don't make it a habit."
+		},
+		{
+			"age": 42,
+			"body": "male",
+			"id": "SH_brann_haggle_no",
+			"person": "brann",
+			"speaker": "BRANN HALE",
+			"text": "No."
+		},
+		{
+			"age": 42,
+			"body": "male",
+			"id": "SH_brann_outfit",
+			"person": "brann",
+			"speaker": "BRANN HALE",
+			"text": "Good pick. That one's going to look sharp on you."
+		},
+		{
+			"age": 42,
+			"body": "male",
+			"id": "SH_brann_say_29",
+			"person": "brann",
+			"speaker": "BRANN HALE",
+			"text": "Cash first. What do you want?"
+		},
+		{
+			"age": 42,
+			"body": "male",
+			"id": "SH_brann_say_52",
+			"person": "brann",
+			"speaker": "BRANN HALE",
+			"text": "For you? I've got something under the counter today."
+		},
+		{
+			"age": 42,
+			"body": "male",
+			"id": "SH_brann_say_35",
+			"person": "brann",
+			"speaker": "BRANN HALE",
+			"text": "Take a look — it's all fresh today."
+		},
+		{
+			"age": 42,
+			"body": "male",
+			"id": "SH_brann_say_53",
+			"person": "brann",
+			"speaker": "BRANN HALE",
+			"text": "Sold out — come back tomorrow, I restock first thing."
+		},
+		{
+			"age": 42,
+			"body": "male",
+			"id": "SH_brann_say_48",
+			"person": "brann",
+			"speaker": "BRANN HALE",
+			"text": "We already shook on it. Fifteen off, today only."
+		},
+		{
+			"age": 42,
+			"body": "male",
+			"id": "SH_brann_say_44",
+			"person": "brann",
+			"speaker": "BRANN HALE",
+			"text": "Asked and answered. Prices are on the board."
+		},
+		{
 			"age": 33,
 			"body": "male",
 			"id": "SH_dex_stim",

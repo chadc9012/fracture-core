@@ -53,6 +53,41 @@ const SHOPS := {
 		{ "id": "milk-tea", "name": "Iced milk tea", "price": 10, "stock": 10, "effect": "buzz", "minutes": 15, "line": "Extra pearls. You look like you need them." },
 		{ "id": "midnight-broth", "name": "Lin's midnight broth", "price": 34, "stock": 2, "effect": "feast", "minutes": 75, "regulars": true, "line": "Simmered since yesterday. For the ones who come back." },
 	] },
+	# more counters across the map (Nov 29 "next"): Neon's garage, the Sports District, the arcade, and the airports' people
+	"tasha": { "stall": "the Neon garage counter", "wares": [
+		{ "id": "nitro-soda", "name": "Nitro soda", "price": 9, "stock": 10, "effect": "buzz", "minutes": 15, "line": "Blue raspberry. Your tongue'll match the neon." },
+		{ "id": "patch-roll", "name": "Plate patch roll", "price": 58, "stock": 3, "effect": "plated", "minutes": 30, "line": "Same stuff I wrap the bumpers in. It'll stop a round or two." },
+		{ "id": "pit-lunch", "name": "Tasha's pit-crew lunch", "price": 28, "stock": 2, "effect": "feast", "minutes": 60, "regulars": true, "line": "I made two. Don't tell Benny there was a second one." },
+	] },
+	"mei": { "stall": "the Sports District kiosk", "wares": [
+		{ "id": "sports-drink", "name": "Sports drink", "price": 7, "stock": 14, "effect": "buzz", "minutes": 15, "line": "Electrolytes! The scoreboard says you need them." },
+		{ "id": "protein-bar", "name": "Protein bar", "price": 11, "stock": 10, "effect": "fed", "minutes": 20, "line": "Chocolate peanut. It's the good one." },
+		{ "id": "team-shake", "name": "The team's recovery shake", "price": 24, "stock": 2, "effect": "rush", "minutes": 40, "regulars": true, "line": "The players get these. You didn't get it from me!" },
+	] },
+	"ivy": { "stall": "the arcade's snack counter", "wares": [
+		{ "id": "energy-can", "name": "Energy drink", "price": 8, "stock": 12, "effect": "buzz", "minutes": 20, "line": "Cherry Overload. Nobody's ever finished two." },
+		{ "id": "nachos", "name": "Arcade nachos", "price": 14, "stock": 8, "effect": "fed", "minutes": 20, "line": "Extra cheese. Wipe your fingers before you touch my machines." },
+	] },
+	"zahra": { "stall": "Zahra's stall in the Solara terminal", "wares": [
+		{ "id": "dates", "name": "Medjool dates", "price": 15, "stock": 10, "effect": "fed", "minutes": 25, "line": "From my cousin's grove. Sweeter than anything in the city." },
+		{ "id": "mint-tea", "name": "Mint tea", "price": 8, "stock": 12, "effect": "buzz", "minutes": 15, "line": "Hot tea in the desert cools you down. Trust me." },
+		{ "id": "spiced-lamb", "name": "Spiced lamb wrap", "price": 26, "stock": 5, "effect": "feast", "minutes": 45, "line": "My mother's spice mix. Don't ask, she won't tell me either." },
+		{ "id": "saffron-cake", "name": "Saffron cake", "price": 32, "stock": 1, "effect": "feast", "minutes": 75, "regulars": true, "line": "One a day, for friends. Today, that's you." },
+	] },
+	"kiri": { "stall": "Kiri's cargo crates", "wares": [
+		{ "id": "rations", "name": "Field rations", "price": 18, "stock": 8, "effect": "fed", "minutes": 40, "line": "Military surplus. Tastes like cardboard, keeps you going." },
+		{ "id": "ceramic-plate", "name": "Ceramic trauma plate", "price": 95, "stock": 2, "effect": "plated", "minutes": 60, "line": "Fell off a supply drop. Probably." },
+	] },
+	"leilani": { "stall": "the resort desk", "wares": [
+		{ "id": "coconut", "name": "Fresh coconut", "price": 10, "stock": 10, "effect": "buzz", "minutes": 15, "line": "Straw's paper. We look after the reef here." },
+		{ "id": "poke", "name": "Poke bowl", "price": 27, "stock": 6, "effect": "fed", "minutes": 35, "line": "Caught this morning, by Sol, out past the point." },
+		{ "id": "sunset-plate", "name": "The sunset platter", "price": 38, "stock": 1, "effect": "feast", "minutes": 90, "regulars": true, "line": "For guests who come back. Watch the sun go down while you eat it." },
+	] },
+	"brann": { "stall": "Brann's expedition kit", "wares": [
+		{ "id": "trail-mix", "name": "Trail mix", "price": 9, "stock": 10, "effect": "fed", "minutes": 20, "line": "Nuts, raisins, and a lot of chocolate. Don't tell the hikers." },
+		{ "id": "thermos", "name": "Thermos of black coffee", "price": 12, "stock": 6, "effect": "buzz", "minutes": 30, "line": "It's strong. It has to be, up there." },
+		{ "id": "climbing-plate", "name": "Climber's chest plate", "price": 80, "stock": 2, "effect": "plated", "minutes": 45, "line": "Made for rockfall. Works on bullets, I'm told." },
+	] },
 	"dex": { "stall": "Dex's repair stall", "wares": [
 		{ "id": "stim", "name": "Overclock stim", "price": 45, "stock": 4, "effect": "rush", "minutes": 20, "line": "Legal-ish. Don't take two." },
 		{ "id": "plate-gel", "name": "Plate gel", "price": 55, "stock": 3, "effect": "plated", "minutes": 30, "line": "Fills the cracks in your armour. Smells like burnt sugar." },

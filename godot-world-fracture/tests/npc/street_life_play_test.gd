@@ -53,6 +53,13 @@ func _rules() -> void:
 			works = works or String(b[3]) == "work"
 		ok(works, "%s has a shift at work to sell in" % id)
 	ok(Merchants.open_at("rosa", 10.0) and not Merchants.open_at("rosa", 22.0), "Rosa's counter is open on her shift, shut after")
+	# counters across the map: Neon, the Sports District, the arcade and the airports (Nov 29)
+	ok(Merchants.SHOPS.size() >= 13, "%d people keep a counter" % Merchants.SHOPS.size())
+	ok(Merchants.open_at("zahra", 12.0) and People.city_of("zahra") == "SOL", "Zahra sells in the Solara terminal at noon")
+	ok(Merchants.open_at("brann", 9.0) and Merchants.open_at("leilani", 20.0) and Merchants.open_at("tasha", 15.0), "Brann, Leilani and Tasha keep theirs open on shift")
+	var zp := { "nex": 100 }
+	var zr := Merchants.buy(Memory.blank(), "zahra", "mint-tea", "2026-11-29", zp, 1000)
+	ok(bool(zr.ok) and int(zp.nex) == 92 and int(zp.buffs.buzz) > 1000, "mint tea from Zahra: 8 Nex, and it perks you up (%s)" % String(zr.line))
 	# prices go with how well they know you
 	ok(Merchants.cost(100, -10) == 120 and Merchants.cost(100, 10) == 100 and Merchants.cost(100, 40) == 90 and Merchants.cost(100, 70) == 80, "wary +20 %, acquaintance list price, friend −10 %, close friend −20 %")
 	var names: Array = Merchants.wares(s, "rosa", day).map(func(w): return String(w.id))
