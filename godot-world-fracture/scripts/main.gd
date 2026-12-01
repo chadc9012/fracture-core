@@ -216,7 +216,7 @@ func _dock_add(b: Button) -> void:
 ## FAST TRAVEL from the planet map (owner, Nov 29): that region on foot, at the place picked; leaving it comes back to the
 ## planet with that continent as "you are here"
 var _travel: Control
-func _fast_travel(map_id: String, poi_id: String, patrol := false) -> void:
+func _fast_travel(map_id: String, poi_id: String, patrol := false, strike := "") -> void:
 	if _travel or Data.map(map_id).is_empty():
 		return
 	_dock_panel.visible = false
@@ -225,6 +225,7 @@ func _fast_travel(map_id: String, poi_id: String, patrol := false) -> void:
 	v.region_id = map_id
 	v.spawn_poi = poi_id
 	v.patrol_mode = patrol     # the Director's PATROL: a Destiny patrol zone (patrol.gd)
+	v.strike_id = strike       # the Director's VANGUARD STRIKES (strike.gd)
 	v.closed.connect(func():
 		if _travel:
 			_travel.queue_free()
@@ -526,7 +527,13 @@ func _director_launch(action: String, arg: String) -> void:
 		"journal":
 			_open_journal()
 		"strike":
-			_open_boss()
+			# a Vanguard strike (strike.gd) in its land; "rift" is the Rift Gate's boss arena; "" the playlist's pick
+			if arg == "rift":
+				_open_boss()
+			else:
+				var Strike = load("res://scripts/mission/strike.gd")
+				var sid: String = arg if Strike.STRIKES.has(arg) else String(Strike.pick(randf()))
+				_fast_travel(String(Strike.STRIKES[sid].land), "", false, sid)
 		"crucible", "royale":
 			_open_modes()
 			if modes:

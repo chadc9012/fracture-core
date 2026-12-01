@@ -74,17 +74,21 @@ var _banner_due := false
 
 func setup(h: Node) -> void:
 	host = h
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_line = Label.new()
-	_line.position = Vector2(16, 204)
+	# the mission lines sit in the right column under the minimap (the HUD's daily goals and hints own the top left)
+	_line.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_line.offset_left = -356
+	_line.offset_right = -14
+	_line.offset_top = 272
+	_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_line.add_theme_font_size_override("font_size", 14)
 	_line.add_theme_color_override("font_color", Color(0.75, 0.95, 1.0))
 	_line.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	_line.add_theme_constant_override("outline_size", 4)
 	_line.visible = false
 	_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_line.size = Vector2(330, 0)
 	add_child(_line)
 	_rng.randomize()
 	hud = preload("res://scripts/mission/ops_hud.gd").new()
@@ -204,7 +208,7 @@ func _show_card() -> void:
 	# right side, under the minimap (touch_controls owns the top-left; the GPS sits top-right)
 	var vw := get_viewport_rect().size
 	var w := minf(360.0, vw.x - 24.0)
-	card.position = Vector2(vw.x - w - 12.0, 262.0)
+	card.position = Vector2(vw.x - w - 12.0, 372.0)     # under the minimap and the mission lines
 	card.custom_minimum_size = Vector2(w, 0)
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.04, 0.05, 0.08, 0.88)

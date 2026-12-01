@@ -424,8 +424,21 @@ func _playlists() -> Control:
 	var grid: GridContainer = v.get_meta("grid")
 	for pl in PLAYLISTS:
 		var a := { "name": String(pl.name), "kind": "STRIKE" if pl.id == "strike" else String(pl.sub).to_upper(), "desc": String(pl.desc), "power": int(pl.power), "action": String(pl.action), "arg": "" }
+		if pl.id == "strike":
+			grid.add_child(_card(String(pl.name), String(pl.sub), pl.color, int(pl.power), String(pl.desc).split(".")[0].to_upper(), func(): _activity_list("VANGUARD STRIKES", pl.color, _strike_acts())))
+			continue
 		grid.add_child(_card(String(pl.name), String(pl.sub), pl.color, int(pl.power), String(pl.desc).split(".")[0].to_upper(), func(): _launch_screen(a, pl.color)))
 	return v
+
+## the strikes (strike.gd STRIKES): the playlist (a pick), each strike by name, and the Rift Gate's boss arena
+func _strike_acts() -> Array:
+	var Strike = load("res://scripts/mission/strike.gd")
+	var acts: Array = [{ "name": "VANGUARD OPS · PLAYLIST", "kind": "STRIKE", "desc": "A strike from the playlist, picked for you: fight through two positions to the boss at the end. Champions, a warded boss, the report and its chest.", "power": 140, "action": "strike", "arg": "" }]
+	for sid in Strike.STRIKES:
+		var st: Dictionary = Strike.STRIKES[sid]
+		acts.append({ "name": String(st.name), "kind": "STRIKE", "desc": "%s  —  %s" % [_place_name(String(st.land)), String(st.brief)], "power": int(st.power), "action": "strike", "arg": String(sid) })
+	acts.append({ "name": "THE RIFT GATE", "kind": "BOSS ARENA", "desc": "The six Fracture bosses, one at a time, in the Rift Gate's arena.", "power": 150, "action": "strike", "arg": "rift" })
+	return acts
 
 func _story() -> Control:
 	var v := _page("STORY", "THE FRACTURE  ·  THE AFTERSHOCK  ·  WHAT THE WORLD HIDES")

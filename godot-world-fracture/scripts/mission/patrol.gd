@@ -78,13 +78,17 @@ func setup(h: Control, land_id: String) -> void:
 	_rng.randomize()
 	t = FIRST_IN
 	_line = Label.new()
-	_line.position = Vector2(16, 244)
+	# the mission lines sit in the right column under the minimap (the HUD's daily goals and hints own the top left)
+	_line.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_line.offset_left = -356
+	_line.offset_right = -14
+	_line.offset_top = 318
+	_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_line.add_theme_font_size_override("font_size", 14)
 	_line.add_theme_color_override("font_color", Color(0.98, 0.82, 0.35))
 	_line.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	_line.add_theme_constant_override("outline_size", 4)
 	_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_line.size = Vector2(360, 0)
 	h.add_child(_line)
 
 func step(dt: float) -> void:

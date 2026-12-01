@@ -55,6 +55,9 @@ var _respawn_t := 0.0
 ## a Destiny patrol zone (the Director's PATROL, scripts/mission/patrol.gd): squads walk the land, public events come round
 var patrol_mode := false
 var patrol: Node
+## a Vanguard strike (the Director's PLAYLISTS, scripts/mission/strike.gd): the land run start to boss
+var strike_id := ""
+var strike: Node
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -129,7 +132,7 @@ func _ready() -> void:
 		add_child(patrol)
 		patrol.setup(self, id)
 	OutfitLook.apply(operator.rig, Gear.outfit(str(gear.get("outfit", ""))))
-	armed = StreetSlice.force_armed or StreetSlice.story_armed() or patrol_mode     # a patrol is a fight: guns out
+	armed = StreetSlice.force_armed or StreetSlice.story_armed() or patrol_mode or strike_id != ""     # a patrol or a strike is a fight: guns out
 	gunplay.set_holstered(not armed)
 	controls.set_armed(armed)
 	var row := HBoxContainer.new()
@@ -146,7 +149,11 @@ func _ready() -> void:
 	fl.custom_minimum_size = Vector2(110, 44)
 	fl.pressed.connect(_flights)
 	row.add_child(fl)
-	if patrol_mode:
+	if strike_id != "":
+		strike = load("res://scripts/mission/strike.gd").new()
+		add_child(strike)
+		strike.setup(self, strike_id)
+	elif patrol_mode:
 		ops.hud.banner(String(Data.map_name(id)).to_upper(), "PATROL  ·  squads on the land  ·  public events", Color(1, 1, 1), 4.0)
 	else:
 		controls.toast("Highlands Overlook · Nexus City" if on_cap else "Welcome to %s." % String(d.name))
@@ -208,6 +215,8 @@ func _process(dt: float) -> void:
 	ops.step(dt)
 	if patrol:
 		patrol.step(dt)
+	if strike:
+		strike.step(dt)
 	var g = gunplay.gun()
 	controls.weapon_name.text = g.display_name() if armed else "UNARMED"
 	controls.ammo.text = ("RELOADING" if g.reloading > 0.0 else g.ammo_text()) if armed else ""

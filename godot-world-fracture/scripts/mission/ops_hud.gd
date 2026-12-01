@@ -22,7 +22,7 @@ const SHIELD_C := { "ARC": Color(0.4, 0.8, 1.0), "THERMAL": Color(1.0, 0.55, 0.1
 
 func setup(l: Control) -> void:
 	layer = l
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_font = ThemeDB.fallback_font
 
@@ -78,6 +78,7 @@ func banner_text() -> String:
 	return " ".join(_banner.find_children("*", "Label", true, false).map(func(l): return (l as Label).text))
 
 func step(dt: float) -> void:
+	dt = minf(dt, 0.05)     # the frame after a land loads can be seconds long: a banner must not vanish in it
 	visible = not layer._scene_on() if layer and layer.host else true
 	for n in numbers:
 		n.t = float(n.t) + dt
