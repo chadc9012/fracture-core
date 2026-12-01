@@ -108,6 +108,27 @@ func _ready() -> void:
 		gore_buttons.append(gb)
 		grow.add_child(gb)
 	box.add_child(grow)
+	# what people on the street say when something happens (scripts/npc/reactions.gd): STRONG swears, CLEAN doesn't
+	var ll := Label.new()
+	ll.text = "Street language"
+	ll.add_theme_font_size_override("font_size", 14)
+	box.add_child(ll)
+	var lrow := HBoxContainer.new()
+	lrow.add_theme_constant_override("separation", 8)
+	var lang_buttons: Array[Button] = []
+	for opt in ["strong", "clean"]:
+		var lb := Button.new()
+		lb.text = String(opt).to_upper()
+		lb.toggle_mode = true
+		lb.custom_minimum_size = Vector2(150, 44)
+		lb.button_pressed = String(s.get("language", "strong")) == opt
+		lb.pressed.connect(func():
+			Store.set_value("language", opt)
+			for other in lang_buttons:
+				other.button_pressed = other == lb)
+		lang_buttons.append(lb)
+		lrow.add_child(lb)
+	box.add_child(lrow)
 	# the weather (scripts/world/weather.gd): LIVE follows each region's climate on the clock; any type holds everywhere
 	var wl := Label.new()
 	wl.text = "Weather"

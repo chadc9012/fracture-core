@@ -9,6 +9,9 @@ extends Node3D
 const Player := preload("res://scripts/player/operator_player.gd")
 const CharacterStore := preload("res://scripts/character/character_store.gd")
 const Catalog := preload("res://scripts/character/catalog.gd")
+const Reactions := preload("res://scripts/npc/reactions.gd")
+const Lines := preload("res://scripts/cinema/lines.gd")
+const Sound := preload("res://scripts/audio/sound.gd")
 const STROLL := 1.35
 const HURRY := 3.4
 ## who walks the Nexus (the owner's NPC lineup board, Nov 11: docs/reference/npc-lineup-full-body.png): mostly everyday
@@ -36,6 +39,19 @@ class Walker:
 	var look_t := 0.0            # when the path ahead is checked next
 	var swerve := 0.0            # seconds left jumping clear of a car
 	var swerve_x := 0.0
+	# reacting to the street (reactions.gd): what they shout, in which of the street voices, and the look / stagger
+	var body := "male"
+	var voice := ""
+	var bubble: Label3D
+	var bubble_t := 0.0
+	var say_in := -1.0           # seconds until they say `say_kind` (a beat after it happens, not all at once)
+	var say_kind := ""
+	var say_cool := 0.0
+	var said_n := 0
+	var stare_t := 0.0           # stopped, looking at `stare_at` (a crash, a blast further off)
+	var stare_at := Vector3.ZERO
+	var bump_cool := 0.0
+	var bump_last := -100.0      # street seconds of the last bump (a second one soon after is the angry one)
 
 var walkers: Array[Walker] = []
 var span_lo := -100.0
@@ -46,6 +62,13 @@ var _rng := RandomNumberGenerator.new()
 var _bounds: Rect2
 var _ground: Callable
 var _boxes: Array[AABB]
+var _clock := 0.0
+var _miss_cool := 0.0
+## what was shouted, [kind, text] (the tests read it)
+var said: Array = []
+const BUMP_R := 0.62          # the operator this close and moving: a bump
+const BUMP_AGAIN_S := 25.0    # a second bump inside this is the angry one
+const BUBBLE_R := 18.0
 
 func setup(operator: Node3D, boxes: Array[AABB], b: Rect2, ground: Callable, lo: float, hi: float, budget := 10, seed := 9) -> void:
 	player = operator
@@ -101,6 +124,9 @@ func _spawn(side: float, z: float, dir: float) -> Walker:
 	w.mover.position = Vector3(side * walk_x + _rng.randf_range(-1.5, 1.5), 0.18, z)
 	w.mover.cam_yaw = 0.0
 	var lk := random_look()
+	w.body = String(lk.get("body", "male"))
+	w.voice = Reactions.street_voice(w.body, _rng.randi() % 7)
+	w.said_n = _rng.randi() % 6
 	# what they carry (asset catalog "Everyday civilian life"): about half carry something
 	var roll := _rng.randf()
 	var carry := ""
@@ -151,7 +177,61 @@ func scatter(at: Vector3, radius := 12.0) -> void:
 			w.scare = 4.0
 			w.dir = 1.0 if w.mover.position.z > at.z else -1.0
 
-## a car coming at speed (the driven car, police): walkers in its path ahead jump clear to the side, hurrying
+## something happened on the street (reactions.gd KINDS): the ones near enough react. Gunfire and a close blast send
+## them running (a blast this close staggers them first); a crash, or a blast further off, stops them to stare at it.
+## Up to `talkers` of the nearest say so out loud, each a beat after the last.
+func react(kind: String, at: Vector3, talkers := 3) -> void:
+	var reach := float(Reactions.REACH.get(kind, 20.0))
+	var near: Array = []
+	for w in walkers:
+		if not w.mover.visible:
+			continue
+		var d := Vector2(w.mover.position.x - at.x, w.mover.position.z - at.z).length()
+		if d > reach:
+			continue
+		near.append([d, w])
+		match kind:
+			"gunfire":
+				w.scare = 4.0
+				w.stare_t = 0.0
+				w.dir = 1.0 if w.mover.position.z > at.z else -1.0
+			"explosion":
+				if d < 14.0:
+					w.scare = 5.0
+					w.stare_t = 0.0
+					w.dir = 1.0 if w.mover.position.z > at.z else -1.0
+					if d < 9.0:
+						var away := w.mover.position - at
+						away.y = 0.0
+						w.mover.knock(away.normalized() * (9.0 - d) * 0.9)
+						if w.mover.rig and w.mover.rig.has_method("act"):
+							w.mover.rig.act("stagger")
+				else:
+					_stare(w, at, 2.5)
+			"crash":
+				if w.scare <= 0.0:
+					_stare(w, at, _rng.randf_range(1.6, 3.0))
+	near.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+	var beat := _rng.randf_range(0.1, 0.35)
+	var n := 0
+	for e in near:
+		if n >= talkers:
+			break
+		var w: Walker = e[1]
+		if w.say_cool > 0.0 or w.say_in >= 0.0:
+			continue
+		w.say_in = beat
+		w.say_kind = kind
+		beat += _rng.randf_range(0.45, 0.9)
+		n += 1
+
+func _stare(w: Walker, at: Vector3, secs: float) -> void:
+	w.stare_t = secs
+	w.stare_at = at
+	w.pause = maxf(w.pause, secs)
+
+## a car coming at speed (the driven car, police): walkers in its path ahead jump clear to the side, hurrying; the one it
+## comes nearest to yells after it (near_miss)
 func danger(at: Vector3, vel: Vector3) -> void:
 	var sp := Vector2(vel.x, vel.z).length()
 	if sp < 4.0:
@@ -163,6 +243,10 @@ func danger(at: Vector3, vel: Vector3) -> void:
 		var ahead := d.dot(fwd)
 		var across := d - fwd * ahead
 		if ahead > -1.0 and ahead < 2.0 + sp * 1.2 and across.length() < 3.0:
+			if w.swerve <= 0.0 and _miss_cool <= 0.0 and across.length() < 1.8 and ahead < 2.0 + sp * 0.6 and w.say_in < 0.0:
+				_miss_cool = 1.5
+				w.say_in = 0.5
+				w.say_kind = "near_miss"
 			w.swerve = 1.4
 			w.scare = maxf(w.scare, 2.0)
 			var away := across.normalized() if across.length() > 0.2 else Vector3(-fwd.z, 0, fwd.x)
@@ -173,12 +257,19 @@ func danger(at: Vector3, vel: Vector3) -> void:
 ## instead of walking into it and turning back, and jump clear of a car (danger). Before the pass (operators and NPCs,
 ## Nov 28) they walked through each other and turned round at every lamp post.
 func step(dt: float) -> void:
+	_clock += dt
+	_miss_cool = maxf(0.0, _miss_cool - dt)
 	for w in walkers:
 		var m: Node3D = w.mover
 		w.scare = maxf(0.0, w.scare - dt)
 		w.swerve = maxf(0.0, w.swerve - dt)
+		_voice_step(w, dt)
+		_bump_check(w, dt)
 		if w.pause > 0.0:
 			w.pause -= dt
+			if w.stare_t > 0.0:
+				w.stare_t -= dt
+				m.heading = lerp_angle(m.heading, atan2(w.stare_at.x - m.position.x, w.stare_at.z - m.position.z), minf(1.0, 6.0 * dt))
 			m.step(dt, Vector2.ZERO, Vector2.ZERO, false, false)
 			continue
 		# turn back at the span's ends
@@ -263,3 +354,80 @@ func _sidestep(w: Walker, lane: float) -> float:
 		best = dz
 		out = go - lane
 	return out
+
+# ------------------------------------------------------------------------------------------------- out loud
+## the operator walking into a walker: a flinch (a stagger at a run), a look, and a word — the angry one if it's the
+## second time in a while
+func _bump_check(w: Walker, dt: float) -> void:
+	w.bump_cool = maxf(0.0, w.bump_cool - dt)
+	if not player or w.bump_cool > 0.0 or not w.mover.visible:
+		return
+	var d: Vector3 = w.mover.position - player.position
+	d.y = 0.0
+	if d.length() > BUMP_R:
+		return
+	var v: Vector3 = player.velocity if "velocity" in player else Vector3.ZERO
+	var sp := Vector2(v.x, v.z).length()
+	if sp < 0.8:
+		return
+	bump(w, d, sp)
+
+## a bump (also for the tests): `d` from the operator to the walker, `sp` how fast the operator was going
+func bump(w: Walker, d: Vector3, sp: float) -> void:
+	w.bump_cool = 1.5
+	var again := _clock - w.bump_last < BUMP_AGAIN_S
+	w.bump_last = _clock
+	var away := d.normalized() if d.length() > 0.01 else Vector3(w.side, 0, 0)
+	w.mover.knock(away * (1.2 + sp * 0.5))
+	if w.mover.rig and w.mover.rig.has_method("act"):
+		w.mover.rig.act("stagger" if sp > 4.0 else "hit")
+	w.pause = maxf(w.pause, 0.9 if not again else 1.6)
+	w.stare_t = w.pause
+	w.stare_at = player.position if player else w.mover.position - away
+	w.say_cool = 0.0
+	w.say_in = 0.25
+	w.say_kind = "bump_again" if again else "bump"
+
+func _voice_step(w: Walker, dt: float) -> void:
+	w.say_cool = maxf(0.0, w.say_cool - dt)
+	if w.bubble_t > 0.0:
+		w.bubble_t -= dt
+		if w.bubble_t <= 0.0 and w.bubble:
+			w.bubble.visible = false
+	if w.say_in >= 0.0:
+		w.say_in -= dt
+		if w.say_in < 0.0:
+			say(w, w.say_kind)
+
+## a walker says their piece for a kind: a bubble over them, and the line in their street voice if you're near enough
+func say(w: Walker, kind: String) -> String:
+	if w.say_cool > 0.0:
+		return ""
+	w.say_cool = 3.0
+	var rough := Reactions.strong()
+	var text := Reactions.street_line(kind, w.said_n, rough)
+	w.said_n += 1 + _rng.randi() % 2
+	said.append([kind, text])
+	if not w.bubble:
+		w.bubble = Label3D.new()
+		w.bubble.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		w.bubble.font_size = 40
+		w.bubble.pixel_size = 0.0034
+		w.bubble.outline_size = 16
+		w.bubble.no_depth_test = true
+		w.bubble.render_priority = 10
+		w.bubble.outline_modulate = Color(0.02, 0.03, 0.06, 0.95)
+		w.bubble.modulate = Color(1.0, 0.93, 0.8)
+		w.bubble.width = 520.0
+		w.bubble.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		w.bubble.position = Vector3(0, 2.15, 0)
+		w.mover.add_child(w.bubble)
+	w.bubble.text = text
+	w.bubble_t = 2.6
+	w.bubble.visible = player == null or w.mover.position.distance_to(player.position) < BUBBLE_R
+	var at: Vector3 = w.mover.position
+	var ears: Vector3 = player.position if player else at
+	var lid := Lines.find(w.voice, text)
+	if lid != "":
+		Sound.bark(Lines.path(lid), at, ears)
+	return text

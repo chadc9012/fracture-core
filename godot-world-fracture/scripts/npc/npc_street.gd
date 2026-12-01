@@ -22,6 +22,7 @@ const Encounters := preload("res://scripts/mission/encounters.gd")
 const Phone := preload("res://scripts/phone.gd")
 const Merchants := preload("res://scripts/npc/merchants.gd")
 const Life := preload("res://scripts/npc/street_life.gd")
+const Reactions := preload("res://scripts/npc/reactions.gd")
 
 const TALK_R := 2.4
 const TAG_R := 12.0
@@ -46,6 +47,15 @@ class Npc:
 	var umbrella: Node3D       # carries one (about half the people who aren't behind a counter), opened in the rain
 	var sheltering := false    # stood in under the awnings out of the rain
 	var rain_cool := 0.0
+	# reacting to the street (reactions.gd): a word a beat after it happens, a look at it, a bump's flinch
+	var say_in := -1.0
+	var say_kind := ""
+	var say_cool := 0.0
+	var said_n := 0
+	var look_t := 0.0
+	var look_at := Vector3.ZERO
+	var bump_cool := 0.0
+	var bump_last := -100.0
 
 var npcs := {}                 # id -> Npc
 var state: Dictionary
@@ -266,6 +276,14 @@ func step(dt: float) -> void:
 func _step_one(n: Npc, dt: float) -> void:
 	var m: Node3D = n.mover
 	n.scare = maxf(0.0, n.scare - dt)
+	_react_step(n, dt)
+	if n.look_t > 0.0 and n.scare <= 0.0:
+		# stopped to look at what happened (a crash, a blast down the street, whoever just walked into them)
+		n.look_t -= dt
+		_face(m, n.look_at)
+		m.idle_clip = "idle"
+		m.step(dt, Vector2.ZERO, Vector2.ZERO, false, false)
+		return
 	if busy and _panel and _panel.get_meta("npc", "") == String(n.p.id):
 		_face(m, operator.position)
 		m.step(dt, Vector2.ZERO, Vector2.ZERO, false, false)
@@ -373,6 +391,117 @@ func gunfire(at: Vector3) -> void:
 	Memory.save_state(state)
 	for id in heard:
 		_retag(npcs[id])
+
+# --------------------------------------------------------------------------------------------- reacting (reactions.gd)
+var reacted: Array = []        # [id, kind, text] as said (the tests read it)
+
+## something happened on the street: the people near enough react in their own way (the police shout it down), and the
+## nearest couple say so out loud, a beat apart. Gunfire's memory and notoriety stay in gunfire().
+func react(kind: String, at: Vector3, talkers := 2) -> void:
+	var reach := float(Reactions.REACH.get(kind, 20.0))
+	var near: Array = []
+	for id in npcs:
+		var n: Npc = npcs[id]
+		if not n.mover.visible or n.leaving:
+			continue
+		var d := Vector2(n.mover.position.x - at.x, n.mover.position.z - at.z).length()
+		if d > reach:
+			continue
+		near.append([d, n])
+		var cop := People.is_police(n.p)
+		match kind:
+			"gunfire":
+				if not cop:
+					n.scare = maxf(n.scare, 4.0)
+				else:
+					n.look_t = 2.0
+					n.look_at = at
+			"explosion":
+				if d < 14.0 and not cop:
+					n.scare = maxf(n.scare, 5.0)
+					if d < 9.0:
+						var away := n.mover.position - at
+						away.y = 0.0
+						n.mover.knock(away.normalized() * (9.0 - d) * 0.8)
+						if n.mover.rig and n.mover.rig.has_method("act"):
+							n.mover.rig.act("stagger")
+				else:
+					n.look_t = 2.5
+					n.look_at = at
+			"crash":
+				if n.scare <= 0.0:
+					n.look_t = 2.2
+					n.look_at = at
+	near.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+	var beat := 0.3
+	var said := 0
+	for e in near:
+		if said >= talkers:
+			break
+		var n: Npc = e[1]
+		if n.say_cool > 0.0 or n.say_in >= 0.0 or (busy and _panel and _panel.get_meta("npc", "") == String(n.p.id)):
+			continue
+		n.say_in = beat
+		n.say_kind = kind
+		beat += 0.7
+		said += 1
+
+## the operator walking into one of them: a flinch, a look, and their word on it; twice in a while and they like you a
+## little less
+func bump(id: String, sp := 1.5) -> void:
+	var n: Npc = npcs.get(id)
+	if n == null or not operator:
+		return
+	n.bump_cool = 1.5
+	var again := _clock - n.bump_last < 25.0
+	n.bump_last = _clock
+	var away := n.mover.position - operator.position
+	away.y = 0.0
+	n.mover.knock((away.normalized() if away.length() > 0.01 else Vector3.RIGHT) * (1.0 + sp * 0.45))
+	if n.mover.rig and n.mover.rig.has_method("act"):
+		n.mover.rig.act("stagger" if sp > 4.0 else "hit")
+	n.look_t = 1.6 if again else 1.0
+	n.look_at = operator.position
+	n.say_cool = 0.0
+	n.say_in = 0.25
+	n.say_kind = "bump_again" if again else "bump"
+	if again:
+		Memory.nudge(state, id, -1.0, "walked into them")
+		Memory.save_state(state)
+
+func _react_step(n: Npc, dt: float) -> void:
+	n.say_cool = maxf(0.0, n.say_cool - dt)
+	n.bump_cool = maxf(0.0, n.bump_cool - dt)
+	if operator and n.bump_cool <= 0.0 and n.mover.visible and not busy:
+		var d := Vector2(n.mover.position.x - operator.position.x, n.mover.position.z - operator.position.z)
+		var v: Vector3 = operator.velocity if "velocity" in operator else Vector3.ZERO
+		var sp := Vector2(v.x, v.z).length()
+		if d.length() < 0.62 and sp > 0.8:
+			bump(String(n.p.id), sp)
+	if n.say_in >= 0.0:
+		n.say_in -= dt
+		if n.say_in < 0.0:
+			shout(String(n.p.id), n.say_kind)
+
+## a named person's word on what happened, in their tone and their own voice (a bubble, and the voiced line nearby)
+func shout(id: String, kind: String) -> String:
+	var n: Npc = npcs.get(id)
+	if n == null or n.say_cool > 0.0:
+		return ""
+	n.say_cool = 3.0
+	var tone := Reactions.tone_of(String(n.p.get("personality", "")), People.is_police(n.p))
+	var text := Reactions.named_line(id, tone, kind, n.said_n, Reactions.strong())
+	n.said_n += 1
+	reacted.append([id, kind, text])
+	_show_bubble(n, text, 2.6)
+	if n.bubble.visible:
+		n.tag.visible = false
+	var meta: Dictionary = Talk.people_data().get("people", {}).get(id, {})
+	var nm := String(meta.get("name", People.by_id(id).get("name", ""))).to_upper()
+	var lid := Lines.find(nm, text)
+	if lid != "" and operator:
+		Sound.bark(Lines.path(lid), n.mover.position, operator.position)
+	return text
 
 ## an officer on shift who sees high notoriety walks over; within reach they say their piece
 func _police(dt: float) -> void:

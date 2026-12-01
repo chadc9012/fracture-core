@@ -28,6 +28,9 @@ class Car:
 	var wreck := 0.0
 	var vel := Vector3.ZERO
 	var spin := Vector3.ZERO
+	## held up by the operator (on foot in the lane, or their car across it): seconds waiting, and the horn's rest
+	var blocked := 0.0
+	var honk_cool := 0.0
 
 var cars: Array[Car] = []
 var obstacles: Array[AABB]
@@ -45,6 +48,9 @@ var watch_point := Vector3(0, -100, 0)
 var watch_box := AABB()
 var _rng := RandomNumberGenerator.new()
 var _world: Node3D
+## a driver held up by the operator long enough leans on the horn (street_slice.gd: the horn, then the driver's word)
+signal honked(at: Vector3)
+const HONK_AFTER := 2.2
 
 func setup(world: Node3D, boxes: Array[AABB], b: Rect2, ground: Callable, street_length: float, budget := 8, seed := 5) -> void:
 	_world = world
@@ -183,6 +189,20 @@ func _drive(c: Car, dt: float) -> void:
 	var ahead := clear_ahead(c)
 	var want := CRUISE * clampf((ahead - GAP) / 8.0, 0.0, 1.0)
 	var spd: float = c.sc.speed
+	# held up by the operator: on foot in the lane just ahead, or their car across it
+	c.honk_cool = maxf(0.0, c.honk_cool - dt)
+	var pz := (watch_point.z - n.position.z) * c.dir
+	var by_you := pz > 0.0 and pz < 14.0 and absf(watch_point.x - c.lane_x) < 2.0
+	if not by_you and watch_box.size.x > 0.1:
+		var wz := (watch_box.get_center().z - n.position.z) * c.dir
+		by_you = wz > 0.0 and wz < 16.0 and watch_box.position.x - 1.0 < c.lane_x and watch_box.end.x + 1.0 > c.lane_x
+	if by_you and spd < 1.0 and n.visible:
+		c.blocked += dt
+		if c.blocked > HONK_AFTER and c.honk_cool <= 0.0:
+			c.honk_cool = 7.0
+			honked.emit(n.position)
+	else:
+		c.blocked = 0.0
 	var throttle := clampf((want - spd) / 3.0, -1.0, 1.0)
 	var brake := 1.0 if (want < 0.5 and spd > 0.3) else 0.0
 	# hold the lane: the heading error plus the lane offset

@@ -70,6 +70,12 @@ static func voice(id: String) -> void:
 static func voice_path(path: String) -> float:
 	return inst.voice_path(path) if inst else 0.0
 
+## someone on the street shouting (reactions.gd): a voiced line played where they stand, quieter with distance, on
+## its own few players so it never cuts off a conversation or a cutscene line (and doesn't duck the music)
+static func bark(path: String, at: Vector3, from: Vector3, volume_db := 0.0) -> void:
+	if inst and inst.has_method("bark"):
+		inst.bark(path, at, from, volume_db)
+
 static func voice_stop() -> void:
 	if inst:
 		inst.voice_stop()

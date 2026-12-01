@@ -476,6 +476,8 @@ func _spawn_player() -> void:
 	world.add_child(enemies)
 	enemies.setup(operator, gunplay)
 	enemies.goal_done.connect(func(line: String): controls.toast(line))
+	# the troopers' shots are gunfire to the people on the walk as much as yours are (reactions.gd)
+	enemies.shot.connect(func(from: Vector3, _to: Vector3, _team: int) -> void: street_event("gunfire", from))
 	if armed:
 		_troopers(half)
 	enemies.operator_down.connect(func(): _respawn_timer = 5.0)
@@ -543,6 +545,7 @@ func _after_enemies() -> void:
 	traffic = Traffic.new()
 	world.add_child(traffic)
 	traffic.setup(world, operator.obstacles, operator.bounds, operator.ground_at, LENGTH, maxi(3, int(round(8 * Phone.crowd()))), 5)
+	traffic.honked.connect(_driver_yell)
 	heavy = HeavyWeapons.new()
 	world.add_child(heavy)
 	heavy.gunplay = gunplay
@@ -551,6 +554,7 @@ func _after_enemies() -> void:
 	heavy.ground_at = operator.ground_at
 	heavy.listener = func() -> Vector3: return cam.global_position
 	heavy.shake = func(a: float) -> void: operator.add_shake(a)
+	heavy.exploded.connect(func(at: Vector3, _r: float) -> void: street_event("explosion", at))
 	# civilians (civilians.gd): sixteen walkers dressed from the NPC lineup on the sidewalks of the active blocks
 	civilians = Civilians.new()
 	world.add_child(civilians)
@@ -898,11 +902,15 @@ func _process(dt: float) -> void:
 		civilians.step(minf(dt, 0.05))
 		if gunplay and gunplay.shots_fired != _shots_seen:
 			_shots_seen = gunplay.shots_fired
-			civilians.scatter(operator.position)
+			street_event("gunfire", operator.position)
 			if npcs:
 				npcs.gunfire(operator.position)
 	_infra_t += minf(dt, 0.05)
 	Infra.step(self, _infra_t)
+	if _honk_t > 0.0:
+		_honk_t -= minf(dt, 0.05)
+		if _honk_t <= 0.0 and _honk_label:
+			_honk_label.visible = false
 	if traffic:
 		traffic.watch_point = operator.position
 		traffic.watch_box = driving_car.box() if driving_car else AABB()
@@ -3122,6 +3130,57 @@ func _exit_tree() -> void:
 const CRASH_SPEED := 10.0
 var crash_log: Array = []     # [vehicle id, damage added] per crash, for the tests
 
+## people see a crash at this speed (m/s) or more (reactions.gd: they stop, look and say so)
+const CRASH_SEEN := 7.0
+var _event_cool := {}          # kind -> seconds before the same kind sets them off again
+var events_log: Array = []     # [kind, at] (the tests)
+
+## something happened on the street that people react to (reactions.gd KINDS): the walkers and the named people near it
+func street_event(kind: String, at: Vector3) -> void:
+	var now := Time.get_ticks_msec() / 1000.0
+	if now < float(_event_cool.get(kind, -1.0)):
+		return
+	_event_cool[kind] = now + (1.2 if kind == "gunfire" else 2.0)
+	events_log.append([kind, at])
+	if civilians:
+		civilians.react(kind, at)
+	if npcs:
+		npcs.react(kind, at)
+
+## a driver you're holding up: the horn, and their word on it out of the window (a bubble over the car, a street voice)
+var _honk_label: Label3D
+var _honk_t := 0.0
+func _driver_yell(at: Vector3) -> void:
+	if not operator:
+		return
+	Sound.sfx_at("horn", at, operator.position, -2.0)
+	var Rx := preload("res://scripts/npc/reactions.gd")
+	var LinesDb := preload("res://scripts/cinema/lines.gd")
+	var n := randi()
+	var text := Rx.street_line("road_rage", n, Rx.strong())
+	var voice := Rx.street_voice("male" if n % 3 != 0 else "female", n / 3)
+	events_log.append(["road_rage", at])
+	if not _honk_label:
+		_honk_label = Label3D.new()
+		_honk_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_honk_label.font_size = 40
+		_honk_label.pixel_size = 0.0034
+		_honk_label.outline_size = 16
+		_honk_label.no_depth_test = true
+		_honk_label.render_priority = 10
+		_honk_label.outline_modulate = Color(0.02, 0.03, 0.06, 0.95)
+		_honk_label.modulate = Color(1.0, 0.93, 0.8)
+		_honk_label.width = 520.0
+		_honk_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		world.add_child(_honk_label)
+	_honk_label.text = text
+	_honk_label.global_position = at + Vector3(0, 2.3, 0)
+	_honk_label.visible = true
+	_honk_t = 2.8
+	var lid := LinesDb.find(voice, text)
+	if lid != "":
+		Sound.bark(LinesDb.path(lid), at, operator.position)
+
 func _crash_damage(car: RefCounted, speed: float) -> void:
 	var id := String(car.id)
 	var st := GarageState.load_or_fresh()
@@ -3154,6 +3213,8 @@ func _drive(dt: float) -> void:
 	car.step(dt, throttle, steer, controls.brake(), controls.nitro())
 	if car.hits > hits_was and speed_was > CRASH_SPEED and bool(car.node.get_meta("yours", false)):
 		_crash_damage(car, speed_was)
+	if car.hits > hits_was and speed_was > CRASH_SEEN:
+		street_event("crash", car.node.position)
 	if car.boosting and not nos_was:
 		Sound.sfx("nitro", -4.0)
 	if car.nos_tank <= 0.02:

@@ -34,12 +34,17 @@ func _init() -> void:
 	var r3: bool = closest > 4.5
 	print("keep apart: ", r3, " ", closest)
 	ok = ok and r3
-	# the operator stands in the near lane ahead of a car: it stops short
+	# the operator stands in the near lane ahead of a car: it stops short, and the driver leans on the horn
 	var c0: Traffic.Car = t.cars[0]
 	var n0: Node3D = c0.sc.node
+	var honks: Array = []
+	t.honked.connect(func(at: Vector3) -> void: honks.append(at))
 	t.watch_point = n0.position + Vector3(0, 0, c0.dir * 14.0)
 	for i in 60 * 5:
 		t.step(1.0 / 60.0)
+	var rh: bool = honks.size() >= 1 and honks.size() <= 2
+	print("held up, the driver honks: ", rh, " ", honks.size())
+	ok = ok and rh
 	var gap := (t.watch_point.z - n0.position.z) * c0.dir
 	var r4: bool = c0.sc.speed < 0.5 and gap > 2.5 and gap < 14.5
 	print("stops for the operator: ", r4, " speed ", c0.sc.speed, " gap ", gap)

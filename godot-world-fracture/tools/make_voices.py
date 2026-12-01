@@ -37,6 +37,9 @@ CAST = {
     "BUILDING": ("en-gb-alan-low", None, "pa"),
     "RESIDENT": (LT, 45, "shout"),
     "CIVILIAN": (LT, 0, "plain"),
+    # the street's four voices shouting at what happens (scripts/npc/reactions.gd → data/dialogue/reactions.json)
+    "CIVILIAN M1": (LT, 600, "street"), "CIVILIAN M2": (LT, 78, "street"),
+    "CIVILIAN F1": (LT, 450, "street"), "CIVILIAN F2": (LT, 12, "street"),
     "CHILD": (LT, 60, "child"),
     "SURVIVOR": (LT, 45, "plain"),
     "CAPTAIN ROURKE": (LT, 615, "plain"),
@@ -183,6 +186,8 @@ FX = {
     "comms": "highpass=f=280,lowpass=f=4200,acrusher=bits=11:mode=log:aa=1:mix=0.25,acompressor=threshold=-20dB:ratio=3",
     "pa": "highpass=f=400,lowpass=f=3500,acrusher=bits=9:mode=log:aa=1:mix=0.3,aecho=0.8:0.7:180|360:0.35|0.2,"
           "acompressor=threshold=-20dB:ratio=4",
+    # out on the street, raised: a touch brighter and pushed, no room echo (the street is outdoors)
+    "street": "highpass=f=110,equalizer=f=2200:t=q:w=1:g=3,volume=1.3,acompressor=threshold=-16dB:ratio=4:attack=3:release=60",
     "shout": "highpass=f=120,volume=1.4,aecho=0.7:0.5:60:0.2,acompressor=threshold=-14dB:ratio=5",
     "child": "asetrate=22050*1.22,aresample=22050,atempo=0.84,highpass=f=150",
     "vyrak": "asetrate=22050*0.8,aresample=22050,atempo=1.12,lowpass=f=6000,aecho=0.8:0.75:90|170:0.3|0.2,"
@@ -251,19 +256,25 @@ def load_lines():
     if os.path.exists(sl):
         for l in json.load(open(sl))["lines"]:
             lines.append({"id": l["id"], "speaker": l["speaker"], "text": l["text"], "person": l.get("person", ""), "body": l.get("body", ""), "age": l.get("age", 35)})
+    # what people shout when something happens on the street (tools/dump_reactions.gd → data/dialogue/reactions.json):
+    # the street voices by CAST, the named people in their own voice
+    rx = os.path.join(ROOT, "data", "dialogue", "reactions.json")
+    if os.path.exists(rx):
+        for l in json.load(open(rx))["lines"]:
+            lines.append(dict(l))
     return lines
 
 
 _voices = {}
 
 
-def piper(model_dir, model, speaker, text, out_wav):
+def piper(model_dir, model, speaker, text, out_wav, pace=1.0):
     from piper import PiperVoice
     from piper.config import SynthesisConfig
     if model not in _voices:
         _voices[model] = PiperVoice.load(os.path.join(model_dir, model, model + ".onnx"))
     v = _voices[model]
-    cfg = SynthesisConfig(speaker_id=speaker, length_scale=1.0, noise_scale=0.6, noise_w_scale=0.75)
+    cfg = SynthesisConfig(speaker_id=speaker, length_scale=pace, noise_scale=0.6 if pace == 1.0 else 0.75, noise_w_scale=0.75)
     with wave.open(out_wav, "wb") as w:
         v.synthesize_wav(text, w, syn_config=cfg)
 
@@ -368,8 +379,10 @@ def main():
                     model, spk, fx = CAST.get(key, person_voice(l) if l.get("body") else FALLBACK)
                     # the same cast voice saying the same words (PLAYER_m and the robot PLAYER_r share one) is spoken once
                     wav = os.path.join(tmp, "%s-%s-%d.wav" % (model, spk, abs(hash(text))))
+                    # a shout comes out quicker than a conversation (the street's reactions, RX_)
+                    pace = 0.86 if lid.startswith("RX_") else 1.0
                     if not os.path.exists(wav):
-                        piper(model_dir, model, spk, speakable(text), wav)
+                        piper(model_dir, model, spk, speakable(text), wav, pace)
                         if sp in MATCH:
                             eq_match(model_dir, model, spk, sp, wav)
                     ffmpeg(wav, out, FX[fx])
@@ -380,7 +393,7 @@ def main():
                             break
                         print("silent take, again:", lid + var, flush=True)
                         os.remove(wav)
-                        piper(model_dir, model, spk, speakable(text), wav)
+                        piper(model_dir, model, spk, speakable(text), wav, pace)
                         if sp in MATCH:
                             eq_match(model_dir, model, spk, sp, wav)
                         ffmpeg(wav, out, FX[fx])

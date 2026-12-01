@@ -121,6 +121,26 @@ func _run() -> void:
 		n.gunfire(st.operator.position)
 	ok(Memory.affinity(n.state, "marcus") < before and n.npcs["marcus"].scare > 0.0, "gunfire scares Marcus and he likes you less")
 	ok(Memory.notoriety(n.state, n.now()) >= Memory.NOTORIETY_COP, "notoriety builds")
+	# they say so out loud (reactions.gd, Dec 1): Marcus in his own hard tone, swearing in the default language
+	var Rx := preload("res://scripts/npc/reactions.gd")
+	n.reacted.clear()
+	n.npcs["marcus"].say_cool = 0.0
+	st.street_event("gunfire", st.operator.position)
+	await get_tree().create_timer(1.2).timeout
+	var mine: Array = n.reacted.filter(func(e: Array) -> bool: return e[0] == "marcus")
+	ok(not mine.is_empty() and String(mine[0][1]) == "gunfire" and Rx.own_lines("marcus", "hard", "gunfire").has(mine[0][2]) and Rx.swears(String(mine[0][2])),
+		"Marcus shouts about the gunfire in his own words: %s" % (str(mine[0][2]) if not mine.is_empty() else "nothing"))
+	# walking into him: a word, then the angry one (and he likes you a little less)
+	n.reacted.clear()
+	var aff_b := Memory.affinity(n.state, "marcus")
+	n.npcs["marcus"].say_cool = 0.0
+	n.bump("marcus", 2.0)
+	await get_tree().create_timer(0.6).timeout
+	n.npcs["marcus"].say_cool = 0.0
+	n.bump("marcus", 2.0)
+	await get_tree().create_timer(0.6).timeout
+	var bk: Array = n.reacted.filter(func(e: Array) -> bool: return e[0] == "marcus").map(func(e: Array) -> String: return String(e[1]))
+	ok(bk == ["bump", "bump_again"] and Memory.affinity(n.state, "marcus") < aff_b, "bumping Marcus twice: %s" % str(bk))
 	var dana: Node3D = n.npcs["dana"].mover
 	dana.position = st.operator.position + Vector3(0, 0, 6)
 	for k in 100:   # up to ten seconds of walking

@@ -311,6 +311,28 @@ func voice_path(path: String) -> float:
 func voice_stop() -> void:
 	_voice.stop()
 
+## street barks (Sound.bark): three players taken in turn, attenuated like sfx_at; past BARK_FAR nothing plays
+const BARK_FAR := 45.0
+var _barks: Array[AudioStreamPlayer] = []
+var _bark_i := 0
+func bark(path: String, at: Vector3, from: Vector3, volume_db := 0.0) -> void:
+	var d := at.distance_to(from)
+	if d >= BARK_FAR:
+		return
+	var s := _stream(path)
+	last = ["bark", path]
+	if s == null:
+		return
+	if _barks.is_empty():
+		for i in 3:
+			_barks.append(_player("Voices"))
+	var p: AudioStreamPlayer = _barks[_bark_i % _barks.size()]
+	_bark_i += 1
+	p.stream = s
+	p.volume_db = volume_db + (0.0 if d <= HEAR_FULL else -6.0 * log(d / HEAR_FULL) / log(2.0))
+	p.pitch_scale = randf_range(0.97, 1.03)
+	p.play()
+
 func _duck(on: bool) -> void:
 	_music.volume_db = _music_base_db + (DUCK_DB if on else 0.0)
 
