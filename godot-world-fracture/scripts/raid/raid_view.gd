@@ -332,10 +332,23 @@ func _pylon(at: Vector3, col: Color) -> void:
 
 ## The Broken Gate: the Nexus subway gate hall, tiled and dark, the ring gate cracked open at the north end
 func _gate_hall() -> void:
-	_env(Color(0.02, 0.01, 0.04), Color(0.34, 0.32, 0.42), Color(0.22, 0.12, 0.36), 0.005)
+	_env(Color(0.02, 0.01, 0.04), Color(0.42, 0.4, 0.5), Color(0.22, 0.12, 0.36), 0.005)
 	var key := DirectionalLight3D.new()
 	key.light_color = Color(0.6, 0.55, 0.85)
-	key.light_energy = 0.35
+	key.light_energy = 0.6
+	# (look pass, Nov 29: the hall read as flat dark boxes — the tile, concrete and steel need light raking across them)
+	# the ceiling strips throw real light now: cool pools down the two lanes, so the floor, pillars and fireteam read
+	for z in range(-40, 41, 20):
+		for x: float in [-8.0, 8.0]:
+			var pool := SpotLight3D.new()
+			pool.light_color = Color(0.78, 0.86, 1.0)
+			pool.light_energy = 6.0
+			pool.spot_range = 30.0
+			pool.spot_angle = 48.0
+			pool.spot_attenuation = 0.8
+			pool.position = Vector3(x, 21.5, z)
+			pool.rotation_degrees = Vector3(-90, 0, 0)
+			world.add_child(pool)
 	key.rotation_degrees = Vector3(-60, 30, 0)
 	world.add_child(key)
 	# floor, platform edges, the trench and rails down both sides
@@ -343,7 +356,10 @@ func _gate_hall() -> void:
 	var tiles := Materials.pbr("floor_tiles_06", Color(0.8, 0.84, 0.86), 0.7, 0.4)
 	for s: float in [-1.0, 1.0]:
 		_box(Vector3(1.0, 0.03, 100), Vector3(s * 24.0, 0.02, -5), _mat(Color(0.95, 0.75, 0.1), 0.6))
-		_box(Vector3(5, 0.6, 100), Vector3(s * 27.5, -0.3, -5), _mat(Color(0.05, 0.05, 0.06), 0.9))
+		_box(Vector3(5, 0.6, 100), Vector3(s * 27.5, -0.3, -5), Materials.pbr("asphalt_02", Color(0.35, 0.33, 0.32), 2.0, 0.9))
+		# tactile paving behind the yellow line, a raised concrete lip on the platform edge
+		_box(Vector3(0.9, 0.04, 100), Vector3(s * 23.0, 0.02, -5), Materials.pbr("rubber_tiles", Color(0.85, 0.72, 0.25), 0.6, 0.7))
+		_box(Vector3(0.5, 0.18, 100), Vector3(s * 24.85, 0.09, -5), Materials.pbr("brushed_concrete", Color(0.7, 0.7, 0.72), 1.0, 0.8))
 		for k in 2:
 			_box(Vector3(0.15, 0.15, 100), Vector3(s * (26.5 + k * 2.0), 0.05, -5), _mat(Color(0.5, 0.45, 0.4), 0.4, 0.9))
 		# the tiled walls with lit adverts gone dark, the ceiling strip lights
