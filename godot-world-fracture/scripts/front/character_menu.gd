@@ -59,6 +59,9 @@ var _page: VBoxContainer         # OUTFITS / APPEARANCE: the operator smaller, t
 var _list: VBoxContainer
 var _scroll: ScrollContainer
 var _note: Label
+var _power: Label           # Destiny's ◆ Power, big, top right
+var _stats: Label           # the real numbers the gear makes: hull, weapon damage, set bonus
+var _spaced: FontVariation  # spaced capitals (the Director's look, front/director.gd)
 var _picker: PanelContainer
 var _frame: SubViewportContainer
 var _view: SubViewport
@@ -102,8 +105,24 @@ func _build_ui() -> void:
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(root)
-	var bg := ColorRect.new()
-	bg.color = Color(0.03, 0.045, 0.07)
+	_spaced = FontVariation.new()
+	_spaced.base_font = ThemeDB.fallback_font
+	_spaced.spacing_glyph = 3
+	# Destiny's character screen: a dark room with light falling on the operator (a radial wash behind the stage)
+	var bg := TextureRect.new()
+	var gt := GradientTexture2D.new()
+	var gr := Gradient.new()
+	gr.set_color(0, Color(0.11, 0.13, 0.17))
+	gr.set_color(1, Color(0.015, 0.02, 0.03))
+	gt.gradient = gr
+	gt.fill = GradientTexture2D.FILL_RADIAL
+	gt.fill_from = Vector2(0.5, 0.42)
+	gt.fill_to = Vector2(1.05, 1.0)
+	gt.width = 256
+	gt.height = 256
+	bg.texture = gt
+	bg.stretch_mode = TextureRect.STRETCH_SCALE
+	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_child(bg)
 	var col := VBoxContainer.new()
@@ -122,13 +141,20 @@ func _build_ui() -> void:
 	who.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(who)
 	_head = Label.new()
-	_head.add_theme_font_size_override("font_size", 24)
+	_head.add_theme_font_override("font", _spaced)
+	_head.add_theme_font_size_override("font_size", 22)
 	who.add_child(_head)
 	_sub = Label.new()
-	_sub.add_theme_font_size_override("font_size", 14)
-	_sub.modulate = Color(0.7, 0.82, 0.95)
+	_sub.add_theme_font_override("font", _spaced)
+	_sub.add_theme_font_size_override("font_size", 12)
+	_sub.modulate = Color(0.66, 0.7, 0.76)
 	who.add_child(_sub)
+	_power = Label.new()
+	_power.add_theme_font_size_override("font_size", 30)
+	_power.add_theme_color_override("font_color", Color(0.96, 0.82, 0.4))
+	top.add_child(_power)
 	var close := Button.new()
+	close.flat = true
 	close.text = "✕"
 	close.tooltip_text = "Close (Esc)"
 	close.custom_minimum_size = Vector2(52, 48)
@@ -146,9 +172,28 @@ func _build_ui() -> void:
 		b.focus_mode = Control.FOCUS_NONE
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size = Vector2(0, 44)
-		b.add_theme_font_size_override("font_size", 14)
+		b.add_theme_font_override("font", _spaced)
+		b.add_theme_font_size_override("font_size", 13)
+		# the Director's tabs: no box, a white underline under the open one
+		var under := StyleBoxFlat.new()
+		under.bg_color = Color(0, 0, 0, 0)
+		under.border_color = Color(1, 1, 1)
+		under.border_width_bottom = 2
+		var hover := under.duplicate()
+		hover.border_color = Color(1, 1, 1, 0.35)
+		b.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+		b.add_theme_stylebox_override("pressed", under)
+		b.add_theme_stylebox_override("hover", hover)
+		b.add_theme_stylebox_override("hover_pressed", under)
+		b.add_theme_color_override("font_color", Color(0.62, 0.66, 0.72))
+		b.add_theme_color_override("font_pressed_color", Color(0.95, 0.95, 0.97))
+		b.add_theme_color_override("font_hover_pressed_color", Color(0.95, 0.95, 0.97))
 		b.pressed.connect(func() -> void: show_tab(t))
 		_tabs.add_child(b)
+	var rule := ColorRect.new()
+	rule.color = Color(1, 1, 1, 0.2)
+	rule.custom_minimum_size = Vector2(0, 1)
+	col.add_child(rule)
 	# the operator, turning (drag to turn); on CHARACTER the slot columns sit either side of them
 	_stage_box = Control.new()
 	_stage_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -185,6 +230,15 @@ func _build_ui() -> void:
 	_under.modulate = Color(0.7, 0.9, 0.8)
 	_under.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_stage_box.add_child(_under)
+	_stats = Label.new()
+	_stats.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	_stats.offset_top = 4
+	_stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_stats.add_theme_font_override("font", _spaced)
+	_stats.add_theme_font_size_override("font_size", 12)
+	_stats.add_theme_color_override("font_color", Color(0.86, 0.88, 0.92))
+	_stats.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stage_box.add_child(_stats)
 	# the list pages (OUTFITS, APPEARANCE) and the CHARACTER tab's style row
 	_note = Label.new()
 	_note.add_theme_font_size_override("font_size", 13)
@@ -313,8 +367,14 @@ func _refresh() -> void:
 	var frame := Catalog.find("frames", String(look.get("frame", "goliath")))
 	var name_s := String(look.get("name", "")).strip_edges()
 	_head.text = (name_s if name_s != "" else "OPERATOR").to_upper()
-	_sub.text = "%s · LEVEL %d · ✦ %d · %d NEX" % [String(frame.get("class", "")), level,
-		int(Gear.operator_power(gear, level)), int(profile.get("nex", 0))]
+	var pw := int(Gear.operator_power(gear, level))
+	_sub.text = "%s  ·  LEVEL %d  ·  %d NEX" % [String(frame.get("class", "")).to_upper(), level, int(profile.get("nex", 0))]
+	_power.text = "◆ %d" % pw
+	# the numbers the gear really makes (descent / arrival_view take the hull the same way)
+	var hull := float(load("res://scripts/combat/enemies.gd").HULL_MAX) + Gear.hull_bonus(gear) + Progression.hull_bonus(profile)
+	var primary := Gear.worn(gear, "primary")
+	_stats.text = "HULL %d   ·   ARMOUR +%d   ·   WEAPON DAMAGE ×%.2f" % [int(hull), int(Gear.hull_bonus(gear)),
+		Gear.damage_mult(float(primary.get("power", pw))) if not primary.is_empty() else 1.0]
 	for b: Button in _tabs.get_children():
 		b.button_pressed = b.text == tab
 	for c in _list.get_children():
@@ -323,6 +383,7 @@ func _refresh() -> void:
 	_left.visible = on_char
 	_right.visible = on_char
 	_under.visible = on_char
+	_stats.visible = on_char
 	_stage_box.custom_minimum_size = Vector2(0, 560 if on_char else 300)
 	_stage_box.size_flags_vertical = Control.SIZE_EXPAND_FILL if on_char else Control.SIZE_FILL
 	_scroll.size_flags_vertical = Control.SIZE_FILL if on_char else Control.SIZE_EXPAND_FILL
