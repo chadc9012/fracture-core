@@ -1,4 +1,5 @@
 extends Node3D
+const CombatFx := preload("res://scripts/vfx/combat_fx.gd")   # the shots' flame, light, smoke, sparks (Dec 1)
 const Settings := preload("res://scripts/front/settings_store.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 ## Shooting on foot (the Dec 4 plan, phase 2): the operator's gun in the right hand (the web game's authored rifle GLBs —
@@ -737,10 +738,12 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 	# the first thing along the bolt: an obstacle or a target
 	var dist := 400.0
 	var hit_t: Target = null
+	var hit_box := AABB()
 	for b in obstacles:
 		var p: Variant = b.intersects_ray(from, dir)
-		if p != null:
-			dist = minf(dist, from.distance_to(p))
+		if p != null and from.distance_to(p) < dist:
+			dist = from.distance_to(p)
+			hit_box = b
 	for t in targets:
 		if not t.alive():
 			continue
@@ -750,7 +753,9 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 		if p2 != null and from.distance_to(p2) <= dist + (0.02 if t.has_meta("cover_box") else 0.001):
 			dist = from.distance_to(p2)
 			hit_t = t
+			hit_box = t.box
 	var end := from + dir * dist
+	_hit_normal = box_normal(hit_box, end) if hit_box.size != Vector3.ZERO else -dir
 	tracer(from, end)
 	# destructible cover: the street's (`cover_box`, gunplay.add_cover) and Killbox's props (`prop`, arena_view.gd)
 	var cover := hit_t != null and (hit_t.has_meta("cover_box") or hit_t.has_meta("prop"))
@@ -1093,8 +1098,23 @@ func tracer(from: Vector3, to: Vector3, col := Color(1.0, 0.85, 0.55)) -> void:
 ## a hit's spark. On a body the colour is the target's `blood` meta (troopers red, machines cyan coolant, Fracture
 ## creatures violet, wildlife green) and the amount follows the gore setting: off — a grey puff; reduced — one spark;
 ## full — a spray of droplets that fall and a splash that lingers a few seconds
+## the face of `box` that `p` lies on, as its outward normal (the impact's sparks fly off it)
+static func box_normal(box: AABB, p: Vector3) -> Vector3:
+	var lo := p - box.position
+	var hi := box.end - p
+	var best := lo.x
+	var n := Vector3.LEFT
+	for c in [[hi.x, Vector3.RIGHT], [lo.y, Vector3.DOWN], [hi.y, Vector3.UP], [lo.z, Vector3.FORWARD], [hi.z, Vector3.BACK]]:
+		if float(c[0]) < best:
+			best = float(c[0])
+			n = c[1]
+	return n
+
+var _hit_normal := Vector3.UP
 func spark(at: Vector3, flesh: bool, blood := Color(0.85, 0.1, 0.08)) -> void:
 	var gore := String(Settings.get_value("gore"))
+	if not (flesh and gore == "off"):
+		CombatFx.impact(self, at, _hit_normal, flesh, blood)
 	if flesh and gore == "off":
 		_dot(at, Color(0.6, 0.6, 0.6, 0.6), 0.08, 0.15)
 		return
@@ -1458,6 +1478,7 @@ func _muzzle_flash(cam: Camera3D) -> void:
 	mi.scale = Vector3.ONE * _rng.randf_range(0.7, 1.15) * big
 	mi.rotation.z = _rng.randf() * TAU
 	_streaks.append({ "node": mi, "flash": 0.045 })
+	CombatFx.muzzle(self, muzzle(), -cam.global_transform.basis.z, big)
 
 var _star_tex: ImageTexture
 func _star_texture() -> ImageTexture:

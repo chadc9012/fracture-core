@@ -156,13 +156,14 @@ func _meet_marker() -> void:
 	_meet.add_child(ring)
 	var beam := MeshInstance3D.new()
 	var cm := CylinderMesh.new()
-	cm.top_radius = 0.35
-	cm.bottom_radius = 0.7
+	cm.top_radius = 0.2
+	cm.bottom_radius = 0.45
 	cm.height = 18.0
 	cm.radial_segments = 12
 	beam.mesh = cm
 	beam.position.y = 9.0
-	beam.material_override = _glow(JSR.YELLOW, 0.2)
+	# a soft column at night; by day an additive one reads as a solid yellow slab across the sidewalk
+	beam.material_override = _glow(JSR.YELLOW, 0.07 if slice.get("night") else 0.05)
 	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_meet.add_child(beam)
 	var l := Label3D.new()
@@ -171,10 +172,11 @@ func _meet_marker() -> void:
 	l.position.y = 3.4
 	l.font_size = 64
 	l.outline_size = 16
-	l.pixel_size = 0.006
+	l.pixel_size = 0.0045
 	l.modulate = JSR.YELLOW.lightened(0.3)
 	l.outline_modulate = JSR.INK
 	l.visibility_range_end = 40.0
+	l.visibility_range_begin = 6.0      # standing in the ring it would fill the screen; the ENTER prompt says it there
 	_meet.add_child(l)
 	# the crews' wall behind it, on the facade
 	Graffiti.piece(_root, "grind-kings", Vector3(14.82, 2.2, MEET.z), Vector3.LEFT, 9.0, -0.03)

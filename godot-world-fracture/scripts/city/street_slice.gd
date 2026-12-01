@@ -465,6 +465,9 @@ func _spawn_player() -> void:
 	_build_gps(span)
 	cel = CelPost.new()
 	cam.add_child(cel)
+	look = LookPost.new()
+	look.preset = "night" if night else "day"
+	cam.add_child(look)
 	armed = force_armed or story_armed()
 	# two practice dummies by the garage, and the block's cyber troopers (enemies.gd) further down
 	for spot in [Vector3(half + 1.6, 0.18, 19.0), Vector3(half + 4.5, 0.18, -2.0)]:
@@ -2877,7 +2880,9 @@ func close_shop() -> void:
 ## puts the operator at a Nexus district court's entrance, facing in (the --shot hook and tests)
 ## the street look (vfx/cel_post.gd, owner Nov 29 "Jetset radio style"): on in the black market's alley and in the races
 const CelPost := preload("res://scripts/vfx/cel_post.gd")
+const LookPost := preload("res://scripts/vfx/look_post.gd")   # the phone look: depth AO + grade (Dec 1)
 var cel: MeshInstance3D
+var look: MeshInstance3D
 var cel_forced := false
 var skate: Node = null      # racing/skate_race.gd, on the sidewalks
 const SkateRace := preload("res://scripts/racing/skate_race.gd")

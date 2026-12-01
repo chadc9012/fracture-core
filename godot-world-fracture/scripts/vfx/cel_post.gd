@@ -17,6 +17,8 @@ func _ready() -> void:
 	_mat = ShaderMaterial.new()
 	_mat.shader = load("res://shaders/cel_post.gdshader")
 	_mat.set_shader_parameter("amount", 0.0)
+	# early in the transparent pass, just after the look pass (look_post.gd): particles and glass draw over it
+	_mat.render_priority = -127
 	material_override = _mat
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	extra_cull_margin = 16384.0     # the vertex shader puts it over the whole screen whatever the camera sees

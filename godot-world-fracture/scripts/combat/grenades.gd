@@ -1,4 +1,5 @@
 extends Node3D
+const CombatFx := preload("res://scripts/vfx/combat_fx.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 const CharacterStore := preload("res://scripts/character/character_store.gd")
 ## Operator grenades (owner ask Nov 10: "different kinds of grenades that are unique to the three operators"), the Godot
@@ -528,6 +529,7 @@ func _place(gr: Dictionary, dt: float) -> void:
 
 ## an expanding shell of the grenade's colour for half a second
 func _burst(at: Vector3, r: float, c: Color) -> void:
+	CombatFx.blast(self, at, r * 0.6)
 	var m := MeshInstance3D.new()
 	var s := SphereMesh.new()
 	s.radius = 1.0

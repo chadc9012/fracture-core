@@ -1073,6 +1073,14 @@ func _shoot(path: String, opts: Array) -> void:
 					street.operator.position = (rl.a as Vector3).lerp(rl.b, 0.3) + Vector3(0.2, 0.4, 0)
 					street.operator.grounded = false
 					street.operator.velocity = ((rl.b as Vector3) - (rl.a as Vector3)).normalized() * 11.0
+			# slicewalk:...:nolook  the phone look's pass off (vfx/look_post.gd), for before / after shots
+			# slicewalk:...:chase  the operator's own camera instead of the look-dev one
+			if String(o).contains("chase"):
+				street._look_pts = []
+			if String(o).contains("nolook") and street.look:
+				street.look.visible = false
+			if String(o).contains("aodebug") and street.look and street.look.material_override:
+				(street.look.material_override as ShaderMaterial).set_shader_parameter("debug_ao", true)
 			if String(o).contains(":cel"):
 				street.cel_forced = true
 				street.cel.snap(true)

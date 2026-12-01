@@ -149,8 +149,56 @@ static func rain(parent: Node3D, amount := 1400) -> GPUParticles3D:
 	gp.draw_pass_1 = q
 	gp.position = Vector3(0, 14, 0)
 	parent.add_child(gp)
+	# the splashes (Dec 1, the graphics pass): little crowns of spray popping on the ground around the camera — rain
+	# that only fell through the air never seemed to land
+	var sp := GPUParticles3D.new()
+	sp.name = "Splashes"
+	sp.amount = int(amount * 0.35)
+	sp.lifetime = 0.28
+	sp.local_coords = false
+	sp.visibility_aabb = AABB(Vector3(-16, -2, -16), Vector3(32, 4, 32))
+	var spm := ParticleProcessMaterial.new()
+	spm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	spm.emission_box_extents = Vector3(12, 0.0, 12)
+	spm.direction = Vector3.UP
+	spm.spread = 25.0
+	spm.initial_velocity_min = 0.4
+	spm.initial_velocity_max = 1.0
+	spm.gravity = Vector3(0, -6, 0)
+	spm.scale_min = 0.6
+	spm.scale_max = 1.3
+	var sc := Curve.new()
+	sc.add_point(Vector2(0.0, 0.3))
+	sc.add_point(Vector2(1.0, 1.0))
+	var sct := CurveTexture.new()
+	sct.curve = sc
+	spm.scale_curve = sct
+	var fade := Gradient.new()
+	fade.offsets = PackedFloat32Array([0.0, 1.0])
+	fade.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0)])
+	var ft := GradientTexture1D.new()
+	ft.gradient = fade
+	spm.color_ramp = ft
+	sp.process_material = spm
+	var sq := QuadMesh.new()
+	sq.size = Vector2(0.09, 0.07)
+	var smat := StandardMaterial3D.new()
+	smat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	smat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	smat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	smat.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
+	smat.vertex_color_use_as_albedo = true
+	smat.albedo_color = Color(0.7, 0.78, 0.95, 0.5)
+	smat.albedo_texture = load("res://scripts/vfx/combat_fx.gd").puff_tex()
+	smat.disable_receive_shadows = true
+	sq.material = smat
+	sp.draw_pass_1 = sq
+	gp.add_child(sp)
 	return gp
 
-static func follow(rain_node: GPUParticles3D, cam: Camera3D) -> void:
+static func follow(rain_node: GPUParticles3D, cam: Camera3D, ground := 0.2) -> void:
 	if rain_node and cam:
 		rain_node.global_position = cam.global_position + Vector3(0, 12, 0) - cam.global_basis.z * 8.0
+		var sp := rain_node.get_node_or_null("Splashes") as Node3D
+		if sp:
+			sp.global_position = Vector3(cam.global_position.x, ground + 0.03, cam.global_position.z) - Vector3(cam.global_basis.z.x, 0, cam.global_basis.z.z) * 6.0
