@@ -1,10 +1,12 @@
 extends Node3D
-## look-dev: a dungeon set from a fixed camera, saved as OUT (png). SET=burial_gates, CAM=x,y,z, AT=x,y,z
+## look-dev: a dungeon set from a fixed camera, saved as OUT (png). SET=burial_gates, THEME=neon (a land), CAM=x,y,z, AT=x,y,z
 const Sets := preload("res://scripts/dungeon/dungeon_sets.gd")
 
 func _ready() -> void:
 	var set := OS.get_environment("SET") if OS.has_environment("SET") else "burial_gates"
 	var d: Dictionary = Sets.build(set, self)
+	if OS.has_environment("THEME"):
+		Sets.retheme(d, OS.get_environment("THEME"))
 	Sets.environment(self, d.env)
 	var cam := Camera3D.new()
 	cam.fov = 62.0

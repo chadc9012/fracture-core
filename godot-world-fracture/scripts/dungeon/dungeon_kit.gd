@@ -17,8 +17,8 @@ static var _cache := {}
 ## chipped edges), the concrete scan as grain at two scales, relief from the grain and the joints (bump from screen
 ## derivatives, so it needs no tangents), grime darkening toward the floor and sand settled on the tops.
 ##   course: block height (m) · block: block length (m) · ground: the floor's y (grime starts there)
-static func masonry(tint: Color, course := 1.1, block := 2.4, rough := 0.85, ground := 0.0, sand_on_top := 0.55, bump := 1.0) -> ShaderMaterial:
-	var key := "mason|%s|%s|%s|%s|%s|%s|%s" % [tint.to_html(), course, block, rough, ground, sand_on_top, bump]
+static func masonry(tint: Color, course := 1.1, block := 2.4, rough := 0.85, ground := 0.0, sand_on_top := 0.55, bump := 1.0, top_col := Color(0.86, 0.72, 0.52)) -> ShaderMaterial:
+	var key := "mason|%s|%s|%s|%s|%s|%s|%s|%s" % [tint.to_html(), course, block, rough, ground, sand_on_top, bump, top_col.to_html()]
 	if _cache.has(key):
 		return _cache[key]
 	if not _cache.has("mason_shader"):
@@ -36,6 +36,7 @@ static func masonry(tint: Color, course := 1.1, block := 2.4, rough := 0.85, gro
 	m.set_shader_parameter("ground", ground)
 	m.set_shader_parameter("sand_amt", sand_on_top)
 	m.set_shader_parameter("bump", bump)
+	m.set_shader_parameter("top_col", top_col)
 	_cache[key] = m
 	return m
 
@@ -51,6 +52,7 @@ uniform float rough = 0.85;
 uniform float ground = 0.0;
 uniform float sand_amt = 0.55;
 uniform float bump = 1.0;
+uniform vec4 top_col : source_color = vec4(0.86, 0.72, 0.52, 1.0);
 varying vec3 wp;
 varying vec3 wn;
 float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -94,7 +96,7 @@ void fragment() {
 	base *= 1.0 - low * 0.38 * (0.6 + 0.4 * vn(uv * 1.7));
 	// sand settled on upward faces
 	float sandm = smoothstep(0.65, 0.95, wn.y) * sand_amt * smoothstep(0.35, 0.75, vn(uv * 0.9) + 0.25);
-	base = mix(base, vec3(0.86, 0.72, 0.52) * (0.85 + 0.3 * g1.r), sandm);
+	base = mix(base, top_col.rgb * (0.85 + 0.3 * g1.r), sandm);
 	ALBEDO = base;
 	ROUGHNESS = clamp(rough + joint * 0.1 - sandm * 0.05, 0.0, 1.0);
 	SPECULAR = 0.35;
@@ -259,8 +261,8 @@ void fragment() {
 
 ## glacier ice: pale blue at the surface going deep blue inside, a bright rim where it turns from the eye, a web of
 ## white fractures through it and frost settled on the tops; a little glow of its own so it reads in the dark
-static func ice(tint := Color(0.62, 0.82, 0.95)) -> ShaderMaterial:
-	var key := "ice|%s" % tint.to_html()
+static func ice(tint := Color(0.62, 0.82, 0.95), deep := Color(0.05, 0.22, 0.42), crack := Color(0.92, 0.97, 1.0), crack_emit := 0.0, frost := 0.8, rim := Color(0.5, 0.8, 1.0)) -> ShaderMaterial:
+	var key := "ice|%s|%s|%s|%s|%s|%s" % [tint.to_html(), deep.to_html(), crack.to_html(), crack_emit, frost, rim.to_html()]
 	if _cache.has(key):
 		return _cache[key]
 	var sh := Shader.new()
@@ -268,6 +270,11 @@ static func ice(tint := Color(0.62, 0.82, 0.95)) -> ShaderMaterial:
 shader_type spatial;
 render_mode diffuse_burley;
 uniform vec4 tint : source_color;
+uniform vec4 deep_col : source_color = vec4(0.05, 0.22, 0.42, 1.0);
+uniform vec4 crack_col : source_color = vec4(0.92, 0.97, 1.0, 1.0);
+uniform float crack_emit = 0.0;
+uniform float frost_amt = 0.8;
+uniform vec4 rim_col : source_color = vec4(0.5, 0.8, 1.0, 1.0);
 uniform sampler2D grain : source_color, filter_linear_mipmap, repeat_enable;
 varying vec3 wp;
 varying vec3 wn;
@@ -293,15 +300,15 @@ void fragment() {
 	float c = max(cracks(uv * 0.45), cracks(uv * 1.3) * 0.6);
 	float g = texture(grain, uv / 2.5).r;
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
-	vec3 deep = vec3(0.05, 0.22, 0.42);
+	vec3 deep = deep_col.rgb;
 	vec3 base = mix(deep, tint.rgb, 0.45 + 0.35 * g);
-	base = mix(base, vec3(0.92, 0.97, 1.0), c * 0.75);
-	float frost = smoothstep(0.6, 0.95, wn.y);
-	base = mix(base, vec3(0.9, 0.95, 1.0), frost * 0.8);
+	base = mix(base, crack_col.rgb, c * 0.75);
+	float frost = smoothstep(0.6, 0.95, wn.y) * frost_amt;
+	base = mix(base, vec3(0.9, 0.95, 1.0), frost);
 	ALBEDO = base;
 	ROUGHNESS = mix(0.12, 0.6, max(c, frost));
 	SPECULAR = 0.7;
-	EMISSION = (deep * 0.35 + vec3(0.5, 0.8, 1.0) * fres * 0.5) * (1.0 - frost * 0.6);
+	EMISSION = (deep * 0.35 + rim_col.rgb * fres * 0.5) * (1.0 - frost * 0.6) + crack_col.rgb * c * crack_emit;
 	float hgt = g * 0.02 - c * 0.015;
 	vec3 dpdx = dFdx(VERTEX); vec3 dpdy = dFdy(VERTEX);
 	vec3 r1 = cross(dpdy, NORMAL); vec3 r2 = cross(NORMAL, dpdx);
@@ -313,9 +320,18 @@ void fragment() {
 	var m := ShaderMaterial.new()
 	m.shader = sh
 	m.set_shader_parameter("tint", tint)
+	m.set_shader_parameter("deep_col", deep)
+	m.set_shader_parameter("crack_col", crack)
+	m.set_shader_parameter("crack_emit", crack_emit)
+	m.set_shader_parameter("frost_amt", frost)
+	m.set_shader_parameter("rim_col", rim)
 	m.set_shader_parameter("grain", load("res://textures/pbr/concrete_floor_diff.jpg"))
 	_cache[key] = m
 	return m
+
+## lava rock: black basalt split by cracks that burn orange (the ice look with its colours turned)
+static func lava_rock() -> ShaderMaterial:
+	return ice(Color(0.16, 0.13, 0.12), Color(0.05, 0.04, 0.04), Color(1.0, 0.42, 0.12), 1.1, 0.0, Color(0.6, 0.25, 0.1))
 
 # --- meshes ------------------------------------------------------------------------------------------------------------
 

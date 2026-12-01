@@ -1098,6 +1098,318 @@ static func antiphon_sanctum(world: Node3D) -> Dictionary:
 	d.root.add_child(water)
 	return d
 
+## --- the lands' looks (owner, Dec 1: "Should be more than three dungeons") ---------------------------------------------
+## A dungeon in another land reuses a set's architecture and turns it to that land: `retheme` swaps the stone's colours
+## (light stone → wall, dark → trim, paving → floor, what settles on the tops), the glyph light (cool → glyph, warm →
+## accent), the water, the falling sand, the dust, every light, and adds the land's own dressing; `env` replaces the set's.
+const THEMES := {
+	"neon": {   # Neon City · the Blackout Stacks: a dead data centre under the neon, dark composite and wet black floors
+		"wall": Color(0.2, 0.21, 0.26), "trim": Color(0.08, 0.08, 0.11), "floor": Color(0.16, 0.17, 0.21), "floor_rough": 0.18, "top": Color(0.2, 0.22, 0.3),
+		"glyph": Color(0.95, 0.25, 0.85), "accent": Color(0.2, 0.9, 1.0), "water": Color(0.25, 0.6, 1.0), "grid": 1.2, "fall": Color(0.4, 0.7, 1.0),
+		"sun": Color(0.55, 0.45, 1.0), "sun_e": 0.5, "warm": Color(0.95, 0.3, 0.85), "cool": Color(0.25, 0.85, 1.0), "dust": Color(0.8, 0.5, 1.0, 0.5), "shaft": 0.3,
+		"env": { "sky_top": Color(0.03, 0.02, 0.08), "sky_horizon": Color(0.2, 0.08, 0.25), "ground": Color(0.02, 0.02, 0.04),
+			"ambient": Color(0.3, 0.22, 0.5), "ambient_e": 0.75, "fog": Color(0.18, 0.1, 0.28), "fog_d": 0.012, "haze": Color(0.9, 0.3, 0.9) },
+		"extras": "neon" },
+	"root": {   # Verdant Forest · the Rootvault: a seed vault swallowed by the forest, mossed stone, roots through everything
+		"wall": Color(0.46, 0.5, 0.38), "trim": Color(0.24, 0.2, 0.15), "floor": Color(0.42, 0.44, 0.34), "floor_rough": 0.8, "top": Color(0.28, 0.48, 0.16),
+		"glyph": Color(0.5, 1.0, 0.45), "accent": Color(1.0, 0.82, 0.35), "water": Color(0.3, 0.6, 0.25), "grid": 0.0, "fall": Color(0.55, 0.75, 0.4),
+		"sun": Color(1.0, 0.92, 0.65), "sun_e": 1.0, "warm": Color(1.0, 0.85, 0.45), "cool": Color(0.45, 1.0, 0.55), "dust": Color(0.75, 1.0, 0.5, 0.7), "shaft": 1.3,
+		"ice": "bark",
+		"env": { "sky_top": Color(0.12, 0.3, 0.45), "sky_horizon": Color(0.6, 0.72, 0.5), "ground": Color(0.08, 0.1, 0.05),
+			"ambient": Color(0.36, 0.4, 0.42), "ambient_e": 0.6, "fog": Color(0.36, 0.42, 0.4), "fog_d": 0.01, "haze": Color(1.0, 0.92, 0.65) },
+		"extras": "roots", "soil": true },
+	"deep": {   # Thalassia · the Pressure Halls: a research complex on the sea floor, cast concrete and steel, sea at the doors
+		"wall": Color(0.5, 0.56, 0.58), "trim": Color(0.16, 0.2, 0.24), "floor": Color(0.42, 0.48, 0.5), "floor_rough": 0.35, "top": Color(0.3, 0.45, 0.42),
+		"glyph": Color(0.2, 0.95, 0.85), "accent": Color(1.0, 0.75, 0.3), "water": Color(0.1, 0.55, 0.65), "grid": 0.0, "fall": Color(0.45, 0.75, 0.85),
+		"sun": Color(0.45, 0.85, 0.95), "sun_e": 0.7, "warm": Color(1.0, 0.75, 0.4), "cool": Color(0.2, 0.9, 0.9), "dust": Color(0.6, 0.95, 1.0, 0.6), "shaft": 0.35,
+		"env": { "sky_top": Color(0.0, 0.12, 0.2), "sky_horizon": Color(0.05, 0.32, 0.4), "ground": Color(0.0, 0.05, 0.08),
+			"ambient": Color(0.15, 0.4, 0.48), "ambient_e": 0.8, "fog": Color(0.05, 0.3, 0.38), "fog_d": 0.022, "haze": Color(0.3, 0.9, 1.0) },
+		"extras": "pipes" },
+	"cinder": { # the Ember lands · the Cinder Forge: a foundry sunk into a volcano, black basalt, magma in every low place
+		"wall": Color(0.3, 0.26, 0.24), "trim": Color(0.1, 0.09, 0.09), "floor": Color(0.26, 0.23, 0.22), "floor_rough": 0.85, "top": Color(0.32, 0.3, 0.3),
+		"glyph": Color(1.0, 0.5, 0.15), "accent": Color(1.0, 0.25, 0.1), "water": Color(1.0, 0.35, 0.08), "grid": 0.0, "fall": Color(1.0, 0.45, 0.12),
+		"sun": Color(1.0, 0.55, 0.3), "sun_e": 0.8, "warm": Color(1.0, 0.45, 0.15), "cool": Color(1.0, 0.6, 0.3), "dust": Color(1.0, 0.5, 0.15, 0.8), "shaft": 0.6,
+		"ice": "lava",
+		"env": { "sky_top": Color(0.12, 0.03, 0.02), "sky_horizon": Color(0.5, 0.15, 0.05), "ground": Color(0.05, 0.02, 0.02),
+			"ambient": Color(0.45, 0.22, 0.15), "ambient_e": 0.7, "fog": Color(0.3, 0.1, 0.05), "fog_d": 0.014, "haze": Color(1.0, 0.45, 0.15) },
+		"extras": "embers", "soil": true },
+	"storm": {  # Skyhaven · the Stormspire: a ruin hanging in a storm, pale wind-scoured stone, violet lightning
+		"wall": Color(0.58, 0.6, 0.66), "trim": Color(0.24, 0.26, 0.34), "floor": Color(0.5, 0.52, 0.58), "floor_rough": 0.55, "top": Color(0.85, 0.88, 0.95),
+		"glyph": Color(0.65, 0.5, 1.0), "accent": Color(0.4, 0.85, 1.0), "water": Color(0.75, 0.78, 0.9), "grid": 0.0, "fall": Color(0.85, 0.88, 1.0),
+		"sun": Color(0.8, 0.82, 1.0), "sun_e": 0.9, "warm": Color(0.75, 0.6, 1.0), "cool": Color(0.45, 0.8, 1.0), "dust": Color(0.9, 0.92, 1.0, 0.7), "shaft": 1.0,
+		"env": { "sky_top": Color(0.1, 0.1, 0.22), "sky_horizon": Color(0.45, 0.45, 0.6), "ground": Color(0.15, 0.15, 0.2),
+			"ambient": Color(0.32, 0.34, 0.5), "ambient_e": 0.55, "fog": Color(0.3, 0.32, 0.46), "fog_d": 0.009, "haze": Color(0.8, 0.75, 1.0) },
+		"extras": "storm" },
+}
+
+static func _lum(c: Color) -> float:
+	return c.r * 0.3 + c.g * 0.55 + c.b * 0.15
+
+## turns a built set to the land `theme`
+static func retheme(d: Dictionary, theme: String) -> void:
+	if not THEMES.has(theme):
+		return
+	var th: Dictionary = THEMES[theme]
+	var swap := {}
+	var nodes: Array = (d.root as Node).find_children("*", "", true, false)
+	nodes.append(d.root)
+	for n in nodes:
+		if n is GeometryInstance3D:
+			var g := n as GeometryInstance3D
+			if g.material_override:
+				var mo := g.material_override
+				if mo is BaseMaterial3D and (mo as BaseMaterial3D).shading_mode != BaseMaterial3D.SHADING_MODE_UNSHADED and not th.get("soil", false):
+					g.visible = false     # sand drifts and heaps: no sand in this land
+					continue
+				g.material_override = _swap_mat(mo, th, swap)
+			if n is GPUParticles3D:
+				var q = (n as GPUParticles3D).draw_pass_1
+				if q and q.material is StandardMaterial3D:
+					var m := (q.material as StandardMaterial3D).duplicate() as StandardMaterial3D
+					m.albedo_color = th.dust
+					q = q.duplicate()
+					q.material = m
+					(n as GPUParticles3D).draw_pass_1 = q
+		elif n is Light3D:
+			var l := n as Light3D
+			if n is DirectionalLight3D and (n as DirectionalLight3D).shadow_enabled:
+				l.light_color = th.sun
+				l.light_energy *= float(th.sun_e)
+			else:
+				l.light_color = th.warm if l.light_color.r > l.light_color.b else th.cool
+	d.env = th.env
+	match String(th.extras):
+		"neon":
+			_neon_dressing(d, th)
+		"roots":
+			_root_dressing(d, th)
+		"pipes":
+			_pipe_dressing(d, th)
+		"embers":
+			_ember_dressing(d, th)
+		"storm":
+			_storm_dressing(d, th)
+
+static func _swap_mat(m: Material, th: Dictionary, swap: Dictionary) -> Material:
+	if swap.has(m):
+		return swap[m]
+	var out := m
+	if m is ShaderMaterial:
+		var sm := m as ShaderMaterial
+		var code := sm.shader.code if sm.shader else ""
+		if code.find("uniform float course") >= 0:          # masonry
+			var tint: Color = sm.get_shader_parameter("tint")
+			var sand_amt: float = sm.get_shader_parameter("sand_amt")
+			var is_floor := absf(sand_amt - 0.35) < 0.01
+			var to: Color = th.floor if is_floor else (th.wall if _lum(tint) > 0.4 else th.trim)
+			out = Kit.masonry(to, sm.get_shader_parameter("course"), sm.get_shader_parameter("block"), float(th.floor_rough) if is_floor else sm.get_shader_parameter("rough"),
+				sm.get_shader_parameter("ground"), sand_amt, sm.get_shader_parameter("bump"), th.top)
+		elif code.find("cracks(") >= 0:                    # ice: the land's own rock (bark, lava) or its stone
+			var tint_i: Color = sm.get_shader_parameter("tint")
+			if _lum(tint_i) < 0.55:
+				# the darker ice is the arena floor: the land's floor stone
+				out = Kit.masonry(th.floor, 1.0, 2.0, float(th.floor_rough), 0.0, 0.35, 0.7, th.top)
+				swap[m] = out
+				return out
+			match String(th.get("ice", "")):
+				"lava":
+					out = Kit.lava_rock()
+				"bark":
+					out = Kit.masonry(th.wall, 1.8, 4.5, 0.9, 0.0, 0.8, 1.2, th.top)    # the canyon in mossed rock; the roots carry the bark
+				_:
+					out = Kit.masonry(th.wall, 1.4, 3.6, 0.85, 0.0, 0.55, 1.0, th.top)
+		elif code.find("uniform float power") >= 0:          # glyph light
+			var col: Color = sm.get_shader_parameter("col")
+			var power: float = sm.get_shader_parameter("power")
+			if _lum(col) < 0.3:
+				out = m
+			else:
+				out = Kit.glyph(th.glyph if col.b > col.r else th.accent, power)
+		elif code.find("grid_amt") >= 0:                    # water / data flood
+			out = Kit.data_water(th.water, float(th.grid))
+		elif code.find("uniform float strength") >= 0:      # a light shaft
+			out = Kit.shaft_mat(th.sun, float(sm.get_shader_parameter("strength")) * float(th.shaft))
+		elif code.find("TIME * 2.2") >= 0:                  # falling sand
+			out = Kit.sandfall_mat(th.fall)
+	elif m is BaseMaterial3D and (m as BaseMaterial3D).shading_mode != BaseMaterial3D.SHADING_MODE_UNSHADED:   # the sand surfaces
+		var b := (m as BaseMaterial3D).duplicate() as BaseMaterial3D
+		b.albedo_color = th.top if String(th.extras) != "embers" else Color(0.12, 0.1, 0.1)
+		out = b
+	swap[m] = out
+	return out
+
+## the set's footprint, for dressing along its edges
+static func _edges(d: Dictionary) -> Rect2:
+	return d.get("bounds", Rect2(-20, -20, 40, 40))
+
+static func _neon_dressing(d: Dictionary, th: Dictionary) -> void:
+	# tall neon tubes on the walls (bare light, no signs), cable bundles and status panels low down
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 31
+	var r := _edges(d)
+	var root: Node3D = d.root
+	var base_y: float = float(d.get("floor", 0.0))
+	for k in 16:
+		var side := k % 4
+		var t := rng.randf()
+		var at := Vector3()
+		match side:
+			0: at = Vector3(r.position.x - 0.3, 0, lerpf(r.position.y, r.end.y, t))
+			1: at = Vector3(r.end.x + 0.3, 0, lerpf(r.position.y, r.end.y, t))
+			2: at = Vector3(lerpf(r.position.x, r.end.x, t), 0, r.position.y - 0.3)
+			_: at = Vector3(lerpf(r.position.x, r.end.x, t), 0, r.end.y + 0.3)
+		var tube := MeshInstance3D.new()
+		var cm := CylinderMesh.new()
+		cm.top_radius = 0.06
+		cm.bottom_radius = 0.06
+		cm.height = rng.randf_range(3.0, 7.0)
+		cm.radial_segments = 8
+		tube.mesh = cm
+		tube.material_override = Kit.glyph(th.glyph if k % 3 != 0 else th.accent, 4.0)
+		tube.position = at + Vector3(0, base_y + 2.0 + cm.height * 0.5, 0)
+		tube.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		root.add_child(tube)
+	Kit.dust(root, Vector3(r.get_center().x, base_y + 4.0, r.get_center().y), Vector3(r.size.x * 0.5, 4.0, r.size.y * 0.5), Color(0.6, 0.8, 1.0, 0.4), 160)
+
+static func _root_dressing(d: Dictionary, th: Dictionary) -> void:
+	# roots: great bark limbs arching over and running along the floor, glowing seed pods hanging off them
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 47
+	var r := _edges(d)
+	var root: Node3D = d.root
+	var base_y: float = float(d.get("floor", 0.0))
+	var bark := Kit.masonry(Color(0.32, 0.24, 0.17), 3.0, 9.0, 0.92, 0.0, 0.5, 2.2, th.top)
+	var pod := Kit.glyph(th.glyph, 3.0)
+	for k in 9:
+		var a := Vector3(rng.randf_range(r.position.x, r.end.x), base_y + rng.randf_range(6.0, 14.0), rng.randf_range(r.position.y, r.end.y))
+		var dir := Vector3(rng.randf_range(-1, 1), rng.randf_range(-0.5, 0.1), rng.randf_range(-1, 1)).normalized()
+		var rad := rng.randf_range(0.6, 1.4)
+		var p := a
+		for seg in 6:
+			var nxt := p + dir * rng.randf_range(2.5, 4.0)
+			var cyl := MeshInstance3D.new()
+			var cm := CylinderMesh.new()
+			cm.top_radius = rad * 0.85
+			cm.bottom_radius = rad
+			cm.height = p.distance_to(nxt)
+			cm.radial_segments = 12
+			cyl.mesh = cm
+			cyl.material_override = bark
+			root.add_child(cyl)
+			cyl.position = (p + nxt) * 0.5
+			var up := (nxt - p).normalized()
+			var side := up.cross(Vector3.RIGHT if absf(up.x) < 0.9 else Vector3.FORWARD).normalized()
+			cyl.basis = Basis(side, up, side.cross(up)).orthonormalized()
+			if rng.randf() < 0.4:
+				var s := MeshInstance3D.new()
+				var sm := SphereMesh.new()
+				sm.radius = 0.25
+				sm.height = 0.5
+				s.mesh = sm
+				s.material_override = pod
+				s.position = nxt + Vector3(0, -rad - 0.4, 0)
+				root.add_child(s)
+			p = nxt
+			rad *= 0.82
+			dir = (dir + Vector3(rng.randf_range(-0.4, 0.4), rng.randf_range(-0.35, 0.15), rng.randf_range(-0.4, 0.4))).normalized()
+	Kit.dust(root, Vector3(r.get_center().x, base_y + 3.0, r.get_center().y), Vector3(r.size.x * 0.5, 3.0, r.size.y * 0.5), Color(0.6, 1.0, 0.4, 0.8), 240)
+
+static func _pipe_dressing(d: Dictionary, th: Dictionary) -> void:
+	# pressure pipes along the walls with valve wheels, a slow rise of bubbles in the light
+	var r := _edges(d)
+	var root: Node3D = d.root
+	var base_y: float = float(d.get("floor", 0.0))
+	var steel := Kit.masonry(Color(0.32, 0.36, 0.38), 0.4, 12.0, 0.35, base_y, 0.2, 0.4, th.top)
+	for side in 4:
+		for lane in 2:
+			var y := base_y + 1.2 + lane * 1.1
+			var a: Vector3
+			var b: Vector3
+			match side:
+				0: a = Vector3(r.position.x - 0.2, y, r.position.y); b = Vector3(r.position.x - 0.2, y, r.end.y)
+				1: a = Vector3(r.end.x + 0.2, y, r.position.y); b = Vector3(r.end.x + 0.2, y, r.end.y)
+				2: a = Vector3(r.position.x, y, r.position.y - 0.2); b = Vector3(r.end.x, y, r.position.y - 0.2)
+				_: a = Vector3(r.position.x, y, r.end.y + 0.2); b = Vector3(r.end.x, y, r.end.y + 0.2)
+			var cyl := MeshInstance3D.new()
+			var cm := CylinderMesh.new()
+			cm.top_radius = 0.22
+			cm.bottom_radius = 0.22
+			cm.height = a.distance_to(b)
+			cm.radial_segments = 12
+			cyl.mesh = cm
+			cyl.material_override = steel
+			root.add_child(cyl)
+			cyl.position = (a + b) * 0.5
+			cyl.rotation = Vector3(PI * 0.5, 0, 0) if side < 2 else Vector3(0, 0, PI * 0.5)
+	var bubbles := Kit.dust(root, Vector3(r.get_center().x, base_y + 4.0, r.get_center().y), Vector3(r.size.x * 0.5, 4.0, r.size.y * 0.5), Color(0.7, 1.0, 1.0, 0.7), 260)
+	if bubbles:
+		(bubbles.process_material as ParticleProcessMaterial).gravity = Vector3(0, 0.25, 0)
+
+static func _ember_dressing(d: Dictionary, th: Dictionary) -> void:
+	# magma: a burning sea in the low ground where the set has one, embers rising, a red glow up the walls
+	var r := _edges(d)
+	var root: Node3D = d.root
+	var base_y: float = float(d.get("floor", 0.0))
+	var sea_y: float = float(d.get("sea", base_y))
+	var lava := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(r.size.x + 20.0, r.size.y + 20.0)
+	lava.mesh = pm
+	lava.material_override = Kit.data_water(Color(1.0, 0.38, 0.08), 0.0)
+	lava.position = Vector3(r.get_center().x, minf(sea_y, base_y) - 0.6, r.get_center().y)
+	lava.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(lava)
+	var glow := OmniLight3D.new()
+	glow.light_color = Color(1.0, 0.4, 0.12)
+	glow.light_energy = 3.0
+	glow.omni_range = maxf(r.size.x, r.size.y)
+	glow.position = lava.position + Vector3(0, 1.5, 0)
+	root.add_child(glow)
+	var embers := Kit.dust(root, Vector3(r.get_center().x, base_y + 3.0, r.get_center().y), Vector3(r.size.x * 0.5, 3.0, r.size.y * 0.5), Color(1.0, 0.5, 0.12, 0.9), 320)
+	if embers:
+		(embers.process_material as ParticleProcessMaterial).gravity = Vector3(0, 0.4, 0)
+
+static func _storm_dressing(d: Dictionary, th: Dictionary) -> void:
+	# the storm: a cloud sea far below, wind-driven rain streaks, lightning flaring the sky every few seconds
+	var r := _edges(d)
+	var root: Node3D = d.root
+	var base_y: float = float(d.get("floor", 0.0))
+	var clouds := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(400.0, 400.0)
+	clouds.mesh = pm
+	clouds.material_override = Kit.data_water(Color(0.6, 0.6, 0.75), 0.0)
+	clouds.position = Vector3(r.get_center().x, base_y - 30.0, r.get_center().y)
+	clouds.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(clouds)
+	var rain := Kit.dust(root, Vector3(r.get_center().x, base_y + 8.0, r.get_center().y), Vector3(r.size.x * 0.6, 8.0, r.size.y * 0.6), Color(0.8, 0.85, 1.0, 0.5), 500)
+	if rain:
+		var pmat := rain.process_material as ParticleProcessMaterial
+		pmat.gravity = Vector3(1.5, -9.0, 0.5)
+		pmat.initial_velocity_min = 4.0
+		pmat.initial_velocity_max = 7.0
+		rain.lifetime = 2.0
+		rain.preprocess = 2.0
+	var bolt := OmniLight3D.new()
+	bolt.light_color = Color(0.75, 0.65, 1.0)
+	bolt.omni_range = 120.0
+	bolt.position = Vector3(r.get_center().x, base_y + 40.0, r.get_center().y)
+	root.add_child(bolt)
+	var ap := AnimationPlayer.new()
+	root.add_child(ap)
+	var an := Animation.new()
+	an.length = 7.0
+	an.loop_mode = Animation.LOOP_LINEAR
+	var t := an.add_track(Animation.TYPE_VALUE)
+	an.track_set_path(t, NodePath(String(ap.get_path_to(bolt)) + ":light_energy"))
+	for kv in [[0.0, 0.0], [4.9, 0.0], [5.0, 9.0], [5.12, 0.5], [5.25, 7.0], [5.5, 0.0], [7.0, 0.0]]:
+		an.track_insert_key(t, kv[0], kv[1])
+	var lib := AnimationLibrary.new()
+	lib.add_animation("flash", an)
+	ap.add_animation_library("", lib)
+	ap.autoplay = "flash"
+	ap.play("flash")
+
 ## the environment for a set, lit like a cinematic shooter: a saturated sky in the openings that also fills the shadows
 ## blue, layered haze (cool fog in the depth, a warm glow toward the sun, a low bank over the floor), filmic tonemapping
 ## with strong bloom so glyphs and sunlit edges flare, and a touch more contrast and saturation than neutral

@@ -40,7 +40,59 @@ const DUNGEONS := {
 		{ "set": "antiphon_sanctum", "name": "Before and After", "kind": "boss", "boss": "harbinger", "title": "The Antiphon, One Beat Apart", "mech": "antiphon", "nex": 1400, "xp": 1000, "gauge": "DESYNC" },
 	] },
 }
-const ORDER := ["arcology_vaults", "glacial-crevasse", "temple-echoes"]
+## five more (owner, Dec 1: "Should be more than three dungeons"): one per land that had none, each on the kit's sets
+## turned to its land (`theme`, dungeon_sets.gd THEMES), each with its own words for the stage (`intro`) and for its
+## boss's mechanic (`text`)
+const MORE := {
+	"blackout-stacks": { "name": "The Blackout Stacks", "region": "Neon City", "gauge": "OVERHEAT", "theme": "neon",
+		"blurb": "A data centre under the neon went dark the night of the Fracture. Something is still running it.", "stages": [
+		{ "set": "memory_stacks", "name": "Cold Aisles", "kind": "groups", "nex": 400, "xp": 800,
+			"intro": "Four security details hold the server aisles. Clear them, then hold the uplink while it boots." },
+		{ "set": "synthesis_reservoir", "name": "Coolant Well", "kind": "nodes", "nex": 450, "xp": 850, "gauge": "COOLANT SURGE",
+			"intro": "Reroute the three coolant pumps in the order the board lights; dump pressure at the centre valve." },
+		{ "set": "buried_index", "name": "Root Directory", "kind": "boss", "boss": "ascendant-construct", "title": "The Overclock, Last Admin", "mech": "archive", "nex": 1600, "xp": 1100,
+			"text": { "walls": "FIREWALL · two quarters are about to burn — get out of the lit ones", "adapt": "RECOMPILE · the Overclock has learned your pattern — change it",
+				"seal": "LOCKOUT · the Overclock has sealed itself — kill two of its relays", "open": "The lockout is down · finish it" } },
+	] },
+	"rootvault": { "name": "The Rootvault", "region": "Verdant Forest", "gauge": "SPORE BLIGHT", "theme": "root",
+		"blurb": "A pre-Fracture seed vault the forest has swallowed whole. The roots have opinions.", "stages": [
+		{ "set": "heatline", "name": "The Grow-Lamps", "kind": "vents", "nex": 400, "xp": 800,
+			"intro": "Relight the four grow-lamps in order — their light burns the blight off you." },
+		{ "set": "drowned_procession", "name": "The Bog Crossing", "kind": "procession", "nex": 400, "xp": 800,
+			"intro": "Follow the seed-light over the root stepping stones; the rotten ones give way." },
+		{ "set": "absolute_zero", "name": "The Heartwood", "kind": "boss", "boss": "crystal-stalker", "title": "The Seedwarden", "mech": "rime", "nex": 1500, "xp": 1000,
+			"text": { "wake": "A spore vent swells · smother it before it bursts", "choked": "Vent smothered", "blow": "The vent bursts · the blight thickens" } },
+	] },
+	"pressure-halls": { "name": "The Pressure Halls", "region": "Thalassia", "gauge": "HULL BREACH", "theme": "deep",
+		"blurb": "A research station on the sea floor, cracking a little more with every tide.", "stages": [
+		{ "set": "burial_gates", "name": "The Flooding Spine", "kind": "gates", "nex": 400, "xp": 800,
+			"intro": "Seal the three bulkheads off the spine before the sea comes through the station." },
+		{ "set": "core_shaft", "name": "The Ballast Column", "kind": "shaft", "nex": 450, "xp": 850,
+			"intro": "Ride the ballast lifts down, break the two clamp locks, reach the deep floor." },
+		{ "set": "buried_index", "name": "The Abyssal Lab", "kind": "boss", "boss": "abyssal-leviathan", "title": "The Deep Warden", "mech": "archive", "nex": 1600, "xp": 1100,
+			"text": { "walls": "PRESSURE FRONT · two quarters are about to implode — get out of the lit ones", "adapt": "The Warden reads the current — change how you hit it",
+				"seal": "The Warden shuts itself in pressure — break two of the clamps", "open": "The pressure shell breaks · finish it" } },
+	] },
+	"cinder-forge": { "name": "The Cinder Forge", "region": "The Ember Lands", "gauge": "HEAT", "theme": "cinder",
+		"blurb": "A war foundry sunk into a live volcano. The furnaces never went out.", "stages": [
+		{ "set": "core_shaft", "name": "The Slag Shaft", "kind": "shaft", "nex": 450, "xp": 850,
+			"intro": "Ride the crucible lifts down over the magma, break both furnace locks, reach the forge floor." },
+		{ "set": "heatline", "name": "The Quench Line", "kind": "vents", "nex": 400, "xp": 800,
+			"intro": "Open the four quench vents in order — stand in their steam or cook." },
+		{ "set": "absolute_zero", "name": "The Great Furnace", "kind": "boss", "boss": "colossus", "title": "The Forge Colossus", "mech": "rime", "nex": 1700, "xp": 1150,
+			"text": { "wake": "A magma vent wells up · cap it before it erupts", "choked": "Vent capped", "blow": "The vent erupts · the heat climbs" } },
+	] },
+	"stormspire": { "name": "The Stormspire", "region": "Skyhaven", "gauge": "STATIC", "theme": "storm",
+		"blurb": "A tower torn off the ground in the Fracture, still hanging in the storm that took it.", "stages": [
+		{ "set": "drowned_procession", "name": "The Broken Stair", "kind": "procession", "nex": 400, "xp": 800,
+			"intro": "Follow the wind-light over the floating stones; the loose ones fall away." },
+		{ "set": "temple_memory", "name": "The Lightning Rods", "kind": "sequence", "nex": 400, "xp": 800,
+			"intro": "Watch the storm strike the rods, then ground them in the same order." },
+		{ "set": "antiphon_sanctum", "name": "The Eye", "kind": "boss", "boss": "fracture-commander", "title": "The Storm Marshal", "mech": "antiphon", "nex": 1600, "xp": 1100,
+			"text": { "sync": "THUNDER · HIT IT NOW", "desync": "…between strikes…" } },
+	] },
+}
+const ORDER := ["arcology_vaults", "glacial-crevasse", "temple-echoes", "blackout-stacks", "rootvault", "pressure-halls", "cinder-forge", "stormspire"]
 const BossView := preload("res://scripts/combat/boss_view.gd")
 const Boss := preload("res://scripts/combat/boss.gd")
 const SYNC_T := 8.0          # seconds at the right node to synchronise it
@@ -150,20 +202,28 @@ func _picker() -> void:
 	var t := _label(24, Color(1.0, 0.8, 0.5))
 	t.text = "DUNGEONS"
 	v.add_child(t)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 8)
+	v.add_child(grid)
+	v.position = Vector2(-450, -260)
+	v.custom_minimum_size = Vector2(900, 0)
 	for id in ORDER:
-		var d: Dictionary = DUNGEONS[id]
+		var d: Dictionary = dungeon(id)
 		var b := Button.new()
 		var clears := int((Gear.profile_load().get("dungeon_clears", {}) as Dictionary).get(id, 0))
 		b.text = "%s  ·  %s\n%s%s" % [String(d.name).to_upper(), String(d.region), String(d.blurb), ("\ncleared ×%d" % clears) if clears > 0 else ""]
-		b.custom_minimum_size = Vector2(520, 78)
+		b.custom_minimum_size = Vector2(445, 84)
+		b.clip_text = true
 		b.pressed.connect(func():
 			dungeon_id = id
 			bg.queue_free()
 			_start())
-		v.add_child(b)
+		grid.add_child(b)
 	var back := Button.new()
 	back.text = "BACK"
-	back.custom_minimum_size = Vector2(520, 44)
+	back.custom_minimum_size = Vector2(900, 44)
 	back.pressed.connect(func(): closed.emit())
 	v.add_child(back)
 
@@ -199,8 +259,15 @@ func _start() -> void:
 	_spawn_boss()
 	_intro()
 
+static func dungeon(id: String) -> Dictionary:
+	return DUNGEONS[id] if DUNGEONS.has(id) else MORE.get(id, {})
+
 func _d() -> Dictionary:
-	return DUNGEONS[dungeon_id]
+	return dungeon(dungeon_id)
+
+## the boss mechanic's words: this boss's own, else the first dungeon's
+func _tx(key: String, fallback: String) -> String:
+	return String((_st().get("text", {}) as Dictionary).get(key, fallback))
 
 func _stages() -> Array:
 	return _d().stages
@@ -215,6 +282,9 @@ func _gauge_name() -> String:
 	return String(_st().get("gauge", _d().gauge))
 
 func _intro() -> void:
+	if _st().has("intro"):
+		controls.toast("%s · %s — %s" % [_dname(), _st().name, String(_st().intro)])
+		return
 	match String(_st().kind):
 		"gates":
 			controls.toast("%s · %s — seal the three flood gates before the sand buries the causeway" % [_dname(), _st().name])
@@ -240,6 +310,8 @@ func _build() -> void:
 		if n is WorldEnvironment:
 			n.queue_free()
 	set_d = Sets.build(String(_st().set), world)
+	if _d().has("theme"):
+		Sets.retheme(set_d, String(_d().theme))
 	Sets.environment(world, set_d.env)
 	obstacles.assign(set_d.boxes)
 	gates.clear()
@@ -845,7 +917,7 @@ func _step_boss(dt: float) -> void:
 					for q in _mech.lanes:
 						var a := TAU * (int(q) + 0.5) / 4.0
 						_mech.marks.append(_ring_mark(Vector3(sin(a), 0, cos(a)) * 11.0, 6.0, Color(1.0, 0.7, 0.3)))
-					controls.toast("REDACTION · sand walls coming — get out of the lit quarters")
+					controls.toast(_tx("walls", "REDACTION · sand walls coming — get out of the lit quarters"))
 				if _mech.has("lanes"):
 					_mech.warn = float(_mech.warn) - dt
 					if _mech.warn <= 0.0:
@@ -860,14 +932,14 @@ func _step_boss(dt: float) -> void:
 			if frac < 0.45 and not _mech.get("revised", false):
 				_mech.revised = true
 				r.gimmick = "adaptive"
-				controls.toast("REVISION · the Guardian calibrates to you — change how you hit it")
+				controls.toast(_tx("adapt", "REVISION · the Guardian calibrates to you — change how you hit it"))
 			if frac < 0.15:
 				rate *= 3.0
 				if not _mech.has("final"):
 					_mech.final = true
 					_mech.broken = []
 					r.warded = true
-					controls.toast("FINAL RECORD · the index is sealed — break two anchors to expose it")
+					controls.toast(_tx("seal", "FINAL RECORD · the index is sealed — break two anchors to expose it"))
 				if r.warded:
 					for i in [0, 2]:
 						if (_mech.broken as Array).has(i):
@@ -881,7 +953,7 @@ func _step_boss(dt: float) -> void:
 								(anchors[i].core as MeshInstance3D).material_override = Kit.glyph(Color(0.2, 0.2, 0.22), 0.4)
 								if (_mech.broken as Array).size() >= 2:
 									r.warded = false
-									controls.toast("The index is exposed · finish it")
+									controls.toast(_tx("open", "The index is exposed · finish it"))
 					if r.warded:
 						for i in [0, 2]:
 							if not (_mech.broken as Array).has(i):
@@ -897,7 +969,7 @@ func _step_boss(dt: float) -> void:
 					_mech.blow = VENT_BLOW
 					_mech.hold = 0.0
 					(anchors[i].core as MeshInstance3D).material_override = Kit.glyph(Color(0.8, 0.95, 1.0), 4.0)
-					controls.toast("A cold vent wakes · choke it before it blows")
+					controls.toast(_tx("wake", "A cold vent wakes · choke it before it blows"))
 			else:
 				var i := int(_mech.vent)
 				var at: Vector3 = anchors[i].at
@@ -907,13 +979,13 @@ func _step_boss(dt: float) -> void:
 					line = "CHOKING THE VENT · %d %%" % int(100.0 * float(_mech.hold) / 2.5)
 				if float(_mech.hold) >= 2.5:
 					pressure = maxf(0.0, pressure - 12.0)
-					controls.toast("Vent choked")
+					controls.toast(_tx("choked", "Vent choked"))
 					_vent_off(i)
 				elif float(_mech.blow) <= 0.0:
 					pressure = minf(100.0, pressure + 20.0)
 					if not autopilot:
 						enemies.burn(enemies.hull_max * 0.1)
-					controls.toast("The vent blows · the cold bites")
+					controls.toast(_tx("blow", "The vent blows · the cold bites"))
 					_vent_off(i)
 		"antiphon":
 			# a beat every BEAT_T s; for SYNC_W after it the Antiphon is in step with its echo and can be hurt
@@ -927,7 +999,7 @@ func _step_boss(dt: float) -> void:
 				_mech.ring = ring_on
 				for a in anchors:
 					(a.core as MeshInstance3D).material_override = Kit.glyph(Color(0.6, 1.0, 0.85) if open else Color(0.85, 0.6, 1.0), 4.0 if open else 1.2)
-			line = "IN SYNC · HIT IT NOW" if open else "…out of step…"
+			line = _tx("sync", "IN SYNC · HIT IT NOW") if open else _tx("desync", "…out of step…")
 			var last := float(_mech.get("hull", r.hull))
 			if open and r.hull < last:
 				pressure = maxf(0.0, pressure - (last - r.hull) / r.hull_max * 100.0 * 0.6)
