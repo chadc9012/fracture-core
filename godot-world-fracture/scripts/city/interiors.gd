@@ -18,7 +18,11 @@ const DOORS := {
 	"office": "HELIX SYSTEMS · FLOOR 31",
 	"parking": "UNDERGROUND PARKING",
 	"metro": "METRO · CENTRAL LINE",
-	# Thalassia's places of entertainment (venue_interiors.gd)
+}
+
+## the rooms you walk into from a 3D region's Street View rather than off a street slice's avenue (venue_interiors.gd;
+## main.gd `_enter_venue`): Thalassia's places of entertainment
+const VENUES := {
 	"cinema": "PEARL CINEMA",
 	"theatre": "GRAND TIDAL THEATRE",
 	"palace": "THE ROYAL PALACE",
@@ -35,7 +39,7 @@ static func title_of(kind: String, style: String) -> String:
 		return "%s NIGHTCLUB" % String(CLUB.get(style, "PULSE"))
 	if kind == "police":
 		return "%s POLICE · PRECINCT 7" % String(CITY.get(style, "NEXUS CITY"))
-	return String(DOORS.get(kind, kind.to_upper()))
+	return String(DOORS.get(kind, VENUES.get(kind, kind.to_upper())))
 
 static func build(v) -> void:
 	v.title = title_of(v.kind, v.style)

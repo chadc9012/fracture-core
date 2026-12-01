@@ -29,7 +29,7 @@ func _blocked(v, p: Vector3) -> bool:
 	return false
 
 func _run() -> void:
-	for kind in Interiors.DOORS:
+	for kind in Interiors.DOORS.keys() + Interiors.VENUES.keys():
 		var v = InteriorView.new()
 		v.kind = String(kind)
 		v.style = "neon" if kind == "nightclub" else "nexus"

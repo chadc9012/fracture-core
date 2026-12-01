@@ -57,7 +57,7 @@ func _init() -> void:
 	check(kinds == ["arcade", "cinema", "mall", "palace", "theatre"], "venues: a door each for arcade, cinema, mall, palace, theatre %s" % str(kinds))
 	var Interiors := load("res://scripts/city/interiors.gd")
 	for k in ["arcade", "cinema", "palace", "theatre"]:
-		check(Interiors.DOORS.has(k), "interiors: %s has a room" % k)
+		check(Interiors.VENUES.has(k), "interiors: %s has a room" % k)
 	check(city.venues.sites(Vector2.ZERO).size() == 3, "venues: three new sites, no casino")
 	check(root4.get_child_count() < 160, "streets: %d nodes under the city" % root4.get_child_count())
 	print("reef test: %d failed" % failed)

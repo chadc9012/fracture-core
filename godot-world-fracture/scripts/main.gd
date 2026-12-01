@@ -280,7 +280,7 @@ func _enter_venue(kind: String) -> void:
 			Gear.save(gear)
 			Gear.profile_save(view.profile))
 	else:
-		if not preload("res://scripts/city/interiors.gd").DOORS.has(kind):
+		if not preload("res://scripts/city/interiors.gd").VENUES.has(kind):
 			return
 		view = preload("res://scripts/city/interior_view.gd").new()
 		view.kind = kind
