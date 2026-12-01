@@ -1254,9 +1254,18 @@ func _shoot(path: String, opts: Array) -> void:
 		if String(o).begins_with("interior:"):
 			var iq := String(o).split(":")
 			var ist := iq[2] if iq.size() > 2 and not iq[2].contains(",") else "nexus"
-			_open_street(ist == "neon", ist, true)
-			await get_tree().process_frame
-			_street_door(iq[1])
+			if preload("res://scripts/city/interiors.gd").VENUES.has(iq[1]):
+				# one of Thalassia's rooms (entered from the 3D region, not a street): straight into its view
+				var vv: Control = preload("res://scripts/city/interior_view.gd").new()
+				vv.kind = iq[1]
+				vv.style = "thalassia"
+				vv.set_anchors_preset(Control.PRESET_FULL_RECT)
+				add_child(vv)
+				_from_street = vv
+			else:
+				_open_street(ist == "neon", ist, true)
+				await get_tree().process_frame
+				_street_door(iq[1])
 			var pts: Array = []
 			for part in iq:
 				if part.count(",") == 2:
