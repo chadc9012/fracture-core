@@ -22,7 +22,8 @@ const CharacterStore := preload("res://scripts/character/character_store.gd")
 const Ops := preload("res://scripts/mission/ops.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 
-const TABS := ["DESTINATIONS", "PLAYLISTS", "STORY", "CHARACTER", "SYSTEM"]
+const TABS := ["DESTINATIONS", "PLAYLISTS", "STORY", "PURSUITS", "CHARACTER", "SYSTEM"]
+const Bounties := preload("res://scripts/progress/bounties.gd")
 const INK := Color(0.93, 0.94, 0.96)
 const DIM := Color(0.62, 0.66, 0.72)
 const GOLD := Color(0.96, 0.82, 0.4)
@@ -200,6 +201,7 @@ func _show(t: String) -> void:
 		"DESTINATIONS": page = _destinations() if system == "" else _system_page(system)
 		"PLAYLISTS": page = _playlists()
 		"STORY": page = _story()
+		"PURSUITS": page = _pursuits()
 		"CHARACTER": page = _character()
 		"SYSTEM": page = _system_tab()
 	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -443,6 +445,59 @@ func _story() -> Control:
 	var a4 := { "name": "ENCOUNTER JOURNAL", "kind": "HIDDEN", "desc": "The hidden unique encounters you've found the trail of.", "power": 0, "action": "journal", "arg": "" }
 	grid.add_child(_card(String(a4.name), "What the world hides", Color(0.72, 0.45, 1.0), 0, "", func(): _launch_screen(a4, Color(0.72, 0.45, 1.0))))
 	return v
+
+## PURSUITS: the bounties you hold (turn the finished ones in), today's board (pick up to six), the daily goals
+func _pursuits() -> Control:
+	profile = Gear.profile_load()
+	var held := Bounties.held(profile)
+	var v := _page("PURSUITS", "BOUNTIES  ·  %d / %d HELD  ·  THE BOARD RESETS DAILY" % [held.size(), Bounties.HOLD])
+	var grid: GridContainer = v.get_meta("grid")
+	for r in held:
+		var id := String(r.id)
+		var col := GOLD if bool(r.done) else Color(0.45, 0.8, 1.0)
+		var chips := ("✓ COMPLETE — TAP TO TURN IN" if bool(r.done) else "%d / %d" % [int(r.progress), int(r.target)]) + "   ·   +%d NEX · LEGENDARY ENGRAM" % int(r.nex)
+		grid.add_child(_card(String(r.label).to_upper(), "Bounty  ·  held", col, 0, chips, func():
+			if bool(r.done):
+				_turn_in(id)))
+	var on_board := Bounties.board().filter(func(b): return not held.any(func(h): return String(h.id) == String(b.id)))
+	for r in on_board:
+		var id2 := String(r.id)
+		grid.add_child(_card(String(r.label).to_upper(), "Today's board  ·  tap to pick up", Color(0.62, 0.66, 0.72), 0,
+			"+%d NEX  ·  +%d XP  ·  LEGENDARY ENGRAM" % [int(r.nex), int(r.xp)], func(): _pick_up(id2)))
+	for g in Progression.daily(profile):
+		grid.add_child(_card("DAILY · " + String(g.label).to_upper(), "Daily goal  ·  pays when done", Color(0.5, 0.95, 0.55), 0,
+			("✓ DONE" if bool(g.done) else "%d / %d" % [int(g.progress), int(g.target)]) + "   ·   +%d NEX" % int(g.nex), func(): pass))
+	return v
+
+func _pick_up(id: String) -> void:
+	profile = Gear.profile_load()
+	if Bounties.pick_up(profile, id):
+		Gear.profile_save(profile)
+		Sound.sfx("capture", -8.0)
+	_show("PURSUITS")
+
+## turned in: paid (Progression source "bounty") and its Legendary engram opened on the spot
+func _turn_in(id: String) -> void:
+	profile = Gear.profile_load()
+	var res := Bounties.turn_in(profile, id)
+	if not bool(res.get("ok", false)):
+		return
+	Gear.profile_save(profile)
+	gear = Gear.load_save()
+	var it := Gear.roll_drop(gear, "elite", 0.0, Gear.operator_power(gear, int(profile.get("level", 1))), randi())
+	if not it.is_empty():
+		Gear.save(gear)
+	Sound.sfx("capture", -2.0)
+	_show("PURSUITS")
+	var p := _modal()
+	var v: VBoxContainer = p.get_meta("box")
+	v.add_child(_title("BOUNTY COMPLETE", String(Bounties.row(id).label).to_upper(), GOLD))
+	var l := Label.new()
+	l.text = "+%d Nex  ·  +%d XP%s" % [int(res.nex), int(res.xp), ("\nLEGENDARY ENGRAM  ·  %s (◆ %d)" % [String(it.name), int(it.power)]) if not it.is_empty() else ""]
+	l.add_theme_font_size_override("font_size", 15)
+	l.add_theme_color_override("font_color", INK)
+	v.add_child(l)
+	v.add_child(_back_button())
 
 func _character() -> Control:
 	var v := _page("CHARACTER", "GEAR  ·  OPERATOR  ·  PROGRESS")

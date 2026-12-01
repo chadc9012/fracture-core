@@ -60,8 +60,34 @@ func _ready() -> void:
 	t = " | ".join(_texts(d._launch_panel))
 	ok(t.contains("LAUNCH") and t.contains("RECOMMENDED POWER") and t.contains("MODIFIERS") and t.contains("REWARDS"), "the LAUNCH screen: Power, modifiers, rewards, LAUNCH")
 	ok(Director.today_modifiers() == Director.today_modifiers() and Director.today_modifiers().size() == 2, "today's modifiers: two, the same all day (%s)" % str(Director.today_modifiers()))
+	# PURSUITS: pick a bounty up off the board, finish it on its counter, turn it in
+	var Bounties = load("res://scripts/progress/bounties.gd")
+	var Gear = load("res://scripts/gear/gear_store.gd")
+	var Progression = load("res://scripts/progress/progression.gd")
+	var pf: Dictionary = Gear.profile_load()
+	pf.erase("bounties")
+	Gear.profile_save(pf)
+	d._show("PURSUITS")
+	await _frames(2)
+	var b0: Dictionary = Bounties.board()[0]
+	d._pick_up(String(b0.id))
+	await _frames(2)
+	pf = Gear.profile_load()
+	ok(Bounties.held(pf).size() == 1, "PURSUITS: %s picked up off today's board" % String(b0.label))
+	for i in int(b0.target):
+		Progression.event(pf, String(b0.kind), 1)
+	Gear.profile_save(pf)
+	var nex0 := int(pf.get("nex", 0))
+	var items0: int = (Gear.load_save().items as Array).size()
+	d._turn_in(String(b0.id))
+	await _frames(2)
+	pf = Gear.profile_load()
+	ok(int(pf.get("nex", 0)) >= nex0 + int(b0.nex) and Bounties.held(pf).is_empty(), "finished and turned in: +%d Nex" % int(b0.nex))
+	ok((Gear.load_save().items as Array).size() > items0, "with its Legendary engram opened")
+	ok(" | ".join(_texts(d._launch_panel)).contains("BOUNTY COMPLETE"), "BOUNTY COMPLETE shown")
+	d._close_modal()
 	# every tab lists its cards
-	for tb in ["PLAYLISTS", "STORY", "CHARACTER", "SYSTEM"]:
+	for tb in ["PLAYLISTS", "STORY", "PURSUITS", "CHARACTER", "SYSTEM"]:
 		d._show(tb)
 		await _frames(2)
 		var n: int = d._body.find_children("*", "Button", true, false).filter(func(b): return b.custom_minimum_size.y >= 120).size()

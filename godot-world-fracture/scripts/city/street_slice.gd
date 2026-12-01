@@ -2786,7 +2786,7 @@ func open_mall() -> void:
 		mall_overlay.shop_changed.connect(func():
 			Gear.save(gear)
 			for g in Progression.event(wallet, "shop", 1):
-				controls.toast("DAILY GOAL · %s — +%d Nex" % [String(g.label), int(g.nex)])
+				controls.toast(Progression.toast_line(g))
 			Gear.profile_save(wallet)
 			_fit_gear())
 	mall_overlay.closed.connect(close_mall)
@@ -2854,7 +2854,7 @@ func open_clothes(id: String) -> void:
 
 func _bought_clothes() -> void:
 	for g in Progression.event(wallet, "shop", 1):
-		controls.toast("DAILY GOAL · %s — +%d Nex" % [String(g.label), int(g.nex)])
+		controls.toast(Progression.toast_line(g))
 	Gear.profile_save(wallet)
 
 ## the operator in what they now have on (a clothing store changed it): a new rig, the guns hung back on it
@@ -3179,7 +3179,7 @@ func _drive(dt: float) -> void:
 	if _drive_m >= 100.0:
 		var pr := Gear.profile_load()
 		for g in Progression.event(pr, "drive_m", int(_drive_m)):
-			controls.toast("DAILY GOAL · %s — +%d Nex" % [String(g.label), int(g.nex)])
+			controls.toast(Progression.toast_line(g))
 		Gear.profile_save(pr)
 		_drive_m = 0.0
 	var top: float = maxf(float(car.profile.get("max_speed", 28.0)), 1.0)

@@ -277,11 +277,14 @@ func choose(a: String) -> void:
 
 # --------------------------------------------------------------------------------------------- the frame
 func step(dt: float) -> void:
-	if job.is_empty():
-		return
 	var en: Node3D = host.get("enemies")
 	var op: Node3D = host.get("operator")
 	if en == null or op == null:
+		return
+	if job.is_empty():
+		# between jobs (a patrol, a story beat) engrams still drop and are still picked up
+		if not engrams.is_empty():
+			_pick_engrams(dt, op)
 		return
 	if _banner_due and not _scene_on():
 		_banner_due = false
@@ -744,6 +747,17 @@ func _drop_engram(at: Vector3, rarity: String) -> void:
 	engrams.append({ "at": n.position, "node": n, "rarity": rarity })
 	Sound.sfx("capture", -10.0)
 
+## an engram picked up outside a job: decrypted at once (Legendary → the elite pool, Exotic → the boss pool, a sure drop)
+func _decrypt(rarity: String) -> void:
+	var p := Gear.profile_load()
+	var gear := Gear.load_save()
+	var it := Gear.roll_drop(gear, "boss" if rarity == "exotic" else "elite", 0.0, Gear.operator_power(gear, int(p.get("level", 1))), _rng.randi())
+	if it.is_empty():
+		_toast("%s ENGRAM" % rarity.to_upper())
+		return
+	Gear.save(gear)
+	_toast("%s ENGRAM · %s (◆ %d)" % [rarity.to_upper(), String(it.name), int(it.power)])
+
 ## engrams spin, drift to you inside 6 m and are picked up inside 1.6 m
 func _pick_engrams(dt: float, op: Node3D) -> void:
 	for g in engrams.duplicate():
@@ -756,8 +770,12 @@ func _pick_engrams(dt: float, op: Node3D) -> void:
 		if to.length() < 6.0:
 			n.position += to.normalized() * minf(to.length(), dt * 9.0)
 		if to.length() < 1.6:
-			(stats.engrams as Array).append(String(g.rarity))
-			_toast("%s ENGRAM" % String(g.rarity).to_upper())
+			if job.is_empty():
+				_decrypt(String(g.rarity))     # out of a job (a patrol): it opens on the spot
+			else:
+				(stats.engrams as Array).append(String(g.rarity))
+				_toast("%s ENGRAM" % String(g.rarity).to_upper())
+			_count("engram")
 			Sound.sfx("capture", -4.0)
 			n.queue_free()
 			engrams.erase(g)
@@ -892,9 +910,13 @@ func _shield_burst(t: Gunplay.Target, el: String) -> void:
 				hud.number(e.target.box.get_center() + Vector3(0, 1, 0), Ops.SHIELD_BURST, false, el)
 
 func _on_killed(t: Gunplay.Target) -> void:
-	if job.is_empty():
+	if t.has_meta("ops_cell") or t.has_meta("prop"):
 		return
-	if t.has_meta("ops_cell"):
+	if job.is_empty():
+		# no job (a patrol zone): the kill still drops its engram by rank
+		var e0: Variant = t.get_meta("enemy") if t.has_meta("enemy") else null
+		if e0 != null and e0.team == 0:
+			_drop_engram(t.box.get_center(), Ops.engram(Ops.tier(String(e0.type), t.has_meta("champion")), _rng.randf()))
 		return
 	# (get_meta with a null default still errors on a missing key in Godot 4: ask first)
 	var e: Variant = t.get_meta("enemy") if t.has_meta("enemy") else null
@@ -916,6 +938,7 @@ func _on_killed(t: Gunplay.Target) -> void:
 	if t.has_meta("champion"):
 		stats.champions = int(stats.champions) + 1
 		_toast("CHAMPION DOWN")
+		_count("champion")
 		champions.erase(e)
 
 # --------------------------------------------------------------------------------------------- the report
@@ -1109,6 +1132,13 @@ func _place_name(world: String) -> String:
 func _wp() -> Vector3:
 	var w: Variant = host.get("waypoint")
 	return w if w is Vector3 else Vector3.ZERO
+
+## a counter the daily goals and the held bounties move on (progression.gd `event`)
+func _count(kind: String) -> void:
+	var p := Gear.profile_load()
+	for g in Progression.event(p, kind, 1):
+		_toast(Progression.toast_line(g))
+	Gear.profile_save(p)
 
 func _toast(t: String) -> void:
 	var c: Node = host.get("controls")

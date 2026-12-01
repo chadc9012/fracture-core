@@ -9,6 +9,7 @@ extends RefCounted
 const Forge := preload("res://scripts/progress/forge.gd")
 const WorldStory := preload("res://scripts/progress/world_story.gd")
 const Feats := preload("res://scripts/progress/feats.gd")
+const Bounties := preload("res://scripts/progress/bounties.gd")
 
 const XP_PER_LEVEL := 400
 const HULL_PER_LEVEL := 4.0
@@ -72,12 +73,25 @@ static func daily(p: Dictionary, now_unix: int = -1) -> Array:
 	return out
 
 ## a counter without pay (kills, metres driven, rings); returns the goals it completed (already paid into p)
+## Held bounties (bounties.gd) move on the same counter; one it finished comes back as a row with `bounty: true` (unpaid
+## until it's turned in at the Director) — show any row with `toast_line`.
 static func event(p: Dictionary, kind: String, n := 1, now_unix: int = -1) -> Array:
 	daily(p, now_unix)
 	var d: Dictionary = p.daily
 	var prog: Dictionary = d.progress
 	prog[kind] = int(prog.get(kind, 0)) + n
-	return _claim(p, now_unix)
+	var out := _claim(p, now_unix)
+	for b in Bounties.event(p, kind, n, now_unix):
+		var r: Dictionary = b.duplicate()
+		r.bounty = true
+		out.append(r)
+	return out
+
+## the toast for a row `event` / `grant` returned: a daily goal (paid) or a bounty finished (turn it in)
+static func toast_line(g: Dictionary) -> String:
+	if bool(g.get("bounty", false)):
+		return "BOUNTY COMPLETE · %s — turn it in at the Director" % String(g.label)
+	return "DAILY GOAL · %s — +%d Nex" % [String(g.label), int(g.nex)]
 
 static func _claim(p: Dictionary, now_unix: int) -> Array:
 	var done: Array = []
@@ -110,7 +124,10 @@ static func grant(p: Dictionary, source: String, nex: int, xp: int, note := "", 
 	var lines: Array[String] = []
 	lines.append("%s+%d Nex · +%d XP" % [(note + " — ") if note != "" else "", nex, xp])
 	for g in goals:
-		lines.append("DAILY GOAL · %s — +%d Nex, +%d XP" % [String(g.label), int(g.nex), int(g.xp)])
+		if bool(g.get("bounty", false)):
+			lines.append(toast_line(g))
+		else:
+			lines.append("DAILY GOAL · %s — +%d Nex, +%d XP" % [String(g.label), int(g.nex), int(g.xp)])
 	# the forge's materials and blueprints (forge.gd), the World Story's share (world_story.gd), and any hidden class or
 	# technique the fight just unlocked (feats.gd) — all by the payment's source
 	for l in Forge.reward(p, source, randf(), randi()):

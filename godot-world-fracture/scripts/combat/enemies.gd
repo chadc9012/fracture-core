@@ -928,7 +928,7 @@ func _tally(kind: String, n: int) -> void:
 		_pending_head = 0
 	var p := Gear.profile_load()
 	for g in Progression.event(p, kind, n):
-		goal_done.emit("DAILY GOAL · %s — +%d Nex" % [String(g.label), int(g.nex)])
+		goal_done.emit(Progression.toast_line(g))
 	Gear.profile_save(p)
 
 # --------------------------------------------------------------------------------------------- armour damage (§5)

@@ -89,7 +89,9 @@ func _ready() -> void:
 
 	# missed: far away when it starts
 	p.announce("breach")
-	v.operator.position = p.at + Vector3(200, 0, 0)
+	# well away from it (toward the land's middle, so the bounds don't clamp it back near)
+	var away: Vector3 = -Vector3(p.at.x, 0, p.at.z).normalized() * 120.0 if Vector2(p.at.x, p.at.z).length() > 1.0 else Vector3(120, 0, 0)
+	v.operator.position = p.at + away
 	p.t = 0.0
 	await _frames(2)
 	ok(p.state == "idle" and p.completed.count("breach") == 1, "an event you weren't near goes on without you")

@@ -264,6 +264,9 @@ func _end(won: bool, why: String) -> void:
 		var r := reward(kind, heroic)
 		var p := Gear.profile_load()
 		var res := Progression.grant(p, "event", int(r.nex), int(r.xp), String(EVENTS[kind].name) + (" · heroic" if heroic else ""))
+		if heroic:
+			for g in Progression.event(p, "heroic", 1):
+				res.lines.append(Progression.toast_line(g))
 		Gear.profile_save(p)
 		var gear := Gear.load_save()
 		var it := Gear.roll_drop(gear, String(r.chest), 0.0, Gear.operator_power(gear, int(p.get("level", 1))), _rng.randi())

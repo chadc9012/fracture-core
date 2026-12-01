@@ -788,7 +788,7 @@ func _process(dt: float) -> void:
 			Sound.sfx("capture", -6.0)
 			var pr := Gear.profile_load()
 			for g in Progression.event(pr, "ring", 1):
-				controls.toast("DAILY GOAL · %s — +%d Nex" % [String(g.label), int(g.nex)])
+				controls.toast(Progression.toast_line(g))
 			Gear.profile_save(pr)
 			if next_ring >= rings.size():
 				finished = true
