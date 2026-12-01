@@ -124,6 +124,12 @@ func _process(dt: float) -> void:
 		var want: float = atan2(to.x, to.z) if to.length() < 4.0 else float(st.yaw)
 		m.heading = lerp_angle(m.heading, want, minf(1.0, 5.0 * dt))
 		m.step(dt, Vector2.ZERO, Vector2.ZERO, false, false)
+	for a in actors:
+		(a.mover as Node3D).step(dt, a.move, Vector2.ZERO, false, false)
+	if _cap_t > 0.0:
+		_cap_t -= dt
+		if _cap_t <= 0.0 and _cap:
+			_cap.visible = false
 	operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
 	if not _look.is_empty():
 		cam.position = _look[0]
@@ -315,6 +321,59 @@ func staff(list: Array) -> void:
 		m.build(look)
 		obstacles.append(AABB(Vector3(at.x - 0.35, 0, at.z - 0.35), Vector3(0.7, 1.8, 0.7)))
 		_staff.append({ "mover": m, "yaw": float(e[1]) })
+
+## a performer (theatre_shows.gd): a full-body person in a costume (two colours tinted over the body), driven by the show — `move` is
+## the walk (a world-space direction, set each frame), `heading` where they face. `floor_y` is the stage they stand on.
+## Returns {mover, move, key}; free them with `drop_actors()`.
+var actors: Array = []
+func actor(at: Vector3, yaw: float, body: String, frame: String, costume: Array, key: String, floor_y := 0.0) -> Dictionary:
+	var look := CharacterStore.clean({ "frame": frame, "body": body, "name": key, "outfit": "" })
+	var faces: Array = Catalog.faces(body)
+	if not faces.is_empty():
+		look = CharacterStore.apply_face(look, String(faces[absi(hash(key + "f")) % faces.size()].id))
+	var m := Player.new()
+	world.add_child(m)
+	m.bounds = room
+	m.obstacles = [] as Array[AABB]
+	var fy := [floor_y]      # the stage floor under them: the show raises it for the balcony
+	m.ground_at = func(_x: float, z: float) -> float: return float(fy[0]) if z < -38.4 else 0.0
+	m.speed_mult = 1.5
+	m.position = at
+	m.heading = yaw
+	m.build(look)
+	OutfitLook.apply(m.rig, { "armor": String(costume[0]), "cloth": String(costume[1]) })
+	var a := { "mover": m, "move": Vector2.ZERO, "key": key, "fy": fy }
+	actors.append(a)
+	return a
+
+func drop_actors() -> void:
+	for a in actors:
+		(a.mover as Node3D).queue_free()
+	actors.clear()
+
+## a subtitle line over the bottom of the view for `secs`
+var _cap: Label
+var _cap_t := 0.0
+func caption(text: String, secs := 4.0) -> void:
+	if _cap == null:
+		_cap = Label.new()
+		_cap.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+		_cap.offset_top = -250.0
+		_cap.offset_bottom = -170.0
+		_cap.offset_left = 24.0
+		_cap.offset_right = -24.0
+		_cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_cap.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		_cap.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_cap.add_theme_font_size_override("font_size", 20)
+		_cap.add_theme_color_override("font_color", Color(1, 0.96, 0.85))
+		_cap.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+		_cap.add_theme_constant_override("outline_size", 8)
+		_cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_cap)
+	_cap.text = text
+	_cap.visible = text != ""
+	_cap_t = secs
 
 ## people standing about: [[pos, yaw], ...] as one crowd multimesh
 func people(at: Array, seed := 7) -> void:

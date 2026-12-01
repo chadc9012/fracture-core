@@ -1270,6 +1270,21 @@ func _shoot(path: String, opts: Array) -> void:
 				vv.set_anchors_preset(Control.PRESET_FULL_RECT)
 				add_child(vv)
 				_from_street = vv
+				# show:<id>:<seconds in>  buys the ticket, takes the seat, and runs the show that far (look-dev: the theatre)
+				for o2 in opts:
+					if String(o2).begins_with("show:"):
+						await get_tree().process_frame
+						var sq := String(o2).split(":")
+						var shows := preload("res://scripts/city/theatre_shows.gd")
+						for k in shows.SHOWS.size():
+							if String(shows.SHOWS[k].id) == sq[1]:
+								vv.data["sel"] = k
+						vv.profile.nex = 9999
+						vv.use("ticket")
+						vv.use("seat")
+						for n in int(float(sq[2]) / 0.5):
+							for f in vv.animate:
+								f.call(0.5)
 			else:
 				_open_street(ist == "neon", ist, true)
 				await get_tree().process_frame

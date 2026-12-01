@@ -32,6 +32,8 @@ void fragment() {
 }
 """
 
+const Shows := preload("res://scripts/city/theatre_shows.gd")
+
 const VELVET := Color(0.45, 0.07, 0.14)
 const GOLD := Color(0.91, 0.72, 0.29)
 
@@ -149,11 +151,20 @@ static func theatre(v) -> void:
 	v.box(Vector3(7.0, 1.2, 1.2), Vector3(-9.0, 0.6, -6.0), v.mat(Color(0.25, 0.1, 0.08), 0.5))
 	v.box(Vector3(7.2, 0.08, 1.3), Vector3(-9.0, 1.24, -6.0), gold, false)
 	v.sign("BOX OFFICE", Vector3(-9.0, 3.3, -6.6), 0.0, Color(1.0, 0.85, 0.45), 60)
-	v.spot("ticket", "BOX OFFICE · SEAT 40 NEX", Vector3(-9.0, 0, -4.4))
+	v.spot("ticket", "BOX OFFICE · TICKET FOR THE SHOW", Vector3(-9.0, 0, -4.4))
 	v.box(Vector3(7.0, 1.2, 1.2), Vector3(9.0, 0.6, -6.0), v.mat(Color(0.25, 0.1, 0.08), 0.5))
 	v.box(Vector3(7.2, 0.08, 1.3), Vector3(9.0, 1.24, -6.0), gold, false)
 	v.sign("INTERVAL BAR", Vector3(9.0, 3.3, -6.6), 0.0, Color(1.0, 0.85, 0.45), 60)
 	v.spot("bar", "INTERVAL BAR · A DRINK", Vector3(9.0, 0, -4.4))
+	# the programme: what is on tonight; ENTER turns to the next show
+	v.box(Vector3(9.0, 5.0, 0.2), Vector3(-10.0, 5.6, -10.7), v.mat(Color(0.12, 0.05, 0.07), 0.7), false)
+	v.box(Vector3(9.4, 0.2, 0.3), Vector3(-10.0, 8.2, -10.65), gold, false)
+	v.box(Vector3(9.4, 0.2, 0.3), Vector3(-10.0, 3.0, -10.65), gold, false)
+	v.sign("NOW BOOKING", Vector3(-10.0, 7.6, -10.5), 0.0, Color(1.0, 0.85, 0.45), 50)
+	v.data["board_title"] = v.sign("", Vector3(-10.0, 6.4, -10.5), 0.0, Color(1.0, 0.95, 0.8), 64)
+	v.data["board_kind"] = v.sign("", Vector3(-10.0, 5.4, -10.5), 0.0, Color(0.5, 0.95, 1.0), 40)
+	v.data["board_blurb"] = v.sign("", Vector3(-10.0, 4.3, -10.5), 0.0, Color(1.0, 0.9, 0.75), 30)
+	v.spot("programme", "TONIGHT'S PROGRAMME · NEXT SHOW", Vector3(-10.0, 0, -8.6), 2.4)
 	for sd in [-1.0, 1.0]:
 		for z in [-3.0, -8.0]:
 			v.cyl(0.5, 9.0, Vector3(sd * 4.0, 0, z), ivory)
@@ -170,7 +181,15 @@ static func theatre(v) -> void:
 	v.box(Vector3(23.0, 0.3, 1.5), Vector3(0, 11.0, -38.0), gold, false)
 	v.sign("TIDAL OVERTURE", Vector3(0, 12.6, -37.2), 0.0, Color(1.0, 0.85, 0.45), 70)
 	# the backdrop: the sea, lit
-	v.box(Vector3(26.0, 12.0, 0.2), Vector3(0, 7.4, -49.5), v.glow(Color(0.1, 0.5, 0.7), 1.0), false)
+	var back_mat := StandardMaterial3D.new()
+	back_mat.albedo_color = Color(0.05, 0.2, 0.3)
+	back_mat.emission_enabled = true
+	back_mat.emission = Color(0.1, 0.5, 0.7)
+	back_mat.emission_energy_multiplier = 1.0
+	v.box(Vector3(26.0, 12.0, 0.2), Vector3(0, 7.4, -49.5), back_mat, false, true)
+	v.data["backdrop"] = back_mat
+	var sets := _stage_sets(v)
+	v.data["sets"] = sets
 	# the curtain: closed until the show, then it rises
 	var curtain = v.box(Vector3(16.0, 11.0, 0.5), Vector3(0, 6.9, -37.4), v.mat(Color(0.6, 0.06, 0.12), 0.85), false, true)
 	v.data["curtain"] = curtain
@@ -193,21 +212,174 @@ static func theatre(v) -> void:
 	v.light(Vector3(0, 9.0, -30.0), Color(1.0, 0.8, 0.6), 0.7, 22.0)
 	v.spot("seat", "TAKE A SEAT · THE SHOW", Vector3(0, 0, -23.0), 2.2)
 	# the ensemble on the stage and some of the house
-	v.people([[Vector3(-3.0, 1.4, -43.0), 0.0], [Vector3(0.5, 1.4, -42.0), 0.0], [Vector3(3.5, 1.4, -44.0), 0.0],
-		[Vector3(-5.0, 0, -18.0), PI], [Vector3(6.0, 0, -22.0), PI], [Vector3(-7.0, 0, -27.0), PI], [Vector3(4.0, 0, -29.0), PI],
+	v.people([[Vector3(-5.0, 0, -18.0), PI], [Vector3(6.0, 0, -22.0), PI], [Vector3(-7.0, 0, -27.0), PI], [Vector3(4.0, 0, -29.0), PI],
 		[Vector3(-12.0, 0, -7.0), PI * 0.5], [Vector3(2.0, 0, -7.5), PI]], 37)
+	# the show: the Director runs the cast, sets and lights; the programme turns to the next show after each
+	var dir = Shows.Director.new(v)
+	v.data["director"] = dir
+	v.data["sel"] = 0
+	var key_e := [1.0]
+	dir.on_light = func(c: Color, e: float) -> void:
+		sp1.light_color = c
+		sp2.light_color = c.lerp(Color(0.6, 0.8, 1.0), 0.4)
+		key_e[0] = e
+	dir.on_back = func(c: Color) -> void:
+		back_mat.emission = c
+		back_mat.albedo_color = c * 0.3
+	dir.on_set = func(name: String) -> void:
+		for k in sets:
+			for n in sets[k]:
+				(n as Node3D).visible = (String(k) == name)
+	var up := [0.0]
+	dir.on_curtain = func(raise: bool) -> void:
+		up[0] = 1.0 if raise else 0.0
+	_board(v)
 	var t := [0.0]
+	var done := [0]
 	v.animate.append(func(dt: float) -> void:
 		t[0] += dt
-		var show: float = float(v.data.get("show", 0.0))
-		if show > 0.0:
-			v.data["show"] = maxf(show - dt, 0.0)
-		var up := 1.0 if float(v.data.get("show", 0.0)) > 1.0 else 0.0
-		curtain.position.y = lerpf(curtain.position.y, 6.9 + 11.5 * up, minf(1.0, dt * 1.6))
-		sp1.position.x = -5.0 + sin(t[0] * 0.8) * 4.0 * up
-		sp2.position.x = 5.0 + cos(t[0] * 0.7) * 4.0 * up
-		sp1.light_energy = 1.0 + 1.6 * up
-		sp2.light_energy = 1.0 + 1.6 * up)
+		dir.tick(dt)
+		if dir.finished != done[0]:
+			done[0] = dir.finished
+			v.data["sel"] = (int(v.data.get("sel", 0)) + 1) % Shows.SHOWS.size()
+			_board(v)
+			v.controls.toast("Next on the programme: %s" % String(Shows.SHOWS[int(v.data.sel)].title))
+		curtain.position.y = lerpf(curtain.position.y, 6.9 + 11.5 * up[0], minf(1.0, dt * 1.6))
+		var sweep: float = up[0]
+		sp1.position.x = -5.0 + sin(t[0] * 0.8) * 4.0 * sweep
+		sp2.position.x = 5.0 + cos(t[0] * 0.7) * 4.0 * sweep
+		sp1.light_energy = lerpf(sp1.light_energy, key_e[0] if sweep > 0.0 else 1.0, minf(1.0, dt * 3.0))
+		sp2.light_energy = sp1.light_energy)
+
+## the programme board shows the selected show
+static func _board(v) -> void:
+	var sh: Dictionary = Shows.SHOWS[int(v.data.get("sel", 0)) % Shows.SHOWS.size()]
+	(v.data["board_title"] as Label3D).text = String(sh.title)
+	(v.data["board_kind"] as Label3D).text = "%s · %s · %d NEX" % [String(sh.era).to_upper(), String(sh.kind), int(sh.price)]
+	(v.data["board_blurb"] as Label3D).text = String(sh.by)
+
+static func _mi(v, mesh: Mesh, pos: Vector3, m: Material) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	mi.material_override = m
+	mi.position = pos
+	mi.visible = false
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	v.world.add_child(mi)
+	return mi
+
+static func _bx(x: float, y: float, z: float) -> BoxMesh:
+	var b := BoxMesh.new()
+	b.size = Vector3(x, y, z)
+	return b
+
+static func _cy(top: float, bottom: float, h: float, seg := 12) -> CylinderMesh:
+	var c := CylinderMesh.new()
+	c.top_radius = top
+	c.bottom_radius = bottom
+	c.height = h
+	c.radial_segments = seg
+	c.rings = 1
+	return c
+
+static func _sp(r: float, hemi := false) -> SphereMesh:
+	var s := SphereMesh.new()
+	s.radius = r
+	s.height = r if hemi else r * 2.0
+	s.is_hemisphere = hemi
+	s.radial_segments = 14
+	s.rings = 7
+	return s
+
+## the set pieces of every show, built hidden on the stage (stage top is y 1.4, stage z from -49.5 to -38.5);
+## the Director shows the one a show names
+static func _stage_sets(v) -> Dictionary:
+	var sets := {}
+	var S := 1.4
+	var stone = v.mat(Color(0.72, 0.66, 0.55), 0.7)
+	var wood = v.mat(Color(0.32, 0.2, 0.12), 0.85)
+	var iron = v.mat(Color(0.14, 0.15, 0.18), 0.5, 0.7)
+	var leaf = v.glow(Color(0.1, 0.4, 0.2), 0.5)
+	var warm = v.glow(Color(1.0, 0.8, 0.45), 2.4)
+	# Verona: a balcony over the garden wall, a lit window arch, ivy
+	var bal := []
+	bal.append(_mi(v, _bx(6.0, 0.3, 3.0), Vector3(6.0, 4.2, -47.5), stone))
+	for sd in [-1.0, 1.0]:
+		bal.append(_mi(v, _bx(0.4, 2.8, 0.4), Vector3(6.0 + sd * 2.7, S + 1.4, -46.2), stone))
+	bal.append(_mi(v, _bx(6.0, 0.7, 0.12), Vector3(6.0, 4.9, -46.1), stone))
+	bal.append(_mi(v, _bx(2.4, 3.6, 0.12), Vector3(6.0, 6.3, -49.2), warm))
+	for k in 6:
+		bal.append(_mi(v, _bx(0.5, 1.2 + (k % 3) * 0.6, 0.3), Vector3(2.8 + k * 1.2, S + 0.9, -46.0), leaf))
+	bal.append(_mi(v, _bx(24.0, 3.0, 0.4), Vector3(0, S + 1.5, -49.0), stone))
+	sets["balcony"] = bal
+	# the heath: a cauldron over a green fire, crags
+	var cal := []
+	cal.append(_mi(v, _cy(1.3, 0.9, 1.4), Vector3(0, S + 0.7, -45.5), iron))
+	cal.append(_mi(v, _cy(1.15, 1.15, 0.1), Vector3(0, S + 1.45, -45.5), v.glow(Color(0.3, 1.0, 0.5), 3.0)))
+	for k in 6:
+		var a := k * TAU / 6.0
+		cal.append(_mi(v, _bx(1.4, 0.8 + (k % 3) * 0.5, 1.0), Vector3(cos(a) * 3.2, S + 0.5, -45.5 + sin(a) * 1.2), v.mat(Color(0.18, 0.2, 0.2), 0.9)))
+	for sd in [-1.0, 1.0]:
+		cal.append(_mi(v, _bx(3.0, 9.0, 2.0), Vector3(sd * 11.5, S + 4.5, -47.5), v.mat(Color(0.12, 0.13, 0.14), 0.9)))
+	sets["cauldron"] = cal
+	# the wood near Athens: trunks, a canopy, a moon, fireflies
+	var fo := []
+	for k in 8:
+		var x := -12.0 + k * 3.4
+		fo.append(_mi(v, _cy(0.35, 0.55, 10.0, 8), Vector3(x, S + 5.0, -47.0 - (k % 2) * 1.2), wood))
+	for k in 4:
+		fo.append(_mi(v, _sp(3.2, true), Vector3(-9.0 + k * 6.0, 10.5, -47.0), leaf))
+	fo.append(_mi(v, _sp(1.3), Vector3(-6.0, 11.5, -48.8), v.glow(Color(0.9, 0.95, 1.0), 2.5)))
+	for k in 14:
+		fo.append(_mi(v, _sp(0.1), Vector3(-11.0 + k * 1.7, S + 1.2 + (k * 37 % 5) * 0.9, -44.0 - (k % 3) * 1.4), v.glow(Color(0.8, 1.0, 0.4), 3.0)))
+	sets["forest"] = fo
+	# a ship's deck: a mast, a sail, a rail, lanterns, a moon
+	var sh := []
+	sh.append(_mi(v, _cy(0.3, 0.35, 13.0, 8), Vector3(-8.0, S + 6.5, -46.5), wood))
+	sh.append(_mi(v, _bx(6.0, 6.0, 0.15), Vector3(-8.0, 9.0, -46.2), v.mat(Color(0.9, 0.85, 0.72), 0.9)))
+	sh.append(_mi(v, _bx(24.0, 0.9, 0.2), Vector3(0, S + 0.9, -49.0), wood))
+	sh.append(_mi(v, _bx(24.0, 0.2, 0.3), Vector3(0, S + 0.2, -38.9), wood))
+	for k in 3:
+		sh.append(_mi(v, _sp(0.3), Vector3(-4.0 + k * 6.0, S + 3.2, -48.0), warm))
+	sh.append(_mi(v, _sp(1.4), Vector3(8.0, 10.5, -48.8), v.glow(Color(0.95, 0.95, 0.85), 2.2)))
+	sets["ship"] = sh
+	# a city being built under the sea: scaffold, a half-built dome ring, a blueprint table, a skyline
+	var sk := []
+	var ring := TorusMesh.new()
+	ring.inner_radius = 4.6
+	ring.outer_radius = 5.0
+	ring.rings = 36
+	ring.ring_segments = 6
+	var ring_node := _mi(v, ring, Vector3(0, S + 5.5, -48.0), v.glow(Color(0.3, 0.9, 1.0), 2.4))
+	ring_node.rotation.x = PI * 0.5
+	sk.append(ring_node)
+	for sd in [-1.0, 1.0]:
+		sk.append(_mi(v, _bx(0.3, 12.0, 0.3), Vector3(sd * 10.0, S + 6.0, -47.5), iron))
+		sk.append(_mi(v, _bx(0.3, 0.3, 4.0), Vector3(sd * 10.0, S + 8.0, -47.5), iron))
+	sk.append(_mi(v, _bx(20.5, 0.3, 0.3), Vector3(0, S + 12.0, -47.5), iron))
+	sk.append(_mi(v, _bx(2.6, 1.0, 1.4), Vector3(0, S + 0.5, -44.0), iron))
+	sk.append(_mi(v, _bx(2.4, 0.06, 1.2), Vector3(0, S + 1.04, -44.0), v.glow(Color(0.3, 0.8, 1.0), 2.0)))
+	for k in 9:
+		var hgt := 3.0 + float((k * 7) % 5) * 1.2
+		sk.append(_mi(v, _bx(2.0, hgt, 0.4), Vector3(-12.0 + k * 3.0, S + hgt * 0.5, -49.0), v.mat(Color(0.05, 0.07, 0.12), 0.6)))
+		sk.append(_mi(v, _bx(1.6, 0.1, 0.1), Vector3(-12.0 + k * 3.0, S + hgt * 0.7, -48.75), v.glow(Color(0.4, 0.95, 1.0), 2.0)))
+	sets["skyline"] = sk
+	# the concert stage: a truss, an LED wall, a drum riser, amps, a mic
+	var st := []
+	for sd in [-1.0, 1.0]:
+		st.append(_mi(v, _bx(0.4, 12.0, 0.4), Vector3(sd * 11.0, S + 6.0, -47.0), iron))
+	st.append(_mi(v, _bx(22.4, 0.4, 0.4), Vector3(0, S + 12.0, -47.0), iron))
+	st.append(_mi(v, _bx(22.4, 0.4, 0.4), Vector3(0, S + 10.5, -47.0), iron))
+	st.append(_mi(v, _bx(17.0, 8.0, 0.2), Vector3(0, S + 5.0, -49.0), _shader_mat(SCREEN_SHADER, {"lit": 1.0})))
+	st.append(_mi(v, _bx(4.2, 0.6, 3.2), Vector3(-7.0, S + 0.3, -47.0), v.mat(Color(0.08, 0.08, 0.1), 0.5)))
+	for k in 5:
+		st.append(_mi(v, _cy(0.7, 0.7, 0.2), Vector3(-8.2 + k * 0.8, S + 1.0 + (k % 2) * 0.3, -47.0), v.glow(Color(1.0, 0.8, 0.3), 1.2)))
+	for sd in [-1.0, 1.0]:
+		for k in 3:
+			st.append(_mi(v, _bx(1.4, 1.2, 1.0), Vector3(sd * 12.5, S + 0.6 + k * 1.2, -46.0), v.mat(Color(0.06, 0.06, 0.08), 0.5)))
+	st.append(_mi(v, _cy(0.03, 0.05, 1.5), Vector3(0, S + 0.75, -43.0), iron))
+	sets["stage"] = st
+	return sets
 
 # --------------------------------------------------------------------------------------------- the Royal Palace
 ## the throne hall: a long red carpet between two rows of columns to the dais, windows on the sea, banners, the court
@@ -314,16 +486,26 @@ static func arcade(v) -> void:
 # --------------------------------------------------------------------------------------------- what ENTER does
 static func use(v, id: String) -> bool:
 	match id:
+		"programme":
+			v.data["sel"] = (int(v.data.get("sel", 0)) + 1) % Shows.SHOWS.size()
+			_board(v)
+			var sh: Dictionary = Shows.SHOWS[int(v.data.sel)]
+			v.controls.toast("%s — %s · %d Nex. %s" % [String(sh.title), String(sh.kind), int(sh.price), String(sh.blurb)])
 		"ticket":
-			if String(v.kind) == "cinema":
+			if String(v.kind) == "theatre":
+				var show: Dictionary = Shows.SHOWS[int(v.data.get("sel", 0))]
+				if v.data.get("director").running:
+					v.controls.toast("A show is on — the box office reopens at the curtain.")
+				elif String(v.data.get("ticket", "")) == String(show.id):
+					v.controls.toast("You already hold a ticket for %s. Take your seat." % String(show.title))
+				elif v.pay(int(show.price), "a ticket"):
+					v.data["ticket"] = String(show.id)
+					v.controls.toast("Ticket for %s — stalls, row D. Take your seat." % String(show.title))
+			elif String(v.kind) == "cinema":
 				if float(v.data.get("show", 0.0)) > 3.0:
 					v.controls.toast("The next show is already running. Take a seat.")
 				elif v.pay(25, "a ticket"):
 					v.controls.toast("Ticket stamped — screen one, any seat. The lights go down at your seat.")
-					v.data["ticket"] = true
-			else:
-				if v.pay(40, "a seat"):
-					v.controls.toast("Stalls, row D. The Tidal Overture begins when you take your seat.")
 					v.data["ticket"] = true
 		"snack":
 			if v.pay(10, "popcorn"):
@@ -332,6 +514,17 @@ static func use(v, id: String) -> bool:
 			if v.pay(12, "an interval drink"):
 				v.controls.toast("A glass of sea-glass cordial — 12 Nex. Cheers.")
 		"seat":
+			if String(v.kind) == "theatre":
+				var dir = v.data.get("director")
+				var pick: Dictionary = Shows.SHOWS[int(v.data.get("sel", 0))]
+				if dir.running:
+					v.controls.toast("The show is on — enjoy it.")
+				elif String(v.data.get("ticket", "")) == String(pick.id):
+					v.data["ticket"] = ""
+					dir.start(pick)
+				else:
+					v.controls.toast("Buy a ticket at the box office first.")
+				return true
 			if bool(v.data.get("ticket", false)) or float(v.data.get("show", 0.0)) > 0.0:
 				if float(v.data.get("show", 0.0)) <= 0.0:
 					v.data["ticket"] = false
