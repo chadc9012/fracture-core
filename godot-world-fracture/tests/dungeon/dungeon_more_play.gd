@@ -40,6 +40,16 @@ func _open(id: String) -> void:
 func _clears(id: String) -> int:
 	return int((v.Gear.profile_load().get("dungeon_clears", {}) as Dictionary).get(id, 0))
 
+## the traversal course before each boss: stood on its far gate (the course itself is driven in dungeon_traverse_play)
+func _cross() -> void:
+	_check("  the course opens before the boss", String(v._st().kind) == "traverse")
+	for q in 4:
+		v.operator.position = v.set_d.end
+		v.operator.velocity = Vector3.ZERO
+		await _frames(10)
+	_check("  the far gate clears it", v.cleared)
+	await _frames(int(5.5 * 60))
+
 func _ready() -> void:
 	_run()
 
@@ -67,7 +77,8 @@ func _run() -> void:
 	await _stand((v.set_d.end as Vector3) + Vector3(0, 0, 1.0), 0.4)
 	_check("the thawed gate clears the Heatline", v.cleared)
 	await _frames(int(5.5 * 60))
-	_check("Rimeheart waits in Absolute Zero", v.stage == 1 and v.boss != null and v.set_d.root.name == "AbsoluteZero")
+	await _cross()
+	_check("Rimeheart waits in Absolute Zero", v.stage == 2 and v.boss != null and v.set_d.root.name == "AbsoluteZero")
 	v._mech.vent_t = 0.0
 	await _frames(10)
 	_check("a cold vent wakes", v._mech.has("vent"))
@@ -106,7 +117,8 @@ func _run() -> void:
 	await _stand((v.set_d.end as Vector3), 0.4)
 	_check("the far landing clears the procession", v.cleared)
 	await _frames(int(5.5 * 60))
-	_check("the Antiphon waits in the sanctum", v.stage == 2 and v.boss != null)
+	await _cross()
+	_check("the Antiphon waits in the sanctum", v.stage == 3 and v.boss != null)
 	var r = v.boss.rules
 	v.boss_t = 2.0     # out of step
 	await _frames(2)

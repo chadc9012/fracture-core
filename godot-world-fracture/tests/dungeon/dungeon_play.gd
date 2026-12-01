@@ -146,9 +146,17 @@ func _run() -> void:
 		_clear_hostiles()
 		await _frames(10)
 	_check("the last lift carries you to the core floor and clears the descent", v.cleared and v.stage == 3, "y %.1f lift %.1f" % [v.operator.position.y, float(last.y)])
+	# the traversal course before the boss (its movement is driven in dungeon_traverse_play.tscn): the far gate clears it
+	await _frames(int(5.5 * 60))
+	_check("the Sunken Concourse opens after the descent", v.stage == 4 and String(v._st().kind) == "traverse" and v.set_d.root.name == "Traverse")
+	for q in 4:
+		v.operator.position = v.set_d.end
+		v.operator.velocity = Vector3.ZERO
+		await _frames(10)
+	_check("the far gate clears the course", v.cleared and v.stage == 4)
 	# the Archive Guardian
 	await _frames(int(5.5 * 60))
-	_check("the Archive Guardian wakes in the Buried Index", v.stage == 4 and v.boss != null and v.set_d.root.name == "BuriedIndex")
+	_check("the Archive Guardian wakes in the Buried Index", v.stage == 5 and v.boss != null and v.set_d.root.name == "BuriedIndex")
 	var r = v.boss.rules
 	r.hull = r.hull_max * 0.7
 	await _frames(int(3.5 * 60))

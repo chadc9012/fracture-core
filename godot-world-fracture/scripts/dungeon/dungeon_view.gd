@@ -26,17 +26,23 @@ const DUNGEONS := {
 		{ "set": "memory_stacks", "name": "Archive Corridors", "kind": "groups", "nex": 350, "xp": 700 },
 		{ "set": "synthesis_reservoir", "name": "Data Flood Chambers", "kind": "nodes", "nex": 400, "xp": 800, "gauge": "DATA FLOOD" },
 		{ "set": "core_shaft", "name": "Core Shaft Descent", "kind": "shaft", "nex": 400, "xp": 800, "gauge": "SHAFT COLLAPSE" },
+		{ "set": "traverse", "kind": "traverse", "nex": 300, "xp": 600, "seed": 1, "name": "The Sunken Concourse",
+			"intro": "The concourse fell into the sinkhole. Climb and jump across what's left to the Buried Index — and look off the path." },
 		{ "set": "buried_index", "name": "Archive Guardian", "kind": "boss", "boss": "archive-warden", "title": "Archive Guardian", "mech": "archive", "nex": 1500, "xp": 1000, "gauge": "ENTOMBMENT" },
 	] },
 	"glacial-crevasse": { "name": "Glacial Crevasse Network", "region": "Frostspire Mountains", "gauge": "EXPOSURE",
 		"blurb": "A thermal network trapped beneath the endgame stronghold.", "stages": [
 		{ "set": "heatline", "name": "The Last Heatline", "kind": "vents", "nex": 400, "xp": 800 },
+		{ "set": "traverse", "kind": "traverse", "nex": 300, "xp": 600, "seed": 2, "look": "ice", "name": "The Crevasse Span",
+			"intro": "The bridge is gone. Cross the crevasse on the broken ice shelves — the dark ledges below are worth a look." },
 		{ "set": "absolute_zero", "name": "Absolute Zero", "kind": "boss", "boss": "rime-alpha", "title": "Rimeheart, the Cold-Adapted", "mech": "rime", "nex": 1200, "xp": 900 },
 	] },
 	"temple-echoes": { "name": "Sunken Temple of Echoes", "region": "Shrouded Swamps", "gauge": "ECHO DRIFT",
 		"blurb": "A drowned sanctuary replaying memories from before the Collapse.", "stages": [
 		{ "set": "temple_memory", "name": "What the Temple Remembers", "kind": "sequence", "nex": 350, "xp": 700 },
 		{ "set": "drowned_procession", "name": "Drowned Procession", "kind": "procession", "nex": 350, "xp": 700 },
+		{ "set": "traverse", "kind": "traverse", "nex": 300, "xp": 600, "seed": 3, "look": "temple", "name": "The Fallen Nave",
+			"intro": "The nave floor is gone. Climb the fallen pillars to the sanctum — the side chapels hide older things." },
 		{ "set": "antiphon_sanctum", "name": "Before and After", "kind": "boss", "boss": "harbinger", "title": "The Antiphon, One Beat Apart", "mech": "antiphon", "nex": 1400, "xp": 1000, "gauge": "DESYNC" },
 	] },
 }
@@ -50,6 +56,8 @@ const MORE := {
 			"intro": "Four security details hold the server aisles. Clear them, then hold the uplink while it boots." },
 		{ "set": "synthesis_reservoir", "name": "Coolant Well", "kind": "nodes", "nex": 450, "xp": 850, "gauge": "COOLANT SURGE",
 			"intro": "Reroute the three coolant pumps in the order the board lights; dump pressure at the centre valve." },
+		{ "set": "traverse", "kind": "traverse", "nex": 300, "xp": 600, "seed": 4, "name": "The Cable Drop",
+			"intro": "The floor gave way into the cable pit. Climb the racks across to the root — some ducts lead somewhere." },
 		{ "set": "buried_index", "name": "Root Directory", "kind": "boss", "boss": "ascendant-construct", "title": "The Overclock, Last Admin", "mech": "archive", "nex": 1600, "xp": 1100,
 			"text": { "walls": "FIREWALL · two quarters are about to burn — get out of the lit ones", "adapt": "RECOMPILE · the Overclock has learned your pattern — change it",
 				"seal": "LOCKOUT · the Overclock has sealed itself — kill two of its relays", "open": "The lockout is down · finish it" } },
@@ -60,6 +68,8 @@ const MORE := {
 			"intro": "Relight the four grow-lamps in order — their light burns the blight off you." },
 		{ "set": "drowned_procession", "name": "The Bog Crossing", "kind": "procession", "nex": 400, "xp": 800,
 			"intro": "Follow the seed-light over the root stepping stones; the rotten ones give way." },
+		{ "set": "traverse", "kind": "traverse", "nex": 300, "xp": 600, "seed": 5, "name": "The Canopy Fall",
+			"intro": "The vault drops into the root hollow. Climb across on what the roots left standing — not every branch is a dead end." },
 		{ "set": "absolute_zero", "name": "The Heartwood", "kind": "boss", "boss": "crystal-stalker", "title": "The Seedwarden", "mech": "rime", "nex": 1500, "xp": 1000,
 			"text": { "wake": "A spore vent swells · smother it before it bursts", "choked": "Vent smothered", "blow": "The vent bursts · the blight thickens" } },
 	] },
@@ -69,6 +79,8 @@ const MORE := {
 			"intro": "Seal the three bulkheads off the spine before the sea comes through the station." },
 		{ "set": "core_shaft", "name": "The Ballast Column", "kind": "shaft", "nex": 450, "xp": 850,
 			"intro": "Ride the ballast lifts down, break the two clamp locks, reach the deep floor." },
+		{ "set": "traverse", "kind": "traverse", "nex": 300, "xp": 600, "seed": 6, "name": "The Breach Gallery",
+			"intro": "The gallery floor flooded out below. Climb the wreck across to the lab — some of it still holds supplies." },
 		{ "set": "buried_index", "name": "The Abyssal Lab", "kind": "boss", "boss": "abyssal-leviathan", "title": "The Deep Warden", "mech": "archive", "nex": 1600, "xp": 1100,
 			"text": { "walls": "PRESSURE FRONT · two quarters are about to implode — get out of the lit ones", "adapt": "The Warden reads the current — change how you hit it",
 				"seal": "The Warden shuts itself in pressure — break two of the clamps", "open": "The pressure shell breaks · finish it" } },
@@ -79,6 +91,8 @@ const MORE := {
 			"intro": "Ride the crucible lifts down over the magma, break both furnace locks, reach the forge floor." },
 		{ "set": "heatline", "name": "The Quench Line", "kind": "vents", "nex": 400, "xp": 800,
 			"intro": "Open the four quench vents in order — stand in their steam or cook." },
+		{ "set": "traverse", "kind": "traverse", "nex": 300, "xp": 600, "seed": 7, "name": "The Crucible Gantries",
+			"intro": "The gantries hang over the slag. Jump and climb across to the furnace — stray off the line if you dare." },
 		{ "set": "absolute_zero", "name": "The Great Furnace", "kind": "boss", "boss": "colossus", "title": "The Forge Colossus", "mech": "rime", "nex": 1700, "xp": 1150,
 			"text": { "wake": "A magma vent wells up · cap it before it erupts", "choked": "Vent capped", "blow": "The vent erupts · the heat climbs" } },
 	] },
@@ -88,6 +102,8 @@ const MORE := {
 			"intro": "Follow the wind-light over the floating stones; the loose ones fall away." },
 		{ "set": "temple_memory", "name": "The Lightning Rods", "kind": "sequence", "nex": 400, "xp": 800,
 			"intro": "Watch the storm strike the rods, then ground them in the same order." },
+		{ "set": "traverse", "kind": "traverse", "nex": 300, "xp": 600, "seed": 8, "name": "The Shattered Stair",
+			"intro": "The stair broke apart in the storm. Leap the floating stones up to the Eye — some drift off to hidden ledges." },
 		{ "set": "antiphon_sanctum", "name": "The Eye", "kind": "boss", "boss": "fracture-commander", "title": "The Storm Marshal", "mech": "antiphon", "nex": 1600, "xp": 1100,
 			"text": { "sync": "THUNDER · HIT IT NOW", "desync": "…between strikes…" } },
 	] },
@@ -128,6 +144,14 @@ var _on_switch := -1
 var _show_t := 1.0
 var rows: Array = []
 var _echo_t := 0.0
+## the traversal course (owner, Dec 1: climbing, mantling, jumping, falls, hidden paths to loot or a dead end, no direct
+## route to the boss): checkpoints, falls, caches
+const FALL_HURT := 0.12      # of the hull, a fall into the dark
+const CACHE_T := 1.0         # seconds stood at a cache to open it
+var caches: Array = []
+var falls := 0
+var checkpoint := Vector3.ZERO
+var loot_found := 0
 
 ## tests and shots: the operator can't go down
 var autopilot := false
@@ -309,7 +333,10 @@ func _build() -> void:
 	for n in world.get_children():
 		if n is WorldEnvironment:
 			n.queue_free()
-	set_d = Sets.build(String(_st().set), world)
+	if String(_st().kind) == "traverse":
+		set_d = Sets.traverse(world, int(_st().get("seed", 1)), String(_st().get("look", "sand")))
+	else:
+		set_d = Sets.build(String(_st().set), world)
 	if _d().has("theme"):
 		Sets.retheme(set_d, String(_d().theme))
 	Sets.environment(world, set_d.env)
@@ -371,6 +398,10 @@ func _build() -> void:
 			stn.sunk = false
 			stn.t = -1.0
 	_echo_t = 0.0
+	caches = set_d.get("caches", [])
+	falls = 0
+	loot_found = 0
+	checkpoint = set_d.spawn
 	boss_t = 0.0
 	_mech = {}
 	pressure = 0.0
@@ -413,6 +444,9 @@ func _step_stage(dt: float) -> void:
 			return
 		"procession":
 			_step_procession(dt)
+			return
+		"traverse":
+			_step_traverse(dt)
 			return
 		"boss":
 			_step_boss(dt)
@@ -879,6 +913,69 @@ const VENT_BLOW := 8.0
 const BEAT_T := 4.0
 const SYNC_W := 1.3
 
+# --------------------------------------------------------------------------------------------- the traversal course
+## Cross the course to the far gate. Standing on a checkpoint landing makes it the one you come back to; dropping below
+## the course (`kill_y`) puts you back there, a little hurt. A loot cache at the end of a hidden side path opens after
+## CACHE_T stood at it: Nex and a roll on the elite table (the second one found, the boss table). A dead end says so.
+func _step_traverse(dt: float) -> void:
+	var p: Vector3 = operator.position
+	if operator.grounded:
+		for l in set_d.landings:
+			var r: Rect2 = l.rect
+			if r.has_point(Vector2(p.x, p.z)) and absf(p.y - float(l.y)) < 0.6:
+				var c := Vector3(r.get_center().x, float(l.y), r.get_center().y)
+				if c.distance_to(checkpoint) > 1.0:
+					checkpoint = c
+					if c.distance_to(set_d.spawn) > 6.0:
+						controls.toast("Checkpoint")
+	if p.y < float(set_d.kill_y):
+		falls += 1
+		operator.position = checkpoint
+		operator.velocity = Vector3.ZERO
+		if not autopilot:
+			enemies.hull = maxf(1.0, enemies.hull - enemies.hull_max * FALL_HURT)
+		controls.toast("You fell · back at the last checkpoint")
+		return
+	for c in caches:
+		var at: Vector3 = c.at
+		var near := Vector2(p.x - at.x, p.z - at.z).length() < 1.8 and absf(p.y - at.y) < 1.2
+		if c.kind == "dead_end":
+			if near and not c.get("seen", false):
+				c.seen = true
+				controls.toast("Dead end · nothing down here but the drop")
+			continue
+		if c.taken:
+			continue
+		c.t = (float(c.t) + dt) if near else 0.0
+		_seal_label.text = ("OPENING CACHE · %d %%" % int(100.0 * c.t / CACHE_T)) if near else ""
+		if c.t >= CACHE_T:
+			_open_cache(c)
+	var end: Vector3 = set_d.end
+	if Vector2(p.x - end.x, p.z - end.z).length() < 3.5 and absf(p.y - end.y) < 1.0:
+		_clear()
+
+func _open_cache(c: Dictionary) -> void:
+	c.taken = true
+	loot_found += 1
+	_seal_label.text = ""
+	if c.node:
+		var seam = (c.node as Node3D).get_node_or_null("Seam")
+		if seam:
+			seam.visible = false
+	var gear := Gear.load_save()
+	var p := Gear.profile_load()
+	var res := Progression.grant(p, "cache", 150, 150, "%s · hidden cache" % _dname())
+	var it := Gear.roll_drop(gear, "boss" if loot_found >= 2 else "elite", randf(), Gear.operator_power(gear, int(p.get("level", 1))), randi())
+	Gear.profile_save(p)
+	if not it.is_empty():
+		Gear.save(gear)
+		controls.toast("CACHE · %s" % String(it.name))
+	else:
+		controls.toast("CACHE · Nex")
+	for line in res.get("lines", []):
+		controls.toast(String(line))
+	_refresh()
+
 func _spawn_boss() -> void:
 	if boss and is_instance_valid(boss):
 		boss.queue_free()
@@ -1240,6 +1337,9 @@ func _refresh() -> void:
 			return
 		"procession":
 			_objective.text = "Follow the echo across the stones"
+			return
+		"traverse":
+			_objective.text = "Cross to the far gate" + ("  ·  caches %d" % loot_found if loot_found > 0 else "")
 			return
 		"boss":
 			return

@@ -70,6 +70,8 @@ func _solve() -> void:
 					v.operator.velocity = Vector3.ZERO
 				_clear_hostiles()
 				await _frames(10)
+		"traverse":
+			await _stand(v.set_d.end, 0.4)
 		"boss":
 			var r = v.boss.rules
 			r.warded = false

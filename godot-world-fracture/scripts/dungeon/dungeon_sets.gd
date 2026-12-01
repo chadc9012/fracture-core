@@ -1410,6 +1410,343 @@ static func _storm_dressing(d: Dictionary, th: Dictionary) -> void:
 	ap.autoplay = "flash"
 	ap.play("flash")
 
+## --- traversal courses (owner, Dec 1: "climbing mantle jumping to get around … falls and hidden paths that lead to extra
+## loot or dead-end, no direct route to the dungeon bosses") -----------------------------------------------------------
+## A great broken hall over a fall, crossed on ruins: slabs, broken column tops, ledges to mantle, stairs of ledges to
+## climb, gaps to jump, low walls to vault, narrow beams. Every step is sized from the operator's own movement
+## (operator_player.gd): a running jump clears ~2.3 m, a sprinting one ~3 m, a mantle tops 2.35 m, a vault 1.3 m — the
+## course keeps inside JUMP_RUN / JUMP_SPRINT / UP_MAX with room to spare. Checkpoints every few steps; a fall below the
+## course puts you back on the last one. Side paths branch off unseen — over an edge, round a pillar — and end in a
+## hidden cache (loot) or a dead end. The course's far gate is the only way on to the boss.
+const JUMP_RUN := 1.45       # edge-to-edge gap taken at a run
+const JUMP_SPRINT := 1.9     # … at a sprint (a sprinting jump clears ~3 m: kept well short)
+const UP_MIN := 1.2
+const UP_MAX := 2.0          # a mantle tops 2.35 m from the ground
+const DROP_MAX := 3.4
+const PIT := -30.0
+
+## build a course for `seed_n`; a seed whose course comes out short (boxed in) or without its two caches and a dead end
+## is thrown away and the next one tried, so every dungeon gets a full course.
+## the course's stone by land: sand (the default), ice, temple
+const COURSE_LOOK := {
+	"sand": { "stone": Color(0.78, 0.62, 0.45), "dark": Color(0.24, 0.21, 0.2), "pave": Color(0.86, 0.76, 0.62), "sun": Color(1.0, 0.78, 0.5),
+		"env": { "sky_top": Color(0.1, 0.24, 0.58), "sky_horizon": Color(0.75, 0.62, 0.5), "ground": Color(0.08, 0.07, 0.06),
+			"ambient": Color(0.24, 0.32, 0.52), "ambient_e": 0.6, "fog": Color(0.22, 0.26, 0.36), "fog_d": 0.014, "haze": Color(0.85, 0.66, 0.44) } },
+	"ice": { "stone": Color(0.66, 0.74, 0.84), "dark": Color(0.18, 0.22, 0.3), "pave": Color(0.8, 0.86, 0.92), "sun": Color(0.78, 0.88, 1.0),
+		"env": { "sky_top": Color(0.08, 0.16, 0.36), "sky_horizon": Color(0.6, 0.72, 0.86), "ground": Color(0.06, 0.08, 0.1),
+			"ambient": Color(0.3, 0.4, 0.6), "ambient_e": 0.65, "fog": Color(0.3, 0.38, 0.5), "fog_d": 0.016, "haze": Color(0.7, 0.8, 0.95) } },
+	"temple": { "stone": Color(0.56, 0.6, 0.5), "dark": Color(0.18, 0.21, 0.18), "pave": Color(0.66, 0.68, 0.58), "sun": Color(0.9, 0.86, 0.62),
+		"env": { "sky_top": Color(0.08, 0.16, 0.2), "sky_horizon": Color(0.5, 0.6, 0.5), "ground": Color(0.05, 0.07, 0.06),
+			"ambient": Color(0.22, 0.34, 0.36), "ambient_e": 0.6, "fog": Color(0.2, 0.28, 0.26), "fog_d": 0.02, "haze": Color(0.6, 0.7, 0.55) } },
+}
+
+static func traverse(world: Node3D, seed_n := 1, look := "sand") -> Dictionary:
+	var d := {}
+	for k in 40:
+		d = _traverse_try(world, seed_n * 97 + k, look)
+		var kinds: Array = d.caches.map(func(c): return c.kind)
+		if d.steps >= 20 and d.gate_ok and kinds.count("loot") >= 2 and kinds.count("dead_end") >= 1:
+			return d
+		(d.root as Node).free()
+	return _traverse_try(world, seed_n * 97, look)
+
+static func _traverse_try(world: Node3D, seed_n: int, look := "sand") -> Dictionary:
+	var lk: Dictionary = COURSE_LOOK.get(look, COURSE_LOOK.sand)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_n
+	var root := Node3D.new()
+	root.name = "Traverse"
+	world.add_child(root)
+	var stone := Kit.stone(lk.stone, 3.0, 0.88, PIT)
+	var dark := Kit.stone(lk.dark, 2.0, 0.8, PIT)
+	var paving := Kit.paving(lk.pave, 4.0, 0.55)
+	var cyan := Kit.glyph(Color(0.35, 0.85, 1.0), 2.6)
+	var amber := Kit.glyph(Color(1.0, 0.62, 0.25), 2.4)
+	var HALF := 40.0
+	var boxes: Array[AABB] = []
+	var plats: Array = []      # every platform: { c: top centre, h: half size (x, z), kind, path: "main" | branch id }
+	var main: Array = []       # the main path in order (indexes into plats)
+	var landings: Array = []   # Rect2 + y: checkpoints (and where enemies can stand)
+	var caches: Array = []
+	var lights := []
+	# does a new top-box (with HEADROOM above it and a slab under it) clear everything placed so far?
+	# (a broken column's drum runs PILLAR_DRUM down into the dark: nothing may sit in its way)
+	var free := func(c: Vector3, h: Vector2, skip := -1, thick := 1.6) -> bool:
+		var nb := AABB(Vector3(c.x - h.x - 0.9, c.y - thick - 0.6, c.z - h.y - 0.9), Vector3(h.x * 2.0 + 1.8, thick + 0.6 + 3.2, h.y * 2.0 + 1.8))
+		if absf(c.x) + h.x > HALF - 3.0 or absf(c.z) + h.y > HALF - 3.0:
+			return false
+		for qi in plats.size():
+			if qi == skip:
+				continue
+			var q: Dictionary = plats[qi]
+			var qc: Vector3 = q.c
+			var qh: Vector2 = q.h
+			var qt: float = q.get("thick", 1.6)
+			var qb := AABB(Vector3(qc.x - qh.x, qc.y - qt - 0.6, qc.z - qh.y), Vector3(qh.x * 2.0, qt + 0.6 + 3.2, qh.y * 2.0))
+			if nb.intersects(qb):
+				return false
+		return true
+	var add := func(c: Vector3, h: Vector2, kind: String, path: String, mat: Material) -> int:
+		var thick := 1.6
+		if kind == "pillar":
+			# a broken column top: the drum goes down into the dark
+			thick = 14.0
+		var b := Kit.slab(root, Vector3(h.x * 2.0, thick, h.y * 2.0), Vector3(c.x, c.y - thick * 0.5, c.z), mat, 0.12)
+		b.rotation.y = 0.0
+		boxes.append(AABB(Vector3(c.x - h.x, c.y - thick, c.z - h.y), Vector3(h.x * 2.0, thick, h.y * 2.0)))
+		plats.append({ "c": c, "h": h, "kind": kind, "path": path, "thick": thick })
+		return plats.size() - 1
+	# the start: a wide landing at the hall's south end
+	var start := Vector3(0, 0, HALF - 9.0)
+	add.call(start, Vector2(4.0, 4.0), "landing", "main", paving)
+	main.append(0)
+	landings.append({ "rect": Rect2(start.x - 4.0, start.z - 4.0, 8.0, 8.0), "y": 0.0 })
+	var dirs := [Vector3(0, 0, -1), Vector3(1, 0, 0), Vector3(0, 0, 1), Vector3(-1, 0, 0)]
+	var di := 0
+	var cur := 0
+	var steps := 0
+	var kinds := ["gap", "gap", "up", "climb", "drop", "pillars", "vault", "beam", "gap", "up"]
+	var branches := 0
+	var last_branch := 0
+	var since_cp := 0
+	var guard := 0
+	while steps < 24 and guard < 400:
+		guard += 1
+		var c0: Vector3 = plats[cur].c
+		var h0: Vector2 = plats[cur].h
+		# turn now and then (never straight back), and away from the walls
+		if rng.randf() < 0.3:
+			di = (di + (1 if rng.randf() < 0.5 else 3)) % 4
+		var d: Vector3 = dirs[di]
+		var kind: String = kinds[rng.randi() % kinds.size()]
+		# keep the course between the fall and the roof
+		if c0.y > 9.0 and kind in ["up", "climb"]:
+			kind = "drop"
+		elif c0.y < -7.0 and kind == "drop":
+			kind = "up"
+		if since_cp >= 5:
+			kind = "checkpoint"
+		var placed: Array = []      # [centre, half, kind]
+		var along := func(c: Vector3, h: Vector2) -> float: return absf(h.x) if absf(d.x) > 0.5 else absf(h.y)
+		var lateral := Vector3(-d.z, 0, d.x)
+		match kind:
+			"gap":
+				var hn := Vector2(rng.randf_range(1.8, 2.4), rng.randf_range(1.8, 2.4))
+				var g := rng.randf_range(0.9, JUMP_SPRINT if rng.randf() < 0.4 else JUMP_RUN)
+				var c: Vector3 = c0 + d * (along.call(c0, h0) + g + along.call(c0, hn)) + lateral * rng.randf_range(-0.6, 0.6)
+				c.y = c0.y + rng.randf_range(-0.25, 0.25)
+				placed.append([c, hn, "slab"])
+			"up":
+				var hn := Vector2(rng.randf_range(1.8, 2.3), rng.randf_range(1.8, 2.3))
+				var c: Vector3 = c0 + d * (along.call(c0, h0) + along.call(c0, hn) + 0.05)
+				c.y = c0.y + rng.randf_range(UP_MIN, UP_MAX)
+				placed.append([c, hn, "slab"])
+			"climb":
+				var c := c0
+				var h := h0
+				for k in 3:
+					var hn := Vector2(1.7, 1.7)
+					c = c + d * (along.call(c, h) + along.call(c, hn) + 0.05)
+					c.y += rng.randf_range(UP_MIN, UP_MAX)
+					placed.append([c, hn, "ledge"])
+					h = hn
+			"drop":
+				var hn := Vector2(rng.randf_range(2.0, 2.6), rng.randf_range(2.0, 2.6))
+				var c: Vector3 = c0 + d * (along.call(c0, h0) + rng.randf_range(0.4, 1.2) + along.call(c0, hn))
+				c.y = c0.y - rng.randf_range(1.5, DROP_MAX)
+				placed.append([c, hn, "slab"])
+			"pillars":
+				var c := c0
+				var h := h0
+				for k in 3:
+					var hn := Vector2(1.2, 1.2)      # a broken column top: room to land a run and stop on it
+					c = c + d * (along.call(c, h) + rng.randf_range(0.8, 1.1) + along.call(c, hn))
+					c.y = c0.y + rng.randf_range(-0.1, 0.15)    # one top to the next within a step's height
+					placed.append([c, hn, "pillar"])
+					h = hn
+				var hl := Vector2(2.2, 2.2)
+				c = c + d * (along.call(c, h) + rng.randf_range(0.8, 1.1) + along.call(c, hl))
+				placed.append([c, hl, "slab"])
+			"vault":
+				var hn := Vector2(2.2, 2.2) + Vector2(absf(d.x), absf(d.z)) * 1.6
+				var c: Vector3 = c0 + d * (along.call(c0, h0) + 0.05 + along.call(c0, hn))
+				c.y = c0.y
+				placed.append([c, hn, "vault"])
+			"beam":
+				var hn := Vector2(0.55, 0.55) + Vector2(absf(d.x), absf(d.z)) * 2.6
+				var c: Vector3 = c0 + d * (along.call(c0, h0) + 0.05 + along.call(c0, hn))
+				c.y = c0.y
+				placed.append([c, hn, "beam"])
+				var he := Vector2(2.0, 2.0)
+				placed.append([c + d * (along.call(c, hn) + 0.05 + 2.0), he, "slab"])
+			"checkpoint":
+				var hn := Vector2(3.2, 3.2)
+				var c: Vector3 = c0 + d * (along.call(c0, h0) + rng.randf_range(1.0, JUMP_RUN) + along.call(c0, hn))
+				c.y = c0.y
+				placed.append([c, hn, "landing"])
+		var ok := true
+		for pc in placed:
+			if not free.call(pc[0], pc[1], cur, 14.0 if pc[2] == "pillar" else 1.6):
+				ok = false
+				break
+		if not ok:
+			di = (di + 1) % 4
+			continue
+		var seg_start := cur
+		for pc in placed:
+			var mat: Material = paving if pc[2] == "landing" else (dark if pc[2] in ["pillar", "beam"] else stone)
+			cur = add.call(pc[0], pc[1], pc[2], "main", mat)
+			main.append(cur)
+			plats[cur].seg = kind
+			plats[cur].from = seg_start
+		if kind == "vault":
+			# the low wall across the middle of the long slab
+			var vc: Vector3 = plats[cur].c
+			var vh: Vector2 = plats[cur].h
+			var wsize := Vector3(0.6, 1.0, vh.y * 2.0) if absf(d.x) > 0.5 else Vector3(vh.x * 2.0, 1.0, 0.6)
+			Kit.slab(root, wsize, vc + Vector3(0, 0.5, 0), dark, 0.06)
+			boxes.append(AABB(vc - Vector3(wsize.x * 0.5, 0, wsize.z * 0.5), wsize))
+		if kind == "checkpoint":
+			var lc: Vector3 = plats[cur].c
+			landings.append({ "rect": Rect2(lc.x - 3.2, lc.z - 3.2, 6.4, 6.4), "y": lc.y })
+			since_cp = 0
+		else:
+			since_cp += 1
+		steps += 1
+		# a hidden side path off this step: over the edge and down, away from the main line
+		if branches < 3 and steps >= 3 and steps - last_branch >= 3 and plats[cur].kind in ["slab", "landing", "ledge"]:
+			if _branch(rng, cur, plats, dirs, di, free, add, caches, root, dark, amber, branches):
+				branches += 1
+				last_branch = steps
+	# the far gate: a wide landing and a sealed door standing on it
+	var cl: Vector3 = plats[cur].c
+	var hl: Vector2 = plats[cur].h
+	var dd: Vector3 = dirs[di]
+	var gate_c := cl + dd * ((hl.x if absf(dd.x) > 0.5 else hl.y) + 1.2 + 4.0)
+	gate_c.y = cl.y
+	var gate_ok: bool = free.call(gate_c, Vector2(4.0, 4.0), cur)
+	if not gate_ok:
+		for k in 4:
+			dd = dirs[k]
+			gate_c = cl + dd * ((hl.x if absf(dd.x) > 0.5 else hl.y) + 1.2 + 4.0)
+			gate_c.y = cl.y
+			if free.call(gate_c, Vector2(4.0, 4.0), cur):
+				gate_ok = true
+				break
+	var gi: int = add.call(gate_c, Vector2(4.0, 4.0), "landing", "main", paving)
+	plats[gi].seg = "gap"
+	plats[gi].from = cur
+	main.append(gi)
+	landings.append({ "rect": Rect2(gate_c.x - 4.0, gate_c.z - 4.0, 8.0, 8.0), "y": gate_c.y })
+	var gate := Kit.seal_gate(root, gate_c + dd * 3.6 + Vector3(0, 4.2, 0), atan2(-dd.x, -dd.z), 3.4, stone, dark, cyan)
+	gate.name = "CourseGate"
+	# lanterns along the main path (every other step), the checkpoints lit brighter; branches stay dark
+	for k in range(0, main.size(), 2):
+		var pc: Vector3 = plats[main[k]].c
+		var o := OmniLight3D.new()
+		o.light_color = Color(1.0, 0.68, 0.38)
+		o.light_energy = 1.6
+		o.omni_range = 8.0
+		o.position = pc + Vector3(0, 2.2, 0)
+		root.add_child(o)
+		var lamp := MeshInstance3D.new()
+		var lm := SphereMesh.new()
+		lm.radius = 0.16
+		lm.height = 0.32
+		lamp.mesh = lm
+		lamp.material_override = amber
+		lamp.position = pc + Vector3(plats[main[k]].h.x - 0.3, 0.9, plats[main[k]].h.y - 0.3)
+		root.add_child(lamp)
+	for l in landings:
+		var o := OmniLight3D.new()
+		o.light_color = Color(0.4, 0.85, 1.0)
+		o.light_energy = 2.2
+		o.omni_range = 10.0
+		o.position = Vector3((l.rect as Rect2).get_center().x, float(l.y) + 3.0, (l.rect as Rect2).get_center().y)
+		root.add_child(o)
+	# the hall: walls round it, the floor of the fall far below in fog, a broken roof with the sun through it
+	for i in 4:
+		var a := PI * 0.5 * i
+		Kit.carved_wall(root, HALF * 2.0 + 2.0, 60.0, Vector3(sin(a) * (HALF + 0.8), PIT, cos(a) * (HALF + 0.8)), a + PI, stone, dark, amber, rng)
+	Kit.slab(root, Vector3(HALF * 2.0, 1.0, HALF * 2.0), Vector3(0, PIT - 0.5, 0), dark, 0.05)
+	Kit.rubble(root, Vector3(0, PIT, 0), HALF - 4.0, 40, stone, rng, 2.5)
+	for k in 10:
+		var b := Kit.slab(root, Vector3(HALF * 2.0 + 4.0, 2.4, 2.4), Vector3(0, 28.0, -HALF + 4.0 + k * 8.0), dark, 0.08)
+		b.rotation.x = rng.randf_range(-0.05, 0.05)
+		if rng.randf() < 0.35:
+			b.queue_free()        # beams fallen away: the sun comes through in the gaps
+	Kit.light_shaft(root, Vector3(-6.0, 34.0, -8.0), Vector3(4.0, PIT, 6.0), 6.0, 9.0, Color(1.0, 0.8, 0.5), 0.12)
+	Kit.light_shaft(root, Vector3(10.0, 34.0, 14.0), Vector3(16.0, PIT, 20.0), 4.0, 6.0, Color(1.0, 0.8, 0.5), 0.09)
+	Kit.dust(root, Vector3(0, 4.0, 0), Vector3(HALF * 0.8, 14.0, HALF * 0.8), Color(1.0, 0.88, 0.7, 0.7), 500)
+	_lights(root, lk.sun, 3.4, Vector3(deg_to_rad(-62.0), deg_to_rad(-35.0), 0), Color(0.42, 0.58, 1.0), [])
+	var lowest := 0.0
+	for q in plats:
+		lowest = minf(lowest, (q.c as Vector3).y)
+	# the ground is the bottom of the fall everywhere: every top on the course is a box (the operator stands on box tops),
+	# so a landing overhead never lifts anyone up onto it
+	var ground := func(_x: float, _z: float) -> float:
+		return PIT
+	return {
+		"root": root, "spawn": start + Vector3(0, 0, 2.0), "floor": PIT, "sea": PIT, "ground": ground, "boxes": boxes, "floors": [],
+		"bounds": Rect2(-HALF + 0.6, -HALF + 0.6, HALF * 2.0 - 1.2, HALF * 2.0 - 1.2), "plats": plats, "main": main, "landings": landings,
+		"caches": caches, "end": gate_c, "kill_y": maxf(lowest - 6.0, PIT + 1.5), "steps": steps, "gate_ok": gate_ok,
+		"env": lk.env,
+	}
+
+## a hidden side path: 2-4 steps off `from`, sideways and down (out of the main line's sight), ending in a cache (the
+## first two) or a dead end. Its steps are kept short enough to climb back up the way you came.
+static func _branch(rng: RandomNumberGenerator, fi: int, plats: Array, dirs: Array, di: int, free: Callable, add: Callable, caches: Array, root: Node3D, mat: Material, glow: Material, n: int) -> bool:
+	var from: Dictionary = plats[fi]
+	for side in [1, 3]:
+		var d: Vector3 = dirs[(di + side) % 4]
+		var c: Vector3 = from.c
+		var h: Vector2 = from.h
+		var chain: Array = []
+		var ok := true
+		for k in rng.randi_range(2, 4):
+			var hn := Vector2(2.3, 2.3)
+			var along_h: float = h.x if absf(d.x) > 0.5 else h.y
+			var nc := c + d * (along_h + rng.randf_range(0.8, JUMP_RUN) + 2.3)
+			nc.y = c.y - (rng.randf_range(1.2, 1.9) if k == 0 else rng.randf_range(-0.3, 0.6))
+			if not free.call(nc, hn, fi if k == 0 else -1):
+				ok = false
+				break
+			chain.append([nc, hn])
+			c = nc
+			h = hn
+		if not ok or chain.is_empty():
+			continue
+		var idx: Array = []
+		for pc in chain:
+			idx.append(add.call(pc[0], pc[1], "slab", "branch%d" % n, mat))
+		var end: Vector3 = chain[chain.size() - 1][0]
+		if n < 2:
+			# the cache: a stone chest with a faint glyph seam
+			var chest := Node3D.new()
+			chest.position = end
+			root.add_child(chest)
+			Kit.slab(chest, Vector3(1.4, 0.7, 0.9), Vector3(0, 0.35, 0), mat, 0.06)
+			Kit.slab(chest, Vector3(1.5, 0.22, 1.0), Vector3(0, 0.81, 0), mat, 0.05)
+			var seam := MeshInstance3D.new()
+			var sq := BoxMesh.new()
+			sq.size = Vector3(1.52, 0.05, 1.02)
+			seam.mesh = sq
+			seam.material_override = glow
+			seam.position.y = 0.7
+			seam.name = "Seam"
+			chest.add_child(seam)
+			var o := OmniLight3D.new()
+			o.light_color = Color(1.0, 0.7, 0.35)
+			o.light_energy = 0.8
+			o.omni_range = 4.0
+			o.position = Vector3(0, 1.2, 0)
+			chest.add_child(o)
+			caches.append({ "at": end, "node": chest, "taken": false, "t": 0.0, "kind": "loot", "from": fi, "chain": idx })
+		else:
+			caches.append({ "at": end, "node": null, "taken": true, "t": 0.0, "kind": "dead_end", "from": fi, "chain": idx })
+		return true
+	return false
+
 ## the environment for a set, lit like a cinematic shooter: a saturated sky in the openings that also fills the shadows
 ## blue, layered haze (cool fog in the depth, a warm glow toward the sun, a low bank over the floor), filmic tonemapping
 ## with strong bloom so glyphs and sunlit edges flare, and a touch more contrast and saturation than neutral
@@ -1482,5 +1819,7 @@ static func build(set: String, world: Node3D) -> Dictionary:
 			return drowned_procession(world)
 		"antiphon_sanctum":
 			return antiphon_sanctum(world)
+		"traverse":
+			return traverse(world, 1)
 	push_error("no dungeon set " + set)
 	return {}
