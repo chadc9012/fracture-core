@@ -34,7 +34,7 @@ func _init() -> void:
 	get_root().add_child(root3)
 	var sk = Sky.new()
 	sk.build(root3, {"bounds": {"span": 320.0}}, flat, Vector2.ZERO, 85.0)
-	for k in ["pylons", "tubes", "pods", "skyways", "trident", "habitats", "traffic"]:
+	for k in ["pylons", "tubes", "pods", "skyways", "trident", "habitats", "traffic", "subs", "pier"]:
 		check(int(sk.counts.get(k, 0)) > 0, "skyline: %s (%d)" % [k, int(sk.counts.get(k, 0))])
 	check(root3.get_child_count() < 90, "skyline: %d nodes" % root3.get_child_count())
 	print("reef test: %d failed" % failed)

@@ -35,8 +35,13 @@ func _run() -> void:
 		elif id == "crystal-badlands":
 			check("the badlands' crystal fields grow corrupted trees (%d)" % r.corrupt_spots.size(), r.corrupt_spots.size() >= 60)
 		elif id == "thalassia":
-			# Thalassia's ground lies wholly above its water line (the drowned city is the map's story, not its heights)
-			check("thalassia, with no sea floor to cut, has no cave mouths", r.sea_caves.is_empty())
+			# Thalassia's seabed is carved since Nov 29 (seabed.gd: the Abyssal Trench and the Leviathan Basin drop below the
+			# water line), so its drop-offs get cave mouths like the coast maps' (region_flora's list names it)
+			check("thalassia's carved sea floor has cave mouths (%d)" % r.sea_caves.size(), r.sea_caves.size() >= 1)
+			var tunder := true
+			for p in r.sea_caves:
+				tunder = tunder and p.y < r._water - 2.0
+			check("thalassia's cave mouths lie below the water line", tunder)
 		else:
 			check("%s has underwater cave mouths (%d)" % [id, r.sea_caves.size()], r.sea_caves.size() >= 3)
 			var under := true

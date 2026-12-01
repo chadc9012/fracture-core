@@ -68,6 +68,7 @@ func build(root: Node3D, m: Dictionary, h: Callable, dome: Vector2, dome_r: floa
 	_habitats()
 	_flush()
 	_traffic()
+	_subs()
 
 func _g(p: Vector2) -> float:
 	return float(_h.call(p.x, p.y))
@@ -321,3 +322,45 @@ func _traffic() -> void:
 		_root.add_child(holder)
 		holder.setup(scene, n, float(lane[0]), float(lane[3]), float(lane[1]), 4.6, _rng)
 		counts["traffic"] = int(counts.get("traffic", 0)) + n
+
+func _subs() -> void:
+	# submarines: the build's one authored sub hull (models/fleet/hydro-sub-skiff.glb, the Nautilus Abyss-01) on slow patrol
+	# lanes round the city with its lamp lit, and one tied up at a lit pier on the dome's south rim. More hulls come from the
+	# owner's Meshy models; nothing here is modelled by hand.
+	var scene := load("res://models/fleet/hydro-sub-skiff.glb") as PackedScene
+	if scene == null:
+		return
+	var lanes := [[122.0, 0.045, 2, 6.0], [104.0, 0.06, 1, 14.0]]
+	for lane in lanes:
+		var n := maxi(int(round(int(lane[2]) * _budget)), 1)
+		var holder: Node3D = preload("res://scripts/vfx/orbit_cars.gd").new()
+		holder.position = Vector3(_dome.x, _deck_y, _dome.y)
+		_root.add_child(holder)
+		holder.setup(scene, n, float(lane[0]), float(lane[3]), float(lane[1]), 9.0, _rng, true)
+		counts["subs"] = int(counts.get("subs", 0)) + n
+	# the pier: a lit deck on piles with the sub alongside, over the seabed south of the dome
+	var steel := _mat("sk_steel", Color(0.5, 0.6, 0.68), 0.05, 0.6, 0.4)
+	var lamp := _mat("sk_lamp", Color(0.5, 0.95, 1.0), 1.1, 0.0, 0.4)
+	var p := _dome + _dir(180.0) * (_dome_r + 16.0)
+	if absf(p.y) > _half - 14.0:
+		return
+	var y := _deck_y - 1.0
+	var st := SurfaceTool.new()
+	var deck := _box(22.0, 0.6, 7.0)
+	_put(deck, Vector3(p.x, y, p.y), steel)
+	for sx in [-9.0, 0.0, 9.0]:
+		for sz in [-2.8, 2.8]:
+			_pylon(Vector2(p.x + sx, p.y + sz), y - 0.3, 0.45)
+	for sx in [-10.0, 10.0]:
+		_put(_cyl(0.12, 0.12, 3.0, 6), Vector3(p.x + sx, y + 1.8, p.y + 3.2), steel)
+		_put(SphereMesh.new(), Vector3(p.x + sx, y + 3.4, p.y + 3.2), lamp)
+	_light(Vector3(p.x, y + 4.0, p.y), Color(0.6, 0.95, 1.0), 2.4, 26.0)
+	var berth := scene.instantiate() as Node3D
+	var longest := 9.0
+	_root.add_child(berth)
+	berth.position = Vector3(p.x, y - 1.6, p.y + 6.5)
+	berth.rotation.y = PI * 0.5
+	var bb := Reef._bounds_of(berth)
+	var big := maxf(maxf(bb.size.x, bb.size.z), 0.01)
+	berth.scale = Vector3.ONE * (longest / big)
+	counts["pier"] = 1

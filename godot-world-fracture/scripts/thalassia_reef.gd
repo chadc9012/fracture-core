@@ -205,8 +205,9 @@ void vertex() {
 }
 void fragment() {
 	float d = length(UV - vec2(0.5)) * 2.0;
-	ALBEDO = vec3(0.75, 0.9, 1.0);
-	ALPHA = smoothstep(1.0, 0.2, d) * 0.55;
+	float a = smoothstep(1.0, 0.25, d) * 0.55;
+	ALBEDO = vec3(0.75, 0.9, 1.0) * a;
+	ALPHA = a;
 }
 """
 
@@ -236,6 +237,16 @@ func _shader_mat(code: String, params := {}) -> ShaderMaterial:
 		mt.set_shader_parameter(k, params[k])
 	_mats[key] = mt
 	return mt
+
+static func _bounds_of(n: Node) -> AABB:
+	var out := AABB()
+	var first := true
+	for c in n.find_children("*", "MeshInstance3D", true, false):
+		var mi := c as MeshInstance3D
+		var bb := mi.transform * mi.get_aabb()
+		out = bb if first else out.merge(bb)
+		first = false
+	return out
 
 static func _shader_mat_static(code: String, params: Dictionary, cache: Dictionary) -> ShaderMaterial:
 	var key := str(code.hash()) + str(params)
