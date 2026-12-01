@@ -42,7 +42,7 @@ func banner(title: String, sub: String, color := Color(1, 1, 1), secs := 4.0) ->
 		_banner.queue_free()
 	_banner = VBoxContainer.new()
 	var vw := get_viewport_rect().size
-	_banner.position = Vector2(0, vw.y * 0.24)
+	_banner.position = Vector2(0, maxf(270.0, vw.y * 0.3))     # under the minimap and the HUD's top rows
 	_banner.size = Vector2(vw.x, 120)
 	_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var rule := ColorRect.new()

@@ -187,6 +187,7 @@ func _start_job(q: Dictionary) -> void:
 					_side_node = _box_prop(at2, Vector3(1.4, 2.2, 1.4), Color(1.0, 0.45, 0.1), "REACTOR CELL")
 					_side_target = Gunplay.Target.new(AABB(at2 + Vector3(-0.7, 0, -0.7), Vector3(1.4, 2.2, 1.4)), 260.0, _side_node)
 					_side_target.set_meta("ops_cell", true)
+					_side_target.set_meta("prop", true)     # stays broken (gunplay stands other targets back up)
 					gp.targets.append(_side_target)
 				else:
 					_side_node = _box_prop(at2, Vector3(0.9, 0.6, 0.6), Color(1.0, 0.82, 0.3), "CACHE")

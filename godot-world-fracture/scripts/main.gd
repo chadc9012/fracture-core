@@ -216,7 +216,7 @@ func _dock_add(b: Button) -> void:
 ## FAST TRAVEL from the planet map (owner, Nov 29): that region on foot, at the place picked; leaving it comes back to the
 ## planet with that continent as "you are here"
 var _travel: Control
-func _fast_travel(map_id: String, poi_id: String) -> void:
+func _fast_travel(map_id: String, poi_id: String, patrol := false) -> void:
 	if _travel or Data.map(map_id).is_empty():
 		return
 	_dock_panel.visible = false
@@ -224,6 +224,7 @@ func _fast_travel(map_id: String, poi_id: String) -> void:
 	v.dest = "NXC"
 	v.region_id = map_id
 	v.spawn_poi = poi_id
+	v.patrol_mode = patrol     # the Director's PATROL: a Destiny patrol zone (patrol.gd)
 	v.closed.connect(func():
 		if _travel:
 			_travel.queue_free()
@@ -502,7 +503,7 @@ func _director_launch(action: String, arg: String) -> void:
 	_close_director()
 	match action:
 		"patrol":
-			_fast_travel(arg, "")
+			_fast_travel(arg, "", true)
 		"street":
 			_open_street()
 		"garage":
