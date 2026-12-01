@@ -16,6 +16,8 @@ const Barks := preload("res://scripts/cinema/barks.gd")
 ##  - STREET VIEW: stand at a place at eye height. Drag to look round, hold ▲ / ▼ to walk, JUMP TO another place.
 
 signal closed
+## a door of a place you can walk into (kind: "cinema", "theatre", "palace", "mall", "arcade"): main.gd opens its interior
+signal enter_venue(kind: String)
 
 enum Mode { CITY, STREET, PLAY }
 
@@ -68,6 +70,10 @@ var _head: Control
 var _zoom_buttons: Control
 var _mode_btn: Button
 var _jump: OptionButton
+## Thalassia's doors you can walk in by ([{kind, label, pos, r}], thalassia_venues.gd) and the ENTER button shown at one
+var venue_doors: Array = []
+var _enter_btn: Button
+var _enter_kind := ""
 var _pad_city: Control
 var _pad_street: Control
 var _style: Dictionary = {}
@@ -153,6 +159,15 @@ func _ready() -> void:
 	_jump.add_theme_font_size_override("font_size", 14)
 	_jump.item_selected.connect(_on_jump)
 	svc.add_child(_jump)
+	_enter_btn = Data.button("ENTER")
+	_enter_btn.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_enter_btn.offset_left = -130.0
+	_enter_btn.offset_right = 130.0
+	_enter_btn.offset_top = -150.0
+	_enter_btn.offset_bottom = -90.0
+	_enter_btn.visible = false
+	_enter_btn.pressed.connect(func(): enter_venue.emit(_enter_kind))
+	svc.add_child(_enter_btn)
 
 ## a hold-to-move pad: four arrows to slide the 3D City, two to walk in Street View
 func _pad(keys: Array, four: bool) -> Control:
@@ -552,7 +567,9 @@ func show_region(id: String, at: Variant = null, start_mode: Mode = Mode.CITY, s
 	_build_floating()
 	_build_ruins()
 	if id == "thalassia":
-		preload("res://scripts/thalassia_city.gd").new().build(_world, m, _loc, _h)
+		var tcity = preload("res://scripts/thalassia_city.gd").new()
+		tcity.build(_world, m, _loc, _h)
+		venue_doors = tcity.venues.doors if tcity.venues else []
 		if sea_dome_r > 0.0:
 			preload("res://scripts/thalassia_reef.gd").new().build(_world, m, _h, sea_dome, sea_dome_r)
 			preload("res://scripts/thalassia_life.gd").new().build(_world, m, _h, sea_dome, sea_dome_r)
@@ -3413,6 +3430,25 @@ func _process(dt: float) -> void:
 			var nz := clampf(_eye.z + dir.z * 6.0 * dt, -_span / 2.0, _span / 2.0)
 			_eye = Vector3(nx, lerpf(_eye.y, _ground(nx, nz) + EYE, minf(1.0, dt * 10.0)), nz)
 		_apply_cam()
+	_update_enter()
+
+## the ENTER button: shown in Street View within a door's reach (venue_doors)
+func _update_enter() -> void:
+	if _enter_btn == null:
+		return
+	var near := ""
+	var label := ""
+	if mode == Mode.STREET:
+		var here := Vector2(_eye.x, _eye.z)
+		for dr in venue_doors:
+			if here.distance_to(dr.pos) < float(dr.r):
+				near = String(dr.kind)
+				label = String(dr.label)
+				break
+	if near != _enter_kind:
+		_enter_kind = near
+		_enter_btn.visible = near != ""
+		_enter_btn.text = "ENTER  %s" % label
 
 func _zoom(f: float) -> void:
 	if mode == Mode.CITY:

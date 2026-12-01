@@ -5,6 +5,8 @@ extends RefCounted
 ## rooms into an interior_view.gd with the view's kit (shell, box, cyl, light, sign, spot, people, model); `use` answers
 ## ENTER at its spots. All names are original. The street's doors: street_slice.gd DOORS ("interior" doors open here).
 
+const Venues := preload("res://scripts/city/venue_interiors.gd")
+
 const DOORS := {
 	"hospital": "MERIDIAN GENERAL HOSPITAL",
 	"police": "POLICE · PRECINCT 7",
@@ -16,6 +18,11 @@ const DOORS := {
 	"office": "HELIX SYSTEMS · FLOOR 31",
 	"parking": "UNDERGROUND PARKING",
 	"metro": "METRO · CENTRAL LINE",
+	# Thalassia's places of entertainment (venue_interiors.gd)
+	"cinema": "PEARL CINEMA",
+	"theatre": "GRAND TIDAL THEATRE",
+	"palace": "THE ROYAL PALACE",
+	"arcade": "REEF ARCADE",
 }
 ## the club's name by city
 const CLUB := { "nexus": "PULSE", "neon": "SYNTHESIS", "coast": "TIDE" }
@@ -43,6 +50,10 @@ static func build(v) -> void:
 		"office": _office(v)
 		"parking": _parking(v)
 		"metro": _metro(v)
+		"cinema": Venues.cinema(v)
+		"theatre": Venues.theatre(v)
+		"palace": Venues.palace(v)
+		"arcade": Venues.arcade(v)
 		_: _hospital(v)
 
 ## leaving: anything the room started (the club's music) stops
@@ -51,6 +62,8 @@ static func left(v) -> void:
 		preload("res://scripts/audio/sound.gd").music_stop()
 
 static func use(v, id: String) -> void:
+	if String(v.kind) in ["cinema", "theatre", "palace", "arcade"] and Venues.use(v, id):
+		return
 	match id:
 		"checkup":
 			if v.pay(40, "a check-up"):

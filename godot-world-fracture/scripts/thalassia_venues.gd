@@ -63,6 +63,8 @@ var _rng := RandomNumberGenerator.new()
 var _mats := {}
 var _batches := {}
 var counts := {}
+## the doors you can walk in by: [{kind, label, pos (local metres), r}] — region_3d.gd shows ENTER near one
+var doors: Array = []
 
 ## where the new venues stand, local metres: id -> position (bearing from north, clockwise, and distance from the dome's
 ## centre). thalassia_city.gd adds these to the spots that thalassia_streets.gd lays avenues to.
@@ -344,6 +346,25 @@ func _park(c: Vector2, centre: Vector2) -> void:
 	_multi(_box(1.4, 0.8, 1.6), cars, _ride_mat(3, Color("#38e8ff"), 1.4, {"speed": 0.35, "track_r": kr}), kn, cc)
 	_light(Vector3(kp.x, _y + 10.0, kp.y), Color("#ffb070"), 1.6, 20.0)
 	counts["park_rides"] = 5
+	_arcade(c, d, s, yaw)
+
+## the Reef Arcade: a low neon building just inside the park's arch, its door toward the avenue
+func _arcade(c: Vector2, d: Vector2, s: Vector2, yaw: float) -> void:
+	var p := c - d * 18.0 + s * 14.0
+	var body := _mat("arc_body", Color("#15162a"), 0.05, 0.5, 0.3)
+	_put(_box(10.0, 5.0, 8.0), _at(p, 2.5, yaw), body)
+	_put(_box(10.4, 0.3, 8.4), _at(p, 5.1, yaw), _mat("arc_roof", Color("#38e8ff"), 2.0))
+	var front := p - d * 4.1
+	_put(_box(7.0, 1.6, 0.3), _at(front, 4.0, yaw), _mat("arc_sign", Color("#ff3fb4"), 2.2))
+	_label("REEF ARCADE", Vector3(front.x, _y + 4.0, front.y) - Vector3(d.x, 0, d.y) * 0.3, -d, Color("#fff4fb"), 0.014, 96)
+	_put(_box(3.2, 3.0, 0.2), _at(front, 1.6, yaw), _mat("arc_door", Color("#6fe8ff"), 1.8))
+	var cols := [Color("#ff3fb4"), Color("#38e8ff"), Color("#ffcf5a"), Color("#8f6bff")]
+	var offs := [-4.1, -2.6, 2.6, 4.1]
+	for k in 4:
+		var wp: Vector2 = front + s * float(offs[k])
+		_put(_box(1.1, 1.8, 0.15), _at(wp, 2.4, yaw), _mat("arc_win%d" % k, cols[k], 1.5))
+	_light(Vector3(front.x, _y + 4.0, front.y) - Vector3(d.x, 0, d.y) * 2.0, Color("#ff9be9"), 1.6, 14.0)
+	doors.append({"kind": "arcade", "label": "REEF ARCADE", "pos": front - d * 2.0, "r": 5.5})
 
 static func _curve(t: float, r0: float) -> Vector3:
 	var r := r0 * (1.0 + 0.18 * cos(3.0 * t))
@@ -403,6 +424,7 @@ func _cinema(c: Vector2, centre: Vector2) -> void:
 		var tilt := Basis(Vector3.UP, yaw) * Basis(Vector3(0, 0, 1), 0.3 * sd)
 		_put(_cyl(0.5, 1.6, 44.0, 10), Transform3D(tilt, Vector3(bp.x, _y + 34.0, bp.y)), beam)
 	_light(Vector3(front.x, _y + 8.0, front.y) + Vector3(f.x, 0, f.y) * 3.0, Color("#ffd9a0"), 2.6, 24.0)
+	doors.append({"kind": "cinema", "label": "PEARL CINEMA", "pos": c + f * 11.0, "r": 6.5})
 	counts["cinema"] = 1
 
 # ---------------------------------------------------------------- the Grand Tidal Theatre
@@ -443,6 +465,7 @@ func _theatre(c: Vector2, centre: Vector2) -> void:
 		_put(_cyl(0.1, 0.14, 3.0, 6), _at(lp, 1.5, yaw), gold)
 		_put(_sphere(0.4, false, 8), _at(lp, 3.2, yaw), _mat("th_lamp", Color("#ffdca0"), 2.4))
 	_light(Vector3(por.x, _y + 9.0, por.y) + Vector3(f.x, 0, f.y) * 3.0, Color("#ffd9a0"), 2.4, 24.0)
+	doors.append({"kind": "theatre", "label": "GRAND TIDAL THEATRE", "pos": c + f * 12.0, "r": 6.5})
 	counts["theatre"] = 1
 
 # ---------------------------------------------------------------- Arcadia Mall: entrances, banners, a sign
@@ -464,6 +487,16 @@ func _mall(c: Vector2, centre: Vector2) -> void:
 		var bp := c + Vector2(sin(a), cos(a)) * 19.0
 		_put(_cyl(0.08, 0.1, 6.0, 6), _at(bp, 3.0), ink)
 		_put(_box(1.4, 3.0, 0.1), _at(bp + Vector2(sin(a), cos(a)) * 0.2, 4.6, a), _mat("mall_banner%d" % (k % 4), cols[k % 4], 1.3))
+	# the canopy that faces the plaza is the way in
+	var best := c + toward * 18.0
+	var bestd := -2.0
+	for k in 4:
+		var a := k * PI / 2.0 + 0.3
+		var dir := Vector2(sin(a), cos(a))
+		if dir.dot(toward) > bestd:
+			bestd = dir.dot(toward)
+			best = c + dir * 19.0
+	doors.append({"kind": "mall", "label": "ARCADIA MALL", "pos": best, "r": 7.5})
 	counts["mall"] = 1
 
 # ---------------------------------------------------------------- the Royal Palace: gate, steps, pools, wings, banners
@@ -497,4 +530,5 @@ func _palace(c: Vector2, centre: Vector2) -> void:
 		var bp := c + Vector2(cos(a), sin(a)) * 9.5
 		_put(_box(1.2, 5.0, 0.12), _at(bp + Vector2(cos(a), sin(a)) * 1.5, 9.0, -a + PI * 0.5), _mat("pal_banner%d" % (k % 2), reds[k % 2], 0.4))
 	_label("THE ROYAL PALACE", Vector3(c.x, _y + 2.8, c.y) + Vector3(f.x, 0, f.y) * 10.7, f, Color("#ffe9a8"), 0.016, 96)
+	doors.append({"kind": "palace", "label": "THE ROYAL PALACE", "pos": c + f * 16.0, "r": 8.0})
 	counts["palace"] = 1

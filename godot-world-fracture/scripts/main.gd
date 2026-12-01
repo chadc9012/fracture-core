@@ -257,12 +257,52 @@ func _open_3d(map_id: String, at: Variant, street: bool) -> void:
 	region_3d = Region3D.new()
 	region_3d.set_anchors_preset(Control.PRESET_FULL_RECT)
 	region_3d.closed.connect(_close_3d)
+	region_3d.enter_venue.connect(_enter_venue)
 	add_child(region_3d)
 	region_3d.show_region(map_id, at, Region3D.Mode.STREET if street else Region3D.Mode.CITY)
 	if region_map:
 		region_map.visible = false
 
+## walks into a building from a 3D region's Street View (Thalassia's venues): the region waits under the interior and comes back
+## when you step out
+var _venue_view: Control
+func _enter_venue(kind: String) -> void:
+	if region_3d == null or _venue_view != null:
+		return
+	var view: Control
+	if kind == "mall":
+		var Gear := preload("res://scripts/gear/gear_store.gd")
+		view = preload("res://scripts/city/mall_interior.gd").new()
+		var gear: Dictionary = Gear.load_save()
+		view.gear = gear
+		view.profile = Gear.profile_load()
+		view.shop_changed.connect(func():
+			Gear.save(gear)
+			Gear.profile_save(view.profile))
+	else:
+		if not preload("res://scripts/city/interiors.gd").DOORS.has(kind):
+			return
+		view = preload("res://scripts/city/interior_view.gd").new()
+		view.kind = kind
+		view.style = "thalassia"
+	_venue_view = view
+	view.closed.connect(func():
+		view.queue_free()
+		_venue_view = null
+		if region_3d:
+			region_3d.visible = true
+			region_3d.set_process(true)
+			region_3d._vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS)
+	region_3d.visible = false
+	region_3d.set_process(false)
+	region_3d._vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	view.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(view)
+
 func _close_3d() -> void:
+	if _venue_view:
+		_venue_view.queue_free()
+		_venue_view = null
 	if region_3d:
 		region_3d.queue_free()
 		region_3d = null
