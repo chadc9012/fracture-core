@@ -9,6 +9,8 @@ extends RefCounted
 ## Everything is placed from data positions (local metres from the region centre through `loc`) on the seabed (`h`), so it
 ## stays where the web map and the GPS put each place. Lit for the deep: most surfaces carry a little emission.
 
+const Phone := preload("res://scripts/phone.gd")
+
 var _root: Node3D
 var _loc: Callable
 var _h: Callable
@@ -18,6 +20,8 @@ var _mats := {}
 var _deck_c := Vector2.ZERO
 var _deck_r := 0.0
 var _deck_y := -INF
+## what thalassia_streets.gd built (counts), for the tests
+var streets: RefCounted
 
 func build(root: Node3D, m: Dictionary, loc: Callable, h: Callable) -> void:
 	_root = root
@@ -38,8 +42,10 @@ func build(root: Node3D, m: Dictionary, loc: Callable, h: Callable) -> void:
 		_deck_y = maxf(_deck_y, _h.call(dome.x + cos(a) * d, dome.y + sin(a) * d))
 	# region_3d.gd has already levelled the ground under the dome to this height (_flatten_city_dome)
 	_floor(dome, dome_r)
+	var spots := {}
 	for p in m.get("pois", []):
 		var at: Vector2 = _loc.call(p.x, p.z)
+		spots[String(p.id)] = at
 		match String(p.id):
 			"th-royal-palace": _palace(at)
 			"th-central-plaza": _plaza(at)
@@ -54,6 +60,13 @@ func build(root: Node3D, m: Dictionary, loc: Callable, h: Callable) -> void:
 		if String(a.name) == "Residential District":
 			_residential(_loc.call(a.x, a.z))
 	_seabed(dome, dome_r)
+	# the avenues, lamps, benches and the people of the dome (thalassia_streets.gd)
+	var budget := 1.0
+	match Phone.tier():
+		"low": budget = 0.4
+		"medium": budget = 0.7
+	streets = preload("res://scripts/thalassia_streets.gd").new()
+	streets.build(root, spots, dome, dome_r, _deck_y, budget)
 	_flush()
 
 # ---------------------------------------------------------------- helpers
@@ -164,7 +177,7 @@ func _floor(c: Vector2, r: float) -> void:
 		return
 	var y := _y(c)
 	# a stone deck under the whole dome, 10 cm proud of the levelled ground so the two never flicker, with lit ring roads
-	_put(_cyl(r, r, 8.0, 64), Vector3(c.x, y - 3.9, c.y), _mat("deck", Color("#8d8a80"), 0.0, 0.0, 0.85))
+	_put(_cyl(r, r, 8.0, 64), Vector3(c.x, y - 3.9, c.y), preload("res://scripts/thalassia_streets.gd").paving())
 	for rr in [21.0, 33.0, 60.0]:
 		var t := TorusMesh.new()
 		t.inner_radius = rr - 2.2
@@ -214,13 +227,13 @@ func _plaza(at: Vector2) -> void:
 	_put(_cyl(9.0, 9.0, 0.8, 40), Vector3(at.x, y + 0.9, at.y), _mat("basin", Color("#a8a294")))
 	_put(_cyl(8.2, 8.2, 0.3, 40), Vector3(at.x, y + 1.25, at.y), _mat("pool", Color("#35d6ff"), 1.4, 0.2, 0.05, 0.75))
 	# the fountain of light: a column and rising rings
-	_put(_cyl(0.5, 0.8, 14.0, 12), Vector3(at.x, y + 8.0, at.y), _mat("lightcol", Color("#bff6ff"), 4.0))
+	_put(_cyl(0.5, 0.8, 14.0, 12), Vector3(at.x, y + 8.0, at.y), _mat("lightcol", Color("#bff6ff"), 1.6))
 	for k in 5:
 		var t := TorusMesh.new()
 		t.inner_radius = 1.2 + k * 0.9
 		t.outer_radius = 1.5 + k * 0.9
 		t.rings = 32
-		_put(t, Vector3(at.x, y + 3.0 + k * 2.4, at.y), _mat("lightring", Color("#7ff0ff"), 3.0, 0.0, 0.2, 0.7))
+		_put(t, Vector3(at.x, y + 3.0 + k * 2.4, at.y), _mat("lightring", Color("#7ff0ff"), 1.3, 0.0, 0.2, 0.7))
 	_light(Vector3(at.x, y + 10.0, at.y), Color("#9ff3ff"), 4.0, 35.0)
 
 func _market(at: Vector2) -> void:
@@ -323,14 +336,17 @@ func _mall(at: Vector2) -> void:
 func _port(at: Vector2, dome: Vector2, dome_r: float) -> void:
 	var y := _y(at)
 	_put(_box(16.0, 1.0, 6.0), Vector3(at.x, y + 0.5, at.y), _mat("pier", Color("#6c7a86"), 0.05, 0.5, 0.4))
-	var hull := _mat("sub", Color("#f2b134"), 0.2, 0.6, 0.35)
-	for k in 2:
-		var p := at + Vector2(-4 + k * 8, 5)
-		var cap := CapsuleMesh.new()
-		cap.radius = 1.6
-		cap.height = 9.0
-		_put(cap, Vector3(p.x, y + 2.2, p.y), hull, Vector3(0, 0, PI / 2.0))
-		_put(_box(1.8, 1.4, 1.2), Vector3(p.x, y + 4.0, p.y), hull)
+	# the berthed subs are the authored Nautilus Abyss-01 hull (nothing here is modelled by hand), nose out along the pier
+	var scene := load("res://models/fleet/hydro-sub-skiff.glb") as PackedScene
+	if scene != null:
+		for k in 2:
+			var p := at + Vector2(-4 + k * 8, 5)
+			var sub := scene.instantiate() as Node3D
+			_root.add_child(sub)
+			sub.position = Vector3(p.x, y + 1.6, p.y)
+			sub.rotation.y = PI * 0.5
+			var bb: AABB = preload("res://scripts/thalassia_reef.gd")._bounds_of(sub)
+			sub.scale = Vector3.ONE * (9.0 / maxf(maxf(bb.size.x, bb.size.z), 0.01))
 	# the transit tube to the surface: from the port out through the dome and up
 	var tube := _mat("tube", Color("#bff1ff"), 0.5, 0.3, 0.05, 0.3)
 	var out := at + (at - dome).normalized() * (dome_r - (at - dome).length() + 30.0)

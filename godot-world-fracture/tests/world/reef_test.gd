@@ -37,5 +37,17 @@ func _init() -> void:
 	for k in ["pylons", "tubes", "pods", "skyways", "trident", "habitats", "traffic", "subs", "pier"]:
 		check(int(sk.counts.get(k, 0)) > 0, "skyline: %s (%d)" % [k, int(sk.counts.get(k, 0))])
 	check(root3.get_child_count() < 90, "skyline: %d nodes" % root3.get_child_count())
+	# the dome: avenues, lamps, benches and people (thalassia_streets.gd), the port's authored subs
+	var m: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://generated/maps/thalassia.json"))
+	var City := load("res://scripts/thalassia_city.gd")
+	var root4 := Node3D.new()
+	get_root().add_child(root4)
+	var city = City.new()
+	var origin := Vector2(1438.2, -159.8)
+	city.build(root4, m, func(x: float, z: float) -> Vector2: return Vector2(x, z) - origin, func(_x: float, _z: float) -> float: return -40.0)
+	var sc: Dictionary = city.streets.counts
+	for k in ["avenues", "walkers", "standing", "lamps", "benches"]:
+		check(int(sc.get(k, 0)) > 0, "streets: %s (%d)" % [k, int(sc.get(k, 0))])
+	check(root4.get_child_count() < 120, "streets: %d nodes under the city" % root4.get_child_count())
 	print("reef test: %d failed" % failed)
 	quit(1 if failed > 0 else 0)
