@@ -1,4 +1,5 @@
 extends Control
+const Crucible := preload("res://scripts/killbox/crucible.gd")
 const Progression := preload("res://scripts/progress/progression.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 const Phone := preload("res://scripts/phone.gd")
@@ -46,6 +47,9 @@ const LOOKS := {
 ## "" opens the arena picker first; a shot sets it before the view is added
 var arena_id := ""
 var mode_id := "clash"
+## the Killbox playlist this match was queued from (crucible.gd PLAYLISTS): its rank and the week's challenges take the
+## result; "" (a match picked here, or a shot) records nothing
+var playlist := ""
 ## an online match between players (online_pvp.gd): no bots on either side. Off: VS BOTS, the bot teams as before
 var online := false
 var net_pvp: Node
@@ -68,6 +72,7 @@ var _respawn_t := 0.0
 var _rng := RandomNumberGenerator.new()
 var _done_panel: Control
 var _paid := false
+var _rank_lines: Array = []
 var look: Dictionary = LOOKS["neon-rooftops"]
 var _shifted := false
 var _shifter_nodes: Array = []   # [{node, up_y, down_y, phase}]
@@ -922,14 +927,28 @@ func _finish() -> void:
 	var nex := mini(250 + 25 * kills, 600) if won else mini(100 + 15 * kills, 300)
 	var xp := mini(200 + 20 * kills, 450) if won else mini(80 + 10 * kills, 220)
 	var p := Gear.profile_load()
+	# the playlist's rank (Valor / Glory), rank-up purse and the week's challenges (crucible.gd)
+	var rank := Crucible.record(p, playlist, won, kills, int(Time.get_unix_time_from_system()))
+	nex += int(rank.nex)
+	xp += int(rank.xp)
 	var res := Progression.grant(p, "killbox_win" if won else "killbox", nex, xp, "Killbox · %s" % String(match_state.mode.name))
 	Gear.profile_save(p)
-	# loot: a win rolls the elite pool, a loss the common one; the drop lands in the inventory
+	# loot: a win rolls the elite pool, a loss the common one; a new rank adds an elite drop; it lands in the inventory
 	var gear := Gear.load_save()
-	var it := Gear.roll_drop(gear, "elite" if won else "enemy", randf(), Gear.operator_power(gear, int(p.level)), randi())
-	if not it.is_empty():
+	var rolls: Array = ["elite" if won else "enemy"]
+	for i in int(rank.drops):
+		rolls.append("elite")
+	var got_loot := false
+	for pool in rolls:
+		var it := Gear.roll_drop(gear, String(pool), randf(), Gear.operator_power(gear, int(p.level)), randi())
+		if not it.is_empty():
+			got_loot = true
+			res.lines.append("LOOT · %s (%d power)" % [String(it.name), int(it.power)])
+	if got_loot:
 		Gear.save(gear)
-		res.lines.append("LOOT · %s (%d power)" % [String(it.name), int(it.power)])
+	for l in rank.lines:
+		res.lines.push_front(String(l))
+	_rank_lines = rank.lines
 	for l in res.lines:
 		controls.toast(String(l))
 	_done_panel = PanelContainer.new()
@@ -939,11 +958,13 @@ func _finish() -> void:
 	_done_panel.add_child(v)
 	var t := Label.new()
 	t.text = "%s\n%d – %d\n+%d Nex   +%d XP" % ["VICTORY" if won else ("DRAW" if match_state.winner == "draw" else "DEFEAT"), match_state.us, match_state.them, nex, xp]
+	if not _rank_lines.is_empty():
+		t.text += "\n" + "\n".join(_rank_lines.slice(0, 3))
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.add_theme_font_size_override("font_size", 24)
 	v.add_child(t)
 	var b := Button.new()
-	b.text = "LEAVE THE KILLBOX"
+	b.text = "BACK TO THE KILLBOX"
 	b.custom_minimum_size = Vector2(300, 48)
 	b.pressed.connect(func(): closed.emit())
 	v.add_child(b)

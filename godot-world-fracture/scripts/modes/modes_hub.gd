@@ -20,6 +20,8 @@ signal closed
 const ArenaView := preload("res://scripts/killbox/arena_view.gd")
 const RoyaleView := preload("res://scripts/killbox/royale_view.gd")
 const Arena := preload("res://scripts/killbox/arena.gd")
+const Crucible := preload("res://scripts/killbox/crucible.gd")
+const Gear := preload("res://scripts/gear/gear_store.gd")
 const RaceView := preload("res://scripts/racing/race_view.gd")
 const Track := preload("res://scripts/racing/track.gd")
 const RaidView := preload("res://scripts/raid/raid_view.gd")
@@ -29,8 +31,10 @@ const PICS := "res://textures/ui/modes/"
 
 const EDGE := Color(0.25, 0.7, 1.0)
 const MODES := [
-	{ "id": "pvp", "name": "PVP", "plate": "KILLBOX", "accent": Color(1.0, 0.3, 0.7), "sub": "Competitive arenas · team battles",
-	  "blurb": "Six a side on the rooftops of Neon City. Every elimination scores; first to 75.", "tags": ["Team Deathmatch", "Multi-level", "Dynamic events"] },
+	{ "id": "pvp", "name": "KILLBOX", "plate": "PVP", "accent": Color(1.0, 0.3, 0.7), "sub": "Playlists · Valor · Glory",
+	  "blurb": "The Crucible of Neon City: Quickplay, Rumble, Competitive, the weekly rotator and the weekend Banner.", "tags": ["Valor & Glory", "Weekly challenges", "Online or vs bots"] },
+	{ "id": "royale", "name": "ROYALE", "plate": "60 PLAYERS", "accent": Color(0.75, 0.3, 1.0), "sub": "Fracture Royale · the Verdant Forest",
+	  "blurb": "Sixty drop in, one squad walks out. Loot, rides, the closing storm.", "tags": ["Squads", "Loot", "Bots"] },
 	{ "id": "raids", "name": "RAIDS", "plate": "RAID 01", "accent": Color(0.7, 0.45, 1.0), "sub": "Six-player fireteams · 3.8 km down",
 	  "blurb": "The Hollow Star: hold the Broken Gate, then break Astravore before the machine overloads.", "tags": ["Fireteam of 6", "Checkpoints", "Exotic drops"] },
 	{ "id": "dungeons", "name": "DUNGEONS", "plate": "3 DUNGEONS", "accent": Color(1.0, 0.72, 0.35), "sub": "Arcology Vaults · Glacial Crevasse · Temple of Echoes",
@@ -41,6 +45,8 @@ const MODES := [
 
 var page: Control
 var view: Control
+## opened straight onto one mode (the main menu's KILLBOX: "pvp"): its BACK closes the hub instead of showing it
+var direct := ""
 var _mode := ""
 
 func _ready() -> void:
@@ -50,7 +56,10 @@ func _ready() -> void:
 	bg.material = _backdrop()
 	add_child(bg)
 	_was_upright = _upright()
-	show_hub()
+	if direct != "":
+		open_mode(direct)
+	else:
+		show_hub()
 	get_viewport().size_changed.connect(_turned)
 
 # --------------------------------------------------------------------------------------------- the look
@@ -298,20 +307,22 @@ func _page() -> VBoxContainer:
 func show_hub() -> void:
 	_mode = ""
 	var v := _page()
-	v.add_child(_header("GAME MODES", "PVP   /   RAIDS   /   RACES   ·   ONLINE", func(): closed.emit()))
+	v.add_child(_header("GAME MODES", "KILLBOX   /   ROYALE   /   RAIDS   /   DUNGEONS   /   RACES", func(): closed.emit()))
 	var row := _row()
 	v.add_child(row)
 	for md in MODES:
 		var id: String = md.id
-		var t := _tile(id, String(md.name), String(md.sub), String(md.blurb), md.accent, func(): open_mode(id), true, 40)
+		var t := _tile(id, String(md.name), String(md.sub), String(md.blurb), md.accent, func(): open_mode(id), true, 30 if _upright() else 32)
 		row.add_child(t)
-	v.add_child(_strip("EVERY MODE", ["✓ Your operator, guns and gear", "✓ Nex and XP into your profile", "✓ Online with other players", "Bots: PvP's VS BOTS mode only"]))
+	v.add_child(_strip("EVERY MODE", ["✓ Your operator, guns and gear", "✓ Nex and XP into your profile", "✓ Online with other players", "Bots: Killbox VS BOTS and Royale only"]))
 
 func open_mode(id: String) -> void:
 	_mode = id
 	match id:
 		"pvp":
 			_pvp()
+		"royale":
+			_host(RoyaleView.new())
 		"raids":
 			_raids()
 		"races":
@@ -319,29 +330,140 @@ func open_mode(id: String) -> void:
 		"dungeons":
 			_host(DungeonView.new())
 
-# --------------------------------------------------------------------------------------------- PvP
+# --------------------------------------------------------------------------------------------- the Killbox
+## The Killbox as its own mode, like Destiny's Crucible (owner, Dec 1): playlists, Valor and Glory, the week's challenges
+## (scripts/killbox/crucible.gd). The main menu's KILLBOX opens this page on its own (`direct`), BACK closing it.
 
 ## ONLINE (players, no bots) or VS BOTS (the bot squads: the only mode with bots in it)
 var pvp_bots := false
+## the Killbox page's private-match arena list is open
+var _private := false
+## each playlist's tile wears one of the arenas' pictures
+const PLAYLIST_PICS := { "quickplay": "pvp-kaiju-complex", "rumble": "pvp-neon-yard", "competitive": "pvp-fracture-floor",
+	"rotator": "pvp-skydock", "banner": "pvp-celestial-span", "private": "pvp-killbox-prime" }
 
 func _pvp() -> void:
 	var v := _page()
-	v.add_child(_header("PVP · KILLBOX", ("VS BOTS   /   BOT SQUADS ON EVERY SIDE   /   OFFLINE PRACTICE") if pvp_bots else ("ONLINE   /   OTHER PLAYERS   /   NO BOTS"), show_hub))
+	var back := func():
+		if direct == "pvp":
+			closed.emit()
+		else:
+			show_hub()
+	if _private:
+		_private_match(v)
+		return
+	v.add_child(_header("KILLBOX", "THE CRUCIBLE OF NEON CITY   ·   %s" % ("VS BOTS · OFFLINE PRACTICE" if pvp_bots else "ONLINE · PLAYERS ONLY"), back))
 	var sw := HBoxContainer.new()
 	sw.add_theme_constant_override("separation", 10)
 	for opt in [[false, "ONLINE · PLAYERS"], [true, "VS BOTS"]]:
-		var b := Data.button(String(opt[1]), pvp_bots == bool(opt[0]))
-		b.custom_minimum_size = Vector2(200, 44)
+		var bt := Data.button(String(opt[1]), pvp_bots == bool(opt[0]))
+		bt.custom_minimum_size = Vector2(200, 44)
 		var want: bool = opt[0]
-		b.pressed.connect(func(): pvp_bots = want; open_mode("pvp"))
-		sw.add_child(b)
+		bt.pressed.connect(func(): pvp_bots = want; open_mode("pvp"))
+		sw.add_child(bt)
 	v.add_child(sw)
+	var row := _row()
+	v.add_child(row)
+	# the playlists
+	var grid := GridContainer.new()
+	grid.columns = 2 if _upright() else 3
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 12)
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.size_flags_stretch_ratio = 2.2
+	var now := int(Time.get_unix_time_from_system())
+	for pl in Crucible.PLAYLISTS:
+		var id := String(pl.id)
+		var sub := String(pl.sub)
+		var on := true
+		if id == "rotator":
+			sub = "This week: " + String(Arena.mode(Crucible.rotator_mode(now)).get("name", Crucible.rotator_mode(now)))
+		if id == "banner" and not Crucible.banner_live(now):
+			on = false
+			sub = "Opens in %d day%s · Friday to Monday" % [Crucible.banner_in(now), "" if Crucible.banner_in(now) == 1 else "s"]
+		if not pvp_bots and not bool(pl.online):
+			on = false
+			sub = "VS BOTS for now · online soon"
+		var t := _tile(String(PLAYLIST_PICS.get(id, "pvp")), String(pl.name), sub, "", Color(1.0, 0.3, 0.7) if on else Color(0.45, 0.4, 0.5), func(): _queue(id), on, 22)
+		t.custom_minimum_size = Vector2(0, 118)
+		grid.add_child(t)
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.size_flags_stretch_ratio = 2.2
+	sc.add_child(grid)
+	row.add_child(sc)
+	row.add_child(_ranks_panel(now))
+	var extra := ["✓ Valor: Quickplay, Rumble, Rotator, Banner", "✓ Glory: Competitive", "✓ Rank-ups pay Nex + an elite drop"]
+	if pvp_bots:
+		extra.append("Fracture Royale: GAME MODES")
+	v.add_child(_strip("KILLBOX", extra, Color(1.0, 0.3, 0.7)))
+
+## Valor, Glory, the record and the week's challenges, down the right of the Killbox page
+func _ranks_panel(now: int) -> Control:
+	var side := PanelContainer.new()
+	side.add_theme_stylebox_override("panel", panel(Color(1.0, 0.3, 0.7)))
+	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var mg := MarginContainer.new()
+	for k in ["left", "right", "top", "bottom"]:
+		mg.add_theme_constant_override("margin_" + k, 12)
+	side.add_child(mg)
+	var sv := VBoxContainer.new()
+	sv.add_theme_constant_override("separation", 4)
+	mg.add_child(sv)
+	var p := Gear.profile_load()
+	var k := Crucible.state(p)
+	for r in [["VALOR", int(k.valor), false, Color(1.0, 0.55, 0.25)], ["GLORY", int(k.glory), true, Color(0.95, 0.85, 0.35)]]:
+		sv.add_child(text("%s  ·  %s" % [r[0], Crucible.rank_name(r[1], r[2]).to_upper()], 16, r[3]))
+		var bar := ProgressBar.new()
+		bar.max_value = 1.0
+		bar.step = 0.001
+		bar.value = Crucible.tier_progress(r[1], r[2])
+		bar.show_percentage = false
+		bar.custom_minimum_size = Vector2(0, 10)
+		bar.modulate = r[3]
+		sv.add_child(bar)
+	sv.add_child(text("Record %d – %d   ·   streak %d   ·   %d eliminations%s" % [int(k.wins), int(k.losses), int(k.streak), int(k.kills), ("   ·   resets %d" % int(k.resets)) if int(k.resets) > 0 else ""], 12, Color(0.75, 0.82, 0.92), false))
+	if Crucible.can_reset(p):
+		var rb := Data.button("RESET VALOR · LEGEND", true)
+		rb.pressed.connect(func():
+			var pp := Gear.profile_load()
+			if Crucible.reset_valor(pp):
+				Gear.profile_save(pp)
+			open_mode("pvp"))
+		sv.add_child(rb)
+	sv.add_child(text("THIS WEEK", 15, Color(1.0, 0.6, 0.85)))
+	for c in Crucible.challenges(p, now):
+		var mark := "✓" if c.done else "·"
+		sv.add_child(text("%s %s  %d/%d" % [mark, c.name, int(c.have), int(c.goal)], 12, Color(0.6, 1.0, 0.7) if c.done else Color(0.85, 0.9, 1.0), false))
+		sv.add_child(text("    +%d Nex  +%d XP" % [int(c.nex), int(c.xp)], 11, Color(0.6, 0.68, 0.8), false))
+	return side
+
+## queue a playlist: a random arena that plays one of its modes (private match: the arena list)
+func _queue(id: String) -> void:
+	if id == "private":
+		_private = true
+		open_mode("pvp")
+		return
+	var pick := Crucible.pick_match(id, Arena.data().get("arenas", []), int(Time.get_unix_time_from_system()), randf(), not pvp_bots)
+	if pick.is_empty():
+		return
+	var av := ArenaView.new()
+	av.arena_id = String(pick[0])
+	av.mode_id = String(pick[1])
+	av.playlist = id
+	av.online = not pvp_bots
+	_host(av)
+
+## PRIVATE MATCH: every arena, then the arena's own mode list (arena_view.gd's picker); no rank, no challenges
+func _private_match(v: VBoxContainer) -> void:
+	v.add_child(_header("KILLBOX · PRIVATE MATCH", "ANY ARENA   /   ANY MODE   /   PRACTICE · NO RANK", func(): _private = false; open_mode("pvp")))
 	var grid := GridContainer.new()
 	grid.columns = 2 if _upright() else 4
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 12)
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	# twelve arenas in two columns run past an upright phone's bottom edge: the grid scrolls
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -353,11 +475,6 @@ func _pvp() -> void:
 		var t := _tile("pvp-" + aid, String(a.def.name).to_upper(), String(a.def.get("tag", "Clash · 6 v 6")) if pvp_bots else "Clash · online, players only", "", Color(1.0, 0.3, 0.7), func(): _launch_arena(aid), true, 22)
 		t.custom_minimum_size = Vector2(0, 150)
 		grid.add_child(t)
-	if pvp_bots:
-		var royale := _tile("pvp-royale", "FRACTURE ROYALE", "60-player survival · the Verdant Forest · bots", "", Color(0.75, 0.3, 1.0), func(): _host(RoyaleView.new()), true, 22)
-		royale.custom_minimum_size = Vector2(0, 150)
-		grid.add_child(royale)
-	v.add_child(_strip("PVP MODES", (["✓ Clash vs bot squads", "✓ Every arena's modes", "✓ Fracture Royale"] if pvp_bots else ["✓ Clash online · players", "Sides fill by who's in", "Ranked · soon"]), Color(1.0, 0.3, 0.7)))
 
 func _launch_arena(id: String) -> void:
 	var av := ArenaView.new()
@@ -524,4 +641,7 @@ func _view_closed() -> void:
 	if view:
 		view.queue_free()
 		view = null
-	open_mode(_mode)
+	if _mode == "royale":
+		show_hub()     # Royale has no lobby page of its own: back to the hub
+	else:
+		open_mode(_mode)

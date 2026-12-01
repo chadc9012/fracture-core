@@ -720,11 +720,14 @@ func _close_modes() -> void:
 	_planet_live(true)
 	_sync_later()
 
-## the Killbox: Kaiju Complex, Clash against bots (scripts/killbox/)
+## the Killbox: its own mode like Destiny's Crucible (owner, Dec 1) — the hub's Killbox page on its own, playlists,
+## Valor and Glory (scripts/killbox/crucible.gd); BACK there comes back here
 func _open_killbox() -> void:
 	if killbox:
 		return
-	killbox = ArenaView.new()
+	killbox = ModesHub.new()
+	killbox.direct = "pvp"
+	_planet_live(false)
 	killbox.closed.connect(_close_killbox)
 	add_child(killbox)
 
