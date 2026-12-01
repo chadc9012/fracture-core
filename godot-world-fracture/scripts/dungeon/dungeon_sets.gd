@@ -1499,7 +1499,7 @@ static func _traverse_try(world: Node3D, seed_n: int, look := "sand") -> Diction
 			thick = 14.0
 		# (built as broken architecture once the whole course stands: _dress_course)
 		boxes.append(AABB(Vector3(c.x - h.x, c.y - thick, c.z - h.y), Vector3(h.x * 2.0, thick, h.y * 2.0)))
-		plats.append({ "c": c, "h": h, "kind": kind, "path": path, "thick": thick })
+		plats.append({ "c": c, "h": h, "kind": kind, "path": path, "thick": thick, "box": boxes.size() - 1 })
 		return plats.size() - 1
 	# the start: a wide landing at the hall's south end
 	var start := Vector3(0, 0, HALF - 9.0)
@@ -1652,6 +1652,7 @@ static func _traverse_try(world: Node3D, seed_n: int, look := "sand") -> Diction
 	vrng.seed = seed_n * 31 + 5
 	var mats := { "stone": stone, "dark": dark, "pave": paving, "cyan": cyan, "amber": amber,
 		"deep": Kit.stone(lk.dark.darkened(0.45), 2.0, 0.9, PIT) }
+	_wear_tops(plats, boxes, main, vrng)
 	_dress_course(root, plats, main, caches, mats, vrng)
 	# lanterns on posts along the main path (every other step); the checkpoints lit cool and brighter; branches stay dark
 	for k in range(0, main.size(), 2):
@@ -1724,12 +1725,12 @@ static func _dress_course(root: Node3D, plats: Array, main: Array, caches: Array
 			"beam":
 				_fallen_column(root, c, h, mats, rng)
 			"landing":
-				_broken_span(root, c, h, mats.pave, mats, rng, room, true)
+				_broken_span(root, c, h, mats.pave, mats, rng, room, true, q)
 				_landing_chains(root, plats, i, mats)
 			"ledge":
-				_broken_span(root, c, h, mats.stone, mats, rng, minf(room, 2.6), false)
+				_broken_span(root, c, h, mats.stone, mats, rng, minf(room, 2.6), false, q)
 			_:
-				_broken_span(root, c, h, mats.stone, mats, rng, room, false)
+				_broken_span(root, c, h, mats.stone, mats, rng, room, false, q)
 		if q.has("wall"):
 			_parapet(root, c, q.wall, mats, rng)
 	# the hidden paths: a faint warm glow down where a cache waits, a glyph chevron on the edge you'd jump from; the dead
@@ -1774,9 +1775,13 @@ static func _room_below(plats: Array, i: int) -> float:
 
 ## a span of the old bridge: a paved deck over a stone body, the break hanging under it in shrinking, skewed courses down
 ## to `room`, chunks snapped off its sides (below the top edge), and on a landing a carved rim with a glyph inlay
-static func _broken_span(root: Node3D, c: Vector3, h: Vector2, deck: Material, mats: Dictionary, rng: RandomNumberGenerator, room: float, landing: bool) -> void:
-	Kit.slab(root, Vector3(h.x * 2.0, 0.42, h.y * 2.0), c + Vector3(0, -0.21, 0), deck, 0.07)
-	Kit.slab(root, Vector3(h.x * 2.0 - 0.14, 1.2, h.y * 2.0 - 0.14), c + Vector3(0, -1.02, 0), mats.stone, 0.1)
+static func _broken_span(root: Node3D, c: Vector3, h: Vector2, deck: Material, mats: Dictionary, rng: RandomNumberGenerator, room: float, landing: bool, q: Dictionary = {}) -> void:
+	var notch := _notch_rect(q)
+	_deck(root, c, h, notch, deck, rng)
+	for r in _rect_minus(Rect2(c.x - h.x + 0.07, c.z - h.y + 0.07, h.x * 2.0 - 0.14, h.y * 2.0 - 0.14), notch):
+		Kit.slab(root, Vector3(r.size.x, 1.3, r.size.y), Vector3(r.get_center().x, c.y - 0.95, r.get_center().y), mats.stone, 0.1)
+	for rb: AABB in q.get("rubble", []):
+		_rubble_pile(root, rb, mats, rng)
 	# the break: each course narrower and skewed, down into the dark
 	var y := c.y - 1.6
 	var f := 0.92
@@ -1992,6 +1997,159 @@ static func _bridge_stub(root: Node3D, near: Vector3, half: float, plats: Array,
 		if absf((q.c as Vector3).x - c.x) < q.h.x + h.x + 0.4 and absf((q.c as Vector3).z - c.z) < q.h.y + h.y + 0.4 and absf((q.c as Vector3).y - c.y) < 3.0:
 			return     # the course runs close here: no stub
 	_broken_span(root, c, h, mats.pave, mats, rng, 4.0, false)
+
+## --- worn tops (Dec 1, owner: "Start" on broken-up walkable tops) ---------------------------------------------------
+## Real damage to the walking surface, the collision following it: a corner broken clean away (the top's box split in two
+## round the gap), rubble heaped in a corner (boxes low enough to step onto, STEP 0.35). Kept to the corners — the middle
+## lines a run takes across a top stay whole — and off the start, the gate, vault slabs and the cache ends.
+const NOTCH_MIN := 0.6
+const NOTCH_MAX := 0.95
+const RUBBLE_H := 0.28
+static func _wear_tops(plats: Array, boxes: Array[AABB], main: Array, rng: RandomNumberGenerator) -> void:
+	var keep := { main[0]: true, main[main.size() - 1]: true }
+	for i in plats.size():
+		var q: Dictionary = plats[i]
+		var kind := String(q.kind)
+		if not kind in ["slab", "landing", "ledge"] or keep.has(i):
+			continue
+		var c: Vector3 = q.c
+		var h: Vector2 = q.h
+		if minf(h.x, h.y) < 1.8:
+			continue
+		var corners := [Vector2(1, -1), Vector2(-1, 1), Vector2(-1, -1)]    # (+x, +z) holds the lantern post
+		for k in 3:
+			var j := rng.randi_range(k, 2)
+			var tmp = corners[k]
+			corners[k] = corners[j]
+			corners[j] = tmp
+		var used := 0
+		if kind == "slab" and not q.has("wall") and String(q.path) == "main" and minf(h.x, h.y) >= 2.0 and rng.randf() < 0.5:
+			var cn: Vector2 = corners[0]
+			var n := rng.randf_range(NOTCH_MIN, NOTCH_MAX)
+			var bi: int = q.box
+			var b: AABB = boxes[bi]
+			# the long piece: full width in x, short of the gap in z; the short piece: the gap's row in z, short of it in x
+			var z_lo := b.position.z + (n if cn.y < 0.0 else 0.0)
+			var a1 := AABB(Vector3(b.position.x, b.position.y, z_lo), Vector3(b.size.x, b.size.y, b.size.z - n))
+			var z2 := b.end.z - n if cn.y > 0.0 else b.position.z
+			var x2 := b.position.x + (n if cn.x < 0.0 else 0.0)
+			var a2 := AABB(Vector3(x2, b.position.y, z2), Vector3(b.size.x - n, b.size.y, n))
+			boxes[bi] = a1
+			boxes.append(a2)
+			q.notch = Vector3(cn.x, n, cn.y)
+			used = 1
+		var rub: Array = []
+		var piles := rng.randi_range(0, 2 if kind == "landing" else 1)
+		for k in piles:
+			var cn: Vector2 = corners[used + k]
+			var at := Vector2(c.x + cn.x * (h.x - 0.6), c.z + cn.y * (h.y - 0.6))
+			for m in rng.randi_range(1, 3):
+				var sz := Vector3(rng.randf_range(0.3, 0.62), rng.randf_range(0.1, RUBBLE_H), rng.randf_range(0.3, 0.62))
+				var p := at + Vector2(rng.randf_range(-0.25, 0.25), rng.randf_range(-0.25, 0.25))
+				# inside the top and inside its corner (never nearer the middle than h - 1.0)
+				p.x = clampf(p.x, c.x - h.x + sz.x * 0.5 + 0.05, c.x + h.x - sz.x * 0.5 - 0.05)
+				p.y = clampf(p.y, c.z - h.y + sz.z * 0.5 + 0.05, c.z + h.y - sz.z * 0.5 - 0.05)
+				if absf(p.x - c.x) - sz.x * 0.5 < h.x - 1.05 or absf(p.y - c.z) - sz.z * 0.5 < h.y - 1.05:
+					continue
+				var a := AABB(Vector3(p.x - sz.x * 0.5, c.y, p.y - sz.z * 0.5), sz)
+				boxes.append(a)
+				rub.append(a)
+		q.rubble = rub
+
+## the broken-away corner of a top as a rect in (x, z); empty when it has none
+static func _notch_rect(q: Dictionary) -> Rect2:
+	if not q.has("notch"):
+		return Rect2()
+	var nv: Vector3 = q.notch
+	var c: Vector3 = q.c
+	var h: Vector2 = q.h
+	var n := nv.y
+	var x0 := c.x + h.x - n if nv.x > 0.0 else c.x - h.x
+	var z0 := c.z + h.y - n if nv.z > 0.0 else c.z - h.y
+	return Rect2(x0, z0, n, n)
+
+## `r` with `cut` taken out of it, as up to four rects
+static func _rect_minus(r: Rect2, cut: Rect2) -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	if cut.size == Vector2.ZERO or not r.intersects(cut):
+		out.append(r)
+		return out
+	var i := r.intersection(cut)
+	if i.position.y > r.position.y + 0.05:
+		out.append(Rect2(r.position.x, r.position.y, r.size.x, i.position.y - r.position.y))
+	if i.end.y < r.end.y - 0.05:
+		out.append(Rect2(r.position.x, i.end.y, r.size.x, r.end.y - i.end.y))
+	if i.position.x > r.position.x + 0.05:
+		out.append(Rect2(r.position.x, i.position.y, i.position.x - r.position.x, i.size.y))
+	if i.end.x < r.end.x - 0.05:
+		out.append(Rect2(i.end.x, i.position.y, r.end.x - i.end.x, i.size.y))
+	return out
+
+## the walking surface: pavers laid in a grid as one mesh, each a hair below the top (never above it: the box is the
+## floor), some cracked in two and settled, the outer ones chipped at the edge; none where the corner broke away
+static func _deck(root: Node3D, c: Vector3, h: Vector2, notch: Rect2, mat: Material, rng: RandomNumberGenerator) -> void:
+	var nx := maxi(2, roundi(h.x * 2.0 / 1.25))
+	var nz := maxi(2, roundi(h.y * 2.0 / 1.25))
+	var tw := h.x * 2.0 / nx
+	var td := h.y * 2.0 / nz
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for ix in nx:
+		for iz in nz:
+			var r := Rect2(c.x - h.x + ix * tw + 0.025, c.z - h.y + iz * td + 0.025, tw - 0.05, td - 0.05)
+			# chipped: an outer paver a little short of the edge
+			if (ix == 0 or ix == nx - 1 or iz == 0 or iz == nz - 1) and rng.randf() < 0.3:
+				var chip := rng.randf_range(0.06, 0.22)
+				if ix == 0: r = r.grow_individual(-chip, 0, 0, 0)
+				elif ix == nx - 1: r = r.grow_individual(0, 0, -chip, 0)
+				elif iz == 0: r = r.grow_individual(0, -chip, 0, 0)
+				else: r = r.grow_individual(0, 0, 0, -chip)
+			var pieces: Array[Rect2] = []
+			for pr in _rect_minus(r, notch):
+				# cracked: split across, the halves settled a little apart
+				if rng.randf() < 0.22 and pr.size.x > 0.5 and pr.size.y > 0.5:
+					if rng.randf() < 0.5:
+						var cut := pr.size.x * rng.randf_range(0.35, 0.65)
+						pieces.append(Rect2(pr.position, Vector2(cut - 0.025, pr.size.y)))
+						pieces.append(Rect2(pr.position + Vector2(cut + 0.025, 0), Vector2(pr.size.x - cut - 0.025, pr.size.y)))
+					else:
+						var cut := pr.size.y * rng.randf_range(0.35, 0.65)
+						pieces.append(Rect2(pr.position, Vector2(pr.size.x, cut - 0.025)))
+						pieces.append(Rect2(pr.position + Vector2(0, cut + 0.025), Vector2(pr.size.x, pr.size.y - cut - 0.025)))
+				else:
+					pieces.append(pr)
+			for pc in pieces:
+				if pc.size.x < 0.08 or pc.size.y < 0.08:
+					continue
+				var sink := rng.randf_range(0.0, 0.035)
+				var tile := Kit.bevel_box(Vector3(pc.size.x, 0.32, pc.size.y), 0.035)
+				var basis := Basis.from_euler(Vector3(rng.randf_range(-0.012, 0.012), rng.randf_range(-0.02, 0.02), rng.randf_range(-0.012, 0.012)))
+				st.append_from(tile, 0, Transform3D(basis, Vector3(pc.get_center().x, c.y - 0.16 - sink - 0.012, pc.get_center().y)))
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = mat
+	mi.name = "Deck"
+	root.add_child(mi)
+
+## a heap of fallen stone over the rubble box: two or three chunks turned every way, the box's height their top, pebbles
+static func _rubble_pile(root: Node3D, rb: AABB, mats: Dictionary, rng: RandomNumberGenerator) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var ctr := rb.get_center()
+	for k in rng.randi_range(2, 3):
+		var sz := Vector3(rb.size.x * rng.randf_range(0.55, 0.95), rb.size.y * rng.randf_range(0.7, 1.0), rb.size.z * rng.randf_range(0.55, 0.95))
+		var at := Vector3(ctr.x + rng.randf_range(-0.12, 0.12) * rb.size.x, rb.position.y + sz.y * 0.5, ctr.z + rng.randf_range(-0.12, 0.12) * rb.size.z)
+		var b := Basis.from_euler(Vector3(rng.randf_range(-0.25, 0.25), rng.randf_range(0.0, TAU), rng.randf_range(-0.25, 0.25)))
+		st.append_from(Kit.bevel_box(sz, 0.05), 0, Transform3D(b, at))
+	for k in 5:
+		var ps := rng.randf_range(0.06, 0.13)
+		var pa := Vector3(ctr.x + rng.randf_range(-0.6, 0.6) * rb.size.x, rb.position.y + ps * 0.4, ctr.z + rng.randf_range(-0.6, 0.6) * rb.size.z)
+		st.append_from(Kit.bevel_box(Vector3(ps, ps * 0.8, ps * 1.1), 0.02), 0, Transform3D(Basis.from_euler(Vector3(0.3, rng.randf() * TAU, 0.2)), pa))
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = mats.stone
+	mi.name = "Rubble"
+	root.add_child(mi)
 
 ## a hidden side path: 2-4 steps off `from`, sideways and down (out of the main line's sight), ending in a cache (the
 ## first two) or a dead end. Its steps are kept short enough to climb back up the way you came.

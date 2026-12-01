@@ -1,4 +1,5 @@
 extends Node
+## (Their tops are worn — a corner broken away, rubble heaped in a corner: the run takes the middle line, as a player would.)
 ## The traversal courses (owner, Dec 1: "climbing mantle jumping to get around … falls and hidden paths that lead to extra
 ## loot or dead-end, no direct route to the dungeon bosses"). Every dungeon's course is crossed by the real mover —
 ## operator_player.gd's own step(), with only the stick, sprint and jump a player has: walk back for a run-up, run or
@@ -23,7 +24,7 @@ func _tick(move: Vector2, jump := false, sprint := false) -> void:
 func _on(q: Dictionary) -> bool:
 	var c: Vector3 = q.c
 	var h: Vector2 = q.h
-	return o.grounded and not o.traversing() and absf(o.position.y - c.y) < 0.12 and absf(o.position.x - c.x) <= h.x + 0.15 and absf(o.position.z - c.z) <= h.y + 0.15
+	return o.grounded and not o.traversing() and o.position.y > c.y - 0.12 and o.position.y < c.y + 0.4 and absf(o.position.x - c.x) <= h.x + 0.15 and absf(o.position.z - c.z) <= h.y + 0.15
 
 ## the stick toward a point on the ground: the camera turned to face it, the stick forward
 func _face(at: Vector3) -> void:
@@ -70,7 +71,15 @@ func _cross(S: Dictionary, T: Dictionary) -> String:
 	# the line across: a lateral line inside both tops
 	var lo := maxf(s_cl - s_lat, t_cl - t_lat) + 0.45
 	var hi := minf(s_cl + s_lat, t_cl + t_lat) - 0.45
-	var lat := clampf(o.position.z if ax == 0 else o.position.x, lo, hi) if lo <= hi else (t_cl if absf(t_cl - s_cl) < s_lat else s_cl)
+	# the middle line across (the corners may be broken away or heaped with rubble)
+	var lat := clampf(t_cl, lo, hi) if lo <= hi else (t_cl if absf(t_cl - s_cl) < s_lat else s_cl)
+	# a vault slab's wall runs along this line: keep to the side of it we're on
+	if S.has("wall"):
+		var w: Vector3 = S.wall
+		var thin_lat := (w.z < w.x) if ax == 0 else (w.x < w.z)
+		if thin_lat and absf(lat - s_cl) < 0.9:
+			var side := signf((o.position.z if ax == 0 else o.position.x) - s_cl)
+			lat = s_cl + (side if side != 0.0 else 1.0) * 0.95
 	var mk := func(along: float, lateral: float, y: float) -> Vector3:
 		return Vector3(along, y, lateral) if ax == 0 else Vector3(lateral, y, along)
 	# a run-up: back to the far side of S unless the step is a flush climb or we're already running at it
@@ -78,7 +87,7 @@ func _cross(S: Dictionary, T: Dictionary) -> String:
 	if not (rise > 0.4 and gap < 0.3) and not run_on:
 		var back: Vector3 = mk.call(s_c - sg * maxf(s_al - 0.55, 0.0), lat, sc.y)
 		if not await _walk_to(back):
-			return "could not reach the run-up"
+			return "could not reach the run-up %s from %s (S %s %s notch %s rubble %d)" % [str(back), str(o.position), str(sc), str(sh), str(S.get("notch", "")), (S.get("rubble", []) as Array).size()]
 	var aim: Vector3 = mk.call(t_c + sg * t_al * 0.3, lat, tc.y)
 	# a low wall on the way (a vault slab, this step's or the last's) is taken at a sprint, over the top
 	var sprint := gap > 1.35 or String(T.get("seg", "")) == "vault" or String(S.get("seg", "")) == "vault"
@@ -103,7 +112,7 @@ func _cross(S: Dictionary, T: Dictionary) -> String:
 			if rise > 0.4 and gap < 0.3:
 				jump = absf(edge - along) < 0.6       # at the face: mantle
 			elif gap >= 0.3:
-				jump = sg * (along + sg * 0.45 - edge) > 0.0 and absf(o.position.y - sc.y) < 0.1    # at the edge
+				jump = sg * (along + sg * 0.45 - edge) > 0.0 and o.position.y > sc.y - 0.1 and o.position.y < sc.y + 0.4    # at the edge
 		if jump:
 			jumped = true
 		if OS.get_environment("DBG") != "" and int(t * 60) % 15 == 0:
