@@ -1177,7 +1177,13 @@ static func retheme(d: Dictionary, theme: String) -> void:
 				l.light_energy *= float(th.sun_e)
 			else:
 				l.light_color = th.warm if l.light_color.r > l.light_color.b else th.cool
+	var was: Dictionary = d.env
 	d.env = th.env
+	if was.has("fog_h"):
+		# a traversal course keeps its drowned fall in any land
+		d.env = (th.env as Dictionary).duplicate()
+		d.env.fog_h = was.fog_h
+		d.env.fog_hd = was.fog_hd
 	match String(th.extras):
 		"neon":
 			_neon_dressing(d, th)
@@ -1431,13 +1437,13 @@ const PIT := -30.0
 const COURSE_LOOK := {
 	"sand": { "stone": Color(0.78, 0.62, 0.45), "dark": Color(0.24, 0.21, 0.2), "pave": Color(0.86, 0.76, 0.62), "sun": Color(1.0, 0.78, 0.5),
 		"env": { "sky_top": Color(0.1, 0.24, 0.58), "sky_horizon": Color(0.75, 0.62, 0.5), "ground": Color(0.08, 0.07, 0.06),
-			"ambient": Color(0.24, 0.32, 0.52), "ambient_e": 0.6, "fog": Color(0.22, 0.26, 0.36), "fog_d": 0.014, "haze": Color(0.85, 0.66, 0.44) } },
+			"ambient": Color(0.24, 0.32, 0.52), "ambient_e": 0.38, "fog": Color(0.16, 0.18, 0.26), "fog_d": 0.016, "haze": Color(0.85, 0.66, 0.44), "fog_h": -5.0, "fog_hd": 0.22 } },
 	"ice": { "stone": Color(0.66, 0.74, 0.84), "dark": Color(0.18, 0.22, 0.3), "pave": Color(0.8, 0.86, 0.92), "sun": Color(0.78, 0.88, 1.0),
 		"env": { "sky_top": Color(0.08, 0.16, 0.36), "sky_horizon": Color(0.6, 0.72, 0.86), "ground": Color(0.06, 0.08, 0.1),
-			"ambient": Color(0.3, 0.4, 0.6), "ambient_e": 0.65, "fog": Color(0.3, 0.38, 0.5), "fog_d": 0.016, "haze": Color(0.7, 0.8, 0.95) } },
+			"ambient": Color(0.3, 0.4, 0.6), "ambient_e": 0.42, "fog": Color(0.2, 0.26, 0.36), "fog_d": 0.018, "haze": Color(0.7, 0.8, 0.95), "fog_h": -5.0, "fog_hd": 0.22 } },
 	"temple": { "stone": Color(0.56, 0.6, 0.5), "dark": Color(0.18, 0.21, 0.18), "pave": Color(0.66, 0.68, 0.58), "sun": Color(0.9, 0.86, 0.62),
 		"env": { "sky_top": Color(0.08, 0.16, 0.2), "sky_horizon": Color(0.5, 0.6, 0.5), "ground": Color(0.05, 0.07, 0.06),
-			"ambient": Color(0.22, 0.34, 0.36), "ambient_e": 0.6, "fog": Color(0.2, 0.28, 0.26), "fog_d": 0.02, "haze": Color(0.6, 0.7, 0.55) } },
+			"ambient": Color(0.22, 0.34, 0.36), "ambient_e": 0.38, "fog": Color(0.13, 0.19, 0.18), "fog_d": 0.02, "haze": Color(0.6, 0.7, 0.55), "fog_h": -5.0, "fog_hd": 0.22 } },
 }
 
 static func traverse(world: Node3D, seed_n := 1, look := "sand") -> Dictionary:
@@ -1491,8 +1497,7 @@ static func _traverse_try(world: Node3D, seed_n: int, look := "sand") -> Diction
 		if kind == "pillar":
 			# a broken column top: the drum goes down into the dark
 			thick = 14.0
-		var b := Kit.slab(root, Vector3(h.x * 2.0, thick, h.y * 2.0), Vector3(c.x, c.y - thick * 0.5, c.z), mat, 0.12)
-		b.rotation.y = 0.0
+		# (built as broken architecture once the whole course stands: _dress_course)
 		boxes.append(AABB(Vector3(c.x - h.x, c.y - thick, c.z - h.y), Vector3(h.x * 2.0, thick, h.y * 2.0)))
 		plats.append({ "c": c, "h": h, "kind": kind, "path": path, "thick": thick })
 		return plats.size() - 1
@@ -1604,7 +1609,7 @@ static func _traverse_try(world: Node3D, seed_n: int, look := "sand") -> Diction
 			var vc: Vector3 = plats[cur].c
 			var vh: Vector2 = plats[cur].h
 			var wsize := Vector3(0.6, 1.0, vh.y * 2.0) if absf(d.x) > 0.5 else Vector3(vh.x * 2.0, 1.0, 0.6)
-			Kit.slab(root, wsize, vc + Vector3(0, 0.5, 0), dark, 0.06)
+			plats[cur].wall = wsize
 			boxes.append(AABB(vc - Vector3(wsize.x * 0.5, 0, wsize.z * 0.5), wsize))
 		if kind == "checkpoint":
 			var lc: Vector3 = plats[cur].c
@@ -1640,45 +1645,56 @@ static func _traverse_try(world: Node3D, seed_n: int, look := "sand") -> Diction
 	landings.append({ "rect": Rect2(gate_c.x - 4.0, gate_c.z - 4.0, 8.0, 8.0), "y": gate_c.y })
 	var gate := Kit.seal_gate(root, gate_c + dd * 3.6 + Vector3(0, 4.2, 0), atan2(-dd.x, -dd.z), 3.4, stone, dark, cyan)
 	gate.name = "CourseGate"
-	# lanterns along the main path (every other step), the checkpoints lit brighter; branches stay dark
+	# the look (Dec 1, after the Destiny comparison): every top a piece of something that broke — bridge spans with
+	# their broken undersides, fluted column drums, fallen columns for beams, ashlar ledges, landings on chains — the hall
+	# walls broken by giant arches and buttresses, the fall swallowed by fog, the light on the route
+	var vrng := RandomNumberGenerator.new()
+	vrng.seed = seed_n * 31 + 5
+	var mats := { "stone": stone, "dark": dark, "pave": paving, "cyan": cyan, "amber": amber,
+		"deep": Kit.stone(lk.dark.darkened(0.45), 2.0, 0.9, PIT) }
+	_dress_course(root, plats, main, caches, mats, vrng)
+	# lanterns on posts along the main path (every other step); the checkpoints lit cool and brighter; branches stay dark
 	for k in range(0, main.size(), 2):
-		var pc: Vector3 = plats[main[k]].c
+		var q: Dictionary = plats[main[k]]
+		var pc: Vector3 = q.c
+		var corner := pc + Vector3(q.h.x - 0.35, 0, q.h.y - 0.35)
+		Kit.slab(root, Vector3(0.18, 0.95, 0.18), corner + Vector3(0, 0.475, 0), dark, 0.03)
+		Kit.slab(root, Vector3(0.34, 0.1, 0.34), corner + Vector3(0, 0.98, 0), dark, 0.02)
+		var flame := Kit.slab(root, Vector3(0.2, 0.26, 0.2), corner + Vector3(0, 1.16, 0), amber, 0.04, 0.0, false)
+		flame.rotation.y = PI * 0.25
 		var o := OmniLight3D.new()
-		o.light_color = Color(1.0, 0.68, 0.38)
-		o.light_energy = 1.6
-		o.omni_range = 8.0
-		o.position = pc + Vector3(0, 2.2, 0)
+		o.light_color = Color(1.0, 0.64, 0.34)
+		o.light_energy = 1.5
+		o.omni_range = 7.0
+		o.position = corner + Vector3(0, 1.4, 0)
 		root.add_child(o)
-		var lamp := MeshInstance3D.new()
-		var lm := SphereMesh.new()
-		lm.radius = 0.16
-		lm.height = 0.32
-		lamp.mesh = lm
-		lamp.material_override = amber
-		lamp.position = pc + Vector3(plats[main[k]].h.x - 0.3, 0.9, plats[main[k]].h.y - 0.3)
-		root.add_child(lamp)
 	for l in landings:
 		var o := OmniLight3D.new()
 		o.light_color = Color(0.4, 0.85, 1.0)
-		o.light_energy = 2.2
-		o.omni_range = 10.0
+		o.light_energy = 1.8
+		o.omni_range = 9.0
 		o.position = Vector3((l.rect as Rect2).get_center().x, float(l.y) + 3.0, (l.rect as Rect2).get_center().y)
 		root.add_child(o)
-	# the hall: walls round it, the floor of the fall far below in fog, a broken roof with the sun through it
+	# the hall: carved walls, broken by giant arches, stepped buttresses and the stubs of the bridge that fell; the bottom
+	# of the fall far below in fog and dark; a broken roof with the sun through it
 	for i in 4:
 		var a := PI * 0.5 * i
 		Kit.carved_wall(root, HALF * 2.0 + 2.0, 60.0, Vector3(sin(a) * (HALF + 0.8), PIT, cos(a) * (HALF + 0.8)), a + PI, stone, dark, amber, rng)
-	Kit.slab(root, Vector3(HALF * 2.0, 1.0, HALF * 2.0), Vector3(0, PIT - 0.5, 0), dark, 0.05)
-	Kit.rubble(root, Vector3(0, PIT, 0), HALF - 4.0, 40, stone, rng, 2.5)
+		_hall_wall(root, a, HALF, mats, vrng)
+	# the old bridge's stubs, broken off the walls nearest the start and the gate, at their height
+	_bridge_stub(root, start, HALF, plats, mats, vrng)
+	_bridge_stub(root, gate_c, HALF, plats, mats, vrng)
+	Kit.slab(root, Vector3(HALF * 2.0, 1.0, HALF * 2.0), Vector3(0, PIT - 0.5, 0), mats.deep, 0.05)
+	Kit.rubble(root, Vector3(0, PIT, 0), HALF - 4.0, 40, dark, rng, 2.5)
 	for k in 10:
 		var b := Kit.slab(root, Vector3(HALF * 2.0 + 4.0, 2.4, 2.4), Vector3(0, 28.0, -HALF + 4.0 + k * 8.0), dark, 0.08)
 		b.rotation.x = rng.randf_range(-0.05, 0.05)
 		if rng.randf() < 0.35:
 			b.queue_free()        # beams fallen away: the sun comes through in the gaps
-	Kit.light_shaft(root, Vector3(-6.0, 34.0, -8.0), Vector3(4.0, PIT, 6.0), 6.0, 9.0, Color(1.0, 0.8, 0.5), 0.12)
-	Kit.light_shaft(root, Vector3(10.0, 34.0, 14.0), Vector3(16.0, PIT, 20.0), 4.0, 6.0, Color(1.0, 0.8, 0.5), 0.09)
+	# no painted shafts here (fog lights additive cones up white): the real sun comes through the roof gaps
+	var sun_rot := Vector3(deg_to_rad(-62.0), deg_to_rad(-35.0), 0)
 	Kit.dust(root, Vector3(0, 4.0, 0), Vector3(HALF * 0.8, 14.0, HALF * 0.8), Color(1.0, 0.88, 0.7, 0.7), 500)
-	_lights(root, lk.sun, 3.4, Vector3(deg_to_rad(-62.0), deg_to_rad(-35.0), 0), Color(0.42, 0.58, 1.0), [])
+	_lights(root, lk.sun, 3.4, sun_rot, Color(0.42, 0.58, 1.0), [])
 	var lowest := 0.0
 	for q in plats:
 		lowest = minf(lowest, (q.c as Vector3).y)
@@ -1692,6 +1708,290 @@ static func _traverse_try(world: Node3D, seed_n: int, look := "sand") -> Diction
 		"caches": caches, "end": gate_c, "kill_y": maxf(lowest - 6.0, PIT + 1.5), "steps": steps, "gate_ok": gate_ok,
 		"env": lk.env,
 	}
+
+# --- the course's look ---------------------------------------------------------------------------------------------
+## every platform dressed as what it was before the fall. Nothing here touches the walkable tops (the boxes): the pieces
+## sit on the same footprints, anything jagged hangs below the top edge.
+static func _dress_course(root: Node3D, plats: Array, main: Array, caches: Array, mats: Dictionary, rng: RandomNumberGenerator) -> void:
+	for i in plats.size():
+		var q: Dictionary = plats[i]
+		var c: Vector3 = q.c
+		var h: Vector2 = q.h
+		var room := _room_below(plats, i)
+		match String(q.kind):
+			"pillar":
+				_column_top(root, c, h, float(q.thick), mats, rng)
+			"beam":
+				_fallen_column(root, c, h, mats, rng)
+			"landing":
+				_broken_span(root, c, h, mats.pave, mats, rng, room, true)
+				_landing_chains(root, plats, i, mats)
+			"ledge":
+				_broken_span(root, c, h, mats.stone, mats, rng, minf(room, 2.6), false)
+			_:
+				_broken_span(root, c, h, mats.stone, mats, rng, room, false)
+		if q.has("wall"):
+			_parapet(root, c, q.wall, mats, rng)
+	# the hidden paths: a faint warm glow down where a cache waits, a glyph chevron on the edge you'd jump from; the dead
+	# end gets nothing (it looks like any other way down)
+	for cc in caches:
+		if cc.kind != "loot" or (cc.chain as Array).is_empty():
+			continue
+		var fq: Dictionary = plats[cc.from]
+		var first: Dictionary = plats[cc.chain[0]]
+		var fc: Vector3 = fq.c
+		var dirv := Vector3(first.c.x - fc.x, 0, first.c.z - fc.z)
+		var ax := Vector3(signf(dirv.x), 0, 0) if absf(dirv.x) > absf(dirv.z) else Vector3(0, 0, signf(dirv.z))
+		var edge: float = fq.h.x if absf(ax.x) > 0.5 else fq.h.y
+		var mark := Kit.slab(root, Vector3(0.7, 0.07, 0.06) if absf(ax.z) > 0.5 else Vector3(0.06, 0.07, 0.7), fc + ax * (edge + 0.02) + Vector3(0, -0.32, 0), mats.amber, 0.01, 0.0, false)
+		mark.name = "CacheHint"
+		var o := OmniLight3D.new()
+		o.light_color = Color(1.0, 0.66, 0.32)
+		o.light_energy = 0.55
+		o.omni_range = 5.0
+		o.position = (first.c as Vector3) + Vector3(0, 0.8, 0)
+		root.add_child(o)
+
+## the free fall under platform i before the next top below it (capped at 5 m): how deep its broken underside may hang
+static func _room_below(plats: Array, i: int) -> float:
+	var q: Dictionary = plats[i]
+	var c: Vector3 = q.c
+	var h: Vector2 = q.h
+	var room := 5.0
+	for j in plats.size():
+		if j == i:
+			continue
+		var o: Dictionary = plats[j]
+		var oc: Vector3 = o.c
+		var oh: Vector2 = o.h
+		if absf(oc.x - c.x) > h.x + oh.x + 0.6 or absf(oc.z - c.z) > h.y + oh.y + 0.6:
+			continue
+		if oc.y < c.y:
+			room = minf(room, c.y - oc.y - 0.6)
+		elif oc.y - float(o.get("thick", 1.6)) < c.y:
+			room = minf(room, 1.6)     # a column drum beside it
+	return maxf(room, 1.6)
+
+## a span of the old bridge: a paved deck over a stone body, the break hanging under it in shrinking, skewed courses down
+## to `room`, chunks snapped off its sides (below the top edge), and on a landing a carved rim with a glyph inlay
+static func _broken_span(root: Node3D, c: Vector3, h: Vector2, deck: Material, mats: Dictionary, rng: RandomNumberGenerator, room: float, landing: bool) -> void:
+	Kit.slab(root, Vector3(h.x * 2.0, 0.42, h.y * 2.0), c + Vector3(0, -0.21, 0), deck, 0.07)
+	Kit.slab(root, Vector3(h.x * 2.0 - 0.14, 1.2, h.y * 2.0 - 0.14), c + Vector3(0, -1.02, 0), mats.stone, 0.1)
+	# the break: each course narrower and skewed, down into the dark
+	var y := c.y - 1.6
+	var f := 0.92
+	var k := 0
+	while y > c.y - room and k < 4:
+		f -= rng.randf_range(0.12, 0.22)
+		var ch := rng.randf_range(0.8, 1.3)
+		var off := Vector3(rng.randf_range(-1.0, 1.0) * h.x * (1.0 - f) * 0.8, 0, rng.randf_range(-1.0, 1.0) * h.y * (1.0 - f) * 0.8)
+		var b := Kit.slab(root, Vector3(h.x * 2.0 * f, ch, h.y * 2.0 * f), Vector3(c.x, y - ch * 0.5, c.z) + off, mats.dark if k % 2 == 0 else mats.stone, 0.12)
+		b.rotation = Vector3(rng.randf_range(-0.07, 0.07), rng.randf_range(-0.16, 0.16), rng.randf_range(-0.07, 0.07))
+		y -= ch * 0.8
+		k += 1
+		if f < 0.35:
+			break
+	# snapped-off chunks on the sides, their tops a hand below the walking edge
+	for side in 4:
+		if rng.randf() > 0.65:
+			continue
+		var n := Vector3([1, -1, 0, 0][side], 0, [0, 0, 1, -1][side])
+		var e: float = h.x if side < 2 else h.y
+		var along: float = h.y if side < 2 else h.x
+		for m in rng.randi_range(1, 2):
+			var sz := Vector3(rng.randf_range(0.5, 0.9), rng.randf_range(0.6, 1.3), rng.randf_range(0.8, 1.6))
+			var lat := rng.randf_range(-along + 0.8, along - 0.8)
+			var pos := c + n * (e + 0.05) + Vector3(n.z, 0, n.x) * lat + Vector3(0, -0.25 - sz.y * 0.5 - rng.randf_range(0.0, 0.5), 0)
+			var b := Kit.slab(root, sz if side < 2 else Vector3(sz.z, sz.y, sz.x), pos, mats.stone, 0.08)
+			b.rotation = Vector3(rng.randf_range(-0.2, 0.2), rng.randf_range(-0.3, 0.3), rng.randf_range(-0.2, 0.2))
+	if landing:
+		# a raised carved rim inset round the deck, a glyph line in its edge (flush with the walking top)
+		for side in 4:
+			var n := Vector3([1, -1, 0, 0][side], 0, [0, 0, 1, -1][side])
+			var e: float = h.x if side < 2 else h.y
+			var along: float = h.y if side < 2 else h.x
+			var sz := Vector3(0.24, 0.05, along * 2.0 - 0.8) if side < 2 else Vector3(along * 2.0 - 0.8, 0.05, 0.24)
+			Kit.slab(root, sz, c + n * (e - 0.5) + Vector3(0, -0.02, 0), mats.cyan, 0.01, 0.0, false)
+
+## a broken column standing up out of the fall: fluted drum, a glyph band, a square cap you land on, a chip off one corner
+static func _column_top(root: Node3D, c: Vector3, h: Vector2, thick: float, mats: Dictionary, rng: RandomNumberGenerator) -> void:
+	var r := minf(h.x, h.y) * 0.86
+	var sh := MeshInstance3D.new()
+	sh.mesh = Kit.fluted(r, thick - 0.75)
+	sh.material_override = mats.stone
+	sh.position = Vector3(c.x, c.y - thick, c.z)
+	sh.rotation.y = rng.randf_range(0.0, TAU)
+	root.add_child(sh)
+	var collar := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = r * 1.05
+	cm.bottom_radius = r * 1.05
+	cm.height = 0.5
+	cm.radial_segments = 32
+	collar.mesh = cm
+	collar.material_override = mats.dark
+	collar.position = Vector3(c.x, c.y - rng.randf_range(2.2, 3.4), c.z)
+	root.add_child(collar)
+	var line := MeshInstance3D.new()
+	var lm := CylinderMesh.new()
+	lm.top_radius = r * 1.065
+	lm.bottom_radius = r * 1.065
+	lm.height = 0.07
+	lm.radial_segments = 32
+	lm.cap_top = false
+	lm.cap_bottom = false
+	line.mesh = lm
+	line.material_override = mats.cyan
+	line.position = collar.position
+	line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(line)
+	# the capital: a flared course and the square abacus on top (the walking top)
+	Kit.slab(root, Vector3(r * 2.1, 0.4, r * 2.1), c + Vector3(0, -0.6, 0), mats.dark, 0.08)
+	Kit.slab(root, Vector3(h.x * 2.0, 0.42, h.y * 2.0), c + Vector3(0, -0.21, 0), mats.stone, 0.08)
+	var cx := signf(rng.randf() - 0.5)
+	var cz := signf(rng.randf() - 0.5)
+	var chip := Kit.slab(root, Vector3(0.5, 0.35, 0.5), c + Vector3(cx * (h.x - 0.1), -0.5, cz * (h.y - 0.1)), mats.stone, 0.06)
+	chip.rotation = Vector3(0.35, 0.6, 0.25)
+
+## a column that fell across the gap: three drums end to end along the beam, the top of the drums the walking line,
+## snapped ends
+static func _fallen_column(root: Node3D, c: Vector3, h: Vector2, mats: Dictionary, rng: RandomNumberGenerator) -> void:
+	var on_x := h.x > h.y
+	var r := (h.y if on_x else h.x) * 1.05
+	var length := (h.x if on_x else h.y) * 2.0
+	var drum := length / 3.0
+	for k in 3:
+		var mi := MeshInstance3D.new()
+		mi.mesh = Kit.fluted(r, drum - 0.05)
+		mi.material_override = mats.dark if k == 1 else mats.stone
+		var s0 := -length * 0.5 + k * drum + 0.025
+		if on_x:
+			mi.rotation = Vector3(0, 0, -PI * 0.5)
+			mi.position = Vector3(c.x + s0, c.y - r, c.z)
+		else:
+			mi.rotation = Vector3(PI * 0.5, 0, 0)
+			mi.position = Vector3(c.x, c.y - r, c.z + s0)
+		mi.rotate_object_local(Vector3.UP, rng.randf_range(0.0, TAU))
+		root.add_child(mi)
+	for e in [-1.0, 1.0]:
+		var at := c + (Vector3(e * length * 0.5, -r * 1.1, 0) if on_x else Vector3(0, -r * 1.1, e * length * 0.5))
+		var b := Kit.slab(root, Vector3(r * 1.5, r * 1.2, r * 1.5), at, mats.stone, 0.06)
+		b.rotation = Vector3(rng.randf_range(-0.4, 0.4), rng.randf_range(0.0, 1.0), rng.randf_range(-0.4, 0.4))
+
+## the low wall across a vault slab: a broken parapet of three blocks and a coping, exactly the wall's box
+static func _parapet(root: Node3D, c: Vector3, size: Vector3, mats: Dictionary, rng: RandomNumberGenerator) -> void:
+	var across_x := size.x > size.z
+	var w := size.x if across_x else size.z
+	for k in 3:
+		var off := -w * 0.5 + w / 6.0 + k * w / 3.0
+		var bs := Vector3(w / 3.0 - 0.06, 0.84, size.z) if across_x else Vector3(size.x, 0.84, w / 3.0 - 0.06)
+		var b := Kit.slab(root, bs, c + (Vector3(off, 0.42, 0) if across_x else Vector3(0, 0.42, off)), mats.dark, 0.05)
+		b.rotation.y = rng.randf_range(-0.03, 0.03)
+	Kit.slab(root, Vector3(size.x + 0.1, 0.16, size.z + 0.1), c + Vector3(0, 0.92, 0), mats.stone, 0.04)
+
+## a checkpoint landing hangs from the roof on four chains (where nothing above is in the way)
+static func _landing_chains(root: Node3D, plats: Array, i: int, mats: Dictionary) -> void:
+	var q: Dictionary = plats[i]
+	var c: Vector3 = q.c
+	var h: Vector2 = q.h
+	for sx in [-1.0, 1.0]:
+		for sz in [-1.0, 1.0]:
+			var p := Vector3(c.x + sx * (h.x - 0.45), c.y, c.z + sz * (h.y - 0.45))
+			var clear := true
+			for j in plats.size():
+				var o: Dictionary = plats[j]
+				if j != i and (o.c as Vector3).y > c.y and absf(p.x - o.c.x) < o.h.x + 0.3 and absf(p.z - o.c.z) < o.h.y + 0.3:
+					clear = false
+			if not clear:
+				continue
+			Kit.slab(root, Vector3(0.36, 0.2, 0.36), p + Vector3(0, 0.1, 0), mats.dark, 0.04)
+			var links := int((27.0 - c.y - 0.25) / (0.55 * 0.92))
+			if links < 2:
+				continue
+			var ch := MeshInstance3D.new()
+			ch.mesh = _chain_mesh(links)
+			ch.material_override = mats.dark
+			ch.position = p + Vector3(0, 0.25, 0)
+			ch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			ch.name = "Chain"
+			root.add_child(ch)
+
+static var _chains := {}
+## a hanging chain `links` long as one mesh: alternate links turned a quarter, each a flat open frame
+static func _chain_mesh(links: int) -> ArrayMesh:
+	if _chains.has(links):
+		return _chains[links]
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var bar := BoxMesh.new()
+	var step := 0.55 * 0.92
+	for k in links:
+		var y := k * step
+		var turn := Basis(Vector3.UP, PI * 0.5 * (k % 2))
+		# two uprights and two ends make the open link
+		for part in [[Vector3(0.05, 0.55, 0.05), Vector3(-0.08, 0.275, 0)], [Vector3(0.05, 0.55, 0.05), Vector3(0.08, 0.275, 0)],
+				[Vector3(0.21, 0.05, 0.05), Vector3(0, 0.025, 0)], [Vector3(0.21, 0.05, 0.05), Vector3(0, 0.525, 0)]]:
+			bar.size = part[0]
+			st.append_from(bar, 0, Transform3D(turn, turn * (part[1] as Vector3) + Vector3(0, y, 0)))
+	st.generate_normals()
+	var m := st.commit()
+	_chains[links] = m
+	return m
+
+## one hall wall's architecture (`a`: the wall's angle round the hall): two giant arches with voussoirs over dark recesses,
+## stepped buttresses between and at the ends; all of it within 2 m of the wall, clear of the course
+static func _hall_wall(root: Node3D, a: float, half: float, mats: Dictionary, rng: RandomNumberGenerator) -> void:
+	var out := Vector3(sin(a), 0, cos(a))          # toward the wall
+	var t := Vector3(cos(a), 0, -sin(a))           # along it
+	var face := half + 0.2
+	for off in [-18.0, 18.0]:
+		var base: Vector3 = out * face + t * off
+		var span := 13.0
+		var spring := 10.0 + rng.randf_range(-2.0, 2.0)
+		# the recess: a dark panel set into the wall up to the arch's crown
+		var rec := Kit.slab(root, Vector3(span - 1.0, spring - PIT + span * 0.5, 0.5), base - out * 0.15 + Vector3(0, (PIT + spring + span * 0.5) * 0.5, 0), mats.deep, 0.04)
+		rec.rotation.y = a
+		# piers
+		for sgn in [-1.0, 1.0]:
+			var pier := Kit.slab(root, Vector3(1.8, spring - PIT, 1.6), base + t * sgn * (span * 0.5 + 0.4) - out * 0.6 + Vector3(0, (spring + PIT) * 0.5, 0), mats.stone, 0.1)
+			pier.rotation.y = a
+			var cap := Kit.slab(root, Vector3(2.3, 0.6, 2.0), base + t * sgn * (span * 0.5 + 0.4) - out * 0.7 + Vector3(0, spring + 0.3, 0), mats.dark, 0.08)
+			cap.rotation.y = a
+		# the arch: 13 voussoirs round a half circle, a glyph keystone
+		var rr := span * 0.5 + 0.4
+		for k in 13:
+			var th := PI * (k + 0.5) / 13.0
+			var p: Vector3 = base - out * 0.6 + t * cos(th) * rr + Vector3(0, spring + 0.6 + sin(th) * rr, 0)
+			var v := Kit.slab(root, Vector3(1.5, 1.15, 1.6), p, mats.dark if k == 6 else mats.stone, 0.06)
+			v.basis = Basis(t, Vector3.UP, out) * Basis(Vector3(0, 0, 1), th - PI * 0.5)
+	# buttresses: one at the middle, one near each corner, stepped back as they rise
+	for off in [0.0, -half + 3.5, half - 3.5]:
+		var foot: Vector3 = out * face + t * off
+		var depth := 2.0
+		var y0 := PIT
+		for step in 3:
+			var hgt: float = [34.0, 14.0, 10.0][step]
+			var b := Kit.slab(root, Vector3(2.6 - step * 0.4, hgt, depth), foot - out * depth * 0.5 + Vector3(0, y0 + hgt * 0.5, 0), mats.stone if step != 1 else mats.dark, 0.1)
+			b.rotation.y = a
+			y0 += hgt
+			depth -= 0.55
+		# a broken top
+		var top := Kit.slab(root, Vector3(1.6, 1.2, 0.9), foot - out * 0.45 + Vector3(0, y0 + 0.4, 0), mats.stone, 0.08)
+		top.rotation = Vector3(0.2, a + 0.3, 0.15)
+
+## the stub of the old bridge where it broke off the wall nearest `near`, at `near`'s height: a deck and its break
+static func _bridge_stub(root: Node3D, near: Vector3, half: float, plats: Array, mats: Dictionary, rng: RandomNumberGenerator) -> void:
+	var out := Vector3(signf(near.x), 0, 0) if absf(near.x) > absf(near.z) else Vector3(0, 0, signf(near.z))
+	var t := Vector3(out.z, 0, out.x)
+	var lat := near.dot(t)
+	var reach := 2.0
+	var c := out * (half - reach * 0.5) + t * lat + Vector3(0, near.y, 0)
+	var size := Vector3(absf(t.x) * 6.0 + absf(out.x) * reach, 0, absf(t.z) * 6.0 + absf(out.z) * reach)
+	var h := Vector2(size.x * 0.5, size.z * 0.5)
+	for q in plats:
+		if absf((q.c as Vector3).x - c.x) < q.h.x + h.x + 0.4 and absf((q.c as Vector3).z - c.z) < q.h.y + h.y + 0.4 and absf((q.c as Vector3).y - c.y) < 3.0:
+			return     # the course runs close here: no stub
+	_broken_span(root, c, h, mats.pave, mats, rng, 4.0, false)
 
 ## a hidden side path: 2-4 steps off `from`, sideways and down (out of the main line's sight), ending in a cache (the
 ## first two) or a dead end. Its steps are kept short enough to climb back up the way you came.
@@ -1776,8 +2076,8 @@ static func environment(world: Node3D, e: Dictionary) -> WorldEnvironment:
 	env.fog_density = e.fog_d
 	env.fog_sun_scatter = 0.55        # the haze lights up gold looking toward the sun
 	env.fog_aerial_perspective = 0.35
-	env.fog_height = 1.0              # a denser bank over the floor and the sand
-	env.fog_height_density = 0.025
+	env.fog_height = float(e.get("fog_h", 1.0))              # a denser bank over the floor and the sand
+	env.fog_height_density = float(e.get("fog_hd", 0.025))   # (a traversal course: the fall drowned in it)
 	env.glow_enabled = true
 	env.glow_intensity = 1.1
 	env.glow_strength = 1.05
