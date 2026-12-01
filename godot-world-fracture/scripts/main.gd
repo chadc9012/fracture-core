@@ -91,14 +91,14 @@ func _ready() -> void:
 	_dock.add_theme_constant_override("v_separation", 6)
 	_dock.custom_minimum_size = Vector2(460, 0)
 	_dock_panel.add_child(_dock)
-	var menu_b := Data.button("☰ MENU", true)
+	# the DIRECTOR (front/director.gd, owner Dec 1: "function more like destiny menus"): the one place to pick what to
+	# play — destinations, playlists, story, character, system. The old ☰ MENU dock below stays built for the shot hooks
+	# but is never shown.
+	var menu_b := Data.button("◆ DIRECTOR", true)
 	menu_b.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	menu_b.position = Vector2(20, -70)
-	menu_b.custom_minimum_size = Vector2(130, 52)
-	menu_b.pressed.connect(func():
-		_dock_panel.visible = not _dock_panel.visible
-		_dock_panel.reset_size()
-		_dock_panel.position = Vector2(20, size.y - 82.0 - _dock_panel.size.y))
+	menu_b.custom_minimum_size = Vector2(170, 52)
+	menu_b.pressed.connect(_open_director)
 	# the garage (scripts/garage): a button over the globe
 	var gb := Data.button("GARAGE", true)
 	gb.custom_minimum_size = Vector2(0, 48)
@@ -471,6 +471,9 @@ func _title_action(action: String) -> void:
 			_open_modes()
 		"globe":
 			_close_title()
+		"director":
+			_close_title()
+			_open_director()
 		"settings":
 			_open_settings()
 		"operator":
@@ -478,6 +481,74 @@ func _title_action(action: String) -> void:
 		"cloud":
 			_close_title()
 			_back_to_title = true
+			_open_cloud()
+
+## the DIRECTOR (front/director.gd): opened from the globe's ◆ DIRECTOR and the title; LAUNCH runs the activity here
+var director: Control
+func _open_director() -> void:
+	if director:
+		return
+	director = load("res://scripts/front/director.gd").new()
+	director.closed.connect(_close_director)
+	director.launch.connect(_director_launch)
+	_overlays.add_child(director)
+
+func _close_director() -> void:
+	if director:
+		director.queue_free()
+		director = null
+
+func _director_launch(action: String, arg: String) -> void:
+	_close_director()
+	match action:
+		"patrol":
+			_fast_travel(arg, "")
+		"street":
+			_open_street()
+		"garage":
+			_open_garage()
+		"drive":
+			_open_drive()
+		"story":
+			# the main story leaves from the crash-site transport on the avenue, as it does on foot; Mission 1 first
+			if not Mission01.done_before():
+				_open_mission()
+			else:
+				_open_street(true, "nexus", true)
+				await get_tree().process_frame
+				await get_tree().process_frame
+				_street_door("descent")
+		"descent":
+			_open_descent()
+		"side":
+			_open_side_board()
+		"journal":
+			_open_journal()
+		"strike":
+			_open_boss()
+		"crucible", "royale":
+			_open_modes()
+			if modes:
+				modes.open_mode("pvp")
+		"raid":
+			_open_modes()
+			if modes:
+				modes.open_mode("raids")
+		"race":
+			_open_race()
+		"skyways":
+			_open_skyways()
+		"character":
+			load("res://scripts/front/character_menu.gd").open(get_tree())
+		"profile":
+			_open_profile()
+		"operator":
+			_open_creator()
+		"life":
+			_open_life()
+		"settings":
+			_open_settings()
+		"cloud":
 			_open_cloud()
 
 func _open_settings() -> void:

@@ -86,6 +86,7 @@ func _ready() -> void:
 				open_goals += 1
 		box.add_child(_button("OPERATOR · %s · %d GOAL%s TODAY" % [Progression.line(p), open_goals, "" if open_goals == 1 else "S"], "operator", Color(0.95, 0.85, 0.4)))
 		box.add_child(_button("GAME MODES · PVP · RAIDS · RACES", "modes", Color(1.0, 0.45, 0.75)))
+		box.add_child(_button("◆ DIRECTOR", "director", Color(0.96, 0.82, 0.4)))
 		box.add_child(_button("WORLD MAP", "globe", Color(0.85, 0.9, 1.0)))
 		box.add_child(_button("NEW OPERATOR", "new", Color(0.8, 0.8, 0.85)))
 	else:
