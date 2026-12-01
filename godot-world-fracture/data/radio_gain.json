@@ -44,5 +44,18 @@
  "res://audio/radio/kinggg-dream-write-your-own-name.mp3": -3.7,
  "res://audio/radio/neon-frequency-after-hours.ogg": 1.1,
  "res://audio/radio/neon-frequency-vocal-mix.ogg": 2.8,
+ "res://audio/radio/pirate/contraband-1.ogg": -1.1,
+ "res://audio/radio/pirate/contraband-2.ogg": -0.7,
+ "res://audio/radio/pirate/exotic-1.ogg": -0.6,
+ "res://audio/radio/pirate/exotic-2.ogg": -0.8,
+ "res://audio/radio/pirate/hot-1.ogg": -0.6,
+ "res://audio/radio/pirate/hot-2.ogg": -0.6,
+ "res://audio/radio/pirate/ident.ogg": -0.8,
+ "res://audio/radio/pirate/race-1.ogg": -0.6,
+ "res://audio/radio/pirate/race-2.ogg": -0.7,
+ "res://audio/radio/pirate/skate-1.ogg": -0.5,
+ "res://audio/radio/pirate/skate-2.ogg": -0.9,
+ "res://audio/radio/pirate/street-1.ogg": -0.7,
+ "res://audio/radio/pirate/street-2.ogg": -1.0,
  "res://audio/radio/rust-riot-vocal-mix.ogg": 2.3
 }

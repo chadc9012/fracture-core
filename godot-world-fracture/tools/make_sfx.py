@@ -304,6 +304,7 @@ SOUNDS = {
     "nitro": lambda: finish(mix(1.2, (0, bp(noise(1.2), 1200, 9000) * env(1.2, 0.05, 0.5), 1.0), (0, lp(noise(1.2), 600) * env(1.2, 0.15, 0.6), 0.8)), peak=0.8, drive=1.3),
     # police pursuit (Nov 11, street racing life): the siren loop on the units' approach
     "siren": lambda: seamless(finish(siren(), peak=0.45, drive=1.1)),
+    "alarm": lambda: finish(alarm(), peak=0.6, drive=1.4),
     # parked cars (Nov 11, "some should be locked from owner"): a locked car's alarm when its door is tried, the chirp
     # when a car's locks open
     # a burning car (fx/burnt.gd, Nov 15): low roar under crackles and pops, made to loop
@@ -324,6 +325,25 @@ SOUNDS = {
     "kill_confirm": lambda: finish(kill_confirm(), peak=0.75, drive=1.3),
     "debris": lambda: finish(mix(0.9, (0, lp(noise(0.9), 1800) * env(0.9, 0.004, 0.35), 1.0), (0, hit(0.2), 0.8), (0.08, lp(noise(0.5), 900) * env(0.5, 0.01, 0.2), 0.6), (0.21, bp(noise(0.3), 300, 2500) * env(0.3, 0.002, 0.08), 0.5)), peak=0.85, drive=1.4),
 }
+
+
+def alarm(d=1.6):
+    """a base klaxon (patrol.gd, ops_layer.gd): two hard square-ish blasts, a low growl under each, with room ring"""
+    tt = t(d)
+    x = np.zeros_like(tt)
+    for s0 in (0.0, 0.8):
+        m = (tt >= s0) & (tt < s0 + 0.62)
+        u = tt[m] - s0
+        f = 420 + 40 * np.minimum(u / 0.08, 1.0)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        tone = np.tanh(3.0 * np.sin(ph)) + 0.35 * np.tanh(3.0 * np.sin(ph * 0.5))
+        x[m] = tone * np.clip(u / 0.01, 0, 1) * np.clip((0.62 - u) / 0.04, 0, 1)
+    x = bp(x, 180, 3500)
+    # the hangar's slapback
+    echo = np.zeros_like(x)
+    k = int(0.11 * SR)
+    echo[k:] = x[:-k] * 0.35
+    return x + lp(echo, 1800)
 
 
 def siren(d=2.0):
@@ -430,14 +450,21 @@ def seam_existing():
         print("seamless", n)
 
 
+## cues tools/make_recorded_sfx.py builds from CC0 recordings: a plain run here leaves them alone (name one to rebuild
+## its synth version on purpose)
+RECORDED = ["explosion", "explosion_2", "explosion_3", "explosion_big", "car_explode", "tyre_skid", "tyre_roll"]
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["--seam"]:
         seam_existing()
         sys.exit(0)
-    names = sys.argv[1:] or list(SOUNDS)
+    names = sys.argv[1:] or [n for n in SOUNDS if n not in RECORDED]
     for n in names:
         write(n, SOUNDS[n]())
         print("sfx", n)
+        if n in VARIANTS and not sys.argv[1:] and n in RECORDED:
+            continue
         if n in VARIANTS:
             for k in (2, 3):
                 rng = np.random.default_rng(7 + k * 101 + len(n))

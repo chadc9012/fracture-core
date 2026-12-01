@@ -2882,6 +2882,7 @@ func close_shop() -> void:
 const CelPost := preload("res://scripts/vfx/cel_post.gd")
 const LookPost := preload("res://scripts/vfx/look_post.gd")   # the phone look: depth AO + grade (Dec 1)
 var cel: MeshInstance3D
+var _skid := 0.0     # the tyres' squeal, eased (the sound pass)
 var look: MeshInstance3D
 var cel_forced := false
 var skate: Node = null      # racing/skate_race.gd, on the sidewalks
@@ -3020,6 +3021,10 @@ func enter_car(c: Node3D) -> void:
 		controls.toast("Driving " + _car_name(c) + " · hold BRAKE to stop, EXIT to get out")
 	Sound.sfx("click", -6.0)
 	Sound.loop("engine", "hover" if bool(perf.get("hover", false)) else "engine", -9.0, 0.5 if Handling.kind_of(id) == "TANK" else 0.8)
+	# the tyres (Dec 1, the sound pass): road roar with speed, a squeal when the car slides; a hover car has neither
+	if not bool(perf.get("hover", false)):
+		Sound.loop("tyres", "tyre_roll", -60.0, 0.6)
+		Sound.loop("skid", "tyre_skid", -60.0, 1.0)
 	var saved := String(Settings.get_value("radio"))
 	if saved != "" and Radio.station_def(saved).size() > 0:
 		Sound.radio_on(saved)
@@ -3060,6 +3065,8 @@ func exit_car() -> void:
 	controls.set_mode("foot")
 	controls.prompt("")
 	Sound.loop_stop("engine")
+	Sound.loop_stop("tyres")
+	Sound.loop_stop("skid")
 	Sound.radio_off()
 	_radio_button.visible = false
 
@@ -3103,6 +3110,8 @@ func sound_off() -> void:
 	Sound.loop_stop("traffic")
 	_traffic_on = false
 	Sound.loop_stop("engine")
+	Sound.loop_stop("tyres")
+	Sound.loop_stop("skid")
 	Sound.radio_off()
 
 func _exit_tree() -> void:
@@ -3190,6 +3199,12 @@ func _drive(dt: float) -> void:
 	var top: float = maxf(float(car.profile.get("max_speed", 28.0)), 1.0)
 	var k := clampf(absf(car.speed) / top, 0.0, 1.0)
 	Sound.loop_set("engine", (0.5 if Handling.kind_of(String(c.get_meta("vehicle", ""))) == "TANK" else 0.8) + k * 1.1, -12.0 + k * 6.0)
+	var sp := absf(car.speed)
+	var roll := clampf(sp / 40.0, 0.0, 1.0)
+	Sound.loop_set("tyres", 0.6 + roll * 0.8, -60.0 if sp < 0.5 else -28.0 + roll * 16.0)
+	var skid := smoothstep(0.15, 0.55, car.slip_angle()) * clampf((sp - 4.0) / 10.0, 0.0, 1.0)
+	_skid = move_toward(_skid, skid, dt * 6.0)       # eased, so a twitch of the wheel doesn't chirp
+	Sound.loop_set("skid", 0.9 + _skid * 0.2, -60.0 if _skid < 0.02 else lerpf(-24.0, -5.0, _skid))
 	_radio_button.text = Sound.radio_line()
 
 
