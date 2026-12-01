@@ -262,7 +262,7 @@ static func palace(v) -> void:
 ## a dark hall of lit cabinets in rows, a claw machine, an air-hockey table and a prize counter
 static func arcade(v) -> void:
 	var r := Rect2(-12, -26, 24, 26)
-	v.environment(Color(0.35, 0.3, 0.55), 0.5, Color(0.02, 0.02, 0.04), true)
+	v.environment(Color(0.55, 0.45, 0.8), 1.3, Color(0.02, 0.02, 0.04), true)
 	v.shell(r, 5.0, v.mat(Color(0.07, 0.07, 0.12), 0.7, 0.2), v.mat(Color(0.08, 0.08, 0.16), 0.8), v.mat(Color(0.03, 0.03, 0.06), 0.9))
 	v.sign("REEF ARCADE", Vector3(0, 4.0, -0.2), PI, Color(1.0, 0.3, 0.8), 80)
 	var hues := [0.0, 0.12, 0.3, 0.5, 0.62, 0.78]
@@ -306,7 +306,9 @@ static func arcade(v) -> void:
 	v.spot("prizes", "PRIZE COUNTER", Vector3(0, 0, -21.4))
 	v.light(Vector3(-6, 4.2, -8), Color(1.0, 0.3, 0.8), 1.4, 12.0)
 	v.light(Vector3(6, 4.2, -14), Color(0.3, 0.9, 1.0), 1.4, 12.0)
-	v.light(Vector3(0, 4.2, -20), Color(1.0, 0.85, 0.5), 1.0, 10.0)
+	v.light(Vector3(0, 4.2, -20), Color(1.0, 0.85, 0.5), 1.2, 12.0)
+	v.light(Vector3(-6, 4.2, -18), Color(0.6, 0.4, 1.0), 1.6, 12.0)
+	v.light(Vector3(6, 4.2, -5), Color(1.0, 0.4, 0.9), 1.6, 12.0)
 	v.people([[Vector3(-1.5, 0, -8.6), 0.0], [Vector3(4.5, 0, -14.4), PI], [Vector3(-3.0, 0, -15.6), 0.0], [Vector3(9.0, 0, -9.0), -PI * 0.5]], 43)
 
 # --------------------------------------------------------------------------------------------- what ENTER does
