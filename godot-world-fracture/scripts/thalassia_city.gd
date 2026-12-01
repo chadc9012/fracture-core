@@ -2,7 +2,7 @@ extends RefCounted
 ## Thalassia, the underwater city, built inside its dome from the exported places (maps/thalassia.json pois): each district
 ## is dressed after its own blurb from the web game (Royal Palace "golden spires under the sea", Central Plaza "fountains of
 ## light", Market "stalls under glass domes", Garden "kelp and flower terraces", Entertainment "Siren nightclub, Poseidon's
-## Play casino and the Pearl", Research "labs at the edge of the Abyssal Gate", Aqua Farms "kelp rows and fish pens", Arcadia
+## Play casino and the Pearl" (no casino here by the owner's order of Dec 1), Research "labs at the edge of the Abyssal Gate", Aqua Farms "kelp rows and fish pens", Arcadia
 ## Mall "shops under a jellyfish chandelier", Nexus Port "submarines and transit to the surface"), plus the Residential
 ## District from the map's area names and a seabed of rock and kelp outside the glass.
 ##
@@ -22,6 +22,7 @@ var _deck_r := 0.0
 var _deck_y := -INF
 ## what thalassia_streets.gd built (counts), for the tests
 var streets: RefCounted
+var venues: RefCounted
 
 func build(root: Node3D, m: Dictionary, loc: Callable, h: Callable) -> void:
 	_root = root
@@ -65,6 +66,12 @@ func build(root: Node3D, m: Dictionary, loc: Callable, h: Callable) -> void:
 	match Phone.tier():
 		"low": budget = 0.4
 		"medium": budget = 0.7
+	var Venues := preload("res://scripts/thalassia_venues.gd")
+	var sites: Dictionary = Venues.sites(dome)
+	for k in sites:
+		spots[k] = sites[k]
+	venues = Venues.new()
+	venues.build(root, spots, dome, dome_r, _deck_y)
 	streets = preload("res://scripts/thalassia_streets.gd").new()
 	streets.build(root, spots, dome, dome_r, _deck_y, budget)
 	_flush()
@@ -276,9 +283,8 @@ func _entertainment(at: Vector2) -> void:
 	var pink := _mat("neon_pink", Color("#ff3fb4"), 3.5)
 	var cyan := _mat("neon_cyan", Color("#38e8ff"), 3.5)
 	var gold := _mat("neon_gold", Color("#ffcf5a"), 3.0)
-	# Siren nightclub, Poseidon's Play casino, the Pearl
+	# Siren nightclub and the Pearl (no casino: the amusement park, cinema and theatre are thalassia_venues.gd)
 	_tower(at + Vector2(-6, -3), 4.0, 22.0, body, pink)
-	_tower(at + Vector2(5, -6), 5.0, 16.0, body, cyan)
 	var pearl := at + Vector2(3, 7)
 	_put(_sphere(5.0, false, 32), Vector3(pearl.x, y_of(pearl) + 6.0, pearl.y), _mat("pearl", Color("#f4ecff"), 1.6, 0.6, 0.15))
 	_put(_cyl(4.5, 5.5, 1.2, 32), Vector3(pearl.x, y_of(pearl) + 0.6, pearl.y), gold)

@@ -67,6 +67,15 @@ func build(root: Node3D, spots: Dictionary, centre: Vector2, radius: float, deck
 		var d := (p - centre).length()
 		if d < 20.0 or d > radius - 8.0:
 			continue
+		# a spot with another further out along the same bearing shares that one's avenue
+		var shared := false
+		for o in spots:
+			var q: Vector2 = spots[o]
+			var qd := (q - centre).length()
+			if o != id and qd > d and qd <= radius - 8.0 and absf(angle_difference((p - centre).angle(), (q - centre).angle())) < deg_to_rad(10.0):
+				shared = true
+		if shared:
+			continue
 		avenues += 1
 		_avenue(centre, p, d)
 		walkers += _walkers(centre, p, d, budget)
@@ -121,7 +130,7 @@ func _walkers(c: Vector2, p: Vector2, d: float, budget: float) -> int:
 ## people standing about in each district, a few metres round its spot (the plaza's ring clear of the fountain basin)
 func _stand(spots: Dictionary, centre: Vector2, radius: float, budget: float) -> void:
 	var want := {"th-central-plaza": 12, "th-market": 14, "th-entertainment": 12, "th-arcadia": 8, "th-port": 6,
-		"th-royal-palace": 6, "th-garden": 6, "th-aqua-farms": 4, "th-research": 4}
+		"th-royal-palace": 6, "th-park": 22, "th-cinema": 10, "th-theatre": 10, "th-garden": 6, "th-aqua-farms": 4, "th-research": 4}
 	var list: Array = []
 	for id in want:
 		if not spots.has(id):

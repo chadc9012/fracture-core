@@ -48,6 +48,9 @@ func _init() -> void:
 	var sc: Dictionary = city.streets.counts
 	for k in ["avenues", "walkers", "standing", "lamps", "benches"]:
 		check(int(sc.get(k, 0)) > 0, "streets: %s (%d)" % [k, int(sc.get(k, 0))])
-	check(root4.get_child_count() < 120, "streets: %d nodes under the city" % root4.get_child_count())
+	for k in ["park_rides", "cinema", "theatre", "mall", "palace"]:
+		check(int(city.venues.counts.get(k, 0)) > 0, "venues: %s" % k)
+	check(city.venues.sites(Vector2.ZERO).size() == 3, "venues: three new sites, no casino")
+	check(root4.get_child_count() < 160, "streets: %d nodes under the city" % root4.get_child_count())
 	print("reef test: %d failed" % failed)
 	quit(1 if failed > 0 else 0)
