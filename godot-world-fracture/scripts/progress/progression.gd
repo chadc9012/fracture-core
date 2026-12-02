@@ -31,6 +31,9 @@ const GOALS := [
 	{ "id": "drive", "label": "Drive 2 km in Nexus City", "kind": "drive_m", "target": 2000, "nex": 200, "xp": 100 },
 	{ "id": "shop", "label": "Buy something at the Galleria", "kind": "shop", "target": 1, "nex": 150, "xp": 80 },
 	{ "id": "headshots", "label": "Land 8 headshots", "kind": "headshot", "target": 8, "nex": 350, "xp": 200 },
+	{ "id": "ride", "label": "Ride a Tidewater Park ride", "kind": "ride", "target": 1, "nex": 200, "xp": 100 },
+	{ "id": "wares", "label": "Buy from 3 shop counters", "kind": "wares", "target": 3, "nex": 250, "xp": 120 },
+	{ "id": "keepsake", "label": "Keep a souvenir from a shop", "kind": "keepsake", "target": 1, "nex": 200, "xp": 100 },
 ]
 
 static func total_for_level(level: int) -> int:

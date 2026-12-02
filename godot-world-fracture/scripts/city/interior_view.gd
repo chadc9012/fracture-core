@@ -12,6 +12,7 @@ const StaticBatch := preload("res://scripts/static_batch.gd")
 const Player := preload("res://scripts/player/operator_player.gd")
 const TouchControls := preload("res://scripts/player/touch_controls.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
+const Progression := preload("res://scripts/progress/progression.gd")
 const OutfitLook := preload("res://scripts/gear/outfit_look.gd")
 const Crowd := preload("res://scripts/city/crowd.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
@@ -168,6 +169,15 @@ func pay(nex: int, what: String) -> bool:
 	Gear.profile_save(profile)
 	Sound.sfx("confirm", -6.0)
 	return true
+
+## a counter the daily goals count (ride / wares / keepsake): pays any goal it completes into the profile and returns the
+## toast lines to add to the purchase's own, "" when none
+func goal(kind: String, n := 1) -> String:
+	var out := ""
+	for g in Progression.event(profile, kind, n):
+		out += "\n" + Progression.toast_line(g)
+	Gear.profile_save(profile)
+	return out
 
 # --------------------------------------------------------------------------------------------- the builders' kit
 var _mats := {}

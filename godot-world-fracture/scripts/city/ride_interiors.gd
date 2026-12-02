@@ -197,5 +197,5 @@ static func use(v, id: String) -> bool:
 	elif v.pay(int(RIDES[k].fare), "a ride ticket"):
 		v.data["t"] = 0.0
 		v.data["said_top"] = false
-		v.controls.toast(String(RIDES[k].start))
+		v.controls.toast(String(RIDES[k].start) + String(v.goal("ride")))
 	return true

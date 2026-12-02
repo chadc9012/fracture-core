@@ -293,5 +293,8 @@ static func use(v, id: String) -> bool:
 			var n: int = Gear.add_keepsake(gear, id, String(w[0]).capitalize(), String(w[2]), title_of(String(v.kind)).capitalize())
 			Gear.save(gear)
 			kept = " Kept on your KEEPSAKES shelf" + (" (x%d)." % n if n > 1 else ".")
-		v.controls.toast("%s — %d Nex. %s%s" % [w[0], int(w[1]), w[2], kept])
+		var goals: String = v.goal("wares")
+		if kept != "":
+			goals += v.goal("keepsake")
+		v.controls.toast("%s — %d Nex. %s%s%s" % [w[0], int(w[1]), w[2], kept, goals])
 	return true
