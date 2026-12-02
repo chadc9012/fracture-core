@@ -198,7 +198,9 @@ static func _family(s: Node, f: Dictionary, pos: Vector3, side: float) -> void:
 		if ResourceLoader.exists(Catalog.model_path(model)):
 			shown += 1
 			var side_x := 0.75 * (1.0 if shown % 2 == 1 else -1.0) * float((shown + 1) / 2)
-			_person(h, { "frame": "nyx", "body": "female" if model == "child-girl" else "male", "model": model }, Vector3(side_x, 0, -0.4))
+			var kid := _person(h, { "frame": "nyx", "body": "female" if model == "child-girl" else "male", "model": model }, Vector3(side_x, 0, -0.4))
+			# the Meshy rig stood them at 1.7 m like the grown-ups: a child of eight or nine is nearer 1.3
+			kid.scale = Vector3.ONE * 0.76
 	if not kids.is_empty():
 		line += " · " + ", ".join(PackedStringArray(kids.map(func(k): return String(k.name))))
 	_label(h, "♥ " + line, 2.35, Color(1.0, 0.72, 0.8), 40)
