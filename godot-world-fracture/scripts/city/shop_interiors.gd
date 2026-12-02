@@ -86,7 +86,7 @@ static func _counter(v, id: String, at: Vector3, col: Color, width := 4.0) -> vo
 static func _bazaar(v) -> void:
 	var r := Rect2(-12, -26, 24, 26)
 	v.environment(Color(1.0, 0.8, 0.6), 0.9, Color(0.04, 0.05, 0.07), true)
-	v.shell(r, 5.0, v.mat(Color(0.28, 0.24, 0.2), 0.85), v.mat(Color(0.3, 0.42, 0.46), 0.8), v.mat(Color(0.12, 0.16, 0.2), 0.9))
+	v.shell(r, 5.0, Materials.pbr("wood_planks_dirt", Color(0.9, 0.8, 0.7), 2.5) if Materials.has("wood_planks_dirt") else v.mat(Color(0.28, 0.24, 0.2), 0.85), Materials.pbr("plastered_wall_04", Color(0.7, 0.95, 1.0), 3.0) if Materials.has("plastered_wall_04") else v.mat(Color(0.3, 0.42, 0.46), 0.8), v.mat(Color(0.12, 0.16, 0.2), 0.9))
 	v.sign("SUNKEN MARKET", Vector3(0, 4.0, -0.2), PI, Color(1.0, 0.8, 0.4), 80)
 	var cols := [Color(1.0, 0.5, 0.35), Color(1.0, 0.82, 0.4), Color(0.4, 0.9, 0.7), Color(0.95, 0.4, 0.55)]
 	_counter(v, "kelp", Vector3(-7.0, 0, -8.0), cols[0])
@@ -106,7 +106,7 @@ static func _bazaar(v) -> void:
 static func _conservatory(v) -> void:
 	var r := Rect2(-12, -24, 24, 24)
 	v.environment(Color(0.5, 0.8, 0.65), 0.7, Color(0.02, 0.1, 0.12), true)
-	v.shell(r, 6.0, v.mat(Color(0.35, 0.4, 0.35), 0.8), v.mat(Color(0.5, 0.75, 0.7), 0.5), v.glass(Color(0.6, 0.95, 1.0, 0.35)))
+	v.shell(r, 6.0, Materials.pbr("floor_tiles_06", Color(0.8, 1.0, 0.85), 2.0) if Materials.has("floor_tiles_06") else v.mat(Color(0.35, 0.4, 0.35), 0.8), Materials.pbr("plastered_wall_04", Color(0.7, 1.0, 0.9), 3.0) if Materials.has("plastered_wall_04") else v.mat(Color(0.5, 0.75, 0.7), 0.5), v.glass(Color(0.6, 0.95, 1.0, 0.35)))
 	v.sign("CORAL GARDEN", Vector3(0, 4.4, -0.2), PI, Color(0.5, 1.0, 0.7), 80)
 	var green = v.mat(Color(0.15, 0.5, 0.25), 0.7)
 	for k in 14:
@@ -129,7 +129,7 @@ static func _conservatory(v) -> void:
 static func _lab(v) -> void:
 	var r := Rect2(-12, -24, 24, 24)
 	v.environment(Color(0.6, 0.75, 0.85), 0.55, Color(0.02, 0.04, 0.08), true)
-	v.shell(r, 4.6, v.mat(Color(0.55, 0.6, 0.64), 0.4), v.mat(Color(0.6, 0.66, 0.7), 0.5), v.mat(Color(0.6, 0.64, 0.68), 0.6))
+	v.shell(r, 4.6, Materials.pbr("concrete_floor_worn_001", Color(1.1, 1.2, 1.3), 3.0) if Materials.has("concrete_floor_worn_001") else v.mat(Color(0.55, 0.6, 0.64), 0.4), Materials.pbr("factory_wall", Color(1.2, 1.3, 1.4), 3.0) if Materials.has("factory_wall") else v.mat(Color(0.6, 0.66, 0.7), 0.5), v.mat(Color(0.6, 0.64, 0.68), 0.6))
 	v.sign("RESEARCH RING", Vector3(0, 3.8, -0.2), PI, Color(0.5, 0.9, 1.0), 80)
 	var steel = v.mat(Color(0.5, 0.56, 0.6), 0.4, 0.5)
 	for k in 6:
@@ -152,7 +152,7 @@ static func _lab(v) -> void:
 static func _farm(v) -> void:
 	var r := Rect2(-12, -26, 24, 26)
 	v.environment(Color(0.55, 0.75, 0.7), 0.8, Color(0.02, 0.06, 0.08), true)
-	v.shell(r, 5.0, v.mat(Color(0.3, 0.32, 0.28), 0.9), v.mat(Color(0.35, 0.5, 0.5), 0.8), v.mat(Color(0.15, 0.2, 0.2), 0.9))
+	v.shell(r, 5.0, Materials.pbr("dirty_concrete", Color(0.8, 0.9, 0.8), 3.0) if Materials.has("dirty_concrete") else v.mat(Color(0.3, 0.32, 0.28), 0.9), Materials.pbr("concrete_wall_008", Color(0.7, 1.0, 1.0), 3.0) if Materials.has("concrete_wall_008") else v.mat(Color(0.35, 0.5, 0.5), 0.8), v.mat(Color(0.15, 0.2, 0.2), 0.9))
 	v.sign("AQUA FARMS", Vector3(0, 4.0, -0.2), PI, Color(0.6, 1.0, 0.6), 80)
 	# long tanks of kelp and oysters, in rows, lit from beneath
 	for row in 3:
@@ -173,7 +173,7 @@ static func _farm(v) -> void:
 static func _harbour(v) -> void:
 	var r := Rect2(-12, -26, 24, 26)
 	v.environment(Color(0.55, 0.65, 0.8), 0.65, Color(0.02, 0.04, 0.07), true)
-	v.shell(r, 5.5, v.mat(Color(0.34, 0.38, 0.42), 0.6, 0.2), v.mat(Color(0.4, 0.5, 0.58), 0.6), v.mat(Color(0.18, 0.22, 0.26), 0.8))
+	v.shell(r, 5.5, Materials.pbr("concrete_floor_worn_001", Color(0.8, 0.95, 1.1), 3.0) if Materials.has("concrete_floor_worn_001") else v.mat(Color(0.34, 0.38, 0.42), 0.6, 0.2), Materials.pbr("metal_plate_02", Color(0.8, 0.95, 1.1), 2.5) if Materials.has("metal_plate_02") else v.mat(Color(0.4, 0.5, 0.58), 0.6), v.mat(Color(0.18, 0.22, 0.26), 0.8))
 	v.sign("PORT TERMINAL", Vector3(0, 4.4, -0.2), PI, Color(1.0, 0.82, 0.4), 80)
 	# departures board
 	v.box(Vector3(8.0, 2.4, 0.2), Vector3(0, 3.0, -25.6), v.mat(Color(0.05, 0.07, 0.1), 0.5), false)

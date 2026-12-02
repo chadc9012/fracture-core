@@ -4,6 +4,14 @@ extends RefCounted
 ## interior_view.gd with its kit (shell, box, cyl, light, sign, spot, people, staff) the way interiors.gd's buildings are, and
 ## `use` answers ENTER at their spots. Every name is original; nothing here is a casino (owner, Dec 1: "No casino").
 
+const Materials := preload("res://scripts/city/materials.gd")
+
+## a Poly Haven surface in a tint, or the flat colour where the build lacks the set (Materials.pbr; textures/pbr/)
+static func _surf(v, set: String, tint: Color, tile: float, flat_c: Color, rough := 0.9, metal := -1.0) -> Material:
+	if Materials.has(set):
+		return Materials.pbr(set, tint, tile, 1.0, metal)
+	return v.mat(flat_c, rough)
+
 const SCREEN_SHADER := """
 shader_type spatial;
 render_mode unshaded, cull_back;
@@ -79,8 +87,8 @@ static func _chandelier(v, at: Vector3, r: float, c: Color) -> void:
 static func cinema(v) -> void:
 	var r := Rect2(-14, -38, 28, 38)
 	v.environment(Color(0.55, 0.5, 0.75), 0.55)
-	var carpet = v.mat(Color(0.2, 0.06, 0.2), 0.95)
-	var wall = v.mat(Color(0.1, 0.09, 0.16), 0.9)
+	var carpet = _surf(v, "velour_velvet", Color(0.5, 0.15, 0.5), 1.2, Color(0.2, 0.06, 0.2), 0.95)
+	var wall = _surf(v, "plastered_wall_04", Color(0.22, 0.2, 0.34), 3.0, Color(0.1, 0.09, 0.16))
 	v.shell(r, 8.0, carpet, wall, v.mat(Color(0.04, 0.04, 0.07), 0.95))
 	# the partition between lobby and hall, with an 8 m opening
 	v.box(Vector3(10.0, 8.0, 0.3), Vector3(-9.0, 4.0, -10.0), wall)
@@ -140,7 +148,7 @@ static func theatre(v) -> void:
 	v.environment(Color(0.75, 0.55, 0.45), 0.55)
 	var ivory = v.mat(Color(0.82, 0.76, 0.62), 0.6)
 	var gold = v.mat(GOLD, 0.3, 0.9)
-	v.shell(r, 15.0, v.mat(Color(0.35, 0.08, 0.12), 0.85), v.mat(Color(0.5, 0.18, 0.18), 0.85), v.mat(Color(0.18, 0.1, 0.1), 0.9))
+	v.shell(r, 15.0, _surf(v, "velour_velvet", Color(0.8, 0.2, 0.3), 1.4, Color(0.35, 0.08, 0.12), 0.85), _surf(v, "plastered_wall_04", Color(0.95, 0.45, 0.45), 3.0, Color(0.5, 0.18, 0.18), 0.85), v.mat(Color(0.18, 0.1, 0.1), 0.9))
 	# the foyer's partition and its arch
 	v.box(Vector3(12.0, 15.0, 0.4), Vector3(-10.0, 7.5, -11.0), ivory)
 	v.box(Vector3(12.0, 15.0, 0.4), Vector3(10.0, 7.5, -11.0), ivory)
@@ -388,7 +396,7 @@ static func palace(v) -> void:
 	v.environment(Color(0.8, 0.72, 0.55), 0.6)
 	var ivory = v.mat(Color(0.84, 0.8, 0.68), 0.55)
 	var gold = v.mat(GOLD, 0.25, 0.9)
-	v.shell(r, 17.0, v.mat(Color(0.65, 0.6, 0.5), 0.5, 0.1), v.mat(Color(0.78, 0.72, 0.58), 0.7), v.mat(Color(0.35, 0.28, 0.18), 0.8))
+	v.shell(r, 17.0, _surf(v, "marble_tiles", Color(1.3, 1.2, 1.0), 3.0, Color(0.65, 0.6, 0.5), 0.5), _surf(v, "marble_01", Color(1.2, 1.1, 0.9), 4.0, Color(0.78, 0.72, 0.58), 0.7), v.mat(Color(0.35, 0.28, 0.18), 0.8))
 	v.box(Vector3(4.4, 0.05, 46.0), Vector3(0, 0.03, -27.0), v.mat(Color(0.6, 0.06, 0.12), 0.9), false)
 	for sd in [-1.0, 1.0]:
 		v.box(Vector3(0.18, 0.06, 46.0), Vector3(sd * 2.3, 0.04, -27.0), gold, false)
@@ -435,7 +443,7 @@ static func palace(v) -> void:
 static func arcade(v) -> void:
 	var r := Rect2(-12, -26, 24, 26)
 	v.environment(Color(0.55, 0.45, 0.8), 1.3, Color(0.02, 0.02, 0.04), true)
-	v.shell(r, 5.0, v.mat(Color(0.07, 0.07, 0.12), 0.7, 0.2), v.mat(Color(0.08, 0.08, 0.16), 0.8), v.mat(Color(0.03, 0.03, 0.06), 0.9))
+	v.shell(r, 5.0, _surf(v, "rubber_tiles", Color(0.3, 0.3, 0.5), 2.0, Color(0.07, 0.07, 0.12), 0.7), _surf(v, "concrete_wall_008", Color(0.28, 0.28, 0.5), 3.0, Color(0.08, 0.08, 0.16), 0.8), v.mat(Color(0.03, 0.03, 0.06), 0.9))
 	v.sign("REEF ARCADE", Vector3(0, 4.0, -0.2), PI, Color(1.0, 0.3, 0.8), 80)
 	var hues := [0.0, 0.12, 0.3, 0.5, 0.62, 0.78]
 	var body = v.mat(Color(0.05, 0.05, 0.1), 0.4, 0.5)

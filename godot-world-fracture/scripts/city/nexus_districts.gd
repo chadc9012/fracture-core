@@ -17,6 +17,8 @@ extends RefCounted
 ## node with `size` meta, base at its origin — street_slice.gd `_tile_boxes` collects them). Building only, no rules:
 ## the avenue skips its own facades where a court opens (`has_court`).
 
+const Phone := preload("res://scripts/phone.gd")
+const Materials := preload("res://scripts/city/materials.gd")
 const StaticBatch := preload("res://scripts/static_batch.gd")
 const ROAD_HALF := 8.0
 const FACADE := 15.0           # ROAD_W / 2 + WALK_W
@@ -220,8 +222,21 @@ func text(t: String, d: float, z: float, y: float, c: Color, size := 96, px := 0
 func neon(c: Color, strength := 4.0) -> StandardMaterial3D:
 	return s._neon_mat(c, strength)
 
-func flat(c: Color, rough := 0.8, metal := 0.0, emit := 0.0) -> StandardMaterial3D:
-	return s.flat(c, rough, metal, emit)
+func flat(c: Color, rough := 0.8, metal := 0.0, emit := 0.0) -> Material:
+	# lit, matt-to-metal props get a Poly Haven normal+ORM under their own colour (palette stays);
+	# glowing, glassy and wet surfaces keep the plain material
+	if emit > 0.0 or rough < 0.3 or Phone.tier() == "low":
+		return s.flat(c, rough, metal, emit)
+	var set := "dirty_concrete"
+	if metal >= 0.5:
+		set = "metal_plate_02"
+	elif rough >= 0.9:
+		set = "concrete_floor_worn_001"
+	elif rough >= 0.85:
+		set = "concrete_wall_008"
+	if not Materials.has(set):
+		return s.flat(c, rough, metal, emit)
+	return Materials.surface(set, c, 2.0, 1.0, metal if metal >= 0.5 else -1.0)
 
 func prop(file: String, h: float, d: float, z: float, yaw := 0.0) -> Node3D:
 	return s.prop(file, h, at(d, z, 0.18), yaw)
@@ -301,7 +316,7 @@ func _back(mat: Material, h: float, d0 := COURT_OUT, depth := 15.0) -> void:
 	block(Vector3(depth, h, COURT_HALF * 2.0 + 20.0), d0 + depth * 0.5, 0.0, mat)
 
 # --------------------------------------------------------------------------------------------- the districts
-func _concrete() -> StandardMaterial3D:
+func _concrete() -> Material:
 	return flat(Color(0.3, 0.31, 0.32), 0.85, 0.05)
 
 func _perimeter() -> void:
