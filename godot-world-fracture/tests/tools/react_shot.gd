@@ -2,7 +2,8 @@ extends Node
 ## The street reacting (scripts/npc/reactions.gd), for a look: four walkers up the walk from the operator, then gunfire,
 ## a crash across the road, and a bump, each captured a moment later with the speech bubbles up.
 ##   xvfb-run godot --path . --resolution 1280x720 res://tests/tools/react_shot.tscn -- /tmp/react
-## (writes <prefix>-gunfire.png, -crash.png, -bump.png; restores the profile and the people's memory)
+## (writes <prefix>-life.png, -gunfire.png, -crash.png, -bump.png, or the kinds after the prefix: "-- /tmp/r life";
+## restores the profile and the people's memory)
 const Main := preload("res://scripts/main.gd")
 const Memory := preload("res://scripts/npc/memory.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
@@ -29,7 +30,10 @@ func _ready() -> void:
 	var st: Control = m.street
 	st.controls.scripted = true
 	st.controls.move = Vector2.ZERO
-	for kind in ["gunfire", "crash", "bump"]:
+	var kinds := ["life", "gunfire", "crash", "bump"]
+	if args.size() > 1:
+		kinds = Array(args[1].split(","))
+	for kind in kinds:
 		var op: Node3D = st.operator
 		op.position = Vector3(10.5, 0.18, -20.0)
 		var ws: Array = st.civilians.walkers
@@ -47,6 +51,26 @@ func _ready() -> void:
 		for k in mini(4, ws.size()):
 			ws[k].pause = 0.0 if kind == "gunfire" else ws[k].pause
 		match kind:
+			"life":
+				# street life: a call, a text, two talking, a look in the window, one waiting at the crossing
+				var spots := [Vector3(12.4, 0.18, -24.0), Vector3(10.2, 0.18, -26.5), Vector3(11.2, 0.18, -29.0), Vector3(11.4, 0.18, -30.6), Vector3(13.6, 0.18, -33.0)]
+				for k in mini(5, ws.size()):
+					ws[k].pause = 0.0
+					ws[k].side = 1.0
+					ws[k].jogger = false
+					ws[k].mover.position = spots[k]
+				ws[2].dir = -1.0
+				ws[3].dir = 1.0
+				st.civilians.begin_act(ws[0], "phone")
+				st.civilians.begin_act(ws[1], "text")
+				st.civilians.begin_act(ws[2], "chat")
+				st.civilians.begin_act(ws[4], "browse")
+				if ws.size() > 5:
+					ws[5].pause = 0.0
+					ws[5].side = 1.0
+					ws[5].dir = -1.0
+					ws[5].mover.position = Vector3(9.2, 0.18, -19.0)
+					st.civilians.begin_act(ws[5], "cross")
 			"bump":
 				ws[0].say_cool = 0.0
 				st.civilians.bump(ws[0], ws[0].mover.position - op.position, 2.5)

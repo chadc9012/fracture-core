@@ -19,6 +19,9 @@ func _run() -> void:
 	var fl := MeshInstance3D.new(); var pm := PlaneMesh.new(); pm.size = Vector2(80, 40); fl.mesh = pm; w.add_child(fl)
 	var clips := ["work_counter", "work_tool", "sit", "busk", "wait", "idle"]
 	var ids := ["rosa", "marcus", "dana", "priya", "luis", "rosa"]
+	if OS.get_environment("CLIPS") != "":
+		clips = Array(OS.get_environment("CLIPS").split(","))
+		ids = clips.map(func(_c) -> String: return ["rosa", "marcus", "priya", "luis", "dana", "kai"][clips.find(_c) % 6])
 	for i in clips.size():
 		var m: Node3D = Player.new()
 		w.add_child(m)
@@ -30,7 +33,7 @@ func _run() -> void:
 		m.idle_clip = clips[i]
 		if clips[i] == "sit":
 			var b := MeshInstance3D.new(); var bm := BoxMesh.new(); bm.size = Vector3(1.4, 0.46, 0.6); b.mesh = bm; b.position = m.position + Vector3(0, 0.23, -0.2); w.add_child(b)
-	var cam := Camera3D.new(); w.add_child(cam); cam.position = Vector3(0, 1.5, 4.6); cam.look_at(Vector3(0, 0.9, 0)); cam.current = true; cam.fov = 70
+	var cam := Camera3D.new(); w.add_child(cam); cam.position = Vector3(float(OS.get_environment("CAMX")) if OS.get_environment("CAMX") != "" else 0.0, 1.3, 4.6 if OS.get_environment("CAMZ") == "" else float(OS.get_environment("CAMZ"))); cam.look_at(Vector3(cam.position.x, 0.9, 0)); cam.current = true; cam.fov = 70
 	for i in 24:
 		for m in w.get_children():
 			if m.has_method("attach_camera"):

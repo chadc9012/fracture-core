@@ -115,6 +115,8 @@ var red_lines: Array = []
 
 ## other cars the lanes stop for (a street race's rivals and the police: street_life.gd)
 var watch_boxes: Array = []
+## pedestrians out on a crossing (civilians.gd on_road): the lane waits for them
+var walker_boxes: Array = []
 
 ## a race's grid: the cars within `half` metres of z go back to where their lane comes in
 func clear_zone(z: float, half: float) -> void:
@@ -168,7 +170,7 @@ func clear_ahead(c: Car) -> float:
 		var d := (float(rz) - n.position.z) * c.dir - 7.0
 		if d > 0.5 and d < LOOK:
 			best = minf(best, d)
-	for wb: AABB in watch_boxes:
+	for wb: AABB in watch_boxes + walker_boxes:
 		var bz := (wb.get_center().z - n.position.z) * c.dir
 		if bz > 0.0 and wb.position.x - 1.0 < c.lane_x and wb.end.x + 1.0 > c.lane_x:
 			best = minf(best, bz - wb.size.z * 0.5 - StreetCar.HALF_LENGTH)

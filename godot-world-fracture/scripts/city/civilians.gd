@@ -52,6 +52,17 @@ class Walker:
 	var stare_at := Vector3.ZERO
 	var bump_cool := 0.0
 	var bump_last := -100.0      # street seconds of the last bump (a second one soon after is the angry one)
+	# street life (owner, Dec 1: "more realistic pedestrians like GTA"): what they stop to do between walking
+	var activity := ""           # "" walking; phone, text, browse, sit, chat, cross, film, cower (see _act_step)
+	var act_t := 0.0             # seconds left of it
+	var act_at := Vector3.ZERO   # where it happens (a bench seat, the kerb, the far kerb)
+	var act_face := Vector3.ZERO # what they face while at it
+	var stage := 0               # within it: walking there / at it (sit, cross: to the kerb, waiting, crossing)
+	var partner: Walker          # the one they're chatting with
+	var next_act := 10.0         # seconds until they might stop for something
+	var jogger := false
+	var spooked := false         # scared by gunfire or a blast: once they've stopped running, they may film it or call it in
+	var crossed_z := INF         # the crossing they last used (not straight back over it)
 
 var walkers: Array[Walker] = []
 var span_lo := -100.0
@@ -69,6 +80,18 @@ var said: Array = []
 const BUMP_R := 0.62          # the operator this close and moving: a bump
 const BUMP_AGAIN_S := 25.0    # a second bump inside this is the angry one
 const BUBBLE_R := 18.0
+## the street around them (street_slice.gd sets these): the benches, the crossings, and the walk signal at a crossing
+var benches: Callable          # () -> Array of [seat Vector3, side]
+var crossings: Callable        # () -> Array of crossing z (world)
+var walk_signal: Callable      # (z) -> seconds of WALK left at the crossing there (< 0: don't walk)
+## someone called the police on you (street_slice.gd: notoriety)
+signal called_police(at: Vector3)
+## how often each thing is picked when a walker stops for something (the ones that need a place are skipped without one)
+const ACTS := { "phone": 0.16, "text": 0.18, "browse": 0.12, "sit": 0.16, "chat": 0.14, "cross": 0.24 }
+const JOGGERS := 0.12
+## over the road at a brisk walk (the mover walks up to WALK × 0.6 = 1.38 m/s and runs from RUN × 0.6 = 3.24; between
+## the two it walks slower, so a jogger goes at 3.3 and up). The light can change on them: the cars wait for anyone on it.
+const CROSS_SPEED := 1.35
 
 func setup(operator: Node3D, boxes: Array[AABB], b: Rect2, ground: Callable, lo: float, hi: float, budget := 10, seed := 9) -> void:
 	player = operator
@@ -84,7 +107,7 @@ func setup(operator: Node3D, boxes: Array[AABB], b: Rect2, ground: Callable, lo:
 		_spawn(side, z, 1.0 if i % 3 == 0 else -1.0)
 
 ## a random civilian look: a male or female frame, one of the catalog faces for that body
-func random_look() -> Dictionary:
+func random_look(outfit := "") -> Dictionary:
 	var body := "female" if _rng.randf() < 0.5 else "male"
 	var frames: Array = Catalog.frames().filter(func(f: Dictionary) -> bool: return String(f.id) != "robot")
 	var frame: String = String(frames[_rng.randi() % frames.size()].id) if not frames.is_empty() else "goliath"
@@ -100,7 +123,7 @@ func random_look() -> Dictionary:
 			pool = g[1]
 			break
 		r -= float(g[0])
-	var oid := String(pool[_rng.randi() % pool.size()])
+	var oid := outfit if outfit != "" else String(pool[_rng.randi() % pool.size()])
 	var o := Outfits.find(oid)
 	look.outfit = oid
 	look.hat = String(o.get("hat", "cap" if _rng.randf() < 0.12 else "none"))
@@ -123,13 +146,22 @@ func _spawn(side: float, z: float, dir: float) -> Walker:
 	w.mover.obstacles = _boxes
 	w.mover.position = Vector3(side * walk_x + _rng.randf_range(-1.5, 1.5), 0.18, z)
 	w.mover.cam_yaw = 0.0
-	var lk := random_look()
+	# about one in eight is out for a run (sportswear, at a jog, no stopping for much); the older ones go slowly
+	w.jogger = _rng.randf() < JOGGERS
+	var lk := random_look(["tracksuit", "npc-jersey-shorts", "heather-hoodie"][_rng.randi() % 3] if w.jogger else "")
+	if w.jogger:
+		w.speed = _rng.randf_range(3.3, 3.9)
+	elif String(lk.get("outfit", "")) == "npc-elder":
+		w.speed = STROLL * _rng.randf_range(0.6, 0.75)
+	w.next_act = _rng.randf_range(4.0, 22.0)
 	w.body = String(lk.get("body", "male"))
 	w.voice = Reactions.street_voice(w.body, _rng.randi() % 7)
 	w.said_n = _rng.randi() % 6
 	# what they carry (asset catalog "Everyday civilian life"): about half carry something
 	var roll := _rng.randf()
 	var carry := ""
+	if w.jogger:
+		roll = 1.0
 	if roll < 0.14:
 		carry = "bag"
 	elif roll < 0.26:
@@ -192,11 +224,21 @@ func react(kind: String, at: Vector3, talkers := 3) -> void:
 		near.append([d, w])
 		match kind:
 			"gunfire":
-				w.scare = 4.0
+				_end_act(w)
+				w.spooked = true
 				w.stare_t = 0.0
 				w.dir = 1.0 if w.mover.position.z > at.z else -1.0
+				if d < 10.0 and _rng.randf() < 0.4:
+					# down where they stand, arms over the head, then up and running
+					w.activity = "cower"
+					w.act_t = _rng.randf_range(2.0, 3.6)
+					w.act_face = at
+				else:
+					w.scare = 4.0
 			"explosion":
 				if d < 14.0:
+					_end_act(w)
+					w.spooked = true
 					w.scare = 5.0
 					w.stare_t = 0.0
 					w.dir = 1.0 if w.mover.position.z > at.z else -1.0
@@ -271,6 +313,8 @@ func step(dt: float) -> void:
 				w.stare_t -= dt
 				m.heading = lerp_angle(m.heading, atan2(w.stare_at.x - m.position.x, w.stare_at.z - m.position.z), minf(1.0, 6.0 * dt))
 			m.step(dt, Vector2.ZERO, Vector2.ZERO, false, false)
+			continue
+		if _act_step(w, dt):
 			continue
 		# turn back at the span's ends
 		if (w.dir > 0 and m.position.z > span_hi - 6.0) or (w.dir < 0 and m.position.z < span_lo + 6.0):
@@ -431,3 +475,284 @@ func say(w: Walker, kind: String) -> String:
 	if lid != "":
 		Sound.bark(Lines.path(lid), at, ears)
 	return text
+
+# ------------------------------------------------------------------------------------------------- street life
+## what a walker is doing other than walking, one step (true: the step is taken care of). Every so often a calm walker
+## stops for something, as people on a city street do: takes a call, checks their phone, looks in a shop window, sits on
+## a bench for a while, stops to talk with someone coming the other way, or crosses the avenue at the crossing on the
+## WALK signal (the cars wait for them). Gunfire close by puts some down in a cower; once the running stops, a few film
+## it on their phone and a few call the police.
+func _act_step(w: Walker, dt: float) -> bool:
+	var m: Node3D = w.mover
+	if w.activity == "":
+		if w.scare > 0.0:
+			return false
+		if w.spooked:
+			w.spooked = false
+			_aftermath(w)
+			return w.activity != ""
+		w.next_act -= dt
+		if w.next_act > 0.0 or not m.visible:
+			return false
+		w.next_act = _rng.randf_range(10.0, 26.0)
+		_pick_act(w)
+		if w.activity == "":
+			return false
+	if w.scare > 0.0 and w.activity not in ["cower", "cross", "hands_up"]:
+		_end_act(w)
+		return false
+	match w.activity:
+		"phone", "text", "browse", "film", "chat":
+			_stand(w, dt, {"phone": "wait", "text": "text", "browse": "browse", "film": "film", "chat": "chat"}[w.activity])
+			if w.activity == "chat" and w.partner and w.partner.activity == "chat":
+				# turn and turn about: one talks, the other listens, and a word now and then you can hear
+				var talking := int(_clock / 3.0 + (0.0 if w.dir > 0.0 else 1.0)) % 2 == 0
+				m.idle_clip = "chat" if talking else "idle"
+				if talking and w.say_cool <= 0.0 and w.say_in < 0.0 and _rng.randf() < dt * 0.12:
+					w.say_in = 0.0
+					w.say_kind = "chatter"
+			w.act_t -= dt
+			if w.act_t <= 0.0 or (w.activity == "chat" and (w.partner == null or w.partner.activity != "chat")):
+				_end_act(w)
+		"hands_up":
+			_stand(w, dt, "hands_up")
+			w.act_t -= dt
+			if w.act_t <= 0.0:
+				# the gun's off them: they run for it
+				_end_act(w)
+				w.scare = 4.0
+				w.spooked = true
+				w.dir = 1.0 if w.mover.position.z > w.act_face.z else -1.0
+		"cower":
+			_stand(w, dt, "cower")
+			w.act_t -= dt
+			if w.act_t <= 0.0:
+				_end_act(w)
+				w.scare = 3.5
+		"sit":
+			if w.stage == 0:
+				if _go(w, w.act_at, 1.0, dt) < 0.6:
+					w.stage = 1
+					m.position = Vector3(w.act_at.x, m.position.y, w.act_at.z)
+			else:
+				_stand(w, dt, "sit")
+			w.act_t -= dt
+			if w.act_t <= 0.0:
+				_end_act(w)
+		"cross":
+			_cross(w, dt)
+		_:
+			_end_act(w)
+	return true
+
+func _pick_act(w: Walker) -> void:
+	var r := _rng.randf()
+	var acts: Array = ACTS.keys()
+	if w.jogger:
+		acts = ["cross"]
+		r = _rng.randf() * float(ACTS.cross)
+	for a in acts:
+		var p := float(ACTS[a])
+		if r > p:
+			r -= p
+			continue
+		begin_act(w, a)
+		return
+
+## start a walker on something (also for the tests); false when there's no place for it here
+func begin_act(w: Walker, a: String) -> bool:
+	var m: Node3D = w.mover
+	match a:
+		"phone":
+			_begin(w, "phone", _rng.randf_range(6.0, 14.0), m.position + Vector3(0, 0, w.dir * 3.0))
+		"text":
+			_begin(w, "text", _rng.randf_range(4.0, 9.0), m.position + Vector3(0, 0, w.dir * 3.0))
+		"browse":
+			# a look in the window: turned to the building line
+			_begin(w, "browse", _rng.randf_range(4.0, 8.0), Vector3(w.side * 30.0, 0, m.position.z))
+		"sit":
+			var seat := _bench_for(w)
+			if seat == Vector3.INF:
+				return false
+			_begin(w, "sit", _rng.randf_range(10.0, 22.0), Vector3(0, 0, m.position.z))
+			w.act_at = seat
+		"chat":
+			var o := _chat_partner(w)
+			if o == null:
+				return false
+			var dur := _rng.randf_range(8.0, 15.0)
+			_begin(w, "chat", dur, o.mover.position)
+			_begin(o, "chat", dur, m.position)
+			w.partner = o
+			o.partner = w
+		"cross":
+			var cz := _crossing_for(w)
+			if cz == INF:
+				return false
+			w.activity = "cross"
+			w.stage = 0
+			w.act_t = 40.0
+			w.act_at = Vector3(w.side * (ROAD_KERB + 0.4), 0, cz + _rng.randf_range(-1.4, 1.4))
+		_:
+			return false
+	return true
+
+## the edge of the road from the avenue's middle (street_slice ROAD_W / 2)
+const ROAD_KERB := 8.0
+
+func _begin(w: Walker, what: String, secs: float, face: Vector3) -> void:
+	w.activity = what
+	w.act_t = secs
+	w.act_face = face
+	w.stage = 0
+
+func _end_act(w: Walker) -> void:
+	if w.activity == "chat" and w.partner and w.partner.partner == w:
+		w.partner.partner = null
+	w.partner = null
+	w.activity = ""
+	w.stage = 0
+	w.mover.idle_clip = "idle"
+
+## stood still at it, turned to what they face, the activity's clip
+func _stand(w: Walker, dt: float, clip: String) -> void:
+	var m: Node3D = w.mover
+	m.idle_clip = clip
+	if w.activity == "sit":
+		m.heading = lerp_angle(m.heading, atan2(-w.side, 0.0), minf(1.0, 6.0 * dt))
+	else:
+		m.heading = lerp_angle(m.heading, atan2(w.act_face.x - m.position.x, w.act_face.z - m.position.z), minf(1.0, 5.0 * dt))
+	m.step(dt, Vector2.ZERO, Vector2.ZERO, false, false)
+
+## walk toward `to` at `speed` m/s; returns how far is left
+func _go(w: Walker, to: Vector3, speed: float, dt: float) -> float:
+	var m: Node3D = w.mover
+	var d := Vector2(to.x - m.position.x, to.z - m.position.z)
+	if d.length() < 0.25:
+		m.step(dt, Vector2.ZERO, Vector2.ZERO, false, false)
+		return d.length()
+	var mag := speed / Player.WALK if speed <= Player.WALK * 0.6 else speed / Player.RUN
+	m.idle_clip = "idle"
+	m.step(dt, Vector2(d.x, -d.y).normalized() * mag * clampf(d.length() / 0.8, 0.35, 1.0), Vector2.ZERO, false, false)
+	return d.length()
+
+## over the avenue at the crossing: to the kerb, wait for WALK (with time enough to get over), cross, and walk on along
+## the other side
+func _cross(w: Walker, dt: float) -> void:
+	var m: Node3D = w.mover
+	match w.stage:
+		0:
+			if _go(w, w.act_at, minf(w.speed, 1.35), dt) < 0.35:
+				w.stage = 1
+		1:
+			# at the kerb, facing over the road, waiting for the little white man
+			m.idle_clip = "idle" if w.jogger else ("text" if int(w.act_at.z * 7.0) % 3 == 0 else "idle")
+			m.heading = lerp_angle(m.heading, atan2(-w.side, 0.0), minf(1.0, 5.0 * dt))
+			m.step(dt, Vector2.ZERO, Vector2.ZERO, false, false)
+			var left: float = walk_signal.call(w.act_at.z) if walk_signal.is_valid() else 10.0
+			if left > 5.0 or w.scare > 0.0:
+				w.stage = 2
+				m.idle_clip = "idle"
+		2:
+			var far := Vector3(-w.side * (ROAD_KERB + 0.6), 0, w.act_at.z)
+			if _go(w, far, w.speed if w.jogger else CROSS_SPEED, dt) < 0.4:
+				w.side = -w.side
+				w.crossed_z = w.act_at.z
+				_end_act(w)
+		_:
+			_end_act(w)
+	w.act_t -= dt
+	if w.act_t <= 0.0 and w.stage < 2:
+		_end_act(w)
+
+## the operator aiming a gun (from `eye` along `dir`): whoever it's pointed at, close, puts their hands up and begs,
+## and runs once it's off them
+func aimed(eye: Vector3, dir: Vector3) -> void:
+	for w in walkers:
+		if not w.mover.visible:
+			continue
+		var to: Vector3 = (w.mover.position + Vector3(0, 1.2, 0)) - eye
+		var d := to.length()
+		if d > 18.0 or d < 0.5 or to.normalized().dot(dir) < 0.985:
+			continue
+		if w.activity == "hands_up":
+			w.act_t = maxf(w.act_t, 1.2)
+			continue
+		if w.activity == "cower":
+			continue
+		_end_act(w)
+		w.pause = 0.0
+		w.scare = 0.0
+		_begin(w, "hands_up", 1.6, eye)
+		w.say_cool = 0.0
+		w.say_in = 0.2
+		w.say_kind = "aimed_at"
+
+## the walkers out on the road right now (on a crossing): the traffic waits for them (traffic.gd walker_boxes)
+func on_road() -> Array:
+	var out: Array = []
+	for w in walkers:
+		if w.activity == "cross" and w.stage == 2:
+			var p: Vector3 = w.mover.position
+			out.append(AABB(p - Vector3(0.6, 0, 0.6), Vector3(1.2, 1.9, 1.2)))
+	return out
+
+## a bench seat on this walker's side, ahead of them within 14 m, that nobody's sitting on
+func _bench_for(w: Walker) -> Vector3:
+	if not benches.is_valid():
+		return Vector3.INF
+	var m: Node3D = w.mover
+	for b: Array in benches.call():
+		var seat: Vector3 = b[0]
+		if float(b[1]) != w.side:
+			continue
+		var ahead := (seat.z - m.position.z) * w.dir
+		if ahead < 1.0 or ahead > 14.0 or seat.z < span_lo or seat.z > span_hi:
+			continue
+		var taken := 0
+		for o in walkers:
+			if o != w and o.activity == "sit" and o.act_at.distance_to(seat) < 1.5:
+				taken += 1
+		if taken >= 2:
+			continue
+		# two to a bench: the second sits along from the first
+		return seat + Vector3(0, 0, 0.7 if taken == 1 else -0.35)
+	return Vector3.INF
+
+## someone coming the other way on this side, close, free: the two stop and talk
+func _chat_partner(w: Walker) -> Walker:
+	var m: Node3D = w.mover
+	for o in walkers:
+		if o == w or o.activity != "" or o.scare > 0.0 or o.jogger or w.jogger or o.side != w.side or o.dir == w.dir or o.pause > 0.0:
+			continue
+		var ahead := (o.mover.position.z - m.position.z) * w.dir
+		if ahead > 0.8 and ahead < 2.6 and absf(o.mover.position.x - m.position.x) < 1.6:
+			return o
+	return null
+
+## the crossing just ahead of this walker (not the one they've just used), or INF
+func _crossing_for(w: Walker) -> float:
+	if not crossings.is_valid():
+		return INF
+	var m: Node3D = w.mover
+	for cz: float in crossings.call():
+		var ahead := (cz - m.position.z) * w.dir
+		if ahead > 0.5 and ahead < 12.0 and absf(cz - w.crossed_z) > 5.0 and cz > span_lo + 8.0 and cz < span_hi - 8.0:
+			return cz
+	return INF
+
+## after the shooting: stopped running, some get their phone out — to film it, or to call it in
+func _aftermath(w: Walker) -> void:
+	var r := _rng.randf()
+	var at: Vector3 = player.position if player else w.mover.position + Vector3(0, 0, -w.dir * 10.0)
+	if w.mover.position.distance_to(at) > 32.0:
+		return
+	if r < 0.3:
+		_begin(w, "film", _rng.randf_range(5.0, 9.0), at)
+		w.say_in = 0.6
+		w.say_kind = "film"
+	elif r < 0.5:
+		_begin(w, "phone", _rng.randf_range(6.0, 9.0), at)
+		w.say_in = 0.8
+		w.say_kind = "call_cops"
+		called_police.emit(w.mover.position)

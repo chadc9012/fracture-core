@@ -8,14 +8,22 @@ extends RefCounted
 ##   busk          the street musician: a guitar held across the body, the right hand strumming
 ##   wait          a phone to the ear, the head tipped to it
 ##   ride          astride a bike: knees up on the pegs, leaning into the bars (street_slice on the bikes)
+## and the street's pedestrians (civilians.gd, owner Dec 1: "more realistic pedestrians like GTA"):
+##   text          a phone up in one hand at the chest, head down, the thumb going
+##   chat          talking with someone: hands out and moving with the words, nodding
+##   browse        arms folded, weight back, looking over a shop window
+##   cower         down in a crouch, arms over the head (gunfire close by)
+##   film          a phone held up at arm's length, filming what's going on
+##   hands_up      both hands up by the head, a gun pointed at them
 ## operator_player.gd plays `idle_clip` in place of "idle" when the mover stands still; npc_street.gd picks the clip by
 ## activity and job (clip_for). Every clip loops; walking and running blend out of them as they do out of the stand.
 
 const StandIdle := preload("res://scripts/character/stand_idle.gd")
-const CLIPS := ["work_counter", "work_tool", "sit", "busk", "wait", "ride"]
+const CLIPS := ["work_counter", "work_tool", "sit", "busk", "wait", "ride", "text", "chat", "browse", "cower", "film", "hands_up"]
 const LOOP := 4.0
 const KEYS := 13
 const SIT_DROP := 0.42   # how far the hips come down onto a bench, metres
+const COWER_DROP := 0.5  # down in a crouch
 
 ## the clip for someone at their place: by activity first, then the job's words
 static func clip_for(activity: String, job: String) -> String:
@@ -84,6 +92,8 @@ static func install(ap: AnimationPlayer, sk: Skeleton3D) -> void:
 				var at: Vector3 = sk.get_bone_rest(i).origin
 				if clip == "sit" and bone.ends_with("Hips"):
 					at.y -= SIT_DROP
+				elif clip == "cower" and bone.ends_with("Hips"):
+					at.y -= COWER_DROP
 				a.position_track_insert_key(pt, 0.0, at)
 		lib.add_animation(clip, a)
 
@@ -233,4 +243,91 @@ static func _moves(sk: Skeleton3D, i: int, clip: String) -> Callable:
 			if head:
 				return func(t: float) -> Quaternion:
 					return StandIdle._turned(sk, i, Quaternion(Vector3(0, 0, 1), deg_to_rad(-9.0)) * Quaternion(Vector3(1, 0, 0), deg_to_rad(4.0 * sin(t * w * 0.5))))
+		"text":
+			if fore and left:
+				# the phone up in the left hand at the chest, the thumb going
+				return func(t: float) -> Quaternion:
+					return _elbow(sk, i, 88.0 + 3.0 * sin(t * w * 6.0))
+			if arm and left:
+				return func(t: float) -> Quaternion:
+					return _arm(sk, i, t, 30.0, 16.0)
+			if fore:
+				return func(t: float) -> Quaternion:
+					return _elbow(sk, i, 18.0 + 2.0 * sin(t * w))
+			if arm:
+				return func(t: float) -> Quaternion:
+					return _arm(sk, i, t, 3.0, 4.0)
+			if head:
+				return func(t: float) -> Quaternion:
+					return _rx(sk, i, 24.0 + 1.0 * sin(t * w))
+			if spine1:
+				return func(_t: float) -> Quaternion:
+					return _rx(sk, i, 5.0)
+		"chat":
+			if fore:
+				# the hands out and moving with the words, one then the other
+				return func(t: float) -> Quaternion:
+					return _elbow(sk, i, (62.0 if right else 48.0) + 18.0 * maxf(0.0, sin(t * w * (2.0 if right else 1.5) + (0.0 if right else 2.1))))
+			if arm:
+				return func(t: float) -> Quaternion:
+					return _arm(sk, i, t, (14.0 if right else 9.0) + 8.0 * maxf(0.0, sin(t * w * 2.0 + (0.4 if right else 2.5))), 6.0)
+			if head:
+				return func(t: float) -> Quaternion:
+					return StandIdle._turned(sk, i, Quaternion(Vector3(1, 0, 0), deg_to_rad(3.0 * sin(t * w * 3.0))) * Quaternion(Vector3(0, 1, 0), deg_to_rad(5.0 * sin(t * w * 0.5))))
+		"browse":
+			if fore:
+				# hands loose in front, the weight back
+				return func(t: float) -> Quaternion:
+					return _elbow(sk, i, 30.0 + 2.0 * sin(t * w))
+			if arm:
+				return func(t: float) -> Quaternion:
+					return _arm(sk, i, t, 4.0, 10.0)
+			if head:
+				# looking along the window, slowly
+				return func(t: float) -> Quaternion:
+					return StandIdle._turned(sk, i, Quaternion(Vector3(0, 1, 0), deg_to_rad(14.0 * sin(t * w * 0.5))) * Quaternion(Vector3(1, 0, 0), deg_to_rad(6.0)))
+			if spine1:
+				return func(_t: float) -> Quaternion:
+					return _rx(sk, i, -3.0)
+		"cower":
+			if upleg:
+				return func(_t: float) -> Quaternion:
+					return StandIdle._turned(sk, i, _bend(_dir(sk, i), 96.0) * Quaternion(Vector3(0, 1, 0), (0.12 if left else -0.12)))
+			if leg:
+				return func(_t: float) -> Quaternion:
+					return StandIdle._turned(sk, i, _bend(_dir(sk, i), -118.0))
+			if spine1:
+				return func(t: float) -> Quaternion:
+					return _rx(sk, i, 38.0 + 2.0 * sin(t * w * 4.0))
+			if arm:
+				# the arms up round the head
+				return func(t: float) -> Quaternion:
+					return _arm(sk, i, t, 96.0, 44.0)
+			if fore:
+				return func(t: float) -> Quaternion:
+					return _elbow(sk, i, 74.0 + 4.0 * sin(t * w * 5.0 + (0.0 if left else 1.0)))
+			if head:
+				return func(_t: float) -> Quaternion:
+					return _rx(sk, i, 30.0)
+		"film":
+			if arm:
+				# the phone held up at arm's length, both hands on it
+				return func(t: float) -> Quaternion:
+					return _arm(sk, i, t, 72.0 + 1.5 * sin(t * w), 14.0)
+			if fore:
+				return func(_t: float) -> Quaternion:
+					return _elbow(sk, i, 34.0)
+			if head:
+				return func(_t: float) -> Quaternion:
+					return _rx(sk, i, 2.0)
+		"hands_up":
+			if arm:
+				return func(t: float) -> Quaternion:
+					return _arm(sk, i, t, 140.0 + 2.0 * sin(t * w * 3.0), 0.0)
+			if fore:
+				return func(t: float) -> Quaternion:
+					return _elbow(sk, i, 34.0 + 3.0 * sin(t * w * 4.0 + (0.0 if left else 1.2)))
+			if head:
+				return func(_t: float) -> Quaternion:
+					return _rx(sk, i, -4.0)
 	return Callable()

@@ -565,6 +565,16 @@ func _after_enemies() -> void:
 	civilians.setup(operator, operator.obstacles, operator.bounds, operator.ground_at, act0.x, act0.y, maxi(2, int(round(float(OS.get_environment("WF_WALKERS")) if OS.has_environment("WF_WALKERS") else 16 * Phone.crowd()))), 9)
 	if crowd:
 		crowd.set_span(act0.x, act0.y)
+	# their street (civilians.gd street life): the benches, the crossings and the walk signals; a call to the police
+	# about you counts against you
+	civilians.benches = func() -> Array: return bench_spots.values()
+	civilians.crossings = func() -> Array: return signals.map(func(sg: Dictionary) -> float: return float(sg.z))
+	civilians.walk_signal = walk_left
+	civilians.called_police.connect(func(_at: Vector3) -> void:
+		if npcs:
+			var Mem := preload("res://scripts/npc/memory.gd")
+			Mem.add_notoriety(npcs.state, 2.0, npcs.now())
+			Mem.save_state(npcs.state))
 	if style == "nexus" or style == "neon":
 		npcs = NpcStreet.new()
 		world.add_child(npcs)
@@ -900,6 +910,9 @@ func _process(dt: float) -> void:
 			var cn: Node3D = driving_car.node
 			civilians.danger(cn.position, -cn.global_transform.basis.z * float(driving_car.speed))
 		civilians.step(minf(dt, 0.05))
+		# a gun pointed at someone: hands up
+		if gunplay and gunplay.aiming and cam:
+			civilians.aimed(cam.global_position, -cam.global_transform.basis.z)
 		if gunplay and gunplay.shots_fired != _shots_seen:
 			_shots_seen = gunplay.shots_fired
 			street_event("gunfire", operator.position)
@@ -912,6 +925,7 @@ func _process(dt: float) -> void:
 		if _honk_t <= 0.0 and _honk_label:
 			_honk_label.visible = false
 	if traffic:
+		traffic.walker_boxes = civilians.on_road() if civilians else []
 		traffic.watch_point = operator.position
 		traffic.watch_box = driving_car.box() if driving_car else AABB()
 		traffic.step(minf(dt, 0.05))
@@ -2271,6 +2285,9 @@ func _street_set() -> void:
 		var side := 1.0 if k % 2 == 0 else -1.0
 		if not (_tile_k == 0 and side > 0.0 and absf(z - GARAGE_Z) < 16.0) and not _in_mouth(side, z):
 			prop(SET + "bench-neon.glb", 1.0, Vector3(side * (half + WALK_W - 1.1), 0.18, z), -90.0 * side)
+			# its seat, for the walkers (civilians.gd sit): just in front of it, toward the road
+			var wz := _root().position.z + z
+			bench_spots["%d,%d" % [int(side), int(wz)]] = [Vector3(side * (half + WALK_W - 1.1 - 0.25), 0.18, wz), side]
 		z += 46.0
 		k += 1
 	# holo kiosks out on the walk, two per block
@@ -3129,6 +3146,18 @@ func _exit_tree() -> void:
 ## (facility.gd damage_through) and the garage repairs it
 const CRASH_SPEED := 10.0
 var crash_log: Array = []     # [vehicle id, damage added] per crash, for the tests
+
+## the benches on the loaded blocks, where a walker sits: "x,z" -> [seat (world), side]
+var bench_spots := {}
+
+## seconds of WALK left at the crossing at world z (infrastructure.gd's cycle: the walk man shows while the cars have red),
+## or -1 when it shows DON'T WALK or there's no crossing there
+func walk_left(z: float) -> float:
+	for sg in signals:
+		if absf(float(sg.z) - z) < 5.0:
+			var p := fposmod(_infra_t + int(sg.k) * 7.0, Infra.CYCLE)
+			return Infra.CYCLE - p if p >= 17.0 else -1.0
+	return -1.0
 
 ## people see a crash at this speed (m/s) or more (reactions.gd: they stop, look and say so)
 const CRASH_SEEN := 7.0

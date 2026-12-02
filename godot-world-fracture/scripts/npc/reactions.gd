@@ -9,6 +9,10 @@ extends RefCounted
 ##   near_miss   a car comes at you on the walk    the one it nearly hit jumps clear and yells after it
 ##   bump        the operator walks into them      a stagger and a look; the second time in a while, an angry one
 ##   road_rage   you stand in a lane (or park your car across it) and the traffic waits: a horn, then the driver
+##   film        after the shooting, a walker holds their phone up at you
+##   call_cops   …or calls it in (civilians.gd called_police: notoriety)
+##   aimed_at    you point a gun at someone: hands up, begging, then they run
+##   chatter     two people stopped on the walk talking (civilians.gd street life), a line you overhear
 ##
 ## Language (settings "language"): STRONG (the default: people swear like people) or CLEAN (the same reactions,
 ## nothing stronger than "idiot"). Named people (people.gd) speak in their personality's tone — hard (gruff, cynical,
@@ -19,7 +23,7 @@ extends RefCounted
 
 const Settings := preload("res://scripts/front/settings_store.gd")
 
-const KINDS := ["gunfire", "explosion", "crash", "near_miss", "bump", "bump_again", "road_rage"]
+const KINDS := ["gunfire", "explosion", "crash", "near_miss", "bump", "bump_again", "road_rage", "film", "call_cops", "chatter", "aimed_at"]
 ## the named people's kinds (a crash and a blast share "shock"; a second bump uses the bump lines, angrier in the tone)
 const NAMED_KINDS := ["gunfire", "shock", "bump"]
 
@@ -46,6 +50,18 @@ const STREET := {
 	"road_rage": [
 		["Get out of the road, asshole!", "Move! For fuck's sake!", "You deaf? Move your ass!", "Are you fucking kidding me? Move!", "Some of us got places to be, dumbass!"],
 		["Get out of the road!", "Move it, come on!", "You deaf? Move!", "Are you kidding me? Move!", "Some of us have places to be!"]],
+	"film": [
+		["I'm putting this shit online!", "Yo, you seeing this? I'm recording!", "Smile, asshole, you're on camera.", "Oh, this is going viral."],
+		["I'm putting this online!", "Are you seeing this? I'm recording!", "Smile, you're on camera.", "Oh, this is going viral."]],
+	"call_cops": [
+		["Yeah, 911? Some maniac's shooting on Central Avenue!", "Police? There's a fucking lunatic with a gun out here!", "Get here now, he's still out here shooting!", "Hi, yes! Shots fired, send somebody, damn it!"],
+		["Yeah, 911? Someone's shooting on Central Avenue!", "Police? There's a lunatic with a gun out here!", "Get here now, he's still out here!", "Hi, yes! Shots fired, send somebody!"]],
+	"aimed_at": [
+		["Whoa, whoa! Don't shoot, man!", "Put that shit down!", "Please, I got kids!", "Fuck! Okay, okay, take it!", "Easy! Easy, goddammit!"],
+		["Whoa, whoa! Don't shoot!", "Put that down!", "Please, I have kids!", "Okay, okay, take it!", "Easy! Easy!"]],
+	"chatter": [
+		["So then she tells me, no fucking way.", "You going to the game Friday?", "Rent went up again. It's bullshit.", "I swear this city never sleeps.", "Did you hear about the thing at the Rift Gate?", "Text me later, alright?", "My boss is a real piece of shit, man.", "That new noodle place? Damn good."],
+		["So then she tells me, no way.", "You going to the game Friday?", "Rent went up again. It's ridiculous.", "I swear this city never sleeps.", "Did you hear about the thing at the Rift Gate?", "Text me later, alright?", "My boss is the worst, honestly.", "That new noodle place? So good."]],
 }
 
 ## the named people, by tone: [strong, clean] per kind, four lines each (a person says two of them)
@@ -88,7 +104,7 @@ const NAMED := {
 const STREET_VOICES := { "male": ["CIVILIAN M1", "CIVILIAN M2"], "female": ["CIVILIAN F1", "CIVILIAN F2"] }
 
 ## how far each kind carries (m): who hears it and reacts
-const REACH := { "gunfire": 24.0, "explosion": 40.0, "crash": 26.0, "near_miss": 0.0, "bump": 0.0, "bump_again": 0.0, "road_rage": 0.0 }
+const REACH := { "gunfire": 24.0, "explosion": 40.0, "crash": 26.0, "near_miss": 0.0, "bump": 0.0, "bump_again": 0.0, "road_rage": 0.0, "film": 0.0, "call_cops": 0.0, "chatter": 0.0, "aimed_at": 0.0 }
 
 ## STRONG (swearing) unless the player picked CLEAN in the settings
 static func strong() -> bool:
