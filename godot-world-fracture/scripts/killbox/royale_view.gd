@@ -255,6 +255,9 @@ func _land_squad() -> void:
 		var at := _ground(Vector2(operator.position.x, operator.position.z) + Vector2(cos(1.3 + i * 1.6), sin(1.3 + i * 1.6)) * 4.0)
 		var e: RefCounted = enemies.spawn(SQUAD_TYPES[i], at, [], 1)
 		e.state = Enemies.State.ENGAGE
+		# your squad: with no rival in sight it follows you and never turns its gun on you (unmarked, a team-1 bot with no
+		# bot to fight took you as its target, and knocked you once the field was clear — royale_play, Dec 1)
+		e.set_meta("squad", true)
 		_allies.append(e)
 
 ## a line in the kill feed, gone after a few seconds
