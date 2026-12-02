@@ -34,7 +34,7 @@ static func fresh() -> Dictionary:
 		items.append(it)
 		equipped[it.slot] = it.id
 	return { "items": items, "equipped": equipped, "transmog": {}, "outfit": "", "next_id": 1, "outfits": [], "furniture": [], "contraband": [],
-		"vault": [], "postmaster": [], "materials": {} }
+		"vault": [], "postmaster": [], "materials": {}, "mods": [], "collected": {} }
 
 static func load_save() -> Dictionary:
 	var f := FileAccess.open(PATH, FileAccess.READ)
@@ -53,7 +53,15 @@ static func save(d: Dictionary) -> void:
 ## drops unknown slots and dangling equips
 static func clean(d: Dictionary) -> Dictionary:
 	var out := { "items": [], "equipped": {}, "transmog": {}, "outfit": str(d.get("outfit", "")), "next_id": int(d.get("next_id", 1)), "outfits": [], "furniture": [], "contraband": [],
-		"vault": [], "postmaster": [], "materials": {}, "gone": [] }
+		"vault": [], "postmaster": [], "materials": {}, "gone": [], "mods": [], "collected": {} }
+	for m in d.get("mods", []):
+		if m is String and MODS.has(m) and m not in out.mods:
+			out.mods.append(m)
+	var col: Variant = d.get("collected", {})
+	if col is Dictionary:
+		for k in col:
+			if col[k] is Dictionary:
+				out.collected[k] = col[k]
 	for g in d.get("gone", []):
 		if g is String:
 			out.gone.append(g)
@@ -163,7 +171,7 @@ static func hull_bonus(d: Dictionary) -> float:
 	for p in ps:
 		avg += p
 	avg /= ps.size()
-	return maxf(0.0, (avg - 75.0) / 5.0)
+	return maxf(0.0, (avg - 75.0) / 5.0) + float(armour_mods(d).get("hull_add", 0.0))
 
 ## the worn weapons the gun list carries: [{slot, name, frame, power, mult, cls}] in slot order
 static func loadout(d: Dictionary) -> Array:
@@ -171,7 +179,8 @@ static func loadout(d: Dictionary) -> Array:
 	for slot in ["primary", "secondary", "heavy"]:
 		var it := worn(d, slot)
 		if not it.is_empty():
-			out.append({ "slot": slot, "id": it.id, "name": it.name, "frame": str(it.get("frame", "AUTO")), "power": float(it.power), "mult": damage_mult(float(it.power)), "cls": str(it.get("cls", "")) })
+			out.append({ "slot": slot, "id": it.id, "name": it.name, "frame": str(it.get("frame", "AUTO")), "power": float(it.power), "mult": damage_mult(float(it.power)), "cls": str(it.get("cls", "")),
+				"element": str(it.get("element", "KINETIC")), "rarity": str(it.get("rarity", "")), "mod": str(it.get("mod", "")) })
 	return out
 
 ## a drop from the catalogue: enemies roll the loot pool, elites and bosses the boss pool too; `roll` is one uniform 0..1.
@@ -204,6 +213,9 @@ static func roll_drop(d: Dictionary, source: String, roll: float, op_power: floa
 	it.level = 1
 	it.source = "Drop"
 	d.items.append(it)
+	var m := roll_mod(d, source, r.randf(), r.randf())
+	if m != "":
+		it.brought_mod = m       # the view's toast can say so
 	return it
 
 # --------------------------------------------------------------------------------------------- Destiny's inventory
@@ -271,6 +283,7 @@ static func settle(d: Dictionary) -> void:
 					break
 	while d.postmaster.size() > POSTMASTER_CAP:
 		d.postmaster.remove_at(0)
+	collect(d)
 
 static func _take(d: Dictionary, id: String) -> Dictionary:
 	for k in ["items", "vault", "postmaster"]:
@@ -395,6 +408,147 @@ static func cost_text(cost: Array) -> String:
 	parts.append("%d Nex" % int(cost[2]))
 	return " + ".join(parts)
 
+# --------------------------------------------------------------------------------------------- mods and collections
+## (owner, Dec 1: "next" → "Mods & Collections"). Every weapon and armour piece has one MOD socket; a mod, once unlocked
+## (`mods`: drops roll one now and then, Apex Gear sells two a day), can go in any piece of its kind as often as you like,
+## Destiny's way. Weapon mods change the gun (Weapons.Gun: mag, reload, handling, damage); armour mods add to the class's
+## feats (gunplay.feats, feats.gd keys — the views and combat already read them) through `apply_mods`, `hull_add` through
+## hull_bonus. COLLECTIONS (`collected`) remembers every piece you've owned and gets it back for Nex at its first power.
+const MODS := {
+	"backup_mag": { "name": "Backup Mag", "kind": "weapon", "text": "+30% magazine", "mag": 1.3 },
+	"loader": { "name": "Loader", "kind": "weapon", "text": "reloads 18% faster", "reload": 0.82 },
+	"freehand": { "name": "Freehand Grip", "kind": "weapon", "text": "+25 handling: draws and aims faster", "handling": 25.0 },
+	"spec": { "name": "Major Spec", "kind": "weapon", "text": "+7.7% damage", "damage": 1.077 },
+	"optics": { "name": "Targeting Optics", "kind": "helmet", "text": "headshots +10%", "head": 1.1 },
+	"ashes": { "name": "Ashes to Assets", "kind": "helmet", "text": "the super charges 20% faster", "super": 1.2 },
+	"induction": { "name": "Impact Induction", "kind": "gauntlets", "text": "melee +15%", "melee": 1.15 },
+	"kickstart": { "name": "Grenade Kickstart", "kind": "gauntlets", "text": "grenades recharge 20% faster", "grenade_rate": 1.2 },
+	"dampener": { "name": "Concussive Dampener", "kind": "chest", "text": "10% less damage taken", "taken": 0.9 },
+	"unbreakable": { "name": "Unbreakable", "kind": "chest", "text": "the guard holds 25% more", "guard": 1.25 },
+	"recuperation": { "name": "Recuperation", "kind": "legs", "text": "the shield starts recharging 25% sooner", "shield_delay": 0.75 },
+	"dexterity": { "name": "Dexterity", "kind": "legs", "text": "+15 handling on every weapon", "handling": 15.0 },
+	"resilience": { "name": "Resilience", "kind": "classItem", "text": "+15 hull", "hull_add": 15.0 },
+	"rush": { "name": "Rush", "kind": "classItem", "text": "the dodge recharges 20% faster", "dodge_cool": 0.8 },
+}
+## the feats keys an armour mod multiplies (the rest — hull_add, handling — add)
+const MOD_MULT := ["head", "super", "melee", "grenade_rate", "taken", "guard", "shield_delay", "dodge_cool"]
+const MOD_DROP := { "enemy": 0.02, "elite": 0.1, "boss": 0.4 }
+const MOD_PRICE := 2500
+
+## the mods that fit a piece: weapon mods in any weapon, armour mods in their own slot
+static func mods_for(it: Dictionary) -> Array:
+	var kind := "weapon" if String(it.get("slot", "")) in WEAPON_SLOTS else String(it.get("slot", ""))
+	var out: Array = []
+	for id in MODS:
+		if String(MODS[id].kind) == kind:
+			out.append(id)
+	return out
+
+static func owns_mod(d: Dictionary, id: String) -> bool:
+	return id in d.get("mods", [])
+
+## a mod unlocked for good; true when it was new
+static func unlock_mod(d: Dictionary, id: String) -> bool:
+	if not MODS.has(id) or owns_mod(d, id):
+		return false
+	if not d.has("mods"):
+		d.mods = []
+	d.mods.append(id)
+	return true
+
+## puts an owned mod in a piece ("" takes it out); "" or why not
+static func socket(d: Dictionary, item_id: String, mod_id: String) -> String:
+	var at := find_any(d, item_id)
+	if at.is_empty():
+		return "It's gone."
+	if mod_id == "":
+		(at.item as Dictionary).erase("mod")
+		return ""
+	if not owns_mod(d, mod_id):
+		return "You haven't unlocked %s." % String(MODS.get(mod_id, {}).get("name", mod_id))
+	if mod_id not in mods_for(at.item):
+		return "%s doesn't fit there." % String(MODS[mod_id].name)
+	at.item.mod = mod_id
+	return ""
+
+## what the worn armour's mods add up to: {key: factor or sum}
+static func armour_mods(d: Dictionary) -> Dictionary:
+	var out := {}
+	for slot in ARMOR_SLOTS:
+		var m := String(worn(d, slot).get("mod", ""))
+		if not MODS.has(m):
+			continue
+		for k in MODS[m]:
+			if k in ["name", "kind", "text"]:
+				continue
+			if k in MOD_MULT:
+				out[k] = float(out.get(k, 1.0)) * float(MODS[m][k])
+			else:
+				out[k] = float(out.get(k, 0.0)) + float(MODS[m][k])
+	return out
+
+## folds the worn armour's mods into a feats dictionary (gunplay.feats, in place)
+static func apply_mods(feats: Dictionary, d: Dictionary) -> void:
+	var am := armour_mods(d)
+	for k in am:
+		if k in MOD_MULT:
+			feats[k] = float(feats.get(k, 1.0)) * float(am[k])
+		elif k == "handling":
+			feats[k] = float(feats.get(k, 0.0)) + float(am[k])
+
+## sometimes a drop brings a mod with it (one not yet unlocked); returns its id or ""
+static func roll_mod(d: Dictionary, source: String, roll: float, pick: float) -> String:
+	if roll >= float(MOD_DROP.get(source, 0.0)):
+		return ""
+	var left: Array = MODS.keys().filter(func(id: String) -> bool: return not owns_mod(d, id))
+	if left.is_empty():
+		return ""
+	var id: String = left[int(pick * left.size()) % left.size()]
+	unlock_mod(d, id)
+	return id
+
+## the collections key for a piece (a weapon by name, an armour piece by its set and slot)
+static func collect_key(it: Dictionary) -> String:
+	if String(it.get("set", "")) != "":
+		return "a:%s:%s" % [it.set, it.slot]
+	return "w:%s|%s" % [it.get("name", ""), it.get("slot", "")]
+
+## remembers every piece held (bag, vault, Postmaster) — at the first power it was seen at
+static func collect(d: Dictionary) -> void:
+	if not d.has("collected") or not (d.collected is Dictionary):
+		d.collected = {}
+	for k in ["items", "vault", "postmaster"]:
+		for it in d.get(k, []):
+			var key := collect_key(it)
+			if not d.collected.has(key):
+				d.collected[key] = { "name": it.get("name", ""), "slot": it.get("slot", ""), "element": it.get("element", "KINETIC"),
+					"rarity": it.get("rarity", ""), "set": it.get("set", ""), "frame": it.get("frame", ""), "cls": it.get("cls", ""), "power": int(it.get("power", 100)) }
+
+## what pulling a piece from Collections costs
+static func collect_price(entry: Dictionary) -> int:
+	var r := rarity_of(entry)
+	return int(round(float(RARITY_PRICE.get("epic" if r == "legendary" else r, 600)) * 0.5))
+
+## a fresh copy of a collected piece, into the bag (or the Postmaster when the slot's full); "" or why not
+static func pull_collection(d: Dictionary, profile: Dictionary, key: String) -> String:
+	var e: Dictionary = (d.get("collected", {}) as Dictionary).get(key, {})
+	if e.is_empty():
+		return "You've never owned that."
+	var price := collect_price(e)
+	if int(profile.get("nex", 0)) < price:
+		return "Needs %d Nex (you have %d)." % [price, int(profile.get("nex", 0))]
+	profile.nex = int(profile.nex) - price
+	var it := { "name": e.name, "slot": e.slot, "element": e.element, "frame": e.frame, "cls": e.cls, "power": int(e.power), "level": 1,
+		"source": "Collections", "id": "col-%d" % int(d.next_id) }
+	if String(e.get("set", "")) != "":
+		it.set = e.set
+	if String(e.get("rarity", "")) != "":
+		it.rarity = e.rarity
+	d.next_id = int(d.next_id) + 1
+	d.items.append(it)
+	settle(d)
+	return ""
+
 # --------------------------------------------------------------------------------------------- shops (the mall)
 const PROFILE := "user://profile.json"
 ## Haven Home's catalogue: furnishings for Apartment 12-04, by the room slot each fills
@@ -487,7 +641,7 @@ static func buy_furniture(d: Dictionary, profile: Dictionary, id: String) -> Str
 const RARITY_PRICE := { "common": 600, "uncommon": 1400, "rare": 3000, "epic": 6500, "exotic": 14000 }
 const ARMOR_PRICE := 1800
 const SHOPS := {
-	"apex": { "name": "Apex Gear", "weapons": 8, "armor": 4, "rarities": ["common", "uncommon", "rare"], "via": ["shop", "loot"], "markup": 1.0, "bonus": 5 },
+	"apex": { "name": "Apex Gear", "weapons": 8, "armor": 4, "rarities": ["common", "uncommon", "rare"], "via": ["shop", "loot"], "markup": 1.0, "bonus": 5, "mods": 2 },
 	"rusty": { "name": "Rusty Trigger", "weapons": 6, "armor": 0, "rarities": ["epic"], "via": ["boss"], "markup": 1.5, "bonus": 15,
 		"hot": 3, "exotic": true },
 }
@@ -548,6 +702,9 @@ static func shop_stock(shop: String, day: int) -> Array:
 		for cid in CONTRABAND:
 			var c: Dictionary = CONTRABAND[cid]
 			out.append({ "offer": "c:" + cid, "kind": "contraband", "id": cid, "name": c.name, "line": c.line, "price": int(c.price), "needs": String(c.get("needs", "")) })
+	if int(spec.get("mods", 0)) > 0:
+		for id in _daily_order(MODS.keys(), day, shop + "-mods").slice(0, int(spec.mods)):
+			out.append({ "offer": "m:" + String(id), "kind": "mod", "id": id, "name": "%s mod" % MODS[id].name, "line": String(MODS[id].text), "price": MOD_PRICE })
 	if int(spec.armor) > 0:
 		var pieces: Array = []
 		for st in data().get("armorSets", []):
@@ -578,6 +735,14 @@ static func buy_offer(d: Dictionary, profile: Dictionary, shop: String, offer: D
 		profile.nex = int(profile.nex) - price
 		d.contraband.append(cid)
 		return "Bought the %s · -%d Nex" % [offer.name, price]
+	if String(offer.get("kind", "")) == "mod":
+		if owns_mod(d, String(offer.id)):
+			return "You already have %s" % offer.name
+		if int(profile.nex) < price:
+			return "Needs %d Nex (you have %d)" % [price, int(profile.nex)]
+		profile.nex = int(profile.nex) - price
+		unlock_mod(d, String(offer.id))
+		return "Unlocked %s · -%d Nex · slot it from a piece's card" % [offer.name, price]
 	if int(profile.nex) < price:
 		return "Needs %d Nex (you have %d)" % [price, int(profile.nex)]
 	profile.nex = int(profile.nex) - price

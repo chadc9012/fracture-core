@@ -48,6 +48,7 @@ func _init() -> void:
 	print("transmog and a clean round trip: ", r7)
 	ok = ok and r7
 	# the Nexus court shops: a stock per day that stays put within the day and turns over, prices, a purchase into the bag
+	# (Apex: 8 guns, 4 armour pieces and, since Dec 1, two mods)
 	var apex := Gear.shop_stock("apex", 20000)
 	var apex2 := Gear.shop_stock("apex", 20000)
 	var apex3 := Gear.shop_stock("apex", 20001)
@@ -57,7 +58,7 @@ func _init() -> void:
 	var hot := rusty.filter(func(o): return o.get("hot", false))
 	var exo := rusty.filter(func(o): return o.get("exotic", false))
 	var cb := rusty.filter(func(o): return o.kind == "contraband")
-	var r8: bool = apex.size() == 12 and str(apex) == str(apex2) and str(apex) != str(apex3) and epics.size() == 6 and hot.size() == 3 and exo.size() == 1 and cb.size() == Gear.CONTRABAND.size()
+	var r8: bool = apex.size() == 14 and apex.filter(func(o): return o.kind == "mod").size() == 2 and str(apex) == str(apex2) and str(apex) != str(apex3) and epics.size() == 6 and hot.size() == 3 and exo.size() == 1 and cb.size() == Gear.CONTRABAND.size()
 	for o in epics:
 		r8 = r8 and o.rarity == "epic" and int(o.price) == 9750
 	for o in hot:

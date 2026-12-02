@@ -50,6 +50,7 @@ var slot := "primary"
 var picking := false        # the bag for `slot` is up
 var inspect_id := ""        # the card being inspected (bag, vault or Postmaster)
 var infusing := false       # the inspect card lists what could feed it
+var modding := false        # the inspect card lists the mods that fit
 var vault_filter := "all"   # VAULT: all / weapons / armour
 var profile_dirty := false
 var _confirm := ""          # the dismantle waiting for its second tap
@@ -366,6 +367,7 @@ func show_tab(t: String) -> void:
 	picking = false
 	inspect_id = ""
 	infusing = false
+	modding = false
 	var want_civ := t in ["OUTFITS", "LOOK"]
 	if want_civ != civ or not _model:
 		civ = want_civ
@@ -512,8 +514,9 @@ func _picker_refresh() -> void:
 	back.custom_minimum_size = Vector2(80, 42)
 	back.focus_mode = Control.FOCUS_NONE
 	back.pressed.connect(func() -> void:
-		if infusing:
+		if infusing or modding:
 			infusing = false
+			modding = false
 		elif inspect_id != "":
 			inspect_id = ""
 		else:
@@ -538,9 +541,11 @@ func _picker_refresh() -> void:
 			_picker_refresh()
 			return
 		slot = String(it.slot)
-		t.text = ("INFUSE INTO " if infusing else "") + String(it.get("name", "")).to_upper()
+		t.text = ("INFUSE INTO " if infusing else ("MOD FOR " if modding else "")) + String(it.get("name", "")).to_upper()
 		if infusing:
 			_infuse_list(body, it)
+		elif modding:
+			_mod_list(body, it)
 		else:
 			_inspect(body, it)
 		return
@@ -658,6 +663,7 @@ func _inspect(body: VBoxContainer, it: Dictionary) -> void:
 				l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				l.add_theme_font_size_override("font_size", 13)
 				body.add_child(l)
+	_mod_row(body, it)
 	_actions(body, it, on)
 
 ## the inspect card's buttons, Destiny's: EQUIP / TAKE OFF (or TO THE BAG from the vault and the Postmaster), then LOCK,
@@ -785,6 +791,50 @@ func infuse_with(target: String, fuel: String) -> void:
 		_said = String(r.why)
 	_gear_saved()
 
+## the piece's mod socket: what's in it, and CHANGE
+func _mod_row(body: VBoxContainer, it: Dictionary) -> void:
+	var m := String(it.get("mod", ""))
+	var md: Dictionary = Gear.MODS.get(m, {})
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 6)
+	body.add_child(h)
+	var l := Label.new()
+	l.text = ("MOD · %s — %s" % [md.name, md.text]) if not md.is_empty() else "MOD · empty socket"
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", 13)
+	l.modulate = Color(0.55, 0.85, 1.0) if not md.is_empty() else Color(0.6, 0.64, 0.7)
+	h.add_child(l)
+	var have := Gear.mods_for(it).filter(func(id: String) -> bool: return Gear.owns_mod(gear, id)).size()
+	var b := _small(h, "CHANGE (%d)" % have, func() -> void:
+		modding = true
+		_said = ""
+		_refresh())
+	b.size_flags_horizontal = Control.SIZE_SHRINK_END
+	b.custom_minimum_size = Vector2(120, 40)
+
+## the mods that fit this piece: the ones unlocked to tap, the rest greyed with where they come from
+func _mod_list(body: VBoxContainer, it: Dictionary) -> void:
+	var id := String(it.id)
+	var cur := String(it.get("mod", ""))
+	_row("Empty the socket", cur == "", RARITY.common, func() -> void: slot_mod(id, ""), 44, body)
+	for m in Gear.mods_for(it):
+		var md: Dictionary = Gear.MODS[m]
+		var own := Gear.owns_mod(gear, m)
+		var mid := String(m)
+		var b := _row("%s%s\n%s" % [md.name, "   ✓" if cur == m else "", md.text if own else (String(md.text) + " · locked: drops, or Apex Gear's mods of the day")],
+			cur == m, RARITY.rare if own else Color(0.5, 0.52, 0.56), func() -> void: slot_mod(id, mid), 54, body)
+		b.disabled = not own
+	if _said != "":
+		_heading(_said, body)
+
+func slot_mod(item_id: String, mod_id: String) -> void:
+	_said = Gear.socket(gear, item_id, mod_id)
+	if _said == "":
+		_said = "Mod slotted." if mod_id != "" else "Socket emptied."
+		modding = false
+	_gear_saved()
+
 # --- INVENTORY and VAULT (Destiny's) --------------------------------------------------------------------------------------
 
 func _inventory_tab() -> void:
@@ -805,6 +855,12 @@ func _inventory_tab() -> void:
 			_refresh(), 40)
 		if Gear.bag_count(gear, sl) >= Gear.BAG_CAP:
 			b.modulate = Color(1.0, 0.75, 0.45)
+	var owned := Gear.MODS.keys().filter(func(m: String) -> bool: return Gear.owns_mod(gear, m))
+	_heading("MODS   %d / %d unlocked" % [owned.size(), Gear.MODS.size()])
+	for m in Gear.MODS:
+		var md: Dictionary = Gear.MODS[m]
+		var kind := "Weapons" if String(md.kind) == "weapon" else String(Gear.SLOT_NAME.get(String(md.kind), md.kind))
+		_line(("◆ " if Gear.owns_mod(gear, m) else "◇ ") + "%s  ·  %s" % [md.name, kind], "owned" if Gear.owns_mod(gear, m) else "locked")
 	var post: Array = gear.get("postmaster", [])
 	_heading("POSTMASTER   %d / %d" % [post.size(), Gear.POSTMASTER_CAP])
 	if post.is_empty():
@@ -831,13 +887,16 @@ func _vault_tab() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	_list.add_child(row)
-	for f in [["all", "ALL"], ["weapons", "WEAPONS"], ["armour", "ARMOUR"]]:
+	for f in [["all", "ALL"], ["weapons", "WEAPONS"], ["armour", "ARMOUR"], ["collections", "COLLECTIONS"]]:
 		var key: String = f[0]
 		var b := _small(row, String(f[1]), func() -> void:
 			vault_filter = key
 			_refresh())
 		if vault_filter == key:
 			b.modulate = Color(0.55, 1.0, 0.8)
+	if vault_filter == "collections":
+		_collections()
+		return
 	var order: Array = Gear.WEAPON_SLOTS + Gear.ARMOR_SLOTS
 	var shown: Array = vault.filter(func(it: Dictionary) -> bool:
 		return vault_filter == "all" or (vault_filter == "weapons") == (String(it.slot) in Gear.WEAPON_SLOTS))
@@ -851,6 +910,39 @@ func _vault_tab() -> void:
 	var grid := _grid(_list)
 	for it: Dictionary in shown:
 		grid.add_child(_card(it))
+
+## COLLECTIONS: every piece you've owned, by slot; tap to get a fresh copy at the power it first came at, for Nex
+func _collections() -> void:
+	var col: Dictionary = gear.get("collected", {})
+	_note.text = "COLLECTIONS · %d pieces owned once. Get a fresh copy at its first power for Nex (you have %d)." % [col.size(), int(profile.get("nex", 0))]
+	var keys: Array = col.keys()
+	var order: Array = Gear.WEAPON_SLOTS + Gear.ARMOR_SLOTS
+	keys.sort_custom(func(a: String, b: String) -> bool:
+		var ea: Dictionary = col[a]
+		var eb: Dictionary = col[b]
+		if ea.slot != eb.slot:
+			return order.find(ea.slot) < order.find(eb.slot)
+		return String(ea.name) < String(eb.name))
+	var last := ""
+	for k in keys:
+		var e: Dictionary = col[k]
+		if String(e.slot) != last:
+			last = String(e.slot)
+			_heading(String(Gear.SLOT_NAME.get(last, last)).to_upper())
+		var key := String(k)
+		_row("%s   ✦ %d\n%s · %s — %d Nex" % [e.name, int(e.power), Gear.rarity_of(e).capitalize(), String(e.element).capitalize(), Gear.collect_price(e)],
+			false, RARITY.get(Gear.rarity_of(e), RARITY.common), func() -> void: pull_collection(key), 52)
+	if _said != "":
+		_heading(_said)
+
+func pull_collection(key: String) -> void:
+	_said = Gear.pull_collection(gear, profile, key)
+	if _said == "":
+		Gear.profile_save(profile)
+		profile_dirty = true
+		var where := String(Gear.find_any(gear, "col-%d" % (int(gear.next_id) - 1)).get("where", "bag"))
+		_said = "A fresh copy is in your %s." % ("Postmaster (the slot was full)" if where == "postmaster" else "bag")
+	_gear_saved()
 
 func _line(left: String, right: String) -> void:
 	var h := HBoxContainer.new()

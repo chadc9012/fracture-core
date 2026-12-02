@@ -67,7 +67,12 @@ func _gunplay() -> Node3D:
 
 ## damage the operator dealt (gunplay's hit signal) fills the super
 func on_damage(dmg: float) -> void:
-	energy = minf(SUPER_COST, energy + dmg * SUPER_PER_DAMAGE)
+	energy = minf(SUPER_COST, energy + dmg * SUPER_PER_DAMAGE * _super_rate())
+
+## the helmet's Ashes to Assets (gear_store.gd MODS, in gunplay.feats)
+func _super_rate() -> float:
+	var g := _gunplay() if close else null
+	return float(g.feats.get("super", 1.0)) if g and g.feats is Dictionary else 1.0
 
 func ready_frac(i: int) -> float:
 	var k: Dictionary = kit()[i]
@@ -121,7 +126,7 @@ func step(dt: float) -> void:
 	var p := _player()
 	if not p:
 		return
-	energy = minf(SUPER_COST, energy + SUPER_PASSIVE * dt)
+	energy = minf(SUPER_COST, energy + SUPER_PASSIVE * dt * _super_rate())
 	for i in 2:
 		cool[i] = maxf(0.0, cool[i] - dt)
 	juggernaut = maxf(0.0, juggernaut - dt)

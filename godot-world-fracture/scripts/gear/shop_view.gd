@@ -81,6 +81,11 @@ func refresh() -> void:
 	elif shop == "apex":
 		_line.text = _line.text if _line.text != "" else "Today's stock · new each day"
 		for o in Gear.shop_stock(shop, Gear.today()):
+			if String(o.kind) == "mod":
+				# today's mods (gear_store.gd MODS): unlocked for good, slotted from a piece's card in the character menu
+				var have := Gear.owns_mod(gear, String(o.id))
+				_list.add_child(_row(String(o.name), String(o.line) + " · unlocks for good", "OWNED" if have else "%d Nex" % int(o.price), have, func(): _line.text = Gear.buy_offer(gear, profile, shop, o, op_power); changed.emit(); refresh()))
+				continue
 			var kind := ("%s · %s" % [Gear.SLOT_NAME.get(String(o.slot), String(o.slot)), String(o.rarity).capitalize()])
 			_list.add_child(_row("%s · %s" % [o.name, kind], "%s · rolls ~%d power" % [String(o.element).capitalize(), int(op_power) + int(Gear.SHOPS[shop].bonus)], "%d Nex" % int(o.price), false, func(): _line.text = Gear.buy_offer(gear, profile, shop, o, op_power); changed.emit(); refresh()))
 	else:

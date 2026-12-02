@@ -867,6 +867,8 @@ func _hit_operator(damage: float, src := Vector3.INF, melee := false, attacker: 
 		if damage <= 0.0:
 			return
 	damage *= level_damage(level)   # the hostile's level (a boss's too: it hits through here)
+	if gunplay and gunplay.feats is Dictionary:
+		damage *= float(gunplay.feats.get("taken", 1.0))     # the chest's Concussive Dampener (gear_store.gd MODS)
 	_operator_flinch(damage, src, melee)
 	since_hit = 0.0
 	Feats.note_hit_taken()          # a hit breaks a parry run and spoils a clean boss (feats.gd)

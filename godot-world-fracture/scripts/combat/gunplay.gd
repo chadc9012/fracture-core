@@ -16,6 +16,7 @@ const Grenades := preload("res://scripts/combat/grenades.gd")
 const CloseCombat := preload("res://scripts/combat/close_combat.gd")
 const HeavyWeapons := preload("res://scripts/combat/heavy_weapons.gd")
 const Feats := preload("res://scripts/progress/feats.gd")
+const Gear := preload("res://scripts/gear/gear_store.gd")
 ## Tracer's mark: a marked Target takes this much more from every bolt and grenade
 const MARK_MULT := 1.33
 const MODELS := "res://models/weapons/"
@@ -166,6 +167,7 @@ func setup(p: Node3D, boxes: Array[AABB]) -> void:
 		guns.append(Weapons.Gun.new(f))
 	_rng.seed = 7
 	feats = Feats.mods(Feats.profile())
+	Gear.apply_mods(feats, Gear.load_save())     # the worn armour's mods (gear_store.gd MODS)
 	if "speed_mult" in p:
 		p.speed_mult = float(feats.get("speed", 1.0))
 	_mount()
@@ -193,6 +195,11 @@ func setup(p: Node3D, boxes: Array[AABB]) -> void:
 ## the character menu changed the worn weapons: a view armed from the gear (set_loadout) takes the new loadout
 var _from_gear := false
 func reload_gear() -> void:
+	# the armour's mods may have changed: the feats again, in place (close_combat / grenades hold this dictionary)
+	var f := Feats.mods(Feats.profile())
+	Gear.apply_mods(f, Gear.load_save())
+	feats.clear()
+	feats.merge(f)
 	if _from_gear:
 		var G := preload("res://scripts/gear/gear_store.gd")
 		set_loadout(G.loadout(G.load_save()))
@@ -481,6 +488,14 @@ func set_loadout(list: Array) -> void:
 		g.element = String(w.get("element", "KINETIC")).to_upper()
 		g.rarity = String(w.get("rarity", ""))
 		g.perks = Weapons.item_perks(String(w.get("id", w.name)), f, g.rarity, String(w.name))
+		# the piece's mod and the legs' Dexterity (gear_store.gd MODS, folded into feats by apply_mods)
+		var md: Dictionary = Gear.MODS.get(String(w.get("mod", "")), {})
+		g.mod = String(w.get("mod", ""))
+		g.mag_bonus = float(md.get("mag", 1.0))
+		g.reload_bonus = float(md.get("reload", 1.0))
+		g.damage_bonus = float(md.get("damage", 1.0))
+		g.handling_bonus = float(md.get("handling", 0.0)) + float(feats.get("handling", 0.0))
+		g.mag = g.mag_max()
 		guns.append(g)
 	current = 0
 	for i in guns.size():

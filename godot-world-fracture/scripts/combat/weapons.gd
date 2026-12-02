@@ -193,6 +193,12 @@ class Gun:
 	var element := "KINETIC"
 	var perks: Array = []
 	var rarity := ""
+	## the piece's mod (gear_store.gd MODS: mag / reload / handling / damage) and the legs' Dexterity, set by gunplay's loadout
+	var mod := ""
+	var mag_bonus := 1.0
+	var reload_bonus := 1.0
+	var handling_bonus := 0.0
+	var damage_bonus := 1.0
 	var shot_i := 0              # shots in the current string (recoil pattern index)
 	var since_shot := 9.0
 	var drawing := 0.0           # seconds until a just-drawn gun can fire
@@ -219,24 +225,24 @@ class Gun:
 		return perks.has(k)
 	## draw the gun (a swap): it fires after its handling time
 	func draw() -> void:
-		var h := float(def().get("handling", 50)) + (25.0 if has_perk("backup_plan") else 0.0)
+		var h := float(def().get("handling", 50)) + (25.0 if has_perk("backup_plan") else 0.0) + handling_bonus
 		drawing = lerpf(0.55, 0.15, clampf(h / 100.0, 0.0, 1.0))
 		charge = 0.0
 		_was_trigger = false
 	## seconds to raise the sights (ADS), by handling
 	func ads_time() -> float:
-		var h := float(def().get("handling", 50)) + (45.0 if has_perk("snapshot") else 0.0)
+		var h := float(def().get("handling", 50)) + (45.0 if has_perk("snapshot") else 0.0) + handling_bonus
 		return lerpf(0.35, 0.1, clampf(h / 100.0, 0.0, 1.0))
 	## the perks' damage factor right now
 	func damage_mult() -> float:
-		var m := mult * (1.0 + 0.1 * _stacks) * (_boost if _boost_t > 0.0 else 1.0)
+		var m := mult * damage_bonus * (1.0 + 0.1 * _stacks) * (_boost if _boost_t > 0.0 else 1.0)
 		if has_perk("backup_plan"):
 			m *= 0.85
 		if has_perk("impact_casing"):
 			m *= 1.1
 		return m
 	func reload_mult() -> float:
-		return (0.6 if _fast_t > 0.0 else 1.0) * (1.0 - 0.06 * _rapid)
+		return (0.6 if _fast_t > 0.0 else 1.0) * (1.0 - 0.06 * _rapid) * reload_bonus
 	func stability_bonus() -> float:
 		return 6.0 * _rapid
 	## a hit landed: rapid hit / overcharge. Returns an extra factor for this hit (overcharge ×3)
@@ -260,8 +266,8 @@ class Gun:
 			_boost = 1.5
 			_boost_t = 5.0
 		if has_perk("subsistence"):
-			var back := maxi(1, int(def().mag) / 5)
-			var take := mini(back, mini(reserve, int(def().mag) - mag))
+			var back := maxi(1, mag_max() / 5)
+			var take := mini(back, mini(reserve, mag_max() - mag))
 			mag += take
 			reserve -= take
 	## the perk clocks
@@ -285,6 +291,9 @@ class Gun:
 		return 1.0 - reloading / reload_full
 	func def() -> Dictionary:
 		return FRAMES[frame]
+	## the magazine's size with its mod (Backup Mag)
+	func mag_max() -> int:
+		return maxi(1, int(round(int(def().mag) * mag_bonus)))
 	## advances timers; returns how many bolts leave the barrel this step (the rest of a burst, or the first of a new pull)
 	func step(dt: float, trigger: bool) -> int:
 		var shots := 0
@@ -299,7 +308,7 @@ class Gun:
 		if reloading > 0.0:
 			reloading -= dt
 			if reloading <= 0.0:
-				var want: int = int(def().mag) - mag
+				var want: int = mag_max() - mag
 				var take := mini(want, reserve)
 				mag += take
 				reserve -= take
@@ -364,7 +373,7 @@ class Gun:
 	func reload() -> bool:
 		if def().has("draw"):
 			return false
-		if reloading > 0.0 or mag >= int(def().mag) or reserve <= 0:
+		if reloading > 0.0 or mag >= mag_max() or reserve <= 0:
 			return false
 		# a tactical reload (rounds still in) skips the chambering: 85% of the empty reload
 		tactical = mag > 0

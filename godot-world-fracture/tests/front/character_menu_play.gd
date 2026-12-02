@@ -115,6 +115,33 @@ func _ready() -> void:
 	_press(m._picker, "DISMANTLE")
 	_press(m._picker, "SURE?")
 	check("DISMANTLE (twice) breaks it down for Nex (%d → %d)" % [nex0, int(m.profile.get("nex", 0))], Gear.find_any(Gear.load_save(), old).is_empty() and int(m.profile.get("nex", 0)) > nex0)
+	# a mod in the new primary from its card, and the Dampener in the chest
+	Gear.unlock_mod(m.gear, "backup_mag")
+	Gear.unlock_mod(m.gear, "dampener")
+	m.show_tab("CHARACTER")
+	m.inspect_id = other
+	m._refresh()
+	await get_tree().process_frame
+	_press(m._picker, "CHANGE")
+	await get_tree().process_frame
+	check("CHANGE lists the mods that fit", m.modding and _find(m._picker, "Backup Mag") != null)
+	if OS.has_environment("OUT"):
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s_mods.png" % OS.get_environment("OUT"))
+	_press(m._picker, "Backup Mag")
+	check("tapping one slots it", String(Gear.find_any(Gear.load_save(), other).item.get("mod", "")) == "backup_mag")
+	m.slot_mod(String(m.gear.equipped.chest), "dampener")
+	m.show_tab("VAULT")
+	m.vault_filter = "collections"
+	m._refresh()
+	await get_tree().process_frame
+	check("VAULT → COLLECTIONS lists what you've owned (%d rows)" % m._list.get_child_count(), m._list.get_child_count() >= 6)
+	if OS.has_environment("OUT"):
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s_collections.png" % OS.get_environment("OUT"))
+	m.vault_filter = "all"
 	m.show_tab("INVENTORY")
 	await get_tree().process_frame
 	check("INVENTORY lists currencies, materials, the bag and the Postmaster (%d rows)" % m._list.get_child_count(), m._list.get_child_count() >= 12)
@@ -160,6 +187,8 @@ func _ready() -> void:
 	check("the gear save holds the new primary", String(Gear.load_save().equipped.get("primary", "")) == other)
 	check("the view's own gear copy was refreshed in place", String(gear.equipped.get("primary", "")) == other)
 	check("the gun in hand is the new one (%s)" % gp.gun().label, String(gp.gun().label) == name_of)
+	check("with its Backup Mag (%d rounds, %d without)" % [gp.gun().mag_max(), int(gp.gun().def().mag)], gp.gun().mag_max() > int(gp.gun().def().mag) and gp.gun().mod == "backup_mag")
+	check("and the chest's Dampener in the feats", is_equal_approx(float(gp.feats.get("taken", 1.0)), 0.9))
 	check("the look save holds the new hair", String(Store.load_look().hair) == new_hair)
 	check("the body in the view wears it", String(op.rig.look.hair) == new_hair)
 	if glasses != "":

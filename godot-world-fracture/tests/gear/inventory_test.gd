@@ -73,5 +73,46 @@ func _init() -> void:
 	check("merged: the piece is where the newer copy put it, once", Gear.find_any(md, String(moving.id)).where == "vault"
 		and md.items.filter(func(it: Dictionary) -> bool: return it.id == moving.id).is_empty())
 	check("merged: the dismantled piece doesn't come back", Gear.find_any(md, String(doomed.id)).is_empty())
+	# mods: unlocked for good, one per piece, the right kind only; the armour's add up into the feats
+	var g2 := Gear.fresh()
+	var wp := String(g2.equipped.primary)
+	check("a locked mod won't go in", Gear.socket(g2, wp, "backup_mag") != "")
+	check("unlocking a mod", Gear.unlock_mod(g2, "backup_mag") and not Gear.unlock_mod(g2, "backup_mag"))
+	check("a weapon mod goes in a weapon", Gear.socket(g2, wp, "backup_mag") == "" and String(Gear.item(g2, wp).mod) == "backup_mag")
+	Gear.unlock_mod(g2, "dampener")
+	Gear.unlock_mod(g2, "resilience")
+	check("an armour mod won't go in a weapon", Gear.socket(g2, wp, "dampener") != "")
+	var chest := String(g2.equipped.chest)
+	check("the chest takes Concussive Dampener", Gear.socket(g2, chest, "dampener") == "")
+	var hull0 := Gear.hull_bonus(g2)
+	var ci := { "id": "ci-1", "name": "Bond", "slot": "classItem", "power": 80, "mod": "resilience" }
+	g2.items.append(ci)
+	g2.equipped.classItem = "ci-1"
+	check("Resilience adds 15 hull to the armour's", is_equal_approx(float(Gear.armour_mods(g2).get("hull_add", 0.0)), 15.0) and Gear.hull_bonus(g2) >= 15.0)
+	var feats := { "shield_delay": 1.0 }
+	Gear.apply_mods(feats, g2)
+	check("the dampener makes the feats take 10%% less (%s)" % str(feats), is_equal_approx(float(feats.get("taken", 1.0)), 0.9))
+	check("the loadout carries the gun's mod", Gear.loadout(g2)[0].mod == "backup_mag")
+	var gun := preload("res://scripts/combat/weapons.gd").Gun.new("AUTO")
+	gun.mag_bonus = 1.3
+	check("Backup Mag: a 32-round auto rifle holds %d" % gun.mag_max(), gun.mag_max() == 42)
+	# a shop sells two mods a day
+	var stock := Gear.shop_stock("apex", 100).filter(func(o: Dictionary) -> bool: return o.kind == "mod")
+	check("Apex Gear has two mods today", stock.size() == 2)
+	var pf := { "nex": 5000, "xp": 0 }
+	var g3 := Gear.fresh()
+	var said := Gear.buy_offer(g3, pf, "apex", stock[0], 100.0)
+	check("buying one unlocks it (%s)" % said, Gear.owns_mod(g3, String(stock[0].id)) and int(pf.nex) == 5000 - Gear.MOD_PRICE)
+	# collections
+	Gear.settle(g3)
+	var keys: Array = g3.collected.keys()
+	check("Collections remembers what you've held (%d)" % keys.size(), keys.size() >= 5)
+	var before := int(g3.next_id)
+	said = Gear.pull_collection(g3, pf, String(keys[0]))
+	check("a fresh copy from Collections, for Nex (%s)" % said, said == "" and int(g3.next_id) == before + 1)
+	pf.nex = 0
+	check("not without the Nex", Gear.pull_collection(g3, pf, String(keys[0])) != "")
+	var c2 := Gear.clean(JSON.parse_string(JSON.stringify(g3)))
+	check("the save keeps mods and Collections", c2.mods.size() == 1 and c2.collected.size() == g3.collected.size())
 	print("Inventory test: ", ok)
 	quit(0 if ok else 1)
