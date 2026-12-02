@@ -547,6 +547,35 @@ static func sealed(d: Dictionary) -> Array:
 				out.append(it)
 	return out
 
+## an engram of a set rarity (the season pass's rewards): "exotic" an exotic weapon, "legendary" a boss-tier weapon or a set
+## armour piece; sealed into `engrams` like a drop. Returns the piece ({} when the catalogue has none)
+static func engram_of(d: Dictionary, rarity: String, op_power: float, rng_seed: int) -> Dictionary:
+	var r := RandomNumberGenerator.new()
+	r.seed = rng_seed
+	var it: Dictionary
+	var sets: Array = data().get("armorSets", [])
+	if rarity != "exotic" and r.randf() < 0.4 and not sets.is_empty():
+		var s: Dictionary = sets[r.randi() % sets.size()]
+		var slot: String = ARMOR_SLOTS[r.randi() % ARMOR_SLOTS.size()]
+		it = { "name": s.pieces[slot], "slot": slot, "element": s.element, "set": s.id, "frame": "", "cls": "" }
+	else:
+		var want := "exotic" if rarity == "exotic" else "epic"
+		var pool: Array = data().get("weapons", []).filter(func(w: Dictionary) -> bool: return String(w.rarity) == want)
+		if pool.is_empty():
+			return {}
+		var w: Dictionary = pool[r.randi() % pool.size()]
+		it = { "name": w.name, "slot": w.slot, "element": w.element, "frame": w.frame, "cls": w.cls, "rarity": w.rarity }
+	it.id = "drop-%d" % int(d.next_id)
+	d.next_id = int(d.next_id) + 1
+	it.power = int(clampf(op_power + r.randf_range(0.0, 20.0), 80.0, 500.0))
+	it.level = 1
+	it.source = "Season"
+	it.sealed = true
+	if not d.has("engrams"):
+		d.engrams = []
+	d.engrams.append(it)
+	return it
+
 ## decrypts an engram: the piece goes to the bag (the Postmaster when its slot's full); returns it, or {}
 static func decrypt(d: Dictionary, id: String) -> Dictionary:
 	var at := find_any(d, id)

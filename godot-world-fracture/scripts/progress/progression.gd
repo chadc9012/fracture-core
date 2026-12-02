@@ -11,6 +11,7 @@ const WorldStory := preload("res://scripts/progress/world_story.gd")
 const Feats := preload("res://scripts/progress/feats.gd")
 const Bounties := preload("res://scripts/progress/bounties.gd")
 const Triumphs := preload("res://scripts/progress/triumphs.gd")
+const Season := preload("res://scripts/progress/season.gd")
 
 const XP_PER_LEVEL := 400
 const HULL_PER_LEVEL := 4.0
@@ -139,6 +140,8 @@ static func grant(p: Dictionary, source: String, nex: int, xp: int, note := "", 
 	for l in WorldStory.contribute(p, source):
 		lines.append(String(l))
 	for l in Feats.pending():
+		lines.append(String(l))
+	for l in Season.add_xp(p, xp):      # the season pass ranks on the same XP (season.gd)
 		lines.append(String(l))
 	if after > before:
 		lines.append("LEVEL %d — +%d power, +%d hull" % [after, 2 * (after - before), int(HULL_PER_LEVEL * (after - before))])

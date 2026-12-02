@@ -280,6 +280,31 @@ func _ready() -> void:
 			await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png("%s_seals.png" % OS.get_environment("OUT"))
 	m.triumphing = false
+	# SEASON PASS: ranks from XP, the free track, the premium track behind the store
+	var SP := preload("res://scripts/progress/season.gd")
+	SP.state(m.profile).xp = 12 * SP.XP_PER_RANK + 300
+	m._refresh()
+	(m._list.find_child("SeasonRow", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	var nex_s := int(m.profile.nex)
+	(m._picker.find_child("free_1", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	check("a free reward claimed (%d → %d Nex)" % [nex_s, int(m.profile.nex)], int(m.profile.nex) == nex_s + 200 and SP.claimed(Gear.profile_load(), 1, "free"))
+	check("premium locked without the pass", (m._picker.find_child("paid_1", true, false) as Button).disabled)
+	(m._picker.find_child("BuyPass", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	check("buying says the store isn't connected and unlocks nothing", not SP.owned(m.profile) and m._said.contains("store"))
+	SP.grant_pass(m.profile)
+	m._refresh()
+	await get_tree().process_frame
+	(m._picker.find_child("ClaimAll", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	check("with the pass, CLAIM ALL takes both tracks to rank 12", SP.waiting(Gear.profile_load()) == 0 and SP.claimed(Gear.profile_load(), 12, "paid"))
+	if OS.has_environment("OUT"):
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s_season.png" % OS.get_environment("OUT"))
+	m.seasoning = false
 	m.show_tab("CHARACTER")
 	# a new hair and a pair of glasses
 	var hairs: Array = Catalog.hair_for("female").map(func(h: Dictionary) -> String: return String(h.id))

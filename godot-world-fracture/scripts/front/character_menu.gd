@@ -34,6 +34,8 @@ const Subclass := preload("res://scripts/combat/subclass.gd")
 const Grenades := preload("res://scripts/combat/grenades.gd")
 const Abilities := preload("res://scripts/combat/abilities.gd")
 const Triumphs := preload("res://scripts/progress/triumphs.gd")
+const Season := preload("res://scripts/progress/season.gd")
+const SeasonStore := preload("res://scripts/progress/season_store.gd")
 
 const TABS := ["CHARACTER", "INVENTORY", "VAULT", "OUTFITS", "LOOK"]
 const RARITY := { "exotic": Color(1.0, 0.8, 0.25), "legendary": Color(0.72, 0.45, 1.0), "epic": Color(0.72, 0.45, 1.0),
@@ -60,6 +62,7 @@ var subclassing := false    # the SUBCLASS sheet is up (CHARACTER)
 var loadouting := false     # the LOADOUTS sheet is up (CHARACTER)
 var triumphing := false     # the TRIUMPHS sheet is up (CHARACTER)
 var seal_open := ""         # the seal whose triumphs it lists ("" = the seals)
+var seasoning := false      # the SEASON PASS sheet is up (CHARACTER)
 var vault_filter := "all"   # VAULT: all / weapons / armour
 var profile_dirty := false
 var _confirm := ""          # the dismantle waiting for its second tap
@@ -387,6 +390,7 @@ func show_tab(t: String) -> void:
 	loadouting = false
 	triumphing = false
 	seal_open = ""
+	seasoning = false
 	var want_civ := t in ["OUTFITS", "LOOK"]
 	if want_civ != civ or not _model:
 		civ = want_civ
@@ -525,6 +529,18 @@ func _character_tab() -> void:
 		_said = ""
 		_refresh(), 46)
 	trow.name = "TriumphsRow"
+	var sw := Season.waiting(profile)
+	var srow := _row("SEASON PASS · rank %d%s%s  ›" % [Season.rank(profile), "  ·  PREMIUM" if Season.owned(profile) else "", ("  ·  %d to claim" % sw) if sw > 0 else ""],
+		false, Color(0.55, 0.85, 1.0), func() -> void:
+			seasoning = true
+			triumphing = false
+			subclassing = false
+			loadouting = false
+			picking = false
+			inspect_id = ""
+			_said = ""
+			_refresh(), 46)
+	srow.name = "SeasonRow"
 	var style := Gear.outfit(str(gear.get("outfit", "")))
 	_row("ARMOUR STYLE · %s  ›" % String(style.get("name", "Standard issue")), false, RARITY.common,
 		func() -> void: show_tab("OUTFITS"), 46)
@@ -622,6 +638,101 @@ func _subclass_sheet(body: VBoxContainer) -> void:
 		fb.name = "Fragment_" + fid
 	if _said != "":
 		_heading(_said, body)
+
+# --- SEASON PASS: 100 ranks on the XP, a free track and a premium track ----------------------------------------------
+
+func _season_sheet(body: VBoxContainer) -> void:
+	var rk := Season.rank(profile)
+	var rp := Season.rank_progress(profile)
+	var own := Season.owned(profile)
+	var top := Label.new()
+	top.text = "RANK %d / %d  ·  %d / %d XP  ·  %d DAYS LEFT" % [rk, Season.RANKS, rp.x, rp.y, Season.days_left()]
+	top.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	top.add_theme_font_override("font", _spaced)
+	top.add_theme_font_size_override("font_size", 12)
+	body.add_child(top)
+	body.add_child(_bar(rp.x, rp.y, Color(0.55, 0.85, 1.0)))
+	var acts := HBoxContainer.new()
+	acts.add_theme_constant_override("separation", 6)
+	body.add_child(acts)
+	if own:
+		var pl := Label.new()
+		pl.text = "◆ PREMIUM PASS"
+		pl.add_theme_color_override("font_color", Color(0.96, 0.82, 0.4))
+		pl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		acts.add_child(pl)
+	else:
+		var buy := _small(acts, "GET THE PREMIUM PASS", func() -> void:
+			_said = SeasonStore.buy(profile)
+			_refresh())
+		buy.name = "BuyPass"
+		buy.add_theme_color_override("font_color", Color(0.96, 0.82, 0.4))
+	var n := Season.waiting(profile)
+	var ca := _small(acts, "CLAIM ALL (%d)" % n, func() -> void: season_claim_all())
+	ca.name = "ClaimAll"
+	ca.disabled = n == 0
+	if _said != "":
+		_heading(_said, body)
+	var head := HBoxContainer.new()
+	body.add_child(head)
+	for c in [["RANK", 64.0, false], ["FREE", 0.0, true], ["PREMIUM", 0.0, true]]:
+		var hl := Label.new()
+		hl.text = String(c[0])
+		hl.custom_minimum_size = Vector2(float(c[1]), 0)
+		hl.add_theme_font_override("font", _spaced)
+		hl.add_theme_font_size_override("font_size", 11)
+		hl.modulate = Color(0.6, 0.64, 0.7)
+		if bool(c[2]):
+			hl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		head.add_child(hl)
+	for r in range(1, Season.RANKS + 1):
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		body.add_child(row)
+		var rl := Label.new()
+		rl.text = str(r)
+		rl.custom_minimum_size = Vector2(64, 0)
+		rl.add_theme_font_size_override("font_size", 15)
+		rl.modulate = Color(1, 1, 1) if r <= rk else Color(0.45, 0.48, 0.54)
+		row.add_child(rl)
+		for track in ["free", "paid"]:
+			var rw := Season.reward(r, track)
+			var got := Season.claimed(profile, r, track)
+			var can := Season.can_claim(profile, r, track)
+			var mark := "✓ " if got else ("◇ " if track == "paid" and not own else "")
+			var b := Button.new()
+			b.name = "%s_%d" % [track, r]
+			b.text = (mark + String(rw.text)) if not rw.is_empty() else "—"
+			b.focus_mode = Control.FOCUS_NONE
+			b.clip_text = true
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			b.custom_minimum_size = Vector2(0, 40)
+			b.add_theme_font_size_override("font_size", 12)
+			b.disabled = not can
+			var tint := Color(0.96, 0.82, 0.4) if track == "paid" else Color(0.85, 0.9, 1.0)
+			b.modulate = Color(0.55, 1.0, 0.8) if got else (tint if r <= rk else Color(tint.r, tint.g, tint.b, 0.45))
+			var rr := r
+			var tr := String(track)
+			b.pressed.connect(func() -> void: season_claim(rr, tr))
+			row.add_child(b)
+
+func _season_power() -> float:
+	return Gear.operator_power(gear, Progression.level_for(int(profile.get("xp", 0))))
+
+func season_claim(r: int, track: String) -> void:
+	_said = Season.claim(profile, gear, r, track, _season_power(), randi())
+	if _said == "":
+		_said = "Rank %d: %s." % [r, String(Season.reward(r, track).text)]
+	Gear.profile_save(profile)
+	profile_dirty = true
+	_gear_saved()
+
+func season_claim_all() -> void:
+	var n := Season.claim_all(profile, gear, _season_power(), randi())
+	_said = "%d reward%s claimed." % [n, "" if n == 1 else "s"]
+	Gear.profile_save(profile)
+	profile_dirty = true
+	_gear_saved()
 
 # --- TRIUMPHS & SEALS (Destiny's): lifetime goals, claimed for Nex and score; a seal's five make its title yours --------
 
@@ -894,7 +1005,7 @@ func _set_bonus_text() -> String:
 func _picker_refresh() -> void:
 	for c in _picker.get_children():
 		c.queue_free()
-	_picker.visible = (tab == "CHARACTER" and (picking or subclassing or loadouting or triumphing)) or inspect_id != ""
+	_picker.visible = (tab == "CHARACTER" and (picking or subclassing or loadouting or triumphing or seasoning)) or inspect_id != ""
 	if not _picker.visible:
 		return
 	var v := VBoxContainer.new()
@@ -916,10 +1027,11 @@ func _picker_refresh() -> void:
 			modding = false
 		elif triumphing and seal_open != "":
 			seal_open = ""
-		elif subclassing or loadouting or triumphing:
+		elif subclassing or loadouting or triumphing or seasoning:
 			subclassing = false
 			loadouting = false
 			triumphing = false
+			seasoning = false
 		elif inspect_id != "":
 			inspect_id = ""
 		else:
@@ -959,6 +1071,10 @@ func _picker_refresh() -> void:
 	if loadouting:
 		t.text = "LOADOUTS"
 		_loadouts_sheet(body)
+		return
+	if seasoning:
+		t.text = String(Season.SEASON.name)
+		_season_sheet(body)
 		return
 	if triumphing:
 		t.text = "TRIUMPHS  ·  SCORE %d" % Triumphs.score(profile) if seal_open == "" else String(Triumphs.seal(seal_open).name) + " SEAL"
@@ -1892,7 +2008,7 @@ func _catch_up() -> void:
 				var p: Variant = n.get(key)
 				if p is Dictionary and (p as Dictionary).has("nex") and (p as Dictionary).has("xp"):
 					(p as Dictionary).nex = int(fresh.get("nex", 0))
-					for k2 in ["records", "titles"]:      # claimed triumphs and the worn title (triumphs.gd)
+					for k2 in ["records", "titles", "season"]:      # claimed triumphs and the worn title (triumphs.gd)
 						if fresh.has(k2):
 							(p as Dictionary)[k2] = (fresh[k2] as Variant).duplicate(true) if (fresh[k2] is Dictionary or fresh[k2] is Array) else fresh[k2]
 
