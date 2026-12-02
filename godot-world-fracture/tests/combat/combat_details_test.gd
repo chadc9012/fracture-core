@@ -54,10 +54,15 @@ func _run() -> void:
 	# the operator's shield, then the hull, then the recharge
 	en.shield = en.shield_max
 	en.hull = en.hull_max
+	# a hit lands as 25 × the hostile's level × what the worn armour takes off (Resilience and the chest mods,
+	# gear_store.gd apply_stats: 071e9574), so the numbers are worked from the operator's own multipliers
+	var taken := float(gp.feats.get("taken", 1.0)) if gp.feats is Dictionary else 1.0
+	var hit: float = 25.0 * en.level_damage(en.level) * taken
+	ok(taken <= 1.0, "the worn armour never adds to the damage taken (×%.3f)" % taken)
 	en._hit_operator(25.0)
-	ok(is_equal_approx(en.shield, en.shield_max - 25.0) and is_equal_approx(en.hull, en.hull_max), "the operator's shield takes the first hit (shield %.0f)" % en.shield)
+	ok(absf(en.shield - (en.shield_max - hit)) < 0.01 and is_equal_approx(en.hull, en.hull_max), "the operator's shield takes the first hit (shield %.1f of %.0f, hit %.1f)" % [en.shield, en.shield_max, hit])
 	en._hit_operator(25.0)
-	ok(en.shield <= 0.0 and is_equal_approx(en.hull, en.hull_max - 10.0), "what gets past it lands on the hull (hull %.0f)" % en.hull)
+	ok(en.shield <= 0.0 and absf(en.hull - (en.hull_max - (2.0 * hit - en.shield_max))) < 0.01, "what gets past it lands on the hull (hull %.1f)" % en.hull)
 	en.since_hit = 4.0
 	en.step(0.5)
 	ok(en.shield > 0.0, "it recharges once the hits stop")
