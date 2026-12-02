@@ -99,7 +99,7 @@ static func tree_lods(kind: String, height: float) -> Array:
 	if full == null or cards == null:
 		return []
 	_matte_cards(cards)
-	_sway(full, height)
+	_sway(full, height, false, kind)
 	_sway(cards, height, true)
 	return [[full, Phone.tree_detail_range()], [cards, 900.0]]
 
@@ -109,7 +109,11 @@ static func tree_lods(kind: String, height: float) -> Array:
 const WeatherRules := preload("res://scripts/world/weather.gd")
 static var _sway_shaders := {}
 
-static func _sway(mesh: Mesh, height: float, cards := false) -> void:
+## the real bark (Poly Haven, textures/pbr/) the Meshy trunks wear, by tree kind, with its average colour; the Meshy atlas keeps
+## the leaves, and the trunk's own texels (the non-green ones, low on the tree) are replaced by it
+const BARK := {"conifer": ["pine_bark", Vector3(0.43, 0.33, 0.27)], "broadleaf": ["bark_willow_02", Vector3(0.36, 0.3, 0.25)]}
+
+static func _sway(mesh: Mesh, height: float, cards := false, kind := "") -> void:
 	if mesh == null or mesh.has_meta("sway"):
 		return
 	mesh.set_meta("sway", true)
@@ -145,6 +149,9 @@ static func _sway(mesh: Mesh, height: float, cards := false) -> void:
 		sm.set_shader_parameter("scissor", m.alpha_scissor_threshold if m.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR else 0.5)
 		sm.set_shader_parameter("tree_h", height)
 		sm.set_shader_parameter("cards", cards)
+		if not cards and BARK.has(kind) and ResourceLoader.exists("res://textures/pbr/%s_diff.jpg" % BARK[kind][0]):
+			sm.set_shader_parameter("bark_tex", load("res://textures/pbr/%s_diff.jpg" % BARK[kind][0]))
+			sm.set_shader_parameter("bark_on", 1.0)
 		mesh.surface_set_material(i, sm)
 
 static func _sway_shader(cut: bool, two_sided: bool) -> Shader:
@@ -174,8 +181,14 @@ uniform float tree_h = 10.0;
 // below or edge-on it read as black sheets through the forest (Nov 28 "clean up those scenes"): it shows only to a
 // camera looking down on it.
 uniform bool cards = false;
+uniform sampler2D bark_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float bark_on = 0.0;
 varying vec3 wpos;
+varying vec3 lp;
+varying vec3 ln;
 void vertex() {
+	lp = VERTEX;
+	ln = NORMAL;
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	float sc = length(MODEL_MATRIX[1].xyz);
 	float h = clamp(VERTEX.y / tree_h, 0.0, 1.3);
@@ -193,6 +206,14 @@ void fragment() {
 		if (UV.y > 0.5) {
 			c.a *= smoothstep(0.35, 0.6, to_cam.y);
 		}
+	}
+	if (bark_on > 0.0) {
+		// the trunk: the atlas's non-green texels low on the tree take real bark, triplanar in the tree's own metres
+		float trunk = (1.0 - smoothstep(0.95, 1.2, c.g / max(c.r, 0.02))) * (1.0 - smoothstep(0.5, 0.8, lp.y / tree_h));
+		vec3 bw = pow(abs(normalize(ln)), vec3(4.0));
+		bw /= bw.x + bw.y + bw.z;
+		vec3 bt = texture(bark_tex, lp.zy * 0.8).rgb * bw.x + texture(bark_tex, lp.xz * 0.8).rgb * bw.y + texture(bark_tex, lp.xy * 0.8).rgb * bw.z;
+		c.rgb = mix(c.rgb, bt * 1.05, trunk * 0.85 * bark_on);
 	}
 	ALBEDO = c.rgb;
 """ + ("	ALPHA = c.a;\n	ALPHA_SCISSOR_THRESHOLD = scissor;\n" if cut else "") + """	if (has_normal) { NORMAL_MAP = texture(normal_tex, UV).rgb; NORMAL_MAP_DEPTH = normal_scale; }
