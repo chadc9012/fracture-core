@@ -809,6 +809,16 @@ func _on_crushed(box: AABB) -> void:
 func _drop_beacon(e: RefCounted) -> void:
 	var n := Node3D.new()
 	var at: Vector3 = e.mover.position
+	# not inside a crate stack, a trunk or a wall: stepped out to where you can stand on it
+	for k in 3:
+		for b in _all_boxes:
+			if at.x > b.position.x - 0.5 and at.x < b.end.x + 0.5 and at.z > b.position.z - 0.5 and at.z < b.end.z + 0.5 and b.end.y > at.y + 0.4 and b.position.y < at.y + 1.7:
+				var dl := at.x - b.position.x; var dr := b.end.x - at.x; var dn := at.z - b.position.z; var df := b.end.z - at.z
+				var m := minf(minf(dl, dr), minf(dn, df))
+				if m == dl: at.x = b.position.x - 1.2
+				elif m == dr: at.x = b.end.x + 1.2
+				elif m == dn: at.z = b.position.z - 1.2
+				else: at.z = b.end.z + 1.2
 	n.position = Vector3(at.x, region.ground(at.x, at.z), at.z)
 	var cyl := CylinderMesh.new()
 	cyl.top_radius = 0.08

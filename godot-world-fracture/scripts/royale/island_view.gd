@@ -142,7 +142,7 @@ func _terrain() -> void:
 			# the spots' worked ground in the colour channel's red (dirt, gravel), the road corridors too
 			var worked := 0.0
 			var sp := gen.spot_at(Vector2(x, z))
-			if not sp.is_empty():
+			if not sp.is_empty() and sp.kind != "forest":     # Thornwood keeps its forest floor
 				worked = 1.0 - smoothstep(float(sp.r) * 0.6, float(sp.r), Vector2(x, z).distance_to(sp.p))
 			st.set_color(Color(worked, 0, 0))
 			st.add_vertex(Vector3(x, h, z))
@@ -494,7 +494,10 @@ func _wood() -> void:
 	bush.radial_segments = 8
 	bush.rings = 4
 	var bm := StandardMaterial3D.new()
-	bm.albedo_color = Color(0.16, 0.28, 0.1)
+	bm.albedo_color = Color(0.11, 0.19, 0.07)
+	bm.albedo_texture = load("res://textures/pbr/fabric_pattern_07_diff.jpg") if ResourceLoader.exists("res://textures/pbr/fabric_pattern_07_diff.jpg") else null
+	bm.uv1_triplanar = true
+	bm.uv1_scale = Vector3.ONE * 1.5
 	bm.roughness = 0.95
 	var bx: Array[Transform3D] = []
 	for b in gen.bushes:

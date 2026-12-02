@@ -9,6 +9,10 @@ const VIEWS := [
 	["saltmarsh", Vector3(-380, 30, 260), Vector3(-450, 3, 140)],
 	["forest-north", Vector3(-200, 70, -200), Vector3(-40, 40, -460)],
 	["dam", Vector3(420, 40, -300), Vector3(320, 5, -370)],
+	["skyline", Vector3(-20, 30, 620), Vector3(40, 40, 400)],
+	["thornwood", Vector3(-150, 0, -215), Vector3(-110, 0, -260)],
+	["docks", Vector3(400, 25, 250), Vector3(430, 3, 330)],
+	["city-cover", Vector3(30, 0, 455), Vector3(60, 0, 420)],
 ]
 func _ready() -> void:
 	var v := IslandView.new()
@@ -19,8 +23,13 @@ func _ready() -> void:
 	for view in VIEWS:
 		if only != "" and view[0] != only:
 			continue
-		v.camera().position = view[1]
-		v.camera().look_at(view[2])
+		var at: Vector3 = view[1]
+		var to: Vector3 = view[2]
+		if at.y == 0.0:
+			at.y = v.ground(at.x, at.z) + 1.7      # eye height on the ground
+			to.y = v.ground(to.x, to.z) + 1.5
+		v.camera().position = at
+		v.camera().look_at(to)
 		for i in 8:
 			await RenderingServer.frame_post_draw
 		var img: Image = v._vp.get_texture().get_image()

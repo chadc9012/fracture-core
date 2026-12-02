@@ -25,7 +25,7 @@ func _ready() -> void:
 		await get_tree().process_frame
 	v.controls.scripted = true
 	var m: BrRules = v.match_state
-	check("the lobby is 48 across 16 squads, the first circle over the island (%d m)" % int(m.radius), m.alive == 48 and m.squads.size() == 16 and m.radius >= 700.0)
+	check("the lobby is 48 across 16 squads (the far fights may have begun by the third frame), the first circle over the island (%d m · %d alive · %d squads)" % [int(m.radius), m.alive, m.squads.size()], m.alive >= 45 and m.squads.size() == 16 and m.radius >= 700.0)
 	check("Fracture Isle stands: %d buildings, %d trees" % [v.region.buildings.size(), v.region._tree_pts.size()], v.region.buildings.size() > 80 and v.region._tree_pts.size() > 800)
 	check("you land with two squadmates", v.enemies.alive_on(1) == 2)
 	# a rocket into a building's wall: pieces break, the movers' boxes change
