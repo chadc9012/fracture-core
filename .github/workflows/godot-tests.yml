@@ -1,0 +1,119 @@
+# Every Godot test after each push to main (owner, Dec 2: "Auto test sweep"), so a change that breaks another part of the
+# game shows up on the commit instead of piling up unseen. The tests (tools/test_shards.py lists them) are split into
+# eight shards balanced by tools/test_times.txt; each runs them one at a time with its own user://, retrying a failure
+# once (passing the second time is FLAKY, reported but not a failure). The summary job puts the results on the run's
+# page and fails the run if any test failed, so the commit gets a red ✗.
+# Sessions: after you push, check `gh run list --workflow godot-tests.yml -L 3` for your commit before moving a row to
+# Done; a test that broke because the game changed on purpose is fixed in the test.
+name: Godot tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "godot-world-fracture/**"
+      - "scripts/export-godot-data.ts"
+      - "src/game/**"
+      - "public/maps/**"
+      - ".github/workflows/godot-tests.yml"
+  schedule:
+    - cron: "17 9 * * *"
+
+permissions:
+  contents: read
+
+# pushes land every few minutes: one run at a time, and the newest push waits its turn (the ones between are skipped)
+concurrency:
+  group: godot-tests
+  cancel-in-progress: false
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      GODOT: "4.6.2"
+      SHARDS: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Export the world data from the web game
+        run: |
+          bun install --frozen-lockfile
+          bun scripts/export-godot-data.ts
+      - name: Install Godot
+        run: |
+          cd $RUNNER_TEMP
+          curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT}-stable/Godot_v${GODOT}-stable_linux.x86_64.zip"
+          unzip -q godot.zip && mv Godot_v${GODOT}-stable_linux.x86_64 /usr/local/bin/godot
+      - name: The imported assets (cached)
+        uses: actions/cache@v4
+        with:
+          path: godot-world-fracture/.godot
+          key: godot-tests-import-${{ env.GODOT }}-${{ hashFiles('godot-world-fracture/**/*.import') }}
+          restore-keys: godot-tests-import-${{ env.GODOT }}-
+      - name: Import the project
+        working-directory: godot-world-fracture
+        run: timeout 1800 godot --headless --import > $RUNNER_TEMP/import.log 2>&1 || (tail -40 $RUNNER_TEMP/import.log; true)
+      - name: The realtime stand-in for tests/net
+        working-directory: godot-world-fracture
+        run: |
+          pip install --quiet websockets
+          nohup python3 tests/net/realtime_mock.py 4501 > $RUNNER_TEMP/mock.log 2>&1 &
+          sleep 2
+      - name: Run this shard's tests
+        working-directory: godot-world-fracture
+        run: |
+          mapfile -t list < <(python3 tools/test_shards.py ${{ matrix.shard }} $SHARDS)
+          echo "shard ${{ matrix.shard }}: ${#list[@]} tests"
+          tools/run_tests.sh $RUNNER_TEMP/out "${list[@]}"
+          # keep the logs of the tests that didn't pass (and the first try of the flaky ones)
+          mkdir -p $RUNNER_TEMP/keep
+          cp $RUNNER_TEMP/out/results.tsv $RUNNER_TEMP/keep/results-${{ matrix.shard }}.tsv
+          awk -F'\t' '$1 != "PASS" {print $2}' $RUNNER_TEMP/out/results.tsv | while read t; do
+            n=$(echo "$t" | tr '/' '_'); cp $RUNNER_TEMP/out/logs/$n.log* $RUNNER_TEMP/keep/ 2>/dev/null || true
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: godot-tests-${{ matrix.shard }}
+          path: ${{ runner.temp }}/keep
+          if-no-files-found: ignore
+
+  summary:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: godot-tests-*, path: res, merge-multiple: true }
+      - name: Results
+        run: |
+          cat res/results-*.tsv 2>/dev/null | sort > all.tsv || true
+          total=$(wc -l < all.tsv); pass=$(grep -c "^PASS" all.tsv || true); flaky=$(grep -c "^FLAKY" all.tsv || true)
+          bad=$(grep -cE "^(FAIL|TIMEOUT)" all.tsv || true)
+          shards=$(ls res/results-*.tsv 2>/dev/null | wc -l)
+          {
+            echo "## Godot tests — ${GITHUB_SHA::7}"
+            echo "$pass passed · $flaky flaky · $bad failed · $total run ($shards of 8 shards reported)"
+            if [ "$bad" -gt 0 ]; then
+              echo; echo "### Failed"; echo "| test | | the checks that failed (the log is in the run's artifacts) |"; echo "| --- | --- | --- |"
+              grep -E "^(FAIL|TIMEOUT)" all.tsv | while IFS=$'\t' read st t secs fails; do
+                n=$(echo "$t" | tr '/' '_')
+                why=$(grep -hE "^FAIL|SCRIPT ERROR" res/$n.log 2>/dev/null | head -3 | sed 's/|/\//g' | tr '\n' ' ' || true)
+                echo "| \`$t\` | $st | ${why:-no FAIL line: see the log} |"
+              done
+            fi
+            if [ "$flaky" -gt 0 ]; then
+              echo; echo "### Flaky (failed, then passed)"; grep "^FLAKY" all.tsv | cut -f2 | sed 's/^/- `/; s/$/`/'
+            fi
+            echo; echo "<details><summary>Times (for tools/test_times.txt)</summary>"; echo; echo '```'
+            awk -F'\t' '{print $2, $3}' all.tsv; echo '```'; echo "</details>"
+          } >> $GITHUB_STEP_SUMMARY
+          (grep -E "^(FAIL|TIMEOUT)" all.tsv || true) | while IFS=$'\t' read st t secs fails; do echo "::error title=$st::$t"; done
+          if [ "$bad" -gt 0 ] || [ "$shards" -lt 8 ]; then exit 1; fi
