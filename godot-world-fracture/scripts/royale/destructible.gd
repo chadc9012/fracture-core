@@ -32,7 +32,24 @@ var material := "concrete"     # brick | plaster | concrete | metal | wood
 ## leave it as they break
 var obstacles: Array[AABB] = []
 
-## pieces: { t: wall|window|col|slab, floor, pos (local centre), size, hp, alive, mm, i, box (AABB or null), fall }
+## inside and up (owner, Dec 1: "buildings climb able like COD and buildings you can enter"): every storey's floor is
+## walkable (its slab a box top the operator stands on), every storey's walls are boxes at their own height, and the
+## way up is outside — a steel stair (a fire escape) up one side to a door on every storey and onto the roof for the
+## blocks, towers and houses, a ladder to the flat roof for the sheds, barns, hangars and warehouses (`ladders`,
+## climbed in royale_view.gd). A couple of desks and cabinets per storey to hide behind.
+const STEP_RISE := 0.33
+const STEP_RUN := 0.3
+const LANDING := 1.6
+## how far the ground falls away below the building's floor (island_view.gd: the floor stands at the footprint's highest
+## corner) at the front door and at the stair's foot: steps are added down to it
+var door_drop := 0.0
+var stair_drop := 0.0
+## where the ladders are, local: { at: Vector3 (foot of the ladder, against the wall), top: float, out: Vector3 }
+var ladders: Array = []
+## the side the stair climbs (+x wall), and its kind: "stair" | "ladder" | ""
+var climb := ""
+
+## pieces: { t: wall|window|col|slab|roof|stair|prop, floor, pos (local centre), size, hp, alive, mm, i, box, fall }
 var pieces: Array = []
 var _mm := {}                   # wall | window | struct → MultiMesh
 var _falling: Array = []        # pieces coming down: { p, v, spin }
@@ -46,8 +63,14 @@ static var _mats := {}
 ## the pieces, then (when `draw`) the MultiMeshes. Local space: the footprint centred on the origin, ground at y 0.
 func build(draw := true) -> void:
 	pieces.clear()
+	ladders.clear()
 	var hp: float = HP.get(material, 120.0)
 	var door_side := 0
+	var steps := int(ceil(storey / STEP_RISE))
+	var flight := steps * STEP_RUN
+	climb = "stair" if kind in ["tower", "skyscraper", "block", "house", "works", "barracks"] and d >= flight + LANDING * 2.0 + 0.4 and floors >= 2 else ("ladder" if kind in ["warehouse", "hangar", "barn", "shed", "barracks", "cabin", "works"] else "")
+	# the stair's doors: on storey f (f >= 1) the +x wall's panel at the end where flight f-1 arrives
+	var arrive_end := func(f: int) -> int: return 1 if (f - 1) % 2 == 0 else -1
 	for f in floors:
 		var y0 := f * storey
 		# the four walls, PANEL-wide panels along each; every other panel a window above the ground floor
@@ -64,7 +87,10 @@ func build(draw := true) -> void:
 				# the door: the middle panel of the front wall on the ground floor is left open
 				if f == 0 and side == door_side and k == n / 2:
 					continue
-				var is_window := f > 0 and (k % 2 == 1 or kind in ["tower", "block"]) and kind not in ["hangar", "warehouse", "barn", "shed"]
+				# the stair's door onto each storey above the ground
+				if climb == "stair" and f >= 1 and side == 1 and k == (n - 1 if arrive_end.call(f) > 0 else 0):
+					continue
+				var is_window := f > 0 and (k % 2 == 1 or kind in ["tower", "block", "skyscraper"]) and kind not in ["hangar", "warehouse", "barn", "shed"]
 				pieces.append({ "t": "window" if is_window else "wall", "floor": f, "pos": pos, "size": size, "hp": hp * (0.7 if is_window else 1.0), "alive": true })
 		# columns at the corners
 		for cx in [-1, 1]:
@@ -79,11 +105,13 @@ func build(draw := true) -> void:
 			# with the top storey
 			var top := y0 + storey
 			for side in 4:
+				if side == 1 and climb == "stair":
+					continue     # the stair comes up onto the roof this side
 				var along_x := side % 2 == 0
 				var size := Vector3(w + 0.5, 0.9, 0.25) if along_x else Vector3(0.25, 0.9, d + 0.5)
 				var pos := Vector3(0, top + 0.45, (d * 0.5 + 0.125) * (1 if side == 0 else -1)) if along_x else Vector3((w * 0.5 + 0.125) * (1 if side == 1 else -1), top + 0.45, 0)
 				pieces.append({ "t": "roof", "floor": f, "pos": pos, "size": size, "hp": hp, "alive": true })
-			if kind in ["tower", "block", "barracks", "works", "warehouse"]:
+			if kind in ["tower", "skyscraper", "block", "barracks", "works", "warehouse"]:
 				var rng := RandomNumberGenerator.new()
 				rng.seed = int(w * 13.0 + d * 7.0 + floors)
 				for k in rng.randi_range(1, 3):
@@ -93,13 +121,75 @@ func build(draw := true) -> void:
 			elif kind in ["house", "cabin", "barn"]:
 				# a pitched roof's ridge: two slabs leaning on each other
 				pieces.append({ "t": "roof", "floor": f, "pos": Vector3(0, top + 0.9, 0), "size": Vector3(w + 0.8, 1.8, d * 0.55), "hp": hp, "alive": true })
+	# the stair up the +x side: a switchback — each storey's flight in its own lane (the flight above runs in the other
+	# lane, so there is headroom), turning at a landing at each end that runs on to that storey's door
+	if climb == "stair":
+		var x0 := w * 0.5 + 0.15
+		var lane := 1.0
+		for f in floors:
+			var y0 := f * storey
+			var dirz := 1.0 if f % 2 == 0 else -1.0
+			var z_from := -dirz * flight * 0.5
+			var sx := x0 + lane * 0.5 + (f % 2) * lane
+			var rise := storey / steps      # an even rise, the last step level with the landing
+			for k in steps:
+				var top := y0 + (k + 1) * rise
+				var z := z_from + dirz * (k + 0.5) * STEP_RUN
+				pieces.append({ "t": "stair", "floor": f, "pos": Vector3(sx, top - 0.09, z), "size": Vector3(lane - 0.08, 0.18, STEP_RUN + 0.02), "hp": 400.0, "alive": true })
+			# (a walkway from the top step to the far end of the wall, so it always reaches that storey's door)
+			var reach_to := maxf(flight * 0.5 + LANDING, d * 0.5 - 1.0)   # short of the corner column, by the door
+			var llen := reach_to - flight * 0.5
+			var lz := dirz * (flight * 0.5 + llen * 0.5)
+			pieces.append({ "t": "stair", "floor": f, "pos": Vector3(x0 + lane, y0 + storey - 0.1, lz), "size": Vector3(lane * 2.0, 0.2, llen), "hp": 400.0, "alive": true })
+			# the landing's rails, solid: along its open side and across its far end (no walking off the edge)
+			pieces.append({ "t": "stair", "floor": f, "pos": Vector3(x0 + lane * 2.0, y0 + storey + 0.55, lz), "size": Vector3(0.08, 1.1, llen), "hp": 400.0, "alive": true })
+			pieces.append({ "t": "stair", "floor": f, "pos": Vector3(x0 + lane, y0 + storey + 0.55, dirz * reach_to), "size": Vector3(lane * 2.0, 1.1, 0.08), "hp": 400.0, "alive": true })
+			# the rail along the flight's open side
+			pieces.append({ "t": "stair", "floor": f, "pos": Vector3(x0 + lane * 2.0, y0 + storey * 0.5 + 0.55, 0), "size": Vector3(0.06, 0.08, flight), "hp": 400.0, "alive": true, "rail": true })
+		# the ground landing the first flight starts from, and steps down to the ground beyond it
+		pieces.append({ "t": "stair", "floor": 0, "pos": Vector3(x0 + lane * 0.5, 0.05, -(flight * 0.5 + LANDING * 0.5)), "size": Vector3(lane, 0.1, LANDING), "hp": 400.0, "alive": true })
+		_steps_down(Vector3(x0 + lane * 0.5, 0.1, -(flight * 0.5 + LANDING)), Vector3(0, 0, -1), lane, stair_drop + 0.1)
+	elif climb == "ladder" and floors * storey > 2.4:
+		ladders.append({ "at": Vector3(w * 0.5 + 0.35, 0, d * 0.25), "top": floors * storey + 0.2, "out": Vector3(1, 0, 0) })
+		pieces.append({ "t": "stair", "floor": 0, "pos": Vector3(w * 0.5 + 0.3, floors * storey * 0.5, d * 0.25 - 0.25), "size": Vector3(0.06, floors * storey + 1.0, 0.06), "hp": 400.0, "alive": true, "rail": true })
+		pieces.append({ "t": "stair", "floor": 0, "pos": Vector3(w * 0.5 + 0.3, floors * storey * 0.5, d * 0.25 + 0.25), "size": Vector3(0.06, floors * storey + 1.0, 0.06), "hp": 400.0, "alive": true, "rail": true })
+		for r in int(floors * storey / 0.35):
+			pieces.append({ "t": "stair", "floor": 0, "pos": Vector3(w * 0.5 + 0.3, 0.3 + r * 0.35, d * 0.25), "size": Vector3(0.05, 0.05, 0.5), "hp": 400.0, "alive": true, "rail": true })
+	# steps up to the front door where the ground falls away
+	var front_n := maxi(1, int(round(w / PANEL)))
+	var front_pw := w / front_n
+	_steps_down(Vector3(-w * 0.5 + front_pw * (front_n / 2 + 0.5), 0.0, d * 0.5), Vector3(0, 0, 1), front_pw, door_drop)
+	# a desk and a cabinet or two on every storey of the offices and flats: cover inside
+	if kind in ["tower", "skyscraper", "block", "barracks", "works", "house"]:
+		var rng2 := RandomNumberGenerator.new()
+		rng2.seed = int(w * 31.0 + d * 17.0)
+		for f in floors:
+			for k in (2 if kind != "house" else 1):
+				var sz: Vector3 = [Vector3(1.8, 0.95, 0.8), Vector3(0.9, 1.6, 0.6), Vector3(2.2, 1.1, 1.0)][rng2.randi() % 3]
+				var at := Vector3(rng2.randf_range(-w * 0.3, w * 0.3), f * storey + sz.y * 0.5, rng2.randf_range(-d * 0.3, d * 0.3))
+				pieces.append({ "t": "prop", "floor": f, "pos": at, "size": sz, "hp": 80.0, "alive": true })
 	for p in pieces:
 		p.box = null
-		if int(p.floor) == 0 and String(p.t) in ["wall", "window", "col"]:
+		# every storey's walls at their own height, the floors and roof to stand on, the stair, the furniture (the
+		# ladders' rungs and the rails are drawn only)
+		if String(p.t) in ["wall", "window", "col", "slab", "roof", "stair", "prop", "struct_step"] and not p.get("rail", false):
 			p.box = _world_box(p)
 			obstacles.append(p.box)
 	if draw:
 		_draw()
+
+## concrete steps from `from` (local, the top) outward along `out` down `drop` metres, each rise under a step
+func _steps_down(from: Vector3, out: Vector3, width: float, drop: float) -> void:
+	if drop <= 0.12:
+		return
+	var n := int(ceil(drop / 0.3))
+	var r := drop / n
+	for k in range(1, n + 1):
+		var top := from.y - k * r + r * 0.0
+		var c := from + out * (k - 0.5) * 0.34
+		var h := top - (from.y - drop) + 0.3
+		var size := Vector3(width, h, 0.34) if absf(out.z) > 0.5 else Vector3(0.34, h, width)
+		pieces.append({ "t": "struct_step", "floor": 0, "pos": Vector3(c.x, top - h * 0.5 + r, c.z), "size": size, "hp": 400.0, "alive": true })
 
 ## a piece's box in the world (the building only turns in quarter turns, so it stays a box)
 func _world_box(p: Dictionary) -> AABB:
@@ -117,9 +207,9 @@ static func _unit() -> BoxMesh:
 	return _box_mesh
 
 func _draw() -> void:
-	var groups := { "wall": [], "window": [], "struct": [] }
+	var groups := { "wall": [], "window": [], "struct": [], "steel": [], "prop": [] }
 	for p in pieces:
-		var g := "struct" if String(p.t) in ["col", "slab", "roof"] else String(p.t)
+		var g := "struct" if String(p.t) in ["col", "slab", "roof", "struct_step"] else ("steel" if String(p.t) == "stair" else ("prop" if String(p.t) == "prop" else String(p.t)))
 		p.mm = g
 		p.i = groups[g].size()
 		groups[g].append(p)
@@ -155,6 +245,10 @@ static func material_for(group: String, mat: String) -> Material:
 			m = Materials.pbr("brushed_concrete", Color(0.72, 0.71, 0.7), 2.5, 0.85)
 		"window":
 			m = _window_material(mat)
+		"steel":
+			m = Materials.pbr("metal_plate", Color(0.32, 0.34, 0.36), 1.0, 0.55, 0.75)
+		"prop":
+			m = Materials.pbr("brown_planks_03", Color(0.6, 0.5, 0.42), 1.0, 0.8)
 		_:
 			var set: String = { "brick": "brick_4", "plaster": "painted_plaster_wall", "concrete": "brushed_concrete", "metal": "metal_plate", "wood": "brown_planks_03" }.get(mat, "brushed_concrete")
 			var tint: Color = { "brick": Color(0.85, 0.75, 0.7), "plaster": Color(0.92, 0.88, 0.8), "concrete": Color(0.8, 0.8, 0.82), "metal": Color(0.55, 0.6, 0.62), "wood": Color(0.8, 0.7, 0.6) }.get(mat, Color.WHITE)
@@ -256,7 +350,7 @@ func support(f: int) -> float:
 	var all := 0
 	var up := 0
 	for p in pieces:
-		if int(p.floor) == f and String(p.t) not in ["slab", "roof"]:
+		if int(p.floor) == f and String(p.t) in ["wall", "window", "col"]:
 			all += 1
 			if p.alive:
 				up += 1

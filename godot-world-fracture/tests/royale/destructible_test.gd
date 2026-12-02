@@ -24,8 +24,30 @@ func _make(floors := 3) -> Node3D:
 
 func _init() -> void:
 	var b := _make()
-	var walls: int = b.pieces.filter(func(p): return p.floor == 0 and p.t == "wall").size()
-	check("a 3-storey building: %d pieces, %d ground-floor boxes for the movers" % [b.pieces.size(), b.obstacles.size()], b.pieces.size() > 60 and b.obstacles.size() == walls + 4)
+	var solid: int = b.pieces.filter(func(p): return not p.get("rail", false)).size()
+	check("a 3-storey building: %d pieces, every one but the rails a box for the movers (%d)" % [b.pieces.size(), b.obstacles.size()], b.pieces.size() > 60 and b.obstacles.size() == solid)
+	# the way in and up: a stair up the +x side, steps no higher than a step, a door on each storey above the ground
+	var steps: Array = b.pieces.filter(func(p): return p.t == "stair" and float(p.size.y) < 0.3 and float(p.size.z) < 0.5)
+	var rises := []
+	for p in steps:
+		rises.append(snappedf(float(p.pos.y) + float(p.size.y) * 0.5, 0.01))
+	rises.sort()
+	var worst := 0.0
+	for i in range(1, rises.size()):
+		worst = maxf(worst, rises[i] - rises[i - 1])
+	check("a stair (%s) of %d steps, none higher than %.2f m (the body steps %.2f)" % [b.climb, steps.size(), worst, 0.35], b.climb == "stair" and steps.size() >= 20 and worst <= 0.35 and rises[-1] >= 3.4 * 3 - 0.01)
+	for f in [1, 2]:
+		var side1: int = b.pieces.filter(func(p): return p.floor == f and p.t in ["wall", "window"] and absf(float(p.pos.x) - 8.0) < 0.5).size()
+		check("storey %d has a door onto the stair (%d of 3 panels on that side)" % [f + 1, side1], side1 == 2)
+	check("the floors are walkable: every storey has its slab boxes", b.pieces.filter(func(p): return p.t == "slab" and p.box != null).size() == 12)
+	var shed: Node3D = D.new()
+	shed.kind = "warehouse"
+	shed.w = 24.0
+	shed.d = 16.0
+	shed.floors = 2
+	shed.storey = 5.0
+	shed.build(false)
+	check("a warehouse has a ladder to its roof (%.1f m)" % (float(shed.ladders[0].top) if not shed.ladders.is_empty() else 0.0), shed.climb == "ladder" and shed.ladders.size() == 1 and float(shed.ladders[0].top) >= 10.0)
 	check("the ground floor has a door (one front panel open)", b.pieces.filter(func(p): return p.floor == 0 and p.t == "wall").size() == 13)
 	var boxes0: int = b.obstacles.size()
 	check("a blast far away breaks nothing", b.blast(Vector3(100, 1, 100), 5.0, 500.0) == 0)

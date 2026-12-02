@@ -54,6 +54,8 @@ func show_region(_id := "", _a = null, _b = null, s := 7) -> void:
 	_buildings()
 	_landmarks()
 	_trees()
+	_wood()
+	_cover()
 
 func world() -> Node3D:
 	return _world
@@ -290,7 +292,7 @@ func _roads() -> void:
 
 ## every lot a building that comes down; its material and storey height by its kind
 const STYLE := {
-	"tower": ["concrete", 3.4], "block": ["brick", 3.4], "house": ["plaster", 3.0], "hangar": ["metal", 5.5],
+	"tower": ["concrete", 3.4], "skyscraper": ["concrete", 3.6], "block": ["brick", 3.4], "house": ["plaster", 3.0], "hangar": ["metal", 5.5],
 	"barracks": ["concrete", 3.2], "warehouse": ["metal", 5.0], "barn": ["wood", 4.0], "cabin": ["wood", 3.0],
 	"shed": ["metal", 3.4], "works": ["concrete", 4.0],
 }
@@ -324,6 +326,10 @@ func _buildings() -> void:
 				lo = minf(lo, h)
 		b.position = Vector3(p.x, hi, p.y)
 		b.rotation.y = PI if turn == 2 else 0.0      # quarter turns are folded into w / d; the door faces front or back
+		# steps down to the ground at the front door and at the stair's foot (destructible.gd)
+		var flip := -1.0 if turn == 2 else 1.0
+		b.door_drop = hi - gen.height(p.x, p.y + flip * (b.d * 0.5 + 1.5))
+		b.stair_drop = hi - gen.height(p.x + flip * (b.w * 0.5 + 0.7), p.y - flip * (b.d * 0.5 + 0.5))
 		_world.add_child(b)
 		b.build(true)
 		b.crushed.connect(func(box: AABB): crushed.emit(box))
@@ -447,3 +453,184 @@ func _trees() -> void:
 			mi.visibility_range_end = near_end if li == 0 else float(levels[li][1])
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if li == 0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			_world.add_child(mi)
+
+# --------------------------------------------------------------------------------------------- Thornwood
+## the old wood: its trees close together (full Meshy trees near, cards beyond, a trunk box each to hide behind),
+## bushes under them and fallen trunks across the paths (also cover)
+func _wood() -> void:
+	var xs: Array[Transform3D] = []
+	for t in gen.wood_trees:
+		var p: Vector3 = t
+		var sc := 0.9 + fposmod(p.x * 0.91 + p.z * 0.37, 1.0) * 0.55
+		xs.append(Transform3D(Basis(Vector3.UP, fposmod(p.x * 2.3, TAU)).scaled(Vector3.ONE * sc), Vector3(p.x, p.y - 0.2, p.z)))
+		_tree_pts.append(Vector2(p.x, p.z))
+		_boxes.append(AABB(Vector3(p.x - 0.35, p.y, p.z - 0.35), Vector3(0.7, 7.0, 0.7)))
+	var kinds := ["conifer", "broadleaf"]
+	for ki in 2:
+		var part: Array[Transform3D] = []
+		for i in xs.size():
+			if i % 3 == (0 if ki == 0 else 1) or (ki == 0 and i % 3 == 2):
+				part.append(xs[i])
+		var lods: Array = Flora.tree_lods(kinds[ki], 16.0 if ki == 0 else 12.0)
+		if lods.is_empty():
+			continue
+		for li in lods.size():
+			var mm := MultiMesh.new()
+			mm.transform_format = MultiMesh.TRANSFORM_3D
+			mm.mesh = lods[li][0]
+			mm.instance_count = part.size()
+			for i in part.size():
+				mm.set_instance_transform(i, part[i])
+			var mi := MultiMeshInstance3D.new()
+			mi.multimesh = mm
+			mi.visibility_range_begin = 0.0 if li == 0 else float(lods[0][1])
+			mi.visibility_range_end = float(lods[li][1])
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if li == 0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			_world.add_child(mi)
+	# the undergrowth: low leafy domes, in two greens
+	var bush := SphereMesh.new()
+	bush.radius = 0.5
+	bush.height = 0.7
+	bush.radial_segments = 8
+	bush.rings = 4
+	var bm := StandardMaterial3D.new()
+	bm.albedo_color = Color(0.16, 0.28, 0.1)
+	bm.roughness = 0.95
+	var bx: Array[Transform3D] = []
+	for b in gen.bushes:
+		var p: Vector3 = b
+		var k := 1.4 + fposmod(p.x * 1.7, 1.0) * 1.6
+		bx.append(Transform3D(Basis.from_scale(Vector3(k, k * 0.8, k * 1.1)), Vector3(p.x, p.y + 0.15, p.z)))
+	_multi(bush, bx, bm, 260.0)
+	# fallen trunks: a barked log 7 m long across the path, a box along it
+	var trunk := CylinderMesh.new()
+	trunk.top_radius = 0.42
+	trunk.bottom_radius = 0.5
+	trunk.height = 7.0
+	trunk.radial_segments = 10
+	var lx: Array[Transform3D] = []
+	for lg in gen.logs:
+		var p: Vector3 = lg[0]
+		var yaw: float = lg[1]
+		var along := Vector3(cos(yaw), 0, -sin(yaw))
+		lx.append(Transform3D(Basis(Vector3.UP, yaw) * Basis(Vector3(0, 0, 1), PI * 0.5), Vector3(p.x, p.y + 0.42, p.z)))
+		var ext := Vector3(absf(along.x) * 3.5 + 0.5, 0, absf(along.z) * 3.5 + 0.5)
+		_boxes.append(AABB(Vector3(p.x, p.y, p.z) - ext, Vector3(ext.x * 2.0, 0.95, ext.z * 2.0)))
+	_multi(trunk, lx, Materials.pbr("brown_planks_03", Color(0.45, 0.36, 0.28), 0.8, 0.95), 400.0)
+
+func _multi(mesh: Mesh, xs: Array[Transform3D], mat: Material, reach: float, shadow := true) -> MultiMeshInstance3D:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = mesh
+	mm.instance_count = xs.size()
+	for i in xs.size():
+		mm.set_instance_transform(i, xs[i])
+	var mi := MultiMeshInstance3D.new()
+	mi.multimesh = mm
+	if mat:
+		mi.material_override = mat
+	mi.visibility_range_end = reach
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_world.add_child(mi)
+	return mi
+
+# --------------------------------------------------------------------------------------------- cover
+## size of each kind of cover, and what it looks like
+const COVER := {
+	"barrier": Vector3(2.4, 1.05, 0.7), "sandbags": Vector3(3.0, 1.1, 0.9), "container": Vector3(6.1, 2.3, 2.45),
+	"crates": Vector3(1.4, 1.3, 1.4), "dumpster": Vector3(2.0, 1.4, 1.3), "wreck": Vector3(4.4, 1.45, 1.9), "rock": Vector3(2.4, 1.6, 2.2),
+}
+## the cover on the island, by kind: [{ p, yaw, h }] (h: the ground)
+var cover_at := {}
+
+func _cover() -> void:
+	var by := {}
+	for c in gen.cover:
+		var k: String = c.kind
+		if not by.has(k):
+			by[k] = []
+		var p: Vector2 = c.p
+		var h := gen.height(p.x, p.y)
+		by[k].append({ "p": p, "yaw": float(c.yaw), "h": h })
+		# a box the movers slide round, crouch behind, vault (the low ones) and climb onto (container, dumpster)
+		var sz: Vector3 = COVER[k]
+		var turned := absf(sin(float(c.yaw))) > 0.7
+		var fx := sz.z if turned else sz.x
+		var fz := sz.x if turned else sz.z
+		if k == "crates":
+			# a stack: two side by side, one on top — a step to climb
+			_boxes.append(AABB(Vector3(p.x - 1.4, h, p.y - 0.7), Vector3(2.8, 1.3, 1.4)))
+			_boxes.append(AABB(Vector3(p.x - 1.4, h + 1.3, p.y - 0.7), Vector3(1.4, 1.3, 1.4)))     # the top one over the left: room to stand on the right
+		else:
+			_boxes.append(AABB(Vector3(p.x - fx * 0.5, h, p.y - fz * 0.5), Vector3(fx, sz.y, fz)))
+	cover_at = by
+	var concrete := Materials.pbr("brushed_concrete", Color(0.78, 0.77, 0.74), 1.5, 0.9)
+	var wood := Materials.pbr("brown_planks_03", Color(0.72, 0.6, 0.45), 1.0, 0.85)
+	var steel_cols := [Color(0.55, 0.18, 0.12), Color(0.15, 0.3, 0.5), Color(0.2, 0.42, 0.28), Color(0.62, 0.5, 0.18)]
+	for k in by:
+		var list: Array = by[k]
+		var sz: Vector3 = COVER[k]
+		var xs: Array[Transform3D] = []
+		for c in list:
+			var b := Basis(Vector3.UP, float(c.yaw))
+			var at := Vector3(c.p.x, float(c.h), c.p.y)
+			match k:
+				"crates":
+					for o in [Vector3(-0.7, 0.65, 0), Vector3(0.7, 0.65, 0), Vector3(-0.7, 1.95, 0)]:
+						xs.append(Transform3D(Basis.from_scale(Vector3(1.35, 1.3, 1.35)), at + o))
+				"wreck", "rock":
+					xs.append(Transform3D(b, at))
+				_:
+					xs.append(Transform3D(b * Basis.from_scale(sz), at + Vector3(0, sz.y * 0.5, 0)))
+		match k:
+			"wreck":
+				var m: Mesh = Flora.glb_mesh("res://models/city/wreck.glb", 1.45)
+				if m:
+					_multi(m, xs, null, 450.0)
+			"rock":
+				var m2: Mesh = Flora.glb_mesh("res://models/foliage/boulder.glb", 1.6)
+				if m2:
+					_multi(m2, xs, null, 500.0)
+			"container":
+				# a shipping container in one of four liveries, ribbed steel
+				for ci in 4:
+					var part: Array[Transform3D] = []
+					for i in xs.size():
+						if i % 4 == ci:
+							part.append(xs[i])
+					if not part.is_empty():
+						_multi(_unit_box(), part, Materials.pbr("metal_plate", steel_cols[ci], 0.8, 0.5, 0.6), 600.0)
+			"crates":
+				_multi(_unit_box(), xs, wood, 300.0)
+			"dumpster":
+				_multi(_unit_box(), xs, Materials.pbr("metal_plate", Color(0.18, 0.32, 0.22), 0.8, 0.6, 0.5), 300.0)
+			"sandbags":
+				var sm := StandardMaterial3D.new()
+				sm.albedo_color = Color(0.6, 0.53, 0.38)
+				sm.roughness = 1.0
+				var cap := CapsuleMesh.new()
+				cap.radius = 0.5
+				cap.height = 1.0
+				var bags: Array[Transform3D] = []
+				for c in list:
+					var b2 := Basis(Vector3.UP, float(c.yaw))
+					for row in 3:
+						for k2 in 5:
+							var off := Vector3(-1.2 + k2 * 0.6 + (0.3 if row % 2 == 1 else 0.0), 0.18 + row * 0.34, 0)
+							bags.append(Transform3D(b2 * Basis(Vector3(0, 0, 1), PI * 0.5) * Basis.from_scale(Vector3(0.36, 0.62, 0.5)), Vector3(c.p.x, float(c.h), c.p.y) + b2 * off))
+				_multi(cap, bags, sm, 300.0)
+			_:
+				_multi(_unit_box(), xs, concrete, 400.0)
+
+func _scaled(xs: Array[Transform3D], k: float) -> Array[Transform3D]:
+	var out: Array[Transform3D] = []
+	for x in xs:
+		out.append(Transform3D(x.basis.scaled(Vector3.ONE * k), x.origin))
+	return out
+
+static var _ubox: BoxMesh
+static func _unit_box() -> BoxMesh:
+	if _ubox == null:
+		_ubox = BoxMesh.new()
+		_ubox.size = Vector3.ONE
+	return _ubox

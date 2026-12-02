@@ -699,8 +699,59 @@ func _on_bot_down(e: RefCounted, by_team: int, by_player: bool) -> void:
 		feed("Squadmate down", Color(1.0, 0.4, 0.4))
 		_drop_beacon(en)
 
+## ladders (owner, Dec 1: "buildings climb able like COD"): the low flat-roofed buildings carry one up a side wall
+## (destructible.gd `ladders`). ENTER by one climbs on; forward / back goes up / down at CLIMB_V; the top steps you onto
+## the roof, the bottom lets you off; JUMP lets go. The tall ones have their outside stair instead, walked like ground.
+const CLIMB_V := 2.8
+var _ladder := {}            # the ladder you are on: { foot: Vector3, out: Vector3, top: float, b }
+func _ladder_near() -> Dictionary:
+	var me := operator.position
+	for b in region.buildings:
+		if not b.standing() or b.ladders.is_empty():
+			continue
+		if absf(b.global_position.x - me.x) > 40.0 or absf(b.global_position.z - me.z) > 40.0:
+			continue
+		for l in b.ladders:
+			var foot: Vector3 = b.to_global(l.at)
+			var out: Vector3 = (b.global_transform.basis * Vector3(l.out)).normalized()
+			var top: float = b.global_position.y + float(l.top)
+			if Vector2(me.x - foot.x, me.z - foot.z).length() < 1.3 and me.y > foot.y - 1.0 and me.y < top - 0.5:
+				return { "foot": foot, "out": out, "top": top, "b": b }
+	return {}
+
+func _step_ladder(dt: float) -> void:
+	var foot: Vector3 = _ladder.foot
+	var out: Vector3 = _ladder.out
+	var top: float = _ladder.top
+	if not (_ladder.b as Node3D).standing() or controls.take_jump():
+		_off_ladder()
+		return
+	var look: Vector2 = controls.take_look()
+	operator.cam_yaw -= look.x * 0.0045
+	operator.cam_pitch = clampf(operator.cam_pitch - look.y * 0.0035, -0.9, 0.45)
+	var y: float = operator.position.y + controls.move.y * CLIMB_V * dt
+	var at := foot + out * 0.45
+	operator.position = Vector3(at.x, clampf(y, foot.y, top), at.z)
+	operator.heading = atan2(-out.x, -out.z)
+	operator.rig.rotation.y = operator.heading
+	operator.velocity = Vector3.ZERO
+	if y >= top - 0.05:
+		# over the top onto the roof
+		var onto := foot - out * 1.4
+		operator.position = Vector3(onto.x, top - 0.2, onto.z)
+		_off_ladder()
+	elif y <= foot.y + 0.02 and controls.move.y < 0.0:
+		_off_ladder()
+	operator._place_camera(dt)
+
+func _off_ladder() -> void:
+	_ladder = {}
+	gunplay.set_holstered(false)
+	controls.set_armed(true)
+
 ## the boxes near you (the movers' list, refilled in place: gunplay and enemies.gd hold the same array)
-const NEAR_BOXES := 220.0
+const NEAR_BOXES := 200.0
+const NEAR_UP := 70.0
 var _all_boxes: Array[AABB] = []
 var _near_boxes: Array[AABB] = []
 var _boxes_t := 0.0
@@ -709,9 +760,11 @@ func _refresh_boxes() -> void:
 	var me := _watch_point() if match_state else Vector2(operator.position.x, operator.position.z)
 	_boxes_at = me
 	_near_boxes.clear()
+	# a building's upper storeys (and its stair) only matter close by; the ground-level boxes further out, for the bots
 	for b in _all_boxes:
 		var c := b.get_center()
-		if absf(c.x - me.x) < NEAR_BOXES and absf(c.z - me.y) < NEAR_BOXES:
+		var reach := NEAR_BOXES if b.position.y < region.ground(c.x, c.z) + 3.0 else NEAR_UP
+		if absf(c.x - me.x) < reach and absf(c.z - me.y) < reach:
 			_near_boxes.append(b)
 
 ## a bot's name: its squad's names in turn
@@ -855,6 +908,8 @@ func _process(dt: float) -> void:
 	elif knocked > 0.0 and not match_state.over:
 		_step_knocked(dt)
 		operator._place_camera(dt)
+	elif not _ladder.is_empty() and not match_state.over:
+		_step_ladder(dt)
 	elif rides.driving() and not match_state.over:
 		rides.step(dt, operator, controls, enemies.enemies)
 		ride_prompt = "EXIT" if absf(rides.car.speed) < 4.0 else ""
@@ -864,7 +919,14 @@ func _process(dt: float) -> void:
 			controls.set_armed(true)
 	elif not match_state.over:
 		var rc := rides.near(operator.position)
-		if rc != null:
+		var ld := _ladder_near() if phase == "" and knocked <= 0.0 and not _dead else {}
+		if not ld.is_empty():
+			ride_prompt = "CLIMB"
+			if controls.take_enter():
+				_ladder = ld
+				gunplay.set_holstered(true)
+				controls.set_armed(false)
+		elif rc != null:
 			ride_prompt = "DRIVE"
 			if controls.take_enter():
 				rides.enter(rc, operator, controls)
@@ -872,7 +934,7 @@ func _process(dt: float) -> void:
 				controls.set_armed(false)
 	if _is_out() and not match_state.over:
 		_spectate(dt)
-	elif phase == "" and knocked <= 0.0 and not rides.driving() and not match_state.over:
+	elif phase == "" and knocked <= 0.0 and not rides.driving() and _ladder.is_empty() and not match_state.over:
 		operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
 		if controls.take_next():
 			gunplay.next_weapon()
@@ -896,7 +958,7 @@ func _process(dt: float) -> void:
 	# the loot under your feet, the supply drop on its clock
 	var loot_prompt := ""
 	var revive_prompt := _step_beacons(dt)
-	if phase == "" and knocked <= 0.0 and not rides.driving() and not match_state.over:
+	if phase == "" and knocked <= 0.0 and not rides.driving() and _ladder.is_empty() and not match_state.over:
 		var got: Dictionary = loot.step(dt, operator.position, gunplay, enemies, ride_prompt == "" and controls.take_enter())
 		loot_prompt = String(got.prompt)
 		if String(got.toast) != "":
