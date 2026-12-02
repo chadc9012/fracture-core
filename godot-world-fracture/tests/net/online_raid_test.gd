@@ -49,7 +49,8 @@ func _run() -> void:
 	# ---------------------------------------------------------------- the gate
 	var a = _view("broken-gate", "alice", "Alice")
 	ok(await _wait(func(): return a.net_raid.decided), "Alice is in the gate's room and has settled")
-	ok(a.net_raid.leader and a.allies.size() == 5, "alone, Alice leads with five bots")
+	# the bots come in on a frame after the room settles (a race the sweep's load showed): wait for them
+	ok(await _wait(func(): return a.net_raid.leader and a.allies.size() == 5), "alone, Alice leads with five bots")
 	var b = _view("broken-gate", "bob", "Bob")
 	ok(await _wait(func(): return b.net_raid.decided), "Bob is in and has settled")
 	ok(not b.net_raid.leader and b.net_raid.leader_id == "alice", "Bob follows; Alice leads (she was in first)")
