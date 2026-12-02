@@ -4,6 +4,7 @@ const BoardHud := preload("res://scripts/player/board_hud.gd")
 const PauseMenu := preload("res://scripts/front/pause_menu.gd")
 const CharacterMenu := preload("res://scripts/front/character_menu.gd")
 const WeaponWheel := preload("res://scripts/front/weapon_wheel.gd")
+const QuickMenu := preload("res://scripts/front/quick_menu.gd")
 ## the game screen from the owner's boards (board_hud.gd): weapon card, compass + place + quest, operator plate.
 ## Views set `hud.place`, `hud.set_quest(...)`, `hud.hull_max` / `hud.shield_max`; the old readouts stay as data.
 var hud: Control
@@ -337,10 +338,25 @@ func _pause_button() -> void:
 	c.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	c.position = Vector2(-458, 82)
 	c.pressed.connect(open_character)
+	# held: GTA's interaction menu (front/quick_menu.gd) instead; M on a keyboard
+	c.button_down.connect(func() -> void: _gear_down = Time.get_ticks_msec())
+	c.button_up.connect(func() -> void: _gear_down = -1)
 	add_child(c)
 	character_button = c
 
 var character_button: Button
+const QUICK_HOLD_MS := 450
+var _gear_down := -1
+var _quick_opened_at := 0
+func open_quick() -> void:
+	if QuickMenu.is_open(get_tree()):
+		QuickMenu.open(get_tree()).close_menu()
+		return
+	if CharacterMenu.is_open(get_tree()) or get_tree().root.has_node("PauseMenu"):
+		return
+	_capture(false)
+	_quick_opened_at = Time.get_ticks_msec()
+	QuickMenu.open(get_tree())
 
 ## SWAP held past WHEEL_HOLD_MS opens GTA's weapon wheel (front/weapon_wheel.gd); let go to draw the one picked. A quick
 ## tap steps to the next weapon, as before. "touch" / "key" (Q) / "pad" (Y).
@@ -369,6 +385,8 @@ func _swap_up(src: String) -> void:
 func open_character() -> void:
 	if CharacterMenu.is_open(get_tree()) or get_tree().root.has_node("PauseMenu"):
 		return
+	if Time.get_ticks_msec() - _quick_opened_at < 1500 and QuickMenu.is_open(get_tree()):
+		return      # the release of the GEAR hold that just opened the quick menu
 	fire = false
 	_capture(false)
 	CharacterMenu.open(get_tree())
@@ -382,6 +400,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
 	if k and k.pressed and not k.echo and k.keycode == KEY_P and is_visible_in_tree():
 		open_pause()
+		get_viewport().set_input_as_handled()
+	elif k and k.pressed and not k.echo and k.keycode == KEY_M and is_visible_in_tree() and not scripted and not QuickMenu.is_open(get_tree()):
+		open_quick()
 		get_viewport().set_input_as_handled()
 	elif k and k.pressed and not k.echo and k.keycode in [KEY_I, KEY_TAB] and is_visible_in_tree() and not scripted:
 		open_character()
@@ -898,6 +919,9 @@ func _horn() -> void:
 
 func _process(_dt: float) -> void:
 	_horn()
+	if _gear_down >= 0 and Time.get_ticks_msec() - _gear_down > QUICK_HOLD_MS:
+		_gear_down = -1
+		open_quick()
 	if _swap_from != "" and (_wheel == null or not _wheel.visible) and Time.get_ticks_msec() - _swap_at > WHEEL_HOLD_MS:
 		var g := WeaponWheel.find_gunplay(get_tree())
 		if g:

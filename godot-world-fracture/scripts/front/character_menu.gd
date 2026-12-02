@@ -762,22 +762,30 @@ func save_current() -> void:
 	_look_saved()
 
 func wear_saved(i: int) -> void:
+	var style_set := apply_saved(look, gear, i)
+	if style_set:
+		Gear.save(gear)
+		gear_dirty = true
+	_look_saved()
+
+## puts saved outfit `i` on `look` (only what is still owned) and its armour style on `gear` (if still owned); true when
+## the style changed (the quick menu, front/quick_menu.gd, wears outfits through this too)
+static func apply_saved(look: Dictionary, gear: Dictionary, i: int) -> bool:
 	var saved: Array = look.get("saved_outfits", [])
 	if i < 0 or i >= saved.size():
-		return
+		return false
 	var o: Dictionary = saved[i]
 	for k in OUTFIT_KEYS:
 		var id: Variant = o.get(k)
-		# only what is still owned goes on (an outfit saved before a shop changed its stock keeps what it can)
 		if k == "wear":
 			look.wear = (id as Array).filter(func(w: Variant) -> bool: return Wardrobe.owns(look, String(w))) if id is Array else []
 		elif String(id) in ["", "none"] or Wardrobe.owns(look, String(id)):
 			look[k] = id
-	if str(o.get("style", "")) == "" or str(o.get("style", "")) in gear.get("outfits", []):
-		Gear.wear_outfit(gear, str(o.get("style", "")))
-		Gear.save(gear)
-		gear_dirty = true
-	_look_saved()
+	var st := str(o.get("style", ""))
+	if st != str(gear.get("outfit", "")) and (st == "" or st in gear.get("outfits", [])):
+		Gear.wear_outfit(gear, st)
+		return true
+	return false
 
 func delete_saved(i: int) -> void:
 	var saved: Array = look.get("saved_outfits", []).duplicate(true)
@@ -872,18 +880,21 @@ func close_menu() -> void:
 ## the view underneath takes the changes: every `gear` dictionary a view holds is refreshed in place (a view that later
 ## saves its copy must not undo the menu), gunplay re-reads the worn guns, and the player's body is re-dressed
 func _catch_up() -> void:
+	catch_up(get_tree(), look, gear, gear_dirty, look_dirty, self)
+
+static func catch_up(tree: SceneTree, look: Dictionary, gear: Dictionary, gear_dirty: bool, look_dirty: bool, skip: Node = null) -> void:
 	if gear_dirty:
 		var fresh := Gear.load_save()
-		for n in get_tree().root.find_children("*", "", true, false):
-			if n == self or not ("gear" in n):
+		for n in tree.root.find_children("*", "", true, false):
+			if n == skip or not ("gear" in n):
 				continue
 			var g: Variant = n.get("gear")
 			if g is Dictionary and (g as Dictionary).has("equipped") and not is_same(g, gear):
 				(g as Dictionary).clear()
 				(g as Dictionary).merge(fresh.duplicate(true))
-		get_tree().call_group("gunplay", "reload_gear")
+		tree.call_group("gunplay", "reload_gear")
 	if gear_dirty or look_dirty:
-		for b in get_tree().get_nodes_in_group("operator_body"):
+		for b in tree.get_nodes_in_group("operator_body"):
 			if is_instance_valid(b) and b.has_method("restyle"):
 				b.restyle(look, str(gear.get("outfit", "")))
 
