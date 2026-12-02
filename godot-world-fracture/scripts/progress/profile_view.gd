@@ -43,6 +43,10 @@ func _ready() -> void:
 	box.add_child(xp)
 	_line(box, "%d / %d XP to level %d" % [bar.x, bar.y, level + 1], 13, Color(0.6, 0.65, 0.75))
 	_line(box, "Power %d · hull +%d from armour, +%d from level" % [int(Gear.operator_power(gear, level)), int(Gear.hull_bonus(gear)), int(Progression.hull_bonus(p))], 14, Color(0.8, 0.85, 0.9))
+	var worn_t := preload("res://scripts/progress/triumphs.gd").worn_title(p)
+	if worn_t != "":
+		_line(box, "◆ " + worn_t.to_upper(), 16, Color(0.96, 0.82, 0.4))
+	_line(box, "Triumph Score %d" % preload("res://scripts/progress/triumphs.gd").score(p), 13, Color(0.95, 0.8, 0.4))
 	var titles: Array = p.get("titles", [])
 	if not titles.is_empty():
 		_line(box, "Titles: " + ", ".join(PackedStringArray(titles)), 13, Color(0.95, 0.8, 0.4))

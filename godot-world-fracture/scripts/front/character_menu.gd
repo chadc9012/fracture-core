@@ -33,6 +33,7 @@ const ItemIcons := preload("res://scripts/front/item_icons.gd")
 const Subclass := preload("res://scripts/combat/subclass.gd")
 const Grenades := preload("res://scripts/combat/grenades.gd")
 const Abilities := preload("res://scripts/combat/abilities.gd")
+const Triumphs := preload("res://scripts/progress/triumphs.gd")
 
 const TABS := ["CHARACTER", "INVENTORY", "VAULT", "OUTFITS", "LOOK"]
 const RARITY := { "exotic": Color(1.0, 0.8, 0.25), "legendary": Color(0.72, 0.45, 1.0), "epic": Color(0.72, 0.45, 1.0),
@@ -57,6 +58,8 @@ var infusing := false       # the inspect card lists what could feed it
 var modding := false        # the inspect card lists the mods that fit
 var subclassing := false    # the SUBCLASS sheet is up (CHARACTER)
 var loadouting := false     # the LOADOUTS sheet is up (CHARACTER)
+var triumphing := false     # the TRIUMPHS sheet is up (CHARACTER)
+var seal_open := ""         # the seal whose triumphs it lists ("" = the seals)
 var vault_filter := "all"   # VAULT: all / weapons / armour
 var profile_dirty := false
 var _confirm := ""          # the dismantle waiting for its second tap
@@ -162,6 +165,7 @@ func _build_ui() -> void:
 	who.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(who)
 	_head = Label.new()
+	_head.clip_text = true
 	_head.add_theme_font_override("font", _spaced)
 	_head.add_theme_font_size_override("font_size", 22)
 	who.add_child(_head)
@@ -169,6 +173,8 @@ func _build_ui() -> void:
 	_sub.add_theme_font_override("font", _spaced)
 	_sub.add_theme_font_size_override("font_size", 12)
 	_sub.modulate = Color(0.66, 0.7, 0.76)
+	_sub.clip_text = true             # a worn title makes it long: it gives way, never the power or ✕
+	_sub.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	who.add_child(_sub)
 	_power = Label.new()
 	_power.add_theme_font_size_override("font_size", 30)
@@ -379,6 +385,8 @@ func show_tab(t: String) -> void:
 	modding = false
 	subclassing = false
 	loadouting = false
+	triumphing = false
+	seal_open = ""
 	var want_civ := t in ["OUTFITS", "LOOK"]
 	if want_civ != civ or not _model:
 		civ = want_civ
@@ -393,7 +401,8 @@ func _refresh() -> void:
 	var name_s := String(look.get("name", "")).strip_edges()
 	_head.text = (name_s if name_s != "" else "OPERATOR").to_upper()
 	var pw := int(Gear.operator_power(gear, level))
-	_sub.text = "%s  ·  LEVEL %d  ·  %d NEX" % [String(frame.get("class", "")).to_upper(), level, int(profile.get("nex", 0))]
+	var title := Triumphs.worn_title(profile)
+	_sub.text = "%s%s  ·  LEVEL %d  ·  %d NEX" % [("◆ %s  ·  " % title.to_upper()) if title != "" else "", String(frame.get("class", "")).to_upper(), level, int(profile.get("nex", 0))]
 	_power.text = "◆ %d" % pw
 	# the numbers the gear really makes (descent / arrival_view take the hull the same way)
 	var hull := float(load("res://scripts/combat/enemies.gd").HULL_MAX) + Gear.hull_bonus(gear) + Progression.hull_bonus(profile)
@@ -505,6 +514,17 @@ func _character_tab() -> void:
 		_said = ""
 		_refresh(), 46)
 	lrow.name = "LoadoutsRow"
+	var ready_n := Triumphs.claimable(profile, gear)
+	var trow := _row("TRIUMPHS · score %d%s  ›" % [Triumphs.score(profile), ("  ·  %d to claim" % ready_n) if ready_n > 0 else ""], false, Color(0.96, 0.82, 0.4), func() -> void:
+		triumphing = true
+		seal_open = ""
+		subclassing = false
+		loadouting = false
+		picking = false
+		inspect_id = ""
+		_said = ""
+		_refresh(), 46)
+	trow.name = "TriumphsRow"
 	var style := Gear.outfit(str(gear.get("outfit", "")))
 	_row("ARMOUR STYLE · %s  ›" % String(style.get("name", "Standard issue")), false, RARITY.common,
 		func() -> void: show_tab("OUTFITS"), 46)
@@ -602,6 +622,97 @@ func _subclass_sheet(body: VBoxContainer) -> void:
 		fb.name = "Fragment_" + fid
 	if _said != "":
 		_heading(_said, body)
+
+# --- TRIUMPHS & SEALS (Destiny's): lifetime goals, claimed for Nex and score; a seal's five make its title yours --------
+
+func _bar(value: int, target: int, tint: Color) -> Control:
+	var track := ColorRect.new()
+	track.color = Color(1, 1, 1, 0.1)
+	track.custom_minimum_size = Vector2(0, 6)
+	track.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var fill := ColorRect.new()
+	fill.color = tint
+	fill.set_anchors_preset(Control.PRESET_LEFT_WIDE)
+	fill.anchor_right = clampf(float(value) / maxf(1.0, float(target)), 0.0, 1.0)
+	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	track.add_child(fill)
+	return track
+
+func _triumphs_sheet(body: VBoxContainer) -> void:
+	if seal_open == "":
+		var held: Array = profile.get("titles", []) if profile.get("titles") is Array else []
+		var worn := Triumphs.worn_title(profile)
+		for st in Triumphs.SEALS:
+			var sid := String(st.id)
+			var n := Triumphs.seal_claimed(profile, sid)
+			var done := Triumphs.seal_done(profile, sid)
+			var b := _row("%s   %d / %d%s\n%s · title: %s" % [st.name, n, (st.triumphs as Array).size(), "   ✦ SEAL COMPLETE" if done else "", st.text, st.title],
+				false, st.color, func() -> void:
+					seal_open = sid
+					_said = ""
+					_refresh(), 58, body)
+			b.name = "Seal_" + sid
+			body.add_child(_bar(n, (st.triumphs as Array).size(), st.color))
+		_heading("TITLES", body)
+		if held.is_empty():
+			var l := Label.new()
+			l.text = "Complete a seal (or a raid, a World Story, a Unique Scenario) to earn a title to wear under your name."
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			l.add_theme_font_size_override("font_size", 13)
+			l.modulate = Color(0.7, 0.75, 0.82)
+			body.add_child(l)
+		for tt in held:
+			var tname := String(tt)
+			var tb := _row("%s%s" % [tname.to_upper(), "   ✓ worn" if tname == worn else ""], tname == worn, Color(0.96, 0.82, 0.4), func() -> void: wear_title("" if tname == worn else tname), 44, body)
+			tb.name = "Title_" + tname
+	else:
+		var st := Triumphs.seal(seal_open)
+		var sl := Label.new()
+		sl.text = "%s — claim all five for the title %s." % [st.text, String(st.title).to_upper()]
+		sl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		sl.add_theme_font_size_override("font_size", 13)
+		sl.modulate = st.color
+		body.add_child(sl)
+		for tid in st.triumphs:
+			var id := String(tid)
+			var t: Dictionary = Triumphs.TRIUMPHS[id]
+			var prog := Triumphs.progress(profile, gear, id)
+			var claimed := Triumphs.is_claimed(profile, id)
+			var ready := not claimed and prog >= int(t.target)
+			var row := HBoxContainer.new()
+			row.add_theme_constant_override("separation", 6)
+			body.add_child(row)
+			var shown := ("%d km / %d km" % [prog / 1000, int(t.target) / 1000]) if String(t.kind) == "drive_m" else "%d / %d" % [prog, int(t.target)]
+			var main := _row("%s%s   %s\n%s  ·  +%d score, %d Nex" % ["✓ " if claimed else "", t.name, shown, t.text, int(t.score), int(t.nex)],
+				claimed, st.color if ready else Color(0.85, 0.88, 0.94), func() -> void: pass, 54, row)
+			main.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			if ready:
+				var cb := _small(row, "CLAIM", func() -> void: claim_triumph(id))
+				cb.name = "Claim_" + id
+				cb.custom_minimum_size = Vector2(96, 54)
+				cb.size_flags_horizontal = Control.SIZE_SHRINK_END
+			body.add_child(_bar(prog, int(t.target), st.color))
+	if _said != "":
+		_heading(_said, body)
+
+func claim_triumph(id: String) -> void:
+	_said = Triumphs.claim(profile, gear, id)
+	if _said == "":
+		var t: Dictionary = Triumphs.TRIUMPHS[id]
+		_said = "%s claimed: +%d Nex, +%d score." % [t.name, int(t.nex), int(t.score)]
+		for st in Triumphs.SEALS:
+			if id in st.triumphs and Triumphs.seal_done(profile, String(st.id)):
+				_said += "  SEAL COMPLETE — the title %s is yours." % String(st.title).to_upper()
+		Gear.profile_save(profile)
+		profile_dirty = true
+	_refresh()
+
+func wear_title(title: String) -> void:
+	if Triumphs.wear_title(profile, title):
+		Gear.profile_save(profile)
+		profile_dirty = true
+		_said = ("Wearing %s." % title.to_upper()) if title != "" else "Title off."
+	_refresh()
 
 # --- LOADOUTS (Destiny's): the whole build in a slot -------------------------------------------------------------------------
 
@@ -783,7 +894,7 @@ func _set_bonus_text() -> String:
 func _picker_refresh() -> void:
 	for c in _picker.get_children():
 		c.queue_free()
-	_picker.visible = (tab == "CHARACTER" and (picking or subclassing or loadouting)) or inspect_id != ""
+	_picker.visible = (tab == "CHARACTER" and (picking or subclassing or loadouting or triumphing)) or inspect_id != ""
 	if not _picker.visible:
 		return
 	var v := VBoxContainer.new()
@@ -803,9 +914,12 @@ func _picker_refresh() -> void:
 		if infusing or modding:
 			infusing = false
 			modding = false
-		elif subclassing or loadouting:
+		elif triumphing and seal_open != "":
+			seal_open = ""
+		elif subclassing or loadouting or triumphing:
 			subclassing = false
 			loadouting = false
+			triumphing = false
 		elif inspect_id != "":
 			inspect_id = ""
 		else:
@@ -845,6 +959,10 @@ func _picker_refresh() -> void:
 	if loadouting:
 		t.text = "LOADOUTS"
 		_loadouts_sheet(body)
+		return
+	if triumphing:
+		t.text = "TRIUMPHS  ·  SCORE %d" % Triumphs.score(profile) if seal_open == "" else String(Triumphs.seal(seal_open).name) + " SEAL"
+		_triumphs_sheet(body)
 		return
 	var bag := Gear.in_slot(gear, slot)
 	var worn_id := String(gear.equipped.get(slot, ""))
@@ -1265,6 +1383,7 @@ func decrypt_engram(id: String) -> Dictionary:
 	var it := Gear.decrypt(gear, id)
 	if it.is_empty():
 		return {}
+	_note_decrypts(1)
 	_gear_saved()
 	_reveal(it)
 	return it
@@ -1278,10 +1397,20 @@ func decrypt_all() -> int:
 			n += 1
 			if best.is_empty() or int(got.power) > int(best.power):
 				best = got
+	_note_decrypts(n)
 	_gear_saved()
 	if not best.is_empty():
 		_reveal(best, n)
 	return n
+
+## decrypting counts for the daily goals, bounties and the Decrypted triumph (progression.gd event "decrypt")
+func _note_decrypts(n: int) -> void:
+	if n <= 0:
+		return
+	for g in Progression.event(profile, "decrypt", n):
+		_said = Progression.toast_line(g)
+	Gear.profile_save(profile)
+	profile_dirty = true
 
 ## the reveal: the engram glows and turns, a white flash, then the piece — its rarity, name, power, and the gun itself
 var _reveal_node: Control
@@ -1763,6 +1892,9 @@ func _catch_up() -> void:
 				var p: Variant = n.get(key)
 				if p is Dictionary and (p as Dictionary).has("nex") and (p as Dictionary).has("xp"):
 					(p as Dictionary).nex = int(fresh.get("nex", 0))
+					for k2 in ["records", "titles"]:      # claimed triumphs and the worn title (triumphs.gd)
+						if fresh.has(k2):
+							(p as Dictionary)[k2] = (fresh[k2] as Variant).duplicate(true) if (fresh[k2] is Dictionary or fresh[k2] is Array) else fresh[k2]
 
 static func catch_up(tree: SceneTree, look: Dictionary, gear: Dictionary, gear_dirty: bool, look_dirty: bool, skip: Node = null) -> void:
 	if gear_dirty:

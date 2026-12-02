@@ -247,6 +247,39 @@ func _ready() -> void:
 			await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png("%s_loadouts.png" % OS.get_environment("OUT"))
 	m.loadouting = false
+	# TRIUMPHS & SEALS: the decrypt counted; a finished triumph claimed; a whole seal → a title worn under the name
+	var T := preload("res://scripts/progress/triumphs.gd")
+	check("decrypting counted toward Decrypted (%d)" % T.progress(Gear.profile_load(), m.gear, "decrypted"), T.progress(Gear.profile_load(), m.gear, "decrypted") >= 1)
+	for id in T.seal("vanguard").triumphs:
+		var tt: Dictionary = T.TRIUMPHS[id]
+		T.records(m.profile).counts[tt.kind] = int(tt.target)
+	m._refresh()
+	(m._list.find_child("TriumphsRow", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	(m._picker.find_child("Seal_vanguard", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	var nex_t := int(m.profile.nex)
+	(m._picker.find_child("Claim_hundreds_fall", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	check("CLAIM pays the triumph (%d → %d Nex)" % [nex_t, int(m.profile.nex)], int(m.profile.nex) == nex_t + 1500 and T.is_claimed(Gear.profile_load(), "hundreds_fall"))
+	if OS.has_environment("OUT"):
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s_triumphs.png" % OS.get_environment("OUT"))
+	for id in ["steady_hand", "champions_bane", "giant_slayer", "strike_team"]:
+		(m._picker.find_child("Claim_" + id, true, false) as Button).pressed.emit()
+		await get_tree().process_frame
+	check("the whole seal: the title VANGUARD is yours", "Vanguard" in (Gear.profile_load().get("titles", []) as Array))
+	m.seal_open = ""
+	m._refresh()
+	(m._picker.find_child("Title_Vanguard", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	check("worn under the name (%s)" % m._sub.text, m._sub.text.begins_with("◆ VANGUARD"))
+	if OS.has_environment("OUT"):
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s_seals.png" % OS.get_environment("OUT"))
+	m.triumphing = false
 	m.show_tab("CHARACTER")
 	# a new hair and a pair of glasses
 	var hairs: Array = Catalog.hair_for("female").map(func(h: Dictionary) -> String: return String(h.id))
