@@ -33,9 +33,13 @@ const SHOWROOM := [
 	{ "id": "void-chaser", "name": "Void Chaser", "cat": "hyper", "cls": "super", "price": 30000, "model": "res://models/fleet/showroom/void-chaser.glb", "stats": { "speed": 97, "accel": 95, "handling": 84, "armor": 12 } },
 	{ "id": "zenith-v12", "name": "Zenith V12", "cat": "hyper", "cls": "super", "price": 28000, "model": "res://models/fleet/showroom/zenith-v12.glb", "stats": { "speed": 96, "accel": 94, "handling": 82, "armor": 12 } },
 	{ "id": "eclipse-gtr", "name": "Eclipse GT-R", "cat": "hyper", "cls": "super", "price": 27000, "model": "res://models/fleet/showroom/eclipse-gtr.glb", "stats": { "speed": 95, "accel": 94, "handling": 83, "armor": 12 } },
+	# Nov 28 (owner: "i want more weapons and armor and vehicles"): a mid-engine hypercar from Meshy (tools/fit_meshy_vehicle.py)
+	{ "id": "nocturne-x", "name": "Nocturne X", "cat": "hyper", "cls": "super", "price": 32000, "model": "res://models/fleet/showroom/nocturne-x.glb", "stats": { "speed": 98, "accel": 96, "handling": 85, "armor": 12 } },
 	{ "id": "venom-rs", "name": "Venom RS", "cat": "super", "cls": "super", "price": 18000, "model": "res://models/fleet/showroom/venom-rs.glb", "stats": { "speed": 90, "accel": 88, "handling": 80, "armor": 14 } },
 	{ "id": "hyperion-x", "name": "Hyperion X", "cat": "super", "cls": "super", "price": 17000, "model": "res://models/fleet/showroom/hyperion-x.glb", "stats": { "speed": 89, "accel": 87, "handling": 81, "armor": 14 } },
 	{ "id": "crimson-z", "name": "Crimson Z", "cat": "sports", "cls": "street", "price": 8500, "model": "res://models/fleet/armored-muscle.glb", "stats": { "speed": 80, "accel": 78, "handling": 80, "armor": 18 } },
+	# Nov 29: a Meshy police interceptor, decommissioned and sold on
+	{ "id": "nexus-interceptor", "name": "Nexus PD Interceptor", "cat": "sports", "cls": "street", "price": 9500, "model": "res://models/fleet/showroom/nexus-interceptor.glb", "stats": { "speed": 82, "accel": 80, "handling": 76, "armor": 30 } },
 	# the underground tuners (owner, Nov 28: racing "like NFS Underground 2 … and cars"): made in Meshy from four concept
 	# renders (Nano Banana Pro) at Ultra 2K, decimated to 80k triangles, 2K textures through the pixelation gate. Only
 	# yours by buying them, and the crews' cars on the street circuits (race_view / street_life RIVAL_FILES)
@@ -56,6 +60,8 @@ const SHOWROOM := [
 	{ "id": "shadow-r1", "name": "Shadow R1", "cat": "bike", "cls": "bike", "price": 4200, "model": "res://models/fleet/showroom/shadow-r1.glb", "stats": { "speed": 86, "accel": 88, "handling": 76, "armor": 6 } },
 	{ "id": "tempest-900", "name": "Tempest 900", "cat": "bike", "cls": "bike", "price": 3800, "model": "res://models/fleet/showroom/tempest-900.glb", "stats": { "speed": 82, "accel": 84, "handling": 78, "armor": 6 } },
 	{ "id": "ravager-chopper", "name": "Ravager Chopper", "cat": "bike", "cls": "bike", "price": 3600, "model": "res://models/fleet/showroom/ravager-chopper.glb", "stats": { "speed": 72, "accel": 70, "handling": 58, "armor": 10 } },
+	# Nov 29: a Meshy superbike (owner: "i want more weapons and armor and vehicles")
+	{ "id": "viper-rr", "name": "Viper RR", "cat": "bike", "cls": "bike", "price": 6500, "model": "res://models/fleet/showroom/viper-rr.glb", "stats": { "speed": 92, "accel": 94, "handling": 82, "armor": 6 } },
 	{ "id": "aether-bike", "name": "Aether Bike", "cat": "bike", "cls": "bike", "price": 5200, "model": "res://models/fleet/showroom/aether-bike.glb", "stats": { "speed": 88, "accel": 90, "handling": 80, "armor": 6 } },
 	{ "id": "apex-hauler", "name": "Apex Hauler", "cat": "heavy", "cls": "offroad", "price": 6400, "model": "res://models/fleet/showroom/apex-hauler.glb", "stats": { "speed": 46, "accel": 34, "handling": 30, "armor": 60 } },
 	{ "id": "war-rig", "name": "War Rig", "cat": "heavy", "cls": "armored", "price": 12000, "model": "res://models/fleet/war-rig.glb", "stats": { "speed": 48, "accel": 38, "handling": 32, "armor": 80 } },

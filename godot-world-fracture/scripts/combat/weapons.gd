@@ -219,6 +219,8 @@ class Gun:
 	var _rapid_t := 0.0
 	var _kill_t := 9.0           # seconds since the last kill (kill clip)
 	var hits := 0                # every hit (overcharge)
+	## the item's own model (models/weapons/<file>, gear_store.gd model_for); "" = the frame's
+	var model := ""
 	func _init(f: String) -> void:
 		frame = f
 		mag = int(FRAMES[f].mag)

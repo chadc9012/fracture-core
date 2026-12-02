@@ -178,6 +178,30 @@ static func hull_bonus(d: Dictionary) -> float:
 	avg /= ps.size()
 	return maxf(0.0, (avg - 75.0) / 5.0) + float(armour_mods(d).get("hull_add", 0.0)) + stat_hull(d)
 
+## the model a weapon item shows (data/weapon_models.json): its own by name, the exotic model for an exotic rifle, else
+## one of its frame's models picked by its name (the same item always looks the same); "" = the frame's default
+const WEAPON_MODELS := "res://data/weapon_models.json"
+const WEAPON_DIR := "res://models/weapons/"
+static var _wm: Dictionary = {}
+static func model_for(it: Dictionary) -> String:
+	if _wm.is_empty():
+		var f := FileAccess.open(WEAPON_MODELS, FileAccess.READ)
+		var d: Variant = JSON.parse_string(f.get_as_text()) if f else null
+		_wm = d if d is Dictionary else { "frames": {} }
+	var name := str(it.get("name", ""))
+	var pick := ""
+	if (_wm.get("names", {}) as Dictionary).has(name):
+		pick = str(_wm.names[name])
+	elif rarity_of(it) == "exotic" and str(it.get("frame", "")) in (_wm.get("exotic", {}).get("frames", []) as Array):
+		pick = str(_wm.exotic.file)
+	else:
+		var key := "melee" if str(it.get("slot", "")) == "melee" else str(it.get("frame", ""))
+		var list: Array = (_wm.get("frames", {}) as Dictionary).get(key, [])
+		var have: Array = list.filter(func(m: Variant) -> bool: return ResourceLoader.exists(WEAPON_DIR + str(m)))
+		if not have.is_empty():
+			pick = str(have[absi(hash(name)) % have.size()])
+	return pick if pick != "" and ResourceLoader.exists(WEAPON_DIR + pick) else ""
+
 ## the worn weapons the gun list carries: [{slot, name, frame, power, mult, cls}] in slot order
 static func loadout(d: Dictionary) -> Array:
 	var out: Array = []
@@ -185,7 +209,7 @@ static func loadout(d: Dictionary) -> Array:
 		var it := worn(d, slot)
 		if not it.is_empty():
 			out.append({ "slot": slot, "id": it.id, "name": it.name, "frame": str(it.get("frame", "AUTO")), "power": float(it.power), "mult": damage_mult(float(it.power)), "cls": str(it.get("cls", "")),
-				"element": str(it.get("element", "KINETIC")), "rarity": str(it.get("rarity", "")), "mod": str(it.get("mod", "")) })
+				"element": str(it.get("element", "KINETIC")), "rarity": str(it.get("rarity", "")), "mod": str(it.get("mod", "")), "model": model_for(it) })
 	return out
 
 ## a drop from the catalogue: enemies roll the loot pool, elites and bosses the boss pool too; `roll` is one uniform 0..1.

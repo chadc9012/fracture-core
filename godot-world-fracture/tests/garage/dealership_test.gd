@@ -39,7 +39,7 @@ func _look(path: String) -> Dictionary:
 
 func _run() -> void:
 	# the roster
-	ok(Catalog.SHOWROOM.size() == 36, "the showroom holds the board's 32 finished vehicles and the four underground tuners (%d)" % Catalog.SHOWROOM.size())
+	ok(Catalog.SHOWROOM.size() == 39, "the showroom holds the board's 32 finished vehicles, the four underground tuners and the three Meshy additions (%d)" % Catalog.SHOWROOM.size())
 	var ids := {}
 	var cats := {}
 	for v in Catalog.SHOWROOM:
@@ -109,7 +109,7 @@ func _run() -> void:
 	ok(v._car != null and v.pick != "", "a vehicle stands on the turntable (%s)" % v.pick)
 	v._show_cat("sports")
 	await process_frame
-	ok(v.cars_in("sports").size() == 1 and String(Catalog.vehicle(v.pick).cat) == "sports", "picking SPORTS shows its cars")
+	ok(v.cars_in("sports").size() == 2 and String(Catalog.vehicle(v.pick).cat) == "sports", "picking SPORTS shows its cars")
 	v.show_car("crimson-z")
 	v._purchase()
 	ok(Dealer.owns(v.profile, "crimson-z") and int(v.profile.nex) == 500, "BUY takes the Nex and the car is yours")

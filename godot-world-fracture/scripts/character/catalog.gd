@@ -62,7 +62,31 @@ static func swatch(key: String, id: String) -> Variant:
 	var hex: String = s.get("hex", "")
 	return Color(hex) if hex != "" else null
 
-static func body_path(frame: String, body: String, civ := false) -> String:
+## Visible armour (owner, Nov 28: "i want more weapons and armor"): a worn chest set with its own Meshy body
+## (models/operators/bodies/real-armour-<set>-<body>.glb, made headless and rigged in Meshy) is worn as that body with the
+## operator's own head on it, in fights (operator_player.gd build)
+const ARMOUR_FOR := ["male", "female"]
+
+static func is_real_body(path: String) -> bool:
+	return path.get_file().begins_with("real-")
+
+## the Meshy armour body for a set and build, "" when that set has none yet
+static func armour_body(set_id: String, body: String) -> String:
+	var p := "res://models/operators/bodies/real-armour-%s-%s.glb" % [set_id, body]
+	return p if set_id != "" and body in ARMOUR_FOR and ResourceLoader.exists(p) else ""
+
+## armour sets whose bodies cover the hands and forearms (gloves, gauntlets, sleeves): the real-body skin tint learns
+## the body's skin from those texels, and on these it took the sand fatigues and the gauntlets for skin and turned the
+## armour the face's tone (Desert Viper came out pink, Nov 29). Their bodies keep their own colours
+const ARMOUR_COVERED := ["cinder-vanguard", "desert-viper", "titan-bulwark", "ghost-recon", "solar-sentinel"]
+
+static func armour_covers_skin(set_id: String, path: String) -> bool:
+	return set_id in ARMOUR_COVERED and path.get_file().begins_with("real-armour-")
+
+static func body_path(frame: String, body: String, civ := false, armour := "") -> String:
+	var worn := armour_body(armour, body)
+	if worn != "":
+		return worn
 	# in regular clothes (the creator, home in Mission 01): the same build dressed in a sweater, jeans and trainers
 	# (scripts/build-operator-civilian.py); a robot has no other clothes
 	if civ and body != "robot":
@@ -76,7 +100,7 @@ static func body_path(frame: String, body: String, civ := false) -> String:
 const HEROES := { "goliath-male": "titan", "nyx-female": "hunter", "cipher-female": "warlock",
 	# the other frames wear the nearest of the three suits rather than a built body (owner, Nov 28: "use the models i gave")
 	"cipher-male": "titan", "nyx-male": "titan", "goliath-female": "warlock" }
-const PEOPLE := { "male": ["civ-tee"], "female": ["civ-business"], "police": ["police"] }
+const PEOPLE := { "male": ["civ-tee", "people-beige-suit", "people-hoodie-backpack"], "female": ["civ-business", "people-crop-jeans", "people-sundress"], "police": ["police"] }
 ## named people who have a Meshy model of their own (people.gd id → models/characters/<id>.glb)
 const NAMED := { "auren": "auren-thale", "ilyra": "ilyra-sen",
 	# the main cast (Nov 28, whole Meshy characters, rigged with idle, walk and run)

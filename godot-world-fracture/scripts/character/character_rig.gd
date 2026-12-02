@@ -19,6 +19,8 @@ var skeleton: Skeleton3D
 var head_mesh: MeshInstance3D
 var hair_mesh: MeshInstance3D
 var _body_meshes: Array = []
+## a Meshy armour body (catalog.gd armour_body): its own clothes in its own texture, no painted outfit
+var real_body := false
 var anim: AnimationPlayer
 ## the combat animation layer over the clips (action_layer.gd): swings, dodges, reloads, hits, deaths, the guard
 var action: Node
@@ -70,7 +72,8 @@ func build(new_look: Dictionary, animate := true) -> void:
 	for c in get_children():
 		c.free()
 	var hero := Catalog.hero_model(look)
-	var ps: PackedScene = load(hero if hero != "" else Catalog.body_path(look.frame, look.body, bool(look.get("civ", false))))
+	var armour := String(look.get("armour_set", ""))
+	var ps: PackedScene = load(hero if hero != "" else Catalog.body_path(look.frame, look.body, bool(look.get("civ", false)), armour))
 	body_root = ps.instantiate()
 	add_child(body_root)
 	skeleton = _find(body_root, "Skeleton3D")
@@ -83,7 +86,7 @@ func build(new_look: Dictionary, animate := true) -> void:
 	if anim and skeleton and anim.has_animation("idle"):
 		StandIdle.install(anim, skeleton)
 		WorkIdle.install(anim, skeleton)
-	_body_key = hero if hero != "" else Catalog.body_path(look.frame, look.body, bool(look.get("civ", false)))
+	_body_key = hero if hero != "" else Catalog.body_path(look.frame, look.body, bool(look.get("civ", false)), armour)
 	if anim and animate and anim.has_animation("idle"):
 		anim.get_animation("idle").loop_mode = Animation.LOOP_LINEAR
 		anim.play("idle")
@@ -98,9 +101,149 @@ func build(new_look: Dictionary, animate := true) -> void:
 		head_point = skeleton.get_bone_global_rest(hb).origin
 	if hero != "":
 		return    # a whole Meshy character: its own face, hair and clothes
+	real_body = Catalog.is_real_body(ps.resource_path)
 	_attach_head(hb)
-	if bool(look.get("civ", false)) and String(look.get("body", "")) != "robot":
+	if real_body:
+		# the armour body's bare skin (neck, hands) turned to the face's tone, unless the armour covers the hands: there
+		# the tint would learn the gloves as skin
+		if not Catalog.armour_covers_skin(armour, ps.resource_path):
+			_tint_real_skin()
+	elif bool(look.get("civ", false)) and String(look.get("body", "")) != "robot":
 		dress(String(look.get("outfit", "")))
+
+## a real body's own skin (neck, arms, hands) turned to the face's tone: the person it came from has their own, and a
+## pale face on dark hands, or the reverse, read as two people. Skin texels are scaled from the body's own lit skin tone
+## to the face's, keeping their shading; the clothes and armour are left as they are
+const REAL_SKIN_SHADER := """
+shader_type spatial;
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap;
+uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap;
+uniform bool has_normal = false;
+uniform vec3 from_tone = vec3(0.5, 0.35, 0.28);
+uniform vec3 to_tone = vec3(0.5, 0.35, 0.28);
+void fragment() {
+	// a sharper mip: Meshy's atlas is hundreds of small islands, and the blurred mips mixed skin into the fabric beside it
+	vec3 c = texture(albedo_tex, UV, -0.75).rgb;
+	float mx = max(c.r, max(c.g, c.b));
+	float mn = min(c.r, min(c.g, c.b));
+	float sat = (mx - mn) / (mx + 1e-4);
+	float l = dot(c, vec3(0.3, 0.59, 0.11));
+	float k = smoothstep(0.015, 0.05, c.r - c.b) * smoothstep(0.1, 0.2, sat) * (1.0 - smoothstep(0.8, 0.9, sat)) * smoothstep(0.012, 0.035, l) * step(c.b, c.g + 0.04);
+	// no darker than a deep shadow on the body's own skin: near-black fabric with a warm cast took the skin ratio
+	float own_l = dot(from_tone, vec3(0.3, 0.59, 0.11));
+	k *= smoothstep(0.25 * own_l, 0.45 * own_l, l);
+	vec3 ratio = to_tone / max(from_tone, vec3(0.01));
+	ALBEDO = mix(c, clamp(c * ratio, 0.0, 1.0), k);
+	ROUGHNESS = mix(0.8, 0.55, k);
+	SPECULAR = mix(0.3, 0.5, k);
+	if (has_normal) { NORMAL_MAP = texture(normal_tex, UV).rgb; NORMAL_MAP_DEPTH = mix(0.45, 0.8, k); }
+}
+"""
+static var _real_shader: Shader
+
+func _tint_real_skin() -> void:
+	if _tex_skin == null:
+		return
+	if _real_shader == null:
+		_real_shader = Shader.new()
+		_real_shader.code = REAL_SKIN_SHADER
+	for mi: MeshInstance3D in _body_meshes:
+		if not is_instance_valid(mi) or mi.mesh == null:
+			continue
+		for si in mi.mesh.get_surface_count():
+			var std := mi.mesh.surface_get_material(si) as StandardMaterial3D
+			if std == null or std.albedo_texture == null:
+				continue
+			var own: Variant = _limb_skin(mi, si, std)
+			if own == null:
+				continue
+			var sm := ShaderMaterial.new()
+			sm.shader = _real_shader
+			sm.set_shader_parameter("albedo_tex", std.albedo_texture)
+			if std.normal_enabled and std.normal_texture:
+				sm.set_shader_parameter("normal_tex", std.normal_texture)
+				sm.set_shader_parameter("has_normal", true)
+			var o := (own as Color).srgb_to_linear()
+			sm.set_shader_parameter("from_tone", Vector3(o.r, o.g, o.b))
+			var t := (_tex_skin as Color).srgb_to_linear()
+			sm.set_shader_parameter("to_tone", Vector3(t.r, t.g, t.b))
+			mi.set_surface_override_material(si, sm)
+
+## the body's own skin tone where it is surely skin — the hands and forearms: the brightest quarter of the skin-coloured
+## texels under those vertices
+func _limb_skin(mi: MeshInstance3D, si: int, std: StandardMaterial3D) -> Variant:
+	var img := std.albedo_texture.get_image()
+	if img == null:
+		return null
+	if img.is_compressed():
+		img = img.duplicate()
+		if img.decompress() != OK:
+			return null
+	var arr := mi.mesh.surface_get_arrays(si)
+	var uv: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV]
+	var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
+	var ws: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
+	if uv.is_empty() or bones.is_empty() or mi.skin == null:
+		return null
+	var per := bones.size() / uv.size()
+	var limb := {}
+	for b in mi.skin.get_bind_count():
+		var nm := String(mi.skin.get_bind_name(b))
+		if nm == "" and mi.skin.get_bind_bone(b) >= 0:
+			nm = skeleton.get_bone_name(mi.skin.get_bind_bone(b))
+		if nm.ends_with("Hand") or nm.ends_with("ForeArm"):
+			limb[b] = true
+	var px: Array[Color] = []
+	var W := img.get_width()
+	var H := img.get_height()
+	for k in range(0, uv.size(), 3):
+		var w := 0.0
+		for j in per:
+			if limb.has(bones[k * per + j]):
+				w += ws[k * per + j]
+		if w < 0.6:
+			continue
+		var c := img.get_pixel(clampi(int(uv[k].x * W), 0, W - 1), clampi(int(uv[k].y * H), 0, H - 1))
+		var mx := maxf(c.r, maxf(c.g, c.b))
+		var sat := (mx - minf(c.r, minf(c.g, c.b))) / (mx + 1e-4)
+		if c.r - c.b > 0.02 and sat > 0.12 and sat < 0.85 and c.b <= c.g + 0.04:
+			px.append(c)
+	if px.size() < 20:
+		return null
+	px.sort_custom(func(a: Color, b: Color) -> bool: return a.get_luminance() > b.get_luminance())
+	var n := maxi(1, px.size() / 4)
+	var sum := Color(0, 0, 0)
+	for i in n:
+		sum += px[i]
+	return Color(sum.r / n, sum.g / n, sum.b / n)
+
+## the turn from a bone's rest frame in the head scan's skeleton to the same bone's in the body's, when they differ by
+## more than ALIGN_DEG: Meshy's short 28-bone rig (Frostwrought Aegis man, Nov 29) rests its Neck and Head at other
+## angles than the Mixamo rig the heads are skinned to, and the head came out tipped back. Identity otherwise, so the
+## bodies the heads were fitted on are left exactly as they were
+const ALIGN_DEG := 10.0
+static func _turn_from(head_basis: Basis, body_basis: Basis) -> Transform3D:
+	var t := body_basis.orthonormalized().inverse() * head_basis.orthonormalized()
+	return Transform3D(t, Vector3.ZERO) if rad_to_deg(t.get_rotation_quaternion().get_angle()) > ALIGN_DEG else Transform3D.IDENTITY
+
+## the head's binds turned into the body's bone frames (see _turn_from)
+static func _align_binds(skin: Skin, hsk: Skeleton3D, sk: Skeleton3D) -> Skin:
+	if skin == null or hsk == null or sk == null:
+		return skin
+	var out: Skin = null
+	for i in skin.get_bind_count():
+		var nm := String(skin.get_bind_name(i))
+		var hb := hsk.find_bone(nm)
+		var bb := sk.find_bone(nm)
+		if hb < 0 or bb < 0:
+			continue
+		var turn := _turn_from(hsk.get_bone_global_rest(hb).basis, sk.get_bone_global_rest(bb).basis)
+		if turn == Transform3D.IDENTITY:
+			continue
+		if out == null:
+			out = skin.duplicate()
+		out.set_bind_pose(i, turn * skin.get_bind_pose(i))
+	return out if out != null else skin
 
 ## How fast a walk or run clip carries the planted foot back at speed_scale 1, in m/s for this body as it stands now
 ## (0 when unknown). operator_player.gd plays the clip at the body's speed over this, so the feet stay planted: the clips
@@ -244,6 +387,60 @@ static func _fit_skin(skin: Skin, sk: Skeleton3D) -> Skin:
 		out.set_bind_pose(i, skin.get_bind_pose(head_i))
 	return out
 
+## the head scans' leftover scraps (the cut collar and headset): small loose pieces low on the head, out past the jaw
+## and ears and behind them, which no colour rule caught — specks beside the ears and shreds at the back of the neck
+## (owner, Nov 18). Pieces are found by shared positions in head space; the eyes, teeth and lashes (small pieces too)
+## sit high and at the front, and are kept
+static func _drop_flecks(idx: PackedInt32Array, hp: PackedFloat32Array) -> PackedInt32Array:
+	var n := hp.size() / 4
+	var key := {}
+	var parent := PackedInt32Array()
+	parent.resize(n)
+	for i in n:
+		var k := Vector3i(roundi(hp[i * 4] * 4000.0), roundi(hp[i * 4 + 1] * 4000.0), roundi(hp[i * 4 + 2] * 4000.0))
+		parent[i] = key.get(k, i)
+		if not key.has(k):
+			key[k] = i
+	var find := func(a: int) -> int:
+		while parent[a] != a:
+			parent[a] = parent[parent[a]]
+			a = parent[a]
+		return a
+	for t in range(0, idx.size(), 3):
+		var a: int = find.call(idx[t])
+		for j in [1, 2]:
+			var b: int = find.call(idx[t + j])
+			if a != b:
+				parent[b] = a
+	var count := {}
+	var sum := {}
+	for t in range(0, idx.size(), 3):
+		var r: int = find.call(idx[t])
+		count[r] = count.get(r, 0) + 1
+		var c := Vector3(hp[idx[t] * 4], hp[idx[t] * 4 + 1], hp[idx[t] * 4 + 2])
+		sum[r] = sum.get(r, Vector3.ZERO) + c
+	var out := PackedInt32Array()
+	for t in range(0, idx.size(), 3):
+		var r: int = find.call(idx[t])
+		var m: Vector3 = sum[r] / float(count[r])
+		var face_part := m.z > 0.04 and absf(m.x) < 0.055 and m.y > 0.0
+		if count[r] < 120 and m.y < 0.11 and not face_part:
+			continue
+		# behind the ears (not the ears), and low beside the jaw: the scraps of the cut collar and headset are stuck to
+		# the head's surface (it is all one piece), seen as dark specks beside the jaw and ears; the throat there is the
+		# neck tube
+		var pa := Vector3(hp[idx[t] * 4], hp[idx[t] * 4 + 1], hp[idx[t] * 4 + 2])
+		var pb := Vector3(hp[idx[t + 1] * 4], hp[idx[t + 1] * 4 + 1], hp[idx[t + 1] * 4 + 2])
+		var pc := Vector3(hp[idx[t + 2] * 4], hp[idx[t + 2] * 4 + 1], hp[idx[t + 2] * 4 + 2])
+		var cen := (pa + pb + pc) / 3.0
+		var crr := Vector2(cen.x, cen.z + 0.01).length()
+		if (cen.y < 0.1 and crr > 0.06 and cen.z < -0.01 and absf(cen.x) < 0.085) or (cen.y < 0.045 and crr > 0.06 and not (cen.z > 0.03 and absf(cen.x) < 0.07)):
+			continue
+		out.append(idx[t])
+		out.append(idx[t + 1])
+		out.append(idx[t + 2])
+	return out
+
 func _attach_head(body_head: int) -> void:
 	var hs: PackedScene = load(Catalog.head_path(look.head))
 	if not hs:
@@ -299,6 +496,9 @@ func _attach_head(body_head: int) -> void:
 		arr[Mesh.ARRAY_VERTEX] = vs
 		if not robot:
 			_trim_collar(arr, custom, src_mesh.surface_get_material(s), String(look.get("body", "")) == "female")
+		if real_body and not robot and arr[Mesh.ARRAY_INDEX] != null:
+			# on an armour body the scan's loose scraps (the cut collar and headset) showed under the jaw
+			arr[Mesh.ARRAY_INDEX] = _drop_flecks(arr[Mesh.ARRAY_INDEX], custom)
 		if sculpt:
 			arr[Mesh.ARRAY_NORMAL] = _normals(vs, arr[Mesh.ARRAY_INDEX], arr[Mesh.ARRAY_NORMAL])
 		built.append([arr, custom, s])
@@ -321,20 +521,23 @@ func _attach_head(body_head: int) -> void:
 	head_mesh = MeshInstance3D.new()
 	head_mesh.name = "Head"
 	head_mesh.mesh = mesh
-	head_mesh.skin = _fit_skin(src.skin, skeleton)
+	head_mesh.skin = _align_binds(_fit_skin(src.skin, skeleton), hsk, skeleton)
+	var head_turn := _turn_from(head_rest.basis, skeleton.get_bone_global_rest(body_head).basis) if body_head >= 0 else Transform3D.IDENTITY
 	skeleton.add_child(head_mesh)
 	head_mesh.skeleton = head_mesh.get_path_to(skeleton)
 	hroot.free()
 	if body_head < 0:
 		return
-	if not robot:
+	if real_body:
+		_real_neck(body_head)
+	elif not robot:
 		_neck(body_head)
 	# hair and gear on the body's Head bone, built in head space and placed where the head's own Head bone rests
 	var att := BoneAttachment3D.new()
 	att.bone_idx = body_head
 	skeleton.add_child(att)
 	var holder := Node3D.new()
-	holder.transform = head_rest.affine_inverse() * Transform3D(Basis.from_scale(Vector3.ONE * unit), head_rest.origin - cal * unit)
+	holder.transform = head_turn * head_rest.affine_inverse() * Transform3D(Basis.from_scale(Vector3.ONE * unit), head_rest.origin - cal * unit)
 	att.add_child(holder)
 	var hb := HairBuilder.new()
 	hb.fit_skull(head_pts)
@@ -818,6 +1021,66 @@ func _back_profile(hair_to_skel: Transform3D, top: float, head_id: String) -> Di
 var neck_mesh: MeshInstance3D
 var neck_collar := false
 var _outfit_mat: ShaderMaterial
+## an armour body's throat (real_body): the body keeps its own neck up to just over the collar, and a slim skin-toned
+## tube from the Neck bone up into the skull closes the gap to the face. The built neck's flared foot and its width
+## stood out over the armour as a skin-toned bib (Dec 2)
+const REAL_NECK_SHADER := """
+shader_type spatial;
+uniform vec3 top : source_color;
+uniform vec3 bot : source_color;
+varying float h;
+void vertex() { h = UV.y; }
+void fragment() {
+	float rim = 1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0);
+	ALBEDO = mix(top, bot, smoothstep(0.15, 1.0, h)) * (1.0 - 0.35 * rim * rim);
+	ROUGHNESS = 0.6;
+	SPECULAR = 0.35;
+}
+"""
+static var _real_neck_shader: Shader
+func _real_neck(head_bone: int) -> void:
+	var ni := _bone(skeleton, "Neck")
+	if ni < 0 or head_bone < 0:
+		return
+	var nr := skeleton.get_bone_global_rest(ni)
+	var hp := skeleton.get_bone_global_rest(head_bone).origin
+	var lo := nr.origin.lerp(hp, 0.1)
+	var hi := hp + (hp - nr.origin).normalized() * 0.05
+	var up := hi - lo
+	var cm := CylinderMesh.new()
+	var r := (0.05 if String(look.get("body", "male")) == "male" else 0.04) * 1.22
+	cm.top_radius = r * 0.94
+	cm.bottom_radius = r
+	cm.height = up.length()
+	cm.radial_segments = 20
+	cm.rings = 2
+	cm.cap_top = false
+	cm.cap_bottom = false
+	var mi := MeshInstance3D.new()
+	mi.name = "NeckTube"
+	mi.mesh = cm
+	var tone: Color = _tex_skin if _tex_skin != null else _scalp_tone()
+	# _sample_skin greys the face's colour; against the face itself the neck takes some warmth back (as _neck does)
+	tone = Color.from_hsv(tone.h, minf(tone.s * 1.3, 1.0), tone.v * 0.94)
+	if _real_neck_shader == null:
+		_real_neck_shader = Shader.new()
+		_real_neck_shader.code = REAL_NECK_SHADER
+	var sm := ShaderMaterial.new()
+	sm.shader = _real_neck_shader
+	var top := tone.darkened(0.16)
+	var bot := tone.darkened(0.42)
+	sm.set_shader_parameter("top", Color(top.r, top.g, top.b))
+	sm.set_shader_parameter("bot", Color(bot.r, bot.g, bot.b))
+	mi.material_override = sm
+	var att := BoneAttachment3D.new()
+	att.bone_idx = ni
+	skeleton.add_child(att)
+	att.add_child(mi)
+	var y := up.normalized()
+	var x := y.cross(Vector3.FORWARD).normalized() if absf(y.dot(Vector3.FORWARD)) < 0.95 else y.cross(Vector3.RIGHT).normalized()
+	var z := x.cross(y)
+	mi.transform = nr.affine_inverse() * Transform3D(Basis(x, y, z), (lo + hi) * 0.5)
+
 func _neck(head_b: int) -> void:
 	var neck_b := _bone(skeleton, "Neck")
 	if neck_b < 0:

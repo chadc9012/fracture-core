@@ -487,6 +487,18 @@ func build(look: Dictionary = {}) -> void:
 	var l: Dictionary = look if not look.is_empty() else CharacterStore.load_look()
 	if civilian:
 		l = preload("res://scripts/character/wardrobe.gd").civ(l)
+	elif not bool(l.get("civ", false)) and String(l.get("model", "")) == "":
+		# in a fight, a worn chest set that has its own Meshy body (catalog.gd armour_body) is worn as that body, with the
+		# operator's own face on it (owner, Nov 28: "i want more weapons and armor")
+		var G := preload("res://scripts/gear/gear_store.gd")
+		var set_id := String(G.worn(G.load_save(), "chest").get("set", ""))
+		l = l.duplicate()
+		l.armour_set = set_id
+		if l.has("hero_suit"):
+			l.hero = l.hero_suit        # a rebuild (restyle) of a look that wore an armour body: its own hero choice back
+		if Rig.Catalog.armour_body(set_id, String(l.get("body", "male"))) != "":
+			l.hero_suit = bool(l.get("hero", false))
+			l.hero = false
 	rig.build(l)
 	rig.rotation.y = heading
 	# the Ashen Mark (sky_sovereign.gd): survivors of the Sky Sovereign carry his ash on the left shoulder until he falls
@@ -507,7 +519,7 @@ func restyle(saved: Dictionary, armour_style := "") -> void:
 	var was_visible := rig.visible
 	build(l)
 	rig.visible = was_visible
-	if not civilian and not bool(l.get("civ", false)):
+	if not civilian and not bool(l.get("civ", false)) and not rig.real_body:
 		var G := preload("res://scripts/gear/gear_store.gd")
 		preload("res://scripts/gear/outfit_look.gd").apply(rig, G.outfit(armour_style))
 	for gp in get_tree().get_nodes_in_group("gunplay"):

@@ -54,6 +54,10 @@ const CRAFT := {
 	"deepfin-explorer": { "name": "Deepfin Explorer", "kind": "SUB", "poi": "seaport:nexus", "length": 10.0, "model": "craft/deepfin-explorer.glb" },
 	# asset gap 3's last vehicle (Nov 29): a true hovercraft, Meshy — off the slipway, over the harbour and up the beach
 	"skirmisher-hovercraft": { "name": "Skirmisher Hovercraft", "kind": "HOVERCRAFT", "poi": "seaport:nexus", "length": 6.0, "model": "craft/skirmisher-hovercraft.glb" },
+	# Nov 28 (owner: "i want more weapons and armor and vehicles"): from Meshy, fitted by tools/fit_meshy_vehicle.py
+	"wraith-ah9": { "name": "Wraith AH-9", "kind": "HELI", "poi": "nexus-airport", "length": 14.0, "model": "craft/wraith-ah9.glb" },
+	"aurora-superyacht": { "name": "Aurora Superyacht", "kind": "BOAT", "poi": "seaport:nexus", "length": 40.0, "model": "craft/aurora-superyacht.glb" },
+	"tidewalker-hovercraft": { "name": "Tidewalker Hovercraft", "kind": "HOVERCRAFT", "poi": "seaport:nexus", "length": 18.0, "model": "craft/tidewalker-hovercraft.glb" },
 }
 
 ## a craft's model file (its own `model` under the fleet folder, else <id>.glb)
