@@ -196,8 +196,25 @@ func _ready() -> void:
 	await get_tree().process_frame
 	(m._picker.find_child("Grenade_arc-chain", true, false) as Button).pressed.emit()
 	await get_tree().process_frame
-	check("the pick is saved (%s)" % str(preload("res://scripts/combat/subclass.gd").load_choice("nyx")),
-		preload("res://scripts/combat/subclass.gd").load_choice("nyx") == { "id": "arc", "class_ability": "bulwark" })
+	var picked: Dictionary = preload("res://scripts/combat/subclass.gd").load_choice("nyx")
+	check("the pick is saved (%s)" % str(picked), picked.id == "arc" and picked.class_ability == "bulwark")
+	# ASPECTS & FRAGMENTS: Livewire with Overcharge (four slots), then two sparks
+	(m._picker.find_child("Aspect_livewire", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	(m._picker.find_child("Aspect_overcharge", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	for f in ["spark_haste", "spark_focus"]:
+		(m._picker.find_child("Fragment_" + f, true, false) as Button).pressed.emit()
+		await get_tree().process_frame
+	if OS.has_environment("OUT"):
+		for sc in m._picker.find_children("*", "ScrollContainer", true, false):
+			(sc as ScrollContainer).scroll_vertical = 520
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s_aspects.png" % OS.get_environment("OUT"))
+	picked = preload("res://scripts/combat/subclass.gd").load_choice("nyx")
+	check("aspects and fragments are saved (%s / %s)" % [str(picked.aspects), str(picked.fragments)],
+		picked.aspects == ["livewire", "overcharge"] and picked.fragments == ["spark_haste", "spark_focus"])
 	if OS.has_environment("OUT"):
 		for i in 4:
 			await get_tree().process_frame
@@ -245,6 +262,8 @@ func _ready() -> void:
 	check("and the chest's Dampener in the feats", is_equal_approx(float(gp.feats.get("taken", 1.0)), 0.9 * (1.0 - 0.012 * Gear.stat_tiers(Gear.load_save()).resilience)))
 	var kit_ids: Array = gp.close.abilities.kit().map(func(a: Dictionary) -> String: return String(a.id))
 	check("the abilities run the new subclass (%s)" % str(kit_ids), kit_ids == ["bulwark", "arc_surge", "resonance"])
+	check("Overcharge widens the Resonance Blast (%.1f m)" % float(gp.close.abilities.kit()[2].radius), is_equal_approx(float(gp.close.abilities.kit()[2].radius), 14.0))
+	check("Livewire and Spark of Focus charge the super faster (%.3f)" % float(gp.feats.get("super", 1.0)), float(gp.feats.get("super", 1.0)) >= 1.15 * 1.1 - 0.001)
 	check("and throw its grenade (%s)" % gp.grenades.pouch.kind, String(gp.grenades.pouch.kind) == "arc-chain")
 	check("Mobility sets the body's speed (%.3f)" % op.speed_mult, is_equal_approx(op.speed_mult, float(gp.feats.get("speed", 1.0))))
 	check("the look save holds the new hair", String(Store.load_look().hair) == new_hair)

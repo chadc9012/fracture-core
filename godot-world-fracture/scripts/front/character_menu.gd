@@ -569,11 +569,54 @@ func _subclass_sheet(body: VBoxContainer) -> void:
 		var gb := _row("%s   · %d charge%s, %ds\n%s" % [g.name, int(g.charges), "" if int(g.charges) == 1 else "s", int(g.cooldown), GRENADE_TEXT.get(String(g.effect), "")],
 			gk == now, Color(0.85, 0.88, 0.94), func() -> void: pick_grenade(fr, gk), 56, body)
 		gb.name = "Grenade_" + gk
+	# ASPECTS: two of the light's three; FRAGMENTS: as many as the aspects' slots
+	_heading("ASPECTS   pick two", body)
+	for a in Subclass.aspects_of(String(ch.id)):
+		var ad: Dictionary = Subclass.ASPECTS[a]
+		var aid := String(a)
+		var on: bool = aid in ch.aspects
+		var ab2 := _row("%s%s   · %d fragment slot%s\n%s" % ["◆ " if on else "◇ ", ad.name, int(ad.slots), "" if int(ad.slots) == 1 else "s", ad.text],
+			on, sc.color, func() -> void: pick_aspect(aid), 56, body)
+		ab2.name = "Aspect_" + aid
+	var room := Subclass.slots_for(ch.aspects)
+	_heading("FRAGMENTS   %d / %d slots" % [(ch.fragments as Array).size(), room], body)
+	for f in Subclass.fragments_of(String(ch.id)):
+		var fd: Dictionary = Subclass.FRAGMENTS[f]
+		var fid := String(f)
+		var on: bool = fid in ch.fragments
+		var cost := ""
+		for k in fd.stat:
+			if int(fd.stat[k]) < 0:
+				cost += "  ·  %d %s" % [int(fd.stat[k]), Gear.STAT_NAME[k]]
+		var fb := _row("%s%s\n%s%s" % ["◆ " if on else "◇ ", fd.name, fd.text, cost], on, Color(0.85, 0.88, 0.94), func() -> void: toggle_fragment(fid), 52, body)
+		fb.name = "Fragment_" + fid
+	if _said != "":
+		_heading(_said, body)
+
+func pick_aspect(id: String) -> void:
+	var cls := _cls()
+	var ch := Subclass.load_choice(cls)
+	_said = Subclass.pick_aspect(ch, id)
+	Subclass.save_choice(cls, ch)
+	gear_dirty = true
+	_refresh()
+
+func toggle_fragment(id: String) -> void:
+	var cls := _cls()
+	var ch := Subclass.load_choice(cls)
+	_said = Subclass.toggle_fragment(ch, id)
+	if _said == "":
+		Subclass.save_choice(cls, ch)
+		gear_dirty = true
+	_refresh()
 
 func pick_subclass(id: String) -> void:
 	var cls := _cls()
 	var ch := Subclass.load_choice(cls)
 	ch.id = id
+	ch.erase("aspects")       # the new light keeps its own build
+	ch.erase("fragments")
+	_said = ""
 	Subclass.save_choice(cls, ch)
 	gear_dirty = true      # the views' gunplay re-reads its kit and grenades (catch_up → reload_gear)
 	_refresh()

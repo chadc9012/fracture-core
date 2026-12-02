@@ -508,6 +508,7 @@ static func apply_mods(feats: Dictionary, d: Dictionary) -> void:
 			feats[k] = float(feats.get(k, 1.0)) * float(am[k])
 		elif k == "handling":
 			feats[k] = float(feats.get(k, 0.0)) + float(am[k])
+	preload("res://scripts/combat/subclass.gd").apply_feats(feats, build())     # aspects and fragments
 	apply_stats(feats, d)
 
 # --------------------------------------------------------------------------------------------- engrams
@@ -619,15 +620,26 @@ static func piece_total(it: Dictionary) -> int:
 		t += int(st[k])
 	return t
 
-## what the worn armour adds up to, each stat capped at STAT_CAP
-static func stat_totals(d: Dictionary) -> Dictionary:
+## the subclass build of whoever is playing (subclass.gd: its fragments add to or take from the stats; its aspects and
+## fragments' feats come in through apply_mods)
+static func build() -> Dictionary:
+	return preload("res://scripts/combat/subclass.gd").current()
+
+## what the worn armour adds up to, plus the fragments' bonuses and costs, each stat 0..STAT_CAP
+static func stat_totals(d: Dictionary, bonus: Variant = null) -> Dictionary:
 	var out := {}
 	for k in STATS:
 		out[k] = 0
 	for slot in ARMOR_SLOTS:
 		var st := piece_stats(worn(d, slot))
 		for k in st:
-			out[k] = mini(STAT_CAP, int(out[k]) + int(st[k]))
+			out[k] = int(out[k]) + int(st[k])
+	var b: Dictionary = bonus if bonus is Dictionary else preload("res://scripts/combat/subclass.gd").stat_bonus(build())
+	for k in b:
+		if out.has(k):
+			out[k] = int(out[k]) + int(b[k])
+	for k in out:
+		out[k] = clampi(int(out[k]), 0, STAT_CAP)
 	return out
 
 static func stat_tier(v: int) -> int:
