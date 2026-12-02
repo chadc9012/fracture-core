@@ -51,6 +51,13 @@ func _ready() -> void:
 		if not tried_at_sea and v.place_name() == "Open sea":
 			tried_at_sea = true
 	check("flew from Nexus City to over Neon City in %.0f s" % t, v.place_name() == "Neon City")
+	# the region is built over a few frames as you fly in (region_3d.gd show_region staged): let it finish, or the land
+	# hidden for the open-sea leg (510ce90e put sea between the continents) is never put back
+	var waited := 0
+	while v.region.building and waited < 600:
+		await get_tree().process_frame
+		waited += 1
+	check("Neon City built under the craft (%d frames), land back after the open sea" % waited, not v.region.building and not v.region.is_open_sea())
 	# down onto the city: ease off, hold DOWN
 	v.controls.move = Vector2(0.0, 0.2)
 	v.controls._sprint_held = true
