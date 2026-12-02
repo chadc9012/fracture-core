@@ -223,6 +223,16 @@ func _fast_travel(map_id: String, poi_id: String, patrol := false, strike := "")
 	var v := ArrivalView.new()
 	v.dest = "NXC"
 	v.region_id = map_id
+	# safe zones (owner, Dec 1; scripts/world/safe_zones.gd): fast travel lands only on a safe zone you have found there.
+	# Anything else (a place you have not found, or a land with none found) is the walk in from the border to find one.
+	# A patrol or a strike is a launched activity and keeps its own start.
+	if not patrol and strike == "":
+		var SafeZones := preload("res://scripts/world/safe_zones.gd")
+		var prof := preload("res://scripts/gear/gear_store.gd").profile_load()
+		if not SafeZones.can_fast_travel(prof, map_id, poi_id):
+			var found := SafeZones.found_in(prof, map_id)
+			poi_id = String(found[0].id) if poi_id == "" and not found.is_empty() else ""
+			v.border = poi_id == ""
 	v.spawn_poi = poi_id
 	v.patrol_mode = patrol     # the Director's PATROL: a Destiny patrol zone (patrol.gd)
 	v.strike_id = strike       # the Director's VANGUARD STRIKES (strike.gd)

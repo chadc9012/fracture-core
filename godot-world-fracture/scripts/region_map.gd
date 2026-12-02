@@ -59,8 +59,9 @@ signal launch(action: String, arg: String)
 var in_game := false
 var acts_on := true
 const Strike := preload("res://scripts/mission/strike.gd")
+const SafeZones := preload("res://scripts/world/safe_zones.gd")
 const ACT_KINDS := {
-	"landing": { "label": "LANDING ZONE", "glyph": "▼", "color": Color(0.45, 0.85, 1.0) },
+	"landing": { "label": "SAFE ZONE", "glyph": "▼", "color": Color(0.45, 0.85, 1.0) },
 	"patrol": { "label": "PATROL", "glyph": "◎", "color": Color(0.55, 1.0, 0.6) },
 	"strike": { "label": "VANGUARD STRIKE", "glyph": "✦", "color": Color(0.55, 0.75, 1.0) },
 	"story": { "label": "STORY", "glyph": "◆", "color": Color(1.0, 0.82, 0.3) },
@@ -950,7 +951,7 @@ func _show_card() -> void:
 	if act:
 		var go_txt := ""
 		match String(_picked.act):
-			"landing": go_txt = "▼ TRAVEL HERE"
+			"landing": go_txt = "▼ FAST TRAVEL" if bool(_picked.get("safe", false)) else "▼ TRAVEL IN FROM THE BORDER"
 			"patrol": go_txt = "LAUNCH PATROL"
 			"strike": go_txt = "LAUNCH STRIKE"
 			"story": go_txt = "LAUNCH"
@@ -1011,12 +1012,23 @@ static func activities(id: String, md: Dictionary) -> Array:
 	var b: Dictionary = md.bounds
 	var centre := Vector2(float(b.x0) + float(b.span) * 0.5, float(b.z0) + float(b.span) * 0.5)
 	var used := {}
-	# landing zones: the airport / terminal and the port (TRAVEL HERE lands you there)
+	# landing zones = the safe zones you have found here (owner, Dec 1; scripts/world/safe_zones.gd): FAST TRAVEL lands
+	# you there. With none found, one way in: on foot from the border, to find one. Every safe zone's place is kept out
+	# of the strikes' picks whether found or not, so they sit in the same place whatever you have found.
+	var prof := preload("res://scripts/gear/gear_store.gd").profile_load()
+	var zone_ids := SafeZones.zones(id).map(func(z): return String(z.id))
 	for p in pois:
-		if String(p.cat) in LANDING_CATS and int(p.rank) <= 1 and out.size() < 3:
-			out.append({ "act": "landing", "name": String(p.name), "x": float(p.x), "z": float(p.z), "action": "travel",
-				"arg": "%s|%s" % [id, String(p.get("id", ""))], "power": 0, "desc": "Land here and set out on foot." })
+		if zone_ids.has(String(p.get("id", ""))):
 			used[_key(p)] = true
+	for z in SafeZones.found_in(prof, id):
+		out.append({ "act": "landing", "name": String(z.name), "x": float(z.x), "z": float(z.z), "action": "travel",
+			"arg": "%s|%s" % [id, String(z.id)], "power": 0, "safe": true,
+			"desc": "A safe zone you have found: fast travel lands you here. No one can hurt you inside it." })
+	if not out.any(func(a): return a.act == "landing"):
+		var bc := centre + Vector2(float(b.span) * 0.42, 0.0)
+		out.append({ "act": "landing", "name": "BORDER · " + String(md.get("name", id)).to_upper(), "x": bc.x, "z": bc.y,
+			"action": "travel", "arg": "%s|" % id, "power": 0, "safe": false,
+			"desc": "No safe zone found here yet: travel in on foot from the border and walk to an amber light to unlock fast travel." })
 	# the patrol: on the best open place nearest the middle
 	var pick := _nearest_poi(pois, centre, used, ["park", "village", "landmark", "falls", "lake", "camp", "ruins", "store", "mall", "university"])
 	var pp := Vector2(float(pick.x), float(pick.z)) if not pick.is_empty() else centre
@@ -1299,7 +1311,7 @@ func show_panel(a: Dictionary) -> void:
 	var go_txt := ""
 	if not in_game:
 		match act:
-			"landing": go_txt = "TRAVEL HERE"
+			"landing": go_txt = "FAST TRAVEL" if bool(a.get("safe", false)) else "TRAVEL IN FROM THE BORDER"
 			"patrol", "strike", "story": go_txt = "LAUNCH"
 	var wp_btn := _btn("◆ CLEAR WAYPOINT" if wp_here else "◆ SET WAYPOINT", WP_COL if go_txt == "" else Color(0, 0, 0, 0))
 	wp_btn.pressed.connect(func():

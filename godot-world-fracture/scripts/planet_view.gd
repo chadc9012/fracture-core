@@ -13,6 +13,7 @@ const Phone := preload("res://scripts/phone.gd")
 ## markers name every continent).
 
 signal open_map(map_id: String)
+const SafeZones := preload("res://scripts/world/safe_zones.gd")
 signal fast_travel(map_id: String, poi_id: String)
 
 const START_WORLD := "aetheria"
@@ -432,7 +433,18 @@ func _refresh() -> void:
 				_refresh())
 			tabs.add_child(tb)
 		_pbody.add_child(tabs)
-	# the places in the region, a marker for each kind; tap one to pick where you land
+	# the region's safe zones (owner, Dec 1; scripts/world/safe_zones.gd): fast travel goes only to one you have found on
+	# foot. Found ones are listed by name (tap one to land there); unknown ones only as "unknown". With none found, TRAVEL
+	# walks you in from the border to find one.
+	var prof := preload("res://scripts/gear/gear_store.gd").profile_load()
+	var zones: Array = SafeZones.zones(region) if region != "" else []
+	var found: Array = SafeZones.found_in(prof, region) if region != "" else []
+	if place != "" and not SafeZones.can_fast_travel(prof, region, place):
+		place = ""
+	if place == "" and not found.is_empty():
+		place = String(found[0].id)
+	if region != "" and not zones.is_empty():
+		_pbody.add_child(Data.label("SAFE ZONES  ·  " + SafeZones.tally(prof, region).replace(" SAFE ZONES", "").replace(" SAFE ZONE", ""), 11, Color(0.45, 1.0, 0.65) if not found.is_empty() else Color(1.0, 0.75, 0.4)))
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -441,36 +453,38 @@ func _refresh() -> void:
 	list.add_theme_constant_override("separation", 2)
 	scroll.add_child(list)
 	_pbody.add_child(scroll)
-	var pois: Array = Data.map(region).get("pois", []) if region != "" else []
-	if pois.is_empty():
-		list.add_child(Data.label("Not in the game yet" if region == "" else "Land at the region's arrival point.", 13, Data.MUTED))
-	for poi in pois.slice(0, 24):
-		var cat := String(poi.get("cat", "")).to_lower()
-		var mark := String(CAT_MARK.get(cat, "◆"))
-		if String(poi.id).contains("airport"):
-			mark = "✈"
+	if region == "":
+		list.add_child(Data.label("Not in the game yet", 13, Data.MUTED))
+	elif found.is_empty():
+		var hint := Data.label("No safe zone found here yet. Travel in on foot from the border and walk to an amber light to unlock fast travel.", 13, Data.MUTED)
+		hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		list.add_child(hint)
+	for z in zones:
+		var zid := String(z.id)
+		var known := SafeZones.is_found(prof, region, zid)
 		var pb := Button.new()
-		pb.flat = poi.id != place
+		pb.flat = zid != place
 		pb.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		pb.text = "%s   %s" % [mark, poi.name]
+		pb.text = ("●   %s" % String(z.name)) if known else "?   Unknown safe zone"
 		pb.add_theme_font_size_override("font_size", 14)
-		pb.add_theme_color_override("font_color", Data.GOLD if poi.id == place else Data.TEXT)
+		pb.add_theme_color_override("font_color", Data.GOLD if zid == place else (Color(0.55, 1.0, 0.7) if known else Data.MUTED))
 		pb.custom_minimum_size = Vector2(0, 36)
 		pb.clip_text = true
-		var pid := String(poi.id)
+		pb.disabled = not known
 		pb.pressed.connect(func():
-			place = "" if place == pid else pid
+			place = zid
 			_refresh())
 		list.add_child(pb)
-	# FAST TRAVEL and MAP
+	# FAST TRAVEL (to a found safe zone) or TRAVEL (the walk in from the border), and MAP
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
-	var where := Data.map_name(region) if region != "" else ""
+	var where := ""
 	if place != "":
-		for poi in pois:
-			if String(poi.id) == place:
-				where = String(poi.name)
-	_travel_b = Data.button(("FAST TRAVEL  ·  " + where) if region != "" else "NOT IN THE GAME YET", true)
+		where = String(SafeZones.zone(region, place).get("name", ""))
+	var label := "NOT IN THE GAME YET"
+	if region != "":
+		label = ("FAST TRAVEL  ·  " + where) if place != "" else ("TRAVEL  ·  ON FOOT FROM THE BORDER OF " + Data.map_name(region).to_upper())
+	_travel_b = Data.button(label, true)
 	_travel_b.disabled = region == "" or Data.map(region).is_empty()
 	_travel_b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_travel_b.custom_minimum_size = Vector2(0, 52)
