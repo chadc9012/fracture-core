@@ -17,6 +17,12 @@ const SHOP_OF := {
 const SIGN := {"general": "GENERAL STORE", "outfitter": "OUTFITTERS", "depot": "TRAVEL DEPOT", "lab": "RESEARCH LAB",
 	"shrine": "SHRINE", "cafe": "CAFE"}
 const MAX_PER_REGION := 8
+const Materials := preload("res://scripts/city/materials.gd")
+## the Poly Haven sets a shop's walls and roof wear (textures/pbr/), by the kind of shop
+const WALL_OF := {"general": "red_brick_03", "outfitter": "corrugated_iron", "depot": "concrete_wall_008", "lab": "factory_wall",
+	"shrine": "plastered_wall_04", "cafe": "plastered_wall_04"}
+const ROOF_OF := {"general": "grey_roof_tiles", "outfitter": "rusty_metal_sheet", "depot": "metal_plate_02", "lab": "grey_roof_tiles",
+	"shrine": "grey_roof_tiles", "cafe": "grey_roof_tiles"}
 
 static func kind_of(cat: String) -> String:
 	return String(SHOP_OF.get(cat, ""))
@@ -38,17 +44,20 @@ func build(root: Node3D, m: Dictionary, loc: Callable, h: Callable) -> Array:
 		var col := Color.from_hsv(float(seed_v % 360) / 360.0, 0.5, 1.0)
 		var key := str(kind)
 		if not mats.has(key):
-			var wall := StandardMaterial3D.new()
-			wall.albedo_color = Color("#8b8f94")
-			wall.roughness = 0.8
-			mats[key] = wall
+			if Materials.has(String(WALL_OF.get(kind, ""))):
+				mats[key] = Materials.pbr(String(WALL_OF[kind]), Color.WHITE, 3.0)
+			else:
+				var wall := StandardMaterial3D.new()
+				wall.albedo_color = Color("#8b8f94")
+				wall.roughness = 0.8
+				mats[key] = wall
 		var b := Node3D.new()
 		b.position = Vector3(c.x, y, c.y)
 		b.rotation.y = yaw
 		root.add_child(b)
 		# body, roof, door, lit lintel and an awning, all facing +z of the node
 		_box(b, Vector3(8.0, 4.2, 5.0), Vector3(0, 2.1, 0), mats[key])
-		_box(b, Vector3(8.6, 0.3, 5.6), Vector3(0, 4.35, 0), _flat(Color("#444b52")))
+		_box(b, Vector3(8.6, 0.3, 5.6), Vector3(0, 4.35, 0), Materials.pbr(String(ROOF_OF.get(kind, "grey_roof_tiles")), Color.WHITE, 2.5) if Materials.has(String(ROOF_OF.get(kind, ""))) else _flat(Color("#444b52")))
 		_box(b, Vector3(2.6, 2.8, 0.2), Vector3(0, 1.4, 2.55), _flat(Color("#151a20")))
 		_box(b, Vector3(3.4, 0.2, 0.3), Vector3(0, 2.95, 2.6), _glow(col, 2.0))
 		_box(b, Vector3(8.6, 0.25, 2.0), Vector3(0, 3.6, 3.4), _glow(col, 0.6))

@@ -22,6 +22,14 @@ uniform float sea = 0.0; // the sea floor (Thalassia): ripples, silt, shell flec
 uniform sampler2D occ_tex : filter_linear, repeat_disable, hint_default_white;
 uniform float occ_amt = 0.0; // the Shrouded Swamps: standing water through the marsh and the drowned forest
 
+// real ground detail (Poly Haven CC0, textures/terrain_detail.jpg: a 4x2 atlas imported as one texture array, 512 px a layer):
+// 0 forest floor, 1 mud and leaves, 2 sand, 3 burned ground, 4 rocky trail, 5 dirty concrete, 6 rock wall, 7 gravel concrete.
+// It modulates the palette (each layer's own mean divided out) so the regions' tuned colours stay and the surface gains a
+// real grain, at two scales so it never repeats visibly; steep ground goes to rock.
+uniform sampler2DArray detail : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float detail_on = 0.0;
+uniform vec3 detail_mean[8];
+
 varying vec2 wpos;
 varying vec3 wnorm;
 
@@ -41,6 +49,16 @@ float sea_h(vec2 w) {
 	float warp = vnoise(w * 0.11) * 9.0;
 	return 0.11 * sin((w.x * 0.82 + w.y * 0.57) * 1.7 + warp) + 0.06 * sin((w.x * -0.4 + w.y * 0.9) * 0.9 + warp * 0.6)
 		+ 0.18 * vnoise(w * 0.9) + 0.09 * vnoise(w * 2.7) + 0.05 * vnoise(w * 7.3);
+}
+
+// the layer's surface as a ratio to its own average: ~1 where the texture is average, darker in its cracks, lighter on its crests
+vec3 dtl(int layer, vec2 w, float tile) {
+	vec3 m = max(detail_mean[layer], vec3(0.05));
+	vec3 a = texture(detail, vec3(w / tile, float(layer))).rgb / m;
+	vec3 b = texture(detail, vec3(vec2(w.y, -w.x) / (tile * 2.9) + 0.37, float(layer))).rgb / m;
+	vec3 r = clamp(a, 0.25, 2.4) * clamp(b, 0.25, 2.4);
+	float l = dot(r, vec3(0.3, 0.5, 0.2));
+	return mix(vec3(l), r, 0.4);
 }
 
 void fragment() {
@@ -230,6 +248,27 @@ void fragment() {
 		float k2 = 1.0 - abs(vnoise(w * 0.47 + vec2(-TIME * 0.13, TIME * 0.19) + 7.0) * 2.0 - 1.0);
 		float caus = pow(k1 * k2, 6.0) * 1.6;
 		c += vec3(0.35, 0.7, 0.75) * caus * (1.0 - rock);
+	}
+	if (detail_on > 0.0 && sea < 0.5) {
+		int layer = 4;
+		float k = 0.8;
+		float tile = 5.0;
+		if (cover == i_forest || cover == i_dense) { layer = 0; k = 0.9; }
+		else if (cover == i_marsh) { layer = 1; k = 0.9; }
+		else if (cover == i_meadow || cover == i_grass || cover == i_scrub) { layer = 1; k = 0.55; tile = 6.0; }
+		else if (cover == i_crop) { layer = 1; k = 0.5; tile = 6.0; }
+		else if (cover == i_dirt) { layer = 4; k = 0.9; }
+		else if (cover == i_desert || cover == i_dunes || cover == i_sandstone || cover == i_wash) { layer = 2; k = 0.9; tile = 6.0; }
+		else if (cover == i_ash || cover == i_basalt) { layer = 3; k = 0.85; }
+		else if (cover == i_urban || cover == i_paved || cover == i_town) { layer = 5; k = 0.7; tile = 4.0; }
+		else if (cover == i_lava || cover == i_magma || cover == i_crystal || cover == i_rift || cover == i_snow || cover == i_ice) { k = 0.0; }
+		vec3 d = dtl(layer, w, tile);
+		c *= mix(vec3(1.0), d, k * detail_on);
+		// steep ground is bare rock, whatever grows on the flats (snow keeps its own)
+		float steep_r = 1.0 - normalize(wnorm).y;
+		vec3 rk = dtl(6, w, 7.0);
+		float rock_w = smoothstep(0.2, 0.42, steep_r) * (cover == i_snow || cover == i_ice ? 0.0 : 0.85);
+		c = mix(c, c * rk * 0.95, rock_w * detail_on);
 	}
 	float occ = mix(1.0, texture(occ_tex, (wpos - bounds.xy) / bounds.z).r, occ_amt);
 	ALBEDO = clamp(c * tint * mix(0.55, 1.0, occ), 0.0, 1.0);

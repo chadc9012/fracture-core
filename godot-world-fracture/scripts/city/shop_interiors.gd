@@ -4,6 +4,12 @@ extends RefCounted
 ## counters and a few things to buy for Nex — small, honest purchases (a toast and the price; no stat effects).
 ##   kinds: bazaar, conservatory, lab, farm, harbour
 
+const Materials := preload("res://scripts/city/materials.gd")
+## the Poly Haven sets (textures/pbr/) the regional halls are lined with: [floor, wall]
+const HALL_SETS := {"general": ["wood_planks_dirt", "plastered_wall_04"], "outfitter": ["concrete_floor_worn_001", "corrugated_iron"],
+	"depot": ["concrete_floor_worn_001", "concrete_wall_008"], "shrine": ["wood_planks_dirt", "plastered_wall_04"],
+	"cafe": ["wood_planks_dirt", "red_brick_03"]}
+
 const SHOPS := {
 	"bazaar": {"title": "SUNKEN MARKET", "label": "SUNKEN MARKET BAZAAR"},
 	"conservatory": {"title": "CORAL GARDEN CONSERVATORY", "label": "CORAL GARDEN"},
@@ -196,7 +202,13 @@ static func _hall(v, title: String, wall: Color, floor_c: Color, amb: float, tal
 	var acc: Color = _hue(v)
 	var r := Rect2(-12, -22, 24, 22)
 	v.environment(wall.lightened(0.3), amb, Color(0.03, 0.04, 0.06), true)
-	v.shell(r, tall, v.mat(wall, 0.85), v.mat(floor_c, 0.8), v.mat(wall.darkened(0.4), 0.9))
+	var sets: Array = HALL_SETS.get(String(v.kind), [])
+	var floor_m = v.mat(floor_c, 0.8)
+	var wall_m = v.mat(wall, 0.85)
+	if sets.size() == 2 and Materials.has(String(sets[0])) and Materials.has(String(sets[1])):
+		floor_m = Materials.pbr(String(sets[0]), floor_c.lightened(0.55), 2.5)
+		wall_m = Materials.pbr(String(sets[1]), wall.lightened(0.55), 3.0)
+	v.shell(r, tall, floor_m, wall_m, v.mat(wall.darkened(0.4), 0.9))
 	v.sign(title, Vector3(0, tall - 0.8, -0.2), PI, acc.lightened(0.2), 80)
 	v.light(Vector3(0, tall - 0.4, -7), Color(1.0, 0.92, 0.8), 1.5, 12.0)
 	v.light(Vector3(0, tall - 0.4, -16), Color(1.0, 0.92, 0.8), 1.5, 12.0)

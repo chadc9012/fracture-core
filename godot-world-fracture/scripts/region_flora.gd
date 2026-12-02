@@ -428,6 +428,14 @@ static func roots(r: Node, trees: Array[Transform3D]) -> void:
 	var bark := StandardMaterial3D.new()
 	bark.albedo_color = Color(0.3, 0.23, 0.16)
 	bark.roughness = 1.0
+	if ResourceLoader.exists("res://textures/pbr/pine_bark_diff.jpg"):
+		# the roots wear real bark (Poly Haven pine_bark), its colour pulled toward the tree's own brown
+		bark.albedo_texture = load("res://textures/pbr/pine_bark_diff.jpg")
+		bark.albedo_color = Color(0.7, 0.62, 0.55)
+		bark.normal_enabled = true
+		bark.normal_texture = load("res://textures/pbr/pine_bark_nor.jpg")
+		bark.uv1_triplanar = true
+		bark.uv1_scale = Vector3.ONE * 0.4
 	r._multimesh(root_mesh(), xf, bark, ROOT_M, false)
 
 static func root_mesh() -> Mesh:
@@ -695,8 +703,11 @@ static func rock_material(col: Color) -> ShaderMaterial:
 	var sh := Shader.new()
 	sh.code = """shader_type spatial;
 uniform vec3 col = vec3(0.6, 0.4, 0.3);
+uniform sampler2D rtex : source_color, repeat_enable, filter_linear_mipmap_anisotropic;   // Poly Haven rock_wall_08
+uniform float rtex_on = 0.0;
 varying vec3 lp;
-void vertex() { lp = VERTEX; }
+varying vec3 ln;
+void vertex() { lp = VERTEX; ln = NORMAL; }
 void fragment() {
 	// sandstone beds: broad light and dark bands with fine laminae between, dipping a little; dark desert varnish
 	// streaking down from the top; paler dust where the rock faces up
@@ -705,11 +716,23 @@ void fragment() {
 	float g = 0.5 + 0.25 * sin(lp.x * 2.3 + sin(lp.z * 1.7)) * sin(lp.z * 2.9 + lp.y * 1.3);   // smooth: cell hash read as square tiles
 	float streak = smoothstep(0.55, 0.9, 0.5 + 0.5 * sin(lp.x * 1.9 + sin(lp.z * 2.3) * 1.2)) * smoothstep(-1.0, 6.0, lp.y) * 0.22;
 	vec3 wn = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz;
-	ALBEDO = col * strata * (0.92 + 0.12 * g) * (1.0 - streak) * (1.0 + 0.16 * smoothstep(0.5, 0.95, wn.y));
+	vec3 grain = vec3(1.0);
+	if (rtex_on > 0.0) {
+		// the rock's own surface, triplanar in object space, its average divided out so the region's colour stays
+		vec3 bw = pow(abs(normalize(ln)), vec3(4.0));
+		bw /= bw.x + bw.y + bw.z;
+		vec3 t = texture(rtex, lp.zy * 0.18).rgb * bw.x + texture(rtex, lp.xz * 0.18).rgb * bw.y + texture(rtex, lp.xy * 0.18).rgb * bw.z;
+		vec3 r = clamp(t / vec3(0.32, 0.29, 0.26), 0.3, 2.2);
+		grain = mix(vec3(dot(r, vec3(0.3, 0.5, 0.2))), r, 0.35);
+	}
+	ALBEDO = clamp(col * strata * (0.92 + 0.12 * g) * (1.0 - streak) * (1.0 + 0.16 * smoothstep(0.5, 0.95, wn.y)) * mix(vec3(1.0), grain, rtex_on), 0.0, 1.0);
 	ROUGHNESS = 0.95;
 }"""
 	mat.shader = sh
 	mat.set_shader_parameter("col", Vector3(col.r, col.g, col.b))
+	if ResourceLoader.exists("res://textures/pbr/rock_wall_08_diff.jpg"):
+		mat.set_shader_parameter("rtex", load("res://textures/pbr/rock_wall_08_diff.jpg"))
+		mat.set_shader_parameter("rtex_on", 0.85)
 	return mat
 
 ## the cave mouth: the same arch half buried in a slope, a black hollow behind it

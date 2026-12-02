@@ -966,6 +966,13 @@ func _build_ground() -> void:
 	mat.set_shader_parameter("embers", float(_style.get("embers", 0.0)))
 	mat.set_shader_parameter("tint", _style.get("tint", Vector3.ONE))
 	mat.set_shader_parameter("sea", 1.0 if _style.get("under", false) else 0.0)
+	# real ground detail (terrain3d.gdshader `detail`); the lowest phone tier keeps the plain palette
+	if ResourceLoader.exists("res://textures/terrain_detail.jpg"):
+		mat.set_shader_parameter("detail", load("res://textures/terrain_detail.jpg"))
+		mat.set_shader_parameter("detail_mean", PackedVector3Array([Vector3(0.416, 0.352, 0.264), Vector3(0.395, 0.329, 0.201),
+			Vector3(0.509, 0.448, 0.358), Vector3(0.384, 0.335, 0.285), Vector3(0.575, 0.503, 0.418), Vector3(0.536, 0.513, 0.468),
+			Vector3(0.319, 0.294, 0.261), Vector3(0.579, 0.517, 0.454)]))
+		mat.set_shader_parameter("detail_on", 0.0 if Phone.tier() == "low" else 1.0)
 	var occ := _contact_occlusion()
 	if occ:
 		mat.set_shader_parameter("occ_tex", occ)
