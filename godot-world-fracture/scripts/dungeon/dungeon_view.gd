@@ -969,7 +969,7 @@ func _open_cache(c: Dictionary) -> void:
 	Gear.profile_save(p)
 	if not it.is_empty():
 		Gear.save(gear)
-		controls.toast("CACHE · %s" % String(it.name))
+		controls.toast("CACHE · %s" % Gear.drop_text(it))
 	else:
 		controls.toast("CACHE · Nex")
 	for line in res.get("lines", []):
@@ -1129,7 +1129,7 @@ func _on_boss_killed(_id: String, _reward: Dictionary) -> void:
 	var it := Gear.roll_drop(gear, "boss", 0.0, Gear.operator_power(gear, int(p.get("level", 1))), randi())
 	if not it.is_empty():
 		Gear.save(gear)
-		controls.toast("LOOT · %s" % String(it.name))
+		controls.toast("LOOT · %s" % Gear.drop_text(it))
 	var clears: Dictionary = p.get("dungeon_clears", {})
 	clears[dungeon_id] = int(clears.get(dungeon_id, 0)) + 1
 	p.dungeon_clears = clears

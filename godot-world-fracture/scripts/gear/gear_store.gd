@@ -34,7 +34,7 @@ static func fresh() -> Dictionary:
 		items.append(it)
 		equipped[it.slot] = it.id
 	return { "items": items, "equipped": equipped, "transmog": {}, "outfit": "", "next_id": 1, "outfits": [], "furniture": [], "contraband": [],
-		"vault": [], "postmaster": [], "materials": {}, "mods": [], "collected": {} }
+		"vault": [], "postmaster": [], "materials": {}, "mods": [], "collected": {}, "engrams": [] }
 
 static func load_save() -> Dictionary:
 	var f := FileAccess.open(PATH, FileAccess.READ)
@@ -53,7 +53,7 @@ static func save(d: Dictionary) -> void:
 ## drops unknown slots and dangling equips
 static func clean(d: Dictionary) -> Dictionary:
 	var out := { "items": [], "equipped": {}, "transmog": {}, "outfit": str(d.get("outfit", "")), "next_id": int(d.get("next_id", 1)), "outfits": [], "furniture": [], "contraband": [],
-		"vault": [], "postmaster": [], "materials": {}, "gone": [], "mods": [], "collected": {} }
+		"vault": [], "postmaster": [], "materials": {}, "gone": [], "mods": [], "collected": {}, "engrams": [] }
 	for m in d.get("mods", []):
 		if m is String and MODS.has(m) and m not in out.mods:
 			out.mods.append(m)
@@ -66,7 +66,7 @@ static func clean(d: Dictionary) -> Dictionary:
 		if g is String:
 			out.gone.append(g)
 	out.gone = out.gone.slice(maxi(0, out.gone.size() - GONE_CAP))
-	for k in ["vault", "postmaster"]:
+	for k in ["vault", "postmaster", "engrams"]:
 		for it in d.get(k, []):
 			if it is Dictionary and it.has("id") and (it.get("slot", "") in WEAPON_SLOTS or it.get("slot", "") in ARMOR_SLOTS):
 				out[k].append(it)
@@ -171,7 +171,7 @@ static func hull_bonus(d: Dictionary) -> float:
 	for p in ps:
 		avg += p
 	avg /= ps.size()
-	return maxf(0.0, (avg - 75.0) / 5.0) + float(armour_mods(d).get("hull_add", 0.0))
+	return maxf(0.0, (avg - 75.0) / 5.0) + float(armour_mods(d).get("hull_add", 0.0)) + stat_hull(d)
 
 ## the worn weapons the gun list carries: [{slot, name, frame, power, mult, cls}] in slot order
 static func loadout(d: Dictionary) -> Array:
@@ -212,7 +212,10 @@ static func roll_drop(d: Dictionary, source: String, roll: float, op_power: floa
 	it.power = int(clampf(op_power + r.randf_range(-15.0, 25.0) + (20.0 if source == "boss" else 0.0), 80.0, 500.0))
 	it.level = 1
 	it.source = "Drop"
-	d.items.append(it)
+	it.sealed = true          # an engram until decrypted (Destiny's; the ENGRAMS section of the character menu)
+	if not d.has("engrams"):
+		d.engrams = []
+	d.engrams.append(it)
 	var m := roll_mod(d, source, r.randf(), r.randf())
 	if m != "":
 		it.brought_mod = m       # the view's toast can say so
@@ -245,9 +248,9 @@ static func rarity_of(it: Dictionary) -> String:
 		r = "legendary"          # set armour has no rarity of its own: it's a legendary set piece
 	return r if DISMANTLE.has(r) else "common"
 
-## where a piece is: {item, where: "bag" / "vault" / "postmaster"} ({} when it isn't anywhere)
+## where a piece is: {item, where: "bag" / "vault" / "postmaster" / "engrams"} ({} when it isn't anywhere)
 static func find_any(d: Dictionary, id: String) -> Dictionary:
-	for k in ["items", "vault", "postmaster"]:
+	for k in ["items", "vault", "postmaster", "engrams"]:
 		for it in d.get(k, []):
 			if String(it.id) == id:
 				return { "item": it, "where": "bag" if k == "items" else k }
@@ -281,12 +284,16 @@ static func settle(d: Dictionary) -> void:
 					d.items.remove_at(i)
 					d.postmaster.append(it)
 					break
+	if not d.has("engrams"):
+		d.engrams = []
+	while d.engrams.size() > ENGRAM_CAP:
+		d.postmaster.append(d.engrams.pop_back())     # Destiny's: past ten, new engrams wait at the Postmaster
 	while d.postmaster.size() > POSTMASTER_CAP:
 		d.postmaster.remove_at(0)
 	collect(d)
 
 static func _take(d: Dictionary, id: String) -> Dictionary:
-	for k in ["items", "vault", "postmaster"]:
+	for k in ["items", "vault", "postmaster", "engrams"]:
 		var list: Array = d.get(k, [])
 		for i in list.size():
 			if String(list[i].id) == id:
@@ -300,6 +307,8 @@ static func to_vault(d: Dictionary, id: String) -> String:
 	var at := find_any(d, id)
 	if at.is_empty() or at.where == "vault":
 		return "It isn't in your bag."
+	if is_sealed(at.item):
+		return "Decrypt it first."
 	if is_worn(d, id):
 		return "Take it off first."
 	if d.get("vault", []).size() >= VAULT_CAP:
@@ -312,6 +321,8 @@ static func to_bag(d: Dictionary, id: String) -> String:
 	var at := find_any(d, id)
 	if at.is_empty() or at.where == "bag":
 		return ""
+	if is_sealed(at.item):
+		return "" if not decrypt(d, id).is_empty() else "It's gone."
 	if not bag_has_room(d, String(at.item.slot)):
 		return "No room — %s is full (%d)." % [String(SLOT_NAME[at.item.slot]), BAG_CAP]
 	d.items.append(_take(d, id))
@@ -349,6 +360,8 @@ static func dismantle(d: Dictionary, profile: Dictionary, id: String) -> Diction
 		return { "ok": false, "why": "You're wearing it." }
 	if bool(at.item.get("locked", false)):
 		return { "ok": false, "why": "It's locked." }
+	if is_sealed(at.item):
+		return { "ok": false, "why": "Decrypt it first." }
 	var pay: Array = DISMANTLE[rarity_of(at.item)]
 	_take(d, id)
 	_mark_gone(d, id)
@@ -369,7 +382,7 @@ static func infuse_fuel(d: Dictionary, target_id: String) -> Array:
 	var out: Array = []
 	for k in ["items", "vault", "postmaster"]:
 		for it in d.get(k, []):
-			if it.slot == t.item.slot and String(it.id) != target_id and int(it.power) > int(t.item.power) and not is_worn(d, String(it.id)):
+			if it.slot == t.item.slot and String(it.id) != target_id and int(it.power) > int(t.item.power) and not is_worn(d, String(it.id)) and not is_sealed(it):
 				out.append(it)
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.power) > int(b.power))
 	return out
@@ -495,6 +508,151 @@ static func apply_mods(feats: Dictionary, d: Dictionary) -> void:
 			feats[k] = float(feats.get(k, 1.0)) * float(am[k])
 		elif k == "handling":
 			feats[k] = float(feats.get(k, 0.0)) + float(am[k])
+	apply_stats(feats, d)
+
+# --------------------------------------------------------------------------------------------- engrams
+## (owner, Dec 1: "make more like destiny" → Engrams & Postmaster). A drop (roll_drop) arrives SEALED, as an engram of its
+## rarity, in `engrams` (ENGRAM_CAP; past that the Postmaster holds them): you don't see what it is, or its power, until it's
+## decrypted in the character menu's INVENTORY (a reveal), which puts it in the bag (the Postmaster when that slot is full).
+## Sealed pieces can't be worn, vaulted, dismantled or fed into infusion, and Collections only learns them once revealed.
+const ENGRAM_CAP := 10
+const ENGRAM_NAME := { "common": "Common Engram", "uncommon": "Uncommon Engram", "rare": "Rare Engram", "epic": "Legendary Engram",
+	"legendary": "Legendary Engram", "exotic": "Exotic Engram" }
+
+static func is_sealed(it: Dictionary) -> bool:
+	return bool(it.get("sealed", false))
+
+## the engram's name by rarity ("Legendary Engram")
+static func engram_name(it: Dictionary) -> String:
+	return String(ENGRAM_NAME.get(rarity_of(it), "Engram"))
+
+## what a drop says in a toast or a results line: the engram while sealed, else the piece and its power
+static func drop_text(it: Dictionary) -> String:
+	if is_sealed(it):
+		return engram_name(it)
+	return "%s (%d power)" % [String(it.get("name", "")), int(it.get("power", 0))]
+
+## all the sealed pieces, the engram slot's first then the Postmaster's
+static func sealed(d: Dictionary) -> Array:
+	var out: Array = []
+	for k in ["engrams", "postmaster"]:
+		for it in d.get(k, []):
+			if is_sealed(it):
+				out.append(it)
+	return out
+
+## decrypts an engram: the piece goes to the bag (the Postmaster when its slot's full); returns it, or {}
+static func decrypt(d: Dictionary, id: String) -> Dictionary:
+	var at := find_any(d, id)
+	if at.is_empty() or not is_sealed(at.item):
+		return {}
+	var it := _take(d, id)
+	it.erase("sealed")
+	d.items.append(it)
+	settle(d)
+	return it
+
+# --------------------------------------------------------------------------------------------- armour stats
+## (owner, Dec 1: "make more like destiny" → Armour stats). Every armour piece rolls Destiny's six stats; the worn pieces add
+## up (capped at STAT_CAP), every 10 points is a TIER (0..10), and each tier does something real through the feats
+## (`apply_stats`, called from apply_mods so every place that reads gunplay.feats gets it): Mobility runs faster and dodges
+## sooner, Resilience takes less damage and adds hull, Recovery starts the shield back sooner, Discipline recharges
+## grenades, Intellect charges the super, Strength hits harder in melee. A piece keeps `stats` when it has them; otherwise
+## they're rolled from its id, so every piece ever saved has the same roll for good. The class item gives +2 to each.
+const STATS := ["mobility", "resilience", "recovery", "discipline", "intellect", "strength"]
+const STAT_NAME := { "mobility": "Mobility", "resilience": "Resilience", "recovery": "Recovery", "discipline": "Discipline", "intellect": "Intellect", "strength": "Strength" }
+const STAT_TEXT := {
+	"mobility": "run 1.2% faster and dodge 3% sooner a tier",
+	"resilience": "take 1.2% less damage and +1.5 hull a tier",
+	"recovery": "the shield starts back 4% sooner a tier",
+	"discipline": "grenades recharge 5% faster a tier",
+	"intellect": "the super charges 4% faster a tier",
+	"strength": "melee hits 3% harder a tier",
+}
+const STAT_CAP := 100
+## a piece's stat total by rarity [low, high]
+const STAT_TOTAL := { "common": [34, 42], "uncommon": [40, 48], "rare": [46, 56], "epic": [52, 64], "legendary": [52, 64], "exotic": [58, 68] }
+
+## rolls a piece's six stats from a seed: two groups of three (mobility/resilience/recovery, discipline/intellect/strength)
+## share the total, each stat 2..30, Destiny's spread
+static func roll_stats(seed_text: String, rarity: String, slot: String) -> Dictionary:
+	var out := {}
+	if slot == "classItem":
+		for k in STATS:
+			out[k] = 2
+		return out
+	var r := RandomNumberGenerator.new()
+	r.seed = hash("stats:" + seed_text)
+	var band: Array = STAT_TOTAL.get(rarity, STAT_TOTAL.rare)
+	var total := r.randi_range(int(band[0]), int(band[1]))
+	var halves := [total / 2, total - total / 2]
+	for g in 2:
+		var left: int = halves[g]
+		var keys: Array = STATS.slice(g * 3, g * 3 + 3)
+		var a := r.randi_range(maxi(2, left - 60), mini(30, left - 4))
+		var b := r.randi_range(maxi(2, left - a - 30), mini(30, left - a - 2))
+		var vals := [a, b, left - a - b]
+		# shuffle which stat gets the big roll
+		for i in range(2, 0, -1):
+			var j := r.randi_range(0, i)
+			var t: int = vals[i]
+			vals[i] = vals[j]
+			vals[j] = t
+		for i in 3:
+			out[keys[i]] = int(vals[i])
+	return out
+
+## a piece's stats ({} for weapons)
+static func piece_stats(it: Dictionary) -> Dictionary:
+	var slot := String(it.get("slot", ""))
+	if slot not in ARMOR_SLOTS:
+		return {}
+	var st: Variant = it.get("stats")
+	if st is Dictionary and (st as Dictionary).size() == STATS.size():
+		return st
+	return roll_stats(String(it.get("id", it.get("name", ""))), rarity_of(it), slot)
+
+static func piece_total(it: Dictionary) -> int:
+	var t := 0
+	var st := piece_stats(it)
+	for k in st:
+		t += int(st[k])
+	return t
+
+## what the worn armour adds up to, each stat capped at STAT_CAP
+static func stat_totals(d: Dictionary) -> Dictionary:
+	var out := {}
+	for k in STATS:
+		out[k] = 0
+	for slot in ARMOR_SLOTS:
+		var st := piece_stats(worn(d, slot))
+		for k in st:
+			out[k] = mini(STAT_CAP, int(out[k]) + int(st[k]))
+	return out
+
+static func stat_tier(v: int) -> int:
+	return clampi(v / 10, 0, 10)
+
+static func stat_tiers(d: Dictionary) -> Dictionary:
+	var t := stat_totals(d)
+	var out := {}
+	for k in t:
+		out[k] = stat_tier(int(t[k]))
+	return out
+
+## folds the tiers into a feats dictionary (in place)
+static func apply_stats(feats: Dictionary, d: Dictionary) -> void:
+	var t := stat_tiers(d)
+	feats["speed"] = float(feats.get("speed", 1.0)) * (1.0 + 0.012 * t.mobility)
+	feats["dodge_cool"] = float(feats.get("dodge_cool", 1.0)) * (1.0 - 0.03 * t.mobility)
+	feats["taken"] = float(feats.get("taken", 1.0)) * (1.0 - 0.012 * t.resilience)
+	feats["shield_delay"] = float(feats.get("shield_delay", 1.0)) * (1.0 - 0.04 * t.recovery)
+	feats["grenade_rate"] = float(feats.get("grenade_rate", 1.0)) * (1.0 + 0.05 * t.discipline)
+	feats["super"] = float(feats.get("super", 1.0)) * (1.0 + 0.04 * t.intellect)
+	feats["melee"] = float(feats.get("melee", 1.0)) * (1.0 + 0.03 * t.strength)
+
+static func stat_hull(d: Dictionary) -> float:
+	return 1.5 * float(stat_tiers(d).resilience)
 
 ## sometimes a drop brings a mod with it (one not yet unlocked); returns its id or ""
 static func roll_mod(d: Dictionary, source: String, roll: float, pick: float) -> String:
@@ -519,6 +677,8 @@ static func collect(d: Dictionary) -> void:
 		d.collected = {}
 	for k in ["items", "vault", "postmaster"]:
 		for it in d.get(k, []):
+			if is_sealed(it):
+				continue     # an engram isn't known until it's decrypted
 			var key := collect_key(it)
 			if not d.collected.has(key):
 				d.collected[key] = { "name": it.get("name", ""), "slot": it.get("slot", ""), "element": it.get("element", "KINETIC"),

@@ -943,7 +943,7 @@ func _finish() -> void:
 		var it := Gear.roll_drop(gear, String(pool), randf(), Gear.operator_power(gear, int(p.level)), randi())
 		if not it.is_empty():
 			got_loot = true
-			res.lines.append("LOOT · %s (%d power)" % [String(it.name), int(it.power)])
+			res.lines.append("LOOT · %s" % Gear.drop_text(it))
 	if got_loot:
 		Gear.save(gear)
 	for l in rank.lines:

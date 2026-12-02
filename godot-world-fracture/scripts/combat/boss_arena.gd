@@ -204,8 +204,8 @@ func _on_killed(id: String, reward: Dictionary) -> void:
 	var drop_line := ""
 	if not it.is_empty():
 		Gear.save(gear)
-		drop_line = "\n%s (%d power)" % [String(it.name), int(it.power)]
-		res.lines.append("LOOT · %s" % String(it.name))
+		drop_line = "\n%s — decrypt it in your inventory" % Gear.drop_text(it)
+		res.lines.append("LOOT · %s" % Gear.drop_text(it))
 	for l in res.lines:
 		controls.toast(String(l))
 	var panel := PanelContainer.new()

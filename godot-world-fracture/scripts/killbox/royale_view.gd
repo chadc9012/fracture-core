@@ -1112,7 +1112,7 @@ func _finish() -> void:
 	var it := Gear.roll_drop(gear, "elite" if won else "enemy", randf(), Gear.operator_power(gear, int(p.level)), randi())
 	if not it.is_empty():
 		Gear.save(gear)
-		res.lines.append("LOOT · %s (%d power)" % [String(it.name), int(it.power)])
+		res.lines.append("LOOT · %s" % Gear.drop_text(it))
 	for l in res.lines:
 		controls.toast(String(l))
 	_done_panel = PanelContainer.new()

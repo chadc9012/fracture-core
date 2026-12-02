@@ -29,6 +29,10 @@ const Progression := preload("res://scripts/progress/progression.gd")
 const OutfitLook := preload("res://scripts/gear/outfit_look.gd")
 const Weapons := preload("res://scripts/combat/weapons.gd")
 const Player := preload("res://scripts/player/operator_player.gd")
+const ItemIcons := preload("res://scripts/front/item_icons.gd")
+const Subclass := preload("res://scripts/combat/subclass.gd")
+const Grenades := preload("res://scripts/combat/grenades.gd")
+const Abilities := preload("res://scripts/combat/abilities.gd")
 
 const TABS := ["CHARACTER", "INVENTORY", "VAULT", "OUTFITS", "LOOK"]
 const RARITY := { "exotic": Color(1.0, 0.8, 0.25), "legendary": Color(0.72, 0.45, 1.0), "epic": Color(0.72, 0.45, 1.0),
@@ -51,6 +55,7 @@ var picking := false        # the bag for `slot` is up
 var inspect_id := ""        # the card being inspected (bag, vault or Postmaster)
 var infusing := false       # the inspect card lists what could feed it
 var modding := false        # the inspect card lists the mods that fit
+var subclassing := false    # the SUBCLASS sheet is up (CHARACTER)
 var vault_filter := "all"   # VAULT: all / weapons / armour
 var profile_dirty := false
 var _confirm := ""          # the dismantle waiting for its second tap
@@ -82,6 +87,7 @@ var _model: Node3D
 var _cam: Camera3D
 var _spin := 0.0
 var _drag := false
+var icons: Node                 # item_icons.gd: the guns rendered from their models for the tiles and cards
 
 static func open(tree: SceneTree) -> Node:
 	var existing := tree.root.get_node_or_null("CharacterMenu")
@@ -102,6 +108,8 @@ func _ready() -> void:
 	look = Store.load_look()
 	look.erase("hero")
 	profile = Gear.profile_load()
+	icons = ItemIcons.new()
+	add_child(icons)
 	_build_ui()
 	_build_stage()
 	show_tab("CHARACTER")
@@ -368,6 +376,7 @@ func show_tab(t: String) -> void:
 	inspect_id = ""
 	infusing = false
 	modding = false
+	subclassing = false
 	var want_civ := t in ["OUTFITS", "LOOK"]
 	if want_civ != civ or not _model:
 		civ = want_civ
@@ -401,7 +410,7 @@ func _refresh() -> void:
 	_stage_box.custom_minimum_size = Vector2(0, 560 if on_char else 300)
 	_stage_box.size_flags_vertical = Control.SIZE_EXPAND_FILL if on_char else Control.SIZE_FILL
 	_scroll.size_flags_vertical = Control.SIZE_FILL if on_char else Control.SIZE_EXPAND_FILL
-	_scroll.custom_minimum_size = Vector2(0, 120 if on_char else 0)
+	_scroll.custom_minimum_size = Vector2(0, 170 if on_char else 0)
 	match tab:
 		"CHARACTER":
 			_character_tab()
@@ -456,6 +465,7 @@ func _tile(s: String) -> Button:
 	b.add_theme_stylebox_override("hover", sb)
 	b.add_theme_stylebox_override("pressed", sb)
 	b.text = "%s\n%s\n%s" % [String(Gear.SLOT_NAME[s]).to_upper(), String(it.get("name", "—")), ("✦ %d" % int(it.power)) if not it.is_empty() else ""]
+	_with_icon(b, sb, it, 34)
 	b.pressed.connect(func() -> void:
 		slot = s
 		picking = true
@@ -471,10 +481,165 @@ func _character_tab() -> void:
 	for s in Gear.ARMOR_SLOTS:
 		_right.add_child(_tile(s))
 	_under.text = _set_bonus_text()
-	_note.text = "Tap a slot to see what you carry for it."
+	_note.text = "Tap a slot to see what you carry for it. Tap a stat for what its tiers do."
+	_armour_stats()
+	var ch := Subclass.load_choice(_cls())
+	var sc: Dictionary = Subclass.SUBCLASSES[ch.id]
+	var sb := _row("SUBCLASS · %s — %s  ›" % [sc.name, String(Abilities.by_id(String(sc.super)).get("name", ""))], false, sc.color,
+		func() -> void:
+			subclassing = true
+			picking = false
+			inspect_id = ""
+			_refresh(), 46)
+	sb.name = "SubclassRow"
+	var waiting := Gear.sealed(gear).size()
+	if waiting > 0:
+		_row("ENGRAMS · %d to decrypt  ›" % waiting, false, RARITY.legendary, func() -> void: show_tab("INVENTORY"), 46)
 	var style := Gear.outfit(str(gear.get("outfit", "")))
 	_row("ARMOUR STYLE · %s  ›" % String(style.get("name", "Standard issue")), false, RARITY.common,
 		func() -> void: show_tab("OUTFITS"), 46)
+
+# --- SUBCLASS (Destiny's): the light, its super, the class ability, the melee, the grenade ----------------------------------
+
+const GRENADE_TEXT := { "BLAST": "explodes, knocks foes back", "BURN": "sets the ground alight", "SMOKE": "a cloud foes can't see through",
+	"MINE": "a sticky mine that waits", "MARK": "marks foes: they take more", "PULL": "drags foes into a crush",
+	"CHAIN": "lightning jumps between foes, stuns", "HEAL": "a well that heals you inside it" }
+
+## the operator's combat class (character_rig.gd combat_class), the key the subclass is saved under
+func _cls() -> String:
+	var f := String(look.get("frame", "goliath"))
+	return f if Subclass.FOR_CLASS.has(f) else "goliath"
+
+func _subclass_sheet(body: VBoxContainer) -> void:
+	var cls := _cls()
+	var ch := Subclass.load_choice(cls)
+	var sc: Dictionary = Subclass.SUBCLASSES[ch.id]
+	# the three lights, side by side
+	var lights := HBoxContainer.new()
+	lights.add_theme_constant_override("separation", 6)
+	body.add_child(lights)
+	for id in Subclass.ORDER:
+		var s2: Dictionary = Subclass.SUBCLASSES[id]
+		var b := Button.new()
+		b.name = "Light_" + String(id)
+		b.text = String(s2.name)
+		b.focus_mode = Control.FOCUS_NONE
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.custom_minimum_size = Vector2(0, 64)
+		b.add_theme_font_override("font", _spaced)
+		b.add_theme_font_size_override("font_size", 15)
+		var st := StyleBoxFlat.new()
+		var c: Color = s2.color
+		var on: bool = id == ch.id
+		st.bg_color = Color(c.r * 0.35, c.g * 0.35, c.b * 0.35, 0.95) if on else Color(c.r * 0.12, c.g * 0.12, c.b * 0.12, 0.9)
+		st.border_color = c if on else Color(c.r, c.g, c.b, 0.4)
+		st.set_border_width_all(3 if on else 1)
+		st.set_corner_radius_all(32)
+		for k in ["normal", "hover", "pressed"]:
+			b.add_theme_stylebox_override(k, st)
+		b.add_theme_color_override("font_color", Color(1, 1, 1) if on else Color(c.r, c.g, c.b, 0.9))
+		var sid := String(id)
+		b.pressed.connect(func() -> void: pick_subclass(sid))
+		lights.add_child(b)
+	var blurb := Label.new()
+	blurb.text = String(sc.text)
+	blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	blurb.add_theme_font_size_override("font_size", 13)
+	blurb.modulate = sc.color
+	body.add_child(blurb)
+	var sup := Abilities.by_id(String(sc.super))
+	_heading("SUPER", body)
+	_row("%s\n%s" % [sup.name, Subclass.TEXT.get(String(sc.super), "")], false, sc.color, func() -> void: pass, 56, body)
+	_heading("CLASS ABILITY", body)
+	for a in Subclass.CLASS_ABILITIES:
+		var ab := Abilities.by_id(String(a))
+		var aid := String(a)
+		var rb := _row("%s   · %ds\n%s" % [ab.name, int(ab.get("cool", 0)), Subclass.TEXT.get(aid, "")], aid == String(ch.class_ability), Color(0.85, 0.88, 0.94),
+			func() -> void: pick_class_ability(aid), 56, body)
+		rb.name = "Class_" + aid
+	var mel := Abilities.by_id(String(sc.melee))
+	_heading("MELEE", body)
+	_row("%s   · %ds\n%s" % [mel.name, int(mel.get("cool", 0)), Subclass.TEXT.get(String(sc.melee), "")], false, sc.color, func() -> void: pass, 56, body)
+	_heading("GRENADE", body)
+	var fr := Subclass.grenade_frame(ch)
+	var now := Grenades.load_choice(fr)
+	for kind in Grenades.kinds_for(fr):
+		var g: Dictionary = Grenades.GRENADES[kind]
+		var gk := String(kind)
+		var gb := _row("%s   · %d charge%s, %ds\n%s" % [g.name, int(g.charges), "" if int(g.charges) == 1 else "s", int(g.cooldown), GRENADE_TEXT.get(String(g.effect), "")],
+			gk == now, Color(0.85, 0.88, 0.94), func() -> void: pick_grenade(fr, gk), 56, body)
+		gb.name = "Grenade_" + gk
+
+func pick_subclass(id: String) -> void:
+	var cls := _cls()
+	var ch := Subclass.load_choice(cls)
+	ch.id = id
+	Subclass.save_choice(cls, ch)
+	gear_dirty = true      # the views' gunplay re-reads its kit and grenades (catch_up → reload_gear)
+	_refresh()
+
+func pick_class_ability(id: String) -> void:
+	var cls := _cls()
+	var ch := Subclass.load_choice(cls)
+	ch.class_ability = id
+	Subclass.save_choice(cls, ch)
+	gear_dirty = true
+	_refresh()
+
+func pick_grenade(frame: String, kind: String) -> void:
+	Grenades.save_choice(frame, kind)
+	gear_dirty = true
+	_refresh()
+
+## Destiny's six armour stats: the worn total, its tier (every 10) as ten pips; tap one for what it does
+func _armour_stats() -> void:
+	var tot := Gear.stat_totals(gear)
+	var tiers := 0
+	for k in tot:
+		tiers += Gear.stat_tier(int(tot[k]))
+	_heading("ARMOUR STATS · TIER %d" % tiers)
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 4)
+	grid.name = "ArmourStats"
+	_list.add_child(grid)
+	for k in Gear.STATS:
+		var v := int(tot[k])
+		var t := Gear.stat_tier(v)
+		var b := Button.new()
+		b.focus_mode = Control.FOCUS_NONE
+		b.flat = true
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.custom_minimum_size = Vector2(0, 46)
+		b.name = String(k)
+		var v2 := VBoxContainer.new()
+		v2.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		v2.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v2.add_theme_constant_override("separation", 3)
+		b.add_child(v2)
+		var l := Label.new()
+		l.text = "%s  %d  ·  T%d" % [String(Gear.STAT_NAME[k]).to_upper(), v, t]
+		l.add_theme_font_override("font", _spaced)
+		l.add_theme_font_size_override("font_size", 10)
+		l.add_theme_color_override("font_color", Color(0.96, 0.82, 0.4) if t >= 10 else Color(0.88, 0.9, 0.94))
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v2.add_child(l)
+		var pips := HBoxContainer.new()
+		pips.add_theme_constant_override("separation", 2)
+		pips.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v2.add_child(pips)
+		for i in 10:
+			var p := ColorRect.new()
+			p.custom_minimum_size = Vector2(0, 6)
+			p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			p.color = Color(0.96, 0.82, 0.4) if i < t else Color(1, 1, 1, 0.14)
+			p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			pips.add_child(p)
+		var kk := String(k)
+		b.pressed.connect(func() -> void:
+			_note.text = "%s %d (tier %d): %s." % [Gear.STAT_NAME[kk], int(Gear.stat_totals(gear)[kk]), Gear.stat_tier(int(Gear.stat_totals(gear)[kk])), Gear.STAT_TEXT[kk]])
+		grid.add_child(b)
 
 ## the armour sets' bonuses that are live (Destiny's set bonuses): two pieces, four pieces
 func _set_bonus_text() -> String:
@@ -497,7 +662,7 @@ func _set_bonus_text() -> String:
 func _picker_refresh() -> void:
 	for c in _picker.get_children():
 		c.queue_free()
-	_picker.visible = (tab == "CHARACTER" and picking) or inspect_id != ""
+	_picker.visible = (tab == "CHARACTER" and (picking or subclassing)) or inspect_id != ""
 	if not _picker.visible:
 		return
 	var v := VBoxContainer.new()
@@ -517,6 +682,8 @@ func _picker_refresh() -> void:
 		if infusing or modding:
 			infusing = false
 			modding = false
+		elif subclassing:
+			subclassing = false
 		elif inspect_id != "":
 			inspect_id = ""
 		else:
@@ -549,6 +716,10 @@ func _picker_refresh() -> void:
 		else:
 			_inspect(body, it)
 		return
+	if subclassing:
+		t.text = "SUBCLASS"
+		_subclass_sheet(body)
+		return
 	var bag := Gear.in_slot(gear, slot)
 	var worn_id := String(gear.equipped.get(slot, ""))
 	bag.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
@@ -580,6 +751,8 @@ func _grid(into: Control) -> GridContainer:
 
 ## an item card: rarity colour, element edge, power against what the slot wears (▲ / ▼), worn / locked; tap to inspect
 func _card(it: Dictionary, act := Callable()) -> Button:
+	if Gear.is_sealed(it):
+		return _engram_card(it)
 	var on := Gear.is_worn(gear, String(it.id))
 	var worn_p := float(Gear.worn(gear, String(it.slot)).get("power", 0.0))
 	var b := Button.new()
@@ -603,6 +776,7 @@ func _card(it: Dictionary, act := Callable()) -> Button:
 	var arrow := "" if on else ("  ▲%d" % int(d) if d > 0.5 else ("  ▼%d" % int(-d) if d < -0.5 else ""))
 	var tag := "EQUIPPED" if on else (String(Gear.SLOT_NAME[it.slot]) if tab != "CHARACTER" else rar.capitalize())
 	b.text = "%s\n✦ %d%s\n%s%s" % [it.name, int(it.power), arrow, tag, "  · LOCKED" if bool(it.get("locked", false)) else ""]
+	_with_icon(b, sb, it, 44)
 	if act.is_valid():
 		b.pressed.connect(act)
 	else:
@@ -614,6 +788,23 @@ func _card(it: Dictionary, act := Callable()) -> Button:
 			_said = ""
 			_refresh())
 	return b
+
+## Destiny's icon: the gun, rendered from its model, across the top of a tile or card; the text moves under it
+func _with_icon(b: Button, sb: StyleBoxFlat, it: Dictionary, h: int) -> void:
+	if it.is_empty() or not icons:
+		return
+	var r: TextureRect = icons.icon_rect(it)
+	if not r:
+		return
+	r.name = "Icon"
+	r.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	r.offset_left = 10
+	r.offset_right = -4
+	r.offset_top = 3
+	r.offset_bottom = h
+	b.add_child(r)
+	sb.content_margin_top = h - 2
+	b.custom_minimum_size.y += h - 20
 
 func _item(id: String) -> Dictionary:
 	var at := Gear.find_any(gear, id)
@@ -632,6 +823,11 @@ func _inspect(body: VBoxContainer, it: Dictionary) -> void:
 	head.add_theme_font_size_override("font_size", 15)
 	body.add_child(head)
 	if slot in Gear.WEAPON_SLOTS:
+		var big: TextureRect = icons.icon_rect(it) if icons else null
+		if big:
+			big.name = "BigIcon"
+			big.custom_minimum_size = Vector2(0, 120)
+			body.add_child(big)
 		var st := _weapon_stats(it)
 		var ws := _weapon_stats(worn) if not worn.is_empty() else {}
 		var cat := Label.new()
@@ -653,6 +849,11 @@ func _inspect(body: VBoxContainer, it: Dictionary) -> void:
 				l.modulate = RARITY.exotic
 			body.add_child(l)
 	else:
+		var ps := Gear.piece_stats(it)
+		var wsx := Gear.piece_stats(worn) if not (worn.is_empty() or on) else {}
+		_heading("STATS · TOTAL %d%s" % [Gear.piece_total(it), "" if wsx.is_empty() else "   (worn: %d)" % Gear.piece_total(worn)], body)
+		for k in Gear.STATS:
+			body.add_child(_stat_bar(String(Gear.STAT_NAME[k]), int(ps.get(k, 0)), int(wsx.get(k, -1)), 30.0))
 		var st := Gear.armor_set(String(it.get("set", "")))
 		if not st.is_empty():
 			_heading(String(st.name).to_upper(), body)
@@ -838,7 +1039,17 @@ func slot_mod(item_id: String, mod_id: String) -> void:
 # --- INVENTORY and VAULT (Destiny's) --------------------------------------------------------------------------------------
 
 func _inventory_tab() -> void:
-	_note.text = "Currencies, materials and what each slot carries. Gear that arrives to a full slot waits at the Postmaster."
+	_note.text = "Engrams to decrypt, currencies, materials and what each slot carries. What arrives to a full slot waits at the Postmaster."
+	var eng: Array = gear.get("engrams", [])
+	_heading("ENGRAMS   %d / %d" % [eng.size(), Gear.ENGRAM_CAP])
+	if eng.is_empty():
+		_line("None to decrypt: enemies, chests, bosses and bounties drop them.", "")
+	else:
+		var dall := _row("DECRYPT ALL", false, RARITY.legendary, func() -> void: decrypt_all(), 44)
+		dall.name = "DecryptAll"
+		var eg := _grid(_list)
+		for it: Dictionary in eng:
+			eg.add_child(_engram_card(it))
 	_heading("CURRENCIES")
 	_line("Nex", str(int(profile.get("nex", 0))))
 	_line("Shards", str(int(profile.get("shards", 0))))
@@ -870,6 +1081,199 @@ func _inventory_tab() -> void:
 	var grid := _grid(_list)
 	for it: Dictionary in post:
 		grid.add_child(_card(it))
+
+# --- ENGRAMS (Destiny's): a sealed drop in its rarity's colour; tap to decrypt, with the reveal ------------------------------
+
+## an engram drawn as a faceted hexagon in its rarity's colour (Destiny's engram silhouette)
+class EngramGlyph extends Control:
+	var tint := Color.WHITE
+	func _draw() -> void:
+		var c := size * 0.5
+		var r := minf(size.x, size.y) * 0.46
+		var outer := PackedVector2Array()
+		var inner := PackedVector2Array()
+		for i in 6:
+			var a := -PI / 2.0 + i * TAU / 6.0
+			outer.append(c + Vector2(cos(a), sin(a)) * r)
+			inner.append(c + Vector2(cos(a + PI / 6.0), sin(a + PI / 6.0)) * r * 0.48)
+		draw_circle(c, r * 1.15, Color(tint.r, tint.g, tint.b, 0.12))
+		draw_colored_polygon(outer, Color(tint.r * 0.35, tint.g * 0.35, tint.b * 0.35, 0.95))
+		draw_colored_polygon(inner, Color(tint.r, tint.g, tint.b, 0.85).lerp(Color.WHITE, 0.25))
+		for i in 6:
+			draw_line(inner[i], outer[i], Color(tint.r, tint.g, tint.b, 0.9), 2.0, true)
+			draw_line(inner[i], outer[(i + 1) % 6], Color(tint.r, tint.g, tint.b, 0.6), 1.5, true)
+		draw_polyline(outer + PackedVector2Array([outer[0]]), tint.lerp(Color.WHITE, 0.3), 3.0, true)
+		draw_polyline(inner + PackedVector2Array([inner[0]]), Color.WHITE, 1.5, true)
+
+func _engram_card(it: Dictionary) -> Button:
+	var rc: Color = RARITY.get(Gear.rarity_of(it), RARITY.common)
+	var b := Button.new()
+	b.name = "Engram_" + String(it.id)
+	b.focus_mode = Control.FOCUS_NONE
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.custom_minimum_size = Vector2(0, 112)
+	b.clip_text = true
+	b.add_theme_font_size_override("font_size", 11)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(rc.r * 0.18, rc.g * 0.18, rc.b * 0.18, 0.95)
+	sb.border_color = rc
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(4)
+	sb.content_margin_top = 62
+	for k in ["normal", "hover", "pressed"]:
+		b.add_theme_stylebox_override(k, sb)
+	b.text = "%s\n%s · TAP TO DECRYPT" % [Gear.engram_name(it).to_upper(), String(Gear.SLOT_NAME.get(String(it.slot), "")).to_upper()]
+	var g := EngramGlyph.new()
+	g.tint = rc
+	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	g.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	g.offset_top = 4
+	g.offset_bottom = 60
+	b.add_child(g)
+	var id := String(it.id)
+	b.pressed.connect(func() -> void: decrypt_engram(id))
+	return b
+
+## decrypts one engram and plays the reveal over the menu; returns the piece ({} when it wasn't an engram)
+func decrypt_engram(id: String) -> Dictionary:
+	var it := Gear.decrypt(gear, id)
+	if it.is_empty():
+		return {}
+	_gear_saved()
+	_reveal(it)
+	return it
+
+func decrypt_all() -> int:
+	var n := 0
+	var best := {}
+	for it: Dictionary in Gear.sealed(gear):
+		var got := Gear.decrypt(gear, String(it.id))
+		if not got.is_empty():
+			n += 1
+			if best.is_empty() or int(got.power) > int(best.power):
+				best = got
+	_gear_saved()
+	if not best.is_empty():
+		_reveal(best, n)
+	return n
+
+## the reveal: the engram glows and turns, a white flash, then the piece — its rarity, name, power, and the gun itself
+var _reveal_node: Control
+func _reveal(it: Dictionary, count := 1) -> void:
+	if _reveal_node and is_instance_valid(_reveal_node):
+		_reveal_node.queue_free()
+	var rc: Color = RARITY.get(Gear.rarity_of(it), RARITY.common)
+	var root := Control.new()
+	root.name = "Reveal"
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(root)
+	_reveal_node = root
+	var dim := ColorRect.new()
+	dim.color = Color(0.01, 0.015, 0.03, 0.95)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(dim)
+	var glyph := EngramGlyph.new()
+	glyph.tint = rc
+	glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	glyph.set_anchors_preset(Control.PRESET_CENTER)
+	glyph.offset_left = -100
+	glyph.offset_right = 100
+	glyph.offset_top = -170
+	glyph.offset_bottom = 30
+	glyph.pivot_offset = Vector2(100, 100)
+	glyph.scale = Vector2(0.4, 0.4)
+	root.add_child(glyph)
+	var card := VBoxContainer.new()
+	card.name = "Card"
+	card.set_anchors_preset(Control.PRESET_CENTER)
+	card.offset_left = -220
+	card.offset_right = 220
+	card.offset_top = -200
+	card.offset_bottom = 160
+	card.pivot_offset = Vector2(220, 180)
+	card.alignment = BoxContainer.ALIGNMENT_CENTER
+	card.add_theme_constant_override("separation", 8)
+	card.modulate.a = 0.0
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(card)
+	var rar := Label.new()
+	rar.text = "%s %s" % [Gear.rarity_of(it).to_upper(), String(Gear.SLOT_NAME.get(String(it.slot), "")).to_upper()]
+	rar.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	rar.add_theme_font_override("font", _spaced)
+	rar.add_theme_font_size_override("font_size", 14)
+	rar.add_theme_color_override("font_color", rc)
+	card.add_child(rar)
+	var icon: TextureRect = icons.icon_rect(it) if icons else null
+	if icon:
+		icon.custom_minimum_size = Vector2(0, 130)
+		card.add_child(icon)
+	var nm := Label.new()
+	nm.name = "Name"
+	nm.text = String(it.get("name", "")).to_upper()
+	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nm.add_theme_font_override("font", _spaced)
+	nm.add_theme_font_size_override("font_size", 24)
+	card.add_child(nm)
+	var pw := Label.new()
+	var worn := Gear.worn(gear, String(it.slot))
+	var d := int(it.power) - int(worn.get("power", 0))
+	pw.text = "◆ %d%s" % [int(it.power), ("   ▲%d" % d) if d > 0 and not worn.is_empty() else ""]
+	pw.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	pw.add_theme_font_size_override("font_size", 30)
+	pw.add_theme_color_override("font_color", Color(0.96, 0.82, 0.4))
+	card.add_child(pw)
+	var where := String(Gear.find_any(gear, String(it.id)).get("where", "bag"))
+	var sub := Label.new()
+	sub.text = ("In your bag." if where == "bag" else "The slot was full: it's at the Postmaster.") + (("  ·  %d decrypted" % count) if count > 1 else "")
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.add_theme_font_size_override("font_size", 13)
+	sub.modulate = Color(0.7, 0.75, 0.82)
+	card.add_child(sub)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 10)
+	card.add_child(row)
+	var id := String(it.id)
+	if where == "bag":
+		var eq := Button.new()
+		eq.name = "Equip"
+		eq.text = "EQUIP"
+		eq.custom_minimum_size = Vector2(150, 48)
+		eq.pressed.connect(func() -> void:
+			Gear.equip(gear, id)
+			close_reveal()
+			_gear_saved())
+		row.add_child(eq)
+	var ok := Button.new()
+	ok.name = "Ok"
+	ok.text = "OK"
+	ok.custom_minimum_size = Vector2(150, 48)
+	ok.pressed.connect(close_reveal)
+	row.add_child(ok)
+	var flash := ColorRect.new()
+	flash.color = Color(rc.r, rc.g, rc.b, 0.0).lerp(Color(1, 1, 1, 0.0), 0.6)
+	flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(flash)
+	load("res://scripts/audio/sound.gd").sfx("capture", -4.0)
+	# the engram swells and turns, the flash, then the piece
+	var tw := root.create_tween()
+	tw.tween_property(glyph, "scale", Vector2(1.1, 1.1), 0.55).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(glyph, "rotation", TAU / 6.0, 0.75)
+	tw.tween_property(glyph, "scale", Vector2(1.35, 1.35), 0.2)
+	tw.parallel().tween_property(flash, "color:a", 0.95, 0.2)
+	tw.tween_callback(func() -> void: glyph.visible = false)
+	tw.tween_property(flash, "color:a", 0.0, 0.35)
+	tw.parallel().tween_property(card, "modulate:a", 1.0, 0.3)
+	tw.parallel().tween_property(card, "scale", Vector2.ONE, 0.3).from(Vector2(0.85, 0.85))
+
+func close_reveal() -> void:
+	if _reveal_node and is_instance_valid(_reveal_node):
+		_reveal_node.queue_free()
+	_reveal_node = null
 
 ## the Postmaster's pieces into the bag, as many as fit
 func pull_all() -> int:
@@ -965,7 +1369,7 @@ func _weapon_stats(it: Dictionary) -> Dictionary:
 	return Weapons.stats(f, Gear.damage_mult(float(it.get("power", 100))), String(it.get("element", "KINETIC")).to_upper())
 
 ## a stat bar: the value, and a tick where the worn weapon's value sits (green past it, red short of it)
-func _stat_bar(name: String, value: int, worn: int) -> Control:
+func _stat_bar(name: String, value: int, worn: int, scale := 100.0) -> Control:
 	var h := HBoxContainer.new()
 	var l := Label.new()
 	l.text = name
@@ -981,13 +1385,13 @@ func _stat_bar(name: String, value: int, worn: int) -> Control:
 	var fill := ColorRect.new()
 	fill.color = Color(0.9, 0.93, 0.97)
 	fill.set_anchors_preset(Control.PRESET_LEFT_WIDE)
-	fill.anchor_right = clampf(value / 100.0, 0.0, 1.0)
+	fill.anchor_right = clampf(value / scale, 0.0, 1.0)
 	track.add_child(fill)
 	if worn >= 0 and worn != value:
 		var diff := ColorRect.new()
 		diff.color = Color(0.35, 0.95, 0.5) if value > worn else Color(0.95, 0.3, 0.3)
-		diff.anchor_left = clampf(minf(value, worn) / 100.0, 0.0, 1.0)
-		diff.anchor_right = clampf(maxf(value, worn) / 100.0, 0.0, 1.0)
+		diff.anchor_left = clampf(minf(value, worn) / scale, 0.0, 1.0)
+		diff.anchor_right = clampf(maxf(value, worn) / scale, 0.0, 1.0)
 		diff.anchor_bottom = 1.0
 		track.add_child(diff)
 	var n := Label.new()
@@ -1186,8 +1590,11 @@ func _look_saved() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
 	if k and k.pressed and not k.echo and k.keycode in [KEY_ESCAPE, KEY_I, KEY_TAB]:
-		if (picking or inspect_id != "") and k.keycode == KEY_ESCAPE:
+		if _reveal_node and is_instance_valid(_reveal_node) and k.keycode == KEY_ESCAPE:
+			close_reveal()
+		elif (picking or subclassing or inspect_id != "") and k.keycode == KEY_ESCAPE:
 			picking = false
+			subclassing = false
 			inspect_id = ""
 			infusing = false
 			_refresh()

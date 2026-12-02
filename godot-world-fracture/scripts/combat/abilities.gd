@@ -15,6 +15,7 @@ extends Node3D
 
 const Sound := preload("res://scripts/audio/sound.gd")
 const AbilityFx := preload("res://scripts/vfx/ability_fx.gd")
+const Subclass := preload("res://scripts/combat/subclass.gd")
 
 const SUPER_COST := 100.0
 const SUPER_PER_DAMAGE := 0.06
@@ -51,13 +52,34 @@ var _dance: Array = []
 var _dance_t := 0.0
 var _pending := {}           # a cast waiting for its clip's moment: {i, at}
 var casts := 0
+var _kit: Array = []          # the subclass's kit (subclass.gd), built for `_kit_cls`
+var _kit_cls := ""
 
 func setup(c: Node3D) -> void:
 	close = c
 	cls = String(c.cls)
 
+## the kit cast: the subclass picked for this class (subclass.gd; Destiny's subclass screen), [class ability, melee, super]
 func kit() -> Array:
-	return KITS.get(cls, KITS.goliath)
+	if _kit_cls != cls or _kit.is_empty():
+		refresh_kit()
+	return _kit
+
+## the subclass sheet changed the pick (character_menu.gd → gunplay.reload_gear)
+func refresh_kit() -> void:
+	_kit_cls = cls
+	_kit = []
+	for id in Subclass.kit_ids(Subclass.load_choice(cls)):
+		var a := by_id(String(id))
+		_kit.append(a if not a.is_empty() else KITS.get(cls, KITS.goliath)[_kit.size()])
+
+## an ability by id, from any class's kit
+static func by_id(id: String) -> Dictionary:
+	for c in KITS:
+		for a in KITS[c]:
+			if String(a.id) == id:
+				return a
+	return {}
 
 func _player() -> Node3D:
 	return close.player
@@ -189,7 +211,7 @@ func _blast(k: Dictionary, radius: float, dmg: float, knock: float) -> void:
 			continue
 		var away := Vector3(c.x - p.position.x, 0, c.z - p.position.z)
 		away = away.normalized() if away.length() > 0.05 else Vector3(0, 0, -1)
-		g.melee_hit(t, dmg * (1.0 - 0.4 * d / radius), c, away * knock, 150.0, true, cls == "cipher")
+		g.melee_hit(t, dmg * (1.0 - 0.4 * d / radius), c, away * knock, 150.0, true, String(k.id) == "resonance")   # Arc's blast stuns
 	p.add_shake(0.8)
 	Sound.sfx("explosion", -3.0)
 	if is_inside_tree():

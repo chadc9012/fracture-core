@@ -41,7 +41,7 @@ static func merge(local: Dictionary, cloud: Dictionary) -> Dictionary:
 			for g in ia.get("gone", []) + ib.get("gone", []):
 				gone[str(g)] = true
 			var ids := {}
-			for place in ["items", "vault", "postmaster"]:
+			for place in ["items", "vault", "postmaster", "engrams"]:
 				var kept: Array = []
 				for it in merged.get(place, []):
 					if it is Dictionary and not gone.has(str(it.get("id", ""))) and not ids.has(str(it.get("id", ""))):
@@ -49,7 +49,7 @@ static func merge(local: Dictionary, cloud: Dictionary) -> Dictionary:
 						kept.append(it)
 				merged[place] = kept
 			var other: Dictionary = ib if is_same(win.get("data"), ia) or win.get("data") == ia else ia
-			for place in ["items", "vault", "postmaster"]:
+			for place in ["items", "vault", "postmaster", "engrams"]:
 				for it in other.get(place, []):
 					if it is Dictionary and not gone.has(str(it.get("id", ""))) and not ids.has(str(it.get("id", ""))):
 						ids[str(it.get("id", ""))] = true

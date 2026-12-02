@@ -281,7 +281,7 @@ func _end(won: bool, why: String) -> void:
 		var it := Gear.roll_drop(gear, String(r.chest), 0.0, Gear.operator_power(gear, int(p.get("level", 1))), _rng.randi())
 		if not it.is_empty():
 			Gear.save(gear)
-		_banner("HEROIC EVENT COMPLETE" if heroic else "PUBLIC EVENT COMPLETE", "%s  ·  +%d Nex%s" % [String(EVENTS[kind].name), int(r.nex), ("  ·  " + String(it.name)) if not it.is_empty() else ""], Color(1.0, 0.85, 0.35), 4.0)
+		_banner("HEROIC EVENT COMPLETE" if heroic else "PUBLIC EVENT COMPLETE", "%s  ·  +%d Nex%s" % [String(EVENTS[kind].name), int(r.nex), ("  ·  " + Gear.drop_text(it)) if not it.is_empty() else ""], Color(1.0, 0.85, 0.35), 4.0)
 		for l in res.lines:
 			_toast(String(l))
 		if host.get("ops"):

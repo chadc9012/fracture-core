@@ -121,7 +121,9 @@ func setup(g: Node3D) -> void:
 	var look: Dictionary = {}
 	if g.player and g.player.get("rig") and g.player.rig and g.player.rig.get("look") is Dictionary:
 		look = g.player.rig.look
-	set_frame(str(look.get("frame", CharacterStore.load_look().get("frame", "goliath"))))
+	# the subclass's grenade family (subclass.gd; any light on any frame)
+	var cls := str(look.get("frame", CharacterStore.load_look().get("frame", "goliath")))
+	set_frame(preload("res://scripts/combat/subclass.gd").grenade_frame(preload("res://scripts/combat/subclass.gd").load_choice(cls)) if persist else cls)
 
 func set_frame(f: String) -> void:
 	frame = f if FRAME_GRENADES.has(f) else "goliath"

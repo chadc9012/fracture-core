@@ -22,7 +22,7 @@ func _init() -> void:
 	while (it.is_empty() or it.slot != "primary" or it.frame != "SNIPER") and tries < 200:
 		it = Gear.roll_drop(d, "boss", 0.0, 150.0, 100 + tries)
 		tries += 1
-	var r4: bool = not it.is_empty() and it.frame == "SNIPER" and Gear.equip(d, it.id) and Gear.loadout(d)[0].frame == "SNIPER" and int(it.power) >= 120
+	var r4: bool = not it.is_empty() and it.frame == "SNIPER" and Gear.is_sealed(it) and not Gear.equip(d, it.id) and not Gear.decrypt(d, it.id).is_empty() and Gear.equip(d, it.id) and Gear.loadout(d)[0].frame == "SNIPER" and int(it.power) >= 120
 	print("a sniper drop worn fires as a sniper: ", r4, " ", it.get("name", "?"), " after ", tries, " rolls")
 	ok = ok and r4
 	Gear.unequip(d, "primary")

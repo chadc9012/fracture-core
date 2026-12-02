@@ -71,7 +71,8 @@ func _rules() -> void:
 		var want: float = {"enemy": 0.18, "elite": 0.4, "boss": 1.0}[src]
 		var rate := float(drops.size()) / N
 		ok(absf(rate - want) < 0.025, "%s: drops %.1f%% of kills (rule %d%%)" % [src, rate * 100.0, int(want * 100.0)])
-		ok(d.items.size() == n0 + drops.size(), "%s: every drop lands in the bag (%d)" % [src, drops.size()])
+		ok(d.items.size() == n0 and d.engrams.size() == drops.size() and drops.all(func(x: Dictionary) -> bool: return Gear.is_sealed(x)),
+			"%s: every drop arrives as a sealed engram (%d)" % [src, drops.size()])
 		var ids := {}
 		var armour := 0
 		var boss_guns := 0
@@ -119,7 +120,7 @@ func _rules() -> void:
 		if it.slot == "primary":
 			gun = it
 			break
-	ok(not gun.is_empty() and Gear.equip(d3, gun.id), "a dropped primary equips")
+	ok(not gun.is_empty() and not Gear.decrypt(d3, gun.id).is_empty() and Gear.equip(d3, gun.id), "a dropped primary, decrypted, equips")
 	ok(Gear.operator_power(d3) > p0 and Gear.loadout(d3)[0].name == gun.get("name", ""), "it raises power (%d → %d) and is the first gun" % [int(p0), int(Gear.operator_power(d3))])
 
 # ---------------------------------------------------------------------------------------------- 2. live on the street
@@ -181,7 +182,7 @@ func _live() -> void:
 	var worn := Gear.operator_power(Gear.fresh())
 	var at_level := Gear.operator_power(Gear.fresh(), 20)
 	var mean := 0.0
-	var dropped: Array = (st.gear.items + st.gear.postmaster).filter(func(it: Dictionary) -> bool: return String(it.id).begins_with("drop-"))
+	var dropped: Array = (st.gear.items + st.gear.postmaster + st.gear.get("engrams", [])).filter(func(it: Dictionary) -> bool: return String(it.id).begins_with("drop-"))
 	for it in dropped:
 		mean += float(it.power)
 	mean /= maxf(1.0, dropped.size())
@@ -197,9 +198,9 @@ func _live() -> void:
 		for l in labels:
 			text += String(l.text) + "\n"
 		for it in dropped.slice(0, 5):
-			if text.contains(String(it.name)):
+			if text.contains(String(it.name)) or (Gear.is_sealed(it) and text.contains(Gear.engram_name(it).to_upper())):     # an engram until decrypted
 				listed += 1
-	ok(inv != null and listed > 0, "the inventory shows the drops (%d of the first 5 named on its page)" % listed)
+	ok(inv != null and listed > 0, "the inventory shows the drops (%d of the first 5 on its page, as engrams)" % listed)
 	if inv:
 		st.close_inventory()
 	# a kill resupplies the guns (half a magazine to the reserve)

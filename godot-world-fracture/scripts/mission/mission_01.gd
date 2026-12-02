@@ -1773,7 +1773,7 @@ func _mission_complete() -> void:
 		var it := Gear.roll_drop(gear, "boss", 0.0, Gear.operator_power(gear, int(profile.level)), int(Time.get_unix_time_from_system()))
 		if not it.is_empty():
 			Gear.save(gear)
-			drop_line = "\nThe anchor dropped: %s (%d power)" % [it.name, int(it.power)]
+			drop_line = "\nThe anchor dropped: %s" % Gear.drop_text(it)
 	(_complete.get_child(0).get_child(1) as Label).text = "+%d XP    +%d Nex%s%s" % [rw.xp, rw.nex, "\nMara got out with you." if story.rescued else "", drop_line]
 	_complete.visible = true
 	_release_mouse()

@@ -761,7 +761,7 @@ func _decrypt(rarity: String) -> void:
 		_toast("%s ENGRAM" % rarity.to_upper())
 		return
 	Gear.save(gear)
-	_toast("%s ENGRAM · %s (◆ %d)" % [rarity.to_upper(), String(it.name), int(it.power)])
+	_toast("%s · decrypt it in INVENTORY" % Gear.drop_text(it).to_upper())
 
 ## engrams spin, drift to you inside 6 m and are picked up inside 1.6 m
 func _pick_engrams(dt: float, op: Node3D) -> void:
@@ -1014,7 +1014,7 @@ func finish(base_nex := 150) -> Array:
 		# the chest (first) always opens on something; rotation and side drops roll their pool
 		var it := Gear.roll_drop(gear, String(drops[i]), 0.0 if (i == 0 or i >= drops.size() - eg.size()) else _rng.randf(), power, _rng.randi())
 		if not it.is_empty():
-			got.append("%s (%d)" % [String(it.name), int(it.power)])
+			got.append(Gear.drop_text(it))
 	if not got.is_empty():
 		Gear.save(gear)
 	lines.append("FEE +%d Nex · +%d XP" % [nex, xp])

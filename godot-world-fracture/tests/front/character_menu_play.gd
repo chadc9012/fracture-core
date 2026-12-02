@@ -11,7 +11,7 @@ const Player := preload("res://scripts/player/operator_player.gd")
 const Gunplay := preload("res://scripts/combat/gunplay.gd")
 const Controls := preload("res://scripts/player/touch_controls.gd")
 const Menu := preload("res://scripts/front/character_menu.gd")
-const FILES := ["user://inventory.json", "user://profile.json", "user://character.json"]
+const FILES := ["user://inventory.json", "user://profile.json", "user://character.json", "user://subclass.json", "user://grenades.json"]
 
 var ok := true
 var gear: Dictionary = {}       # a view's own copy, as street_slice / arrival_view hold it
@@ -28,7 +28,9 @@ func _ready() -> void:
 	var g := Gear.fresh()
 	var n := 0
 	while Gear.in_slot(g, "primary").size() < 2 and n < 400:
-		Gear.roll_drop(g, "elite", randf(), 120.0, n)
+		var dropped := Gear.roll_drop(g, "elite", randf(), 120.0, n)
+		if not dropped.is_empty() and dropped.slot == "primary":
+			Gear.decrypt(g, String(dropped.id))     # drops arrive as engrams; the rest stay sealed for the ENGRAMS check
 		n += 1
 	Gear.save(g)
 	Store.save_look(Store.clean({ "frame": "nyx", "body": "female", "face": "f-nyx" }, true))
@@ -149,6 +151,58 @@ func _ready() -> void:
 		for i in 4:
 			await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png("%s_inventory.png" % OS.get_environment("OUT"))
+	# ENGRAMS: a sealed drop decrypted from its card, with the reveal
+	if Gear.sealed(m.gear).is_empty():
+		Gear.roll_drop(m.gear, "boss", 0.0, 140.0, 777)
+		m._gear_saved()
+	var eng: Dictionary = Gear.sealed(m.gear)[0]
+	m.show_tab("INVENTORY")
+	await get_tree().process_frame
+	check("INVENTORY shows the engram as its rarity (%s)" % Gear.engram_name(eng), m._list.find_child("Engram_" + String(eng.id), true, false) != null)
+	(m._list.find_child("Engram_" + String(eng.id), true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	var opened: Dictionary = Gear.find_any(Gear.load_save(), String(eng.id))
+	check("tapping it decrypts it into the bag or the Postmaster (%s)" % opened.get("where", "?"), not opened.is_empty() and not Gear.is_sealed(opened.item) and String(opened.where) in ["bag", "postmaster"])
+	check("the reveal plays", m.get_node_or_null("Reveal") != null)
+	await get_tree().create_timer(1.6, true, false, true).timeout
+	check("and shows the piece's name", String((m.get_node("Reveal").find_child("Name", true, false) as Label).text) == String(opened.item.name).to_upper())
+	if OS.has_environment("OUT"):
+		get_viewport().get_texture().get_image().save_png("%s_reveal.png" % OS.get_environment("OUT"))
+	m.close_reveal()
+	# armour stats on CHARACTER, and on an armour piece's card
+	m.show_tab("CHARACTER")
+	await get_tree().process_frame
+	check("CHARACTER shows the six armour stats with tiers", m._list.find_child("ArmourStats", true, false) != null and m._list.find_child("ArmourStats", true, false).get_child_count() == 6)
+	m.inspect_id = String(m.gear.equipped.chest)
+	m._refresh()
+	var stat_head := false
+	for l in m._picker.find_children("*", "Label", true, false):
+		if String((l as Label).text).begins_with("STATS · TOTAL"):
+			stat_head = true
+	check("an armour piece's card shows its stats", stat_head)
+	if OS.has_environment("OUT"):
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s_armour.png" % OS.get_environment("OUT"))
+	m.inspect_id = ""
+	# SUBCLASS: Arc, the Bulwark, Arc Chain
+	m._refresh()
+	(m._list.find_child("SubclassRow", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	check("SUBCLASS opens its sheet with the three lights", m.subclassing and m._picker.find_child("Light_arc", true, false) != null)
+	(m._picker.find_child("Light_arc", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	(m._picker.find_child("Class_bulwark", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	(m._picker.find_child("Grenade_arc-chain", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	check("the pick is saved (%s)" % str(preload("res://scripts/combat/subclass.gd").load_choice("nyx")),
+		preload("res://scripts/combat/subclass.gd").load_choice("nyx") == { "id": "arc", "class_ability": "bulwark" })
+	if OS.has_environment("OUT"):
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s_subclass.png" % OS.get_environment("OUT"))
+	m.subclassing = false
 	m.show_tab("CHARACTER")
 	# a new hair and a pair of glasses
 	var hairs: Array = Catalog.hair_for("female").map(func(h: Dictionary) -> String: return String(h.id))
@@ -188,7 +242,11 @@ func _ready() -> void:
 	check("the view's own gear copy was refreshed in place", String(gear.equipped.get("primary", "")) == other)
 	check("the gun in hand is the new one (%s)" % gp.gun().label, String(gp.gun().label) == name_of)
 	check("with its Backup Mag (%d rounds, %d without)" % [gp.gun().mag_max(), int(gp.gun().def().mag)], gp.gun().mag_max() > int(gp.gun().def().mag) and gp.gun().mod == "backup_mag")
-	check("and the chest's Dampener in the feats", is_equal_approx(float(gp.feats.get("taken", 1.0)), 0.9))
+	check("and the chest's Dampener in the feats", is_equal_approx(float(gp.feats.get("taken", 1.0)), 0.9 * (1.0 - 0.012 * Gear.stat_tiers(Gear.load_save()).resilience)))
+	var kit_ids: Array = gp.close.abilities.kit().map(func(a: Dictionary) -> String: return String(a.id))
+	check("the abilities run the new subclass (%s)" % str(kit_ids), kit_ids == ["bulwark", "arc_surge", "resonance"])
+	check("and throw its grenade (%s)" % gp.grenades.pouch.kind, String(gp.grenades.pouch.kind) == "arc-chain")
+	check("Mobility sets the body's speed (%.3f)" % op.speed_mult, is_equal_approx(op.speed_mult, float(gp.feats.get("speed", 1.0))))
 	check("the look save holds the new hair", String(Store.load_look().hair) == new_hair)
 	check("the body in the view wears it", String(op.rig.look.hair) == new_hair)
 	if glasses != "":

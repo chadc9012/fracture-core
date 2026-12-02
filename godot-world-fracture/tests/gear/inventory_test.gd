@@ -91,7 +91,7 @@ func _init() -> void:
 	check("Resilience adds 15 hull to the armour's", is_equal_approx(float(Gear.armour_mods(g2).get("hull_add", 0.0)), 15.0) and Gear.hull_bonus(g2) >= 15.0)
 	var feats := { "shield_delay": 1.0 }
 	Gear.apply_mods(feats, g2)
-	check("the dampener makes the feats take 10%% less (%s)" % str(feats), is_equal_approx(float(feats.get("taken", 1.0)), 0.9))
+	check("the dampener makes the feats take 10%% less (%s)" % str(feats), is_equal_approx(float(feats.get("taken", 1.0)), 0.9 * (1.0 - 0.012 * Gear.stat_tiers(g2).resilience)))
 	check("the loadout carries the gun's mod", Gear.loadout(g2)[0].mod == "backup_mag")
 	var gun := preload("res://scripts/combat/weapons.gd").Gun.new("AUTO")
 	gun.mag_bonus = 1.3
@@ -114,5 +114,38 @@ func _init() -> void:
 	check("not without the Nex", Gear.pull_collection(g3, pf, String(keys[0])) != "")
 	var c2 := Gear.clean(JSON.parse_string(JSON.stringify(g3)))
 	check("the save keeps mods and Collections", c2.mods.size() == 1 and c2.collected.size() == g3.collected.size())
+	# armour stats (owner, Dec 1: "make more like destiny")
+	var g4 := Gear.fresh()
+	var helm := _piece(g4, "helmet", 120)
+	var r1 := Gear.piece_stats(helm)
+	check("an armour piece rolls six stats (%s)" % str(r1), r1.size() == 6)
+	check("the same piece always rolls the same", Gear.piece_stats(helm) == r1)
+	var tot := 0
+	var in_range := true
+	for k in r1:
+		tot += int(r1[k])
+		in_range = in_range and int(r1[k]) >= 2 and int(r1[k]) <= 30
+	check("each stat 2..30, the total in the legendary band (%d)" % tot, in_range and tot >= 52 and tot <= 64)
+	var bands_ok := true
+	for i in 200:
+		var t := Gear.piece_total({ "id": "x%d" % i, "slot": "legs", "rarity": "exotic" })
+		bands_ok = bands_ok and t >= 58 and t <= 68
+	check("200 exotic rolls stay in their band", bands_ok)
+	check("weapons have no armour stats", Gear.piece_stats({ "id": "w", "slot": "primary" }).is_empty())
+	helm.stats = { "mobility": 30, "resilience": 30, "recovery": 30, "discipline": 30, "intellect": 30, "strength": 30 }
+	Gear.equip(g4, String(helm.id))
+	var tot4 := Gear.stat_totals(g4)
+	check("worn pieces add up, capped at 100 (%s)" % str(tot4), int(tot4.mobility) >= 30 and int(tot4.mobility) <= 100)
+	check("tier is every 10", Gear.stat_tier(47) == 4 and Gear.stat_tier(100) == 10 and Gear.stat_tier(250) == 10)
+	var f4 := {}
+	Gear.apply_stats(f4, g4)
+	var t4 := Gear.stat_tiers(g4)
+	check("Intellect charges the super (%s)" % str(f4.super), is_equal_approx(float(f4.super), 1.0 + 0.04 * t4.intellect) and float(f4.super) > 1.0)
+	check("Resilience takes less damage", float(f4.taken) < 1.0)
+	check("Mobility runs faster", float(f4.speed) > 1.0)
+	var f5 := {}
+	Gear.apply_mods(f5, g4)
+	check("apply_mods carries the stats too", is_equal_approx(float(f5.get("grenade_rate", 1.0)), float(f4.grenade_rate)))
+	check("Resilience adds hull", Gear.stat_hull(g4) > 0.0)
 	print("Inventory test: ", ok)
 	quit(0 if ok else 1)

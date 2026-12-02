@@ -518,7 +518,7 @@ func _turn_in(id: String) -> void:
 	var v: VBoxContainer = p.get_meta("box")
 	v.add_child(_title("BOUNTY COMPLETE", String(Bounties.row(id).label).to_upper(), GOLD))
 	var l := Label.new()
-	l.text = "+%d Nex  ·  +%d XP%s" % [int(res.nex), int(res.xp), ("\nLEGENDARY ENGRAM  ·  %s (◆ %d)" % [String(it.name), int(it.power)]) if not it.is_empty() else ""]
+	l.text = "+%d Nex  ·  +%d XP%s" % [int(res.nex), int(res.xp), ("\n%s  ·  decrypt it in your inventory" % Gear.drop_text(it).to_upper()) if not it.is_empty() else ""]
 	l.add_theme_font_size_override("font_size", 15)
 	l.add_theme_color_override("font_color", INK)
 	v.add_child(l)

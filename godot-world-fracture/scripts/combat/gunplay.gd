@@ -200,6 +200,17 @@ func reload_gear() -> void:
 	Gear.apply_mods(f, Gear.load_save())
 	feats.clear()
 	feats.merge(f)
+	if player and "speed_mult" in player:
+		player.speed_mult = float(feats.get("speed", 1.0))     # Mobility (gear_store.gd apply_stats)
+	# the subclass sheet may have changed the light: the kit and the grenade family again
+	if close and close.get("abilities"):
+		close.abilities.refresh_kit()
+	if grenades and grenades.persist:
+		var cls := String(close.cls) if close else "goliath"
+		var Sub := preload("res://scripts/combat/subclass.gd")
+		var fr := Sub.grenade_frame(Sub.load_choice(cls))
+		if fr != grenades.frame or Grenades.load_choice(fr) != String(grenades.pouch.get("kind", "")):
+			grenades.set_frame(fr)
 	if _from_gear:
 		var G := preload("res://scripts/gear/gear_store.gd")
 		set_loadout(G.loadout(G.load_save()))

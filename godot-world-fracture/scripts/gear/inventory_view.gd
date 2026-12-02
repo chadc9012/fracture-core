@@ -120,6 +120,21 @@ func refresh() -> void:
 			changed.emit()
 			refresh())
 		_bag.add_child(b)
+	# the drops still sealed (gear_store.gd engrams): decrypted in the character menu's INVENTORY
+	var counts := {}
+	for it in Gear.sealed(gear):
+		var n := Gear.engram_name(it).to_upper()
+		counts[n] = int(counts.get(n, 0)) + 1
+	if not counts.is_empty():
+		var l := Label.new()
+		var parts: Array = []
+		for n in counts:
+			parts.append("%d × %s" % [counts[n], n])
+		l.text = "ENGRAMS TO DECRYPT (character menu → INVENTORY)\n" + "\n".join(parts)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.add_theme_font_size_override("font_size", 13)
+		l.modulate = Color(0.78, 0.6, 1.0)
+		_bag.add_child(l)
 
 func _pick_transmog(index: int) -> void:
 	var sets: Array = Gear.data().get("armorSets", [])
