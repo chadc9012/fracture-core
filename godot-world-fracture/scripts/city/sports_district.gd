@@ -78,67 +78,199 @@ func _ready() -> void:
 
 func show_view(i: int) -> void:
 	_view = posmod(i, _views.size())
+	if _we:
+		_we.environment = _envs["arena" if _view <= 2 else ("courts" if _view <= 4 else "gym")]
 	cam.position = _views[_view][1]
 	cam.look_at(_views[_view][2])
 	_title.text = "SPORTS DISTRICT · " + String(_views[_view][0])
 
+# --------------------------------------------------------------------------------------------- light and grade
+## one environment per place, swapped with the view (one world holds all three): the arena graded like an NBA 2K
+## broadcast (black beyond the lights, a dim neutral ambient so the floor carries the picture, clean contrast, a little
+## bloom off the rig); the street courts NBA Street's night (deep blue sky, a cool ambient, warm floods in a light haze,
+## punchy colour); the gym keeps the district's old look
+var _we: WorldEnvironment
+var _envs := {}
+func _environment() -> void:
+	var fp := Data.forward_plus()
+	var arena := Environment.new()
+	arena.background_mode = Environment.BG_COLOR
+	arena.background_color = Color(0.008, 0.01, 0.016)
+	arena.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	arena.ambient_light_color = Color(0.5, 0.52, 0.58)
+	arena.ambient_light_energy = 0.45
+	arena.reflected_light_source = Environment.REFLECTION_SOURCE_BG
+	arena.tonemap_mode = Environment.TONE_MAPPER_ACES
+	arena.tonemap_exposure = 0.95
+	arena.tonemap_white = 6.0
+	arena.ssr_enabled = fp
+	arena.ssr_max_steps = 96
+	arena.ssr_fade_in = 0.1
+	arena.ssr_fade_out = 1.5
+	arena.ssr_depth_tolerance = 0.3
+	arena.ssao_enabled = fp
+	arena.ssao_intensity = 1.4
+	arena.glow_enabled = true
+	arena.glow_intensity = 0.55
+	arena.glow_bloom = 0.04
+	arena.glow_hdr_threshold = 1.25
+	arena.adjustment_enabled = true
+	arena.adjustment_contrast = 1.1
+	arena.adjustment_saturation = 1.12
+	arena.adjustment_brightness = 1.0
+	_envs["arena"] = arena
+	var sky := ProceduralSkyMaterial.new()
+	sky.sky_top_color = Color(0.01, 0.02, 0.07)
+	sky.sky_horizon_color = Color(0.09, 0.08, 0.2)
+	sky.ground_bottom_color = Color(0.01, 0.01, 0.02)
+	sky.ground_horizon_color = Color(0.1, 0.07, 0.16)
+	sky.sun_angle_max = 0.0
+	var sk := Sky.new()
+	sk.sky_material = sky
+	var courts := Environment.new()
+	courts.background_mode = Environment.BG_SKY
+	courts.sky = sk
+	courts.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	courts.ambient_light_color = Color(0.42, 0.5, 0.75)
+	courts.ambient_light_energy = 0.7
+	courts.tonemap_mode = Environment.TONE_MAPPER_ACES
+	courts.tonemap_exposure = 1.15
+	courts.ssao_enabled = fp
+	courts.glow_enabled = true
+	courts.glow_intensity = 0.9
+	courts.glow_bloom = 0.1
+	courts.glow_hdr_threshold = 1.0
+	courts.fog_enabled = true
+	courts.fog_light_color = Color(0.35, 0.3, 0.42)
+	courts.fog_density = 0.0035
+	courts.fog_sky_affect = 0.15
+	courts.adjustment_enabled = true
+	courts.adjustment_contrast = 1.16
+	courts.adjustment_saturation = 1.25
+	_envs["courts"] = courts
+	var gym := Environment.new()
+	var gsky := ProceduralSkyMaterial.new()
+	gsky.sky_top_color = Color(0.008, 0.01, 0.035)
+	gsky.sky_horizon_color = Color(0.05, 0.03, 0.11)
+	var gs := Sky.new()
+	gs.sky_material = gsky
+	gym.background_mode = Environment.BG_SKY
+	gym.sky = gs
+	gym.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	gym.ambient_light_color = Color(0.55, 0.42, 0.5)
+	gym.ambient_light_energy = 1.25
+	gym.tonemap_mode = Environment.TONE_MAPPER_AGX
+	gym.tonemap_exposure = 1.2
+	gym.ssr_enabled = fp
+	gym.ssao_enabled = fp
+	gym.glow_enabled = true
+	gym.glow_intensity = 1.0
+	gym.glow_bloom = 0.15
+	gym.glow_hdr_threshold = 0.95
+	_envs["gym"] = gym
+	_we = WorldEnvironment.new()
+	_we.environment = arena
+	world.add_child(_we)
+	var moon := DirectionalLight3D.new()
+	moon.rotation_degrees = Vector3(-38, -140, 0)
+	moon.light_energy = 0.2
+	moon.light_color = Color(0.6, 0.7, 1.0)
+	moon.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
+	world.add_child(moon)
+
 # --------------------------------------------------------------------------------------------- shared pieces
-## a basketball court surface with its lines, centred at `at`, 28 x 15 m; `wood` for the arena's maple, else painted asphalt
-func _court(at: Vector3, wood: bool, key: Color, field: Color) -> void:
+## a basketball court surface with its lines, centred at `at`; the plane is `size` (the playing area is 28 x 15 in its
+## middle). `wood` is the arena's maple as NBA 2K draws it: clear-coated and glossy, the keys and the apron stained in the
+## home colour with the grain showing through, crisp lines. Else NBA Street's asphalt: the court paint faded and chipped,
+## lines broken, cracks, oil stains and patches (owner, Dec 1: "look like NBA streets and 2k")
+func _court(at: Vector3, wood: bool, key: Color, field: Color, size := Vector2(32, 18)) -> void:
 	var m := _shader("""
 shader_type spatial;
 uniform bool wood = true;
 uniform vec3 key_col : source_color = vec3(0.0, 0.5, 0.7);
 uniform vec3 field : source_color = vec3(0.2, 0.4, 0.3);
+uniform vec2 size = vec2(32.0, 18.0);
 uniform sampler2D surf : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D surf_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool has_surf = false;
 float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float line(float d, float w) { return 1.0 - smoothstep(w * 0.5, w * 0.5 + 0.02, abs(d)); }
+float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+float fbm(vec2 p) { return n(p) * 0.5 + n(p * 2.03) * 0.25 + n(p * 4.1) * 0.125 + n(p * 8.3) * 0.0625; }
+float line(float d, float w) { return 1.0 - smoothstep(w * 0.5, w * 0.5 + 0.015, abs(d)); }
 void fragment() {
-	// court space in metres: x along the length (-16..16), z across (-9..9); the playing area is 28 x 15
-	vec2 p = vec2((UV.x - 0.5) * 32.0, (UV.y - 0.5) * 18.0);
-	vec3 base;
-	vec3 tex = has_surf ? texture(surf, p * (wood ? 0.42 : 0.3)).rgb : vec3(0.5);
-	if (wood && has_surf) {
-		base = tex * vec3(1.25, 1.05, 0.82);
-	} else if (wood) {
-		float plank = floor(p.y / 0.07);
-		float seg = floor((p.x + h(vec2(plank, 1.0)) * 3.0) / 2.4);
-		float grain = sin(p.x * 30.0 + h(vec2(plank, seg)) * 10.0) * 0.5 + 0.5;
-		base = mix(vec3(0.78, 0.55, 0.32), vec3(0.88, 0.67, 0.42), h(vec2(plank, seg)) * 0.6 + grain * 0.15);
-		base *= 1.0 - 0.25 * step(0.97, fract(p.y / 0.07));
-	} else {
-		base = field * (has_surf ? 0.65 + 0.8 * dot(tex, vec3(0.33)) : 0.85 + 0.15 * h(floor(p * 40.0)));
-	}
+	// court space in metres: x along the length, z across; the playing area is 28 x 15 round the middle
+	vec2 p = vec2((UV.x - 0.5) * size.x, (UV.y - 0.5) * size.y);
 	vec2 a = abs(p);
 	bool inside = a.x < 14.0 && a.y < 7.5;
-	if (!inside) base = wood ? base * 0.55 + vec3(0.02, 0.05, 0.08) : field * 0.6;
-	// the key (paint) and the centre circle
-	float in_key = step(a.x, 14.0) * step(14.0 - 5.8, a.x) * step(a.y, 2.45);
-	base = mix(base, key_col, in_key * (wood ? 0.85 : 1.0));
 	float l = 0.0;
-	float w = 0.05;
-	l = max(l, line(a.x - 14.0, w) * step(a.y, 7.5));
-	l = max(l, line(a.y - 7.5, w) * step(a.x, 14.0));
+	float w = 0.055;
+	l = max(l, line(a.x - 14.0, w) * step(a.y, 7.5 + w));
+	l = max(l, line(a.y - 7.5, w) * step(a.x, 14.0 + w));
 	l = max(l, line(p.x, w) * step(a.y, 7.5));
 	l = max(l, line(length(p) - 1.8, w));
-	// the key's edges and free-throw circle
+	l = max(l, line(length(p) - 0.6, w));
 	l = max(l, line(a.y - 2.45, w) * step(14.0 - 5.8, a.x) * step(a.x, 14.0));
 	l = max(l, line(a.x - (14.0 - 5.8), w) * step(a.y, 2.45));
 	l = max(l, line(length(vec2(a.x - (14.0 - 5.8), p.y)) - 1.8, w) * step(a.x, 14.0 - 5.8));
-	// three-point line: arc of 6.75 m round the basket (1.575 m in from the baseline), straight near the corners
 	vec2 hoop = vec2(14.0 - 1.575, 0.0);
 	float arc = line(length(vec2(a.x - hoop.x, p.y)) - 6.75, w) * step(a.x, hoop.x + 0.01) * step(a.y, 6.6);
 	float corner = line(a.y - 6.6, w) * step(hoop.x, a.x) * step(a.x, 14.0);
 	l = max(l, max(arc, corner));
-	base = mix(base, vec3(0.97), l);
-	ALBEDO = base;
-	ROUGHNESS = wood ? 0.25 : 0.85;
-	if (has_surf) { NORMAL_MAP = texture(surf_n, p * (wood ? 0.42 : 0.3)).xyz; NORMAL_MAP_DEPTH = wood ? 0.5 : 1.0; }
-	SPECULAR = wood ? 0.6 : 0.3;
+	// the restricted-area arc under each rim
+	l = max(l, line(length(vec2(a.x - hoop.x, p.y)) - 1.25, w) * step(a.x, hoop.x));
+	float in_key = step(a.x, 14.0) * step(14.0 - 5.8, a.x) * step(a.y, 2.45);
+	float in_centre = step(length(p), 1.8);
+	vec3 base;
+	if (wood) {
+		vec3 tex = has_surf ? texture(surf, p * 0.42).rgb : vec3(0.55, 0.4, 0.25);
+		float lum = dot(tex, vec3(0.333));
+		// honey maple: the boards' own tone, warmed, a little board-to-board variation
+		float board = h(vec2(floor(p.y / 0.057), floor((p.x + h(vec2(floor(p.y / 0.057), 2.0)) * 4.0) / 2.2)));
+		base = tex * vec3(1.32, 1.08, 0.78) * (0.92 + 0.16 * board);
+		// the keys, the centre circle and the apron stained in the team colour: the grain still shows
+		vec3 stain = key_col * (0.55 + 0.9 * lum);
+		base = mix(base, stain, max(in_key, in_centre * 0.85) * 0.82);
+		if (!inside) base = mix(base * 0.7, key_col * (0.3 + 0.5 * lum), 0.78);
+		base = mix(base, vec3(0.98, 0.98, 0.97), l);
+		ALBEDO = base;
+		// the clear coat: a mirror-ish gloss, a touch rougher where the boards' grain is deep
+		ROUGHNESS = mix(0.09, 0.2, 1.0 - lum) * (1.0 - 0.4 * l);
+		SPECULAR = 0.6;
+		CLEARCOAT = 1.0;
+		CLEARCOAT_ROUGHNESS = 0.04;
+		if (has_surf) { NORMAL_MAP = texture(surf_n, p * 0.42).xyz; NORMAL_MAP_DEPTH = 0.35; }
+	} else {
+		vec3 tex = has_surf ? texture(surf, p * 0.3).rgb : vec3(0.35);
+		float lum = dot(tex, vec3(0.333));
+		vec3 bare = tex * vec3(0.95, 0.95, 1.0) * 0.85;
+		// wear: where feet go most (the keys, under the rims, the middle) the paint is gone to the asphalt
+		float traffic = max(in_key * 0.7, exp(-length(vec2(a.x - 12.0, p.y)) * 0.25) * 0.9) + exp(-length(p) * 0.35) * 0.3;
+		float wear = smoothstep(0.35, 0.75, fbm(p * 0.9) + traffic * 0.45);
+		vec3 paint = field * (0.55 + 0.7 * lum);
+		vec3 keyp = key_col * (0.5 + 0.8 * lum);
+		base = inside ? mix(paint, keyp, in_key) : bare;
+		base = mix(base, bare, wear * 0.85);
+		// sun-bleached: the paint's colour washed toward grey in big soft patches
+		base = mix(base, vec3(dot(base, vec3(0.33))) * 1.1, smoothstep(0.45, 0.8, fbm(p * 0.25 + 7.0)) * 0.45);
+		// cracks: thin dark seams along a coarse noise's contours, and a tar-sealed one or two
+		float cn = fbm(p * 0.32 + 13.0);
+		float crack = 1.0 - smoothstep(0.0015, 0.006, abs(cn - 0.5));
+		crack *= step(0.6, n(p * 0.5 + 3.3));
+		base = mix(base, vec3(0.03), crack * 0.9);
+		// oil and gum stains, dark blotches
+		float stain = smoothstep(0.8, 0.9, n(p * 3.1 + 21.0)) * smoothstep(0.5, 0.7, n(p * 0.4 + 5.0)) * 0.6;
+		base *= 1.0 - stain * 0.55;
+		// the lines: chipped and broken where worn
+		float chip = (0.55 + 0.45 * step(0.3, n(p * 2.2))) * (1.0 - wear * 0.6) * step(0.12, n(p * 9.0));
+		base = mix(base, vec3(0.92, 0.92, 0.88) * (0.8 + 0.2 * lum), l * chip);
+		ALBEDO = base;
+		ROUGHNESS = 0.82 + 0.15 * wear - 0.3 * stain;
+		SPECULAR = 0.35;
+		if (has_surf) { NORMAL_MAP = texture(surf_n, p * 0.3).xyz; NORMAL_MAP_DEPTH = 1.1; }
+	}
 }
-""", {"wood": wood, "key_col": key, "field": field})
+""", {"wood": wood, "key_col": key, "field": field, "size": size})
 	var set := "wood_floor" if wood else "asphalt_02"
 	if Materials.has(set):
 		m.set_shader_parameter("surf", load("res://textures/pbr/%s_diff.jpg" % set))
@@ -146,7 +278,7 @@ void fragment() {
 		m.set_shader_parameter("has_surf", true)
 	var fl := MeshInstance3D.new()
 	var pm := PlaneMesh.new()
-	pm.size = Vector2(32, 18)
+	pm.size = size
 	fl.mesh = pm
 	fl.material_override = m
 	fl.position = at + Vector3(0, 0.01, 0)
@@ -364,9 +496,8 @@ func _process(delta: float) -> void:
 # --------------------------------------------------------------------------------------------- the arena
 func _arena() -> void:
 	var o := ARENA
-	_court(o, true, Color(0.0, 0.35, 0.55), Color(0.2, 0.2, 0.2))
-	# apron beyond the court, dark
-	_box(Vector3(44, 0.02, 28), o + Vector3(0, -0.005, 0), flat(Color(0.06, 0.07, 0.09), 0.5))
+	# the floor to the stands' foot: the court, then the apron stained in the home colour (NBA 2K's look)
+	_court(o, true, Color(0.02, 0.26, 0.42), Color(0.2, 0.2, 0.2), Vector2(44, 28))
 	_hoop(o, 1.0, true)
 	_hoop(o, -1.0, true)
 	_label("VOLTAGE", o + Vector3(0, 0.03, 0), 0.0, HOME, 160, 0.012).rotation.x = -PI / 2
@@ -463,6 +594,9 @@ void fragment() {
 		_label("TIDE  84", face * 1.002 + Vector3(0, -0.1, 0), yaw, AWAY, 120, 0.012, sb)
 		_label("Q4  2:31", face * 1.002 + Vector3(0, -1.3, 0), yaw, Color(1.0, 0.9, 0.5), 90, 0.012, sb)
 	_box(Vector3(9.4, 0.5, 6.4), Vector3(0, -2.8, 0), ribbon, sb)
+	# it hangs in the key light's path: no shadow wedge across centre court
+	for c in sb.find_children("*", "GeometryInstance3D", true, false):
+		(c as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_wheels.append(sb)
 	# benches, the scorer's table, court-side seats
 	_box(Vector3(9, 0.9, 0.8), o + Vector3(0, 0.45, 8.6), flat(Color(0.05, 0.05, 0.06), 0.4))
@@ -470,17 +604,46 @@ void fragment() {
 	for sx: float in [-1.0, 1.0]:
 		for k in 8:
 			_box(Vector3(0.5, 0.45, 0.5), o + Vector3(sx * (6.5 + k * 0.6), 0.23, 8.9), flat(HOME if sx < 0 else AWAY, 0.5))
-	# light: bright, even arena light from above, cool fill
-	var key := DirectionalLight3D.new()
-	key.rotation_degrees = Vector3(-80, 20, 0)
-	key.light_energy = 0.0   # the arena is lit by its own rig below; the moon from the base scene lights the outside
+	# light, the broadcast way (NBA 2K): the floor flooded bright and even by banks of downlights from the catwalk, one
+	# shadowing key so the players stand on their shadows, and the stands left to fall off darker behind them
+	for k in 5:
+		for z: float in [-5.0, 5.0]:
+			var dl := SpotLight3D.new()
+			dl.position = o + Vector3(-14.0 + k * 7.0, 22.0, z)
+			dl.rotation_degrees = Vector3(-90, 0, 0)
+			dl.light_color = Color(1.0, 0.98, 0.94)
+			dl.light_energy = 9.0
+			dl.spot_range = 32.0
+			dl.spot_angle = 34.0
+			dl.spot_attenuation = 0.9
+			world.add_child(dl)
+	var key := SpotLight3D.new()
+	key.position = o + Vector3(0, 26.0, 6.0)
+	key.look_at_from_position(key.position, o + Vector3(0, 0, 0.5))
+	key.light_color = Color(1.0, 0.97, 0.92)
+	key.light_energy = 6.0
+	key.spot_range = 40.0
+	key.spot_angle = 42.0
+	key.shadow_enabled = true
+	key.shadow_blur = 2.0
 	world.add_child(key)
-	for k in 6:
-		var px := -15.0 + k * 6.0
-		_light(o + Vector3(px, 18, -6), Color(1.0, 0.97, 0.92), 6.0, 30.0)
-		_light(o + Vector3(px, 18, 6), Color(1.0, 0.97, 0.92), 6.0, 30.0)
-	_light(o + Vector3(0, 10, 22), Color(0.6, 0.8, 1.0), 3.0, 26.0)
-	_light(o + Vector3(0, 10, -22), Color(0.6, 0.8, 1.0), 3.0, 26.0)
+	# the stands: a low cool wash, so the crowd reads but sits below the floor
+	for zz: float in [-20.0, 20.0]:
+		_light(o + Vector3(0, 12, zz), Color(0.55, 0.7, 1.0), 2.2, 22.0)
+	for xx: float in [-27.0, 27.0]:
+		_light(o + Vector3(xx, 12, 0), Color(0.55, 0.7, 1.0), 1.6, 20.0)
+	# the floor's reflections: a box-projected probe over the bowl (the scoreboard, the rig and the stands in the clear
+	# coat on every renderer; Forward+ adds the players with screen-space reflections)
+	var probe := ReflectionProbe.new()
+	probe.size = Vector3(60, 30, 46)
+	probe.position = o + Vector3(0, 13, 0)
+	probe.origin_offset = Vector3(0, -11.5, 0)
+	probe.box_projection = true
+	probe.interior = true
+	probe.update_mode = ReflectionProbe.UPDATE_ONCE
+	probe.intensity = 1.0
+	probe.max_distance = 80.0
+	world.add_child(probe)
 	_players(o, Color(0.95, 0.95, 0.97), AWAY, 3)
 	var ref_r := RandomNumberGenerator.new()
 	ref_r.seed = 4
@@ -540,23 +703,62 @@ void fragment() {
 		for k in int(length / 3.0) + 1:
 			var t := -length * 0.5 + k * 3.0
 			_cyl(0.04, 4.1, pos + (Vector3(t, 0, 0) if along_x else Vector3(0, 0, t)), post, null, -1.0, 6)
-	# a mural wall on the north side
+	# NBA Street's wall: red brick with big graffiti pieces — bubble shapes in two or three colours with a black outline, a
+	# white highlight and drips running down — and tags over the bare brick between them
 	var mural := _shader("""
 shader_type spatial;
-float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+uniform sampler2D brick : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D brick_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform bool along_z = false;
+uniform float seed = 0.0;
+varying vec3 wp;
+void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7)) + seed) * 43758.5453); }
 float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
 void fragment() {
-	vec2 p = UV * vec2(14.0, 3.0);
-	float a = n(p * 1.5) + 0.5 * n(p * 4.0);
-	vec3 c1 = vec3(1.0, 0.25, 0.55), c2 = vec3(0.1, 0.8, 1.0), c3 = vec3(1.0, 0.8, 0.15), c4 = vec3(0.45, 0.2, 0.9);
-	vec3 c = mix(mix(c1, c2, smoothstep(0.4, 0.6, a)), mix(c3, c4, smoothstep(0.6, 0.9, a)), smoothstep(0.5, 1.0, n(p * 0.7 + 3.0)));
-	float stroke = smoothstep(0.02, 0.0, abs(fract(a * 3.0) - 0.5) - 0.46);
-	ALBEDO = mix(c * 0.85, vec3(0.05), stroke);
-	ROUGHNESS = 0.9;
+	vec2 m = vec2(along_z ? wp.z : wp.x, wp.y);   // metres along and up the wall (world space: a box's UVs are an atlas)
+	vec3 br = texture(brick, m * 0.5).rgb;
+	// the pieces: one every ~9 m, each a blob of letters (stretched noise above a threshold) inside an ellipse
+	float cell = floor(m.x / 9.0);
+	vec2 c = vec2((cell + 0.5) * 9.0 + (h(vec2(cell, 1.0)) - 0.5) * 2.0, 2.4);
+	vec2 q = (m - c) / vec2(4.0, 1.7);
+	float env = 1.0 - smoothstep(0.75, 1.0, length(q));
+	float letters = n(vec2(m.x * 0.9, m.y * 0.55) + cell * 7.0) + 0.35 * n(m * 2.2 + cell);
+	float fill = step(0.62, letters * env + env * 0.25);
+	float edge = step(0.55, letters * env + env * 0.25) - fill;           // the outline band round the fill
+	vec3 ca = vec3(1.0, 0.25, 0.5), cb = vec3(0.1, 0.8, 1.0), cc = vec3(1.0, 0.78, 0.1), cd = vec3(0.5, 0.95, 0.3);
+	float pick = h(vec2(cell, 3.0));
+	vec3 col1 = pick < 0.25 ? ca : (pick < 0.5 ? cb : (pick < 0.75 ? cc : cd));
+	vec3 col2 = pick < 0.5 ? cc : ca;
+	vec3 piece = mix(col1, col2, smoothstep(0.2, 0.8, (m.y - c.y + 1.2) / 2.4 + 0.2 * n(m * 3.0)));
+	float hi = step(0.9, n(m * 5.0 + 4.0)) * fill;                        // white sparkle highlights
+	// drips under the fill: thin streaks a random length down
+	float col_x = floor(m.x * 14.0);
+	float drip = step(0.86, h(vec2(col_x, cell))) * step(m.y, c.y) * step(c.y - 0.4 - h(vec2(col_x, 9.0)) * 1.6, m.y)
+		* step(0.4, n(vec2(m.x * 0.9, (c.y - 0.3) * 0.55) + cell * 7.0) * 1.0);
+	// tags: thin scrawls low on the bare brick
+	float tag = (1.0 - smoothstep(0.0, 0.035, abs(n(vec2(m.x * 3.0, m.y * 6.0) + 50.0) - 0.5))) * step(m.y, 1.4) * step(0.5, n(m * 0.6 + 9.0));
+	vec3 albedo = br;
+	albedo = mix(albedo, vec3(0.02), max(edge, tag * 0.85));
+	albedo = mix(albedo, piece * (0.85 + 0.25 * dot(br, vec3(0.33))), fill);
+	albedo = mix(albedo, col1 * 0.8, drip * (1.0 - fill));
+	albedo = mix(albedo, vec3(0.97), hi * 0.8);
+	ALBEDO = albedo;
+	ROUGHNESS = mix(0.9, 0.55, fill);
+	NORMAL_MAP = texture(brick_n, m * 0.5).xyz;
+	NORMAL_MAP_DEPTH = mix(1.2, 0.5, fill);
 }
 """)
+	if Materials.has("red_brick_03"):
+		mural.set_shader_parameter("brick", load("res://textures/pbr/red_brick_03_diff.jpg"))
+		mural.set_shader_parameter("brick_n", load("res://textures/pbr/red_brick_03_nor.jpg"))
 	_box(Vector3(60, 5, 0.6), o + Vector3(0, 2.5, -27.5), mural)
+	# a second wall behind the west baseline, the pieces in another order
+	var mural2: ShaderMaterial = mural.duplicate()
+	mural2.set_shader_parameter("along_z", true)
+	mural2.set_shader_parameter("seed", 3.7)
+	_box(Vector3(0.6, 5, 40), o + Vector3(-36.5, 2.5, 0), mural2).rotation.y = 0.0
 	_label("SUNSET COURTS", o + Vector3(0, 6.0, -27.1), 0.0, Color(1.0, 0.6, 0.3), 220, 0.022)
 	# floodlights: tall poles with heads, real lights
 	var head := flat(Color(1.0, 0.97, 0.9), 0.3, 0.0, 7.0)
