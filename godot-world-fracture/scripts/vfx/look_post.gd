@@ -11,17 +11,20 @@ const Data := preload("res://scripts/data.gd")
 
 ## per scene: the grade's shadow and light tints, contrast, vignette and how hard the occlusion reads
 const PRESETS := {
-	"day": { "shadow": Color(0.9, 0.95, 1.08), "light": Color(1.06, 1.0, 0.92), "contrast": 1.12, "vignette": 0.2, "ao": 1.3 },
-	"night": { "shadow": Color(0.9, 0.86, 1.12), "light": Color(1.0, 1.02, 1.06), "contrast": 1.08, "vignette": 0.3, "ao": 1.3 },
-	"interior": { "shadow": Color(0.95, 0.95, 1.04), "light": Color(1.05, 1.0, 0.94), "contrast": 1.06, "vignette": 0.24, "ao": 1.2 },
+	# kept gentle (Dec 2): barely-there tints, a light S-curve, faint corners, softer shade
+	"day": { "shadow": Color(0.97, 0.99, 1.02), "light": Color(1.02, 1.0, 0.98), "contrast": 1.04, "vignette": 0.06, "ao": 0.7 },
+	"night": { "shadow": Color(0.98, 0.97, 1.02), "light": Color(1.0, 1.0, 1.01), "contrast": 1.03, "vignette": 0.08, "ao": 0.6 },
+	"interior": { "shadow": Color(0.98, 0.98, 1.01), "light": Color(1.02, 1.0, 0.98), "contrast": 1.03, "vignette": 0.06, "ao": 0.7 },
 }
 
 var preset := "day"
 var _mat: ShaderMaterial
 
 ## whether the pass runs at all on this device / tier
+## Off unless the player turns it on (Settings → "Street shading"; owner, Dec 2: it made the game slower, too dark at
+## the corners, grainy and off in colour). Never on the low tier.
 static func wanted() -> bool:
-	return Phone.tier() != "low"
+	return Phone.tier() != "low" and bool(load("res://scripts/front/settings_store.gd").get_value("street_shading"))
 
 func _ready() -> void:
 	if not wanted():

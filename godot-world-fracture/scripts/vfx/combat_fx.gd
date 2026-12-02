@@ -137,9 +137,10 @@ static func _curve(points: Array) -> Curve:
 		c.add_point(Vector2(pt[0], pt[1]))
 	return c
 
-## a light that flashes and dies away (not on the low tier: a phone pays per light)
+## a light that flashes and dies away: the high tier only (a phone pays per light, and automatic fire made one every
+## tenth of a second — Dec 2, "game got slower")
 static func flash(parent: Node, at: Vector3, col: Color, energy: float, rng: float, secs: float) -> void:
-	if Phone.tier() == "low":
+	if Phone.tier() != "high":
 		return
 	var l := OmniLight3D.new()
 	l.light_color = col
@@ -219,7 +220,6 @@ static func impact(parent: Node, at: Vector3, normal: Vector3, flesh := false, b
 	d.gravity = Vector3(0, -0.4, 0)
 	d.scale_amount_curve = _curve([[0.0, 0.5], [1.0, 2.0]])
 	d.color_ramp = _ramp([[0.0, Color(0.62, 0.58, 0.52, 0.55)], [1.0, Color(0.55, 0.52, 0.48, 0.0)]])
-	flash(parent, at + normal * 0.15, Color(1.0, 0.75, 0.45), 0.8, 1.6, 0.05)
 
 ## an explosion of `radius` metres at `at` (resting on the ground below it): the fireball, its smoke, a shock ring,
 ## embers and a big flash of light

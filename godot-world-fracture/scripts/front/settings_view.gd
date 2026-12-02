@@ -56,6 +56,11 @@ func _ready() -> void:
 	hd.button_pressed = bool(s.get("hd_textures", false))
 	hd.toggled.connect(func(on: bool): Store.set_value("hd_textures", on))
 	box.add_child(hd)
+	var shade := CheckButton.new()
+	shade.text = "Street shading (extra shade where things meet, a colour grade; slower)"
+	shade.button_pressed = bool(s.get("street_shading", false))
+	shade.toggled.connect(func(on: bool): Store.set_value("street_shading", on))
+	box.add_child(shade)
 	# screen orientation
 	box.add_child(_label("SCREEN"))
 	var orow := HBoxContainer.new()

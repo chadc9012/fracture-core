@@ -81,7 +81,7 @@ void fragment() {
 				float scene = -view_pos(suv, INV_PROJECTION_MATRIX).z;
 				float behind = -sp.z - scene;          // > 0: something stands in front of the sample point
 				float near = 1.0 - smoothstep(ao_range * 0.5, ao_range, abs(z0 - scene));
-				sum += step(0.04, behind) * near;
+				sum += smoothstep(0.03, 0.35, behind) * near;     // graded, not on/off: on/off read as grain
 			}
 			occ = sum / float(count) * (1.0 - smoothstep(far_cut * 0.6, far_cut, z0));
 		}
