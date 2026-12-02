@@ -166,14 +166,14 @@ func _ready() -> void:
 	var nex0 := int(Gear.profile_load().get("nex", 0))
 	var g0: Dictionary = Gear.load_save()
 	var ids0 := {}
-	for it in (g0.items as Array) + (g0.get("postmaster", []) as Array):
+	for it in (g0.items as Array) + (g0.get("postmaster", []) as Array) + (g0.get("engrams", []) as Array):
 		ids0[str(it.get("id", it))] = true
 	var lines: Array = o.finish(150)
 	ok(lines.size() >= 5 and String(lines[1]).begins_with("RANK"), "the MISSION REPORT: %s" % " | ".join(lines))
 	ok(o.report_panel != null and o.report_panel.is_inside_tree(), "on screen")
 	var g1: Dictionary = Gear.load_save()     # a full bag sends the drop to the Postmaster (gear_store.gd)
-	# (the Postmaster keeps 21, the oldest lost: a new piece is one not there before)
-	ok(((g1.items as Array) + (g1.get("postmaster", []) as Array)).any(func(it): return not ids0.has(str(it.get("id", it)))), "the chest opened on something")
+	# (the Postmaster keeps 21, the oldest lost: a new piece is one not there before; drops come sealed, as engrams: 071e9574)
+	ok(((g1.items as Array) + (g1.get("postmaster", []) as Array) + (g1.get("engrams", []) as Array)).any(func(it): return not ids0.has(str(it.get("id", it)))), "the chest opened on something")
 	ok(int(Gear.profile_load().get("nex", 0)) >= nex0, "and the fee is paid")
 	ok(o.job.is_empty() and not o._line.visible, "the job is over")
 
