@@ -49,8 +49,10 @@ var _hold_fired := false
 var _flash := ""              # the waypoint line ("◆ WAYPOINT SET · 1.2 KM"), for a moment
 var _flash_t := 0.0
 var _fly: Tween
-var _list: HBoxContainer      # the legend's chips (GTA's filter strip)
-const STRIP_H := 44.0
+var _list: VBoxContainer      # Destiny's key: its lines
+var _prompts: Control         # Destiny's prompt bar along the bottom
+var places_on := true
+const STRIP_H := 30.0
 var _cycle := {}              # a chip's next place when held: {group id: index}
 var _panel_box: VBoxContainer
 signal launch(action: String, arg: String)
@@ -265,19 +267,41 @@ func _ready() -> void:
 	_actv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_actv.draw.connect(_draw_acts)
 	_area.add_child(_actv)
-	# the legend: GTA's filter strip along the bottom (owner, Dec 1: "still dont like the legend" — the list covered the
-	# map): one chip per kind of thing on the map with its count; a tap shows / hides it, a hold cycles the map through it
-	var lp := ScrollContainer.new()
-	lp.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	lp.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-	lp.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	lp.offset_top = -STRIP_H - 10.0
-	lp.offset_bottom = -10.0
-	lp.offset_left = 10.0
-	lp.offset_right = -10.0
-	_list = HBoxContainer.new()
-	_list.add_theme_constant_override("separation", 6)
+	# the legend: Destiny's key (owner, Dec 1: "dont like it make like destiny" — the GTA strip went): a small glass key
+	# in the corner, one line per kind of node on the land with its count — a tap jumps the map to the next of them —
+	# and a PLACES line for the place dots; Destiny's prompt bar runs along the bottom
+	var lp := PanelContainer.new()
+	var ks := _glass_box(1)
+	ks.bg_color = Color(0.01, 0.014, 0.024, 0.82)
+	ks.content_margin_left = 10
+	ks.content_margin_right = 10
+	ks.content_margin_top = 8
+	ks.content_margin_bottom = 8
+	lp.add_theme_stylebox_override("panel", ks)
+	lp.position = Vector2(10, 10)
+	_list = VBoxContainer.new()
+	_list.add_theme_constant_override("separation", 0)
 	lp.add_child(_list)
+	var bar := PanelContainer.new()
+	var bs := StyleBoxFlat.new()
+	bs.bg_color = Color(0.01, 0.014, 0.024, 0.78)
+	bs.border_color = Color(1, 1, 1, 0.12)
+	bs.border_width_top = 1
+	bar.add_theme_stylebox_override("panel", bs)
+	bar.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	bar.offset_top = -STRIP_H
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bh := HBoxContainer.new()
+	bh.alignment = BoxContainer.ALIGNMENT_CENTER
+	bh.add_theme_constant_override("separation", 22)
+	bar.add_child(bh)
+	for pr in [["◎", "DRAG", "MOVE"], ["◉", "TAP", "SELECT"], ["◆", "HOLD", "WAYPOINT"]]:
+		var pl := _lbl("%s %s  %s" % pr, 10, DIM)
+		pl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		pl.custom_minimum_size.y = STRIP_H
+		bh.add_child(pl)
+	_area.add_child(bar)
+	_prompts = bar
 	_legend = lp
 	_area.add_child(lp)
 	# zoom
@@ -379,69 +403,61 @@ func _build_filters() -> void:
 		return
 	for ch in _list.get_children():
 		ch.queue_free()
-	if not _acts.is_empty():
-		_list.add_child(_chip("◆", "ACTIVITIES", Color(0.96, 0.82, 0.4), _acts.size(), "", _acts.map(func(a): return Vector2(float(a.x), float(a.z)))))
-	for g in Data.styles.get("groups", []):
-		var ps: Array = (m.pois as Array).filter(func(p): return String(p.cat) in (g.cats as Array))
-		if ps.is_empty():
+	var head := _lbl("◆  DIRECTOR", 10, DIM)
+	head.custom_minimum_size.y = 22
+	_list.add_child(head)
+	for kk in ACT_KINDS:
+		var of_kind: Array = _acts.filter(func(a): return String(a.act) == kk)
+		if of_kind.is_empty():
 			continue
-		ps.sort_custom(func(x, y): return int(x.rank) < int(y.rank) or (int(x.rank) == int(y.rank) and String(x.name) < String(y.name)))
-		var gc := Color(Data.styles.poi.get(String(ps[0].cat), {"color": "#9dbed2"}).color).lightened(0.15)
-		_list.add_child(_chip(String(GLYPH.get(String(ps[0].cat), "•")), String(g.label).to_upper(), gc, ps.size(), String(g.id), ps.map(func(p): return Vector2(float(p.x), float(p.z)))))
+		var kd: Dictionary = ACT_KINDS[kk]
+		var spots: Array = of_kind.map(func(a): return Vector2(float(a.x), float(a.z)))
+		_list.add_child(_key_line(String(kd.glyph), String(kd.label), kd.color, of_kind.size(), func(): cycle("act:" + kk, spots), acts_on))
+	var n := (m.pois as Array).size()
+	if n > 0:
+		_list.add_child(_key_line("•", "PLACES", Color(0.62, 0.7, 0.78), n, func():
+			places_on = not places_on
+			for g in Data.styles.get("groups", []):
+				if places_on:
+					_off.erase(g.id)
+				else:
+					_off[g.id] = true
+			_build_filters()
+			_redraw(), places_on))
 
-## one chip of the strip: its glyph, its name, the count; lit while it shows on the map. A tap shows / hides it; a hold
-## flies the map to the next one of them (the reticle takes it), round and round
-func _chip(glyph: String, label: String, col: Color, n: int, gid: String, spots: Array) -> Button:
-	var on := acts_on if gid == "" else not _off.has(gid)
+## one line of Destiny's key: the node's glyph in its colour, its kind in spaced capitals, how many; a tap does `act`
+func _key_line(glyph: String, label: String, col: Color, n: int, act: Callable, on: bool) -> Button:
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
-	b.text = "%s  %s  %d" % [glyph, label, n]
-	b.custom_minimum_size = Vector2(0, STRIP_H)
-	b.add_theme_font_override("font", _spaced)
-	b.add_theme_font_size_override("font_size", 11)
-	b.add_theme_color_override("font_color", col.lightened(0.2) if on else Color(DIM.r, DIM.g, DIM.b, 0.6))
-	b.add_theme_color_override("font_hover_color", INK)
-	for st in [["normal", 0.0], ["hover", 1.0], ["pressed", 1.0]]:
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(col.r, col.g, col.b, 0.16 + 0.08 * float(st[1])) if on else Color(0.01, 0.015, 0.025, 0.85)
-		sb.border_color = Color(col.r, col.g, col.b, 0.85) if on else Color(1, 1, 1, 0.16)
-		sb.set_border_width_all(1)
-		sb.border_width_bottom = 3 if on else 1
-		sb.content_margin_left = 14
-		sb.content_margin_right = 14
-		b.add_theme_stylebox_override(String(st[0]), sb)
-	b.set_meta("gid", gid)
+	b.flat = true
+	b.custom_minimum_size = Vector2(196, 30)
+	b.set_meta("kind", label)
 	b.set_meta("on", on)
-	var held := [false]
-	var down_ms := [0]
-	b.button_down.connect(func():
-		held[0] = false
-		down_ms[0] = Time.get_ticks_msec()
-		var tm := get_tree().create_timer(HOLD_MS / 1000.0, true)
-		tm.timeout.connect(func():
-			if is_instance_valid(b) and b.is_pressed() and down_ms[0] > 0:
-				held[0] = true
-				cycle(gid, spots)))
-	b.button_up.connect(func():
-		down_ms[0] = 0
-		if held[0]:
-			return
-		if gid == "":
-			acts_on = not acts_on
-		else:
-			_toggle_group(_off.has(gid), gid)
-		_build_filters()
-		_redraw())
+	var hv := StyleBoxFlat.new()
+	hv.bg_color = Color(1, 1, 1, 0.07)
+	hv.border_color = col
+	hv.border_width_left = 2
+	b.add_theme_stylebox_override("hover", hv)
+	b.add_theme_stylebox_override("pressed", hv)
+	b.draw.connect(func():
+		var c := col if on else Color(DIM.r, DIM.g, DIM.b, 0.5)
+		b.draw_string(_font, Vector2(6, 21), glyph, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, c)
+		b.draw_string(_spaced, Vector2(28, 20), label, HORIZONTAL_ALIGNMENT_LEFT, b.size.x - 70, 10, INK if on else c)
+		var t := str(n)
+		var w := _spaced.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+		b.draw_string(_spaced, Vector2(b.size.x - w - 20, 20), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, c)
+		b.draw_string(_font, Vector2(b.size.x - 12, 20), "▸", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(c.r, c.g, c.b, 0.7)))
+	b.pressed.connect(act)
 	return b
 
-## a held chip: the map flies to the next of its places (showing the group if it was hidden)
+## a key line tapped: the map flies to the next of its kind (showing them if they were hidden), round and round
 func cycle(gid: String, spots: Array) -> void:
 	if spots.is_empty():
 		return
-	if gid == "" and not acts_on:
+	if (gid == "" or gid.begins_with("act:")) and not acts_on:
 		acts_on = true
 		_build_filters()
-	elif gid != "" and _off.has(gid):
+	elif gid != "" and not gid.begins_with("act:") and _off.has(gid):
 		_toggle_group(true, gid)
 		_build_filters()
 	var k := int(_cycle.get(gid, 0)) % spots.size()
