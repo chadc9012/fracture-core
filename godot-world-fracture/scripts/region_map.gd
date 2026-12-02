@@ -49,7 +49,9 @@ var _hold_fired := false
 var _flash := ""              # the waypoint line ("◆ WAYPOINT SET · 1.2 KM"), for a moment
 var _flash_t := 0.0
 var _fly: Tween
-var _list: VBoxContainer      # the legend's list
+var _list: HBoxContainer      # the legend's chips (GTA's filter strip)
+const STRIP_H := 44.0
+var _cycle := {}              # a chip's next place when held: {group id: index}
 var _panel_box: VBoxContainer
 signal launch(action: String, arg: String)
 var in_game := false
@@ -176,9 +178,6 @@ func _ready() -> void:
 	var rb := _flat("REGIONS")
 	rb.pressed.connect(func(): _regions_box.visible = not _regions_box.visible)
 	hb.add_child(rb)
-	var lb := _flat("LEGEND")
-	lb.pressed.connect(toggle_legend)
-	hb.add_child(lb)
 	_sat_btn = _flat("SAT")
 	_sat_btn.pressed.connect(func(): set_satellite(not sat))
 	hb.add_child(_sat_btn)
@@ -210,8 +209,6 @@ func _ready() -> void:
 	_area.resized.connect(func():
 		if not _touched:
 			_fit()
-		if _legend and _legend.visible:
-			_fit_legend()
 		_clamp(); _redraw())
 	col.add_child(_area)
 	var water := ColorRect.new()
@@ -268,33 +265,19 @@ func _ready() -> void:
 	_actv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_actv.draw.connect(_draw_acts)
 	_area.add_child(_actv)
-	# the legend (LEGEND): GTA's list — the activities and every place by group, with the distance; a tap flies there
-	var lp := PanelContainer.new()
-	lp.add_theme_stylebox_override("panel", _glass_box(1))
-	lp.position = Vector2(8, 8)
-	lp.visible = false
-	var lv := VBoxContainer.new()
-	lv.add_theme_constant_override("separation", 6)
-	lp.add_child(lv)
-	var lt := Data.label("LEGEND  ·  TAP TO GO THERE", 11, DIM)
-	lt.add_theme_font_override("font", _spaced)
-	lv.add_child(lt)
-	var ls := ScrollContainer.new()
-	ls.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	ls.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	ls.name = "Scroll"
-	lv.add_child(ls)
-	_list = VBoxContainer.new()
-	_list.add_theme_constant_override("separation", 2)
-	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ls.add_child(_list)
-	var keys := HBoxContainer.new()
-	keys.add_theme_constant_override("separation", 14)
-	for k in [["◆", WP_COL, "WAYPOINT"], ["▲", Color.WHITE, "YOU"], ["✈", Color(0.55, 0.85, 1.0), "AIR ROUTES"]]:
-		var kl := Data.label("%s %s" % [k[0], k[2]], 10, k[1])
-		kl.add_theme_font_override("font", _spaced)
-		keys.add_child(kl)
-	lv.add_child(keys)
+	# the legend: GTA's filter strip along the bottom (owner, Dec 1: "still dont like the legend" — the list covered the
+	# map): one chip per kind of thing on the map with its count; a tap shows / hides it, a hold cycles the map through it
+	var lp := ScrollContainer.new()
+	lp.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	lp.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	lp.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	lp.offset_top = -STRIP_H - 10.0
+	lp.offset_bottom = -10.0
+	lp.offset_left = 10.0
+	lp.offset_right = -10.0
+	_list = HBoxContainer.new()
+	_list.add_theme_constant_override("separation", 6)
+	lp.add_child(_list)
 	_legend = lp
 	_area.add_child(lp)
 	# zoom
@@ -396,33 +379,53 @@ func _build_filters() -> void:
 		return
 	for ch in _list.get_children():
 		ch.queue_free()
-	var here := Waypoint.get_here()
-	var me: Variant = Vector2(float(here.x), float(here.z)) if String(here.get("map", "")) == map_id else null
-	# the activities first, then the places by group
 	if not _acts.is_empty():
-		_list.add_child(_legend_head("ACTIVITIES", Color(0.96, 0.82, 0.4), "", acts_on))
-		for a in _acts:
-			var kd: Dictionary = ACT_KINDS[String(a.act)]
-			_list.add_child(_legend_row(String(kd.glyph), String(a.name), kd.color, Vector2(float(a.x), float(a.z)), me, a))
+		_list.add_child(_chip("◆", "ACTIVITIES", Color(0.96, 0.82, 0.4), _acts.size(), "", _acts.map(func(a): return Vector2(float(a.x), float(a.z)))))
 	for g in Data.styles.get("groups", []):
 		var ps: Array = (m.pois as Array).filter(func(p): return String(p.cat) in (g.cats as Array))
 		if ps.is_empty():
 			continue
-		var gc := Color(Data.styles.poi.get(String(ps[0].cat), {"color": "#9dbed2"}).color).lightened(0.15)
-		_list.add_child(_legend_head(String(g.label).to_upper(), gc, String(g.id), not _off.has(g.id)))
-		if _off.has(g.id):
-			continue
 		ps.sort_custom(func(x, y): return int(x.rank) < int(y.rank) or (int(x.rank) == int(y.rank) and String(x.name) < String(y.name)))
-		for p in ps:
-			var col := Color(Data.styles.poi.get(String(p.cat), {"color": "#9dbed2"}).color).lightened(0.15)
-			_list.add_child(_legend_row(String(GLYPH.get(p.cat, "•")), String(p.name), col, Vector2(float(p.x), float(p.z)), me, p))
+		var gc := Color(Data.styles.poi.get(String(ps[0].cat), {"color": "#9dbed2"}).color).lightened(0.15)
+		_list.add_child(_chip(String(GLYPH.get(String(ps[0].cat), "•")), String(g.label).to_upper(), gc, ps.size(), String(g.id), ps.map(func(p): return Vector2(float(p.x), float(p.z)))))
 
-## a group's heading in the legend: a tap switches the group off the map (and folds it), again back on
-func _legend_head(t: String, col: Color, gid: String, on: bool) -> Button:
-	var b := _flat(("▾  " if on else "▸  ") + t, 11)
-	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.add_theme_color_override("font_color", col if on else DIM)
-	b.pressed.connect(func():
+## one chip of the strip: its glyph, its name, the count; lit while it shows on the map. A tap shows / hides it; a hold
+## flies the map to the next one of them (the reticle takes it), round and round
+func _chip(glyph: String, label: String, col: Color, n: int, gid: String, spots: Array) -> Button:
+	var on := acts_on if gid == "" else not _off.has(gid)
+	var b := Button.new()
+	b.focus_mode = Control.FOCUS_NONE
+	b.text = "%s  %s  %d" % [glyph, label, n]
+	b.custom_minimum_size = Vector2(0, STRIP_H)
+	b.add_theme_font_override("font", _spaced)
+	b.add_theme_font_size_override("font_size", 11)
+	b.add_theme_color_override("font_color", col.lightened(0.2) if on else Color(DIM.r, DIM.g, DIM.b, 0.6))
+	b.add_theme_color_override("font_hover_color", INK)
+	for st in [["normal", 0.0], ["hover", 1.0], ["pressed", 1.0]]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(col.r, col.g, col.b, 0.16 + 0.08 * float(st[1])) if on else Color(0.01, 0.015, 0.025, 0.85)
+		sb.border_color = Color(col.r, col.g, col.b, 0.85) if on else Color(1, 1, 1, 0.16)
+		sb.set_border_width_all(1)
+		sb.border_width_bottom = 3 if on else 1
+		sb.content_margin_left = 14
+		sb.content_margin_right = 14
+		b.add_theme_stylebox_override(String(st[0]), sb)
+	b.set_meta("gid", gid)
+	b.set_meta("on", on)
+	var held := [false]
+	var down_ms := [0]
+	b.button_down.connect(func():
+		held[0] = false
+		down_ms[0] = Time.get_ticks_msec()
+		var tm := get_tree().create_timer(HOLD_MS / 1000.0, true)
+		tm.timeout.connect(func():
+			if is_instance_valid(b) and b.is_pressed() and down_ms[0] > 0:
+				held[0] = true
+				cycle(gid, spots)))
+	b.button_up.connect(func():
+		down_ms[0] = 0
+		if held[0]:
+			return
 		if gid == "":
 			acts_on = not acts_on
 		else:
@@ -431,48 +434,26 @@ func _legend_head(t: String, col: Color, gid: String, on: bool) -> Button:
 		_redraw())
 	return b
 
-## a place or activity in the legend: its glyph, its name, how far; a tap flies there and the reticle takes it
-func _legend_row(glyph: String, name_: String, col: Color, at: Vector2, me: Variant, item: Dictionary) -> Button:
-	var b := Button.new()
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(0, 38)
-	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	for st in ["normal", "hover", "pressed"]:
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(1, 1, 1, 0.0 if st == "normal" else 0.08)
-		sb.border_color = Color(1, 1, 1, 0.08)
-		sb.border_width_bottom = 1
-		b.add_theme_stylebox_override(st, sb)
-	var dist := "" if me == null else _km((me as Vector2).distance_to(at))
-	b.draw.connect(func():
-		b.draw_string(_font, Vector2(10, 25), glyph, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, col)
-		b.draw_string(_spaced, Vector2(38, 24), name_.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, b.size.x - 110, 11, INK)
-		if dist != "":
-			var w := _font.get_string_size(dist, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
-			b.draw_string(_font, Vector2(b.size.x - w - 10, 24), dist, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, DIM))
-	b.pressed.connect(func():
-		if _area.size.x < 760.0 or size.x < 760.0:
-			_legend.visible = false      # upright the list covers the map: it goes as the map flies
-		fly_to(at, maxf(zoom, 3.0)))
-	return b
+## a held chip: the map flies to the next of its places (showing the group if it was hidden)
+func cycle(gid: String, spots: Array) -> void:
+	if spots.is_empty():
+		return
+	if gid == "" and not acts_on:
+		acts_on = true
+		_build_filters()
+	elif gid != "" and _off.has(gid):
+		_toggle_group(true, gid)
+		_build_filters()
+	var k := int(_cycle.get(gid, 0)) % spots.size()
+	_cycle[gid] = k + 1
+	fly_to(spots[k], maxf(zoom, 3.0))
 
 static func _km(d: float) -> String:
 	return ("%.1f KM" % (d / 1000.0)) if d >= 1000.0 else ("%d M" % int(d))
 
+## the strip on / off (it is on by default)
 func toggle_legend() -> void:
 	_legend.visible = not _legend.visible
-	if _legend.visible:
-		_build_filters()
-		_fit_legend()
-		_area.move_child(_legend, -1)     # over the zoom buttons and the card
-
-## the legend's size: down the left side sideways, most of the map upright
-func _fit_legend() -> void:
-	var a := _area.size
-	var upright := a.x < 760.0
-	_legend.position = Vector2(8, 8)
-	_legend.size = Vector2(a.x - 16.0 if upright else 400.0, (a.y * 0.62) if upright else a.y - 16.0)
-	_legend.custom_minimum_size = _legend.size
 
 ## GTA's and Destiny's map move: the map glides to a point (and zoom), the reticle takes what is there
 func fly_to(at: Vector2, z := -1.0) -> void:
@@ -747,7 +728,7 @@ func _draw_vectors() -> void:
 	for v in [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000]:
 		if v <= target:
 			step = v
-	var y := _area.size.y - 16.0
+	var y := _area.size.y - STRIP_H - 34.0     # over the legend strip
 	_vec.draw_rect(Rect2(10, y - 18, step * k + 16, 24), GLASS)
 	_vec.draw_line(Vector2(18, y), Vector2(18 + step * k, y), Color(0.8, 0.85, 0.9), 2.0)
 	_vec.draw_string(_font, Vector2(18, y - 4), ("%d km" % int(step / 1000)) if step >= 1000 else ("%d m" % int(step)), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.8, 0.85, 0.9))
@@ -1000,7 +981,7 @@ func _place_card() -> void:
 		return
 	_card.reset_size()
 	_card.size.x = _area.size.x - 16
-	_card.position = Vector2(8, _area.size.y - _card.size.y - 8)
+	_card.position = Vector2(8, _area.size.y - _card.size.y - STRIP_H - 22.0)     # over the legend strip
 
 # ---------------- the director layer (activities) ----------------
 
@@ -1516,7 +1497,7 @@ func _tick(dt: float) -> void:
 	if _pressing and not _hold_fired and _moved < 12.0 and _touches.size() <= 1 and Time.get_ticks_msec() - _press_t >= HOLD_MS:
 		_hold_fired = true
 		toggle_waypoint_at(_press_pos)
-	if not _pressing and not (_legend and _legend.visible):
+	if not _pressing:
 		_steer(dt)
 	var h := _hover_scan()
 	if not h.is_empty() and not _pressing and _touches.is_empty() and not (_fly and _fly.is_valid()):

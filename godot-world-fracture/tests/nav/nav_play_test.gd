@@ -181,23 +181,33 @@ func _ready() -> void:
 	var wp_before := Waypoint.get_waypoint()
 	fm._unhandled_input(ev2)
 	ok(str(Waypoint.get_waypoint()) != str(wp_before), "Space drops it at the reticle")
-	fm.toggle_legend()
+	# the legend: GTA's filter strip (owner, Dec 1: "still dont like the legend")
+	var chips: Array = fm._list.get_children().filter(func(c): return c is Button)
+	ok(fm._legend.visible and chips.size() >= 4 and String(chips[0].text).contains("ACTIVITIES"), "LEGEND: a strip of chips along the bottom (%s)" % str(chips.map(func(c): return c.text)))
+	ok(fm._legend.position.y > fm._area.size.y * 0.8, "on the map's bottom edge, the map left open")
+	var gchip: Button = chips[1]
+	var gid := String(gchip.get_meta("gid"))
+	gchip.button_down.emit()
+	gchip.button_up.emit()
 	await _frames(1)
-	var rows: Array = fm._list.get_children().filter(func(c): return c is Button)
-	ok(fm._legend.visible and rows.size() > 8, "LEGEND: GTA's list of everything on the map (%d rows)" % rows.size())
-	var first_place: Button = null
-	var seen_head := 0
-	for c in fm._list.get_children():
-		if (c as Button).text != "":
-			seen_head += 1
-		elif seen_head >= 2:
-			first_place = c
-			break
-	if first_place:
-		first_place.pressed.emit()
-		for i in 40:
-			await get_tree().process_frame
-		ok(not fm.hovered.is_empty() and String(fm.hovered.kind) == "poi", "a row flies the map there and the reticle takes it (%s)" % fm.hovered.get("name", "nothing"))
+	ok(fm._off.has(gid), "a tap hides that group on the map")
+	chips = fm._list.get_children().filter(func(c): return c is Button and not c.is_queued_for_deletion())
+	var lit: Button = chips.filter(func(c): return String(c.get_meta("gid")) == gid)[0]
+	ok(not bool(lit.get_meta("on")), "its chip goes dark")
+	var spots: Array = (fm.m.pois as Array).filter(func(p): return fm._hidden_cat(String(p.cat)))
+	var spot_pts: Array = []
+	for p in spots:
+		spot_pts.append(Vector2(float(p.x), float(p.z)))
+	fm._cycle.erase(gid)
+	fm.cycle(gid, spot_pts)        # a hold: the map flies to the first of them, the group back on
+	for i in 40:
+		await get_tree().process_frame
+	ok(not fm._off.has(gid) and not fm.hovered.is_empty(), "a hold cycles the map through them, the reticle on each (%s)" % fm.hovered.get("name", "nothing"))
+	var first_name := String(fm.hovered.get("name", ""))
+	fm.cycle(gid, spot_pts)
+	for i in 40:
+		await get_tree().process_frame
+	ok(spot_pts.size() < 2 or String(fm.hovered.get("name", "")) != first_name, "held again: the next one (%s)" % fm.hovered.get("name", "nothing"))
 	# the map over a view: M, offline it stops the game
 	var mo = load("res://scripts/nav/map_overlay.gd").open(get_tree(), "veridan")
 	await _frames(2)
