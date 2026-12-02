@@ -10,6 +10,11 @@ extends Control
 ## keep writing those); level / Nex / shards from user://profile.json (re-read every 2 s); place and quest from the
 ## host view (`place`, `set_quest`) — when a view sets no quest, the day's goals (progression.gd) fill the panel.
 ## Everything draws in _draw on this one Control (no theme, no per-element nodes): cheap on the phone.
+## An upright phone (narrow(), under NARROW px wide) has no room for three blocks across the top (owner, Dec 1: "clean up
+## and fix the HUD" — the plate sat over the weapon card, the compass and the views' buttons): the operator plate goes
+## under the weapon card as a compact plate, the compass is dropped (the GPS dial turns with the camera and says where you
+## are), and the quest panel stands in the left column under the plate and the grenade line. touch_controls.gd lays its
+## GEAR / II and its labels round the same column (left_column()).
 
 const Progression := preload("res://scripts/progress/progression.gd")
 
@@ -39,6 +44,24 @@ var _cam_t := 0.0
 ## a view's own top-row buttons (LEAVE at (250, 8), CO-OP, …) under the compass push the centre block down
 var _top := 0.0
 var _top_t := 0.0
+## upright: the bottom of a view's own lines in the left column, so the quest panel goes under them
+var _left := 0.0
+
+const NARROW := 760.0
+## the upright phone's layout
+func narrow() -> bool:
+	return size.x > 0.0 and size.x < NARROW
+## the left column under the weapon card. Upright: the compact plate with GEAR · II beside it, the grenade line, then a
+## view's own line (view_line_y), then the quest panel under whatever the view put there. Sideways the plate and
+## GEAR · II stay top right (there is room) and the grenade line sits under the card. touch_controls.gd reads it.
+static func left_column(is_narrow: bool) -> Dictionary:
+	if is_narrow:
+		return { "plate": Rect2(12, 92, 200, 56), "buttons": Vector2(220, 98), "grenade": 154.0, "quest": 180.0 }
+	return { "buttons": Vector2(-458, 82), "grenade": 100.0, "quest": -1.0 }
+
+## the HUD rule for a view's own line at the top left (a scenario's line, the boss bar, a race's box): this y and down
+static func view_line_y(width: float) -> float:
+	return 178.0 if width > 0.0 and width < NARROW else 118.0
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -70,6 +93,7 @@ func _process(dt: float) -> void:
 	if _top_t <= 0.0:
 		_top_t = 1.0
 		_top = _clear_top()
+		_left = _clear_left()
 	if _profile_t <= 0.0:
 		_profile_t = 2.0
 		_read_profile()
@@ -88,6 +112,22 @@ func _clear_top() -> float:
 		var r := c.get_global_rect()
 		if r.position.y < 50.0 and r.end.x > cx - 180.0 and r.position.x < cx + 180.0:
 			lo = maxf(lo, r.end.y + 4.0)
+	return lo
+
+func _clear_left() -> float:
+	var host := source.get_parent() if source else null
+	if host == null or not narrow():
+		return 0.0
+	var lo := 0.0
+	for n in host.find_children("*", "Control", true, false):
+		var c := n as Control
+		if c is BaseButton or c is Container or c == self or c.is_ancestor_of(self) or (source and (source == c or source.is_ancestor_of(c))):
+			continue
+		if not c.is_visible_in_tree() or (c is Label and (c as Label).text == ""):
+			continue
+		var r := c.get_global_rect()
+		if r.position.x < 230.0 and r.position.y >= 150.0 and r.position.y < 420.0 and r.size.y < 200.0 and r.size.x < size.x * 0.9:
+			lo = maxf(lo, r.end.y + 6.0)
 	return lo
 
 func _read_profile() -> void:
@@ -115,10 +155,14 @@ func _read_profile() -> void:
 func _draw() -> void:
 	var w := size.x
 	_weapon_card()
-	if compass_on:
-		_compass(w * 0.5)
-	_quest(w * 0.5)
-	_operator(w - 92.0)
+	if narrow():
+		_quest(w * 0.5)
+		_operator_compact(left_column(true).plate)
+	else:
+		if compass_on:
+			_compass(w * 0.5)
+		_quest(w * 0.5)
+		_operator(w - 92.0)
 	if tiles_on and not abilities.is_empty():
 		for i in abilities.size():
 			var r := Rect2(w - 20.0 - (abilities.size() - i) * 74.0, size.y - 86.0, 66.0, 66.0)
@@ -143,8 +187,9 @@ func _weapon_card() -> void:
 	var am: String = source.ammo.text if source.ammo else ""
 	if name == "" and am == "":
 		return
-	_slant(12, 12, 230, 74, PLATE, EDGE)   # ends before x 250, where views put their LEAVE button (HUD rule)
-	draw_line(Vector2(30, 12), Vector2(230, 12), GOLD, 2.0)
+	var cw := 200.0 if narrow() else 230.0
+	_slant(12, 12, cw, 74, PLATE, EDGE)   # ends before x 250, where views put their LEAVE button (HUD rule)
+	draw_line(Vector2(30, 12), Vector2(cw, 12), GOLD, 2.0)
 	_text(name.to_upper(), Vector2(30, 34), 14, Color(0.85, 0.88, 0.95))
 	# "30 / 270" → the board's big magazine and small reserve
 	var parts := am.split("/")
@@ -198,6 +243,12 @@ func _quest(cx: float) -> void:
 		return
 	var x := cx - 160.0
 	var y := 66.0 + _top
+	var pw := 320.0
+	if narrow():
+		# upright: the left column, clear of the GPS dial on the right
+		x = 12.0
+		y = maxf(float(left_column(true).quest), _left)
+		pw = minf(320.0, size.x - 200.0)
 	if not _view_quest and _daily_open <= 0.0:
 		# folded: one chip, the diamond and how many of the day's goals are done
 		var done := 0
@@ -205,7 +256,7 @@ func _quest(cx: float) -> void:
 			if (q as Dictionary).get("done", false):
 				done += 1
 		var cw := 176.0
-		var cxx := cx - cw * 0.5
+		var cxx := x if narrow() else cx - cw * 0.5
 		draw_rect(Rect2(cxx, y, cw, 26), Color(0.02, 0.02, 0.05, 0.5))
 		draw_rect(Rect2(cxx, y, 2, 26), GOLD)
 		var cd := PackedVector2Array([Vector2(cxx + 14, y + 6), Vector2(cxx + 21, y + 13), Vector2(cxx + 14, y + 20), Vector2(cxx + 7, y + 13)])
@@ -213,7 +264,7 @@ func _quest(cx: float) -> void:
 		_text("%s  %d/%d" % [quest_title, done, quest_lines.size()], Vector2(cxx + 28, y + 18), 13, GOLD)
 		return
 	var h := 30.0 + 22.0 * quest_lines.size()
-	draw_rect(Rect2(x, y, 320, h), Color(0.02, 0.02, 0.05, 0.55))
+	draw_rect(Rect2(x, y, pw, h), Color(0.02, 0.02, 0.05, 0.55))
 	draw_rect(Rect2(x, y, 2, h), GOLD)
 	var dp := PackedVector2Array([Vector2(x + 16, y + 8), Vector2(x + 24, y + 16), Vector2(x + 16, y + 24), Vector2(x + 8, y + 16)])
 	draw_colored_polygon(dp, GOLD)
@@ -229,7 +280,7 @@ func _quest(cx: float) -> void:
 
 func _operator(right: float) -> void:
 	var x := right - 300.0
-	var y := 10.0
+	var y := 2.0     # ends at 68, over the GPS dial's top at 70 (it sat on the dial's N)
 	draw_rect(Rect2(x, y, 300, 66), PLATE)
 	draw_line(Vector2(x, y), Vector2(x + 300, y), EDGE, 1.5)
 	# the chevron emblem
@@ -252,6 +303,27 @@ func _operator(right: float) -> void:
 	var sx := x + 190.0
 	draw_colored_polygon(PackedVector2Array([Vector2(sx, y + 49), Vector2(sx + 6, y + 57), Vector2(sx, y + 65), Vector2(sx - 6, y + 57)]), Color(0.7, 0.4, 1.0))
 	_text(_thousands(_shards), Vector2(sx + 12, y + 63), 14, Color.WHITE)
+
+## the upright phone's operator plate, under the weapon card: level, hull and shield, Nex and shards in 200 x 56
+func _operator_compact(r: Rect2) -> void:
+	var x := r.position.x
+	var y := r.position.y
+	draw_rect(r, PLATE)
+	draw_line(r.position, Vector2(r.end.x, y), EDGE, 1.5)
+	_text("Lv %d" % _level, Vector2(x + 8, y + 17), 13, Color.WHITE)
+	var bx := x + 50.0
+	var bw := r.size.x - 58.0
+	draw_rect(Rect2(bx, y + 7, bw, 9), Color(0, 0, 0, 0.6))
+	draw_rect(Rect2(bx, y + 7, bw * clampf(hull, 0.0, 1.0), 9), GREEN if hull > 0.35 else Color(0.95, 0.35, 0.3))
+	if shield >= 0.0:
+		draw_rect(Rect2(bx, y + 19, bw, 6), Color(0, 0, 0, 0.6))
+		draw_rect(Rect2(bx, y + 19, bw * clampf(shield, 0.0, 1.0), 6), BLUE)
+	_text("%d / %d" % [roundi(hull * hull_max), roundi(hull_max)], Vector2(bx, y + 37), 11, Color(1, 1, 1, 0.85), HORIZONTAL_ALIGNMENT_RIGHT, bw)
+	draw_circle(Vector2(x + 14, y + 45), 5.0, GOLD)
+	_text(_thousands(_nex), Vector2(x + 24, y + 50), 12, Color.WHITE)
+	var sx := x + 120.0
+	draw_colored_polygon(PackedVector2Array([Vector2(sx, y + 39), Vector2(sx + 5, y + 45), Vector2(sx, y + 51), Vector2(sx - 5, y + 45)]), Color(0.7, 0.4, 1.0))
+	_text(_thousands(_shards), Vector2(sx + 10, y + 50), 12, Color.WHITE)
 
 static func _thousands(n: int) -> String:
 	var s := str(absi(n))

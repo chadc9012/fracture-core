@@ -43,6 +43,8 @@ func banner(title: String, sub: String, color := Color(1, 1, 1), secs := 4.0) ->
 	_banner = VBoxContainer.new()
 	var vw := get_viewport_rect().size
 	_banner.position = Vector2(0, maxf(270.0, vw.y * 0.3))     # under the minimap and the HUD's top rows
+	if vw.x < 760.0:
+		_banner.position.y = vw.y * 0.42     # upright: under the quest column and the contract card's top, over the crosshair
 	_banner.size = Vector2(vw.x, 120)
 	_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var rule := ColorRect.new()

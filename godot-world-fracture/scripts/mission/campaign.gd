@@ -8,6 +8,7 @@ extends "res://scripts/mission/descent.gd"
 ## only), and its closing lines before the next. Finished missions go to the profile's `campaign_done` (the people's
 ## news, scripts/npc/talk.gd `stage`). Progress: user://campaign.json. Open from main.gd's door "campaign".
 
+const BoardHud := preload("res://scripts/player/board_hud.gd")
 const Choice := preload("res://scripts/cinema/choice.gd")
 const NpcStreet := preload("res://scripts/npc/npc_street.gd")
 const People := preload("res://scripts/npc/people.gd")
@@ -85,7 +86,7 @@ static func _start_of(m: Dictionary, c: Dictionary) -> String:
 
 func _ready() -> void:
 	super()
-	_objective.position = Vector2(16, 128)   # under the weapon and ammo lines, not over them
+	_objective.position = Vector2(16, BoardHud.view_line_y(get_viewport().get_visible_rect().size.x) + 10.0)   # under the weapon and ammo lines, not over them
 
 func _quests() -> Array:
 	return chapters

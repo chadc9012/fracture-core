@@ -1,4 +1,5 @@
 extends Control
+const BoardHud := preload("res://scripts/player/board_hud.gd")
 const Progression := preload("res://scripts/progress/progression.gd")
 ## The Rift Gate (asset catalog: Fracture creatures & bosses): pick one of the six Fracture bosses and fight it at the
 ## Verdant Forest crash-site clearing with the shared on-foot stack — the operator, the worn guns, enemies.gd for the hull
@@ -145,7 +146,7 @@ func _start() -> void:
 	boss.toast = func(t: String) -> void: controls.toast(t)
 	boss.killed.connect(_on_killed)
 	_bar = Label.new()
-	_bar.position = Vector2(16, 118)   # under the hull bar, the weapon line and the ammo
+	_bar.position = Vector2(16, BoardHud.view_line_y(get_viewport().get_visible_rect().size.x))   # under the hull bar, the weapon line and the ammo
 	_bar.add_theme_font_size_override("font_size", 18)
 	_bar.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
 	_bar.modulate = Color(0.95, 0.75, 1.0)

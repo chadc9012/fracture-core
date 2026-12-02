@@ -6,6 +6,7 @@ extends Control
 ## — and asks `Scenarios.check`. An offer is a banner (ACCEPT / DECLINE, gone after 20 s); accepted, the goal runs with
 ## its timer on the HUD line (y 118, HUD rule) until it is cleared, the time runs out, or the operator goes down.
 
+const BoardHud := preload("res://scripts/player/board_hud.gd")
 const Scenarios := preload("res://scripts/mission/scenarios.gd")
 const Encounters := preload("res://scripts/mission/encounters.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
@@ -44,7 +45,7 @@ func setup(h: Node) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_line = Label.new()
-	_line.position = Vector2(16, 118)
+	_line.position = Vector2(16, BoardHud.view_line_y(get_viewport().get_visible_rect().size.x))
 	_line.add_theme_font_size_override("font_size", 15)
 	_line.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	_line.add_theme_constant_override("outline_size", 5)

@@ -125,6 +125,10 @@ func gas() -> bool:
 
 ## where the stick rests when no thumb is on it
 func _stick_rest() -> Vector2:
+	if size.x > 0.0 and size.x < BoardHud.NARROW and mode == "foot":
+		# upright on foot the fight buttons fill the bottom 430 px edge to edge: rest it over them, where a thumb can
+		# still pick it up (it sat over A1 / BLOCK / DODGE, which take the touch)
+		return Vector2(clampf(size.x * 0.2, 100.0, 130.0), size.y - 450.0)
 	return Vector2(clampf(size.x * 0.13, 120.0, 190.0), size.y - clampf(size.y * 0.3, 150.0, 210.0))
 
 func _rest_stick() -> void:
@@ -137,6 +141,8 @@ func _rest_stick() -> void:
 	_stick_knob.modulate.a = 0.55
 	if _stick_label:
 		_stick_label.position = p + Vector2(-100, STICK_R + 30.0)
+		if p.y < size.y - 400.0:
+			_stick_label.position.y = p.y - STICK_R - 48.0     # resting over the fight buttons: its label above it
 
 func _ready() -> void:
 	add_to_group("touch_controls")
@@ -322,8 +328,8 @@ func _pause_button() -> void:
 	b.custom_minimum_size = Vector2(42, 42)
 	b.add_theme_font_size_override("font_size", 18)
 	b.modulate = Color(1, 1, 1, 0.85)
-	b.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	b.position = Vector2(-392, 82)    # under the left end of the operator plate; the corner is ✎ HUD and the street's ☰
+	# placed by _lay_top: upright they sat on the grenade line and under the plate
+	b.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	b.pressed.connect(open_pause)
 	add_child(b)
 	pause_button = b
@@ -335,14 +341,55 @@ func _pause_button() -> void:
 	c.custom_minimum_size = Vector2(58, 42)
 	c.add_theme_font_size_override("font_size", 13)
 	c.modulate = Color(1, 1, 1, 0.85)
-	c.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	c.position = Vector2(-458, 82)
+	c.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	c.pressed.connect(open_character)
 	# held: GTA's interaction menu (front/quick_menu.gd) instead; M on a keyboard
 	c.button_down.connect(func() -> void: _gear_down = Time.get_ticks_msec())
 	c.button_up.connect(func() -> void: _gear_down = -1)
 	add_child(c)
 	character_button = c
+	_lay_top()
+	if is_inside_tree():
+		get_viewport().size_changed.connect(_lay_top)
+
+## the top-left column on either orientation (board_hud.gd left_column): upright, GEAR · II beside the compact operator
+## plate under the weapon card (sideways they stay under the plate's left end, top right), the grenade and ability lines
+## under the card; the toasts sit clear of the
+## quest panel and the mission lines — upright, under the crosshair; sideways, in the middle column under the compass
+func _lay_top() -> void:
+	if not is_inside_tree():
+		return
+	var vw := get_viewport_rect().size
+	var col := BoardHud.left_column(vw.x < BoardHud.NARROW)
+	var at: Vector2 = col.buttons
+	for k in 2:
+		var b: Control = [character_button, pause_button][k]
+		if b:
+			# offsets from the anchor (top left upright, top right sideways), so a later resize keeps the corner
+			var right := at.x < 0.0
+			b.set_anchors_preset(Control.PRESET_TOP_RIGHT if right else Control.PRESET_TOP_LEFT)
+			var ms := b.get_combined_minimum_size()
+			b.offset_left = at.x + 66.0 * k
+			b.offset_top = at.y
+			b.offset_right = b.offset_left + ms.x
+			b.offset_bottom = at.y + ms.y
+	if grenade_label:
+		grenade_label.position = Vector2(20, float(col.grenade))
+	if _ability_label:
+		_ability_label.position = Vector2(20, float(col.grenade) + 18.0)
+	if _toast:
+		_lay_toast()
+
+func _lay_toast() -> void:
+	var vw := get_viewport_rect().size
+	if vw.x < BoardHud.NARROW:
+		_toast.offset_top = vw.y * 0.5 + 60.0      # under the crosshair, over the prompt
+		_toast.offset_left = 24
+		_toast.offset_right = -24
+	else:
+		_toast.offset_top = 228.0                  # under the compass and the quest panel's chip
+		_toast.offset_left = 260                   # clear of the weapon column …
+		_toast.offset_right = -200                 # … and of the GPS dial
 
 var character_button: Button
 const QUICK_HOLD_MS := 450
@@ -553,9 +600,7 @@ func _show_toast(text: String) -> void:
 		_toast = Label.new()
 		# across the top, centred and wrapped: a fixed 150 px offset put long lines off-centre and off a phone's edge
 		_toast.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-		_toast.offset_top = 190   # under the street's top bar, which wraps to three rows on an upright phone
-		_toast.offset_left = 24
-		_toast.offset_right = -24
+		_lay_toast()
 		_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_toast.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -605,6 +650,7 @@ func simple() -> bool:
 
 func set_mode(m: String) -> void:
 	mode = m
+	_rest_stick.call_deferred()     # its resting place differs on foot (upright)
 	var drive := m == "drive"
 	var fly := m == "fly"
 	if _jump_button:
@@ -736,7 +782,7 @@ func show_abilities(list: Array) -> void:
 	if not _ability_label:
 		_ability_label = Label.new()
 		_ability_label.set_anchors_preset(Control.PRESET_TOP_LEFT)
-		_ability_label.position = Vector2(20, 118)
+		_lay_top()
 		_ability_label.add_theme_font_size_override("font_size", 13)
 		_ability_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
 		_ability_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -790,7 +836,7 @@ func show_grenade(h: Dictionary) -> void:
 	if not grenade_label:
 		grenade_label = Label.new()
 		grenade_label.set_anchors_preset(Control.PRESET_TOP_LEFT)
-		grenade_label.position = Vector2(20, 100)
+		_lay_top()
 		grenade_label.add_theme_font_size_override("font_size", 14)
 		grenade_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
 		grenade_label.mouse_filter = Control.MOUSE_FILTER_IGNORE

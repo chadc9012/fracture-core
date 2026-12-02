@@ -137,6 +137,8 @@ func _ready() -> void:
 	controls.set_armed(armed)
 	var row := HBoxContainer.new()
 	row.position = Vector2(250, 8)   # right of the hull bar (HUD rule): it sat on it (polish, Nov 21)
+	if get_viewport_rect().size.x < 760.0:
+		row.position.x = 222.0       # upright: the weapon card is narrower, and ✎ HUD owns the corner
 	row.add_theme_constant_override("separation", 8)
 	add_child(row)
 	var back := Button.new()

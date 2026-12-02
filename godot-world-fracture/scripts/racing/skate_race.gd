@@ -15,6 +15,7 @@ extends Node
 
 signal finished(line: String)
 
+const BoardHud := preload("res://scripts/player/board_hud.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
 const Graffiti := preload("res://scripts/vfx/graffiti.gd")
 const Progression := preload("res://scripts/progress/progression.gd")
@@ -387,7 +388,7 @@ func _ui() -> void:
 	_hud.layer = 40
 	slice.add_child(_hud)
 	var box := VBoxContainer.new()
-	box.position = Vector2(16, 118)      # the HUD rule: a view's own line goes at y >= 118
+	box.position = Vector2(16, BoardHud.view_line_y(get_viewport().get_visible_rect().size.x))      # the HUD rule: a view's own line goes at y >= 118
 	box.add_theme_constant_override("separation", 8)
 	_hud.add_child(box)
 	var head := JSR.sticker("SKATE RACE", JSR.YELLOW, 22, JSR.INK)
