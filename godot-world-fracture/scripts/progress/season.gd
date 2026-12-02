@@ -6,7 +6,7 @@ extends RefCounted
 ##            50 and 100, and the season's titles at 1 and 100
 ## A rank's reward is claimed on the season sheet (character menu); premium rewards are claimable once the pass is owned,
 ## for every rank already reached. The profile shape: season = { id, xp, free: [ranks claimed], paid: [ranks], owned }.
-## Buying the premium pass goes through season_store.gd (the platform store); nothing here takes money.
+## Buying the premium pass goes through iap.gd (Google Play) with its price in store_catalog.gd; nothing here takes money.
 
 const Gear := preload("res://scripts/gear/gear_store.gd")
 
@@ -52,7 +52,7 @@ static func rank_progress(p: Dictionary) -> Vector2i:
 static func owned(p: Dictionary) -> bool:
 	return bool(state(p).owned)
 
-## the premium pass bought (season_store.gd, after the platform confirmed the purchase)
+## the premium pass bought (store_catalog.gd grant, after Google Play confirmed the purchase)
 static func grant_pass(p: Dictionary) -> void:
 	state(p).owned = true
 

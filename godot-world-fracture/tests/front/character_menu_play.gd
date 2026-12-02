@@ -293,7 +293,8 @@ func _ready() -> void:
 	check("premium locked without the pass", (m._picker.find_child("paid_1", true, false) as Button).disabled)
 	(m._picker.find_child("BuyPass", true, false) as Button).pressed.emit()
 	await get_tree().process_frame
-	check("buying says the store isn't connected and unlocks nothing", not SP.owned(m.profile) and m._said.contains("store"))
+	check("off Android, buying points to Google Play and unlocks nothing (%s)" % m._said, not SP.owned(m.profile) and m._said.contains("Google Play"))
+	check("the pass shows its price", (m._picker.find_child("BuyPass", true, false) as Button).text.ends_with("$9.99"))
 	SP.grant_pass(m.profile)
 	m._refresh()
 	await get_tree().process_frame
@@ -305,6 +306,20 @@ func _ready() -> void:
 			await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png("%s_season.png" % OS.get_environment("OUT"))
 	m.seasoning = false
+	# NEX STORE: five packs with prices; off Android they point to Google Play and pay nothing
+	m._refresh()
+	(m._list.find_child("NexStoreRow", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	var nex_b := int(m.profile.nex)
+	check("the NEX STORE lists five packs with prices", m._picker.find_child("Buy_nex_35000", true, false) != null and (m._picker.find_child("Buy_nex_500", true, false) as Button).text == "$0.99")
+	(m._picker.find_child("Buy_nex_500", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	check("off Android a pack pays nothing", int(m.profile.nex) == nex_b and m._said.contains("Google Play"))
+	if OS.has_environment("OUT"):
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s_nexstore.png" % OS.get_environment("OUT"))
+	m.nex_store = false
 	m.show_tab("CHARACTER")
 	# a new hair and a pair of glasses
 	var hairs: Array = Catalog.hair_for("female").map(func(h: Dictionary) -> String: return String(h.id))

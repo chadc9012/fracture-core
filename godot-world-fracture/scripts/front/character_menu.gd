@@ -35,7 +35,8 @@ const Grenades := preload("res://scripts/combat/grenades.gd")
 const Abilities := preload("res://scripts/combat/abilities.gd")
 const Triumphs := preload("res://scripts/progress/triumphs.gd")
 const Season := preload("res://scripts/progress/season.gd")
-const SeasonStore := preload("res://scripts/progress/season_store.gd")
+const StoreCatalog := preload("res://scripts/progress/store_catalog.gd")
+const IAP := preload("res://scripts/progress/iap.gd")
 
 const TABS := ["CHARACTER", "INVENTORY", "VAULT", "OUTFITS", "LOOK"]
 const RARITY := { "exotic": Color(1.0, 0.8, 0.25), "legendary": Color(0.72, 0.45, 1.0), "epic": Color(0.72, 0.45, 1.0),
@@ -63,6 +64,8 @@ var loadouting := false     # the LOADOUTS sheet is up (CHARACTER)
 var triumphing := false     # the TRIUMPHS sheet is up (CHARACTER)
 var seal_open := ""         # the seal whose triumphs it lists ("" = the seals)
 var seasoning := false      # the SEASON PASS sheet is up (CHARACTER)
+var nex_store := false      # the NEX STORE sheet is up (CHARACTER)
+var iap: Node               # iap.gd: Google Play purchases (the pass, Nex packs)
 var vault_filter := "all"   # VAULT: all / weapons / armour
 var profile_dirty := false
 var _confirm := ""          # the dismantle waiting for its second tap
@@ -117,6 +120,8 @@ func _ready() -> void:
 	profile = Gear.profile_load()
 	icons = ItemIcons.new()
 	add_child(icons)
+	iap = IAP.get_for(get_tree())
+	iap.changed.connect(_on_iap)
 	_build_ui()
 	_build_stage()
 	show_tab("CHARACTER")
@@ -391,6 +396,7 @@ func show_tab(t: String) -> void:
 	triumphing = false
 	seal_open = ""
 	seasoning = false
+	nex_store = false
 	var want_civ := t in ["OUTFITS", "LOOK"]
 	if want_civ != civ or not _model:
 		civ = want_civ
@@ -541,6 +547,17 @@ func _character_tab() -> void:
 			_said = ""
 			_refresh(), 46)
 	srow.name = "SeasonRow"
+	var nrow := _row("NEX STORE · buy Nex  ›", false, Color(0.96, 0.82, 0.4), func() -> void:
+		nex_store = true
+		seasoning = false
+		triumphing = false
+		subclassing = false
+		loadouting = false
+		picking = false
+		inspect_id = ""
+		_said = ""
+		_refresh(), 46)
+	nrow.name = "NexStoreRow"
 	var style := Gear.outfit(str(gear.get("outfit", "")))
 	_row("ARMOUR STYLE · %s  ›" % String(style.get("name", "Standard issue")), false, RARITY.common,
 		func() -> void: show_tab("OUTFITS"), 46)
@@ -662,9 +679,8 @@ func _season_sheet(body: VBoxContainer) -> void:
 		pl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		acts.add_child(pl)
 	else:
-		var buy := _small(acts, "GET THE PREMIUM PASS", func() -> void:
-			_said = SeasonStore.buy(profile)
-			_refresh())
+		var pass_id := StoreCatalog.pass_for(String(Season.SEASON.id))
+		var buy := _small(acts, "GET THE PREMIUM PASS · %s" % iap.price(pass_id), func() -> void: buy_product(pass_id))
 		buy.name = "BuyPass"
 		buy.add_theme_color_override("font_color", Color(0.96, 0.82, 0.4))
 	var n := Season.waiting(profile)
@@ -715,6 +731,73 @@ func _season_sheet(body: VBoxContainer) -> void:
 			var tr := String(track)
 			b.pressed.connect(func() -> void: season_claim(rr, tr))
 			row.add_child(b)
+
+# --- real-money purchases (iap.gd, Google Play; the products and list prices in store_catalog.gd) ---------------------------
+
+func buy_product(id: String) -> void:
+	var why: String = iap.buy(id)
+	_said = why if why != "" else "Google Play is open — finish the purchase there."
+	_refresh()
+
+## Google Play finished something (iap.gd granted it into the saved profile): the menu's profile catches up
+func _on_iap(message: String) -> void:
+	var fresh := Gear.profile_load()
+	profile.clear()
+	profile.merge(fresh)
+	profile_dirty = true
+	if message != "":
+		_said = message
+	_refresh()
+
+func _nex_store_sheet(body: VBoxContainer) -> void:
+	var top := Label.new()
+	top.text = "You have %d Nex. Nex buys gear, mods, outfits, furniture and Collections pieces; it's earned in play too." % int(profile.get("nex", 0))
+	top.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	top.add_theme_font_size_override("font_size", 13)
+	top.modulate = Color(0.75, 0.8, 0.88)
+	body.add_child(top)
+	if iap.status_text() != "":
+		var st := Label.new()
+		st.text = iap.status_text()
+		st.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		st.add_theme_font_size_override("font_size", 13)
+		st.modulate = Color(1.0, 0.75, 0.45)
+		body.add_child(st)
+	var best := StoreCatalog.best_value()
+	for id in StoreCatalog.NEX_PACKS:
+		var pr: Dictionary = StoreCatalog.PRODUCTS[id]
+		var pid := String(id)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		body.add_child(row)
+		var info := _row("◆ %s%s\n%d Nex%s" % [pr.name, "   · BEST VALUE" if pid == best else "", int(pr.nex), ("  +  %d bonus" % int(pr.bonus)) if int(pr.bonus) > 0 else ""],
+			false, Color(0.96, 0.82, 0.4), func() -> void: buy_product(pid), 56, row)
+		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var bb := _small(row, iap.price(pid), func() -> void: buy_product(pid))
+		bb.name = "Buy_" + pid
+		bb.custom_minimum_size = Vector2(104, 56)
+		bb.size_flags_horizontal = Control.SIZE_SHRINK_END
+		bb.add_theme_font_size_override("font_size", 15)
+	var pass_id := StoreCatalog.pass_for(String(Season.SEASON.id))
+	if pass_id != "" and not Season.owned(profile):
+		_heading("SEASON", body)
+		var prow := HBoxContainer.new()
+		prow.add_theme_constant_override("separation", 6)
+		body.add_child(prow)
+		var pinfo := _row("%s\n%s" % [StoreCatalog.PRODUCTS[pass_id].name, StoreCatalog.PRODUCTS[pass_id].text], false, Color(0.55, 0.85, 1.0), func() -> void: buy_product(pass_id), 56, prow)
+		pinfo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var pb := _small(prow, iap.price(pass_id), func() -> void: buy_product(pass_id))
+		pb.name = "Buy_" + pass_id
+		pb.custom_minimum_size = Vector2(104, 56)
+		pb.size_flags_horizontal = Control.SIZE_SHRINK_END
+	var fine := Label.new()
+	fine.text = "Prices are Google Play's, in your currency, once the store connects; the ones shown before that are US list prices. Payment happens in Google Play's own window."
+	fine.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	fine.add_theme_font_size_override("font_size", 11)
+	fine.modulate = Color(0.55, 0.6, 0.68)
+	body.add_child(fine)
+	if _said != "":
+		_heading(_said, body)
 
 func _season_power() -> float:
 	return Gear.operator_power(gear, Progression.level_for(int(profile.get("xp", 0))))
@@ -1005,7 +1088,7 @@ func _set_bonus_text() -> String:
 func _picker_refresh() -> void:
 	for c in _picker.get_children():
 		c.queue_free()
-	_picker.visible = (tab == "CHARACTER" and (picking or subclassing or loadouting or triumphing or seasoning)) or inspect_id != ""
+	_picker.visible = (tab == "CHARACTER" and (picking or subclassing or loadouting or triumphing or seasoning or nex_store)) or inspect_id != ""
 	if not _picker.visible:
 		return
 	var v := VBoxContainer.new()
@@ -1027,11 +1110,12 @@ func _picker_refresh() -> void:
 			modding = false
 		elif triumphing and seal_open != "":
 			seal_open = ""
-		elif subclassing or loadouting or triumphing or seasoning:
+		elif subclassing or loadouting or triumphing or seasoning or nex_store:
 			subclassing = false
 			loadouting = false
 			triumphing = false
 			seasoning = false
+			nex_store = false
 		elif inspect_id != "":
 			inspect_id = ""
 		else:
@@ -1071,6 +1155,10 @@ func _picker_refresh() -> void:
 	if loadouting:
 		t.text = "LOADOUTS"
 		_loadouts_sheet(body)
+		return
+	if nex_store:
+		t.text = "NEX STORE"
+		_nex_store_sheet(body)
 		return
 	if seasoning:
 		t.text = String(Season.SEASON.name)
@@ -2029,5 +2117,7 @@ static func catch_up(tree: SceneTree, look: Dictionary, gear: Dictionary, gear_d
 				b.restyle(look, str(gear.get("outfit", "")))
 
 func _exit_tree() -> void:
+	if iap and is_instance_valid(iap) and iap.changed.is_connected(_on_iap):
+		iap.changed.disconnect(_on_iap)
 	if _froze and get_tree():
 		get_tree().paused = false

@@ -4,7 +4,7 @@ extends SceneTree
 ## rank already reached), rewards into the profile and the gear save, and a new season starting fresh.
 ##   godot --headless --path godot-world-fracture --script res://tests/progress/season_test.gd
 const S := preload("res://scripts/progress/season.gd")
-const Store := preload("res://scripts/progress/season_store.gd")
+const Catalog := preload("res://scripts/progress/store_catalog.gd")
 const Progression := preload("res://scripts/progress/progression.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
 
@@ -25,8 +25,7 @@ func _init() -> void:
 	check("not twice", S.claim(p, g, 1, "free", 150.0, 1) != "")
 	check("not past your rank", S.claim(p, g, 3, "free", 150.0, 1) != "")
 	check("premium locked without the pass", S.claim(p, g, 1, "paid", 150.0, 1) != "" and not S.can_claim(p, 1, "paid"))
-	check("the store isn't wired: buying says so and unlocks nothing", Store.buy(p) != "" and not S.owned(p))
-	S.grant_pass(p)
+	check("only a confirmed purchase unlocks it", not S.owned(p) and Catalog.grant(p, "season_pass_s1", "GPA.test") == "" and S.owned(p))
 	check("the pass owned: rank 1 premium is the title PIONEER", S.claim(p, g, 1, "paid", 150.0, 1) == "" and "Pioneer" in (p.titles as Array))
 	p.season.xp = 100 * S.XP_PER_RANK + 5000
 	check("capped at rank 100", S.rank(p) == 100)
