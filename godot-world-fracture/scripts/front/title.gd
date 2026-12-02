@@ -1,131 +1,477 @@
 extends Control
 const Sound := preload("res://scripts/audio/sound.gd")
-## The front door (step 7 of the schedule): the title over the owner's Nexus City art, and the way in. CONTINUE takes an
-## existing operator to the Nexus street hub (the game's home: every mode has a door there); NEW OPERATOR runs the creator
-## and then Apartment 12-04, the opening; WORLD MAP is the globe; GAME MODES the PvP / Raids / Races hub; SETTINGS and
-## ACCOUNT (cloud save) sit below. The first launch has no operator, so only NEW OPERATOR and SETTINGS show.
+## The front door — the main menu (owner, Dec 1: "work on main menu"; Destiny's front menu as the brief). The owner's
+## Nexus City art drifts behind; your operator stands on the right in their armour, turning slowly in a ring of light,
+## with their card under them (name, frame, level, power, today's goals); the menu runs down the left, each item with a
+## line of what it opens:
+##   CONTINUE      → the Nexus street hub (every mode has a door there)
+##   STORY         → the main story at the next mission (main.gd "story": the street, then the crash-site transport)
+##   DIRECTOR      → bounties, patrols and activities
+##   GAME MODES    → Killbox PvP, raids, races
+##   WORLD MAP     → the globe
+##   OPERATOR      → the operator's profile
+## and SETTINGS · ACCOUNT · NEW OPERATOR on a small row under them. The first launch has no operator: NEW OPERATOR and
+## SETTINGS only, no stand. Keyboard / controller: up / down and accept move through the items (they take focus);
+## a phone held upright puts the operator above and the menu below. `pressed(action)` goes to main.gd `_title_action`.
 
 signal pressed(action: String)
 
 const CharacterStore := preload("res://scripts/character/character_store.gd")
 const Progression := preload("res://scripts/progress/progression.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
-const ART := "res://textures/billboards/wf-nexus.jpg"
+const Player := preload("res://scripts/player/operator_player.gd")
+const OutfitLook := preload("res://scripts/gear/outfit_look.gd")
+## the owner's Nexus City board (docs/reference/nexus-city-b.png), the title's backdrop; the old portrait art is the fallback
+const ART := "res://textures/ui/title-nexus.jpg"
+const ART_OLD := "res://textures/billboards/wf-nexus.jpg"
+const STORY := "res://data/dialogue/aftershock.json"
 
 ## the menu music (owner, Nov 13: "Change main menu music"): Kinggg Dream, "Write Your Own Name" (owner, then: "Choose a different kinggg dream song" than New Day)
 const MUSIC := "res://audio/radio/kinggg-dream-write-your-own-name.mp3"
+
+const CYAN := Color(0.35, 0.9, 1.0)
+const GOLD := Color(1.0, 0.82, 0.4)
+const DIM := Color(0.68, 0.72, 0.8)
+const MENU_W := 430.0
+
+## false in headless tests: no 3D stand (it builds the operator's model)
+var stand_on := true
+var items: Array[Button] = []      # the menu, in order (tests read it)
+var _art: TextureRect
+var _menu: VBoxContainer
+var _card: VBoxContainer
+var _frame: SubViewportContainer
+var _model: Node3D
+const FACE := -0.3             # a little turned toward the menu (the body faces the camera at 0)
+static var face_override := INF   # look-dev (tests/tools/title_shot FACE=)
+var _t := 0.0
+var _spaced: FontVariation
+var _wide: FontVariation
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	Sound.ambience("")
 	Sound.music(MUSIC, -8.0)
+	_spaced = FontVariation.new()
+	_spaced.base_font = ThemeDB.fallback_font
+	_spaced.spacing_glyph = 3
+	_wide = FontVariation.new()
+	_wide.base_font = ThemeDB.fallback_font
+	_wide.spacing_glyph = 8
+	_backdrop()
+	var has_operator := CharacterStore.exists()
+	if has_operator and stand_on:
+		_stand()
+	_wordmark()
+	_build_menu(has_operator)
+	if has_operator:
+		_operator_card()
+	var build := Label.new()
+	build.text = "WORLD FRACTURE · GODOT %s" % Engine.get_version_info().string
+	build.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	build.offset_top = -28
+	build.offset_left = 16
+	build.add_theme_font_override("font", _spaced)
+	build.add_theme_font_size_override("font_size", 11)
+	build.modulate = Color(0.5, 0.55, 0.62)
+	add_child(build)
+	resized.connect(_layout)
+	_layout.call_deferred()
+	_enter()
+
+# ------------------------------------------------------------------------------------------------- the backdrop
+func _backdrop() -> void:
 	var bg := ColorRect.new()
 	bg.color = Color(0.02, 0.02, 0.05)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-	if ResourceLoader.exists(ART):
-		var art := TextureRect.new()
-		art.texture = load(ART)
-		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		art.modulate = Color(0.6, 0.6, 0.7)
-		add_child(art)
-		var fade := ColorRect.new()
-		fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		fade.color = Color(0.02, 0.02, 0.05, 0.55)
-		add_child(fade)
+	var path := ART if ResourceLoader.exists(ART) else ART_OLD
+	if ResourceLoader.exists(path):
+		_art = TextureRect.new()
+		_art.texture = load(path)
+		_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		_art.modulate = Color(0.72, 0.72, 0.82)
+		_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_art)
+	# the left falls into shadow for the menu, the bottom for the card; a vignette round the edges
+	add_child(_shade(Vector2(1, 0), [Color(0.01, 0.01, 0.04, 0.92), Color(0.01, 0.01, 0.04, 0.55), Color(0.01, 0.01, 0.04, 0.0)], [0.0, 0.38, 0.7]))
+	add_child(_shade(Vector2(0, 1), [Color(0, 0, 0, 0.0), Color(0, 0, 0, 0.0), Color(0.01, 0.01, 0.03, 0.85)], [0.0, 0.55, 1.0]))
+	add_child(_shade(Vector2(0, -1), [Color(0, 0, 0, 0.0), Color(0.01, 0.01, 0.03, 0.55)], [0.75, 1.0]))
+
+## a full-screen gradient along `dir` (1,0 = left → right; 0,1 = top → bottom; 0,-1 = bottom → top)
+func _shade(dir: Vector2, cols: Array, offs: Array) -> TextureRect:
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array(offs)
+	g.colors = PackedColorArray(cols)
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.width = 256
+	gt.height = 256
+	gt.fill_from = Vector2(0, 0) if dir.x >= 0 and dir.y >= 0 else Vector2(0, 1)
+	gt.fill_to = Vector2(1, 0) if dir.x > 0 else (Vector2(0, 1) if dir.y > 0 else Vector2(0, 0))
+	var tr := TextureRect.new()
+	tr.texture = gt
+	tr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_SCALE
+	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return tr
+
+# ------------------------------------------------------------------------------------------------- the operator's stand
+func _stand() -> void:
+	_frame = SubViewportContainer.new()
+	_frame.stretch = true
+	_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_frame)
+	var vp := SubViewport.new()
+	vp.own_world_3d = true
+	vp.transparent_bg = true
+	vp.msaa_3d = Viewport.MSAA_2X
+	_frame.add_child(vp)
+	var stage := Node3D.new()
+	vp.add_child(stage)
+	var env := Environment.new()
+	env.background_mode = Environment.BG_CLEAR_COLOR
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.55, 0.6, 0.85)
+	env.ambient_light_energy = 0.55
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	var we := WorldEnvironment.new()
+	we.environment = env
+	stage.add_child(we)
+	# the city's light on the armour: a warm key from the front left, magenta and cyan rims from behind (the neon)
+	var key := DirectionalLight3D.new()
+	key.rotation_degrees = Vector3(-24, 35, 0)
+	key.light_energy = 1.25
+	key.light_color = Color(1.0, 0.92, 0.85)
+	stage.add_child(key)
+	for r in [[Vector3(-12, 160, 0), Color(1.0, 0.35, 0.85), 1.1], [Vector3(-12, 215, 0), Color(0.35, 0.85, 1.0), 1.0]]:
+		var rim := DirectionalLight3D.new()
+		rim.rotation_degrees = r[0]
+		rim.light_color = r[1]
+		rim.light_energy = r[2]
+		stage.add_child(rim)
+	# the ring of light they stand in
+	var ring := MeshInstance3D.new()
+	var tor := TorusMesh.new()
+	tor.inner_radius = 0.46
+	tor.outer_radius = 0.5
+	ring.mesh = tor
+	var rm := StandardMaterial3D.new()
+	rm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	rm.albedo_color = CYAN
+	rm.emission_enabled = true
+	rm.emission = CYAN
+	rm.emission_energy_multiplier = 1.2
+	ring.material_override = rm
+	ring.scale = Vector3(1, 0.15, 1)
+	stage.add_child(ring)
+	var glow := MeshInstance3D.new()
+	var disc := CylinderMesh.new()
+	disc.top_radius = 0.47
+	disc.bottom_radius = 0.47
+	disc.height = 0.005
+	glow.mesh = disc
+	var gm := StandardMaterial3D.new()
+	gm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	gm.albedo_color = Color(0.3, 0.8, 1.0, 0.16)
+	gm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glow.material_override = gm
+	stage.add_child(glow)
+	# the operator, in armour
+	_model = Player.new()
+	_model.civilian = false
+	stage.add_child(_model)
+	var look := CharacterStore.load_look().duplicate(true)
+	look.hero = true
+	_model.build(look)
+	var gear := Gear.load_save()
+	if _model.rig:
+		OutfitLook.apply(_model.rig, Gear.outfit(str(gear.get("outfit", ""))))
+	_model.rotation.y = FACE
+	var cam := Camera3D.new()
+	cam.fov = 28
+	stage.add_child(cam)
+	cam.position = Vector3(0, 1.05, 4.6)
+	cam.look_at(Vector3(0, 0.95, 0))
+	cam.current = true
+
+func _process(dt: float) -> void:
+	_t += dt
+	if _model:
+		# a slow sway, never the back to the camera
+		_model.rotation.y = (FACE if face_override == INF else face_override) + 0.3 * sin(_t * 0.25)
+	if _art:
+		# the art drifts: a slow push in and across, so the front door is never a still
+		var k := 0.5 + 0.5 * sin(_t * 0.05)
+		var z := 1.06 + 0.04 * k
+		_art.size = size * z
+		_art.position = Vector2(-(z - 1.0) * size.x * (0.3 + 0.4 * k), -(z - 1.0) * size.y * 0.5)
+
+# ------------------------------------------------------------------------------------------------- the words
+func _wordmark() -> void:
 	var box := VBoxContainer.new()
-	box.custom_minimum_size = Vector2(460, 0)
-	box.add_theme_constant_override("separation", 12)
+	box.name = "Wordmark"
+	box.add_theme_constant_override("separation", 0)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(box)
-	# the menu sits on the lower part of the art, upright; on a phone turned sideways it would run off the top, so it is
-	# placed (and shrunk if it must be) to fit whatever height there is
-	var fit := func() -> void:
-		var h := box.get_combined_minimum_size().y
-		var room := size.y - 40.0
-		var k := minf(1.0, room / maxf(h, 1.0))
-		box.scale = Vector2(k, k)
-		box.size = Vector2(460, h)
-		var top := size.y - 740.0 if size.y > size.x else (size.y - h * k) * 0.5
-		box.position = Vector2(size.x * 0.5 - 230.0 * k, maxf(20.0, minf(top, size.y - h * k - 20.0)))
-	resized.connect(fit)
-	box.resized.connect(fit)
-	fit.call_deferred()
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	box.add_child(row)
 	var mark := Label.new()
 	mark.text = "▽"
-	mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	mark.add_theme_font_size_override("font_size", 54)
-	mark.modulate = Color(0.75, 0.5, 1.0)
-	box.add_child(mark)
+	mark.add_theme_font_size_override("font_size", 38)
+	mark.modulate = Color(0.78, 0.5, 1.0)
+	row.add_child(mark)
 	var title := Label.new()
-	title.text = "WORLD\nFRACTURE"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 50)
-	title.add_theme_color_override("font_shadow_color", Color(0.3, 0.9, 1.0, 0.6))
+	title.text = "WORLD FRACTURE"
+	title.add_theme_font_override("font", _wide)
+	title.add_theme_font_size_override("font_size", 38)
+	title.add_theme_color_override("font_shadow_color", Color(0.3, 0.9, 1.0, 0.55))
 	title.add_theme_constant_override("shadow_offset_x", 2)
 	title.add_theme_constant_override("shadow_offset_y", 2)
-	box.add_child(title)
+	row.add_child(title)
 	var sub := Label.new()
-	sub.text = "Nexus City · Central District"
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub.add_theme_font_size_override("font_size", 16)
+	sub.text = "NEXUS CITY · CENTRAL DISTRICT"
+	sub.add_theme_font_override("font", _spaced)
+	sub.add_theme_font_size_override("font_size", 13)
 	sub.modulate = Color(0.5, 0.85, 1.0)
 	box.add_child(sub)
-	var spacer := Control.new()
-	spacer.custom_minimum_size = Vector2(0, 8)
-	box.add_child(spacer)
-	var has_operator := CharacterStore.exists()
+
+func _build_menu(has_operator: bool) -> void:
+	_menu = VBoxContainer.new()
+	_menu.name = "Menu"
+	_menu.add_theme_constant_override("separation", 4)
+	add_child(_menu)
 	if has_operator:
-		box.add_child(_button("CONTINUE", "continue", Color(0.3, 0.95, 1.0), 60))
 		var p := Gear.profile_load()
-		var goals := Progression.daily(p)
-		var open_goals := 0
-		for g in goals:
-			if not bool(g.done):
-				open_goals += 1
-		box.add_child(_button("OPERATOR · %s · %d GOAL%s TODAY" % [Progression.line(p), open_goals, "" if open_goals == 1 else "S"], "operator", Color(0.95, 0.85, 0.4)))
-		box.add_child(_button("GAME MODES · PVP · RAIDS · RACES", "modes", Color(1.0, 0.45, 0.75)))
-		box.add_child(_button("◆ DIRECTOR", "director", Color(0.96, 0.82, 0.4)))
-		box.add_child(_button("WORLD MAP", "globe", Color(0.85, 0.9, 1.0)))
-		box.add_child(_button("NEW OPERATOR", "new", Color(0.8, 0.8, 0.85)))
+		var look := CharacterStore.load_look()
+		_item("CONTINUE", "continue", "%s · back on the Nexus street" % String(look.get("name", "Operator")), true)
+		_item("STORY", "story", story_line(p))
+		_item("DIRECTOR", "director", "Bounties, patrols and activities")
+		_item("GAME MODES", "modes", "Killbox PvP · Raids · Races")
+		_item("WORLD MAP", "globe", "Fly anywhere on the planet")
+		_item("OPERATOR", "operator", "%s · %s" % [Progression.line(p), _goals_line(p)])
 	else:
 		var welcome := Label.new()
 		welcome.text = "Make your operator, then wake up in Apartment 12-04."
-		welcome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		welcome.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		welcome.add_theme_font_size_override("font_size", 15)
-		welcome.modulate = Color(0.8, 0.85, 0.9)
-		box.add_child(welcome)
-		box.add_child(_button("NEW OPERATOR", "new", Color(0.3, 0.95, 1.0), 60))
+		welcome.custom_minimum_size = Vector2(MENU_W, 0)
+		welcome.add_theme_font_size_override("font_size", 16)
+		welcome.modulate = Color(0.82, 0.87, 0.94)
+		_menu.add_child(welcome)
+		var gap := Control.new()
+		gap.custom_minimum_size = Vector2(0, 10)
+		_menu.add_child(gap)
+		_item("NEW OPERATOR", "new", "Make your operator and begin the story", true)
+	var rule := ColorRect.new()
+	rule.color = Color(1, 1, 1, 0.14)
+	rule.custom_minimum_size = Vector2(MENU_W, 1)
+	_menu.add_child(rule)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	var st := _button("SETTINGS", "settings", Color(0.8, 0.8, 0.85))
-	st.custom_minimum_size = Vector2(224, 48)
-	row.add_child(st)
-	var acc := _button("ACCOUNT", "cloud", Color(0.8, 0.8, 0.85))
-	acc.custom_minimum_size = Vector2(224, 48)
-	row.add_child(acc)
-	box.add_child(row)
-	var build := Label.new()
-	build.text = "Godot build · %s" % Engine.get_version_info().string
-	build.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	build.position = Vector2(16, -30)
-	build.add_theme_font_size_override("font_size", 12)
-	build.modulate = Color(0.5, 0.55, 0.6)
-	add_child(build)
+	row.add_theme_constant_override("separation", 6)
+	_menu.add_child(row)
+	var small := ["SETTINGS", "settings"]
+	for s in ([small, ["ACCOUNT", "cloud"], ["NEW OPERATOR", "new"]] if has_operator else [small, ["ACCOUNT", "cloud"]]):
+		row.add_child(_small(s[0], s[1]))
+	# up / down on a keyboard or a controller walk the whole list, small row included
+	var all: Array[Control] = []
+	for b in items:
+		all.append(b)
+	for i in all.size():
+		var b: Control = all[i]
+		b.focus_neighbor_top = b.get_path_to(all[(i - 1 + all.size()) % all.size()])
+		b.focus_neighbor_bottom = b.get_path_to(all[(i + 1) % all.size()])
+	if not items.is_empty():
+		items[0].grab_focus.call_deferred()
 
-func _button(text: String, action: String, col: Color, h := 50) -> Button:
+## one menu item: its name large, a line under it of what it opens; a bar lights on the left on hover / focus
+func _item(text: String, action: String, caption: String, primary := false) -> Button:
+	var b := Button.new()
+	b.name = "Item_" + action
+	b.focus_mode = Control.FOCUS_ALL
+	b.custom_minimum_size = Vector2(MENU_W, 66 if primary else 58)
+	b.set_meta("action", action)
+	b.set_meta("label", text)
+	b.set_meta("caption", caption)
+	b.set_meta("primary", primary)
+	for st in ["normal", "hover", "pressed", "focus", "disabled"]:
+		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	# the button keeps its text (tests and screen readers read it) but draws it itself, with the caption
+	b.text = text
+	for fc in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color", "font_disabled_color"]:
+		b.add_theme_color_override(fc, Color(0, 0, 0, 0))
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.draw.connect(func(): _draw_item(b))
+	b.mouse_entered.connect(func(): b.grab_focus())
+	b.focus_entered.connect(func():
+		Sound.sfx("click", -18.0)
+		b.queue_redraw())
+	b.focus_exited.connect(b.queue_redraw)
+	b.pressed.connect(func():
+		Sound.sfx("confirm" if primary else "click", -6.0)
+		pressed.emit(action))
+	_menu.add_child(b)
+	items.append(b)
+	return b
+
+func _draw_item(b: Button) -> void:
+	var lit := b.has_focus()
+	var primary := bool(b.get_meta("primary", false))
+	var w := b.size.x
+	var h := b.size.y
+	if lit:
+		# Destiny's selection: a pale wash, a solid bar on the left, a thin rule along the top and bottom
+		b.draw_rect(Rect2(0, 0, w, h), Color(1, 1, 1, 0.08))
+		b.draw_rect(Rect2(0, 0, 4, h), CYAN if not primary else GOLD)
+		b.draw_line(Vector2(0, 0), Vector2(w, 0), Color(1, 1, 1, 0.22), 1.0)
+		b.draw_line(Vector2(0, h), Vector2(w, h), Color(1, 1, 1, 0.22), 1.0)
+	var font := _spaced
+	var big := 26 if primary else 22
+	var col := (GOLD if primary else Color.WHITE) if lit else (Color(1.0, 0.9, 0.65) if primary else Color(0.88, 0.9, 0.95))
+	b.draw_string(font, Vector2(18, big + 6), String(b.get_meta("label", "")), HORIZONTAL_ALIGNMENT_LEFT, w - 30, big, col)
+	b.draw_string(ThemeDB.fallback_font, Vector2(19, big + 26), String(b.get_meta("caption", "")), HORIZONTAL_ALIGNMENT_LEFT, w - 30, 13, Color(DIM.r, DIM.g, DIM.b, 1.0 if lit else 0.75))
+	if lit:
+		b.draw_string(ThemeDB.fallback_font, Vector2(w - 26, h * 0.5 + 7), "›", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(1, 1, 1, 0.7))
+
+func _small(text: String, action: String) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.custom_minimum_size = Vector2(460, h)
-	b.add_theme_font_size_override("font_size", 20 if h >= 60 else 16)
-	b.add_theme_color_override("font_color", col)
+	b.name = "Item_" + action + ("_new" if action == "new" else "")
+	b.focus_mode = Control.FOCUS_ALL
+	b.custom_minimum_size = Vector2((MENU_W - 12.0) / 3.0, 40)
+	b.add_theme_font_override("font", _spaced)
+	b.add_theme_font_size_override("font_size", 12)
+	b.add_theme_color_override("font_color", DIM)
+	b.add_theme_color_override("font_focus_color", Color.WHITE)
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	var n := StyleBoxFlat.new()
+	n.bg_color = Color(1, 1, 1, 0.05)
+	n.border_color = Color(1, 1, 1, 0.12)
+	n.set_border_width_all(1)
+	var f := n.duplicate() as StyleBoxFlat
+	f.bg_color = Color(1, 1, 1, 0.12)
+	f.border_color = CYAN
+	b.add_theme_stylebox_override("normal", n)
+	b.add_theme_stylebox_override("hover", f)
+	b.add_theme_stylebox_override("focus", f)
+	b.add_theme_stylebox_override("pressed", f)
+	b.mouse_entered.connect(func(): b.grab_focus())
 	b.pressed.connect(func():
-		Sound.sfx("confirm" if h >= 60 else "click", -6.0)
+		Sound.sfx("click", -6.0)
 		pressed.emit(action))
+	items.append(b)
 	return b
+
+# ------------------------------------------------------------------------------------------------- the operator's card
+func _operator_card() -> void:
+	var look := CharacterStore.load_look()
+	var p := Gear.profile_load()
+	var gear := Gear.load_save()
+	var lv := Progression.level_for(int(p.get("xp", 0)))
+	_card = VBoxContainer.new()
+	_card.name = "Card"
+	_card.add_theme_constant_override("separation", 2)
+	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_card)
+	var name_l := Label.new()
+	name_l.text = String(look.get("name", "Operator")).to_upper()
+	name_l.add_theme_font_override("font", _wide)
+	name_l.add_theme_font_size_override("font_size", 26)
+	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_card.add_child(name_l)
+	var cls := Label.new()
+	cls.text = "%s  ·  LEVEL %d" % [String(look.get("frame", "goliath")).to_upper(), lv]
+	cls.add_theme_font_override("font", _spaced)
+	cls.add_theme_font_size_override("font_size", 13)
+	cls.modulate = Color(0.75, 0.82, 0.95)
+	cls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_card.add_child(cls)
+	var pw := Label.new()
+	pw.text = "✦ %d" % int(Gear.operator_power(gear, lv))
+	pw.add_theme_font_size_override("font_size", 30)
+	pw.modulate = GOLD
+	pw.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_card.add_child(pw)
+	var goals := Label.new()
+	goals.text = _goals_line(p).to_upper()
+	goals.add_theme_font_override("font", _spaced)
+	goals.add_theme_font_size_override("font_size", 11)
+	goals.modulate = DIM
+	goals.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_card.add_child(goals)
+
+func _goals_line(p: Dictionary) -> String:
+	var open := 0
+	for g in Progression.daily(p):
+		if not bool(g.done):
+			open += 1
+	return "%d daily goal%s left" % [open, "" if open == 1 else "s"] if open > 0 else "Daily goals done"
+
+## where the main story picks up: Mission 01 before the opening, the Fracture Descent between Missions 10 and 11, else
+## the next mission of the main story by its number and title
+static func story_line(p: Dictionary) -> String:
+	if not bool(p.get("m1_drop", false)):
+		return "Mission 01 · The Fracture"
+	var done: Array = p.get("aftershock_done", []) if p.get("aftershock_done") is Array else []
+	if done.has("10") and not preload("res://scripts/mission/descent.gd").chapter_cleared():
+		return "The Fracture Descent · the road out of Nexus"
+	if not FileAccess.file_exists(STORY):
+		return "The main story"
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(STORY))
+	if not (d is Dictionary):
+		return "The main story"
+	for m in (d as Dictionary).get("missions", []):
+		if not done.has(String(m.id)):
+			return "Mission %s · %s" % [String(m.id), String(m.title)]
+	return "The story so far — every mission played"
+
+# ------------------------------------------------------------------------------------------------- layout
+func _layout() -> void:
+	var w := size.x
+	var h := size.y
+	var upright := h > w
+	var wm: Control = get_node_or_null("Wordmark")
+	if wm:
+		wm.position = Vector2(24, 18) if upright else Vector2(48, 32)
+	var menu_h := _menu.get_combined_minimum_size().y
+	if upright:
+		# a phone held upright: the operator on top, the menu along the bottom, full width
+		var k := minf(1.0, (w - 32.0) / MENU_W)
+		_menu.scale = Vector2(k, k)
+		_menu.position = Vector2((w - MENU_W * k) * 0.5, h - menu_h * k - 40.0)
+		if _frame:
+			_frame.position = Vector2(w * 0.1, 80)
+			_frame.size = Vector2(w * 0.8, maxf(200.0, _menu.position.y - 190.0))
+		if _card:
+			_card.position = Vector2(0, _menu.position.y - 124.0)
+			_card.size = Vector2(w, 100)
+	else:
+		var k := minf(1.0, (h - 150.0) / maxf(menu_h, 1.0))
+		_menu.scale = Vector2(k, k)
+		_menu.position = Vector2(48, maxf(110.0, (h - menu_h * k) * 0.5 + 30.0))
+		if _frame:
+			var fw := minf(w * 0.36, h * 0.75)
+			_frame.size = Vector2(fw, h * 0.8)
+			_frame.position = Vector2(w * 0.72 - fw * 0.5, h * 0.0)
+		if _card:
+			_card.size = Vector2(360, 100)
+			_card.position = Vector2(w * 0.72 - 180.0, h - 128.0)
+
+## the menu slides in from the left, item after item; the card fades up
+func _enter() -> void:
+	var i := 0
+	for c in _menu.get_children():
+		if c is CanvasItem:
+			(c as CanvasItem).modulate.a = 0.0
+			var tw := create_tween()
+			tw.tween_interval(0.06 * i)
+			tw.tween_property(c, "modulate:a", 1.0, 0.35)
+			i += 1
+	if _card:
+		_card.modulate.a = 0.0
+		create_tween().tween_property(_card, "modulate:a", 1.0, 0.8).set_delay(0.4)
 
 func _exit_tree() -> void:
 	Sound.music_stop()

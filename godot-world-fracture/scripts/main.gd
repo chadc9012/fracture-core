@@ -505,6 +505,11 @@ func _title_action(action: String) -> void:
 		"continue":
 			_close_title()
 			_open_street(true, "nexus", true)
+		"story":
+			# the main story at the next mission (title.gd STORY): the street, then the crash-site transport at once
+			_close_title()
+			_open_street(true, "nexus", true)
+			_street_door.call_deferred("descent")
 		"new":
 			_close_title()
 			_back_to_title = true
