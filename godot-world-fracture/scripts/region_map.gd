@@ -66,6 +66,7 @@ const ACT_KINDS := {
 	"strike": { "label": "VANGUARD STRIKE", "glyph": "✦", "color": Color(0.55, 0.75, 1.0) },
 	"story": { "label": "STORY", "glyph": "◆", "color": Color(1.0, 0.82, 0.3) },
 	"event": { "label": "PUBLIC EVENT", "glyph": "!", "color": Color(1.0, 0.7, 0.25) },
+	"dungeon": { "label": "DUNGEON", "glyph": "∏", "color": Color(0.72, 0.5, 1.0) },     # dungeon_entrances.gd: once found
 }
 const LANDING_CATS := ["airport", "terminal", "port"]
 const STRIKE_CATS := ["ruins", "hazard", "cave", "spire", "outpost", "wreck", "landmark", "research", "temple", "camp", "peak", "industrial"]
@@ -955,6 +956,7 @@ func _show_card() -> void:
 			"patrol": go_txt = "LAUNCH PATROL"
 			"strike": go_txt = "LAUNCH STRIKE"
 			"story": go_txt = "LAUNCH"
+			"dungeon": go_txt = "LAUNCH DUNGEON"
 		if go_txt != "" and not in_game:
 			var gb := _btn(go_txt)
 			gb.add_theme_color_override("font_color", (ACT_KINDS[String(_picked.act)].color as Color).lightened(0.2))
@@ -1058,6 +1060,14 @@ static func activities(id: String, md: Dictionary) -> Array:
 		var stp := Vector2(float(st.x), float(st.z)) if not st.is_empty() else centre - Vector2(float(b.span) * 0.2, 0)
 		out.append({ "act": "story", "name": "FRACTURE DESCENT · " + String(STORY_LANDS[id]), "x": stp.x, "z": stp.y, "action": "descent", "arg": "",
 			"power": 0, "desc": "The story's road out of Nexus: the forest relays, the swamps, the Neon core and the Lockdown Warden." })
+	# the land's dungeon, once its way in has been found out here (dungeon_entrances.gd, owner Dec 2)
+	var DE := load("res://scripts/dungeon/dungeon_entrances.gd")
+	if DE.LANDS.has(id) and DE.is_found(String(DE.LANDS[id].id)):
+		var taken: Array = out.map(func(a): return Vector2(float(a.x), float(a.z)))
+		var dp: Vector2 = DE.map_spot(id, md, taken)
+		var dd: Dictionary = load("res://scripts/dungeon/dungeon_view.gd").dungeon(String(DE.LANDS[id].id))
+		out.append({ "act": "dungeon", "name": String(dd.get("name", "Dungeon")).to_upper(), "x": dp.x, "z": dp.y, "action": "dungeon",
+			"arg": String(DE.LANDS[id].id), "power": 0, "desc": String(dd.get("blurb", "A dungeon. Its way in stands here, sealed."))})
 	# the live public event, while a patrol runs one here
 	var ev := Waypoint.get_event()
 	if String(ev.get("map", "")) == id:

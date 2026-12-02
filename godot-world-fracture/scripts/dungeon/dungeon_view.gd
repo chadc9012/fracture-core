@@ -244,7 +244,12 @@ func _picker() -> void:
 		var d: Dictionary = dungeon(id)
 		var b := Button.new()
 		var clears := int((Gear.profile_load().get("dungeon_clears", {}) as Dictionary).get(id, 0))
-		b.text = "%s  ·  %s\n%s%s" % [String(d.name).to_upper(), String(d.region), String(d.blurb), ("\ncleared ×%d" % clears) if clears > 0 else ""]
+		# found out in its land (dungeon_entrances.gd): the gateway mark and FOUND; else where its way in waits
+		var found: bool = (Gear.profile_load().get("dungeons_found", {}) as Dictionary).has(id)
+		b.text = "%s%s  ·  %s\n%s%s" % ["∏ " if found else "", String(d.name).to_upper(), ("FOUND · " if found else "") + String(d.region),
+			String(d.blurb) if found else "Its way in is somewhere in %s — find it on foot." % String(d.region), ("\ncleared ×%d" % clears) if clears > 0 else ""]
+		if found:
+			b.add_theme_color_override("font_color", Color(0.85, 0.72, 1.0))
 		b.custom_minimum_size = Vector2(445, 84)
 		b.clip_text = true
 		b.pressed.connect(func():

@@ -24,6 +24,8 @@ const Sovereign := preload("res://scripts/mission/sky_sovereign.gd")
 const Enemies := preload("res://scripts/combat/enemies.gd")
 const Progression := preload("res://scripts/progress/progression.gd")
 const SafeZones := preload("res://scripts/world/safe_zones.gd")
+const Entrances := preload("res://scripts/dungeon/dungeon_entrances.gd")
+const DungeonView := preload("res://scripts/dungeon/dungeon_view.gd")
 
 var dest := "THA"
 ## walk a map straight from the street rather than off a flight (the HIGHLANDS FUNICULAR door: "nexus" with `on_cap`)
@@ -87,6 +89,12 @@ func _ready() -> void:
 			start = Vector2(float(poi.x), float(poi.z))
 	region.show_region(id, start, Region3D.Mode.PLAY)
 	map_id = id
+	# the land's dungeon has its way in out here (owner, Dec 2): built before the operator takes the region's boxes
+	var taken: Array = []
+	for a in preload("res://scripts/region_map.gd").activities(id, Data.map(id)):
+		if not String(a.act) in ["dungeon", "event"]:
+			taken.append(Vector2(float(a.x), float(a.z)))
+	gate = Entrances.build(region, id, taken)
 	controls = TouchControls.new()
 	add_child(controls)
 	beacon = load("res://scripts/nav/waypoint_beacon.gd").new()
@@ -208,6 +216,8 @@ func _process(dt: float) -> void:
 	if overlook and overlook.step(dt):
 		return
 	operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
+	if _step_gate(dt):
+		return
 	if beacon:
 		beacon.step(dt, operator)
 	_safe_step(dt)
@@ -248,6 +258,60 @@ func _process(dt: float) -> void:
 	var g = gunplay.gun()
 	controls.weapon_name.text = g.display_name() if armed else "UNARMED"
 	controls.ammo.text = ("RELOADING" if g.reloading > 0.0 else g.ammo_text()) if armed else ""
+
+## the land's dungeon entrance (dungeon_entrances.gd): its seal turns; within FIND_R it is found (toast, the profile, its
+## nav marker from then on); at the seal, ENTER opens the dungeon (true: this frame went to that)
+var gate: Dictionary = {}
+var _gate_prompt := false
+var dungeon_view: Control
+func _step_gate(dt: float) -> bool:
+	if gate.is_empty():
+		return false
+	(gate.ring as Node3D).rotate_object_local(Vector3.UP, dt * 0.35)
+	var name := String(DungeonView.dungeon(String(gate.id)).get("name", "Dungeon"))
+	var at: Vector3 = gate.at
+	var d := Vector2(operator.position.x - at.x, operator.position.z - at.z).length()
+	if d < Entrances.FIND_R and not gate.get("shown", false):
+		if Entrances.mark_found(String(gate.id), map_id, gate.at_map):
+			controls.toast("DUNGEON DISCOVERED · %s" % name)
+		gate.shown = true
+		Entrances.show_marker(gate, name)
+	elif not gate.get("shown", false) and Entrances.is_found(String(gate.id), profile):
+		gate.shown = true
+		Entrances.show_marker(gate, name)
+	var near := d < Entrances.ENTER_R and absf(operator.position.y - at.y) < 3.5
+	if near != _gate_prompt:
+		_gate_prompt = near
+		controls.prompt(("ENTER  %s" % name.to_upper()) if near else "")
+	if near and controls.take_enter():
+		_gate_prompt = false
+		controls.prompt("")
+		enter_dungeon()
+		return true
+	return false
+
+## into the land's dungeon from its way in: this view sleeps under it (its 3D not drawn) and you walk back out of the
+## doorway when it closes
+func enter_dungeon() -> void:
+	if dungeon_view or gate.is_empty():
+		return
+	var v := DungeonView.new()
+	v.dungeon_id = String(gate.id)
+	dungeon_view = v
+	v.set_anchors_preset(Control.PRESET_FULL_RECT)
+	v.closed.connect(func():
+		v.queue_free()
+		dungeon_view = null
+		visible = true
+		process_mode = Node.PROCESS_MODE_INHERIT
+		region._vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		var out: Vector3 = (gate.node as Node3D).transform * Vector3(0, 0, 7.5)
+		operator.position = Vector3(out.x, region.ground(out.x, out.z), out.z)
+		operator.velocity = Vector3.ZERO)
+	visible = false
+	process_mode = Node.PROCESS_MODE_DISABLED
+	region._vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	get_parent().add_child(v)
 
 ## the unique encounters' world and site clues (encounters.gd): walking near one of this region's places records it
 var _clue_seen := {}

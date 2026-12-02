@@ -600,6 +600,16 @@ func _director_launch(action: String, arg: String) -> void:
 			_open_side_board()
 		"journal":
 			_open_journal()
+		"dungeon":
+			# a dungeon whose way in has been found (the land map's DUNGEON node, dungeon_entrances.gd): straight in
+			var dv: Control = load("res://scripts/dungeon/dungeon_view.gd").new()
+			dv.dungeon_id = arg
+			dv.set_anchors_preset(Control.PRESET_FULL_RECT)
+			dv.closed.connect(func():
+				dv.queue_free()
+				_planet_live(true))
+			_planet_live(false)
+			add_child(dv)
 		"strike":
 			# a Vanguard strike (strike.gd) in its land; "rift" is the Rift Gate's boss arena; "" the playlist's pick
 			if arg == "rift":
