@@ -33,15 +33,15 @@ const PHASES := [
 ]
 ## the void army: raid names over the trooper bodies (enemies.gd types)
 const VOID := {
-	"Void Reaver": "executor", "Void Vanguard": "elite", "Void Arcanist": "marksman", "Void Sentinel": "drone",
+	"Null Reaver": "executor", "Null Bastion": "elite", "Null Arcanist": "marksman", "Null Sentinel": "drone",
 }
 const GATE_WAVES := [
-	["Void Reaver", "Void Reaver", "Void Vanguard"],
-	["Void Reaver", "Void Reaver", "Void Reaver", "Void Arcanist"],
-	["Void Vanguard", "Void Vanguard", "Void Reaver", "Void Sentinel"],
-	["Void Reaver", "Void Reaver", "Void Arcanist", "Void Arcanist", "Void Sentinel"],
-	["Void Vanguard", "Void Vanguard", "Void Vanguard", "Void Reaver", "Void Reaver"],
-	["Void Vanguard", "Void Arcanist", "Void Arcanist", "Void Sentinel", "Void Sentinel", "Void Reaver"],
+	["Null Reaver", "Null Reaver", "Null Bastion"],
+	["Null Reaver", "Null Reaver", "Null Reaver", "Null Arcanist"],
+	["Null Bastion", "Null Bastion", "Null Reaver", "Null Sentinel"],
+	["Null Reaver", "Null Reaver", "Null Arcanist", "Null Arcanist", "Null Sentinel"],
+	["Null Bastion", "Null Bastion", "Null Bastion", "Null Reaver", "Null Reaver"],
+	["Null Bastion", "Null Arcanist", "Null Arcanist", "Null Sentinel", "Null Sentinel", "Null Reaver"],
 ]
 const PYLON_RATE := 1.0 / 22.0      # a held pylon fills in 22 s
 const PYLON_DRAIN := 1.0 / 30.0

@@ -542,7 +542,7 @@ func set_loadout(list: Array) -> void:
 		var g := Weapons.Gun.new(f)
 		g.label = String(w.name)
 		g.mult = float(w.mult)
-		g.element = String(w.get("element", "KINETIC")).to_upper()
+		g.element = String(w.get("element", "BALLISTIC")).to_upper()
 		g.rarity = String(w.get("rarity", ""))
 		g.perks = Weapons.item_perks(String(w.get("id", w.name)), f, g.rarity, String(w.name))
 		# the piece's mod and the legs' Dexterity (gear_store.gd MODS, folded into feats by apply_mods)
@@ -657,7 +657,7 @@ func _card() -> void:
 	var g: Weapons.Gun = gun()
 	var st := Weapons.stats(g.frame, g.mult, g.element, g.perks)
 	var line := "%s · %s" % [g.display_name().to_upper(), st.category]
-	if g.element != "KINETIC":
+	if g.element != "BALLISTIC":
 		line += " · " + g.element
 	if not (st.perks as Array).is_empty():
 		line += " · " + ", ".join(st.perks)
@@ -864,8 +864,8 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 			if head:
 				dmg *= float(feats.get("head", 1.0))
 			dmg *= feat_out()
-		var energy: bool = g.frame == "FUSION" or g.element != "KINETIC"
-		var res: Dictionary = hit_t.take(dmg, energy, float(el.shield) if g.element != "KINETIC" else 1.5)
+		var energy: bool = g.frame == "FUSION" or g.element != "BALLISTIC"
+		var res: Dictionary = hit_t.take(dmg, energy, float(el.shield) if g.element != "BALLISTIC" else 1.5)
 		if not cover:
 			_element(hit_t, g, end)
 		if float(res.shield) > 0.0:

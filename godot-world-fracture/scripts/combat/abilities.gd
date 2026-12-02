@@ -30,10 +30,10 @@ const KITS := {
 	"nyx": [
 		{ "id": "shadow_step", "name": "SHADOW STEP", "cool": 12.0, "color": Color(0.7, 0.4, 1.0), "dist": 8.0, "seconds": 3.0 },
 		{ "id": "blades", "name": "PHANTOM BLADES", "cool": 12.0, "color": Color(0.85, 0.5, 1.0), "dmg": 35.0, "count": 3, "reach": 22.0 },
-		{ "id": "blade_dance", "name": "BLADE DANCE", "super": true, "color": Color(0.8, 0.35, 1.0), "dmg": 80.0, "count": 6, "reach": 14.0 },
+		{ "id": "blade_dance", "name": "PHANTOM WALTZ", "super": true, "color": Color(0.8, 0.35, 1.0), "dmg": 80.0, "count": 6, "reach": 14.0 },
 	],
 	"cipher": [
-		{ "id": "arc_surge", "name": "ARC SURGE", "cool": 10.0, "color": Color(0.4, 0.9, 1.0), "dmg": 40.0, "count": 4, "reach": 16.0 },
+		{ "id": "arc_surge", "name": "VOLT SURGE", "cool": 10.0, "color": Color(0.4, 0.9, 1.0), "dmg": 40.0, "count": 4, "reach": 16.0 },
 		{ "id": "gravity_well", "name": "GRAVITY WELL", "cool": 16.0, "color": Color(0.55, 0.4, 1.0), "radius": 5.0, "seconds": 5.0, "reach": 30.0 },
 		{ "id": "resonance", "name": "RESONANCE BLAST", "super": true, "color": Color(0.35, 0.9, 1.0), "dmg": 200.0, "radius": 10.0 },
 	],

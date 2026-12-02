@@ -80,6 +80,10 @@ func refresh() -> void:
 		c.queue_free()
 	if id == "bounties":
 		_board()
+	elif id == "decoder":
+		_decoder()
+	elif id == "peddler":
+		_peddler()
 	else:
 		_vendor()
 	if note != "":
@@ -95,9 +99,7 @@ func _vendor() -> void:
 	var p := Gear.profile_load()
 	var gear := Gear.load_save()
 	var power := Gear.operator_power(gear, int(p.get("level", Progression.level_for(int(p.get("xp", 0))))))
-	_box.add_child(_lbl("THE TOWER  ·  " + String(v.title), 11, col))
-	var t := _lbl(String(v.name), 28, INK)
-	_box.add_child(t)
+	_head(v)
 	var line := _lbl(String(v.line), 13, Color(0.82, 0.85, 0.9), false)
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_box.add_child(line)
@@ -118,14 +120,14 @@ func _vendor() -> void:
 	_box.add_child(_lbl("%d / %d TO THE NEXT RANK%s" % [rp.x, rp.y, "" if ranks_left > 0 else "  ·  MAX"], 10, DIM))
 	var pk := Vendors.packages(p, id)
 	if pk > 0:
-		var cb := _btn("COLLECT %d PACKAGE%s  ·  LEGENDARY ENGRAM + %d NEX EACH" % [pk, "" if pk == 1 else "S", Vendors.PACKAGE_NEX], col)
+		var cb := _btn("COLLECT %d PACKAGE%s  ·  LEGENDARY CIPHER + %d NEX EACH" % [pk, "" if pk == 1 else "S", Vendors.PACKAGE_NEX], col)
 		cb.pressed.connect(func():
 			var p2 := Gear.profile_load()
 			var g2 := Gear.load_save()
 			var res := Vendors.collect(p2, g2, id, power, randi())
 			Gear.save(g2)
 			Gear.profile_save(p2)
-			note = "Collected %d package%s: +%d Nex and %d Legendary engram%s." % [int(res.n), "" if int(res.n) == 1 else "s", int(res.nex), (res.engrams as Array).size(), "" if (res.engrams as Array).size() == 1 else "s"]
+			note = "Collected %d package%s: +%d Nex and %d Legendary cipher%s." % [int(res.n), "" if int(res.n) == 1 else "s", int(res.nex), (res.engrams as Array).size(), "" if (res.engrams as Array).size() == 1 else "s"]
 			_sfx("confirm")
 			refresh())
 		_box.add_child(cb)
@@ -155,7 +157,7 @@ func _stock_card(row: Dictionary, p: Dictionary) -> Control:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	card.add_child(v)
-	v.add_child(_lbl(String(row.rarity).to_upper() + "  ·  " + String(Gear.SLOT_NAME.get(String(row.slot), row.slot)).to_upper(), 10, rc))
+	v.add_child(_lbl(Gear.rarity_label(String(row.rarity)).to_upper() + "  ·  " + String(Gear.SLOT_NAME.get(String(row.slot), row.slot)).to_upper(), 10, rc))
 	var nm := _lbl(String(row.name).to_upper(), 15, INK)
 	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nm.custom_minimum_size.x = 200
@@ -175,7 +177,7 @@ func _stock_card(row: Dictionary, p: Dictionary) -> Control:
 			Gear.save(g2)
 			Gear.profile_save(p2)
 			var post := String(Gear.find_any(g2, "buy-%d" % (int(g2.next_id) - 1)).get("where", "")) == "postmaster"
-			note = "Bought %s.%s" % [String(row.name), "  The slot was full: it's at the Postmaster." if post else ""]
+			note = "Bought %s.%s" % [String(row.name), "  The slot was full: it's at the Dead Drop." if post else ""]
 			_sfx("confirm")
 		else:
 			note = why
@@ -184,11 +186,62 @@ func _stock_card(row: Dictionary, p: Dictionary) -> Control:
 	v.add_child(b)
 	return card
 
+## the role big (what they do), the person under it, their line
+func _head(v: Dictionary) -> void:
+	var col: Color = v.color
+	_box.add_child(_lbl("HIGHWATCH  ·  " + String(v.name), 11, col))
+	var t := _lbl(String(v.title), 28, INK)
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_box.add_child(t)
+
+# --------------------------------------------------------------------------------------------- the weekend trader
+func _peddler() -> void:
+	var v: Dictionary = Vendors.PEDDLER
+	var p := Gear.profile_load()
+	var gear := Gear.load_save()
+	var power := Gear.operator_power(gear, int(p.get("level", Progression.level_for(int(p.get("xp", 0))))))
+	_head(v)
+	var line := _lbl(String(v.line), 13, Color(0.82, 0.85, 0.9), false)
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_box.add_child(line)
+	_box.add_child(_rule())
+	if not Vendors.peddler_here():
+		_box.add_child(_lbl("GONE FOR THE WEEK  ·  BACK ON FRIDAY", 13, DIM))
+		return
+	_box.add_child(_lbl("THIS WEEKEND ONLY  ·  GONE ON TUESDAY", 11, v.color))
+	var grid := HFlowContainer.new()
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
+	_box.add_child(grid)
+	for row in Vendors.stock("peddler", power):
+		grid.add_child(_stock_card(row, p))
+
+# --------------------------------------------------------------------------------------------- the decoder
+func _decoder() -> void:
+	var v: Dictionary = Vendors.DECODER
+	_head(v)
+	var line := _lbl(String(v.line), 13, Color(0.82, 0.85, 0.9), false)
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_box.add_child(line)
+	_box.add_child(_rule())
+	var n := Gear.sealed(Gear.load_save()).size()
+	_box.add_child(_lbl("YOU CARRY %d CIPHER%s" % [n, "" if n == 1 else "S"], 13, v.color if n > 0 else DIM))
+	var b := _btn("DECODE ALL" if n > 0 else "NOTHING TO DECODE", v.color if n > 0 else Color(0, 0, 0, 0))
+	b.disabled = n == 0
+	b.pressed.connect(func():
+		var g := Gear.load_save()
+		var got := Vendors.decode_all(g)
+		Gear.save(g)
+		note = "Decoded %d: %s." % [got.size(), ", ".join(got.map(func(it): return String(it.name)))] if not got.is_empty() else "Nothing opened."
+		_sfx("confirm")
+		refresh())
+	_box.add_child(b)
+
 # --------------------------------------------------------------------------------------------- the bounty board
 func _board() -> void:
 	var col := Color(0.55, 0.9, 0.6)
 	var p := Gear.profile_load()
-	_box.add_child(_lbl("THE TOWER  ·  BOUNTY BOARD", 11, col))
+	_box.add_child(_lbl("HIGHWATCH  ·  BOUNTY BOARD", 11, col))
 	_box.add_child(_lbl("TODAY'S BOUNTIES", 28, INK))
 	var held: Array = Bounties.held(p)
 	_box.add_child(_lbl("HOLDING %d / %d  ·  RESETS IN %dH" % [held.size(), Bounties.HOLD, int(Vendors.reset_in() / 3600)], 11, DIM))

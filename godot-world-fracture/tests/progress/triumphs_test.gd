@@ -1,5 +1,5 @@
 extends SceneTree
-## Triumphs & Seals (progress/triumphs.gd; owner, Dec 1: "Triumphs & Seals"): the lifetime counters ride progression.gd
+## Triumphs & Seals (progress/triumphs.gd; owner, Dec 1: "Honors & Emblems"): the lifetime counters ride progression.gd
 ## `event` / `grant`, a finished triumph toasts once, claiming pays Nex and score, a seal's five claimed make its title
 ## yours, and the title can be worn.
 ##   godot --headless --path godot-world-fracture --script res://tests/progress/triumphs_test.gd
@@ -27,7 +27,7 @@ func _init() -> void:
 		toasts.append_array(Progression.event(p, "kill", 1).filter(func(r: Dictionary) -> bool: return bool(r.get("triumph", false))))
 	check("499 kills: not yet (%d / 500)" % T.progress(p, g, "hundreds_fall"), not T.is_done(p, g, "hundreds_fall") and toasts.is_empty())
 	toasts.append_array(Progression.event(p, "kill", 1).filter(func(r: Dictionary) -> bool: return bool(r.get("triumph", false))))
-	check("the 500th finishes Hundreds Fall and toasts once", T.is_done(p, g, "hundreds_fall") and toasts.size() == 1 and Progression.toast_line(toasts[0]).begins_with("TRIUMPH COMPLETE"))
+	check("the 500th finishes Hundreds Fall and toasts once", T.is_done(p, g, "hundreds_fall") and toasts.size() == 1 and Progression.toast_line(toasts[0]).begins_with("HONOR COMPLETE"))
 	check("and never again", Progression.event(p, "kill", 1).filter(func(r: Dictionary) -> bool: return bool(r.get("triumph", false))).is_empty())
 	var res := Progression.grant(p, "boss", 10, 10)
 	check("grant counts too (bosses %d)" % T.progress(p, g, "giant_slayer"), T.progress(p, g, "giant_slayer") == 1)
@@ -48,12 +48,12 @@ func _init() -> void:
 		var t: Dictionary = T.TRIUMPHS[id]
 		T.records(p).counts[t.kind] = int(t.target)
 		T.claim(p, g, String(id))
-	check("five claimed: the Vanguard seal is done", T.seal_done(p, "vanguard") and T.seal_claimed(p, "vanguard") == 5)
-	check("and its title is yours", "Vanguard" in (p.titles as Array))
-	check("wearing it", T.wear_title(p, "Vanguard") and T.worn_title(p) == "Vanguard")
+	check("five claimed: the Spearhead seal is done", T.seal_done(p, "vanguard") and T.seal_claimed(p, "vanguard") == 5)
+	check("and its title is yours", "Spearhead" in (p.titles as Array))
+	check("wearing it", T.wear_title(p, "Spearhead") and T.worn_title(p) == "Spearhead")
 	check("a title you don't hold can't be worn", not T.wear_title(p, "Curator"))
 	check("two finished and waiting: Power Climb, Modder (%d)" % T.claimable(p, g), T.claimable(p, g) == 2)
 	var p2: Dictionary = JSON.parse_string(JSON.stringify(p))
-	check("all of it survives a save (score %d)" % T.score(p2), T.score(p2) == T.score(p) and T.worn_title(p2) == "Vanguard")
-	print("Triumphs test: ", ok)
+	check("all of it survives a save (score %d)" % T.score(p2), T.score(p2) == T.score(p) and T.worn_title(p2) == "Spearhead")
+	print("Honors test: ", ok)
 	quit(0 if ok else 1)

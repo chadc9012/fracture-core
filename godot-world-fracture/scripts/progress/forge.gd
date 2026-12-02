@@ -23,7 +23,7 @@ const MATERIALS := {
 	"core": { "name": "Resonant Core", "color": Color(0.35, 0.85, 1.0), "text": "Quests, elites, Killbox wins, army pay." },
 	"shard": { "name": "Rift Shard", "color": Color(0.8, 0.45, 1.0), "text": "Bosses and raids." },
 	"aether": { "name": "Aether Thread", "color": Color(1.0, 0.85, 0.4), "text": "Raids and uniques." },
-	"filament": { "name": "Void Filament", "color": Color(1.0, 0.35, 0.5), "text": "Uniques and unique scenarios. Burn one at the anvil for three times the Legendary odds." },
+	"filament": { "name": "Null Filament", "color": Color(1.0, 0.35, 0.5), "text": "Uniques and unique scenarios. Burn one at the anvil for three times the Legendary odds." },
 }
 ## what a payment yields, by Progression.grant's source
 const YIELD := {
@@ -205,7 +205,7 @@ static func strike(p: Dictionary, gear: Dictionary, bp: String, op_power: float,
 	if not can_afford(p, b):
 		return { "error": "Not enough materials." }
 	if catalyst and mats(p, "filament") < 1:
-		return { "error": "No Void Filament to burn." }
+		return { "error": "No Null Filament to burn." }
 	for m in b.cost:
 		give(p, String(m), -int(b.cost[m]))
 	if catalyst:

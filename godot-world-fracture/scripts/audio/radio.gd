@@ -79,7 +79,7 @@ static func pirate_line(topic: String, day: int = -1) -> String:
 		"exotic":
 			for o in stock:
 				if bool(o.get("exotic", false)):
-					return "this week's exotic at Rusty Trigger: %s · %d Nex" % [String(o.name), int(o.price)]
+					return "this week's relic at Rusty Trigger: %s · %d Nex" % [String(o.name), int(o.price)]
 		"hot":
 			for o in stock:
 				if bool(o.get("hot", false)):

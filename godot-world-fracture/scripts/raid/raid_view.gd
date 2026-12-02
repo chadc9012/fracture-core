@@ -749,10 +749,10 @@ func _on_operator_down() -> void:
 	_respawn_t = 5.0
 	if not authority():
 		net_raid.send("down", {})
-		controls.toast("You're down · the fireteam loses a life")
+		controls.toast("You're down · the squad loses a life")
 		return
 	if raid.lose_life():
-		_wiped("The fireteam is out of lives")
+		_wiped("The squad is out of lives")
 	else:
 		controls.toast("You're down · %d lives left" % raid.lives)
 
@@ -967,7 +967,7 @@ func _step_boss(dt: float) -> void:
 			for i in 3:
 				_conduit_visible(i, true)
 			for k in (3 if auth else 0):
-				_spawn_void("Void Vanguard", pylon_pos[k] * 0.7)
+				_spawn_void("Null Bastion", pylon_pos[k] * 0.7)
 		if raid.phase == 3:
 			boss_mat.set_shader_parameter("exposed", 1.0)
 	# Phase II: hold the conduits
@@ -1062,7 +1062,7 @@ func _attacks(dt: float) -> void:
 			controls.toast("Astravore calls its guardians")
 			for k in 2:
 				var a := _rng.randf() * TAU
-				_spawn_void("Void Vanguard" if k == 0 else "Void Reaver", Vector3(cos(a) * 10.0, 0, sin(a) * 10.0))
+				_spawn_void("Null Bastion" if k == 0 else "Null Reaver", Vector3(cos(a) * 10.0, 0, sin(a) * 10.0))
 
 ## a beam's warning line along the floor (every screen; the leader picks where)
 func beam_start(from: Vector3, dir: Vector3) -> void:
@@ -1180,10 +1180,10 @@ func _raid_cleared() -> void:
 	var extra := ""
 	if rw.item != "":
 		var gear := Gear.load_save()
-		gear.items.append({ "id": "drop-%d" % int(gear.next_id), "name": String(rw.item), "slot": "primary", "element": "Void", "frame": "SNIPER", "cls": "", "rarity": "Exotic", "power": int(Gear.operator_power(gear, int(p.level))) + 30, "level": 1, "source": "Raid 01 · The Hollow Star" })
+		gear.items.append({ "id": "drop-%d" % int(gear.next_id), "name": String(rw.item), "slot": "primary", "element": "Null", "frame": "SNIPER", "cls": "", "rarity": "Exotic", "power": int(Gear.operator_power(gear, int(p.level))) + 30, "level": 1, "source": "Raid 01 · The Hollow Star" })
 		gear.next_id = int(gear.next_id) + 1
 		Gear.save(gear)
-		extra = "\nEXOTIC  %s\nTITLE  %s" % [rw.item, rw.title]
+		extra = "\nRELIC  %s\nTITLE  %s" % [rw.item, rw.title]
 	boss_body.visible = false
 	_end_panel("ASTRAVORE FALLS", "Raid 01 · The Hollow Star cleared%s\n+%d Nex   +%d XP%s" % [" — FIRST CLEAR" if first else "", int(rw.nex), int(rw.xp), extra], "LEAVE THE RAID", func(): closed.emit())
 

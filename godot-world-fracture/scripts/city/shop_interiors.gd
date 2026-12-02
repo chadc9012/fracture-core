@@ -50,6 +50,9 @@ const WARES := {
 	"pastry": ["PASTRY", 7, "A flaky pastry, still warm from the oven."],
 }
 
+## wares you keep (the rest are eaten or drunk on the spot): they go on the character menu's KEEPSAKES shelf
+const KEEP := ["pearls", "charts", "seeds", "bouquet", "sample", "harbourmap", "rope", "lantern", "routemap", "incense", "charm"]
+
 static func is_shop(kind: String) -> bool:
 	return SHOPS.has(kind)
 
@@ -283,5 +286,15 @@ static func use(v, id: String) -> bool:
 		return false
 	var w: Array = WARES[id]
 	if v.pay(int(w[1]), String(w[0]).to_lower()):
-		v.controls.toast("%s — %d Nex. %s" % [w[0], int(w[1]), w[2]])
+		var kept := ""
+		if id in KEEP:
+			var Gear := preload("res://scripts/gear/gear_store.gd")
+			var gear: Dictionary = Gear.load_save()
+			var n: int = Gear.add_keepsake(gear, id, String(w[0]).capitalize(), String(w[2]), title_of(String(v.kind)).capitalize())
+			Gear.save(gear)
+			kept = " Kept on your KEEPSAKES shelf" + (" (x%d)." % n if n > 1 else ".")
+		var goals: String = v.goal("wares")
+		if kept != "":
+			goals += v.goal("keepsake")
+		v.controls.toast("%s — %d Nex. %s%s%s" % [w[0], int(w[1]), w[2], kept, goals])
 	return true

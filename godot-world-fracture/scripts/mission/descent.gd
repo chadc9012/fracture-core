@@ -451,7 +451,7 @@ func _on_kill(_t: Variant) -> void:
 func _clue_on_kill() -> void:
 	if world_id == "" or not gunplay or not Encounters.combat_in(world_id):
 		return
-	var kind := String(gunplay.gun().element) if not gunplay.guns.is_empty() else "KINETIC"
+	var kind := String(gunplay.gun().element) if not gunplay.guns.is_empty() else "BALLISTIC"
 	var w := world_id
 	for l in Encounters.with_profile(func(p: Dictionary) -> Array: return Encounters.on_kill(p, w, kind)):
 		controls.toast(String(l))
@@ -491,7 +491,7 @@ func _complete() -> void:
 	var xw := MissionWeapons.grant_extra(gear, id, Gear.operator_power(gear, int(p.level)))
 	if not xw.is_empty():
 		Gear.save(gear)
-		res.lines.append("EXOTIC · %s (%d power)" % [String(xw.name), int(xw.power)])
+		res.lines.append("RELIC · %s (%d power)" % [String(xw.name), int(xw.power)])
 	var it := Gear.roll_drop(gear, "elite", randf(), Gear.operator_power(gear, int(p.level)), randi())
 	if not it.is_empty():
 		Gear.save(gear)

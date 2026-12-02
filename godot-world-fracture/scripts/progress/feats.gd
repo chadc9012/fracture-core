@@ -69,7 +69,7 @@ const TECHNIQUES := {
 		"text": "Under 20% hull everything you deal hits 30% harder.",
 	},
 	"blade-dancer": {
-		"name": "Blade Dancer", "rumour": "Three in four seconds, steel only. Nobody admits to having seen it done.",
+		"name": "Phantom Dancer", "rumour": "Three in four seconds, steel only. Nobody admits to having seen it done.",
 		"how": "Three melee kills inside 4 seconds.",
 		"text": "Melee damage +25%.",
 	},

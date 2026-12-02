@@ -163,14 +163,14 @@ func _run() -> void:
 	_check("the far gate clears the course", v.cleared and v.stage == 4)
 	# the Archive Guardian
 	await _frames(int(5.5 * 60))
-	_check("the Archive Guardian wakes in the Buried Index", v.stage == 5 and v.boss != null and v.set_d.root.name == "BuriedIndex")
+	_check("the Archive Warden wakes in the Buried Index", v.stage == 5 and v.boss != null and v.set_d.root.name == "BuriedIndex")
 	var r = v.boss.rules
 	r.hull = r.hull_max * 0.7
 	await _frames(int(3.5 * 60))
 	_check("Redaction: sand walls mark two quarters", v._mech.has("lanes") or v._mech.has("sand_t"))
 	r.hull = r.hull_max * 0.4
 	await _frames(10)
-	_check("Revision: the Guardian adapts once", r.gimmick == "adaptive")
+	_check("Revision: the Warden adapts once", r.gimmick == "adaptive")
 	r.hull = r.hull_max * 0.1
 	await _frames(10)
 	_check("Final Record: the index is warded", r.warded)
@@ -185,7 +185,7 @@ func _run() -> void:
 	r.hit(r.hull_max * 3.0)
 	await _frames(60)
 	var clears1: int = int((v.Gear.profile_load().get("dungeon_clears", {}) as Dictionary).get("arcology_vaults", 0))
-	_check("the Guardian falls and the Arcology is cleared", v.cleared and clears1 == clears0 + 1, "clears %d -> %d" % [clears0, clears1])
+	_check("the Warden falls and the Arcology is cleared", v.cleared and clears1 == clears0 + 1, "clears %d -> %d" % [clears0, clears1])
 	# a new run: a full gauge fails and restarts the stage
 	v.stage = 0
 	v.cleared = false

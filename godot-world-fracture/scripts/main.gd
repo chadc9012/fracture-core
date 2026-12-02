@@ -94,7 +94,7 @@ func _ready() -> void:
 	# the DIRECTOR (front/director.gd, owner Dec 1: "function more like destiny menus"): the one place to pick what to
 	# play — destinations, playlists, story, character, system. The old ☰ MENU dock below stays built for the shot hooks
 	# but is never shown.
-	var menu_b := Data.button("◆ DIRECTOR", true)
+	var menu_b := Data.button("◆ ATLAS", true)
 	menu_b.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	menu_b.position = Vector2(20, -70)
 	menu_b.custom_minimum_size = Vector2(170, 52)
@@ -223,6 +223,16 @@ func _fast_travel(map_id: String, poi_id: String, patrol := false, strike := "")
 	var v := ArrivalView.new()
 	v.dest = "NXC"
 	v.region_id = map_id
+	# safe zones (owner, Dec 1; scripts/world/safe_zones.gd): fast travel lands only on a safe zone you have found there.
+	# Anything else (a place you have not found, or a land with none found) is the walk in from the border to find one.
+	# A patrol or a strike is a launched activity and keeps its own start.
+	if not patrol and strike == "":
+		var SafeZones := preload("res://scripts/world/safe_zones.gd")
+		var prof := preload("res://scripts/gear/gear_store.gd").profile_load()
+		if not SafeZones.can_fast_travel(prof, map_id, poi_id):
+			var found := SafeZones.found_in(prof, map_id)
+			poi_id = String(found[0].id) if poi_id == "" and not found.is_empty() else ""
+			v.border = poi_id == ""
 	v.spawn_poi = poi_id
 	v.patrol_mode = patrol     # the Director's PATROL: a Destiny patrol zone (patrol.gd)
 	v.strike_id = strike       # the Director's VANGUARD STRIKES (strike.gd)
@@ -590,6 +600,16 @@ func _director_launch(action: String, arg: String) -> void:
 			_open_side_board()
 		"journal":
 			_open_journal()
+		"dungeon":
+			# a dungeon whose way in has been found (the land map's DUNGEON node, dungeon_entrances.gd): straight in
+			var dv: Control = load("res://scripts/dungeon/dungeon_view.gd").new()
+			dv.dungeon_id = arg
+			dv.set_anchors_preset(Control.PRESET_FULL_RECT)
+			dv.closed.connect(func():
+				dv.queue_free()
+				_planet_live(true))
+			_planet_live(false)
+			add_child(dv)
 		"strike":
 			# a Vanguard strike (strike.gd) in its land; "rift" is the Rift Gate's boss arena; "" the playlist's pick
 			if arg == "rift":
@@ -1280,6 +1300,10 @@ func _shoot(path: String, opts: Array) -> void:
 			var sv := String(o).split(":")
 			if sv.size() > 1:
 				street.sports_overlay.show_view(int(sv[1]))
+			# sports:<view>:hoops  a 3v3 game on that view's court, all six on the AI (look-dev of the game)
+			if sv.size() > 2 and sv[2] == "hoops":
+				street.sports_overlay.play_hoops(5)
+				street.sports_overlay.hoops.game.autoplay = true
 		# airport[:NXC|NEC[:x,y,z:tx,ty,tz]]  Nexus / Neon City International from its street's door; a camera to look from
 		# interior:<kind>[:<city>][:<x>,<y>,<z>:<x>,<y>,<z>]  walks into a building off that city's street (interiors.gd);
 		# the two points fix the camera (from, to) for look-dev

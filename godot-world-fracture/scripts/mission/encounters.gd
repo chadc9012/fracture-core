@@ -182,6 +182,8 @@ static func combat_in(world: String) -> bool:
 				return true
 	return false
 
+const ELEMENT_RENAMED := { "KINETIC": "BALLISTIC", "VOID": "NULL", "ARC": "VOLT" }
+
 ## a kill in `world` with `kind` (the gun's element, MELEE, GRENADE): the combat clues it can turn up
 static func on_kill(p: Dictionary, world: String, kind: String, roll := -1.0) -> Array:
 	var toast := []
@@ -191,7 +193,10 @@ static func on_kill(p: Dictionary, world: String, kind: String, roll := -1.0) ->
 		for c in e.clues:
 			if String(c.route) != "combat" or String(c.get("world", e.world)) != world:
 				continue
-			if String(c.get("element", "")) != "" and String(c.element) != kind:
+			# the clue data still names the old elements (ARC, VOID, KINETIC: Dec 2's original names) — compare by the new one
+			var want := String(c.get("element", "")).to_upper()
+			want = String(ELEMENT_RENAMED.get(want, want))
+			if want != "" and want != String(ELEMENT_RENAMED.get(kind.to_upper(), kind.to_upper())):
 				continue
 			if has_key(p, clue_key(String(e.id), String(c.id))):
 				continue

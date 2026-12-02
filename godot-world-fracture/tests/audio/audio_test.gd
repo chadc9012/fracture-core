@@ -57,7 +57,7 @@ func _init() -> void:
 		r.advance()
 	ok = ok and ps == ["ID", "REC", "DJ", "REC", "DJ", "REC", "DJ", "REC", "DJ"]
 	ok = ok and dj_lines.size() == 4 and dj_lines[0].begins_with("PIRATE 88.3") and dj_lines[0] != dj_lines[1]
-	ok = ok and Radio.pirate_line("exotic", 7).contains("exotic at Rusty Trigger: ") and Radio.pirate_line("contraband", 7).contains("Street Skates")
+	ok = ok and Radio.pirate_line("exotic", 7).contains("relic at Rusty Trigger: ") and Radio.pirate_line("contraband", 7).contains("Street Skates")
 	var mixed := {}
 	for t in Radio.station_def("pirate").tracks:
 		mixed[String(t.artist)] = true

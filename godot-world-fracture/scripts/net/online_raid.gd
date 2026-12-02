@@ -22,11 +22,11 @@ func _on_lead(first: bool) -> void:
 	if leader:
 		view.spawn_bots()
 	if first:
-		view.controls.toast("Online fireteam · %s" % ("you lead · %d player%s" % [count(), "" if count() == 1 else "s"] if leader else "%s leads" % name_of(leader_id)))
+		view.controls.toast("Online squad · %s" % ("you lead · %d player%s" % [count(), "" if count() == 1 else "s"] if leader else "%s leads" % name_of(leader_id)))
 	elif leader:
 		# the leader left: this screen runs the encounter now, from its start
 		view.raid.begin(view.raid.encounter)
-		view._wiped("The leader left the fireteam")
+		view._wiped("The leader left the squad")
 
 func _puppet_made(e: RefCounted) -> void:
 	if e.team == 0 and e.mover.rig:
@@ -88,7 +88,7 @@ func _on_event(event: String, d: Dictionary, from: String) -> void:
 		"down":
 			if leader:
 				if view.raid.lose_life():
-					view._wiped("The fireteam is out of lives")
+					view._wiped("The squad is out of lives")
 				else:
 					view.controls.toast("%s is down · %d lives left" % [name_of(from), view.raid.lives])
 		"wipe":

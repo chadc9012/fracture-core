@@ -49,12 +49,12 @@ func _init() -> void:
 	ok(Ops.plan({ "id": "x", "kind": "survive" }, "m", "nowhere").fixer == "The Broker", "a world with no fixer of its own gets the Broker")
 
 	# champions and their counters
-	ok(Ops.counters("barrier", { "ads": 1.0 }) and not Ops.counters("barrier", { "ads": 0.0 }), "a Barrier champion falls to a shot aimed down sights only")
-	ok(Ops.counters("overload", { "kind": "MELEE" }) and not Ops.counters("overload", { "kind": "ARC" }), "an Overload champion to a melee blow")
+	ok(Ops.counters("barrier", { "ads": 1.0 }) and not Ops.counters("barrier", { "ads": 0.0 }), "a Barrier prime falls to a shot aimed down sights only")
+	ok(Ops.counters("overload", { "kind": "MELEE" }) and not Ops.counters("overload", { "kind": "VOLT" }), "an Overload prime to a melee blow")
 	ok(Ops.counters("unstoppable", { "kind": "GRENADE" }) and Ops.counters("unstoppable", { "frame": "SNIPER" }) and not Ops.counters("unstoppable", { "frame": "AUTO" }), "an Unstoppable to a grenade or a heavy frame")
 
 	# modifiers
-	ok(is_equal_approx(Ops.modifier_extra("ARC", { "element": "ARC" }), 0.5) and Ops.modifier_extra("ARC", { "element": "VOID" }) == 0.0, "Arc Burn: arc hits land ×1.5, others unchanged")
+	ok(is_equal_approx(Ops.modifier_extra("VOLT", { "element": "VOLT" }), 0.5) and Ops.modifier_extra("VOLT", { "element": "NULL" }) == 0.0, "Volt Burn: arc hits land ×1.5, others unchanged")
 	ok(Ops.modifier_extra("brawler", { "kind": "MELEE" }) == 1.0, "Brawler doubles melee")
 
 	# rotations, A-A-B-C
@@ -77,9 +77,9 @@ func _init() -> void:
 	ok(Ops.payout(job, ghost_seen, 200, Ops.score(job, ghost_seen, 100.0)).fee == 130, "a GHOST run that was seen loses the stealth pay")
 
 	# Destiny's read: ranks, elemental shields, engrams, the banner's Power, the boss mechanic
-	ok(Ops.tier("elite", false) == "major" and Ops.tier("scout", false) == "minor" and Ops.tier("scout", true) == "champion", "minors, majors and champions by type")
-	ok(Ops.shield_mult("ARC", "ARC") == Ops.SHIELD_MATCH and Ops.shield_mult("ARC", "KINETIC") == Ops.SHIELD_OFF, "an Arc shield pops ×3 to Arc, takes less from the rest")
-	ok(Ops.engram("minor", 0.5) == "" and Ops.engram("champion", 0.9) == "legendary" and Ops.engram("boss", 0.1) == "exotic", "engrams by rank: minors rarely, champions always, a boss maybe Exotic")
+	ok(Ops.tier("elite", false) == "major" and Ops.tier("scout", false) == "minor" and Ops.tier("scout", true) == "champion", "minors, majors and primes by type")
+	ok(Ops.shield_mult("VOLT", "VOLT") == Ops.SHIELD_MATCH and Ops.shield_mult("VOLT", "BALLISTIC") == Ops.SHIELD_OFF, "an Volt shield pops ×3 to Volt, takes less from the rest")
+	ok(Ops.engram("minor", 0.5) == "" and Ops.engram("champion", 0.9) == "legendary" and Ops.engram("boss", 0.1) == "exotic", "ciphers by rank: minors rarely, primes always, a boss maybe Relic")
 	ok(Ops.recommended_power("fd-07") == 135 and Ops.recommended_power("42") == 310, "the recommended Power climbs with the story")
 	var mechs := {}
 	for m in ["01", "02", "03", "04", "05", "06", "07", "08", "fd-07", "U03"]:

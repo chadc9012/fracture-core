@@ -35,7 +35,7 @@ func _ready() -> void:
 	var s: Node = v.strike
 	ok(s != null and s.points.size() == 3, "THE SPIRE HIVE runs: three positions on the route")
 	ok(v.armed, "guns out")
-	ok(v.ops.hud.banner_text().contains("VANGUARD STRIKE"), "it opens on its banner: %s" % v.ops.hud.banner_text())
+	ok(v.ops.hud.banner_text().contains("SPEARHEAD OP"), "it opens on its banner: %s" % v.ops.hud.banner_text())
 	ok(String(v.ops.job.get("type", "")) == "assassination", "as one mission-layer job (%s)" % v.ops.job.get("type", ""))
 	# 1 · CLEAR
 	v.operator.position = s.points[0] + Vector3(0, 0, 30)
@@ -49,7 +49,7 @@ func _ready() -> void:
 	# 2 · HOLD
 	v.operator.position = s.points[1]
 	await _frames(3)
-	ok(s.started and v.ops.champions.size() >= 1, "holding the zone: a champion comes with them")
+	ok(s.started and v.ops.champions.size() >= 1, "holding the zone: a prime comes with them")
 	s.hold = Strike.HOLD_SECS - 0.01
 	for i in 200:
 		await get_tree().process_frame

@@ -130,7 +130,7 @@ func refresh() -> void:
 		var parts: Array = []
 		for n in counts:
 			parts.append("%d × %s" % [counts[n], n])
-		l.text = "ENGRAMS TO DECRYPT (character menu → INVENTORY)\n" + "\n".join(parts)
+		l.text = "CIPHERS TO DECRYPT (character menu → INVENTORY)\n" + "\n".join(parts)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.add_theme_font_size_override("font_size", 13)
 		l.modulate = Color(0.78, 0.6, 1.0)

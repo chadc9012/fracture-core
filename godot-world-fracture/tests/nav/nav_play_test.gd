@@ -33,7 +33,15 @@ func _gps() -> Control:
 			return c
 	return null
 
+const SafeZones := preload("res://scripts/world/safe_zones.gd")
+const Gear := preload("res://scripts/gear/gear_store.gd")
+
 func _ready() -> void:
+	# a found safe zone in the Verdant Forest (safe_zones.gd): its map's landing zones are then FAST TRAVEL to them
+	var saved := Gear.profile_load()
+	var pz := saved.duplicate(true)
+	pz[SafeZones.KEY] = SafeZones.zones("veridan").slice(0, 2).map(func(z): return "veridan:" + String(z.id))     # two: the legend steps between them
+	Gear.profile_save(pz)
 	Waypoint.clear_waypoint()
 	Waypoint.clear_event()
 	# 1 · the map's director layer
@@ -85,7 +93,7 @@ func _ready() -> void:
 	v.patrol.announce("breach")
 	await _frames(3)
 	var ev: Array = nav.shown.filter(func(e): return e.kind == "event")
-	ok(ev.size() == 1 and String(ev[0].label) == "FRACTURE BREACH", "the public event is marked by name (%s)" % str(ev))
+	ok(ev.size() == 1 and String(ev[0].label) == "FRACTURE BREACH", "the world event is marked by name (%s)" % str(ev))
 	ok(String(Waypoint.get_event().get("map", "")) == "veridan", "and goes on the map")
 	# 4 · the map over the view
 	v.open_map()
@@ -132,7 +140,7 @@ func _ready() -> void:
 	await _frames(1)
 	ok(fm.panel != null and fm.panel.get_meta("act", {}) == land, "a tap on a node opens its LAUNCH panel")
 	for b in fm.panel.find_children("*", "Button", true, false):
-		if (b as Button).text == "TRAVEL HERE":
+		if (b as Button).text == "FAST TRAVEL":
 			(b as Button).pressed.emit()
 	ok(launched.size() == 1 and launched[0][0] == "travel", "from the Director's map: TRAVEL HERE lands you at the zone (%s)" % str(launched))
 	var st2: Dictionary = fm._acts.filter(func(a): return a.act == "strike")[0]
@@ -184,16 +192,16 @@ func _ready() -> void:
 	# the legend: Destiny's key (owner, Dec 1: "dont like it make like destiny")
 	var lines: Array = fm._list.get_children().filter(func(c): return c is Button)
 	var key_kinds: Array = lines.map(func(c): return String(c.get_meta("kind")))
-	ok(fm._legend.visible and key_kinds.has("VANGUARD STRIKE") and key_kinds.has("LANDING ZONE") and key_kinds.has("PLACES"), "LEGEND: Destiny's key, a line per kind of node (%s)" % str(key_kinds))
+	ok(fm._legend.visible and key_kinds.has("SPEARHEAD OP") and key_kinds.has("SAFE ZONE") and key_kinds.has("PLACES"), "LEGEND: Destiny's key, a line per kind of node (%s)" % str(key_kinds))
 	ok(fm._legend.position.y < 40.0 and fm._legend.size.x < fm._area.size.x * 0.6, "small, in the corner: the map left open")
 	ok(fm._prompts != null and fm._prompts.visible, "Destiny's prompt bar along the bottom")
-	var land_line: Button = lines.filter(func(c): return String(c.get_meta("kind")) == "LANDING ZONE")[0]
+	var land_line: Button = lines.filter(func(c): return String(c.get_meta("kind")) == "SAFE ZONE")[0]
 	land_line.pressed.emit()
 	for i in 40:
 		await get_tree().process_frame
 	ok(not fm.hovered.is_empty() and String(fm.hovered.item.get("act", "")) == "landing", "a tap on a line: the map jumps to one, the reticle on it (%s)" % fm.hovered.get("name", "nothing"))
 	var first_name := String(fm.hovered.get("name", ""))
-	fm._list.get_children().filter(func(c): return c is Button and String(c.get_meta("kind")) == "LANDING ZONE")[0].pressed.emit()
+	fm._list.get_children().filter(func(c): return c is Button and String(c.get_meta("kind")) == "SAFE ZONE")[0].pressed.emit()
 	for i in 40:
 		await get_tree().process_frame
 	ok(String(fm.hovered.get("name", "")) != first_name, "again: the next one (%s)" % fm.hovered.get("name", "nothing"))
@@ -217,4 +225,5 @@ func _ready() -> void:
 	Waypoint.clear_event()
 	await _frames(2)
 	print("nav play: %d failed" % fails)
+	Gear.profile_save(saved)
 	get_tree().quit(1 if fails else 0)

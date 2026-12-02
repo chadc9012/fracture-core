@@ -13,7 +13,7 @@ func check(what: String, cond: bool) -> void:
 
 func _piece(d: Dictionary, slot: String, power: int, rarity := "legendary") -> Dictionary:
 	var it := { "id": "t-%d" % int(d.next_id), "name": "Test %s %d" % [slot, int(d.next_id)], "slot": slot, "power": power,
-		"rarity": rarity, "element": "KINETIC", "frame": "AUTO", "cls": "" }
+		"rarity": rarity, "element": "BALLISTIC", "frame": "AUTO", "cls": "" }
 	d.next_id = int(d.next_id) + 1
 	d.items.append(it)
 	return it
@@ -25,15 +25,15 @@ func _init() -> void:
 		_piece(d, "primary", 100 + i)
 	Gear.settle(d)
 	check("a slot's bag holds 9 besides what's worn (%d)" % Gear.bag_count(d, "primary"), Gear.bag_count(d, "primary") == Gear.BAG_CAP)
-	check("the rest wait at the Postmaster (%d)" % d.postmaster.size(), d.postmaster.size() >= 3)
+	check("the rest wait at the Dead Drop (%d)" % d.postmaster.size(), d.postmaster.size() >= 3)
 	check("the worn piece never moves", String(d.equipped.primary) == worn_primary and not Gear.item(d, worn_primary).is_empty())
 	# the vault
 	var bagged: Dictionary = Gear.in_slot(d, "primary").filter(func(it: Dictionary) -> bool: return not Gear.is_worn(d, String(it.id)))[0]
-	check("a piece goes to the vault", Gear.to_vault(d, String(bagged.id)) == "" and Gear.find_any(d, String(bagged.id)).where == "vault")
+	check("a piece goes to the locker", Gear.to_vault(d, String(bagged.id)) == "" and Gear.find_any(d, String(bagged.id)).where == "vault")
 	check("the worn piece can't", Gear.to_vault(d, worn_primary) != "")
 	var post_one: Dictionary = (d.postmaster as Array).filter(func(it: Dictionary) -> bool: return it.slot == "primary")[0]
-	check("with room again, the Postmaster's primary comes to the bag", Gear.to_bag(d, String(post_one.id)) == "" and Gear.find_any(d, String(post_one.id)).where == "bag")
-	check("the vault's one can't come back to a full bag", Gear.to_bag(d, String(bagged.id)) != "")
+	check("with room again, the Dead Drop's primary comes to the bag", Gear.to_bag(d, String(post_one.id)) == "" and Gear.find_any(d, String(post_one.id)).where == "bag")
+	check("the locker's one can't come back to a full bag", Gear.to_bag(d, String(bagged.id)) != "")
 	# lock and dismantle
 	var prof := { "nex": 0, "xp": 0 }
 	Gear.set_locked(d, String(bagged.id), true)
@@ -57,10 +57,10 @@ func _init() -> void:
 	for i in 30:
 		_piece(d, "helmet", 50)
 	Gear.settle(d)
-	check("the Postmaster keeps 21 at most (oldest lost)", d.postmaster.size() == Gear.POSTMASTER_CAP)
+	check("the Dead Drop keeps 21 at most (oldest lost)", d.postmaster.size() == Gear.POSTMASTER_CAP)
 	# save / load keeps it all
 	var c := Gear.clean(JSON.parse_string(JSON.stringify(d)))
-	check("the save keeps the vault, the Postmaster, materials and locks", c.postmaster.size() == d.postmaster.size() and Gear.material(c, "cores") == 1 and c.gone.size() == d.gone.size())
+	check("the save keeps the locker, the Dead Drop, materials and locks", c.postmaster.size() == d.postmaster.size() and Gear.material(c, "cores") == 1 and c.gone.size() == d.gone.size())
 	# the cloud merge
 	var older := Gear.clean(JSON.parse_string(JSON.stringify(d)))
 	var newer := Gear.clean(JSON.parse_string(JSON.stringify(d)))
@@ -161,7 +161,7 @@ func _init() -> void:
 	Gear.socket(g6, String(p1.id), "")
 	Gear.to_vault(g6, String(p1.id))
 	var r6 := Gear.apply_loadout(g6, 0)
-	check("putting it on brings the primary back from the vault and wears it", bool(r6.ok) and String(g6.equipped.primary) == String(p1.id) and String(Gear.find_any(g6, String(p1.id)).where) == "bag")
+	check("putting it on brings the primary back from the locker and wears it", bool(r6.ok) and String(g6.equipped.primary) == String(p1.id) and String(Gear.find_any(g6, String(p1.id)).where) == "bag")
 	check("with its mod back in", String(Gear.item(g6, String(p1.id)).get("mod", "")) == "loader")
 	check("and hands back the subclass build and grenade", r6.sub == sub and r6.grenade == "coldsnap" and int(r6.missing) == 0)
 	var pf6 := { "nex": 0 }

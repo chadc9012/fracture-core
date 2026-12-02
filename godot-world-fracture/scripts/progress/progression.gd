@@ -31,6 +31,9 @@ const GOALS := [
 	{ "id": "drive", "label": "Drive 2 km in Nexus City", "kind": "drive_m", "target": 2000, "nex": 200, "xp": 100 },
 	{ "id": "shop", "label": "Buy something at the Galleria", "kind": "shop", "target": 1, "nex": 150, "xp": 80 },
 	{ "id": "headshots", "label": "Land 8 headshots", "kind": "headshot", "target": 8, "nex": 350, "xp": 200 },
+	{ "id": "ride", "label": "Ride a Tidewater Park ride", "kind": "ride", "target": 1, "nex": 200, "xp": 100 },
+	{ "id": "wares", "label": "Buy from 3 shop counters", "kind": "wares", "target": 3, "nex": 250, "xp": 120 },
+	{ "id": "keepsake", "label": "Keep a souvenir from a shop", "kind": "keepsake", "target": 1, "nex": 200, "xp": 100 },
 ]
 
 static func total_for_level(level: int) -> int:
@@ -94,9 +97,9 @@ static func event(p: Dictionary, kind: String, n := 1, now_unix: int = -1) -> Ar
 ## the toast for a row `event` / `grant` returned: a daily goal (paid) or a bounty finished (turn it in)
 static func toast_line(g: Dictionary) -> String:
 	if bool(g.get("triumph", false)):
-		return "TRIUMPH COMPLETE · %s — claim it in TRIUMPHS (character menu)" % String(g.label)
+		return "HONOR COMPLETE · %s — claim it in HONORS (character menu)" % String(g.label)
 	if bool(g.get("bounty", false)):
-		return "BOUNTY COMPLETE · %s — turn it in at the Director" % String(g.label)
+		return "BOUNTY COMPLETE · %s — turn it in at the Atlas" % String(g.label)
 	return "DAILY GOAL · %s — +%d Nex" % [String(g.label), int(g.nex)]
 
 static func _claim(p: Dictionary, now_unix: int) -> Array:

@@ -127,6 +127,8 @@ func shield_frac() -> float:
 	return shield / shield_max if shield_max > 0.0 else 0.0
 ## the operator's hull, damage this frame for the HUD flash, and the down state
 var hull := 100.0
+## standing in a found safe zone (safe_zones.gd, arrival_view.gd): nothing hurts the operator there
+var safe := false
 const HULL_MAX := 100.0
 ## Enemy level (owner pick, Nov 24: "Enemy level scaling"): PvE hostiles meet the operator at its level, Destiny's way,
 ## so a level's +4 hull (Progression) does not turn the city harmless. Per level past 1: their hits land LEVEL_DAMAGE
@@ -845,7 +847,7 @@ func _damage_foe(e: Enemy, damage: float, melee := false) -> void:
 
 ## environmental damage (the Royale's closing fracture): straight to the hull, past the shield, no spark
 func burn(damage: float) -> void:
-	if down > 0.0 or hull <= 0.0:
+	if down > 0.0 or hull <= 0.0 or safe:
 		return
 	hull -= damage
 	hurt = maxf(hurt, 0.6)
@@ -858,7 +860,7 @@ func burn(damage: float) -> void:
 		operator_down.emit()
 
 func _hit_operator(damage: float, src := Vector3.INF, melee := false, attacker: Variant = null) -> void:
-	if down > 0.0 or spawn_guard > 0.0:
+	if down > 0.0 or spawn_guard > 0.0 or safe:
 		return
 	# the dodge's i-frames, the guard and the parry take their share first (close_combat.gd)
 	var close: Node = gunplay.get("close") if gunplay else null

@@ -68,9 +68,9 @@ const BLURB := {
 }
 ## the playlists (Destiny's Vanguard / Crucible / Gambit row)
 const PLAYLISTS := [
-	{ "id": "strike", "name": "VANGUARD STRIKES", "sub": "Fireteam ops · the Rift Gate", "color": Color(0.45, 0.75, 1.0), "power": 150, "action": "strike",
-		"desc": "A strike team into the Rift Gate: fight through to the boss at the far end. Champions, a warded boss, a chest at the end." },
-	{ "id": "crucible", "name": "THE CRUCIBLE", "sub": "Killbox · player vs player", "color": Color(1.0, 0.35, 0.35), "power": 0, "action": "crucible",
+	{ "id": "strike", "name": "SPEARHEAD OPS", "sub": "Squad ops · the Rift Gate", "color": Color(0.45, 0.75, 1.0), "power": 150, "action": "strike",
+		"desc": "A spearhead squad into the Rift Gate: fight through to the boss at the far end. Primes, a warded boss, a chest at the end." },
+	{ "id": "crucible", "name": "THE KILLBOX", "sub": "Killbox · player vs player", "color": Color(1.0, 0.35, 0.35), "power": 0, "action": "crucible",
 		"desc": "Six versus six on the Killbox arenas — Clash, Dominion, Extraction, Ranked. Online, or against bot squads." },
 	{ "id": "royale", "name": "FRACTURE ROYALE", "sub": "Last squad standing · Verdant Forest", "color": Color(1.0, 0.6, 0.25), "power": 0, "action": "royale",
 		"desc": "Drop into the Verdant Forest with sixty in the lobby. The circle closes in five phases." },
@@ -302,7 +302,7 @@ func _system_page(id: String) -> Control:
 	v.add_theme_constant_override("separation", 10)
 	var head := HBoxContainer.new()
 	var back := Button.new()
-	back.text = "◂  DIRECTOR"
+	back.text = "◂  ATLAS"
 	back.flat = true
 	back.add_theme_font_override("font", _font_spaced)
 	back.add_theme_font_size_override("font_size", 13)
@@ -351,7 +351,7 @@ func _destination_panel(mid: String, sy: Dictionary, rec: int) -> void:
 	# director's view of the land — its landing zones, patrol, strikes, the story and a live event, to launch from
 	acts.append({ "name": "◈ OPEN MAP", "kind": "MAP · LANDING ZONES · ACTIVITIES", "action": "map", "arg": mid, "power": 0, "direct": true })
 	if mid == "nexus":
-		acts.append({ "name": "THE TOWER", "kind": "SOCIAL · VENDORS", "desc": "The Vanguard plaza off the avenue: Commander Hale, Marshal Vorn, Iris Kade and Dex with today's stock and your reputation, the bounty board, the Postmaster and the Vault.", "power": 0, "action": "tower", "arg": "" })
+		acts.append({ "name": "HIGHWATCH", "kind": "SOCIAL · VENDORS", "desc": "The terrace on top of the Spearhead citadel, high over the city: the vendors with today's stock and your reputation (Spearhead Command, the Killbox, the weaponsmith, the armorer, the hangar, the cipher decoder, the Peddler on weekends), the bounty board, the Dead Drop and the Locker.", "power": 0, "action": "tower", "arg": "" })
 		acts.append({ "name": "NEXUS CITY · THE HUB", "kind": "SOCIAL", "desc": "Walk the avenue: the shops, the garage, the airport, the doors into the city, the crash-site transport the story leaves from.", "power": 0, "action": "street", "arg": "" })
 		acts.append({ "name": "THE GARAGE", "kind": "VEHICLES", "desc": "Your cars, parts and paint.", "power": 0, "action": "garage", "arg": "" })
 		acts.append({ "name": "OPEN ROAD", "kind": "DRIVE", "desc": "Take a car out on the open road.", "power": 0, "action": "drive", "arg": "" })
@@ -362,7 +362,7 @@ func _destination_panel(mid: String, sy: Dictionary, rec: int) -> void:
 	for sid in Strike.STRIKES:
 		var sd: Dictionary = Strike.STRIKES[sid]
 		if String(sd.land) == mid:
-			acts.append({ "name": "VANGUARD STRIKE · " + String(sd.name), "kind": "STRIKE", "desc": String(sd.brief), "power": int(sd.power), "action": "strike", "arg": sid })
+			acts.append({ "name": "SPEARHEAD OP · " + String(sd.name), "kind": "SPEARHEAD", "desc": String(sd.brief), "power": int(sd.power), "action": "strike", "arg": sid })
 	_activity_list(_place_name(mid).to_upper(), sy.color, acts)
 
 func _activity_list(title: String, col: Color, acts: Array) -> void:
@@ -401,7 +401,7 @@ func _launch_screen(a: Dictionary, col: Color) -> void:
 		pw.add_theme_font_size_override("font_size", 13)
 		pw.add_theme_color_override("font_color", GOLD if power >= rec else Color(1.0, 0.5, 0.4))
 		v.add_child(pw)
-	if String(a.kind) in ["PATROL", "STORY", "STRIKE"]:
+	if String(a.kind) in ["PATROL", "STORY", "SPEARHEAD"]:
 		var mods := today_modifiers()
 		var m := Label.new()
 		m.text = "MODIFIERS  ·  " + "  ·  ".join(mods.map(func(k): return "%s — %s" % [String(Ops.MODIFIERS[k].name), String(Ops.MODIFIERS[k].say)]))
@@ -410,7 +410,7 @@ func _launch_screen(a: Dictionary, col: Color) -> void:
 		m.add_theme_color_override("font_color", DIM)
 		v.add_child(m)
 		var r := Label.new()
-		r.text = "REWARDS  ·  Legendary engrams  ·  Exotic chance  ·  the job's chest"
+		r.text = "REWARDS  ·  Legendary ciphers  ·  Relic chance  ·  the job's chest"
 		r.add_theme_font_size_override("font_size", 12)
 		r.add_theme_color_override("font_color", Color(0.72, 0.5, 1.0))
 		v.add_child(r)
@@ -434,18 +434,18 @@ func go_launch(action: String, arg: String) -> void:
 ## today's modifiers (one burn and one other, the same for everyone that day — Destiny's daily rotation)
 static func today_modifiers() -> Array:
 	var day := int(Time.get_unix_time_from_system() / 86400.0)
-	var burns := ["THERMAL", "ARC", "VOID", "CRYO", "PLASMA"]
+	var burns := ["THERMAL", "VOLT", "NULL", "CRYO", "PLASMA"]
 	var others := ["brawler", "precision"]
 	return [burns[day % burns.size()], others[(day / 5) % others.size()]]
 
 # --------------------------------------------------------------------------------------------- PLAYLISTS / STORY / CHARACTER / SYSTEM
 func _playlists() -> Control:
-	var v := _page("PLAYLISTS", "VANGUARD  ·  CRUCIBLE  ·  RAIDS  ·  RACES")
+	var v := _page("PLAYLISTS", "SPEARHEAD  ·  KILLBOX  ·  RAIDS  ·  RACES")
 	var grid: GridContainer = v.get_meta("grid")
 	for pl in PLAYLISTS:
-		var a := { "name": String(pl.name), "kind": "STRIKE" if pl.id == "strike" else String(pl.sub).to_upper(), "desc": String(pl.desc), "power": int(pl.power), "action": String(pl.action), "arg": "" }
+		var a := { "name": String(pl.name), "kind": "SPEARHEAD" if pl.id == "strike" else String(pl.sub).to_upper(), "desc": String(pl.desc), "power": int(pl.power), "action": String(pl.action), "arg": "" }
 		if pl.id == "strike":
-			grid.add_child(_card(String(pl.name), String(pl.sub), pl.color, int(pl.power), String(pl.desc).split(".")[0].to_upper(), func(): _activity_list("VANGUARD STRIKES", pl.color, _strike_acts())))
+			grid.add_child(_card(String(pl.name), String(pl.sub), pl.color, int(pl.power), String(pl.desc).split(".")[0].to_upper(), func(): _activity_list("SPEARHEAD OPS", pl.color, _strike_acts())))
 			continue
 		grid.add_child(_card(String(pl.name), String(pl.sub), pl.color, int(pl.power), String(pl.desc).split(".")[0].to_upper(), func(): _launch_screen(a, pl.color)))
 	return v
@@ -453,10 +453,10 @@ func _playlists() -> Control:
 ## the strikes (strike.gd STRIKES): the playlist (a pick), each strike by name, and the Rift Gate's boss arena
 func _strike_acts() -> Array:
 	var Strike = load("res://scripts/mission/strike.gd")
-	var acts: Array = [{ "name": "VANGUARD OPS · PLAYLIST", "kind": "STRIKE", "desc": "A strike from the playlist, picked for you: fight through two positions to the boss at the end. Champions, a warded boss, the report and its chest.", "power": 140, "action": "strike", "arg": "" }]
+	var acts: Array = [{ "name": "SPEARHEAD OPS · PLAYLIST", "kind": "SPEARHEAD", "desc": "An op from the playlist, picked for you: fight through two positions to the boss at the end. Primes, a warded boss, the report and its chest.", "power": 140, "action": "strike", "arg": "" }]
 	for sid in Strike.STRIKES:
 		var st: Dictionary = Strike.STRIKES[sid]
-		acts.append({ "name": String(st.name), "kind": "STRIKE", "desc": "%s  —  %s" % [_place_name(String(st.land)), String(st.brief)], "power": int(st.power), "action": "strike", "arg": String(sid) })
+		acts.append({ "name": String(st.name), "kind": "SPEARHEAD", "desc": "%s  —  %s" % [_place_name(String(st.land)), String(st.brief)], "power": int(st.power), "action": "strike", "arg": String(sid) })
 	acts.append({ "name": "THE RIFT GATE", "kind": "BOSS ARENA", "desc": "The six Fracture bosses, one at a time, in the Rift Gate's arena.", "power": 150, "action": "strike", "arg": "rift" })
 	return acts
 
@@ -488,7 +488,7 @@ func _pursuits() -> Control:
 	for r in held:
 		var id := String(r.id)
 		var col := GOLD if bool(r.done) else Color(0.45, 0.8, 1.0)
-		var chips := ("✓ COMPLETE — TAP TO TURN IN" if bool(r.done) else "%d / %d" % [int(r.progress), int(r.target)]) + "   ·   +%d NEX · LEGENDARY ENGRAM" % int(r.nex)
+		var chips := ("✓ COMPLETE — TAP TO TURN IN" if bool(r.done) else "%d / %d" % [int(r.progress), int(r.target)]) + "   ·   +%d NEX · LEGENDARY CIPHER" % int(r.nex)
 		grid.add_child(_card(String(r.label).to_upper(), "Bounty  ·  held", col, 0, chips, func():
 			if bool(r.done):
 				_turn_in(id)))
@@ -496,7 +496,7 @@ func _pursuits() -> Control:
 	for r in on_board:
 		var id2 := String(r.id)
 		grid.add_child(_card(String(r.label).to_upper(), "Today's board  ·  tap to pick up", Color(0.62, 0.66, 0.72), 0,
-			"+%d NEX  ·  +%d XP  ·  LEGENDARY ENGRAM" % [int(r.nex), int(r.xp)], func(): _pick_up(id2)))
+			"+%d NEX  ·  +%d XP  ·  LEGENDARY CIPHER" % [int(r.nex), int(r.xp)], func(): _pick_up(id2)))
 	for g in Progression.daily(profile):
 		grid.add_child(_card("DAILY · " + String(g.label).to_upper(), "Daily goal  ·  pays when done", Color(0.5, 0.95, 0.55), 0,
 			("✓ DONE" if bool(g.done) else "%d / %d" % [int(g.progress), int(g.target)]) + "   ·   +%d NEX" % int(g.nex), func(): pass))

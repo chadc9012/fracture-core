@@ -72,7 +72,7 @@ func _rules() -> void:
 		var rate := float(drops.size()) / N
 		ok(absf(rate - want) < 0.025, "%s: drops %.1f%% of kills (rule %d%%)" % [src, rate * 100.0, int(want * 100.0)])
 		ok(d.items.size() == n0 and d.engrams.size() == drops.size() and drops.all(func(x: Dictionary) -> bool: return Gear.is_sealed(x)),
-			"%s: every drop arrives as a sealed engram (%d)" % [src, drops.size()])
+			"%s: every drop arrives as a sealed cipher (%d)" % [src, drops.size()])
 		var ids := {}
 		var armour := 0
 		var boss_guns := 0
@@ -175,7 +175,7 @@ func _live() -> void:
 	print("     drops per type: ", counts)
 	# every drop saved, and toasted
 	var saved := Gear.load_save()
-	ok(saved.items.size() + saved.postmaster.size() == st.gear.items.size() + st.gear.postmaster.size(), "every drop is saved to the bag or the Postmaster on disk (%d held, %d saved)" % [st.gear.items.size() + st.gear.postmaster.size(), saved.items.size() + saved.postmaster.size()])
+	ok(saved.items.size() + saved.postmaster.size() == st.gear.items.size() + st.gear.postmaster.size(), "every drop is saved to the bag or the Dead Drop on disk (%d held, %d saved)" % [st.gear.items.size() + st.gear.postmaster.size(), saved.items.size() + saved.postmaster.size()])
 	var picked := toasts.filter(func(t): return String(t).begins_with("Picked up"))
 	ok(picked.size() == total, "every drop is toasted \"Picked up …\" (%d toasts, %d drops)" % [picked.size(), total])
 	# the drops' power follows the operator's level (level 20: +38 over the worn average)
@@ -200,7 +200,7 @@ func _live() -> void:
 		for it in dropped.slice(0, 5):
 			if text.contains(String(it.name)) or (Gear.is_sealed(it) and text.contains(Gear.engram_name(it).to_upper())):     # an engram until decrypted
 				listed += 1
-	ok(inv != null and listed > 0, "the inventory shows the drops (%d of the first 5 on its page, as engrams)" % listed)
+	ok(inv != null and listed > 0, "the inventory shows the drops (%d of the first 5 on its page, as ciphers)" % listed)
 	if inv:
 		st.close_inventory()
 	# a kill resupplies the guns (half a magazine to the reserve)

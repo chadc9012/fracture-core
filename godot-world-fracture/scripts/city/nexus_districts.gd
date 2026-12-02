@@ -41,7 +41,7 @@ const COURTS := {
 }
 const NAMES := {
 	"perimeter": "PERIMETER WALL & OPERATIONS",
-	"citadel": "VANGUARD COMMAND CITADEL",
+	"citadel": "SPEARHEAD COMMAND CITADEL",
 	"spire": "THE SPIRE DISTRICT",
 	"tower": "TECH FACTION CENTRAL TOWER",
 	"apex": "APEX GEAR",
@@ -380,7 +380,7 @@ func _citadel() -> void:
 	s._box(Vector3(1.2, 26.0, 1.2), at(120.0, 0.0, 59.0), steel)
 	for tier in [[90.0, 14.0, 70.0], [100.0, 28.0, 52.0], [110.0, 46.0, 32.0]]:
 		s._box(Vector3(0.2, 0.25, float(tier[2]) + 0.4), at(float(tier[0]) - 0.1, 0.0, float(tier[1])), neon(accent, 4.0))
-	text("VANGUARD COMMAND CITADEL", 89.8, 0.0, 12.4, accent, 120, 0.02)
+	text("SPEARHEAD COMMAND CITADEL", 89.8, 0.0, 12.4, accent, 120, 0.02)
 	# the gate: two bastions and a lit doorway
 	for zz: float in [-9.0, 9.0]:
 		block(Vector3(6.0, 10.0, 5.0), 88.0, zz, steel)

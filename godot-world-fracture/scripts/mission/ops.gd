@@ -132,9 +132,9 @@ static func bonus_met(id: String, s: Dictionary, type: String, hull_max: float) 
 
 # --------------------------------------------------------------------------------------------- champions and modifiers
 const CHAMPIONS := {
-	"barrier": { "name": "BARRIER CHAMPION", "counter": "aim down sights to pierce its barrier", "color": Color(0.35, 0.8, 1.0) },
-	"overload": { "name": "OVERLOAD CHAMPION", "counter": "a melee blow shorts it out", "color": Color(0.55, 0.45, 1.0) },
-	"unstoppable": { "name": "UNSTOPPABLE CHAMPION", "counter": "a grenade or a heavy frame breaks its charge", "color": Color(1.0, 0.6, 0.15) },
+	"barrier": { "name": "AEGIS PRIME", "counter": "aim down sights to pierce its barrier", "color": Color(0.35, 0.8, 1.0) },
+	"overload": { "name": "SURGE PRIME", "counter": "a melee blow shorts it out", "color": Color(0.55, 0.45, 1.0) },
+	"unstoppable": { "name": "IRONHIDE PRIME", "counter": "a grenade or a heavy frame breaks its charge", "color": Color(1.0, 0.6, 0.15) },
 }
 const CHAMPION_HULL := 3.0     # × the type's hull
 const CHAMPION_REFUND := 0.6   # what an uncountered hit gives back (killable the long way; the counter is the fast way)
@@ -161,8 +161,8 @@ static func champions_for(type: String, salt: int) -> Array:
 
 const MODIFIERS := {
 	"THERMAL": { "name": "Thermal Burn", "say": "Thermal damage ×1.5" },
-	"ARC": { "name": "Arc Burn", "say": "Arc damage ×1.5" },
-	"VOID": { "name": "Void Burn", "say": "Void damage ×1.5" },
+	"VOLT": { "name": "Volt Burn", "say": "Volt damage ×1.5" },
+	"NULL": { "name": "Null Burn", "say": "Null damage ×1.5" },
 	"CRYO": { "name": "Cryo Burn", "say": "Cryo damage ×1.5" },
 	"PLASMA": { "name": "Plasma Burn", "say": "Plasma damage ×1.5" },
 	"brawler": { "name": "Brawler", "say": "Melee damage ×2" },
@@ -177,7 +177,7 @@ static func modifier_extra(mod: String, hit: Dictionary) -> float:
 	match mod:
 		"brawler": return 1.0 if String(hit.get("kind", "")) == "MELEE" else 0.0
 		"precision": return 0.3 if bool(hit.get("head", false)) else 0.0
-		"THERMAL", "ARC", "VOID", "CRYO", "PLASMA":
+		"THERMAL", "VOLT", "NULL", "CRYO", "PLASMA":
 			return BURN - 1.0 if String(hit.get("element", "")) == mod else 0.0
 	return 0.0
 
@@ -219,7 +219,7 @@ static func rotation(n: int) -> String:
 ##   A boss's ward breaks by one of two encounter mechanics: PLATES (stand on them in order) or MOTES (adds drop Light;
 ##   bank three at the well).
 const MAJORS := ["elite", "executor", "brute"]     # the marksman is a minor: a sniper, as Destiny's Vandals
-const SHIELD_ELEMENTS := ["ARC", "THERMAL", "VOID"]
+const SHIELD_ELEMENTS := ["VOLT", "THERMAL", "NULL"]
 const SHIELD_SHARE := 0.4     # a major's shield, as a share of its hull
 const SHIELD_MATCH := 3.0     # what the shield's own element does to it
 const SHIELD_OFF := 0.75     # anything else, on the shield

@@ -88,7 +88,7 @@ static func frame_for(item: Dictionary) -> String:
 	return f
 
 ## the ten numbers on a weapon card (0-100 bars, the rest as read), from the frame and the item's power multiplier
-static func stats(frame: String, mult := 1.0, element := "KINETIC", perks: Array = []) -> Dictionary:
+static func stats(frame: String, mult := 1.0, element := "BALLISTIC", perks: Array = []) -> Dictionary:
 	var f: Dictionary = FRAMES[known(frame)]
 	var per_shot := BASE_DAMAGE * float(f.damage) * mult * pellets(frame)
 	var rpm := 60.0 / maxf(float(f.fire_rate) / maxf(float(f.burst), 1.0), 0.01) if float(f.burst) <= 1 else 60.0 / float(f.fire_rate)
@@ -122,15 +122,19 @@ static func recoil_kick(frame: String, i: int, ads := false, stability_bonus := 
 
 ## the elements (data/gear.json items carry one): what a hit does past its damage. gunplay.gd applies them to Targets.
 const ELEMENTS := {
-	"KINETIC": { "color": Color(0.95, 0.9, 0.8), "unshielded": 1.15, "shield": 1.0 },
+	"BALLISTIC": { "color": Color(0.95, 0.9, 0.8), "unshielded": 1.15, "shield": 1.0 },
 	"THERMAL": { "color": Color(1.0, 0.5, 0.15), "unshielded": 1.0, "shield": 1.5, "burn": 9.0, "burn_s": 3.0 },
-	"ARC":     { "color": Color(0.45, 0.85, 1.0), "unshielded": 1.0, "shield": 1.5, "chain": 0.35, "chain_r": 5.0, "chain_n": 2 },
-	"VOID":    { "color": Color(0.7, 0.35, 1.0), "unshielded": 1.0, "shield": 1.5, "weaken": 1.2, "weaken_s": 4.0 },
+	"VOLT":     { "color": Color(0.45, 0.85, 1.0), "unshielded": 1.0, "shield": 1.5, "chain": 0.35, "chain_r": 5.0, "chain_n": 2 },
+	"NULL":    { "color": Color(0.7, 0.35, 1.0), "unshielded": 1.0, "shield": 1.5, "weaken": 1.2, "weaken_s": 4.0 },
 	"CRYO":    { "color": Color(0.6, 0.9, 1.0), "unshielded": 1.0, "shield": 1.5, "slow": 0.5, "slow_s": 2.0, "freeze_at": 5, "freeze_s": 1.5 },
 	"PLASMA":  { "color": Color(1.0, 0.35, 0.7), "unshielded": 1.0, "shield": 2.2 },
 }
+## the elements' names before the original-names pass (Dec 2), as older saves and data still carry them
+const ELEMENT_RENAMED := { "KINETIC": "BALLISTIC", "VOID": "NULL", "ARC": "VOLT" }
+
 static func element_of(e: String) -> Dictionary:
-	return ELEMENTS.get(e.to_upper(), ELEMENTS.KINETIC)
+	var k := e.to_upper()
+	return ELEMENTS.get(String(ELEMENT_RENAMED.get(k, k)), ELEMENTS.BALLISTIC)
 
 ## perks: what each does is in Gun (damage_mult / reload_mult / stability_bonus / on_hit / on_kill) or, for the ones that
 ## spawn something, in gunplay.gd (`firefly`, `dragonfly`, `cluster_bomb`)
@@ -158,10 +162,10 @@ const EXOTIC_PERKS := ["overcharge", "tempest", "devour"]
 ## the named exotics' own signature (Nov 28): arc and plasma weapons chain (Tempest), void and cryo ones feed on kills (Devour),
 ## thermal and kinetic ones build to the big hit (Overcharge); an exotic not named here rolls one by its id
 const SIGNATURE := {
-	"Vanta Repeater": "devour", "Skitter": "tempest", "Last Word": "overcharge", "Hush": "devour", "Gravedigger": "overcharge", "Avalanche": "devour",
+	"Vanta Repeater": "devour", "Skitter": "tempest", "Final Verdict": "overcharge", "Hush": "devour", "Gravedigger": "overcharge", "Avalanche": "devour",
 	"Prism Breaker": "tempest", "Solstice Cannon": "overcharge", "Redline": "overcharge",
 	"Lightbringer": "tempest", "Eclipse SMG": "overcharge", "Doombringer": "overcharge", "Soulpiercer": "devour", "Dominator": "tempest",
-	"Worldbreaker": "overcharge", "Light of Solara": "tempest", "Silent Horizon": "devour", "Thunder Lord": "tempest", "Gravity Lance": "devour",
+	"Worldbreaker": "overcharge", "Light of Solara": "tempest", "Silent Horizon": "devour", "Storm Sovereign": "tempest", "Gravity Pike": "devour",
 	"World Ender": "overcharge", "Aether Rifle": "tempest", "Reality-Shift Carbine": "devour", "Echo Lance": "tempest", "Fracture Core Shard": "devour",
 }
 
@@ -192,7 +196,7 @@ class Gun:
 	var label := ""
 	var mult := 1.0
 	## the item's element and perks (gear), the perks' live state, the recoil string and the draw after a swap
-	var element := "KINETIC"
+	var element := "BALLISTIC"
 	var perks: Array = []
 	var rarity := ""
 	## the piece's mod (gear_store.gd MODS: mag / reload / handling / damage) and the legs' Dexterity, set by gunplay's loadout

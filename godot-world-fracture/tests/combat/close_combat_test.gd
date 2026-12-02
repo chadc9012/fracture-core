@@ -296,7 +296,7 @@ func _init() -> void:
 	for f in row:
 		if f.target.hp < f.target.max_hp or not f.target.alive():
 			zapped += 1
-	check("CIPHER: ARC SURGE chains through four", zapped == 4, "%d hit" % zapped)
+	check("CIPHER: VOLT SURGE chains through four", zapped == 4, "%d hit" % zapped)
 	for f in row:
 		f.target.hp = 0.0
 	run(0.1)

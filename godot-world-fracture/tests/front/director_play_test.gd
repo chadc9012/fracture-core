@@ -33,9 +33,9 @@ func _ready() -> void:
 	await _frames(2)
 	var btn: Button = null
 	for b in main.get_children():
-		if b is Button and (b as Button).text == "◆ DIRECTOR":
+		if b is Button and (b as Button).text == "◆ ATLAS":
 			btn = b
-	ok(btn != null, "the globe has ◆ DIRECTOR where the ☰ MENU was")
+	ok(btn != null, "the globe has ◆ ATLAS where the ☰ MENU was")
 	btn.pressed.emit()
 	await _frames(3)
 	var d: Control = main.director
@@ -109,7 +109,7 @@ func _ready() -> void:
 	await _frames(2)
 	pf = Gear.profile_load()
 	ok(int(pf.get("nex", 0)) >= nex0 + int(b0.nex) and Bounties.held(pf).is_empty(), "finished and turned in: +%d Nex" % int(b0.nex))
-	ok(int(Gear.load_save().next_id) > items0, "with its Legendary engram opened")
+	ok(int(Gear.load_save().next_id) > items0, "with its Legendary cipher opened")
 	ok(" | ".join(_texts(d._launch_panel)).contains("BOUNTY COMPLETE"), "BOUNTY COMPLETE shown")
 	d._close_modal()
 	# every tab lists its cards

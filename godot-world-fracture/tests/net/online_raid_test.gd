@@ -55,9 +55,9 @@ func _run() -> void:
 	ok(await _wait(func(): return b.net_raid.decided), "Bob is in and has settled")
 	ok(not b.net_raid.leader and b.net_raid.leader_id == "alice", "Bob follows; Alice leads (she was in first)")
 	ok(b.allies.is_empty(), "Bob runs no bots of his own")
-	ok(await _wait(func(): return a.allies.filter(func(e): return e.has_meta("benched")).size() == 1), "a bot is benched for Bob (six in the fireteam)")
+	ok(await _wait(func(): return a.allies.filter(func(e): return e.has_meta("benched")).size() == 1), "a bot is benched for Bob (six in the squad)")
 	ok(await _wait(func(): return b.net_raid.by_nid.values().filter(func(e): return e.team == 1 and e.target.alive()).size() == 4), "Bob sees Alice's four bots")
-	ok(await _wait(func(): return a.net_raid.players.has("bob") and a.net_raid.players.bob.enemy != null), "Bob stands on Alice's field as one of the fireteam")
+	ok(await _wait(func(): return a.net_raid.players.has("bob") and a.net_raid.players.bob.enemy != null), "Bob stands on Alice's field as one of the squad")
 	ok(await _wait(func(): return b.net_raid.players.has("alice") and b.net_raid.players.alice.body != null), "Alice stands on Bob's screen")
 	await _wait(func(): return false, 0.5)
 	var stand: RefCounted = a.net_raid.players.bob.enemy
@@ -80,7 +80,7 @@ func _run() -> void:
 	var lives0: int = a.raid.lives
 	b.enemies.shield = 0.0
 	b.enemies._hit_operator(9999.0)
-	ok(await _wait(func(): return a.raid.lives == lives0 - 1), "Bob's down costs the fireteam a life (%d → %d)" % [lives0, a.raid.lives])
+	ok(await _wait(func(): return a.raid.lives == lives0 - 1), "Bob's down costs the squad a life (%d → %d)" % [lives0, a.raid.lives])
 	ok(await _wait(func(): return b.raid.lives == a.raid.lives), "and Bob's HUD shows the same lives")
 	# a pylon held by Bob alone charges on Alice's raid
 	b.enemies.down = 0.0
