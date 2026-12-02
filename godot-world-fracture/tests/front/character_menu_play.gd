@@ -226,7 +226,27 @@ func _ready() -> void:
 		for i in 4:
 			await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png("%s_subclass.png" % OS.get_environment("OUT"))
+	# LOADOUTS: save this build, switch light, put the loadout back on
 	m.subclassing = false
+	m._refresh()
+	(m._list.find_child("LoadoutsRow", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	(m._picker.find_child("Save_0", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	check("SAVE keeps the build in slot 1 (%s)" % str(Gear.load_save().get("loadouts", [{}])[0].get("name", "")), not (Gear.load_save().loadouts[0] as Dictionary).is_empty())
+	m.pick_subclass("solar")
+	m.loadouting = true
+	m._refresh()
+	await get_tree().process_frame
+	(m._picker.find_child("Loadout_0", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	var back_on: Dictionary = preload("res://scripts/combat/subclass.gd").load_choice("nyx")
+	check("putting it on brings back Arc with its aspects and fragments (%s)" % str(back_on), back_on.id == "arc" and back_on.aspects == ["livewire", "overcharge"] and back_on.fragments == ["spark_haste", "spark_focus"])
+	if OS.has_environment("OUT"):
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s_loadouts.png" % OS.get_environment("OUT"))
+	m.loadouting = false
 	m.show_tab("CHARACTER")
 	# a new hair and a pair of glasses
 	var hairs: Array = Catalog.hair_for("female").map(func(h: Dictionary) -> String: return String(h.id))

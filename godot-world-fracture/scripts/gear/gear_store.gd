@@ -97,6 +97,11 @@ static func clean(d: Dictionary) -> Dictionary:
 	for slot in d.get("transmog", {}):
 		if slot in ARMOR_SLOTS and not armor_set(str(d.transmog[slot])).is_empty():
 			out.transmog[slot] = str(d.transmog[slot])
+	var lo: Variant = d.get("loadouts", [])
+	out.loadouts = []
+	if lo is Array:
+		for l in (lo as Array).slice(0, LOADOUT_CAP):
+			out.loadouts.append(l if l is Dictionary and (l as Dictionary).get("equipped") is Dictionary else {})
 	return out
 
 static func item(d: Dictionary, id: String) -> Dictionary:
@@ -552,6 +557,61 @@ static func decrypt(d: Dictionary, id: String) -> Dictionary:
 	d.items.append(it)
 	settle(d)
 	return it
+
+# --------------------------------------------------------------------------------------------- loadouts
+## (owner, Dec 1: "start" → Loadouts). Destiny's loadout slots: `loadouts` holds LOADOUT_CAP slots ({} when empty), each
+## {name, equipped {slot: id}, mods {id: mod}, sub (subclass.gd's choice for the class), grenade, cls}. Putting one on
+## brings each piece back from the vault or the Postmaster when the bag has room, re-slots its mods (when still owned and
+## fitting) and hands the subclass back to the caller (character_menu.gd saves it); pieces dismantled since are skipped.
+const LOADOUT_CAP := 6
+
+static func loadout_slots(d: Dictionary) -> Array:
+	var lo: Array = d.get("loadouts", [])
+	while lo.size() < LOADOUT_CAP:
+		lo.append({})
+	d.loadouts = lo
+	return lo
+
+## saves what's worn now (and the given subclass build / grenade) into slot `i`
+static func save_loadout(d: Dictionary, i: int, name: String, sub: Dictionary, grenade: String, cls: String) -> void:
+	var lo := loadout_slots(d)
+	if i < 0 or i >= LOADOUT_CAP:
+		return
+	var eq: Dictionary = (d.get("equipped", {}) as Dictionary).duplicate()
+	var mods := {}
+	for slot in eq:
+		var m := String(find_any(d, String(eq[slot])).get("item", {}).get("mod", ""))
+		if m != "":
+			mods[String(eq[slot])] = m
+	lo[i] = { "name": name, "equipped": eq, "mods": mods, "sub": sub.duplicate(true), "grenade": grenade, "cls": cls }
+
+static func clear_loadout(d: Dictionary, i: int) -> void:
+	var lo := loadout_slots(d)
+	if i >= 0 and i < LOADOUT_CAP:
+		lo[i] = {}
+
+## puts slot `i` on: {ok, missing (pieces gone or with no bag room), sub, grenade, cls}
+static func apply_loadout(d: Dictionary, i: int) -> Dictionary:
+	var lo := loadout_slots(d)
+	if i < 0 or i >= LOADOUT_CAP or (lo[i] as Dictionary).is_empty():
+		return { "ok": false, "missing": 0 }
+	var l: Dictionary = lo[i]
+	var missing := 0
+	for slot in l.equipped:
+		var id := String(l.equipped[slot])
+		var at := find_any(d, id)
+		if at.is_empty() or is_sealed(at.item):
+			missing += 1
+			continue
+		if at.where != "bag" and to_bag(d, id) != "":
+			missing += 1
+			continue
+		equip(d, id)
+	for id in l.get("mods", {}):
+		var m := String(l.mods[id])
+		if owns_mod(d, m):
+			socket(d, String(id), m)
+	return { "ok": true, "missing": missing, "sub": l.get("sub", {}), "grenade": String(l.get("grenade", "")), "cls": String(l.get("cls", "")) }
 
 # --------------------------------------------------------------------------------------------- armour stats
 ## (owner, Dec 1: "make more like destiny" → Armour stats). Every armour piece rolls Destiny's six stats; the worn pieces add

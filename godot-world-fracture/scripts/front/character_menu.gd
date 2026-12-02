@@ -56,6 +56,7 @@ var inspect_id := ""        # the card being inspected (bag, vault or Postmaster
 var infusing := false       # the inspect card lists what could feed it
 var modding := false        # the inspect card lists the mods that fit
 var subclassing := false    # the SUBCLASS sheet is up (CHARACTER)
+var loadouting := false     # the LOADOUTS sheet is up (CHARACTER)
 var vault_filter := "all"   # VAULT: all / weapons / armour
 var profile_dirty := false
 var _confirm := ""          # the dismantle waiting for its second tap
@@ -377,6 +378,7 @@ func show_tab(t: String) -> void:
 	infusing = false
 	modding = false
 	subclassing = false
+	loadouting = false
 	var want_civ := t in ["OUTFITS", "LOOK"]
 	if want_civ != civ or not _model:
 		civ = want_civ
@@ -495,6 +497,14 @@ func _character_tab() -> void:
 	var waiting := Gear.sealed(gear).size()
 	if waiting > 0:
 		_row("ENGRAMS · %d to decrypt  ›" % waiting, false, RARITY.legendary, func() -> void: show_tab("INVENTORY"), 46)
+	var lrow := _row("LOADOUTS · save this build, swap in one tap  ›", false, Color(0.96, 0.82, 0.4), func() -> void:
+		loadouting = true
+		subclassing = false
+		picking = false
+		inspect_id = ""
+		_said = ""
+		_refresh(), 46)
+	lrow.name = "LoadoutsRow"
 	var style := Gear.outfit(str(gear.get("outfit", "")))
 	_row("ARMOUR STYLE · %s  ›" % String(style.get("name", "Standard issue")), false, RARITY.common,
 		func() -> void: show_tab("OUTFITS"), 46)
@@ -592,6 +602,74 @@ func _subclass_sheet(body: VBoxContainer) -> void:
 		fb.name = "Fragment_" + fid
 	if _said != "":
 		_heading(_said, body)
+
+# --- LOADOUTS (Destiny's): the whole build in a slot -------------------------------------------------------------------------
+
+## the name a saved build gets: its light and its kinetic weapon ("ARC · Vanguard MK-IV")
+func _build_name() -> String:
+	var ch := Subclass.load_choice(_cls())
+	var w := String(Gear.worn(gear, "primary").get("name", ""))
+	return "%s%s" % [Subclass.SUBCLASSES[ch.id].name, (" · " + w) if w != "" else ""]
+
+func _loadouts_sheet(body: VBoxContainer) -> void:
+	var lo := Gear.loadout_slots(gear)
+	var hint := Label.new()
+	hint.text = "Each slot keeps what you wear, its mods, and your subclass with its aspects, fragments and grenade."
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint.add_theme_font_size_override("font_size", 13)
+	hint.modulate = Color(0.7, 0.75, 0.82)
+	body.add_child(hint)
+	for i in Gear.LOADOUT_CAP:
+		var l: Dictionary = lo[i]
+		var idx := i
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		body.add_child(row)
+		var tint: Color = Subclass.SUBCLASSES.get(String(l.get("sub", {}).get("id", "")), {}).get("color", Color(0.6, 0.64, 0.7)) if not l.is_empty() else Color(0.5, 0.52, 0.56)
+		var on := not l.is_empty() and _wearing_loadout(l)
+		var main := _row(("%d · %s%s" % [i + 1, String(l.name), "   ✓" if on else ""]) if not l.is_empty() else "%d · empty" % (i + 1),
+			on, tint, (func() -> void: equip_loadout(idx)) if not l.is_empty() else (func() -> void: save_loadout(idx)), 52, row)
+		main.name = "Loadout_%d" % i
+		main.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var sv := _small(row, "SAVE" if l.is_empty() else "SAVE HERE", func() -> void: save_loadout(idx))
+		sv.name = "Save_%d" % i
+		sv.custom_minimum_size = Vector2(110, 52)
+		sv.size_flags_horizontal = Control.SIZE_SHRINK_END
+		if not l.is_empty():
+			var cl := _small(row, "✕", func() -> void:
+				Gear.clear_loadout(gear, idx)
+				_said = "Slot %d cleared." % (idx + 1)
+				_gear_saved())
+			cl.custom_minimum_size = Vector2(48, 52)
+			cl.size_flags_horizontal = Control.SIZE_SHRINK_END
+	if _said != "":
+		_heading(_said, body)
+
+func _wearing_loadout(l: Dictionary) -> bool:
+	for slot in l.get("equipped", {}):
+		if String(gear.equipped.get(slot, "")) != String(l.equipped[slot]):
+			return false
+	return String(Subclass.load_choice(_cls()).id) == String(l.get("sub", {}).get("id", ""))
+
+func save_loadout(i: int) -> void:
+	var cls := _cls()
+	var ch := Subclass.load_choice(cls)
+	Gear.save_loadout(gear, i, _build_name(), ch, Grenades.load_choice(Subclass.grenade_frame(ch)), cls)
+	_said = "Saved to slot %d." % (i + 1)
+	_gear_saved()
+
+func equip_loadout(i: int) -> void:
+	var r := Gear.apply_loadout(gear, i)
+	if not bool(r.get("ok", false)):
+		return
+	var sub: Dictionary = r.get("sub", {})
+	if not sub.is_empty():
+		var cls := _cls()
+		Subclass.save_choice(cls, sub)
+		if String(r.get("grenade", "")) != "":
+			Grenades.save_choice(Subclass.grenade_frame(sub), String(r.grenade))
+	_said = "Loadout %d on.%s" % [i + 1, ("  %d piece%s missing (dismantled, or no room in the bag)." % [int(r.missing), "" if int(r.missing) == 1 else "s"]) if int(r.missing) > 0 else ""]
+	_gear_saved()
 
 func pick_aspect(id: String) -> void:
 	var cls := _cls()
@@ -705,7 +783,7 @@ func _set_bonus_text() -> String:
 func _picker_refresh() -> void:
 	for c in _picker.get_children():
 		c.queue_free()
-	_picker.visible = (tab == "CHARACTER" and (picking or subclassing)) or inspect_id != ""
+	_picker.visible = (tab == "CHARACTER" and (picking or subclassing or loadouting)) or inspect_id != ""
 	if not _picker.visible:
 		return
 	var v := VBoxContainer.new()
@@ -725,8 +803,9 @@ func _picker_refresh() -> void:
 		if infusing or modding:
 			infusing = false
 			modding = false
-		elif subclassing:
+		elif subclassing or loadouting:
 			subclassing = false
+			loadouting = false
 		elif inspect_id != "":
 			inspect_id = ""
 		else:
@@ -762,6 +841,10 @@ func _picker_refresh() -> void:
 	if subclassing:
 		t.text = "SUBCLASS"
 		_subclass_sheet(body)
+		return
+	if loadouting:
+		t.text = "LOADOUTS"
+		_loadouts_sheet(body)
 		return
 	var bag := Gear.in_slot(gear, slot)
 	var worn_id := String(gear.equipped.get(slot, ""))
