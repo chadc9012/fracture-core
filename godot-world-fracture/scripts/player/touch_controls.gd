@@ -96,6 +96,15 @@ var _missiles := false
 var _f_was := false
 ## the hit marker over the crosshair (CoD / Fortnite style): white on a hit, yellow on a head, red on a kill
 var _hitmark: Control
+## the kill confirm under the crosshair (feel.gd, CoD) and the super's moment (Destiny)
+var _confirm: Label
+var _confirm_t := 0.0
+var _super_fx: Control
+var _super_t := 0.0
+var _super_name := ""
+var _super_col := Color.WHITE
+const CONFIRM_S := 1.4
+const SUPER_S := 1.6
 var _hit_t := 0.0
 var _hit_col := Color.WHITE
 
@@ -112,6 +121,95 @@ func set_armed_vehicle(on: bool) -> void:
 	set_mode(mode)
 
 ## flashes the hit marker: "hit", "head", "kill" or "shield"
+## a kill confirmed (gunplay._feat_kill): ELIMINATED <who> · HEADSHOT under the crosshair, a short beat
+func kill_confirm(text: String, head := false) -> void:
+	if not _confirm:
+		_confirm = Label.new()
+		_confirm.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+		_confirm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_confirm.size = Vector2(520, 30)
+		_confirm.position = size * 0.5 + Vector2(-260, 34)
+		_confirm.add_theme_font_size_override("font_size", 17)
+		_confirm.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.85))
+		_confirm.add_theme_constant_override("shadow_offset_y", 2)
+		_confirm.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_confirm)
+	_confirm.position = size * 0.5 + Vector2(-260, 34)
+	_confirm.text = text
+	_confirm.modulate = Color(1.0, 0.85, 0.3) if head else Color(1.0, 0.95, 0.95)
+	_confirm.visible = true
+	_confirm_t = CONFIRM_S
+
+## the last kill confirm's words ("" once it has faded)
+func confirm_text() -> String:
+	return _confirm.text if _confirm and _confirm_t > 0.0 else ""
+
+## the super lands (abilities.gd): a flash in the class's colour, its name across the screen, a ring that opens out
+func super_moment(name: String, col: Color) -> void:
+	_super_name = name
+	_super_col = col
+	_super_t = SUPER_S
+	if not _super_fx:
+		_super_fx = Control.new()
+		_super_fx.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_super_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_super_fx.draw.connect(func():
+			var k := clampf(_super_t / SUPER_S, 0.0, 1.0)    # 1 → 0
+			var sz := _super_fx.size
+			var c := _super_col
+			# the flash: strong at once, gone in a third of a second
+			var flash := clampf((k - 0.78) / 0.22, 0.0, 1.0)
+			_super_fx.draw_rect(Rect2(Vector2.ZERO, sz), Color(c.r, c.g, c.b, 0.45 * flash))
+			# the edges glow in the colour while it lasts
+			var edge := 0.35 * k
+			for i in 6:
+				var w := 10.0 + i * 10.0
+				var a := edge * (1.0 - i / 6.0) * 0.4
+				_super_fx.draw_rect(Rect2(Vector2.ZERO, sz).grow(-w * 0.5), Color(c.r, c.g, c.b, a), false, 10.0)
+			# a ring opening out from the middle
+			var r := lerpf(40.0, maxf(sz.x, sz.y) * 0.7, 1.0 - k)
+			_super_fx.draw_arc(sz * 0.5, r, 0.0, TAU, 64, Color(c.r, c.g, c.b, 0.6 * k), 6.0 * k + 1.0, true)
+			# the name
+			var font := ThemeDB.fallback_font
+			var fs := 54
+			var t := _super_name
+			var tw := font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			var y := sz.y * 0.32
+			var a2 := clampf(k * 2.0, 0.0, 1.0)
+			_super_fx.draw_string(font, Vector2((sz.x - tw) * 0.5 + 3, y + 3), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0, 0, 0, 0.7 * a2))
+			_super_fx.draw_string(font, Vector2((sz.x - tw) * 0.5, y), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 1, 1, a2).lerp(c, 0.35)))
+		add_child(_super_fx)
+	_super_fx.visible = true
+	_super_fx.queue_redraw()
+
+func super_playing() -> bool:
+	return _super_t > 0.0
+
+## Destiny's kit row (close_combat.kit_tiles): grenade, class ability, jump as cooldown tiles. On the desk the board draws
+## them beside the ability tiles; on the phone the GRENADE and DODGE buttons wear their tiles
+var kit: Array = []
+func show_kit(list: Array) -> void:
+	kit = list
+	if hud:
+		hud.set("kit", list if (not touch_ui and mode == "foot" and weapons_out) else [])
+	if not touch_ui:
+		return
+	for t in list:
+		var b: Button = _grenade_button if String(t.glyph) == "grenade" else (_dodge_button if String(t.glyph) == "dodge" else null)
+		if b == null:
+			continue
+		b.set_meta("tile", t)
+		if not b.has_meta("kit_hooked"):
+			b.set_meta("kit_hooked", true)
+			b.text = ""
+			for st in ["normal", "hover", "pressed"]:
+				b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+			b.draw.connect(func():
+				var side := minf(b.size.x, b.size.y)
+				var rr := Rect2((b.size.x - side) * 0.5, (b.size.y - side) * 0.5, side, side)
+				BoardHud.tile(b, rr, b.get_meta("tile", {}), 0, "", ThemeDB.fallback_font))
+		b.queue_redraw()
+
 func hit_marker(kind: String) -> void:
 	_hit_t = 0.26 if kind == "kill" else 0.16
 	_hit_col = { "head": Color(1.0, 0.85, 0.2), "kill": Color(1.0, 0.25, 0.2), "shield": Color(0.4, 0.85, 1.0) }.get(kind, Color.WHITE)
@@ -970,6 +1068,14 @@ func _process(_dt: float) -> void:
 		_hit_t -= _dt
 		if _hitmark:
 			_hitmark.queue_redraw()
+	if _confirm and _confirm_t > 0.0:
+		_confirm_t -= _dt
+		_confirm.modulate.a = clampf(_confirm_t / 0.35, 0.0, 1.0)
+		_confirm.visible = _confirm_t > 0.0
+	if _super_fx and _super_t > 0.0:
+		_super_t = maxf(0.0, _super_t - _dt)
+		_super_fx.visible = _super_t > 0.0
+		_super_fx.queue_redraw()
 	if _toast and _toast_t > 0.0:
 		_toast_t -= _dt
 		if not _toast_queue.is_empty() and 3.0 - _toast_t >= MIN_TOAST:

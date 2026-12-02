@@ -119,6 +119,9 @@ func _read_class() -> void:
 	kit = KITS.get(cls, KITS.goliath)
 	if abilities:
 		abilities.cls = cls
+	# the frame's air jump (feel.gd, Destiny): GOLIATH Lift, NYX double jump, CIPHER glide
+	if player and player.has_method("set_jump_frame"):
+		player.set_jump_frame(cls)
 	feats = gunplay.feats if gunplay and gunplay.feats is Dictionary else {}
 	max_charges = maxi(0, int(kit.dodge.charges) + int(feats.get("dodge", 0)))
 	charges = max_charges
@@ -182,6 +185,8 @@ func step(dt: float, cam: Camera3D) -> void:
 				c.toast("%s not ready" % String(abilities.kit()[cast].name))
 		if c and c.has_method("show_abilities"):
 			c.show_abilities(abilities.hud() if not off else [])
+	if c and c.has_method("show_kit"):
+		c.show_kit(kit_tiles() if not off else [])
 	if off:
 		player.guard = false
 		_hold = -1.0
@@ -562,3 +567,24 @@ func hud() -> Dictionary:
 ## the Riftwalker's kill right after a dodge gives the charge back (gunplay._feat_kill)
 func refund_dodge() -> void:
 	charges = mini(max_charges, charges + 1)
+
+## Destiny's HUD row beside the abilities (feel.gd, Dec 1): the grenade, the class ability (the dodge) and the frame's
+## jump as cooldown tiles — {name, ready 0..1, color, glyph, count}
+func kit_tiles() -> Array:
+	const Grenades := preload("res://scripts/combat/grenades.gd")
+	const Feel := preload("res://scripts/combat/feel.gd")
+	var out: Array = []
+	var gr = gunplay.grenades if gunplay else null
+	if gr and gr.pouch is Dictionary and not (gr.pouch as Dictionary).is_empty():
+		var g: Dictionary = Grenades.GRENADES[gr.pouch.kind]
+		var full := int(gr.pouch.charges) >= int(g.charges)
+		var ready := 1.0 if int(gr.pouch.charges) > 0 else clampf(float(gr.pouch.recharge) / maxf(float(g.cooldown), 0.01), 0.0, 1.0)
+		out.append({ "name": String(g.name), "ready": ready, "color": g.get("color", Color(1.0, 0.6, 0.3)), "glyph": "grenade", "count": int(gr.pouch.charges), "full": full })
+	if max_charges > 0:
+		var dr := 1.0 if charges > 0 else 1.0 - clampf(_dodge_cool / maxf(float(kit.dodge.cool), 0.01), 0.0, 1.0)
+		out.append({ "name": "DODGE", "ready": dr, "color": Color(0.55, 0.9, 0.6), "glyph": "dodge", "count": charges })
+	if player and "jump_ability" in player and not (player.jump_ability as Dictionary).is_empty():
+		var j: Dictionary = player.jump_ability
+		var jd := Feel.jump_for(String(j.frame))
+		out.append({ "name": String(jd.name), "ready": Feel.jump_ready(j), "color": jd.color, "glyph": "jump", "count": -1 })
+	return out

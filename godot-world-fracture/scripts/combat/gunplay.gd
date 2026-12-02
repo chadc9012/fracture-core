@@ -17,6 +17,7 @@ const CloseCombat := preload("res://scripts/combat/close_combat.gd")
 const HeavyWeapons := preload("res://scripts/combat/heavy_weapons.gd")
 const Feats := preload("res://scripts/progress/feats.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
+const Feel := preload("res://scripts/combat/feel.gd")
 ## Tracer's mark: a marked Target takes this much more from every bolt and grenade
 const MARK_MULT := 1.33
 const MODELS := "res://models/weapons/"
@@ -88,6 +89,9 @@ var grenades: Node3D
 var close: Node3D
 ## the worn hidden class and the known techniques (feats.gd mods), read once at setup
 var feats: Dictionary = {}
+## sprint-to-fire (feel.gd): the trigger pulled out of a sprint fires after the gun's sprint-out time
+var _sprint_out := 0.0
+var _trig_was := false
 var roster: Node = null
 ## off while unarmed (holstered) or in a view that wants no grenades
 var grenades_on := true
@@ -664,6 +668,7 @@ func step(dt: float, cam: Camera3D, trigger: bool, reload: bool, moving_speed: f
 	var empty_before := gun().mag <= 0
 	if close and close.busy():
 		trigger = false     # a swing, a dodge or the guard holds the trigger
+	trigger = _sprint_to_fire(dt, trigger)
 	var n := gun().step(dt, trigger)
 	if trigger and empty_before and not was_reloading and gun().reloading > 0.0:
 		Sound.sfx("dry", -6.0)
@@ -1060,6 +1065,22 @@ func melee_hit(t: Target, dmg: float, at: Vector3, knock_v: Vector3, poise: floa
 		_feat_kill(t, "FINISHER" if close and close.phase == "finisher" else "MELEE", false)
 		killed.emit(t)
 
+## CoD's sprint-to-fire: a trigger pulled at a sprint drops the sprint (and a tactical sprint) and fires once the gun is up —
+## the gun's sprint-out time by its handling (feel.gd), longer out of a tactical sprint
+func _sprint_to_fire(dt: float, trigger: bool) -> bool:
+	var pressed := trigger and not _trig_was
+	_trig_was = trigger
+	if trigger and player and "fire_hold" in player and not holstered:
+		var speed := Vector2(player.velocity.x, player.velocity.z).length()
+		if pressed and speed > 6.0:
+			_sprint_out = Feel.sprint_out(float(gun().def().get("handling", 50)), bool(player.tactical))
+		player.fire_hold = 0.35
+		player.tac_stop()
+	if _sprint_out > 0.0:
+		_sprint_out = maxf(0.0, _sprint_out - dt)
+		return false
+	return trigger
+
 ## leaving a fight: what the hidden classes / techniques counted is written down, and the next view reads the profile fresh
 func _exit_tree() -> void:
 	Feats.forget()
@@ -1077,6 +1098,16 @@ func feat_out() -> float:
 func _feat_kill(t: Target, kind: String, head: bool) -> void:
 	if t.has_meta("enemy") or t.has_meta("boss"):
 		Feats.note_kill(kind, head, Feats.now_s(), randf())
+		# the kill confirmed (feel.gd, CoD): ELIMINATED <who> · HEADSHOT under the crosshair
+		var cc := _controls()
+		if cc and cc.has_method("kill_confirm"):
+			var who := "Target"
+			if t.has_meta("enemy"):
+				var e = t.get_meta("enemy")
+				who = String(e.def.get("name", e.type)) if e and "def" in e else who
+			elif t.has_meta("boss"):
+				who = String(t.get_meta("boss_name", "Boss")) if t.has_meta("boss_name") else "Boss"
+			cc.kill_confirm(Feel.confirm_text(who, head, kind), head)
 		if close and bool(feats.get("dodge_refund", false)) and Feats.now_s() - float(Feats.live.dodge_at) <= 2.0:
 			close.refund_dodge()
 

@@ -12,6 +12,7 @@ const MoveClips := preload("res://scripts/character/move_clips.gd")
 const Sovereign := preload("res://scripts/mission/sky_sovereign.gd")
 const Settings := preload("res://scripts/front/settings_store.gd")
 const CharacterStore := preload("res://scripts/character/character_store.gd")
+const Feel := preload("res://scripts/combat/feel.gd")
 
 const WALK := 2.3
 const RUN := 5.4
@@ -141,6 +142,26 @@ var ads_blend := 0.0
 ## the worn hidden class's pace (feats.gd: the Bulwark is slower, the Riftwalker quicker); set by gunplay for the
 ## player's own body only
 var speed_mult := 1.0
+## Destiny × CoD (feel.gd, Dec 1): the tactical sprint (a second SPRINT press) and the frame's jump in the air (the second
+## JUMP press: GOLIATH Lift, NYX double jump, CIPHER glide). Only the player's own body: `jump_ability` stays empty for
+## walkers and bots, and the tactical sprint needs `parkour`.
+var tac := Feel.tac_new()
+var tactical := false
+## firing holds the sprint off for this long (gunplay: CoD's firing breaks a sprint)
+var fire_hold := 0.0
+var jump_ability: Dictionary = {}
+var _clock := 0.0
+
+## the frame's air jump (gunplay sets it from the class); "" takes it away
+func set_jump_frame(frame: String) -> void:
+	jump_ability = Feel.jump_new(frame) if frame != "" else {}
+
+## anything that should drop the tactical sprint (firing, a melee, an ability)
+func tac_stop() -> void:
+	if tactical:
+		tac.t = 0.0
+		tac.cool = Feel.TAC_RECHARGE
+		tactical = false
 ## a held pose that outranks the moves' own (the skate race's "skate" / "grind", racing/skate_race.gd); "" = none
 var stance_override := ""
 var _air_t := 0.0
@@ -194,8 +215,8 @@ const MOCAP_SPEED := { "vault": 1.5, "mantle_low": 1.5, "mantle_high": 2.0, "led
 ## person, not a cursor — a run is reached in ~0.7 s and a sprint ~1 s after that, a sprint takes ~0.6 s to stop, the
 ## direction of travel swings round at a rate that falls with speed (a wide arc at a sprint) and a hard reversal at speed
 ## brakes first. Walkers and bots keep ACCEL / DECEL / TURN.
-const P_ACCEL := 7.8          # m/s² from a stand up to RUN
-const P_SPRINT_ACCEL := 3.6   # m/s² from RUN up to SPRINT
+const P_ACCEL := Feel.ACCEL          # m/s² from a stand up to RUN (feel.gd: Destiny × CoD, Dec 1)
+const P_SPRINT_ACCEL := Feel.SPRINT_ACCEL   # m/s² from RUN up to SPRINT
 const P_DECEL := 11.0         # m/s² braking with the stick let go
 const P_TURN_SLOW := 9.0      # rad/s the travel direction swings at walking pace
 const P_TURN_FAST := 2.8      # … and at a full sprint
@@ -522,7 +543,8 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 		if crouch_edge and grounded and slide_t <= 0.0 and not traversing() and locked <= 0.0 and dodge_t <= 0.0 and run_speed > RUN * 0.9:
 			slide_t = SLIDE_T
 			_slide_dir = Vector3(velocity.x, 0, velocity.z).normalized()
-			_slide_v = maxf(run_speed * SLIDE_BOOST, SPRINT)
+			_slide_v = maxf(run_speed * SLIDE_BOOST, SPRINT) * (Feel.TAC_SLIDE if tactical else 1.0)
+			tac_stop()
 			if _mocap_play("slide", SLIDE_CLIP_SPEED, 0.08, SLIDE_CLIP_FROM):
 				pass   # the captured slide (Running Slide): from the drop to the rise, stretched over SLIDE_T
 			elif rig and rig.has_method("act"):
@@ -533,11 +555,20 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 	else:
 		crouched = false
 	_crouch_k = move_toward(_crouch_k, 1.0 if (crouched or slide_t > 0.0) else 0.0, dt * 6.0)
-	var top := (SPRINT if sprint and ads_blend < 0.5 else RUN) if mag > 0.6 else WALK
+	_clock += dt
+	if fire_hold > 0.0:
+		fire_hold = maxf(0.0, fire_hold - dt)
+		sprint = false
+	if parkour:
+		var fast := Vector2(velocity.x, velocity.z).length() > SPRINT * 0.85 and mag > 0.6
+		tactical = Feel.tac_step(tac, dt, _clock, sprint and mag > 0.6, fast, ads_blend > 0.3 or crouched or slide_t > 0.0 or guard or locked > 0.0 or dodge_t > 0.0)
+	var top := ((Feel.TAC_SPRINT if tactical else SPRINT) if sprint and ads_blend < 0.5 else RUN) if mag > 0.6 else WALK
 	if crouched:
 		top = CROUCH_SPEED
 	top *= lerpf(1.0, 0.55, ads_blend)
 	top *= speed_mult
+	if not jump_ability.is_empty() and bool(jump_ability.glide):
+		top *= Feel.GLIDE_KEEP      # a glide carries its pace on
 	var target := want.normalized() * top * mag if mag > 0.02 else Vector3.ZERO
 	var rate := ACCEL if mag > 0.02 else DECEL
 	if locked > 0.0:
@@ -623,8 +654,26 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 			rig.act("jump")
 		if cam:
 			Sound.sfx("jump", -10.0)
+	# the frame's air jump (feel.gd): the second press off the ground, then the Lift's thrust / the glide's slow fall
+	var grav_k := 1.0
+	if not jump_ability.is_empty():
+		Feel.jump_tick(jump_ability, dt)
+		if not grounded and jump:
+			var res := Feel.jump_press(jump_ability, y_vel, flat, _air_t, want)
+			if bool(res.fired):
+				y_vel = float(res.y_vel)
+				flat = res.flat
+				if rig and rig.has_method("act") and String(jump_ability.kind) != "glide":
+					rig.act("jump")
+				if cam:
+					Sound.sfx("jump" if String(jump_ability.kind) == "double" else "shield", -7.0, 0.1)
+					add_shake(0.25 if String(jump_ability.kind) == "lift" else 0.08)
+		if not grounded:
+			var air := Feel.jump_air(jump_ability, dt, y_vel)
+			y_vel = float(air.y_vel)
+			grav_k = float(air.gravity)
 	if not grounded:
-		y_vel -= (P_GRAVITY if parkour else GRAVITY) * dt
+		y_vel -= (P_GRAVITY if parkour else GRAVITY) * grav_k * dt
 	var ny := position.y + y_vel * dt
 	if ny <= gy and y_vel <= 0.0:
 		ny = gy
@@ -651,6 +700,8 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 	# footsteps and the landing, for the operator the camera follows (walkers and bots share this mover, silently)
 	if not grounded:
 		_air_t += dt
+	if grounded and not was_grounded and not jump_ability.is_empty():
+		Feel.jump_land(jump_ability)
 	if grounded and not was_grounded and rig and rig.action:
 		# the landing: a crouch that absorbs it after a real fall, a let-go of the jump pose after a hop
 		if rig.action.current() == "jump" or (_air_t > 0.45 and not rig.action.busy()):

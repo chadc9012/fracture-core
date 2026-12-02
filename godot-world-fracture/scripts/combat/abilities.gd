@@ -91,6 +91,32 @@ func _player() -> Node3D:
 func _gunplay() -> Node3D:
 	return close.gunplay
 
+## in an online room the world never slows (the other players' clocks would not)
+func _online_room() -> bool:
+	var o := get_tree().root.get_node_or_null("Online")
+	return o != null and "rt" in o and o.rt != null and not (o.rt.rooms as Dictionary).is_empty()
+
+## the super lands as a moment (feel.gd brief, Destiny): the class's colour floods the screen and its name crosses it, the
+## camera kicks and the world slows for a breath (a third of a second at 35%, timed in real seconds so it always ends)
+const SUPER_SLOW := 0.35
+const SUPER_SLOW_S := 0.3
+static var slowing := false
+func _super_moment(k: Dictionary) -> void:
+	var p := _player()
+	if p and p.has_method("add_shake"):
+		p.add_shake(0.9)
+	var g := _gunplay()
+	var c: Node = g._controls() if g and g.has_method("_controls") else null
+	if c and c.has_method("super_moment"):
+		c.super_moment(String(k.name), k.color)
+	Sound.sfx("level_up" if FileAccess.file_exists("res://audio/sfx/level_up.wav") else "shield", -2.0)
+	if not slowing and is_inside_tree() and not _online_room():
+		slowing = true
+		Engine.time_scale = SUPER_SLOW
+		get_tree().create_timer(SUPER_SLOW_S, true, false, true).timeout.connect(func():
+			Engine.time_scale = 1.0
+			slowing = false)
+
 ## damage the operator dealt (gunplay's hit signal) fills the super
 func on_damage(dmg: float) -> void:
 	energy = minf(SUPER_COST, energy + dmg * SUPER_PER_DAMAGE * _super_rate())
@@ -126,8 +152,11 @@ func cast(i: int) -> bool:
 	var k: Dictionary = kit()[i]
 	if bool(k.get("super", false)):
 		energy = 0.0
+		_super_moment(k)
 	else:
 		cool[i] = float(k.cool)
+	if p.has_method("tac_stop"):
+		p.tac_stop()
 	casts += 1
 	# the cast clip's moment (its "cast" mark), then the effect
 	var clip_len := 0.55

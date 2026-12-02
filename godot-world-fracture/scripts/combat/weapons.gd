@@ -5,6 +5,8 @@ extends RefCounted
 ## magazine logic is the web game's too: a pull with an empty mag starts a reload, `burst` bolts a pull spaced `burst_gap`.
 ## Pure: no nodes, so tests/combat/weapons_test.gd runs it headless.
 
+const Feel := preload("res://scripts/combat/feel.gd")
+
 const FRAMES := {
 	"AUTO": { "name": "Auto Rifle", "model": "rifle.glb", "damage": 1.0, "fire_rate": 0.11, "burst": 1, "burst_gap": 0.0, "spread": 0.035, "ads_spread": 0.35, "recoil": 0.006, "mag": 32, "reserve": 192, "reload": 1.6,
 		"range_full": 28.0, "range_end": 55.0, "range_floor": 0.7, "precision": 1.5, "muzzle_dz": 0.0, "stability": 62, "handling": 55, "pattern": 78, "zoom": 0.78, "category": "Assault Rifle", "perks": ["rampage", "kill_clip", "rapid_hit", "subsistence"], "label": "Rapid-fire · mid range" },
@@ -226,13 +228,13 @@ class Gun:
 	## draw the gun (a swap): it fires after its handling time
 	func draw() -> void:
 		var h := float(def().get("handling", 50)) + (25.0 if has_perk("backup_plan") else 0.0) + handling_bonus
-		drawing = lerpf(0.55, 0.15, clampf(h / 100.0, 0.0, 1.0))
+		drawing = Feel.draw_time(h)      # feel.gd (Destiny × CoD): quicker than it was
 		charge = 0.0
 		_was_trigger = false
 	## seconds to raise the sights (ADS), by handling
 	func ads_time() -> float:
 		var h := float(def().get("handling", 50)) + (45.0 if has_perk("snapshot") else 0.0) + handling_bonus
-		return lerpf(0.35, 0.1, clampf(h / 100.0, 0.0, 1.0))
+		return Feel.ads_time(h)          # feel.gd: CoD-snappy sights
 	## the perks' damage factor right now
 	func damage_mult() -> float:
 		var m := mult * damage_bonus * (1.0 + 0.1 * _stacks) * (_boost if _boost_t > 0.0 else 1.0)

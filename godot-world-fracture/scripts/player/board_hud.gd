@@ -83,6 +83,9 @@ func set_quest(title: String, lines: Array) -> void:
 
 ## the ability tiles (close_combat → touch_controls.show_abilities): [{name, ready 0..1, color, super}]
 var abilities: Array = []
+## Destiny's kit row (touch_controls.show_kit): grenade, class ability, jump — drawn left of the ability tiles
+var kit: Array = []
+const KIT_KEYS := { "grenade": "J", "dodge": "C", "jump": "SP" }
 var ability_keys := ["1", "2", "3"]
 var tiles_on := true
 
@@ -167,6 +170,12 @@ func _draw() -> void:
 		for i in abilities.size():
 			var r := Rect2(w - 20.0 - (abilities.size() - i) * 74.0, size.y - 86.0, 66.0, 66.0)
 			tile(self, r, abilities[i], i, ability_keys[i] if i < ability_keys.size() else "", _font)
+	if tiles_on and not kit.is_empty():
+		# the grenade, the class ability and the jump: smaller, left of the abilities with a gap
+		var right := w - 20.0 - abilities.size() * 74.0 - 18.0
+		for i in kit.size():
+			var r := Rect2(right - (kit.size() - i) * 60.0, size.y - 76.0, 52.0, 52.0)
+			tile(self, r, kit[i], i, String(KIT_KEYS.get(String(kit[i].get("glyph", "")), "")), _font)
 
 # --------------------------------------------------------------------------------------------- pieces
 func _text(t: String, at: Vector2, sz: int, c: Color, align := HORIZONTAL_ALIGNMENT_LEFT, width := -1.0) -> void:
@@ -342,9 +351,21 @@ static func tile(ci: CanvasItem, r: Rect2, a: Dictionary, idx: int, key: String,
 	var rad := r.size.x * 0.5
 	var lit := ready >= 1.0
 	ci.draw_rect(r, Color(0.03, 0.025, 0.06, 0.82))
-	# the glyph: a burst for the first, a crest for the second, a vortex ring for the super
+	# the glyph: a burst for the first, a crest for the second, a vortex ring for the super; the kit row has its own
 	var gc := col.lerp(Color.WHITE, 0.35) if lit else Color(col.r, col.g, col.b, 0.45)
-	if bool(a.get("super", false)) or idx == 2:
+	var glyph := String(a.get("glyph", ""))
+	if glyph == "grenade":
+		ci.draw_circle(c + Vector2(0, rad * 0.1), rad * 0.36, gc, false, 3.0, true)
+		ci.draw_rect(Rect2(c + Vector2(-rad * 0.12, -rad * 0.46), Vector2(rad * 0.24, rad * 0.16)), gc)
+		ci.draw_arc(c + Vector2(rad * 0.2, -rad * 0.42), rad * 0.12, PI, TAU * 0.95, 10, gc, 2.0, true)
+	elif glyph == "dodge":
+		for k in 2:
+			var o := Vector2(-rad * 0.25 + k * rad * 0.32, 0)
+			ci.draw_polyline(PackedVector2Array([c + o + Vector2(-rad * 0.12, -rad * 0.34), c + o + Vector2(rad * 0.18, 0), c + o + Vector2(-rad * 0.12, rad * 0.34)]), gc, 3.0, true)
+	elif glyph == "jump":
+		ci.draw_polyline(PackedVector2Array([c + Vector2(-rad * 0.34, rad * 0.05), c + Vector2(0, -rad * 0.34), c + Vector2(rad * 0.34, rad * 0.05)]), gc, 3.0, true)
+		ci.draw_line(c + Vector2(0, -rad * 0.3), c + Vector2(0, rad * 0.42), gc, 3.0, true)
+	elif bool(a.get("super", false)) or idx == 2:
 		for k in 3:
 			ci.draw_arc(c, rad * (0.28 + k * 0.16), k * 1.3, k * 1.3 + 4.4, 24, gc, 3.0 - k * 0.6, true)
 		ci.draw_circle(c, rad * 0.12, gc)
@@ -382,6 +403,9 @@ static func tile(ci: CanvasItem, r: Rect2, a: Dictionary, idx: int, key: String,
 		var kr := Rect2(c.x - 10, r.end.y - 9, 20, 16)
 		ci.draw_rect(kr, Color(0.9, 0.9, 0.95))
 		ci.draw_string(font, Vector2(kr.position.x, kr.end.y - 3), key, HORIZONTAL_ALIGNMENT_CENTER, 20, 12, Color(0.05, 0.05, 0.08))
-	if not lit and font:
+	if not lit and font and glyph == "":
 		ci.draw_string(font, Vector2(r.position.x, c.y + 6), "%d%%" % int(ready * 100.0), HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 15, Color(1, 1, 1, 0.9))
+	# charges (grenades, dodges): a count in the corner
+	if font and int(a.get("count", -1)) >= 0:
+		ci.draw_string(font, r.position + Vector2(r.size.x - 14, 15), str(int(a.count)), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 1, 1, 0.95))
 
