@@ -62,7 +62,9 @@ func _init() -> void:
 	en.shield = en.shield_max
 	en.spawn_guard = 0.0
 	en._hit_operator(10.0)
-	ok(is_equal_approx(en.shield_max - en.shield, 10.0 * Enemies.level_damage(20)), "and its hits land ×%.2f" % Enemies.level_damage(20))
+	# what the worn armour takes off (Resilience, the chest mods: gear_store.gd apply_stats) applies on top of the level
+	var taken := float(g.feats.get("taken", 1.0)) if g.feats is Dictionary else 1.0
+	ok(absf((en.shield_max - en.shield) - 10.0 * Enemies.level_damage(20) * taken) < 0.01, "and its hits land ×%.2f (×%.3f after the armour)" % [Enemies.level_damage(20), taken])
 	var b2 := BossView.new()
 	root.add_child(b2)
 	b2.setup("lockdown-warden", Vector3(0, 0, 40), p, g, en, func(_x: float, _z: float) -> float: return 0.0)
