@@ -95,5 +95,13 @@ func _init() -> void:
 	r9 = r9 and Gear.has_contraband(round, "skates") and Gear.clean({ "contraband": ["skates", "nope"] }).contraband == ["skates"]
 	print("contraband (once, needs, kept): ", r9)
 	ok = ok and r9
+	var ksd := Gear.fresh()
+	Gear.add_keepsake(ksd, "pearls", "Pearl Jewellery", "A black pearl.", "Sunken Market")
+	var ks_n := Gear.add_keepsake(ksd, "pearls", "Pearl Jewellery", "A black pearl.", "Sunken Market")
+	var ks_round := Gear.clean(JSON.parse_string(JSON.stringify(ksd)))
+	var r10: bool = ks_n == 2 and Gear.keepsake_count(ksd) == 2 and int(ks_round.keepsakes.pearls.count) == 2 and Gear.keepsake_count(Gear.fresh()) == 0
+	r10 = r10 and Gear.clean({ "keepsakes": { "x": { "count": 0 }, "y": 5 } }).keepsakes.is_empty()
+	print("keepsakes (count, survive the clean): ", r10)
+	ok = ok and r10
 	print("Gear store test: ", ok)
 	quit(0 if ok else 1)

@@ -34,7 +34,7 @@ static func fresh() -> Dictionary:
 		items.append(it)
 		equipped[it.slot] = it.id
 	return { "items": items, "equipped": equipped, "transmog": {}, "outfit": "", "next_id": 1, "outfits": [], "furniture": [], "contraband": [],
-		"vault": [], "postmaster": [], "materials": {}, "mods": [], "collected": {}, "engrams": [] }
+		"vault": [], "postmaster": [], "materials": {}, "mods": [], "collected": {}, "engrams": [], "keepsakes": {} }
 
 static func load_save() -> Dictionary:
 	var f := FileAccess.open(PATH, FileAccess.READ)
@@ -53,7 +53,13 @@ static func save(d: Dictionary) -> void:
 ## drops unknown slots and dangling equips
 static func clean(d: Dictionary) -> Dictionary:
 	var out := { "items": [], "equipped": {}, "transmog": {}, "outfit": str(d.get("outfit", "")), "next_id": int(d.get("next_id", 1)), "outfits": [], "furniture": [], "contraband": [],
-		"vault": [], "postmaster": [], "materials": {}, "gone": [], "mods": [], "collected": {}, "engrams": [] }
+		"vault": [], "postmaster": [], "materials": {}, "gone": [], "mods": [], "collected": {}, "engrams": [], "keepsakes": {} }
+	var keeps: Variant = d.get("keepsakes", {})
+	if keeps is Dictionary:
+		for k in keeps:
+			var e: Variant = keeps[k]
+			if e is Dictionary and int(e.get("count", 0)) > 0:
+				out.keepsakes[str(k)] = { "name": str(e.get("name", k)), "count": mini(int(e.count), KEEPSAKE_CAP), "line": str(e.get("line", "")), "from": str(e.get("from", "")) }
 	for m in d.get("mods", []):
 		if m is String and MODS.has(m) and m not in out.mods:
 			out.mods.append(m)
@@ -893,6 +899,25 @@ static func buy_furniture(d: Dictionary, profile: Dictionary, id: String) -> Str
 	profile.nex = int(profile.nex) - price
 	d.furniture.append(id)
 	return "Bought %s · -%d Nex · delivered to Apartment 12-04" % [f.name, price]
+
+# --------------------------------------------------------------------------------------------- keepsakes
+## things bought in the walk-in shops that you keep (shop_interiors.gd KEEP): a pearl necklace, a sea chart, a trail lantern.
+## No stats — a shelf of where you've been. `keepsakes`: id -> { name, count, line, from }
+const KEEPSAKE_CAP := 99
+
+static func add_keepsake(d: Dictionary, id: String, name: String, line: String, from: String) -> int:
+	if not d.has("keepsakes") or not (d.keepsakes is Dictionary):
+		d.keepsakes = {}
+	var e: Dictionary = d.keepsakes.get(id, { "name": name, "count": 0, "line": line, "from": from })
+	e.count = mini(int(e.count) + 1, KEEPSAKE_CAP)
+	d.keepsakes[id] = e
+	return int(e.count)
+
+static func keepsake_count(d: Dictionary) -> int:
+	var n := 0
+	for k in d.get("keepsakes", {}):
+		n += int(d.keepsakes[k].get("count", 0))
+	return n
 
 # --------------------------------------------------------------------------------------------- the Nexus court shops
 ## Apex Gear (the Nexus avenue's gear shop) and Rusty Trigger (the black market in the alley off tile 1): weapons from the

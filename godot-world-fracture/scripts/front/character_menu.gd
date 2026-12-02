@@ -1750,7 +1750,7 @@ func _vault_tab() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	_list.add_child(row)
-	for f in [["all", "ALL"], ["weapons", "WEAPONS"], ["armour", "ARMOUR"], ["collections", "COLLECTIONS"]]:
+	for f in [["all", "ALL"], ["weapons", "WEAPONS"], ["armour", "ARMOUR"], ["collections", "COLLECTIONS"], ["keepsakes", "KEEPSAKES"]]:
 		var key: String = f[0]
 		var b := _small(row, String(f[1]), func() -> void:
 			vault_filter = key
@@ -1759,6 +1759,9 @@ func _vault_tab() -> void:
 			b.modulate = Color(0.55, 1.0, 0.8)
 	if vault_filter == "collections":
 		_collections()
+		return
+	if vault_filter == "keepsakes":
+		_keepsakes()
 		return
 	var order: Array = Gear.WEAPON_SLOTS + Gear.ARMOR_SLOTS
 	var shown: Array = vault.filter(func(it: Dictionary) -> bool:
@@ -1797,6 +1800,26 @@ func _collections() -> void:
 			false, RARITY.get(Gear.rarity_of(e), RARITY.common), func() -> void: pull_collection(key), 52)
 	if _said != "":
 		_heading(_said)
+
+## KEEPSAKES: what you've bought and kept in the walk-in shops, by where it came from
+func _keepsakes() -> void:
+	var ks: Dictionary = gear.get("keepsakes", {})
+	_note.text = "KEEPSAKES · %d kept. Bought at the shops you've walked into; no stats, just where you've been." % Gear.keepsake_count(gear)
+	if ks.is_empty():
+		_line("Nothing kept yet — try the shops in Thalassia and the regions.", "")
+		return
+	var keys: Array = ks.keys()
+	keys.sort_custom(func(a: String, b: String) -> bool:
+		if ks[a].from != ks[b].from:
+			return String(ks[a].from) < String(ks[b].from)
+		return String(ks[a].name) < String(ks[b].name))
+	var last := ""
+	for k in keys:
+		var e: Dictionary = ks[k]
+		if String(e.from) != last:
+			last = String(e.from)
+			_heading(last.to_upper())
+		_line("%s%s\n%s" % [e.name, "  x%d" % int(e.count) if int(e.count) > 1 else "", e.line], "")
 
 func pull_collection(key: String) -> void:
 	_said = Gear.pull_collection(gear, profile, key)
