@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://brjia44bnqs1"
-path="res://.godot/imported/arena-fan-older_texture_0.jpg-d4423e2035ed441a3e93f306746c1c3b.ctex"
+path.s3tc="res://.godot/imported/arena-fan-older_texture_0.jpg-d4423e2035ed441a3e93f306746c1c3b.s3tc.ctex"
+path.etc2="res://.godot/imported/arena-fan-older_texture_0.jpg-d4423e2035ed441a3e93f306746c1c3b.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "bd69e3a2f97ce65f09aee2e49d7034c1"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/arena-fan-older_texture_0.jpg"
-dest_files=["res://.godot/imported/arena-fan-older_texture_0.jpg-d4423e2035ed441a3e93f306746c1c3b.ctex"]
+dest_files=["res://.godot/imported/arena-fan-older_texture_0.jpg-d4423e2035ed441a3e93f306746c1c3b.s3tc.ctex", "res://.godot/imported/arena-fan-older_texture_0.jpg-d4423e2035ed441a3e93f306746c1c3b.etc2.ctex"]
 
 [params]
 

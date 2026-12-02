@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://butl0uekcogpb"
-path="res://.godot/imported/arena-player-away_texture_0.jpg-0fcbc551972142829082ab2281374052.ctex"
+path.s3tc="res://.godot/imported/arena-player-away_texture_0.jpg-0fcbc551972142829082ab2281374052.s3tc.ctex"
+path.etc2="res://.godot/imported/arena-player-away_texture_0.jpg-0fcbc551972142829082ab2281374052.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f16c0cf1a30fbea4c23eea77bebdf56e"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/arena-player-away_texture_0.jpg"
-dest_files=["res://.godot/imported/arena-player-away_texture_0.jpg-0fcbc551972142829082ab2281374052.ctex"]
+dest_files=["res://.godot/imported/arena-player-away_texture_0.jpg-0fcbc551972142829082ab2281374052.s3tc.ctex", "res://.godot/imported/arena-player-away_texture_0.jpg-0fcbc551972142829082ab2281374052.etc2.ctex"]
 
 [params]
 

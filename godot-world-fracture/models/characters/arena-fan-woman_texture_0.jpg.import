@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://db0mvj0qu0ltt"
-path="res://.godot/imported/arena-fan-woman_texture_0.jpg-d549d2fe2d2db72a487d30354abd7805.ctex"
+path.s3tc="res://.godot/imported/arena-fan-woman_texture_0.jpg-d549d2fe2d2db72a487d30354abd7805.s3tc.ctex"
+path.etc2="res://.godot/imported/arena-fan-woman_texture_0.jpg-d549d2fe2d2db72a487d30354abd7805.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8f10a6057a4928052ffb7bd9629e5bd2"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/arena-fan-woman_texture_0.jpg"
-dest_files=["res://.godot/imported/arena-fan-woman_texture_0.jpg-d549d2fe2d2db72a487d30354abd7805.ctex"]
+dest_files=["res://.godot/imported/arena-fan-woman_texture_0.jpg-d549d2fe2d2db72a487d30354abd7805.s3tc.ctex", "res://.godot/imported/arena-fan-woman_texture_0.jpg-d549d2fe2d2db72a487d30354abd7805.etc2.ctex"]
 
 [params]
 

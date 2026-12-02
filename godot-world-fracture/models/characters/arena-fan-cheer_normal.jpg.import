@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://brwgj56ggjycv"
-path="res://.godot/imported/arena-fan-cheer_normal.jpg-09112b582b5ae7b0bbfa490adb9d0de9.ctex"
+path.s3tc="res://.godot/imported/arena-fan-cheer_normal.jpg-09112b582b5ae7b0bbfa490adb9d0de9.s3tc.ctex"
+path.etc2="res://.godot/imported/arena-fan-cheer_normal.jpg-09112b582b5ae7b0bbfa490adb9d0de9.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "333f70548e2c4320eeb2feb9e1d1fd91"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/arena-fan-cheer_normal.jpg"
-dest_files=["res://.godot/imported/arena-fan-cheer_normal.jpg-09112b582b5ae7b0bbfa490adb9d0de9.ctex"]
+dest_files=["res://.godot/imported/arena-fan-cheer_normal.jpg-09112b582b5ae7b0bbfa490adb9d0de9.s3tc.ctex", "res://.godot/imported/arena-fan-cheer_normal.jpg-09112b582b5ae7b0bbfa490adb9d0de9.etc2.ctex"]
 
 [params]
 
