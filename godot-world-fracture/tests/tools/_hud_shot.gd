@@ -56,6 +56,14 @@ func _ready() -> void:
 		l.add_theme_font_size_override("font_size", 14)
 		l.text = ["◆ FRACTURE BREACH · 87 s · held 4%", "◆ THE SPIRE HIVE · 2 / 3 · Hold the zone · 12 m"][k]
 		host.add_child(l)
+	# nav markers (nav_markers.gd): an event ahead, an objective to the right, the waypoint behind (pinned)
+	var NM := preload("res://scripts/nav/nav_markers.gd")
+	for m in [[Vector3(-8, 0, -60), "FRACTURE BREACH", Color(0.98, 0.82, 0.35), "event"], [Vector3(30, 0, -25), "B", Color(1.0, 0.35, 0.3), "objective"], [Vector3(10, 0, 140), "Ridge", Color(0.95, 0.3, 0.85), "waypoint"]]:
+		var n := Node3D.new()
+		add_child(n)
+		n.position = m[0]
+		NM.mark(n, m[1], m[2], m[3], 0.0)
+	NM.attach(host, null, c)
 	var oh: Control = OpsHud.new()
 	host.add_child(oh)
 	oh.setup(null)

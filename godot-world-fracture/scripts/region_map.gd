@@ -12,6 +12,29 @@ extends Control
 signal closed
 ## open this region in 3D (the 3D City or Street View) at a world point (null: the map's centre)
 signal open_3d(map_id: String, at: Variant, street: bool)
+## Dec 1 (owner: "Work on GPS Navigation system for map like destiny"): the map is a Destiny director for its land — the
+## ACTIVITIES layer (activities()): its landing zones (TRAVEL HERE drops you there), PATROL, the Vanguard strikes that run
+## there, the story's way in, and the live public event while a patrol runs one (waypoint.gd get_event). Tap one for
+## its card: what it is, the recommended power, SET WAYPOINT and LAUNCH / TRAVEL HERE (emitted as `launch`; main.gd
+## runs it like the Director's LAUNCH). Opened over a view (`in_game`), the map has no LAUNCH or 3D: set the waypoint
+## and go back — the GPS dial draws the road route and the nav marker shows it on the screen.
+signal launch(action: String, arg: String)
+var in_game := false
+var acts_on := true
+const Strike := preload("res://scripts/mission/strike.gd")
+const ACT_KINDS := {
+	"landing": { "label": "LANDING ZONE", "glyph": "▼", "color": Color(0.45, 0.85, 1.0) },
+	"patrol": { "label": "PATROL", "glyph": "◎", "color": Color(0.55, 1.0, 0.6) },
+	"strike": { "label": "VANGUARD STRIKE", "glyph": "✦", "color": Color(0.55, 0.75, 1.0) },
+	"story": { "label": "STORY", "glyph": "◆", "color": Color(1.0, 0.82, 0.3) },
+	"event": { "label": "PUBLIC EVENT", "glyph": "!", "color": Color(1.0, 0.7, 0.25) },
+}
+const LANDING_CATS := ["airport", "terminal", "port"]
+const STRIKE_CATS := ["ruins", "hazard", "cave", "spire", "outpost", "wreck", "landmark", "research", "temple", "camp", "peak", "industrial"]
+const STORY_LANDS := { "veridan": "THE FOREST RELAYS", "swamps": "THE SWAMP RELAY", "neon-city": "THE NEON CORE" }
+var _acts: Array = []
+var _actv: Control
+var _live := false
 
 const ROAD := {
 	"highway": ["#fcd462", "#e3a93a", 4.0, ""], "main": ["#ffffff", "#c9c9c9", 3.0, ""], "street": ["#ffffff", "#d6d6d6", 2.0, ""],
@@ -163,6 +186,11 @@ func _ready() -> void:
 	_vec.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_vec.draw.connect(_draw_vectors)
 	_area.add_child(_vec)
+	_actv = Control.new()
+	_actv.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_actv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_actv.draw.connect(_draw_acts)
+	_area.add_child(_actv)
 	# the legend (LEGEND): the place groups to show, one toggle each, down the left edge
 	var lp := PanelContainer.new()
 	lp.add_theme_stylebox_override("panel", Data.box(Color(0.03, 0.05, 0.08, 0.92), Data.RULE, 10))
@@ -175,6 +203,15 @@ func _ready() -> void:
 	_filters = VBoxContainer.new()
 	_filters.add_theme_constant_override("separation", 4)
 	lv.add_child(_filters)
+	var ab := Data.button("ACTIVITIES")
+	ab.add_theme_font_size_override("font_size", 12)
+	ab.custom_minimum_size = Vector2(140, 34)
+	ab.toggle_mode = true
+	ab.button_pressed = true
+	ab.toggled.connect(func(on: bool): acts_on = on; _redraw())
+	lv.add_child(ab)
+	for kk in ACT_KINDS:
+		lv.add_child(Data.label("%s  %s" % [ACT_KINDS[kk].glyph, String(ACT_KINDS[kk].label).capitalize()], 12, ACT_KINDS[kk].color))
 	for k in [["◆", WP_COL, "Waypoint"], ["▲", Color.WHITE, "You"], ["✈", Color(0.55, 0.85, 1.0), "Air routes"]]:
 		lv.add_child(Data.label("%s  %s" % [k[0], k[2]], 12, k[1]))
 	_legend = lp
@@ -245,6 +282,7 @@ func show_map(id: String) -> void:
 	for ch in _chips.get_children():
 		ch.add_theme_color_override("font_color", Data.GOLD if ch.get_meta("id") == id else Data.TEXT)
 	_build_filters()
+	_acts = activities(id, m)
 	_route_key = ""
 	_sub_line()
 	_redraw()
@@ -343,6 +381,8 @@ func _clamp() -> void:
 func _redraw() -> void:
 	_ground.queue_redraw()
 	_vec.queue_redraw()
+	if _actv:
+		_actv.queue_redraw()
 
 # ---------------- drawing ----------------
 
@@ -640,9 +680,21 @@ func _press(down: bool, pos: Vector2) -> void:
 	_pick(pos)
 
 func _pick(pos: Vector2) -> void:
-	# a place first (icons are the touch targets), then the building under the finger
+	# an activity first (the director's nodes), then a place (icons are the touch targets), then the building
 	var best: Variant = null
 	var bd := 22.0
+	if acts_on:
+		var ad := 26.0
+		for a in _acts:
+			var d := w2s(float(a.x), float(a.z)).distance_to(pos)
+			if d < ad:
+				ad = d
+				best = a
+		if best != null:
+			_picked = best
+			_show_card()
+			_redraw()
+			return
 	var max_rank := 1 if zoom < 1.6 else (2 if zoom < 3.2 else 3)
 	for p in m.pois:
 		if _hidden_cat(p.cat) or p.rank > max_rank:
@@ -680,7 +732,10 @@ func _show_card() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 4)
 	_card.add_child(v)
-	if _picked is Dictionary and bool(_picked.get("spot", false)):
+	var act: bool = _picked is Dictionary and _picked.has("act")
+	if act:
+		_act_card(v)
+	elif _picked is Dictionary and bool(_picked.get("spot", false)):
 		v.add_child(Data.label("Marked spot", 18))
 		v.add_child(Data.label("%s · %d, %d" % [m.name, int(_picked.x), int(_picked.z)], 12, Data.MUTED))
 	elif _picked is Dictionary:
@@ -691,6 +746,7 @@ func _show_card() -> void:
 		if p.blurb != "":
 			var bl := Data.label(p.blurb, 12, Data.MUTED)
 			bl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			bl.custom_minimum_size.x = maxf(200.0, _area.size.x - 48.0)
 			v.add_child(bl)
 	else:
 		var b: Array = _picked
@@ -698,10 +754,25 @@ func _show_card() -> void:
 		var kind: String = String(us.label).trim_suffix("s")
 		v.add_child(Data.label(b[7] if b[7] != "" else kind, 18))
 		v.add_child(Data.label("%s · %d × %d m" % [kind, int(b[2] * 2), int(b[3] * 2)], 12, Data.MUTED))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
+	var row := HFlowContainer.new()     # wraps on an upright phone (LAUNCH, SET WAYPOINT, ZOOM HERE, CLOSE)
+	row.add_theme_constant_override("h_separation", 8)
+	row.add_theme_constant_override("v_separation", 6)
+	row.custom_minimum_size.x = maxf(200.0, _area.size.x - 48.0)
 	var at := Vector2(_picked.x, _picked.z) if _picked is Dictionary else Vector2(_picked[0], _picked[1])
 	var wname: String = String(_picked.name) if _picked is Dictionary and not bool(_picked.get("spot", false)) else (String(_picked[7]) if _picked is Array and String(_picked[7]) != "" else "")
+	if act:
+		var go_txt := ""
+		match String(_picked.act):
+			"landing": go_txt = "▼ TRAVEL HERE"
+			"patrol": go_txt = "LAUNCH PATROL"
+			"strike": go_txt = "LAUNCH STRIKE"
+			"story": go_txt = "LAUNCH"
+		if go_txt != "" and not in_game:
+			var gb := Data.button(go_txt, true)
+			gb.add_theme_color_override("font_color", (ACT_KINDS[String(_picked.act)].color as Color).lightened(0.2))
+			var pa: Dictionary = _picked
+			gb.pressed.connect(func(): launch.emit(String(pa.action), String(pa.arg)))
+			row.add_child(gb)
 	var w := Waypoint.get_waypoint()
 	var here_w: bool = String(w.get("map", "")) == map_id and Vector2(float(w.x), float(w.z)).distance_to(at) < 1.0
 	var wb := Data.button("◆ CLEAR WAYPOINT" if here_w else "◆ SET WAYPOINT", true)
@@ -719,17 +790,150 @@ func _show_card() -> void:
 	var zh := Data.button("ZOOM HERE", true)
 	zh.pressed.connect(func(): cx = at.x; cz = at.y; zoom = maxf(zoom, 4.0); _clamp(); _redraw())
 	row.add_child(zh)
-	var v3 := Data.button("3D", true)
-	v3.pressed.connect(func(): open_3d.emit(map_id, at, false))
-	row.add_child(v3)
-	var sv := Data.button("STREET VIEW", true)
-	sv.pressed.connect(func(): open_3d.emit(map_id, at, true))
-	row.add_child(sv)
+	if not in_game and not act:
+		var v3 := Data.button("3D", true)
+		v3.pressed.connect(func(): open_3d.emit(map_id, at, false))
+		row.add_child(v3)
+		var sv := Data.button("STREET VIEW", true)
+		sv.pressed.connect(func(): open_3d.emit(map_id, at, true))
+		row.add_child(sv)
 	var cl := Data.button("CLOSE")
 	cl.pressed.connect(func(): _picked = null; _show_card(); _redraw())
 	row.add_child(cl)
 	v.add_child(row)
 	_card.visible = true
+	_place_card()
+	_place_card.call_deferred()     # again once the wrapped lines and the button rows have their size
+
+func _place_card() -> void:
+	if not _card.visible:
+		return
 	_card.reset_size()
-	_card.position = Vector2(8, _area.size.y - _card.size.y - 8)
 	_card.size.x = _area.size.x - 16
+	_card.position = Vector2(8, _area.size.y - _card.size.y - 8)
+
+# ---------------- the director layer (activities) ----------------
+
+## a land's activities on its map: [{act, name, x, z, action, arg, power, desc}] — landing zones (its airport and port),
+## PATROL, the strikes that run there, the story's way in, the live public event. Map coordinates.
+static func activities(id: String, md: Dictionary) -> Array:
+	var out: Array = []
+	if md.is_empty():
+		return out
+	var pois: Array = md.get("pois", [])
+	var b: Dictionary = md.bounds
+	var centre := Vector2(float(b.x0) + float(b.span) * 0.5, float(b.z0) + float(b.span) * 0.5)
+	var used := {}
+	# landing zones: the airport / terminal and the port (TRAVEL HERE lands you there)
+	for p in pois:
+		if String(p.cat) in LANDING_CATS and int(p.rank) <= 1 and out.size() < 3:
+			out.append({ "act": "landing", "name": String(p.name), "x": float(p.x), "z": float(p.z), "action": "travel",
+				"arg": "%s|%s" % [id, String(p.get("id", ""))], "power": 0, "desc": "Land here and set out on foot." })
+			used[_key(p)] = true
+	# the patrol: on the best open place nearest the middle
+	var pick := _nearest_poi(pois, centre, used, ["park", "village", "landmark", "falls", "lake", "camp", "ruins", "store", "mall", "university"])
+	var pp := Vector2(float(pick.x), float(pick.z)) if not pick.is_empty() else centre
+	if not pick.is_empty():
+		used[_key(pick)] = true
+	out.append({ "act": "patrol", "name": "PATROL · " + String(md.get("name", id)).to_upper(), "x": pp.x, "z": pp.y, "action": "patrol", "arg": id,
+		"power": 0, "desc": "Free roam on foot: squads on the land, public events every few minutes, Unique Scenarios on their own conditions." })
+	# the strikes that run here, each at its own place (the same every time: picked by its id)
+	for sid in Strike.STRIKES:
+		var sd: Dictionary = Strike.STRIKES[sid]
+		if String(sd.land) != id:
+			continue
+		var cands: Array = pois.filter(func(p): return String(p.cat) in STRIKE_CATS and int(p.rank) <= 2 and not used.has(_key(p)))
+		if cands.is_empty():
+			cands = pois.filter(func(p): return not used.has(_key(p)) and not String(p.cat) in LANDING_CATS)
+		var sp := centre + Vector2(float(b.span) * 0.2, float(b.span) * 0.15)
+		if not cands.is_empty():
+			var c: Dictionary = cands[absi(String(sid).hash()) % cands.size()]
+			sp = Vector2(float(c.x), float(c.z))
+			used[_key(c)] = true
+		out.append({ "act": "strike", "name": String(sd.name), "x": sp.x, "z": sp.y, "action": "strike", "arg": sid,
+			"power": int(sd.power), "desc": String(sd.brief) })
+	# the story's way in (Fracture Descent's lands)
+	if STORY_LANDS.has(id):
+		var st := _nearest_poi(pois, centre, used, ["wreck", "hazard", "ruins", "landmark", "casino", "nightclub"])
+		var stp := Vector2(float(st.x), float(st.z)) if not st.is_empty() else centre - Vector2(float(b.span) * 0.2, 0)
+		out.append({ "act": "story", "name": "FRACTURE DESCENT · " + String(STORY_LANDS[id]), "x": stp.x, "z": stp.y, "action": "descent", "arg": "",
+			"power": 0, "desc": "The story's road out of Nexus: the forest relays, the swamps, the Neon core and the Lockdown Warden." })
+	# the live public event, while a patrol runs one here
+	var ev := Waypoint.get_event()
+	if String(ev.get("map", "")) == id:
+		out.append({ "act": "event", "name": String(ev.name), "x": float(ev.x), "z": float(ev.z), "action": "", "arg": "", "power": 0,
+			"desc": "Public event %s. Go there and hold the zone or take the target down; do its extra thing for HEROIC." % ("under way" if String(ev.get("state", "")) == "running" else "starting soon") })
+	return out
+
+static func _key(p: Dictionary) -> String:
+	return String(p.get("id", p.get("name", "")))
+
+static func _nearest_poi(pois: Array, to: Vector2, used: Dictionary, cats: Array) -> Dictionary:
+	var best := {}
+	var bd := INF
+	for p in pois:
+		if used.has(_key(p)) or not String(p.cat) in cats or int(p.rank) > 2:
+			continue
+		var d := Vector2(float(p.x), float(p.z)).distance_to(to) + float(cats.find(String(p.cat))) * 20.0
+		if d < bd:
+			bd = d
+			best = p
+	return best
+
+## the activities as Destiny's director nodes: a dark hexagon, the kind's ring and glyph, the name under it; a live event
+## pulses
+func _draw_acts() -> void:
+	if not acts_on or m.is_empty():
+		return
+	var t := Time.get_ticks_msec() / 1000.0
+	var ev := Waypoint.get_event()
+	if String(ev.get("map", "")) == map_id and not _acts.any(func(a): return a.act == "event"):
+		_acts = activities(map_id, m)        # an event announced since the map opened
+	var live := false
+	for a in _acts:
+		var s := w2s(float(a.x), float(a.z))
+		if not Rect2(Vector2.ZERO, _area.size).grow(30).has_point(s):
+			continue
+		var kd: Dictionary = ACT_KINDS[String(a.act)]
+		var col: Color = kd.color
+		var r := 15.0 if _picked is Dictionary and _picked == a else 13.0
+		if String(a.act) == "event":
+			live = true
+			var pulse := fmod(t, 1.4) / 1.4
+			_actv.draw_arc(s, r + 4.0 + pulse * 16.0, 0, TAU, 32, Color(col.r, col.g, col.b, 0.8 * (1.0 - pulse)), 2.0, true)
+		var outer := PackedVector2Array()
+		var inner := PackedVector2Array()
+		for i in 6:
+			var ang := TAU * i / 6.0 + PI / 6.0
+			outer.append(s + Vector2(cos(ang), sin(ang)) * (r + 2.5))
+			inner.append(s + Vector2(cos(ang), sin(ang)) * r)
+		_actv.draw_colored_polygon(outer, Color(0, 0, 0, 0.85))
+		_actv.draw_colored_polygon(inner, Color("#0b1118"))
+		inner.append(inner[0])
+		_actv.draw_polyline(inner, col, 2.0, true)
+		var g: String = kd.glyph
+		var gs := _font.get_string_size(g, HORIZONTAL_ALIGNMENT_LEFT, -1, 14)
+		_actv.draw_string(_font, s + Vector2(-gs.x / 2.0, 5), g, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, col)
+		var nm := String(a.name)
+		var ns := _font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 11)
+		var np := s + Vector2(-ns.x / 2.0, r + 15.0)
+		_actv.draw_string_outline(_font, np, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 4, Color("#05080b"))
+		_actv.draw_string(_font, np, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, col.lightened(0.25))
+	_live = live
+
+func _process(_dt: float) -> void:
+	if _live and _actv:
+		_actv.queue_redraw()     # the live event's pulse
+
+## an activity's card: its kind, its name, what it is, the power it asks for
+func _act_card(v: VBoxContainer) -> void:
+	var a: Dictionary = _picked
+	var kd: Dictionary = ACT_KINDS[String(a.act)]
+	v.add_child(Data.label(String(kd.label), 11, kd.color))
+	v.add_child(Data.label(String(a.name), 18))
+	var d := Data.label(String(a.desc), 12, Data.MUTED)
+	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	d.custom_minimum_size.x = maxf(200.0, _area.size.x - 48.0)     # a wrapped line needs a width, or the card fills the map
+	v.add_child(d)
+	if int(a.power) > 0:
+		v.add_child(Data.label("RECOMMENDED POWER  ◆ %d" % int(a.power), 12, Data.GOLD))

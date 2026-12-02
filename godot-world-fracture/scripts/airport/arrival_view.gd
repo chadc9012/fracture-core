@@ -103,6 +103,7 @@ func _ready() -> void:
 	operator.attach_camera(region.camera())
 	region.camera().current = true
 	preload("res://scripts/nav/gps.gd").attach(self, region, operator)   # the GPS (owner, Nov 18)
+	preload("res://scripts/nav/nav_markers.gd").attach(self, region, controls)   # Destiny's nav markers (owner, Dec 1)
 	gunplay = Gunplay.new()
 	region.world().add_child(gunplay)
 	gunplay.setup(operator, operator.obstacles)
@@ -137,20 +138,27 @@ func _ready() -> void:
 	controls.set_armed(armed)
 	var row := HBoxContainer.new()
 	row.position = Vector2(250, 8)   # right of the hull bar (HUD rule): it sat on it (polish, Nov 21)
-	if get_viewport_rect().size.x < 760.0:
-		row.position.x = 222.0       # upright: the weapon card is narrower, and ✎ HUD owns the corner
-	row.add_theme_constant_override("separation", 8)
+	var upright := get_viewport_rect().size.x < 760.0
+	if upright:
+		row.position.x = 216.0       # upright: the weapon card is narrower, and ✎ HUD owns the corner
+	row.add_theme_constant_override("separation", 6 if upright else 8)
 	add_child(row)
 	var back := Button.new()
 	back.text = "← STREET"
-	back.custom_minimum_size = Vector2(96, 44)
+	back.custom_minimum_size = Vector2(88 if upright else 96, 44)
 	back.pressed.connect(func(): closed.emit())
 	row.add_child(back)
 	var fl := Button.new()
-	fl.text = "✈ FLIGHTS"
-	fl.custom_minimum_size = Vector2(110, 44)
+	fl.text = "✈ FLY" if upright else "✈ FLIGHTS"
+	fl.custom_minimum_size = Vector2(64 if upright else 110, 44)
 	fl.pressed.connect(_flights)
 	row.add_child(fl)
+	# the land's map, Destiny's way (owner, Dec 1): its activities and the live event; set a waypoint and come back
+	map_button = Button.new()
+	map_button.text = "◈ MAP"
+	map_button.custom_minimum_size = Vector2(64 if upright else 84, 44)
+	map_button.pressed.connect(open_map)
+	row.add_child(map_button)
 	if strike_id != "":
 		strike = load("res://scripts/mission/strike.gd").new()
 		add_child(strike)
@@ -273,6 +281,29 @@ func refresh_mark() -> void:
 		region.camera().current = true
 	if operator and operator.get("rig"):
 		operator.rig.ashen_mark(Sovereign.is_marked(Gear.profile_load()))
+
+var map_button: Button
+var nav_map: Control
+## the land's map over the view (region_map.gd, in_game: no LAUNCH, no 3D): set a waypoint, see the event, go back.
+## The fight goes on underneath, as Destiny's does.
+func open_map() -> void:
+	if nav_map and is_instance_valid(nav_map):
+		return
+	nav_map = load("res://scripts/region_map.gd").new()
+	nav_map.in_game = true
+	nav_map.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(nav_map)
+	nav_map.show_map(map_id)
+	controls.visible = false
+	nav_map.closed.connect(close_map)
+
+func close_map() -> void:
+	if nav_map and is_instance_valid(nav_map):
+		nav_map.queue_free()
+	nav_map = null
+	controls.visible = true
+	if beacon:
+		beacon.set("_check_t", 0.0)     # the waypoint set on the map shows at once
 
 ## the return desk: a ticket home, paid and boarded in one press
 func _flights() -> void:

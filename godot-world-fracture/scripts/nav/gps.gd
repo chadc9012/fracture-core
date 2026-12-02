@@ -8,6 +8,9 @@ extends Control
 ##
 ##   var g := Gps.new(); g.region = region; g.target = operator; add_child(g)
 ## Tap it to zoom (three ranges). Sits in the top-right corner under the corner buttons.
+## Dec 1 (owner: "GPS Navigation system for map like destiny"): in a region the dial also draws the road route to the
+## waypoint (waypoint.gd route, the same line the map draws) and every nav-marked objective / event (nav_markers.gd's
+## group) — events and the waypoint pinned to the rim when they are off the dial, so the way is always shown.
 
 const Geo := preload("res://scripts/nav/world_geo.gd")
 const Waypoint := preload("res://scripts/nav/waypoint.gd")
@@ -28,6 +31,9 @@ var marks: Array = []
 ## circles drawn on the dial: { p: Vector2 (world x, z), r: metres, color } — Fracture Royale's closing circle
 var rings: Array = []
 var area := ""                             # the line under the dial when there is no region
+var route_local := PackedVector2Array()    # the road route to the waypoint, in the region's local x / z
+var _route_key := ""
+var _route_t := 0.0
 var land_bg := false                       # the ground beyond the host's lines is land (dark slate), not sea
 var offset := Vector2(-DIAM - 14.0, 70.0)  # from the top-right corner
 
@@ -135,6 +141,10 @@ func _process(_dt: float) -> void:
 		return
 	if region and String(region.map_id) != _map_id and not region.is_open_sea():
 		refresh_map()
+	_route_t -= _dt
+	if _route_t <= 0.0:
+		_route_t = 1.0
+		_update_route()
 	_dial.queue_redraw()
 	_ground.queue_redraw()
 	_lines.queue_redraw()
@@ -229,11 +239,39 @@ func _draw_ground() -> void:
 			uvs.append(local / (half * 2.0) + Vector2(0.5, 0.5))
 		_ground.draw_polygon(poly, PackedColorArray([Color(1, 1, 1, 0.95)]), uvs, _tex)
 
+## the road route from you to the waypoint (recomputed when either moves 20 m), local coordinates
+func _update_route() -> void:
+	var wp := Waypoint.get_waypoint()
+	if region == null or region.is_open_sea() or wp.is_empty() or String(wp.get("map", "")) != String(region.map_id):
+		route_local = PackedVector2Array()
+		_route_key = ""
+		return
+	var me := _centre()
+	var o: Vector2 = region.map_point(0, 0)
+	var key := "%s,%s,%d,%d" % [wp.x, wp.z, int(me.x / 20.0), int(me.y / 20.0)]
+	if key == _route_key:
+		return
+	_route_key = key
+	var md: Dictionary = _data().map(String(region.map_id))
+	var path: PackedVector2Array = Waypoint.route(md, me + o, Vector2(float(wp.x), float(wp.z)))
+	if path.size() < 2:
+		path = PackedVector2Array([me + o, Vector2(float(wp.x), float(wp.z))])
+	route_local = PackedVector2Array()
+	for q in path:
+		route_local.append(q - o)
+
 ## the host's roads and areas (views without a region map), inside the mask
 func _draw_lines() -> void:
 	var c := _lines.size * 0.5
 	var r := DIAM * 0.5
 	var k := (r - 4.0) / float(ranges[range_i])
+	if route_local.size() >= 2:
+		var rp := PackedVector2Array()
+		rp.append(c)     # from you, then along the roads
+		for q in route_local.slice(1):
+			rp.append(to_dial(q))
+		_lines.draw_polyline(rp, Color(0, 0, 0, 0.6), 5.0, true)
+		_lines.draw_polyline(rp, Color(0.95, 0.3, 0.85), 3.0, true)
 	# the host's lines and marks (views without a region map)
 	var cull := float(ranges[range_i]) * 1.5 + 50.0
 	var me := _centre()
@@ -310,6 +348,24 @@ func _draw_dial() -> void:
 			lpos.x = clampf(lpos.x, 2.0, DIAM - lw - 2.0)
 			_dial.draw_string_outline(ThemeDB.fallback_font, lpos, lt, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 4, Color(0, 0, 0, 0.8))
 			_dial.draw_string(ThemeDB.fallback_font, lpos, lt, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, col)
+	# the nav-marked objectives and events (nav_markers.gd): events pinned to the rim, objectives only while on the dial
+	for n in get_tree().get_nodes_in_group("nav_marker"):
+		var n3 := n as Node3D
+		if n3 == null or not n3.is_visible_in_tree() or String(n3.get_meta("nav_kind", "")) == "waypoint":
+			continue
+		var gp := n3.global_position
+		var dp := to_dial(Vector2(gp.x, gp.z))
+		var ev := String(n3.get_meta("nav_kind", "")) == "event"
+		if dp.distance_to(c) > r - 9.0:
+			if not ev:
+				continue
+			dp = c + (dp - c).limit_length(r - 9.0)
+		var nc: Color = n3.get_meta("nav_color", Color(1, 0.85, 0.35))
+		var q := 6.0 if ev else 4.5
+		var dia := PackedVector2Array([dp + Vector2(0, -q), dp + Vector2(q, 0), dp + Vector2(0, q), dp + Vector2(-q, 0)])
+		_dial.draw_colored_polygon(dia, nc)
+		dia.append(dia[0])
+		_dial.draw_polyline(dia, Color(0, 0, 0, 0.85), 1.5)
 	# the waypoint, pinned to the rim when it is further than the dial shows
 	var wp := Waypoint.get_waypoint()
 	if region and not wp.is_empty() and String(wp.get("map", "")) == String(region.map_id) and not region.is_open_sea():
@@ -317,7 +373,10 @@ func _draw_dial() -> void:
 		var dp := to_dial(lp)
 		if dp.distance_to(c) > r - 9.0:
 			dp = c + (dp - c).limit_length(r - 9.0)
-		_dial.draw_colored_polygon(PackedVector2Array([dp + Vector2(0, -6), dp + Vector2(5, 0), dp + Vector2(0, 6), dp + Vector2(-5, 0)]), Color(1.0, 0.82, 0.3))
+		var wd := PackedVector2Array([dp + Vector2(0, -7), dp + Vector2(6, 0), dp + Vector2(0, 7), dp + Vector2(-6, 0)])
+		_dial.draw_colored_polygon(wd, Color(0.95, 0.3, 0.85))     # the map's waypoint colour, as its route
+		wd.append(wd[0])
+		_dial.draw_polyline(wd, Color.WHITE, 1.5)
 	# the planet: every other region on the rim (inside the dial when near enough), with its distance
 	if world_mode and world_pos.is_valid():
 		var g: Vector3 = world_pos.call()

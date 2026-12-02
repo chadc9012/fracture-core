@@ -247,6 +247,7 @@ func _open_map(map_id: String) -> void:
 	region_map.set_anchors_preset(Control.PRESET_FULL_RECT)
 	region_map.closed.connect(_close_map)
 	region_map.open_3d.connect(_open_3d)
+	region_map.launch.connect(_map_launch)     # the map's director layer: LAUNCH / TRAVEL HERE (owner, Dec 1)
 	add_child(region_map)
 	region_map.show_map(map_id)
 	planet_view.visible = false
@@ -540,9 +541,21 @@ func _close_director() -> void:
 		director.queue_free()
 		director = null
 
+## a region map's activity card: TRAVEL HERE ("travel", "map|poi") lands you at the place, the rest run as the
+## Director's LAUNCH does
+func _map_launch(action: String, arg: String) -> void:
+	_close_map()
+	if action == "travel":
+		var parts := arg.split("|")
+		_fast_travel(parts[0], parts[1] if parts.size() > 1 else "")
+	else:
+		_director_launch(action, arg)
+
 func _director_launch(action: String, arg: String) -> void:
 	_close_director()
 	match action:
+		"map":
+			_open_map(arg)     # a destination's map, Destiny's director view of it (region_map.gd activities)
 		"patrol":
 			_fast_travel(arg, "", true)
 		"street":
