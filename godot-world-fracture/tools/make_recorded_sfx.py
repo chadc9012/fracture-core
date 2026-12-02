@@ -12,6 +12,8 @@ SOURCES.md says where each came from and its licence), so they never ship; only 
     tyre_roll  (loop)                     tyres on the road: the hiss and rumble that grow with speed
     rifle smg lmg sidearm sniper shotgun heavy (+ _2, _3)   real guns, one class per cue, three takes each
     rain, water, waterfall  (loops)       recorded rain, a river, a waterfall
+    <gun>_far                             the same guns from a distance (sfx_at plays them past ~30 m)
+    step, step_grass/_dirt/_sand/_snow/_water (+ _2, _3), punch, reload, land, door, engine   recorded foley
 
 Writes audio/sfx/<name>.wav (mono, 24 kHz, 16-bit) like make_sfx.py, whose RECORDED list keeps it from overwriting
 these. Usage: python3 -I tools/make_recorded_sfx.py [name ...]
@@ -209,9 +211,80 @@ CUES = {
     # a waterfall's roar (kurt, "Stream & Waterfall", CC-BY 3.0: credited in audio/sfx/LICENSE-waterfall.md)
     "waterfall": lambda: loop_from("oga-kurt-waterfall1.wav", 12.0, hp_hz=40),
 }
+
+
+# ------------------------------------------------------------------------------------------------ everyday foley
+def step_from(src, k=1.0, lp_hz=0.0, hp_hz=0.0, length=0.22, grit=None):
+    """one footstep: a recorded step trimmed to `length`, optionally re-pitched / filtered into another ground"""
+    x = pitch(load(src), k)[: int(length * SR)]
+    if lp_hz:
+        x = ms.lp(x, lp_hz, 2)
+    if hp_hz:
+        x = ms.hp(x, hp_hz, 1)
+    if grit is not None:
+        g = pitch(load(grit), 1.15)[: len(x)]
+        x = lay((x, 1.0), (ms.hp(g, 1500, 1), 0.3))
+    # a touch of the synth set's saturation: the raw steps sat 4-5 dB under the old ones
+    return ms.finish(fade(x, 0.001, length * 0.4), peak=0.88, drive=1.9)
+
+
+def at(x, sec):
+    return np.concatenate([np.zeros(int(sec * SR)), x])
+
+
+def reload_cue():
+    """a magazine change: the mag drops out, the new one seats with a clack, the charging handle snaps forward"""
+    out_ = load("rd-metal-open.wav")[: int(0.22 * SR)]
+    seat = load("rd-metal-close.wav")[: int(0.2 * SR)]
+    snap = pitch(load("bb-spring-blade-1.wav"), 1.15)[: int(0.22 * SR)]
+    x = lay((fade(out_, 0.001, 0.08), 0.55), (at(fade(seat, 0.001, 0.08), 0.3), 0.9), (at(fade(snap, 0.001, 0.1), 0.55), 0.8))
+    return norm(fade(x, 0.001, 0.1), 0.9)
+
+
+def land_cue():
+    """landing from a jump or a fall: a body's soft thud and both feet on concrete"""
+    x = lay((load("kenney-soft-heavy-0.wav")[: int(0.3 * SR)], 0.9), (load("kenney-footstep-concrete-3.wav"), 0.6),
+            (at(load("kenney-footstep-concrete-1.wav"), 0.03), 0.45))
+    return norm(fade(x, 0.001, 0.08), 0.9)
+
+
+def engine_cue():
+    """a car engine under load (GiocoSound's low-revs take, CC0): the game pitches it up with the revs"""
+    return norm(ms.seamless(load("fs401556-engine-low.wav")[: int(1.95 * SR)]), 0.8)
+
+
+STEPS = {
+    "step": [("kenney-footstep-concrete-%d.wav" % i, {}) for i in range(3)],
+    "step_grass": [("kenney-footstep-grass-%d.wav" % i, {}) for i in range(3)],
+    "step_snow": [("kenney-footstep-snow-%d.wav" % i, {}) for i in range(3)],
+    # dirt: grass steps, lower and duller, with a little concrete grit; sand: snow's crunch, higher and thinner
+    "step_dirt": [("kenney-footstep-grass-%d.wav" % i, {"k": 0.86, "lp_hz": 2600, "grit": "kenney-footstep-concrete-3.wav"}) for i in range(3)],
+    "step_sand": [("kenney-footstep-snow-%d.wav" % (i + 1), {"k": 1.12, "hp_hz": 250}) for i in range(3)],
+    "step_water": [("rd-footstep-wet-%d.wav" % (i + 1), {"length": 0.3}) for i in range(3)],
+}
+
+## distant gunfire: the library's mid-distance takes, for shots heard from past FAR in audio.gd's sfx_at
+FAR = {
+    "rifle_far": ("ffsl-ak47-mid-1.wav", 1.0), "lmg_far": ("ffsl-ak47-mid-1.wav", 0.9),
+    "smg_far": ("ffsl-ppsh-mid-1.wav", 1.0), "sidearm_far": ("ffsl-1911-mid-1.wav", 1.0),
+    "sniper_far": ("ffsl-mosin-mid-1.wav", 1.0), "heavy_far": ("ffsl-mosin-mid-1.wav", 0.8),
+    "shotgun_far": ("ffsl-nova-mid-1.wav", 1.0),
+}
+
 for _g, _takes in GUNS.items():
     for _i, (_src, _len, _k, _th) in enumerate(_takes):
         CUES[_g if _i == 0 else "%s_%d" % (_g, _i + 1)] = (lambda a=_src, b=_len, c=_k, d=_th: shot(a, b, c, d, 2600 if b > 1.0 else 0.0))
+for _s, _takes in STEPS.items():
+    for _i, (_src, _kw) in enumerate(_takes):
+        CUES[_s if _i == 0 else "%s_%d" % (_s, _i + 1)] = (lambda a=_src, kw=_kw: step_from(a, **kw))
+for _f, (_src, _k) in FAR.items():
+    # a distant shot is mostly its rolling report: the crack is gone, the tail is the point
+    CUES[_f] = (lambda a=_src, k=_k: ms.finish(fade(ms.lp(pitch(load(a), k)[: int(1.8 * SR)], 3500, 2), 0.002, 0.9), peak=0.9, drive=1.6))
+CUES["punch"] = lambda: ms.finish(fade(lay((load("kenney-punch-medium-0.wav"), 0.9), (load("kenney-punch-heavy-1.wav"), 0.5)), 0.001, 0.08), peak=0.92, drive=2.6)
+CUES["reload"] = reload_cue
+CUES["land"] = land_cue
+CUES["door"] = lambda: ms.finish(fade(load("rd-door-1.wav"), 0.001, 0.1), peak=0.9, drive=1.8)
+CUES["engine"] = engine_cue
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or list(CUES):

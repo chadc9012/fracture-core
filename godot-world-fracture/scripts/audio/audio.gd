@@ -138,12 +138,26 @@ func sfx(name: String, volume_db := 0.0, jitter := 0.08) -> void:
 	p.play()
 
 ## a cue in the world: quieter with distance from the listener (the operator or the camera)
+## past this a gun with a recorded far take (`rifle_far`, tools/make_recorded_sfx.py) plays that instead: a shot across
+## the street is its rolling report, not a quieter crack
+const FAR_FROM := 30.0
+
 func sfx_at(name: String, at: Vector3, from: Vector3, volume_db := 0.0) -> void:
 	var d := at.distance_to(from)
 	if d >= HEAR_FAR:
 		return
 	var att := 0.0 if d <= HEAR_FULL else -6.0 * log(d / HEAR_FULL) / log(2.0)
+	if d > FAR_FROM and _has_far(name):
+		# the far take is already distant and quieter: it takes half the fall-off from FAR_FROM on
+		sfx(name + "_far", volume_db - 6.0 * log(FAR_FROM / HEAR_FULL) / log(2.0) - 3.0 * log(d / FAR_FROM) / log(2.0) + 6.0, 0.04)
+		return
 	sfx(name, volume_db + att)
+
+var _far := {}
+func _has_far(name: String) -> bool:
+	if not _far.has(name):
+		_far[name] = ResourceLoader.exists(SFX_DIR + name + "_far.wav")
+	return _far[name]
 
 # ---------------------------------------------------------------------------------------------------- loops
 func loop(key: String, name: String, volume_db := -6.0, pitch := 1.0) -> void:

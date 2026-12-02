@@ -305,6 +305,7 @@ SOUNDS = {
     # police pursuit (Nov 11, street racing life): the siren loop on the units' approach
     "siren": lambda: seamless(finish(siren(), peak=0.45, drive=1.1)),
     "alarm": lambda: finish(alarm(), peak=0.6, drive=1.4),
+    "level_up": lambda: finish(level_up(), peak=0.55, drive=1.1),
     # parked cars (Nov 11, "some should be locked from owner"): a locked car's alarm when its door is tried, the chirp
     # when a car's locks open
     # a burning car (fx/burnt.gd, Nov 15): low roar under crackles and pops, made to loop
@@ -325,6 +326,21 @@ SOUNDS = {
     "kill_confirm": lambda: finish(kill_confirm(), peak=0.75, drive=1.3),
     "debris": lambda: finish(mix(0.9, (0, lp(noise(0.9), 1800) * env(0.9, 0.004, 0.35), 1.0), (0, hit(0.2), 0.8), (0.08, lp(noise(0.5), 900) * env(0.5, 0.01, 0.2), 0.6), (0.21, bp(noise(0.3), 300, 2500) * env(0.3, 0.002, 0.08), 0.5)), peak=0.85, drive=1.4),
 }
+
+
+def level_up(d=1.1):
+    """an ability's level rising (abilities.gd): a bright four-note climb, bell partials, a shimmer over the top note"""
+    tt = t(d)
+    x = np.zeros_like(tt)
+    for i, f0 in enumerate((523.25, 659.25, 783.99, 1046.5)):
+        s0 = i * 0.09
+        m = tt >= s0
+        u = tt[m] - s0
+        env = np.exp(-u * (5.0 if i < 3 else 2.2)) * np.clip(u / 0.004, 0, 1)
+        x[m] += (np.sin(2 * np.pi * f0 * u) + 0.35 * np.sin(2 * np.pi * f0 * 2.76 * u) * np.exp(-u * 9)
+                 + 0.2 * np.sin(2 * np.pi * f0 * 5.4 * u) * np.exp(-u * 16)) * env * (0.7 if i < 3 else 1.0)
+    shimmer = bp(np.random.default_rng(5).standard_normal(len(tt)), 5000, 9000) * np.exp(-np.maximum(tt - 0.27, 0) * 5) * (tt > 0.27)
+    return x + shimmer * 0.15
 
 
 def alarm(d=1.6):
@@ -453,7 +469,9 @@ def seam_existing():
 ## cues tools/make_recorded_sfx.py builds from CC0 recordings: a plain run here leaves them alone (name one to rebuild
 ## its synth version on purpose)
 RECORDED = ["explosion", "explosion_2", "explosion_3", "explosion_big", "car_explode", "tyre_skid", "tyre_roll",
-            "rifle", "smg", "lmg", "sidearm", "sniper", "shotgun", "heavy", "rain", "water", "waterfall"]
+            "rifle", "smg", "lmg", "sidearm", "sniper", "shotgun", "heavy", "rain", "water", "waterfall",
+            "step", "step_grass", "step_dirt", "step_sand", "step_snow", "step_water", "punch", "reload", "land", "door",
+            "engine"]
 
 
 if __name__ == "__main__":

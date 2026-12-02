@@ -99,6 +99,13 @@ func _stage2() -> void:
 	a.sfx("rifle")
 	ok = ok and a.last == ["sfx", "rifle"]
 	a.sfx_at("hit", Vector3(200, 0, 0), Vector3.ZERO)   # beyond earshot: no play
+	# distant gunfire (Dec 2): past 30 m a gun with a recorded far take plays it; near, the gun itself; no far take, the cue
+	a.sfx_at("rifle", Vector3(50, 0, 0), Vector3.ZERO)
+	ok = ok and a.last == ["sfx", "rifle_far"]
+	a.sfx_at("rifle", Vector3(10, 0, 0), Vector3.ZERO)
+	ok = ok and a.last == ["sfx", "rifle"]
+	a.sfx_at("hit", Vector3(50, 0, 0), Vector3.ZERO)
+	ok = ok and a.last == ["sfx", "hit"]
 	a.loop("engine", "engine", -8.0, 1.2)
 	a.loop_set("engine", 1.6, -4.0)
 	a.ambience("nexus-hum")

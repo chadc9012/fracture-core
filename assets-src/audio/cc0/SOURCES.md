@@ -13,3 +13,9 @@ dedication) unless its row says otherwise: no attribution is required; the autho
 | oga-rain-loopable-1.wav, oga-rain-loopable-3.wav | Rain (loopable), opengameart.org/node/55302 (1.ogg, 3.ogg: 20 s excerpts, mono) | Ylmir | CC0 1.0 | rain |
 | oga-vistula-river.wav | Sea and river wave sounds, opengameart.org/node/92680 (VistulaShort: 20 s from 1:00, mono) | RandomMind | CC0 1.0 | water |
 | oga-kurt-waterfall1.wav | Stream & Waterfall, opengameart.org/content/stream-sounds (waterfall1.ogg: 20 s from 0:05, mono) | kurt | **CC-BY 3.0 — credit required**, see godot-world-fracture/audio/sfx/LICENSE-waterfall.md | waterfall |
+| ffsl-*-mid-1.wav (ak47, 1911, mosin, nova, ppsh) | The Free Firearm Sound Library, the mid-distance takes (C_31P, A_34P, M_26P, O_17P, P_16P) | Ben Jaszczak, et al. | CC0 1.0 | rifle_far, lmg_far, sidearm_far, sniper_far, heavy_far, shotgun_far, smg_far |
+| kenney-footstep-{concrete,grass,snow}-N.wav, kenney-punch-{medium,heavy}-N.wav, kenney-soft-heavy-0.wav | Kenney "Impact Sounds" 1.0 (kenney.nl; via github.com/lavenderdotpet/CC0-Public-Domain-Sounds kenney_impactsounds) | Kenney | CC0 1.0 | step, step_grass, step_snow, step_dirt, step_sand, punch, land |
+| rd-footstep-wet-N.wav, rd-door-N.wav | "100 CC0 SFX #2" (OpenGameArt; same repository, 100-cc0-sfx-2) | rubberduck | CC0 1.0 | step_water, door |
+| rd-metal-open.wav, rd-metal-close.wav, rd-metal-spring.wav | "100 CC0 wood and metal SFX" (OpenGameArt; same repository, 100-CC0-wood-metal-SFX) | rubberduck | CC0 1.0 | reload |
+| bb-spring-blade-1.wav, bb-click-2.wav | "Smol Mechanisms" (May 2021; same repository; its README: public domain, CC0) | Ben Burnes | CC0 1.0 | reload |
+| fs401556-engine-low.wav, fs401552-engine-idle.wav, fs401551-engine-high.wav | Freesound 401556 / 401552 / 401551 via the Trackstorm project's CC0 derivatives (vehicle/low, idle, high) | GiocoSound | CC0 1.0 | engine |
