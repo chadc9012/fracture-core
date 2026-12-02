@@ -165,7 +165,9 @@ static func build(region: Node, map_id: String, taken: Array = []) -> Dictionary
 	var seal: Node3D = root.get_node("Seal")
 	var at_seal := xf * Vector3(0, 0, 1.2)
 	return { "id": String(land.id), "map": map_id, "node": root, "seal": seal, "ring": seal.get_node("Ring"),
-		"at": Vector3(at_seal.x, maxf(base + 0.9, region.ground(at_seal.x, at_seal.z)), at_seal.z),     # (the land may rise over the dais' low side) "at_map": Vector2(at_seal.x, at_seal.z) + org, "yaw": yaw }
+		# (the land may rise over the dais' low side)
+		"at": Vector3(at_seal.x, maxf(base + 0.9, region.ground(at_seal.x, at_seal.z)), at_seal.z),
+		"at_map": Vector2(at_seal.x, at_seal.z) + org, "yaw": yaw }
 
 static func _good(region: Node, c: Vector2, boxes: Array, water: float) -> bool:
 	var hs := []
