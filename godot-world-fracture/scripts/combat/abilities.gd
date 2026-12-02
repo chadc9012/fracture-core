@@ -69,7 +69,11 @@ func kit() -> Array:
 func refresh_kit() -> void:
 	_kit_cls = cls
 	_kit = []
-	for id in Subclass.kit_ids(Subclass.load_choice(cls)):
+	var ids := Subclass.kit_ids(Subclass.load_choice(cls))
+	var own: Array = KITS.get(cls, KITS.goliath)
+	if ids[2] == String(own[2].id) and String(own[0].id) in ids and String(own[1].id) in ids:
+		ids = [String(own[0].id), String(own[1].id), String(own[2].id)]     # the class's own light: its kit as it always was
+	for id in ids:
 		var a := by_id(String(id))
 		_kit.append(a if not a.is_empty() else KITS.get(cls, KITS.goliath)[_kit.size()])
 
