@@ -322,7 +322,7 @@ func open_mode(id: String) -> void:
 		"pvp":
 			_pvp()
 		"royale":
-			_host(RoyaleView.new())
+			_royale()
 		"raids":
 			_raids()
 		"races":
@@ -484,6 +484,27 @@ func _launch_arena(id: String) -> void:
 		av.mode_id = "clash"
 	_host(av)
 
+# --------------------------------------------------------------------------------------------- Fracture Royale
+## Fracture Royale on Fracture Isle (owner, Dec 1: a battle royale like Warzone / Fortnite / Battlefield): pick Solo, Duo
+## or Squads; 48 players drop from the dropship; buildings come down under rockets (scripts/killbox/royale_view.gd)
+func _royale() -> void:
+	var v := _page()
+	v.add_child(_header("FRACTURE ROYALE", "FRACTURE ISLE   /   48 PLAYERS   /   THE STORM CLOSES   /   BRING THE BUILDINGS DOWN", show_hub))
+	var row := _row()
+	v.add_child(row)
+	for opt in [[1, "SOLO", "48 players · every one for themselves", "No squad, no revives. Land, loot, last one standing."],
+			[2, "DUO", "24 teams of two", "You and one squadmate. Get each other up when you go down."],
+			[3, "SQUADS", "16 squads of three", "You and two squadmates. Revive at the beacon, spectate them when you are out."]]:
+		var n: int = opt[0]
+		var t := _tile(["", "royale-solo", "royale-duo", "royale-squads"][n], String(opt[1]), String(opt[2]), String(opt[3]), Color(0.75, 0.3, 1.0), func(): _launch_royale(n), true, 34)
+		row.add_child(t)
+	v.add_child(_strip("FRACTURE ISLE", ["Port Veyra", "Fort Ridgeback", "Saltmarsh", "Rustwater Docks", "Greenfield", "Pinecrest", "Quarry Nine", "Hollow Dam", "Signal Hill", "✓ Rockets bring buildings down", "M: the map"], Color(0.75, 0.3, 1.0)))
+
+func _launch_royale(size: int) -> void:
+	var rv := RoyaleView.new()
+	rv.team_size = size
+	_host(rv)
+
 # --------------------------------------------------------------------------------------------- Raids
 ## raids join the encounter's online fireteam (bots fill the empty slots); off: you and five bots, offline
 var raids_online := true
@@ -641,7 +662,4 @@ func _view_closed() -> void:
 	if view:
 		view.queue_free()
 		view = null
-	if _mode == "royale":
-		show_hub()     # Royale has no lobby page of its own: back to the hub
-	else:
-		open_mode(_mode)
+	open_mode(_mode)

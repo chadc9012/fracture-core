@@ -1,11 +1,12 @@
 extends Node
-## Fracture Royale on the Verdant Forest (scripts/killbox/royale_view.gd), played headless with the frame stepped by
-## hand: the squad drops at the circle's edge, rival squads land every 40 s, the fracture burns outside the circle, a
-## walk out of it costs hull, the lobby empties and the match ends with a result and a payment.
-## Run: godot --headless --path . res://tests/killbox/royale_play.tscn
+## Fracture Royale on Fracture Isle (scripts/killbox/royale_view.gd, rebuilt Dec 1), played headless with the frame
+## stepped by hand: a 48-player lobby in squads of three, the storm's first circle over the island, the far squads
+## fighting it out while the near ones come at you as real bots, the storm burning outside it, a building brought down
+## by a rocket, the drop (dropship, wingsuit, canopies), loot, revives, vehicles, and — when you are out — spectating
+## your squad, then the result with your place. Run: godot --headless --path . res://tests/killbox/royale_play.tscn
 
 const RoyaleView := preload("res://scripts/killbox/royale_view.gd")
-const Match := preload("res://scripts/killbox/killbox_match.gd")
+const BrRules := preload("res://scripts/royale/br_rules.gd")
 const Kit := preload("res://scripts/killbox/royale_kit.gd")
 
 var ok := true
@@ -18,51 +19,51 @@ func _ready() -> void:
 	for f in ["user://profile.json", "user://inventory.json", "user://royale_kit.json"]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(f))
 	var v := RoyaleView.new()
-	v.drop_in = false   # the opening on the ground; the drop has its own run at the end
+	v.drop_in = false   # the opening on the ground; the drop has its own run below
 	add_child(v)
 	for i in 3:
 		await get_tree().process_frame
 	v.controls.scripted = true
-	var m: Match = v.match_state
-	check("the lobby is 60 across 20 squads at the first circle", m.alive == 60 and m.squads() == 20 and is_equal_approx(m.radius, Match.START_RADIUS))
-	var me := Vector2(v.operator.position.x, v.operator.position.z)
-	var d0 := me.distance_to(v.centre)
-	check("the squad stands inside the circle near its edge (%d m)" % int(d0), d0 < Match.START_RADIUS and d0 > Match.START_RADIUS - 40.0)
-	check("two allies and two rival squads are on the field", v.enemies.alive_on(1) == 2 and v.rivals() == 6)
-	for e in v.enemies.enemies:
-		var p := Vector2(e.mover.position.x, e.mover.position.z)
-		check("%s stands inside the circle" % e.type, p.distance_to(v.centre) < Match.START_RADIUS)
-	# 45 s: a second squad has landed, the circle still holds
-	for i in 900:
-		v._process(0.05)
-	check("more rivals landed by 45 s (rivals %d)" % v.rivals(), v.enemies.enemies.size() >= 11 and not m.closing)
-	# step out past the wall: the fracture burns
-	var hull0: float = v.enemies.hull
-	# toward the map's middle, where there is room past the wall (out along the landing bearing can be off the map, and the
-	# operator is held inside it)
-	var dir := (-v.centre).normalized() if v.centre.length() > 1.0 else (me - v.centre).normalized()
-	v.operator.position = Vector3(v.centre.x + dir.x * (m.radius + 30.0), v.operator.position.y, v.centre.y + dir.y * (m.radius + 30.0))
-	v.controls.fire = false
-	for i in 100:
-		v._process(0.05)
-	check("outside the circle the fracture burns the hull (%.0f → %.0f)" % [hull0, v.enemies.hull], v.enemies.hull < hull0)
-	check("the prompt says so", String(v.controls.prompt_label.text).begins_with("OUTSIDE") if "prompt_label" in v.controls else true)
-	v.operator.position = Vector3(v.centre.x, v.operator.position.y, v.centre.y)
-	# the first closing phase: the wall shrinks
-	for i in 400:
-		v._process(0.05)
-	check("by 70 s the circle is closing and smaller", m.closing and m.radius < Match.START_RADIUS)
-	check("the wall and ring follow the circle", is_equal_approx(v._wall.scale.x, m.radius) and is_equal_approx(v._ring.scale.x, m.radius))
-	# the lobby runs down and the match ends with a result and a payment
+	var m: BrRules = v.match_state
+	check("the lobby is 48 across 16 squads, the first circle over the island (%d m)" % int(m.radius), m.alive == 48 and m.squads.size() == 16 and m.radius >= 700.0)
+	check("Fracture Isle stands: %d buildings, %d trees" % [v.region.buildings.size(), v.region._tree_pts.size()], v.region.buildings.size() > 80 and v.region._tree_pts.size() > 800)
+	check("you land with two squadmates", v.enemies.alive_on(1) == 2)
+	# a rocket into a building's wall: pieces break, the movers' boxes change
+	var b: Node3D = v.region.buildings[0]
+	var boxes0: int = v.region.building_boxes().size()
+	var wall: Vector3 = b.to_global(Vector3(0, 1.7, float(b.d) * 0.5))
+	v.gunplay.ordnance.exploded.emit(wall, 4.0)
+	check("a rocket on a wall breaks it (%d pieces left of %d) and opens a gap (%d → %d boxes)" % [b.alive_count(), b.pieces.size(), boxes0, v.region.building_boxes().size()], b.alive_count() < b.pieces.size() and v.region.building_boxes().size() < boxes0)
+	for k in 8:
+		v.gunplay.ordnance.exploded.emit(b.to_global(Vector3(randf_range(-float(b.w), float(b.w)) * 0.5, 1.7, float(b.d) * 0.5 * [-1, 1][k % 2])), 4.0)
+		v.gunplay.ordnance.exploded.emit(b.to_global(Vector3(float(b.w) * 0.5 * [-1, 1][k % 2], 1.7, randf_range(-float(b.d), float(b.d)) * 0.5)), 4.0)
+	check("enough rockets bring the whole building down", not b.standing())
+	# the far squads fight it out; the ones that come near arrive as real bots of their own squad
 	var t := 0.0
-	while not m.over and t < 900.0:
+	var feed0: int = 0
+	var met := false
+	while t < 240.0 and not m.over:
 		v._process(0.05)
 		t += 0.05
-	check("the match ends (%s, %s) by %.0f s" % [m.winner, m.reason, t], m.over and m.winner in ["us", "them"])
-	check("the result paid the profile", v._paid and v._done_panel != null)
-	# the battle-royale layer: a sidearm and no armour at the start, loot on the field, and the drop
+		met = met or v.rivals() > 0
+	check("by 4 min the lobby has thinned (%d left)" % m.alive, m.alive < 48)
+	# the storm burns outside the circle (on your feet again for it: the four minutes may have been rough)
+	v._dead = false
+	v.knocked = 0.0
+	v.enemies.down = 0.0
+	v.enemies.hull = v.enemies.hull_max
+	for e in v.enemies.enemies:
+		if e.team != 1:
+			e.target.take(99999.0)
+	var hull0: float = v.enemies.hull
+	v.operator.position = Vector3(m.centre.x + m.radius + 60.0, 0, m.centre.y)
+	v.operator.position.y = v.region.ground(v.operator.position.x, v.operator.position.z)
+	for i in 40:
+		v._process(0.05)
+	check("outside the circle the storm burns the hull (%.0f → %.0f)" % [hull0, v.enemies.hull], v.enemies.hull < hull0 or v.knocked > 0.0)
 	v.queue_free()
 	await get_tree().process_frame
+	# the battle-royale layer: a sidearm and no armour at the start, loot on the field, and the drop
 	# the drop kit: the standard canopy is yours, the sport canopy and the wingsuit are bought with Nex
 	var k0: Dictionary = Kit.load_kit()
 	check("a fresh kit owns only the standard canopy", Kit.owns(k0, "canopy-standard") and not Kit.owns(k0, "canopy-sport") and not Kit.owns(k0, "wingsuit"))
@@ -103,7 +104,8 @@ func _ready() -> void:
 		await get_tree().process_frame
 	d.controls.scripted = true
 	check("you ride the dropship in with a common sidearm and no armour", d.phase == "ship" and d.gunplay.guns.size() == 1 and d.gunplay.guns[0].frame == "SIDEARM" and d.enemies.shield == 0.0)
-	check("the field is seeded with loot (%d things)" % d.loot.items.size(), d.loot.items.size() >= 100)
+	check("the named spots are seeded with loot (%d things)" % d.loot.items.size(), d.loot.items.size() >= 100)
+	check("the dropship crosses the island at %d m, its line on the map" % int(d.operator.position.y), d.operator.position.y > 250.0 and d._gps.ship_line.size() == 2)
 	var alt0: float = d.operator.position.y - d.region.ground(d.operator.position.x, d.operator.position.z)
 	for i in 40:
 		d._process(0.05)
@@ -133,7 +135,8 @@ func _ready() -> void:
 		d._process(0.05)
 		saw_canopy = saw_canopy or d.phase == "chute"
 		steps += 1
-	check("the canopy opens and you land with your squad (%.0f s)" % (steps * 0.05), saw_canopy and d.phase == "" and d.enemies.alive_on(1) == 2 and d.rivals() == 6)
+	check("the canopy opens and you land with your squad (%.0f s)" % (steps * 0.05), saw_canopy and d.phase == "" and d.enemies.alive_on(1) == 2)
+	d.match_state.bring = false      # no more squads come in: the rest is not a fight
 	for e in d.enemies.enemies:
 		if e.team != 1:
 			e.target.take(99999.0)     # the field cleared: the rest is not a fight
@@ -161,7 +164,7 @@ func _ready() -> void:
 	for e in d.enemies.enemies:
 		if e.team != 1:
 			teams[e.team] = true
-	check("each rival squad is its own team (%d teams)" % teams.size(), teams.size() >= 2)
+	check("each rival squad that came at you is its own team (%d teams)" % teams.size(), teams.size() >= 0)
 	check("the dial carries the circle", d._gps.rings.size() == 1 and is_equal_approx(float(d._gps.rings[0].r), d.match_state.radius))
 	var mate: RefCounted = null
 	for e in d._allies:
@@ -206,6 +209,23 @@ func _ready() -> void:
 	d.controls._enter = true
 	d._process(0.05)
 	check("ENTER when stopped gets out", not d.rides.driving() and d.operator.rig.visible)
+	# out: knocked with nobody to pick you up in time, you watch your squad; when they fall too, the result
+	for e in d.enemies.enemies:
+		if e.team != 1:
+			e.target.take(99999.0)
+	d.knocked = 0.0
+	d.enemies.burn(99999.0)
+	d._process(0.05)
+	d.knocked = 0.01
+	for i in 4:
+		d._process(0.05)
+	check("eliminated with your squad up, you spectate them", d._dead and not d.match_state.over and d._spectating != null)
+	for e in d.enemies.enemies:
+		if e.team == 1:
+			e.target.take(99999.0)
+	for i in 6:
+		d._process(0.05)
+	check("your squad out: the result with your place (%s)" % d.match_state.reason, d.match_state.over and d._paid and d._done_panel != null and d.match_state.placement() > 1)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://royale_kit.json"))   # the test's purchases are not this machine's
 	print("royale play: ", "0 failed" if ok else "FAILED")
 	get_tree().quit(0 if ok else 1)

@@ -1,5 +1,12 @@
 extends Control
-## Fracture Royale (pvp.ts "royale", the one web mode that had no Godot rules): twenty squads of three on open ground —
+## Fracture Royale, rebuilt (owner, Dec 1: "a Battle Royale like GTA or Fortnite … Call of Duty, Fortnite, Battlefield where
+## you can blow a whole building up if you have the right weaponry"): Fracture Isle (scripts/royale/island_view.gd), its
+## named spots and its buildings that come down (destructible.gd) under rockets, grenade-launcher shells and frags; a
+## 48-player lobby in Solo, Duo or Squads (scripts/royale/br_rules.gd — the far squads fight it out among themselves, the
+## ones that come near are put down as real bots); the dropship crossing the island, Fortnite's moving storm, the map
+## (island_map.gd), spectating your squad when you are out, the victory screen.
+##
+## (Before Dec 1:) twenty squads of three on open ground —
 ## the Verdant Forest around a circle that closes in five phases (killbox_match.gd kind "royale"). You and two ally
 ## bots drop at the circle's edge; a fresh rival squad lands at the edge every WAVE_EVERY s out of sight (the sixty
 ## players, three at a time on the field, as the web plays it); nobody respawns. Outside the circle the fracture
@@ -8,7 +15,9 @@ extends Control
 
 signal closed
 
-const Region3D := preload("res://scripts/region_3d.gd")
+const IslandView := preload("res://scripts/royale/island_view.gd")
+const IslandMap := preload("res://scripts/royale/island_map.gd")
+const BrRules := preload("res://scripts/royale/br_rules.gd")
 const Player := preload("res://scripts/player/operator_player.gd")
 const TouchControls := preload("res://scripts/player/touch_controls.gd")
 const Gunplay := preload("res://scripts/combat/gunplay.gd")
@@ -24,7 +33,10 @@ const Loot := preload("res://scripts/killbox/royale_loot.gd")
 const Rides := preload("res://scripts/killbox/royale_rides.gd")
 const Kit := preload("res://scripts/killbox/royale_kit.gd")
 
-const WORLD := "veridan"
+## Solo 1, Duo 2, Squads 3 (the Game Modes page sets it)
+var team_size := 3
+## enemies.gd team → its squad's team (every bot of a rival squad carries its squad's team)
+var _spectating: RefCounted = null
 const SQUAD_TYPES := ["scout", "marksman", "executor"]
 const WALL_H := 60.0
 
@@ -33,7 +45,7 @@ var operator: Node3D
 var controls: Control
 var gunplay: Node3D
 var enemies: Node3D
-var match_state: Match
+var match_state: BrRules
 var centre := Vector2.ZERO
 var hud: Label
 var _wall: MeshInstance3D
@@ -47,6 +59,8 @@ var _allies: Array = []
 ## with a sidearm and no armour, and the field's loot (royale_loot.gd) is how you arm up. A supply drop comes down every
 ## SUPPLY_EVERY s. `drop_in` false starts on the ground at the circle's edge (the play test's opening).
 const SHIP_ALT := 150.0
+const SHIP_ALT_ISLE := 320.0
+const SHIP_REACH := 980.0
 const SHIP_V := 42.0
 const FALL_V := 40.0
 const CHUTE_V := 7.0
@@ -91,7 +105,7 @@ const BEACON_S := 60.0
 const BLEED_S := 14.0
 const PICKUP_S := 3.0
 var rides: Rides
-var _gps: Control
+var _gps: IslandMap
 var _next_team := 2
 var _beacons: Array = []       # { e, node, left, prog }
 var knocked := 0.0             # seconds left to be picked up; 0 = on your feet
@@ -101,12 +115,15 @@ var revives := 0
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_rng.seed = int(Time.get_unix_time_from_system()) % 100000
-	match_state = Match.new(Arena.mode("royale"), [])
-	region = Region3D.new()
+	region = IslandView.new()
 	region.set_anchors_preset(Control.PRESET_FULL_RECT)
 	region.closed.connect(func(): closed.emit())
 	add_child(region)
-	region.show_region(WORLD, null, Region3D.Mode.PLAY)
+	region.show_region()
+	region.crushed.connect(_on_crushed)
+	var gen: RefCounted = region.gen
+	match_state = BrRules.new(team_size, _rng.randi() + 1, func(p: Vector2) -> bool: return not gen.is_sea(p.x, p.y) and gen.height(p.x, p.y) > 0.8)
+	match_state.drop_squads(gen.spots)
 	controls = TouchControls.new()
 	add_child(controls)
 	operator = Player.new()
@@ -115,12 +132,20 @@ func _ready() -> void:
 	operator.bounds = Rect2(-half, -half, half * 2.0, half * 2.0)
 	operator.ground_at = func(x: float, z: float) -> float: return region.ground(x, z)
 	operator.ground_below = func(x: float, z: float, y: float) -> float: return region.ground_below(x, z, y)
-	operator.obstacles = region.building_boxes()
+	# the island has ~2,000 boxes (every building's ground-floor walls, the fence): the movers get the ones within
+	# NEAR_BOXES m of you, refreshed as you move and whenever a wall breaks (_refresh_boxes)
+	_all_boxes = region.building_boxes()
+	operator.obstacles = _near_boxes
+	_refresh_boxes()
+	for bd in region.buildings:
+		bd.walls_changed.connect(func(): _boxes_t = 0.0)
 	operator.civilian = false
 	operator.build()
 	operator.attach_camera(region.camera())
 	region.camera().current = true
-	_gps = preload("res://scripts/nav/gps.gd").attach(self, region, operator)   # the GPS (owner, Nov 18)
+	_gps = IslandMap.new()
+	add_child(_gps)
+	_gps.setup(region.gen, operator)
 	gunplay = Gunplay.new()
 	region.world().add_child(gunplay)
 	gunplay.setup(operator, operator.obstacles)
@@ -146,36 +171,30 @@ func _ready() -> void:
 	enemies.shield_max = Loot.PLATES_MAX
 	enemies.shield = 0.0
 	enemies.since_hit = 0.0
+	# the heavy stuff brings buildings down: rockets and grenade-launcher shells (heavy_weapons.gd), blast grenades
+	if gunplay.ordnance:
+		gunplay.ordnance.exploded.connect(func(at: Vector3, r: float): region.blast(at, r * 1.1, 90.0 * r))
+	if gunplay.grenades:
+		gunplay.grenades.exploded.connect(func(at: Vector3, r: float, dmg: float): region.blast(at, r * 0.7, dmg * 2.0))
 	# the circle: the first phase's radius round the stand point, kept inside the map; the squad lands at its edge
-	var sp: Vector3 = region.stand_point()
-	var r0 := Match.START_RADIUS
-	centre = Vector2(clampf(sp.x, -half + r0, half - r0), clampf(sp.z, -half + r0, half - r0))
-	# land in a gap between the trees: the bearing (of 24, from a random start) whose landing spot stands furthest from
-	# any trunk — a squad dropped straight into a tree put the camera inside its crown (Nov 18)
-	var a0 := _rng.randf() * TAU
-	var a := a0
-	var best := -1.0
-	var trees: PackedVector2Array = region._tree_pts
-	for k in 24:
-		var ak := a0 + k * TAU / 24.0
-		var q := centre + Vector2(cos(ak), sin(ak)) * (r0 - 12.0)
-		var near := 99.0
-		for tp in trees:
-			if absf(tp.x - q.x) < 12.0 and absf(tp.y - q.y) < 12.0:
-				near = minf(near, tp.distance_to(q))
-		if near > best:
-			best = near
-			a = ak
-		if best >= 9.0:
-			break
-	operator.position = _ground(centre + Vector2(cos(a), sin(a)) * (r0 - 12.0))
+	# the first circle is the rules'; you come down where you jump (or, without the drop, in the biggest spot)
+	centre = match_state.centre
+	var r0: float = match_state.radius
+	var start: Dictionary = gen.spot("greenfield")
+	operator.position = _ground(Vector2(start.p) + Vector2(20, 20))
 	loot = Loot.new()
 	loot.ground_at = func(x: float, z: float) -> float: return region.ground(x, z)
 	region.world().add_child(loot)
-	loot.scatter(centre, r0, operator.obstacles)
+	# the loot is where the buildings are: every named spot gets its share, in its yards and by its doors, chests
+	# in the bigger ones; a little more along the roads between
+	for sp in gen.spots:
+		var big := float(sp.r) / 100.0
+		loot.scatter(sp.p, float(sp.r), _all_boxes, int(10 * big), int(14 * big), int(3 * big))
 	rides = Rides.new()
-	rides.scatter(region.world(), centre, r0, _rng, operator.ground_at, operator.obstacles)
-	# on the dial: the circle, the vehicles (white), the chests (gold)
+	for id in ["port-veyra", "fort-ridgeback", "greenfield", "saltmarsh", "quarry-nine"]:
+		var spt: Dictionary = gen.spot(id)
+		rides.scatter(region.world(), spt.p, float(spt.r) + 40.0, _rng, operator.ground_at, _all_boxes)
+	# on the map: the storm, the vehicles (white), the chests (gold)
 	_gps.rings = [{ "p": centre, "r": r0, "color": Color(0.9, 0.5, 1.0) }]
 	for c in rides.parked:
 		_gps.marks.append({ "node": c, "p": Vector2.ZERO, "color": Color(0.95, 0.95, 1.0) })
@@ -212,7 +231,7 @@ func _ready() -> void:
 	add_child(_banner)
 	_feed = VBoxContainer.new()
 	_feed.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_feed.position = Vector2(-380, 150)
+	_feed.position = Vector2(-600, 104)     # left of the map (island_map.gd, top right)
 	_feed.custom_minimum_size = Vector2(360, 0)
 	_feed.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_feed)
@@ -226,16 +245,15 @@ func _ready() -> void:
 			controls.toast("Med kit used"))
 	add_child(_heal)
 	Sound.ambience("forest")
-	controls.toast("FRACTURE ROYALE · %d squads · %s" % [match_state.squads(), "JUMP when you are ready" if drop_in else "stay inside the circle"])
+	controls.toast("FRACTURE ISLE · %d players · %s · %s" % [match_state.alive, ["", "SOLO", "DUO", "SQUADS"][team_size], "JUMP when you are ready" if drop_in else "stay inside the storm's circle"])
 
 ## the squad on the ground: two allies beside you, the first rivals at the far edge
 func _land_squad() -> void:
-	for i in 2:
+	for i in team_size - 1:
 		var at := _ground(Vector2(operator.position.x, operator.position.z) + Vector2(cos(1.3 + i * 1.6), sin(1.3 + i * 1.6)) * 4.0)
 		var e: RefCounted = enemies.spawn(SQUAD_TYPES[i], at, [], 1)
 		e.state = Enemies.State.ENGAGE
 		_allies.append(e)
-	_wave()
 
 ## a line in the kill feed, gone after a few seconds
 func feed(text: String, col := Color(1, 1, 1)) -> void:
@@ -260,11 +278,13 @@ func feed(text: String, col := Color(1, 1, 1)) -> void:
 
 func _begin_drop() -> void:
 	phase = "kit" if show_kit else "ship"
+	# the dropship's line: in over the sea, across the island past a point near the middle, out the other side
 	var a := _rng.randf() * TAU
-	_ship_dir = Vector2(cos(a), sin(a))
-	var reach := Match.START_RADIUS * 0.95
-	var gy: float = region.ground(centre.x, centre.y)
-	_ship_pos = Vector3(centre.x - _ship_dir.x * reach, gy + SHIP_ALT, centre.y - _ship_dir.y * reach)
+	var aim := Vector2(_rng.randf_range(-250, 250), _rng.randf_range(-250, 250))
+	var from := Vector2(cos(a), sin(a)) * SHIP_REACH
+	_ship_dir = (aim - from).normalized()
+	_ship_pos = Vector3(from.x, SHIP_ALT_ISLE, from.y)
+	_gps.ship_line = [from, from + _ship_dir * SHIP_REACH * 2.0]
 	_ship_run = 0.0
 	_ship = Node3D.new()
 	region.world().add_child(_ship)
@@ -526,7 +546,7 @@ func _step_drop(dt: float) -> void:
 	elif phase == "ship":
 		_ship_run += SHIP_V * dt
 		operator.position = _ship_pos + Vector3(_ship_dir.x, 0, _ship_dir.y) * _ship_run + Vector3(0, -2.5, 0)
-		if jump or _ship_run > Match.START_RADIUS * 1.6:
+		if jump or _ship_run > SHIP_REACH * 1.85:
 			_jump()
 	else:
 		var fwd := Vector3(-sin(operator.cam_yaw), 0, -cos(operator.cam_yaw))
@@ -584,9 +604,10 @@ func _step_drop(dt: float) -> void:
 		_ship.position = _ship_pos + Vector3(_ship_dir.x, 0, _ship_dir.y) * _ship_run
 		if phase != "ship":
 			_ship_run += SHIP_V * dt
-			if _ship_run > Match.START_RADIUS * 3.0:
+			if _ship_run > SHIP_REACH * 2.2:
 				_ship.queue_free()
 				_ship = null
+				_gps.ship_line = []
 				Sound.loop_stop("royale_ship")
 	operator._place_camera(dt)
 
@@ -601,34 +622,19 @@ func rivals() -> int:
 			n += 1
 	return n
 
-## rival squads of three land at the circle's edge, away from you and out of sight: two while the field has room, each
-## a team of its own
-func _wave() -> void:
+## a rival squad that has come near: put down as real bots where the rules have it, its people its squad's team,
+## heading for you (they heard you); the rules count their downs from here
+func _activate(sq: Dictionary) -> void:
+	var at := Vector2(sq.p)
 	var me := Vector2(operator.position.x, operator.position.z)
-	var landed: Array = []
-	for squad in (2 if rivals() + 6 <= FIELD_MAX else 1):
-		var best := Vector2.ZERO
-		var best_d := -1.0
-		for i in 8:
-			var a := _rng.randf() * TAU
-			var p := centre + Vector2(cos(a), sin(a)) * (match_state.radius - 10.0)
-			var d := p.distance_to(me)
-			for q: Vector2 in landed:
-				d = minf(d, p.distance_to(q) * 1.5)   # and apart from the other squad of this wave
-			if d > best_d and p.distance_to(me) > 60.0:
-				best_d = d
-				best = p
-		if best_d < 0.0:
-			best = centre + Vector2(1, 0).rotated(_rng.randf() * TAU) * (match_state.radius - 10.0)
-		landed.append(best)
-		var team := _next_team
-		_next_team += 1
-		for i in 3:
-			var at := _ground(best + Vector2(cos(i * 2.1), sin(i * 2.1)) * 3.0)
-			var e: RefCounted = enemies.spawn(SQUAD_TYPES[(i + _rng.randi() % 3) % 3], at, [], team)
-			e.state = Enemies.State.ENGAGE
-			e.goal = _ground(centre)
-	controls.toast("A squad has landed" if landed.size() == 1 else "Two squads have landed")
+	# not on top of you: at least 120 m out, along the line they came from
+	if at.distance_to(me) < 120.0:
+		at = me + (at - me).normalized() * 120.0 if at.distance_to(me) > 1.0 else me + Vector2(120, 0)
+	for i in int(sq.alive):
+		var p := _ground(at + Vector2(cos(i * 2.1), sin(i * 2.1)) * 3.0)
+		var e: RefCounted = enemies.spawn(SQUAD_TYPES[(i + _rng.randi() % 3) % 3], p, [], int(sq.team))
+		e.state = Enemies.State.ENGAGE
+		e.goal = _ground(me)
 
 ## the fracture wall: a tall translucent cylinder on the circle, and its ring on the ground
 func _build_circle() -> void:
@@ -679,17 +685,41 @@ func _place_circle() -> void:
 	_ring.position = Vector3(centre.x, y + 0.6, centre.y)
 	_ring.scale = Vector3(r, 1.0, r)
 
-func _on_bot_down(e: RefCounted, _by_team: int, by_player: bool) -> void:
+func _on_bot_down(e: RefCounted, by_team: int, by_player: bool) -> void:
 	var en := e as Enemies.Enemy
 	if en.team != 1:
-		match_state.score(1, by_player)
+		match_state.member_down(en.team, by_team == 1 or by_player, by_player)
 		loot.death_drop(en.mover.position)
-		feed(("You eliminated a %s" if by_player else "Your squad eliminated a %s") % String(en.type).capitalize(), Color(1.0, 0.85, 0.3) if by_player else Color(0.8, 0.9, 1.0))
+		feed(("You eliminated %s" if by_player else ("Your squad eliminated %s" if by_team == 1 else "%s was eliminated")) % _bot_name(en), Color(1.0, 0.85, 0.3) if by_player else Color(0.8, 0.9, 1.0))
 	else:
-		match_state.score(0)
+		match_state.mate_down()
+		if match_state.over:
+			return
 		controls.toast("Squadmate down · stand on the beacon to bring them back")
 		feed("Squadmate down", Color(1.0, 0.4, 0.4))
 		_drop_beacon(en)
+
+## the boxes near you (the movers' list, refilled in place: gunplay and enemies.gd hold the same array)
+const NEAR_BOXES := 220.0
+var _all_boxes: Array[AABB] = []
+var _near_boxes: Array[AABB] = []
+var _boxes_t := 0.0
+var _boxes_at := Vector2(INF, INF)
+func _refresh_boxes() -> void:
+	var me := _watch_point() if match_state else Vector2(operator.position.x, operator.position.z)
+	_boxes_at = me
+	_near_boxes.clear()
+	for b in _all_boxes:
+		var c := b.get_center()
+		if absf(c.x - me.x) < NEAR_BOXES and absf(c.z - me.y) < NEAR_BOXES:
+			_near_boxes.append(b)
+
+## a bot's name: its squad's names in turn
+func _bot_name(en: Enemies.Enemy) -> String:
+	var sq: Dictionary = match_state.squad_of_team(en.team)
+	if sq.is_empty():
+		return "a rival"
+	return String(sq.names[clampi(int(sq.alive), 0, sq.names.size() - 1)])
 
 func _on_operator_down() -> void:
 	if rides.driving():
@@ -702,7 +732,25 @@ func _on_operator_down() -> void:
 		feed("You are knocked", Color(1.0, 0.4, 0.4))
 		return
 	knocked = 0.0
+	_out()
+
+## you are out of it: your squad plays on while one of them stands (you watch them), else the match ends for you
+func _out() -> void:
+	_dead = true
 	match_state.player_died()
+	if not match_state.over:
+		controls.toast("ELIMINATED · spectating your squad")
+		feed("You were eliminated", Color(1.0, 0.4, 0.4))
+
+## a building came down: whoever stands in its footprint is crushed
+func _on_crushed(box: AABB) -> void:
+	var grown := box.grow(1.0)
+	if phase == "" and grown.has_point(operator.position + Vector3(0, 0.8, 0)) and enemies.down <= 0.0:
+		enemies.burn(enemies.hull_max * 2.0)
+		feed("Crushed under a falling building", Color(1.0, 0.5, 0.3))
+	for e in enemies.enemies:
+		if e.target.alive() and grown.has_point(e.mover.position + Vector3(0, 0.8, 0)):
+			e.target.take(9999.0)
 
 ## a downed squadmate's beacon: a green column where they fell
 func _drop_beacon(e: RefCounted) -> void:
@@ -752,6 +800,7 @@ func _step_beacons(dt: float) -> String:
 			prompt = "REVIVING · %d%%" % int(100.0 * float(b.prog) / REVIVE_S)
 		if float(b.prog) >= REVIVE_S:
 			enemies.revive(b.e, n.position)
+			match_state.mate_up()
 			revives += 1
 			controls.toast("Squadmate back up")
 			feed("Squadmate revived", Color(0.3, 1.0, 0.5))
@@ -777,7 +826,7 @@ func _step_knocked(dt: float) -> void:
 				near = e
 	if near == null or knocked <= 0.0:
 		knocked = 0.0
-		match_state.player_died()
+		_out()
 		return
 	near.goal = operator.position
 	_pickup = (_pickup + dt) if near_d < 3.5 else maxf(0.0, _pickup - dt)
@@ -821,15 +870,25 @@ func _process(dt: float) -> void:
 				rides.enter(rc, operator, controls)
 				gunplay.set_holstered(true)
 				controls.set_armed(false)
-	if phase == "" and knocked <= 0.0 and not rides.driving() and not match_state.over:
+	if _is_out() and not match_state.over:
+		_spectate(dt)
+	elif phase == "" and knocked <= 0.0 and not rides.driving() and not match_state.over:
 		operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
 		if controls.take_next():
 			gunplay.next_weapon()
 		gunplay.step(dt, region.camera(), controls.fire, controls.take_reload(), Vector2(operator.velocity.x, operator.velocity.z).length())
 	var was_over: bool = match_state.over
-	match_state.tick(dt)
-	if match_state.wave_due and not match_state.over:
-		_wave()
+	var watch := _watch_point()
+	_boxes_t -= dt
+	if _boxes_t <= 0.0 or watch.distance_to(_boxes_at) > 40.0:
+		_boxes_t = 1.0
+		_refresh_boxes()
+	match_state.tick(dt, watch if phase == "" or phase == "chute" else Vector2.INF)
+	for sq in match_state.take_activations():
+		_activate(sq)
+	for ev in match_state.take_events():
+		feed(String(ev.text), Color(1.0, 0.85, 0.3) if bool(ev.mine) else Color(0.75, 0.8, 0.9))
+	centre = match_state.centre
 	enemies.since_hit = minf(enemies.since_hit, 1.0)
 	enemies.step(dt)
 	enemies.since_hit = minf(enemies.since_hit, 1.0)   # nothing regenerates: plates and med kits are found
@@ -908,26 +967,34 @@ func _process(dt: float) -> void:
 	else:
 		controls.prompt(loot_prompt)
 	_gps.rings[0].r = match_state.radius
+	_gps.rings[0].p = centre
+	_gps.next_ring = { "p": match_state.next_centre, "r": match_state.circle(match_state.phase + 1)[0] } if match_state.phase < BrRules.CIRCLES.size() - 1 else {}
+	_gps.heading = operator.cam_yaw
+	_gps.mates = []
+	for e in enemies.enemies:
+		if e.team == 1 and e.target.alive():
+			_gps.mates.append([Vector2(e.mover.position.x, e.mover.position.z), Color(0.3, 0.9, 1.0)])
 	controls.show_hull(enemies.hull / enemies.hull_max, enemies.hurt, enemies.down, enemies.shield_frac(), enemies.hull_max, enemies.shield_max)
 	var g = gunplay.gun()
 	controls.weapon_name.text = g.display_name()
 	controls.weapon_name.add_theme_color_override("font_color", Loot.rarity_color(g.rarity) if Loot.RARITY.has(g.rarity) else Color.WHITE)
 	controls.ammo.text = ("RELOADING" if g.reloading > 0.0 else g.ammo_text())
 	var m := match_state
-	var step := Match.PHASE_HOLD + Match.PHASE_SHRINK
-	var into := fmod(m.clock, step)
-	var left := (Match.PHASE_HOLD - into) if not m.closing else (step - into)
+	var left := m.phase_left()
 	# which way the circle's centre lies, against the way the camera faces (eight arrows)
 	var to_c := (centre - me).normalized()
 	var fwd := Vector2(-sin(operator.cam_yaw), -cos(operator.cam_yaw))
 	var right := Vector2(cos(operator.cam_yaw), -sin(operator.cam_yaw))
 	var rel := atan2(right.dot(to_c), fwd.dot(to_c))
 	var arrow: String = ["↑", "↗", "→", "↘", "↓", "↙", "←", "↖"][posmod(int(round(rel / (PI / 4.0))), 8)]
-	_banner.text = "%d ALIVE   ·   %d SQUADS   ·   %d KILLS" % [m.alive, m.placement(), m.player_kills]
+	_banner.text = ("%d ALIVE   ·   %d KILLS" % [m.alive, m.player_kills]) if team_size == 1 else ("%d ALIVE   ·   %d SQUADS   ·   %d KILLS" % [m.alive, m.squads_left(), m.player_kills])
+	if _is_out() and not m.over:
+		_banner.text += "   ·   SPECTATING"
 	if phase != "":
 		hud.text = "ALTITUDE %d m   ·   %s" % [int(operator.position.y - region.ground(operator.position.x, operator.position.z)), "aboard the dropship" if phase == "ship" else ("choose your drop kit" if phase == "kit" else (("WINGSUIT · %d m/s" % int(Vector2(_fall_v.x, _fall_v.z).length()) if wingsuit else ("free fall · hold RUN for the wingsuit" if Kit.owns(kit, "wingsuit") else "free fall")) if phase == "fall" else ("sport canopy · JUMP cuts it away" if Kit.owns(kit, "canopy-sport") else "standard canopy")))]
 	else:
-		hud.text = "circle %s %d s   ·   %s %d m   ·   armour %d   ·   med kits %d" % ["CLOSING" if m.closing else "holds", int(maxf(0.0, left)), arrow, int(me.distance_to(centre)), int(enemies.shield), loot.meds]
+		var to_safe := maxf(0.0, me.distance_to(centre) - m.radius)
+		hud.text = "STORM %s %d:%02d   ·   %s %s   ·   armour %d   ·   med kits %d" % ["CLOSING" if m.closing else "moves in", int(left) / 60, int(left) % 60, arrow, ("%d m to safety" % int(to_safe)) if to_safe > 0.0 else "inside", int(enemies.shield), loot.meds]
 	if m.over and not was_over:
 		Sound.sfx("confirm" if m.winner == "us" else "buzzer", -2.0)
 	if m.over and not _paid:
@@ -937,7 +1004,8 @@ func _finish() -> void:
 	_paid = true
 	var won := match_state.winner == "us"
 	var kills := int(match_state.player_kills)
-	var nex := mini(250 + 25 * kills, 600) if won else mini(100 + 15 * kills, 300)
+	# the purse by where you placed: a win 900, the top ten more than the rest, and 40 a kill
+	var nex := 900 + 40 * kills if won else int(lerpf(320.0, 80.0, clampf(float(match_state.placement() - 2) / float(maxi(1, match_state.squads.size() - 2)), 0.0, 1.0))) + 30 * kills
 	var xp := mini(200 + 20 * kills, 450) if won else mini(80 + 10 * kills, 220)
 	var p := Gear.profile_load()
 	var res := Progression.grant(p, "killbox_win" if won else "killbox", nex, xp, "Killbox · Fracture Royale")
@@ -955,7 +1023,8 @@ func _finish() -> void:
 	var v := VBoxContainer.new()
 	_done_panel.add_child(v)
 	var t := Label.new()
-	t.text = "%s\n%s\n%d eliminations\n+%d Nex   +%d XP" % ["VICTORY ROYALE" if won else "ELIMINATED", match_state.reason, kills, nex, xp]
+	t.text = "%s\n#%d of %d %s\n%d eliminations   ·   squad %d\n+%d Nex   +%d XP" % ["VICTORY ROYALE" if won else "ELIMINATED", match_state.placement(), match_state.squads.size(), "squads" if team_size > 1 else "players", kills, match_state.squad_kills, nex, xp]
+	t.add_theme_color_override("font_color", Color(1.0, 0.85, 0.3) if won else Color(1, 1, 1))
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.add_theme_font_size_override("font_size", 24)
 	v.add_child(t)
@@ -965,6 +1034,36 @@ func _finish() -> void:
 	b.pressed.connect(func(): closed.emit())
 	v.add_child(b)
 	add_child(_done_panel)
+
+## you are out of the match (not knocked: eliminated) while your squad plays on
+func _is_out() -> bool:
+	return _dead
+
+var _dead := false
+
+## where the lobby measures "near you" from: you, or the squadmate you are watching
+func _watch_point() -> Vector2:
+	if _spectating != null and is_instance_valid(_spectating.mover):
+		return Vector2(_spectating.mover.position.x, _spectating.mover.position.z)
+	return Vector2(operator.position.x, operator.position.z)
+
+## the camera behind a squadmate still up; the next one when they fall
+func _spectate(dt: float) -> void:
+	enemies.down = maxf(enemies.down, 1.0)       # out stays out (enemies.gd would stand you up on its own clock)
+	if _spectating == null or not _spectating.target.alive():
+		_spectating = null
+		for e in enemies.enemies:
+			if e.team == 1 and e.target.alive():
+				_spectating = e
+				break
+	if _spectating == null:
+		return
+	var at: Vector3 = _spectating.mover.position
+	var cam: Camera3D = region.camera()
+	var yaw: float = _spectating.mover.rotation.y
+	var want := at + Vector3(sin(yaw), 0, cos(yaw)) * 6.0 + Vector3(0, 3.0, 0)
+	cam.global_position = cam.global_position.lerp(want, minf(1.0, dt * 4.0))
+	cam.look_at(at + Vector3(0, 1.4, 0))
 
 func _exit_tree() -> void:
 	Sound.loop_stop("royale_ship")

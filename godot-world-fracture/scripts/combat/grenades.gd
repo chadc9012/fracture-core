@@ -14,6 +14,10 @@ const CharacterStore := preload("res://scripts/character/character_store.gd")
 ## as a bolt, so kills, tallies and drops work); stuns and marks are Target fields enemies.gd and gunplay read.
 
 const DMG_SCALE := 10.0
+## a blast grenade went off (BLAST / MINE / CHAIN): where, how far, its damage — Fracture Isle's buildings take it
+## (royale_view.gd → island_view.gd blast)
+signal exploded(at: Vector3, radius: float, damage: float)
+
 const GRENADES := {
 	"breacher":    { "name": "Breacher Frag", "frame": "goliath", "effect": "BLAST", "color": Color("#ffb02e"), "charges": 2, "cooldown": 14.0, "fuse": 1.6, "sticky": false, "radius": 6.0, "damage": 6.0, "knockback": 4.0, "stun": 0.0, "duration": 0.0, "tick": 0.0, "amount": 0.0, "jumps": 0, "reach": 0.0 },
 	"thermite":    { "name": "Thermite", "frame": "goliath", "effect": "BURN", "color": Color("#ff5a1a"), "charges": 2, "cooldown": 16.0, "fuse": 1.2, "sticky": false, "radius": 3.0, "damage": 2.0, "knockback": 0.0, "stun": 0.0, "duration": 6.0, "tick": 1.4, "amount": 0.0, "jumps": 0, "reach": 4.5 },
@@ -253,6 +257,8 @@ func _blast(gr: Dictionary) -> void:
 	if reach_mult != 1.0:
 		g = g.duplicate()
 		g.radius = float(g.radius) * reach_mult
+	if String(g.effect) in ["BLAST", "MINE"]:
+		exploded.emit(gr.pos, float(g.radius), float(g.damage) * DMG_SCALE)
 	for t in _near(gr.pos, float(g.radius)):
 		var d := _flat(t, gr.pos)
 		_hurt(t, blast_damage(g, d), gr.pos)

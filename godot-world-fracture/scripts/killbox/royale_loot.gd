@@ -17,8 +17,9 @@ const RARITY := {
 	"legendary": { "name": "Legendary", "color": Color(1.0, 0.72, 0.2), "mult": 1.5 },
 }
 ## what lies on the ground, and how often (weights)
-const GROUND_FRAMES := { "AUTO": 5, "SMG": 5, "SHOTGUN": 4, "SIDEARM": 3, "SNIPER": 2, "LMG": 2, "FUSION": 2 }
-const SUPPLY_FRAMES := ["SNIPER", "LMG", "FUSION", "AUTO"]
+## (Dec 1: the rocket launcher and the grenade launcher are on the ground too — they bring Fracture Isle's buildings down)
+const GROUND_FRAMES := { "AUTO": 5, "SMG": 5, "SHOTGUN": 4, "SIDEARM": 3, "SNIPER": 2, "LMG": 2, "FUSION": 2, "ROCKET": 1, "GL": 1 }
+const SUPPLY_FRAMES := ["SNIPER", "LMG", "FUSION", "AUTO", "ROCKET"]
 const SLOTS := 3
 const PLATE := 50.0
 const PLATES_MAX := 150.0

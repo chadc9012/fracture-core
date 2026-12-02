@@ -1528,10 +1528,39 @@ func _shoot(path: String, opts: Array) -> void:
 		# killbox[:fracture|:prime|:skydock][:dominion|:freefall|:lockdown|:ascendancy][:fight]  an arena (Kaiju Complex by
 		# default) in a mode (Clash by default); :fight sprints and fires
 		if String(o).begins_with("royale"):
-			# royale[:fight]  Fracture Royale on the Verdant Forest; `fight` runs the clock to the first closing phase
+			# royale[:solo|:duo][:ground][:city][:boom][:fight]  Fracture Royale on Fracture Isle; `ground` skips the drop,
+			# `city` stands you in Port Veyra's streets, `boom` brings the nearest tower down in front of you, `fight`
+			# runs the clock to the first closing phase
 			royale = RoyaleView.new()
+			royale.team_size = 1 if String(o).contains("solo") else (2 if String(o).contains("duo") else 3)
+			royale.drop_in = not (String(o).contains("ground") or String(o).contains("city") or String(o).contains("boom"))
 			royale.closed.connect(func(): royale.queue_free(); royale = null)
 			add_child(royale)
+			if String(o).contains("city") or String(o).contains("boom"):
+				var pv: Dictionary = royale.region.gen.spot("port-veyra")
+				var at := Vector2(pv.p) + Vector2(17.0, 40.0)
+				royale.operator.position = Vector3(at.x, royale.region.ground(at.x, at.y), at.y)
+				royale.operator.cam_yaw = PI
+				royale.controls.scripted = true
+				for i in 4:
+					royale._process(0.05)
+			if String(o).contains("boom"):
+				# the tallest building within 80 m: rockets into its ground floor until it comes down
+				var best: Node3D = null
+				for bd in royale.region.buildings:
+					if bd.global_position.distance_to(royale.operator.position) < 80.0 and (best == null or int(bd.floors) > int(best.floors)):
+						best = bd
+				if best:
+					royale.operator.cam_yaw = atan2(royale.operator.position.x - best.global_position.x, royale.operator.position.z - best.global_position.z)
+					for k in 10:
+						for side in 4:
+							var off: Vector3 = [Vector3(0, 1.7, float(best.d) * 0.5), Vector3(0, 1.7, -float(best.d) * 0.5), Vector3(float(best.w) * 0.5, 1.7, 0), Vector3(-float(best.w) * 0.5, 1.7, 0)][side]
+							off += Vector3(randf_range(-4, 4), 0, 0) if side < 2 else Vector3(0, 0, randf_range(-4, 4))
+							royale.gunplay.ordnance.exploded.emit(best.to_global(off), 4.0)
+						if not best.standing():
+							break
+					for i in 14:
+						royale._process(0.05)
 			if String(o).contains("fight"):
 				royale.controls.scripted = true
 				for i in 1100:
