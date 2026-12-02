@@ -17,6 +17,20 @@ uniform float window_light_strength : hint_range(0.0, 2.0) = 0.85;
 uniform float town = 0.0;
 uniform float rust = 0.0;
 
+// real wall surfaces (Poly Haven CC0, textures/building_detail.jpg: a 4x2 atlas imported as one texture array): 0 concrete wall,
+// 1 cracked concrete, 2 red brick, 3 plaster, 4 rusty sheet, 5 roof tiles, 6 factory wall, 7 dirty concrete. Like the ground
+// (terrain3d.gdshader) it modulates the building's own colour with the surface's ratio to its average, at two scales.
+uniform sampler2DArray surf : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float surf_on = 0.0;
+uniform vec3 surf_mean[8];
+vec3 sfc(int layer, vec2 uv, float tile) {
+	vec3 m = max(surf_mean[layer], vec3(0.05));
+	vec3 a = texture(surf, vec3(uv / tile, float(layer))).rgb / m;
+	vec3 b = texture(surf, vec3(vec2(uv.y, -uv.x) / (tile * 2.7) + 0.31, float(layer))).rgb / m;
+	vec3 r = clamp(a, 0.3, 2.2) * clamp(b, 0.3, 2.2);
+	return mix(vec3(dot(r, vec3(0.3, 0.5, 0.2))), r, 0.35);
+}
+
 float hash2(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 
 // smooth value noise (the rust blooms were square blocks on floor()ed hashes: pixelated up close)
@@ -31,6 +45,9 @@ void fragment() {
 	vec3 base = COLOR.rgb;
 	if (COLOR.a > 0.5) {
 		ALBEDO = base * 0.82;
+		if (surf_on > 0.0 && normalize(mn).y > 0.97) {
+			ALBEDO = base * 0.82 * mix(vec3(1.0), sfc(7, mp.xz, 4.0), surf_on * 0.85);
+		}
 		ROUGHNESS = 0.9;
 		float slope = normalize(mn).y;
 		if (town > 0.5 && slope > 0.3 && slope < 0.97) {
@@ -45,6 +62,9 @@ void fragment() {
 			c *= 0.72 + 0.28 * smoothstep(0.0, 0.35, fract(course));             // each course shades the one below
 			c *= 1.0 - 0.22 * smoothstep(0.42, 0.5, abs(fract(col) - 0.5));       // the gaps between tiles
 			c = mix(c, vec3(0.22, 0.27, 0.16), 0.35 * smoothstep(0.55, 0.9, vn(mp.xz * 0.6 + seed * 20.0)));
+			if (surf_on > 0.0) {
+				c *= mix(vec3(1.0), sfc(5, vec2(along, mp.y * 1.6), 3.0), surf_on * 0.6);
+			}
 			ALBEDO = c;
 			ROUGHNESS = 0.85;
 		}
@@ -54,6 +74,9 @@ void fragment() {
 		float r = hash2(cell + seed * 17.0);
 		float pick = hash2(cell + seed * 41.0);
 		vec3 c = base * (0.9 + 0.16 * vn(UV * vec2(1.4, 1.0) + seed * 9.0));       // patchy limewash
+		if (surf_on > 0.0) {
+			c *= mix(vec3(1.0), sfc(3, UV, 3.0), surf_on * 0.8);
+		}
 		c *= 1.0 - smoothstep(1.6, 0.0, UV.y) * 0.18 - hash2(vec2(floor(UV.x * 2.0), seed)) * 0.06;
 		vec3 beam = vec3(0.16, 0.11, 0.08) * (0.85 + 0.3 * hash2(floor(UV * 9.0)));
 		bool has_win = pick > 0.3 && UV.y > 3.2 || (pick > 0.55 && UV.y > 1.0);
@@ -93,6 +116,9 @@ void fragment() {
 		float panel = hash2(vec2(floor(UV.x / 1.3), floor(UV.y / 2.4)) + seed * 7.0);
 		vec3 c = mix(base, vec3(0.42, 0.44, 0.45), 0.45) * (0.7 + 0.45 * panel);
 		c *= 0.86 + 0.14 * sin(UV.x * 26.0);
+		if (surf_on > 0.0) {
+			c *= mix(vec3(1.0), sfc(4, UV, 2.5), surf_on * 0.7);
+		}
 		float n1 = vn(UV * vec2(1.1, 0.7) + seed * 13.0);
 		float n2 = vn(UV * vec2(4.3, 2.1) + seed * 31.0) * 0.6 + vn(UV * 11.0 + seed) * 0.4;
 		float bloom = smoothstep(0.55, 0.95, n1 * 0.6 + n2 * 0.4 + (1.0 - fract(UV.y / 2.4)) * 0.25);
@@ -117,6 +143,12 @@ void fragment() {
 		float tint = hash2(cell + seed * 29.0);
 		float blind = step(0.76, hash2(cell + seed * 53.0));
 		vec3 c = base;
+		if (surf_on > 0.0 && !win) {
+			// each building wears one of the concretes, a factory wall or (now and then) brick, by its own seed
+			float pk = hash2(vec2(seed, 3.7));
+			int layer = pk < 0.3 ? 0 : (pk < 0.55 ? 1 : (pk < 0.72 ? 6 : (pk < 0.88 ? 7 : 2)));
+			c *= mix(vec3(1.0), sfc(layer, UV, 3.6), surf_on * 0.85);
+		}
 		float grime = hash2(vec2(floor(UV.x * 1.5), seed)) * 0.12 + smoothstep(6.0, 0.0, UV.y) * 0.1;
 		// Per-floor dirt streaks and a subtle variation in panel tone.
 		float floor_dirt = 1.0 - smoothstep(0.0, 0.22, f.y);
