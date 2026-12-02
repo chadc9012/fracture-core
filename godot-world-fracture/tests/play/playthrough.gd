@@ -347,16 +347,21 @@ func _play_modes() -> void:
 		step("killbox %s" % id)
 		main._open_killbox()
 		await frames(3)
-		var kb = main.killbox
-		if kb == null:
+		# the Killbox is its own mode now (cd7b01dc): main opens the hub's PvP page, and an arena launched from it starts
+		# the match (arena_view.gd with an arena set); bots, so no room is needed
+		var hub = main.killbox
+		if hub == null:
 			problem("the Killbox did not open")
 			break
-		if kb._picker:
-			kb._picker.queue_free()
-			kb._picker = null
-		kb.arena_id = String(id)
-		kb._start()
+		hub.pvp_bots = true
+		hub._launch_arena(String(id))
 		await frames(10)
+		var kb = hub.view
+		if kb == null or kb.controls == null:
+			problem("the Killbox arena %s did not start" % id)
+			main._close_killbox()
+			await frames(4)
+			continue
 		kb.controls.move = Vector2(0, 1)
 		kb.controls.fire = true
 		await frames(60)
