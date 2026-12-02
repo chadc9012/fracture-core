@@ -18,6 +18,20 @@ signal open_3d(map_id: String, at: Variant, street: bool)
 ## its card: what it is, the recommended power, SET WAYPOINT and LAUNCH / TRAVEL HERE (emitted as `launch`; main.gd
 ## runs it like the Director's LAUNCH). Opened over a view (`in_game`), the map has no LAUNCH or 3D: set the waypoint
 ## and go back — the GPS dial draws the road route and the nav marker shows it on the screen.
+## Dec 1 (owner: "i dont like the menu" — the whole map look, the top bar and the bottom card): the Director's look —
+## a dark, cool map with the places dimmed to dots until you zoom in, spaced capitals, a grid and a vignette; a slim
+## glass header with flat text buttons; activities as Destiny's diamond nodes; and a tap on one slides in Destiny's
+## LAUNCH panel (show_panel: kind, big title, art strip, recommended vs your power, today's modifiers, rewards, one big
+## LAUNCH / TRAVEL HERE, the waypoint and ZOOM HERE as flat buttons under it).
+const INK := Color(0.93, 0.94, 0.96)
+const DIM := Color(0.62, 0.66, 0.72)
+const GOLD := Color(0.96, 0.82, 0.4)
+const GLASS := Color(0.015, 0.02, 0.035, 0.9)
+const Gear := preload("res://scripts/gear/gear_store.gd")
+const Progression := preload("res://scripts/progress/progression.gd")
+var _spaced: FontVariation
+var panel: Control            # the LAUNCH panel (show_panel), or null
+var _panel_box: VBoxContainer
 signal launch(action: String, arg: String)
 var in_game := false
 var acts_on := true
@@ -62,8 +76,8 @@ const SAT_ROOF := {
 }
 
 ## the dark map (GTA's pause map, Destiny's director): the baked map texture toned down to slate, water deep blue
-const DARK_WATER := Color("#0b1a29")
-const DARK_ROAD := { "highway": Color("#c9a24a"), "main": Color("#9aa4ae"), "street": Color("#6f7a85"), "bridge": Color("#9aa4ae"), "boardwalk": Color("#7a5f43"), "skybridge": Color("#8a83a6") }
+const DARK_WATER := Color("#040b13")
+const DARK_ROAD := { "highway": Color(0.78, 0.66, 0.38, 0.55), "main": Color(0.55, 0.66, 0.76, 0.5), "street": Color(0.45, 0.55, 0.64, 0.38), "bridge": Color(0.55, 0.66, 0.76, 0.5), "boardwalk": Color(0.5, 0.42, 0.32, 0.45), "skybridge": Color(0.55, 0.52, 0.7, 0.5) }
 var _dark_mat: ShaderMaterial
 
 var map_id := ""
@@ -102,25 +116,37 @@ const Waypoint := preload("res://scripts/nav/waypoint.gd")
 
 func _ready() -> void:
 	_font = get_theme_default_font()
+	_spaced = FontVariation.new()
+	_spaced.base_font = ThemeDB.fallback_font
+	_spaced.spacing_glyph = 2
 	var col := VBoxContainer.new()
 	col.set_anchors_preset(Control.PRESET_FULL_RECT)
 	col.add_theme_constant_override("separation", 0)
 	add_child(col)
 	# header: back, name, satellite
 	var head := PanelContainer.new()
-	head.add_theme_stylebox_override("panel", Data.box(Data.BG, Data.RULE, 0))
+	var hs := _glass_box(0)
+	hs.border_width_bottom = 1
+	hs.border_color = Color(1, 1, 1, 0.16)
+	hs.content_margin_left = 10
+	hs.content_margin_right = 10
+	hs.content_margin_top = 8
+	hs.content_margin_bottom = 8
+	head.add_theme_stylebox_override("panel", hs)
 	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 10)
+	hb.add_theme_constant_override("separation", 6)
 	head.add_child(hb)
-	var back := Data.button("←")
-	back.custom_minimum_size = Vector2(48, 0)
+	var back := _flat("◂", 22)
+	back.custom_minimum_size = Vector2(44, 44)
 	back.pressed.connect(func(): closed.emit())
 	hb.add_child(back)
 	var t := VBoxContainer.new()
 	t.add_theme_constant_override("separation", 0)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_title = Data.label("", 18)
-	_sub = Data.label("", 11, Data.MUTED)
+	_title = Data.label("", 19, INK)
+	_title.add_theme_font_override("font", _spaced)
+	_sub = Data.label("", 10, DIM)
+	_sub.add_theme_font_override("font", _spaced)
 	_title.clip_text = true
 	_sub.clip_text = true
 	_title.custom_minimum_size.x = 60
@@ -128,24 +154,22 @@ func _ready() -> void:
 	t.add_child(_title)
 	t.add_child(_sub)
 	hb.add_child(t)
-	var rb := Data.button("REGIONS")
+	var rb := _flat("REGIONS")
 	rb.pressed.connect(func(): _regions_box.visible = not _regions_box.visible)
 	hb.add_child(rb)
-	var lb := Data.button("LEGEND")
+	var lb := _flat("LEGEND")
 	lb.pressed.connect(func(): _legend.visible = not _legend.visible)
 	hb.add_child(lb)
-	_sat_btn = Data.button("SAT")
+	_sat_btn = _flat("SAT")
 	_sat_btn.pressed.connect(func(): set_satellite(not sat))
 	hb.add_child(_sat_btn)
-	for b in [rb, lb, _sat_btn]:
-		b.add_theme_font_size_override("font_size", 13)
 	col.add_child(head)
 	# map chips
 	var cs := ScrollContainer.new()
 	cs.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	cs.custom_minimum_size = Vector2(0, 54)
 	var csbg := PanelContainer.new()
-	csbg.add_theme_stylebox_override("panel", Data.box(Data.PANEL, Data.RULE, 0))
+	csbg.add_theme_stylebox_override("panel", _glass_box(0))
 	_chips = HBoxContainer.new()
 	_chips.add_theme_constant_override("separation", 6)
 	cs.add_child(_chips)
@@ -154,8 +178,7 @@ func _ready() -> void:
 	_regions_box = csbg
 	col.add_child(csbg)
 	for mi in Data.map_index:
-		var b := Data.button(mi.name)
-		b.add_theme_font_size_override("font_size", 13)
+		var b := _btn(String(mi.name).to_upper())
 		b.set_meta("id", mi.id)
 		b.pressed.connect(func(): show_map(mi.id); _regions_box.visible = false)
 		_chips.add_child(b)
@@ -186,6 +209,39 @@ func _ready() -> void:
 	_vec.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_vec.draw.connect(_draw_vectors)
 	_area.add_child(_vec)
+	var fx := Control.new()
+	fx.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fx.draw.connect(func():
+		# the Director's grid, faint
+		var gs := 90.0
+		var c := Color(0.55, 0.75, 0.95, 0.045)
+		var x := fmod(fx.size.x * 0.5, gs)
+		while x < fx.size.x:
+			fx.draw_line(Vector2(x, 0), Vector2(x, fx.size.y), c, 1.0)
+			x += gs
+		var y := fmod(fx.size.y * 0.5, gs)
+		while y < fx.size.y:
+			fx.draw_line(Vector2(0, y), Vector2(fx.size.x, y), c, 1.0)
+			y += gs)
+	fx.resized.connect(fx.queue_redraw)
+	_area.add_child(fx)
+	var vig := TextureRect.new()
+	var gt := GradientTexture2D.new()
+	gt.fill = GradientTexture2D.FILL_RADIAL
+	gt.fill_from = Vector2(0.5, 0.5)
+	gt.fill_to = Vector2(1.05, 1.05)
+	var gr := Gradient.new()
+	gr.set_color(0, Color(0, 0, 0, 0.0))
+	gr.set_color(1, Color(0, 0, 0, 0.7))
+	gr.add_point(0.55, Color(0, 0, 0, 0.08))
+	gt.gradient = gr
+	vig.texture = gt
+	vig.stretch_mode = TextureRect.STRETCH_SCALE
+	vig.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	vig.set_anchors_preset(Control.PRESET_FULL_RECT)
+	vig.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_area.add_child(vig)
 	_actv = Control.new()
 	_actv.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_actv.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -193,19 +249,20 @@ func _ready() -> void:
 	_area.add_child(_actv)
 	# the legend (LEGEND): the place groups to show, one toggle each, down the left edge
 	var lp := PanelContainer.new()
-	lp.add_theme_stylebox_override("panel", Data.box(Color(0.03, 0.05, 0.08, 0.92), Data.RULE, 10))
+	lp.add_theme_stylebox_override("panel", _glass_box(1))
 	lp.position = Vector2(8, 8)
 	lp.visible = false
 	var lv := VBoxContainer.new()
 	lv.add_theme_constant_override("separation", 4)
 	lp.add_child(lv)
-	lv.add_child(Data.label("LEGEND", 13, Data.MUTED))
+	var lt := Data.label("LEGEND", 11, DIM)
+	lt.add_theme_font_override("font", _spaced)
+	lv.add_child(lt)
 	_filters = VBoxContainer.new()
 	_filters.add_theme_constant_override("separation", 4)
 	lv.add_child(_filters)
-	var ab := Data.button("ACTIVITIES")
-	ab.add_theme_font_size_override("font_size", 12)
-	ab.custom_minimum_size = Vector2(140, 34)
+	var ab := _btn("ACTIVITIES")
+	ab.custom_minimum_size = Vector2(150, 34)
 	ab.toggle_mode = true
 	ab.button_pressed = true
 	ab.toggled.connect(func(on: bool): acts_on = on; _redraw())
@@ -221,14 +278,15 @@ func _ready() -> void:
 	zb.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
 	zb.position = Vector2(-62, -50)
 	for z in [["+", 1.6], ["−", 0.625]]:
-		var b := Data.button(z[0])
-		b.custom_minimum_size = Vector2(48, 48)
+		var b := _btn(z[0])
+		b.add_theme_font_size_override("font_size", 20)
+		b.custom_minimum_size = Vector2(46, 46)
 		b.pressed.connect(zoom_by.bind(z[1]))
 		zb.add_child(b)
 	_area.add_child(zb)
 	# the place card
 	_card = PanelContainer.new()
-	_card.add_theme_stylebox_override("panel", Data.box(Data.PANEL_2, Data.RULE, 12))
+	_card.add_theme_stylebox_override("panel", _glass_box(1))
 	_card.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	_card.visible = false
 	_area.add_child(_card)
@@ -239,9 +297,9 @@ shader_type canvas_item;
 void fragment() {
 	vec4 c = texture(TEXTURE, UV);
 	float lum = dot(c.rgb, vec3(0.3, 0.59, 0.11));
-	vec3 slate = mix(vec3(0.045, 0.06, 0.075), vec3(0.24, 0.27, 0.30), lum);
+	vec3 slate = mix(vec3(0.03, 0.045, 0.06), vec3(0.15, 0.19, 0.23), lum);
 	bool water = c.b > c.r + 0.12 && c.b > c.g;
-	vec3 o = water ? vec3(0.05, 0.11, 0.17) + c.rgb * 0.06 : mix(slate, c.rgb * 0.38, 0.32);
+	vec3 o = water ? vec3(0.02, 0.05, 0.08) + c.rgb * 0.03 : mix(slate, c.rgb * 0.3, 0.18);
 	COLOR = vec4(o, c.a);
 }
 """
@@ -267,8 +325,8 @@ func show_map(id: String) -> void:
 	m = Data.map(id)
 	if m.is_empty():
 		return
-	_title.text = m.name
-	_sub.text = m.sub
+	_title.text = String(m.name).to_upper()
+	_sub.text = String(m.sub).to_upper()
 	_map_tex = Data.texture("maps/%s.map.pngb" % id, true)
 	_data_tex = Data.texture("maps/%s.data.pngb" % id)
 	var b: Dictionary = m.bounds
@@ -290,9 +348,9 @@ func show_map(id: String) -> void:
 func _sub_line() -> void:
 	var w := Waypoint.get_waypoint()
 	if String(w.get("map", "")) == map_id:
-		_sub.text = "%s · ◆ %s" % [m.sub, String(w.get("name", "")) if String(w.get("name", "")) != "" else "waypoint set"]
+		_sub.text = ("◆ waypoint  ·  %s" % (String(w.get("name", "")) if String(w.get("name", "")) != "" else "set")).to_upper()     # one short line (a phone clipped the long one)
 	else:
-		_sub.text = m.sub
+		_sub.text = String(m.sub).to_upper()
 
 ## open filling the screen (a portrait phone would otherwise show water above and below the square map)
 func _fit() -> void:
@@ -322,9 +380,8 @@ func _build_filters() -> void:
 				any = true
 		if not any:
 			continue
-		var b := Data.button(g.label)
-		b.add_theme_font_size_override("font_size", 12)
-		b.custom_minimum_size = Vector2(140, 34)
+		var b := _btn(String(g.label).to_upper())
+		b.custom_minimum_size = Vector2(150, 34)
 		b.toggle_mode = true
 		b.button_pressed = not _off.has(g.id)
 		b.toggled.connect(_toggle_group.bind(g.id))
@@ -470,19 +527,19 @@ func _draw_vectors() -> void:
 				if style == "dash" or style == "dot":
 					# thin solid lines, never dashes (owner, Nov 29: "remove dotted lines from map")
 					_vec.draw_polyline(pts, casing, clampf(w, 1.2, 4.0) * (0.6 if style == "dot" else 0.8), true)
-				elif not sat or r.color != "":
-					_vec.draw_polyline(pts, Color("#10151a") if not sat and r.color == "" else casing, w + 2.0, true)
+				elif sat and r.color != "":
+					_vec.draw_polyline(pts, casing, w + 2.0, true)     # the dark map has no black casings (the Director's thin lines)
 			elif style != "dash" and style != "dot":
 				var fill: Color = DARK_ROAD.get(r.cls, Color("#6f7a85")) if not sat and r.color == "" else Color(st[0])
 				if r.cls == "runway" and not sat:
-					fill = Color("#3a4148")
+					fill = Color(0.3, 0.36, 0.42, 0.5)
 				if sat:
 					fill = Color("#f2c94c") if r.cls == "highway" else (Color("#b48a5a") if r.cls == "boardwalk" else (Color("#55595e") if r.cls == "runway" else Color("#d9d4c8")))
 					fill.a = 0.85
 				if style == "rail":
 					_vec.draw_polyline(pts, Color(1, 1, 1, 0.75), maxf(1.0, w * 0.35), true)
 				else:
-					_vec.draw_polyline(pts, fill, w if not sat else maxf(1.2, w * 0.7), true)
+					_vec.draw_polyline(pts, fill, maxf(1.0, w * 0.55) if not sat else maxf(1.2, w * 0.7), true)
 	# buildings
 	if k > 0.35:
 		for bd in m.buildings:
@@ -496,10 +553,9 @@ func _draw_vectors() -> void:
 				fill = Color(SAT_ROOF.get(use, SAT_ROOF.office)[0])
 				line = Color(SAT_ROOF.get(use, SAT_ROOF.office)[1])
 			else:
-				var us: Dictionary = Data.styles.use.get(use, Data.styles.use.office)
-				fill = Color("#1b2229").lerp(Color(us.fill), 0.14)
-				line = Color("#33404b").lerp(Color(us.stroke), 0.25)
-			if bd[6] > 0.25 and k > 1.0:
+				fill = Color(0.07, 0.09, 0.115, 0.85)
+				line = Color(0.45, 0.56, 0.66, 0.28)
+			if sat and bd[6] > 0.25 and k > 1.0:
 				var sh := PackedVector2Array()
 				for p in pts:
 					sh.append(p + Vector2(1, 1) * float(bd[6]) * 2.2 * k)
@@ -522,6 +578,8 @@ func _draw_vectors() -> void:
 		var s := w2s(p.x, p.z)
 		if not view.has_point(s):
 			continue
+		if acts_on and _under_act(s):
+			continue     # the activity's node stands for the place (its own name was drawn over the node)
 		var merged := false
 		for bl in blips:
 			if (bl.s as Vector2).distance_to(s) < 22.0:
@@ -534,6 +592,14 @@ func _draw_vectors() -> void:
 		var p: Dictionary = bl.p
 		var s: Vector2 = bl.s
 		var col := Color(Data.styles.poi.get(p.cat, {"color": "#5f6368"}).color).lightened(0.15)
+		if zoom < 2.2 and not (_picked is Dictionary and _picked.get("id", "") == p.id):
+			# far out: a dim dot, the name only for the land's main places (the activities are the map's point)
+			_vec.draw_circle(s, 3.5, Color(0, 0, 0, 0.7))
+			_vec.draw_circle(s, 2.5, Color(col.r, col.g, col.b, 0.75))
+			placed.append(Rect2(s - Vector2(4, 4), Vector2(8, 8)))
+			if int(p.rank) <= 1:
+				labels.append({"text": String(p.name).to_upper(), "pos": s + Vector2(7, 4), "rank": p.rank, "color": DIM, "size": 10, "left": true})
+			continue
 		var r := 12.0 if _picked is Dictionary and _picked.get("id", "") == p.id else 10.0
 		_vec.draw_circle(s, r + 2.0, Color(0, 0, 0, 0.75))
 		_vec.draw_circle(s, r, Color("#0e141a"))
@@ -545,20 +611,23 @@ func _draw_vectors() -> void:
 			_vec.draw_circle(s + Vector2(r * 0.8, -r * 0.8), 7.0, col)
 			_vec.draw_string(_font, s + Vector2(r * 0.8 - 3.5, -r * 0.8 + 4), str(bl.n), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#0e141a"))
 		placed.append(Rect2(s - Vector2(r, r), Vector2(r, r) * 2))
-		labels.append({"text": p.name if int(bl.n) == 1 else "%s +%d" % [p.name, int(bl.n) - 1], "pos": s + Vector2(r + 4, 4), "rank": p.rank, "color": Color(0.92, 0.94, 0.96), "size": 13, "left": true})
+		labels.append({"text": (p.name if int(bl.n) == 1 else "%s +%d" % [p.name, int(bl.n) - 1]).to_upper(), "pos": s + Vector2(r + 4, 4), "rank": p.rank, "color": INK, "size": 11, "left": true})
 	for a in m.areas:
 		if a.rank > max_rank:
 			continue
 		var st: Array = AREA.get(a.kind, ["#3c4043", 12])
-		var txt: String = a.name.to_upper() if a.kind == "district" else a.name
-		labels.append({"text": txt, "pos": w2s(a.x, a.z), "rank": a.rank - 0.5, "color": Color(st[0]), "size": st[1], "left": false})
+		var txt: String = String(a.name).to_upper()
+		labels.append({"text": txt, "pos": w2s(a.x, a.z), "rank": a.rank - 0.5, "color": Color(0.5, 0.58, 0.66, 0.75), "size": mini(int(st[1]), 13), "left": false})
 	labels.sort_custom(func(x, y): return x.rank < y.rank)
+	var ar: Array = _act_rects() if acts_on else []
 	for l in labels:
-		var sz := _font.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.size)
+		var sz := _spaced.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.size)
 		var origin: Vector2 = l.pos if l.left else l.pos - Vector2(sz.x / 2.0, -sz.y / 4.0)
 		var rect := Rect2(origin - Vector2(0, sz.y * 0.8), sz).grow(2)
 		if not Rect2(Vector2.ZERO, _area.size).encloses(rect):
 			continue
+		if ar.any(func(q): return q.intersects(rect)):
+			continue     # the activities' names come first
 		var clash := false
 		for q in placed:
 			if q.intersects(rect):
@@ -567,10 +636,10 @@ func _draw_vectors() -> void:
 		if clash:
 			continue
 		placed.append(rect)
-		var fill: Color = Color.WHITE if sat or l.left else Color(0.62, 0.68, 0.74)
-		var outline := Color("#0a0e12")
-		_vec.draw_string_outline(_font, origin, l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.size, 4, outline)
-		_vec.draw_string(_font, origin, l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.size, fill)
+		var fill: Color = Color.WHITE if sat else l.color
+		var outline := Color(0.01, 0.015, 0.025, 0.9)
+		_vec.draw_string_outline(_spaced, origin, l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.size, 4, outline)
+		_vec.draw_string(_spaced, origin, l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.size, fill)
 	_draw_nav(k)
 	# scale bar
 	var target := 90.0 / k
@@ -579,7 +648,7 @@ func _draw_vectors() -> void:
 		if v <= target:
 			step = v
 	var y := _area.size.y - 16.0
-	_vec.draw_rect(Rect2(10, y - 18, step * k + 16, 24), Color(0.03, 0.05, 0.08, 0.8))
+	_vec.draw_rect(Rect2(10, y - 18, step * k + 16, 24), GLASS)
 	_vec.draw_line(Vector2(18, y), Vector2(18 + step * k, y), Color(0.8, 0.85, 0.9), 2.0)
 	_vec.draw_string(_font, Vector2(18, y - 4), ("%d km" % int(step / 1000)) if step >= 1000 else ("%d m" % int(step)), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.8, 0.85, 0.9))
 
@@ -691,10 +760,13 @@ func _pick(pos: Vector2) -> void:
 				ad = d
 				best = a
 		if best != null:
-			_picked = best
-			_show_card()
-			_redraw()
+			_picked = null
+			_card.visible = false
+			show_panel(best)
 			return
+	if panel:
+		close_panel()      # a tap on the map closes the panel first
+		return
 	var max_rank := 1 if zoom < 1.6 else (2 if zoom < 3.2 else 3)
 	for p in m.pois:
 		if _hidden_cat(p.cat) or p.rank > max_rank:
@@ -736,12 +808,16 @@ func _show_card() -> void:
 	if act:
 		_act_card(v)
 	elif _picked is Dictionary and bool(_picked.get("spot", false)):
-		v.add_child(Data.label("Marked spot", 18))
+		var mt := Data.label("MARKED SPOT", 18, INK)
+		mt.add_theme_font_override("font", _spaced)
+		v.add_child(mt)
 		v.add_child(Data.label("%s · %d, %d" % [m.name, int(_picked.x), int(_picked.z)], 12, Data.MUTED))
 	elif _picked is Dictionary:
 		var p: Dictionary = _picked
 		var style: Dictionary = Data.styles.poi.get(p.cat, {"color": "#9dbed2", "label": p.cat})
-		v.add_child(Data.label(p.name, 18))
+		var pt := Data.label(String(p.name).to_upper(), 18, INK)
+		pt.add_theme_font_override("font", _spaced)
+		v.add_child(pt)
 		v.add_child(Data.label("%s · %s" % [style.label, m.name], 12, Color(style.color).lightened(0.35)))
 		if p.blurb != "":
 			var bl := Data.label(p.blurb, 12, Data.MUTED)
@@ -768,14 +844,14 @@ func _show_card() -> void:
 			"strike": go_txt = "LAUNCH STRIKE"
 			"story": go_txt = "LAUNCH"
 		if go_txt != "" and not in_game:
-			var gb := Data.button(go_txt, true)
+			var gb := _btn(go_txt)
 			gb.add_theme_color_override("font_color", (ACT_KINDS[String(_picked.act)].color as Color).lightened(0.2))
 			var pa: Dictionary = _picked
 			gb.pressed.connect(func(): launch.emit(String(pa.action), String(pa.arg)))
 			row.add_child(gb)
 	var w := Waypoint.get_waypoint()
 	var here_w: bool = String(w.get("map", "")) == map_id and Vector2(float(w.x), float(w.z)).distance_to(at) < 1.0
-	var wb := Data.button("◆ CLEAR WAYPOINT" if here_w else "◆ SET WAYPOINT", true)
+	var wb := _btn("◆ CLEAR WAYPOINT" if here_w else "◆ SET WAYPOINT")
 	wb.add_theme_color_override("font_color", WP_COL.lightened(0.3))
 	wb.pressed.connect(func():
 		if here_w:
@@ -787,17 +863,17 @@ func _show_card() -> void:
 		_show_card()
 		_redraw())
 	row.add_child(wb)
-	var zh := Data.button("ZOOM HERE", true)
+	var zh := _btn("ZOOM HERE")
 	zh.pressed.connect(func(): cx = at.x; cz = at.y; zoom = maxf(zoom, 4.0); _clamp(); _redraw())
 	row.add_child(zh)
 	if not in_game and not act:
-		var v3 := Data.button("3D", true)
+		var v3 := _btn("3D")
 		v3.pressed.connect(func(): open_3d.emit(map_id, at, false))
 		row.add_child(v3)
-		var sv := Data.button("STREET VIEW", true)
+		var sv := _btn("STREET VIEW")
 		sv.pressed.connect(func(): open_3d.emit(map_id, at, true))
 		row.add_child(sv)
-	var cl := Data.button("CLOSE")
+	var cl := _btn("CLOSE")
 	cl.pressed.connect(func(): _picked = null; _show_card(); _redraw())
 	row.add_child(cl)
 	v.add_child(row)
@@ -896,29 +972,38 @@ func _draw_acts() -> void:
 			continue
 		var kd: Dictionary = ACT_KINDS[String(a.act)]
 		var col: Color = kd.color
-		var r := 15.0 if _picked is Dictionary and _picked == a else 13.0
+		var r := 12.0
 		if String(a.act) == "event":
 			live = true
 			var pulse := fmod(t, 1.4) / 1.4
 			_actv.draw_arc(s, r + 4.0 + pulse * 16.0, 0, TAU, 32, Color(col.r, col.g, col.b, 0.8 * (1.0 - pulse)), 2.0, true)
-		var outer := PackedVector2Array()
-		var inner := PackedVector2Array()
-		for i in 6:
-			var ang := TAU * i / 6.0 + PI / 6.0
-			outer.append(s + Vector2(cos(ang), sin(ang)) * (r + 2.5))
-			inner.append(s + Vector2(cos(ang), sin(ang)) * r)
-		_actv.draw_colored_polygon(outer, Color(0, 0, 0, 0.85))
-		_actv.draw_colored_polygon(inner, Color("#0b1118"))
-		inner.append(inner[0])
-		_actv.draw_polyline(inner, col, 2.0, true)
+		var sel: bool = panel != null and panel.get_meta("act", {}) == a
+		var dq := func(rr: float) -> PackedVector2Array:
+			return PackedVector2Array([s + Vector2(0, -rr), s + Vector2(rr, 0), s + Vector2(0, rr), s + Vector2(-rr, 0)])
+		_actv.draw_colored_polygon(dq.call(r + 5.0), Color(0, 0, 0, 0.6))
+		_actv.draw_colored_polygon(dq.call(r + 2.0), Color(0.02, 0.03, 0.045, 0.95))
+		var ring: PackedVector2Array = dq.call(r + 2.0)
+		ring.append(ring[0])
+		_actv.draw_polyline(ring, col, 2.0, true)
+		var core: PackedVector2Array = dq.call(r * 0.55)
+		_actv.draw_colored_polygon(core, Color(col.r, col.g, col.b, 0.22))
 		var g: String = kd.glyph
-		var gs := _font.get_string_size(g, HORIZONTAL_ALIGNMENT_LEFT, -1, 14)
-		_actv.draw_string(_font, s + Vector2(-gs.x / 2.0, 5), g, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, col)
-		var nm := String(a.name)
-		var ns := _font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 11)
-		var np := s + Vector2(-ns.x / 2.0, r + 15.0)
-		_actv.draw_string_outline(_font, np, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 4, Color("#05080b"))
-		_actv.draw_string(_font, np, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, col.lightened(0.25))
+		var gs := _font.get_string_size(g, HORIZONTAL_ALIGNMENT_LEFT, -1, 13)
+		_actv.draw_string(_font, s + Vector2(-gs.x / 2.0, 5), g, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, col.lightened(0.2))
+		if sel:
+			# picked: Destiny's corner brackets round it
+			var q := r + 10.0
+			for sx in [-1.0, 1.0]:
+				for sy in [-1.0, 1.0]:
+					var cpt := s + Vector2(sx, sy) * q
+					_actv.draw_line(cpt, cpt - Vector2(sx * 7.0, 0), Color.WHITE, 2.0)
+					_actv.draw_line(cpt, cpt - Vector2(0, sy * 7.0), Color.WHITE, 2.0)
+		var nm := String(a.name).to_upper()
+		var ns := _spaced.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 10)
+		var np := s + Vector2(-ns.x / 2.0, r + 20.0)
+		np.x = clampf(np.x, 6.0, _actv.size.x - ns.x - 6.0)     # never off the map's edge
+		_actv.draw_string_outline(_spaced, np, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 5, Color(0.01, 0.015, 0.025, 0.95))
+		_actv.draw_string(_spaced, np, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, INK if sel else col.lightened(0.3))
 	_live = live
 
 func _process(_dt: float) -> void:
@@ -937,3 +1022,241 @@ func _act_card(v: VBoxContainer) -> void:
 	v.add_child(d)
 	if int(a.power) > 0:
 		v.add_child(Data.label("RECOMMENDED POWER  ◆ %d" % int(a.power), 12, Data.GOLD))
+
+
+# ---------------- the Director's look ----------------
+
+func _glass_box(border_w := 1) -> StyleBoxFlat:
+	var b := StyleBoxFlat.new()
+	b.bg_color = GLASS
+	b.border_color = Color(1, 1, 1, 0.16)
+	b.set_border_width_all(border_w)
+	b.set_content_margin_all(12)
+	return b
+
+## a flat text button in spaced capitals (the header)
+func _flat(t: String, sz := 12) -> Button:
+	var b := Button.new()
+	b.text = t
+	b.flat = true
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_font_override("font", _spaced)
+	b.add_theme_font_size_override("font_size", sz)
+	b.add_theme_color_override("font_color", DIM)
+	b.add_theme_color_override("font_hover_color", INK)
+	b.add_theme_color_override("font_pressed_color", GOLD)
+	var u := StyleBoxFlat.new()
+	u.bg_color = Color(0, 0, 0, 0)
+	u.border_color = Color(1, 1, 1, 0.8)
+	u.border_width_bottom = 2
+	u.set_content_margin_all(8)
+	b.add_theme_stylebox_override("hover", u)
+	var n := StyleBoxEmpty.new()
+	n.set_content_margin_all(8)
+	b.add_theme_stylebox_override("normal", n)
+	b.add_theme_stylebox_override("pressed", u)
+	return b
+
+## a boxed button in the Director's style: dark glass, a thin edge, spaced capitals (`col` tints a primary one)
+func _btn(t: String, col := Color(0, 0, 0, 0)) -> Button:
+	var b := Button.new()
+	b.text = t
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(0, 40)
+	b.add_theme_font_override("font", _spaced)
+	b.add_theme_font_size_override("font_size", 12)
+	var tint := col.a > 0.0
+	b.add_theme_color_override("font_color", col.lightened(0.25) if tint else INK)
+	for st in [["normal", 0.0], ["hover", 1.0], ["pressed", 1.0], ["focus", 0.0]]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(col.r, col.g, col.b, 0.18 + 0.12 * float(st[1])) if tint else Color(1, 1, 1, 0.04 + 0.08 * float(st[1]))
+		sb.border_color = Color(col.r, col.g, col.b, 0.85) if tint else Color(1, 1, 1, 0.18 + 0.6 * float(st[1]))
+		sb.set_border_width_all(1)
+		sb.content_margin_left = 14
+		sb.content_margin_right = 14
+		sb.content_margin_top = 8
+		sb.content_margin_bottom = 8
+		b.add_theme_stylebox_override(String(st[0]), sb)
+	return b
+
+func _lbl(t: String, sz: int, c: Color, spaced := true) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.add_theme_font_size_override("font_size", sz)
+	l.add_theme_color_override("font_color", c)
+	if spaced:
+		l.add_theme_font_override("font", _spaced)
+	return l
+
+## Destiny's LAUNCH panel for an activity: sideways it stands down the right of the map, upright it rises over the
+## bottom of it; the map stays live round it (a tap on the map closes it)
+func show_panel(a: Dictionary) -> void:
+	if panel:
+		panel.queue_free()
+	var kd: Dictionary = ACT_KINDS[String(a.act)]
+	var col: Color = kd.color
+	var vw := size if size.x > 0.0 else get_viewport_rect().size
+	var upright := vw.x < 760.0
+	var p := PanelContainer.new()
+	var sb := _glass_box(0)
+	sb.bg_color = Color(0.01, 0.014, 0.024, 0.96)
+	sb.border_color = Color(col.r, col.g, col.b, 0.9)
+	if upright:
+		sb.border_width_top = 3
+	else:
+		sb.border_width_left = 3
+	sb.content_margin_left = 22
+	sb.content_margin_right = 22
+	sb.content_margin_top = 18
+	sb.content_margin_bottom = 18
+	p.add_theme_stylebox_override("panel", sb)
+	p.set_meta("act", a)
+	var w := vw.x if upright else minf(520.0, vw.x * 0.36)
+	p.custom_minimum_size = Vector2(w, 0)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	box.custom_minimum_size.x = w - 44.0
+	p.add_child(box)
+	_panel_box = box
+	# the kind, and the close
+	var top := HBoxContainer.new()
+	var kl := _lbl(String(kd.label), 11, col)
+	kl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(kl)
+	var x := _flat("✕", 16)
+	x.pressed.connect(close_panel)
+	top.add_child(x)
+	box.add_child(top)
+	var tl := _lbl(String(a.name).to_upper(), 26 if not upright else 22, INK)
+	tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tl.custom_minimum_size.x = w - 44.0
+	box.add_child(tl)
+	box.add_child(_lbl(String(m.get("name", map_id)).to_upper() + ("  ·  " + String(m.get("sub", "")).to_upper() if String(m.get("sub", "")) != "" else ""), 10, DIM))
+	# the art strip: the kind's colour, slanted bands and its glyph, Destiny's key-art band
+	var art := Control.new()
+	art.custom_minimum_size = Vector2(w - 44.0, 96 if upright else 132)
+	art.draw.connect(func():
+		var sz := art.size
+		art.draw_rect(Rect2(Vector2.ZERO, sz), Color(col.r * 0.16, col.g * 0.16, col.b * 0.2, 1.0))
+		for i in 14:
+			var x0 := -sz.y + i * 46.0
+			art.draw_colored_polygon(PackedVector2Array([Vector2(x0, sz.y), Vector2(x0 + 18.0, sz.y), Vector2(x0 + 18.0 + sz.y, 0), Vector2(x0 + sz.y, 0)]),
+				Color(col.r, col.g, col.b, 0.05 + 0.04 * float(i % 3)))
+		art.draw_rect(Rect2(0, sz.y - 3, sz.x, 3), Color(col.r, col.g, col.b, 0.8))
+		var gl := String(kd.glyph)
+		var gsz := 64 if sz.y > 110 else 48
+		var gw := _font.get_string_size(gl, HORIZONTAL_ALIGNMENT_LEFT, -1, gsz).x
+		art.draw_string(_font, Vector2(sz.x - gw - 26.0, sz.y * 0.5 + gsz * 0.36), gl, HORIZONTAL_ALIGNMENT_LEFT, -1, gsz, Color(col.r, col.g, col.b, 0.55))
+		art.draw_string(_spaced, Vector2(18, sz.y - 18), String(kd.label), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1, 1, 1, 0.7)))
+	box.add_child(art)
+	var d := _lbl(String(a.desc), 14, Color(0.85, 0.87, 0.9), false)
+	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	d.custom_minimum_size.x = w - 44.0
+	box.add_child(d)
+	var rule := ColorRect.new()
+	rule.color = Color(1, 1, 1, 0.18)
+	rule.custom_minimum_size = Vector2(0, 1)
+	box.add_child(rule)
+	var act := String(a.act)
+	if int(a.power) > 0:
+		var gear := Gear.load_save()
+		var prof := Gear.profile_load()
+		var mine := int(Gear.operator_power(gear, int(prof.get("level", Progression.level_for(int(prof.get("xp", 0)))))))
+		var pl := _lbl("RECOMMENDED  ◆ %d        YOUR POWER  ◆ %d" % [int(a.power), mine], 12, GOLD if mine >= int(a.power) else Color(1.0, 0.5, 0.4))
+		box.add_child(pl)
+	if act in ["patrol", "strike", "story"]:
+		var Director = load("res://scripts/front/director.gd")
+		var Ops = load("res://scripts/mission/ops.gd")
+		var mods: Array = Director.today_modifiers()
+		var ml := _lbl("MODIFIERS  ·  " + "  ·  ".join(mods.map(func(k): return String(Ops.MODIFIERS[k].name).to_upper())), 11, DIM)
+		ml.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		ml.custom_minimum_size.x = w - 44.0
+		box.add_child(ml)
+		box.add_child(_lbl("REWARDS  ·  LEGENDARY ENGRAMS  ·  EXOTIC CHANCE", 11, Color(0.72, 0.5, 1.0)))
+	# the one big button, then the waypoint and ZOOM HERE as flat ones
+	var here := Vector2(float(a.x), float(a.z))
+	var w0 := Waypoint.get_waypoint()
+	var wp_here: bool = String(w0.get("map", "")) == map_id and Vector2(float(w0.get("x", 0)), float(w0.get("z", 0))).distance_to(here) < 1.0
+	var go_txt := ""
+	if not in_game:
+		match act:
+			"landing": go_txt = "TRAVEL HERE"
+			"patrol", "strike", "story": go_txt = "LAUNCH"
+	var wp_btn := _btn("◆ CLEAR WAYPOINT" if wp_here else "◆ SET WAYPOINT", WP_COL if go_txt == "" else Color(0, 0, 0, 0))
+	wp_btn.pressed.connect(func():
+		if wp_here:
+			Waypoint.clear_waypoint()
+		else:
+			Waypoint.set_waypoint(map_id, here.x, here.y, String(a.name))
+		_route_key = ""
+		_sub_line()
+		_redraw()
+		show_panel(a))
+	if go_txt != "":
+		var go := _btn(go_txt, col)
+		go.custom_minimum_size = Vector2(0, 58)
+		go.add_theme_font_size_override("font_size", 20)
+		go.pressed.connect(func(): launch.emit(String(a.action), String(a.arg)))
+		box.add_child(go)
+	else:
+		wp_btn.custom_minimum_size = Vector2(0, 54)
+		wp_btn.add_theme_font_size_override("font_size", 16)
+		box.add_child(wp_btn)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	if go_txt != "":
+		wp_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(wp_btn)
+	var zh := _btn("ZOOM HERE")
+	zh.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	zh.pressed.connect(func(): cx = here.x; cz = here.y; zoom = maxf(zoom, 4.0); _clamp(); _redraw())
+	row.add_child(zh)
+	box.add_child(row)
+	add_child(p)
+	panel = p
+	_place_panel()
+	_place_panel.call_deferred()
+	# slide in
+	var to := p.position
+	p.position += Vector2(0, 60) if upright else Vector2(60, 0)
+	p.modulate.a = 0.0
+	var tw := p.create_tween().set_parallel()
+	tw.tween_property(p, "position", to, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(p, "modulate:a", 1.0, 0.15)
+	_redraw()
+
+func _place_panel() -> void:
+	if panel == null or not is_instance_valid(panel):
+		return
+	var vw := size if size.x > 0.0 else get_viewport_rect().size
+	panel.reset_size()
+	var top := _area.global_position.y - global_position.y if _area else 60.0
+	if vw.x < 760.0:
+		panel.size.x = vw.x
+		panel.position = Vector2(0, vw.y - panel.size.y)
+	else:
+		panel.size.y = vw.y - top
+		panel.position = Vector2(vw.x - panel.size.x, top)
+
+func close_panel() -> void:
+	if panel and is_instance_valid(panel):
+		panel.queue_free()
+	panel = null
+	_redraw()
+
+## a screen point under an activity's node (its place's own dot and name are left off)
+func _under_act(sp: Vector2) -> bool:
+	for a in _acts:
+		if w2s(float(a.x), float(a.z)).distance_to(sp) < 26.0:
+			return true
+	return false
+
+## the activities' nodes and names on the screen (the map's own labels keep off them)
+func _act_rects() -> Array:
+	var out: Array = []
+	for a in _acts:
+		var sp := w2s(float(a.x), float(a.z))
+		var nw := _spaced.get_string_size(String(a.name).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+		out.append(Rect2(sp - Vector2(16, 16), Vector2(32, 32)))
+		out.append(Rect2(sp + Vector2(-nw * 0.5 - 4.0, 20.0), Vector2(nw + 8.0, 16.0)))
+	return out

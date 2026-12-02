@@ -19,9 +19,9 @@ func _ready() -> void:
 	var strike: Array = m._acts.filter(func(a): return a.act == "strike")
 	if strike.size():
 		Waypoint.set_waypoint(id, float(strike[0].x), float(strike[0].z), String(strike[0].name))
-		m._picked = strike[0]
 		m._route_key = ""
-		m._show_card()
+		if OS.get_environment("PANEL") != "0":
+			m.show_panel(strike[0])     # Destiny's LAUNCH panel
 		m._redraw()
 	for i in 20:
 		await get_tree().process_frame
