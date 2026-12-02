@@ -6,6 +6,7 @@ extends RefCounted
 ## ENTER at its spots. All names are original. The street's doors: street_slice.gd DOORS ("interior" doors open here).
 
 const Venues := preload("res://scripts/city/venue_interiors.gd")
+const Shops := preload("res://scripts/city/shop_interiors.gd")
 
 const DOORS := {
 	"hospital": "MERIDIAN GENERAL HOSPITAL",
@@ -27,6 +28,11 @@ const VENUES := {
 	"theatre": "GRAND TIDAL THEATRE",
 	"palace": "THE ROYAL PALACE",
 	"arcade": "REEF ARCADE",
+	"bazaar": "SUNKEN MARKET",
+	"conservatory": "CORAL GARDEN CONSERVATORY",
+	"lab": "RESEARCH RING · LAB",
+	"farm": "AQUA FARMS HALL",
+	"harbour": "THALASSIA PORT TERMINAL",
 }
 ## the club's name by city
 const CLUB := { "nexus": "PULSE", "neon": "SYNTHESIS", "coast": "TIDE" }
@@ -58,6 +64,7 @@ static func build(v) -> void:
 		"theatre": Venues.theatre(v)
 		"palace": Venues.palace(v)
 		"arcade": Venues.arcade(v)
+		"bazaar", "conservatory", "lab", "farm", "harbour": Shops.build(v)
 		_: _hospital(v)
 
 ## leaving: anything the room started (the club's music) stops
@@ -67,6 +74,8 @@ static func left(v) -> void:
 
 static func use(v, id: String) -> void:
 	if String(v.kind) in ["cinema", "theatre", "palace", "arcade"] and Venues.use(v, id):
+		return
+	if Shops.is_shop(String(v.kind)) and Shops.use(v, id):
 		return
 	match id:
 		"checkup":

@@ -89,6 +89,7 @@ func build(root: Node3D, spots: Dictionary, centre: Vector2, radius: float, deck
 		_mall(spots["th-arcadia"], centre)
 	if spots.has("th-royal-palace"):
 		_palace(spots["th-royal-palace"], centre)
+	_shops(spots, centre)
 	_flush()
 
 # ---------------------------------------------------------------- helpers
@@ -498,6 +499,36 @@ func _mall(c: Vector2, centre: Vector2) -> void:
 			best = c + dir * 19.0
 	doors.append({"kind": "mall", "label": "ARCADIA MALL", "pos": best, "r": 7.5})
 	counts["mall"] = 1
+
+# ---------------------------------------------------------------- the working districts' entrances (shop_interiors.gd)
+const SHOP_AT := {"th-market": ["bazaar", "SUNKEN MARKET", "#ffcf5a"], "th-garden": ["conservatory", "CORAL GARDEN", "#7dff9a"],
+	"th-research": ["lab", "RESEARCH RING LAB", "#6fe8ff"], "th-aqua-farms": ["farm", "AQUA FARMS", "#8dff6a"],
+	"th-port": ["harbour", "PORT TERMINAL", "#ffb85a"]}
+
+## a gatehouse in front of each district, facing the plaza: a lit lintel, a canopy, a sign and the way in
+func _shops(spots: Dictionary, centre: Vector2) -> void:
+	var n := 0
+	for id in SHOP_AT:
+		if not spots.has(id):
+			continue
+		var e: Array = SHOP_AT[id]
+		var col := Color(String(e[2]))
+		var p: Vector2 = spots[id]
+		var toward := (centre - p).normalized()
+		var c := p + toward * 8.0
+		var yaw := atan2(toward.x, toward.y)
+		var wall := _mat("shop_wall", Color("#7f93a3"), 0.0, 0.3, 0.5)
+		_put(_box(9.0, 4.6, 5.0), _at(c, 2.3, yaw), wall)
+		_put(_box(9.4, 0.3, 5.4), _at(c, 4.7, yaw), _mat("shop_roof", Color("#42525f"), 0.0, 0.4, 0.5))
+		var front := c + toward * 2.6
+		_put(_box(3.0, 3.0, 0.2), _at(front, 1.5, yaw), _mat("shop_door", Color("#161e26"), 0.0, 0.1, 0.6))
+		_put(_box(4.0, 0.25, 0.3), _at(front + toward * 0.1, 3.2, yaw), _mat("shop_lintel_" + String(e[0]), col, 2.0))
+		_put(_box(10.0, 0.4, 2.4), _at(front + toward * 1.2, 3.9, yaw), _mat("shop_canopy_" + String(e[0]), col, 0.8, 0.2, 0.5))
+		_label(String(e[1]), Vector3(front.x, _y + 5.6, front.y) + Vector3(toward.x, 0, toward.y) * 0.4, toward, col.lightened(0.3), 0.02, 72)
+		_light(Vector3(front.x, _y + 3.0, front.y) + Vector3(toward.x, 0, toward.y) * 2.0, col, 1.4, 10.0)
+		doors.append({"kind": e[0], "label": String(e[1]), "pos": front + toward * 3.0, "r": 6.0})
+		n += 1
+	counts["shops"] = n
 
 # ---------------------------------------------------------------- the Royal Palace: gate, steps, pools, wings, banners
 func _palace(c: Vector2, centre: Vector2) -> void:
