@@ -25,11 +25,11 @@ func _init() -> void:
 	check("blast: full at the centre, half at the edge, none past it", is_equal_approx(Grenades.blast_damage(bre, 0.0), 6.0) and Grenades.blast_damage(bre, 6.0) == 0.0 and absf(Grenades.blast_damage(bre, 3.0) - 4.5) < 1e-4)
 	check("zone radius: burn / pull use reach, the rest radius", Grenades.zone_radius(Grenades.GRENADES.thermite) == 4.5 and Grenades.zone_radius(Grenades.GRENADES.singularity) == 8.0 and Grenades.zone_radius(Grenades.GRENADES.shroud) == 6.5)
 	var all := []
-	for f in ["goliath", "nyx", "cipher"]:
+	for f in ["goliath", "nyx", "cipher", "frost"]:
 		for k in Grenades.kinds_for(f):
 			all.append(k)
 			check("%s belongs to %s" % [k, f], Grenades.GRENADES[k].frame == f)
-	check("nine grenades, three per frame, none shared", all.size() == 9 and Grenades.GRENADES.size() == 9)
+	check("twelve grenades, three per family (the frames' and the Frost light's), none shared", all.size() == 12 and Grenades.GRENADES.size() == 12)
 	check("cycle wraps", Grenades.next_kind("nyx", "tracer") == "shroud" and Grenades.next_kind("cipher", "singularity") == "arc-chain")
 	var pouch := Grenades.new_pouch("breacher")
 	pouch.charges = 1

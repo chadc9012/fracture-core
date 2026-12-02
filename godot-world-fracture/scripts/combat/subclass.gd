@@ -1,9 +1,9 @@
 extends RefCounted
-## Destiny's subclasses (owner, Dec 1: "make more like destiny" → Subclass screen). Any operator can run any of the three
+## Destiny's subclasses (owner, Dec 1: "make more like destiny" → Subclass screen). Any operator can run any of the four
 ## lights; each sets the SUPER, the powered MELEE and the GRENADE family (grenades.gd FRAME_GRENADES, by the subclass's
 ## frame), and the CLASS ABILITY is picked from all three (it isn't tied to a light, like Destiny's barricade / dodge /
 ## rift). The pick is saved in user://subclass.json by the operator's class; with nothing saved a class runs its own light
-## (goliath Solar, nyx Void, cipher Arc — the old fixed kits). abilities.gd builds its kit from `kit_ids`:
+## (goliath Solar, nyx Void, cipher Arc — the old fixed kits); FROST (owner, Dec 1: "add another light") belongs to no frame and is open to all. abilities.gd builds its kit from `kit_ids`:
 ## [class ability, melee, super]; the grenade pick is grenades.gd's own saved choice for the subclass's frame. The menu is
 ## character_menu.gd's SUBCLASS sheet.
 
@@ -16,8 +16,10 @@ const SUBCLASSES := {
 		"text": "Light as emptiness: vanish, then strike from nowhere." },
 	"arc": { "name": "ARC", "color": Color(0.42, 0.88, 1.0), "frame": "cipher", "super": "resonance", "melee": "arc_surge",
 		"text": "Light as lightning: chain it through a crowd and stun them." },
+	"frost": { "name": "FROST", "color": Color(0.45, 0.58, 1.0), "frame": "frost", "super": "glacial_tempest", "melee": "frost_shard",
+		"text": "Light as ice: freeze them where they stand, then shatter them." },
 }
-const ORDER := ["solar", "void", "arc"]
+const ORDER := ["solar", "void", "arc", "frost"]
 const CLASS_ABILITIES := ["bulwark", "shadow_step", "gravity_well"]
 const FOR_CLASS := { "goliath": "solar", "nyx": "void", "cipher": "arc" }
 const CLASS_DEFAULT := { "goliath": "bulwark", "nyx": "shadow_step", "cipher": "gravity_well" }
@@ -32,6 +34,8 @@ const TEXT := {
 	"juggernaut": "12 s: 70% less damage taken, melee ×2, shield refilled.",
 	"blade_dance": "Six dashes through the nearest foes, untouchable throughout.",
 	"resonance": "Charge, then a 10 m blast that knocks everything down.",
+	"frost_shard": "Three shards seek the nearest foes in front and freeze them for 2.5 s.",
+	"glacial_tempest": "A 9 m ring of ice: everything inside frozen for 4 s, then shattered.",
 }
 
 static func _read() -> Dictionary:
@@ -101,6 +105,9 @@ const ASPECTS := {
 	"unseen": { "light": "void", "name": "Unseen Hunger", "slots": 2, "text": "The dodge comes back 25% sooner; you run 6% faster.", "fx": { "dodge_cool": 0.75, "speed": 1.06 } },
 	"overcharge": { "light": "arc", "name": "Overcharge", "slots": 2, "text": "Resonance Blast: 40% wider and 25% harder.", "fx": { "super_radius": 1.4, "super_dmg": 1.25 } },
 	"forked": { "light": "arc", "name": "Forked Current", "slots": 1, "text": "Arc Surge chains through three more foes.", "fx": { "melee_count": 3 } },
+	"shatterpoint": { "light": "frost", "name": "Shatterpoint", "slots": 2, "text": "Glacial Tempest: 25% wider and 30% harder.", "fx": { "super_radius": 1.25, "super_dmg": 1.3 } },
+	"rimefang": { "light": "frost", "name": "Rimefang", "slots": 1, "text": "Frost Shard: two more shards, back 15% sooner.", "fx": { "melee_count": 2, "melee_cool": 0.85 } },
+	"cold_blood": { "light": "frost", "name": "Cold Blood", "slots": 2, "text": "You take 10% less damage; grenades recharge 15% faster.", "fx": { "taken": 0.9, "grenade_rate": 1.15 } },
 	"livewire": { "light": "arc", "name": "Livewire", "slots": 2, "text": "The super charges 15% faster; melee hits 15% harder.", "fx": { "super": 1.15, "melee": 1.15 } },
 }
 const FRAGMENTS := {
@@ -121,6 +128,12 @@ const FRAGMENTS := {
 	"spark_focus": { "light": "arc", "name": "Spark of Focus", "text": "The super charges 10% faster.", "fx": { "super": 1.1 }, "stat": { "strength": -10 } },
 	"spark_recharge": { "light": "arc", "name": "Spark of Recharge", "text": "The shield starts back 15% sooner.", "fx": { "shield_delay": 0.85 }, "stat": {} },
 	"spark_magnitude": { "light": "arc", "name": "Spark of Magnitude", "text": "+10 Recovery.", "fx": {}, "stat": { "recovery": 10 } },
+	"whisper_chains": { "light": "frost", "name": "Whisper of Chains", "text": "+10 Resilience.", "fx": {}, "stat": { "resilience": 10 } },
+	"whisper_rime": { "light": "frost", "name": "Whisper of Rime", "text": "The shield starts back 15% sooner.", "fx": { "shield_delay": 0.85 }, "stat": {} },
+	"whisper_bonds": { "light": "frost", "name": "Whisper of Bonds", "text": "The super charges 10% faster.", "fx": { "super": 1.1 }, "stat": { "mobility": -10 } },
+	"whisper_shards": { "light": "frost", "name": "Whisper of Shards", "text": "Grenades recharge 15% faster.", "fx": { "grenade_rate": 1.15 }, "stat": { "intellect": -10 } },
+	"whisper_hedrons": { "light": "frost", "name": "Whisper of Hedrons", "text": "+10 Discipline.", "fx": {}, "stat": { "discipline": 10 } },
+	"whisper_fissures": { "light": "frost", "name": "Whisper of Fissures", "text": "Melee hits 15% harder.", "fx": { "melee": 1.15 }, "stat": {} },
 	"spark_ions": { "light": "arc", "name": "Spark of Ions", "text": "The melee ability comes back 20% sooner.", "fx": { "melee_cool": 0.8 }, "stat": {} },
 }
 

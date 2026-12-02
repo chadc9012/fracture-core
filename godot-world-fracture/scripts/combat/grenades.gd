@@ -8,6 +8,7 @@ const CharacterStore := preload("res://scripts/character/character_store.gd")
 ##   goliath   Breacher Frag (heavy blast, throws bodies back) · Thermite (burning pool) · Concussion (wide stun)
 ##   nyx       Shroud (smoke: nobody sees in or out) · Tripmine (sticks, arms, waits) · Tracer (marks: +33% damage taken)
 ##   cipher    Singularity (pulls in, then bursts) · Arc Chain (stuns, arcs to 3 more) · Rift Well (heals you, slows them)
+##   frost     Glacier Shard (freezes what it catches) · Coldsnap (a freeze that hops to 2 more) · Frostfield (a wide, short freeze)
 ## gunplay.gd owns one of these and steps it, so every combat view (street, Killbox, raids, descent, bosses, the airport)
 ## gets grenades with no wiring of its own. Input: J throws, K cycles (desk); GRENADE and ⟳ buttons (phone) — read from
 ## the touch_controls group. Effects land on gunplay's Targets through gunplay.grenade_hit (the same hit / killed signals
@@ -27,12 +28,16 @@ const GRENADES := {
 	"tracer":      { "name": "Tracer", "frame": "nyx", "effect": "MARK", "color": Color("#38e8ff"), "charges": 2, "cooldown": 12.0, "fuse": 1.1, "sticky": false, "radius": 5.5, "damage": 1.5, "knockback": 0.0, "stun": 0.0, "duration": 6.0, "tick": 0.0, "amount": 0.33, "jumps": 0, "reach": 0.0 },
 	"singularity": { "name": "Singularity", "frame": "cipher", "effect": "PULL", "color": Color("#b04aff"), "charges": 1, "cooldown": 18.0, "fuse": 1.2, "sticky": false, "radius": 4.0, "damage": 5.0, "knockback": 0.0, "stun": 0.0, "duration": 1.6, "tick": 0.0, "amount": 0.0, "jumps": 0, "reach": 8.0 },
 	"arc-chain":   { "name": "Arc Chain", "frame": "cipher", "effect": "CHAIN", "color": Color("#7ff4ff"), "charges": 2, "cooldown": 14.0, "fuse": 1.2, "sticky": false, "radius": 5.0, "damage": 2.5, "knockback": 0.0, "stun": 1.5, "duration": 0.0, "tick": 0.0, "amount": 0.0, "jumps": 3, "reach": 9.0 },
+	"glacier":     { "name": "Glacier Shard", "frame": "frost", "effect": "BLAST", "color": Color("#8fb4ff"), "charges": 2, "cooldown": 15.0, "fuse": 1.2, "sticky": false, "radius": 5.0, "damage": 3.0, "knockback": 0.0, "stun": 3.0, "duration": 0.0, "tick": 0.0, "amount": 0.0, "jumps": 0, "reach": 0.0 },
+	"coldsnap":    { "name": "Coldsnap", "frame": "frost", "effect": "CHAIN", "color": Color("#b8d4ff"), "charges": 2, "cooldown": 14.0, "fuse": 1.0, "sticky": false, "radius": 4.0, "damage": 2.0, "knockback": 0.0, "stun": 2.5, "duration": 0.0, "tick": 0.0, "amount": 0.0, "jumps": 2, "reach": 8.0 },
+	"frostfield":  { "name": "Frostfield", "frame": "frost", "effect": "BLAST", "color": Color("#6f8cff"), "charges": 1, "cooldown": 18.0, "fuse": 1.4, "sticky": false, "radius": 8.5, "damage": 1.0, "knockback": 0.0, "stun": 1.8, "duration": 0.0, "tick": 0.0, "amount": 0.0, "jumps": 0, "reach": 0.0 },
 	"rift-well":   { "name": "Rift Well", "frame": "cipher", "effect": "HEAL", "color": Color("#4affa0"), "charges": 1, "cooldown": 22.0, "fuse": 0.9, "sticky": false, "radius": 4.5, "damage": 0.0, "knockback": 0.0, "stun": 0.0, "duration": 8.0, "tick": 9.0, "amount": 0.5, "jumps": 0, "reach": 0.0 },
 }
 const FRAME_GRENADES := {
 	"goliath": ["breacher", "thermite", "concussion"],
 	"nyx": ["shroud", "tripmine", "tracer"],
 	"cipher": ["singularity", "arc-chain", "rift-well"],
+	"frost": ["glacier", "coldsnap", "frostfield"],      # the Frost light's (subclass.gd); no operator frame carries it
 }
 const THROW := { "speed": 19.0, "lift": 4.5, "gravity": 22.0, "bounce": 0.35, "friction": 0.55, "max_live": 6 }
 ## Shroud: an enemy's sight of anything in (or through) smoke drops to this fraction of its range

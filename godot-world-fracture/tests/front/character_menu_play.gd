@@ -190,6 +190,13 @@ func _ready() -> void:
 	(m._list.find_child("SubclassRow", true, false) as Button).pressed.emit()
 	await get_tree().process_frame
 	check("SUBCLASS opens its sheet with the three lights", m.subclassing and m._picker.find_child("Light_arc", true, false) != null)
+	(m._picker.find_child("Light_frost", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	check("FROST is a fourth light, with its own super", m._picker.find_child("Light_frost", true, false) != null and preload("res://scripts/combat/subclass.gd").load_choice("nyx").id == "frost")
+	if OS.has_environment("OUT"):
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s_frost.png" % OS.get_environment("OUT"))
 	(m._picker.find_child("Light_arc", true, false) as Button).pressed.emit()
 	await get_tree().process_frame
 	(m._picker.find_child("Class_bulwark", true, false) as Button).pressed.emit()

@@ -57,6 +57,15 @@ func _init() -> void:
 	var vf := Sub.build_fx(v)
 	check("Blade Dance: eight dashes", int(Sub.tuned(Abilities.by_id("blade_dance"), "super", vf).count) == 8)
 	check("Phantom Blades: five", int(Sub.tuned(Abilities.by_id("blades"), "melee", vf).count) == 5)
+	# FROST: the fourth light, open to every class
+	check("four lights", Sub.ORDER == ["solar", "void", "arc", "frost"])
+	check("Frost has three aspects and six fragments", Sub.aspects_of("frost").size() == 3 and Sub.fragments_of("frost").size() == 6)
+	var fr := { "id": "frost", "class_ability": "bulwark", "aspects": ["shatterpoint", "rimefang"], "fragments": [] }
+	check("Frost throws its own grenades (%s)" % str(preload("res://scripts/combat/grenades.gd").kinds_for(Sub.grenade_frame(fr))),
+		preload("res://scripts/combat/grenades.gd").kinds_for(Sub.grenade_frame(fr)) == ["glacier", "coldsnap", "frostfield"])
+	var ff := Sub.build_fx(fr)
+	check("Rimefang: five shards", int(Sub.tuned(Abilities.by_id("frost_shard"), "melee", ff).count) == 5)
+	check("Shatterpoint: the Tempest 11.25 m", is_equal_approx(float(Sub.tuned(Abilities.by_id("glacial_tempest"), "super", ff).radius), 11.25))
 	# saved per light
 	c.class_ability = "gravity_well"
 	Sub.save_choice("goliath", c)

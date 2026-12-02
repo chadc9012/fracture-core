@@ -306,6 +306,47 @@ func _init() -> void:
 	run(0.4)
 	check("NYX: SHADOW STEP blinks ahead and hides", ab.cloaked > 2.0)
 	ab.cls = "goliath"
+	# FROST (subclass.gd, owner Dec 1: "add another light"): the shards freeze what's in front, the Tempest all round
+	var Sub := preload("res://scripts/combat/subclass.gd")
+	var kept_sub: Variant = FileAccess.get_file_as_string(Sub.SAVE) if FileAccess.file_exists(Sub.SAVE) else null
+	Sub.save_choice("goliath", { "id": "frost", "class_ability": "bulwark" })
+	ab.refresh_kit()
+	ab.cool = [0.0, 0.0]
+	check("FROST: the kit is Bulwark, Frost Shard, Glacial Tempest", ab.kit().map(func(a: Dictionary) -> String: return String(a.id)) == ["bulwark", "frost_shard", "glacial_tempest"])
+	for e in en.enemies:
+		e.target.hp = 0.0
+	run(0.1)
+	var ice: Array = []
+	var ahead := Vector3(-sin(p.cam_yaw), 0, -cos(p.cam_yaw))
+	var side := Vector3(ahead.z, 0, -ahead.x)
+	for i in 3:
+		var f = en.spawn("elite", p.position + ahead * 12.0 + side * (-2.5 + i * 2.5))
+		f.target.shield = 0.0
+		ice.append(f)
+	c.ability = 1
+	run(0.6)
+	var frozen := 0
+	for f in ice:
+		if f.target.stun > 1.0 or not f.target.alive():
+			frozen += 1
+	check("FROST: FROST SHARD freezes three in front", frozen == 3, "%d frozen" % frozen)
+	for f in ice:
+		f.target.stun = 0.0
+	var ring = en.spawn("elite", p.position + Vector3(0, 0, 5.0))
+	ring.target.shield = 0.0
+	ab.energy = ab.SUPER_COST
+	c.ability = 2
+	run(0.6)
+	check("FROST: GLACIAL TEMPEST freezes all round", (ring.target.stun > 2.5 or not ring.target.alive()) and (ice[0].target.stun > 2.5 or not ice[0].target.alive()),
+		"stun %.1f / %.1f" % [ring.target.stun, ice[0].target.stun])
+	for e in en.enemies:
+		e.target.hp = 0.0
+	run(0.1)
+	if kept_sub == null:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(Sub.SAVE))
+	else:
+		FileAccess.open(Sub.SAVE, FileAccess.WRITE).store_string(String(kept_sub))
+	ab.refresh_kit()
 
 	# --- the bosses: phase combos and the parry's poise
 	var b := Boss.new("colossus")

@@ -39,6 +39,14 @@ const KITS := {
 	],
 }
 
+## the Frost light's melee and super (subclass.gd; owner, Dec 1: "add another light"): no class kit carries them
+##   FROST SHARD (three shards seek the nearest foes in front and freeze them 2.5 s)
+##   super GLACIAL TEMPEST (a 9 m ring of ice round you: everything inside frozen 4 s, then the shatter)
+const FROST := [
+	{ "id": "frost_shard", "name": "FROST SHARD", "cool": 12.0, "color": Color(0.55, 0.7, 1.0), "dmg": 30.0, "count": 3, "reach": 18.0, "freeze": 2.5 },
+	{ "id": "glacial_tempest", "name": "GLACIAL TEMPEST", "super": true, "color": Color(0.5, 0.65, 1.0), "dmg": 120.0, "radius": 9.0, "freeze": 4.0 },
+]
+
 var close: Node3D            # close_combat.gd
 var cls := "goliath"
 var cool := [0.0, 0.0]
@@ -85,6 +93,9 @@ func refresh_kit() -> void:
 
 ## an ability by id, from any class's kit
 static func by_id(id: String) -> Dictionary:
+	for a in FROST:
+		if String(a.id) == id:
+			return a
 	for c in KITS:
 		for a in KITS[c]:
 			if String(a.id) == id:
@@ -232,13 +243,20 @@ func _fire(i: int) -> void:
 			_well(k)
 		"resonance":
 			_blast(k, float(k.radius), float(k.dmg), 9.0)
+		"frost_shard":
+			for t in _seek(k, int(k.count), float(k.dmg), float(k.reach), false):
+				t.stun = maxf(float(t.stun), float(k.freeze))
+		"glacial_tempest":
+			for t in _blast(k, float(k.radius), float(k.dmg), 0.0):
+				t.stun = maxf(float(t.stun), float(k.freeze))
 
 ## the foes an ability can touch (close_combat's rules: never allies, cover or props)
 func _foes() -> Array:
 	return close._foes()
 
 ## a ring blast round the operator: everything inside takes the hit and the heavy shove (knocked down)
-func _blast(k: Dictionary, radius: float, dmg: float, knock: float) -> void:
+func _blast(k: Dictionary, radius: float, dmg: float, knock: float) -> Array:
+	var caught: Array = []
 	var p := _player()
 	var g := _gunplay()
 	var at: Vector3 = p.position + Vector3(0, 0.95, 0)
@@ -250,14 +268,16 @@ func _blast(k: Dictionary, radius: float, dmg: float, knock: float) -> void:
 			continue
 		var away := Vector3(c.x - p.position.x, 0, c.z - p.position.z)
 		away = away.normalized() if away.length() > 0.05 else Vector3(0, 0, -1)
-		g.melee_hit(t, dmg * (1.0 - 0.4 * d / radius), c, away * knock, 150.0, true, String(k.id) == "resonance")   # Arc's blast stuns
+		g.melee_hit(t, dmg * (1.0 - 0.4 * d / radius), c, away * knock, 150.0, knock > 0.0, String(k.id) == "resonance")   # Arc's blast stuns
+		caught.append(t)
 	p.add_shake(0.8)
 	Sound.sfx("explosion", -3.0)
 	if is_inside_tree():
 		AbilityFx.hit_stop(self, 0.1, 0.25)
+	return caught
 
 ## blades or arcs: one bolt to each of the nearest `n` foes in front (arcs hop foe to foe and stun)
-func _seek(k: Dictionary, n: int, dmg: float, reach: float, chain: bool) -> void:
+func _seek(k: Dictionary, n: int, dmg: float, reach: float, chain: bool) -> Array:
 	var p := _player()
 	var g := _gunplay()
 	var from: Vector3 = p.position + Vector3(0, 1.4, 0)
@@ -285,6 +305,7 @@ func _seek(k: Dictionary, n: int, dmg: float, reach: float, chain: bool) -> void
 		else:
 			t.mark = maxf(float(t.mark), 4.0)
 	Sound.sfx("fusion" if chain else "swing", -4.0)
+	return picks
 
 ## GOLIATH's wall: a box of hard light across the front, in the shared obstacle list (cover for both sides) for 8 s
 func _bulwark(k: Dictionary) -> void:

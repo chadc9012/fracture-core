@@ -514,7 +514,7 @@ func _subclass_sheet(body: VBoxContainer) -> void:
 	var cls := _cls()
 	var ch := Subclass.load_choice(cls)
 	var sc: Dictionary = Subclass.SUBCLASSES[ch.id]
-	# the three lights, side by side
+	# the four lights, side by side
 	var lights := HBoxContainer.new()
 	lights.add_theme_constant_override("separation", 6)
 	body.add_child(lights)
