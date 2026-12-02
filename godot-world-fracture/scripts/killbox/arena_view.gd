@@ -15,6 +15,7 @@ signal closed
 
 const Arena := preload("res://scripts/killbox/arena.gd")
 const Look := preload("res://scripts/killbox/arena_look.gd")
+const Materials := preload("res://scripts/city/materials.gd")
 const Match := preload("res://scripts/killbox/killbox_match.gd")
 const StreetCar := preload("res://scripts/driving/street_car.gd")
 const Player := preload("res://scripts/player/operator_player.gd")
@@ -412,8 +413,21 @@ func _walks() -> void:
 				var rail := _box(Vector3(0.06, 0.06, run) if w.along == "z" else Vector3(run, 0.06, 0.06), rp, steel)
 				rail.rotation = mi.rotation
 
+## a cover kind's surface: the Poly Haven set in the tint if the build has it, else the flat colour
+func _cover_mat(set: String, tint: Color, tile: float, flat_c: Color, rough: float, metal := 0.0) -> Material:
+	if Materials.has(set):
+		return Materials.pbr(set, tint, tile)
+	return _mat(flat_c, rough, metal)
+
 func _cover() -> void:
-	var mats := { "hvac": _mat(Color(0.6, 0.62, 0.65), 0.5, 0.5), "tank": _mat(Color(0.5, 0.35, 0.25), 0.7), "vent": _mat(Color(0.4, 0.42, 0.45), 0.6, 0.5), "crate": _mat(Color(0.45, 0.4, 0.3), 0.8), "sign": _mat(Color(0.15, 0.15, 0.18), 0.5, 0.3), "container": Look.ribbed(Color(0.2, 0.35, 0.5)), "console": _mat(Color(0.18, 0.2, 0.25), 0.4, 0.6), "barrier": _mat(Color(0.85, 0.3, 0.2), 0.7), "pillar": _mat(Color(0.5, 0.5, 0.55), 0.7), "monolith": _mat(Color(0.1, 0.08, 0.13), 0.35, 0.3), "planter": _mat(Color(0.36, 0.36, 0.4), 0.8), "dropship": _mat(Color(0.3, 0.33, 0.38), 0.4, 0.7), "wall": _mat(Color(0.5, 0.5, 0.5), 0.85) }
+	# cover wears real surfaces (Poly Haven, textures/pbr/) in the kind's own colour: painted plate, rusted tanks, corrugated vents,
+	# weathered timber crates, cast and cracked concrete; the sets are absent on a build without them, the flat colour stays
+	var mats := { "hvac": _cover_mat("metal_plate_02", Color(0.8, 0.82, 0.86), 2.0, Color(0.6, 0.62, 0.65), 0.5, 0.5), "tank": _cover_mat("rusty_metal_sheet", Color(0.85, 0.7, 0.6), 2.0, Color(0.5, 0.35, 0.25), 0.7),
+		"vent": _cover_mat("corrugated_iron", Color(0.8, 0.82, 0.85), 1.5, Color(0.4, 0.42, 0.45), 0.6, 0.5), "crate": _cover_mat("wood_planks_dirt", Color(0.85, 0.78, 0.65), 1.4, Color(0.45, 0.4, 0.3), 0.8),
+		"sign": _mat(Color(0.15, 0.15, 0.18), 0.5, 0.3), "container": Look.ribbed(Color(0.2, 0.35, 0.5)), "console": _mat(Color(0.18, 0.2, 0.25), 0.4, 0.6),
+		"barrier": _cover_mat("dirty_concrete", Color(1.0, 0.45, 0.35), 2.0, Color(0.85, 0.3, 0.2), 0.7), "pillar": _cover_mat("concrete_wall_008", Color(0.9, 0.9, 0.95), 3.0, Color(0.5, 0.5, 0.55), 0.7),
+		"monolith": _mat(Color(0.1, 0.08, 0.13), 0.35, 0.3), "planter": _cover_mat("dirty_concrete", Color(0.8, 0.8, 0.85), 2.0, Color(0.36, 0.36, 0.4), 0.8),
+		"dropship": _cover_mat("metal_plate_02", Color(0.6, 0.65, 0.72), 2.5, Color(0.3, 0.33, 0.38), 0.4, 0.7), "wall": _cover_mat("cracked_concrete_wall", Color(0.95, 0.95, 0.95), 3.0, Color(0.5, 0.5, 0.5), 0.85) }
 	for c in arena.def.cover:
 		var top: float = arena.surface_at(float(c.x), float(c.z))
 		if top == -INF:

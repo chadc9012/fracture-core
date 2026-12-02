@@ -256,6 +256,8 @@ static func deck(look: Dictionary, look_id: String) -> ShaderMaterial:
 const RIBBED := """
 shader_type spatial;
 uniform vec3 paint : source_color;
+uniform sampler2D steel_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable, hint_default_white;   // Poly Haven rusty_metal_02
+uniform float steel_on = 0.0;
 varying vec3 wp;
 varying vec3 wn;
 varying vec3 lp;
@@ -276,7 +278,13 @@ void fragment() {
 	qf = qf * qf * (3.0 - 2.0 * qf);
 	float nz = mix(mix(h21(qi), h21(qi + vec2(1.0, 0.0)), qf.x), mix(h21(qi + vec2(0.0, 1.0)), h21(qi + vec2(1.0, 1.0)), qf.x), qf.y);
 	float rust = smoothstep(0.5, 1.0, nz * (1.0 - clamp(lp.y + 0.5, 0.0, 1.0)) * 2.4);
-	ALBEDO = mix(paint * shade, vec3(0.32, 0.16, 0.08) * shade, rust * 0.4);
+	vec3 grain = vec3(1.0);
+	if (steel_on > 0.0) {
+		// the steel's own wear, divided by its average so the container keeps its paint
+		vec3 t = texture(steel_tex, vec2(u, wp.y) * 0.45).rgb / vec3(0.67, 0.56, 0.35);
+		grain = mix(vec3(1.0), clamp(t, 0.35, 1.8), 0.6);
+	}
+	ALBEDO = clamp(mix(paint * shade, vec3(0.32, 0.16, 0.08) * shade, rust * 0.4) * grain, 0.0, 1.0);
 	ROUGHNESS = 0.55 + 0.3 * rust;
 	METALLIC = 0.5 * (1.0 - rust);
 }
@@ -286,6 +294,9 @@ static func ribbed(paint: Color) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = _shader(RIBBED)
 	m.set_shader_parameter("paint", paint)
+	if ResourceLoader.exists("res://textures/pbr/rusty_metal_02_diff.jpg"):
+		m.set_shader_parameter("steel_tex", load("res://textures/pbr/rusty_metal_02_diff.jpg"))
+		m.set_shader_parameter("steel_on", 1.0)
 	return m
 
 ## a walkway: steel grating you can see the dark through, a solid kick plate along each edge
