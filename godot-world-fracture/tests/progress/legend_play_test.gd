@@ -71,14 +71,22 @@ func _free(stack: Array) -> void:
 	for n in stack:
 		n.queue_free()
 
+## the worn armour's own stats move the same numbers (gear_store.gd apply_stats: Mobility, Discipline …): the classes are
+## checked against a stack with no class, worn in the same gear
+var _base := {}
+
 func _bulwark() -> void:
+	var b := await _stack({ "classes": [], "techs": [], "cls": "", "counts": {} })
+	_base = { "speed": float(b[0].speed_mult), "reach": float(b[1].grenades.reach_mult), "rate": float(b[1].grenades.recharge_rate), "head": float(b[1].feats.get("head", 1.0)) }
+	_free(b)
+	await process_frame
 	var s := await _stack({ "classes": ["bulwark"], "techs": ["iron-counter"], "cls": "bulwark", "counts": {} })
 	var pl = s[0]
 	var g = s[1]
 	var en = s[2]
 	var close = g.close
 	var kit: Dictionary = CloseCombat.KITS[close.cls]
-	ok(absf(float(pl.speed_mult) - 0.85) < 1e-4, "the Bulwark walks 15%% slower (%.2f)" % float(pl.speed_mult))
+	ok(absf(float(pl.speed_mult) - 0.85 * float(_base.speed)) < 1e-3, "the Bulwark walks 15%% slower (%.2f against %.2f)" % [float(pl.speed_mult), float(_base.speed)])
 	ok(close.max_charges == 0 and close.charges == 0, "and has no dodge at all")
 	ok(absf(close.guard_max - float(kit.block.guard) * 2.0) < 1e-3, "twice the guard (%d → %d)" % [int(kit.block.guard), int(close.guard_max)])
 	ok(absf(float(g.feats.hull) - 1.5) < 1e-4, "half again the hull (the views multiply enemies.hull_max by it)")
@@ -111,13 +119,13 @@ func _bulwark() -> void:
 func _siege_and_eye() -> void:
 	var s := await _stack({ "classes": ["siegebreaker", "deadeye"], "techs": ["crown-shot"], "cls": "siegebreaker", "counts": {} })
 	var g = s[1]
-	ok(absf(g.grenades.reach_mult - 1.3) < 1e-4 and absf(g.grenades.recharge_rate - 1.3) < 1e-4, "the Siegebreaker's grenades reach wider and recharge faster")
+	ok(absf(g.grenades.reach_mult - 1.3 * float(_base.reach)) < 1e-3 and absf(g.grenades.recharge_rate - 1.3 * float(_base.rate)) < 1e-3, "the Siegebreaker's grenades reach wider and recharge faster (×%.2f, ×%.2f)" % [g.grenades.reach_mult, g.grenades.recharge_rate])
 	ok(absf(float(g.feats.head) - 1.15) < 1e-4, "Crown Shot alone: headshots ×1.15")
 	_free(s)
 	await process_frame
 	s = await _stack({ "classes": ["siegebreaker", "deadeye"], "techs": ["crown-shot"], "cls": "deadeye", "counts": {} })
 	g = s[1]
-	ok(absf(float(g.feats.head) - 1.3 * 1.15) < 1e-4 and g.grenades.reach_mult == 1.0, "switched to the Deadeye: ×1.3 × 1.15 on the head, the grenades back to normal")
+	ok(absf(float(g.feats.head) - 1.3 * 1.15 * float(_base.head)) < 1e-3 and absf(g.grenades.reach_mult - float(_base.reach)) < 1e-3, "switched to the Deadeye: ×1.3 × 1.15 on the head, the grenades back to normal")
 	_free(s)
 	await process_frame
 
