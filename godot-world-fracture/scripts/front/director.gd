@@ -340,6 +340,9 @@ func _activity_chips(mid: String) -> String:
 ## a destination's activities, then the launch screen for the one picked
 func _destination_panel(mid: String, sy: Dictionary, rec: int) -> void:
 	var acts: Array = []
+	# the destination's map first (owner, Dec 1: "GPS Navigation system for map like destiny"): region_map.gd as the
+	# director's view of the land — its landing zones, patrol, strikes, the story and a live event, to launch from
+	acts.append({ "name": "◈ OPEN MAP", "kind": "MAP · LANDING ZONES · ACTIVITIES", "action": "map", "arg": mid, "power": 0, "direct": true })
 	if mid == "nexus":
 		acts.append({ "name": "NEXUS CITY · THE HUB", "kind": "SOCIAL", "desc": "Walk the avenue: the shops, the garage, the airport, the doors into the city, the crash-site transport the story leaves from.", "power": 0, "action": "street", "arg": "" })
 		acts.append({ "name": "THE GARAGE", "kind": "VEHICLES", "desc": "Your cars, parts and paint.", "power": 0, "action": "garage", "arg": "" })
@@ -347,6 +350,11 @@ func _destination_panel(mid: String, sy: Dictionary, rec: int) -> void:
 	acts.append({ "name": "PATROL · " + _place_name(mid).to_upper(), "kind": "PATROL", "desc": "%s Free roam on foot. Unique Scenarios wake on their own conditions — the place, the hour, the weather, being alone." % String(BLURB.get(mid, "")), "power": rec, "action": "patrol", "arg": mid })
 	if mid in ["veridan", "swamps", "neon-city"]:
 		acts.append({ "name": "FRACTURE DESCENT · ACT 1", "kind": "STORY", "desc": "The road out of Nexus: the forest relays, the swamps, the Neon core and the Lockdown Warden.", "power": rec, "action": "descent", "arg": "" })
+	var Strike = load("res://scripts/mission/strike.gd")
+	for sid in Strike.STRIKES:
+		var sd: Dictionary = Strike.STRIKES[sid]
+		if String(sd.land) == mid:
+			acts.append({ "name": "VANGUARD STRIKE · " + String(sd.name), "kind": "STRIKE", "desc": String(sd.brief), "power": int(sd.power), "action": "strike", "arg": sid })
 	_activity_list(_place_name(mid).to_upper(), sy.color, acts)
 
 func _activity_list(title: String, col: Color, acts: Array) -> void:
@@ -358,7 +366,11 @@ func _activity_list(title: String, col: Color, acts: Array) -> void:
 	v.add_child(_title(title, "SELECT AN ACTIVITY", col))
 	for a in acts:
 		var b := _row_button(String(a.name), "%s%s" % [String(a.kind), ("   ◆ %d" % int(a.power)) if int(a.power) > 0 else ""], col)
-		b.pressed.connect(func(): _launch_screen(a, col))
+		b.pressed.connect(func():
+			if a.get("direct", false):
+				go_launch(String(a.action), String(a.arg))
+			else:
+				_launch_screen(a, col))
 		v.add_child(b)
 	v.add_child(_back_button())
 

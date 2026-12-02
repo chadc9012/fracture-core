@@ -38,6 +38,27 @@ static func clear_waypoint() -> void:
 	d.erase("waypoint")
 	_save(d)
 
+## the live public event (patrol.gd writes it when one is announced and as it runs; the map's director layer and the GPS
+## show it): {map, x, z, name, state "announced" | "running", at: unix time} or {} — an hour old or more is stale
+static func set_event(map_id: String, p: Vector2, name: String, state: String) -> void:
+	var d := _load()
+	d.event = { "map": map_id, "x": snappedf(p.x, 0.1), "z": snappedf(p.y, 0.1), "name": name, "state": state, "at": int(Time.get_unix_time_from_system()) }
+	_save(d)
+
+static func clear_event() -> void:
+	var d := _load()
+	if d.has("event"):
+		d.erase("event")
+		_save(d)
+
+static func get_event() -> Dictionary:
+	var e: Variant = _load().get("event", {})
+	if not (e is Dictionary) or (e as Dictionary).is_empty():
+		return {}
+	if int(Time.get_unix_time_from_system()) - int(e.get("at", 0)) > 3600:
+		return {}
+	return e
+
 ## {map, x, z, yaw} or {}
 static func get_here() -> Dictionary:
 	var h: Variant = _load().get("here", {})

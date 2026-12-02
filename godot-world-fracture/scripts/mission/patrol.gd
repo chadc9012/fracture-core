@@ -11,6 +11,7 @@ extends Node
 ##       SUPPLY DROP      take the three zones round the pod in turn, then defend the pod; HEROIC: don't go down
 ## The rules (EVENTS, timings, the heroic tests, rewards) are the static part; the node runs one land's.
 const Enemies := preload("res://scripts/combat/enemies.gd")
+const Waypoint := preload("res://scripts/nav/waypoint.gd")
 const Gunplay := preload("res://scripts/combat/gunplay.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
 const Progression := preload("res://scripts/progress/progression.gd")
@@ -142,12 +143,16 @@ func announce(k: String) -> void:
 	var a := _rng.randf() * TAU
 	at = _open(host.operator.position + Vector3(cos(a), 0, sin(a)) * _rng.randf_range(70.0, 120.0))
 	_beacon = host.ops._pillar(at, Color(0.98, 0.82, 0.35), "PUBLIC EVENT", 9.0) if host.get("ops") else null
+	if _beacon:
+		_beacon.set_meta("nav_label", String(EVENTS[k].name))     # the nav marker names the event
+	Waypoint.set_event(String(host.region.map_id), host.region.map_point(at.x, at.z), String(EVENTS[k].name), "announced")
 	_banner("PUBLIC EVENT", "%s  ·  in %d s  ·  %d m" % [String(EVENTS[k].name), int(COUNTDOWN), int(_dist(at))])
 	_toast("PUBLIC EVENT · %s — %s" % [String(EVENTS[k].name), String(EVENTS[k].say)])
 	Sound.sfx("alarm", -8.0)
 
 func _start() -> void:
 	state = "running"
+	Waypoint.set_event(String(host.region.map_id), host.region.map_point(at.x, at.z), String(EVENTS[kind].name), "running")
 	t = float(EVENTS[kind].secs)
 	hold = 0.0
 	_wave_t = 0.0
@@ -290,6 +295,7 @@ func _end(won: bool, why: String) -> void:
 	_cleanup()
 
 func _cleanup() -> void:
+	Waypoint.clear_event()
 	if _beacon and is_instance_valid(_beacon):
 		_beacon.queue_free()
 	_beacon = null
@@ -350,3 +356,5 @@ func _toast(s: String) -> void:
 func _exit_tree() -> void:
 	if _line and is_instance_valid(_line):
 		_line.queue_free()
+	if state != "idle":
+		Waypoint.clear_event()      # leaving the land: the event goes on without you, off the map

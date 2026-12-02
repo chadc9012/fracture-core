@@ -10,6 +10,7 @@ extends Control
 ##   finish()       — the MISSION REPORT: rank, bonuses, fee, rotation rewards and the CHEST, paid through Progression
 ##   scenario(row) / scenario_done() / abort() — a Unique Scenario played as a job (no fixer: the world offered it)
 ## Only the authority runs it (story co-op followers see the leader's world).
+const NavMarkers := preload("res://scripts/nav/nav_markers.gd")
 const Ops := preload("res://scripts/mission/ops.gd")
 const Enemies := preload("res://scripts/combat/enemies.gd")
 const Gunplay := preload("res://scripts/combat/gunplay.gd")
@@ -1204,6 +1205,8 @@ func _pillar(at: Vector3, c: Color, tag: String, h := 3.5) -> Node3D:
 	l.position.y = 1.5
 	n.add_child(l)
 	_tag(n, tag, c, h + 0.6)
+	# Destiny's nav marker over it (nav_markers.gd): a public event's beacon as an event, the rest as objectives
+	NavMarkers.mark(n, tag, c, "event" if tag == "PUBLIC EVENT" else "objective", h + 1.4)
 	_world().add_child(n)
 	return n
 

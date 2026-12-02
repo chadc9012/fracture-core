@@ -1,4 +1,5 @@
 extends Control
+const NavMarkers := preload("res://scripts/nav/nav_markers.gd")
 const Progression := preload("res://scripts/progress/progression.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 ## The Fracture Descent after Mission 01 — Act 1 (schedule step 11): fd-02 to fd-04 in the Verdant Forest (clear the patrols,
@@ -196,6 +197,7 @@ func _setup_world(world: String, start_poi: String) -> void:
 	operator.attach_camera(region.camera())
 	region.camera().current = true
 	_gps = preload("res://scripts/nav/gps.gd").attach(self, region, operator)   # the GPS (owner, Nov 18)
+	_nav = NavMarkers.attach(self, region, controls)      # Destiny's nav markers (owner, Dec 1)
 	gunplay = Gunplay.new()
 	region.world().add_child(gunplay)
 	gunplay.setup(operator, operator.obstacles)
@@ -258,6 +260,7 @@ func _site(dist: float) -> Vector3:
 	return best
 
 var _gps: Control
+var _nav: Control
 var _back_button: Button
 var _hud_hidden := false
 
@@ -284,6 +287,9 @@ func _teardown_world() -> void:
 	if _gps:
 		_gps.queue_free()
 		_gps = null
+	if _nav:
+		_nav.queue_free()
+		_nav = null
 	if region:
 		region.queue_free()
 		region = null
@@ -406,6 +412,7 @@ func _set_waypoint(p: Vector3, on: bool) -> void:
 	waypoint_node = Node3D.new()
 	region.world().add_child(waypoint_node)
 	waypoint_node.position = p
+	NavMarkers.mark(waypoint_node, "OBJECTIVE", Color(0.75, 0.55, 1.0), "objective", 2.5)     # Destiny's nav marker
 	var mi := MeshInstance3D.new()
 	var cm := CylinderMesh.new()
 	cm.top_radius = 0.6
