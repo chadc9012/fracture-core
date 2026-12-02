@@ -15,6 +15,24 @@ func check(name: String, cond: bool) -> void:
 	print(("ok   " if cond else "FAIL ") + name)
 	ok = ok and cond
 
+## a point near `c` on dry land with no box within 12 m of it or of the squad beside it
+func _clear_spot(d: Node, c: Vector2) -> Vector3:
+	var boxes: Array[AABB] = d.region.building_boxes()
+	for ring in 40:
+		for a in 12:
+			var p := c + Vector2.from_angle(TAU * a / 12.0) * ring * 15.0
+			if d.region.over_water(p.x, p.y) or d.region.ground(p.x, p.y) < 1.0:
+				continue
+			var hit := false
+			for b in boxes:
+				var bc := b.get_center()
+				if absf(bc.x - p.x) < b.size.x * 0.5 + 12.0 and absf(bc.z - p.y) < b.size.z * 0.5 + 12.0:
+					hit = true
+					break
+			if not hit:
+				return Vector3(p.x, d.region.ground(p.x, p.y), p.y)
+	return Vector3(c.x, d.region.ground(c.x, c.y), c.y)
+
 func _ready() -> void:
 	for f in ["user://profile.json", "user://inventory.json", "user://royale_kit.json"]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(f))
@@ -140,6 +158,18 @@ func _ready() -> void:
 	for e in d.enemies.enemies:
 		if e.team != 1:
 			e.target.take(99999.0)     # the field cleared: the rest is not a fight
+	d._process(0.05)
+	# the rest inside the circle on open dry ground (the drop can set you down in the storm's shallows, and a pick-up at a
+	# third of the hull there is burnt down again before the checks can see it): you and your squad
+	var home := _clear_spot(d, d.match_state.centre)
+	d.operator.position = home
+	var k := 0
+	for e in d.enemies.enemies:
+		if e.team == 1 and e.target.alive():
+			k += 1
+			var q := home + Vector3(4.0 * k, 0, 3.0)
+			q.y = d.region.ground(q.x, q.z)
+			e.mover.position = q
 	d._process(0.05)
 	# loot: a gun into a free slot, a plate onto the armour, a chest spilling its contents
 	var at: Vector3 = d.operator.position
