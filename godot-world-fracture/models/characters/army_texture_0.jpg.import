@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6cwj2yl5nq4p"
-path="res://.godot/imported/army_texture_0.jpg-43dd0a73d139d9a595f834376865fce3.ctex"
+path.s3tc="res://.godot/imported/army_texture_0.jpg-43dd0a73d139d9a595f834376865fce3.s3tc.ctex"
+path.etc2="res://.godot/imported/army_texture_0.jpg-43dd0a73d139d9a595f834376865fce3.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "eea3fd49eeafe3c08de38f4b9982f089"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/army_texture_0.jpg"
-dest_files=["res://.godot/imported/army_texture_0.jpg-43dd0a73d139d9a595f834376865fce3.ctex"]
+dest_files=["res://.godot/imported/army_texture_0.jpg-43dd0a73d139d9a595f834376865fce3.s3tc.ctex", "res://.godot/imported/army_texture_0.jpg-43dd0a73d139d9a595f834376865fce3.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1

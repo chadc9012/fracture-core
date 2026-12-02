@@ -72,9 +72,24 @@ jobs:
           GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
         run: |
           mkdir -p build/android
+          python3 tools/check_texture_imports.py    # the phone's texture budget: GPU-compressed, capped
           godot --headless --import || true
           godot --headless --export-debug "Android" build/android/WorldFracture-Godot.apk
           ls -la build/android
+      - name: The APK's size budget
+        # GitHub refuses release files of 2 GiB and more, and the old release is deleted before the upload: an
+        # oversized APK left phones with no build at all (Dec 1). Stop here instead, keeping the last good release.
+        # Model textures: tools/check_texture_imports.py keeps them inside the phone limits (VRAM, 1024 / 2048).
+        working-directory: godot-world-fracture
+        run: |
+          f=$(ls build/android/*.apk)
+          mb=$(( $(stat -c %s "$f") / 1048576 ))
+          echo "APK: $mb MB (budget 1700 MB)"
+          if [ "$mb" -gt 1700 ]; then
+            echo "::error::The APK is $mb MB, over the 1700 MB budget (GitHub's limit is 2048). Check new models' texture imports (python3 tools/check_texture_imports.py) and their sizes."
+            exit 1
+          fi
+          if [ "$mb" -gt 1400 ]; then echo "::warning::The APK is $mb MB: past 1400 of the 1700 MB budget."; fi
       - uses: actions/upload-artifact@v4
         with: { name: WorldFracture-Godot, path: godot-world-fracture/build/android/WorldFracture-Godot.apk }
       - name: Publish the godot-latest release
@@ -142,6 +157,20 @@ jobs:
           godot --headless --import || true
           godot --headless --export-release "Android" build/android/WorldFracture.apk
           ls -la build/android
+      - name: The APK's size budget
+        # GitHub refuses release files of 2 GiB and more, and the old release is deleted before the upload: an
+        # oversized APK left phones with no build at all (Dec 1). Stop here instead, keeping the last good release.
+        # Model textures: tools/check_texture_imports.py keeps them inside the phone limits (VRAM, 1024 / 2048).
+        working-directory: godot-world-fracture
+        run: |
+          f=$(ls build/android/*.apk)
+          mb=$(( $(stat -c %s "$f") / 1048576 ))
+          echo "APK: $mb MB (budget 1700 MB)"
+          if [ "$mb" -gt 1700 ]; then
+            echo "::error::The APK is $mb MB, over the 1700 MB budget (GitHub's limit is 2048). Check new models' texture imports (python3 tools/check_texture_imports.py) and their sizes."
+            exit 1
+          fi
+          if [ "$mb" -gt 1400 ]; then echo "::warning::The APK is $mb MB: past 1400 of the 1700 MB budget."; fi
       - uses: actions/upload-artifact@v4
         with: { name: WorldFracture-release, path: godot-world-fracture/build/android/WorldFracture.apk }
       - name: Publish the godot-release release

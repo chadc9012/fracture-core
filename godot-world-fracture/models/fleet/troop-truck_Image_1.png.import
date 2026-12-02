@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1kbs4r1egv51"
-path="res://.godot/imported/troop-truck_Image_1.png-5f937a5269a67f22439191cef9207cc4.ctex"
+path.s3tc="res://.godot/imported/troop-truck_Image_1.png-5f937a5269a67f22439191cef9207cc4.s3tc.ctex"
+path.etc2="res://.godot/imported/troop-truck_Image_1.png-5f937a5269a67f22439191cef9207cc4.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7e42e34939c0ad2e8888ca2aa4498a57"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/fleet/troop-truck_Image_1.png"
-dest_files=["res://.godot/imported/troop-truck_Image_1.png-5f937a5269a67f22439191cef9207cc4.ctex"]
+dest_files=["res://.godot/imported/troop-truck_Image_1.png-5f937a5269a67f22439191cef9207cc4.s3tc.ctex", "res://.godot/imported/troop-truck_Image_1.png-5f937a5269a67f22439191cef9207cc4.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

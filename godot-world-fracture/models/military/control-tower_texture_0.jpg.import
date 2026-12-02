@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://i8swwlqvajlf"
-path="res://.godot/imported/control-tower_texture_0.jpg-52d175f672b6dbc56d60938d97b88fc1.ctex"
+path.s3tc="res://.godot/imported/control-tower_texture_0.jpg-52d175f672b6dbc56d60938d97b88fc1.s3tc.ctex"
+path.etc2="res://.godot/imported/control-tower_texture_0.jpg-52d175f672b6dbc56d60938d97b88fc1.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0ce51afd868ef8b95381978c00e42a42"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/military/control-tower_texture_0.jpg"
-dest_files=["res://.godot/imported/control-tower_texture_0.jpg-52d175f672b6dbc56d60938d97b88fc1.ctex"]
+dest_files=["res://.godot/imported/control-tower_texture_0.jpg-52d175f672b6dbc56d60938d97b88fc1.s3tc.ctex", "res://.godot/imported/control-tower_texture_0.jpg-52d175f672b6dbc56d60938d97b88fc1.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

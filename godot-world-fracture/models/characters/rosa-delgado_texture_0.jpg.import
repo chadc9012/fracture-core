@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://70xy7eebtmc"
-path="res://.godot/imported/rosa-delgado_texture_0.jpg-64a890dae82c0e3768d30ff545c4d652.ctex"
+path.s3tc="res://.godot/imported/rosa-delgado_texture_0.jpg-64a890dae82c0e3768d30ff545c4d652.s3tc.ctex"
+path.etc2="res://.godot/imported/rosa-delgado_texture_0.jpg-64a890dae82c0e3768d30ff545c4d652.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5c5b2380377d4fed42cb5506889008b4"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/rosa-delgado_texture_0.jpg"
-dest_files=["res://.godot/imported/rosa-delgado_texture_0.jpg-64a890dae82c0e3768d30ff545c4d652.ctex"]
+dest_files=["res://.godot/imported/rosa-delgado_texture_0.jpg-64a890dae82c0e3768d30ff545c4d652.s3tc.ctex", "res://.godot/imported/rosa-delgado_texture_0.jpg-64a890dae82c0e3768d30ff545c4d652.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1

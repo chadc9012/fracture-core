@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cp0xwu3deqmul"
-path="res://.godot/imported/army_texture_0_metallic_roughness.jpg-b8071f62439356e0d6d8cee0b90455df.ctex"
+path.s3tc="res://.godot/imported/army_texture_0_metallic_roughness.jpg-b8071f62439356e0d6d8cee0b90455df.s3tc.ctex"
+path.etc2="res://.godot/imported/army_texture_0_metallic_roughness.jpg-b8071f62439356e0d6d8cee0b90455df.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "fd700f0537bdbc709cdb634337084dcc"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/army_texture_0_metallic_roughness.jpg"
-dest_files=["res://.godot/imported/army_texture_0_metallic_roughness.jpg-b8071f62439356e0d6d8cee0b90455df.ctex"]
+dest_files=["res://.godot/imported/army_texture_0_metallic_roughness.jpg-b8071f62439356e0d6d8cee0b90455df.s3tc.ctex", "res://.godot/imported/army_texture_0_metallic_roughness.jpg-b8071f62439356e0d6d8cee0b90455df.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1

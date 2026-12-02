@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqwybq4518ww8"
-path="res://.godot/imported/tasha-greene_texture_0.jpg-b44243d95c2ca062bea0eb9c07ea6d6d.ctex"
+path.s3tc="res://.godot/imported/tasha-greene_texture_0.jpg-b44243d95c2ca062bea0eb9c07ea6d6d.s3tc.ctex"
+path.etc2="res://.godot/imported/tasha-greene_texture_0.jpg-b44243d95c2ca062bea0eb9c07ea6d6d.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "da7a852e5f225e4a54943c21937fc642"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/tasha-greene_texture_0.jpg"
-dest_files=["res://.godot/imported/tasha-greene_texture_0.jpg-b44243d95c2ca062bea0eb9c07ea6d6d.ctex"]
+dest_files=["res://.godot/imported/tasha-greene_texture_0.jpg-b44243d95c2ca062bea0eb9c07ea6d6d.s3tc.ctex", "res://.godot/imported/tasha-greene_texture_0.jpg-b44243d95c2ca062bea0eb9c07ea6d6d.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1

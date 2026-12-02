@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bklw5pirisxji"
-path="res://.godot/imported/dex-okoro_texture_0_metallic_roughness.jpg-16b63253744ae321b0bdc1024dffea5f.ctex"
+path.s3tc="res://.godot/imported/dex-okoro_texture_0_metallic_roughness.jpg-16b63253744ae321b0bdc1024dffea5f.s3tc.ctex"
+path.etc2="res://.godot/imported/dex-okoro_texture_0_metallic_roughness.jpg-16b63253744ae321b0bdc1024dffea5f.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e8faa86ce55f367f7382523580e7e753"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/dex-okoro_texture_0_metallic_roughness.jpg"
-dest_files=["res://.godot/imported/dex-okoro_texture_0_metallic_roughness.jpg-16b63253744ae321b0bdc1024dffea5f.ctex"]
+dest_files=["res://.godot/imported/dex-okoro_texture_0_metallic_roughness.jpg-16b63253744ae321b0bdc1024dffea5f.s3tc.ctex", "res://.godot/imported/dex-okoro_texture_0_metallic_roughness.jpg-16b63253744ae321b0bdc1024dffea5f.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1
