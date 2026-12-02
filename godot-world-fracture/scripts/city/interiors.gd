@@ -7,6 +7,7 @@ extends RefCounted
 
 const Venues := preload("res://scripts/city/venue_interiors.gd")
 const Shops := preload("res://scripts/city/shop_interiors.gd")
+const Rides := preload("res://scripts/city/ride_interiors.gd")
 
 const DOORS := {
 	"hospital": "MERIDIAN GENERAL HOSPITAL",
@@ -39,6 +40,10 @@ const VENUES := {
 	"depot": "TRAVEL DEPOT",
 	"shrine": "SHRINE HALL",
 	"cafe": "CAFE",
+	"ride-wheel": "TIDEWATER FERRIS WHEEL",
+	"ride-carousel": "TIDEWATER CAROUSEL",
+	"ride-tower": "TIDEWATER DROP TOWER",
+	"ride-coaster": "TIDEWATER COASTER",
 }
 ## the club's name by city
 const CLUB := { "nexus": "PULSE", "neon": "SYNTHESIS", "coast": "TIDE" }
@@ -72,6 +77,7 @@ static func build(v) -> void:
 		"palace": Venues.palace(v)
 		"arcade": Venues.arcade(v)
 		"bazaar", "conservatory", "lab", "farm", "harbour", "general", "outfitter", "depot", "shrine", "cafe": Shops.build(v)
+		"ride-wheel", "ride-carousel", "ride-tower", "ride-coaster": Rides.build(v)
 		_: _hospital(v)
 
 ## leaving: anything the room started (the club's music) stops
@@ -83,6 +89,8 @@ static func use(v, id: String) -> void:
 	if String(v.kind) == "tower" and _tower_use(v, id):
 		return
 	if String(v.kind) in ["cinema", "theatre", "palace", "arcade"] and Venues.use(v, id):
+		return
+	if Rides.is_ride(String(v.kind)) and Rides.use(v, id):
 		return
 	if Shops.is_shop(String(v.kind)) and Shops.use(v, id):
 		return

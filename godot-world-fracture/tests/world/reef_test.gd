@@ -54,9 +54,9 @@ func _init() -> void:
 	for dr in city.venues.doors:
 		kinds.append(String(dr.kind))
 	kinds.sort()
-	check(kinds == ["arcade", "bazaar", "cinema", "conservatory", "farm", "harbour", "lab", "mall", "palace", "theatre"], "venues: a door each for the venues and the five working districts %s" % str(kinds))
+	check(kinds == ["arcade", "bazaar", "cinema", "conservatory", "farm", "harbour", "lab", "mall", "palace", "ride-carousel", "ride-coaster", "ride-tower", "ride-wheel", "theatre"], "venues: a door each for the venues, the four rides and the five working districts %s" % str(kinds))
 	var Interiors := load("res://scripts/city/interiors.gd")
-	for k in ["arcade", "cinema", "palace", "theatre", "bazaar", "conservatory", "farm", "harbour", "lab"]:
+	for k in ["arcade", "cinema", "palace", "theatre", "bazaar", "conservatory", "farm", "harbour", "lab", "ride-wheel", "ride-carousel", "ride-tower", "ride-coaster"]:
 		check(Interiors.VENUES.has(k), "interiors: %s has a room" % k)
 	check(city.venues.sites(Vector2.ZERO).size() == 3, "venues: three new sites, no casino")
 	check(root4.get_child_count() < 190, "streets: %d nodes under the city" % root4.get_child_count())

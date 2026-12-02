@@ -347,6 +347,11 @@ func _park(c: Vector2, centre: Vector2) -> void:
 	_multi(_box(1.4, 0.8, 1.6), cars, _ride_mat(3, Color("#38e8ff"), 1.4, {"speed": 0.35, "track_r": kr}), kn, cc)
 	_light(Vector3(kp.x, _y + 10.0, kp.y), Color("#ffb070"), 1.6, 20.0)
 	counts["park_rides"] = 5
+	# board a ride: each opens its own cabin (ride_interiors.gd)
+	doors.append({"kind": "ride-wheel", "label": "FERRIS WHEEL", "pos": hubp, "r": 4.5})
+	doors.append({"kind": "ride-carousel", "label": "CAROUSEL", "pos": cp + s * 6.2, "r": 3.5})
+	doors.append({"kind": "ride-tower", "label": "DROP TOWER", "pos": tp - d * 2.6, "r": 3.5})
+	doors.append({"kind": "ride-coaster", "label": "COASTER", "pos": kp + d * 8.2, "r": 3.5})
 	_arcade(c, d, s, yaw)
 
 ## the Reef Arcade: a low neon building just inside the park's arch, its door toward the avenue
