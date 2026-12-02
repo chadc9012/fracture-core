@@ -1469,3 +1469,8 @@ func _process(dt: float) -> void:
 	_gauge.color = Color(1.0, 0.62, 0.25).lerp(Color(1.0, 0.25, 0.15), pressure / 100.0)
 	var hz := _gauge_name()
 	_gauge_label.text = "%s  %d %%" % [hz, int(pressure)] if (gates.is_empty() or sealed_count() < gates.size()) else "%s HELD" % hz
+	# a course has no gauge (its danger is the fall): the bar and its label stay hidden there
+	var gauged := String(_st().kind) != "traverse"
+	_gauge_label.visible = gauged
+	_gauge_back.visible = gauged
+	_gauge.visible = gauged
