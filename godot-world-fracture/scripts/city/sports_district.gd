@@ -193,10 +193,60 @@ func _hoop(at: Vector3, dir: float, arena: bool) -> void:
 	(n.mesh as CylinderMesh).cap_top = false
 	(n.mesh as CylinderMesh).cap_bottom = false
 
+## Meshy models for the people on the courts and in the front rows (owner, Dec 1: "start with meshy" — the look pass's last
+## scene). The players are rigged (idle / walk / run); the fans are static seated poses, ~1.2k triangles, for the multimesh
+const MESHY_HOME := "res://models/characters/arena-player-home.glb"
+const MESHY_AWAY := "res://models/characters/arena-player-away.glb"
+const MESHY_FANS := ["res://models/characters/arena-fan-cheer.glb", "res://models/characters/arena-fan-woman.glb", "res://models/characters/arena-fan-older.glb"]
+## the bowl's front rows that seat Meshy fans (the rows behind keep the light figures: ~6,000 seats in all)
+const MESHY_FAN_ROWS := 3
+## players jogging their loops: [node, centre, radius, angle, speed (rad/s), squash z]
+var _ballers: Array = []
+
+static func _meshy_ok(paths: Array) -> bool:
+	for p: String in paths:
+		if not ResourceLoader.exists(p):
+			return false
+	return true
+
+## a rigged Meshy player: looping clips, one of them playing from a random point so the team is not in step
+func _meshy_player(path: String, at: Vector3, yaw: float, clip: String, r: RandomNumberGenerator) -> Node3D:
+	var n: Node3D = (load(path) as PackedScene).instantiate()
+	n.position = at
+	n.rotation.y = yaw
+	world.add_child(n)
+	var aps := n.find_children("*", "AnimationPlayer", true, false)
+	if not aps.is_empty():
+		var ap: AnimationPlayer = aps[0]
+		for nm in ap.get_animation_list():
+			ap.get_animation(nm).loop_mode = Animation.LOOP_LINEAR
+		if ap.has_animation(clip):
+			ap.play(clip)
+			ap.seek(r.randf() * ap.current_animation_length, true)
+			ap.speed_scale = r.randf_range(0.9, 1.1)
+	return n
+
 ## players on a court: two teams in the given colours, spread over the half-court in play, plus a ball
 func _players(at: Vector3, a: Color, b: Color, seed: int, n := 5) -> void:
 	var r := RandomNumberGenerator.new()
 	r.seed = seed
+	if _meshy_ok([MESHY_HOME, MESHY_AWAY]):
+		# the Meshy players: most run loops round the half-court in play, the rest stand set (one at the line)
+		for k in n * 2:
+			var team := k % 2
+			var path := MESHY_HOME if team == 0 else MESHY_AWAY
+			var c := at + Vector3(r.randf_range(-11.0, -2.0), 0, r.randf_range(-5.0, 5.0))
+			if k < n * 2 - 3:
+				var rad := r.randf_range(1.5, 3.2)
+				var ang := r.randf() * TAU
+				var node := _meshy_player(path, c, 0.0, "run", r)
+				_ballers.append([node, c, rad, ang, r.randf_range(0.9, 1.4) * (1.0 if r.randf() < 0.5 else -1.0), r.randf_range(0.5, 0.9)])
+			else:
+				var face := (at + Vector3(-12.4, 0, 0) - c).normalized()
+				_meshy_player(path, c, atan2(face.x, face.z), "idle", r)
+		_step_ballers(0.0)
+		_ball(0.12, at + Vector3(-10.5, 2.4, 0.6), flat(Color(0.85, 0.38, 0.12), 0.7))
+		return
 	for k in n * 2:
 		var team := k % 2
 		var p := at + Vector3(r.randf_range(-12.5, 2.0), 0, r.randf_range(-6.5, 6.5))
@@ -234,10 +284,73 @@ func _seat_fans(points: Array[Vector3], yaw_to: Vector3, cols: Array) -> void:
 	world.add_child(mmi)
 	_fan_blocks.append([mmi, start])
 
+## the front rows: the three Meshy fans, one multimesh each, shuffled along the rows; they bob with the rest
+func _seat_meshy_fans(points: Array[Vector3], yaw_to: Vector3) -> void:
+	var r := RandomNumberGenerator.new()
+	r.seed = 77
+	var pick: Array = []
+	for k in points.size():
+		pick.append(r.randi() % MESHY_FANS.size())
+	for v in MESHY_FANS.size():
+		var src: Node3D = (load(MESHY_FANS[v]) as PackedScene).instantiate()
+		var mis := src.find_children("*", "MeshInstance3D", true, false)
+		if mis.is_empty():
+			src.free()
+			continue
+		var mi: MeshInstance3D = mis[0]
+		# the mesh's own placement inside the GLB (scale, offset), baked under each seat's transform
+		var inner := Transform3D.IDENTITY
+		var walk: Node = mi
+		while walk != null and walk != src:
+			inner = (walk as Node3D).transform * inner
+			walk = walk.get_parent()
+		var mesh: Mesh = mi.mesh
+		src.free()
+		var mine: Array[Vector3] = []
+		for k in points.size():
+			if pick[k] == v:
+				mine.append(points[k])
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = mesh
+		mm.instance_count = mine.size()
+		var start := _crowd_base.size()
+		for k in mine.size():
+			var p := mine[k]
+			var d := yaw_to - p
+			var xf := Transform3D(Basis(Vector3.UP, atan2(d.x, d.z)).scaled(Vector3.ONE * r.randf_range(0.95, 1.04)), p + Vector3(0, -0.45, 0)) * inner
+			mm.set_instance_transform(k, xf)
+			_crowd_base.append(xf)
+			_crowd_phase.append(r.randf() * TAU)
+		var mmi := MultiMeshInstance3D.new()
+		mmi.multimesh = mm
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		world.add_child(mmi)
+		_fan_blocks.append([mmi, start])
+
 ## the casino's _process animates one crowd; here every block bobs
 var _fan_blocks: Array = []
+## each running player on its loop (an ellipse), facing the way it runs; run clip speed ~ ground speed
+func _step_ballers(delta: float) -> void:
+	for b: Array in _ballers:
+		var node: Node3D = b[0]
+		if not is_instance_valid(node):
+			continue
+		b[3] = float(b[3]) + float(b[4]) * delta
+		var a: float = b[3]
+		var rad: float = b[2]
+		var sq: float = b[5]
+		var c: Vector3 = b[1]
+		node.position = c + Vector3(cos(a) * rad, 0, sin(a) * rad * sq)
+		# the tangent of the ellipse, in the direction of travel
+		var s := signf(float(b[4]))
+		var tan := Vector3(-sin(a) * rad, 0, cos(a) * rad * sq) * s
+		if tan.length() > 0.001:
+			node.rotation.y = atan2(tan.x, tan.z)
+
 func _process(delta: float) -> void:
 	_t += delta
+	_step_ballers(delta)
 	for b: Array in _fan_blocks:
 		var mmi: MultiMeshInstance3D = b[0]
 		var start: int = b[1]
@@ -262,6 +375,8 @@ func _arena() -> void:
 	var riser: Material = Materials.pbr("brushed_concrete", Color(0.3, 0.31, 0.34), 3.0)
 	var seat := flat(Color(0.05, 0.25, 0.45), 0.5)
 	var fans: Array[Vector3] = []
+	var meshy_fans: Array[Vector3] = []
+	var use_meshy := _meshy_ok(MESHY_FANS)
 	for row in 22:
 		var deck_gap := 2.0 if row >= 12 else 0.0
 		var hx := 19.0 + row * 0.85 + deck_gap
@@ -282,7 +397,12 @@ func _arena() -> void:
 					continue
 				var t := (k + 0.5) / count - 0.5
 				var fp := o + (Vector3(t * length, yy, sgn * hz) if along_x else Vector3(sgn * hx, yy, t * length))
-				fans.append(fp)
+				if use_meshy and row < MESHY_FAN_ROWS:
+					meshy_fans.append(fp)
+				else:
+					fans.append(fp)
+	if not meshy_fans.is_empty():
+		_seat_meshy_fans(meshy_fans, o + Vector3(0, 1, 0))
 	# split into blocks so each multimesh stays a sensible size
 	var block: Array[Vector3] = []
 	for k in fans.size():
