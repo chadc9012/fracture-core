@@ -1290,6 +1290,10 @@ func _shoot(path: String, opts: Array) -> void:
 			var sv := String(o).split(":")
 			if sv.size() > 1:
 				street.sports_overlay.show_view(int(sv[1]))
+			# sports:<view>:hoops  a 3v3 game on that view's court, all six on the AI (look-dev of the game)
+			if sv.size() > 2 and sv[2] == "hoops":
+				street.sports_overlay.play_hoops(5)
+				street.sports_overlay.hoops.game.autoplay = true
 		# airport[:NXC|NEC[:x,y,z:tx,ty,tz]]  Nexus / Neon City International from its street's door; a camera to look from
 		# interior:<kind>[:<city>][:<x>,<y>,<z>:<x>,<y>,<z>]  walks into a building off that city's street (interiors.gd);
 		# the two points fix the camera (from, to) for look-dev
