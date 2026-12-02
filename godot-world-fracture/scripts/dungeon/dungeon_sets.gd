@@ -1703,8 +1703,15 @@ static func _traverse_try(world: Node3D, seed_n: int, look := "sand") -> Diction
 	# so a landing overhead never lifts anyone up onto it
 	var ground := func(_x: float, _z: float) -> float:
 		return PIT
+	# feet at a height: the highest box top under them that they could be standing on (a step above at most)
+	var ground_below := func(x: float, z: float, y: float) -> float:
+		var best := PIT
+		for b: AABB in boxes:
+			if x >= b.position.x and x <= b.end.x and z >= b.position.z and z <= b.end.z and b.end.y <= y + 0.4 and b.end.y > best:
+				best = b.end.y
+		return best
 	return {
-		"root": root, "spawn": start + Vector3(0, 0, 2.0), "floor": PIT, "sea": PIT, "ground": ground, "boxes": boxes, "floors": [],
+		"root": root, "spawn": start + Vector3(0, 0, 2.0), "floor": PIT, "sea": PIT, "ground": ground, "ground_below": ground_below, "boxes": boxes, "floors": [],
 		"bounds": Rect2(-HALF + 0.6, -HALF + 0.6, HALF * 2.0 - 1.2, HALF * 2.0 - 1.2), "plats": plats, "main": main, "landings": landings,
 		"caches": caches, "end": gate_c, "kill_y": maxf(lowest - 6.0, PIT + 1.5), "steps": steps, "gate_ok": gate_ok,
 		"env": lk.env,

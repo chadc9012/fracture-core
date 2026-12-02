@@ -155,6 +155,7 @@ func _run() -> void:
 	# the traversal course before the boss (its movement is driven in dungeon_traverse_play.tscn): the far gate clears it
 	await _frames(int(5.5 * 60))
 	_check("the Sunken Concourse opens after the descent", v.stage == 4 and String(v._st().kind) == "traverse" and v.set_d.root.name == "Traverse")
+	v.course_foes = false      # (the course's fights: dungeon_traverse_play)
 	for q in 4:
 		v.operator.position = v.set_d.end
 		v.operator.velocity = Vector3.ZERO

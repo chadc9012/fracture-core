@@ -152,6 +152,13 @@ var caches: Array = []
 var falls := 0
 var checkpoint := Vector3.ZERO
 var loot_found := 0
+## the course's fights (owner, Dec 1: "Dungeon fights on courses"): a squad on each checkpoint landing, woken as you reach
+## the one before and firing across the gap while you climb; the gate landing held by a heavier guard that must fall
+## before the gate opens. Each squad holds its landing (kept inside its rect, the edge never walked off).
+var course_foes := true          # (the movement test turns them off to drive the climb alone)
+var squads: Array = []           # { "li": landing index, "woke": bool, "spawned": [Enemy], "gate": bool }
+const SQUAD := ["raider", "scout", "raider"]
+const GATE_GUARD := ["brute", "raider", "scout", "raider"]
 
 ## tests and shots: the operator can't go down
 var autopilot := false
@@ -259,6 +266,8 @@ func _start() -> void:
 	world.add_child(operator)
 	operator.bounds = set_d.bounds
 	operator.ground_at = _ground_at
+	if set_d.has("ground_below"):
+		operator.ground_below = set_d.ground_below
 	operator.obstacles = obstacles
 	operator.position = set_d.spawn
 	operator.heading = PI
@@ -337,6 +346,10 @@ func _build() -> void:
 		set_d = Sets.traverse(world, int(_st().get("seed", 1)), String(_st().get("look", "sand")))
 	else:
 		set_d = Sets.build(String(_st().set), world)
+	# a course is stood on by its boxes' tops: feet at a height find the top under them (so an enemy, who walks on the
+	# ground only, stands on its landing, and no one is lifted onto a top overhead)
+	if operator:
+		operator.ground_below = (set_d.ground_below as Callable) if set_d.has("ground_below") else Callable()
 	if _d().has("theme"):
 		Sets.retheme(set_d, String(_d().theme))
 	Sets.environment(world, set_d.env)
@@ -402,6 +415,11 @@ func _build() -> void:
 	falls = 0
 	loot_found = 0
 	checkpoint = set_d.spawn
+	squads = []
+	if String(_st().kind) == "traverse":
+		var ls: Array = set_d.landings
+		for i in range(1, ls.size()):
+			squads.append({ "li": i, "woke": false, "spawned": [], "gate": i == ls.size() - 1 })
 	boss_t = 0.0
 	_mech = {}
 	pressure = 0.0
@@ -919,15 +937,19 @@ const SYNC_W := 1.3
 ## CACHE_T stood at it: Nex and a roll on the elite table (the second one found, the boss table). A dead end says so.
 func _step_traverse(dt: float) -> void:
 	var p: Vector3 = operator.position
+	var on_landing := -1
 	if operator.grounded:
-		for l in set_d.landings:
+		for li in (set_d.landings as Array).size():
+			var l: Dictionary = set_d.landings[li]
 			var r: Rect2 = l.rect
 			if r.has_point(Vector2(p.x, p.z)) and absf(p.y - float(l.y)) < 0.6:
+				on_landing = li
 				var c := Vector3(r.get_center().x, float(l.y), r.get_center().y)
 				if c.distance_to(checkpoint) > 1.0:
 					checkpoint = c
 					if c.distance_to(set_d.spawn) > 6.0:
 						controls.toast("Checkpoint")
+	_step_squads(on_landing)
 	if p.y < float(set_d.kill_y):
 		falls += 1
 		operator.position = checkpoint
@@ -952,7 +974,64 @@ func _step_traverse(dt: float) -> void:
 			_open_cache(c)
 	var end: Vector3 = set_d.end
 	if Vector2(p.x - end.x, p.z - end.z).length() < 3.5 and absf(p.y - end.y) < 1.0:
+		if gate_held():
+			if not _mech.get("gate_told", false):
+				_mech.gate_told = true
+				controls.toast("The gate's guard still stands")
+			return
 		_clear()
+
+## standing on landing `li` wakes the squad on the next one; every squad is kept on its landing (a body knocked off it
+## goes down into the dark); a woken squad all down → its landing is quiet
+func _step_squads(li: int) -> void:
+	if not course_foes:
+		return
+	var ls: Array = set_d.landings
+	if li >= 0:
+		for sq in squads:
+			if not sq.woke and int(sq.li) <= li + 1:
+				_wake_squad(sq)
+	for sq in squads:
+		if not sq.woke:
+			continue
+		var l: Dictionary = ls[sq.li]
+		var r: Rect2 = (l.rect as Rect2).grow(-0.6)
+		for e in sq.spawned:
+			if not e.target.alive():
+				continue
+			var m: Node3D = e.mover
+			if m.position.y < float(set_d.kill_y) or m.position.y < float(l.y) - 3.0:
+				e.target.take(99999)
+				continue
+			m.position.x = clampf(m.position.x, r.position.x, r.end.x)
+			m.position.z = clampf(m.position.z, r.position.y, r.end.y)
+
+func _wake_squad(sq: Dictionary) -> void:
+	sq.woke = true
+	var l: Dictionary = set_d.landings[sq.li]
+	var r: Rect2 = l.rect
+	var c := Vector3(r.get_center().x, float(l.y), r.get_center().y)
+	var types: Array = GATE_GUARD if sq.gate else SQUAD.slice(0, 2 + (int(sq.li) % 2))
+	for k in types.size():
+		var a := TAU * k / types.size() + _rng.randf_range(-0.3, 0.3)
+		var at := c + Vector3(cos(a), 0, sin(a)) * minf(r.size.x, r.size.y) * 0.28
+		var e = _spawn(String(types[k]), at, [at, c], 0)
+		sq.spawned.append(e)
+	if sq.gate:
+		controls.toast("The gate is held")
+
+## the gate's guard still has someone standing
+func gate_held() -> bool:
+	if not course_foes:
+		return false
+	for sq in squads:
+		if sq.gate:
+			if not sq.woke:
+				return true
+			for e in sq.spawned:
+				if e.target.alive():
+					return true
+	return false
 
 func _open_cache(c: Dictionary) -> void:
 	c.taken = true

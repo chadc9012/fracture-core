@@ -49,6 +49,7 @@ func _clears(id: String) -> int:
 ## the traversal course before each boss: stood on its far gate (the course itself is driven in dungeon_traverse_play)
 func _cross() -> void:
 	_check("  the course opens before the boss", String(v._st().kind) == "traverse")
+	v.course_foes = false      # (the course's fights: dungeon_traverse_play)
 	for q in 4:
 		v.operator.position = v.set_d.end
 		v.operator.velocity = Vector3.ZERO

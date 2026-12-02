@@ -84,6 +84,7 @@ func _solve() -> void:
 				_clear_hostiles()
 				await _wait(10.0 / 60.0)
 		"traverse":
+			v.course_foes = false      # (the course's fights: dungeon_traverse_play)
 			await _stand(v.set_d.end, 0.4)
 		"boss":
 			var r = v.boss.rules

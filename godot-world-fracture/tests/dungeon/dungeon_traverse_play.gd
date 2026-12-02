@@ -152,6 +152,7 @@ func _run() -> void:
 		v.dungeon_id = id
 		v.stage = si
 		v.autopilot = true
+		v.course_foes = false      # the climb alone here; the fights are checked in _fights()
 		add_child(v)
 		await get_tree().process_frame
 		v.set_process(false)       # the test holds the stick
@@ -239,5 +240,62 @@ func _run() -> void:
 			await _tick(Vector2.ZERO)
 		_check("  %s: the far gate clears the course" % d.name, v.cleared)
 		_check("  %s: the caches paid" % d.name, v.loot_found >= 2 and int(v.Gear.profile_load().get("nex", 0)) > nex0, "%d found" % v.loot_found)
+	await _fights()
 	print("Dungeon traverse play: ", ok)
 	get_tree().quit(0 if ok else 1)
+
+## the course's fights, in the Arcology's course with the view running as in play: the squad on the first checkpoint
+## wakes at the start and holds its landing (standing on its top, never walking off), the gate stays shut while its guard
+## stands, and opens once the guard is down
+func _fights() -> void:
+	if v:
+		v.queue_free()
+		await get_tree().process_frame
+	var d: Dictionary = View.dungeon("arcology_vaults")
+	var si := 0
+	for i in d.stages.size():
+		if String(d.stages[i].kind) == "traverse":
+			si = i
+	v = View.new()
+	v.dungeon_id = "arcology_vaults"
+	v.stage = si
+	v.autopilot = true
+	add_child(v)
+	await get_tree().process_frame
+	o = v.operator
+	var ls: Array = v.set_d.landings
+	_check("fights: a squad for every landing past the start, the last the gate's guard", v.squads.size() == ls.size() - 1 and v.squads[v.squads.size() - 1].gate)
+	o.position = v.set_d.spawn
+	o.velocity = Vector3.ZERO
+	for k in 240:
+		await get_tree().physics_frame
+		await get_tree().process_frame
+	var sq: Dictionary = v.squads[0]
+	_check("fights: the first checkpoint's squad wakes as you stand at the start", sq.woke and (sq.spawned as Array).size() >= 2, "%d" % (sq.spawned as Array).size())
+	var l: Dictionary = ls[sq.li]
+	var r: Rect2 = (l.rect as Rect2).grow(0.05)
+	var held := true
+	for e in sq.spawned:
+		var mp: Vector3 = e.mover.position
+		held = held and r.has_point(Vector2(mp.x, mp.z)) and absf(mp.y - float(l.y)) < 0.45
+	_check("fights: it stands on its landing's top and holds it", held, str(sq.spawned.map(func(e): return e.mover.position)))
+	# the gate: held until its guard is down
+	var gate_sq: Dictionary = v.squads[v.squads.size() - 1]
+	var before: Dictionary = ls[gate_sq.li - 1]
+	o.position = Vector3((before.rect as Rect2).get_center().x, float(before.y), (before.rect as Rect2).get_center().y)
+	for k in 30:
+		await get_tree().process_frame
+	_check("fights: the gate's guard wakes from the landing before it", gate_sq.woke and (gate_sq.spawned as Array).size() == 4)
+	for k in 10:
+		o.position = v.set_d.end
+		o.velocity = Vector3.ZERO
+		await get_tree().process_frame
+	_check("fights: the gate stays shut while its guard stands", not v.cleared and v.gate_held())
+	for e in gate_sq.spawned:
+		e.target.take(99999)
+		e.target.down = INF
+	for k in 20:
+		o.position = v.set_d.end
+		o.velocity = Vector3.ZERO
+		await get_tree().process_frame
+	_check("fights: the guard down, the gate opens", v.cleared)
