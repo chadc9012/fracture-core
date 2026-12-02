@@ -235,3 +235,4 @@ A row you cannot finish (blocked on the owner, a device check, credits) gets **B
 | Killbox: Kaiju Complex, Fracture Floor, Killbox Prime arenas + map rotation (web build, owner asked in session) | 81bebbc, d2729c1, 1bf20ec, this push |
 | Phase 1: melee items as Fracture Blade skins/stats (web build) | see git log "Melee slot" (Nov 2) |
 | Nexus Grand Prix scenery (owner's look review Nov 24: box buildings and cone trees beside the track): the Grand Prix venue builds with the Meshy Nexus buildings and leaf-card trees instead of primitives. DONE Nov 28 … | 2026-11-28 |
+| Owner ask (Nov 23 12:39, "Think Shanghai-la frontier" — answers: secret conditions, world-first + unique loot, Ashen Mark on loss, both games): Vyrak as a Shangri-La-Frontier Unique Monster. Web: no clues / journal / companion … | done Nov 23 |
