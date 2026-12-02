@@ -19,6 +19,7 @@ extends RefCounted
 ## Every vehicle placed is a fleet model (never one built from shapes: the owner, Nov 15). Static pieces go under the
 ## view's static_root, so StaticBatch folds them with the rest.
 
+const Sound := preload("res://scripts/audio/sound.gd")
 const Air := preload("res://scripts/airport/airport.gd")
 const Materials := preload("res://scripts/city/materials.gd")
 const StreetCar := preload("res://scripts/driving/street_car.gd")
@@ -859,6 +860,7 @@ void fragment() {
 	fall.material_override = m
 	fall.position = at + Vector3(0, 55, 0.6)
 	v.world.add_child(fall)
+	Sound.emitter(v.world, "waterfall", at + Vector3(0, 6, 8), 4.0, 120.0)
 	v._box(Vector3(40, 0.4, 20), at + Vector3(0, 0.3, 10), v._glow(Color(0.5, 0.75, 0.85), 0.5))
 
 ## Solmara: red mesas on the horizon past the dunes

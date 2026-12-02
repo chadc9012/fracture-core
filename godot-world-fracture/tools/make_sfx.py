@@ -438,7 +438,7 @@ VARIANTS = ["step", "step_grass", "step_dirt", "step_sand", "step_snow", "step_w
 
 ## the loops this file doesn't synthesize (jet, hover, rotor, wind, water came from the older set): `--seam` crossfades
 ## their ends in place so they wrap without a click
-LOOP_FILES = ["jet", "hover", "rotor", "wind", "water"]
+LOOP_FILES = ["jet", "hover", "rotor", "wind"]      # water: now recorded (make_recorded_sfx.py)
 
 
 def seam_existing():
@@ -452,7 +452,8 @@ def seam_existing():
 
 ## cues tools/make_recorded_sfx.py builds from CC0 recordings: a plain run here leaves them alone (name one to rebuild
 ## its synth version on purpose)
-RECORDED = ["explosion", "explosion_2", "explosion_3", "explosion_big", "car_explode", "tyre_skid", "tyre_roll"]
+RECORDED = ["explosion", "explosion_2", "explosion_3", "explosion_big", "car_explode", "tyre_skid", "tyre_roll",
+            "rifle", "smg", "lmg", "sidearm", "sniper", "shotgun", "heavy", "rain", "water", "waterfall"]
 
 
 if __name__ == "__main__":

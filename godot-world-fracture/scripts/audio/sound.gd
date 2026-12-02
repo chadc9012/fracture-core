@@ -29,6 +29,31 @@ static func loops_stop() -> void:
 	if inst:
 		inst.loops_stop()
 
+## a looping sound fixed in the world (Dec 1, the sound pass: waterfalls, rivers): a 3D player on `parent` at `at` (in
+## the parent's own space), heard within `range_m` and louder near it. Works without the autoload too (it plays nothing in headless tests, but the
+## node is there to check). Returns the player.
+static func emitter(parent: Node, name: String, at: Vector3, volume_db := 0.0, range_m := 60.0) -> AudioStreamPlayer3D:
+	var path := "res://audio/sfx/%s.wav" % name
+	if not parent or not ResourceLoader.exists(path):
+		return null
+	var s := load(path) as AudioStreamWAV
+	if s and s.loop_mode == AudioStreamWAV.LOOP_DISABLED:
+		s = s.duplicate() as AudioStreamWAV    # the one-shot cue elsewhere keeps its own setting
+		s.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		s.loop_end = s.data.size() / 2
+	var p := AudioStreamPlayer3D.new()
+	p.name = "Emitter_" + name
+	p.stream = s
+	p.bus = "SFX" if AudioServer.get_bus_index("SFX") >= 0 else "Master"
+	p.volume_db = volume_db
+	p.unit_size = range_m * 0.2
+	p.max_distance = range_m
+	p.attenuation_model = AudioStreamPlayer3D.ATTENUATION_INVERSE_DISTANCE
+	p.autoplay = true
+	p.position = at
+	parent.add_child(p)
+	return p
+
 static func ambience(bed: String, volume_db := -10.0) -> void:
 	if inst:
 		inst.ambience(bed, volume_db)

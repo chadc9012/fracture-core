@@ -2151,6 +2151,9 @@ func _floating_extras(floats: Array, rock: Material, grass: Material) -> void:
 				var c := p + Vector2(cos(a), sin(a)) * r * 0.96
 				var side := Vector2(-sin(a), cos(a)) * width * 0.5
 				var out := Vector2(cos(a), sin(a))
+				# its roar, by the lip of the bigger islets' first fall (the sound pass, Dec 1)
+				if w == 0 and r >= 20.0:
+					Sound.emitter(_world, "waterfall", Vector3(c.x + out.x * 3.0, top - drop * 0.3, c.y + out.y * 3.0), 2.0, 90.0)
 				# a curtain that leaves the lip, arcs out a little and falls; v runs down it for the shader
 				var steps := 6
 				for i in steps:

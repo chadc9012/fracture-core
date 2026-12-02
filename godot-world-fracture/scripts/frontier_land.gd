@@ -8,6 +8,7 @@ extends RefCounted
 ## (a spire forest is two draws), the spires' and arches' feet are boxes in `r.extra_boxes` so the operator walks round
 ## them, and each group marks a board spot (look-dev: `eye:board:<name>`). `build(r, rng)` places the set per map.
 
+const Sound := preload("res://scripts/audio/sound.gd")
 const Flora := preload("res://scripts/region_flora.gd")
 const Board := preload("res://scripts/region_board.gd")
 const Set := preload("res://scripts/vfx/fracture_set.gd")
@@ -399,6 +400,8 @@ static func islet(r: Node, at: Vector2, rad: float, alt: float, rock: Material, 
 		fall.position = Vector3(cos(a) * rad * 0.95, -drop * 0.5 + 0.6, sin(a) * rad * 0.95)
 		fall.rotation.y = atan2(cos(a), sin(a))
 		root.add_child(fall)
+		if j == 0:
+			Sound.emitter(root, "waterfall", fall.position, -4.0, 80.0)
 	r._world.add_child(root)
 
 ## a fall that thins to spray as it drops (the board's islet falls never reach the ground)
@@ -454,6 +457,7 @@ static func terraces(r: Node, at: Vector2, rock: Material, cap: Material, rng: R
 		fall.position = Vector3(fp.x, top - drop * 0.5, fp.y)
 		fall.rotation.y = atan2(dir.x, dir.y)
 		root.add_child(fall)
+		Sound.emitter(root, "waterfall", fall.position, -2.0, 70.0)
 		r.extra_boxes.append(AABB(Vector3(p.x - rad * 0.7, top - h - 4.0, p.y - rad * 0.7), Vector3(rad * 1.4, h + 4.0, rad * 1.4)))
 	_clear(r, at - dir * 22.0, 70.0)
 	var mist := Board._mist(Color(0.9, 0.95, 1.0), 12.0)

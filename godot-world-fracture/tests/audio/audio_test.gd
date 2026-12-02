@@ -64,6 +64,12 @@ func _init() -> void:
 	ok = ok and mixed.size() >= 2
 	if not ok:
 		print("pirate: ", ps, dj_lines)
+	# world emitters (Dec 1): a waterfall's roar loops in place, where it was put, within its range
+	var holder := Node3D.new()
+	var em = load("res://scripts/audio/sound.gd").emitter(holder, "waterfall", Vector3(3, 4, 5), 0.0, 70.0)
+	ok = ok and em is AudioStreamPlayer3D and em.position == Vector3(3, 4, 5) and em.max_distance == 70.0
+	ok = ok and (em.stream as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD
+	holder.free()
 	# off: nothing on air
 	r.tune("")
 	ok = ok and r.on_air().is_empty() and r.line() == "RADIO OFF"

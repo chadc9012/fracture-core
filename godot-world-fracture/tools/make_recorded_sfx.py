@@ -10,6 +10,8 @@ SOURCES.md says where each came from and its licence), so they never ship; only 
     car_explode                           the blast with metal coming apart
     tyre_skid  (loop)                     rubber squealing across asphalt, over a recorded slide's grit
     tyre_roll  (loop)                     tyres on the road: the hiss and rumble that grow with speed
+    rifle smg lmg sidearm sniper shotgun heavy (+ _2, _3)   real guns, one class per cue, three takes each
+    rain, water, waterfall  (loops)       recorded rain, a river, a waterfall
 
 Writes audio/sfx/<name>.wav (mono, 24 kHz, 16-bit) like make_sfx.py, whose RECORDED list keeps it from overwriting
 these. Usage: python3 -I tools/make_recorded_sfx.py [name ...]
@@ -154,6 +156,44 @@ def tyre_roll():
     return norm(ms.seamless(lay((rumble, 1.0), (hiss, 0.6), (patter, 1.0))), 0.7)
 
 
+def shot(src, length, k=1.0, thump_db=0.0, tail_lp=0.0):
+    """one recorded gunshot, trimmed to `length` seconds with its room tail faded, at `k` x speed; `thump_db` > 0 lays a
+    sub hit under it (machine guns, heavy rifles: the recordings are from a few metres off, a player's own gun is felt)"""
+    x = pitch(load(src), k)
+    x = x[: int(length * SR)]
+    if tail_lp:
+        # the tail darkens as it rings out: a low-passed copy crossfaded in after the crack
+        dark = ms.lp(x, tail_lp, 2)
+        m = np.clip((np.arange(len(x)) / SR - 0.06) / 0.2, 0, 1)
+        x = x * (1 - m) + dark * m
+    if thump_db > 0:
+        x = lay((x, 1.0), (thump(min(length, 0.5), 60 / k, 0.09), 10 ** (thump_db / 20) * 0.5))
+    # the same soft saturation the synth guns get (make_sfx.finish): a recording's crack is all peak and little body,
+    # and played raw it sat 5-8 dB under the synth set
+    return ms.finish(fade(x, 0.001, length * 0.45), peak=0.92, drive=2.4)
+
+
+def loop_from(src, seconds=12.0, hp_hz=0.0, lp_hz=0.0, peak=0.8):
+    """a seamless loop out of a recorded bed"""
+    x = load(src)[: int(seconds * SR)]
+    if hp_hz:
+        x = ms.hp(x, hp_hz, 1)
+    if lp_hz:
+        x = ms.lp(x, lp_hz, 2)
+    return norm(ms.seamless(x), peak)
+
+
+## the guns: real recordings from The Free Firearm Sound Library (CC0), one weapon class per cue, three takes each
+GUNS = {
+    "rifle": [("ffsl-ak47-1.wav", 0.75, 1.0, 2), ("ffsl-ar15-1.wav", 0.75, 1.0, 2), ("ffsl-sks-1.wav", 0.75, 1.0, 2)],
+    "smg": [("ffsl-ppsh-1.wav", 0.45, 1.0, 0), ("ffsl-m45-1.wav", 0.45, 1.0, 0), ("ffsl-ppsh-2.wav", 0.45, 1.03, 0)],
+    "lmg": [("ffsl-ak47-2.wav", 0.7, 0.9, 5), ("ffsl-ar15-2.wav", 0.7, 0.9, 5), ("ffsl-sks-2.wav", 0.7, 0.88, 5)],
+    "sidearm": [("ffsl-1911-1.wav", 0.6, 1.0, 0), ("ffsl-ppq-1.wav", 0.6, 1.0, 0), ("ffsl-bersa-1.wav", 0.6, 1.0, 0)],
+    "sniper": [("ffsl-mosin-1.wav", 1.6, 1.0, 3), ("ffsl-tikka-1.wav", 1.6, 1.0, 3), ("ffsl-1917-1.wav", 1.6, 1.0, 3)],
+    "shotgun": [("ffsl-nova-1.wav", 1.2, 1.0, 4), ("ffsl-model12-1.wav", 1.2, 1.0, 4), ("ffsl-cd-1.wav", 1.2, 1.0, 4)],
+    "heavy": [("ffsl-savage-1.wav", 1.5, 0.78, 8), ("ffsl-mosin-2.wav", 1.5, 0.8, 8), ("ffsl-1917-2.wav", 1.5, 0.8, 8)],
+}
+
 CUES = {
     "explosion": lambda: explosion(1.0),
     "explosion_2": lambda: explosion(0.92, 1.2),
@@ -162,7 +202,16 @@ CUES = {
     "car_explode": car_explode,
     "tyre_skid": tyre_skid,
     "tyre_roll": tyre_roll,
+    # rain on the city (Rain (loopable), CC0): two beds, the heavier one by default
+    "rain": lambda: ms.seamless(ms.finish(load("oga-rain-loopable-3.wav")[: int(12.15 * SR)], peak=0.85, drive=1.5)),
+    # flowing water: the Vistula (CC0) for rivers, boats and the sea's edge
+    "water": lambda: loop_from("oga-vistula-river.wav", 12.0, hp_hz=60, peak=0.45),
+    # a waterfall's roar (kurt, "Stream & Waterfall", CC-BY 3.0: credited in audio/sfx/LICENSE-waterfall.md)
+    "waterfall": lambda: loop_from("oga-kurt-waterfall1.wav", 12.0, hp_hz=40),
 }
+for _g, _takes in GUNS.items():
+    for _i, (_src, _len, _k, _th) in enumerate(_takes):
+        CUES[_g if _i == 0 else "%s_%d" % (_g, _i + 1)] = (lambda a=_src, b=_len, c=_k, d=_th: shot(a, b, c, d, 2600 if b > 1.0 else 0.0))
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or list(CUES):
