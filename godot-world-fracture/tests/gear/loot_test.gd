@@ -150,20 +150,20 @@ func _live() -> void:
 	seed(7)
 	var toasts: Array = []
 	st.controls.toast_hook = func(t: String) -> void: toasts.append(t)
-	var n0: int = st.gear.items.size()
+	var n0: int = int(st.gear.next_id)      # every drop takes the next id (a full slot sends it to the Postmaster)
 	# kill a run of each type through the real path (gunplay.grenade_hit: the bolt's hit / killed signals)
 	var per := { "scout": 160, "elite": 90, "marksman": 40, "drone": 40, "executor": 90 }
 	var killed := 0
 	var counts := {}
 	for type in per:
-		var before: int = st.gear.items.size()
+		var before: int = int(st.gear.next_id)
 		for i in per[type]:
 			var e = en.spawn(type, st.operator.position + Vector3(4, 0, -6))
 			g.grenade_hit(e.target, 99999.0, e.target.box.get_center())
 			if not e.target.alive():
 				killed += 1
-		counts[type] = st.gear.items.size() - before
-	var total: int = st.gear.items.size() - n0
+		counts[type] = int(st.gear.next_id) - before
+	var total: int = int(st.gear.next_id) - n0
 	ok(killed == 420, "every spawned enemy went down through the kill path (%d)" % killed)
 	var sc: int = counts.scout
 	var el: int = counts.elite
@@ -174,14 +174,14 @@ func _live() -> void:
 	print("     drops per type: ", counts)
 	# every drop saved, and toasted
 	var saved := Gear.load_save()
-	ok(saved.items.size() == st.gear.items.size(), "every drop is saved to the bag on disk (%d in the bag, %d saved)" % [st.gear.items.size(), saved.items.size()])
+	ok(saved.items.size() + saved.postmaster.size() == st.gear.items.size() + st.gear.postmaster.size(), "every drop is saved to the bag or the Postmaster on disk (%d held, %d saved)" % [st.gear.items.size() + st.gear.postmaster.size(), saved.items.size() + saved.postmaster.size()])
 	var picked := toasts.filter(func(t): return String(t).begins_with("Picked up"))
 	ok(picked.size() == total, "every drop is toasted \"Picked up …\" (%d toasts, %d drops)" % [picked.size(), total])
 	# the drops' power follows the operator's level (level 20: +38 over the worn average)
 	var worn := Gear.operator_power(Gear.fresh())
 	var at_level := Gear.operator_power(Gear.fresh(), 20)
 	var mean := 0.0
-	var dropped: Array = st.gear.items.slice(n0)
+	var dropped: Array = (st.gear.items + st.gear.postmaster).filter(func(it: Dictionary) -> bool: return String(it.id).begins_with("drop-"))
 	for it in dropped:
 		mean += float(it.power)
 	mean /= maxf(1.0, dropped.size())

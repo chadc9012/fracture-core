@@ -88,6 +88,41 @@ func _ready() -> void:
 	Gear.equip(m.gear, other)
 	m._gear_saved()
 	var name_of := String(Gear.worn(m.gear, "primary").get("name", ""))
+	# Destiny's inventory: the old primary to the vault from its card, back to the bag from the VAULT tab, dismantled
+	var old := ""
+	for it: Dictionary in Gear.in_slot(m.gear, "primary"):
+		if it.id != other:
+			old = String(it.id)
+	m.inspect_id = old
+	m._refresh()
+	_press(m._picker, "VAULT")
+	check("VAULT on its card stows it", String(Gear.find_any(Gear.load_save(), old).get("where", "")) == "vault")
+	m.show_tab("VAULT")
+	await get_tree().process_frame
+	check("the VAULT tab shows it", _find(m._list, "Test") != null or _count_cards(m._list) >= 1)
+	if OS.has_environment("OUT"):
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s_vault.png" % OS.get_environment("OUT"))
+	m.inspect_id = old
+	m._refresh()
+	check("inspecting it from the vault opens its card", m._picker.visible)
+	_press(m._picker, "TO THE BAG")
+	check("TO THE BAG brings it back", String(Gear.find_any(Gear.load_save(), old).get("where", "")) == "bag")
+	m.inspect_id = old
+	m._refresh()
+	var nex0 := int(m.profile.get("nex", 0))
+	_press(m._picker, "DISMANTLE")
+	_press(m._picker, "SURE?")
+	check("DISMANTLE (twice) breaks it down for Nex (%d → %d)" % [nex0, int(m.profile.get("nex", 0))], Gear.find_any(Gear.load_save(), old).is_empty() and int(m.profile.get("nex", 0)) > nex0)
+	m.show_tab("INVENTORY")
+	await get_tree().process_frame
+	check("INVENTORY lists currencies, materials, the bag and the Postmaster (%d rows)" % m._list.get_child_count(), m._list.get_child_count() >= 12)
+	if OS.has_environment("OUT"):
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s_inventory.png" % OS.get_environment("OUT"))
+	m.show_tab("CHARACTER")
 	# a new hair and a pair of glasses
 	var hairs: Array = Catalog.hair_for("female").map(func(h: Dictionary) -> String: return String(h.id))
 	var new_hair := String(hairs[3]) if String(m.look.hair) != String(hairs[3]) else String(hairs[4])
@@ -100,7 +135,7 @@ func _ready() -> void:
 	if glasses != "":
 		m.look.eyes = glasses
 		m._look_saved()
-	m.show_tab("APPEARANCE")
+	m.show_tab("LOOK")
 	check("the menu shows the new hair on its operator", String(m._model.rig.look.hair) == new_hair)
 	# GTA's saved outfits: save what's on, change, put the saved one back on
 	m.show_tab("OUTFITS")
@@ -152,6 +187,35 @@ func _ready() -> void:
 	controls._swap_up("touch")
 	check("a quick tap still steps to the next weapon", controls.take_next())
 	_done(kept)
+
+## presses the first button under `root` whose text starts with `prefix`
+func _press(root: Node, prefix: String) -> void:
+	var b := _find(root, prefix)
+	if b:
+		b.pressed.emit()
+	else:
+		print("     (no button %s)" % prefix)
+
+func _find(root: Node, prefix: String) -> Button:
+	for n in root.find_children("*", "Button", true, false):
+		if (n as Button).text.begins_with(prefix) and not _going(n, root) and not (n as Button).disabled:
+			return n
+	return null
+
+## a node on its way out (it or a parent up to `root` queued for deletion: the card the last refresh replaced)
+func _going(n: Node, root: Node) -> bool:
+	while n and n != root:
+		if n.is_queued_for_deletion():
+			return true
+		n = n.get_parent()
+	return false
+
+func _count_cards(root: Node) -> int:
+	var n := 0
+	for g in root.find_children("*", "GridContainer", true, false):
+		if not g.is_queued_for_deletion():
+			n += g.get_child_count()
+	return n
 
 func _done(kept: Dictionary) -> void:
 	for f in FILES:

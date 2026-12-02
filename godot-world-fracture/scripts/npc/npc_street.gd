@@ -21,7 +21,6 @@ const Gear := preload("res://scripts/gear/gear_store.gd")
 const Encounters := preload("res://scripts/mission/encounters.gd")
 const Phone := preload("res://scripts/phone.gd")
 const Merchants := preload("res://scripts/npc/merchants.gd")
-const Pockets := preload("res://scripts/gear/pockets.gd")
 const Life := preload("res://scripts/npc/street_life.gd")
 const Reactions := preload("res://scripts/npc/reactions.gd")
 
@@ -740,9 +739,6 @@ func _browse(id: String, said := "") -> void:
 		_button(row, label, func(): _buy(id, wid))
 		var b := row.get_child(row.get_child_count() - 1) as Button
 		b.disabled = owned or int(w.left) <= 0
-		# GTA: take it to go — it rides in your pockets for the quick menu (gear/pockets.gd, front/quick_menu.gd)
-		if String(w.kind) == "ware" and Pockets.USE.has(String(w.get("effect", ""))) and int(w.left) > 0:
-			_button(row, "   ↳ To go  ·  %d carried" % Pockets.count(prof, wid), func(): _to_go(id, wid))
 	if Merchants.haggled(state, id, t) == "":
 		_button(row, "Any chance of a deal?", func(): _haggle(id))
 	_button(row, "← Talk", func(): talk(id))
@@ -763,19 +759,6 @@ func _buy(id: String, ware: String) -> void:
 			_retag(npcs[id])
 	_browse(id, String(r.line))
 	_speak(id, String(r.line))
-
-func _to_go(id: String, ware: String) -> void:
-	var prof := Gear.profile_load()
-	var r := Pockets.to_go(state, id, ware, today(), prof, now())
-	if bool(r.ok):
-		Gear.profile_save(prof)
-		Memory.save_state(state)
-		Sound.sfx("confirm", -6.0)
-		if controls:
-			controls.toast("−%d Nex  ·  in your pocket (hold GEAR / M)" % int(r.paid))
-		if npcs.has(id):
-			_retag(npcs[id])
-	_browse(id, String(r.line))
 
 func _haggle(id: String) -> void:
 	var r := Merchants.haggle(state, id, today())

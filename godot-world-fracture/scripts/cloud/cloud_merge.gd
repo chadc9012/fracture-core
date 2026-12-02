@@ -34,14 +34,28 @@ static func merge(local: Dictionary, cloud: Dictionary) -> Dictionary:
 			var ia: Dictionary = a.get("data", {})
 			var ib: Dictionary = b.get("data", {})
 			var merged: Dictionary = (win.get("data", {}) as Dictionary).duplicate(true)
+			# every piece either copy has, once: the newer copy says where it is (bag / vault / Postmaster, Destiny's
+			# inventory in gear_store.gd); a piece only the older copy has goes in its old place; a piece dismantled or
+			# infused away on either side (`gone`) stays gone
+			var gone := {}
+			for g in ia.get("gone", []) + ib.get("gone", []):
+				gone[str(g)] = true
 			var ids := {}
-			var items: Array = []
-			for src in [ia.get("items", []), ib.get("items", [])]:
-				for it in src:
-					if it is Dictionary and not ids.has(str(it.get("id", ""))):
+			for place in ["items", "vault", "postmaster"]:
+				var kept: Array = []
+				for it in merged.get(place, []):
+					if it is Dictionary and not gone.has(str(it.get("id", ""))) and not ids.has(str(it.get("id", ""))):
 						ids[str(it.get("id", ""))] = true
-						items.append(it)
-			merged.items = items
+						kept.append(it)
+				merged[place] = kept
+			var other: Dictionary = ib if is_same(win.get("data"), ia) or win.get("data") == ia else ia
+			for place in ["items", "vault", "postmaster"]:
+				for it in other.get(place, []):
+					if it is Dictionary and not gone.has(str(it.get("id", ""))) and not ids.has(str(it.get("id", ""))):
+						ids[str(it.get("id", ""))] = true
+						(merged[place] as Array).append(it)
+			var all_gone: Array = gone.keys()
+			merged.gone = all_gone.slice(maxi(0, all_gone.size() - 600))
 			merged.next_id = maxi(int(ia.get("next_id", 1)), int(ib.get("next_id", 1)))
 			win = { "updated": win.updated, "data": merged }
 		out[k] = win

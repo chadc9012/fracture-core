@@ -9,7 +9,13 @@ extends CanvasLayer
 ##               operator: the set bonuses that are live and the armour style.
 ##   OUTFITS     GTA's wardrobe: SAVED OUTFITS (save what you have on — clothes and armour style — name it, put it back on
 ##               in one tap, delete it), then everything you own piece by piece, and the armour styles.
-##   APPEARANCE  hair, hair colour, facial hair and markings (free, as a barber would be).
+##   INVENTORY   Destiny's inventory page: Nex, shards and the materials (Upgrade Modules, Enhancement Cores), what each
+##               slot's bag holds of its 9, and the POSTMASTER — gear that arrived to a full bag (21, the oldest lost)
+##   VAULT       what you've stowed (500), by weapons / armour; tap one to inspect it and pull it back to the bag
+##   LOOK        hair, hair colour, facial hair and markings (free, as a barber would be).
+## A piece's inspect card (any tab) also LOCKs it, sends it to the vault or the bag, INFUSEs it (a higher-power piece of
+## the same slot feeds it, for modules and Nex) and DISMANTLEs it (two taps: Nex and materials by rarity) — the rules are
+## gear_store.gd's (Destiny's inventory; owner, Dec 1: "Don't do snacks do a inventory system like destiny").
 ## Buying stays in the shops. Offline it pauses the game. Every change saves at once (user://inventory.json,
 ## user://character.json); on close the live view catches up (`_catch_up`).
 
@@ -24,7 +30,7 @@ const OutfitLook := preload("res://scripts/gear/outfit_look.gd")
 const Weapons := preload("res://scripts/combat/weapons.gd")
 const Player := preload("res://scripts/player/operator_player.gd")
 
-const TABS := ["CHARACTER", "OUTFITS", "APPEARANCE"]
+const TABS := ["CHARACTER", "INVENTORY", "VAULT", "OUTFITS", "LOOK"]
 const RARITY := { "exotic": Color(1.0, 0.8, 0.25), "legendary": Color(0.72, 0.45, 1.0), "epic": Color(0.72, 0.45, 1.0),
 	"rare": Color(0.35, 0.62, 1.0), "uncommon": Color(0.4, 0.85, 0.45), "common": Color(0.82, 0.84, 0.88) }
 const ELEMENT := { "KINETIC": Color(0.92, 0.9, 0.85), "THERMAL": Color(1.0, 0.5, 0.15), "ARC": Color(0.45, 0.85, 1.0),
@@ -42,7 +48,12 @@ var profile: Dictionary
 var tab := "CHARACTER"
 var slot := "primary"
 var picking := false        # the bag for `slot` is up
-var inspect_id := ""        # the card being inspected
+var inspect_id := ""        # the card being inspected (bag, vault or Postmaster)
+var infusing := false       # the inspect card lists what could feed it
+var vault_filter := "all"   # VAULT: all / weapons / armour
+var profile_dirty := false
+var _confirm := ""          # the dismantle waiting for its second tap
+var _said := ""             # the last thing an action said (under the inspect card's buttons)
 var civ := false            # the preview out of uniform (OUTFITS / APPEARANCE) or in armour
 var gear_dirty := false
 var look_dirty := false
@@ -173,7 +184,7 @@ func _build_ui() -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size = Vector2(0, 44)
 		b.add_theme_font_override("font", _spaced)
-		b.add_theme_font_size_override("font_size", 13)
+		b.add_theme_font_size_override("font_size", 11)     # five tabs across a phone held upright
 		# the Director's tabs: no box, a white underline under the open one
 		var under := StyleBoxFlat.new()
 		under.bg_color = Color(0, 0, 0, 0)
@@ -354,7 +365,8 @@ func show_tab(t: String) -> void:
 	tab = t
 	picking = false
 	inspect_id = ""
-	var want_civ := t != "CHARACTER"
+	infusing = false
+	var want_civ := t in ["OUTFITS", "LOOK"]
 	if want_civ != civ or not _model:
 		civ = want_civ
 		_dress_model()
@@ -391,9 +403,13 @@ func _refresh() -> void:
 	match tab:
 		"CHARACTER":
 			_character_tab()
+		"INVENTORY":
+			_inventory_tab()
+		"VAULT":
+			_vault_tab()
 		"OUTFITS":
 			_outfits_tab()
-		"APPEARANCE":
+		"LOOK":
 			_appearance_tab()
 	_picker_refresh()
 
@@ -479,7 +495,7 @@ func _set_bonus_text() -> String:
 func _picker_refresh() -> void:
 	for c in _picker.get_children():
 		c.queue_free()
-	_picker.visible = tab == "CHARACTER" and picking
+	_picker.visible = (tab == "CHARACTER" and picking) or inspect_id != ""
 	if not _picker.visible:
 		return
 	var v := VBoxContainer.new()
@@ -496,10 +512,14 @@ func _picker_refresh() -> void:
 	back.custom_minimum_size = Vector2(80, 42)
 	back.focus_mode = Control.FOCUS_NONE
 	back.pressed.connect(func() -> void:
-		if inspect_id != "":
+		if infusing:
+			infusing = false
+		elif inspect_id != "":
 			inspect_id = ""
 		else:
 			picking = false
+		_confirm = ""
+		_said = ""
 		_refresh())
 	bar.add_child(back)
 	var scroll := ScrollContainer.new()
@@ -512,8 +532,17 @@ func _picker_refresh() -> void:
 	scroll.add_child(body)
 	if inspect_id != "":
 		var it := _item(inspect_id)
-		t.text = String(it.get("name", "")).to_upper()
-		_inspect(body, it)
+		if it.is_empty():
+			inspect_id = ""
+			infusing = false
+			_picker_refresh()
+			return
+		slot = String(it.slot)
+		t.text = ("INFUSE INTO " if infusing else "") + String(it.get("name", "")).to_upper()
+		if infusing:
+			_infuse_list(body, it)
+		else:
+			_inspect(body, it)
 		return
 	var bag := Gear.in_slot(gear, slot)
 	var worn_id := String(gear.equipped.get(slot, ""))
@@ -521,47 +550,69 @@ func _picker_refresh() -> void:
 		if (String(a.id) == worn_id) != (String(b.id) == worn_id):
 			return String(a.id) == worn_id
 		return float(a.power) > float(b.power))
-	t.text = "%s · %d CARRIED" % [String(Gear.SLOT_NAME[slot]).to_upper(), bag.size()]
+	t.text = "%s · %d / %d IN THE BAG" % [String(Gear.SLOT_NAME[slot]).to_upper(), Gear.bag_count(gear, slot), Gear.BAG_CAP]
 	if bag.is_empty():
 		_heading("Nothing for this slot yet: enemies, bosses, chests and the shops drop gear.", body)
 		return
-	var worn_p := float(Gear.worn(gear, slot).get("power", 0.0))
+	var grid := _grid(body)
+	for it: Dictionary in bag:
+		grid.add_child(_card(it))
+	var waiting := 0
+	for it: Dictionary in gear.get("postmaster", []):
+		if String(it.slot) == slot:
+			waiting += 1
+	if waiting > 0:
+		_heading("The POSTMASTER holds %d more for this slot (INVENTORY)." % waiting, body)
+
+func _grid(into: Control) -> GridContainer:
 	var grid := GridContainer.new()
 	grid.columns = 3
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid.add_theme_constant_override("h_separation", 6)
 	grid.add_theme_constant_override("v_separation", 6)
-	body.add_child(grid)
-	for it: Dictionary in bag:
-		var on := String(it.id) == worn_id
-		var b := Button.new()
-		b.focus_mode = Control.FOCUS_NONE
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size = Vector2(0, 92)
-		b.clip_text = true
-		b.add_theme_font_size_override("font_size", 12)
-		var rc: Color = RARITY.get(String(it.get("rarity", "")).to_lower(), RARITY.common)
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(rc.r * 0.3, rc.g * 0.3, rc.b * 0.3, 0.95)
-		sb.border_color = Color(0.55, 1.0, 0.8) if on else ELEMENT.get(String(it.get("element", "KINETIC")).to_upper(), rc)
-		sb.set_border_width_all(3 if on else 1)
-		sb.border_width_left = 6
-		sb.set_corner_radius_all(4)
-		b.add_theme_stylebox_override("normal", sb)
-		b.add_theme_stylebox_override("hover", sb)
-		b.add_theme_stylebox_override("pressed", sb)
-		var d := float(it.power) - worn_p
-		var arrow := "" if on else ("  ▲%d" % int(d) if d > 0.5 else ("  ▼%d" % int(-d) if d < -0.5 else ""))
-		b.text = "%s\n✦ %d%s\n%s" % [it.name, int(it.power), arrow, "EQUIPPED" if on else String(it.get("rarity", "")).capitalize()]
+	into.add_child(grid)
+	return grid
+
+## an item card: rarity colour, element edge, power against what the slot wears (▲ / ▼), worn / locked; tap to inspect
+func _card(it: Dictionary, act := Callable()) -> Button:
+	var on := Gear.is_worn(gear, String(it.id))
+	var worn_p := float(Gear.worn(gear, String(it.slot)).get("power", 0.0))
+	var b := Button.new()
+	b.focus_mode = Control.FOCUS_NONE
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.custom_minimum_size = Vector2(0, 92)
+	b.clip_text = true
+	b.add_theme_font_size_override("font_size", 12)
+	var rar := Gear.rarity_of(it)
+	var rc: Color = RARITY.get(rar, RARITY.common)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(rc.r * 0.3, rc.g * 0.3, rc.b * 0.3, 0.95)
+	sb.border_color = Color(0.55, 1.0, 0.8) if on else ELEMENT.get(String(it.get("element", "KINETIC")).to_upper(), rc)
+	sb.set_border_width_all(3 if on else 1)
+	sb.border_width_left = 6
+	sb.set_corner_radius_all(4)
+	b.add_theme_stylebox_override("normal", sb)
+	b.add_theme_stylebox_override("hover", sb)
+	b.add_theme_stylebox_override("pressed", sb)
+	var d := float(it.power) - worn_p
+	var arrow := "" if on else ("  ▲%d" % int(d) if d > 0.5 else ("  ▼%d" % int(-d) if d < -0.5 else ""))
+	var tag := "EQUIPPED" if on else (String(Gear.SLOT_NAME[it.slot]) if tab != "CHARACTER" else rar.capitalize())
+	b.text = "%s\n✦ %d%s\n%s%s" % [it.name, int(it.power), arrow, tag, "  · LOCKED" if bool(it.get("locked", false)) else ""]
+	if act.is_valid():
+		b.pressed.connect(act)
+	else:
+		var id := String(it.id)
 		b.pressed.connect(func() -> void:
-			inspect_id = String(it.id)
+			inspect_id = id
+			infusing = false
+			_confirm = ""
+			_said = ""
 			_refresh())
-		grid.add_child(b)
+	return b
 
 func _item(id: String) -> Dictionary:
-	for it: Dictionary in gear.get("items", []):
-		if String(it.id) == id:
-			return it
-	return {}
+	var at := Gear.find_any(gear, id)
+	return at.item if not at.is_empty() else {}
 
 ## Destiny's inspect: power against the worn one, the weapon's stat bars (the worn one's value marked) and perks, or the
 ## armour's set and its bonuses; then EQUIP (or TAKE OFF for the worn piece)
@@ -607,20 +658,213 @@ func _inspect(body: VBoxContainer, it: Dictionary) -> void:
 				l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				l.add_theme_font_size_override("font_size", 13)
 				body.add_child(l)
-	var act := Button.new()
-	act.text = "TAKE OFF" if on else "EQUIP"
-	act.custom_minimum_size = Vector2(0, 56)
-	act.add_theme_font_size_override("font_size", 18)
-	act.focus_mode = Control.FOCUS_NONE
-	act.pressed.connect(func() -> void:
-		if on:
-			Gear.unequip(gear, slot)
-		else:
-			Gear.equip(gear, String(it.id))
-		inspect_id = ""
-		picking = false
+	_actions(body, it, on)
+
+## the inspect card's buttons, Destiny's: EQUIP / TAKE OFF (or TO THE BAG from the vault and the Postmaster), then LOCK,
+## VAULT, INFUSE and DISMANTLE (two taps; the second shows what it gives)
+func _actions(body: VBoxContainer, it: Dictionary, on: bool) -> void:
+	var id := String(it.id)
+	var where := String(Gear.find_any(gear, id).get("where", "bag"))
+	var main := Button.new()
+	main.custom_minimum_size = Vector2(0, 56)
+	main.add_theme_font_size_override("font_size", 18)
+	main.focus_mode = Control.FOCUS_NONE
+	if where == "bag":
+		main.text = "TAKE OFF" if on else "EQUIP"
+		main.pressed.connect(func() -> void:
+			if on:
+				Gear.unequip(gear, slot)
+			else:
+				Gear.equip(gear, id)
+			inspect_id = ""
+			picking = tab == "CHARACTER"
+			_gear_saved())
+	else:
+		main.text = "TO THE BAG  (%d / %d)" % [Gear.bag_count(gear, String(it.slot)), Gear.BAG_CAP]
+		main.disabled = not Gear.bag_has_room(gear, String(it.slot))
+		main.pressed.connect(func() -> void:
+			_said = Gear.to_bag(gear, id)
+			if _said == "":
+				_said = "In the bag."
+			_gear_saved())
+	body.add_child(main)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	body.add_child(row)
+	var locked := bool(it.get("locked", false))
+	_small(row, "UNLOCK" if locked else "LOCK", func() -> void:
+		Gear.set_locked(gear, id, not locked)
+		_said = "Unlocked." if locked else "Locked: it can't be dismantled."
 		_gear_saved())
-	body.add_child(act)
+	if where != "vault":
+		var v := _small(row, "VAULT", func() -> void:
+			_said = Gear.to_vault(gear, id)
+			if _said == "":
+				_said = "Stowed in the vault."
+			_gear_saved())
+		v.disabled = on
+	var fuel := Gear.infuse_fuel(gear, id)
+	var inf := _small(row, "INFUSE (%d)" % fuel.size(), func() -> void:
+		infusing = true
+		_said = ""
+		_refresh())
+	inf.disabled = fuel.is_empty()
+	var pay: Array = Gear.DISMANTLE[Gear.rarity_of(it)]
+	var dis := _small(row, ("SURE? +%d NEX%s" % [int(pay[0]), _mat_text(int(pay[1]), int(pay[2]))]) if _confirm == id else "DISMANTLE", func() -> void:
+		if _confirm != id:
+			_confirm = id
+			_refresh()
+			return
+		_confirm = ""
+		var r := Gear.dismantle(gear, profile, id)
+		if bool(r.ok):
+			Gear.profile_save(profile)
+			profile_dirty = true
+			_said = "Dismantled: +%d Nex%s." % [int(r.nex), _mat_text(int(r.modules), int(r.cores))]
+			inspect_id = ""
+		else:
+			_said = String(r.why)
+		_gear_saved())
+	dis.disabled = on or locked
+	if _confirm == id:
+		dis.modulate = Color(1.0, 0.55, 0.45)
+	if _said != "":
+		var l := Label.new()
+		l.text = _said
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.add_theme_font_size_override("font_size", 13)
+		l.modulate = Color(0.7, 0.95, 0.8)
+		body.add_child(l)
+
+func _small(row: HBoxContainer, text: String, act: Callable) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.clip_text = true
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.custom_minimum_size = Vector2(0, 46)
+	b.add_theme_font_size_override("font_size", 12)
+	b.focus_mode = Control.FOCUS_NONE
+	b.pressed.connect(act)
+	row.add_child(b)
+	return b
+
+func _mat_text(modules: int, cores: int) -> String:
+	var t := ""
+	if modules > 0:
+		t += ", +%d Module%s" % [modules, "" if modules == 1 else "s"]
+	if cores > 0:
+		t += ", +%d Core%s" % [cores, "" if cores == 1 else "s"]
+	return t
+
+## INFUSE: the pieces that can feed this one (more power, same slot, from the bag, the vault or the Postmaster) and the
+## cost; tap one to infuse
+func _infuse_list(body: VBoxContainer, it: Dictionary) -> void:
+	var cost := Gear.infuse_cost(it)
+	var head := Label.new()
+	head.text = "✦ %d now. Feeding it a stronger %s gives it that power; the other piece is used up.\nCost: %s  (you have %d Modules, %d Cores, %d Nex)" % [
+		int(it.power), String(Gear.SLOT_NAME[it.slot]).to_lower(), Gear.cost_text(cost), Gear.material(gear, "modules"), Gear.material(gear, "cores"), int(profile.get("nex", 0))]
+	head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	head.add_theme_font_size_override("font_size", 13)
+	body.add_child(head)
+	var grid := _grid(body)
+	var target := String(it.id)
+	for f: Dictionary in Gear.infuse_fuel(gear, target):
+		var fid := String(f.id)
+		grid.add_child(_card(f, func() -> void: infuse_with(target, fid)))
+	if _said != "":
+		_heading(_said, body)
+
+func infuse_with(target: String, fuel: String) -> void:
+	var r := Gear.infuse(gear, profile, target, fuel)
+	infusing = false
+	if bool(r.ok):
+		Gear.profile_save(profile)
+		profile_dirty = true
+		_said = "Infused: ✦ %d." % int(r.power)
+	else:
+		_said = String(r.why)
+	_gear_saved()
+
+# --- INVENTORY and VAULT (Destiny's) --------------------------------------------------------------------------------------
+
+func _inventory_tab() -> void:
+	_note.text = "Currencies, materials and what each slot carries. Gear that arrives to a full slot waits at the Postmaster."
+	_heading("CURRENCIES")
+	_line("Nex", str(int(profile.get("nex", 0))))
+	_line("Shards", str(int(profile.get("shards", 0))))
+	_heading("MATERIALS")
+	_line("Upgrade Modules", str(Gear.material(gear, "modules")))
+	_line("Enhancement Cores", str(Gear.material(gear, "cores")))
+	_heading("THE BAG")
+	for s in Gear.WEAPON_SLOTS + Gear.ARMOR_SLOTS:
+		var sl: String = s
+		var b := _row("%s   %d / %d" % [String(Gear.SLOT_NAME[sl]), Gear.bag_count(gear, sl), Gear.BAG_CAP], false, RARITY.common, func() -> void:
+			show_tab("CHARACTER")
+			slot = sl
+			picking = true
+			_refresh(), 40)
+		if Gear.bag_count(gear, sl) >= Gear.BAG_CAP:
+			b.modulate = Color(1.0, 0.75, 0.45)
+	var post: Array = gear.get("postmaster", [])
+	_heading("POSTMASTER   %d / %d" % [post.size(), Gear.POSTMASTER_CAP])
+	if post.is_empty():
+		_line("Nothing waiting.", "")
+		return
+	_row("PULL ALL THAT FITS", false, Color(0.7, 0.95, 1.0), func() -> void: pull_all(), 44)
+	var grid := _grid(_list)
+	for it: Dictionary in post:
+		grid.add_child(_card(it))
+
+## the Postmaster's pieces into the bag, as many as fit
+func pull_all() -> int:
+	var moved := 0
+	for it: Dictionary in (gear.get("postmaster", []) as Array).duplicate():
+		if Gear.bag_has_room(gear, String(it.slot)) and Gear.to_bag(gear, String(it.id)) == "":
+			moved += 1
+	_note.text = "%d to the bag." % moved
+	_gear_saved()
+	return moved
+
+func _vault_tab() -> void:
+	var vault: Array = gear.get("vault", [])
+	_note.text = "VAULT   %d / %d.  Stow from a piece's card (VAULT); tap one here to pull it back." % [vault.size(), Gear.VAULT_CAP]
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	_list.add_child(row)
+	for f in [["all", "ALL"], ["weapons", "WEAPONS"], ["armour", "ARMOUR"]]:
+		var key: String = f[0]
+		var b := _small(row, String(f[1]), func() -> void:
+			vault_filter = key
+			_refresh())
+		if vault_filter == key:
+			b.modulate = Color(0.55, 1.0, 0.8)
+	var order: Array = Gear.WEAPON_SLOTS + Gear.ARMOR_SLOTS
+	var shown: Array = vault.filter(func(it: Dictionary) -> bool:
+		return vault_filter == "all" or (vault_filter == "weapons") == (String(it.slot) in Gear.WEAPON_SLOTS))
+	shown.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if a.slot != b.slot:
+			return order.find(a.slot) < order.find(b.slot)
+		return int(a.power) > int(b.power))
+	if shown.is_empty():
+		_line("The vault is empty.", "")
+		return
+	var grid := _grid(_list)
+	for it: Dictionary in shown:
+		grid.add_child(_card(it))
+
+func _line(left: String, right: String) -> void:
+	var h := HBoxContainer.new()
+	var a := Label.new()
+	a.text = left
+	a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	a.add_theme_font_size_override("font_size", 15)
+	h.add_child(a)
+	var b := Label.new()
+	b.text = right
+	b.add_theme_font_size_override("font_size", 15)
+	b.add_theme_color_override("font_color", Color(0.96, 0.82, 0.4))
+	h.add_child(b)
+	_list.add_child(h)
 
 func _weapon_stats(it: Dictionary) -> Dictionary:
 	var w := it.duplicate()
@@ -769,7 +1013,7 @@ func wear_saved(i: int) -> void:
 	_look_saved()
 
 ## puts saved outfit `i` on `look` (only what is still owned) and its armour style on `gear` (if still owned); true when
-## the style changed (the quick menu, front/quick_menu.gd, wears outfits through this too)
+## the style changed
 static func apply_saved(look: Dictionary, gear: Dictionary, i: int) -> bool:
 	var saved: Array = look.get("saved_outfits", [])
 	if i < 0 or i >= saved.size():
@@ -850,18 +1094,20 @@ func _look_saved() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
 	if k and k.pressed and not k.echo and k.keycode in [KEY_ESCAPE, KEY_I, KEY_TAB]:
-		if picking and k.keycode == KEY_ESCAPE:
+		if (picking or inspect_id != "") and k.keycode == KEY_ESCAPE:
 			picking = false
 			inspect_id = ""
+			infusing = false
 			_refresh()
 		else:
 			close_menu()
 		get_viewport().set_input_as_handled()
 	var j := event as InputEventJoypadButton
 	if j and j.pressed and j.button_index in [JOY_BUTTON_BACK, JOY_BUTTON_B]:
-		if picking and j.button_index == JOY_BUTTON_B:
+		if (picking or inspect_id != "") and j.button_index == JOY_BUTTON_B:
 			picking = false
 			inspect_id = ""
+			infusing = false
 			_refresh()
 		else:
 			close_menu()
@@ -881,6 +1127,17 @@ func close_menu() -> void:
 ## saves its copy must not undo the menu), gunplay re-reads the worn guns, and the player's body is re-dressed
 func _catch_up() -> void:
 	catch_up(get_tree(), look, gear, gear_dirty, look_dirty, self)
+	if profile_dirty:
+		# Nex from dismantling or spent infusing: a view's own copy of the profile (street `wallet`, a mission's
+		# `profile`) takes it, or its next save would undo it
+		var fresh := Gear.profile_load()
+		for n in get_tree().root.find_children("*", "", true, false):
+			for key in ["wallet", "profile"]:
+				if n == self or not (key in n):
+					continue
+				var p: Variant = n.get(key)
+				if p is Dictionary and (p as Dictionary).has("nex") and (p as Dictionary).has("xp"):
+					(p as Dictionary).nex = int(fresh.get("nex", 0))
 
 static func catch_up(tree: SceneTree, look: Dictionary, gear: Dictionary, gear_dirty: bool, look_dirty: bool, skip: Node = null) -> void:
 	if gear_dirty:

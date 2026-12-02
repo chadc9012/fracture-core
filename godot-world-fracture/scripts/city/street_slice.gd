@@ -609,7 +609,9 @@ func _after_enemies() -> void:
 		var it := Gear.roll_drop(gear, source, randf(), Gear.operator_power(gear, int(wallet.get("level", 1))), randi())
 		if not it.is_empty():
 			Gear.save(gear)
-			controls.toast("Picked up %s · %d" % [it.name, int(it.power)]))
+			# a full slot sends it to the Postmaster (gear_store.gd settle, Destiny's inventory)
+			var post := String(Gear.find_any(gear, String(it.id)).get("where", "")) == "postmaster"
+			controls.toast("Picked up %s · %d%s" % [it.name, int(it.power), "  ·  full: sent to the Postmaster" if post else ""]))
 	var inv := Button.new()
 	inv.text = "INVENTORY"
 	inv.pressed.connect(func() -> void: controls.open_character())    # the character menu (front/character_menu.gd)

@@ -33,7 +33,8 @@ static func fresh() -> Dictionary:
 		var it: Dictionary = (g as Dictionary).duplicate()
 		items.append(it)
 		equipped[it.slot] = it.id
-	return { "items": items, "equipped": equipped, "transmog": {}, "outfit": "", "next_id": 1, "outfits": [], "furniture": [], "contraband": [] }
+	return { "items": items, "equipped": equipped, "transmog": {}, "outfit": "", "next_id": 1, "outfits": [], "furniture": [], "contraband": [],
+		"vault": [], "postmaster": [], "materials": {} }
 
 static func load_save() -> Dictionary:
 	var f := FileAccess.open(PATH, FileAccess.READ)
@@ -44,13 +45,28 @@ static func load_save() -> Dictionary:
 	return fresh()
 
 static func save(d: Dictionary) -> void:
+	settle(d)
 	var f := FileAccess.open(PATH, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(d))
 
 ## drops unknown slots and dangling equips
 static func clean(d: Dictionary) -> Dictionary:
-	var out := { "items": [], "equipped": {}, "transmog": {}, "outfit": str(d.get("outfit", "")), "next_id": int(d.get("next_id", 1)), "outfits": [], "furniture": [], "contraband": [] }
+	var out := { "items": [], "equipped": {}, "transmog": {}, "outfit": str(d.get("outfit", "")), "next_id": int(d.get("next_id", 1)), "outfits": [], "furniture": [], "contraband": [],
+		"vault": [], "postmaster": [], "materials": {}, "gone": [] }
+	for g in d.get("gone", []):
+		if g is String:
+			out.gone.append(g)
+	out.gone = out.gone.slice(maxi(0, out.gone.size() - GONE_CAP))
+	for k in ["vault", "postmaster"]:
+		for it in d.get(k, []):
+			if it is Dictionary and it.has("id") and (it.get("slot", "") in WEAPON_SLOTS or it.get("slot", "") in ARMOR_SLOTS):
+				out[k].append(it)
+	var mats: Variant = d.get("materials", {})
+	if mats is Dictionary:
+		for m in MATERIALS:
+			if int(mats.get(m, 0)) > 0:
+				out.materials[m] = int(mats[m])
 	for cid in d.get("contraband", []):
 		if cid is String and CONTRABAND.has(cid) and cid not in out.contraband:
 			out.contraband.append(cid)
@@ -189,6 +205,195 @@ static func roll_drop(d: Dictionary, source: String, roll: float, op_power: floa
 	it.source = "Drop"
 	d.items.append(it)
 	return it
+
+# --------------------------------------------------------------------------------------------- Destiny's inventory
+## (owner, Dec 1: "do a inventory system like destiny"). Each slot carries what's worn plus BAG_CAP more in `items`;
+## anything past that — a drop, a buy, a reward — goes to the POSTMASTER (`postmaster`, the oldest lost past
+## POSTMASTER_CAP) as soon as the save is written (`settle`, called by `save`, so every way gear arrives is covered). The
+## VAULT (`vault`, VAULT_CAP) holds what you stow. A locked piece can't be dismantled; dismantling pays Nex into the
+## profile and materials (`materials`: Upgrade Modules, Enhancement Cores) by rarity; INFUSION feeds a higher-power piece
+## of the same slot into the one you keep (it takes that power; the fuel is gone) for modules and Nex.
+const BAG_CAP := 9
+const VAULT_CAP := 500
+const POSTMASTER_CAP := 21
+const MATERIALS := { "modules": "Upgrade Module", "cores": "Enhancement Core" }
+## the ids dismantled or infused away (the cloud merge must not bring them back from an older copy)
+const GONE_CAP := 600
+## what a piece breaks down into, by rarity: Nex, modules, cores
+const DISMANTLE := {
+	"common": [40, 0, 0], "uncommon": [80, 0, 0], "rare": [150, 1, 0], "epic": [300, 1, 0], "legendary": [300, 1, 1],
+	"exotic": [600, 1, 2],
+}
+## infusing into a piece of this rarity costs [modules, cores, Nex]
+const INFUSE_COST := { "exotic": [1, 1, 1500], "legendary": [1, 0, 1000], "epic": [1, 0, 1000] }
+
+static func rarity_of(it: Dictionary) -> String:
+	var r := String(it.get("rarity", "")).to_lower()
+	if r == "" and String(it.get("set", "")) != "":
+		r = "legendary"          # set armour has no rarity of its own: it's a legendary set piece
+	return r if DISMANTLE.has(r) else "common"
+
+## where a piece is: {item, where: "bag" / "vault" / "postmaster"} ({} when it isn't anywhere)
+static func find_any(d: Dictionary, id: String) -> Dictionary:
+	for k in ["items", "vault", "postmaster"]:
+		for it in d.get(k, []):
+			if String(it.id) == id:
+				return { "item": it, "where": "bag" if k == "items" else k }
+	return {}
+
+static func is_worn(d: Dictionary, id: String) -> bool:
+	return id in (d.get("equipped", {}) as Dictionary).values()
+
+## the unequipped pieces a slot's bag holds, and whether one more fits
+static func bag_count(d: Dictionary, slot: String) -> int:
+	var n := 0
+	for it in d.items:
+		if it.slot == slot and not is_worn(d, String(it.id)):
+			n += 1
+	return n
+
+static func bag_has_room(d: Dictionary, slot: String) -> bool:
+	return bag_count(d, slot) < BAG_CAP
+
+## past BAG_CAP in a slot, the newest pieces go to the Postmaster; past its cap the oldest there are lost
+static func settle(d: Dictionary) -> void:
+	if not d.has("postmaster"):
+		d.postmaster = []
+	if not d.has("vault"):
+		d.vault = []
+	for slot in WEAPON_SLOTS + ARMOR_SLOTS:
+		while bag_count(d, slot) > BAG_CAP:
+			for i in range(d.items.size() - 1, -1, -1):
+				var it: Dictionary = d.items[i]
+				if it.slot == slot and not is_worn(d, String(it.id)):
+					d.items.remove_at(i)
+					d.postmaster.append(it)
+					break
+	while d.postmaster.size() > POSTMASTER_CAP:
+		d.postmaster.remove_at(0)
+
+static func _take(d: Dictionary, id: String) -> Dictionary:
+	for k in ["items", "vault", "postmaster"]:
+		var list: Array = d.get(k, [])
+		for i in list.size():
+			if String(list[i].id) == id:
+				var it: Dictionary = list[i]
+				list.remove_at(i)
+				return it
+	return {}
+
+## to the vault (from the bag or the Postmaster); "" or why not
+static func to_vault(d: Dictionary, id: String) -> String:
+	var at := find_any(d, id)
+	if at.is_empty() or at.where == "vault":
+		return "It isn't in your bag."
+	if is_worn(d, id):
+		return "Take it off first."
+	if d.get("vault", []).size() >= VAULT_CAP:
+		return "The vault is full."
+	d.vault.append(_take(d, id))
+	return ""
+
+## to the bag (from the vault or the Postmaster); "" or why not
+static func to_bag(d: Dictionary, id: String) -> String:
+	var at := find_any(d, id)
+	if at.is_empty() or at.where == "bag":
+		return ""
+	if not bag_has_room(d, String(at.item.slot)):
+		return "No room — %s is full (%d)." % [String(SLOT_NAME[at.item.slot]), BAG_CAP]
+	d.items.append(_take(d, id))
+	return ""
+
+static func _mark_gone(d: Dictionary, id: String) -> void:
+	if not d.has("gone") or not (d.gone is Array):
+		d.gone = []
+	d.gone.append(id)
+	if d.gone.size() > GONE_CAP:
+		d.gone = d.gone.slice(d.gone.size() - GONE_CAP)
+
+static func set_locked(d: Dictionary, id: String, on: bool) -> void:
+	var at := find_any(d, id)
+	if not at.is_empty():
+		if on:
+			at.item.locked = true
+		else:
+			(at.item as Dictionary).erase("locked")
+
+static func material(d: Dictionary, m: String) -> int:
+	return int((d.get("materials", {}) as Dictionary).get(m, 0))
+
+static func add_material(d: Dictionary, m: String, n: int) -> void:
+	if not d.has("materials") or not (d.materials is Dictionary):
+		d.materials = {}
+	d.materials[m] = maxi(0, material(d, m) + n)
+
+## breaks a piece down: Nex into the profile, materials into the save. {ok, why, nex, modules, cores}
+static func dismantle(d: Dictionary, profile: Dictionary, id: String) -> Dictionary:
+	var at := find_any(d, id)
+	if at.is_empty():
+		return { "ok": false, "why": "It's gone." }
+	if is_worn(d, id):
+		return { "ok": false, "why": "You're wearing it." }
+	if bool(at.item.get("locked", false)):
+		return { "ok": false, "why": "It's locked." }
+	var pay: Array = DISMANTLE[rarity_of(at.item)]
+	_take(d, id)
+	_mark_gone(d, id)
+	profile.nex = int(profile.get("nex", 0)) + int(pay[0])
+	add_material(d, "modules", int(pay[1]))
+	add_material(d, "cores", int(pay[2]))
+	return { "ok": true, "why": "", "nex": int(pay[0]), "modules": int(pay[1]), "cores": int(pay[2]) }
+
+## what infusing into `it` costs: [modules, cores, Nex] (rarer pieces cost more; commons cost a little Nex)
+static func infuse_cost(it: Dictionary) -> Array:
+	return INFUSE_COST.get(rarity_of(it), [0, 0, 250])
+
+## the pieces that could feed `target`: same slot, more power, not worn, anywhere you keep things
+static func infuse_fuel(d: Dictionary, target_id: String) -> Array:
+	var t := find_any(d, target_id)
+	if t.is_empty():
+		return []
+	var out: Array = []
+	for k in ["items", "vault", "postmaster"]:
+		for it in d.get(k, []):
+			if it.slot == t.item.slot and String(it.id) != target_id and int(it.power) > int(t.item.power) and not is_worn(d, String(it.id)):
+				out.append(it)
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.power) > int(b.power))
+	return out
+
+## feeds `fuel_id` into `target_id`: the target takes the fuel's power, the fuel is gone. {ok, why, power}
+static func infuse(d: Dictionary, profile: Dictionary, target_id: String, fuel_id: String) -> Dictionary:
+	var t := find_any(d, target_id)
+	var f := find_any(d, fuel_id)
+	if t.is_empty() or f.is_empty() or target_id == fuel_id:
+		return { "ok": false, "why": "Pick something to infuse." }
+	if f.item.slot != t.item.slot:
+		return { "ok": false, "why": "Only a piece of the same slot." }
+	if int(f.item.power) <= int(t.item.power):
+		return { "ok": false, "why": "It has to have more power." }
+	if is_worn(d, fuel_id):
+		return { "ok": false, "why": "Take the other one off first." }
+	if bool(f.item.get("locked", false)):
+		return { "ok": false, "why": "The other one is locked." }
+	var cost := infuse_cost(t.item)
+	if material(d, "modules") < int(cost[0]) or material(d, "cores") < int(cost[1]) or int(profile.get("nex", 0)) < int(cost[2]):
+		return { "ok": false, "why": "Costs %s." % cost_text(cost) }
+	add_material(d, "modules", -int(cost[0]))
+	add_material(d, "cores", -int(cost[1]))
+	profile.nex = int(profile.get("nex", 0)) - int(cost[2])
+	t.item.power = int(f.item.power)
+	_take(d, fuel_id)
+	_mark_gone(d, fuel_id)
+	return { "ok": true, "why": "", "power": int(t.item.power) }
+
+static func cost_text(cost: Array) -> String:
+	var parts: Array = []
+	if int(cost[0]) > 0:
+		parts.append("%d Upgrade Module%s" % [int(cost[0]), "" if int(cost[0]) == 1 else "s"])
+	if int(cost[1]) > 0:
+		parts.append("%d Enhancement Core%s" % [int(cost[1]), "" if int(cost[1]) == 1 else "s"])
+	parts.append("%d Nex" % int(cost[2]))
+	return " + ".join(parts)
 
 # --------------------------------------------------------------------------------------------- shops (the mall)
 const PROFILE := "user://profile.json"
