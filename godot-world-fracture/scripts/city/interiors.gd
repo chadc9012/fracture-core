@@ -20,7 +20,7 @@ const DOORS := {
 	"office": "HELIX SYSTEMS · FLOOR 31",
 	"parking": "UNDERGROUND PARKING",
 	"metro": "METRO · CENTRAL LINE",
-	"tower": "THE TOWER · VANGUARD PLAZA",
+	"tower": "HIGHWATCH · THE TERRACE",
 }
 
 ## the rooms you walk into from a 3D region's Street View rather than off a street slice's avenue (venue_interiors.gd;
@@ -880,100 +880,350 @@ static func _metro(v) -> void:
 	v.staff([[Vector3(-6.0, 0, -9.0), 0.6, "npc-police", "female"]])
 	v.people([[Vector3(-4.0, 0, -14.0), 0.8], [Vector3(-1.0, 0, -28.0), -PI * 0.5], [Vector3(-5.5, 0, -36.0), 1.6], [Vector3(-0.5, 0, -46.0), -1.2]], 43)
 
-# --------------------------------------------------------------------------------------------- the Tower
-## THE TOWER (owner, Dec 1: a Destiny Tower hub in Nexus): a tall hall round THE BEACON (a lit sphere over a plinth), the
-## four vendors at their counters (progress/vendors.gd: the Vanguard's Commander Hale at the back, the Crucible's Marshal
-## Vorn and Iris Kade the gunsmith down the sides, Dex the street king by the door), the BOUNTY BOARD, the POSTMASTER and
-## the VAULT. ENTER at a counter opens its screen (front/vendor_screen.gd); the Postmaster hands over what fits in the bag;
-## the Vault opens the character menu on VAULT.
-const TOWER_VENDORS := {
-	"vanguard": [Vector3(0, 0, -39.8), 0.0, Vector3(0, 0, -36.2)],
-	"crucible": [Vector3(-19.6, 0, -26.0), PI * 0.5, Vector3(-16.4, 0, -26.0)],
-	"gunsmith": [Vector3(19.6, 0, -26.0), -PI * 0.5, Vector3(16.4, 0, -26.0)],
-	"street": [Vector3(19.6, 0, -11.0), -PI * 0.5, Vector3(16.4, 0, -11.0)],
+# --------------------------------------------------------------------------------------------- HIGHWATCH
+## HIGHWATCH (owner, Dec 1: a Destiny-style hub; Dec 2: "the tower can look better … compare destinys tower to my tower and
+## fix the difference", with original names). Laid out the way that kind of hub works: an OPEN-AIR TERRACE on top of the
+## Spearhead Command citadel, high over Nexus City at golden hour, with THE FRACTURE (a vast broken shard, lit from inside
+## its cracks, a ring of debris turning round it) hanging in the sky over the skyline. You come up the ELEVATOR at the
+## front by the DEAD DROP and the LOCKER terminals; the COURTYARD in the middle (a tree, benches, a ball to kick about);
+## the BAZAAR down the left under an awning (the WEAPONSMITH, the ARMORER, the CIPHER DECODER); the HANGAR on the right
+## (MAGS DELGADO, the HANGAR's vendor, by a parked hover bike and a car); SPEARHEAD COMMAND at the back rail over the city
+## (COMMANDER IDRIS OKAFOR at the holo-table); the KILLBOX's PITMASTER on the right balcony; the BOUNTY BOARD; and on
+## weekends THE PEDDLER in the back-left corner. ENTER at a counter opens its screen (front/vendor_screen.gd).
+const TOWER_SPOTS := {
+	# id: [vendor stands at, faces (yaw), spot (where you stand), sign / banner at]
+	"vanguard": [Vector3(0, 0, -66.0), 0.0, Vector3(0, 0, -56.5)],
+	"crucible": [Vector3(33.0, 0, -56.0), -PI * 0.5, Vector3(29.0, 0, -56.0)],
+	"gunsmith": [Vector3(-33.0, 0, -22.0), PI * 0.5, Vector3(-28.5, 0, -22.0)],
+	"armorer": [Vector3(-33.0, 0, -34.0), PI * 0.5, Vector3(-28.5, 0, -34.0)],
+	"decoder": [Vector3(-33.0, 0, -46.0), PI * 0.5, Vector3(-28.5, 0, -46.0)],
+	"street": [Vector3(31.0, 0, -26.0), -PI * 0.5, Vector3(26.5, 0, -26.0)],
+	"peddler": [Vector3(-34.0, 0, -63.0), PI * 0.25, Vector3(-30.5, 0, -59.5)],
 }
 
 static func _tower(v) -> void:
 	var Vendors = load("res://scripts/progress/vendors.gd")
-	var r := Rect2(-22, -44, 44, 44)
-	v.environment(Color(0.55, 0.65, 0.8), 0.42, Color(0.01, 0.015, 0.025), true)
-	v.shell(r, 11.0, v.mat(Color(0.16, 0.17, 0.19), 0.35, 0.2), v.mat(Color(0.22, 0.24, 0.27), 0.8), v.mat(Color(0.06, 0.07, 0.09), 0.9), 5.0)
-	var stone = v.mat(Color(0.3, 0.31, 0.33), 0.7)
-	var trim = v.mat(Color(0.75, 0.62, 0.36), 0.35, 0.8)
-	# the floor's inlay: a gold ring round the plinth and a runner to the door
-	v.box(Vector3(1.2, 0.03, 24.0), Vector3(0, 0.02, -8.0), v.mat(Color(0.12, 0.13, 0.15), 0.85, 0.0), false)
-	for k in 32:
-		var a := TAU * k / 32.0
-		v.box(Vector3(0.5, 0.03, 0.18), Vector3(cos(a) * 8.0, 0.025, -24.0 + sin(a) * 8.0), trim, false)
-	# THE BEACON: a lit sphere over a stepped plinth, a ring turning round it
-	v.cyl(4.2, 0.4, Vector3(0, 0, -24.0), stone)
-	v.cyl(3.0, 0.8, Vector3(0, 0.4, -24.0), stone)
-	var orb := MeshInstance3D.new()
-	var sm := SphereMesh.new()
-	sm.radius = 2.0
-	sm.height = 4.0
-	orb.mesh = sm
-	orb.material_override = v.glow(Color(0.55, 0.72, 1.0), 0.75)
-	orb.position = Vector3(0, 6.2, -24.0)
-	v.world.add_child(orb)
-	var ring := MeshInstance3D.new()
-	var tm := TorusMesh.new()
-	tm.inner_radius = 2.9
-	tm.outer_radius = 3.1
-	ring.mesh = tm
-	ring.material_override = v.glow(Color(0.96, 0.82, 0.4), 1.6)
-	ring.position = orb.position
-	v.world.add_child(ring)
-	v.animate.append(func(dt: float) -> void:
-		ring.rotation.y += dt * 0.3
-		ring.rotation.x = 0.35 * sin(Time.get_ticks_msec() / 2400.0)
-		orb.position.y = 6.2 + 0.18 * sin(Time.get_ticks_msec() / 1500.0))
-	v.light(Vector3(0, 6.2, -24.0), Color(0.7, 0.82, 1.0), 1.4, 24.0)
-	v.spot("beacon", "THE BEACON", Vector3(0, 0, -18.8), 2.2)
-	# columns down both sides
-	for zz: float in [-6.0, -16.0, -32.0]:
-		for sx: float in [-1.0, 1.0]:
-			v.cyl(0.7, 11.0, Vector3(sx * 11.0, 0, zz), stone)
-			v.box(Vector3(1.8, 0.4, 1.8), Vector3(sx * 11.0, 10.6, zz), trim, false)
-	v.sign("THE TOWER", Vector3(0, 9.0, -43.7), 0.0, Color(0.96, 0.82, 0.4), 150, true)
-	# the vendors: a counter, their banner and name, the person, the spot
-	for id in TOWER_VENDORS:
-		var e: Array = TOWER_VENDORS[id]
-		var vd: Dictionary = Vendors.VENDORS[id]
+	var r := Rect2(-40, -70, 80, 70)
+	# golden hour, open sky
+	var env := Environment.new()
+	var sky := Sky.new()
+	var sm := ProceduralSkyMaterial.new()
+	sm.sky_top_color = Color(0.1, 0.18, 0.36)
+	sm.sky_horizon_color = Color(0.98, 0.62, 0.38)
+	sm.ground_horizon_color = Color(0.55, 0.38, 0.32)
+	sm.ground_bottom_color = Color(0.06, 0.07, 0.1)
+	sm.sun_angle_max = 30.0
+	sky.sky_material = sm
+	env.background_mode = Environment.BG_SKY
+	env.sky = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.55, 0.6, 0.78)
+	env.ambient_light_energy = 0.55
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.glow_enabled = true
+	env.glow_intensity = 0.7
+	env.glow_bloom = 0.06
+	env.fog_enabled = true
+	env.fog_light_color = Color(0.62, 0.42, 0.42)
+	env.fog_density = 0.0004
+	env.fog_sky_affect = 0.0
+	var we := WorldEnvironment.new()
+	we.environment = env
+	v.world.add_child(we)
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-14, -35, 0)
+	sun.light_color = Color(1.0, 0.78, 0.55)
+	sun.light_energy = 1.3
+	sun.shadow_enabled = false
+	v.world.add_child(sun)
+	v.cam_far = 2500.0
+	v.room = Rect2(r.position + Vector2(1.0, 1.0), r.size - Vector2(2.0, 2.0))
+	v.spawn = Vector3(0, 0, -7.0)
+	var stone = v.mat(Color(0.62, 0.58, 0.52), 0.85)
+	var pale = v.mat(Color(0.78, 0.74, 0.66), 0.8)
+	var dark = v.mat(Color(0.2, 0.21, 0.23), 0.6, 0.3)
+	var trim = v.mat(Color(0.82, 0.66, 0.36), 0.35, 0.8)
+	# the terrace: paving, a darker inlaid path, the parapet rail all round (an obstacle), the wall and elevator at the front
+	v.box(Vector3(r.size.x, 1.0, r.size.y), Vector3(0, -0.5, r.get_center().y), stone, false)
+	v.box(Vector3(4.0, 0.03, 54.0), Vector3(0, 0.02, -32.0), v.mat(Color(0.45, 0.42, 0.38), 0.7), false)
+	for k in 9:
+		v.box(Vector3(r.size.x - 2.0, 0.02, 0.12), Vector3(0, 0.025, -6.0 - k * 7.0), v.mat(Color(0.5, 0.46, 0.4), 0.8), false)
+	for side in [[Vector3(0.6, 1.1, r.size.y), Vector3(r.position.x + 0.3, 0.55, r.get_center().y)], [Vector3(0.6, 1.1, r.size.y), Vector3(r.end.x - 0.3, 0.55, r.get_center().y)],
+			[Vector3(r.size.x, 1.1, 0.6), Vector3(0, 0.55, r.position.y + 0.3)]]:
+		v.box(side[0], side[1], pale)
+		v.box(Vector3(side[0].x + 0.1, 0.08, side[0].z + 0.1), side[1] + Vector3(0, 0.6, 0), trim, false)
+	# the front: the citadel's upper wall with the elevator doors
+	v.box(Vector3(r.size.x, 9.0, 1.0), Vector3(0, 4.5, -0.5), pale)
+	v.box(Vector3(4.0, 3.2, 0.1), Vector3(0, 1.6, -1.05), v.glow(Color(0.95, 0.85, 0.65), 0.9), false)
+	v.box(Vector3(5.0, 0.3, 0.3), Vector3(0, 3.4, -1.1), trim, false)
+	v.sign("ELEVATOR · THE AVENUE", Vector3(0, 4.2, -1.1), 0.0, Color(1.0, 0.92, 0.75), 48, true)
+	v.sign("HIGHWATCH", Vector3(0, 7.2, -1.1), 0.0, Color(0.96, 0.82, 0.4), 150, true)
+	v.spot("exit", "ELEVATOR · BACK TO THE STREET", Vector3(0, 0, -2.6), 2.0)
+	# the Dead Drop and the Locker terminals by the elevator
+	_kiosk(v, Vector3(-9.0, 0, -4.0), Color(1.0, 0.78, 0.4), "DEAD DROP", "postmaster")
+	_kiosk(v, Vector3(9.0, 0, -4.0), Color(0.45, 0.7, 1.0), "LOCKER", "vault")
+	_kiosk(v, Vector3(16.0, 0, -4.0), Color(0.45, 0.7, 1.0), "LOCKER", "vault2")
+	# the bounty board: a lit board on two posts by the courtyard
+	v.box(Vector3(5.0, 3.0, 0.2), Vector3(-14.0, 2.6, -14.0), dark, false)
+	v.box(Vector3(4.6, 2.6, 0.05), Vector3(-14.0, 2.6, -13.88), v.glow(Color(0.35, 0.8, 0.45), 0.7), false)
+	for x in [-16.3, -11.7]:
+		v.cyl(0.12, 4.2, Vector3(x, 0, -14.0), trim)
+	v.sign("BOUNTY BOARD", Vector3(-14.0, 4.5, -13.85), 0.0, Color(0.55, 0.95, 0.6), 64, true)
+	v.spot("bounties", "BOUNTY BOARD", Vector3(-14.0, 0, -11.6), 2.2)
+	# the courtyard: a round planter with its tree, benches, lamps, the ball
+	v.cyl(4.0, 0.7, Vector3(0, 0, -32.0), pale)
+	v.cyl(3.6, 0.72, Vector3(0, 0, -32.0), v.mat(Color(0.25, 0.2, 0.14), 1.0), false)
+	v.cyl(0.45, 6.0, Vector3(0, 0.7, -32.0), v.mat(Color(0.35, 0.26, 0.18), 0.9))
+	var leaf = v.mat(Color(0.86, 0.55, 0.32), 0.9)
+	for k in 7:
+		var a := TAU * k / 7.0
+		var crown := MeshInstance3D.new()
+		var sph := SphereMesh.new()
+		sph.radius = 2.4
+		sph.height = 3.6
+		crown.mesh = sph
+		crown.material_override = leaf
+		crown.position = Vector3(cos(a) * 1.9, 6.6 + (k % 2) * 0.8, -32.0 + sin(a) * 1.9)
+		v.static_root.add_child(crown)
+	for k in 6:
+		var a := TAU * k / 6.0 + 0.5
+		var at := Vector3(cos(a) * 7.5, 0, -32.0 + sin(a) * 7.5)
+		var bench: MeshInstance3D = v.box(Vector3(2.4, 0.45, 0.7), at + Vector3(0, 0.25, 0), v.mat(Color(0.45, 0.32, 0.2), 0.8), false)
+		bench.rotation.y = -a + PI * 0.5
+	for lp in [Vector3(-10, 0, -22), Vector3(10, 0, -22), Vector3(-10, 0, -44), Vector3(10, 0, -44)]:
+		v.cyl(0.09, 4.0, lp, dark)
+		v.box(Vector3(0.5, 0.5, 0.5), lp + Vector3(0, 4.2, 0), v.glow(Color(1.0, 0.85, 0.6), 1.6), false)
+		v.light(lp + Vector3(0, 4.0, 0), Color(1.0, 0.82, 0.55), 0.8, 10.0)
+	_ball(v, Vector3(5.0, 0, -22.0))
+	# the bazaar down the left: an awning on posts over three stalls
+	v.box(Vector3(9.0, 0.25, 34.0), Vector3(-34.5, 5.2, -34.0), v.mat(Color(0.55, 0.22, 0.18), 0.9), false)
+	for z in [-17.0, -28.0, -40.0, -51.0]:
+		v.cyl(0.25, 5.2, Vector3(-30.3, 0, z), trim)
+	v.sign("THE BAZAAR", Vector3(-30.2, 5.7, -34.0), PI * 0.5, Color(1.0, 0.85, 0.55), 80, true)
+	# the hangar on the right: a roof and back wall over a parked hover bike and a car
+	v.box(Vector3(14.0, 0.4, 24.0), Vector3(32.0, 7.0, -28.0), dark, false)
+	v.box(Vector3(0.5, 7.0, 24.0), Vector3(38.8, 3.5, -28.0), pale)
+	for z in [-16.5, -39.5]:
+		v.box(Vector3(14.0, 7.0, 0.5), Vector3(32.0, 3.5, z), pale)
+	v.model("res://models/fleet/aether-hoverbike.glb", Vector3(31.5, 0, -19.5), PI * 0.5, 3.4)
+	v.model("res://models/fleet/armored-muscle.glb", Vector3(32.0, 0, -35.0), PI * 0.5, 5.0)
+	v.sign("HANGAR", Vector3(25.2, 6.2, -28.0), -PI * 0.5, Color(0.98, 0.86, 0.2), 110, true)
+	v.light(Vector3(30.0, 6.0, -28.0), Color(1.0, 0.92, 0.8), 1.2, 16.0)
+	# Spearhead Command at the back rail: a raised dais, the holo-table, banners
+	v.box(Vector3(22.0, 0.5, 9.0), Vector3(0, 0.25, -64.5), pale, false)
+	v.cyl(2.2, 1.0, Vector3(0, 0.5, -61.0), dark)
+	var holo := MeshInstance3D.new()
+	var hm := CylinderMesh.new()
+	hm.top_radius = 2.0
+	hm.bottom_radius = 2.0
+	hm.height = 0.05
+	holo.mesh = hm
+	holo.material_override = v.glow(Color(0.45, 0.75, 1.0), 1.4)
+	holo.position = Vector3(0, 1.55, -61.0)
+	v.static_root.add_child(holo)
+	# the holo-globe turning over the table, and Spearhead Command's banners on the rail
+	var globe := MeshInstance3D.new()
+	var gs := SphereMesh.new()
+	gs.radius = 1.3
+	gs.height = 2.6
+	globe.mesh = gs
+	var gm: StandardMaterial3D = v.glow(Color(0.45, 0.75, 1.0), 0.9).duplicate()
+	gm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	gm.albedo_color.a = 0.45
+	globe.material_override = gm
+	globe.position = Vector3(0, 3.1, -61.0)
+	v.world.add_child(globe)
+	v.animate.append(func(dt: float) -> void: globe.rotation.y += dt * 0.4)
+	v.light(Vector3(0, 3.0, -61.0), Color(0.45, 0.75, 1.0), 1.4, 10.0)
+	for bx in [-9.0, -5.0, 5.0, 9.0]:
+		v.cyl(0.14, 9.0, Vector3(bx, 0.5, -68.2), trim)
+		v.box(Vector3(2.2, 6.0, 0.08), Vector3(bx, 6.0, -68.1), v.mat(Color(0.12, 0.22, 0.42), 0.8), false)
+		v.box(Vector3(0.6, 0.6, 0.1), Vector3(bx, 6.8, -68.0), v.glow(Color(0.96, 0.82, 0.4), 1.4), false)
+	# the Killbox's balcony on the right, at the back
+	v.box(Vector3(10.0, 0.5, 10.0), Vector3(33.0, 0.25, -56.0), dark, false)
+	# the vendors: a counter, their banner pole (role on it big, the person small), the person, the spot
+	for id in TOWER_SPOTS:
+		var e: Array = TOWER_SPOTS[id]
+		var vd: Dictionary = Vendors.VENDORS.get(id, Vendors.PEDDLER if id == "peddler" else Vendors.DECODER)
 		var col: Color = vd.color
 		var at: Vector3 = e[0]
 		var yaw: float = e[1]
 		var front: Vector3 = e[2]
-		var mid := (at + front) * 0.5
-		var along_x := absf(yaw) < 0.1
-		v.box(Vector3(6.0, 1.05, 1.0) if along_x else Vector3(1.0, 1.05, 6.0), Vector3(mid.x, 0.52, mid.z), v.mat(Color(0.12, 0.13, 0.15), 0.4, 0.5))
-		v.box(Vector3(6.0, 0.06, 1.05) if along_x else Vector3(1.05, 0.06, 6.0), Vector3(mid.x, 1.08, mid.z), v.glow(col, 1.6), false)
-		var wall := Vector3(at.x, 0, at.z) + (Vector3(0, 0, -1.6) if along_x else Vector3(signf(at.x) * 1.9, 0, 0))
-		v.box(Vector3(2.4, 7.0, 0.12) if along_x else Vector3(0.12, 7.0, 2.4), Vector3(wall.x, 5.2, wall.z), v.mat(Color(col.r * 0.35, col.g * 0.35, col.b * 0.35), 0.7), false)
-		v.box(Vector3(2.4, 0.15, 0.14) if along_x else Vector3(0.14, 0.15, 2.4), Vector3(wall.x, 8.6, wall.z), v.glow(col, 2.0), false)
-		var sy := 0.0 if along_x else (PI * 0.5 if at.x < 0.0 else -PI * 0.5)
-		v.sign(String(vd.title), Vector3(wall.x, 6.4, wall.z) + (Vector3(0, 0, 0.1) if along_x else Vector3(-signf(at.x) * 0.1, 0, 0)), sy, col, 96, true)
-		v.sign(String(vd.name), Vector3(wall.x, 5.6, wall.z) + (Vector3(0, 0, 0.1) if along_x else Vector3(-signf(at.x) * 0.1, 0, 0)), sy, Color(0.93, 0.94, 0.96), 48, true)
-		v.light(Vector3(front.x, 3.2, front.z), col, 1.2, 9.0)
-		v.light(Vector3(front.x, 2.6, front.z) + (front - at).normalized() * 1.5, Color(1.0, 0.97, 0.92), 1.1, 6.0)     # a key light on the vendor
-		v.spot("v_" + id, "%s · %s" % [String(vd.name), String(vd.title)], front, 2.2)
-	v.staff([[TOWER_VENDORS.vanguard[0], 0.0, "npc-business", "male"], [TOWER_VENDORS.crucible[0], PI * 0.5, "npc-police", "female"],
-		[TOWER_VENDORS.gunsmith[0], -PI * 0.5, "uniform-mechanic", "female"], [TOWER_VENDORS.street[0], -PI * 0.5, "npc-street", "male"]])
-	# the bounty board, the Postmaster and the Vault
-	v.box(Vector3(0.3, 4.2, 5.0), Vector3(-21.4, 2.6, -11.0), v.mat(Color(0.1, 0.12, 0.12), 0.6), false)
-	v.box(Vector3(0.06, 3.6, 4.4), Vector3(-21.2, 2.7, -11.0), v.glow(Color(0.35, 0.8, 0.45), 0.9), false)
-	v.sign("BOUNTY BOARD", Vector3(-21.1, 4.9, -11.0), PI * 0.5, Color(0.55, 0.95, 0.6), 72, true)
-	v.spot("bounties", "BOUNTY BOARD", Vector3(-19.0, 0, -11.0), 2.4)
-	v.box(Vector3(2.2, 2.4, 1.6), Vector3(-17.5, 1.2, -41.5), v.mat(Color(0.18, 0.16, 0.12), 0.5, 0.4))
-	v.box(Vector3(1.6, 0.8, 0.06), Vector3(-17.5, 1.9, -40.66), v.glow(Color(1.0, 0.75, 0.35), 1.2), false)
-	v.sign("POSTMASTER", Vector3(-17.5, 3.0, -40.6), 0.0, Color(1.0, 0.8, 0.4), 64, true)
-	v.spot("postmaster", "POSTMASTER", Vector3(-17.5, 0, -38.8), 2.2)
-	v.box(Vector3(2.4, 3.0, 1.6), Vector3(17.5, 1.5, -41.5), v.mat(Color(0.1, 0.13, 0.18), 0.4, 0.7))
-	v.box(Vector3(1.8, 1.2, 0.06), Vector3(17.5, 1.8, -40.66), v.glow(Color(0.35, 0.65, 1.0), 1.3), false)
-	v.sign("VAULT", Vector3(17.5, 3.4, -40.6), 0.0, Color(0.5, 0.75, 1.0), 72, true)
-	v.spot("vault", "VAULT", Vector3(17.5, 0, -38.8), 2.2)
-	v.people([[Vector3(-5.0, 0, -14.0), 0.8], [Vector3(4.5, 0, -17.0), -0.6], [Vector3(-7.5, 0, -30.0), 2.2], [Vector3(7.0, 0, -33.0), -2.4],
-		[Vector3(-14.0, 0, -20.0), 1.6], [Vector3(13.0, 0, -6.0), -1.2], [Vector3(2.0, 0, -5.0), 3.0]], 41)
+		var f := (front - at).normalized()
+		var side := Vector3(f.z, 0, -f.x)
+		var counter_at := at + f * 1.6
+		var cs := Vector3(absf(side.x) * 4.0 + absf(f.x) * 0.9, 1.05, absf(side.z) * 4.0 + absf(f.z) * 0.9)
+		v.box(cs, counter_at + Vector3(0, 0.52 + (0.5 if id == "vanguard" else 0.0), 0), v.mat(Color(0.16, 0.17, 0.19), 0.4, 0.5), id != "vanguard")
+		v.box(Vector3(cs.x + 0.05, 0.06, cs.z + 0.05), counter_at + Vector3(0, 1.08 + (0.5 if id == "vanguard" else 0.0), 0), v.glow(col, 1.6), false)
+		var pole := at - f * 1.4 + side * 2.4
+		v.cyl(0.12, 7.5, pole, trim)
+		v.box(Vector3(absf(f.z) * 0.06 + absf(f.x) * 1.6, 4.6, absf(f.x) * 0.06 + absf(f.z) * 1.6), pole + Vector3(0, 4.6, 0) - side * 0.85,
+			v.mat(Color(col.r * 0.55, col.g * 0.55, col.b * 0.55), 0.8), false)
+		v.sign(String(vd.title), at + Vector3(0, 3.9 + (0.5 if id == "vanguard" else 0.0), 0) - f * 0.4, yaw, col, 72, true)
+		v.sign(String(vd.name), at + Vector3(0, 3.35 + (0.5 if id == "vanguard" else 0.0), 0) - f * 0.4, yaw, Color(0.95, 0.95, 0.97), 34, true)
+		v.light(at + f * 3.0 + Vector3(0, 3.0, 0), Color(1.0, 0.95, 0.88), 0.9, 7.0)
+		if id == "peddler" and not Vendors.peddler_here():
+			continue      # gone till Friday
+		v.spot("v_" + id, "%s · %s" % [String(vd.title), String(vd.name)], front, 2.2)
+	var staff := []
+	var looks := { "vanguard": "npc-business", "crucible": "npc-security", "gunsmith": "uniform-mechanic", "armorer": "npc-hivis",
+		"decoder": "npc-doctor", "street": "npc-street", "peddler": "npc-crop-jeans" }
+	var bodies := { "vanguard": "male", "crucible": "female", "gunsmith": "female", "armorer": "male", "decoder": "female", "street": "female", "peddler": "male" }
+	for id in TOWER_SPOTS:
+		if id == "peddler" and not Vendors.peddler_here():
+			continue
+		var e: Array = TOWER_SPOTS[id]
+		staff.append([e[0] + Vector3(0, 0.5 if id == "vanguard" else 0.0, 0), e[1], looks[id], bodies[id]])
+	v.staff(staff)
+	# the city far below and the Fracture in the sky
+	_skyline(v)
+	_fracture(v)
+	# people about the place
+	v.people([[Vector3(-5.0, 0, -15.0), 0.8], [Vector3(4.5, 0, -12.0), -0.6], [Vector3(-8.5, 0, -27.0), 2.2], [Vector3(8.0, 0, -38.0), -2.4],
+		[Vector3(-20.0, 0, -30.0), 1.6], [Vector3(18.0, 0, -12.0), -1.2], [Vector3(2.0, 0, -48.0), 3.0], [Vector3(-12.0, 0, -52.0), 0.4],
+		[Vector3(14.0, 0, -50.0), -0.9], [Vector3(-24.0, 0, -18.0), 1.9], [Vector3(22.0, 0, -44.0), -2.0]], 41)
+
+## a kiosk: a lit pillar with a screen and its name, and its spot
+static func _kiosk(v, at: Vector3, col: Color, label: String, id: String) -> void:
+	v.box(Vector3(1.2, 2.2, 0.9), at + Vector3(0, 1.1, 0), v.mat(Color(0.2, 0.21, 0.24), 0.5, 0.5))
+	v.box(Vector3(0.9, 0.7, 0.05), at + Vector3(0, 1.6, 0.47), v.glow(col, 1.3), false)
+	v.box(Vector3(1.3, 0.08, 1.0), at + Vector3(0, 2.25, 0), v.glow(col, 1.6), false)
+	v.sign(label, at + Vector3(0, 2.8, 0.5), 0.0, col, 56, true)
+	v.spot(id, label, at + Vector3(0, 0, 2.0), 1.8)
+
+## the ball in the courtyard: walk into it and it rolls off the way you were going, slows, bounces off the planter and the rail
+static func _ball(v, at: Vector3) -> void:
+	var b := MeshInstance3D.new()
+	var sph := SphereMesh.new()
+	sph.radius = 0.35
+	sph.height = 0.7
+	b.mesh = sph
+	b.material_override = v.mat(Color(0.95, 0.95, 0.92), 0.5)
+	b.position = at + Vector3(0, 0.35, 0)
+	v.world.add_child(b)
+	b.name = "Ball"
+	var vel := [Vector3.ZERO]
+	v.animate.append(func(dt: float) -> void:
+		if v.operator == null:
+			return
+		var me: Vector3 = v.operator.position
+		var d := Vector2(b.position.x - me.x, b.position.z - me.z)
+		if d.length() < 0.85:
+			var push := d.normalized() if d.length() > 0.01 else Vector2(0, -1)
+			vel[0] = Vector3(push.x, 0, push.y) * 9.0
+		var p: Vector3 = b.position + vel[0] * dt
+		var room: Rect2 = v.room
+		if p.x < room.position.x + 0.4 or p.x > room.end.x - 0.4:
+			vel[0].x = -vel[0].x * 0.7
+			p.x = clampf(p.x, room.position.x + 0.4, room.end.x - 0.4)
+		if p.z < room.position.y + 0.4 or p.z > room.end.y - 2.0:
+			vel[0].z = -vel[0].z * 0.7
+			p.z = clampf(p.z, room.position.y + 0.4, room.end.y - 2.0)
+		var c := Vector2(p.x, p.z + 32.0)
+		if c.length() < 4.35:
+			var n := c.normalized()
+			var v2 := Vector2(vel[0].x, vel[0].z)
+			v2 = v2 - 2.0 * v2.dot(n) * n
+			vel[0] = Vector3(v2.x, 0, v2.y) * 0.7
+			p = Vector3(n.x * 4.36, p.y, n.y * 4.36 - 32.0)
+		var sp: float = vel[0].length()
+		if sp > 0.01:
+			b.rotate(Vector3(vel[0].z, 0, -vel[0].x).normalized(), sp * dt / 0.35)
+		vel[0] *= maxf(0.0, 1.0 - 1.4 * dt)
+		b.position = p)
+
+## Nexus City below: towers round the terrace out to the horizon, their windows lit, far beneath the rail
+static func _skyline(v) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 9
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	var bm := BoxMesh.new()
+	bm.size = Vector3.ONE
+	mm.mesh = bm
+	var n := 260
+	mm.instance_count = n
+	for i in n:
+		var a := rng.randf() * TAU
+		var dist := rng.randf_range(110.0, 520.0)
+		var w := rng.randf_range(14.0, 34.0)
+		# tops below the rail close in, a few far spires rising over the horizon
+		var top := rng.randf_range(-60.0, -8.0) if dist < 300.0 else rng.randf_range(-30.0, 25.0)
+		var h := top + 220.0
+		var pos := Vector3(cos(a) * dist, top - h * 0.5, -35.0 + sin(a) * dist)
+		mm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(w, h, w * rng.randf_range(0.7, 1.3))), pos))
+		var t := rng.randf_range(0.1, 0.2)
+		mm.set_instance_color(i, Color(t * 0.9, t * 0.95, t * 1.2))
+	var mi := MultiMeshInstance3D.new()
+	mi.multimesh = mm
+	var m := StandardMaterial3D.new()
+	m.vertex_color_use_as_albedo = true
+	m.roughness = 0.7
+	m.emission_enabled = true
+	m.emission = Color(0.55, 0.7, 1.0)
+	m.emission_energy_multiplier = 0.18
+	mi.material_override = m
+	v.world.add_child(mi)
+
+## THE FRACTURE: a vast broken shard over the city, its cracks lit from inside, a ring of debris turning round it
+static func _fracture(v) -> void:
+	var root := Node3D.new()
+	root.position = Vector3(-120.0, 240.0, -620.0)
+	v.world.add_child(root)
+	var rock := StandardMaterial3D.new()
+	rock.albedo_color = Color(0.09, 0.07, 0.12)
+	rock.roughness = 0.9
+	rock.disable_fog = true
+	rock.rim_enabled = true
+	rock.rim = 0.6
+	rock.rim_tint = 0.8
+	var vein := StandardMaterial3D.new()
+	vein.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	vein.albedo_color = Color(1.0, 0.45, 0.9) * 2.2
+	vein.disable_fog = true
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	for k in 7:
+		var piece := MeshInstance3D.new()
+		var pm := PrismMesh.new()
+		pm.size = Vector3(rng.randf_range(40, 70), rng.randf_range(90, 150), rng.randf_range(40, 70))
+		piece.mesh = pm
+		piece.material_override = rock
+		piece.position = Vector3(rng.randf_range(-35, 35), rng.randf_range(-30, 30), rng.randf_range(-20, 20))
+		piece.rotation = Vector3(rng.randf_range(-0.6, 0.6) + (PI if k % 2 == 1 else 0.0), rng.randf() * TAU, rng.randf_range(-0.5, 0.5))
+		root.add_child(piece)
+		var crack := MeshInstance3D.new()
+		var cm := BoxMesh.new()
+		cm.size = Vector3(7.0, pm.size.y * 0.95, pm.size.z * 0.75)
+		crack.mesh = cm
+		crack.material_override = vein
+		crack.position = piece.position
+		crack.rotation = piece.rotation
+		root.add_child(crack)
+	var core := MeshInstance3D.new()
+	var cs := SphereMesh.new()
+	cs.radius = 22.0
+	cs.height = 44.0
+	core.mesh = cs
+	core.material_override = vein
+	root.add_child(core)
+	var ring := Node3D.new()
+	root.add_child(ring)
+	ring.rotation = Vector3(0.45, 0, 0.2)
+	for k in 46:
+		var a := TAU * k / 46.0
+		var shard := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(rng.randf_range(4, 11), rng.randf_range(3, 8), rng.randf_range(4, 11))
+		shard.mesh = bm
+		shard.material_override = rock
+		shard.position = Vector3(cos(a), rng.randf_range(-0.05, 0.05), sin(a)) * rng.randf_range(150, 175)
+		shard.rotation = Vector3(rng.randf() * TAU, rng.randf() * TAU, 0)
+		ring.add_child(shard)
+	v.animate.append(func(dt: float) -> void:
+		ring.rotation.y += dt * 0.02
+		root.rotation.y += dt * 0.004)
 
 static func _tower_use(v, id: String) -> bool:
 	var Vendors = load("res://scripts/progress/vendors.gd")
@@ -990,17 +1240,14 @@ static func _tower_use(v, id: String) -> bool:
 			var g: Dictionary = Gear.load_save()
 			var waiting := (g.get("postmaster", []) as Array).size()
 			if waiting == 0:
-				v.controls.toast("Postmaster: \"Nothing for you today, Guardian.\"")
+				v.controls.toast("Dead Drop: nothing waiting for you.")
 				return true
 			var n: int = Vendors.postmaster_collect(g)
 			Gear.save(g)
-			v.controls.toast("Postmaster: %d of %d handed over%s" % [n, waiting, "." if n == waiting else " — the rest won't fit in your bag."])
+			v.controls.toast("Dead Drop: %d of %d handed over%s" % [n, waiting, "." if n == waiting else " — the rest won't fit in your bag."])
 			return true
-		"vault":
+		"vault", "vault2":
 			var m: Node = load("res://scripts/front/character_menu.gd").open(v.get_tree())
-			m.call_deferred("show_tab", "VAULT")
-			return true
-		"beacon":
-			v.controls.toast("The Beacon hums. It was lit the night the Fracture opened, and it hasn't gone out.")
+			m.call_deferred("show_tab", "LOCKER")
 			return true
 	return false

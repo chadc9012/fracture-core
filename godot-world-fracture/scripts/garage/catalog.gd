@@ -40,7 +40,7 @@ const SHOWROOM := [
 	# renders (Nano Banana Pro) at Ultra 2K, decimated to 80k triangles, 2K textures through the pixelation gate. Only
 	# yours by buying them, and the crews' cars on the street circuits (race_view / street_life RIVAL_FILES)
 	{ "id": "kaiju-gt", "name": "Kaiju GT Widebody", "cat": "underground", "cls": "street", "price": 9500, "model": "res://models/fleet/kaiju-gt.glb", "stats": { "speed": 84, "accel": 82, "handling": 78, "armor": 16 } },
-	{ "id": "nightfall-gt", "name": "Nightfall GT", "cat": "underground", "cls": "street", "price": 8800, "model": "res://models/fleet/nightfall-gt.glb", "stats": { "speed": 82, "accel": 78, "handling": 80, "armor": 18 } },
+	{ "id": "nightfall-gt", "name": "Duskfall GT", "cat": "underground", "cls": "street", "price": 8800, "model": "res://models/fleet/nightfall-gt.glb", "stats": { "speed": 82, "accel": 78, "handling": 80, "armor": 18 } },
 	{ "id": "phantom-fastback", "name": "Phantom Fastback", "cat": "underground", "cls": "muscle", "price": 8200, "model": "res://models/fleet/phantom-fastback.glb", "stats": { "speed": 86, "accel": 84, "handling": 62, "armor": 24 } },
 	{ "id": "volt-hatch", "name": "Volt Hatch", "cat": "underground", "cls": "street", "price": 5200, "model": "res://models/fleet/volt-hatch.glb", "stats": { "speed": 70, "accel": 76, "handling": 82, "armor": 18 } },
 	{ "id": "nightshade", "name": "Nightshade", "cat": "tuner", "cls": "street", "price": 4600, "model": "res://models/fleet/showroom/nightshade.glb", "stats": { "speed": 62, "accel": 64, "handling": 64, "armor": 26 } },

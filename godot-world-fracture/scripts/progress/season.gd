@@ -60,25 +60,25 @@ static func grant_pass(p: Dictionary) -> void:
 static func reward(r: int, track: String) -> Dictionary:
 	if track == "free":
 		if r == RANKS:
-			return { "kind": "engram", "rarity": "exotic", "n": 1, "text": "Exotic engram" }
+			return { "kind": "engram", "rarity": "exotic", "n": 1, "text": "Relic cipher" }
 		if r % 10 == 0:
-			return { "kind": "engram", "rarity": "legendary", "n": 1, "text": "Legendary engram" }
+			return { "kind": "engram", "rarity": "legendary", "n": 1, "text": "Legendary cipher" }
 		if r % 5 == 0:
-			return { "kind": "modules", "n": 1, "text": "Upgrade Module" }
+			return { "kind": "modules", "n": 1, "text": "Tuning Kit" }
 		if r % 2 == 1:
 			return { "kind": "nex", "n": 200, "text": "200 Nex" }
 		return {}
 	if SEASON.titles.has(r):
 		var t := String(SEASON.titles[r])
 		if r == RANKS:
-			return { "kind": "title", "title": t, "also": "exotic", "n": 1, "text": "Title %s + Exotic engram" % t.to_upper() }
+			return { "kind": "title", "title": t, "also": "exotic", "n": 1, "text": "Title %s + Relic cipher" % t.to_upper() }
 		return { "kind": "title", "title": t, "n": 1, "text": "Title %s" % t.to_upper() }
 	if r == 50:
-		return { "kind": "engram", "rarity": "exotic", "n": 1, "text": "Exotic engram" }
+		return { "kind": "engram", "rarity": "exotic", "n": 1, "text": "Relic cipher" }
 	if r % 10 == 0:
-		return { "kind": "engram", "rarity": "legendary", "n": 1, "text": "Legendary engram" }
+		return { "kind": "engram", "rarity": "legendary", "n": 1, "text": "Legendary cipher" }
 	if r % 5 == 0:
-		return { "kind": "cores", "n": 1, "text": "Enhancement Core" }
+		return { "kind": "cores", "n": 1, "text": "Alloy Core" }
 	if r % 3 == 0:
 		return { "kind": "mod", "n": 1, "text": "A mod you don't have" }
 	return { "kind": "nex", "n": 400, "text": "400 Nex" }

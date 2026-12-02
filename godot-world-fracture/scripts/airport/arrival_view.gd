@@ -185,7 +185,7 @@ func _ready() -> void:
 		add_child(strike)
 		strike.setup(self, strike_id)
 	elif patrol_mode:
-		ops.hud.banner(String(Data.map_name(id)).to_upper(), "PATROL  ·  squads on the land  ·  public events", Color(1, 1, 1), 4.0)
+		ops.hud.banner(String(Data.map_name(id)).to_upper(), "PATROL  ·  squads on the land  ·  world events", Color(1, 1, 1), 4.0)
 	elif border:
 		ops.hud.banner(String(Data.map_name(id)).to_upper(), "NO SAFE ZONE FOUND HERE YET  ·  walk to an amber light to unlock fast travel", Color(1.0, 0.78, 0.4), 5.0)
 	elif SafeZones.is_found(profile, id, spawn_poi):

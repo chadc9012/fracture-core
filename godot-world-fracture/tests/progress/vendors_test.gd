@@ -19,20 +19,20 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var p := { "nex": 0, "xp": 0 }
-	ok(Vendors.rank_name(p, "vanguard") == "GUARDIAN I", "everyone starts at GUARDIAN I")
+	ok(Vendors.rank_name(p, "vanguard") == "RECRUIT I", "everyone starts at RECRUIT I")
 	Vendors.reputation(p, "strike")
-	ok(Vendors.rep(p, "vanguard") == 120 and Vendors.rep(p, "crucible") == 0, "a strike moves the Vanguard, not the Crucible")
+	ok(Vendors.rep(p, "vanguard") == 120 and Vendors.rep(p, "crucible") == 0, "a strike moves the Spearhead, not the Killbox")
 	var lines: Array = []
 	for i in 4:
 		lines.append_array(Vendors.reputation(p, "strike"))
-	ok(Vendors.rank(p, "vanguard") == 1 and Vendors.packages(p, "vanguard") == 1, "500 points: GUARDIAN II and a package")
-	ok(lines.size() == 1 and String(lines[0]).contains("GUARDIAN II"), "and a line says so: %s" % str(lines))
+	ok(Vendors.rank(p, "vanguard") == 1 and Vendors.packages(p, "vanguard") == 1, "500 points: RECRUIT II and a package")
+	ok(lines.size() == 1 and String(lines[0]).contains("RECRUIT II"), "and a line says so: %s" % str(lines))
 	var res := Progression.grant(p, "killbox_win", 100, 50)
 	ok(Vendors.rep(p, "crucible") >= 120, "progression.gd grant moves the vendor of its source (%d)" % Vendors.rep(p, "crucible"))
 	var g := Gear.fresh()
 	var nex0 := int(p.nex)
 	var col := Vendors.collect(p, g, "vanguard", 120.0, 7)
-	ok(int(col.n) == 1 and int(p.nex) == nex0 + Vendors.PACKAGE_NEX and (col.engrams as Array).size() == 1, "COLLECT: a Legendary engram and %d Nex" % Vendors.PACKAGE_NEX)
+	ok(int(col.n) == 1 and int(p.nex) == nex0 + Vendors.PACKAGE_NEX and (col.engrams as Array).size() == 1, "COLLECT: a Legendary cipher and %d Nex" % Vendors.PACKAGE_NEX)
 	ok(Vendors.packages(p, "vanguard") == 0, "the package is gone")
 	var day := 20000 * 86400 + 3600
 	var a := Vendors.stock("vanguard", 120.0, day)
@@ -60,11 +60,11 @@ func _run() -> void:
 		g.items.append({ "id": "fill-%d" % i, "name": "Filler", "slot": slot, "power": 90, "level": 1 })
 	Gear.settle(g)
 	var waiting := (g.postmaster as Array).size()
-	ok(waiting >= 1, "a full slot sends pieces to the Postmaster (%d)" % waiting)
-	ok(Vendors.postmaster_collect(g) == 0, "the Postmaster keeps them while the bag's full")
+	ok(waiting >= 1, "a full slot sends pieces to the Dead Drop (%d)" % waiting)
+	ok(Vendors.postmaster_collect(g) == 0, "the Dead Drop keeps them while the bag's full")
 	for i in 3:
 		g.items = (g.items as Array).filter(func(it): return String(it.id) != "fill-%d" % i)
 	var n := Vendors.postmaster_collect(g)
-	ok(n >= 1 and n <= 3, "room made: the Postmaster hands %d over" % n)
+	ok(n >= 1 and n <= 3, "room made: the Dead Drop hands %d over" % n)
 	print("vendors: %d failed" % failed)
 	quit(1 if failed else 0)

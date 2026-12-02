@@ -63,9 +63,9 @@ const SafeZones := preload("res://scripts/world/safe_zones.gd")
 const ACT_KINDS := {
 	"landing": { "label": "SAFE ZONE", "glyph": "▼", "color": Color(0.45, 0.85, 1.0) },
 	"patrol": { "label": "PATROL", "glyph": "◎", "color": Color(0.55, 1.0, 0.6) },
-	"strike": { "label": "VANGUARD STRIKE", "glyph": "✦", "color": Color(0.55, 0.75, 1.0) },
+	"strike": { "label": "SPEARHEAD OP", "glyph": "✦", "color": Color(0.55, 0.75, 1.0) },
 	"story": { "label": "STORY", "glyph": "◆", "color": Color(1.0, 0.82, 0.3) },
-	"event": { "label": "PUBLIC EVENT", "glyph": "!", "color": Color(1.0, 0.7, 0.25) },
+	"event": { "label": "WORLD EVENT", "glyph": "!", "color": Color(1.0, 0.7, 0.25) },
 	"dungeon": { "label": "DUNGEON", "glyph": "∏", "color": Color(0.72, 0.5, 1.0) },     # dungeon_entrances.gd: once found
 }
 const LANDING_CATS := ["airport", "terminal", "port"]
@@ -405,7 +405,7 @@ func _build_filters() -> void:
 		return
 	for ch in _list.get_children():
 		ch.queue_free()
-	var head := _lbl("◆  DIRECTOR", 10, DIM)
+	var head := _lbl("◆  ATLAS", 10, DIM)
 	head.custom_minimum_size.y = 22
 	_list.add_child(head)
 	for kk in ACT_KINDS:
@@ -1037,7 +1037,7 @@ static func activities(id: String, md: Dictionary) -> Array:
 	if not pick.is_empty():
 		used[_key(pick)] = true
 	out.append({ "act": "patrol", "name": "PATROL · " + String(md.get("name", id)).to_upper(), "x": pp.x, "z": pp.y, "action": "patrol", "arg": id,
-		"power": 0, "desc": "Free roam on foot: squads on the land, public events every few minutes, Unique Scenarios on their own conditions." })
+		"power": 0, "desc": "Free roam on foot: squads on the land, world events every few minutes, Unique Scenarios on their own conditions." })
 	# the strikes that run here, each at its own place (the same every time: picked by its id)
 	for sid in Strike.STRIKES:
 		var sd: Dictionary = Strike.STRIKES[sid]
@@ -1072,7 +1072,7 @@ static func activities(id: String, md: Dictionary) -> Array:
 	var ev := Waypoint.get_event()
 	if String(ev.get("map", "")) == id:
 		out.append({ "act": "event", "name": String(ev.name), "x": float(ev.x), "z": float(ev.z), "action": "", "arg": "", "power": 0,
-			"desc": "Public event %s. Go there and hold the zone or take the target down; do its extra thing for HEROIC." % ("under way" if String(ev.get("state", "")) == "running" else "starting soon") })
+			"desc": "World event %s. Go there and hold the zone or take the target down; do its extra thing for OVERDRIVE." % ("under way" if String(ev.get("state", "")) == "running" else "starting soon") })
 	return out
 
 static func _key(p: Dictionary) -> String:
@@ -1313,7 +1313,7 @@ func show_panel(a: Dictionary) -> void:
 		ml.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		ml.custom_minimum_size.x = w - 44.0
 		box.add_child(ml)
-		box.add_child(_lbl("REWARDS  ·  LEGENDARY ENGRAMS  ·  EXOTIC CHANCE", 11, Color(0.72, 0.5, 1.0)))
+		box.add_child(_lbl("REWARDS  ·  LEGENDARY CIPHERS  ·  RELIC CHANCE", 11, Color(0.72, 0.5, 1.0)))
 	# the one big button, then the waypoint and ZOOM HERE as flat ones
 	var here := Vector2(float(a.x), float(a.z))
 	var w0 := Waypoint.get_waypoint()

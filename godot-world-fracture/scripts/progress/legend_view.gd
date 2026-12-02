@@ -210,7 +210,7 @@ func _forge() -> void:
 	var o := Forge.odds(_p, _catalyst)
 	_line("Odds now: Legendary %.1f%% · Masterwork %.0f%% · Fine %.0f%%" % [float(o.legendary) * 100.0, float(o.masterwork) * 100.0, float(o.fine) * 100.0], 13, DIM)
 	var cat := CheckButton.new()
-	cat.text = "Burn a Void Filament (×3 Legendary odds) — %d left" % Forge.mats(_p, "filament")
+	cat.text = "Burn a Null Filament (×3 Legendary odds) — %d left" % Forge.mats(_p, "filament")
 	cat.button_pressed = _catalyst
 	cat.disabled = Forge.mats(_p, "filament") < 1
 	cat.toggled.connect(func(on: bool):
@@ -225,7 +225,7 @@ func _forge() -> void:
 		var cost: Array = []
 		for m in b.cost:
 			cost.append("%d %s" % [int(b.cost[m]), String(Forge.MATERIALS[m].name)])
-		_in(card, "%s · %s · %s" % [String(b.name), String(Gear.SLOT_NAME.get(String(b.slot), String(b.slot))), String(b.rarity).capitalize()], 16, TEXT)
+		_in(card, "%s · %s · %s" % [String(b.name), String(Gear.SLOT_NAME.get(String(b.slot), String(b.slot))), Gear.rarity_label(String(b.rarity))], 16, TEXT)
 		_in(card, ", ".join(PackedStringArray(cost)), 13, DIM)
 		var go := Button.new()
 		go.text = "STRIKE"

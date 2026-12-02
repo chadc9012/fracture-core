@@ -97,9 +97,9 @@ static func event(p: Dictionary, kind: String, n := 1, now_unix: int = -1) -> Ar
 ## the toast for a row `event` / `grant` returned: a daily goal (paid) or a bounty finished (turn it in)
 static func toast_line(g: Dictionary) -> String:
 	if bool(g.get("triumph", false)):
-		return "TRIUMPH COMPLETE · %s — claim it in TRIUMPHS (character menu)" % String(g.label)
+		return "HONOR COMPLETE · %s — claim it in HONORS (character menu)" % String(g.label)
 	if bool(g.get("bounty", false)):
-		return "BOUNTY COMPLETE · %s — turn it in at the Director" % String(g.label)
+		return "BOUNTY COMPLETE · %s — turn it in at the Atlas" % String(g.label)
 	return "DAILY GOAL · %s — +%d Nex" % [String(g.label), int(g.nex)]
 
 static func _claim(p: Dictionary, now_unix: int) -> Array:

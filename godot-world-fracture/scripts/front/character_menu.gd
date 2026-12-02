@@ -38,11 +38,11 @@ const Season := preload("res://scripts/progress/season.gd")
 const StoreCatalog := preload("res://scripts/progress/store_catalog.gd")
 const IAP := preload("res://scripts/progress/iap.gd")
 
-const TABS := ["CHARACTER", "INVENTORY", "VAULT", "OUTFITS", "LOOK"]
+const TABS := ["CHARACTER", "INVENTORY", "LOCKER", "OUTFITS", "LOOK"]
 const RARITY := { "exotic": Color(1.0, 0.8, 0.25), "legendary": Color(0.72, 0.45, 1.0), "epic": Color(0.72, 0.45, 1.0),
 	"rare": Color(0.35, 0.62, 1.0), "uncommon": Color(0.4, 0.85, 0.45), "common": Color(0.82, 0.84, 0.88) }
-const ELEMENT := { "KINETIC": Color(0.92, 0.9, 0.85), "THERMAL": Color(1.0, 0.5, 0.15), "ARC": Color(0.45, 0.85, 1.0),
-	"VOID": Color(0.7, 0.35, 1.0), "CRYO": Color(0.6, 0.9, 1.0), "PLASMA": Color(1.0, 0.35, 0.7), "BIO": Color(0.45, 0.9, 0.4) }
+const ELEMENT := { "BALLISTIC": Color(0.92, 0.9, 0.85), "THERMAL": Color(1.0, 0.5, 0.15), "VOLT": Color(0.45, 0.85, 1.0),
+	"NULL": Color(0.7, 0.35, 1.0), "CRYO": Color(0.6, 0.9, 1.0), "PLASMA": Color(1.0, 0.35, 0.7), "BIO": Color(0.45, 0.9, 0.4) }
 ## the stat bars on a weapon card (Weapons.stats), in Destiny's order
 const BARS := [["damage", "Impact"], ["range", "Range"], ["stability", "Stability"], ["handling", "Handling"],
 	["reload", "Reload Speed"], ["accuracy", "Accuracy"]]
@@ -437,7 +437,7 @@ func _refresh() -> void:
 			_character_tab()
 		"INVENTORY":
 			_inventory_tab()
-		"VAULT":
+		"LOCKER":
 			_vault_tab()
 		"OUTFITS":
 			_outfits_tab()
@@ -480,7 +480,7 @@ func _tile(s: String) -> Button:
 	sb.set_border_width_all(3 if (picking and s == slot) else 1)
 	sb.border_width_left = 6
 	if not it.is_empty():
-		sb.border_color = Color(0.55, 1.0, 0.8) if (picking and s == slot) else ELEMENT.get(String(it.get("element", "KINETIC")).to_upper(), rc)
+		sb.border_color = Color(0.55, 1.0, 0.8) if (picking and s == slot) else ELEMENT.get(String(it.get("element", "BALLISTIC")).to_upper(), rc)
 	sb.set_corner_radius_all(4)
 	b.add_theme_stylebox_override("normal", sb)
 	b.add_theme_stylebox_override("hover", sb)
@@ -506,16 +506,16 @@ func _character_tab() -> void:
 	_armour_stats()
 	var ch := Subclass.load_choice(_cls())
 	var sc: Dictionary = Subclass.SUBCLASSES[ch.id]
-	var sb := _row("SUBCLASS · %s — %s  ›" % [sc.name, String(Abilities.by_id(String(sc.super)).get("name", ""))], false, sc.color,
+	var sb := _row("DISCIPLINE · %s — %s  ›" % [sc.name, String(Abilities.by_id(String(sc.super)).get("name", ""))], false, sc.color,
 		func() -> void:
 			subclassing = true
 			picking = false
 			inspect_id = ""
 			_refresh(), 46)
-	sb.name = "SubclassRow"
+	sb.name = "DisciplineRow"
 	var waiting := Gear.sealed(gear).size()
 	if waiting > 0:
-		_row("ENGRAMS · %d to decrypt  ›" % waiting, false, RARITY.legendary, func() -> void: show_tab("INVENTORY"), 46)
+		_row("CIPHERS · %d to decrypt  ›" % waiting, false, RARITY.legendary, func() -> void: show_tab("INVENTORY"), 46)
 	var lrow := _row("LOADOUTS · save this build, swap in one tap  ›", false, Color(0.96, 0.82, 0.4), func() -> void:
 		loadouting = true
 		subclassing = false
@@ -525,7 +525,7 @@ func _character_tab() -> void:
 		_refresh(), 46)
 	lrow.name = "LoadoutsRow"
 	var ready_n := Triumphs.claimable(profile, gear)
-	var trow := _row("TRIUMPHS · score %d%s  ›" % [Triumphs.score(profile), ("  ·  %d to claim" % ready_n) if ready_n > 0 else ""], false, Color(0.96, 0.82, 0.4), func() -> void:
+	var trow := _row("HONORS · score %d%s  ›" % [Triumphs.score(profile), ("  ·  %d to claim" % ready_n) if ready_n > 0 else ""], false, Color(0.96, 0.82, 0.4), func() -> void:
 		triumphing = true
 		seal_open = ""
 		subclassing = false
@@ -534,7 +534,7 @@ func _character_tab() -> void:
 		inspect_id = ""
 		_said = ""
 		_refresh(), 46)
-	trow.name = "TriumphsRow"
+	trow.name = "HonorsRow"
 	var sw := Season.waiting(profile)
 	var srow := _row("SEASON PASS · rank %d%s%s  ›" % [Season.rank(profile), "  ·  PREMIUM" if Season.owned(profile) else "", ("  ·  %d to claim" % sw) if sw > 0 else ""],
 		false, Color(0.55, 0.85, 1.0), func() -> void:
@@ -611,7 +611,7 @@ func _subclass_sheet(body: VBoxContainer) -> void:
 	blurb.modulate = sc.color
 	body.add_child(blurb)
 	var sup := Abilities.by_id(String(sc.super))
-	_heading("SUPER", body)
+	_heading("ULTIMATE", body)
 	_row("%s\n%s" % [sup.name, Subclass.TEXT.get(String(sc.super), "")], false, sc.color, func() -> void: pass, 56, body)
 	_heading("CLASS ABILITY", body)
 	for a in Subclass.CLASS_ABILITIES:
@@ -633,16 +633,16 @@ func _subclass_sheet(body: VBoxContainer) -> void:
 			gk == now, Color(0.85, 0.88, 0.94), func() -> void: pick_grenade(fr, gk), 56, body)
 		gb.name = "Grenade_" + gk
 	# ASPECTS: two of the light's three; FRAGMENTS: as many as the aspects' slots
-	_heading("ASPECTS   pick two", body)
+	_heading("FACETS   pick two", body)
 	for a in Subclass.aspects_of(String(ch.id)):
 		var ad: Dictionary = Subclass.ASPECTS[a]
 		var aid := String(a)
 		var on: bool = aid in ch.aspects
 		var ab2 := _row("%s%s   · %d fragment slot%s\n%s" % ["◆ " if on else "◇ ", ad.name, int(ad.slots), "" if int(ad.slots) == 1 else "s", ad.text],
 			on, sc.color, func() -> void: pick_aspect(aid), 56, body)
-		ab2.name = "Aspect_" + aid
+		ab2.name = "Facet_" + aid
 	var room := Subclass.slots_for(ch.aspects)
-	_heading("FRAGMENTS   %d / %d slots" % [(ch.fragments as Array).size(), room], body)
+	_heading("SHARDS   %d / %d slots" % [(ch.fragments as Array).size(), room], body)
 	for f in Subclass.fragments_of(String(ch.id)):
 		var fd: Dictionary = Subclass.FRAGMENTS[f]
 		var fid := String(f)
@@ -652,7 +652,7 @@ func _subclass_sheet(body: VBoxContainer) -> void:
 			if int(fd.stat[k]) < 0:
 				cost += "  ·  %d %s" % [int(fd.stat[k]), Gear.STAT_NAME[k]]
 		var fb := _row("%s%s\n%s%s" % ["◆ " if on else "◇ ", fd.name, fd.text, cost], on, Color(0.85, 0.88, 0.94), func() -> void: toggle_fragment(fid), 52, body)
-		fb.name = "Fragment_" + fid
+		fb.name = "Shard_" + fid
 	if _said != "":
 		_heading(_said, body)
 
@@ -840,7 +840,7 @@ func _triumphs_sheet(body: VBoxContainer) -> void:
 			var sid := String(st.id)
 			var n := Triumphs.seal_claimed(profile, sid)
 			var done := Triumphs.seal_done(profile, sid)
-			var b := _row("%s   %d / %d%s\n%s · title: %s" % [st.name, n, (st.triumphs as Array).size(), "   ✦ SEAL COMPLETE" if done else "", st.text, st.title],
+			var b := _row("%s   %d / %d%s\n%s · title: %s" % [st.name, n, (st.triumphs as Array).size(), "   ✦ EMBLEM COMPLETE" if done else "", st.text, st.title],
 				false, st.color, func() -> void:
 					seal_open = sid
 					_said = ""
@@ -896,7 +896,7 @@ func claim_triumph(id: String) -> void:
 		_said = "%s claimed: +%d Nex, +%d score." % [t.name, int(t.nex), int(t.score)]
 		for st in Triumphs.SEALS:
 			if id in st.triumphs and Triumphs.seal_done(profile, String(st.id)):
-				_said += "  SEAL COMPLETE — the title %s is yours." % String(st.title).to_upper()
+				_said += "  EMBLEM COMPLETE — the title %s is yours." % String(st.title).to_upper()
 		Gear.profile_save(profile)
 		profile_dirty = true
 	_refresh()
@@ -910,7 +910,7 @@ func wear_title(title: String) -> void:
 
 # --- LOADOUTS (Destiny's): the whole build in a slot -------------------------------------------------------------------------
 
-## the name a saved build gets: its light and its kinetic weapon ("ARC · Vanguard MK-IV")
+## the name a saved build gets: its light and its kinetic weapon ("VOLT · Spearpoint MK-IV")
 func _build_name() -> String:
 	var ch := Subclass.load_choice(_cls())
 	var w := String(Gear.worn(gear, "primary").get("name", ""))
@@ -1140,7 +1140,7 @@ func _picker_refresh() -> void:
 			_picker_refresh()
 			return
 		slot = String(it.slot)
-		t.text = ("INFUSE INTO " if infusing else ("MOD FOR " if modding else "")) + String(it.get("name", "")).to_upper()
+		t.text = ("REFORGE INTO " if infusing else ("MOD FOR " if modding else "")) + String(it.get("name", "")).to_upper()
 		if infusing:
 			_infuse_list(body, it)
 		elif modding:
@@ -1149,7 +1149,7 @@ func _picker_refresh() -> void:
 			_inspect(body, it)
 		return
 	if subclassing:
-		t.text = "SUBCLASS"
+		t.text = "DISCIPLINE"
 		_subclass_sheet(body)
 		return
 	if loadouting:
@@ -1165,7 +1165,7 @@ func _picker_refresh() -> void:
 		_season_sheet(body)
 		return
 	if triumphing:
-		t.text = "TRIUMPHS  ·  SCORE %d" % Triumphs.score(profile) if seal_open == "" else String(Triumphs.seal(seal_open).name) + " SEAL"
+		t.text = "HONORS  ·  SCORE %d" % Triumphs.score(profile) if seal_open == "" else String(Triumphs.seal(seal_open).name) + " EMBLEM"
 		_triumphs_sheet(body)
 		return
 	var bag := Gear.in_slot(gear, slot)
@@ -1186,7 +1186,7 @@ func _picker_refresh() -> void:
 		if String(it.slot) == slot:
 			waiting += 1
 	if waiting > 0:
-		_heading("The POSTMASTER holds %d more for this slot (INVENTORY)." % waiting, body)
+		_heading("The DEAD DROP holds %d more for this slot (INVENTORY)." % waiting, body)
 
 func _grid(into: Control) -> GridContainer:
 	var grid := GridContainer.new()
@@ -1213,7 +1213,7 @@ func _card(it: Dictionary, act := Callable()) -> Button:
 	var rc: Color = RARITY.get(rar, RARITY.common)
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(rc.r * 0.3, rc.g * 0.3, rc.b * 0.3, 0.95)
-	sb.border_color = Color(0.55, 1.0, 0.8) if on else ELEMENT.get(String(it.get("element", "KINETIC")).to_upper(), rc)
+	sb.border_color = Color(0.55, 1.0, 0.8) if on else ELEMENT.get(String(it.get("element", "BALLISTIC")).to_upper(), rc)
 	sb.set_border_width_all(3 if on else 1)
 	sb.border_width_left = 6
 	sb.set_corner_radius_all(4)
@@ -1222,7 +1222,7 @@ func _card(it: Dictionary, act := Callable()) -> Button:
 	b.add_theme_stylebox_override("pressed", sb)
 	var d := float(it.power) - worn_p
 	var arrow := "" if on else ("  ▲%d" % int(d) if d > 0.5 else ("  ▼%d" % int(-d) if d < -0.5 else ""))
-	var tag := "EQUIPPED" if on else (String(Gear.SLOT_NAME[it.slot]) if tab != "CHARACTER" else rar.capitalize())
+	var tag := "EQUIPPED" if on else (String(Gear.SLOT_NAME[it.slot]) if tab != "CHARACTER" else Gear.rarity_label(rar))
 	b.text = "%s\n✦ %d%s\n%s%s" % [it.name, int(it.power), arrow, tag, "  · LOCKED" if bool(it.get("locked", false)) else ""]
 	_with_icon(b, sb, it, 44)
 	if act.is_valid():
@@ -1265,7 +1265,7 @@ func _inspect(body: VBoxContainer, it: Dictionary) -> void:
 	var on := String(worn.get("id", "")) == String(it.id)
 	var rar := String(it.get("rarity", "common"))
 	var head := Label.new()
-	head.text = "%s %s · %s\n✦ %d POWER%s" % [rar.capitalize(), String(Gear.SLOT_NAME[slot]).to_lower() + (" weapon" if slot in Gear.WEAPON_SLOTS else ""), String(it.get("element", "KINETIC")).capitalize(),
+	head.text = "%s %s · %s\n✦ %d POWER%s" % [Gear.rarity_label(rar), String(Gear.SLOT_NAME[slot]).to_lower() + (" weapon" if slot in Gear.WEAPON_SLOTS else ""), String(it.get("element", "BALLISTIC")).capitalize(),
 		int(it.power), "" if (on or worn.is_empty()) else "   (worn: %d)" % int(worn.power)]
 	head.modulate = RARITY.get(rar.to_lower(), RARITY.common)
 	head.add_theme_font_size_override("font_size", 15)
@@ -1352,14 +1352,14 @@ func _actions(body: VBoxContainer, it: Dictionary, on: bool) -> void:
 		_said = "Unlocked." if locked else "Locked: it can't be dismantled."
 		_gear_saved())
 	if where != "vault":
-		var v := _small(row, "VAULT", func() -> void:
+		var v := _small(row, "LOCKER", func() -> void:
 			_said = Gear.to_vault(gear, id)
 			if _said == "":
-				_said = "Stowed in the vault."
+				_said = "Stowed in the locker."
 			_gear_saved())
 		v.disabled = on
 	var fuel := Gear.infuse_fuel(gear, id)
-	var inf := _small(row, "INFUSE (%d)" % fuel.size(), func() -> void:
+	var inf := _small(row, "REFORGE (%d)" % fuel.size(), func() -> void:
 		infusing = true
 		_said = ""
 		_refresh())
@@ -1435,7 +1435,7 @@ func infuse_with(target: String, fuel: String) -> void:
 	if bool(r.ok):
 		Gear.profile_save(profile)
 		profile_dirty = true
-		_said = "Infused: ✦ %d." % int(r.power)
+		_said = "Reforged: ✦ %d." % int(r.power)
 	else:
 		_said = String(r.why)
 	_gear_saved()
@@ -1487,9 +1487,9 @@ func slot_mod(item_id: String, mod_id: String) -> void:
 # --- INVENTORY and VAULT (Destiny's) --------------------------------------------------------------------------------------
 
 func _inventory_tab() -> void:
-	_note.text = "Engrams to decrypt, currencies, materials and what each slot carries. What arrives to a full slot waits at the Postmaster."
+	_note.text = "Ciphers to decrypt, currencies, materials and what each slot carries. What arrives to a full slot waits at the Dead Drop."
 	var eng: Array = gear.get("engrams", [])
-	_heading("ENGRAMS   %d / %d" % [eng.size(), Gear.ENGRAM_CAP])
+	_heading("CIPHERS   %d / %d" % [eng.size(), Gear.ENGRAM_CAP])
 	if eng.is_empty():
 		_line("None to decrypt: enemies, chests, bosses and bounties drop them.", "")
 	else:
@@ -1502,8 +1502,8 @@ func _inventory_tab() -> void:
 	_line("Nex", str(int(profile.get("nex", 0))))
 	_line("Shards", str(int(profile.get("shards", 0))))
 	_heading("MATERIALS")
-	_line("Upgrade Modules", str(Gear.material(gear, "modules")))
-	_line("Enhancement Cores", str(Gear.material(gear, "cores")))
+	_line("Tuning Kits", str(Gear.material(gear, "modules")))
+	_line("Alloy Cores", str(Gear.material(gear, "cores")))
 	_heading("THE BAG")
 	for s in Gear.WEAPON_SLOTS + Gear.ARMOR_SLOTS:
 		var sl: String = s
@@ -1521,7 +1521,7 @@ func _inventory_tab() -> void:
 		var kind := "Weapons" if String(md.kind) == "weapon" else String(Gear.SLOT_NAME.get(String(md.kind), md.kind))
 		_line(("◆ " if Gear.owns_mod(gear, m) else "◇ ") + "%s  ·  %s" % [md.name, kind], "owned" if Gear.owns_mod(gear, m) else "locked")
 	var post: Array = gear.get("postmaster", [])
-	_heading("POSTMASTER   %d / %d" % [post.size(), Gear.POSTMASTER_CAP])
+	_heading("DEAD DROP   %d / %d" % [post.size(), Gear.POSTMASTER_CAP])
 	if post.is_empty():
 		_line("Nothing waiting.", "")
 		return
@@ -1556,7 +1556,7 @@ class EngramGlyph extends Control:
 func _engram_card(it: Dictionary) -> Button:
 	var rc: Color = RARITY.get(Gear.rarity_of(it), RARITY.common)
 	var b := Button.new()
-	b.name = "Engram_" + String(it.id)
+	b.name = "Cipher_" + String(it.id)
 	b.focus_mode = Control.FOCUS_NONE
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.custom_minimum_size = Vector2(0, 112)
@@ -1686,7 +1686,7 @@ func _reveal(it: Dictionary, count := 1) -> void:
 	card.add_child(pw)
 	var where := String(Gear.find_any(gear, String(it.id)).get("where", "bag"))
 	var sub := Label.new()
-	sub.text = ("In your bag." if where == "bag" else "The slot was full: it's at the Postmaster.") + (("  ·  %d decrypted" % count) if count > 1 else "")
+	sub.text = ("In your bag." if where == "bag" else "The slot was full: it's at the Dead Drop.") + (("  ·  %d decrypted" % count) if count > 1 else "")
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.add_theme_font_size_override("font_size", 13)
 	sub.modulate = Color(0.7, 0.75, 0.82)
@@ -1746,7 +1746,7 @@ func pull_all() -> int:
 
 func _vault_tab() -> void:
 	var vault: Array = gear.get("vault", [])
-	_note.text = "VAULT   %d / %d.  Stow from a piece's card (VAULT); tap one here to pull it back." % [vault.size(), Gear.VAULT_CAP]
+	_note.text = "LOCKER   %d / %d.  Stow from a piece's card (LOCKER); tap one here to pull it back." % [vault.size(), Gear.VAULT_CAP]
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	_list.add_child(row)
@@ -1827,7 +1827,7 @@ func pull_collection(key: String) -> void:
 		Gear.profile_save(profile)
 		profile_dirty = true
 		var where := String(Gear.find_any(gear, "col-%d" % (int(gear.next_id) - 1)).get("where", "bag"))
-		_said = "A fresh copy is in your %s." % ("Postmaster (the slot was full)" if where == "postmaster" else "bag")
+		_said = "A fresh copy is in your %s." % ("Dead Drop (the slot was full)" if where == "postmaster" else "bag")
 	_gear_saved()
 
 func _line(left: String, right: String) -> void:
@@ -1848,7 +1848,7 @@ func _weapon_stats(it: Dictionary) -> Dictionary:
 	var w := it.duplicate()
 	w.slot = slot
 	var f := Weapons.frame_for(w)
-	return Weapons.stats(f, Gear.damage_mult(float(it.get("power", 100))), String(it.get("element", "KINETIC")).to_upper())
+	return Weapons.stats(f, Gear.damage_mult(float(it.get("power", 100))), String(it.get("element", "BALLISTIC")).to_upper())
 
 ## a stat bar: the value, and a tick where the worn weapon's value sits (green past it, red short of it)
 func _stat_bar(name: String, value: int, worn: int, scale := 100.0) -> Control:

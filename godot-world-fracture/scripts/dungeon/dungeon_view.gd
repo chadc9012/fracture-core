@@ -28,7 +28,7 @@ const DUNGEONS := {
 		{ "set": "core_shaft", "name": "Core Shaft Descent", "kind": "shaft", "nex": 400, "xp": 800, "gauge": "SHAFT COLLAPSE" },
 		{ "set": "traverse", "kind": "traverse", "nex": 300, "xp": 600, "seed": 1, "name": "The Sunken Concourse",
 			"intro": "The concourse fell into the sinkhole. Climb and jump across what's left to the Buried Index — and look off the path." },
-		{ "set": "buried_index", "name": "Archive Guardian", "kind": "boss", "boss": "archive-warden", "title": "Archive Guardian", "mech": "archive", "nex": 1500, "xp": 1000, "gauge": "ENTOMBMENT" },
+		{ "set": "buried_index", "name": "Archive Warden", "kind": "boss", "boss": "archive-warden", "title": "Archive Warden", "mech": "archive", "nex": 1500, "xp": 1000, "gauge": "ENTOMBMENT" },
 	] },
 	"glacial-crevasse": { "name": "Glacial Crevasse Network", "region": "Frostspire Mountains", "gauge": "EXPOSURE",
 		"blurb": "A thermal network trapped beneath the endgame stronghold.", "stages": [
@@ -91,7 +91,7 @@ const MORE := {
 			"intro": "Ride the crucible lifts down over the magma, break both furnace locks, reach the forge floor." },
 		{ "set": "heatline", "name": "The Quench Line", "kind": "vents", "nex": 400, "xp": 800,
 			"intro": "Open the four quench vents in order — stand in their steam or cook." },
-		{ "set": "traverse", "kind": "traverse", "nex": 300, "xp": 600, "seed": 7, "name": "The Crucible Gantries",
+		{ "set": "traverse", "kind": "traverse", "nex": 300, "xp": 600, "seed": 7, "name": "The Smelter Gantries",
 			"intro": "The gantries hang over the slag. Jump and climb across to the furnace — stray off the line if you dare." },
 		{ "set": "absolute_zero", "name": "The Great Furnace", "kind": "boss", "boss": "colossus", "title": "The Forge Colossus", "mech": "rime", "nex": 1700, "xp": 1150,
 			"text": { "wake": "A magma vent wells up · cap it before it erupts", "choked": "Vent capped", "blow": "The vent erupts · the heat climbs" } },
@@ -1113,7 +1113,7 @@ func _step_boss(dt: float) -> void:
 			if frac < 0.45 and not _mech.get("revised", false):
 				_mech.revised = true
 				r.gimmick = "adaptive"
-				controls.toast(_tx("adapt", "REVISION · the Guardian calibrates to you — change how you hit it"))
+				controls.toast(_tx("adapt", "REVISION · the Warden calibrates to you — change how you hit it"))
 			if frac < 0.15:
 				rate *= 3.0
 				if not _mech.has("final"):

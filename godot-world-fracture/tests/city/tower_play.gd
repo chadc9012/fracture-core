@@ -37,17 +37,20 @@ func _run() -> void:
 	root.add_child(v)
 	await frames(3)
 	var ids: Array = v.spots.map(func(s): return String(s.id))
-	ok(v.title == "THE TOWER · VANGUARD PLAZA", "the Tower builds: %s" % v.title)
-	for want in ["v_vanguard", "v_crucible", "v_gunsmith", "v_street", "bounties", "postmaster", "vault", "beacon"]:
+	ok(v.title == "HIGHWATCH · THE TERRACE", "the Tower builds: %s" % v.title)
+	for want in ["v_vanguard", "v_crucible", "v_gunsmith", "v_armorer", "v_decoder", "v_street", "bounties", "postmaster", "vault"]:
 		ok(ids.has(want), "… with %s" % want)
-	ok(v._staff.size() == 4, "the four vendors stand at their counters")
+	ok(v._staff.size() >= 6, "the vendors stand at their counters (%d)" % v._staff.size())
+	ok(v.world.find_child("Ball", true, false) != null, "a ball in the courtyard")
+	var we: WorldEnvironment = v.world.find_children("*", "WorldEnvironment", true, false)[0]
+	ok(we.environment.background_mode == Environment.BG_SKY, "open sky over the terrace")
 	# the Vanguard's counter
 	v.use("v_vanguard")
 	await frames(2)
 	var vs: Node = root.get_node_or_null("VendorScreen")
-	ok(vs != null and not v.controls.visible, "ENTER at the counter opens the Vanguard's screen")
+	ok(vs != null and not v.controls.visible, "ENTER at the counter opens the Spearhead's screen")
 	var texts: Array = vs.find_children("*", "Label", true, false).map(func(l): return (l as Label).text)
-	ok(texts.has("COMMANDER HALE") and texts.any(func(t): return String(t).begins_with("REPUTATION")) and texts.any(func(t): return String(t).begins_with("TODAY'S STOCK")), "its name, reputation and today's stock")
+	ok(texts.has("SPEARHEAD COMMAND") and texts.any(func(t): return String(t).begins_with("REPUTATION")) and texts.any(func(t): return String(t).begins_with("TODAY'S STOCK")), "its name, reputation and today's stock")
 	var buy: Array = _buttons(vs).filter(func(b): return String(b.text).begins_with("BUY"))
 	ok(buy.size() >= 2, "BUY on the open pieces (%d)" % buy.size())
 	var key := String(buy[0].get_meta("key"))
@@ -73,11 +76,11 @@ func _run() -> void:
 	await frames(1)
 	# the Postmaster and the Vault
 	v.use("postmaster")
-	ok(true, "the Postmaster answers")
+	ok(true, "the Dead Drop answers")
 	v.use("vault")
 	await frames(3)
 	var cm: Node = root.get_node_or_null("CharacterMenu")
-	ok(cm != null and String(cm.tab) == "VAULT", "the Vault opens the character menu on VAULT")
+	ok(cm != null and String(cm.tab) == "LOCKER", "the Locker opens the character menu on LOCKER")
 	if cm:
 		cm.queue_free()
 	# the street's door

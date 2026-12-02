@@ -76,9 +76,9 @@ func setup(h: Control, strike: String) -> void:
 	_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	h.add_child(_line)
 	# one job for the whole strike: champions, today's modifier, the ward, the report and the chest
-	host.ops.begin({ "id": "strike-" + id, "kind": "boss", "label": String(def.name).capitalize(), "title": "VANGUARD STRIKE · " + String(def.name) }, "strike:" + id, String(def.land))
+	host.ops.begin({ "id": "strike-" + id, "kind": "boss", "label": String(def.name).capitalize(), "title": "SPEARHEAD OP · " + String(def.name) }, "strike:" + id, String(def.land))
 	host.ops._banner_due = false     # the strike's own banner, not the job's
-	host.ops.hud.banner("VANGUARD STRIKE", "%s  ·  %s  ·  Recommended Power %d" % [String(def.name), String(Data.map_name(String(def.land))), int(def.power)], Color(0.55, 0.8, 1.0), 4.5)
+	host.ops.hud.banner("SPEARHEAD OP", "%s  ·  %s  ·  Recommended Power %d" % [String(def.name), String(Data.map_name(String(def.land))), int(def.power)], Color(0.55, 0.8, 1.0), 4.5)
 	host.controls.toast(String(def.brief))
 	_mark()
 
@@ -142,7 +142,7 @@ func _next(what: String) -> void:
 func _boss_down(_boss: String, _reward: Dictionary) -> void:
 	done = true
 	var p := Gear.profile_load()
-	var res := Progression.grant(p, "strike", int(def.nex), int(def.xp), "Vanguard Strike · " + String(def.name).capitalize())
+	var res := Progression.grant(p, "strike", int(def.nex), int(def.xp), "Spearhead Op · " + String(def.name).capitalize())
 	Gear.profile_save(p)
 	for l in res.lines:
 		host.controls.toast(String(l))

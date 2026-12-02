@@ -93,7 +93,7 @@ func _ready() -> void:
 	v.patrol.announce("breach")
 	await _frames(3)
 	var ev: Array = nav.shown.filter(func(e): return e.kind == "event")
-	ok(ev.size() == 1 and String(ev[0].label) == "FRACTURE BREACH", "the public event is marked by name (%s)" % str(ev))
+	ok(ev.size() == 1 and String(ev[0].label) == "FRACTURE BREACH", "the world event is marked by name (%s)" % str(ev))
 	ok(String(Waypoint.get_event().get("map", "")) == "veridan", "and goes on the map")
 	# 4 · the map over the view
 	v.open_map()
@@ -192,7 +192,7 @@ func _ready() -> void:
 	# the legend: Destiny's key (owner, Dec 1: "dont like it make like destiny")
 	var lines: Array = fm._list.get_children().filter(func(c): return c is Button)
 	var key_kinds: Array = lines.map(func(c): return String(c.get_meta("kind")))
-	ok(fm._legend.visible and key_kinds.has("VANGUARD STRIKE") and key_kinds.has("SAFE ZONE") and key_kinds.has("PLACES"), "LEGEND: Destiny's key, a line per kind of node (%s)" % str(key_kinds))
+	ok(fm._legend.visible and key_kinds.has("SPEARHEAD OP") and key_kinds.has("SAFE ZONE") and key_kinds.has("PLACES"), "LEGEND: Destiny's key, a line per kind of node (%s)" % str(key_kinds))
 	ok(fm._legend.position.y < 40.0 and fm._legend.size.x < fm._area.size.x * 0.6, "small, in the corner: the map left open")
 	ok(fm._prompts != null and fm._prompts.visible, "Destiny's prompt bar along the bottom")
 	var land_line: Button = lines.filter(func(c): return String(c.get_meta("kind")) == "SAFE ZONE")[0]

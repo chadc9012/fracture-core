@@ -5,11 +5,11 @@ const Gear = preload("res://scripts/gear/gear_store.gd")
 func _init() -> void:
 	var ok := true
 	var d := Gear.fresh()
-	var r1: bool = d.items.size() == 5 and Gear.worn(d, "primary").name == "Vanguard MK-IV" and Gear.worn(d, "helmet").slot == "helmet"
+	var r1: bool = d.items.size() == 5 and Gear.worn(d, "primary").name == "Spearpoint MK-IV" and Gear.worn(d, "helmet").slot == "helmet"
 	print("starter loadout worn: ", r1)
 	ok = ok and r1
 	var lo := Gear.loadout(d)
-	var r2: bool = lo.size() == 2 and lo[0].frame == "AUTO" and absf(float(lo[0].mult) - 1.07) < 1e-3 and lo[0].name == "Vanguard MK-IV"
+	var r2: bool = lo.size() == 2 and lo[0].frame == "AUTO" and absf(float(lo[0].mult) - 1.07) < 1e-3 and lo[0].name == "Spearpoint MK-IV"
 	print("gun list from the worn weapons: ", r2, " ", lo)
 	ok = ok and r2
 	var p0 := Gear.operator_power(d, 1)

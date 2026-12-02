@@ -31,6 +31,8 @@ var obstacles: Array[AABB] = []
 var spots: Array = []                  # [{id, label, pos, r}]
 var room := Rect2(-15, -30, 30, 30)    # x, z extent the operator keeps inside
 var spawn := Vector3(0, 0, -2)
+## how far the camera sees (a builder with an open sky sets it: HIGHWATCH's skyline and the Fracture)
+var cam_far := 200.0
 var title := ""
 ## where you come back up on the street when it isn't the door you came in by (the metro's ride), else INF
 var exit_at := Vector3.INF
@@ -68,7 +70,7 @@ func _ready() -> void:
 	cam = Camera3D.new()
 	cam.fov = 66.0
 	cam.near = 0.05
-	cam.far = 200.0
+	cam.far = cam_far
 	world.add_child(cam)
 	cam.current = true
 	controls = TouchControls.new()

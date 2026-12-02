@@ -103,7 +103,7 @@ func _build_title() -> void:
 	a.add_theme_constant_override("outline_size", 4)
 	a.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	t.add_child(a)
-	var b := Data.label("DIRECTOR  ·  %d CONTINENTS" % Data.continents().size(), 11, Color(0.62, 0.74, 0.85))
+	var b := Data.label("ATLAS  ·  %d CONTINENTS" % Data.continents().size(), 11, Color(0.62, 0.74, 0.85))
 	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	t.add_child(b)
 	add_child(t)

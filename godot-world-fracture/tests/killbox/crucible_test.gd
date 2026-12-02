@@ -2,7 +2,7 @@ extends SceneTree
 ## The Killbox as its own Crucible-style mode (scripts/killbox/crucible.gd): the playlists pick arenas that play their
 ## modes, the rotator turns weekly, the Banner runs Friday to Monday, Valor only climbs and pays a new rank, Glory falls
 ## on a loss but never below its rank's start, the week's challenges pay once and reset on Monday, private matches record
-## nothing, Legend can reset. Run: godot --headless --path . --script res://tests/killbox/crucible_test.gd
+## nothing, Apex can reset. Run: godot --headless --path . --script res://tests/killbox/crucible_test.gd
 
 const C := preload("res://scripts/killbox/crucible.gd")
 const Arena := preload("res://scripts/killbox/arena.gd")
@@ -33,7 +33,7 @@ func _init() -> void:
 	# Valor: climbs on a loss too, a streak adds, a new rank pays
 	var p := {}
 	var r1 := C.record(p, "quickplay", false, 5, wed)
-	check("a loss still earns Valor (+%d)" % r1.valor, r1.valor == C.VALOR_LOSS and int(p.killbox.valor) == C.VALOR_LOSS)
+	check("a loss still earns Grit (+%d)" % r1.valor, r1.valor == C.VALOR_LOSS and int(p.killbox.valor) == C.VALOR_LOSS)
 	var gains := []
 	for i in 3:
 		gains.append(C.record(p, "quickplay", true, 10, wed).valor)
@@ -44,21 +44,21 @@ func _init() -> void:
 		if r.rank_up != "":
 			up = r
 			break
-	check("reaching Brave pays Nex and an elite drop (%s)" % str(up.get("lines", [])), up.get("rank_up", "") == "Brave" and int(up.nex) >= C.RANK_NEX and int(up.drops) == 1)
-	check("rank names read right (%s)" % C.rank_name(int(p.killbox.valor)), C.rank_name(int(p.killbox.valor)).begins_with("Brave"))
+	check("reaching Scrapper pays Nex and an elite drop (%s)" % str(up.get("lines", [])), up.get("rank_up", "") == "Scrapper" and int(up.nex) >= C.RANK_NEX and int(up.drops) == 1)
+	check("rank names read right (%s)" % C.rank_name(int(p.killbox.valor)), C.rank_name(int(p.killbox.valor)).begins_with("Scrapper"))
 	var b := C.record(p, "banner", true, 3, fri)
-	check("the Banner pays Valor x1.5 and a purse (+%d, %d Nex)" % [b.valor, int(b.nex)], b.valor >= int(round(C.VALOR_WIN * C.BANNER_VALOR)) and int(b.nex) >= 150)
+	check("the Banner pays Grit x1.5 and a purse (+%d, %d Nex)" % [b.valor, int(b.nex)], b.valor >= int(round(C.VALOR_WIN * C.BANNER_VALOR)) and int(b.nex) >= 150)
 	# Glory: falls, but not below the rank's floor
 	var g := {}
 	for i in 6:
 		C.record(g, "competitive", true, 4, wed)
 	var before := int(g.killbox.glory)
 	C.record(g, "competitive", false, 0, wed)
-	check("a Competitive loss costs Glory (%d → %d)" % [before, int(g.killbox.glory)], int(g.killbox.glory) == before - C.GLORY_LOSS)
+	check("a Competitive loss costs Renown (%d → %d)" % [before, int(g.killbox.glory)], int(g.killbox.glory) == before - C.GLORY_LOSS)
 	for i in 30:
 		C.record(g, "competitive", false, 0, wed)
 	var floor_pts := 3 * C.GLORY_TIER     # past Copper III into Bronze, Bronze's start holds
-	check("Glory never falls below the rank it reached (%d, %s)" % [int(g.killbox.glory), C.rank_name(int(g.killbox.glory), true)], int(g.killbox.glory) == floor_pts and C.rank_name(int(g.killbox.glory), true) == "Bronze I")
+	check("Renown never falls below the rank it reached (%d, %s)" % [int(g.killbox.glory), C.rank_name(int(g.killbox.glory), true)], int(g.killbox.glory) == floor_pts and C.rank_name(int(g.killbox.glory), true) == "Bronze I")
 	# challenges
 	var ch := C.challenges(g, wed)
 	var comp: Dictionary = ch.filter(func(c): return c.id == "competitive")[0]
@@ -70,6 +70,6 @@ func _init() -> void:
 	check("a private match records nothing", pr.lines.is_empty() and int(C.state(q).wins) == 0)
 	# reset
 	var l := { "killbox": { "valor": C.VALOR_RANKS.size() * 3 * C.VALOR_TIER } }
-	check("Legend can reset Valor", C.can_reset(l) and C.reset_valor(l) and int(l.killbox.valor) == 0 and int(l.killbox.resets) == 1)
+	check("Apex can reset Grit", C.can_reset(l) and C.reset_valor(l) and int(l.killbox.valor) == 0 and int(l.killbox.resets) == 1)
 	print("crucible: %d failed" % fails)
 	quit(0 if fails == 0 else 1)

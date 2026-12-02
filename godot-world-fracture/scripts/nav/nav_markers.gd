@@ -7,7 +7,7 @@ extends Control
 ## What is marked: any Node3D in the group GROUP. The mission layer's pillars (ops_layer.gd `_pillar`: objectives,
 ## capture zones, the uplink, a public event's beacon, a strike's positions) join it on their own; the waypoint beam
 ## (waypoint_beacon.gd) joins as kind "waypoint". Metas on the node:
-##   nav_label  the name ("PUBLIC EVENT", "B", "UPLINK" …)   nav_color  its colour   nav_kind  "waypoint" | "event" | "objective"
+##   nav_label  the name ("WORLD EVENT", "B", "UPLINK" …)   nav_color  its colour   nav_kind  "waypoint" | "event" | "objective"
 ##   nav_y      metres above the node's origin to mark (default 2)
 ## A host puts one on its HUD: NavMarkers.attach(host, region). One Control drawing all of them (no node per marker).
 

@@ -31,14 +31,14 @@ const PICS := "res://textures/ui/modes/"
 
 const EDGE := Color(0.25, 0.7, 1.0)
 const MODES := [
-	{ "id": "pvp", "name": "KILLBOX", "plate": "PVP", "accent": Color(1.0, 0.3, 0.7), "sub": "Playlists · Valor · Glory",
-	  "blurb": "The Crucible of Neon City: Quickplay, Rumble, Competitive, the weekly rotator and the weekend Banner.", "tags": ["Valor & Glory", "Weekly challenges", "Online or vs bots"] },
+	{ "id": "pvp", "name": "KILLBOX", "plate": "PVP", "accent": Color(1.0, 0.3, 0.7), "sub": "Playlists · Grit · Renown",
+	  "blurb": "The pit of Neon City: Quickplay, Rumble, Competitive, the weekly rotator and the weekend Banner.", "tags": ["Grit & Renown", "Weekly challenges", "Online or vs bots"] },
 	{ "id": "royale", "name": "ROYALE", "plate": "60 PLAYERS", "accent": Color(0.75, 0.3, 1.0), "sub": "Fracture Royale · the Verdant Forest",
 	  "blurb": "Sixty drop in, one squad walks out. Loot, rides, the closing storm.", "tags": ["Squads", "Loot", "Bots"] },
 	{ "id": "raids", "name": "RAIDS", "plate": "RAID 01", "accent": Color(0.7, 0.45, 1.0), "sub": "Six-player fireteams · 3.8 km down",
-	  "blurb": "The Hollow Star: hold the Broken Gate, then break Astravore before the machine overloads.", "tags": ["Fireteam of 6", "Checkpoints", "Exotic drops"] },
+	  "blurb": "The Hollow Star: hold the Broken Gate, then break Astravore before the machine overloads.", "tags": ["Squad of 6", "Checkpoints", "Relic drops"] },
 	{ "id": "dungeons", "name": "DUNGEONS", "plate": "3 DUNGEONS", "accent": Color(1.0, 0.72, 0.35), "sub": "Arcology Vaults · Glacial Crevasse · Temple of Echoes",
-	  "blurb": "A sinking pre-Fracture city, a frozen thermal network and a drowned temple that remembers. Stages, hazards and a boss each.", "tags": ["Archive Guardian", "Rimeheart", "The Antiphon"] },
+	  "blurb": "A sinking pre-Fracture city, a frozen thermal network and a drowned temple that remembers. Stages, hazards and a boss each.", "tags": ["Archive Warden", "Rimeheart", "The Antiphon"] },
 	{ "id": "races", "name": "RACES", "plate": "CIRCUITS", "accent": Color(0.3, 0.9, 1.0), "sub": "Venues · street circuits · online",
 	  "blurb": "Your garage build against other players: the Speedway, Neon City's night streets, the long tracks.", "tags": ["Your garage car", "Other players", "Prize Nex"] },
 ]
@@ -352,7 +352,7 @@ func _pvp() -> void:
 	if _private:
 		_private_match(v)
 		return
-	v.add_child(_header("KILLBOX", "THE CRUCIBLE OF NEON CITY   ·   %s" % ("VS BOTS · OFFLINE PRACTICE" if pvp_bots else "ONLINE · PLAYERS ONLY"), back))
+	v.add_child(_header("KILLBOX", "THE PIT OF NEON CITY   ·   %s" % ("VS BOTS · OFFLINE PRACTICE" if pvp_bots else "ONLINE · PLAYERS ONLY"), back))
 	var sw := HBoxContainer.new()
 	sw.add_theme_constant_override("separation", 10)
 	for opt in [[false, "ONLINE · PLAYERS"], [true, "VS BOTS"]]:
@@ -395,7 +395,7 @@ func _pvp() -> void:
 	sc.add_child(grid)
 	row.add_child(sc)
 	row.add_child(_ranks_panel(now))
-	var extra := ["✓ Valor: Quickplay, Rumble, Rotator, Banner", "✓ Glory: Competitive", "✓ Rank-ups pay Nex + an elite drop"]
+	var extra := ["✓ Grit: Quickplay, Rumble, Rotator, Banner", "✓ Renown: Competitive", "✓ Rank-ups pay Nex + an elite drop"]
 	if pvp_bots:
 		extra.append("Fracture Royale: GAME MODES")
 	v.add_child(_strip("KILLBOX", extra, Color(1.0, 0.3, 0.7)))
@@ -511,10 +511,10 @@ var raids_online := true
 
 func _raids() -> void:
 	var v := _page()
-	v.add_child(_header("RAIDS", "SIX-PLAYER FIRETEAMS   /   CHECKPOINTS   /   %s" % ("ONLINE · PLAYERS + BOTS IN THE EMPTY SLOTS" if raids_online else "YOU + FIVE BOTS · OFFLINE"), show_hub))
+	v.add_child(_header("RAIDS", "SIX-PLAYER SQUADS   /   CHECKPOINTS   /   %s" % ("ONLINE · PLAYERS + BOTS IN THE EMPTY SLOTS" if raids_online else "YOU + FIVE BOTS · OFFLINE"), show_hub))
 	var sw := HBoxContainer.new()
 	sw.add_theme_constant_override("separation", 10)
-	for opt in [[true, "ONLINE FIRETEAM"], [false, "BOTS ONLY"]]:
+	for opt in [[true, "ONLINE SQUAD"], [false, "BOTS ONLY"]]:
 		var b := Data.button(String(opt[1]), raids_online == bool(opt[0]))
 		b.custom_minimum_size = Vector2(200, 44)
 		var want: bool = opt[0]
@@ -546,7 +546,7 @@ func _raids() -> void:
 		var l := text("%s  %d  %s%s" % [mark, n, String(e.name).to_upper(), "" if on else "  (coming)"], 14, Color(0.9, 0.92, 1.0) if on else Color(0.5, 0.55, 0.65), false)
 		sv.add_child(l)
 		n += 1
-	sv.add_child(text(("Fireteam: the players in the encounter, bots in the empty slots\nThe first one in leads" if raids_online else "Fireteam: you + Vance, Iko, Sable, Ren, Tamsin") + "\nLives: %d shared · Clears: %d%s" % [HollowStar.LIVES, int(save.clears), ("\nBest: %d:%02d" % [int(float(save.best) / 60.0), int(fmod(float(save.best), 60.0))]) if float(save.best) > 0.0 else ""], 13, Color(0.75, 0.82, 0.92), false))
+	sv.add_child(text(("Squad: the players in the encounter, bots in the empty slots\nThe first one in leads" if raids_online else "Squad: you + Vance, Iko, Sable, Ren, Tamsin") + "\nLives: %d shared · Clears: %d%s" % [HollowStar.LIVES, int(save.clears), ("\nBest: %d:%02d" % [int(float(save.best) / 60.0), int(fmod(float(save.best), 60.0))]) if float(save.best) > 0.0 else ""], 13, Color(0.75, 0.82, 0.92), false))
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sv.add_child(spacer)

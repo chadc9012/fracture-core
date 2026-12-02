@@ -94,7 +94,7 @@ func _ready() -> void:
 	# the DIRECTOR (front/director.gd, owner Dec 1: "function more like destiny menus"): the one place to pick what to
 	# play — destinations, playlists, story, character, system. The old ☰ MENU dock below stays built for the shot hooks
 	# but is never shown.
-	var menu_b := Data.button("◆ DIRECTOR", true)
+	var menu_b := Data.button("◆ ATLAS", true)
 	menu_b.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	menu_b.position = Vector2(20, -70)
 	menu_b.custom_minimum_size = Vector2(170, 52)

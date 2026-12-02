@@ -7,7 +7,7 @@ extends RefCounted
 ##              (Lockdown / Ranked, Glory) · the WEEKLY ROTATOR (one of Ascendancy, Shard Harvest, Convoy, Extraction a
 ##              week, Valor) · the FRACTURE BANNER (Friday to Monday: Dominion, Valor x1.5 and a bigger purse) · PRIVATE
 ##              MATCH (any arena, any mode, no rank)
-##   Valor      the Quickplay rank: Guardian → Brave → Heroic → Fabled → Mythic → Legend, three tiers each. Only climbs;
+##   Valor      the Quickplay rank: Rookie → Scrapper → Contender → Veteran → Elite → Apex, three tiers each. Only climbs;
 ##              a win gives more than a loss, a win streak more again. Each new rank pays Nex and an elite drop.
 ##   Glory      the Competitive rank: Copper → Bronze → Silver → Gold → Platinum → Adept, three tiers each. A win
 ##              climbs (more on a streak), a loss falls back — never below the start of the rank you've reached.
@@ -15,7 +15,7 @@ extends RefCounted
 ##
 ## Everything lives in the profile (Gear.profile_load) under "killbox".
 
-const VALOR_RANKS := ["Guardian", "Brave", "Heroic", "Fabled", "Mythic", "Legend"]
+const VALOR_RANKS := ["Rookie", "Scrapper", "Contender", "Veteran", "Elite", "Apex"]
 const GLORY_RANKS := ["Copper", "Bronze", "Silver", "Gold", "Platinum", "Adept"]
 const TIERS := ["I", "II", "III"]
 ## points to climb one tier
@@ -34,15 +34,15 @@ const BANNER_VALOR := 1.5
 
 const PLAYLISTS := [
 	{ "id": "quickplay", "name": "QUICKPLAY", "modes": ["clash", "dominion"], "rank": "valor", "online": true,
-	  "sub": "6 v 6 · Clash and Dominion", "blurb": "The Killbox's front door. Every elimination scores; hold the zones in Dominion. Valor." },
+	  "sub": "6 v 6 · Clash and Dominion", "blurb": "The Killbox's front door. Every elimination scores; hold the zones in Dominion. Grit." },
 	{ "id": "rumble", "name": "RUMBLE", "modes": ["freefall"], "rank": "valor", "online": false,
-	  "sub": "Free-for-all · Freefall", "blurb": "No team, no friends. Top three on the board win. Valor." },
+	  "sub": "Free-for-all · Freefall", "blurb": "No team, no friends. Top three on the board win. Grit." },
 	{ "id": "competitive", "name": "COMPETITIVE", "modes": ["lockdown", "ranked"], "rank": "glory", "online": true,
-	  "sub": "Lockdown · Ranked zones · Glory", "blurb": "Rounds and zones for keeps. Win to climb, lose and you fall back. Glory." },
+	  "sub": "Lockdown · Ranked zones · Renown", "blurb": "Rounds and zones for keeps. Win to climb, lose and you fall back. Renown." },
 	{ "id": "rotator", "name": "WEEKLY ROTATOR", "modes": [], "rank": "valor", "online": false,
-	  "sub": "A new mode every week", "blurb": "This week's mode from the Killbox's own rotation. Valor." },
+	  "sub": "A new mode every week", "blurb": "This week's mode from the Killbox's own rotation. Grit." },
 	{ "id": "banner", "name": "FRACTURE BANNER", "modes": ["dominion"], "rank": "valor", "online": false,
-	  "sub": "Friday to Monday · Dominion", "blurb": "The weekend event. Valor x1.5 and a bigger purse for every match." },
+	  "sub": "Friday to Monday · Dominion", "blurb": "The weekend event. Grit x1.5 and a bigger purse for every match." },
 	{ "id": "private", "name": "PRIVATE MATCH", "modes": [], "rank": "", "online": true,
 	  "sub": "Any arena · any mode", "blurb": "Pick the arena and the mode yourself. Practice: no rank, no challenges." },
 ]
@@ -226,7 +226,7 @@ static func record(p: Dictionary, playlist_id: String, won: bool, kills: int, un
 		out.lines.append("WIN STREAK · %d" % int(k.streak))
 	return out
 
-## Legend III and full: start Valor again from Guardian, the reset counted (the Crucible's rank reset)
+## Apex III and full: start Grit again from Rookie, the reset counted
 static func can_reset(p: Dictionary) -> bool:
 	return int(state(p).valor) >= VALOR_RANKS.size() * TIERS.size() * VALOR_TIER
 

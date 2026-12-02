@@ -1,5 +1,5 @@
 extends RefCounted
-## Triumphs & Seals (owner, Dec 1: "Triumphs & Seals", the Destiny list). TRIUMPHS are lifetime goals; most ride the counters
+## Honors & Emblems (owner, Dec 1: "Triumphs & Seals"; original names Dec 2). TRIUMPHS are lifetime goals; most ride the counters
 ## the game already bumps through progression.gd `event` / `grant` (kill, headshot, boss, strike, race, ring, drive_m, ops,
 ## …; `count` keeps the lifetime tally in the profile's `records.counts`), a few read the saves (level, Collections,
 ## mods). A finished triumph is CLAIMED in the character menu's TRIUMPHS sheet for its Nex and Triumph Score. A SEAL is a
@@ -9,7 +9,7 @@ extends RefCounted
 ##   records = { counts: {kind: n}, claimed: [triumph ids], title: "" }
 
 const SEALS := [
-	{ "id": "vanguard", "name": "VANGUARD", "title": "Vanguard", "color": Color(1.0, 0.55, 0.25), "text": "Fight on every front, and win.",
+	{ "id": "vanguard", "name": "SPEARHEAD", "title": "Spearhead", "color": Color(1.0, 0.55, 0.25), "text": "Fight on every front, and win.",
 		"triumphs": ["hundreds_fall", "steady_hand", "champions_bane", "giant_slayer", "strike_team"] },
 	{ "id": "pathfinder", "name": "PATHFINDER", "title": "Pathfinder", "color": Color(0.4, 0.9, 0.6), "text": "Know every road, ring and riot in the world.",
 		"triumphs": ["long_road", "ring_runner", "fastest_line", "public_servant", "heroics"] },
@@ -22,15 +22,15 @@ const SEALS := [
 const TRIUMPHS := {
 	"hundreds_fall": { "name": "Hundreds Fall", "text": "Defeat 500 enemies.", "kind": "kill", "target": 500, "score": 30, "nex": 1500 },
 	"steady_hand": { "name": "Steady Hand", "text": "Land 250 headshot kills.", "kind": "headshot", "target": 250, "score": 30, "nex": 1500 },
-	"champions_bane": { "name": "Champion's Bane", "text": "Defeat 15 champions.", "kind": "champion", "target": 15, "score": 40, "nex": 2000 },
+	"champions_bane": { "name": "Prime Hunter", "text": "Defeat 15 primes.", "kind": "champion", "target": 15, "score": 40, "nex": 2000 },
 	"giant_slayer": { "name": "Giant Slayer", "text": "Put down 10 bosses.", "kind": "boss", "target": 10, "score": 40, "nex": 2000 },
 	"strike_team": { "name": "Strike Team", "text": "Clear 10 strikes.", "kind": "strike", "target": 10, "score": 30, "nex": 1500 },
 	"long_road": { "name": "Long Road", "text": "Drive 100 km.", "kind": "drive_m", "target": 100000, "score": 20, "nex": 1000 },
 	"ring_runner": { "name": "Ring Runner", "text": "Fly through 50 rings.", "kind": "ring", "target": 50, "score": 20, "nex": 1000 },
 	"fastest_line": { "name": "Fastest Line", "text": "Finish 10 races.", "kind": "race", "target": 10, "score": 20, "nex": 1000 },
-	"public_servant": { "name": "Public Servant", "text": "Complete 15 public events.", "kind": "event", "target": 15, "score": 30, "nex": 1500 },
-	"heroics": { "name": "Heroics", "text": "Finish 5 public events as heroic.", "kind": "heroic", "target": 5, "score": 40, "nex": 2000 },
-	"decrypted": { "name": "Decrypted", "text": "Decrypt 30 engrams.", "kind": "decrypt", "target": 30, "score": 20, "nex": 1000 },
+	"public_servant": { "name": "Public Servant", "text": "Complete 15 world events.", "kind": "event", "target": 15, "score": 30, "nex": 1500 },
+	"heroics": { "name": "Overdrive", "text": "Finish 5 world events as overdrive.", "kind": "heroic", "target": 5, "score": 40, "nex": 2000 },
+	"decrypted": { "name": "Decrypted", "text": "Decrypt 30 ciphers.", "kind": "decrypt", "target": 30, "score": 20, "nex": 1000 },
 	"keeper": { "name": "Keeper", "text": "Hold 40 different pieces in Collections.", "kind": "collected", "target": 40, "score": 30, "nex": 1500 },
 	"modder": { "name": "Modder", "text": "Unlock 10 mods.", "kind": "mods", "target": 10, "score": 30, "nex": 1500 },
 	"power_climb": { "name": "Power Climb", "text": "Reach level 20.", "kind": "level", "target": 20, "score": 30, "nex": 1500 },

@@ -41,7 +41,7 @@ func _ready() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://raids.json"))
 	# ---------------------------------------------------------------- the gate
 	var v: Control = await _view("broken-gate")
-	ok(v.allies.size() == 5 and v.pylon_pos.size() == 3, "a fireteam of five and three pylons")
+	ok(v.allies.size() == 5 and v.pylon_pos.size() == 3, "a squad of five and three pylons")
 	var t := 0.0
 	var kill_t := 0.0
 	var posted := false
@@ -55,7 +55,7 @@ func _ready() -> void:
 				if v.allies[i].mover.position.distance_to(v.pylon_pos[i]) < 4.0:
 					n += 1
 			posted = true
-			ok(n == 3, "three of the fireteam hold the pylons (%d)" % n)
+			ok(n == 3, "three of the squad hold the pylons (%d)" % n)
 		# the fight itself is the bots' and the player's; here the hostiles fall every 3 s so the flow runs quickly
 		if kill_t > 3.0:
 			kill_t = 0.0

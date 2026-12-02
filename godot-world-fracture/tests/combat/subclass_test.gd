@@ -42,10 +42,10 @@ func _init() -> void:
 	check("Seismic Slam 84 damage, back in 11.2 s", is_equal_approx(float(slam.dmg), 84.0) and is_equal_approx(float(slam.cool), 11.2))
 	check("the tables themselves untouched", is_equal_approx(float(Abilities.by_id("slam").dmg), 60.0))
 	var st := Sub.stat_bonus(c)
-	check("Ember of Resolve +10 Resilience, Ember of Char -10 Mobility (%s)" % str(st), int(st.get("resilience", 0)) == 10 and int(st.get("mobility", 0)) == -10)
+	check("Cinder Grit +10 Resilience, Cinder Scorch -10 Mobility (%s)" % str(st), int(st.get("resilience", 0)) == 10 and int(st.get("mobility", 0)) == -10)
 	var feats := {}
 	Sub.apply_feats(feats, c)
-	check("Ember of Char into the feats: grenades 15% faster", is_equal_approx(float(feats.get("grenade_rate", 1.0)), 1.15))
+	check("Cinder Scorch into the feats: grenades 15% faster", is_equal_approx(float(feats.get("grenade_rate", 1.0)), 1.15))
 	check("kit keys stay out of the feats", not feats.has("super_time") and not feats.has("melee_dmg"))
 	# the stats take the fragments
 	var g := Gear.fresh()
@@ -55,7 +55,7 @@ func _init() -> void:
 	# Void: Veilwalk and Nightblades
 	var v := { "id": "void", "class_ability": "shadow_step", "aspects": ["veilwalk", "nightblades"], "fragments": [] }
 	var vf := Sub.build_fx(v)
-	check("Blade Dance: eight dashes", int(Sub.tuned(Abilities.by_id("blade_dance"), "super", vf).count) == 8)
+	check("Phantom Waltz: eight dashes", int(Sub.tuned(Abilities.by_id("blade_dance"), "super", vf).count) == 8)
 	check("Phantom Blades: five", int(Sub.tuned(Abilities.by_id("blades"), "melee", vf).count) == 5)
 	# FROST: the fourth light, open to every class
 	check("four lights", Sub.ORDER == ["solar", "void", "arc", "frost"])
@@ -71,7 +71,7 @@ func _init() -> void:
 	Sub.save_choice("goliath", c)
 	Sub.save_choice("goliath", { "id": "arc", "class_ability": "gravity_well" })
 	var arc := Sub.load_choice("goliath")
-	check("switching to Arc starts Arc's own build (%s)" % str(arc.aspects), arc.id == "arc" and arc.aspects == ["overcharge", "forked"] and (arc.fragments as Array).is_empty())
+	check("switching to Volt starts Volt's own build (%s)" % str(arc.aspects), arc.id == "arc" and arc.aspects == ["overcharge", "forked"] and (arc.fragments as Array).is_empty())
 	Sub.save_choice("goliath", { "id": "solar", "class_ability": "gravity_well" })
 	var back := Sub.load_choice("goliath")
 	check("and Solar's build is still there on the way back (%s / %s)" % [str(back.aspects), str(back.fragments)], back.aspects == c.aspects and back.fragments == c.fragments)
@@ -86,5 +86,5 @@ func _init() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(Sub.SAVE))
 	else:
 		FileAccess.open(Sub.SAVE, FileAccess.WRITE).store_string(String(kept))
-	print("Subclass test: ", ok)
+	print("Discipline test: ", ok)
 	quit(0 if ok else 1)
