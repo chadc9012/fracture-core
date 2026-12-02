@@ -42,7 +42,33 @@ func _ready() -> void:
 	ok(d != null and d.is_inside_tree(), "it opens the Director")
 	ok(d.tab == "DESTINATIONS", "on DESTINATIONS")
 	var systems: Array = d._body.find_children("*", "Button", true, false)
-	ok(systems.size() == Director.SYSTEMS.size(), "five systems on the star chart (%d)" % systems.size())
+	ok(systems.size() == Director.SYSTEMS.size(), "five systems along the top of the world view (%d)" % systems.size())
+	# Destiny's world view: the planet with the lands as nodes; a tap on one turns it to you and opens its card
+	var wv: Control = d._body.get_child(0)
+	ok(wv.lands.size() >= 15 and wv.lands.any(func(l): return l.id == "veridan"), "the lands on the world (%d)" % wv.lands.size())
+	await _frames(4)
+	var front: Array = wv.shown.filter(func(e): return e.front)
+	ok(front.size() >= 3 and front.size() < wv.lands.size(), "the lands facing you are drawn, the far side hidden (%d of %d)" % [front.size(), wv.lands.size()])
+	wv.select("frostspire")
+	await get_tree().create_timer(0.9).timeout     # the turn takes 0.6 s
+	await _frames(2)
+	var fs: Array = wv.shown.filter(func(e): return e.id == "frostspire")
+	var mid: Vector2 = wv._globe.get_meta("c")
+	ok(fs.size() == 1 and fs[0].front and (fs[0].at as Vector2).distance_to(mid) < 12.0, "a tap turns Frostspire to the front (%s vs %s)" % [str(fs[0].at) if fs.size() else "none", mid])
+	var cb: Array = wv._card.find_children("*", "Button", true, false).map(func(b): return (b as Button).text)
+	ok(wv._card.visible and cb.has("◈  OPEN MAP") and cb.has("LAUNCH PATROL") and cb.has("ALL ACTIVITIES"), "its card: OPEN MAP, LAUNCH PATROL, ALL ACTIVITIES (%s)" % str(cb))
+	var heard: Array = []
+	var conns: Array = d.launch.get_connections()
+	for c in conns:
+		d.launch.disconnect(c.callable)       # (main.gd would leave the Director for the map)
+	d.launch.connect(func(a, g): heard.append([a, g]), CONNECT_ONE_SHOT)
+	for b in wv._card.find_children("*", "Button", true, false):
+		if (b as Button).text == "◈  OPEN MAP":
+			(b as Button).pressed.emit()
+	for c in conns:
+		d.launch.connect(c.callable)
+	wv.close_card()
+	ok(heard.size() == 1 and heard[0] == ["map", "frostspire"], "OPEN MAP opens the land's map (%s)" % str(heard))
 	# open the Wilds: its destinations as cards
 	d.system = "wilds"
 	d._show("DESTINATIONS")

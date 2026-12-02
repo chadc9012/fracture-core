@@ -214,8 +214,15 @@ func _show(t: String) -> void:
 	Sound.sfx("click", -14.0)
 
 # --------------------------------------------------------------------------------------------- DESTINATIONS
-## the star chart: the five systems as nodes over faint stars, lines between them
+## DESTINATIONS: Destiny's world view (front/world_view.gd, Dec 1): the planet, the lands on it as nodes by system, a
+## card per land with OPEN MAP / LAUNCH PATROL / ALL ACTIVITIES; the systems as chips along the top
 func _destinations() -> Control:
+	var wv: Control = load("res://scripts/front/world_view.gd").new()
+	wv.director = self
+	return wv
+
+## the old star chart of the five systems (kept for a system's page heading; not shown since the world view)
+func _star_chart() -> Control:
 	var map := Control.new()
 	map.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	map.draw.connect(func():
