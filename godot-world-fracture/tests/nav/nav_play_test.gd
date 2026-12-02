@@ -94,18 +94,16 @@ func _ready() -> void:
 	ok(mp != null and mp.in_game and not v.controls.visible, "◈ MAP opens the land's map over the view")
 	ok(mp._acts.any(func(a): return a.act == "event" and String(a.name) == "FRACTURE BREACH"), "the live event is on it")
 	var e: Dictionary = mp._acts.filter(func(a): return a.act == "event")[0] if mp._acts.any(func(a): return a.act == "event") else {}
-	mp._picked = e
-	mp._show_card()
+	mp.show_panel(e)
 	await _frames(1)
-	var texts: Array = mp._card.find_children("*", "Button", true, false).map(func(b): return (b as Button).text)
+	var texts: Array = mp.panel.find_children("*", "Button", true, false).map(func(b): return (b as Button).text)
 	ok(texts.has("◆ SET WAYPOINT") and not texts.any(func(t): return String(t).begins_with("LAUNCH")), "its card: SET WAYPOINT, no LAUNCH from inside a land (%s)" % str(texts))
 	var strike: Dictionary = mp._acts.filter(func(a): return a.act == "strike")[0]
-	mp._picked = strike
-	mp._show_card()
+	mp.show_panel(strike)
 	await _frames(1)
-	texts = mp._card.find_children("*", "Button", true, false).map(func(b): return (b as Button).text)
-	ok(not texts.has("LAUNCH STRIKE"), "nor a strike's LAUNCH over the view")
-	for b in mp._card.find_children("*", "Button", true, false):
+	texts = mp.panel.find_children("*", "Button", true, false).map(func(b): return (b as Button).text)
+	ok(not texts.has("LAUNCH"), "nor a strike's LAUNCH over the view (%s)" % str(texts))
+	for b in mp.panel.find_children("*", "Button", true, false):
 		if (b as Button).text == "◆ SET WAYPOINT":
 			(b as Button).pressed.emit()
 	await _frames(1)
@@ -127,13 +125,24 @@ func _ready() -> void:
 	await _frames(2)
 	var launched := []
 	fm.launch.connect(func(a, g2): launched.append([a, g2]))
-	fm._picked = fm._acts.filter(func(a): return a.act == "landing")[0]
-	fm._show_card()
+	var land: Dictionary = fm._acts.filter(func(a): return a.act == "landing")[0]
+	var lp2: Vector2 = fm.w2s(float(land.x), float(land.z))
+	fm._pick(lp2)          # a tap on the node opens Destiny's LAUNCH panel
 	await _frames(1)
-	for b in fm._card.find_children("*", "Button", true, false):
-		if (b as Button).text == "▼ TRAVEL HERE":
+	ok(fm.panel != null and fm.panel.get_meta("act", {}) == land, "a tap on a node opens its LAUNCH panel")
+	for b in fm.panel.find_children("*", "Button", true, false):
+		if (b as Button).text == "TRAVEL HERE":
 			(b as Button).pressed.emit()
 	ok(launched.size() == 1 and launched[0][0] == "travel", "from the Director's map: TRAVEL HERE lands you at the zone (%s)" % str(launched))
+	var st2: Dictionary = fm._acts.filter(func(a): return a.act == "strike")[0]
+	fm.show_panel(st2)
+	await _frames(1)
+	var t2: Array = fm.panel.find_children("*", "Button", true, false).map(func(b): return (b as Button).text)
+	ok(t2.has("LAUNCH") and t2.has("◆ SET WAYPOINT") and t2.has("ZOOM HERE"), "a strike's panel: LAUNCH, the waypoint, ZOOM HERE (%s)" % str(t2))
+	var labels: Array = fm.panel.find_children("*", "Label", true, false).map(func(l): return (l as Label).text)
+	ok(labels.any(func(t): return String(t).begins_with("RECOMMENDED")) and labels.any(func(t): return String(t).begins_with("MODIFIERS")), "with its power and today's modifiers")
+	fm._pick(Vector2(4, 4))
+	ok(fm.panel == null, "a tap on the map closes it")
 	fm.queue_free()
 	v.queue_free()
 	Waypoint.clear_event()

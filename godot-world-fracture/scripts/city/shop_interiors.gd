@@ -10,6 +10,12 @@ const SHOPS := {
 	"lab": {"title": "RESEARCH RING · LAB", "label": "RESEARCH RING LAB"},
 	"farm": {"title": "AQUA FARMS HALL", "label": "AQUA FARMS"},
 	"harbour": {"title": "THALASSIA PORT TERMINAL", "label": "PORT TERMINAL"},
+	# the other regions' places (region_shops.gd): the style passed in is the region's id, which tints the room
+	"general": {"title": "GENERAL STORE", "label": "GENERAL STORE"},
+	"outfitter": {"title": "OUTFITTERS", "label": "OUTFITTERS"},
+	"depot": {"title": "TRAVEL DEPOT", "label": "TRAVEL DEPOT"},
+	"shrine": {"title": "SHRINE HALL", "label": "SHRINE"},
+	"cafe": {"title": "CAFE", "label": "CAFE"},
 }
 ## what each counter sells: spot id -> [label, price, line]
 const WARES := {
@@ -25,6 +31,17 @@ const WARES := {
 	"crate": ["PRODUCE CRATE", 22, "A crate of sea-grapes, samphire and pink dulse."],
 	"fare": ["SURFACE FARE", 40, "A stamped ticket for the next tube to the surface. The dock master nods you toward the platform."],
 	"harbourmap": ["PORT MAP", 5, "Berths, lanes and tube times — the whole port on one sheet."],
+	"bread": ["FRESH BREAD", 6, "A warm loaf wrapped in paper. The baker says it is still rising."],
+	"preserves": ["JARRED PRESERVES", 12, "Three jars of local fruit preserves with hand-written labels."],
+	"rope": ["CLIMBING ROPE", 28, "Fifty metres of braided rope, rated and stamped."],
+	"lantern": ["TRAIL LANTERN", 20, "A crank lantern that glows steady for hours."],
+	"rations": ["FIELD RATIONS", 10, "A week of sealed rations. Tastes better than it looks."],
+	"pass": ["TRAVEL PASS", 25, "A stamped day pass for the next departure from this depot."],
+	"routemap": ["ROUTE MAP", 4, "A folded map of the region's roads and lines."],
+	"incense": ["INCENSE", 7, "A bundle of sandal incense. The attendant bows."],
+	"charm": ["PRAYER CHARM", 15, "A small woven charm on a red cord."],
+	"coffee2": ["HOT COFFEE", 5, "Strong, hot and poured the old way."],
+	"pastry": ["PASTRY", 7, "A flaky pastry, still warm from the oven."],
 }
 
 static func is_shop(kind: String) -> bool:
@@ -43,6 +60,11 @@ static func build(v) -> void:
 		"lab": _lab(v)
 		"farm": _farm(v)
 		"harbour": _harbour(v)
+		"general": _general(v)
+		"outfitter": _outfitter(v)
+		"depot": _depot(v)
+		"shrine": _shrine(v)
+		"cafe": _cafe(v)
 
 ## a counter with a lit sign, goods on top and a spot to buy from
 static func _counter(v, id: String, at: Vector3, col: Color, width := 4.0) -> void:
@@ -164,6 +186,85 @@ static func _harbour(v) -> void:
 	v.staff([[Vector3(-5.0, 0, -23.2), 0.0, "npc-airline", "female"], [Vector3(5.0, 0, -23.2), 0.0, "npc-security", "male"],
 		[Vector3(-8.5, 0, -4.0), PI, "npc-hivis", "male"]])
 	v.people([[Vector3(-6.0, 0, -9.0), 1.0], [Vector3(6.2, 0, -13.0), -1.2], [Vector3(2.0, 0, -17.0), 0.0]], 65)
+
+## the region's own colour: a hue from its id, so each region's shops feel of the place
+static func _hue(v) -> Color:
+	return Color.from_hsv(float(String(v.style).hash() % 360) / 360.0, 0.45, 1.0)
+
+## a plain walled hall with a lit sign: the base of the regional shops
+static func _hall(v, title: String, wall: Color, floor_c: Color, amb: float, tall := 4.8) -> Color:
+	var acc: Color = _hue(v)
+	var r := Rect2(-12, -22, 24, 22)
+	v.environment(wall.lightened(0.3), amb, Color(0.03, 0.04, 0.06), true)
+	v.shell(r, tall, v.mat(wall, 0.85), v.mat(floor_c, 0.8), v.mat(wall.darkened(0.4), 0.9))
+	v.sign(title, Vector3(0, tall - 0.8, -0.2), PI, acc.lightened(0.2), 80)
+	v.light(Vector3(0, tall - 0.4, -7), Color(1.0, 0.92, 0.8), 1.5, 12.0)
+	v.light(Vector3(0, tall - 0.4, -16), Color(1.0, 0.92, 0.8), 1.5, 12.0)
+	return acc
+
+static func _shelves(v, z: float, col: Color) -> void:
+	for sd in [-1.0, 1.0]:
+		var x: float = sd * 10.8
+		v.box(Vector3(0.7, 2.6, 8.0), Vector3(x, 1.3, z), v.mat(Color(0.34, 0.25, 0.17), 0.8))
+		for k in 3:
+			v.box(Vector3(0.5, 0.3, 7.4), Vector3(x - sd * 0.1, 0.8 + k * 0.7, z), v.glow(Color.from_hsv(fmod(col.h + k * 0.2, 1.0), 0.5, 0.9), 0.5), false)
+
+static func _general(v) -> void:
+	var acc: Color = _hall(v, "GENERAL STORE", Color(0.42, 0.34, 0.26), Color(0.3, 0.22, 0.16), 0.8)
+	_shelves(v, -8.0, acc)
+	_shelves(v, -15.0, acc)
+	_counter(v, "bread", Vector3(-5.0, 0, -19.5), acc)
+	_counter(v, "preserves", Vector3(5.0, 0, -19.5), acc.lightened(0.1))
+	v.staff([[Vector3(-5.0, 0, -20.7), 0.0, "npc-apron", "female"], [Vector3(5.0, 0, -20.7), 0.0, "npc-apron", "male"]])
+	v.people([[Vector3(0, 0, -10.0), PI], [Vector3(-3.0, 0, -14.0), 0.7]], 71)
+
+static func _outfitter(v) -> void:
+	var acc: Color = _hall(v, "OUTFITTERS", Color(0.3, 0.36, 0.34), Color(0.2, 0.22, 0.2), 0.8)
+	_shelves(v, -9.0, acc)
+	for k in 4:
+		v.cyl(0.4, 1.8, Vector3(-6.0 + k * 4.0, 0, -12.0), v.mat(Color(0.25, 0.3, 0.22), 0.8), true, 0.1)
+		v.box(Vector3(1.1, 1.2, 0.5), Vector3(-6.0 + k * 4.0, 1.6, -12.0), v.mat(Color.from_hsv(0.08 + k * 0.1, 0.4, 0.5), 0.8), false)
+	_counter(v, "rope", Vector3(-5.0, 0, -19.5), acc)
+	_counter(v, "lantern", Vector3(0.0, 0, -19.5), acc.lightened(0.15))
+	_counter(v, "rations", Vector3(5.0, 0, -19.5), acc.lightened(0.05))
+	v.staff([[Vector3(-5.0, 0, -20.7), 0.0, "npc-hivis", "male"], [Vector3(5.0, 0, -20.7), 0.0, "npc-crop-jeans", "female"]])
+	v.people([[Vector3(1.0, 0, -8.0), PI]], 72)
+
+static func _depot(v) -> void:
+	var acc: Color = _hall(v, "TRAVEL DEPOT", Color(0.32, 0.36, 0.42), Color(0.2, 0.22, 0.26), 0.8, 5.2)
+	v.box(Vector3(7.0, 2.0, 0.2), Vector3(0, 3.0, -21.6), v.mat(Color(0.05, 0.07, 0.1), 0.5), false)
+	v.sign("DEPARTURES  ·  EVERY HOUR", Vector3(0, 3.4, -21.4), 0.0, Color(0.5, 1.0, 0.8), 36)
+	for k in 3:
+		v.box(Vector3(5.0, 0.5, 0.9), Vector3(-6.0, 0.25, -7.0 - k * 4.0), v.mat(Color(0.3, 0.34, 0.4), 0.7))
+		v.box(Vector3(5.0, 0.5, 0.9), Vector3(6.0, 0.25, -7.0 - k * 4.0), v.mat(Color(0.3, 0.34, 0.4), 0.7))
+	_counter(v, "pass", Vector3(-5.0, 0, -18.5), acc)
+	_counter(v, "routemap", Vector3(5.0, 0, -18.5), acc.lightened(0.1))
+	v.staff([[Vector3(-5.0, 0, -19.7), 0.0, "npc-airline", "female"], [Vector3(5.0, 0, -19.7), 0.0, "npc-security", "male"]])
+	v.people([[Vector3(-6.0, 0, -8.0), 1.0], [Vector3(6.2, 0, -12.0), -1.2], [Vector3(0.5, 0, -10.0), 0.0]], 73)
+
+static func _shrine(v) -> void:
+	var acc: Color = _hall(v, "SHRINE HALL", Color(0.4, 0.28, 0.22), Color(0.25, 0.18, 0.15), 0.7, 5.6)
+	for k in 4:
+		v.cyl(0.4, 5.0, Vector3(-9.0 + (k % 2) * 18.0, 0, -6.0 - (k / 2) * 8.0), v.mat(Color(0.55, 0.15, 0.12), 0.7))
+	v.box(Vector3(4.0, 1.0, 2.0), Vector3(0, 0.5, -17.0), v.mat(Color(0.3, 0.2, 0.14), 0.7))
+	v.box(Vector3(0.5, 1.4, 0.5), Vector3(0, 1.7, -17.0), v.glow(Color(1.0, 0.8, 0.4), 2.0), false)
+	_counter(v, "incense", Vector3(-8.0, 0, -19.5), acc)
+	_counter(v, "charm", Vector3(8.0, 0, -19.5), acc.lightened(0.1))
+	v.staff([[Vector3(-8.0, 0, -20.7), 0.0, "npc-apron", "female"], [Vector3(8.0, 0, -20.7), 0.0, "npc-apron", "male"]])
+	v.people([[Vector3(2.0, 0, -9.0), PI]], 74)
+
+static func _cafe(v) -> void:
+	var acc: Color = _hall(v, "CAFE", Color(0.4, 0.3, 0.26), Color(0.28, 0.2, 0.16), 0.9, 4.4)
+	for k in 6:
+		var x := -7.0 + (k % 3) * 7.0
+		var z := -7.0 - (k / 3) * 5.0
+		v.cyl(0.6, 0.9, Vector3(x, 0, z), v.mat(Color(0.45, 0.33, 0.22), 0.7))
+		for sd in [-1.0, 1.0]:
+			v.cyl(0.25, 0.5, Vector3(x + sd * 1.0, 0, z), v.mat(Color(0.2, 0.15, 0.12), 0.8), false)
+	_counter(v, "coffee2", Vector3(-4.0, 0, -19.5), acc)
+	_counter(v, "pastry", Vector3(4.0, 0, -19.5), acc.lightened(0.1))
+	v.staff([[Vector3(-4.0, 0, -20.7), 0.0, "npc-apron", "female"], [Vector3(4.0, 0, -20.7), 0.0, "npc-apron", "male"]])
+	v.people([[Vector3(-7.0, 0, -8.5), 0.0], [Vector3(0.0, 0, -13.0), PI]], 75)
 
 static func use(v, id: String) -> bool:
 	if not WARES.has(id):

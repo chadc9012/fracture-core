@@ -33,6 +33,11 @@ const VENUES := {
 	"lab": "RESEARCH RING · LAB",
 	"farm": "AQUA FARMS HALL",
 	"harbour": "THALASSIA PORT TERMINAL",
+	"general": "GENERAL STORE",
+	"outfitter": "OUTFITTERS",
+	"depot": "TRAVEL DEPOT",
+	"shrine": "SHRINE HALL",
+	"cafe": "CAFE",
 }
 ## the club's name by city
 const CLUB := { "nexus": "PULSE", "neon": "SYNTHESIS", "coast": "TIDE" }
@@ -64,7 +69,7 @@ static func build(v) -> void:
 		"theatre": Venues.theatre(v)
 		"palace": Venues.palace(v)
 		"arcade": Venues.arcade(v)
-		"bazaar", "conservatory", "lab", "farm", "harbour": Shops.build(v)
+		"bazaar", "conservatory", "lab", "farm", "harbour", "general", "outfitter", "depot", "shrine", "cafe": Shops.build(v)
 		_: _hospital(v)
 
 ## leaving: anything the room started (the club's music) stops
