@@ -72,7 +72,9 @@ jobs:
           GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
         run: |
           mkdir -p build/android
-          python3 tools/check_texture_imports.py    # the phone's texture budget: GPU-compressed, capped
+          # the phone's texture budget: model textures GPU-compressed and capped. New models that arrive without it are
+          # brought inside it here (and named in the log) rather than failing the build; fix their .import files too.
+          python3 tools/check_texture_imports.py --fix
           godot --headless --import || true
           godot --headless --export-debug "Android" build/android/WorldFracture-Godot.apk
           ls -la build/android
