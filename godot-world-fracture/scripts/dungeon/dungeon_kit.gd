@@ -12,10 +12,14 @@ const Materials := preload("res://scripts/city/materials.gd")
 
 static var _cache := {}
 
-## cut stone (owner, Nov 29: "give this more detail it just looks like colorful lines no texture"): one shader for every
-## stone surface — world-space masonry (courses of blocks with staggered joints cut in, a different shade per block,
-## chipped edges), the concrete scan as grain at two scales, relief from the grain and the joints (bump from screen
-## derivatives, so it needs no tangents), grime darkening toward the floor and sand settled on the tops.
+## cut stone (owner, Nov 29: "give this more detail it just looks like colorful lines no texture"; Dec 1: "add better
+## textures"): one shader for every stone surface — world-space masonry (courses of blocks with staggered joints cut in, a
+## different shade and a different patch of the scan per block, worn arrises) on real scanned stone: Poly Haven
+## concrete_wall_008 on the faces, concrete_floor_worn_001 on the tops, weathered patches of cracked_concrete_wall eating
+## into some blocks, dirty_concrete grime toward the floor, sand settled on the tops. Relief from the scans' own normal maps
+## in a frame built from the face's plane (world space, no mesh tangents needed); the joints and worn edges lean the normal
+## analytically — nothing from screen derivatives, so nothing sparkles. Albedo is the scan's light and shade under `tint`,
+## so every theme's colour still holds.
 ##   course: block height (m) · block: block length (m) · ground: the floor's y (grime starts there)
 static func masonry(tint: Color, course := 1.1, block := 2.4, rough := 0.85, ground := 0.0, sand_on_top := 0.55, bump := 1.0, top_col := Color(0.86, 0.72, 0.52)) -> ShaderMaterial:
 	var key := "mason|%s|%s|%s|%s|%s|%s|%s|%s" % [tint.to_html(), course, block, rough, ground, sand_on_top, bump, top_col.to_html()]
@@ -27,8 +31,10 @@ static func masonry(tint: Color, course := 1.1, block := 2.4, rough := 0.85, gro
 		_cache["mason_shader"] = sh
 	var m := ShaderMaterial.new()
 	m.shader = _cache["mason_shader"]
-	m.set_shader_parameter("grain", load("res://textures/pbr/brushed_concrete_diff.jpg"))
-	m.set_shader_parameter("grain2", load("res://textures/pbr/concrete_floor_diff.jpg"))
+	for slot in [["face", "concrete_wall_008"], ["wear", "cracked_concrete_wall"], ["top", "concrete_floor_worn_001"], ["grime", "dirty_concrete"]]:
+		m.set_shader_parameter(slot[0] + "_d", load("res://textures/pbr/%s_diff.jpg" % slot[1]))
+		m.set_shader_parameter(slot[0] + "_n", load("res://textures/pbr/%s_nor.jpg" % slot[1]))
+		m.set_shader_parameter(slot[0] + "_a", load("res://textures/pbr/%s_arm.jpg" % slot[1]))
 	m.set_shader_parameter("tint", tint)
 	m.set_shader_parameter("course", course)
 	m.set_shader_parameter("block", block)
@@ -43,8 +49,18 @@ static func masonry(tint: Color, course := 1.1, block := 2.4, rough := 0.85, gro
 const MASONRY_GLSL := """
 shader_type spatial;
 render_mode diffuse_burley;
-uniform sampler2D grain : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D grain2 : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D face_d : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D face_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D face_a : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform sampler2D wear_d : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D wear_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D wear_a : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform sampler2D top_d : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D top_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D top_a : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform sampler2D grime_d : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D grime_n : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D grime_a : hint_default_white, filter_linear_mipmap, repeat_enable;
 uniform vec4 tint : source_color;
 uniform float course = 1.1;
 uniform float block = 2.4;
@@ -58,18 +74,21 @@ varying vec3 wn;
 float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vn(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
+float lum(vec3 c) { return dot(c, vec3(0.3, 0.55, 0.15)); }
 void vertex() {
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 }
 void fragment() {
 	vec3 an = abs(wn);
-	// the face's own plane: walls run along x or z with y up; tops and floors lie in x / z
+	// the face's own plane, and the world directions its u and v run along
 	vec2 uv;
+	vec3 tu;
+	vec3 tv;
 	float top = 0.0;
-	if (an.y > 0.65) { uv = wp.xz; top = 1.0; }
-	else if (an.x > an.z) { uv = vec2(wp.z, wp.y); }
-	else { uv = vec2(wp.x, wp.y); }
+	if (an.y > 0.65) { uv = wp.xz; tu = vec3(1, 0, 0); tv = vec3(0, 0, 1); top = 1.0; }
+	else if (an.x > an.z) { uv = vec2(wp.z * sign(wn.x), wp.y); tu = vec3(0, 0, sign(wn.x)); tv = vec3(0, 1, 0); }
+	else { uv = vec2(-wp.x * sign(wn.z), wp.y); tu = vec3(-sign(wn.z), 0, 0); tv = vec3(0, 1, 0); }
 	// masonry: courses with staggered joints (floors: square slabs)
 	float ch = top > 0.5 ? block : course;
 	float row = floor(uv.y / ch);
@@ -80,37 +99,53 @@ void fragment() {
 	float ed = min(edge.x, edge.y);
 	float chip = vn(uv * 3.1) * 0.035;
 	float joint = 1.0 - smoothstep(0.012, 0.05 + chip, ed);
-	float bevel = 1.0 - smoothstep(0.05, 0.16, ed);
-	float bid = h1(vec2(col, row) + floor(wp.y * 0.0) + 7.31);
-	// grain: two scales of the scans, plus broad blotches
-	vec3 g1 = texture(grain, uv / 1.6).rgb;
-	vec3 g2 = texture(grain2, uv / 5.0 + bid).rgb;
-	float blot = vn(uv * 0.35 + bid * 3.0);
-	vec3 base = tint.rgb * (0.62 + 0.55 * g1) * (0.8 + 0.4 * g2.g);
-	base *= mix(0.84, 1.14, bid) * mix(0.9, 1.06, blot);
+	float bevel = 1.0 - smoothstep(0.03, 0.13 + chip, ed);
+	float bid = h1(vec2(col, row) + 7.31);
+	// each block its own patch of the scan (the faces ~2.6 m a repeat, the tops ~3 m)
+	vec2 suv = uv / (top > 0.5 ? 3.0 : 2.6) + vec2(bid * 5.31, fract(bid * 7.7) * 3.17);
+	vec3 sd = top > 0.5 ? texture(top_d, suv).rgb : texture(face_d, suv).rgb;
+	vec3 sn = top > 0.5 ? texture(top_n, suv).rgb : texture(face_n, suv).rgb;
+	vec3 sa = top > 0.5 ? texture(top_a, suv).rgb : texture(face_a, suv).rgb;
+	// weathering: the cracked, flaking scan eats into some blocks in broad patches
+	vec2 wuv = uv / 2.2 + vec2(bid * 2.9, bid * 1.3);
+	float wm = smoothstep(0.52, 0.74, vn(uv * 0.42 + bid * 4.0) * 0.75 + bid * 0.4) * (1.0 - top * 0.35);
+	vec3 wd = texture(wear_d, wuv).rgb;
+	vec3 wnm = texture(wear_n, wuv).rgb;
+	vec3 wa = texture(wear_a, wuv).rgb;
+	// the scan's light and shade around 1.0, its contrast pushed so the stone reads at a distance
+	float l = mix(lum(sd) / 0.42, lum(wd) / 0.62, wm);
+	l = 0.84 * (1.0 + (l - 1.0) * 1.7);
+	vec3 hue = mix(sd / max(lum(sd), 0.05), wd / max(lum(wd), 0.05), wm);
+	vec3 base = tint.rgb * clamp(l, 0.35, 1.6) * mix(vec3(1.0), hue, 0.22);
+	base *= mix(0.84, 1.12, bid);
 	base = mix(base, base * vec3(1.06, 0.98, 0.9), step(0.82, bid));        // a few warmer blocks
-	base = mix(base, base * 1.1, bevel * (1.0 - joint) * 0.5);               // worn, lighter arrises
-	base *= mix(1.0, 0.32, joint);                                           // the joints, deep and dark
-	// grime toward the floor, dust in the joints near it
-	float low = 1.0 - smoothstep(0.0, 2.4, wp.y - ground);
-	base *= 1.0 - low * 0.38 * (0.6 + 0.4 * vn(uv * 1.7));
+	base = mix(base, base * 1.12, bevel * (1.0 - joint) * 0.45);              // worn, lighter arrises
+	base *= mix(1.0, 0.3, joint);                                            // the joints, deep and dark
+	// grime toward the floor: the dirty scan's dark mottling
+	vec3 gd = texture(grime_d, uv / 3.4).rgb;
+	float low = 1.0 - smoothstep(0.0, 2.6, wp.y - ground);
+	base *= 1.0 - low * 0.5 * clamp(1.15 - lum(gd) * 1.6, 0.0, 1.0);
 	// sand settled on upward faces
 	float sandm = smoothstep(0.65, 0.95, wn.y) * sand_amt * smoothstep(0.35, 0.75, vn(uv * 0.9) + 0.25);
-	base = mix(base, top_col.rgb * (0.85 + 0.3 * g1.r), sandm);
+	base = mix(base, top_col.rgb * (0.8 + 0.4 * lum(sd) / 0.42), sandm);
 	ALBEDO = base;
-	ROUGHNESS = clamp(rough + joint * 0.1 - sandm * 0.05, 0.0, 1.0);
+	float scan_r = mix(sa.g, wa.g, wm);
+	ROUGHNESS = clamp(mix(rough, scan_r, 0.5) + joint * 0.1 - sandm * 0.05, 0.0, 1.0);
+	AO = mix(sa.r, wa.r, wm) * mix(1.0, 0.55, joint);
+	AO_LIGHT_AFFECT = 0.25;
 	SPECULAR = 0.35;
-	// relief: height from the grain and the joints, turned into a normal from screen derivatives
-	float hgt = (g1.r * 0.6 + g2.g * 0.25) * 0.022 * bump - joint * 0.03 - bevel * 0.004;
-	vec3 dpdx = dFdx(VERTEX);
-	vec3 dpdy = dFdy(VERTEX);
-	float dhx = dFdx(hgt);
-	float dhy = dFdy(hgt);
-	vec3 r1 = cross(dpdy, NORMAL);
-	vec3 r2 = cross(NORMAL, dpdx);
-	float det = dot(dpdx, r1);
-	vec3 grad = sign(det) * (dhx * r1 + dhy * r2);
-	NORMAL = normalize(abs(det) * NORMAL - grad * 6.0);
+	// relief: the scans' normal maps in the face's frame, the worn edges leaning toward the joint
+	// (the normal maps import two-channel: rebuild z from x and y)
+	vec3 tn;
+	tn.xy = mix(sn.xy, wnm.xy, wm) * 2.0 - 1.0;
+	tn.z = sqrt(max(1.0 - dot(tn.xy, tn.xy), 0.0));
+	tn.xy *= 1.4 * bump * (1.0 - sandm * 0.7);
+	vec2 to_edge = vec2(cell.x < 0.5 ? -1.0 : 1.0, cell.y < 0.5 ? -1.0 : 1.0);
+	vec2 lean = edge.x < edge.y ? vec2(to_edge.x, 0.0) : vec2(0.0, to_edge.y);
+	tn.xy += lean * bevel * (1.0 - joint) * 0.55;
+	tn.xy -= lean * joint * 0.35;
+	vec3 nw = normalize(tu * tn.x + tv * tn.y + wn * max(tn.z, 0.2));
+	NORMAL = normalize((VIEW_MATRIX * vec4(nw, 0.0)).xyz);
 }
 """
 
@@ -275,7 +310,11 @@ uniform vec4 crack_col : source_color = vec4(0.92, 0.97, 1.0, 1.0);
 uniform float crack_emit = 0.0;
 uniform float frost_amt = 0.8;
 uniform vec4 rim_col : source_color = vec4(0.5, 0.8, 1.0, 1.0);
-uniform sampler2D grain : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D grain : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D grain_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float grain_scale = 2.5;
+uniform float nstr = 0.6;
+uniform float base_rough = 0.12;
 varying vec3 wp;
 varying vec3 wn;
 float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -288,7 +327,10 @@ float cracks(vec2 p) {
 		float d = length(o + h2(i + o) - f);
 		if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) { d2 = d; }
 	}
-	return 1.0 - smoothstep(0.0, 0.05, d2 - d1);
+	// anti-aliased: a line never thinner than a pixel and a half (thin lines broke up into dots at a distance)
+	float e = d2 - d1;
+	float w = max(0.05, fwidth(e) * 1.5);
+	return (1.0 - smoothstep(0.0, w, e)) * clamp(0.05 / w, 0.0, 1.0);
 }
 void vertex() {
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -296,9 +338,16 @@ void vertex() {
 }
 void fragment() {
 	vec3 an = abs(wn);
-	vec2 uv = an.y > 0.6 ? wp.xz : (an.x > an.z ? wp.zy : wp.xy);
-	float c = max(cracks(uv * 0.45), cracks(uv * 1.3) * 0.6);
-	float g = texture(grain, uv / 2.5).r;
+	vec2 uv;
+	vec3 tu;
+	vec3 tv;
+	if (an.y > 0.6) { uv = wp.xz; tu = vec3(1, 0, 0); tv = vec3(0, 0, 1); }
+	else if (an.x > an.z) { uv = vec2(wp.z * sign(wn.x), wp.y); tu = vec3(0, 0, sign(wn.x)); tv = vec3(0, 1, 0); }
+	else { uv = vec2(-wp.x * sign(wn.z), wp.y); tu = vec3(-sign(wn.z), 0, 0); tv = vec3(0, 1, 0); }
+	float far = smoothstep(10.0, 28.0, length(VERTEX));
+	float c = max(cracks(uv * 0.45), cracks(uv * 1.3) * 0.6 * (1.0 - far));
+	vec3 gs = texture(grain, uv / grain_scale).rgb;
+	float g = clamp(dot(gs, vec3(0.3, 0.55, 0.15)) * 1.6, 0.0, 1.0);
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 	vec3 deep = deep_col.rgb;
 	vec3 base = mix(deep, tint.rgb, 0.45 + 0.35 * g);
@@ -306,15 +355,15 @@ void fragment() {
 	float frost = smoothstep(0.6, 0.95, wn.y) * frost_amt;
 	base = mix(base, vec3(0.9, 0.95, 1.0), frost);
 	ALBEDO = base;
-	ROUGHNESS = mix(0.12, 0.6, max(c, frost));
+	ROUGHNESS = mix(base_rough, 0.6, max(c, frost));
 	SPECULAR = 0.7;
 	EMISSION = (deep * 0.35 + rim_col.rgb * fres * 0.5) * (1.0 - frost * 0.6) + crack_col.rgb * c * crack_emit;
-	float hgt = g * 0.02 - c * 0.015;
-	vec3 dpdx = dFdx(VERTEX); vec3 dpdy = dFdy(VERTEX);
-	vec3 r1 = cross(dpdy, NORMAL); vec3 r2 = cross(NORMAL, dpdx);
-	float det = dot(dpdx, r1);
-	vec3 grad = sign(det) * (dFdx(hgt) * r1 + dFdy(hgt) * r2);
-	NORMAL = normalize(abs(det) * NORMAL - grad * 6.0);
+	// relief from the scan's own normal map in the face's frame (no screen-derivative bump: it sparkled)
+	vec3 tn;
+	tn.xy = texture(grain_n, uv / grain_scale).xy * 2.0 - 1.0;
+	tn.z = sqrt(max(1.0 - dot(tn.xy, tn.xy), 0.0));
+	tn.xy *= nstr * (1.0 - frost * 0.6);
+	NORMAL = normalize((VIEW_MATRIX * vec4(normalize(tu * tn.x + tv * tn.y + wn * tn.z), 0.0)).xyz);
 }
 """
 	var m := ShaderMaterial.new()
@@ -325,13 +374,24 @@ void fragment() {
 	m.set_shader_parameter("crack_emit", crack_emit)
 	m.set_shader_parameter("frost_amt", frost)
 	m.set_shader_parameter("rim_col", rim)
-	m.set_shader_parameter("grain", load("res://textures/pbr/concrete_floor_diff.jpg"))
+	# (Dec 1, "add better textures"): the ice's body and relief from the Poly Haven concrete_wall_008 scan, softly
+	m.set_shader_parameter("grain", load("res://textures/pbr/concrete_wall_008_diff.jpg"))
+	m.set_shader_parameter("grain_n", load("res://textures/pbr/concrete_wall_008_nor.jpg"))
+	m.set_shader_parameter("grain_scale", 3.0)
+	m.set_shader_parameter("nstr", 0.45)
 	_cache[key] = m
 	return m
 
 ## lava rock: black basalt split by cracks that burn orange (the ice look with its colours turned)
 static func lava_rock() -> ShaderMaterial:
-	return ice(Color(0.16, 0.13, 0.12), Color(0.05, 0.04, 0.04), Color(1.0, 0.42, 0.12), 1.1, 0.0, Color(0.6, 0.25, 0.1))
+	var m := ice(Color(0.16, 0.13, 0.12), Color(0.05, 0.04, 0.04), Color(1.0, 0.42, 0.12), 1.1, 0.0, Color(0.6, 0.25, 0.1))
+	# (Dec 1, "add better textures"): its grain the Poly Haven burned_ground_01 scan, charred and ashy, not concrete
+	m.set_shader_parameter("grain", load("res://textures/pbr/burned_ground_01_diff.jpg"))
+	m.set_shader_parameter("grain_n", load("res://textures/pbr/burned_ground_01_nor.jpg"))
+	m.set_shader_parameter("grain_scale", 4.0)
+	m.set_shader_parameter("nstr", 0.8)
+	m.set_shader_parameter("base_rough", 0.78)     # rock, not glass: no glints off the scan's relief
+	return m
 
 # --- meshes ------------------------------------------------------------------------------------------------------------
 
