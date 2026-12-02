@@ -22,13 +22,26 @@ func _clear_hostiles() -> void:
 			e.target.take(99999.0)
 			e.target.down = INF
 
+## game time, not frames: headless runs as fast as it can render (about 144 fps here, 1/60 on a slower box), and the
+## stages count seconds (dt), so a count of frames gave the relay and the seals less than half the time they need
+func _wait(seconds: float) -> void:
+	var t := 0.0
+	while t < seconds:
+		await get_tree().process_frame
+		t += get_process_delta_time()
+
 func _stand(at: Vector3, seconds: float) -> void:
-	for q in int(seconds * 6.0) + 1:
+	var t := 0.0
+	while true:
 		v.operator.position = at
 		v.operator.velocity = Vector3.ZERO
 		v._safe = at
 		_clear_hostiles()
-		await _frames(10)
+		for k in 10:
+			await get_tree().process_frame
+			t += get_process_delta_time()
+		if t >= seconds:
+			break
 
 func _solve() -> void:
 	match String(v._st().kind):
@@ -69,14 +82,14 @@ func _solve() -> void:
 					v.operator.position = Vector3(cen.x, float(last.y), cen.y)
 					v.operator.velocity = Vector3.ZERO
 				_clear_hostiles()
-				await _frames(10)
+				await _wait(10.0 / 60.0)
 		"traverse":
 			await _stand(v.set_d.end, 0.4)
 		"boss":
 			var r = v.boss.rules
 			r.warded = false
 			r.hit(r.hull_max * 3.0)
-			await _frames(60)
+			await _wait(1.0)
 
 func _ready() -> void:
 	_run()
@@ -99,7 +112,7 @@ func _run() -> void:
 			await _solve()
 			_check("  %s · %s clears" % [d.name, stages[i].name], v.cleared and v.stage == i, "stage %d, cleared %s" % [v.stage, v.cleared])
 			if i + 1 < stages.size():
-				await _frames(int(5.5 * 60))
+				await _wait(5.5)
 				_check("  %s · %s opens" % [d.name, stages[i + 1].name], v.stage == i + 1 and not v.cleared and (String(stages[i + 1].kind) != "boss" or v.boss != null))
 		var c1 := int((v.Gear.profile_load().get("dungeon_clears", {}) as Dictionary).get(id, 0))
 		_check("%s is cleared and counted" % d.name, c1 == c0 + 1, "%d -> %d" % [c0, c1])

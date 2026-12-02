@@ -16,9 +16,15 @@ func _ready() -> void:
 	add_child(v)
 	_run()
 
+## n frames, and at least n/60 s of game time: the stages count seconds (dt), and headless runs as fast as it can render
+## (about 144 fps on a quick box), so a bare frame count gave the seals and holds less than half their time
 func _frames(n: int) -> void:
-	for i in n:
+	var t := 0.0
+	var k := 0
+	while k < n or t < float(n) / 60.0:
 		await get_tree().process_frame
+		t += get_process_delta_time()
+		k += 1
 
 ## steer the operator toward a point with the stick (the camera faces -z: stick y is -z, x is +x)
 func _walk_to(p: Vector3, max_frames := 900) -> bool:

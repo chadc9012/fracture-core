@@ -10,9 +10,15 @@ func _check(name: String, cond: bool, detail := "") -> void:
 	ok = ok and cond
 	print(name, ": ", cond, ("  " + detail) if detail != "" else "")
 
+## n frames, and at least n/60 s of game time: the stages count seconds (dt), and headless runs as fast as it can render
+## (about 144 fps on a quick box), so a bare frame count gave the seals and holds less than half their time
 func _frames(n: int) -> void:
-	for i in n:
+	var t := 0.0
+	var k := 0
+	while k < n or t < float(n) / 60.0:
 		await get_tree().process_frame
+		t += get_process_delta_time()
+		k += 1
 
 func _clear_hostiles() -> void:
 	for e in v.enemies.enemies:
