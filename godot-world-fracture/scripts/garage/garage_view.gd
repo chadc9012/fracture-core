@@ -1,4 +1,5 @@
 extends Control
+const Materials := preload("res://scripts/city/materials.gd")
 const Phone := preload("res://scripts/phone.gd")
 ## The garage (owner's Vehicle Garage design, Nov 2026): drive a car into one of four shops, look it over on the turntable,
 ## pick paint, body kit, wheels, performance, armour, lights and Fracture mods, see each change on the car and in the stat bars
@@ -204,37 +205,25 @@ func _build_room() -> void:
 	we.environment = env
 	_room.add_child(we)
 	# polished concrete floor with painted bay lines; dark panelled walls; a lit ceiling grid
-	var floor_m := StandardMaterial3D.new()
-	floor_m.albedo_color = Color("#9a9ea4")
-	floor_m.roughness = 0.22
-	floor_m.metallic = 0.1
-	floor_m.albedo_texture = _concrete_texture()
-	floor_m.uv1_scale = Vector3(6, 6, 1)
+	# (look pass, Dec 1: the walls, door and panels were flat colours — the bay read as a black void round the car;
+	# Poly Haven CC0 sets now: worn polished concrete, factory brick-and-render walls, shutter panels, a corrugated door)
+	var floor_m := Materials.pbr("concrete_floor_worn_001", Color("#b4b8be"), 3.0, 0.35, 0.1)
 	_slab(Vector3(34, 0.2, 34), Vector3(0, -0.1, 0), floor_m)
 	var paint := _flat(Color("#e6b422"), 0.6)
 	for x in [-3.4, 3.4]:
 		_slab(Vector3(0.12, 0.01, 9.5), Vector3(x, 0.005, 0), paint)
 	_slab(Vector3(6.92, 0.01, 0.12), Vector3(0, 0.005, -4.75), paint)
-	var wall := StandardMaterial3D.new()
-	wall.albedo_color = Color("#2b3038")
-	wall.roughness = 0.6
-	wall.metallic = 0.3
+	var wall := Materials.pbr("factory_wall", Color("#a4aab4"), 3.0, 0.8)
 	_slab(Vector3(34, 9, 0.3), Vector3(0, 4.5, -13), wall)
 	_slab(Vector3(0.3, 9, 34), Vector3(-14, 4.5, 0), wall)
 	_slab(Vector3(0.3, 9, 34), Vector3(14, 4.5, 0), wall)
-	var panel := StandardMaterial3D.new()
-	panel.albedo_color = Color("#3a404a")
-	panel.roughness = 0.45
-	panel.metallic = 0.6
+	var panel := Materials.pbr("painted_metal_shutter", Color("#9aa3ae"), 2.0, 0.55)
 	for i in 7:  # wall panels with seams
 		_slab(Vector3(3.3, 5.6, 0.08), Vector3(-10.0 + 2.0 + i * 3.4, 3.4, -12.82), panel)
 	_slab(Vector3(34, 0.4, 34), Vector3(0, 8.2, 0), wall)
 	# the front wall, with the roller door the cars drive in through
 	_slab(Vector3(34, 9, 0.3), Vector3(0, 4.5, 13), wall)
-	var door := StandardMaterial3D.new()
-	door.albedo_color = Color("#5d636b")
-	door.metallic = 0.7
-	door.roughness = 0.4
+	var door := Materials.pbr("corrugated_iron", Color("#c2c7ce"), 1.5, 0.55)
 	for k in 22:
 		_slab(Vector3(7.6, 0.24, 0.06), Vector3(0, 0.15 + k * 0.27, 12.8), door)
 	for x in [-3.95, 3.95]:
@@ -299,10 +288,7 @@ func _build_room() -> void:
 		for k in 4:
 			_slab(Vector3(0.4, 0.35, 0.45), Vector3(-12.4, y + 0.2, 3.0 + (k - 1.5) * 0.7), _flat(Color.from_hsv(0.55 + k * 0.08, 0.25, 0.35), 0.6))
 	# the turntable: a dark steel disc with a lit rim
-	var deck := StandardMaterial3D.new()
-	deck.albedo_color = Color("#22262c")
-	deck.metallic = 0.85
-	deck.roughness = 0.3
+	var deck := Materials.pbr("metal_plate_02", Color("#4a5058"), 1.0, 0.35, 0.85)
 	var disc := MeshInstance3D.new()
 	var cm := CylinderMesh.new()
 	cm.top_radius = 3.3; cm.bottom_radius = 3.35; cm.height = 0.12; cm.radial_segments = 96
@@ -341,6 +327,14 @@ func _build_room() -> void:
 		fl.omni_range = 11
 		fl.light_color = Color("#dfe8ff")
 		_room.add_child(fl)
+	# wall washers: the door, the side walls and the back wall lit so their textures read round the car (not a void)
+	for wash in [[Vector3(0, 6.5, 9.5), Color("#ffe6c8"), 3.0, 10.0], [Vector3(-10.5, 6.5, 0), Color("#dfe8ff"), 2.0, 11.0], [Vector3(10.5, 6.5, 0), Color("#dfe8ff"), 2.0, 11.0], [Vector3(-8, 6.5, -10), Color("#dfe8ff"), 1.6, 9.0], [Vector3(8, 6.5, -10), Color("#dfe8ff"), 1.6, 9.0]]:
+		var wl := OmniLight3D.new()
+		wl.position = wash[0]
+		wl.light_color = wash[1]
+		wl.light_energy = wash[2]
+		wl.omni_range = wash[3]
+		_room.add_child(wl)
 	var back := OmniLight3D.new()
 	back.position = Vector3(0, 3.5, -11.5)
 	back.light_color = accent

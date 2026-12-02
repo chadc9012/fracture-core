@@ -352,7 +352,7 @@ func _gate_hall() -> void:
 	key.rotation_degrees = Vector3(-60, 30, 0)
 	world.add_child(key)
 	# floor, platform edges, the trench and rails down both sides
-	_box(Vector3(60, 0.2, 100), Vector3(0, -0.1, -5), Materials.pbr("concrete_floor", Color(0.55, 0.55, 0.58), 4.0, 0.8))
+	_box(Vector3(60, 0.2, 100), Vector3(0, -0.1, -5), Materials.pbr("dirty_concrete", Color(0.64, 0.62, 0.66), 3.0, 0.8))
 	var tiles := Materials.pbr("floor_tiles_06", Color(0.8, 0.84, 0.86), 0.7, 0.4)
 	for s: float in [-1.0, 1.0]:
 		_box(Vector3(1.0, 0.03, 100), Vector3(s * 24.0, 0.02, -5), _mat(Color(0.95, 0.75, 0.1), 0.6))
@@ -364,12 +364,12 @@ func _gate_hall() -> void:
 			_box(Vector3(0.15, 0.15, 100), Vector3(s * (26.5 + k * 2.0), 0.05, -5), _mat(Color(0.5, 0.45, 0.4), 0.4, 0.9))
 		# the tiled walls with lit adverts gone dark, the ceiling strip lights
 		_box(Vector3(0.6, 22, 100), Vector3(s * 30.3, 11, -5), tiles, true)
-	_box(Vector3(60, 0.6, 100), Vector3(0, 22.3, -5), Materials.pbr("brushed_concrete", Color(0.3, 0.3, 0.33), 4.0))
+	_box(Vector3(60, 0.6, 100), Vector3(0, 22.3, -5), Materials.pbr("concrete_floor_worn_001", Color(0.42, 0.42, 0.46), 4.0))
 	for z in range(-40, 40, 10):
 		_box(Vector3(0.5, 0.12, 6), Vector3(-8, 22.0, z), _mat(Color(0.75, 0.85, 1.0), 0.3, 0.0, 2.5))
 		_box(Vector3(0.5, 0.12, 6), Vector3(8, 22.0, z), _mat(Color(0.75, 0.85, 1.0), 0.3, 0.0, 2.5) if z % 20 == 0 else _mat(Color(0.2, 0.2, 0.22), 0.5))
 	# pillars: cover, every 12 m in two rows
-	var pillar := Materials.pbr("brushed_concrete", Color(0.55, 0.55, 0.58), 1.5, 0.7)
+	var pillar := Materials.pbr("cracked_concrete_wall", Color(0.8, 0.8, 0.84), 2.0, 0.85)
 	var cap := Materials.pbr("metal_plate", Color(0.5, 0.52, 0.56), 1.0, 0.4, 0.7)
 	var band := _mat(Color(0.3, 0.85, 1.0), 0.3, 0.0, 2.5)
 	for z in range(-34, 36, 12):
@@ -397,17 +397,17 @@ func _gate_hall() -> void:
 		_label3d("◀ GATE 0   ·   LINE 1 ▶", Vector3(0, 17.4, z + 0.2), 70, Color(0.95, 0.8, 0.35))
 		_label3d("◀ GATE 0   ·   LINE 1 ▶", Vector3(0, 17.4, z - 0.2), 70, Color(0.95, 0.8, 0.35), PI)
 	# the wrecked train on the east platform edge, rubble, a toppled barrier
-	var hull := Materials.pbr("metal_plate", Color(0.62, 0.64, 0.68), 2.0, 0.45, 0.7)
+	var hull := Materials.pbr("painted_metal_shutter", Color(0.7, 0.72, 0.76), 2.0, 0.55, 0.6)
 	_box(Vector3(3.2, 3.6, 18), Vector3(21.0, 1.8, 6.0), hull, true)
 	_box(Vector3(3.25, 0.8, 18.05), Vector3(21.0, 2.6, 6.0), _mat(Color(0.1, 0.45, 0.85), 0.4, 0.3))
 	for i in 5:
 		_box(Vector3(1.4, 0.5, 0.06), Vector3(19.36, 2.4, -1.0 + i * 3.6), _mat(Color(0.9, 0.85, 0.6), 0.3, 0.0, 1.5))
 	for r in [[Vector3(-6, 0.6, 8), Vector3(4, 1.2, 1.6)], [Vector3(7, 0.5, -4), Vector3(2.4, 1.0, 2.4)], [Vector3(-18, 0.7, -8), Vector3(3, 1.4, 2)], [Vector3(2, 0.6, 18), Vector3(5, 1.2, 1.2)]]:
-		_box(r[1], r[0], Materials.pbr("brushed_concrete", Color(0.45, 0.44, 0.45), 1.0), true)
+		_box(r[1], r[0], Materials.pbr("cracked_concrete_wall", Color(0.7, 0.68, 0.68), 1.5), true)
 	_label3d("NEXUS SUBWAY · GATE 0", Vector3(0, 15.0, 39.5), 160, Color(0.75, 0.9, 1.0), PI)
 	# the gate: a ring of steel segments with three blown out, the rift inside it
 	var ring_c := Vector3(0, 10.5, -46.0)
-	var seg_mat := Materials.pbr("metal_plate", Color(0.62, 0.58, 0.7), 1.0, 0.4, 0.6)
+	var seg_mat := Materials.pbr("rusty_metal_02", Color(0.7, 0.64, 0.78), 1.5, 0.5, 0.6)
 	var seg_glow := _mat(Color(0.75, 0.45, 1.0), 0.3, 0.0, 3.0)
 	for k in 24:
 		if k in [3, 4, 15]:
@@ -425,7 +425,7 @@ func _gate_hall() -> void:
 	rl.omni_range = 34.0
 	rl.position = ring_c + Vector3(0, -4, 6)
 	world.add_child(rl)
-	_box(Vector3(60, 24, 1), Vector3(0, 11, -50.5), Materials.pbr("brushed_concrete", Color(0.18, 0.17, 0.2), 4.0), true)
+	_box(Vector3(60, 24, 1), Vector3(0, 11, -50.5), Materials.pbr("factory_wall", Color(0.4, 0.38, 0.44), 4.0), true)
 	rift_at = Vector3(0, 0, -42.0)
 	# the three stabilizer pylons
 	_pylon(Vector3(-15, 0, -16), Color(0.3, 0.85, 1.0))
@@ -443,8 +443,8 @@ func _chamber() -> void:
 	key.shadow_enabled = true
 	world.add_child(key)
 	# the floor: rings of stone plates, the outer ones will fall in Phase IV
-	var stone := Materials.pbr("marble_01", Color(0.32, 0.3, 0.36), 2.0, 0.45)
-	var dark := Materials.pbr("brushed_concrete", Color(0.18, 0.17, 0.2), 2.0)
+	var stone := Materials.pbr("cracked_concrete_wall", Color(0.5, 0.47, 0.54), 3.0, 0.7)
+	var dark := Materials.pbr("rock_wall_08", Color(0.34, 0.31, 0.36), 3.0)
 	for ring in 5:
 		var r0 := 6.0 + ring * 7.0
 		var n := 10 + ring * 6
@@ -460,7 +460,7 @@ func _chamber() -> void:
 	cm.height = 1.2
 	hub.mesh = cm
 	hub.position = Vector3(0, -0.6, 0)
-	hub.material_override = Materials.pbr("metal_plate", Color(0.3, 0.28, 0.34), 1.0, 0.4, 0.8)
+	hub.material_override = Materials.pbr("metal_plate_02", Color(0.48, 0.44, 0.54), 1.5, 0.45, 0.8)
 	world.add_child(hub)
 	# glowing seams between the rings
 	for ring in 5:
@@ -474,7 +474,7 @@ func _chamber() -> void:
 		t.material_override = _mat(Color(0.9, 0.55, 0.2), 0.3, 0.0, 2.5)
 		world.add_child(t)
 	# monoliths for cover
-	var mono := Materials.pbr("brushed_concrete", Color(0.25, 0.23, 0.27), 1.0)
+	var mono := Materials.pbr("rock_wall_08", Color(0.5, 0.46, 0.52), 2.0)
 	for k in 6:
 		var a := TAU * k / 6.0
 		var p := Vector3(cos(a) * 15.0, 2.0, sin(a) * 15.0)
