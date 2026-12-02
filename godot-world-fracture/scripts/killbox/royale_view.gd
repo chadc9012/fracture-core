@@ -138,7 +138,9 @@ func _ready() -> void:
 	operator.obstacles = _near_boxes
 	_refresh_boxes()
 	for bd in region.buildings:
-		bd.walls_changed.connect(func(): _boxes_t = 0.0)
+		bd.walls_changed.connect(func():
+			_grid_dirty = true
+			_boxes_t = 0.0)
 	operator.civilian = false
 	operator.build()
 	operator.attach_camera(region.camera())
@@ -759,13 +761,34 @@ var _boxes_at := Vector2(INF, INF)
 func _refresh_boxes() -> void:
 	var me := _watch_point() if match_state else Vector2(operator.position.x, operator.position.z)
 	_boxes_at = me
+	if _grid_dirty:
+		_build_grid()
 	_near_boxes.clear()
 	# a building's upper storeys (and its stair) only matter close by; the ground-level boxes further out, for the bots
+	var c0 := Vector2i(floori(me.x / GRID), floori(me.y / GRID))
+	var span := int(ceil(NEAR_BOXES / GRID))
+	for gx in range(c0.x - span, c0.x + span + 1):
+		for gz in range(c0.y - span, c0.y + span + 1):
+			var near_cell: bool = absi(gx - c0.x) <= int(ceil(NEAR_UP / GRID)) and absi(gz - c0.y) <= int(ceil(NEAR_UP / GRID))
+			for e in _grid.get(Vector2i(gx, gz), []):
+				if bool(e[1]) and not near_cell:
+					continue
+				_near_boxes.append(e[0])
+
+## the island's ~16,000 boxes by 50 m cell, each marked upper (above a building's ground floor) or not; built again
+## when a wall breaks (the island removes the broken box from its list, the grid follows)
+const GRID := 50.0
+var _grid := {}
+var _grid_dirty := true
+func _build_grid() -> void:
+	_grid_dirty = false
+	_grid.clear()
 	for b in _all_boxes:
 		var c := b.get_center()
-		var reach := NEAR_BOXES if b.position.y < region.ground(c.x, c.z) + 3.0 else NEAR_UP
-		if absf(c.x - me.x) < reach and absf(c.z - me.y) < reach:
-			_near_boxes.append(b)
+		var key := Vector2i(floori(c.x / GRID), floori(c.z / GRID))
+		if not _grid.has(key):
+			_grid[key] = []
+		_grid[key].append([b, b.position.y > region.ground(c.x, c.z) + 3.0])
 
 ## a bot's name: its squad's names in turn
 func _bot_name(en: Enemies.Enemy) -> String:

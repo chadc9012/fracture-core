@@ -122,7 +122,7 @@ func _draw_mini() -> void:
 
 func _mark_p(m: Dictionary) -> Vector2:
 	var n: Variant = m.get("node")
-	if n is Node3D and is_instance_valid(n):
+	if is_instance_valid(n) and n is Node3D:
 		return Vector2((n as Node3D).global_position.x, (n as Node3D).global_position.z)
 	return m.get("p", Vector2.ZERO)
 
