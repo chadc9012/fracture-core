@@ -1124,6 +1124,13 @@ func _build_buildings() -> void:
 	# facade styles drawn in the shader (Nov 22, no new models): a half-timbered town, scrap-built outposts
 	mat.set_shader_parameter("town", 1.0 if map_id in TOWN_MAPS else 0.0)
 	mat.set_shader_parameter("rust", 1.0 if map_id in ["wastelands", "ember"] else 0.0)
+	# real wall surfaces (building3d.gdshader `surf`); the lowest phone tier keeps the plain facades
+	if ResourceLoader.exists("res://textures/building_detail.jpg"):
+		mat.set_shader_parameter("surf", load("res://textures/building_detail.jpg"))
+		mat.set_shader_parameter("surf_mean", PackedVector3Array([Vector3(0.553, 0.522, 0.44), Vector3(0.734, 0.684, 0.606),
+			Vector3(0.416, 0.327, 0.295), Vector3(0.553, 0.542, 0.531), Vector3(0.467, 0.432, 0.33), Vector3(0.379, 0.361, 0.294),
+			Vector3(0.382, 0.464, 0.293), Vector3(0.536, 0.513, 0.468)]))
+		mat.set_shader_parameter("surf_on", 0.0 if Phone.tier() == "low" else 1.0)
 	mi.material_override = mat
 	_world.add_child(mi)
 	# Neon City's signs: strips of colour along the rooflines of the taller towers
