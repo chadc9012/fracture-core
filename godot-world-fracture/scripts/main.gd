@@ -285,7 +285,7 @@ func _enter_venue(kind: String) -> void:
 			return
 		view = preload("res://scripts/city/interior_view.gd").new()
 		view.kind = kind
-		view.style = "thalassia"
+		view.style = "thalassia" if region_3d.map_id == "thalassia" else region_3d.map_id
 	_venue_view = view
 	view.closed.connect(func():
 		view.queue_free()

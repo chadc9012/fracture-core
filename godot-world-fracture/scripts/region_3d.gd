@@ -566,6 +566,8 @@ func show_region(id: String, at: Variant = null, start_mode: Mode = Mode.CITY, s
 	_build_grass_field()
 	_build_floating()
 	_build_ruins()
+	if id != "thalassia":
+		venue_doors = preload("res://scripts/region_shops.gd").new().build(_world, m, _loc, _h)
 	if id == "thalassia":
 		var tcity = preload("res://scripts/thalassia_city.gd").new()
 		tcity.build(_world, m, _loc, _h)
