@@ -438,7 +438,7 @@ func _show_card(l: Dictionary) -> void:
 	if String(l.id) in ["veridan", "swamps", "neon-city"]:
 		there.append("STORY · FRACTURE DESCENT")
 	if String(l.id) == "nexus":
-		there = ["HUB", "STREET", "GARAGE", "STORY"]
+		there = ["THE TOWER", "HUB", "STREET", "GARAGE", "STORY"]
 	if String(Waypoint.get_event().get("map", "")) == String(l.id):
 		there.append("PUBLIC EVENT LIVE")
 	var tl := _lbl("  ·  ".join(there), 10, DIM)

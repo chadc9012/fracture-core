@@ -561,6 +561,12 @@ func _director_launch(action: String, arg: String) -> void:
 	match action:
 		"map":
 			_open_map(arg)     # a destination's map, Destiny's director view of it (region_map.gd activities)
+		"tower":
+			# the Tower off Nexus City's avenue (interiors.gd "tower"): the street first, then in through its door
+			_open_street(true, "nexus", true)
+			await get_tree().process_frame
+			await get_tree().process_frame
+			_street_door("tower")
 		"patrol":
 			_fast_travel(arg, "", true)
 		"street":

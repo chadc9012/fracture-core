@@ -52,6 +52,8 @@ const DOORS := [
 	{ "id": "overlook", "label": "HIGHLANDS FUNICULAR", "x": 1.0, "z": 128.0, "color": Color(0.55, 0.95, 0.7), "kind": "stop", "style": "nexus" },
 	# the forge (owner, Nov 29: Overgeared's legendary crafting; forge.gd / legend_view.gd), on the walk past the mall
 	{ "id": "forge", "label": "THE ANVIL · FORGE", "x": -1.0, "z": -132.0, "color": Color(1.0, 0.55, 0.2), "kind": "door", "style": "any" },
+	# the Tower (owner, Dec 1: a Destiny Tower hub; interiors.gd "tower"): the vendors, the bounty board, Postmaster, Vault
+	{ "id": "tower", "label": "THE TOWER · VANGUARD PLAZA", "x": -1.0, "z": 140.0, "color": Color(0.96, 0.82, 0.4), "kind": "door", "style": "nexus" },
 	{ "id": "metro", "label": "METRO · CENTRAL LINE", "x": 1.0, "z": -118.0, "color": Color(0.3, 0.75, 1.0), "kind": "metro", "style": "any" },
 ]
 var _door_spots: Array = []     # [{id, label, pos}]

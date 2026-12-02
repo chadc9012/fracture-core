@@ -59,6 +59,16 @@ func _run() -> void:
 			if String(s.id) != "exit":
 				v.use(String(s.id))
 		ok(true, "%s: every spot answers" % v.title)
+		# the screens a spot opens over the room (the Tower's vendors and its Vault's character menu) close again
+		for over in ["VendorScreen", "CharacterMenu"]:
+			var o := root.get_node_or_null(over)
+			if o:
+				if o.has_method("close"):
+					o.close()
+				else:
+					o.queue_free()
+		paused = false
+		await frames(1)
 		var closed := [false]
 		v.closed.connect(func(): closed[0] = true)
 		v.leave()
@@ -79,7 +89,8 @@ func _run() -> void:
 		for d in main.street._door_spots:
 			if Interiors.DOORS.has(String(d.id)):
 				labels.append(String(d.label))
-		ok(labels.size() == Interiors.DOORS.size(), "%s's street has the %d doors" % [city, labels.size()])
+		var want := Interiors.DOORS.size() - (1 if city != "nexus" else 0)     # the Tower stands on Nexus City's avenue only
+		ok(labels.size() == want, "%s's street has the %d doors" % [city, labels.size()])
 		main.street._enter_door("hospital" if city == "nexus" else "nightclub")
 		await frames(4)
 		var view = main._from_street

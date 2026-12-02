@@ -351,6 +351,7 @@ func _destination_panel(mid: String, sy: Dictionary, rec: int) -> void:
 	# director's view of the land — its landing zones, patrol, strikes, the story and a live event, to launch from
 	acts.append({ "name": "◈ OPEN MAP", "kind": "MAP · LANDING ZONES · ACTIVITIES", "action": "map", "arg": mid, "power": 0, "direct": true })
 	if mid == "nexus":
+		acts.append({ "name": "THE TOWER", "kind": "SOCIAL · VENDORS", "desc": "The Vanguard plaza off the avenue: Commander Hale, Marshal Vorn, Iris Kade and Dex with today's stock and your reputation, the bounty board, the Postmaster and the Vault.", "power": 0, "action": "tower", "arg": "" })
 		acts.append({ "name": "NEXUS CITY · THE HUB", "kind": "SOCIAL", "desc": "Walk the avenue: the shops, the garage, the airport, the doors into the city, the crash-site transport the story leaves from.", "power": 0, "action": "street", "arg": "" })
 		acts.append({ "name": "THE GARAGE", "kind": "VEHICLES", "desc": "Your cars, parts and paint.", "power": 0, "action": "garage", "arg": "" })
 		acts.append({ "name": "OPEN ROAD", "kind": "DRIVE", "desc": "Take a car out on the open road.", "power": 0, "action": "drive", "arg": "" })

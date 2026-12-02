@@ -19,6 +19,7 @@ const DOORS := {
 	"office": "HELIX SYSTEMS · FLOOR 31",
 	"parking": "UNDERGROUND PARKING",
 	"metro": "METRO · CENTRAL LINE",
+	"tower": "THE TOWER · VANGUARD PLAZA",
 }
 
 ## the rooms you walk into from a 3D region's Street View rather than off a street slice's avenue (venue_interiors.gd;
@@ -65,6 +66,7 @@ static func build(v) -> void:
 		"office": _office(v)
 		"parking": _parking(v)
 		"metro": _metro(v)
+		"tower": _tower(v)
 		"cinema": Venues.cinema(v)
 		"theatre": Venues.theatre(v)
 		"palace": Venues.palace(v)
@@ -78,6 +80,8 @@ static func left(v) -> void:
 		preload("res://scripts/audio/sound.gd").music_stop()
 
 static func use(v, id: String) -> void:
+	if String(v.kind) == "tower" and _tower_use(v, id):
+		return
 	if String(v.kind) in ["cinema", "theatre", "palace", "arcade"] and Venues.use(v, id):
 		return
 	if Shops.is_shop(String(v.kind)) and Shops.use(v, id):
@@ -867,3 +871,128 @@ static func _metro(v) -> void:
 	v.light(Vector3(-3, 4.2, -42), Color(0.95, 0.98, 1.0), 0.8, 16.0)
 	v.staff([[Vector3(-6.0, 0, -9.0), 0.6, "npc-police", "female"]])
 	v.people([[Vector3(-4.0, 0, -14.0), 0.8], [Vector3(-1.0, 0, -28.0), -PI * 0.5], [Vector3(-5.5, 0, -36.0), 1.6], [Vector3(-0.5, 0, -46.0), -1.2]], 43)
+
+# --------------------------------------------------------------------------------------------- the Tower
+## THE TOWER (owner, Dec 1: a Destiny Tower hub in Nexus): a tall hall round THE BEACON (a lit sphere over a plinth), the
+## four vendors at their counters (progress/vendors.gd: the Vanguard's Commander Hale at the back, the Crucible's Marshal
+## Vorn and Iris Kade the gunsmith down the sides, Dex the street king by the door), the BOUNTY BOARD, the POSTMASTER and
+## the VAULT. ENTER at a counter opens its screen (front/vendor_screen.gd); the Postmaster hands over what fits in the bag;
+## the Vault opens the character menu on VAULT.
+const TOWER_VENDORS := {
+	"vanguard": [Vector3(0, 0, -39.8), 0.0, Vector3(0, 0, -36.2)],
+	"crucible": [Vector3(-19.6, 0, -26.0), PI * 0.5, Vector3(-16.4, 0, -26.0)],
+	"gunsmith": [Vector3(19.6, 0, -26.0), -PI * 0.5, Vector3(16.4, 0, -26.0)],
+	"street": [Vector3(19.6, 0, -11.0), -PI * 0.5, Vector3(16.4, 0, -11.0)],
+}
+
+static func _tower(v) -> void:
+	var Vendors = load("res://scripts/progress/vendors.gd")
+	var r := Rect2(-22, -44, 44, 44)
+	v.environment(Color(0.55, 0.65, 0.8), 0.42, Color(0.01, 0.015, 0.025), true)
+	v.shell(r, 11.0, v.mat(Color(0.16, 0.17, 0.19), 0.35, 0.2), v.mat(Color(0.22, 0.24, 0.27), 0.8), v.mat(Color(0.06, 0.07, 0.09), 0.9), 5.0)
+	var stone = v.mat(Color(0.3, 0.31, 0.33), 0.7)
+	var trim = v.mat(Color(0.75, 0.62, 0.36), 0.35, 0.8)
+	# the floor's inlay: a gold ring round the plinth and a runner to the door
+	v.box(Vector3(1.2, 0.03, 24.0), Vector3(0, 0.02, -8.0), v.mat(Color(0.12, 0.13, 0.15), 0.85, 0.0), false)
+	for k in 32:
+		var a := TAU * k / 32.0
+		v.box(Vector3(0.5, 0.03, 0.18), Vector3(cos(a) * 8.0, 0.025, -24.0 + sin(a) * 8.0), trim, false)
+	# THE BEACON: a lit sphere over a stepped plinth, a ring turning round it
+	v.cyl(4.2, 0.4, Vector3(0, 0, -24.0), stone)
+	v.cyl(3.0, 0.8, Vector3(0, 0.4, -24.0), stone)
+	var orb := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 2.0
+	sm.height = 4.0
+	orb.mesh = sm
+	orb.material_override = v.glow(Color(0.55, 0.72, 1.0), 0.75)
+	orb.position = Vector3(0, 6.2, -24.0)
+	v.world.add_child(orb)
+	var ring := MeshInstance3D.new()
+	var tm := TorusMesh.new()
+	tm.inner_radius = 2.9
+	tm.outer_radius = 3.1
+	ring.mesh = tm
+	ring.material_override = v.glow(Color(0.96, 0.82, 0.4), 1.6)
+	ring.position = orb.position
+	v.world.add_child(ring)
+	v.animate.append(func(dt: float) -> void:
+		ring.rotation.y += dt * 0.3
+		ring.rotation.x = 0.35 * sin(Time.get_ticks_msec() / 2400.0)
+		orb.position.y = 6.2 + 0.18 * sin(Time.get_ticks_msec() / 1500.0))
+	v.light(Vector3(0, 6.2, -24.0), Color(0.7, 0.82, 1.0), 1.4, 24.0)
+	v.spot("beacon", "THE BEACON", Vector3(0, 0, -18.8), 2.2)
+	# columns down both sides
+	for zz: float in [-6.0, -16.0, -32.0]:
+		for sx: float in [-1.0, 1.0]:
+			v.cyl(0.7, 11.0, Vector3(sx * 11.0, 0, zz), stone)
+			v.box(Vector3(1.8, 0.4, 1.8), Vector3(sx * 11.0, 10.6, zz), trim, false)
+	v.sign("THE TOWER", Vector3(0, 9.0, -43.7), 0.0, Color(0.96, 0.82, 0.4), 150, true)
+	# the vendors: a counter, their banner and name, the person, the spot
+	for id in TOWER_VENDORS:
+		var e: Array = TOWER_VENDORS[id]
+		var vd: Dictionary = Vendors.VENDORS[id]
+		var col: Color = vd.color
+		var at: Vector3 = e[0]
+		var yaw: float = e[1]
+		var front: Vector3 = e[2]
+		var mid := (at + front) * 0.5
+		var along_x := absf(yaw) < 0.1
+		v.box(Vector3(6.0, 1.05, 1.0) if along_x else Vector3(1.0, 1.05, 6.0), Vector3(mid.x, 0.52, mid.z), v.mat(Color(0.12, 0.13, 0.15), 0.4, 0.5))
+		v.box(Vector3(6.0, 0.06, 1.05) if along_x else Vector3(1.05, 0.06, 6.0), Vector3(mid.x, 1.08, mid.z), v.glow(col, 1.6), false)
+		var wall := Vector3(at.x, 0, at.z) + (Vector3(0, 0, -1.6) if along_x else Vector3(signf(at.x) * 1.9, 0, 0))
+		v.box(Vector3(2.4, 7.0, 0.12) if along_x else Vector3(0.12, 7.0, 2.4), Vector3(wall.x, 5.2, wall.z), v.mat(Color(col.r * 0.35, col.g * 0.35, col.b * 0.35), 0.7), false)
+		v.box(Vector3(2.4, 0.15, 0.14) if along_x else Vector3(0.14, 0.15, 2.4), Vector3(wall.x, 8.6, wall.z), v.glow(col, 2.0), false)
+		var sy := 0.0 if along_x else (PI * 0.5 if at.x < 0.0 else -PI * 0.5)
+		v.sign(String(vd.title), Vector3(wall.x, 6.4, wall.z) + (Vector3(0, 0, 0.1) if along_x else Vector3(-signf(at.x) * 0.1, 0, 0)), sy, col, 96, true)
+		v.sign(String(vd.name), Vector3(wall.x, 5.6, wall.z) + (Vector3(0, 0, 0.1) if along_x else Vector3(-signf(at.x) * 0.1, 0, 0)), sy, Color(0.93, 0.94, 0.96), 48, true)
+		v.light(Vector3(front.x, 3.2, front.z), col, 1.2, 9.0)
+		v.light(Vector3(front.x, 2.6, front.z) + (front - at).normalized() * 1.5, Color(1.0, 0.97, 0.92), 1.1, 6.0)     # a key light on the vendor
+		v.spot("v_" + id, "%s · %s" % [String(vd.name), String(vd.title)], front, 2.2)
+	v.staff([[TOWER_VENDORS.vanguard[0], 0.0, "npc-business", "male"], [TOWER_VENDORS.crucible[0], PI * 0.5, "npc-police", "female"],
+		[TOWER_VENDORS.gunsmith[0], -PI * 0.5, "uniform-mechanic", "female"], [TOWER_VENDORS.street[0], -PI * 0.5, "npc-street", "male"]])
+	# the bounty board, the Postmaster and the Vault
+	v.box(Vector3(0.3, 4.2, 5.0), Vector3(-21.4, 2.6, -11.0), v.mat(Color(0.1, 0.12, 0.12), 0.6), false)
+	v.box(Vector3(0.06, 3.6, 4.4), Vector3(-21.2, 2.7, -11.0), v.glow(Color(0.35, 0.8, 0.45), 0.9), false)
+	v.sign("BOUNTY BOARD", Vector3(-21.1, 4.9, -11.0), PI * 0.5, Color(0.55, 0.95, 0.6), 72, true)
+	v.spot("bounties", "BOUNTY BOARD", Vector3(-19.0, 0, -11.0), 2.4)
+	v.box(Vector3(2.2, 2.4, 1.6), Vector3(-17.5, 1.2, -41.5), v.mat(Color(0.18, 0.16, 0.12), 0.5, 0.4))
+	v.box(Vector3(1.6, 0.8, 0.06), Vector3(-17.5, 1.9, -40.66), v.glow(Color(1.0, 0.75, 0.35), 1.2), false)
+	v.sign("POSTMASTER", Vector3(-17.5, 3.0, -40.6), 0.0, Color(1.0, 0.8, 0.4), 64, true)
+	v.spot("postmaster", "POSTMASTER", Vector3(-17.5, 0, -38.8), 2.2)
+	v.box(Vector3(2.4, 3.0, 1.6), Vector3(17.5, 1.5, -41.5), v.mat(Color(0.1, 0.13, 0.18), 0.4, 0.7))
+	v.box(Vector3(1.8, 1.2, 0.06), Vector3(17.5, 1.8, -40.66), v.glow(Color(0.35, 0.65, 1.0), 1.3), false)
+	v.sign("VAULT", Vector3(17.5, 3.4, -40.6), 0.0, Color(0.5, 0.75, 1.0), 72, true)
+	v.spot("vault", "VAULT", Vector3(17.5, 0, -38.8), 2.2)
+	v.people([[Vector3(-5.0, 0, -14.0), 0.8], [Vector3(4.5, 0, -17.0), -0.6], [Vector3(-7.5, 0, -30.0), 2.2], [Vector3(7.0, 0, -33.0), -2.4],
+		[Vector3(-14.0, 0, -20.0), 1.6], [Vector3(13.0, 0, -6.0), -1.2], [Vector3(2.0, 0, -5.0), 3.0]], 41)
+
+static func _tower_use(v, id: String) -> bool:
+	var Vendors = load("res://scripts/progress/vendors.gd")
+	var Gear = load("res://scripts/gear/gear_store.gd")
+	if id.begins_with("v_") or id == "bounties":
+		var s: Node = load("res://scripts/front/vendor_screen.gd").open(v.get_tree(), "bounties" if id == "bounties" else id.substr(2))
+		v.controls.visible = false
+		s.closed.connect(func():
+			v.profile = Gear.profile_load()      # what was bought or turned in
+			v.controls.visible = true)
+		return true
+	match id:
+		"postmaster":
+			var g: Dictionary = Gear.load_save()
+			var waiting := (g.get("postmaster", []) as Array).size()
+			if waiting == 0:
+				v.controls.toast("Postmaster: \"Nothing for you today, Guardian.\"")
+				return true
+			var n: int = Vendors.postmaster_collect(g)
+			Gear.save(g)
+			v.controls.toast("Postmaster: %d of %d handed over%s" % [n, waiting, "." if n == waiting else " — the rest won't fit in your bag."])
+			return true
+		"vault":
+			var m: Node = load("res://scripts/front/character_menu.gd").open(v.get_tree())
+			m.call_deferred("show_tab", "VAULT")
+			return true
+		"beacon":
+			v.controls.toast("The Beacon hums. It was lit the night the Fracture opened, and it hasn't gone out.")
+			return true
+	return false
