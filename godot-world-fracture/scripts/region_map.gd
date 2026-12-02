@@ -31,6 +31,25 @@ const Gear := preload("res://scripts/gear/gear_store.gd")
 const Progression := preload("res://scripts/progress/progression.gd")
 var _spaced: FontVariation
 var panel: Control            # the LAUNCH panel (show_panel), or null
+## Dec 1 (owner: "make it work like destiny and GTA"): the map is driven like both —
+##   the RETICLE in the middle is the cursor (Destiny's director, GTA's pause map): drag / WASD / arrows / a stick move
+##     the map under it; it snaps to an activity or a place near it and shows what it is (hovered()); a tap on it, or
+##     Enter, opens it;
+##   GTA's WAYPOINT: hold anywhere or double-tap (or Space at the reticle) drops the waypoint there (on the activity or
+##     place under it, by name); again on it clears it; the route draws at once and a line says how far;
+##   GTA's LEGEND: a list of the activities and every place on the map, by group, with the distance from you; a tap
+##     flies the map there and the reticle takes it; the group headings switch a group off the map;
+##   it opens over any view (nav/map_overlay.gd: M, a tap on the GPS dial, the street's ☰ MAP).
+const SNAP_R := 34.0          # the reticle takes a node this near (screen px)
+const HOLD_MS := 450
+var hovered: Dictionary = {}  # what the reticle is on: {kind "act" | "poi", item, name, label, color} or {}
+var _pressing := false
+var _press_pos := Vector2.ZERO
+var _hold_fired := false
+var _flash := ""              # the waypoint line ("◆ WAYPOINT SET · 1.2 KM"), for a moment
+var _flash_t := 0.0
+var _fly: Tween
+var _list: VBoxContainer      # the legend's list
 var _panel_box: VBoxContainer
 signal launch(action: String, arg: String)
 var in_game := false
@@ -158,7 +177,7 @@ func _ready() -> void:
 	rb.pressed.connect(func(): _regions_box.visible = not _regions_box.visible)
 	hb.add_child(rb)
 	var lb := _flat("LEGEND")
-	lb.pressed.connect(func(): _legend.visible = not _legend.visible)
+	lb.pressed.connect(toggle_legend)
 	hb.add_child(lb)
 	_sat_btn = _flat("SAT")
 	_sat_btn.pressed.connect(func(): set_satellite(not sat))
@@ -191,6 +210,8 @@ func _ready() -> void:
 	_area.resized.connect(func():
 		if not _touched:
 			_fit()
+		if _legend and _legend.visible:
+			_fit_legend()
 		_clamp(); _redraw())
 	col.add_child(_area)
 	var water := ColorRect.new()
@@ -247,30 +268,33 @@ func _ready() -> void:
 	_actv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_actv.draw.connect(_draw_acts)
 	_area.add_child(_actv)
-	# the legend (LEGEND): the place groups to show, one toggle each, down the left edge
+	# the legend (LEGEND): GTA's list — the activities and every place by group, with the distance; a tap flies there
 	var lp := PanelContainer.new()
 	lp.add_theme_stylebox_override("panel", _glass_box(1))
 	lp.position = Vector2(8, 8)
 	lp.visible = false
 	var lv := VBoxContainer.new()
-	lv.add_theme_constant_override("separation", 4)
+	lv.add_theme_constant_override("separation", 6)
 	lp.add_child(lv)
-	var lt := Data.label("LEGEND", 11, DIM)
+	var lt := Data.label("LEGEND  ·  TAP TO GO THERE", 11, DIM)
 	lt.add_theme_font_override("font", _spaced)
 	lv.add_child(lt)
-	_filters = VBoxContainer.new()
-	_filters.add_theme_constant_override("separation", 4)
-	lv.add_child(_filters)
-	var ab := _btn("ACTIVITIES")
-	ab.custom_minimum_size = Vector2(150, 34)
-	ab.toggle_mode = true
-	ab.button_pressed = true
-	ab.toggled.connect(func(on: bool): acts_on = on; _redraw())
-	lv.add_child(ab)
-	for kk in ACT_KINDS:
-		lv.add_child(Data.label("%s  %s" % [ACT_KINDS[kk].glyph, String(ACT_KINDS[kk].label).capitalize()], 12, ACT_KINDS[kk].color))
-	for k in [["◆", WP_COL, "Waypoint"], ["▲", Color.WHITE, "You"], ["✈", Color(0.55, 0.85, 1.0), "Air routes"]]:
-		lv.add_child(Data.label("%s  %s" % [k[0], k[2]], 12, k[1]))
+	var ls := ScrollContainer.new()
+	ls.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	ls.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	ls.name = "Scroll"
+	lv.add_child(ls)
+	_list = VBoxContainer.new()
+	_list.add_theme_constant_override("separation", 2)
+	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ls.add_child(_list)
+	var keys := HBoxContainer.new()
+	keys.add_theme_constant_override("separation", 14)
+	for k in [["◆", WP_COL, "WAYPOINT"], ["▲", Color.WHITE, "YOU"], ["✈", Color(0.55, 0.85, 1.0), "AIR ROUTES"]]:
+		var kl := Data.label("%s %s" % [k[0], k[2]], 10, k[1])
+		kl.add_theme_font_override("font", _spaced)
+		keys.add_child(kl)
+	lv.add_child(keys)
 	_legend = lp
 	_area.add_child(lp)
 	# zoom
@@ -339,8 +363,8 @@ func show_map(id: String) -> void:
 	_sat_mat.set_shader_parameter("bounds", Vector4(b.x0, b.z0, b.span, 0))
 	for ch in _chips.get_children():
 		ch.add_theme_color_override("font_color", Data.GOLD if ch.get_meta("id") == id else Data.TEXT)
-	_build_filters()
 	_acts = activities(id, m)
+	_build_filters()
 	_route_key = ""
 	_sub_line()
 	_redraw()
@@ -368,24 +392,100 @@ func set_satellite(on: bool) -> void:
 	_redraw()
 
 func _build_filters() -> void:
-	for ch in _filters.get_children():
+	if _list == null:
+		return
+	for ch in _list.get_children():
 		ch.queue_free()
-	var cats := {}
-	for p in m.pois:
-		cats[p.cat] = true
+	var here := Waypoint.get_here()
+	var me: Variant = Vector2(float(here.x), float(here.z)) if String(here.get("map", "")) == map_id else null
+	# the activities first, then the places by group
+	if not _acts.is_empty():
+		_list.add_child(_legend_head("ACTIVITIES", Color(0.96, 0.82, 0.4), "", acts_on))
+		for a in _acts:
+			var kd: Dictionary = ACT_KINDS[String(a.act)]
+			_list.add_child(_legend_row(String(kd.glyph), String(a.name), kd.color, Vector2(float(a.x), float(a.z)), me, a))
 	for g in Data.styles.get("groups", []):
-		var any := false
-		for c in g.cats:
-			if cats.has(c):
-				any = true
-		if not any:
+		var ps: Array = (m.pois as Array).filter(func(p): return String(p.cat) in (g.cats as Array))
+		if ps.is_empty():
 			continue
-		var b := _btn(String(g.label).to_upper())
-		b.custom_minimum_size = Vector2(150, 34)
-		b.toggle_mode = true
-		b.button_pressed = not _off.has(g.id)
-		b.toggled.connect(_toggle_group.bind(g.id))
-		_filters.add_child(b)
+		var gc := Color(Data.styles.poi.get(String(ps[0].cat), {"color": "#9dbed2"}).color).lightened(0.15)
+		_list.add_child(_legend_head(String(g.label).to_upper(), gc, String(g.id), not _off.has(g.id)))
+		if _off.has(g.id):
+			continue
+		ps.sort_custom(func(x, y): return int(x.rank) < int(y.rank) or (int(x.rank) == int(y.rank) and String(x.name) < String(y.name)))
+		for p in ps:
+			var col := Color(Data.styles.poi.get(String(p.cat), {"color": "#9dbed2"}).color).lightened(0.15)
+			_list.add_child(_legend_row(String(GLYPH.get(p.cat, "•")), String(p.name), col, Vector2(float(p.x), float(p.z)), me, p))
+
+## a group's heading in the legend: a tap switches the group off the map (and folds it), again back on
+func _legend_head(t: String, col: Color, gid: String, on: bool) -> Button:
+	var b := _flat(("▾  " if on else "▸  ") + t, 11)
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.add_theme_color_override("font_color", col if on else DIM)
+	b.pressed.connect(func():
+		if gid == "":
+			acts_on = not acts_on
+		else:
+			_toggle_group(_off.has(gid), gid)
+		_build_filters()
+		_redraw())
+	return b
+
+## a place or activity in the legend: its glyph, its name, how far; a tap flies there and the reticle takes it
+func _legend_row(glyph: String, name_: String, col: Color, at: Vector2, me: Variant, item: Dictionary) -> Button:
+	var b := Button.new()
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(0, 38)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for st in ["normal", "hover", "pressed"]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(1, 1, 1, 0.0 if st == "normal" else 0.08)
+		sb.border_color = Color(1, 1, 1, 0.08)
+		sb.border_width_bottom = 1
+		b.add_theme_stylebox_override(st, sb)
+	var dist := "" if me == null else _km((me as Vector2).distance_to(at))
+	b.draw.connect(func():
+		b.draw_string(_font, Vector2(10, 25), glyph, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, col)
+		b.draw_string(_spaced, Vector2(38, 24), name_.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, b.size.x - 110, 11, INK)
+		if dist != "":
+			var w := _font.get_string_size(dist, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+			b.draw_string(_font, Vector2(b.size.x - w - 10, 24), dist, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, DIM))
+	b.pressed.connect(func():
+		if _area.size.x < 760.0 or size.x < 760.0:
+			_legend.visible = false      # upright the list covers the map: it goes as the map flies
+		fly_to(at, maxf(zoom, 3.0)))
+	return b
+
+static func _km(d: float) -> String:
+	return ("%.1f KM" % (d / 1000.0)) if d >= 1000.0 else ("%d M" % int(d))
+
+func toggle_legend() -> void:
+	_legend.visible = not _legend.visible
+	if _legend.visible:
+		_build_filters()
+		_fit_legend()
+		_area.move_child(_legend, -1)     # over the zoom buttons and the card
+
+## the legend's size: down the left side sideways, most of the map upright
+func _fit_legend() -> void:
+	var a := _area.size
+	var upright := a.x < 760.0
+	_legend.position = Vector2(8, 8)
+	_legend.size = Vector2(a.x - 16.0 if upright else 400.0, (a.y * 0.62) if upright else a.y - 16.0)
+	_legend.custom_minimum_size = _legend.size
+
+## GTA's and Destiny's map move: the map glides to a point (and zoom), the reticle takes what is there
+func fly_to(at: Vector2, z := -1.0) -> void:
+	_touched = true
+	if _fly and _fly.is_valid():
+		_fly.kill()
+	_fly = create_tween().set_parallel()
+	_fly.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_fly.tween_property(self, "cx", at.x, 0.35)
+	_fly.tween_property(self, "cz", at.y, 0.35)
+	if z > 0.0:
+		_fly.tween_property(self, "zoom", clampf(z, 1.0, 24.0), 0.35)
+	_fly.finished.connect(_redraw)
 
 func _toggle_group(on: bool, gid: String) -> void:
 	if on:
@@ -737,15 +837,29 @@ func _press(down: bool, pos: Vector2) -> void:
 	if down:
 		_moved = 0.0
 		_press_t = Time.get_ticks_msec()
+		_pressing = true
+		_press_pos = pos
+		_hold_fired = false
+		if _fly and _fly.is_valid():
+			_fly.kill()
 		return
-	if _moved > 12.0:
+	_pressing = false
+	if _hold_fired or _moved > 12.0:
 		return
 	var now := Time.get_ticks_msec()
 	if now - _last_tap < 300:
-		zoom_by(2.0, pos)
+		# GTA: a double-tap drops (or clears) the waypoint there; whatever the first tap opened goes
 		_last_tap = 0
+		close_panel()
+		_picked = null
+		_card.visible = false
+		toggle_waypoint_at(pos)
 		return
 	_last_tap = now
+	# a tap on the reticle opens what it is on (Destiny's director); anywhere else picks what's under the finger
+	if not hovered.is_empty() and pos.distance_to(_area.size * 0.5) < SNAP_R:
+		open_hovered()
+		return
 	_pick(pos)
 
 func _pick(pos: Vector2) -> void:
@@ -918,7 +1032,8 @@ static func activities(id: String, md: Dictionary) -> Array:
 		var sd: Dictionary = Strike.STRIKES[sid]
 		if String(sd.land) != id:
 			continue
-		var cands: Array = pois.filter(func(p): return String(p.cat) in STRIKE_CATS and int(p.rank) <= 2 and not used.has(_key(p)))
+		var inner := Rect2(float(b.x0), float(b.z0), float(b.span), float(b.span)).grow(-float(b.span) * 0.1)     # not on the map's edge
+		var cands: Array = pois.filter(func(p): return String(p.cat) in STRIKE_CATS and int(p.rank) <= 2 and not used.has(_key(p)) and inner.has_point(Vector2(float(p.x), float(p.z))))
 		if cands.is_empty():
 			cands = pois.filter(func(p): return not used.has(_key(p)) and not String(p.cat) in LANDING_CATS)
 		var sp := centre + Vector2(float(b.span) * 0.2, float(b.span) * 0.15)
@@ -959,7 +1074,11 @@ static func _nearest_poi(pois: Array, to: Vector2, used: Dictionary, cats: Array
 ## the activities as Destiny's director nodes: a dark hexagon, the kind's ring and glyph, the name under it; a live event
 ## pulses
 func _draw_acts() -> void:
-	if not acts_on or m.is_empty():
+	if m.is_empty():
+		return
+	if not acts_on:
+		_draw_reticle()
+		_draw_flash()
 		return
 	var t := Time.get_ticks_msec() / 1000.0
 	var ev := Waypoint.get_event()
@@ -1005,8 +1124,11 @@ func _draw_acts() -> void:
 		_actv.draw_string_outline(_spaced, np, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 5, Color(0.01, 0.015, 0.025, 0.95))
 		_actv.draw_string(_spaced, np, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, INK if sel else col.lightened(0.3))
 	_live = live
+	_draw_reticle()
+	_draw_flash()
 
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
+	_tick(dt)
 	if _live and _actv:
 		_actv.queue_redraw()     # the live event's pulse
 
@@ -1260,3 +1382,210 @@ func _act_rects() -> Array:
 		out.append(Rect2(sp - Vector2(16, 16), Vector2(32, 32)))
 		out.append(Rect2(sp + Vector2(-nw * 0.5 - 4.0, 20.0), Vector2(nw + 8.0, 16.0)))
 	return out
+
+
+# ---------------- the reticle, the waypoint (Destiny + GTA) ----------------
+
+## what the reticle is on: the nearest activity, else the nearest place shown, within SNAP_R of the middle
+func _hover_scan() -> Dictionary:
+	if m.is_empty() or _area == null:
+		return {}
+	var c := _area.size * 0.5
+	var best := {}
+	var bd := SNAP_R
+	if acts_on:
+		for a in _acts:
+			var d := w2s(float(a.x), float(a.z)).distance_to(c)
+			if d < bd:
+				bd = d
+				var kd: Dictionary = ACT_KINDS[String(a.act)]
+				best = { "kind": "act", "item": a, "name": String(a.name), "label": String(kd.label), "color": kd.color, "at": Vector2(float(a.x), float(a.z)) }
+	if best.is_empty():
+		var max_rank := 1 if zoom < 1.6 else (2 if zoom < 3.2 else 3)
+		for p in m.pois:
+			if _hidden_cat(p.cat) or int(p.rank) > max_rank:
+				continue
+			var d := w2s(float(p.x), float(p.z)).distance_to(c)
+			if d < bd:
+				bd = d
+				var st: Dictionary = Data.styles.poi.get(String(p.cat), {"color": "#9dbed2", "label": String(p.cat)})
+				best = { "kind": "poi", "item": p, "name": String(p.name), "label": String(st.get("label", p.cat)).to_upper(), "color": Color(st.color).lightened(0.2), "at": Vector2(float(p.x), float(p.z)) }
+	return best
+
+## Enter / a tap on the reticle: an activity's LAUNCH panel, a place's card
+func open_hovered() -> void:
+	if hovered.is_empty():
+		return
+	if String(hovered.kind) == "act":
+		show_panel(hovered.item)
+	else:
+		close_panel()
+		_picked = hovered.item
+		_show_card()
+		_redraw()
+
+## GTA's waypoint at a screen point: on the activity or place there (by name), else the spot; on the waypoint, cleared
+func toggle_waypoint_at(pos: Vector2) -> void:
+	if m.is_empty() or _ppm() <= 0.0:
+		return
+	var w := Waypoint.get_waypoint()
+	if String(w.get("map", "")) == map_id and w2s(float(w.x), float(w.z)).distance_to(pos) < SNAP_R:
+		Waypoint.clear_waypoint()
+		_say("◆ WAYPOINT CLEARED")
+	else:
+		var at := s2w(pos)
+		var nm := ""
+		var bd := SNAP_R
+		for a in (_acts if acts_on else []):
+			var d := w2s(float(a.x), float(a.z)).distance_to(pos)
+			if d < bd:
+				bd = d
+				at = Vector2(float(a.x), float(a.z))
+				nm = String(a.name)
+		if nm == "":
+			for p in m.pois:
+				if _hidden_cat(p.cat):
+					continue
+				var d := w2s(float(p.x), float(p.z)).distance_to(pos)
+				if d < bd:
+					bd = d
+					at = Vector2(float(p.x), float(p.z))
+					nm = String(p.name)
+		Waypoint.set_waypoint(map_id, at.x, at.y, nm)
+		var here := Waypoint.get_here()
+		var far := ""
+		if String(here.get("map", "")) == map_id:
+			far = "  ·  " + _km(Vector2(float(here.x), float(here.z)).distance_to(at))
+		_say("◆ WAYPOINT SET" + ("  ·  " + nm.to_upper() if nm != "" else "") + far)
+	_route_key = ""
+	_sub_line()
+	if panel:
+		show_panel(panel.get_meta("act"))     # its waypoint button follows
+	_redraw()
+
+func _say(t: String) -> void:
+	_flash = t
+	_flash_t = 2.2
+
+## keys and a pad (the map is the screen while it is open): WASD / arrows / left stick pan, Q / E or the triggers zoom,
+## Enter / A opens what the reticle is on, Space / X drops the waypoint there, M / Esc / B close
+func _unhandled_input(ev: InputEvent) -> void:
+	if not is_visible_in_tree():
+		return
+	var k := ev as InputEventKey
+	var jb := ev as InputEventJoypadButton
+	if (k and k.pressed and not k.echo and k.keycode in [KEY_ENTER, KEY_KP_ENTER]) or (jb and jb.pressed and jb.button_index == JOY_BUTTON_A):
+		open_hovered()
+	elif (k and k.pressed and not k.echo and k.keycode == KEY_SPACE) or (jb and jb.pressed and jb.button_index == JOY_BUTTON_X):
+		toggle_waypoint_at(_area.size * 0.5)
+	elif (k and k.pressed and not k.echo and k.keycode in [KEY_M, KEY_ESCAPE]) or (jb and jb.pressed and jb.button_index == JOY_BUTTON_B):
+		if panel:
+			close_panel()
+		else:
+			closed.emit()
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+func _steer(dt: float) -> void:
+	var v := Vector2.ZERO
+	v.x = (1.0 if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT) else 0.0) - (1.0 if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT) else 0.0)
+	v.y = (1.0 if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN) else 0.0) - (1.0 if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP) else 0.0)
+	var pad := Vector2(Input.get_joy_axis(0, JOY_AXIS_LEFT_X), Input.get_joy_axis(0, JOY_AXIS_LEFT_Y))
+	if pad.length() > 0.2:
+		v += pad
+	var z := (1.0 if Input.is_key_pressed(KEY_E) else 0.0) - (1.0 if Input.is_key_pressed(KEY_Q) else 0.0) + Input.get_joy_axis(0, JOY_AXIS_TRIGGER_RIGHT) - Input.get_joy_axis(0, JOY_AXIS_TRIGGER_LEFT)
+	if v.length() > 0.05 and m.size() > 0:
+		if _fly and _fly.is_valid():
+			_fly.kill()
+		_touched = true
+		var k := _ppm()
+		cx += v.x * 520.0 * dt / k
+		cz += v.y * 520.0 * dt / k
+		_clamp()
+		_redraw()
+	if absf(z) > 0.1:
+		zoom_by(1.0 + z * 1.6 * dt)
+
+## each frame: the hold (GTA's waypoint), the keys, the reticle's snap and what it's on, the waypoint line
+func _tick(dt: float) -> void:
+	if m.is_empty() or _area == null:
+		return
+	if _fly and _fly.is_valid() and _fly.is_running():
+		_redraw()
+	if _pressing and not _hold_fired and _moved < 12.0 and _touches.size() <= 1 and Time.get_ticks_msec() - _press_t >= HOLD_MS:
+		_hold_fired = true
+		toggle_waypoint_at(_press_pos)
+	if not _pressing and not (_legend and _legend.visible):
+		_steer(dt)
+	var h := _hover_scan()
+	if not h.is_empty() and not _pressing and _touches.is_empty() and not (_fly and _fly.is_valid()):
+		# the snap: the map eases the node under the reticle (Destiny's sticky cursor)
+		var sp := w2s(float(h.at.x), float(h.at.y))
+		var off := sp - _area.size * 0.5
+		if off.length() > 0.6:
+			var k := _ppm()
+			var f := minf(1.0, dt * 12.0)
+			cx += off.x * f / k
+			cz += off.y * f / k
+			_redraw()
+	if h.get("item") != hovered.get("item"):
+		hovered = h
+		_actv.queue_redraw()
+	if _flash_t > 0.0:
+		_flash_t -= dt
+		_actv.queue_redraw()
+
+## the reticle (GTA's cursor, Destiny's) and what it is on, drawn over the map
+func _draw_reticle() -> void:
+	if m.is_empty():
+		return
+	var c := _actv.size * 0.5
+	var on := not hovered.is_empty()
+	var col: Color = hovered.get("color", Color(1, 1, 1)) if on else Color(1, 1, 1, 0.85)
+	var r := 22.0 if on else 16.0
+	for sx in [-1.0, 1.0]:
+		for sy in [-1.0, 1.0]:
+			var p := c + Vector2(sx, sy) * r
+			_actv.draw_line(p, p - Vector2(sx * 8.0, 0), Color(0, 0, 0, 0.6), 4.0)
+			_actv.draw_line(p, p - Vector2(0, sy * 8.0), Color(0, 0, 0, 0.6), 4.0)
+			_actv.draw_line(p, p - Vector2(sx * 8.0, 0), col, 2.0)
+			_actv.draw_line(p, p - Vector2(0, sy * 8.0), col, 2.0)
+	if not on:
+		_actv.draw_circle(c, 2.5, Color(1, 1, 1, 0.9))
+		return
+	# the tooltip: what it is, its name, how far, what a tap does
+	var here := Waypoint.get_here()
+	var far := ""
+	if String(here.get("map", "")) == map_id:
+		far = _km(Vector2(float(here.x), float(here.z)).distance_to(hovered.at))
+	var l1 := String(hovered.label)
+	var l2 := String(hovered.name).to_upper()
+	var l3 := ("TAP · OPEN" if String(hovered.kind) == "act" else "TAP · INFO") + "    HOLD · WAYPOINT"
+	var wdt := maxf(_spaced.get_string_size(l2, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x, _spaced.get_string_size(l3, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x) + 28.0
+	if far != "":
+		wdt += 50.0
+	var box := Rect2(c + Vector2(r + 14.0, -30.0), Vector2(wdt, 62.0))
+	if box.end.x > _actv.size.x - 8.0:
+		box.position.x = c.x - r - 14.0 - wdt     # on the other side near the right edge
+	if box.position.x < 8.0:
+		# no room either side (an upright phone): above the reticle, centred
+		box.position = Vector2(clampf(c.x - wdt * 0.5, 8.0, _actv.size.x - wdt - 8.0), c.y - r - 22.0 - box.size.y)
+	_actv.draw_rect(box, Color(0.01, 0.015, 0.025, 0.94))
+	_actv.draw_rect(Rect2(box.position, Vector2(3, box.size.y)), col)
+	_actv.draw_string(_spaced, box.position + Vector2(14, 16), l1, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, col)
+	_actv.draw_string(_spaced, box.position + Vector2(14, 34), l2, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, INK)
+	_actv.draw_string(_spaced, box.position + Vector2(14, 52), l3, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, DIM)
+	if far != "":
+		var fw := _font.get_string_size(far, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+		_actv.draw_string(_font, box.position + Vector2(box.size.x - fw - 10, 34), far, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, GOLD)
+
+func _draw_flash() -> void:
+	if _flash_t <= 0.0 or _flash == "":
+		return
+	var a := clampf(_flash_t / 0.4, 0.0, 1.0)
+	var w := _spaced.get_string_size(_flash, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 32.0
+	var r := Rect2(Vector2((_actv.size.x - w) * 0.5, 14.0), Vector2(w, 34))
+	_actv.draw_rect(r, Color(0.01, 0.015, 0.025, 0.92 * a))
+	_actv.draw_rect(Rect2(r.position, Vector2(w, 2)), Color(WP_COL.r, WP_COL.g, WP_COL.b, a))
+	_actv.draw_string(_spaced, r.position + Vector2(16, 22), _flash, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 1, 1, a))

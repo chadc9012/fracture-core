@@ -26,9 +26,13 @@ static func _save(d: Dictionary) -> void:
 ## {map, x, z, name} or {}
 static func get_waypoint() -> Dictionary:
 	var w: Variant = _load().get("waypoint", {})
-	return w if w is Dictionary else {}
+	if not (w is Dictionary) or not ((w as Dictionary).get("x") is float or (w as Dictionary).get("x") is int) or not ((w as Dictionary).get("z") is float or (w as Dictionary).get("z") is int):
+		return {}      # none, or a broken one (an x / z that isn't a number)
+	return w
 
 static func set_waypoint(map_id: String, x: float, z: float, name := "") -> void:
+	if is_nan(x) or is_nan(z) or is_inf(x) or is_inf(z):
+		return
 	var d := _load()
 	d.waypoint = { "map": map_id, "x": snappedf(x, 0.1), "z": snappedf(z, 0.1), "name": name }
 	_save(d)

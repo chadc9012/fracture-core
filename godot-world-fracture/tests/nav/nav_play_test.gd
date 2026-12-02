@@ -121,6 +121,7 @@ func _ready() -> void:
 	# the map from the Director: the launch card's LAUNCH
 	var fm: Control = RegionMap.new()
 	add_child(fm)
+	fm.size = get_viewport().get_visible_rect().size     # (a Control under a plain Node: give it the screen)
 	fm.show_map("veridan")
 	await _frames(2)
 	var launched := []
@@ -143,6 +144,68 @@ func _ready() -> void:
 	ok(labels.any(func(t): return String(t).begins_with("RECOMMENDED")) and labels.any(func(t): return String(t).begins_with("MODIFIERS")), "with its power and today's modifiers")
 	fm._pick(Vector2(4, 4))
 	ok(fm.panel == null, "a tap on the map closes it")
+	# 6 · Destiny's reticle and GTA's waypoint and legend (owner, Dec 1: "make it work like destiny and GTA")
+	Waypoint.clear_waypoint()
+	var sk: Dictionary = fm._acts.filter(func(a): return a.act == "strike")[0]
+	var skp := Vector2(float(sk.x), float(sk.z))
+	fm.fly_to(skp + Vector2(6, 4) / fm._ppm(), 3.0)       # near it: the reticle snaps the rest of the way
+	for i in 40:
+		await get_tree().process_frame
+	ok(fm.hovered.get("item") == sk, "the reticle takes the strike's node (%s)" % fm.hovered.get("name", "nothing"))
+	fm._press(true, fm._area.size * 0.5)
+	fm._press(false, fm._area.size * 0.5)
+	await _frames(1)
+	ok(fm.panel != null and fm.panel.get_meta("act") == sk, "a tap on the reticle opens it")
+	fm.close_panel()
+	fm.toggle_waypoint_at(fm._area.size * 0.5)
+	ok(String(Waypoint.get_waypoint().get("name", "")) == String(sk.name), "the waypoint drops on what the reticle is on, by name")
+	ok(fm._flash.begins_with("◆ WAYPOINT SET"), "and says so (%s)" % fm._flash)
+	var sp: Vector2 = fm.w2s(skp.x, skp.y)
+	fm._press(true, sp)
+	fm._press_t -= 600          # held
+	await _frames(2)
+	fm._press(false, sp)
+	ok(Waypoint.get_waypoint().is_empty(), "held on it again: cleared (GTA)")
+	var spot: Vector2 = fm._area.size * Vector2(0.3, 0.7)
+	fm._last_tap = 0
+	fm._press(true, spot)
+	fm._press(false, spot)
+	fm._press(true, spot)
+	fm._press(false, spot)
+	await _frames(1)
+	var wpd := Waypoint.get_waypoint()
+	ok(not wpd.is_empty() and fm.w2s(float(wpd.x), float(wpd.z)).distance_to(spot) < 40.0, "a double-tap drops it anywhere")
+	var ev2 := InputEventKey.new()
+	ev2.keycode = KEY_SPACE
+	ev2.pressed = true
+	var wp_before := Waypoint.get_waypoint()
+	fm._unhandled_input(ev2)
+	ok(str(Waypoint.get_waypoint()) != str(wp_before), "Space drops it at the reticle")
+	fm.toggle_legend()
+	await _frames(1)
+	var rows: Array = fm._list.get_children().filter(func(c): return c is Button)
+	ok(fm._legend.visible and rows.size() > 8, "LEGEND: GTA's list of everything on the map (%d rows)" % rows.size())
+	var first_place: Button = null
+	var seen_head := 0
+	for c in fm._list.get_children():
+		if (c as Button).text != "":
+			seen_head += 1
+		elif seen_head >= 2:
+			first_place = c
+			break
+	if first_place:
+		first_place.pressed.emit()
+		for i in 40:
+			await get_tree().process_frame
+		ok(not fm.hovered.is_empty() and String(fm.hovered.kind) == "poi", "a row flies the map there and the reticle takes it (%s)" % fm.hovered.get("name", "nothing"))
+	# the map over a view: M, offline it stops the game
+	var mo = load("res://scripts/nav/map_overlay.gd").open(get_tree(), "veridan")
+	await _frames(2)
+	ok(get_tree().paused and mo.map.in_game, "M: the map over the view, the game stopped like GTA's pause map")
+	mo.map.closed.emit()
+	await _frames(2)
+	ok(not get_tree().paused and get_tree().root.get_node_or_null("MapOverlay") == null, "closed: the game goes on")
+	Waypoint.clear_waypoint()
 	fm.queue_free()
 	v.queue_free()
 	Waypoint.clear_event()

@@ -289,19 +289,18 @@ var nav_map: Control
 func open_map() -> void:
 	if nav_map and is_instance_valid(nav_map):
 		return
-	nav_map = load("res://scripts/region_map.gd").new()
-	nav_map.in_game = true
-	nav_map.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(nav_map)
-	nav_map.show_map(map_id)
+	var o: Node = load("res://scripts/nav/map_overlay.gd").open(get_tree(), map_id)     # GTA's pause map, Destiny's look
+	nav_map = o.map
 	controls.visible = false
-	nav_map.closed.connect(close_map)
+	if not o.closed.is_connected(close_map):
+		o.closed.connect(close_map)
 
 func close_map() -> void:
-	if nav_map and is_instance_valid(nav_map):
-		nav_map.queue_free()
 	nav_map = null
 	controls.visible = true
+	var o := get_tree().root.get_node_or_null("MapOverlay")
+	if o and not bool(o.get("closing")):
+		o.close()
 	if beacon:
 		beacon.set("_check_t", 0.0)     # the waypoint set on the map shows at once
 

@@ -369,7 +369,14 @@ func _ready() -> void:
 	sk.add_theme_color_override("font_color", Color(1.0, 0.86, 0.1))
 	sk.pressed.connect(start_skate)
 	_bar().add_child(sk)
+	# the city's map over the street, GTA's pause map (owner, Dec 1: "make it work like destiny and GTA"; M on a keyboard)
+	var mp := Button.new()
+	mp.text = "◈ MAP"
+	mp.add_theme_color_override("font_color", Color(0.55, 0.85, 1.0))
+	mp.pressed.connect(func(): load("res://scripts/nav/map_overlay.gd").open(get_tree(), String(load("res://scripts/nav/map_overlay.gd").map_for(self))))
+	_bar().add_child(mp)
 	_bar().move_child(back, 0)
+	_bar().move_child(mp, 1)
 	move_child(_menu_btn, -1)   # over the touch controls, which fill the screen
 	move_child(_menu, -1)
 	if style != "nexus":

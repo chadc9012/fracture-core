@@ -20,10 +20,14 @@ func _ready() -> void:
 	if strike.size():
 		Waypoint.set_waypoint(id, float(strike[0].x), float(strike[0].z), String(strike[0].name))
 		m._route_key = ""
-		if OS.get_environment("PANEL") != "0":
+		if OS.get_environment("RETICLE") == "1":
+			m.fly_to(Vector2(float(strike[0].x), float(strike[0].z)) + Vector2(5, 3) / m._ppm(), 3.0)     # the reticle snaps on
+		elif OS.get_environment("LEGEND") == "1":
+			m.toggle_legend()
+		elif OS.get_environment("PANEL") != "0":
 			m.show_panel(strike[0])     # Destiny's LAUNCH panel
 		m._redraw()
-	for i in 20:
+	for i in 50:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	var sz := get_viewport().get_visible_rect().size

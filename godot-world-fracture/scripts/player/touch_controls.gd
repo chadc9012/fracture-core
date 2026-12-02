@@ -432,6 +432,21 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	elif k and k.pressed and not k.echo and k.keycode in [KEY_I, KEY_TAB] and is_visible_in_tree() and not scripted:
 		open_character()
 		get_viewport().set_input_as_handled()
+	elif k and k.pressed and not k.echo and k.keycode == KEY_M and is_visible_in_tree() and not scripted:
+		open_map()
+		get_viewport().set_input_as_handled()
+
+## M: the map over the view (GTA's pause map; owner, Dec 1 "make it work like destiny and GTA"): the view's own open_map
+## when it has one, else nav/map_overlay.gd for where the view is
+func open_map() -> void:
+	fire = false
+	_capture(false)
+	var host := get_parent()
+	if host and host.has_method("open_map"):
+		host.open_map()
+	else:
+		var MapOverlay = load("res://scripts/nav/map_overlay.gd")
+		MapOverlay.open(get_tree(), String(MapOverlay.map_for(host)))
 
 ## crosshair, the weapon's name and its magazine
 func _hud() -> void:

@@ -31,6 +31,8 @@ var marks: Array = []
 ## circles drawn on the dial: { p: Vector2 (world x, z), r: metres, color } — Fracture Royale's closing circle
 var rings: Array = []
 var area := ""                             # the line under the dial when there is no region
+var opens_map := true                     # a tap opens the map (false: a tap zooms, as before)
+var _down_ms := -1
 var route_local := PackedVector2Array()    # the road route to the waypoint, in the region's local x / z
 var _route_key := ""
 var _route_t := 0.0
@@ -76,10 +78,21 @@ func _ready() -> void:
 	_dial.size = Vector2(DIAM, DIAM)
 	_dial.mouse_filter = Control.MOUSE_FILTER_STOP
 	_dial.draw.connect(_draw_dial)
+	# a tap opens the full map over the view (GTA's minimap → its pause map; nav/map_overlay.gd); a long press zooms the
+	# dial through its ranges, as a tap used to (owner, Dec 1: "make it work like destiny and GTA")
 	_dial.gui_input.connect(func(ev: InputEvent):
-		if (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT) or (ev is InputEventScreenTouch and ev.pressed):
-			range_i = (range_i + 1) % ranges.size()
-			accept_event())
+		var press: bool = (ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and ev.device != InputEvent.DEVICE_ID_EMULATION) or ev is InputEventScreenTouch
+		if not press:
+			return
+		if ev.pressed:
+			_down_ms = Time.get_ticks_msec()
+		elif _down_ms >= 0:
+			if Time.get_ticks_msec() - _down_ms >= 400 or not opens_map:
+				range_i = (range_i + 1) % ranges.size()
+			else:
+				open_map()
+			_down_ms = -1
+		accept_event())
 	add_child(_dial)
 	_label = Label.new()
 	_label.position = Vector2(-40, DIAM + 2.0)
@@ -108,6 +121,16 @@ void fragment() {
 	_mat.shader = sh
 	_ground.material = _mat
 	refresh_map()
+
+## the full map over the view, for where this dial is
+func open_map() -> void:
+	var MapOverlay = load("res://scripts/nav/map_overlay.gd")
+	var id := String(region.map_id) if region and is_instance_valid(region) and String(region.map_id) != "" else String(MapOverlay.map_for(get_parent()))
+	var host := get_parent()
+	if host and host.has_method("open_map"):
+		host.open_map()      # the view's own (it hides its HUD while the map is up)
+	else:
+		MapOverlay.open(get_tree(), id)
 
 ## call after the region changed what it shows (a new map, open sea)
 func refresh_map() -> void:
