@@ -234,3 +234,4 @@ A row you cannot finish (blocked on the owner, a device check, credits) gets **B
 | Phase 2: Godot on-foot operator in the street slices (stick, look-drag, jump, sprint, chase camera, kerbs, obstacle slide) | see git log "Godot: on foot" (Nov 2); grapple waits for the weapons pass |
 | Killbox: Kaiju Complex, Fracture Floor, Killbox Prime arenas + map rotation (web build, owner asked in session) | 81bebbc, d2729c1, 1bf20ec, this push |
 | Phase 1: melee items as Fracture Blade skins/stats (web build) | see git log "Melee slot" (Nov 2) |
+| Nexus Grand Prix scenery (owner's look review Nov 24: box buildings and cone trees beside the track): the Grand Prix venue builds with the Meshy Nexus buildings and leaf-card trees instead of primitives. DONE Nov 28 … | 2026-11-28 |
