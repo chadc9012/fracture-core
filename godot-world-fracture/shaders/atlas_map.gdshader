@@ -14,6 +14,9 @@ uniform float px_per_m = 1.0;                        // zoom: contours fade out 
 uniform float tex_px = 1536.0;
 uniform int i_deep; uniform int i_sea; uniform int i_shallow; uniform int i_lake; uniform int i_river; uniform int i_reef;
 uniform int i_snow; uniform int i_ice; uniform int i_lava; uniform int i_magma;
+uniform int i_forest; uniform int i_dense; uniform int i_marsh; uniform int i_meadow; uniform int i_grass; uniform int i_scrub;
+uniform int i_desert; uniform int i_dunes; uniform int i_sandstone; uniform int i_wash; uniform int i_rock; uniform int i_cliff; uniform int i_basalt;
+uniform int i_dirt; uniform int i_crop; uniform int i_beach; uniform int i_urban; uniform int i_paved; uniform int i_town;
 
 float hash2(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 float vnoise(vec2 p) {
@@ -62,6 +65,36 @@ void fragment() {
 		float up = clamp((h - hrange.x) / max(0.001, hrange.y - hrange.x), 0.0, 1.0);
 		c = mix(c, c * 1.18 + vec3(0.03, 0.03, 0.025), up * 0.5);
 		c += vec3(0.02) * (hash2(floor(w * 1.3)) - 0.5);
+		// surface texture by cover (owner, Dec 3: "maps still need texture touch up"): broad mottling always, fine grain as you zoom in
+		float fine = smoothstep(0.3, 1.3, px_per_m);
+		float broad = vnoise(w * 0.035) - 0.5;
+		float mid = vnoise(w * 0.14) - 0.5;
+		float grain = hash2(floor(w * 2.2)) - 0.5;
+		if (cover == i_forest || cover == i_dense || cover == i_marsh) {
+			float crown = vnoise(w * 0.55);
+			float crown2 = vnoise(w * 1.3 + 17.0);
+			c *= 1.0 + (broad * 0.35 + (crown - 0.5) * 0.5 * fine + (crown2 - 0.5) * 0.3 * fine);
+			if (crown < 0.3) c *= mix(1.0, 0.78, fine);          // gaps between the crowns
+		} else if (cover == i_meadow || cover == i_grass || cover == i_scrub || cover == i_crop) {
+			float blades = vnoise(vec2(w.x * 0.9, w.y * 0.25));
+			c *= 1.0 + broad * 0.4 + mid * 0.25 + (blades - 0.5) * 0.22 * fine;
+			c += vec3(0.04, 0.035, 0.0) * grain * fine;
+		} else if (cover == i_desert || cover == i_dunes || cover == i_sandstone || cover == i_wash || cover == i_beach) {
+			float rip = sin(w.x * 0.45 + w.y * 0.28 + vnoise(w * 0.03) * 9.0);
+			c *= 1.0 + broad * 0.3 + rip * 0.05 * fine;
+			c += vec3(0.04, 0.03, 0.02) * grain * fine;
+		} else if (cover == i_rock || cover == i_cliff || cover == i_basalt || cover == i_dirt) {
+			float strata = vnoise(vec2(w.x * 0.05, w.y * 0.5));
+			c *= 1.0 + broad * 0.35 + (strata - 0.5) * 0.28 + mid * 0.3 * fine;
+			c *= 1.0 - 0.18 * step(0.82, hash2(floor(w * 0.9))) * fine;     // pits and fissures
+		} else if (cover == i_snow || cover == i_ice) {
+			c *= 1.0 + broad * 0.14 + mid * 0.08;
+			c += vec3(0.05, 0.06, 0.07) * step(0.93, hash2(floor(w * 3.0))) * fine;     // sparkle
+		} else if (cover == i_urban || cover == i_paved || cover == i_town) {
+			// a faint block grid and slab seams
+			vec2 gq = abs(fract(w / 24.0) - 0.5);
+			c *= 1.0 - 0.07 * smoothstep(0.46, 0.5, max(gq.x, gq.y)) * fine + grain * 0.05 * fine;
+		}
 		if (cover == i_lava || cover == i_magma) {
 			float v = 1.0 - abs(vnoise(w * 0.18) * 2.0 - 1.0);
 			c = mix(c * 0.6, vec3(1.0, 0.7, 0.25), smoothstep(0.78, 0.97, v));

@@ -27,7 +27,10 @@ static func material(data: Node) -> ShaderMaterial:
 		pal.append(Vector3(0.12, 0.3, 0.5))
 	mat.set_shader_parameter("pal", pal)
 	for pair in [["i_deep", "deep"], ["i_sea", "sea"], ["i_shallow", "shallow"], ["i_lake", "lake"], ["i_river", "river"], ["i_reef", "reef"],
-			["i_snow", "snow"], ["i_ice", "ice"], ["i_lava", "lava"], ["i_magma", "magma"]]:
+			["i_snow", "snow"], ["i_ice", "ice"], ["i_lava", "lava"], ["i_magma", "magma"], ["i_forest", "forest"], ["i_dense", "denseForest"],
+			["i_marsh", "marsh"], ["i_meadow", "meadow"], ["i_grass", "grass"], ["i_scrub", "scrub"], ["i_desert", "desert"], ["i_dunes", "dunes"],
+			["i_sandstone", "sandstone"], ["i_wash", "wash"], ["i_rock", "rock"], ["i_cliff", "cliff"], ["i_basalt", "basalt"], ["i_dirt", "dirt"],
+			["i_crop", "crop"], ["i_beach", "beach"], ["i_urban", "urban"], ["i_paved", "paved"], ["i_town", "town"]]:
 		mat.set_shader_parameter(pair[0], covers.find(pair[1]))
 	return mat
 
