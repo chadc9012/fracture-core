@@ -56,10 +56,35 @@ static func mark_found(dungeon_id: String, map_id: String, at_map: Vector2) -> b
 	var f: Dictionary = p.get("dungeons_found", {})
 	if f.has(dungeon_id):
 		return false
-	f[dungeon_id] = { "map": map_id, "x": at_map.x, "z": at_map.y }
+	f[dungeon_id] = { "map": map_id, "x": at_map.x, "z": at_map.y, "t": Time.get_unix_time_from_system() }
 	p["dungeons_found"] = f
 	Gear.profile_save(p)
 	return true
+
+# ---------------------------------------------------------------- the rift break
+## (owner, Dec 3: "add features from solo leveling anime as well" — a rift left alone too long breaks open): a found
+## dungeon not cleared for BREAK_S since it was found (or last cleared) spills its monsters round its way in, out in the
+## land, until you clear it (arrival_view.gd sets them loose; dungeon_view.gd `cleared()` on a full clear)
+const BREAK_S := 3 * 24 * 3600
+const BREAK_SQUAD := ["brute", "raider", "raider", "scout", "raider"]
+
+static func break_due(dungeon_id: String, now := -1.0, profile: Dictionary = {}) -> bool:
+	var f: Dictionary = found_all(profile)
+	if not f.has(dungeon_id) or not (f[dungeon_id] as Dictionary).has("t"):
+		return false
+	var since: float = maxf(float(f[dungeon_id].get("t", 0.0)), float(f[dungeon_id].get("cleared_t", 0.0)))
+	var t := now if now >= 0.0 else Time.get_unix_time_from_system()
+	return t - since > BREAK_S
+
+## a full clear: the rift is quiet again for BREAK_S
+static func cleared(dungeon_id: String) -> void:
+	var p := Gear.profile_load()
+	var f: Dictionary = p.get("dungeons_found", {})
+	if not f.has(dungeon_id):
+		return
+	f[dungeon_id]["cleared_t"] = Time.get_unix_time_from_system()
+	p["dungeons_found"] = f
+	Gear.profile_save(p)
 
 # ---------------------------------------------------------------- where
 

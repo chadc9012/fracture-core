@@ -6,6 +6,7 @@ extends Control
 ## at its foot. A full pressure gauge buries the causeway: the stage restarts.
 signal closed
 
+const Entrances := preload("res://scripts/dungeon/dungeon_entrances.gd")
 const Sets := preload("res://scripts/dungeon/dungeon_sets.gd")
 const Kit := preload("res://scripts/dungeon/dungeon_kit.gd")
 const Player := preload("res://scripts/player/operator_player.gd")
@@ -198,6 +199,34 @@ const GUARDIANS := {
 	"blackout-stacks": "Signal Breaker", "rootvault": "Thornbound Warden", "pressure-halls": "Tidelock Sentinel",
 	"cinder-forge": "Slagwright", "stormspire": "The Stormbound Herald",
 }
+## --- Solo Leveling's dungeon ideas (owner, Dec 3: "add features from solo leveling anime as well"), our own names:
+##  · every dungeon a rift RANK, E to S (`rank()`: the board, the entrance)
+##  · the CRIMSON RIFT: now and then (CRIMSON_CHANCE a run from the first stage) the dungeon seals behind you — no LEAVE
+##    until its boss falls, its world gone red, foes CRIMSON_LEVELS up, an extra boss drop
+##  · BINDING: a fallen guardian or boss can be bound (ENTER, BIND_TRIES tries at BIND_CHANCE each, within BIND_T) as a
+##    shade (profile `shades`, SHADES_KEPT kept); up to SHADES_MAX of them walk beside you on later runs, your team
+##  · the RIFT BREAK (dungeon_entrances.gd): a full clear quiets the rift for three days
+const RANKS := ["E", "D", "D", "C", "C", "B", "A", "S"]
+const CRIMSON_CHANCE := 0.15
+const CRIMSON_LEVELS := 3
+const BIND_T := 8.0
+const BIND_TRIES := 3
+const SHADES_MAX := 2
+const SHADES_KEPT := 6
+var crimson := false
+var force_crimson := -1        # tests: 1 always, 0 never, -1 the dice
+var bind_chance := 0.5
+var _bind := {}                # { name, type, t, tries }
+var shades: Array = []         # the bound walking with you this stage
+var _leave: Button
+
+static func rank(id: String) -> String:
+	return RANKS[clampi(ORDER.find(id), 0, RANKS.size() - 1)]
+
+static func shades_kept(profile: Dictionary = {}) -> Array:
+	var p := profile if not profile.is_empty() else Gear.profile_load()
+	return p.get("shades", [])
+
 ## the power a dungeon asks for (the later ones more; MASTER more again)
 static func rec_power(id: String, is_master := false) -> int:
 	return 100 + maxi(0, ORDER.find(id)) * 10 + (30 if is_master else 0)
@@ -303,7 +332,7 @@ func _picker() -> void:
 		var found: bool = (Gear.profile_load().get("dungeons_found", {}) as Dictionary).has(id)
 		var tr := triumphs(id)
 		var marks := " ".join(["FLAWLESS" if tr.get("flawless", false) else "", "SWIFT" if tr.get("swift", false) else "", "SECRETS" if tr.get("secrets", false) else ""].filter(func(x): return x != ""))
-		b.text = "%s%s  ·  %s  ·  POWER %d\n%s%s" % ["∏ " if found else "", String(d.name).to_upper(), ("FOUND · " if found else "") + String(d.region), rec_power(id),
+		b.text = "%s%s  ·  %s  ·  RANK %s · POWER %d\n%s%s" % ["∏ " if found else "", String(d.name).to_upper(), ("FOUND · " if found else "") + String(d.region), rank(id), rec_power(id),
 			String(d.blurb) if found else "Its way in is somewhere in %s — find it on foot." % String(d.region),
 			("\ncleared ×%d%s" % [clears, ("  ·  ★ " + marks) if marks != "" else ""]) if clears > 0 else ""]
 		if found:
@@ -351,6 +380,9 @@ func _start() -> void:
 	_from_start = stage == 0
 	run_t = 0.0
 	downs = 0
+	crimson = force_crimson == 1 or (force_crimson == -1 and _from_start and not autopilot and randf() < CRIMSON_CHANCE)
+	if crimson:
+		enemies.level += CRIMSON_LEVELS
 	enemies.hull_max = Enemies.HULL_MAX + Gear.hull_bonus(gear) + Progression.hull_bonus(profile)
 	enemies.hull = enemies.hull_max
 	OutfitLook.apply(operator.rig, Gear.outfit(str(gear.get("outfit", ""))))
@@ -359,6 +391,12 @@ func _start() -> void:
 	_intro()
 	if master:
 		controls.toast("MASTER · foes %d levels up · recommended power %d" % [MASTER_LEVELS, rec_power(dungeon_id, true)])
+	if crimson:
+		_crimson_world()
+		if _leave:
+			_leave.visible = false
+		controls.toast("CRIMSON RIFT · the way out has sealed behind you — its lord must fall")
+	_call_shades()
 
 static func dungeon(id: String) -> Dictionary:
 	return DUNGEONS[id] if DUNGEONS.has(id) else MORE.get(id, {})
@@ -421,6 +459,8 @@ func _build() -> void:
 	if _d().has("theme"):
 		Sets.retheme(set_d, String(_d().theme))
 	Sets.environment(world, set_d.env)
+	if crimson:
+		_crimson_world()
 	obstacles.assign(set_d.boxes)
 	gates.clear()
 	for g in set_d.get("gates", []):
@@ -1077,6 +1117,9 @@ func _step_squads(li: int) -> void:
 			m.position.z = clampf(m.position.z, r.position.y, r.end.y)
 	if guardian:
 		_refresh()      # its bar
+		if not guardian.target.alive() and not guardian.has_meta("bind_offered"):
+			guardian.set_meta("bind_offered", true)
+			_offer_bind(String(guardian.get_meta("guardian")), "brute")
 
 func _wake_squad(sq: Dictionary) -> void:
 	sq.woke = true
@@ -1313,7 +1356,17 @@ func _on_boss_killed(_id: String, _reward: Dictionary) -> void:
 		if not it2.is_empty():
 			Gear.save(gear)
 			controls.toast("MASTER LOOT · %s" % Gear.drop_text(it2))
+	if crimson:
+		var it3 := Gear.roll_drop(gear, "boss", 0.0, Gear.operator_power(gear, int(p.get("level", 1))) + 15.0, randi())
+		if not it3.is_empty():
+			Gear.save(gear)
+			controls.toast("CRIMSON LOOT · %s" % Gear.drop_text(it3))
+		if _leave:
+			_leave.visible = true
 	_learn()
+	_offer_bind(String(_st().title), "elite")
+	if stage + 1 >= _stages().size():
+		Entrances.cleared(dungeon_id)
 	p = Gear.profile_load()
 	var clears: Dictionary = p.get("dungeon_clears", {})
 	clears[dungeon_id] = int(clears.get(dungeon_id, 0)) + 1
@@ -1412,7 +1465,7 @@ func _finish_panel() -> void:
 	for st in _stages():
 		nex += int(st.nex)
 		xp += int(st.xp)
-	t.text = "%s CLEARED%s\n%d stages  ·  +%d Nex  +%d XP in all  ·  %d:%02d" % [_dname().to_upper(), "  ·  MASTER" if master else "", _stages().size(), nex, xp, int(run_t) / 60, int(run_t) % 60]
+	t.text = "%s CLEARED%s\n%d stages  ·  +%d Nex  +%d XP in all  ·  %d:%02d" % [_dname().to_upper(), ("  ·  MASTER" if master else "") + ("  ·  CRIMSON" if crimson else ""), _stages().size(), nex, xp, int(run_t) / 60, int(run_t) % 60]
 	v.add_child(t)
 	var tri := _label(15, Color(0.86, 0.9, 1.0))
 	tri.text = _award_triumphs()
@@ -1423,6 +1476,83 @@ func _finish_panel() -> void:
 	b.pressed.connect(func(): closed.emit())
 	v.add_child(b)
 	add_child(panel)
+
+## the red world of a crimson rift: its fog and light gone to blood (over whatever land's look the stage has)
+func _crimson_world() -> void:
+	for n in world.get_children():
+		if n is WorldEnvironment and (n as WorldEnvironment).environment:
+			var env: Environment = (n as WorldEnvironment).environment
+			env.fog_light_color = Color(0.55, 0.08, 0.06)
+			env.ambient_light_color = env.ambient_light_color.lerp(Color(0.9, 0.15, 0.1), 0.6)
+			if env.sky and env.sky.sky_material is ProceduralSkyMaterial:
+				var sm: ProceduralSkyMaterial = env.sky.sky_material
+				sm.sky_top_color = Color(0.25, 0.02, 0.03)
+				sm.sky_horizon_color = Color(0.7, 0.12, 0.08)
+		if n is DirectionalLight3D:
+			(n as DirectionalLight3D).light_color = Color(1.0, 0.45, 0.35)
+
+## a fallen guardian or boss can be bound as a shade: ENTER within BIND_T, BIND_TRIES tries
+func _offer_bind(name: String, type: String) -> void:
+	_bind = { "name": name, "type": type, "t": BIND_T, "tries": BIND_TRIES }
+	controls.toast("BIND · %s lies still — ENTER to bind its shade (%d tries)" % [name, BIND_TRIES])
+
+func _step_bind(dt: float) -> void:
+	if _bind.is_empty():
+		return
+	_bind.t = float(_bind.t) - dt
+	controls.prompt("BIND  %s  ·  %d" % [String(_bind.name).to_upper(), int(_bind.tries)])
+	if controls.take_enter():
+		try_bind()
+	if not _bind.is_empty() and float(_bind.t) <= 0.0:
+		controls.toast("The shade of %s fades" % String(_bind.name))
+		_bind = {}
+		controls.prompt("")
+
+## one try at the open binding: true when it took
+func try_bind() -> bool:
+	if _bind.is_empty():
+		return false
+	_bind.tries = int(_bind.tries) - 1
+	if randf() < bind_chance:
+		var p := Gear.profile_load()
+		var sh: Array = p.get("shades", [])
+		sh.push_front({ "name": String(_bind.name), "type": String(_bind.type), "from": dungeon_id })
+		while sh.size() > SHADES_KEPT:
+			sh.pop_back()
+		p["shades"] = sh
+		Gear.profile_save(p)
+		controls.toast("BOUND · the shade of %s is yours" % String(_bind.name))
+		_bind = {}
+		controls.prompt("")
+		return true
+	if int(_bind.tries) <= 0:
+		controls.toast("The shade of %s slips away" % String(_bind.name))
+		_bind = {}
+		controls.prompt("")
+	else:
+		controls.toast("It resists · %d tries left" % int(_bind.tries))
+	return false
+
+## your bound shades (the first SHADES_MAX) rise beside you: your team, following you, a shadow on their plating; not on
+## a course (they'd walk off its tops)
+func _call_shades() -> void:
+	shades = []
+	if String(_st().kind) == "traverse":
+		return
+	var kept := shades_kept()
+	for k in mini(SHADES_MAX, kept.size()):
+		var sd: Dictionary = kept[k]
+		var at: Vector3 = operator.position + Vector3(cos(k * 2.4 + 0.6), 0, sin(k * 2.4 + 0.6)) * 2.5
+		var e = enemies.spawn(String(sd.get("type", "raider")), at, [], 1)
+		if e == null:
+			continue
+		e.set_meta("squad", true)
+		e.set_meta("shade", String(sd.get("name", "Shade")))
+		e.state = Enemies.State.ENGAGE
+		enemies._tint(e, Color(0.32, 0.18, 0.62))
+		shades.append(e)
+	if not shades.is_empty():
+		controls.toast("Your shades rise · %s" % ", ".join(shades.map(func(e): return String(e.get_meta("shade")))))
 
 ## FLAWLESS / SWIFT / SECRETS for this run (a run from the first stage only), each paying TRIUMPH_NEX the first time;
 ## the panel's lines
@@ -1468,6 +1598,7 @@ func _advance() -> void:
 	_title.text = "%s  ·  %s" % [_dname().to_upper(), String(_st().name).to_upper()]
 	_refresh()
 	_intro()
+	_call_shades()
 
 func _fail() -> void:
 	failed = true
@@ -1532,6 +1663,7 @@ func _hud() -> void:
 	_seal_label = _label(15, Color(0.45, 0.9, 1.0))
 	top.add_child(_seal_label)
 	var leave := Button.new()
+	_leave = leave
 	leave.text = "LEAVE"
 	leave.position = Vector2(250, 8)
 	leave.pressed.connect(func(): closed.emit())
@@ -1618,6 +1750,7 @@ func _process(dt: float) -> void:
 	controls.weapon_name.text = g.display_name()
 	controls.ammo.text = ("RELOADING" if g.reloading > 0.0 else g.ammo_text())
 	_step_stage(dt)
+	_step_bind(dt)
 	_gauge.size.x = 300.0 * pressure / 100.0
 	_gauge.color = Color(1.0, 0.62, 0.25).lerp(Color(1.0, 0.25, 0.15), pressure / 100.0)
 	var hz := _gauge_name()

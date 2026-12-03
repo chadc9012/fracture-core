@@ -142,6 +142,7 @@ func _ready() -> void:
 	enemies.hull = enemies.hull_max
 	enemies.level = Progression.level_for(int(Gear.profile_load().get("xp", 0)))
 	enemies.operator_down.connect(func(): _respawn_t = 5.0)
+	_rift_break()
 	world_id = id
 	scenarios = preload("res://scripts/mission/scenario_runner.gd").new()
 	add_child(scenarios)
@@ -271,24 +272,45 @@ func _step_gate(dt: float) -> bool:
 	var name := String(DungeonView.dungeon(String(gate.id)).get("name", "Dungeon"))
 	var at: Vector3 = gate.at
 	var d := Vector2(operator.position.x - at.x, operator.position.z - at.z).length()
+	if gate.get("breaking", false) and d < 45.0 and not gate.get("break_told", false):
+		gate.break_told = true
+		controls.toast("RIFT BREAK · %s has spilled its monsters — clear the dungeon to seal it" % name)
 	if d < Entrances.FIND_R and not gate.get("shown", false):
 		if Entrances.mark_found(String(gate.id), map_id, gate.at_map):
 			controls.toast("DUNGEON DISCOVERED · %s" % name)
 		gate.shown = true
-		Entrances.show_marker(gate, name)
+		Entrances.show_marker(gate, ("RIFT BREAK · " if gate.get("breaking", false) else "") + name)
 	elif not gate.get("shown", false) and Entrances.is_found(String(gate.id), profile):
 		gate.shown = true
-		Entrances.show_marker(gate, name)
+		Entrances.show_marker(gate, ("RIFT BREAK · " if gate.get("breaking", false) else "") + name)
 	var near := d < Entrances.ENTER_R and absf(operator.position.y - at.y) < 3.5
 	if near != _gate_prompt:
 		_gate_prompt = near
-		controls.prompt(("ENTER  %s  ·  POWER %d" % [name.to_upper(), DungeonView.rec_power(String(gate.id))]) if near else "")
+		controls.prompt(("ENTER  %s  ·  RANK %s · POWER %d" % [name.to_upper(), DungeonView.rank(String(gate.id)), DungeonView.rec_power(String(gate.id))]) if near else "")
 	if near and controls.take_enter():
 		_gate_prompt = false
 		controls.prompt("")
 		enter_dungeon()
 		return true
 	return false
+
+## the RIFT BREAK (dungeon_entrances.gd `break_due`): a found dungeon left uncleared too long has spilled its monsters
+## round its way in — a squad at the gateway, its seal burning red, until the dungeon is cleared
+var breakers: Array = []
+func _rift_break() -> void:
+	if gate.is_empty() or not Entrances.break_due(String(gate.id)):
+		return
+	var n: Node3D = gate.node
+	for k in Entrances.BREAK_SQUAD.size():
+		var a := TAU * k / Entrances.BREAK_SQUAD.size()
+		var at: Vector3 = n.transform * Vector3(cos(a) * 9.0, 0, 9.0 + sin(a) * 6.0)
+		at.y = region.ground(at.x, at.z)
+		var e = enemies.spawn(String(Entrances.BREAK_SQUAD[k]), at, [at, gate.at], 0)
+		if e:
+			e.set_meta("rift_break", true)
+			breakers.append(e)
+	(gate.ring as MeshInstance3D).material_override = preload("res://scripts/dungeon/dungeon_kit.gd").glyph(Color(1.0, 0.15, 0.1), 4.0)
+	gate.breaking = true
 
 ## into the land's dungeon from its way in: this view sleeps under it (its 3D not drawn) and you walk back out of the
 ## doorway when it closes

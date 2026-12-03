@@ -40,9 +40,9 @@ var input := {}
 var _t := 0.0
 var _cam_at := Vector3.ZERO
 
-## Meshy clips (tools/meshy_prep_rig.py names): dribble (in place), shoot (the jump shot, also the dunk's leap), block
+## Meshy clips (tools/meshy_prep_rig.py names): dribble (in place), dribble_run (made in place), shoot (the jump shot), dunk (made in place), block
 ## (a hop with the arms up), cheer (both hands up) — the first three are played once, over the loops
-const ONE_SHOTS := ["shoot", "block", "cheer"]
+const ONE_SHOTS := ["shoot", "dunk", "block", "cheer"]
 var _shot_seen = null      # the shot whose clip has been played (by identity: the game mutates it in flight)
 var _score_seen := [0, 0]
 
@@ -304,27 +304,28 @@ func _sync(dt: float) -> void:
 		var move := ""
 		if not game.shot.is_empty() and int(game.shot.shooter) == k and not is_same(game.shot, _shot_seen):
 			_shot_seen = game.shot
-			move = "shoot"
+			move = "dunk" if bool(game.shot.get("dunk", false)) and ap and ap.has_animation("dunk") else "shoot"
 		elif float(p.jump_v) > 3.0 and game.team_of(k) != game.offense and float(b[3]) <= 0.0:
 			move = "block"
 		elif _cheer_team >= 0 and game.team_of(k) == _cheer_team and float(b[3]) <= 0.0 and _cheer_t > 0.0 and String(b[2]) != "cheer":
 			move = "cheer"
 		if ap and move != "" and ap.has_animation(move):
 			ap.play(move, 0.1)
-			ap.speed_scale = 1.6 if move == "shoot" else 1.2
+			ap.speed_scale = 1.6 if move in ["shoot", "dunk"] else 1.2
 			b[2] = move
 			b[3] = ap.get_animation(move).length / ap.speed_scale
 			continue
 		if float(b[3]) > 0.0:
 			continue
 		var clip := "run" if sp > 3.2 else ("walk" if sp > 0.4 else "idle")
-		if game.holder() == k and sp < 2.0:
-			clip = "dribble"
+		if game.holder() == k:
+			# the ball handler dribbles: on the spot slow, the running dribble at speed (else the plain run)
+			clip = "dribble" if sp < 2.0 else ("dribble_run" if ap and ap.has_animation("dribble_run") else clip)
 		if ap and clip != String(b[2]) and ap.has_animation(clip):
 			ap.play(clip, 0.15)
 			b[2] = clip
 		if ap:
-			ap.speed_scale = clampf(sp / (4.5 if clip == "run" else 1.4), 0.6, 1.5) if clip in ["run", "walk"] else 1.0
+			ap.speed_scale = clampf(sp / (4.5 if clip in ["run", "dribble_run"] else 1.4), 0.6, 1.5) if clip in ["run", "walk", "dribble_run"] else 1.0
 	# the ball: dribbled at the holder's side, held high while the meter runs, else where the game has it
 	var h := game.holder()
 	if h >= 0:

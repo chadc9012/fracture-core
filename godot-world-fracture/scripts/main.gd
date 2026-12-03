@@ -978,6 +978,8 @@ func _notification(what: int) -> void:
 			street.close_sports()
 		elif street and street.casino_overlay:
 			street.close_casino()
+		elif street and street.condo_overlay:
+			street.close_condos()
 		elif street and street.mall_overlay and street.mall_overlay.shop_overlay:
 			street.mall_overlay.close_shop()
 		elif street and street.mall_overlay:
@@ -1293,6 +1295,13 @@ func _shoot(path: String, opts: Array) -> void:
 			var cv := String(o).split(":")
 			if cv.size() > 1:
 				street.casino_overlay.show_view(int(cv[1]))
+		# condos:<nexus|neon>[:view]  the condo tower off that city's avenue (condo_view.gd): 0-1 the lobby, then the units
+		if String(o).begins_with("condos"):
+			var cd := String(o).split(":")
+			_open_street(true, cd[1] if cd.size() > 1 else "nexus", false)
+			street.open_condos()
+			if cd.size() > 2:
+				street.condo_overlay.show_view(int(cd[2]))
 		# sports[:view]  the sports district: 0-2 Pulse Arena, 3-4 Sunset Courts, 5-7 Iron Pulse gym
 		if String(o).begins_with("sports"):
 			_open_street(false, "nexus", false)

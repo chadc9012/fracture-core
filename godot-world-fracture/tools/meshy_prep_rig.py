@@ -23,12 +23,52 @@ for img in bpy.data.images:
 
 NAMES = {"walking": "walk", "running": "run", "combat_stance": "combat", "idle": "idle",
          # the 3v3 players' basketball clips (Meshy Text to Motion, Motion Swift; presets for the cheer and the block hop)
-         "dribble_idle": "dribble", "jumpshot": "shoot", "cheer_with_both_hands_up": "cheer", "hop_with_arms_raised": "block"}
+         "dribble_idle": "dribble", "jumpshot": "shoot", "cheer_with_both_hands_up": "cheer", "hop_with_arms_raised": "block",
+         "dribble_run": "dribble_run", "dunk": "dunk"}
+## clips made in place: Meshy's Motion Swift carries a running clip (and the dunk) across the floor whatever the prompt
+## says, so the hips' straight-line travel over the clip is taken out — the bounce and the sway stay, the game moves the
+## body itself. A channel is only touched when it ends well away from where it started (a jump comes back down).
+IN_PLACE = {"dribble_run", "dunk"}
+
+
+def _fcurves(action):
+    if hasattr(action, "fcurves") and len(action.fcurves):
+        return list(action.fcurves)
+    out = []
+    for layer in getattr(action, "layers", []):
+        for strip in layer.strips:
+            for bag in getattr(strip, "channelbags", []):
+                out.extend(bag.fcurves)
+    return out
+
+
+def make_in_place(action):
+    for fc in _fcurves(action):
+        if "Hips" not in fc.data_path or not fc.data_path.endswith("location"):
+            continue
+        keys = fc.keyframe_points
+        if len(keys) < 2:
+            continue
+        f0, f1 = keys[0].co[0], keys[-1].co[0]
+        v0, v1 = keys[0].co[1], keys[-1].co[1]
+        drift = v1 - v0
+        if abs(drift) < 0.05 * max(1.0, abs(v0)) and abs(drift) < 5.0:
+            continue
+        for k in keys:
+            t = (k.co[0] - f0) / max(1e-6, f1 - f0)
+            off = drift * t
+            k.co[1] -= off
+            k.handle_left[1] -= off
+            k.handle_right[1] -= off
+        fc.update()
 for a in list(bpy.data.actions):
     k = a.name.lower().split("|")[-1]
     if k in NAMES:
         a.name = NAMES[k]
         a.use_fake_user = True
+for a in bpy.data.actions:
+    if a.name in IN_PLACE:
+        make_in_place(a)
 if not bpy.data.actions.get("idle"):
     seed = bpy.data.actions.get("combat") or bpy.data.actions.get("walk")
     if seed:
