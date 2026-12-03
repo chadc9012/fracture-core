@@ -507,6 +507,20 @@ func _in_sight(from: Vector3, to: Vector3) -> bool:
 ## the gun rides the right hand but points where the crosshair does. Hung off the hand bone at a fixed angle it followed
 ## the unarmed walk and run clips' arm swing, so it pointed at the sky, behind the back or hung upside down (owner's phone
 ## test, Nov 9: "my gun was upside down"); now the barrel aims at the crosshair's point from wherever the hand is
+## past this (cos ~55°) between the chest and the crosshair the gun stays along the chest
+const READY_DOT := 0.57
+
+## the way the body's chest faces, flat (the rig's +Z: operator_player.gd sets rig.rotation.y = heading), or zero
+func _body_forward() -> Vector3:
+	if not player:
+		return Vector3.ZERO
+	var rig: Variant = player.get("rig")
+	if not (rig is Node3D) or not is_instance_valid(rig):
+		return Vector3.ZERO
+	var f: Vector3 = (rig as Node3D).global_transform.basis.z
+	f.y = 0.0
+	return f.normalized() if f.length() > 0.01 else Vector3.ZERO
+
 func _point_gun(cam: Camera3D) -> void:
 	if not _held or not _hand or holstered or not cam or not is_instance_valid(cam):
 		return
@@ -525,6 +539,18 @@ func _point_gun(cam: Camera3D) -> void:
 		# run, Nov 24); this close the barrel just follows the camera
 		dir = -cam.global_transform.basis.z
 	dir = dir.normalized()
+	# the barrel goes where the BODY faces unless the body faces the shot (owner, Dec 3: the weapons "still show up
+	# backwards while shooting and holding them"): only in a fight or down the sights does the body square up to the
+	# camera (operator_player.gd); walking toward the camera, sideways or sprinting it faces where it goes, and a gun still
+	# aimed at the crosshair pointed back through the chest. Off the aim, or past a wide angle from the chest (the body
+	# still turning to the shot), it is carried at the low ready along the body's own heading.
+	var fwd := _body_forward()
+	if fwd != Vector3.ZERO:
+		var flat := Vector3(dir.x, 0.0, dir.z)
+		var ch: Variant = player.get("combat_hold") if player else null
+		var aimed: bool = (ch != null and float(ch) > 0.0) or (player != null and player.get("sights") == true)
+		if not aimed or flat.length() < 0.05 or flat.normalized().dot(fwd) < READY_DOT:
+			dir = (fwd + Vector3(0, -0.32 if not aimed else 0.0, 0)).normalized()
 	if absf(dir.y) > 0.98:
 		return
 	var b := Basis.looking_at(dir, Vector3.UP)
@@ -1475,29 +1501,18 @@ static func _model_box(m: Node3D) -> AABB:
 		first = false
 	return box
 
-## weapon attachments by frame (asset catalog §5): a red-dot optic on the rifles, SMG and LMG, a laser module under the
-## barrel of the rifle, SMG and sidearm (its beam shows while the gun is in the fight), a suppressor on the sidearm
-const OPTIC := ["AUTO", "LMG", "SMG", "MARKSMAN"]
+## the laser's beam under the barrel of the rifle, SMG and sidearm (it shows while the gun is in the fight)
 const LASER := ["AUTO", "SMG", "SIDEARM", "PISTOL"]
 func _attach(m: Node3D, f: String) -> void:
+	# the Meshy guns carry their own sights, rails and muzzles: the grey boxes that used to be bolted on (a red-dot block,
+	# a laser module, a pistol "suppressor" that landed on the grip end) read as toy parts floating off a real gun (owner,
+	# Dec 3: "the weapons in players hands need to look real"). Only the laser's beam stays, from under the barrel's front.
 	var b := _model_box(m)
 	if b.size.z < 0.1:
 		return
-	var dark := StandardMaterial3D.new()
-	dark.albedo_color = Color(0.07, 0.07, 0.08)
-	dark.metallic = 0.6
-	dark.roughness = 0.45
-	if f in OPTIC:
-		var zo := b.get_center().z - b.size.z * 0.12
-		_part(m, Vector3(0.04, 0.045, 0.09), Vector3(0, b.end.y + 0.022, zo), dark)
-		var lens := StandardMaterial3D.new()
-		lens.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		lens.albedo_color = Color(1.0, 0.15, 0.1)
-		_part(m, Vector3(0.012, 0.012, 0.004), Vector3(0, b.end.y + 0.03, zo - 0.046), lens)
 	if f in LASER:
 		var z_front := b.position.z + b.size.z * 0.22     # the front: the models point their barrel down -Z
 		var y_low := b.position.y + b.size.y * 0.32
-		_part(m, Vector3(0.028, 0.028, 0.07), Vector3(0, y_low, z_front), dark)
 		var beam := MeshInstance3D.new()
 		var bm := BoxMesh.new()
 		bm.size = Vector3(0.006, 0.006, 1.0)
@@ -1508,7 +1523,7 @@ func _attach(m: Node3D, f: String) -> void:
 		lmat.albedo_color = Color(1.0, 0.1, 0.1, 0.45)
 		beam.material_override = lmat
 		beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		# a pivot at the module's front: scaling its z stretches the beam forward along the barrel
+		# a pivot at the barrel's front: scaling its z stretches the beam forward along the barrel
 		var pivot := Node3D.new()
 		pivot.position = Vector3(0, y_low, z_front - 0.035)
 		m.add_child(pivot)
@@ -1516,28 +1531,6 @@ func _attach(m: Node3D, f: String) -> void:
 		pivot.add_child(beam)
 		pivot.visible = false
 		m.set_meta("laser", pivot)
-	if f == "SIDEARM":
-		var sup := MeshInstance3D.new()
-		var cm := CylinderMesh.new()
-		cm.top_radius = 0.019
-		cm.bottom_radius = 0.019
-		cm.height = 0.13
-		cm.radial_segments = 10
-		sup.mesh = cm
-		sup.material_override = dark
-		sup.rotation.x = PI * 0.5
-		sup.position = Vector3(0, b.end.y - b.size.y * 0.22, b.end.z + 0.06)
-		m.add_child(sup)
-
-func _part(m: Node3D, size: Vector3, at: Vector3, mat: Material) -> void:
-	var mi := MeshInstance3D.new()
-	var bx := BoxMesh.new()
-	bx.size = size
-	mi.mesh = bx
-	mi.material_override = mat
-	mi.position = at
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	m.add_child(mi)
 
 ## the spent magazine out of the gun as a reload starts (asset catalog §5): it drops, bounces once and lies a few
 ## seconds; the fusion rifle's is a glowing cell, the shotgun has none. At most MAGS_MAX on the ground.

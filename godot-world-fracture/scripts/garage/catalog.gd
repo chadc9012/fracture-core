@@ -100,6 +100,34 @@ static func street_models() -> Array[String]:
 			out.append(String(v.model))
 	return out
 
+## what drives and parks on the street, weighted like a real city's (owner, Dec 3: "have more regular cars driving
+## around instead of super cars"): mostly sedans, hatches, SUVs, pickups and vans, a bus or a box truck now and then, and
+## a tuner or a muscle car only once in a while. No racers, monster trucks, buggies or trikes in everyday traffic.
+const TRAFFIC_MIX := [
+	["res://models/fleet/luxury-sedan.glb", 5], ["res://models/fleet/volt-hatch.glb", 4],
+	["res://models/fleet/showroom/atlas-overland.glb", 3], ["res://models/fleet/showroom/bastion-g7.glb", 2],
+	["res://models/fleet/security-suv.glb", 2], ["res://models/fleet/offroad-truck.glb", 3],
+	["res://models/fleet/showroom/service-van.glb", 3], ["res://models/fleet/showroom/cargo-hauler.glb", 1],
+	["res://models/fleet/showroom/metro-bus.glb", 1], ["res://models/fleet/showroom/medical-response.glb", 1],
+	["res://models/fleet/tuner.glb", 1], ["res://models/fleet/muscle-car-lod.glb", 1],
+]
+
+## TRAFFIC_MIX as a flat list, each path as many times as its weight, spread out so the same car isn't parked in a row
+static func street_mix() -> Array[String]:
+	var out: Array[String] = []
+	var left := {}
+	for e in TRAFFIC_MIX:
+		left[e[0]] = int(e[1])
+	var more := true
+	while more:
+		more = false
+		for e in TRAFFIC_MIX:
+			if int(left[e[0]]) > 0:
+				out.append(String(e[0]))
+				left[e[0]] = int(left[e[0]]) - 1
+				more = true
+	return out
+
 ## the street's lighter cut of a model (models/fleet/street/: the same 4K textures, ~30 % of the triangles) for traffic
 ## and parked cars, so a block of board cars stays a phone-sized scene; the showroom and the garage keep the full model
 static func street_cut(path: String) -> String:

@@ -36,7 +36,12 @@ var _shift_boost := 0.0
 var _shift_down := false
 var _outrun_place := 0
 const RIVAL_FILES := ["kaiju-gt.glb", "nightfall-gt.glb", "phantom-fastback.glb", "volt-hatch.glb"]   # the underground tuners (Nov 28)
-const POLICE_FILE := "security-suv.glb"
+## the police car: the Nexus PD interceptor (a Meshy cruiser, its light bar modelled on the roof) — it was the armoured
+## security SUV with two glowing boxes floating over it (owner, Dec 3: "police vehicles … need touch up")
+const POLICE_FILE := "showroom/nexus-interceptor.glb"
+## the interceptor's light bar: roof height and its two halves across the car
+const BAR_Y := 1.6
+const BAR_X := 0.3
 const PARKED := AABB(Vector3(0, -1000, 0), Vector3(0.1, 0.1, 0.1))
 const MEET_R := 7.0
 const GATE_EVERY := 300.0
@@ -561,6 +566,49 @@ func _car_node(file: String) -> Node3D:
 	slice.world.add_child(node)
 	return node
 
+## one half of the light bar flashing: a soft glow sitting on the bar's lens (a camera-facing sprite, no box) and the
+## coloured light it throws on the street and the cars around, the way a real cruiser lights up a block at night
+func _beacon(node: Node3D, c: Color, x: float) -> Node3D:
+	var b := Node3D.new()
+	b.name = "Beacon"
+	b.position = Vector3(x, BAR_Y, 0.15)
+	var spr := MeshInstance3D.new()
+	var q := QuadMesh.new()
+	q.size = Vector2(0.55, 0.32)
+	spr.mesh = q
+	var m := _glow(Color(c.r * 2.2, c.g * 2.2, c.b * 2.2), 0.85)
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	m.albedo_texture = _soft_dot()
+	spr.material_override = m
+	spr.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	b.add_child(spr)
+	var l := OmniLight3D.new()
+	l.light_color = c
+	l.light_energy = 3.0
+	l.omni_range = 9.0
+	l.shadow_enabled = false
+	l.position = Vector3(0, 0.25, 0)
+	b.add_child(l)
+	node.add_child(b)
+	return b
+
+static var _dot: Texture2D
+## a round soft spot: the glow's falloff (a gradient, made once)
+static func _soft_dot() -> Texture2D:
+	if not _dot:
+		var g := Gradient.new()
+		g.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.35), Color(1, 1, 1, 0)])
+		g.offsets = PackedFloat32Array([0.0, 0.35, 1.0])
+		var t := GradientTexture2D.new()
+		t.gradient = g
+		t.fill = GradientTexture2D.FILL_RADIAL
+		t.fill_from = Vector2(0.5, 0.5)
+		t.fill_to = Vector2(1.0, 0.5)
+		t.width = 64
+		t.height = 64
+		_dot = t
+	return _dot
+
 func _new_car(node: Node3D, perf: Dictionary) -> RefCounted:
 	var sc := StreetCar.new(node, "", perf)
 	sc.bounds = slice.operator.bounds
@@ -992,15 +1040,7 @@ func spawn_unit(target: Vector3, dir_z: float, ahead := false) -> Dictionary:
 	var node := _car_node(POLICE_FILE)
 	var bars: Array = []
 	for k in 2:
-		var bar := MeshInstance3D.new()
-		var bm := BoxMesh.new()
-		bm.size = Vector3(0.55, 0.16, 0.3)
-		bar.mesh = bm
-		bar.position = Vector3(-0.32 + 0.64 * k, 2.05, 0.2)
-		bar.material_override = _glow(Color(1.0, 0.1, 0.1) if k == 0 else Color(0.15, 0.35, 1.0))
-		bar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		node.add_child(bar)
-		bars.append(bar)
+		bars.append(_beacon(node, Color(1.0, 0.08, 0.06) if k == 0 else Color(0.12, 0.35, 1.0), (-1.0 if k == 0 else 1.0) * BAR_X))
 	var lvl := maxi(1, heat.level)
 	var sc := _new_car(node, { "max_speed": 27.0 + 2.5 * lvl, "acceleration": 9.0 + lvl, "steering": 1.25, "braking": 18.0 })
 	var at := Vector3(3.0 * (-1.0 if _rng.randf() < 0.5 else 1.0), 0, z)
@@ -1059,7 +1099,7 @@ func _step_police(dt: float, car: RefCounted) -> void:
 			var f := Vector3(0, 0, signf(target.z - p.z) if target.z != p.z else 1.0)
 			_place(sc, Transform3D(Basis.looking_at(f, Vector3.UP), Vector3(clampf(p.x, -4.0, 4.0), 0, p.z)))
 		for k in 2:
-			(u.bars[k] as MeshInstance3D).visible = on == (k == 0)
+			(u.bars[k] as Node3D).visible = on == (k == 0)
 	# the siren: louder the nearer the nearest unit
 	if nearest < 220.0:
 		Sound.loop("siren", "siren", -6.0 - nearest / 22.0, 1.0)
@@ -1102,9 +1142,12 @@ func roadblock(z: float) -> void:
 	for cx: float in [x0 + 2.3, x1 - 2.3]:
 		var suv: Node3D = (load(FLEET + POLICE_FILE) as PackedScene).instantiate() if ResourceLoader.exists(FLEET + POLICE_FILE) else Node3D.new()
 		StaticBatch.compact(suv)
+		ContactShadow.car(suv)
 		suv.position = Vector3(cx, 0, 0)
 		suv.rotation.y = PI * 0.5
 		root.add_child(suv)
+		# parked across the road with the bar lit, red on one, blue on the other
+		_beacon(suv, Color(1.0, 0.08, 0.06) if cx < 0.0 else Color(0.12, 0.35, 1.0), 0.0)
 	var stripe := MeshInstance3D.new()
 	var bm := BoxMesh.new()
 	bm.size = Vector3(absf(x1 - x0) - 9.0, 1.0, 0.5)

@@ -1,4 +1,5 @@
 extends Node3D
+const ContactShadow := preload("res://scripts/vfx/contact_shadow.gd")
 const Progression := preload("res://scripts/progress/progression.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
 const Feats := preload("res://scripts/progress/feats.gd")
@@ -335,6 +336,8 @@ func _drone_body(e: Enemy) -> void:
 		m.rotation.y = DRONE_YAW
 		m.position = Basis(Vector3.UP, DRONE_YAW) * (-box.get_center() * k)
 		n.add_child(m)
+		_drone_lights(n, box.size * k)
+		n.name = "DroneBody"
 		e.hover = float(e.def.fly)
 		return
 	# fallback while the model is missing: the old primitive drone
@@ -369,6 +372,107 @@ func _drone_body(e: Enemy) -> void:
 		pod.material_override = body
 		n.add_child(pod)
 	e.hover = float(e.def.fly)
+
+## the drone's lights (owner, Dec 3: "drones need touch up"): a red and a green nav light at its arm tips and a white
+## strobe on top that blink like a real aircraft's, the camera eye's cyan glow and the searchlight it sweeps the ground
+## with — sprites and lights on the Meshy body, nothing built over it. `size`: the scaled model's box (x across, z long).
+func _drone_lights(n: Node3D, size: Vector3) -> void:
+	var half_x := size.x * 0.5
+	var half_z := size.z * 0.5
+	var lights := Node3D.new()
+	lights.name = "Lights"
+	n.add_child(lights)
+	for spec in [["NavRed", Color(1.0, 0.1, 0.06), Vector3(-half_x * 0.95, 0.02, 0.0)], ["NavGreen", Color(0.1, 1.0, 0.3), Vector3(half_x * 0.95, 0.02, 0.0)], ["Strobe", Color(1.0, 1.0, 1.0), Vector3(0, size.y * 0.5, -half_z * 0.3)]]:
+		var sp := _glow_sprite(spec[1], 0.16 if spec[0] != "Strobe" else 0.2)
+		sp.name = spec[0]
+		sp.position = spec[2]
+		lights.add_child(sp)
+	var eye := _glow_sprite(Color(0.2, 0.95, 1.0), 0.22)
+	eye.name = "Eye"
+	eye.position = Vector3(0, -size.y * 0.15, half_z * 0.95)
+	lights.add_child(eye)
+	var eye_l := OmniLight3D.new()
+	eye_l.light_color = Color(0.2, 0.95, 1.0)
+	eye_l.light_energy = 0.8
+	eye_l.omni_range = 2.5
+	eye_l.position = eye.position
+	lights.add_child(eye_l)
+	# the searchlight: down and ahead, a soft cone on the ground under it
+	var spot := SpotLight3D.new()
+	spot.name = "Search"
+	spot.light_color = Color(0.85, 0.95, 1.0)
+	spot.light_energy = 2.5
+	spot.spot_range = 12.0
+	spot.spot_angle = 18.0
+	spot.spot_attenuation = 0.6
+	spot.shadow_enabled = false
+	spot.position = eye.position
+	spot.rotation.x = -deg_to_rad(62.0)
+	lights.add_child(spot)
+
+static var _drone_dot: Texture2D
+func _glow_sprite(c: Color, size: float) -> MeshInstance3D:
+	if not _drone_dot:
+		var g := Gradient.new()
+		g.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.3), Color(1, 1, 1, 0)])
+		g.offsets = PackedFloat32Array([0.0, 0.3, 1.0])
+		var t := GradientTexture2D.new()
+		t.gradient = g
+		t.fill = GradientTexture2D.FILL_RADIAL
+		t.fill_from = Vector2(0.5, 0.5)
+		t.fill_to = Vector2(1.0, 0.5)
+		t.width = 48
+		t.height = 48
+		_drone_dot = t
+	var mi := MeshInstance3D.new()
+	var q := QuadMesh.new()
+	q.size = Vector2(size, size)
+	mi.mesh = q
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	m.albedo_color = Color(c.r * 2.0, c.g * 2.0, c.b * 2.0, 1.0)
+	m.albedo_texture = _drone_dot
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi
+
+## the drone in flight: it banks into where it goes (nose down speeding up, a roll into a sideways drift) and sways a
+## little round its hover, the nav lights blink and the strobe flashes, the searchlight sweeps
+func _drone_fly(e: Enemy, vel: Vector3, dt: float) -> void:
+	var n: Node3D = e.mover.get_node_or_null("DroneBody")
+	if not n:
+		return
+	var inv := e.mover.global_transform.basis.inverse() if e.mover.is_inside_tree() else Basis.IDENTITY
+	var lv: Vector3 = inv * vel
+	var pitch := clampf(lv.z * 0.09, -0.35, 0.35) + sin(e.hover * 1.3) * 0.04
+	var roll := clampf(-lv.x * 0.09, -0.35, 0.35) + sin(e.hover * 1.7 + 1.0) * 0.05
+	n.rotation.x = lerpf(n.rotation.x, pitch, minf(1.0, 5.0 * dt))
+	n.rotation.z = lerpf(n.rotation.z, roll, minf(1.0, 5.0 * dt))
+	# its shadow on the ground under it, fainter the higher it flies (the phone's sun shadows fade under cloud)
+	var shade: Node3D = e.mover.get_node_or_null("DroneShade")
+	if not shade:
+		var holder := Node3D.new()
+		holder.name = "DroneShade"
+		holder.top_level = true
+		e.mover.add_child(holder)
+		ContactShadow.pad(holder, Vector2(1.3, 1.3), 0.45)
+		shade = holder
+	var gp: Vector3 = e.mover.global_position
+	var gy: float = float(e.mover.ground_at.call(gp.x, gp.z)) if e.mover.get("ground_at") is Callable else 0.0
+	shade.global_position = Vector3(gp.x, gy, gp.z)
+	var lights := n.get_node_or_null("Lights")
+	if lights:
+		var t := e.hover
+		var nav_on := fmod(t, 1.2) < 0.9
+		(lights.get_node("NavRed") as Node3D).visible = nav_on
+		(lights.get_node("NavGreen") as Node3D).visible = nav_on
+		(lights.get_node("Strobe") as Node3D).visible = fmod(t, 1.0) < 0.07 or (fmod(t, 1.0) > 0.16 and fmod(t, 1.0) < 0.22)
+		var sp := lights.get_node_or_null("Search") as Node3D
+		if sp:
+			sp.rotation.y = sin(t * 0.7) * 0.45
 
 func step(dt: float) -> void:
 	since_hit += dt
@@ -644,6 +748,7 @@ func _step_enemy(e: Enemy, dt: float) -> void:
 		# the drone floats: no gravity, a gentle bob
 		m.position += Vector3(move.x, 0, -move.y) * 4.0 * dt
 		e.hover += dt
+		_drone_fly(e, Vector3(move.x, 0, -move.y) * 4.0, dt)
 		m.position.y = (m.ground_at.call(m.position.x, m.position.z) as float) + float(e.def.fly) + sin(e.hover * 2.0) * 0.25
 		var yaw := atan2(to_player.x, to_player.z)
 		m.rotation.y = lerp_angle(m.rotation.y, yaw, minf(1.0, 4.0 * dt))

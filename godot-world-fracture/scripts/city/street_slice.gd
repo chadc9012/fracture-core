@@ -1994,14 +1994,9 @@ func _lamp_fallback(at: Vector3, side: float) -> void:
 
 # --------------------------------------------------------------------------------------------- parked cars
 func _cars() -> void:
-	# the fleet's cars, then the showroom's everyday cars (catalog.gd SHOWROOM, Nov 12) between them
-	var files: Array = []
-	var everyday := Catalog.street_models()
-	var base := ["street-racer-lod.glb", "muscle-car-lod.glb", "security-suv.glb", "tuner.glb", "offroad-truck.glb"]
-	for k in maxi(base.size(), everyday.size()):
-		files.append(base[k % base.size()])
-		if k < everyday.size():
-			files.append(everyday[k])
+	# everyday cars, weighted like a real street (catalog.gd TRAFFIC_MIX; owner, Dec 3: "more regular cars … instead of
+	# super cars")
+	var files: Array = Catalog.street_mix()
 	var half := ROAD_W * 0.5
 	var z := -LENGTH * 0.5 + 20.0
 	var i := 0
@@ -2032,6 +2027,9 @@ func _cars() -> void:
 		for h in parked:
 			if is_instance_valid(h) and Vector2(h.position.x - at.x, h.position.z - at.z).length() < 7.5:
 				taken = true
+		# the kerb in front of the garage's door is its driveway: DRIVE OUT puts your car there
+		if _tile_root == null and side > 0 and absf(at.z - GARAGE_Z) < 9.0:
+			taken = true
 		if ResourceLoader.exists(fpath) and not taken:
 			var car := (load(Catalog.street_cut(fpath)) as PackedScene).instantiate() as Node3D
 			car.position = at
@@ -2847,8 +2845,9 @@ func _garage_front() -> void:
 	glow.omni_range = 10.0
 	glow.position = Vector3(-2.0, 7.0, 0)
 	g.add_child(glow)
-	# a car up on the ramp and one waiting on the apron
-	for spec in [["tuner.glb", Vector3(x0 + 9.0, 1.45, GARAGE_Z - 4.0), 90.0], ["muscle-car-lod.glb", Vector3(x0 - 2.5, 0.18, GARAGE_Z + 4.0), 30.0]]:
+	# a car up on the ramp and one in the bay waiting its turn — inside, on the workshop floor, never out on the sidewalk
+	# (owner, Dec 3: "take cars off the sidewalk")
+	for spec in [["tuner.glb", Vector3(x0 + 9.0, 1.45, GARAGE_Z - 4.0), 90.0], ["muscle-car-lod.glb", Vector3(x0 + 5.0, 0.225, GARAGE_Z + 5.5), 70.0]]:
 		if ResourceLoader.exists(FLEET + String(spec[0])):
 			var car := (load(Catalog.street_cut(FLEET + String(spec[0]))) as PackedScene).instantiate() as Node3D
 			car.position = spec[1]
@@ -2877,7 +2876,8 @@ func drive_out(id: String) -> void:
 		return
 	var car := (load(String(v.model)) as PackedScene).instantiate() as Node3D
 	var x0 := ROAD_W * 0.5 + WALK_W
-	car.position = Vector3(x0 - 3.2, 0.0, GARAGE_Z)
+	# out of the door and onto the road at the kerb in front of it (the parked row leaves it clear), not the sidewalk
+	car.position = Vector3(ROAD_W * 0.5 - 1.4, 0.0, GARAGE_Z)
 	car.rotation_degrees.y = 0.0
 	StreetCar.face_forward(car)
 	StaticBatch.compact(car)
@@ -2890,7 +2890,7 @@ func drive_out(id: String) -> void:
 	car.set_meta("box_index", operator.obstacles.size())
 	operator.obstacles.append(PARKED_BOX)
 	parked.append(car)
-	operator.position = car.position + Vector3(2.4, 0.18, 0.0)
+	operator.position = Vector3(x0 - 5.0, 0.18, GARAGE_Z)
 	enter_car(car)
 
 func close_garage() -> void:
