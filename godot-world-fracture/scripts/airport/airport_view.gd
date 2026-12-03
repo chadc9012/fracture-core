@@ -23,6 +23,7 @@ const Air := preload("res://scripts/airport/airport.gd")
 const ContactShadow := preload("res://scripts/vfx/contact_shadow.gd")
 const Phone := preload("res://scripts/phone.gd")
 const Materials := preload("res://scripts/city/materials.gd")
+const Props := preload("res://scripts/airport/airport_props.gd")
 const StaticBatch := preload("res://scripts/static_batch.gd")
 const Player := preload("res://scripts/player/operator_player.gd")
 const TouchControls := preload("res://scripts/player/touch_controls.gd")
@@ -1484,12 +1485,13 @@ func _palm(at: Vector3, seed: int) -> void:
 
 # --------------------------------------------------------------------------------------------- check-in and the board
 func _checkin() -> void:
-	var desk := _mat(Color(0.95, 0.95, 0.97) if not night else Color(0.12, 0.12, 0.16), 0.25, 0.3)
 	# two check-in islands along the west side, the ticket desk at the first
 	for i in 2:
 		var z := 16.0 - i * 13.0
-		_box(Vector3(2.0, 1.1, 10.0), Vector3(-32, 0.55, z), desk, null, true)
-		_box(Vector3(2.1, 0.1, 10.1), Vector3(-32, 1.12, z), _glow(accent, 1.2))
+		# four positions along the island, each a counter, bag scale and takeaway belt to the wall (airport_props.gd)
+		for k in 4:
+			for b in Props.checkin_position(self, Vector3(-33.6, 0, z - 3.6 + k * 2.4), PI * 0.5, accent, night):
+				obstacles.append(b)
 		_box(Vector3(0.3, 3.6, 10.0), Vector3(-35.5, 1.8, z), _mat(Color(0.08, 0.09, 0.12), 0.4, 0.4), null, true)
 		_box(Vector3(0.2, 1.4, 9.0), Vector3(-35.3, 3.0, z), _glow(accent.lerp(Color(0.1, 0.1, 0.2), 0.5), 1.0))
 		_text("CHECK-IN · %s" % ("TICKETS" if i == 0 else "BAG DROP"), Vector3(-35.1, 3.0, z), 80, Color(0.95, 0.97, 1.0), PI * 0.5)
@@ -1515,17 +1517,11 @@ func _checkin() -> void:
 	for k in 4:
 		_bench(Vector3(-10.0 + (k % 2) * 20.0 - 6.0, 0, 12.0 + float(k / 2) * 7.0), 0.0)
 
+## a row of five gate seats on their beam (airport_props.gd beam_seats), facing local +z
 func _bench(at: Vector3, yaw: float) -> void:
-	var g := Node3D.new()
-	g.position = at
-	g.rotation.y = yaw
-	static_root.add_child(g)
-	var seat := _mat(Color(0.15, 0.17, 0.22) if not night else Color(0.25, 0.12, 0.3), 0.5, 0.2)
-	for k in 5:
-		_box(Vector3(0.6, 0.12, 0.6), Vector3(-1.4 + k * 0.7, 0.48, 0), seat, g)
-		_box(Vector3(0.6, 0.6, 0.1), Vector3(-1.4 + k * 0.7, 0.8, -0.3), seat, g)
-	_box(Vector3(3.6, 0.08, 0.12), Vector3(0, 0.38, 0), _mat(Color(0.7, 0.7, 0.72), 0.25, 0.9), g)
-	obstacles.append(AABB(at - Vector3(1.8, 0, 0.4), Vector3(3.6, 0.9, 0.8)) if absf(yaw) < 0.1 else AABB(at - Vector3(0.4, 0, 1.8), Vector3(0.8, 0.9, 3.6)))
+	var seat := Color(0.15, 0.17, 0.22) if not night else Color(0.25, 0.12, 0.3)
+	for b in Props.beam_seats(self, at, yaw, 5, seat):
+		obstacles.append(b)
 
 # --------------------------------------------------------------------------------------------- the shops
 func _shops() -> void:
@@ -1555,7 +1551,6 @@ func _shops() -> void:
 # --------------------------------------------------------------------------------------------- security
 func _security() -> void:
 	var rail := _mat(Color(0.6, 0.62, 0.66), 0.25, 0.9)
-	var post := _mat(Color(0.12, 0.13, 0.16), 0.4, 0.5)
 	# the line: a glass screen across the hall but the three lanes
 	var edges: Array[float] = [-48.0]
 	for x in LANES:
@@ -1568,13 +1563,18 @@ func _security() -> void:
 		_box(Vector3(b - a, 2.4, 0.2), Vector3((a + b) * 0.5, 1.2, SECURITY_Z), _glass(Color(0.7, 0.8, 0.9)), null, true)
 		_box(Vector3(b - a, 0.08, 0.25), Vector3((a + b) * 0.5, 2.42, SECURITY_Z), rail)
 	for x in LANES:
-		# the scanner arch and the lane gate
-		_box(Vector3(0.3, 2.6, 1.0), Vector3(x - 1.3, 1.3, SECURITY_Z), post)
-		_box(Vector3(0.3, 2.6, 1.0), Vector3(x + 1.3, 1.3, SECURITY_Z), post)
-		_box(Vector3(2.9, 0.4, 1.0), Vector3(x, 2.8, SECURITY_Z), post)
-		_box(Vector3(2.6, 0.08, 0.9), Vector3(x, 2.58, SECURITY_Z), _glow(Color(0.3, 1.0, 0.5), 2.0))
-		_box(Vector3(1.0, 0.9, 2.6), Vector3(x + 2.3, 0.45, SECURITY_Z + 2.4), post)       # the bag belt
-		_box(Vector3(0.9, 0.05, 2.5), Vector3(x + 2.3, 0.92, SECURITY_Z + 2.4), _mat(Color(0.05, 0.05, 0.05), 0.9))
+		# a TSA lane (airport_props.gd): the ID podium and the belted queue before it, the body scanner in the line with
+		# the lane gate in it, the X-ray beside it (divest table, rollers, the scanner straddling the glass, outfeed),
+		# the recompose bench past it
+		var parts: Array = []
+		parts.append_array(Props.body_scanner(self, Vector3(x, 0, SECURITY_Z), 0.0, 2.8, accent))
+		parts.append_array(Props.xray_lane(self, Vector3(x + 2.3, 0, SECURITY_Z + 5.5), 0.0, accent))
+		parts.append_array(Props.id_podium(self, Vector3(x - 1.9, 0, SECURITY_Z + 7.2), 0.0, accent))
+		parts.append_array(Props.recompose(self, Vector3(x + 2.6, 0, SECURITY_Z - 5.0), 0.0))
+		for b in parts:
+			obstacles.append(b)
+		Props.belt_line(self, [Vector3(x - 1.1, 0, SECURITY_Z + 6.4), Vector3(x - 1.1, 0, SECURITY_Z + 11.0), Vector3(x - 3.2, 0, SECURITY_Z + 11.0)], Color(0.1, 0.3, 0.85))
+		Props.belt_line(self, [Vector3(x + 1.1, 0, SECURITY_Z + 8.6), Vector3(x + 1.1, 0, SECURITY_Z + 12.4), Vector3(x - 3.2, 0, SECURITY_Z + 12.4)], Color(0.1, 0.3, 0.85))
 		var bar := Node3D.new()
 		bar.set_meta("dynamic", true)
 		bar.position = Vector3(x - 1.1, 0.9, SECURITY_Z + 0.4)
@@ -1587,42 +1587,29 @@ func _security() -> void:
 
 # --------------------------------------------------------------------------------------------- the gates
 func _gates() -> void:
-	var desk := _mat(Color(0.12, 0.13, 0.16), 0.3, 0.5)
 	for i in Air.GATES.size():
 		var g := String(Air.GATES[i])
 		var x := -40.0 + i * 16.0
-		_box(Vector3(3.2, 1.1, 1.0), Vector3(x, 0.55, -26.5), desk, null, true)
-		_box(Vector3(3.3, 0.08, 1.1), Vector3(x, 1.12, -26.5), _glow(accent, 1.4))
+		for b in Props.gate_podium(self, Vector3(x, 0, -26.5), 0.0, accent, g):
+			obstacles.append(b)
+		Props.boarding_lanes(self, Vector3(x + 2.6, 0, -29.2), 0.0, accent)
 		_box(Vector3(3.6, 1.4, 0.2), Vector3(x, 4.4, -29.6), _mat(Color(0.03, 0.03, 0.06), 0.3, 0.4))
 		_text("GATE %s" % g, Vector3(x, 4.4, -29.45), 110, accent2)
 		_spot("gate:" + g, "GATE %s · BOARD" % g, Vector3(x, 0, -24.6), 3.0)
 		# an airliner at every other gate (a real gate pitch is ~45 m: wingtips overlap at 16), staggered so they clear,
 		# its jet bridge swung out to the front door; the empty gates' bridges stand parked against the terminal
-		var jb := _mat(Color(0.75, 0.77, 0.8) if not night else Color(0.22, 0.22, 0.28), 0.4, 0.7)
-		var glazing := _glow(accent.lerp(Color(0.6, 0.8, 1.0), 0.4), 0.8)
 		var parked := i % 2 == 0
 		var px := x + 4.0
 		var pz := -66.0 - (6.0 if i % 4 == 2 else 0.0)
 		var door := Vector3(px + 2.25, 0, pz + 14.4) if parked else Vector3(x + 1.0, 0, -40.0)
-		var from := Vector3(x, 0, -30.4)
-		var span := Vector2(door.x - from.x, door.z - from.z)
-		var bridge := Node3D.new()
-		bridge.position = Vector3((from.x + door.x) * 0.5, 4.4, (from.z + door.z) * 0.5)
-		bridge.rotation.y = atan2(-span.x, -span.y)
-		static_root.add_child(bridge)
-		_box(Vector3(2.7, 2.7, span.length()), Vector3.ZERO, jb, bridge)
-		_box(Vector3(2.76, 0.5, span.length() - 0.6), Vector3(0, 0.45, 0), glazing, bridge)
-		_box(Vector3(2.9, 0.12, span.length()), Vector3(0, 1.42, 0), _glow(accent, 1.4), bridge)
-		_box(Vector3(3.4, 3.1, 2.4), Vector3(0, 0, -span.length() * 0.5), jb, bridge)       # the cab at the door
-		# the drive leg with its wheels, under the cab
-		var leg := door + Vector3(0, 0, 0) - Vector3(span.x, 0, span.y).normalized() * 2.0
-		_box(Vector3(0.5, 3.0, 0.5), leg + Vector3(0, 1.5, 0), jb)
-		_box(Vector3(2.4, 0.6, 1.0), leg + Vector3(0, 0.4, 0), _mat(Color(0.12, 0.12, 0.14), 0.7))
+		for b in Props.jet_bridge(self, Vector3(x, 0, -30.4), door, 4.4, accent, night):
+			obstacles.append(b)
 		if parked:
 			var plane := _airliner(accent if i % 4 == 0 else accent2, String(look.airline))
 			plane.position = Vector3(px, 0, pz)
 			plane.rotation.y = PI     # nose to the terminal
 			static_root.add_child(plane)
+			Props.stand_markings(self, Vector3(-36.0 + i * 16.0, 0, -49.5), str(10 + i))
 			obstacles.append(AABB(Vector3(px - 2.6, 0, pz - 20.0), Vector3(5.2, 7.0, 40.0)))      # fuselage
 			obstacles.append(AABB(Vector3(px - 17.5, 0, pz - 6.0), Vector3(35.0, 4.0, 9.0)))      # wings and engines
 	for k in 6:
@@ -1746,6 +1733,9 @@ func _airstrip() -> void:
 		for side in [-1.0, 1.0]:
 			_box(Vector3(0.4, 0.25, 0.4), Vector3(x, 0.12, RUNWAY_Z + side * 23.5), stud)
 		_box(Vector3(0.3, 0.2, 0.3), Vector3(x + 10, 0.12, -100), green)
+	# the taxiway's blue edge lights on their stems
+	for side in [-1.0, 1.0]:
+		Props.edge_lights(self, Vector3(-200, 0, -100 + side * 12.6), Vector3(280, 0, -100 + side * 12.6), 30.0, Color(0.25, 0.45, 1.0))
 	# the apron's own paint: hangar lead-ins and a helipad
 	for x in HANGAR_X:
 		_box(Vector3(0.4, 0.03, 70), Vector3(x, 0.09, -50), yellow)
