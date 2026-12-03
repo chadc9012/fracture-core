@@ -34,12 +34,26 @@ const KIND := { "azure-isles": "warm", "nexus": "warm", "neon-city": "warm", "so
 	"frostveil": "cold", "frostspire": "cold", "aurora-gate": "cold", "skyhaven": "temperate", "storm": "cold",
 	"ember": "black", "swamps": "none", "thalassia": "none" }
 ## dry sand (the shader darkens it at the waterline): Aruba's powder white, California's gold, Ember's black
-const SAND := { "azure-isles": Color(0.86, 0.82, 0.72), "shattered-reefs": Color(0.86, 0.81, 0.71), "nexus": Color(0.86, 0.8, 0.68),
-	"neon-city": Color(0.84, 0.78, 0.66), "solara": Color(0.88, 0.74, 0.54), "wastelands": Color(0.82, 0.66, 0.5),
+const SAND := { "azure-isles": Color(0.86, 0.82, 0.72), "shattered-reefs": Color(0.86, 0.81, 0.71), "nexus": Color(0.88, 0.8, 0.64),
+	"neon-city": Color(0.9, 0.87, 0.8), "solara": Color(0.88, 0.74, 0.54), "wastelands": Color(0.82, 0.66, 0.5),
 	"horizon-gate": Color(0.86, 0.74, 0.56), "goldenreach": Color(0.9, 0.82, 0.62), "ember": Color(0.16, 0.15, 0.15),
 	"frostveil": Color(0.62, 0.6, 0.56), "frostspire": Color(0.6, 0.58, 0.55), "aurora-gate": Color(0.62, 0.6, 0.57) }
 const SAND_DEFAULT := Color(0.88, 0.8, 0.62)
 ## the shallows' colour over the sand (the water shader's shallow_col): turquoise in the warm seas
+## the owner's looks per land (Dec 3 15:08: "make neon city like South beach Miami with a touch of the Caribbeans and
+## nexus like GTA V California Jamaica Dominican Republic"): towers closer, umbrella rows bigger, more palms, palapas,
+## the shallows' colour, and at night neon on the towers (Ocean Drive)
+const THEME := {
+	"neon-city": { "tower_gap": 85.0, "umbrellas": [6, 10], "palms": 0.3, "palapa": 0.0, "shallow": Color(0.1, 0.66, 0.68), "neon": true },
+	"nexus": { "tower_gap": 110.0, "umbrellas": [4, 7], "palms": 0.28, "palapa": 0.03, "shallow": Color(0.12, 0.6, 0.62), "neon": false },
+	"azure-isles": { "palapa": 0.02 },
+}
+static func theme(id: String) -> Dictionary:
+	return THEME.get(id, {})
+## the shallows over the sand for a land (the water shader's shallow_col); at night a moonlit teal
+static func shallow(id: String, night: bool) -> Color:
+	var c: Color = theme(id).get("shallow", SHALLOW.get(kind(id), SHALLOW.temperate))
+	return c.darkened(0.62) if night else c
 const SHALLOW := { "warm": Color(0.12, 0.62, 0.64), "temperate": Color(0.12, 0.44, 0.48), "black": Color(0.08, 0.26, 0.3) }
 
 static func kind(id: String) -> String:
@@ -347,6 +361,18 @@ static func tower_mesh(col: Color, trim: Color) -> Mesh:
 	parts.append([_box_m(Vector3(0.05, 0.45, 0.7)), Transform3D(Basis(), Vector3(1.3, 5.8, -0.45)), Color(0.9, 0.2, 0.15)])  # flag
 	return _assemble(parts)
 
+## the neon on a South Beach tower: thin tubes along the roof's front edge and round the deck (same origin as tower_mesh)
+static func neon_mesh() -> Mesh:
+	var parts: Array = []
+	var w := Color.WHITE
+	parts.append([_box_m(Vector3(2.8, 0.06, 0.06)), Transform3D(Basis(), Vector3(0, 3.92, 0.92)), w])
+	parts.append([_box_m(Vector3(3.2, 0.05, 0.05)), Transform3D(Basis(), Vector3(0, 2.36, 1.42)), w])
+	for x in [-1.6, 1.6]:
+		parts.append([_box_m(Vector3(0.05, 0.05, 2.8)), Transform3D(Basis(), Vector3(x, 2.36, 0)), w])
+	parts.append([_box_m(Vector3(0.05, 1.6, 0.05)), Transform3D(Basis(), Vector3(-1.22, 3.1, 0.82)), w])
+	parts.append([_box_m(Vector3(0.05, 1.6, 0.05)), Transform3D(Basis(), Vector3(1.22, 3.1, 0.82)), w])
+	return _assemble(parts)
+
 ## a beach umbrella: a pole and an eight-sided canopy in alternating stripes, tilted a little
 static func umbrella_mesh(a: Color, b: Color) -> Mesh:
 	var st := SurfaceTool.new()
@@ -467,7 +493,11 @@ static func dress(r: Node) -> Dictionary:
 	var umbrellas: Array = []   # [xf, colour index]
 	var loungers: Array = []    # [xf, colour index]
 	var warm := k == "warm"
-	var tower_gap := 130.0
+	var th := theme(id)
+	var tower_gap := float(th.get("tower_gap", 130.0))
+	var umb_n: Array = th.get("umbrellas", [3, 6])
+	var palm_p := float(th.get("palms", 0.2))
+	var palapa_p := float(th.get("palapa", 0.015))
 	var placed_towers: Array[Vector2] = []
 	var cap := 900
 	for e in pts:
@@ -488,7 +518,7 @@ static func dress(r: Node) -> Dictionary:
 				towers.append([Transform3D(Basis(Vector3.UP, yaw), Vector3(p.x, e.y - 0.05, p.y)), towers.size() % 4])
 				# a cluster of umbrellas and loungers round each tower in the warm lands
 				if warm or roll < 0.5:
-					var n := 3 + rng.randi() % 4
+					var n := int(umb_n[0]) + rng.randi() % maxi(1, int(umb_n[1]) - int(umb_n[0]) + 1)
 					for u in n:
 						var off := Vector2(rng.randf_range(-22.0, 22.0), rng.randf_range(-14.0, 4.0)).rotated(-yaw)
 						var q := p + off
@@ -505,7 +535,7 @@ static func dress(r: Node) -> Dictionary:
 							loungers.append([Transform3D(Basis(Vector3.UP, yaw + PI), Vector3(lp.x, r._h(lp.x, lp.y), lp.y)), ci])
 				continue
 		# palms (and divi-divi) at the back of the sand
-		if (warm or (k == "temperate" and roll < 0.06)) and up > 0.75 and palm_xf.size() + divi_xf.size() < cap and roll < 0.2:
+		if (warm or (k == "temperate" and roll < 0.06)) and up > 0.75 and palm_xf.size() + divi_xf.size() < cap and roll < palm_p:
 			if not r._space_claim(p.x, p.y, 2.2):
 				continue
 			var lean := Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, rng.randf_range(0.08, 0.3))   # leaning out over the sand
@@ -514,7 +544,7 @@ static func dress(r: Node) -> Dictionary:
 			else:
 				palm_xf.append(Transform3D(lean.scaled(Vector3.ONE * rng.randf_range(0.8, 1.2)), Vector3(p.x, e.y - 0.15, p.y)))
 			continue
-		if warm and up > 1.0 and roll > 0.985 and palapa_xf.size() < 60:
+		if warm and up > 1.0 and roll > 1.0 - palapa_p and palapa_xf.size() < 60:
 			if r._space_claim(p.x, p.y, 3.0):
 				palapa_xf.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU), Vector3(p.x, e.y - 0.1, p.y)))
 			continue
@@ -559,6 +589,23 @@ static func dress(r: Node) -> Dictionary:
 		if not xf.is_empty():
 			r._multimesh(tower_mesh(tower_cols[ci][0], tower_cols[ci][1]), xf, _mat(0.7), 700.0)
 	counts.tower = towers.size()
+	if bool(th.get("neon", false)) and not towers.is_empty():
+		# Ocean Drive at night: a neon line under each tower's roof and round its deck, pink and cyan in turn
+		for ni in 2:
+			var nxf: Array[Transform3D] = []
+			for t in towers:
+				if int(t[1]) % 2 == ni:
+					nxf.append(t[0])
+			if nxf.is_empty():
+				continue
+			var nm := StandardMaterial3D.new()
+			var nc := Color(1.0, 0.3, 0.75) if ni == 0 else Color(0.25, 0.95, 1.0)
+			nm.albedo_color = nc
+			nm.emission_enabled = true
+			nm.emission = nc
+			nm.emission_energy_multiplier = 3.0
+			nm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			r._multimesh(neon_mesh(), nxf, nm, 900.0, false)
 	var umb_cols := [[Color(0.95, 0.2, 0.2), Color(0.97, 0.97, 0.95)], [Color(0.1, 0.45, 0.85), Color(0.97, 0.97, 0.95)],
 		[Color(0.98, 0.8, 0.15), Color(0.95, 0.4, 0.15)], [Color(0.15, 0.7, 0.6), Color(0.97, 0.97, 0.95)], [Color(0.9, 0.35, 0.6), Color(0.98, 0.85, 0.4)]]
 	var pads := [Color(0.95, 0.3, 0.25), Color(0.2, 0.5, 0.85), Color(0.98, 0.82, 0.3), Color(0.2, 0.72, 0.62), Color(0.92, 0.45, 0.65)]
