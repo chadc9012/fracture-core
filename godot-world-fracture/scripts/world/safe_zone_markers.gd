@@ -1,11 +1,13 @@
 extends Node3D
 ## The safe zones of the land you walk (safe_zones.gd), as you see them from far off: a tall column of light over each,
-## a ring on the ground and a glow. Unknown ones burn amber, a flare to walk toward; found ones turn green.
+## a ring of glowing posts round its edge and a glow. Unknown ones burn amber, a flare to walk toward; found ones turn green.
 ## Placed by arrival_view.gd in the region's world (local coordinates = map − region.origin()).
 
 const SafeZones := preload("res://scripts/world/safe_zones.gd")
 const UNKNOWN := Color(1.0, 0.72, 0.3)
 const FOUND := Color(0.35, 1.0, 0.6)
+
+const POSTS := 20
 
 var _marks := {}     # poi id -> { "col": MeshInstance3D, "ring": MeshInstance3D, "light": OmniLight3D }
 var map_id := ""
@@ -33,13 +35,24 @@ func setup(region: Control, id: String, profile: Dictionary) -> void:
 		col.position.y = 35.0
 		col.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		root.add_child(col)
-		var ring := MeshInstance3D.new()
-		var tm := TorusMesh.new()
-		tm.inner_radius = SafeZones.RADIUS * 0.5 - 0.35
-		tm.outer_radius = SafeZones.RADIUS * 0.5
-		tm.rings = 48
-		ring.mesh = tm
-		ring.position.y = 0.25
+		# the edge of the safe area: a ring of short glowing posts, each standing on the ground where it is
+		var ring := MultiMeshInstance3D.new()
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		var post := CylinderMesh.new()
+		post.top_radius = 0.07
+		post.bottom_radius = 0.1
+		post.height = 1.1
+		post.radial_segments = 6
+		mm.mesh = post
+		mm.instance_count = POSTS
+		for k in POSTS:
+			var a := TAU * float(k) / float(POSTS)
+			var px := cos(a) * SafeZones.RADIUS
+			var pz := sin(a) * SafeZones.RADIUS
+			var py: float = region.ground(lx + px, lz + pz) - gy
+			mm.set_instance_transform(k, Transform3D(Basis(), Vector3(px, py + 0.55, pz)))
+		ring.multimesh = mm
 		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		root.add_child(ring)
 		var light := OmniLight3D.new()
@@ -68,7 +81,7 @@ func paint(poi_id: String, found: bool) -> void:
 	var c := FOUND if found else UNKNOWN
 	var mk: Dictionary = _marks[poi_id]
 	(mk.col as MeshInstance3D).material_override = _mat(c, 0.32)
-	(mk.ring as MeshInstance3D).material_override = _mat(c, 0.85)
+	(mk.ring as MultiMeshInstance3D).material_override = _mat(c, 0.7)
 	(mk.light as OmniLight3D).light_color = c
 
 func is_found_colour(poi_id: String) -> bool:
