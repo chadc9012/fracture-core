@@ -1,6 +1,6 @@
 extends SceneTree
 ## The Vehicle Showroom (owner, Nov 12; filled from the owner's vehicle roster boards, Nov 15): every showroom vehicle
-## loads with its paint texture at the phone cap (authored 4K, imported at 2048) and a phone triangle budget, buying with Nex, the everyday ones on the street and the
+## loads with its paint texture at the phone cap (authored 4K, imported at 1024 since 99e4b755 kept the APK under 2 GiB) and a phone triangle budget, buying with Nex, the everyday ones on the street and the
 ## high-end ones only ever bought; then the showroom screen itself (categories, a car on the turntable, BUY). Also the
 ## board's aircraft and boats in Skyways and the airport, and the fleet files that now hold board models.
 ##   godot --headless --path godot-world-fracture --script res://tests/garage/dealership_test.gd
@@ -51,8 +51,9 @@ func _run() -> void:
 		var l := _look(String(v.model))
 		ok(not l.is_empty(), "%s: the model loads" % v.id)
 		if not l.is_empty():
-			# the paint is authored at 4K; the phone import caps hero base colours at 2048 (Nov 15, scripts/phone.gd rules)
-			ok(int(l.tex) >= 2048, "%s: paint texture at the phone cap (%d px)" % [v.id, int(l.tex)])
+			# the paint is authored at 4K; the phone import caps vehicle textures at 1024 (99e4b755: the APK under GitHub's
+			# 2 GiB, tools/check_texture_imports.py) — at the cap, not below it
+			ok(int(l.tex) >= 1024, "%s: paint texture at the phone cap (%d px)" % [v.id, int(l.tex)])
 			ok(int(l.tris) > 20000 and int(l.tris) <= 125000, "%s: phone triangle budget (%d)" % [v.id, int(l.tris)])
 	ok(ids.size() == Catalog.SHOWROOM.size(), "ids are unique")
 	for c in Catalog.SHOWROOM_CATS:
@@ -62,7 +63,7 @@ func _run() -> void:
 		if String(v.id) == "aurora-gt":
 			continue   # the CC-BY Car Concept, not a board model
 		var l := _look(String(v.model))
-		ok(not l.is_empty() and int(l.tex) >= 2048, "starter %s (%s) loads with its texture" % [v.id, v.name])
+		ok(not l.is_empty() and int(l.tex) >= 1024, "starter %s (%s) loads with its texture" % [v.id, v.name])
 	# high end only by buying; everyday on the street
 	ok(Catalog.high_end("void-chaser") and Catalog.high_end("venom-rs") and Catalog.high_end("shadow-r1") and Catalog.high_end("revenant-tank"), "hypercars, supercars, bikes and military are dealership only")
 	ok(not Catalog.high_end("atlas-overland") and not Catalog.high_end("service-van") and not Catalog.high_end("nightshade"), "SUVs, vans and tuners are everyday")
@@ -74,7 +75,7 @@ func _run() -> void:
 	for m in street + ["res://models/fleet/tuner.glb", "res://models/fleet/muscle-car-lod.glb", "res://models/fleet/war-rig.glb"]:
 		var cut := Catalog.street_cut(m)
 		var l := _look(cut)
-		ok(cut != m and not l.is_empty() and int(l.tex) >= 2048 and int(l.tris) <= 40000, "street cut of %s: %d tris, %d px" % [m.get_file(), int(l.get("tris", 0)), int(l.get("tex", 0))])
+		ok(cut != m and not l.is_empty() and int(l.tex) >= 1024 and int(l.tris) <= 40000, "street cut of %s: %d tris, %d px" % [m.get_file(), int(l.get("tris", 0)), int(l.get("tex", 0))])
 	# buying
 	var p := { "nex": 1000 }
 	ok(Dealer.owned(p).size() == Catalog.VEHICLES.size(), "the garage's starters are owned from the start")
@@ -91,7 +92,7 @@ func _run() -> void:
 	for f in DirAccess.get_files_at("res://models/fleet/craft"):
 		if f.ends_with(".glb"):
 			var l := _look("res://models/fleet/craft/" + f)
-			ok(not l.is_empty() and int(l.tex) >= 2048 and int(l.tris) <= 125000, "craft %s loads, paint at the cap, %d tris" % [f, int(l.get("tris", 0))])
+			ok(not l.is_empty() and int(l.tex) >= 1024 and int(l.tris) <= 125000, "craft %s loads, paint at the cap, %d tris" % [f, int(l.get("tris", 0))])
 	for id in Air.AIRCRAFT:
 		var path := "res://models/fleet/" + String(Air.AIRCRAFT[id].get("model", id + ".glb"))
 		ok(ResourceLoader.exists(path), "the hangar's %s has its model" % id)
