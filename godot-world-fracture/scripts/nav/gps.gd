@@ -389,6 +389,28 @@ func _draw_dial() -> void:
 		_dial.draw_colored_polygon(dia, nc)
 		dia.append(dia[0])
 		_dial.draw_polyline(dia, Color(0, 0, 0, 0.85), 1.5)
+	# the walk-in doors (region_3d.gd venue_doors: rides, shops, theatres, the mall): a small square each, the nearest two named
+	if region and "venue_doors" in region:
+		var seen: Array = []
+		for dr in region.venue_doors:
+			var ddp := to_dial(dr.pos as Vector2)
+			if ddp.distance_to(c) > r - 9.0:
+				continue
+			seen.append([ddp.distance_to(c), ddp, dr])
+		seen.sort_custom(func(a, b): return a[0] < b[0])
+		for si in seen.size():
+			var sdp: Vector2 = seen[si][1]
+			var sk := String((seen[si][2] as Dictionary).kind)
+			var scol := door_color(sk)
+			_dial.draw_rect(Rect2(sdp - Vector2(3.5, 3.5), Vector2(7, 7)), scol)
+			_dial.draw_rect(Rect2(sdp - Vector2(3.5, 3.5), Vector2(7, 7)), Color(0, 0, 0, 0.85), false, 1.2)
+			if si < 2:
+				var dl := _short(String((seen[si][2] as Dictionary).label))
+				var dw := ThemeDB.fallback_font.get_string_size(dl, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+				var dpos := sdp + Vector2(6, 4) if sdp.x < c.x + 10.0 else sdp + Vector2(-6 - dw, 4)
+				dpos.x = clampf(dpos.x, 2.0, DIAM - dw - 2.0)
+				_dial.draw_string_outline(ThemeDB.fallback_font, dpos, dl, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 4, Color(0, 0, 0, 0.8))
+				_dial.draw_string(ThemeDB.fallback_font, dpos, dl, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, scol)
 	# the waypoint, pinned to the rim when it is further than the dial shows
 	var wp := Waypoint.get_waypoint()
 	if region and not wp.is_empty() and String(wp.get("map", "")) == String(region.map_id) and not region.is_open_sea():
@@ -452,6 +474,14 @@ func _draw_dial() -> void:
 	var rt := Vector2(-fw.y, fw.x)
 	_dial.draw_colored_polygon(PackedVector2Array([c + fw * 9.0, c - fw * 6.0 + rt * 6.0, c - fw * 3.0, c - fw * 6.0 - rt * 6.0]), Color(0.4, 0.95, 1.0))
 	_dial.draw_string(ThemeDB.fallback_font, c + Vector2(r - 34.0, r - 6.0), "%dm" % int(ranges[range_i]) if ranges[range_i] < 1000 else "%.0fkm" % (ranges[range_i] / 1000.0), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(0.7, 0.85, 1.0, 0.8))
+
+## the colour of a walk-in door on the dial: rides orange, theatres and the palace pink, shops gold
+static func door_color(kind: String) -> Color:
+	if kind.begins_with("ride-"):
+		return Color(1.0, 0.55, 0.25)
+	if kind in ["cinema", "theatre", "palace", "arcade", "mall"]:
+		return Color(1.0, 0.4, 0.8)
+	return Color(1.0, 0.85, 0.4)
 
 static func _km(d: float) -> String:
 	return "%dm" % int(d) if d < 1000.0 else "%.1fkm" % (d / 1000.0)
