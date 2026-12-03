@@ -11,7 +11,9 @@ extends RefCounted
 ## purchase replayed by the store (restores, retries) never pays twice.
 
 const PRODUCTS := {
-	"season_pass_s1": { "kind": "pass", "season": "s1", "name": "Premium Season Pass", "text": "Season 1's premium track: every rank's reward, two titles, two Relic ciphers.", "usd": 9.99 },
+	"season_pass_s1": { "kind": "pass", "season": "s1", "name": "Premium Season Pass", "text": "Every premium reward, two titles, two Relic ciphers.", "usd": 9.99 },
+	"season_plus_s1": { "kind": "plus", "season": "s1", "name": "Premium+ Season Pass", "text": "The premium pass, 20 ranks skipped at once, and the title TRAILBLAZER.", "usd": 19.99 },
+	"season_upgrade_s1": { "kind": "upgrade", "season": "s1", "name": "Upgrade to Premium+", "text": "For pass owners: 20 ranks skipped at once and the title TRAILBLAZER.", "usd": 9.99 },
 	"nex_500": { "kind": "nex", "name": "500 Nex", "nex": 500, "bonus": 0, "usd": 0.99 },
 	"nex_2800": { "kind": "nex", "name": "2,800 Nex", "nex": 2500, "bonus": 300, "usd": 4.99 },
 	"nex_6000": { "kind": "nex", "name": "6,000 Nex", "nex": 5000, "bonus": 1000, "usd": 9.99 },
@@ -21,10 +23,38 @@ const PRODUCTS := {
 const NEX_PACKS := ["nex_500", "nex_2800", "nex_6000", "nex_13000", "nex_35000"]
 const PURCHASES_CAP := 200
 
-static func pass_for(season_id: String) -> String:
+static func pass_for(season_id: String, kind := "pass") -> String:
 	for id in PRODUCTS:
-		if String(PRODUCTS[id].kind) == "pass" and String(PRODUCTS[id].season) == season_id:
+		if String(PRODUCTS[id].kind) == kind and String(PRODUCTS[id].season) == season_id:
 			return id
+	return ""
+
+## which season products a profile can still buy, in shelf order: the pass and Premium+ before either is owned, the
+## upgrade once only the pass is
+static func season_offers(p: Dictionary) -> Array:
+	var Season := preload("res://scripts/progress/season.gd")
+	var sid := String(Season.SEASON.id)
+	if Season.has_plus(p):
+		return []
+	if Season.owned(p):
+		return [pass_for(sid, "upgrade")].filter(func(x: String) -> bool: return x != "")
+	return [pass_for(sid, "pass"), pass_for(sid, "plus")].filter(func(x: String) -> bool: return x != "")
+
+## why a season product can't be bought now ("" when it can)
+static func season_block(p: Dictionary, id: String) -> String:
+	var kind := String(PRODUCTS.get(id, {}).get("kind", ""))
+	var Season := preload("res://scripts/progress/season.gd")
+	match kind:
+		"pass":
+			return "You already own the premium pass." if Season.owned(p) else ""
+		"plus":
+			if Season.has_plus(p):
+				return "You already own Premium+."
+			return "You own the pass — the upgrade to Premium+ is the one for you." if Season.owned(p) else ""
+		"upgrade":
+			if Season.has_plus(p):
+				return "You already own Premium+."
+			return "" if Season.owned(p) else "The upgrade is for pass owners — Premium+ is the whole thing."
 	return ""
 
 static func is_consumable(id: String) -> bool:
@@ -69,11 +99,14 @@ static func grant(p: Dictionary, product_id: String, order_id: String, now_unix:
 	match String(prod.kind):
 		"nex":
 			p.nex = int(p.get("nex", 0)) + nex_of(product_id)
-		"pass":
+		"pass", "plus", "upgrade":
 			var Season := preload("res://scripts/progress/season.gd")
 			if String(prod.season) != String(Season.SEASON.id):
 				return "That pass is for another season."
-			Season.grant_pass(p)
+			if String(prod.kind) == "pass":
+				Season.grant_pass(p)
+			else:
+				Season.grant_plus(p)       # an upgrade granted without the pass (a restore out of order) still gives the pass
 	var list: Array = p.get("purchases", []) if p.get("purchases") is Array else []
 	list.append({ "order": order_id, "product": product_id, "at": now_unix if now_unix >= 0 else int(Time.get_unix_time_from_system()) })
 	while list.size() > PURCHASES_CAP:

@@ -59,6 +59,23 @@ func _init() -> void:
 	check("a grant pays a pack with its bonus", Catalog.grant(p, "nex_2800", "GPA.1") == "" and int(p.nex) == 2800)
 	check("the same order never pays twice", Catalog.grant(p, "nex_2800", "GPA.1") == "" and int(p.nex) == 2800)
 	check("a pass grant owns the season's premium track", Catalog.grant(p, "season_pass_s1", "GPA.2") == "" and Season.owned(p))
+	# PREMIUM+ (owner, Dec 3): $19.99, or a $9.99 upgrade for pass owners
+	var q := { "nex": 0 }
+	check("before any pass: the shelf is Premium and Premium+", Catalog.season_offers(q) == ["season_pass_s1", "season_plus_s1"] and Catalog.list_price("season_plus_s1") == "$19.99")
+	check("the upgrade isn't for someone without the pass", Catalog.season_block(q, "season_upgrade_s1") != "")
+	Catalog.grant(q, "season_pass_s1", "GPA.20")
+	check("a pass owner is offered only the upgrade", Catalog.season_offers(q) == ["season_upgrade_s1"] and Catalog.season_block(q, "season_plus_s1") != "")
+	Season.state(q).xp = 3 * Season.XP_PER_RANK
+	check("the upgrade: 20 ranks skipped and TRAILBLAZER", Catalog.grant(q, "season_upgrade_s1", "GPA.21") == "" and Season.has_plus(q) and Season.rank(q) == 23 and "Trailblazer" in (q.titles as Array))
+	check("then nothing more to buy", Catalog.season_offers(q).is_empty())
+	var q2 := { "nex": 0 }
+	Season.state(q2).xp = 95 * Season.XP_PER_RANK
+	Catalog.grant(q2, "season_plus_s1", "GPA.22")
+	check("Premium+ owns the pass too, never past rank 100", Season.owned(q2) and Season.has_plus(q2) and Season.rank(q2) == 100)
+	Season.grant_plus(q2)
+	Season.state(q2).xp = 0
+	Season.grant_plus(q2)
+	check("its ranks come once a season", Season.rank(q2) == 0)
 	# no plugin: nothing to buy, and it says so
 	var bare: Node = IAP.new()
 	root.add_child(bare)
@@ -84,6 +101,9 @@ func _init() -> void:
 	fake.on_purchase_updated.emit({ "response_code": 0, "debug_message": "", "purchases": [_purchase("season_pass_s1", "GPA.11")] })
 	check("the pass: acknowledged, then the premium track is yours", fake.acked == ["tok-GPA.11"] and Season.owned(Gear.profile_load()))
 	check("and a second buy is refused", iap.buy("season_pass_s1") != "")
+	check("Premium+ is refused to a pass owner; the upgrade opens", iap.buy("season_plus_s1") != "" and iap.buy("season_upgrade_s1") == "")
+	fake.on_purchase_updated.emit({ "response_code": 0, "debug_message": "", "purchases": [_purchase("season_upgrade_s1", "GPA.12")] })
+	check("the upgrade acknowledged, then Premium+", fake.acked.has("tok-GPA.12") and Season.has_plus(Gear.profile_load()))
 	# a new install: the owned pass comes back from Google Play's records
 	Gear.profile_save({ "xp": 0, "nex": 0, "level": 1 })
 	var iap2: Node = IAP.new()

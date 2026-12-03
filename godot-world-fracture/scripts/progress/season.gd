@@ -7,6 +7,8 @@ extends RefCounted
 ## A rank's reward is claimed on the season sheet (character menu); premium rewards are claimable once the pass is owned,
 ## for every rank already reached. The profile shape: season = { id, xp, free: [ranks claimed], paid: [ranks], owned }.
 ## Buying the premium pass goes through iap.gd (Google Play) with its price in store_catalog.gd; nothing here takes money.
+## PREMIUM+ (owner, Dec 3: the second tier the big games sell): the pass, PLUS_RANKS ranks skipped at once and the title
+## PLUS_TITLE; a pass owner can upgrade to it. `plus` in the season state.
 
 const Gear := preload("res://scripts/gear/gear_store.gd")
 
@@ -14,6 +16,8 @@ const SEASON := { "id": "s1", "name": "SEASON 1 · THE FRACTURE", "start": "2026
 	"titles": { 1: "Pioneer", 100: "Fractured" } }
 const RANKS := 100
 const XP_PER_RANK := 1000
+const PLUS_RANKS := 20
+const PLUS_TITLE := "Trailblazer"
 
 static func state(p: Dictionary) -> Dictionary:
 	var s: Variant = p.get("season")
@@ -28,6 +32,8 @@ static func state(p: Dictionary) -> Dictionary:
 			sd[k] = (sd[k] as Array).map(func(v: Variant) -> int: return int(v))     # a JSON round trip makes them floats
 	if not sd.has("owned"):
 		sd.owned = false
+	if not sd.has("plus"):
+		sd.plus = false
 	return sd
 
 ## progression.gd grant: every XP a payment gives moves the season too
@@ -55,6 +61,23 @@ static func owned(p: Dictionary) -> bool:
 ## the premium pass bought (store_catalog.gd grant, after Google Play confirmed the purchase)
 static func grant_pass(p: Dictionary) -> void:
 	state(p).owned = true
+
+static func has_plus(p: Dictionary) -> bool:
+	return bool(state(p).plus)
+
+## PREMIUM+ bought (or the upgrade to it): the pass, PLUS_RANKS ranks of XP at once (never past rank 100) and the title —
+## once a season, however it's granted again
+static func grant_plus(p: Dictionary) -> void:
+	var s := state(p)
+	s.owned = true
+	if bool(s.plus):
+		return
+	s.plus = true
+	s.xp = mini(RANKS * XP_PER_RANK, int(s.xp) + PLUS_RANKS * XP_PER_RANK)
+	var titles: Array = p.get("titles", []) if p.get("titles") is Array else []
+	if PLUS_TITLE not in titles:
+		titles.append(PLUS_TITLE)
+	p["titles"] = titles
 
 ## a rank's reward on a track: {kind, n, text}; {} when the free track has nothing there
 static func reward(r: int, track: String) -> Dictionary:

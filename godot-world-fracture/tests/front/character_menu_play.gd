@@ -294,9 +294,16 @@ func _ready() -> void:
 	(m._picker.find_child("BuyPass", true, false) as Button).pressed.emit()
 	await get_tree().process_frame
 	check("off Android, buying points to Google Play and unlocks nothing (%s)" % m._said, not SP.owned(m.profile) and m._said.contains("Google Play"))
-	check("the pass shows its price", (m._picker.find_child("BuyPass", true, false) as Button).text.ends_with("$9.99"))
+	check("the pass shows its price", (m._picker.find_child("BuyPass", true, false) as Button).text.contains("$9.99"))
+	check("and PREMIUM+ beside it at $19.99", (m._picker.find_child("BuyPlus", true, false) as Button).text.contains("$19.99"))
+	if OS.has_environment("OUT"):
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s_passoffers.png" % OS.get_environment("OUT"))
 	SP.grant_pass(m.profile)
 	m._refresh()
+	await get_tree().process_frame
+	check("a pass owner sees the upgrade, not Premium+", m._picker.find_child("BuyUpgrade", true, false) != null and m._picker.find_child("BuyPlus", true, false) == null)
 	await get_tree().process_frame
 	(m._picker.find_child("ClaimAll", true, false) as Button).pressed.emit()
 	await get_tree().process_frame
