@@ -2212,6 +2212,132 @@ static func _branch(rng: RandomNumberGenerator, fi: int, plats: Array, dirs: Arr
 		return true
 	return false
 
+## --- the passage between encounters (owner, Dec 3 "next" — walking a dungeon end to end, Destiny-style, instead of a
+## cut between stages): a descending hall in the dungeon's stone — a landing, a long stair down, a mid landing with the
+## encounter's chest in an alcove, a second stair, the last landing and the sealed door on to the next encounter; arches
+## overhead, torches, a glyph line along the floor's edge. Walked on the ground (stepped heights, each step ≤ 0.32).
+const PASSAGE_STEP := 0.32
+const PASSAGE_RUN := 0.8
+static func passage(world: Node3D, seed_n := 1, look := "sand") -> Dictionary:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_n * 53 + 11
+	var lk: Dictionary = COURSE_LOOK.get(look, COURSE_LOOK.sand)
+	var root := Node3D.new()
+	root.name = "Passage"
+	world.add_child(root)
+	var low := -14.0
+	var stone := Kit.stone(lk.stone, 2.4, 0.88, low)
+	var dark := Kit.stone(lk.dark, 2.0, 0.8, low)
+	var pave := Kit.paving(lk.pave, 3.0, 0.5)
+	var amber := Kit.glyph(Color(1.0, 0.62, 0.25), 2.4)
+	var cyan := Kit.glyph(Color(0.35, 0.85, 1.0), 2.6)
+	# the run of it, front to back: [z from, z to, y at the start, steps (0 = a landing)]
+	var a_end := -10.0
+	var s1 := 14
+	var b_start := a_end - s1 * PASSAGE_RUN
+	var b_end := b_start - 10.0
+	var s2 := 8
+	var c_start := b_end - s2 * PASSAGE_RUN
+	var c_end := c_start - 11.0
+	var yb := -s1 * PASSAGE_STEP
+	var yc := yb - s2 * PASSAGE_STEP
+	var ground := func(_x: float, z: float) -> float:
+		if z > a_end:
+			return 0.0
+		if z > b_start:
+			return -PASSAGE_STEP * (floor((a_end - z) / PASSAGE_RUN) + 1.0)
+		if z > b_end:
+			return yb
+		if z > c_start:
+			return yb - PASSAGE_STEP * (floor((b_end - z) / PASSAGE_RUN) + 1.0)
+		return yc
+	var W := 6.0
+	# floors and steps
+	Kit.slab(root, Vector3(W, 1.0, -a_end + 2.0), Vector3(0, -0.5, (a_end + 2.0) * 0.5), pave, 0.05)
+	for k in s1:
+		var y := -PASSAGE_STEP * (k + 1)
+		Kit.slab(root, Vector3(W, 1.0, PASSAGE_RUN + 0.02), Vector3(0, y - 0.5, a_end - PASSAGE_RUN * (k + 0.5)), stone if k % 2 == 0 else dark, 0.03)
+	Kit.slab(root, Vector3(W, 1.0, b_start - b_end), Vector3(0, yb - 0.5, (b_start + b_end) * 0.5), pave, 0.05)
+	for k in s2:
+		var y := yb - PASSAGE_STEP * (k + 1)
+		Kit.slab(root, Vector3(W, 1.0, PASSAGE_RUN + 0.02), Vector3(0, y - 0.5, b_end - PASSAGE_RUN * (k + 0.5)), stone if k % 2 == 0 else dark, 0.03)
+	Kit.slab(root, Vector3(W, 1.0, c_start - c_end), Vector3(0, yc - 0.5, (c_start + c_end) * 0.5), pave, 0.05)
+	# the walls (carved, facing in) and the end wall behind the door
+	var L := -c_end + 2.0
+	for sx in [-1.0, 1.0]:
+		Kit.carved_wall(root, L, 22.0, Vector3(sx * (W * 0.5 + 0.6), low, -L * 0.5 + 2.0), -sx * PI * 0.5, stone, dark, amber, rng)
+	Kit.slab(root, Vector3(W + 2.0, 16.0, 1.0), Vector3(0, yc + 6.0, c_end - 0.6), dark, 0.1)
+	Kit.slab(root, Vector3(W + 2.0, 16.0, 1.0), Vector3(0, 6.0, 2.6), dark, 0.1)
+	# arches every 6 m: piers and a lintel over the floor below them, a torch on every other pier
+	var z := -3.0
+	var k2 := 0
+	while z > c_end + 2.0:
+		var fy: float = ground.call(0.0, z)
+		for sx in [-1.0, 1.0]:
+			Kit.slab(root, Vector3(0.7, 6.6, 1.0), Vector3(sx * (W * 0.5 - 0.15), fy + 3.3, z), stone, 0.06)
+			if k2 % 2 == 0:
+				var o := OmniLight3D.new()
+				o.light_color = Color(1.0, 0.62, 0.32)
+				o.light_energy = 1.5
+				o.omni_range = 7.5
+				o.position = Vector3(sx * (W * 0.5 - 0.7), fy + 2.6, z + 0.6)
+				root.add_child(o)
+				var fl := Kit.slab(root, Vector3(0.18, 0.28, 0.18), Vector3(sx * (W * 0.5 - 0.55), fy + 2.35, z + 0.6), amber, 0.03, PI * 0.25, false)
+				fl.name = "Torch"
+		Kit.slab(root, Vector3(W + 0.4, 0.9, 1.1), Vector3(0, fy + 7.0, z), dark, 0.08)
+		z -= 6.0
+		k2 += 1
+	# the glyph line along the floor's edge, down the whole way
+	for sx in [-1.0, 1.0]:
+		var zz := 0.0
+		while zz > c_end:
+			var fy2: float = ground.call(0.0, zz)
+			Kit.slab(root, Vector3(0.06, 0.04, 0.78), Vector3(sx * (W * 0.5 - 0.25), fy2 + 0.02, zz - 0.4), cyan, 0.0, 0.0, false)
+			zz -= PASSAGE_RUN
+	# the chest in its alcove on the mid landing
+	var chest_at := Vector3(-W * 0.5 + 1.1, yb, (b_start + b_end) * 0.5)
+	var chest := Node3D.new()
+	chest.name = "EncounterChest"
+	chest.position = chest_at
+	root.add_child(chest)
+	Kit.slab(chest, Vector3(1.4, 0.7, 0.9), Vector3(0, 0.35, 0), dark, 0.06)
+	Kit.slab(chest, Vector3(1.5, 0.22, 1.0), Vector3(0, 0.81, 0), stone, 0.05)
+	var seam := Kit.slab(chest, Vector3(1.52, 0.05, 1.02), Vector3(0, 0.7, 0), amber, 0.0, 0.0, false)
+	seam.name = "Seam"
+	var co := OmniLight3D.new()
+	co.light_color = Color(1.0, 0.7, 0.35)
+	co.light_energy = 1.2
+	co.omni_range = 4.5
+	co.position = Vector3(0.6, 1.4, 0)
+	chest.add_child(co)
+	# the door on: the seal in the end wall, lit
+	var end := Vector3(0, yc, c_end + 1.6)
+	var gate := Kit.seal_gate(root, Vector3(0, yc + 3.0, c_end - 0.05), 0.0, 2.6, stone, dark, cyan)
+	gate.name = "WayOn"
+	var go := OmniLight3D.new()
+	go.light_color = Color(0.4, 0.85, 1.0)
+	go.light_energy = 2.2
+	go.omni_range = 9.0
+	go.position = Vector3(0, yc + 2.4, c_end + 2.0)
+	root.add_child(go)
+	Kit.dust(root, Vector3(0, -3.0, -L * 0.5), Vector3(W * 0.5, 4.0, L * 0.5), Color(1.0, 0.86, 0.68, 0.6), 160)
+	_lights(root, lk.sun, 0.6, Vector3(deg_to_rad(-70.0), deg_to_rad(-20.0), 0), Color(0.42, 0.58, 1.0), [])
+	var boxes: Array[AABB] = []
+	for sx in [-1.0, 1.0]:
+		boxes.append(AABB(Vector3(sx * (W * 0.5) + (0.0 if sx > 0.0 else -1.0), -30.0, c_end - 2.0), Vector3(1.0, 60.0, L + 4.0)))
+	boxes.append(AABB(Vector3(-W * 0.5 - 1.0, -30.0, c_end - 1.1), Vector3(W + 2.0, 60.0, 1.0)))
+	boxes.append(AABB(Vector3(-W * 0.5 - 1.0, -30.0, 2.1), Vector3(W + 2.0, 60.0, 1.0)))
+	boxes.append(AABB(chest_at - Vector3(0.7, 0, 0.45), Vector3(1.4, 0.9, 0.9)))
+	var env: Dictionary = (lk.env as Dictionary).duplicate()
+	env.erase("fog_h")
+	env.erase("fog_hd")
+	env.ambient_e = 0.42
+	env.fog_d = 0.03
+	return {
+		"root": root, "spawn": Vector3(0, 0, -1.0), "floor": 0.0, "sea": yc - 6.0, "ground": ground, "boxes": boxes, "floors": [],
+		"bounds": Rect2(-W * 0.5 + 0.4, c_end + 0.2, W - 0.8, -c_end + 1.6), "chest": chest, "chest_at": chest_at, "end": end, "env": env,
+	}
+
 ## the environment for a set, lit like a cinematic shooter: a saturated sky in the openings that also fills the shadows
 ## blue, layered haze (cool fog in the depth, a warm glow toward the sun, a low bank over the floor), filmic tonemapping
 ## with strong bloom so glyphs and sunlit edges flare, and a touch more contrast and saturation than neutral
@@ -2286,5 +2412,7 @@ static func build(set: String, world: Node3D) -> Dictionary:
 			return antiphon_sanctum(world)
 		"traverse":
 			return traverse(world, 1)
+		"passage":
+			return passage(world, 1)
 	push_error("no dungeon set " + set)
 	return {}

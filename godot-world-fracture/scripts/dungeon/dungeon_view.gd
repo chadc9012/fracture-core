@@ -220,6 +220,22 @@ var _bind := {}                # { name, type, t, tries }
 var shades: Array = []         # the bound walking with you this stage
 var _leave: Button
 
+## --- walking it end to end (owner, Dec 3 "next"): a cleared encounter opens its way on — the door at its end (set
+## `end`), WAY_OPEN_T after the clear — and you walk on into a passage (dungeon_sets.passage: a descending hall, the
+## encounter's chest in an alcove), then through its far door into the next encounter; a short fade over each swap.
+## `walk_through` -1: on unless autopilot (the old timed cut stays for the scripted runs); 1 / 0 force it.
+const WAY_OPEN_T := 1.5
+const WAY_R := 3.2
+var walk_through := -1
+var in_passage := false
+var _way_t := -1.0
+var _way_mark: MeshInstance3D
+var _pchest := {}
+var _fade: ColorRect
+
+func walks() -> bool:
+	return walk_through == 1 or (walk_through == -1 and not autopilot)
+
 static func rank(id: String) -> String:
 	return RANKS[clampi(ORDER.find(id), 0, RANKS.size() - 1)]
 
@@ -1437,8 +1453,8 @@ func _clear() -> void:
 	for line in res.get("lines", []):
 		controls.toast(String(line))
 	controls.toast("STAGE CLEAR · %s" % st.name)
-	if String(st.kind) != "boss":
-		# the encounter chest (the boss pays its own)
+	if String(st.kind) != "boss" and not (walks() and stage + 1 < _stages().size()):
+		# the encounter chest (the boss pays its own; walking through, it waits in the passage)
 		var gear := Gear.load_save()
 		var pp := Gear.profile_load()
 		var it := Gear.roll_drop(gear, "elite", 0.0, Gear.operator_power(gear, int(pp.get("level", 1))), randi())
@@ -1450,6 +1466,9 @@ func _clear() -> void:
 	else:
 		_objective.text = "%s CLEARED" % _dname().to_upper()
 		_finish_panel()
+	if walks() and stage + 1 < _stages().size():
+		_way_t = WAY_OPEN_T
+		return
 	_end_t = 5.0
 
 ## the dungeon is done: what it paid, and the way out
@@ -1476,6 +1495,106 @@ func _finish_panel() -> void:
 	b.pressed.connect(func(): closed.emit())
 	v.add_child(b)
 	add_child(panel)
+
+## the way on: open a beat after the clear (its ring lit at the stage's end), into the passage when you reach it; in the
+## passage, its chest (stood at CACHE_T) and its far door (on into the next encounter)
+func _step_walk(dt: float) -> void:
+	if not walks():
+		return
+	if _way_t > 0.0:
+		_way_t -= dt
+		if _way_t <= 0.0:
+			_way_t = 0.0
+			var e: Vector3 = set_d.end
+			_way_mark = _ring_mark(e + Vector3(0, 0.05, 0), WAY_R, Color(0.45, 0.9, 1.0))
+			controls.toast("The way on is open · %s lies ahead" % String(_stages()[stage + 1].name))
+			_objective.text = "Go on · through the open way"
+		return
+	if _way_t == 0.0 and not in_passage:
+		var e: Vector3 = set_d.end
+		if operator.position.distance_to(e) < WAY_R + 0.6 or Vector2(operator.position.x - e.x, operator.position.z - e.z).length() < WAY_R:
+			_into_passage()
+		return
+	if in_passage:
+		var p: Vector3 = operator.position
+		if not _pchest.is_empty() and not _pchest.get("open", false):
+			var ca: Vector3 = _pchest.at
+			var near := Vector2(p.x - ca.x, p.z - ca.z).length() < 2.0 and absf(p.y - ca.y) < 1.2
+			_pchest.t = (float(_pchest.t) + dt) if near else 0.0
+			_seal_label.text = ("OPENING CHEST · %d %%" % int(100.0 * _pchest.t / CACHE_T)) if near else ""
+			if _pchest.t >= CACHE_T:
+				_open_passage_chest()
+		var e2: Vector3 = set_d.end
+		if Vector2(p.x - e2.x, p.z - e2.z).length() < 2.4 and absf(p.y - e2.y) < 1.5:
+			in_passage = false
+			_seal_label.text = ""
+			_fade_in()
+			_advance()
+
+## the passage on: this encounter's set gone, the hall in its place (in the dungeon's look), you at its top
+func _into_passage() -> void:
+	_way_t = -1.0
+	in_passage = true
+	_fade_in()
+	for e in enemies.enemies:
+		if e.team == 0:
+			e.target.hp = 0.0
+			e.set_meta("gone", true)
+			e.mover.visible = false
+	if boss and is_instance_valid(boss):
+		boss.queue_free()
+	boss = null
+	if set_d.has("root"):
+		(set_d.root as Node).queue_free()
+	for n in world.get_children():
+		if n is WorldEnvironment:
+			n.queue_free()
+	var region := String(_d().get("region", ""))
+	var look := "ice" if region.contains("Frost") else ("temple" if region.contains("Swamp") else "sand")
+	set_d = Sets.passage(world, stage + 1, look)
+	if _d().has("theme"):
+		Sets.retheme(set_d, String(_d().theme))
+	Sets.environment(world, set_d.env)
+	if crimson:
+		_crimson_world()
+	obstacles.assign(set_d.boxes)
+	operator.ground_below = Callable()
+	operator.bounds = set_d.bounds
+	operator.position = set_d.spawn
+	operator.velocity = Vector3.ZERO
+	operator.heading = PI
+	_pchest = { "at": set_d.chest_at, "node": set_d.chest, "t": 0.0, "open": false }
+	_title.text = "%s  ·  THE WAY ON" % _dname().to_upper()
+	_objective.text = "Down to %s" % String(_stages()[stage + 1].name)
+	for e in shades:
+		if is_instance_valid(e.mover):
+			e.mover.position = operator.position + Vector3(1.5, 0, 1.0)
+
+func _open_passage_chest() -> void:
+	_pchest.open = true
+	_seal_label.text = ""
+	var seam = (_pchest.node as Node3D).get_node_or_null("Seam")
+	if seam:
+		seam.visible = false
+	var gear := Gear.load_save()
+	var pp := Gear.profile_load()
+	var it := Gear.roll_drop(gear, "elite", 0.0, Gear.operator_power(gear, int(pp.get("level", 1))), randi())
+	if not it.is_empty():
+		Gear.save(gear)
+		controls.toast("ENCOUNTER CHEST · %s" % Gear.drop_text(it))
+	else:
+		controls.toast("ENCOUNTER CHEST · empty")
+
+## a short fade from black over a swap
+func _fade_in() -> void:
+	if _fade == null:
+		_fade = ColorRect.new()
+		_fade.color = Color(0, 0, 0, 0)
+		_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_fade)
+	_fade.color.a = 1.0
+	create_tween().tween_property(_fade, "color:a", 0.0, 0.7)
 
 ## the red world of a crimson rift: its fog and light gone to blood (over whatever land's look the stage has)
 func _crimson_world() -> void:
@@ -1586,6 +1705,9 @@ func _award_triumphs() -> String:
 func _advance() -> void:
 	stage += 1
 	cleared = false
+	_way_t = -1.0
+	in_passage = false
+	_pchest = {}
 	for e in enemies.enemies:
 		e.target.hp = 0.0
 		e.set_meta("gone", true)
@@ -1740,7 +1862,7 @@ func _process(dt: float) -> void:
 	for e in enemies.enemies:
 		if e.state == Enemies.State.PATROL and e.team == 0:
 			e.state = Enemies.State.ENGAGE
-	if not cleared:
+	if not cleared or (walks() and (in_passage or _way_t >= 0.0)):
 		run_t += dt
 		operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
 		if controls.take_next():
@@ -1750,6 +1872,7 @@ func _process(dt: float) -> void:
 	controls.weapon_name.text = g.display_name()
 	controls.ammo.text = ("RELOADING" if g.reloading > 0.0 else g.ammo_text())
 	_step_stage(dt)
+	_step_walk(dt)
 	_step_bind(dt)
 	_gauge.size.x = 300.0 * pressure / 100.0
 	_gauge.color = Color(1.0, 0.62, 0.25).lerp(Color(1.0, 0.25, 0.15), pressure / 100.0)
