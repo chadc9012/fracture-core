@@ -193,6 +193,7 @@ func _family() -> void:
 			_button(r, "SPEND TIME", func(): _do(Life.date(p, id)))
 			if Life.affinity(p, id) >= 100:
 				_button(r, "PROPOSE 💍", func(): _do(Life.propose(p, id)))
+		_homes()
 		return
 	var who: Dictionary = People.by_id(spouse)
 	var head := _card()
@@ -203,7 +204,13 @@ func _family() -> void:
 	var r := _row(head)
 	_button(r, "FAMILY DINNER", func(): _do(Life.dinner(p)))
 	_button(r, "A CHILD", func(): _do(Life.child(p)))
-	_note("HOMES · a child needs a room of their own")
+	_homes()
+
+## every home for sale — the condo towers on both avenues and the casino's residences too (owner, Dec 2); walk
+## through them at the SKYLINE RESIDENCES / NEON HEIGHTS doors or the casino's RESIDENCES level
+func _homes() -> void:
+	var f: Dictionary = Life.state(p).family
+	_note("HOMES · a child needs a room of their own · walk through the condos at the avenue's RESIDENCES doors")
 	var owned: Array = f.get("homes", ["apartment"])
 	for hm in Life.HOMES:
 		var hr := _row(_box)

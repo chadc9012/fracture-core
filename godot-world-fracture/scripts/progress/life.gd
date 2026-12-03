@@ -58,12 +58,35 @@ const DATE_COST := 150
 const DATE_GAIN := 12
 const DATE_GAP := 4 * HOUR
 const RING := 5000
+## `tower` / `kind` / `style`: homes you can walk through (owner, Dec 2: condos and penthouses in the casino, in Nexus City
+## and in Neon City) — condo_view.gd shows the "skyline" and "heights" towers' units, casino_interior.gd the "casino" ones
 const HOMES := [
 	{ "id": "apartment", "name": "Apartment 12-04", "place": "Nexus City Residences", "cost": 0, "rooms": 1 },
 	{ "id": "townhouse", "name": "Riverside townhouse", "place": "Nexus City · Riverside", "cost": 40000, "rooms": 3 },
 	{ "id": "villa", "name": "Azure Keys villa", "place": "Nexus Region · Azure Keys", "cost": 120000, "rooms": 4 },
-	{ "id": "penthouse", "name": "Grand Casino penthouse", "place": "Neon City · Grand Casino", "cost": 250000, "rooms": 4 },
+	{ "id": "penthouse", "name": "Grand Casino penthouse", "place": "Neon City · Grand Casino", "cost": 250000, "rooms": 4, "tower": "casino", "kind": "grand" },
+	# Skyline Residences, Nexus City (the avenue's condo tower)
+	{ "id": "skyline-studio", "name": "Skyline studio 18-07", "place": "Nexus City · Skyline Residences", "cost": 18000, "rooms": 1, "tower": "skyline", "kind": "studio", "style": "nexus", "floor": 18 },
+	{ "id": "skyline-condo", "name": "Skyline condo 27-02", "place": "Nexus City · Skyline Residences", "cost": 52000, "rooms": 3, "tower": "skyline", "kind": "condo", "style": "nexus", "floor": 27 },
+	{ "id": "skyline-penthouse", "name": "Skyline penthouse", "place": "Nexus City · Skyline Residences", "cost": 150000, "rooms": 5, "tower": "skyline", "kind": "penthouse", "style": "nexus", "floor": 48 },
+	# Neon Heights, Neon City
+	{ "id": "heights-loft", "name": "Neon Heights loft 21-11", "place": "Neon City · Neon Heights", "cost": 24000, "rooms": 1, "tower": "heights", "kind": "studio", "style": "neon", "floor": 21 },
+	{ "id": "heights-condo", "name": "Neon Heights condo 33-05", "place": "Neon City · Neon Heights", "cost": 60000, "rooms": 3, "tower": "heights", "kind": "condo", "style": "neon", "floor": 33 },
+	{ "id": "heights-penthouse", "name": "Neon Heights penthouse", "place": "Neon City · Neon Heights", "cost": 170000, "rooms": 5, "tower": "heights", "kind": "penthouse", "style": "neon", "floor": 55 },
+	# the Grand Casino's residence floors, under the Grand penthouse
+	{ "id": "casino-condo", "name": "Grand Casino residence 41-A", "place": "Neon City · Grand Casino", "cost": 90000, "rooms": 3, "tower": "casino", "kind": "condo", "style": "casino", "floor": 41 },
+	{ "id": "casino-sky-penthouse", "name": "Grand Casino sky penthouse 52", "place": "Neon City · Grand Casino", "cost": 200000, "rooms": 5, "tower": "casino", "kind": "penthouse", "style": "casino", "floor": 52 },
 ]
+
+## the homes in one tower ("skyline", "heights", "casino"), in the order they're listed
+static func homes_in(tower: String) -> Array:
+	return HOMES.filter(func(h): return String(h.get("tower", "")) == tower)
+
+static func owns_home(p: Dictionary, id: String) -> bool:
+	return id == "apartment" or id in (state(p).family.get("homes", ["apartment"]) as Array)
+
+static func home_now(p: Dictionary) -> String:
+	return String(state(p).family.get("home", "apartment"))
 const CHILD_NAMES := ["Ari", "Maya", "Noah", "Zuri", "Leo", "Iris", "Kofi", "Sol", "Juno", "Rex"]
 const CHILD_GAP := DAY
 const DINNER_XP := 150            # per head at the table, once a day

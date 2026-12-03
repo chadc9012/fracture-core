@@ -6,6 +6,11 @@ const Phone := preload("res://scripts/phone.gd")
 ##  - THE PENTHOUSE: the prestige residence on the 60th floor — a glass-walled living room over the night city, a grand
 ##    piano, a kitchen island and a bedroom, the private crafting studio, a lit weapon wall and the equipment vault, and a
 ##    terrace with an infinity pool.
+##  - THE GOLDEN LOTUS SPA (owner, Dec 2): level 35 — an indoor pool and a hot tub under gold coffers, a cedar sauna,
+##    a steam room, three treatment rooms, a relaxation lounge at the glass; SPA DAY buys you a session (a buff in the
+##    missions, merchants.gd "pampered")
+##  - THE RESIDENCES (owner, Dec 2): residence 41-A and the sky penthouse on 52 (residences.gd, life.gd HOMES tower
+##    "casino"), for sale with the Grand penthouse — the panel at the bottom right buys or moves you in
 ##  - THE SKYDECK: the rooftop concert venue — a truss stage with an LED wall, speaker stacks, sweeping beams, a band and a
 ##    crowd that moves to the beat, the skyline all round.
 ## All original names. Views step through NEXT VIEW; the level buttons ride the elevator.
@@ -15,6 +20,12 @@ const Materials := preload("res://scripts/city/materials.gd")
 const FLOOR_Y := 0.0
 const PENT_Y := 240.0
 const ROOF_Y := 262.0
+const SPA_Y := 118.0
+const SPA_COST := 400
+const Residences := preload("res://scripts/city/residences.gd")
+const Life := preload("res://scripts/progress/life.gd")
+const Gear := preload("res://scripts/gear/gear_store.gd")
+const Merchants := preload("res://scripts/npc/merchants.gd")
 const GOLD := Color(0.95, 0.72, 0.32)
 const CRIMSON := Color(0.55, 0.05, 0.09)
 const VIOLET := Color(0.62, 0.22, 1.0)
@@ -72,6 +83,8 @@ func _ready() -> void:
 	_floor()
 	_penthouse()
 	_skydeck()
+	_spa()
+	_residences()
 	_merge_static()
 	cam = Camera3D.new()
 	cam.fov = 62.0
@@ -94,6 +107,8 @@ func _ready() -> void:
 	add.call("FLOOR", func(): show_view(0))
 	add.call("PENTHOUSE", func(): show_view(4))
 	add.call("SKYDECK", func(): show_view(7))
+	add.call("SPA", func(): show_view(_spa_at))
+	add.call("RESIDENCES", func(): show_view(_res_at))
 	_title = Label.new()
 	_title.add_theme_font_size_override("font_size", 22)
 	_title.add_theme_color_override("font_color", GOLD)
@@ -102,6 +117,7 @@ func _ready() -> void:
 	_title.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	_title.position = Vector2(20, -56)
 	add_child(_title)
+	_sale_panel()
 	show_view(0)
 
 func show_view(i: int) -> void:
@@ -109,6 +125,89 @@ func show_view(i: int) -> void:
 	cam.position = _views[_view][1]
 	cam.look_at(_views[_view][2])
 	_title.text = "NEON CITY GRAND CASINO · " + String(_views[_view][0])
+	_refresh_sale()
+
+# --------------------------------------------------------------------------------------------- buying a home, a spa day
+var profile: Dictionary = {}
+var persist := true            # tests: false keeps the profile in memory
+var _spa_at := 0
+var _res_at := 0
+var _sale: PanelContainer
+var _sale_info: Label
+var _sale_btn: Button
+var _sale_nex: Label
+
+## the home a view shows ("penthouse" for the Grand penthouse's views; "" elsewhere), or "spa"
+func view_home() -> String:
+	var v: Array = _views[_view]
+	if v.size() > 3:
+		return String(v[3])
+	return "penthouse" if String(v[0]).begins_with("PENTHOUSE") else ""
+
+func _sale_panel() -> void:
+	if profile.is_empty():
+		profile = Gear.profile_load()
+	_sale = PanelContainer.new()
+	_sale.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	_sale.position = Vector2(-470, -150)
+	_sale.custom_minimum_size = Vector2(450, 0)
+	add_child(_sale)
+	var v := VBoxContainer.new()
+	_sale.add_child(v)
+	_sale_nex = Label.new()
+	_sale_nex.add_theme_font_size_override("font_size", 15)
+	v.add_child(_sale_nex)
+	_sale_info = Label.new()
+	_sale_info.add_theme_font_size_override("font_size", 17)
+	_sale_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(_sale_info)
+	_sale_btn = Button.new()
+	_sale_btn.custom_minimum_size = Vector2(0, 44)
+	_sale_btn.pressed.connect(_sale_pressed)
+	v.add_child(_sale_btn)
+
+func _refresh_sale(msg := "") -> void:
+	if _sale == null:
+		return
+	var hid := view_home()
+	_sale.visible = hid != ""
+	if hid == "":
+		return
+	_sale_nex.text = "%d Nex in your wallet" % int(profile.get("nex", 0))
+	if hid == "spa":
+		var buffs := Merchants.active(profile, int(Time.get_unix_time_from_system()))
+		_sale_info.text = (msg + "\n" if msg != "" else "") + "THE GOLDEN LOTUS SPA · a day of sauna, steam, the pool and a massage: +25 health and a lighter step in the missions for 90 minutes%s" % ((" · now: " + ", ".join(PackedStringArray(buffs.labels))) if not (buffs.labels as Array).is_empty() else "")
+		_sale_btn.text = "SPA DAY · %d Nex" % SPA_COST
+		_sale_btn.disabled = int(profile.get("nex", 0)) < SPA_COST
+		return
+	var h := Life.home(hid)
+	_sale_info.text = (msg + "\n" if msg != "" else "") + "%s · %s\n%d room%s · %d Nex" % [String(h.name), String(h.place), int(h.rooms), "" if int(h.rooms) == 1 else "s", int(h.cost)]
+	if Life.home_now(profile) == hid:
+		_sale_btn.text = "YOUR HOME"
+		_sale_btn.disabled = true
+	elif Life.owns_home(profile, hid):
+		_sale_btn.text = "MOVE IN"
+		_sale_btn.disabled = false
+	else:
+		_sale_btn.text = "BUY & MOVE IN · %d Nex" % int(h.cost)
+		_sale_btn.disabled = int(profile.get("nex", 0)) < int(h.cost)
+
+func _sale_pressed() -> void:
+	var hid := view_home()
+	var msg := ""
+	if hid == "spa":
+		if int(profile.get("nex", 0)) < SPA_COST:
+			msg = "Needs %d Nex" % SPA_COST
+		else:
+			profile.nex = int(profile.nex) - SPA_COST
+			Merchants.give(profile, "pampered", 90, int(Time.get_unix_time_from_system()))
+			msg = "Relaxed, steamed and kneaded. You feel ten years younger."
+	elif hid != "":
+		var r := Life.move(profile, hid)
+		msg = String(r.msg)
+	if persist:
+		Gear.profile_save(profile)
+	_refresh_sale(msg)
 
 func _process(delta: float) -> void:
 	_t += delta
@@ -1259,6 +1358,162 @@ func _palm(base: Vector3, h: float) -> void:
 		var a := TAU * k / 9.0
 		var f := _box(Vector3(0.5, 0.02, 2.4), top + Vector3(cos(a) * 1.0, -0.35, sin(a) * 1.0), leaf)
 		f.rotation = Vector3(0.45, -a + PI / 2, 0)
+
+# --------------------------------------------------------------------------------------------- the spa
+## THE GOLDEN LOTUS SPA, level 35 (owner, Dec 2): 36 x 28 m under gold coffers, glass to the city on the north
+func _spa() -> void:
+	var y := SPA_Y
+	var w := 36.0
+	var d := 28.0
+	var marble: Material = Materials.pbr("marble_01", Color(0.95, 0.93, 0.9), 3.0, 0.25) if Materials.has("marble_01") else flat(Color(0.9, 0.88, 0.84), 0.2)
+	var fl := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(w, d)
+	fl.mesh = pm
+	fl.material_override = marble
+	fl.position = Vector3(0, y, 0)
+	world.add_child(fl)
+	_box(Vector3(w + 0.6, 0.6, d + 0.6), Vector3(0, y - 0.31, 0), flat(Color(0.1, 0.1, 0.11), 0.8))
+	var wall := flat(Color(0.12, 0.1, 0.09), 0.7)
+	_box(Vector3(w, 0.4, d), Vector3(0, y + 5.7, 0), flat(Color(0.06, 0.05, 0.05), 0.6))
+	_box(Vector3(0.3, 5.5, d), Vector3(w * 0.5, y + 2.75, 0), wall)
+	_box(Vector3(0.3, 5.5, d), Vector3(-w * 0.5, y + 2.75, 0), wall)
+	_box(Vector3(w, 5.5, 0.3), Vector3(0, y + 2.75, d * 0.5), wall)
+	_box(Vector3(w, 5.5, 0.06), Vector3(0, y + 2.75, -d * 0.5), glass())
+	for k in 13:
+		_box(Vector3(0.1, 5.5, 0.14), Vector3(-w * 0.5 + k * w / 12.0, y + 2.75, -d * 0.5), flat(GOLD, 0.25, 1.0, 0.5))
+	# gold coffers in the ceiling, each with a warm light panel
+	for cx in 6:
+		for cz in 4:
+			var at := Vector3(-15.0 + cx * 6.0, y + 5.45, -10.5 + cz * 7.0)
+			_box(Vector3(5.6, 0.08, 0.12), at + Vector3(0, 0, -3.3), flat(GOLD, 0.25, 1.0, 0.6))
+			_box(Vector3(0.12, 0.08, 6.6), at + Vector3(-2.8, 0, 0), flat(GOLD, 0.25, 1.0, 0.6))
+			_box(Vector3(3.0, 0.03, 3.0), at + Vector3(0, 0.02, 0), flat(Color(1.0, 0.86, 0.66), 1.0, 0.0, 1.8))
+	_label("THE GOLDEN LOTUS SPA", Vector3(0, y + 4.3, d * 0.5 - 0.2), PI, GOLD, 90, 0.011)
+	# the indoor pool: steps in, columns round it, lit water
+	var water := _shader("""
+shader_type spatial;
+uniform vec3 deep : source_color = vec3(0.0, 0.3, 0.42);
+uniform vec3 glow : source_color = vec3(0.25, 0.85, 1.0);
+void fragment() {
+	float w = sin(UV.x * 34.0 + TIME * 1.2) * cos(UV.y * 22.0 - TIME * 0.9) * 0.5 + 0.5;
+	ALBEDO = deep;
+	EMISSION = glow * (0.3 + 0.35 * w);
+	ROUGHNESS = 0.02;
+	METALLIC = 0.1;
+}
+""")
+	_box(Vector3(15.0, 0.25, 7.0), Vector3(-5.0, y + 0.12, -4.0), flat(Color(0.9, 0.88, 0.84), 0.3))
+	var pool := MeshInstance3D.new()
+	var pp := PlaneMesh.new()
+	pp.size = Vector2(14.0, 6.0)
+	pool.mesh = pp
+	pool.material_override = water
+	pool.position = Vector3(-5.0, y + 0.26, -4.0)
+	world.add_child(pool)
+	_box(Vector3(14.2, 0.04, 0.12), Vector3(-5.0, y + 0.27, -7.05), flat(Color(0.3, 0.9, 1.0), 0.2, 0.0, 3.0))
+	_light(Vector3(-5.0, y + 1.0, -4.0), Color(0.3, 0.85, 1.0), 1.4, 12.0)
+	for k in 5:
+		for zz: float in [-8.2, 0.2]:
+			_cyl(0.32, 5.4, Vector3(-12.5 + k * 3.75, y + 2.7, zz), flat(Color(0.92, 0.89, 0.84), 0.35))
+			_cyl(0.42, 0.25, Vector3(-12.5 + k * 3.75, y + 5.3, zz), flat(GOLD, 0.25, 1.0, 0.5))
+	# the round hot tub by the glass
+	_cyl(2.2, 0.7, Vector3(9.0, y + 0.35, -8.0), flat(Color(0.9, 0.88, 0.84), 0.3), null, -1.0, 32)
+	var tub := MeshInstance3D.new()
+	var tc := CylinderMesh.new()
+	tc.top_radius = 2.0
+	tc.bottom_radius = 2.0
+	tc.height = 0.04
+	tc.radial_segments = 32
+	tub.mesh = tc
+	tub.material_override = water
+	tub.position = Vector3(9.0, y + 0.69, -8.0)
+	world.add_child(tub)
+	_light(Vector3(9.0, y + 1.2, -8.0), Color(0.3, 0.85, 1.0), 1.0, 6.0)
+	# the cedar sauna: a cabin with a glass front, tiered benches and a stove glowing orange
+	var cedar: Material = Materials.pbr("brown_planks_03", Color(1.15, 0.85, 0.6), 2.0, 0.8) if Materials.has("brown_planks_03") else flat(Color(0.6, 0.4, 0.25), 0.7)
+	var sx := 12.5
+	var sz := 7.5
+	_box(Vector3(5.0, 3.0, 0.15), Vector3(sx, y + 1.5, sz + 2.5), cedar)
+	_box(Vector3(0.15, 3.0, 5.0), Vector3(sx + 2.5, y + 1.5, sz), cedar)
+	_box(Vector3(0.15, 3.0, 5.0), Vector3(sx - 2.5, y + 1.5, sz), cedar)
+	_box(Vector3(5.0, 0.15, 5.0), Vector3(sx, y + 3.0, sz), cedar)
+	_box(Vector3(5.0, 3.0, 0.05), Vector3(sx, y + 1.5, sz - 2.5), glass(Color(0.9, 0.6, 0.3, 0.18)))
+	for t in 2:
+		_box(Vector3(4.6, 0.12, 1.0), Vector3(sx, y + 0.5 + t * 0.55, sz + 1.6 - t * 0.0 - 0.9 * (1 - t)), cedar)
+	_box(Vector3(0.8, 0.8, 0.8), Vector3(sx - 1.6, y + 0.4, sz - 1.4), flat(Color(0.12, 0.12, 0.12), 0.5, 0.6))
+	_box(Vector3(0.7, 0.18, 0.7), Vector3(sx - 1.6, y + 0.88, sz - 1.4), flat(Color(1.0, 0.45, 0.12), 1.0, 0.0, 4.0))
+	_light(Vector3(sx, y + 2.2, sz), Color(1.0, 0.6, 0.3), 1.5, 5.0)
+	_label("SAUNA", Vector3(sx, y + 2.6, sz - 2.56), PI, GOLD, 48, 0.006)
+	# the steam room beside it: frosted glass, a mosaic bench, mist
+	var sx2 := 6.5
+	_box(Vector3(5.0, 3.0, 0.05), Vector3(sx2, y + 1.5, sz - 2.5), glass(Color(0.85, 0.9, 0.95, 0.45)))
+	_box(Vector3(0.15, 3.0, 5.0), Vector3(sx2 - 2.5, y + 1.5, sz), flat(Color(0.3, 0.45, 0.5), 0.4))
+	_box(Vector3(5.0, 3.0, 0.15), Vector3(sx2, y + 1.5, sz + 2.5), flat(Color(0.3, 0.45, 0.5), 0.4))
+	_box(Vector3(5.0, 0.15, 5.0), Vector3(sx2, y + 3.0, sz), flat(Color(0.3, 0.45, 0.5), 0.4))
+	_box(Vector3(4.6, 0.5, 0.9), Vector3(sx2, y + 0.25, sz + 1.9), flat(Color(0.2, 0.5, 0.6), 0.3))
+	var mist := flat(Color(0.92, 0.95, 1.0), 1.0, 0.0, 0.4)
+	mist.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mist.albedo_color.a = 0.25
+	for k in 4:
+		_box(Vector3(4.6, 0.6, 4.6), Vector3(sx2, y + 0.6 + k * 0.6, sz), mist)
+	_label("STEAM", Vector3(sx2, y + 2.6, sz - 2.56), PI, GOLD, 48, 0.006)
+	# three treatment rooms along the west wall: partitions, massage tables with towels, candles, a curtain
+	for k in 3:
+		var rz := -9.0 + k * 6.5
+		_box(Vector3(6.0, 3.2, 0.12), Vector3(-15.0, y + 1.6, rz - 3.0), wall)
+		var table := Vector3(-15.0, y, rz)
+		_box(Vector3(2.0, 0.7, 0.75), table + Vector3(0, 0.35, 0), flat(Color(0.25, 0.17, 0.12), 0.5))
+		_box(Vector3(2.0, 0.12, 0.8), table + Vector3(0, 0.76, 0), flat(Color(0.95, 0.93, 0.88), 0.9))
+		_box(Vector3(0.6, 0.06, 0.82), table + Vector3(0.4, 0.84, 0), flat(GOLD.lightened(0.3), 0.9))
+		for c in 3:
+			_cyl(0.04, 0.12, Vector3(-17.4, y + 1.0, rz - 0.6 + c * 0.6), flat(Color(1.0, 0.8, 0.5), 0.5, 0.0, 4.0))
+		_box(Vector3(0.05, 3.0, 2.8), Vector3(-12.0, y + 1.5, rz + 1.4), flat(Color(0.75, 0.62, 0.45), 0.95))   # curtain
+		_light(Vector3(-15.0, y + 2.4, rz), Color(1.0, 0.75, 0.5), 0.7, 4.5)
+	_box(Vector3(6.0, 3.2, 0.12), Vector3(-15.0, y + 1.6, 10.5), wall)
+	_label("TREATMENT ROOMS", Vector3(-12.1, y + 3.4, 0.0), -PI * 0.5, GOLD, 48, 0.006)
+	# the relaxation lounge at the glass: loungers with folded towels, plants, a tea table
+	for k in 6:
+		var lx := 1.5 + k * 1.6
+		_box(Vector3(0.8, 0.3, 2.0), Vector3(lx, y + 0.15, -11.8), flat(Color(0.95, 0.94, 0.9), 0.9))
+		_box(Vector3(0.8, 0.5, 0.1), Vector3(lx, y + 0.5, -10.9), flat(Color(0.95, 0.94, 0.9), 0.9)).rotation.x = 0.6
+		_box(Vector3(0.4, 0.12, 0.3), Vector3(lx, y + 0.36, -12.4), flat(GOLD.lightened(0.35), 0.9))
+	_box(Vector3(2.4, 0.75, 0.8), Vector3(-12.0, y + 0.38, -12.5), flat(Color(0.25, 0.17, 0.12), 0.4))
+	for k in 4:
+		_cyl(0.06, 0.1, Vector3(-12.8 + k * 0.5, y + 0.8, -12.5), flat(Color(0.95, 0.95, 0.92), 0.3))
+	for p: Vector3 in [Vector3(-17, y, -13), Vector3(17, y, -13), Vector3(17, y, 13), Vector3(0, y, 13), Vector3(-6, y, 3.5)]:
+		_cyl(0.35, 0.7, p + Vector3(0, 0.35, 0), flat(Color(0.1, 0.1, 0.1), 0.3, 0.3))
+		_palm(p + Vector3(0, 0.7, 0), 2.6)
+	# the reception desk by the elevators
+	_box(Vector3(6.0, 1.1, 1.2), Vector3(0.0, y + 0.55, 10.5), flat(Color(0.06, 0.05, 0.05), 0.2, 0.3))
+	_box(Vector3(6.2, 0.06, 1.4), Vector3(0.0, y + 1.13, 10.5), flat(GOLD, 0.25, 1.0, 0.6))
+	_crown(Vector3(0.0, y + 2.6, 13.8), 0.6, flat(GOLD, 0.25, 1.0, 1.4))
+	# people in white robes: guests by the pool and the lounge, an attendant at the desk
+	var r := RandomNumberGenerator.new()
+	r.seed = 3535
+	var robe := Color(0.95, 0.94, 0.9)
+	_person(Vector3(0.0, y, 11.6), PI, 0, Color(0.08, 0.08, 0.1), r)
+	for p: Vector3 in [Vector3(-9.0, y, -0.5), Vector3(3.5, y, -6.0), Vector3(-1.0, y, -0.8), Vector3(13.0, y, -4.0)]:
+		_person(p, r.randf() * TAU, 0, robe, r)
+	_light(Vector3(-5.0, y + 4.8, 4.0), Color(1.0, 0.85, 0.65), 1.6, 18.0, true)
+	_light(Vector3(10.0, y + 4.8, 0.0), Color(1.0, 0.85, 0.65), 1.2, 14.0)
+	_spa_at = _views.size()
+	_views.append(["THE GOLDEN LOTUS SPA · POOL", Vector3(15.5, y + 2.3, -1.5), Vector3(-10.0, y + 0.3, -5.0), "spa"])
+	_views.append(["THE GOLDEN LOTUS SPA · SAUNA & STEAM", Vector3(2.0, y + 1.7, 0.5), Vector3(11.0, y + 1.2, 8.0), "spa"])
+	_views.append(["THE GOLDEN LOTUS SPA · TREATMENT ROOMS", Vector3(-10.5, y + 1.7, 9.0), Vector3(-15.5, y + 0.8, -5.0), "spa"])
+	_views.append(["THE GOLDEN LOTUS SPA · LOUNGE", Vector3(-4.0, y + 1.7, -9.5), Vector3(14.0, y + 0.4, -12.5), "spa"])
+
+# --------------------------------------------------------------------------------------------- the residences
+## residence 41-A and the sky penthouse on 52 (life.gd HOMES tower "casino"), built by residences.gd in the casino's look
+func _residences() -> void:
+	var rb := Residences.new(world, "casino")
+	_res_at = _views.size()
+	for h in Life.homes_in("casino"):
+		if String(h.get("kind", "")) == "grand":
+			continue     # the Grand penthouse is the PENTHOUSE level (views 4-6)
+		var o := Vector3(0, float(h.floor) * 3.4, 0)
+		for v in rb.unit(o, String(h.kind), String(h.name).to_upper()):
+			_views.append([v[0].replace("PENTHOUSE ·", "SKY PENTHOUSE ·").replace("CONDO ·", "RESIDENCE ·"), v[1], v[2], String(h.id)])
 
 # --------------------------------------------------------------------------------------------- the skydeck
 func _skydeck() -> void:

@@ -23,6 +23,7 @@ const EFFECTS := {
 	"buzz": { "label": "Caffeinated", "run": 1.12, "blurb": "runs 12 % faster in the missions" },
 	"rush": { "label": "Overclocked", "run": 1.2, "blurb": "runs 20 % faster in the missions" },
 	"plated": { "label": "Plated", "max_hp": 30.0, "blurb": "+30 health in the missions" },
+	"pampered": { "label": "Pampered", "max_hp": 25.0, "run": 1.08, "blurb": "+25 health and 8 % faster in the missions" },   # the casino spa
 }
 
 ## the counters: keeper id → their stall and wares. A ware: id, name, price (Nex), stock (a day), effect, minutes,

@@ -54,6 +54,9 @@ const DOORS := [
 	{ "id": "forge", "label": "THE ANVIL · FORGE", "x": -1.0, "z": -132.0, "color": Color(1.0, 0.55, 0.2), "kind": "door", "style": "any" },
 	# the Tower (owner, Dec 1: a Destiny Tower hub; interiors.gd "tower"): the vendors, the bounty board, Postmaster, Vault
 	{ "id": "tower", "label": "THE TOWER · VANGUARD PLAZA", "x": -1.0, "z": 140.0, "color": Color(0.96, 0.82, 0.4), "kind": "door", "style": "nexus" },
+	# the condo towers (owner, Dec 2: "more condos in game in nexus and Neon city"; condo_view.gd, life.gd HOMES)
+	{ "id": "condos", "label": "SKYLINE RESIDENCES · CONDOS", "x": 1.0, "z": 190.0, "color": Color(1.0, 0.82, 0.58), "kind": "door", "style": "nexus" },
+	{ "id": "condos", "label": "NEON HEIGHTS · CONDOS", "x": 1.0, "z": 190.0, "color": Color(0.2, 0.85, 1.0), "kind": "door", "style": "neon" },
 	{ "id": "metro", "label": "METRO · CENTRAL LINE", "x": 1.0, "z": -118.0, "color": Color(0.3, 0.75, 1.0), "kind": "metro", "style": "any" },
 ]
 var _door_spots: Array = []     # [{id, label, pos}]
@@ -891,7 +894,7 @@ func _process(dt: float) -> void:
 		return
 	if cel:
 		cel.on = cel_forced or in_black_market() or (life != null and life.busy()) or (skate != null and skate.busy())
-	if mall_overlay or casino_overlay or sports_overlay or garage_overlay or inventory_overlay or shop_overlay:
+	if mall_overlay or casino_overlay or condo_overlay or sports_overlay or garage_overlay or inventory_overlay or shop_overlay:
 		return
 	if enemies:
 		enemies.step(minf(dt, 0.05))
@@ -2693,6 +2696,8 @@ func _enter_door(id: String) -> void:
 			open_mall()
 		"casino":
 			open_casino()
+		"condos":
+			open_condos()
 		"sports":
 			open_sports()
 		"apex", "rusty":
@@ -2847,6 +2852,23 @@ func open_casino() -> void:
 	casino_overlay.closed.connect(close_casino)
 	add_child(casino_overlay)
 	_vp.render_target_update_mode = SubViewport.UPDATE_DISABLED   # the street isn't seen while inside
+
+## a condo tower: Skyline Residences on Nexus City's avenue, Neon Heights on Neon City's (condo_view.gd)
+var condo_overlay: Control
+func open_condos() -> void:
+	if condo_overlay or casino_overlay or mall_overlay or garage_overlay or sports_overlay:
+		return
+	condo_overlay = preload("res://scripts/city/condo_view.gd").new()
+	condo_overlay.tower = "heights" if style == "neon" else "skyline"
+	condo_overlay.closed.connect(close_condos)
+	add_child(condo_overlay)
+	_vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+
+func close_condos() -> void:
+	if condo_overlay:
+		condo_overlay.queue_free()
+		condo_overlay = null
+		_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 
 func close_casino() -> void:
 	if casino_overlay:
