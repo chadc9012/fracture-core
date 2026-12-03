@@ -141,6 +141,7 @@ const Mall = preload("res://scripts/city/mall_interior.gd")
 const ClothingStore = preload("res://scripts/city/clothing_store.gd")
 const Casino = preload("res://scripts/city/casino_interior.gd")
 const CasinoTower := preload("res://scripts/city/casino_tower.gd")
+const CasinoFront := preload("res://scripts/city/casino_frontage.gd")
 const Sports = preload("res://scripts/city/sports_district.gd")
 const OperatorPlayer = preload("res://scripts/player/operator_player.gd")
 const TouchControls = preload("res://scripts/player/touch_controls.gd")
@@ -187,6 +188,7 @@ var armed := true
 var _area := ""
 var _casino_at := Vector3.INF
 var _casino_tower: Node3D     # the 380 m tower behind the podium; its neon cycles colours (owner, Nov 22)
+var _casino_front: Node3D     # the Las Vegas front: porte-cochère, red carpet, the marquee on the roof (owner, Dec 3)
 var _tower_clock := 0.0
 var civilians: Node3D
 ## the city's named people (scripts/npc/: tier 2 / 3 NPCs with jobs, schedules and memory); Nexus and Neon City
@@ -1631,6 +1633,7 @@ func _buildings() -> void:
 					_casino_at = b.position
 					# the tower rises behind the podium, its foot clear of the podium's back
 					_casino_tower = CasinoTower.build(world, Vector3(side * (half + size.z + CasinoTower.RADIUS + 4.0), 0.0, b.position.z))
+					_casino_front = CasinoFront.build(world, Vector3(side * half, 0.0, b.position.z), -side, size)
 			z += width + _rng.randf_range(0.0, 1.5)
 			k += 1
 
@@ -2669,6 +2672,7 @@ func _step_dressing(dt: float) -> void:
 	if _casino_tower:
 		_tower_clock += dt
 		CasinoTower.step(_casino_tower, _tower_clock)
+		CasinoFront.step(_casino_front, _tower_clock)
 	for i in _rings.size():
 		(_rings[i] as MeshInstance3D).rotation.y += dt * (0.12 + 0.05 * i) * (1.0 if i % 2 == 0 else -1.0)
 	if _train:
