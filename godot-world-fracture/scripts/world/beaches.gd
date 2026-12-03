@@ -20,7 +20,9 @@ const SHELF_M := 42.0      # how far out the sandy shelf reaches
 const SAND_M := 30.0       # how far inland the sand itself runs (the rest of the profile greens back in)
 const CLIFF_H := 7.0
 const BLUFF_MAX := 28.0    # higher than this at the water is a mountain wall: no beach is cut under it
-const CUT_M := 24.0        # how far into a bluff the beach at its foot is cut
+const CUT_M := 24.0
+const PORT_M := 240.0      # round a harbour nothing is reshaped
+const PORT_WORDS := ["port", "dock", "marina", "pier", "ferry", "harbor", "harbour", "wharf", "quay", "yacht"]        # how far into a bluff the beach at its foot is cut
 const EDGE_M := 34.0       # a low coast at the map's edge: this much of it (on average) goes under as the shelf       # land higher than this over the water at the coast stays a cliff / headland
 const RISE := 0.062        # metres up per metre inland
 const FALL := 0.072        # metres down per metre out
@@ -130,6 +132,16 @@ static func shape(r: Node) -> int:
 	edge.resize(n * n)
 	var keep := PackedByteArray()       # roads, buildings, places: their ground is not touched
 	keep.resize(n * n)
+	# the harbours (a seaport, docks, a marina, a pier, a ferry): their water keeps its depth for the boats and the subs
+	# that start there (Skyways' watercraft dive from the Nexus seaport), and their shore stays as built
+	var ports: Array[Vector2] = []
+	for poi in (r.m.get("pois", []) as Array):
+		var tag := "%s %s" % [String(poi.get("cat", "")), String(poi.get("id", ""))]
+		tag = tag.to_lower().replace("airport", "")
+		for word in PORT_WORDS:
+			if tag.to_lower().contains(word):
+				ports.append(r._loc(float(poi.x), float(poi.z)))
+				break
 	for j in n:
 		for i in n:
 			var k := j * n + i
@@ -142,6 +154,10 @@ static func shape(r: Node) -> int:
 			var ci := clampi(int((lx / span + 0.5) * clear_n), 0, clear_n - 1)
 			var cj := clampi(int((lz / span + 0.5) * clear_n), 0, clear_n - 1)
 			keep[k] = clear[cj * clear_n + ci]
+			for pt in ports:
+				if pt.distance_to(Vector2(lx, lz)) < PORT_M:
+					keep[k] = 1
+					break
 			# past the map's square is open sea (the skirt sinks 18 m under the water): a low wild coast running into the
 			# edge was a straight green wall there. Its outermost band becomes the sea's sandy shelf, a cove-ragged width
 			var db := float(mini(mini(i, j), mini(n - 1 - i, n - 1 - j))) * cell
