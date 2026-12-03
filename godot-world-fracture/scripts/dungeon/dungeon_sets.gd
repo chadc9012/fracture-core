@@ -793,6 +793,154 @@ static func core_shaft(world: Node3D) -> Dictionary:
 			"ambient": Color(0.22, 0.3, 0.5), "ambient_e": 0.7, "fog": Color(0.24, 0.3, 0.42), "fog_d": 0.006, "haze": Color(0.85, 0.66, 0.44) },
 	}
 
+## --- the boss arenas' look (owner, Dec 3: the boss rooms get the courses' treatment) ---------------------------------
+## Nothing here is walked on or in the boss's way: the floor stays flat at y 0, everything else stands in the band between
+## the ring of columns and the wall, up the walls or overhead.
+
+## the arena floor as worn pavers (one merged mesh, a hair under y 0 — the floor is the set's ground): rings of slabs
+## round the centre, chipped, cracked and settled ones among them
+static func _arena_floor(root: Node3D, r: float, mat: Material, seed_n: int) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_n * 7 + 3
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)      # flat: each face its own normal (smoothed, the pavers' tops shaded in shards)
+	var ring_w := 1.7
+	var rr := 0.0
+	var ring_i := 0
+	while rr < r:
+		var r0 := rr
+		var r1 := minf(rr + ring_w, r)
+		var mid := (r0 + r1) * 0.5
+		var n := maxi(4, int(TAU * mid / 1.9))
+		var off := rng.randf() * TAU
+		for k in n:
+			var a0 := off + TAU * k / n
+			var a1 := off + TAU * (k + 1) / n
+			# a paver: an annular block, a hair short of its neighbours, sunk a little or cracked across
+			var gap := 0.03 / maxf(mid, 0.5)
+			var sink := rng.randf_range(0.0, 0.03)
+			var top := -0.01 - sink
+			var parts := [[a0 + gap, a1 - gap]]
+			if rng.randf() < 0.18:
+				var am := lerpf(a0, a1, rng.randf_range(0.35, 0.65))
+				parts = [[a0 + gap, am - gap * 1.5], [am + gap * 1.5, a1 - gap]]
+			for pa in parts:
+				_annulus(st, maxf(r0 + 0.02, 0.0), r1 - 0.02, pa[0], pa[1], top, top - 0.3)
+		rr = r1
+		ring_i += 1
+	st.generate_normals()
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = mat
+	mi.name = "ArenaFloor"
+	root.add_child(mi)
+
+## one annular paver (inner r0, outer r1, angles a0..a1), top and sides, as triangles into `st` (each wound to face
+## out: Godot's front faces run clockwise seen from the front)
+static func _tri(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, n: Vector3) -> void:
+	if (b - a).cross(c - a).dot(n) > 0.0:
+		var t := b
+		b = c
+		c = t
+	st.add_vertex(a)
+	st.add_vertex(b)
+	st.add_vertex(c)
+
+static func _quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, n: Vector3) -> void:
+	_tri(st, a, b, c, n)
+	_tri(st, a, c, d, n)
+
+static func _annulus(st: SurfaceTool, r0: float, r1: float, a0: float, a1: float, top: float, bottom: float) -> void:
+	var seg := maxi(1, int((a1 - a0) * r1 / 0.6))
+	var dn := Vector3(0, bottom - top, 0)
+	for i in seg:
+		var b0 := lerpf(a0, a1, float(i) / seg)
+		var b1 := lerpf(a0, a1, float(i + 1) / seg)
+		var p00 := Vector3(sin(b0) * r0, top, cos(b0) * r0)
+		var p01 := Vector3(sin(b0) * r1, top, cos(b0) * r1)
+		var p10 := Vector3(sin(b1) * r0, top, cos(b1) * r0)
+		var p11 := Vector3(sin(b1) * r1, top, cos(b1) * r1)
+		var bm := (b0 + b1) * 0.5
+		var radial := Vector3(sin(bm), 0, cos(bm))
+		_quad(st, p00, p01, p11, p10, Vector3.UP)
+		_quad(st, p01, p11, p11 + dn, p01 + dn, radial)
+		if r0 > 0.05:
+			_quad(st, p00, p10, p10 + dn, p00 + dn, -radial)
+	var e0a := Vector3(sin(a0) * r0, top, cos(a0) * r0)
+	var e0b := Vector3(sin(a0) * r1, top, cos(a0) * r1)
+	var e1a := Vector3(sin(a1) * r0, top, cos(a1) * r0)
+	var e1b := Vector3(sin(a1) * r1, top, cos(a1) * r1)
+	_quad(st, e0a, e0b, e0b + dn, e0a + dn, -Vector3(cos(a0), 0, -sin(a0)))
+	_quad(st, e1a, e1b, e1b + dn, e1a + dn, Vector3(cos(a1), 0, -sin(a1)))
+
+## round the arena: stepped buttresses at the wall's joints, a great voussoir arch over a dark recess at each quarter, a
+## broken crown of beams reaching in overhead with wreckage hanging on chains, slabs and drums fallen against the wall
+static func _arena_dress(root: Node3D, R: float, H: float, theme: String, wall: Material, trim: Material, accent: Material, glow: Material, key_col: Color, seed_n: int) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_n * 13 + 5
+	var deep := trim
+	for i in 12:
+		var a := TAU * (i + 0.5) / 12.0
+		var out := Vector3(sin(a), 0, cos(a))
+		var foot := out * (R - 0.2)
+		var depth := 1.7
+		var y0 := 0.0
+		for step in 3:
+			var hgt: float = [13.0, 9.0, 7.0][step]
+			var b := Kit.slab(root, Vector3(2.4 - step * 0.35, hgt, depth), foot - out * depth * 0.5 + Vector3(0, y0 + hgt * 0.5, 0), wall if step != 1 else trim, 0.1)
+			b.rotation.y = a
+			y0 += hgt
+			depth -= 0.45
+	# the quarter arches (between the anchors' quarters, over the wall)
+	for q in 4:
+		var a := TAU * q / 4.0
+		var out := Vector3(sin(a), 0, cos(a))
+		var t := Vector3(cos(a), 0, -sin(a))
+		var base := out * (R - 0.35)
+		var span := 7.0
+		var spring := 8.0
+		var rec := Kit.slab(root, Vector3(span - 0.6, spring + span * 0.5, 0.4), base + Vector3(0, (spring + span * 0.5) * 0.5, 0), deep, 0.04)
+		rec.rotation.y = a
+		for sgn in [-1.0, 1.0]:
+			var pier := Kit.slab(root, Vector3(1.2, spring, 1.2), base + t * sgn * (span * 0.5 + 0.2) - out * 0.4 + Vector3(0, spring * 0.5, 0), wall, 0.08)
+			pier.rotation.y = a
+		var rr := span * 0.5 + 0.2
+		for k in 11:
+			var th := PI * (k + 0.5) / 11.0
+			var p: Vector3 = base - out * 0.4 + t * cos(th) * rr + Vector3(0, spring + 0.5 + sin(th) * rr, 0)
+			var v := Kit.slab(root, Vector3(1.3, 1.0, 1.2), p, trim if k == 5 else wall, 0.05)
+			v.basis = Basis(t, Vector3.UP, out) * Basis(Vector3(0, 0, 1), th - PI * 0.5)
+		# a glyph line round the recess
+		var gl := Kit.slab(root, Vector3(span - 1.2, 0.08, 0.05), base - out * 0.25 + Vector3(0, spring - 0.2, 0), accent, 0.0, 0.0, false)
+		gl.rotation.y = a
+	# the broken crown: beams from the wall's top reaching in, snapped short; chains down from some, wreckage on them
+	for i in 10:
+		var a := TAU * (i + 0.25) / 10.0 + rng.randf_range(-0.1, 0.1)
+		var out := Vector3(sin(a), 0, cos(a))
+		var reach := rng.randf_range(5.0, 9.0)
+		var mid := out * (R - reach * 0.5)
+		var beam := Kit.slab(root, Vector3(1.6, 1.4, reach), mid + Vector3(0, H - 0.5, 0), trim, 0.1)
+		beam.rotation = Vector3(rng.randf_range(-0.06, 0.02), a, rng.randf_range(-0.03, 0.03))
+		if i % 3 == 0:
+			var tip := out * (R - reach + 0.6) + Vector3(0, H - 1.2, 0)
+			var links := int(rng.randf_range(9.0, 15.0) / (0.55 * 0.92))
+			var ch := MeshInstance3D.new()
+			ch.mesh = _chain_mesh(links)
+			ch.material_override = trim
+			ch.position = tip - Vector3(0, links * 0.55 * 0.92, 0)
+			ch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			root.add_child(ch)
+			var wreck := Kit.slab(root, Vector3(2.4, 0.7, 1.6), ch.position - Vector3(0, 0.35, 0), wall, 0.08)
+			wreck.rotation = Vector3(0.12, rng.randf() * TAU, -0.08)
+	# fallen against the wall, in the outer band: slabs leaning, a drum on its side, rubble heaps
+	for i in 6:
+		var a := TAU * (i + 0.7) / 6.0 + rng.randf_range(-0.12, 0.12)
+		var out := Vector3(sin(a), 0, cos(a))
+		var lean := Kit.slab(root, Vector3(3.0, 5.0, 0.6), out * (R - 1.7) + Vector3(0, 2.2, 0), wall, 0.08)
+		lean.rotation = Vector3(-0.38, a, rng.randf_range(-0.1, 0.1))
+		Kit.rubble(root, out * (R - 2.2), 1.6, 5, trim, rng, 0.7)
+
 ## a round boss arena: floor `r` metres across under carved walls, a ring of columns, four anchors (pillars) at the
 ## quarters; `theme` picks the stone, the floor and the light
 static func _arena(world: Node3D, name: String, theme: String, seed_n: int) -> Dictionary:
@@ -838,8 +986,13 @@ static func _arena(world: Node3D, name: String, theme: String, seed_n: int) -> D
 			env = { "sky_top": Color(0.1, 0.24, 0.58), "sky_horizon": Color(0.75, 0.62, 0.5), "ground": Color(0.15, 0.12, 0.1),
 				"ambient": Color(0.24, 0.32, 0.52), "ambient_e": 0.65, "fog": Color(0.28, 0.34, 0.46), "fog_d": 0.006, "haze": Color(0.85, 0.66, 0.44) }
 	var boxes: Array[AABB] = []
-	# the floor: rings of slabs round a raised centre
-	Kit.slab(root, Vector3(R * 2.2, 1.0, R * 2.2), Vector3(0, -0.5, 0), floor_m, 0.03)
+	# the floor: rings of slabs round a raised centre (stone arenas: laid as worn pavers over the bed, Dec 3)
+	if theme == "ice":
+		Kit.slab(root, Vector3(R * 2.2, 1.0, R * 2.2), Vector3(0, -0.5, 0), floor_m, 0.03)
+	else:
+		Kit.slab(root, Vector3(R * 2.2, 1.0, R * 2.2), Vector3(0, -0.82, 0), trim, 0.03)
+		# (its own paving: joints so far apart the masonry's grid doesn't lie over the pavers' rings)
+		_arena_floor(root, R + 0.6, Kit.paving(Color(0.5, 0.56, 0.5) if theme == "temple" else Color(0.88, 0.76, 0.6), 80.0, 0.45, -1.0 if theme == "temple" else 0.0), seed_n)
 	var ring := MeshInstance3D.new()
 	var rt := TorusMesh.new()
 	rt.inner_radius = 6.0
@@ -879,6 +1032,7 @@ static func _arena(world: Node3D, name: String, theme: String, seed_n: int) -> D
 		boxes.append(AABB(at - Vector3(1.2, 0, 1.2), Vector3(2.4, 7.0, 2.4)))
 		anchors.append({ "at": at, "core": core })
 	Kit.rubble(root, Vector3.ZERO, R - 6.0, 22, trim, rng, 1.0)
+	_arena_dress(root, R, H, theme, wall, trim, accent, glow, key_col, seed_n)
 	Kit.light_shaft(root, Vector3(0, H + 8.0, 0), Vector3(0, 0, 0), 6.0, 5.0, key_col, 0.18)
 	Kit.dust(root, Vector3(0, 8.0, 0), Vector3(16.0, 8.0, 16.0), Color(key_col, 0.6), 300)
 	var pts := []
