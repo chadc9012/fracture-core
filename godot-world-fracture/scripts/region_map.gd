@@ -122,16 +122,7 @@ var _map_tex: Texture2D
 var _data_tex: Texture2D
 var _sat_mat: ShaderMaterial
 var _atlas_mat: ShaderMaterial
-## the atlas look's colour per land cover (shaders/atlas_map.gdshader): lifted, harmonious biome colours the old slate lacked
-const ATLAS_PAL := {
-	"deep": [22, 52, 92], "sea": [30, 76, 122], "shallow": [64, 140, 160], "lake": [44, 100, 138], "river": [70, 140, 170],
-	"beach": [214, 196, 150], "meadow": [116, 146, 92], "grass": [100, 134, 80], "forest": [62, 106, 60], "denseForest": [44, 84, 50],
-	"scrub": [150, 146, 96], "dirt": [160, 128, 92], "desert": [214, 184, 128], "dunes": [222, 184, 120], "rock": [136, 128, 118],
-	"sandstone": [190, 124, 82], "basalt": [70, 64, 66], "cliff": [118, 108, 100], "snow": [200, 214, 228], "ice": [150, 190, 214],
-	"ash": [104, 94, 90], "lava": [200, 76, 32], "magma": [240, 150, 40], "marsh": [88, 118, 86], "urban": [112, 116, 126],
-	"paved": [96, 100, 110], "town": [132, 124, 114], "wash": [184, 158, 120], "crystal": [150, 120, 210], "rift": [60, 32, 90], "reef": [64, 176, 176],
-	"crop": [196, 170, 82],
-}
+var _atlas_ok := false
 var _area: Control
 var _ground: Control
 var _vec: Control
@@ -156,6 +147,7 @@ var _route := PackedVector2Array()
 var _route_key := ""
 const WP_COL := Color(0.95, 0.3, 0.85)
 const Waypoint := preload("res://scripts/nav/waypoint.gd")
+const AtlasLook := preload("res://scripts/nav/atlas_look.gd")
 
 func _ready() -> void:
 	_font = get_theme_default_font()
@@ -370,18 +362,7 @@ void fragment() {
 			["i_dense", "denseForest"], ["i_marsh", "marsh"], ["i_meadow", "meadow"], ["i_grass", "grass"], ["i_scrub", "scrub"], ["i_desert", "desert"],
 			["i_dunes", "dunes"], ["i_sandstone", "sandstone"], ["i_wash", "wash"], ["i_lava", "lava"], ["i_magma", "magma"]]:
 		_sat_mat.set_shader_parameter(pair[0], covers.find(pair[1]))
-	_atlas_mat = ShaderMaterial.new()
-	_atlas_mat.shader = load("res://shaders/atlas_map.gdshader")
-	var apal := PackedVector3Array()
-	for cv in covers:
-		var ar: Array = ATLAS_PAL.get(cv, [90, 100, 110])
-		apal.append(Vector3(ar[0] / 255.0, ar[1] / 255.0, ar[2] / 255.0))
-	while apal.size() < 32:
-		apal.append(Vector3(0.12, 0.3, 0.5))
-	_atlas_mat.set_shader_parameter("pal", apal)
-	for pair in [["i_deep", "deep"], ["i_sea", "sea"], ["i_shallow", "shallow"], ["i_lake", "lake"], ["i_river", "river"], ["i_reef", "reef"],
-			["i_snow", "snow"], ["i_ice", "ice"], ["i_lava", "lava"], ["i_magma", "magma"]]:
-		_atlas_mat.set_shader_parameter(pair[0], covers.find(pair[1]))
+	_atlas_mat = AtlasLook.material(Data)
 
 func show_map(id: String) -> void:
 	map_id = id
@@ -400,15 +381,7 @@ func show_map(id: String) -> void:
 	_picked = null
 	_card.visible = false
 	_sat_mat.set_shader_parameter("bounds", Vector4(b.x0, b.z0, b.span, 0))
-	_atlas_mat.set_shader_parameter("bounds", Vector4(b.x0, b.z0, b.span, 0))
-	var hd: Dictionary = m.get("heights", {})
-	var htex := Data.texture("maps/%s.height.pngb" % id)
-	if htex and not hd.is_empty():
-		_atlas_mat.set_shader_parameter("hmap", htex)
-		_atlas_mat.set_shader_parameter("hrange", Vector3(float(hd.lo), float(hd.hi), float(hd.n)))
-		_atlas_mat.set_shader_parameter("contour_m", maxf(1.0, snappedf((float(hd.hi) - float(hd.lo)) / 12.0, 0.5)))
-	if _data_tex:
-		_atlas_mat.set_shader_parameter("tex_px", float(_data_tex.get_width()))
+	_atlas_ok = AtlasLook.configure(_atlas_mat, Data, id, m, _data_tex)
 	for ch in _chips.get_children():
 		ch.add_theme_color_override("font_color", Data.GOLD if ch.get_meta("id") == id else Data.TEXT)
 	_acts = activities(id, m)
@@ -598,7 +571,7 @@ func _draw_ground() -> void:
 
 ## the atlas look runs when the map has its data image and a height grid (every land does); else the old slate recolour
 func _atlas_on() -> bool:
-	return _data_tex != null and _atlas_mat != null and not (m.get("heights", {}) as Dictionary).is_empty()
+	return _data_tex != null and _atlas_mat != null and _atlas_ok
 
 func _rect_pts(x: float, z: float, hx: float, hz: float, yaw: float) -> PackedVector2Array:
 	var c := cos(yaw)

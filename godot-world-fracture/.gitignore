@@ -6,3 +6,6 @@ generated/
 # maps) for the phone, and the CI import pass must not fall back to the lossless defaults
 !textures/**/*.import
 !models/**/*.import
+# Android gradle build: the template CI installs (godot --install-android-build-template) and the billing plugin's AARs it builds
+android/
+addons/GodotGooglePlayBilling/bin/

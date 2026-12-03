@@ -40,6 +40,8 @@ var land_bg := false                       # the ground beyond the host's lines 
 var offset := Vector2(-DIAM - 14.0, 70.0)  # from the top-right corner
 
 var _tex: Texture2D
+var _bg: Control
+var _atlas: ShaderMaterial       # the Map page's atlas look (nav/atlas_look.gd) when the land has its data image and height grid
 var _map_id := ""
 var _dial: Control
 var _mask: Control
@@ -64,6 +66,11 @@ func _ready() -> void:
 	_mask.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
 	_mask.draw.connect(func(): _mask.draw_circle(_mask.size * 0.5, DIAM * 0.5 - 2.0, Color.WHITE))
 	add_child(_mask)
+	_bg = Control.new()     # the sea / slate under the map, apart from _ground so the map's shader never tones it
+	_bg.size = Vector2(DIAM, DIAM)
+	_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bg.draw.connect(func(): _bg.draw_circle(_bg.size * 0.5, DIAM * 0.5, Color(0.1, 0.1, 0.1, 0.9) if land_bg else Color(0.07, 0.2, 0.34, 0.95)))
+	_mask.add_child(_bg)
 	_ground = Control.new()
 	_ground.size = Vector2(DIAM, DIAM)
 	_ground.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -136,9 +143,18 @@ func open_map() -> void:
 func refresh_map() -> void:
 	_map_id = ""
 	_tex = null
+	_atlas = null
+	_ground.material = _mat
 	if region and not region.is_open_sea() and String(region.map_id) != "":
 		_map_id = String(region.map_id)
 		_tex = _data().texture("maps/%s.map.pngb" % _map_id, true)
+		var AtlasLook = load("res://scripts/nav/atlas_look.gd")
+		var md: Dictionary = _data().map(_map_id)
+		var dtex: Texture2D = _data().texture("maps/%s.data.pngb" % _map_id)
+		var mat: ShaderMaterial = AtlasLook.material(_data())
+		if dtex and AtlasLook.configure(mat, _data(), _map_id, md, dtex):
+			_tex = dtex
+			_atlas = mat
 
 ## puts a GPS on `host` for an on-foot operator in a region (the arrow follows the camera: the operator's body turns on
 ## its own)
@@ -169,6 +185,7 @@ func _process(_dt: float) -> void:
 		_route_t = 1.0
 		_update_route()
 	_dial.queue_redraw()
+	_bg.queue_redraw()
 	_ground.queue_redraw()
 	_lines.queue_redraw()
 	_label.text = _caption()
@@ -242,7 +259,6 @@ func _draw_ground() -> void:
 	var c := _ground.size * 0.5
 	var r := DIAM * 0.5
 	# toned by the shader: the deep-water blue, or dark slate for a city block / airfield
-	_ground.draw_circle(c, r, Color(0.1, 0.1, 0.1, 0.9) if land_bg else Color(0.16, 0.42, 0.62, 0.88))
 	if _tex == null or region == null:
 		return
 	var k := (r - 4.0) / float(ranges[range_i])
@@ -261,6 +277,9 @@ func _draw_ground() -> void:
 			var local: Vector2 = _centre() + (pt - c).rotated(h) / k
 			uvs.append(local / (half * 2.0) + Vector2(0.5, 0.5))
 		_ground.draw_polygon(poly, PackedColorArray([Color(1, 1, 1, 0.95)]), uvs, _tex)
+	if _atlas:
+		_ground.material = _atlas
+		_atlas.set_shader_parameter("px_per_m", k)
 
 ## the road route from you to the waypoint (recomputed when either moves 20 m), local coordinates
 func _update_route() -> void:
