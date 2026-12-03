@@ -41,7 +41,7 @@ func _ready() -> void:
 		h._process(0.033)
 	check("the stick moves your player toward the hoop (%.1f m)" % (g.players[u].pos as Vector2).distance_to(p0), (g.players[u].pos as Vector2).x > p0.x + 1.5)
 	var body: Node3D = h.bodies[u][0]
-	check("your Meshy body follows and runs (clip %s)" % h.bodies[u][2], body.position.distance_to(h.origin + Vector3(g.players[u].pos.x, 0, g.players[u].pos.y)) < 0.6 and String(h.bodies[u][2]) in ["run", "walk"])
+	check("your Meshy body follows and runs (clip %s)" % h.bodies[u][2], body.position.distance_to(h.origin + Vector3(g.players[u].pos.x, 0, g.players[u].pos.y)) < 0.6 and String(h.bodies[u][2]) in ["run", "walk", "dribble_run"])
 	# a perfect release from close in, the defence cleared away
 	for k in [3, 4, 5]:
 		g.players[k].pos = Vector2(1.0, 6.0)
@@ -70,6 +70,27 @@ func _ready() -> void:
 		h._process(0.02)
 	var hd: int = g.holder()
 	check("the side checking it dribbles (holder %d plays %s)" % [hd, h.bodies[hd][2]], hd >= 0 and String(h.bodies[hd][2]) in ["dribble", "run", "walk"])
+	# the running dribble and the dunk: you drive at speed with the ball, then dunk with TURBO at the rim
+	g._check(0)
+	u = g.user
+	for k in [3, 4, 5]:
+		g.players[k].pos = Vector2(1.0, -6.0)
+	g.players[u].pos = Hoops.RIM + Vector2(-6.0, 0)
+	h.input = { "move": Vector2(1, 0), "turbo": true }
+	var ran := false
+	for i in 40:
+		h._process(0.02)
+		ran = ran or String(h.bodies[u][2]) == "dribble_run"
+		if g.dist_to_rim(g.players[u].pos) < 1.8:
+			break
+	check("driving at speed plays the running dribble", ran)
+	h.input = { "move": Vector2(1, 0), "turbo": true, "shoot": true }
+	var dunked := false
+	for i in 60:
+		h._process(0.02)
+		dunked = dunked or String(h.bodies[u][2]) == "dunk"
+		h.input = { "turbo": true }
+	check("TURBO + SHOOT at the rim plays the dunk", dunked)
 	h.closed.emit()
 	await get_tree().process_frame
 	var back := 0
