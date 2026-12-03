@@ -2202,8 +2202,9 @@ const MESHY_PROPS := [
 ## the clean ones, Neon the aged and rusted. Rows: model, variant (nexus / neon), where (kerb, walk, wall, road),
 ## tile-local z, sides, height off the ground (wall), and whether you bump into it.
 const PH_STREET := [
-	["fire_hydrant", ["clean", "aged"], "kerb", [-96.0, -18.0, 44.0, 112.0], [1.0, -1.0, -1.0, 1.0], 0.0, true],
-	["metal_trash_can", ["clean", "rust"], "kerb", [-112.0, -64.0, -22.0, 66.0, 96.0], [-1.0, 1.0, 1.0, -1.0, 1.0], 0.0, true],
+	# (not where the Meshy hydrants and bins already stand: MESHY_PROPS z -96 / 44 and -112 / -22 / 66)
+	["fire_hydrant", ["clean", "aged"], "kerb", [-18.0, 112.0], [-1.0, 1.0], 0.0, true],
+	["metal_trash_can", ["clean", "rust"], "kerb", [-64.0, 96.0], [1.0, 1.0], 0.0, true],
 	["utility_box_02", ["", ""], "walk", [-58.0, 34.0, 102.0], [1.0, -1.0, -1.0], 0.0, true],
 	["utility_box_01", ["", ""], "walk", [-28.0, 86.0], [-1.0, 1.0], 0.0, true],
 	["korean_public_payphone_01", ["", ""], "wall", [-48.0, 70.0], [-1.0, 1.0], 1.0, true],
