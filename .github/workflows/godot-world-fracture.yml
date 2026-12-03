@@ -5,6 +5,13 @@ name: Godot APK
 
 on:
   workflow_dispatch:
+    inputs:
+      release:
+        # false: only the debug APK (godot-latest), in the hand-started group that pushes don't cancel — for testing a
+        # build change through without a signed release
+        description: "Also build and publish the signed release (godot-release)"
+        type: boolean
+        default: true
   push:
     branches: [main]
     paths:
@@ -121,7 +128,7 @@ jobs:
   # Signed with the release key, version code from the run number, published as the "godot-release" release (not a
   # prerelease). Without the secrets the job stops at the keystore step and says so.
   release:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.release
     runs-on: ubuntu-latest
     env:
       GODOT: "4.6.2"
