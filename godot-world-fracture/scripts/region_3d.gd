@@ -63,6 +63,12 @@ var _oz := 0.0
 var _span := 1000.0
 var _water := -2.5
 var _hn := 2
+## the beaches (scripts/world/beaches.gd): the sand mask over the height grid, 0 none … 1 sand
+const Beaches := preload("res://scripts/world/beaches.gd")
+var shore := PackedFloat32Array()
+var shore_n := 0
+var shore_tex: Texture2D
+var beach_things: Dictionary = {}     # what Beaches.dress put on the sand, by kind
 var _heights := PackedFloat32Array()
 var _vp: SubViewport
 var _world: Node3D
@@ -497,6 +503,7 @@ func show_region(id: String, at: Variant = null, start_mode: Mode = Mode.CITY, s
 	if id == "thalassia":
 		_flatten_city_dome()
 		_shape_seabed()
+	Beaches.shape(self)       # the coasts eased into beaches, the sand mask baked (owner, Dec 3)
 	_style = _style_for(id)
 	_decks.clear()
 	_deck_grid_n = -1
@@ -566,6 +573,7 @@ func show_region(id: String, at: Variant = null, start_mode: Mode = Mode.CITY, s
 		if _world != w:
 			return
 	Flora.floor(self, _clearings())
+	beach_things = Beaches.dress(self)
 	_build_grass_field()
 	_build_floating()
 	_build_ruins()
@@ -978,6 +986,12 @@ func _build_ground() -> void:
 	mat.set_shader_parameter("embers", float(_style.get("embers", 0.0)))
 	mat.set_shader_parameter("tint", _style.get("tint", Vector3.ONE))
 	mat.set_shader_parameter("sea", 1.0 if _style.get("under", false) else 0.0)
+	if shore_tex:
+		var sc := Beaches.sand_colour(map_id)
+		mat.set_shader_parameter("shore_tex", shore_tex)
+		mat.set_shader_parameter("shore_on", 1.0)
+		mat.set_shader_parameter("sand_col", Vector3(sc.r, sc.g, sc.b))
+		mat.set_shader_parameter("water_y", _water)
 	# real ground detail (terrain3d.gdshader `detail`); the lowest phone tier keeps the plain palette
 	if ResourceLoader.exists("res://textures/terrain_detail.jpg"):
 		mat.set_shader_parameter("detail", load("res://textures/terrain_detail.jpg"))
@@ -1051,6 +1065,9 @@ func _build_water() -> void:
 	elif _style.night > 0.5:
 		mat.set_shader_parameter("deep_col", Color(0.02, 0.03, 0.08))
 		mat.set_shader_parameter("shallow_col", Color(0.05, 0.08, 0.16))
+	elif Beaches.SHALLOW.has(Beaches.kind(map_id)) and shore_n > 0:
+		# the beaches' shallows: turquoise over the sand in the warm seas (Aruba, Jamaica), blue-green in the temperate
+		mat.set_shader_parameter("shallow_col", Beaches.SHALLOW[Beaches.kind(map_id)])
 	# what the water reflects: the night sky, or the day's blue
 	mat.set_shader_parameter("sky_col", Color(0.06, 0.08, 0.16) if _style.night > 0.5 else Color(0.55, 0.68, 0.82))
 	if map_id == "swamps":
@@ -1703,6 +1720,8 @@ func _build_trees() -> void:
 			if clear[_cell(lx, lz)] == 1:
 				continue
 			if chance.has(cv) and roll < chance[cv] and trees.size() < TREE_CAP:
+				if shore_n > 0 and Beaches.sand_at(self, lx, lz) > 0.4:
+					continue        # no forest on the sand: the beach grows palms (Beaches.dress)
 				var y := _h(lx, lz)
 				if y >= _water + 0.5:
 					_tree_pts.append(Vector2(lx, lz))
@@ -2634,6 +2653,8 @@ var _cover_w := 0
 func surface(lx: float, lz: float) -> String:
 	if _off_map(lx, lz) or over_water(lx, lz):
 		return "step_water"
+	if shore_n > 0 and Beaches.sand_at(self, lx, lz) > 0.5:
+		return "step_sand"
 	return String(STEP_FOR.get(cover_at(lx, lz), "step"))
 
 ## the map's land cover under a point ("grass", "crop", "dirt" …; "" off the map or without data)
@@ -2957,6 +2978,10 @@ func _grass_here(lx: float, lz: float) -> bool:
 	var jj := int((lz / _span + 0.5) * (_road_mask_n - 1))
 	if ii < 0 or jj < 0 or ii >= _road_mask_n or jj >= _road_mask_n or _road_mask[jj * _road_mask_n + ii] == 1:
 		return false
+	if shore_n > 0 and Beaches.sand_at(self, lx, lz) > 0.35:
+		return false
+	if shore_n > 0 and absf(_h(lx + 1.0, lz) - _h(lx - 1.0, lz)) + absf(_h(lx, lz + 1.0) - _h(lx, lz - 1.0)) > 2.6:
+		return false        # no blades up a bluff's face (it is rock)
 	return surface(lx, lz) == "step_grass" and _h(lx, lz) > _water + 0.25
 
 ## the generated road network (tools/gen_road_net.gd → data/road_net.json; owner, Nov 23 "Generate roads and highway"):
