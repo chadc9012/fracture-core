@@ -1064,10 +1064,11 @@ func _build_water() -> void:
 		mat.set_shader_parameter("shallow_col", Color(0.12, 0.3, 0.38))
 	elif _style.night > 0.5:
 		mat.set_shader_parameter("deep_col", Color(0.02, 0.03, 0.08))
-		mat.set_shader_parameter("shallow_col", Color(0.05, 0.08, 0.16))
-	elif Beaches.SHALLOW.has(Beaches.kind(map_id)) and shore_n > 0:
+		# the beaches' shallows still show over the sand under the moon (Neon City's South Beach, Nexus)
+		mat.set_shader_parameter("shallow_col", Beaches.shallow(map_id, true) if shore_n > 0 and Beaches.kind(map_id) != "none" else Color(0.05, 0.08, 0.16))
+	elif Beaches.kind(map_id) != "none" and shore_n > 0:
 		# the beaches' shallows: turquoise over the sand in the warm seas (Aruba, Jamaica), blue-green in the temperate
-		mat.set_shader_parameter("shallow_col", Beaches.SHALLOW[Beaches.kind(map_id)])
+		mat.set_shader_parameter("shallow_col", Beaches.shallow(map_id, false))
 	# what the water reflects: the night sky, or the day's blue
 	mat.set_shader_parameter("sky_col", Color(0.06, 0.08, 0.16) if _style.night > 0.5 else Color(0.55, 0.68, 0.82))
 	if map_id == "swamps":
