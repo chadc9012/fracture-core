@@ -39,7 +39,7 @@ func _look(path: String) -> Dictionary:
 
 func _run() -> void:
 	# the roster
-	ok(Catalog.SHOWROOM.size() == 39, "the showroom holds the board's 32 finished vehicles, the four underground tuners and the three Meshy additions (%d)" % Catalog.SHOWROOM.size())
+	ok(Catalog.SHOWROOM.size() == 40, "the showroom holds the board's 32 finished vehicles, the four underground tuners and the four Meshy additions (%d)" % Catalog.SHOWROOM.size())
 	var ids := {}
 	var cats := {}
 	for v in Catalog.SHOWROOM:

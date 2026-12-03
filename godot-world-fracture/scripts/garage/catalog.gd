@@ -50,6 +50,8 @@ const SHOWROOM := [
 	{ "id": "nightshade", "name": "Nightshade", "cat": "tuner", "cls": "street", "price": 4600, "model": "res://models/fleet/showroom/nightshade.glb", "stats": { "speed": 62, "accel": 64, "handling": 64, "armor": 26 } },
 	{ "id": "civic-rover", "name": "Civic Rover", "cat": "luxury", "cls": "street", "price": 3200, "model": "res://models/fleet/luxury-sedan.glb", "stats": { "speed": 60, "accel": 56, "handling": 60, "armor": 22 } },
 	{ "id": "atlas-overland", "name": "Atlas Overland", "cat": "suv", "cls": "offroad", "price": 5600, "model": "res://models/fleet/showroom/atlas-overland.glb", "stats": { "speed": 56, "accel": 52, "handling": 50, "armor": 44 } },
+	# Dec 3 (owner: "start with models" → vehicles): an armoured luxury SUV from Meshy (tools/fit_meshy_vehicle.py)
+	{ "id": "bastion-g7", "name": "Bastion G7", "cat": "suv", "cls": "offroad", "price": 8800, "model": "res://models/fleet/showroom/bastion-g7.glb", "stats": { "speed": 60, "accel": 54, "handling": 50, "armor": 70 } },
 	{ "id": "summit-crawler", "name": "Summit Crawler", "cat": "offroad", "cls": "offroad", "price": 6200, "model": "res://models/fleet/showroom/summit-crawler.glb", "stats": { "speed": 54, "accel": 52, "handling": 48, "armor": 48 } },
 	{ "id": "trailblazer-6x6", "name": "Trailblazer 6x6", "cat": "offroad", "cls": "offroad", "price": 7400, "model": "res://models/fleet/tech-transport.glb", "stats": { "speed": 52, "accel": 48, "handling": 44, "armor": 56 } },
 	{ "id": "wasteland-raider", "name": "Wasteland Raider", "cat": "offroad", "cls": "offroad", "price": 6800, "model": "res://models/fleet/showroom/wasteland-raider.glb", "stats": { "speed": 56, "accel": 54, "handling": 48, "armor": 52 } },
