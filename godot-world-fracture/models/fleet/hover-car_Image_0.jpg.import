@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bj5mlv1eq0ys4"
-path="res://.godot/imported/hover-car_Image_0.jpg-ee6a128bf4b159c10b7d8bac9acf5cd9.ctex"
+path.s3tc="res://.godot/imported/hover-car_Image_0.jpg-ee6a128bf4b159c10b7d8bac9acf5cd9.s3tc.ctex"
+path.etc2="res://.godot/imported/hover-car_Image_0.jpg-ee6a128bf4b159c10b7d8bac9acf5cd9.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ad0353bf84645bd3ccd8c823f724b005"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/fleet/hover-car_Image_0.jpg"
-dest_files=["res://.godot/imported/hover-car_Image_0.jpg-ee6a128bf4b159c10b7d8bac9acf5cd9.ctex"]
+dest_files=["res://.godot/imported/hover-car_Image_0.jpg-ee6a128bf4b159c10b7d8bac9acf5cd9.s3tc.ctex", "res://.godot/imported/hover-car_Image_0.jpg-ee6a128bf4b159c10b7d8bac9acf5cd9.etc2.ctex"]
 
 [params]
 
