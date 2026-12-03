@@ -1,6 +1,7 @@
 extends Node
 ## Look-dev for the beaches (owner, Dec 3: "how do the beaches look"): a land on foot, standing on its "beach" land
-## cover a few metres from the water, looking out to sea. Not a test.
+## cover (or, once scripts/world/beaches.gd has run, its sand) a few metres from the water, looking out to sea; AIR=<m>
+## puts a drone out over the water looking back at the beach. Prints what the beaches put on the sand. Not a test.
 ##   OUT=beach.png REGION=thalassia [PICK=0] [FRAMES=120] xvfb-run godot --rendering-driver opengl3 \
 ##     --resolution 1170x540 --path godot-world-fracture res://tests/tools/_beach_shot.tscn
 ## PICK chooses among the beach spots found (sorted, spread over the land); prints how many there are.
@@ -22,13 +23,19 @@ func _ready() -> void:
 		for gj in 120:
 			var x := -span * 0.5 + (gi + 0.5) * step
 			var z := -span * 0.5 + (gj + 0.5) * step
-			if reg.cover_at(x, z) != "beach" or reg.over_water(x, z):
+			if reg.over_water(x, z):
+				continue
+			if reg.shore_n > 0:
+				# the sand the beaches baked (scripts/world/beaches.gd), on the dry part
+				if reg.Beaches.sand_at(reg, x, z) < 0.7 or reg.ground(x, z) > reg.water_level() + 2.5:
+					continue
+			elif reg.cover_at(x, z) != "beach":
 				continue
 			for d: Vector2 in dirs:
 				if reg.over_water(x + d.x * 25.0, z + d.y * 25.0) and reg.over_water(x + d.x * 60.0, z + d.y * 60.0):
 					spots.append({ "p": Vector2(x, z), "d": d })
 					break
-	print("beach spots: ", spots.size())
+	print("beach spots: ", spots.size(), " things ", reg.beach_things)
 	if spots.is_empty():
 		get_tree().quit(1)
 		return
