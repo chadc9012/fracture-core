@@ -57,6 +57,10 @@ func _run() -> void:
 	ok(v != null and v.code == "NXC" and not m.street.visible, "Nexus street → Nexus City International, street paused behind it")
 	if v == null:
 		return
+	# the terminal's working kit is built (airport_props.gd): TSA lanes, check-in positions, gate seats, jet bridges
+	var kit: GDScript = load("res://scripts/airport/airport_props.gd")
+	ok(kit != null and kit.can_instantiate(), "the airport props kit compiles")
+	ok(v.obstacles.size() > 120, "the terminal's desks, scanners, seats and bridges block the way (%d obstacles)" % v.obstacles.size())
 	ok(v.zone == "landside" and v.gunplay.holstered and not v.controls.weapons_out, "forecourt: weapons stowed")
 	await _go(v, Vector3(0, 0, 10))
 	ok(v.zone == "terminal" and v.gunplay.holstered, "check-in hall: weapons stowed")

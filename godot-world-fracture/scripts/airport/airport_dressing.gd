@@ -23,6 +23,7 @@ const Sound := preload("res://scripts/audio/sound.gd")
 const ContactShadow := preload("res://scripts/vfx/contact_shadow.gd")
 const Air := preload("res://scripts/airport/airport.gd")
 const Materials := preload("res://scripts/city/materials.gd")
+const Props := preload("res://scripts/airport/airport_props.gd")
 const StreetCar := preload("res://scripts/driving/street_car.gd")
 const Phone := preload("res://scripts/phone.gd")
 const Fx := preload("res://scripts/vfx/fx.gd")
@@ -595,8 +596,6 @@ func _checkin() -> void:
 		var z := 16.0 - i * 13.0
 		for k in 4:
 			var pz := z - 3.6 + k * 2.4
-			v._box(Vector3(0.1, 0.55, 0.9), Vector3(-32.9, 1.75, pz), dark)
-			v._box(Vector3(0.04, 0.45, 0.8), Vector3(-32.84, 1.75, pz), screen)
 			v._box(Vector3(0.12, 0.7, 1.1), Vector3(-35.25, 4.3, pz), dark)
 			v._box(Vector3(0.04, 0.6, 1.0), Vector3(-35.15, 4.3, pz), screen)
 		# the queue: chrome posts in two lines with blue belts between them (seen, not walls)
@@ -611,16 +610,13 @@ func _checkin() -> void:
 					v._box(Vector3(0.03, 0.06, 2.2), Vector3(line, 0.9, pz + 1.1), belt)
 	v._box(Vector3(0.3, 1.6, 12.0), Vector3(-35.3, 7.0, 9.5), dark)
 	v._text("✈  CHECK-IN", Vector3(-35.1, 7.0, 9.5), 120, Color(0.95, 0.97, 1.0), PI * 0.5)
-	# the kiosks: slim white pillars with a lit screen, facing the hall
-	var white: Material = v._mat(Color(0.94, 0.95, 0.97), 0.3, 0.2)
+	# the self check-in kiosks facing the hall (airport_props.gd)
 	for k in 12:
 		var at := Vector3(-24.0 if k < 6 else -20.5, 0, 22.5 - (k % 6) * 1.8)
-		v._box(Vector3(0.6, 1.5, 0.5), at + Vector3(0, 0.75, 0), white, null, true)
-		var sc: MeshInstance3D = v._box(Vector3(0.52, 0.42, 0.05), at + Vector3(0.24, 1.42, 0), screen)
-		sc.rotation.y = PI * 0.5
-		sc.rotation.z = 0.3
+		for b in Props.kiosk(v, at, PI * 0.5, v.accent):
+			v.obstacles.append(b)
 
-## security: a lit number box over each lane, the tray tables before the scanners, the X-ray tunnel's hood
+## security: a lit number box over each lane (the lanes' machines are the view's, airport_props.gd)
 func _security() -> void:
 	var lanes: Array = _k("LANES")
 	var dark: Material = v._mat(Color(0.08, 0.09, 0.12), 0.35, 0.5)
@@ -629,13 +625,6 @@ func _security() -> void:
 		v._box(Vector3(1.0, 1.0, 0.3), Vector3(x, 4.4, _k("SECURITY_Z") + 0.4), dark)
 		v._text(str(i + 1), Vector3(x, 4.4, _k("SECURITY_Z") + 0.58), 110, Color(0.95, 0.97, 1.0))
 		v._box(Vector3(1.05, 0.08, 0.32), Vector3(x, 4.95, _k("SECURITY_Z") + 0.4), v._glow(v.accent, 2.4))
-		# the tray table and its trays
-		v._box(Vector3(1.0, 0.85, 3.2), Vector3(x + 2.3, 0.42, _k("SECURITY_Z") + 5.4), v._mat(Color(0.7, 0.72, 0.75), 0.3, 0.8), null, true)
-		for t in 3:
-			v._box(Vector3(0.6, 0.12, 0.8), Vector3(x + 2.3, 0.92, _k("SECURITY_Z") + 4.4 + t * 0.95), v._mat(Color(0.2, 0.22, 0.26), 0.5))
-		# the X-ray tunnel's hood over the belt
-		v._box(Vector3(1.2, 1.0, 1.4), Vector3(x + 2.3, 1.4, _k("SECURITY_Z") + 2.4), dark)
-		v._box(Vector3(1.22, 0.1, 0.1), Vector3(x + 2.3, 1.9, _k("SECURITY_Z") + 3.1), v._glow(Color(0.3, 1.0, 0.5), 2.0))
 	v._box(Vector3(14, 1.0, 0.3), Vector3(0, 5.8, _k("SECURITY_Z") + 0.4), dark)
 	v._text("SECURITY CHECKPOINT", Vector3(0, 5.8, _k("SECURITY_Z") + 0.58), 80, Color(0.95, 0.97, 1.0))
 
