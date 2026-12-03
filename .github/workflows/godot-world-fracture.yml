@@ -69,15 +69,14 @@ jobs:
       - name: Google Play Billing (its AARs) and the Android build template
         # owner, Dec 3 ("Install Play Billing"): the plugin's GDScript side is vendored in godot-world-fracture/addons/
         # GodotGooglePlayBilling; its two AARs are built here from the same tag (3.3.0). The Android preset uses the gradle
-        # build for it, so the build template is installed into godot-world-fracture/android/ (gitignored).
+        # build for it: the export installs the build template into godot-world-fracture/android/ (gitignored) itself
+        # (--install-android-build-template goes with --export-*, alone it just runs the game).
         run: |
           git clone -q --depth 1 --branch 3.3.0 https://github.com/godot-sdk-integrations/godot-google-play-billing $RUNNER_TEMP/gpb
           (cd $RUNNER_TEMP/gpb && ./gradlew --no-daemon -q assemble)
           mkdir -p godot-world-fracture/addons/GodotGooglePlayBilling/bin
           cp -r $RUNNER_TEMP/gpb/addons/GodotGooglePlayBilling/bin/* godot-world-fracture/addons/GodotGooglePlayBilling/bin/
           ls -la godot-world-fracture/addons/GodotGooglePlayBilling/bin/*
-          cd godot-world-fracture && godot --headless --path . --install-android-build-template
-          ls android/build | head -5
       - name: Export the APK
         working-directory: godot-world-fracture
         env:
@@ -90,7 +89,7 @@ jobs:
           # brought inside it here (and named in the log) rather than failing the build; fix their .import files too.
           python3 tools/check_texture_imports.py --fix
           godot --headless --import || true
-          godot --headless --export-debug "Android" build/android/WorldFracture-Godot.apk
+          godot --headless --install-android-build-template --export-debug "Android" build/android/WorldFracture-Godot.apk
           ls -la build/android
       - name: The APK's size budget
         # GitHub refuses release files of 2 GiB and more, and the old release is deleted before the upload: an
@@ -162,15 +161,14 @@ jobs:
       - name: Google Play Billing (its AARs) and the Android build template
         # owner, Dec 3 ("Install Play Billing"): the plugin's GDScript side is vendored in godot-world-fracture/addons/
         # GodotGooglePlayBilling; its two AARs are built here from the same tag (3.3.0). The Android preset uses the gradle
-        # build for it, so the build template is installed into godot-world-fracture/android/ (gitignored).
+        # build for it: the export installs the build template into godot-world-fracture/android/ (gitignored) itself
+        # (--install-android-build-template goes with --export-*, alone it just runs the game).
         run: |
           git clone -q --depth 1 --branch 3.3.0 https://github.com/godot-sdk-integrations/godot-google-play-billing $RUNNER_TEMP/gpb
           (cd $RUNNER_TEMP/gpb && ./gradlew --no-daemon -q assemble)
           mkdir -p godot-world-fracture/addons/GodotGooglePlayBilling/bin
           cp -r $RUNNER_TEMP/gpb/addons/GodotGooglePlayBilling/bin/* godot-world-fracture/addons/GodotGooglePlayBilling/bin/
           ls -la godot-world-fracture/addons/GodotGooglePlayBilling/bin/*
-          cd godot-world-fracture && godot --headless --path . --install-android-build-template
-          ls android/build | head -5
       - name: Export the release APK
         working-directory: godot-world-fracture
         env:
@@ -183,7 +181,7 @@ jobs:
           sed -i "s/^version\/name=.*/version\/name=\"1.0.${GITHUB_RUN_NUMBER}\"/" export_presets.cfg
           mkdir -p build/android
           godot --headless --import || true
-          godot --headless --export-release "Android" build/android/WorldFracture.apk
+          godot --headless --install-android-build-template --export-release "Android" build/android/WorldFracture.apk
           ls -la build/android
       - name: The APK's size budget
         # GitHub refuses release files of 2 GiB and more, and the old release is deleted before the upload: an
