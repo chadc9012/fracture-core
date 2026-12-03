@@ -1747,7 +1747,7 @@ func _play_checkpoint() -> void:
 	add_child(ask)
 	_release_mouse()
 	ask.ask("Captain Rourke is waiting for an answer.", [
-		["cooperate", "Work with Rourke's team", "Civilians first — but you take the Vanguard's support."],
+		["cooperate", "Work with Rourke's team", "Civilians first — but you take the Spearhead's support."],
 		["independent", "Stay independent", "You help the district on your own terms."],
 	])
 	var key: String = await ask.chosen

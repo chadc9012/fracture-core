@@ -18,7 +18,7 @@ const MINOR_C := Color(0.92, 0.22, 0.18)
 const MAJOR_C := Color(0.98, 0.82, 0.25)
 const CHAMP_C := Color(1.0, 0.55, 0.15)
 const BOSS_C := Color(1.0, 0.5, 0.2)
-const SHIELD_C := { "ARC": Color(0.4, 0.8, 1.0), "THERMAL": Color(1.0, 0.55, 0.15), "VOID": Color(0.72, 0.4, 1.0) }
+const SHIELD_C := { "VOLT": Color(0.4, 0.8, 1.0), "THERMAL": Color(1.0, 0.55, 0.15), "NULL": Color(0.72, 0.4, 1.0) }
 
 func setup(l: Control) -> void:
 	layer = l

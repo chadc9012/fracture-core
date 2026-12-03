@@ -402,7 +402,7 @@ func _on_boss_down(bid: String, reward: Dictionary) -> void:
 		var xw := MissionWeapons.grant_extra(gear, bid, Gear.operator_power(gear, int(p.level)))
 		if not xw.is_empty():
 			Gear.save(gear)
-			res.lines.append("EXOTIC · %s (%d power)" % [String(xw.name), int(xw.power)])
+			res.lines.append("RELIC · %s (%d power)" % [String(xw.name), int(xw.power)])
 	for l in res.lines:
 		controls.toast(String(l))
 	_complete()

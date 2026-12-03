@@ -11,7 +11,7 @@ const PATH := "user://inventory.json"
 const DATA := "res://data/gear.json"
 const WEAPON_SLOTS := ["primary", "secondary", "heavy", "melee"]
 const ARMOR_SLOTS := ["helmet", "chest", "gauntlets", "legs", "classItem"]
-const SLOT_NAME := { "primary": "Kinetic", "secondary": "Energy", "heavy": "Power", "melee": "Melee", "helmet": "Helmet", "chest": "Chest", "gauntlets": "Gauntlets", "legs": "Legs", "classItem": "Class Item" }
+const SLOT_NAME := { "primary": "Primary", "secondary": "Secondary", "heavy": "Heavy", "melee": "Melee", "helmet": "Helmet", "chest": "Chest", "gauntlets": "Gauntlets", "legs": "Legs", "classItem": "Class Item" }
 const DAMAGE_CAP := 1.7
 const LEVEL_POWER := 2.0
 
@@ -108,7 +108,66 @@ static func clean(d: Dictionary) -> Dictionary:
 	if lo is Array:
 		for l in (lo as Array).slice(0, LOADOUT_CAP):
 			out.loadouts.append(l if l is Dictionary and (l as Dictionary).get("equipped") is Dictionary else {})
+	_migrate_names(out)
 	return out
+
+## the original-names pass (owner, Dec 2: "change all the name that seem like destiny"): the gear's old names and
+## elements → the new ones, for pieces already saved (clean() runs this on every load). Never run tools that rewrite
+## string literals over this table: its keys are the old names on purpose.
+const ITEM_RENAMED := {"Vanguard MK-IV": "Spearpoint MK-IV", "Void Saber": "Null Saber",
+	"Vanguard Sabre": "Spearpoint Sabre", "Arc Edge": "Volt Edge", "Nightfall Sword": "Duskfall Sword",
+	"Voidrend Greatsword": "Nullrend Greatsword", "Voidhewer": "Nullhewer", "Voidquake": "Nullquake",
+	"Vanguard Halberd": "Spearpoint Halberd", "Arc Glaive": "Volt Glaive", "Voidreaver": "Nullreaver",
+	"Void Sceptre": "Null Sceptre", "Voidstring": "Nullstring", "Arc Pistol": "Volt Pistol",
+	"Nightwatch": "Night Sentry", "Last Word": "Final Verdict", "Vanguard Carbine": "Spearpoint Carbine",
+	"Titan Auto": "Colossus Auto", "Thunder Lord": "Storm Sovereign", "Void Stalker": "Null Stalker",
+	"Gravity Lance": "Gravity Pike", "Arc Fusion": "Volt Fusion", "Arc Disruptor": "Volt Disruptor",
+	"Solar Eruption": "Sunfire Eruption", "Void Reaper": "Null Reaper", "Cinder Vanguard": "Cinder Bastion",
+	"Ghost Recon": "Shade Recon", "Ghost Recon Helmet": "Shade Recon Helmet",
+	"Ghost Recon Gauntlets": "Shade Recon Gauntlets", "Ghost Recon Plate Carrier": "Shade Recon Plate Carrier",
+	"Ghost Recon Fatigues": "Shade Recon Fatigues", "Ghost Recon Rig": "Shade Recon Rig",
+	"Vanguard Siege": "Bastion Siege", "Vanguard Siege Helmet": "Bastion Siege Helmet",
+	"Vanguard Siege Gauntlets": "Bastion Siege Gauntlets",
+	"Vanguard Siege Plate Carrier": "Bastion Siege Plate Carrier", "Vanguard Siege Fatigues": "Bastion Siege Fatigues",
+	"Vanguard Siege Rig": "Bastion Siege Rig", "Nightfall Operator": "Duskfall Operator",
+	"Nightfall Operator Helmet": "Duskfall Operator Helmet",
+	"Nightfall Operator Gauntlets": "Duskfall Operator Gauntlets",
+	"Nightfall Operator Plate Carrier": "Duskfall Operator Plate Carrier",
+	"Nightfall Operator Fatigues": "Duskfall Operator Fatigues", "Nightfall Operator Rig": "Duskfall Operator Rig",
+	"Void Serpent": "Null Serpent", "Void Serpent Mask": "Null Serpent Mask",
+	"Void Serpent Wraps": "Null Serpent Wraps", "Void Serpent Garb": "Null Serpent Garb",
+	"Void Serpent Leggings": "Null Serpent Leggings", "Void Serpent Sash": "Null Serpent Sash",
+	"Solar Sentinel": "Sun Sentinel", "Solar Sentinel Visor Helm": "Sun Sentinel Visor Helm",
+	"Solar Sentinel Gauntlets": "Sun Sentinel Gauntlets", "Solar Sentinel Core Plate": "Sun Sentinel Core Plate",
+	"Solar Sentinel Greaves": "Sun Sentinel Greaves", "Solar Sentinel Emblem": "Sun Sentinel Emblem",
+	"Prismatic Vanguard": "Prismatic Bastion", "Prismatic Vanguard Visor Helm": "Prismatic Bastion Visor Helm",
+	"Prismatic Vanguard Gauntlets": "Prismatic Bastion Gauntlets",
+	"Prismatic Vanguard Core Plate": "Prismatic Bastion Core Plate",
+	"Prismatic Vanguard Greaves": "Prismatic Bastion Greaves", "Prismatic Vanguard Emblem": "Prismatic Bastion Emblem",
+	"Titan Bulwark": "Colossus Bulwark", "Titan Bulwark Helm": "Colossus Bulwark Helm",
+	"Titan Bulwark Gauntlets": "Colossus Bulwark Gauntlets", "Titan Bulwark Cuirass": "Colossus Bulwark Cuirass",
+	"Titan Bulwark Greaves": "Colossus Bulwark Greaves", "Titan Bulwark Mantle": "Colossus Bulwark Mantle",
+	"Hunter Vanguard": "Tracker Bastion", "Hunter Vanguard Helm": "Tracker Bastion Helm",
+	"Hunter Vanguard Gauntlets": "Tracker Bastion Gauntlets", "Hunter Vanguard Cuirass": "Tracker Bastion Cuirass",
+	"Hunter Vanguard Greaves": "Tracker Bastion Greaves", "Hunter Vanguard Mantle": "Tracker Bastion Mantle",
+	"Warlock Arcanist": "Mystic Arcanist", "Warlock Arcanist Helm": "Mystic Arcanist Helm",
+	"Warlock Arcanist Gauntlets": "Mystic Arcanist Gauntlets", "Warlock Arcanist Cuirass": "Mystic Arcanist Cuirass",
+	"Warlock Arcanist Greaves": "Mystic Arcanist Greaves", "Warlock Arcanist Mantle": "Mystic Arcanist Mantle",
+	"Voidwalker": "Nullwalker", "Voidwalker Crown": "Nullwalker Crown", "Voidwalker Grasps": "Nullwalker Grasps",
+	"Voidwalker Carapace": "Nullwalker Carapace", "Voidwalker Striders": "Nullwalker Striders",
+	"Voidwalker Sigil": "Nullwalker Sigil", "Void Step": "Null Step", "Vanguard Cape": "Spearhead Cape",
+	"Voidwalker Cloak": "Nullwalker Cloak" }
+const ELEMENT_RENAMED := { "KINETIC": "BALLISTIC", "VOID": "NULL", "ARC": "VOLT", "Kinetic": "Ballistic", "Void": "Null", "Arc": "Volt" }
+
+static func _migrate_names(d: Dictionary) -> void:
+	for k in ["items", "vault", "postmaster", "engrams"]:
+		for it in d.get(k, []):
+			if not (it is Dictionary):
+				continue
+			if ITEM_RENAMED.has(String(it.get("name", ""))):
+				it.name = ITEM_RENAMED[String(it.name)]
+			if ELEMENT_RENAMED.has(String(it.get("element", ""))):
+				it.element = ELEMENT_RENAMED[String(it.element)]
 
 static func item(d: Dictionary, id: String) -> Dictionary:
 	for it in d.items:
@@ -184,6 +243,30 @@ static func hull_bonus(d: Dictionary) -> float:
 	avg /= ps.size()
 	return maxf(0.0, (avg - 75.0) / 5.0) + float(armour_mods(d).get("hull_add", 0.0)) + stat_hull(d)
 
+## the model a weapon item shows (data/weapon_models.json): its own by name, the exotic model for an exotic rifle, else
+## one of its frame's models picked by its name (the same item always looks the same); "" = the frame's default
+const WEAPON_MODELS := "res://data/weapon_models.json"
+const WEAPON_DIR := "res://models/weapons/"
+static var _wm: Dictionary = {}
+static func model_for(it: Dictionary) -> String:
+	if _wm.is_empty():
+		var f := FileAccess.open(WEAPON_MODELS, FileAccess.READ)
+		var d: Variant = JSON.parse_string(f.get_as_text()) if f else null
+		_wm = d if d is Dictionary else { "frames": {} }
+	var name := str(it.get("name", ""))
+	var pick := ""
+	if (_wm.get("names", {}) as Dictionary).has(name):
+		pick = str(_wm.names[name])
+	elif rarity_of(it) == "exotic" and str(it.get("frame", "")) in (_wm.get("exotic", {}).get("frames", []) as Array):
+		pick = str(_wm.exotic.file)
+	else:
+		var key := "melee" if str(it.get("slot", "")) == "melee" else str(it.get("frame", ""))
+		var list: Array = (_wm.get("frames", {}) as Dictionary).get(key, [])
+		var have: Array = list.filter(func(m: Variant) -> bool: return ResourceLoader.exists(WEAPON_DIR + str(m)))
+		if not have.is_empty():
+			pick = str(have[absi(hash(name)) % have.size()])
+	return pick if pick != "" and ResourceLoader.exists(WEAPON_DIR + pick) else ""
+
 ## the worn weapons the gun list carries: [{slot, name, frame, power, mult, cls}] in slot order
 static func loadout(d: Dictionary) -> Array:
 	var out: Array = []
@@ -191,7 +274,7 @@ static func loadout(d: Dictionary) -> Array:
 		var it := worn(d, slot)
 		if not it.is_empty():
 			out.append({ "slot": slot, "id": it.id, "name": it.name, "frame": str(it.get("frame", "AUTO")), "power": float(it.power), "mult": damage_mult(float(it.power)), "cls": str(it.get("cls", "")),
-				"element": str(it.get("element", "KINETIC")), "rarity": str(it.get("rarity", "")), "mod": str(it.get("mod", "")) })
+				"element": str(it.get("element", "BALLISTIC")), "rarity": str(it.get("rarity", "")), "mod": str(it.get("mod", "")), "model": model_for(it) })
 	return out
 
 ## a drop from the catalogue: enemies roll the loot pool, elites and bosses the boss pool too; `roll` is one uniform 0..1.
@@ -242,7 +325,7 @@ static func roll_drop(d: Dictionary, source: String, roll: float, op_power: floa
 const BAG_CAP := 9
 const VAULT_CAP := 500
 const POSTMASTER_CAP := 21
-const MATERIALS := { "modules": "Upgrade Module", "cores": "Enhancement Core" }
+const MATERIALS := { "modules": "Tuning Kit", "cores": "Alloy Core" }
 ## the ids dismantled or infused away (the cloud merge must not bring them back from an older copy)
 const GONE_CAP := 600
 ## what a piece breaks down into, by rarity: Nex, modules, cores
@@ -252,6 +335,11 @@ const DISMANTLE := {
 }
 ## infusing into a piece of this rarity costs [modules, cores, Nex]
 const INFUSE_COST := { "exotic": [1, 1, 1500], "legendary": [1, 0, 1000], "epic": [1, 0, 1000] }
+
+## a rarity as the player reads it (the original-names pass, Dec 2: "exotic" shows as RELIC)
+const RARITY_LABEL := { "exotic": "Relic", "epic": "Epic", "legendary": "Legendary", "rare": "Rare", "uncommon": "Uncommon", "common": "Common" }
+static func rarity_label(r: String) -> String:
+	return String(RARITY_LABEL.get(r.to_lower(), r.capitalize()))
 
 static func rarity_of(it: Dictionary) -> String:
 	var r := String(it.get("rarity", "")).to_lower()
@@ -403,7 +491,7 @@ static func infuse(d: Dictionary, profile: Dictionary, target_id: String, fuel_i
 	var t := find_any(d, target_id)
 	var f := find_any(d, fuel_id)
 	if t.is_empty() or f.is_empty() or target_id == fuel_id:
-		return { "ok": false, "why": "Pick something to infuse." }
+		return { "ok": false, "why": "Pick something to reforge." }
 	if f.item.slot != t.item.slot:
 		return { "ok": false, "why": "Only a piece of the same slot." }
 	if int(f.item.power) <= int(t.item.power):
@@ -426,9 +514,9 @@ static func infuse(d: Dictionary, profile: Dictionary, target_id: String, fuel_i
 static func cost_text(cost: Array) -> String:
 	var parts: Array = []
 	if int(cost[0]) > 0:
-		parts.append("%d Upgrade Module%s" % [int(cost[0]), "" if int(cost[0]) == 1 else "s"])
+		parts.append("%d Tuning Kit%s" % [int(cost[0]), "" if int(cost[0]) == 1 else "s"])
 	if int(cost[1]) > 0:
-		parts.append("%d Enhancement Core%s" % [int(cost[1]), "" if int(cost[1]) == 1 else "s"])
+		parts.append("%d Alloy Core%s" % [int(cost[1]), "" if int(cost[1]) == 1 else "s"])
 	parts.append("%d Nex" % int(cost[2]))
 	return " + ".join(parts)
 
@@ -528,15 +616,15 @@ static func apply_mods(feats: Dictionary, d: Dictionary) -> void:
 ## decrypted in the character menu's INVENTORY (a reveal), which puts it in the bag (the Postmaster when that slot is full).
 ## Sealed pieces can't be worn, vaulted, dismantled or fed into infusion, and Collections only learns them once revealed.
 const ENGRAM_CAP := 10
-const ENGRAM_NAME := { "common": "Common Engram", "uncommon": "Uncommon Engram", "rare": "Rare Engram", "epic": "Legendary Engram",
-	"legendary": "Legendary Engram", "exotic": "Exotic Engram" }
+const ENGRAM_NAME := { "common": "Common Cipher", "uncommon": "Uncommon Cipher", "rare": "Rare Cipher", "epic": "Legendary Cipher",
+	"legendary": "Legendary Cipher", "exotic": "Relic Cipher" }
 
 static func is_sealed(it: Dictionary) -> bool:
 	return bool(it.get("sealed", false))
 
-## the engram's name by rarity ("Legendary Engram")
+## the engram's name by rarity ("Legendary Cipher")
 static func engram_name(it: Dictionary) -> String:
-	return String(ENGRAM_NAME.get(rarity_of(it), "Engram"))
+	return String(ENGRAM_NAME.get(rarity_of(it), "Cipher"))
 
 ## what a drop says in a toast or a results line: the engram while sealed, else the piece and its power
 static func drop_text(it: Dictionary) -> String:
@@ -788,7 +876,7 @@ static func collect(d: Dictionary) -> void:
 				continue     # an engram isn't known until it's decrypted
 			var key := collect_key(it)
 			if not d.collected.has(key):
-				d.collected[key] = { "name": it.get("name", ""), "slot": it.get("slot", ""), "element": it.get("element", "KINETIC"),
+				d.collected[key] = { "name": it.get("name", ""), "slot": it.get("slot", ""), "element": it.get("element", "BALLISTIC"),
 					"rarity": it.get("rarity", ""), "set": it.get("set", ""), "frame": it.get("frame", ""), "cls": it.get("cls", ""), "power": int(it.get("power", 100)) }
 
 ## what pulling a piece from Collections costs

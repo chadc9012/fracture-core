@@ -157,7 +157,7 @@ func _kill() -> void:
 	ok(d.boss != null, "he comes down again for a marked operator")
 	if d.boss:
 		d.boss.rules.stagger_until = d.boss.rules.clock + 3.0
-		d.boss.rules.hit(1e9, "KINETIC", 1.0)
+		d.boss.rules.hit(1e9, "BALLISTIC", 1.0)
 	for i in 30:
 		if d.cutscene and d.cutscene.playing:
 			d.cutscene._end()

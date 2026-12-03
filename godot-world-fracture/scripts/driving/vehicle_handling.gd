@@ -38,6 +38,7 @@ const BY_ID := {
 	"starliner-shuttle": "JET", "valkyrie-vtol": "HELI", "horizon-dropship": "HELI",
 	"corsair-speedboat": "BOAT", "leviathan-yacht": "BOAT", "aurora-megayacht": "BOAT", "tempest-megayacht": "BOAT", "solstice-megayacht": "BOAT", "obsidian-megayacht": "BOAT", "abyssal-carrier": "BOAT", "deepfin-explorer": "SUB", "tidehunter-sub": "SUB",
 	"skirmisher-hovercraft": "HOVERCRAFT",
+	"aurora-superyacht": "BOAT", "tidewalker-hovercraft": "HOVERCRAFT", "wraith-ah9": "HELI",
 }
 
 ## the fleet's speed / handling multipliers (vehicles.ts) for the hulls this view flies and sails
@@ -46,7 +47,7 @@ const FLEET_SPEED := { "rift-helicopter": 1.12, "vanguard-jet": 1.8, "scrap-patr
 	"skyhawk": 1.4, "thunderbolt-a7": 1.5, "riftwing": 1.6, "solara-falcon": 1.65, "void-skimmer": 1.9,
 	"nimbus-cargo": 1.2, "starliner-shuttle": 1.35, "valkyrie-vtol": 1.05, "horizon-dropship": 0.95,
 	"corsair-speedboat": 1.0, "leviathan-yacht": 0.7, "aurora-megayacht": 0.65, "tempest-megayacht": 0.65, "solstice-megayacht": 0.62, "obsidian-megayacht": 0.62, "abyssal-carrier": 0.6, "deepfin-explorer": 0.75,
-	"skirmisher-hovercraft": 0.95 }
+	"skirmisher-hovercraft": 0.95, "aurora-superyacht": 0.65, "tidewalker-hovercraft": 0.9, "wraith-ah9": 1.12 }
 
 static func profile(kind: String) -> Dictionary:
 	return HANDLING.get(kind, HANDLING.OFFROAD)

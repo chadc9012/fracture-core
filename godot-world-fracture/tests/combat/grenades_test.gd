@@ -130,7 +130,7 @@ func _init() -> void:
 		chain.append(en.spawn("elite", Vector3(30 + i * 6.0, 0, -30)))
 	_drop("arc-chain", Vector3(30, 0, -30))
 	var stunned := chain.filter(func(e): return e.target.stun > 0.0).size()
-	check("Arc Chain stuns the first and arcs on to three more (4 of 5)", stunned == 4)
+	check("Volt Chain stuns the first and arcs on to three more (4 of 5)", stunned == 4)
 	var ally = en.spawn("elite", Vector3(40, 0, 40), [], en.operator_team)
 	var foe = en.spawn("elite", Vector3(41, 0, 40), [], 0)
 	_drop("breacher", Vector3(40, 0, 40))

@@ -22,7 +22,7 @@ func _ready() -> void:
 	host.add_child(c)
 	await get_tree().process_frame
 	c.set_armed(true)
-	c.weapon_name.text = "Vanguard Mk-IV"
+	c.weapon_name.text = "Spearhead Mk-IV"
 	c.ammo.text = "32 / 192"
 	c.show_hull(0.8, 0.0, 0.0, 0.6, 172.0, 60.0)
 	c.show_grenade({ "name": "BREACHER FRAG", "charges": 2, "max": 2, "recharge": 0.0, "color": Color(1.0, 0.7, 0.2) })
@@ -67,7 +67,7 @@ func _ready() -> void:
 	var oh: Control = OpsHud.new()
 	host.add_child(oh)
 	oh.setup(null)
-	oh.banner("PUBLIC EVENT", "FRACTURE BREACH  ·  hold the zone", Color(1.0, 0.85, 0.3), 30.0)
+	oh.banner("WORLD EVENT", "FRACTURE BREACH  ·  hold the zone", Color(1.0, 0.85, 0.3), 30.0)
 	c.toast("Click to aim with the mouse · Esc frees the cursor · P pauses")
 	for i in 30:
 		await get_tree().process_frame

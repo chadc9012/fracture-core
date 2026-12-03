@@ -131,8 +131,8 @@ var gimmick := ""
 ## plates take it down for a damage phase
 const WARD_MULT := 0.1
 var warded := false
-var attune_elements: Array = ["KINETIC", "MELEE"]
-var attuned := "KINETIC"
+var attune_elements: Array = ["BALLISTIC", "MELEE"]
+var attuned := "BALLISTIC"
 var familiar := {}
 var yielded := false
 var _attune_t := 0.0

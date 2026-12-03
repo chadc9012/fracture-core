@@ -79,7 +79,7 @@ func _ready() -> void:
 
 	# a champion: a Barrier one gives back what doesn't pierce it, breaks to a shot down the sights
 	var c: RefCounted = o.spawn_champion("barrier")
-	ok(c.target.get_meta("champion") == "barrier" and c.target.max_hp > 400.0, "a Barrier champion comes in (%.0f hull)" % c.target.max_hp)
+	ok(c.target.get_meta("champion") == "barrier" and c.target.max_hp > 400.0, "a Barrier prime comes in (%.0f hull)" % c.target.max_hp)
 	d.gunplay.ads = 0.0
 	var h1: float = c.target.hp
 	c.target.take(100.0)
@@ -96,7 +96,7 @@ func _ready() -> void:
 	ok(h2 - c.target.hp >= 99.0, "and open it takes everything")
 	c.target.take(1e6)
 	d.gunplay.killed.emit(c.target)
-	ok(int(o.stats.champions) == 1, "CHAMPION DOWN counts")
+	ok(int(o.stats.champions) == 1, "PRIME DOWN counts")
 
 	# the mission banner opened the job (Destiny: the destination, the type, the recommended Power)
 	ok(o.hud != null, "the Destiny read is up (bars, numbers, banners)")
@@ -116,7 +116,7 @@ func _ready() -> void:
 	mj.target.take(5.0)
 	d.gunplay.hit.emit(mj.target, 5.0, false)
 	ok(sh0 - mj.target.shield >= 14.5, "its own element pops it ×3 (%.0f off for 5)" % (sh0 - mj.target.shield))
-	gun.element = "KINETIC" if sel != "KINETIC" else "VOID"
+	gun.element = "BALLISTIC" if sel != "BALLISTIC" else "NULL"
 	var sh1: float = mj.target.shield
 	mj.target.take(5.0)
 	d.gunplay.hit.emit(mj.target, 5.0, false)
@@ -132,7 +132,7 @@ func _ready() -> void:
 	# engrams: a champion always drops one; walking over it picks it up
 	var eg0: int = (o.stats.engrams as Array).size()
 	o._drop_engram(d.operator.position + Vector3(3, 0, 0), "legendary")
-	ok(o.engrams.size() >= 1, "a Legendary engram drops")
+	ok(o.engrams.size() >= 1, "a Legendary cipher drops")
 	for i in 120:
 		await get_tree().process_frame
 		if o.engrams.is_empty():
@@ -204,7 +204,7 @@ func _ready() -> void:
 		d.boss = null
 	d._summon_warden()
 	await _frames(3)
-	ok(d.boss != null and o._well != null and d.boss.rules.warded, "a ward that breaks by Light: the WELL OF LIGHT stands")
+	ok(d.boss != null and o._well != null and d.boss.rules.warded, "a ward that breaks by Light: the SPARK WELL stands")
 	for k in Ops.MOTES:
 		o._drop_mote(d.operator.position + Vector3(1, 0, 0))
 	await _frames(3)

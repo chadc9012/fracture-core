@@ -52,7 +52,7 @@ func _run() -> void:
 	t = Title.new()
 	add_child(t)
 	await _frames(3)
-	ok(_texts(t) == ["CONTINUE", "STORY", "DIRECTOR", "GAME MODES", "WORLD MAP", "OPERATOR", "SETTINGS", "ACCOUNT", "NEW OPERATOR"], "the menu in order (%s)" % str(_texts(t)))
+	ok(_texts(t) == ["CONTINUE", "STORY", "ATLAS", "GAME MODES", "WORLD MAP", "OPERATOR", "SETTINGS", "ACCOUNT", "NEW OPERATOR"], "the menu in order (%s)" % str(_texts(t)))
 	var actions: Array = t.items.map(func(b): return String(b.get_meta("action", "")) if b.has_meta("action") else "")
 	var heard: Array = []
 	t.pressed.connect(func(a: String): heard.append(a))

@@ -78,11 +78,11 @@ func _rules() -> void:
 	Encounters.record_clue(p, "system-core", String(nc.c.id))
 	ok(Encounters.npc_clue(p, "oda").is_empty() and not Encounters.npc_rumour(p, "oda").is_empty(), "told once; she can still repeat it")
 	# combat: element and chance
-	ok(Encounters.on_kill(p, "thalassia", "KINETIC", 0.0).is_empty(), "the System Core's combat clue wants an Arc kill")
-	ok(not Encounters.on_kill(p, "thalassia", "ARC", 0.0).is_empty() and Encounters.is_discovered(p, "system-core"), "an Arc kill in Thalassia finds it")
+	ok(Encounters.on_kill(p, "thalassia", "BALLISTIC", 0.0).is_empty(), "the System Core's combat clue wants a Volt kill")
+	ok(not Encounters.on_kill(p, "thalassia", "VOLT", 0.0).is_empty() and Encounters.is_discovered(p, "system-core"), "a Volt kill in Thalassia finds it")
 	p.aftershock_done = _story_to(45)
-	ok(Encounters.on_kill(p, "ember", "KINETIC", 0.9).is_empty(), "a chance clue misses on a high roll")
-	ok(not Encounters.on_kill(p, "ember", "KINETIC", 0.1).is_empty(), "and lands on a low one")
+	ok(Encounters.on_kill(p, "ember", "BALLISTIC", 0.9).is_empty(), "a chance clue misses on a high roll")
+	ok(not Encounters.on_kill(p, "ember", "BALLISTIC", 0.1).is_empty(), "and lands on a low one")
 	# the reward
 	var nex0 := int(p.get("nex", 0))
 	var lines := Encounters.clear(p, "unbroken-glass")
@@ -101,35 +101,35 @@ func _rules() -> void:
 func _gimmicks() -> void:
 	var b := Boss.new("dark-knight")
 	b.set_gimmick("adaptive")
-	var first := b.gimmick_mult("KINETIC", 3.0)
+	var first := b.gimmick_mult("BALLISTIC", 3.0)
 	for i in 40:
-		b.hit(20.0, "KINETIC", 3.0)
-	var late := b.gimmick_mult("KINETIC", 3.0)
+		b.hit(20.0, "BALLISTIC", 3.0)
+	var late := b.gimmick_mult("BALLISTIC", 3.0)
 	var fresh := b.gimmick_mult("THERMAL", 3.0)
 	b.tick(20.0, 5.0)
-	var rested := b.gimmick_mult("KINETIC", 3.0)
+	var rested := b.gimmick_mult("BALLISTIC", 3.0)
 	ok(late < first * 0.5 and fresh > late * 2.0 and rested > late * 2.0, "adaptive: the same element lands for less (×%.2f → ×%.2f), a new one fully (×%.2f), and it forgets (×%.2f)" % [first, late, fresh, rested])
 	var s := Boss.new("hollow-saint")
-	s.set_gimmick("attune", ["KINETIC", "THERMAL", "MELEE"])
-	var on := s.hit(10.0, "KINETIC", 3.0)
+	s.set_gimmick("attune", ["BALLISTIC", "THERMAL", "MELEE"])
+	var on := s.hit(10.0, "BALLISTIC", 3.0)
 	var off := s.hit(10.0, "THERMAL", 3.0)
 	ok(on > off * 3.0, "attune: the halo's element lands, the rest is turned aside")
 	s.tick(Boss.ATTUNE_EVERY + 0.1, 5.0)
 	ok(s.attuned == "THERMAL" and s.drain().any(func(ev): return String(ev.kind) == "attune"), "attune: the halo turns every %d s" % int(Boss.ATTUNE_EVERY))
 	var r := Boss.new("red-ronin")
 	r.set_gimmick("closing")
-	var far := r.hit(10.0, "KINETIC", 30.0)
-	var near := r.hit(10.0, "KINETIC", 4.0)
+	var far := r.hit(10.0, "BALLISTIC", 30.0)
+	var near := r.hit(10.0, "BALLISTIC", 4.0)
 	ok(far < near * 0.25, "closing: shots from range are cut out of the air")
 	var g := Boss.new("unbroken-glass")
 	g.set_gimmick("poise")
-	var outside := g.hit(10.0, "KINETIC", 5.0)
+	var outside := g.hit(10.0, "BALLISTIC", 5.0)
 	g.stagger_until = g.clock + 3.0
-	var inside := g.hit(10.0, "KINETIC", 5.0)
+	var inside := g.hit(10.0, "BALLISTIC", 5.0)
 	ok(inside > outside * 3.0, "poise: only the stagger window really hurts")
 	var v := Boss.new("vaelith")
 	v.set_gimmick("trial")
-	v.hit(1e9, "KINETIC", 5.0)
+	v.hit(1e9, "BALLISTIC", 5.0)
 	ok(v.dead and v.yielded and v.hull > 0.0, "trial: Vaelith yields and is not killed")
 	for e in Encounters.all():
 		ok(not Boss.row(String(e.hull)).is_empty(), "%s has a hull (%s)" % [e.id, e.hull])
@@ -217,7 +217,7 @@ func _play(e: Dictionary) -> void:
 				if d.boss:
 					ok(d.boss.rules.gimmick == String(e.gimmick), "%s fights with its gimmick (%s)" % [e.id, e.gimmick])
 					d.boss.rules.stagger_until = d.boss.rules.clock + 3.0
-					d.boss.rules.hit(1e9, "KINETIC", 1.0)
+					d.boss.rules.hit(1e9, "BALLISTIC", 1.0)
 					fought = true
 			"cutscene":
 				pass

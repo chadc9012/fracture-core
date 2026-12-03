@@ -249,7 +249,7 @@ func _build_menu(has_operator: bool) -> void:
 		var look := CharacterStore.load_look()
 		_item("CONTINUE", "continue", "%s · back on the Nexus street" % String(look.get("name", "Operator")), true)
 		_item("STORY", "story", story_line(p))
-		_item("DIRECTOR", "director", "Bounties, patrols and activities")
+		_item("ATLAS", "director", "Bounties, patrols and activities")
 		_item("GAME MODES", "modes", "Killbox PvP · Raids · Races")
 		_item("WORLD MAP", "globe", "Fly anywhere on the planet")
 		_item("OPERATOR", "operator", "%s · %s" % [Progression.line(p), _goals_line(p)])

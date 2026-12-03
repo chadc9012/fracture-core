@@ -32,7 +32,7 @@ func _init() -> void:
 	var waiting := S.waiting(p)
 	var n := S.claim_all(p, g, 150.0, 7)
 	check("CLAIM ALL takes everything reached (%d of %d)" % [n, waiting], n == waiting and S.waiting(p) == 0)
-	check("engrams went in sealed (%d)" % (g.engrams as Array).size(), (g.engrams as Array).size() >= 10 and (g.engrams as Array).all(func(e: Dictionary) -> bool: return Gear.is_sealed(e)))
+	check("ciphers went in sealed (%d)" % (g.engrams as Array).size(), (g.engrams as Array).size() >= 10 and (g.engrams as Array).all(func(e: Dictionary) -> bool: return Gear.is_sealed(e)))
 	check("exotics among them", (g.engrams as Array).any(func(e: Dictionary) -> bool: return Gear.rarity_of(e) == "exotic"))
 	check("mods, modules and cores paid", (g.mods as Array).size() >= 10 and Gear.material(g, "modules") > 0 and Gear.material(g, "cores") > 0)
 	check("rank 100's title FRACTURED", "Fractured" in (p.titles as Array))

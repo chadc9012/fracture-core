@@ -43,7 +43,7 @@ func _pure() -> void:
 	var have := {}
 	var cards_ok := true
 	for f in Weapons.ALL:
-		var st := Weapons.stats(f, 1.0, "ARC", ["rampage"])
+		var st := Weapons.stats(f, 1.0, "VOLT", ["rampage"])
 		have[st.category] = true
 		for k in ["damage", "range", "fire_rate", "accuracy", "stability", "reload", "magazine", "handling", "element", "perks"]:
 			cards_ok = cards_ok and st.has(k)
@@ -61,7 +61,7 @@ func _pure() -> void:
 		and Weapons.frame_for({ "cls": "pistol", "frame": "SIDEARM", "name": "Scrap-Slugger" }) == "SIDEARM"
 		and Weapons.frame_for({ "cls": "pistol", "frame": "SIDEARM", "name": "Vector Pistol" }) == "PISTOL"
 		and Weapons.frame_for({ "cls": "ar", "frame": "AUTO", "name": "Longshot Marksman" }) == "MARKSMAN"
-		and Weapons.frame_for({ "cls": "ar", "frame": "AUTO", "name": "Vanguard MK-IV" }) == "AUTO", "gear items fire as their category (bow, GL, rocket, hand cannon, pistol, marksman, rifle)")
+		and Weapons.frame_for({ "cls": "ar", "frame": "AUTO", "name": "Spearpoint MK-IV" }) == "AUTO", "gear items fire as their category (bow, GL, rocket, hand cannon, pistol, marksman, rifle)")
 	# recoil: the same gun kicks the same way every string; a steadier gun kicks less; sights halve it; frames differ
 	var a1 := Weapons.recoil_kick("AUTO", 4)
 	var a2 := Weapons.recoil_kick("AUTO", 4)
@@ -134,7 +134,7 @@ func _pure() -> void:
 	var p2 := Weapons.item_perks("cat-void-rifle", "AUTO", "exotic")
 	var p3 := Weapons.item_perks("vanguard-mk4", "AUTO", "common")
 	ok(p1 == p2 and p1.size() == 3 and Weapons.EXOTIC_PERKS.has(p1[0]) and p3.size() == 2 and not Weapons.EXOTIC_PERKS.has(p3[0]), "item perks are fixed per item; an exotic carries a signature perk (%s)" % ", ".join(p1))
-	ok(Weapons.element_of("PLASMA").shield > Weapons.element_of("VOID").shield and Weapons.element_of("kinetic").unshielded > 1.0 and Weapons.element_of("THERMAL").has("burn"), "the elements: plasma strips shields hardest, kinetic hits bare hulls harder, thermal burns")
+	ok(Weapons.element_of("PLASMA").shield > Weapons.element_of("NULL").shield and Weapons.element_of("kinetic").unshielded > 1.0 and Weapons.element_of("THERMAL").has("burn"), "the elements: plasma strips shields hardest, kinetic hits bare hulls harder, thermal burns")
 
 # --------------------------------------------------------------------------------------------- on the street
 func _street() -> void:
@@ -157,7 +157,7 @@ func _street() -> void:
 	gp.set_loadout([
 		{ "slot": "primary", "id": "t-rifle", "name": "Test Rifle", "frame": "AUTO", "mult": 1.0, "cls": "ar", "element": "THERMAL" },
 		{ "slot": "secondary", "id": "t-bow", "name": "Test Bow", "frame": "SNIPER", "mult": 1.0, "cls": "bow", "element": "CRYO" },
-		{ "slot": "heavy", "id": "t-rocket", "name": "World Ender", "frame": "HEAVY", "mult": 1.0, "cls": "", "element": "ARC" },
+		{ "slot": "heavy", "id": "t-rocket", "name": "World Ender", "frame": "HEAVY", "mult": 1.0, "cls": "", "element": "VOLT" },
 	])
 	ok(gp.guns.size() == 3 and gp.guns[1].frame == "BOW" and gp.guns[2].frame == "ROCKET" and gp._models.has("BOW") and gp._models.has("ROCKET"), "the worn bow and rocket launcher load as their own frames and models")
 	# ADS: the camera zooms and the body slows
@@ -232,7 +232,7 @@ func _street() -> void:
 	await frames(2)
 	OS.unset_environment("WF_TOUCH")
 	var btns: Dictionary = tc._layout_buttons()
-	ok(btns.has("FIRE") and btns.has("ADS") and btns.has("MELEE") and btns.has("SUPER"), "the phone HUD carries FIRE, ADS, MELEE and the abilities (%d buttons)" % btns.size())
+	ok(btns.has("FIRE") and btns.has("ADS") and btns.has("MELEE") and btns.has("ULTIMATE"), "the phone HUD carries FIRE, ADS, MELEE and the abilities (%d buttons)" % btns.size())
 	if btns.has("FIRE"):
 		var fb: Button = btns.FIRE
 		var p0: Vector2 = fb.position

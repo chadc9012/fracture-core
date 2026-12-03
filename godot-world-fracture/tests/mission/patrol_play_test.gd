@@ -45,17 +45,17 @@ func _ready() -> void:
 	var nex0 := int(Gear.profile_load().get("nex", 0))
 	p.announce("breach")
 	await _frames(2)
-	ok(p.state == "announced" and p._beacon != null, "PUBLIC EVENT announced with a beacon (%d m)" % int(p._dist(p.at)))
+	ok(p.state == "announced" and p._beacon != null, "WORLD EVENT announced with a beacon (%d m)" % int(p._dist(p.at)))
 	ok(p._line.text.contains("FRACTURE BREACH"), "and the countdown on the HUD: " + p._line.text)
 	await _run_to_start(p)
 	ok(p.state == "running" and p.pylons.size() == 3, "it starts where you stand: three rift pylons")
 	for py in p.pylons:
 		py.take(1e6)
 	await _frames(2)
-	ok(p.heroic, "the pylons down: HEROIC")
+	ok(p.heroic, "the pylons down: OVERDRIVE")
 	p.hold = float(Patrol.EVENTS.breach.secs)
 	await _frames(2)
-	ok(p.completed.has("breach") and p.state == "idle", "held: PUBLIC EVENT COMPLETE")
+	ok(p.completed.has("breach") and p.state == "idle", "held: WORLD EVENT COMPLETE")
 	ok(int(Gear.profile_load().get("nex", 0)) > nex0, "and it pays")
 
 	# WARLORD: a named major; down inside a minute is heroic

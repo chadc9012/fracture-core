@@ -62,7 +62,14 @@ func _ready() -> void:
 	pin.pressed.emit()
 	await get_tree().process_frame
 	ok(pv._panel.visible and pv.selected == "verdant-forest" and pv.region == "veridan", "tapping the marker opens the panel on its region (%s, %s)" % [pv.selected, pv.region])
-	var poi: Dictionary = Data.map("veridan").pois[2]
+	# fast travel goes to a safe zone found on foot (safe_zones.gd, Dec 1): one found in the Verdant Forest
+	var SafeZones := preload("res://scripts/world/safe_zones.gd")
+	var Gear := preload("res://scripts/gear/gear_store.gd")
+	var saved := Gear.profile_load()
+	var pz := saved.duplicate(true)
+	var poi: Dictionary = SafeZones.zones("veridan")[1]
+	pz[SafeZones.KEY] = ["veridan:" + String(poi.id)]
+	Gear.profile_save(pz)
 	pv.place = String(poi.id)
 	pv._refresh()
 	await get_tree().process_frame
@@ -85,6 +92,7 @@ func _ready() -> void:
 	var op: Vector3 = v.operator.position
 	var want := Vector2(float(poi.x), float(poi.z))
 	var local := want - at if at != Vector2.ZERO else want
-	ok(Vector2(op.x, op.z).distance_to(local) < 60.0 or Vector2(op.x, op.z).distance_to(want) < 60.0, "fast travel lands at %s (operator %.0f, %.0f; place %.0f, %.0f)" % [poi.name, op.x, op.z, local.x, local.y])
+	ok(Vector2(op.x, op.z).distance_to(local) < 24.0 or Vector2(op.x, op.z).distance_to(want) < 24.0, "fast travel lands at %s (operator %.0f, %.0f; place %.0f, %.0f)" % [poi.name, op.x, op.z, local.x, local.y])
+	Gear.profile_save(saved)
 	print("planet map: %d failed" % fails)
 	get_tree().quit(0 if fails == 0 else 1)

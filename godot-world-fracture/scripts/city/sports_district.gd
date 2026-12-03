@@ -66,6 +66,8 @@ func _ready() -> void:
 	add.call("ARENA", func(): show_view(0))
 	add.call("STREET COURTS", func(): show_view(3))
 	add.call("GYM", func(): show_view(5))
+	add.call("PLAY 3V3", func(): play_hoops())
+	_buttons = row
 	_title = Label.new()
 	_title.add_theme_font_size_override("font_size", 22)
 	_title.add_theme_color_override("font_color", HOME)
@@ -78,6 +80,8 @@ func _ready() -> void:
 
 func show_view(i: int) -> void:
 	_view = posmod(i, _views.size())
+	if hoops:
+		return
 	if _we:
 		_we.environment = _envs["arena" if _view <= 2 else ("courts" if _view <= 4 else "gym")]
 	cam.position = _views[_view][1]
@@ -334,6 +338,42 @@ const MESHY_FANS := ["res://models/characters/arena-fan-cheer.glb", "res://model
 const MESHY_FAN_ROWS := 3
 ## players jogging their loops: [node, centre, radius, angle, speed (rad/s), squash z]
 var _ballers: Array = []
+## every Meshy player standing or running on a court (hidden on the court a game is played on)
+var _court_people: Array = []
+const HoopsView := preload("res://scripts/sports/hoops_view.gd")
+## the 3v3 game in play (hoops_view.gd), or null
+var hoops: Node
+var _buttons: Control
+
+## a pickup game on the court the camera is at: Pulse Arena's floor, or Sunset Courts' north court
+func play_hoops(seed := 0) -> void:
+	if hoops:
+		return
+	var at := ARENA if _view <= 2 else (COURTS + Vector3(0, 0, -10) if _view <= 4 else ARENA)
+	if _view > 4:
+		show_view(0)
+	for n: Node3D in _court_people:
+		if is_instance_valid(n) and n.position.distance_to(at) < 18.0:
+			n.visible = false
+	hoops = HoopsView.new()
+	add_child(hoops)
+	hoops.start(world, cam, at, self, seed)
+	hoops.closed.connect(end_hoops)
+	_buttons.visible = false
+	_title.visible = false
+
+func end_hoops() -> void:
+	if hoops == null:
+		return
+	hoops.stop()
+	hoops.queue_free()
+	hoops = null
+	for n: Node3D in _court_people:
+		if is_instance_valid(n):
+			n.visible = true
+	_buttons.visible = true
+	_title.visible = true
+	show_view(_view)
 
 static func _meshy_ok(paths: Array) -> bool:
 	for p: String in paths:
@@ -347,6 +387,7 @@ func _meshy_player(path: String, at: Vector3, yaw: float, clip: String, r: Rando
 	n.position = at
 	n.rotation.y = yaw
 	world.add_child(n)
+	_court_people.append(n)
 	var aps := n.find_children("*", "AnimationPlayer", true, false)
 	if not aps.is_empty():
 		var ap: AnimationPlayer = aps[0]

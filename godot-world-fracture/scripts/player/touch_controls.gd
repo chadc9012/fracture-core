@@ -365,7 +365,7 @@ func _ready() -> void:
 		add_child(bl)
 		_block_button = bl
 		for i in 3:
-			var ab := _button(["A1", "A2", "SUPER"][i])
+			var ab := _button(["A1", "A2", "ULTIMATE"][i])
 			ab.custom_minimum_size = Vector2(96, 60) if i < 2 else Vector2(110, 66)
 			ab.add_theme_font_size_override("font_size", 13)
 			ab.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)

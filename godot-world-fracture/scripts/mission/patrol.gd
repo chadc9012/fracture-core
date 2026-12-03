@@ -107,7 +107,7 @@ func step(dt: float) -> void:
 				if _dist(at) <= START_R:
 					_start()
 				else:
-					_end(false, "PUBLIC EVENT MISSED · %s went on without you" % String(EVENTS[kind].name))
+					_end(false, "WORLD EVENT MISSED · %s went on without you" % String(EVENTS[kind].name))
 		"running":
 			t -= dt
 			_run(dt)
@@ -142,12 +142,12 @@ func announce(k: String) -> void:
 	heroic = false
 	var a := _rng.randf() * TAU
 	at = _open(host.operator.position + Vector3(cos(a), 0, sin(a)) * _rng.randf_range(70.0, 120.0))
-	_beacon = host.ops._pillar(at, Color(0.98, 0.82, 0.35), "PUBLIC EVENT", 9.0) if host.get("ops") else null
+	_beacon = host.ops._pillar(at, Color(0.98, 0.82, 0.35), "WORLD EVENT", 9.0) if host.get("ops") else null
 	if _beacon:
 		_beacon.set_meta("nav_label", String(EVENTS[k].name))     # the nav marker names the event
 	Waypoint.set_event(String(host.region.map_id), host.region.map_point(at.x, at.z), String(EVENTS[k].name), "announced")
-	_banner("PUBLIC EVENT", "%s  ·  in %d s  ·  %d m" % [String(EVENTS[k].name), int(COUNTDOWN), int(_dist(at))])
-	_toast("PUBLIC EVENT · %s — %s" % [String(EVENTS[k].name), String(EVENTS[k].say)])
+	_banner("WORLD EVENT", "%s  ·  in %d s  ·  %d m" % [String(EVENTS[k].name), int(COUNTDOWN), int(_dist(at))])
+	_toast("WORLD EVENT · %s — %s" % [String(EVENTS[k].name), String(EVENTS[k].say)])
 	Sound.sfx("alarm", -8.0)
 
 func _start() -> void:
@@ -214,7 +214,7 @@ func _run(dt: float) -> void:
 					Sound.sfx("explosion", -6.0)
 			if pylons.filter(func(p): return p.alive()).is_empty() and not heroic:
 				heroic = true
-				_banner("HEROIC", "the pylons are down — the breach turns", Color(1.0, 0.85, 0.35), 2.5)
+				_banner("OVERDRIVE", "the pylons are down — the breach turns", Color(1.0, 0.85, 0.35), 2.5)
 			if hold >= float(EVENTS.breach.secs) * 0.66 or t <= 0.0:
 				_end(hold >= float(EVENTS.breach.secs) * 0.5, "")
 		"warlord":
@@ -222,7 +222,7 @@ func _run(dt: float) -> void:
 				heroic = float(EVENTS.warlord.secs) - t <= HEROIC_WARLORD
 				_end(true, "")
 			elif t <= 0.0:
-				_end(false, "PUBLIC EVENT FAILED · the Warlord got away")
+				_end(false, "WORLD EVENT FAILED · the Warlord got away")
 		"supply":
 			var next: Dictionary = {}
 			for z in zones:
@@ -247,7 +247,7 @@ func _run(dt: float) -> void:
 					heroic = int(host.enemies.deaths) == _deaths0
 					_end(true, "")
 			if t <= 0.0 and state == "running":
-				_end(false, "PUBLIC EVENT FAILED · the pod was lost")
+				_end(false, "WORLD EVENT FAILED · the pod was lost")
 
 func _waves(dt: float, every: float, n: int) -> void:
 	_wave_t -= dt
@@ -281,7 +281,7 @@ func _end(won: bool, why: String) -> void:
 		var it := Gear.roll_drop(gear, String(r.chest), 0.0, Gear.operator_power(gear, int(p.get("level", 1))), _rng.randi())
 		if not it.is_empty():
 			Gear.save(gear)
-		_banner("HEROIC EVENT COMPLETE" if heroic else "PUBLIC EVENT COMPLETE", "%s  ·  +%d Nex%s" % [String(EVENTS[kind].name), int(r.nex), ("  ·  " + Gear.drop_text(it)) if not it.is_empty() else ""], Color(1.0, 0.85, 0.35), 4.0)
+		_banner("OVERDRIVE EVENT COMPLETE" if heroic else "WORLD EVENT COMPLETE", "%s  ·  +%d Nex%s" % [String(EVENTS[kind].name), int(r.nex), ("  ·  " + Gear.drop_text(it)) if not it.is_empty() else ""], Color(1.0, 0.85, 0.35), 4.0)
 		for l in res.lines:
 			_toast(String(l))
 		if host.get("ops"):
@@ -313,14 +313,14 @@ func _cleanup() -> void:
 func _paint() -> void:
 	match state:
 		"announced":
-			_line.text = "◆ PUBLIC EVENT · %s in %d s · %d m" % [String(EVENTS[kind].name), int(t), int(_dist(at))]
+			_line.text = "◆ WORLD EVENT · %s in %d s · %d m" % [String(EVENTS[kind].name), int(t), int(_dist(at))]
 		"running":
 			var s := "◆ %s · %d s" % [String(EVENTS[kind].name), int(t)]
 			match kind:
 				"breach": s += " · held %d%%" % int(hold / (float(EVENTS.breach.secs) * 0.66) * 100.0)
 				"warlord": s += " · Warlord %d%%" % int(100.0 * warlord.target.hp / warlord.target.max_hp) if warlord else ""
 				"supply": s += " · zones %d / 3" % zones.filter(func(z): return z.taken).size() + (" · pod %d s" % int(30.0 - hold) if zones.filter(func(z): return z.taken).size() == 3 else "")
-			s += "\nHEROIC · " + ("✓" if heroic else String(EVENTS[kind].heroic))
+			s += "\nOVERDRIVE · " + ("✓" if heroic else String(EVENTS[kind].heroic))
 			_line.text = s
 		_:
 			_line.text = ""

@@ -36,7 +36,7 @@ func _ready() -> void:
 		if t.has(String(pl.name)):
 			lists += 1
 	check("all six playlists are on it (%d)" % lists, lists == Crucible.PLAYLISTS.size())
-	check("Valor and Glory are shown", t.any(func(s): return String(s).begins_with("VALOR")) and t.any(func(s): return String(s).begins_with("GLORY")))
+	check("Grit and Renown are shown", t.any(func(s): return String(s).begins_with("VALOR")) and t.any(func(s): return String(s).begins_with("GLORY")))
 	hub.pvp_bots = true
 	hub._queue("quickplay")
 	await get_tree().process_frame

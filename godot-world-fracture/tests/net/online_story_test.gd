@@ -101,7 +101,7 @@ func _run() -> void:
 	var relay: Vector3 = a.waypoint
 	ok(await _wait(func(): return b.waypoint.distance_to(relay) < 1.0), "Bob's waypoint is Alice's relay")
 	b.operator.position = relay + Vector3(1, 0, 1)
-	ok(await _wait(func(): return int(a.progress.relay) == 1), "Bob at the relay locks it for the fireteam (%d)" % int(a.progress.relay))
+	ok(await _wait(func(): return int(a.progress.relay) == 1), "Bob at the relay locks it for the squad (%d)" % int(a.progress.relay))
 	ok(await _wait(func(): return b.waypoint.distance_to(a.waypoint) < 1.0 and b.waypoint.distance_to(relay) > 5.0), "and both move on to the next relay")
 	# Alice goes: Bob leads, and with the relays all locked the source's guards come out on his field
 	a.progress.relay = 3

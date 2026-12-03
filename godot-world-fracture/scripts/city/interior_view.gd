@@ -12,6 +12,7 @@ const StaticBatch := preload("res://scripts/static_batch.gd")
 const Player := preload("res://scripts/player/operator_player.gd")
 const TouchControls := preload("res://scripts/player/touch_controls.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
+const Progression := preload("res://scripts/progress/progression.gd")
 const OutfitLook := preload("res://scripts/gear/outfit_look.gd")
 const Crowd := preload("res://scripts/city/crowd.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
@@ -30,6 +31,8 @@ var obstacles: Array[AABB] = []
 var spots: Array = []                  # [{id, label, pos, r}]
 var room := Rect2(-15, -30, 30, 30)    # x, z extent the operator keeps inside
 var spawn := Vector3(0, 0, -2)
+## how far the camera sees (a builder with an open sky sets it: HIGHWATCH's skyline and the Fracture)
+var cam_far := 200.0
 var title := ""
 ## where you come back up on the street when it isn't the door you came in by (the metro's ride), else INF
 var exit_at := Vector3.INF
@@ -67,7 +70,7 @@ func _ready() -> void:
 	cam = Camera3D.new()
 	cam.fov = 66.0
 	cam.near = 0.05
-	cam.far = 200.0
+	cam.far = cam_far
 	world.add_child(cam)
 	cam.current = true
 	controls = TouchControls.new()
@@ -168,6 +171,15 @@ func pay(nex: int, what: String) -> bool:
 	Gear.profile_save(profile)
 	Sound.sfx("confirm", -6.0)
 	return true
+
+## a counter the daily goals count (ride / wares / keepsake): pays any goal it completes into the profile and returns the
+## toast lines to add to the purchase's own, "" when none
+func goal(kind: String, n := 1) -> String:
+	var out := ""
+	for g in Progression.event(profile, kind, n):
+		out += "\n" + Progression.toast_line(g)
+	Gear.profile_save(profile)
+	return out
 
 # --------------------------------------------------------------------------------------------- the builders' kit
 var _mats := {}

@@ -7,14 +7,14 @@ extends Control
 ## What is marked: any Node3D in the group GROUP. The mission layer's pillars (ops_layer.gd `_pillar`: objectives,
 ## capture zones, the uplink, a public event's beacon, a strike's positions) join it on their own; the waypoint beam
 ## (waypoint_beacon.gd) joins as kind "waypoint". Metas on the node:
-##   nav_label  the name ("PUBLIC EVENT", "B", "UPLINK" …)   nav_color  its colour   nav_kind  "waypoint" | "event" | "objective"
+##   nav_label  the name ("WORLD EVENT", "B", "UPLINK" …)   nav_color  its colour   nav_kind  "waypoint" | "event" | "objective"
 ##   nav_y      metres above the node's origin to mark (default 2)
 ## A host puts one on its HUD: NavMarkers.attach(host, region). One Control drawing all of them (no node per marker).
 
 const GROUP := "nav_marker"
 const MAX_SHOWN := 6           # the waypoint and events always; the nearest objectives to fill the rest
 const NEAR := 10.0             # closer than this a marker fades out
-const KIND_ORDER := { "waypoint": 0, "event": 1, "objective": 2 }
+const KIND_ORDER := { "waypoint": 0, "event": 1, "dungeon": 1, "objective": 2 }
 
 var region: Node               # region_3d.gd (its camera); null → the viewport's camera
 var _font: Font
@@ -117,7 +117,18 @@ func _marker(sp: Vector2, col: Color, label: String, dist: float, kind: String, 
 	var ring := dia.duplicate()
 	ring.append(dia[0])
 	draw_polyline(ring, ink, 4.0, true)
-	if kind == "objective":
+	if kind == "dungeon":
+		# a found dungeon's way in (dungeon_entrances.gd): a dark gateway — two piers and a lintel over a glowing seal
+		var g := big * 1.25
+		var gate := PackedVector2Array([sp + Vector2(-g, g), sp + Vector2(-g, -g * 0.7), sp + Vector2(g, -g * 0.7), sp + Vector2(g, g)])
+		draw_colored_polygon(PackedVector2Array([sp + Vector2(-g - 2, g + 2), sp + Vector2(-g - 2, -g * 0.7 - 2), sp + Vector2(g + 2, -g * 0.7 - 2), sp + Vector2(g + 2, g + 2)]), ink)
+		draw_colored_polygon(gate, Color(0.08, 0.06, 0.12, 0.9 * a))
+		draw_rect(Rect2(sp + Vector2(-g - 1.0, -g - 1.0), Vector2(g * 2.0 + 2.0, 3.5)), c)              # the lintel
+		draw_rect(Rect2(sp + Vector2(-g, -g * 0.7), Vector2(2.5, g * 1.7)), c)                          # the piers
+		draw_rect(Rect2(sp + Vector2(g - 2.5, -g * 0.7), Vector2(2.5, g * 1.7)), c)
+		draw_arc(sp + Vector2(0, g * 0.15), g * 0.45, 0.0, TAU, 20, Color(1, 1, 1, 0.9 * a), 1.5, true)   # the seal
+		draw_circle(sp + Vector2(0, g * 0.15), g * 0.18, c)
+	elif kind == "objective":
 		draw_polyline(ring, c, 2.0, true)          # objectives: a hollow diamond, events and the waypoint filled
 		draw_circle(sp, 2.0, c)
 	else:

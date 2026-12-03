@@ -55,7 +55,7 @@ func _forge() -> void:
 	var n0: int = (Forge.state(p).blueprints as Array).size()
 	lines = Forge.reward(p, "unique", 0.0, 7)
 	ok((Forge.state(p).blueprints as Array).size() == n0 + 1 and String(lines[-1]).begins_with("BLUEPRINT"), "a unique always drops a new blueprint (%s)" % String(lines[-1]))
-	ok(Forge.mats(p, "filament") == 2, "and two Void Filaments")
+	ok(Forge.mats(p, "filament") == 2, "and two Null Filaments")
 	ok(Forge.reward(p, "shop", 0.0, 1).is_empty(), "shopping pays no materials")
 	ok(Forge.salvage_kill(p, 0.5) == 0 and Forge.salvage_kill(p, 0.01) == 1, "a kill salvages alloy 12% of the time")
 	# a strike
@@ -81,7 +81,7 @@ func _forge() -> void:
 	ok(not bool(res.first) and String(res.item.name) == "Kestrel's " + String(b.name), "the second is not a first, and goes by its maker's name")
 	var o := Forge.odds(p, false)
 	var oc := Forge.odds(p, true)
-	ok(absf(float(oc.legendary) - 3.0 * float(o.legendary)) < 1e-6, "a Void Filament triples the Legendary odds (%.3f → %.3f)" % [float(o.legendary), float(oc.legendary)])
+	ok(absf(float(oc.legendary) - 3.0 * float(o.legendary)) < 1e-6, "a Null Filament triples the Legendary odds (%.3f → %.3f)" % [float(o.legendary), float(oc.legendary)])
 	var f0 := Forge.mats(p, "filament")
 	Forge.strike(p, gear, bp, 150.0, "Kestrel", 0.99, true)
 	ok(Forge.mats(p, "filament") == f0 - 1, "and the filament is burned")
@@ -135,7 +135,7 @@ func _feats() -> void:
 	Feats.note_kill("MELEE", false, 14.5)
 	ok(not Feats.has_tech(p, "blade-dancer"), "three melee kills over 4.5 s: no")
 	Feats.note_kill("FINISHER", false, 15.0)
-	ok(Feats.has_tech(p, "blade-dancer"), "three inside 4 s (a finisher counts): Blade Dancer")
+	ok(Feats.has_tech(p, "blade-dancer"), "three inside 4 s (a finisher counts): Phantom Dancer")
 	# Crown Shot / Deadeye: a headshot run; a body-shot kill breaks it
 	for i in 7:
 		Feats.note_kill("GUN", true, 20.0 + i)

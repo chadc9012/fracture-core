@@ -64,7 +64,7 @@ func _summon_boss(id: String) -> void:
 		if not kinds.has(el):
 			kinds.append(el)
 	if kinds.is_empty():
-		kinds.append("KINETIC")
+		kinds.append("BALLISTIC")
 	kinds.append("MELEE")
 	boss.rules.set_gimmick(String(encounter.get("gimmick", "")), kinds)
 	if String(encounter.get("taunt", "")) != "":
@@ -99,7 +99,7 @@ func _sovereign_slain() -> void:
 		var fang := MissionWeapons.grant_unique(gear, "cat-vyrak-s-fang", Gear.operator_power(gear, int(p.get("level", 1))))
 		if not fang.is_empty():
 			Gear.save(gear)
-			lines.append("EXOTIC · %s (%d power)" % [String(fang.name), int(fang.power)])
+			lines.append("RELIC · %s (%d power)" % [String(fang.name), int(fang.power)])
 		return lines):
 		controls.toast(String(l))
 	_complete()

@@ -97,18 +97,18 @@ func _ready() -> void:
 			old = String(it.id)
 	m.inspect_id = old
 	m._refresh()
-	_press(m._picker, "VAULT")
-	check("VAULT on its card stows it", String(Gear.find_any(Gear.load_save(), old).get("where", "")) == "vault")
-	m.show_tab("VAULT")
+	_press(m._picker, "LOCKER")
+	check("LOCKER on its card stows it", String(Gear.find_any(Gear.load_save(), old).get("where", "")) == "vault")
+	m.show_tab("LOCKER")
 	await get_tree().process_frame
-	check("the VAULT tab shows it", _find(m._list, "Test") != null or _count_cards(m._list) >= 1)
+	check("the LOCKER tab shows it", _find(m._list, "Test") != null or _count_cards(m._list) >= 1)
 	if OS.has_environment("OUT"):
 		for i in 4:
 			await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png("%s_vault.png" % OS.get_environment("OUT"))
 	m.inspect_id = old
 	m._refresh()
-	check("inspecting it from the vault opens its card", m._picker.visible)
+	check("inspecting it from the locker opens its card", m._picker.visible)
 	_press(m._picker, "TO THE BAG")
 	check("TO THE BAG brings it back", String(Gear.find_any(Gear.load_save(), old).get("where", "")) == "bag")
 	m.inspect_id = old
@@ -134,11 +134,11 @@ func _ready() -> void:
 	_press(m._picker, "Backup Mag")
 	check("tapping one slots it", String(Gear.find_any(Gear.load_save(), other).item.get("mod", "")) == "backup_mag")
 	m.slot_mod(String(m.gear.equipped.chest), "dampener")
-	m.show_tab("VAULT")
+	m.show_tab("LOCKER")
 	m.vault_filter = "collections"
 	m._refresh()
 	await get_tree().process_frame
-	check("VAULT → COLLECTIONS lists what you've owned (%d rows)" % m._list.get_child_count(), m._list.get_child_count() >= 6)
+	check("LOCKER → COLLECTIONS lists what you've owned (%d rows)" % m._list.get_child_count(), m._list.get_child_count() >= 6)
 	if OS.has_environment("OUT"):
 		for i in 4:
 			await get_tree().process_frame
@@ -146,7 +146,7 @@ func _ready() -> void:
 	m.vault_filter = "all"
 	m.show_tab("INVENTORY")
 	await get_tree().process_frame
-	check("INVENTORY lists currencies, materials, the bag and the Postmaster (%d rows)" % m._list.get_child_count(), m._list.get_child_count() >= 12)
+	check("INVENTORY lists currencies, materials, the bag and the Dead Drop (%d rows)" % m._list.get_child_count(), m._list.get_child_count() >= 12)
 	if OS.has_environment("OUT"):
 		for i in 4:
 			await get_tree().process_frame
@@ -158,11 +158,11 @@ func _ready() -> void:
 	var eng: Dictionary = Gear.sealed(m.gear)[0]
 	m.show_tab("INVENTORY")
 	await get_tree().process_frame
-	check("INVENTORY shows the engram as its rarity (%s)" % Gear.engram_name(eng), m._list.find_child("Engram_" + String(eng.id), true, false) != null)
-	(m._list.find_child("Engram_" + String(eng.id), true, false) as Button).pressed.emit()
+	check("INVENTORY shows the cipher as its rarity (%s)" % Gear.engram_name(eng), m._list.find_child("Cipher_" + String(eng.id), true, false) != null)
+	(m._list.find_child("Cipher_" + String(eng.id), true, false) as Button).pressed.emit()
 	await get_tree().process_frame
 	var opened: Dictionary = Gear.find_any(Gear.load_save(), String(eng.id))
-	check("tapping it decrypts it into the bag or the Postmaster (%s)" % opened.get("where", "?"), not opened.is_empty() and not Gear.is_sealed(opened.item) and String(opened.where) in ["bag", "postmaster"])
+	check("tapping it decrypts it into the bag or the Dead Drop (%s)" % opened.get("where", "?"), not opened.is_empty() and not Gear.is_sealed(opened.item) and String(opened.where) in ["bag", "postmaster"])
 	check("the reveal plays", m.get_node_or_null("Reveal") != null)
 	await get_tree().create_timer(1.6, true, false, true).timeout
 	check("and shows the piece's name", String((m.get_node("Reveal").find_child("Name", true, false) as Label).text) == String(opened.item.name).to_upper())
@@ -187,9 +187,9 @@ func _ready() -> void:
 	m.inspect_id = ""
 	# SUBCLASS: Arc, the Bulwark, Arc Chain
 	m._refresh()
-	(m._list.find_child("SubclassRow", true, false) as Button).pressed.emit()
+	(m._list.find_child("DisciplineRow", true, false) as Button).pressed.emit()
 	await get_tree().process_frame
-	check("SUBCLASS opens its sheet with the three lights", m.subclassing and m._picker.find_child("Light_arc", true, false) != null)
+	check("DISCIPLINE opens its sheet with the three lights", m.subclassing and m._picker.find_child("Light_arc", true, false) != null)
 	(m._picker.find_child("Light_frost", true, false) as Button).pressed.emit()
 	await get_tree().process_frame
 	check("FROST is a fourth light, with its own super", m._picker.find_child("Light_frost", true, false) != null and preload("res://scripts/combat/subclass.gd").load_choice("nyx").id == "frost")
@@ -206,12 +206,12 @@ func _ready() -> void:
 	var picked: Dictionary = preload("res://scripts/combat/subclass.gd").load_choice("nyx")
 	check("the pick is saved (%s)" % str(picked), picked.id == "arc" and picked.class_ability == "bulwark")
 	# ASPECTS & FRAGMENTS: Livewire with Overcharge (four slots), then two sparks
-	(m._picker.find_child("Aspect_livewire", true, false) as Button).pressed.emit()
+	(m._picker.find_child("Facet_livewire", true, false) as Button).pressed.emit()
 	await get_tree().process_frame
-	(m._picker.find_child("Aspect_overcharge", true, false) as Button).pressed.emit()
+	(m._picker.find_child("Facet_overcharge", true, false) as Button).pressed.emit()
 	await get_tree().process_frame
 	for f in ["spark_haste", "spark_focus"]:
-		(m._picker.find_child("Fragment_" + f, true, false) as Button).pressed.emit()
+		(m._picker.find_child("Shard_" + f, true, false) as Button).pressed.emit()
 		await get_tree().process_frame
 	if OS.has_environment("OUT"):
 		for sc in m._picker.find_children("*", "ScrollContainer", true, false):
@@ -241,7 +241,7 @@ func _ready() -> void:
 	(m._picker.find_child("Loadout_0", true, false) as Button).pressed.emit()
 	await get_tree().process_frame
 	var back_on: Dictionary = preload("res://scripts/combat/subclass.gd").load_choice("nyx")
-	check("putting it on brings back Arc with its aspects and fragments (%s)" % str(back_on), back_on.id == "arc" and back_on.aspects == ["livewire", "overcharge"] and back_on.fragments == ["spark_haste", "spark_focus"])
+	check("putting it on brings back Volt with its aspects and fragments (%s)" % str(back_on), back_on.id == "arc" and back_on.aspects == ["livewire", "overcharge"] and back_on.fragments == ["spark_haste", "spark_focus"])
 	if OS.has_environment("OUT"):
 		for i in 4:
 			await get_tree().process_frame
@@ -254,7 +254,7 @@ func _ready() -> void:
 		var tt: Dictionary = T.TRIUMPHS[id]
 		T.records(m.profile).counts[tt.kind] = int(tt.target)
 	m._refresh()
-	(m._list.find_child("TriumphsRow", true, false) as Button).pressed.emit()
+	(m._list.find_child("HonorsRow", true, false) as Button).pressed.emit()
 	await get_tree().process_frame
 	(m._picker.find_child("Seal_vanguard", true, false) as Button).pressed.emit()
 	await get_tree().process_frame
@@ -269,12 +269,12 @@ func _ready() -> void:
 	for id in ["steady_hand", "champions_bane", "giant_slayer", "strike_team"]:
 		(m._picker.find_child("Claim_" + id, true, false) as Button).pressed.emit()
 		await get_tree().process_frame
-	check("the whole seal: the title VANGUARD is yours", "Vanguard" in (Gear.profile_load().get("titles", []) as Array))
+	check("the whole seal: the title SPEARHEAD is yours", "Spearhead" in (Gear.profile_load().get("titles", []) as Array))
 	m.seal_open = ""
 	m._refresh()
-	(m._picker.find_child("Title_Vanguard", true, false) as Button).pressed.emit()
+	(m._picker.find_child("Title_Spearhead", true, false) as Button).pressed.emit()
 	await get_tree().process_frame
-	check("worn under the name (%s)" % m._sub.text, m._sub.text.begins_with("◆ VANGUARD"))
+	check("worn under the name (%s)" % m._sub.text, m._sub.text.begins_with("◆ SPEARHEAD"))
 	if OS.has_environment("OUT"):
 		for i in 4:
 			await get_tree().process_frame
@@ -363,7 +363,7 @@ func _ready() -> void:
 	var kit_ids: Array = gp.close.abilities.kit().map(func(a: Dictionary) -> String: return String(a.id))
 	check("the abilities run the new subclass (%s)" % str(kit_ids), kit_ids == ["bulwark", "arc_surge", "resonance"])
 	check("Overcharge widens the Resonance Blast (%.1f m)" % float(gp.close.abilities.kit()[2].radius), is_equal_approx(float(gp.close.abilities.kit()[2].radius), 14.0))
-	check("Livewire and Spark of Focus charge the super faster (%.3f)" % float(gp.feats.get("super", 1.0)), float(gp.feats.get("super", 1.0)) >= 1.15 * 1.1 - 0.001)
+	check("Livewire and Volt Lens charge the super faster (%.3f)" % float(gp.feats.get("super", 1.0)), float(gp.feats.get("super", 1.0)) >= 1.15 * 1.1 - 0.001)
 	check("and throw its grenade (%s)" % gp.grenades.pouch.kind, String(gp.grenades.pouch.kind) == "arc-chain")
 	check("Mobility sets the body's speed (%.3f)" % op.speed_mult, is_equal_approx(op.speed_mult, float(gp.feats.get("speed", 1.0))))
 	check("the look save holds the new hair", String(Store.load_look().hair) == new_hair)

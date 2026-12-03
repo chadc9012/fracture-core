@@ -618,7 +618,7 @@ func _boss_ward(dt: float, op: Node3D) -> void:
 		phase_t -= dt
 		b.rules.warded = false
 		if phase_t <= 0.0:
-			_toast("THE WARD RETURNS · " + ("back to the plates" if mechanic == "plates" else "gather the Light again"))
+			_toast("THE WARD RETURNS · " + ("back to the plates" if mechanic == "plates" else "gather the Spark again"))
 			_lay_mechanic(b)
 		_ward_visible(b, false)
 		return
@@ -657,10 +657,10 @@ func _lay_mechanic(b: Node3D) -> void:
 	if mechanic == "motes":
 		_clear_well()
 		var a := _rng.randf() * TAU
-		_well = _pillar(_gnd(b.position + Vector3(cos(a), 0, sin(a)) * 12.0), Color(0.85, 0.95, 1.0), "WELL OF LIGHT", 4.5)
+		_well = _pillar(_gnd(b.position + Vector3(cos(a), 0, sin(a)) * 12.0), Color(0.85, 0.95, 1.0), "SPARK WELL", 4.5)
 		banked = 0
 		_add_t = 0.0
-		_toast("WARDED · its adds carry Light — bank %d at the well" % Ops.MOTES)
+		_toast("WARDED · its adds carry Spark — bank %d at the well" % Ops.MOTES)
 	else:
 		_lay_plates(b)
 
@@ -671,7 +671,7 @@ func _motes_step(dt: float, op: Node3D, b: Node3D) -> void:
 			carried += 1
 			(m.node as Node3D).queue_free()
 			motes.erase(m)
-			_toast("LIGHT · carrying %d" % carried)
+			_toast("SPARK · carrying %d" % carried)
 			Sound.sfx("capture", -8.0)
 	if _well and carried > 0 and Vector2(op.position.x - _well.position.x, op.position.z - _well.position.z).length() < 3.0:
 		banked += carried
@@ -758,7 +758,7 @@ func _decrypt(rarity: String) -> void:
 	var gear := Gear.load_save()
 	var it := Gear.roll_drop(gear, "boss" if rarity == "exotic" else "elite", 0.0, Gear.operator_power(gear, int(p.get("level", 1))), _rng.randi())
 	if it.is_empty():
-		_toast("%s ENGRAM" % rarity.to_upper())
+		_toast("%s CIPHER" % Gear.rarity_label(rarity).to_upper())
 		return
 	Gear.save(gear)
 	_toast("%s · decrypt it in INVENTORY" % Gear.drop_text(it).to_upper())
@@ -779,7 +779,7 @@ func _pick_engrams(dt: float, op: Node3D) -> void:
 				_decrypt(String(g.rarity))     # out of a job (a patrol): it opens on the spot
 			else:
 				(stats.engrams as Array).append(String(g.rarity))
-				_toast("%s ENGRAM" % String(g.rarity).to_upper())
+				_toast("%s CIPHER" % Gear.rarity_label(String(g.rarity)).to_upper())
 			_count("engram")
 			Sound.sfx("capture", -4.0)
 			n.queue_free()
@@ -845,7 +845,7 @@ func _on_hit(t: Gunplay.Target, dmg: float, head: bool) -> void:
 	var kind := String(gp.hit_kind)
 	var g = gp.gun() if not gp.guns.is_empty() else null
 	var hit := { "ads": float(gp.ads), "kind": kind, "frame": String(g.frame) if g else "", "head": head,
-		"element": (String(g.element) if g else "KINETIC") if kind == "" else kind }
+		"element": (String(g.element) if g else "BALLISTIC") if kind == "" else kind }
 	_last_head[t] = head
 	# the elemental shield (Destiny): what the hit took off it, ×3 to its own element, half to anything else; it bursts
 	# when it breaks, catching whatever stands next to it
@@ -938,11 +938,11 @@ func _on_killed(t: Gunplay.Target) -> void:
 	var kind := String(gp.hit_kind)
 	if kind == "MELEE":
 		stats.melee = int(stats.melee) + 1
-	elif kind == "" and not gp.guns.is_empty() and String(gp.gun().element) != "KINETIC":
+	elif kind == "" and not gp.guns.is_empty() and String(gp.gun().element) != "BALLISTIC":
 		stats.element = int(stats.element) + 1
 	if t.has_meta("champion"):
 		stats.champions = int(stats.champions) + 1
-		_toast("CHAMPION DOWN")
+		_toast("PRIME DOWN")
 		_count("champion")
 		champions.erase(e)
 
@@ -962,7 +962,7 @@ func finish(base_nex := 150) -> Array:
 	var lines: Array = []
 	var title := String(scenario_row.get("name", "")) if not scenario_row.is_empty() else String(job.get("title", job.get("id", "")))
 	lines.append("%s · %s" % [String(Ops.TYPES[String(job.type)].name), title])
-	lines.append("RANK %s   ·   %d:%02d   ·   %d kills (%d precision)%s" % [String(sc.rank), int(stats.time) / 60, int(stats.time) % 60, int(stats.kills), int(stats.heads), ("   ·   %d champions" % int(stats.champions)) if int(stats.champions) > 0 else ""])
+	lines.append("RANK %s   ·   %d:%02d   ·   %d kills (%d precision)%s" % [String(sc.rank), int(stats.time) / 60, int(stats.time) % 60, int(stats.kills), int(stats.heads), ("   ·   %d primes" % int(stats.champions)) if int(stats.champions) > 0 else ""])
 	if approach != "":
 		var ghost_line := (" · undetected" if bool(stats.ghosted) else " · detected") if approach == "ghost" else ""
 		lines.append("APPROACH · %s%s" % [String(Ops.APPROACHES[approach].name), ghost_line])
@@ -1003,7 +1003,7 @@ func finish(base_nex := 150) -> Array:
 	if not eg.is_empty():
 		var nl := eg.filter(func(r): return r == "legendary").size()
 		var nx := eg.filter(func(r): return r == "exotic").size()
-		lines.append("ENGRAMS · %s" % ", ".join(([("%d Legendary" % nl)] if nl > 0 else []) + ([("%d Exotic" % nx)] if nx > 0 else [])))
+		lines.append("CIPHERS · %s" % ", ".join(([("%d Legendary" % nl)] if nl > 0 else []) + ([("%d Relic" % nx)] if nx > 0 else [])))
 	var p := Gear.profile_load()
 	var res := Progression.grant(p, "ops", nex, xp, "%s rank %s" % [title, String(sc.rank)])
 	Gear.profile_save(p)
@@ -1106,14 +1106,14 @@ func _paint() -> void:
 	if approach == "netrun" and not jacked and _uplink:
 		l2.append("Jack the uplink %d m" % int(Vector2(host.operator.position.x - _uplink.position.x, host.operator.position.z - _uplink.position.z).length()))
 	if _well != null:
-		l2.append("WARDED · Light banked %d / %d · carrying %d" % [banked, Ops.MOTES, carried])
+		l2.append("WARDED · Spark banked %d / %d · carrying %d" % [banked, Ops.MOTES, carried])
 	elif not plates.is_empty():
 		l2.append("WARDED · plate %d / %d" % [plate_i + 1, plates.size()])
 	elif phase_t > 0.0:
 		l2.append("DAMAGE PHASE %d s" % int(phase_t))
 	var live := champions.filter(func(c): return c.state != Enemies.State.DOWN)
 	if not live.is_empty():
-		l2.append("Champion: " + String(Ops.CHAMPIONS[String(live[0].target.get_meta("champion"))].counter))
+		l2.append("Prime: " + String(Ops.CHAMPIONS[String(live[0].target.get_meta("champion"))].counter))
 	_line.text = " · ".join(parts) + ("\n" + " · ".join(l2) if not l2.is_empty() else "")
 
 ## the host's helpers, or their plain versions (arrival_view.gd has no quest loop)
@@ -1206,7 +1206,7 @@ func _pillar(at: Vector3, c: Color, tag: String, h := 3.5) -> Node3D:
 	n.add_child(l)
 	_tag(n, tag, c, h + 0.6)
 	# Destiny's nav marker over it (nav_markers.gd): a public event's beacon as an event, the rest as objectives
-	NavMarkers.mark(n, tag, c, "event" if tag == "PUBLIC EVENT" else "objective", h + 1.4)
+	NavMarkers.mark(n, tag, c, "event" if tag == "WORLD EVENT" else "objective", h + 1.4)
 	_world().add_child(n)
 	return n
 

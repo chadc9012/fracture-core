@@ -11,7 +11,7 @@ extends RefCounted
 ## purchase replayed by the store (restores, retries) never pays twice.
 
 const PRODUCTS := {
-	"season_pass_s1": { "kind": "pass", "season": "s1", "name": "Premium Season Pass", "text": "Season 1's premium track: every rank's reward, two titles, two Exotic engrams.", "usd": 9.99 },
+	"season_pass_s1": { "kind": "pass", "season": "s1", "name": "Premium Season Pass", "text": "Season 1's premium track: every rank's reward, two titles, two Relic ciphers.", "usd": 9.99 },
 	"nex_500": { "kind": "nex", "name": "500 Nex", "nex": 500, "bonus": 0, "usd": 0.99 },
 	"nex_2800": { "kind": "nex", "name": "2,800 Nex", "nex": 2500, "bonus": 300, "usd": 4.99 },
 	"nex_6000": { "kind": "nex", "name": "6,000 Nex", "nex": 5000, "bonus": 1000, "usd": 9.99 },

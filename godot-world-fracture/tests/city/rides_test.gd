@@ -31,6 +31,7 @@ func _run() -> void:
 		v.use("ticket")
 		ok(int(v.profile.nex) == before - int(Rides.RIDES[kind].fare), "%s: the fare is %d Nex" % [kind, int(Rides.RIDES[kind].fare)])
 		ok(float(v.data.get("t", -1.0)) >= 0.0, "%s: the ride starts" % kind)
+		ok(int((v.profile.get("daily", {}).get("progress", {}) as Dictionary).get("ride", 0)) >= 1, "%s: the day's ride counter moves" % kind)
 		v.use("ticket")
 		ok(int(v.profile.nex) == before - int(Rides.RIDES[kind].fare), "%s: no second charge while it runs" % kind)
 		# fast-forward the ride through the cabin's own tick

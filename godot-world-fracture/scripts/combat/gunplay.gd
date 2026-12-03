@@ -273,6 +273,7 @@ func _mount() -> void:
 			_thigh_bone = bone
 	for f in Weapons.ORDER:
 		_ensure_model(f)
+	_mount_melee()
 	_show_current()
 
 ## a frame's model in the hand node (loaded once, when a view's kit or the worn gear first carries it)
@@ -289,8 +290,47 @@ func _ensure_model(f: String) -> void:
 		m = (load(path) as PackedScene).instantiate() as Node3D
 	_held.add_child(m)
 	_models[f] = m
+	m.set_meta("frame", f)
 	m.set_meta("mid", _model_box(m).get_center())   # before the attachments: a laser beam's mesh would swell the box
 	_attach(m, f)
+
+## an item's own model (gear_store.gd model_for: data/weapon_models.json, the Meshy guns) beside the frames' — loaded
+## once, kept by file; a file that is not there leaves the item on its frame's model
+func _ensure_item_model(g: Weapons.Gun) -> void:
+	if g.model == "" or _models.has(g.model) or not _held:
+		return
+	var path: String = Phone.model_path(MODELS + g.model)
+	if not ResourceLoader.exists(path):
+		return
+	var m := (load(path) as PackedScene).instantiate() as Node3D
+	_held.add_child(m)
+	_models[g.model] = m
+	m.set_meta("frame", g.frame)
+	m.set_meta("mid", _model_box(m).get_center())
+	_attach(m, g.frame)
+
+## the key a gun's model is kept under: its own file when loaded, else its frame
+func key_of(g: Weapons.Gun) -> String:
+	return g.model if g.model != "" and _models.has(g.model) else g.frame
+
+## the worn melee weapon's model (gear_store.gd model_for of the melee slot), slung across the back while the guns are out
+var melee_model := ""
+var _melee: Node3D
+func set_melee(file: String) -> void:
+	melee_model = file
+	_mount_melee()
+
+func _mount_melee() -> void:
+	if _melee and is_instance_valid(_melee):
+		_melee.queue_free()
+	_melee = null
+	if melee_model == "" or not _rack:
+		return
+	var path: String = Phone.model_path(MODELS + melee_model)
+	if not ResourceLoader.exists(path):
+		return
+	_melee = (load(path) as PackedScene).instantiate() as Node3D
+	_rack.add_child(_melee)
 
 ## the combat bow (no authored model yet): a dark recurve — riser, two limbs swept back at the tips, a glowing string —
 ## held upright with the arrow along +Z like a barrel; the nocked arrow shows while the string is drawn
@@ -405,7 +445,7 @@ func _point_gun(cam: Camera3D) -> void:
 		return
 	# a swing, a dodge or a fall: the gun in hand goes out of sight (Destiny's melee does the same), back when it ends
 	var stow: bool = (close != null and close.phase != "") or (player != null and player.has_method("dodging") and player.dodging()) or (roster != null and float(roster.down) > 0.0)
-	var lm0: Node3D = _models.get(gun().frame)
+	var lm0: Node3D = _models.get(key_of(gun()))
 	if lm0:
 		lm0.visible = not stow
 	if stow:
@@ -442,7 +482,7 @@ func _point_gun(cam: Camera3D) -> void:
 			ar.visible = pull > 0.05
 			ar.position.z = 0.2 - 0.32 * pull
 	# the laser on the gun in hand reaches to where it points, while the gun is in the fight
-	var lm: Node3D = _models.get(gun().frame)
+	var lm: Node3D = _models.get(key_of(gun()))
 	if lm and lm.has_meta("laser"):
 		var beam: Node3D = lm.get_meta("laser")
 		beam.visible = warm < 2.0
@@ -456,20 +496,22 @@ func _show_current() -> void:
 	_slung.clear()
 	var carried := {}
 	for g in guns:
-		carried[g.frame] = true
 		_ensure_model(g.frame)
+		_ensure_item_model(g)
+		carried[key_of(g)] = true
 	var back_taken := false
 	var thigh_taken := false
 	for f in _models:
 		var m: Node3D = _models[f]
 		var place := ""
+		var fr := String(m.get_meta("frame", f))
 		if not holstered and carried.has(f):
-			if f == gun().frame:
+			if f == key_of(gun()):
 				place = "hand"
-			elif f in ["SIDEARM", "SMG", "PISTOL"] and not thigh_taken and _thigh_bone >= 0:
+			elif fr in ["SIDEARM", "SMG", "PISTOL"] and not thigh_taken and _thigh_bone >= 0:
 				place = "thigh"
 				thigh_taken = true
-			elif not (f in ["SIDEARM", "SMG", "PISTOL"]) and not back_taken and _spine_bone >= 0:
+			elif not (fr in ["SIDEARM", "SMG", "PISTOL"]) and not back_taken and _spine_bone >= 0:
 				place = "back"
 				back_taken = true
 		var parent: Node3D = _held if place == "hand" or place == "" else _rack
@@ -500,7 +542,7 @@ func set_loadout(list: Array) -> void:
 		var g := Weapons.Gun.new(f)
 		g.label = String(w.name)
 		g.mult = float(w.mult)
-		g.element = String(w.get("element", "KINETIC")).to_upper()
+		g.element = String(w.get("element", "BALLISTIC")).to_upper()
 		g.rarity = String(w.get("rarity", ""))
 		g.perks = Weapons.item_perks(String(w.get("id", w.name)), f, g.rarity, String(w.name))
 		# the piece's mod and the legs' Dexterity (gear_store.gd MODS, folded into feats by apply_mods)
@@ -511,7 +553,11 @@ func set_loadout(list: Array) -> void:
 		g.damage_bonus = float(md.get("damage", 1.0))
 		g.handling_bonus = float(md.get("handling", 0.0)) + float(feats.get("handling", 0.0))
 		g.mag = g.mag_max()
+		g.model = String(w.get("model", ""))
 		guns.append(g)
+	# the worn melee weapon rides the back (gear_store.gd model_for); the save is read here so every view gets it
+	melee_model = Gear.model_for(Gear.worn(Gear.load_save(), "melee"))
+	_mount_melee()
 	current = 0
 	for i in guns.size():
 		if guns[i].frame == was:
@@ -611,7 +657,7 @@ func _card() -> void:
 	var g: Weapons.Gun = gun()
 	var st := Weapons.stats(g.frame, g.mult, g.element, g.perks)
 	var line := "%s · %s" % [g.display_name().to_upper(), st.category]
-	if g.element != "KINETIC":
+	if g.element != "BALLISTIC":
 		line += " · " + g.element
 	if not (st.perks as Array).is_empty():
 		line += " · " + ", ".join(st.perks)
@@ -818,8 +864,8 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 			if head:
 				dmg *= float(feats.get("head", 1.0))
 			dmg *= feat_out()
-		var energy: bool = g.frame == "FUSION" or g.element != "KINETIC"
-		var res: Dictionary = hit_t.take(dmg, energy, float(el.shield) if g.element != "KINETIC" else 1.5)
+		var energy: bool = g.frame == "FUSION" or g.element != "BALLISTIC"
+		var res: Dictionary = hit_t.take(dmg, energy, float(el.shield) if g.element != "BALLISTIC" else 1.5)
 		if not cover:
 			_element(hit_t, g, end)
 		if float(res.shield) > 0.0:
@@ -1286,7 +1332,7 @@ func aim_at(t: Target, cam: Camera3D) -> void:
 # --------------------------------------------------------------------------------------------- combat details (§5)
 ## worn guns follow the body: the back's gun diagonal across the shoulder blades, barrel up; the thigh's barrel down
 func _place_holsters() -> void:
-	if _slung.is_empty() or not player or not player.rig or not player.rig.skeleton:
+	if (_slung.is_empty() and _melee == null) or not player or not player.rig or not player.rig.skeleton:
 		return
 	var sk: Skeleton3D = player.rig.skeleton
 	var fwd: Vector3 = player.rig.global_transform.basis.z
@@ -1295,6 +1341,11 @@ func _place_holsters() -> void:
 		return
 	fwd = fwd.normalized()
 	var right := fwd.cross(Vector3.UP)
+	if _melee and is_instance_valid(_melee) and _spine_bone >= 0:
+		# across the back the other way from a slung long gun: grip over the right shoulder, blade down to the left hip
+		var mat: Vector3 = sk.global_transform * sk.get_bone_global_pose(_spine_bone).origin - fwd * 0.24
+		var mdir := (Vector3.UP * 0.8 + right * 0.6).normalized()
+		_melee.global_transform = Transform3D(Basis.looking_at(-mdir, -fwd), mat + mdir * 0.3)
 	for f in _slung:
 		var m: Node3D = _models[f]
 		if _slung[f] == "back":

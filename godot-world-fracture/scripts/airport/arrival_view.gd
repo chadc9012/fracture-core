@@ -23,6 +23,9 @@ const Encounters := preload("res://scripts/mission/encounters.gd")
 const Sovereign := preload("res://scripts/mission/sky_sovereign.gd")
 const Enemies := preload("res://scripts/combat/enemies.gd")
 const Progression := preload("res://scripts/progress/progression.gd")
+const SafeZones := preload("res://scripts/world/safe_zones.gd")
+const Entrances := preload("res://scripts/dungeon/dungeon_entrances.gd")
+const DungeonView := preload("res://scripts/dungeon/dungeon_view.gd")
 
 var dest := "THA"
 ## walk a map straight from the street rather than off a flight (the HIGHLANDS FUNICULAR door: "nexus" with `on_cap`)
@@ -30,6 +33,11 @@ var region_id := ""
 var on_cap := false
 ## fast travel from the planet map (planet_view.gd): land at this place on the map (a poi id; "" = the airport / centre)
 var spawn_poi := ""
+## travel to a region with no safe zone found yet (main.gd `_fast_travel`, safe_zones.gd): on foot at its border, far from
+## its safe zones, to find one
+var border := false
+var safe_marks: Node3D   # safe_zone_markers.gd: the light over each safe zone
+var safe_here := ""     # the found safe zone the operator stands in ("" = none)
 var overlook: Node     # scripts/city/overlook.gd, on a map that has a lookout crag
 var region: Control
 var operator: Node3D
@@ -81,6 +89,12 @@ func _ready() -> void:
 			start = Vector2(float(poi.x), float(poi.z))
 	region.show_region(id, start, Region3D.Mode.PLAY)
 	map_id = id
+	# the land's dungeon has its way in out here (owner, Dec 2): built before the operator takes the region's boxes
+	var taken: Array = []
+	for a in preload("res://scripts/region_map.gd").activities(id, Data.map(id)):
+		if not String(a.act) in ["dungeon", "event"]:
+			taken.append(Vector2(float(a.x), float(a.z)))
+	gate = Entrances.build(region, id, taken)
 	controls = TouchControls.new()
 	add_child(controls)
 	beacon = load("res://scripts/nav/waypoint_beacon.gd").new()
@@ -94,6 +108,10 @@ func _ready() -> void:
 	operator.ground_below = func(x: float, z: float, y: float) -> float: return region.ground_below(x, z, y)
 	operator.obstacles = region.building_boxes()
 	operator.position = region.stand_point()
+	if border:
+		operator.position = border_point()
+	elif SafeZones.is_found(profile, id, spawn_poi):
+		operator.position = zone_point(SafeZones.zone(id, spawn_poi), operator.position)
 	operator.build()
 	overlook = preload("res://scripts/city/overlook.gd").new()
 	add_child(overlook)
@@ -104,6 +122,9 @@ func _ready() -> void:
 	region.camera().current = true
 	preload("res://scripts/nav/gps.gd").attach(self, region, operator)   # the GPS (owner, Nov 18)
 	preload("res://scripts/nav/nav_markers.gd").attach(self, region, controls)   # Destiny's nav markers (owner, Dec 1)
+	safe_marks = preload("res://scripts/world/safe_zone_markers.gd").new()
+	region.world().add_child(safe_marks)
+	safe_marks.setup(region, id, profile)
 	gunplay = Gunplay.new()
 	region.world().add_child(gunplay)
 	gunplay.setup(operator, operator.obstacles)
@@ -164,7 +185,11 @@ func _ready() -> void:
 		add_child(strike)
 		strike.setup(self, strike_id)
 	elif patrol_mode:
-		ops.hud.banner(String(Data.map_name(id)).to_upper(), "PATROL  ·  squads on the land  ·  public events", Color(1, 1, 1), 4.0)
+		ops.hud.banner(String(Data.map_name(id)).to_upper(), "PATROL  ·  squads on the land  ·  world events", Color(1, 1, 1), 4.0)
+	elif border:
+		ops.hud.banner(String(Data.map_name(id)).to_upper(), "NO SAFE ZONE FOUND HERE YET  ·  walk to an amber light to unlock fast travel", Color(1.0, 0.78, 0.4), 5.0)
+	elif SafeZones.is_found(profile, id, spawn_poi):
+		ops.hud.banner(String(SafeZones.zone(id, spawn_poi).name).to_upper(), "SAFE ZONE  ·  %s" % String(Data.map_name(id)), SafeZoneMarkersFound, 3.5)
 	else:
 		controls.toast("Highlands Overlook · Nexus City" if on_cap else "Welcome to %s." % String(d.name))
 	# out of the cloud deck the flight came down through (airport_view.gd fades to the same veil)
@@ -191,8 +216,11 @@ func _process(dt: float) -> void:
 	if overlook and overlook.step(dt):
 		return
 	operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
+	if _step_gate(dt):
+		return
 	if beacon:
 		beacon.step(dt, operator)
+	_safe_step(dt)
 	if Engine.get_process_frames() % 30 == 0:
 		_clue_sense()
 	_sovereign(dt)
@@ -218,7 +246,7 @@ func _process(dt: float) -> void:
 	if _respawn_t > 0.0:
 		_respawn_t -= dt
 		if _respawn_t <= 0.0:
-			operator.position = enemies.respawn_point(region.stand_point())
+			operator.position = respawn_at()
 			operator.velocity = Vector3.ZERO
 			gunplay.resupply()
 	scenarios.step(dt)
@@ -230,6 +258,60 @@ func _process(dt: float) -> void:
 	var g = gunplay.gun()
 	controls.weapon_name.text = g.display_name() if armed else "UNARMED"
 	controls.ammo.text = ("RELOADING" if g.reloading > 0.0 else g.ammo_text()) if armed else ""
+
+## the land's dungeon entrance (dungeon_entrances.gd): its seal turns; within FIND_R it is found (toast, the profile, its
+## nav marker from then on); at the seal, ENTER opens the dungeon (true: this frame went to that)
+var gate: Dictionary = {}
+var _gate_prompt := false
+var dungeon_view: Control
+func _step_gate(dt: float) -> bool:
+	if gate.is_empty():
+		return false
+	(gate.ring as Node3D).rotate_object_local(Vector3.UP, dt * 0.35)
+	var name := String(DungeonView.dungeon(String(gate.id)).get("name", "Dungeon"))
+	var at: Vector3 = gate.at
+	var d := Vector2(operator.position.x - at.x, operator.position.z - at.z).length()
+	if d < Entrances.FIND_R and not gate.get("shown", false):
+		if Entrances.mark_found(String(gate.id), map_id, gate.at_map):
+			controls.toast("DUNGEON DISCOVERED · %s" % name)
+		gate.shown = true
+		Entrances.show_marker(gate, name)
+	elif not gate.get("shown", false) and Entrances.is_found(String(gate.id), profile):
+		gate.shown = true
+		Entrances.show_marker(gate, name)
+	var near := d < Entrances.ENTER_R and absf(operator.position.y - at.y) < 3.5
+	if near != _gate_prompt:
+		_gate_prompt = near
+		controls.prompt(("ENTER  %s" % name.to_upper()) if near else "")
+	if near and controls.take_enter():
+		_gate_prompt = false
+		controls.prompt("")
+		enter_dungeon()
+		return true
+	return false
+
+## into the land's dungeon from its way in: this view sleeps under it (its 3D not drawn) and you walk back out of the
+## doorway when it closes
+func enter_dungeon() -> void:
+	if dungeon_view or gate.is_empty():
+		return
+	var v := DungeonView.new()
+	v.dungeon_id = String(gate.id)
+	dungeon_view = v
+	v.set_anchors_preset(Control.PRESET_FULL_RECT)
+	v.closed.connect(func():
+		v.queue_free()
+		dungeon_view = null
+		visible = true
+		process_mode = Node.PROCESS_MODE_INHERIT
+		region._vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		var out: Vector3 = (gate.node as Node3D).transform * Vector3(0, 0, 7.5)
+		operator.position = Vector3(out.x, region.ground(out.x, out.z), out.z)
+		operator.velocity = Vector3.ZERO)
+	visible = false
+	process_mode = Node.PROCESS_MODE_DISABLED
+	region._vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	get_parent().add_child(v)
 
 ## the unique encounters' world and site clues (encounters.gd): walking near one of this region's places records it
 var _clue_seen := {}
@@ -358,3 +440,88 @@ func _flights() -> void:
 		_panel = null
 		controls.visible = true)
 	box.add_child(back)
+
+# ---------------- safe zones (safe_zones.gd; owner, Dec 1) ----------------
+const SafeZoneMarkersFound := Color(0.35, 1.0, 0.6)
+var _safe_t := 0.0
+
+## where the operator stands, in map coordinates
+func map_at() -> Vector2:
+	var o: Vector2 = region.origin()
+	return Vector2(operator.position.x + o.x, operator.position.z + o.y)
+
+## the border entry: of the land around the edge of the walkable square, the point farthest from every safe zone
+func border_point() -> Vector3:
+	var o: Vector2 = region.origin()
+	var half: float = region.span() * 0.5 - 40.0
+	var wl: float = region.water_level()
+	var pts: Array = []
+	for k in 32:
+		var a := TAU * float(k) / 32.0
+		for f: float in [1.0, 0.85, 0.7]:
+			var lx := cos(a) * half * f
+			var lz := sin(a) * half * f
+			if region.ground(lx, lz) > wl + 0.6:
+				pts.append(Vector2(lx + o.x, lz + o.y))
+				break
+	var pick: Variant = SafeZones.border_pick(map_id if map_id != "" else region_id, pts)
+	if pick == null:
+		return region.stand_point()
+	var lx2: float = (pick as Vector2).x - o.x
+	var lz2: float = (pick as Vector2).y - o.y
+	return Vector3(lx2, region.ground(lx2, lz2), lz2)
+
+## a fast travel or a respawn lands inside the safe zone: its own spot, else the nearest open ground within it (a village's
+## place can sit on a building), else where the region put you
+func zone_point(z: Dictionary, fallback: Vector3) -> Vector3:
+	if z.is_empty():
+		return fallback
+	var o: Vector2 = region.origin()
+	var c := Vector2(float(z.x) - o.x, float(z.z) - o.y)
+	var boxes: Array[AABB] = region.building_boxes()
+	var wl: float = region.water_level()
+	for r: float in [0.0, 4.0, 8.0, 12.0, 16.0]:
+		for k in (1 if r == 0.0 else 12):
+			var a := TAU * float(k) / 12.0
+			var pt := c + Vector2(cos(a), sin(a)) * r
+			var gy: float = region.ground(pt.x, pt.y)
+			if gy <= wl + 0.3:
+				continue
+			var pos := Vector3(pt.x, gy, pt.y)
+			if boxes.any(func(bx: AABB): return bx.grow(0.8).has_point(pos + Vector3(0, 1.0, 0))):
+				continue
+			return pos
+	return fallback
+
+## going down: back at the nearest safe zone found in this land, else where the fight allows
+func respawn_at() -> Vector3:
+	var z := SafeZones.nearest_found(Gear.profile_load(), map_id, map_at())
+	if z.is_empty():
+		return enemies.respawn_point(region.stand_point())
+	return zone_point(z, enemies.respawn_point(region.stand_point()))
+
+## every few frames: walking into a safe zone finds it for good; standing in a found one keeps you safe and topped up
+func _safe_step(dt: float) -> void:
+	if safe_here != "":
+		enemies.hull = minf(enemies.hull_max, enemies.hull + enemies.hull_max * 0.25 * dt)
+	_safe_t -= dt
+	if _safe_t > 0.0:
+		return
+	_safe_t = 0.25
+	var z := SafeZones.zone_at(map_id, map_at())
+	if not z.is_empty() and not SafeZones.is_found(profile, map_id, String(z.id)):
+		var p := Gear.profile_load()
+		if SafeZones.discover(p, map_id, String(z.id)):
+			Gear.profile_save(p)
+		profile = p
+		if safe_marks:
+			safe_marks.paint(String(z.id), true)
+		preload("res://scripts/audio/sound.gd").sfx("capture", -4.0)
+		ops.hud.banner("SAFE ZONE FOUND", "%s  ·  FAST TRAVEL UNLOCKED  ·  %s" % [String(z.name).to_upper(), SafeZones.tally(profile, map_id)], SafeZoneMarkersFound, 4.0)
+	var now := String(z.id) if not z.is_empty() and SafeZones.is_found(profile, map_id, String(z.id)) else ""
+	if now != safe_here:
+		if now != "" and safe_here == "":
+			controls.toast("Safe zone · %s" % String(z.name))
+			gunplay.resupply()
+		safe_here = now
+		enemies.safe = now != ""

@@ -52,8 +52,8 @@ const DOORS := [
 	{ "id": "overlook", "label": "HIGHLANDS FUNICULAR", "x": 1.0, "z": 128.0, "color": Color(0.55, 0.95, 0.7), "kind": "stop", "style": "nexus" },
 	# the forge (owner, Nov 29: Overgeared's legendary crafting; forge.gd / legend_view.gd), on the walk past the mall
 	{ "id": "forge", "label": "THE ANVIL · FORGE", "x": -1.0, "z": -132.0, "color": Color(1.0, 0.55, 0.2), "kind": "door", "style": "any" },
-	# the Tower (owner, Dec 1: a Destiny Tower hub; interiors.gd "tower"): the vendors, the bounty board, Postmaster, Vault
-	{ "id": "tower", "label": "THE TOWER · VANGUARD PLAZA", "x": -1.0, "z": 140.0, "color": Color(0.96, 0.82, 0.4), "kind": "door", "style": "nexus" },
+	# HIGHWATCH (owner, Dec 1–2: the hub; interiors.gd "tower"): the vendors, the bounty board, the Dead Drop, the Lockers
+	{ "id": "tower", "label": "HIGHWATCH · THE TERRACE", "x": -1.0, "z": -10.0, "color": Color(0.96, 0.82, 0.4), "kind": "door", "style": "nexus" },
 	# the condo towers (owner, Dec 2: "more condos in game in nexus and Neon city"; condo_view.gd, life.gd HOMES)
 	{ "id": "condos", "label": "SKYLINE RESIDENCES · CONDOS", "x": 1.0, "z": 190.0, "color": Color(1.0, 0.82, 0.58), "kind": "door", "style": "nexus" },
 	{ "id": "condos", "label": "NEON HEIGHTS · CONDOS", "x": 1.0, "z": 190.0, "color": Color(0.2, 0.85, 1.0), "kind": "door", "style": "neon" },
@@ -623,7 +623,7 @@ func _after_enemies() -> void:
 			Gear.save(gear)
 			# an engram (gear_store.gd roll_drop); past ten they wait at the Postmaster
 			var post := String(Gear.find_any(gear, String(it.id)).get("where", "")) == "postmaster"
-			controls.toast("Picked up: %s%s" % [Gear.engram_name(it), "  ·  full: sent to the Postmaster" if post else "  ·  decrypt it in INVENTORY"]))
+			controls.toast("Picked up: %s%s" % [Gear.engram_name(it), "  ·  full: sent to the Dead Drop" if post else "  ·  decrypt it in INVENTORY"]))
 	var inv := Button.new()
 	inv.text = "INVENTORY"
 	inv.pressed.connect(func() -> void: controls.open_character())    # the character menu (front/character_menu.gd)

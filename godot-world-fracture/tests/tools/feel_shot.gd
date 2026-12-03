@@ -22,10 +22,10 @@ func _process(_d: float) -> void:
 		_st = _main.street
 		_st.controls.kill_confirm("ELIMINATED  RAIDER GRUNT  ·  HEADSHOT", true)
 		_st.controls.hit_marker("kill")
-		if OS.get_environment("SUPER") == "1":
+		if OS.get_environment("ULTIMATE") == "1":
 			_st.gunplay.close.abilities.energy = 999.0
 			_st.gunplay.close.abilities.cast(2)
-	if _n == (44 if OS.get_environment("SUPER") == "1" else 46):
+	if _n == (44 if OS.get_environment("ULTIMATE") == "1" else 46):
 		get_viewport().get_texture().get_image().save_png(OS.get_environment("OUT"))
 		Engine.time_scale = 1.0
 		get_tree().quit()

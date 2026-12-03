@@ -85,6 +85,7 @@ const AIRCRAFT := {
 	"riftwing": { "name": "Riftwing", "price": 18000, "model": "craft/riftwing.glb" },
 	"solara-falcon": { "name": "Solara Falcon", "price": 20000, "model": "craft/solara-falcon.glb" },
 	"thunderbolt-a7": { "name": "Thunderbolt A-7", "price": 22000, "model": "craft/thunderbolt-a7.glb" },
+	"wraith-ah9": { "name": "Wraith AH-9", "price": 12000, "model": "craft/wraith-ah9.glb" },
 	"void-skimmer": { "name": "Void-Skimmer Prototype", "price": 30000 },
 	# flown in Skyways since Nov 15 but not sold, so the Aviation Hangar couldn't service them (Nov 18)
 	"horizon-dropship": { "name": "Horizon Dropship", "price": 16000, "model": "craft/horizon-dropship.glb" },
