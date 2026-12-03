@@ -66,6 +66,18 @@ jobs:
           export/android/debug_keystore_pass = "android"
           EOT
           sed -i 's/^ *//' ~/.config/godot/editor_settings-4.6.tres
+      - name: Google Play Billing (its AARs) and the Android build template
+        # owner, Dec 3 ("Install Play Billing"): the plugin's GDScript side is vendored in godot-world-fracture/addons/
+        # GodotGooglePlayBilling; its two AARs are built here from the same tag (3.3.0). The Android preset uses the gradle
+        # build for it, so the build template is installed into godot-world-fracture/android/ (gitignored).
+        run: |
+          git clone -q --depth 1 --branch 3.3.0 https://github.com/godot-sdk-integrations/godot-google-play-billing $RUNNER_TEMP/gpb
+          (cd $RUNNER_TEMP/gpb && ./gradlew --no-daemon -q assemble)
+          mkdir -p godot-world-fracture/addons/GodotGooglePlayBilling/bin
+          cp -r $RUNNER_TEMP/gpb/addons/GodotGooglePlayBilling/bin/* godot-world-fracture/addons/GodotGooglePlayBilling/bin/
+          ls -la godot-world-fracture/addons/GodotGooglePlayBilling/bin/*
+          cd godot-world-fracture && godot --headless --path . --install-android-build-template
+          ls android/build | head -5
       - name: Export the APK
         working-directory: godot-world-fracture
         env:
@@ -147,6 +159,18 @@ jobs:
           export/android/java_sdk_path = "$JAVA_HOME"
           EOT
           sed -i 's/^ *//' ~/.config/godot/editor_settings-4.6.tres
+      - name: Google Play Billing (its AARs) and the Android build template
+        # owner, Dec 3 ("Install Play Billing"): the plugin's GDScript side is vendored in godot-world-fracture/addons/
+        # GodotGooglePlayBilling; its two AARs are built here from the same tag (3.3.0). The Android preset uses the gradle
+        # build for it, so the build template is installed into godot-world-fracture/android/ (gitignored).
+        run: |
+          git clone -q --depth 1 --branch 3.3.0 https://github.com/godot-sdk-integrations/godot-google-play-billing $RUNNER_TEMP/gpb
+          (cd $RUNNER_TEMP/gpb && ./gradlew --no-daemon -q assemble)
+          mkdir -p godot-world-fracture/addons/GodotGooglePlayBilling/bin
+          cp -r $RUNNER_TEMP/gpb/addons/GodotGooglePlayBilling/bin/* godot-world-fracture/addons/GodotGooglePlayBilling/bin/
+          ls -la godot-world-fracture/addons/GodotGooglePlayBilling/bin/*
+          cd godot-world-fracture && godot --headless --path . --install-android-build-template
+          ls android/build | head -5
       - name: Export the release APK
         working-directory: godot-world-fracture
         env:
