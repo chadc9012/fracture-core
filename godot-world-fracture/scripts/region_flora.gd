@@ -1282,6 +1282,8 @@ static func floor(r: Node, clear: PackedByteArray) -> void:
 				continue
 			var y: float = r._h(x, z)
 			var yaw := Basis(Vector3.UP, rng.randf() * TAU)
+			if r.shore_n > 0 and r.Beaches.sand_at(r, x, z) > 0.4:
+				continue      # the beach is clean sand: no reeds, logs or flowers on it (scripts/world/beaches.gd)
 			if cv in forest and y > water + 0.5:
 				if roll < 0.035 and logs.size() < FLOOR_CAP:
 					logs.append(Transform3D(yaw.scaled(Vector3.ONE * (0.7 + rng.randf() * 0.6)), Vector3(x, y, z)))
