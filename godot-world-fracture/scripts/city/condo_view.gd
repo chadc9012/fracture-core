@@ -57,7 +57,7 @@ func _ready() -> void:
 	_lobby(look)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 4242 if look == "nexus" else 5151
-	_r.skyline(Vector3.ZERO, 120.0, 520.0, rng, look == "neon")
+	_r.skyline(Vector3.ZERO, 210.0, 640.0, rng, look == "neon")   # far enough that no tower crowds the glass
 	for h in Life.homes_in(tower):
 		var o := Vector3(0, float(h.floor) * 3.4, 0)
 		_jump[String(h.id)] = _views.size()
