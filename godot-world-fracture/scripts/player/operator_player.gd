@@ -193,6 +193,14 @@ var _dip_v := 0.0
 var _cam_len := -1.0
 ## a quick view tick (degrees, eases back): a kill confirmed zooms in a hair (gunplay.gd)
 var _punch := 0.0
+## the aim assist's slowdown (gunplay.gd sets it each frame from aim_assist.gd; 1 = untouched) and this frame's look drag
+var look_scale := 1.0
+## a shot's camera roll (gunplay.gd visual kick): rad, eases back at once; never moves where the crosshair points
+var _vk_roll := 0.0
+
+func visual_kick(roll: float) -> void:
+	_vk_roll = clampf(_vk_roll + roll, -0.04, 0.04)
+var look_in := Vector2.ZERO
 
 func punch_fov(deg: float) -> void:
 	_punch = clampf(_punch + deg, -6.0, 6.0)
@@ -623,7 +631,8 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 	if parkour:
 		_gather_near()
 	# look
-	var sens := Settings.sensitivity()
+	var sens := Settings.sensitivity() * look_scale
+	look_in = look
 	cam_yaw -= look.x * 0.0045 * sens
 	cam_pitch = clampf(cam_pitch - look.y * 0.0035 * sens * (-1.0 if Settings.invert() else 1.0), -0.9, 0.45)
 	# the camera looks along -Z of its yaw: forward on the stick walks away from the camera
@@ -1090,6 +1099,9 @@ func _place_camera(dt: float) -> void:
 	if not cam.is_inside_tree():
 		return   # a camera not yet in a scene (a headless test): placed, not aimed
 	cam.look_at(pivot + side * 0.6 + Vector3(0, 0.1, 0))
+	if absf(_vk_roll) > 0.0002:
+		cam.rotate_object_local(Vector3(0, 0, 1), _vk_roll)   # roll about the view axis: the crosshair's point stays put
+		_vk_roll *= exp(-16.0 * minf(dt, 0.1))
 	if shake > 0.001:
 		# a fast rumble plus a jolt, both fading with the shake (squared, so a big hit kicks and a small one tickles)
 		_shake_t += maxf(dt, 0.016)

@@ -18,6 +18,7 @@ const HeavyWeapons := preload("res://scripts/combat/heavy_weapons.gd")
 const Feats := preload("res://scripts/progress/feats.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
 const Feel := preload("res://scripts/combat/feel.gd")
+const AimAssist := preload("res://scripts/combat/aim_assist.gd")
 ## Tracer's mark: a marked Target takes this much more from every bolt and grenade
 const MARK_MULT := 1.33
 const MODELS := "res://models/weapons/"
@@ -108,8 +109,15 @@ var holstered := false
 var _aim_cam: Camera3D     # the camera of the last step: the rifle is pointed again once the skeleton has posed
 var _hand_bone := -1
 var _posed_sk: Skeleton3D    # the skeleton whose skeleton_updated points the gun (connected once, remounts reuse it)
-## aim help: shots go to a live foe within this many degrees of the crosshair (on by default on a touch screen)
-var assist_deg := 7.0 if (DisplayServer.is_touchscreen_available() or OS.has_feature("mobile")) else 0.0
+## aim help (aim_assist.gd, Dec 3): the setting's strength on a thumb or a stick (0 with a mouse, or set OFF), and the
+## bullet magnetism that goes with it — a shot goes to a live foe within this many degrees of the crosshair
+var assist_s := AimAssist.strength(String(Settings.get_value("aim_assist"))) if AimAssist.device_ok() else 0.0
+var assist_deg := 7.0 * minf(assist_s, 1.2)
+## the target the assist is on (its Target), its direction from the camera last frame, and the ADS snap left (s)
+var _aa_t: Target = null
+var _aa_prev := Vector2.ZERO
+var _aa_snap := 0.0
+var _ads_was := false
 var shots_fired := 0
 var hits_landed := 0
 ## aiming down the sights (the ADS button / right mouse / left trigger): eased 0..1 by the gun's handling, it narrows the
@@ -407,35 +415,94 @@ func _make_bow() -> Node3D:
 
 ## aim help on a touch screen while the trigger is held: the camera eases toward the nearest live foe within 14° of the
 ## crosshair, faster the closer it already is (a thumb cannot track a strafing trooper the way a mouse can)
-func _pull_aim(dt: float, cam: Camera3D) -> void:
-	if not cam or not is_instance_valid(cam) or not player:
+## the assist (aim_assist.gd): the look slowed over a target, the view following a tracked target's motion, the sights
+## snapping on as they rise. Only live, hostile targets in plain sight count — never one behind a wall or a crate.
+## the setting changed (settings_view.gd): the strength and the magnetism follow at once
+func refresh_assist() -> void:
+	assist_s = AimAssist.strength(String(Settings.get_value("aim_assist"))) if AimAssist.device_ok() else 0.0
+	assist_deg = 7.0 * minf(assist_s, 1.2)
+
+func _assist(dt: float, cam: Camera3D, moving_speed: float) -> void:
+	if player and "look_scale" in player:
+		player.look_scale = 1.0
+	var raising := aiming and not _ads_was
+	_ads_was = aiming
+	if assist_s <= 0.0 or holstered or not cam or not is_instance_valid(cam) or not player or dt <= 0.0:
+		_aa_t = null
 		return
 	var from := cam.global_position
 	var dir := -cam.global_transform.basis.z
-	var best: Target = null
-	var best_a := deg_to_rad(14.0)
+	var cands: Array = []
+	var owners: Array[Target] = []
 	for t in targets:
 		if not t.alive():
 			continue
 		if t.has_meta("cover") or t.has_meta("prop") or t.has_meta("cover_box") or (t.has_meta("roster") and t.get_meta("enemy").team == t.get_meta("roster").operator_team):
 			continue
 		var c: Vector3 = t.box.get_center() + Vector3(0, t.box.size.y * 0.15, 0)
-		var to_c := c - from
-		if to_c.length() > 80.0 or to_c.length() < 1.0:
+		var to := c - from
+		var d := to.length()
+		if d > AimAssist.MAX_DIST or d < 0.8:
 			continue
-		var a := dir.angle_to(to_c)
-		if a < best_a:
-			best_a = a
-			best = t
-	if best == null:
+		# a quick cone test before the sight line (the snap's cone is the widest the assist looks)
+		if dir.angle_to(to) > maxf(AimAssist.SNAP_CONE, AimAssist.BUBBLE_MAX) * 1.05:
+			continue
+		if not _in_sight(from, c):
+			continue
+		cands.append({ "p": c, "r": maxf(t.box.size.x, t.box.size.z) * 0.5 })
+		owners.append(t)
+	var pick := AimAssist.pick(from, dir, cands)
+	# the ADS snap: the sights coming up with a target near the crosshair
+	if raising:
+		_aa_snap = 0.0
+		for i in cands.size():
+			if dir.angle_to((cands[i].p as Vector3) - from) < AimAssist.SNAP_CONE:
+				_aa_t = owners[i]
+				_aa_snap = maxf(gun().ads_time(), 0.3)
+				break
+	if _aa_snap > 0.0 and _aa_t != null and _aa_t.alive() and aiming:
+		_aa_snap -= dt
+		var to_s: Vector3 = _aa_t.box.get_center() + Vector3(0, _aa_t.box.size.y * 0.15, 0) - from
+		# the chase camera orbits the shoulder: turning it by δ swings the view on a target d metres out by only about
+		# δ·(1 − r/d) (r the camera's reach), so the step is scaled back up to land on it
+		var reach := cam.global_position.distance_to(player.eye())
+		var k := minf(1.0, AimAssist.snap_k(dt, assist_s) / maxf(0.45, 1.0 - reach / maxf(to_s.length(), 0.1)))
+		if to_s.normalized().angle_to(dir) < 0.004:
+			_aa_snap = 0.0     # on it
+		player.cam_yaw += wrapf(AimAssist.yaw_of(to_s) - AimAssist.yaw_of(dir), -PI, PI) * k
+		player.cam_pitch = clampf(player.cam_pitch + (AimAssist.pitch_of(to_s) - AimAssist.pitch_of(dir)) * k, -0.9, 0.45)
+	else:
+		_aa_snap = 0.0
+	if int(pick.i) < 0:
+		_aa_t = null
 		return
-	var c2: Vector3 = best.box.get_center() + Vector3(0, best.box.size.y * 0.15, 0)
-	var d2 := (c2 - from).normalized()
-	var want_yaw := atan2(-d2.x, -d2.z)
-	var want_pitch := asin(clampf(d2.y, -1.0, 1.0))
-	var k := minf(1.0, dt * lerpf(9.0, 3.0, best_a / deg_to_rad(14.0)))
-	player.cam_yaw = lerp_angle(player.cam_yaw, want_yaw, k)
-	player.cam_pitch = clampf(lerpf(player.cam_pitch, want_pitch, k * 0.6), -0.9, 0.45)
+	var t2: Target = owners[int(pick.i)]
+	var to2: Vector3 = cands[int(pick.i)].p - from
+	var now := Vector2(AimAssist.yaw_of(to2), AimAssist.pitch_of(to2))
+	player.look_scale = AimAssist.slowdown(float(pick.ratio), ads, assist_s)
+	# the follow: only on the same target as last frame, and only while the thumb is working (moving or looking)
+	var engaged: bool = moving_speed > 0.5 or ("look_in" in player and (player.look_in as Vector2).length() > 0.05)
+	if t2 == _aa_t:
+		var f := AimAssist.follow(now.x - _aa_prev.x, now.y - _aa_prev.y, engaged, ads, assist_s)
+		player.cam_yaw += f.x
+		player.cam_pitch = clampf(player.cam_pitch + f.y, -0.9, 0.45)
+	_aa_t = t2
+	_aa_prev = now
+
+## nothing solid between the camera and a point (the obstacle boxes; the operator's own spot does not count)
+func _in_sight(from: Vector3, to: Vector3) -> bool:
+	var lo := Vector3(minf(from.x, to.x), minf(from.y, to.y), minf(from.z, to.z))
+	var hi := Vector3(maxf(from.x, to.x), maxf(from.y, to.y), maxf(from.z, to.z))
+	var eye: Vector3 = player.eye() if player else from
+	for b in obstacles:
+		var box := b as AABB
+		if box.end.x < lo.x or box.position.x > hi.x or box.end.z < lo.z or box.position.z > hi.z or box.end.y < lo.y or box.position.y > hi.y:
+			continue
+		if box.has_point(from) or box.has_point(eye) or box.has_point(to):
+			continue   # the camera backed into it, or the target stands in it (a doorway's frame box)
+		if box.intersects_segment(from, to) != null:
+			return false
+	return true
 
 ## the gun rides the right hand but points where the crosshair does. Hung off the hand bone at a fixed angle it followed
 ## the unarmed walk and run clips' arm swing, so it pointed at the sky, behind the back or hung upside down (owner's phone
@@ -471,6 +538,10 @@ func _point_gun(cam: Camera3D) -> void:
 		b = b * Basis(Vector3(0, 0, 1), roll) * Basis(Vector3(1, 0, 0), pitch)
 	if g.frame == "BOW":
 		b = b * Basis(Vector3.UP, PI)     # the built bow faces +Z (string drawn back down -Z); the GLB guns face -Z
+	if _gun_kick > 0.001 and g.frame != "BOW":
+		# the visual kick: muzzle up, the gun back into the hand
+		b = b * Basis(Vector3(1, 0, 0), 0.14 * _gun_kick)
+		at += b.z * 0.07 * _gun_kick
 	_held.global_transform = Transform3D(b, at)
 	if g.frame == "BOW" and lm0:
 		var pull: float = g.draw_frac()
@@ -687,11 +758,11 @@ func _step_ads(dt: float, cam: Camera3D) -> void:
 
 func step(dt: float, cam: Camera3D, trigger: bool, reload: bool, moving_speed: float) -> void:
 	warm += dt
+	_gun_kick = move_toward(_gun_kick, 0.0, dt * 9.0)
 	_step_ads(dt, cam)
 	if player and "armed_pose" in player:
 		player.armed_pose = not holstered
-	if trigger and assist_deg > 0.0 and not holstered:
-		_pull_aim(dt, cam)
+	_assist(dt, cam, moving_speed)
 	_aim_cam = cam
 	_point_gun(cam)
 	if holstered:
@@ -918,11 +989,24 @@ func _down_target(t: Target, at: Vector3, head: bool) -> void:
 
 ## the gun's kick (weapons.gd recoil_kick): up into the camera's pitch, which settles back, and a sideways drift into
 ## its yaw, which stays (the pattern to learn and pull against)
+##
+## Recoil control (Dec 3): crouched the kick is a fifth less (CoD's crouch-spray); and on top of the aim's kick a VISUAL
+## kick that never moves the aim — the gun in hand punches back and its muzzle rises (`_gun_kick`), the camera rolls a
+## hair (operator_player.gd visual_kick) — so a gun feels heavy without being harder to hold on target
+const GUN_PUNCH := { "SNIPER": 1.0, "SHOTGUN": 1.0, "HEAVY": 1.0, "FUSION": 0.8, "LMG": 0.55, "AUTO": 0.45, "SMG": 0.35, "SIDEARM": 0.6, "PISTOL": 0.6 }
+var _gun_kick := 0.0
+
 func _kick() -> void:
 	var g: Weapons.Gun = gun()
 	var k := Weapons.recoil_kick(g.frame, g.shot_i, ads > 0.5, g.stability_bonus())
+	if "crouched" in player and bool(player.crouched):
+		k *= 0.8
 	player.recoil = minf(player.recoil + k.y, 0.25)
 	player.cam_yaw += k.x * 0.6
+	var punch := float(GUN_PUNCH.get(g.frame, 0.5))
+	_gun_kick = minf(1.0, _gun_kick + punch)
+	if player.has_method("visual_kick"):
+		player.visual_kick((0.004 + 0.008 * punch) * (1.0 if randf() < 0.5 else -1.0) * (0.6 if ads > 0.5 else 1.0))
 
 ## a rocket or a grenade-launcher shell: launched along the crosshair from the muzzle, flown by the ordnance node
 func _launch(cam: Camera3D) -> void:
@@ -1656,6 +1740,7 @@ func _shield_flash(t: Target, broke: bool) -> void:
 	_dot(c, Color(0.35, 0.8, 1.0, 0.28), maxf(t.box.size.y, t.box.size.x) * 0.55, 0.16)
 	Sound.sfx_at("shield_break" if broke else "shield", c, player.position, -4.0)
 	if broke:
+		_marker("break")     # the shield popped: its own marker (touch_controls.gd), over a plain hit's
 		for i in 10:
 			_dot(c, Color(0.4, 0.9, 1.0), 0.04, 0.4, Vector3(randf() - 0.5, randf() * 0.7, randf() - 0.5) * 6.0)
 
