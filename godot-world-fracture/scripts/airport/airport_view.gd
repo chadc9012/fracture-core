@@ -20,6 +20,7 @@ signal flew(code: String)
 signal outside(code: String)
 
 const Air := preload("res://scripts/airport/airport.gd")
+const ContactShadow := preload("res://scripts/vfx/contact_shadow.gd")
 const Phone := preload("res://scripts/phone.gd")
 const Materials := preload("res://scripts/city/materials.gd")
 const StaticBatch := preload("res://scripts/static_batch.gd")
@@ -1461,6 +1462,7 @@ func _forecourt() -> void:
 	var car: Node3D = _model("res://models/fleet/luxury-sedan.glb") if Phone.tier() == "high" else null   # 34 surfaces: HIGH only
 	if car:
 		StreetCar.face_forward(car)
+		ContactShadow.car(car)
 		car.position = Vector3(-8, 0.1, 48)
 		car.rotation.y = PI * 0.5
 		static_root.add_child(car)

@@ -14,6 +14,7 @@ extends Node
 ## Reputation and wins save to street_career.json, prize Nex to the profile.
 
 const Career := preload("res://scripts/racing/street_career.gd")
+const ContactShadow := preload("res://scripts/vfx/contact_shadow.gd")
 const Route := preload("res://scripts/racing/street_route.gd")
 const StreetCar := preload("res://scripts/driving/street_car.gd")
 const StaticBatch := preload("res://scripts/static_batch.gd")
@@ -556,6 +557,7 @@ func _car_node(file: String) -> Node3D:
 		node.add_child(mi)
 	StreetCar.face_forward(node)
 	StaticBatch.compact(node)
+	ContactShadow.car(node)
 	slice.world.add_child(node)
 	return node
 

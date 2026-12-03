@@ -1,5 +1,6 @@
 extends Control
 const Progression := preload("res://scripts/progress/progression.gd")
+const ContactShadow := preload("res://scripts/vfx/contact_shadow.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 const Settings := preload("res://scripts/front/settings_store.gd")
 const Radio := preload("res://scripts/audio/radio.gd")
@@ -1385,6 +1386,10 @@ func _street() -> void:
 	for side: float in [-1.0, 1.0]:
 		_box(Vector3(WALK_W, 0.18, LENGTH), Vector3(side * (half + WALK_W * 0.5), 0.09, 0), pave)
 		_box(Vector3(0.3, 0.2, LENGTH), Vector3(side * (half + 0.15), 0.1, 0), kerb)
+		# the corners where surfaces meet, shaded as the sky is blocked there (vfx/contact_shadow.gd): the foot of the
+		# buildings along the walk's back edge, and the gutter along the kerb
+		ContactShadow.strip(_root(), Vector3(side * (half + WALK_W - 0.7), 0.186, 0), Vector2(1.4, LENGTH), side > 0.0, 0.32)
+		ContactShadow.strip(_root(), Vector3(side * (half - 0.35), 0.004, 0), Vector2(0.7, LENGTH), side > 0.0, 0.5)
 	# lane paint, worn, and a pedestrian crossing at the end of the block
 	var paint := flat(Color(0.85, 0.85, 0.82), 0.5)
 	var z := -LENGTH * 0.5 + 4.0
@@ -1506,6 +1511,11 @@ func prop(file: String, height: float, pos: Vector3, yaw_deg := 0.0) -> Node3D:
 	holder.rotation_degrees.y = yaw_deg
 	holder.set_meta("size", aabb.size * s)
 	holder.set_meta("file", file)
+	# grounded (vfx/contact_shadow.gd): street furniture and trees get a soft patch under them; nothing for the big
+	# set pieces, nor for what hangs or is mounted off the ground
+	var foot := Vector2(aabb.size.x, aabb.size.z) * s
+	if maxf(foot.x, foot.y) < 6.0 and pos.y < 0.4 and maxf(foot.x, foot.y) > 0.15:
+		ContactShadow.pad(holder, foot * 1.15 + Vector2(0.35, 0.35))
 	_root().add_child(holder)
 	return holder
 
@@ -2001,6 +2011,7 @@ func _cars() -> void:
 			hull.rotation_degrees.y = 180.0
 			StreetCar.face_forward(hull)
 			_fit_length(hull, float(spec[2]))
+			ContactShadow.car(hull)
 			hull.set_meta("car", true)
 			hull.set_meta("vehicle", CAR_IDS.get(f2, ""))
 			hull.set_meta("locked", false)    # put out for the operator (asset catalog), never locked
@@ -2021,6 +2032,7 @@ func _cars() -> void:
 			car.position = at
 			car.rotation_degrees.y = 0.0 if side > 0 else 180.0
 			StreetCar.face_forward(car)
+			ContactShadow.car(car)
 			# a fleet car is ~40 draws (21 material pieces, 5 per wheel): past 110 m it is a few pixels, so it fades out,
 			# and the wheels leave their shadow to the body's
 			for g in car.find_children("*", "GeometryInstance3D", true, false):
@@ -2794,6 +2806,7 @@ func drive_out(id: String) -> void:
 	car.rotation_degrees.y = 0.0
 	StreetCar.face_forward(car)
 	StaticBatch.compact(car)
+	ContactShadow.car(car)
 	car.set_meta("car", true)
 	car.set_meta("vehicle", id)
 	car.set_meta("locked", false)

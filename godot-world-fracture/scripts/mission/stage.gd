@@ -13,6 +13,7 @@ extends Node3D
 ## The campaign runner (campaign.gd) owns one per world and calls it for every opening and closing.
 
 const Burnt := preload("res://scripts/fx/burnt.gd")
+const ContactShadow := preload("res://scripts/vfx/contact_shadow.gd")
 const Fx := preload("res://scripts/vfx/fx.gd")
 const FractureSet := preload("res://scripts/vfx/fracture_set.gd")
 const Player := preload("res://scripts/player/operator_player.gd")
@@ -313,6 +314,7 @@ func vehicle(file: String, x: float, z: float, deg := 0.0, solid := true) -> Nod
 	_root.add_child(holder)
 	holder.add_child(car)
 	StreetCar.face_forward(car)
+	ContactShadow.car(car)
 	holder.global_position = p(x, 0.0, z)
 	holder.rotation.y = yaw_of(deg)
 	if solid:

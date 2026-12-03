@@ -1,5 +1,6 @@
 extends Control
 const Progression := preload("res://scripts/progress/progression.gd")
+const ContactShadow := preload("res://scripts/vfx/contact_shadow.gd")
 const StaticBatch = preload("res://scripts/static_batch.gd")
 const Phone := preload("res://scripts/phone.gd")
 ## The racing venue (the Dec 4 plan, phase 5): Nexus Speedway as a scene — the track laid along track.gd's centreline (asphalt
@@ -601,6 +602,7 @@ func _spawn_car(file: String, at: Transform3D, vehicle: String) -> RefCounted:
 		world.remove_child(node)
 	StreetCar.face_forward(node)
 	StaticBatch.compact(node)
+	ContactShadow.car(node)
 	world.add_child(node)
 	node.transform = at
 	var perf := { "max_speed": 34.0, "acceleration": 11.0, "steering": 1.1, "braking": 16.0 }
@@ -981,6 +983,7 @@ func _remote(id: String) -> Dictionary:
 	var path := file if file.begins_with("res://") and ResourceLoader.exists(file) else FLEET + "street-racer-lod.glb"
 	var node := (load(path) as PackedScene).instantiate() as Node3D
 	StreetCar.face_forward(node)
+	ContactShadow.car(node)
 	node.set_meta("dynamic", true)
 	world.add_child(node)
 	var e := race.add(String(meta.get("name", "Player")))
