@@ -3,7 +3,7 @@ extends SceneTree
 ## day, from a fixed camera at his right shoulder. Needs a display (xvfb) and gl_compatibility.
 ##   SHOT=<dir> godot --rendering-method gl_compatibility --script res://tests/tools/_held_models_shot.gd
 
-const MODELS := [["SHOTGUN", "shotgun-combat.glb"], ["SMG", "smg-plasma.glb"], ["SNIPER", "relic-rifle.glb"], ["AUTO", "bullpup.glb"], ["SNIPER", "sniper-am.glb"], ["SIDEARM", "revolver.glb"]]
+const MODELS := [["SHOTGUN", "shotgun-combat.glb"], ["SMG", "smg-plasma.glb"], ["SNIPER", "relic-rifle.glb"], ["AUTO", "bullpup.glb"], ["SNIPER", "sniper-am.glb"], ["SIDEARM", "revolver.glb"], ["LMG", "lmg.glb"], ["FUSION", "fusion-rifle.glb"], ["melee", "katana.glb"]]
 
 func frames(n: int) -> void:
 	for i in n:

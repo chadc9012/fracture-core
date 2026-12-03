@@ -6,10 +6,10 @@
     "SHOTGUN": ["shotgun.glb", "shotgun-combat.glb"],
     "SMG": ["rifle-smg.glb", "smg-plasma.glb"],
     "SIDEARM": ["pistol.glb", "revolver.glb"],
-    "FUSION": ["rifle-fusion.glb"],
-    "LMG": ["heavy.glb"],
+    "FUSION": ["rifle-fusion.glb", "fusion-rifle.glb"],
+    "LMG": ["lmg.glb", "heavy.glb"],
     "HEAVY": ["heavy.glb", "launcher.glb"],
-    "melee": ["sword.glb", "axe.glb", "spear.glb"]
+    "melee": ["sword.glb", "axe.glb", "spear.glb", "katana.glb"]
   },
   "exotic": { "frames": ["AUTO", "SNIPER", "FUSION"], "file": "relic-rifle.glb" },
   "names": { "Hollow Star Lens": "relic-rifle.glb" }
