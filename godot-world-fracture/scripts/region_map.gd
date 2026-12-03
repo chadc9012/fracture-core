@@ -1603,7 +1603,7 @@ func _draw_reticle() -> void:
 	if far != "":
 		wdt += 50.0
 	var box := Rect2(c + Vector2(r + 14.0, -30.0), Vector2(wdt, 62.0))
-	if box.end.x > _actv.size.x - 8.0:
+	if box.end.x > _actv.size.x - 64.0:         # the +/− zoom buttons stand in the right-hand 56 px: keep the card clear of them
 		box.position.x = c.x - r - 14.0 - wdt     # on the other side near the right edge
 	if box.position.x < 8.0:
 		# no room either side (an upright phone): above the reticle, centred
