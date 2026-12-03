@@ -267,8 +267,16 @@ void fragment() {
 		// steep ground is bare rock, whatever grows on the flats (snow keeps its own)
 		float steep_r = 1.0 - normalize(wnorm).y;
 		vec3 rk = dtl(6, w, 7.0);
-		float rock_w = smoothstep(0.2, 0.42, steep_r) * (cover == i_snow || cover == i_ice ? 0.0 : 0.85);
-		c = mix(c, c * rk * 0.95, rock_w * detail_on);
+		// height blend (the Destiny / Unreal way): the weight is pushed by each layer's own relief, so rock shows first through
+		// the ground's low spots and soil lingers in the rock's cracks - a ragged, believable seam, not a straight fade
+		float h_rock = dot(rk, vec3(0.333));
+		float h_gnd = dot(d, vec3(0.333));
+		float base_w = smoothstep(0.14, 0.5, steep_r + (vnoise(w * 0.35) - 0.5) * 0.12);
+		float rock_w = smoothstep(0.35, 0.65, base_w + (h_rock - h_gnd) * 0.9 * base_w * (1.0 - base_w) * 4.0)
+			* (cover == i_snow || cover == i_ice ? 0.0 : 0.85);
+		vec3 seam = c * rk * 0.95;
+		seam *= mix(1.0, 0.72, smoothstep(0.0, 0.5, rock_w) * (1.0 - smoothstep(0.5, 0.9, rock_w)));   // dark soil in the seam
+		c = mix(c, seam, rock_w * detail_on);
 	}
 	float occ = mix(1.0, texture(occ_tex, (wpos - bounds.xy) / bounds.z).r, occ_amt);
 	ALBEDO = clamp(c * tint * mix(0.55, 1.0, occ), 0.0, 1.0);
