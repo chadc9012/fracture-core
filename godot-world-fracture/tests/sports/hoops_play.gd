@@ -53,9 +53,23 @@ func _ready() -> void:
 		t += 0.01
 	check("the meter shows while SHOOT is held", h._meter_back.visible)
 	h.input = {}
+	var shot_clip := false
 	for i in 200:
 		h._process(0.01)
+		shot_clip = shot_clip or String(h.bodies[u][2]) == "shoot"
+	check("letting go plays the jump shot", shot_clip)
 	check("a perfect release scores, and the score bug says so (%s)" % h._score.text, g.score[0] == 1 and h._score.text.begins_with("VOLTAGE  1"))
+	# the Meshy basketball clips: the shooter's jump shot was played, the scorers cheer, the new ball handler dribbles
+	var ap: AnimationPlayer = h.bodies[u][1]
+	check("the players carry the basketball clips (%s)" % [ap.get_animation_list() if ap else []], ap != null and ap.has_animation("shoot") and ap.has_animation("dribble") and ap.has_animation("cheer") and ap.has_animation("block"))
+	var cheered := false
+	for k in 3:
+		cheered = cheered or String(h.bodies[k][2]) == "cheer"
+	check("after the basket your side cheers", cheered)
+	for i in 120:
+		h._process(0.02)
+	var hd: int = g.holder()
+	check("the side checking it dribbles (holder %d plays %s)" % [hd, h.bodies[hd][2]], hd >= 0 and String(h.bodies[hd][2]) in ["dribble", "run", "walk"])
 	h.closed.emit()
 	await get_tree().process_frame
 	var back := 0
