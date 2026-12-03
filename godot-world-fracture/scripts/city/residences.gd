@@ -14,6 +14,7 @@ extends RefCounted
 ## casino's residence floors). Everything is boxes, cylinders and the project's PBR sets (Materials), no Meshy.
 
 const Materials := preload("res://scripts/city/materials.gd")
+const PhProps := preload("res://scripts/city/ph_props.gd")
 
 const STYLES := {
 	"nexus": { "floor": "wood_floor", "floor_tint": Color(0.95, 0.85, 0.72), "wall": Color(0.9, 0.87, 0.82), "trim": Color(0.62, 0.48, 0.3),
@@ -156,7 +157,34 @@ func label(text: String, pos: Vector3, yaw: float, c: Color, size := 64, px := 0
 	return l
 
 # --------------------------------------------------------------------------------------------- furniture
+## a Poly Haven model (ph_props.gd, CC0, real scale) at `at`, turned `yaw` (their fronts face +z; ours face -z, so a
+## half turn), scaled per axis; null when the model isn't in the build
+func ph(name: String, at: Vector3, yaw: float, scale := Vector3.ONE, variant := "") -> Node3D:
+	var n := PhProps.make(name, variant, 0.0, true)
+	if n == null:
+		return null
+	n.position = at
+	n.rotation.y = yaw + PI
+	n.scale = scale
+	root.add_child(n)
+	return n
+
+## a sofa `w` wide: the Poly Haven chesterfield (owner, Dec 3: interiors "need to look real"), one or two side by side
+## for the long ones, with its throw pillows; the box-built one when the model isn't in the build
 func sofa(at: Vector3, w: float, yaw: float) -> void:
+	if PhProps.has("sofa_02"):
+		var k := maxi(1, int(ceil(w / 2.3)))
+		var each := w / k
+		var b := Basis(Vector3.UP, yaw)
+		for i in k:
+			var off := -w * 0.5 + each * (i + 0.5)
+			ph("sofa_02", at + b * Vector3(off, 0, 0.05), yaw, Vector3(clampf(each / 1.81, 0.85, 1.35), 1.0, 1.0))
+			if i % 2 == 0:
+				ph("throw_pillows_01", at + b * Vector3(off + each * 0.18, 0.42, -0.02), yaw, Vector3.ONE * 0.75)
+		return
+	_sofa_box(at, w, yaw)
+
+func _sofa_box(at: Vector3, w: float, yaw: float) -> void:
 	var fab: Material = Materials.surface("velour_velvet", s.sofa, 0.6) if style != "nexus" else Materials.surface("fabric_pattern_07", s.sofa, 0.5)
 	var b := Basis(Vector3.UP, yaw)
 	box(Vector3(w, 0.42, 1.0), at + b * Vector3(0, 0.21, 0), fab, yaw)
@@ -167,6 +195,19 @@ func sofa(at: Vector3, w: float, yaw: float) -> void:
 		box(Vector3(0.5, 0.38, 0.14), at + b * Vector3(-w * 0.5 + 0.6 + k * 0.9, 0.6, 0.24), flat(s.throw if k % 2 == 0 else s.accent.darkened(0.2), 0.9), yaw)
 
 func table(at: Vector3, size: Vector3, top: Material, legs: Material) -> void:
+	# a low one is a coffee table: the Poly Haven ones, with a vase on it
+	if size.y < 0.5 and PhProps.has("modern_coffee_table_02"):
+		var square := absf(size.x - size.z) < 0.4
+		var name := "modern_coffee_table_02" if square else "modern_coffee_table_01"
+		var nat := Vector2(1.2, 1.2) if square else Vector2(0.6, 1.2)
+		# the long one's length runs along its z: turn it a quarter when ours runs along x
+		var turn := 0.0 if square or size.z > size.x else PI * 0.5
+		var sc := Vector3(maxf(size.x, size.z) / nat.y, 1.0, minf(size.x, size.z) / nat.x) if not square else Vector3(size.x / nat.x, 1.0, size.z / nat.y)
+		if not square:
+			sc = Vector3(minf(size.x, size.z) / nat.x, 1.0, maxf(size.x, size.z) / nat.y)
+		ph(name, at, turn, sc)
+		ph("ceramic_vase_01", at + Vector3(0.15, 0.37, 0.05), 0.4)
+		return
 	box(Vector3(size.x, 0.05, size.z), at + Vector3(0, size.y, 0), top)
 	for sx: float in [-1.0, 1.0]:
 		for sz: float in [-1.0, 1.0]:
@@ -191,10 +232,18 @@ func bed(at: Vector3, yaw: float, w := 1.8) -> void:
 	box(Vector3(w + 0.3, 1.1, 0.12), at + b * Vector3(0, 0.75, 1.1), Materials.surface("velour_velvet", s.sofa.darkened(0.2), 0.6) if style != "nexus" else flat(s.wood, 0.55), yaw)
 	for side: float in [-1.0, 1.0]:
 		var ns := at + b * Vector3(side * (w * 0.5 + 0.45), 0, 0.85)
-		box(Vector3(0.5, 0.5, 0.42), ns + Vector3(0, 0.25, 0), flat(s.wood, 0.5), yaw)
+		if ph("side_table_01", ns, yaw) == null:
+			box(Vector3(0.5, 0.5, 0.42), ns + Vector3(0, 0.25, 0), flat(s.wood, 0.5), yaw)
 		ball(0.12, ns + Vector3(0, 0.75, 0), flat(s.accent, 0.4, 0.0, 2.5))
 
 func plant(at: Vector3, h := 1.4) -> void:
+	# the Poly Haven potted plants, at about the height asked
+	if PhProps.has("potted_plant_01"):
+		var tall := h >= 1.2
+		var n := ph("potted_plant_01" if tall else "potted_plant_02", at, float(int(at.x * 7.0 + at.z * 3.0) % 6), Vector3.ONE)
+		if n:
+			n.scale = Vector3.ONE * clampf((h + 0.5) / (1.35 if tall else 0.84), 0.7, 1.6)
+			return
 	cyl(0.24, 0.5, at + Vector3(0, 0.25, 0), flat(s.trim if style == "casino" else Color(0.85, 0.83, 0.8), 0.4))
 	for k in 6:
 		var a := TAU * k / 6.0
@@ -224,10 +273,14 @@ func island(at: Vector3, w: float, stools: int) -> void:
 	box(Vector3(w + 0.2, 0.05, 1.1), at + Vector3(0, 0.95, 0), top)
 	for k in stools:
 		var sx := -w * 0.5 + 0.5 + k * ((w - 1.0) / maxf(1.0, stools - 1.0))
-		cyl(0.2, 0.06, at + Vector3(sx, 0.72, 0.85), flat(s.sofa, 0.8))
-		cyl(0.025, 0.7, at + Vector3(sx, 0.36, 0.85), flat(s.metal, 0.3, 0.9))
+		if ph("bar_chair_round_01", at + Vector3(sx, 0, 0.85), PI) == null:
+			cyl(0.2, 0.06, at + Vector3(sx, 0.72, 0.85), flat(s.sofa, 0.8))
+			cyl(0.025, 0.7, at + Vector3(sx, 0.36, 0.85), flat(s.metal, 0.3, 0.9))
 	for k in 3:
 		var px := -w * 0.35 + k * w * 0.35
+		if ph("modern_ceiling_lamp_01", at + Vector3(px, 2.12, 0), 0.0) != null:
+			ball(0.06, at + Vector3(px, 2.08, 0), flat(s.accent, 0.3, 0.0, 6.0))   # the bulb's glow under the shade
+			continue
 		cyl(0.008, 1.0, at + Vector3(px, 2.6, 0), flat(Color(0.1, 0.1, 0.1), 0.5))
 		cyl(0.16, 0.22, at + Vector3(px, 2.0, 0), flat(s.metal, 0.3, 0.8), 0.04)
 		ball(0.07, at + Vector3(px, 1.88, 0), flat(s.accent, 0.3, 0.0, 6.0))
