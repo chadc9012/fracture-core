@@ -67,6 +67,13 @@ const ACT_KINDS := {
 	"story": { "label": "STORY", "glyph": "◆", "color": Color(1.0, 0.82, 0.3) },
 	"event": { "label": "WORLD EVENT", "glyph": "!", "color": Color(1.0, 0.7, 0.25) },
 	"dungeon": { "label": "DUNGEON", "glyph": "∏", "color": Color(0.72, 0.5, 1.0) },     # dungeon_entrances.gd: once found
+	"place": { "label": "ATTRACTION", "glyph": "★", "color": Color(1.0, 0.5, 0.82) },     # Thalassia's park, cinema and theatre (no POI of their own)
+}
+## Thalassia's places of entertainment (thalassia_venues.gd sites), by site id
+const VENUE_NAMES := {
+	"th-park": ["TIDEWATER PARK", "Rides to board: the ferris wheel, carousel, drop tower and coaster. Walk in at the gate; buy a ticket in the cabin."],
+	"th-cinema": ["PEARL CINEMA", "The dome's cinema: a ticket at the box office, popcorn at the bar, a seat in the screening room."],
+	"th-theatre": ["GRAND TIDAL THEATRE", "Classical and modern stage: Romeo and Juliet to Hamilton, acted out in the hall. Buy a ticket for the show on the board."],
 }
 const LANDING_CATS := ["airport", "terminal", "port"]
 const STRIKE_CATS := ["ruins", "hazard", "cave", "spire", "outpost", "wreck", "landmark", "research", "temple", "camp", "peak", "industrial"]
@@ -1068,6 +1075,17 @@ static func activities(id: String, md: Dictionary) -> Array:
 		var dd: Dictionary = load("res://scripts/dungeon/dungeon_view.gd").dungeon(String(DE.LANDS[id].id))
 		out.append({ "act": "dungeon", "name": String(dd.get("name", "Dungeon")).to_upper(), "x": dp.x, "z": dp.y, "action": "dungeon",
 			"arg": String(DE.LANDS[id].id), "power": 0, "desc": String(dd.get("blurb", "A dungeon. Its way in stands here, sealed."))})
+	# Thalassia's places of entertainment: sites of their own inside the dome, not map places
+	if id == "thalassia":
+		var dome := Vector2.ZERO
+		for r in md.get("rings", []):
+			if r.size() > 3 and r[3] == "dome":
+				dome = Vector2(float(r[0]), float(r[1]))
+		if dome != Vector2.ZERO:
+			var sites: Dictionary = load("res://scripts/thalassia_venues.gd").sites(dome)
+			for k in VENUE_NAMES:
+				var sp: Vector2 = sites[k]
+				out.append({ "act": "place", "name": String(VENUE_NAMES[k][0]), "x": sp.x, "z": sp.y, "action": "", "arg": "", "power": 0, "desc": String(VENUE_NAMES[k][1]) })
 	# the live public event, while a patrol runs one here
 	var ev := Waypoint.get_event()
 	if String(ev.get("map", "")) == id:
