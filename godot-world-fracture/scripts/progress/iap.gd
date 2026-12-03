@@ -88,8 +88,9 @@ func buy(id: String) -> String:
 		return "Unknown product."
 	if not available():
 		return status_text()
-	if String(Catalog.PRODUCTS[id].kind) == "pass" and load("res://scripts/progress/season.gd").owned(Gear.profile_load()):
-		return "You already own the premium pass."
+	var blocked := Catalog.season_block(Gear.profile_load(), id)
+	if blocked != "":
+		return blocked
 	var r: Variant = client.purchase(id)
 	if r is Dictionary and int((r as Dictionary).get("response_code", OK)) == ITEM_ALREADY_OWNED:
 		client.query_purchases(INAPP)        # bought before (another install): restore it
@@ -197,5 +198,10 @@ func _grant(id: String, order: String, quiet: bool) -> void:
 		return
 	Gear.profile_save(p)
 	var prod: Dictionary = Catalog.PRODUCTS[id]
-	changed.emit("" if quiet and String(prod.kind) == "pass" else
-		("+%d Nex — thank you!" % Catalog.nex_of(id) if String(prod.kind) == "nex" else "Premium Season Pass unlocked — claim the premium track in the SEASON PASS."))
+	var kind := String(prod.kind)
+	var msg := "+%d Nex — thank you!" % Catalog.nex_of(id)
+	if kind == "pass":
+		msg = "Premium Season Pass unlocked — claim the premium track in the SEASON PASS."
+	elif kind in ["plus", "upgrade"]:
+		msg = "Premium+ unlocked: 20 ranks skipped and the title TRAILBLAZER — claim the premium track in the SEASON PASS."
+	changed.emit("" if quiet and kind != "nex" else msg)

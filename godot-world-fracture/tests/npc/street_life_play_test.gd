@@ -148,6 +148,12 @@ func _street() -> void:
 	ok(st != null and st.npcs != null, "the Nexus street has its named people")
 	if st == null or st.npcs == null:
 		return
+	# the avenue's real street furniture (Poly Haven, ph_props.gd; owner Dec 3)
+	var ph_n := 0
+	for x in st.find_children("*", "Node3D", true, false):
+		if x.has_meta("file") and String(x.get_meta("file")) in ["fire_hydrant", "metal_trash_can", "exterior_aircon_unit", "water_manhole_cover", "security_camera_01"]:
+			ph_n += 1
+	ok(ph_n >= 15, "the avenue has its Poly Haven hydrants, cans, air-con units, cameras and manholes (%d)" % ph_n)
 	var n: Node3D = st.npcs
 	n.hour_override = 10.0
 	for id in n.npcs.keys():

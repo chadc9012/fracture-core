@@ -26,5 +26,21 @@ func _ready() -> void:
 	ok(places.all(func(a): return Vector2(float(a.x), float(a.z)).distance_to(dome) < 80.0), "and all three inside the dome")
 	ok(RegionMap.ACT_KINDS.has("place"), "the map's key knows ATTRACTION")
 	ok(RegionMap.activities("veridan", Data.map("veridan")).filter(func(a): return a.act == "place").is_empty(), "no attractions on other lands")
+	# every land's Map page runs the atlas look (shaders/atlas_map.gdshader): the data image and the height grid both load
+	var rm: Control = RegionMap.new()
+	rm.size = Vector2(540, 1000)
+	add_child(rm)
+	await get_tree().process_frame
+	var bad := []
+	var ids: Array = ["aurora-gate", "azure-isles", "crystal-badlands", "eldergrove", "ember", "frostspire", "frostveil", "goldenreach", "horizon-gate", "neon-city", "nexus", "old-harrow", "riverdale", "shattered-reefs", "skyhaven", "solara", "storm", "swamps", "thalassia", "veridan", "wastelands"]
+	for id in ids:
+		rm.show_map(String(id))
+		if not (rm._atlas_on() and rm._ground.material == rm._atlas_mat):
+			bad.append(String(id))
+	ok(bad.is_empty(), "the atlas look is on for %d lands %s" % [ids.size(), str(bad)])
+	rm.set_satellite(true)
+	ok(rm._ground.material == rm._sat_mat, "SAT still switches to the satellite")
+	rm.set_satellite(false)
+	ok(rm._ground.material == rm._atlas_mat, "and back to the atlas")
 	print("venue map: %d failed" % failed)
 	get_tree().quit(1 if failed > 0 else 0)

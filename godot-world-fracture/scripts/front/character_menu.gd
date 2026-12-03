@@ -672,17 +672,17 @@ func _season_sheet(body: VBoxContainer) -> void:
 	var acts := HBoxContainer.new()
 	acts.add_theme_constant_override("separation", 6)
 	body.add_child(acts)
-	if own:
-		var pl := Label.new()
-		pl.text = "◆ PREMIUM PASS"
-		pl.add_theme_color_override("font_color", Color(0.96, 0.82, 0.4))
-		pl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		acts.add_child(pl)
-	else:
-		var pass_id := StoreCatalog.pass_for(String(Season.SEASON.id))
-		var buy := _small(acts, "GET THE PREMIUM PASS · %s" % iap.price(pass_id), func() -> void: buy_product(pass_id))
-		buy.name = "BuyPass"
-		buy.add_theme_color_override("font_color", Color(0.96, 0.82, 0.4))
+	var pl := Label.new()
+	pl.text = "◆ PREMIUM+" if Season.has_plus(profile) else ("◆ PREMIUM PASS" if own else "FREE TRACK")
+	pl.add_theme_color_override("font_color", Color(0.96, 0.82, 0.4) if own else Color(0.75, 0.8, 0.88))
+	pl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	acts.add_child(pl)
+	for oid in StoreCatalog.season_offers(profile):
+		var pid := String(oid)
+		var pr: Dictionary = StoreCatalog.PRODUCTS[pid]
+		var label: String = { "pass": "GET PREMIUM", "plus": "GET PREMIUM+", "upgrade": "UPGRADE TO PREMIUM+" }.get(String(pr.kind), "GET")
+		var ob := _row("%s · %s\n%s" % [label, iap.price(pid), pr.text], false, Color(0.96, 0.82, 0.4), func() -> void: buy_product(pid), 54, body)
+		ob.name = { "pass": "BuyPass", "plus": "BuyPlus", "upgrade": "BuyUpgrade" }.get(String(pr.kind), "Buy_" + pid)
 	var n := Season.waiting(profile)
 	var ca := _small(acts, "CLAIM ALL (%d)" % n, func() -> void: season_claim_all())
 	ca.name = "ClaimAll"
@@ -778,9 +778,11 @@ func _nex_store_sheet(body: VBoxContainer) -> void:
 		bb.custom_minimum_size = Vector2(104, 56)
 		bb.size_flags_horizontal = Control.SIZE_SHRINK_END
 		bb.add_theme_font_size_override("font_size", 15)
-	var pass_id := StoreCatalog.pass_for(String(Season.SEASON.id))
-	if pass_id != "" and not Season.owned(profile):
+	var offers := StoreCatalog.season_offers(profile)
+	if not offers.is_empty():
 		_heading("SEASON", body)
+	for oid in offers:
+		var pass_id := String(oid)
 		var prow := HBoxContainer.new()
 		prow.add_theme_constant_override("separation", 6)
 		body.add_child(prow)
