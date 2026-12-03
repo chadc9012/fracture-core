@@ -678,7 +678,12 @@ func _step_ads(dt: float, cam: Camera3D) -> void:
 	if cam and is_instance_valid(cam):
 		if _base_fov <= 0.0:
 			_base_fov = cam.fov
-		cam.fov = lerpf(_base_fov, _base_fov * float(g.def().get("zoom", 0.8)), ads)
+		# the mover's pace kick (operator_player.gd fov_kick: sprint / tactical sprint / slide) rides under the sights' zoom
+		var kick := 0.0
+		if player and "fov_kick" in player:
+			player.fov_by_gun = true
+			kick = float(player.fov_kick)
+		cam.fov = lerpf(_base_fov, _base_fov * float(g.def().get("zoom", 0.8)), ads) + kick
 
 func step(dt: float, cam: Camera3D, trigger: bool, reload: bool, moving_speed: float) -> void:
 	warm += dt
@@ -1154,6 +1159,9 @@ func _feat_kill(t: Target, kind: String, head: bool) -> void:
 			elif t.has_meta("boss"):
 				who = String(t.get_meta("boss_name", "Boss")) if t.has_meta("boss_name") else "Boss"
 			cc.kill_confirm(Feel.confirm_text(who, head, kind), head)
+		# the kill lands in the camera too (beta feel pass, Dec 3): a small punch, a firmer one on a headshot
+		if player and player.has_method("punch_fov"):
+			player.punch_fov(-2.6 if head else -1.6)
 		if close and bool(feats.get("dodge_refund", false)) and Feats.now_s() - float(Feats.live.dodge_at) <= 2.0:
 			close.refund_dodge()
 
