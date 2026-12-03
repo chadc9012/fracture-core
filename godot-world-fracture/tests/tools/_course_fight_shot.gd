@@ -1,6 +1,6 @@
 extends Node
 ## look-dev: an in-game frame of a course fight — the Arcology's course from the start, the first squad on its landing
-## across the gap. OUT=<png>
+## across the gap. OUT=<png> [CRIMSON=1: as a crimson rift]
 const View := preload("res://scripts/dungeon/dungeon_view.gd")
 
 func _ready() -> void:
@@ -11,6 +11,7 @@ func _ready() -> void:
 		if String(d.stages[i].kind) == "traverse":
 			v.stage = i
 	v.autopilot = true
+	v.force_crimson = 1 if OS.get_environment("CRIMSON") != "" else 0
 	add_child(v)
 	await get_tree().process_frame
 	var l: Dictionary = v.set_d.landings[1]
