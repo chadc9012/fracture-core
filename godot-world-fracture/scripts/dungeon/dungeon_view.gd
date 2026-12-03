@@ -162,6 +162,55 @@ const GATE_GUARD := ["brute", "raider", "scout", "raider"]
 
 ## tests and shots: the operator can't go down
 var autopilot := false
+## --- what Destiny's and The Exiled Heavy Knight's dungeons had that ours didn't (owner, Dec 2: "compare my dungeons to
+## destiny and fix the difference also think about the heavy knight anime"). Mood and structure only, nothing copied:
+##  · a chest at every encounter clear, not only the boss (Destiny)
+##  · triumphs per dungeon — FLAWLESS (never downed), SWIFT (under par), SECRETS (every hidden cache) — on the finish
+##    panel and the board, each paying once (Destiny's Flawless / Solo triumphs)
+##  · a recommended power, and MASTER: foes MASTER_LEVELS levels up, a second boss drop (Destiny's Master dungeons; the
+##    Heavy Knight's recommended level)
+##  · knowing the fight: a boss mechanic you've lived through is learned (profile `dungeon_codex`), and every later run
+##    tells you how to beat it as it wakes and keeps it on the boss line (the Heavy Knight wins on game knowledge)
+##  · a named guardian before every boss: the course's gate guard is led by one, with its own bar (the Heavy Knight's
+##    guardians before a dungeon's lord)
+var master := false
+var run_t := 0.0
+var downs := 0
+var secrets_found := 0
+var secrets_total := 0
+var _from_start := false
+var _known := false
+var guardian = null
+const MASTER_LEVELS := 6
+const PAR_STAGE := 210.0
+const PAR_BOSS := 330.0
+const TRIUMPH_NEX := 300
+const GUARDIAN_HULL := 4.0
+## what you learn of each boss mechanic once you've faced it
+const KNOW := {
+	"archive": "Its ward drops only when both anchors break — break the anchors first, and keep off the sand lanes as they surge",
+	"rime": "Frost blooms over the cold vents a beat before it lands — read the vents and step off them",
+	"antiphon": "It can only be hurt in the beat after its chime — hold fire until the chime, then strike",
+}
+## the guardian leading each course's gate guard
+const GUARDIANS := {
+	"arcology_vaults": "Sandbound Warden", "glacial-crevasse": "Rimecut Sentinel", "temple-echoes": "The Echo Keeper",
+	"blackout-stacks": "Signal Breaker", "rootvault": "Thornbound Warden", "pressure-halls": "Tidelock Sentinel",
+	"cinder-forge": "Slagwright", "stormspire": "The Stormbound Herald",
+}
+## the power a dungeon asks for (the later ones more; MASTER more again)
+static func rec_power(id: String, is_master := false) -> int:
+	return 100 + maxi(0, ORDER.find(id)) * 10 + (30 if is_master else 0)
+
+static func triumphs(id: String, profile: Dictionary = {}) -> Dictionary:
+	var p := profile if not profile.is_empty() else Gear.profile_load()
+	return (p.get("dungeon_triumphs", {}) as Dictionary).get(id, {})
+
+func _par() -> float:
+	var t := 0.0
+	for st in _stages():
+		t += PAR_BOSS if String(st.kind) == "boss" else PAR_STAGE
+	return t
 
 var world: Node3D
 var cam: Camera3D
@@ -233,6 +282,12 @@ func _picker() -> void:
 	var t := _label(24, Color(1.0, 0.8, 0.5))
 	t.text = "DUNGEONS"
 	v.add_child(t)
+	# MASTER: foes MASTER_LEVELS levels up, a second boss drop
+	var mt := CheckButton.new()
+	mt.text = "MASTER  ·  foes %d levels up, a second boss drop" % MASTER_LEVELS
+	mt.button_pressed = master
+	mt.toggled.connect(func(on: bool): master = on)
+	v.add_child(mt)
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 10)
@@ -246,8 +301,11 @@ func _picker() -> void:
 		var clears := int((Gear.profile_load().get("dungeon_clears", {}) as Dictionary).get(id, 0))
 		# found out in its land (dungeon_entrances.gd): the gateway mark and FOUND; else where its way in waits
 		var found: bool = (Gear.profile_load().get("dungeons_found", {}) as Dictionary).has(id)
-		b.text = "%s%s  ·  %s\n%s%s" % ["∏ " if found else "", String(d.name).to_upper(), ("FOUND · " if found else "") + String(d.region),
-			String(d.blurb) if found else "Its way in is somewhere in %s — find it on foot." % String(d.region), ("\ncleared ×%d" % clears) if clears > 0 else ""]
+		var tr := triumphs(id)
+		var marks := " ".join(["FLAWLESS" if tr.get("flawless", false) else "", "SWIFT" if tr.get("swift", false) else "", "SECRETS" if tr.get("secrets", false) else ""].filter(func(x): return x != ""))
+		b.text = "%s%s  ·  %s  ·  POWER %d\n%s%s" % ["∏ " if found else "", String(d.name).to_upper(), ("FOUND · " if found else "") + String(d.region), rec_power(id),
+			String(d.blurb) if found else "Its way in is somewhere in %s — find it on foot." % String(d.region),
+			("\ncleared ×%d%s" % [clears, ("  ·  ★ " + marks) if marks != "" else ""]) if clears > 0 else ""]
 		if found:
 			b.add_theme_color_override("font_color", Color(0.85, 0.72, 1.0))
 		b.custom_minimum_size = Vector2(445, 84)
@@ -289,13 +347,18 @@ func _start() -> void:
 	var gear := Gear.load_save()
 	gunplay.set_loadout(Gear.loadout(gear))
 	var profile := Gear.profile_load()
-	enemies.level = Progression.level_for(int(profile.get("xp", 0)))
+	enemies.level = Progression.level_for(int(profile.get("xp", 0))) + (MASTER_LEVELS if master else 0)
+	_from_start = stage == 0
+	run_t = 0.0
+	downs = 0
 	enemies.hull_max = Enemies.HULL_MAX + Gear.hull_bonus(gear) + Progression.hull_bonus(profile)
 	enemies.hull = enemies.hull_max
 	OutfitLook.apply(operator.rig, Gear.outfit(str(gear.get("outfit", ""))))
 	_hud()
 	_spawn_boss()
 	_intro()
+	if master:
+		controls.toast("MASTER · foes %d levels up · recommended power %d" % [MASTER_LEVELS, rec_power(dungeon_id, true)])
 
 static func dungeon(id: String) -> Dictionary:
 	return DUNGEONS[id] if DUNGEONS.has(id) else MORE.get(id, {})
@@ -417,10 +480,12 @@ func _build() -> void:
 			stn.t = -1.0
 	_echo_t = 0.0
 	caches = set_d.get("caches", [])
+	secrets_total += caches.filter(func(c): return c.kind == "loot").size()
 	falls = 0
 	loot_found = 0
 	checkpoint = set_d.spawn
 	squads = []
+	guardian = null
 	if String(_st().kind) == "traverse":
 		var ls: Array = set_d.landings
 		for i in range(1, ls.size()):
@@ -1010,6 +1075,8 @@ func _step_squads(li: int) -> void:
 				continue
 			m.position.x = clampf(m.position.x, r.position.x, r.end.x)
 			m.position.z = clampf(m.position.z, r.position.y, r.end.y)
+	if guardian:
+		_refresh()      # its bar
 
 func _wake_squad(sq: Dictionary) -> void:
 	sq.woke = true
@@ -1022,8 +1089,14 @@ func _wake_squad(sq: Dictionary) -> void:
 		var at := c + Vector3(cos(a), 0, sin(a)) * minf(r.size.x, r.size.y) * 0.28
 		var e = _spawn(String(types[k]), at, [at, c], 0)
 		sq.spawned.append(e)
+		if sq.gate and k == 0:
+			# the guardian leads the gate's guard: four times the hull, a name and its own bar
+			e.target.max_hp *= GUARDIAN_HULL
+			e.target.hp = e.target.max_hp
+			e.set_meta("guardian", String(GUARDIANS.get(dungeon_id, "The Guardian")))
+			guardian = e
 	if sq.gate:
-		controls.toast("The gate is held")
+		controls.toast("GUARDIAN · %s holds the gate" % String(GUARDIANS.get(dungeon_id, "The Guardian")))
 
 ## the gate's guard still has someone standing
 func gate_held() -> bool:
@@ -1041,6 +1114,7 @@ func gate_held() -> bool:
 func _open_cache(c: Dictionary) -> void:
 	c.taken = true
 	loot_found += 1
+	secrets_found += 1
 	_seal_label.text = ""
 	if c.node:
 		var seam = (c.node as Node3D).get_node_or_null("Seam")
@@ -1071,6 +1145,24 @@ func _spawn_boss() -> void:
 	boss.setup(String(_st().boss), set_d.boss_at, operator, gunplay, enemies, _ground_at)
 	boss.toast = func(t: String) -> void: controls.toast(t)
 	boss.killed.connect(_on_boss_killed)
+	var mech := String(_st().get("mech", ""))
+	_known = KNOW.has(mech) and (Gear.profile_load().get("dungeon_codex", {}) as Dictionary).has(mech)
+	if _known and controls:
+		controls.toast("KNOWN · %s" % String(KNOW[mech]))
+
+## the boss's mechanic goes in the codex (the first time: LEARNED, and how to beat it)
+func _learn() -> void:
+	var mech := String(_st().get("mech", ""))
+	if not KNOW.has(mech):
+		return
+	var p := Gear.profile_load()
+	var cx: Dictionary = p.get("dungeon_codex", {})
+	if cx.has(mech):
+		return
+	cx[mech] = true
+	p["dungeon_codex"] = cx
+	Gear.profile_save(p)
+	controls.toast("LEARNED · %s" % String(KNOW[mech]))
 
 func _step_boss(dt: float) -> void:
 	if boss == null or not is_instance_valid(boss):
@@ -1204,6 +1296,8 @@ func _boss_line(r) -> void:
 	var blocks := int(round(r.hull / r.hull_max * 20.0))
 	var state := "STAGGERED" if r.staggered() else ("WEAK POINT" if r.weak_point() else ("WARDED" if r.warded else "ENGAGED"))
 	_objective.text = "%s\n%s %d%%  ·  %s" % [String(_st().title), "█".repeat(blocks) + "░".repeat(20 - blocks), int(r.hull / r.hull_max * 100.0), state]
+	if _known:
+		_objective.text += "\n" + String(KNOW[String(_st().mech)])
 
 func _on_boss_killed(_id: String, _reward: Dictionary) -> void:
 	if cleared:
@@ -1214,6 +1308,13 @@ func _on_boss_killed(_id: String, _reward: Dictionary) -> void:
 	if not it.is_empty():
 		Gear.save(gear)
 		controls.toast("LOOT · %s" % Gear.drop_text(it))
+	if master:
+		var it2 := Gear.roll_drop(gear, "boss", 0.0, Gear.operator_power(gear, int(p.get("level", 1))) + 10.0, randi())
+		if not it2.is_empty():
+			Gear.save(gear)
+			controls.toast("MASTER LOOT · %s" % Gear.drop_text(it2))
+	_learn()
+	p = Gear.profile_load()
 	var clears: Dictionary = p.get("dungeon_clears", {})
 	clears[dungeon_id] = int(clears.get(dungeon_id, 0)) + 1
 	p.dungeon_clears = clears
@@ -1283,6 +1384,14 @@ func _clear() -> void:
 	for line in res.get("lines", []):
 		controls.toast(String(line))
 	controls.toast("STAGE CLEAR · %s" % st.name)
+	if String(st.kind) != "boss":
+		# the encounter chest (the boss pays its own)
+		var gear := Gear.load_save()
+		var pp := Gear.profile_load()
+		var it := Gear.roll_drop(gear, "elite", 0.0, Gear.operator_power(gear, int(pp.get("level", 1))), randi())
+		if not it.is_empty():
+			Gear.save(gear)
+			controls.toast("ENCOUNTER CHEST · %s" % Gear.drop_text(it))
 	if stage + 1 < _stages().size():
 		_objective.text = "Stage clear · on to %s" % String(_stages()[stage + 1].name)
 	else:
@@ -1303,14 +1412,45 @@ func _finish_panel() -> void:
 	for st in _stages():
 		nex += int(st.nex)
 		xp += int(st.xp)
-	t.text = "%s CLEARED\n%d stages  ·  +%d Nex  +%d XP in all" % [_dname().to_upper(), _stages().size(), nex, xp]
+	t.text = "%s CLEARED%s\n%d stages  ·  +%d Nex  +%d XP in all  ·  %d:%02d" % [_dname().to_upper(), "  ·  MASTER" if master else "", _stages().size(), nex, xp, int(run_t) / 60, int(run_t) % 60]
 	v.add_child(t)
+	var tri := _label(15, Color(0.86, 0.9, 1.0))
+	tri.text = _award_triumphs()
+	v.add_child(tri)
 	var b := Button.new()
 	b.text = "LEAVE THE DUNGEON"
 	b.custom_minimum_size = Vector2(340, 48)
 	b.pressed.connect(func(): closed.emit())
 	v.add_child(b)
 	add_child(panel)
+
+## FLAWLESS / SWIFT / SECRETS for this run (a run from the first stage only), each paying TRIUMPH_NEX the first time;
+## the panel's lines
+func _award_triumphs() -> String:
+	if not _from_start:
+		return "Triumphs count only on a run from the first stage"
+	var got := { "flawless": downs == 0, "swift": run_t <= _par(), "secrets": secrets_total > 0 and secrets_found >= secrets_total }
+	var p := Gear.profile_load()
+	var all: Dictionary = p.get("dungeon_triumphs", {})
+	var had: Dictionary = all.get(dungeon_id, {})
+	var lines := []
+	var pay := 0
+	for k in ["flawless", "swift", "secrets"]:
+		var label: String = { "flawless": "FLAWLESS · never downed", "swift": "SWIFT · under %d:%02d" % [int(_par()) / 60, int(_par()) % 60], "secrets": "SECRETS · every hidden cache (%d of %d)" % [secrets_found, secrets_total] }[k]
+		var new: bool = got[k] and not had.get(k, false)
+		lines.append(("✓ " if got[k] else "✗ ") + label + ("  NEW +%d Nex" % TRIUMPH_NEX if new else ""))
+		if got[k]:
+			if new:
+				pay += TRIUMPH_NEX
+			had[k] = true
+	if master and got.flawless:
+		had["master"] = true
+	all[dungeon_id] = had
+	p["dungeon_triumphs"] = all
+	if pay > 0:
+		Progression.grant(p, "triumph", pay, 0, "%s · triumphs" % _dname())
+	Gear.profile_save(p)
+	return "\n".join(lines)
 
 ## the next stage: its set replaces this one, the operator starts at its spawn
 func _advance() -> void:
@@ -1355,6 +1495,9 @@ func _hostiles() -> int:
 	return n
 
 func _on_operator_down() -> void:
+	downs += 1
+	if String(_st().kind) == "boss":
+		_learn()      # you've lived through what it does now
 	_respawn_t = 4.0
 	controls.toast("You're down · back up at the causeway steps")
 
@@ -1424,6 +1567,10 @@ func _refresh() -> void:
 			return
 		"traverse":
 			_objective.text = "Cross to the far gate" + ("  ·  caches %d" % loot_found if loot_found > 0 else "")
+			if guardian and is_instance_valid(guardian.mover) and guardian.target.alive():
+				var f: float = guardian.target.hp / guardian.target.max_hp
+				var blocks := int(round(f * 16.0))
+				_objective.text += "\n%s  %s" % [String(guardian.get_meta("guardian")).to_upper(), "█".repeat(blocks) + "░".repeat(16 - blocks)]
 			return
 		"boss":
 			return
@@ -1462,6 +1609,7 @@ func _process(dt: float) -> void:
 		if e.state == Enemies.State.PATROL and e.team == 0:
 			e.state = Enemies.State.ENGAGE
 	if not cleared:
+		run_t += dt
 		operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
 		if controls.take_next():
 			gunplay.next_weapon()
