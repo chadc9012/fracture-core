@@ -171,5 +171,80 @@ func _init() -> void:
 	_check("the jump is a body's jump", Player.P_JUMP_V * Player.P_JUMP_V / (2.0 * Player.P_GRAVITY) < 0.6, "")
 	p.queue_free()
 
+	# --- beta feel pass (Dec 3): coyote time — a press 4 frames after walking off a 1 m ledge still jumps
+	p = _body([AABB(Vector3(-3, 0, -3), Vector3(6, 1, 6))])
+	p.position = Vector3(0, 1, 0)
+	var off := -1
+	var coyote_up := false
+	for i in 120:
+		var press := off >= 0 and i == off + 4
+		p.step(DT, Vector2(0, 1), Vector2.ZERO, press, false, false)
+		if off < 0 and not p.grounded:
+			off = i
+		if press:
+			coyote_up = p.y_vel > 0.0
+	_check("a jump a beat after the ledge still goes (coyote)", off >= 0 and coyote_up, "left at frame %d" % off)
+	p.queue_free()
+	# …but a press well after the ledge (no air jump) does nothing
+	p = _body([AABB(Vector3(-3, 0, -3), Vector3(6, 1, 6))])
+	p.position = Vector3(0, 1, 0)
+	off = -1
+	var late_up := false
+	for i in 120:
+		var press := off >= 0 and i == off + 12   # 0.2 s: past the grace, still falling the 1 m
+		p.step(DT, Vector2(0, 1), Vector2.ZERO, press, false, false)
+		if off < 0 and not p.grounded:
+			off = i
+		if press:
+			late_up = p.y_vel > 0.0
+	_check("a press long after the ledge is not a jump", off >= 0 and not late_up)
+	p.queue_free()
+
+	# --- the buffer: a press 4 frames before touching down jumps again on landing, with no new press
+	p = _body([])
+	var land_at := -1
+	var frames: Array[float] = []
+	var sim := _body([])
+	for i in 80:   # a dry run to find the landing frame of one jump
+		sim.step(DT, Vector2.ZERO, Vector2.ZERO, i == 0, false, false)
+		if i > 2 and sim.grounded and land_at < 0:
+			land_at = i
+	sim.queue_free()
+	var rebound := 0.0
+	for i in 90:
+		p.step(DT, Vector2.ZERO, Vector2.ZERO, i == 0 or i == land_at - 4, false, false)
+		if i > land_at + 1:
+			rebound = maxf(rebound, p.position.y)
+	_check("a press just before landing jumps on landing (buffer)", land_at > 0 and rebound > 0.2, "landed at frame %d, rebound %.2f m" % [land_at, rebound])
+	p.queue_free()
+
+	# --- the camera: the view widens at a sprint and settles back; a fall dips the camera on a spring and it recovers
+	p = _body([])
+	var cam := Camera3D.new()
+	root.add_child(cam)
+	cam.fov = 70.0
+	p.attach_camera(cam)
+	for i in 120:
+		p.step(DT, Vector2(0, 1), Vector2.ZERO, false, true, false)
+	var wide := cam.fov
+	for i in 150:
+		p.step(DT, Vector2.ZERO, Vector2.ZERO, false, false, false)
+	_check("the view widens at a sprint and settles back", wide > 73.5 and absf(cam.fov - 70.0) < 0.3, "sprint %.1f°, standing %.2f°" % [wide, cam.fov])
+	p.position = Vector3(p.position.x, 4.0, p.position.z)
+	p.grounded = false
+	var deepest := 0.0
+	for i in 120:
+		p.step(DT, Vector2.ZERO, Vector2.ZERO, false, false, false)
+		deepest = minf(deepest, p._dip)
+	_check("a fall dips the camera and it recovers", deepest < -0.08 and deepest > -0.35 and absf(p._dip) < 0.01, "deepest %.2f m, now %.3f" % [deepest, p._dip])
+	p.punch_fov(-2.0)
+	p.step(DT, Vector2.ZERO, Vector2.ZERO, false, false, false)
+	var punched := cam.fov
+	for i in 60:
+		p.step(DT, Vector2.ZERO, Vector2.ZERO, false, false, false)
+	_check("a kill's zoom tick snaps in and eases out", punched < 68.5 and absf(cam.fov - 70.0) < 0.1, "%.2f° → %.2f°" % [punched, cam.fov])
+	p.queue_free()
+	cam.queue_free()
+
 	print("Movement test: ", ok)
 	quit(0 if ok else 1)

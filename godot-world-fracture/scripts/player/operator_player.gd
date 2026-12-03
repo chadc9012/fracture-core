@@ -166,6 +166,63 @@ func tac_stop() -> void:
 var stance_override := ""
 var _air_t := 0.0
 
+# ------------------------------------------------------------------------------------------ beta feel pass (Dec 3)
+## The owner, Dec 3: make the first ten minutes feel better than anything out. The player's own body only (`parkour`):
+##   coyote / buffer   the jump forgives a press COYOTE late off a ledge, or JUMP_BUFFER early before touching down
+##   fov_kick          degrees the view widens with pace: up to FOV_SPRINT at a full sprint, FOV_TAC on the tactical
+##                     sprint, FOV_SLIDE in a slide; eased. gunplay.gd adds it under its own ADS zoom (it owns cam.fov
+##                     when it runs: `fov_by_gun`), otherwise this mover puts it on the camera itself
+##   landing dip       a real fall pushes the camera down on a spring and it settles back (heavier falls dip deeper)
+##   camera clearance  a wall or pillar pulls the camera in at once; it eases back out at CAM_OUT m/s instead of popping
+const COYOTE := 0.12
+const JUMP_BUFFER := 0.13
+const FOV_SPRINT := 5.0
+const FOV_TAC := 8.5
+const FOV_SLIDE := 7.0
+const DIP_W := 13.0             # rad/s, the landing spring (critically damped)
+const DIP_MAX_V := 9.0          # m/s pushed into the spring by the hardest landing (~0.26 m deep)
+const CAM_OUT := 5.0
+var _coyote := 0.0
+var _jump_buf := 0.0
+var fov_kick := 0.0
+var _pace_kick := 0.0
+var fov_by_gun := false
+var _fov_applied := 0.0
+var _dip := 0.0
+var _dip_v := 0.0
+var _cam_len := -1.0
+## a quick view tick (degrees, eases back): a kill confirmed zooms in a hair (gunplay.gd)
+var _punch := 0.0
+
+func punch_fov(deg: float) -> void:
+	_punch = clampf(_punch + deg, -6.0, 6.0)
+
+## a landing at `speed` m/s down: the camera dips on its spring, a hard one rumbles
+func _land_impact(speed: float) -> void:
+	if speed < 3.0:
+		return
+	_dip_v -= minf(speed * 0.5, DIP_MAX_V)
+	if speed > 11.0:
+		add_shake(clampf((speed - 11.0) * 0.04, 0.0, 0.3))
+
+## the view's width by pace (degrees over the base), eased toward its target
+func _step_fov(dt: float) -> void:
+	var want := 0.0
+	if parkour:
+		var sp := Vector2(velocity.x, velocity.z).length()
+		want = FOV_SPRINT * clampf((sp - RUN) / (SPRINT - RUN), 0.0, 1.0)
+		if tactical:
+			want = FOV_TAC
+		if slide_t > 0.0:
+			want = maxf(want, FOV_SLIDE)
+		want *= 1.0 - ads_blend
+	_pace_kick = want if dt >= 1.0 else lerpf(_pace_kick, want, 1.0 - exp(-6.0 * dt))
+	_punch = 0.0 if dt >= 1.0 else _punch * exp(-9.0 * dt)
+	fov_kick = _pace_kick + _punch
+	if cam and not fov_by_gun:
+		cam.fov += fov_kick - _fov_applied
+		_fov_applied = fov_kick
+
 # ------------------------------------------------------------------------------------------- movement pass (Nov 28)
 ## The owner, Nov 28: "lets work on combat and movement" (movement here; combat stays with the combat session). The
 ## operator's own body (`parkour`, set by attach_camera — walkers and bots sharing this mover skip all of it) stands on
@@ -552,6 +609,9 @@ func restyle(saved: Dictionary, armour_style := "") -> void:
 func attach_camera(c: Camera3D) -> void:
 	cam = c
 	parkour = true
+	_fov_applied = 0.0     # the kick lives on the camera it was put on; a new camera starts clean
+	fov_by_gun = false
+	_cam_len = -1.0
 	add_to_group("operator_body")    # the character menu (front/character_menu.gd) re-dresses the player's own body
 	cam_yaw = heading + PI    # behind the body
 	_place_camera(1.0)
@@ -682,7 +742,17 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 	# vertical
 	var gy := floor_at(position.x, position.z, position.y)
 	var was_grounded := grounded
-	if grounded and jump:
+	# the beta feel pass (Dec 3): a press a beat after stepping off a ledge still jumps (coyote time), and a press a beat
+	# before touching down jumps on landing (the buffer) — the player's own body only; walkers and bots jump on the frame
+	var ground_jump := grounded and jump
+	if parkour:
+		_coyote = COYOTE if grounded else maxf(0.0, _coyote - dt)
+		_jump_buf = JUMP_BUFFER if jump else maxf(0.0, _jump_buf - dt)
+		ground_jump = (grounded or (_coyote > 0.0 and y_vel <= 0.0)) and (jump or (grounded and _jump_buf > 0.0))
+	if ground_jump:
+		_coyote = 0.0
+		_jump_buf = 0.0
+		jump = false   # the press is spent on the ground jump, not the frame's air jump as well
 		y_vel = P_JUMP_V if parkour else JUMP_V
 		grounded = false
 		_air_t = 0.0
@@ -697,6 +767,7 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 		if not grounded and jump:
 			var res := Feel.jump_press(jump_ability, y_vel, flat, _air_t, want)
 			if bool(res.fired):
+				_jump_buf = 0.0
 				y_vel = float(res.y_vel)
 				flat = res.flat
 				if rig and rig.has_method("act") and String(jump_ability.kind) != "glide":
@@ -713,6 +784,8 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 	var ny := position.y + y_vel * dt
 	if ny <= gy and y_vel <= 0.0:
 		ny = gy
+		if parkour and not was_grounded and cam:
+			_land_impact(-y_vel)
 		y_vel = 0.0
 		grounded = true
 	elif ny > gy + 0.02:
@@ -912,7 +985,13 @@ func _animate(speed: float, sprint: bool) -> void:
 func _place_camera(dt: float) -> void:
 	if not cam:
 		return
-	var pivot := position + cam_pivot - Vector3(0, 0.5 * _crouch_k, 0)
+	_step_fov(dt)
+	# the landing spring (critically damped): pushed by _land_impact, settles back to 0
+	if absf(_dip) > 0.0005 or absf(_dip_v) > 0.0005:
+		var h := minf(dt, 0.05)
+		_dip_v += (-DIP_W * DIP_W * _dip - 2.0 * DIP_W * _dip_v) * h
+		_dip += _dip_v * h
+	var pivot := position + cam_pivot - Vector3(0, 0.5 * _crouch_k, 0) + Vector3(0, _dip, 0)
 	var pitch := clampf(cam_pitch + recoil, -0.9, 0.6)
 	var back := Vector3(sin(cam_yaw) * cos(pitch), -sin(pitch), cos(cam_yaw) * cos(pitch))
 	var side := Vector3(cos(cam_yaw), 0, -sin(cam_yaw)) * CAM_SIDE
@@ -922,12 +1001,22 @@ func _place_camera(dt: float) -> void:
 	want.z = clampf(want.z, bounds.position.y + 0.3, bounds.end.y - 0.3)
 	want.y = maxf(want.y, (ground_at.call(want.x, want.z) as float) + 0.4)
 	want = _clear_camera(pivot, want)
+	# in at once, out at CAM_OUT: passing a pillar no longer pops the camera back to full distance in one frame
+	var reach := want - pivot
+	var reach_len := reach.length()
+	if _cam_len < 0.0 or dt >= 1.0 or reach_len <= _cam_len:
+		_cam_len = reach_len
+	else:
+		_cam_len = minf(reach_len, _cam_len + CAM_OUT * dt)
+		want = pivot + reach * (_cam_len / maxf(reach_len, 0.001))
 	# pulled in by a box right behind (a pillar, the overpass): never into the operator's head — up and over instead,
 	# looking down past the shoulder (owner, Nov 11: the view was a face filling the screen)
 	if (want - pivot).length() < 1.4:
 		want = pivot + Vector3(back.x, 0.0, back.z).normalized() * 1.4 + Vector3(0, 1.1, 0)
 	var k := 1.0 if dt >= 1.0 else 1.0 - exp(-14.0 * dt)
 	cam.position = cam.position.lerp(want, k)
+	if not cam.is_inside_tree():
+		return   # a camera not yet in a scene (a headless test): placed, not aimed
 	cam.look_at(pivot + side * 0.6 + Vector3(0, 0.1, 0))
 	if shake > 0.001:
 		# a fast rumble plus a jolt, both fading with the shake (squared, so a big hit kicks and a small one tickles)
