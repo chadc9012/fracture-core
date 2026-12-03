@@ -199,6 +199,107 @@ func _mocap_apply(sk: Skeleton3D, dt: float) -> void:
 		_mo.name = ""
 		_mo.anim = null
 
+# ------------------------------------------------------------------------------------------------ locomotion
+## captured locomotion (owner, Dec 3: Mixamo walk / run / sprint in place of the key-posed cycles): a set of looping
+## MoveClips (idle, walk ×4 directions, run fwd / back, sprint) blended by weight every frame, written under the one-off
+## mocap and the combat stances. The walks and runs share one phase (their feet stay in step through a blend); the idle
+## keeps its own clock. `locomotion(clips, weights, rates)` each frame: name -> Animation, name -> wanted weight,
+## name -> playback rate; `locomotion_off()` hands the legs back to the body's AnimationPlayer.
+var _lc := {}            # name -> { anim, bones, w, want, rate }
+var _lc_phase := 0.0
+var _lc_idle_t := 0.0
+var _lc_on := false
+var _lc_arms := true     # false: the arms are left to the body's own cycle (no gun out: the rifle set's arms would hold air)
+const LOCO_BLEND := 7.0  # 1/s: how fast the weights follow
+
+func locomotion(clips: Dictionary, weights: Dictionary, rates: Dictionary, arms := true) -> void:
+	_lc_on = true
+	_lc_arms = arms
+	var sk := _sk()
+	for n in clips:
+		if not _lc.has(n):
+			var a: Animation = clips[n]
+			if a == null:
+				continue
+			var bones: Array = []
+			var arm: Array = []
+			for t in a.get_track_count():
+				var bn := String(a.track_get_path(t))
+				bones.append(sk.find_bone(bn) if sk else -1)
+				arm.append(bn.contains("Shoulder") or bn.contains("Arm") or bn.contains("Hand"))
+			_lc[n] = { "anim": a, "bones": bones, "arm": arm, "w": 0.0, "want": 0.0, "rate": 1.0 }
+	for n in _lc:
+		_lc[n].want = float(weights.get(n, 0.0))
+		_lc[n].rate = float(rates.get(n, 1.0))
+
+func locomotion_off() -> void:
+	_lc_on = false
+
+func locomotion_on() -> bool:
+	return _lc_on
+
+## the blended weights now (tests)
+func locomotion_weights() -> Dictionary:
+	var out := {}
+	for n in _lc:
+		out[n] = float(_lc[n].w)
+	return out
+
+func _loco_apply(sk: Skeleton3D, dt: float) -> void:
+	if _lc.is_empty():
+		return
+	var total := 0.0
+	var cadence := 0.0
+	for n in _lc:
+		var c: Dictionary = _lc[n]
+		var want := float(c.want) if _lc_on else 0.0
+		c.w = move_toward(float(c.w), want, dt * LOCO_BLEND)
+		total += float(c.w)
+		if n != "loco_idle" and float(c.w) > 0.0:
+			cadence += float(c.w) * float(c.rate) / maxf((c.anim as Animation).length, 0.1)
+	if total <= 0.001:
+		return
+	var moving := total - float(_lc.get("loco_idle", { "w": 0.0 }).w)
+	if moving > 0.001:
+		_lc_phase = fposmod(_lc_phase + dt * cadence / moving, 1.0)
+	_lc_idle_t += dt
+	# per bone: the clips' rotations slerped in by weight, the hips' height lerped; written over what's there by the
+	# blend's total weight (all clips share the X Bot skeleton, so one bone list serves every one of them)
+	var rots := {}
+	var accw := {}
+	var hips := {}
+	for n in _lc:
+		var c: Dictionary = _lc[n]
+		var w := float(c.w)
+		if w <= 0.001:
+			continue
+		var a: Animation = c.anim
+		var t := fposmod(_lc_idle_t, a.length) if n == "loco_idle" else _lc_phase * a.length
+		var bones: Array = c.bones
+		var arm: Array = c.arm
+		for i in a.get_track_count():
+			var b := int(bones[i])
+			if b < 0 or (not _lc_arms and bool(arm[i])):
+				continue
+			var aw := float(accw.get(b, 0.0))
+			if a.track_get_type(i) == Animation.TYPE_ROTATION_3D:
+				var q := a.rotation_track_interpolate(i, t)
+				rots[b] = q if aw <= 0.0 else (rots[b] as Quaternion).slerp(q, w / (aw + w))
+				accw[b] = aw + w
+			elif a.track_get_type(i) == Animation.TYPE_POSITION_3D:
+				var p := a.position_track_interpolate(i, t)
+				var hk := -1 - b
+				var hw := float(accw.get(hk, 0.0))
+				hips[b] = p if hw <= 0.0 else (hips[b] as Vector3).lerp(p, w / (hw + w))
+				accw[hk] = hw + w
+	var k := clampf(total, 0.0, 1.0)
+	for b in rots:
+		_set_rot(sk, int(b), rots[b], k)
+	for b in hips:
+		var base := sk.get_bone_pose_position(int(b))
+		var to: Vector3 = hips[b]
+		sk.set_bone_pose_position(int(b), base.lerp(Vector3(base.x, to.y, base.z), k))
+
 func _process_modification_with_delta(delta: float) -> void:
 	if manual:
 		return
@@ -213,6 +314,7 @@ func apply(dt: float) -> void:
 	var sk := _sk()
 	if not sk or not _built:
 		return
+	_loco_apply(sk, dt)
 	_mocap_apply(sk, dt)
 	for key in ["stance", "action"]:
 		var c: Dictionary = _ch[key]

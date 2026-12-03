@@ -20,6 +20,11 @@ extends RefCounted
 ##   mantle_high          mantle_high.fbx           no     Pulling Up To A Ledge
 ##   ledge_catch          ledge_catch.fbx           no     Braced Hang To Crouch
 ##   slide                slide.fbx                 no     Running Slide (keeps the hips' drop; its travel is the mover's)
+##   loco_idle            idle.fbx                  yes    Rifle Idle
+##   loco_walk / _back    walk.fbx / walk_back.fbx  yes    Walk Forward / Walk Backward (rifle 8-way, In Place)
+##   loco_strafe_left/right strafe_*.fbx            yes    Walk Left / Walk Right (rifle 8-way, In Place)
+##   loco_run / _back     run.fbx / run_back.fbx    yes    Run Forward / Run Backward (rifle 8-way, In Place)
+##   loco_sprint          sprint.fbx                yes    Sprint Forward (rifle 8-way, In Place)
 const DIR := "res://models/operators/moves/"
 ## name -> [file, loops, keeps only the hips' drop]
 const CLIPS := {
@@ -33,6 +38,16 @@ const CLIPS := {
 	"mantle_high": ["mantle_high.fbx", false],
 	"ledge_catch": ["ledge_catch.fbx", false],
 	"slide": ["slide.fbx", false, true],
+	# locomotion (owner, Dec 3: "do all 4" → Mixamo walk / run / sprint; the rifle 8-way set on X Bot, In Place) —
+	# action_layer.gd `locomotion` blends these by speed and direction over the body's own walk / run / idle
+	"loco_idle": ["idle.fbx", true],
+	"loco_walk": ["walk.fbx", true],
+	"loco_walk_back": ["walk_back.fbx", true],
+	"loco_strafe_left": ["strafe_left.fbx", true],
+	"loco_strafe_right": ["strafe_right.fbx", true],
+	"loco_run": ["run.fbx", true],
+	"loco_run_back": ["run_back.fbx", true],
+	"loco_sprint": ["sprint.fbx", true],
 }
 const HIPS := "mixamorig_Hips"
 

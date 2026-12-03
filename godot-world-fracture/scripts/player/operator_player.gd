@@ -918,6 +918,77 @@ func _slide(to: Vector2, from: Vector2, y: float) -> Vector2:
 
 ## what plays when the body stands still: "idle", or a job idle (work_idle.gd) set by whoever drives the mover
 var idle_clip := "idle"
+# captured locomotion (owner, Dec 3: Mixamo walk / run / sprint): the rifle 8-way set blended by pace and by the
+# direction of travel against the way the body faces (a strafe plays the side-step, a back-pedal the walk backward)
+# over the body's own key-posed cycles. Each clip's playback rate keeps the planted foot under the body: the ground
+# speed over the pace the clip was captured at (LOCO_PACE, m/s, measured off the Mixamo previews' travel).
+const LOCO_PACE := { "loco_walk": 1.45, "loco_walk_back": 1.25, "loco_strafe_left": 1.3, "loco_strafe_right": 1.3,
+	"loco_run": 3.7, "loco_run_back": 3.2, "loco_sprint": 6.2 }
+var _loco_clips := {}
+var _loco_sk: Skeleton3D = null
+
+func _loco_ready() -> bool:
+	if not _mocap() or not MoveClips.has("loco_walk"):
+		return false
+	if _loco_sk != rig.skeleton or _loco_clips.is_empty():
+		_loco_sk = rig.skeleton
+		_loco_clips = {}
+		for n in ["loco_idle", "loco_walk", "loco_walk_back", "loco_strafe_left", "loco_strafe_right", "loco_run", "loco_run_back", "loco_sprint"]:
+			var a := MoveClips.clip(n, rig.skeleton)
+			if a:
+				_loco_clips[n] = a
+	return _loco_clips.has("loco_walk")
+
+## the weights for a ground speed, a sprint and the direction of travel in the body's frame (fwd, side: right +)
+static func loco_weights(speed: float, sprint: bool, fwd: float, side: float) -> Dictionary:
+	var moving := smoothstep(0.12, 0.6, speed)
+	var w := { "loco_idle": 1.0 - moving }
+	if moving <= 0.0:
+		return w
+	var dl := Vector2(side, fwd)
+	if dl.length() < 0.01:
+		dl = Vector2(0, 1)
+	dl = dl.normalized()
+	var f := maxf(dl.y, 0.0)
+	var b := maxf(-dl.y, 0.0)
+	var r := maxf(dl.x, 0.0)
+	var l := maxf(-dl.x, 0.0)
+	var sum := f + b + r + l
+	f /= sum; b /= sum; r /= sum; l /= sum
+	var run_k := smoothstep(2.2, 4.2, speed)
+	var spr_k := smoothstep(5.4, 6.6, speed) * f if sprint else 0.0
+	var walk_k := (1.0 - run_k) * moving
+	run_k *= moving * (1.0 - spr_k)
+	spr_k *= moving
+	w["loco_walk"] = walk_k * f
+	w["loco_walk_back"] = walk_k * b
+	w["loco_run"] = run_k * f
+	w["loco_run_back"] = run_k * b
+	# side steps: the strafe walks carry the run's sideways share too, played faster
+	w["loco_strafe_left"] = (walk_k + run_k) * l
+	w["loco_strafe_right"] = (walk_k + run_k) * r
+	w["loco_sprint"] = spr_k
+	return w
+
+func _locomotion(speed: float, sprint: bool, off: bool) -> void:
+	if not rig or not rig.action:
+		return
+	if off or (slide_t > 0.0) or not _loco_ready():
+		if rig.action.locomotion_on():
+			rig.action.locomotion_off()
+		return
+	var flat := Vector3(velocity.x, 0, velocity.z)
+	var fw := Vector3(sin(heading), 0, cos(heading))
+	var rt := fw.cross(Vector3.UP)
+	var d := flat.normalized() if flat.length() > 0.05 else fw
+	var w := loco_weights(speed, sprint, d.dot(fw), d.dot(rt))
+	if not armed_pose:
+		w["loco_idle"] = 0.0   # no gun out: the body's own idle stands, and the arms keep its swing (below)
+	var rates := {}
+	for n in LOCO_PACE:
+		rates[n] = clampf(speed / float(LOCO_PACE[n]), 0.6, 1.8)
+	rig.action.locomotion(_loco_clips, w, rates, armed_pose)
+
 func _animate(speed: float, sprint: bool) -> void:
 	if not rig or not rig.anim:
 		return
@@ -948,6 +1019,7 @@ func _animate(speed: float, sprint: bool) -> void:
 		return   # the captured slide plays out; the crouch takes over as it ends
 	var clip := idle_clip if rig.anim.has_animation(idle_clip) else "idle"
 	var crouch_clip := crouched and not guard and _mocap()
+	_locomotion(speed, sprint and not crouch_clip, crouch_clip)
 	if crouch_clip:
 		# the captured crouch: the rifle set with a gun out, aiming crouched when the sights are up or in a fight
 		var mo := ""
