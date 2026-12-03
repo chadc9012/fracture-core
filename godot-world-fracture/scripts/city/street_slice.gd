@@ -287,6 +287,7 @@ func _ready() -> void:
 	_dressing()
 	_street_set()
 	_meshy_props()
+	_ph_street()
 	_meshy_fauna()
 	_hub_dressing()
 	if style != "coast":
@@ -1483,6 +1484,7 @@ func _wet_night() -> void:
 ## Meshy props whose meshes are torn (open faces, glass panes in shards): left out until they are remade; every caller
 ## builds without them (owner's phone test, Nov 9)
 const CleanProps := preload("res://scripts/city/clean_props.gd")
+const PhProps := preload("res://scripts/city/ph_props.gd")
 const PeoplePlaces := preload("res://scripts/npc/people.gd")
 const SHATTERED := ["planter.glb", "bus-shelter.glb"]   # (the Nov 9 Meshy blocks are deleted: the realistic city replaced them, Nov 29)
 func prop(file: String, height: float, pos: Vector3, yaw_deg := 0.0) -> Node3D:
@@ -2192,6 +2194,73 @@ const MESHY_PROPS := [
 	{ "file": "atm.glb", "h": 1.9, "kerb": false, "z": [-36.0, 76.0], "sides": [1.0, -1.0] },
 	{ "file": "barrier.glb", "h": 1.0, "kerb": true, "z": [104.0, 108.0], "sides": [-1.0, -1.0] },
 ]
+
+# --------------------------------------------------------------------------------------------- Poly Haven street furniture
+## Real street furniture (owner, Dec 3: "better texture and models for the entire game"; scripts/city/ph_props.gd,
+## Poly Haven CC0 at true scale): hydrants and trash cans at the kerb, utility boxes, a payphone and planters on the
+## walk, air-con units and security cameras on the facades, manhole covers in the road, barriers by the Rift. Nexus gets
+## the clean ones, Neon the aged and rusted. Rows: model, variant (nexus / neon), where (kerb, walk, wall, road),
+## tile-local z, sides, height off the ground (wall), and whether you bump into it.
+const PH_STREET := [
+	["fire_hydrant", ["clean", "aged"], "kerb", [-96.0, -18.0, 44.0, 112.0], [1.0, -1.0, -1.0, 1.0], 0.0, true],
+	["metal_trash_can", ["clean", "rust"], "kerb", [-112.0, -64.0, -22.0, 66.0, 96.0], [-1.0, 1.0, 1.0, -1.0, 1.0], 0.0, true],
+	["utility_box_02", ["", ""], "walk", [-58.0, 34.0, 102.0], [1.0, -1.0, -1.0], 0.0, true],
+	["utility_box_01", ["", ""], "walk", [-28.0, 86.0], [-1.0, 1.0], 0.0, true],
+	["korean_public_payphone_01", ["", ""], "wall", [-48.0, 70.0], [-1.0, 1.0], 1.0, true],
+	["planter_box_01", ["", ""], "walk", [-86.0, -6.0, 58.0, 124.0], [-1.0, 1.0, 1.0, -1.0], 0.0, true],
+	["exterior_aircon_unit", ["clean", "rusted"], "wall", [-104.0, -76.0, -34.0, 12.0, 52.0, 92.0], [1.0, -1.0, 1.0, -1.0, 1.0, -1.0], 7.5, false],
+	["exterior_aircon_unit", ["clean", "rusted"], "wall", [-90.0, -2.0, 74.0], [-1.0, 1.0, 1.0], 11.0, false],
+	["security_camera_01", ["", ""], "wall", [-40.0, 24.0, 60.0, 118.0], [1.0, -1.0, 1.0, -1.0], 3.6, false],
+	["water_manhole_cover", ["", ""], "road", [-100.0, -40.0, 20.0, 80.0], [-0.3, 0.35, -0.3, 0.35], 0.0, false],
+]
+
+func _ph_street() -> int:
+	if style == "coast" or not PhProps.has("fire_hydrant"):
+		return 0
+	var half := ROAD_W * 0.5
+	var neon := style == "neon"
+	var n := 0
+	for row in PH_STREET:
+		var name := String(row[0])
+		var variant := String(row[1][1] if neon else row[1][0])
+		var where := String(row[2])
+		for i in (row[3] as Array).size():
+			var z: float = row[3][i]
+			var side: float = row[4][i]
+			if _tile_k == 0 and side > 0.0 and absf(z - GARAGE_Z) < 16.0:
+				continue
+			if where != "road" and _in_mouth(signf(side), z):
+				continue
+			var small := where in ["wall", "road"] or name.contains("trash") or name.contains("hydrant")
+			var node := PhProps.make(name, variant, 70.0 if small else 140.0, not small)
+			if node == null:
+				continue
+			var x := 0.0
+			var y := 0.18
+			var yaw := 0.0
+			match where:
+				"kerb":
+					x = side * (half + 0.7)
+					yaw = -90.0 * side   # Poly Haven fronts face +z: toward the road
+				"walk":
+					x = side * (half + WALK_W - 1.4)
+					yaw = -90.0 * side
+				"wall":
+					# on the facade, facing the street (the building line is half + WALK_W)
+					var d: float = float((node.get_meta("size") as Vector3).z) * 0.5
+					x = side * (half + WALK_W - d - 0.05)
+					y = 0.18 + float(row[5])
+					yaw = -90.0 * side
+				"road":
+					x = side * half
+					y = 0.012
+			node.position = Vector3(x, y, z)
+			node.rotation_degrees.y = yaw
+			if not bool(row[6]):
+				node.remove_meta("size")   # on a wall or flush with the road: nothing to bump into
+			_root().add_child(node)
+			n += 1
+	return n
 
 func _meshy_props() -> int:
 	if style == "coast":
