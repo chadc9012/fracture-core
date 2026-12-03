@@ -296,6 +296,29 @@ func sliding() -> bool:
 func traversing() -> bool:
 	return traverse != ""
 
+## the contact shadow (vfx/contact_shadow.gd, under the rig) stays on the floor through a jump or a fall, smaller and
+## fainter the higher the body is, and gone past a storey
+func _pin_contact() -> void:
+	if not rig:
+		return
+	var cs := rig.get_node_or_null("ContactShadow") as Node3D
+	if not cs:
+		return
+	# on the ground (or a floor the scene's ground query doesn't know, like a sidewalk's top) it stays at the feet; only
+	# in the air does it drop to the floor below
+	var fl := floor_at(position.x, position.z, position.y + 0.05)
+	var h := position.y - fl
+	if h < 0.3 or fl > position.y:
+		cs.position.y = 0.025
+		cs.scale = Vector3.ONE
+		cs.visible = true
+		return
+	cs.visible = h < 4.0
+	if cs.visible:
+		cs.global_position.y = fl + 0.025
+		var k := clampf(1.0 - h * 0.22, 0.35, 1.0)
+		cs.scale = Vector3(k, 1.0, k)
+
 ## the floor under (x, z) for a body whose feet are at `y`: the scene's ground, or the top of a box the feet are on
 ## (a crate, a car roof, a ledge climbed onto) when that top is within a step of the feet. Only the operator's body uses
 ## box tops; everyone else walks the ground as before.
@@ -536,6 +559,7 @@ func attach_camera(c: Camera3D) -> void:
 ## `move`: x right / y forward on the screen, relative to the camera; `look`: drag in px; `crouch` the crouch input
 ## (held or toggled by the controls — touch_controls.gd `crouch`)
 func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, crouch := false) -> void:
+	_pin_contact()
 	if parkour:
 		_gather_near()
 	# look

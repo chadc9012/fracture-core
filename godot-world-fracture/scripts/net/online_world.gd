@@ -7,6 +7,7 @@ extends Node
 ## race_go / race_pos / race_fin, challenge / challenge_ok). street_slice.gd owns it: setup(slice), step(dt).
 
 const Online := preload("res://scripts/net/online.gd")
+const ContactShadow := preload("res://scripts/vfx/contact_shadow.gd")
 const Player := preload("res://scripts/player/operator_player.gd")
 const StreetCar := preload("res://scripts/driving/street_car.gd")
 const CharacterStore := preload("res://scripts/character/character_store.gd")
@@ -129,6 +130,7 @@ func _set_car(pl: Dictionary, file: String) -> void:
 	var path := file if file.begins_with("res://") and ResourceLoader.exists(file) else DEFAULT_CAR
 	var n := (load(path) as PackedScene).instantiate() as Node3D
 	StreetCar.face_forward(n)
+	ContactShadow.car(n)
 	n.set_meta("dynamic", true)
 	slice.world.add_child(n)
 	n.position = pl.to

@@ -20,6 +20,7 @@ extends RefCounted
 ## view's static_root, so StaticBatch folds them with the rest.
 
 const Sound := preload("res://scripts/audio/sound.gd")
+const ContactShadow := preload("res://scripts/vfx/contact_shadow.gd")
 const Air := preload("res://scripts/airport/airport.gd")
 const Materials := preload("res://scripts/city/materials.gd")
 const StreetCar := preload("res://scripts/driving/street_car.gd")
@@ -136,6 +137,7 @@ func _car(file: String, at: Vector3, yaw: float) -> void:
 	if c == null:
 		return
 	StreetCar.face_forward(c)
+	ContactShadow.car(c)
 	c.position = at
 	c.rotation.y = yaw
 	v.static_root.add_child(c)

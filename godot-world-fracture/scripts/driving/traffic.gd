@@ -8,6 +8,7 @@ extends Node3D
 
 const StaticBatch = preload("res://scripts/static_batch.gd")
 const StreetCar := preload("res://scripts/driving/street_car.gd")
+const ContactShadow := preload("res://scripts/vfx/contact_shadow.gd")
 const FLEET := "res://models/fleet/"
 const Catalog := preload("res://scripts/garage/catalog.gd")
 const CarDetail := preload("res://scripts/driving/car_detail.gd")
@@ -91,6 +92,7 @@ func _spawn(dir: float, z: float) -> Car:
 	node.rotation.y = 0.0 if dir < 0 else PI
 	StreetCar.face_forward(node)
 	StaticBatch.compact(node)   # one draw per look instead of ~40 per car
+	ContactShadow.car(node)
 	CarDetail.dress(node, (cars.size() * 5 + 3) % CarDetail.PALETTE.size())
 	_world.add_child(node)
 	c.sc = StreetCar.new(node, "", { "max_speed": 14.0, "acceleration": 6.0, "steering": 1.1, "braking": 14.0 })

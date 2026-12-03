@@ -282,7 +282,7 @@ func _step_gate(dt: float) -> bool:
 	var near := d < Entrances.ENTER_R and absf(operator.position.y - at.y) < 3.5
 	if near != _gate_prompt:
 		_gate_prompt = near
-		controls.prompt(("ENTER  %s" % name.to_upper()) if near else "")
+		controls.prompt(("ENTER  %s  ·  POWER %d" % [name.to_upper(), DungeonView.rec_power(String(gate.id))]) if near else "")
 	if near and controls.take_enter():
 		_gate_prompt = false
 		controls.prompt("")

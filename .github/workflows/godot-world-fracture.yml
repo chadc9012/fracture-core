@@ -24,8 +24,10 @@ permissions:
   contents: write
 
 concurrency:
-  group: godot-apk
-  cancel-in-progress: true
+  # a push cancels the push build before it; a hand-started release (workflow_dispatch) runs in its own group, so the
+  # many pushes a day don't cancel it halfway (Dec 3: the first signed release was cancelled by the next push)
+  group: godot-apk-${{ github.event_name == 'workflow_dispatch' && 'release' || 'push' }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 
 jobs:
   apk:

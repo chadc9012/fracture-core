@@ -21,7 +21,9 @@ for img in bpy.data.images:
     if img.size[0] > SIZE:
         img.scale(SIZE, SIZE * img.size[1] // max(1, img.size[0]))
 
-NAMES = {"walking": "walk", "running": "run", "combat_stance": "combat", "idle": "idle"}
+NAMES = {"walking": "walk", "running": "run", "combat_stance": "combat", "idle": "idle",
+         # the 3v3 players' basketball clips (Meshy Text to Motion, Motion Swift; presets for the cheer and the block hop)
+         "dribble_idle": "dribble", "jumpshot": "shoot", "cheer_with_both_hands_up": "cheer", "hop_with_arms_raised": "block"}
 for a in list(bpy.data.actions):
     k = a.name.lower().split("|")[-1]
     if k in NAMES:

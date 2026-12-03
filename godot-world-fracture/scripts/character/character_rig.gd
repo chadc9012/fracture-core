@@ -4,6 +4,7 @@ extends Node3D
 ## and the body's idle playing. Rebuild by calling build() again.
 
 const Catalog := preload("res://scripts/character/catalog.gd")
+const ContactShadow := preload("res://scripts/vfx/contact_shadow.gd")
 const FaceMorphs := preload("res://scripts/character/face_morphs.gd")
 const SkinShader := preload("res://scripts/character/skin_shader.gd")
 const Outfits := preload("res://scripts/character/outfits.gd")
@@ -76,6 +77,9 @@ func build(new_look: Dictionary, animate := true) -> void:
 	var ps: PackedScene = load(hero if hero != "" else Catalog.body_path(look.frame, look.body, bool(look.get("civ", false)), armour))
 	body_root = ps.instantiate()
 	add_child(body_root)
+	# the soft dark patch where they meet the ground (vfx/contact_shadow.gd): the phone has no ambient occlusion
+	if not bool(look.get("no_contact", false)):
+		ContactShadow.person(self)
 	skeleton = _find(body_root, "Skeleton3D")
 	anim = _find(body_root, "AnimationPlayer")
 	_body_meshes = body_root.find_children("*", "MeshInstance3D", true, false)   # the body itself, before the head and hair join

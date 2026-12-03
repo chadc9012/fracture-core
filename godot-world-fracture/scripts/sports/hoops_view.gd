@@ -40,6 +40,12 @@ var input := {}
 var _t := 0.0
 var _cam_at := Vector3.ZERO
 
+## Meshy clips (tools/meshy_prep_rig.py names): dribble (in place), shoot (the jump shot, also the dunk's leap), block
+## (a hop with the arms up), cheer (both hands up) — the first three are played once, over the loops
+const ONE_SHOTS := ["shoot", "block", "cheer"]
+var _shot_seen = null      # the shot whose clip has been played (by identity: the game mutates it in flight)
+var _score_seen := [0, 0]
+
 func start(w: Node3D, camera: Camera3D, at: Vector3, parent_ui: Control, seed := 0) -> void:
 	world = w
 	cam = camera
@@ -58,8 +64,9 @@ func start(w: Node3D, camera: Camera3D, at: Vector3, parent_ui: Control, seed :=
 		if not aps.is_empty():
 			ap = aps[0]
 			for nm in ap.get_animation_list():
-				ap.get_animation(nm).loop_mode = Animation.LOOP_LINEAR
-		bodies.append([n, ap, ""])
+				# the moves play once (a shot, a block hop, a cheer); the rest loop
+				ap.get_animation(nm).loop_mode = Animation.LOOP_NONE if nm in ONE_SHOTS else Animation.LOOP_LINEAR
+		bodies.append([n, ap, "", 0.0])
 	ball_node = MeshInstance3D.new()
 	var sm := SphereMesh.new()
 	sm.radius = 0.121
@@ -291,13 +298,33 @@ func _sync(dt: float) -> void:
 		n.rotation.y = atan2(f.x, f.y)
 		n.rotation.x = -0.45 if float(p.stun) > 0.4 else 0.0       # ankles broken: stumbling back
 		var sp := (p.vel as Vector2).length()
-		var clip := "run" if sp > 3.2 else ("walk" if sp > 0.4 else "idle")
 		var ap: AnimationPlayer = b[1]
+		# a move in progress (shoot / block / cheer) runs out first
+		b[3] = maxf(0.0, float(b[3]) - dt)
+		var move := ""
+		if not game.shot.is_empty() and int(game.shot.shooter) == k and not is_same(game.shot, _shot_seen):
+			_shot_seen = game.shot
+			move = "shoot"
+		elif float(p.jump_v) > 3.0 and game.team_of(k) != game.offense and float(b[3]) <= 0.0:
+			move = "block"
+		elif _cheer_team >= 0 and game.team_of(k) == _cheer_team and float(b[3]) <= 0.0 and _cheer_t > 0.0 and String(b[2]) != "cheer":
+			move = "cheer"
+		if ap and move != "" and ap.has_animation(move):
+			ap.play(move, 0.1)
+			ap.speed_scale = 1.6 if move == "shoot" else 1.2
+			b[2] = move
+			b[3] = ap.get_animation(move).length / ap.speed_scale
+			continue
+		if float(b[3]) > 0.0:
+			continue
+		var clip := "run" if sp > 3.2 else ("walk" if sp > 0.4 else "idle")
+		if game.holder() == k and sp < 2.0:
+			clip = "dribble"
 		if ap and clip != String(b[2]) and ap.has_animation(clip):
 			ap.play(clip, 0.15)
 			b[2] = clip
 		if ap:
-			ap.speed_scale = clampf(sp / (4.5 if clip == "run" else 1.4), 0.6, 1.5) if clip != "idle" else 1.0
+			ap.speed_scale = clampf(sp / (4.5 if clip == "run" else 1.4), 0.6, 1.5) if clip in ["run", "walk"] else 1.0
 	# the ball: dribbled at the holder's side, held high while the meter runs, else where the game has it
 	var h := game.holder()
 	if h >= 0:
@@ -322,15 +349,23 @@ func _sync(dt: float) -> void:
 		cam.look_at(_cam_at)
 	_hud(dt)
 
+## who is cheering a basket, and for how long
+var _cheer_team := -1
+var _cheer_t := 0.0
+
 func _hud(dt: float) -> void:
+	_cheer_t = maxf(0.0, _cheer_t - dt)
 	_score.text = "VOLTAGE  %d   –   %d  TIDE      to %d" % [game.score[0], game.score[1], Hoops.TARGET]
 	for e: Dictionary in game.events:
 		_call.text = String(e.text)
 		_call_t = 1.4
 		var kind := String(e.kind)
 		_call.add_theme_color_override("font_color", Color(0.3, 1.0, 0.5) if kind == "perfect" else (Color(1.0, 0.35, 0.3) if kind in ["ankles", "block", "steal"] else Color(1.0, 0.85, 0.3)))
-		if kind == "score" and has_node("/root/Sound"):
-			get_node("/root/Sound").sfx("confirm", -6.0)
+		if kind == "score":
+			_cheer_team = int(e.get("team", -1))
+			_cheer_t = 0.6
+			if has_node("/root/Sound"):
+				get_node("/root/Sound").sfx("confirm", -6.0)
 	game.events.clear()
 	_call_t = maxf(0.0, _call_t - dt)
 	_call.modulate.a = clampf(_call_t * 2.0, 0.0, 1.0)
