@@ -12,6 +12,23 @@ const Materials := preload("res://scripts/city/materials.gd")
 
 static var _cache := {}
 
+## the Meshy models of the kit (models/airport/, owner Dec 3: "give me better models"): each imported with its base on
+## y = 0, centred, its working face (screen, seats, the lane's entry, a vehicle's nose) toward +z. Where one is
+## present it stands in for the parts built here; where not (a fresh clone without the models), the built parts do.
+const MODELS := "res://models/airport/"
+
+static func has_model(name: String) -> bool:
+	return ResourceLoader.exists(MODELS + name + ".glb")
+
+static func model(v, name: String, at: Vector3, yaw: float, parent: Node3D = null) -> Node3D:
+	if not has_model(name):
+		return null
+	var n := (load(MODELS + name + ".glb") as PackedScene).instantiate() as Node3D
+	n.position = at
+	n.rotation.y = yaw
+	(parent if parent else v.static_root).add_child(n)
+	return n
+
 static func _steel() -> Material:
 	return _pbr("metal_plate_02", Color(0.82, 0.84, 0.88), 1.0, 0.35, 0.9)
 
