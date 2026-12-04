@@ -457,8 +457,8 @@ func _environment() -> void:
 	env.background_mode = Environment.BG_SKY
 	env.sky = s
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.55, 0.42, 0.5)
-	env.ambient_light_energy = 1.25
+	env.ambient_light_color = Color(0.56, 0.47, 0.4)   # warm and low: the floor lights in pools (Dec 4)
+	env.ambient_light_energy = 0.75
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
 	env.tonemap_exposure = 1.2
 	env.ssr_enabled = Data.forward_plus()
