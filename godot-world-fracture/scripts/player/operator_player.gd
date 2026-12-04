@@ -185,6 +185,12 @@ const CAM_OUT := 5.0
 var _coyote := 0.0
 var _jump_buf := 0.0
 var fov_kick := 0.0
+## at the wheel (street_slice.gd sets these each frame it drives, 0 on foot): the view widens with the car's speed — up to
+## FOV_DRIVE at its top speed — and FOV_NOS more on the nitrous
+const FOV_DRIVE := 9.0
+const FOV_NOS := 4.5
+var drive_top := 0.0
+var drive_boost := false
 var _pace_kick := 0.0
 var fov_by_gun := false
 var _fov_applied := 0.0
@@ -216,7 +222,10 @@ func _land_impact(speed: float) -> void:
 ## the view's width by pace (degrees over the base), eased toward its target
 func _step_fov(dt: float) -> void:
 	var want := 0.0
-	if parkour:
+	if drive_top > 0.0:
+		var vs := Vector2(velocity.x, velocity.z).length()
+		want = FOV_DRIVE * clampf((vs - 8.0) / maxf(drive_top - 8.0, 1.0), 0.0, 1.0) + (FOV_NOS if drive_boost else 0.0)
+	elif parkour:
 		var sp := Vector2(velocity.x, velocity.z).length()
 		want = FOV_SPRINT * clampf((sp - RUN) / (SPRINT - RUN), 0.0, 1.0)
 		if tactical:
