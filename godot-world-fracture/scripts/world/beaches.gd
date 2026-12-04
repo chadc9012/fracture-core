@@ -188,6 +188,11 @@ static func shape(r: Node) -> int:
 	var to_water := _dist(wet, n, cell)
 	var to_land := _dist(dry, n, cell)
 	var to_nat := _dist(nat, n, cell)
+	# a land's theme may ask for a broad beach (South Beach is 100 m of sand in front of Ocean Drive)
+	var th := theme(id)
+	var cut_m := float(th.get("cut", CUT_M))
+	var sand_m := float(th.get("sand", SAND_M))
+	var shore_m := maxf(SHORE_M, sand_m * 1.25)
 	var mask := PackedFloat32Array()
 	mask.resize(n * n)
 	var bluff := PackedFloat32Array()
@@ -208,22 +213,24 @@ static func shape(r: Node) -> int:
 			if not land_ok.has(int(cv[k])):
 				continue
 			bluff[k] = 1.0 - smoothstep(50.0, 75.0, d)     # the coast's steep faces read as sandstone bluffs
-			if d > SHORE_M:
+			if d > shore_m:
 				continue
-			var s := 1.0 - smoothstep(SAND_M * 0.6, SAND_M, d)
-			var reach := SHORE_M
+			var s := 1.0 - smoothstep(sand_m * 0.6, sand_m, d)
+			var reach := shore_m
 			if h > water + CLIFF_H + d * RISE:
 				# high ground at the water: a strip of beach cut at the foot of a bluff (California, Negril's cliffs);
 				# a mountain wall stays a wall
-				if h > water + BLUFF_MAX or d > CUT_M:
+				if h > water + BLUFF_MAX or d > cut_m:
 					continue
-				reach = CUT_M
-				s = 1.0 - smoothstep(CUT_M * 0.45, CUT_M * 0.7, d)
+				reach = cut_m
+				s = 1.0 - smoothstep(cut_m * 0.45, cut_m * 0.7, d)
 			if cv[k] == beach_i:
 				s = maxf(s, 0.85)
-			mask[k] = s
 			if keep[k] == 1:
+				# a road or a building's ground is not lowered: sand only where it already sits near the water
+				mask[k] = s if h < water + 2.5 else 0.0
 				continue
+			mask[k] = s
 			var target := water + 0.08 + d * RISE
 			var nh := lerpf(minf(h, target), h, smoothstep(reach * 0.62, reach, d))
 			if absf(nh - h) > 0.01:
