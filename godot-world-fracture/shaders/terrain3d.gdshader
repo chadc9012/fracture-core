@@ -32,6 +32,13 @@ uniform vec3 detail_mean[8];
 
 varying vec2 wpos;
 varying vec3 wnorm;
+varying float wy;
+
+// baked terrain detail (tools/bake_terrain.py, data/terrain/<land>.bake.pngb): R,G the normal's x,z from a 1024-px field with
+// particle-hydraulic + thermal erosion on it (the mesh keeps the 257 grid, so the walk surface never moves), B silt laid
+// where the water slowed, A where the water ran
+uniform sampler2D bake_tex : filter_linear_mipmap, repeat_disable, hint_default_black;
+uniform float bake_on = 0.0;
 
 float hash2(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 float vnoise(vec2 p) {
@@ -42,6 +49,7 @@ float vnoise(vec2 p) {
 
 void vertex() {
 	wpos = bounds.xy + UV * bounds.z;
+	wy = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y;
 	wnorm = NORMAL;   // the ground mesh is unrotated: its normals are world normals
 }
 
@@ -84,6 +92,17 @@ void fragment() {
 	vec3 c = mix(mix(pal[c00], pal[c10], sf.x), mix(pal[c01], pal[c11], sf.x), sf.y);
 	int cover = f.y < 0.5 ? (f.x < 0.5 ? c00 : c10) : (f.x < 0.5 ? c01 : c11);
 	vec2 w = wpos;
+	vec3 gn = normalize(wnorm);
+	float silt = 0.0;
+	float flowv = 0.0;
+	if (bake_on > 0.5) {
+		vec4 bk = texture(bake_tex, UV);
+		vec2 nxz = bk.rg * 2.0 - 1.0;
+		gn = normalize(vec3(nxz.x, sqrt(max(1.0 - dot(nxz, nxz), 0.03)), nxz.y));
+		NORMAL = normalize((VIEW_MATRIX * vec4(gn, 0.0)).xyz);
+		silt = bk.b;
+		flowv = bk.a;
+	}
 	// smooth grain (two octaves of value noise): the hashed 33 cm cells it replaced read as pixel squares up close
 	// (Verdant Forest pass, Nov 18)
 	float grain = vnoise(w * 2.3) * 0.6 + vnoise(w * 7.1 + 5.3) * 0.4 - 0.5;
@@ -213,7 +232,7 @@ void fragment() {
 		c += vec3(6.0) / 255.0 * grain;
 		// snow does not hold on the steep faces: dark rock shows through there, in streaks down the fall line, and the
 		// drifts between have soft wind ripples (the owner's Frostspire photos: white ridges, dark crags)
-		float steep = 1.0 - normalize(wnorm).y;
+		float steep = 1.0 - gn.y;
 		float streaks = vnoise(vec2(w.x * 0.15, w.y * 0.15) + vnoise(w * 0.03) * 4.0);
 		float bare = smoothstep(0.22, 0.42, steep + (streaks - 0.5) * 0.25);
 		c = mix(c * (0.94 + 0.06 * sin(w.x * 0.8 + vnoise(w * 0.05) * 6.0)), vec3(0.16, 0.16, 0.18) * (0.8 + 0.4 * streaks), bare);
@@ -221,13 +240,20 @@ void fragment() {
 	} else {
 		c += vec3(16.0, 15.0, 14.0) / 255.0 * grain;
 	}
+	if (bake_on > 0.5 && cover != i_lava && cover != i_magma && cover != i_crystal && cover != i_rift && cover != i_snow && cover != i_ice
+			&& cover != i_urban && cover != i_paved && cover != i_town) {
+		// the water's work: silt fans pale and sandy where it slowed, the channels it ran down a little damper and darker
+		c = mix(c, c * vec3(1.14, 1.07, 0.9) + vec3(0.012), clamp(silt * 0.55, 0.0, 0.55));
+		c *= 1.0 - flowv * 0.12;
+		rough = mix(rough, rough * 0.9, flowv * 0.5);
+	}
 	if (sea > 0.5) {
 		// micro-relief: the ripples, grain and pits bend the normal so the light picks the floor out in detail
 		vec2 e = vec2(0.35, 0.0);
 		float h0 = sea_h(w);
 		vec2 g = vec2(sea_h(w + e.xy) - h0, sea_h(w + e.yx) - h0) / 0.35;
 		NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(-g.x, 0.0, -g.y, 0.0)).xyz * 0.9);
-		float steep = 1.0 - normalize(wnorm).y;
+		float steep = 1.0 - gn.y;
 		float warp = vnoise(w * 0.11) * 9.0;
 		float rip = sin((w.x * 0.82 + w.y * 0.57) * 1.7 + warp);
 		float rip2 = sin((w.x * -0.4 + w.y * 0.9) * 0.9 + warp * 0.6);
@@ -265,8 +291,14 @@ void fragment() {
 		vec3 d = dtl(layer, w, tile);
 		c *= mix(vec3(1.0), d, k * detail_on);
 		// steep ground is bare rock, whatever grows on the flats (snow keeps its own)
-		float steep_r = 1.0 - normalize(wnorm).y;
+		float steep_r = 1.0 - gn.y;
+		// rock on a cliff is mapped from three sides (triplanar), so it stops smearing down the faces
 		vec3 rk = dtl(6, w, 7.0);
+		if (steep_r > 0.1) {
+			vec3 tw = pow(abs(gn), vec3(4.0));
+			tw /= tw.x + tw.y + tw.z;
+			rk = rk * tw.y + dtl(6, vec2(w.y, wy), 7.0) * tw.x + dtl(6, vec2(w.x, wy), 7.0) * tw.z;
+		}
 		// height blend (the Destiny / Unreal way): the weight is pushed by each layer's own relief, so rock shows first through
 		// the ground's low spots and soil lingers in the rock's cracks - a ragged, believable seam, not a straight fade
 		float h_rock = dot(rk, vec3(0.333));
