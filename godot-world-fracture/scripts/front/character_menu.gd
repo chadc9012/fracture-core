@@ -487,6 +487,21 @@ func _tile(s: String) -> Button:
 	b.add_theme_stylebox_override("pressed", sb)
 	b.text = "%s\n%s\n%s" % [String(Gear.SLOT_NAME[s]).to_upper(), String(it.get("name", "—")), ("✦ %d" % int(it.power)) if not it.is_empty() else ""]
 	_with_icon(b, sb, it, 34)
+	# Destiny's ammo along the tile's foot: white for the primary, green for the special, purple for the heavy
+	if Gear.AMMO.has(s):
+		var bar := ColorRect.new()
+		bar.color = Weapons.AMMO_COLOR[Gear.AMMO[s]]
+		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bar.anchor_left = 0.0
+		bar.anchor_right = 1.0
+		bar.anchor_top = 1.0
+		bar.anchor_bottom = 1.0
+		bar.offset_left = 8.0
+		bar.offset_right = -4.0
+		bar.offset_top = -6.0
+		bar.offset_bottom = -3.0
+		bar.name = "AmmoBar"
+		b.add_child(bar)
 	b.pressed.connect(func() -> void:
 		slot = s
 		picking = true

@@ -45,6 +45,34 @@ const ORDER := ["AUTO", "SNIPER", "FUSION", "SMG", "SHOTGUN", "SIDEARM", "LMG", 
 ## every frame a gear item can fire as (ORDER is the bare kit a view starts with)
 const ALL := ["AUTO", "SNIPER", "FUSION", "SMG", "SHOTGUN", "SIDEARM", "LMG", "HEAVY", "PISTOL", "MARKSMAN", "ROCKET", "GL", "BOW"]
 
+## Destiny's three ammo types (owner, Dec 3: "gun load out should be like destiny"), by frame: PRIMARY (white) never
+## runs dry, SPECIAL (green) and HEAVY (purple) come from the bricks foes drop (gunplay.gd). The gear's slots follow the
+## same split (gear_store.gd SLOT_FRAMES: primary / special / heavy).
+const AMMO_OF := { "AUTO": "primary", "SMG": "primary", "SIDEARM": "primary", "PISTOL": "primary", "MARKSMAN": "primary",
+	"BOW": "primary", "SHOTGUN": "special", "SNIPER": "special", "FUSION": "special", "GL": "special", "LMG": "heavy",
+	"HEAVY": "heavy", "ROCKET": "heavy" }
+const AMMO_COLOR := { "primary": Color(0.93, 0.93, 0.9), "special": Color(0.35, 0.95, 0.45), "heavy": Color(0.72, 0.42, 1.0) }
+
+static func ammo_of(frame: String) -> String:
+	return String(AMMO_OF.get(frame, "primary"))
+
+## the reserve a gun goes out with (and is topped back to at a chapter's start): a primary's full bag; a special gun
+## two magazines, a heavy one magazine (a rocket launcher two rockets) — the rest comes from bricks
+static func start_reserve(frame: String) -> int:
+	var f: Dictionary = FRAMES[known(frame)]
+	match ammo_of(frame):
+		"special":
+			return mini(int(f.mag) * 2, int(f.reserve))
+		"heavy":
+			return mini(maxi(int(f.mag), 2), int(f.reserve))
+	return int(f.reserve)
+
+## what one brick of a gun's ammo puts back: a special gun one magazine (at least three rounds), a heavy one a
+## magazine (at least two rockets)
+static func brick_rounds(frame: String) -> int:
+	var f: Dictionary = FRAMES[known(frame)]
+	return maxi(int(f.mag), 3 if ammo_of(frame) == "special" else 2)
+
 ## rays per bolt: a shotgun's pellets, one for everything else
 static func pellets(frame: String) -> int:
 	return int(FRAMES[frame].get("pellets", 1))
@@ -225,10 +253,13 @@ class Gun:
 	var hits := 0                # every hit (overcharge)
 	## the item's own model (models/weapons/<file>, gear_store.gd model_for); "" = the frame's
 	var model := ""
+	## its ammo type: primary / special / heavy (AMMO_OF)
+	var ammo := "primary"
 	func _init(f: String) -> void:
 		frame = f
 		mag = int(FRAMES[f].mag)
 		reserve = int(FRAMES[f].reserve)
+		ammo = String(AMMO_OF.get(f, "primary"))
 	func has_perk(k: String) -> bool:
 		return perks.has(k)
 	## draw the gun (a swap): it fires after its handling time

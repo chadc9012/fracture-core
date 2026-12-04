@@ -1180,7 +1180,7 @@ func _raid_cleared() -> void:
 	var extra := ""
 	if rw.item != "":
 		var gear := Gear.load_save()
-		gear.items.append({ "id": "drop-%d" % int(gear.next_id), "name": String(rw.item), "slot": "primary", "element": "Null", "frame": "SNIPER", "cls": "", "rarity": "Exotic", "power": int(Gear.operator_power(gear, int(p.level))) + 30, "level": 1, "source": "Raid 01 · The Hollow Star" })
+		gear.items.append({ "id": "drop-%d" % int(gear.next_id), "name": String(rw.item), "slot": Gear.slot_for_frame("SNIPER"), "element": "Null", "frame": "SNIPER", "cls": "", "rarity": "Exotic", "power": int(Gear.operator_power(gear, int(p.level))) + 30, "level": 1, "source": "Raid 01 · The Hollow Star" })
 		gear.next_id = int(gear.next_id) + 1
 		Gear.save(gear)
 		extra = "\nRELIC  %s\nTITLE  %s" % [rw.item, rw.title]

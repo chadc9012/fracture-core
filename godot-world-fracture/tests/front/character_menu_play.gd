@@ -378,24 +378,18 @@ func _ready() -> void:
 	if glasses != "":
 		check("and the glasses (%s)" % op.rig.look.get("accessory", ""), String(op.rig.look.get("accessory", "")) == glasses)
 	check("the body is still the player's (in the group, camera kept)", op.is_in_group("operator_body") and op.cam == cam)
-	# GTA's weapon wheel: hold SWAP, the world slows, aim at a weapon, let go to draw it
-	var start: int = int(gp.current)
+	# Destiny's SWAP (owner, Dec 3: "gun load out should be like destiny"): held, it draws the heavy (no wheel over three
+	# guns); a quick tap still steps to the next weapon
 	controls._swap_down("touch")
 	controls._swap_at -= 1000
 	controls._process(0.016)
-	check("held SWAP opens the weapon wheel over %d guns" % gp.guns.size(), controls._wheel != null and controls._wheel.visible)
-	check("the world slows while it's up", Engine.time_scale < 0.5)
-	var want: int = (start + 1) % int(gp.guns.size())
-	var n_g: int = gp.guns.size()
-	var a: float = want * TAU / n_g
-	controls._wheel.aim(Vector2(sin(a), -cos(a)) * 120.0)
-	if OS.has_environment("OUT"):
-		for i in 3:
-			await get_tree().process_frame
-		get_viewport().get_texture().get_image().save_png("%s_wheel.png" % OS.get_environment("OUT"))
+	var heavy_i := -1
+	for i in gp.guns.size():
+		if gp.guns[i].ammo == "heavy":
+			heavy_i = i
+	check("held SWAP draws the heavy (%s, no wheel)" % gp.gun().frame, heavy_i >= 0 and int(gp.current) == heavy_i and (controls._wheel == null or not controls._wheel.visible))
 	controls._swap_up("touch")
-	check("let go: the picked gun is drawn (%d → %d)" % [start, gp.current], int(gp.current) == want)
-	check("and time runs again", is_equal_approx(Engine.time_scale, 1.0))
+	check("and time runs on", is_equal_approx(Engine.time_scale, 1.0))
 	controls._swap_down("touch")
 	controls._swap_up("touch")
 	check("a quick tap still steps to the next weapon", controls.take_next())

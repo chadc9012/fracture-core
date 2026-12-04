@@ -1,7 +1,9 @@
 extends Control
 ## The game screen from the owner's boards (Nov 22, docs/reference/nfs-night/skydeck-board-1/2.png): one frame every
 ## view gets through touch_controls.gd —
-##   top left    the weapon card: a slanted dark plate, the gun's name, the magazine big and the reserve small
+##   top left    the weapon card, Destiny's three (Dec 3): the gun in hand on the plate (its ammo colour down the edge,
+##               PRIMARY / SPECIAL / HEAVY, the name, the magazine big and the reserve small) and the other two under
+##               it as chips with their ammo colour and rounds — a tap on a chip draws that gun
 ##   top centre  the compass strip (W · NW · ◆ · N · NE …, turning with the camera) and the place line under it,
 ##               then the quest panel (gold diamond, title, checkbox lines)
 ##   top right   the operator plate: the chevron emblem, "Operator Lv. N", the green hull bar and the blue shield bar
@@ -17,6 +19,7 @@ extends Control
 ## GEAR / II and its labels round the same column (left_column()).
 
 const Progression := preload("res://scripts/progress/progression.gd")
+const WeaponWheel := preload("res://scripts/front/weapon_wheel.gd")
 
 const GOLD := Color(1.0, 0.78, 0.32)
 const PLATE := Color(0.03, 0.025, 0.06, 0.72)
@@ -56,12 +59,32 @@ func narrow() -> bool:
 ## GEAR · II stay top right (there is room) and the grenade line sits under the card. touch_controls.gd reads it.
 static func left_column(is_narrow: bool) -> Dictionary:
 	if is_narrow:
-		return { "plate": Rect2(12, 92, 200, 56), "buttons": Vector2(220, 98), "grenade": 154.0, "quest": 180.0 }
-	return { "buttons": Vector2(-458, 82), "grenade": 100.0, "quest": -1.0 }
+		return { "plate": Rect2(12, 92 + CHIPS_H, 200, 56), "buttons": Vector2(220, 98 + CHIPS_H), "grenade": 154.0 + CHIPS_H, "quest": 180.0 + CHIPS_H }
+	return { "buttons": Vector2(-458, 82), "grenade": 100.0 + CHIPS_H, "quest": -1.0 }
 
 ## the HUD rule for a view's own line at the top left (a scenario's line, the boss bar, a race's box): this y and down
 static func view_line_y(width: float) -> float:
-	return 178.0 if width > 0.0 and width < NARROW else 118.0
+	return (178.0 if width > 0.0 and width < NARROW else 118.0) + CHIPS_H
+
+## the chips row under the weapon card (the two guns not in hand) and its height in the left column
+const CHIPS_H := 30.0
+const CHIPS_Y := 90.0
+static func chip_rects(is_narrow: bool) -> Array:
+	var cw := 200.0 if is_narrow else 230.0
+	var w := (cw - 18.0) * 0.5
+	return [Rect2(16, CHIPS_Y, w, 24), Rect2(16 + w + 6.0, CHIPS_Y, w, 24)]
+
+## the carried guns (gunplay.gd hud_weapons), re-read each frame from the operator's gunplay
+var weapons: Array = []
+const AMMO_COLOR := { "primary": Color(0.93, 0.93, 0.9), "special": Color(0.35, 0.95, 0.45), "heavy": Color(0.72, 0.42, 1.0) }
+const AMMO_LABEL := { "primary": "PRIMARY", "special": "SPECIAL", "heavy": "HEAVY" }
+## a gun's kind on a chip, short enough to leave room for its rounds
+const SHORT := { "Assault Rifle": "Rifle", "Sniper Rifle": "Sniper", "Fusion Rifle": "Fusion", "Submachine Gun": "SMG",
+	"Light Machine Gun": "LMG", "Hand Cannon": "Hand Cannon", "Heavy Cannon": "Cannon", "Marksman Rifle": "Marksman",
+	"Rocket Launcher": "Rockets", "Grenade Launcher": "Grenades", "Combat Bow": "Bow" }
+## the guns not in hand, in slot order (what the chips show)
+func others() -> Array:
+	return weapons.filter(func(w: Dictionary) -> bool: return not bool(w.current))
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -100,6 +123,10 @@ func _process(dt: float) -> void:
 	if _profile_t <= 0.0:
 		_profile_t = 2.0
 		_read_profile()
+	weapons = []
+	var gp := WeaponWheel.find_gunplay(get_tree()) if is_inside_tree() else null
+	if gp and gp.has_method("hud_weapons") and (gp.get("guns") as Array).size() <= 3 and not bool(gp.get("holstered")):
+		weapons = gp.hud_weapons()
 	queue_redraw()
 
 func _clear_top() -> float:
@@ -198,18 +225,50 @@ func _weapon_card() -> void:
 		return
 	var cw := 200.0 if narrow() else 230.0
 	_slant(12, 12, cw, 74, PLATE, EDGE)   # ends before x 250, where views put their LEAVE button (HUD rule)
-	draw_line(Vector2(30, 12), Vector2(cw, 12), GOLD, 2.0)
-	_text(name.to_upper(), Vector2(30, 34), 14, Color(0.85, 0.88, 0.95))
+	var held: Dictionary = {}
+	for w in weapons:
+		# only while the card shows that gun (a view writing a car's name and speed there keeps its plain card)
+		if bool(w.current) and String(w.name).to_upper() == name.to_upper():
+			held = w
+	if held.is_empty():
+		draw_line(Vector2(30, 12), Vector2(cw, 12), GOLD, 2.0)
+		_text(name.to_upper(), Vector2(30, 34), 14, Color(0.85, 0.88, 0.95))
+	else:
+		# Destiny's line: the ammo type in its colour over the name, a bar of that colour along the top
+		var ac: Color = AMMO_COLOR[String(held.ammo)]
+		draw_line(Vector2(30, 12), Vector2(cw, 12), ac, 3.0)
+		_text(AMMO_LABEL[String(held.ammo)], Vector2(30, 27), 10, ac)
+		var nm := name.to_upper()
+		_text(nm if nm.length() <= 22 else nm.left(21) + "…", Vector2(30, 41), 13, Color(0.9, 0.92, 0.97))
+		_chips()
 	# "30 / 270" → the board's big magazine and small reserve
 	var parts := am.split("/")
 	if parts.size() == 2:
 		var mag := parts[0].strip_edges()
-		_text(mag, Vector2(30, 74), 34, Color.WHITE)
-		var mw := _font.get_string_size(mag, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x
+		var big := 30 if not held.is_empty() else 34
+		_text(mag, Vector2(30, 78) if not held.is_empty() else Vector2(30, 74), big, Color.WHITE)
+		var mw := _font.get_string_size(mag, HORIZONTAL_ALIGNMENT_LEFT, -1, big).x
 		draw_line(Vector2(38 + mw, 50), Vector2(32 + mw, 76), Color(1, 1, 1, 0.6), 2.0)
 		_text(parts[1].strip_edges(), Vector2(44 + mw, 74), 18, Color(0.8, 0.82, 0.9))
 	else:
 		_text(am, Vector2(30, 72), 26 if am.length() < 10 else 18, Color.WHITE)
+
+## the two guns not in hand under the card: a dark chip each, its ammo colour as a block at the left, the gun's kind and
+## its rounds (magazine + reserve); an empty one dimmed
+func _chips() -> void:
+	var rs := chip_rects(narrow())
+	var o := others()
+	for k in mini(o.size(), 2):
+		var w: Dictionary = o[k]
+		var r: Rect2 = rs[k]
+		var ac: Color = AMMO_COLOR[String(w.ammo)]
+		var dim := 0.45 if bool(w.empty) else 1.0
+		draw_rect(r, Color(PLATE.r, PLATE.g, PLATE.b, 0.66))
+		draw_rect(Rect2(r.position, Vector2(5, r.size.y)), Color(ac.r, ac.g, ac.b, dim))
+		draw_rect(r, Color(ac.r, ac.g, ac.b, 0.35 * dim), false, 1.0)
+		var kind := String(SHORT.get(String(w.category), String(w.category).get_slice(" ", 0))).to_upper()
+		_text(kind, r.position + Vector2(10, 16), 10, Color(0.85, 0.88, 0.95, dim))
+		_text(str(int(w.mag) + int(w.reserve)), Vector2(r.position.x, r.position.y + 17), 13, Color(ac.r, ac.g, ac.b, dim), HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - 6.0)
 
 func _compass(cx: float) -> void:
 	_cam_t -= get_process_delta_time()

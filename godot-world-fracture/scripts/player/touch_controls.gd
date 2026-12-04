@@ -519,12 +519,14 @@ func _lay_toast() -> void:
 		_toast.offset_right = -200                 # … and of the GPS dial
 
 var character_button: Button
-## SWAP held past WHEEL_HOLD_MS opens GTA's weapon wheel (front/weapon_wheel.gd); let go to draw the one picked. A quick
-## tap steps to the next weapon, as before. "touch" / "key" (Q) / "pad" (Y).
+## SWAP, Destiny's way (owner, Dec 3: "gun load out should be like destiny"): a tap goes primary ↔ special, held past
+## WHEEL_HOLD_MS it draws the heavy. Only a kit of more than three guns (a test's bare frames) still opens GTA's weapon
+## wheel (front/weapon_wheel.gd) on the hold. "touch" / "key" (Q) / "pad" (Y).
 const WHEEL_HOLD_MS := 280
 var _wheel: Control
 var _swap_from := ""
 var _swap_at := 0
+var _swap_held := false
 var _y_was := false
 func _swap_down(src: String) -> void:
 	if _swap_from == "":
@@ -539,6 +541,9 @@ func _swap_up(src: String) -> void:
 	if src != _swap_from:
 		return
 	_swap_from = ""
+	if _swap_held:
+		_swap_held = false     # the hold drew the heavy: the release does nothing more
+		return
 	if _wheel and _wheel.visible:
 		_wheel.close_wheel(true)
 	else:
@@ -650,7 +655,10 @@ func _hud() -> void:
 	swap_tap.mouse_filter = Control.MOUSE_FILTER_STOP
 	swap_tap.gui_input.connect(func(e: InputEvent) -> void:
 		if (e is InputEventScreenTouch and (e as InputEventScreenTouch).pressed) or (e is InputEventMouseButton and (e as InputEventMouseButton).pressed):
-			_next = true
+			# a chip under the card (board_hud.gd, Destiny's other two guns) draws that gun; the card itself swaps
+			var at: Vector2 = swap_tap.position + (e as InputEventMouseButton).position if e is InputEventMouseButton else swap_tap.position + (e as InputEventScreenTouch).position
+			if not _tap_chip(at):
+				_next = true
 			swap_tap.accept_event())
 	add_child(swap_tap)
 	ammo = Label.new()
@@ -1008,6 +1016,20 @@ func show_grenade(h: Dictionary) -> void:
 	if _grenade_button:
 		_grenade_button.text = "%s %d" % [str(h.name).split(" ")[0].to_upper(), int(h.charges)]
 
+## a tap at `at` (the HUD's space) on one of the weapon card's chips: that gun drawn
+func _tap_chip(at: Vector2) -> bool:
+	if hud == null or hud.weapons.is_empty():
+		return false
+	var rs := BoardHud.chip_rects(get_viewport_rect().size.x < BoardHud.NARROW)
+	var o: Array = hud.others()
+	for k in mini(o.size(), 2):
+		if (rs[k] as Rect2).grow(4.0).has_point(at):
+			var g := WeaponWheel.find_gunplay(get_tree())
+			if g:
+				g.select_weapon(int(o[k].i))
+				return true
+	return false
+
 func take_next() -> bool:
 	var n := _next
 	_next = false
@@ -1120,9 +1142,13 @@ func _horn() -> void:
 
 func _process(_dt: float) -> void:
 	_horn()
-	if _swap_from != "" and (_wheel == null or not _wheel.visible) and Time.get_ticks_msec() - _swap_at > WHEEL_HOLD_MS:
+	if _swap_from != "" and not _swap_held and (_wheel == null or not _wheel.visible) and Time.get_ticks_msec() - _swap_at > WHEEL_HOLD_MS:
 		var g := WeaponWheel.find_gunplay(get_tree())
-		if g:
+		if g and (g.get("guns") as Array).size() <= 3 and g.has_method("draw_heavy"):
+			# Destiny: SWAP held draws the heavy weapon (a tap goes primary ↔ special)
+			_swap_held = true
+			g.draw_heavy()
+		elif g:
 			if _wheel == null:
 				_wheel = WeaponWheel.new()
 				add_child(_wheel)

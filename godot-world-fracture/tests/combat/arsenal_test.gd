@@ -210,8 +210,8 @@ func _street() -> void:
 			await process_frame
 		froze = froze or t.stun > 0.5
 	ok(t.hp < t.max_hp and froze, "the bow's CRYO arrows land and five hits freeze the target (hp %.0f)" % t.hp)
-	# the rocket: a round flies and its blast takes the target down
-	gp.next_weapon()
+	# the rocket: SWAP held draws the heavy (Destiny); a round flies and its blast takes the target down
+	gp.draw_heavy()
 	for i in 25:
 		gp.step(1.0 / 30.0, cam, false, false, 0.0)
 		await process_frame

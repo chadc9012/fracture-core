@@ -22,6 +22,18 @@ func _ready() -> void:
 	host.add_child(c)
 	await get_tree().process_frame
 	c.set_armed(true)
+	# a stand-in for the operator's gunplay: Destiny's three on the weapon card (board_hud.gd reads hud_weapons)
+	var fake := GDScript.new()
+	fake.source_code = "extends Node\nvar player: Node\nvar guns := [1, 2, 3]\nvar holstered := false\nfunc hud_weapons() -> Array:\n\treturn [{\"i\": 0, \"name\": \"Spearhead Mk-IV\", \"ammo\": \"primary\", \"mag\": 32, \"reserve\": 192, \"current\": true, \"empty\": false, \"category\": \"Assault Rifle\"}, {\"i\": 1, \"name\": \"Long Shot\", \"ammo\": \"special\", \"mag\": 5, \"reserve\": 5, \"current\": false, \"empty\": false, \"category\": \"Sniper Rifle\"}, {\"i\": 2, \"name\": \"Hammer\", \"ammo\": \"heavy\", \"mag\": 0, \"reserve\": 0, \"current\": false, \"empty\": true, \"category\": \"Light Machine Gun\"}]\n"
+	fake.reload()
+	var gp := Node.new()
+	gp.set_script(fake)
+	var body := Node.new()
+	body.add_to_group("operator_body")
+	add_child(body)
+	gp.set("player", body)
+	gp.add_to_group("gunplay")
+	add_child(gp)
 	c.weapon_name.text = "Spearhead Mk-IV"
 	c.ammo.text = "32 / 192"
 	c.show_hull(0.8, 0.0, 0.0, 0.6, 172.0, 60.0)

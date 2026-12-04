@@ -11,7 +11,36 @@ const PATH := "user://inventory.json"
 const DATA := "res://data/gear.json"
 const WEAPON_SLOTS := ["primary", "secondary", "heavy", "melee"]
 const ARMOR_SLOTS := ["helmet", "chest", "gauntlets", "legs", "classItem"]
-const SLOT_NAME := { "primary": "Primary", "secondary": "Secondary", "heavy": "Heavy", "melee": "Melee", "helmet": "Helmet", "chest": "Chest", "gauntlets": "Gauntlets", "legs": "Legs", "classItem": "Class Item" }
+const SLOT_NAME := { "primary": "Primary", "secondary": "Special", "heavy": "Heavy", "melee": "Melee", "helmet": "Helmet", "chest": "Chest", "gauntlets": "Gauntlets", "legs": "Legs", "classItem": "Class Item" }
+## Destiny's three guns (owner, Dec 3: "gun load out should be like destiny"): the PRIMARY slot fires everyday ammo
+## (auto rifles, SMGs, hand cannons, pistols, marksman rifles, bows), the SPECIAL slot (saved as "secondary") the
+## green-ammo guns (shotguns, snipers, fusion rifles, grenade launchers), the HEAVY slot the purple-ammo ones (machine
+## guns, heavy cannons, rockets). An item's slot follows its frame: the catalogue and old saves are sorted on load.
+const SLOT_FRAMES := {
+	"primary": ["AUTO", "SMG", "SIDEARM", "PISTOL", "MARKSMAN", "BOW"],
+	"secondary": ["SHOTGUN", "SNIPER", "FUSION", "GL"],
+	"heavy": ["LMG", "HEAVY", "ROCKET"],
+}
+## the ammo each slot fires, and its colour on the HUD and the bricks (white / green / purple)
+const AMMO := { "primary": "primary", "secondary": "special", "heavy": "heavy" }
+
+## the gun slot a frame belongs in ("" for a frame no slot takes)
+static func slot_for_frame(frame: String) -> String:
+	for slot in SLOT_FRAMES:
+		if frame in (SLOT_FRAMES[slot] as Array):
+			return slot
+	return ""
+
+## a gun item put in its frame's slot (melee and armour untouched); the starter's Scrap-Slugger is a slug shotgun
+static func reslot(it: Dictionary) -> void:
+	if str(it.get("id", "")) == "scrap-slugger" and str(it.get("frame", "")) == "SIDEARM":
+		it.frame = "SHOTGUN"
+		it.cls = "shotgun"
+	if str(it.get("slot", "")) in ["primary", "secondary", "heavy"]:
+		var want := slot_for_frame(str(it.get("frame", "")))
+		if want != "":
+			it.slot = want
+
 const DAMAGE_CAP := 1.7
 const LEVEL_POWER := 2.0
 
@@ -23,6 +52,10 @@ static func data() -> Dictionary:
 			var d: Variant = JSON.parse_string(f.get_as_text())
 			if d is Dictionary:
 				_data = d
+				for k in ["starter", "weapons"]:
+					for it in _data.get(k, []):
+						if it is Dictionary:
+							reslot(it)
 	return _data
 
 ## a fresh save: the starting loadout worn
@@ -72,6 +105,10 @@ static func clean(d: Dictionary) -> Dictionary:
 		if g is String:
 			out.gone.append(g)
 	out.gone = out.gone.slice(maxi(0, out.gone.size() - GONE_CAP))
+	for k in ["vault", "postmaster", "engrams", "items"]:
+		for it in d.get(k, []):
+			if it is Dictionary:
+				reslot(it)
 	for k in ["vault", "postmaster", "engrams"]:
 		for it in d.get(k, []):
 			if it is Dictionary and it.has("id") and (it.get("slot", "") in WEAPON_SLOTS or it.get("slot", "") in ARMOR_SLOTS):
@@ -100,6 +137,24 @@ static func clean(d: Dictionary) -> Dictionary:
 		var it := item(out, id)
 		if not it.is_empty() and it.slot == slot:
 			out.equipped[slot] = id
+	# a gun that moved slot (the Destiny sort) goes on in its new slot when that is free; an empty gun slot takes the
+	# strongest piece in the bag for it, so the three are always carried when the bag has them
+	for slot in d.get("equipped", {}):
+		var it2 := item(out, str(d.equipped[slot]))
+		if not it2.is_empty() and str(it2.slot) in SLOT_FRAMES and not out.equipped.has(it2.slot):
+			out.equipped[it2.slot] = it2.id
+	# a save from before the heavy slot was carried gets the starter heavy (the Field LMG), as a new operator does:
+	# SWAP held always has something to draw
+	if not (d.get("equipped", {}) as Dictionary).is_empty() and in_slot(out, "heavy").is_empty():
+		for g in data().get("starter", []):
+			if g is Dictionary and str(g.get("slot", "")) == "heavy" and item(out, str(g.id)).is_empty():
+				out.items.append((g as Dictionary).duplicate())
+	if not (d.get("equipped", {}) as Dictionary).is_empty():
+		for slot in SLOT_FRAMES:
+			if not out.equipped.has(slot):
+				var best := in_slot(out, slot)
+				if not best.is_empty():
+					out.equipped[slot] = best[0].id
 	for slot in d.get("transmog", {}):
 		if slot in ARMOR_SLOTS and not armor_set(str(d.transmog[slot])).is_empty():
 			out.transmog[slot] = str(d.transmog[slot])

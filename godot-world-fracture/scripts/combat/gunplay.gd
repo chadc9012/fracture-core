@@ -149,6 +149,9 @@ var _mags := 0
 ## made troopers tougher; a flat half-mag ran the rifle dry by the second lockdown wave)
 func scavenge(t: Target = null) -> void:
 	for g in guns:
+		# special and heavy ammo comes from bricks (drop_bricks), as in Destiny; a kill feeds the primaries
+		if g.ammo != "primary":
+			continue
 		var f: Dictionary = Weapons.FRAMES.get(g.frame, {})
 		var mag := int(f.get("mag", 10))
 		var back := maxi(1, mag / 2)
@@ -158,12 +161,109 @@ func scavenge(t: Target = null) -> void:
 			back = clampi(int(ceil(needed * 2.0)), maxi(1, mag / 2), mag * 2)
 		g.reserve = mini(int(g.reserve) + back, int(f.get("reserve", 0)))
 
+# ------------------------------------------------------------------------------------------- ammo bricks (Destiny)
+## a downed foe may leave a brick of SPECIAL (green) or HEAVY (purple) ammo on the ground: a trooper now and then, a
+## tougher one more often, a boss always both. Walk over it to take it; it fades after BRICK_LIFE seconds.
+const BRICK_LIFE := 25.0
+const BRICK_REACH := 1.9
+const BRICK_SPECIAL := 0.16
+const BRICK_HEAVY := 0.05
+var bricks: Array = []        # [{node, kind, t}]
+## set by a test: every roll comes up (1.0) or never (0.0); -1 rolls the dice
+var brick_roll := -1.0
+signal ammo_picked(kind: String)
+
+func drop_bricks(t: Target, at: Vector3) -> void:
+	if t == null:
+		return
+	# how tough it was: a trooper ~70 hull, an elite 150+, a boss 500+
+	var tough := clampf((t.max_hp + t.shield_max) / 70.0, 1.0, 12.0)
+	var r1 := brick_roll if brick_roll >= 0.0 else _rng.randf()
+	var r2 := brick_roll if brick_roll >= 0.0 else _rng.randf()
+	if r1 < BRICK_SPECIAL * tough or (brick_roll < 0.0 and tough >= 7.0):
+		_spawn_brick("special", at + Vector3(0.4, 0, 0))
+	if r2 < BRICK_HEAVY * tough or (brick_roll < 0.0 and tough >= 7.0):
+		_spawn_brick("heavy", at + Vector3(-0.4, 0, 0.3))
+
+func _spawn_brick(kind: String, at: Vector3) -> void:
+	var c: Color = Weapons.AMMO_COLOR[kind]
+	var n := Node3D.new()
+	n.name = "AmmoBrick"
+	n.top_level = true
+	add_child(n)
+	var y := at.y
+	if player and player.get("ground_at") is Callable:
+		y = float(player.ground_at.call(at.x, at.z))
+	n.global_position = Vector3(at.x, y, at.z)
+	var box := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = Vector3(0.34, 0.18, 0.22)
+	box.mesh = bm
+	var m := StandardMaterial3D.new()
+	m.albedo_color = c.darkened(0.35)
+	m.metallic = 0.5
+	m.roughness = 0.35
+	m.emission_enabled = true
+	m.emission = c
+	m.emission_energy_multiplier = 2.2
+	box.material_override = m
+	box.position.y = 0.35
+	box.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	n.add_child(box)
+	var l := OmniLight3D.new()
+	l.light_color = c
+	l.light_energy = 1.4
+	l.omni_range = 2.4
+	l.position.y = 0.45
+	n.add_child(l)
+	bricks.append({ "node": n, "box": box, "kind": kind, "t": 0.0 })
+
+func _step_bricks(dt: float) -> void:
+	if bricks.is_empty():
+		return
+	var at: Vector3 = (player as Node3D).global_position if player and player is Node3D and (player as Node3D).is_inside_tree() else Vector3.INF
+	var keep: Array = []
+	for b in bricks:
+		var n: Node3D = b.node
+		if not is_instance_valid(n):
+			continue
+		b.t = float(b.t) + dt
+		var box: Node3D = b.box
+		box.rotation.y += dt * 1.6
+		box.position.y = 0.35 + sin(float(b.t) * 3.0) * 0.06
+		var near := at != Vector3.INF and Vector2(at.x - n.global_position.x, at.z - n.global_position.z).length() < BRICK_REACH and absf(at.y - n.global_position.y) < 2.5
+		if near and take_brick(String(b.kind)):
+			n.queue_free()
+			continue
+		if float(b.t) > BRICK_LIFE:
+			n.queue_free()
+			continue
+		keep.append(b)
+	bricks = keep
+
+## a brick's rounds into the carried guns of its kind (to each frame's full reserve); false when none of them has room,
+## so the brick stays on the ground for later
+func take_brick(kind: String) -> bool:
+	var took := false
+	for g in guns:
+		if g.ammo != kind:
+			continue
+		var cap := int(Weapons.FRAMES[g.frame].reserve)
+		if g.reserve < cap:
+			g.reserve = mini(cap, g.reserve + Weapons.brick_rounds(g.frame))
+			took = true
+	if took:
+		Sound.sfx("pickup", -6.0)
+		ammo_picked.emit(kind)
+	return took
+
 ## a full restock (a chapter's start, standing back up after going down — Destiny refills there too): every carried
 ## gun's reserve to its frame's full load and a fresh magazine
 func resupply() -> void:
 	for g in guns:
 		var f: Dictionary = Weapons.FRAMES.get(g.frame, {})
-		g.reserve = int(f.get("reserve", g.reserve))
+		# special and heavy back up to what they go out with, never down from more
+		g.reserve = maxi(int(g.reserve), Weapons.start_reserve(g.frame)) if g.ammo != "primary" else int(f.get("reserve", g.reserve))
 		if not f.has("draw"):
 			g.mag = int(f.get("mag", g.mag))
 		g.cancel_reload()
@@ -650,6 +750,7 @@ func set_loadout(list: Array) -> void:
 		g.damage_bonus = float(md.get("damage", 1.0))
 		g.handling_bonus = float(md.get("handling", 0.0)) + float(feats.get("handling", 0.0))
 		g.mag = g.mag_max()
+		g.reserve = Weapons.start_reserve(f)
 		g.model = String(w.get("model", ""))
 		guns.append(g)
 	# the worn melee weapon rides the back (gear_store.gd model_for); the save is read here so every view gets it
@@ -669,19 +770,66 @@ func select_weapon(i: int) -> void:
 	if player and player.rig and player.rig.action and player.rig.action.current() == "reload":
 		player.rig.action.stop()
 	gun().cancel_reload()
+	if gun().ammo != "heavy":
+		_last_light = current
 	current = i
 	gun().draw()
 	_show_current()
 	_card()
 
+## SWAP tapped. Destiny's three (a gear loadout, at most three guns): back and forth between the primary and the special
+## — from the heavy, back to the one held before it; with no second gun it goes to the heavy. A bigger kit (a test's
+## bare frames) steps through in order.
 func next_weapon() -> void:
-	if player and player.rig and player.rig.action and player.rig.action.current() == "reload":
-		player.rig.action.stop()
-	gun().cancel_reload()
-	current = (current + 1) % guns.size()
-	gun().draw()
-	_show_current()
-	_card()
+	if guns.size() <= 1:
+		return
+	if guns.size() > 3:
+		select_weapon((current + 1) % guns.size())
+		return
+	var here: String = gun().ammo
+	var pick := -1
+	if here == "heavy":
+		pick = _last_light if _last_light >= 0 and _last_light < guns.size() and _last_light != current else -1
+		if pick < 0:
+			pick = _first_of(["primary", "special"])
+	else:
+		# the other of the two light guns (two primaries swap with each other too, as in Destiny)
+		pick = _first_of(["special" if here == "primary" else "primary", here])
+		if pick < 0:
+			pick = _first_of(["heavy"])
+	if pick >= 0:
+		select_weapon(pick)
+
+## SWAP held: the heavy weapon out (Destiny); held again on it, back to the gun before
+func draw_heavy() -> void:
+	var h := _first_of(["heavy"])
+	if h < 0:
+		return
+	if h == current:
+		next_weapon()
+	else:
+		select_weapon(h)
+
+## the last primary / special held: where SWAP goes back to from the heavy
+var _last_light := -1
+
+func _first_of(kinds: Array) -> int:
+	for k in kinds:
+		for i in guns.size():
+			if i != current and guns[i].ammo == k:
+				return i
+	return -1
+
+## the three for the HUD (board_hud.gd): [{name, ammo, mag, reserve, current, empty}] in slot order
+func hud_weapons() -> Array:
+	var out: Array = []
+	for k in ["primary", "special", "heavy"]:
+		for i in guns.size():
+			var g: Weapons.Gun = guns[i]
+			if g.ammo == k:
+				out.append({ "i": i, "name": g.display_name(), "ammo": k, "mag": g.mag, "reserve": g.reserve, "current": i == current,
+					"empty": g.mag + g.reserve <= 0, "category": String(g.def().get("category", g.frame)) })
+	return out
 
 ## where a round leaves from: the muzzle, or the eye when the muzzle is pushed into a wall (shouldered up against a
 ## building's corner every round went into the wall at 0 m while the target stood in plain view 10 m off — the Lockdown
@@ -784,6 +932,11 @@ func _step_ads(dt: float, cam: Camera3D) -> void:
 
 func step(dt: float, cam: Camera3D, trigger: bool, reload: bool, moving_speed: float) -> void:
 	warm += dt
+	# primary ammo never runs dry (Destiny): the bag holds at least a magazine behind the one loaded
+	for pg in guns:
+		if pg.ammo == "primary" and pg.reserve < pg.mag_max():
+			pg.reserve = pg.mag_max()
+	_step_bricks(dt)
 	_gun_kick = move_toward(_gun_kick, 0.0, dt * 9.0)
 	_step_ads(dt, cam)
 	if player and "armed_pose" in player:
@@ -1005,6 +1158,7 @@ func _down_target(t: Target, at: Vector3, head: bool) -> void:
 	kills += 1
 	Sound.sfx_at("down", at, player.position if player else at, -4.0)
 	scavenge(t)
+	drop_bricks(t, at)
 	if not guns.is_empty():
 		var g: Weapons.Gun = gun()
 		g.on_kill(head)
