@@ -166,6 +166,8 @@ const StreetLife = preload("res://scripts/racing/street_life.gd")
 const OnlineWorld = preload("res://scripts/net/online_world.gd")
 const Online = preload("res://scripts/net/online.gd")
 var life: Node
+var wanted_view: Node          # world/wanted_view.gd: the street's wanted level (the racing police's heat too)
+var range_spots: Array = []    # the practice dummies: shooting at them is no crime
 ## the other players in this city (online_world.gd), when online play is on
 var online: Node
 ## district streaming (district.gd): the authored slice is tile 0 and stays; the blocks either way along the avenue are
@@ -202,6 +204,7 @@ var _tile_k := 0
 const PARKED_BOX := AABB(Vector3(0, -1000, 0), Vector3(0.1, 0.1, 0.1))
 const DriveProfile = preload("res://scripts/driving/drive_profile.gd")
 const GarageState = preload("res://scripts/garage/garage_state.gd")
+const WantedView = preload("res://scripts/world/wanted_view.gd")
 const Facility := preload("res://scripts/garage/facility.gd")
 const CarDetail := preload("res://scripts/driving/car_detail.gd")
 const Burnt := preload("res://scripts/fx/burnt.gd")
@@ -488,6 +491,7 @@ func _spawn_player() -> void:
 	# two practice dummies by the garage, and the block's cyber troopers (enemies.gd) further down
 	for spot in [Vector3(half + 1.6, 0.18, 19.0), Vector3(half + 4.5, 0.18, -2.0)]:
 		gunplay.add_dummy(spot)
+		range_spots.append(spot)
 	enemies = Enemies.new()
 	world.add_child(enemies)
 	enemies.setup(operator, gunplay)
@@ -586,7 +590,9 @@ func _after_enemies() -> void:
 	civilians.benches = func() -> Array: return bench_spots.values()
 	civilians.crossings = func() -> Array: return signals.map(func(sg: Dictionary) -> float: return float(sg.z))
 	civilians.walk_signal = walk_left
-	civilians.called_police.connect(func(_at: Vector3) -> void:
+	civilians.called_police.connect(func(at: Vector3) -> void:
+		if wanted_view:
+			wanted_view.crime("reported", at)
 		if npcs:
 			var Mem := preload("res://scripts/npc/memory.gd")
 			Mem.add_notoriety(npcs.state, 2.0, npcs.now())
@@ -606,6 +612,10 @@ func _after_enemies() -> void:
 	life = StreetLife.new()
 	add_child(life)
 	life.setup(self)
+	# the wanted level (owner, Dec 3: a GTA wanted level): crimes raise it, officers come on foot, it is the racing heat
+	wanted_view = WantedView.new()
+	add_child(wanted_view)
+	wanted_view.setup(self)
 	# skate races on the sidewalks (skate_race.gd): the meet is a door spot, ENTER starts it
 	skate = SkateRace.new()
 	add_child(skate)
@@ -936,6 +946,10 @@ func _process(dt: float) -> void:
 			street_event("gunfire", operator.position)
 			if npcs:
 				npcs.gunfire(operator.position)
+			# shots in public with no hostiles about are a crime (world/wanted.gd); a firefight with troopers isn't
+			var at_range := range_spots.any(func(r: Vector3) -> bool: return r.distance_to(operator.position) < 25.0)
+			if wanted_view and enemies and not at_range and not enemies.hostile_near(operator.position, 45.0):
+				wanted_view.crime("gunfire", operator.position)
 	_infra_t += minf(dt, 0.05)
 	Infra.step(self, _infra_t)
 	if _honk_t > 0.0:
@@ -956,9 +970,13 @@ func _process(dt: float) -> void:
 		_drive(minf(dt, 0.05))
 		if life:
 			life.step(minf(dt, 0.05))
+		if wanted_view:
+			wanted_view.step(minf(dt, 0.05))
 		return
 	if life:
 		life.step(minf(dt, 0.05))
+	if wanted_view:
+		wanted_view.step(minf(dt, 0.05))
 	if npcs:
 		npcs.step(minf(dt, 0.05))
 		if npcs.busy:
@@ -1027,6 +1045,9 @@ func _process(dt: float) -> void:
 		if bool(near.get_meta("locked", false)):
 			# someone's car: the door will not open, the alarm goes off (owner, Nov 11)
 			CarDetail.alarm(near, operator.position)
+			# breaking into someone's car in front of people is a crime (world/wanted.gd): the alarm brings the stars
+			if wanted_view:
+				wanted_view.crime("steal_car", near.global_position)
 			controls.toast("Locked — this " + _car_name(near).to_lower() + " belongs to someone. Find an unlocked car, or take one of yours from the garage.")
 			return
 		enter_car(near)

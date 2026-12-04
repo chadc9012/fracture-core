@@ -55,7 +55,9 @@ const RIVAL_PERF := { "max_speed": 36.0, "acceleration": 11.0, "steering": 1.15,
 
 var slice: Control
 var career: RefCounted
-var heat := Career.Heat.new()
+var heat := Career.Heat.new()      # street_slice.gd swaps in the street's wanted level (world/wanted.gd, a Heat)
+## more eyes on you than the cruisers (world/wanted_view.gd: the officers on foot): (target) -> bool
+var extra_seen: Callable
 var markers: Array = []          # [{id, root, pos, mat, label}]
 ## what ENTER does here: an event id, "challenge", or ""
 var offer := ""
@@ -1105,10 +1107,12 @@ func _step_police(dt: float, car: RefCounted) -> void:
 		Sound.loop("siren", "siren", -6.0 - nearest / 22.0, 1.0)
 	else:
 		Sound.loop_stop("siren")
+	if not seen and extra_seen.is_valid() and bool(extra_seen.call(target)):
+		seen = true
 	var what := heat.step(dt, seen, pinned, _hiding(target))
 	match what:
 		"up":
-			slice.controls.toast("HEAT %d — more units joining" % heat.level)
+			slice.controls.toast("WANTED %s — more units joining" % (heat.stars_text() if heat.has_method("stars_text") else str(heat.level)))
 		"escaped":
 			var got: int = career.escaped(heat.last_level)
 			career.save()
@@ -1314,7 +1318,7 @@ func _update_hud(dt: float) -> void:
 	heat_row.visible = heat.active()
 	if heat.active():
 		var evading := heat.unseen > 0.0
-		_heat_label.text = ("EVADING %d%%" % int(heat.unseen / heat.cool_needed() * 100.0)) if evading else "HEAT"
+		_heat_label.text = ("EVADING %d%%" % int(heat.unseen / heat.cool_needed() * 100.0)) if evading else "WANTED"
 		for i in 5:
 			(_heat_cells[i] as ColorRect).color = (Color(1.0, 0.2, 0.2) if not evading else Color(1.0, 0.7, 0.2)) if i < heat.level else Color(1, 1, 1, 0.18)
 

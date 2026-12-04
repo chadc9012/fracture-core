@@ -46,6 +46,10 @@ const TYPES := {
 	# the raider war band's leader (Meshy, Nov 29): a shotgun at close range, braced, and he presses in; the Wastelands'
 	# kills chapters end on him (descent.gd `_captain`)
 	"captain": { "name": "Raider Captain", "frame": "goliath", "model": "raider-captain", "outfit": "npc-army", "plating": "", "optics": "", "hull": 300.0, "shield": 40.0, "range": 13.0, "speed": 0.8, "damage": 4.0, "cool": 1.5, "burst": 6, "spread": 0.12, "melee": false, "fly": 0.0, "weapon": "shotgun.glb", "scale": 1.0, "poise": 160.0, "evade": 0.15, "guard": "brace", "role": "assault", "aggro": 0.95 },
+	# the city's police, for the wanted level (world/wanted.gd, owner Dec 3: a GTA wanted level): the Meshy officer with a
+	# sidearm from two stars, SWAT in the soldier's armour with rifles from three (wanted_view.gd)
+	"police": { "name": "Nexus PD Officer", "frame": "cipher", "model": "police", "outfit": "npc-police", "plating": "", "optics": "", "hull": 60.0, "range": 18.0, "speed": 0.85, "damage": 5.0, "cool": 1.2, "burst": 2, "spread": 0.05, "melee": false, "fly": 0.0, "weapon": "pistol.glb", "scale": 1.0, "poise": 35.0, "evade": 0.2, "guard": "", "role": "assault", "aggro": 0.8 },
+	"swat": { "name": "Nexus PD SWAT", "frame": "cipher", "model": "army", "outfit": "npc-swat", "plating": "", "optics": "", "hull": 95.0, "shield": 20.0, "range": 22.0, "speed": 0.8, "damage": 7.0, "cool": 1.2, "burst": 3, "spread": 0.04, "melee": false, "fly": 0.0, "weapon": "rifle.glb", "scale": 1.0, "poise": 55.0, "evade": 0.25, "guard": "", "role": "flank", "aggro": 0.8 },
 	"elite": { "name": "Nexus Heavy", "frame": "goliath", "plating": "cobalt", "optics": "amber", "hull": 160.0, "range": 10.0, "speed": 0.55, "damage": 9.0, "cool": 1.8, "burst": 4, "spread": 0.07, "melee": false, "fly": 0.0, "weapon": "rifle-fusion.glb", "tint": 0.12, "scale": 1.0, "shield": 30.0, "poise": 110.0, "evade": 0.0, "guard": "brace", "role": "assault", "aggro": 0.8 },
 	"executor": { "name": "Nexus Executor", "frame": "nyx", "plating": "crimson", "optics": "red", "hull": 150.0, "range": 1.8, "speed": 1.0, "damage": 16.0, "cool": 1.1, "burst": 1, "spread": 0.0, "melee": true, "fly": 0.0, "weapon": "", "tint": 0.15, "scale": 1.0, "poise": 70.0, "evade": 0.25, "guard": "block", "combo": 3, "role": "assault", "aggro": 1.0 },
 	"marksman": { "name": "Nexus Sniper", "frame": "cipher", "plating": "ivory", "optics": "violet", "hull": 45.0, "range": 30.0, "speed": 0.6, "damage": 28.0, "cool": 3.2, "burst": 1, "spread": 0.012, "melee": false, "fly": 0.0, "weapon": "rifle-sniper.glb", "tint": 0.1, "scale": 1.0, "poise": 35.0, "evade": 0.5, "guard": "", "role": "cover", "aggro": 0.2 },
@@ -274,6 +278,25 @@ func spawn(type: String, at: Vector3, beat: Array = [], team := -1) -> Enemy:
 	gunplay.targets.append(e.target)
 	enemies.append(e)
 	return e
+
+## takes one off the street for good (the wanted level's officers once the stars are gone)
+func remove(e: Enemy) -> void:
+	if e == null or not enemies.has(e):
+		return
+	enemies.erase(e)
+	gunplay.targets.erase(e.target)
+	_last_hitter.erase(e)
+	if is_instance_valid(e.mover):
+		e.mover.queue_free()
+
+## a hostile that isn't the police, standing within `r` of `at` (the street's troopers: shooting at them isn't a crime)
+func hostile_near(at: Vector3, r: float) -> bool:
+	for e in enemies:
+		if e.team != 0 or String(e.type) in ["police", "swat"] or e.state == State.DOWN:
+			continue
+		if e.target.alive() and e.mover.position.distance_to(at) < r:
+			return true
+	return false
 
 func _box(e: Enemy) -> AABB:
 	var p: Vector3 = e.mover.position
@@ -1019,9 +1042,13 @@ func _shield_delay() -> float:
 func _on_target_killed(_t: Gunplay.Target) -> void:
 	pass
 
+## the operator hit one of them (world/wanted_view.gd: shooting at the police is a crime)
+signal enemy_hit(e: Enemy)
+
 func _on_target_hit(t: Gunplay.Target, _damage: float, head: bool) -> void:
 	if t.has_meta("enemy"):
 		var hit_e: Enemy = t.get_meta("enemy")
+		enemy_hit.emit(hit_e)
 		_last_hitter[hit_e] = OPERATOR_HIT
 		_wear_bot(hit_e)
 		_defend_hit(hit_e, t, _damage, head)
