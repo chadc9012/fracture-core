@@ -1555,7 +1555,7 @@ func _security() -> void:
 	var edges: Array[float] = [-48.0]
 	for x in LANES:
 		edges.append(x - 1.4)
-		edges.append(x + 1.4)
+		edges.append(x + (3.3 if Props.has_model("xray") else 1.4))     # the Meshy X-ray stands in the line
 	edges.append(48.0)
 	for i in range(0, edges.size(), 2):
 		var a: float = edges[i]
@@ -1577,7 +1577,7 @@ func _security() -> void:
 		Props.belt_line(self, [Vector3(x + 1.1, 0, SECURITY_Z + 8.6), Vector3(x + 1.1, 0, SECURITY_Z + 12.4), Vector3(x - 3.2, 0, SECURITY_Z + 12.4)], Color(0.1, 0.3, 0.85))
 		var bar := Node3D.new()
 		bar.set_meta("dynamic", true)
-		bar.position = Vector3(x - 1.1, 0.9, SECURITY_Z + 0.4)
+		bar.position = Vector3(x - 1.1, 0.9, SECURITY_Z + (1.1 if Props.has_model("body-scanner") else 0.4))
 		world.add_child(bar)
 		_box(Vector3(2.2, 0.12, 0.12), Vector3(1.1, 0, 0), _glow(Color(1.0, 0.3, 0.25), 2.0), bar)
 		_lane_bars.append(bar)
@@ -1749,8 +1749,18 @@ func _airstrip() -> void:
 	static_root.add_child(heli)
 	obstacles.append(AABB(hp - Vector3(4, 0, 7), Vector3(8, 4, 14)))
 	# ground equipment and cargo dollies by the gates
+	var kit := ["baggage-tug", "baggage-cart", "belt-loader", "baggage-cart", "fuel-truck"]
 	for k in 10:
 		var at := Vector3(-44.0 + k * 9.5, 0, -52.0 - (k % 3) * 2.0)
+		var near_plane := false
+		for i in range(0, Air.GATES.size(), 2):
+			near_plane = near_plane or absf(at.x - (-36.0 + i * 16.0)) < 7.0
+		if near_plane and Props.has_model("baggage-tug"):
+			continue     # the stands have their own turnaround kit (airport_dressing.gd)
+		var b: Variant = Props.vehicle(self, kit[k % kit.size()], at, PI * 0.5)     # parked along the service road
+		if b != null:
+			obstacles.append(b)
+			continue
 		_box(Vector3(2.0, 1.2, 3.0), at + Vector3(0, 0.75, 0), _mat(Color(0.95, 0.95, 0.92) if k % 2 == 0 else Color(0.9, 0.7, 0.15), 0.5, 0.2))
 		_box(Vector3(1.9, 0.3, 2.9), at + Vector3(0, 0.15, 0), _mat(Color(0.08, 0.08, 0.08), 0.8))
 	# the long-haul wide-body on a remote stand west of the gates
