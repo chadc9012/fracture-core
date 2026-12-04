@@ -839,7 +839,10 @@ func step(dt: float, cam: Camera3D, trigger: bool, reload: bool, moving_speed: f
 	for i in n:
 		var cue: String = SHOT_CUES.get(gun().frame, "rifle")
 		if cue != "":
-			Sound.sfx(cue, -2.0 if gun().frame != "BOW" else -8.0, 0.05)
+			if gun().frame == "BOW":
+				Sound.sfx(cue, -8.0, 0.05)
+			else:
+				Sound.gun(cue, -2.0)      # the shot with the action cycling under it (audio.gd)
 		if gun().frame != "BOW":
 			_muzzle_flash(cam)
 		if gun().def().has("projectile"):

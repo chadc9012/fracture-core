@@ -1214,6 +1214,11 @@ func _end_panel(head: String, body: String, button: String, act: Callable) -> vo
 # along with its viewport made the renderer look up a material it had already let go ('Parameter "material" is null',
 # bug sweep Nov 9)
 func _exit_tree() -> void:
+	load("res://scripts/audio/sound.gd").space_pop(self)
 	if is_instance_valid(world):
 		for c in world.get_children():
 			c.free()
+
+## the guns' echo while this view is open (audio.gd SPACES, Dec 3)
+func _enter_tree() -> void:
+	load("res://scripts/audio/sound.gd").space_push(self, "interior")

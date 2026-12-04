@@ -483,3 +483,10 @@ func _food_court() -> void:
 	prop("planter.glb", 2.0, Vector3(16.0, 0, z0 + 24.0))
 	for x: float in [-10.0, 0.0, 10.0]:
 		_light(Vector3(x, 6.0, z0 + 14.0), Color(1.0, 0.9, 0.78), 2.0, 16.0)
+
+## the guns' echo while this view is open (audio.gd SPACES, Dec 3)
+func _enter_tree() -> void:
+	load("res://scripts/audio/sound.gd").space_push(self, "interior")
+
+func _exit_tree() -> void:
+	load("res://scripts/audio/sound.gd").space_pop(self)

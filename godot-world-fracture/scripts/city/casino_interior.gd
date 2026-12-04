@@ -1522,3 +1522,10 @@ func _crowd_build(y: float, sz: float) -> void:
 	for k in 60:
 		var p2: Vector3 = pts[r.randi() % pts.size()]
 		_box(Vector3(0.06, 0.1, 0.01), p2 + Vector3(0.2, 2.1, -0.05), phone)
+
+## the guns' echo while this view is open (audio.gd SPACES, Dec 3)
+func _enter_tree() -> void:
+	load("res://scripts/audio/sound.gd").space_push(self, "interior")
+
+func _exit_tree() -> void:
+	load("res://scripts/audio/sound.gd").space_pop(self)

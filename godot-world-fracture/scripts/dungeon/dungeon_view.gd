@@ -1883,3 +1883,10 @@ func _process(dt: float) -> void:
 	_gauge_label.visible = gauged
 	_gauge_back.visible = gauged
 	_gauge.visible = gauged
+
+## the guns' echo while this view is open (audio.gd SPACES, Dec 3)
+func _enter_tree() -> void:
+	load("res://scripts/audio/sound.gd").space_push(self, "interior")
+
+func _exit_tree() -> void:
+	load("res://scripts/audio/sound.gd").space_pop(self)
