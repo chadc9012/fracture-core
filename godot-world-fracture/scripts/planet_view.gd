@@ -14,6 +14,7 @@ const Phone := preload("res://scripts/phone.gd")
 
 signal open_map(map_id: String)
 const SafeZones := preload("res://scripts/world/safe_zones.gd")
+const CubeSphere := preload("res://scripts/world/cube_sphere.gd")
 signal fast_travel(map_id: String, poi_id: String)
 
 const START_WORLD := "aetheria"
@@ -154,10 +155,17 @@ func _build_globe(area: Control) -> void:
 	sphere.rings = 64
 	mesh.mesh = sphere
 	var mat := ShaderMaterial.new()
-	mat.shader = load("res://shaders/planet.gdshader")
-	var tex: Texture2D = load("res://textures/planet/veyra.jpg") if ResourceLoader.exists("res://textures/planet/veyra.jpg") else Data.texture("veyra.jpgb", true)
-	if tex:
-		mat.set_shader_parameter("albedo", tex)
+	var cube := CubeSphere.cubemap()
+	if cube != null:
+		# a cube-sphere sampled from a cube map: even triangles and texels all the way to the poles
+		mesh.mesh = CubeSphere.mesh(1.0, 40)
+		mat.shader = load("res://shaders/planet_cube.gdshader")
+		mat.set_shader_parameter("albedo_cube", cube)
+	else:
+		mat.shader = load("res://shaders/planet.gdshader")
+		var tex: Texture2D = load("res://textures/planet/veyra.jpg") if ResourceLoader.exists("res://textures/planet/veyra.jpg") else Data.texture("veyra.jpgb", true)
+		if tex:
+			mat.set_shader_parameter("albedo", tex)
 	mesh.material_override = mat
 	_globe.add_child(mesh)
 	var atm := MeshInstance3D.new()
