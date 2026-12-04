@@ -5,7 +5,7 @@ extends Node
 ##   crimes      `crime(kind, at)`: witnessed when a walker or an officer is near; street_slice calls it for shots in
 ##               public (not in a firefight with hostiles), a walker's call to the police and a locked car broken into; this node
 ##               catches the officers being shot at or downed
-##   on foot     from two stars, officers (then SWAT, a heavy, a drone) come in from up and down the street at
+##   on foot     from two stars and while you're on foot, officers (then SWAT, a heavy, a drone) come in from up and down the street at
 ##               SPAWN_M and fight; they never stand again once down, and they leave once the stars are gone
 ##   their eyes  an officer on foot who can see you keeps the stars from cooling (street_life `extra_seen`)
 ##   wasted      downed while wanted: the hospital bill (wanted_bill), the stars clear, everyone stands down
@@ -111,8 +111,8 @@ func step(dt: float) -> void:
 	if wanted.level <= 0:
 		return
 	_refill = maxf(0.0, _refill - dt)
-	if _refill > 0.0:
-		return
+	if _refill > 0.0 or slice.get("driving_car"):
+		return          # at the wheel it's the cruisers' chase (street_life.gd); officers come once you're on foot
 	var want: Dictionary = wanted.foot_squad()
 	for kind in ["police", "swat", "heavy", "drone"]:
 		var have := 0
