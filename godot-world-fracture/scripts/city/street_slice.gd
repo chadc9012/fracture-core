@@ -168,6 +168,7 @@ const Online = preload("res://scripts/net/online.gd")
 var life: Node
 var wanted_view: Node          # world/wanted_view.gd: the street's wanted level (the racing police's heat too)
 var range_spots: Array = []    # the practice dummies: shooting at them is no crime
+var street_events: Node        # world/street_events_view.gd: muggings, robberies, fights, crashes, someone down
 ## the other players in this city (online_world.gd), when online play is on
 var online: Node
 ## district streaming (district.gd): the authored slice is tile 0 and stays; the blocks either way along the avenue are
@@ -205,6 +206,7 @@ const PARKED_BOX := AABB(Vector3(0, -1000, 0), Vector3(0.1, 0.1, 0.1))
 const DriveProfile = preload("res://scripts/driving/drive_profile.gd")
 const GarageState = preload("res://scripts/garage/garage_state.gd")
 const WantedView = preload("res://scripts/world/wanted_view.gd")
+const StreetEventsView = preload("res://scripts/world/street_events_view.gd")
 const Facility := preload("res://scripts/garage/facility.gd")
 const CarDetail := preload("res://scripts/driving/car_detail.gd")
 const Burnt := preload("res://scripts/fx/burnt.gd")
@@ -616,6 +618,10 @@ func _after_enemies() -> void:
 	wanted_view = WantedView.new()
 	add_child(wanted_view)
 	wanted_view.setup(self)
+	# street events (owner, Dec 3: part 2 of "open world"): something happening up the street every minute or two
+	street_events = StreetEventsView.new()
+	add_child(street_events)
+	street_events.setup(self)
 	# skate races on the sidewalks (skate_race.gd): the meet is a door spot, ENTER starts it
 	skate = SkateRace.new()
 	add_child(skate)
@@ -977,6 +983,8 @@ func _process(dt: float) -> void:
 		life.step(minf(dt, 0.05))
 	if wanted_view:
 		wanted_view.step(minf(dt, 0.05))
+	if street_events:
+		street_events.step(minf(dt, 0.05))
 	if npcs:
 		npcs.step(minf(dt, 0.05))
 		if npcs.busy:

@@ -50,6 +50,10 @@ const TYPES := {
 	# sidearm from two stars, SWAT in the soldier's armour with rifles from three (wanted_view.gd)
 	"police": { "name": "Nexus PD Officer", "frame": "cipher", "model": "police", "outfit": "npc-police", "plating": "", "optics": "", "hull": 60.0, "range": 18.0, "speed": 0.85, "damage": 5.0, "cool": 1.2, "burst": 2, "spread": 0.05, "melee": false, "fly": 0.0, "weapon": "pistol.glb", "scale": 1.0, "poise": 35.0, "evade": 0.2, "guard": "", "role": "assault", "aggro": 0.8 },
 	"swat": { "name": "Nexus PD SWAT", "frame": "cipher", "model": "army", "outfit": "npc-swat", "plating": "", "optics": "", "hull": 95.0, "shield": 20.0, "range": 22.0, "speed": 0.8, "damage": 7.0, "cool": 1.2, "burst": 3, "spread": 0.04, "melee": false, "fly": 0.0, "weapon": "rifle.glb", "scale": 1.0, "poise": 55.0, "evade": 0.25, "guard": "", "role": "flank", "aggro": 0.8 },
+	# the street's own trouble (world/street_events.gd, owner Dec 3: muggings, robberies, fights): street people in the
+	# Meshy civilians' clothes — a thug with a pistol, a brawler with his fists
+	"thug": { "name": "Street Thug", "frame": "cipher", "model": "people-hoodie-backpack", "outfit": "npc-hoodie-backpack", "plating": "", "optics": "", "hull": 45.0, "range": 15.0, "speed": 0.85, "damage": 4.0, "cool": 1.3, "burst": 2, "spread": 0.07, "melee": false, "fly": 0.0, "weapon": "pistol.glb", "scale": 1.0, "poise": 25.0, "evade": 0.2, "guard": "", "role": "assault", "aggro": 0.9 },
+	"brawler": { "name": "Brawler", "frame": "goliath", "model": "civ-tee", "outfit": "npc-tee-jeans", "plating": "", "optics": "", "hull": 55.0, "range": 1.7, "speed": 0.95, "damage": 7.0, "cool": 1.0, "burst": 1, "spread": 0.0, "melee": true, "fly": 0.0, "weapon": "", "scale": 1.0, "poise": 30.0, "evade": 0.15, "guard": "", "combo": 2, "role": "assault", "aggro": 1.0 },
 	"elite": { "name": "Nexus Heavy", "frame": "goliath", "plating": "cobalt", "optics": "amber", "hull": 160.0, "range": 10.0, "speed": 0.55, "damage": 9.0, "cool": 1.8, "burst": 4, "spread": 0.07, "melee": false, "fly": 0.0, "weapon": "rifle-fusion.glb", "tint": 0.12, "scale": 1.0, "shield": 30.0, "poise": 110.0, "evade": 0.0, "guard": "brace", "role": "assault", "aggro": 0.8 },
 	"executor": { "name": "Nexus Executor", "frame": "nyx", "plating": "crimson", "optics": "red", "hull": 150.0, "range": 1.8, "speed": 1.0, "damage": 16.0, "cool": 1.1, "burst": 1, "spread": 0.0, "melee": true, "fly": 0.0, "weapon": "", "tint": 0.15, "scale": 1.0, "poise": 70.0, "evade": 0.25, "guard": "block", "combo": 3, "role": "assault", "aggro": 1.0 },
 	"marksman": { "name": "Nexus Sniper", "frame": "cipher", "plating": "ivory", "optics": "violet", "hull": 45.0, "range": 30.0, "speed": 0.6, "damage": 28.0, "cool": 3.2, "burst": 1, "spread": 0.012, "melee": false, "fly": 0.0, "weapon": "rifle-sniper.glb", "tint": 0.1, "scale": 1.0, "poise": 35.0, "evade": 0.5, "guard": "", "role": "cover", "aggro": 0.2 },
@@ -292,7 +296,7 @@ func remove(e: Enemy) -> void:
 ## a hostile that isn't the police, standing within `r` of `at` (the street's troopers: shooting at them isn't a crime)
 func hostile_near(at: Vector3, r: float) -> bool:
 	for e in enemies:
-		if e.team != 0 or String(e.type) in ["police", "swat"] or e.state == State.DOWN:
+		if e.team == operator_team or String(e.type) in ["police", "swat"] or e.state == State.DOWN:
 			continue
 		if e.target.alive() and e.mover.position.distance_to(at) < r:
 			return true
