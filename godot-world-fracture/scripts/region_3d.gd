@@ -5,6 +5,7 @@ const Flora := preload("res://scripts/region_flora.gd")
 const Weather := preload("res://scripts/region_weather.gd")
 const WeatherRules := preload("res://scripts/world/weather.gd")
 const TerrainBake := preload("res://scripts/world/terrain_bake.gd")
+const Chunks := preload("res://scripts/world/terrain_chunks.gd")
 const Barks := preload("res://scripts/cinema/barks.gd")
 ## A region in 3D (owner's map packs: "3D City" and "Street View"), built from the same data as its map: the ground from the
 ## exported height grid, coloured by land cover; the sea; every building extruded to its height with floors and windows; the
@@ -51,6 +52,7 @@ const NO_WINTER := ["horizon-gate", "aurora-gate", "azure-isles", "shattered-ree
 const EVERGREEN := ["horizon-gate", "aurora-gate", "azure-isles", "shattered-reefs", "solara", "wastelands", "ember", "crystal-badlands", "thalassia", "frostveil", "frostspire"]
 var _season_btn: Button
 var _ground_mat: ShaderMaterial
+var _chunks: Node3D   # the chunked ground (terrain_chunks.gd), when the grid allows
 var _base_pal := PackedVector3Array()
 var _tree_mats: Array[ShaderMaterial] = []
 var _weather: Node3D
@@ -913,7 +915,8 @@ void fragment() {
 	mi.rotation_degrees = Vector3(18, 40, -12)
 	_world.add_child(mi)
 
-func _build_ground() -> void:
+## the whole ground as one mesh (a grid that is not a whole number of chunks; the chunked ground is the normal path)
+func _ground_mesh() -> ArrayMesh:
 	var n := _hn
 	var verts := PackedVector3Array()
 	var norms := PackedVector3Array()
@@ -947,6 +950,14 @@ func _build_ground() -> void:
 	arr[Mesh.ARRAY_INDEX] = idx
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	return mesh
+
+func _build_ground() -> void:
+	var n := _hn
+	var chunked := Chunks.compatible(n)
+	var mesh: ArrayMesh = null
+	if not chunked:
+		mesh = _ground_mesh()
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://shaders/terrain3d.gdshader")
 	var covers: Array = Data.styles.get("covers", [])
@@ -987,13 +998,21 @@ func _build_ground() -> void:
 			["i_urban", "urban"], ["i_paved", "paved"], ["i_town", "town"], ["i_snow", "snow"], ["i_ice", "ice"], ["i_crystal", "crystal"], ["i_rift", "rift"],
 			["i_ash", "ash"], ["i_basalt", "basalt"], ["i_dirt", "dirt"], ["i_crop", "crop"]]:
 		mat.set_shader_parameter(pair[0], covers.find(pair[1]))
-	var mi := MeshInstance3D.new()
-	mi.mesh = mesh
-	mi.material_override = mat
-	# the ground is lit by its own slope; drawing its 131k triangles into every shadow cascade too cost more than the rest
-	# of the region together. It still receives the shadows of trees and buildings.
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_world.add_child(mi)
+	if chunked:
+		# chunked level-of-detail ground (scripts/world/terrain_chunks.gd): full detail near the camera, coarser out to the horizon
+		var ch := Chunks.new()
+		ch.name = "GroundChunks"
+		_world.add_child(ch)
+		ch.setup(_heights, n, _span, mat)
+		_chunks = ch
+	else:
+		var mi := MeshInstance3D.new()
+		mi.mesh = mesh
+		mi.material_override = mat
+		# the ground is lit by its own slope; drawing its 131k triangles into every shadow cascade too cost more than the rest
+		# of the region together. It still receives the shadows of trees and buildings.
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_world.add_child(mi)
 	# a skirt of land / sea floor beyond the map so the horizon never shows an edge
 	var skirt := MeshInstance3D.new()
 	var pm := PlaneMesh.new()

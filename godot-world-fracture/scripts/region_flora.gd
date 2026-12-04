@@ -726,9 +726,14 @@ static func rock_material(col: Color) -> ShaderMaterial:
 uniform vec3 col = vec3(0.6, 0.4, 0.3);
 uniform sampler2D rtex : source_color, repeat_enable, filter_linear_mipmap_anisotropic;   // Poly Haven rock_wall_08
 uniform float rtex_on = 0.0;
+uniform vec3 soil = vec3(0.3, 0.25, 0.19);   // the ground at the prop's foot (the seam blends into it)
 varying vec3 lp;
 varying vec3 ln;
-void vertex() { lp = VERTEX; ln = NORMAL; }
+varying float foot;
+void vertex() {
+	lp = VERTEX; ln = NORMAL;
+	foot = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y - MODEL_MATRIX[3].y;   // metres above where the prop stands
+}
 void fragment() {
 	// sandstone beds: broad light and dark bands with fine laminae between, dipping a little; dark desert varnish
 	// streaking down from the top; paler dust where the rock faces up
@@ -746,11 +751,20 @@ void fragment() {
 		vec3 r = clamp(t / vec3(0.32, 0.29, 0.26), 0.3, 2.2);
 		grain = mix(vec3(dot(r, vec3(0.3, 0.5, 0.2))), r, 0.35);
 	}
-	ALBEDO = clamp(col * strata * (0.92 + 0.12 * g) * (1.0 - streak) * (1.0 + 0.16 * smoothstep(0.5, 0.95, wn.y)) * mix(vec3(1.0), grain, rtex_on), 0.0, 1.0);
-	ROUGHNESS = 0.95;
+	vec3 rock = col * strata * (0.92 + 0.12 * g) * (1.0 - streak) * (1.0 + 0.16 * smoothstep(0.5, 0.95, wn.y)) * mix(vec3(1.0), grain, rtex_on);
+	// the foot of the rock picks up the ground (height-lerp: the grain's own relief decides where soil lingers), and the
+	// crease where they meet is darker - it stops reading as a prop set on the terrain
+	float gl = dot(grain, vec3(0.333));
+	float seam = 1.0 - smoothstep(0.0, 1.5 + 0.9 * g, foot + (gl - 1.0) * 0.8);
+	vec3 dirt = soil * mix(vec3(1.0), grain, 0.5) * 0.9;
+	float crease = smoothstep(0.0, 0.7, foot) * (1.0 - smoothstep(0.7, 1.8, foot));
+	ALBEDO = clamp(mix(rock, dirt, seam * 0.8) * (1.0 - 0.18 * crease * (1.0 - seam)), 0.0, 1.0);
+	ROUGHNESS = mix(0.95, 1.0, seam);
 }"""
 	mat.shader = sh
 	mat.set_shader_parameter("col", Vector3(col.r, col.g, col.b))
+	var sc := col.darkened(0.45).lerp(Color(0.32, 0.27, 0.2), 0.45)
+	mat.set_shader_parameter("soil", Vector3(sc.r, sc.g, sc.b))
 	if ResourceLoader.exists("res://textures/pbr/rock_wall_08_diff.jpg"):
 		mat.set_shader_parameter("rtex", load("res://textures/pbr/rock_wall_08_diff.jpg"))
 		mat.set_shader_parameter("rtex_on", 0.85)
