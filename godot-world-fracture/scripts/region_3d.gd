@@ -4,6 +4,7 @@ const Phone := preload("res://scripts/phone.gd")
 const Flora := preload("res://scripts/region_flora.gd")
 const Weather := preload("res://scripts/region_weather.gd")
 const WeatherRules := preload("res://scripts/world/weather.gd")
+const TerrainBake := preload("res://scripts/world/terrain_bake.gd")
 const Barks := preload("res://scripts/cinema/barks.gd")
 ## A region in 3D (owner's map packs: "3D City" and "Street View"), built from the same data as its map: the ground from the
 ## exported height grid, coloured by land cover; the sea; every building extruded to its height with floors and windows; the
@@ -973,6 +974,10 @@ func _build_ground() -> void:
 			Vector3(0.509, 0.448, 0.358), Vector3(0.384, 0.335, 0.285), Vector3(0.575, 0.503, 0.418), Vector3(0.536, 0.513, 0.468),
 			Vector3(0.319, 0.294, 0.261), Vector3(0.579, 0.517, 0.454)]))
 		mat.set_shader_parameter("detail_on", 0.0 if Phone.tier() == "low" else 1.0)
+	var bake := TerrainBake.texture(map_id)
+	if bake != null and Phone.tier() != "low":
+		mat.set_shader_parameter("bake_tex", bake)
+		mat.set_shader_parameter("bake_on", 1.0)
 	var occ := _contact_occlusion()
 	if occ:
 		mat.set_shader_parameter("occ_tex", occ)
