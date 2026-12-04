@@ -3206,6 +3206,9 @@ func exit_car() -> void:
 	driving_car = null
 	var c: Node3D = car.node
 	CarDetail.set_lamps(c, 0.0)
+	car.settle()                  # parked level, not frozen mid-lean
+	operator.drive_top = 0.0
+	operator.drive_boost = false
 	var f: Vector3 = car.forward()
 	var side := Vector3(f.z, 0, -f.x)
 	# the car's box takes its new place; the operator steps out on the kerb side (the right of the car), clear of it
@@ -3383,6 +3386,11 @@ func _drive(dt: float) -> void:
 	car.step(dt, throttle, steer, controls.brake(), controls.nitro())
 	if car.hits > hits_was and speed_was > CRASH_SPEED and bool(car.node.get_meta("yours", false)):
 		_crash_damage(car, speed_was)
+	# a hit you feel (Dec 4 feel pass): the body knocks on its springs and the camera shakes with the speed lost
+	var lost: float = speed_was - absf(car.speed)
+	if car.hits > hits_was and lost > 3.0:
+		car.jolt(clampf(lost / 25.0, 0.0, 1.0))
+		operator.add_shake(clampf(lost / 30.0, 0.15, 0.9))
 	if car.hits > hits_was and speed_was > CRASH_SEEN:
 		street_event("crash", car.node.position)
 	if car.boosting and not nos_was:
@@ -3411,6 +3419,11 @@ func _drive(dt: float) -> void:
 		operator.cam_pitch = clampf(operator.cam_pitch - look.y * 0.003 * (-1.0 if Settings.invert() else 1.0), -0.6, 0.15)
 	else:
 		operator.cam_yaw = lerp_angle(operator.cam_yaw, c.rotation.y, minf(1.0, 2.5 * dt) if look.x == 0.0 else 0.0)
+	var top_v: float = maxf(float(car.profile.get("max_speed", 28.0)), 1.0)
+	operator.drive_top = top_v
+	operator.drive_boost = car.boosting
+	if car.boosting:
+		operator.add_shake(0.22)      # the nitrous hums through the frame
 	operator._place_camera(dt)
 	controls.weapon_name.text = _car_name(c)
 	controls.ammo.text = "%d km/h" % int(absf(car.speed) * 3.6)
@@ -3429,7 +3442,14 @@ func _drive(dt: float) -> void:
 		_drive_m = 0.0
 	var top: float = maxf(float(car.profile.get("max_speed", 28.0)), 1.0)
 	var k := clampf(absf(car.speed) / top, 0.0, 1.0)
-	Sound.loop_set("engine", (0.5 if Handling.kind_of(String(c.get_meta("vehicle", ""))) == "TANK" else 0.8) + k * 1.1, -12.0 + k * 6.0)
+	# the engine's note climbs through each gear and drops on the shift (street_car.gd gears); a tank just growls with speed
+	if Handling.kind_of(String(c.get_meta("vehicle", ""))) == "TANK" or bool(car.profile.get("hover", false)):
+		Sound.loop_set("engine", (0.5 if Handling.kind_of(String(c.get_meta("vehicle", ""))) == "TANK" else 0.8) + k * 1.1, -12.0 + k * 6.0)
+	else:
+		var note: float = 0.62 + float(car.gear) * 0.06 + float(car.rpm) * 0.62
+		Sound.loop_set("engine", note, -13.0 + k * 5.0 + (2.0 if throttle > 0.1 else -2.0))
+		if car.shifted and throttle > 0.3:
+			operator.add_shake(0.12)
 	var sp := absf(car.speed)
 	var roll := clampf(sp / 40.0, 0.0, 1.0)
 	Sound.loop_set("tyres", 0.6 + roll * 0.8, -60.0 if sp < 0.5 else -28.0 + roll * 16.0)

@@ -27,6 +27,32 @@ var boosting := false
 var travel := NAN
 ## launch control: a harder start for a moment after pulling away from rest
 var _launch_t := 0.0
+
+# ------------------------------------------------------------------------------- the feel pass (Dec 4, the owner:
+# "driving flying the whole works nothing can be basic")
+## THE DRIFT any car can do (NFS / Forza Horizon style): a dab of brake with the wheel turned at speed kicks the tail out;
+## held on the throttle with the wheel turned it keeps sliding, scrubbing far less speed than a skid, and it ends when the
+## wheel straightens or the car slows. The garage's drift parts (`slide`) make it looser still.
+const DRIFT_SPEED := 14.0          # m/s (~50 km/h) to kick a drift
+const DRIFT_HOLD := 9.0            # m/s it holds down to
+const DRIFT_SLIDE := 0.7           # the slide a drift runs at (a car with drift parts slides at least this, more if fitted)
+var drifting := false
+var _drift_t := 0.0
+## WEIGHT: the body (the node's pitch and roll, never its yaw) leans on its springs — the nose dips under braking, squats
+## on a launch, the body rolls out of a corner — and settles back; `jolt` gives it a knock (a crash, a kerb)
+const PITCH_K := 0.0045            # rad per m/s² of fore-aft acceleration
+const ROLL_K := 0.0055             # rad per m/s² of cornering
+const LEAN_MAX := 0.075            # rad, the most it leans either way
+var body_pitch := 0.0
+var body_roll := 0.0
+var _pv := 0.0
+var _rv := 0.0
+var _speed_was := 0.0
+## GEARS for the engine's note: six, the needle climbing through each and dropping on the shift (`gear`, `rpm` 0..1)
+const GEARS := 6
+var gear := 1
+var rpm := 0.0
+var shifted := false        # this frame: an upshift (street_slice.gd dips the note)
 ## telemetry: the best speed this drive (m/s), shown on the dash when the car has the system
 var top_speed := 0.0
 
@@ -72,11 +98,23 @@ func step(dt: float, throttle: float, steer: float, brake: float, boost := false
 			prof.max_speed = float(profile.get("max_speed", 30.0)) * (1.0 + 0.1 * nos)
 		if _launch_t > 0.0:
 			prof.acceleration = float(prof.get("acceleration", 8.0)) * 1.35
-	speed = Physics.advance(speed, throttle, brake, prof, dt)
-	_braking = brake > 0.5
+	# the drift: kicked by the brake with the wheel over at speed, held on the throttle with the wheel over
+	var hover := bool(profile.get("hover", false))
+	if not hover and not drifting and brake > 0.3 and absf(steer) > 0.5 and speed > DRIFT_SPEED:
+		drifting = true
+		_drift_t = 0.0
+	if drifting:
+		_drift_t += dt
+		if speed < DRIFT_HOLD or absf(steer) < 0.25 or (_drift_t > 0.45 and throttle < 0.15 and brake < 0.3):
+			drifting = false
+	# a drift's brake is the kick, not a stop: only a little of it slows the car
+	speed = Physics.advance(speed, throttle, brake * (0.3 if drifting else 1.0), prof, dt)
+	_braking = brake > 0.5 and not drifting
 	top_speed = maxf(top_speed, speed)
 	var slide := clampf(float(profile.get("slide", 0.0)), 0.0, 1.0)
-	node.rotation.y += Physics.yaw_delta(speed, steer, prof, dt) * (1.0 + slide * 0.35 * clampf(absf(speed) / 20.0, 0.0, 1.0))
+	if drifting:
+		slide = maxf(slide, DRIFT_SLIDE)
+	node.rotation.y += Physics.yaw_delta(speed, steer, prof, dt) * (1.0 + slide * 0.35 * clampf(absf(speed) / 20.0, 0.0, 1.0)) * (1.35 if drifting else 1.0)
 	# the travel direction follows the heading at the grip's rate (instant on the old cars: no drift parts, no change)
 	if is_nan(travel):
 		travel = node.rotation.y
@@ -86,7 +124,7 @@ func step(dt: float, throttle: float, steer: float, brake: float, boost := false
 	travel = lerp_angle(travel, node.rotation.y, minf(1.0, rate * dt))
 	var slip := absf(angle_difference(travel, node.rotation.y))
 	if slip > 0.05:
-		speed = move_toward(speed, 0.0, absf(speed) * sin(slip) * 0.5 * dt)     # a slide scrubs speed
+		speed = move_toward(speed, 0.0, absf(speed) * sin(slip) * (0.18 if drifting else 0.5) * dt)     # a slide scrubs speed (a drift far less)
 	var dir := Vector3(-sin(travel), 0.0, -cos(travel))     # the node's -z at yaw `travel`
 	var before := node.position
 	var moved := before + dir * speed * dt
@@ -101,6 +139,61 @@ func step(dt: float, throttle: float, steer: float, brake: float, boost := false
 		hits += 1
 	p.y = (ground_at.call(p.x, p.z) as float) + (0.9 + sin(Time.get_ticks_msec() * 0.003) * 0.08 if bool(profile.get("hover", false)) else 0.0)
 	node.position = p
+	_lean(dt, steer, slide)
+	_gears()
+
+## the body on its springs: fore-aft and cornering acceleration lean it, a critically damped spring settles it
+func _lean(dt: float, steer: float, slide: float) -> void:
+	if dt <= 0.0:
+		return
+	var accel := (speed - _speed_was) / dt
+	_speed_was = speed
+	var yaw_rate := Physics.yaw_delta(speed, steer, profile, 1.0)
+	var lateral := speed * yaw_rate * (1.0 - 0.4 * slide)
+	# nose down under braking (+x tips the node's -z nose down), up on the throttle; roll away from the turn
+	var want_p := clampf(-accel * PITCH_K, -LEAN_MAX, LEAN_MAX)
+	var want_r := clampf(-lateral * ROLL_K, -LEAN_MAX, LEAN_MAX)
+	if bool(profile.get("hover", false)):
+		want_p *= 0.4
+		want_r *= -0.6          # a hover hull banks into the turn
+	var w := 9.0
+	var h := minf(dt, 0.05)
+	_pv += ((want_p - body_pitch) * w * w - 2.0 * w * _pv) * h
+	body_pitch += _pv * h
+	_rv += ((want_r - body_roll) * w * w - 2.0 * w * _rv) * h
+	body_roll += _rv * h
+	body_pitch = clampf(body_pitch, -LEAN_MAX * 1.6, LEAN_MAX * 1.6)
+	body_roll = clampf(body_roll, -LEAN_MAX * 1.6, LEAN_MAX * 1.6)
+	node.rotation.x = -body_pitch
+	node.rotation.z = body_roll
+
+## a knock to the body (a crash: `amount` 0..1), on the same springs
+func jolt(amount: float) -> void:
+	_pv -= amount * 1.2
+	_rv += amount * (0.8 if randf() < 0.5 else -0.8)
+
+## parked: level again (getting out)
+func settle() -> void:
+	body_pitch = 0.0
+	body_roll = 0.0
+	_pv = 0.0
+	_rv = 0.0
+	node.rotation.x = 0.0
+	node.rotation.z = 0.0
+
+## the engine's gear and needle from the speed: each gear spans a growing share of the top speed
+func _gears() -> void:
+	var top := maxf(float(profile.get("max_speed", 30.0)), 1.0)
+	var k := clampf(absf(speed) / top, 0.0, 1.0)
+	# gear edges on a square-root curve: short low gears, long top gears
+	var g := 1
+	while g < GEARS and k > sqrt(float(g) / GEARS) * 0.98:
+		g += 1
+	shifted = g > gear
+	gear = g
+	var lo := sqrt(float(g - 1) / GEARS) * 0.98 if g > 1 else 0.0
+	var hi := sqrt(float(g) / GEARS) * 0.98 if g < GEARS else 1.0
+	rpm = clampf((k - lo) / maxf(hi - lo, 0.01), 0.0, 1.0)
 
 ## how far the car is sliding (radians between where it points and where it goes)
 func slip_angle() -> float:
