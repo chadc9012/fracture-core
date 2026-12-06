@@ -71,7 +71,7 @@ func _init() -> void:
 	var src := FileAccess.get_file_as_string("res://scripts/city/street_slice.gd")
 	var rx := RegEx.create_from_string('\\{ "id": "(\\w+)", "label": "[^"]*", "x": (-?[\\d.]+), "z": (-?[\\d.]+),[^}]*?(?:"style": "(\\w+)")? \\}')
 	for mt in rx.search_all(src.substr(0, src.find("var _door_spots"))):
-		doors.append({ "id": mt.get_string(1), "x": float(mt.get_string(2)), "z": float(mt.get_string(3)), "style": mt.get_string(4) if mt.get_string(4) != "" else "any" })
+		doors.append({ "id": mt.get_string(1), "x": float(mt.get_string(2)), "z": float(mt.get_string(3)), "style": mt.get_string(4) if mt.get_string(4) != "" else "nexus" })
 	check("the street's doors read (%d)" % doors.size(), doors.size() >= 20)
 	# between the North Gate and the docks (tiles ±3 close the avenue: the gate's canopy and the quay)
 	for st in Infra.PLOTS:

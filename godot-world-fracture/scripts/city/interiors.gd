@@ -8,6 +8,7 @@ extends RefCounted
 const Venues := preload("res://scripts/city/venue_interiors.gd")
 const Shops := preload("res://scripts/city/shop_interiors.gd")
 const Rides := preload("res://scripts/city/ride_interiors.gd")
+const Hood := preload("res://scripts/city/hood.gd")
 
 const DOORS := {
 	"hospital": "MERIDIAN GENERAL HOSPITAL",
@@ -21,6 +22,7 @@ const DOORS := {
 	"parking": "UNDERGROUND PARKING",
 	"metro": "METRO · CENTRAL LINE",
 	"tower": "HIGHWATCH · THE TERRACE",
+	"hood": "THE LOWLINE · SOUTHSIDE",
 }
 
 ## the rooms you walk into from a 3D region's Street View rather than off a street slice's avenue (venue_interiors.gd;
@@ -52,6 +54,8 @@ const MENU := [["Flame-grilled ribeye", 34], ["Smoked brisket plate", 26], ["Cha
 const DRINKS := [["Neon Mule", 15], ["Fracture Fizz", 15], ["Midnight Old Fashioned", 18], ["Sparkling water", 4]]
 
 static func title_of(kind: String, style: String) -> String:
+	if kind == "hood":
+		return Hood.title(style)
 	if kind == "nightclub":
 		return "%s NIGHTCLUB" % String(CLUB.get(style, "PULSE"))
 	if kind == "police":
@@ -72,6 +76,7 @@ static func build(v) -> void:
 		"parking": _parking(v)
 		"metro": _metro(v)
 		"tower": _tower(v)
+		"hood": Hood.build(v)
 		"cinema": Venues.cinema(v)
 		"theatre": Venues.theatre(v)
 		"palace": Venues.palace(v)
@@ -87,6 +92,8 @@ static func left(v) -> void:
 
 static func use(v, id: String) -> void:
 	if String(v.kind) == "tower" and _tower_use(v, id):
+		return
+	if String(v.kind) == "hood" and Hood.use(v, id):
 		return
 	if String(v.kind) in ["cinema", "theatre", "palace", "arcade"] and Venues.use(v, id):
 		return

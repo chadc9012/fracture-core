@@ -59,6 +59,11 @@ const DOORS := [
 	# the condo towers (owner, Dec 2: "more condos in game in nexus and Neon city"; condo_view.gd, life.gd HOMES)
 	{ "id": "condos", "label": "SKYLINE RESIDENCES · CONDOS", "x": 1.0, "z": 190.0, "color": Color(1.0, 0.82, 0.58), "kind": "door", "style": "nexus" },
 	{ "id": "condos", "label": "NEON HEIGHTS · CONDOS", "x": 1.0, "z": 190.0, "color": Color(0.2, 0.85, 1.0), "kind": "door", "style": "neon" },
+	# the hood (owner's list, Dec 5: "a slums district south of Nexus and Neon City"; hood.gd): the Southside bus at the
+	# avenue's south end, down to the Lowline (Nexus) or Palm Hollow (Neon City)
+	{ "id": "hood", "label": "SOUTHSIDE BUS · THE LOWLINE", "x": -1.0, "z": 470.0, "color": Color(1.0, 0.7, 0.35), "kind": "stop", "style": "nexus" },
+	{ "id": "hood", "label": "SOUTHSIDE BUS · PALM HOLLOW", "x": -1.0, "z": 470.0, "color": Color(1.0, 0.55, 0.75), "kind": "stop", "style": "neon" },
+	{ "id": "hood", "label": "SOUTHSIDE BUS · PALM HOLLOW", "x": -1.0, "z": 470.0, "color": Color(1.0, 0.55, 0.75), "kind": "stop", "style": "coast" },
 	{ "id": "metro", "label": "METRO · CENTRAL LINE", "x": 1.0, "z": -118.0, "color": Color(0.3, 0.75, 1.0), "kind": "metro", "style": "any" },
 ]
 var _door_spots: Array = []     # [{id, label, pos}]
