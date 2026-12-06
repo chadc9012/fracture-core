@@ -100,7 +100,7 @@ static func body_path(frame: String, body: String, civ := false, armour := "") -
 const HEROES := { "goliath-male": "titan", "nyx-female": "hunter", "cipher-female": "warlock",
 	# the other frames wear the nearest of the three suits rather than a built body (owner, Nov 28: "use the models i gave")
 	"cipher-male": "titan", "nyx-male": "titan", "goliath-female": "warlock" }
-const PEOPLE := { "male": ["civ-tee", "people-beige-suit", "people-hoodie-backpack"], "female": ["civ-business", "people-crop-jeans", "people-sundress"], "police": ["police"] }
+const PEOPLE := { "male": ["civ-tee", "people-beige-suit", "people-hoodie-backpack", "people-grey-suit"], "female": ["civ-business", "people-crop-jeans", "people-sundress", "people-leather-jacket"], "police": ["police"] }
 ## named people who have a Meshy model of their own (people.gd id → models/characters/<id>.glb)
 const NAMED := { "auren": "auren-thale", "ilyra": "ilyra-sen",
 	# the main cast (Nov 28, whole Meshy characters, rigged with idle, walk and run)
