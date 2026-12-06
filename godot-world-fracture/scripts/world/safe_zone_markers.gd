@@ -66,8 +66,8 @@ func setup(region: Control, id: String, profile: Dictionary) -> void:
 		tag.no_depth_test = true
 		tag.fixed_size = true
 		tag.pixel_size = 0.0012
-		tag.font_size = 30
-		tag.outline_size = 10
+		tag.font_size = 20
+		tag.outline_size = 7
 		tag.outline_modulate = Color(0, 0, 0, 0.75)
 		tag.position.y = 7.0
 		tag.render_priority = 10
