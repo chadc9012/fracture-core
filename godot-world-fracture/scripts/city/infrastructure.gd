@@ -222,9 +222,10 @@ func _crossing() -> void:
 	var left: float = [14.0, 17.0, 24.0, 27.0][phase] - p0
 	ctl.position = Vector3(0, 0, c)
 	root.add_child(ctl)
-	# (its _ready starts it at NS_GO; the block's place in the cycle after that)
+	# (its _ready starts it at NS_GO; the block's place in the cycle after that; step() keeps it on the street's clock)
 	ctl.current_phase = phase
 	ctl.set("_phase_timer", left)
+	ctl.set_process(false)
 	s.signals.append({ "k": k, "z": k * TILE + c, "heads": heads, "state": "", "ctl": ctl })
 
 ## a three-lamp head facing the oncoming lane (`side` +1: the +x lane, coming down -z, looks toward +z)
@@ -279,7 +280,12 @@ static func step(slice, t: float) -> void:
 		var st := light(int(sg.k), t)
 		var ctl = sg.get("ctl")
 		if ctl != null and is_instance_valid(ctl):
-			st = ["green", "amber", "red", "red"][int(ctl.current_phase)]
+			# the owner's controller holds the crossing's phase (what can_approach_proceed and phase_changed report to
+			# the traffic and the walkers); the street's clock moves it, so every crossing stays on the city's cycle
+			var ph := 0 if st == "green" else (1 if st == "amber" else (2 if fposmod(t + int(sg.k) * 7.0, CYCLE) < 24.0 else 3))
+			if int(ctl.current_phase) != ph:
+				ctl.current_phase = ph
+				ctl.phase_changed.emit(ph)
 		if st != "green":
 			red.append(float(sg.z))
 		if st == String(sg.state):

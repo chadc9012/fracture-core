@@ -134,13 +134,13 @@ func _run() -> void:
 		lamps[n] = { "node": mi, "on": StandardMaterial3D.new(), "off": StandardMaterial3D.new() }
 	var c2: Node3D = Intersection.new()
 	add_child(c2)
-	c2.current_phase = 2
+	var phases: Array = []
+	c2.phase_changed.connect(func(ph): phases.append(int(ph)))
 	stub.signals = [{ "k": 0, "z": 0.0, "heads": [{ "kind": "car", "lamps": lamps }], "state": "", "ctl": c2 }]
+	Infra.step(stub, 20.0)
+	ok(String(stub.signals[0].state) == "red" and lamps.red.node.material_override == lamps.red.on and int(c2.current_phase) == 2 and not c2.can_approach_proceed("ns"), "red on the avenue: the controller is at EW_GO, NS may not proceed")
 	Infra.step(stub, 1.0)
-	ok(String(stub.signals[0].state) == "red" and lamps.red.node.material_override == lamps.red.on, "the avenue's light follows the controller: EW_GO -> red (the clock alone said %s)" % Infra.light(0, 1.0))
-	c2.current_phase = 0
-	Infra.step(stub, 1.0)
-	ok(String(stub.signals[0].state) == "green", "NS_GO -> green")
+	ok(String(stub.signals[0].state) == "green" and int(c2.current_phase) == 0 and c2.can_approach_proceed("ns") and phases == [2, 0], "green: NS_GO, and it told its listeners (%s)" % str(phases))
 
 	print("roads: %d failed" % failed)
 	get_tree().quit(1 if failed > 0 else 0)
