@@ -23,6 +23,7 @@ const Facility := preload("res://scripts/garage/facility.gd")
 const GarageState := preload("res://scripts/garage/garage_state.gd")
 const Geo := preload("res://scripts/nav/world_geo.gd")
 const Gps := preload("res://scripts/nav/gps.gd")
+const RunwayAssist := preload("res://scripts/flying/runway_assist.gd")
 const REGION := "nexus"
 const FLEET := "res://models/fleet/"
 ## the craft on offer: hull file, handling kind, display name, where it starts (poi), fleet speed multiplier
@@ -77,6 +78,11 @@ var profile: Dictionary
 var state: Handling.State
 var top_speed := 62.0
 var pad := Vector3.ZERO
+## a jet's home strip [end, end]: the clear run it took off along (STRIP_M of it), for the approach cue and the landing
+## assist (runway_assist.gd); dropped once the world is reframed onto another site (its frame is gone)
+var strip: Array = []
+const STRIP_M := 700.0
+var approach := ""
 var hull_hp := 1.0
 
 ## the region is lit for night (its style), where the craft's fill light is turned up
@@ -279,6 +285,8 @@ func _start() -> void:
 	state.y = pad.y + _ride()
 	# face open water (boats) or the long way across the map (aircraft): the direction with the most clear run
 	state.yaw = _open_heading(pad, water)
+	if String(c.kind) == "JET":
+		strip = [pad, pad + Vector3(-sin(state.yaw), 0, -cos(state.yaw)) * STRIP_M]
 	hull.position = Vector3(pad.x, state.y, pad.z)
 	hull.rotation.y = state.yaw
 	_cam_yaw = state.yaw
@@ -607,6 +615,7 @@ func _world_tick() -> void:
 
 ## builds the region `s` under the craft and carries its place, height above the sea and heading into that frame
 func _enter_site(s: Dictionary) -> void:
+	strip = []
 	var rf := Geo.reframe(_anchor, s.v, hull.position.x, hull.position.z, state.yaw)
 	var turn: float = angle_difference(state.yaw, float(rf[1]))
 	var above_sea: float = hull.position.y - region.water_level()
@@ -663,6 +672,7 @@ func _leave_land() -> void:
 
 ## re-centres the open-sea frame on the craft: only the sea is drawn, so moving everything back to the origin is unseen
 func _reanchor(p: Vector3) -> void:
+	strip = []
 	var rf := Geo.reframe(_anchor, p, hull.position.x, hull.position.z, state.yaw)
 	var turn: float = angle_difference(state.yaw, float(rf[1]))
 	var l: Vector2 = rf[0]
@@ -745,6 +755,12 @@ func _process(dt: float) -> void:
 			if b.grow(1.0).has_point(Vector3(px, b.position.y + 0.5, pz)):
 				env.floor = maxf(float(env.floor), b.end.y)
 	Handling.step(profile, state, input, env, top_speed, dt)
+	approach = ""
+	if strip.size() == 2:
+		var m := RunwayAssist.metrics(Vector3(hull.position.x, state.y, hull.position.z), state.yaw, strip[0], strip[1])
+		RunwayAssist.assist(state, m, float(input.steer), dt)
+		if state.airborne:
+			approach = RunwayAssist.cue(m)
 	if burning:
 		# the burner's shove: well past what the throttle alone gives, up to the boosted top speed
 		state.speed = minf(state.speed + float(profile.accel) * 0.7 * dt, top_speed * float(profile.top) * 1.4)
@@ -883,6 +899,8 @@ func _process(dt: float) -> void:
 		line3 = "AIR RACE  P%d / %d%s   %d:%02d" % [race.place(), rows.size(), board, int(clock / 60.0), int(fmod(clock, 60.0))]
 	if touring:
 		line3 = "%s   HDG %03d %s" % [place_name().to_upper(), int(rad_to_deg(Geo.yaw_to_heading(state.yaw))), Geo.compass(Geo.yaw_to_heading(state.yaw))]
+	if approach != "" and not race:
+		line3 = approach
 	var height := ("DEPTH %3d m" % int(ceil(region.water_level() - hull.position.y))) if dived else ("ALT %4d m" % int(maxf(0.0, alt)))
 	var burn_txt := ("   BURN %d%%%s" % [int(burn * 100.0), " ▲" if burning else ""]) if controls.has_burner else ""
 	_hud.text = "%s\nSPD %3d m/s   %s   HULL %d%%%s%s\n%s" % [String(CRAFT[craft_id].name), int(absf(state.speed)), height, int(hull_hp * 100), ("   FUEL %d%%" % int(ceil(fuel))) if from_hangar else "", burn_txt, line3]

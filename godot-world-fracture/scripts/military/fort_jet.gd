@@ -8,6 +8,7 @@ extends RefCounted
 
 const Handling := preload("res://scripts/driving/vehicle_handling.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
+const RunwayAssist := preload("res://scripts/flying/runway_assist.gd")
 
 const ENTER_R := 9.0
 const AIRSPACE := 2200.0      # metres from the base centre; past it the jet is turned home
@@ -26,6 +27,10 @@ var kills := 0
 var _gun_t := 0.0
 var _saved := {}
 var _cam_yaw := 0.0
+## the base runway's centre line [end, end] (fort_view.gd sets it): the approach cue and the landing assist
+## (runway_assist.gd) run against it; `approach` is the HUD line, "" on the ground or far off
+var runway: Array = []
+var approach := ""
 
 func near(me: Vector3) -> Node3D:
 	var best: Node3D = null
@@ -104,6 +109,12 @@ func step(dt: float, operator: Node3D, controls: Node, obstacles: Array, foes: A
 	var was_air := state.airborne
 	var vy_before := state.vy
 	Handling.step(profile, state, input, env, top, dt)
+	approach = ""
+	if runway.size() == 2:
+		var m := RunwayAssist.metrics(Vector3(node.position.x, state.y, node.position.z), state.yaw, runway[0], runway[1])
+		RunwayAssist.assist(state, m, steer, dt)
+		if state.airborne:
+			approach = RunwayAssist.cue(m)
 	var fwd := Vector3(-sin(state.yaw), 0, -cos(state.yaw))
 	var want := node.position + fwd * state.speed * dt
 	want.y = state.y
