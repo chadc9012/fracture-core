@@ -165,14 +165,34 @@ static func build(parent: Node3D, facade: Vector3, toward_road: float, size: Vec
 	_quad(root, Vector2(half_w * 2.0 - 0.3, depth - 0.3), Vector3(depth * 0.5, cy - 0.02, 0), Vector3(PI * 0.5, PI * 0.5, 0), under)
 	for e: float in [cy + 0.95, cy - 0.55]:
 		_quad(root, Vector2(half_w * 2.0 + 0.3, 0.16), Vector3(depth + 0.18, e, 0), Vector3(0, PI * 0.5, 0), _sm(BULBS, { "count": Vector2((half_w * 2.0 + 0.3) * 3.0, 1.0) }))
-	_label(root, "NEON CITY GRAND CASINO", Vector3(depth + 0.19, cy + 0.22, 0), PI * 0.5, Color(1.0, 0.9, 0.62) * 1.6, 200, 0.0085)
+	_label(root, "NEON CITY GRAND CASINO", Vector3(depth + 0.19, cy + 0.2, 0), PI * 0.5, Color(1.0, 0.8, 0.45) * 1.3, 120, 0.0075)
 	for z: float in [-half_w + 0.8, -half_w * 0.33, half_w * 0.33, half_w - 0.8]:
 		_cyl(root, 0.05, Vector3(0.1, cy + 4.2, z), Vector3(depth - 0.2, cy + 0.5, z), gold)
 		_box(root, Vector3(0.3, 0.5, 0.3), Vector3(0.15, cy + 4.2, z), gold)
 	# --- the doors, the carpet, the ropes, the valet stand
+	# the doors: dark glass mirroring the street, the casino's warm lights glimpsed through it
+	var door_glass := _sm("""
+shader_type spatial;
+varying vec3 wp;
+void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+void fragment() {
+	vec2 u = vec2(wp.z, wp.y);
+	vec3 inside = mix(vec3(0.5, 0.3, 0.12), vec3(0.08, 0.05, 0.03), smoothstep(0.3, 3.0, u.y));
+	vec2 g = u * vec2(1.3, 1.6);
+	vec2 cell = floor(g);
+	vec2 f = fract(g) - 0.5;
+	float bokeh = smoothstep(0.32, 0.2, length(f)) * step(0.55, h(cell)) * step(2.4, u.y);
+	inside += vec3(1.0, 0.75, 0.42) * bokeh * 0.8;
+	ALBEDO = vec3(0.015);
+	METALLIC = 0.5;
+	ROUGHNESS = 0.04;
+	EMISSION = inside * 0.6;
+}
+""")
 	for k in 5:
 		var z2 := -4.0 + k * 2.0
-		_box(root, Vector3(0.06, 4.2, 1.9), Vector3(0.12, 2.1, z2), _flat(Color(1.0, 0.72, 0.42), 0.2, 0.0, 0.55))
+		_box(root, Vector3(0.04, 4.2, 1.9), Vector3(0.12, 2.1, z2), door_glass)
 		_box(root, Vector3(0.14, 4.4, 0.12), Vector3(0.14, 2.2, z2 - 1.0), gold)
 	_box(root, Vector3(0.14, 0.14, 10.2), Vector3(0.14, 4.35, 0), gold)
 	_box(root, Vector3(4.2, 0.03, 5.0), Vector3(2.2, 0.2, 0), _flat(Color(0.55, 0.03, 0.06), 0.9))
