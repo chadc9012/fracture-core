@@ -100,9 +100,9 @@ const NS_COVER_HALF: ArenaCover[] = [
   { id: "plaza-planter-w", kind: "planter", x: -9, z: 7, w: 2.4, d: 2.4, h: 1 },
   { id: "holo", kind: "monolith", x: 0, z: 6, w: 2, d: 2, h: 3.4 },
   // cars parked on the vehicle street (z 0), and on the outer lanes
-  { id: "car-mid", kind: "barrier", x: -21, z: 2, w: 4.4, d: 1.9, h: 1.4 },
-  { id: "car-east", kind: "barrier", x: 40, z: 3, w: 4.4, d: 1.9, h: 1.4 },
-  { id: "van-east", kind: "container", x: 52, z: 6, w: 2.4, d: 5, h: 2.6 },
+  { id: "car-mid", kind: "car", x: -21, z: 2, w: 4.6, d: 2.0, h: 1.4 },
+  { id: "car-east", kind: "car", x: 40, z: 3, w: 4.6, d: 2.0, h: 1.4 },
+  { id: "van-east", kind: "car", x: 52, z: 6, w: 2.4, d: 5.4, h: 2.4 },
   { id: "lane-crates", kind: "crate", x: 20, z: 12, w: 2, d: 2, h: 1.3 },
 ];
 const NS_SHIFTERS_HALF: ArenaShifter[] = [

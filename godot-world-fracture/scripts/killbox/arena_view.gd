@@ -27,6 +27,7 @@ const OutfitLook := preload("res://scripts/gear/outfit_look.gd")
 const PROFILE := "user://profile.json"
 const BOT_TYPES := ["scout", "elite", "marksman", "scout", "executor"]
 ## the palette per arena `look` (killbox-arenas.ts): neon trim colours, the facade and roof tones, the sign text
+const StreetDress := preload("res://scripts/killbox/street_dress.gd")
 const LOOKS := {
 	"neon-rooftops": { "trim": [Color(1.0, 0.18, 0.62), Color(0.15, 0.85, 1.0), Color(0.62, 0.3, 1.0), Color(1.0, 0.62, 0.15), Color(0.25, 1.0, 0.55)], "facade": Color(0.1, 0.1, 0.14), "roof": Color(0.12, 0.12, 0.15), "sky": Color(0.03, 0.02, 0.07), "fog": Color(0.2, 0.12, 0.35), "sign": "KAIJU", "sign_color": Color(1.0, 0.18, 0.62) },
 	"nexus-grid": { "trim": [Color(0.2, 0.9, 1.0), Color(0.6, 0.95, 1.0), Color(0.3, 0.6, 1.0)], "facade": Color(0.08, 0.1, 0.14), "roof": Color(0.1, 0.12, 0.16), "sky": Color(0.01, 0.03, 0.06), "fog": Color(0.08, 0.2, 0.3), "sign": "NEXUS UPLINK", "sign_color": Color(0.2, 0.9, 1.0) },
@@ -212,6 +213,8 @@ func _start() -> void:
 	_roofs()
 	_walks()
 	_cover()
+	if Look.scene(String(arena.def.look)).get("streets", false):
+		StreetDress.build(self)   # the city-street dressing (Neon Skyline, Dec 5)
 	_signs()
 	_shifters()
 	_zones()
@@ -433,6 +436,8 @@ func _cover() -> void:
 		var top: float = arena.surface_at(float(c.x), float(c.z))
 		if top == -INF:
 			top = 0.0
+		if c.kind == "car":
+			continue   # drawn as a parked fleet car by street_dress.gd; the box stays the solid
 		var m: Material = mats.get(String(c.kind), mats.crate)
 		if Arena.breakable(String(c.kind)):
 			_breakable_cover(c, top, m)

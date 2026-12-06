@@ -24,7 +24,7 @@ const SCENES := {
 	"celestial-span": { "kind": "city", "far": true, "water": true, "ground": Color(0.03, 0.07, 0.12), "sun": Color(1.0, 0.62, 0.42), "sun_e": 1.0, "amb": Color(0.34, 0.26, 0.46), "amb_e": 1.15, "stars": 0.35 },
 	# the PvP Arena Series (owner's sheet, Dec 5): Neon Skyline is a city block's top in the night skyline, its building
 	# walls dressed as facades
-	"neon-skyline": { "kind": "city", "ledge": "facade", "far": true, "ground": Color(0.04, 0.04, 0.06), "sun": Color(0.55, 0.5, 0.95), "sun_e": 0.75, "amb": Color(0.28, 0.2, 0.45), "amb_e": 1.35, "stars": 0.7 },
+	"neon-skyline": { "kind": "city", "ledge": "facade", "far": true, "streets": true, "ground": Color(0.04, 0.04, 0.06), "sun": Color(0.5, 0.45, 0.85), "sun_e": 0.45, "amb": Color(0.22, 0.17, 0.36), "amb_e": 0.75, "stars": 0.7 },
 	"void-rift": { "kind": "void", "ground": Color(0.02, 0.0, 0.04), "sun": Color(0.7, 0.5, 1.0), "sun_e": 0.8, "amb": Color(0.28, 0.14, 0.42), "amb_e": 1.3, "stars": 1.0 },
 }
 
