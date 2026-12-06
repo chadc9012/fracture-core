@@ -388,6 +388,11 @@ func _street_door(id: String) -> void:
 			view.dest = "NXC"
 			view.region_id = "nexus"
 			view.on_cap = true
+		"drain":
+			# under the city (explore/caves.gd): the Underline under Nexus, the Neon Undercity under Neon City
+			view = preload("res://scripts/city/interior_view.gd").new()
+			view.kind = "cave"
+			view.style = "neon-sewers" if street.style == "neon" else "underline"
 		"airport":
 			# the city's own airport: Neon City International from Neon City's street, Nexus City International otherwise
 			view = _airport_view("NEC" if street.style == "neon" else "NXC", false)
@@ -1367,6 +1372,33 @@ func _shoot(path: String, opts: Array) -> void:
 					pts.append(Vector3(n[0], n[1], n[2]))
 			if pts.size() == 2 and _from_street and _from_street.has_method("look_from"):
 				_from_street.look_from(pts[0], pts[1])
+		# cave:<site>[:open][:x,y,z:tx,ty,tz]  straight into a place under the world (explore/caves.gd); :open first gives the
+		# profile every key, level 30 and the story (a look-dev run under its own XDG_DATA_HOME) so every seal stands open
+		if String(o).begins_with("cave:"):
+			var cq := String(o).split(":")
+			if cq.has("open"):
+				var GearC := preload("res://scripts/gear/gear_store.gd")
+				var pc := GearC.profile_load()
+				pc["cave_keys"] = ["valve-wheel", "glass-fuse", "rime-lens", "pressure-seal", "root-sigil", "ember-core"]
+				pc.xp = preload("res://scripts/progress/progression.gd").total_for_level(30)
+				var sd: Array = []
+				for k in 30:
+					sd.append("%02d" % (k + 1))
+				pc["aftershock_done"] = sd
+				GearC.profile_save(pc)
+			var cv: Control = preload("res://scripts/city/interior_view.gd").new()
+			cv.kind = "cave"
+			cv.style = cq[1]
+			cv.set_anchors_preset(Control.PRESET_FULL_RECT)
+			add_child(cv)
+			_from_street = cv
+			var cpts: Array = []
+			for part in cq:
+				if part.count(",") == 2:
+					var n := part.split_floats(",")
+					cpts.append(Vector3(n[0], n[1], n[2]))
+			if cpts.size() == 2:
+				cv.look_from(cpts[0], cpts[1])
 		# property[:tab[:demo]]  the PROPERTIES screen on that tab; demo first gives the profile Nex and a few places with
 		# money waiting (a look-dev shot run under its own XDG_DATA_HOME, never on a player's save)
 		if String(o).begins_with("property"):

@@ -95,6 +95,10 @@ func _ready() -> void:
 		if not String(a.act) in ["dungeon", "event"]:
 			taken.append(Vector2(float(a.x), float(a.z)))
 	gate = Entrances.build(region, id, taken)
+	# and its cave (explore/cave_mouths.gd), off another of its places
+	if not gate.is_empty():
+		taken.append(gate.at_map)
+	mouth = CaveMouths.build(region, id, taken)
 	controls = TouchControls.new()
 	add_child(controls)
 	beacon = load("res://scripts/nav/waypoint_beacon.gd").new()
@@ -237,6 +241,8 @@ func _process(dt: float) -> void:
 	operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
 	if _step_gate(dt):
 		return
+	if _step_mouth():
+		return
 	if beacon:
 		beacon.step(dt, operator)
 	_safe_step(dt)
@@ -311,6 +317,65 @@ func _step_gate(dt: float) -> bool:
 		enter_dungeon()
 		return true
 	return false
+
+## the land's cave (explore/cave_mouths.gd): found within FIND_R (a toast, the profile, a marker from then on); ENTER at the
+## mouth goes down into it (true: this frame went to that)
+const CaveMouths := preload("res://scripts/explore/cave_mouths.gd")
+const CavesM := preload("res://scripts/explore/caves.gd")
+var mouth: Dictionary = {}
+var _mouth_prompt := false
+var cave_view: Control
+func _step_mouth() -> bool:
+	if mouth.is_empty():
+		return false
+	var at: Vector3 = mouth.at
+	var d := Vector2(operator.position.x - at.x, operator.position.z - at.z).length()
+	var name := String(CavesM.site(String(mouth.id)).name)
+	if not mouth.get("shown", false) and (d < CaveMouths.FIND_R or CavesM.found(profile).has(String(mouth.id))):
+		if not CavesM.found(profile).has(String(mouth.id)):
+			CavesM.discover(profile, String(mouth.id))
+			controls.toast("CAVE DISCOVERED · %s" % name)
+		var cs: Dictionary = profile.get("cave_spots", {})
+		if not cs.has(String(mouth.id)):
+			cs[String(mouth.id)] = [map_id, (mouth.at_map as Vector2).x, (mouth.at_map as Vector2).y]
+			profile["cave_spots"] = cs
+			Gear.profile_save(profile)
+		mouth.shown = true
+		CaveMouths.show_marker(mouth)
+	var near := d < CaveMouths.ENTER_R and absf(operator.position.y - at.y) < 3.5
+	if near != _mouth_prompt:
+		_mouth_prompt = near
+		var pr := CavesM.progress(profile, String(mouth.id))
+		controls.prompt(("GO DOWN  %s  ·  %d of %d searched" % [name, int(pr.taken), int(pr.secrets)]) if near else "")
+	if near and controls.take_enter():
+		_mouth_prompt = false
+		controls.prompt("")
+		enter_cave()
+		return true
+	return false
+
+func enter_cave() -> void:
+	if cave_view or mouth.is_empty():
+		return
+	var v: Control = preload("res://scripts/city/interior_view.gd").new()
+	v.kind = "cave"
+	v.style = String(mouth.id)
+	cave_view = v
+	v.set_anchors_preset(Control.PRESET_FULL_RECT)
+	v.closed.connect(func():
+		v.queue_free()
+		cave_view = null
+		profile = Gear.profile_load()
+		visible = true
+		process_mode = Node.PROCESS_MODE_INHERIT
+		region._vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		var out: Vector3 = (mouth.node as Node3D).transform * Vector3(0, 0, 6.0)
+		operator.position = Vector3(out.x, region.ground(out.x, out.z), out.z)
+		operator.velocity = Vector3.ZERO)
+	visible = false
+	process_mode = Node.PROCESS_MODE_DISABLED
+	region._vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	get_parent().add_child(v)
 
 ## the RIFT BREAK (dungeon_entrances.gd `break_due`): a found dungeon left uncleared too long has spilled its monsters
 ## round its way in — a squad at the gateway, its seal burning red, until the dungeon is cleared

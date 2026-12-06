@@ -64,6 +64,10 @@ const DOORS := [
 	{ "id": "hood", "label": "SOUTHSIDE BUS · THE LOWLINE", "x": -1.0, "z": 470.0, "color": Color(1.0, 0.7, 0.35), "kind": "stop", "style": "nexus" },
 	{ "id": "hood", "label": "SOUTHSIDE BUS · PALM HOLLOW", "x": -1.0, "z": 470.0, "color": Color(1.0, 0.55, 0.75), "kind": "stop", "style": "neon" },
 	{ "id": "hood", "label": "SOUTHSIDE BUS · PALM HOLLOW", "x": -1.0, "z": 470.0, "color": Color(1.0, 0.55, 0.75), "kind": "stop", "style": "coast" },
+	# under the city (owner's list, Dec 5: "caves, underground tunnels"; explore/caves.gd): a storm drain's service hatch
+	# down to the Underline (Nexus) or the Neon Undercity
+	{ "id": "drain", "label": "STORM DRAIN · THE UNDERLINE", "x": 1.0, "z": -470.0, "color": Color(0.7, 0.85, 0.6), "kind": "stop", "style": "nexus" },
+	{ "id": "drain", "label": "STORM DRAIN · THE NEON UNDERCITY", "x": 1.0, "z": -470.0, "color": Color(1.0, 0.4, 0.85), "kind": "stop", "style": "neon" },
 	{ "id": "metro", "label": "METRO · CENTRAL LINE", "x": 1.0, "z": -118.0, "color": Color(0.3, 0.75, 1.0), "kind": "metro", "style": "any" },
 ]
 var _door_spots: Array = []     # [{id, label, pos}]

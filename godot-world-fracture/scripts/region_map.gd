@@ -67,6 +67,7 @@ const ACT_KINDS := {
 	"story": { "label": "STORY", "glyph": "◆", "color": Color(1.0, 0.82, 0.3) },
 	"event": { "label": "WORLD EVENT", "glyph": "!", "color": Color(1.0, 0.7, 0.25) },
 	"dungeon": { "label": "DUNGEON", "glyph": "∏", "color": Color(0.72, 0.5, 1.0) },     # dungeon_entrances.gd: once found
+	"cave": { "label": "CAVE", "glyph": "⌒", "color": Color(0.55, 0.9, 0.7) },     # explore/cave_mouths.gd: once found
 	"place": { "label": "ATTRACTION", "glyph": "★", "color": Color(1.0, 0.5, 0.82) },     # Thalassia's park, cinema and theatre (no POI of their own)
 }
 ## Thalassia's places of entertainment (thalassia_venues.gd sites), by site id
@@ -1089,6 +1090,15 @@ static func activities(id: String, md: Dictionary) -> Array:
 		var dd: Dictionary = load("res://scripts/dungeon/dungeon_view.gd").dungeon(String(DE.LANDS[id].id))
 		out.append({ "act": "dungeon", "name": String(dd.get("name", "Dungeon")).to_upper(), "x": dp.x, "z": dp.y, "action": "dungeon",
 			"arg": String(DE.LANDS[id].id), "power": 0, "desc": String(dd.get("blurb", "A dungeon. Its way in stands here, sealed."))})
+	# the land's cave, once its mouth has been found out here (explore/cave_mouths.gd): where it was found
+	var cspots: Dictionary = Gear.profile_load().get("cave_spots", {})
+	for cid in cspots:
+		var cs: Array = cspots[cid]
+		if String(cs[0]) == id:
+			var CV := load("res://scripts/explore/caves.gd")
+			var pr: Dictionary = CV.progress(Gear.profile_load(), String(cid))
+			out.append({ "act": "cave", "name": String(CV.site(String(cid)).name), "x": float(cs[1]), "z": float(cs[2]), "action": "", "arg": String(cid),
+				"power": 0, "desc": "%s %d of %d secrets found; %d of %d chambers open." % [String(CV.site(String(cid)).line), int(pr.taken), int(pr.secrets), int(pr.chambers_open), int(pr.chambers)] })
 	# Thalassia's places of entertainment: sites of their own inside the dome, not map places
 	if id == "thalassia":
 		var dome := Vector2.ZERO

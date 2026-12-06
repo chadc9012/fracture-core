@@ -9,6 +9,7 @@ const Venues := preload("res://scripts/city/venue_interiors.gd")
 const Shops := preload("res://scripts/city/shop_interiors.gd")
 const Rides := preload("res://scripts/city/ride_interiors.gd")
 const Hood := preload("res://scripts/city/hood.gd")
+const Cave := preload("res://scripts/explore/cave_build.gd")
 
 const DOORS := {
 	"hospital": "MERIDIAN GENERAL HOSPITAL",
@@ -56,6 +57,8 @@ const DRINKS := [["Neon Mule", 15], ["Fracture Fizz", 15], ["Midnight Old Fashio
 static func title_of(kind: String, style: String) -> String:
 	if kind == "hood":
 		return Hood.title(style)
+	if kind == "cave":
+		return Cave.title(style)
 	if kind == "nightclub":
 		return "%s NIGHTCLUB" % String(CLUB.get(style, "PULSE"))
 	if kind == "police":
@@ -77,6 +80,7 @@ static func build(v) -> void:
 		"metro": _metro(v)
 		"tower": _tower(v)
 		"hood": Hood.build(v)
+		"cave": Cave.build(v)
 		"cinema": Venues.cinema(v)
 		"theatre": Venues.theatre(v)
 		"palace": Venues.palace(v)
@@ -94,6 +98,8 @@ static func use(v, id: String) -> void:
 	if String(v.kind) == "tower" and _tower_use(v, id):
 		return
 	if String(v.kind) == "hood" and Hood.use(v, id):
+		return
+	if String(v.kind) == "cave" and Cave.use(v, id):
 		return
 	if String(v.kind) in ["cinema", "theatre", "palace", "arcade"] and Venues.use(v, id):
 		return
