@@ -41,7 +41,9 @@ func walk(st, to: Vector2, secs: float) -> void:
 func _run() -> void:
 	ok(Infra.light(0, 1.0) == "green" and Infra.light(0, 15.0) == "amber" and Infra.light(0, 20.0) == "red", "the cycle: green, amber, red")
 	ok(Infra.light(1, 1.0) != Infra.light(0, 1.0) or Infra.light(1, 10.0) != Infra.light(0, 10.0), "neighbouring blocks are offset")
-	ok(Infra.lot_at(2, -1.0, 90.0) == "gas" and Infra.lot_at(2, 1.0, 90.0) == "" and Infra.lot_at(-2, 1.0, 100.0) == "construction", "the lots stand where they're listed")
+	ok(Infra.lot_at(2, -1.0, 90.0) == "gas" and Infra.lot_at(1, 1.0, 90.0) == "" and Infra.lot_at(-2, 1.0, 100.0) == "construction", "the lots stand where they're listed")
+	# the properties' own lots (Dec 5: every business and garage stands on the avenue; PLOTS)
+	ok(Infra.lot_at(2, 1.0, 90.0) == "cargo-pier9", "the Pier 9 warehouse stands on its plot")
 
 	var main: Node = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
