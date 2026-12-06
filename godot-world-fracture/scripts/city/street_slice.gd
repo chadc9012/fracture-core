@@ -138,6 +138,8 @@ const FLEET := "res://models/fleet/"
 
 ## night: the Las Vegas / New York version — lit towers, neon blade signs and billboards, lamps on, wet street mirroring it all
 var night := false
+## the golden hour by day (main.gd from Region3D.city_phase, owner Dec 6 "work on lighting"): low warm sun, long shadows
+var golden := false
 ## "nexus": New York density and Las Vegas glitz; "neon": Neon City, Hollywood and Long Beach after dark, palms under
 ## neon; "coast": Miami Art Deco and Caribbean resort, pastel and palm-lined
 var style := "nexus"
@@ -1254,6 +1256,25 @@ func _environment() -> void:
 		env.adjustment_contrast = 1.08
 		env.adjustment_saturation = 1.18
 		_day_probe()
+	if golden and not night:
+		# the golden hour over either city: the sun low in the west raking the fronts amber, long shadows down the avenue,
+		# a peach horizon, the shade filled warm, a touch more glow on the glass
+		sun.light_color = Color(1.0, 0.76, 0.5)
+		sun.light_energy = 2.5
+		sun.rotation_degrees = Vector3(-13.0, 250.0, 0.0)
+		if sky.sky_material is ShaderMaterial:
+			(sky.sky_material as ShaderMaterial).set_shader_parameter("horizon", Color(1.0, 0.76, 0.52))
+			(sky.sky_material as ShaderMaterial).set_shader_parameter("zenith", Color(0.2, 0.42, 0.78))
+		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		env.ambient_light_color = Color(0.72, 0.6, 0.55)
+		env.ambient_light_energy = 0.6
+		env.fog_light_color = Color(0.95, 0.72, 0.52)
+		env.fog_density = 0.0005
+		env.tonemap_exposure = 1.05
+		env.fog_sun_scatter = 0.35
+		env.glow_intensity = 0.55
+		env.glow_hdr_threshold = 1.15
+		env.adjustment_saturation = 1.15
 	if night:
 		sun.light_color = Color(0.55, 0.62, 0.9)
 		sun.light_energy = 0.22

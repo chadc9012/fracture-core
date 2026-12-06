@@ -338,7 +338,7 @@ var street: Control
 ## the streets follow the cities' day-night cycle (owner, Dec 5: "Day-night cycle" — daylight like the South Beach and
 ## Long Beach pictures, the neon at night): night unless the clock says day (Region3D.city_phase; headless stays night)
 func _clock_night() -> bool:
-	return Region3D.city_phase() != "day"
+	return not Region3D.city_phase() in ["day", "golden"]
 
 func _open_street(night := true, style := "nexus", walk := true) -> void:
 	if street or driving or garage:
@@ -347,6 +347,7 @@ func _open_street(night := true, style := "nexus", walk := true) -> void:
 		style = "coast"      # Neon City by day is its South Beach strip (Ocean Drive); the neon canyon is its night
 	street = StreetSlice.new()
 	street.night = night
+	street.golden = not night and Region3D.city_phase() == "golden"     # the late-afternoon light (owner, Dec 6)
 	street.style = style
 	street.walk = walk
 	street.toggle_style.connect(func():

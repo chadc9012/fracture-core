@@ -717,7 +717,7 @@ func _loc(x: float, z: float) -> Vector2:
 	return Vector2(x - _ox, z - _oz)
 
 ## Neon City and Nexus keep a day-night cycle (owner, Dec 5: daylight like the South Beach and Long Beach pictures,
-## the neon at night): "day" 7–18, "dusk" 18–20 and 6–7, "night" the rest, by the device's clock when the land loads.
+## the neon at night): "day" 7–16, "golden" 16–18, "dusk" 18–20 and 6–7, "night" the rest, by the device's clock when the land loads.
 ## city_hour (or CITY_HOUR in the environment) pins the hour; headless (the tests) keeps the night the tests were made for.
 static var city_hour := -1
 static func city_phase() -> String:
@@ -728,8 +728,10 @@ static func city_phase() -> String:
 		if DisplayServer.get_name() == "headless":
 			return "night"
 		h = int(Time.get_datetime_dict_from_system().hour)
-	if h >= 7 and h < 18:
+	if h >= 7 and h < 16:
 		return "day"
+	if h >= 16 and h < 18:
+		return "golden"      # the late-afternoon hour (owner, Dec 6: "work on lighting"; the South Beach picture's light)
 	if (h >= 18 and h < 20) or h == 6:
 		return "dusk"
 	return "night"
@@ -750,6 +752,11 @@ func _style_for(id: String) -> Dictionary:
 			# the distance (Long Beach), warm light on the stucco
 			s.merge({"top": "#4f8fd2", "hor": "#dfe8ec", "fog": "#cdd8de", "fog_d": 0.0013, "sun": 1.25, "sun_col": "#fff0d6", "sun_el": 54.0,
 				"amb": 0.78, "amb_col": "#a2b6c8", "night": 0.0, "neon": 0.0, "wet": 0.0, "sat": 1.0, "exp": 1.0, "planet": false}, true)
+		"neon-city", "nexus" when city_phase() == "golden":
+			# the golden hour (owner, Dec 6 "work on lighting"): the sun low in the west, warm amber light raking the fronts
+			# and long shadows across the streets, a peach horizon under a clear blue, a warm bounce in the shade (not blue)
+			s.merge({"top": "#3a72c2", "hor": "#ffc890", "fog": "#e8b88c", "fog_d": 0.0009, "sun": 1.35, "sun_col": "#ffbe78", "sun_el": 14.0, "sun_az": 250.0,
+				"amb": 0.7, "amb_col": "#a88a78", "night": 0.0, "neon": 0.15, "wet": 0.0, "sat": 1.12, "exp": 1.0, "planet": false}, true)
 		"neon-city", "nexus" when city_phase() == "dusk":
 			# the evening between: the sun down on the sea, an orange horizon under violet, the neon and windows coming on
 			s.merge({"top": "#1d1a4a", "hor": "#ff8a52", "fog": "#6a4a5e", "fog_d": 0.0014, "sun": 1.0, "sun_col": "#ff9a5c", "sun_el": 7.0,
