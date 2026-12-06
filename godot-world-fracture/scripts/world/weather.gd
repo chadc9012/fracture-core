@@ -89,13 +89,29 @@ static func pick(region: String, slot: int) -> String:
 	for k in weights:
 		total += float(weights[k])
 	var r := _roll(region, s, 2) * total
+	var got := "clear"
 	for k in ORDER:
 		if not weights.has(k):
 			continue
 		r -= float(weights[k])
 		if r < 0.0:
-			return k
-	return "clear"
+			got = k
+			break
+	# rain comes on rain days only (owner, Dec 5): on a dry day the rain clouds gather and don't break
+	if rains(got) and not rain_day(region, floori(s * SLOT / 86400.0)):
+		for k in (["cloudy", "overcast"] if got == "drizzle" else ["overcast", "cloudy"]):
+			if weights.has(k):
+				return k
+		return "clear"
+	return got
+
+## the share of days it rains at all, by climate (a rain day still has its dry hours)
+const RAIN_DAYS := { "temperate": 0.4, "city": 0.35, "forest": 0.5, "coast": 0.3, "frozen": 0.3, "desert": 0.15,
+	"volcanic": 0.6, "storm": 1.0, "swamp": 0.7, "high": 0.4 }
+
+## does it rain in this region on this day (days since the epoch, UTC; deterministic like the rest)
+static func rain_day(region: String, day: int) -> bool:
+	return _roll(region, day, 6) < float(RAIN_DAYS.get(climate_of(region), 0.4))
 
 ## a stable 0..1 from region, slot and a salt
 static func _roll(region: String, slot: int, salt: int) -> float:
@@ -141,6 +157,51 @@ static func state(region: String, unix_time: float, winter := false) -> Dictiona
 	out.wind_dir = Vector2(cos(heading), sin(heading))
 	out.strength = clampf(speed / 20.0, 0.0, 1.0)
 	return out
+
+## THE WEATHER THAT MATTERS (owner, Dec 5: "no wet road look unless it has rained that day; rain, wind and fog persist
+## and change driving and visibility"). The ground's wetness comes from the region's own weather history (the same
+## deterministic slots): every slot of rain soaks it toward that rain's `wet` (SOAK of the way a slot), every dry slot
+## dries it (half gone every DRY_HALF s). Fog and cloud never wet it; only what falls as rain does. HISTORY slots back
+## (a day) is all it remembers: a road that last saw rain yesterday morning is dry.
+const SOAK := 0.6
+const DRY_HALF := 5400.0
+const HISTORY := 72
+const DRY_BELOW := 0.04
+
+## does this type rain on the road (drizzle, rain, a storm, hail)
+static func rains(type: String) -> bool:
+	return float(TYPES.get(type, {}).get("rain", 0.0)) > 0.0
+
+## 0 (dry) .. 1 (soaked): how wet the ground is at this moment, from the rain of the last day
+static func wetness(region: String, unix_time: float, winter := false) -> float:
+	var hold := held()
+	var slot := floori(unix_time / SLOT)
+	var w := 0.0
+	for s in range(slot - HISTORY, slot + 1):
+		var t := hold if hold != "" else pick(region, s)
+		if winter:
+			t = wintry(t)
+		var dur := SLOT if s < slot else maxf(0.0, unix_time - s * SLOT)
+		var target := float(TYPES[t].get("wet", 0.0)) if rains(t) else 0.0
+		if target > w:
+			w = lerpf(w, target, 1.0 - pow(1.0 - SOAK, dur / SLOT))
+		else:
+			w *= pow(0.5, dur / DRY_HALF)
+	return w if w >= DRY_BELOW else 0.0
+
+## how well the tyres hold (1 dry; a soaked road, snow and hail take it down)
+static func grip(st: Dictionary, wet: float) -> float:
+	return clampf(1.0 - 0.3 * wet - 0.45 * float(st.get("snow", 0.0)) - 0.15 * float(st.get("hail", 0.0)), 0.35, 1.0)
+
+## the crosswind's push on a car at speed (m/s, map x/z): a breeze does nothing, a gale shoves it across the lanes
+static func crosswind(st: Dictionary) -> Vector2:
+	var over := maxf(0.0, float(st.get("wind", 0.0)) - 7.0)
+	var d: Vector2 = st.get("wind_dir", Vector2.ZERO)
+	return d * over * 0.1
+
+## how far eyes reach (a multiplier on sight): fog, snow, sand and heavy rain shorten it
+static func sight(st: Dictionary) -> float:
+	return clampf(1.0 - 0.55 * float(st.get("fog", 0.0)) - 0.15 * float(st.get("rain", 0.0)) - 0.2 * float(st.get("snow", 0.0)) - 0.2 * float(st.get("dust", 0.0)), 0.35, 1.0)
 
 ## The value the shaders read (project.godot `wind`): x, y = the direction it blows to (map x / z), z = strength 0..1,
 ## w = gust 0..1 for this instant (gust_t: seconds, any clock)

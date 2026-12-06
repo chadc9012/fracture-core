@@ -94,6 +94,10 @@ func launch(up: float) -> void:
 func airborne() -> bool:
 	return air > 0.0
 
+## the weather on the road (world/weather.gd `grip`, `crosswind`; the street sets them): 1 / zero = a dry, still day
+var road_grip := 1.0
+var wind_push := Vector2.ZERO
+
 func step(dt: float, throttle: float, steer: float, brake: float, boost := false) -> void:
 	var prof := profile
 	var nos := float(profile.get("nos", 0.0))
@@ -122,12 +126,16 @@ func step(dt: float, throttle: float, steer: float, brake: float, boost := false
 		if speed < DRIFT_HOLD or absf(steer) < 0.25 or (_drift_t > 0.45 and throttle < 0.15 and brake < 0.3):
 			drifting = false
 	# a drift's brake is the kick, not a stop: only a little of it slows the car
-	speed = Physics.advance(speed, throttle, brake * (0.3 if drifting else 1.0), prof, dt)
+	# a wet or snowy road: the brakes bite less
+	speed = Physics.advance(speed, throttle, brake * (0.3 if drifting else 1.0) * (0.5 + 0.5 * road_grip), prof, dt)
 	_braking = brake > 0.5 and not drifting
 	top_speed = maxf(top_speed, speed)
 	var slide := clampf(float(profile.get("slide", 0.0)), 0.0, 1.0)
 	if drifting:
 		slide = maxf(slide, DRIFT_SLIDE)
+	# a slick road: the back steps out, the travel lags the heading (the old cars too)
+	if road_grip < 1.0 and not hover:
+		slide = maxf(slide, (1.0 - road_grip) * 0.9)
 	node.rotation.y += Physics.yaw_delta(speed, steer, prof, dt) * (1.0 + slide * 0.35 * clampf(absf(speed) / 20.0, 0.0, 1.0)) * (1.35 if drifting else 1.0)
 	# the travel direction follows the heading at the grip's rate (instant on the old cars: no drift parts, no change)
 	if is_nan(travel):
@@ -142,6 +150,9 @@ func step(dt: float, throttle: float, steer: float, brake: float, boost := false
 	var dir := Vector3(-sin(travel), 0.0, -cos(travel))     # the node's -z at yaw `travel`
 	var before := node.position
 	var moved := before + dir * speed * dt
+	if wind_push != Vector2.ZERO and air <= 0.0:
+		var sway := wind_push * clampf(absf(speed) / 20.0, 0.0, 1.0) * (1.6 if hover else 1.0)
+		moved += Vector3(sway.x, 0.0, sway.y) * dt
 	var p := _resolve(moved)
 	if p != moved:
 		# a kerb or a wall: head-on the car stops short and loses most of its speed; a glancing scrape along it only

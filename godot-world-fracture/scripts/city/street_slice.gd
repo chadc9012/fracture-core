@@ -931,6 +931,7 @@ func _process(dt: float) -> void:
 	WetNight.follow(_rain, cam)
 	if not operator or not controls:
 		return
+	_weather_step(minf(dt, 0.05))
 	if cel:
 		cel.on = cel_forced or in_black_market() or (life != null and life.busy()) or (skate != null and skate.busy())
 	if mall_overlay or casino_overlay or condo_overlay or sports_overlay or garage_overlay or inventory_overlay or shop_overlay:
@@ -1499,22 +1500,30 @@ var _tree_feet: Array = []
 ## every paving material this slice made (tiles stream in later), so the night can wet them all
 var _pavings: Array[ShaderMaterial] = []
 
-func _wet_paving(sm: ShaderMaterial) -> void:
-	# the owner's Nov 15 plaza render: pale polished pavers under a film of water, mirroring every neon — lighter stone
-	# than the Nov 8 pass and fully wet
-	sm.set_shader_parameter("wet", 1.0)
-	sm.set_shader_parameter("puddle_noise", _noise_tex(0.004, 4, 512))
-	# dark wet stone, as the frame (the pale pavers read lilac under the night light; Nov 22 benchmark)
-	sm.set_shader_parameter("lo_col", Vector3(0.17, 0.17, 0.19))
-	sm.set_shader_parameter("hi_col", Vector3(0.25, 0.245, 0.26))
+## how wet each paving looks: 0 dry .. 1 soaked (world/weather.gd `wetness`, eased). Night: dark wet stone under a film
+## of water mirroring every neon (the owner's Nov 15 plaza render); Nexus by day: polished pale pavers with glossy
+## patches. Dry, the stone is matte and the puddles are gone (owner, Dec 5: "no wet road look unless it has rained").
+const PAVE_WET_NIGHT := [Vector3(0.17, 0.17, 0.19), Vector3(0.25, 0.245, 0.26)]
+const PAVE_DRY_NIGHT := [Vector3(0.30, 0.29, 0.29), Vector3(0.40, 0.39, 0.38)]
+const PAVE_DAY_NEXUS := [Vector3(0.55, 0.54, 0.52), Vector3(0.66, 0.64, 0.60)]
+func _wet_paving(sm: ShaderMaterial, w := -1.0) -> void:
+	if w < 0.0:
+		w = road_wet
+	if not sm.has_meta("puddles"):
+		sm.set_meta("puddles", true)
+		sm.set_shader_parameter("puddle_noise", _noise_tex(0.004, 4, 512))
+	if night:
+		sm.set_shader_parameter("wet", w)
+		if style != "coast":
+			sm.set_shader_parameter("lo_col", (PAVE_DRY_NIGHT[0] as Vector3).lerp(PAVE_WET_NIGHT[0], w))
+			sm.set_shader_parameter("hi_col", (PAVE_DRY_NIGHT[1] as Vector3).lerp(PAVE_WET_NIGHT[1], w))
+	else:
+		sm.set_shader_parameter("wet", w * 0.6)
 
-## Nexus by day: polished pale pavers, freshly hosed — a light sheen everywhere and shallow glossy patches that
-## catch the towers and the sky (owner's street frame)
 func _day_sheen(sm: ShaderMaterial) -> void:
-	sm.set_shader_parameter("wet", 0.32)
-	sm.set_shader_parameter("puddle_noise", _noise_tex(0.004, 4, 512))
-	sm.set_shader_parameter("lo_col", Vector3(0.55, 0.54, 0.52))
-	sm.set_shader_parameter("hi_col", Vector3(0.66, 0.64, 0.60))
+	sm.set_shader_parameter("lo_col", PAVE_DAY_NEXUS[0])
+	sm.set_shader_parameter("hi_col", PAVE_DAY_NEXUS[1])
+	_wet_paving(sm, road_wet)
 
 ## one reflection probe over the block, baked once: the mobile renderer has no SSR, so the glossy pavers and glass
 ## would otherwise mirror only the sky
@@ -1533,6 +1542,7 @@ func _day_probe() -> void:
 ## region_weather.gd node the regions use, over the street's own sun and sky — rain, fog, storms with lightning over
 ## the towers, the wind in the palms and banners' shaders. Nexus and Neon share the city climate; the coast its own.
 const StreetWeather := preload("res://scripts/region_weather.gd")
+const WeatherRules := preload("res://scripts/world/weather.gd")
 const WEATHER_REGION := { "nexus": "nexus", "neon": "neon-city", "coast": "azure-isles" }
 var weather: Node3D
 func _weather_setup() -> void:
@@ -1546,21 +1556,68 @@ func _weather_setup() -> void:
 	weather.focus_at = func() -> Vector3: return cam.global_position - cam.global_basis.z * 220.0
 	weather.setup(String(WEATHER_REGION.get(style, "nexus")), env, false)
 	weather.follow(cam)
+	# arrive to the ground as wet as it is now, not easing in from dry
+	wet_target = WeatherRules.wetness(String(weather.region_id), Time.get_unix_time_from_system(), bool(weather.winter))
+	_wet_check = WET_CHECK
+	_apply_wet(wet_target)
 
+## the mirror overlays on the road and both walks (night only); their strength follows the wetness
+var _wet_overlays: Array = []      # [[MeshInstance3D, ShaderMaterial, strength, base_wet]]
 func _wet_night() -> void:
 	var half := ROAD_W * 0.5
-	for sm: ShaderMaterial in _pavings:
-		_wet_paving(sm)
 	if WetNight.supported():
 		var road := WetNight.overlay_material(1.0, 0.6)
-		WetNight.overlay(world, Vector2(ROAD_W, LENGTH), Vector3(0, 0.0, 0), road)
-		var walks := WetNight.overlay_material(0.95, 0.55)
+		_wet_overlays.append([WetNight.overlay(world, Vector2(ROAD_W, LENGTH), Vector3(0, 0.0, 0), road), road, 1.0, 0.6])
 		for side: float in [-1.0, 1.0]:
-			WetNight.overlay(world, Vector2(WALK_W, LENGTH), Vector3(side * (half + WALK_W * 0.5), 0.18, 0), walks)
-	# a clear night after the rain (the owner's Nov 15 plaza render has no rain falling): the particles stay off
-	# unless RAIN is set
+			var walks := WetNight.overlay_material(0.95, 0.55)
+			_wet_overlays.append([WetNight.overlay(world, Vector2(WALK_W, LENGTH), Vector3(side * (half + WALK_W * 0.5), 0.18, 0), walks), walks, 0.95, 0.55])
+	_apply_wet(road_wet)
+	# the rain itself is region_weather.gd's (it falls when the weather rains); the old always-on particles stay off
 	if RAIN:
 		_rain = WetNight.rain(world, 700 if Phone.on_phone() else 1400)
+
+## THE WEATHER THAT MATTERS (owner, Dec 5): the ground is as wet as the day's rain left it (world/weather.gd
+## `wetness`, eased in over WET_EASE s) — the pavers' film, the puddles and the mirror overlays all follow it, by night
+## and by day; the weather in force changes driving (`grip`, `crosswind` on the car you drive) and how far the
+## troopers see (`sight`). The fog on the street is region_weather.gd's.
+const WET_CHECK := 5.0
+const WET_EASE := 20.0
+var road_wet := 0.0               # what's drawn now
+var wet_target := 0.0             # what the weather history says
+var _wet_check := -1.0
+
+func _apply_wet(w: float) -> void:
+	road_wet = clampf(w, 0.0, 1.0)
+	if night or style == "nexus":
+		for sm: ShaderMaterial in _pavings:
+			_wet_paving(sm, road_wet)
+	for o: Array in _wet_overlays:
+		var mi: MeshInstance3D = o[0]
+		var m: ShaderMaterial = o[1]
+		if is_instance_valid(mi):
+			mi.visible = road_wet > 0.02
+			m.set_shader_parameter("strength", float(o[2]) * road_wet)
+			m.set_shader_parameter("base_wet", float(o[3]) * road_wet)
+
+## the weather's hold on the street this frame
+func _weather_step(dt: float) -> void:
+	if not weather:
+		return
+	_wet_check -= dt
+	if _wet_check <= 0.0:
+		_wet_check = WET_CHECK
+		wet_target = WeatherRules.wetness(String(weather.region_id), Time.get_unix_time_from_system(), bool(weather.winter))
+	if absf(wet_target - road_wet) > 0.001:
+		_apply_wet(move_toward(road_wet, wet_target, dt / WET_EASE))
+	var st: Dictionary = weather.shown if not weather.shown.is_empty() else weather.current
+	# a scripted run (the tests) on the live clock's weather drives and fights in the calm: only a held weather bites
+	if controls and bool(controls.get("scripted")) and WeatherRules.held() == "":
+		st = {}
+	if enemies:
+		enemies.sight_mult = WeatherRules.sight(st)
+	if driving_car:
+		driving_car.road_grip = WeatherRules.grip(st, road_wet if not st.is_empty() else 0.0)
+		driving_car.wind_push = WeatherRules.crosswind(st)
 
 # --------------------------------------------------------------------------------------------- loading models
 ## a Meshy prop scaled so its height is `height` metres, base on the ground, centred on x/z

@@ -60,6 +60,8 @@ const TYPES := {
 	"drone": { "name": "Surveillance Drone", "frame": "", "plating": "", "optics": "cyan", "hull": 22.0, "range": 9.0, "speed": 0.9, "damage": 3.0, "cool": 0.9, "burst": 2, "spread": 0.06, "melee": false, "fly": 4.0, "weapon": "", "scale": 1.0, "poise": 25.0, "evade": 0.0, "guard": "", "role": "suppress", "aggro": 0.5 },
 }
 const SIGHT := 40.0
+## the weather on their eyes (world/weather.gd `sight`; the street sets it): fog, snow and sand shorten how far they see
+var sight_mult := 1.0
 const RESPAWN := 8.0
 const STUCK_S := 1.2          # seconds wanting to move but going nowhere before a step-off
 const STUCK_SPEED := 0.4      # m/s: slower than this while pushing is "going nowhere"
@@ -641,7 +643,7 @@ func _step_enemy(e: Enemy, dt: float) -> void:
 	if friendly and e.state == State.ENGAGE:
 		e.state = State.PATROL
 	# Shroud smoke (grenades.gd): nothing sees into or out of it past SMOKE_SIGHT of its range
-	var sight := SIGHT
+	var sight := SIGHT * sight_mult
 	var gr: Node = gunplay.get("grenades") if gunplay else null
 	if gr and not gr.live.is_empty() and (gr.in_smoke(foe_pos) or gr.in_smoke(m.position)):
 		sight = SIGHT * float(gr.SMOKE_SIGHT)
