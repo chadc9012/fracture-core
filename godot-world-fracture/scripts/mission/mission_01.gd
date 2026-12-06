@@ -1,7 +1,7 @@
 extends "res://scripts/city/street_slice.gd"
 ## Mission 01 — THE FRACTURE, playable. One Nexus City block and the Nexus City Residences above it:
-##   Apartment 1204 (wardrobe, kitchen, phone, TV) -> the 12th-floor corridor -> the lobby (Mara, Ellis, the mail room)
-##   -> the Fracture: elevators dead, the stairs to the Sky Lounge on 11 (Mara is trapped there) -> the lobby doors ->
+##   Apartment 1204 (wardrobe, kitchen, phone, TV) -> the 12th-floor corridor -> the lobby (Lena, Ellis, the mail room)
+##   -> the Fracture: elevators dead, the stairs to the Sky Lounge on 11 (Lena is trapped there) -> the lobby doors ->
 ##   the street breaks open (cinematic) -> the Breach fight, powers waking (m01_story.gd) -> mission complete.
 ## The street is the street slice's (wet asphalt, palms, café, Meshy blocks, cars); the interiors are built here with real
 ## PBR materials (materials.gd). Third-person on foot (player.gd), Fracture echoes (echo.gd), a HUD in the style of the
@@ -1052,9 +1052,9 @@ func _lounge() -> void:
 	for k in 6:
 		var d := _solid(Vector3(randf_range(0.6, 1.4), randf_range(0.2, 0.5), randf_range(0.6, 1.4)), c + Vector3(6.0 + randf_range(-1, 1), 0.2, -4.0 + randf_range(-1, 1)), Materials.pbr("brushed_concrete", Color(0.6, 0.6, 0.62), 1.0))
 		d.rotation = Vector3(randf() * 0.4, randf() * PI, randf() * 0.4)
-	# Mara, trapped by the seats; the stairs on down
+	# Lena, trapped by the seats; the stairs on down
 	_person("mara_trapped", "woman.glb", c + Vector3(-4.6, 0, 0.6), PI * 0.2, func() -> void: _npc("mara_trapped", "f-athletic", "female", "nyx", c + Vector3(-4.6, 0, 0.6), PI * 0.2))
-	_interact("lounge", c + Vector3(-4.6, 0, 0.6), 2.0, "Free Mara", func() -> void:
+	_interact("lounge", c + Vector3(-4.6, 0, 0.6), 2.0, "Free Lena", func() -> void:
 		_say(story.rescue())
 		_update_hud()
 		var m: Node3D = _npcs.get("mara_trapped")
@@ -1094,7 +1094,7 @@ func _lobby() -> void:
 		_box(Vector3(5.02, 0.06, 0.02), c + Vector3(0, 0.3, -5.49), flat(PURPLE, 0.3, 0.0, 5.0))
 	_person("ellis", "concierge.glb", c + Vector3(0, 0, -7.3), 0.0, func() -> void: _npc("ellis", "m-distinguished", "male", "cipher", c + Vector3(0, 0, -7.3), 0.0))
 	_interact("lobby", c + Vector3(0, 0, -5.0), 1.6, "Talk to Ellis", func() -> void: _say([["ELLIS", ["Welcome home. Lifts are behind you, the directory lists every floor.", "Something came for 12-04 this morning. It's in your box.", "The court on 3 is free most mornings."][randi() % 3]]]), func() -> bool: return story.phase == "MORNING")
-	# the lounge (south-west) where Mara sits in the morning
+	# the lounge (south-west) where Lena sits in the morning
 	if not _hero("sofa.glb", 0.9, c + Vector3(-7.2, 0, 6.8), 180.0):
 		var sofa := Materials.surface("fabric_pattern_07", Color(0.55, 0.53, 0.56), 0.5)
 		_solid(Vector3(3.6, 0.45, 1.0), c + Vector3(-7.0, 0.23, 6.8), sofa)
@@ -1104,7 +1104,7 @@ func _lobby() -> void:
 	_armchair(c + Vector3(-10.4, 0, 3.4), 120.0, Color(0.55, 0.53, 0.56))
 	_solid(Vector3(1.8, 0.4, 1.0), c + Vector3(-6.6, 0.2, 4.8), _stone_top())
 	_person("mara", "woman.glb", c + Vector3(-5.0, 0, 5.2), PI * 0.8, func() -> void: _npc("mara", "f-athletic", "female", "nyx", c + Vector3(-5.0, 0, 5.2), PI * 0.8))
-	_interact("lobby", c + Vector3(-5.0, 0, 5.2), 2.0, "Say hi to Mara", func() -> void: _say([["MARA", "Morning, neighbor! Coffee in the Sky Lounge later? Eleventh floor. Don't be late."]]), func() -> bool: return story.phase == "MORNING", "neighbour")
+	_interact("lobby", c + Vector3(-5.0, 0, 5.2), 2.0, "Say hi to Lena", func() -> void: _say([["LENA", "Morning, neighbor! Coffee in the Sky Lounge later? Eleventh floor. Don't be late."]]), func() -> bool: return story.phase == "MORNING", "neighbour")
 	# the mail room alcove (west wall): a grid of lockers
 	_solid(Vector3(0.6, 3.0, 6.0), c + Vector3(-12.6, 1.5, -2.0), flat(Color(0.2, 0.2, 0.22), 0.4, 0.6))
 	for r in 5:
@@ -1130,7 +1130,7 @@ func _lobby() -> void:
 	_text("EXIT", c + Vector3(12.8, 3.8, 3.0), -PI / 2, Color(0.2, 1.0, 0.3), 48, 0.007)
 	_interact("lobby", c + Vector3(11.6, 0, 3.0), 2.0, "Out to the street", func() -> void:
 		if story.phase == "MORNING":
-			_say([["ELLIS", "Heading out already? Finish your morning first — Mara's been asking after you."]])
+			_say([["ELLIS", "Heading out already? Finish your morning first — Lena's been asking after you."]])
 		else:
 			_exit_to_street(), func() -> bool: return true, "front")
 	# background residents
@@ -1286,7 +1286,7 @@ func _sleeping(on: bool) -> void:
 		op.visible = not on
 
 ## after the Fracture (played, skipped or loaded from a save): the cracks, the split sky, the dead TV, the buckled door,
-## the alarm, the siren; NOVA's interface closes and the building's warnings and Mara's call come through
+## the alarm, the siren; NOVA's interface closes and the building's warnings and Lena's call come through
 func _after_fracture(fresh: bool) -> void:
 	if _alarm_set:
 		return
@@ -1774,7 +1774,7 @@ func _mission_complete() -> void:
 		if not it.is_empty():
 			Gear.save(gear)
 			drop_line = "\nThe anchor dropped: %s" % Gear.drop_text(it)
-	(_complete.get_child(0).get_child(1) as Label).text = "+%d XP    +%d Nex%s%s" % [rw.xp, rw.nex, "\nMara got out with you." if story.rescued else "", drop_line]
+	(_complete.get_child(0).get_child(1) as Label).text = "+%d XP    +%d Nex%s%s" % [rw.xp, rw.nex, "\nLena got out with you." if story.rescued else "", drop_line]
 	_complete.visible = true
 	_release_mouse()
 	finished.emit()
@@ -1970,7 +1970,7 @@ func _next_line() -> void:
 		return
 	var l: Array = _lines.pop_front()
 	_sub_name.text = String(l[0]) if String(l[0]) != "PLAYER" else "YOU"
-	_sub_name.add_theme_color_override("font_color", { "NOVA": Color(0.4, 0.9, 1.0), "MARA": Color(1.0, 0.7, 0.4), "ELLIS": GOLD, "BUILDING": Color(1.0, 0.35, 0.3), "NEXUS ALERT": Color(1.0, 0.35, 0.3) }.get(String(l[0]), Color(0.85, 0.85, 0.9)))
+	_sub_name.add_theme_color_override("font_color", { "NOVA": Color(0.4, 0.9, 1.0), "LENA": Color(1.0, 0.7, 0.4), "MARA": Color(1.0, 0.7, 0.4), "ELLIS": GOLD, "BUILDING": Color(1.0, 0.35, 0.3), "NEXUS ALERT": Color(1.0, 0.35, 0.3) }.get(String(l[0]), Color(0.85, 0.85, 0.9)))
 	_sub_text.text = String(l[1])
 	_sub_text.get_parent().visible = true
 	_line_t = clampf(String(l[1]).length() * 0.06, 2.6, 6.5)

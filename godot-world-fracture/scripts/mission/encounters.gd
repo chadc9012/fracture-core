@@ -17,6 +17,7 @@ extends RefCounted
 const DATA := "res://data/dialogue/unique_encounters.json"
 const Gear := preload("res://scripts/gear/gear_store.gd")
 const Progression := preload("res://scripts/progress/progression.gd")
+const Claims := preload("res://scripts/mission/unique_claims.gd")
 const WORLD_R := 30.0    # metres from a clue's POI
 const SITE_R := 45.0     # metres from the lair
 ## completion is per operator; this build has one operator per profile, so its id is fixed (the web keys by class)
@@ -88,7 +89,31 @@ static func is_done(p: Dictionary, eid: String) -> bool:
 ## the main story has reached the place where its rumours start
 static func is_open(p: Dictionary, e: Dictionary) -> bool:
 	var after := String(e.get("after", ""))
+	# a claimed unique is gone for everyone (unique_claims.gd): no lead, no fight, no replay
+	if Claims.is_claimed(p, String(e.get("id", ""))):
+		return false
 	return after == "" or (p.get("aftershock_done", []) as Array).has(after)
+
+## the claimer's pay (owner, Dec 6: "give the players that defeated the unique encounter a title and amazing rewards that
+## are like no other"): the encounter's own relic, its XP and Nex, and a title nobody else can hold. Paid once, only when
+## the claim board accepted this kill (unique_encounter.gd) — a kill that lost the race pays nothing.
+static func claim_rewards(p: Dictionary, eid: String) -> Array:
+	var e := by_id(eid)
+	if e.is_empty():
+		return []
+	var lines := clear(p, eid)
+	if eid == "vyrak":
+		# a Vyrak claim posted late (unique_claims.gd post_pending): his own title with the claim's
+		var sov: GDScript = load("res://scripts/mission/sky_sovereign.gd")
+		sov.slay(p, String(p.get("callsign", "")), int(Time.get_unix_time_from_system() * 1000.0))
+	var boss_name := String(e.get("boss_name", e.get("name", eid)))
+	var title := Claims.title_for(boss_name)
+	var titles: Array = p.get("titles", []) if p.get("titles") is Array else []
+	if not titles.has(title):
+		titles.append(title)
+	p["titles"] = titles
+	lines.append("TITLE · " + title + " — nobody else in the world can earn it")
+	return lines
 
 ## records a clue (idempotent). {"new": bool, "discovered": bool, "toast": [lines]}
 static func record_clue(p: Dictionary, eid: String, cid: String) -> Dictionary:

@@ -84,7 +84,7 @@ var _streams := {}
 
 const SPEAKER_COLOR := {
 	"NOVA": Color(0.55, 0.85, 1.0), "PLAYER": Color(0.95, 0.85, 0.6), "NEWS": Color(0.9, 0.9, 0.95),
-	"MARA": Color(1.0, 0.7, 0.45), "BUILDING": Color(1.0, 0.4, 0.35), "RADIO": Color(0.8, 0.85, 0.95),
+	"MARA": Color(0.55, 0.85, 1.0), "LENA": Color(1.0, 0.7, 0.45), "ROOK": Color(0.9, 0.75, 0.5), "KADE": Color(0.95, 0.5, 0.45), "BUILDING": Color(1.0, 0.4, 0.35), "RADIO": Color(0.8, 0.85, 0.95),
 	"CIVILIAN": Color(0.85, 0.85, 0.85), "RESIDENT": Color(0.85, 0.85, 0.85), "VYRAK": Color(1.0, 0.45, 0.3),
 }
 

@@ -63,6 +63,7 @@ func _ready() -> void:
 	# its size, so the design size turns with the screen (540 × 1170 upright, 1170 × 540 on its side)
 	get_tree().root.size_changed.connect(_fit_design_size)
 	_fit_design_size()
+	_unique_claims.call_deferred()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)   # the overlays (title, settings, operator) fill the window
 	var bg := ColorRect.new()
 	bg.color = Data.BG
@@ -2099,3 +2100,29 @@ func _fit_design_size() -> void:
 	var want := Vector2i(1170, 540) if sz.x > sz.y else Vector2i(540, 1170)
 	if r.content_scale_size != want:
 		r.content_scale_size = want
+
+
+## the unique-claim board (unique_claims.gd): read it at start so lairs and the journal know who claimed what, and send a
+## kill made offline; a late kill that still wins is paid now
+func _unique_claims() -> void:
+	var Claims := preload("res://scripts/mission/unique_claims.gd")
+	var Store := preload("res://scripts/gear/gear_store.gd")
+	# the network is slow: work on a scratch copy and write only the claim fields onto a fresh read of the profile, so
+	# nothing the player did meanwhile is lost
+	var scratch := Store.profile_load()
+	var pend: Variant = scratch.get("unique_claim_pending")
+	var won_id := ""
+	if pend is Dictionary:
+		var res: Dictionary = await Claims.post_pending(self, scratch)
+		if String(res.get("state", "")) == "won":
+			won_id = String((pend as Dictionary).get("uniqueId", ""))
+	await Claims.fetch(self, scratch)
+	var p := Store.profile_load()
+	p["unique_claims"] = scratch.get("unique_claims", {})
+	if scratch.has("unique_claim_pending"):
+		p["unique_claim_pending"] = scratch.unique_claim_pending
+	else:
+		p.erase("unique_claim_pending")
+	if won_id != "":
+		preload("res://scripts/mission/encounters.gd").claim_rewards(p, won_id)
+	Store.profile_save(p)

@@ -1,4 +1,5 @@
 extends "res://scripts/mission/campaign.gd"
+const Claims := preload("res://scripts/mission/unique_claims.gd")
 ## A hidden unique encounter's lead-in mission and its fight (owner, Nov 23): one mission of
 ## data/dialogue/unique_encounters.json (tools/campaign/unique/encounters.py) on the campaign runner — its sets, cast,
 ## voiced lines and kinds — opened from the ENCOUNTER JOURNAL once the encounter is discovered (encounters.gd). The last
@@ -77,11 +78,55 @@ func _summon_boss(id: String) -> void:
 func _on_boss_down(_bid: String, _reward: Dictionary) -> void:
 	var eid := String(encounter.get("id", ""))
 	if eid == Sovereign.ID:
-		_sovereign_slain()
+		# Vyrak too is one claim for the whole game (owner, Dec 6: "not just Vyrak"): his title and fang only on the win
+		var sign := String(CharacterStore.load_look().get("name", ""))
+		var p := Gear.profile_load()
+		var res: Dictionary = await Claims.claim(self, p, eid, sign, _party())
+		Gear.profile_save(p)
+		match String(res.get("state", "")):
+			"lost":
+				controls.toast("TOO LATE · %s claimed the Sky Sovereign first. He is gone for good." % Claims.party_text(res.claim))
+				_complete()
+			"offline":
+				controls.toast("CLAIM WAITING · no connection. Your kill is sent when you are back online — the first kill the world records wins.")
+				_complete()
+			_:
+				_sovereign_slain()
 		return
-	for l in Encounters.with_profile(func(p: Dictionary) -> Array: return Encounters.clear(p, eid)):
-		controls.toast(String(l))
+	if not Claims.claimable(eid):
+		# story-locked and returning uniques stay replayable (unique_claims.gd NOT_CLAIMABLE)
+		for l in Encounters.with_profile(func(p: Dictionary) -> Array: return Encounters.clear(p, eid)):
+			controls.toast(String(l))
+		_complete()
+		return
+	await _claim(eid, String(encounter.get("boss_name", encounter.get("name", eid))))
 	_complete()
+
+## one claim per unique for the whole game (owner, Dec 6): the server's first accepted kill wins; the party shares it
+func _claim(eid: String, boss_name: String) -> void:
+	var sign := String(CharacterStore.load_look().get("name", ""))
+	var p := Gear.profile_load()
+	var res: Dictionary = await Claims.claim(self, p, eid, sign, _party())
+	match String(res.get("state", "")):
+		"won":
+			for l in Encounters.claim_rewards(p, eid):
+				controls.toast(String(l))
+			controls.toast("UNIQUE CLAIMED · %s defeated %s — the whole world knows" % [Claims.party_text(res.claim), boss_name])
+		"lost":
+			controls.toast("TOO LATE · %s claimed %s first. It is gone for good." % [Claims.party_text(res.claim), boss_name])
+		"offline":
+			controls.toast("CLAIM WAITING · no connection. Your kill is sent when you are back online — the first kill the world records wins.")
+		_:
+			for l in Encounters.clear(p, eid):
+				controls.toast(String(l))
+	Gear.profile_save(p)
+
+## the callsigns of the co-op party in this fight (unique_encounter runs on the campaign runner's co-op), the player first
+func _party() -> Array:
+	var out: Array = []
+	if coop and coop.has_method("callsigns"):
+		out = coop.callsigns()
+	return out
 
 ## the Sky Sovereign falls: once per profile — the stamp and title (sky_sovereign.gd), the pay (Encounters.clear), then the
 ## world-first check against every save (the web's /api/world-firsts once the stamp has synced; offline it just says SLAIN)

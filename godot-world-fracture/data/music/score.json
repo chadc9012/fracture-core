@@ -1,0 +1,275 @@
+{
+ "about": "Every mission's own score (owner, Dec 6). Cue ids are what a chapter's `music` names (tools/campaign/story/ch*.py). type: tension, action, boss, emotional, mystery, grand, dark. theme: a recurring theme shared across missions (one file in audio/score/themes). The owner's tracks go to audio/score/m<mission>/<cue>.ogg or audio/score/themes/<cue>.ogg; tools/make_score.py writes placeholders under audio/score/placeholder/.",
+ "missions": {
+  "06": {
+   "title": "The First Siege",
+   "cues": {
+    "siege_alarm": {
+     "scene": "The alarm in Haven-01's command center",
+     "type": "tension",
+     "direction": "Large-scale orchestral percussion, distant military communications, heavy impacts and layered battlefield ambience; the music should make the player feel surrounded.",
+     "prompt": "Cinematic military tension, red-alert command center, low orchestral pulse, distant war drums building, radio chatter texture, dark hybrid, 70 bpm, ominous, loopable"
+    },
+    "siege_wall": {
+     "scene": "Defending the outer wall, three lanes",
+     "type": "action",
+     "direction": "Large-scale orchestral percussion and layered battlefield ambience; the player is surrounded.",
+     "prompt": "Epic hybrid orchestral battle music, defending a fortress wall, driving taiko and snare, urgent string ostinato, brass hits, 130 bpm, relentless, loopable"
+    },
+    "siege_beast": {
+     "scene": "The Siege Beast, three phases",
+     "type": "boss",
+     "direction": "Powerful low-frequency impacts, heavy creature movement and distorted energy sounds; each attack a distinct audio warning.",
+     "prompt": "Massive monster boss battle, colossal siege creature, sub-bass impacts, giant taiko, distorted brass, aggressive strings, 140 bpm, phase-escalating, loopable"
+    },
+    "harbinger_theme": {
+     "scene": "The Harbinger's arrival (recurring)",
+     "type": "dark",
+     "direction": "The soundtrack drops away; silence, distorted communications, subtle changes; its voice intelligent, controlled, unsettling.",
+     "prompt": "Dark villain theme, intelligent and controlled, low brass motif, restrained choir, distorted electronic textures, slow, menacing, minimal, recurring leitmotif",
+     "theme": "harbinger",
+     "motif": "harbinger"
+    },
+    "siege_assault": {
+     "scene": "Harbinger's coordinated assault and the inner gate",
+     "type": "action",
+     "direction": "Coordinated enemy formations; the score gets more organized and relentless after the Harbinger appears.",
+     "prompt": "Relentless hybrid orchestral combat, synchronized enemy assault, marching percussion, dark ostinato strings, low brass, 135 bpm, loopable"
+    },
+    "cole_theme": {
+     "scene": "Cole's choice (recurring Cole theme)",
+     "type": "emotional",
+     "direction": "Restrained music, no dramatic vocal choir, no exaggerated heroic speech; silence and environment carry the scene.",
+     "prompt": "Restrained emotional cinematic piece, solo cello and soft strings, sacrifice, quiet resolve, no choir, no percussion, slow, recurring character theme",
+     "theme": "cole",
+     "motif": "cole"
+    },
+    "cole_last_stand": {
+     "scene": "Captain Cole's last stand",
+     "type": "emotional",
+     "direction": "Restrained; allow silence and environmental audio to carry the scene.",
+     "prompt": "Tragic last-stand cinematic underscore, soft heartbeat pulse, sustained low strings, solo cello melody, restrained, devastating, no choir",
+     "motif": "cole"
+    },
+    "genesis_mystery": {
+     "scene": "The hidden facility, the Subject Six revelation",
+     "type": "mystery",
+     "direction": "Subtle atmospheric score with unfamiliar electronic textures; discovery and unease rather than explanation.",
+     "prompt": "Mysterious sci-fi discovery score, abandoned research facility, unfamiliar electronic textures, sparse bells, low pad, unease, slow, loopable"
+    }
+   }
+  },
+  "07": {
+   "title": "Beneath the Ashes",
+   "cues": {
+    "memorial": {
+     "scene": "Haven-01 memorial (recognizable on return)",
+     "type": "emotional",
+     "direction": "Solo piano introduces the melody; low strings; a distant cello carries Cole's motif. No heavy percussion, no heroic choir.",
+     "prompt": "Quiet memorial theme, solo piano melody, low strings, distant cello, grief and resolve, slow, intimate, no percussion",
+     "motif": "cole"
+    },
+    "eastern_district": {
+     "scene": "Into the eastern district, restoring power",
+     "type": "tension",
+     "direction": "A darker investigative theme after the memorial.",
+     "prompt": "Dark investigative cinematic music, ruined city after a siege, low pulse, sparse percussion, uneasy strings, 80 bpm, loopable"
+    },
+    "ambush": {
+     "scene": "The underground ambush",
+     "type": "action",
+     "direction": "Low repeating pulse; irregular metallic percussion as enemies appear; electronic distortion following the Stalkers; accelerates when the Brute enters; stops abruptly at the end.",
+     "prompt": "Underground ambush action music, metallic irregular percussion, low string tension, electronic distortion, accelerating, 125 bpm, loopable"
+    },
+    "lockdown": {
+     "scene": "Security lockdown firefight",
+     "type": "action",
+     "direction": "Deep orchestral percussion, rapid strings, electronic rhythmic pulses following the security system, brass accents.",
+     "prompt": "Fast hybrid orchestral action, security lockdown, rapid strings, electronic rhythmic pulses, brass accents, 140 bpm, loopable"
+    },
+    "research_guardian": {
+     "scene": "The Research Guardian, three phases",
+     "type": "boss",
+     "direction": "Intro: heavy low brass, slow percussion, wordless dark choir, rising electronic tone. P1 rhythmic strings; P2 faster percussion, aggressive brass; P3 darker main theme, full crescendo.",
+     "prompt": "Boss battle against a research facility guardian machine, heavy low brass, dark wordless choir, rising electronic tone, escalating orchestral percussion, 135 bpm, phase-escalating, loopable"
+    },
+    "facility_escape": {
+     "scene": "Escaping the collapsing facility",
+     "type": "action",
+     "direction": "Urgent strings, deep rhythmic percussion, heavy impacts with structural failures, rising to a full crescendo at the elevator.",
+     "prompt": "Escape sequence cinematic action, collapsing facility, urgent string ostinato, heavy orchestral impacts, rising crescendo, 150 bpm, loopable"
+    },
+    "ashes_remember": {
+     "scene": "The Ashes Remember (closing)",
+     "type": "mystery",
+     "direction": "A dark orchestral mystery theme.",
+     "prompt": "Dark orchestral mystery theme, night city, unanswered questions, low strings, distant choir, slow, ominous"
+    },
+    "genesis_mystery": {
+     "scene": "The research complex, the missing researchers, the Genesis archive",
+     "type": "mystery",
+     "direction": "A mysterious atmospheric hybrid score for the Genesis revelation; music briefly drops during major reveals.",
+     "prompt": "Mysterious atmospheric hybrid score, secret research complex, Genesis revelation, unfamiliar electronic textures, low choir, sparse bells, slow, uneasy, loopable"
+    }
+   }
+  },
+  "08": {
+   "title": "The Broken Alliance",
+   "cues": {
+    "command_tension": {
+     "scene": "The unwanted transmission; travel east",
+     "type": "tension",
+     "direction": "A restrained low-string motif interrupted by radio interference; resolves into a determined travel theme.",
+     "prompt": "Restrained low string motif with radio interference textures, tense command room, resolving into a determined travel theme, 85 bpm"
+    },
+    "kade_theme": {
+     "scene": "Commander Kade",
+     "type": "tension",
+     "direction": "Composed, suspicious, exhausted: a guarded new ally.",
+     "prompt": "Guarded tense character theme, military commander, suspicion, low strings and soft snare, 75 bpm"
+    },
+    "tunnel_search": {
+     "scene": "The missing patrol in the flooded tunnels",
+     "type": "tension",
+     "direction": "Searching a flooded tunnel with flickering lights.",
+     "prompt": "Creeping underground search music, flooded tunnels, dripping textures, low drone, sparse metallic hits, slow, tense"
+    },
+    "tunnel_pursuit": {
+     "scene": "Tunnel pursuit",
+     "type": "action",
+     "direction": "Fast hybrid cue, pulsing low strings and sharp percussion; electronic rhythms follow the drones; a short escape climax at the lift.",
+     "prompt": "Fast hybrid action chase in tunnels, pulsing low strings, sharp percussion, electronic rhythms, escape climax, 145 bpm, loopable"
+    },
+    "relay_discovery": {
+     "scene": "The relay complex and its console",
+     "type": "mystery",
+     "direction": "A restrained discovery theme when the central display activates.",
+     "prompt": "Restrained discovery theme, ancient relay machine, glowing channels, low choir pad, bells, slow, wonder and dread"
+    },
+    "relay_guardian": {
+     "scene": "The Relay Guardian, three phases",
+     "type": "boss",
+     "direction": "A powerful brass statement, deep percussion and a mysterious electronic motif; it pauses as the Guardian activates, then a heavy combat rhythm.",
+     "prompt": "Boss battle against an ancient relay guardian construct, powerful brass statement, deep percussion, mysterious electronic motif, heavy combat rhythm, 138 bpm, phase-escalating, loopable"
+    },
+    "aetherion_reveal": {
+     "scene": "The planetary map: Aetherion",
+     "type": "mystery",
+     "direction": "A connection established; the five-note motif hinted.",
+     "prompt": "Mysterious reveal theme, planetary hologram, distant five-note bell motif, low choir, awe, slow",
+     "motif": "five"
+    }
+   }
+  },
+  "09": {
+   "title": "The Five",
+   "cues": {
+    "aetherion_arrival": {
+     "scene": "The journey to Aetherion",
+     "type": "grand",
+     "direction": "Sweeping strings for scale, horns and low brass for grandeur, a distant choir for mystery, subtle electronics; ancient, vast, important.",
+     "prompt": "Grand cinematic arrival theme, ancient mountain civilization, sweeping strings, french horns, distant choir, subtle electronics, majestic, 90 bpm",
+     "motif": "five"
+    },
+    "threshold_defenders": {
+     "scene": "The Threshold Defenders",
+     "type": "action",
+     "direction": "Rhythmic strings, low brass, controlled percussion; the Aetherion melody in an aggressive arrangement.",
+     "prompt": "Focused action cue, ancient automated defenders, rhythmic strings, low brass, controlled percussion, heroic ancient melody, 125 bpm, loopable"
+    },
+    "first_keeper": {
+     "scene": "The First Keeper",
+     "type": "mystery",
+     "direction": "Age, authority and an unfamiliar relationship with the ancient structure.",
+     "prompt": "Ancient enigmatic presence theme, deep choir, slow bells, sustained strings, authority and mystery, slow",
+     "motif": "five"
+    },
+    "five_motif": {
+     "scene": "The Five (recurring five-note motif)",
+     "type": "mystery",
+     "direction": "A distinctive five-note motif associated with the ancient system and the Five; returns in later chapters.",
+     "prompt": "Five-note ancient leitmotif, bells and low choir, mysterious and sacred, slow, recurring theme",
+     "theme": "five",
+     "motif": "five"
+    },
+    "aetherion_trials": {
+     "scene": "The resonance bridge and the Hall of Echoes",
+     "type": "mystery",
+     "direction": "Puzzles in an ancient place.",
+     "prompt": "Ancient puzzle chamber music, floating platforms, resonant tones, soft pulse, curiosity, slow"
+    },
+    "broken_passage": {
+     "scene": "The Broken Passage fight",
+     "type": "action",
+     "direction": "A cinematic combat piece on the Aetherion theme with stronger percussion and brass; a choir layer as the passage opens.",
+     "prompt": "Cinematic combat on an ancient heroic theme, strong percussion and brass, choir layer rising, 130 bpm, loopable"
+    },
+    "outer_seal_guardian": {
+     "scene": "The Outer Seal Guardian, three phases",
+     "type": "boss",
+     "direction": "A slow orchestral build with deep brass, choir and heavy percussion; the five-note motif appears for the first time; then a powerful battle theme. At the end the motif remains alone.",
+     "prompt": "Colossal ancient guardian boss battle, deep brass, choir, heavy percussion, five-note motif, slow build into powerful battle theme, 132 bpm, phase-escalating, loopable",
+     "motif": "five"
+    },
+    "first_seal": {
+     "scene": "The warning at the First Seal",
+     "type": "mystery",
+     "direction": "The five-note motif alone, fading.",
+     "prompt": "Sparse five-note motif on bells over a low drone, the edge of an ancient boundary, ominous calm, slow",
+     "motif": "five"
+    }
+   }
+  },
+  "10": {
+   "title": "The First War",
+   "cues": {
+    "first_war": {
+     "scene": "Before the offensive (the campaign war theme)",
+     "type": "grand",
+     "direction": "One of Chapter 1's largest statements: full brass, powerful percussion, rapid strings, electronic pulses, the five-note motif and a phrase for the player's resistance.",
+     "prompt": "Epic campaign war theme, armies preparing, full orchestral brass, powerful percussion, rapid strings, electronic pulses, five-note motif, heroic resistance melody, 100 bpm",
+     "motif": "five"
+    },
+    "front_line": {
+     "scene": "Breaking the front line",
+     "type": "action",
+     "direction": "Fast, aggressive orchestral action; changes when each position falls; a victory accent at the command relay.",
+     "prompt": "Fast aggressive orchestral battle music, assaulting enemy lines, driving percussion, brass and strings, 145 bpm, loopable"
+    },
+    "anchors": {
+     "scene": "Destroying the Fracture anchors",
+     "type": "action",
+     "direction": "Heavy percussion for the first, faster strings for the second, a rising theme culminating at the central anchor.",
+     "prompt": "Rising orchestral action, destroying giant energy anchors, heavy percussion, fast strings, culminating hits, 140 bpm, loopable"
+    },
+    "causeway": {
+     "scene": "The Broken Causeway",
+     "type": "action",
+     "direction": "Fast cinematic battle music.",
+     "prompt": "Fast cinematic battle music, collapsing causeway, relentless percussion, string ostinato, brass, 150 bpm, loopable"
+    },
+    "harbinger_battle": {
+     "scene": "Harbinger, three phases",
+     "type": "boss",
+     "direction": "The war theme disappears: a dark, controlled theme with low brass, restrained choir and distorted electronics; P2 escalating percussion; P3 full climax; the score cuts out at the decisive strike.",
+     "prompt": "Villain boss battle, dark controlled theme, low brass leitmotif, restrained choir, distorted electronics, escalating to full cinematic climax, 128 bpm, phase-escalating, loopable",
+     "motif": "harbinger"
+    },
+    "seal_restoration": {
+     "scene": "Securing the First Seal and its aftermath",
+     "type": "grand",
+     "direction": "A powerful resolution: the five-note motif with a broader theme, rising strings, brass, restrained choir; victory, but not complete safety.",
+     "prompt": "Powerful orchestral resolution, ancient seal restored, five-note motif with broad theme, rising strings, restrained choir, hopeful but uneasy, 80 bpm",
+     "motif": "five"
+    },
+    "chapter_finale": {
+     "scene": "The War Has Begun (Chapter 1 finale)",
+     "type": "dark",
+     "direction": "A grand cinematic mystery theme as distant structures answer.",
+     "prompt": "Grand cinematic mystery finale, distant ancient structures awakening, low brass, choir, rising unresolved ending, slow",
+     "motif": "five"
+    }
+   }
+  }
+ }
+}

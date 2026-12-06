@@ -1,357 +1,568 @@
-"""Chapter 1 — The Aftershock, Missions 8–10 (the chapter tracker's "The Broken Alliance", "The Five", "The First War"),
-written to follow the owner's Missions 2–7 (tools/campaign/aftershock.py) out of Beneath the Ashes.
+"""Chapter 1 — The Awakening, Missions 6–10: the owner's full scripts (Dec 6, docs/story/fracture-descent/
+mission-06-the-first-siege.txt, mission-07-beneath-the-ashes.txt, missions-08-10-chapter-1-finale.txt), every spoken line
+verbatim and in the script's order. Missions 2–5 are still the earlier screenplays in tools/campaign/aftershock.py until
+the owner's new scripts for them arrive.
 
-Story bible (owner, Dec 6): Mission 8 pursues the Relay Guardian (Crane's construct, wired into the Spire relay) and the
-Ascendancy connection; the relay network names the Five and points to Aetherion. Mission 9 goes down through the archive
-into Aetherion: the Outer Seal Guardian and the First Keeper (the echo Ilyra Sen left at the seal; Ilyra herself is found
-in Eldergrove, Mission 11, and sings the seal awake in Mission 12). Mission 10 is the first allied offensive: the line,
-the siege pylons, the Harbinger's return (thrown back, not killed: his end is Dunegate, Mission 17) and the First Seal
-secured, where the seal's one memory (the ancient First War) plays."""
+The cast from Mission 6 (owner, Dec 6: the new cast replaces the old): Lieutenant Mara Voss (MARA; not the Mission 01
+neighbour), Sergeant Elias Rook (ROOK), Captain Cole (COLE, dies in Mission 6 and stays dead), Commander Sera Kade (KADE,
+from Mission 8), NOVA, the First Keeper (Mission 9 on), the Harbinger.
+
+Each chapter is one of the runner's kinds (scripts/mission/campaign.gd): its scene's lines open it, its objective is
+played, its after-lines close it. Two fields the scripts asked for:
+  radio  lines called out DURING the objective (the scripts' battlefield dialogue), spoken one by one as the fight goes
+  music  the chapter's cue in this mission's own score (scripts/audio/score.gd, data/music/score.json): every mission
+         has its own music, every action scene its own cue (owner, Dec 6)
+On-screen read-outs (terminal and archive text the scripts show) are TERMINAL lines: captions, never voiced.
+
+The bosses: the Siege Beast and the Harbinger (story bosses, boss.gd STORY), the Research Guardian (Mission 7), the Relay
+Guardian (Mission 8), the Outer Seal Guardian (Mission 9). All are campaign bosses, never one-claim unique encounters.
+Aetherion (Missions 9–10) is played on Skyhaven's highlands (the abbey is the ancient structure)."""
 from common import *
 
-CHAPTER = (1, "The Aftershock")
+CHAPTER = (1, "The Awakening")
+
+MARA, ROOK, KADE = "MARA", "ROOK", "KADE"
+FK = "THE FIRST KEEPER"
+TERM = "TERMINAL"
+UV = "UNKNOWN VOICE"
+
+
+def T(*texts):
+    """what a screen shows: a caption, not a voice"""
+    return [(TERM, t) for t in texts]
+
 
 MISSIONS = [
-    # =========================================================================================== MISSION 8
-    {"id": "08", "title": "The Broken Alliance", "region": "Nexus City", "world": "nexus",
-     "beat": "Faction politics / vault defence / pursuit / tower assault", "chapters": [
-        {"id": "08A", "title": "Fault Lines", "location": "INT. FRONTIER DEFENSE HEADQUARTERS — 6:10 AM", "kind": "cutscene", "start": "nexus-bastion",
-         "open": L(WARD, "Eleven settlements went dark overnight. Three of them asked for help. Eight of them didn't have time to.")
-         + L(VOSS, "And the broadcast told every frightened warlord on the planet that the world is up for grabs.")
-         + L(O, "Where's Rainer?")
-         + L(WARD, "In a holding cell. Genesis was his operation. Whatever came through those doors, he signed the invitation.")
-         + L(SERA, "He didn't know what he was signing.")
-         + L(WARD, "You're defending him?")
-         + L(SERA, "I'm defending the truth. Those aren't always the same thing.")
-         + L(N, "Director, three convoys are approaching headquarters. None of them carry Frontier Defense identification.")
-         + L(VOSS, "Who's knocking?")
-         + L(N, "Kael's Free Operators from the west. And an armored column flying the Ascendancy's colours from the Spire District.")
-         + L(WARD, "Of course. Everyone wants to see what came out of the hole.")
-         + L(O, "The data core.")
-         + L(WARD, "The data core. Get dressed for company."),
+    # =========================================================================================== MISSION 6
+    {"id": "06", "title": "The First Siege", "region": "Nexus City — Haven-01", "world": "nexus",
+     "beat": "Large-scale siege / survival / boss encounters / cinematic story", "chapters": [
+        {"id": "06A", "title": "The Alarm", "location": "HAVEN-01 COMMAND CENTER", "kind": "cutscene", "start": "nexus-harbor",
+         "music": "siege_alarm",
+         "open": L(ROOK, "Western perimeter has confirmed visual contact.")
+         + L(COLE, "How far out?")
+         + L(ROOK, "Too close.")
+         + L(MARA, "Outer sensors are detecting multiple heavy signatures.")
+         + L(N, "Warning. Hostile concentration exceeds Haven-01 defensive capacity.")
+         + L(COLE, "Can we hold the perimeter?")
+         + L(N, "Estimated survival probability is declining.")
+         + L(COLE, "That's not an answer.")
+         + L(N, "It is the most accurate answer available.")
+         + L(COLE, "We knew this was coming. We've got civilians underground, soldiers on the walls, and nowhere left to retreat.")
+         + L(COLE, "Today, this shelter does not fall.")
+         + L(COLE, "DEFENSIVE POSITIONS! NOW!"),
          "close": []},
-        {"id": "08B", "title": "The Council of Ash", "location": "INT. HEADQUARTERS — THE OLD COUNCIL ROOM", "kind": "talk",
-         "who": "CRANE", "to": "nexus-bastion", "label": "Join the council",
+        {"id": "06B", "title": "The Outer Wall", "location": "HAVEN-01 — THE WESTERN DEFENSIVE PERIMETER", "kind": "survive", "amount": 75,
+         "label": "Defend the outer wall", "music": "siege_wall",
+         "open": L(MARA, "Stay close. We don't know what they're bringing.")
+         + L(ROOK, "First wave approaching the western road!"),
+         "radio": L(ROOK, "Main road! They're pushing through!")
+         + L(MARA, "Elevated walkway! I've got movement!")
+         + L("SOLDIER", "Generator access is compromised!")
+         + L(COLE, "Hold your positions! Don't let them reach the inner gate!"),
+         "close": []},
+        {"id": "06C", "title": "The Siege Beast", "location": "HAVEN-01 — THE WESTERN ROAD AND THE OUTER WALL", "kind": "boss",
+         "boss": "siege-beast", "boss_name": "The Siege Beast", "label": "Stop the Siege Beast", "music": "siege_beast",
+         "open": L("SOLDIER", "What the hell is that?")
+         + L(N, "Hostile signature exceeds previously recorded biological mass.")
+         + L(COLE, "Can we stop it?")
+         + L(N, "Unknown.")
+         + L(COLE, "Then we'll find out."),
+         "radio": L(ROOK, "Those conduits! They're powering its armor!")
+         + L(MARA, "Hit them when they expose!")
+         + L(COLE, "Close that gate!")
+         + L(ROOK, "We can't! The system's offline!")
+         + L(COLE, "Then get it online!")
+         + L(N, "Internal energy chamber exposed. Recommend concentrated fire.")
+         + L(MARA, "That's our opening!"),
+         "close": L(ROOK, "That was the heavy unit?")
+         + L(MARA, "Looks like it.")
+         + L(N, "Warning. Additional hostile signatures detected.")},
+        {"id": "06D", "title": "Something Bigger", "location": "HAVEN-01 — BEYOND THE DESTROYED WESTERN WALL", "kind": "cutscene",
+         "music": "harbinger_theme",
+         "open": L(N, "Unknown entity detected.")
+         + L(COLE, "Another one?")
+         + L(N, "Classification unavailable.")
+         + L(N, "Unknown entity. Energy pattern—")
+         + L(N, "That signature...")
+         + L(MARA, "What is it?")
+         + L(HARB, "You.")
+         + L(HARB, "Awake.")
+         + L(ROOK, "Did it just speak?")
+         + L(COLE, "Everyone fall back to the inner perimeter!"),
+         "close": []},
+        {"id": "06E", "title": "Harbinger's Assault", "location": "HAVEN-01 — THE INNER PERIMETER", "kind": "survive", "amount": 60,
+         "label": "Survive Harbinger's assault", "music": "siege_assault",
+         "open": [], "close": []},
+        {"id": "06F", "title": "The Inner Gate", "location": "HAVEN-01 — THE INNER GATE", "kind": "kills", "amount": 6,
+         "label": "Protect the inner gate", "music": "siege_assault",
+         "open": L(ROOK, "Power system is overloaded!")
+         + L(MARA, "We need to get the civilians deeper underground!")
+         + L(COLE, "Fall back! Everybody inside!"),
+         "close": []},
+        {"id": "06G", "title": "The Choice", "location": "HAVEN-01 INNER ACCESS CORRIDOR", "kind": "cutscene", "music": "cole_theme",
+         "open": T("CRITICAL POWER FAILURE")
+         + L(COLE, "How long?")
+         + L(ROOK, "Without manual stabilization? Maybe two minutes.")
+         + L(MARA, "Then we evacuate the command section.")
+         + L(COLE, "We can't leave the inner gate open.")
+         + L(MARA, "We'll find another way.")
+         + L(ROOK, "Manual control is damaged.")
+         + L(MARA, "Then we need to repair it.")
+         + L(COLE, "Get the civilians through. I'll stabilize the system.")
+         + L(O, "You're coming with us.")
+         + L(COLE, "That's an order.")
+         + L(O, "Then give me a better one.")
+         + L(COLE, "You're starting to sound like an officer.")
+         + L(MARA, "Captain, we need to move!")
+         + L(COLE, "Get everyone inside."),
+         "close": []},
+        {"id": "06H", "title": "Captain Cole's Last Stand", "location": "HAVEN-01 INNER ACCESS CORRIDOR", "kind": "survive", "amount": 50,
+         "label": "Keep the evacuation route open", "music": "cole_last_stand",
          "open": [],
-         "close": L(CRANE, "So this is the survivor everyone keeps whispering about. You look smaller on the recordings.")
-         + L(O, "And you are?")
-         + L(CRANE, "Lysander Crane. Prefect of the Ascendancy. We study the Fractures while the rest of you shoot at them.")
-         + L(KAEL, "They study people too. Ask the families in the Eastern blocks who never got their relatives back.")
-         + L(CRANE, "Volunteers, every one. Humanity doesn't survive this by hiding behind walls, Kael.")
-         + L(WARD, "Enough. The core stays under Frontier Defense guard until we know what's on it.")
-         + L(CRANE, "You don't have the people to read it, Director. We do.")
-         + L(SERA, "Nobody reads it until I've stabilised the archive. Open it wrong and it erases itself.")
-         + L(CRANE, "Dr. Vale. I wondered where you'd landed.")
-         + L(SERA, "Somewhere you weren't.")
-         + L(O, "We found it. We decide what happens to it.")
-         + L(CRANE, "Brave. Let's see how long brave lasts when the next wave comes and you need our shields.")
-         + L(N, "Operator, the vault sublevel just lost power.")
-         + L(VOSS, "That's not a coincidence.")},
-        {"id": "08C", "title": "Night Raid", "location": "INT. HEADQUARTERS VAULT SUBLEVEL", "kind": "survive", "amount": 60,
-         "label": "Hold the vault",
-         "open": L(N, "Hostiles inside the perimeter. Their signatures are human, but their equipment is Fracture-grade.")
-         + L(O, "Ascendancy?")
-         + L(N, "Insufficient evidence. The shields they carry match the samples Prefect Crane described.")
-         + L(VOSS, "All units to the vault! Nobody touches that core!")
-         + L(O, "Hold the door. I'll hold everything else."),
-         "close": L(N, "The vault door was opened from inside.")
-         + L(O, "Someone let them in.")
-         + L(VOSS, "The core is gone. Tracking shows a vehicle heading for the Spire District.")
-         + L(KAEL, "Told you. You let the wolf into the meeting and act surprised when the sheep go missing.")
-         + L(O, "Then let's go get our sheep back.")},
-        {"id": "08D", "title": "Run Them Down", "location": "EXT. NEXUS CITY — THE SPIRE ROAD", "kind": "drive",
-         "to": "nexus-university", "label": "Chase the stolen core to the Spire",
-         "open": L(N, "The convoy is eight hundred metres ahead and accelerating.")
-         + L(O, "Then so are we.")
-         + L(N, "I would like to remind you that most of these roads are cracked.")
-         + L(O, "Noted."),
-         "close": L(N, "They have entered the Ascendancy tower. Its shield grid is active.")
-         + L(SERA, "Crane built that grid with stolen Genesis designs. I'd know them anywhere.")
-         + L(O, "Can you get me through it?")
-         + L(SERA, "I can get you through it once. Make it count.")},
-        {"id": "08E", "title": "The Ascendancy Tower", "location": "INT. ASCENDANCY TOWER — RESEARCH FLOORS", "kind": "kills",
-         "amount": 8, "label": "Fight through the research floors",
-         "open": L(N, "Containment cells on every floor. Most are empty.")
-         + L(O, "Most?")
-         + L(N, "Some contain people. They are alive. Their neural activity resembles yours.")
-         + L(O, "Crane's been making copies of me.")
-         + L(N, "Not copies. Attempts."),
-         "close": L(O, "We're getting these people out when this is done.")
-         + L(N, "I have flagged every cell. Crane is on the top floor with the core.")},
-        {"id": "08F", "title": "The Ascendant", "location": "INT. ASCENDANCY TOWER — THE CROWN FLOOR", "kind": "boss",
-         "boss": "ascendant-construct", "boss_name": "The Relay Guardian", "label": "Bring down the Relay Guardian",
-         "open": L(CRANE, "You came alone. That's either courage or arrogance.")
-         + L(O, "Give me the core.")
-         + L(CRANE, "Do you know what's on it? Five names. Five keys. And a sixth that the archive tried very hard to forget.")
-         + L(O, "Then you know it isn't yours.")
-         + L(CRANE, "Nothing is anyone's anymore. The Spire relay hears every frequency on this continent, and the core is wired into it.")
-         + L(CRANE, "Its guardian is my answer to the end of the world."),
-         "close": L(CRANE, "Enough! Enough. It's yours.")
-         + L(O, "Who opened the vault for you?")
-         + L(CRANE, "Nobody opened it for me. I came for the core, yes. But someone was already inside when we arrived.")
-         + L(N, "The vault logs were erased at 3:12 AM. Your team breached at 3:20.")
-         + L(CRANE, "You see? I'm a thief, Operator. Not the only one.")},
-        {"id": "08G", "title": "The Broken Alliance", "location": "EXT. ASCENDANCY TOWER ROOF — DAWN", "kind": "cutscene",
-         "open": L(VOSS, "Rainer's cell is empty. The guard on duty doesn't remember his own shift.")
-         + L(O, "Doesn't remember?")
-         + L(SERA, "Memory erasure. Clean. Professional. Whoever took Rainer also opened the vault.")
-         + L(WARD, "The Free Operators are pulling out of the joint command. The Ascendancy is denying everything. Three days into the end of the world and the alliance is already ash.")
-         + L(KAEL, "There never was an alliance, Director. There was a broadcast and a lot of scared people standing in the same room.")
-         + L(N, "When the guardian fell, the core was still wired into the Spire relay. The whole network woke for eleven seconds.")
-         + L(N, "It was enough. The core contains a list. Five names, recorded in a script older than any human language.")
-         + L(O, "The five keepers.")
-         + L(N, "And one place the relays have never heard of. Aetherion. The first sanctuary. Its signal is coming from beneath the Old Quarter crater.")
-         + L(SERA, "Then that's where we go. Before whoever erased that guard gets there first.")
-         + L(CRANE, "Take my advice, Operator. When you find the first keeper, don't ask them what they remember. Ask them what they were made to forget."),
+         "radio": L(COLE, "How many left?")
+         + L(MARA, "Last group is moving!")
+         + L(COLE, "Then get them out!"),
+         "close": L(O, "Captain, we're not leaving you.")
+         + L(COLE, "Listen to me.")
+         + L(COLE, "Those people down there? They're not soldiers. They're not fighters. They didn't choose this.")
+         + L(COLE, "They deserve a chance to see tomorrow.")
+         + L(O, "There's another way!")
+         + L(COLE, "Maybe.")
+         + L(COLE, "But not today.")
+         + L(COLE, "Voss! That's an order!")
+         + L(COLE, "Take care of them.")
+         + L(COLE, "And don't let this place become the reason you forget who you are.")
+         + L(N, "Captain Cole's life-signature is no longer detectable.")
+         + L(MARA, "He got them through.")
+         + L(MARA, "He got everyone through.")},
+        {"id": "06I", "title": "The Signal Beneath the Siege", "location": "LOWER HAVEN-01 — THE UNREGISTERED LEVELS", "kind": "trace",
+         "label": "Investigate the hidden facility", "music": "genesis_mystery",
+         "open": L(N, "Anomalous energy signature detected beneath the shelter.")
+         + L(ROOK, "How far down?")
+         + L(N, "Approximately four levels below the current command structure.")
+         + L(MARA, "There's nothing beneath us on the facility plans.")
+         + L(N, "That statement is incorrect.")
+         + L(N, "An unregistered structure exists below Haven-01.")
+         + L(N, "Unknown architecture detected.")
+         + L(MARA, "Can you identify it?")
+         + L(N, "Negative."),
+         "close": L("RESEARCHER", "Containment report. Subject Six remains unresponsive to conventional communication.")
+         + L("RESEARCHER", "Neural activity has increased since the latest energy exposure.")
+         + L("SECOND RESEARCHER", "Do we know what it is?")
+         + L("RESEARCHER", "No.")
+         + L("SECOND RESEARCHER", "Then why are we keeping it here?")
+         + L("RESEARCHER", "Because it responded.")
+         + T("SUBJECT SIX", "PROJECT STATUS: CLASSIFICATION WITHHELD", "CONNECTION STATUS: UNKNOWN", "ORIGIN: UNCONFIRMED")
+         + L(N, "Accessing archive...")
+         + L(MARA, "That's the same signal.")
+         + L(ROOK, "Then this place was connected to the Fracture before it happened.")
+         + L(N, "Archive contains information that conflicts with my current operational records.")
+         + L(O, "What does that mean?")
+         + L(N, "I do not know.")
+         + T("SUBJECT SIX — GENESIS")},
+        {"id": "06J", "title": "Something Has Changed", "location": "HAVEN-01 — AFTER THE SIEGE", "kind": "cutscene", "music": "cole_theme",
+         "open": L(MARA, "We held the shelter.")
+         + L(MARA, "But I don't think we understand what we're fighting.")
+         + L(ROOK, "Found this near the command station.")
+         + L(ROOK, "He'd want you to have it.")
+         + L(N, "Additional archive data has been detected.")
+         + L(N, "The signal appears to be connected to the Subject Six archive.")
+         + L(MARA, "Then that's where we're going."),
+         "close": []},
+    ]},
+    # =========================================================================================== MISSION 7
+    {"id": "07", "title": "Beneath the Ashes", "region": "Nexus City — the eastern district", "world": "nexus",
+     "beat": "Investigation / exploration / combat / discovery", "chapters": [
+        {"id": "07A", "title": "After the Storm", "location": "HAVEN-01 MEMORIAL", "kind": "talk", "who": "MARA", "start": "nexus-harbor",
+         "to": "nexus-harbor", "label": "Find Mara at the memorial", "music": "memorial",
+         "open": [],
+         "close": L(MARA, "Couldn't sleep either?")
+         + L(MARA, "He used to tell us that surviving the mission wasn't the same as winning it.")
+         + L(MARA, "I hated that saying.")
+         + L(O, "He got everyone out.")
+         + L(MARA, "Yeah.")
+         + L(MARA, "And now he's gone.")
+         + L(ROOK, "Sorry to interrupt.")
+         + L(ROOK, "We've got something.")
+         + L(ROOK, "The signal from the lower facility is active again.")
+         + L(N, "Additional energy activity detected beneath the eastern district.")
+         + L(MARA, "Connected to Subject Six?")
+         + L(N, "Probability of connection: elevated.")
+         + L(ROOK, "Then we find out what they were hiding.")
+         + L(MARA, "Let's finish what Cole started.")},
+        {"id": "07B", "title": "Into the Eastern District", "location": "EASTERN NEXUS CITY", "kind": "reach", "to": "nexus-mall",
+         "label": "Reach the eastern district", "music": "eastern_district",
+         "open": L(ROOK, "Command says the shelter's stable for now.")
+         + L(MARA, "For now.")
+         + L(ROOK, "You're going to have to stop saying that.")
+         + L(MARA, "Give me a reason.")
+         + L(ROOK, "Fair enough.")
+         + L(N, "Approaching the eastern district. Signal strength increasing.")
+         + L(O, "Can you identify its source?")
+         + L(N, "Not yet. The signal is being transmitted through multiple subterranean relay points.")
+         + L(MARA, "Meaning?")
+         + L(N, "Meaning the source is likely connected to a larger network."),
+         "close": []},
+        {"id": "07C", "title": "The Forgotten Entrance", "location": "EASTERN TRANSIT MAINTENANCE STATION", "kind": "trace", "start": "terminal:nexus",
+         "label": "Restore underground access", "music": "eastern_district", "open": [], "close": []},
+        {"id": "07D", "title": "Underground Ambush", "location": "EASTERN TRANSIT MAINTENANCE STATION", "kind": "kills", "amount": 7,
+         "label": "Fight off the ambush", "music": "ambush",
+         "open": L(MARA, "Contact!")
+         + L(ROOK, "They're coming out of the walls!"),
+         "close": L(N, "Structural composition differs from the upper facility.")
+         + L(ROOK, "How old is this place?")
+         + L(N, "Unable to determine.")
+         + L(MARA, "That's becoming your favorite answer.")},
+        {"id": "07E", "title": "The Research Complex", "location": "SUBTERRANEAN RESEARCH COMPLEX", "kind": "trace",
+         "label": "Search the three research sectors", "music": "genesis_mystery",
+         "open": T("ACCESS RESTRICTED — GENESIS PROJECT")
+         + L(N, "Archive integrity compromised.")
+         + L(O, "Can you recover it?")
+         + L(N, "Partial recovery possible.")
+         + L("RESEARCHER", "Day 184. Subject Six continues to respond to energy exposure.")
+         + L("SECOND RESEARCHER", "Is it conscious?")
+         + L("RESEARCHER", "We believe so.")
+         + L("SECOND RESEARCHER", "Then why does it never communicate?")
+         + L("RESEARCHER", "Because we may not understand what communication looks like."),
+         "close": L(MARA, "Whatever they were keeping here isn't here anymore.")
+         + L(ROOK, "How long has it been gone?")
+         + L(N, "Unable to determine. However, the damage indicates a release from within.")
+         + L("RESEARCHER", "Containment stability is deteriorating.")
+         + L(UV, "You're still trying to contain it?")
+         + L("RESEARCHER", "We don't have another option.")
+         + L(UV, "You never understood what you were dealing with.")
+         + T("SUBJECT SIX — GENESIS")
+         + L(MARA, "That's the same pattern.")
+         + L(N, "Confirmed.")
+         + L(ROOK, "Why would your systems recognize it?")
+         + L(N, "I do not have a complete explanation.")
+         + T("OBSERVATION STATUS: INTERRUPTED", "SUBJECT RESPONSE: DETECTED")},
+        {"id": "07F", "title": "Security Lockdown", "location": "SUBTERRANEAN RESEARCH COMPLEX — LABORATORY CORRIDOR", "kind": "hack", "amount": 30,
+         "label": "Hold the corridor while Mara disables the turrets", "music": "lockdown",
+         "open": L(ROOK, "Tell me that was a generator.")
+         + L(N, "It was not."),
+         "radio": L(ROOK, "Keep them busy!")
+         + L(MARA, "Working on it!")
+         + L(ROOK, "Work faster!"),
+         "close": []},
+        {"id": "07G", "title": "The Guardian Below", "location": "CENTRAL RESEARCH CHAMBER", "kind": "boss",
+         "boss": "research-guardian", "boss_name": "The Research Guardian", "label": "Destroy the Research Guardian", "music": "research_guardian",
+         "open": L(UV, "Unauthorized access.")
+         + L(N, "Defensive entity detected.")
+         + L(ROOK, "Another boss?")
+         + L(N, "Classification: Research Guardian."),
+         "radio": L(MARA, "Those conduits are feeding its shield!")
+         + L(ROOK, "Then let's cut them off!")
+         + L(N, "Guardian attack pattern adapting.")
+         + L(O, "Can you predict it?")
+         + L(N, "Partially.")
+         + L(MARA, "Partially is better than nothing!"),
+         "close": []},
+        {"id": "07H", "title": "The Missing Researchers", "location": "CENTRAL RESEARCH CHAMBER — THE ARCHIVE", "kind": "cutscene", "music": "genesis_mystery",
+         "open": L(N, "Archive access restored.")
+         + T("STATUS: UNCONFIRMED", "PROJECT DIRECTOR — LOCATION UNKNOWN", "SUBJECT SIX — STATUS: REMOVED")
+         + L(MARA, "Removed?")
+         + L(ROOK, "That doesn't sound like a containment failure.")
+         + L("RESEARCH DIRECTOR", "If this recording is recovered, the facility is no longer secure.")
+         + L("RESEARCH DIRECTOR", "Genesis was never supposed to become active.")
+         + L("UNKNOWN RESEARCHER", "Then why did it respond?")
+         + L("RESEARCH DIRECTOR", "Because we made contact.")
+         + L("UNKNOWN RESEARCHER", "With what?")
+         + L("RESEARCH DIRECTOR", "Something that was already waiting.")
+         + T("PROJECT GENESIS — ACCESS KEY REQUIRED")
+         + L(N, "Access denied.")
+         + L(O, "Can you bypass it?")
+         + L(N, "Negative. The archive requires an authorization key.")
+         + L(MARA, "Then we find whoever had access.")
+         + L(ROOK, "Assuming they're still alive.")
+         + L(N, "Unexpected connection detected.")
+         + L(MARA, "NOVA?")
+         + L(N, "Connection attempt originating from the research network.")
+         + L(UV, "Recognition confirmed.")
+         + L(UV, "You're not supposed to be here.")
+         + L(O, "Who are you?")
+         + L(UV, "That question should be directed toward the one traveling with you.")
+         + L(N, "Connection severed.")
+         + L(ROOK, "Did it just talk to you?")
+         + L(N, "Affirmative.")
+         + L(MARA, "What did it want?")
+         + L(N, "Unknown.")
+         + T("GENESIS PROJECT — SECONDARY ARCHIVE")
+         + L(N, "Warning. Hostile entity approaching."),
+         "close": []},
+        {"id": "07I", "title": "Escape the Facility", "location": "SUBTERRANEAN RESEARCH COMPLEX — THE MAINTENANCE ROUTE", "kind": "kills", "amount": 5,
+         "label": "Fight your way to the surface", "music": "facility_escape",
+         "open": [],
+         "close": L(ROOK, "Everyone still alive?")
+         + L(MARA, "Unfortunately for you.")
+         + L(ROOK, "Good. Thought I'd have to start liking you.")
+         + L(N, "Recovered archive data secured.")
+         + L(O, "What did we find?")
+         + L(N, "Information concerning Project Genesis.")
+         + L(O, "And?")
+         + L(N, "Insufficient information to establish its complete purpose.")},
+        {"id": "07J", "title": "The Ashes Remember", "location": "EASTERN NEXUS CITY — NIGHT", "kind": "cutscene", "music": "ashes_remember",
+         "open": L(MARA, "We went looking for answers.")
+         + L(ROOK, "And found more questions.")
+         + L(MARA, "At least we know this wasn't random.")
+         + L(N, "Additional information recovered.")
+         + T("GENESIS — EASTERN DISTRICT", "ASCENDANCY — UNKNOWN LOCATION", "RELAY NETWORK — LOCATION UNCONFIRMED")
+         + L(O, "How many facilities are there?")
+         + L(N, "Unable to determine.")
+         + T("SECONDARY RELAY ACTIVATED")
+         + L(UV, "Genesis has been disturbed.")
+         + L(UV, "Then the others will know."),
+         "close": []},
+    ]},
+    # =========================================================================================== MISSION 8
+    {"id": "08", "title": "The Broken Alliance", "region": "Nexus City — the eastern district", "world": "nexus",
+     "beat": "Faction encounter / investigation / alliance negotiation / boss battle", "chapters": [
+        {"id": "08A", "title": "The Unwanted Visitors", "location": "HAVEN-01 COMMAND CENTER", "kind": "cutscene", "start": "nexus-harbor",
+         "music": "command_tension",
+         "open": L("UNKNOWN TRANSMISSION", "To whoever is monitoring this frequency: stop approaching the eastern relay.")
+         + L(ROOK, "That's new.")
+         + L(MARA, "Can you trace it?")
+         + L(N, "Signal originates from the eastern district. Source appears to be a mobile military transmitter.")
+         + L("UNKNOWN TRANSMISSION", "We know what you're looking for. You do not understand what you're about to activate.")
+         + L(O, "Who is this?")
+         + L("UNKNOWN TRANSMISSION", "Someone who has already lost enough people to this.")
+         + L(MARA, "We need answers. They may have some.")
+         + L(ROOK, "Or they may be setting a trap.")
+         + L(N, "Both possibilities remain viable."),
+         "close": []},
+        {"id": "08B", "title": "A City Divided", "location": "EASTERN NEXUS CITY — THE FORTIFIED DISTRICT", "kind": "reach", "to": "nexus-mall",
+         "label": "Deploy to the eastern district", "music": "command_tension",
+         "open": L(ROOK, "They've built a perimeter.")
+         + L(MARA, "People don't build one that size unless they're expecting trouble."),
+         "close": []},
+        {"id": "08C", "title": "Commander Kade", "location": "EASTERN DISTRICT OPERATIONS BUILDING", "kind": "talk", "who": "KADE", "to": "nexus-mall",
+         "label": "Speak with the checkpoint's commander", "music": "kade_theme",
+         "open": [],
+         "close": L(KADE, "You brought the signal with you.")
+         + L(MARA, "We brought questions.")
+         + L(KADE, "Questions get people killed down here.")
+         + L(O, "Then tell us what you know.")
+         + L(KADE, "We found this place before your people did. Our scouts entered it. Three never came back.")
+         + L(ROOK, "What happened to them?")
+         + L(KADE, "Something inside woke up.")
+         + L(KADE, "We've kept the entrance sealed ever since.")
+         + L(N, "That symbol is associated with the Ascendancy network.")
+         + L(KADE, "Your machine knows the name.")
+         + L(N, "Affirmative.")
+         + L(KADE, "Then perhaps we have a reason to cooperate.")},
+        {"id": "08D", "title": "The Missing Patrol", "location": "UNDERGROUND MILITARY TRANSIT NETWORK", "kind": "trace", "start": "terminal:nexus",
+         "label": "Locate the missing patrol", "music": "tunnel_search",
+         "open": [],
+         "close": L("MISSING SOLDIER", "Don't go farther in.")
+         + L(MARA, "What happened?")
+         + L("MISSING SOLDIER", "The machines started moving. Then the walls lit up. Something knew we were there.")
+         + L(ROOK, "Contact!")},
+        {"id": "08E", "title": "Tunnel Pursuit", "location": "UNDERGROUND MILITARY TRANSIT NETWORK", "kind": "survive", "amount": 50,
+         "label": "Fight your way back to the maintenance lift", "music": "tunnel_pursuit", "open": [], "close": []},
+        {"id": "08F", "title": "The Relay Complex", "location": "ASCENDANCY RELAY FACILITY — THE SEALED ENTRANCE", "kind": "reach", "to": "aqua-shipyard",
+         "label": "Reach the relay complex", "music": "relay_discovery",
+         "open": [],
+         "close": L(N, "Ascendancy network detected.")
+         + L(ROOK, "That's convenient.")
+         + L(MARA, "Or dangerous.")
+         + T("ASCENDANCY NETWORK — RELAY STATUS: DORMANT")
+         + L(N, "Relay activation sequence available.")
+         + L(KADE, "Don't touch anything.")
+         + T("UNAUTHORIZED ACCESS DETECTED.")},
+        {"id": "08G", "title": "Relay Guardian", "location": "ASCENDANCY RELAY CHAMBER", "kind": "boss",
+         "boss": "relay-guardian", "boss_name": "The Relay Guardian", "label": "Destroy the Relay Guardian", "music": "relay_guardian",
+         "open": [],
+         "radio": L(N, "Energy anchors sustain its defensive field.")
+         + L(MARA, "Then we take them out!")
+         + L(KADE, "Your machine opened this place!")
+         + L(O, "And we're trying to stop it from tearing itself apart!")
+         + L(N, "Core instability detected. Concentrate fire."),
+         "close": []},
+        {"id": "08H", "title": "The Broken Alliance", "location": "ASCENDANCY RELAY CHAMBER — THE CENTRAL CONSOLE", "kind": "cutscene", "music": "relay_discovery",
+         "open": L(KADE, "How many of these things are connected?")
+         + L(N, "Unknown. The relay network extends beyond this district.")
+         + T("ASCENDANCY — OUTER NETWORK CONNECTION AVAILABLE")
+         + L(KADE, "Your people want to use this network.")
+         + L(MARA, "We want to understand it.")
+         + L(KADE, "That's what everyone says before they decide other lives are expendable.")
+         + L(KADE, "I'll give you access to the relay. But I won't promise that we'll follow you.")
+         + L(O, "We aren't asking you to."),
+         "close": []},
+        {"id": "08I", "title": "Aetherion", "location": "ASCENDANCY RELAY CHAMBER — THE PLANETARY MAP", "kind": "cutscene", "music": "aetherion_reveal",
+         "open": T("AETHERION", "FIRST KEEPER — SIGNAL DETECTED")
+         + L(N, "Connection established.")
+         + L(UV, "You have reached the outer threshold.")
+         + L(O, "Who are you?")
+         + L(UV, "The question is not who I am.")
+         + L(UV, "The question is whether you are ready to know who has been watching.")
+         + L(KADE, "Whatever is waiting in Aetherion, don't assume it wants to help you."),
          "close": []},
     ]},
     # =========================================================================================== MISSION 9
-    {"id": "09", "title": "The Five", "region": "Nexus City", "world": "nexus",
-     "beat": "Investigation / signal triangulation / ambush / revelation", "chapters": [
-        {"id": "09A", "title": "Five Names", "location": "INT. RESEARCH DIVISION — THE CLEAN ROOM", "kind": "cutscene", "start": "nexus-academy",
-         "open": L(N, "Translation complete for the first five entries.")
-         + L(SERA, "Read them.")
-         + L(N, "Ilyra Sen, the Voice. Auren Thale, the Cartographer. The Echo Before Names. Vael Turog, the Severant.")
-         + L(O, "That's four.")
-         + L(N, "The fifth entry is a title, not a name. The Veiled Sovereign.")
-         + L(SERA, "...")
-         + L(O, "Seraphine?")
-         + L(SERA, "It's nothing. The word. I've seen it carved somewhere before. I can't remember where.")
-         + L(N, "Each name is paired with a seal and a place. Each keeper held one fifth of the lock.")
-         + L(O, "And the sixth?")
-         + L(N, "The sixth entry has no name. Only a description. The Promise.")
-         + L(SERA, "\"You were the promise. You became the breach.\" That's what the voice said to you in the archive.")
-         + L(O, "I know what it said."),
+    {"id": "09", "title": "The Five", "region": "Aetherion", "world": "skyhaven",
+     "beat": "Expedition / mystery / ancient network / boss encounter", "chapters": [
+        {"id": "09A", "title": "The Journey to Aetherion", "location": "ABOARD THE TRANSPORT — APPROACHING AETHERION", "kind": "cutscene", "start": "sk-airport",
+         "music": "aetherion_arrival",
+         "open": L(ROOK, "That place doesn't look like anything in the city.")
+         + L(MARA, "It doesn't look like anything I've seen.")
+         + L(N, "Regional architecture predates known Nexus City construction records.")
+         + L(O, "How old?")
+         + L(N, "Unable to determine.")
+         + L(MARA, "Something knows we're here."),
          "close": []},
-        {"id": "09B", "title": "Signal Sweep", "location": "EXT. NEXUS CITY — THE RELAY TOWERS", "kind": "trace",
-         "label": "Tune the three relay towers",
-         "open": L(N, "The coordinates are approximate. If I tune three city relays to the archive frequency I can triangulate the living signatures.")
-         + L(O, "Living? The keepers are alive?")
-         + L(N, "Something at each coordinate is producing a heartbeat. Whether it is a person is a separate question.")
-         + L(O, "Of course it is."),
-         "close": L(N, "Triangulation complete. Five signatures. Four are stable. One is moving.")
-         + L(O, "Which one?")
-         + L(N, "Vael Turog's. It is not on this world in any way I can measure. It is moving toward us anyway.")}
-        ,
-        {"id": "09C", "title": "Rainer's Message", "location": "OLD NEXUS CITY TRANSIT TERMINAL — NIGHT", "kind": "talk",
-         "who": "RAINER", "to": "terminal:nexus", "label": "Meet the caller at the old terminal",
-         "open": L(N, "An encrypted message on a military channel. It uses the authentication code from Project Genesis.")
-         + L(O, "Rainer.")
-         + L(N, "It says: \"Old terminal. Come alone. Bring the machine.\"")
-         + L(O, "I think he means you.")
-         + L(N, "I gathered."),
-         "close": L(RAINER, "You came. Good. I don't have long.")
-         + L(O, "Who broke you out?")
-         + L(RAINER, "Nobody broke me out. They walked me out. Through the front gate. Nobody stopped them because nobody could see them.")
-         + L(O, "Who?")
-         + L(RAINER, "They call themselves observers. They were inside Genesis from the start. The transmission we received, the one that told us how to build the doors. It came from them.")
-         + L(O, "Why let you go?")
-         + L(RAINER, "They didn't. I ran when they started asking me about you. They don't care about the five. Not really. They care about the sixth.")
-         + L(RAINER, "Take this. Genesis access key. Every lab we built has a door they don't know I kept.")
-         + L(N, "Operator, multiple cloaked signatures. Closing.")
-         + L(RAINER, "They followed me. Of course they did. Go!")},
-        {"id": "09D", "title": "The Observers", "location": "INT. TRANSIT TERMINAL — THE PLATFORMS", "kind": "kills", "amount": 7,
-         "label": "Fight off the cloaked agents",
-         "open": L(N, "Their armour bends light. I can only see them when they fire.")
-         + L(O, "Then I'll make them fire."),
-         "close": L(N, "One of them dropped this. A badge. A circle broken by a single line.")
-         + L(O, "Rainer?")
-         + L(N, "Gone. His signal ends at the platform edge. There is no body.")
-         + L(O, "They took him again.")
-         + L(N, "Or he left with them. I cannot tell which.")},
-        {"id": "09E", "title": "The Severant", "location": "EXT. TERMINAL ROOF — A FRACTURE OPENING", "kind": "cutscene",
-         "open": L(N, "Fracture forming directly overhead. It is not hostile. It is... transmitting.")
-         + L(TUROG, "So the promise walks again.")
-         + L(O, "You're the one the Harbinger serves.")
-         + L(TUROG, "I am Vael Turog. I held the fourth seal when your world was young. I am what your choice made of me.")
-         + L(O, "I don't remember any choice.")
-         + L(TUROG, "No. You made sure of that. Ask your companion why her name is on my list.")
-         + L(SERA, "What is he talking about?")
-         + L(TUROG, "The Veiled Sovereign looks well, for someone who has died so many times.")
-         + L(O, "Leave her out of this.")
-         + L(TUROG, "Everything you love is a possibility that should never have survived. The Choir will correct that. Gently. As I once tried to.")
-         + L(N, "The signal is closing.")
-         + L(TUROG, "Find the others, keeper-breaker. Wake them. It will make the ending simpler."),
+        {"id": "09B", "title": "The Outer Threshold", "location": "AETHERION ARRIVAL BASIN", "kind": "kills", "amount": 6, "to": "sk-abbey",
+         "label": "Defeat the Threshold Defenders", "music": "threshold_defenders", "open": [], "close": []},
+        {"id": "09C", "title": "The First Keeper", "location": "HALL OF THE THRESHOLD", "kind": "reach", "to": "sk-abbey",
+         "label": "Reach the ancient structure", "music": "first_keeper",
+         "open": [],
+         "close": L(FK, "You have crossed the threshold.")
+         + L(MARA, "Who are you?")
+         + L(FK, "The one who remains.")
+         + L(ROOK, "That's not much of an introduction.")
+         + L(FK, "And you carry a voice that should not have returned.")
+         + L(N, "Identity recognition unavailable.")
+         + L(O, "You know NOVA?")
+         + L(FK, "I know the pattern.")
+         + L(FK, "You have awakened something that was meant to remain silent.")},
+        {"id": "09D", "title": "The Five", "location": "HALL OF THE THRESHOLD — THE CENTRAL PROJECTION", "kind": "cutscene", "music": "five_motif",
+         "open": L(FK, "There were Five.")
+         + L(MARA, "Five what?")
+         + L(FK, "Keepers of the balance. Guardians of the boundaries. Witnesses to the beginning.")
+         + L(FK, "They were not kings. They were not gods. They were entrusted with a responsibility.")
+         + L(O, "What responsibility?")
+         + L(FK, "To keep the boundaries between worlds from collapsing.")
+         + L(FK, "One boundary is failing.")
+         + L(ROOK, "Is that what caused the Fracture?")
+         + L(FK, "The Fracture is not the whole cause. It is the consequence of a much greater failure.")
+         + L(MARA, "Who broke it?")
+         + L(FK, "That answer is not yet yours to carry."),
          "close": []},
-        {"id": "09F", "title": "The Count", "location": "INT. HAVEN-01 — THE MAP TABLE", "kind": "cutscene",
-         "open": L(VOSS, "So. A man who isn't on this world wants us to wake up four people who aren't really people, so he can kill them all at once.")
-         + L(O, "That's the short version.")
-         + L(VOSS, "I hate the short version.")
-         + L(SERA, "If the keepers are waking anyway, we need to reach them before Turog or these observers do.")
-         + L(KAEL, "My people dug half the Old Quarter out after the siege. If there's a way down past that archive, they've seen the cracks.")
-         + L(WARD, "Frontier Defense will hold Nexus. If this city falls while you're chasing ghosts, there'll be nothing to come back to.")
-         + L(O, "Seraphine. What did he mean? Your name on his list.")
-         + L(SERA, "I don't know. And that frightens me more than anything he said.")
-         + L(N, "Before we go. There is a door beneath the archive dais that would not open for me. It is keyed to the sixth signature.")
-         + L(N, "The relay signal from Aetherion comes from the other side of it.")
-         + L(O, "Then let's open it."),
+        {"id": "09E", "title": "The Resonance Bridge", "location": "AETHERION — THE FIRST TRIAL", "kind": "trace", "to": "sk-wind",
+         "label": "Align the resonance bridge", "music": "aetherion_trials",
+         "open": L(N, "These systems respond to your energy signature.")
+         + L(O, "Why?")
+         + L(N, "Unknown."),
          "close": []},
-        # story bible (Dec 6): "Travel to Aetherion, confront the First Keeper and the Outer Seal Guardian, learn about the First Seal"
-        {"id": "09G", "title": "The Outer Door", "location": "INT. THE ASHEN ARCHIVE — BENEATH THE DAIS", "kind": "reach", "start": "nexus-central-plaza",
-         "label": "Go down through the outer door",
-         "open": L(SERA, "These stairs weren't here last time.")
-         + L(N, "They were. They were waiting for a key. You.")
-         + L(O, "Where do they go?")
-         + L(N, "Down. And then somewhere that is not down."),
-         "close": L(N, "Air breathable. Gravity normal. Operator, we are no longer under Nexus City.")
-         + L(SERA, "Then where are we?")
-         + L(N, "The archive's word for it is Aetherion. The first sanctuary.")},
-        {"id": "09H", "title": "Aetherion", "location": "AETHERION — THE CITY OF WHITE STONE", "kind": "cutscene",
-         "open": L(SERA, "White stone. A whole city of it. It's the place in the recording.")
-         + L(O, "It's empty.")
-         + L(N, "Not empty. Asleep. Every structure here is drawing a trickle of power from one point ahead of us.")
-         + L(N, "The archive marks it as the First Seal. Something is standing in front of it."),
+        {"id": "09F", "title": "The Broken Passage", "location": "AETHERION — THE THIRD TRIAL", "kind": "hack", "amount": 30,
+         "label": "Hold the passage and bring down its shield generator", "music": "broken_passage", "open": [], "close": []},
+        {"id": "09G", "title": "The Outer Seal Guardian", "location": "OUTER SEAL CHAMBER", "kind": "boss", "to": "sk-light",
+         "boss": "outer-seal-guardian", "boss_name": "The Outer Seal Guardian", "label": "Defeat the Outer Seal Guardian", "music": "outer_seal_guardian",
+         "open": L(FK, "Beyond this chamber lies the boundary.")
+         + L(O, "Then let us through.")
+         + L(FK, "Not until you understand what protects it."),
+         "radio": L(N, "Those structures maintain the Guardian's outer configuration.")
+         + L(MARA, "Then bring them down!"),
          "close": []},
-        {"id": "09I", "title": "The Outer Seal", "location": "AETHERION — THE OUTER RING OF THE FIRST SEAL", "kind": "boss",
-         "boss": "outer-seal-guardian", "boss_name": "The Outer Seal Guardian", "label": "Get past the Outer Seal Guardian",
-         "open": L("OUTER SEAL GUARDIAN", "Breaker. The outer seal remembers your hand.")
-         + L(O, "I'm not here to break anything.")
-         + L("OUTER SEAL GUARDIAN", "That is what you said the last time.")
-         + L(N, "Its core is fused to the seal's outer ring. Break the ring and it falls."),
-         "close": L("OUTER SEAL GUARDIAN", "The keeper... will judge... what I could not.")},
-        {"id": "09J", "title": "The First Keeper", "location": "AETHERION — BEFORE THE FIRST SEAL", "kind": "cutscene",
-         "open": L("THE FIRST KEEPER", "So the sixth comes home. A weapon in its hand and a voice in its ear.")
-         + L(O, "Who are you?")
-         + L("THE FIRST KEEPER", "The First Keeper. Or what she left at the door when she went to sleep among you.")
-         + L(SERA, "An echo. Like the recording in the archive.")
-         + L("THE FIRST KEEPER", "A promise kept by stone. The Voice who held this seal walks your world without her name.")
-         + L(O, "Then tell me where to find her.")
-         + L("THE FIRST KEEPER", "I am sworn not to open my record to the one who broke the Covenant.")
-         + L(O, "I don't remember breaking anything.")
-         + L("THE FIRST KEEPER", "Forgetting is not innocence.")
-         + L(O, "Something is hunting the seals. The Harbinger. We're here to stop it.")
-         + L("THE FIRST KEEPER", "You believe defeating the enemy will end this?")
-         + L(O, "Isn't that the point?")
-         + L("THE FIRST KEEPER", "You are fighting what escaped. You haven't yet discovered what opened the door.")
-         + L(N, "Operator. The First Seal's resonance is falling. Something on the surface is drawing on it.")
-         + L("THE FIRST KEEPER", "The crowned one has found the crater. He means to drain the seal and walk through it with an army behind him.")
-         + L("THE FIRST KEEPER", "Hold the seal, sixth. Then perhaps I will show you what you were.")
-         + L(VOSS, "Operator, come in! Every hostile in the district just dug in around the Old Quarter crater. Siege pylons, shield walls, the lot.")
-         + L(VOSS, "Ward's calling every unit we have left. Kael's people are coming back in. We take that crater at first light.")
-         + L(O, "Then the war starts at dawn."),
+        {"id": "09H", "title": "The Warning of the First Keeper", "location": "AETHERION — THE FIRST SEAL", "kind": "cutscene", "music": "first_seal",
+         "open": L(FK, "You have passed the guardian.")
+         + L(O, "Now tell us how to repair the seal.")
+         + L(FK, "Repair is not the same as restoration.")
+         + L(MARA, "Explain.")
+         + L(FK, "The boundary has been weakened from beyond its limits. Something has been pressing against it.")
+         + L(ROOK, "Harbinger?")
+         + L(FK, "That name belongs to the approaching war.")
+         + L(O, "What do we need?")
+         + L(FK, "The First Seal must be secured. Its anchor must be restored. But the route is no longer safe.")
+         + L(FK, "An enemy force is approaching the seal. You must reach it before they do."),
+         "close": []},
+        {"id": "09I", "title": "The First War Approaches", "location": "AETHERION — THE VALLEY", "kind": "cutscene", "music": "harbinger_theme",
+         "open": L(HARB, "You have reached the boundary.")
+         + L(HARB, "You were warned not to awaken it.")
+         + L(O, "What happens if the seal breaks?")
+         + L(HARB, "Then you will understand why the Five failed."),
          "close": []},
     ]},
     # =========================================================================================== MISSION 10
-    {"id": "10", "title": "The First War", "region": "Nexus City", "world": "nexus",
-     "beat": "Combined offensive / the Harbinger returns / the First Seal / playable memory", "chapters": [
-        # story bible (Dec 6): the first organised offensive, bigger than the Haven-01 siege; the Harbinger comes back for the
-        # seal (he left Haven-01 with "not yet") and is thrown back, not killed (his end is Dunegate, Mission 17)
-        {"id": "10P", "title": "First Light", "location": "EXT. OLD QUARTER — THE ALLIED LINE · DAWN", "kind": "cutscene", "start": "nexus-central-plaza",
-         "open": L(WARD, "Every unit Frontier Defense has left is on this line. If we lose today, there is no second line.")
-         + L(KAEL, "Free Operators don't take orders, Director. We take positions. Ours is the east flank.")
-         + L(VOSS, "Three siege pylons are feeding a shield wall around the crater. Knock them out and the wall drops.")
-         + L(SERA, "And the Harbinger?")
-         + L(VOSS, "Somewhere behind the wall. That one's yours, Operator.")
-         + L(N, "For the record: this is the largest coordinated force assembled since the Fracture.")
-         + L(O, "Then let's make it count. Move!"),
+    {"id": "10", "title": "The First War", "region": "Aetherion — the First Seal Front", "world": "skyhaven",
+     "beat": "Large-scale offensive / multi-stage combat / major boss / campaign finale", "chapters": [
+        {"id": "10A", "title": "Before the Offensive", "location": "AETHERION FORWARD COMMAND", "kind": "cutscene", "start": "sk-view",
+         "music": "first_war",
+         "open": L(KADE, "I've seen the formation. You weren't exaggerating.")
+         + L(ROOK, "We rarely exaggerate.")
+         + L(MARA, "That's not true.")
+         + L(KADE, "My people will hold the eastern approach. Your team takes the central route.")
+         + L(O, "And if the enemy reaches the seal?")
+         + L(KADE, "Then none of us leave this valley.")
+         + L(FK, "The boundary must be secured.")
+         + L(MARA, "We're aware.")
+         + L(FK, "Then understand this: the enemy will not surrender the path.")
+         + L(FK, "Your actions here will be remembered.")
+         + L(N, "Hostile formation advancing. Estimated engagement imminent."),
          "close": []},
-        {"id": "10Q", "title": "Break the Line", "location": "EXT. OLD QUARTER — THE ENEMY LINE", "kind": "kills", "amount": 8,
-         "label": "Break through the enemy line",
-         "open": L(VOSS, "All units, advance! Push them back to the pylons!")
-         + L(KAEL, "East flank's moving. Don't leave us out here alone."),
-         "close": L(VOSS, "The line's broken! Pylons are open!")},
-        {"id": "10R", "title": "The Siege Pylons", "location": "EXT. OLD QUARTER — THE SHIELD WALL", "kind": "core", "amount": 3,
-         "label": "Destroy the three siege pylons",
-         "open": L(N, "Each pylon has an exposed core. Break all three and the shield wall collapses."),
-         "close": L(N, "Shield wall down. The crater is open.")
-         + L(SERA, "Something is coming up out of it.")},
-        {"id": "10S", "title": "The Harbinger Returns", "location": "EXT. THE OLD QUARTER CRATER", "kind": "boss",
-         "boss": "harbinger", "boss_name": "The Harbinger", "label": "Stop the Harbinger reaching the First Seal",
-         "open": L("THE HARBINGER", "I told you. Not yet. Now it is time.")
-         + L(O, "You're not getting that seal.")
-         + L("THE HARBINGER", "The seal was ours before your kind learned to make fire. I have only come to take it back.")
-         + L(N, "It is drawing power straight out of the seal. Every second you keep it busy, the seal recovers."),
-         "close": L("THE HARBINGER", "The seal... answers you. Still.")
-         + L("THE HARBINGER", "Enjoy it, sixth. The five are waking, and when they remember, they will remember you.")
-         + L(N, "It has withdrawn through a Fracture. It is not dead.")
-         + L(VOSS, "The enemy's breaking everywhere! Get down there and lock that seal!")},
-        {"id": "10A", "title": "The First Seal", "location": "AETHERION — THE FIRST SEAL", "kind": "reach",
-         "label": "Stand on the seal",
-         "open": L(SERA, "The dais is warm. It wasn't last time.")
-         + L(N, "The seal is waiting for a biometric match. Yours.")
-         + L(O, "And if this goes wrong?")
-         + L(N, "Then I will pull you out. I am fairly confident I can pull you out.")
-         + L(O, "Fairly.")
-         + L(N, "Seventy-one percent."),
-         "close": L("THE FIRST KEEPER", "You held it. The seal is secure. And it asks the sixth to remember. It permits one memory. Choose nothing. See everything.")}
-        ,
-        {"id": "10B", "title": "Aetherion, Before", "location": "MEMORY — THE FIRST SANCTUARY, AETHERION", "kind": "cutscene",
-         "open": L(ILYRA, "They are coming through every gate at once. The Choir has stopped negotiating.")
-         + L(AUREN, "I have mapped eleven breaches. By nightfall there will be forty.")
-         + L(TUROG, "Then we do what the Choir asks. We close the possibilities that are failing. We save what can be saved.")
-         + L(ILYRA, "You mean we erase them.")
-         + L(TUROG, "I mean we stop them from suffering.")
-         + L(VEIL, "The lock was built to protect this world, Vael. Not to choose which of its futures deserve to exist.")
-         + L(ECHO, "...the world called Earth is listening... it does not know it is the lock...")
-         + L(O, "Then we don't tell it. We hold the gate.")
-         + L(TUROG, "You always say that. And every time, you are the one who decides when the gate opens.")
-         + L(VEIL, "Because the sixth is the promise. That was the agreement.")
-         + L(TUROG, "Agreements end.")
-         + L(N, "Operator, this is a reconstruction. I cannot tell which parts are memory and which are the archive guessing.")
-         + L(O, "It feels real.")
-         + L(N, "That is what worries me."),
+        {"id": "10B", "title": "Break the Front Line", "location": "FIRST SEAL VALLEY", "kind": "core", "amount": 3,
+         "label": "Destroy the enemy forward defenses", "music": "front_line", "open": [], "close": []},
+        {"id": "10C", "title": "The Siege Infrastructure", "location": "FIRST SEAL VALLEY — THE FRACTURE ANCHORS", "kind": "core", "amount": 3,
+         "label": "Destroy the Fracture anchors", "music": "anchors",
+         "open": [],
+         "close": L(N, "Fracture energy concentration declining.")
+         + L(MARA, "Are we winning?")
+         + L(N, "Current battlefield conditions have improved.")
+         + L(ROOK, "I'll take that as a yes.")},
+        {"id": "10D", "title": "The Broken Causeway", "location": "THE BROKEN CAUSEWAY", "kind": "kills", "amount": 9,
+         "label": "Clear the Broken Causeway", "music": "causeway", "open": [], "close": []},
+        {"id": "10E", "title": "Harbinger", "location": "THE FIRST SEAL GATE", "kind": "boss", "to": "sk-light",
+         "boss": "harbinger", "boss_name": "Harbinger", "label": "Face Harbinger", "music": "harbinger_battle",
+         "open": L(HARB, "You continue to mistake survival for victory.")
+         + L(O, "Then tell me what victory looks like.")
+         + L(HARB, "You will not live long enough to recognize it."),
+         "radio": L(HARB, "That response...")
+         + L(N, "Unknown energy interaction detected.")
+         + L(HARB, "You are not what you were meant to be.")
+         + L(MARA, "The whole arena is changing!")
+         + L(ROOK, "Then keep moving!")
+         + L(HARB, "Found you.")
+         + L(N, "Unauthorized connection attempt.")
+         + L(HARB, "You should have remained silent.")
+         + L(N, "Signal match—"),
+         "close": L(FK, "Enough.")
+         + L(HARB, "You still believe this can be preserved?")
+         + L(FK, "It must be.")
+         + L(HARB, "Then let them witness what preservation costs.")
+         + L(N, "Harbinger signature no longer present.")
+         + L(MARA, "Did we kill it?")
+         + L(N, "Unable to confirm.")
+         + L(ROOK, "Of course.")
+         + L(FK, "The enemy has been driven from the outer boundary.")
+         + L(O, "Then secure it.")
+         + L(FK, "The seal must be anchored.")},
+        {"id": "10F", "title": "The First Seal", "location": "AETHERION — THE FIRST SEAL", "kind": "trace", "to": "sk-light",
+         "label": "Activate the three anchor points", "music": "seal_restoration", "open": [], "close": []},
+        {"id": "10G", "title": "The Cost of Victory", "location": "AETHERION — THE FIRST SEAL", "kind": "cutscene", "music": "seal_restoration",
+         "open": L(KADE, "My people are still standing.")
+         + L(O, "So are we.")
+         + L(KADE, "Then perhaps we can work together again.")
+         + L(MARA, "Cole would have wanted to see this.")
+         + L(ROOK, "He would've complained about the damage.")
+         + L(MARA, "He would've complained about everything.")
+         + L(FK, "The First Seal has been secured.")
+         + L(O, "What happens now?")
+         + L(FK, "Now the others will know.")
+         + L(MARA, "The Five?")
+         + L(FK, "Yes.")
+         + L(FK, "Your victory has not ended the conflict. It has announced your presence."),
          "close": []},
-        {"id": "10C", "title": "The Choir Descends", "location": "MEMORY — THE SANCTUARY WALLS", "kind": "survive", "amount": 60,
-         "label": "Hold the sanctuary with the keepers",
-         "open": L(ILYRA, "Keepers! To the walls!")
-         + L(AUREN, "Every map I made says this is where we lose.")
-         + L(O, "Then draw a new one."),
-         "close": L(ILYRA, "They're breaking. Hold!")
-         + L(TUROG, "No. They're making room. For me.")}
-        ,
-        {"id": "10D", "title": "The Severant", "location": "MEMORY — THE GATE OF THE FIRST SANCTUARY", "kind": "boss",
-         "boss": "vael-turog-memory", "boss_name": "Vael Turog, the Severant", "label": "Stand against Vael Turog",
-         "open": L(TUROG, "I am sorry. I truly am. Every world you save will end anyway, only slower and in more pain.")
-         + L(O, "That's not your choice to make.")
-         + L(TUROG, "It was never yours either. Raise your weapon, promise. Let us see if you remember how this ends."),
-         "close": L(TUROG, "Yes. This is how it ended. You beat me. And then you did the thing none of us could forgive.")}
-        ,
-        {"id": "10E", "title": "The Breach", "location": "MEMORY — THE GATE", "kind": "cutscene",
-         "open": L(VEIL, "Don't. If you open it now, the Covenant breaks. All of it.")
-         + L(O, "If I don't, the Choir walks through and there's nothing left to protect.")
-         + L(ILYRA, "There must be another way.")
-         + L(O, "There isn't time for another way.")
-         + L(AUREN, "The map is changing. I can't see past this moment. I can't see anything past you.")
-         + L(VEIL, "Then I won't stand here and watch you break it.")
-         + L(ILYRA, "Sovereign! Where are you going?")
-         + L(VEIL, "To someone who can stop this from ever happening again.")
-         + L(ECHO, "...the lock turns... the sanctuary sleeps... the promise forgets...")
-         + L(N, "Operator! The memory is collapsing! I am pulling you out!")
-         + L(O, "Wait! Who did she go to? Who?"),
-         "close": []},
-        {"id": "10F", "title": "Waking", "location": "AETHERION — THE FIRST SEAL", "kind": "cutscene",
-         "open": L(SERA, "You stopped breathing for nine seconds.")
-         + L(O, "I opened it. The gate. I broke the Covenant.")
-         + L(N, "You opened a gate. The archive does not record why the Covenant broke. It records two departures in the same moment.")
-         + L(O, "The Sovereign left. She said she was going to someone who could stop it happening again.")
-         + L(SERA, "Did you see her face?")
-         + L(O, "No. She wore a veil.")
-         + L(SERA, "Of course she did.")
-         + L(N, "Operator. Something else is in the sanctuary with us.")
-         + L(ARCH, "You saw too much, too soon. That was never in the plan.")
-         + L(O, "Who are you?")
-         + L(ARCH, "Someone who has watched this world end more times than you have lived. Go to Eldergrove. Wake the Voice. And when you are ready to understand what you did, I will be waiting.")
-         + L(SERA, "...")
-         + L(N, "The presence is gone. Seraphine, your heart rate is extremely elevated.")
-         + L(SERA, "I know that voice. I don't know how. But I know it.")
-         # story bible (Dec 6): Chapter 1's last word — one seal held, the war begun, NOVA's missing memory
-         + L(N, "One seal has been secured.")
-         + L(O, "How many are left?")
-         + L(N, "I don't know.")
-         + L(O, "You keep saying that.")
-         + L(N, "Because I'm beginning to suspect I was never meant to remember."),
+        {"id": "10H", "title": "The War Has Begun", "location": "AETHERION — AND FAR BEYOND", "kind": "cutscene", "music": "chapter_finale",
+         "open": L(N, "Multiple network responses detected.")
+         + L(O, "From the Five?")
+         + L(N, "Source identification incomplete.")
+         + L(UV, "The first boundary has been restored.")
+         + L(UV, "Then the war has begun.")
+         + T("THE FRACTURE DESCENT — CHAPTER 1 COMPLETE"),
          "close": []},
     ]},
 ]
 
 STAGES = {
-    "08A": "hq_hall", "08B": "hq_hall", "08C": "lab_red", "08D": "street_battle", "08E": "lab", "08F": "chamber", "08G": "balcony",
-    "09A": "lab", "09B": "street", "09C": "terminal", "09D": "terminal", "09E": "surface", "09F": "command_post",
-    "09G": "archive", "09H": "sanctuary", "09I": "sanctuary", "09J": "sanctuary",
-    "10P": "command_post", "10Q": "street_battle", "10R": "street_battle", "10S": "crater",
-    "10A": "sanctuary", "10B": "sanctuary", "10C": "sanctuary", "10D": "sanctuary", "10E": "sanctuary", "10F": "sanctuary",
+    "06A": "command_post", "06B": "haven", "06C": "haven", "06D": "battlefield", "06E": "haven", "06F": "corridor",
+    "06G": "corridor", "06H": "corridor", "06I": "lab", "06J": "command_post",
+    "07A": "haven", "07B": "street", "07C": "subway", "07D": "subway", "07E": "lab", "07F": "lab_red", "07G": "chamber",
+    "07H": "chamber", "07I": "lab_red", "07J": "street",
+    "08A": "command_post", "08B": "street", "08C": "hq_hall", "08D": "subway", "08E": "subway", "08F": "vault_gate",
+    "08G": "chamber", "08H": "chamber", "08I": "map_room",
+    "09A": "transport", "09B": "sanctuary", "09C": "sanctuary", "09D": "sanctuary", "09E": "sanctuary", "09F": "sanctuary",
+    "09G": "sanctuary", "09H": "sanctuary", "09I": "sanctuary",
+    "10A": "command_post", "10B": "street_battle", "10C": "street_battle", "10D": "street_battle", "10E": "sanctuary",
+    "10F": "sanctuary", "10G": "sanctuary", "10H": "sanctuary",
 }
-ACTS = {
-    "10E": {"...the lock turns... the sanctuary sleeps... the promise forgets...": "seal"},
-}
-BOSSES = {"ascendant-construct": "ascendant-construct", "vael-turog-memory": "vael-turog-memory", "outer-seal-guardian": "outer-seal-guardian"}
+ACTS = {}
+BOSSES = {"research-guardian": "research-guardian", "relay-guardian": "relay-guardian", "outer-seal-guardian": "outer-seal-guardian"}

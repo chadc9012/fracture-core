@@ -2,9 +2,9 @@ extends RefCounted
 ## Mission 01 — "The Fracture": the story's opening, as data and a stepper (a port of the web game's story-start.ts,
 ## residence-life.ts and breach.ts, re-cut Nov 9 to the owner's cinematic script "The Day the World Fractured"). A new
 ## character wakes in Apartment 12-04 of the Nexus City Residences as an ordinary civilian. The morning at home (get
-## dressed, breakfast, the messages — Mom, Mara from 11, a grid alert — and an envelope under the door); then the morning
+## dressed, breakfast, the messages — Mom, Lena from 11, a grid alert — and an envelope under the door); then the morning
 ## news, and the Fracture hits mid-broadcast (the cinematic: the sky splits, NOVA wakes in the player's head). The
-## elevators are dead, the stairwell is blocked until the first power answers, Mara is trapped in the Sky Lounge on 11,
+## elevators are dead, the stairwell is blocked until the first power answers, Lena is trapped in the Sky Lounge on 11,
 ## and out of the lobby doors the street is already breaking. The Breach: the Operator's powers wake under pressure —
 ## DAZED (unarmed) -> SURGE (armour and weapon) -> ANCHOR (the primary ability and dash, against an elite) -> CLEAR.
 ## No scene code here, so it is testable; mission_01.gd drives it.
@@ -21,15 +21,15 @@ const LAST := "news"
 const MORNING_LINES := {
 	"dress": [["", "Black jacket. It's going to be a long day."]],
 	"breakfast": [["", "Coffee. Toast. The building hums like it always does."]],
-	"phone": [["MOM", "Call me when you're up. Love you."], ["MARA", "Morning, neighbor! Coffee in the Sky Lounge later? Eleventh floor. Don't be late."], ["NEXUS ALERT", "Grid maintenance near the stability towers today. Expect flickers."]],
+	"phone": [["MOM", "Call me when you're up. Love you."], ["LENA", "Morning, neighbor! Coffee in the Sky Lounge later? Eleventh floor. Don't be late."], ["NEXUS ALERT", "Grid maintenance near the stability towers today. Expect flickers."]],
 	"mail": [["", "An envelope under the door. No stamp, no sender. Just your name."], ["", "Inside: a black card. One word on it — RESONANCE."]],
 	"news": [],
 }
 const NEWS_LATER := ["", "Coffee first. The news can wait."]
-## after the cinematic (the TV, the sky, NOVA): the building's alarm, Mara on the radio, NOVA on the way out
+## after the cinematic (the TV, the sky, NOVA): the building's alarm, Lena on the radio, NOVA on the way out
 const ALARM_LINES := [
 	["BUILDING", "Emergency. Structural event. Elevators offline. Use the emergency stairs."],
-	["MARA", "Is anyone there? I'm stuck in the Sky Lounge on eleven. The doors jammed. Please!"],
+	["LENA", "Is anyone there? I'm stuck in the Sky Lounge on eleven. The doors jammed. Please!"],
 ]
 ## the corridor on 12 (the owner's campaign draft, Mission 01)
 const HALL_LINES := [
@@ -38,12 +38,12 @@ const HALL_LINES := [
 	["PLAYER", "There are people trapped in the hall."],
 	["NOVA", "Then we help them. Move. I will guide you."],
 ]
-const RESCUE_LINES := [["MARA", "You came back for me. Go, go. I'm right behind you."]]
+const RESCUE_LINES := [["LENA", "You came back for me. Go, go. I'm right behind you."]]
 const BREACH_ENTER := {
-	"DAZED": [["MARA", "Something's coming out of the smoke. Move!"]],
+	"DAZED": [["LENA", "Something's coming out of the smoke. Move!"]],
 	"SURGE": [["PLAYER", "What's happening to me?"], ["NOVA", "Your body just answered the Fracture. Armor forming. Weapon system online."], ["NOVA", "Point it at them and squeeze. Your hands know how."]],
 	"ANCHOR": [["NOVA", "Something big is anchoring itself to the tear. Your resonance is spiking."], ["NOVA", "Don't hold it back. Let it out."]],
-	"CLEAR": [["NOVA", "Readings settling. You did that."], ["MARA", "What did they do to you? What are you?"], ["NOVA", "I don't know yet either. Stay with me. We'll learn the rest as we go."]],
+	"CLEAR": [["NOVA", "Readings settling. You did that."], ["LENA", "What did they do to you? What are you?"], ["NOVA", "I don't know yet either. Stay with me. We'll learn the rest as we go."]],
 }
 const BREACH_NUDGE := {
 	"SURGE": ["NOVA", "Breathe. Find one in your sights. Squeeze."],
@@ -79,7 +79,7 @@ func tracker() -> Array:
 		return MORNING.map(func(s: Dictionary) -> Dictionary: return { "label": s.label, "hint": s.hint, "done": done.has(s.id) })
 	var t: Array = [{ "label": OBJECTIVE.get(phase, ""), "hint": "", "done": false }]
 	if phase == "ALARM":
-		t.append({ "label": "Optional: free Mara · Sky Lounge, 11", "hint": "", "done": rescued })
+		t.append({ "label": "Optional: free Lena · Sky Lounge, 11", "hint": "", "done": rescued })
 	return t
 
 ## the news waits until the rest of the morning is done
@@ -174,7 +174,7 @@ func restore(d: Dictionary) -> void:
 	rescued = d.get("rescued", false)
 	var p: String = d.get("phase", "MORNING")
 	phase = "DONE" if p == "DONE" else ("ALARM" if p != "MORNING" else "MORNING")
-	# an old save's lobby steps (Mara, the mail room) no longer exist; a morning with only those left is done
+	# an old save's lobby steps (Lena, the mail room) no longer exist; a morning with only those left is done
 	for k in done.keys():
 		if not MORNING.any(func(st: Dictionary) -> bool: return st.id == k):
 			done.erase(k)

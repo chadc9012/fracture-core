@@ -34,7 +34,20 @@ CAST = {
     "NEWS": (LT, 764, "tv"),         # closest to the owner's news anchor (was 15)
     "RADIO": (LT, 330, "radio"),
     "MOM": (LT, 255, "phone"),
-    "MARA": (LT, 525, "plain"),
+    "LENA": (LT, 525, "plain"),      # the Mission 01 neighbour (was MARA until Dec 6: Lt. Mara Voss is someone else)
+    # the owner's Chapter 1 cast from Mission 06 (Dec 6, docs/story/fracture-descent): voices nobody else uses,
+    # picked by pitch from the unused LibriTTS speakers
+    "MARA": (LT, 343, "plain"),      # Lieutenant Mara Voss
+    "ROOK": (LT, 42, "plain"),       # Sergeant Elias Rook
+    "KADE": (LT, 161, "plain"),      # Commander Sera Kade
+    "THE FIRST KEEPER": (LT, 182, "deep"),
+    "MISSING SOLDIER": (LT, 49, "plain"),
+    "RESEARCHER": (LT, 21, "tv"),            # recordings
+    "SECOND RESEARCHER": (LT, 413, "tv"),
+    "RESEARCH DIRECTOR": (LT, 518, "tv"),
+    "UNKNOWN RESEARCHER": (LT, 448, "tv"),
+    "UNKNOWN TRANSMISSION": (LT, 427, "radio"),
+    "TERMINAL": ("en-us-amy-low", None, "pa"),   # what a screen reads out
     "NEXUS ALERT": ("en-us-amy-low", None, "phone"),
     "BUILDING": ("en-gb-alan-low", None, "pa"),
     "RESIDENT": (LT, 45, "shout"),

@@ -55,8 +55,12 @@ const EXTRAS := {
 	"DR. CROSS": ["npc-doctor", "male", "athletic", 1.0], "CIVILIAN": ["npc-tee-jeans", "female", "slim", 1.0],
 	"MEDIC": ["npc-paramedic", "female", "athletic", 1.0], "CRANE": ["npc-beige-suit", "male", "slim", 1.0],
 	"OREN VASQ": ["npc-all-black", "male", "athletic", 1.0], "ILYRA SEN": ["npc-summer", "female", "slim", 1.0, "ilyra-sen"],
-	# the echo Ilyra left at the First Seal (Mission 9, story bible Dec 6): her own look
-	"THE FIRST KEEPER": ["npc-summer", "female", "slim", 1.0, "ilyra-sen"],
+	# the owner's Chapter 1 cast (Dec 6): Lt. Mara Voss and Sgt. Elias Rook of Haven-01, Commander Sera Kade of the
+	# eastern district, and the voices of the recordings
+	"MARA": ["npc-army", "female", "athletic", 1.0], "ROOK": ["npc-swat", "male", "heavy", 1.0],
+	"KADE": ["npc-leather", "female", "athletic", 1.0], "MISSING SOLDIER": ["npc-army", "male", "athletic", 1.0],
+	"RESEARCHER": ["npc-doctor", "female", "slim", 1.0], "SECOND RESEARCHER": ["npc-doctor", "male", "slim", 1.0],
+	"RESEARCH DIRECTOR": ["npc-doctor", "male", "heavy", 1.0], "UNKNOWN RESEARCHER": ["npc-doctor", "female", "athletic", 1.0],
 	"AUREN THALE": ["npc-elder", "male", "heavy", 1.0, "auren-thale"], "ELDER MAREN": ["npc-hunter", "female", "heavy", 1.0],
 	"TRADER": ["npc-apron", "male", "heavy", 1.0], "RANGER": ["npc-hunter", "male", "athletic", 1.0],
 	"GOLIATH": ["", "male", "heavy", 1.0, "titan"], "NYX": ["", "female", "slim", 1.0, "hunter"],
@@ -125,6 +129,8 @@ const FIGURES := {
 	"THE ARCHITECT": ["dark-knight.glb", 3.0, Color(0.95, 0.95, 1.0)],
 	# Mission 9 at Aetherion (story bible, Dec 6): the guardian of the First Seal's outer ring
 	"OUTER SEAL GUARDIAN": ["colossus.glb", 7.0, Color(1.0, 0.85, 0.5)],
+	# the one who remains (Mission 9 on): age and authority, neither human faction nor Harbinger
+	"THE FIRST KEEPER": ["dark-knight.glb", 3.4, Color(0.95, 0.88, 0.6)],
 	# the unique encounters' bosses when they speak outside their fight (in it, the boss itself speaks: `_cast`)
 	"DARK KNIGHT": ["dark-knight.glb", 2.9, Color(0.6, 0.3, 1.0)], "SERIK VALE": ["dark-knight.glb", 2.9, Color(0.5, 0.5, 0.7)],
 	"DROWNED MONARCH": ["abyssal-boss.glb", 5.5, Color(0.4, 0.8, 1.0)], "HOLLOW SAINT": ["aberration-elite.glb", 3.6, Color(1.0, 0.95, 0.7)],

@@ -103,9 +103,15 @@ const STORY := {
 	# Mission 8 and 10 (tools/campaign/story/ch1.py), and Vael Turog's two later fights on the same hull (ch6 41C, ch8 60C)
 	"ascendant-construct": { "name": "The Ascendant Construct", "model": "ascendant-construct.glb", "size": 4.5, "hull": 1.2, "speed": 5.0, "range": 12.0, "attacks": ["VOLLEY", "SLAM", "LUNGE", "SUMMON"], "adds": ["executor", 2], "reward": [1500, 950],
 			"blurb": "Crane's answer to the end of the world: a pearl-white war construct on stolen Genesis designs, a cyan reactor in its chest and shield emitters on its shoulders. Fast for its size, and it calls the tower's guard." },
-	# Mission 9 (story bible, Dec 6): the First Seal's outer ring at Aetherion, on the colossus hull in white stone and gold
+	# the owner's Chapter 1 scripts (Dec 6, docs/story/fracture-descent): Mission 7's Research Guardian, Mission 8's Relay
+	# Guardian ("not a recolored Research Guardian: more mobile, built around controlling the arena"), Mission 9's Outer
+	# Seal Guardian ("colossal, multi-section, floating armor plates"). Campaign bosses, never one-claim uniques.
+	"research-guardian": { "name": "The Research Guardian", "model": "guardian-boss.glb", "size": 5.2, "hull": 1.1, "speed": 3.4, "range": 12.0, "attacks": ["VOLLEY", "SWEEP", "SLAM", "VOLLEY"], "adds": ["drone", 2], "reward": [1150, 740],
+			"blurb": "The research complex's defense system: heavy armor over artificial components and an energy structure that should not exist. A frontal shield fed by two conduits; when the shield goes, it starts tracking you." },
+	"relay-guardian": { "name": "The Relay Guardian", "model": "ascendant-construct.glb", "size": 4.6, "hull": 1.2, "speed": 6.0, "range": 14.0, "attacks": ["VOLLEY", "LUNGE", "SPIKES", "SUMMON"], "adds": ["drone", 3], "reward": [1300, 840],
+			"blurb": "The Ascendancy relay's defensive construct: articulated armor plates and energy conduits through a mobile frame. It anchors its field, shifts the chamber, then splits open around the relay core." },
 	"outer-seal-guardian": { "name": "The Outer Seal Guardian", "model": "colossus.glb", "size": 7.0, "hull": 1.35, "speed": 2.8, "range": 8.0, "attacks": ["SLAM", "SWEEP", "SLAM", "SPIKES"], "adds": ["executor", 1], "reward": [1450, 920],
-			"blurb": "The First Seal's last ward at Aetherion: a colossus of white stone and gold, its core fused to the seal's outer ring. It remembers the hand that broke the Covenant." },
+			"blurb": "The ancient boundary-defense construct of the First Seal's outer chamber: colossal, multi-section, floating armor plates around a central core. It guards the boundary from everyone, the breaker most of all." },
 	"vael-turog-memory": { "name": "Vael Turog, the Severant", "model": "vael-turog.glb", "size": 3.0, "hull": 1.1, "speed": 6.5, "range": 3.5, "attacks": ["SWEEP", "LUNGE", "CHARGE", "SPIKES"], "adds": ["drone", 0], "reward": [1600, 1000],
 			"blurb": "The fourth keeper as the archive remembers him at the gate of the First Sanctuary: bronze and bone plate under grey-violet robes, a faceless mask, the severing blade. He fights the way the memory says it ended." },
 	"vael-turog": { "name": "Vael Turog, the Severant", "model": "vael-turog.glb", "size": 3.0, "hull": 1.6, "speed": 7.0, "range": 3.5, "attacks": ["SWEEP", "LUNGE", "SPIKES", "CHARGE", "SUMMON"], "adds": ["elite", 2], "reward": [2200, 1300],

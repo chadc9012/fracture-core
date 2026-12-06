@@ -24,7 +24,7 @@ const BOSS_FOR := { "crownkeeper": "colossus", "fracture-heart": "astravore", "c
 	# Chapter 1 — The Aftershock's (aftershock.gd): hulls of their own since Nov 23 (boss.gd STORY)
 	"fracture-commander": "fracture-commander", "subject-zero": "subject-zero", "fracture-executioner": "fracture-executioner",
 	"siege-beast": "siege-beast", "harbinger": "harbinger", "archive-warden": "archive-warden",
-	"ascendant-construct": "ascendant-construct", "vael-turog-memory": "vael-turog-memory", "outer-seal-guardian": "outer-seal-guardian", "vael-turog": "vael-turog", "severant-final": "severant-final" }
+	"ascendant-construct": "ascendant-construct", "vael-turog-memory": "vael-turog-memory", "outer-seal-guardian": "outer-seal-guardian", "research-guardian": "research-guardian", "relay-guardian": "relay-guardian", "vael-turog": "vael-turog", "severant-final": "severant-final" }
 
 static var _data: Dictionary = {}
 ## story lines that run on this runner with data of their own (aftershock.gd): path -> parsed data
@@ -324,6 +324,7 @@ func _refresh() -> void:
 ## the descent's survive goes on to a guarded relay (`stage2`); a campaign hold is done when the time is
 func _process(dt: float) -> void:
 	super(dt)
+	_radio_step(dt)
 	if not quest.is_empty() and String(quest.kind) == "survive" and int(progress.stage) == 1 and not quest.has("stage2") and _closing == "":
 		_complete()
 
@@ -471,3 +472,57 @@ static func next_mission() -> String:
 		var cur := String(d.get("current", ""))
 		return "" if cur == ACT_END else cur.substr(0, 2)
 	return "02"
+
+
+# --------------------------------------------------------------------------------------------- radio
+## a chapter's `radio` lines (the owner's battlefield dialogue, Dec 6: "Main road! They're pushing through!") are called
+## out DURING its objective, one at a time, captioned low on the screen and voiced: the first a few seconds into the
+## fight, then every RADIO_EVERY seconds, never over a cutscene. Each chapter's run says them once, in order.
+const Barks := preload("res://scripts/cinema/barks.gd")
+const RADIO_EVERY := 9.0
+var _radio: Control
+var _radio_for := ""
+var _radio_i := 0
+var _radio_t := 0.0
+
+## the mission's own score (scripts/audio/score.gd): each chapter's `music` cue, the boss cue climbing its phases
+const Score := preload("res://scripts/audio/score.gd")
+var score: Node
+
+func _score_step() -> void:
+	if quest.is_empty():
+		return
+	if score == null:
+		score = Score.new()
+		add_child(score)
+	var def := _quest_def(String(quest.id))
+	var want := String(def.get("music", ""))
+	var mid := String(quest.get("mission", def.get("mission", "")))
+	if want != "" and (want != String(score.cue) or mid != String(score.mission)):
+		score.play(mid, want)
+	elif want == "" and String(score.cue) != "" and mid != String(score.mission):
+		score.stop()      # a mission without a score yet: the last mission's music does not follow you in
+	if boss and is_instance_valid(boss) and boss.rules and float(boss.rules.hull_max) > 0.0:
+		score.boss_hull(float(boss.rules.hull) / float(boss.rules.hull_max))
+
+func _radio_step(dt: float) -> void:
+	_score_step()
+	if quest.is_empty():
+		return
+	var id := String(quest.id)
+	if id != _radio_for:
+		_radio_for = id
+		_radio_i = 0
+		_radio_t = 5.0
+	var lines: Array = _quest_def(id).get("radio", [])
+	if _radio_i >= lines.size() or _closing != "" or (cutscene and cutscene.playing):
+		return
+	_radio_t -= dt
+	if _radio_t > 0.0:
+		return
+	_radio_t = RADIO_EVERY
+	if _radio == null:
+		_radio = Barks.new()
+		add_child(_radio)
+	_radio.say(String(lines[_radio_i]))
+	_radio_i += 1

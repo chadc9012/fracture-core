@@ -52,7 +52,11 @@ func _data_checks() -> void:
 	for m in story.missions:
 		want += (m.chapters as Array).size()
 	ok(a.chapters.size() == want and want >= 45, "the main story has its %d chapters: %d" % [want, a.chapters.size()])
-	ok(String(a.chapters[0].id) == "A02A" and String(a.chapters[44].id) == "A07G", "Chapter 1 runs from No Way Back to Beneath the Ashes")
+	var m07_last := ""
+	for c in a.chapters:
+		if String(c.id).begins_with("A07"):
+			m07_last = String(c.id)
+	ok(String(a.chapters[0].id) == "A02A" and m07_last == "A07J", "Chapter 1 runs from No Way Back to Beneath the Ashes (its last scene %s)" % m07_last)
 	var sets: Array = []
 	var st: Node3D = Stage.new()
 	for c in a.chapters:
@@ -66,7 +70,7 @@ func _data_checks() -> void:
 	var people: Array = []
 	var bosses: Array = []
 	for c in a.chapters:
-		var ids: Array = c.get("open", []) + c.get("close", [])
+		var ids: Array = c.get("open", []) + c.get("close", []) + c.get("radio", [])   # radio: the callouts during the fight
 		for branch in (c.get("by_choice", {}) as Dictionary).values():
 			ids += branch
 		for lid in ids:

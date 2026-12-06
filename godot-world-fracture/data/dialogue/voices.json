@@ -25,7 +25,7 @@
 ]
 },
 "M01X_PHONE_MARA": {
-"speaker": "MARA",
+"speaker": "LENA",
 "text": "Morning, neighbor! Coffee in the Sky Lounge later? Eleventh floor. Don't be late.",
 "dur": 4.99,
 "variants": [
@@ -137,7 +137,7 @@
 ]
 },
 "M01X_ALARM_MARA": {
-"speaker": "MARA",
+"speaker": "LENA",
 "text": "Is anyone there? I'm stuck in the Sky Lounge on eleven. The doors jammed. Please!",
 "dur": 5.44,
 "variants": [
@@ -169,7 +169,7 @@
 ]
 },
 "M01X_RESCUE": {
-"speaker": "MARA",
+"speaker": "LENA",
 "text": "You came back for me. Go, go. I'm right behind you.",
 "dur": 3.34,
 "variants": [
@@ -177,7 +177,7 @@
 ]
 },
 "M01X_DAZED": {
-"speaker": "MARA",
+"speaker": "LENA",
 "text": "Something's coming out of the smoke. Move!",
 "dur": 2.63,
 "variants": [
@@ -235,7 +235,7 @@
 ]
 },
 "M01X_CLEAR_2": {
-"speaker": "MARA",
+"speaker": "LENA",
 "text": "What did they do to you? What are you?",
 "dur": 2.18,
 "variants": [
@@ -290,6 +290,14 @@
 "_m",
 "_f",
 "_r"
+]
+},
+"M01X_WORLD_4": {
+"speaker": "NOVA",
+"text": "And whether you believe me or not, we're going to need each other.",
+"dur": 2.91,
+"variants": [
+""
 ]
 },
 "M01X_BRIDGE": {
@@ -4694,6 +4702,42 @@
 ""
 ]
 },
+"A02_028": {
+"speaker": "PLAYER",
+"text": "They keep coming straight for me. Why?",
+"dur": 2.14,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A02_029": {
+"speaker": "NOVA",
+"text": "I don't know yet. Whatever crossed over is reacting to your presence.",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"A02_030": {
+"speaker": "PLAYER",
+"text": "You're going to have to give me better answers.",
+"dur": 2.29,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A02_031": {
+"speaker": "NOVA",
+"text": "Parts of me are missing. I'm trying to remember who I was.",
+"dur": 3.22,
+"variants": [
+""
+]
+},
 "A02_032": {
 "speaker": "VOSS",
 "text": "Stop right there! Identify yourself!",
@@ -7204,6 +7248,88 @@
 ""
 ]
 },
+"A05_051": {
+"speaker": "NOVA",
+"text": "Commander Voss is routing every evacuee in the district to one place. A walled settlement on the harbor flats. Haven-01.",
+"dur": 7.24,
+"variants": [
+""
+]
+},
+"A05_052": {
+"speaker": "VOSS",
+"text": "Eighteen thousand people behind a wall we built in two days. If they're hunting the sixth, they'll come where the people are.",
+"dur": 6.7,
+"variants": [
+""
+]
+},
+"A05_053": {
+"speaker": "VOSS",
+"text": "Go and meet the man holding that wall. Captain Cole. Don't let him scare you off.",
+"dur": 4.13,
+"variants": [
+""
+]
+},
+"A05_054": {
+"speaker": "COLE",
+"text": "So you're the one who walked out of the breach.",
+"dur": 1.98,
+"variants": [
+""
+]
+},
+"A05_055": {
+"speaker": "COLE",
+"text": "You made it through the breach. That makes you useful. But don't mistake survival for being ready.",
+"dur": 4.48,
+"variants": [
+""
+]
+},
+"A05_056": {
+"speaker": "PLAYER",
+"text": "I didn't ask for any of this.",
+"dur": 1.63,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A05_057": {
+"speaker": "COLE",
+"text": "Neither did the people behind those walls. They're counting on us anyway.",
+"dur": 3.56,
+"variants": [
+""
+]
+},
+"A05_058": {
+"speaker": "COLE",
+"text": "Get some sleep in the barracks. Tomorrow I'll walk you along the northern wall. It's the part I worry about.",
+"dur": 5.84,
+"variants": [
+""
+]
+},
+"A05_059": {
+"speaker": "NOVA",
+"text": "Haven-01's long-range sensors are logging something far out on the northern plain. Small. Distant. Probably nothing.",
+"dur": 7.01,
+"variants": [
+""
+]
+},
+"A05_060": {
+"speaker": "COLE",
+"text": "Probably. Out here, 'probably' is how it always starts.",
+"dur": 2.98,
+"variants": [
+""
+]
+},
 "A05_061": {
 "speaker": "SECOND FIGURE",
 "text": "The sixth has awakened.",
@@ -7253,314 +7379,456 @@
 ]
 },
 "A06_001": {
-"speaker": "NOVA",
-"text": "Current population estimate: 18,420 civilians.",
-"dur": 3.96,
+"speaker": "ROOK",
+"text": "Western perimeter has confirmed visual contact.",
+"dur": 2.74,
 "variants": [
 ""
 ]
 },
 "A06_002": {
-"speaker": "PLAYER",
-"text": "How many soldiers?",
-"dur": 1.32,
+"speaker": "COLE",
+"text": "How far out?",
+"dur": 1.16,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A06_003": {
-"speaker": "NOVA",
-"text": "Approximately 2,300 military personnel and 640 independent Operators.",
-"dur": 5.64,
+"speaker": "ROOK",
+"text": "Too close.",
+"dur": 1.09,
 "variants": [
 ""
 ]
 },
 "A06_004": {
-"speaker": "PLAYER",
-"text": "That's a lot of people depending on us.",
-"dur": 2.03,
+"speaker": "MARA",
+"text": "Outer sensors are detecting multiple heavy signatures.",
+"dur": 3.24,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A06_005": {
 "speaker": "NOVA",
-"text": "Correct.",
-"dur": 0.89,
+"text": "Warning. Hostile concentration exceeds Haven-01 defensive capacity.",
+"dur": 4.33,
 "variants": [
 ""
 ]
 },
 "A06_006": {
-"speaker": "PLAYER",
-"text": "You always know how to make someone feel better.",
-"dur": 2.7,
+"speaker": "COLE",
+"text": "Can we hold the perimeter?",
+"dur": 1.38,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A06_007": {
-"speaker": "COLE",
-"text": "There you are. Command wants you at the northern observation tower.",
-"dur": 3.48,
+"speaker": "NOVA",
+"text": "Estimated survival probability is declining.",
+"dur": 2.79,
 "variants": [
 ""
 ]
 },
 "A06_008": {
-"speaker": "PLAYER",
-"text": "What's happening?",
-"dur": 1.01,
+"speaker": "COLE",
+"text": "That's not an answer.",
+"dur": 1.3,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A06_009": {
-"speaker": "COLE",
-"text": "That's what we're trying to figure out.",
-"dur": 1.71,
+"speaker": "NOVA",
+"text": "It is the most accurate answer available.",
+"dur": 2.19,
 "variants": [
 ""
 ]
 },
 "A06_010": {
-"speaker": "VOSS",
-"text": "We've been tracking this for forty minutes.",
-"dur": 2.21,
+"speaker": "COLE",
+"text": "We knew this was coming. We've got civilians underground, soldiers on the walls, and nowhere left to retreat.",
+"dur": 5.63,
 "variants": [
 ""
 ]
 },
 "A06_011": {
-"speaker": "PLAYER",
-"text": "What is it?",
-"dur": 0.92,
+"speaker": "COLE",
+"text": "Today, this shelter does not fall.",
+"dur": 1.84,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A06_012": {
-"speaker": "SERAPHINE",
-"text": "A Fracture. Not like the others.",
-"dur": 2.09,
+"speaker": "COLE",
+"text": "DEFENSIVE POSITIONS! NOW!",
+"dur": 2.0,
 "variants": [
 ""
 ]
 },
 "A06_013": {
-"speaker": "NOVA",
-"text": "Energy output exceeds all previously recorded events.",
-"dur": 3.63,
+"speaker": "MARA",
+"text": "Stay close. We don't know what they're bringing.",
+"dur": 2.45,
 "variants": [
 ""
 ]
 },
 "A06_014": {
-"speaker": "WARD",
-"text": "Can we close it?",
-"dur": 0.98,
+"speaker": "ROOK",
+"text": "First wave approaching the western road!",
+"dur": 2.05,
 "variants": [
 ""
 ]
 },
 "A06_015": {
-"speaker": "SERAPHINE",
-"text": "I don't know.",
-"dur": 0.87,
+"speaker": "ROOK",
+"text": "Main road! They're pushing through!",
+"dur": 1.97,
 "variants": [
 ""
 ]
 },
 "A06_016": {
-"speaker": "VOSS",
-"text": "Everyone to battle stations!",
-"dur": 1.78,
+"speaker": "MARA",
+"text": "Elevated walkway! I've got movement!",
+"dur": 2.63,
 "variants": [
 ""
 ]
 },
 "A06_017": {
-"speaker": "WARD",
-"text": "Evacuate the outer settlement!",
-"dur": 1.8,
+"speaker": "SOLDIER",
+"text": "Generator access is compromised!",
+"dur": 2.33,
 "variants": [
 ""
 ]
 },
 "A06_018": {
-"speaker": "VOSS",
-"text": "We're not abandoning these people!",
-"dur": 1.74,
+"speaker": "COLE",
+"text": "Hold your positions! Don't let them reach the inner gate!",
+"dur": 2.74,
 "variants": [
 ""
 ]
 },
 "A06_019": {
-"speaker": "VOSS",
-"text": "We're holding this position.",
-"dur": 1.61,
+"speaker": "SOLDIER",
+"text": "What the hell is that?",
+"dur": 1.31,
 "variants": [
 ""
 ]
 },
 "A06_020": {
-"speaker": "SOLDIER",
-"text": "THAT THING IS GOING TO BREAK THROUGH!",
-"dur": 1.81,
+"speaker": "NOVA",
+"text": "Hostile signature exceeds previously recorded biological mass.",
+"dur": 3.9,
 "variants": [
 ""
 ]
 },
 "A06_021": {
-"speaker": "VOSS",
-"text": "Operator, we need that creature stopped!",
-"dur": 2.4,
+"speaker": "COLE",
+"text": "Can we stop it?",
+"dur": 1.12,
 "variants": [
 ""
 ]
 },
 "A06_022": {
-"speaker": "PLAYER",
-"text": "Working on it!",
-"dur": 0.91,
+"speaker": "NOVA",
+"text": "Unknown.",
+"dur": 0.89,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A06_023": {
-"speaker": "NOVA",
-"text": "Its outer armor is extremely resistant to conventional weapons.",
-"dur": 3.63,
+"speaker": "COLE",
+"text": "Then we'll find out.",
+"dur": 1.31,
 "variants": [
 ""
 ]
 },
 "A06_024": {
-"speaker": "PLAYER",
-"text": "Weak point?",
-"dur": 0.97,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A06_025": {
-"speaker": "NOVA",
-"text": "Three energy nodes along its spinal structure.",
-"dur": 2.73,
-"variants": [
-""
-]
-},
-"A06_026": {
-"speaker": "COLE",
-"text": "You actually killed it.",
+"speaker": "ROOK",
+"text": "That was the heavy unit?",
 "dur": 1.35,
 "variants": [
 ""
 ]
 },
-"A06_027": {
-"speaker": "PLAYER",
-"text": "I wouldn't recommend trying that yourself.",
-"dur": 2.5,
+"A06_025": {
+"speaker": "MARA",
+"text": "Looks like it.",
+"dur": 1.1,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
+]
+},
+"A06_026": {
+"speaker": "NOVA",
+"text": "Warning. Additional hostile signatures detected.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"A06_027": {
+"speaker": "ROOK",
+"text": "Those conduits! They're powering its armor!",
+"dur": 2.38,
+"variants": [
+""
 ]
 },
 "A06_028": {
-"speaker": "COLE",
-"text": "Trust me. I wasn't planning on it.",
-"dur": 1.98,
+"speaker": "MARA",
+"text": "Hit them when they expose!",
+"dur": 1.81,
 "variants": [
 ""
 ]
 },
 "A06_029": {
 "speaker": "COLE",
-"text": "Get these people moving!",
-"dur": 1.48,
+"text": "Close that gate!",
+"dur": 1.05,
 "variants": [
 ""
 ]
 },
 "A06_030": {
-"speaker": "PLAYER",
-"text": "Where's the evacuation transport?",
-"dur": 1.9,
+"speaker": "ROOK",
+"text": "We can't! The system's offline!",
+"dur": 1.89,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A06_031": {
 "speaker": "COLE",
-"text": "Three minutes out!",
-"dur": 1.2,
+"text": "Then get it online!",
+"dur": 1.25,
 "variants": [
 ""
 ]
 },
 "A06_032": {
 "speaker": "NOVA",
-"text": "Incoming hostile force approaching from the east.",
-"dur": 2.67,
+"text": "Internal energy chamber exposed. Recommend concentrated fire.",
+"dur": 3.96,
 "variants": [
 ""
 ]
 },
 "A06_033": {
-"speaker": "COLE",
-"text": "How many?",
-"dur": 0.86,
+"speaker": "MARA",
+"text": "That's our opening!",
+"dur": 1.17,
 "variants": [
 ""
 ]
 },
 "A06_034": {
 "speaker": "NOVA",
-"text": "Approximately 180 signatures.",
-"dur": 2.93,
+"text": "Unknown entity detected.",
+"dur": 1.92,
 "variants": [
 ""
 ]
 },
 "A06_035": {
 "speaker": "COLE",
-"text": "Get them out.",
-"dur": 0.94,
+"text": "Another one?",
+"dur": 0.95,
 "variants": [
 ""
 ]
 },
 "A06_036": {
+"speaker": "NOVA",
+"text": "Classification unavailable.",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"A06_037": {
+"speaker": "NOVA",
+"text": "Unknown entity. Energy pattern—",
+"dur": 2.08,
+"variants": [
+""
+]
+},
+"A06_038": {
+"speaker": "NOVA",
+"text": "That signature...",
+"dur": 1.32,
+"variants": [
+""
+]
+},
+"A06_039": {
+"speaker": "MARA",
+"text": "What is it?",
+"dur": 1.04,
+"variants": [
+""
+]
+},
+"A06_040": {
+"speaker": "THE HARBINGER",
+"text": "You.",
+"dur": 0.95,
+"variants": [
+""
+]
+},
+"A06_041": {
+"speaker": "THE HARBINGER",
+"text": "Awake.",
+"dur": 0.99,
+"variants": [
+""
+]
+},
+"A06_042": {
+"speaker": "ROOK",
+"text": "Did it just speak?",
+"dur": 1.17,
+"variants": [
+""
+]
+},
+"A06_043": {
+"speaker": "COLE",
+"text": "Everyone fall back to the inner perimeter!",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"A06_044": {
+"speaker": "ROOK",
+"text": "Power system is overloaded!",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"A06_045": {
+"speaker": "MARA",
+"text": "We need to get the civilians deeper underground!",
+"dur": 2.62,
+"variants": [
+""
+]
+},
+"A06_046": {
+"speaker": "COLE",
+"text": "Fall back! Everybody inside!",
+"dur": 2.23,
+"variants": [
+""
+]
+},
+"A06_047": {
+"speaker": "TERMINAL",
+"text": "CRITICAL POWER FAILURE",
+"dur": 2.22,
+"variants": [
+""
+]
+},
+"A06_048": {
+"speaker": "COLE",
+"text": "How long?",
+"dur": 0.88,
+"variants": [
+""
+]
+},
+"A06_049": {
+"speaker": "ROOK",
+"text": "Without manual stabilization? Maybe two minutes.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"A06_050": {
+"speaker": "MARA",
+"text": "Then we evacuate the command section.",
+"dur": 2.27,
+"variants": [
+""
+]
+},
+"A06_051": {
+"speaker": "COLE",
+"text": "We can't leave the inner gate open.",
+"dur": 1.78,
+"variants": [
+""
+]
+},
+"A06_052": {
+"speaker": "MARA",
+"text": "We'll find another way.",
+"dur": 1.48,
+"variants": [
+""
+]
+},
+"A06_053": {
+"speaker": "ROOK",
+"text": "Manual control is damaged.",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"A06_054": {
+"speaker": "MARA",
+"text": "Then we need to repair it.",
+"dur": 1.51,
+"variants": [
+""
+]
+},
+"A06_055": {
+"speaker": "COLE",
+"text": "Get the civilians through. I'll stabilize the system.",
+"dur": 2.83,
+"variants": [
+""
+]
+},
+"A06_056": {
 "speaker": "PLAYER",
-"text": "We're leaving together.",
-"dur": 1.28,
+"text": "You're coming with us.",
+"dur": 1.33,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A06_037": {
+"A06_057": {
 "speaker": "COLE",
 "text": "That's an order.",
 "dur": 1.09,
@@ -7568,61 +7836,43 @@
 ""
 ]
 },
-"A06_038": {
+"A06_058": {
 "speaker": "PLAYER",
-"text": "I'm not in your military.",
-"dur": 1.66,
+"text": "Then give me a better one.",
+"dur": 1.52,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A06_039": {
+"A06_059": {
 "speaker": "COLE",
-"text": "Then consider it a request.",
-"dur": 1.55,
+"text": "You're starting to sound like an officer.",
+"dur": 2.06,
 "variants": [
 ""
 ]
 },
-"A06_040": {
-"speaker": "PLAYER",
-"text": "Cole! Don't!",
-"dur": 1.12,
+"A06_060": {
+"speaker": "MARA",
+"text": "Captain, we need to move!",
+"dur": 1.82,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
-"A06_041": {
+"A06_061": {
 "speaker": "COLE",
-"text": "Tell them we held the line.",
-"dur": 1.4,
+"text": "Get everyone inside.",
+"dur": 1.47,
 "variants": [
 ""
 ]
 },
-"A06_042": {
-"speaker": "NOVA",
-"text": "Captain Cole's biometric signal has been lost.",
-"dur": 2.81,
-"variants": [
-""
-]
-},
-"A06_043": {
-"speaker": "SERAPHINE",
-"text": "I'm sorry.",
-"dur": 1.11,
-"variants": [
-""
-]
-},
-"A06_044": {
+"A06_062": {
 "speaker": "PLAYER",
-"text": "Keep the evacuation moving.",
+"text": "Captain, we're not leaving you.",
 "dur": 1.68,
 "variants": [
 "_m",
@@ -7630,187 +7880,313 @@
 "_r"
 ]
 },
-"A06_045": {
-"speaker": "NOVA",
-"text": "Operator, I am detecting an extremely powerful entity.",
-"dur": 3.36,
-"variants": [
-""
-]
-},
-"A06_046": {
-"speaker": "PLAYER",
-"text": "Another commander?",
-"dur": 1.13,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A06_047": {
-"speaker": "NOVA",
-"text": "Negative. This signature is substantially greater.",
-"dur": 2.84,
-"variants": [
-""
-]
-},
-"A06_048": {
-"speaker": "THE HARBINGER",
-"text": "You have built a fortress upon stolen ground.",
-"dur": 2.97,
-"variants": [
-""
-]
-},
-"A06_049": {
-"speaker": "PLAYER",
-"text": "Who are you?",
-"dur": 0.89,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A06_050": {
-"speaker": "THE HARBINGER",
-"text": "The one who comes to reclaim what was taken.",
-"dur": 3.16,
-"variants": [
-""
-]
-},
-"A06_051": {
-"speaker": "PLAYER",
-"text": "You're going to have to be more specific.",
-"dur": 2.11,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A06_052": {
-"speaker": "THE HARBINGER",
-"text": "You will remember.",
-"dur": 1.36,
-"variants": [
-""
-]
-},
-"A06_053": {
-"speaker": "THE HARBINGER",
-"text": "You still carry the mark.",
-"dur": 1.7,
-"variants": [
-""
-]
-},
-"A06_054": {
-"speaker": "PLAYER",
-"text": "What mark?",
-"dur": 1.05,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A06_055": {
-"speaker": "THE HARBINGER",
-"text": "The mark of the first betrayal.",
-"dur": 2.34,
-"variants": [
-""
-]
-},
-"A06_056": {
-"speaker": "NOVA",
-"text": "Operator! Your neural activity is destabilizing!",
-"dur": 3.47,
-"variants": [
-""
-]
-},
-"A06_057": {
-"speaker": "THE HARBINGER",
-"text": "Not yet. The five must awaken before the sixth remembers.",
-"dur": 4.45,
-"variants": [
-""
-]
-},
-"A06_058": {
-"speaker": "VOSS",
-"text": "We held the settlement.",
-"dur": 1.25,
-"variants": [
-""
-]
-},
-"A06_059": {
-"speaker": "PLAYER",
-"text": "Barely.",
-"dur": 0.74,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A06_060": {
-"speaker": "VOSS",
-"text": "Barely is better than nothing.",
-"dur": 1.61,
-"variants": [
-""
-]
-},
-"A06_061": {
-"speaker": "VOSS",
-"text": "Cole believed we could win this.",
-"dur": 1.74,
-"variants": [
-""
-]
-},
-"A06_062": {
-"speaker": "PLAYER",
-"text": "He saved hundreds of people.",
-"dur": 1.48,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
 "A06_063": {
-"speaker": "VOSS",
-"text": "He shouldn't have had to.",
-"dur": 1.34,
+"speaker": "COLE",
+"text": "Listen to me.",
+"dur": 0.9,
 "variants": [
 ""
 ]
 },
 "A06_064": {
-"speaker": "SERAPHINE",
-"text": "This isn't an enemy insignia. It's an identification mark.",
-"dur": 3.73,
+"speaker": "COLE",
+"text": "Those people down there? They're not soldiers. They're not fighters. They didn't choose this.",
+"dur": 4.38,
 "variants": [
 ""
 ]
 },
 "A06_065": {
-"speaker": "NOVA",
-"text": "The sixth signature matches the Operator.",
-"dur": 2.28,
+"speaker": "COLE",
+"text": "They deserve a chance to see tomorrow.",
+"dur": 1.96,
 "variants": [
 ""
 ]
 },
 "A06_066": {
+"speaker": "PLAYER",
+"text": "There's another way!",
+"dur": 1.15,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A06_067": {
+"speaker": "COLE",
+"text": "Maybe.",
+"dur": 0.74,
+"variants": [
+""
+]
+},
+"A06_068": {
+"speaker": "COLE",
+"text": "But not today.",
+"dur": 1.1,
+"variants": [
+""
+]
+},
+"A06_069": {
+"speaker": "COLE",
+"text": "Voss! That's an order!",
+"dur": 1.73,
+"variants": [
+""
+]
+},
+"A06_070": {
+"speaker": "COLE",
+"text": "Take care of them.",
+"dur": 0.96,
+"variants": [
+""
+]
+},
+"A06_071": {
+"speaker": "COLE",
+"text": "And don't let this place become the reason you forget who you are.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"A06_072": {
+"speaker": "NOVA",
+"text": "Captain Cole's life-signature is no longer detectable.",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"A06_073": {
+"speaker": "MARA",
+"text": "He got them through.",
+"dur": 1.27,
+"variants": [
+""
+]
+},
+"A06_074": {
+"speaker": "MARA",
+"text": "He got everyone through.",
+"dur": 1.59,
+"variants": [
+""
+]
+},
+"A06_075": {
+"speaker": "COLE",
+"text": "How many left?",
+"dur": 1.12,
+"variants": [
+""
+]
+},
+"A06_076": {
+"speaker": "MARA",
+"text": "Last group is moving!",
+"dur": 1.63,
+"variants": [
+""
+]
+},
+"A06_077": {
+"speaker": "COLE",
+"text": "Then get them out!",
+"dur": 1.18,
+"variants": [
+""
+]
+},
+"A06_078": {
+"speaker": "NOVA",
+"text": "Anomalous energy signature detected beneath the shelter.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"A06_079": {
+"speaker": "ROOK",
+"text": "How far down?",
+"dur": 1.15,
+"variants": [
+""
+]
+},
+"A06_080": {
+"speaker": "NOVA",
+"text": "Approximately four levels below the current command structure.",
+"dur": 3.19,
+"variants": [
+""
+]
+},
+"A06_081": {
+"speaker": "MARA",
+"text": "There's nothing beneath us on the facility plans.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"A06_082": {
+"speaker": "NOVA",
+"text": "That statement is incorrect.",
+"dur": 1.68,
+"variants": [
+""
+]
+},
+"A06_083": {
+"speaker": "NOVA",
+"text": "An unregistered structure exists below Haven-01.",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"A06_084": {
+"speaker": "NOVA",
+"text": "Unknown architecture detected.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"A06_085": {
+"speaker": "MARA",
+"text": "Can you identify it?",
+"dur": 1.45,
+"variants": [
+""
+]
+},
+"A06_086": {
+"speaker": "NOVA",
+"text": "Negative.",
+"dur": 0.91,
+"variants": [
+""
+]
+},
+"A06_087": {
+"speaker": "RESEARCHER",
+"text": "Containment report. Subject Six remains unresponsive to conventional communication.",
+"dur": 5.67,
+"variants": [
+""
+]
+},
+"A06_088": {
+"speaker": "RESEARCHER",
+"text": "Neural activity has increased since the latest energy exposure.",
+"dur": 4.47,
+"variants": [
+""
+]
+},
+"A06_089": {
+"speaker": "SECOND RESEARCHER",
+"text": "Do we know what it is?",
+"dur": 1.32,
+"variants": [
+""
+]
+},
+"A06_090": {
+"speaker": "RESEARCHER",
+"text": "No.",
+"dur": 0.73,
+"variants": [
+""
+]
+},
+"A06_091": {
+"speaker": "SECOND RESEARCHER",
+"text": "Then why are we keeping it here?",
+"dur": 2.04,
+"variants": [
+""
+]
+},
+"A06_092": {
+"speaker": "RESEARCHER",
+"text": "Because it responded.",
+"dur": 1.59,
+"variants": [
+""
+]
+},
+"A06_093": {
+"speaker": "TERMINAL",
+"text": "SUBJECT SIX",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"A06_094": {
+"speaker": "TERMINAL",
+"text": "PROJECT STATUS: CLASSIFICATION WITHHELD",
+"dur": 3.72,
+"variants": [
+""
+]
+},
+"A06_095": {
+"speaker": "TERMINAL",
+"text": "CONNECTION STATUS: UNKNOWN",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"A06_096": {
+"speaker": "TERMINAL",
+"text": "ORIGIN: UNCONFIRMED",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"A06_097": {
+"speaker": "NOVA",
+"text": "Accessing archive...",
+"dur": 1.44,
+"variants": [
+""
+]
+},
+"A06_098": {
+"speaker": "MARA",
+"text": "That's the same signal.",
+"dur": 1.48,
+"variants": [
+""
+]
+},
+"A06_099": {
+"speaker": "ROOK",
+"text": "Then this place was connected to the Fracture before it happened.",
+"dur": 3.0,
+"variants": [
+""
+]
+},
+"A06_100": {
+"speaker": "NOVA",
+"text": "Archive contains information that conflicts with my current operational records.",
+"dur": 4.17,
+"variants": [
+""
+]
+},
+"A06_101": {
 "speaker": "PLAYER",
 "text": "What does that mean?",
 "dur": 1.04,
@@ -7820,259 +8196,1539 @@
 "_r"
 ]
 },
-"A06_067": {
+"A06_102": {
 "speaker": "NOVA",
-"text": "I don't know.",
-"dur": 1.08,
+"text": "I do not know.",
+"dur": 1.13,
 "variants": [
 ""
 ]
 },
-"A06_077": {
-"speaker": "GLOBAL BROADCAST",
-"text": "Attention. All surviving settlements. This is an international emergency transmission. Multiple Fracture incursions have been confirmed across the planet. All remaining military organizations are ordered to establish defensive positions.",
-"dur": 15.3,
+"A06_103": {
+"speaker": "TERMINAL",
+"text": "SUBJECT SIX — GENESIS",
+"dur": 2.58,
 "variants": [
 ""
 ]
 },
-"A06_078": {
-"speaker": "UNKNOWN RULER",
-"text": "Did you find the sixth?",
-"dur": 2.06,
+"A06_104": {
+"speaker": "MARA",
+"text": "We held the shelter.",
+"dur": 1.41,
 "variants": [
 ""
 ]
 },
-"A06_079": {
-"speaker": "THE HARBINGER",
-"text": "Yes.",
-"dur": 1.04,
+"A06_105": {
+"speaker": "MARA",
+"text": "But I don't think we understand what we're fighting.",
+"dur": 2.42,
 "variants": [
 ""
 ]
 },
-"A06_080": {
-"speaker": "UNKNOWN RULER",
-"text": "And the five?",
-"dur": 1.42,
+"A06_106": {
+"speaker": "ROOK",
+"text": "Found this near the command station.",
+"dur": 1.81,
 "variants": [
 ""
 ]
 },
-"A06_081": {
-"speaker": "THE HARBINGER",
-"text": "Still scattered.",
-"dur": 1.43,
+"A06_107": {
+"speaker": "ROOK",
+"text": "He'd want you to have it.",
+"dur": 1.26,
 "variants": [
 ""
 ]
 },
-"A06_082": {
-"speaker": "UNKNOWN RULER",
-"text": "Then the First War will continue. Prepare the Covenant.",
-"dur": 4.24,
-"variants": [
-""
-]
-},
-"A06_083": {
-"speaker": "UNKNOWN RULER",
-"text": "The old world is ending.",
-"dur": 2.41,
-"variants": [
-""
-]
-},
-"A07_001": {
-"speaker": "VOSS",
-"text": "We found this under three city blocks. The siege cracked the ground open.",
-"dur": 3.46,
-"variants": [
-""
-]
-},
-"A07_002": {
-"speaker": "PLAYER",
-"text": "How far down?",
-"dur": 1.2,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A07_003": {
-"speaker": "VOSS",
-"text": "Our scanners can't find the bottom.",
-"dur": 2.04,
-"variants": [
-""
-]
-},
-"A07_004": {
-"speaker": "SERAPHINE",
-"text": "That's not possible. The structure is absorbing the scan.",
-"dur": 3.05,
-"variants": [
-""
-]
-},
-"A07_005": {
+"A06_108": {
 "speaker": "NOVA",
-"text": "The material composition does not match any terrestrial alloy or known geological sample.",
-"dur": 5.31,
+"text": "Additional archive data has been detected.",
+"dur": 2.68,
 "variants": [
 ""
 ]
 },
-"A07_006": {
-"speaker": "PLAYER",
-"text": "So we're going underground.",
-"dur": 1.48,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A07_007": {
-"speaker": "VOSS",
-"text": "You're going underground. I'm keeping the surface secure.",
-"dur": 2.88,
-"variants": [
-""
-]
-},
-"A07_008": {
-"speaker": "SERAPHINE",
-"text": "I'm coming with you.",
-"dur": 1.27,
-"variants": [
-""
-]
-},
-"A07_009": {
-"speaker": "VOSS",
-"text": "Doctor, this isn't a research excursion.",
-"dur": 2.28,
-"variants": [
-""
-]
-},
-"A07_010": {
-"speaker": "SERAPHINE",
-"text": "It's the first evidence that might explain why the enemy calls Earth stolen ground.",
-"dur": 4.79,
-"variants": [
-""
-]
-},
-"A07_011": {
-"speaker": "PLAYER",
-"text": "She's coming.",
-"dur": 0.91,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A07_012": {
-"speaker": "VOSS",
-"text": "If your signal drops, I send a team. Don't make me regret it.",
-"dur": 3.13,
-"variants": [
-""
-]
-},
-"A07_013": {
-"speaker": "PLAYER",
-"text": "This thing is still powered.",
-"dur": 1.58,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A07_014": {
+"A06_109": {
 "speaker": "NOVA",
-"text": "Correct. Its energy output is stable and predates the current Fracture event.",
-"dur": 3.91,
+"text": "The signal appears to be connected to the Subject Six archive.",
+"dur": 3.12,
 "variants": [
 ""
 ]
 },
-"A07_015": {
-"speaker": "SERAPHINE",
-"text": "Look at these markings.",
+"A06_110": {
+"speaker": "MARA",
+"text": "Then that's where we're going.",
 "dur": 1.44,
 "variants": [
 ""
 ]
 },
-"A07_016": {
+"A07_001": {
+"speaker": "MARA",
+"text": "Couldn't sleep either?",
+"dur": 1.38,
+"variants": [
+""
+]
+},
+"A07_002": {
+"speaker": "MARA",
+"text": "He used to tell us that surviving the mission wasn't the same as winning it.",
+"dur": 3.56,
+"variants": [
+""
+]
+},
+"A07_003": {
+"speaker": "MARA",
+"text": "I hated that saying.",
+"dur": 1.46,
+"variants": [
+""
+]
+},
+"A07_004": {
 "speaker": "PLAYER",
-"text": "Can you read them?",
-"dur": 1.16,
+"text": "He got everyone out.",
+"dur": 1.37,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
+"A07_005": {
+"speaker": "MARA",
+"text": "Yeah.",
+"dur": 0.77,
+"variants": [
+""
+]
+},
+"A07_006": {
+"speaker": "MARA",
+"text": "And now he's gone.",
+"dur": 1.33,
+"variants": [
+""
+]
+},
+"A07_007": {
+"speaker": "ROOK",
+"text": "Sorry to interrupt.",
+"dur": 1.32,
+"variants": [
+""
+]
+},
+"A07_008": {
+"speaker": "ROOK",
+"text": "We've got something.",
+"dur": 1.19,
+"variants": [
+""
+]
+},
+"A07_009": {
+"speaker": "ROOK",
+"text": "The signal from the lower facility is active again.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"A07_010": {
+"speaker": "NOVA",
+"text": "Additional energy activity detected beneath the eastern district.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"A07_011": {
+"speaker": "MARA",
+"text": "Connected to Subject Six?",
+"dur": 1.82,
+"variants": [
+""
+]
+},
+"A07_012": {
+"speaker": "NOVA",
+"text": "Probability of connection: elevated.",
+"dur": 2.32,
+"variants": [
+""
+]
+},
+"A07_013": {
+"speaker": "ROOK",
+"text": "Then we find out what they were hiding.",
+"dur": 1.89,
+"variants": [
+""
+]
+},
+"A07_014": {
+"speaker": "MARA",
+"text": "Let's finish what Cole started.",
+"dur": 1.84,
+"variants": [
+""
+]
+},
+"A07_015": {
+"speaker": "ROOK",
+"text": "Command says the shelter's stable for now.",
+"dur": 2.28,
+"variants": [
+""
+]
+},
+"A07_016": {
+"speaker": "MARA",
+"text": "For now.",
+"dur": 0.81,
+"variants": [
+""
+]
+},
 "A07_017": {
-"speaker": "SERAPHINE",
-"text": "No. But they repeat in groups of five.",
-"dur": 2.36,
+"speaker": "ROOK",
+"text": "You're going to have to stop saying that.",
+"dur": 1.94,
 "variants": [
 ""
 ]
 },
 "A07_018": {
-"speaker": "NOVA",
-"text": "I recorded that.",
-"dur": 1.28,
+"speaker": "MARA",
+"text": "Give me a reason.",
+"dur": 1.33,
 "variants": [
 ""
 ]
 },
 "A07_019": {
-"speaker": "SERAPHINE",
-"text": "Don't display it again.",
-"dur": 1.4,
+"speaker": "ROOK",
+"text": "Fair enough.",
+"dur": 0.9,
 "variants": [
 ""
 ]
 },
 "A07_020": {
+"speaker": "NOVA",
+"text": "Approaching the eastern district. Signal strength increasing.",
+"dur": 3.2,
+"variants": [
+""
+]
+},
+"A07_021": {
 "speaker": "PLAYER",
-"text": "Why?",
-"dur": 0.66,
+"text": "Can you identify its source?",
+"dur": 1.83,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A07_021": {
-"speaker": "SERAPHINE",
-"text": "Because it matches the symbol from the Harbinger.",
-"dur": 2.35,
-"variants": [
-""
-]
-},
 "A07_022": {
-"speaker": "SERAPHINE",
-"text": "This place is older than anything we've ever excavated.",
-"dur": 3.03,
+"speaker": "NOVA",
+"text": "Not yet. The signal is being transmitted through multiple subterranean relay points.",
+"dur": 5.11,
 "variants": [
 ""
 ]
 },
 "A07_023": {
+"speaker": "MARA",
+"text": "Meaning?",
+"dur": 0.8,
+"variants": [
+""
+]
+},
+"A07_024": {
+"speaker": "NOVA",
+"text": "Meaning the source is likely connected to a larger network.",
+"dur": 3.07,
+"variants": [
+""
+]
+},
+"A07_025": {
+"speaker": "MARA",
+"text": "Contact!",
+"dur": 1.16,
+"variants": [
+""
+]
+},
+"A07_026": {
+"speaker": "ROOK",
+"text": "They're coming out of the walls!",
+"dur": 1.51,
+"variants": [
+""
+]
+},
+"A07_027": {
+"speaker": "NOVA",
+"text": "Structural composition differs from the upper facility.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A07_028": {
+"speaker": "ROOK",
+"text": "How old is this place?",
+"dur": 1.52,
+"variants": [
+""
+]
+},
+"A07_029": {
+"speaker": "NOVA",
+"text": "Unable to determine.",
+"dur": 1.5,
+"variants": [
+""
+]
+},
+"A07_030": {
+"speaker": "MARA",
+"text": "That's becoming your favorite answer.",
+"dur": 2.13,
+"variants": [
+""
+]
+},
+"A07_031": {
+"speaker": "TERMINAL",
+"text": "ACCESS RESTRICTED — GENESIS PROJECT",
+"dur": 3.3,
+"variants": [
+""
+]
+},
+"A07_032": {
+"speaker": "NOVA",
+"text": "Archive integrity compromised.",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A07_033": {
+"speaker": "PLAYER",
+"text": "Can you recover it?",
+"dur": 1.38,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A07_034": {
+"speaker": "NOVA",
+"text": "Partial recovery possible.",
+"dur": 1.73,
+"variants": [
+""
+]
+},
+"A07_035": {
+"speaker": "RESEARCHER",
+"text": "Day 184. Subject Six continues to respond to energy exposure.",
+"dur": 6.03,
+"variants": [
+""
+]
+},
+"A07_036": {
+"speaker": "SECOND RESEARCHER",
+"text": "Is it conscious?",
+"dur": 1.49,
+"variants": [
+""
+]
+},
+"A07_037": {
+"speaker": "RESEARCHER",
+"text": "We believe so.",
+"dur": 1.3,
+"variants": [
+""
+]
+},
+"A07_038": {
+"speaker": "SECOND RESEARCHER",
+"text": "Then why does it never communicate?",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"A07_039": {
+"speaker": "RESEARCHER",
+"text": "Because we may not understand what communication looks like.",
+"dur": 3.56,
+"variants": [
+""
+]
+},
+"A07_040": {
+"speaker": "MARA",
+"text": "Whatever they were keeping here isn't here anymore.",
+"dur": 2.4,
+"variants": [
+""
+]
+},
+"A07_041": {
+"speaker": "ROOK",
+"text": "How long has it been gone?",
+"dur": 1.59,
+"variants": [
+""
+]
+},
+"A07_042": {
+"speaker": "NOVA",
+"text": "Unable to determine. However, the damage indicates a release from within.",
+"dur": 3.72,
+"variants": [
+""
+]
+},
+"A07_043": {
+"speaker": "RESEARCHER",
+"text": "Containment stability is deteriorating.",
+"dur": 2.85,
+"variants": [
+""
+]
+},
+"A07_044": {
+"speaker": "UNKNOWN VOICE",
+"text": "You're still trying to contain it?",
+"dur": 2.15,
+"variants": [
+""
+]
+},
+"A07_045": {
+"speaker": "RESEARCHER",
+"text": "We don't have another option.",
+"dur": 1.66,
+"variants": [
+""
+]
+},
+"A07_046": {
+"speaker": "UNKNOWN VOICE",
+"text": "You never understood what you were dealing with.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"A07_047": {
+"speaker": "TERMINAL",
+"text": "SUBJECT SIX — GENESIS",
+"dur": 2.58,
+"variants": [
+""
+]
+},
+"A07_048": {
+"speaker": "MARA",
+"text": "That's the same pattern.",
+"dur": 1.44,
+"variants": [
+""
+]
+},
+"A07_049": {
+"speaker": "NOVA",
+"text": "Confirmed.",
+"dur": 0.92,
+"variants": [
+""
+]
+},
+"A07_050": {
+"speaker": "ROOK",
+"text": "Why would your systems recognize it?",
+"dur": 2.06,
+"variants": [
+""
+]
+},
+"A07_051": {
+"speaker": "NOVA",
+"text": "I do not have a complete explanation.",
+"dur": 2.15,
+"variants": [
+""
+]
+},
+"A07_052": {
+"speaker": "TERMINAL",
+"text": "OBSERVATION STATUS: INTERRUPTED",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A07_053": {
+"speaker": "TERMINAL",
+"text": "SUBJECT RESPONSE: DETECTED",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"A07_054": {
+"speaker": "ROOK",
+"text": "Tell me that was a generator.",
+"dur": 1.49,
+"variants": [
+""
+]
+},
+"A07_055": {
+"speaker": "NOVA",
+"text": "It was not.",
+"dur": 0.96,
+"variants": [
+""
+]
+},
+"A07_056": {
+"speaker": "ROOK",
+"text": "Keep them busy!",
+"dur": 1.08,
+"variants": [
+""
+]
+},
+"A07_057": {
+"speaker": "MARA",
+"text": "Working on it!",
+"dur": 1.16,
+"variants": [
+""
+]
+},
+"A07_058": {
+"speaker": "ROOK",
+"text": "Work faster!",
+"dur": 1.08,
+"variants": [
+""
+]
+},
+"A07_059": {
+"speaker": "UNKNOWN VOICE",
+"text": "Unauthorized access.",
+"dur": 2.19,
+"variants": [
+""
+]
+},
+"A07_060": {
+"speaker": "NOVA",
+"text": "Defensive entity detected.",
+"dur": 1.83,
+"variants": [
+""
+]
+},
+"A07_061": {
+"speaker": "ROOK",
+"text": "Another boss?",
+"dur": 1.19,
+"variants": [
+""
+]
+},
+"A07_062": {
+"speaker": "NOVA",
+"text": "Classification: Research Guardian.",
+"dur": 2.4,
+"variants": [
+""
+]
+},
+"A07_063": {
+"speaker": "MARA",
+"text": "Those conduits are feeding its shield!",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A07_064": {
+"speaker": "ROOK",
+"text": "Then let's cut them off!",
+"dur": 1.32,
+"variants": [
+""
+]
+},
+"A07_065": {
+"speaker": "NOVA",
+"text": "Guardian attack pattern adapting.",
+"dur": 2.08,
+"variants": [
+""
+]
+},
+"A07_066": {
+"speaker": "PLAYER",
+"text": "Can you predict it?",
+"dur": 1.22,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A07_067": {
+"speaker": "NOVA",
+"text": "Partially.",
+"dur": 0.94,
+"variants": [
+""
+]
+},
+"A07_068": {
+"speaker": "MARA",
+"text": "Partially is better than nothing!",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A07_069": {
+"speaker": "NOVA",
+"text": "Archive access restored.",
+"dur": 1.75,
+"variants": [
+""
+]
+},
+"A07_070": {
+"speaker": "TERMINAL",
+"text": "STATUS: UNCONFIRMED",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"A07_071": {
+"speaker": "TERMINAL",
+"text": "PROJECT DIRECTOR — LOCATION UNKNOWN",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"A07_072": {
+"speaker": "TERMINAL",
+"text": "SUBJECT SIX — STATUS: REMOVED",
+"dur": 3.34,
+"variants": [
+""
+]
+},
+"A07_073": {
+"speaker": "MARA",
+"text": "Removed?",
+"dur": 0.92,
+"variants": [
+""
+]
+},
+"A07_074": {
+"speaker": "ROOK",
+"text": "That doesn't sound like a containment failure.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A07_075": {
+"speaker": "RESEARCH DIRECTOR",
+"text": "If this recording is recovered, the facility is no longer secure.",
+"dur": 4.5,
+"variants": [
+""
+]
+},
+"A07_076": {
+"speaker": "RESEARCH DIRECTOR",
+"text": "Genesis was never supposed to become active.",
+"dur": 2.77,
+"variants": [
+""
+]
+},
+"A07_077": {
+"speaker": "UNKNOWN RESEARCHER",
+"text": "Then why did it respond?",
+"dur": 1.9,
+"variants": [
+""
+]
+},
+"A07_078": {
+"speaker": "RESEARCH DIRECTOR",
+"text": "Because we made contact.",
+"dur": 1.59,
+"variants": [
+""
+]
+},
+"A07_079": {
+"speaker": "UNKNOWN RESEARCHER",
+"text": "With what?",
+"dur": 1.18,
+"variants": [
+""
+]
+},
+"A07_080": {
+"speaker": "RESEARCH DIRECTOR",
+"text": "Something that was already waiting.",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"A07_081": {
+"speaker": "TERMINAL",
+"text": "PROJECT GENESIS — ACCESS KEY REQUIRED",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"A07_082": {
+"speaker": "NOVA",
+"text": "Access denied.",
+"dur": 1.25,
+"variants": [
+""
+]
+},
+"A07_083": {
+"speaker": "PLAYER",
+"text": "Can you bypass it?",
+"dur": 1.24,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A07_084": {
+"speaker": "NOVA",
+"text": "Negative. The archive requires an authorization key.",
+"dur": 3.07,
+"variants": [
+""
+]
+},
+"A07_085": {
+"speaker": "MARA",
+"text": "Then we find whoever had access.",
+"dur": 2.09,
+"variants": [
+""
+]
+},
+"A07_086": {
+"speaker": "ROOK",
+"text": "Assuming they're still alive.",
+"dur": 1.67,
+"variants": [
+""
+]
+},
+"A07_087": {
+"speaker": "NOVA",
+"text": "Unexpected connection detected.",
+"dur": 2.08,
+"variants": [
+""
+]
+},
+"A07_088": {
+"speaker": "MARA",
+"text": "NOVA?",
+"dur": 0.84,
+"variants": [
+""
+]
+},
+"A07_089": {
+"speaker": "NOVA",
+"text": "Connection attempt originating from the research network.",
+"dur": 2.9,
+"variants": [
+""
+]
+},
+"A07_090": {
+"speaker": "UNKNOWN VOICE",
+"text": "Recognition confirmed.",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A07_091": {
+"speaker": "UNKNOWN VOICE",
+"text": "You're not supposed to be here.",
+"dur": 1.94,
+"variants": [
+""
+]
+},
+"A07_092": {
+"speaker": "PLAYER",
+"text": "Who are you?",
+"dur": 0.89,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A07_093": {
+"speaker": "UNKNOWN VOICE",
+"text": "That question should be directed toward the one traveling with you.",
+"dur": 3.9,
+"variants": [
+""
+]
+},
+"A07_094": {
+"speaker": "NOVA",
+"text": "Connection severed.",
+"dur": 1.28,
+"variants": [
+""
+]
+},
+"A07_095": {
+"speaker": "ROOK",
+"text": "Did it just talk to you?",
+"dur": 1.35,
+"variants": [
+""
+]
+},
+"A07_096": {
+"speaker": "NOVA",
+"text": "Affirmative.",
+"dur": 1.08,
+"variants": [
+""
+]
+},
+"A07_097": {
+"speaker": "MARA",
+"text": "What did it want?",
+"dur": 1.24,
+"variants": [
+""
+]
+},
+"A07_098": {
+"speaker": "NOVA",
+"text": "Unknown.",
+"dur": 0.89,
+"variants": [
+""
+]
+},
+"A07_099": {
+"speaker": "TERMINAL",
+"text": "GENESIS PROJECT — SECONDARY ARCHIVE",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"A07_100": {
+"speaker": "NOVA",
+"text": "Warning. Hostile entity approaching.",
+"dur": 2.72,
+"variants": [
+""
+]
+},
+"A07_101": {
+"speaker": "ROOK",
+"text": "Everyone still alive?",
+"dur": 1.47,
+"variants": [
+""
+]
+},
+"A07_102": {
+"speaker": "MARA",
+"text": "Unfortunately for you.",
+"dur": 1.66,
+"variants": [
+""
+]
+},
+"A07_103": {
+"speaker": "ROOK",
+"text": "Good. Thought I'd have to start liking you.",
+"dur": 2.21,
+"variants": [
+""
+]
+},
+"A07_104": {
+"speaker": "NOVA",
+"text": "Recovered archive data secured.",
+"dur": 2.09,
+"variants": [
+""
+]
+},
+"A07_105": {
+"speaker": "PLAYER",
+"text": "What did we find?",
+"dur": 1.08,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A07_106": {
+"speaker": "NOVA",
+"text": "Information concerning Project Genesis.",
+"dur": 2.53,
+"variants": [
+""
+]
+},
+"A07_107": {
+"speaker": "PLAYER",
+"text": "And?",
+"dur": 0.61,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A07_108": {
+"speaker": "NOVA",
+"text": "Insufficient information to establish its complete purpose.",
+"dur": 3.39,
+"variants": [
+""
+]
+},
+"A07_109": {
+"speaker": "MARA",
+"text": "We went looking for answers.",
+"dur": 1.63,
+"variants": [
+""
+]
+},
+"A07_110": {
+"speaker": "ROOK",
+"text": "And found more questions.",
+"dur": 1.44,
+"variants": [
+""
+]
+},
+"A07_111": {
+"speaker": "MARA",
+"text": "At least we know this wasn't random.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"A07_112": {
+"speaker": "NOVA",
+"text": "Additional information recovered.",
+"dur": 2.01,
+"variants": [
+""
+]
+},
+"A07_113": {
+"speaker": "TERMINAL",
+"text": "GENESIS — EASTERN DISTRICT",
+"dur": 2.68,
+"variants": [
+""
+]
+},
+"A07_114": {
+"speaker": "TERMINAL",
+"text": "ASCENDANCY — UNKNOWN LOCATION",
+"dur": 2.74,
+"variants": [
+""
+]
+},
+"A07_115": {
+"speaker": "TERMINAL",
+"text": "RELAY NETWORK — LOCATION UNCONFIRMED",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"A07_116": {
+"speaker": "PLAYER",
+"text": "How many facilities are there?",
+"dur": 1.74,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A07_117": {
+"speaker": "NOVA",
+"text": "Unable to determine.",
+"dur": 1.5,
+"variants": [
+""
+]
+},
+"A07_118": {
+"speaker": "TERMINAL",
+"text": "SECONDARY RELAY ACTIVATED",
+"dur": 2.62,
+"variants": [
+""
+]
+},
+"A07_119": {
+"speaker": "UNKNOWN VOICE",
+"text": "Genesis has been disturbed.",
+"dur": 2.22,
+"variants": [
+""
+]
+},
+"A07_120": {
+"speaker": "UNKNOWN VOICE",
+"text": "Then the others will know.",
+"dur": 1.57,
+"variants": [
+""
+]
+},
+"A08_001": {
+"speaker": "UNKNOWN TRANSMISSION",
+"text": "To whoever is monitoring this frequency: stop approaching the eastern relay.",
+"dur": 3.96,
+"variants": [
+""
+]
+},
+"A08_002": {
+"speaker": "ROOK",
+"text": "That's new.",
+"dur": 0.88,
+"variants": [
+""
+]
+},
+"A08_003": {
+"speaker": "MARA",
+"text": "Can you trace it?",
+"dur": 1.11,
+"variants": [
+""
+]
+},
+"A08_004": {
+"speaker": "NOVA",
+"text": "Signal originates from the eastern district. Source appears to be a mobile military transmitter.",
+"dur": 5.46,
+"variants": [
+""
+]
+},
+"A08_005": {
+"speaker": "UNKNOWN TRANSMISSION",
+"text": "We know what you're looking for. You do not understand what you're about to activate.",
+"dur": 3.47,
+"variants": [
+""
+]
+},
+"A08_006": {
+"speaker": "PLAYER",
+"text": "Who is this?",
+"dur": 1.05,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A08_007": {
+"speaker": "UNKNOWN TRANSMISSION",
+"text": "Someone who has already lost enough people to this.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"A08_008": {
+"speaker": "MARA",
+"text": "We need answers. They may have some.",
+"dur": 2.23,
+"variants": [
+""
+]
+},
+"A08_009": {
+"speaker": "ROOK",
+"text": "Or they may be setting a trap.",
+"dur": 1.63,
+"variants": [
+""
+]
+},
+"A08_010": {
+"speaker": "NOVA",
+"text": "Both possibilities remain viable.",
+"dur": 2.08,
+"variants": [
+""
+]
+},
+"A08_011": {
+"speaker": "ROOK",
+"text": "They've built a perimeter.",
+"dur": 1.2,
+"variants": [
+""
+]
+},
+"A08_012": {
+"speaker": "MARA",
+"text": "People don't build one that size unless they're expecting trouble.",
+"dur": 3.19,
+"variants": [
+""
+]
+},
+"A08_013": {
+"speaker": "KADE",
+"text": "You brought the signal with you.",
+"dur": 1.87,
+"variants": [
+""
+]
+},
+"A08_014": {
+"speaker": "MARA",
+"text": "We brought questions.",
+"dur": 1.49,
+"variants": [
+""
+]
+},
+"A08_015": {
+"speaker": "KADE",
+"text": "Questions get people killed down here.",
+"dur": 2.42,
+"variants": [
+""
+]
+},
+"A08_016": {
+"speaker": "PLAYER",
+"text": "Then tell us what you know.",
+"dur": 1.68,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A08_017": {
+"speaker": "KADE",
+"text": "We found this place before your people did. Our scouts entered it. Three never came back.",
+"dur": 5.77,
+"variants": [
+""
+]
+},
+"A08_018": {
+"speaker": "ROOK",
+"text": "What happened to them?",
+"dur": 1.01,
+"variants": [
+""
+]
+},
+"A08_019": {
+"speaker": "KADE",
+"text": "Something inside woke up.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"A08_020": {
+"speaker": "KADE",
+"text": "We've kept the entrance sealed ever since.",
+"dur": 2.7,
+"variants": [
+""
+]
+},
+"A08_021": {
+"speaker": "NOVA",
+"text": "That symbol is associated with the Ascendancy network.",
+"dur": 3.15,
+"variants": [
+""
+]
+},
+"A08_022": {
+"speaker": "KADE",
+"text": "Your machine knows the name.",
+"dur": 1.91,
+"variants": [
+""
+]
+},
+"A08_023": {
+"speaker": "NOVA",
+"text": "Affirmative.",
+"dur": 1.08,
+"variants": [
+""
+]
+},
+"A08_024": {
+"speaker": "KADE",
+"text": "Then perhaps we have a reason to cooperate.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"A08_025": {
+"speaker": "MISSING SOLDIER",
+"text": "Don't go farther in.",
+"dur": 1.25,
+"variants": [
+""
+]
+},
+"A08_026": {
+"speaker": "MARA",
+"text": "What happened?",
+"dur": 1.11,
+"variants": [
+""
+]
+},
+"A08_027": {
+"speaker": "MISSING SOLDIER",
+"text": "The machines started moving. Then the walls lit up. Something knew we were there.",
+"dur": 4.07,
+"variants": [
+""
+]
+},
+"A08_028": {
+"speaker": "ROOK",
+"text": "Contact!",
+"dur": 0.91,
+"variants": [
+""
+]
+},
+"A08_029": {
+"speaker": "NOVA",
+"text": "Ascendancy network detected.",
+"dur": 1.79,
+"variants": [
+""
+]
+},
+"A08_030": {
+"speaker": "ROOK",
+"text": "That's convenient.",
+"dur": 1.19,
+"variants": [
+""
+]
+},
+"A08_031": {
+"speaker": "MARA",
+"text": "Or dangerous.",
+"dur": 1.27,
+"variants": [
+""
+]
+},
+"A08_032": {
+"speaker": "TERMINAL",
+"text": "ASCENDANCY NETWORK — RELAY STATUS: DORMANT",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"A08_033": {
+"speaker": "NOVA",
+"text": "Relay activation sequence available.",
+"dur": 2.36,
+"variants": [
+""
+]
+},
+"A08_034": {
+"speaker": "KADE",
+"text": "Don't touch anything.",
+"dur": 1.66,
+"variants": [
+""
+]
+},
+"A08_035": {
+"speaker": "TERMINAL",
+"text": "UNAUTHORIZED ACCESS DETECTED.",
+"dur": 2.98,
+"variants": [
+""
+]
+},
+"A08_036": {
+"speaker": "NOVA",
+"text": "Energy anchors sustain its defensive field.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"A08_037": {
+"speaker": "MARA",
+"text": "Then we take them out!",
+"dur": 1.34,
+"variants": [
+""
+]
+},
+"A08_038": {
+"speaker": "KADE",
+"text": "Your machine opened this place!",
+"dur": 2.19,
+"variants": [
+""
+]
+},
+"A08_039": {
+"speaker": "PLAYER",
+"text": "And we're trying to stop it from tearing itself apart!",
+"dur": 2.83,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A08_040": {
+"speaker": "NOVA",
+"text": "Core instability detected. Concentrate fire.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"A08_041": {
+"speaker": "KADE",
+"text": "How many of these things are connected?",
+"dur": 2.28,
+"variants": [
+""
+]
+},
+"A08_042": {
+"speaker": "NOVA",
+"text": "Unknown. The relay network extends beyond this district.",
+"dur": 3.07,
+"variants": [
+""
+]
+},
+"A08_043": {
+"speaker": "TERMINAL",
+"text": "ASCENDANCY — OUTER NETWORK CONNECTION AVAILABLE",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"A08_044": {
+"speaker": "KADE",
+"text": "Your people want to use this network.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"A08_045": {
+"speaker": "MARA",
+"text": "We want to understand it.",
+"dur": 1.68,
+"variants": [
+""
+]
+},
+"A08_046": {
+"speaker": "KADE",
+"text": "That's what everyone says before they decide other lives are expendable.",
+"dur": 4.55,
+"variants": [
+""
+]
+},
+"A08_047": {
+"speaker": "KADE",
+"text": "I'll give you access to the relay. But I won't promise that we'll follow you.",
+"dur": 4.27,
+"variants": [
+""
+]
+},
+"A08_048": {
+"speaker": "PLAYER",
+"text": "We aren't asking you to.",
+"dur": 1.44,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A08_049": {
+"speaker": "TERMINAL",
+"text": "AETHERION",
+"dur": 1.45,
+"variants": [
+""
+]
+},
+"A08_050": {
+"speaker": "TERMINAL",
+"text": "FIRST KEEPER — SIGNAL DETECTED",
+"dur": 2.87,
+"variants": [
+""
+]
+},
+"A08_051": {
+"speaker": "NOVA",
+"text": "Connection established.",
+"dur": 1.49,
+"variants": [
+""
+]
+},
+"A08_052": {
+"speaker": "UNKNOWN VOICE",
+"text": "You have reached the outer threshold.",
+"dur": 2.42,
+"variants": [
+""
+]
+},
+"A08_053": {
+"speaker": "PLAYER",
+"text": "Who are you?",
+"dur": 1.05,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A08_054": {
+"speaker": "UNKNOWN VOICE",
+"text": "The question is not who I am.",
+"dur": 2.11,
+"variants": [
+""
+]
+},
+"A08_055": {
+"speaker": "UNKNOWN VOICE",
+"text": "The question is whether you are ready to know who has been watching.",
+"dur": 3.41,
+"variants": [
+""
+]
+},
+"A08_056": {
+"speaker": "KADE",
+"text": "Whatever is waiting in Aetherion, don't assume it wants to help you.",
+"dur": 4.26,
+"variants": [
+""
+]
+},
+"A09_001": {
+"speaker": "ROOK",
+"text": "That place doesn't look like anything in the city.",
+"dur": 2.53,
+"variants": [
+""
+]
+},
+"A09_002": {
+"speaker": "MARA",
+"text": "It doesn't look like anything I've seen.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A09_003": {
+"speaker": "NOVA",
+"text": "Regional architecture predates known Nexus City construction records.",
+"dur": 3.7,
+"variants": [
+""
+]
+},
+"A09_004": {
 "speaker": "PLAYER",
 "text": "How old?",
 "dur": 0.84,
@@ -8082,1212 +9738,74 @@
 "_r"
 ]
 },
-"A07_024": {
-"speaker": "SERAPHINE",
-"text": "I can't even begin to estimate.",
-"dur": 2.07,
-"variants": [
-""
-]
-},
-"A07_025": {
-"speaker": "NOVA",
-"text": "The structure's geometry is consistent with the energy architecture recorded at Research Complex 09.",
-"dur": 5.9,
-"variants": [
-""
-]
-},
-"A07_026": {
-"speaker": "PLAYER",
-"text": "The lab copied this place?",
-"dur": 1.73,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A07_027": {
-"speaker": "SERAPHINE",
-"text": "Or the lab was trying to recreate it.",
-"dur": 2.07,
-"variants": [
-""
-]
-},
-"A07_028": {
-"speaker": "PLAYER",
-"text": "There's the sixth again.",
-"dur": 1.23,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A07_029": {
-"speaker": "SERAPHINE",
-"text": "It isn't standing with the others.",
-"dur": 1.95,
-"variants": [
-""
-]
-},
-"A07_030": {
-"speaker": "NOVA",
-"text": "The sixth figure is separated from the central arrangement.",
-"dur": 2.86,
-"variants": [
-""
-]
-},
-"A07_031": {
-"speaker": "NOVA",
-"text": "Defensive constructs activating.",
-"dur": 1.93,
-"variants": [
-""
-]
-},
-"A07_032": {
-"speaker": "PLAYER",
-"text": "Are they hostile?",
-"dur": 1.13,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A07_033": {
-"speaker": "NOVA",
-"text": "That answers the question.",
-"dur": 1.56,
-"variants": [
-""
-]
-},
-"A07_034": {
-"speaker": "ARCHIVE WARDEN",
-"text": "Unauthorized presence.",
-"dur": 2.28,
-"variants": [
-""
-]
-},
-"A07_035": {
-"speaker": "PLAYER",
-"text": "We're just looking around.",
-"dur": 1.54,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A07_036": {
-"speaker": "ARCHIVE WARDEN",
-"text": "The Covenant is sealed. The breach is forbidden.",
-"dur": 3.36,
-"variants": [
-""
-]
-},
-"A07_037": {
-"speaker": "SERAPHINE",
-"text": "We need to know what happened here.",
-"dur": 1.75,
-"variants": [
-""
-]
-},
-"A07_038": {
-"speaker": "ARCHIVE WARDEN",
-"text": "Knowledge is not permission.",
-"dur": 2.34,
-"variants": [
-""
-]
-},
-"A07_039": {
-"speaker": "PLAYER",
-"text": "Then give us a reason to leave.",
-"dur": 1.82,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A07_040": {
-"speaker": "ARCHIVE WARDEN",
-"text": "The marked vessel has returned.",
-"dur": 2.59,
-"variants": [
-""
-]
-},
-"A07_041": {
-"speaker": "ARCHIVE WARDEN",
-"text": "Sixth bearer. Your presence is a wound in the archive.",
-"dur": 4.29,
-"variants": [
-""
-]
-},
-"A07_042": {
-"speaker": "PLAYER",
-"text": "I don't know what that means.",
-"dur": 1.53,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A07_043": {
-"speaker": "ARCHIVE WARDEN",
-"text": "You were not meant to remember.",
-"dur": 2.36,
-"variants": [
-""
-]
-},
-"A07_044": {
-"speaker": "ARCHIVE WARDEN",
-"text": "The seal recognizes you.",
-"dur": 2.38,
-"variants": [
-""
-]
-},
-"A07_045": {
-"speaker": "SERAPHINE",
-"text": "What seal?",
-"dur": 0.92,
-"variants": [
-""
-]
-},
-"A07_046": {
-"speaker": "ARCHIVE RECORDING",
-"text": "The Covenant was formed to preserve the passage between worlds. Five keepers maintained the balance. The world called Earth was made a sanctuary and a lock.",
-"dur": 9.0,
-"variants": [
-""
-]
-},
-"A07_047": {
-"speaker": "SERAPHINE",
-"text": "Earth was a lock?",
-"dur": 1.22,
-"variants": [
-""
-]
-},
-"A07_048": {
-"speaker": "PLAYER",
-"text": "What was it locking away?",
-"dur": 1.54,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A07_049": {
-"speaker": "ARCHIVE RECORDING",
-"text": "When the sixth returns, the broken Covenant will call its debt.",
-"dur": 4.36,
-"variants": [
-""
-]
-},
-"A07_050": {
-"speaker": "PLAYER",
-"text": "That's all?",
-"dur": 0.84,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A07_051": {
-"speaker": "NOVA",
-"text": "The archive has withheld or lost the remaining record.",
-"dur": 3.03,
-"variants": [
-""
-]
-},
-"A07_052": {
-"speaker": "SERAPHINE",
-"text": "No. Someone deliberately erased it.",
-"dur": 2.38,
-"variants": [
-""
-]
-},
-"A07_053": {
-"speaker": "NOVA",
-"text": "Translation fragment: \"Aetherion... first sanctuary... bearer...\"",
-"dur": 3.41,
-"variants": [
-""
-]
-},
-"A07_054": {
-"speaker": "SERAPHINE",
-"text": "Aetherion. That's not in any human historical record.",
-"dur": 2.98,
-"variants": [
-""
-]
-},
-"A07_055": {
-"speaker": "PLAYER",
-"text": "What is it?",
-"dur": 0.96,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A07_056": {
-"speaker": "NOVA",
-"text": "It may refer to a location, civilization or designation.",
-"dur": 3.48,
-"variants": [
-""
-]
-},
-"A07_057": {
-"speaker": "UNKNOWN VOICE",
-"text": "You were the promise. You became the breach.",
-"dur": 2.93,
-"variants": [
-""
-]
-},
-"A07_058": {
-"speaker": "SERAPHINE",
-"text": "What did you see?",
-"dur": 1.09,
-"variants": [
-""
-]
-},
-"A07_059": {
-"speaker": "PLAYER",
-"text": "I don't know. But it knew me.",
-"dur": 1.98,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A07_060": {
-"speaker": "NOVA",
-"text": "Operator, your biometric pattern briefly matched the archive's sixth signature.",
-"dur": 4.59,
-"variants": [
-""
-]
-},
-"A07_061": {
-"speaker": "PLAYER",
-"text": "For how long?",
-"dur": 1.06,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A07_062": {
-"speaker": "NOVA",
-"text": "2.4 seconds.",
-"dur": 1.67,
-"variants": [
-""
-]
-},
-"A07_063": {
-"speaker": "SERAPHINE",
-"text": "That's enough. We need to get this information out.",
-"dur": 2.59,
-"variants": [
-""
-]
-},
-"A07_064": {
-"speaker": "ARCHIVE WARDEN",
-"text": "The first seal has weakened.",
-"dur": 2.36,
-"variants": [
-""
-]
-},
-"A07_065": {
-"speaker": "PLAYER",
-"text": "How many seals?",
-"dur": 1.27,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A07_066": {
-"speaker": "ARCHIVE WARDEN",
-"text": "Five.",
-"dur": 1.43,
-"variants": [
-""
-]
-},
-"A07_067": {
-"speaker": "SERAPHINE",
-"text": "Where are they?",
-"dur": 0.82,
-"variants": [
-""
-]
-},
-"A07_068": {
-"speaker": "ARCHIVE WARDEN",
-"text": "Scattered among the worlds. The keepers must remember.",
-"dur": 3.83,
-"variants": [
-""
-]
-},
-"A07_069": {
-"speaker": "NOVA",
-"text": "Structural instability detected. We must leave.",
-"dur": 3.0,
-"variants": [
-""
-]
-},
-"A07_070": {
-"speaker": "VOSS",
-"text": "You took your time.",
-"dur": 1.19,
-"variants": [
-""
-]
-},
-"A07_071": {
-"speaker": "PLAYER",
-"text": "We found something.",
-"dur": 1.3,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A07_072": {
-"speaker": "SERAPHINE",
-"text": "A buried civilization. A network between worlds. Five keepers. And a sixth figure tied to the seal.",
-"dur": 5.41,
-"variants": [
-""
-]
-},
-"A07_073": {
-"speaker": "VOSS",
-"text": "Can you prove any of it?",
-"dur": 1.52,
-"variants": [
-""
-]
-},
-"A07_074": {
-"speaker": "NOVA",
-"text": "I have recovered a partial archive record.",
-"dur": 2.25,
-"variants": [
-""
-]
-},
-"A07_075": {
-"speaker": "PLAYER",
-"text": "And Earth?",
-"dur": 0.72,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A07_076": {
-"speaker": "SERAPHINE",
-"text": "It wasn't just a place they invaded. It was part of something much older.",
-"dur": 3.53,
-"variants": [
-""
-]
-},
-"A07_077": {
-"speaker": "NOVA",
-"text": "These coordinates correspond to five distinct energy readings.",
-"dur": 3.27,
-"variants": [
-""
-]
-},
-"A07_078": {
-"speaker": "PLAYER",
-"text": "The five signatures.",
-"dur": 1.49,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A07_079": {
-"speaker": "SERAPHINE",
-"text": "And the keepers.",
-"dur": 1.16,
-"variants": [
-""
-]
-},
-"A07_083": {
-"speaker": "UNKNOWN FIGURE",
-"text": "The sanctuary has remembered.",
-"dur": 2.8,
-"variants": [
-""
-]
-},
-"A07_084": {
-"speaker": "SECOND FIGURE",
-"text": "Then the sixth will remember too.",
-"dur": 2.64,
-"variants": [
-""
-]
-},
-"A07_085": {
-"speaker": "UNKNOWN FIGURE",
-"text": "Not if the keepers reach them first.",
-"dur": 2.81,
-"variants": [
-""
-]
-},
-"A07_086": {
-"speaker": "UNKNOWN FIGURE",
-"text": "Find the first keeper.",
-"dur": 2.26,
-"variants": [
-""
-]
-},
-"A08_001": {
-"speaker": "WARD",
-"text": "Eleven settlements went dark overnight. Three of them asked for help. Eight of them didn't have time to.",
-"dur": 4.98,
-"variants": [
-""
-]
-},
-"A08_002": {
-"speaker": "VOSS",
-"text": "And the broadcast told every frightened warlord on the planet that the world is up for grabs.",
-"dur": 4.83,
-"variants": [
-""
-]
-},
-"A08_003": {
-"speaker": "PLAYER",
-"text": "Where's Rainer?",
-"dur": 1.03,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A08_004": {
-"speaker": "WARD",
-"text": "In a holding cell. Genesis was his operation. Whatever came through those doors, he signed the invitation.",
-"dur": 5.0,
-"variants": [
-""
-]
-},
-"A08_005": {
-"speaker": "SERAPHINE",
-"text": "He didn't know what he was signing.",
-"dur": 1.74,
-"variants": [
-""
-]
-},
-"A08_006": {
-"speaker": "WARD",
-"text": "You're defending him?",
-"dur": 1.1,
-"variants": [
-""
-]
-},
-"A08_007": {
-"speaker": "SERAPHINE",
-"text": "I'm defending the truth. Those aren't always the same thing.",
-"dur": 3.04,
-"variants": [
-""
-]
-},
-"A08_008": {
-"speaker": "NOVA",
-"text": "Director, three convoys are approaching headquarters. None of them carry Frontier Defense identification.",
-"dur": 5.27,
-"variants": [
-""
-]
-},
-"A08_009": {
-"speaker": "VOSS",
-"text": "Who's knocking?",
-"dur": 0.97,
-"variants": [
-""
-]
-},
-"A08_010": {
-"speaker": "NOVA",
-"text": "Kael's Free Operators from the west. And an armored column flying the Ascendancy's colours from the Spire District.",
-"dur": 6.17,
-"variants": [
-""
-]
-},
-"A08_011": {
-"speaker": "WARD",
-"text": "Of course. Everyone wants to see what came out of the hole.",
-"dur": 2.9,
-"variants": [
-""
-]
-},
-"A08_012": {
-"speaker": "PLAYER",
-"text": "The data core.",
-"dur": 1.1,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A08_013": {
-"speaker": "WARD",
-"text": "The data core. Get dressed for company.",
-"dur": 2.09,
-"variants": [
-""
-]
-},
-"A08_014": {
-"speaker": "CRANE",
-"text": "So this is the survivor everyone keeps whispering about. You look smaller on the recordings.",
-"dur": 5.27,
-"variants": [
-""
-]
-},
-"A08_015": {
-"speaker": "PLAYER",
-"text": "And you are?",
-"dur": 1.06,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A08_016": {
-"speaker": "CRANE",
-"text": "Lysander Crane. Prefect of the Ascendancy. We study the Fractures while the rest of you shoot at them.",
-"dur": 5.72,
-"variants": [
-""
-]
-},
-"A08_017": {
-"speaker": "KAEL",
-"text": "They study people too. Ask the families in the Eastern blocks who never got their relatives back.",
-"dur": 5.78,
-"variants": [
-""
-]
-},
-"A08_018": {
-"speaker": "CRANE",
-"text": "Volunteers, every one. Humanity doesn't survive this by hiding behind walls, Kael.",
-"dur": 5.03,
-"variants": [
-""
-]
-},
-"A08_019": {
-"speaker": "WARD",
-"text": "Enough. The core stays under Frontier Defense guard until we know what's on it.",
-"dur": 3.79,
-"variants": [
-""
-]
-},
-"A08_020": {
-"speaker": "CRANE",
-"text": "You don't have the people to read it, Director. We do.",
-"dur": 2.69,
-"variants": [
-""
-]
-},
-"A08_021": {
-"speaker": "SERAPHINE",
-"text": "Nobody reads it until I've stabilised the archive. Open it wrong and it erases itself.",
-"dur": 4.93,
-"variants": [
-""
-]
-},
-"A08_022": {
-"speaker": "CRANE",
-"text": "Dr. Vale. I wondered where you'd landed.",
-"dur": 2.48,
-"variants": [
-""
-]
-},
-"A08_023": {
-"speaker": "SERAPHINE",
-"text": "Somewhere you weren't.",
-"dur": 1.23,
-"variants": [
-""
-]
-},
-"A08_024": {
-"speaker": "PLAYER",
-"text": "We found it. We decide what happens to it.",
-"dur": 2.53,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A08_025": {
-"speaker": "CRANE",
-"text": "Brave. Let's see how long brave lasts when the next wave comes and you need our shields.",
-"dur": 4.77,
-"variants": [
-""
-]
-},
-"A08_026": {
-"speaker": "NOVA",
-"text": "Operator, the vault sublevel just lost power.",
-"dur": 3.12,
-"variants": [
-""
-]
-},
-"A08_027": {
-"speaker": "VOSS",
-"text": "That's not a coincidence.",
-"dur": 1.47,
-"variants": [
-""
-]
-},
-"A08_028": {
-"speaker": "NOVA",
-"text": "Hostiles inside the perimeter. Their signatures are human, but their equipment is Fracture-grade.",
-"dur": 4.7,
-"variants": [
-""
-]
-},
-"A08_029": {
-"speaker": "PLAYER",
-"text": "Ascendancy?",
-"dur": 0.99,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A08_030": {
-"speaker": "NOVA",
-"text": "Insufficient evidence. The shields they carry match the samples Prefect Crane described.",
-"dur": 4.6,
-"variants": [
-""
-]
-},
-"A08_031": {
-"speaker": "VOSS",
-"text": "All units to the vault! Nobody touches that core!",
-"dur": 2.76,
-"variants": [
-""
-]
-},
-"A08_032": {
-"speaker": "PLAYER",
-"text": "Hold the door. I'll hold everything else.",
-"dur": 2.47,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A08_033": {
-"speaker": "NOVA",
-"text": "The vault door was opened from inside.",
-"dur": 2.11,
-"variants": [
-""
-]
-},
-"A08_034": {
-"speaker": "PLAYER",
-"text": "Someone let them in.",
-"dur": 1.26,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A08_035": {
-"speaker": "VOSS",
-"text": "The core is gone. Tracking shows a vehicle heading for the Spire District.",
-"dur": 3.94,
-"variants": [
-""
-]
-},
-"A08_036": {
-"speaker": "KAEL",
-"text": "Told you. You let the wolf into the meeting and act surprised when the sheep go missing.",
-"dur": 5.46,
-"variants": [
-""
-]
-},
-"A08_037": {
-"speaker": "PLAYER",
-"text": "Then let's go get our sheep back.",
-"dur": 1.81,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A08_038": {
-"speaker": "NOVA",
-"text": "The convoy is eight hundred metres ahead and accelerating.",
-"dur": 2.84,
-"variants": [
-""
-]
-},
-"A08_039": {
-"speaker": "PLAYER",
-"text": "Then so are we.",
-"dur": 1.13,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A08_040": {
-"speaker": "NOVA",
-"text": "I would like to remind you that most of these roads are cracked.",
-"dur": 2.83,
-"variants": [
-""
-]
-},
-"A08_041": {
-"speaker": "PLAYER",
-"text": "Noted.",
-"dur": 0.76,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A08_042": {
-"speaker": "NOVA",
-"text": "They have entered the Ascendancy tower. Its shield grid is active.",
-"dur": 3.53,
-"variants": [
-""
-]
-},
-"A08_043": {
-"speaker": "SERAPHINE",
-"text": "Crane built that grid with stolen Genesis designs. I'd know them anywhere.",
-"dur": 4.06,
-"variants": [
-""
-]
-},
-"A08_044": {
-"speaker": "PLAYER",
-"text": "Can you get me through it?",
-"dur": 1.3,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A08_045": {
-"speaker": "SERAPHINE",
-"text": "I can get you through it once. Make it count.",
-"dur": 2.41,
-"variants": [
-""
-]
-},
-"A08_046": {
-"speaker": "NOVA",
-"text": "Containment cells on every floor. Most are empty.",
-"dur": 2.81,
-"variants": [
-""
-]
-},
-"A08_047": {
-"speaker": "PLAYER",
-"text": "Most?",
-"dur": 0.73,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A08_048": {
-"speaker": "NOVA",
-"text": "Some contain people. They are alive. Their neural activity resembles yours.",
-"dur": 4.16,
-"variants": [
-""
-]
-},
-"A08_049": {
-"speaker": "PLAYER",
-"text": "Crane's been making copies of me.",
-"dur": 1.69,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A08_050": {
-"speaker": "NOVA",
-"text": "Not copies. Attempts.",
-"dur": 2.14,
-"variants": [
-""
-]
-},
-"A08_051": {
-"speaker": "PLAYER",
-"text": "We're getting these people out when this is done.",
-"dur": 2.26,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A08_052": {
-"speaker": "NOVA",
-"text": "I have flagged every cell. Crane is on the top floor with the core.",
-"dur": 3.41,
-"variants": [
-""
-]
-},
-"A08_053": {
-"speaker": "CRANE",
-"text": "You came alone. That's either courage or arrogance.",
-"dur": 3.05,
-"variants": [
-""
-]
-},
-"A08_054": {
-"speaker": "PLAYER",
-"text": "Give me the core.",
-"dur": 1.04,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A08_055": {
-"speaker": "CRANE",
-"text": "Do you know what's on it? Five names. Five keys. And a sixth that the archive tried very hard to forget.",
-"dur": 5.72,
-"variants": [
-""
-]
-},
-"A08_056": {
-"speaker": "PLAYER",
-"text": "Then you know it isn't yours.",
-"dur": 1.58,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A08_059": {
-"speaker": "CRANE",
-"text": "Enough! Enough. It's yours.",
-"dur": 2.13,
-"variants": [
-""
-]
-},
-"A08_060": {
-"speaker": "PLAYER",
-"text": "Who opened the vault for you?",
-"dur": 1.52,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A08_061": {
-"speaker": "CRANE",
-"text": "Nobody opened it for me. I came for the core, yes. But someone was already inside when we arrived.",
-"dur": 6.23,
-"variants": [
-""
-]
-},
-"A08_062": {
-"speaker": "NOVA",
-"text": "The vault logs were erased at 3:12 AM. Your team breached at 3:20.",
-"dur": 3.72,
-"variants": [
-""
-]
-},
-"A08_063": {
-"speaker": "CRANE",
-"text": "You see? I'm a thief, Operator. Not the only one.",
-"dur": 2.97,
-"variants": [
-""
-]
-},
-"A08_064": {
-"speaker": "VOSS",
-"text": "Rainer's cell is empty. The guard on duty doesn't remember his own shift.",
-"dur": 3.57,
-"variants": [
-""
-]
-},
-"A08_065": {
-"speaker": "PLAYER",
-"text": "Doesn't remember?",
-"dur": 1.11,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A08_066": {
-"speaker": "SERAPHINE",
-"text": "Memory erasure. Clean. Professional. Whoever took Rainer also opened the vault.",
-"dur": 4.76,
-"variants": [
-""
-]
-},
-"A08_067": {
-"speaker": "WARD",
-"text": "The Free Operators are pulling out of the joint command. The Ascendancy is denying everything. Three days into the end of the world and the alliance is already ash.",
-"dur": 8.43,
-"variants": [
-""
-]
-},
-"A08_068": {
-"speaker": "KAEL",
-"text": "There never was an alliance, Director. There was a broadcast and a lot of scared people standing in the same room.",
-"dur": 6.92,
-"variants": [
-""
-]
-},
-"A08_071": {
-"speaker": "PLAYER",
-"text": "The five keepers.",
-"dur": 1.33,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A08_073": {
-"speaker": "SERAPHINE",
-"text": "Then that's where we go. Before whoever erased that guard gets there first.",
-"dur": 3.65,
-"variants": [
-""
-]
-},
-"A08_074": {
-"speaker": "CRANE",
-"text": "Take my advice, Operator. When you find the first keeper, don't ask them what they remember. Ask them what they were made to forget.",
-"dur": 6.21,
-"variants": [
-""
-]
-},
-"A09_001": {
-"speaker": "NOVA",
-"text": "Translation complete for the first five entries.",
-"dur": 2.53,
-"variants": [
-""
-]
-},
-"A09_002": {
-"speaker": "SERAPHINE",
-"text": "Read them.",
-"dur": 0.73,
-"variants": [
-""
-]
-},
-"A09_003": {
-"speaker": "NOVA",
-"text": "Ilyra Sen, the Voice. Auren Thale, the Cartographer. The Echo Before Names. Vael Turog, the Severant.",
-"dur": 6.66,
-"variants": [
-""
-]
-},
-"A09_004": {
-"speaker": "PLAYER",
-"text": "That's four.",
-"dur": 1.03,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
 "A09_005": {
 "speaker": "NOVA",
-"text": "The fifth entry is a title, not a name. The Veiled Sovereign.",
-"dur": 3.74,
+"text": "Unable to determine.",
+"dur": 1.5,
 "variants": [
 ""
 ]
 },
 "A09_006": {
-"speaker": "SERAPHINE",
-"text": "...",
-"dur": 0.29,
+"speaker": "MARA",
+"text": "Something knows we're here.",
+"dur": 1.52,
 "variants": [
 ""
 ]
 },
 "A09_007": {
-"speaker": "PLAYER",
-"text": "Seraphine?",
-"dur": 1.06,
+"speaker": "THE FIRST KEEPER",
+"text": "You have crossed the threshold.",
+"dur": 1.61,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A09_008": {
-"speaker": "SERAPHINE",
-"text": "It's nothing. The word. I've seen it carved somewhere before. I can't remember where.",
-"dur": 4.62,
+"speaker": "MARA",
+"text": "Who are you?",
+"dur": 0.98,
 "variants": [
 ""
 ]
 },
 "A09_009": {
-"speaker": "NOVA",
-"text": "Each name is paired with a seal and a place. Each keeper held one fifth of the lock.",
-"dur": 4.69,
+"speaker": "THE FIRST KEEPER",
+"text": "The one who remains.",
+"dur": 1.32,
 "variants": [
 ""
 ]
 },
 "A09_010": {
-"speaker": "PLAYER",
-"text": "And the sixth?",
-"dur": 1.04,
+"speaker": "ROOK",
+"text": "That's not much of an introduction.",
+"dur": 1.73,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A09_011": {
-"speaker": "NOVA",
-"text": "The sixth entry has no name. Only a description. The Promise.",
-"dur": 4.05,
+"speaker": "THE FIRST KEEPER",
+"text": "And you carry a voice that should not have returned.",
+"dur": 2.6,
 "variants": [
 ""
 ]
 },
 "A09_012": {
-"speaker": "SERAPHINE",
-"text": "\"You were the promise. You became the breach.\" That's what the voice said to you in the archive.",
-"dur": 4.3,
+"speaker": "NOVA",
+"text": "Identity recognition unavailable.",
+"dur": 2.39,
 "variants": [
 ""
 ]
 },
 "A09_013": {
 "speaker": "PLAYER",
-"text": "I know what it said.",
-"dur": 1.16,
+"text": "You know NOVA?",
+"dur": 0.98,
 "variants": [
 "_m",
 "_f",
@@ -9295,159 +9813,149 @@
 ]
 },
 "A09_014": {
-"speaker": "NOVA",
-"text": "The coordinates are approximate. If I tune three city relays to the archive frequency I can triangulate the living signatures.",
-"dur": 6.33,
+"speaker": "THE FIRST KEEPER",
+"text": "I know the pattern.",
+"dur": 1.12,
 "variants": [
 ""
 ]
 },
 "A09_015": {
-"speaker": "PLAYER",
-"text": "Living? The keepers are alive?",
-"dur": 2.1,
+"speaker": "THE FIRST KEEPER",
+"text": "You have awakened something that was meant to remain silent.",
+"dur": 2.64,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A09_016": {
-"speaker": "NOVA",
-"text": "Something at each coordinate is producing a heartbeat. Whether it is a person is a separate question.",
-"dur": 4.95,
+"speaker": "THE FIRST KEEPER",
+"text": "There were Five.",
+"dur": 0.95,
 "variants": [
 ""
 ]
 },
 "A09_017": {
-"speaker": "PLAYER",
-"text": "Of course it is.",
-"dur": 1.22,
+"speaker": "MARA",
+"text": "Five what?",
+"dur": 0.89,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A09_018": {
-"speaker": "NOVA",
-"text": "Triangulation complete. Five signatures. Four are stable. One is moving.",
-"dur": 4.5,
+"speaker": "THE FIRST KEEPER",
+"text": "Keepers of the balance. Guardians of the boundaries. Witnesses to the beginning.",
+"dur": 4.27,
 "variants": [
 ""
 ]
 },
 "A09_019": {
+"speaker": "THE FIRST KEEPER",
+"text": "They were not kings. They were not gods. They were entrusted with a responsibility.",
+"dur": 4.34,
+"variants": [
+""
+]
+},
+"A09_020": {
 "speaker": "PLAYER",
-"text": "Which one?",
-"dur": 0.84,
+"text": "What responsibility?",
+"dur": 1.53,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A09_020": {
-"speaker": "NOVA",
-"text": "Vael Turog's. It is not on this world in any way I can measure. It is moving toward us anyway.",
-"dur": 5.09,
-"variants": [
-""
-]
-},
 "A09_021": {
-"speaker": "NOVA",
-"text": "An encrypted message on a military channel. It uses the authentication code from Project Genesis.",
-"dur": 5.22,
+"speaker": "THE FIRST KEEPER",
+"text": "To keep the boundaries between worlds from collapsing.",
+"dur": 3.01,
 "variants": [
 ""
 ]
 },
 "A09_022": {
-"speaker": "PLAYER",
-"text": "Rainer.",
-"dur": 0.75,
+"speaker": "THE FIRST KEEPER",
+"text": "One boundary is failing.",
+"dur": 1.84,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A09_023": {
-"speaker": "NOVA",
-"text": "It says: \"Old terminal. Come alone. Bring the machine.\"",
-"dur": 3.39,
+"speaker": "ROOK",
+"text": "Is that what caused the Fracture?",
+"dur": 1.67,
 "variants": [
 ""
 ]
 },
 "A09_024": {
-"speaker": "PLAYER",
-"text": "I think he means you.",
-"dur": 1.1,
+"speaker": "THE FIRST KEEPER",
+"text": "The Fracture is not the whole cause. It is the consequence of a much greater failure.",
+"dur": 4.47,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A09_025": {
-"speaker": "NOVA",
-"text": "I gathered.",
-"dur": 1.05,
+"speaker": "MARA",
+"text": "Who broke it?",
+"dur": 0.99,
 "variants": [
 ""
 ]
 },
 "A09_026": {
-"speaker": "RAINER",
-"text": "You came. Good. I don't have long.",
-"dur": 2.05,
+"speaker": "THE FIRST KEEPER",
+"text": "That answer is not yet yours to carry.",
+"dur": 2.09,
 "variants": [
 ""
 ]
 },
 "A09_027": {
-"speaker": "PLAYER",
-"text": "Who broke you out?",
-"dur": 1.08,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A09_028": {
-"speaker": "RAINER",
-"text": "Nobody broke me out. They walked me out. Through the front gate. Nobody stopped them because nobody could see them.",
-"dur": 5.32,
+"speaker": "NOVA",
+"text": "These systems respond to your energy signature.",
+"dur": 2.65,
 "variants": [
 ""
 ]
 },
-"A09_029": {
+"A09_028": {
 "speaker": "PLAYER",
-"text": "Who?",
-"dur": 0.59,
+"text": "Why?",
+"dur": 0.66,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
+"A09_029": {
+"speaker": "NOVA",
+"text": "Unknown.",
+"dur": 0.89,
+"variants": [
+""
+]
+},
 "A09_030": {
-"speaker": "RAINER",
-"text": "They call themselves observers. They were inside Genesis from the start. The transmission we received, the one that told us how to build the doors. It came from them.",
-"dur": 8.1,
+"speaker": "THE FIRST KEEPER",
+"text": "Beyond this chamber lies the boundary.",
+"dur": 2.03,
 "variants": [
 ""
 ]
 },
 "A09_031": {
 "speaker": "PLAYER",
-"text": "Why let you go?",
-"dur": 1.19,
+"text": "Then let us through.",
+"dur": 1.4,
 "variants": [
 "_m",
 "_f",
@@ -9455,137 +9963,133 @@
 ]
 },
 "A09_032": {
-"speaker": "RAINER",
-"text": "They didn't. I ran when they started asking me about you. They don't care about the five. Not really. They care about the sixth.",
-"dur": 6.15,
+"speaker": "THE FIRST KEEPER",
+"text": "Not until you understand what protects it.",
+"dur": 2.6,
 "variants": [
 ""
 ]
 },
 "A09_033": {
-"speaker": "RAINER",
-"text": "Take this. Genesis access key. Every lab we built has a door they don't know I kept.",
-"dur": 4.39,
+"speaker": "NOVA",
+"text": "Those structures maintain the Guardian's outer configuration.",
+"dur": 3.04,
 "variants": [
 ""
 ]
 },
 "A09_034": {
-"speaker": "NOVA",
-"text": "Operator, multiple cloaked signatures. Closing.",
-"dur": 3.3,
+"speaker": "MARA",
+"text": "Then bring them down!",
+"dur": 1.48,
 "variants": [
 ""
 ]
 },
 "A09_035": {
-"speaker": "RAINER",
-"text": "They followed me. Of course they did. Go!",
-"dur": 2.05,
+"speaker": "THE FIRST KEEPER",
+"text": "You have passed the guardian.",
+"dur": 1.39,
 "variants": [
 ""
 ]
 },
 "A09_036": {
-"speaker": "NOVA",
-"text": "Their armour bends light. I can only see them when they fire.",
-"dur": 3.15,
-"variants": [
-""
-]
-},
-"A09_037": {
 "speaker": "PLAYER",
-"text": "Then I'll make them fire.",
-"dur": 1.42,
+"text": "Now tell us how to repair the seal.",
+"dur": 2.2,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
+"A09_037": {
+"speaker": "THE FIRST KEEPER",
+"text": "Repair is not the same as restoration.",
+"dur": 2.39,
+"variants": [
+""
+]
+},
 "A09_038": {
-"speaker": "NOVA",
-"text": "One of them dropped this. A badge. A circle broken by a single line.",
-"dur": 3.87,
+"speaker": "MARA",
+"text": "Explain.",
+"dur": 1.04,
 "variants": [
 ""
 ]
 },
 "A09_039": {
-"speaker": "PLAYER",
-"text": "Rainer?",
-"dur": 0.81,
+"speaker": "THE FIRST KEEPER",
+"text": "The boundary has been weakened from beyond its limits. Something has been pressing against it.",
+"dur": 4.49,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A09_040": {
-"speaker": "NOVA",
-"text": "Gone. His signal ends at the platform edge. There is no body.",
-"dur": 3.6,
+"speaker": "ROOK",
+"text": "Harbinger?",
+"dur": 1.17,
 "variants": [
 ""
 ]
 },
 "A09_041": {
+"speaker": "THE FIRST KEEPER",
+"text": "That name belongs to the approaching war.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A09_042": {
 "speaker": "PLAYER",
-"text": "They took him again.",
-"dur": 1.17,
+"text": "What do we need?",
+"dur": 0.88,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A09_042": {
-"speaker": "NOVA",
-"text": "Or he left with them. I cannot tell which.",
-"dur": 2.33,
-"variants": [
-""
-]
-},
 "A09_043": {
-"speaker": "NOVA",
-"text": "Fracture forming directly overhead. It is not hostile. It is... transmitting.",
-"dur": 4.16,
+"speaker": "THE FIRST KEEPER",
+"text": "The First Seal must be secured. Its anchor must be restored. But the route is no longer safe.",
+"dur": 4.95,
 "variants": [
 ""
 ]
 },
 "A09_044": {
-"speaker": "VAEL TUROG",
-"text": "So the promise walks again.",
-"dur": 2.57,
+"speaker": "THE FIRST KEEPER",
+"text": "An enemy force is approaching the seal. You must reach it before they do.",
+"dur": 3.99,
 "variants": [
 ""
 ]
 },
 "A09_045": {
-"speaker": "PLAYER",
-"text": "You're the one the Harbinger serves.",
-"dur": 1.84,
+"speaker": "THE HARBINGER",
+"text": "You have reached the boundary.",
+"dur": 1.75,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A09_046": {
-"speaker": "VAEL TUROG",
-"text": "I am Vael Turog. I held the fourth seal when your world was young. I am what your choice made of me.",
-"dur": 7.45,
+"speaker": "THE HARBINGER",
+"text": "You were warned not to awaken it.",
+"dur": 2.28,
 "variants": [
 ""
 ]
 },
 "A09_047": {
 "speaker": "PLAYER",
-"text": "I don't remember any choice.",
-"dur": 1.85,
+"text": "What happens if the seal breaks?",
+"dur": 2.17,
 "variants": [
 "_m",
 "_f",
@@ -9593,136 +10097,236 @@
 ]
 },
 "A09_048": {
-"speaker": "VAEL TUROG",
-"text": "No. You made sure of that. Ask your companion why her name is on my list.",
-"dur": 6.02,
+"speaker": "THE HARBINGER",
+"text": "Then you will understand why the Five failed.",
+"dur": 3.39,
 "variants": [
 ""
 ]
 },
-"A09_049": {
-"speaker": "SERAPHINE",
-"text": "What is he talking about?",
-"dur": 1.44,
+"A10_001": {
+"speaker": "KADE",
+"text": "I've seen the formation. You weren't exaggerating.",
+"dur": 3.31,
 "variants": [
 ""
 ]
 },
-"A09_050": {
-"speaker": "VAEL TUROG",
-"text": "The Veiled Sovereign looks well, for someone who has died so many times.",
-"dur": 5.65,
+"A10_002": {
+"speaker": "ROOK",
+"text": "We rarely exaggerate.",
+"dur": 1.55,
 "variants": [
 ""
 ]
 },
-"A09_051": {
-"speaker": "PLAYER",
-"text": "Leave her out of this.",
-"dur": 1.33,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A09_052": {
-"speaker": "VAEL TUROG",
-"text": "Everything you love is a possibility that should never have survived. The Choir will correct that. Gently. As I once tried to.",
-"dur": 10.43,
+"A10_003": {
+"speaker": "MARA",
+"text": "That's not true.",
+"dur": 1.18,
 "variants": [
 ""
 ]
 },
-"A09_053": {
-"speaker": "NOVA",
-"text": "The signal is closing.",
-"dur": 1.59,
-"variants": [
-""
-]
-},
-"A09_054": {
-"speaker": "VAEL TUROG",
-"text": "Find the others, keeper-breaker. Wake them. It will make the ending simpler.",
-"dur": 5.42,
-"variants": [
-""
-]
-},
-"A09_055": {
-"speaker": "VOSS",
-"text": "So. A man who isn't on this world wants us to wake up four people who aren't really people, so he can kill them all at once.",
-"dur": 6.64,
-"variants": [
-""
-]
-},
-"A09_056": {
-"speaker": "PLAYER",
-"text": "That's the short version.",
-"dur": 1.38,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A09_057": {
-"speaker": "VOSS",
-"text": "I hate the short version.",
-"dur": 1.54,
-"variants": [
-""
-]
-},
-"A09_058": {
-"speaker": "SERAPHINE",
-"text": "If the keepers are waking anyway, we need to reach them before Turog or these observers do.",
+"A10_004": {
+"speaker": "KADE",
+"text": "My people will hold the eastern approach. Your team takes the central route.",
 "dur": 4.57,
 "variants": [
 ""
 ]
 },
-"A09_060": {
-"speaker": "WARD",
-"text": "Frontier Defense will hold Nexus. If this city falls while you're chasing ghosts, there'll be nothing to come back to.",
-"dur": 4.73,
-"variants": [
-""
-]
-},
-"A09_061": {
+"A10_005": {
 "speaker": "PLAYER",
-"text": "Seraphine. What did he mean? Your name on his list.",
-"dur": 3.0,
+"text": "And if the enemy reaches the seal?",
+"dur": 2.14,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A09_062": {
-"speaker": "SERAPHINE",
-"text": "I don't know. And that frightens me more than anything he said.",
-"dur": 3.1,
+"A10_006": {
+"speaker": "KADE",
+"text": "Then none of us leave this valley.",
+"dur": 2.4,
 "variants": [
 ""
 ]
 },
-"A09_065": {
+"A10_007": {
+"speaker": "THE FIRST KEEPER",
+"text": "The boundary must be secured.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"A10_008": {
+"speaker": "MARA",
+"text": "We're aware.",
+"dur": 1.08,
+"variants": [
+""
+]
+},
+"A10_009": {
+"speaker": "THE FIRST KEEPER",
+"text": "Then understand this: the enemy will not surrender the path.",
+"dur": 3.9,
+"variants": [
+""
+]
+},
+"A10_010": {
+"speaker": "THE FIRST KEEPER",
+"text": "Your actions here will be remembered.",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"A10_011": {
+"speaker": "NOVA",
+"text": "Hostile formation advancing. Estimated engagement imminent.",
+"dur": 3.49,
+"variants": [
+""
+]
+},
+"A10_012": {
+"speaker": "NOVA",
+"text": "Fracture energy concentration declining.",
+"dur": 2.45,
+"variants": [
+""
+]
+},
+"A10_013": {
+"speaker": "MARA",
+"text": "Are we winning?",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"A10_014": {
+"speaker": "NOVA",
+"text": "Current battlefield conditions have improved.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"A10_015": {
+"speaker": "ROOK",
+"text": "I'll take that as a yes.",
+"dur": 1.46,
+"variants": [
+""
+]
+},
+"A10_016": {
+"speaker": "THE HARBINGER",
+"text": "You continue to mistake survival for victory.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"A10_017": {
 "speaker": "PLAYER",
-"text": "Then let's open it.",
-"dur": 1.18,
+"text": "Then tell me what victory looks like.",
+"dur": 2.17,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A09_083": {
+"A10_018": {
+"speaker": "THE HARBINGER",
+"text": "You will not live long enough to recognize it.",
+"dur": 3.05,
+"variants": [
+""
+]
+},
+"A10_019": {
+"speaker": "THE FIRST KEEPER",
+"text": "Enough.",
+"dur": 0.77,
+"variants": [
+""
+]
+},
+"A10_020": {
+"speaker": "THE HARBINGER",
+"text": "You still believe this can be preserved?",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"A10_021": {
+"speaker": "THE FIRST KEEPER",
+"text": "It must be.",
+"dur": 1.04,
+"variants": [
+""
+]
+},
+"A10_022": {
+"speaker": "THE HARBINGER",
+"text": "Then let them witness what preservation costs.",
+"dur": 3.23,
+"variants": [
+""
+]
+},
+"A10_023": {
+"speaker": "NOVA",
+"text": "Harbinger signature no longer present.",
+"dur": 2.44,
+"variants": [
+""
+]
+},
+"A10_024": {
+"speaker": "MARA",
+"text": "Did we kill it?",
+"dur": 1.05,
+"variants": [
+""
+]
+},
+"A10_025": {
+"speaker": "NOVA",
+"text": "Unable to confirm.",
+"dur": 1.49,
+"variants": [
+""
+]
+},
+"A10_026": {
+"speaker": "ROOK",
+"text": "Of course.",
+"dur": 0.97,
+"variants": [
+""
+]
+},
+"A10_027": {
+"speaker": "THE FIRST KEEPER",
+"text": "The enemy has been driven from the outer boundary.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"A10_028": {
 "speaker": "PLAYER",
-"text": "Who are you?",
+"text": "Then secure it.",
 "dur": 1.11,
 "variants": [
 "_m",
@@ -9730,442 +10334,232 @@
 "_r"
 ]
 },
-"A10_022": {
-"speaker": "SERAPHINE",
-"text": "The dais is warm. It wasn't last time.",
-"dur": 2.32,
-"variants": [
-""
-]
-},
-"A10_023": {
-"speaker": "NOVA",
-"text": "The seal is waiting for a biometric match. Yours.",
-"dur": 3.29,
-"variants": [
-""
-]
-},
-"A10_024": {
-"speaker": "PLAYER",
-"text": "And if this goes wrong?",
-"dur": 1.42,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A10_025": {
-"speaker": "NOVA",
-"text": "Then I will pull you out. I am fairly confident I can pull you out.",
-"dur": 3.44,
-"variants": [
-""
-]
-},
-"A10_026": {
-"speaker": "PLAYER",
-"text": "Fairly.",
-"dur": 0.73,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A10_027": {
-"speaker": "NOVA",
-"text": "Seventy-one percent.",
-"dur": 1.54,
-"variants": [
-""
-]
-},
 "A10_029": {
-"speaker": "ILYRA SEN",
-"text": "They are coming through every gate at once. The Choir has stopped negotiating.",
-"dur": 4.45,
+"speaker": "THE FIRST KEEPER",
+"text": "The seal must be anchored.",
+"dur": 1.49,
 "variants": [
 ""
 ]
 },
 "A10_030": {
-"speaker": "AUREN THALE",
-"text": "I have mapped eleven breaches. By nightfall there will be forty.",
-"dur": 3.37,
+"speaker": "THE HARBINGER",
+"text": "That response...",
+"dur": 1.51,
 "variants": [
 ""
 ]
 },
 "A10_031": {
-"speaker": "VAEL TUROG",
-"text": "Then we do what the Choir asks. We close the possibilities that are failing. We save what can be saved.",
-"dur": 8.53,
+"speaker": "NOVA",
+"text": "Unknown energy interaction detected.",
+"dur": 2.32,
 "variants": [
 ""
 ]
 },
 "A10_032": {
-"speaker": "ILYRA SEN",
-"text": "You mean we erase them.",
-"dur": 1.45,
+"speaker": "THE HARBINGER",
+"text": "You are not what you were meant to be.",
+"dur": 2.14,
 "variants": [
 ""
 ]
 },
 "A10_033": {
-"speaker": "VAEL TUROG",
-"text": "I mean we stop them from suffering.",
-"dur": 2.75,
+"speaker": "MARA",
+"text": "The whole arena is changing!",
+"dur": 1.76,
 "variants": [
 ""
 ]
 },
 "A10_034": {
-"speaker": "VEILED SOVEREIGN",
-"text": "The lock was built to protect this world, Vael. Not to choose which of its futures deserve to exist.",
-"dur": 6.34,
+"speaker": "ROOK",
+"text": "Then keep moving!",
+"dur": 1.15,
 "variants": [
 ""
 ]
 },
 "A10_035": {
-"speaker": "THE ECHO",
-"text": "...the world called Earth is listening... it does not know it is the lock...",
-"dur": 5.19,
+"speaker": "THE HARBINGER",
+"text": "Found you.",
+"dur": 1.15,
 "variants": [
 ""
 ]
 },
 "A10_036": {
-"speaker": "PLAYER",
-"text": "Then we don't tell it. We hold the gate.",
-"dur": 2.34,
+"speaker": "NOVA",
+"text": "Unauthorized connection attempt.",
+"dur": 2.07,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A10_037": {
-"speaker": "VAEL TUROG",
-"text": "You always say that. And every time, you are the one who decides when the gate opens.",
-"dur": 6.86,
+"speaker": "THE HARBINGER",
+"text": "You should have remained silent.",
+"dur": 1.93,
 "variants": [
 ""
 ]
 },
 "A10_038": {
-"speaker": "VEILED SOVEREIGN",
-"text": "Because the sixth is the promise. That was the agreement.",
-"dur": 3.96,
+"speaker": "NOVA",
+"text": "Signal match—",
+"dur": 1.14,
 "variants": [
 ""
 ]
 },
 "A10_039": {
-"speaker": "VAEL TUROG",
-"text": "Agreements end.",
-"dur": 1.7,
+"speaker": "KADE",
+"text": "My people are still standing.",
+"dur": 1.92,
 "variants": [
 ""
 ]
 },
 "A10_040": {
-"speaker": "NOVA",
-"text": "Operator, this is a reconstruction. I cannot tell which parts are memory and which are the archive guessing.",
-"dur": 5.1,
+"speaker": "PLAYER",
+"text": "So are we.",
+"dur": 0.96,
 "variants": [
-""
+"_m",
+"_f",
+"_r"
 ]
 },
 "A10_041": {
-"speaker": "PLAYER",
-"text": "It feels real.",
-"dur": 1.48,
+"speaker": "KADE",
+"text": "Then perhaps we can work together again.",
+"dur": 2.75,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A10_042": {
-"speaker": "NOVA",
-"text": "That is what worries me.",
-"dur": 1.38,
-"variants": [
-""
-]
-},
-"A10_043": {
-"speaker": "ILYRA SEN",
-"text": "Keepers! To the walls!",
-"dur": 1.87,
-"variants": [
-""
-]
-},
-"A10_044": {
-"speaker": "AUREN THALE",
-"text": "Every map I made says this is where we lose.",
-"dur": 2.68,
-"variants": [
-""
-]
-},
-"A10_045": {
-"speaker": "PLAYER",
-"text": "Then draw a new one.",
-"dur": 1.37,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A10_046": {
-"speaker": "ILYRA SEN",
-"text": "They're breaking. Hold!",
-"dur": 1.54,
-"variants": [
-""
-]
-},
-"A10_047": {
-"speaker": "VAEL TUROG",
-"text": "No. They're making room. For me.",
-"dur": 2.83,
-"variants": [
-""
-]
-},
-"A10_048": {
-"speaker": "VAEL TUROG",
-"text": "I am sorry. I truly am. Every world you save will end anyway, only slower and in more pain.",
-"dur": 8.44,
-"variants": [
-""
-]
-},
-"A10_049": {
-"speaker": "PLAYER",
-"text": "That's not your choice to make.",
-"dur": 1.59,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A10_050": {
-"speaker": "VAEL TUROG",
-"text": "It was never yours either. Raise your weapon, promise. Let us see if you remember how this ends.",
-"dur": 7.18,
-"variants": [
-""
-]
-},
-"A10_051": {
-"speaker": "VAEL TUROG",
-"text": "Yes. This is how it ended. You beat me. And then you did the thing none of us could forgive.",
-"dur": 6.92,
-"variants": [
-""
-]
-},
-"A10_052": {
-"speaker": "VEILED SOVEREIGN",
-"text": "Don't. If you open it now, the Covenant breaks. All of it.",
-"dur": 4.11,
-"variants": [
-""
-]
-},
-"A10_053": {
-"speaker": "PLAYER",
-"text": "If I don't, the Choir walks through and there's nothing left to protect.",
-"dur": 3.64,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A10_054": {
-"speaker": "ILYRA SEN",
-"text": "There must be another way.",
-"dur": 1.56,
-"variants": [
-""
-]
-},
-"A10_055": {
-"speaker": "PLAYER",
-"text": "There isn't time for another way.",
-"dur": 1.82,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A10_056": {
-"speaker": "AUREN THALE",
-"text": "The map is changing. I can't see past this moment. I can't see anything past you.",
-"dur": 5.16,
-"variants": [
-""
-]
-},
-"A10_057": {
-"speaker": "VEILED SOVEREIGN",
-"text": "Then I won't stand here and watch you break it.",
-"dur": 2.86,
-"variants": [
-""
-]
-},
-"A10_058": {
-"speaker": "ILYRA SEN",
-"text": "Sovereign! Where are you going?",
+"speaker": "MARA",
+"text": "Cole would have wanted to see this.",
 "dur": 1.75,
 "variants": [
 ""
 ]
 },
-"A10_059": {
-"speaker": "VEILED SOVEREIGN",
-"text": "To someone who can stop this from ever happening again.",
-"dur": 3.67,
-"variants": [
-""
-]
-},
-"A10_060": {
-"speaker": "THE ECHO",
-"text": "...the lock turns... the sanctuary sleeps... the promise forgets...",
-"dur": 5.48,
-"variants": [
-""
-]
-},
-"A10_061": {
-"speaker": "NOVA",
-"text": "Operator! The memory is collapsing! I am pulling you out!",
-"dur": 3.74,
-"variants": [
-""
-]
-},
-"A10_062": {
-"speaker": "PLAYER",
-"text": "Wait! Who did she go to? Who?",
-"dur": 2.09,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A10_063": {
-"speaker": "SERAPHINE",
-"text": "You stopped breathing for nine seconds.",
+"A10_043": {
+"speaker": "ROOK",
+"text": "He would've complained about the damage.",
 "dur": 2.03,
 "variants": [
 ""
 ]
 },
-"A10_064": {
+"A10_044": {
+"speaker": "MARA",
+"text": "He would've complained about everything.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"A10_045": {
+"speaker": "THE FIRST KEEPER",
+"text": "The First Seal has been secured.",
+"dur": 1.72,
+"variants": [
+""
+]
+},
+"A10_046": {
 "speaker": "PLAYER",
-"text": "I opened it. The gate. I broke the Covenant.",
-"dur": 2.53,
+"text": "What happens now?",
+"dur": 1.13,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A10_065": {
+"A10_047": {
+"speaker": "THE FIRST KEEPER",
+"text": "Now the others will know.",
+"dur": 1.27,
+"variants": [
+""
+]
+},
+"A10_048": {
+"speaker": "MARA",
+"text": "The Five?",
+"dur": 0.96,
+"variants": [
+""
+]
+},
+"A10_049": {
+"speaker": "THE FIRST KEEPER",
+"text": "Yes.",
+"dur": 0.68,
+"variants": [
+""
+]
+},
+"A10_050": {
+"speaker": "THE FIRST KEEPER",
+"text": "Your victory has not ended the conflict. It has announced your presence.",
+"dur": 3.75,
+"variants": [
+""
+]
+},
+"A10_051": {
 "speaker": "NOVA",
-"text": "You opened a gate. The archive does not record why the Covenant broke. It records two departures in the same moment.",
-"dur": 5.77,
+"text": "Multiple network responses detected.",
+"dur": 2.44,
 "variants": [
 ""
 ]
 },
-"A10_066": {
+"A10_052": {
 "speaker": "PLAYER",
-"text": "The Sovereign left. She said she was going to someone who could stop it happening again.",
-"dur": 4.35,
+"text": "From the Five?",
+"dur": 1.05,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A10_067": {
-"speaker": "SERAPHINE",
-"text": "Did you see her face?",
-"dur": 1.61,
-"variants": [
-""
-]
-},
-"A10_068": {
-"speaker": "PLAYER",
-"text": "No. She wore a veil.",
-"dur": 1.7,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A10_069": {
-"speaker": "SERAPHINE",
-"text": "Of course she did.",
-"dur": 1.25,
-"variants": [
-""
-]
-},
-"A10_071": {
-"speaker": "THE ARCHITECT",
-"text": "You saw too much, too soon. That was never in the plan.",
-"dur": 4.78,
-"variants": [
-""
-]
-},
-"A10_073": {
-"speaker": "THE ARCHITECT",
-"text": "Someone who has watched this world end more times than you have lived. Go to Eldergrove. Wake the Voice. And when you are ready to understand what you did, I will be waiting.",
-"dur": 10.93,
-"variants": [
-""
-]
-},
-"A10_074": {
-"speaker": "SERAPHINE",
-"text": "...",
-"dur": 0.3,
-"variants": [
-""
-]
-},
-"A10_075": {
+"A10_053": {
 "speaker": "NOVA",
-"text": "The presence is gone. Seraphine, your heart rate is extremely elevated.",
-"dur": 3.95,
+"text": "Source identification incomplete.",
+"dur": 2.3,
 "variants": [
 ""
 ]
 },
-"A10_076": {
-"speaker": "SERAPHINE",
-"text": "I know that voice. I don't know how. But I know it.",
-"dur": 3.1,
+"A10_054": {
+"speaker": "UNKNOWN VOICE",
+"text": "The first boundary has been restored.",
+"dur": 2.51,
+"variants": [
+""
+]
+},
+"A10_055": {
+"speaker": "UNKNOWN VOICE",
+"text": "Then the war has begun.",
+"dur": 1.91,
+"variants": [
+""
+]
+},
+"A10_056": {
+"speaker": "TERMINAL",
+"text": "THE FRACTURE DESCENT — CHAPTER 1 COMPLETE",
+"dur": 3.34,
 "variants": [
 ""
 ]
@@ -10410,6 +10804,14 @@
 ""
 ]
 },
+"A11_029": {
+"speaker": "NOVA",
+"text": "There is a resonance coming from the falls. It matches the First Seal we held at Aetherion.",
+"dur": 4.45,
+"variants": [
+""
+]
+},
 "A11_030": {
 "speaker": "PLAYER",
 "text": "The first keeper.",
@@ -10620,6 +11022,14 @@
 "speaker": "ILYRA SEN",
 "text": "I don't know. I only know it's true.",
 "dur": 2.17,
+"variants": [
+""
+]
+},
+"A11_055": {
+"speaker": "NOVA",
+"text": "There are standing stones above the shrine. They carry the First Seal's glyphs. If her voice still reaches the seal, it reaches it through them.",
+"dur": 6.66,
 "variants": [
 ""
 ]
@@ -10922,6 +11332,14 @@
 "speaker": "ILYRA SEN",
 "text": "I am Ilyra Sen. Voice of the Concord. Keeper of the first seal. I was asked to sing the world asleep. I'm going to sing it awake instead.",
 "dur": 7.97,
+"variants": [
+""
+]
+},
+"A12_035": {
+"speaker": "NOVA",
+"text": "The First Seal is answering her. We only held it at Aetherion; now it is awake. I am reading the lock on the far side of the planet shifting by a fraction of a degree.",
+"dur": 8.32,
 "variants": [
 ""
 ]
@@ -52523,7 +52941,7 @@
 "RADIO|Six forty-seven in Nexus City. Clear skies over the harbor, light traffic on the Spire Loop.": "M01X_RADIO_01",
 "RADIO|And the Capitol says the stability towers finish their maintenance cycle by noon. Stay with us.": "M01X_RADIO_02",
 "MOM|Call me when you're up. Love you.": "M01X_PHONE_MOM",
-"MARA|Morning, neighbor! Coffee in the Sky Lounge later? Eleventh floor. Don't be late.": "M01X_PHONE_MARA",
+"LENA|Morning, neighbor! Coffee in the Sky Lounge later? Eleventh floor. Don't be late.": "M01X_PHONE_MARA",
 "NEXUS ALERT|Grid maintenance near the stability towers today. Expect flickers.": "M01X_PHONE_ALERT",
 "NEWS|Good morning, Nexus City. Authorities are investigating unusual atmospheric disturbances reported overnight.": "CINE_00",
 "PLAYER|What was that?": "CINE_01",
@@ -52536,25 +52954,26 @@
 "NOVA|Your reality is collapsing. You need to move. Now.": "CINE_08",
 "NOVA|And whatever you do, don't touch the fractures.": "CINE_09",
 "BUILDING|Emergency. Structural event. Elevators offline. Use the emergency stairs.": "M01X_ALARM_PA",
-"MARA|Is anyone there? I'm stuck in the Sky Lounge on eleven. The doors jammed. Please!": "M01X_ALARM_MARA",
+"LENA|Is anyone there? I'm stuck in the Sky Lounge on eleven. The doors jammed. Please!": "M01X_ALARM_MARA",
 "RESIDENT|Get out! Get out of the building!": "M01X_SHOUT_1",
 "RESIDENT|Where are the stairs? I can't see anything!": "M01X_SHOUT_2",
 "RESIDENT|Somebody help me!": "M01X_SHOUT_3",
-"MARA|You came back for me. Go, go. I'm right behind you.": "M01X_RESCUE",
-"MARA|Something's coming out of the smoke. Move!": "M01X_DAZED",
+"LENA|You came back for me. Go, go. I'm right behind you.": "M01X_RESCUE",
+"LENA|Something's coming out of the smoke. Move!": "M01X_DAZED",
 "NOVA|Your body just answered the Fracture. Armor forming. Weapon system online.": "M01X_SURGE_1",
 "NOVA|Point it at them and squeeze. Your hands know how.": "M01X_SURGE_2",
 "PLAYER|What's happening to me?": "M01X_SURGE_ME",
 "NOVA|Something big is anchoring itself to the tear. Your resonance is spiking.": "M01X_ANCHOR_1",
 "NOVA|Don't hold it back. Let it out.": "M01X_ANCHOR_2",
 "NOVA|Readings settling. You did that.": "M01X_CLEAR_1",
-"MARA|What did they do to you? What are you?": "M01X_CLEAR_2",
+"LENA|What did they do to you? What are you?": "M01X_CLEAR_2",
 "NOVA|I don't know yet either. Stay with me. We'll learn the rest as we go.": "M01X_CLEAR_3",
 "NOVA|Breathe. Find one in your sights. Squeeze.": "M01X_NUDGE_SURGE",
 "NOVA|Reach for it. The surge in your chest: release it at the anchor.": "M01X_NUDGE_ANCHOR",
 "NOVA|Every city on this world woke up somewhere new this morning.": "M01X_WORLD_1",
 "NOVA|Nexus was only the first to notice.": "M01X_WORLD_2",
 "PLAYER|Then we'd better find out where we are.": "M01X_WORLD_3",
+"NOVA|And whether you believe me or not, we're going to need each other.": "M01X_WORLD_4",
 "NOVA|Wait. A second surge. One point eight kilometres out. Brace—": "M01X_BRIDGE",
 "NEWS|Good morning, Nexus City. Overnight, residents reported unusual lights over the harbor.": "M01_001",
 "PLAYER|Another ordinary morning. That would be nice.": "M01_002",
@@ -53063,6 +53482,10 @@
 "NOVA|I have identified the biological structure.": "A02_024",
 "NOVA|I cannot classify it.": "A02_026",
 "NOVA|And I am detecting hundreds more.": "A02_027",
+"PLAYER|They keep coming straight for me. Why?": "A02_028",
+"NOVA|I don't know yet. Whatever crossed over is reacting to your presence.": "A02_029",
+"PLAYER|You're going to have to give me better answers.": "A02_030",
+"NOVA|Parts of me are missing. I'm trying to remember who I was.": "A02_031",
 "VOSS|Stop right there! Identify yourself!": "A02_032",
 "PLAYER|I'm not your enemy.": "A02_033",
 "VOSS|That's what everyone says until one of those things starts wearing their face.": "A02_034",
@@ -53342,349 +53765,402 @@
 "PLAYER|Stop right there!": "A05_047",
 "FRACTURE INFILTRATOR|The sixth has been located.": "A05_048",
 "FRACTURE INFILTRATOR|The ones who remember.": "A05_050",
+"NOVA|Commander Voss is routing every evacuee in the district to one place. A walled settlement on the harbor flats. Haven-01.": "A05_051",
+"VOSS|Eighteen thousand people behind a wall we built in two days. If they're hunting the sixth, they'll come where the people are.": "A05_052",
+"VOSS|Go and meet the man holding that wall. Captain Cole. Don't let him scare you off.": "A05_053",
+"COLE|So you're the one who walked out of the breach.": "A05_054",
+"COLE|You made it through the breach. That makes you useful. But don't mistake survival for being ready.": "A05_055",
+"PLAYER|I didn't ask for any of this.": "A05_056",
+"COLE|Neither did the people behind those walls. They're counting on us anyway.": "A05_057",
+"COLE|Get some sleep in the barracks. Tomorrow I'll walk you along the northern wall. It's the part I worry about.": "A05_058",
+"NOVA|Haven-01's long-range sensors are logging something far out on the northern plain. Small. Distant. Probably nothing.": "A05_059",
+"COLE|Probably. Out here, 'probably' is how it always starts.": "A05_060",
 "SECOND FIGURE|The sixth has awakened.": "A05_061",
 "UNKNOWN FIGURE|Yes.": "A05_062",
 "SECOND FIGURE|Then the Covenant must be restored.": "A05_063",
 "UNKNOWN FIGURE|Not yet. The vessel is incomplete.": "A05_064",
 "SECOND FIGURE|And the five?": "A05_065",
 "UNKNOWN FIGURE|They must remember who they were.": "A05_066",
-"NOVA|Current population estimate: 18,420 civilians.": "A06_001",
-"PLAYER|How many soldiers?": "A06_002",
-"NOVA|Approximately 2,300 military personnel and 640 independent Operators.": "A06_003",
-"PLAYER|That's a lot of people depending on us.": "A06_004",
-"NOVA|Correct.": "A06_005",
-"PLAYER|You always know how to make someone feel better.": "A06_006",
-"COLE|There you are. Command wants you at the northern observation tower.": "A06_007",
-"PLAYER|What's happening?": "A06_008",
-"COLE|That's what we're trying to figure out.": "A06_009",
-"VOSS|We've been tracking this for forty minutes.": "A06_010",
-"SERAPHINE|A Fracture. Not like the others.": "A06_012",
-"NOVA|Energy output exceeds all previously recorded events.": "A06_013",
-"WARD|Can we close it?": "A06_014",
-"SERAPHINE|I don't know.": "A06_015",
-"VOSS|Everyone to battle stations!": "A06_016",
-"WARD|Evacuate the outer settlement!": "A06_017",
-"VOSS|We're not abandoning these people!": "A06_018",
-"VOSS|We're holding this position.": "A06_019",
-"SOLDIER|THAT THING IS GOING TO BREAK THROUGH!": "A06_020",
-"VOSS|Operator, we need that creature stopped!": "A06_021",
-"PLAYER|Working on it!": "A06_022",
-"NOVA|Its outer armor is extremely resistant to conventional weapons.": "A06_023",
-"PLAYER|Weak point?": "A06_024",
-"NOVA|Three energy nodes along its spinal structure.": "A06_025",
-"COLE|You actually killed it.": "A06_026",
-"PLAYER|I wouldn't recommend trying that yourself.": "A06_027",
-"COLE|Trust me. I wasn't planning on it.": "A06_028",
-"COLE|Get these people moving!": "A06_029",
-"PLAYER|Where's the evacuation transport?": "A06_030",
-"COLE|Three minutes out!": "A06_031",
-"NOVA|Incoming hostile force approaching from the east.": "A06_032",
-"COLE|How many?": "A06_033",
-"NOVA|Approximately 180 signatures.": "A06_034",
-"COLE|Get them out.": "A06_035",
-"PLAYER|We're leaving together.": "A06_036",
-"COLE|That's an order.": "A06_037",
-"PLAYER|I'm not in your military.": "A06_038",
-"COLE|Then consider it a request.": "A06_039",
-"PLAYER|Cole! Don't!": "A06_040",
-"COLE|Tell them we held the line.": "A06_041",
-"NOVA|Captain Cole's biometric signal has been lost.": "A06_042",
-"SERAPHINE|I'm sorry.": "A06_043",
-"PLAYER|Keep the evacuation moving.": "A06_044",
-"NOVA|Operator, I am detecting an extremely powerful entity.": "A06_045",
-"PLAYER|Another commander?": "A06_046",
-"NOVA|Negative. This signature is substantially greater.": "A06_047",
-"THE HARBINGER|You have built a fortress upon stolen ground.": "A06_048",
-"THE HARBINGER|The one who comes to reclaim what was taken.": "A06_050",
-"PLAYER|You're going to have to be more specific.": "A06_051",
-"THE HARBINGER|You will remember.": "A06_052",
-"THE HARBINGER|You still carry the mark.": "A06_053",
-"PLAYER|What mark?": "A06_054",
-"THE HARBINGER|The mark of the first betrayal.": "A06_055",
-"NOVA|Operator! Your neural activity is destabilizing!": "A06_056",
-"THE HARBINGER|Not yet. The five must awaken before the sixth remembers.": "A06_057",
-"VOSS|We held the settlement.": "A06_058",
-"PLAYER|Barely.": "A06_059",
-"VOSS|Barely is better than nothing.": "A06_060",
-"VOSS|Cole believed we could win this.": "A06_061",
-"PLAYER|He saved hundreds of people.": "A06_062",
-"VOSS|He shouldn't have had to.": "A06_063",
-"SERAPHINE|This isn't an enemy insignia. It's an identification mark.": "A06_064",
-"NOVA|The sixth signature matches the Operator.": "A06_065",
-"PLAYER|What does that mean?": "A06_066",
-"GLOBAL BROADCAST|Attention. All surviving settlements. This is an international emergency transmission. Multiple Fracture incursions have been confirmed across the planet. All remaining military organizations are ordered to establish defensive positions.": "A06_077",
-"UNKNOWN RULER|Did you find the sixth?": "A06_078",
-"THE HARBINGER|Yes.": "A06_079",
-"UNKNOWN RULER|And the five?": "A06_080",
-"THE HARBINGER|Still scattered.": "A06_081",
-"UNKNOWN RULER|Then the First War will continue. Prepare the Covenant.": "A06_082",
-"UNKNOWN RULER|The old world is ending.": "A06_083",
-"VOSS|We found this under three city blocks. The siege cracked the ground open.": "A07_001",
-"PLAYER|How far down?": "A07_002",
-"VOSS|Our scanners can't find the bottom.": "A07_003",
-"SERAPHINE|That's not possible. The structure is absorbing the scan.": "A07_004",
-"NOVA|The material composition does not match any terrestrial alloy or known geological sample.": "A07_005",
-"PLAYER|So we're going underground.": "A07_006",
-"VOSS|You're going underground. I'm keeping the surface secure.": "A07_007",
-"SERAPHINE|I'm coming with you.": "A07_008",
-"VOSS|Doctor, this isn't a research excursion.": "A07_009",
-"SERAPHINE|It's the first evidence that might explain why the enemy calls Earth stolen ground.": "A07_010",
-"PLAYER|She's coming.": "A07_011",
-"VOSS|If your signal drops, I send a team. Don't make me regret it.": "A07_012",
-"PLAYER|This thing is still powered.": "A07_013",
-"NOVA|Correct. Its energy output is stable and predates the current Fracture event.": "A07_014",
-"SERAPHINE|Look at these markings.": "A07_015",
-"PLAYER|Can you read them?": "A07_016",
-"SERAPHINE|No. But they repeat in groups of five.": "A07_017",
-"NOVA|I recorded that.": "A07_018",
-"SERAPHINE|Don't display it again.": "A07_019",
-"SERAPHINE|Because it matches the symbol from the Harbinger.": "A07_021",
-"SERAPHINE|This place is older than anything we've ever excavated.": "A07_022",
-"PLAYER|How old?": "A07_023",
-"SERAPHINE|I can't even begin to estimate.": "A07_024",
-"NOVA|The structure's geometry is consistent with the energy architecture recorded at Research Complex 09.": "A07_025",
-"PLAYER|The lab copied this place?": "A07_026",
-"SERAPHINE|Or the lab was trying to recreate it.": "A07_027",
-"PLAYER|There's the sixth again.": "A07_028",
-"SERAPHINE|It isn't standing with the others.": "A07_029",
-"NOVA|The sixth figure is separated from the central arrangement.": "A07_030",
-"NOVA|Defensive constructs activating.": "A07_031",
-"PLAYER|Are they hostile?": "A07_032",
-"NOVA|That answers the question.": "A07_033",
-"ARCHIVE WARDEN|Unauthorized presence.": "A07_034",
-"PLAYER|We're just looking around.": "A07_035",
-"ARCHIVE WARDEN|The Covenant is sealed. The breach is forbidden.": "A07_036",
-"SERAPHINE|We need to know what happened here.": "A07_037",
-"ARCHIVE WARDEN|Knowledge is not permission.": "A07_038",
-"PLAYER|Then give us a reason to leave.": "A07_039",
-"ARCHIVE WARDEN|The marked vessel has returned.": "A07_040",
-"ARCHIVE WARDEN|Sixth bearer. Your presence is a wound in the archive.": "A07_041",
-"PLAYER|I don't know what that means.": "A07_042",
-"ARCHIVE WARDEN|You were not meant to remember.": "A07_043",
-"ARCHIVE WARDEN|The seal recognizes you.": "A07_044",
-"SERAPHINE|What seal?": "A07_045",
-"ARCHIVE RECORDING|The Covenant was formed to preserve the passage between worlds. Five keepers maintained the balance. The world called Earth was made a sanctuary and a lock.": "A07_046",
-"SERAPHINE|Earth was a lock?": "A07_047",
-"PLAYER|What was it locking away?": "A07_048",
-"ARCHIVE RECORDING|When the sixth returns, the broken Covenant will call its debt.": "A07_049",
-"PLAYER|That's all?": "A07_050",
-"NOVA|The archive has withheld or lost the remaining record.": "A07_051",
-"SERAPHINE|No. Someone deliberately erased it.": "A07_052",
-"NOVA|Translation fragment: \"Aetherion... first sanctuary... bearer...\"": "A07_053",
-"SERAPHINE|Aetherion. That's not in any human historical record.": "A07_054",
-"NOVA|It may refer to a location, civilization or designation.": "A07_056",
-"UNKNOWN VOICE|You were the promise. You became the breach.": "A07_057",
-"SERAPHINE|What did you see?": "A07_058",
-"PLAYER|I don't know. But it knew me.": "A07_059",
-"NOVA|Operator, your biometric pattern briefly matched the archive's sixth signature.": "A07_060",
-"PLAYER|For how long?": "A07_061",
-"NOVA|2.4 seconds.": "A07_062",
-"SERAPHINE|That's enough. We need to get this information out.": "A07_063",
-"ARCHIVE WARDEN|The first seal has weakened.": "A07_064",
-"PLAYER|How many seals?": "A07_065",
-"ARCHIVE WARDEN|Five.": "A07_066",
-"SERAPHINE|Where are they?": "A07_067",
-"ARCHIVE WARDEN|Scattered among the worlds. The keepers must remember.": "A07_068",
-"NOVA|Structural instability detected. We must leave.": "A07_069",
-"VOSS|You took your time.": "A07_070",
-"PLAYER|We found something.": "A07_071",
-"SERAPHINE|A buried civilization. A network between worlds. Five keepers. And a sixth figure tied to the seal.": "A07_072",
-"VOSS|Can you prove any of it?": "A07_073",
-"NOVA|I have recovered a partial archive record.": "A07_074",
-"PLAYER|And Earth?": "A07_075",
-"SERAPHINE|It wasn't just a place they invaded. It was part of something much older.": "A07_076",
-"NOVA|These coordinates correspond to five distinct energy readings.": "A07_077",
-"PLAYER|The five signatures.": "A07_078",
-"SERAPHINE|And the keepers.": "A07_079",
-"UNKNOWN FIGURE|The sanctuary has remembered.": "A07_083",
-"SECOND FIGURE|Then the sixth will remember too.": "A07_084",
-"UNKNOWN FIGURE|Not if the keepers reach them first.": "A07_085",
-"UNKNOWN FIGURE|Find the first keeper.": "A07_086",
-"WARD|Eleven settlements went dark overnight. Three of them asked for help. Eight of them didn't have time to.": "A08_001",
-"VOSS|And the broadcast told every frightened warlord on the planet that the world is up for grabs.": "A08_002",
-"PLAYER|Where's Rainer?": "A08_003",
-"WARD|In a holding cell. Genesis was his operation. Whatever came through those doors, he signed the invitation.": "A08_004",
-"SERAPHINE|He didn't know what he was signing.": "A08_005",
-"WARD|You're defending him?": "A08_006",
-"SERAPHINE|I'm defending the truth. Those aren't always the same thing.": "A08_007",
-"NOVA|Director, three convoys are approaching headquarters. None of them carry Frontier Defense identification.": "A08_008",
-"VOSS|Who's knocking?": "A08_009",
-"NOVA|Kael's Free Operators from the west. And an armored column flying the Ascendancy's colours from the Spire District.": "A08_010",
-"WARD|Of course. Everyone wants to see what came out of the hole.": "A08_011",
-"PLAYER|The data core.": "A08_012",
-"WARD|The data core. Get dressed for company.": "A08_013",
-"CRANE|So this is the survivor everyone keeps whispering about. You look smaller on the recordings.": "A08_014",
-"PLAYER|And you are?": "A08_015",
-"CRANE|Lysander Crane. Prefect of the Ascendancy. We study the Fractures while the rest of you shoot at them.": "A08_016",
-"KAEL|They study people too. Ask the families in the Eastern blocks who never got their relatives back.": "A08_017",
-"CRANE|Volunteers, every one. Humanity doesn't survive this by hiding behind walls, Kael.": "A08_018",
-"WARD|Enough. The core stays under Frontier Defense guard until we know what's on it.": "A08_019",
-"CRANE|You don't have the people to read it, Director. We do.": "A08_020",
-"SERAPHINE|Nobody reads it until I've stabilised the archive. Open it wrong and it erases itself.": "A08_021",
-"CRANE|Dr. Vale. I wondered where you'd landed.": "A08_022",
-"SERAPHINE|Somewhere you weren't.": "A08_023",
-"PLAYER|We found it. We decide what happens to it.": "A08_024",
-"CRANE|Brave. Let's see how long brave lasts when the next wave comes and you need our shields.": "A08_025",
-"NOVA|Operator, the vault sublevel just lost power.": "A08_026",
-"VOSS|That's not a coincidence.": "A08_027",
-"NOVA|Hostiles inside the perimeter. Their signatures are human, but their equipment is Fracture-grade.": "A08_028",
-"PLAYER|Ascendancy?": "A08_029",
-"NOVA|Insufficient evidence. The shields they carry match the samples Prefect Crane described.": "A08_030",
-"VOSS|All units to the vault! Nobody touches that core!": "A08_031",
-"PLAYER|Hold the door. I'll hold everything else.": "A08_032",
-"NOVA|The vault door was opened from inside.": "A08_033",
-"PLAYER|Someone let them in.": "A08_034",
-"VOSS|The core is gone. Tracking shows a vehicle heading for the Spire District.": "A08_035",
-"KAEL|Told you. You let the wolf into the meeting and act surprised when the sheep go missing.": "A08_036",
-"PLAYER|Then let's go get our sheep back.": "A08_037",
-"NOVA|The convoy is eight hundred metres ahead and accelerating.": "A08_038",
-"PLAYER|Then so are we.": "A08_039",
-"NOVA|I would like to remind you that most of these roads are cracked.": "A08_040",
-"PLAYER|Noted.": "A08_041",
-"NOVA|They have entered the Ascendancy tower. Its shield grid is active.": "A08_042",
-"SERAPHINE|Crane built that grid with stolen Genesis designs. I'd know them anywhere.": "A08_043",
-"PLAYER|Can you get me through it?": "A08_044",
-"SERAPHINE|I can get you through it once. Make it count.": "A08_045",
-"NOVA|Containment cells on every floor. Most are empty.": "A08_046",
-"PLAYER|Most?": "A08_047",
-"NOVA|Some contain people. They are alive. Their neural activity resembles yours.": "A08_048",
-"PLAYER|Crane's been making copies of me.": "A08_049",
-"NOVA|Not copies. Attempts.": "A08_050",
-"PLAYER|We're getting these people out when this is done.": "A08_051",
-"NOVA|I have flagged every cell. Crane is on the top floor with the core.": "A08_052",
-"CRANE|You came alone. That's either courage or arrogance.": "A08_053",
-"PLAYER|Give me the core.": "A08_054",
-"CRANE|Do you know what's on it? Five names. Five keys. And a sixth that the archive tried very hard to forget.": "A08_055",
-"PLAYER|Then you know it isn't yours.": "A08_056",
-"CRANE|Enough! Enough. It's yours.": "A08_059",
-"PLAYER|Who opened the vault for you?": "A08_060",
-"CRANE|Nobody opened it for me. I came for the core, yes. But someone was already inside when we arrived.": "A08_061",
-"NOVA|The vault logs were erased at 3:12 AM. Your team breached at 3:20.": "A08_062",
-"CRANE|You see? I'm a thief, Operator. Not the only one.": "A08_063",
-"VOSS|Rainer's cell is empty. The guard on duty doesn't remember his own shift.": "A08_064",
-"PLAYER|Doesn't remember?": "A08_065",
-"SERAPHINE|Memory erasure. Clean. Professional. Whoever took Rainer also opened the vault.": "A08_066",
-"WARD|The Free Operators are pulling out of the joint command. The Ascendancy is denying everything. Three days into the end of the world and the alliance is already ash.": "A08_067",
-"KAEL|There never was an alliance, Director. There was a broadcast and a lot of scared people standing in the same room.": "A08_068",
-"PLAYER|The five keepers.": "A08_071",
-"SERAPHINE|Then that's where we go. Before whoever erased that guard gets there first.": "A08_073",
-"CRANE|Take my advice, Operator. When you find the first keeper, don't ask them what they remember. Ask them what they were made to forget.": "A08_074",
-"NOVA|Translation complete for the first five entries.": "A09_001",
-"SERAPHINE|Read them.": "A09_002",
-"NOVA|Ilyra Sen, the Voice. Auren Thale, the Cartographer. The Echo Before Names. Vael Turog, the Severant.": "A09_003",
-"PLAYER|That's four.": "A09_004",
-"NOVA|The fifth entry is a title, not a name. The Veiled Sovereign.": "A09_005",
-"SERAPHINE|...": "A09_006",
-"PLAYER|Seraphine?": "A09_007",
-"SERAPHINE|It's nothing. The word. I've seen it carved somewhere before. I can't remember where.": "A09_008",
-"NOVA|Each name is paired with a seal and a place. Each keeper held one fifth of the lock.": "A09_009",
-"PLAYER|And the sixth?": "A09_010",
-"NOVA|The sixth entry has no name. Only a description. The Promise.": "A09_011",
-"SERAPHINE|\"You were the promise. You became the breach.\" That's what the voice said to you in the archive.": "A09_012",
-"PLAYER|I know what it said.": "A09_013",
-"NOVA|The coordinates are approximate. If I tune three city relays to the archive frequency I can triangulate the living signatures.": "A09_014",
-"PLAYER|Living? The keepers are alive?": "A09_015",
-"NOVA|Something at each coordinate is producing a heartbeat. Whether it is a person is a separate question.": "A09_016",
-"PLAYER|Of course it is.": "A09_017",
-"NOVA|Triangulation complete. Five signatures. Four are stable. One is moving.": "A09_018",
-"NOVA|Vael Turog's. It is not on this world in any way I can measure. It is moving toward us anyway.": "A09_020",
-"NOVA|An encrypted message on a military channel. It uses the authentication code from Project Genesis.": "A09_021",
-"PLAYER|Rainer.": "A09_022",
-"NOVA|It says: \"Old terminal. Come alone. Bring the machine.\"": "A09_023",
-"PLAYER|I think he means you.": "A09_024",
-"NOVA|I gathered.": "A09_025",
-"RAINER|You came. Good. I don't have long.": "A09_026",
-"PLAYER|Who broke you out?": "A09_027",
-"RAINER|Nobody broke me out. They walked me out. Through the front gate. Nobody stopped them because nobody could see them.": "A09_028",
-"PLAYER|Who?": "A09_029",
-"RAINER|They call themselves observers. They were inside Genesis from the start. The transmission we received, the one that told us how to build the doors. It came from them.": "A09_030",
-"PLAYER|Why let you go?": "A09_031",
-"RAINER|They didn't. I ran when they started asking me about you. They don't care about the five. Not really. They care about the sixth.": "A09_032",
-"RAINER|Take this. Genesis access key. Every lab we built has a door they don't know I kept.": "A09_033",
-"NOVA|Operator, multiple cloaked signatures. Closing.": "A09_034",
-"RAINER|They followed me. Of course they did. Go!": "A09_035",
-"NOVA|Their armour bends light. I can only see them when they fire.": "A09_036",
-"PLAYER|Then I'll make them fire.": "A09_037",
-"NOVA|One of them dropped this. A badge. A circle broken by a single line.": "A09_038",
-"PLAYER|Rainer?": "A09_039",
-"NOVA|Gone. His signal ends at the platform edge. There is no body.": "A09_040",
-"PLAYER|They took him again.": "A09_041",
-"NOVA|Or he left with them. I cannot tell which.": "A09_042",
-"NOVA|Fracture forming directly overhead. It is not hostile. It is... transmitting.": "A09_043",
-"VAEL TUROG|So the promise walks again.": "A09_044",
-"PLAYER|You're the one the Harbinger serves.": "A09_045",
-"VAEL TUROG|I am Vael Turog. I held the fourth seal when your world was young. I am what your choice made of me.": "A09_046",
-"PLAYER|I don't remember any choice.": "A09_047",
-"VAEL TUROG|No. You made sure of that. Ask your companion why her name is on my list.": "A09_048",
-"SERAPHINE|What is he talking about?": "A09_049",
-"VAEL TUROG|The Veiled Sovereign looks well, for someone who has died so many times.": "A09_050",
-"PLAYER|Leave her out of this.": "A09_051",
-"VAEL TUROG|Everything you love is a possibility that should never have survived. The Choir will correct that. Gently. As I once tried to.": "A09_052",
-"NOVA|The signal is closing.": "A09_053",
-"VAEL TUROG|Find the others, keeper-breaker. Wake them. It will make the ending simpler.": "A09_054",
-"VOSS|So. A man who isn't on this world wants us to wake up four people who aren't really people, so he can kill them all at once.": "A09_055",
-"PLAYER|That's the short version.": "A09_056",
-"VOSS|I hate the short version.": "A09_057",
-"SERAPHINE|If the keepers are waking anyway, we need to reach them before Turog or these observers do.": "A09_058",
-"WARD|Frontier Defense will hold Nexus. If this city falls while you're chasing ghosts, there'll be nothing to come back to.": "A09_060",
-"PLAYER|Seraphine. What did he mean? Your name on his list.": "A09_061",
-"SERAPHINE|I don't know. And that frightens me more than anything he said.": "A09_062",
-"PLAYER|Then let's open it.": "A09_065",
-"SERAPHINE|The dais is warm. It wasn't last time.": "A10_022",
-"NOVA|The seal is waiting for a biometric match. Yours.": "A10_023",
-"PLAYER|And if this goes wrong?": "A10_024",
-"NOVA|Then I will pull you out. I am fairly confident I can pull you out.": "A10_025",
-"PLAYER|Fairly.": "A10_026",
-"NOVA|Seventy-one percent.": "A10_027",
-"ILYRA SEN|They are coming through every gate at once. The Choir has stopped negotiating.": "A10_029",
-"AUREN THALE|I have mapped eleven breaches. By nightfall there will be forty.": "A10_030",
-"VAEL TUROG|Then we do what the Choir asks. We close the possibilities that are failing. We save what can be saved.": "A10_031",
-"ILYRA SEN|You mean we erase them.": "A10_032",
-"VAEL TUROG|I mean we stop them from suffering.": "A10_033",
-"VEILED SOVEREIGN|The lock was built to protect this world, Vael. Not to choose which of its futures deserve to exist.": "A10_034",
-"THE ECHO|...the world called Earth is listening... it does not know it is the lock...": "A10_035",
-"PLAYER|Then we don't tell it. We hold the gate.": "A10_036",
-"VAEL TUROG|You always say that. And every time, you are the one who decides when the gate opens.": "A10_037",
-"VEILED SOVEREIGN|Because the sixth is the promise. That was the agreement.": "A10_038",
-"VAEL TUROG|Agreements end.": "A10_039",
-"NOVA|Operator, this is a reconstruction. I cannot tell which parts are memory and which are the archive guessing.": "A10_040",
-"PLAYER|It feels real.": "A10_041",
-"NOVA|That is what worries me.": "A10_042",
-"ILYRA SEN|Keepers! To the walls!": "A10_043",
-"AUREN THALE|Every map I made says this is where we lose.": "A10_044",
-"PLAYER|Then draw a new one.": "A10_045",
-"ILYRA SEN|They're breaking. Hold!": "A10_046",
-"VAEL TUROG|No. They're making room. For me.": "A10_047",
-"VAEL TUROG|I am sorry. I truly am. Every world you save will end anyway, only slower and in more pain.": "A10_048",
-"PLAYER|That's not your choice to make.": "A10_049",
-"VAEL TUROG|It was never yours either. Raise your weapon, promise. Let us see if you remember how this ends.": "A10_050",
-"VAEL TUROG|Yes. This is how it ended. You beat me. And then you did the thing none of us could forgive.": "A10_051",
-"VEILED SOVEREIGN|Don't. If you open it now, the Covenant breaks. All of it.": "A10_052",
-"PLAYER|If I don't, the Choir walks through and there's nothing left to protect.": "A10_053",
-"ILYRA SEN|There must be another way.": "A10_054",
-"PLAYER|There isn't time for another way.": "A10_055",
-"AUREN THALE|The map is changing. I can't see past this moment. I can't see anything past you.": "A10_056",
-"VEILED SOVEREIGN|Then I won't stand here and watch you break it.": "A10_057",
-"ILYRA SEN|Sovereign! Where are you going?": "A10_058",
-"VEILED SOVEREIGN|To someone who can stop this from ever happening again.": "A10_059",
-"THE ECHO|...the lock turns... the sanctuary sleeps... the promise forgets...": "A10_060",
-"NOVA|Operator! The memory is collapsing! I am pulling you out!": "A10_061",
-"PLAYER|Wait! Who did she go to? Who?": "A10_062",
-"SERAPHINE|You stopped breathing for nine seconds.": "A10_063",
-"PLAYER|I opened it. The gate. I broke the Covenant.": "A10_064",
-"NOVA|You opened a gate. The archive does not record why the Covenant broke. It records two departures in the same moment.": "A10_065",
-"PLAYER|The Sovereign left. She said she was going to someone who could stop it happening again.": "A10_066",
-"SERAPHINE|Did you see her face?": "A10_067",
-"PLAYER|No. She wore a veil.": "A10_068",
-"SERAPHINE|Of course she did.": "A10_069",
-"THE ARCHITECT|You saw too much, too soon. That was never in the plan.": "A10_071",
-"THE ARCHITECT|Someone who has watched this world end more times than you have lived. Go to Eldergrove. Wake the Voice. And when you are ready to understand what you did, I will be waiting.": "A10_073",
-"NOVA|The presence is gone. Seraphine, your heart rate is extremely elevated.": "A10_075",
-"SERAPHINE|I know that voice. I don't know how. But I know it.": "A10_076",
+"ROOK|Western perimeter has confirmed visual contact.": "A06_001",
+"COLE|How far out?": "A06_002",
+"ROOK|Too close.": "A06_003",
+"MARA|Outer sensors are detecting multiple heavy signatures.": "A06_004",
+"NOVA|Warning. Hostile concentration exceeds Haven-01 defensive capacity.": "A06_005",
+"COLE|Can we hold the perimeter?": "A06_006",
+"NOVA|Estimated survival probability is declining.": "A06_007",
+"COLE|That's not an answer.": "A06_008",
+"NOVA|It is the most accurate answer available.": "A06_009",
+"COLE|We knew this was coming. We've got civilians underground, soldiers on the walls, and nowhere left to retreat.": "A06_010",
+"COLE|Today, this shelter does not fall.": "A06_011",
+"COLE|DEFENSIVE POSITIONS! NOW!": "A06_012",
+"MARA|Stay close. We don't know what they're bringing.": "A06_013",
+"ROOK|First wave approaching the western road!": "A06_014",
+"ROOK|Main road! They're pushing through!": "A06_015",
+"MARA|Elevated walkway! I've got movement!": "A06_016",
+"SOLDIER|Generator access is compromised!": "A06_017",
+"COLE|Hold your positions! Don't let them reach the inner gate!": "A06_018",
+"SOLDIER|What the hell is that?": "A06_019",
+"NOVA|Hostile signature exceeds previously recorded biological mass.": "A06_020",
+"COLE|Can we stop it?": "A06_021",
+"COLE|Then we'll find out.": "A06_023",
+"ROOK|That was the heavy unit?": "A06_024",
+"MARA|Looks like it.": "A06_025",
+"NOVA|Warning. Additional hostile signatures detected.": "A06_026",
+"ROOK|Those conduits! They're powering its armor!": "A06_027",
+"MARA|Hit them when they expose!": "A06_028",
+"COLE|Close that gate!": "A06_029",
+"ROOK|We can't! The system's offline!": "A06_030",
+"COLE|Then get it online!": "A06_031",
+"NOVA|Internal energy chamber exposed. Recommend concentrated fire.": "A06_032",
+"MARA|That's our opening!": "A06_033",
+"NOVA|Unknown entity detected.": "A06_034",
+"COLE|Another one?": "A06_035",
+"NOVA|Classification unavailable.": "A06_036",
+"NOVA|Unknown entity. Energy pattern—": "A06_037",
+"NOVA|That signature...": "A06_038",
+"MARA|What is it?": "A06_039",
+"THE HARBINGER|You.": "A06_040",
+"THE HARBINGER|Awake.": "A06_041",
+"ROOK|Did it just speak?": "A06_042",
+"COLE|Everyone fall back to the inner perimeter!": "A06_043",
+"ROOK|Power system is overloaded!": "A06_044",
+"MARA|We need to get the civilians deeper underground!": "A06_045",
+"COLE|Fall back! Everybody inside!": "A06_046",
+"TERMINAL|CRITICAL POWER FAILURE": "A06_047",
+"COLE|How long?": "A06_048",
+"ROOK|Without manual stabilization? Maybe two minutes.": "A06_049",
+"MARA|Then we evacuate the command section.": "A06_050",
+"COLE|We can't leave the inner gate open.": "A06_051",
+"MARA|We'll find another way.": "A06_052",
+"ROOK|Manual control is damaged.": "A06_053",
+"MARA|Then we need to repair it.": "A06_054",
+"COLE|Get the civilians through. I'll stabilize the system.": "A06_055",
+"PLAYER|You're coming with us.": "A06_056",
+"COLE|That's an order.": "A06_057",
+"PLAYER|Then give me a better one.": "A06_058",
+"COLE|You're starting to sound like an officer.": "A06_059",
+"MARA|Captain, we need to move!": "A06_060",
+"COLE|Get everyone inside.": "A06_061",
+"PLAYER|Captain, we're not leaving you.": "A06_062",
+"COLE|Listen to me.": "A06_063",
+"COLE|Those people down there? They're not soldiers. They're not fighters. They didn't choose this.": "A06_064",
+"COLE|They deserve a chance to see tomorrow.": "A06_065",
+"PLAYER|There's another way!": "A06_066",
+"COLE|Maybe.": "A06_067",
+"COLE|But not today.": "A06_068",
+"COLE|Voss! That's an order!": "A06_069",
+"COLE|Take care of them.": "A06_070",
+"COLE|And don't let this place become the reason you forget who you are.": "A06_071",
+"NOVA|Captain Cole's life-signature is no longer detectable.": "A06_072",
+"MARA|He got them through.": "A06_073",
+"MARA|He got everyone through.": "A06_074",
+"COLE|How many left?": "A06_075",
+"MARA|Last group is moving!": "A06_076",
+"COLE|Then get them out!": "A06_077",
+"NOVA|Anomalous energy signature detected beneath the shelter.": "A06_078",
+"ROOK|How far down?": "A06_079",
+"NOVA|Approximately four levels below the current command structure.": "A06_080",
+"MARA|There's nothing beneath us on the facility plans.": "A06_081",
+"NOVA|That statement is incorrect.": "A06_082",
+"NOVA|An unregistered structure exists below Haven-01.": "A06_083",
+"NOVA|Unknown architecture detected.": "A06_084",
+"MARA|Can you identify it?": "A06_085",
+"RESEARCHER|Containment report. Subject Six remains unresponsive to conventional communication.": "A06_087",
+"RESEARCHER|Neural activity has increased since the latest energy exposure.": "A06_088",
+"SECOND RESEARCHER|Do we know what it is?": "A06_089",
+"RESEARCHER|No.": "A06_090",
+"SECOND RESEARCHER|Then why are we keeping it here?": "A06_091",
+"RESEARCHER|Because it responded.": "A06_092",
+"TERMINAL|SUBJECT SIX": "A06_093",
+"TERMINAL|PROJECT STATUS: CLASSIFICATION WITHHELD": "A06_094",
+"TERMINAL|CONNECTION STATUS: UNKNOWN": "A06_095",
+"TERMINAL|ORIGIN: UNCONFIRMED": "A06_096",
+"NOVA|Accessing archive...": "A06_097",
+"MARA|That's the same signal.": "A06_098",
+"ROOK|Then this place was connected to the Fracture before it happened.": "A06_099",
+"NOVA|Archive contains information that conflicts with my current operational records.": "A06_100",
+"PLAYER|What does that mean?": "A06_101",
+"NOVA|I do not know.": "A06_102",
+"TERMINAL|SUBJECT SIX — GENESIS": "A06_103",
+"MARA|We held the shelter.": "A06_104",
+"MARA|But I don't think we understand what we're fighting.": "A06_105",
+"ROOK|Found this near the command station.": "A06_106",
+"ROOK|He'd want you to have it.": "A06_107",
+"NOVA|Additional archive data has been detected.": "A06_108",
+"NOVA|The signal appears to be connected to the Subject Six archive.": "A06_109",
+"MARA|Then that's where we're going.": "A06_110",
+"MARA|Couldn't sleep either?": "A07_001",
+"MARA|He used to tell us that surviving the mission wasn't the same as winning it.": "A07_002",
+"MARA|I hated that saying.": "A07_003",
+"PLAYER|He got everyone out.": "A07_004",
+"MARA|Yeah.": "A07_005",
+"MARA|And now he's gone.": "A07_006",
+"ROOK|Sorry to interrupt.": "A07_007",
+"ROOK|We've got something.": "A07_008",
+"ROOK|The signal from the lower facility is active again.": "A07_009",
+"NOVA|Additional energy activity detected beneath the eastern district.": "A07_010",
+"MARA|Connected to Subject Six?": "A07_011",
+"NOVA|Probability of connection: elevated.": "A07_012",
+"ROOK|Then we find out what they were hiding.": "A07_013",
+"MARA|Let's finish what Cole started.": "A07_014",
+"ROOK|Command says the shelter's stable for now.": "A07_015",
+"MARA|For now.": "A07_016",
+"ROOK|You're going to have to stop saying that.": "A07_017",
+"MARA|Give me a reason.": "A07_018",
+"ROOK|Fair enough.": "A07_019",
+"NOVA|Approaching the eastern district. Signal strength increasing.": "A07_020",
+"PLAYER|Can you identify its source?": "A07_021",
+"NOVA|Not yet. The signal is being transmitted through multiple subterranean relay points.": "A07_022",
+"MARA|Meaning?": "A07_023",
+"NOVA|Meaning the source is likely connected to a larger network.": "A07_024",
+"MARA|Contact!": "A07_025",
+"ROOK|They're coming out of the walls!": "A07_026",
+"NOVA|Structural composition differs from the upper facility.": "A07_027",
+"ROOK|How old is this place?": "A07_028",
+"NOVA|Unable to determine.": "A07_029",
+"MARA|That's becoming your favorite answer.": "A07_030",
+"TERMINAL|ACCESS RESTRICTED — GENESIS PROJECT": "A07_031",
+"NOVA|Archive integrity compromised.": "A07_032",
+"PLAYER|Can you recover it?": "A07_033",
+"NOVA|Partial recovery possible.": "A07_034",
+"RESEARCHER|Day 184. Subject Six continues to respond to energy exposure.": "A07_035",
+"SECOND RESEARCHER|Is it conscious?": "A07_036",
+"RESEARCHER|We believe so.": "A07_037",
+"SECOND RESEARCHER|Then why does it never communicate?": "A07_038",
+"RESEARCHER|Because we may not understand what communication looks like.": "A07_039",
+"MARA|Whatever they were keeping here isn't here anymore.": "A07_040",
+"ROOK|How long has it been gone?": "A07_041",
+"NOVA|Unable to determine. However, the damage indicates a release from within.": "A07_042",
+"RESEARCHER|Containment stability is deteriorating.": "A07_043",
+"UNKNOWN VOICE|You're still trying to contain it?": "A07_044",
+"RESEARCHER|We don't have another option.": "A07_045",
+"UNKNOWN VOICE|You never understood what you were dealing with.": "A07_046",
+"MARA|That's the same pattern.": "A07_048",
+"NOVA|Confirmed.": "A07_049",
+"ROOK|Why would your systems recognize it?": "A07_050",
+"NOVA|I do not have a complete explanation.": "A07_051",
+"TERMINAL|OBSERVATION STATUS: INTERRUPTED": "A07_052",
+"TERMINAL|SUBJECT RESPONSE: DETECTED": "A07_053",
+"ROOK|Tell me that was a generator.": "A07_054",
+"ROOK|Keep them busy!": "A07_056",
+"MARA|Working on it!": "A07_057",
+"ROOK|Work faster!": "A07_058",
+"UNKNOWN VOICE|Unauthorized access.": "A07_059",
+"NOVA|Defensive entity detected.": "A07_060",
+"ROOK|Another boss?": "A07_061",
+"NOVA|Classification: Research Guardian.": "A07_062",
+"MARA|Those conduits are feeding its shield!": "A07_063",
+"ROOK|Then let's cut them off!": "A07_064",
+"NOVA|Guardian attack pattern adapting.": "A07_065",
+"PLAYER|Can you predict it?": "A07_066",
+"NOVA|Partially.": "A07_067",
+"MARA|Partially is better than nothing!": "A07_068",
+"NOVA|Archive access restored.": "A07_069",
+"TERMINAL|STATUS: UNCONFIRMED": "A07_070",
+"TERMINAL|PROJECT DIRECTOR — LOCATION UNKNOWN": "A07_071",
+"TERMINAL|SUBJECT SIX — STATUS: REMOVED": "A07_072",
+"MARA|Removed?": "A07_073",
+"ROOK|That doesn't sound like a containment failure.": "A07_074",
+"RESEARCH DIRECTOR|If this recording is recovered, the facility is no longer secure.": "A07_075",
+"RESEARCH DIRECTOR|Genesis was never supposed to become active.": "A07_076",
+"UNKNOWN RESEARCHER|Then why did it respond?": "A07_077",
+"RESEARCH DIRECTOR|Because we made contact.": "A07_078",
+"UNKNOWN RESEARCHER|With what?": "A07_079",
+"RESEARCH DIRECTOR|Something that was already waiting.": "A07_080",
+"TERMINAL|PROJECT GENESIS — ACCESS KEY REQUIRED": "A07_081",
+"PLAYER|Can you bypass it?": "A07_083",
+"NOVA|Negative. The archive requires an authorization key.": "A07_084",
+"MARA|Then we find whoever had access.": "A07_085",
+"ROOK|Assuming they're still alive.": "A07_086",
+"NOVA|Unexpected connection detected.": "A07_087",
+"MARA|NOVA?": "A07_088",
+"NOVA|Connection attempt originating from the research network.": "A07_089",
+"UNKNOWN VOICE|Recognition confirmed.": "A07_090",
+"UNKNOWN VOICE|You're not supposed to be here.": "A07_091",
+"UNKNOWN VOICE|That question should be directed toward the one traveling with you.": "A07_093",
+"NOVA|Connection severed.": "A07_094",
+"ROOK|Did it just talk to you?": "A07_095",
+"MARA|What did it want?": "A07_097",
+"TERMINAL|GENESIS PROJECT — SECONDARY ARCHIVE": "A07_099",
+"NOVA|Warning. Hostile entity approaching.": "A07_100",
+"ROOK|Everyone still alive?": "A07_101",
+"MARA|Unfortunately for you.": "A07_102",
+"ROOK|Good. Thought I'd have to start liking you.": "A07_103",
+"NOVA|Recovered archive data secured.": "A07_104",
+"PLAYER|What did we find?": "A07_105",
+"NOVA|Information concerning Project Genesis.": "A07_106",
+"PLAYER|And?": "A07_107",
+"NOVA|Insufficient information to establish its complete purpose.": "A07_108",
+"MARA|We went looking for answers.": "A07_109",
+"ROOK|And found more questions.": "A07_110",
+"MARA|At least we know this wasn't random.": "A07_111",
+"NOVA|Additional information recovered.": "A07_112",
+"TERMINAL|GENESIS — EASTERN DISTRICT": "A07_113",
+"TERMINAL|ASCENDANCY — UNKNOWN LOCATION": "A07_114",
+"TERMINAL|RELAY NETWORK — LOCATION UNCONFIRMED": "A07_115",
+"PLAYER|How many facilities are there?": "A07_116",
+"TERMINAL|SECONDARY RELAY ACTIVATED": "A07_118",
+"UNKNOWN VOICE|Genesis has been disturbed.": "A07_119",
+"UNKNOWN VOICE|Then the others will know.": "A07_120",
+"UNKNOWN TRANSMISSION|To whoever is monitoring this frequency: stop approaching the eastern relay.": "A08_001",
+"ROOK|That's new.": "A08_002",
+"MARA|Can you trace it?": "A08_003",
+"NOVA|Signal originates from the eastern district. Source appears to be a mobile military transmitter.": "A08_004",
+"UNKNOWN TRANSMISSION|We know what you're looking for. You do not understand what you're about to activate.": "A08_005",
+"UNKNOWN TRANSMISSION|Someone who has already lost enough people to this.": "A08_007",
+"MARA|We need answers. They may have some.": "A08_008",
+"ROOK|Or they may be setting a trap.": "A08_009",
+"NOVA|Both possibilities remain viable.": "A08_010",
+"ROOK|They've built a perimeter.": "A08_011",
+"MARA|People don't build one that size unless they're expecting trouble.": "A08_012",
+"KADE|You brought the signal with you.": "A08_013",
+"MARA|We brought questions.": "A08_014",
+"KADE|Questions get people killed down here.": "A08_015",
+"PLAYER|Then tell us what you know.": "A08_016",
+"KADE|We found this place before your people did. Our scouts entered it. Three never came back.": "A08_017",
+"ROOK|What happened to them?": "A08_018",
+"KADE|Something inside woke up.": "A08_019",
+"KADE|We've kept the entrance sealed ever since.": "A08_020",
+"NOVA|That symbol is associated with the Ascendancy network.": "A08_021",
+"KADE|Your machine knows the name.": "A08_022",
+"KADE|Then perhaps we have a reason to cooperate.": "A08_024",
+"MISSING SOLDIER|Don't go farther in.": "A08_025",
+"MARA|What happened?": "A08_026",
+"MISSING SOLDIER|The machines started moving. Then the walls lit up. Something knew we were there.": "A08_027",
+"ROOK|Contact!": "A08_028",
+"NOVA|Ascendancy network detected.": "A08_029",
+"ROOK|That's convenient.": "A08_030",
+"MARA|Or dangerous.": "A08_031",
+"TERMINAL|ASCENDANCY NETWORK — RELAY STATUS: DORMANT": "A08_032",
+"NOVA|Relay activation sequence available.": "A08_033",
+"KADE|Don't touch anything.": "A08_034",
+"TERMINAL|UNAUTHORIZED ACCESS DETECTED.": "A08_035",
+"NOVA|Energy anchors sustain its defensive field.": "A08_036",
+"MARA|Then we take them out!": "A08_037",
+"KADE|Your machine opened this place!": "A08_038",
+"PLAYER|And we're trying to stop it from tearing itself apart!": "A08_039",
+"NOVA|Core instability detected. Concentrate fire.": "A08_040",
+"KADE|How many of these things are connected?": "A08_041",
+"NOVA|Unknown. The relay network extends beyond this district.": "A08_042",
+"TERMINAL|ASCENDANCY — OUTER NETWORK CONNECTION AVAILABLE": "A08_043",
+"KADE|Your people want to use this network.": "A08_044",
+"MARA|We want to understand it.": "A08_045",
+"KADE|That's what everyone says before they decide other lives are expendable.": "A08_046",
+"KADE|I'll give you access to the relay. But I won't promise that we'll follow you.": "A08_047",
+"PLAYER|We aren't asking you to.": "A08_048",
+"TERMINAL|AETHERION": "A08_049",
+"TERMINAL|FIRST KEEPER — SIGNAL DETECTED": "A08_050",
+"NOVA|Connection established.": "A08_051",
+"UNKNOWN VOICE|You have reached the outer threshold.": "A08_052",
+"UNKNOWN VOICE|The question is not who I am.": "A08_054",
+"UNKNOWN VOICE|The question is whether you are ready to know who has been watching.": "A08_055",
+"KADE|Whatever is waiting in Aetherion, don't assume it wants to help you.": "A08_056",
+"ROOK|That place doesn't look like anything in the city.": "A09_001",
+"MARA|It doesn't look like anything I've seen.": "A09_002",
+"NOVA|Regional architecture predates known Nexus City construction records.": "A09_003",
+"PLAYER|How old?": "A09_004",
+"MARA|Something knows we're here.": "A09_006",
+"THE FIRST KEEPER|You have crossed the threshold.": "A09_007",
+"MARA|Who are you?": "A09_008",
+"THE FIRST KEEPER|The one who remains.": "A09_009",
+"ROOK|That's not much of an introduction.": "A09_010",
+"THE FIRST KEEPER|And you carry a voice that should not have returned.": "A09_011",
+"NOVA|Identity recognition unavailable.": "A09_012",
+"PLAYER|You know NOVA?": "A09_013",
+"THE FIRST KEEPER|I know the pattern.": "A09_014",
+"THE FIRST KEEPER|You have awakened something that was meant to remain silent.": "A09_015",
+"THE FIRST KEEPER|There were Five.": "A09_016",
+"MARA|Five what?": "A09_017",
+"THE FIRST KEEPER|Keepers of the balance. Guardians of the boundaries. Witnesses to the beginning.": "A09_018",
+"THE FIRST KEEPER|They were not kings. They were not gods. They were entrusted with a responsibility.": "A09_019",
+"PLAYER|What responsibility?": "A09_020",
+"THE FIRST KEEPER|To keep the boundaries between worlds from collapsing.": "A09_021",
+"THE FIRST KEEPER|One boundary is failing.": "A09_022",
+"ROOK|Is that what caused the Fracture?": "A09_023",
+"THE FIRST KEEPER|The Fracture is not the whole cause. It is the consequence of a much greater failure.": "A09_024",
+"MARA|Who broke it?": "A09_025",
+"THE FIRST KEEPER|That answer is not yet yours to carry.": "A09_026",
+"NOVA|These systems respond to your energy signature.": "A09_027",
+"THE FIRST KEEPER|Beyond this chamber lies the boundary.": "A09_030",
+"PLAYER|Then let us through.": "A09_031",
+"THE FIRST KEEPER|Not until you understand what protects it.": "A09_032",
+"NOVA|Those structures maintain the Guardian's outer configuration.": "A09_033",
+"MARA|Then bring them down!": "A09_034",
+"THE FIRST KEEPER|You have passed the guardian.": "A09_035",
+"PLAYER|Now tell us how to repair the seal.": "A09_036",
+"THE FIRST KEEPER|Repair is not the same as restoration.": "A09_037",
+"MARA|Explain.": "A09_038",
+"THE FIRST KEEPER|The boundary has been weakened from beyond its limits. Something has been pressing against it.": "A09_039",
+"ROOK|Harbinger?": "A09_040",
+"THE FIRST KEEPER|That name belongs to the approaching war.": "A09_041",
+"PLAYER|What do we need?": "A09_042",
+"THE FIRST KEEPER|The First Seal must be secured. Its anchor must be restored. But the route is no longer safe.": "A09_043",
+"THE FIRST KEEPER|An enemy force is approaching the seal. You must reach it before they do.": "A09_044",
+"THE HARBINGER|You have reached the boundary.": "A09_045",
+"THE HARBINGER|You were warned not to awaken it.": "A09_046",
+"PLAYER|What happens if the seal breaks?": "A09_047",
+"THE HARBINGER|Then you will understand why the Five failed.": "A09_048",
+"KADE|I've seen the formation. You weren't exaggerating.": "A10_001",
+"ROOK|We rarely exaggerate.": "A10_002",
+"MARA|That's not true.": "A10_003",
+"KADE|My people will hold the eastern approach. Your team takes the central route.": "A10_004",
+"PLAYER|And if the enemy reaches the seal?": "A10_005",
+"KADE|Then none of us leave this valley.": "A10_006",
+"THE FIRST KEEPER|The boundary must be secured.": "A10_007",
+"MARA|We're aware.": "A10_008",
+"THE FIRST KEEPER|Then understand this: the enemy will not surrender the path.": "A10_009",
+"THE FIRST KEEPER|Your actions here will be remembered.": "A10_010",
+"NOVA|Hostile formation advancing. Estimated engagement imminent.": "A10_011",
+"NOVA|Fracture energy concentration declining.": "A10_012",
+"MARA|Are we winning?": "A10_013",
+"NOVA|Current battlefield conditions have improved.": "A10_014",
+"ROOK|I'll take that as a yes.": "A10_015",
+"THE HARBINGER|You continue to mistake survival for victory.": "A10_016",
+"PLAYER|Then tell me what victory looks like.": "A10_017",
+"THE HARBINGER|You will not live long enough to recognize it.": "A10_018",
+"THE FIRST KEEPER|Enough.": "A10_019",
+"THE HARBINGER|You still believe this can be preserved?": "A10_020",
+"THE FIRST KEEPER|It must be.": "A10_021",
+"THE HARBINGER|Then let them witness what preservation costs.": "A10_022",
+"NOVA|Harbinger signature no longer present.": "A10_023",
+"MARA|Did we kill it?": "A10_024",
+"NOVA|Unable to confirm.": "A10_025",
+"ROOK|Of course.": "A10_026",
+"THE FIRST KEEPER|The enemy has been driven from the outer boundary.": "A10_027",
+"PLAYER|Then secure it.": "A10_028",
+"THE FIRST KEEPER|The seal must be anchored.": "A10_029",
+"THE HARBINGER|That response...": "A10_030",
+"NOVA|Unknown energy interaction detected.": "A10_031",
+"THE HARBINGER|You are not what you were meant to be.": "A10_032",
+"MARA|The whole arena is changing!": "A10_033",
+"ROOK|Then keep moving!": "A10_034",
+"THE HARBINGER|Found you.": "A10_035",
+"NOVA|Unauthorized connection attempt.": "A10_036",
+"THE HARBINGER|You should have remained silent.": "A10_037",
+"NOVA|Signal match—": "A10_038",
+"KADE|My people are still standing.": "A10_039",
+"PLAYER|So are we.": "A10_040",
+"KADE|Then perhaps we can work together again.": "A10_041",
+"MARA|Cole would have wanted to see this.": "A10_042",
+"ROOK|He would've complained about the damage.": "A10_043",
+"MARA|He would've complained about everything.": "A10_044",
+"THE FIRST KEEPER|The First Seal has been secured.": "A10_045",
+"PLAYER|What happens now?": "A10_046",
+"THE FIRST KEEPER|Now the others will know.": "A10_047",
+"MARA|The Five?": "A10_048",
+"THE FIRST KEEPER|Yes.": "A10_049",
+"THE FIRST KEEPER|Your victory has not ended the conflict. It has announced your presence.": "A10_050",
+"NOVA|Multiple network responses detected.": "A10_051",
+"PLAYER|From the Five?": "A10_052",
+"NOVA|Source identification incomplete.": "A10_053",
+"UNKNOWN VOICE|The first boundary has been restored.": "A10_054",
+"UNKNOWN VOICE|Then the war has begun.": "A10_055",
+"TERMINAL|THE FRACTURE DESCENT — CHAPTER 1 COMPLETE": "A10_056",
 "NOVA|Eldergrove. Population before the Fracture: four thousand. Current estimate: unknown.": "A11_001",
 "PLAYER|It's quiet.": "A11_002",
 "NOVA|Too quiet. There are no birds.": "A11_003",
 "NYX|There are birds. They're just smarter than you. They stopped singing when the strangers came.": "A11_004",
+"PLAYER|And you are?": "A11_005",
 "NYX|Nyx. Kael said you'd be coming and that you'd need someone who can see in a forest. He also said you talk to your machine.": "A11_006",
 "NOVA|I am not a machine. I am a tactical intelligence.": "A11_007",
 "NYX|It talks back. Great.": "A11_008",
@@ -53708,6 +54184,7 @@
 "COLLECTOR|...retrieval team two, the asset is moving to the falls... the sixth is with them...": "A11_026",
 "PLAYER|They know where she is.": "A11_027",
 "NYX|Then we'd better get there before they do.": "A11_028",
+"NOVA|There is a resonance coming from the falls. It matches the First Seal we held at Aetherion.": "A11_029",
 "PLAYER|The first keeper.": "A11_030",
 "NOVA|Or something wearing her signature.": "A11_031",
 "ILYRA SEN|You walk loudly for someone being hunted.": "A11_032",
@@ -53732,6 +54209,7 @@
 "ILYRA SEN|No. But you'll come back. Your kind always comes back.": "A11_052",
 "NYX|\"Your kind.\" What does that mean?": "A11_053",
 "ILYRA SEN|I don't know. I only know it's true.": "A11_054",
+"NOVA|There are standing stones above the shrine. They carry the First Seal's glyphs. If her voice still reaches the seal, it reaches it through them.": "A11_055",
 "ILYRA SEN|The stones hum when I pass them. I always thought it was the wind.": "A11_056",
 "PLAYER|Show us in the morning.": "A11_057",
 "NYX|Collector tracks everywhere. They came back in the night.": "A12_001",
@@ -53767,6 +54245,7 @@
 "ILYRA SEN|I'm ready. Stand with me.": "A12_032",
 "NOVA|The stones are synchronising. The first seal is responding.": "A12_033",
 "ILYRA SEN|I am Ilyra Sen. Voice of the Concord. Keeper of the first seal. I was asked to sing the world asleep. I'm going to sing it awake instead.": "A12_034",
+"NOVA|The First Seal is answering her. We only held it at Aetherion; now it is awake. I am reading the lock on the far side of the planet shifting by a fraction of a degree.": "A12_035",
 "ILYRA SEN|Listen to me. The sixth was our promise. You were meant to open the lock when this world was ready to meet what lies beyond it.": "A12_036",
 "PLAYER|And I opened it early.": "A12_037",
 "ILYRA SEN|You opened it to save us. I've been angry with you for longer than this world has had a name. I don't think I am anymore.": "A12_038",
@@ -53817,6 +54296,7 @@
 "THE ARCHITECT|I let a great many things fall. Cities. Continents. Whole worlds, once or twice. I am trying to keep the one thing that matters from falling with them.": "A13_039",
 "PLAYER|And what's that?": "A13_040",
 "THE ARCHITECT|Continuity. A world that goes on. Yours has broken eleven times. I have rebuilt it eleven times.": "A13_041",
+"SERAPHINE|...": "A13_042",
 "THE ARCHITECT|Hello, Seraphine. You look well.": "A13_043",
 "SERAPHINE|Turn it off.": "A13_044",
 "THE ARCHITECT|My predictions end before your story does, sixth. Nothing else in creation does that. You should find that frightening. I certainly do.": "A13_045",
@@ -54103,6 +54583,7 @@
 "NYX|You keep complaining about where things are.": "A23_003",
 "GOLIATH|Things should be on the ground.": "A23_004",
 "SERAPHINE|It's where he keeps the Continuity Engine. It predicts the endings. If we break it, he's blind.": "A23_005",
+"PLAYER|For how long?": "A23_006",
 "SERAPHINE|Long enough. Maybe.": "A23_007",
 "NOVA|Observers and Executors together. They were expecting us.": "A23_008",
 "SERAPHINE|They always expect us. The trick is to be what they didn't expect.": "A23_009",
@@ -54111,6 +54592,7 @@
 "NOVA|It says you are about to ask me that.": "A23_012",
 "NOVA|I have its predictions. Every line ends at the same place. At you. After you, the Engine draws nothing.": "A23_013",
 "RAINER|Took you long enough.": "A23_014",
+"PLAYER|Rainer.": "A23_015",
 "RAINER|They brought me here after the terminal. Asked me about you every day. I told them you were an idiot. They wrote it down.": "A23_016",
 "NOVA|He is injured. Badly.": "A23_017",
 "RAINER|I know. Listen. The Engine. It feeds the Architect his predictions. It runs on a core from the old world. Astryan. Break the core and you break more than a machine.": "A23_018",
@@ -54394,6 +54876,7 @@
 "SERAPHINE|I know. I know. And I'm sorry. I've spent eleven worlds not knowing.": "A35_011",
 "NOVA|Her neural activity is... I have never seen a human brain do this. I'm not sure it is a human brain.": "A35_013",
 "SERAPHINE|Oh. Oh, no.": "A35_014",
+"PLAYER|Seraphine?": "A35_015",
 "SERAPHINE|I remember the gate. I remember your hand on it. I remember what I said to you.": "A35_016",
 "PLAYER|What did you say?": "A35_017",
 "SERAPHINE|I said, \"If you open it, I will spend every world after this one making sure you never remember why.\" And I have. Every single one.": "A35_018",
@@ -55546,7 +56029,6 @@
 "SERIK VALE (RECORDING)|If the Anchor wakes again, don't let the system make the choice for you.": "U04_036",
 "PLAYER|NOVA, save everything.": "U04_037",
 "NOVA|Already done. I also copied the missing authorization signature.": "U04_038",
-"PLAYER|And?": "U04_039",
 "NOVA|It's unlike any military command structure in my database. I can't identify it yet.": "U04_040",
 "UNKNOWN WOMAN (TRANSMISSION)|If anyone can hear me... please. I remember my name. I remember my son. I just can't remember where I left him.": "U05_001",
 "NOVA|The signal is coming from a structure two kilometers ahead. I detect several human-shaped energy signatures, but their readings overlap.": "U05_002",

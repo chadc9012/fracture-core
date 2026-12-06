@@ -1,4 +1,7 @@
 extends Control
+const Claims := preload("res://scripts/mission/unique_claims.gd")
+const CStore := preload("res://scripts/character/character_store.gd")
+
 ## The ENCOUNTER JOURNAL (☰ MENU): the hidden unique encounters as the web's journal shows them (encounter-journal.ts
 ## `journalFor`) — only the ones you hold a clue for, "Unknown encounter" with ??? for the clues not yet found and NOVA's
 ## hint until two clues discover it; then its name, where, what it takes to make it show itself, and FOLLOW THE LEAD
@@ -58,6 +61,25 @@ func _ready() -> void:
 	scroll.add_child(_list)
 	for l in news:
 		_note(String(l), Color(0.6, 1.0, 0.7))
+	_fill(p)
+	_board_refresh()
+
+## the claim board read fresh (unique_claims.gd): when someone has claimed something since, the list redraws
+func _board_refresh() -> void:
+	var scratch := Gear.profile_load()
+	var before := str(Claims.board(scratch))
+	var b: Dictionary = await Claims.fetch(self, scratch)
+	if b.is_empty() and before == "{}" or not is_inside_tree():
+		return
+	var p := Gear.profile_load()
+	p["unique_claims"] = scratch.get("unique_claims", {})
+	Gear.profile_save(p)
+	if str(Claims.board(p)) != before:
+		for c in _list.get_children():
+			c.queue_free()
+		_fill(p)
+
+func _fill(p: Dictionary) -> void:
 	var hidden := 0
 	for e in Encounters.all():
 		var eid := String(e.id)
@@ -119,11 +141,22 @@ func _entry(p: Dictionary, e: Dictionary, known: Array, found: bool, done: bool)
 		if h != "":
 			_line(v, h, Color(0.7, 0.6, 1.0))
 		return
+	# one claim for the whole game (owner, Dec 6): once claimed, the lair is empty for everyone else
+	var eid := String(e.id)
+	if Claims.is_claimed(p, eid):
+		var mine := Claims.is_mine(p, eid, String(CStore.load_look().get("name", "")))
+		_line(v, ("CLAIMED BY YOU · " + Claims.title_for(String(e.get("boss_name", e.name)))) if mine else Claims.empty_lair_text(p, eid, String(e.get("boss_name", e.name))), Color(1.0, 0.8, 0.4) if mine else Color(0.75, 0.6, 0.6))
+		return
+	if p.get("unique_claim_pending") is Dictionary and String(p.unique_claim_pending.get("uniqueId", "")) == eid:
+		_line(v, "CLAIM WAITING · your kill is sent when you are back online. The first kill the world records wins.", Color(0.95, 0.8, 0.5))
+		return
 	_line(v, "How it shows itself: " + String(e.trigger), Color(0.95, 0.75, 0.5))
+	if Claims.claimable(eid):
+		_line(v, "ONE CLAIM · the first player or party to defeat it claims it forever, with a title nobody else can earn. Then it is gone for everyone.", Color(1.0, 0.6, 0.35))
 	_line(v, "Reward: %s%s · %s" % ["%d Nex · " % int(e.nex) if int(e.nex) > 0 else "", "%d XP" % int(e.xp), String(e.drop_name)], Color(0.7, 0.9, 0.7))
 	var b := Button.new()
 	var started := FileAccess.file_exists("user://unique_%s.json" % String(e.mission))
-	b.text = "FIGHT AGAIN" if done else ("CONTINUE THE LEAD" if started else "FOLLOW THE LEAD")
+	b.text = "FIGHT AGAIN" if done and not Claims.claimable(String(e.id)) else ("CONTINUE THE LEAD" if started else "FOLLOW THE LEAD")
 	b.custom_minimum_size = Vector2(240, 46)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	var mid := String(e.mission)

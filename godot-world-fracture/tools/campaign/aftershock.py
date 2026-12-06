@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Chapter 1 — The Aftershock: the owner's screenplays for Missions 2–7 (Nov 22: "No Way Back", "The Missing Signal",
+"""Chapter 1 — The Aftershock: the owner's screenplays for Missions 2–5 (Missions 6 and 7 moved to story/ch1.py with the owner's Dec 6 scripts) (Nov 22: "No Way Back", "The Missing Signal",
 "First Contact", "The Gathering Storm", "The First Siege", "Beneath the Ashes") as playable chapters.
 
 A story line of its own, separate from the original campaign (campaign_full.json, missions 02–25), the missions rolling
@@ -458,219 +458,6 @@ MISSIONS = [
          + L("UNKNOWN FIGURE", "They must remember who they were."),
          "close": []},
     ]},
-    # =========================================================================================== MISSION 6
-    {"id": "06", "title": "The First Siege", "region": "Nexus City", "world": "nexus",
-     "beat": "Large-scale warfare / rescue / multi-stage boss encounters", "chapters": [
-        {"id": "06A", "title": "The Calm Before War", "location": "EXT. HAVEN-01 — SUNSET",
-         "kind": "talk", "who": "COLE", "start": "nexus-harbor", "label": "Find Captain Cole",
-         "open": L(N, "Current population estimate: 18,420 civilians.")
-         + L(O, "How many soldiers?")
-         + L(N, "Approximately 2,300 military personnel and 640 independent Operators.")
-         + L(O, "That's a lot of people depending on us.")
-         + L(N, "Correct.")
-         + L(O, "You always know how to make someone feel better."),
-         "close": L(COLE, "There you are. Command wants you at the northern observation tower.")
-         + L(O, "What's happening?")
-         + L(COLE, "That's what we're trying to figure out.")},
-        {"id": "06B", "title": "Something Is Coming", "location": "EXT. NORTHERN OBSERVATION TOWER",
-         "kind": "cutscene",
-         "open": L(VOSS, "We've been tracking this for forty minutes.")
-         + L(O, "What is it?")
-         + L(SERA, "A Fracture. Not like the others.")
-         + L(N, "Energy output exceeds all previously recorded events.")
-         + L(WARD, "Can we close it?")
-         + L(SERA, "I don't know.")
-         + L(VOSS, "Everyone to battle stations!")
-         + L(WARD, "Evacuate the outer settlement!")
-         + L(VOSS, "We're not abandoning these people!", "We're holding this position."),
-         "close": []},
-        {"id": "06C", "title": "Operation Last Stand", "location": "HAVEN-01 — THE PERIMETER",
-         "kind": "survive", "amount": 60, "label": "Defend the settlement",
-         "open": [], "close": []},
-        {"id": "06D", "title": "The Northern Wall", "location": "HAVEN-01 — THE NORTHERN WALL",
-         "kind": "boss", "boss": "siege-beast", "boss_name": "Fracture Siege Beast", "label": "Stop the Siege Beast",
-         "open": L("SOLDIER", "THAT THING IS GOING TO BREAK THROUGH!")
-         + L(VOSS, "Operator, we need that creature stopped!")
-         + L(O, "Working on it!")
-         + L(N, "Its outer armor is extremely resistant to conventional weapons.")
-         + L(O, "Weak point?")
-         + L(N, "Three energy nodes along its spinal structure."),
-         "close": L(COLE, "You actually killed it.")
-         + L(O, "I wouldn't recommend trying that yourself.")
-         + L(COLE, "Trust me. I wasn't planning on it.")},
-        {"id": "06E", "title": "The Sacrifice", "location": "EXT. EASTERN EVACUATION CORRIDOR",
-         "kind": "survive", "amount": 45, "label": "Get the civilians to the transport",
-         "open": L(COLE, "Get these people moving!")
-         + L(O, "Where's the evacuation transport?")
-         + L(COLE, "Three minutes out!")
-         + L(N, "Incoming hostile force approaching from the east.")
-         + L(COLE, "How many?")
-         + L(N, "Approximately 180 signatures.")
-         + L(COLE, "Get them out.")
-         + L(O, "We're leaving together.")
-         + L(COLE, "That's an order.")
-         + L(O, "I'm not in your military.")
-         + L(COLE, "Then consider it a request.")
-         + L(O, "Cole! Don't!")
-         + L(COLE, "Tell them we held the line."),
-         "close": L(N, "Captain Cole's biometric signal has been lost.")
-         + L(SERA, "I'm sorry.")
-         + L(O, "Keep the evacuation moving.")},
-        {"id": "06F", "title": "The Harbinger", "location": "EXT. CENTRAL BATTLEFIELD",
-         "kind": "boss", "boss": "harbinger", "boss_name": "The Harbinger", "label": "Face the Harbinger",
-         "open": L(N, "Operator, I am detecting an extremely powerful entity.")
-         + L(O, "Another commander?")
-         + L(N, "Negative. This signature is substantially greater.")
-         + L("THE HARBINGER", "You have built a fortress upon stolen ground.")
-         + L(O, "Who are you?")
-         + L("THE HARBINGER", "The one who comes to reclaim what was taken.")
-         + L(O, "You're going to have to be more specific.")
-         + L("THE HARBINGER", "You will remember."),
-         "close": L("THE HARBINGER", "You still carry the mark.")
-         + L(O, "What mark?")
-         + L("THE HARBINGER", "The mark of the first betrayal.")
-         + L(N, "Operator! Your neural activity is destabilizing!")
-         + L("THE HARBINGER", "Not yet. The five must awaken before the sixth remembers.")},
-        {"id": "06G", "title": "After the Battle", "location": "INT. HAVEN-01 COMMAND CENTRE",
-         "kind": "cutscene",
-         "open": L(VOSS, "We held the settlement.")
-         + L(O, "Barely.")
-         + L(VOSS, "Barely is better than nothing.", "Cole believed we could win this.")
-         + L(O, "He saved hundreds of people.")
-         + L(VOSS, "He shouldn't have had to.")
-         + L(SERA, "This isn't an enemy insignia. It's an identification mark.")
-         + L(N, "The sixth signature matches the Operator.")
-         + L(O, "What does that mean?")
-         + L(N, "I don't know.")
-         # story bible (Dec 6): the Harbinger leaves Haven-01 alive (its return in The First War has a reason), and NOVA
-         # knows its signature without the memory behind it
-         + L(VOSS, "And the one in the crown?")
-         + L(O, "Gone. It wasn't running. It said 'not yet'.")
-         + L(VOSS, "Then it's coming back.")
-         + L(O, "NOVA. That thing. You knew it.")
-         + L(N, "I have seen its signature before.")
-         + L(O, "Where?")
-         + L(N, "I can't access the memory.")
-         + L(O, "You're telling me you know something and can't remember it?")
-         + L(N, "I'm telling you that whatever I was before this... it knew."),
-         "close": []},
-        {"id": "06H", "title": "The World Changes", "location": "GLOBAL EMERGENCY BROADCAST",
-         "kind": "cutscene",
-         "open": L("GLOBAL BROADCAST", "Attention. All surviving settlements. This is an international emergency transmission. Multiple Fracture incursions have been confirmed across the planet. All remaining military organizations are ordered to establish defensive positions.")
-         + L("UNKNOWN RULER", "Did you find the sixth?")
-         + L("THE HARBINGER", "Yes.")
-         + L("UNKNOWN RULER", "And the five?")
-         + L("THE HARBINGER", "Still scattered.")
-         + L("UNKNOWN RULER", "Then the First War will continue. Prepare the Covenant.", "The old world is ending."),
-         "close": []},
-    ]},
-    # =========================================================================================== MISSION 7
-    {"id": "07", "title": "Beneath the Ashes", "region": "Nexus City", "world": "nexus",
-     "beat": "Archaeological investigation / exploration / combat / lore revelation", "chapters": [
-        {"id": "07A", "title": "The Crater", "location": "EXT. NEXUS CITY — OLD QUARTER — DAWN",
-         "kind": "talk", "who": "VOSS", "start": "nexus-central-plaza", "label": "Meet Voss at the crater",
-         "open": [],
-         "close": L(VOSS, "We found this under three city blocks. The siege cracked the ground open.")
-         + L(O, "How far down?")
-         + L(VOSS, "Our scanners can't find the bottom.")
-         + L(SERA, "That's not possible. The structure is absorbing the scan.")
-         + L(N, "The material composition does not match any terrestrial alloy or known geological sample.")
-         + L(O, "So we're going underground.")
-         + L(VOSS, "You're going underground. I'm keeping the surface secure.")
-         + L(SERA, "I'm coming with you.")
-         + L(VOSS, "Doctor, this isn't a research excursion.")
-         + L(SERA, "It's the first evidence that might explain why the enemy calls Earth stolen ground.")
-         + L(O, "She's coming.")
-         + L(VOSS, "If your signal drops, I send a team. Don't make me regret it.")},
-        {"id": "07B", "title": "The Descent", "location": "INT. SUBTERRANEAN ACCESS SHAFT",
-         "kind": "trace", "label": "Keep NOVA's relay online on the way down",
-         "open": L(O, "This thing is still powered.")
-         + L(N, "Correct. Its energy output is stable and predates the current Fracture event.")
-         + L(SERA, "Look at these markings.")
-         + L(O, "Can you read them?")
-         + L(SERA, "No. But they repeat in groups of five.")
-         + L(N, "I recorded that.")
-         + L(SERA, "Don't display it again.")
-         + L(O, "Why?")
-         + L(SERA, "Because it matches the symbol from the Harbinger."),
-         "close": []},
-        {"id": "07C", "title": "The Ashen Archive", "location": "INT. ANCIENT HALL",
-         "kind": "kills", "amount": 6, "label": "Destroy the Archive Sentinels",
-         "open": L(SERA, "This place is older than anything we've ever excavated.")
-         + L(O, "How old?")
-         + L(SERA, "I can't even begin to estimate.")
-         + L(N, "The structure's geometry is consistent with the energy architecture recorded at Research Complex 09.")
-         + L(O, "The lab copied this place?")
-         + L(SERA, "Or the lab was trying to recreate it.")
-         + L(O, "There's the sixth again.")
-         + L(SERA, "It isn't standing with the others.")
-         + L(N, "The sixth figure is separated from the central arrangement.", "Defensive constructs activating.")
-         + L(O, "Are they hostile?")
-         + L(N, "That answers the question."),
-         "close": []},
-        {"id": "07D", "title": "The Warden", "location": "INT. ANCIENT HALL — THE CENTRAL DAIS",
-         "kind": "boss", "boss": "archive-warden", "boss_name": "Archive Warden", "label": "Face the Archive Warden",
-         "open": L("ARCHIVE WARDEN", "Unauthorized presence.")
-         + L(O, "We're just looking around.")
-         + L("ARCHIVE WARDEN", "The Covenant is sealed. The breach is forbidden.")
-         + L(SERA, "We need to know what happened here.")
-         + L("ARCHIVE WARDEN", "Knowledge is not permission.")
-         + L(O, "Then give us a reason to leave.")
-         + L("ARCHIVE WARDEN", "The marked vessel has returned.", "Sixth bearer. Your presence is a wound in the archive.")
-         + L(O, "I don't know what that means.")
-         + L("ARCHIVE WARDEN", "You were not meant to remember."),
-         "close": L("ARCHIVE WARDEN", "The seal recognizes you.")
-         + L(SERA, "What seal?")},
-        {"id": "07E", "title": "The Memory of the Covenant", "location": "HOLOGRAPHIC RECORDING — ANCIENT PAST",
-         "kind": "cutscene",
-         "open": L("ARCHIVE RECORDING", "The Covenant was formed to preserve the passage between worlds. Five keepers maintained the balance. The world called Earth was made a sanctuary and a lock.")
-         + L(SERA, "Earth was a lock?")
-         + L(O, "What was it locking away?")
-         + L("ARCHIVE RECORDING", "When the sixth returns, the broken Covenant will call its debt.")
-         + L(O, "That's all?")
-         + L(N, "The archive has withheld or lost the remaining record.")
-         + L(SERA, "No. Someone deliberately erased it.")
-         + L(N, "Translation fragment: \"Aetherion... first sanctuary... bearer...\"")
-         + L(SERA, "Aetherion. That's not in any human historical record.")
-         + L(O, "What is it?")
-         + L(N, "It may refer to a location, civilization or designation.")
-         + L("UNKNOWN VOICE", "You were the promise. You became the breach.")
-         + L(SERA, "What did you see?")
-         + L(O, "I don't know. But it knew me.")
-         + L(N, "Operator, your biometric pattern briefly matched the archive's sixth signature.")
-         + L(O, "For how long?")
-         + L(N, "2.4 seconds.")
-         + L(SERA, "That's enough. We need to get this information out."),
-         "close": []},
-        {"id": "07F", "title": "The Archive Collapses", "location": "INT. THE SHIFTING HALL",
-         "kind": "reach", "label": "Reach the ascent platform with the data core",
-         "open": L("ARCHIVE WARDEN", "The first seal has weakened.")
-         + L(O, "How many seals?")
-         + L("ARCHIVE WARDEN", "Five.")
-         + L(SERA, "Where are they?")
-         + L("ARCHIVE WARDEN", "Scattered among the worlds. The keepers must remember.")
-         + L(N, "Structural instability detected. We must leave."),
-         "close": []},
-        {"id": "07G", "title": "The Surface", "location": "EXT. OLD QUARTER CRATER — MORNING",
-         "kind": "cutscene",
-         "open": L(VOSS, "You took your time.")
-         + L(O, "We found something.")
-         + L(SERA, "A buried civilization. A network between worlds. Five keepers. And a sixth figure tied to the seal.")
-         + L(VOSS, "Can you prove any of it?")
-         + L(N, "I have recovered a partial archive record.")
-         + L(O, "And Earth?")
-         + L(SERA, "It wasn't just a place they invaded. It was part of something much older.")
-         + L(N, "These coordinates correspond to five distinct energy readings.")
-         + L(O, "The five signatures.")
-         + L(SERA, "And the keepers.")
-         + L(N, "This wasn't an invasion of opportunity.")
-         + L(O, "They came here for something.")
-         + L(N, "No. They came here for someone.")
-         + L("UNKNOWN FIGURE", "The sanctuary has remembered.")
-         + L("SECOND FIGURE", "Then the sixth will remember too.")
-         + L("UNKNOWN FIGURE", "Not if the keepers reach them first.", "Find the first keeper."),
-         "close": []},
-    ]},
 ]
 
 # the set each chapter plays on (scripts/mission/stage.gd `_set_<name>`): the scene's place, its people and their shots
@@ -681,16 +468,9 @@ STAGES = {
     "04G": "void", "04H": "terminal",
     "05A": "terminal", "05B": "hq_hall", "05C": "hq_hall", "05D": "balcony", "05E": "lab", "05F": "briefing",
     "05G": "lab_red", "05H": "hq_hall", "05J": "haven", "05I": "void",
-    "06A": "haven", "06B": "tower", "06C": "haven", "06D": "haven", "06E": "corridor", "06F": "battlefield",
-    "06G": "command_post", "06H": "broadcast",
-    "07A": "crater", "07B": "shaft", "07C": "archive", "07D": "archive", "07E": "memory", "07F": "archive", "07G": "crater",
 }
 # staged moments a line sets off (stage.gd `act`): chapter -> {spoken text: act}
-ACTS = {
-    "06E": {"Tell them we held the line.": "cole_drive"},
-    "07D": {"The seal recognizes you.": "seal"},
-    "07F": {"Structural instability detected. We must leave.": "collapse"},
-}
+ACTS = {}
 
 # the boss ids campaign.gd BOSS_FOR already maps to a hull
 KNOWN_BOSSES = {"vyrak", "crownkeeper", "fracture-heart", "convergence", "fracture-commander", "subject-zero",
@@ -745,10 +525,12 @@ def main():
         mo["chapters"] = []
         for c in m["chapters"]:
             assert c["kind"] in KINDS, c["kind"]
-            co = {k: v for k, v in c.items() if k not in ("open", "close", "by_choice")}
+            co = {k: v for k, v in c.items() if k not in ("open", "close", "by_choice", "radio")}
             co["id"] = "A" + c["id"]
             co["open"] = ids(c["open"])
             co["close"] = ids(c["close"])
+            if c.get("radio"):
+                co["radio"] = ids(c["radio"])   # called out during the objective (campaign.gd `_radio_step`)
             if "by_choice" in c:
                 co["by_choice"] = {k: ids(v) for k, v in c["by_choice"].items()}
             if c["id"] in STAGES:

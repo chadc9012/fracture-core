@@ -15,6 +15,7 @@ const Journal := preload("res://scripts/mission/encounter_journal.gd")
 var _kept := {}
 
 func _ready() -> void:
+	preload("res://scripts/mission/unique_claims.gd").fake_server = true   # one-claim uniques: the board answers "won"
 	var saves := ["user://profile.json"]
 	for e in Encounters.all():
 		saves.append("user://unique_%s.json" % String(e.mission))

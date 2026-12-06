@@ -21,3 +21,10 @@ Owner decisions (Dec 6):
 | missions-08-10-chapter-1-finale.txt | Missions 08, 09, 10 full scripts | built |
 | mission-07-beneath-the-ashes.txt | Mission 07 full script, plus the rule that every action scene gets its own cinematic music | built |
 | mission-13-the-silent-witness.txt | Mission 13 full script | waiting for 11–12 |
+| mission-16-the-second-boundary.txt | Mission 16 full script (Chapter 2 finale) | waiting for 11–15 |
+| mission-19-the-truth-beneath-the-first-seal.txt | Mission 19 full script | waiting for 17–18 |
+
+| missions-26-31-chapter-4.txt | Chapter 4: Missions 26–31 full scripts | waiting for 11–25 |
+
+Still to come from the owner: full scripts for Missions 01–05, 11, 12, 14, 15, 17, 18 (Chapter 2 is 11–16, Chapter 3 starts at 17).
+Note: in the new story Dr. Ilyra Sen is a researcher (Missions 16, 19); the old Missions 11–12 made Ilyra Sen a singing keeper.
