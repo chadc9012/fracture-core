@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vxgfuhk3l2fn"
-path="res://.godot/imported/afro01_0.png-11ef818f47b99426a245ce24d7dbebc1.ctex"
+path.s3tc="res://.godot/imported/afro01_0.png-11ef818f47b99426a245ce24d7dbebc1.s3tc.ctex"
+path.etc2="res://.godot/imported/afro01_0.png-11ef818f47b99426a245ce24d7dbebc1.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "58ed185e8a16decbf56c1fe71d1fd6db"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/operators/hair/afro01_0.png"
-dest_files=["res://.godot/imported/afro01_0.png-11ef818f47b99426a245ce24d7dbebc1.ctex"]
+dest_files=["res://.godot/imported/afro01_0.png-11ef818f47b99426a245ce24d7dbebc1.s3tc.ctex", "res://.godot/imported/afro01_0.png-11ef818f47b99426a245ce24d7dbebc1.etc2.ctex"]
 
 [params]
 

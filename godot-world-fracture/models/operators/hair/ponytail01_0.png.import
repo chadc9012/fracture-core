@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1od86g5vchyi"
-path="res://.godot/imported/ponytail01_0.png-a4516814610951e6e2e93e2f13b98d67.ctex"
+path.s3tc="res://.godot/imported/ponytail01_0.png-a4516814610951e6e2e93e2f13b98d67.s3tc.ctex"
+path.etc2="res://.godot/imported/ponytail01_0.png-a4516814610951e6e2e93e2f13b98d67.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "039ea7f34de253038a18bbbac8e49037"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/operators/hair/ponytail01_0.png"
-dest_files=["res://.godot/imported/ponytail01_0.png-a4516814610951e6e2e93e2f13b98d67.ctex"]
+dest_files=["res://.godot/imported/ponytail01_0.png-a4516814610951e6e2e93e2f13b98d67.s3tc.ctex", "res://.godot/imported/ponytail01_0.png-a4516814610951e6e2e93e2f13b98d67.etc2.ctex"]
 
 [params]
 

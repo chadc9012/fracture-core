@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dkxsles1bpg2r"
-path="res://.godot/imported/bob01_0.png-502e27ed9c79d1dbf23cb326c5d43f4b.ctex"
+path.s3tc="res://.godot/imported/bob01_0.png-502e27ed9c79d1dbf23cb326c5d43f4b.s3tc.ctex"
+path.etc2="res://.godot/imported/bob01_0.png-502e27ed9c79d1dbf23cb326c5d43f4b.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1bed959f144cc71aae7d9657ef015936"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/operators/hair/bob01_0.png"
-dest_files=["res://.godot/imported/bob01_0.png-502e27ed9c79d1dbf23cb326c5d43f4b.ctex"]
+dest_files=["res://.godot/imported/bob01_0.png-502e27ed9c79d1dbf23cb326c5d43f4b.s3tc.ctex", "res://.godot/imported/bob01_0.png-502e27ed9c79d1dbf23cb326c5d43f4b.etc2.ctex"]
 
 [params]
 

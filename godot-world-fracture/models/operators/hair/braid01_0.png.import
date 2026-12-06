@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cgihe2fp3kely"
-path="res://.godot/imported/braid01_0.png-0f3ad5853447b76f94e81b5fe0bdef47.ctex"
+path.s3tc="res://.godot/imported/braid01_0.png-0f3ad5853447b76f94e81b5fe0bdef47.s3tc.ctex"
+path.etc2="res://.godot/imported/braid01_0.png-0f3ad5853447b76f94e81b5fe0bdef47.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b29f147635c4e1278b364fda76c2141e"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/operators/hair/braid01_0.png"
-dest_files=["res://.godot/imported/braid01_0.png-0f3ad5853447b76f94e81b5fe0bdef47.ctex"]
+dest_files=["res://.godot/imported/braid01_0.png-0f3ad5853447b76f94e81b5fe0bdef47.s3tc.ctex", "res://.godot/imported/braid01_0.png-0f3ad5853447b76f94e81b5fe0bdef47.etc2.ctex"]
 
 [params]
 
