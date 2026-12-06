@@ -126,9 +126,46 @@ func _environment() -> void:
 		env.glow_enabled = true
 		env.glow_intensity = 0.8
 		env.glow_bloom = 0.05
+	_desktop_look(env, sun)
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
+
+## on a computer (the desktop renderer, Forward+) the effects the phone renderer can't draw (owner, Dec 6: "game still
+## doesnt look nothing like reference images"): screen-space reflections (the wet night roads mirror the neon and the
+## lamps), ambient occlusion and indirect light in the corners, volumetric fog for the haze and light shafts, softer
+## longer shadows, a filmic grade. The phone renderer ignores them, so phones are unchanged.
+func _desktop_look(env: Environment, sun: DirectionalLight3D) -> void:
+	if RenderingServer.get_current_rendering_method() != "forward_plus":
+		return
+	var night := bool(e().night)
+	env.ssr_enabled = true
+	env.ssr_max_steps = 96
+	env.ssr_fade_in = 0.1
+	env.ssr_fade_out = 3.0
+	env.ssr_depth_tolerance = 0.3
+	env.ssao_enabled = true
+	env.ssao_radius = 1.6
+	env.ssao_intensity = 1.4
+	env.ssil_enabled = true
+	env.ssil_radius = 6.0
+	env.volumetric_fog_enabled = true
+	env.volumetric_fog_density = 0.012 if night else 0.006
+	env.volumetric_fog_albedo = (e().fog as Color)
+	env.volumetric_fog_anisotropy = 0.6
+	env.volumetric_fog_length = 320.0
+	env.fog_enabled = false     # the volumetric fog takes over the haze
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.tonemap_exposure = 1.05 if night else 1.0
+	env.glow_enabled = true
+	env.glow_intensity = 1.0 if night else 0.35
+	env.glow_bloom = 0.08 if night else 0.02
+	env.adjustment_enabled = true
+	env.adjustment_contrast = 1.08
+	env.adjustment_saturation = 1.12
+	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 400.0
+	sun.light_volumetric_fog_energy = 1.5
 
 # --------------------------------------------------------------------------------------------- the ground
 ## a wide plane under the car, moved with it (the lap is 12–86 km across; one plane that big loses depth precision)
