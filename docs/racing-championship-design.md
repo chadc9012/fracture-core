@@ -102,3 +102,26 @@ World Street Championship · Off-Road Masters · Ocean Masters · Sky Legends.
 5. Framework: timing, AI, matchmaking, classes, rewards, progression.
 
 Do not hand-build vehicle models (standing owner rule).
+
+## Built so far (phase 1, Dec 5–6): the World Street Championship
+- **Tracks.** The six street tracks are `wsc-*` in track_pack.gd `SERIES`. Their layouts come from tools/make_street_series.py and are written to data/street_series.json. Each matches the design's route order, length (±2%) and named checkpoints.
+- **Sprints.** The four sprints are real point-to-point roads (track.gd `open()`): the start line sits after a run-up, and the finish arch is at the far end.
+- **What each route passes** (series_dress.gd):
+  - Neon Rush: tunnel, plaza, waterfront, towers.
+  - Skyline Showdown: interchange decks, cable-stayed bridge, construction cranes, airport.
+  - Nexus Grand Prix: pit lane, garages, grandstands with crowds.
+  - Midnight Run: warehouses, parking garage, freight yard, flood channel.
+  - Coastal Pursuit: beach, cliffs, ocean bridge, lighthouse, cliff tunnel.
+  - Mountain King: the village, the forest, slopes baked to the road, a gorge under the bridge, the summit overlook.
+- **The season** (street_championship.gd):
+  - six rounds in order, scored 25-18-15-12-10-8-6-4-2-1
+  - standings shown at the finish
+  - the top three are paid 50k / 25k / 12k Nex, and the winner gets the title "World Street Champion"
+  - each round also counts on the existing street rep ladder (street_career.gd), not a second ladder
+- **Grids.** The design's field size, capped by device: 11 rivals on a computer, 7 on a mid phone, 5 on a low one.
+- **Where to play.** Game Modes → Races → WORLD STREET CHAMPIONSHIP.
+- **Not yet:**
+  - the shortcuts and route choices (Neon Rush's garage, Skyline's interchange ramp, Midnight Run's loading yard)
+  - police on Midnight Run, traffic, weather variations
+  - the off-road, water and air series, the hidden races, multiplayer and ranked modes
+- **Name clash.** Track Pack 01 already has a "Nexus Grand Prix" (18 km) and a "Neon Midnight Run", so two Grand Prix buttons share a name. This is the owner's call.

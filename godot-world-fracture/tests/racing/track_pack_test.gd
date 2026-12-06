@@ -110,7 +110,9 @@ func _run() -> void:
 	await frames(2)
 	var buttons := 0
 	for b in hub.page.find_children("*", "Button", true, false):
-		if (b as Button).text.contains("\n") and ((b as Button).text.contains(" km")):
+		var bt := (b as Button).text
+		# (the street championship's rounds, "R1 NEON RUSH ...", are their own list: street_series_test.gd)
+		if bt.contains("\n") and bt.contains(" km") and not (bt.begins_with("R") and bt.substr(1, 1).is_valid_int()):
 			buttons += 1
 	ok(buttons == TrackPack.ids().size(), "the races page lists all eleven (%d)" % buttons)
 	hub.lap_mode = 0

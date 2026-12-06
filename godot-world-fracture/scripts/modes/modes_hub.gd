@@ -582,6 +582,7 @@ func _races() -> void:
 		var sub := "%s · %d laps · %.1f km" % ["Street circuit, night" if street else "Racing venue, day", int(tr.def.laps), tr.length / 1000.0]
 		var body := "Neon City's blocks at night: barriers, right-angle corners, the market jog. Win: %d Nex." % int(tr.def.prize[0]) if street else "Stands, pit lane and start lights; a grand-prix lap with a hairpin and esses. Win: %d Nex." % int(tr.def.prize[0])
 		row.add_child(_tile("race-" + tid, String(tr.def.name).to_upper(), sub, body, Color(0.3, 0.9, 1.0), func(): _launch_race(tid), true, 28))
+	v.add_child(_championship())
 	v.add_child(_track_pack())
 	# the air race (air_race.gd): the Skyways ring course over Nexus City against three rival jets
 	var air := _row()
@@ -594,6 +595,67 @@ func _launch_air_race() -> void:
 	sv.craft_id = "vanguard-jet"
 	sv.air_race = true
 	_host(sv)
+
+## the World Street Championship (street_championship.gd; owner, Dec 5): the season's six rounds in order — the next one
+## to race lit, the scored ones with your place, a later one still locked — and the standings; once the sixth is run, a
+## new season. Rounds are raced against the season's drivers (AI), not online.
+func _championship() -> Control:
+	const Champ := preload("res://scripts/racing/street_championship.gd")
+	var champ = Champ.load_or_fresh()
+	var box := VBoxContainer.new()
+	var head := HBoxContainer.new()
+	head.add_child(text("  WORLD STREET CHAMPIONSHIP · SEASON %d%s" % [int(champ.season), ("   ★ ×%d" % int(champ.titles)) if int(champ.titles) > 0 else ""], 16, Color(1.0, 0.35, 0.65)))
+	var sp := Control.new()
+	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(sp)
+	if champ.finished():
+		var again := Button.new()
+		again.text = "NEW SEASON"
+		again.pressed.connect(func():
+			champ.new_season()
+			champ.save()
+			open_mode("races"))
+		head.add_child(again)
+	box.add_child(head)
+	var grid := GridContainer.new()
+	grid.columns = 2 if _upright() else 3
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	var nxt: String = champ.next_round()
+	for id in Champ.rounds():
+		var d: Dictionary = Track.def_of(String(id))
+		if d.is_empty():
+			continue
+		var tid := String(id)
+		var res: Dictionary = champ.results.get(tid, {})
+		var mark := ("✓ P%d" % int(res.place)) if not res.is_empty() else ("▶ NEXT" if tid == nxt else "LOCKED")
+		var laps_s := "sprint" if bool(d.get("open", false)) else "%d laps" % int(d.laps)
+		var b := Button.new()
+		b.text = "R%d %s · %s\n%s · %s · %.1f km · %s" % [int(d.round), String(d.name).to_upper(), mark, String(d.region), laps_s, float(d.target_km), String(d.difficulty)]
+		b.tooltip_text = String(d.get("blurb", ""))
+		b.custom_minimum_size = Vector2(0, 58)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.add_theme_font_size_override("font_size", 13)
+		# the next round and the scored ones (practice) can be raced; the later ones wait their turn
+		b.disabled = res.is_empty() and tid != nxt
+		b.pressed.connect(func(): _launch_round(tid))
+		grid.add_child(b)
+	box.add_child(grid)
+	var rows: Array = champ.standings()
+	if not rows.is_empty():
+		var line := "  STANDINGS  "
+		for i in mini(3, rows.size()):
+			line += "%d. %s %d   " % [i + 1, rows[i][0], rows[i][1]]
+		line += "·  YOU P%d" % champ.position_of(Champ.PLAYER)
+		box.add_child(text(line, 13, Color(0.85, 0.9, 1.0), false))
+	return box
+
+func _launch_round(id: String) -> void:
+	var rv := RaceView.new()
+	rv.track_id = id
+	rv.online = false
+	rv.season = true
+	_host(rv)
 
 ## Track Pack 01 (the owner's eight long tracks, track_pack.gd): a button each, and how many laps — one, the board's
 ## shortest race, or its longest

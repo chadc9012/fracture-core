@@ -9,6 +9,7 @@ extends Node3D
 
 const Track := preload("res://scripts/racing/track.gd")
 const Flora := preload("res://scripts/region_flora.gd")
+const SeriesDress := preload("res://scripts/racing/series_dress.gd")
 const Phone := preload("res://scripts/phone.gd")
 const CHUNK := 400.0
 const SAMPLE := 8.0
@@ -36,6 +37,9 @@ const ENVS := {
 		"fog": Color(0.35, 0.15, 0.1), "fog_d": 0.0012, "ground": Color(0.09, 0.08, 0.08), "shoulder": Color(0.2, 0.17, 0.16), "night": false },
 	"fracture": { "top": Color(0.08, 0.02, 0.16), "horizon": Color(0.55, 0.2, 0.75), "sun": Color(0.75, 0.55, 1.0), "sun_e": 0.8, "pitch": -35.0,
 		"fog": Color(0.35, 0.15, 0.5), "fog_d": 0.0010, "ground": Color(0.12, 0.09, 0.16), "shoulder": Color(0.22, 0.16, 0.28), "night": true },
+	# Ember Peaks at golden hour (the street championship's Mountain King): warm rock, pines, a long view down
+	"mountain": { "top": Color(0.22, 0.32, 0.52), "horizon": Color(0.98, 0.66, 0.42), "sun": Color(1.0, 0.78, 0.55), "sun_e": 1.9, "pitch": -22.0,
+		"fog": Color(0.78, 0.62, 0.5), "fog_d": 0.0007, "ground": Color(0.34, 0.29, 0.23), "shoulder": Color(0.4, 0.36, 0.3), "night": false },
 	"water": { "top": Color(0.3, 0.3, 0.6), "horizon": Color(1.0, 0.55, 0.4), "sun": Color(1.0, 0.65, 0.45), "sun_e": 1.8, "pitch": -12.0,
 		"fog": Color(0.9, 0.6, 0.5), "fog_d": 0.0005, "ground": Color(0.05, 0.25, 0.38), "shoulder": Color(0.05, 0.25, 0.38), "night": false },
 }
@@ -60,6 +64,13 @@ func build(t: Track) -> void:
 	_road()
 	_scenery()
 	_checkpoints()
+	# the street championship's tracks: what the design's route passes (tunnels, bridges, the pit lane...)
+	if t.def.has("features"):
+		dress = SeriesDress.new()
+		add_child(dress)
+		dress.build(self, t)
+
+var dress: Node3D
 
 func e() -> Dictionary:
 	return ENVS.get(env_id, ENVS.circuit)
@@ -127,6 +138,9 @@ func _ground() -> void:
 	ground.material_override = gm
 	ground.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(ground)
+	if env_id == "mountain":
+		# the mountain's own ground is series_dress.gd's terrain, cut to the road; the plane would sit far below it
+		ground.visible = false
 	if env_id == "coast":
 		# the sea beside the coast road: the land is the shore strip laid along the road (in _road), the plane is water
 		gm = _mat(Color(0.03, 0.17, 0.26), 0.15, 0.1)
@@ -194,8 +208,10 @@ func _road() -> void:
 				_strip(mesh, d0, d1, w, w + 1.2, 0.06, kerb_r, mid, true)
 				_strip(mesh, d0, d1, -w - 1.2, -w, 0.06, kerb_r, mid, true)
 			if env_id == "coast":
-				_strip(mesh, d0, d1, w + 3.0, w + 90.0, -0.05, land, mid, false, -2.5)
-				_strip(mesh, d0, d1, -w - 90.0, -w - 3.0, -0.05, land, mid, false, -2.5)
+				# (no land under the ocean bridge)
+				var dry := func(d: float) -> bool: return not _over_water(d)
+				_strip(mesh, d0, d1, w + 3.0, w + 90.0, -0.05, land, mid, false, -2.5, dry)
+				_strip(mesh, d0, d1, -w - 90.0, -w - 3.0, -0.05, land, mid, false, -2.5, dry)
 		node.mesh = mesh
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		node.visibility_range_end = DRAW
@@ -208,7 +224,7 @@ func _road() -> void:
 		var d := d0
 		while d < d1:
 			var c := track.at(d)
-			if c.y - base > 2.5 and env_id != "snow":
+			if c.y - base > 2.5 and env_id != "snow" and env_id != "mountain" and not _covered(d):
 				for s: float in [-1.0, 1.0]:
 					var side := _side(d)
 					var mi := MeshInstance3D.new()
@@ -229,9 +245,24 @@ func _side(d: float) -> Vector3:
 	var f := track.dir_at(d)
 	return Vector3(f.z, 0, -f.x)
 
+## the street championship's stretches (track.gd `feature_ranges`): over water (a bridge, the flood channel), or where
+## the road is held up by something of its own (a bridge's piers, a garage's floors) rather than plain pillars
+func _over_water(d: float) -> bool:
+	return track.in_feature(d, ["bridge"]) and env_id == "coast"
+
+func _covered(d: float) -> bool:
+	return track.in_feature(d, ["garage", "bridge", "interchange"])
+
+## the ground's height at a point near the road: the road's own height beside it, rising away from it (the mountain's
+## slopes); elsewhere the flat base
+func terrain_y(p: Vector3) -> float:
+	if env_id != "mountain":
+		return _base_y()
+	return SeriesDress.terrain_y(track, p)
+
 ## a ribbon from `a` to `b` metres across the road (right positive), `dy` above it, between d0 and d1, relative to `org`;
 ## `dashed` leaves every other 8 m piece out; `drop` lowers the outer edge (a shore falling to the sea)
-func _strip(mesh: ArrayMesh, d0: float, d1: float, a: float, b: float, dy: float, mat: Material, org: Vector3, dashed := false, drop := 0.0) -> void:
+func _strip(mesh: ArrayMesh, d0: float, d1: float, a: float, b: float, dy: float, mat: Material, org: Vector3, dashed := false, drop := 0.0, keep := Callable()) -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var d := d0
@@ -239,9 +270,10 @@ func _strip(mesh: ArrayMesh, d0: float, d1: float, a: float, b: float, dy: float
 	var any := false
 	while d < d1 - 0.01:
 		var dn := minf(d + SAMPLE, d1)
-		if not dashed or k % 2 == 0:
+		if (not dashed or k % 2 == 0) and (not keep.is_valid() or keep.call(d)):
 			var k0 := _at_k(d)
-			var k1 := _at_k(dn) if dn < track.length - 0.01 else 0
+			# (a sprint's road ends; only a lap's last piece joins its first)
+			var k1 := _at_k(dn) if (dn < track.length - 0.01 or track.open()) else 0
 			var c0 := _c[k0]
 			var c1 := _c[k1] if k1 != 0 else track.at(0.0)
 			var s0 := _s[k0]
@@ -323,6 +355,10 @@ func _scenery() -> void:
 			_scatter(_dune_mesh(), 60.0, 40.0, 260.0, Vector3(30, 6, 18), Vector3(80, 22, 50))
 			_scatter(_rock_mesh(Color(0.6, 0.4, 0.28)), 45.0, track.width * 0.5 + 6.0, 90.0, Vector3(2, 2, 2), Vector3(9, 7, 9))
 			_scatter(_cactus_mesh(), 70.0, track.width * 0.5 + 8.0, 60.0, Vector3(0.8, 0.8, 0.8), Vector3(1.3, 1.5, 1.3))
+		"mountain":
+			var pines := _cards("conifer")
+			_scatter(pines if pines else _pine_mesh(), 16.0, track.width * 0.5 + 7.0, 140.0, Vector3.ONE * (11.0 if pines else 0.9), Vector3.ONE * (19.0 if pines else 1.6), false, pines != null)
+			_scatter(_rock_mesh(Color(0.42, 0.36, 0.3)), 45.0, track.width * 0.5 + 6.0, 120.0, Vector3(3, 2, 3), Vector3(12, 8, 12))
 		"snow":
 			_scatter(_pine_mesh(), 18.0, track.width * 0.5 + 6.0, 110.0, Vector3(0.8, 0.8, 0.8), Vector3(1.5, 2.0, 1.5))
 			_scatter(_rock_mesh(Color(0.45, 0.47, 0.52)), 60.0, track.width * 0.5 + 10.0, 140.0, Vector3(3, 2, 3), Vector3(14, 10, 14))
@@ -375,6 +411,8 @@ func _scatter(mesh: Mesh, every: float, near: float, far: float, lo: Vector3, hi
 			if regular and track.distance_to_road(p, track.width) < track.width * 0.5 + 0.5:
 				continue
 			var y := c.y - 0.3 if env_id == "snow" else (c.y if regular else _base_y() - 0.3)
+			if env_id == "mountain" and not regular:
+				y = terrain_y(p) - 0.3
 			if env_id == "coast":
 				y = c.y - 0.3
 			# a lamp's arm (its +z) reaches over the road; anything else turns at random
@@ -630,7 +668,8 @@ func _checkpoints() -> void:
 		bar.position.y = 7.0
 		g.add_child(bar)
 		var lbl := Label3D.new()
-		lbl.text = "CHECKPOINT %d" % i
+		var names: Array = track.def.get("checkpoint_names", [])
+		lbl.text = ("CHECKPOINT %d" % (i + 1)) + (("\n" + String(names[i]).to_upper()) if i < names.size() else "")
 		lbl.font_size = 96
 		lbl.pixel_size = 0.012
 		lbl.outline_size = 16

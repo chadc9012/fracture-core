@@ -54,6 +54,43 @@ func street() -> bool:
 func pack() -> bool:
 	return String(def.get("kind", "venue")) == "pack"
 
+## a sprint: an open road from a start line to a finish line elsewhere (the street championship's point-to-point
+## races), not a lap. `start` and `finish` are metres along it; progress runs 0 at the start line to 1 at the road's end.
+func open() -> bool:
+	return bool(def.get("open", false))
+
+## a city track whose corners are driven like the street circuit's (rivals look further ahead and brake harder)
+func tight() -> bool:
+	return street() or bool(def.get("tight", false))
+
+## metres the race covers on one lap (a sprint: the start line to the road's end)
+func span() -> float:
+	return length - float(def.start) if open() else length
+
+var finish := 0.0
+## metres along the road of each control point, and the design's stretches as [kind, from m, to m] (a lap's can run past
+## its length, over the start line)
+var ctrl_along: PackedFloat32Array = PackedFloat32Array()
+var feature_ranges: Array = []
+
+## whether `d` metres along lies in one of the stretches of these kinds
+func in_feature(d: float, kinds: Array) -> bool:
+	for f in feature_ranges:
+		if kinds.has(f[0]):
+			for dd in [d, d + length]:
+				if dd >= float(f[1]) and dd <= float(f[2]):
+					return true
+	return false
+
+## how far a sprint's finish line is, as progress (race.gd ends the race there)
+func finish_frac() -> float:
+	return clampf((finish - float(def.start)) / maxf(span(), 1.0), 0.0, 1.0) if open() else 1.0
+
+## metres along the road of `p`'s nearest point on it, from the start line (a sprint) or round the lap
+func along_from_start(p: Vector3) -> float:
+	var a := float(nearest(p)[0]) - float(def.start)
+	return a if open() else fposmod(a, length)
+
 var id: String
 var def: Dictionary
 var pts: PackedVector3Array = PackedVector3Array()
@@ -65,30 +102,54 @@ func _init(track_id: String) -> void:
 	id = track_id
 	def = def_of(track_id)
 	width = float(def.width)
-	# a long lap is sampled coarser (an 86 km rally at 3 m would be 29,000 points; its corners are hundreds of metres)
-	var spacing := 3.0 if not pack() else 8.0
+	# a long lap is sampled coarser (an 86 km rally at 3 m would be 29,000 points; its corners are hundreds of metres);
+	# the street championship's tracks keep their hairpins (4 m)
+	var spacing := 3.0 if not pack() else (4.0 if def.has("series") else 8.0)
 	var ctrl: Array = []
 	for p in def.points:
 		ctrl.append(Vector3(p[0], p[1], p[2]))
-	# Catmull-Rom through the control points, closed, ~3 m a sample
+	# Catmull-Rom through the control points, closed (a sprint: open, its ends held), ~3 m a sample
 	var n := ctrl.size()
-	for i in n:
-		var p0: Vector3 = ctrl[(i - 1 + n) % n]
+	var op := open()
+	var ctrl_at: Array = []
+	for i in (n - 1 if op else n):
+		var p0: Vector3 = ctrl[(i - 1 + n) % n] if not op else ctrl[maxi(i - 1, 0)]
 		var p1: Vector3 = ctrl[i]
-		var p2: Vector3 = ctrl[(i + 1) % n]
-		var p3: Vector3 = ctrl[(i + 2) % n]
+		var p2: Vector3 = ctrl[(i + 1) % n] if not op else ctrl[mini(i + 1, n - 1)]
+		var p3: Vector3 = ctrl[(i + 2) % n] if not op else ctrl[mini(i + 2, n - 1)]
+		ctrl_at.append(pts.size())
 		var seg := p1.distance_to(p2)
 		var steps := maxi(2, int(seg / spacing))
 		for s in steps:
 			var t := float(s) / steps
 			pts.append(_catmull(p0, p1, p2, p3, t))
+	if op:
+		ctrl_at.append(pts.size())
+		pts.append(ctrl[n - 1])
 	cum.resize(pts.size() + 1)
 	var d := 0.0
 	for i in pts.size():
 		cum[i] = d
-		d += pts[i].distance_to(pts[(i + 1) % pts.size()])
+		if not op or i < pts.size() - 1:
+			d += pts[i].distance_to(pts[(i + 1) % pts.size()])
 	cum[pts.size()] = d
 	length = d
+	for i in ctrl_at.size():
+		ctrl_along.append(cum[ctrl_at[i]])
+	for f in def.get("features", []):
+		var a := ctrl_along[clampi(int(f[1]), 0, ctrl_along.size() - 1)]
+		var b := ctrl_along[clampi(int(f[2]), 0, ctrl_along.size() - 1)]
+		if b < a and not op:
+			b += d          # a lap's stretch over its start line
+		if b <= a:
+			a -= 40.0       # a single spot (the flood channel, the lighthouse): 80 m round it
+			b = a + 80.0
+		feature_ranges.append([String(f[0]), a, b])
+	if op:
+		# the start and finish lines at their control points, in metres along the road
+		def = def.duplicate()
+		def.start = cum[ctrl_at[int(def.get("start_point", 0))]]
+		finish = cum[ctrl_at[int(def.get("finish_point", n - 1))]]
 	if pts.size() > 1000:
 		_build_grid()
 
@@ -100,7 +161,7 @@ func _cell(x: float, z: float) -> Vector2i:
 	return Vector2i(int(floor(x / CELL)), int(floor(z / CELL)))
 
 func _build_grid() -> void:
-	for i in pts.size():
+	for i in _segs():
 		var a := pts[i]
 		var b := pts[(i + 1) % pts.size()]
 		var cells := { _cell(a.x, a.z): true, _cell(b.x, b.z): true }
@@ -114,9 +175,18 @@ static func _catmull(p0: Vector3, p1: Vector3, p2: Vector3, p3: Vector3, t: floa
 	var t3 := t2 * t
 	return 0.5 * ((2.0 * p1) + (-p0 + p2) * t + (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3) * t2 + (-p0 + 3.0 * p1 - 3.0 * p2 + p3) * t3)
 
-## the point at `d` metres along the lap (wraps)
+## how many road segments there are (a lap's last one closes it; a sprint has none)
+func _segs() -> int:
+	return pts.size() - 1 if open() else pts.size()
+
+## the point at `d` metres along the lap (wraps; a sprint holds at its ends)
 func at(d: float) -> Vector3:
-	d = fposmod(d, length)
+	if open():
+		d = clampf(d, 0.0, length)
+		if d >= length:
+			return pts[pts.size() - 1]
+	else:
+		d = fposmod(d, length)
 	var i := 0
 	var lo := 0
 	var hi := pts.size() - 1
@@ -150,7 +220,7 @@ func nearest(p: Vector3) -> Array:
 			return _nearest_of(p, segs)
 	var best_d := 1e9
 	var best_along := 0.0
-	for i in pts.size():
+	for i in _segs():
 		var a := pts[i]
 		var b := pts[(i + 1) % pts.size()]
 		var ab := b - a
@@ -205,9 +275,11 @@ func checkpoint_alongs() -> Array:
 	out.sort()
 	return out
 
-## lap fraction 0..1 from the start line
+## lap fraction 0..1 from the start line (a sprint: 0 at its start line, never below)
 func progress(p: Vector3) -> float:
 	var n := nearest(p)
+	if open():
+		return clampf((float(n[0]) - float(def.start)) / maxf(span(), 1.0), 0.0, 1.0)
 	return fposmod(float(n[0]) - float(def.start), length) / length
 
 func off_track(p: Vector3) -> bool:
