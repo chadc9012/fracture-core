@@ -271,11 +271,7 @@ func _road() -> void:
 		var mid := track.at((d0 + d1) * 0.5)
 		node.position = Vector3(mid.x, 0, mid.z)
 		if env_id != "water" and owner_road:
-			# the owner's road shader across the carriageway (UV.x 0..1 edge to edge, UV.y metres along: arc length, as his
-			# path_road_builder.gd lays it), the kit's verge either side
-			_strip(mesh, d0, d1, -w, w, 0.03, owner_road, mid, false, 0.0, Callable(), true, w)
-			_strip(mesh, d0, d1, w, w + 3.0, 0.02, kit, mid, false, 0.0, Callable(), true)
-			_strip(mesh, d0, d1, -w - 3.0, -w, 0.02, kit, mid, false, 0.0, Callable(), true)
+			pass   # the owner's PathRoadBuilder lays the whole lap below
 		elif env_id != "water" and kit:
 			# one strip, shoulder to shoulder, in the kit's surface (its paint is drawn in the shader)
 			_strip(mesh, d0, d1, -w - 3.0, w + 3.0, 0.03, kit, mid, false, 0.0, Callable(), true)
@@ -287,7 +283,7 @@ func _road() -> void:
 			_strip(mesh, d0, d1, -w + 0.35, -w + 0.6, 0.05, paint, mid)
 			_strip(mesh, d0, d1, -0.12, 0.12, 0.05, paint, mid, true)
 		if env_id != "water":
-			if env_id == "circuit":
+			if env_id == "circuit" and not owner_road:
 				_strip(mesh, d0, d1, w, w + 1.2, 0.06, kerb_r, mid, true)
 				_strip(mesh, d0, d1, -w - 1.2, -w, 0.06, kerb_r, mid, true)
 			if env_id == "coast":
@@ -321,9 +317,59 @@ func _road() -> void:
 					add_child(mi)
 			d += 60.0
 		d0 = d1
+	if owner_road:
+		_owner_road()
 	if env_id == "water":
 		_buoys()
 	_road_dress()
+
+## the owner's road builder (scripts/world/path_road_builder.gd, Dec 6 17:07 + 17:20, as given) laying the lap: a Path3D
+## through the track's centre line, his deck in his road shader (UV.y in metres: tile_length_meters 1), his concrete curbs
+## in his building grime shader, his gravel shoulders. Race venues don't collide (the race reads the track), so his
+## collision rebuild is off here.
+var road_builder: Node3D
+func _owner_road() -> void:
+	var path: Path3D = preload("res://scripts/world/path_road_builder.gd").new()
+	var c := Curve3D.new()
+	c.bake_interval = 1.0
+	var d := 0.0
+	while d < track.length:
+		c.add_point(track.at(d) + Vector3(0, 0.03, 0))
+		d += SAMPLE
+	c.add_point(track.at(track.length if track.open() else 0.0) + Vector3(0, 0.03, 0))
+	path.curve = c
+	var mi := MeshInstance3D.new()
+	mi.name = "OwnerRoad"
+	path.add_child(mi)
+	add_child(path)
+	path.set("target_mesh_instance", mi)
+	path.set("road_material", owner_road)
+	path.set("curb_material", SeriesDress.grime_material("concrete"))
+	path.set("shoulder_material", _gravel())
+	path.set("road_width", track.width)
+	path.set("step_length", 1.5)
+	path.set("tile_length_meters", 1.0)
+	path.set("shoulder_width", 3.0)
+	path.set("auto_rebuild_collision", false)
+	path.call("build_road_mesh")
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	road_builder = path
+
+func _gravel() -> Material:
+	var m := StandardMaterial3D.new()
+	var base := "res://textures/pbr/gravel_road"
+	if ResourceLoader.exists(base + "_diff.jpg"):
+		m.albedo_texture = load(base + "_diff.jpg")
+		if ResourceLoader.exists(base + "_nor.jpg"):
+			m.normal_enabled = true
+			m.normal_texture = load(base + "_nor.jpg")
+		m.uv1_triplanar = true
+		m.uv1_world_triplanar = true
+		m.uv1_scale = Vector3.ONE * 0.4
+	else:
+		m.albedo_color = e().shoulder
+	m.roughness = 0.95
+	return m
 
 func _side(d: float) -> Vector3:
 	var f := track.dir_at(d)

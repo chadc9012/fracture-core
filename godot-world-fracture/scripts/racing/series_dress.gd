@@ -132,6 +132,12 @@ static var _wall_only: ImageTexture
 ## the owner's building shader (shaders/building_triplanar_grime.gdshader, Dec 6 17:07) on a wall: the Poly Haven surface,
 ## his world-space grime heavier toward the ground, the zone mask all wall (these boxes have no windows or trim of their own)
 func _grime(key: String) -> ShaderMaterial:
+	return grime_material(key)
+
+static var _grime_cache := {}
+static func grime_material(key: String) -> ShaderMaterial:
+	if _grime_cache.has(key):
+		return _grime_cache[key]
 	var spec: Array = GRIME_WALLS[key]
 	var base := "res://textures/pbr/%s" % spec[0]
 	if not ResourceLoader.exists(base + "_diff.jpg"):
@@ -157,6 +163,7 @@ func _grime(key: String) -> ShaderMaterial:
 	m.set_shader_parameter("zone_mask_tex", _wall_only)
 	# his UV is base_uv = UV * uv_scale * 6; the faces carry metres, so one texture tile ~2.5 m
 	m.set_shader_parameter("uv_scale", 0.066)
+	_grime_cache[key] = m
 	return m
 
 ## a box `size` (x across, y up, z along) at the frame `t`, offset by `off` in it
