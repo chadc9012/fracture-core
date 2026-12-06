@@ -21,7 +21,9 @@ const SAND_M := 30.0       # how far inland the sand itself runs (the rest of th
 const CLIFF_H := 7.0
 const BLUFF_MAX := 28.0    # higher than this at the water is a mountain wall: no beach is cut under it
 const CUT_M := 24.0
-const PORT_M := 240.0      # round a harbour nothing is reshaped
+const PORT_M := 240.0
+const DEEP_KEEP := 6.0
+const EDGE_DEEP := 9.0     # the sea's depth at the map's edge where a low coast was turned into shelf     # sea bed deeper than this under the water is not raised into the shelf      # round a harbour nothing is reshaped
 const PORT_WORDS := ["port", "dock", "marina", "pier", "ferry", "harbor", "harbour", "wharf", "quay", "yacht"]        # how far into a bluff the beach at its foot is cut
 const EDGE_M := 34.0       # a low coast at the map's edge: this much of it (on average) goes under as the shelf       # land higher than this over the water at the coast stays a cliff / headland
 const RISE := 0.062        # metres up per metre inland
@@ -144,6 +146,8 @@ static func shape(r: Node) -> int:
 	cv.resize(n * n)
 	var edge := PackedByteArray()       # the map edge's band turned to sea
 	edge.resize(n * n)
+	var edge_t := PackedFloat32Array()  # how far in across that band (0 at the edge … 1 at its inner side)
+	edge_t.resize(n * n)
 	var keep := PackedByteArray()       # roads, buildings, places: their ground is not touched
 	keep.resize(n * n)
 	# the harbours (a seaport, docks, a marina, a pier, a ferry): their water keeps its depth for the boats and the subs
@@ -180,6 +184,7 @@ static func shape(r: Node) -> int:
 			if hts[k] >= water and db < edge_m and land_ok.has(c) and keep[k] == 0 and hts[k] < water + CLIFF_H:
 				wet[k] = 1
 				edge[k] = 1
+				edge_t[k] = db / edge_m
 			elif hts[k] < water:
 				wet[k] = 0 if c == river_i else 1      # a river's banks stay banks
 			else:
@@ -205,7 +210,9 @@ static func shape(r: Node) -> int:
 			# the edge band: down under the water to the shelf's depth (the coast is now inside it)
 			mask[k] = 1.0
 			var dl0 := to_land[k]
-			out[k] = minf(h, water - 0.1 - dl0 * FALL)
+			# steeper than a beach's shelf, and deep (EDGE_DEEP) at the edge itself: the open sea starts there (Skyways'
+			# boats and subs reach the harbour limits by it)
+			out[k] = minf(h, minf(water - 0.1 - dl0 * FALL * 2.0, water - 0.1 - (1.0 - edge_t[k]) * EDGE_DEEP))
 			changed += 1
 			continue
 		if dry[k] == 1:
@@ -248,6 +255,8 @@ static func shape(r: Node) -> int:
 				continue
 			if keep[k] == 1:
 				continue
+			if h < water - DEEP_KEEP:
+				continue        # deep water stays deep (a drop-off, a channel: the subs dive there)
 			var target := water - 0.1 - dl * FALL
 			var nh := lerpf(maxf(h, target), h, smoothstep(SHELF_M * 0.6, SHELF_M, dl))
 			nh = minf(nh, water - 0.06)       # the shelf never comes out of the water: the coastline stays where it was
