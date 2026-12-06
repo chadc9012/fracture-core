@@ -1074,6 +1074,13 @@ func _shoot(path: String, opts: Array) -> void:
 			if String(o).contains("armed"):
 				load("res://scripts/city/street_slice.gd").force_armed = true
 			_open_street(String(o).contains("night") or not String(o).contains("day"), "coast" if String(o).contains("coast") else ("neon" if String(o).contains("neon") else "nexus"), String(o).contains("walk"))
+			# slice:at=z  stands the operator that far along the avenue first (its blocks stream in round there)
+			if String(o).contains("at="):
+				var az := float(String(o).split("at=")[1].split(":")[0].split(",")[0])
+				await get_tree().process_frame
+				street.operator.position = Vector3(0, 0, az)
+				if street.district:
+					street._apply_district(street.district.update(az, true))
 			# slice:look=x,y,z,tx,ty,tz  the look-dev camera from a point at a target (street set and wet-night checks)
 			if String(o).contains("look="):
 				var v := String(o).split("look=")[1].split(",")
@@ -1388,6 +1395,16 @@ func _shoot(path: String, opts: Array) -> void:
 			if fq.size() > 2 and _from_street and _from_street.has_method("look_from"):
 				var ff := fq[1].split_floats(","); var ft := fq[2].split_floats(",")
 				_from_street.look_from(Vector3(ff[0], ff[1], ff[2]), Vector3(ft[0], ft[1], ft[2]))
+		# overlook[:bunker]  the Highlands Overlook from the street's funicular door; :bunker looks at the bunker beside its foot
+		if String(o).begins_with("overlook"):
+			_open_street(false, "nexus", true)
+			await get_tree().process_frame
+			_street_door("overlook")
+			for i in 20:
+				await get_tree().process_frame
+			if String(o).contains("bunker") and _from_street and _from_street.get("overlook") and _from_street.overlook.bunker != Vector3.ZERO:
+				var bp: Vector3 = _from_street.overlook.bunker
+				_from_street.look_from(bp + Vector3(16, 8, 16), bp + Vector3(0, 3, 0))
 		if String(o).begins_with("airport"):
 			var aq := String(o).split(":")
 			var ac := aq[1] if aq.size() > 1 else "NXC"

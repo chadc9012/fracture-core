@@ -202,6 +202,15 @@ func _ready() -> void:
 	create_tween().tween_property(veil, "color:a", 0.0, 1.6)
 	get_tree().create_timer(1.7).timeout.connect(veil.queue_free)
 
+## a fixed look-dev camera (main.gd --shot overlook:x,y,z:tx,ty,tz): its own camera, made current
+func look_from(from: Vector3, to: Vector3) -> void:
+	var cam := Camera3D.new()
+	cam.far = 4000.0
+	region.world().add_child(cam)
+	cam.global_position = from
+	cam.look_at(to)
+	cam.current = true
+
 func _process(dt: float) -> void:
 	if _panel or not operator:
 		return

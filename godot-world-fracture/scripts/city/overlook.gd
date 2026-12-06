@@ -65,6 +65,7 @@ var viewing := false
 var _here := ""            # the offer showing: "up" | "down" | "view" | ""
 var _overlay: Control
 var _marks: Array = []     # [Label, local Vector3]
+var bunker := Vector3.ZERO # local: the Highlands Bunker's portal at the crag's foot (property.gd)
 
 func setup(h: Control, id: String) -> void:
 	host = h
@@ -83,6 +84,41 @@ func setup(h: Control, id: String) -> void:
 	var away := (c - f).normalized()   # the funicular runs up the back of the crag, away from the view
 	var fp := c + away * (float(spot.rad) + 4.0)
 	foot = Vector3(fp.x, region.ground(fp.x, fp.y), fp.y)
+	_bunker(c, away)
+
+## the Highlands Bunker (property.gd, owner Dec 5: "make sure each business and building is actually in the game"): its
+## blast doors in the crag's flank beside the funicular's foot, with its sign
+func _bunker(c: Vector2, away: Vector2) -> void:
+	var side := Vector2(-away.y, away.x)
+	var bp := c + side * (float(spot.rad) + 10.0)
+	bunker = Vector3(bp.x, region.ground(bp.x, bp.y), bp.y)
+	var w: Node3D = region.get("_world")
+	if w == null:
+		return
+	var path := "res://models/property/bunker-highlands.glb"
+	if ResourceLoader.exists(path):
+		var n := (load(path) as PackedScene).instantiate() as Node3D
+		var hb := AABB()
+		var first := true
+		for mi in n.find_children("*", "MeshInstance3D", true, false):
+			var bb: AABB = (mi as MeshInstance3D).transform * (mi as MeshInstance3D).get_aabb()
+			hb = bb if first else hb.merge(bb)
+			first = false
+		var k := 7.0 / maxf(0.01, hb.size.y)
+		n.scale = Vector3.ONE * k
+		n.rotation.y = atan2(side.x, side.y)     # its doors (+z) out from the crag
+		n.position = bunker - Vector3(0, hb.position.y * k + 0.3, 0)
+		w.add_child(n)
+	var owned: bool = load("res://scripts/property/property.gd").owns(load("res://scripts/gear/gear_store.gd").profile_load(), "bunker-highlands")
+	var l := Label3D.new()
+	l.text = "HIGHLANDS BUNKER\n" + ("OWNED" if owned else "FOR SALE · %s NEX" % load("res://scripts/property/property_screen.gd")._fmt(int(load("res://scripts/property/property.gd").listing("bunker-highlands").get("price", 0))))
+	l.font_size = 64
+	l.pixel_size = 0.01
+	l.modulate = Color(0.5, 1.0, 0.6) if owned else Color(1.0, 0.75, 0.4)
+	l.position = bunker + Vector3(0, 8.5, 0)
+	l.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	l.shaded = false
+	w.add_child(l)
 
 func active() -> bool:
 	return not spot.is_empty() and cap != Vector3.ZERO
@@ -114,9 +150,11 @@ func step(_dt: float) -> bool:
 		offer = "down"
 	if not on_cap and Vector2(at.x - foot.x, at.z - foot.z).length() <= UP_R:
 		offer = "up"
+	if not on_cap and bunker != Vector3.ZERO and Vector2(at.x - bunker.x, at.z - bunker.z).length() <= 8.0:
+		offer = "bunker"
 	if offer != _here:
 		_here = offer
-		controls.prompt({ "view": "VIEW", "down": "FUNICULAR ↓", "up": "FUNICULAR ↑ · HIGHLANDS OVERLOOK" }.get(offer, ""))
+		controls.prompt({ "view": "VIEW", "down": "FUNICULAR ↓", "up": "FUNICULAR ↑ · HIGHLANDS OVERLOOK", "bunker": "HIGHLANDS BUNKER" }.get(offer, ""))
 	if offer != "" and controls.take_enter():
 		_here = ""
 		controls.prompt("")
@@ -130,6 +168,11 @@ func step(_dt: float) -> bool:
 			"up":
 				arrive_on_cap()
 				controls.toast("Highlands Overlook")
+			"bunker":
+				var Property := load("res://scripts/property/property.gd")
+				var ps = load("res://scripts/property/property_screen.gd").open(host.get_tree())
+				ps._tab = "yours" if Property.owns(load("res://scripts/gear/gear_store.gd").profile_load(), "bunker-highlands") else "bunker"
+				ps._rebuild()
 	return false
 
 func _begin_view() -> void:

@@ -311,6 +311,7 @@ func _ready() -> void:
 		# LIFE in the street (progress/life_world.gd): your businesses, your crew on its turf, your spouse at home
 		preload("res://scripts/progress/life_world.gd").build(self)
 	_civic_life()
+	Infra.plots_style = style      # which city's properties stand on its avenue (infrastructure.gd PLOTS)
 	Infra.build(self, 0, world)    # the hub block's crossing (infrastructure.gd)
 	if night:
 		_neon()
@@ -2837,6 +2838,11 @@ func _doors() -> void:
 	if style == "nexus":
 		# the court shops (nexus_districts.gd builds their fronts with the tile)
 		_door_spots.append_array(Nexus.door_spots())
+	# the properties you can buy, at their lots (property.gd; infrastructure.gd PLOTS): walking up shows their name
+	for pl in Infra.PLOTS.get(style, []):
+		var pid := String(pl[0])
+		var dp := Infra.plot_door(pid, style)
+		_door_spots.append({ "id": "prop:" + pid, "label": String(preload("res://scripts/property/property.gd").listing(pid).get("name", pid)).to_upper(), "pos": dp })
 	for d in DOORS:
 		var only := String(d.get("style", "nexus"))
 		if only != "any" and only != style:
@@ -2904,6 +2910,28 @@ func _doors() -> void:
 			name_l.shaded = false
 			holder.add_child(name_l)
 
+## a property's door (property.gd): one you own opens its rooms where the city has them (the club, the agency's office
+## floor, a garage's parking levels, the auto shop's customs bay), else its page on the PROPERTIES screen; one you don't
+## own opens its listing so you can buy it there
+const PROPERTY_ROOMS := { "club-afterglow": "nightclub", "agency-blackline": "office", "garage-midtown": "parking", "garage-harbor": "parking",
+	"garage-skyline": "parking" }
+func _property_door(pid: String) -> void:
+	var Property := preload("res://scripts/property/property.gd")
+	var owned := Property.owns(preload("res://scripts/gear/gear_store.gd").profile_load(), pid)
+	var name := String(Property.listing(pid).get("name", pid))
+	if owned and pid == "auto-torque":
+		controls.toast("%s · YOUR SHOP" % name.to_upper())
+		open_garage()
+		return
+	if owned and PROPERTY_ROOMS.has(pid):
+		controls.toast("%s · YOURS" % name.to_upper())
+		door.emit(String(PROPERTY_ROOMS[pid]))
+		return
+	controls.toast(("%s · YOURS" if owned else "%s · FOR SALE") % name.to_upper())
+	var ps = load("res://scripts/property/property_screen.gd").open(get_tree())
+	ps._tab = "yours" if owned else String(Property.listing(pid).get("kind", "business"))
+	ps._rebuild()
+
 ## back up from the metro at the far end of the avenue: on the walk there, facing back up it
 func come_up_at(p: Vector3) -> void:
 	if driving_car:
@@ -2920,6 +2948,9 @@ func _enter_door(id: String) -> void:
 	if id.begins_with("act:"):
 		controls.prompt("")
 		activities.enter(id)
+		return
+	if id.begins_with("prop:"):
+		_property_door(id.substr(5))
 		return
 	if id.begins_with("life:"):
 		preload("res://scripts/progress/life_world.gd").enter(self, id)
