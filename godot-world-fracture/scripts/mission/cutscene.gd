@@ -31,6 +31,10 @@ var _blend_from := Transform3D.IDENTITY
 var _blend_t := 99.0
 var _blend_len := BLEND_OUT
 var _blending := false
+## a cut between angles: a quick dip toward black, so the edit reads as a cut and not as the camera teleporting
+const DIP_LEN := 0.16
+var _dip: ColorRect
+var _dip_t := 99.0
 
 static func ease_k(t: float, dur: float) -> float:
 	var k := clampf(t / maxf(dur, 0.01), 0.0, 1.0)
@@ -62,6 +66,12 @@ func _ready() -> void:
 	_top.color = Color.BLACK
 	_top.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	add_child(_top)
+	_dip = ColorRect.new()
+	_dip.color = Color.BLACK
+	_dip.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_dip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_dip.modulate.a = 0.0
+	add_child(_dip)
 	_bottom = ColorRect.new()
 	_bottom.color = Color.BLACK
 	_bottom.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
@@ -140,6 +150,8 @@ func _next() -> void:
 		# a staged moment the line sets off (stage.gd `act`)
 		(b.act as Callable).call()
 	_place(b, 0.0)
+	if bool(b.get("cut", false)):
+		_dip_t = 0.0
 
 func _place(b: Dictionary, k: float) -> void:
 	if _cam == null or not b.has("look"):
@@ -165,6 +177,11 @@ func _process(dt: float) -> void:
 		_apply_blend(dt)      # the camera easing back out to the game
 		return
 	dt = minf(dt, 0.1)   # a hitch (a region building behind the scene) must not swallow a beat
+	if _dip_t < DIP_LEN:
+		_dip_t += dt
+		_dip.modulate.a = 0.6 * (1.0 - clampf(_dip_t / DIP_LEN, 0.0, 1.0))
+	elif _dip.modulate.a > 0.0:
+		_dip.modulate.a = 0.0
 	_bar = move_toward(_bar, 1.0, dt * 2.5)
 	_layout(_bar)
 	if _i < 0 or _i >= _beats.size():

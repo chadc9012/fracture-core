@@ -13,6 +13,7 @@ const Choice := preload("res://scripts/cinema/choice.gd")
 const NpcStreet := preload("res://scripts/npc/npc_street.gd")
 const People := preload("res://scripts/npc/people.gd")
 const Lines := preload("res://scripts/cinema/lines.gd")
+const Shots := preload("res://scripts/cinema/shots.gd")
 const Stage := preload("res://scripts/mission/stage.gd")
 const DATA := "res://data/dialogue/campaign_full.json"
 const CAMPAIGN_SAVE := "user://campaign.json"
@@ -194,15 +195,33 @@ func _scene(def: Dictionary, ids: Array, deg0: float) -> Array:
 		i += 1
 	return out
 
-## beats for a run of line ids, orbiting `look` from `deg0`, each a little further round
-func _beats(ids: Array, look: Vector3, deg0: float) -> Array:
-	var out: Array = []
-	var a := deg0
+## beats for a run of line ids, edited as a scene (cinema/shots.gd): an establishing wide, the speaker's close or over-the-
+## shoulder, a reaction cut to the other party, a low hero angle on a heavy line, an orbit on a long one, a wide to close
+func _beats(ids: Array, look: Vector3, _deg0: float) -> Array:
+	var keep: Array = []
+	var speakers: Array = []
+	var secs: Array = []
+	var texts: Array = []
 	for lid in ids:
 		if not Lines.has(String(lid)):
 			continue
-		out.append(Cutscene.line(String(lid), look, { "orbit": { "radius": 8.0, "height": 3.0, "deg0": a, "deg1": a + 28.0 } }))
-		a += 28.0
+		keep.append(String(lid))
+		speakers.append(Lines.speaker(String(lid)))
+		secs.append(maxf(3.0, Lines.dur(String(lid)) + 0.7))
+		texts.append(Lines.text(String(lid)))
+	if keep.is_empty():
+		return []
+	var pos := { "": look, "PLAYER": look, "NOVA": look }
+	var partner: Variant = null
+	if _talker != null and is_instance_valid(_talker):
+		partner = _talker.global_position
+		pos[String(_talker.get_meta("who", "")).to_upper()] = partner
+	var plan: Array = Shots.plan(speakers, secs, pos, partner, _dir, texts)
+	var out: Array = []
+	for i in keep.size():
+		var sh: Dictionary = plan[i]
+		sh["cut"] = i > 0
+		out.append(Cutscene.line(String(keep[i]), sh.look, sh))
 	return out
 
 ## the chapter's closing lines play before the chain moves on (the mid lines of a boss chapter at its stagger would

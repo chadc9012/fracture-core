@@ -59,5 +59,24 @@ func _run() -> void:
 	cam.global_transform = game
 	cs._process(1.0 / 60.0)
 	ok(cam.global_position.distance_to(game.origin) < 0.01, "once landed the cutscene leaves the camera alone")
+	# a cut between angles dips toward black for a moment and clears (a beat flagged `cut`)
+	var cs2 := Cutscene.new()
+	root.add_child(cs2)
+	await process_frame
+	cs2.play([
+		{ "speaker": "NOVA", "text": "One.", "seconds": 0.5, "look": Vector3.ZERO, "from": Vector3(8, 3, 8) },
+		{ "speaker": "NOVA", "text": "Two.", "seconds": 0.5, "look": Vector3.ZERO, "from": Vector3(-8, 2, 6), "cut": true },
+	], cam)
+	var dipped := 0.0
+	var seen_cut := false
+	for i in 120:
+		cs2._process(1.0 / 60.0)
+		if cs2._i == 1:
+			seen_cut = true
+			dipped = maxf(dipped, cs2._dip.modulate.a)
+	ok(seen_cut and dipped > 0.3, "the cut dips toward black (%.2f at most)" % dipped)
+	for i in 30:
+		cs2._process(1.0 / 60.0)
+	ok(cs2._dip.modulate.a == 0.0, "and the dip clears")
 	print("cutscene blend: %d failed" % failed)
 	quit(1 if failed > 0 else 0)
