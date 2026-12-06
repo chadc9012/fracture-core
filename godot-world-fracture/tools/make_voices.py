@@ -397,6 +397,33 @@ def piper(model_dir, model, speaker, text, out_wav, pace=1.0):
         v.synthesize_wav(text, w, syn_config=cfg)
 
 
+# Kokoro-82M (owner, Dec 6: "i don't like any of the voices"): open weights (Apache-2.0), far more natural than Piper's
+# LibriTTS; a CAST entry ("kokoro", "<voice>", fx) uses it. The model files (kokoro-v1.0.onnx, voices-v1.0.bin, from
+# github.com/thewh1teagle/kokoro-onnx releases) live in $KOKORO_DIR (default: the voices dir given on the command line).
+_kokoro = []
+
+
+def kokoro(model_dir, voice, text, out_wav, pace=1.0):
+    import soundfile as sf
+    from kokoro_onnx import Kokoro
+    if not _kokoro:
+        d = os.environ.get("KOKORO_DIR", model_dir)
+        _kokoro.append(Kokoro(os.path.join(d, "kokoro-v1.0.onnx"), os.path.join(d, "voices-v1.0.bin")))
+    y, sr = _kokoro[0].create(text, voice=voice, speed=1.0 / pace, lang="en-gb" if voice.startswith("b") else "en-us")
+    # at 22.05 kHz like Piper's, so the treatments' asetrate pitch shifts come out the same
+    raw = out_wav + ".24k.wav"
+    sf.write(raw, y, sr)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-ar", "22050", "-ac", "1", out_wav], check=True)
+    os.remove(raw)
+
+
+def synth(model_dir, model, speaker, text, out_wav, pace=1.0):
+    if model == "kokoro":
+        kokoro(model_dir, speaker, text, out_wav, pace)
+    else:
+        piper(model_dir, model, speaker, text, out_wav, pace)
+
+
 # NOVA and the news anchor have lines the owner recorded (the opening cinematic) and lines voiced here: the voiced ones
 # take the cast speaker closest to the recordings (tools/match_voice.py picked them by pitch and timbre) and are then
 # equalised to the recordings' long-term spectrum, so the two kinds sound like one person (owner, Nov 15: "Fix NOVA
@@ -419,7 +446,7 @@ def eq_match(model_dir, model, spk, sp, wav):
     if sp not in _ltas:
         ref = np.concatenate([librosa.load(os.path.join(PROVIDED, f), sr=22050)[0] for f in MATCH[sp]])
         probe = os.path.join(tempfile.mkdtemp(), "probe.wav")
-        piper(model_dir, model, spk, "My designation is NOVA. Your reality is collapsing. Good morning, Nexus City. "
+        synth(model_dir, model, spk, "My designation is NOVA. Your reality is collapsing. Good morning, Nexus City. "
               "We are receiving reports of an unidentified phenomenon above the central district. Move. Now.", probe)
         src = librosa.load(probe, sr=22050)[0]
         g = _spectrum(ref) / _spectrum(src)
@@ -553,7 +580,7 @@ def main():
                     # a shout comes out quicker than a conversation (the street's reactions, RX_)
                     pace = 0.86 if lid.startswith("RX_") else 1.0
                     if not os.path.exists(wav):
-                        piper(model_dir, model, spk, speakable(text), wav, pace)
+                        synth(model_dir, model, spk, speakable(text), wav, pace)
                         if sp in MATCH:
                             eq_match(model_dir, model, spk, sp, wav)
                     ffmpeg(wav, out, FX[fx])
@@ -564,7 +591,7 @@ def main():
                             break
                         print("silent take, again:", lid + var, flush=True)
                         os.remove(wav)
-                        piper(model_dir, model, spk, speakable(text), wav, pace)
+                        synth(model_dir, model, spk, speakable(text), wav, pace)
                         if sp in MATCH:
                             eq_match(model_dir, model, spk, sp, wav)
                         ffmpeg(wav, out, FX[fx])
