@@ -135,8 +135,8 @@ static func decal(v, tex_path: String, at: Vector3, yaw: float, w: float, h: flo
 
 # ------------------------------------------------------------------------------------------------ the ground
 static func _ground(v, rng: RandomNumberGenerator, tropic: bool) -> void:
-	var dirt = Materials.pbr("rocky_trail" if not tropic else "coast_sand_01", Color(0.75, 0.68, 0.58) if not tropic else Color(0.82, 0.76, 0.66), 3.0)
-	var road = Materials.pbr("asphalt_02", Color(0.62, 0.6, 0.58), 4.0, 1.1)
+	var dirt = Materials.pbr("dirt" if not tropic else "coast_sand_02", Color(0.82, 0.76, 0.68) if not tropic else Color(0.86, 0.8, 0.7), 3.0)
+	var road = Materials.pbr("road_damaged", Color(0.78, 0.76, 0.74), 5.0, 1.1)
 	var patch = Materials.pbr("asphalt_02", Color(0.34, 0.33, 0.32), 3.0, 1.0)
 	var walk = Materials.pbr("dirty_concrete", Color(0.78, 0.75, 0.7), 2.5)
 	var gravel = Materials.pbr("gravel_concrete", Color(0.7, 0.66, 0.6), 2.0)
@@ -197,10 +197,10 @@ static func _row(v, rng: RandomNumberGenerator, side: float, z0: float, z1: floa
 		_house(v, rng, Vector3(side * (set_back + d * 0.5), 0, z - w * 0.5), w, d, floors, side, tropic)
 		z -= w + rng.randf_range(0.0, 1.6)
 
-const WALLS_NEXUS := [["cracked_concrete_wall", Color(0.82, 0.78, 0.72)], ["plastered_wall_04", Color(0.78, 0.74, 0.66)],
+const WALLS_NEXUS := [["cracked_concrete_wall", Color(0.82, 0.78, 0.72)], ["painted_brick", Color(0.85, 0.8, 0.74)], ["grey_plaster", Color(0.84, 0.8, 0.74)],
 	["red_brick_03", Color(0.85, 0.8, 0.76)], ["concrete_wall_008", Color(0.72, 0.7, 0.66)], ["painted_plaster_wall", Color(0.74, 0.7, 0.62)],
 	["factory_wall", Color(0.8, 0.76, 0.7)]]
-const WALLS_NEON := [["painted_plaster_wall", Color(0.98, 0.78, 0.72)], ["painted_plaster_wall", Color(0.7, 0.9, 0.86)],
+const WALLS_NEON := [["white_stucco", Color(0.98, 0.78, 0.72)], ["white_stucco", Color(0.7, 0.9, 0.86)],
 	["plastered_wall_04", Color(1.0, 0.92, 0.66)], ["painted_plaster_wall", Color(0.84, 0.78, 0.96)], ["cracked_concrete_wall", Color(0.92, 0.88, 0.8)],
 	["plastered_wall_04", Color(0.72, 0.84, 0.96)]]
 
