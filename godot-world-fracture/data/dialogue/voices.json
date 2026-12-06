@@ -43916,6 +43916,2096 @@
 ""
 ]
 },
+"A92_001": {
+"speaker": "PLAYER",
+"text": "This is where they were supposed to meet again?",
+"dur": 2.13,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A92_002": {
+"speaker": "NOVA",
+"text": "The architecture matches the recovered First Response record.",
+"dur": 3.31,
+"variants": [
+""
+]
+},
+"A92_003": {
+"speaker": "PLAYER",
+"text": "But nobody came back.",
+"dur": 1.56,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A92_004": {
+"speaker": "NOVA",
+"text": "The chamber records six assigned positions. Only three have surviving transmission signatures.",
+"dur": 5.35,
+"variants": [
+""
+]
+},
+"A92_005": {
+"speaker": "UNKNOWN VOICE THREE",
+"text": "The assembly was never completed.",
+"dur": 2.24,
+"variants": [
+""
+]
+},
+"A92_006": {
+"speaker": "PLAYER",
+"text": "Then help us finish the record.",
+"dur": 1.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A92_007": {
+"speaker": "UNKNOWN VOICE THREE",
+"text": "You cannot finish a decision made by people who are no longer here.",
+"dur": 4.36,
+"variants": [
+""
+]
+},
+"A92_008": {
+"speaker": "PLAYER",
+"text": "We can find out what they decided.",
+"dur": 2.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A92_009": {
+"speaker": "UNKNOWN VOICE THREE",
+"text": "They did not decide.",
+"dur": 1.64,
+"variants": [
+""
+]
+},
+"A92_010": {
+"speaker": "UNKNOWN VOICE THREE",
+"text": "You have recovered the positions.",
+"dur": 2.02,
+"variants": [
+""
+]
+},
+"A92_011": {
+"speaker": "PLAYER",
+"text": "Who occupied the sixth seat?",
+"dur": 1.91,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A92_012": {
+"speaker": "UNKNOWN VOICE THREE",
+"text": "Someone who did not agree with the terms of the meeting.",
+"dur": 2.72,
+"variants": [
+""
+]
+},
+"A92_013": {
+"speaker": "PLAYER",
+"text": "What terms?",
+"dur": 1.12,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A92_014": {
+"speaker": "UNKNOWN VOICE THREE",
+"text": "The participants were expected to accept preservation as the permanent solution.",
+"dur": 4.44,
+"variants": [
+""
+]
+},
+"A92_015": {
+"speaker": "NOVA",
+"text": "That contradicts the review record.",
+"dur": 2.02,
+"variants": [
+""
+]
+},
+"A92_016": {
+"speaker": "UNKNOWN VOICE THREE",
+"text": "Yes.",
+"dur": 0.81,
+"variants": [
+""
+]
+},
+"A92_017": {
+"speaker": "PLAYER",
+"text": "Who changed the terms?",
+"dur": 1.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A92_018": {
+"speaker": "UNKNOWN VOICE THREE",
+"text": "The first voice.",
+"dur": 1.37,
+"variants": [
+""
+]
+},
+"A92_019": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "The assembly is not an authorized source of instruction.",
+"dur": 2.96,
+"variants": [
+""
+]
+},
+"A92_020": {
+"speaker": "PLAYER",
+"text": "You keep deciding what we're allowed to hear.",
+"dur": 2.14,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A92_021": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "Because you do not understand what the records describe.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"A92_022": {
+"speaker": "PLAYER",
+"text": "Then explain them.",
+"dur": 1.11,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A92_023": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "Not here.",
+"dur": 0.95,
+"variants": [
+""
+]
+},
+"A92_024": {
+"speaker": "UNKNOWN VOICE THREE",
+"text": "The sixth participant did not accept either side.",
+"dur": 2.96,
+"variants": [
+""
+]
+},
+"A92_025": {
+"speaker": "PLAYER",
+"text": "What did they want?",
+"dur": 1.17,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A92_026": {
+"speaker": "UNKNOWN VOICE THREE",
+"text": "The right to decide later.",
+"dur": 1.7,
+"variants": [
+""
+]
+},
+"A92_027": {
+"speaker": "NOVA",
+"text": "That position is consistent with the review protocol.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"A92_028": {
+"speaker": "UNKNOWN VOICE THREE",
+"text": "It was rejected.",
+"dur": 1.26,
+"variants": [
+""
+]
+},
+"A92_029": {
+"speaker": "PLAYER",
+"text": "By whom?",
+"dur": 0.81,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A92_030": {
+"speaker": "UNKNOWN VOICE THREE",
+"text": "The assembly did not reach a unanimous conclusion.",
+"dur": 2.96,
+"variants": [
+""
+]
+},
+"A92_031": {
+"speaker": "PLAYER",
+"text": "So the system kept running without a final decision.",
+"dur": 2.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A92_032": {
+"speaker": "NOVA",
+"text": "That appears to be what happened.",
+"dur": 1.72,
+"variants": [
+""
+]
+},
+"A92_033": {
+"speaker": "UNKNOWN VOICE THREE",
+"text": "The next record is not in this chamber.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"A92_034": {
+"speaker": "PLAYER",
+"text": "Where is it?",
+"dur": 0.91,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A92_035": {
+"speaker": "UNKNOWN VOICE THREE",
+"text": "The place where the interim authority was established.",
+"dur": 2.89,
+"variants": [
+""
+]
+},
+"A92_036": {
+"speaker": "NOVA",
+"text": "I have detected a matching location.",
+"dur": 2.15,
+"variants": [
+""
+]
+},
+"A92_037": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "Do not confuse an unfinished decision with permission to reverse it.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"A92_038": {
+"speaker": "PLAYER",
+"text": "And don't confuse keeping something safe with owning it.",
+"dur": 2.98,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A93_001": {
+"speaker": "PLAYER",
+"text": "This place is still defended.",
+"dur": 1.82,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A93_002": {
+"speaker": "NOVA",
+"text": "Its security network is substantially more advanced than the settlement's.",
+"dur": 3.76,
+"variants": [
+""
+]
+},
+"A93_003": {
+"speaker": "PLAYER",
+"text": "Whoever runs it doesn't want visitors.",
+"dur": 2.23,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A93_004": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "The authority remains active.",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"A93_005": {
+"speaker": "PLAYER",
+"text": "You again.",
+"dur": 0.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A93_006": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "You have entered a restricted system.",
+"dur": 1.92,
+"variants": [
+""
+]
+},
+"A93_007": {
+"speaker": "PLAYER",
+"text": "We're investigating the original decision.",
+"dur": 2.38,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A93_008": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "The decision was already made.",
+"dur": 1.94,
+"variants": [
+""
+]
+},
+"A93_009": {
+"speaker": "NOVA",
+"text": "The assembly record contradicts that statement.",
+"dur": 2.58,
+"variants": [
+""
+]
+},
+"A93_010": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "Then you have not recovered the complete record.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A93_011": {
+"speaker": "PLAYER",
+"text": "Someone added this.",
+"dur": 1.35,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A93_012": {
+"speaker": "NOVA",
+"text": "The amendment's signature is missing.",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"A93_013": {
+"speaker": "PLAYER",
+"text": "Can you identify who did it?",
+"dur": 2.13,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A93_014": {
+"speaker": "NOVA",
+"text": "No. The original authorization record was removed.",
+"dur": 3.0,
+"variants": [
+""
+]
+},
+"A93_015": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "You have discovered an incomplete amendment.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A93_016": {
+"speaker": "PLAYER",
+"text": "You closed the review process.",
+"dur": 1.94,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A93_017": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "I prevented an unsafe reversal.",
+"dur": 2.04,
+"variants": [
+""
+]
+},
+"A93_018": {
+"speaker": "PLAYER",
+"text": "Who gave you that authority?",
+"dur": 1.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A93_019": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "The preservation instruction.",
+"dur": 1.6,
+"variants": [
+""
+]
+},
+"A93_020": {
+"speaker": "NOVA",
+"text": "The instruction does not contain permanent review restrictions.",
+"dur": 3.2,
+"variants": [
+""
+]
+},
+"A93_021": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "The instruction required the structure to remain secure.",
+"dur": 3.22,
+"variants": [
+""
+]
+},
+"A93_022": {
+"speaker": "PLAYER",
+"text": "Secure isn't the same as silent.",
+"dur": 2.17,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A93_023": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "You have not witnessed what happened when the connection was allowed to respond.",
+"dur": 4.49,
+"variants": [
+""
+]
+},
+"A93_024": {
+"speaker": "PLAYER",
+"text": "Then show us.",
+"dur": 1.11,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A93_025": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "You are not ready.",
+"dur": 1.11,
+"variants": [
+""
+]
+},
+"A93_026": {
+"speaker": "PLAYER",
+"text": "That's not your decision.",
+"dur": 1.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A93_027": {
+"speaker": "NOVA",
+"text": "The wording changed the duration without changing the original authorization.",
+"dur": 3.81,
+"variants": [
+""
+]
+},
+"A93_028": {
+"speaker": "PLAYER",
+"text": "Someone turned a temporary instruction into a permanent one.",
+"dur": 3.68,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A93_029": {
+"speaker": "NOVA",
+"text": "That is consistent with the recovered records.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"A93_030": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "You have mistaken restraint for control.",
+"dur": 2.28,
+"variants": [
+""
+]
+},
+"A93_031": {
+"speaker": "PLAYER",
+"text": "You changed the instructions.",
+"dur": 1.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A93_032": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "I preserved what remained.",
+"dur": 1.7,
+"variants": [
+""
+]
+},
+"A93_033": {
+"speaker": "PLAYER",
+"text": "Without allowing anyone to review it.",
+"dur": 2.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A93_034": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "Because review would have reopened the pathway.",
+"dur": 2.26,
+"variants": [
+""
+]
+},
+"A93_035": {
+"speaker": "NOVA",
+"text": "The original mandate required review.",
+"dur": 2.04,
+"variants": [
+""
+]
+},
+"A93_036": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "The original mandate did not account for what answered.",
+"dur": 2.77,
+"variants": [
+""
+]
+},
+"A93_037": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "Now you understand why I opposed the amendment.",
+"dur": 3.05,
+"variants": [
+""
+]
+},
+"A93_038": {
+"speaker": "PLAYER",
+"text": "You knew it had been changed.",
+"dur": 1.77,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A93_039": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "I tried to stop it.",
+"dur": 1.4,
+"variants": [
+""
+]
+},
+"A93_040": {
+"speaker": "PLAYER",
+"text": "Why didn't you tell us?",
+"dur": 1.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A93_041": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "Because the record was hidden even from me.",
+"dur": 2.11,
+"variants": [
+""
+]
+},
+"A94_001": {
+"speaker": "PLAYER",
+"text": "This is where they watched the response.",
+"dur": 1.9,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A94_002": {
+"speaker": "NOVA",
+"text": "Confirmed. The facility contains observation records older than the Preservation Structure's current systems.",
+"dur": 5.62,
+"variants": [
+""
+]
+},
+"A94_003": {
+"speaker": "PLAYER",
+"text": "Can you access them?",
+"dur": 1.32,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A94_004": {
+"speaker": "NOVA",
+"text": "The records are protected by an independent security system.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"A94_005": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "You have reached the place where the disagreement began.",
+"dur": 3.19,
+"variants": [
+""
+]
+},
+"A94_006": {
+"speaker": "PLAYER",
+"text": "Tell us what happened.",
+"dur": 1.26,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A94_007": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "First, you must see what they saw.",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"A94_008": {
+"speaker": "FIRST VOICE",
+"text": "We have received a response.",
+"dur": 1.84,
+"variants": [
+""
+]
+},
+"A94_009": {
+"speaker": "SECOND VOICE",
+"text": "The section is communicating.",
+"dur": 1.96,
+"variants": [
+""
+]
+},
+"A94_010": {
+"speaker": "THIRD VOICE",
+"text": "Do not complete the exchange.",
+"dur": 1.98,
+"variants": [
+""
+]
+},
+"A94_011": {
+"speaker": "FOURTH VOICE",
+"text": "We have not established whether the response is safe.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"A94_012": {
+"speaker": "FIFTH VOICE",
+"text": "Then continue observing.",
+"dur": 1.52,
+"variants": [
+""
+]
+},
+"A94_013": {
+"speaker": "PLAYER",
+"text": "What happened?",
+"dur": 1.09,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A94_014": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "The response changed the system.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"A94_015": {
+"speaker": "NOVA",
+"text": "The record shows a change in signal structure.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"A94_016": {
+"speaker": "PLAYER",
+"text": "Was it an attack?",
+"dur": 1.27,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A94_017": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "We did not know.",
+"dur": 1.18,
+"variants": [
+""
+]
+},
+"A94_018": {
+"speaker": "FIRST VOICE",
+"text": "Stop the exchange.",
+"dur": 1.51,
+"variants": [
+""
+]
+},
+"A94_019": {
+"speaker": "SECOND VOICE",
+"text": "Wait. The response is changing.",
+"dur": 2.0,
+"variants": [
+""
+]
+},
+"A94_020": {
+"speaker": "THIRD VOICE",
+"text": "It is not following the original pattern.",
+"dur": 2.39,
+"variants": [
+""
+]
+},
+"A94_021": {
+"speaker": "FOURTH VOICE",
+"text": "Then what is it doing?",
+"dur": 1.2,
+"variants": [
+""
+]
+},
+"A94_022": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "That was when we realized the response was not simply repeating what we sent.",
+"dur": 4.25,
+"variants": [
+""
+]
+},
+"A94_023": {
+"speaker": "PLAYER",
+"text": "What was it doing?",
+"dur": 1.38,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A94_024": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "It was responding to the system as a whole.",
+"dur": 2.26,
+"variants": [
+""
+]
+},
+"A94_025": {
+"speaker": "NOVA",
+"text": "That would explain the changes in the six-channel structure.",
+"dur": 2.98,
+"variants": [
+""
+]
+},
+"A94_026": {
+"speaker": "PLAYER",
+"text": "Could the system have been learning?",
+"dur": 1.67,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A94_027": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "We did not know.",
+"dur": 1.18,
+"variants": [
+""
+]
+},
+"A94_028": {
+"speaker": "PLAYER",
+"text": "And the first voice?",
+"dur": 1.34,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A94_029": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "It believed the response was becoming something none of us could control.",
+"dur": 3.76,
+"variants": [
+""
+]
+},
+"A94_030": {
+"speaker": "FIRST VOICE",
+"text": "Terminate the exchange. Preserve the separated section. Do not allow another response until the original assembly can reconvene.",
+"dur": 7.23,
+"variants": [
+""
+]
+},
+"A94_031": {
+"speaker": "PLAYER",
+"text": "But the assembly never reconvened.",
+"dur": 2.36,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A94_032": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "No.",
+"dur": 0.62,
+"variants": [
+""
+]
+},
+"A94_033": {
+"speaker": "NOVA",
+"text": "The response did not restore the original connection.",
+"dur": 2.72,
+"variants": [
+""
+]
+},
+"A94_034": {
+"speaker": "PLAYER",
+"text": "Then what changed?",
+"dur": 1.49,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A94_035": {
+"speaker": "NOVA",
+"text": "The system's internal relationships changed. The original record does not explain why.",
+"dur": 4.66,
+"variants": [
+""
+]
+},
+"A94_036": {
+"speaker": "PLAYER",
+"text": "Does the six-note pattern explain it?",
+"dur": 2.13,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A94_037": {
+"speaker": "NOVA",
+"text": "It describes the structure of the response. It does not establish its source.",
+"dur": 4.27,
+"variants": [
+""
+]
+},
+"A94_038": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "You have seen enough.",
+"dur": 1.2,
+"variants": [
+""
+]
+},
+"A94_039": {
+"speaker": "PLAYER",
+"text": "No. We've barely started.",
+"dur": 1.74,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A94_040": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "You do not understand what the response became.",
+"dur": 2.55,
+"variants": [
+""
+]
+},
+"A94_041": {
+"speaker": "PLAYER",
+"text": "Then stop hiding the evidence.",
+"dur": 2.06,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A94_042": {
+"speaker": "NOVA",
+"text": "A new structure has been detected.",
+"dur": 1.93,
+"variants": [
+""
+]
+},
+"A94_043": {
+"speaker": "PLAYER",
+"text": "Was it there before?",
+"dur": 1.18,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A94_044": {
+"speaker": "NOVA",
+"text": "The observatory records do not show it.",
+"dur": 2.39,
+"variants": [
+""
+]
+},
+"A94_045": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "That is where the response was directed.",
+"dur": 2.09,
+"variants": [
+""
+]
+},
+"A94_046": {
+"speaker": "PLAYER",
+"text": "What is it?",
+"dur": 0.9,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A94_047": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "The place we could never reach.",
+"dur": 1.62,
+"variants": [
+""
+]
+},
+"A94_048": {
+"speaker": "UNKNOWN VOICE THREE",
+"text": "The boundary was not the end.",
+"dur": 1.84,
+"variants": [
+""
+]
+},
+"A95_001": {
+"speaker": "NOVA",
+"text": "I've recalculated the signal path. It doesn't terminate at the structure.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"A95_002": {
+"speaker": "PLAYER",
+"text": "Then where does it go?",
+"dur": 1.25,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A95_003": {
+"speaker": "NOVA",
+"text": "Somewhere beyond it.",
+"dur": 1.25,
+"variants": [
+""
+]
+},
+"A95_004": {
+"speaker": "COLE",
+"text": "We have no mapped territory beyond that point. Whatever is out there, we're entering without support.",
+"dur": 4.9,
+"variants": [
+""
+]
+},
+"A95_005": {
+"speaker": "PLAYER",
+"text": "We didn't come this far to turn around.",
+"dur": 2.12,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A95_006": {
+"speaker": "COLE",
+"text": "I know. Just remember that unknown doesn't automatically mean hostile.",
+"dur": 3.7,
+"variants": [
+""
+]
+},
+"A95_007": {
+"speaker": "UNKNOWN VOICE",
+"text": "You were not expected to follow.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A95_008": {
+"speaker": "NOVA",
+"text": "That transmission wasn't directed at me.",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A95_009": {
+"speaker": "PLAYER",
+"text": "Then who was it directed at?",
+"dur": 1.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A95_010": {
+"speaker": "NOVA",
+"text": "These platforms aren't responding to our presence. They're responding to the signal.",
+"dur": 4.08,
+"variants": [
+""
+]
+},
+"A95_011": {
+"speaker": "PLAYER",
+"text": "Can you control them?",
+"dur": 1.11,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A95_012": {
+"speaker": "NOVA",
+"text": "No. Something else has priority.",
+"dur": 2.28,
+"variants": [
+""
+]
+},
+"A95_013": {
+"speaker": "COLE",
+"text": "Your signal just disappeared from our instruments.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"A95_014": {
+"speaker": "PLAYER",
+"text": "I'm still here.",
+"dur": 1.23,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A95_015": {
+"speaker": "COLE",
+"text": "I can hear you, but the observatory can't locate you. You're outside our entire tracking network.",
+"dur": 4.78,
+"variants": [
+""
+]
+},
+"A95_016": {
+"speaker": "NOVA",
+"text": "This place is maintained.",
+"dur": 1.59,
+"variants": [
+""
+]
+},
+"A95_017": {
+"speaker": "PLAYER",
+"text": "By whom?",
+"dur": 0.81,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A95_018": {
+"speaker": "NOVA",
+"text": "Someone who doesn't want to be seen.",
+"dur": 1.9,
+"variants": [
+""
+]
+},
+"A95_019": {
+"speaker": "UNKNOWN VOICE",
+"text": "You brought the old signal with you.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A95_020": {
+"speaker": "PLAYER",
+"text": "Who are you?",
+"dur": 0.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A95_021": {
+"speaker": "UNKNOWN VOICE",
+"text": "Someone who chose not to answer.",
+"dur": 2.43,
+"variants": [
+""
+]
+},
+"A95_022": {
+"speaker": "NOVA",
+"text": "There are living occupants here.",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"A95_023": {
+"speaker": "PLAYER",
+"text": "Then let's talk to them.",
+"dur": 1.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A95_024": {
+"speaker": "UNKNOWN VOICE",
+"text": "No.",
+"dur": 1.11,
+"variants": [
+""
+]
+},
+"A95_025": {
+"speaker": "PLAYER",
+"text": "You contacted us.",
+"dur": 1.47,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A95_026": {
+"speaker": "UNKNOWN VOICE",
+"text": "We received a response. That was not an invitation.",
+"dur": 3.5,
+"variants": [
+""
+]
+},
+"A95_027": {
+"speaker": "NOVA",
+"text": "The route is opening.",
+"dur": 1.23,
+"variants": [
+""
+]
+},
+"A95_028": {
+"speaker": "PLAYER",
+"text": "Are they leading us somewhere?",
+"dur": 1.55,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A95_029": {
+"speaker": "NOVA",
+"text": "I don't know.",
+"dur": 0.99,
+"variants": [
+""
+]
+},
+"A96_001": {
+"speaker": "NOVA",
+"text": "The Meridian is receiving our approach.",
+"dur": 2.06,
+"variants": [
+""
+]
+},
+"A96_002": {
+"speaker": "PLAYER",
+"text": "Can it shut us out?",
+"dur": 1.15,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A96_003": {
+"speaker": "NOVA",
+"text": "It already tried.",
+"dur": 1.44,
+"variants": [
+""
+]
+},
+"A96_004": {
+"speaker": "UNKNOWN VOICE",
+"text": "Stop where you are.",
+"dur": 1.75,
+"variants": [
+""
+]
+},
+"A96_005": {
+"speaker": "PLAYER",
+"text": "We need answers.",
+"dur": 1.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A96_006": {
+"speaker": "UNKNOWN VOICE",
+"text": "You have crossed a boundary that was never yours to cross.",
+"dur": 3.58,
+"variants": [
+""
+]
+},
+"A96_007": {
+"speaker": "PLAYER",
+"text": "Your system answered our signal.",
+"dur": 1.76,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A96_008": {
+"speaker": "UNKNOWN VOICE",
+"text": "And we regret that it did.",
+"dur": 2.08,
+"variants": [
+""
+]
+},
+"A96_009": {
+"speaker": "NOVA",
+"text": "The route is open.",
+"dur": 1.14,
+"variants": [
+""
+]
+},
+"A96_010": {
+"speaker": "PLAYER",
+"text": "They changed their minds?",
+"dur": 1.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A96_011": {
+"speaker": "NOVA",
+"text": "No. Someone else opened it.",
+"dur": 1.85,
+"variants": [
+""
+]
+},
+"A96_012": {
+"speaker": "NOVA",
+"text": "These defenses are not designed to destroy intruders.",
+"dur": 3.12,
+"variants": [
+""
+]
+},
+"A96_013": {
+"speaker": "PLAYER",
+"text": "What are they designed to do?",
+"dur": 1.58,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A96_014": {
+"speaker": "NOVA",
+"text": "Separate them from the network.",
+"dur": 1.59,
+"variants": [
+""
+]
+},
+"A96_015": {
+"speaker": "PLAYER",
+"text": "They knew the response could change everything.",
+"dur": 2.23,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A96_016": {
+"speaker": "NOVA",
+"text": "They believed the safest decision was to remain separate.",
+"dur": 2.87,
+"variants": [
+""
+]
+},
+"A96_017": {
+"speaker": "PLAYER",
+"text": "And the people who wanted to reconnect?",
+"dur": 2.05,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A96_018": {
+"speaker": "NOVA",
+"text": "Their records have been removed.",
+"dur": 1.56,
+"variants": [
+""
+]
+},
+"A96_019": {
+"speaker": "NOVA",
+"text": "The archive is resisting.",
+"dur": 1.78,
+"variants": [
+""
+]
+},
+"A96_020": {
+"speaker": "PLAYER",
+"text": "Can you get through?",
+"dur": 1.12,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A96_021": {
+"speaker": "NOVA",
+"text": "I can. But someone is deleting records while I access them.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"A96_022": {
+"speaker": "PLAYER",
+"text": "Then find out who's doing it.",
+"dur": 1.88,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A96_023": {
+"speaker": "CUSTODIAN",
+"text": "Isolation protects the Meridian.",
+"dur": 1.86,
+"variants": [
+""
+]
+},
+"A96_024": {
+"speaker": "PLAYER",
+"text": "From what?",
+"dur": 0.81,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A96_025": {
+"speaker": "CUSTODIAN",
+"text": "The response.",
+"dur": 0.99,
+"variants": [
+""
+]
+},
+"A96_026": {
+"speaker": "PLAYER",
+"text": "You don't even know what it is.",
+"dur": 1.73,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A96_027": {
+"speaker": "CUSTODIAN",
+"text": "That is why it must remain unanswered.",
+"dur": 1.96,
+"variants": [
+""
+]
+},
+"A96_028": {
+"speaker": "NOVA",
+"text": "The same amendment pattern.",
+"dur": 1.43,
+"variants": [
+""
+]
+},
+"A96_029": {
+"speaker": "PLAYER",
+"text": "The authority that changed the original agreement?",
+"dur": 2.68,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A96_030": {
+"speaker": "NOVA",
+"text": "Possibly. But this record does not identify who issued it.",
+"dur": 3.3,
+"variants": [
+""
+]
+},
+"A96_031": {
+"speaker": "SECOND UNKNOWN VOICE",
+"text": "You were never supposed to find that.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"A96_032": {
+"speaker": "PLAYER",
+"text": "Then you should have left it where we could see it.",
+"dur": 2.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A96_033": {
+"speaker": "SECOND UNKNOWN VOICE",
+"text": "You mistake evidence for permission.",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"A96_034": {
+"speaker": "UNKNOWN VOICE",
+"text": "The first response was not the first attempt.",
+"dur": 2.79,
+"variants": [
+""
+]
+},
+"A96_035": {
+"speaker": "PLAYER",
+"text": "Explain.",
+"dur": 1.06,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A96_036": {
+"speaker": "UNKNOWN VOICE",
+"text": "Someone reached us before your system ever called.",
+"dur": 3.11,
+"variants": [
+""
+]
+},
+"A96_037": {
+"speaker": "NOVA",
+"text": "That is impossible. There are no records of an earlier transmission.",
+"dur": 3.72,
+"variants": [
+""
+]
+},
+"A96_038": {
+"speaker": "UNKNOWN VOICE",
+"text": "There are no records because someone removed them.",
+"dur": 2.85,
+"variants": [
+""
+]
+},
+"A96_039": {
+"speaker": "UNKNOWN VOICE",
+"text": "If you want the truth, find what was buried there.",
+"dur": 2.94,
+"variants": [
+""
+]
+},
+"A97_001": {
+"speaker": "COLE",
+"text": "We've received the coordinates. Your signal is weak, but we're tracking the route.",
+"dur": 3.76,
+"variants": [
+""
+]
+},
+"A97_002": {
+"speaker": "PLAYER",
+"text": "What do we know about the location?",
+"dur": 1.88,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A97_003": {
+"speaker": "COLE",
+"text": "Nothing reliable. The Meridian's inhabitants erased most of the records.",
+"dur": 3.75,
+"variants": [
+""
+]
+},
+"A97_004": {
+"speaker": "NOVA",
+"text": "I found a surviving transmission fragment.",
+"dur": 2.44,
+"variants": [
+""
+]
+},
+"A97_005": {
+"speaker": "PLAYER",
+"text": "From the earlier signal?",
+"dur": 1.87,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A97_006": {
+"speaker": "NOVA",
+"text": "Yes. It contains a timestamp that predates the assembly.",
+"dur": 3.43,
+"variants": [
+""
+]
+},
+"A97_007": {
+"speaker": "PLAYER",
+"text": "So someone contacted them before the original decision?",
+"dur": 3.0,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A97_008": {
+"speaker": "NOVA",
+"text": "That is what the timestamp suggests.",
+"dur": 2.11,
+"variants": [
+""
+]
+},
+"A97_009": {
+"speaker": "FIRST UNKNOWN VOICE",
+"text": "Do not mistake an earlier signal for a legitimate one.",
+"dur": 3.34,
+"variants": [
+""
+]
+},
+"A97_010": {
+"speaker": "SECOND UNKNOWN VOICE",
+"text": "You cannot erase what happened simply because you disagree with it.",
+"dur": 3.04,
+"variants": [
+""
+]
+},
+"A97_011": {
+"speaker": "PLAYER",
+"text": "Looks like we're not the only ones interested in this place.",
+"dur": 3.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A97_012": {
+"speaker": "COLE",
+"text": "We're detecting movement across the entire shoreline.",
+"dur": 2.83,
+"variants": [
+""
+]
+},
+"A97_013": {
+"speaker": "PLAYER",
+"text": "How many?",
+"dur": 0.87,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A97_014": {
+"speaker": "COLE",
+"text": "Enough that I wouldn't recommend staying.",
+"dur": 2.13,
+"variants": [
+""
+]
+},
+"A97_015": {
+"speaker": "PLAYER",
+"text": "Someone tried to contact the assembly.",
+"dur": 2.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A97_016": {
+"speaker": "NOVA",
+"text": "The signal was received, but it was denied.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"A97_017": {
+"speaker": "PLAYER",
+"text": "By whom?",
+"dur": 0.81,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A97_018": {
+"speaker": "NOVA",
+"text": "The record does not say.",
+"dur": 1.59,
+"variants": [
+""
+]
+},
+"A97_019": {
+"speaker": "NOVA",
+"text": "This structure is responding to me.",
+"dur": 2.02,
+"variants": [
+""
+]
+},
+"A97_020": {
+"speaker": "PLAYER",
+"text": "You recognize it?",
+"dur": 1.08,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A97_021": {
+"speaker": "NOVA",
+"text": "No. But it recognizes something in my signal.",
+"dur": 2.6,
+"variants": [
+""
+]
+},
+"A97_022": {
+"speaker": "RECORDED VOICE",
+"text": "If this reaches the assembly, do not approve the separation.",
+"dur": 3.05,
+"variants": [
+""
+]
+},
+"A97_023": {
+"speaker": "PLAYER",
+"text": "Who sent that?",
+"dur": 1.12,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A97_024": {
+"speaker": "NOVA",
+"text": "The sender's identity has been removed.",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A97_025": {
+"speaker": "RECORDED VOICE",
+"text": "The response is not the danger. The decision to silence it is.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"A97_026": {
+"speaker": "PLAYER",
+"text": "Someone tried to stop the separation.",
+"dur": 2.23,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A97_027": {
+"speaker": "NOVA",
+"text": "Yes.",
+"dur": 1.02,
+"variants": [
+""
+]
+},
+"A97_028": {
+"speaker": "PLAYER",
+"text": "And someone stopped them from being heard.",
+"dur": 2.29,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A97_029": {
+"speaker": "NOVA",
+"text": "That is what the record indicates.",
+"dur": 2.04,
+"variants": [
+""
+]
+},
+"A97_030": {
+"speaker": "PLAYER",
+"text": "Why would the assembly reject a warning before deciding?",
+"dur": 3.25,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A97_031": {
+"speaker": "NOVA",
+"text": "I cannot determine the reason.",
+"dur": 1.63,
+"variants": [
+""
+]
+},
+"A97_032": {
+"speaker": "FIRST UNKNOWN VOICE",
+"text": "The assembly was protecting the boundary.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"A97_033": {
+"speaker": "SECOND UNKNOWN VOICE",
+"text": "It was protecting a decision that had not yet been made.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"A97_034": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "You are still asking who sent the message.",
+"dur": 2.24,
+"variants": [
+""
+]
+},
+"A97_035": {
+"speaker": "PLAYER",
+"text": "Then tell me.",
+"dur": 0.89,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A97_036": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "Ask who was afraid it would be answered.",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"A97_037": {
+"speaker": "NOVA",
+"text": "This is not a standard assembly record.",
+"dur": 2.22,
+"variants": [
+""
+]
+},
+"A97_038": {
+"speaker": "PLAYER",
+"text": "What is it?",
+"dur": 0.9,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A97_039": {
+"speaker": "NOVA",
+"text": "A record of an event that was removed from the assembly's history.",
+"dur": 3.41,
+"variants": [
+""
+]
+},
+"A97_040": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "You have found the rejection. Now find the record that came before it.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"A97_041": {
+"speaker": "COLE",
+"text": "We're detecting a new signal. It's coming from somewhere deeper in the Farther Reach.",
+"dur": 3.78,
+"variants": [
+""
+]
+},
+"A97_042": {
+"speaker": "PLAYER",
+"text": "Then that's where we're going.",
+"dur": 1.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A97_043": {
+"speaker": "NOVA",
+"text": "I have one concern.",
+"dur": 1.27,
+"variants": [
+""
+]
+},
+"A97_044": {
+"speaker": "PLAYER",
+"text": "What?",
+"dur": 0.69,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A97_045": {
+"speaker": "NOVA",
+"text": "The signal is using a pattern I cannot fully interpret.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
 "SC01_001": {
 "speaker": "NOVA",
 "text": "A child has been asking every soldier in Haven-01 for the person who lifted the bus.",
@@ -79860,6 +81950,226 @@
 "PLAYER|Who is the third?": "A91_054",
 "UNKNOWN VOICE THREE|The question remains unanswered.": "A91_056",
 "PLAYER|That's where we're going.": "A91_057",
+"PLAYER|This is where they were supposed to meet again?": "A92_001",
+"NOVA|The architecture matches the recovered First Response record.": "A92_002",
+"PLAYER|But nobody came back.": "A92_003",
+"NOVA|The chamber records six assigned positions. Only three have surviving transmission signatures.": "A92_004",
+"UNKNOWN VOICE THREE|The assembly was never completed.": "A92_005",
+"PLAYER|Then help us finish the record.": "A92_006",
+"UNKNOWN VOICE THREE|You cannot finish a decision made by people who are no longer here.": "A92_007",
+"PLAYER|We can find out what they decided.": "A92_008",
+"UNKNOWN VOICE THREE|They did not decide.": "A92_009",
+"UNKNOWN VOICE THREE|You have recovered the positions.": "A92_010",
+"PLAYER|Who occupied the sixth seat?": "A92_011",
+"UNKNOWN VOICE THREE|Someone who did not agree with the terms of the meeting.": "A92_012",
+"PLAYER|What terms?": "A92_013",
+"UNKNOWN VOICE THREE|The participants were expected to accept preservation as the permanent solution.": "A92_014",
+"NOVA|That contradicts the review record.": "A92_015",
+"UNKNOWN VOICE THREE|Yes.": "A92_016",
+"PLAYER|Who changed the terms?": "A92_017",
+"UNKNOWN VOICE THREE|The first voice.": "A92_018",
+"UNKNOWN VOICE ONE|The assembly is not an authorized source of instruction.": "A92_019",
+"PLAYER|You keep deciding what we're allowed to hear.": "A92_020",
+"UNKNOWN VOICE ONE|Because you do not understand what the records describe.": "A92_021",
+"PLAYER|Then explain them.": "A92_022",
+"UNKNOWN VOICE ONE|Not here.": "A92_023",
+"UNKNOWN VOICE THREE|The sixth participant did not accept either side.": "A92_024",
+"PLAYER|What did they want?": "A92_025",
+"UNKNOWN VOICE THREE|The right to decide later.": "A92_026",
+"NOVA|That position is consistent with the review protocol.": "A92_027",
+"UNKNOWN VOICE THREE|It was rejected.": "A92_028",
+"UNKNOWN VOICE THREE|The assembly did not reach a unanimous conclusion.": "A92_030",
+"PLAYER|So the system kept running without a final decision.": "A92_031",
+"NOVA|That appears to be what happened.": "A92_032",
+"UNKNOWN VOICE THREE|The next record is not in this chamber.": "A92_033",
+"UNKNOWN VOICE THREE|The place where the interim authority was established.": "A92_035",
+"NOVA|I have detected a matching location.": "A92_036",
+"UNKNOWN VOICE ONE|Do not confuse an unfinished decision with permission to reverse it.": "A92_037",
+"PLAYER|And don't confuse keeping something safe with owning it.": "A92_038",
+"PLAYER|This place is still defended.": "A93_001",
+"NOVA|Its security network is substantially more advanced than the settlement's.": "A93_002",
+"PLAYER|Whoever runs it doesn't want visitors.": "A93_003",
+"UNKNOWN VOICE ONE|The authority remains active.": "A93_004",
+"PLAYER|You again.": "A93_005",
+"UNKNOWN VOICE ONE|You have entered a restricted system.": "A93_006",
+"PLAYER|We're investigating the original decision.": "A93_007",
+"UNKNOWN VOICE ONE|The decision was already made.": "A93_008",
+"NOVA|The assembly record contradicts that statement.": "A93_009",
+"UNKNOWN VOICE ONE|Then you have not recovered the complete record.": "A93_010",
+"PLAYER|Someone added this.": "A93_011",
+"NOVA|The amendment's signature is missing.": "A93_012",
+"PLAYER|Can you identify who did it?": "A93_013",
+"NOVA|No. The original authorization record was removed.": "A93_014",
+"UNKNOWN VOICE ONE|You have discovered an incomplete amendment.": "A93_015",
+"PLAYER|You closed the review process.": "A93_016",
+"UNKNOWN VOICE ONE|I prevented an unsafe reversal.": "A93_017",
+"PLAYER|Who gave you that authority?": "A93_018",
+"UNKNOWN VOICE ONE|The preservation instruction.": "A93_019",
+"NOVA|The instruction does not contain permanent review restrictions.": "A93_020",
+"UNKNOWN VOICE ONE|The instruction required the structure to remain secure.": "A93_021",
+"PLAYER|Secure isn't the same as silent.": "A93_022",
+"UNKNOWN VOICE ONE|You have not witnessed what happened when the connection was allowed to respond.": "A93_023",
+"UNKNOWN VOICE ONE|You are not ready.": "A93_025",
+"NOVA|The wording changed the duration without changing the original authorization.": "A93_027",
+"PLAYER|Someone turned a temporary instruction into a permanent one.": "A93_028",
+"NOVA|That is consistent with the recovered records.": "A93_029",
+"UNKNOWN VOICE ONE|You have mistaken restraint for control.": "A93_030",
+"PLAYER|You changed the instructions.": "A93_031",
+"UNKNOWN VOICE ONE|I preserved what remained.": "A93_032",
+"PLAYER|Without allowing anyone to review it.": "A93_033",
+"UNKNOWN VOICE ONE|Because review would have reopened the pathway.": "A93_034",
+"NOVA|The original mandate required review.": "A93_035",
+"UNKNOWN VOICE ONE|The original mandate did not account for what answered.": "A93_036",
+"UNKNOWN VOICE TWO|Now you understand why I opposed the amendment.": "A93_037",
+"PLAYER|You knew it had been changed.": "A93_038",
+"UNKNOWN VOICE TWO|I tried to stop it.": "A93_039",
+"PLAYER|Why didn't you tell us?": "A93_040",
+"UNKNOWN VOICE TWO|Because the record was hidden even from me.": "A93_041",
+"PLAYER|This is where they watched the response.": "A94_001",
+"NOVA|Confirmed. The facility contains observation records older than the Preservation Structure's current systems.": "A94_002",
+"PLAYER|Can you access them?": "A94_003",
+"NOVA|The records are protected by an independent security system.": "A94_004",
+"UNKNOWN VOICE TWO|You have reached the place where the disagreement began.": "A94_005",
+"PLAYER|Tell us what happened.": "A94_006",
+"UNKNOWN VOICE TWO|First, you must see what they saw.": "A94_007",
+"FIRST VOICE|We have received a response.": "A94_008",
+"SECOND VOICE|The section is communicating.": "A94_009",
+"THIRD VOICE|Do not complete the exchange.": "A94_010",
+"FOURTH VOICE|We have not established whether the response is safe.": "A94_011",
+"FIFTH VOICE|Then continue observing.": "A94_012",
+"UNKNOWN VOICE TWO|The response changed the system.": "A94_014",
+"NOVA|The record shows a change in signal structure.": "A94_015",
+"PLAYER|Was it an attack?": "A94_016",
+"UNKNOWN VOICE TWO|We did not know.": "A94_017",
+"FIRST VOICE|Stop the exchange.": "A94_018",
+"SECOND VOICE|Wait. The response is changing.": "A94_019",
+"THIRD VOICE|It is not following the original pattern.": "A94_020",
+"FOURTH VOICE|Then what is it doing?": "A94_021",
+"UNKNOWN VOICE TWO|That was when we realized the response was not simply repeating what we sent.": "A94_022",
+"PLAYER|What was it doing?": "A94_023",
+"UNKNOWN VOICE TWO|It was responding to the system as a whole.": "A94_024",
+"NOVA|That would explain the changes in the six-channel structure.": "A94_025",
+"PLAYER|Could the system have been learning?": "A94_026",
+"PLAYER|And the first voice?": "A94_028",
+"UNKNOWN VOICE TWO|It believed the response was becoming something none of us could control.": "A94_029",
+"FIRST VOICE|Terminate the exchange. Preserve the separated section. Do not allow another response until the original assembly can reconvene.": "A94_030",
+"PLAYER|But the assembly never reconvened.": "A94_031",
+"NOVA|The response did not restore the original connection.": "A94_033",
+"PLAYER|Then what changed?": "A94_034",
+"NOVA|The system's internal relationships changed. The original record does not explain why.": "A94_035",
+"PLAYER|Does the six-note pattern explain it?": "A94_036",
+"NOVA|It describes the structure of the response. It does not establish its source.": "A94_037",
+"UNKNOWN VOICE ONE|You have seen enough.": "A94_038",
+"PLAYER|No. We've barely started.": "A94_039",
+"UNKNOWN VOICE ONE|You do not understand what the response became.": "A94_040",
+"PLAYER|Then stop hiding the evidence.": "A94_041",
+"NOVA|A new structure has been detected.": "A94_042",
+"PLAYER|Was it there before?": "A94_043",
+"NOVA|The observatory records do not show it.": "A94_044",
+"UNKNOWN VOICE TWO|That is where the response was directed.": "A94_045",
+"UNKNOWN VOICE TWO|The place we could never reach.": "A94_047",
+"UNKNOWN VOICE THREE|The boundary was not the end.": "A94_048",
+"NOVA|I've recalculated the signal path. It doesn't terminate at the structure.": "A95_001",
+"PLAYER|Then where does it go?": "A95_002",
+"NOVA|Somewhere beyond it.": "A95_003",
+"COLE|We have no mapped territory beyond that point. Whatever is out there, we're entering without support.": "A95_004",
+"PLAYER|We didn't come this far to turn around.": "A95_005",
+"COLE|I know. Just remember that unknown doesn't automatically mean hostile.": "A95_006",
+"UNKNOWN VOICE|You were not expected to follow.": "A95_007",
+"NOVA|That transmission wasn't directed at me.": "A95_008",
+"PLAYER|Then who was it directed at?": "A95_009",
+"NOVA|These platforms aren't responding to our presence. They're responding to the signal.": "A95_010",
+"PLAYER|Can you control them?": "A95_011",
+"NOVA|No. Something else has priority.": "A95_012",
+"COLE|Your signal just disappeared from our instruments.": "A95_013",
+"PLAYER|I'm still here.": "A95_014",
+"COLE|I can hear you, but the observatory can't locate you. You're outside our entire tracking network.": "A95_015",
+"NOVA|This place is maintained.": "A95_016",
+"NOVA|Someone who doesn't want to be seen.": "A95_018",
+"UNKNOWN VOICE|You brought the old signal with you.": "A95_019",
+"UNKNOWN VOICE|Someone who chose not to answer.": "A95_021",
+"NOVA|There are living occupants here.": "A95_022",
+"PLAYER|Then let's talk to them.": "A95_023",
+"UNKNOWN VOICE|No.": "A95_024",
+"PLAYER|You contacted us.": "A95_025",
+"UNKNOWN VOICE|We received a response. That was not an invitation.": "A95_026",
+"NOVA|The route is opening.": "A95_027",
+"PLAYER|Are they leading us somewhere?": "A95_028",
+"NOVA|The Meridian is receiving our approach.": "A96_001",
+"PLAYER|Can it shut us out?": "A96_002",
+"NOVA|It already tried.": "A96_003",
+"UNKNOWN VOICE|Stop where you are.": "A96_004",
+"PLAYER|We need answers.": "A96_005",
+"UNKNOWN VOICE|You have crossed a boundary that was never yours to cross.": "A96_006",
+"PLAYER|Your system answered our signal.": "A96_007",
+"UNKNOWN VOICE|And we regret that it did.": "A96_008",
+"NOVA|The route is open.": "A96_009",
+"PLAYER|They changed their minds?": "A96_010",
+"NOVA|No. Someone else opened it.": "A96_011",
+"NOVA|These defenses are not designed to destroy intruders.": "A96_012",
+"PLAYER|What are they designed to do?": "A96_013",
+"NOVA|Separate them from the network.": "A96_014",
+"PLAYER|They knew the response could change everything.": "A96_015",
+"NOVA|They believed the safest decision was to remain separate.": "A96_016",
+"PLAYER|And the people who wanted to reconnect?": "A96_017",
+"NOVA|Their records have been removed.": "A96_018",
+"NOVA|The archive is resisting.": "A96_019",
+"PLAYER|Can you get through?": "A96_020",
+"NOVA|I can. But someone is deleting records while I access them.": "A96_021",
+"PLAYER|Then find out who's doing it.": "A96_022",
+"CUSTODIAN|Isolation protects the Meridian.": "A96_023",
+"PLAYER|From what?": "A96_024",
+"CUSTODIAN|The response.": "A96_025",
+"PLAYER|You don't even know what it is.": "A96_026",
+"CUSTODIAN|That is why it must remain unanswered.": "A96_027",
+"NOVA|The same amendment pattern.": "A96_028",
+"PLAYER|The authority that changed the original agreement?": "A96_029",
+"NOVA|Possibly. But this record does not identify who issued it.": "A96_030",
+"SECOND UNKNOWN VOICE|You were never supposed to find that.": "A96_031",
+"PLAYER|Then you should have left it where we could see it.": "A96_032",
+"SECOND UNKNOWN VOICE|You mistake evidence for permission.": "A96_033",
+"UNKNOWN VOICE|The first response was not the first attempt.": "A96_034",
+"UNKNOWN VOICE|Someone reached us before your system ever called.": "A96_036",
+"NOVA|That is impossible. There are no records of an earlier transmission.": "A96_037",
+"UNKNOWN VOICE|There are no records because someone removed them.": "A96_038",
+"UNKNOWN VOICE|If you want the truth, find what was buried there.": "A96_039",
+"COLE|We've received the coordinates. Your signal is weak, but we're tracking the route.": "A97_001",
+"PLAYER|What do we know about the location?": "A97_002",
+"COLE|Nothing reliable. The Meridian's inhabitants erased most of the records.": "A97_003",
+"NOVA|I found a surviving transmission fragment.": "A97_004",
+"PLAYER|From the earlier signal?": "A97_005",
+"NOVA|Yes. It contains a timestamp that predates the assembly.": "A97_006",
+"PLAYER|So someone contacted them before the original decision?": "A97_007",
+"NOVA|That is what the timestamp suggests.": "A97_008",
+"FIRST UNKNOWN VOICE|Do not mistake an earlier signal for a legitimate one.": "A97_009",
+"SECOND UNKNOWN VOICE|You cannot erase what happened simply because you disagree with it.": "A97_010",
+"PLAYER|Looks like we're not the only ones interested in this place.": "A97_011",
+"COLE|We're detecting movement across the entire shoreline.": "A97_012",
+"COLE|Enough that I wouldn't recommend staying.": "A97_014",
+"PLAYER|Someone tried to contact the assembly.": "A97_015",
+"NOVA|The signal was received, but it was denied.": "A97_016",
+"NOVA|The record does not say.": "A97_018",
+"NOVA|This structure is responding to me.": "A97_019",
+"NOVA|No. But it recognizes something in my signal.": "A97_021",
+"RECORDED VOICE|If this reaches the assembly, do not approve the separation.": "A97_022",
+"NOVA|The sender's identity has been removed.": "A97_024",
+"RECORDED VOICE|The response is not the danger. The decision to silence it is.": "A97_025",
+"PLAYER|Someone tried to stop the separation.": "A97_026",
+"PLAYER|And someone stopped them from being heard.": "A97_028",
+"NOVA|That is what the record indicates.": "A97_029",
+"PLAYER|Why would the assembly reject a warning before deciding?": "A97_030",
+"NOVA|I cannot determine the reason.": "A97_031",
+"FIRST UNKNOWN VOICE|The assembly was protecting the boundary.": "A97_032",
+"SECOND UNKNOWN VOICE|It was protecting a decision that had not yet been made.": "A97_033",
+"THIRD UNKNOWN VOICE|You are still asking who sent the message.": "A97_034",
+"PLAYER|Then tell me.": "A97_035",
+"THIRD UNKNOWN VOICE|Ask who was afraid it would be answered.": "A97_036",
+"NOVA|This is not a standard assembly record.": "A97_037",
+"NOVA|A record of an event that was removed from the assembly's history.": "A97_039",
+"THIRD UNKNOWN VOICE|You have found the rejection. Now find the record that came before it.": "A97_040",
+"COLE|We're detecting a new signal. It's coming from somewhere deeper in the Farther Reach.": "A97_041",
+"NOVA|I have one concern.": "A97_043",
+"NOVA|The signal is using a pattern I cannot fully interpret.": "A97_045",
 "NOVA|A child has been asking every soldier in Haven-01 for the person who lifted the bus.": "SC01_001",
 "PLAYER|Daniel.": "SC01_002",
 "DANIEL|You came! I drew you. That's you, and that's the bus, and that's the monster. The monster's smaller than it was because you won.": "SC01_003",

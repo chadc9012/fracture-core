@@ -1,5 +1,5 @@
-"""Chapter 8 — The Voices Beyond, Missions 89–91: the owner's full scripts (Dec 6, docs/story/fracture-descent/
-conv-5-missions-65-onward.txt), every spoken line verbatim and in the script's order, read by place through R(…, CONV5);
+"""Chapter 8 — The Voices Beyond, Missions 89–97: the owner's full scripts (Dec 6, docs/story/fracture-descent/
+conv-5-missions-65-onward.txt for 89–91, conv-6-missions-92-onward.txt for 92 on), every spoken line verbatim and in the script's order, read by place through R(…, CONV5);
 drafted by tools/campaign/script_chapters.py. Every boss is a campaign boss (never a one-claim unique encounter)."""
 from common import *
 
@@ -39,9 +39,77 @@ MISSIONS = [
         {"id": "91F", "title": 'The Erasure Engine', "location": 'OUTER EXPANSE — THE FIRST RESPONSE CHAMBER', "kind": "boss", "boss": "91-the-erasure-engine", "boss_name": 'The Erasure Engine', "label": 'Defeat The Erasure Engine', "music": "the_erasure_engine", "open": [], "close": R(91, "12", CONV5)},
         {"id": "91G", "title": 'The Original Response', "location": 'OUTER EXPANSE — THE FIRST RESPONSE CHAMBER', "kind": "cutscene", "music": "the_original_response", "open": R(91, "14", CONV5) + R(91, "15", CONV5), "close": []},
     ]},
+    # =========================================================================================== MISSION 92
+    {"id": "92", "title": 'The Unfinished Assembly', "region": 'Outer Expanse — The Unfinished Assembly', "world": "shattered-reefs",
+     "beat": "From the owner's script", "chapters": [
+        {"id": "92A", "title": 'Six Empty Places', "location": 'OUTER EXPANSE — THE UNFINISHED ASSEMBLY', "kind": "cutscene", "start": "sr-drift", "music": "six_empty_places", "open": R(92, "1", CONV6), "close": []},
+        {"id": "92B", "title": 'Activate the Six Stations', "location": 'OUTER EXPANSE — THE UNFINISHED ASSEMBLY', "kind": "hack", "to": "sr-fracture", "amount": 3, "label": 'Activate the Six Stations', "music": "activate_the_six_stations", "open": [], "close": []},
+        {"id": "92C", "title": 'Recover the Missing Records', "location": 'OUTER EXPANSE — THE UNFINISHED ASSEMBLY', "kind": "trace", "to": "sr-echo", "label": 'Recover the Missing Records', "music": "recover_the_missing_records", "open": [], "close": []},
+        {"id": "92D", "title": 'Defend the Assembly', "location": 'OUTER EXPANSE — THE UNFINISHED ASSEMBLY', "kind": "survive", "to": "sr-vault", "amount": 70, "label": 'Defend the Assembly', "music": "defend_the_assembly", "open": [], "close": []},
+        {"id": "92E", "title": 'The Third Voice', "location": 'OUTER EXPANSE — THE UNFINISHED ASSEMBLY', "kind": "cutscene", "music": "the_third_voice", "open": R(92, "7", CONV6), "close": []},
+        {"id": "92F", "title": 'The Assembly Arbiter', "location": 'OUTER EXPANSE — THE UNFINISHED ASSEMBLY', "kind": "boss", "boss": "92-the-assembly-arbiter", "boss_name": 'The Assembly Arbiter', "label": 'Defeat The Assembly Arbiter', "music": "the_assembly_arbiter", "open": [], "close": []},
+        {"id": "92G", "title": 'The Missing Position', "location": 'OUTER EXPANSE — THE UNFINISHED ASSEMBLY', "kind": "cutscene", "music": "the_missing_position", "open": R(92, "12", CONV6) + R(92, "13", CONV6), "close": []},
+    ]},
+    # =========================================================================================== MISSION 93
+    {"id": "93", "title": 'The Authority Between Decisions', "region": 'Outer Expanse — Interim Authority Complex', "world": "shattered-reefs",
+     "beat": "From the owner's script", "chapters": [
+        {"id": "93A", "title": 'The Authority Remains', "location": 'OUTER EXPANSE — INTERIM AUTHORITY COMPLEX', "kind": "cutscene", "start": "sr-drift", "music": "the_authority_remains", "open": R(93, "1", CONV6), "close": []},
+        {"id": "93B", "title": 'Breach the Outer Security Network', "location": 'OUTER EXPANSE — INTERIM AUTHORITY COMPLEX', "kind": "reach", "to": "sr-fracture", "label": 'Breach the Outer Security Network', "music": "breach_the_outer_security_ne", "open": [], "close": []},
+        {"id": "93C", "title": 'Enter the Authority Archive', "location": 'OUTER EXPANSE — INTERIM AUTHORITY COMPLEX', "kind": "reach", "to": "sr-echo", "label": 'Enter the Authority Archive', "music": "enter_the_authority_archive", "open": [], "close": []},
+        {"id": "93D", "title": 'Trace the Amendment', "location": 'OUTER EXPANSE — INTERIM AUTHORITY COMPLEX', "kind": "trace", "to": "sr-vault", "label": 'Trace the Amendment', "music": "trace_the_amendment", "open": [], "close": R(93, "6", CONV6)},
+        {"id": "93E", "title": 'The First Voice Defends Its Decision', "location": 'OUTER EXPANSE — INTERIM AUTHORITY COMPLEX', "kind": "cutscene", "music": "the_first_voice_defends_its", "open": R(93, "7", CONV6), "close": []},
+        {"id": "93F", "title": 'The Authority Enforcer', "location": 'OUTER EXPANSE — INTERIM AUTHORITY COMPLEX', "kind": "boss", "boss": "93-the-authority-enforcer", "boss_name": 'The Authority Enforcer', "label": 'Defeat The Authority Enforcer', "music": "the_authority_enforcer", "open": [], "close": []},
+        {"id": "93G", "title": 'The Hidden Authorization', "location": 'OUTER EXPANSE — INTERIM AUTHORITY COMPLEX', "kind": "cutscene", "music": "the_hidden_authorization", "open": R(93, "14", CONV6) + R(93, "15", CONV6), "close": []},
+    ]},
+    # =========================================================================================== MISSION 94
+    {"id": "94", "title": 'The Moment the System Answered', "region": 'Outer Expanse — The Response Observatory', "world": "shattered-reefs",
+     "beat": "From the owner's script", "chapters": [
+        {"id": "94A", "title": 'The Observatory', "location": 'OUTER EXPANSE — THE RESPONSE OBSERVATORY', "kind": "cutscene", "start": "sr-drift", "music": "the_observatory", "open": R(94, "1", CONV6), "close": []},
+        {"id": "94B", "title": 'Activate Three Observation Rings', "location": 'OUTER EXPANSE — THE RESPONSE OBSERVATORY', "kind": "hack", "to": "sr-fracture", "amount": 3, "label": 'Activate Three Observation Rings', "music": "activate_three_observation_r", "open": [], "close": []},
+        {"id": "94C", "title": 'Defend the Observatory', "location": 'OUTER EXPANSE — THE RESPONSE OBSERVATORY', "kind": "survive", "to": "sr-echo", "amount": 70, "label": 'Defend the Observatory', "music": "defend_the_observatory", "open": [], "close": []},
+        {"id": "94D", "title": 'The Record', "location": 'OUTER EXPANSE — THE RESPONSE OBSERVATORY', "kind": "cutscene", "music": "the_record", "open": R(94, "6", CONV6), "close": []},
+        {"id": "94E", "title": 'The Observatory Colossus', "location": 'OUTER EXPANSE — THE RESPONSE OBSERVATORY', "kind": "boss", "boss": "94-the-observatory-colossus", "boss_name": 'The Observatory Colossus', "label": 'Defeat The Observatory Colossus', "music": "the_observatory_colossus", "open": [], "close": []},
+        {"id": "94F", "title": 'The Moment the System Answered', "location": 'OUTER EXPANSE — THE RESPONSE OBSERVATORY', "kind": "cutscene", "music": "the_moment_the_system_answer", "open": R(94, "13", CONV6) + R(94, "14", CONV6) + R(94, "15", CONV6), "close": []},
+    ]},
+    # =========================================================================================== MISSION 95
+    {"id": "95", "title": 'The Farther Reach', "region": 'Outer Expanse — The Farther Reach', "world": "shattered-reefs",
+     "beat": "From the owner's script", "chapters": [
+        {"id": "95A", "title": 'A Passage Beyond the Map', "location": 'OUTER EXPANSE — THE FARTHER REACH', "kind": "cutscene", "start": "sr-drift", "music": "a_passage_beyond_the_map", "open": R(95, "1", CONV6), "close": []},
+        {"id": "95B", "title": 'Gameplay Sequence', "location": 'OUTER EXPANSE — THE FARTHER REACH', "kind": "trace", "to": "sr-fracture", "label": 'Gameplay sequence', "music": "gameplay_sequence", "open": [], "close": []},
+        {"id": "95C", "title": 'Cross the Threshold', "location": 'OUTER EXPANSE — THE FARTHER REACH', "kind": "survive", "to": "sr-echo", "amount": 70, "label": 'Cross the threshold', "music": "cross_the_threshold", "open": [], "radio": R(95, "4", CONV6), "close": []},
+        {"id": "95D", "title": 'Secure the Landing Structure', "location": 'OUTER EXPANSE — THE FARTHER REACH', "kind": "trace", "to": "sr-vault", "label": 'Secure the landing structure', "music": "secure_the_landing_structure", "open": [], "close": R(95, "5", CONV6)},
+        {"id": "95E", "title": 'Restore the Navigation Platform', "location": 'OUTER EXPANSE — THE FARTHER REACH', "kind": "hack", "to": "sr-spire", "amount": 3, "label": 'Restore the navigation platform', "music": "restore_the_navigation_platf", "open": [], "close": []},
+        {"id": "95F", "title": 'Discover the Silent Settlement', "location": 'OUTER EXPANSE — THE FARTHER REACH', "kind": "trace", "to": "sr-deep", "label": 'Discover the silent settlement', "music": "discover_the_silent_settleme", "open": [], "close": R(95, "7", CONV6)},
+        {"id": "95G", "title": 'The Reach Sentinel Prime', "location": 'OUTER EXPANSE — THE FARTHER REACH', "kind": "boss", "boss": "95-the-reach-sentinel-prime", "boss_name": 'The Reach Sentinel Prime', "label": 'Defeat The Reach Sentinel Prime', "music": "the_reach_sentinel_prime", "open": [], "close": R(95, "11", CONV6)},
+        {"id": "95H", "title": 'The People Who Refused', "location": 'OUTER EXPANSE — THE FARTHER REACH', "kind": "cutscene", "music": "the_people_who_refused", "open": R(95, "12", CONV6), "close": []},
+    ]},
+    # =========================================================================================== MISSION 96
+    {"id": "96", "title": 'The Silent Meridian', "region": 'The Farther Reach — Silent Meridian', "world": "shattered-reefs",
+     "beat": "From the owner's script", "chapters": [
+        {"id": "96A", "title": 'The Meridian Wakes', "location": 'THE FARTHER REACH — SILENT MERIDIAN', "kind": "cutscene", "start": "sr-drift", "music": "the_meridian_wakes", "open": R(96, "1", CONV6), "close": []},
+        {"id": "96B", "title": 'Gameplay Sequence', "location": 'THE FARTHER REACH — SILENT MERIDIAN', "kind": "trace", "to": "sr-fracture", "label": 'Gameplay sequence', "music": "gameplay_sequence", "open": [], "close": []},
+        {"id": "96C", "title": 'Enter the Meridian', "location": 'THE FARTHER REACH — SILENT MERIDIAN', "kind": "reach", "to": "sr-echo", "label": 'Enter the Meridian', "music": "enter_the_meridian", "open": [], "close": R(96, "4", CONV6)},
+        {"id": "96D", "title": 'Find the Isolation Records', "location": 'THE FARTHER REACH — SILENT MERIDIAN', "kind": "trace", "to": "sr-vault", "label": 'Find the isolation records', "music": "find_the_isolation_records", "open": [], "close": R(96, "5", CONV6)},
+        {"id": "96E", "title": 'Restore the Central Archive', "location": 'THE FARTHER REACH — SILENT MERIDIAN', "kind": "hack", "to": "sr-spire", "amount": 3, "label": 'Restore the central archive', "music": "restore_the_central_archive", "open": [], "close": []},
+        {"id": "96F", "title": 'Defend the Archive', "location": 'THE FARTHER REACH — SILENT MERIDIAN', "kind": "survive", "to": "sr-deep", "amount": 70, "label": 'Defend the archive', "music": "defend_the_archive", "open": [], "radio": R(96, "7", CONV6), "close": []},
+        {"id": "96G", "title": 'The Meridian Custodian', "location": 'THE FARTHER REACH — SILENT MERIDIAN', "kind": "boss", "boss": "96-the-meridian-custodian", "boss_name": 'The Meridian Custodian', "label": 'Defeat The Meridian Custodian', "music": "the_meridian_custodian", "open": [], "close": R(96, "11", CONV6)},
+        {"id": "96H", "title": 'The Missing Vote', "location": 'THE FARTHER REACH — SILENT MERIDIAN', "kind": "cutscene", "music": "the_missing_vote", "open": R(96, "12", CONV6) + R(96, "13", CONV6), "close": []},
+    ]},
+    # =========================================================================================== MISSION 97
+    {"id": "97", "title": 'The Unanswered Shore', "region": 'The Farther Reach — The Unanswered Shore', "world": "shattered-reefs",
+     "beat": "From the owner's script", "chapters": [
+        {"id": "97A", "title": 'The Shore Beyond Silence', "location": 'THE FARTHER REACH — THE UNANSWERED SHORE', "kind": "cutscene", "start": "sr-drift", "music": "the_shore_beyond_silence", "open": R(97, "1", CONV6), "close": []},
+        {"id": "97B", "title": 'Gameplay Sequence', "location": 'THE FARTHER REACH — THE UNANSWERED SHORE', "kind": "trace", "to": "sr-fracture", "label": 'Gameplay sequence', "music": "gameplay_sequence", "open": [], "close": []},
+        {"id": "97C", "title": 'Establish a Forward Position', "location": 'THE FARTHER REACH — THE UNANSWERED SHORE', "kind": "trace", "to": "sr-echo", "label": 'Establish a forward position', "music": "establish_a_forward_position", "open": [], "close": R(97, "4", CONV6)},
+        {"id": "97D", "title": 'Locate the First Transmission Tower', "location": 'THE FARTHER REACH — THE UNANSWERED SHORE', "kind": "trace", "to": "sr-vault", "label": 'Locate the first transmission tower', "music": "locate_the_first_transmissio", "open": [], "close": R(97, "5", CONV6)},
+        {"id": "97E", "title": 'Recover the Expedition Logs', "location": 'THE FARTHER REACH — THE UNANSWERED SHORE', "kind": "trace", "to": "sr-spire", "label": 'Recover the expedition logs', "music": "recover_the_expedition_logs", "open": [], "close": []},
+        {"id": "97F", "title": 'Enter the Buried Structure', "location": 'THE FARTHER REACH — THE UNANSWERED SHORE', "kind": "reach", "to": "sr-deep", "label": 'Enter the buried structure', "music": "enter_the_buried_structure", "open": [], "close": R(97, "7", CONV6)},
+        {"id": "97G", "title": 'The Shoreline Executor', "location": 'THE FARTHER REACH — THE UNANSWERED SHORE', "kind": "boss", "boss": "97-the-shoreline-executor", "boss_name": 'The Shoreline Executor', "label": 'Defeat The Shoreline Executor', "music": "the_shoreline_executor", "open": [], "close": R(97, "11", CONV6)},
+        {"id": "97H", "title": 'The Transmission that Was Rejected', "location": 'THE FARTHER REACH — THE UNANSWERED SHORE', "kind": "cutscene", "music": "the_transmission_that_was_re", "open": R(97, "12", CONV6) + R(97, "13", CONV6), "close": []},
+    ]},
 ]
 
-STAGES = {'89A': 'command_post', '89B': 'chamber', '89C': 'chamber', '89D': 'chamber', '89E': 'memory', '89F': 'chamber', '89G': 'memory', '90A': 'command_post', '90B': 'chamber', '90C': 'chamber', '90D': 'street_battle', '90E': 'memory', '90F': 'chamber', '90G': 'memory', '91A': 'command_post', '91B': 'chamber', '91C': 'chamber', '91D': 'chamber', '91E': 'memory', '91F': 'chamber', '91G': 'memory'}
+STAGES = {'92A': 'command_post', '92B': 'chamber', '92C': 'chamber', '92D': 'street_battle', '92E': 'memory', '92F': 'chamber', '92G': 'memory', '93A': 'command_post', '93B': 'chamber', '93C': 'chamber', '93D': 'chamber', '93E': 'memory', '93F': 'chamber', '93G': 'memory', '94A': 'command_post', '94B': 'chamber', '94C': 'street_battle', '94D': 'memory', '94E': 'chamber', '94F': 'memory', '95A': 'command_post', '95B': 'chamber', '95C': 'street_battle', '95D': 'chamber', '95E': 'chamber', '95F': 'chamber', '95G': 'chamber', '95H': 'memory', '96A': 'command_post', '96B': 'chamber', '96C': 'chamber', '96D': 'chamber', '96E': 'chamber', '96F': 'street_battle', '96G': 'chamber', '96H': 'memory', '97A': 'command_post', '97B': 'chamber', '97C': 'chamber', '97D': 'chamber', '97E': 'chamber', '97F': 'chamber', '97G': 'chamber', '97H': 'memory', '89A': 'command_post', '89B': 'chamber', '89C': 'chamber', '89D': 'chamber', '89E': 'memory', '89F': 'chamber', '89G': 'memory', '90A': 'command_post', '90B': 'chamber', '90C': 'chamber', '90D': 'street_battle', '90E': 'memory', '90F': 'chamber', '90G': 'memory', '91A': 'command_post', '91B': 'chamber', '91C': 'chamber', '91D': 'chamber', '91E': 'memory', '91F': 'chamber', '91G': 'memory'}
 ACTS = {}
 # the bosses on the build's campaign hulls (boss.gd BOSSES; never a unique encounter's), under their script names
-BOSSES = {'89-the-resonance-devourer': 'outer-seal-guardian', '90-the-echo-custodian': 'relay-guardian', '91-the-erasure-engine': 'archive-warden'}
+BOSSES = {'89-the-resonance-devourer': 'outer-seal-guardian', '90-the-echo-custodian': 'relay-guardian', '91-the-erasure-engine': 'archive-warden', '92-the-assembly-arbiter': 'outer-seal-guardian', '93-the-authority-enforcer': 'relay-guardian', '94-the-observatory-colossus': 'archive-warden', '95-the-reach-sentinel-prime': 'fracture-guardian', '96-the-meridian-custodian': 'ascendant-construct', '97-the-shoreline-executor': 'colossus'}

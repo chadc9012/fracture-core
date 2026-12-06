@@ -64,6 +64,11 @@ CAST = {
     "MEDICAL OFFICER": (LT, 366, "plain"),
     "TECHNICIAN": (LT, 374, "plain"),
     "EMERGENCY BROADCAST": (LT, 412, "radio"),
+    # Chapter 8, Missions 92–97 (Dec 6, conv-6)
+    "FIFTH VOICE": (LT, 81, "tv"),
+    "SECOND UNKNOWN VOICE": (LT, 121, "tv"),
+    "FIRST UNKNOWN VOICE": (LT, 158, "tv"),
+    "THIRD UNKNOWN VOICE": (LT, 200, "tv"),
     # Chapter 8, Missions 89–91 (Dec 6, conv-5)
     "UNKNOWN VOICE ONE": (LT, 72, "tv"),
     "FOURTH VOICE": (LT, 131, "tv"),

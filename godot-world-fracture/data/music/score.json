@@ -4040,6 +4040,300 @@
      "prompt": "Mysterious cinematic exploration music, the original response in Outer Expanse — The First Response Chamber, glassy synth textures, low strings, slow, curious, loopable"
     }
    }
+  },
+  "92": {
+   "title": "The Unfinished Assembly",
+   "cues": {
+    "six_empty_places": {
+     "scene": "Six Empty Places",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Assembly reveal | Monumental strings, low brass and distant choir | | Sixstation exploration | Six variations of the ancient motif, each with a different texture | | Record restoration | Restrained piano and layered electronic pulses | | Third voice appearance | Sparse choir with an unfamiliar threenote phrase | | Arbiter introduction | Heavy brass and cinematic p",
+     "prompt": "Mysterious cinematic exploration music, six empty places in Outer Expanse — The Unfinished Assembly, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "activate_the_six_stations": {
+     "scene": "Activate the Six Stations",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Assembly reveal | Monumental strings, low brass and distant choir | | Sixstation exploration | Six variations of the ancient motif, each with a different texture | | Record restoration | Restrained piano and layered electronic pulses | | Third voice appearance | Sparse choir with an unfamiliar threenote phrase | | Arbiter introduction | Heavy brass and cinematic p",
+     "prompt": "Mysterious cinematic exploration music, activate the six stations in Outer Expanse — The Unfinished Assembly, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_missing_records": {
+     "scene": "Recover the Missing Records",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Assembly reveal | Monumental strings, low brass and distant choir | | Sixstation exploration | Six variations of the ancient motif, each with a different texture | | Record restoration | Restrained piano and layered electronic pulses | | Third voice appearance | Sparse choir with an unfamiliar threenote phrase | | Arbiter introduction | Heavy brass and cinematic p",
+     "prompt": "Mysterious cinematic exploration music, recover the missing records in Outer Expanse — The Unfinished Assembly, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_assembly": {
+     "scene": "Defend the Assembly",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Assembly reveal | Monumental strings, low brass and distant choir | | Sixstation exploration | Six variations of the ancient motif, each with a different texture | | Record restoration | Restrained piano and layered electronic pulses | | Third voice appearance | Sparse choir with an unfamiliar threenote phrase | | Arbiter introduction | Heavy brass and cinematic p",
+     "prompt": "Driving hybrid orchestral combat music, defend the assembly in Outer Expanse — The Unfinished Assembly, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_third_voice": {
+     "scene": "The Third Voice",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Assembly reveal | Monumental strings, low brass and distant choir | | Sixstation exploration | Six variations of the ancient motif, each with a different texture | | Record restoration | Restrained piano and layered electronic pulses | | Third voice appearance | Sparse choir with an unfamiliar threenote phrase | | Arbiter introduction | Heavy brass and cinematic p",
+     "prompt": "Mysterious cinematic exploration music, the third voice in Outer Expanse — The Unfinished Assembly, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_assembly_arbiter": {
+     "scene": "The Assembly Arbiter",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Assembly reveal | Monumental strings, low brass and distant choir | | Sixstation exploration | Six variations of the ancient motif, each with a different texture | | Record restoration | Restrained piano and layered electronic pulses | | Third voice appearance | Sparse choir with an unfamiliar threenote phrase | | Arbiter introduction | Heavy brass and cinematic p",
+     "prompt": "Epic cinematic boss battle music, the assembly arbiter in Outer Expanse — The Unfinished Assembly, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_missing_position": {
+     "scene": "The Missing Position",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Assembly reveal | Monumental strings, low brass and distant choir | | Sixstation exploration | Six variations of the ancient motif, each with a different texture | | Record restoration | Restrained piano and layered electronic pulses | | Third voice appearance | Sparse choir with an unfamiliar threenote phrase | | Arbiter introduction | Heavy brass and cinematic p",
+     "prompt": "Mysterious cinematic exploration music, the missing position in Outer Expanse — The Unfinished Assembly, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "93": {
+   "title": "The Authority Between Decisions",
+   "cues": {
+    "the_authority_remains": {
+     "scene": "The Authority Remains",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Complex reveal | Grand low brass, layered strings and controlled mechanical rhythm | | Security breach | Fast orchestral percussion and aggressive strings | | Archive investigation | Suspenseful piano with restrained electronic pulses | | First voice confrontation | Cold orchestral motif with deep choir | | Mandate recovery | Gradually building strings and rhythmi",
+     "prompt": "Mysterious cinematic exploration music, the authority remains in Outer Expanse — Interim Authority Complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "breach_the_outer_security_ne": {
+     "scene": "Breach the Outer Security Network",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Complex reveal | Grand low brass, layered strings and controlled mechanical rhythm | | Security breach | Fast orchestral percussion and aggressive strings | | Archive investigation | Suspenseful piano with restrained electronic pulses | | First voice confrontation | Cold orchestral motif with deep choir | | Mandate recovery | Gradually building strings and rhythmi",
+     "prompt": "Cinematic tension, breach the outer security network in Outer Expanse — Interim Authority Complex, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "enter_the_authority_archive": {
+     "scene": "Enter the Authority Archive",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Complex reveal | Grand low brass, layered strings and controlled mechanical rhythm | | Security breach | Fast orchestral percussion and aggressive strings | | Archive investigation | Suspenseful piano with restrained electronic pulses | | First voice confrontation | Cold orchestral motif with deep choir | | Mandate recovery | Gradually building strings and rhythmi",
+     "prompt": "Cinematic tension, enter the authority archive in Outer Expanse — Interim Authority Complex, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "trace_the_amendment": {
+     "scene": "Trace the Amendment",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Complex reveal | Grand low brass, layered strings and controlled mechanical rhythm | | Security breach | Fast orchestral percussion and aggressive strings | | Archive investigation | Suspenseful piano with restrained electronic pulses | | First voice confrontation | Cold orchestral motif with deep choir | | Mandate recovery | Gradually building strings and rhythmi",
+     "prompt": "Mysterious cinematic exploration music, trace the amendment in Outer Expanse — Interim Authority Complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_first_voice_defends_its": {
+     "scene": "The First Voice Defends Its Decision",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Complex reveal | Grand low brass, layered strings and controlled mechanical rhythm | | Security breach | Fast orchestral percussion and aggressive strings | | Archive investigation | Suspenseful piano with restrained electronic pulses | | First voice confrontation | Cold orchestral motif with deep choir | | Mandate recovery | Gradually building strings and rhythmi",
+     "prompt": "Mysterious cinematic exploration music, the first voice defends its decision in Outer Expanse — Interim Authority Complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_authority_enforcer": {
+     "scene": "The Authority Enforcer",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Complex reveal | Grand low brass, layered strings and controlled mechanical rhythm | | Security breach | Fast orchestral percussion and aggressive strings | | Archive investigation | Suspenseful piano with restrained electronic pulses | | First voice confrontation | Cold orchestral motif with deep choir | | Mandate recovery | Gradually building strings and rhythmi",
+     "prompt": "Epic cinematic boss battle music, the authority enforcer in Outer Expanse — Interim Authority Complex, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_hidden_authorization": {
+     "scene": "The Hidden Authorization",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Complex reveal | Grand low brass, layered strings and controlled mechanical rhythm | | Security breach | Fast orchestral percussion and aggressive strings | | Archive investigation | Suspenseful piano with restrained electronic pulses | | First voice confrontation | Cold orchestral motif with deep choir | | Mandate recovery | Gradually building strings and rhythmi",
+     "prompt": "Mysterious cinematic exploration music, the hidden authorization in Outer Expanse — Interim Authority Complex, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "94": {
+   "title": "The Moment the System Answered",
+   "cues": {
+    "the_observatory": {
+     "scene": "The Observatory",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Observatory reveal | Expansive strings, deep brass and atmospheric choir | | Instrument restoration | Rhythmic electronic pulses with evolving orchestral layers | | First response record | Ancient fivenote motif, followed by the sixth note | | Signal defense | Aggressive percussion and rapid strings | | Colossus introduction | Monumental cinematic brass and powerf",
+     "prompt": "Mysterious cinematic exploration music, the observatory in Outer Expanse — The Response Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "activate_three_observation_r": {
+     "scene": "Activate Three Observation Rings",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Observatory reveal | Expansive strings, deep brass and atmospheric choir | | Instrument restoration | Rhythmic electronic pulses with evolving orchestral layers | | First response record | Ancient fivenote motif, followed by the sixth note | | Signal defense | Aggressive percussion and rapid strings | | Colossus introduction | Monumental cinematic brass and powerf",
+     "prompt": "Mysterious cinematic exploration music, activate three observation rings in Outer Expanse — The Response Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_observatory": {
+     "scene": "Defend the Observatory",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Observatory reveal | Expansive strings, deep brass and atmospheric choir | | Instrument restoration | Rhythmic electronic pulses with evolving orchestral layers | | First response record | Ancient fivenote motif, followed by the sixth note | | Signal defense | Aggressive percussion and rapid strings | | Colossus introduction | Monumental cinematic brass and powerf",
+     "prompt": "Driving hybrid orchestral combat music, defend the observatory in Outer Expanse — The Response Observatory, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_record": {
+     "scene": "The Record",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Observatory reveal | Expansive strings, deep brass and atmospheric choir | | Instrument restoration | Rhythmic electronic pulses with evolving orchestral layers | | First response record | Ancient fivenote motif, followed by the sixth note | | Signal defense | Aggressive percussion and rapid strings | | Colossus introduction | Monumental cinematic brass and powerf",
+     "prompt": "Mysterious cinematic exploration music, the record in Outer Expanse — The Response Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_observatory_colossus": {
+     "scene": "The Observatory Colossus",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Observatory reveal | Expansive strings, deep brass and atmospheric choir | | Instrument restoration | Rhythmic electronic pulses with evolving orchestral layers | | First response record | Ancient fivenote motif, followed by the sixth note | | Signal defense | Aggressive percussion and rapid strings | | Colossus introduction | Monumental cinematic brass and powerf",
+     "prompt": "Epic cinematic boss battle music, the observatory colossus in Outer Expanse — The Response Observatory, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_moment_the_system_answer": {
+     "scene": "The Moment the System Answered",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Observatory reveal | Expansive strings, deep brass and atmospheric choir | | Instrument restoration | Rhythmic electronic pulses with evolving orchestral layers | | First response record | Ancient fivenote motif, followed by the sixth note | | Signal defense | Aggressive percussion and rapid strings | | Colossus introduction | Monumental cinematic brass and powerf",
+     "prompt": "Mysterious cinematic exploration music, the moment the system answered in Outer Expanse — The Response Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "95": {
+   "title": "The Farther Reach",
+   "cues": {
+    "a_passage_beyond_the_map": {
+     "scene": "A Passage Beyond the Map",
+     "type": "grand",
+     "direction": "| Scene | Music direction | ||| | Opening observatory | Expansive strings, restrained brass and the established sixthchannel motif | | Crossing the threshold | Deep orchestral pulses, distant choir and slowly evolving electronic textures | | First landing | Heavy cinematic percussion with low brass and sharp string accents | | Settlement discovery | Atmospheric piano, restrained strings and the un",
+     "prompt": "Grand cinematic orchestral finale, a passage beyond the map in Outer Expanse — The Farther Reach, swelling brass and choir, wide and vast, 70 bpm, loopable"
+    },
+    "gameplay_sequence": {
+     "scene": "Gameplay Sequence",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening observatory | Expansive strings, restrained brass and the established sixthchannel motif | | Crossing the threshold | Deep orchestral pulses, distant choir and slowly evolving electronic textures | | First landing | Heavy cinematic percussion with low brass and sharp string accents | | Settlement discovery | Atmospheric piano, restrained strings and the un",
+     "prompt": "Mysterious cinematic exploration music, gameplay sequence in Outer Expanse — The Farther Reach, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "cross_the_threshold": {
+     "scene": "Cross the Threshold",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening observatory | Expansive strings, restrained brass and the established sixthchannel motif | | Crossing the threshold | Deep orchestral pulses, distant choir and slowly evolving electronic textures | | First landing | Heavy cinematic percussion with low brass and sharp string accents | | Settlement discovery | Atmospheric piano, restrained strings and the un",
+     "prompt": "Driving hybrid orchestral combat music, cross the threshold in Outer Expanse — The Farther Reach, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "secure_the_landing_structure": {
+     "scene": "Secure the Landing Structure",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening observatory | Expansive strings, restrained brass and the established sixthchannel motif | | Crossing the threshold | Deep orchestral pulses, distant choir and slowly evolving electronic textures | | First landing | Heavy cinematic percussion with low brass and sharp string accents | | Settlement discovery | Atmospheric piano, restrained strings and the un",
+     "prompt": "Mysterious cinematic exploration music, secure the landing structure in Outer Expanse — The Farther Reach, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restore_the_navigation_platf": {
+     "scene": "Restore the Navigation Platform",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening observatory | Expansive strings, restrained brass and the established sixthchannel motif | | Crossing the threshold | Deep orchestral pulses, distant choir and slowly evolving electronic textures | | First landing | Heavy cinematic percussion with low brass and sharp string accents | | Settlement discovery | Atmospheric piano, restrained strings and the un",
+     "prompt": "Mysterious cinematic exploration music, restore the navigation platform in Outer Expanse — The Farther Reach, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "discover_the_silent_settleme": {
+     "scene": "Discover the Silent Settlement",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening observatory | Expansive strings, restrained brass and the established sixthchannel motif | | Crossing the threshold | Deep orchestral pulses, distant choir and slowly evolving electronic textures | | First landing | Heavy cinematic percussion with low brass and sharp string accents | | Settlement discovery | Atmospheric piano, restrained strings and the un",
+     "prompt": "Mysterious cinematic exploration music, discover the silent settlement in Outer Expanse — The Farther Reach, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_reach_sentinel_prime": {
+     "scene": "The Reach Sentinel Prime",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening observatory | Expansive strings, restrained brass and the established sixthchannel motif | | Crossing the threshold | Deep orchestral pulses, distant choir and slowly evolving electronic textures | | First landing | Heavy cinematic percussion with low brass and sharp string accents | | Settlement discovery | Atmospheric piano, restrained strings and the un",
+     "prompt": "Epic cinematic boss battle music, the reach sentinel prime in Outer Expanse — The Farther Reach, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_people_who_refused": {
+     "scene": "The People Who Refused",
+     "type": "dark",
+     "direction": "| Scene | Music direction | ||| | Opening observatory | Expansive strings, restrained brass and the established sixthchannel motif | | Crossing the threshold | Deep orchestral pulses, distant choir and slowly evolving electronic textures | | First landing | Heavy cinematic percussion with low brass and sharp string accents | | Settlement discovery | Atmospheric piano, restrained strings and the un",
+     "prompt": "Dark minimal cinematic cue, the people who refused in Outer Expanse — The Farther Reach, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
+  "96": {
+   "title": "The Silent Meridian",
+   "cues": {
+    "the_meridian_wakes": {
+     "scene": "The Meridian Wakes",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening approach | Slow orchestral strings with distant metallic percussion | | Security infiltration | Restrained rhythmic pulses and quiet, tense electronic textures | | Isolation records | Minimal piano and layered choir, with the fivenote motif in a distant register | | Archive lockdown | Fast orchestral percussion, urgent strings and brass accents | | Custodi",
+     "prompt": "Mysterious cinematic exploration music, the meridian wakes in The Farther Reach — Silent Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "gameplay_sequence": {
+     "scene": "Gameplay Sequence",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening approach | Slow orchestral strings with distant metallic percussion | | Security infiltration | Restrained rhythmic pulses and quiet, tense electronic textures | | Isolation records | Minimal piano and layered choir, with the fivenote motif in a distant register | | Archive lockdown | Fast orchestral percussion, urgent strings and brass accents | | Custodi",
+     "prompt": "Mysterious cinematic exploration music, gameplay sequence in The Farther Reach — Silent Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_meridian": {
+     "scene": "Enter the Meridian",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Opening approach | Slow orchestral strings with distant metallic percussion | | Security infiltration | Restrained rhythmic pulses and quiet, tense electronic textures | | Isolation records | Minimal piano and layered choir, with the fivenote motif in a distant register | | Archive lockdown | Fast orchestral percussion, urgent strings and brass accents | | Custodi",
+     "prompt": "Cinematic tension, enter the meridian in The Farther Reach — Silent Meridian, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "find_the_isolation_records": {
+     "scene": "Find the Isolation Records",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening approach | Slow orchestral strings with distant metallic percussion | | Security infiltration | Restrained rhythmic pulses and quiet, tense electronic textures | | Isolation records | Minimal piano and layered choir, with the fivenote motif in a distant register | | Archive lockdown | Fast orchestral percussion, urgent strings and brass accents | | Custodi",
+     "prompt": "Mysterious cinematic exploration music, find the isolation records in The Farther Reach — Silent Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restore_the_central_archive": {
+     "scene": "Restore the Central Archive",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening approach | Slow orchestral strings with distant metallic percussion | | Security infiltration | Restrained rhythmic pulses and quiet, tense electronic textures | | Isolation records | Minimal piano and layered choir, with the fivenote motif in a distant register | | Archive lockdown | Fast orchestral percussion, urgent strings and brass accents | | Custodi",
+     "prompt": "Mysterious cinematic exploration music, restore the central archive in The Farther Reach — Silent Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_archive": {
+     "scene": "Defend the Archive",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening approach | Slow orchestral strings with distant metallic percussion | | Security infiltration | Restrained rhythmic pulses and quiet, tense electronic textures | | Isolation records | Minimal piano and layered choir, with the fivenote motif in a distant register | | Archive lockdown | Fast orchestral percussion, urgent strings and brass accents | | Custodi",
+     "prompt": "Driving hybrid orchestral combat music, defend the archive in The Farther Reach — Silent Meridian, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_meridian_custodian": {
+     "scene": "The Meridian Custodian",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening approach | Slow orchestral strings with distant metallic percussion | | Security infiltration | Restrained rhythmic pulses and quiet, tense electronic textures | | Isolation records | Minimal piano and layered choir, with the fivenote motif in a distant register | | Archive lockdown | Fast orchestral percussion, urgent strings and brass accents | | Custodi",
+     "prompt": "Epic cinematic boss battle music, the meridian custodian in The Farther Reach — Silent Meridian, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_missing_vote": {
+     "scene": "The Missing Vote",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening approach | Slow orchestral strings with distant metallic percussion | | Security infiltration | Restrained rhythmic pulses and quiet, tense electronic textures | | Isolation records | Minimal piano and layered choir, with the fivenote motif in a distant register | | Archive lockdown | Fast orchestral percussion, urgent strings and brass accents | | Custodi",
+     "prompt": "Mysterious cinematic exploration music, the missing vote in The Farther Reach — Silent Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "97": {
+   "title": "The Unanswered Shore",
+   "cues": {
+    "the_shore_beyond_silence": {
+     "scene": "The Shore Beyond Silence",
+     "type": "dark",
+     "direction": "| Scene | Music direction | ||| | Opening voyage | Broad orchestral strings, distant choir and a restrained sixthchannel pulse | | Landing and camp defense | Driving cinematic percussion, aggressive brass and rapid string ostinatos | | Transmission tower discovery | Sparse piano, low strings and the ancient fivenote motif | | Expedition log investigation | Suspenseful electronic textures beneath r",
+     "prompt": "Dark minimal cinematic cue, the shore beyond silence in The Farther Reach — The Unanswered Shore, low drone, distant brass, near silence, slow, ominous, loopable"
+    },
+    "gameplay_sequence": {
+     "scene": "Gameplay Sequence",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening voyage | Broad orchestral strings, distant choir and a restrained sixthchannel pulse | | Landing and camp defense | Driving cinematic percussion, aggressive brass and rapid string ostinatos | | Transmission tower discovery | Sparse piano, low strings and the ancient fivenote motif | | Expedition log investigation | Suspenseful electronic textures beneath r",
+     "prompt": "Mysterious cinematic exploration music, gameplay sequence in The Farther Reach — The Unanswered Shore, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "establish_a_forward_position": {
+     "scene": "Establish a Forward Position",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening voyage | Broad orchestral strings, distant choir and a restrained sixthchannel pulse | | Landing and camp defense | Driving cinematic percussion, aggressive brass and rapid string ostinatos | | Transmission tower discovery | Sparse piano, low strings and the ancient fivenote motif | | Expedition log investigation | Suspenseful electronic textures beneath r",
+     "prompt": "Mysterious cinematic exploration music, establish a forward position in The Farther Reach — The Unanswered Shore, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "locate_the_first_transmissio": {
+     "scene": "Locate the First Transmission Tower",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening voyage | Broad orchestral strings, distant choir and a restrained sixthchannel pulse | | Landing and camp defense | Driving cinematic percussion, aggressive brass and rapid string ostinatos | | Transmission tower discovery | Sparse piano, low strings and the ancient fivenote motif | | Expedition log investigation | Suspenseful electronic textures beneath r",
+     "prompt": "Mysterious cinematic exploration music, locate the first transmission tower in The Farther Reach — The Unanswered Shore, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_expedition_logs": {
+     "scene": "Recover the Expedition Logs",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening voyage | Broad orchestral strings, distant choir and a restrained sixthchannel pulse | | Landing and camp defense | Driving cinematic percussion, aggressive brass and rapid string ostinatos | | Transmission tower discovery | Sparse piano, low strings and the ancient fivenote motif | | Expedition log investigation | Suspenseful electronic textures beneath r",
+     "prompt": "Mysterious cinematic exploration music, recover the expedition logs in The Farther Reach — The Unanswered Shore, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_buried_structure": {
+     "scene": "Enter the Buried Structure",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Opening voyage | Broad orchestral strings, distant choir and a restrained sixthchannel pulse | | Landing and camp defense | Driving cinematic percussion, aggressive brass and rapid string ostinatos | | Transmission tower discovery | Sparse piano, low strings and the ancient fivenote motif | | Expedition log investigation | Suspenseful electronic textures beneath r",
+     "prompt": "Cinematic tension, enter the buried structure in The Farther Reach — The Unanswered Shore, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "the_shoreline_executor": {
+     "scene": "The Shoreline Executor",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening voyage | Broad orchestral strings, distant choir and a restrained sixthchannel pulse | | Landing and camp defense | Driving cinematic percussion, aggressive brass and rapid string ostinatos | | Transmission tower discovery | Sparse piano, low strings and the ancient fivenote motif | | Expedition log investigation | Suspenseful electronic textures beneath r",
+     "prompt": "Epic cinematic boss battle music, the shoreline executor in The Farther Reach — The Unanswered Shore, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_transmission_that_was_re": {
+     "scene": "The Transmission that Was Rejected",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening voyage | Broad orchestral strings, distant choir and a restrained sixthchannel pulse | | Landing and camp defense | Driving cinematic percussion, aggressive brass and rapid string ostinatos | | Transmission tower discovery | Sparse piano, low strings and the ancient fivenote motif | | Expedition log investigation | Suspenseful electronic textures beneath r",
+     "prompt": "Mysterious cinematic exploration music, the transmission that was rejected in The Farther Reach — The Unanswered Shore, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
   }
  }
 }

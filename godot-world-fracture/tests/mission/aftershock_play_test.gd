@@ -94,7 +94,7 @@ func _play_through() -> void:
 	var bad: Array = []
 	var seen := 0
 	var guard := 0
-	while String(d.progress.current) != d.ACT_END and guard < 400:
+	while String(d.progress.current) != d.ACT_END and guard < 2000:
 		guard += 1
 		await _skip_scene()
 		if d._card and (d._card.find_children("*", "Label", true, false)[0] as Label).text.contains("FRACTURE DESCENT"):

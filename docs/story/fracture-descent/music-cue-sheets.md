@@ -3163,3 +3163,235 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 - **Direction (your script):** | Scene | Music direction | ||| | Erased chamber reveal | Deep atmospheric strings, distant choir and restrained brass | | Outer chamber investigation | Suspenseful piano and fragmented ancient motif | | Recording network restoration | Pulsing electronic rhythms with orchestral percussion | | First voice appearance | Controlled, cold orchestral arrangement | | Second voice interruption | Abrupt mu
 - **Prompt:** Mysterious cinematic exploration music, the original response in Outer Expanse — The First Response Chamber, glassy synth textures, low strings, slow, curious, loopable
 
+## Mission 92 — The Unfinished Assembly
+
+### six_empty_places — Six Empty Places
+- **File:** `godot-world-fracture/audio/score/m92/six_empty_places.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Assembly reveal | Monumental strings, low brass and distant choir | | Sixstation exploration | Six variations of the ancient motif, each with a different texture | | Record restoration | Restrained piano and layered electronic pulses | | Third voice appearance | Sparse choir with an unfamiliar threenote phrase | | Arbiter introduction | Heavy brass and cinematic p
+- **Prompt:** Mysterious cinematic exploration music, six empty places in Outer Expanse — The Unfinished Assembly, glassy synth textures, low strings, slow, curious, loopable
+
+### activate_the_six_stations — Activate the Six Stations
+- **File:** `godot-world-fracture/audio/score/m92/activate_the_six_stations.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Assembly reveal | Monumental strings, low brass and distant choir | | Sixstation exploration | Six variations of the ancient motif, each with a different texture | | Record restoration | Restrained piano and layered electronic pulses | | Third voice appearance | Sparse choir with an unfamiliar threenote phrase | | Arbiter introduction | Heavy brass and cinematic p
+- **Prompt:** Mysterious cinematic exploration music, activate the six stations in Outer Expanse — The Unfinished Assembly, glassy synth textures, low strings, slow, curious, loopable
+
+### recover_the_missing_records — Recover the Missing Records
+- **File:** `godot-world-fracture/audio/score/m92/recover_the_missing_records.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Assembly reveal | Monumental strings, low brass and distant choir | | Sixstation exploration | Six variations of the ancient motif, each with a different texture | | Record restoration | Restrained piano and layered electronic pulses | | Third voice appearance | Sparse choir with an unfamiliar threenote phrase | | Arbiter introduction | Heavy brass and cinematic p
+- **Prompt:** Mysterious cinematic exploration music, recover the missing records in Outer Expanse — The Unfinished Assembly, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_assembly — Defend the Assembly
+- **File:** `godot-world-fracture/audio/score/m92/defend_the_assembly.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Assembly reveal | Monumental strings, low brass and distant choir | | Sixstation exploration | Six variations of the ancient motif, each with a different texture | | Record restoration | Restrained piano and layered electronic pulses | | Third voice appearance | Sparse choir with an unfamiliar threenote phrase | | Arbiter introduction | Heavy brass and cinematic p
+- **Prompt:** Driving hybrid orchestral combat music, defend the assembly in Outer Expanse — The Unfinished Assembly, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_third_voice — The Third Voice
+- **File:** `godot-world-fracture/audio/score/m92/the_third_voice.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Assembly reveal | Monumental strings, low brass and distant choir | | Sixstation exploration | Six variations of the ancient motif, each with a different texture | | Record restoration | Restrained piano and layered electronic pulses | | Third voice appearance | Sparse choir with an unfamiliar threenote phrase | | Arbiter introduction | Heavy brass and cinematic p
+- **Prompt:** Mysterious cinematic exploration music, the third voice in Outer Expanse — The Unfinished Assembly, glassy synth textures, low strings, slow, curious, loopable
+
+### the_assembly_arbiter — The Assembly Arbiter
+- **File:** `godot-world-fracture/audio/score/m92/the_assembly_arbiter.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Assembly reveal | Monumental strings, low brass and distant choir | | Sixstation exploration | Six variations of the ancient motif, each with a different texture | | Record restoration | Restrained piano and layered electronic pulses | | Third voice appearance | Sparse choir with an unfamiliar threenote phrase | | Arbiter introduction | Heavy brass and cinematic p
+- **Prompt:** Epic cinematic boss battle music, the assembly arbiter in Outer Expanse — The Unfinished Assembly, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_missing_position — The Missing Position
+- **File:** `godot-world-fracture/audio/score/m92/the_missing_position.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Assembly reveal | Monumental strings, low brass and distant choir | | Sixstation exploration | Six variations of the ancient motif, each with a different texture | | Record restoration | Restrained piano and layered electronic pulses | | Third voice appearance | Sparse choir with an unfamiliar threenote phrase | | Arbiter introduction | Heavy brass and cinematic p
+- **Prompt:** Mysterious cinematic exploration music, the missing position in Outer Expanse — The Unfinished Assembly, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 93 — The Authority Between Decisions
+
+### the_authority_remains — The Authority Remains
+- **File:** `godot-world-fracture/audio/score/m93/the_authority_remains.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Complex reveal | Grand low brass, layered strings and controlled mechanical rhythm | | Security breach | Fast orchestral percussion and aggressive strings | | Archive investigation | Suspenseful piano with restrained electronic pulses | | First voice confrontation | Cold orchestral motif with deep choir | | Mandate recovery | Gradually building strings and rhythmi
+- **Prompt:** Mysterious cinematic exploration music, the authority remains in Outer Expanse — Interim Authority Complex, glassy synth textures, low strings, slow, curious, loopable
+
+### breach_the_outer_security_ne — Breach the Outer Security Network
+- **File:** `godot-world-fracture/audio/score/m93/breach_the_outer_security_ne.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Complex reveal | Grand low brass, layered strings and controlled mechanical rhythm | | Security breach | Fast orchestral percussion and aggressive strings | | Archive investigation | Suspenseful piano with restrained electronic pulses | | First voice confrontation | Cold orchestral motif with deep choir | | Mandate recovery | Gradually building strings and rhythmi
+- **Prompt:** Cinematic tension, breach the outer security network in Outer Expanse — Interim Authority Complex, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### enter_the_authority_archive — Enter the Authority Archive
+- **File:** `godot-world-fracture/audio/score/m93/enter_the_authority_archive.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Complex reveal | Grand low brass, layered strings and controlled mechanical rhythm | | Security breach | Fast orchestral percussion and aggressive strings | | Archive investigation | Suspenseful piano with restrained electronic pulses | | First voice confrontation | Cold orchestral motif with deep choir | | Mandate recovery | Gradually building strings and rhythmi
+- **Prompt:** Cinematic tension, enter the authority archive in Outer Expanse — Interim Authority Complex, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### trace_the_amendment — Trace the Amendment
+- **File:** `godot-world-fracture/audio/score/m93/trace_the_amendment.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Complex reveal | Grand low brass, layered strings and controlled mechanical rhythm | | Security breach | Fast orchestral percussion and aggressive strings | | Archive investigation | Suspenseful piano with restrained electronic pulses | | First voice confrontation | Cold orchestral motif with deep choir | | Mandate recovery | Gradually building strings and rhythmi
+- **Prompt:** Mysterious cinematic exploration music, trace the amendment in Outer Expanse — Interim Authority Complex, glassy synth textures, low strings, slow, curious, loopable
+
+### the_first_voice_defends_its — The First Voice Defends Its Decision
+- **File:** `godot-world-fracture/audio/score/m93/the_first_voice_defends_its.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Complex reveal | Grand low brass, layered strings and controlled mechanical rhythm | | Security breach | Fast orchestral percussion and aggressive strings | | Archive investigation | Suspenseful piano with restrained electronic pulses | | First voice confrontation | Cold orchestral motif with deep choir | | Mandate recovery | Gradually building strings and rhythmi
+- **Prompt:** Mysterious cinematic exploration music, the first voice defends its decision in Outer Expanse — Interim Authority Complex, glassy synth textures, low strings, slow, curious, loopable
+
+### the_authority_enforcer — The Authority Enforcer
+- **File:** `godot-world-fracture/audio/score/m93/the_authority_enforcer.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Complex reveal | Grand low brass, layered strings and controlled mechanical rhythm | | Security breach | Fast orchestral percussion and aggressive strings | | Archive investigation | Suspenseful piano with restrained electronic pulses | | First voice confrontation | Cold orchestral motif with deep choir | | Mandate recovery | Gradually building strings and rhythmi
+- **Prompt:** Epic cinematic boss battle music, the authority enforcer in Outer Expanse — Interim Authority Complex, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_hidden_authorization — The Hidden Authorization
+- **File:** `godot-world-fracture/audio/score/m93/the_hidden_authorization.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Complex reveal | Grand low brass, layered strings and controlled mechanical rhythm | | Security breach | Fast orchestral percussion and aggressive strings | | Archive investigation | Suspenseful piano with restrained electronic pulses | | First voice confrontation | Cold orchestral motif with deep choir | | Mandate recovery | Gradually building strings and rhythmi
+- **Prompt:** Mysterious cinematic exploration music, the hidden authorization in Outer Expanse — Interim Authority Complex, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 94 — The Moment the System Answered
+
+### the_observatory — The Observatory
+- **File:** `godot-world-fracture/audio/score/m94/the_observatory.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Observatory reveal | Expansive strings, deep brass and atmospheric choir | | Instrument restoration | Rhythmic electronic pulses with evolving orchestral layers | | First response record | Ancient fivenote motif, followed by the sixth note | | Signal defense | Aggressive percussion and rapid strings | | Colossus introduction | Monumental cinematic brass and powerf
+- **Prompt:** Mysterious cinematic exploration music, the observatory in Outer Expanse — The Response Observatory, glassy synth textures, low strings, slow, curious, loopable
+
+### activate_three_observation_r — Activate Three Observation Rings
+- **File:** `godot-world-fracture/audio/score/m94/activate_three_observation_r.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Observatory reveal | Expansive strings, deep brass and atmospheric choir | | Instrument restoration | Rhythmic electronic pulses with evolving orchestral layers | | First response record | Ancient fivenote motif, followed by the sixth note | | Signal defense | Aggressive percussion and rapid strings | | Colossus introduction | Monumental cinematic brass and powerf
+- **Prompt:** Mysterious cinematic exploration music, activate three observation rings in Outer Expanse — The Response Observatory, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_observatory — Defend the Observatory
+- **File:** `godot-world-fracture/audio/score/m94/defend_the_observatory.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Observatory reveal | Expansive strings, deep brass and atmospheric choir | | Instrument restoration | Rhythmic electronic pulses with evolving orchestral layers | | First response record | Ancient fivenote motif, followed by the sixth note | | Signal defense | Aggressive percussion and rapid strings | | Colossus introduction | Monumental cinematic brass and powerf
+- **Prompt:** Driving hybrid orchestral combat music, defend the observatory in Outer Expanse — The Response Observatory, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_record — The Record
+- **File:** `godot-world-fracture/audio/score/m94/the_record.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Observatory reveal | Expansive strings, deep brass and atmospheric choir | | Instrument restoration | Rhythmic electronic pulses with evolving orchestral layers | | First response record | Ancient fivenote motif, followed by the sixth note | | Signal defense | Aggressive percussion and rapid strings | | Colossus introduction | Monumental cinematic brass and powerf
+- **Prompt:** Mysterious cinematic exploration music, the record in Outer Expanse — The Response Observatory, glassy synth textures, low strings, slow, curious, loopable
+
+### the_observatory_colossus — The Observatory Colossus
+- **File:** `godot-world-fracture/audio/score/m94/the_observatory_colossus.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Observatory reveal | Expansive strings, deep brass and atmospheric choir | | Instrument restoration | Rhythmic electronic pulses with evolving orchestral layers | | First response record | Ancient fivenote motif, followed by the sixth note | | Signal defense | Aggressive percussion and rapid strings | | Colossus introduction | Monumental cinematic brass and powerf
+- **Prompt:** Epic cinematic boss battle music, the observatory colossus in Outer Expanse — The Response Observatory, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_moment_the_system_answer — The Moment the System Answered
+- **File:** `godot-world-fracture/audio/score/m94/the_moment_the_system_answer.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Observatory reveal | Expansive strings, deep brass and atmospheric choir | | Instrument restoration | Rhythmic electronic pulses with evolving orchestral layers | | First response record | Ancient fivenote motif, followed by the sixth note | | Signal defense | Aggressive percussion and rapid strings | | Colossus introduction | Monumental cinematic brass and powerf
+- **Prompt:** Mysterious cinematic exploration music, the moment the system answered in Outer Expanse — The Response Observatory, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 95 — The Farther Reach
+
+### a_passage_beyond_the_map — A Passage Beyond the Map
+- **File:** `godot-world-fracture/audio/score/m95/a_passage_beyond_the_map.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening observatory | Expansive strings, restrained brass and the established sixthchannel motif | | Crossing the threshold | Deep orchestral pulses, distant choir and slowly evolving electronic textures | | First landing | Heavy cinematic percussion with low brass and sharp string accents | | Settlement discovery | Atmospheric piano, restrained strings and the un
+- **Prompt:** Grand cinematic orchestral finale, a passage beyond the map in Outer Expanse — The Farther Reach, swelling brass and choir, wide and vast, 70 bpm, loopable
+
+### gameplay_sequence — Gameplay Sequence
+- **File:** `godot-world-fracture/audio/score/m95/gameplay_sequence.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening observatory | Expansive strings, restrained brass and the established sixthchannel motif | | Crossing the threshold | Deep orchestral pulses, distant choir and slowly evolving electronic textures | | First landing | Heavy cinematic percussion with low brass and sharp string accents | | Settlement discovery | Atmospheric piano, restrained strings and the un
+- **Prompt:** Mysterious cinematic exploration music, gameplay sequence in Outer Expanse — The Farther Reach, glassy synth textures, low strings, slow, curious, loopable
+
+### cross_the_threshold — Cross the Threshold
+- **File:** `godot-world-fracture/audio/score/m95/cross_the_threshold.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening observatory | Expansive strings, restrained brass and the established sixthchannel motif | | Crossing the threshold | Deep orchestral pulses, distant choir and slowly evolving electronic textures | | First landing | Heavy cinematic percussion with low brass and sharp string accents | | Settlement discovery | Atmospheric piano, restrained strings and the un
+- **Prompt:** Driving hybrid orchestral combat music, cross the threshold in Outer Expanse — The Farther Reach, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### secure_the_landing_structure — Secure the Landing Structure
+- **File:** `godot-world-fracture/audio/score/m95/secure_the_landing_structure.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening observatory | Expansive strings, restrained brass and the established sixthchannel motif | | Crossing the threshold | Deep orchestral pulses, distant choir and slowly evolving electronic textures | | First landing | Heavy cinematic percussion with low brass and sharp string accents | | Settlement discovery | Atmospheric piano, restrained strings and the un
+- **Prompt:** Mysterious cinematic exploration music, secure the landing structure in Outer Expanse — The Farther Reach, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_navigation_platf — Restore the Navigation Platform
+- **File:** `godot-world-fracture/audio/score/m95/restore_the_navigation_platf.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening observatory | Expansive strings, restrained brass and the established sixthchannel motif | | Crossing the threshold | Deep orchestral pulses, distant choir and slowly evolving electronic textures | | First landing | Heavy cinematic percussion with low brass and sharp string accents | | Settlement discovery | Atmospheric piano, restrained strings and the un
+- **Prompt:** Mysterious cinematic exploration music, restore the navigation platform in Outer Expanse — The Farther Reach, glassy synth textures, low strings, slow, curious, loopable
+
+### discover_the_silent_settleme — Discover the Silent Settlement
+- **File:** `godot-world-fracture/audio/score/m95/discover_the_silent_settleme.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening observatory | Expansive strings, restrained brass and the established sixthchannel motif | | Crossing the threshold | Deep orchestral pulses, distant choir and slowly evolving electronic textures | | First landing | Heavy cinematic percussion with low brass and sharp string accents | | Settlement discovery | Atmospheric piano, restrained strings and the un
+- **Prompt:** Mysterious cinematic exploration music, discover the silent settlement in Outer Expanse — The Farther Reach, glassy synth textures, low strings, slow, curious, loopable
+
+### the_reach_sentinel_prime — The Reach Sentinel Prime
+- **File:** `godot-world-fracture/audio/score/m95/the_reach_sentinel_prime.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Opening observatory | Expansive strings, restrained brass and the established sixthchannel motif | | Crossing the threshold | Deep orchestral pulses, distant choir and slowly evolving electronic textures | | First landing | Heavy cinematic percussion with low brass and sharp string accents | | Settlement discovery | Atmospheric piano, restrained strings and the un
+- **Prompt:** Epic cinematic boss battle music, the reach sentinel prime in Outer Expanse — The Farther Reach, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_people_who_refused — The People Who Refused
+- **File:** `godot-world-fracture/audio/score/m95/the_people_who_refused.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening observatory | Expansive strings, restrained brass and the established sixthchannel motif | | Crossing the threshold | Deep orchestral pulses, distant choir and slowly evolving electronic textures | | First landing | Heavy cinematic percussion with low brass and sharp string accents | | Settlement discovery | Atmospheric piano, restrained strings and the un
+- **Prompt:** Dark minimal cinematic cue, the people who refused in Outer Expanse — The Farther Reach, low drone, distant brass, near silence, slow, ominous, loopable
+
+## Mission 96 — The Silent Meridian
+
+### the_meridian_wakes — The Meridian Wakes
+- **File:** `godot-world-fracture/audio/score/m96/the_meridian_wakes.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening approach | Slow orchestral strings with distant metallic percussion | | Security infiltration | Restrained rhythmic pulses and quiet, tense electronic textures | | Isolation records | Minimal piano and layered choir, with the fivenote motif in a distant register | | Archive lockdown | Fast orchestral percussion, urgent strings and brass accents | | Custodi
+- **Prompt:** Mysterious cinematic exploration music, the meridian wakes in The Farther Reach — Silent Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+### gameplay_sequence — Gameplay Sequence
+- **File:** `godot-world-fracture/audio/score/m96/gameplay_sequence.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening approach | Slow orchestral strings with distant metallic percussion | | Security infiltration | Restrained rhythmic pulses and quiet, tense electronic textures | | Isolation records | Minimal piano and layered choir, with the fivenote motif in a distant register | | Archive lockdown | Fast orchestral percussion, urgent strings and brass accents | | Custodi
+- **Prompt:** Mysterious cinematic exploration music, gameplay sequence in The Farther Reach — Silent Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_meridian — Enter the Meridian
+- **File:** `godot-world-fracture/audio/score/m96/enter_the_meridian.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening approach | Slow orchestral strings with distant metallic percussion | | Security infiltration | Restrained rhythmic pulses and quiet, tense electronic textures | | Isolation records | Minimal piano and layered choir, with the fivenote motif in a distant register | | Archive lockdown | Fast orchestral percussion, urgent strings and brass accents | | Custodi
+- **Prompt:** Cinematic tension, enter the meridian in The Farther Reach — Silent Meridian, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### find_the_isolation_records — Find the Isolation Records
+- **File:** `godot-world-fracture/audio/score/m96/find_the_isolation_records.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening approach | Slow orchestral strings with distant metallic percussion | | Security infiltration | Restrained rhythmic pulses and quiet, tense electronic textures | | Isolation records | Minimal piano and layered choir, with the fivenote motif in a distant register | | Archive lockdown | Fast orchestral percussion, urgent strings and brass accents | | Custodi
+- **Prompt:** Mysterious cinematic exploration music, find the isolation records in The Farther Reach — Silent Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_central_archive — Restore the Central Archive
+- **File:** `godot-world-fracture/audio/score/m96/restore_the_central_archive.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening approach | Slow orchestral strings with distant metallic percussion | | Security infiltration | Restrained rhythmic pulses and quiet, tense electronic textures | | Isolation records | Minimal piano and layered choir, with the fivenote motif in a distant register | | Archive lockdown | Fast orchestral percussion, urgent strings and brass accents | | Custodi
+- **Prompt:** Mysterious cinematic exploration music, restore the central archive in The Farther Reach — Silent Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_archive — Defend the Archive
+- **File:** `godot-world-fracture/audio/score/m96/defend_the_archive.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening approach | Slow orchestral strings with distant metallic percussion | | Security infiltration | Restrained rhythmic pulses and quiet, tense electronic textures | | Isolation records | Minimal piano and layered choir, with the fivenote motif in a distant register | | Archive lockdown | Fast orchestral percussion, urgent strings and brass accents | | Custodi
+- **Prompt:** Driving hybrid orchestral combat music, defend the archive in The Farther Reach — Silent Meridian, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_meridian_custodian — The Meridian Custodian
+- **File:** `godot-world-fracture/audio/score/m96/the_meridian_custodian.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Opening approach | Slow orchestral strings with distant metallic percussion | | Security infiltration | Restrained rhythmic pulses and quiet, tense electronic textures | | Isolation records | Minimal piano and layered choir, with the fivenote motif in a distant register | | Archive lockdown | Fast orchestral percussion, urgent strings and brass accents | | Custodi
+- **Prompt:** Epic cinematic boss battle music, the meridian custodian in The Farther Reach — Silent Meridian, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_missing_vote — The Missing Vote
+- **File:** `godot-world-fracture/audio/score/m96/the_missing_vote.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening approach | Slow orchestral strings with distant metallic percussion | | Security infiltration | Restrained rhythmic pulses and quiet, tense electronic textures | | Isolation records | Minimal piano and layered choir, with the fivenote motif in a distant register | | Archive lockdown | Fast orchestral percussion, urgent strings and brass accents | | Custodi
+- **Prompt:** Mysterious cinematic exploration music, the missing vote in The Farther Reach — Silent Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 97 — The Unanswered Shore
+
+### the_shore_beyond_silence — The Shore Beyond Silence
+- **File:** `godot-world-fracture/audio/score/m97/the_shore_beyond_silence.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening voyage | Broad orchestral strings, distant choir and a restrained sixthchannel pulse | | Landing and camp defense | Driving cinematic percussion, aggressive brass and rapid string ostinatos | | Transmission tower discovery | Sparse piano, low strings and the ancient fivenote motif | | Expedition log investigation | Suspenseful electronic textures beneath r
+- **Prompt:** Dark minimal cinematic cue, the shore beyond silence in The Farther Reach — The Unanswered Shore, low drone, distant brass, near silence, slow, ominous, loopable
+
+### gameplay_sequence — Gameplay Sequence
+- **File:** `godot-world-fracture/audio/score/m97/gameplay_sequence.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening voyage | Broad orchestral strings, distant choir and a restrained sixthchannel pulse | | Landing and camp defense | Driving cinematic percussion, aggressive brass and rapid string ostinatos | | Transmission tower discovery | Sparse piano, low strings and the ancient fivenote motif | | Expedition log investigation | Suspenseful electronic textures beneath r
+- **Prompt:** Mysterious cinematic exploration music, gameplay sequence in The Farther Reach — The Unanswered Shore, glassy synth textures, low strings, slow, curious, loopable
+
+### establish_a_forward_position — Establish a Forward Position
+- **File:** `godot-world-fracture/audio/score/m97/establish_a_forward_position.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening voyage | Broad orchestral strings, distant choir and a restrained sixthchannel pulse | | Landing and camp defense | Driving cinematic percussion, aggressive brass and rapid string ostinatos | | Transmission tower discovery | Sparse piano, low strings and the ancient fivenote motif | | Expedition log investigation | Suspenseful electronic textures beneath r
+- **Prompt:** Mysterious cinematic exploration music, establish a forward position in The Farther Reach — The Unanswered Shore, glassy synth textures, low strings, slow, curious, loopable
+
+### locate_the_first_transmissio — Locate the First Transmission Tower
+- **File:** `godot-world-fracture/audio/score/m97/locate_the_first_transmissio.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening voyage | Broad orchestral strings, distant choir and a restrained sixthchannel pulse | | Landing and camp defense | Driving cinematic percussion, aggressive brass and rapid string ostinatos | | Transmission tower discovery | Sparse piano, low strings and the ancient fivenote motif | | Expedition log investigation | Suspenseful electronic textures beneath r
+- **Prompt:** Mysterious cinematic exploration music, locate the first transmission tower in The Farther Reach — The Unanswered Shore, glassy synth textures, low strings, slow, curious, loopable
+
+### recover_the_expedition_logs — Recover the Expedition Logs
+- **File:** `godot-world-fracture/audio/score/m97/recover_the_expedition_logs.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening voyage | Broad orchestral strings, distant choir and a restrained sixthchannel pulse | | Landing and camp defense | Driving cinematic percussion, aggressive brass and rapid string ostinatos | | Transmission tower discovery | Sparse piano, low strings and the ancient fivenote motif | | Expedition log investigation | Suspenseful electronic textures beneath r
+- **Prompt:** Mysterious cinematic exploration music, recover the expedition logs in The Farther Reach — The Unanswered Shore, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_buried_structure — Enter the Buried Structure
+- **File:** `godot-world-fracture/audio/score/m97/enter_the_buried_structure.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening voyage | Broad orchestral strings, distant choir and a restrained sixthchannel pulse | | Landing and camp defense | Driving cinematic percussion, aggressive brass and rapid string ostinatos | | Transmission tower discovery | Sparse piano, low strings and the ancient fivenote motif | | Expedition log investigation | Suspenseful electronic textures beneath r
+- **Prompt:** Cinematic tension, enter the buried structure in The Farther Reach — The Unanswered Shore, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### the_shoreline_executor — The Shoreline Executor
+- **File:** `godot-world-fracture/audio/score/m97/the_shoreline_executor.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Opening voyage | Broad orchestral strings, distant choir and a restrained sixthchannel pulse | | Landing and camp defense | Driving cinematic percussion, aggressive brass and rapid string ostinatos | | Transmission tower discovery | Sparse piano, low strings and the ancient fivenote motif | | Expedition log investigation | Suspenseful electronic textures beneath r
+- **Prompt:** Epic cinematic boss battle music, the shoreline executor in The Farther Reach — The Unanswered Shore, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_transmission_that_was_re — The Transmission that Was Rejected
+- **File:** `godot-world-fracture/audio/score/m97/the_transmission_that_was_re.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening voyage | Broad orchestral strings, distant choir and a restrained sixthchannel pulse | | Landing and camp defense | Driving cinematic percussion, aggressive brass and rapid string ostinatos | | Transmission tower discovery | Sparse piano, low strings and the ancient fivenote motif | | Expedition log investigation | Suspenseful electronic textures beneath r
+- **Prompt:** Mysterious cinematic exploration music, the transmission that was rejected in The Farther Reach — The Unanswered Shore, glassy synth textures, low strings, slow, curious, loopable
+
