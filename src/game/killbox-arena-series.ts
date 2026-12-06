@@ -104,6 +104,13 @@ const NS_COVER_HALF: ArenaCover[] = [
   { id: "car-east", kind: "car", x: 40, z: 3, w: 4.6, d: 2.0, h: 1.4 },
   { id: "van-east", kind: "car", x: 52, z: 6, w: 2.4, d: 5.4, h: 2.4 },
   { id: "lane-crates", kind: "crate", x: 20, z: 12, w: 2, d: 2, h: 1.3 },
+  // street furniture on the sidewalks (real CC0 models in the Godot dressing; solid like any cover)
+  { id: "bin-mall", kind: "bin", x: -41, z: 7.4, w: 0.6, d: 0.6, h: 1 },
+  { id: "box-mall", kind: "utility", x: -37.6, z: 7.5, w: 0.9, d: 0.5, h: 1.3 },
+  { id: "phone-mall", kind: "phone", x: -30.5, z: 7.4, w: 0.8, d: 0.6, h: 2.2 },
+  { id: "hydrant-mall", kind: "hydrant", x: -27.5, z: 5.8, w: 0.4, d: 0.4, h: 0.8 },
+  { id: "bin-tower", kind: "bin", x: 33.5, z: 7.2, w: 0.6, d: 0.6, h: 1 },
+  { id: "hydrant-tower", kind: "hydrant", x: 46.5, z: 5.8, w: 0.4, d: 0.4, h: 0.8 },
 ];
 const NS_SHIFTERS_HALF: ArenaShifter[] = [
   // holo barriers standing across the plaza mouths that drop in the Grid Surge…

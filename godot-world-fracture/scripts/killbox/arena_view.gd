@@ -381,7 +381,7 @@ func _roofs() -> void:
 		for edge in [[Vector3(c.x, 0, float(r.z0)), Vector3(w, 0.05, 0.08)], [Vector3(c.x, 0, float(r.z1)), Vector3(w, 0.05, 0.08)], [Vector3(float(r.x0), 0, c.z), Vector3(0.08, 0.05, d)], [Vector3(float(r.x1), 0, c.z), Vector3(0.08, 0.05, d)]]:
 			var mi := _box(edge[1], Vector3((edge[0] as Vector3).x, float(r.top) + 1.1, (edge[0] as Vector3).z), _mat(neon, 0.4, 0.0, 3.5))
 			signs.append(mi)
-	var concrete := _mat(Color(0.3, 0.3, 0.33), 0.8)
+	var concrete: Material = _cover_mat("concrete_wall_008", Color(0.46, 0.46, 0.5), 4.0, Color(0.3, 0.3, 0.33), 0.8)   # cast concrete, real scan
 	var ledge_skin := String(Look.scene(String(arena.def.look)).get("ledge", ""))
 	var shed := Look.facade(look, 0.1, 0.5)
 	shed.set_shader_parameter("floor_h", 3.6)
@@ -401,6 +401,8 @@ func _walks() -> void:
 	var steel := _mat(Color(0.35, 0.37, 0.4), 0.5, 0.6)
 	var grate := Look.grate()
 	for w in arena.def.walks:
+		if _streets() and absf(float(w.topB) - float(w.top)) > 0.2:
+			continue   # a city stair: street_dress.gd draws its treads, stringers and balustrades
 		var q := Arena._walk_rect(w)
 		var lo := float(w.top)
 		var hi := float(w.topB)
@@ -436,8 +438,8 @@ func _cover() -> void:
 		var top: float = arena.surface_at(float(c.x), float(c.z))
 		if top == -INF:
 			top = 0.0
-		if c.kind == "car":
-			continue   # drawn as a parked fleet car by street_dress.gd; the box stays the solid
+		if c.kind == "car" or (_streets() and StreetDress.DRAWN.has(String(c.kind))):
+			continue   # drawn by street_dress.gd (a fleet car, a CC0 street-furniture model, the holo statue); the box stays the solid
 		var m: Material = mats.get(String(c.kind), mats.crate)
 		if Arena.breakable(String(c.kind)):
 			_breakable_cover(c, top, m)
@@ -546,16 +548,24 @@ func _signs() -> void:
 		sign_lights.append(l)
 
 ## the moving cover: data pillars (Fracture Floor) / glass walls (Killbox Prime) that stand in one phase of the event
+func _streets() -> bool:
+	return bool(Look.scene(String(arena.def.look)).get("streets", false))
+
 func _shifters() -> void:
-	var glass := _mat(Color(0.5, 0.85, 1.0, 0.4), 0.1, 0.2, 0.25)
-	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	var glass: Material = _mat(Color(0.5, 0.85, 1.0, 0.4), 0.1, 0.2, 0.25)
+	(glass as StandardMaterial3D).transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	var shutter: Material = glass
+	if _streets():
+		# on a city street: a scanning hologram wall, and a ribbed steel security shutter
+		glass = StreetDress.holo_wall(look.trim[1])
+		shutter = Look.ribbed(Color(0.42, 0.44, 0.48))
 	for sh in arena.def.get("shifters", []):
 		var top: float = arena.surface_at(float(sh.x), float(sh.z))
 		if top == -INF:
 			top = 0.0
 		var h := float(sh.h)
 		var up := String(sh.phase) == "up"
-		var mi := _box(Vector3(float(sh.w), h, float(sh.d)), Vector3(float(sh.x), top + h / 2.0, float(sh.z)), glass)
+		var mi := _box(Vector3(float(sh.w), h, float(sh.d)), Vector3(float(sh.x), top + h / 2.0, float(sh.z)), glass if up else shutter)
 		var lid := _box(Vector3(float(sh.w), 0.06, float(sh.d)), Vector3(0, h / 2.0, 0), _mat(look.trim[0], 0.4, 0.0, 2.5))
 		lid.reparent(mi)
 		lid.position = Vector3(0, h / 2.0, 0)
@@ -597,7 +607,7 @@ func _set_event(on: bool) -> void:
 	if float(f.get("visibility", 1.0)) < 1.0:
 		for s in signs:
 			if is_instance_valid(s):   # a broken crate's lights went with it
-				(s as MeshInstance3D).visible = not on
+				(s as Node3D).visible = not on
 		for l in sign_lights:
 			(l as OmniLight3D).light_energy = 0.3 if on else 2.5
 	if not _shifter_nodes.is_empty():

@@ -11,14 +11,23 @@ extends RefCounted
 ##    `car` cover kind is drawn here as a real fleet model, solid like any cover)
 ## Everything emissive joins `view.signs`, so the map's Grid Surge blacks it out with the rest.
 
+const Materials := preload("res://scripts/city/materials.gd")
 const PALM := "res://models/city/palm.glb"
 const SHOPS := ["KAIJU RAMEN", "NOVA OPTICS", "PULSE ARCADE", "HOLO HAUS", "CHROME & CO", "NIGHT MARKET", "SYNTH BAR", "VOLT CAFE",
 	"ORBIT TICKETS", "DATA DUMPLING", "VELVET SALON", "GRID GAMES", "AFTERHOURS", "NEON NOODLE", "STATIC RECORDS", "LUMEN TECH"]
 const CARS := ["res://models/fleet/street-racer-lod.glb", "res://models/fleet/muscle-car-lod.glb", "res://models/fleet/volt-hatch.glb", "res://models/fleet/luxury-sedan.glb"]
 const VAN := "res://models/fleet/tech-transport.glb"
+## cover kinds this dressing draws itself (arena_view skips them; their box stays the solid)
+const DRAWN := ["bin", "hydrant", "utility", "phone", "monolith"]
+## Poly Haven CC0 street furniture (models/ph/, LICENSE.md there) per cover kind, and the wall-mounted pieces
+const PH := "res://models/ph/%s/%s_1k.gltf"
+const PROP := { "bin": "metal_trash_can", "hydrant": "fire_hydrant", "utility": "utility_box_01", "phone": "korean_public_payphone_01" }
 
 const GROUND := """
 shader_type spatial;
+// the street plan on real surfaces (Poly Haven CC0 scans, textures/pbr/): asphalt on the street and avenues, worn concrete
+// slabs on the sidewalks, brushed concrete in the plaza, polished marble tiles inside the buildings; paint, curbs and
+// gutters on top; rain puddles and a neon reflection field so every wet surface mirrors the signs (works on every renderer)
 uniform vec4 street = vec4(-56.0, -5.0, 56.0, 5.0);      // the vehicle street: x0, z0, x1, z1
 uniform vec4 plaza = vec4(-14.0, -14.0, 14.0, 14.0);
 uniform float avenue_x = 30.0;                            // the avenues run along z at |x| > this
@@ -26,6 +35,17 @@ uniform vec3 neon_a : source_color = vec3(1.0, 0.2, 0.75);
 uniform vec3 neon_b : source_color = vec3(0.2, 0.85, 1.0);
 uniform sampler2D interiors : filter_nearest;             // 1 inside a building (its floor is stone), 0 outside
 uniform vec4 interiors_rect = vec4(-56.0, -46.0, 112.0, 92.0);
+uniform sampler2D asph_d : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D asph_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D asph_r : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D pave_d : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D pave_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D pave_r : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D plaza_d : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D plaza_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D stone_d : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D stone_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D stone_r : filter_linear_mipmap_anisotropic, repeat_enable;
 varying vec3 wp;
 float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -37,115 +57,210 @@ void fragment() {
 	float fw = length(fwidth(p));
 	vec2 iu = (p - interiors_rect.xy) / interiors_rect.zw;
 	float inside = texture(interiors, iu).r;
+	float cz = abs(p.y);
 	bool on_street = p.y > street.y && p.y < street.w;
 	bool on_avenue = abs(p.x) > avenue_x && abs(p.x) < 55.0 && abs(p.y) < 44.0;
 	bool on_plaza = p.x > plaza.x && p.x < plaza.z && p.y > plaza.y && p.y < plaza.w && !on_street;
-	float n = vn(p * 0.4) * 0.6 + vn(p * 2.0) * 0.4;
+	// big soft variation over every surface so no tile repeats read: dirt, sun-bleach, oil
+	float n = vn(p * 0.13) * 0.55 + vn(p * 0.6) * 0.3 + vn(p * 2.4) * 0.15;
 	vec3 col;
+	vec3 nm;
 	float rough;
 	float gloss = 0.0;
 	if (inside > 0.5) {
-		// polished stone tiles inside: black and white, a gold pin line
-		// large polished slabs in warm grey, a darker border band every third, faint veining
-		vec2 t = p / 1.2;
-		float band = step(0.5, mod(floor(t.x / 3.0) + floor(t.y / 3.0), 2.0));
-		col = mix(vec3(0.42, 0.4, 0.38), vec3(0.3, 0.29, 0.28), band * 0.6) * (0.92 + 0.12 * h21(floor(t))) * (0.9 + 0.12 * vn(p * 2.5));
-		vec2 f = abs(fract(t) - 0.5);
-		col = mix(col, vec3(0.8, 0.62, 0.3), aa(0.485 - max(f.x, f.y)) * 0.6 * (1.0 - smoothstep(0.03, 0.1, fw)));
-		rough = 0.12;
-		gloss = 0.6;
+		vec2 uv = p / 2.4;
+		col = texture(stone_d, uv).rgb * vec3(0.78, 0.74, 0.72);
+		nm = texture(stone_n, uv).rgb;
+		rough = texture(stone_r, uv).g * 0.35;
+		gloss = 0.5;
 	} else if (on_street || on_avenue) {
-		// asphalt: dark, grainy, lines painted on it
-		col = vec3(0.045, 0.045, 0.055) * (0.8 + 0.4 * vn(p * 6.0)) * (0.9 + 0.2 * n);
-		rough = 0.5;
+		vec2 uv = p / 4.0;
+		col = texture(asph_d, uv).rgb * 0.42 * (0.8 + 0.4 * n);
+		nm = texture(asph_n, uv).rgb;
+		rough = texture(asph_r, uv).g * 0.85;
 		float paint = 0.0;
-		vec3 pc = vec3(0.85, 0.85, 0.8);
+		vec3 pc = vec3(0.88, 0.88, 0.84);
 		if (on_street) {
-			float cz = abs(p.y);
 			paint += aa(abs(cz - 0.18) - 0.06) * step(abs(p.x), 55.0);            // the double yellow
-			pc = cz < 0.4 ? vec3(0.95, 0.75, 0.15) : pc;
+			pc = cz < 0.4 ? vec3(0.95, 0.72, 0.12) : pc;
 			paint += aa(abs(cz - 2.5) - 0.06) * step(0.5, fract(p.x / 6.0));        // the lane dashes
-			paint += aa(abs(cz - 4.6) - 0.08);                                      // the edge lines
-			// the crosswalks at the plaza mouths
-			float zebra = step(abs(abs(p.x) - 16.0), 2.0) * step(0.5, fract(p.y / 1.2)) * step(cz, 4.4);
+			paint += aa(abs(cz - 4.45) - 0.08);                                     // the edge lines
+			float zebra = step(abs(abs(p.x) - 16.0), 2.0) * step(0.5, fract(p.y / 1.2)) * step(cz, 4.3);
 			paint = max(paint, zebra);
 			pc = zebra > 0.5 ? vec3(0.9, 0.9, 0.88) : pc;
+			// the gutter: a darker wet band against the curb
+			col *= 1.0 - 0.45 * smoothstep(4.55, 4.95, cz);
+			gloss += smoothstep(4.55, 4.95, cz) * 0.8;
 		} else {
 			float ax = abs(p.x) - (avenue_x + 12.5);
 			paint += aa(abs(ax) - 0.07) * step(0.5, fract(p.y / 6.0));
 		}
-		col = mix(col, pc * 0.8, clamp(paint, 0.0, 1.0) * (1.0 - smoothstep(0.05, 0.2, fw)));
-		gloss = 1.0;
+		// paint worn through where tyres run: the asphalt's own grain shows in it
+		float wear = smoothstep(0.25, 0.75, texture(asph_d, p / 1.3).r * 1.4 * (0.7 + 0.6 * vn(p * 1.7)));
+		col = mix(col, pc * 0.75 * mix(0.55, 1.0, wear), clamp(paint, 0.0, 1.0) * (1.0 - smoothstep(0.05, 0.2, fw)));
+		rough = mix(rough, 0.45, clamp(paint, 0.0, 1.0));
+		gloss += 1.0;
 	} else {
-		// paving: sidewalks, the plaza and the spawn courts in 1 m slabs (the plaza in a fan of lighter stone)
-		vec2 t = p / (on_plaza ? 1.2 : 1.0);
-		vec2 f = abs(fract(t) - 0.5);
-		float joint = aa(0.47 - max(f.x, f.y));
-		vec3 slab = on_plaza ? vec3(0.32, 0.3, 0.34) : vec3(0.2, 0.2, 0.23);
-		col = slab * (0.94 + 0.1 * h21(floor(t))) * (0.9 + 0.16 * n);
-		col = mix(col, col * 0.45, joint * (1.0 - smoothstep(0.03, 0.12, fw)));
 		if (on_plaza) {
+			vec2 uv = p / 3.0;
+			col = texture(plaza_d, uv).rgb * vec3(0.62, 0.6, 0.66) * (0.85 + 0.3 * n);
+			nm = texture(plaza_n, uv).rgb;
+			rough = 0.55;
 			float ring = aa(abs(length(p) - 11.0) - 0.15) + aa(abs(length(p) - 6.5) - 0.1);
-			col = mix(col, vec3(0.75, 0.75, 0.8), clamp(ring, 0.0, 1.0) * 0.6);
+			col = mix(col, vec3(0.62, 0.6, 0.58), clamp(ring, 0.0, 1.0) * 0.7);
+		} else {
+			vec2 uv = p / 3.0;
+			col = texture(pave_d, uv).rgb * vec3(0.5, 0.5, 0.54) * (0.8 + 0.4 * n);
+			nm = texture(pave_n, uv).rgb;
+			rough = texture(pave_r, uv).g;
+			// 1.5 m slabs with sealed joints, each slab a touch different
+			vec2 t = p / 1.5;
+			vec2 f = abs(fract(t) - 0.5);
+			float joint = aa(0.485 - max(f.x, f.y)) * (1.0 - smoothstep(0.03, 0.12, fw));
+			col *= (0.92 + 0.14 * h21(floor(t))) * (1.0 - 0.55 * joint);
 		}
-		rough = 0.6;
-		gloss = 0.55;
+		// the curb: a lighter granite edge where the sidewalk meets the street, and the yellow tactile pads at crossings
+		float curb = aa(abs(cz - 5.15) - 0.15) * step(abs(p.x), 55.0) * (1.0 - inside);
+		col = mix(col, vec3(0.42, 0.42, 0.44) * (0.85 + 0.3 * n), curb);
+		float pad = step(abs(abs(p.x) - 16.0), 1.6) * step(5.35, cz) * step(cz, 6.1);
+		col = mix(col, vec3(0.75, 0.6, 0.12) * (0.75 + 0.25 * step(0.5, fract(p.x * 5.0)) * step(0.5, fract(p.y * 5.0))), pad * 0.9);
+		gloss = 0.5;
 	}
 	// rain: puddles where the ground dips, and every wet surface mirrors the neon round it
-	float puddle = smoothstep(0.58, 0.7, vn(p * 0.28 + 13.0) * 0.7 + vn(p * 1.3) * 0.3) * gloss * (1.0 - inside);
+	float puddle = smoothstep(0.6, 0.72, vn(p * 0.28 + 13.0) * 0.7 + vn(p * 1.3) * 0.3) * min(gloss, 1.0) * (1.0 - inside);
 	vec3 V = normalize(wp - CAMERA_POSITION_WORLD);
-	float fres = 0.05 + 0.95 * pow(1.0 - clamp(-V.y, 0.0, 1.0), 4.0);
-	vec2 r = p + V.xz / max(-V.y, 0.08) * 3.0;
+	float fres = 0.04 + 0.96 * pow(1.0 - clamp(-V.y, 0.0, 1.0), 5.0);
+	vec2 r = p + V.xz / max(-V.y, 0.08) * 3.0 + (nm.rg - 0.5) * 0.6;
 	vec3 glow = mix(neon_a, neon_b, smoothstep(0.3, 0.7, vn(r * 0.05))) * smoothstep(0.45, 0.8, vn(r * 0.11 + 4.0));
-	col = mix(col, col * 0.35, puddle);
+	col = mix(col, col * 0.3, puddle);
 	ALBEDO = col;
-	ROUGHNESS = mix(rough, 0.04, puddle);
-	METALLIC = 0.2 * gloss;
-	SPECULAR = 0.6;
-	EMISSION = glow * fres * (0.25 * gloss + 1.1 * puddle) + vec3(1.0, 0.85, 0.6) * 0.04 * inside;
+	NORMAL_MAP = mix(nm, vec3(0.5, 0.5, 1.0), puddle);
+	NORMAL_MAP_DEPTH = 1.2;
+	ROUGHNESS = mix(clamp(rough, 0.05, 1.0), 0.03, puddle);
+	METALLIC = 0.1 * gloss;
+	SPECULAR = 0.55;
+	EMISSION = glow * fres * (0.18 * min(gloss, 1.0) + 1.0 * puddle) + glow * 0.06 * inside * fres;
 }
 """
 
-## the shop glass at street level: a lit interior behind mullions, shelves and people as soft silhouettes, a sign band
+## the shop glass at street level: each 5 m shop is a real-looking room behind the glass (interior mapping: the view ray
+## is traced into a box room — floor tiles, a ceiling of light strips, side walls and a back wall of stocked shelves —
+## so it shifts with parallax as you move, like the shops in CoD's city maps), the glass reflects the street over it;
+## above, the shop's lightbox sign band. Mullions, kick plate and sign frame are real geometry (see _storefronts).
 const STORE := """
 shader_type spatial;
-render_mode cull_disabled;
+render_mode cull_back;
 uniform vec3 tint : source_color = vec3(1.0, 0.8, 0.55);
 uniform vec3 sign_col : source_color = vec3(1.0, 0.2, 0.75);
 uniform float seed = 0.0;
 uniform float len = 10.0;
+uniform float tall = 4.0;
+uniform float shop_w = 5.0;
+uniform float depth = 4.5;
+varying vec3 lp;
+varying vec3 cam_l;
 float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+void vertex() {
+	lp = VERTEX;
+	cam_l = (inverse(MODEL_MATRIX) * vec4(CAMERA_POSITION_WORLD, 1.0)).xyz;
+}
+vec3 shop_colour(float shop) {
+	return vec3(h21(vec2(shop, seed + 2.0)), h21(vec2(shop, seed + 4.0)), h21(vec2(shop, seed + 6.0)));
+}
 void fragment() {
-	vec2 uv = UV;
-	float u = uv.x * len;
-	float y = 1.0 - uv.y;                       // 0 at the pavement, 1 at the top of the sign band
-	float shop = floor(u / 5.0);
-	float su = fract(u / 5.0);
-	vec3 lit = mix(tint, vec3(h21(vec2(shop, seed + 2.0)), h21(vec2(shop, seed + 4.0)), h21(vec2(shop, seed + 6.0))), 0.35) * (0.55 + 0.45 * h21(vec2(shop, seed)));
-	vec3 c = vec3(0.02);
-	float e = 0.0;
+	float x = lp.x + len * 0.5;
+	float y = lp.y + tall * 0.5;
+	float glass_top = tall * 0.78;
+	float shop = floor(x / shop_w);
+	vec3 accent = mix(sign_col, shop_colour(shop), 0.55);
+	vec3 lamp = mix(tint, vec3(1.0, 0.95, 0.88), 0.5) * (0.75 + 0.5 * h21(vec2(shop, seed)));
 	vec3 em = vec3(0.0);
-	if (y < 0.78) {
-		// glass: the shop behind it, brighter up top (ceiling lights), shelves, shoppers, a dark kick plate
-		float gy = y / 0.78;
-		float mull = step(0.96, fract(su * 3.0)) + step(su, 0.02) + step(0.98, su);
-		float kick = step(gy, 0.08);
-		float shelf = step(0.5, fract(gy * 6.0)) * step(gy, 0.7) * step(0.3, h21(vec2(floor(su * 9.0), shop + seed)));
-		float person = smoothstep(0.06, 0.0, abs(fract(su * 2.0 + h21(vec2(shop, 3.0))) - 0.5) - 0.05) * step(gy, 0.55) * step(0.5, h21(vec2(shop, seed + 9.0)));
-		em = lit * (0.35 + 0.65 * gy) * (1.0 - 0.45 * shelf) * (1.0 - 0.8 * person);
-		em *= (1.0 - mull) * (1.0 - kick);
-		c = mix(vec3(0.03), vec3(0.6, 0.6, 0.62), mull);
+	vec3 alb = vec3(0.015);
+	float rough = 0.05;
+	if (y < glass_top) {
+		// trace into the room behind this shop's glass
+		vec3 d = normalize(lp - cam_l);
+		float rx = x - shop * shop_w;
+		float tx = d.x > 0.0 ? (shop_w - rx) / d.x : -rx / min(d.x, -1e-4);
+		float ty = d.y > 0.0 ? (glass_top - y) / d.y : -y / min(d.y, -1e-4);
+		float tz = depth / max(-d.z, 1e-4);
+		float t = min(min(tx, ty), tz);
+		vec3 h = vec3(rx + d.x * t, y + d.y * t, -d.z * t);   // x across, y up, z depth into the shop
+		vec3 c;
+		float kind = h21(vec2(shop, seed + 21.0));
+		if (t == tz) {
+			// the back wall: painted in the shop's colour, three or four shelves of stock lit from above
+			c = mix(vec3(0.75), accent, 0.45) * 0.55;
+			float shelf_y = fract(h.y / 0.55);
+			float on_shelves = step(0.35, h.y) * step(h.y, 2.4) * step(0.3, h.x) * step(h.x, shop_w - 0.3);
+			float board = step(shelf_y, 0.08);
+			vec2 cell = vec2(floor(h.x / 0.22), floor(h.y / 0.55));
+			float item = step(0.12, shelf_y) * step(shelf_y, 0.12 + 0.7 * h21(cell + shop)) * step(0.25, h21(cell * 1.7 + shop));
+			vec3 goods = mix(accent, shop_colour(cell.x + cell.y * 7.0), 0.7);
+			c = mix(c, vec3(0.08), board * on_shelves);
+			c = mix(c, goods, item * on_shelves * (1.0 - board));
+			// a lit display screen in some shops
+			float screen = step(abs(h.x - shop_w * 0.5), 0.9) * step(abs(h.y - 2.75), 0.32) * step(0.5, kind);
+			em += mix(accent, vec3(1.0), 0.3) * screen * 1.6;
+		} else if (t == ty && d.y > 0.0) {
+			// the ceiling: dark panels and bright strip lights running front to back
+			c = vec3(0.06);
+			float strip = step(abs(fract(h.x / 1.25) - 0.5), 0.05);
+			em += lamp * strip * 2.2;
+		} else {
+			// a side wall: lighter, with an end rack of stock
+			c = vec3(0.62, 0.6, 0.58) * 0.5;
+			float rack = step(0.4, h.y) * step(h.y, 2.0) * step(1.0, h.z) * step(h.z, depth - 0.5) * step(0.12, fract(h.y / 0.5));
+			vec2 cell2 = vec2(floor(h.z / 0.3), floor(h.y / 0.5));
+			c = mix(c, mix(accent, shop_colour(cell2.x + 3.0 * cell2.y), 0.6), rack * step(0.35, h21(cell2 + shop + 5.0)));
+		}
+		// the floor where the ray ends low: polished tiles catching the strip lights
+		if (t == ty && d.y < 0.0) {
+			vec2 ft = h.xz / 0.6;
+			c = mix(vec3(0.5, 0.48, 0.46), vec3(0.36, 0.35, 0.34), step(0.5, fract((floor(ft.x) + floor(ft.y)) * 0.5)));
+			em += lamp * 0.18 * step(abs(fract(h.x / 1.25) - 0.5), 0.12);
+		}
+		// lit from the ceiling: brighter near the top and the front, a warm or cool cast per shop
+		float light = (0.55 + 0.45 * clamp(h.y / glass_top, 0.0, 1.0)) * (1.0 - 0.35 * clamp(h.z / depth, 0.0, 1.0));
+		em += c * lamp * light * 1.25;
+		// the glass: a faint street reflection and a fresnel sheen, dark at the kick line below
+		float fres = pow(1.0 - clamp(-d.z, 0.0, 1.0), 4.0);
+		em *= 1.0 - 0.55 * fres;
+		alb = vec3(0.02);
+		rough = 0.04;
+		em *= step(0.32, y);
 	} else {
-		// the sign band: the shop's colour behind its name (the name itself is a Label3D)
-		float band = smoothstep(0.78, 0.8, y) * (1.0 - smoothstep(0.98, 1.0, y));
-		vec3 sc = mix(sign_col, vec3(h21(vec2(shop, 1.0)), h21(vec2(shop, 2.0)), h21(vec2(shop, 7.0))) * 0.8 + 0.2, 0.5);
-		em = sc * band * 0.7;
-		c = vec3(0.04);
+		// the sign band: a lightbox glowing in the shop's colour (the name is a Label3D over it)
+		float v = (y - glass_top) / (tall - glass_top);
+		float frame = 1.0 - step(0.08, v) * step(v, 0.92);
+		em = mix(accent * 0.9, vec3(1.0), 0.12) * (1.0 - frame) * (0.8 + 0.2 * sin(v * 3.14159));
+		alb = vec3(0.03);
+		rough = 0.3;
 	}
-	ALBEDO = c;
-	ROUGHNESS = 0.08;
-	METALLIC = 0.3;
-	EMISSION = em * 0.95;
+	ALBEDO = alb;
+	ROUGHNESS = rough;
+	METALLIC = 0.4;
+	SPECULAR = 0.8;
+	EMISSION = em;
+}
+"""
+
+## striped canvas for the awnings: the stripes run out from the wall, a little sag shading and a scalloped dark edge
+const AWNING := """
+shader_type spatial;
+render_mode cull_disabled;
+uniform vec3 a : source_color;
+uniform vec3 b : source_color;
+varying vec3 wp;
+void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+void fragment() {
+	vec3 X = normalize((MODEL_MATRIX * vec4(1.0, 0.0, 0.0, 0.0)).xyz);
+	float u = dot(wp, X);
+	float stripe = step(0.5, fract(u / 0.5));
+	vec3 c = mix(a * 0.8, b, stripe);
+	ALBEDO = c * (0.75 + 0.25 * UV.y);
+	ROUGHNESS = 0.85;
+	EMISSION = c * 0.12;
 }
 """
 
@@ -161,6 +276,9 @@ static func build(view: Node) -> void:
 	_street_life(view, arena, world, look, y0)
 	_cars(view, arena, world, y0)
 	_stairs(view, arena, world, y0)
+	_props(view, arena, world, y0)
+	_wall_kit(view, arena, world, y0)
+	_holo_statues(view, arena, world, look)
 
 static func _mat(code: String, params := {}) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
@@ -181,6 +299,13 @@ static func _flat(c: Color, rough := 0.6, metal := 0.0, emit := 0.0) -> Standard
 		m.emission_energy_multiplier = emit
 	return m
 
+## a Poly Haven set's maps into a shader's <slot>_d / _n / _r uniforms (roughness is the arm map's green)
+static func _tex(m: ShaderMaterial, slot: String, set: String) -> void:
+	var dir := "res://textures/pbr/" + set
+	for pair: Array in [["_d", "_diff.jpg"], ["_n", "_nor.jpg"], ["_r", "_arm.jpg"]]:
+		if ResourceLoader.exists(dir + pair[1]):
+			m.set_shader_parameter(slot + pair[0], load(dir + pair[1]))
+
 ## the street plan over the yard; the buildings' walled insides read from a small mask (1 = stone floor)
 static func _ground(view: Node, arena: RefCounted, world: Node3D, look: Dictionary, y0: float) -> void:
 	var yard: Dictionary = arena.def.roofs[0]
@@ -198,6 +323,8 @@ static func _ground(view: Node, arena: RefCounted, world: Node3D, look: Dictiona
 	var tex := ImageTexture.create_from_image(img)
 	var trim: Array = look.trim
 	var m := _mat(GROUND, { "interiors": tex, "interiors_rect": Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y), "neon_a": trim[0], "neon_b": trim[1] })
+	for slot: Array in [["asph", "asphalt_02"], ["pave", "concrete_floor_worn_001"], ["plaza", "brushed_concrete"], ["stone", "marble_tiles"]]:
+		_tex(m, slot[0], slot[1])
 	var mi := MeshInstance3D.new()
 	var pm := PlaneMesh.new()
 	pm.size = rect.size
@@ -244,6 +371,8 @@ static func buildings(arena: RefCounted) -> Array[Rect2]:
 static func _storefronts(view: Node, arena: RefCounted, world: Node3D, look: Dictionary, y0: float) -> void:
 	var trim: Array = look.trim
 	var k := 0
+	var frames: Array = []
+	var awnings: Array = []
 	for l in arena.def.ledges:
 		if float(l.base) > y0 or float(l.top) - y0 < 4.0:
 			continue
@@ -258,32 +387,61 @@ static func _storefronts(view: Node, arena: RefCounted, world: Node3D, look: Dic
 		for side: float in [-1.0, 1.0]:
 			k += 1
 			var face := nrm * side
-			var m := _mat(STORE, { "tint": Color(1.0, 0.82, 0.58).lerp(trim[k % trim.size()], 0.25), "sign_col": trim[k % trim.size()], "seed": float(k) * 3.7, "len": len })
+			var yaw := atan2(face.x, face.z)
+			var tall := minf(4.1, wall_h - 0.3)
+			var n := maxi(int(len / 5.0), 1)
+			var shop_w := len / n
+			var glass_top := tall * 0.78
+			var m := _mat(STORE, { "tint": Color(1.0, 0.82, 0.58).lerp(trim[k % trim.size()], 0.25), "sign_col": trim[k % trim.size()], "seed": float(k) * 3.7, "len": len, "tall": tall, "shop_w": shop_w })
 			var mi := MeshInstance3D.new()
 			var q := QuadMesh.new()
-			q.size = Vector2(len, minf(4.1, wall_h - 0.3))
+			q.size = Vector2(len, tall)
 			mi.mesh = q
 			mi.material_override = m
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			world.add_child(mi)
-			mi.global_transform = Transform3D(Basis(Vector3.UP, atan2(face.x, face.z)), (a + b) * 0.5 + face * 0.17 + Vector3(0, minf(4.1, wall_h - 0.3) * 0.5, 0))
+			mi.global_transform = Transform3D(Basis(Vector3.UP, yaw), (a + b) * 0.5 + face * 0.17 + Vector3(0, tall * 0.5, 0))
 			view.signs.append(mi)
-			# the names along the sign band, one shop per 5 m
-			var n := int(len / 5.0)
+			var fb := Basis(Vector3.UP, yaw)
+			var out := face * 0.17
+			# the shopfront's frame as real metal: a pilaster between shops, two mullions in each, the transom over the glass,
+			# a kick plate, the sign box's top and bottom lips (it stands out of the wall like a lightbox)
+			for i in n + 1:
+				var p := a.lerp(b, float(i) / n) + out + Vector3(0, glass_top * 0.5, 0)
+				frames.append(Transform3D(fb.scaled(Vector3(0.16, glass_top, 0.2)), p))
+				if i < n:
+					for j in [1, 2]:
+						var pm := a.lerp(b, (i + j / 3.0) / n) + out + Vector3(0, glass_top * 0.5, 0)
+						frames.append(Transform3D(fb.scaled(Vector3(0.05, glass_top, 0.09)), pm))
+			var mid := (a + b) * 0.5 + out
+			frames.append(Transform3D(fb.scaled(Vector3(len, 0.1, 0.16)), mid + Vector3(0, glass_top, 0)))
+			frames.append(Transform3D(fb.scaled(Vector3(len, 0.32, 0.1)), mid + Vector3(0, 0.16, 0)))
+			frames.append(Transform3D(fb.scaled(Vector3(len, 0.07, 0.34)), mid + Vector3(0, tall - 0.03, 0) + face * 0.12))
+			frames.append(Transform3D(fb.scaled(Vector3(len, 0.07, 0.34)), mid + Vector3(0, glass_top + 0.08, 0) + face * 0.12))
+			# the names along the sign band, and a canvas awning over every other shop's glass
 			for s in n:
-				var t := (s + 0.5) / maxf(n, 1)
+				var t := (s + 0.5) / n
 				var lab := Label3D.new()
 				lab.text = SHOPS[(k * 5 + s) % SHOPS.size()]
 				lab.font_size = 64
-				lab.pixel_size = 0.0075
+				lab.pixel_size = 0.0072
 				lab.modulate = Color(1, 1, 1) * 1.6
 				lab.outline_size = 12
 				lab.outline_modulate = (trim[(k + s) % trim.size()] as Color)
 				lab.shaded = false
 				lab.double_sided = false
 				world.add_child(lab)
-				lab.global_transform = Transform3D(Basis(Vector3.UP, atan2(face.x, face.z)), a.lerp(b, t) + face * 0.2 + Vector3(0, minf(4.1, wall_h - 0.3) * 0.885, 0))
+				lab.global_transform = Transform3D(fb, a.lerp(b, t) + face * 0.32 + Vector3(0, glass_top + (tall - glass_top) * 0.5 + 0.03, 0))
 				view.signs.append(lab)
+				if (k + s) % 2 == 0 and shop_w > 3.0:
+					var aw := a.lerp(b, t) + face * (0.17 + 0.6) + Vector3(0, glass_top - 0.22, 0)
+					awnings.append(Transform3D(fb * Basis(Vector3.RIGHT, 0.55).scaled(Vector3(shop_w - 0.5, 0.04, 1.3)), aw))
+	var frame_m := _flat(Color(0.13, 0.135, 0.15), 0.32, 0.9)
+	var unit := BoxMesh.new()
+	unit.size = Vector3.ONE
+	_mm(world, unit, frame_m, frames)
+	var aw_m := _mat(AWNING, { "a": trim[0], "b": Color(0.92, 0.9, 0.86) })
+	_mm(world, unit, aw_m, awnings)
 
 ## lamps along the street and avenues with real light pools, palms in planters on the sidewalks, benches, holo ad columns
 static func _street_life(view: Node, arena: RefCounted, world: Node3D, look: Dictionary, y0: float) -> void:
@@ -348,7 +506,10 @@ static func _street_life(view: Node, arena: RefCounted, world: Node3D, look: Dic
 			continue
 		palms.append(Transform3D(Basis(Vector3.UP, p2.x * 0.37), p2 + Vector3(0, 0.55, 0)))
 		planters.append(Transform3D(Basis(), p2 + Vector3(0, 0.28, 0)))
-	_mm(world, _cyl(0.85, 0.55, 0.95), _flat(Color(0.22, 0.22, 0.25), 0.7), planters)
+	var pl_m: Material = Materials.pbr("concrete_wall_008", Color(0.55, 0.55, 0.6), 1.5) if Materials.has("concrete_wall_008") else _flat(Color(0.22, 0.22, 0.25), 0.7)
+	_mm(world, _cyl(0.85, 0.55, 0.95), pl_m, planters)
+	# dark soil and a rim of mulch in each, under the palm
+	_mm(world, _cyl(0.8, 0.04), _flat(Color(0.06, 0.045, 0.03), 0.95), planters.map(func(t: Transform3D) -> Transform3D: return t.translated(Vector3(0, 0.27, 0))))
 	_glb_mm(world, PALM, palms, 7.5)
 	# benches facing the street, holo ad columns at the plaza corners
 	var benches: Array = []
@@ -357,9 +518,14 @@ static func _street_life(view: Node, arena: RefCounted, world: Node3D, look: Dic
 			var bp := Vector3(x3, y0, s4 * 7.2)
 			if free.call(bp, 1.2):
 				benches.append(Transform3D(Basis(Vector3.UP, 0.0 if s4 < 0 else PI), bp + Vector3(0, 0.45, 0)))
-	var bench := BoxMesh.new()
-	bench.size = Vector3(2.0, 0.12, 0.55)
-	_mm(world, bench, _flat(Color(0.35, 0.22, 0.14), 0.5), benches)
+	var seat := PH % ["modular_street_seating", "modular_street_seating"]
+	if ResourceLoader.exists(seat):
+		for t: Transform3D in benches:
+			_place(world, seat, t.origin - Vector3(0, 0.45, 0), t.basis.get_euler().y, 0.0, Vector2(2.4, 0.0))
+	else:
+		var bench := BoxMesh.new()
+		bench.size = Vector3(2.0, 0.12, 0.55)
+		_mm(world, bench, _flat(Color(0.35, 0.22, 0.14), 0.5), benches)
 	var holos: Array = []
 	for c2 in [Vector3(-13.0, y0, -13.0), Vector3(13.0, y0, 13.0), Vector3(-13.0, y0, 13.0), Vector3(13.0, y0, -13.0)]:
 		if free.call(c2, 0.8):
@@ -398,6 +564,151 @@ static func _street_life(view: Node, arena: RefCounted, world: Node3D, look: Dic
 		lab.position = hp + Vector3(0, 2.4, 0)
 		world.add_child(lab)
 		view.signs.append(lab)
+
+## a scanning hologram wall (the plaza's holo barriers): see-through, bright edges, moving scan lines, a hex grid
+const HOLO := """
+shader_type spatial;
+render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
+uniform vec3 col : source_color = vec3(0.2, 0.85, 1.0);
+varying vec3 lp;
+varying vec3 wp;
+void vertex() { lp = VERTEX; wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+void fragment() {
+	float u = wp.x + wp.z;
+	vec2 g = vec2(u * 2.2, wp.y * 2.5);
+	vec2 hx = abs(fract(g + vec2(0.5 * floor(g.y), 0.0)) - 0.5);
+	float cell = smoothstep(0.42, 0.48, max(hx.x, hx.y));
+	float scan = smoothstep(0.9, 1.0, fract(wp.y * 0.8 - TIME * 0.6)) + 0.4 * smoothstep(0.96, 1.0, fract(wp.y * 6.0 + TIME * 2.0));
+	float fres = pow(1.0 - abs(dot(normalize(NORMAL), normalize(VIEW))), 2.0);
+	ALBEDO = col * (0.08 + 0.35 * cell + 0.6 * scan + 0.5 * fres);
+	ALPHA = 1.0;
+}
+"""
+
+static func holo_wall(c: Color) -> ShaderMaterial:
+	return _mat(HOLO, { "col": c })
+
+## the solid street furniture from the data (bins, hydrants, utility boxes, payphones) as real CC0 models, fitted to
+## their box and turned to face the nearer street; manhole covers in the road
+static func _props(view: Node, arena: RefCounted, world: Node3D, y0: float) -> void:
+	for c in arena.def.cover:
+		var kind := String(c.kind)
+		if not PROP.has(kind):
+			continue
+		var path := PH % [PROP[kind], PROP[kind]]
+		if not ResourceLoader.exists(path):
+			continue
+		var top: float = arena.surface_at(float(c.x), float(c.z))
+		var face_z := -signf(float(c.z)) if absf(float(c.z)) < 20.0 else 0.0
+		var yaw := 0.0 if face_z >= 0.0 else PI
+		_place(world, path, Vector3(float(c.x), top, float(c.z)), yaw, float(c.h), Vector2(float(c.w), float(c.d)))
+	var cover_path := PH % ["water_manhole_cover", "water_manhole_cover"]
+	if ResourceLoader.exists(cover_path):
+		for x in [-40.0, -12.0, 22.0, 46.0]:
+			for s: float in [-1.0, 1.0]:
+				_place(world, cover_path, Vector3(x * s, y0 + 0.02, 2.5 * s), 0.0, 0.0, Vector2(0.9, 0.9))
+
+## a model at a spot: scaled so it is `h` tall (or `fit` wide when h is 0), its foot on the spot, turned by `yaw`
+static func _place(world: Node3D, path: String, at: Vector3, yaw: float, h: float, fit: Vector2) -> Node3D:
+	var model := (load(path) as PackedScene).instantiate() as Node3D
+	var holder := Node3D.new()
+	world.add_child(holder)
+	holder.add_child(model)
+	var bb := _aabb(model)
+	var s := h / maxf(bb.size.y, 0.01) if h > 0.0 else maxf(fit.x, fit.y) / maxf(maxf(bb.size.x, bb.size.z), 0.01)
+	model.scale = Vector3.ONE * s
+	model.position = Vector3(-(bb.position.x + bb.size.x * 0.5) * s, -bb.position.y * s, -(bb.position.z + bb.size.z * 0.5) * s)
+	holder.rotation.y = yaw
+	holder.position = at
+	return holder
+
+## what hangs on a city wall above head height: air-con units and security cameras on the buildings' outer faces
+## (decor only, out of reach, nothing to collide with), each wall's own share by its length
+static func _wall_kit(view: Node, arena: RefCounted, world: Node3D, y0: float) -> void:
+	var ac := PH % ["exterior_aircon_unit", "exterior_aircon_unit"]
+	var cam := PH % ["security_camera_01", "security_camera_01"]
+	var k := 0
+	for l in arena.def.ledges:
+		if float(l.base) > y0 or float(l.top) - y0 < 5.0:
+			continue
+		var a := Vector3(float(l.ax), y0, float(l.az))
+		var b := Vector3(float(l.bx), y0, float(l.bz))
+		var len := a.distance_to(b)
+		if len < 6.0:
+			continue
+		var along := (b - a).normalized()
+		var nrm := Vector3(-along.z, 0, along.x)
+		# the outer face is the one turned away from the building's middle
+		var mid := (a + b) * 0.5
+		var centre := Vector3.ZERO
+		for blk: Rect2 in buildings(arena):
+			if blk.grow(1.0).has_point(Vector2(mid.x, mid.z)):
+				centre = Vector3(blk.get_center().x, y0, blk.get_center().y)
+		var out := nrm if nrm.dot(mid - centre) > 0.0 else -nrm
+		var yaw := atan2(out.x, out.z)
+		var top := float(l.top)
+		var n := int(len / 9.0)
+		for i in n:
+			k += 1
+			var p := a.lerp(b, (i + 0.5) / n) + out * 0.55
+			if ResourceLoader.exists(ac) and k % 3 != 0:
+				_place(world, ac, Vector3(p.x, minf(y0 + 4.45, top - 1.0), p.z), yaw, 0.8, Vector2.ZERO)
+		if ResourceLoader.exists(cam):
+			for end: Vector3 in [a, b]:
+				var cp := end + (mid - end).normalized() * 0.6 + out * 0.35
+				_place(world, cam, Vector3(cp.x, minf(y0 + 4.3, top - 0.4), cp.z), yaw, 0.35, Vector2.ZERO)
+
+## the plaza's holo statue: a polished stone plinth, a slowly turning hologram figure above it (in the cover's box)
+static func _holo_statues(view: Node, arena: RefCounted, world: Node3D, look: Dictionary) -> void:
+	var k := 0
+	for c in arena.def.cover:
+		if String(c.kind) != "monolith":
+			continue
+		var top: float = arena.surface_at(float(c.x), float(c.z))
+		var w := float(c.w)
+		var h := float(c.h)
+		var at := Vector3(float(c.x), top, float(c.z))
+		var stone := Materials.pbr("marble_01", Color(0.35, 0.33, 0.36), 1.5, 0.4) if Materials.has("marble_01") else _flat(Color(0.1, 0.1, 0.12), 0.2, 0.3)
+		var plinth := MeshInstance3D.new()
+		var pm := BoxMesh.new()
+		pm.size = Vector3(w, 1.0, float(c.d))
+		plinth.mesh = pm
+		plinth.material_override = stone
+		plinth.position = at + Vector3(0, 0.5, 0)
+		world.add_child(plinth)
+		var col: Color = look.trim[k % (look.trim as Array).size()]
+		k += 1
+		# a glowing lip round the plinth top and the emitter disc
+		var lip := MeshInstance3D.new()
+		var lm := BoxMesh.new()
+		lm.size = Vector3(w + 0.06, 0.06, float(c.d) + 0.06)
+		lip.mesh = lm
+		lip.material_override = _flat(col, 0.3, 0.0, 3.5)
+		lip.position = at + Vector3(0, 1.0, 0)
+		world.add_child(lip)
+		view.signs.append(lip)
+		var fig_path := "res://models/city/%s.glb" % ("woman" if k % 2 == 0 else "man")
+		if ResourceLoader.exists(fig_path):
+			var fig := _place(world, fig_path, at + Vector3(0, 1.05, 0), float(c.z) * 0.3, h - 1.15, Vector2.ZERO)
+			var hm := holo_wall(col)
+			for mi: MeshInstance3D in fig.find_children("*", "MeshInstance3D", true, false):
+				mi.material_override = hm
+				mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			view.signs.append(fig)
+			var spin := fig.create_tween().set_loops()
+			spin.tween_property(fig, "rotation:y", fig.rotation.y + TAU, 14.0).from(fig.rotation.y)
+		var beam := MeshInstance3D.new()
+		var cm := CylinderMesh.new()
+		cm.top_radius = w * 0.42
+		cm.bottom_radius = w * 0.3
+		cm.height = h - 1.0
+		cm.cap_top = false
+		cm.cap_bottom = false
+		beam.mesh = cm
+		beam.material_override = holo_wall(col * 0.35)
+		beam.position = at + Vector3(0, 1.0 + (h - 1.0) * 0.5, 0)
+		world.add_child(beam)
+		view.signs.append(beam)
 
 ## every stair, escalator and ramp as one: treads on a steel stringer, a solid side panel down to the ground, a glass
 ## balustrade with a steel handrail on each side (the bare arena drew a dark grate slab)

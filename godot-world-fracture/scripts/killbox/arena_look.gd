@@ -160,6 +160,9 @@ static func environment(world: Node3D, look_id: String, look: Dictionary) -> Env
 ## a block's wall: floors and bays of windows in world space, some lit (warm, a few cool), dark glass otherwise
 const FACADE := """
 shader_type spatial;
+// a block's wall: cast-concrete panels (a real scan when the build has it) in bays and storeys, each window set back in
+// a metal frame with a sill, a mullion and a transom; lit rooms show depth (a ceiling light panel and a back wall that
+// shift with the view, blinds part-way down), dark windows reflect the sky
 uniform vec3 wall : source_color;
 uniform vec3 lit : source_color = vec3(1.0, 0.82, 0.55);
 uniform vec3 accent : source_color = vec3(0.3, 0.8, 1.0);
@@ -167,6 +170,9 @@ uniform float lit_share = 0.4;
 uniform float energy = 1.6;
 uniform float bay = 2.4;
 uniform float floor_h = 3.2;
+uniform sampler2D skin : source_color, filter_linear_mipmap_anisotropic, repeat_enable, hint_default_white;
+uniform sampler2D skin_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float skin_on = 0.0;
 varying vec3 wp;
 varying vec3 wn;
 float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -181,19 +187,50 @@ void fragment() {
 	vec2 g = vec2(u / bay, wp.y / floor_h);
 	vec2 c = floor(g);
 	vec2 f = fract(g);
-	float win = step(0.14, f.x) * step(f.x, 0.86) * step(0.22, f.y) * step(f.y, 0.82) * side;
+	float fw = length(fwidth(g));
+	float win = step(0.16, f.x) * step(f.x, 0.84) * step(0.24, f.y) * step(f.y, 0.82) * side;
+	float frame = step(0.13, f.x) * step(f.x, 0.87) * step(0.21, f.y) * step(f.y, 0.85) * side * (1.0 - win);
+	float sill = step(0.13, f.x) * step(f.x, 0.87) * step(0.17, f.y) * step(f.y, 0.21) * side;
 	float seed = xface * 17.0 + floor(mix(wp.z, wp.x, xface) / 6.0);
 	float h = h21(c + seed);
 	float on = step(1.0 - lit_share, h);
 	vec3 tint = mix(lit, accent, step(0.86, h21(c + seed + 3.7)));
-	// a blind half down in some windows, a floor band between storeys
-	float blind = mix(1.0, step(f.y, 0.55), step(0.7, h21(c + seed + 11.0)));
+	// the wall: concrete skin over the base colour, a floor band between storeys, panel joints every bay
+	vec3 sk = vec3(1.0);
+	vec3 nm = vec3(0.5, 0.5, 1.0);
+	if (skin_on > 0.5) {
+		vec2 suv = vec2(u, wp.y) / 3.0;
+		sk = texture(skin, suv).rgb / vec3(0.55, 0.52, 0.44);
+		nm = texture(skin_n, suv).rgb;
+	}
 	float band = step(f.y, 0.06) * side;
-	vec3 base = wall * (0.85 + 0.3 * h21(vec2(c.y, seed)));
-	ALBEDO = mix(mix(base, base * 0.6, band), vec3(0.02, 0.03, 0.05), win);
-	ROUGHNESS = mix(0.82, 0.12, win);
-	METALLIC = win * 0.7;
-	EMISSION = tint * win * on * blind * energy * (0.45 + 0.55 * h21(c + seed + 5.0));
+	float joint = step(0.985, fract(g.x)) * (1.0 - step(0.08, fw));
+	vec3 base = wall * (0.85 + 0.3 * h21(vec2(c.y, seed))) * mix(vec3(1.0), clamp(sk, 0.4, 1.6), 0.75);
+	base = mix(base, base * 0.6, band);
+	base *= 1.0 - 0.35 * joint;
+	// the room behind a window: the view ray carried 1.6 m in, a ceiling light panel and a back wall that slide with it
+	vec3 V = normalize(wp - CAMERA_POSITION_WORLD);
+	vec3 N = normalize(wn);
+	vec3 T = normalize(cross(vec3(0.0, 1.0, 0.0), N));
+	float vn = max(-dot(V, N), 0.08);
+	vec2 off = vec2(dot(V, T), V.y) / vn * (1.6 / vec2(bay, floor_h));
+	vec2 r = f + off;
+	vec2 rc = (r - vec2(0.16, 0.24)) / vec2(0.68, 0.58);
+	float ceil_panel = step(0.3, rc.x) * step(rc.x, 0.7) * step(0.9, rc.y) * step(rc.y, 1.05);
+	float back = step(0.0, rc.x) * step(rc.x, 1.0) * step(0.0, rc.y) * step(rc.y, 1.0);
+	float furn = step(rc.y, 0.32 + 0.2 * h21(c + seed + 8.0)) * step(abs(rc.x - h21(c + seed + 9.0)), 0.22);
+	float blind = mix(1.0, step(f.y, 0.55), step(0.7, h21(c + seed + 11.0)));
+	vec3 room = tint * (0.25 + 0.75 * back) * (1.0 - 0.7 * furn) + tint * ceil_panel * 2.5;
+	float fres = pow(1.0 - vn, 3.0);
+	vec3 sky_refl = mix(vec3(0.02, 0.025, 0.04), accent * 0.12, fres);
+	vec3 col = mix(base, vec3(0.03, 0.035, 0.05), win);
+	col = mix(col, vec3(0.1, 0.1, 0.11), frame);
+	col = mix(col, base * 1.15, sill);
+	ALBEDO = col;
+	NORMAL_MAP = mix(nm, vec3(0.5, 0.5, 1.0), win + frame);
+	ROUGHNESS = mix(mix(0.85, 0.35, frame), 0.06, win);
+	METALLIC = win * 0.6 + frame * 0.8;
+	EMISSION = (room * on * blind * energy * (0.45 + 0.55 * h21(c + seed + 5.0)) + sky_refl * (1.0 - on * blind)) * win;
 }
 """
 
@@ -204,6 +241,10 @@ static func facade(look: Dictionary, lit_share := 0.4, energy := 1.6) -> ShaderM
 	m.set_shader_parameter("accent", look.trim[1 % (look.trim as Array).size()])
 	m.set_shader_parameter("lit_share", lit_share)
 	m.set_shader_parameter("energy", energy)
+	if ResourceLoader.exists("res://textures/pbr/concrete_wall_008_diff.jpg"):
+		m.set_shader_parameter("skin", load("res://textures/pbr/concrete_wall_008_diff.jpg"))
+		m.set_shader_parameter("skin_n", load("res://textures/pbr/concrete_wall_008_nor.jpg"))
+		m.set_shader_parameter("skin_on", 1.0)
 	return m
 
 ## a deck: 4 m panels with dark seams, worn patches and standing water that mirrors the signs (or drifted sand / frost)
@@ -215,6 +256,12 @@ uniform vec3 line : source_color = vec3(0.9, 0.75, 0.2);
 uniform float wet = 1.0;
 uniform float dust = 0.0;
 uniform vec3 dust_tone : source_color = vec3(0.8, 0.7, 0.5);
+uniform sampler2D skin : source_color, filter_linear_mipmap_anisotropic, repeat_enable, hint_default_white;   // a real floor scan
+uniform sampler2D skin_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float skin_on = 0.0;
+uniform vec3 skin_avg = vec3(0.34, 0.34, 0.33);
+uniform float skin_tile = 3.0;
+uniform float seam_k = 0.85;
 varying vec3 wp;
 float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vnoise(vec2 p) {
@@ -236,8 +283,14 @@ void fragment() {
 	float puddle = smoothstep(0.56, 0.68, n) * wet;
 	float drift = smoothstep(0.42, 0.7, vnoise(p * 0.22 + 31.0) * 0.7 + vnoise(p * 2.3) * 0.3) * dust;
 	vec3 c = tone * (0.78 + 0.34 * panel) * (0.86 + 0.28 * vnoise(p * 3.0));
-	c = mix(c, tone * 2.4 + 0.07, s * 0.85);
+	vec3 nm = vec3(0.5, 0.5, 1.0);
+	if (skin_on > 0.5) {
+		c *= mix(vec3(1.0), clamp(texture(skin, p / skin_tile).rgb / skin_avg, 0.35, 1.8), 0.8);
+		nm = texture(skin_n, p / skin_tile).rgb;
+	}
+	c = mix(c, tone * 2.4 + 0.07, s * seam_k);
 	c = mix(c, c * 0.45, puddle);
+	NORMAL_MAP = mix(nm, vec3(0.5, 0.5, 1.0), max(puddle, drift));
 	c = mix(c, dust_tone, drift);
 	ALBEDO = c;
 	ROUGHNESS = mix(mix(0.72, 0.06, puddle), 0.95, drift);
@@ -254,6 +307,18 @@ static func deck(look: Dictionary, look_id: String) -> ShaderMaterial:
 	m.set_shader_parameter("wet", 0.0 if dry else 1.0)
 	m.set_shader_parameter("dust", 1.0 if dry else 0.0)
 	m.set_shader_parameter("dust_tone", Color(0.86, 0.74, 0.52) if sc.kind == "desert" else Color(0.92, 0.95, 1.0))
+	# a real floor scan under the panels: on a city roof, a gravel-and-tar membrane with faint joints (a CoD rooftop),
+	# elsewhere worn concrete
+	var city: bool = sc.kind == "city"
+	var skin := "gravel_concrete" if city else "concrete_floor_worn_001"
+	if ResourceLoader.exists("res://textures/pbr/%s_diff.jpg" % skin):
+		m.set_shader_parameter("skin", load("res://textures/pbr/%s_diff.jpg" % skin))
+		m.set_shader_parameter("skin_n", load("res://textures/pbr/%s_nor.jpg" % skin))
+		m.set_shader_parameter("skin_on", 1.0)
+		m.set_shader_parameter("skin_avg", Color(0.58, 0.52, 0.45) if city else Color(0.34, 0.34, 0.33))
+		m.set_shader_parameter("skin_tile", 2.0 if city else 3.0)
+	if city:
+		m.set_shader_parameter("seam_k", 0.18)
 	return m
 
 ## a shipping container's ribbed steel, a little rust low down, in the given paint
