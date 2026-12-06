@@ -223,6 +223,7 @@ const CAR_IDS := { "street-racer-lod.glb": "street-racer", "muscle-car-lod.glb":
 ## base 62 m/s × profile top × fleet speed, braking / acceleration from the profile; the tank pivots on the spot
 const Handling := preload("res://scripts/driving/vehicle_handling.gd")
 const VehicleSound := preload("res://scripts/audio/vehicle_sound.gd")
+const EngineBank := preload("res://scripts/audio/engine_bank.gd")
 static func hull_perf(id: String) -> Dictionary:
 	var kind := Handling.kind_of(id)
 	var p: Dictionary = Handling.profile(kind)
@@ -3242,6 +3243,7 @@ const LookPost := preload("res://scripts/vfx/look_post.gd")   # the phone look: 
 var cel: MeshInstance3D
 var _last_throttle := 0.0
 var _pull_s := 0.0
+var _bank: Dictionary = EngineBank.for_class("street")     # this car class's engine (engine_bank.gd)
 var _skid := 0.0     # the tyres' squeal, eased (the sound pass)
 var look: MeshInstance3D
 var cel_forced := false
@@ -3381,7 +3383,8 @@ func enter_car(c: Node3D) -> void:
 	else:
 		controls.toast("Driving " + _car_name(c) + " · hold BRAKE to stop, EXIT to get out")
 	Sound.sfx("click", -6.0)
-	Sound.loop("engine", "hover" if bool(perf.get("hover", false)) else "engine", -9.0, 0.5 if Handling.kind_of(id) == "TANK" else 0.8)
+	_bank = EngineBank.for_class(String(Catalog.vehicle(id).get("cls", "street")))
+	Sound.loop("engine", "hover" if bool(perf.get("hover", false)) else String(_bank.sample), -9.0 + float(_bank.db), 0.5 if Handling.kind_of(id) == "TANK" else 0.8)
 	if tank:
 		Sound.loop("treads", "tank_tread", -60.0, 0.6)
 	# the tyres (Dec 1, the sound pass): road roar with speed, a squeal when the car slides; a hover car has neither
@@ -3471,7 +3474,10 @@ var _traffic_on := false
 func _traffic_sound() -> void:
 	var best := 1e9
 	var spd := 0.0
+	var rel_pos := Vector3.ZERO
+	var rel_vel := Vector3.ZERO
 	var me: Vector3 = driving_car.node.position if driving_car else operator.position
+	var my_vel: Vector3 = (driving_car.forward() * float(driving_car.speed)) if driving_car else Vector3(operator.velocity.x, 0, operator.velocity.z)
 	for c in traffic.cars:
 		if c.wreck > 0.0 or not c.sc.node.visible or absf(float(c.sc.speed)) < 1.0:
 			continue
@@ -3479,14 +3485,18 @@ func _traffic_sound() -> void:
 		if d < best:
 			best = d
 			spd = absf(float(c.sc.speed))
+			rel_pos = (c.sc.node.position as Vector3) - me
+			rel_vel = c.sc.forward() * float(c.sc.speed) - my_vel
 	if best < 35.0:
 		var k := clampf(spd / 14.0, 0.0, 1.0)
-		var db := -18.0 - best * 0.55 + k * 4.0
+		var db := EngineBank.pass_db(best, spd)
+		# the doppler: pitched up closing, down leaving, the swell at the pass (engine_bank.gd)
+		var pitch := (0.7 + k * 0.5) * EngineBank.doppler(rel_pos, rel_vel)
 		if not _traffic_on:
-			Sound.loop("traffic", "engine", db, 0.7 + k * 0.5)
+			Sound.loop("traffic", "engine", db, pitch)
 			_traffic_on = true
 		else:
-			Sound.loop_set("traffic", 0.7 + k * 0.5, db)
+			Sound.loop_set("traffic", pitch, db)
 	elif _traffic_on:
 		Sound.loop_stop("traffic")
 		_traffic_on = false
@@ -3669,8 +3679,8 @@ func _drive(dt: float) -> void:
 			# the tracks: links slapping the road, faster with speed, a settled rumble at rest
 			Sound.loop_set("treads", 0.55 + k * 1.2, -60.0 if absf(car.speed) < 0.3 else -20.0 + k * 10.0)
 	else:
-		var note: float = 0.62 + float(car.gear) * 0.06 + float(car.rpm) * 0.62
-		Sound.loop_set("engine", note, -13.0 + k * 5.0 + (2.0 if throttle > 0.1 else -2.0))
+		var note: float = EngineBank.note(_bank, int(car.gear), float(car.rpm))
+		Sound.loop_set("engine", note, -13.0 + float(_bank.db) + k * 5.0 + (2.0 if throttle > 0.1 else -2.0))
 		if car.shifted and throttle > 0.3:
 			operator.add_shake(0.12)
 		# an exhaust pop on a hard upshift or when the throttle is lifted at high revs; a turbo's blow-off on a lift after a long pull
