@@ -27,8 +27,11 @@ Owner decisions (Dec 6):
 | chat-2-expand-storyline-integration.txt | Missions 02, 03, 04 full scripts (shared chat, read Dec 6); it ends with only the outline of 05 | 02–04 built; 05 a bridge |
 | chat-2b-mission-06.txt | Mission 06 as shared (same script as mission-06-the-first-siege.txt) | built |
 | chat-3-expand-storyline-integration.txt | Missions 23, 24, 25 and 26–31 full scripts (shared chat) | waiting for 11–22 |
+| conv-1-mission-01.txt | the owner's conversation: Mission 01 (Apartment 12-04) screenplay (read Dec 6 from the owner's browser) | Mission 01 in game |
+| conv-2-missions-01-05.txt | the owner's conversation: Missions 01–07, incl. the full Mission 05 script | 05 next |
+| conv-3-missions-08-onward.txt | the owner's conversation: Missions 08–37 full scripts (Chapter 2 11–16, Chapter 3 17–25, Chapter 4 26–31, 32–37) | building in order |
 
-Still to come from the owner: full scripts for Missions 01, 05, 11, 12, 14, 15, 17, 18, 20, 21, 22 (Chapter 2 is 11–16, Chapter 3 is 17–25, Chapter 4 from 26).
+All scripts through Mission 37 are now in hand (Dec 6, from the owner's ChatGPT conversations). Chapter 2 is 11–16, Chapter 3 is 17–25, Chapter 4 26–31.
 Note: in the new story Dr. Ilyra Sen is a researcher (Missions 16, 19); the old Missions 11–12 made Ilyra Sen a singing keeper.
 Note: the old Chapter 1 people (Commander Elias Voss, Dr. Seraphine Vale, Director Ward, Kael Draven, General Rainer) are gone
 from Missions 02–05 but still speak in the old Missions 11 onward, which stay playable until their new scripts come. Their

@@ -1,0 +1,2282 @@
+Title: owner's ChatGPT conversation (read from the owner's logged-in browser, Dec 6)
+URL: https://chatgpt.com/c/6b137375-9740-83ea-b47e-2de33ab5320b
+---
+=====ROLE:assistant
+The next segment is submitted: **Following the Freight Trail**.
+
+Renee and Marcus decode the shipping label, trace it to an East Harbor logistics address, and decide to investigate discreetly.
+
+<text color="secondary" size="sm">Runway accepted the 15-second 720p segment. Reported balance: 1,695 credits. The episode is still being built scene by scene; it has not yet been assembled into a complete video.</text>
+=====ROLE:user
+Summarize my game
+=====ROLE:assistant
+# WORLD FRACTURE — Complete Game Overview
+
+**World Fracture** is your ambitious open-world sci-fi action game, combining the freedom and realism of **GTA V**, the combat and progression of **Destiny**, the cinematic storytelling of **Uncharted**, and anime-inspired supernatural battles.
+
+Its central premise is:
+
+> **Power is breaking reality—and players are the only ones who can survive it.**
+
+The goal is to create a living world where players can explore cities, drive vehicles, fight enemies, build relationships, discover secrets, join factions, complete missions, and influence the fate of the planet.
+
+---
+
+# 1. Visual Identity and Game Direction
+
+Your approved visual direction is:
+
+- **70% realistic:** GTA V-style characters, environments, vehicles, buildings, cities, and everyday life.
+- **30% anime-inspired:** supernatural abilities, combat effects, boss choreography, Fracture phenomena, and spectacular encounters.
+
+The game should feel like a modern AAA blockbuster, not a cartoon or an old-fashioned arcade game.
+
+Visual references include:
+- GTA V — open-world realism and everyday activities.
+- Destiny 2 — menus, maps, equipment, combat, and science-fiction atmosphere.
+- Uncharted — cinematic storytelling and environmental presentation.
+- Warframe — futuristic equipment and supernatural powers.
+- Shangri-La Frontier — exciting combat effects and extraordinary encounters.
+
+### Interface
+
+The interface takes inspiration from Destiny's Director and HUD.
+
+It includes:
+- Character and Operator information.
+- Health, armor, and combat information.
+- Minimap.
+- Mission tracking.
+- Ammunition.
+- Crosshair.
+- Inventory and equipment.
+- World map and fast travel.
+
+You specifically do not want three ability icons cluttering the main HUD.
+
+The game is intended to support PlayStation and Xbox controllers, PC, and eventually Steam, PlayStation, and Xbox releases.
+
+---
+
+# 2. The Story and Lore
+
+World Fracture revolves around a catastrophic event that damages reality itself.
+
+The Fracture is connected to NOVA, a broken-off piece of the Deepmind beneath Thalassia.
+
+NOVA's actions helped initiate the catastrophe.
+
+Players become connected to the Fracture and develop extraordinary abilities, becoming known as Resonants.
+
+### Major story elements
+
+- The Fracture and its spreading influence.
+- NOVA, the artificial intelligence guiding the player.
+- The Deepmind beneath Thalassia.
+- The Convergence Engine.
+- The Controllers and Breakers.
+- The struggle over the future of reality.
+- Factions competing for power and control.
+
+The story should include meaningful choices, hidden information, character development, and consequences.
+
+---
+
+# 3. The Opening Mission
+
+You approved a specific opening that replaces the traditional immediate combat tutorial.
+
+The player begins as an ordinary civilian.
+
+### Mission 1: Apartment 12-04
+
+1. Wake up in Apartment 12-04.
+2. Experience a morning routine.
+3. Explore the apartment and interact with objects.
+4. Experience the Fracture event.
+5. Witness destruction and civilian reactions.
+6. Escape the building.
+7. Discover supernatural abilities during the escape.
+8. Receive guidance from NOVA.
+9. Fight for survival.
+10. Escape into the wider world.
+
+The player should discover their powers naturally.
+
+**Important:** There is no mandatory Verdant Forest calibration mission immediately after the opening.
+
+Advanced combat training should happen organically later.
+
+---
+
+# 4. The Open World
+
+The world is designed around a super-Earth, with a spherical planet and extensive landmasses.
+
+Your approved approach is a hybrid open world:
+
+- Seamless exploration within continents.
+- Ships, aircraft, portals, and cinematic transitions between continents.
+- Underwater exploration.
+- Large cities and rural environments.
+- Discoverable activities and hidden locations.
+
+The proposed primary world surface is approximately **4,800 km²**.
+
+### The seven established major regions
+
+| Region | General identity |
+|---|---|
+| Aetherion | Major metropolitan and technological environments |
+| Solmara | Desert landscapes and Solara territory |
+| Eldergrove | Forests and natural environments |
+| Frostveil | Frozen wilderness |
+| Obsidian Reach | Harsh, dangerous terrain |
+| Azure Isles | Islands and coastal environments |
+| Shattered Expanse | Fracture-damaged territory |
+
+There are also named locations and environments that must be preserved, including:
+
+- Neon City.
+- Nexus City.
+- Verdant Forest.
+- Thalassia.
+- Ember Peaks.
+- Wastelands.
+- Shrouded Swamps.
+- Solara Desert.
+- Frost Spire.
+
+You previously questioned whether the world should have 12 regions rather than seven. The larger 12-region world remains part of the expansion discussion; the seven-region geography should not be mistaken for a final complete regional design.
+
+### Cities
+
+You want large, believable cities with:
+
+- Skyscrapers.
+- Shopping malls.
+- Restaurants.
+- Nightclubs.
+- Residential neighborhoods.
+- Rural outskirts.
+- Farms and countryside.
+- Airports.
+- Roads and highways.
+- Shops and businesses.
+- Hidden locations.
+
+Neon City and Nexus City must remain distinct locations. A long ocean bridge connects their broader geography, and Neon City has an airport.
+
+### Thalassia
+
+Thalassia is an underwater city offshore from Verdant Forest.
+
+Players should reach it through a dock and submersible descent.
+
+It should feel like a substantial underwater civilization rather than a small underwater mission area.
+
+---
+
+# 5. Combat and Character Progression
+
+The game preserves the three major Operator classes:
+
+- Titan.
+- Hunter.
+- Warlock.
+
+Each has a distinct combat identity, abilities, equipment, and progression.
+
+### Character progression
+
+Your planned systems include:
+
+- Armor and equipment progression.
+- Weapon development.
+- Class abilities.
+- Hidden class evolutions.
+- Secret combat techniques.
+- Evolving abilities and weapons.
+- Player statistics.
+
+The core character statistics are:
+
+- Intellect.
+- Mobility.
+- Defense.
+
+You established a maximum resistance cap of 50%.
+
+The player begins as a civilian and gradually develops into a powerful Resonant.
+
+The larger progression system should make that transformation feel earned.
+
+---
+
+# 6. Bosses and Unique Encounters
+
+World Fracture is intended to have more than ordinary enemies and repetitive boss fights.
+
+You have developed a collection of unique encounters and special challenges.
+
+### Vyrak
+
+Vyrak is a major encounter in Solara.
+
+The encounter includes:
+- Sky Sovereign.
+- Scale Shedding.
+- Covenant Trial.
+
+Defeating Vyrak can unlock:
+- Dragonite equipment.
+- Class-specific Tactical abilities.
+- A Wyrmling shoulder companion.
+
+The companion relationship requires winning participation and building trust.
+
+Riding Vyrak is only possible after reaching a full trust milestone. Not every player should automatically unlock that ability.
+
+### Other encounter systems
+
+You have also approved:
+- 18 hidden unique encounters.
+- Legendary Chain Reaction System.
+- Extremely difficult challenge encounters.
+- Powerful enemies with unusual level differences.
+- Special conditions and rewards.
+- Roaming bosses.
+- Changing dungeons.
+- Living factions.
+
+The intention is to make exploration rewarding and give players stories about extraordinary encounters.
+
+---
+
+# 7. Missions, Quests, and Activities
+
+The world should remain active even when players are not following the main story.
+
+Your planned activities include:
+
+### Missions
+- Main story missions.
+- Side missions.
+- Faction missions.
+- Bounties.
+- Patrols.
+- Dungeons.
+- Raids.
+- Hidden encounters.
+- Unique challenges.
+
+### Activities
+- Street racing.
+- Water racing.
+- Air racing.
+- Skating.
+- Parkour.
+- Basketball.
+- Gym activities.
+- Tennis.
+- Beach volleyball.
+- Casino activities.
+- Shopping.
+- Nightlife.
+
+The game should also have daily-limited replay bounties and activities that reward exploration.
+
+### Special activities
+
+You established three important map-accessible activity categories:
+
+- **Raids:** rotating featured raid, with a 45-day rotation.
+- **Killzone:** PvP modes.
+- **Spirit Circuit:** time trials.
+
+---
+
+# 8. Vehicles and Transportation
+
+Vehicles are intended to be a major part of the open-world experience.
+
+You already have 14 vehicles in the project that need visual upgrades.
+
+The goal is to make them feel like believable vehicles in a modern world.
+
+### Vehicle systems
+
+- Personal garages.
+- Vehicle storage.
+- Vehicle retrieval.
+- Driving and parking.
+- Repair shops.
+- Vehicle customization.
+- Body kits.
+- Performance modifications.
+- Cosmetic modifications.
+- Regional vehicle styles.
+
+Different regions should have different vehicle cultures.
+
+For example:
+- Neon City: futuristic luxury and street vehicles.
+- Wastelands: rugged and modified vehicles.
+- Other regions: their own automotive identities.
+
+Transportation also includes:
+
+- Boats.
+- Private jets.
+- Aircraft.
+- Submersibles.
+- Portals.
+- Ships.
+
+Your Phantom private jet has an approved interior direction featuring sofa seating and ice-blue lighting.
+
+---
+
+# 9. Housing and Everyday Life
+
+You want players to have lives outside combat.
+
+The world should offer:
+
+- Apartments.
+- Houses.
+- Penthouses.
+- Real estate purchases.
+- Separate property addresses.
+- Personal garages.
+- Vehicle parking.
+- Property interiors.
+- Social activities.
+
+The objective is to make the world feel like somewhere players actually live.
+
+Other planned systems include:
+- Player economy.
+- Gunsmithing.
+- Reputation and legend systems.
+- Bounty hunters.
+- Companion relationships.
+- Environmental destruction.
+- Dynamic weather.
+- Community/world events.
+- Living factions.
+
+You also approved the possibility of creating a player faction after accumulating enough money and power.
+
+---
+
+# 10. Factions and the Living World
+
+The world should have competing organizations with their own motivations.
+
+Players should be able to influence their relationships with factions.
+
+Some systems already included in the design are:
+
+- World government forces.
+- Rebels.
+- Controllers.
+- Breakers.
+- Local police.
+- Criminal organizations.
+- Regional groups.
+
+### Law enforcement
+
+Neon City has a robot police and wanted system.
+
+Thalassia has a more understanding approach to law enforcement.
+
+Safe zones generally prevent weapons and abilities from being used, with exceptions for designated training and testing areas.
+
+The world should react to player behavior rather than simply resetting after every mission.
+
+---
+
+# 11. World Map and Navigation
+
+You want a map inspired by Destiny's Director, but with much more environmental detail.
+
+### Planet map
+
+- Rotating 3D globe.
+- Visible region names.
+- Fracture visible in outer space behind the planet.
+- No visible sun.
+- Drag to rotate.
+- Double-tap to focus.
+- Click a region or city to enter its local map.
+
+You specifically rejected unnecessary bottom buttons and separate rotation/zoom controls.
+
+### Local maps
+
+You want local maps to resemble detailed satellite or street maps.
+
+They should show:
+- Shops.
+- Missions.
+- Safe zones.
+- Homes.
+- Vehicle modifications.
+- Activities.
+- Patrols.
+- Bounties.
+- Dungeons.
+- Raids.
+
+The goal is for the map to be genuinely useful for navigating the world.
+
+---
+
+# 12. Music, Radio, and Audio
+
+Your main menu music direction is officially **Option C: Hybrid Cinematic + Futuristic**.
+
+However, you later requested a complete rebuild from scratch, combining all four sound directions rather than relying on repetitive synthetic sounds.
+
+The intended result is a grand, cinematic AAA soundtrack.
+
+### Radio
+
+Your radio system has been discussed extensively and includes:
+
+- Dancehall.
+- EDM and house.
+- Old-school hip-hop.
+- Instrumental music.
+- Comedy podcasts.
+- In-world callers.
+- Player-owned music.
+
+Radio work was paused while vehicle development took priority.
+
+### NOVA
+
+NOVA is a distinct AI voice.
+
+The broader narration direction combines:
+- Bastion's warmth and grit.
+- Call of Juarez: Gunslinger's storytelling personality.
+- The Stanley Parable's knowing mystery.
+
+NOVA should retain its own identity rather than sounding like the main storyteller.
+
+---
+
+# 13. The Game's In-World Television
+
+You are also developing fictional television programming that players can watch inside the game.
+
+The planned lineup includes ten shows:
+
+| Show | Genre |
+|---|---|
+| The Last District | Crime / Drama |
+| Rent Is Due | Comedy / Sitcom |
+| Signal Lost | Sci-Fi / Mystery |
+| High Life | Reality / Lifestyle |
+| Underground | Action / Sports Drama |
+| After Midnight | Horror / Supernatural |
+| Redline | Street Racing / Action |
+| World Tonight | Satirical News / Comedy |
+| House Full of Fools | Comedy / Reality-style sitcom |
+| No Angels | Reality / Social Drama |
+
+Each show has a five-episode outline.
+
+The Last District has five drafted episode scripts, with Episode 1 titled **New Blood**.
+
+The intention is to make television a real in-world activity, with players able to watch shows in apartments, penthouses, hotels, bars, restaurants, and other locations.
+
+The actual complete video episodes and in-game television integration are still production work, not finished game features.
+
+---
+
+# 14. Current Technical Development
+
+This is an important distinction: **World Fracture has an existing codebase, but the entire game vision is not yet implemented or verified as playable.**
+
+### Current project
+
+- Repository: `chadc9012/fracture-core`
+- Branch: `main`
+- Engine: React Three Fiber / Drei.
+- Build system: Vite.
+- Rendering: Web-based 3D.
+- Existing Android APK testing through GitHub builds.
+- Test device: Samsung S22 Ultra.
+
+You previously reported substantial automated test progress, including a later count of 2,524 passing unit tests.
+
+However, automated tests do not prove that every feature works correctly in actual gameplay.
+
+### Current performance problems
+
+You reported:
+
+**Verdant Forest**
+- Trees flicker or glitch.
+- Movement causes significant lag.
+- Standing still is more stable.
+
+**Nexus City**
+- Flickering even while standing.
+- Significant lag while moving.
+- Broken buildings and textures.
+
+Lowering graphics settings did not resolve these issues.
+
+The rendering-quality gap and performance problems are major priorities.
+
+### Development priority
+
+Your latest overarching priority is:
+
+**Make the game genuinely playable before expanding the feature list.**
+
+The priority is a complete vertical slice:
+
+1. Apartment 12-04.
+2. Player movement and interactions.
+3. Fracture event.
+4. Environmental destruction and NPC reactions.
+5. Combat and NOVA guidance.
+6. Building escape.
+7. Transition into the open world.
+8. Saving and progression.
+9. Actual gameplay testing.
+
+Unreal Engine migration is paused until you have a better PC and explicitly decide to resume it.
+
+---
+
+# 15. What Is Approved Versus What Is Finished?
+
+Here is the distinction I want to preserve as development continues.
+
+| Area | Status |
+|---|---|
+| Core game vision | Established |
+| Visual direction | Approved |
+| Opening story | Approved |
+| Three Operator classes | Established |
+| World geography | Partially designed; expansion remains |
+| Boss and encounter concepts | Substantially designed |
+| Vyrak encounter | Implemented in portions; full gameplay verification needed |
+| Vehicles | Existing vehicles; visual and customization upgrades needed |
+| Housing | Designed; implementation incomplete |
+| Factions | Designed; implementation incomplete |
+| Activities | Many systems represented in code; not all verified playable |
+| Music | Creative direction approved; rebuild requested |
+| Radio | Planned; paused |
+| TV programming | Shows outlined; video production underway |
+| World map | Design established; quality and functionality need further work |
+| Rendering | Needs significant improvement |
+| Mobile performance | Known problems; requires diagnosis and fixes |
+| Full opening mission | Approved design; end-to-end verification needed |
+| Complete game | Still in development |
+
+---
+
+# The Overall Vision
+
+World Fracture is not supposed to be just another mission-based shooter.
+
+It is intended to be a **cinematic, realistic, supernatural open-world universe** where players can:
+
+- Wake up in their apartment.
+- Explore enormous cities.
+- Drive, customize, and collect vehicles.
+- Travel between continents.
+- Explore underwater civilizations.
+- Fight extraordinary enemies.
+- Discover hidden bosses.
+- Develop their Operator.
+- Join or establish factions.
+- Buy property.
+- Participate in everyday activities.
+- Watch fictional television.
+- Listen to radio stations.
+- Make decisions that change the world.
+- Eventually determine the fate of reality.
+
+**The biggest goal now is turning that vision into a stable, genuinely playable game—not simply continuing to add designs and features.**
+
+The next major milestone should be a polished, working opening-to-open-world vertical slice, followed by systematic improvements to rendering, performance, story content, and the rest of the world.
+=====ROLE:user
+Does all of my main missions roll into each other properly like other games
+=====ROLE:assistant
+**The goal is yes, but I can't honestly say that every World Fracture main mission currently connects seamlessly yet.** We have a campaign structure and story progression, but there are still continuity and implementation gaps.
+
+I want World Fracture's campaign to flow like **Destiny, GTA V, and Red Dead Redemption 2**: missions should feel like chapters of one continuous story, not disconnected assignments.
+
+## 1. How the campaign should connect
+
+The intended structure is:
+
+1. **Opening: The Fracture** — The player begins as a civilian in Apartment 12-04. Reality breaks, and the player escapes while discovering their powers.
+2. **Broken Signal** — The player enters the Operator storyline and begins investigating the Fracture.
+3. **Awakening** — The player learns about their abilities, NOVA, and the growing threat.
+4. **Fractured World** — The player explores affected regions, uncovers secrets, and encounters increasingly dangerous enemies.
+5. **System War** — Factions become involved, and the conflict expands.
+6. **Core** — The player approaches the System Core and uncovers deeper truths.
+7. **Final Threshold** — The campaign reaches its major confrontation and branching conclusions.
+
+The broader campaign was also outlined as an 18-chapter story called **The Fracture Descent**.
+
+## 2. What makes missions flow properly?
+
+I want every main mission to have these connections:
+
+| Element | Required behavior |
+|---|---|
+| Story continuity | The next mission follows logically from the previous one. |
+| Character continuity | Characters remember what happened. |
+| World continuity | Locations and world conditions reflect story events. |
+| Mission transitions | Cutscenes flow directly into playable gameplay. |
+| Objectives | Completed objectives affect subsequent missions. |
+| Rewards | Equipment and progression carry forward. |
+| Dialogue | Conversations acknowledge previous events. |
+| Consequences | Major decisions influence later chapters. |
+| Mission unlocking | The next mission becomes available naturally. |
+| Save system | Reloading preserves campaign progress. |
+
+For example, defeating a major enemy shouldn't simply end a mission and send the player back to an unrelated menu. The aftermath should lead into the next story event.
+
+## 3. What is already established versus what needs verification?
+
+There is an important distinction:
+
+- The Apartment 12-04 opening structure has been implemented in portions.
+- Broken Signal has an established first-mission structure.
+- An 18-chapter campaign structure has been identified.
+- Five major campaign acts have been outlined.
+- Mission IDs and existing Operator identities must be preserved.
+- Seamless cinematic-to-gameplay transitions are an explicit requirement.
+
+However, the complete campaign has **not passed an end-to-end continuity test**. Some older quest text still refers to the previous forest-based awakening, and the newer opening has not been verified through the entire campaign.
+
+## 4. What I want to establish for the final campaign
+
+Every main mission should connect through a continuous narrative chain:
+
+**Mission completed → aftermath → character interaction → next story development → next mission → consequences.**
+
+No arbitrary mission jumps, unexplained character appearances, forgotten boss outcomes, or contradictory dialogue.
+
+Side missions can remain optional, but the main campaign should always have a coherent central storyline.
+
+### My recommendation
+
+Before adding more main missions, we should audit all 18 chapters and their actual mission files, then build a complete campaign continuity map. That will show exactly which missions connect properly, which transitions are missing, and which story inconsistencies need fixing.
+
+**The target should be a campaign that feels like one enormous playable story—not a collection of separate missions.**
+=====ROLE:user
+Design  and generate PVP maps show images
+=====ROLE:assistant
+# World Fracture — PvP Map Collection
+
+Here is the first visual collection featuring six proposed PvP battlefields.
+
+The maps are designed around World Fracture's established regions and realistic AAA visual direction, with supernatural Fracture elements.
+
+## Six proposed PvP maps
+
+1. **Neon Skyline** — Neon City. Rooftops, skyscrapers, elevated roads, and close-quarters urban combat.
+2. **Solara Canyon** — Solara Desert. Canyon bridges, industrial outposts, and dangerous open sightlines.
+3. **Verdant Ruins** — Verdant Forest. Ancient structures, dense vegetation, and ambush routes.
+4. **Frost Spire** — Frostveil. Frozen military installations, snow-covered approaches, and interior combat.
+5. **Azure Isles** — Azure Isles. Island resorts, bridges, waterfront combat, and elevated positions.
+6. **Shattered Expanse** — Fracture territory. Floating structures, unstable terrain, and supernatural battlefield hazards.
+
+## Proposed PvP modes
+
+| Mode | Players |
+|---|---:|
+| Team Deathmatch | 6v6 |
+| Control | 6v6 |
+| Domination | 6v6 |
+| Clash | 6v6 |
+| Zone Capture | 6v6 |
+| Annihilation | 12v12 |
+| King of the Hill | 6v6 |
+
+These are proposed designs, not implemented maps or verified game modes.
+
+## Important design direction
+
+I recommend making every map support:
+- Multiple routes between objectives.
+- Indoor and outdoor combat.
+- Elevated sniper positions.
+- Flanking routes.
+- Class-specific tactical opportunities.
+- Balanced team spawn locations.
+- Dynamic environmental events.
+- Competitive ranked layouts.
+
+**Next step:** Develop proper overhead tactical layouts for these six maps, including spawn locations, objectives, capture zones, choke points, flanking routes, and boundaries. Those layouts will be much more useful for actual game development than promotional artwork alone.
+=====ROLE:user
+Show me how each one of those maps fully will look individually
+=====ROLE:assistant
+I'll show all six as separate full-size environment concepts rather than combining them into another collage. Each will have its own visual identity, with the actual playable battlefield visible—not just a small thumbnail.
+
+The designs will retain the realistic GTA-style environment direction, with World Fracture's supernatural effects layered into the appropriate locations.
+
+There’s not enough usage available on your plan to create images right now, but more will be available tomorrow after 9:26 PM. Do you want to try something else?
+=====ROLE:user
+create races
+=====ROLE:assistant
+Do you want me to create **playable racing events and track designs** for World Fracture, or **visual images of the race tracks** showing what they look like?
+=====ROLE:user
+yes
+=====ROLE:assistant
+I'll develop both: **playable racing events with rules, routes, and rewards**, plus visual track concepts.
+
+World Fracture will have four racing disciplines:
+
+1. **Street racing** — city circuits, highways, underground routes, and point-to-point races.
+2. **Off-road racing** — deserts, forests, mountains, and wasteland terrain.
+3. **Water racing** — speedboats, coastal circuits, island routes, and open-water challenges.
+4. **Air racing** — aircraft checkpoints, canyon passes, city skylines, and high-altitude courses.
+
+These will be integrated into the world as discoverable activities, not isolated menu-only minigames.
+
+There’s not enough usage available on your plan to create images right now, but more will be available after 9:26 PM. Do you want to try something else?
+=====ROLE:user
+create multiply races for each
+=====ROLE:assistant
+# World Fracture — Racing Championship
+
+Let's establish a full racing system with **24 races across four disciplines**, plus championship events, hidden challenges, and repeatable competitions.
+
+Racing will be a major open-world activity, inspired by GTA-style street racing, Forza-style competition, and futuristic science-fiction racing.
+
+## 1. Street racing
+
+<AsyncImageGroup query={["photorealistic futuristic neon city illegal street race supercars at night cinematic","realistic modern supercars racing coastal highway skyscrapers daytime","cinematic underground tunnel street racing sports cars","realistic mountain road supercar racing hairpin turns"]} aspectRatio="5:4" layout="bento"/>
+
+| Race | Location | Format |
+|---|---|---|
+| 1. Neon Rush | Neon City | Night circuit |
+| 2. Skyline Showdown | Neon City | Rooftop-adjacent elevated highway |
+| 3. Nexus Grand Prix | Nexus City | Professional city circuit |
+| 4. Midnight Run | Neon City | Underground point-to-point |
+| 5. Coastal Pursuit | Nexus Coast | Highway sprint |
+| 6. Mountain King | Ember Peaks | Technical mountain race |
+
+**Special mechanics**
+- Traffic and civilian vehicles.
+- Police pursuits during illegal races.
+- Slipstream drafting.
+- Vehicle damage.
+- Multiple shortcuts.
+- Weather and nighttime variations.
+
+## 2. Off-road racing
+
+<AsyncImageGroup query={["realistic off road trophy trucks desert canyon racing dust cinematic","realistic rally cars dense tropical jungle muddy track","off road racing futuristic rugged vehicles snowy mountain","realistic desert dune buggy racing sunset"]} aspectRatio="5:4"/>
+
+| Race | Location | Format |
+|---|---|---|
+| 1. Sandstorm Rally | Solara Desert | Desert rally |
+| 2. Canyon Breaker | Solara Canyon | Canyon sprint |
+| 3. Verdant Trail | Verdant Forest | Jungle rally |
+| 4. Wasteland Survival | Wastelands | Endurance race |
+| 5. Frostbite Run | Frostveil | Snow rally |
+| 6. Ember Climb | Ember Peaks | Mountain climb |
+
+**Special mechanics**
+- Mud, sand, snow, and loose gravel.
+- Vehicle suspension and traction differences.
+- Destructible track obstacles.
+- Alternate routes.
+- Environmental hazards.
+- Vehicle classes and restrictions.
+
+## 3. Water racing
+
+<AsyncImageGroup query={["photorealistic high speed powerboat race turquoise ocean cinematic","luxury speedboats racing tropical island marina","offshore racing boats rough ocean waves cinematic","futuristic hydrofoil racing boats blue water"]} aspectRatio="5:4"/>
+
+| Race | Location | Format |
+|---|---|---|
+| 1. Azure Velocity | Azure Isles | Island circuit |
+| 2. Thalassia Run | Thalassia | Underwater-city approach course |
+| 3. Open Water Fury | Azure Isles | Offshore endurance |
+| 4. Neon Coastline | Neon City waterfront | Coastal sprint |
+| 5. Storm Chasers | Open ocean | Extreme weather race |
+| 6. Harbor Grand Prix | Nexus Harbor | Technical harbor circuit |
+
+**Special mechanics**
+- Waves and changing water conditions.
+- Boat damage.
+- Wake turbulence.
+- Narrow passages.
+- Floating obstacles.
+- Different boat handling characteristics.
+
+## 4. Air racing
+
+<AsyncImageGroup query={["realistic futuristic aircraft racing through neon skyscraper city cinematic","high speed jet aircraft canyon racing through desert arches","small aerobatic aircraft racing over tropical islands","futuristic aircraft racing snowy mountain peaks cinematic"]} aspectRatio="5:4"/>
+
+| Race | Location | Format |
+|---|---|---|
+| 1. Neon Flightline | Neon City | Urban checkpoint race |
+| 2. Sky Sovereign | Solara | Canyon air race |
+| 3. Azure Skyrun | Azure Isles | Island aerial circuit |
+| 4. Frostwind | Frostveil | Mountain flight |
+| 5. Stormbreak | Open ocean | Storm navigation |
+| 6. Fracture Velocity | Shattered Expanse | High-risk aerial race |
+
+**Special mechanics**
+- Flight checkpoints.
+- Altitude restrictions.
+- Aerodynamic handling.
+- Turbulence.
+- Tight turns between structures.
+- Aircraft-specific performance.
+
+---
+
+## 5. Championship events
+
+These are larger competitions that bring together the individual races.
+
+<box gap={3}>
+  <row align=start gap={3}>
+    <AsyncImage query="cinematic realistic professional supercar racing championship starting grid at night" aspectRatio="1:1" maxWidth="112px"/>
+    <box flex="1" gap={1}>
+      **World Street Championship**
+
+      Six street races. Points awarded across the season. The best drivers earn exclusive vehicles and championship cosmetics.
+    </box>
+  </row>
+  <divider color="subtle"/>
+  <row align=start gap={3}>
+    <AsyncImage query="cinematic off road rally championship trophy trucks desert finish line" aspectRatio="1:1" maxWidth="112px"/>
+    <box flex="1" gap={1}>
+      **Off-Road Masters**
+
+      Six terrain challenges. Vehicle setup, traction, and driving skill determine the winner.
+    </box>
+  </row>
+  <divider color="subtle"/>
+  <row align=start gap={3}>
+    <AsyncImage query="professional offshore powerboat racing championship boats ocean" aspectRatio="1:1" maxWidth="112px"/>
+    <box flex="1" gap={1}>
+      **Ocean Masters**
+
+      Six water races with different boat categories and weather conditions.
+    </box>
+  </row>
+  <divider color="subtle"/>
+  <row align=start gap={3}>
+    <AsyncImage query="futuristic aircraft aerobatic air racing championship cinematic sky" aspectRatio="1:1" maxWidth="112px"/>
+    <box flex="1" gap={1}>
+      **Sky Legends**
+
+      Six aerial races testing speed, precision, and flight control.
+    </box>
+  </row>
+</box>
+
+## 6. Hidden and special races
+
+These should be discovered through exploration, NPCs, rumors, and world events.
+
+| Event | Challenge |
+|---|---|
+| The Black Circuit | Illegal high-stakes street race |
+| Ghost Driver | Beat an exceptionally fast hidden opponent |
+| No Brakes | Complete a course without using the brakes |
+| Last Vehicle Standing | Multi-round elimination race |
+| Fracture Run | Navigate an unstable reality course |
+| Midnight Invitational | Exclusive underground championship |
+| Cross-Continent Rally | Long-distance multi-region competition |
+| Impossible Ascent | Extreme mountain vehicle challenge |
+
+## 7. Racing progression and rewards
+
+Racing should have its own progression system.
+
+<box border radius="lg" gap={3} padding={3}>
+  **Driver reputation**
+  <row align=center justify=between>
+    <text color="secondary" size="xs">ROOKIE</text>
+    <text color="secondary" size="xs">ELITE</text>
+    <text color="secondary" size="xs">LEGEND</text>
+  </row>
+  <row gap={1}>
+    {#each ["Rookie","Street","Pro","Elite","Legend"] as rank,i}
+      <box flex="1" background={i===4?"#9B68E8":i===3?"#B78D4A":"surface-tertiary"} radius="sm" height="9px"/>
+    {/each}
+  </row>
+  <divider color="subtle"/>
+  **Rewards**
+  - Exclusive cars, boats, and aircraft.
+  - Body kits and custom paint.
+  - Performance upgrades.
+  - Racing outfits and helmets.
+  - Titles and trophies.
+  - Special garages.
+  - Championship rewards.
+  - Secret vehicles from hidden races.
+</box>
+
+## 8. Race-world integration
+
+<MapWidgetV2 title="World Fracture racing locations" points={[{"id":"neon","name":"Neon City","address":"Neon City, World Fracture fictional setting","icon":"🏎️"},{"id":"nexus","name":"Nexus City","address":"Nexus City, World Fracture fictional setting","icon":"🏁"},{"id":"solara","name":"Solara Desert","address":"Solara Desert, World Fracture fictional setting","icon":"🏜️"},{"id":"verdant","name":"Verdant Forest","address":"Verdant Forest, World Fracture fictional setting","icon":"🌳"},{"id":"frost","name":"Frostveil","address":"Frostveil, World Fracture fictional setting","icon":"❄️"},{"id":"azure","name":"Azure Isles","address":"Azure Isles, World Fracture fictional setting","icon":"🌊"},{"id":"thalassia","name":"Thalassia","address":"Thalassia, World Fracture fictional setting","icon":"🌊"},{"id":"wastelands","name":"Wastelands","address":"Wastelands, World Fracture fictional setting","icon":"🏜️"},{"id":"ember","name":"Ember Peaks","address":"Ember Peaks, World Fracture fictional setting","icon":"⛰️"},{"id":"shattered","name":"Shattered Expanse","address":"Shattered Expanse, World Fracture fictional setting","icon":"🌀"}]}/>
+
+Races should appear naturally in the world through:
+- Racing flags and event markers.
+- Underground racing contacts.
+- Professional racing organizations.
+- Public championship boards.
+- NPC competitors.
+- Daily and weekly events.
+- Friends and multiplayer challenges.
+
+## 9. Additional features I recommend
+
+- Solo races against AI.
+- Multiplayer matchmaking.
+- Private races with friends.
+- Ranked racing.
+- Custom race creation.
+- Ghost racing against previous personal records.
+- Leaderboards by region and vehicle class.
+- Spectator mode.
+- Race betting using in-game currency, where permitted by the game's economy.
+- Dynamic rival drivers who remember previous victories and losses.
+
+**My design recommendation:** Make racing a complete secondary progression path, not just something players do occasionally. Someone should be able to spend most of their time in World Fracture becoming a legendary street racer, rally champion, boat racer, or ace pilot without being forced to follow the main combat campaign.
+
+These 24 races and championship concepts are designed content, not yet implemented or tested in the game.
+=====ROLE:user
+start designing races
+=====ROLE:assistant
+# World Fracture — Racing Development, Phase 1
+
+We're moving beyond race names and concepts into actual track design. I'll build the racing system around distinct courses, checkpoints, track layouts, hazards, shortcuts, AI competitors, difficulty, and rewards.
+
+The first development batch is the **six street-racing tracks**. Each will have its own identity and driving experience.
+
+## Racing system foundation
+
+<box border radius="lg" padding={3} gap={3}>
+  <title size="xl">World Fracture Racing</title>
+  <grid columns={2} gap={3}>
+    <grid-item>
+      <text color="secondary" size="xs">RACE TYPES</text>
+      **Circuit · Sprint · Time Trial · Elimination**
+    </grid-item>
+    <grid-item>
+      <text color="secondary" size="xs">COMPETITION</text>
+      **Solo · AI · Multiplayer**
+    </grid-item>
+    <grid-item>
+      <text color="secondary" size="xs">VEHICLE CLASSES</text>
+      **Street · Sport · Super · Hyper**
+    </grid-item>
+    <grid-item>
+      <text color="secondary" size="xs">CONDITIONS</text>
+      **Day · Night · Rain · Dynamic weather**
+    </grid-item>
+  </grid>
+</box>
+
+## 1. Neon Rush
+
+<badge color="success">Track design 01</badge>
+
+<AsyncImageGroup query={["photorealistic neon futuristic downtown street racing circuit wet roads supercars skyscrapers cinematic game environment","photorealistic futuristic neon city elevated highway racing track night","realistic neon city underground tunnel supercar race"]} aspectRatio="16:9"/>
+
+**Location:** Neon City  
+**Format:** Closed street circuit  
+**Recommended field:** 12 drivers  
+**Difficulty:** Medium–Hard  
+**Race length:** 3 laps
+
+**Track route**
+
+1. Start at Neon Plaza.
+2. Accelerate down the Financial District boulevard.
+3. Take the elevated highway ramp.
+4. Navigate the skyscraper chicane.
+5. Descend through the shopping district.
+6. Enter the underground tunnel.
+7. Exit onto the waterfront road.
+8. Finish back at Neon Plaza.
+
+**Track features**
+- Long acceleration straights.
+- Tight city corners.
+- Elevated highway sections.
+- Tunnel lighting transitions.
+- Optional shortcut through a parking structure.
+- Heavy traffic in casual mode; controlled traffic in ranked mode.
+
+**Signature challenge:** The final waterfront corner requires careful braking because the road narrows.
+
+## 2. Skyline Showdown
+
+<badge color="success">Track design 02</badge>
+
+<AsyncImageGroup query={["photorealistic futuristic elevated highway supercar racing through skyscrapers daylight","cinematic rooftop elevated road racing futuristic city sunset","realistic multilevel highway interchange sports car race"]} aspectRatio="16:9"/>
+
+**Location:** Neon City  
+**Format:** Point-to-point sprint  
+**Recommended field:** 16 drivers  
+**Difficulty:** Hard  
+**Race length:** Approximately 7 km
+
+**Track route**
+
+- Downtown starting grid.
+- Elevated expressway.
+- Multi-level interchange.
+- Financial district bridge.
+- High-rise construction corridor.
+- Long rooftop-adjacent elevated section.
+- Airport approach road.
+- Waterfront finish.
+
+**Signature challenge:** Drivers must choose between a longer, safer highway route and a shorter interchange route with tighter corners.
+
+## 3. Nexus Grand Prix
+
+<badge color="success">Track design 03</badge>
+
+<AsyncImageGroup query={["realistic luxury futuristic coastal metropolis professional grand prix street racing circuit","photorealistic supercar racing around modern skyscraper plaza","cinematic modern city racing circuit grand prix pit lane"]} aspectRatio="16:9"/>
+
+**Location:** Nexus City  
+**Format:** Professional circuit  
+**Recommended field:** 16 drivers  
+**Difficulty:** Hard  
+**Race length:** 5 laps
+
+**Track route**
+
+- Grand Prix starting straight.
+- Civic Plaza hairpin.
+- Commercial boulevard.
+- Technical hotel district section.
+- Long waterfront straight.
+- Marina hairpin.
+- Stadium curve.
+- Pit-lane straight and finish.
+
+**Special features**
+- Professional pit lane.
+- Starting lights.
+- Spectator grandstands.
+- Team garages.
+- Qualifying time trials.
+- Vehicle performance regulations.
+
+This is the formal professional racing series, separate from illegal street racing.
+
+## 4. Midnight Run
+
+<badge color="success">Track design 04</badge>
+
+<AsyncImageGroup query={["photorealistic illegal underground tunnel street racing at night cinematic supercars","realistic dark industrial city street race wet asphalt night","cinematic underground parking garage racing sports cars"]} aspectRatio="16:9"/>
+
+**Location:** Neon City  
+**Format:** Underground sprint  
+**Recommended field:** 10 drivers  
+**Difficulty:** Hard  
+**Race length:** Approximately 6 km
+
+**Track route**
+
+- Industrial district meetup.
+- Underground parking garage.
+- Service tunnel.
+- Freight yard.
+- Narrow warehouse street.
+- Flood channel crossing.
+- Hidden exit road.
+- Secret finish location.
+
+**Special features**
+- Illegal racing contacts.
+- Police response based on race activity.
+- Hidden entry requirements.
+- Rival racers.
+- Night-only availability.
+- Reputation-based invitations.
+
+## 5. Coastal Pursuit
+
+<badge color="success">Track design 05</badge>
+
+<AsyncImageGroup query={["photorealistic luxury sports cars racing coastal highway ocean cliffs sunny day","cinematic supercar race along modern coastal bridge turquoise ocean","realistic highway racing tunnel cliffside sports cars"]} aspectRatio="16:9"/>
+
+**Location:** Nexus Coast  
+**Format:** Point-to-point highway sprint  
+**Recommended field:** 12 drivers  
+**Difficulty:** Medium  
+**Race length:** Approximately 10 km
+
+**Track route**
+
+- Coastal highway starting grid.
+- Beachside boulevard.
+- Cliffside road.
+- Ocean bridge.
+- Lighthouse bend.
+- Tunnel section.
+- Marina interchange.
+- Nexus waterfront finish.
+
+**Signature challenge:** High-speed drafting followed by a technical cliffside section.
+
+## 6. Mountain King
+
+<badge color="success">Track design 06</badge>
+
+<AsyncImageGroup query={["photorealistic sports cars mountain pass racing hairpin turns cinematic sunrise","realistic supercar racing winding mountain road dramatic cliffs","cinematic mountain road tunnel sports car racing"]} aspectRatio="16:9"/>
+
+**Location:** Ember Peaks  
+**Format:** Mountain sprint  
+**Recommended field:** 10 drivers  
+**Difficulty:** Expert  
+**Race length:** Approximately 12 km
+
+**Track route**
+
+- Mountain village start.
+- Forest approach.
+- First hairpin sequence.
+- Cliffside tunnel.
+- Narrow mountain pass.
+- High-altitude bridge.
+- Final downhill section.
+- Summit overlook finish.
+
+**Signature challenge:** Braking and vehicle control matter more than maximum speed. One mistake can cost several positions.
+
+---
+
+## 7. Shared racing features
+
+Every street race will use the same underlying race framework.
+
+| Feature | Design |
+|---|---|
+| Checkpoints | Directional gates and route markers |
+| Starting grid | Grid positions and countdown |
+| Race positions | Live placement and timing |
+| Wrong-way detection | Route correction |
+| Recovery | Reset to last checkpoint |
+| AI drivers | Different skill and driving styles |
+| Vehicle restrictions | Race-specific classes |
+| Rewards | Money, reputation, unlocks |
+| Leaderboards | Personal, regional, global |
+| Replay | Personal best and ghost data |
+
+## 8. Racing progression
+
+<box border radius="lg" padding={3} gap={2}>
+  **Street Racing Reputation**
+  <title size="2xl" color="default">Five ranks</title>
+  <list connector="solid" marker="number" gap={2}>
+    <list-item>Rookie Driver</list-item>
+    <list-item>Street Contender</list-item>
+    <list-item>Professional Racer</list-item>
+    <list-item>Elite Driver</list-item>
+    <list-item>Underground Legend</list-item>
+  </list>
+  <text color="secondary" size="xs">Rank progression unlocks invitations, championships, vehicles, and exclusive customization.</text>
+</box>
+
+## What comes next
+
+The street-racing foundation is designed. The remaining disciplines will get equally detailed courses:
+
+- Off-road: six rally and terrain tracks.
+- Water: six boat-racing tracks.
+- Air: six aircraft-racing tracks.
+
+**Development status:** These are detailed design specifications, not implemented or tested races. The next production step is converting the track routes into overhead layouts with exact checkpoint placement, road widths, spawn grids, boundaries, and shortcut geometry.
+=====ROLE:user
+start
+=====ROLE:assistant
+# World Fracture — Street Racing Track Layouts
+
+<badge color="success">Design phase 2 started</badge>
+
+We're now designing the actual physical layouts: road geometry, starting grids, checkpoints, turns, shortcuts, boundaries, and finish lines.
+
+The first six tracks will form the **Neon City and Nexus City Street Racing Series**.
+
+## 1. Neon Rush — Full circuit layout
+
+<AsyncImage query="photorealistic overhead aerial view futuristic neon city street racing circuit at night skyscrapers wet roads glowing blue purple lights detailed video game environment" aspectRatio="16:9" width="100%"/>
+
+<box border radius="lg" padding={3} gap={2}>
+  <title size="lg">Track blueprint</title>
+  <grid columns={2} gap={2}>
+    <grid-item>
+      <text color="secondary" size="xs">TRACK LENGTH</text>
+      **4.8 km**
+    </grid-item>
+    <grid-item>
+      <text color="secondary" size="xs">LAPS</text>
+      **3**
+    </grid-item>
+    <grid-item>
+      <text color="secondary" size="xs">TRACK WIDTH</text>
+      **12–22 m**
+    </grid-item>
+    <grid-item>
+      <text color="secondary" size="xs">RACERS</text>
+      **12**
+    </grid-item>
+  </grid>
+  <divider color="subtle"/>
+  **Overhead route**
+  <CodeBlock language="text" editable>
+                NORTH
+   ┌───────────────────────────┐
+   │       P6 ───── P7         │
+   │        │         \        │
+   │   P5   │          P8      │
+   │    │   │           │      │
+   │    │  [SKYSCRAPER]  │      │
+   │    │                │      │
+   │ P4 └──── P3 ────────┘      │
+   │  \                        │
+   │   P2 ─── UNDERGROUND      │
+   │     \       TUNNEL        │
+   │      P1 ───────── START   │
+   └───────────────────────────┘
+               SOUTH
+  </CodeBlock>
+  **Checkpoint sequence**
+  - P1: Neon Plaza start.
+  - P2: Financial boulevard.
+  - P3: Underground tunnel entrance.
+  - P4: Waterfront tunnel exit.
+  - P5: Shopping district hairpin.
+  - P6: Skyscraper chicane.
+  - P7: Elevated expressway.
+  - P8: Return to Neon Plaza finish.
+  
+  **Shortcut:** Parking garage passage between P5 and P7. Shorter distance, tighter turns.
+</box>
+
+## 2. Skyline Showdown — Elevated highway sprint
+
+<AsyncImage query="photorealistic aerial view multilayer elevated futuristic highway through massive realistic neon skyscraper city sunset racing game environment" aspectRatio="16:9" width="100%"/>
+
+- Distance: 7.2 km.
+- Format: Point-to-point.
+- Racers: 16.
+- Start: Downtown interchange.
+- Finish: Neon waterfront airport approach.
+
+**Route layout**
+
+<CodeBlock language="text" editable>
+START
+  │
+  P1 — Downtown expressway
+  │
+  P2 — Three-level interchange
+  ├──── Main highway (safer)
+  └──── Short elevated ramp (faster)
+  │
+  P3 — Financial district bridge
+  │
+  P4 — Construction corridor
+  │
+  P5 — High-rise elevated section
+  │
+  P6 — Airport approach
+  │
+FINISH — Waterfront
+</CodeBlock>
+
+The defining feature is the elevated interchange, where drivers choose different routes and can gain or lose positions.
+
+## 3. Nexus Grand Prix — Professional circuit
+
+<AsyncImage query="aerial photorealistic professional grand prix street racing circuit modern coastal futuristic city stadium marina skyscrapers" aspectRatio="16:9" width="100%"/>
+
+- Distance: 5.6 km.
+- Format: Five-lap championship.
+- Racers: 16.
+- Pit lane: Separate entry and exit.
+- Spectator areas: Civic Plaza and stadium straight.
+
+**Track layout**
+
+<CodeBlock language="text" editable>
+        P5 ───── P6 ───── P7
+       /                   \
+START/P1                   P8
+  │                         │
+  P2                       P9
+   \                       /
+    P3 ─── P4 ─── MARINA
+             │
+          PIT LANE
+             │
+           FINISH
+</CodeBlock>
+
+This track prioritizes competitive racing: consistent corners, predictable braking zones, no random civilian traffic, and controlled track boundaries.
+
+## 4. Midnight Run — Underground street sprint
+
+<AsyncImage query="photorealistic aerial overhead underground industrial warehouse district night street racing wet roads shipping containers parking garage neon cinematic" aspectRatio="16:9" width="100%"/>
+
+- Distance: 6.1 km.
+- Format: Point-to-point.
+- Racers: 10.
+- Time: Night only.
+- Race type: Illegal underground.
+
+**Route layout**
+
+<CodeBlock language="text" editable>
+START — Industrial meetup
+  │
+P1 — Warehouse entrance
+  │
+P2 — Parking garage spiral
+  │
+P3 — Service tunnel
+  │
+P4 — Freight yard
+  ├── Shortcut through loading yard
+  │
+P5 — Narrow warehouse streets
+  │
+P6 — Flood channel crossing
+  │
+P7 — Hidden exit road
+  │
+FINISH — Secret location
+</CodeBlock>
+
+Police pursuit is a separate risk system. In casual racing, it can create unpredictable pressure; ranked racing uses a controlled version to preserve competitive fairness.
+
+## 5. Coastal Pursuit — Highway sprint
+
+<AsyncImage query="photorealistic aerial coastal highway racing circuit turquoise ocean cliffs modern bridge luxury sports cars cinematic video game" aspectRatio="16:9" width="100%"/>
+
+- Distance: 10.4 km.
+- Format: Point-to-point.
+- Racers: 12.
+- Start: Nexus beachfront.
+- Finish: Nexus marina.
+
+**Route layout**
+
+<CodeBlock language="text" editable>
+START — Beach boulevard
+  │
+P1 — Coastal highway
+  │
+P2 — Cliffside curve
+  │
+P3 — Ocean bridge
+  │
+P4 — Lighthouse hairpin
+  │
+P5 — Cliff tunnel
+  │
+P6 — Marina interchange
+  │
+FINISH — Nexus waterfront
+</CodeBlock>
+
+The challenge is managing speed through open sections without losing control in the tighter coastal bends.
+
+## 6. Mountain King — Ember Peaks
+
+<AsyncImage query="photorealistic aerial view winding mountain pass road hairpin turns rocky cliffs pine forests luxury sports car racing cinematic game world" aspectRatio="16:9" width="100%"/>
+
+- Distance: 12.5 km.
+- Format: Point-to-point.
+- Racers: 10.
+- Difficulty: Expert.
+- Start: Mountain village.
+- Finish: Summit overlook.
+
+**Route layout**
+
+<CodeBlock language="text" editable>
+START — Mountain village
+  │
+P1 — Forest approach
+  │
+P2 — First hairpin
+  │
+P3 — Upper mountain pass
+  │
+P4 — Cliffside tunnel
+  │
+P5 — Narrow bridge
+  │
+P6 — High-altitude switchbacks
+  │
+P7 — Final downhill
+  │
+FINISH — Summit overlook
+</CodeBlock>
+
+This track will reward controlled braking, cornering, and traction rather than simply having the fastest car.
+
+---
+
+## 7. Shared physical track specifications
+
+These standards will apply across the six street tracks.
+
+| Element | Design specification |
+|---|---|
+| Starting grid | Individual marked positions |
+| Checkpoints | Visible directional gates |
+| Track boundaries | Barriers, walls, terrain, or guardrails |
+| Wrong-way detection | Direction and checkpoint validation |
+| Recovery | Reset at last valid checkpoint |
+| AI racing | Overtaking, braking, drafting, mistakes |
+| Vehicle collision | Physical collision and damage |
+| Shortcuts | Clearly defined alternate route segments |
+| Finish | Timing and position validation |
+| Ranked mode | Fixed route and controlled conditions |
+
+## 8. Development order
+
+<list connector="solid" marker="number" gap={2}>
+  <list-item>
+    **Street tracks — six layouts**
+
+    Route geometry, checkpoints, spawn grids, barriers, shortcuts.
+  </list-item>
+  <list-item>
+    **Off-road tracks — six layouts**
+
+    Terrain, elevation, dirt roads, mud, sand, and snow.
+  </list-item>
+  <list-item>
+    **Water tracks — six layouts**
+
+    Buoys, channels, waves, obstacles, and boat checkpoints.
+  </list-item>
+  <list-item>
+    **Air tracks — six layouts**
+
+    Flight gates, altitude corridors, turns, and aerial boundaries.
+  </list-item>
+  <list-item>
+    **Racing framework**
+
+    Timing, AI, matchmaking, vehicle restrictions, rewards, and progression.
+  </list-item>
+</list>
+
+**Current status:** Six street-track blueprints are designed at concept level. Their dimensions and checkpoint positions are proposed specifications, not measured in-game geometry. No playable tracks have been implemented or tested yet.
+
+Next, the off-road series will receive the same detailed layout treatment, while these street designs remain the foundation for the first racing championship.
+=====ROLE:user
+Lets get back to the main storyline missions, from mission one to the very last mission i want to make sure everything from the diolog to cutscenes all make sense and follow properly. The world storyline will progress as players defeat the unique encounters only a solo or one party can claim these rewards and once a unique encounter is defeated no one can do them again no replay on unique encounters give the player's or play that defeated the unique encounter a title and amazing rewards that are like no other in the game this goes for all the unique encounter bosses not just Vyrak. We also need to start working on the remaining unique encounters
+=====ROLE:assistant
+# World Fracture — Main Campaign & Unique Encounter Overhaul
+
+I agree. We need to treat the main storyline as **one continuous, cinematic campaign from the opening mission all the way to the final mission**. Every conversation, cutscene, character appearance, boss encounter, revelation, and ending must make sense.
+
+I also want to establish your unique encounter system as one of the defining features of World Fracture. These should be genuine, world-changing events—not ordinary bosses that players can repeatedly farm.
+
+I'm treating both of these as major campaign requirements.
+
+# 1. The Main Story: Mission 1 to the Final Mission
+
+We will audit the entire campaign in chronological order, not just rewrite individual missions.
+
+Every mission must have:
+
+1. Opening cinematic or a natural gameplay introduction.
+2. A logical reason the player is there.
+3. Dialogue that reflects previous events.
+4. Consistent character personalities and relationships.
+5. Objectives that advance the central story.
+6. Cutscenes that lead naturally into gameplay.
+7. Consequences that carry into later missions.
+8. An ending that establishes the next mission.
+9. Correct character, location, equipment, and world-state continuity.
+10. Proper connections to the unique encounters and their outcomes.
+
+### The campaign's narrative structure
+
+We will preserve the established opening:
+
+**Mission 1 — Apartment 12-04**
+
+The player wakes up as a civilian. We experience their morning routine before the Fracture event begins. The player escapes the building, discovers their powers naturally, and first encounters NOVA's guidance.
+
+No mandatory Verdant Forest calibration mission immediately afterward.
+
+The remaining campaign will build from that beginning through the established 18-chapter *Fracture Descent* storyline.
+
+We will examine every chapter for:
+- Missing story transitions.
+- Contradictory dialogue.
+- Characters who appear without explanation.
+- Unexplained changes in location.
+- Bosses whose defeats are never acknowledged.
+- Unresolved plot threads.
+- Cutscenes that contradict gameplay.
+- Story revelations that happen too early or too late.
+
+The Controllers, Breakers, Deepmind, NOVA, Thalassia, and Convergence Engine must all connect into one coherent central narrative.
+
+# 2. Unique Encounters — Permanent World-First Victories
+
+Your new rule changes how these encounters work. I recommend making them a separate progression system called the **World Legacy Encounter System**.
+
+## The permanent-defeat rule
+
+Every unique encounter will have one permanent global victory.
+
+- Only one solo player or one eligible party can claim the encounter.
+- The first valid victory permanently defeats that encounter.
+- Once defeated, it disappears from the world for every other player.
+- No replay, reset, farming, or second reward claim.
+- Every eligible participant receives the exclusive victory title and rewards.
+- The world storyline advances when the victory is recorded.
+- The victory is permanently recorded in the world's history.
+
+This applies to **all unique encounter bosses, not just Vyrak**.
+
+### Solo and party rules
+
+| Situation | Result |
+|---|---|
+| One player defeats the encounter solo | That player claims the victory |
+| One eligible party defeats it | Eligible party members share the victory |
+| Another party arrives afterward | Encounter is permanently gone |
+| Player disconnects before victory | No automatic reward |
+| Player joins after the encounter is defeated | Cannot claim it |
+| Encounter is already defeated | No replay or reset |
+
+One important safeguard: the server must authorize the victory and reward transaction. Otherwise, save editing, disconnect exploits, or duplicate requests could undermine the one-time rule.
+
+### Exclusive rewards
+
+Every unique encounter gets its own reward identity:
+
+- A title that cannot be obtained anywhere else.
+- An extraordinary weapon, armor piece, or companion.
+- A unique visual effect or ability.
+- A permanent entry in the player's Legacy Record.
+- A world-history record identifying the victor or victorious party.
+
+These rewards must not simply be stronger versions of ordinary equipment. They should have unique appearances, identities, effects, and stories.
+
+# 3. How Unique Encounters Change the Main Story
+
+This is where the system becomes particularly interesting.
+
+Unique encounters should not feel like optional bosses disconnected from the campaign. They should be part of the world's history.
+
+For example:
+
+1. Players discover rumors about an extraordinary creature in Solara.
+2. NPCs begin discussing strange activity.
+3. Investigations reveal the creature's location.
+4. The encounter becomes discoverable through exploration.
+5. One solo player or party defeats it.
+6. The world permanently records the victory.
+7. The victorious players receive exclusive rewards.
+8. NPC dialogue, regional conditions, and later story content change.
+9. Other players encounter the aftermath and discover that someone has already defeated it.
+
+### Individual campaign versus global world history
+
+There is one important distinction I want to preserve:
+
+**The world victory is global, but the main campaign must remain playable for everyone.**
+
+A player who arrives after a unique boss has been defeated should not lose access to essential story missions.
+
+Instead, they receive:
+- The historical account of the encounter.
+- Evidence of what happened.
+- Changed NPC dialogue.
+- The consequences of the victory.
+- Alternative investigation or aftermath missions.
+
+They do not receive the exclusive boss reward or victory title.
+
+This prevents one player's victory from permanently blocking everyone else's campaign.
+
+# 4. Unique Encounter Reward Structure
+
+Every encounter will have a dedicated reward package.
+
+| Reward | Exclusivity |
+|---|---|
+| Legendary title | Unique to victorious player/party |
+| Signature weapon | Exclusive encounter reward |
+| Signature armor | Exclusive encounter reward |
+| Special ability or effect | Encounter-specific |
+| Companion or creature | Where appropriate |
+| Victory animation | Exclusive |
+| Legacy record | Permanent |
+| World-history recognition | Permanent |
+
+Rewards will be designed individually. We should avoid giving every boss the same reward package with different colors.
+
+For Vyrak, we preserve the existing three-phase battle, Dragonite equipment, Wyrmling companion, class-specific Tactical abilities, and separate full-trust requirement before riding.
+
+The same standard applies to every other unique encounter.
+
+# 5. Remaining Unique Encounters
+
+We already have an established roster target of 18 hidden encounters. We must preserve that work rather than replace it with an unrelated new list.
+
+I want to organize them into six categories:
+
+| Category | Encounter identity |
+|---|---|
+| Ancient beings | Creatures that existed before recorded civilization |
+| Fracture entities | Beings created or transformed by reality breaking |
+| Fallen champions | Extraordinary warriors with their own histories |
+| Colossal threats | Enormous world-changing creatures |
+| Hidden civilizations | Powerful beings guarding lost technology |
+| Legendary anomalies | Encounters with unusual rules and conditions |
+
+Each encounter will receive:
+
+- Original name and visual identity.
+- Location and environmental design.
+- Discovery requirements.
+- Unique introduction cinematic.
+- Full boss dialogue and personality.
+- Multiple combat phases.
+- Special mechanics and weaknesses.
+- Solo and party balancing.
+- Defeat cinematic.
+- Permanent global victory registration.
+- Exclusive title and rewards.
+- World-story consequences.
+
+We will also preserve the previously approved Legendary Attention triggers and Legendary Chain Reaction System. Those systems must integrate with the existing combat and reward pipeline, not create competing systems.
+
+# 6. The Technical Rules That Make This Work
+
+The permanent encounter system needs authoritative server-side records.
+
+Each encounter needs a permanent state:
+
+`HIDDEN → DISCOVERED → CLAIMED → DEFEATED`
+
+Once defeated, it cannot return.
+
+The victory record must contain:
+- Encounter ID.
+- Winning player or party.
+- Eligible participants.
+- Victory timestamp.
+- Reward transaction IDs.
+- Global world-state changes.
+- Permanent title unlocks.
+
+We also need protection against:
+- Multiple parties attacking simultaneously.
+- Duplicate reward requests.
+- Disconnecting during the final strike.
+- Save rollback.
+- Server crashes.
+- Players joining after the encounter is claimed.
+- Party members attempting to claim rewards without participating.
+
+The victory transaction must be atomic: one winning party, one global defeat record, one reward distribution.
+
+---
+
+# 7. What I Found in the Existing Project Records
+
+I checked the available World Fracture development records.
+
+There are two important continuity issues to address:
+
+**First:** The existing development roadmap still describes Broken Signal as the initial Verdant Forest tutorial. That conflicts with your newer approved Apartment 12-04 civilian opening. We need to reconcile those rather than accidentally restore the old opening.
+
+**Second:** The existing roadmap confirms the 18 hidden encounters and Legendary Attention system, but the complete authoritative encounter roster and all 18 individual scripts were not present in the records I could retrieve. I won't invent replacements and pretend they were already approved.
+
+The project records also identify GOLIATH, NYX, and CIPHER as established Operator identities, which must be preserved.
+
+# 8. Our Production Order
+
+I recommend this order:
+
+| Phase | Work |
+|---|---|
+| 1 | Audit the entire main campaign, Mission 1 through the ending |
+| 2 | Establish the definitive chronological story and mission connections |
+| 3 | Rewrite dialogue and cutscenes where continuity requires it |
+| 4 | Connect all unique encounters to the campaign timeline |
+| 5 | Finalize the 18 encounter roster |
+| 6 | Design the remaining encounters individually |
+| 7 | Create exclusive rewards, titles, and permanent victory records |
+| 8 | Connect global victories to regional and campaign world states |
+| 9 | Test solo, party, simultaneous victory, disconnect, and reward exploits |
+
+**One rule I want to make absolutely clear:** We will not sacrifice the main campaign's story continuity to accommodate the unique encounter system. Both must work together.
+
+### One important world-design decision
+
+For the permanent victories, I recommend a single shared global world record across all servers and regions, rather than allowing each server to defeat the same boss independently. That makes the first victory genuinely historic.
+
+I'll use that as the design baseline unless you want a different approach.
+
+**The next major deliverable should be the complete chronological main-story mission bible, including dialogue, cinematic direction, gameplay objectives, character appearances, and transitions from the first mission to the final ending.**
+=====ROLE:user
+Start
+=====ROLE:assistant
+# World Fracture — Campaign Continuity Audit
+## Phase 1: Establishing the definitive story
+
+I've started by checking the existing project records rather than inventing a replacement campaign.
+
+I found an important issue we need to fix:
+
+**The existing project still identifies “Broken Signal” as Mission 01**, with a Verdant Forest monitoring-station investigation and a NOVA tutorial. Its production audit also describes a training sequence involving movement gates, abilities, combat drones, and a Sentinel.
+
+That conflicts with your newer approved opening: **Apartment 12-04, civilian morning routine, Fracture catastrophe, building escape, and natural awakening of powers.**
+
+We must not let the old tutorial overwrite the new opening.
+
+The existing records also confirm that GOLIATH, NYX, and CIPHER must retain their established identities, and that the 18 hidden encounters, existing reward pipeline, and Legendary Attention system must be preserved. fileciteturn2file1 fileciteturn2file3
+
+## Our campaign rule
+
+From now on, every mission must be reviewed as part of the mission before it and the mission after it.
+
+We will track:
+- Exact dialogue and who says it.
+- Cutscene events and their order.
+- Character location and knowledge.
+- Player objectives and gameplay transitions.
+- NOVA's knowledge and evolving relationship with the player.
+- Mission consequences and world-state changes.
+- Unique encounter discoveries and permanent victories.
+- The reason the next mission becomes necessary.
+
+# Phase 2: Mission 01 — Apartment 12-04
+
+**Mission title:** The Day Reality Broke  
+**Mission number:** 001  
+**Location:** Civilian residential district, Nexus City  
+**Mission type:** Main story / cinematic / survival  
+**Primary characters:** Player, NOVA (initially unidentified voice), civilians.
+
+### Scene 1 — An Ordinary Morning
+
+The game opens inside Apartment 12-04.
+
+The player wakes up. Sunlight enters through the windows. Traffic can be heard outside. Neighbors move through the building.
+
+The player can:
+- Get out of bed.
+- Walk around the apartment.
+- Visit the bathroom.
+- Make coffee.
+- Check their phone.
+- Look outside.
+- Interact with personal belongings.
+
+No combat. No tutorial drones. No artificial urgency.
+
+The purpose is to establish the player's ordinary life before everything changes.
+
+**Example dialogue — Phone notification:**
+
+> NEWS ALERT: Authorities are investigating unusual electromagnetic disturbances reported across several regions.
+
+The player can dismiss the notification.
+
+### Scene 2 — The First Disturbance
+
+The apartment lights flicker.
+
+A low-frequency vibration begins.
+
+Outside, vehicles stop. Birds scatter. Electronic devices malfunction.
+
+The player looks toward the window.
+
+A strange distortion appears in the sky.
+
+**Cinematic direction:**
+- Camera moves toward the window.
+- The skyline begins bending unnaturally.
+- A distant building appears to split visually.
+- A massive shockwave travels across the city.
+- The apartment windows explode inward.
+
+The player is thrown to the floor.
+
+### Scene 3 — The Awakening
+
+The player regains consciousness.
+
+Dust fills the apartment. Emergency alarms sound throughout the building.
+
+A faint voice becomes audible.
+
+**Unknown voice:**
+
+"Can you hear me?"
+
+The player struggles to stand.
+
+**Player:**
+
+"Who's there?"
+
+**Unknown voice:**
+
+"Your current condition is... unexpected."
+
+A pause.
+
+"Listen carefully. You need to leave. Now."
+
+The player moves toward the apartment entrance.
+
+The hallway is damaged. Neighbors are trapped. Fires are spreading.
+
+The player must help civilians while finding an escape route.
+
+### Scene 4 — First Contact With NOVA
+
+As the player approaches a collapsed section of the building, debris falls.
+
+Time appears to slow.
+
+A strange energy surrounds the player's hand.
+
+The debris stops momentarily before crashing aside.
+
+**Player:**
+
+"What the hell was that?"
+
+**Unknown voice:**
+
+"I don't know what you are becoming."
+
+A brief pause.
+
+"But I know what is coming."
+
+This is the first indication that something extraordinary has happened to the player.
+
+NOVA should not explain the entire mystery immediately.
+
+### Scene 5 — Escape
+
+The player must navigate the damaged building.
+
+Gameplay introduces:
+- Movement.
+- Jumping.
+- Environmental interaction.
+- Helping civilians.
+- Basic survival.
+- The first supernatural ability.
+
+An enemy or Fracture-affected creature interrupts the escape.
+
+The player instinctively uses their emerging power.
+
+The encounter should be frightening and confusing, not an advanced combat tutorial.
+
+### Scene 6 — The Outside World
+
+The player finally escapes.
+
+The camera pulls back.
+
+Nexus City is devastated.
+
+- Buildings are damaged.
+- Emergency vehicles are moving through the streets.
+- People are running.
+- Strange formations are appearing in the sky.
+- Fracture energy is spreading across the environment.
+
+The player looks toward the skyline.
+
+**Player:**
+
+"What happened to this city?"
+
+**NOVA:**
+
+"The world is changing."
+
+**Player:**
+
+"Who are you?"
+
+**NOVA:**
+
+"My name is NOVA."
+
+A pause.
+
+"And whether you believe me or not, we're going to need each other."
+
+### Mission ending
+
+The camera moves upward toward the enormous distortion in the sky.
+
+Title appears:
+
+**WORLD FRACTURE**
+
+Mission completed.
+
+The next mission begins through a natural continuation rather than returning to an unrelated menu.
+
+---
+
+# Phase 3: How the rest of the campaign will be audited
+
+I am not going to invent 17 mission titles and pretend they are your established campaign.
+
+We need to recover the existing chapter and mission material, then reconcile it against this opening.
+
+Our working campaign structure will be:
+
+| Story section | Narrative purpose |
+|---|---|
+| Opening | The Fracture and the player's awakening |
+| Early campaign | Discovery of NOVA and the player's new identity |
+| Investigation | Understanding the Fracture |
+| Expansion | Discovering the world's affected regions |
+| Ancient history | Discovering the Deepmind and Thalassia |
+| Faction conflict | Controllers, Breakers, and competing interests |
+| Escalation | The Convergence Engine and the larger threat |
+| Final campaign | The ultimate confrontation and consequences |
+
+These are organizational story sections, not a replacement for the established 18 chapters.
+
+# Phase 4: The Unique Encounter Campaign Connection
+
+I am establishing another important rule.
+
+**Unique encounters will have two connected story timelines.**
+
+### Before the encounter is defeated
+
+Players can discover:
+- Rumors.
+- Historical records.
+- Strange environmental changes.
+- NPC warnings.
+- Investigation missions.
+- Signs of the creature or entity.
+
+### After the encounter is defeated
+
+The global world records the victory permanently.
+
+Other players will encounter:
+- The aftermath.
+- Changed NPC conversations.
+- New historical records.
+- Altered regional conditions.
+- Follow-up missions where appropriate.
+
+The winning solo player or eligible party receives the exclusive title and encounter rewards.
+
+The encounter itself never respawns.
+
+Essential main-story missions remain accessible to everyone.
+
+---
+
+# Phase 5: What happens next
+
+Our production sequence is now:
+
+1. Finalize Mission 01, including complete dialogue, cinematic shots, objectives, and transitions.
+2. Establish Mission 02 as a direct continuation.
+3. Continue through all 18 established chapters.
+4. Audit every character's knowledge and development.
+5. Connect all 18 unique encounters to the appropriate story periods.
+6. Design the remaining encounter bosses and their exclusive rewards.
+7. Establish the final mission and ending variations.
+8. Perform a complete chronological continuity review.
+
+**One important distinction:** Mission 01 above is the new screenplay and design specification. It has not yet been implemented or verified as a complete playable mission.
+
+Our next task is **Mission 02**, and it must begin exactly where Mission 01 ends—not several days later without explanation, not in an unrelated tutorial, and not with characters knowing things they haven't learned yet.
+=====ROLE:assistant
+# Phase 2: Mission 01 — Apartment 12-04
+
+**Mission title:** The Day Reality Broke  
+**Mission number:** 001  
+**Location:** Civilian residential district, Nexus City  
+**Mission type:** Main story / cinematic / survival  
+**Primary characters:** Player, NOVA (initially unidentified voice), civilians.
+
+### Scene 1 — An Ordinary Morning
+
+The game opens inside Apartment 12-04.
+
+The player wakes up. Sunlight enters through the windows. Traffic can be heard outside. Neighbors move through the building.
+
+The player can:
+- Get out of bed.
+- Walk around the apartment.
+- Visit the bathroom.
+- Make coffee.
+- Check their phone.
+- Look outside.
+- Interact with personal belongings.
+
+No combat. No tutorial drones. No artificial urgency.
+
+The purpose is to establish the player's ordinary life before everything changes.
+
+**Example dialogue — Phone notification:**
+
+> NEWS ALERT: Authorities are investigating unusual electromagnetic disturbances reported across several regions.
+
+The player can dismiss the notification.
+
+### Scene 2 — The First Disturbance
+
+The apartment lights flicker.
+
+A low-frequency vibration begins.
+
+Outside, vehicles stop. Birds scatter. Electronic devices malfunction.
+
+The player looks toward the window.
+
+A strange distortion appears in the sky.
+
+**Cinematic direction:**
+- Camera moves toward the window.
+- The skyline begins bending unnaturally.
+- A distant building appears to split visually.
+- A massive shockwave travels across the city.
+- The apartment windows explode inward.
+
+The player is thrown to the floor.
+
+### Scene 3 — The Awakening
+
+The player regains consciousness.
+
+Dust fills the apartment. Emergency alarms sound throughout the building.
+
+A faint voice becomes audible.
+
+**Unknown voice:**
+
+"Can you hear me?"
+
+The player struggles to stand.
+
+**Player:**
+
+"Who's there?"
+
+**Unknown voice:**
+
+"Your current condition is... unexpected."
+
+A pause.
+
+"Listen carefully. You need to leave. Now."
+
+The player moves toward the apartment entrance.
+
+The hallway is damaged. Neighbors are trapped. Fires are spreading.
+
+The player must help civilians while finding an escape route.
+
+### Scene 4 — First Contact With NOVA
+
+As the player approaches a collapsed section of the building, debris falls.
+
+Time appears to slow.
+
+A strange energy surrounds the player's hand.
+
+The debris stops momentarily before crashing aside.
+
+**Player:**
+
+"What the hell was that?"
+
+**Unknown voice:**
+
+"I don't know what you are becoming."
+
+A brief pause.
+
+"But I know what is coming."
+
+This is the first indication that something extraordinary has happened to the player.
+
+NOVA should not explain the entire mystery immediately.
+
+### Scene 5 — Escape
+
+The player must navigate the damaged building.
+
+Gameplay introduces:
+- Movement.
+- Jumping.
+- Environmental interaction.
+- Helping civilians.
+- Basic survival.
+- The first supernatural ability.
+
+An enemy or Fracture-affected creature interrupts the escape.
+
+The player instinctively uses their emerging power.
+
+The encounter should be frightening and confusing, not an advanced combat tutorial.
+
+### Scene 6 — The Outside World
+
+The player finally escapes.
+
+The camera pulls back.
+
+Nexus City is devastated.
+
+- Buildings are damaged.
+- Emergency vehicles are moving through the streets.
+- People are running.
+- Strange formations are appearing in the sky.
+- Fracture energy is spreading across the environment.
+
+The player looks toward the skyline.
+
+**Player:**
+
+"What happened to this city?"
+
+**NOVA:**
+
+"The world is changing."
+
+**Player:**
+
+"Who are you?"
+
+**NOVA:**
+
+"My name is NOVA."
+
+A pause.
+
+"And whether you believe me or not, we're going to need each other."
+
+### Mission ending
+
+The camera moves upward toward the enormous distortion in the sky.
+
+Title appears:
+
+**WORLD FRACTURE**
+
+Mission completed.
+
+The next mission begins through a natural continuation rather than returning to an unrelated menu.
+
+---
+
+# Phase 3: How the rest of the campaign will be audited
+
+I am not going to invent 17 mission titles and pretend they are your established campaign.
+
+We need to recover the existing chapter and mission material, then reconcile it against this opening.
+
+Our working campaign structure will be:
+
+| Story section | Narrative purpose |
+|---|---|
+| Opening | The Fracture and the player's awakening |
+| Early campaign | Discovery of NOVA and the player's new identity |
+| Investigation | Understanding the Fracture |
+| Expansion | Discovering the world's affected regions |
+| Ancient history | Discovering the Deepmind and Thalassia |
+| Faction conflict | Controllers, Breakers, and competing interests |
+| Escalation | The Convergence Engine and the larger threat |
+| Final campaign | The ultimate confrontation and consequences |
+
+These are organizational story sections, not a replacement for the established 18 chapters.
+
+# Phase 4: The Unique Encounter Campaign Connection
+
+I am establishing another important rule.
+
+**Unique encounters will have two connected story timelines.**
+
+### Before the encounter is defeated
+
+Players can discover:
+- Rumors.
+- Historical records.
+- Strange environmental changes.
+- NPC warnings.
+- Investigation missions.
+- Signs of the creature or entity.
+
+### After the encounter is defeated
+
+The global world records the victory permanently.
+
+Other players will encounter:
+- The aftermath.
+- Changed NPC conversations.
+- New historical records.
+- Altered regional conditions.
+- Follow-up missions where appropriate.
+
+The winning solo player or eligible party receives the exclusive title and encounter rewards.
+
+The encounter itself never respawns.
+
+Essential main-story missions remain accessible to everyone.
+
+---
+
+# Phase 5: What happens next
+
+Our production sequence is now:
+
+1. Finalize Mission 01, including complete dialogue, cinematic shots, objectives, and transitions.
+2. Establish Mission 02 as a direct continuation.
+3. Continue through all 18 established chapters.
+4. Audit every character's knowledge and development.
+5. Connect all 18 unique encounters to the appropriate story periods.
+6. Design the remaining encounter bosses and their exclusive rewards.
+7. Establish the final mission and ending variations.
+8. Perform a complete chronological continuity review.
+
+**One important distinction:** Mission 01 above is the new screenplay and design specification. It has not yet been implemented or verified as a complete playable mission.
+
+Our next task is **Mission 02**, and it must begin exactly where Mission 01 ends—not several days later without explanation, not in an unrelated tutorial, and not with characters knowing things they haven't learned yet.
