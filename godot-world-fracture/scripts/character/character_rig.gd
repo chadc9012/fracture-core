@@ -972,9 +972,12 @@ func _neck_tube(rings: Array, a: Vector3, up: Vector3, side: Vector3, fwd: Vecto
 			var q0 := p0 + seg
 			var q1 := p1 + seg
 			idx.append_array([p0, q0, p1, p1, q0, q1])
-	# which way the triangles face: outward from the axis, or they are culled from the front
+	# which way the triangles face: outward from the axis. Godot's front faces wind clockwise, so a triangle whose
+	# counter-clockwise normal points OUT is the one to flip (Dec 5: the other way round, the tube's front was culled and
+	# what showed was the inside of its back wall, normals facing away — the creator's and the title's rim lights from
+	# behind lit it pale grey on every face)
 	var tri_n := (vs[idx[1]] - vs[idx[0]]).cross(vs[idx[2]] - vs[idx[0]])
-	if tri_n.dot(ns[idx[0]]) < 0.0:
+	if tri_n.dot(ns[idx[0]]) > 0.0:
 		for t in range(0, idx.size(), 3):
 			var tmp := idx[t + 1]
 			idx[t + 1] = idx[t + 2]

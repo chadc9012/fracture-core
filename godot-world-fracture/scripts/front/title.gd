@@ -10,7 +10,10 @@ const Sound := preload("res://scripts/audio/sound.gd")
 ##   GAME MODES    → Killbox PvP, raids, races
 ##   WORLD MAP     → the globe
 ##   OPERATOR      → the operator's profile
-## and SETTINGS · ACCOUNT · NEW OPERATOR on a small row under them. The first launch has no operator: NEW OPERATOR and
+## and SETTINGS · ACCOUNT · NEW OPERATOR on a small row under them. GTA Online's landing on top of that (owner, Dec 5:
+## "GTA online mixed with destiny"): the operator's status top right (rank badge, name, Nex, power, goals) and picture
+## tiles along the foot for CONTINUE, GAME MODES and WORLD MAP; the operator stands on lit ground, not cut out over the
+## art (a pool of light and a soft shadow under the feet, the art's own neon on the armour). The first launch has no operator: NEW OPERATOR and
 ## SETTINGS only, no stand. Keyboard / controller: up / down and accept move through the items (they take focus);
 ## a phone held upright puts the operator above and the menu below. `pressed(action)` goes to main.gd `_title_action`.
 
@@ -66,6 +69,7 @@ func _ready() -> void:
 	_build_menu(has_operator)
 	if has_operator:
 		_operator_card()
+		_feature_tiles()
 	var build := Label.new()
 	build.text = "WORLD FRACTURE · GODOT %s" % Engine.get_version_info().string
 	build.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
@@ -152,33 +156,34 @@ func _stand() -> void:
 		rim.light_color = r[1]
 		rim.light_energy = r[2]
 		stage.add_child(rim)
-	# the ring of light they stand in
-	var ring := MeshInstance3D.new()
-	var tor := TorusMesh.new()
-	tor.inner_radius = 0.46
-	tor.outer_radius = 0.5
-	ring.mesh = tor
-	var rm := StandardMaterial3D.new()
-	rm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	rm.albedo_color = CYAN
-	rm.emission_enabled = true
-	rm.emission = CYAN
-	rm.emission_energy_multiplier = 1.2
-	ring.material_override = rm
-	ring.scale = Vector3(1, 0.15, 1)
-	stage.add_child(ring)
-	var glow := MeshInstance3D.new()
-	var disc := CylinderMesh.new()
-	disc.top_radius = 0.47
-	disc.bottom_radius = 0.47
-	disc.height = 0.005
-	glow.mesh = disc
-	var gm := StandardMaterial3D.new()
-	gm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	gm.albedo_color = Color(0.3, 0.8, 1.0, 0.16)
-	gm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	glow.material_override = gm
-	stage.add_child(glow)
+	# the ground they stand on (owner, Dec 5: the operator read as pasted on the art): a floor that is only light and shadow
+	# — a soft shadow under the feet, a cool pool of light round them fading into the art, a thin ring at its edge — and
+	# the key now casts, so the legs ground into it
+	var floor := MeshInstance3D.new()
+	floor.name = "Ground"
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(3.4, 3.4)
+	floor.mesh = pm
+	var fs := Shader.new()
+	fs.code = """shader_type spatial;
+render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled;
+uniform vec3 pool : source_color = vec3(0.35, 0.85, 1.0);
+void fragment() {
+	float r = length(UV - 0.5) * 2.0;
+	float shadow = (1.0 - smoothstep(0.0, 0.32, r)) * 0.75;
+	float light = (1.0 - smoothstep(0.15, 1.0, r)) * 0.32;
+	float ring = smoothstep(0.03, 0.0, abs(r - 0.36)) * 0.55 + smoothstep(0.02, 0.0, abs(r - 0.4)) * 0.25;
+	vec3 c = mix(pool * 0.6, vec3(0.0), clamp(shadow / max(shadow + light, 1e-3), 0.0, 1.0));
+	c = mix(c, pool * 1.6, ring);
+	ALBEDO = c;
+	ALPHA = clamp(shadow + light + ring, 0.0, 1.0);
+}"""
+	var fm := ShaderMaterial.new()
+	fm.shader = fs
+	floor.material_override = fm
+	floor.position.y = 0.01
+	stage.add_child(floor)
+	key.shadow_enabled = true
 	# the operator, in armour
 	_model = Player.new()
 	_model.civilian = false
@@ -365,6 +370,8 @@ func _small(text: String, action: String) -> Button:
 	return b
 
 # ------------------------------------------------------------------------------------------------- the operator's card
+## the operator's status, top right as GTA Online keeps it: the rank badge with the level in it, the name and frame, the
+## Nex and power beside it, today's goals under
 func _operator_card() -> void:
 	var look := CharacterStore.load_look()
 	var p := Gear.profile_load()
@@ -372,35 +379,153 @@ func _operator_card() -> void:
 	var lv := Progression.level_for(int(p.get("xp", 0)))
 	_card = VBoxContainer.new()
 	_card.name = "Card"
-	_card.add_theme_constant_override("separation", 2)
+	_card.add_theme_constant_override("separation", 4)
 	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_card)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	row.alignment = BoxContainer.ALIGNMENT_END
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_card.add_child(row)
+	var who := VBoxContainer.new()
+	who.add_theme_constant_override("separation", 0)
+	who.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(who)
 	var name_l := Label.new()
 	name_l.text = String(look.get("name", "Operator")).to_upper()
 	name_l.add_theme_font_override("font", _wide)
-	name_l.add_theme_font_size_override("font_size", 26)
-	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_card.add_child(name_l)
+	name_l.add_theme_font_size_override("font_size", 22)
+	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	who.add_child(name_l)
 	var cls := Label.new()
 	cls.text = "%s  ·  LEVEL %d" % [String(look.get("frame", "goliath")).to_upper(), lv]
 	cls.add_theme_font_override("font", _spaced)
-	cls.add_theme_font_size_override("font_size", 13)
+	cls.add_theme_font_size_override("font_size", 12)
 	cls.modulate = Color(0.75, 0.82, 0.95)
-	cls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_card.add_child(cls)
+	cls.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	who.add_child(cls)
+	var badge := Control.new()
+	badge.name = "Rank"
+	badge.custom_minimum_size = Vector2(56, 56)
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge.draw.connect(func() -> void:
+		var c := Vector2(28, 28)
+		badge.draw_circle(c, 27.0, Color(0.03, 0.05, 0.09, 0.85))
+		badge.draw_arc(c, 26.0, 0.0, TAU, 48, CYAN, 2.5, true)
+		var bar := Progression.xp_bar(p)
+		var pct := clampf(float(bar.x) / maxf(float(bar.y), 1.0), 0.0, 1.0)
+		if pct > 0.0:
+			badge.draw_arc(c, 22.0, -PI * 0.5, -PI * 0.5 + TAU * pct, 48, GOLD, 3.0, true)
+		var t := str(lv)
+		var fs := 22 if lv < 100 else 17
+		var tw := ThemeDB.fallback_font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		badge.draw_string(ThemeDB.fallback_font, Vector2(28 - tw * 0.5, 36), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE))
+	row.add_child(badge)
+	var money := HBoxContainer.new()
+	money.add_theme_constant_override("separation", 18)
+	money.alignment = BoxContainer.ALIGNMENT_END
+	money.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_card.add_child(money)
+	var nex := Label.new()
+	nex.name = "Nex"
+	nex.text = "◆ %s" % _thousands(int(p.get("nex", 0)))
+	nex.add_theme_font_size_override("font_size", 20)
+	nex.modulate = Color(0.55, 0.95, 0.7)
+	money.add_child(nex)
 	var pw := Label.new()
+	pw.name = "Power"
 	pw.text = "✦ %d" % int(Gear.operator_power(gear, lv))
-	pw.add_theme_font_size_override("font_size", 30)
+	pw.add_theme_font_size_override("font_size", 20)
 	pw.modulate = GOLD
-	pw.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_card.add_child(pw)
+	money.add_child(pw)
 	var goals := Label.new()
 	goals.text = _goals_line(p).to_upper()
 	goals.add_theme_font_override("font", _spaced)
 	goals.add_theme_font_size_override("font_size", 11)
 	goals.modulate = DIM
-	goals.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	goals.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_card.add_child(goals)
+
+static func _thousands(n: int) -> String:
+	var s := str(absi(n))
+	var out := ""
+	while s.length() > 3:
+		out = "," + s.right(3) + out
+		s = s.left(s.length() - 3)
+	return ("-" if n < 0 else "") + s + out
+
+## GTA Online's landing cards along the foot: a picture, the name across its foot, a line under; they press the same
+## actions as the list (CONTINUE · GAME MODES · WORLD MAP)
+var _tiles: HBoxContainer
+func _feature_tiles() -> void:
+	_tiles = HBoxContainer.new()
+	_tiles.name = "Tiles"
+	_tiles.add_theme_constant_override("separation", 12)
+	add_child(_tiles)
+	for spec in [["CONTINUE", "continue", "res://textures/ui/title-continue.jpg", "Back on the Nexus street"],
+			["GAME MODES", "modes", "res://textures/ui/modes/pvp.jpg", "Killbox · Raids · Races"],
+			["WORLD MAP", "globe", "res://textures/ui/title-map.jpg", "Fly anywhere on the planet"]]:
+		var b := Button.new()
+		b.name = "Tile_" + String(spec[1])
+		b.focus_mode = Control.FOCUS_ALL
+		b.clip_contents = true
+		b.custom_minimum_size = Vector2(220, 124)
+		for st in ["normal", "pressed", "disabled"]:
+			var e := StyleBoxFlat.new()
+			e.bg_color = Color(0.03, 0.05, 0.08, 1.0)
+			e.border_color = Color(1, 1, 1, 0.16)
+			e.set_border_width_all(1)
+			b.add_theme_stylebox_override(st, e)
+		var hs := StyleBoxFlat.new()
+		hs.bg_color = Color(0, 0, 0, 0)
+		hs.border_color = GOLD
+		hs.set_border_width_all(2)
+		b.add_theme_stylebox_override("hover", hs)
+		b.add_theme_stylebox_override("focus", hs)
+		if ResourceLoader.exists(String(spec[2])):
+			var tr := TextureRect.new()
+			tr.texture = load(String(spec[2]))
+			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			tr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			# inset so the button's border (gold when lit) shows round the picture
+			tr.offset_left = 2
+			tr.offset_top = 2
+			tr.offset_right = -2
+			tr.offset_bottom = -2
+			tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			b.add_child(tr)
+		var shade := TextureRect.new()
+		shade.texture = _shade(Vector2(0, 1), [Color(0, 0, 0, 0.0), Color(0, 0, 0, 0.85)], [0.35, 1.0]).texture
+		shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		shade.stretch_mode = TextureRect.STRETCH_SCALE
+		shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(shade)
+		var t := Label.new()
+		t.text = String(spec[0])
+		t.add_theme_font_override("font", _spaced)
+		t.add_theme_font_size_override("font_size", 17)
+		t.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+		t.position = Vector2(12, 0)
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(t)
+		var c := Label.new()
+		c.text = String(spec[3])
+		c.add_theme_font_size_override("font_size", 11)
+		c.modulate = DIM
+		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(c)
+		b.set_meta("title_l", t)
+		b.set_meta("cap_l", c)
+		b.resized.connect(func() -> void:
+			t.position = Vector2(12, b.size.y - 44)
+			c.position = Vector2(13, b.size.y - 22))
+		var action := String(spec[1])
+		b.pressed.connect(func() -> void:
+			Sound.sfx("confirm", -6.0)
+			pressed.emit(action))
+		_tiles.add_child(b)
 
 func _goals_line(p: Dictionary) -> String:
 	var open := 0
@@ -445,19 +570,30 @@ func _layout() -> void:
 			_frame.position = Vector2(w * 0.1, 80)
 			_frame.size = Vector2(w * 0.8, maxf(200.0, _menu.position.y - 190.0))
 		if _card:
-			_card.position = Vector2(0, _menu.position.y - 124.0)
-			_card.size = Vector2(w, 100)
+			_card.position = Vector2(w - 360.0 - 16.0, 70.0)
+			_card.size = Vector2(360, 100)
+		if _tiles:
+			_tiles.visible = false
 	else:
 		var k := minf(1.0, (h - 150.0) / maxf(menu_h, 1.0))
 		_menu.scale = Vector2(k, k)
 		_menu.position = Vector2(48, maxf(110.0, (h - menu_h * k) * 0.5 + 30.0))
+		# the tiles along the foot right of the menu; the operator above them, the status top right
+		var left := 48.0 + MENU_W * k + 32.0
+		var tiles_h := clampf(h * 0.2, 96.0, 150.0)
+		if _tiles:
+			_tiles.position = Vector2(left, h - tiles_h - 26.0)
+			_tiles.size = Vector2(w - left - 32.0, tiles_h)
+			for t in _tiles.get_children():
+				(t as Control).custom_minimum_size = Vector2((w - left - 32.0 - 24.0) / 3.0, tiles_h)
 		if _frame:
 			var fw := minf(w * 0.36, h * 0.75)
-			_frame.size = Vector2(fw, h * 0.8)
-			_frame.position = Vector2(w * 0.72 - fw * 0.5, h * 0.0)
+			var fh := (h - tiles_h - 30.0) if _tiles else h * 0.8
+			_frame.size = Vector2(fw, fh)
+			_frame.position = Vector2(w * 0.7 - fw * 0.5, 0.0)
 		if _card:
 			_card.size = Vector2(360, 100)
-			_card.position = Vector2(w * 0.72 - 180.0, h - 128.0)
+			_card.position = Vector2(w - 360.0 - 32.0, 26.0)
 
 ## the menu slides in from the left, item after item; the card fades up
 func _enter() -> void:
@@ -472,6 +608,9 @@ func _enter() -> void:
 	if _card:
 		_card.modulate.a = 0.0
 		create_tween().tween_property(_card, "modulate:a", 1.0, 0.8).set_delay(0.4)
+	if _tiles:
+		_tiles.modulate.a = 0.0
+		create_tween().tween_property(_tiles, "modulate:a", 1.0, 0.8).set_delay(0.55)
 
 func _exit_tree() -> void:
 	Sound.music_stop()
