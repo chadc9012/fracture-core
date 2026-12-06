@@ -22,7 +22,7 @@ const GLOW := { "solara": Color(1.0, 0.7, 0.3), "frostspire": Color(0.45, 0.85, 
 	"veridan": Color(1.0, 0.75, 0.35), "ember": Color(1.0, 0.35, 0.12), "thalassia": Color(0.3, 0.8, 1.0),
 	"nexus": Color(1.0, 0.62, 0.25), "neon": Color(1.0, 0.3, 0.8), "": Color(0.7, 0.45, 1.0) }
 const ROCK := { "solara": Color(0.86, 0.7, 0.52), "frostspire": Color(0.72, 0.82, 0.92), "swamps": Color(0.52, 0.56, 0.46),
-	"veridan": Color(0.6, 0.54, 0.44), "ember": Color(0.32, 0.27, 0.25), "thalassia": Color(0.46, 0.56, 0.62), "": Color(0.2, 0.2, 0.24) }
+	"veridan": Color(0.6, 0.54, 0.44), "ember": Color(0.46, 0.36, 0.31), "thalassia": Color(0.46, 0.56, 0.62), "": Color(0.2, 0.2, 0.24) }
 
 static func title(site_id: String) -> String:
 	return String(Caves.site(site_id).get("name", "UNDER THE WORLD"))
@@ -110,7 +110,7 @@ static func _env(v, root: Node3D, kind: String, land: String) -> void:
 		_:
 			env.background_color = Color(0.01, 0.01, 0.012)
 			env.ambient_light_color = (ROCK.get(land, ROCK[""]) as Color).lerp(GLOW.get(land, GLOW[""]), 0.3)
-			env.ambient_light_energy = 0.4
+			env.ambient_light_energy = 0.55
 			env.fog_light_color = (GLOW.get(land, GLOW[""]) as Color) * 0.18
 			env.fog_density = 0.022
 	var we := WorldEnvironment.new()

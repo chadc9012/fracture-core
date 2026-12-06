@@ -51,6 +51,7 @@ func _ready() -> void:
 			v.operator.position = Vector3(front.x, v.region.ground(front.x, front.z), front.z)
 			v.operator.velocity = Vector3.ZERO
 			v.operator.heading = atan2(at.x - front.x, at.z - front.z)
+			v.operator.cam_yaw = v.operator.heading + PI
 			await get_tree().process_frame
 		_check("%s: within %d m it is found and marked" % [m, int(CaveMouths.FIND_R)], Caves.found(Gear.profile_load()).has(cid) and (c.node as Node).is_in_group(NavMarkers.GROUP))
 		var acts := RegionMap.activities(m, Data.map(m)).filter(func(a): return String(a.act) == "cave")
