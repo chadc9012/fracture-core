@@ -67,10 +67,23 @@ func _init() -> void:
 		if kind in ["business", "garage"]:
 			var style := "neon" if String(Property.CATALOG[id].city) == "Neon City" else "nexus"
 			check("%s stands on %s's avenue" % [id, style], Infra.plot_door(id, style) != Vector3.INF)
+	var doors := []
+	var src := FileAccess.get_file_as_string("res://scripts/city/street_slice.gd")
+	var rx := RegEx.create_from_string('\\{ "id": "(\\w+)", "label": "[^"]*", "x": (-?[\\d.]+), "z": (-?[\\d.]+),[^}]*?(?:"style": "(\\w+)")? \\}')
+	for mt in rx.search_all(src.substr(0, src.find("var _door_spots"))):
+		doors.append({ "id": mt.get_string(1), "x": float(mt.get_string(2)), "z": float(mt.get_string(3)), "style": mt.get_string(4) if mt.get_string(4) != "" else "any" })
+	check("the street's doors read (%d)" % doors.size(), doors.size() >= 20)
 	# between the North Gate and the docks (tiles ±3 close the avenue: the gate's canopy and the quay)
 	for st in Infra.PLOTS:
 		for l in Infra.PLOTS[st]:
 			check("%s is on a walkable block (%d)" % [l[0], int(l[1])], absi(int(l[1])) <= 2)
+			# and no other building's door (street_slice.gd DOORS: the fire station, the school…) stands in its lot (read
+			# from the source: the street script needs the game's autoloads to compile)
+			for d in doors:
+				if String(d.style) in ["any", st]:
+					var lz0 := int(l[1]) * 260.0 + float(l[3])
+					var lz1 := int(l[1]) * 260.0 + float(l[4])
+					check("%s's lot clear of the %s door" % [l[0], d.id], not (float(d.x) == float(l[2]) and float(d.z) > lz0 - 4.0 and float(d.z) < lz1 + 4.0))
 	var placed := {}
 	for st in Infra.PLOTS:
 		for l in Infra.PLOTS[st]:

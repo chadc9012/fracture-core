@@ -871,7 +871,7 @@ func _hesco_w() -> float:
 	var box := AABB()
 	var first := true
 	for mi in n.find_children("*", "MeshInstance3D", true, false):
-		var b: AABB = (mi as MeshInstance3D).transform * (mi as MeshInstance3D).get_aabb()
+		var b: AABB = load("res://scripts/city/infrastructure.gd").to_model(mi as Node3D, n) * (mi as MeshInstance3D).get_aabb()
 		box = b if first else box.merge(b)
 		first = false
 	n.free()

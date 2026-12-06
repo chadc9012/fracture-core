@@ -35,17 +35,17 @@ const LOTS := [
 ## them like the lots above; the building is its Meshy model (models/property/<id>.glb) with its name over the walk.
 const PLOTS := {
 	"nexus": [
-		["wash-sudline", 1, -1.0, 66.0, 124.0],
-		["auto-torque", 1, 1.0, 66.0, 124.0],
+		["agency-blackline", -1, -1.0, -124.0, -66.0],
+		["garage-midtown", -2, -1.0, 66.0, 124.0],
 		["cargo-pier9", 2, 1.0, 66.0, 124.0],
-		["agency-blackline", -1, 1.0, -124.0, -66.0],
-		["garage-midtown", -1, -1.0, -124.0, -66.0],
 		["garage-harbor", 2, -1.0, -124.0, -66.0],
+		["wash-sudline", -2, 1.0, -124.0, -96.0],
+		["auto-torque", -2, 1.0, -94.0, -66.0],
 	],
 	"neon": [
-		["club-afterglow", 1, 1.0, 66.0, 124.0],
-		["arcade-pixelhaus", 1, -1.0, 66.0, 124.0],
-		["garage-skyline", -1, 1.0, -124.0, -66.0],
+		["club-afterglow", 2, 1.0, 66.0, 124.0],
+		["arcade-pixelhaus", 2, -1.0, -124.0, -66.0],
+		["garage-skyline", -1, -1.0, -124.0, -66.0],
 	],
 }
 ## each building's height (the model is scaled to it, then held inside its lot)
@@ -286,6 +286,16 @@ func _lot_frame(side: float, z0: float, z1: float, ground: Color, wall_h := 6.0)
 
 ## a property's lot: paved, walled at the sides, its building (the Meshy model scaled to its height and kept inside the
 ## lot, its front to the avenue), its name on a sign by the walk, and FOR SALE or OWNED under it
+## a mesh's transform within its model (the whole parent chain: Meshy imports scale a "MeshyFit" node over the mesh),
+## worked out without the tree, so a model's size is right before it is added
+static func to_model(mi: Node3D, model: Node) -> Transform3D:
+	var xf := mi.transform
+	var p := mi.get_parent()
+	while p and p != model and p is Node3D:
+		xf = (p as Node3D).transform * xf
+		p = p.get_parent()
+	return xf
+
 func _plot(id: String, side: float, z0: float, z1: float) -> void:
 	_lot_frame(side, z0, z1, Color(0.36, 0.36, 0.38), 3.0)
 	var lz := (z0 + z1) * 0.5
@@ -297,7 +307,7 @@ func _plot(id: String, side: float, z0: float, z1: float) -> void:
 		var hb := AABB()
 		var first := true
 		for mi in n.find_children("*", "MeshInstance3D", true, false):
-			var bb: AABB = (mi as MeshInstance3D).transform * (mi as MeshInstance3D).get_aabb()
+			var bb: AABB = load("res://scripts/city/infrastructure.gd").to_model(mi as Node3D, n) * (mi as MeshInstance3D).get_aabb()
 			hb = bb if first else hb.merge(bb)
 			first = false
 		# its height, but never wider than the lot (z1 - z0 - 4) or deeper than it (LOT_D - 4)
