@@ -463,6 +463,7 @@ void fragment() {
 	world.add_child(top)
 	top.look_at(Vector3(0, 1.6, 0))
 	rig = Rig.new()
+	rig.hair_shells = 4 if Phone.tier() != "low" else 2
 	world.add_child(rig)
 	cam = Camera3D.new()
 	cam.fov = 30

@@ -120,6 +120,14 @@ void fragment() {
 	if (skin_lum > 0.0 && skin.r + skin.g + skin.b > 0.0) {
 		col = mix(c, skin * clamp(l / skin_lum, 0.0, 2.2), k);
 	}
+	// the head's cut edge under the jaw and behind the ears (Dec 5): a sliver of the scan's dark collar survives the trim
+	// there and drew a black line round the neck; at the very bottom of the head, dark texels take the head's skin
+	{
+		float rim = 1.0 - smoothstep(-0.006, 0.01, p.y);
+		float dark = 1.0 - smoothstep(0.3, 0.6, l / max(skin_lum, 0.02));
+		vec3 tone = (skin.r + skin.g + skin.b > 0.0) ? skin * 0.9 : bald * 0.85;
+		col = mix(col, tone, rim * dark);
+	}
 """
 	if hair_mode > 0:
 		s += """	{

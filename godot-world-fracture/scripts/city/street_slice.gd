@@ -1198,6 +1198,15 @@ func _environment() -> void:
 		env.volumetric_fog_albedo = Color(0.85, 0.9, 1.0)
 		env.adjustment_contrast = 1.08
 		env.adjustment_saturation = 1.2
+		# GTA V's Los Santos (owner, Dec 5: "nexus like GTA V California", "think GTA 5 and 6"): a warm afternoon sun and a
+		# pale sky going to a light brown-gold smog haze at the horizon that softens the towers behind
+		sun.light_color = Color(1.0, 0.9, 0.74)
+		sun.rotation_degrees = Vector3(-40.0, 205.0, 0.0)
+		(sky.sky_material as ShaderMaterial).set_shader_parameter("horizon", Color(0.86, 0.82, 0.74))
+		(sky.sky_material as ShaderMaterial).set_shader_parameter("zenith", Color(0.22, 0.45, 0.78))
+		env.fog_light_color = Color(0.86, 0.8, 0.68)
+		env.fog_density = 0.0013
+		env.fog_aerial_perspective = 0.85
 		_day_probe()
 	if style == "coast" and not night:
 		# Ocean Drive by day (owner, Dec 5, his South Beach picture): a clear blue sky with soft cumulus, warm late-
@@ -1752,6 +1761,10 @@ func _buildings() -> void:
 	# brick walk-ups with shops, limestone and art-deco mid-rises, a glass retail block, a dark-glass HQ, a residential
 	# tower, a hotel and a glass office tower. Neon City keeps its neon in the signs and the night, not in the buildings.
 	var kinds: Array = [["../buildings/city-brick-corner.glb", 21.0], ["../buildings/city-limestone-mid.glb", 28.0], ["../buildings/city-glass-shops.glb", 18.0], ["../buildings/city-artdeco.glb", 40.0], ["../buildings/city-brick-corner.glb", 23.0], ["../buildings/city-hq-glass.glb", 34.0], ["../buildings/city-limestone-mid.glb", 30.0], ["../buildings/city-res-tower.glb", 52.0], ["../buildings/city-glass-shops.glb", 20.0], ["../buildings/city-glass-tower.glb", 70.0]]
+	if style == "nexus":
+		# Los Santos, not Manhattan (owner, Dec 5: "nexus like GTA V California", "think GTA 5 and 6"): no brick walk-ups
+		# with fire escapes — limestone and stucco mid-rises, glass retail and the downtown towers
+		kinds = [["../buildings/city-limestone-mid.glb", 22.0], ["../buildings/city-glass-shops.glb", 18.0], ["../buildings/city-artdeco.glb", 32.0], ["../buildings/city-hq-glass.glb", 34.0], ["../buildings/city-limestone-mid.glb", 28.0], ["../buildings/city-res-tower.glb", 52.0], ["../buildings/city-glass-shops.glb", 20.0], ["../buildings/city-glass-tower.glb", 70.0]]
 	if style == "coast":
 		# Ocean Drive (owner, Dec 5: his South Beach picture): low art-deco fronts, washed in pastels (CoastFront.pastel)
 		kinds = [["../buildings/city-artdeco.glb", 20.0], ["../buildings/city-limestone-mid.glb", 17.0], ["../buildings/city-artdeco.glb", 24.0], ["../buildings/city-glass-shops.glb", 14.0], ["../buildings/city-limestone-mid.glb", 19.0]]

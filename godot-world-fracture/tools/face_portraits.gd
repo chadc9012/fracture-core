@@ -38,6 +38,7 @@ func _ready() -> void:
 	rim.rotation = Vector3(deg_to_rad(-15), deg_to_rad(150), 0)
 	world.add_child(rim)
 	var rig := Rig.new()
+	rig.hair_shells = 4
 	world.add_child(rig)
 	var cam := Camera3D.new()
 	cam.fov = 24

@@ -400,10 +400,10 @@ func _roofs() -> void:
 	var ledge_skin := String(Look.scene(String(arena.def.look)).get("ledge", ""))
 	var shed := Look.facade(look, 0.1, 0.5)
 	shed.set_shader_parameter("floor_h", 3.6)
-	var ribbed := Look.ribbed(Color(0.5, 0.36, 0.14))
+	var ribbed: Material = Look.ribbed(Color(0.5, 0.36, 0.14))
 	var canyon_walls := bool(Look.scene(String(arena.def.look)).get("canyon", false))
 	if canyon_walls:
-		ribbed = Look.ribbed(Color(0.62, 0.58, 0.52))   # sun-bleached cladding
+		ribbed = _cover_mat("corrugated_iron", Color(0.66, 0.64, 0.6), 2.5, Color(0.55, 0.53, 0.5), 0.6, 0.5)   # galvanised cladding, a real scan
 	for b in arena.boxes():
 		# the parapets and ledges from the data, drawn as concrete
 		# (on the canyon the outpost's sheds are walls only, no block under them, so their full height is drawn here)
@@ -458,6 +458,10 @@ func _cover() -> void:
 		"barrier": _cover_mat("dirty_concrete", Color(1.0, 0.45, 0.35), 2.0, Color(0.85, 0.3, 0.2), 0.7), "pillar": _cover_mat("concrete_wall_008", Color(0.9, 0.9, 0.95), 3.0, Color(0.5, 0.5, 0.55), 0.7),
 		"monolith": _mat(Color(0.1, 0.08, 0.13), 0.35, 0.3), "planter": _cover_mat("dirty_concrete", Color(0.8, 0.8, 0.85), 2.0, Color(0.36, 0.36, 0.4), 0.8),
 		"dropship": _cover_mat("metal_plate_02", Color(0.6, 0.65, 0.72), 2.5, Color(0.3, 0.33, 0.38), 0.4, 0.7), "wall": _cover_mat("cracked_concrete_wall", Color(0.95, 0.95, 0.95), 3.0, Color(0.5, 0.5, 0.5), 0.85) }
+	if _canyon():
+		# a realistic desert outpost: a container in faded desert paint, the rock stacks in sandstone
+		mats.container = Look.ribbed(Color(0.48, 0.42, 0.32))
+		mats.pillar = CanyonDress.sandstone(0.0)
 	for c in arena.def.cover:
 		var top: float = arena.surface_at(float(c.x), float(c.z))
 		if top == -INF:
@@ -468,6 +472,12 @@ func _cover() -> void:
 		if Arena.breakable(String(c.kind)):
 			_breakable_cover(c, top, m)
 			continue
+		if _canyon():
+			var holder2 := Node3D.new()
+			world.add_child(holder2)
+			if CanyonDress.draw_cover(holder2, String(c.kind), Vector3(float(c.w), float(c.h), float(c.d)), Vector3(float(c.x), top + float(c.h) / 2.0, float(c.z))):
+				continue
+			holder2.queue_free()
 		if c.kind == "tank":
 			var mi := MeshInstance3D.new()
 			var cm := CylinderMesh.new()
@@ -484,7 +494,7 @@ func _cover() -> void:
 			if c.kind == "sign":
 				var face := _box(Vector3(float(c.w) - 0.4, float(c.h) - 0.4, 0.05), Vector3(float(c.x), top + float(c.h) / 2.0, float(c.z) + float(c.d) / 2.0 + 0.03), _mat(look.trim[1], 0.4, 0.0, 3.0))
 				signs.append(face)
-			else:
+			elif not _canyon():
 				signs.append_array(Look.dress(world, String(c.kind), Vector3(float(c.x), top + float(c.h) / 2.0, float(c.z)), Vector3(float(c.w), float(c.h), float(c.d)), look))
 
 ## destructible cover (asset catalog §5): a crate, barrier, vent, HVAC unit, console or sign is a Gunplay target with the
@@ -497,9 +507,14 @@ func _breakable_cover(c: Dictionary, top: float, m: Material) -> void:
 	world.add_child(holder)
 	var size := Vector3(float(c.w), float(c.h), float(c.d))
 	var pos := Vector3(float(c.x), top + float(c.h) / 2.0, float(c.z))
-	var mi := _box(size, pos, m)
-	mi.reparent(holder)
-	if c.kind == "sign":
+	if _canyon() and CanyonDress.draw_cover(holder, String(c.kind), size, pos):
+		pass   # a real model (CanyonDress.COVER_MODELS); it breaks with the holder
+	else:
+		var mi := _box(size, pos, m)
+		mi.reparent(holder)
+	if _canyon() and CanyonDress.COVER_MODELS.has(String(c.kind)):
+		pass
+	elif c.kind == "sign":
 		var face := _box(Vector3(float(c.w) - 0.4, float(c.h) - 0.4, 0.05), pos + Vector3(0, 0, float(c.d) / 2.0 + 0.03), _mat(look.trim[1], 0.4, 0.0, 3.0))
 		face.reparent(holder)
 		signs.append(face)
@@ -510,7 +525,7 @@ func _breakable_cover(c: Dictionary, top: float, m: Material) -> void:
 	elif c.kind == "barrier":
 		var stripe := _box(Vector3(size.x + 0.02, 0.18, size.z + 0.02), pos + Vector3(0, size.y * 0.2, 0), _mat(Color(0.95, 0.95, 0.9), 0.6))
 		stripe.reparent(holder)
-	if c.kind != "sign":
+	if c.kind != "sign" and not _canyon():
 		signs.append_array(Look.dress(holder, String(c.kind), pos, size, look))
 	var t := Gunplay.Target.new(arena.cover_box(c), float(Arena.BREAKABLE[String(c.kind)]), holder)
 	t.set_meta("prop", String(c.kind))
@@ -534,6 +549,8 @@ func _sync_obstacles() -> void:
 
 ## the arena's sign over the north roof, the sign lights
 func _signs() -> void:
+	if _canyon():
+		return   # no floating name board over a realistic outpost
 	var r: Dictionary = arena.def.roofs[0]
 	for cand in arena.def.roofs:
 		if float(cand.z1) > float(r.z1) or (float(cand.z1) == float(r.z1) and absf(float(cand.x0) + float(cand.x1)) < absf(float(r.x0) + float(r.x1))):
@@ -572,6 +589,9 @@ func _signs() -> void:
 		sign_lights.append(l)
 
 ## the moving cover: data pillars (Fracture Floor) / glass walls (Killbox Prime) that stand in one phase of the event
+func _canyon() -> bool:
+	return bool(Look.scene(String(arena.def.look)).get("canyon", false))
+
 func _streets() -> bool:
 	return bool(Look.scene(String(arena.def.look)).get("streets", false))
 
