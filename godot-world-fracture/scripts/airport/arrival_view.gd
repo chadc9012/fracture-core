@@ -6,6 +6,7 @@ extends Control
 
 signal closed
 signal flew(code: String)
+signal transit(map_id: String)   ## the Thalassia sub-dock's dive to another land (world/thalassia_habitat.gd)
 ## the Sky Sovereign came down (sky_sovereign.gd): main.gd hides this view and opens his fight
 signal unique_called(mission: String)
 
@@ -124,6 +125,10 @@ func _ready() -> void:
 		overlook.arrive_on_cap()
 	operator.attach_camera(region.camera())
 	region.camera().current = true
+	if map_id == "thalassia":
+		habitat = preload("res://scripts/world/thalassia_habitat.gd").new()
+		habitat.setup(region, operator, controls)
+		habitat.transit.connect(func(m: String): transit.emit(m))
 	preload("res://scripts/nav/gps.gd").attach(self, region, operator)   # the GPS (owner, Nov 18)
 	preload("res://scripts/nav/nav_markers.gd").attach(self, region, controls)   # Destiny's nav markers (owner, Dec 1)
 	safe_marks = preload("res://scripts/world/safe_zone_markers.gd").new()
@@ -360,6 +365,7 @@ func _step_mouth() -> bool:
 ## the next one (true: this frame went to the ride)
 const ThalRetro := preload("res://scripts/thalassia_retro.gd")
 const TUBE_RIDE_S := 6.0
+var habitat: Node
 var tube_ride: Dictionary = {}
 var _tube_prompt := ""
 func _step_tube(dt: float) -> bool:

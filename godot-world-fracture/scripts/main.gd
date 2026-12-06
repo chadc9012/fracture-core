@@ -245,6 +245,9 @@ func _fast_travel(map_id: String, poi_id: String, patrol := false, strike := "")
 		planet_view.set_here_map(map_id)
 		planet_view.visible = true
 		_planet_live(true))
+	v.transit.connect(func(m: String):   # the Thalassia sub-dock's dive: close this land, open the next
+		v.closed.emit()
+		_fast_travel.call_deferred(m, ""))
 	_travel = v
 	planet_view.visible = false
 	_planet_live(false)
