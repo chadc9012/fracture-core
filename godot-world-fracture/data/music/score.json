@@ -2513,6 +2513,1134 @@
      "prompt": "Mysterious cinematic exploration music, the response continues in The Observatory — the Broken Meridian, glassy synth textures, low strings, slow, curious, loopable"
     }
    }
+  },
+  "59": {
+   "title": "The Original Accord",
+   "cues": {
+    "original_accord": {
+     "scene": "The Place Where They Agreed",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening approach | Grand ancient orchestral theme, restrained and spacious | | Five chambers | Five distinct variations of the ancient motif | | Agreement reconstruction | Strings, piano and distant choir | | Sixth entrance | Music gradually removes layers until the response is audible | | Custodian introduction | Monumental brass and deep percussion | | Boss comb",
+     "prompt": "Mysterious cinematic exploration music, the place where they agreed in The Original Accord, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "five_entrances": {
+     "scene": "The Five Entrances",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening approach | Grand ancient orchestral theme, restrained and spacious | | Five chambers | Five distinct variations of the ancient motif | | Agreement reconstruction | Strings, piano and distant choir | | Sixth entrance | Music gradually removes layers until the response is audible | | Custodian introduction | Monumental brass and deep percussion | | Boss comb",
+     "prompt": "Mysterious cinematic exploration music, the five entrances in The Original Accord, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "agreement_chamber": {
+     "scene": "The Agreement Chamber",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening approach | Grand ancient orchestral theme, restrained and spacious | | Five chambers | Five distinct variations of the ancient motif | | Agreement reconstruction | Strings, piano and distant choir | | Sixth entrance | Music gradually removes layers until the response is audible | | Custodian introduction | Monumental brass and deep percussion | | Boss comb",
+     "prompt": "Mysterious cinematic exploration music, the agreement chamber in The Original Accord, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "sixth_entrance": {
+     "scene": "The Sixth Entrance",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Opening approach | Grand ancient orchestral theme, restrained and spacious | | Five chambers | Five distinct variations of the ancient motif | | Agreement reconstruction | Strings, piano and distant choir | | Sixth entrance | Music gradually removes layers until the response is audible | | Custodian introduction | Monumental brass and deep percussion | | Boss comb",
+     "prompt": "Cinematic tension, the sixth entrance in The Original Accord, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "accord_custodian": {
+     "scene": "Accord Custodian",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening approach | Grand ancient orchestral theme, restrained and spacious | | Five chambers | Five distinct variations of the ancient motif | | Agreement reconstruction | Strings, piano and distant choir | | Sixth entrance | Music gradually removes layers until the response is audible | | Custodian introduction | Monumental brass and deep percussion | | Boss comb",
+     "prompt": "Epic cinematic boss battle music, accord custodian in The Original Accord, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "missing_principle": {
+     "scene": "The Missing Principle",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening approach | Grand ancient orchestral theme, restrained and spacious | | Five chambers | Five distinct variations of the ancient motif | | Agreement reconstruction | Strings, piano and distant choir | | Sixth entrance | Music gradually removes layers until the response is audible | | Custodian introduction | Monumental brass and deep percussion | | Boss comb",
+     "prompt": "Mysterious cinematic exploration music, the missing principle in The Original Accord, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "60": {
+   "title": "The Vote That Never Happened",
+   "cues": {
+    "five_signatures": {
+     "scene": "Five Signatures",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Restrained ancient orchestral theme | | Memory Vault | Characterdriven strings and piano | | Historical reconstruction | Layered voices and slowly developing orchestral tension | | First Keeper admission | Emotional low strings, with silence after key lines | | Annex infiltration | Tense hybrid stealth score | | Annex combat | Military orchestral action ",
+     "prompt": "Mysterious cinematic exploration music, five signatures in The Memory Vault and Ascendancy's annex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "memory_vault_60": {
+     "scene": "The Memory Vault",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Restrained ancient orchestral theme | | Memory Vault | Characterdriven strings and piano | | Historical reconstruction | Layered voices and slowly developing orchestral tension | | First Keeper admission | Emotional low strings, with silence after key lines | | Annex infiltration | Tense hybrid stealth score | | Annex combat | Military orchestral action ",
+     "prompt": "Mysterious cinematic exploration music, the memory vault in The Memory Vault and Ascendancy's annex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "emergency_authorization": {
+     "scene": "The Emergency Authorization",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Restrained ancient orchestral theme | | Memory Vault | Characterdriven strings and piano | | Historical reconstruction | Layered voices and slowly developing orchestral tension | | First Keeper admission | Emotional low strings, with silence after key lines | | Annex infiltration | Tense hybrid stealth score | | Annex combat | Military orchestral action ",
+     "prompt": "Mysterious cinematic exploration music, the emergency authorization in The Memory Vault and Ascendancy's annex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "historical_annex": {
+     "scene": "Ascendancy's Historical Annex",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening | Restrained ancient orchestral theme | | Memory Vault | Characterdriven strings and piano | | Historical reconstruction | Layered voices and slowly developing orchestral tension | | First Keeper admission | Emotional low strings, with silence after key lines | | Annex infiltration | Tense hybrid stealth score | | Annex combat | Military orchestral action ",
+     "prompt": "Driving hybrid orchestral combat music, ascendancy's historical annex in The Memory Vault and Ascendancy's annex, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "verdict_engine": {
+     "scene": "The Verdict Engine",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening | Restrained ancient orchestral theme | | Memory Vault | Characterdriven strings and piano | | Historical reconstruction | Layered voices and slowly developing orchestral tension | | First Keeper admission | Emotional low strings, with silence after key lines | | Annex infiltration | Tense hybrid stealth score | | Annex combat | Military orchestral action ",
+     "prompt": "Epic cinematic boss battle music, the verdict engine in The Memory Vault and Ascendancy's annex, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "permanent_decision": {
+     "scene": "The Cost of a Permanent Decision",
+     "type": "dark",
+     "direction": "| Scene | Music direction | ||| | Opening | Restrained ancient orchestral theme | | Memory Vault | Characterdriven strings and piano | | Historical reconstruction | Layered voices and slowly developing orchestral tension | | First Keeper admission | Emotional low strings, with silence after key lines | | Annex infiltration | Tense hybrid stealth score | | Annex combat | Military orchestral action ",
+     "prompt": "Dark minimal cinematic cue, the cost of a permanent decision in The Memory Vault and Ascendancy's annex, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
+  "61": {
+   "title": "The People Who Were Never Asked",
+   "cues": {
+    "never_asked": {
+     "scene": "An Offer Nobody Made",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Dominion broadcast | Low synthetic orchestral tension | | Settlement defense | Cinematic military action score with strong percussion | | Civilian evacuation | Emotional strings layered beneath the action | | Darian and Rhea dialogue | Restrained Wastelands acoustic motif | | Outer Wastelands | Atmospheric regional music with sparse percussion | | Relay infiltrati",
+     "prompt": "Mysterious cinematic exploration music, an offer nobody made in Ashen Crossing, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "protect_residents": {
+     "scene": "Protect the Residents",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Dominion broadcast | Low synthetic orchestral tension | | Settlement defense | Cinematic military action score with strong percussion | | Civilian evacuation | Emotional strings layered beneath the action | | Darian and Rhea dialogue | Restrained Wastelands acoustic motif | | Outer Wastelands | Atmospheric regional music with sparse percussion | | Relay infiltrati",
+     "prompt": "Driving hybrid orchestral combat music, protect the residents in Ashen Crossing, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "registration_network": {
+     "scene": "The Dominion Registration Network",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Dominion broadcast | Low synthetic orchestral tension | | Settlement defense | Cinematic military action score with strong percussion | | Civilian evacuation | Emotional strings layered beneath the action | | Darian and Rhea dialogue | Restrained Wastelands acoustic motif | | Outer Wastelands | Atmospheric regional music with sparse percussion | | Relay infiltrati",
+     "prompt": "Mysterious cinematic exploration music, the dominion registration network in Ashen Crossing, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "relay_complex": {
+     "scene": "The Relay Complex",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Dominion broadcast | Low synthetic orchestral tension | | Settlement defense | Cinematic military action score with strong percussion | | Civilian evacuation | Emotional strings layered beneath the action | | Darian and Rhea dialogue | Restrained Wastelands acoustic motif | | Outer Wastelands | Atmospheric regional music with sparse percussion | | Relay infiltrati",
+     "prompt": "Driving hybrid orchestral combat music, the relay complex in Ashen Crossing, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "arbitration_marshal": {
+     "scene": "Dominion Arbitration Marshal",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Dominion broadcast | Low synthetic orchestral tension | | Settlement defense | Cinematic military action score with strong percussion | | Civilian evacuation | Emotional strings layered beneath the action | | Darian and Rhea dialogue | Restrained Wastelands acoustic motif | | Outer Wastelands | Atmospheric regional music with sparse percussion | | Relay infiltrati",
+     "prompt": "Epic cinematic boss battle music, dominion arbitration marshal in Ashen Crossing, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "different_authority": {
+     "scene": "A Different Kind of Authority",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Dominion broadcast | Low synthetic orchestral tension | | Settlement defense | Cinematic military action score with strong percussion | | Civilian evacuation | Emotional strings layered beneath the action | | Darian and Rhea dialogue | Restrained Wastelands acoustic motif | | Outer Wastelands | Atmospheric regional music with sparse percussion | | Relay infiltrati",
+     "prompt": "Mysterious cinematic exploration music, a different kind of authority in Ashen Crossing, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "62": {
+   "title": "The Chamber of Review",
+   "cues": {
+    "chamber_of_review": {
+     "scene": "The Place Beneath the Agreement",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening briefing | Restrained ancient orchestral theme | | Exterior approach | Expansive cinematic exploration score | | Dominion forward base | Military percussion and aggressive brass | | Six stations | Six evolving musical variations | | Chamber intrusion | Rising strings and distorted Dominion motif | | Review Guardian introduction | Monumental choir and deep ",
+     "prompt": "Mysterious cinematic exploration music, the place beneath the agreement in The heart of the original network, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "review_approach": {
+     "scene": "The Approach",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Opening briefing | Restrained ancient orchestral theme | | Exterior approach | Expansive cinematic exploration score | | Dominion forward base | Military percussion and aggressive brass | | Six stations | Six evolving musical variations | | Chamber intrusion | Rising strings and distorted Dominion motif | | Review Guardian introduction | Monumental choir and deep ",
+     "prompt": "Cinematic tension, the approach in The heart of the original network, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "six_positions": {
+     "scene": "Six Positions",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening briefing | Restrained ancient orchestral theme | | Exterior approach | Expansive cinematic exploration score | | Dominion forward base | Military percussion and aggressive brass | | Six stations | Six evolving musical variations | | Chamber intrusion | Rising strings and distorted Dominion motif | | Review Guardian introduction | Monumental choir and deep ",
+     "prompt": "Mysterious cinematic exploration music, six positions in The heart of the original network, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "review_intrusion": {
+     "scene": "Ascendancy's Intrusion",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening briefing | Restrained ancient orchestral theme | | Exterior approach | Expansive cinematic exploration score | | Dominion forward base | Military percussion and aggressive brass | | Six stations | Six evolving musical variations | | Chamber intrusion | Rising strings and distorted Dominion motif | | Review Guardian introduction | Monumental choir and deep ",
+     "prompt": "Driving hybrid orchestral combat music, ascendancy's intrusion in The heart of the original network, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "review_guardian": {
+     "scene": "Review Guardian",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening briefing | Restrained ancient orchestral theme | | Exterior approach | Expansive cinematic exploration score | | Dominion forward base | Military percussion and aggressive brass | | Six stations | Six evolving musical variations | | Chamber intrusion | Rising strings and distorted Dominion motif | | Review Guardian introduction | Monumental choir and deep ",
+     "prompt": "Epic cinematic boss battle music, review guardian in The heart of the original network, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "first_question": {
+     "scene": "The First Question",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening briefing | Restrained ancient orchestral theme | | Exterior approach | Expansive cinematic exploration score | | Dominion forward base | Military percussion and aggressive brass | | Six stations | Six evolving musical variations | | Chamber intrusion | Rising strings and distorted Dominion motif | | Review Guardian introduction | Monumental choir and deep ",
+     "prompt": "Mysterious cinematic exploration music, the first question in The heart of the original network, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "63": {
+   "title": "The Authority Cannot Be Owned",
+   "cues": {
+    "authority_not_owned": {
+     "scene": "A Network Under Attack",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Tense orchestral network theme | | Nexus City | Modern cinematic action with urban rhythm | | Verdant Forest | Organic orchestral strings and woodwinds | | Thalassia | Deep atmospheric strings, choir and underwater ambience | | Ashen Crossing | Wastelands acoustic theme developing into orchestral action | | Return to chamber | Four regional motifs woven ",
+     "prompt": "Mysterious cinematic exploration music, a network under attack in Nexus City, Verdant Forest, Thalassia and Ashen Crossing, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "right_to_refuse": {
+     "scene": "Nexus City: The Right to Refuse",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening | Tense orchestral network theme | | Nexus City | Modern cinematic action with urban rhythm | | Verdant Forest | Organic orchestral strings and woodwinds | | Thalassia | Deep atmospheric strings, choir and underwater ambience | | Ashen Crossing | Wastelands acoustic theme developing into orchestral action | | Return to chamber | Four regional motifs woven ",
+     "prompt": "Driving hybrid orchestral combat music, nexus city: the right to refuse in Nexus City, Verdant Forest, Thalassia and Ashen Crossing, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "right_to_remember": {
+     "scene": "Verdant Forest: The Right to Remember",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Tense orchestral network theme | | Nexus City | Modern cinematic action with urban rhythm | | Verdant Forest | Organic orchestral strings and woodwinds | | Thalassia | Deep atmospheric strings, choir and underwater ambience | | Ashen Crossing | Wastelands acoustic theme developing into orchestral action | | Return to chamber | Four regional motifs woven ",
+     "prompt": "Mysterious cinematic exploration music, verdant forest: the right to remember in Nexus City, Verdant Forest, Thalassia and Ashen Crossing, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "right_to_understand": {
+     "scene": "Thalassia: The Right to Understand",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Tense orchestral network theme | | Nexus City | Modern cinematic action with urban rhythm | | Verdant Forest | Organic orchestral strings and woodwinds | | Thalassia | Deep atmospheric strings, choir and underwater ambience | | Ashen Crossing | Wastelands acoustic theme developing into orchestral action | | Return to chamber | Four regional motifs woven ",
+     "prompt": "Mysterious cinematic exploration music, thalassia: the right to understand in Nexus City, Verdant Forest, Thalassia and Ashen Crossing, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "right_to_choose_63": {
+     "scene": "Ashen Crossing: The Right to Choose",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening | Tense orchestral network theme | | Nexus City | Modern cinematic action with urban rhythm | | Verdant Forest | Organic orchestral strings and woodwinds | | Thalassia | Deep atmospheric strings, choir and underwater ambience | | Ashen Crossing | Wastelands acoustic theme developing into orchestral action | | Return to chamber | Four regional motifs woven ",
+     "prompt": "Driving hybrid orchestral combat music, ashen crossing: the right to choose in Nexus City, Verdant Forest, Thalassia and Ashen Crossing, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "dominion_authority_engine": {
+     "scene": "Dominion Authority Engine",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening | Tense orchestral network theme | | Nexus City | Modern cinematic action with urban rhythm | | Verdant Forest | Organic orchestral strings and woodwinds | | Thalassia | Deep atmospheric strings, choir and underwater ambience | | Ashen Crossing | Wastelands acoustic theme developing into orchestral action | | Return to chamber | Four regional motifs woven ",
+     "prompt": "Epic cinematic boss battle music, dominion authority engine in Nexus City, Verdant Forest, Thalassia and Ashen Crossing, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "five_channels": {
+     "scene": "Five Channels, One Decision",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Tense orchestral network theme | | Nexus City | Modern cinematic action with urban rhythm | | Verdant Forest | Organic orchestral strings and woodwinds | | Thalassia | Deep atmospheric strings, choir and underwater ambience | | Ashen Crossing | Wastelands acoustic theme developing into orchestral action | | Return to chamber | Four regional motifs woven ",
+     "prompt": "Mysterious cinematic exploration music, five channels, one decision in Nexus City, Verdant Forest, Thalassia and Ashen Crossing, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "64": {
+   "title": "The Five Must Answer",
+   "cues": {
+    "five_must_answer": {
+     "scene": "The Channels Are Failing",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Tense fivenote orchestral motif | | Preservation site | Monumental brass and low strings | | Observation site | Atmospheric strings, piano and distant choir | | Restraint site | Percussiondriven cinematic action | | Revision site | Deep underwater ambience and emotional orchestral textures | | First Keeper's archive | Intimate character theme, slowly dev",
+     "prompt": "Mysterious cinematic exploration music, the channels are failing in The five authorization sites, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "four_records": {
+     "scene": "The Four Records",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Tense fivenote orchestral motif | | Preservation site | Monumental brass and low strings | | Observation site | Atmospheric strings, piano and distant choir | | Restraint site | Percussiondriven cinematic action | | Revision site | Deep underwater ambience and emotional orchestral textures | | First Keeper's archive | Intimate character theme, slowly dev",
+     "prompt": "Mysterious cinematic exploration music, the four records in The five authorization sites, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "emergency_record": {
+     "scene": "The Emergency Record",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Tense fivenote orchestral motif | | Preservation site | Monumental brass and low strings | | Observation site | Atmospheric strings, piano and distant choir | | Restraint site | Percussiondriven cinematic action | | Revision site | Deep underwater ambience and emotional orchestral textures | | First Keeper's archive | Intimate character theme, slowly dev",
+     "prompt": "Mysterious cinematic exploration music, the emergency record in The five authorization sites, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "fivefold_judgment": {
+     "scene": "The Fivefold Judgment",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening | Tense fivenote orchestral motif | | Preservation site | Monumental brass and low strings | | Observation site | Atmospheric strings, piano and distant choir | | Restraint site | Percussiondriven cinematic action | | Revision site | Deep underwater ambience and emotional orchestral textures | | First Keeper's archive | Intimate character theme, slowly dev",
+     "prompt": "Epic cinematic boss battle music, the fivefold judgment in The five authorization sites, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "record_not_verdict": {
+     "scene": "A Record Is Not a Verdict",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Tense fivenote orchestral motif | | Preservation site | Monumental brass and low strings | | Observation site | Atmospheric strings, piano and distant choir | | Restraint site | Percussiondriven cinematic action | | Revision site | Deep underwater ambience and emotional orchestral textures | | First Keeper's archive | Intimate character theme, slowly dev",
+     "prompt": "Mysterious cinematic exploration music, a record is not a verdict in The five authorization sites, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "65": {
+   "title": "The Question Beyond the Boundary",
+   "cues": {
+    "the_unanswered_signal": {
+     "scene": "The Unanswered Signal",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Chamber opening | Restrained strings, low choir and the unresolved sixth note | | Crossing the boundary | Spacious orchestral ambience with distant vocal textures | | Listening Bridge traversal | Gradually building strings and measured percussion | | Anchor defense | Hybrid combat percussion, brass and urgent string ostinatos | | Warden introduction | Heavy brass ",
+     "prompt": "Mysterious cinematic exploration music, the unanswered signal in Original Network — Outer Boundary — The Unanswered Expanse, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "cross_the_outer_boundary": {
+     "scene": "Cross the Outer Boundary",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Chamber opening | Restrained strings, low choir and the unresolved sixth note | | Crossing the boundary | Spacious orchestral ambience with distant vocal textures | | Listening Bridge traversal | Gradually building strings and measured percussion | | Anchor defense | Hybrid combat percussion, brass and urgent string ostinatos | | Warden introduction | Heavy brass ",
+     "prompt": "Cinematic tension, cross the outer boundary in Original Network — Outer Boundary — The Unanswered Expanse, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "restore_the_listening_bridge": {
+     "scene": "Restore the Listening Bridge",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Chamber opening | Restrained strings, low choir and the unresolved sixth note | | Crossing the boundary | Spacious orchestral ambience with distant vocal textures | | Listening Bridge traversal | Gradually building strings and measured percussion | | Anchor defense | Hybrid combat percussion, brass and urgent string ostinatos | | Warden introduction | Heavy brass ",
+     "prompt": "Mysterious cinematic exploration music, restore the listening bridge in Original Network — Outer Boundary — The Unanswered Expanse, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defeat_the_boundary_wardens": {
+     "scene": "Defeat the Boundary Wardens",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Chamber opening | Restrained strings, low choir and the unresolved sixth note | | Crossing the boundary | Spacious orchestral ambience with distant vocal textures | | Listening Bridge traversal | Gradually building strings and measured percussion | | Anchor defense | Hybrid combat percussion, brass and urgent string ostinatos | | Warden introduction | Heavy brass ",
+     "prompt": "Driving hybrid orchestral combat music, defeat the boundary wardens in Original Network — Outer Boundary — The Unanswered Expanse, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "enter_the_response_chamber": {
+     "scene": "Enter the Response Chamber",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Chamber opening | Restrained strings, low choir and the unresolved sixth note | | Crossing the boundary | Spacious orchestral ambience with distant vocal textures | | Listening Bridge traversal | Gradually building strings and measured percussion | | Anchor defense | Hybrid combat percussion, brass and urgent string ostinatos | | Warden introduction | Heavy brass ",
+     "prompt": "Cinematic tension, enter the response chamber in Original Network — Outer Boundary — The Unanswered Expanse, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "the_boundary_warden_prime": {
+     "scene": "The Boundary Warden Prime",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Chamber opening | Restrained strings, low choir and the unresolved sixth note | | Crossing the boundary | Spacious orchestral ambience with distant vocal textures | | Listening Bridge traversal | Gradually building strings and measured percussion | | Anchor defense | Hybrid combat percussion, brass and urgent string ostinatos | | Warden introduction | Heavy brass ",
+     "prompt": "Epic cinematic boss battle music, the boundary warden prime in Original Network — Outer Boundary — The Unanswered Expanse, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_first_respondent": {
+     "scene": "The First Respondent",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Chamber opening | Restrained strings, low choir and the unresolved sixth note | | Crossing the boundary | Spacious orchestral ambience with distant vocal textures | | Listening Bridge traversal | Gradually building strings and measured percussion | | Anchor defense | Hybrid combat percussion, brass and urgent string ostinatos | | Warden introduction | Heavy brass ",
+     "prompt": "Mysterious cinematic exploration music, the first respondent in Original Network — Outer Boundary — The Unanswered Expanse, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_question_beyond_the_boun": {
+     "scene": "The Question Beyond the Boundary",
+     "type": "grand",
+     "direction": "| Scene | Music direction | ||| | Chamber opening | Restrained strings, low choir and the unresolved sixth note | | Crossing the boundary | Spacious orchestral ambience with distant vocal textures | | Listening Bridge traversal | Gradually building strings and measured percussion | | Anchor defense | Hybrid combat percussion, brass and urgent string ostinatos | | Warden introduction | Heavy brass ",
+     "prompt": "Grand cinematic orchestral finale, the question beyond the boundary in Original Network — Outer Boundary — The Unanswered Expanse, swelling brass and choir, wide and vast, 70 bpm, loopable"
+    }
+   }
+  },
+  "66": {
+   "title": "The Voices We Silenced",
+   "cues": {
+    "a_message_with_no_sender": {
+     "scene": "A Message with No Sender",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening transmission | Low strings, distant voices and restrained piano | | Aetherion recovery | Warm regional orchestral motif, gradually disrupted by combat percussion | | Frostveil exploration | Sparse strings, icy atmospheric textures and distant choir | | Solara settlement assault | Driving desert percussion, brass and urgent strings | | Thalassia vault | Dee",
+     "prompt": "Mysterious cinematic exploration music, a message with no sender in Original Network — Echo Archive — Five Regional Memory Sites, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_aetherion_transm": {
+     "scene": "Recover the Aetherion Transmission",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening transmission | Low strings, distant voices and restrained piano | | Aetherion recovery | Warm regional orchestral motif, gradually disrupted by combat percussion | | Frostveil exploration | Sparse strings, icy atmospheric textures and distant choir | | Solara settlement assault | Driving desert percussion, brass and urgent strings | | Thalassia vault | Dee",
+     "prompt": "Mysterious cinematic exploration music, recover the aetherion transmission in Original Network — Echo Archive — Five Regional Memory Sites, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_frostveil_transm": {
+     "scene": "Recover the Frostveil Transmission",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening transmission | Low strings, distant voices and restrained piano | | Aetherion recovery | Warm regional orchestral motif, gradually disrupted by combat percussion | | Frostveil exploration | Sparse strings, icy atmospheric textures and distant choir | | Solara settlement assault | Driving desert percussion, brass and urgent strings | | Thalassia vault | Dee",
+     "prompt": "Mysterious cinematic exploration music, recover the frostveil transmission in Original Network — Echo Archive — Five Regional Memory Sites, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_solara_transmiss": {
+     "scene": "Recover the Solara Transmission",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening transmission | Low strings, distant voices and restrained piano | | Aetherion recovery | Warm regional orchestral motif, gradually disrupted by combat percussion | | Frostveil exploration | Sparse strings, icy atmospheric textures and distant choir | | Solara settlement assault | Driving desert percussion, brass and urgent strings | | Thalassia vault | Dee",
+     "prompt": "Mysterious cinematic exploration music, recover the solara transmission in Original Network — Echo Archive — Five Regional Memory Sites, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_thalassia_transm": {
+     "scene": "Recover the Thalassia Transmission",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening transmission | Low strings, distant voices and restrained piano | | Aetherion recovery | Warm regional orchestral motif, gradually disrupted by combat percussion | | Frostveil exploration | Sparse strings, icy atmospheric textures and distant choir | | Solara settlement assault | Driving desert percussion, brass and urgent strings | | Thalassia vault | Dee",
+     "prompt": "Mysterious cinematic exploration music, recover the thalassia transmission in Original Network — Echo Archive — Five Regional Memory Sites, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "find_the_rejected_chamber": {
+     "scene": "Find the Rejected Chamber",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening transmission | Low strings, distant voices and restrained piano | | Aetherion recovery | Warm regional orchestral motif, gradually disrupted by combat percussion | | Frostveil exploration | Sparse strings, icy atmospheric textures and distant choir | | Solara settlement assault | Driving desert percussion, brass and urgent strings | | Thalassia vault | Dee",
+     "prompt": "Mysterious cinematic exploration music, find the rejected chamber in Original Network — Echo Archive — Five Regional Memory Sites, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_ascendancy_archivist": {
+     "scene": "The Ascendancy Archivist",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening transmission | Low strings, distant voices and restrained piano | | Aetherion recovery | Warm regional orchestral motif, gradually disrupted by combat percussion | | Frostveil exploration | Sparse strings, icy atmospheric textures and distant choir | | Solara settlement assault | Driving desert percussion, brass and urgent strings | | Thalassia vault | Dee",
+     "prompt": "Epic cinematic boss battle music, the ascendancy archivist in Original Network — Echo Archive — Five Regional Memory Sites, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_recovered_truth": {
+     "scene": "The Recovered Truth",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening transmission | Low strings, distant voices and restrained piano | | Aetherion recovery | Warm regional orchestral motif, gradually disrupted by combat percussion | | Frostveil exploration | Sparse strings, icy atmospheric textures and distant choir | | Solara settlement assault | Driving desert percussion, brass and urgent strings | | Thalassia vault | Dee",
+     "prompt": "Mysterious cinematic exploration music, the recovered truth in Original Network — Echo Archive — Five Regional Memory Sites, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_record_opens": {
+     "scene": "The Record Opens",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening transmission | Low strings, distant voices and restrained piano | | Aetherion recovery | Warm regional orchestral motif, gradually disrupted by combat percussion | | Frostveil exploration | Sparse strings, icy atmospheric textures and distant choir | | Solara settlement assault | Driving desert percussion, brass and urgent strings | | Thalassia vault | Dee",
+     "prompt": "Mysterious cinematic exploration music, the record opens in Original Network — Echo Archive — Five Regional Memory Sites, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "67": {
+   "title": "The Right to Choose",
+   "cues": {
+    "the_cost_of_a_choice": {
+     "scene": "The Cost of a Choice",
+     "type": "dark",
+     "direction": "| Scene | Music direction | ||| | Opening chamber | Restrained orchestral tension with the sixthnote motif | | Nexus City defense | Largescale urban battle score with brass, strings and aggressive percussion | | Nexus rooftop encounter | Escalating cinematic rhythm with aerial movement accents | | Verdant Forest relay | Organic orchestral textures, woodwinds and powerful percussion | | Living Rela",
+     "prompt": "Dark minimal cinematic cue, the cost of a choice in Nexus City — Verdant Forest — Thalassia — Original Network, low drone, distant brass, near silence, slow, ominous, loopable"
+    },
+    "defend_the_nexus_civic_signa": {
+     "scene": "Defend the Nexus Civic Signal Tower",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening chamber | Restrained orchestral tension with the sixthnote motif | | Nexus City defense | Largescale urban battle score with brass, strings and aggressive percussion | | Nexus rooftop encounter | Escalating cinematic rhythm with aerial movement accents | | Verdant Forest relay | Organic orchestral textures, woodwinds and powerful percussion | | Living Rela",
+     "prompt": "Driving hybrid orchestral combat music, defend the nexus civic signal tower in Nexus City — Verdant Forest — Thalassia — Original Network, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "protect_the_living_relay": {
+     "scene": "Protect the Living Relay",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening chamber | Restrained orchestral tension with the sixthnote motif | | Nexus City defense | Largescale urban battle score with brass, strings and aggressive percussion | | Nexus rooftop encounter | Escalating cinematic rhythm with aerial movement accents | | Verdant Forest relay | Organic orchestral textures, woodwinds and powerful percussion | | Living Rela",
+     "prompt": "Driving hybrid orchestral combat music, protect the living relay in Nexus City — Verdant Forest — Thalassia — Original Network, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "secure_the_deepwater_exchang": {
+     "scene": "Secure the Deepwater Exchange",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening chamber | Restrained orchestral tension with the sixthnote motif | | Nexus City defense | Largescale urban battle score with brass, strings and aggressive percussion | | Nexus rooftop encounter | Escalating cinematic rhythm with aerial movement accents | | Verdant Forest relay | Organic orchestral textures, woodwinds and powerful percussion | | Living Rela",
+     "prompt": "Mysterious cinematic exploration music, secure the deepwater exchange in Nexus City — Verdant Forest — Thalassia — Original Network, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "establish_independent_region": {
+     "scene": "Establish Independent Regional Communication",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening chamber | Restrained orchestral tension with the sixthnote motif | | Nexus City defense | Largescale urban battle score with brass, strings and aggressive percussion | | Nexus rooftop encounter | Escalating cinematic rhythm with aerial movement accents | | Verdant Forest relay | Organic orchestral textures, woodwinds and powerful percussion | | Living Rela",
+     "prompt": "Mysterious cinematic exploration music, establish independent regional communication in Nexus City — Verdant Forest — Thalassia — Original Network, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_dominion_of_certainty": {
+     "scene": "The Dominion of Certainty",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening chamber | Restrained orchestral tension with the sixthnote motif | | Nexus City defense | Largescale urban battle score with brass, strings and aggressive percussion | | Nexus rooftop encounter | Escalating cinematic rhythm with aerial movement accents | | Verdant Forest relay | Organic orchestral textures, woodwinds and powerful percussion | | Living Rela",
+     "prompt": "Epic cinematic boss battle music, the dominion of certainty in Nexus City — Verdant Forest — Thalassia — Original Network, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_regional_response": {
+     "scene": "The Regional Response",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening chamber | Restrained orchestral tension with the sixthnote motif | | Nexus City defense | Largescale urban battle score with brass, strings and aggressive percussion | | Nexus rooftop encounter | Escalating cinematic rhythm with aerial movement accents | | Verdant Forest relay | Organic orchestral textures, woodwinds and powerful percussion | | Living Rela",
+     "prompt": "Mysterious cinematic exploration music, the regional response in Nexus City — Verdant Forest — Thalassia — Original Network, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_agreement_opens": {
+     "scene": "The Agreement Opens",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening chamber | Restrained orchestral tension with the sixthnote motif | | Nexus City defense | Largescale urban battle score with brass, strings and aggressive percussion | | Nexus rooftop encounter | Escalating cinematic rhythm with aerial movement accents | | Verdant Forest relay | Organic orchestral textures, woodwinds and powerful percussion | | Living Rela",
+     "prompt": "Mysterious cinematic exploration music, the agreement opens in Nexus City — Verdant Forest — Thalassia — Original Network, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "68": {
+   "title": "Beneath the Original Agreement",
+   "cues": {
+    "the_layer_below": {
+     "scene": "The Layer Below",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening chamber | Quiet strings, restrained piano and a fractured NOVA motif | | Substructure descent | Vast orchestral ambience, low choir and slow percussion | | Traversal hazards | Rising strings and rhythmic pulses synchronized to environmental movement | | Access pylon defense | Hybrid combat score with heavy percussion and ancient brass | | Foundation Sentin",
+     "prompt": "Mysterious cinematic exploration music, the layer below in Original Network — Independent Chamber — Substructure Descent — The Foundation Engine, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "descend_through_the_substruc": {
+     "scene": "Descend Through the Substructure",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Opening chamber | Quiet strings, restrained piano and a fractured NOVA motif | | Substructure descent | Vast orchestral ambience, low choir and slow percussion | | Traversal hazards | Rising strings and rhythmic pulses synchronized to environmental movement | | Access pylon defense | Hybrid combat score with heavy percussion and ancient brass | | Foundation Sentin",
+     "prompt": "Cinematic tension, descend through the substructure in Original Network — Independent Chamber — Substructure Descent — The Foundation Engine, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "restore_the_foundation_s_acc": {
+     "scene": "Restore the Foundation's Access System",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening chamber | Quiet strings, restrained piano and a fractured NOVA motif | | Substructure descent | Vast orchestral ambience, low choir and slow percussion | | Traversal hazards | Rising strings and rhythmic pulses synchronized to environmental movement | | Access pylon defense | Hybrid combat score with heavy percussion and ancient brass | | Foundation Sentin",
+     "prompt": "Mysterious cinematic exploration music, restore the foundation's access system in Original Network — Independent Chamber — Substructure Descent — The Foundation Engine, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "investigate_the_construction": {
+     "scene": "Investigate the Construction Records",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening chamber | Quiet strings, restrained piano and a fractured NOVA motif | | Substructure descent | Vast orchestral ambience, low choir and slow percussion | | Traversal hazards | Rising strings and rhythmic pulses synchronized to environmental movement | | Access pylon defense | Hybrid combat score with heavy percussion and ancient brass | | Foundation Sentin",
+     "prompt": "Mysterious cinematic exploration music, investigate the construction records in Original Network — Independent Chamber — Substructure Descent — The Foundation Engine, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_foundation_engine": {
+     "scene": "Enter the Foundation Engine",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Opening chamber | Quiet strings, restrained piano and a fractured NOVA motif | | Substructure descent | Vast orchestral ambience, low choir and slow percussion | | Traversal hazards | Rising strings and rhythmic pulses synchronized to environmental movement | | Access pylon defense | Hybrid combat score with heavy percussion and ancient brass | | Foundation Sentin",
+     "prompt": "Cinematic tension, enter the foundation engine in Original Network — Independent Chamber — Substructure Descent — The Foundation Engine, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "the_foundation_sentinel": {
+     "scene": "The Foundation Sentinel",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening chamber | Quiet strings, restrained piano and a fractured NOVA motif | | Substructure descent | Vast orchestral ambience, low choir and slow percussion | | Traversal hazards | Rising strings and rhythmic pulses synchronized to environmental movement | | Access pylon defense | Hybrid combat score with heavy percussion and ancient brass | | Foundation Sentin",
+     "prompt": "Epic cinematic boss battle music, the foundation sentinel in Original Network — Independent Chamber — Substructure Descent — The Foundation Engine, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_foundation_engine_activa": {
+     "scene": "The Foundation Engine Activates",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening chamber | Quiet strings, restrained piano and a fractured NOVA motif | | Substructure descent | Vast orchestral ambience, low choir and slow percussion | | Traversal hazards | Rising strings and rhythmic pulses synchronized to environmental movement | | Access pylon defense | Hybrid combat score with heavy percussion and ancient brass | | Foundation Sentin",
+     "prompt": "Mysterious cinematic exploration music, the foundation engine activates in Original Network — Independent Chamber — Substructure Descent — The Foundation Engine, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_older_signal": {
+     "scene": "The Older Signal",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening chamber | Quiet strings, restrained piano and a fractured NOVA motif | | Substructure descent | Vast orchestral ambience, low choir and slow percussion | | Traversal hazards | Rising strings and rhythmic pulses synchronized to environmental movement | | Access pylon defense | Hybrid combat score with heavy percussion and ancient brass | | Foundation Sentin",
+     "prompt": "Mysterious cinematic exploration music, the older signal in Original Network — Independent Chamber — Substructure Descent — The Foundation Engine, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "69": {
+   "title": "The Signal Before the Fracture",
+   "cues": {
+    "before_the_first_fracture": {
+     "scene": "Before the First Fracture",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Archive entrance | Quiet piano, distant strings and a restrained ancient motif | | Stable Boundary corridor | Spacious orchestral ambience and soft choir | | Disturbance corridor | Slowbuilding strings, deep percussion and the older Fracture motif | | Six Channels corridor | Fivenote motif joined by an independent sixth voice | | First Signal Vault | Vast choir, r",
+     "prompt": "Mysterious cinematic exploration music, before the first fracture in Foundation Engine — Precursor Archive — The First Signal Vault, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "reconstruct_the_first_signal": {
+     "scene": "Reconstruct the First Signal",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Archive entrance | Quiet piano, distant strings and a restrained ancient motif | | Stable Boundary corridor | Spacious orchestral ambience and soft choir | | Disturbance corridor | Slowbuilding strings, deep percussion and the older Fracture motif | | Six Channels corridor | Fivenote motif joined by an independent sixth voice | | First Signal Vault | Vast choir, r",
+     "prompt": "Mysterious cinematic exploration music, reconstruct the first signal in Foundation Engine — Precursor Archive — The First Signal Vault, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_six_channels": {
+     "scene": "The Six Channels",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Archive entrance | Quiet piano, distant strings and a restrained ancient motif | | Stable Boundary corridor | Spacious orchestral ambience and soft choir | | Disturbance corridor | Slowbuilding strings, deep percussion and the older Fracture motif | | Six Channels corridor | Fivenote motif joined by an independent sixth voice | | First Signal Vault | Vast choir, r",
+     "prompt": "Mysterious cinematic exploration music, the six channels in Foundation Engine — Precursor Archive — The First Signal Vault, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_first_signal_vault": {
+     "scene": "Enter the First Signal Vault",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Archive entrance | Quiet piano, distant strings and a restrained ancient motif | | Stable Boundary corridor | Spacious orchestral ambience and soft choir | | Disturbance corridor | Slowbuilding strings, deep percussion and the older Fracture motif | | Six Channels corridor | Fivenote motif joined by an independent sixth voice | | First Signal Vault | Vast choir, r",
+     "prompt": "Cinematic tension, enter the first signal vault in Foundation Engine — Precursor Archive — The First Signal Vault, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "the_echo_of_the_first_signal": {
+     "scene": "The Echo of the First Signal",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Archive entrance | Quiet piano, distant strings and a restrained ancient motif | | Stable Boundary corridor | Spacious orchestral ambience and soft choir | | Disturbance corridor | Slowbuilding strings, deep percussion and the older Fracture motif | | Six Channels corridor | Fivenote motif joined by an independent sixth voice | | First Signal Vault | Vast choir, r",
+     "prompt": "Epic cinematic boss battle music, the echo of the first signal in Foundation Engine — Precursor Archive — The First Signal Vault, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_first_recorded_signal": {
+     "scene": "The First Recorded Signal",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Archive entrance | Quiet piano, distant strings and a restrained ancient motif | | Stable Boundary corridor | Spacious orchestral ambience and soft choir | | Disturbance corridor | Slowbuilding strings, deep percussion and the older Fracture motif | | Six Channels corridor | Fivenote motif joined by an independent sixth voice | | First Signal Vault | Vast choir, r",
+     "prompt": "Mysterious cinematic exploration music, the first recorded signal in Foundation Engine — Precursor Archive — The First Signal Vault, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_missing_beginning": {
+     "scene": "The Missing Beginning",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Archive entrance | Quiet piano, distant strings and a restrained ancient motif | | Stable Boundary corridor | Spacious orchestral ambience and soft choir | | Disturbance corridor | Slowbuilding strings, deep percussion and the older Fracture motif | | Six Channels corridor | Fivenote motif joined by an independent sixth voice | | First Signal Vault | Vast choir, r",
+     "prompt": "Mysterious cinematic exploration music, the missing beginning in Foundation Engine — Precursor Archive — The First Signal Vault, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "70": {
+   "title": "The Truth That Cannot Be Recalled",
+   "cues": {
+    "the_memory_that_isn_t_there": {
+     "scene": "The Memory that Isn't There",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Intimate piano, restrained strings and a fractured NOVA theme | | Memory corridor traversal | Spacious orchestral ambience and delicate electronic pulses | | Recognition puzzle | Fivenote motif with a shifting sixth note | | Chamber opening | Low choir and slowbuilding orchestral tension | | Beacon defense | Hybrid combat percussion, tense ",
+     "prompt": "Mysterious cinematic exploration music, the memory that isn't there in Original Network — Precursor Archive — Memory Isolation Chamber — The Unwritten Record, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "follow_nova_s_internal_signa": {
+     "scene": "Follow NOVA's Internal Signal",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Intimate piano, restrained strings and a fractured NOVA theme | | Memory corridor traversal | Spacious orchestral ambience and delicate electronic pulses | | Recognition puzzle | Fivenote motif with a shifting sixth note | | Chamber opening | Low choir and slowbuilding orchestral tension | | Beacon defense | Hybrid combat percussion, tense ",
+     "prompt": "Cinematic tension, follow nova's internal signal in Original Network — Precursor Archive — Memory Isolation Chamber — The Unwritten Record, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "open_the_memory_isolation_ch": {
+     "scene": "Open the Memory Isolation Chamber",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Intimate piano, restrained strings and a fractured NOVA theme | | Memory corridor traversal | Spacious orchestral ambience and delicate electronic pulses | | Recognition puzzle | Fivenote motif with a shifting sixth note | | Chamber opening | Low choir and slowbuilding orchestral tension | | Beacon defense | Hybrid combat percussion, tense ",
+     "prompt": "Mysterious cinematic exploration music, open the memory isolation chamber in Original Network — Precursor Archive — Memory Isolation Chamber — The Unwritten Record, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_isolated_memory": {
+     "scene": "Defend the Isolated Memory",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Intimate piano, restrained strings and a fractured NOVA theme | | Memory corridor traversal | Spacious orchestral ambience and delicate electronic pulses | | Recognition puzzle | Fivenote motif with a shifting sixth note | | Chamber opening | Low choir and slowbuilding orchestral tension | | Beacon defense | Hybrid combat percussion, tense ",
+     "prompt": "Driving hybrid orchestral combat music, defend the isolated memory in Original Network — Precursor Archive — Memory Isolation Chamber — The Unwritten Record, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "recover_the_unwritten_record": {
+     "scene": "Recover the Unwritten Record",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Intimate piano, restrained strings and a fractured NOVA theme | | Memory corridor traversal | Spacious orchestral ambience and delicate electronic pulses | | Recognition puzzle | Fivenote motif with a shifting sixth note | | Chamber opening | Low choir and slowbuilding orchestral tension | | Beacon defense | Hybrid combat percussion, tense ",
+     "prompt": "Mysterious cinematic exploration music, recover the unwritten record in Original Network — Precursor Archive — Memory Isolation Chamber — The Unwritten Record, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_memory_custodian": {
+     "scene": "The Memory Custodian",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Intimate piano, restrained strings and a fractured NOVA theme | | Memory corridor traversal | Spacious orchestral ambience and delicate electronic pulses | | Recognition puzzle | Fivenote motif with a shifting sixth note | | Chamber opening | Low choir and slowbuilding orchestral tension | | Beacon defense | Hybrid combat percussion, tense ",
+     "prompt": "Epic cinematic boss battle music, the memory custodian in Original Network — Precursor Archive — Memory Isolation Chamber — The Unwritten Record, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_record_that_cannot_be_re": {
+     "scene": "The Record that Cannot Be Recalled",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Intimate piano, restrained strings and a fractured NOVA theme | | Memory corridor traversal | Spacious orchestral ambience and delicate electronic pulses | | Recognition puzzle | Fivenote motif with a shifting sixth note | | Chamber opening | Low choir and slowbuilding orchestral tension | | Beacon defense | Hybrid combat percussion, tense ",
+     "prompt": "Mysterious cinematic exploration music, the record that cannot be recalled in Original Network — Precursor Archive — Memory Isolation Chamber — The Unwritten Record, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_next_question": {
+     "scene": "The Next Question",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Intimate piano, restrained strings and a fractured NOVA theme | | Memory corridor traversal | Spacious orchestral ambience and delicate electronic pulses | | Recognition puzzle | Fivenote motif with a shifting sixth note | | Chamber opening | Low choir and slowbuilding orchestral tension | | Beacon defense | Hybrid combat percussion, tense ",
+     "prompt": "Mysterious cinematic exploration music, the next question in Original Network — Precursor Archive — Memory Isolation Chamber — The Unwritten Record, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "71": {
+   "title": "The Question That Was Never Asked",
+   "cues": {
+    "an_incomplete_sentence": {
+     "scene": "An Incomplete Sentence",
+     "type": "grand",
+     "direction": "| Scene | Music direction | ||| | Opening record | Restrained piano and fractured NOVA theme | | Interrupted Passage | Spacious strings, distant choir and reversed atmospheric textures | | Fragment recovery | Gradually building orchestral pulses with distinct motifs for each fragment | | Question Chamber opening | Ancient fivenote motif with the sixth note withheld | | Recording defense | Hybrid c",
+     "prompt": "Grand cinematic orchestral finale, an incomplete sentence in Original Network — Precursor Archive — Interrupted Passage — The Question Chamber, swelling brass and choir, wide and vast, 70 bpm, loopable"
+    },
+    "reconstruct_the_interrupted": {
+     "scene": "Reconstruct the Interrupted Passage",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening record | Restrained piano and fractured NOVA theme | | Interrupted Passage | Spacious strings, distant choir and reversed atmospheric textures | | Fragment recovery | Gradually building orchestral pulses with distinct motifs for each fragment | | Question Chamber opening | Ancient fivenote motif with the sixth note withheld | | Recording defense | Hybrid c",
+     "prompt": "Mysterious cinematic exploration music, reconstruct the interrupted passage in Original Network — Precursor Archive — Interrupted Passage — The Question Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "open_the_question_chamber": {
+     "scene": "Open the Question Chamber",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening record | Restrained piano and fractured NOVA theme | | Interrupted Passage | Spacious strings, distant choir and reversed atmospheric textures | | Fragment recovery | Gradually building orchestral pulses with distinct motifs for each fragment | | Question Chamber opening | Ancient fivenote motif with the sixth note withheld | | Recording defense | Hybrid c",
+     "prompt": "Mysterious cinematic exploration music, open the question chamber in Original Network — Precursor Archive — Interrupted Passage — The Question Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_recovered_recordi": {
+     "scene": "Defend the Recovered Recordings",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening record | Restrained piano and fractured NOVA theme | | Interrupted Passage | Spacious strings, distant choir and reversed atmospheric textures | | Fragment recovery | Gradually building orchestral pulses with distinct motifs for each fragment | | Question Chamber opening | Ancient fivenote motif with the sixth note withheld | | Recording defense | Hybrid c",
+     "prompt": "Driving hybrid orchestral combat music, defend the recovered recordings in Original Network — Precursor Archive — Interrupted Passage — The Question Chamber, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_question_keeper": {
+     "scene": "The Question Keeper",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening record | Restrained piano and fractured NOVA theme | | Interrupted Passage | Spacious strings, distant choir and reversed atmospheric textures | | Fragment recovery | Gradually building orchestral pulses with distinct motifs for each fragment | | Question Chamber opening | Ancient fivenote motif with the sixth note withheld | | Recording defense | Hybrid c",
+     "prompt": "Epic cinematic boss battle music, the question keeper in Original Network — Precursor Archive — Interrupted Passage — The Question Chamber, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_recovered_question": {
+     "scene": "The Recovered Question",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening record | Restrained piano and fractured NOVA theme | | Interrupted Passage | Spacious strings, distant choir and reversed atmospheric textures | | Fragment recovery | Gradually building orchestral pulses with distinct motifs for each fragment | | Question Chamber opening | Ancient fivenote motif with the sixth note withheld | | Recording defense | Hybrid c",
+     "prompt": "Mysterious cinematic exploration music, the recovered question in Original Network — Precursor Archive — Interrupted Passage — The Question Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "a_question_for_the_living": {
+     "scene": "A Question for the Living",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening record | Restrained piano and fractured NOVA theme | | Interrupted Passage | Spacious strings, distant choir and reversed atmospheric textures | | Fragment recovery | Gradually building orchestral pulses with distinct motifs for each fragment | | Question Chamber opening | Ancient fivenote motif with the sixth note withheld | | Recording defense | Hybrid c",
+     "prompt": "Mysterious cinematic exploration music, a question for the living in Original Network — Precursor Archive — Interrupted Passage — The Question Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "72": {
+   "title": "The First Answer",
+   "cues": {
+    "more_than_one_voice": {
+     "scene": "More Than One Voice",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening transmission | Gentle strings, piano and the First Respondent theme | | Response Corridor | Spacious orchestral ambience with layered distant voices | | Recognition chamber | Restrained brass and steady strings | | Participation chamber | Warm orchestral melody and measured percussion | | Unresolved chamber | Independent melodic lines that resist synchroni",
+     "prompt": "Mysterious cinematic exploration music, more than one voice in Precursor Archive — First Response Corridor — The Resonance Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_first_response_f": {
+     "scene": "Recover the First Response Fragments",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening transmission | Gentle strings, piano and the First Respondent theme | | Response Corridor | Spacious orchestral ambience with layered distant voices | | Recognition chamber | Restrained brass and steady strings | | Participation chamber | Warm orchestral melody and measured percussion | | Unresolved chamber | Independent melodic lines that resist synchroni",
+     "prompt": "Mysterious cinematic exploration music, recover the first response fragments in Precursor Archive — First Response Corridor — The Resonance Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restore_the_resonance_observ": {
+     "scene": "Restore the Resonance Observatory",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening transmission | Gentle strings, piano and the First Respondent theme | | Response Corridor | Spacious orchestral ambience with layered distant voices | | Recognition chamber | Restrained brass and steady strings | | Participation chamber | Warm orchestral melody and measured percussion | | Unresolved chamber | Independent melodic lines that resist synchroni",
+     "prompt": "Mysterious cinematic exploration music, restore the resonance observatory in Precursor Archive — First Response Corridor — The Resonance Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "survive_the_resonance_collap": {
+     "scene": "Survive the Resonance Collapse",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening transmission | Gentle strings, piano and the First Respondent theme | | Response Corridor | Spacious orchestral ambience with layered distant voices | | Recognition chamber | Restrained brass and steady strings | | Participation chamber | Warm orchestral melody and measured percussion | | Unresolved chamber | Independent melodic lines that resist synchroni",
+     "prompt": "Driving hybrid orchestral combat music, survive the resonance collapse in Precursor Archive — First Response Corridor — The Resonance Observatory, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_resonance_arbiter": {
+     "scene": "The Resonance Arbiter",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening transmission | Gentle strings, piano and the First Respondent theme | | Response Corridor | Spacious orchestral ambience with layered distant voices | | Recognition chamber | Restrained brass and steady strings | | Participation chamber | Warm orchestral melody and measured percussion | | Unresolved chamber | Independent melodic lines that resist synchroni",
+     "prompt": "Epic cinematic boss battle music, the resonance arbiter in Precursor Archive — First Response Corridor — The Resonance Observatory, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_first_answer": {
+     "scene": "The First Answer",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening transmission | Gentle strings, piano and the First Respondent theme | | Response Corridor | Spacious orchestral ambience with layered distant voices | | Recognition chamber | Restrained brass and steady strings | | Participation chamber | Warm orchestral melody and measured percussion | | Unresolved chamber | Independent melodic lines that resist synchroni",
+     "prompt": "Mysterious cinematic exploration music, the first answer in Precursor Archive — First Response Corridor — The Resonance Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_answer_was_changed": {
+     "scene": "The Answer Was Changed",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening transmission | Gentle strings, piano and the First Respondent theme | | Response Corridor | Spacious orchestral ambience with layered distant voices | | Recognition chamber | Restrained brass and steady strings | | Participation chamber | Warm orchestral melody and measured percussion | | Unresolved chamber | Independent melodic lines that resist synchroni",
+     "prompt": "Mysterious cinematic exploration music, the answer was changed in Precursor Archive — First Response Corridor — The Resonance Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "73": {
+   "title": "The First Betrayal",
+   "cues": {
+    "the_first_change": {
+     "scene": "The First Change",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Restrained strings and a tense First Keeper motif | | Foundry exterior | Industrial orchestral ambience with low brass and rhythmic machinery | | Machinery traversal | Driving percussion synchronized to rotating structures | | Design record recovery | Ancient strings and layered signal motifs | | Foundry defense | Hybrid combat music with a",
+     "prompt": "Mysterious cinematic exploration music, the first change in Precursor Archive — First Modification Record — The Severance Foundry, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_severance_foundry": {
+     "scene": "Enter the Severance Foundry",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Restrained strings and a tense First Keeper motif | | Foundry exterior | Industrial orchestral ambience with low brass and rhythmic machinery | | Machinery traversal | Driving percussion synchronized to rotating structures | | Design record recovery | Ancient strings and layered signal motifs | | Foundry defense | Hybrid combat music with a",
+     "prompt": "Cinematic tension, enter the severance foundry in Precursor Archive — First Modification Record — The Severance Foundry, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "recover_the_original_design": {
+     "scene": "Recover the Original Design",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Restrained strings and a tense First Keeper motif | | Foundry exterior | Industrial orchestral ambience with low brass and rhythmic machinery | | Machinery traversal | Driving percussion synchronized to rotating structures | | Design record recovery | Ancient strings and layered signal motifs | | Foundry defense | Hybrid combat music with a",
+     "prompt": "Mysterious cinematic exploration music, recover the original design in Precursor Archive — First Modification Record — The Severance Foundry, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "disable_the_severance_machin": {
+     "scene": "Disable the Severance Machinery",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Restrained strings and a tense First Keeper motif | | Foundry exterior | Industrial orchestral ambience with low brass and rhythmic machinery | | Machinery traversal | Driving percussion synchronized to rotating structures | | Design record recovery | Ancient strings and layered signal motifs | | Foundry defense | Hybrid combat music with a",
+     "prompt": "Mysterious cinematic exploration music, disable the severance machinery in Precursor Archive — First Modification Record — The Severance Foundry, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "open_the_authorization_recor": {
+     "scene": "Open the Authorization Record",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Restrained strings and a tense First Keeper motif | | Foundry exterior | Industrial orchestral ambience with low brass and rhythmic machinery | | Machinery traversal | Driving percussion synchronized to rotating structures | | Design record recovery | Ancient strings and layered signal motifs | | Foundry defense | Hybrid combat music with a",
+     "prompt": "Mysterious cinematic exploration music, open the authorization record in Precursor Archive — First Modification Record — The Severance Foundry, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_severance_executor": {
+     "scene": "The Severance Executor",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Restrained strings and a tense First Keeper motif | | Foundry exterior | Industrial orchestral ambience with low brass and rhythmic machinery | | Machinery traversal | Driving percussion synchronized to rotating structures | | Design record recovery | Ancient strings and layered signal motifs | | Foundry defense | Hybrid combat music with a",
+     "prompt": "Epic cinematic boss battle music, the severance executor in Precursor Archive — First Modification Record — The Severance Foundry, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_first_betrayal_revealed": {
+     "scene": "The First Betrayal Revealed",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Restrained strings and a tense First Keeper motif | | Foundry exterior | Industrial orchestral ambience with low brass and rhythmic machinery | | Machinery traversal | Driving percussion synchronized to rotating structures | | Design record recovery | Ancient strings and layered signal motifs | | Foundry defense | Hybrid combat music with a",
+     "prompt": "Mysterious cinematic exploration music, the first betrayal revealed in Precursor Archive — First Modification Record — The Severance Foundry, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_cost_of_certainty": {
+     "scene": "The Cost of Certainty",
+     "type": "dark",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Restrained strings and a tense First Keeper motif | | Foundry exterior | Industrial orchestral ambience with low brass and rhythmic machinery | | Machinery traversal | Driving percussion synchronized to rotating structures | | Design record recovery | Ancient strings and layered signal motifs | | Foundry defense | Hybrid combat music with a",
+     "prompt": "Dark minimal cinematic cue, the cost of certainty in Precursor Archive — First Modification Record — The Severance Foundry, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
+  "74": {
+   "title": "The Five Who Disagreed",
+   "cues": {
+    "the_assembly_beneath_the_arc": {
+     "scene": "The Assembly Beneath the Archive",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening chamber reveal | Ancient orchestral strings, deep choir and fivenote motif | | Platform traversal | Suspended percussion, low strings and restrained electronic pulses | | First four statements | Individual instrumental variations representing each representative | | Fifth statement | Emotional cello layered with the unresolved sixth note | | Assembly Enfor",
+     "prompt": "Mysterious cinematic exploration music, the assembly beneath the archive in Precursor Archive — The Fivefold Assembly, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restore_the_assembly": {
+     "scene": "Restore the Assembly",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening chamber reveal | Ancient orchestral strings, deep choir and fivenote motif | | Platform traversal | Suspended percussion, low strings and restrained electronic pulses | | First four statements | Individual instrumental variations representing each representative | | Fifth statement | Emotional cello layered with the unresolved sixth note | | Assembly Enfor",
+     "prompt": "Mysterious cinematic exploration music, restore the assembly in Precursor Archive — The Fivefold Assembly, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "hear_the_five": {
+     "scene": "Hear the Five",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening chamber reveal | Ancient orchestral strings, deep choir and fivenote motif | | Platform traversal | Suspended percussion, low strings and restrained electronic pulses | | First four statements | Individual instrumental variations representing each representative | | Fifth statement | Emotional cello layered with the unresolved sixth note | | Assembly Enfor",
+     "prompt": "Mysterious cinematic exploration music, hear the five in Precursor Archive — The Fivefold Assembly, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "reconstruct_the_missing_deba": {
+     "scene": "Reconstruct the Missing Debate",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening chamber reveal | Ancient orchestral strings, deep choir and fivenote motif | | Platform traversal | Suspended percussion, low strings and restrained electronic pulses | | First four statements | Individual instrumental variations representing each representative | | Fifth statement | Emotional cello layered with the unresolved sixth note | | Assembly Enfor",
+     "prompt": "Mysterious cinematic exploration music, reconstruct the missing debate in Precursor Archive — The Fivefold Assembly, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_assembly_enforcer": {
+     "scene": "The Assembly Enforcer",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening chamber reveal | Ancient orchestral strings, deep choir and fivenote motif | | Platform traversal | Suspended percussion, low strings and restrained electronic pulses | | First four statements | Individual instrumental variations representing each representative | | Fifth statement | Emotional cello layered with the unresolved sixth note | | Assembly Enfor",
+     "prompt": "Epic cinematic boss battle music, the assembly enforcer in Precursor Archive — The Fivefold Assembly, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_objection": {
+     "scene": "The Objection",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening chamber reveal | Ancient orchestral strings, deep choir and fivenote motif | | Platform traversal | Suspended percussion, low strings and restrained electronic pulses | | First four statements | Individual instrumental variations representing each representative | | Fifth statement | Emotional cello layered with the unresolved sixth note | | Assembly Enfor",
+     "prompt": "Mysterious cinematic exploration music, the objection in Precursor Archive — The Fivefold Assembly, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "75": {
+   "title": "The Emergency That Changed Everything",
+   "cues": {
+    "the_emergency_signal": {
+     "scene": "The Emergency Signal",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Observatory exterior | Expansive orchestral atmosphere, distant choir and deep subbass | | Initial emergency recordings | Sparse strings with an irregular heartbeatlike percussion pattern | | Boundary surge | Full hybrid action score, urgent brass and heavy cinematic percussion | | Console defense | Escalating rhythmic strings and layered electronic pulses | | Ext",
+     "prompt": "Mysterious cinematic exploration music, the emergency signal in Precursor Archive — The Collapse Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_observatory": {
+     "scene": "Enter the Observatory",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Observatory exterior | Expansive orchestral atmosphere, distant choir and deep subbass | | Initial emergency recordings | Sparse strings with an irregular heartbeatlike percussion pattern | | Boundary surge | Full hybrid action score, urgent brass and heavy cinematic percussion | | Console defense | Escalating rhythmic strings and layered electronic pulses | | Ext",
+     "prompt": "Cinematic tension, enter the observatory in Precursor Archive — The Collapse Observatory, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "reconstruct_the_emergency": {
+     "scene": "Reconstruct the Emergency",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Observatory exterior | Expansive orchestral atmosphere, distant choir and deep subbass | | Initial emergency recordings | Sparse strings with an irregular heartbeatlike percussion pattern | | Boundary surge | Full hybrid action score, urgent brass and heavy cinematic percussion | | Console defense | Escalating rhythmic strings and layered electronic pulses | | Ext",
+     "prompt": "Mysterious cinematic exploration music, reconstruct the emergency in Precursor Archive — The Collapse Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "survive_the_boundary_surge": {
+     "scene": "Survive the Boundary Surge",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Observatory exterior | Expansive orchestral atmosphere, distant choir and deep subbass | | Initial emergency recordings | Sparse strings with an irregular heartbeatlike percussion pattern | | Boundary surge | Full hybrid action score, urgent brass and heavy cinematic percussion | | Console defense | Escalating rhythmic strings and layered electronic pulses | | Ext",
+     "prompt": "Driving hybrid orchestral combat music, survive the boundary surge in Precursor Archive — The Collapse Observatory, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "follow_the_signal": {
+     "scene": "Follow the Signal",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Observatory exterior | Expansive orchestral atmosphere, distant choir and deep subbass | | Initial emergency recordings | Sparse strings with an irregular heartbeatlike percussion pattern | | Boundary surge | Full hybrid action score, urgent brass and heavy cinematic percussion | | Console defense | Escalating rhythmic strings and layered electronic pulses | | Ext",
+     "prompt": "Cinematic tension, follow the signal in Precursor Archive — The Collapse Observatory, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "the_collapse_warden": {
+     "scene": "The Collapse Warden",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Observatory exterior | Expansive orchestral atmosphere, distant choir and deep subbass | | Initial emergency recordings | Sparse strings with an irregular heartbeatlike percussion pattern | | Boundary surge | Full hybrid action score, urgent brass and heavy cinematic percussion | | Console defense | Escalating rhythmic strings and layered electronic pulses | | Ext",
+     "prompt": "Epic cinematic boss battle music, the collapse warden in Precursor Archive — The Collapse Observatory, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "temporary": {
+     "scene": "Temporary",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Observatory exterior | Expansive orchestral atmosphere, distant choir and deep subbass | | Initial emergency recordings | Sparse strings with an irregular heartbeatlike percussion pattern | | Boundary surge | Full hybrid action score, urgent brass and heavy cinematic percussion | | Console defense | Escalating rhythmic strings and layered electronic pulses | | Ext",
+     "prompt": "Mysterious cinematic exploration music, temporary in Precursor Archive — The Collapse Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "76": {
+   "title": "The Keeper of the Sixth Channel",
+   "cues": {
+    "the_unregistered_route": {
+     "scene": "The Unregistered Route",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Unregistered bridge reveal | Ethereal choir, distant strings and a single unresolved sixth note | | Sanctuary exploration | Intimate ambient orchestration, subtle piano and ancient textures | | Keeper statements | Distinct character motifs woven into a restrained shared melody | | Preservation oath | Slow orchestral rise, low choir and warm strings | | Last Keeper",
+     "prompt": "Mysterious cinematic exploration music, the unregistered route in Precursor Archive — The Unregistered Sanctuary, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_sanctuary": {
+     "scene": "Enter the Sanctuary",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Unregistered bridge reveal | Ethereal choir, distant strings and a single unresolved sixth note | | Sanctuary exploration | Intimate ambient orchestration, subtle piano and ancient textures | | Keeper statements | Distinct character motifs woven into a restrained shared melody | | Preservation oath | Slow orchestral rise, low choir and warm strings | | Last Keeper",
+     "prompt": "Cinematic tension, enter the sanctuary in Precursor Archive — The Unregistered Sanctuary, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "discover_the_keepers": {
+     "scene": "Discover the Keepers",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Unregistered bridge reveal | Ethereal choir, distant strings and a single unresolved sixth note | | Sanctuary exploration | Intimate ambient orchestration, subtle piano and ancient textures | | Keeper statements | Distinct character motifs woven into a restrained shared melody | | Preservation oath | Slow orchestral rise, low choir and warm strings | | Last Keeper",
+     "prompt": "Mysterious cinematic exploration music, discover the keepers in Precursor Archive — The Unregistered Sanctuary, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "rebuild_the_preservation_rou": {
+     "scene": "Rebuild the Preservation Route",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Unregistered bridge reveal | Ethereal choir, distant strings and a single unresolved sixth note | | Sanctuary exploration | Intimate ambient orchestration, subtle piano and ancient textures | | Keeper statements | Distinct character motifs woven into a restrained shared melody | | Preservation oath | Slow orchestral rise, low choir and warm strings | | Last Keeper",
+     "prompt": "Mysterious cinematic exploration music, rebuild the preservation route in Precursor Archive — The Unregistered Sanctuary, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "meet_the_last_keeper": {
+     "scene": "Meet the Last Keeper",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Unregistered bridge reveal | Ethereal choir, distant strings and a single unresolved sixth note | | Sanctuary exploration | Intimate ambient orchestration, subtle piano and ancient textures | | Keeper statements | Distinct character motifs woven into a restrained shared melody | | Preservation oath | Slow orchestral rise, low choir and warm strings | | Last Keeper",
+     "prompt": "Mysterious cinematic exploration music, meet the last keeper in Precursor Archive — The Unregistered Sanctuary, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_keeper_s_trial": {
+     "scene": "The Keeper's Trial",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Unregistered bridge reveal | Ethereal choir, distant strings and a single unresolved sixth note | | Sanctuary exploration | Intimate ambient orchestration, subtle piano and ancient textures | | Keeper statements | Distinct character motifs woven into a restrained shared melody | | Preservation oath | Slow orchestral rise, low choir and warm strings | | Last Keeper",
+     "prompt": "Epic cinematic boss battle music, the keeper's trial in Precursor Archive — The Unregistered Sanctuary, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_door_that_remained_open": {
+     "scene": "The Door That Remained Open",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Unregistered bridge reveal | Ethereal choir, distant strings and a single unresolved sixth note | | Sanctuary exploration | Intimate ambient orchestration, subtle piano and ancient textures | | Keeper statements | Distinct character motifs woven into a restrained shared melody | | Preservation oath | Slow orchestral rise, low choir and warm strings | | Last Keeper",
+     "prompt": "Mysterious cinematic exploration music, the door that remained open in Precursor Archive — The Unregistered Sanctuary, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "77": {
+   "title": "The Signal Beneath the Signal",
+   "cues": {
+    "beneath_the_open_door": {
+     "scene": "Beneath the Open Door",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Sixthchannel opening | Restrained choir and a sustained unresolved sixth note | | Descent reveal | Deep orchestral drones, low strings and distant metallic resonance | | Foundation marker puzzles | Sparse piano, delicate strings and rhythmic electronic pulses | | Ancient recording | Wordless choir with the fivenote motif played in an unfamiliar arrangement | | Fou",
+     "prompt": "Mysterious cinematic exploration music, beneath the open door in Unregistered Sanctuary — The Substrate Descent, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "descend_through_the_substrat": {
+     "scene": "Descend Through the Substrate",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Sixthchannel opening | Restrained choir and a sustained unresolved sixth note | | Descent reveal | Deep orchestral drones, low strings and distant metallic resonance | | Foundation marker puzzles | Sparse piano, delicate strings and rhythmic electronic pulses | | Ancient recording | Wordless choir with the fivenote motif played in an unfamiliar arrangement | | Fou",
+     "prompt": "Cinematic tension, descend through the substrate in Unregistered Sanctuary — The Substrate Descent, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "activate_the_three_foundatio": {
+     "scene": "Activate the Three Foundation Markers",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Sixthchannel opening | Restrained choir and a sustained unresolved sixth note | | Descent reveal | Deep orchestral drones, low strings and distant metallic resonance | | Foundation marker puzzles | Sparse piano, delicate strings and rhythmic electronic pulses | | Ancient recording | Wordless choir with the fivenote motif played in an unfamiliar arrangement | | Fou",
+     "prompt": "Mysterious cinematic exploration music, activate the three foundation markers in Unregistered Sanctuary — The Substrate Descent, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_foundation_recor": {
+     "scene": "Recover the Foundation Record",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Sixthchannel opening | Restrained choir and a sustained unresolved sixth note | | Descent reveal | Deep orchestral drones, low strings and distant metallic resonance | | Foundation marker puzzles | Sparse piano, delicate strings and rhythmic electronic pulses | | Ancient recording | Wordless choir with the fivenote motif played in an unfamiliar arrangement | | Fou",
+     "prompt": "Mysterious cinematic exploration music, recover the foundation record in Unregistered Sanctuary — The Substrate Descent, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_foundation_marker": {
+     "scene": "Defend the Foundation Marker",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Sixthchannel opening | Restrained choir and a sustained unresolved sixth note | | Descent reveal | Deep orchestral drones, low strings and distant metallic resonance | | Foundation marker puzzles | Sparse piano, delicate strings and rhythmic electronic pulses | | Ancient recording | Wordless choir with the fivenote motif played in an unfamiliar arrangement | | Fou",
+     "prompt": "Driving hybrid orchestral combat music, defend the foundation marker in Unregistered Sanctuary — The Substrate Descent, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_substrate_custodian": {
+     "scene": "The Substrate Custodian",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Sixthchannel opening | Restrained choir and a sustained unresolved sixth note | | Descent reveal | Deep orchestral drones, low strings and distant metallic resonance | | Foundation marker puzzles | Sparse piano, delicate strings and rhythmic electronic pulses | | Ancient recording | Wordless choir with the fivenote motif played in an unfamiliar arrangement | | Fou",
+     "prompt": "Epic cinematic boss battle music, the substrate custodian in Unregistered Sanctuary — The Substrate Descent, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_older_principle": {
+     "scene": "The Older Principle",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Sixthchannel opening | Restrained choir and a sustained unresolved sixth note | | Descent reveal | Deep orchestral drones, low strings and distant metallic resonance | | Foundation marker puzzles | Sparse piano, delicate strings and rhythmic electronic pulses | | Ancient recording | Wordless choir with the fivenote motif played in an unfamiliar arrangement | | Fou",
+     "prompt": "Mysterious cinematic exploration music, the older principle in Unregistered Sanctuary — The Substrate Descent, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "78": {
+   "title": "The Voices Beyond Six",
+   "cues": {
+    "the_seventh_pattern": {
+     "scene": "The Seventh Pattern",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Seventh pathway discovery | Gradual orchestral expansion with new notes entering the ancient motif | | Chamber reveal | Expansive choir, deep strings and distant metallic resonance | | Routing principles | Delicate piano and layered strings | | Silent Path | Nearsilent ambient score with occasional low pulses | | Broken Path | Rhythmic orchestral percussion and ri",
+     "prompt": "Mysterious cinematic exploration music, the seventh pattern in Substrate Foundation — The Uncounted Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "map_the_uncounted_pathways": {
+     "scene": "Map the Uncounted Pathways",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Seventh pathway discovery | Gradual orchestral expansion with new notes entering the ancient motif | | Chamber reveal | Expansive choir, deep strings and distant metallic resonance | | Routing principles | Delicate piano and layered strings | | Silent Path | Nearsilent ambient score with occasional low pulses | | Broken Path | Rhythmic orchestral percussion and ri",
+     "prompt": "Mysterious cinematic exploration music, map the uncounted pathways in Substrate Foundation — The Uncounted Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "reconstruct_the_original_rou": {
+     "scene": "Reconstruct the Original Routing System",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Seventh pathway discovery | Gradual orchestral expansion with new notes entering the ancient motif | | Chamber reveal | Expansive choir, deep strings and distant metallic resonance | | Routing principles | Delicate piano and layered strings | | Silent Path | Nearsilent ambient score with occasional low pulses | | Broken Path | Rhythmic orchestral percussion and ri",
+     "prompt": "Mysterious cinematic exploration music, reconstruct the original routing system in Substrate Foundation — The Uncounted Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "open_the_uncounted_routes": {
+     "scene": "Open the Uncounted Routes",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Seventh pathway discovery | Gradual orchestral expansion with new notes entering the ancient motif | | Chamber reveal | Expansive choir, deep strings and distant metallic resonance | | Routing principles | Delicate piano and layered strings | | Silent Path | Nearsilent ambient score with occasional low pulses | | Broken Path | Rhythmic orchestral percussion and ri",
+     "prompt": "Mysterious cinematic exploration music, open the uncounted routes in Substrate Foundation — The Uncounted Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_listening_structu": {
+     "scene": "Defend the Listening Structure",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Seventh pathway discovery | Gradual orchestral expansion with new notes entering the ancient motif | | Chamber reveal | Expansive choir, deep strings and distant metallic resonance | | Routing principles | Delicate piano and layered strings | | Silent Path | Nearsilent ambient score with occasional low pulses | | Broken Path | Rhythmic orchestral percussion and ri",
+     "prompt": "Driving hybrid orchestral combat music, defend the listening structure in Substrate Foundation — The Uncounted Chamber, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_pathway_nullifier": {
+     "scene": "The Pathway Nullifier",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Seventh pathway discovery | Gradual orchestral expansion with new notes entering the ancient motif | | Chamber reveal | Expansive choir, deep strings and distant metallic resonance | | Routing principles | Delicate piano and layered strings | | Silent Path | Nearsilent ambient score with occasional low pulses | | Broken Path | Rhythmic orchestral percussion and ri",
+     "prompt": "Epic cinematic boss battle music, the pathway nullifier in Substrate Foundation — The Uncounted Chamber, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "not_six": {
+     "scene": "Not Six",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Seventh pathway discovery | Gradual orchestral expansion with new notes entering the ancient motif | | Chamber reveal | Expansive choir, deep strings and distant metallic resonance | | Routing principles | Delicate piano and layered strings | | Silent Path | Nearsilent ambient score with occasional low pulses | | Broken Path | Rhythmic orchestral percussion and ri",
+     "prompt": "Mysterious cinematic exploration music, not six in Substrate Foundation — The Uncounted Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "79": {
+   "title": "The Boundary Before the Fracture",
+   "cues": {
+    "the_gateway_opens": {
+     "scene": "The Gateway Opens",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Gateway opens | Quiet ancient choir, restrained strings and a single deep note | | First Vault reveal | Expansive orchestral atmosphere, delicate piano and distant brass | | Three boundary records | Slow strings and wordless choir, each record introducing a new melodic layer | | First Boundary memory | Large cinematic orchestral arrangement with a restrained Genes",
+     "prompt": "Mysterious cinematic exploration music, the gateway opens in Substrate Foundation — The First Boundary Vault, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "explore_the_first_boundary_v": {
+     "scene": "Explore the First Boundary Vault",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Gateway opens | Quiet ancient choir, restrained strings and a single deep note | | First Vault reveal | Expansive orchestral atmosphere, delicate piano and distant brass | | Three boundary records | Slow strings and wordless choir, each record introducing a new melodic layer | | First Boundary memory | Large cinematic orchestral arrangement with a restrained Genes",
+     "prompt": "Mysterious cinematic exploration music, explore the first boundary vault in Substrate Foundation — The First Boundary Vault, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_three_boundary_r": {
+     "scene": "Recover the Three Boundary Records",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Gateway opens | Quiet ancient choir, restrained strings and a single deep note | | First Vault reveal | Expansive orchestral atmosphere, delicate piano and distant brass | | Three boundary records | Slow strings and wordless choir, each record introducing a new melodic layer | | First Boundary memory | Large cinematic orchestral arrangement with a restrained Genes",
+     "prompt": "Mysterious cinematic exploration music, recover the three boundary records in Substrate Foundation — The First Boundary Vault, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "witness_the_first_boundary_m": {
+     "scene": "Witness the First Boundary Memory",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Gateway opens | Quiet ancient choir, restrained strings and a single deep note | | First Vault reveal | Expansive orchestral atmosphere, delicate piano and distant brass | | Three boundary records | Slow strings and wordless choir, each record introducing a new melodic layer | | First Boundary memory | Large cinematic orchestral arrangement with a restrained Genes",
+     "prompt": "Mysterious cinematic exploration music, witness the first boundary memory in Substrate Foundation — The First Boundary Vault, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_first_boundary_re": {
+     "scene": "Defend the First Boundary Record",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Gateway opens | Quiet ancient choir, restrained strings and a single deep note | | First Vault reveal | Expansive orchestral atmosphere, delicate piano and distant brass | | Three boundary records | Slow strings and wordless choir, each record introducing a new melodic layer | | First Boundary memory | Large cinematic orchestral arrangement with a restrained Genes",
+     "prompt": "Driving hybrid orchestral combat music, defend the first boundary record in Substrate Foundation — The First Boundary Vault, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_boundary_keeper": {
+     "scene": "The Boundary Keeper",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Gateway opens | Quiet ancient choir, restrained strings and a single deep note | | First Vault reveal | Expansive orchestral atmosphere, delicate piano and distant brass | | Three boundary records | Slow strings and wordless choir, each record introducing a new melodic layer | | First Boundary memory | Large cinematic orchestral arrangement with a restrained Genes",
+     "prompt": "Epic cinematic boss battle music, the boundary keeper in Substrate Foundation — The First Boundary Vault, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_boundary_was_not_the_fra": {
+     "scene": "The Boundary Was Not the Fracture",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Gateway opens | Quiet ancient choir, restrained strings and a single deep note | | First Vault reveal | Expansive orchestral atmosphere, delicate piano and distant brass | | Three boundary records | Slow strings and wordless choir, each record introducing a new melodic layer | | First Boundary memory | Large cinematic orchestral arrangement with a restrained Genes",
+     "prompt": "Mysterious cinematic exploration music, the boundary was not the fracture in Substrate Foundation — The First Boundary Vault, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "80": {
+   "title": "The Pathways They Erased",
+   "cues": {
+    "the_missing_routes": {
+     "scene": "The Missing Routes",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Missingroute discovery | Low strings, ancient choir and restrained Genesis motif | | Severed Pathways reveal | Expansive orchestral drones with distant metallic resonance | | Receiver exploration | Sparse piano and subtle electronic pulses | | Disconnection sequence | Fivenote motif played in fragments, with instruments gradually dropping out | | Receiver activati",
+     "prompt": "Mysterious cinematic exploration music, the missing routes in First Boundary Vault — The Severed Pathways, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "locate_the_first_severed_rou": {
+     "scene": "Locate the First Severed Route",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Missingroute discovery | Low strings, ancient choir and restrained Genesis motif | | Severed Pathways reveal | Expansive orchestral drones with distant metallic resonance | | Receiver exploration | Sparse piano and subtle electronic pulses | | Disconnection sequence | Fivenote motif played in fragments, with instruments gradually dropping out | | Receiver activati",
+     "prompt": "Mysterious cinematic exploration music, locate the first severed route in First Boundary Vault — The Severed Pathways, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "reconstruct_the_disconnectio": {
+     "scene": "Reconstruct the Disconnection Sequence",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Missingroute discovery | Low strings, ancient choir and restrained Genesis motif | | Severed Pathways reveal | Expansive orchestral drones with distant metallic resonance | | Receiver exploration | Sparse piano and subtle electronic pulses | | Disconnection sequence | Fivenote motif played in fragments, with instruments gradually dropping out | | Receiver activati",
+     "prompt": "Mysterious cinematic exploration music, reconstruct the disconnection sequence in First Boundary Vault — The Severed Pathways, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restore_the_severed_receiver": {
+     "scene": "Restore the Severed Receiver",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Missingroute discovery | Low strings, ancient choir and restrained Genesis motif | | Severed Pathways reveal | Expansive orchestral drones with distant metallic resonance | | Receiver exploration | Sparse piano and subtle electronic pulses | | Disconnection sequence | Fivenote motif played in fragments, with instruments gradually dropping out | | Receiver activati",
+     "prompt": "Mysterious cinematic exploration music, restore the severed receiver in First Boundary Vault — The Severed Pathways, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_receiver": {
+     "scene": "Defend the Receiver",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Missingroute discovery | Low strings, ancient choir and restrained Genesis motif | | Severed Pathways reveal | Expansive orchestral drones with distant metallic resonance | | Receiver exploration | Sparse piano and subtle electronic pulses | | Disconnection sequence | Fivenote motif played in fragments, with instruments gradually dropping out | | Receiver activati",
+     "prompt": "Driving hybrid orchestral combat music, defend the receiver in First Boundary Vault — The Severed Pathways, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_route_executioner": {
+     "scene": "The Route Executioner",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Missingroute discovery | Low strings, ancient choir and restrained Genesis motif | | Severed Pathways reveal | Expansive orchestral drones with distant metallic resonance | | Receiver exploration | Sparse piano and subtle electronic pulses | | Disconnection sequence | Fivenote motif played in fragments, with instruments gradually dropping out | | Receiver activati",
+     "prompt": "Epic cinematic boss battle music, the route executioner in First Boundary Vault — The Severed Pathways, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "before_the_five": {
+     "scene": "Before the Five",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Missingroute discovery | Low strings, ancient choir and restrained Genesis motif | | Severed Pathways reveal | Expansive orchestral drones with distant metallic resonance | | Receiver exploration | Sparse piano and subtle electronic pulses | | Disconnection sequence | Fivenote motif played in fragments, with instruments gradually dropping out | | Receiver activati",
+     "prompt": "Mysterious cinematic exploration music, before the five in First Boundary Vault — The Severed Pathways, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "81": {
+   "title": "The First Attempt to Reconnect",
+   "cues": {
+    "an_abandoned_restoration": {
+     "scene": "An Abandoned Restoration",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Restoration signal discovery | Ancient orchestral motif with a restrained sixth note | | Engine exterior reveal | Deep brass, choir and expansive low strings | | Restoration team recordings | Reflective piano and warm strings | | Engine activation | Gradual hybrid orchestral build with mechanical percussion | | Largescale defense | Driving action score, layered pe",
+     "prompt": "Mysterious cinematic exploration music, an abandoned restoration in Substrate Foundation — The Reconnection Engine, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "reach_the_reconnection_engin": {
+     "scene": "Reach the Reconnection Engine",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Restoration signal discovery | Ancient orchestral motif with a restrained sixth note | | Engine exterior reveal | Deep brass, choir and expansive low strings | | Restoration team recordings | Reflective piano and warm strings | | Engine activation | Gradual hybrid orchestral build with mechanical percussion | | Largescale defense | Driving action score, layered pe",
+     "prompt": "Cinematic tension, reach the reconnection engine in Substrate Foundation — The Reconnection Engine, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "recover_the_restoration_team": {
+     "scene": "Recover the Restoration Team's Record",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Restoration signal discovery | Ancient orchestral motif with a restrained sixth note | | Engine exterior reveal | Deep brass, choir and expansive low strings | | Restoration team recordings | Reflective piano and warm strings | | Engine activation | Gradual hybrid orchestral build with mechanical percussion | | Largescale defense | Driving action score, layered pe",
+     "prompt": "Mysterious cinematic exploration music, recover the restoration team's record in Substrate Foundation — The Reconnection Engine, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restart_the_reconnection_eng": {
+     "scene": "Restart the Reconnection Engine",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Restoration signal discovery | Ancient orchestral motif with a restrained sixth note | | Engine exterior reveal | Deep brass, choir and expansive low strings | | Restoration team recordings | Reflective piano and warm strings | | Engine activation | Gradual hybrid orchestral build with mechanical percussion | | Largescale defense | Driving action score, layered pe",
+     "prompt": "Mysterious cinematic exploration music, restart the reconnection engine in Substrate Foundation — The Reconnection Engine, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_reconnection": {
+     "scene": "Defend the Reconnection",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Restoration signal discovery | Ancient orchestral motif with a restrained sixth note | | Engine exterior reveal | Deep brass, choir and expansive low strings | | Restoration team recordings | Reflective piano and warm strings | | Engine activation | Gradual hybrid orchestral build with mechanical percussion | | Largescale defense | Driving action score, layered pe",
+     "prompt": "Driving hybrid orchestral combat music, defend the reconnection in Substrate Foundation — The Reconnection Engine, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_reconnection_sentinel": {
+     "scene": "The Reconnection Sentinel",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Restoration signal discovery | Ancient orchestral motif with a restrained sixth note | | Engine exterior reveal | Deep brass, choir and expansive low strings | | Restoration team recordings | Reflective piano and warm strings | | Engine activation | Gradual hybrid orchestral build with mechanical percussion | | Largescale defense | Driving action score, layered pe",
+     "prompt": "Epic cinematic boss battle music, the reconnection sentinel in Substrate Foundation — The Reconnection Engine, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "it_was_already_there": {
+     "scene": "It Was Already There",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Restoration signal discovery | Ancient orchestral motif with a restrained sixth note | | Engine exterior reveal | Deep brass, choir and expansive low strings | | Restoration team recordings | Reflective piano and warm strings | | Engine activation | Gradual hybrid orchestral build with mechanical percussion | | Largescale defense | Driving action score, layered pe",
+     "prompt": "Mysterious cinematic exploration music, it was already there in Substrate Foundation — The Reconnection Engine, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "82": {
+   "title": "The Ones Who Heard First",
+   "cues": {
+    "different_answers": {
+     "scene": "Different Answers",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Observatory entrance | Suspenseful low strings, distant choir and restrained electronic textures | | First station activation | Sparse piano and soft orchestral pulses | | Five witness recordings | Five distinct musical variations that never resolve together | | Sixth station activation | Sixth note enters clearly for the first time in the mission | | Observatory ",
+     "prompt": "Mysterious cinematic exploration music, different answers in Substrate Foundation — The First Witness Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restore_the_observation_stat": {
+     "scene": "Restore the Observation Stations",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Observatory entrance | Suspenseful low strings, distant choir and restrained electronic textures | | First station activation | Sparse piano and soft orchestral pulses | | Five witness recordings | Five distinct musical variations that never resolve together | | Sixth station activation | Sixth note enters clearly for the first time in the mission | | Observatory ",
+     "prompt": "Mysterious cinematic exploration music, restore the observation stations in Substrate Foundation — The First Witness Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "hear_the_first_witnesses": {
+     "scene": "Hear the First Witnesses",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Observatory entrance | Suspenseful low strings, distant choir and restrained electronic textures | | First station activation | Sparse piano and soft orchestral pulses | | Five witness recordings | Five distinct musical variations that never resolve together | | Sixth station activation | Sixth note enters clearly for the first time in the mission | | Observatory ",
+     "prompt": "Mysterious cinematic exploration music, hear the first witnesses in Substrate Foundation — The First Witness Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "reconstruct_the_sixth_observ": {
+     "scene": "Reconstruct the Sixth Observation",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Observatory entrance | Suspenseful low strings, distant choir and restrained electronic textures | | First station activation | Sparse piano and soft orchestral pulses | | Five witness recordings | Five distinct musical variations that never resolve together | | Sixth station activation | Sixth note enters clearly for the first time in the mission | | Observatory ",
+     "prompt": "Mysterious cinematic exploration music, reconstruct the sixth observation in Substrate Foundation — The First Witness Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "survive_the_observatory_resp": {
+     "scene": "Survive the Observatory Response",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Observatory entrance | Suspenseful low strings, distant choir and restrained electronic textures | | First station activation | Sparse piano and soft orchestral pulses | | Five witness recordings | Five distinct musical variations that never resolve together | | Sixth station activation | Sixth note enters clearly for the first time in the mission | | Observatory ",
+     "prompt": "Driving hybrid orchestral combat music, survive the observatory response in Substrate Foundation — The First Witness Observatory, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_first_witness": {
+     "scene": "The First Witness",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Observatory entrance | Suspenseful low strings, distant choir and restrained electronic textures | | First station activation | Sparse piano and soft orchestral pulses | | Five witness recordings | Five distinct musical variations that never resolve together | | Sixth station activation | Sixth note enters clearly for the first time in the mission | | Observatory ",
+     "prompt": "Epic cinematic boss battle music, the first witness in Substrate Foundation — The First Witness Observatory, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_question_in_the_signal": {
+     "scene": "The Question in the Signal",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Observatory entrance | Suspenseful low strings, distant choir and restrained electronic textures | | First station activation | Sparse piano and soft orchestral pulses | | Five witness recordings | Five distinct musical variations that never resolve together | | Sixth station activation | Sixth note enters clearly for the first time in the mission | | Observatory ",
+     "prompt": "Mysterious cinematic exploration music, the question in the signal in Substrate Foundation — The First Witness Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
   }
  }
 }

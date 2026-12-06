@@ -30,11 +30,12 @@ Owner decisions (Dec 6):
 | conv-1-mission-01.txt | the owner's conversation: Mission 01 (Apartment 12-04) screenplay (read Dec 6 from the owner's browser) | Mission 01 in game |
 | conv-2-missions-01-05.txt | the owner's conversation: Missions 01–07, incl. the full Mission 05 script | 05 built |
 | conv-3-missions-08-onward.txt | the owner's conversation: Missions 08–37 full scripts (Chapter 2 The War Beyond the Seal 11–16, Chapter 3 Echoes of the Fallen 17–25, Chapter 4 The Origin of the Signal 26–37) | 11–37 built (ch2.py, ch3.py, ch4.py) |
-| conv-4-missions-35-onward.txt | the owner's conversation (4): Missions 35–37 again (same as conv-3), 38–40 (end of Chapter 4) and Chapter 5 The World That Answers 41–46 | 38–40 in ch4.py, 41–52 in ch5.py, 53–58 in ch6.py; 59–67 next |
+| conv-4-missions-35-onward.txt | the owner's conversation (4): Missions 35–37 again (same as conv-3), 38–40 (end of Chapter 4) and Chapter 5 The World That Answers 41–46 | 38–40 in ch4.py, 41–52 in ch5.py, 53–64 in ch6.py; its own 65–67 (Nyx, Cipher, Goliath) not used — conv-5 is |
+| conv-5-missions-65-onward.txt | the owner's conversation (5): Missions 65–70 (end of Chapter 6) and Chapter 7 The Unwritten Beginning 71–82, the current cast | 65–70 in ch6.py, 71–82 in ch7.py |
 
-Scripts through Mission 67 are in hand (Dec 6, from the owner's ChatGPT conversations). Chapter 2 is 11–16, Chapter 3 is 17–25, Chapter 4 is 26–40, Chapter 5 is 41–52, Chapter 6 is 53 on.
+Built through Mission 82 (Dec 6, from the owner's ChatGPT conversations). Chapter 2 is 11–16, Chapter 3 is 17–25, Chapter 4 is 26–40, Chapter 5 is 41–52, Chapter 6 is 53–70, Chapter 7 is 71 on.
 Note: in the new story Dr. Ilyra Sen is a researcher (Missions 16, 19); the old Missions 11–12 made Ilyra Sen a singing keeper.
-Missions 59–70 are still the older story (now chapters 7–8) until scripts for them come. Chapter files read the conversations' lines by place:
+The older story is now fully replaced (Dec 6: the owner's 65+ come from conversation (5)). Owner Dec 6: Overseer Vey (43–45) and Ilyan (49–53) are two different people of Thalassia until scripts for them come. Chapter files read the conversations' lines by place:
 `python3 godot-world-fracture/tools/campaign/script_parse.py conv-3-missions-08-onward.txt <mission>` prints the numbering.
 Note: the old Chapter 1 people (Commander Elias Voss, Dr. Seraphine Vale, Director Ward, Kael Draven, General Rainer) are gone
 from Missions 02–05 and from the old Missions 11–37 (now replaced); some still speak in the old Missions 38 onward. Their

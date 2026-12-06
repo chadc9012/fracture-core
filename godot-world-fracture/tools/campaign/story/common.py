@@ -30,7 +30,8 @@ _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)
 import script_parse as _sp
 
 CONV3 = _os.path.join(_sp.DOCS, "conv-3-missions-08-onward.txt")
-CONV4 = _os.path.join(_sp.DOCS, "conv-4-missions-35-onward.txt")   # Missions 38 onward
+CONV4 = _os.path.join(_sp.DOCS, "conv-4-missions-35-onward.txt")   # Missions 38–64
+CONV5 = _os.path.join(_sp.DOCS, "conv-5-missions-65-onward.txt")   # Missions 65 onward
 
 
 def R(mid, spec, script=CONV3):
