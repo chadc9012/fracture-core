@@ -172,6 +172,7 @@ var range_spots: Array = []    # the practice dummies: shooting at them is no cr
 var street_events: Node        # world/street_events_view.gd: muggings, robberies, fights, crashes, someone down
 var activities: Node           # world/activities_view.gd: shards, stunt jumps, courier, taxi, freerun
 var turf_war: Node             # world/turf_war_view.gd: the factions' war over the districts
+var weaving: Node              # driving/weaving_view.gd: near misses through traffic, a chain that banks or is clipped away
 ## the other players in this city (online_world.gd), when online play is on
 var online: Node
 ## district streaming (district.gd): the authored slice is tile 0 and stays; the blocks either way along the avenue are
@@ -212,6 +213,7 @@ const WantedView = preload("res://scripts/world/wanted_view.gd")
 const StreetEventsView = preload("res://scripts/world/street_events_view.gd")
 const ActivitiesView = preload("res://scripts/world/activities_view.gd")
 const TurfWarView = preload("res://scripts/world/turf_war_view.gd")
+const WeavingView = preload("res://scripts/driving/weaving_view.gd")
 const Facility := preload("res://scripts/garage/facility.gd")
 const CarDetail := preload("res://scripts/driving/car_detail.gd")
 const Burnt := preload("res://scripts/fx/burnt.gd")
@@ -641,6 +643,10 @@ func _after_enemies() -> void:
 	turf_war = TurfWarView.new()
 	add_child(turf_war)
 	turf_war.setup(self)
+	# traffic weaving (owner, Dec 5 list: "cutting through traffic works only if the player drives it well")
+	weaving = WeavingView.new()
+	add_child(weaving)
+	weaving.setup(self)
 	# skate races on the sidewalks (skate_race.gd): the meet is a door spot, ENTER starts it
 	skate = SkateRace.new()
 	add_child(skate)
@@ -992,6 +998,7 @@ func _process(dt: float) -> void:
 		traffic.walker_boxes = civilians.on_road() if civilians else []
 		traffic.watch_point = operator.position
 		traffic.watch_box = driving_car.box() if driving_car else AABB()
+		traffic.watch_vel = (driving_car.forward() as Vector3) * float(driving_car.speed) if driving_car else Vector3.ZERO
 		traffic.step(minf(dt, 0.05))
 		_traffic_sound()
 	if heavy:
@@ -1008,7 +1015,11 @@ func _process(dt: float) -> void:
 			activities.step(minf(dt, 0.05))
 		if turf_war:
 			turf_war.step(minf(dt, 0.05))
+		if weaving:
+			weaving.step(minf(dt, 0.05))
 		return
+	if weaving and weaving.rules.chain > 0:
+		weaving.step(minf(dt, 0.05))      # out of the car: the chain banks
 	if life:
 		life.step(minf(dt, 0.05))
 	if wanted_view:
@@ -3577,6 +3588,9 @@ func _drive(dt: float) -> void:
 	var speed_was: float = absf(car.speed)
 	var hits_was: int = car.hits
 	car.step(dt, throttle, steer, controls.brake(), controls.nitro())
+	# a lane car clipped: the weave chain is gone and, at speed, the car spins (driving/weaving_view.gd)
+	if car.hits > hits_was and weaving:
+		weaving.clipped(car, speed_was)
 	if car.hits > hits_was and speed_was > CRASH_SPEED and bool(car.node.get_meta("yours", false)):
 		_crash_damage(car, speed_was)
 	# a hit you feel (Dec 4 feel pass): the body knocks on its springs and the camera shakes with the speed lost

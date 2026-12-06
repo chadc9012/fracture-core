@@ -31,6 +31,9 @@ class Car:
 	## held up by the operator (on foot in the lane, or their car across it): seconds waiting, and the horn's rest
 	var blocked := 0.0
 	var honk_cool := 0.0
+	## the player's car coming at it fast (head-on in its lane, or up its tail): it eases toward the kerb and brakes,
+	## for SHY_S seconds, and leans on the horn (owner, Dec 5 list: traffic weaving — the line through it is a read)
+	var shy := 0.0
 
 var cars: Array[Car] = []
 var obstacles: Array[AABB]
@@ -46,6 +49,12 @@ var vis_hi := INF
 ## the operator's position and radius, and the player's car box when driving (the lane stops for them)
 var watch_point := Vector3(0, -100, 0)
 var watch_box := AABB()
+## the player's car's velocity (street_slice.gd sets it while you drive): traffic reads it to get out of your way
+var watch_vel := Vector3.ZERO
+const SHY_S := 1.6
+const SHY_X := 0.9               # m toward the kerb
+const SHY_LOOK := 22.0           # m it watches up and down its lane
+const SHY_CLOSING := 10.0        # m/s closing before it reacts
 var _rng := RandomNumberGenerator.new()
 var _world: Node3D
 ## a driver held up by the operator long enough leans on the horn (street_slice.gd: the horn, then the driver's word)
@@ -205,12 +214,25 @@ func _drive(c: Car, dt: float) -> void:
 			honked.emit(n.position)
 	else:
 		c.blocked = 0.0
+	# the player's car bearing down at speed: ease to the kerb, brake, the horn (a read, not luck: always the kerb side)
+	c.shy = maxf(0.0, c.shy - dt)
+	if watch_box.size.x > 0.1:
+		var to := watch_box.get_center() - n.position
+		var closing := -(watch_vel.z - c.dir * spd) * signf(to.z) if absf(to.z) > 0.1 else 0.0
+		if absf(to.z) < SHY_LOOK and absf(to.x) < 3.2 and closing > SHY_CLOSING:
+			if c.shy <= 0.0 and c.honk_cool <= 0.0 and n.visible:
+				c.honk_cool = 5.0
+				honked.emit(n.position)
+			c.shy = SHY_S
+	if c.shy > 0.0:
+		want *= 0.5
 	var throttle := clampf((want - spd) / 3.0, -1.0, 1.0)
 	var brake := 1.0 if (want < 0.5 and spd > 0.3) else 0.0
 	# hold the lane: the heading error plus the lane offset
 	var heading := 0.0 if c.dir < 0 else PI
 	var err := wrapf(heading - n.rotation.y, -PI, PI)
-	var off := (c.lane_x - n.position.x) * -c.dir
+	var lane := c.lane_x + (signf(c.lane_x) * SHY_X * clampf(c.shy / 0.4, 0.0, 1.0) if c.shy > 0.0 else 0.0)
+	var off := (lane - n.position.x) * -c.dir
 	var steer := clampf(err * 2.0 + off * 0.35, -1.0, 1.0)
 	c.sc.step(dt, throttle, steer, brake)
 	if c.sc.speed < 0.0:
