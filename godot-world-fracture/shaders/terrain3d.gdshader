@@ -105,6 +105,11 @@ void fragment() {
 		vec4 bk = texture(bake_tex, UV);
 		vec2 nxz = bk.rg * 2.0 - 1.0;
 		gn = normalize(vec3(nxz.x, sqrt(max(1.0 - dot(nxz, nxz), 0.03)), nxz.y));
+		// where the beaches reshaped the ground (shore_tex B) the bake's normals are of the old bank: the mesh's take over
+		if (shore_on > 0.5) {
+			float moved = texture(shore_tex, UV).b;
+			gn = normalize(mix(gn, normalize(wnorm), clamp(moved * 1.5, 0.0, 1.0)));
+		}
 		NORMAL = normalize((VIEW_MATRIX * vec4(gn, 0.0)).xyz);
 		silt = bk.b;
 		flowv = bk.a;

@@ -135,7 +135,8 @@ static func shape(r: Node) -> int:
 	var cell := span / (n - 1)
 	var clear: PackedByteArray = r._clearings()
 	var clear_n := int(sqrt(float(clear.size())))
-	var hts: PackedFloat32Array = r._heights
+	var orig: PackedFloat32Array = r._heights
+	var hts := orig.duplicate()         # the heights being worked (the map edge's band is cut into first)
 	var wet := PackedByteArray()        # water a beach may face
 	var dry := PackedByteArray()        # any land
 	var nat := PackedByteArray()        # wild land (a shelf may be raised off it)
@@ -144,10 +145,6 @@ static func shape(r: Node) -> int:
 	dry.resize(n * n)
 	nat.resize(n * n)
 	cv.resize(n * n)
-	var edge := PackedByteArray()       # the map edge's band turned to sea
-	edge.resize(n * n)
-	var edge_t := PackedFloat32Array()  # how far in across that band (0 at the edge … 1 at its inner side)
-	edge_t.resize(n * n)
 	var keep := PackedByteArray()       # roads, buildings, places: their ground is not touched
 	keep.resize(n * n)
 	# the harbours (a seaport, docks, a marina, a pier, a ferry): their water keeps its depth for the boats and the subs
@@ -176,16 +173,18 @@ static func shape(r: Node) -> int:
 				if pt.distance_to(Vector2(lx, lz)) < PORT_M:
 					keep[k] = 1
 					break
-			# past the map's square is open sea (the skirt sinks 18 m under the water): a low wild coast running into the
-			# edge was a straight green wall there. Its outermost band becomes the sea's sandy shelf, a cove-ragged width
+			# past the map's square is open sea (the skirt sinks 18 m under the water): a wild coast running into the edge
+			# was a straight green wall there. One continuous profile cuts it: EDGE_DEEP under the water at the edge, up
+			# through the waterline a cove-ragged edge_m in, then a beach's rise inland — min'd with the ground, so it
+			# only ever lowers, faded out over high ground (a mountain at the edge stays) and further inland
 			var db := float(mini(mini(i, j), mini(n - 1 - i, n - 1 - j))) * cell
 			var along := float(j if mini(i, n - 1 - i) < mini(j, n - 1 - j) else i) * cell
 			var edge_m := EDGE_M * (1.0 + 0.4 * sin(along * 0.011 + 0.7) + 0.25 * sin(along * 0.037 + 2.1))
-			if hts[k] >= water and db < edge_m and land_ok.has(c) and keep[k] == 0 and hts[k] < water + CLIFF_H:
-				wet[k] = 1
-				edge[k] = 1
-				edge_t[k] = db / edge_m
-			elif hts[k] < water:
+			if land_ok.has(c) and keep[k] == 0 and hts[k] > water - EDGE_DEEP and db < edge_m + SHORE_M:
+				var f := water - 0.1 - (1.0 - db / edge_m) * EDGE_DEEP if db < edge_m else water - 0.1 + (db - edge_m) * RISE
+				var wgt := (1.0 - smoothstep(BLUFF_MAX - 6.0, BLUFF_MAX + 6.0, hts[k] - water)) * (1.0 - smoothstep(edge_m + SHORE_M * 0.6, edge_m + SHORE_M, db))
+				hts[k] = lerpf(hts[k], minf(hts[k], f), wgt)
+			if hts[k] < water:
 				wet[k] = 0 if c == river_i else 1      # a river's banks stay banks
 			else:
 				dry[k] = 1
@@ -206,15 +205,6 @@ static func shape(r: Node) -> int:
 	var out := hts.duplicate()
 	for k in n * n:
 		var h := hts[k]
-		if edge[k] == 1:
-			# the edge band: down under the water to the shelf's depth (the coast is now inside it)
-			mask[k] = 1.0
-			var dl0 := to_land[k]
-			# steeper than a beach's shelf, and deep (EDGE_DEEP) at the edge itself: the open sea starts there (Skyways'
-			# boats and subs reach the harbour limits by it)
-			out[k] = minf(h, minf(water - 0.1 - dl0 * FALL * 2.0, water - 0.1 - (1.0 - edge_t[k]) * EDGE_DEEP))
-			changed += 1
-			continue
 		if dry[k] == 1:
 			var d := to_water[k]
 			if not land_ok.has(int(cv[k])):
@@ -268,7 +258,7 @@ static func shape(r: Node) -> int:
 	var moved := PackedByteArray()
 	moved.resize(n * n)
 	for k in n * n:
-		moved[k] = 1 if absf(out[k] - hts[k]) > 0.01 else 0
+		moved[k] = 1 if absf(out[k] - orig[k]) > 0.01 else 0
 	for it in 2:
 		var src := out.duplicate()
 		for j in range(1, n - 1):
@@ -290,10 +280,11 @@ static func shape(r: Node) -> int:
 	r._heights = out
 	r.shore = soft
 	r.shore_n = n
-	var im := Image.create(n, n, false, Image.FORMAT_RG8)
+	# B: how much the ground was reshaped here (the baked erosion normals, made from the old heights, fade out there)
+	var im := Image.create(n, n, false, Image.FORMAT_RGB8)
 	for j in n:
 		for i in n:
-			im.set_pixel(i, j, Color(soft[j * n + i], bluff[j * n + i], 0))
+			im.set_pixel(i, j, Color(soft[j * n + i], bluff[j * n + i], clampf(absf(out[j * n + i] - orig[j * n + i]) * 2.0, 0.0, 1.0)))
 	r.shore_tex = ImageTexture.create_from_image(im)
 	return changed
 
