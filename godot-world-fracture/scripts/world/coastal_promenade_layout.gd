@@ -233,7 +233,7 @@ static func _ribbons(r: Node, curve: Curve3D, total: float, st: Dictionary, path
 	var concrete := Color(0.86, 0.84, 0.8)
 	var boards := Color(0.42, 0.3, 0.2)
 	var asphalt := Color(0.36, 0.37, 0.4)
-	var step := 2.0
+	var step := 1.5
 	var k := 0.0
 	var prev: Dictionary = {}
 	var drew := false
@@ -244,7 +244,7 @@ static func _ribbons(r: Node, curve: Curve3D, total: float, st: Dictionary, path
 		# the sand side: where the ground is lower
 		var lo: bool = r._h(p.x + side.x * 6.0, p.z + side.z * 6.0) < r._h(p.x - side.x * 6.0, p.z - side.z * 6.0)
 		var sea := side if lo else -side
-		var y: float = r._h(p.x, p.z) + 0.06
+		var y: float = r._h(p.x, p.z) + 0.14
 		var cur := { "p": Vector3(p.x, y, p.z), "sea": sea }
 		if not prev.is_empty() and (prev.p as Vector3).distance_to(cur.p) < 4.0 and absf((prev.p as Vector3).y - y) < 1.2:
 			var a: Vector3 = prev.p

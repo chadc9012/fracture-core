@@ -1808,7 +1808,11 @@ func _build_trees() -> void:
 			var pines := Flora.plant(self, trees)
 			# the deserts keep their baobabs and palms but grow no pines in the sand (a lone green pine stood in the
 			# Wastelands sandstorm, Nov 28 "clean up those scenes"); the root flares go only under the trees that stand
-			if map_id in ["wastelands", "horizon-gate", "solara"] and not pines.is_empty():
+			# Neon City and Nexus are South Beach and California (owner, Dec 3–5): no pine forest by the sea — half the
+			# conifers' places grow palms (thinner, the way palms stand), the rest open ground
+			if map_id in ["neon-city", "nexus"] and not pines.is_empty():
+				_palms(pines, 2)
+			if map_id in ["wastelands", "horizon-gate", "solara", "neon-city", "nexus"] and not pines.is_empty():
 				var gone := {}
 				for t in pines:
 					gone[t.origin] = true
@@ -1848,7 +1852,7 @@ func _build_trees() -> void:
 		_multimesh(cm, shards, mat)
 
 ## the tropical isles grow palms, not oaks: the city's palm model, scaled to 7-11 m, one in three of the forest's places
-func _palms(trees: Array[Transform3D]) -> bool:
+func _palms(trees: Array[Transform3D], every := 3) -> bool:
 	const PALM := "res://models/city/palm.glb"
 	if not ResourceLoader.exists(PALM):
 		return false
@@ -1864,7 +1868,7 @@ func _palms(trees: Array[Transform3D]) -> bool:
 	var lift := Vector3(-(bb.position.x + bb.size.x * 0.5), -bb.position.y, -(bb.position.z + bb.size.z * 0.5)) * k
 	var xf: Array[Transform3D] = []
 	for i in trees.size():
-		if i % 3 != 0:
+		if i % every != 0:
 			continue
 		var t := trees[i]
 		var s := t.basis.get_scale().y
