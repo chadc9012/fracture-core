@@ -138,6 +138,26 @@ var _edge_t := 0.0          # a boat at the edge of the region's water: the warn
 var touring := false            # left the starting region: the ring course is gone, the HUD shows where you are
 var gps: Control
 
+# ------------------------------------------------------------------- the flight feel pass (Dec 4, the owner: "driving
+# flying the whole works nothing can be basic")
+## THE AFTERBURNER (jets): BURN held lights it — the profile's boost (40 % more top speed) and a harder shove — off a
+## tank that burns out in BURN_S seconds and refills slowly; airborne only
+const BURN_S := 7.0
+const BURN_REFILL := 0.09        # of a tank a second
+var burn := 1.0
+var burning := false
+var _burn_lock := false
+## THE CAMERA: the view widens with speed (FOV_SPEED at the craft's top, FOV_BURN more on the burner), the chase pulls
+## back as it goes faster, the horizon banks a share (CAM_BANK) of an aircraft's roll, and the frame shakes — hard turns
+## at speed (G), fast and low (buffet), a helicopter's rotor, the burner
+const FOV_SPEED := 12.0
+const FOV_BURN := 6.0
+const CAM_BANK := 0.35
+var _fov_base := -1.0
+var _fov_kick := 0.0
+var _shake := 0.0
+var _cam_roll := 0.0
+
 func _ready() -> void:
 	process_priority = 10   # after the region's weather, which rewrites the fog each frame (_underwater_look)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -270,6 +290,7 @@ func _start() -> void:
 	add_child(controls)
 	if race:
 		controls.toast("AIR RACE · lift off and the field lifts with you — eight rings, first through the last wins")
+	controls.has_burner = String(profile.mode) == "AIR" and float(profile.takeoff) > 0.0
 	controls.set_mode("fly")
 	_hud = Label.new()
 	_hud.position = Vector2(16, 60)
@@ -675,6 +696,22 @@ func _process(dt: float) -> void:
 		"throttle": maxf(0.0, mv.y), "brake": maxf(0.0, -mv.y), "steer": -mv.x,
 		"ascend": controls.ascend(), "descend": controls.descend(), "handbrake": false, "boost": false,
 	}
+	# the afterburner: airborne jets only, off its own tank
+	var burn_was := burning
+	# burnt out, it stays out until a quarter of the tank is back (held BURN must not flicker it on and off at empty)
+	if burn <= 0.02:
+		_burn_lock = true
+	elif burn >= 0.25:
+		_burn_lock = false
+	burning = controls.burner() and state.airborne and not _burn_lock and float(input.throttle) > 0.1
+	if burning:
+		burn = maxf(0.0, burn - dt / BURN_S)
+		input.boost = true
+		input.throttle = 1.0
+		if not burn_was:
+			Sound.sfx("nitro", -2.0)
+	else:
+		burn = minf(1.0, burn + dt * BURN_REFILL)
 	if from_hangar:
 		# the tank: the throttle burns it (a full one lasts Air.TANK_MINUTES wide open); empty, there is no thrust
 		fuel = maxf(0.0, fuel - float(input.throttle) * dt * 100.0 / (Air.TANK_MINUTES * 60.0))
@@ -708,6 +745,9 @@ func _process(dt: float) -> void:
 			if b.grow(1.0).has_point(Vector3(px, b.position.y + 0.5, pz)):
 				env.floor = maxf(float(env.floor), b.end.y)
 	Handling.step(profile, state, input, env, top_speed, dt)
+	if burning:
+		# the burner's shove: well past what the throttle alone gives, up to the boosted top speed
+		state.speed = minf(state.speed + float(profile.accel) * 0.7 * dt, top_speed * float(profile.top) * 1.4)
 	# move along the heading
 	var fwd := Handling.heading(state)   # the yaw, or a hovercraft's sliding course
 	var before := hull.position
@@ -821,13 +861,18 @@ func _process(dt: float) -> void:
 		cam.position = hull.position + look_dev
 		cam.look_at(hull.position + Vector3(0, 0.8, 0), Vector3.UP)
 	else:
+		# faster, further back: the chase stretches with the speed (and the burner) so the craft reads as quick
+		var kk := clampf(absf(state.speed) / maxf(top_speed, 1.0), 0.0, 1.0)
+		var stretch := 1.0 + (0.18 * kk + (0.1 if burning else 0.0) if String(profile.mode) == "AIR" else 0.0)
+		cam_pos = hull.position + (cam_pos - hull.position) * Vector3(stretch, 1.0, stretch)
 		cam.position = cam.position.lerp(cam_pos, minf(1.0, 6.0 * dt))
 		cam.look_at(hull.position + Vector3(0, 1.5, 0) + fwd * 6.0, Vector3.UP)
+		_flight_camera(dt, float(input.steer), alt_now())
 	controls.show_hull(hull_hp, 0.0, 0.0)
 	var alt: float = hull.position.y - (region.water_level() if String(profile.mode) == "WATER" else region.ground(px, pz))
 	_step_gear(dt, alt)
 	var k := clampf(absf(state.speed) / maxf(top_speed, 1.0), 0.0, 1.0)
-	Sound.loop_set("craft", 0.8 + k * 0.7, -12.0 + k * 6.0)
+	Sound.loop_set("craft", 0.8 + k * 0.7 + (0.15 if burning else 0.0), -12.0 + k * 6.0 + (4.0 if burning else 0.0))
 	Sound.loop_set("wind", 1.0 + k * 0.4, -26.0 + k * 14.0)
 	var line3 := "rings %d / %d   %d:%02d" % [next_ring, rings.size(), int(clock / 60.0), int(fmod(clock, 60.0))]
 	if race:
@@ -839,7 +884,8 @@ func _process(dt: float) -> void:
 	if touring:
 		line3 = "%s   HDG %03d %s" % [place_name().to_upper(), int(rad_to_deg(Geo.yaw_to_heading(state.yaw))), Geo.compass(Geo.yaw_to_heading(state.yaw))]
 	var height := ("DEPTH %3d m" % int(ceil(region.water_level() - hull.position.y))) if dived else ("ALT %4d m" % int(maxf(0.0, alt)))
-	_hud.text = "%s\nSPD %3d m/s   %s   HULL %d%%%s\n%s" % [String(CRAFT[craft_id].name), int(absf(state.speed)), height, int(hull_hp * 100), ("   FUEL %d%%" % int(ceil(fuel))) if from_hangar else "", line3]
+	var burn_txt := ("   BURN %d%%%s" % [int(burn * 100.0), " ▲" if burning else ""]) if controls.has_burner else ""
+	_hud.text = "%s\nSPD %3d m/s   %s   HULL %d%%%s%s\n%s" % [String(CRAFT[craft_id].name), int(absf(state.speed)), height, int(hull_hp * 100), ("   FUEL %d%%" % int(ceil(fuel))) if from_hangar else "", burn_txt, line3]
 	_underwater_look()
 
 ## under the surface the sea closes in: a blue-green wash over the view and a short, dense fog in the sea's colour (the
@@ -877,6 +923,44 @@ func _underwater_look() -> void:
 ## true while the view is under the surface (a dived sub's camera)
 func underwater() -> bool:
 	return _deep != null and _deep.visible
+
+## the craft's height over what is under it (sea for boats and subs)
+func alt_now() -> float:
+	var px := hull.position.x
+	var pz := hull.position.z
+	return hull.position.y - (region.water_level() if String(profile.mode) == "WATER" else region.ground(px, pz))
+
+## the camera's feel each frame after it is placed: speed FOV, the horizon's bank, the shake (h/v offsets, so the chase's
+## own easing never carries the shake along)
+func _flight_camera(dt: float, steer: float, alt: float) -> void:
+	if _fov_base < 0.0:
+		_fov_base = cam.fov
+	var air := String(profile.mode) == "AIR"
+	var k := clampf(absf(state.speed) / maxf(top_speed, 1.0), 0.0, 1.0)
+	var want := (FOV_SPEED * pow(k, 1.5) if air or String(profile.mode) == "HOVER" else FOV_SPEED * 0.5 * k) + (FOV_BURN if burning else 0.0)
+	_fov_kick = lerpf(_fov_kick, want, 1.0 - exp(-4.0 * dt))
+	cam.fov = _fov_base + _fov_kick
+	# the horizon banks with an aircraft's roll (a share of it: the world tilts, the craft still reads level-ish)
+	var roll_want := state.roll * CAM_BANK if air and state.airborne else 0.0
+	_cam_roll = lerpf(_cam_roll, roll_want, 1.0 - exp(-5.0 * dt))
+	if absf(_cam_roll) > 0.0005:
+		cam.rotate_object_local(Vector3(0, 0, 1), _cam_roll)
+	# the shake: G in a hard turn at speed, buffet fast and low, a rotor's beat, the burner's roar, a boat on the chop
+	var target := 0.0
+	if air and state.airborne:
+		target = maxf(target, smoothstep(0.55, 1.0, absf(steer) * k) * 0.5)
+		target = maxf(target, smoothstep(60.0, 8.0, alt) * smoothstep(0.45, 0.9, k) * 0.6)
+		if float(profile.takeoff) == 0.0:
+			target = maxf(target, 0.12)          # the rotor
+	if burning:
+		target = maxf(target, 0.35)
+	if String(profile.mode) in ["WATER", "HOVER"]:
+		target = maxf(target, smoothstep(0.4, 1.0, k) * 0.3)
+	_shake = lerpf(_shake, target, 1.0 - exp(-6.0 * dt))
+	var t := Time.get_ticks_msec() * 0.001
+	var a := _shake * _shake * 0.35
+	cam.h_offset = (sin(t * 37.0) * 0.6 + sin(t * 61.0) * 0.4) * a
+	cam.v_offset = (sin(t * 43.0 + 1.3) * 0.6 + sin(t * 71.0) * 0.4) * a
 
 ## the hangar aircraft's condition and tank go back to the profile (once: on the exit, a wreck, or the view closing)
 func _save_upkeep() -> void:
