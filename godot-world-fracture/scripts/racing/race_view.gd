@@ -1182,9 +1182,10 @@ func _process(dt: float) -> void:
 		var further: Vector3 = track.ahead(n.position, 24.0)
 		var along := Vector3(further.x - aim.x, 0, further.z - aim.z).normalized()
 		var right := Vector3(-along.z, 0, along.x)
-		# five lines across a wide road, three on a narrow one (Midnight Run's 12 m), so a big field doesn't stack up
-		var lanes := 5 if track.width >= 14.0 else 3
-		var lane: float = track.width * (0.18 if lanes == 5 else 0.24) * float(ri % lanes - lanes / 2)
+		# each rival keeps its grid column's side of the road (track.gd `grid`: even slots one side, odd the other), the
+		# rows alternating an inner and an outer line, so a big field gets away without cutting across each other
+		var col := -1.0 if ri % 2 == 0 else 1.0
+		var lane: float = col * track.width * (0.12 + 0.14 * float((ri / 2) % 2))
 		var blocked := 0.0
 		for other in [player] + rivals.map(func(q): return q.sc):
 			if other == sc:
