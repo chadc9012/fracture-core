@@ -62,6 +62,15 @@ func _ready() -> void:
 		close()
 		load("res://scripts/front/character_menu.gd").open(get_tree()))
 	box.add_child(char_b)
+	# PROPERTIES (owner, Dec 5): businesses, bunkers, hangars and garages to buy and run (property_screen.gd)
+	var prop_b := Button.new()
+	prop_b.text = "PROPERTIES"
+	prop_b.custom_minimum_size = Vector2(320, 56)
+	prop_b.add_theme_font_size_override("font_size", 18)
+	prop_b.pressed.connect(func() -> void:
+		close()
+		load("res://scripts/property/property_screen.gd").open(get_tree()))
+	box.add_child(prop_b)
 	var mute := Button.new()
 	mute.toggle_mode = true
 	mute.button_pressed = AudioServer.is_bus_mute(0)

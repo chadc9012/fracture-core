@@ -13,7 +13,6 @@ const FLEET := "res://models/fleet/"
 const Catalog := preload("res://scripts/garage/catalog.gd")
 const CarDetail := preload("res://scripts/driving/car_detail.gd")
 const Burnt := preload("res://scripts/fx/burnt.gd")
-const FILES := ["tuner.glb", "muscle-car-lod.glb", "street-racer-lod.glb", "offroad-truck.glb", "security-suv.glb"]
 const CRUISE := 9.0            # m/s on an open lane
 const GAP := 7.0               # m kept to the car ahead (nose to tail)
 const LOOK := 16.0             # m looked ahead for a stop
@@ -69,9 +68,8 @@ func setup(world: Node3D, boxes: Array[AABB], b: Rect2, ground: Callable, street
 			_spawn(lane, z)
 
 func _spawn(dir: float, z: float) -> Car:
-	# the fleet's cars and the showroom's everyday ones (catalog.gd: muscle, tuners, SUVs, off-road, luxury, trucks, vans)
-	var pool: Array = FILES.duplicate()
-	pool.append_array(Catalog.street_models())
+	# everyday cars, weighted (catalog.gd TRAFFIC_MIX): sedans, hatches, SUVs, pickups, vans, now and then a bus or a tuner
+	var pool: Array = Catalog.street_mix()
 	var f: String = pool[_rng.randi() % pool.size()]
 	var path := Catalog.street_cut(f if f.begins_with("res://") else FLEET + f)
 	var node: Node3D

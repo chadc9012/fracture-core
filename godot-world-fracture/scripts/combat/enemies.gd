@@ -1,4 +1,5 @@
 extends Node3D
+const ContactShadow := preload("res://scripts/vfx/contact_shadow.gd")
 const Progression := preload("res://scripts/progress/progression.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
 const Feats := preload("res://scripts/progress/feats.gd")
@@ -45,6 +46,14 @@ const TYPES := {
 	# the raider war band's leader (Meshy, Nov 29): a shotgun at close range, braced, and he presses in; the Wastelands'
 	# kills chapters end on him (descent.gd `_captain`)
 	"captain": { "name": "Raider Captain", "frame": "goliath", "model": "raider-captain", "outfit": "npc-army", "plating": "", "optics": "", "hull": 300.0, "shield": 40.0, "range": 13.0, "speed": 0.8, "damage": 4.0, "cool": 1.5, "burst": 6, "spread": 0.12, "melee": false, "fly": 0.0, "weapon": "shotgun.glb", "scale": 1.0, "poise": 160.0, "evade": 0.15, "guard": "brace", "role": "assault", "aggro": 0.95 },
+	# the city's police, for the wanted level (world/wanted.gd, owner Dec 3: a GTA wanted level): the Meshy officer with a
+	# sidearm from two stars, SWAT in the soldier's armour with rifles from three (wanted_view.gd)
+	"police": { "name": "Nexus PD Officer", "frame": "cipher", "model": "police", "outfit": "npc-police", "plating": "", "optics": "", "hull": 60.0, "range": 18.0, "speed": 0.85, "damage": 5.0, "cool": 1.2, "burst": 2, "spread": 0.05, "melee": false, "fly": 0.0, "weapon": "pistol.glb", "scale": 1.0, "poise": 35.0, "evade": 0.2, "guard": "", "role": "assault", "aggro": 0.8 },
+	"swat": { "name": "Nexus PD SWAT", "frame": "cipher", "model": "army", "outfit": "npc-swat", "plating": "", "optics": "", "hull": 95.0, "shield": 20.0, "range": 22.0, "speed": 0.8, "damage": 7.0, "cool": 1.2, "burst": 3, "spread": 0.04, "melee": false, "fly": 0.0, "weapon": "rifle.glb", "scale": 1.0, "poise": 55.0, "evade": 0.25, "guard": "", "role": "flank", "aggro": 0.8 },
+	# the street's own trouble (world/street_events.gd, owner Dec 3: muggings, robberies, fights): street people in the
+	# Meshy civilians' clothes — a thug with a pistol, a brawler with his fists
+	"thug": { "name": "Street Thug", "frame": "cipher", "model": "people-hoodie-backpack", "outfit": "npc-hoodie-backpack", "plating": "", "optics": "", "hull": 45.0, "range": 15.0, "speed": 0.85, "damage": 4.0, "cool": 1.3, "burst": 2, "spread": 0.07, "melee": false, "fly": 0.0, "weapon": "pistol.glb", "scale": 1.0, "poise": 25.0, "evade": 0.2, "guard": "", "role": "assault", "aggro": 0.9 },
+	"brawler": { "name": "Brawler", "frame": "goliath", "model": "civ-tee", "outfit": "npc-tee-jeans", "plating": "", "optics": "", "hull": 55.0, "range": 1.7, "speed": 0.95, "damage": 7.0, "cool": 1.0, "burst": 1, "spread": 0.0, "melee": true, "fly": 0.0, "weapon": "", "scale": 1.0, "poise": 30.0, "evade": 0.15, "guard": "", "combo": 2, "role": "assault", "aggro": 1.0 },
 	"elite": { "name": "Nexus Heavy", "frame": "goliath", "plating": "cobalt", "optics": "amber", "hull": 160.0, "range": 10.0, "speed": 0.55, "damage": 9.0, "cool": 1.8, "burst": 4, "spread": 0.07, "melee": false, "fly": 0.0, "weapon": "rifle-fusion.glb", "tint": 0.12, "scale": 1.0, "shield": 30.0, "poise": 110.0, "evade": 0.0, "guard": "brace", "role": "assault", "aggro": 0.8 },
 	"executor": { "name": "Nexus Executor", "frame": "nyx", "plating": "crimson", "optics": "red", "hull": 150.0, "range": 1.8, "speed": 1.0, "damage": 16.0, "cool": 1.1, "burst": 1, "spread": 0.0, "melee": true, "fly": 0.0, "weapon": "", "tint": 0.15, "scale": 1.0, "poise": 70.0, "evade": 0.25, "guard": "block", "combo": 3, "role": "assault", "aggro": 1.0 },
 	"marksman": { "name": "Nexus Sniper", "frame": "cipher", "plating": "ivory", "optics": "violet", "hull": 45.0, "range": 30.0, "speed": 0.6, "damage": 28.0, "cool": 3.2, "burst": 1, "spread": 0.012, "melee": false, "fly": 0.0, "weapon": "rifle-sniper.glb", "tint": 0.1, "scale": 1.0, "poise": 35.0, "evade": 0.5, "guard": "", "role": "cover", "aggro": 0.2 },
@@ -274,6 +283,25 @@ func spawn(type: String, at: Vector3, beat: Array = [], team := -1) -> Enemy:
 	enemies.append(e)
 	return e
 
+## takes one off the street for good (the wanted level's officers once the stars are gone)
+func remove(e: Enemy) -> void:
+	if e == null or not enemies.has(e):
+		return
+	enemies.erase(e)
+	gunplay.targets.erase(e.target)
+	_last_hitter.erase(e)
+	if is_instance_valid(e.mover):
+		e.mover.queue_free()
+
+## a hostile that isn't the police, standing within `r` of `at` (the street's troopers: shooting at them isn't a crime)
+func hostile_near(at: Vector3, r: float) -> bool:
+	for e in enemies:
+		if e.team == operator_team or String(e.type) in ["police", "swat"] or e.state == State.DOWN:
+			continue
+		if e.target.alive() and e.mover.position.distance_to(at) < r:
+			return true
+	return false
+
 func _box(e: Enemy) -> AABB:
 	var p: Vector3 = e.mover.position
 	if e.def.fly > 0.0:
@@ -335,6 +363,8 @@ func _drone_body(e: Enemy) -> void:
 		m.rotation.y = DRONE_YAW
 		m.position = Basis(Vector3.UP, DRONE_YAW) * (-box.get_center() * k)
 		n.add_child(m)
+		_drone_lights(n, box.size * k)
+		n.name = "DroneBody"
 		e.hover = float(e.def.fly)
 		return
 	# fallback while the model is missing: the old primitive drone
@@ -369,6 +399,107 @@ func _drone_body(e: Enemy) -> void:
 		pod.material_override = body
 		n.add_child(pod)
 	e.hover = float(e.def.fly)
+
+## the drone's lights (owner, Dec 3: "drones need touch up"): a red and a green nav light at its arm tips and a white
+## strobe on top that blink like a real aircraft's, the camera eye's cyan glow and the searchlight it sweeps the ground
+## with — sprites and lights on the Meshy body, nothing built over it. `size`: the scaled model's box (x across, z long).
+func _drone_lights(n: Node3D, size: Vector3) -> void:
+	var half_x := size.x * 0.5
+	var half_z := size.z * 0.5
+	var lights := Node3D.new()
+	lights.name = "Lights"
+	n.add_child(lights)
+	for spec in [["NavRed", Color(1.0, 0.1, 0.06), Vector3(-half_x * 0.95, 0.02, 0.0)], ["NavGreen", Color(0.1, 1.0, 0.3), Vector3(half_x * 0.95, 0.02, 0.0)], ["Strobe", Color(1.0, 1.0, 1.0), Vector3(0, size.y * 0.5, -half_z * 0.3)]]:
+		var sp := _glow_sprite(spec[1], 0.16 if spec[0] != "Strobe" else 0.2)
+		sp.name = spec[0]
+		sp.position = spec[2]
+		lights.add_child(sp)
+	var eye := _glow_sprite(Color(0.2, 0.95, 1.0), 0.22)
+	eye.name = "Eye"
+	eye.position = Vector3(0, -size.y * 0.15, half_z * 0.95)
+	lights.add_child(eye)
+	var eye_l := OmniLight3D.new()
+	eye_l.light_color = Color(0.2, 0.95, 1.0)
+	eye_l.light_energy = 0.8
+	eye_l.omni_range = 2.5
+	eye_l.position = eye.position
+	lights.add_child(eye_l)
+	# the searchlight: down and ahead, a soft cone on the ground under it
+	var spot := SpotLight3D.new()
+	spot.name = "Search"
+	spot.light_color = Color(0.85, 0.95, 1.0)
+	spot.light_energy = 2.5
+	spot.spot_range = 12.0
+	spot.spot_angle = 18.0
+	spot.spot_attenuation = 0.6
+	spot.shadow_enabled = false
+	spot.position = eye.position
+	spot.rotation.x = -deg_to_rad(62.0)
+	lights.add_child(spot)
+
+static var _drone_dot: Texture2D
+func _glow_sprite(c: Color, size: float) -> MeshInstance3D:
+	if not _drone_dot:
+		var g := Gradient.new()
+		g.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.3), Color(1, 1, 1, 0)])
+		g.offsets = PackedFloat32Array([0.0, 0.3, 1.0])
+		var t := GradientTexture2D.new()
+		t.gradient = g
+		t.fill = GradientTexture2D.FILL_RADIAL
+		t.fill_from = Vector2(0.5, 0.5)
+		t.fill_to = Vector2(1.0, 0.5)
+		t.width = 48
+		t.height = 48
+		_drone_dot = t
+	var mi := MeshInstance3D.new()
+	var q := QuadMesh.new()
+	q.size = Vector2(size, size)
+	mi.mesh = q
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	m.albedo_color = Color(c.r * 2.0, c.g * 2.0, c.b * 2.0, 1.0)
+	m.albedo_texture = _drone_dot
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi
+
+## the drone in flight: it banks into where it goes (nose down speeding up, a roll into a sideways drift) and sways a
+## little round its hover, the nav lights blink and the strobe flashes, the searchlight sweeps
+func _drone_fly(e: Enemy, vel: Vector3, dt: float) -> void:
+	var n: Node3D = e.mover.get_node_or_null("DroneBody")
+	if not n:
+		return
+	var inv := e.mover.global_transform.basis.inverse() if e.mover.is_inside_tree() else Basis.IDENTITY
+	var lv: Vector3 = inv * vel
+	var pitch := clampf(lv.z * 0.09, -0.35, 0.35) + sin(e.hover * 1.3) * 0.04
+	var roll := clampf(-lv.x * 0.09, -0.35, 0.35) + sin(e.hover * 1.7 + 1.0) * 0.05
+	n.rotation.x = lerpf(n.rotation.x, pitch, minf(1.0, 5.0 * dt))
+	n.rotation.z = lerpf(n.rotation.z, roll, minf(1.0, 5.0 * dt))
+	# its shadow on the ground under it, fainter the higher it flies (the phone's sun shadows fade under cloud)
+	var shade: Node3D = e.mover.get_node_or_null("DroneShade")
+	if not shade:
+		var holder := Node3D.new()
+		holder.name = "DroneShade"
+		holder.top_level = true
+		e.mover.add_child(holder)
+		ContactShadow.pad(holder, Vector2(1.3, 1.3), 0.45)
+		shade = holder
+	var gp: Vector3 = e.mover.global_position
+	var gy: float = float(e.mover.ground_at.call(gp.x, gp.z)) if e.mover.get("ground_at") is Callable else 0.0
+	shade.global_position = Vector3(gp.x, gy, gp.z)
+	var lights := n.get_node_or_null("Lights")
+	if lights:
+		var t := e.hover
+		var nav_on := fmod(t, 1.2) < 0.9
+		(lights.get_node("NavRed") as Node3D).visible = nav_on
+		(lights.get_node("NavGreen") as Node3D).visible = nav_on
+		(lights.get_node("Strobe") as Node3D).visible = fmod(t, 1.0) < 0.07 or (fmod(t, 1.0) > 0.16 and fmod(t, 1.0) < 0.22)
+		var sp := lights.get_node_or_null("Search") as Node3D
+		if sp:
+			sp.rotation.y = sin(t * 0.7) * 0.45
 
 func step(dt: float) -> void:
 	since_hit += dt
@@ -644,6 +775,7 @@ func _step_enemy(e: Enemy, dt: float) -> void:
 		# the drone floats: no gravity, a gentle bob
 		m.position += Vector3(move.x, 0, -move.y) * 4.0 * dt
 		e.hover += dt
+		_drone_fly(e, Vector3(move.x, 0, -move.y) * 4.0, dt)
 		m.position.y = (m.ground_at.call(m.position.x, m.position.z) as float) + float(e.def.fly) + sin(e.hover * 2.0) * 0.25
 		var yaw := atan2(to_player.x, to_player.z)
 		m.rotation.y = lerp_angle(m.rotation.y, yaw, minf(1.0, 4.0 * dt))
@@ -872,6 +1004,13 @@ func _hit_operator(damage: float, src := Vector3.INF, melee := false, attacker: 
 	if gunplay and gunplay.feats is Dictionary:
 		damage *= float(gunplay.feats.get("taken", 1.0))     # the chest's Concussive Dampener (gear_store.gd MODS)
 	_operator_flinch(damage, src, melee)
+	# where it came from (touch_controls.gd hurt_from): a red arc round the crosshair pointing at the shooter
+	if src != Vector3.INF and gunplay and gunplay.has_method("_controls"):
+		var cc: Node = gunplay._controls()
+		if cc and cc.has_method("hurt_from") and "cam_yaw" in player:
+			var to := src - player.position
+			if Vector2(to.x, to.z).length() > 0.3:
+				cc.hurt_from(wrapf(atan2(-to.x, -to.z) - float(player.cam_yaw), -PI, PI), damage)
 	since_hit = 0.0
 	Feats.note_hit_taken()          # a hit breaks a parry run and spoils a clean boss (feats.gd)
 	operator_hit.emit(damage)
@@ -907,9 +1046,13 @@ func _shield_delay() -> float:
 func _on_target_killed(_t: Gunplay.Target) -> void:
 	pass
 
+## the operator hit one of them (world/wanted_view.gd: shooting at the police is a crime)
+signal enemy_hit(e: Enemy)
+
 func _on_target_hit(t: Gunplay.Target, _damage: float, head: bool) -> void:
 	if t.has_meta("enemy"):
 		var hit_e: Enemy = t.get_meta("enemy")
+		enemy_hit.emit(hit_e)
 		_last_hitter[hit_e] = OPERATOR_HIT
 		_wear_bot(hit_e)
 		_defend_hit(hit_e, t, _damage, head)

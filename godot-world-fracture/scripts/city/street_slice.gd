@@ -141,6 +141,7 @@ const Mall = preload("res://scripts/city/mall_interior.gd")
 const ClothingStore = preload("res://scripts/city/clothing_store.gd")
 const Casino = preload("res://scripts/city/casino_interior.gd")
 const CasinoTower := preload("res://scripts/city/casino_tower.gd")
+const CasinoFront := preload("res://scripts/city/casino_frontage.gd")
 const Sports = preload("res://scripts/city/sports_district.gd")
 const OperatorPlayer = preload("res://scripts/player/operator_player.gd")
 const TouchControls = preload("res://scripts/player/touch_controls.gd")
@@ -165,6 +166,9 @@ const StreetLife = preload("res://scripts/racing/street_life.gd")
 const OnlineWorld = preload("res://scripts/net/online_world.gd")
 const Online = preload("res://scripts/net/online.gd")
 var life: Node
+var wanted_view: Node          # world/wanted_view.gd: the street's wanted level (the racing police's heat too)
+var range_spots: Array = []    # the practice dummies: shooting at them is no crime
+var street_events: Node        # world/street_events_view.gd: muggings, robberies, fights, crashes, someone down
 ## the other players in this city (online_world.gd), when online play is on
 var online: Node
 ## district streaming (district.gd): the authored slice is tile 0 and stays; the blocks either way along the avenue are
@@ -187,6 +191,7 @@ var armed := true
 var _area := ""
 var _casino_at := Vector3.INF
 var _casino_tower: Node3D     # the 380 m tower behind the podium; its neon cycles colours (owner, Nov 22)
+var _casino_front: Node3D     # the Las Vegas front: porte-cochère, red carpet, the marquee on the roof (owner, Dec 3)
 var _tower_clock := 0.0
 var civilians: Node3D
 ## the city's named people (scripts/npc/: tier 2 / 3 NPCs with jobs, schedules and memory); Nexus and Neon City
@@ -200,6 +205,8 @@ var _tile_k := 0
 const PARKED_BOX := AABB(Vector3(0, -1000, 0), Vector3(0.1, 0.1, 0.1))
 const DriveProfile = preload("res://scripts/driving/drive_profile.gd")
 const GarageState = preload("res://scripts/garage/garage_state.gd")
+const WantedView = preload("res://scripts/world/wanted_view.gd")
+const StreetEventsView = preload("res://scripts/world/street_events_view.gd")
 const Facility := preload("res://scripts/garage/facility.gd")
 const CarDetail := preload("res://scripts/driving/car_detail.gd")
 const Burnt := preload("res://scripts/fx/burnt.gd")
@@ -486,6 +493,7 @@ func _spawn_player() -> void:
 	# two practice dummies by the garage, and the block's cyber troopers (enemies.gd) further down
 	for spot in [Vector3(half + 1.6, 0.18, 19.0), Vector3(half + 4.5, 0.18, -2.0)]:
 		gunplay.add_dummy(spot)
+		range_spots.append(spot)
 	enemies = Enemies.new()
 	world.add_child(enemies)
 	enemies.setup(operator, gunplay)
@@ -584,7 +592,9 @@ func _after_enemies() -> void:
 	civilians.benches = func() -> Array: return bench_spots.values()
 	civilians.crossings = func() -> Array: return signals.map(func(sg: Dictionary) -> float: return float(sg.z))
 	civilians.walk_signal = walk_left
-	civilians.called_police.connect(func(_at: Vector3) -> void:
+	civilians.called_police.connect(func(at: Vector3) -> void:
+		if wanted_view:
+			wanted_view.crime("reported", at)
 		if npcs:
 			var Mem := preload("res://scripts/npc/memory.gd")
 			Mem.add_notoriety(npcs.state, 2.0, npcs.now())
@@ -604,6 +614,14 @@ func _after_enemies() -> void:
 	life = StreetLife.new()
 	add_child(life)
 	life.setup(self)
+	# the wanted level (owner, Dec 3: a GTA wanted level): crimes raise it, officers come on foot, it is the racing heat
+	wanted_view = WantedView.new()
+	add_child(wanted_view)
+	wanted_view.setup(self)
+	# street events (owner, Dec 3: part 2 of "open world"): something happening up the street every minute or two
+	street_events = StreetEventsView.new()
+	add_child(street_events)
+	street_events.setup(self)
 	# skate races on the sidewalks (skate_race.gd): the meet is a door spot, ENTER starts it
 	skate = SkateRace.new()
 	add_child(skate)
@@ -934,6 +952,10 @@ func _process(dt: float) -> void:
 			street_event("gunfire", operator.position)
 			if npcs:
 				npcs.gunfire(operator.position)
+			# shots in public with no hostiles about are a crime (world/wanted.gd); a firefight with troopers isn't
+			var at_range := range_spots.any(func(r: Vector3) -> bool: return r.distance_to(operator.position) < 25.0)
+			if wanted_view and enemies and not at_range and not enemies.hostile_near(operator.position, 45.0):
+				wanted_view.crime("gunfire", operator.position)
 	_infra_t += minf(dt, 0.05)
 	Infra.step(self, _infra_t)
 	if _honk_t > 0.0:
@@ -954,9 +976,15 @@ func _process(dt: float) -> void:
 		_drive(minf(dt, 0.05))
 		if life:
 			life.step(minf(dt, 0.05))
+		if wanted_view:
+			wanted_view.step(minf(dt, 0.05))
 		return
 	if life:
 		life.step(minf(dt, 0.05))
+	if wanted_view:
+		wanted_view.step(minf(dt, 0.05))
+	if street_events:
+		street_events.step(minf(dt, 0.05))
 	if npcs:
 		npcs.step(minf(dt, 0.05))
 		if npcs.busy:
@@ -1025,6 +1053,9 @@ func _process(dt: float) -> void:
 		if bool(near.get_meta("locked", false)):
 			# someone's car: the door will not open, the alarm goes off (owner, Nov 11)
 			CarDetail.alarm(near, operator.position)
+			# breaking into someone's car in front of people is a crime (world/wanted.gd): the alarm brings the stars
+			if wanted_view:
+				wanted_view.crime("steal_car", near.global_position)
 			controls.toast("Locked — this " + _car_name(near).to_lower() + " belongs to someone. Find an unlocked car, or take one of yours from the garage.")
 			return
 		enter_car(near)
@@ -1631,6 +1662,7 @@ func _buildings() -> void:
 					_casino_at = b.position
 					# the tower rises behind the podium, its foot clear of the podium's back
 					_casino_tower = CasinoTower.build(world, Vector3(side * (half + size.z + CasinoTower.RADIUS + 4.0), 0.0, b.position.z))
+					_casino_front = CasinoFront.build(world, Vector3(side * half, 0.0, b.position.z), -side, size)
 			z += width + _rng.randf_range(0.0, 1.5)
 			k += 1
 
@@ -1994,14 +2026,9 @@ func _lamp_fallback(at: Vector3, side: float) -> void:
 
 # --------------------------------------------------------------------------------------------- parked cars
 func _cars() -> void:
-	# the fleet's cars, then the showroom's everyday cars (catalog.gd SHOWROOM, Nov 12) between them
-	var files: Array = []
-	var everyday := Catalog.street_models()
-	var base := ["street-racer-lod.glb", "muscle-car-lod.glb", "security-suv.glb", "tuner.glb", "offroad-truck.glb"]
-	for k in maxi(base.size(), everyday.size()):
-		files.append(base[k % base.size()])
-		if k < everyday.size():
-			files.append(everyday[k])
+	# everyday cars, weighted like a real street (catalog.gd TRAFFIC_MIX; owner, Dec 3: "more regular cars … instead of
+	# super cars")
+	var files: Array = Catalog.street_mix()
 	var half := ROAD_W * 0.5
 	var z := -LENGTH * 0.5 + 20.0
 	var i := 0
@@ -2032,6 +2059,9 @@ func _cars() -> void:
 		for h in parked:
 			if is_instance_valid(h) and Vector2(h.position.x - at.x, h.position.z - at.z).length() < 7.5:
 				taken = true
+		# the kerb in front of the garage's door is its driveway: DRIVE OUT puts your car there
+		if _tile_root == null and side > 0 and absf(at.z - GARAGE_Z) < 9.0:
+			taken = true
 		if ResourceLoader.exists(fpath) and not taken:
 			var car := (load(Catalog.street_cut(fpath)) as PackedScene).instantiate() as Node3D
 			car.position = at
@@ -2671,6 +2701,7 @@ func _step_dressing(dt: float) -> void:
 	if _casino_tower:
 		_tower_clock += dt
 		CasinoTower.step(_casino_tower, _tower_clock)
+		CasinoFront.step(_casino_front, _tower_clock)
 	for i in _rings.size():
 		(_rings[i] as MeshInstance3D).rotation.y += dt * (0.12 + 0.05 * i) * (1.0 if i % 2 == 0 else -1.0)
 	if _train:
@@ -2707,7 +2738,9 @@ func _doors() -> void:
 		holder.position = pos
 		holder.rotation.y = PI * 0.5 if side < 0 else -PI * 0.5
 		world.add_child(holder)
-		match kind:
+		# the casino's front (casino_frontage.gd) is its door: glass doors under the named canopy; no marker over it
+		var fronted := String(d.id) == "casino" and _casino_front != null
+		match kind if not fronted else "fronted":
 			"door":
 				_box(Vector3(2.2, 3.2, 0.3), Vector3(0, 1.6, -1.0), flat(Color(0.08, 0.08, 0.1), 0.5, 0.3), holder)
 				_box(Vector3(1.6, 2.6, 0.08), Vector3(0, 1.3, -0.85), _neon_mat(col * 0.6, 1.2), holder)
@@ -2741,7 +2774,7 @@ func _doors() -> void:
 			"portal":
 				# the Rift Gate: a ring standing on the walk with a live vortex in it (scripts/vfx/fx.gd)
 				holder.add_child(preload("res://scripts/vfx/fx.gd").portal(1.7, col))
-		if kind != "none":
+		if kind != "none" and not fronted:
 			var name_l := Label3D.new()
 			name_l.text = String(d.label)
 			name_l.font_size = 64
@@ -2847,8 +2880,9 @@ func _garage_front() -> void:
 	glow.omni_range = 10.0
 	glow.position = Vector3(-2.0, 7.0, 0)
 	g.add_child(glow)
-	# a car up on the ramp and one waiting on the apron
-	for spec in [["tuner.glb", Vector3(x0 + 9.0, 1.45, GARAGE_Z - 4.0), 90.0], ["muscle-car-lod.glb", Vector3(x0 - 2.5, 0.18, GARAGE_Z + 4.0), 30.0]]:
+	# a car up on the ramp and one in the bay waiting its turn — inside, on the workshop floor, never out on the sidewalk
+	# (owner, Dec 3: "take cars off the sidewalk")
+	for spec in [["tuner.glb", Vector3(x0 + 9.0, 1.45, GARAGE_Z - 4.0), 90.0], ["muscle-car-lod.glb", Vector3(x0 + 5.0, 0.225, GARAGE_Z + 5.5), 70.0]]:
 		if ResourceLoader.exists(FLEET + String(spec[0])):
 			var car := (load(Catalog.street_cut(FLEET + String(spec[0]))) as PackedScene).instantiate() as Node3D
 			car.position = spec[1]
@@ -2877,7 +2911,8 @@ func drive_out(id: String) -> void:
 		return
 	var car := (load(String(v.model)) as PackedScene).instantiate() as Node3D
 	var x0 := ROAD_W * 0.5 + WALK_W
-	car.position = Vector3(x0 - 3.2, 0.0, GARAGE_Z)
+	# out of the door and onto the road at the kerb in front of it (the parked row leaves it clear), not the sidewalk
+	car.position = Vector3(ROAD_W * 0.5 - 1.4, 0.0, GARAGE_Z)
 	car.rotation_degrees.y = 0.0
 	StreetCar.face_forward(car)
 	StaticBatch.compact(car)
@@ -2890,7 +2925,7 @@ func drive_out(id: String) -> void:
 	car.set_meta("box_index", operator.obstacles.size())
 	operator.obstacles.append(PARKED_BOX)
 	parked.append(car)
-	operator.position = car.position + Vector3(2.4, 0.18, 0.0)
+	operator.position = Vector3(x0 - 5.0, 0.18, GARAGE_Z)
 	enter_car(car)
 
 func close_garage() -> void:
@@ -3149,6 +3184,7 @@ func enter_car(c: Node3D) -> void:
 				wear.append("helmet")
 				operator.rig.look.wear = wear
 				operator.rig._wear()
+	operator.hand_off()
 	operator.cam_dist = 14.0 if Handling.BY_ID.has(id) else (7.0 if _bike else 9.0)
 	operator.cam_pivot = Vector3(0, 3.2 if Handling.BY_ID.has(id) else 2.4, 0)
 	operator.cam_yaw = c.rotation.y
@@ -3174,6 +3210,23 @@ func enter_car(c: Node3D) -> void:
 		controls._enter_button.text = "EXIT"
 		controls._enter_button.visible = true
 
+## where to step out (owner, Dec 5): the kerb side first, then the road side, behind, in front — the first spot inside
+## the street and clear of every box (walls, posts, parked cars); the kerb side if none is clear
+func _exit_spot(at: Vector3, f: Vector3, side: Vector3) -> Vector3:
+	var tries: Array[Vector3] = [at + side * -2.3, at + side * 2.3, at - f * 3.4, at + f * 3.4, at + side * -3.2 - f * 1.5]
+	for p: Vector3 in tries:
+		if not operator.bounds.has_point(Vector2(p.x, p.z)):
+			continue
+		var clear := true
+		for b: AABB in operator.obstacles:
+			var g := b.grow(0.4)
+			if p.x > g.position.x and p.x < g.end.x and p.z > g.position.z and p.z < g.end.z and g.end.y > at.y and g.position.y < at.y + 1.8:
+				clear = false
+				break
+		if clear:
+			return p
+	return tries[0]
+
 func exit_car() -> void:
 	if life:
 		life.on_exit()
@@ -3181,13 +3234,17 @@ func exit_car() -> void:
 	driving_car = null
 	var c: Node3D = car.node
 	CarDetail.set_lamps(c, 0.0)
+	car.settle()                  # parked level, not frozen mid-lean
+	operator.drive_top = 0.0
+	operator.drive_boost = false
 	var f: Vector3 = car.forward()
 	var side := Vector3(f.z, 0, -f.x)
 	# the car's box takes its new place; the operator steps out on the kerb side (the right of the car), clear of it
 	var own := int(c.get_meta("box_index", -1))
 	if own >= 0:
 		operator.obstacles[own] = car.box()
-	operator.position = c.position + side * -2.3
+	operator.hand_off()
+	operator.position = _exit_spot(c.position, f, side)
 	operator.position.y = operator.ground_at.call(operator.position.x, operator.position.z)
 	operator.velocity = Vector3.ZERO
 	operator.heading = c.rotation.y + PI   # the body faces +z at heading 0; the car's nose is -z
@@ -3358,6 +3415,11 @@ func _drive(dt: float) -> void:
 	car.step(dt, throttle, steer, controls.brake(), controls.nitro())
 	if car.hits > hits_was and speed_was > CRASH_SPEED and bool(car.node.get_meta("yours", false)):
 		_crash_damage(car, speed_was)
+	# a hit you feel (Dec 4 feel pass): the body knocks on its springs and the camera shakes with the speed lost
+	var lost: float = speed_was - absf(car.speed)
+	if car.hits > hits_was and lost > 3.0:
+		car.jolt(clampf(lost / 25.0, 0.0, 1.0))
+		operator.add_shake(clampf(lost / 30.0, 0.15, 0.9))
 	if car.hits > hits_was and speed_was > CRASH_SEEN:
 		street_event("crash", car.node.position)
 	if car.boosting and not nos_was:
@@ -3386,6 +3448,11 @@ func _drive(dt: float) -> void:
 		operator.cam_pitch = clampf(operator.cam_pitch - look.y * 0.003 * (-1.0 if Settings.invert() else 1.0), -0.6, 0.15)
 	else:
 		operator.cam_yaw = lerp_angle(operator.cam_yaw, c.rotation.y, minf(1.0, 2.5 * dt) if look.x == 0.0 else 0.0)
+	var top_v: float = maxf(float(car.profile.get("max_speed", 28.0)), 1.0)
+	operator.drive_top = top_v
+	operator.drive_boost = car.boosting
+	if car.boosting:
+		operator.add_shake(0.22)      # the nitrous hums through the frame
 	operator._place_camera(dt)
 	controls.weapon_name.text = _car_name(c)
 	controls.ammo.text = "%d km/h" % int(absf(car.speed) * 3.6)
@@ -3404,7 +3471,14 @@ func _drive(dt: float) -> void:
 		_drive_m = 0.0
 	var top: float = maxf(float(car.profile.get("max_speed", 28.0)), 1.0)
 	var k := clampf(absf(car.speed) / top, 0.0, 1.0)
-	Sound.loop_set("engine", (0.5 if Handling.kind_of(String(c.get_meta("vehicle", ""))) == "TANK" else 0.8) + k * 1.1, -12.0 + k * 6.0)
+	# the engine's note climbs through each gear and drops on the shift (street_car.gd gears); a tank just growls with speed
+	if Handling.kind_of(String(c.get_meta("vehicle", ""))) == "TANK" or bool(car.profile.get("hover", false)):
+		Sound.loop_set("engine", (0.5 if Handling.kind_of(String(c.get_meta("vehicle", ""))) == "TANK" else 0.8) + k * 1.1, -12.0 + k * 6.0)
+	else:
+		var note: float = 0.62 + float(car.gear) * 0.06 + float(car.rpm) * 0.62
+		Sound.loop_set("engine", note, -13.0 + k * 5.0 + (2.0 if throttle > 0.1 else -2.0))
+		if car.shifted and throttle > 0.3:
+			operator.add_shake(0.12)
 	var sp := absf(car.speed)
 	var roll := clampf(sp / 40.0, 0.0, 1.0)
 	Sound.loop_set("tyres", 0.6 + roll * 0.8, -60.0 if sp < 0.5 else -28.0 + roll * 16.0)

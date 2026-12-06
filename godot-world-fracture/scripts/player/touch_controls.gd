@@ -210,11 +210,44 @@ func show_kit(list: Array) -> void:
 				BoardHud.tile(b, rr, b.get_meta("tile", {}), 0, "", ThemeDB.fallback_font))
 		b.queue_redraw()
 
+## the hit markers (Dec 3, "hitmarkers … better then call of duty"): every hit pops the X out and it settles back; a body
+## hit white, a shield hit blue, a headshot gold and heavier, a shield broken blue with a ring bursting out, a kill red,
+## bigger, held longer. A lesser mark never covers a greater one landed in the same instant (the killing shot's hit).
+const HIT_RANK := { "hit": 0, "shield": 1, "head": 2, "break": 3, "kill": 4 }
+const HIT_DUR := { "hit": 0.16, "shield": 0.16, "head": 0.22, "break": 0.3, "kill": 0.34 }
+const HIT_COL := { "head": Color(1.0, 0.82, 0.2), "kill": Color(1.0, 0.22, 0.18), "shield": Color(0.55, 0.92, 1.0), "break": Color(0.62, 0.97, 1.0) }
+var _hit_kind := "hit"
+var _hit_dur := 0.16
+
 func hit_marker(kind: String) -> void:
-	_hit_t = 0.26 if kind == "kill" else 0.16
-	_hit_col = { "head": Color(1.0, 0.85, 0.2), "kill": Color(1.0, 0.25, 0.2), "shield": Color(0.4, 0.85, 1.0) }.get(kind, Color.WHITE)
+	if not HIT_RANK.has(kind):
+		kind = "hit"
+	if _hit_t > 0.0 and _hit_dur - _hit_t < 0.06 and int(HIT_RANK[kind]) < int(HIT_RANK.get(_hit_kind, 0)):
+		return
+	_hit_kind = kind
+	_hit_dur = float(HIT_DUR[kind])
+	_hit_t = _hit_dur
+	_hit_col = HIT_COL.get(kind, Color.WHITE)
 	if _hitmark:
 		_hitmark.queue_redraw()
+
+## damage direction (CoD): `rel` is the shooter's bearing from where the camera looks (rad, + to the left); a red arc on
+## a ring round the crosshair points at it and fades over HURT_DIR_S. Up to four at once; one from the same side refreshes.
+const HURT_DIR_S := 1.6
+var _hurt_dirs: Array = []    # {a, t, w}
+var _hurt_dir_node: Control
+
+func hurt_from(rel: float, damage := 10.0) -> void:
+	var w := clampf(0.35 + damage * 0.012, 0.35, 0.7)
+	for h in _hurt_dirs:
+		if absf(wrapf(float(h.a) - rel, -PI, PI)) < 0.35:
+			h.a = rel
+			h.t = HURT_DIR_S
+			h.w = maxf(float(h.w), w)
+			return
+	_hurt_dirs.append({ "a": rel, "t": HURT_DIR_S, "w": w })
+	if _hurt_dirs.size() > 4:
+		_hurt_dirs.pop_front()
 
 ## the GAS pedal held (driving)
 func gas() -> bool:
@@ -486,12 +519,14 @@ func _lay_toast() -> void:
 		_toast.offset_right = -200                 # … and of the GPS dial
 
 var character_button: Button
-## SWAP held past WHEEL_HOLD_MS opens GTA's weapon wheel (front/weapon_wheel.gd); let go to draw the one picked. A quick
-## tap steps to the next weapon, as before. "touch" / "key" (Q) / "pad" (Y).
+## SWAP, Destiny's way (owner, Dec 3: "gun load out should be like destiny"): a tap goes primary ↔ special, held past
+## WHEEL_HOLD_MS it draws the heavy. Only a kit of more than three guns (a test's bare frames) still opens GTA's weapon
+## wheel (front/weapon_wheel.gd) on the hold. "touch" / "key" (Q) / "pad" (Y).
 const WHEEL_HOLD_MS := 280
 var _wheel: Control
 var _swap_from := ""
 var _swap_at := 0
+var _swap_held := false
 var _y_was := false
 func _swap_down(src: String) -> void:
 	if _swap_from == "":
@@ -506,6 +541,9 @@ func _swap_up(src: String) -> void:
 	if src != _swap_from:
 		return
 	_swap_from = ""
+	if _swap_held:
+		_swap_held = false     # the hold drew the heavy: the release does nothing more
+		return
 	if _wheel and _wheel.visible:
 		_wheel.close_wheel(true)
 	else:
@@ -564,13 +602,44 @@ func _hud() -> void:
 	_hitmark.draw.connect(func():
 		if _hit_t <= 0.0:
 			return
-		var a := clampf(_hit_t / 0.12, 0.0, 1.0)
+		var k := clampf(_hit_t / maxf(_hit_dur, 0.01), 0.0, 1.0)      # 1 → 0
+		var a := clampf(_hit_t / 0.1, 0.0, 1.0)
 		var c := Color(_hit_col.r, _hit_col.g, _hit_col.b, a)
-		var big := 1.25 if _hit_col.g < 0.5 else 1.0
+		var big: float = { "kill": 1.45, "break": 1.2, "head": 1.15 }.get(_hit_kind, 1.0)
+		var pop := 1.0 + 0.45 * pow(k, 6.0)     # out on the hit, settled within a tenth of a second
+		var w: float = { "kill": 3.4, "head": 3.0, "break": 3.0 }.get(_hit_kind, 2.6)
+		var i0 := 7.0 * big * pop
+		var i1 := 17.0 * big * pop
 		for d in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
-			_hitmark.draw_line(d * 7.0 * big, d * 16.0 * big, Color(0, 0, 0, a * 0.6), 4.5)
-			_hitmark.draw_line(d * 7.0 * big, d * 16.0 * big, c, 2.5))
+			var dn: Vector2 = d.normalized()
+			_hitmark.draw_line(dn * i0, dn * i1, Color(0, 0, 0, a * 0.55), w + 2.2)
+			_hitmark.draw_line(dn * i0, dn * i1, c, w)
+		if _hit_kind == "break":
+			# the shield gone: a ring bursting out from the mark
+			var r := lerpf(14.0, 34.0, 1.0 - k)
+			_hitmark.draw_arc(Vector2.ZERO, r, 0.0, TAU, 40, Color(0, 0, 0, 0.45 * k), 5.0, true)
+			_hitmark.draw_arc(Vector2.ZERO, r, 0.0, TAU, 40, Color(c.r, c.g, c.b, k), 3.0, true))
 	add_child(_hitmark)
+	# the damage-direction ring (hurt_from): drawn round the crosshair, under the mark
+	_hurt_dir_node = Control.new()
+	_hurt_dir_node.set_anchors_preset(Control.PRESET_CENTER)
+	_hurt_dir_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hurt_dir_node.draw.connect(func():
+		var r := clampf(minf(size.x, size.y) * 0.17, 90.0, 170.0)
+		for h in _hurt_dirs:
+			var f := clampf(float(h.t) / HURT_DIR_S, 0.0, 1.0)
+			var al := 0.85 * minf(1.0, f * 2.5)
+			# screen angle clockwise from up: a shooter to the left (+rel) draws on the left
+			var mid := -float(h.a) - PI * 0.5
+			var half := float(h.w) * 0.5
+			_hurt_dir_node.draw_arc(Vector2.ZERO, r, mid - half, mid + half, 24, Color(0, 0, 0, al * 0.5), 12.0, true)
+			_hurt_dir_node.draw_arc(Vector2.ZERO, r, mid - half, mid + half, 24, Color(1.0, 0.16, 0.12, al), 8.0, true)
+			var tip := Vector2(cos(mid), sin(mid)) * (r + 14.0)
+			var side := Vector2(-sin(mid), cos(mid)) * 9.0
+			var back := Vector2(cos(mid), sin(mid)) * (r + 2.0)
+			_hurt_dir_node.draw_colored_polygon(PackedVector2Array([tip, back + side, back - side]), Color(1.0, 0.16, 0.12, al)))
+	add_child(_hurt_dir_node)
+	move_child(_hurt_dir_node, _hitmark.get_index())
 	weapon_name = Label.new()
 	# the read-outs sit at the top left, out of the stick's way (owner, Nov 11: "add controls to screen")
 	weapon_name.set_anchors_preset(Control.PRESET_TOP_LEFT)
@@ -586,7 +655,10 @@ func _hud() -> void:
 	swap_tap.mouse_filter = Control.MOUSE_FILTER_STOP
 	swap_tap.gui_input.connect(func(e: InputEvent) -> void:
 		if (e is InputEventScreenTouch and (e as InputEventScreenTouch).pressed) or (e is InputEventMouseButton and (e as InputEventMouseButton).pressed):
-			_next = true
+			# a chip under the card (board_hud.gd, Destiny's other two guns) draws that gun; the card itself swaps
+			var at: Vector2 = swap_tap.position + (e as InputEventMouseButton).position if e is InputEventMouseButton else swap_tap.position + (e as InputEventScreenTouch).position
+			if not _tap_chip(at):
+				_next = true
 			swap_tap.accept_event())
 	add_child(swap_tap)
 	ammo = Label.new()
@@ -753,7 +825,8 @@ func set_mode(m: String) -> void:
 	if _fire_button:
 		_fire_button.visible = not drive and not fly and weapons_out
 	if _gas_button:
-		_gas_button.visible = drive
+		_gas_button.visible = drive or (fly and has_burner)
+		_gas_button.text = "BURN" if fly else "GAS"
 		_gas_held = false
 		_lit(_gas_button, false)
 	if _stick_label:
@@ -820,6 +893,11 @@ func set_armed(on: bool) -> void:
 	if not on:
 		fire = false
 	set_mode(mode)
+
+## a jet's afterburner (skyways_view.gd, Dec 4): the GAS button reads BURN in the air; held (or E) it lights the burner
+var has_burner := false
+func burner() -> bool:
+	return mode == "fly" and has_burner and (_gas_held or (not touch_ui and Input.is_key_pressed(KEY_E)))
 
 ## flight (mode "fly"): UP held (or Space) climbs, DOWN toggled (or Shift) descends — 0..1
 func ascend() -> float:
@@ -944,6 +1022,20 @@ func show_grenade(h: Dictionary) -> void:
 	if _grenade_button:
 		_grenade_button.text = "%s %d" % [str(h.name).split(" ")[0].to_upper(), int(h.charges)]
 
+## a tap at `at` (the HUD's space) on one of the weapon card's chips: that gun drawn
+func _tap_chip(at: Vector2) -> bool:
+	if hud == null or hud.weapons.is_empty():
+		return false
+	var rs := BoardHud.chip_rects(get_viewport_rect().size.x < BoardHud.NARROW)
+	var o: Array = hud.others()
+	for k in mini(o.size(), 2):
+		if (rs[k] as Rect2).grow(4.0).has_point(at):
+			var g := WeaponWheel.find_gunplay(get_tree())
+			if g:
+				g.select_weapon(int(o[k].i))
+				return true
+	return false
+
 func take_next() -> bool:
 	var n := _next
 	_next = false
@@ -1056,9 +1148,13 @@ func _horn() -> void:
 
 func _process(_dt: float) -> void:
 	_horn()
-	if _swap_from != "" and (_wheel == null or not _wheel.visible) and Time.get_ticks_msec() - _swap_at > WHEEL_HOLD_MS:
+	if _swap_from != "" and not _swap_held and (_wheel == null or not _wheel.visible) and Time.get_ticks_msec() - _swap_at > WHEEL_HOLD_MS:
 		var g := WeaponWheel.find_gunplay(get_tree())
-		if g:
+		if g and (g.get("guns") as Array).size() <= 3 and g.has_method("draw_heavy"):
+			# Destiny: SWAP held draws the heavy weapon (a tap goes primary ↔ special)
+			_swap_held = true
+			g.draw_heavy()
+		elif g:
 			if _wheel == null:
 				_wheel = WeaponWheel.new()
 				add_child(_wheel)
@@ -1068,6 +1164,15 @@ func _process(_dt: float) -> void:
 		_hit_t -= _dt
 		if _hitmark:
 			_hitmark.queue_redraw()
+	if not _hurt_dirs.is_empty():
+		var keep: Array = []
+		for h in _hurt_dirs:
+			h.t = float(h.t) - _dt
+			if float(h.t) > 0.0:
+				keep.append(h)
+		_hurt_dirs = keep
+		if _hurt_dir_node:
+			_hurt_dir_node.queue_redraw()
 	if _confirm and _confirm_t > 0.0:
 		_confirm_t -= _dt
 		_confirm.modulate.a = clampf(_confirm_t / 0.35, 0.0, 1.0)

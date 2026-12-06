@@ -40,14 +40,195 @@ const FRAMES := {
 	"BOW": { "name": "Combat Bow", "model": "", "damage": 5.2, "fire_rate": 0.25, "burst": 1, "burst_gap": 0.0, "spread": 0.004, "ads_spread": 0.3, "recoil": 0.02, "mag": 1, "reserve": 40, "reload": 0.0,
 		"range_full": 60.0, "range_end": 110.0, "range_floor": 0.8, "precision": 2.0, "muzzle_dz": 0.0, "stability": 80, "handling": 65, "pattern": 96, "zoom": 0.6, "category": "Bow", "perks": ["archers_tempo", "firefly", "outlaw"],
 		"draw": 0.6, "label": "Draw and release · silent" },
+	# the owner's Dec 5 list ("swords lightsabors shotguns combat shotguns automatic shotguns auto rifles light mechine
+	# guns rocket launchers grenade launcher rail guns mini guns snipers heavy snipers and other futuristic weapons from
+	# destiny"): the frames the game did not have yet. `spin` is a minigun's spool-up (seconds held before it fires);
+	# `pierce` is how many bodies one bolt goes through (gunplay.gd _fire_one)
+	"COMBAT_SHOTGUN": { "name": "Combat Shotgun", "model": "shotgun-combat.glb", "damage": 0.72, "pellets": 8, "fire_rate": 0.3, "burst": 1, "burst_gap": 0.0, "spread": 0.07, "ads_spread": 0.75, "recoil": 0.032, "mag": 8, "reserve": 48, "reload": 2.6,
+		"range_full": 9.0, "range_end": 22.0, "range_floor": 0.2, "precision": 1.15, "muzzle_dz": 0.0, "stability": 42, "handling": 66, "pattern": 80, "zoom": 0.9, "category": "Combat Shotgun", "perks": ["trench_barrel", "rampage", "subsistence", "outlaw"], "label": "Semi-auto · fast follow-ups" },
+	"AUTO_SHOTGUN": { "name": "Auto Shotgun", "model": "shotgun-auto.glb", "damage": 0.5, "pellets": 7, "fire_rate": 0.16, "burst": 1, "burst_gap": 0.0, "spread": 0.08, "ads_spread": 0.8, "recoil": 0.026, "mag": 12, "reserve": 48, "reload": 3.0,
+		"range_full": 7.0, "range_end": 18.0, "range_floor": 0.2, "precision": 1.1, "muzzle_dz": 0.0, "stability": 38, "handling": 55, "pattern": 70, "zoom": 0.9, "category": "Auto Shotgun", "perks": ["rampage", "subsistence", "kill_clip", "trench_barrel"], "label": "Drum-fed · full auto, close" },
+	"PULSE": { "name": "Pulse Rifle", "model": "pulse-rifle.glb", "damage": 0.9, "fire_rate": 0.32, "burst": 3, "burst_gap": 0.06, "spread": 0.022, "ads_spread": 0.3, "recoil": 0.009, "mag": 36, "reserve": 216, "reload": 1.8,
+		"range_full": 36.0, "range_end": 64.0, "range_floor": 0.7, "precision": 1.6, "muzzle_dz": 0.0, "stability": 66, "handling": 60, "pattern": 84, "zoom": 0.7, "category": "Pulse Rifle", "perks": ["rapid_hit", "kill_clip", "rampage", "outlaw"], "label": "Three-round burst · mid range" },
+	"TRACE": { "name": "Trace Rifle", "model": "trace-rifle.glb", "damage": 0.4, "fire_rate": 0.045, "burst": 1, "burst_gap": 0.0, "spread": 0.004, "ads_spread": 0.5, "recoil": 0.001, "mag": 90, "reserve": 180, "reload": 2.2,
+		"range_full": 30.0, "range_end": 55.0, "range_floor": 0.6, "precision": 1.3, "muzzle_dz": 0.0, "stability": 95, "handling": 60, "pattern": 98, "zoom": 0.8, "category": "Trace Rifle", "perks": ["rampage", "subsistence", "dragonfly", "kill_clip"], "label": "Continuous beam · no recoil" },
+	"HEAVY_SNIPER": { "name": "Heavy Sniper", "model": "sniper-am.glb", "damage": 11.0, "pierce": 2, "fire_rate": 1.5, "burst": 1, "burst_gap": 0.0, "spread": 0.07, "ads_spread": 0.05, "recoil": 0.11, "mag": 3, "reserve": 12, "reload": 3.2,
+		"range_full": 220.0, "range_end": 350.0, "range_floor": 0.95, "precision": 2.6, "muzzle_dz": 0.372, "stability": 30, "handling": 20, "pattern": 94, "zoom": 0.22, "category": "Heavy Sniper", "perks": ["box_breathing", "firefly", "outlaw", "snapshot"], "label": "Anti-materiel · through two bodies" },
+	"RAILGUN": { "name": "Railgun", "model": "railgun.glb", "damage": 14.0, "pierce": 4, "charge": 0.7, "fire_rate": 1.4, "burst": 1, "burst_gap": 0.0, "spread": 0.003, "ads_spread": 0.5, "recoil": 0.09, "mag": 3, "reserve": 12, "reload": 3.0,
+		"range_full": 300.0, "range_end": 400.0, "range_floor": 1.0, "precision": 1.8, "muzzle_dz": 0.2, "stability": 45, "handling": 25, "pattern": 99, "zoom": 0.45, "category": "Railgun", "perks": ["firefly", "backup_plan", "rampage"], "label": "Charge · a slug through four bodies" },
+	"MINIGUN": { "name": "Minigun", "model": "minigun.glb", "damage": 0.55, "spin": 0.6, "fire_rate": 0.035, "burst": 1, "burst_gap": 0.0, "spread": 0.05, "ads_spread": 0.6, "recoil": 0.004, "mag": 240, "reserve": 240, "reload": 4.2,
+		"range_full": 30.0, "range_end": 60.0, "range_floor": 0.6, "precision": 1.2, "muzzle_dz": 0.1, "stability": 75, "handling": 10, "pattern": 60, "zoom": 0.85, "category": "Minigun", "perks": ["rampage", "subsistence", "dragonfly"], "label": "Spins up · a wall of lead" },
 }
+## FAMILIES (owner, Dec 5 21:35: "create more weapons use destiny's weapons list as a reference"). Destiny's guns come in
+## frame families inside each type — a hand cannon is Aggressive, Precision, Adaptive or Lightweight, each with its own
+## fire rate, hit and handling — and that is most of its variety. Here a gun keeps its TYPE (`frame`: every system that
+## asks "is this a SNIPER?" still works) and may carry a FAMILY (`arch`) that changes only the numbers it names:
+##   "key": value       sets it                     "*key": k     scales the type's own number
+## A family may also move a gun to another ammo (`ammo`) — Destiny's heavy grenade launcher and linear fusion rifle are
+## families of the grenade launcher and the fusion rifle on heavy ammo — and a family's `label` is its card line.
+## `spec(frame, arch)` is the merged table every stat read goes through; "" (or an unknown family) is the type as it was.
+const ARCHETYPES := {
+	"AUTO": {
+		"rapid":       { "family": "Rapid-Fire", "fire_rate": 0.083, "*damage": 0.8, "*range_full": 0.85, "stability": 68, "label": "720 rpm · shreds up close" },
+		"adaptive":    { "family": "Adaptive", "fire_rate": 0.1, "*damage": 0.92, "label": "600 rpm · all-rounder" },
+		"precision":   { "family": "Precision", "fire_rate": 0.133, "*damage": 1.18, "precision": 1.75, "pattern": 94, "*range_full": 1.15, "label": "450 rpm · straight climb, rewards heads" },
+		"high_impact": { "family": "High-Impact", "fire_rate": 0.167, "*damage": 1.42, "*range_full": 1.25, "*recoil": 1.4, "*handling": 0.85, "label": "360 rpm · heavy hits at range" },
+	},
+	"PULSE": {
+		"rapid":       { "family": "Rapid-Fire", "fire_rate": 0.26, "*damage": 0.8, "label": "Fast bursts · close-mid" },
+		"lightweight": { "family": "Lightweight", "*damage": 0.86, "*handling": 1.35, "label": "Light · moves and draws fast" },
+		"high_impact": { "family": "High-Impact", "fire_rate": 0.42, "*damage": 1.3, "*range_full": 1.2, "*recoil": 1.3, "label": "Slow bursts · long reach" },
+		"aggressive":  { "family": "Aggressive", "burst": 4, "burst_gap": 0.05, "fire_rate": 0.4, "*damage": 0.95, "*recoil": 1.35, "*mag": 1.0, "label": "Four-round burst · kicks hard" },
+	},
+	"MARKSMAN": {
+		"rapid":       { "family": "Rapid-Fire", "fire_rate": 0.29, "*damage": 0.8, "*mag": 1.3, "label": "Fast scout · forgiving" },
+		"lightweight": { "family": "Lightweight", "fire_rate": 0.33, "*damage": 0.9, "*handling": 1.4, "label": "Light scout · on the move" },
+		"precision":   { "family": "Precision", "fire_rate": 0.43, "*damage": 1.12, "precision": 2.1, "label": "Precision scout · head-taps" },
+		"high_impact": { "family": "High-Impact", "fire_rate": 0.5, "*damage": 1.3, "*range_full": 1.2, "label": "Heavy scout · long lanes" },
+		"aggressive":  { "family": "Aggressive", "fire_rate": 0.6, "*damage": 1.6, "*recoil": 1.5, "*mag": 0.6, "label": "Slow scout · two to the head" },
+	},
+	"SIDEARM": {
+		"aggressive":  { "family": "Aggressive", "fire_rate": 0.5, "*damage": 1.3, "*range_full": 1.15, "*recoil": 1.45, "*mag": 0.75, "label": "120 rpm · huge kick, huge hit" },
+		"precision":   { "family": "Precision", "fire_rate": 0.333, "*damage": 1.0, "pattern": 94, "label": "180 rpm · steady, quick follow-ups" },
+		"adaptive":    { "family": "Adaptive", "fire_rate": 0.43, "*damage": 1.15, "label": "140 rpm · the classic" },
+		"lightweight": { "family": "Lightweight", "fire_rate": 0.4, "*damage": 1.1, "*handling": 1.3, "label": "150 rpm · fast to draw and move" },
+	},
+	"SMG": {
+		"rapid":       { "family": "Rapid-Fire", "fire_rate": 0.06, "*damage": 0.92, "label": "1000 rpm · a hose" },
+		"lightweight": { "family": "Lightweight", "fire_rate": 0.07, "*handling": 1.15, "label": "Light · runs and guns" },
+		"precision":   { "family": "Precision", "fire_rate": 0.08, "*damage": 1.12, "pattern": 90, "*range_full": 1.2, "label": "750 rpm · holds its line" },
+		"aggressive":  { "family": "Aggressive", "fire_rate": 0.1, "*damage": 1.35, "*range_full": 1.15, "*recoil": 1.3, "label": "600 rpm · hits hard" },
+	},
+	"PISTOL": {
+		"rapid":       { "family": "Rapid-Fire", "fire_rate": 0.12, "*damage": 0.82, "*mag": 1.3, "label": "Fast trigger · deep mag" },
+		"precision":   { "family": "Precision", "fire_rate": 0.22, "*damage": 1.4, "precision": 1.9, "label": "Slow and accurate" },
+		"burst":       { "family": "Burst", "burst": 3, "burst_gap": 0.05, "fire_rate": 0.34, "*damage": 0.82, "*mag": 1.2, "label": "Three-round burst sidearm" },
+	},
+	"LMG": {
+		"rapid":       { "family": "Rapid-Fire", "fire_rate": 0.067, "*damage": 0.78, "*mag": 1.2, "label": "900 rpm · a wall of fire" },
+		"high_impact": { "family": "High-Impact", "fire_rate": 0.125, "*damage": 1.35, "*range_full": 1.2, "*recoil": 1.3, "label": "450 rpm · each round lands" },
+	},
+	"SHOTGUN": {
+		"precision":   { "family": "Precision", "*spread": 0.55, "*range_full": 1.4, "*range_end": 1.3, "label": "Tight spread · reaches further" },
+		"aggressive":  { "family": "Aggressive", "fire_rate": 1.0, "*damage": 1.15, "*spread": 1.2, "*recoil": 1.3, "label": "Slow pump · one shot up close" },
+		"lightweight": { "family": "Lightweight", "fire_rate": 0.65, "*damage": 0.9, "*handling": 1.35, "label": "Fast pump · slides in quick" },
+	},
+	"SNIPER": {
+		"rapid":       { "family": "Rapid-Fire", "fire_rate": 0.8, "*damage": 0.8, "mag": 7, "*reload": 0.85, "label": "Fast bolt · deep mag" },
+		"aggressive":  { "family": "Aggressive", "fire_rate": 1.3, "*damage": 1.22, "mag": 3, "*recoil": 1.3, "label": "Slow bolt · body shots hurt" },
+	},
+	"FUSION": {
+		"rapid":       { "family": "Rapid-Fire", "charge": 0.32, "*damage": 0.86, "label": "Quick charge · close" },
+		"precision":   { "family": "Precision", "*spread": 0.6, "*range_full": 1.3, "charge": 0.52, "label": "Tight volley · mid range" },
+		"high_impact": { "family": "High-Impact", "charge": 0.62, "*damage": 1.25, "label": "Slow charge · big volley" },
+		"linear":      { "family": "Linear", "name": "Linear Fusion Rifle", "category": "Linear Fusion Rifle", "ammo": "heavy", "burst": 1, "burst_gap": 0.0,
+			"charge": 0.55, "fire_rate": 1.0, "damage": 9.0, "precision": 2.0, "pierce": 1, "spread": 0.002, "ads_spread": 0.3, "zoom": 0.4, "mag": 6, "reserve": 18,
+			"range_full": 120.0, "range_end": 200.0, "range_floor": 0.9, "recoil": 0.05, "pattern": 96, "label": "Charged precision bolt · heavy" },
+	},
+	"GL": {
+		"wave":        { "family": "Wave", "*damage": 0.8, "projectile": { "kind": "gl", "speed": 26.0, "gravity": 18.0, "radius": 6.0 }, "label": "Short lob · wide blast" },
+		"drum":        { "family": "Drum", "name": "Heavy Grenade Launcher", "category": "Heavy Grenade Launcher", "ammo": "heavy", "fire_rate": 0.5, "damage": 7.2, "mag": 6, "reserve": 18,
+			"projectile": { "kind": "gl", "speed": 34.0, "gravity": 12.0, "radius": 5.5 }, "label": "Six-round drum · heavy" },
+	},
+	"ROCKET": {
+		"aggressive":  { "family": "Aggressive", "*damage": 1.1, "projectile": { "kind": "rocket", "speed": 40.0, "gravity": 0.0, "radius": 7.5 }, "label": "Slow rocket · big blast" },
+		"high_velocity": { "family": "High-Velocity", "*damage": 0.9, "projectile": { "kind": "rocket", "speed": 72.0, "gravity": 0.0, "radius": 5.0 }, "label": "Fast rocket · hard to dodge" },
+	},
+	"BOW": {
+		"lightweight": { "family": "Lightweight", "draw": 0.48, "*damage": 0.88, "label": "Quick draw" },
+		"precision":   { "family": "Precision", "draw": 0.72, "*damage": 1.18, "precision": 2.3, "label": "Slow draw · deadly" },
+	},
+}
+
+static var _spec_cache := {}
+
+## a gun's whole table: its type's numbers with its family's changes (see ARCHETYPES)
+static func spec(frame: String, arch := "") -> Dictionary:
+	frame = known(frame)
+	if arch == "" or not (ARCHETYPES.get(frame, {}) as Dictionary).has(arch):
+		return FRAMES[frame]
+	var key := frame + ":" + arch
+	if _spec_cache.has(key):
+		return _spec_cache[key]
+	var out: Dictionary = (FRAMES[frame] as Dictionary).duplicate(true)
+	var mods: Dictionary = ARCHETYPES[frame][arch]
+	for k in mods:
+		var ks := String(k)
+		if ks.begins_with("*"):
+			var base := ks.substr(1)
+			var v: Variant = float(out.get(base, 0.0)) * float(mods[k])
+			out[base] = int(round(v)) if typeof(out.get(base)) == TYPE_INT else v
+		else:
+			out[ks] = mods[k]
+	out["arch"] = arch
+	_spec_cache[key] = out
+	return out
+
+## an item's family: the one it names (data/weapon_lines.json), else one fixed by its id among its type's families —
+## so the hundreds of catalogue guns are not all the same gun, and a gun keeps its family across saves. A family that
+## moves the gun to another ammo (linear fusion, drum launcher) is only ever named, never given this way.
+static func arch_for(item: Dictionary) -> String:
+	var frame := frame_for(item)
+	var fams: Dictionary = ARCHETYPES.get(frame, {})
+	var named := String(item.get("arch", ""))
+	if named != "":
+		return named if fams.has(named) else ""
+	var pool: Array = []
+	for k in fams:
+		if not (fams[k] as Dictionary).has("ammo"):
+			pool.append(k)
+	if pool.is_empty():
+		return ""
+	var id := String(item.get("id", item.get("name", "")))
+	if id == "":
+		return ""
+	return String(pool[absi(id.hash()) % pool.size()])
+
+## the families a type has (Destiny's frame list), in order
+static func families(frame: String) -> Array:
+	return (ARCHETYPES.get(frame, {}) as Dictionary).keys()
+
+## the ammo a gun fires: its family's if it moves it (a linear fusion / drum launcher: heavy), else its type's
+static func ammo_for(frame: String, arch := "") -> String:
+	return String(spec(frame, arch).get("ammo", ammo_of(frame)))
+
 const ORDER := ["AUTO", "SNIPER", "FUSION", "SMG", "SHOTGUN", "SIDEARM", "LMG", "HEAVY"]
 ## every frame a gear item can fire as (ORDER is the bare kit a view starts with)
-const ALL := ["AUTO", "SNIPER", "FUSION", "SMG", "SHOTGUN", "SIDEARM", "LMG", "HEAVY", "PISTOL", "MARKSMAN", "ROCKET", "GL", "BOW"]
+const ALL := ["AUTO", "SNIPER", "FUSION", "SMG", "SHOTGUN", "SIDEARM", "LMG", "HEAVY", "PISTOL", "MARKSMAN", "ROCKET", "GL", "BOW",
+	"COMBAT_SHOTGUN", "AUTO_SHOTGUN", "PULSE", "TRACE", "HEAVY_SNIPER", "RAILGUN", "MINIGUN"]
+
+## Destiny's three ammo types (owner, Dec 3: "gun load out should be like destiny"), by frame: PRIMARY (white) never
+## runs dry, SPECIAL (green) and HEAVY (purple) come from the bricks foes drop (gunplay.gd). The gear's slots follow the
+## same split (gear_store.gd SLOT_FRAMES: primary / special / heavy).
+const AMMO_OF := { "AUTO": "primary", "SMG": "primary", "SIDEARM": "primary", "PISTOL": "primary", "MARKSMAN": "primary",
+	"BOW": "primary", "SHOTGUN": "special", "SNIPER": "special", "FUSION": "special", "GL": "special", "LMG": "heavy",
+	"HEAVY": "heavy", "ROCKET": "heavy", "PULSE": "primary", "COMBAT_SHOTGUN": "special", "AUTO_SHOTGUN": "special",
+	"TRACE": "special", "HEAVY_SNIPER": "heavy", "RAILGUN": "heavy", "MINIGUN": "heavy" }
+const AMMO_COLOR := { "primary": Color(0.93, 0.93, 0.9), "special": Color(0.35, 0.95, 0.45), "heavy": Color(0.72, 0.42, 1.0) }
+
+static func ammo_of(frame: String) -> String:
+	return String(AMMO_OF.get(frame, "primary"))
+
+## the reserve a gun goes out with (and is topped back to at a chapter's start): a primary's full bag; a special gun
+## two magazines, a heavy one magazine (a rocket launcher two rockets) — the rest comes from bricks
+static func start_reserve(frame: String, arch := "") -> int:
+	var f: Dictionary = spec(frame, arch)
+	match ammo_for(frame, arch):
+		"special":
+			return mini(int(f.mag) * 2, int(f.reserve))
+		"heavy":
+			return mini(maxi(int(f.mag), 2), int(f.reserve))
+	return int(f.reserve)
+
+## what one brick of a gun's ammo puts back: a special gun one magazine (at least three rounds), a heavy one a
+## magazine (at least two rockets)
+static func brick_rounds(frame: String, arch := "") -> int:
+	var f: Dictionary = spec(frame, arch)
+	return maxi(int(f.mag), 3 if ammo_for(frame, arch) == "special" else 2)
 
 ## rays per bolt: a shotgun's pellets, one for everything else
-static func pellets(frame: String) -> int:
-	return int(FRAMES[frame].get("pellets", 1))
+static func pellets(frame: String, arch := "") -> int:
+	return int(spec(frame, arch).get("pellets", 1))
 
 ## a frame name the gear may carry; unknown ones fire as AUTO
 static func known(frame: String) -> String:
@@ -56,17 +237,17 @@ static func known(frame: String) -> String:
 const BASE_DAMAGE := 10.0
 
 ## damage falloff with distance: full inside range_full, down to range_floor at range_end (weapon-meta.ts)
-static func falloff(frame: String, dist: float) -> float:
-	var f: Dictionary = FRAMES[frame]
+static func falloff(frame: String, dist: float, arch := "") -> float:
+	var f: Dictionary = spec(frame, arch)
 	if dist <= f.range_full:
 		return 1.0
 	var t: float = clampf((dist - f.range_full) / maxf(f.range_end - f.range_full, 0.01), 0.0, 1.0)
 	return lerpf(1.0, f.range_floor, t)
 
 ## the hit's damage: base × frame × falloff × precision on a head
-static func damage(frame: String, dist: float, head := false) -> float:
-	var f: Dictionary = FRAMES[frame]
-	return BASE_DAMAGE * float(f.damage) * falloff(frame, dist) * (float(f.precision) if head else 1.0)
+static func damage(frame: String, dist: float, head := false, arch := "") -> float:
+	var f: Dictionary = spec(frame, arch)
+	return BASE_DAMAGE * float(f.damage) * falloff(frame, dist, arch) * (float(f.precision) if head else 1.0)
 
 ## which frame a gear item fires as. The gear export (export-godot-gear.ts) gives the web's coarse frame; the item's class
 ## and name pick the owner's categories: bows and crossbows draw, grenade launchers and rockets fly, a "pistol" class that
@@ -77,6 +258,8 @@ static func frame_for(item: Dictionary) -> String:
 	var f := known(String(item.get("frame", "AUTO")))
 	if cls in ["bow", "crossbow"]:
 		return "BOW"
+	if f == "ROCKET":
+		return "ROCKET"
 	if cls == "launcher" or name.contains(" gl") or name.ends_with("gl"):
 		return "GL"
 	if String(item.get("slot", "")) == "heavy" and (name.contains("rocket") or name.contains("cataclysm") or name.contains("ender") or name.contains("launcher")):
@@ -88,12 +271,13 @@ static func frame_for(item: Dictionary) -> String:
 	return f
 
 ## the ten numbers on a weapon card (0-100 bars, the rest as read), from the frame and the item's power multiplier
-static func stats(frame: String, mult := 1.0, element := "BALLISTIC", perks: Array = []) -> Dictionary:
-	var f: Dictionary = FRAMES[known(frame)]
-	var per_shot := BASE_DAMAGE * float(f.damage) * mult * pellets(frame)
+static func stats(frame: String, mult := 1.0, element := "BALLISTIC", perks: Array = [], arch := "") -> Dictionary:
+	var f: Dictionary = spec(frame, arch)
+	var per_shot := BASE_DAMAGE * float(f.damage) * mult * pellets(frame, arch)
 	var rpm := 60.0 / maxf(float(f.fire_rate) / maxf(float(f.burst), 1.0), 0.01) if float(f.burst) <= 1 else 60.0 / float(f.fire_rate)
 	return {
-		"category": String(f.get("category", f.name)),
+		"category": String(f.get("category", f.name)) + ((" · " + String(f.family)) if f.has("family") and not String(f.get("category", "")).contains(String(f.family)) else ""),
+		"family": String(f.get("family", "")),
 		"damage": clampi(int(round(per_shot / 1.4)), 1, 100),
 		"range": clampi(int(round(float(f.range_full) / 1.5)), 5, 100),
 		"fire_rate": int(round(rpm)),
@@ -109,11 +293,11 @@ static func stats(frame: String, mult := 1.0, element := "BALLISTIC", perks: Arr
 ## the gun's kick for shot `i` of a string (Destiny's recoil direction): up by `recoil` less what stability holds, and a
 ## sideways wander that follows the frame's own pattern — a high `pattern` climbs straight, a low one snakes. Seeded by
 ## the frame so a gun always kicks the same way and can be learnt. Aiming down sights halves it. (yaw, pitch) radians.
-static func recoil_kick(frame: String, i: int, ads := false, stability_bonus := 0.0) -> Vector2:
-	var f: Dictionary = FRAMES[known(frame)]
+static func recoil_kick(frame: String, i: int, ads := false, stability_bonus := 0.0, arch := "") -> Vector2:
+	var f: Dictionary = spec(frame, arch)
 	var hold := clampf((float(f.stability) + stability_bonus) / 100.0, 0.0, 1.0)
 	var up := float(f.recoil) * (1.25 - 0.75 * hold) * (0.55 if ads else 1.0)
-	var seed := float(frame.hash() % 997) * 0.013
+	var seed := float((frame + arch).hash() % 997) * 0.013
 	var wander := (1.0 - float(f.pattern) / 100.0) * 1.4
 	var side := (sin(i * 0.85 + seed) * 0.7 + sin(i * 2.3 + seed * 3.0) * 0.3) * wander * up
 	# the first shots climb hardest (the bloom settles once the string is going)
@@ -186,6 +370,14 @@ static func item_perks(item_id: String, frame: String, rarity := "", item_name :
 ## A loaded weapon: its magazine, reserve, the cooldown between pulls, a burst in flight and a reload under way.
 class Gun:
 	var frame: String
+	var arch := ""               # its family (ARCHETYPES), "" = the type as it is
+	## the merged table, read once per gun (a nested class cannot call weapons.gd's own static funcs by name)
+	var _def: Dictionary = {}
+	static var _w: GDScript
+	static func _weapons() -> GDScript:
+		if _w == null:
+			_w = load("res://scripts/combat/weapons.gd")
+		return _w
 	var mag: int
 	var reserve: int
 	var cool := 0.0
@@ -212,6 +404,7 @@ class Gun:
 	var reload_full := 0.0       # this reload's whole length, for its animation
 	var charge := 0.0            # a bow's draw, seconds
 	var spool := 0.0             # a fusion rifle's charge, seconds
+	var spin := 0.0              # a minigun's barrels, seconds of spool (0..def.spin)
 	var last_charge := 1.0       # the released draw, 0..1 (damage scales with it)
 	var _was_trigger := false
 	var _stacks := 0             # rampage
@@ -225,10 +418,14 @@ class Gun:
 	var hits := 0                # every hit (overcharge)
 	## the item's own model (models/weapons/<file>, gear_store.gd model_for); "" = the frame's
 	var model := ""
-	func _init(f: String) -> void:
+	## its ammo type: primary / special / heavy (AMMO_OF)
+	var ammo := "primary"
+	func _init(f: String, a := "") -> void:
 		frame = f
-		mag = int(FRAMES[f].mag)
-		reserve = int(FRAMES[f].reserve)
+		arch = a if (ARCHETYPES.get(f, {}) as Dictionary).has(a) else ""
+		mag = int(def().mag)
+		reserve = int(def().reserve)
+		ammo = _weapons().ammo_for(f, arch)
 	func has_perk(k: String) -> bool:
 		return perks.has(k)
 	## draw the gun (a swap): it fires after its handling time
@@ -298,7 +495,9 @@ class Gun:
 			return -1.0
 		return 1.0 - reloading / reload_full
 	func def() -> Dictionary:
-		return FRAMES[frame]
+		if _def.is_empty():
+			_def = _weapons().spec(frame, arch)
+		return _def
 	## the magazine's size with its mod (Backup Mag)
 	func mag_max() -> int:
 		return maxi(1, int(round(int(def().mag) * mag_bonus)))
@@ -346,6 +545,12 @@ class Gun:
 				spool = 0.0
 			else:
 				spool = 0.0
+				return shots
+		# a minigun spools up while the trigger is held and only fires once the barrels are up to speed; it spools down
+		# twice as fast when let go
+		if def().has("spin"):
+			spin = clampf(spin + (dt if trigger else -dt * 2.0), 0.0, float(def().spin))
+			if spin < float(def().spin):
 				return shots
 		if trigger and cool <= 0.0:
 			cool = float(def().fire_rate)

@@ -20,7 +20,16 @@ uniform float sea = 0.0; // the sea floor (Thalassia): ripples, silt, shell flec
 // contact shadow under buildings and set pieces (realism pass, Nov 24): a soft occlusion map over the region (region_3d
 // `_contact_occlusion`), white open sky to dark under a footprint — the towers stood on the ground like boxes set on a table
 uniform sampler2D occ_tex : filter_linear, repeat_disable, hint_default_white;
-uniform float occ_amt = 0.0; // the Shrouded Swamps: standing water through the marsh and the drowned forest
+uniform float occ_amt = 0.0;
+// the beaches (scripts/world/beaches.gd, owner Dec 3: "think aruba Miami beach California Jamaica"): the sand mask over
+// the region (1 sand … 0 none), the land's sand colour, the sea's level for the wet tide line
+uniform sampler2D shore_tex : filter_linear, repeat_disable, hint_default_black;
+uniform float shore_on = 0.0;
+uniform vec3 sand_col = vec3(0.88, 0.8, 0.62);
+uniform float water_y = -2.5;
+// the owner's beach_shore recipe (Dec 5): how far up the swash darkens the sand, and the tint it darkens to
+uniform float wet_band_height = 0.22;
+uniform vec3 wet_tint_mult = vec3(0.7, 0.67, 0.64); // the Shrouded Swamps: standing water through the marsh and the drowned forest
 
 // real ground detail (Poly Haven CC0, textures/terrain_detail.jpg: a 4x2 atlas imported as one texture array, 512 px a layer):
 // 0 forest floor, 1 mud and leaves, 2 sand, 3 burned ground, 4 rocky trail, 5 dirty concrete, 6 rock wall, 7 gravel concrete.
@@ -32,6 +41,13 @@ uniform vec3 detail_mean[8];
 
 varying vec2 wpos;
 varying vec3 wnorm;
+varying float wy;
+
+// baked terrain detail (tools/bake_terrain.py, data/terrain/<land>.bake.pngb): R,G the normal's x,z from a 1024-px field with
+// particle-hydraulic + thermal erosion on it (the mesh keeps the 257 grid, so the walk surface never moves), B silt laid
+// where the water slowed, A where the water ran
+uniform sampler2D bake_tex : filter_linear_mipmap, repeat_disable, hint_default_black;
+uniform float bake_on = 0.0;
 
 float hash2(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 float vnoise(vec2 p) {
@@ -42,6 +58,7 @@ float vnoise(vec2 p) {
 
 void vertex() {
 	wpos = bounds.xy + UV * bounds.z;
+	wy = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y;
 	wnorm = NORMAL;   // the ground mesh is unrotated: its normals are world normals
 }
 
@@ -84,6 +101,22 @@ void fragment() {
 	vec3 c = mix(mix(pal[c00], pal[c10], sf.x), mix(pal[c01], pal[c11], sf.x), sf.y);
 	int cover = f.y < 0.5 ? (f.x < 0.5 ? c00 : c10) : (f.x < 0.5 ? c01 : c11);
 	vec2 w = wpos;
+	vec3 gn = normalize(wnorm);
+	float silt = 0.0;
+	float flowv = 0.0;
+	if (bake_on > 0.5) {
+		vec4 bk = texture(bake_tex, UV);
+		vec2 nxz = bk.rg * 2.0 - 1.0;
+		gn = normalize(vec3(nxz.x, sqrt(max(1.0 - dot(nxz, nxz), 0.03)), nxz.y));
+		// where the beaches reshaped the ground (shore_tex B) the bake's normals are of the old bank: the mesh's take over
+		if (shore_on > 0.5) {
+			float moved = texture(shore_tex, UV).b;
+			gn = normalize(mix(gn, normalize(wnorm), clamp(moved * 1.5, 0.0, 1.0)));
+		}
+		NORMAL = normalize((VIEW_MATRIX * vec4(gn, 0.0)).xyz);
+		silt = bk.b;
+		flowv = bk.a;
+	}
 	// smooth grain (two octaves of value noise): the hashed 33 cm cells it replaced read as pixel squares up close
 	// (Verdant Forest pass, Nov 18)
 	float grain = vnoise(w * 2.3) * 0.6 + vnoise(w * 7.1 + 5.3) * 0.4 - 0.5;
@@ -213,7 +246,7 @@ void fragment() {
 		c += vec3(6.0) / 255.0 * grain;
 		// snow does not hold on the steep faces: dark rock shows through there, in streaks down the fall line, and the
 		// drifts between have soft wind ripples (the owner's Frostspire photos: white ridges, dark crags)
-		float steep = 1.0 - normalize(wnorm).y;
+		float steep = 1.0 - gn.y;
 		float streaks = vnoise(vec2(w.x * 0.15, w.y * 0.15) + vnoise(w * 0.03) * 4.0);
 		float bare = smoothstep(0.22, 0.42, steep + (streaks - 0.5) * 0.25);
 		c = mix(c * (0.94 + 0.06 * sin(w.x * 0.8 + vnoise(w * 0.05) * 6.0)), vec3(0.16, 0.16, 0.18) * (0.8 + 0.4 * streaks), bare);
@@ -221,13 +254,20 @@ void fragment() {
 	} else {
 		c += vec3(16.0, 15.0, 14.0) / 255.0 * grain;
 	}
+	if (bake_on > 0.5 && cover != i_lava && cover != i_magma && cover != i_crystal && cover != i_rift && cover != i_snow && cover != i_ice
+			&& cover != i_urban && cover != i_paved && cover != i_town) {
+		// the water's work: silt fans pale and sandy where it slowed, the channels it ran down a little damper and darker
+		c = mix(c, c * vec3(1.14, 1.07, 0.9) + vec3(0.012), clamp(silt * 0.55, 0.0, 0.55));
+		c *= 1.0 - flowv * 0.12;
+		rough = mix(rough, rough * 0.9, flowv * 0.5);
+	}
 	if (sea > 0.5) {
 		// micro-relief: the ripples, grain and pits bend the normal so the light picks the floor out in detail
 		vec2 e = vec2(0.35, 0.0);
 		float h0 = sea_h(w);
 		vec2 g = vec2(sea_h(w + e.xy) - h0, sea_h(w + e.yx) - h0) / 0.35;
 		NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(-g.x, 0.0, -g.y, 0.0)).xyz * 0.9);
-		float steep = 1.0 - normalize(wnorm).y;
+		float steep = 1.0 - gn.y;
 		float warp = vnoise(w * 0.11) * 9.0;
 		float rip = sin((w.x * 0.82 + w.y * 0.57) * 1.7 + warp);
 		float rip2 = sin((w.x * -0.4 + w.y * 0.9) * 0.9 + warp * 0.6);
@@ -249,6 +289,44 @@ void fragment() {
 		float caus = pow(k1 * k2, 6.0) * 1.6;
 		c += vec3(0.35, 0.7, 0.75) * caus * (1.0 - rock);
 	}
+	// the beach: powder sand over whatever the map painted, rippled by the wind, darker and glossy where the swash runs up
+	// and drains back (it moves), the sea bed sand under the shallows
+	float sand = 0.0;
+	if (shore_on > 0.5 && sea < 0.5 && cover != i_urban && cover != i_paved && cover != i_town && cover != i_lava
+			&& cover != i_magma && cover != i_snow && cover != i_ice && cover != i_crystal && cover != i_rift) {
+		float sm = texture(shore_tex, UV).r;
+		float edge = vnoise(w * 0.07) * 0.6 + vnoise(w * 0.33) * 0.4;
+		sand = smoothstep(0.28, 0.62, sm + (edge - 0.5) * 0.45);
+		sand *= 1.0 - smoothstep(0.3, 0.5, 1.0 - normalize(wnorm).y);     // the faces of a headland stay rock
+	}
+	// the coast's steep faces: sandstone bluffs with strata, not grass on a wall (shore_tex G: near the sea)
+	if (shore_on > 0.5 && sea < 0.5) {
+		float bl = texture(shore_tex, UV).g;
+		float st = smoothstep(0.32, 0.55, 1.0 - normalize(wnorm).y) * bl;
+		if (st > 0.0) {
+			float strata = 0.5 + 0.5 * sin(wy * 2.1 + vnoise(w * 0.12) * 3.0);
+			vec3 rockc = mix(sand_col * vec3(0.72, 0.64, 0.55), vec3(0.42, 0.38, 0.34), 0.35) / max(tint, vec3(0.3));
+			c = mix(c, rockc * (0.78 + 0.3 * strata) * (0.85 + 0.3 * vnoise(w * 0.9)), st);
+			rough = mix(rough, 0.93, st);
+		}
+	}
+	if (sand > 0.0) {
+		float ripple = sin(w.x * 1.4 + w.y * 0.8 + vnoise(w * 0.18) * 5.0);
+		float fine = vnoise(w * 9.0) * 0.5 + vnoise(w * 23.0) * 0.5;
+		float drift = vnoise(w * 0.035);
+		vec3 sc = sand_col / max(tint, vec3(0.3)) * (0.94 + 0.035 * ripple + 0.1 * (fine - 0.5) + 0.08 * (drift - 0.5));
+		float shell = step(0.993, hash2(floor(w * 4.0))) * (1.0 - smoothstep(0.1, 0.3, length(fract(w * 4.0) - 0.5)));
+		sc = mix(sc, vec3(0.97, 0.94, 0.9), shell * 0.6);
+		float rel = wy - water_y;
+		float swash = 0.09 + 0.07 * sin(TIME * 0.5 + vnoise(w * 0.04) * 6.0) + 0.03 * sin(TIME * 1.3 + w.x * 0.05);
+		float wetv = 1.0 - smoothstep(swash, swash + wet_band_height, rel);
+		sc = mix(sc, sc * wet_tint_mult, wetv);
+		// the damp a little higher up, drying in patches
+		float damp = (1.0 - smoothstep(swash + 0.2, swash + 0.55, rel)) * smoothstep(0.35, 0.65, vnoise(w * 0.3));
+		sc *= 1.0 - 0.1 * damp;
+		c = mix(c, sc, sand);
+		rough = mix(rough, mix(0.92, 0.16, wetv), sand);
+	}
 	if (detail_on > 0.0 && sea < 0.5) {
 		int layer = 4;
 		float k = 0.8;
@@ -262,13 +340,28 @@ void fragment() {
 		else if (cover == i_ash || cover == i_basalt) { layer = 3; k = 0.85; }
 		else if (cover == i_urban || cover == i_paved || cover == i_town) { layer = 5; k = 0.7; tile = 4.0; }
 		else if (cover == i_lava || cover == i_magma || cover == i_crystal || cover == i_rift || cover == i_snow || cover == i_ice) { k = 0.0; }
+		if (sand > 0.5) { layer = 2; k = 0.45; tile = 5.0; }
 		vec3 d = dtl(layer, w, tile);
 		c *= mix(vec3(1.0), d, k * detail_on);
 		// steep ground is bare rock, whatever grows on the flats (snow keeps its own)
-		float steep_r = 1.0 - normalize(wnorm).y;
+		float steep_r = 1.0 - gn.y;
+		// rock on a cliff is mapped from three sides (triplanar), so it stops smearing down the faces
 		vec3 rk = dtl(6, w, 7.0);
-		float rock_w = smoothstep(0.2, 0.42, steep_r) * (cover == i_snow || cover == i_ice ? 0.0 : 0.85);
-		c = mix(c, c * rk * 0.95, rock_w * detail_on);
+		if (steep_r > 0.1) {
+			vec3 tw = pow(abs(gn), vec3(4.0));
+			tw /= tw.x + tw.y + tw.z;
+			rk = rk * tw.y + dtl(6, vec2(w.y, wy), 7.0) * tw.x + dtl(6, vec2(w.x, wy), 7.0) * tw.z;
+		}
+		// height blend (the Destiny / Unreal way): the weight is pushed by each layer's own relief, so rock shows first through
+		// the ground's low spots and soil lingers in the rock's cracks - a ragged, believable seam, not a straight fade
+		float h_rock = dot(rk, vec3(0.333));
+		float h_gnd = dot(d, vec3(0.333));
+		float base_w = smoothstep(0.14, 0.5, steep_r + (vnoise(w * 0.35) - 0.5) * 0.12);
+		float rock_w = smoothstep(0.35, 0.65, base_w + (h_rock - h_gnd) * 0.9 * base_w * (1.0 - base_w) * 4.0)
+			* (cover == i_snow || cover == i_ice ? 0.0 : 0.85);
+		vec3 seam = c * rk * 0.95;
+		seam *= mix(1.0, 0.72, smoothstep(0.0, 0.5, rock_w) * (1.0 - smoothstep(0.5, 0.9, rock_w)));   // dark soil in the seam
+		c = mix(c, seam, rock_w * detail_on);
 	}
 	float occ = mix(1.0, texture(occ_tex, (wpos - bounds.xy) / bounds.z).r, occ_amt);
 	ALBEDO = clamp(c * tint * mix(0.55, 1.0, occ), 0.0, 1.0);

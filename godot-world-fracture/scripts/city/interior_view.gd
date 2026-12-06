@@ -435,3 +435,10 @@ func environment(ambient: Color, energy := 0.9, bg := Color(0.04, 0.04, 0.05), g
 	key.light_energy = 0.35
 	key.shadow_enabled = false
 	world.add_child(key)
+
+## the guns' echo while this view is open (audio.gd SPACES, Dec 3)
+func _enter_tree() -> void:
+	load("res://scripts/audio/sound.gd").space_push(self, "interior")
+
+func _exit_tree() -> void:
+	load("res://scripts/audio/sound.gd").space_pop(self)

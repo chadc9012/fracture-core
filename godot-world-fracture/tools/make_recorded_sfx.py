@@ -14,6 +14,7 @@ SOURCES.md says where each came from and its licence), so they never ship; only 
     rain, water, waterfall  (loops)       recorded rain, a river, a waterfall
     <gun>_far                             the same guns from a distance (sfx_at plays them past ~30 m)
     step, step_grass/_dirt/_sand/_snow/_water (+ _2, _3), punch, reload, land, door, engine   recorded foley
+    gun_mech (+ _2, _3)                   the player's own gun cycling, laid under each shot (audio.gd gun layers)
 
 Writes audio/sfx/<name>.wav (mono, 24 kHz, 16-bit) like make_sfx.py, whose RECORDED list keeps it from overwriting
 these. Usage: python3 -I tools/make_recorded_sfx.py [name ...]
@@ -208,6 +209,10 @@ CUES = {
     "rain": lambda: ms.seamless(ms.finish(load("oga-rain-loopable-3.wav")[: int(12.15 * SR)], peak=0.85, drive=1.5)),
     # flowing water: the Vistula (CC0) for rivers, boats and the sea's edge
     "water": lambda: loop_from("oga-vistula-river.wav", 12.0, hp_hz=60, peak=0.45),
+    # the player's own gun cycling (bolt / slide clack), three takes, laid under each shot at close range
+    "gun_mech": lambda: mech_cue("rd-metal-close.wav", 1.25),
+    "gun_mech_2": lambda: mech_cue("bb-click-2.wav", 1.0),
+    "gun_mech_3": lambda: mech_cue("rd-metal-close.wav", 1.45),
     # a waterfall's roar (kurt, "Stream & Waterfall", CC-BY 3.0: credited in audio/sfx/LICENSE-waterfall.md)
     "waterfall": lambda: loop_from("oga-kurt-waterfall1.wav", 12.0, hp_hz=40),
 }
@@ -239,6 +244,16 @@ def reload_cue():
     snap = pitch(load("bb-spring-blade-1.wav"), 1.15)[: int(0.22 * SR)]
     x = lay((fade(out_, 0.001, 0.08), 0.55), (at(fade(seat, 0.001, 0.08), 0.3), 0.9), (at(fade(snap, 0.001, 0.1), 0.55), 0.8))
     return norm(fade(x, 0.001, 0.1), 0.9)
+
+
+def mech_cue(src, k=1.0, start=0.0):
+    """the action cycling on the player's own gun (Dec 3, "sound audio ... better then call of duty"): a short, bright
+    metal clack laid under the shot by audio.gd at close range — the bolt, not the bang"""
+    x = pitch(load(src), k)
+    a = int(start * SR)
+    x = x[a: a + int(0.09 * SR)]
+    x = ms.hp(x, 900, 2)
+    return norm(fade(x, 0.001, 0.05), 0.85)
 
 
 def land_cue():

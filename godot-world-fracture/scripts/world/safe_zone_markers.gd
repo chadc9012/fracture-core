@@ -1,6 +1,6 @@
 extends Node3D
 ## The safe zones of the land you walk (safe_zones.gd), as you see them from far off: a tall column of light over each,
-## a ring of glowing posts round its edge and a glow. Unknown ones burn amber, a flare to walk toward; found ones turn green.
+## a ring of glowing posts round its edge, a glow, and a SAFE ZONE sign over it seen through trees. Unknown ones burn amber, a flare to walk toward; found ones turn green.
 ## Placed by arrival_view.gd in the region's world (local coordinates = map − region.origin()).
 
 const SafeZones := preload("res://scripts/world/safe_zones.gd")
@@ -9,7 +9,7 @@ const FOUND := Color(0.35, 1.0, 0.6)
 
 const POSTS := 20
 
-var _marks := {}     # poi id -> { "col": MeshInstance3D, "ring": MeshInstance3D, "light": OmniLight3D }
+var _marks := {}     # poi id -> { "col": MeshInstance3D, "ring": MultiMeshInstance3D, "light": OmniLight3D, "tag": Label3D }
 var map_id := ""
 
 func setup(region: Control, id: String, profile: Dictionary) -> void:
@@ -25,14 +25,14 @@ func setup(region: Control, id: String, profile: Dictionary) -> void:
 		add_child(root)
 		var col := MeshInstance3D.new()
 		var cm := CylinderMesh.new()
-		cm.top_radius = 0.9
-		cm.bottom_radius = 1.6
-		cm.height = 70.0
+		cm.top_radius = 1.8
+		cm.bottom_radius = 2.6
+		cm.height = 120.0
 		cm.radial_segments = 12
 		cm.cap_top = false
 		cm.cap_bottom = false
 		col.mesh = cm
-		col.position.y = 35.0
+		col.position.y = 60.0
 		col.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		root.add_child(col)
 		# the edge of the safe area: a ring of short glowing posts, each standing on the ground where it is
@@ -60,7 +60,19 @@ func setup(region: Control, id: String, profile: Dictionary) -> void:
 		light.omni_range = 18.0
 		light.light_energy = 1.6
 		root.add_child(light)
-		_marks[String(z.id)] = { "col": col, "ring": ring, "light": light }
+		# the sign you follow: always on screen at the same size, seen through the trees (a forest hides the column)
+		var tag := Label3D.new()
+		tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		tag.no_depth_test = true
+		tag.fixed_size = true
+		tag.pixel_size = 0.0012
+		tag.font_size = 30
+		tag.outline_size = 10
+		tag.outline_modulate = Color(0, 0, 0, 0.75)
+		tag.position.y = 7.0
+		tag.render_priority = 10
+		root.add_child(tag)
+		_marks[String(z.id)] = { "col": col, "ring": ring, "light": light, "tag": tag, "name": String(z.name) }
 		paint(String(z.id), SafeZones.is_found(profile, id, String(z.id)))
 
 static func _mat(c: Color, alpha: float) -> StandardMaterial3D:
@@ -83,6 +95,9 @@ func paint(poi_id: String, found: bool) -> void:
 	(mk.col as MeshInstance3D).material_override = _mat(c, 0.32)
 	(mk.ring as MultiMeshInstance3D).material_override = _mat(c, 0.7)
 	(mk.light as OmniLight3D).light_color = c
+	var tag: Label3D = mk.tag
+	tag.text = ("▼\nSAFE ZONE\n%s" % String(mk.name).to_upper()) if found else "▼\nSAFE ZONE"
+	tag.modulate = c
 
 func is_found_colour(poi_id: String) -> bool:
 	if not _marks.has(poi_id):

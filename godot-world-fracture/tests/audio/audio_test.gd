@@ -106,6 +106,27 @@ func _stage2() -> void:
 	ok = ok and a.last == ["sfx", "rifle"]
 	a.sfx_at("hit", Vector3(50, 0, 0), Vector3.ZERO)
 	ok = ok and a.last == ["sfx", "hit"]
+	# the guns' space (Dec 3): gunfire on the Guns bus through a reverb the views set; the player's shot layered
+	var gi := AudioServer.get_bus_index("Guns")
+	var gun_ok := gi >= 0 and AudioServer.get_bus_send(gi) == &"SFX" and AudioServer.get_bus_effect(gi, 0) is AudioEffectReverb
+	gun_ok = gun_ok and a.bus_for("rifle_2") == "Guns" and a.bus_for("sniper_far") == "Guns" and a.bus_for("gun_mech_3") == "Guns" and a.bus_for("hit") == "SFX" and a.bus_for("step_2") == "SFX"
+	var room := Node.new()
+	var lands := Node.new()
+	var street_wet := (AudioServer.get_bus_effect(gi, 0) as AudioEffectReverb).wet
+	a.space_push(lands, "open")
+	a.space_push(room, "interior")
+	gun_ok = gun_ok and a.space == "interior" and (AudioServer.get_bus_effect(gi, 0) as AudioEffectReverb).wet > street_wet
+	a.space_pop(room)
+	gun_ok = gun_ok and a.space == "open" and (AudioServer.get_bus_effect(gi, 0) as AudioEffectReverb).wet < street_wet
+	a.space_pop(lands)
+	gun_ok = gun_ok and a.space == "street"
+	room.free()
+	lands.free()
+	a.gun("rifle", -2.0)
+	gun_ok = gun_ok and a.last == ["sfx", "gun_mech"] and a.played.slice(-2) == ["rifle", "gun_mech"]
+	gun_ok = gun_ok and ResourceLoader.exists("res://audio/sfx/gun_mech.wav") and ResourceLoader.exists("res://audio/sfx/gun_mech_3.wav")
+	print("guns bus, space and layered shot: ", gun_ok)
+	ok = ok and gun_ok
 	a.loop("engine", "engine", -8.0, 1.2)
 	a.loop_set("engine", 1.6, -4.0)
 	a.ambience("nexus-hum")

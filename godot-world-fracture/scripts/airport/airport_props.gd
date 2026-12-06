@@ -12,6 +12,23 @@ const Materials := preload("res://scripts/city/materials.gd")
 
 static var _cache := {}
 
+## the Meshy models of the kit (models/airport/, owner Dec 3: "give me better models"): each imported with its base on
+## y = 0, centred, its working face (screen, seats, the lane's entry, a vehicle's nose) toward +z. Where one is
+## present it stands in for the parts built here; where not (a fresh clone without the models), the built parts do.
+const MODELS := "res://models/airport/"
+
+static func has_model(name: String) -> bool:
+	return ResourceLoader.exists(MODELS + name + ".glb")
+
+static func model(v, name: String, at: Vector3, yaw: float, parent: Node3D = null) -> Node3D:
+	if not has_model(name):
+		return null
+	var n := (load(MODELS + name + ".glb") as PackedScene).instantiate() as Node3D
+	n.position = at
+	n.rotation.y = yaw
+	(parent if parent else v.static_root).add_child(n)
+	return n
+
 static func _steel() -> Material:
 	return _pbr("metal_plate_02", Color(0.82, 0.84, 0.88), 1.0, 0.35, 0.9)
 
@@ -51,16 +68,36 @@ static func _screen(c: Color) -> Material:
 shader_type spatial;
 render_mode unshaded;
 uniform vec3 tint : source_color = vec3(0.2, 0.6, 1.0);
-float h(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float h(float n) { return fract(sin(n * 12.9898) * 43758.5453); }
+// a rounded bar from x0 to x1 at the centre of a row band, antialiased
+float bar(vec2 uv, float x0, float x1, float y, float th) {
+	float aa = fwidth(uv.y) * 1.5 + fwidth(uv.x);
+	float dx = max(x0 - uv.x, uv.x - x1);
+	float d = max(dx, abs(uv.y - y) - th);
+	return 1.0 - smoothstep(-aa, aa, d);
+}
 void fragment() {
-	vec2 uv = UV;
-	vec3 bg = mix(vec3(0.02, 0.04, 0.09), tint * 0.25, uv.y * 0.6);
-	float row = floor(uv.y * 9.0);
-	float bar = step(0.25, fract(uv.y * 9.0)) * step(fract(uv.y * 9.0), 0.75);
-	float len = 0.3 + 0.6 * h(vec2(row, 3.0));
-	float txt = bar * step(0.08, uv.x) * step(uv.x, len) * step(0.5, h(floor(vec2(uv.x * 40.0, row))));
-	float head = step(0.82, uv.y) * 0.9;
-	ALBEDO = bg + tint * head * 0.6 + vec3(0.85, 0.92, 1.0) * txt * 0.8;
+	vec2 uv = fract(UV * vec2(3.0, 2.0));      // the face's own 0..1 (BoxMesh lays faces 3 x 2)
+	uv.y = 1.0 - uv.y;
+	vec3 bg = mix(vec3(0.015, 0.03, 0.07), tint * 0.18, uv.y);
+	vec3 c = bg;
+	// the header band with the airline colour and a title line
+	float head = smoothstep(0.80, 0.805, uv.y);
+	c = mix(c, tint * 0.75, head);
+	c = mix(c, vec3(0.95), bar(uv, 0.08, 0.46, 0.89, 0.025));
+	// rows of soft text: each row three words of varied length
+	for (int r = 0; r < 6; r++) {
+		float y = 0.70 - float(r) * 0.11;
+		float x = 0.08;
+		for (int w = 0; w < 3; w++) {
+			float len = 0.08 + 0.16 * h(float(r * 7 + w) + 1.3);
+			c = mix(c, vec3(0.82, 0.9, 1.0), bar(uv, x, x + len, y, 0.016) * 0.85);
+			x += len + 0.05;
+		}
+		// a status chip at the right of every other row
+		if (r % 2 == 0) { c = mix(c, tint, bar(uv, 0.80, 0.92, y, 0.022)); }
+	}
+	ALBEDO = c;
 }
 """
 		var m := ShaderMaterial.new()
@@ -122,11 +159,17 @@ static func xray_lane(v, at: Vector3, yaw: float, accent: Color) -> Array:
 	var rubber := _flat(Color(0.04, 0.04, 0.045), 0.9)
 	# the divest table: stainless top, bins on it and a stack at its head
 	v._box(Vector3(0.9, 0.04, 2.6), Vector3(0, 0.9, -1.3), steel, g)
-	v._box(Vector3(0.86, 0.75, 2.5), Vector3(0, 0.45, -1.3), _flat(Color(0.3, 0.32, 0.36), 0.5, 0.6), g)
+	v._box(Vector3(0.86, 0.75, 2.5), Vector3(0, 0.45, -1.3), _pbr("metal_plate_02", Color(0.72, 0.74, 0.78), 1.0, 0.45, 0.85), g)
+	v._box(Vector3(0.88, 0.06, 2.52), Vector3(0, 0.05, -1.3), _flat(Color(0.12, 0.12, 0.14), 0.7), g)     # the kick plate
 	for k in 3:
 		bin(v, g, Vector3(0, 0.92, -0.4 - k * 0.75), 0.0)
 	for k in 6:
 		bin(v, g, Vector3(0, 0.92 + k * 0.03, 0.25), 0.0)
+	out.append(_aabb(g, Vector3(0, 0.5, -1.3), Vector3(0.9, 1.0, 2.6)))
+	if model(v, "xray", Vector3(0, 0, -2.6 - 2.17), PI * 0.5, g):
+		# the Meshy X-ray (4.34 m: infeed rollers, the tunnel with its curtains, the outfeed; the officer's screen to +x)
+		out.append(_aabb(g, Vector3(0, 0.9, -4.77), Vector3(1.8, 1.8, 4.34)))
+		return out
 	# infeed rollers
 	_rollers(v, g, Vector3(0, 0, -2.6), 1.6, 0.8, 0.88)
 	# the scanner: a 2.6 m housing with a 0.65 x 0.45 tunnel through it
@@ -158,13 +201,23 @@ static func xray_lane(v, at: Vector3, yaw: float, accent: Color) -> Array:
 		mon.rotation.y = 0.15 * (k * 2 - 1)
 		v._box(Vector3(0.05, 0.2, 0.05), Vector3(1.25, 0.88, sz + 0.35 + k * 0.52), steel, g)
 	out.append(_aabb(g, Vector3(1.05, 0.4, sz + 0.6), Vector3(0.6, 0.8, 1.0)))
-	out.append(_aabb(g, Vector3(0, 0.5, -1.3), Vector3(0.9, 1.0, 2.6)))
 	return out
 
 ## the body scanner (advanced imaging): a platform with the yellow footprints, two curved arms either side, a canopy,
 ## light strips. The walk-through for a lane `w` wide (the lane gate sits in it).
 static func body_scanner(v, at: Vector3, yaw: float, w: float, accent: Color) -> Array:
 	var g := _group(v, at, yaw)
+	if model(v, "body-scanner", Vector3.ZERO, 0.0, g):
+		# the Meshy scanner (1.33 m wide, 1.44 deep) in the lane's gap, glass panels closing the rest of it
+		var half := 0.67
+		for s in [-1.0, 1.0]:
+			var fw := w * 0.5 - half
+			v._box(Vector3(fw, 2.2, 0.06), Vector3(s * (half + fw * 0.5), 1.1, 0), v._glass(Color(0.75, 0.85, 0.95)), g)
+			v._box(Vector3(fw, 0.06, 0.1), Vector3(s * (half + fw * 0.5), 2.2, 0), _steel(), g)
+		v._box(Vector3(0.03, 1.8, 0.05), Vector3(-half - 0.02, 1.1, 0.73), _glow(accent, 2.2), g)
+		v._box(Vector3(0.03, 1.8, 0.05), Vector3(half + 0.02, 1.1, 0.73), _glow(accent, 2.2), g)
+		return [_aabb(g, Vector3(-(w * 0.25 + half * 0.5), 1.15, 0), Vector3(w * 0.5 - half + 0.2, 2.3, 1.44)),
+			_aabb(g, Vector3(w * 0.25 + half * 0.5, 1.15, 0), Vector3(w * 0.5 - half + 0.2, 2.3, 1.44))]
 	var shell := _flat(Color(0.9, 0.91, 0.93), 0.3, 0.15)
 	var trim := _flat(Color(0.16, 0.17, 0.2), 0.4, 0.4)
 	var glass: Material = v._glass(Color(0.75, 0.85, 0.95))
@@ -233,6 +286,9 @@ static func recompose(v, at: Vector3, yaw: float) -> Array:
 ## belt behind running to the wall, the agent's screen, the airline screen on a post. 2 m wide.
 static func checkin_position(v, at: Vector3, yaw: float, accent: Color, night: bool) -> Array:
 	var g := _group(v, at, yaw)
+	if model(v, "checkin-counter", Vector3(0, 0, 0.47), 0.0, g):
+		# the Meshy position (1.9 m wide: counter, agent screen, bag scale, the takeaway belt 3 m back to the wall)
+		return [_aabb(g, Vector3(0, 0.6, 0.47), Vector3(1.9, 1.2, 4.45))]
 	var face := _flat(Color(0.93, 0.94, 0.96) if not night else Color(0.12, 0.12, 0.16), 0.3, 0.2)
 	var top := _flat(Color(0.2, 0.21, 0.24), 0.25, 0.5)
 	var rubber := _flat(Color(0.05, 0.05, 0.055), 0.85)
@@ -262,6 +318,9 @@ static func checkin_position(v, at: Vector3, yaw: float, accent: Color, night: b
 ## a self-service kiosk: a slim pedestal with a tilted touchscreen, a printer slot and a card reader
 static func kiosk(v, at: Vector3, yaw: float, accent: Color) -> Array:
 	var g := _group(v, at, yaw)
+	if model(v, "kiosk", Vector3.ZERO, 0.0, g):
+		# the Meshy kiosk (0.57 x 0.44 x 1.65: touchscreen, printer, card and passport readers)
+		return [_aabb(g, Vector3(0, 0.8, 0), Vector3(0.57, 1.65, 0.44))]
 	var shell := _flat(Color(0.92, 0.93, 0.95), 0.3, 0.2)
 	var dark := _flat(Color(0.12, 0.13, 0.16), 0.35, 0.4)
 	v._box(Vector3(0.55, 0.05, 0.45), Vector3(0, 0.025, 0), dark, g)
@@ -283,6 +342,9 @@ static func kiosk(v, at: Vector3, yaw: float, accent: Color) -> Array:
 ## a power outlet box at the end. Centred on `at`, facing +z.
 static func beam_seats(v, at: Vector3, yaw: float, n: int, seat_col: Color) -> Array:
 	var g := _group(v, at, yaw)
+	if n >= 4 and model(v, "gate-seats", Vector3.ZERO, 0.0, g):
+		# the Meshy row of four (2.34 m x 0.61, leather and chrome)
+		return [_aabb(g, Vector3(0, 0.45, 0), Vector3(2.34, 0.9, 0.62))]
 	var steel := _steel()
 	var seat := _flat(seat_col, 0.45, 0.1)
 	var arm := _flat(Color(0.75, 0.77, 0.8), 0.2, 0.9)
@@ -420,6 +482,33 @@ static func jet_bridge(v, from: Vector3, door: Vector3, height: float, accent: C
 	return out
 
 # --------------------------------------------------------------------------------------------- the apron
+## the Meshy ground equipment (owner's rule: vehicles are Meshy only): each model's nose lies along -x, so a yaw of
+## PI/2 puts it toward +z. `facing` is the world direction of the nose. Returns its blocking box, or null without it.
+const VEHICLES := { "baggage-tug": Vector3(3.9, 1.9, 1.5), "baggage-cart": Vector3(3.5, 1.9, 1.3),
+	"belt-loader": Vector3(6.3, 3.0, 2.5), "fuel-truck": Vector3(7.8, 3.4, 2.8), "stairs-truck": Vector3(6.3, 5.2, 2.3) }
+
+static func vehicle(v, name: String, at: Vector3, facing: float) -> Variant:
+	var n := model(v, name, at, facing + PI * 0.5)
+	if n == null:
+		return null
+	var sz: Vector3 = VEHICLES[name]
+	var along := Vector3(sin(facing), 0, cos(facing)).abs()
+	var ext := along * sz.x + Vector3(along.z, 0, along.x) * sz.z
+	return AABB(at - Vector3(ext.x * 0.5, 0, ext.z * 0.5), Vector3(ext.x, sz.y, ext.z))
+
+## a stand's turnaround: the belt loader at the forward hold, a tug with two bag carts, the fuel truck ahead of the
+## wing, the stairs truck at the aft door. `p` is the parked aircraft's centre (its nose toward +z, the jet bridge to +x)
+static func turnaround(v, p: Vector3) -> Array:
+	var out: Array = []
+	for b in [vehicle(v, "belt-loader", p + Vector3(-5.2, 0, 10.0), -PI * 0.5),
+			vehicle(v, "baggage-tug", p + Vector3(-9.5, 0, 14.0), 0.0),
+			vehicle(v, "baggage-cart", p + Vector3(-9.5, 0, 9.6), 0.0),
+			vehicle(v, "baggage-cart", p + Vector3(-9.5, 0, 5.6), 0.0),
+			vehicle(v, "fuel-truck", p + Vector3(-15.5, 0, 6.0), 0.0),
+			vehicle(v, "stairs-truck", p + Vector3(5.2, 0, -14.0), -PI * 0.5)]:
+		if b != null:
+			out.append(b)
+	return out
 ## a stand's paint beyond the lead-in and stop bar (_airstrip has those): the stand number by the nose, the red safety
 ## envelope round the parked aircraft (`half` m either side of the centre line, `depth` m back), the white
 ## equipment-restraint line across the nose that ground vehicles stay behind

@@ -185,14 +185,36 @@ const CAM_OUT := 5.0
 var _coyote := 0.0
 var _jump_buf := 0.0
 var fov_kick := 0.0
+## at the wheel (street_slice.gd sets these each frame it drives, 0 on foot): the view widens with the car's speed — up to
+## FOV_DRIVE at its top speed — and FOV_NOS more on the nitrous
+const FOV_DRIVE := 9.0
+const FOV_NOS := 4.5
+var drive_top := 0.0
+var drive_boost := false
 var _pace_kick := 0.0
 var fov_by_gun := false
 var _fov_applied := 0.0
 var _dip := 0.0
 var _dip_v := 0.0
 var _cam_len := -1.0
+## the seat hand-off (owner, Dec 5): getting into or out of a vehicle eases the camera's pivot and distance from where
+## they were to the new ones over HAND_OFF seconds (smoothstep), instead of snapping to the roof or to the kerb
+const HAND_OFF := 0.4
+var _hand_t := 1.0
+var _hand_pivot := Vector3.ZERO
+var _hand_dist := 0.0
+var _last_pivot := Vector3.INF
+var _last_dist := 0.0
 ## a quick view tick (degrees, eases back): a kill confirmed zooms in a hair (gunplay.gd)
 var _punch := 0.0
+## the aim assist's slowdown (gunplay.gd sets it each frame from aim_assist.gd; 1 = untouched) and this frame's look drag
+var look_scale := 1.0
+## a shot's camera roll (gunplay.gd visual kick): rad, eases back at once; never moves where the crosshair points
+var _vk_roll := 0.0
+
+func visual_kick(roll: float) -> void:
+	_vk_roll = clampf(_vk_roll + roll, -0.04, 0.04)
+var look_in := Vector2.ZERO
 
 func punch_fov(deg: float) -> void:
 	_punch = clampf(_punch + deg, -6.0, 6.0)
@@ -208,7 +230,10 @@ func _land_impact(speed: float) -> void:
 ## the view's width by pace (degrees over the base), eased toward its target
 func _step_fov(dt: float) -> void:
 	var want := 0.0
-	if parkour:
+	if drive_top > 0.0:
+		var vs := Vector2(velocity.x, velocity.z).length()
+		want = FOV_DRIVE * clampf((vs - 8.0) / maxf(drive_top - 8.0, 1.0), 0.0, 1.0) + (FOV_NOS if drive_boost else 0.0)
+	elif parkour:
 		var sp := Vector2(velocity.x, velocity.z).length()
 		want = FOV_SPRINT * clampf((sp - RUN) / (SPRINT - RUN), 0.0, 1.0)
 		if tactical:
@@ -623,7 +648,8 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 	if parkour:
 		_gather_near()
 	# look
-	var sens := Settings.sensitivity()
+	var sens := Settings.sensitivity() * look_scale
+	look_in = look
 	cam_yaw -= look.x * 0.0045 * sens
 	cam_pitch = clampf(cam_pitch - look.y * 0.0035 * sens * (-1.0 if Settings.invert() else 1.0), -0.9, 0.45)
 	# the camera looks along -Z of its yaw: forward on the stick walks away from the camera
@@ -918,6 +944,77 @@ func _slide(to: Vector2, from: Vector2, y: float) -> Vector2:
 
 ## what plays when the body stands still: "idle", or a job idle (work_idle.gd) set by whoever drives the mover
 var idle_clip := "idle"
+# captured locomotion (owner, Dec 3: Mixamo walk / run / sprint): the rifle 8-way set blended by pace and by the
+# direction of travel against the way the body faces (a strafe plays the side-step, a back-pedal the walk backward)
+# over the body's own key-posed cycles. Each clip's playback rate keeps the planted foot under the body: the ground
+# speed over the pace the clip was captured at (LOCO_PACE, m/s, measured off the Mixamo previews' travel).
+const LOCO_PACE := { "loco_walk": 1.45, "loco_walk_back": 1.25, "loco_strafe_left": 1.3, "loco_strafe_right": 1.3,
+	"loco_run": 3.7, "loco_run_back": 3.2, "loco_sprint": 6.2 }
+var _loco_clips := {}
+var _loco_sk: Skeleton3D = null
+
+func _loco_ready() -> bool:
+	if not _mocap() or not MoveClips.has("loco_walk"):
+		return false
+	if _loco_sk != rig.skeleton or _loco_clips.is_empty():
+		_loco_sk = rig.skeleton
+		_loco_clips = {}
+		for n in ["loco_idle", "loco_walk", "loco_walk_back", "loco_strafe_left", "loco_strafe_right", "loco_run", "loco_run_back", "loco_sprint"]:
+			var a := MoveClips.clip(n, rig.skeleton)
+			if a:
+				_loco_clips[n] = a
+	return _loco_clips.has("loco_walk")
+
+## the weights for a ground speed, a sprint and the direction of travel in the body's frame (fwd, side: right +)
+static func loco_weights(speed: float, sprint: bool, fwd: float, side: float) -> Dictionary:
+	var moving := smoothstep(0.12, 0.6, speed)
+	var w := { "loco_idle": 1.0 - moving }
+	if moving <= 0.0:
+		return w
+	var dl := Vector2(side, fwd)
+	if dl.length() < 0.01:
+		dl = Vector2(0, 1)
+	dl = dl.normalized()
+	var f := maxf(dl.y, 0.0)
+	var b := maxf(-dl.y, 0.0)
+	var r := maxf(dl.x, 0.0)
+	var l := maxf(-dl.x, 0.0)
+	var sum := f + b + r + l
+	f /= sum; b /= sum; r /= sum; l /= sum
+	var run_k := smoothstep(2.2, 4.2, speed)
+	var spr_k := smoothstep(5.4, 6.6, speed) * f if sprint else 0.0
+	var walk_k := (1.0 - run_k) * moving
+	run_k *= moving * (1.0 - spr_k)
+	spr_k *= moving
+	w["loco_walk"] = walk_k * f
+	w["loco_walk_back"] = walk_k * b
+	w["loco_run"] = run_k * f
+	w["loco_run_back"] = run_k * b
+	# side steps: the strafe walks carry the run's sideways share too, played faster
+	w["loco_strafe_left"] = (walk_k + run_k) * l
+	w["loco_strafe_right"] = (walk_k + run_k) * r
+	w["loco_sprint"] = spr_k
+	return w
+
+func _locomotion(speed: float, sprint: bool, off: bool) -> void:
+	if not rig or not rig.action:
+		return
+	if off or (slide_t > 0.0) or not _loco_ready():
+		if rig.action.locomotion_on():
+			rig.action.locomotion_off()
+		return
+	var flat := Vector3(velocity.x, 0, velocity.z)
+	var fw := Vector3(sin(heading), 0, cos(heading))
+	var rt := fw.cross(Vector3.UP)
+	var d := flat.normalized() if flat.length() > 0.05 else fw
+	var w := loco_weights(speed, sprint, d.dot(fw), d.dot(rt))
+	if not armed_pose:
+		w["loco_idle"] = 0.0   # no gun out: the body's own idle stands, and the arms keep its swing (below)
+	var rates := {}
+	for n in LOCO_PACE:
+		rates[n] = clampf(speed / float(LOCO_PACE[n]), 0.6, 1.8)
+	rig.action.locomotion(_loco_clips, w, rates, armed_pose)
+
 func _animate(speed: float, sprint: bool) -> void:
 	if not rig or not rig.anim:
 		return
@@ -948,6 +1045,7 @@ func _animate(speed: float, sprint: bool) -> void:
 		return   # the captured slide plays out; the crouch takes over as it ends
 	var clip := idle_clip if rig.anim.has_animation(idle_clip) else "idle"
 	var crouch_clip := crouched and not guard and _mocap()
+	_locomotion(speed, sprint and not crouch_clip, crouch_clip)
 	if crouch_clip:
 		# the captured crouch: the rifle set with a gun out, aiming crouched when the sights are up or in a fight
 		var mo := ""
@@ -982,6 +1080,14 @@ func _animate(speed: float, sprint: bool) -> void:
 	else:
 		anim.speed_scale = 1.0
 
+## start an eased camera hand-off from the view as it is now (street_slice.gd: enter_car / exit_car)
+func hand_off() -> void:
+	if _last_pivot == Vector3.INF:
+		return
+	_hand_t = 0.0
+	_hand_pivot = _last_pivot
+	_hand_dist = _last_dist
+
 func _place_camera(dt: float) -> void:
 	if not cam:
 		return
@@ -992,10 +1098,18 @@ func _place_camera(dt: float) -> void:
 		_dip_v += (-DIP_W * DIP_W * _dip - 2.0 * DIP_W * _dip_v) * h
 		_dip += _dip_v * h
 	var pivot := position + cam_pivot - Vector3(0, 0.5 * _crouch_k, 0) + Vector3(0, _dip, 0)
+	var dist := cam_dist
+	if _hand_t < 1.0:
+		_hand_t = minf(1.0, _hand_t + minf(dt, 0.1) / HAND_OFF)
+		var e := _hand_t * _hand_t * (3.0 - 2.0 * _hand_t)
+		pivot = _hand_pivot.lerp(pivot, e)
+		dist = lerpf(_hand_dist, cam_dist, e)
+	_last_pivot = pivot
+	_last_dist = dist
 	var pitch := clampf(cam_pitch + recoil, -0.9, 0.6)
 	var back := Vector3(sin(cam_yaw) * cos(pitch), -sin(pitch), cos(cam_yaw) * cos(pitch))
 	var side := Vector3(cos(cam_yaw), 0, -sin(cam_yaw)) * CAM_SIDE
-	var want := pivot + back * cam_dist * (1.0 - 0.4 * ads_blend) + side * (1.0 + 0.3 * ads_blend)
+	var want := pivot + back * dist * (1.0 - 0.4 * ads_blend) + side * (1.0 + 0.3 * ads_blend)
 	# keep the camera out of the walls: pull it in along the bounds, and never below the ground
 	want.x = clampf(want.x, bounds.position.x + 0.3, bounds.end.x - 0.3)
 	want.z = clampf(want.z, bounds.position.y + 0.3, bounds.end.y - 0.3)
@@ -1018,6 +1132,9 @@ func _place_camera(dt: float) -> void:
 	if not cam.is_inside_tree():
 		return   # a camera not yet in a scene (a headless test): placed, not aimed
 	cam.look_at(pivot + side * 0.6 + Vector3(0, 0.1, 0))
+	if absf(_vk_roll) > 0.0002:
+		cam.rotate_object_local(Vector3(0, 0, 1), _vk_roll)   # roll about the view axis: the crosshair's point stays put
+		_vk_roll *= exp(-16.0 * minf(dt, 0.1))
 	if shake > 0.001:
 		# a fast rumble plus a jolt, both fading with the shake (squared, so a big hit kicks and a small one tickles)
 		_shake_t += maxf(dt, 0.016)

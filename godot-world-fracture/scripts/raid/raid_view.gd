@@ -1180,7 +1180,7 @@ func _raid_cleared() -> void:
 	var extra := ""
 	if rw.item != "":
 		var gear := Gear.load_save()
-		gear.items.append({ "id": "drop-%d" % int(gear.next_id), "name": String(rw.item), "slot": "primary", "element": "Null", "frame": "SNIPER", "cls": "", "rarity": "Exotic", "power": int(Gear.operator_power(gear, int(p.level))) + 30, "level": 1, "source": "Raid 01 · The Hollow Star" })
+		gear.items.append({ "id": "drop-%d" % int(gear.next_id), "name": String(rw.item), "slot": Gear.slot_for_frame("SNIPER"), "element": "Null", "frame": "SNIPER", "cls": "", "rarity": "Exotic", "power": int(Gear.operator_power(gear, int(p.level))) + 30, "level": 1, "source": "Raid 01 · The Hollow Star" })
 		gear.next_id = int(gear.next_id) + 1
 		Gear.save(gear)
 		extra = "\nRELIC  %s\nTITLE  %s" % [rw.item, rw.title]
@@ -1214,6 +1214,11 @@ func _end_panel(head: String, body: String, button: String, act: Callable) -> vo
 # along with its viewport made the renderer look up a material it had already let go ('Parameter "material" is null',
 # bug sweep Nov 9)
 func _exit_tree() -> void:
+	load("res://scripts/audio/sound.gd").space_pop(self)
 	if is_instance_valid(world):
 		for c in world.get_children():
 			c.free()
+
+## the guns' echo while this view is open (audio.gd SPACES, Dec 3)
+func _enter_tree() -> void:
+	load("res://scripts/audio/sound.gd").space_push(self, "interior")

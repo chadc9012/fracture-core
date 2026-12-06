@@ -9,6 +9,20 @@ static func sfx(name: String, volume_db := 0.0, jitter := 0.08) -> void:
 	if inst:
 		inst.sfx(name, volume_db, jitter)
 
+## the player's own shot, layered (audio.gd `gun`): the gun and the action cycling under it
+static func gun(cue: String, volume_db := 0.0) -> void:
+	if inst:
+		inst.gun(cue, volume_db)
+
+## where the player is, for the guns' echo (audio.gd SPACES: street / interior / open); pop it when the view closes
+static func space_push(owner: Object, kind: String) -> void:
+	if inst:
+		inst.space_push(owner, kind)
+
+static func space_pop(owner: Object) -> void:
+	if inst:
+		inst.space_pop(owner)
+
 static func sfx_at(name: String, at: Vector3, from: Vector3, volume_db := 0.0) -> void:
 	if inst:
 		inst.sfx_at(name, at, from, volume_db)

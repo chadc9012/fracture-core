@@ -1,16 +1,86 @@
 {
   "_about": "Which model each worn weapon shows (gear_store.gd model_for): an item takes `names[item name]` if listed, else the exotic model for an exotic of these frames, else one of `frames[frame]` picked by a hash of its name, so every item of a frame keeps the same look and different items differ. Files are models/weapons/<file>; a file that is not there yet falls back to the frame's own model (weapons.gd FRAMES). Melee items show holstered (gunplay.gd _melee). Nov 28 2026, owner: \"i want more weapons and armor\".",
   "frames": {
-    "AUTO": ["rifle.glb", "bullpup.glb"],
-    "SNIPER": ["rifle-sniper.glb", "sniper-am.glb"],
-    "SHOTGUN": ["shotgun.glb", "shotgun-combat.glb"],
-    "SMG": ["rifle-smg.glb", "smg-plasma.glb"],
-    "SIDEARM": ["pistol.glb", "revolver.glb"],
-    "FUSION": ["rifle-fusion.glb", "fusion-rifle.glb"],
-    "LMG": ["lmg.glb", "heavy.glb"],
-    "HEAVY": ["heavy.glb", "launcher.glb"],
-    "melee": ["sword.glb", "axe.glb", "spear.glb", "katana.glb"]
+    "AUTO": [
+      "rifle.glb",
+      "bullpup.glb"
+    ],
+    "SNIPER": [
+      "rifle-sniper.glb",
+      "sniper-am.glb"
+    ],
+    "SHOTGUN": [
+      "shotgun.glb",
+      "shotgun-combat.glb"
+    ],
+    "SMG": [
+      "rifle-smg.glb",
+      "smg-plasma.glb"
+    ],
+    "SIDEARM": [
+      "pistol.glb",
+      "revolver.glb"
+    ],
+    "FUSION": [
+      "rifle-fusion.glb",
+      "fusion-rifle.glb"
+    ],
+    "LMG": [
+      "lmg.glb",
+      "heavy.glb"
+    ],
+    "HEAVY": [
+      "heavy.glb",
+      "launcher.glb"
+    ],
+    "melee": [
+      "sword.glb",
+      "axe.glb",
+      "spear.glb",
+      "katana.glb"
+    ],
+    "COMBAT_SHOTGUN": [
+      "shotgun-combat.glb"
+    ],
+    "AUTO_SHOTGUN": [
+      "shotgun-auto.glb"
+    ],
+    "PULSE": [
+      "pulse-rifle.glb"
+    ],
+    "TRACE": [
+      "trace-rifle.glb"
+    ],
+    "HEAVY_SNIPER": [
+      "sniper-am.glb"
+    ],
+    "RAILGUN": [
+      "railgun.glb"
+    ],
+    "MINIGUN": [
+      "minigun.glb"
+    ],
+    "ROCKET": [
+      "rocket-launcher.glb",
+      "launcher.glb"
+    ],
+    "GL": [
+      "grenade-launcher.glb",
+      "launcher.glb"
+    ],
+    "melee:energy_blade": [
+      "energy-sword.glb"
+    ]
   },
-  "exotic": { "frames": ["AUTO", "SNIPER", "FUSION"], "file": "relic-rifle.glb" },
-  "names": { "Hollow Star Lens": "relic-rifle.glb" }
+  "exotic": {
+    "frames": [
+      "AUTO",
+      "SNIPER",
+      "FUSION"
+    ],
+    "file": "relic-rifle.glb"
+  },
+  "names": {
+    "Hollow Star Lens": "relic-rifle.glb"
+  }
 }

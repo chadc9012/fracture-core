@@ -547,3 +547,10 @@ func _safe_step(dt: float) -> void:
 			gunplay.resupply()
 		safe_here = now
 		enemies.safe = now != ""
+
+## the guns' echo while this view is open (audio.gd SPACES, Dec 3)
+func _enter_tree() -> void:
+	load("res://scripts/audio/sound.gd").space_push(self, "open")
+
+func _exit_tree() -> void:
+	load("res://scripts/audio/sound.gd").space_pop(self)

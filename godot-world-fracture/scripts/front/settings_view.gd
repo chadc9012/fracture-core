@@ -86,6 +86,30 @@ func _ready() -> void:
 	inv.button_pressed = bool(s.invert_look)
 	inv.toggled.connect(func(on: bool): Store.set_value("invert_look", on))
 	box.add_child(inv)
+	# aim assist (aim_assist.gd): thumbs and controllers only — a mouse never gets it
+	var al := Label.new()
+	al.text = "Aim assist (touch and controller)"
+	al.add_theme_font_size_override("font_size", 14)
+	box.add_child(al)
+	var arow := HBoxContainer.new()
+	arow.add_theme_constant_override("separation", 8)
+	var aa_buttons: Array[Button] = []
+	for opt in ["off", "standard", "strong"]:
+		var ab := Button.new()
+		ab.text = String(opt).to_upper()
+		ab.toggle_mode = true
+		ab.custom_minimum_size = Vector2(150, 44)
+		ab.button_pressed = String(s.get("aim_assist", "standard")) == opt
+		ab.pressed.connect(func():
+			Store.set_value("aim_assist", opt)
+			for g in get_tree().get_nodes_in_group("gunplay"):
+				if g.has_method("refresh_assist"):
+					g.refresh_assist()
+			for other in aa_buttons:
+				other.button_pressed = other == ab)
+		aa_buttons.append(ab)
+		arow.add_child(ab)
+	box.add_child(arow)
 	var simple := CheckButton.new()
 	simple.text = "Simple phone HUD (move, look, fire, enter)"
 	simple.button_pressed = bool(s.simple_hud)

@@ -216,6 +216,11 @@ void fragment() {
 		c.rgb = mix(c.rgb, bt * 1.05, trunk * 0.85 * bark_on);
 	}
 	ALBEDO = c.rgb;
+	// the sun through the leaves (owner's foliage guide, Dec 5): a leaf is thin, so where the light is behind it the canopy
+	// glows a warm yellow-green instead of going flat dark — the leaf texels only (greener than red), not the bark, and
+	// more toward the crown's outer tips. BACKLIGHT is the engine's own transmission term: it shows only against the sun.
+	float leafy = smoothstep(0.98, 1.2, c.g / max(c.r, 0.02)) * (1.0 - bark_on * (1.0 - smoothstep(0.35, 0.6, lp.y / tree_h)));
+	BACKLIGHT = c.rgb * vec3(1.05, 1.1, 0.62) * 0.6 * leafy * (0.55 + 0.45 * smoothstep(0.3, 1.0, lp.y / tree_h));
 """ + ("	ALPHA = c.a;\n	ALPHA_SCISSOR_THRESHOLD = scissor;\n" if cut else "") + """	if (has_normal) { NORMAL_MAP = texture(normal_tex, UV).rgb; NORMAL_MAP_DEPTH = normal_scale; }
 	ROUGHNESS = has_rough_tex ? rough * dot(texture(rough_tex, UV), rough_chan) : rough;
 	METALLIC = has_metal_tex ? metal * dot(texture(metal_tex, UV), metal_chan) : metal;
@@ -270,6 +275,12 @@ static func plant(r: Node, trees: Array[Transform3D]) -> Array[Transform3D]:
 		var list: Array[Transform3D] = by[k]
 		if list.is_empty():
 			continue
+		# no forest stands bolt upright (owner's foliage guide, Dec 5): palms lean 5-15 degrees the way the coast's wind
+		# bent them, broadleaf trees a few degrees, each its own way
+		if k == "palm":
+			list = _lean(list, 5.0, 15.0)
+		elif k == "oak" or k == "cherry" or k == "baobab":
+			list = _lean(list, 0.0, 4.0)
 		match k:
 			"oak":
 				var lods := tree_lods("broadleaf", 10.0)
@@ -473,6 +484,18 @@ static func root_mesh() -> Mesh:
 		_cyl(st, 0.07, 0.2, len, 5, Transform3D(basis, mid))
 	st.generate_normals()
 	return st.commit()
+
+## each tree tipped `lo`-`hi` degrees about a horizontal axis from a hash of where it stands (the same every visit); its
+## foot stays put and the lean sinks it a touch so the low side of the trunk never lifts off a slope
+static func _lean(list: Array[Transform3D], lo: float, hi: float) -> Array[Transform3D]:
+	var out: Array[Transform3D] = []
+	for t in list:
+		var h1 := fposmod(sin(t.origin.x * 3.17 + t.origin.z * 9.71) * 24634.63, 1.0)
+		var h2 := fposmod(sin(t.origin.x * 7.31 - t.origin.z * 2.93) * 51732.17, 1.0)
+		var ang := deg_to_rad(lerpf(lo, hi, h1))
+		var axis := Vector3(cos(h2 * TAU), 0.0, sin(h2 * TAU))
+		out.append(Transform3D(Basis(axis, ang) * t.basis, t.origin - Vector3(0, sin(ang) * 0.3, 0)))
+	return out
 
 static func _rescale(list: Array[Transform3D], k: float) -> Array[Transform3D]:
 	var out: Array[Transform3D] = []
@@ -719,16 +742,61 @@ static func arch_mesh() -> Mesh:
 	st.generate_normals()
 	return st.commit()
 
+## Rock in its land (owner's environment guide, Dec 5): moss and lichen gather where rock faces the sky in the wet lands,
+## and rock at the waterline is dark and glossy with the wet, the splash band fading up from the sea. Every rock material
+## here takes it — the arches, caves and mesas (rock_material) and the boulder piles (talus). region_3d sets the land's
+## two numbers before it builds (dress_for).
+static var moss := 0.0
+static var water_y := -100000.0
+const MOSS := {"veridan": 0.55, "riverdale": 0.5, "old-harrow": 0.6, "eldergrove": 0.8, "swamps": 0.9, "skyhaven": 0.45,
+	"goldenreach": 0.3, "storm": 0.55, "azure-isles": 0.25, "shattered-reefs": 0.2, "frontier": 0.5, "aurora-gate": 0.15}
+static func dress_for(r: Node) -> void:
+	moss = float(MOSS.get(String(r.map_id), 0.0))
+	water_y = float(r._water)
+
+const DRESS_GLSL := """
+uniform float moss = 0.0;
+uniform float water_y = -100000.0;
+float dress_n(vec2 p) { return fract(sin(dot(floor(p), vec2(12.9898, 78.233))) * 43758.5453); }
+float dress_noise(vec2 p) {
+	vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
+	return mix(mix(dress_n(i), dress_n(i + vec2(1, 0)), u.x), mix(dress_n(i + vec2(0, 1)), dress_n(i + vec2(1, 1)), u.x), u.y);
+}
+// rock albedo and roughness in, moss and wet out: `wn` the world normal, `wp` the world position
+void dress(inout vec3 a, inout float r, vec3 wn, vec3 wp) {
+	if (moss > 0.0) {
+		float br = dress_noise(wp.xz * 0.9 + wp.y * 0.4) * 0.6 + dress_noise(wp.xz * 3.1) * 0.4;
+		float m = smoothstep(0.5, 0.85, wn.y + (br - 0.5) * 0.5) * moss;
+		// a little on the shaded flanks too, where the damp holds
+		m = max(m, smoothstep(0.62, 0.8, br) * smoothstep(-0.1, 0.4, wn.y) * moss * 0.45);
+		vec3 mc = mix(vec3(0.13, 0.2, 0.06), vec3(0.3, 0.36, 0.12), dress_noise(wp.xz * 5.3));
+		a = mix(a, mc, clamp(m, 0.0, 0.92));
+		r = mix(r, 0.97, m);
+	}
+	float above = wp.y - water_y;
+	float wet = 1.0 - smoothstep(-0.2, 0.9 + dress_noise(wp.xz * 1.7) * 0.6, above);
+	a *= mix(1.0, 0.5, wet);
+	r = mix(r, 0.22, wet);
+}
+"""
+
 static func rock_material(col: Color) -> ShaderMaterial:
 	var mat := ShaderMaterial.new()
 	var sh := Shader.new()
-	sh.code = """shader_type spatial;
+	sh.code = "shader_type spatial;\n" + DRESS_GLSL + """
 uniform vec3 col = vec3(0.6, 0.4, 0.3);
 uniform sampler2D rtex : source_color, repeat_enable, filter_linear_mipmap_anisotropic;   // Poly Haven rock_wall_08
 uniform float rtex_on = 0.0;
+uniform vec3 soil = vec3(0.3, 0.25, 0.19);   // the ground at the prop's foot (the seam blends into it)
 varying vec3 lp;
 varying vec3 ln;
-void vertex() { lp = VERTEX; ln = NORMAL; }
+varying float foot;
+varying vec3 wpos;
+void vertex() {
+	lp = VERTEX; ln = NORMAL;
+	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	foot = wpos.y - MODEL_MATRIX[3].y;   // metres above where the prop stands
+}
 void fragment() {
 	// sandstone beds: broad light and dark bands with fine laminae between, dipping a little; dark desert varnish
 	// streaking down from the top; paler dust where the rock faces up
@@ -746,15 +814,148 @@ void fragment() {
 		vec3 r = clamp(t / vec3(0.32, 0.29, 0.26), 0.3, 2.2);
 		grain = mix(vec3(dot(r, vec3(0.3, 0.5, 0.2))), r, 0.35);
 	}
-	ALBEDO = clamp(col * strata * (0.92 + 0.12 * g) * (1.0 - streak) * (1.0 + 0.16 * smoothstep(0.5, 0.95, wn.y)) * mix(vec3(1.0), grain, rtex_on), 0.0, 1.0);
-	ROUGHNESS = 0.95;
+	vec3 rock = col * strata * (0.92 + 0.12 * g) * (1.0 - streak) * (1.0 + 0.16 * smoothstep(0.5, 0.95, wn.y)) * mix(vec3(1.0), grain, rtex_on);
+	// the foot of the rock picks up the ground (height-lerp: the grain's own relief decides where soil lingers), and the
+	// crease where they meet is darker - it stops reading as a prop set on the terrain
+	float gl = dot(grain, vec3(0.333));
+	float seam = 1.0 - smoothstep(0.0, 1.5 + 0.9 * g, foot + (gl - 1.0) * 0.8);
+	vec3 dirt = soil * mix(vec3(1.0), grain, 0.5) * 0.9;
+	float crease = smoothstep(0.0, 0.7, foot) * (1.0 - smoothstep(0.7, 1.8, foot));
+	vec3 a = clamp(mix(rock, dirt, seam * 0.8) * (1.0 - 0.18 * crease * (1.0 - seam)), 0.0, 1.0);
+	float rgh = mix(0.95, 1.0, seam);
+	dress(a, rgh, wn, wpos);
+	ALBEDO = a;
+	ROUGHNESS = rgh;
 }"""
 	mat.shader = sh
+	mat.set_shader_parameter("moss", moss)
+	mat.set_shader_parameter("water_y", water_y)
 	mat.set_shader_parameter("col", Vector3(col.r, col.g, col.b))
+	var sc := col.darkened(0.45).lerp(Color(0.32, 0.27, 0.2), 0.45)
+	mat.set_shader_parameter("soil", Vector3(sc.r, sc.g, sc.b))
 	if ResourceLoader.exists("res://textures/pbr/rock_wall_08_diff.jpg"):
 		mat.set_shader_parameter("rtex", load("res://textures/pbr/rock_wall_08_diff.jpg"))
 		mat.set_shader_parameter("rtex_on", 0.85)
 	return mat
+
+## the Meshy boulder (models/foliage/boulder.glb, a 2K granite scan) in the land's own rock colour, with the land's moss
+## and the waterline's wet (DRESS_GLSL): its texture's light and dark kept, its hue pulled to `tint`
+static func boulder_material(tint: Color) -> ShaderMaterial:
+	var sh := Shader.new()
+	sh.code = "shader_type spatial;\n" + DRESS_GLSL + """
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform vec3 tint = vec3(0.5);
+varying vec3 wpos;
+varying float foot;
+void vertex() {
+	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	foot = wpos.y - MODEL_MATRIX[3].y;
+}
+void fragment() {
+	vec3 t = texture(albedo_tex, UV).rgb;
+	float l = dot(t, vec3(0.3, 0.55, 0.15));
+	vec3 a = mix(t, tint * (l / 0.62), 0.75);
+	// the crease where it beds into the ground, darker
+	a *= 0.78 + 0.22 * smoothstep(0.0, 0.6, foot);
+	float r = 0.92;
+	vec3 wn = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz;
+	dress(a, r, wn, wpos);
+	ALBEDO = clamp(a, 0.0, 1.0);
+	NORMAL_MAP = texture(normal_tex, UV).rgb;
+	ROUGHNESS = r;
+}"""
+	var mat := ShaderMaterial.new()
+	mat.shader = sh
+	mat.set_shader_parameter("albedo_tex", load("res://models/foliage/boulder_texture_0.jpg"))
+	mat.set_shader_parameter("normal_tex", load("res://models/foliage/boulder_normal.jpg"))
+	mat.set_shader_parameter("tint", Vector3(tint.r, tint.g, tint.b))
+	mat.set_shader_parameter("moss", moss)
+	mat.set_shader_parameter("water_y", water_y)
+	return mat
+
+## each land's rock colour for its boulders
+const BOULDER_TINT := {"solara": Color(0.72, 0.52, 0.36), "wastelands": Color(0.6, 0.5, 0.4), "crystal-badlands": Color(0.55, 0.42, 0.48),
+	"ember": Color(0.22, 0.19, 0.18), "frostspire": Color(0.5, 0.53, 0.58), "frostveil": Color(0.36, 0.39, 0.44), "horizon-gate": Color(0.66, 0.44, 0.32),
+	"azure-isles": Color(0.6, 0.56, 0.48), "shattered-reefs": Color(0.62, 0.6, 0.55)}
+
+## Boulder piles where rocks really gather (owner's environment guide, Dec 5: "group boulders into natural talus piles at
+## the foot of cliffs or along riverbanks rather than sprinkling isolated rocks evenly"): one big stone and its fallen
+## smaller ones, at the foot of a steep slope or on a shore, a few dozen piles a land. Each stone claims its footprint
+## (nothing grows through one), the big ones are solid, and none lands on a road or in a clearing.
+static func talus(r: Node, clear: PackedByteArray) -> void:
+	var id: String = r.map_id
+	if id == "thalassia" or not ResourceLoader.exists("res://models/foliage/boulder.glb"):
+		return
+	var mesh := glb_mesh("res://models/foliage/boulder.glb", 1.0)
+	if mesh == null:
+		return
+	var span: float = r._span
+	var water: float = r._water
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(id) + 41
+	var want := 26 if Phone.tier() in ["low", "medium"] else 40
+	var xf: Array[Transform3D] = []
+	var piles := 0
+	var spots: Array[Vector3] = []
+	for i in 5000:
+		if piles >= want:
+			break
+		var x := (rng.randf() - 0.5) * span * 0.92
+		var z := (rng.randf() - 0.5) * span * 0.92
+		if clear[r._cell(x, z)] == 1:
+			continue
+		var y: float = r._h(x, z)
+		if y < water + 0.25:
+			continue
+		var here := _slope(r, x, z)
+		# the foot of a cliff: the ground here easy, but steep a few metres uphill
+		var foot := false
+		var shore := false
+		if here < 0.5:
+			for k in 8:
+				var a := float(k) * TAU / 8.0
+				for d: float in [6.0, 11.0]:
+					var px := x + cos(a) * d
+					var pz := z + sin(a) * d
+					var ph: float = r._h(px, pz)
+					if _slope(r, px, pz) > 0.55 and ph > y + 1.6:
+						foot = true
+					if ph < water - 0.2 and y < water + 3.0:
+						shore = true
+				if foot:
+					break
+		if not foot and not shore:
+			continue
+		var n := rng.randi_range(3, 7)
+		var placed := 0
+		for k in n:
+			var s := rng.randf_range(1.4, 2.6) if k == 0 else rng.randf_range(0.35, 1.2)
+			var a2 := rng.randf() * TAU
+			var d := 0.0 if k == 0 else rng.randf_range(1.2, 4.5)
+			var bx := x + cos(a2) * d
+			var bz := z + sin(a2) * d
+			if not r._space_claim(bx, bz, s * 0.75):
+				continue
+			var by: float = r._h(bx, bz)
+			var b := Basis.from_euler(Vector3(rng.randf_range(-0.35, 0.35), rng.randf() * TAU, rng.randf_range(-0.35, 0.35)))
+			xf.append(Transform3D(b.scaled(Vector3(s * rng.randf_range(0.9, 1.25), s * rng.randf_range(0.7, 1.0), s)), Vector3(bx, by - s * 0.22, bz)))
+			if s > 1.0:
+				r.extra_boxes.append(AABB(Vector3(bx - s * 0.6, by - 0.5, bz - s * 0.6), Vector3(s * 1.2, s * 0.9 + 0.5, s * 1.2)))
+			placed += 1
+		if placed > 0:
+			piles += 1
+			spots.append(Vector3(x, y, z))
+	if xf.is_empty():
+		return
+	r.talus_count = piles
+	r.set_meta("talus_spots", spots)
+	r._multimesh(mesh, xf, boulder_material(BOULDER_TINT.get(id, Color(0.5, 0.49, 0.46))), 650.0)
+
+static func _slope(r: Node, x: float, z: float) -> float:
+	var gx: float = r._h(x + 2.0, z) - r._h(x - 2.0, z)
+	var gz: float = r._h(x, z + 2.0) - r._h(x, z - 2.0)
+	return sqrt(gx * gx + gz * gz) / 4.0
 
 ## the cave mouth: the same arch half buried in a slope, a black hollow behind it
 static func cave_mesh() -> Mesh:
@@ -1282,6 +1483,8 @@ static func floor(r: Node, clear: PackedByteArray) -> void:
 				continue
 			var y: float = r._h(x, z)
 			var yaw := Basis(Vector3.UP, rng.randf() * TAU)
+			if r.shore_n > 0 and r.Beaches.sand_at(r, x, z) > 0.4:
+				continue      # the beach is clean sand: no reeds, logs or flowers on it (scripts/world/beaches.gd)
 			if cv in forest and y > water + 0.5:
 				if roll < 0.035 and logs.size() < FLOOR_CAP:
 					logs.append(Transform3D(yaw.scaled(Vector3.ONE * (0.7 + rng.randf() * 0.6)), Vector3(x, y, z)))

@@ -55,6 +55,7 @@ func _init() -> void:
 		p.bus = "SFX"
 		add_child(p)
 		_pool.append(p)
+	_guns_bus()
 	_amb_a = _player("SFX")
 	_amb_b = _player("SFX")
 	_music = _player("Music")
@@ -62,6 +63,65 @@ func _init() -> void:
 	_voice = _player("Voices")
 	_voice.finished.connect(func(): _duck(false))
 	apply_settings()
+
+# ---------------------------------------------------------------------------------------------------- the guns' space
+## Gunfire on its own bus, "Guns" (into SFX, so the SFX volume still rules it), through a reverb set by where the player
+## is (Dec 3, "sound audio … better then call of duty"): between the city's buildings a shot slaps back off the walls,
+## indoors it booms in the room, out in the lands it barely echoes. Views push their space while they are open and pop it
+## as they close (`space_push` / `space_pop`); the top of the stack is the space in force; none = the street.
+const GUN_CUES := ["rifle", "smg", "lmg", "sidearm", "sniper", "shotgun", "heavy", "fusion", "launcher", "gun_mech"]
+const SPACES := {
+	"street":   { "predelay_msec": 55.0, "room_size": 0.55, "damping": 0.55, "spread": 0.8, "hipass": 0.25, "dry": 1.0, "wet": 0.22 },
+	"interior": { "predelay_msec": 12.0, "room_size": 0.42, "damping": 0.35, "spread": 0.9, "hipass": 0.15, "dry": 1.0, "wet": 0.32 },
+	"open":     { "predelay_msec": 90.0, "room_size": 0.75, "damping": 0.75, "spread": 1.0, "hipass": 0.35, "dry": 1.0, "wet": 0.08 },
+}
+## the player's own gun, laid under the shot: the action cycling (gun_mech takes), this far under the shot's level
+const MECH_DB := -11.0
+var _spaces: Array = []        # [[owner id, kind]]
+var space := "street"
+
+func _guns_bus() -> void:
+	if AudioServer.get_bus_index("Guns") >= 0:
+		return
+	var i := AudioServer.bus_count
+	AudioServer.add_bus(i)
+	AudioServer.set_bus_name(i, "Guns")
+	AudioServer.set_bus_send(i, "SFX")
+	AudioServer.add_bus_effect(i, AudioEffectReverb.new())
+	_apply_space()
+
+## the bus a cue plays on: the guns (and their far takes) on Guns, the rest on SFX
+static func bus_for(name: String) -> String:
+	var base := name
+	for suf in ["_far", "_2", "_3"]:
+		if base.ends_with(suf):
+			base = base.substr(0, base.length() - suf.length())
+	return "Guns" if base in GUN_CUES else "SFX"
+
+func space_push(owner: Object, kind: String) -> void:
+	space_pop(owner)
+	_spaces.append([owner.get_instance_id(), kind if SPACES.has(kind) else "street"])
+	_apply_space()
+
+func space_pop(owner: Object) -> void:
+	var id := owner.get_instance_id()
+	_spaces = _spaces.filter(func(e: Array) -> bool: return int(e[0]) != id)
+	_apply_space()
+
+func _apply_space() -> void:
+	space = String(_spaces.back()[1]) if not _spaces.is_empty() else "street"
+	var i := AudioServer.get_bus_index("Guns")
+	if i < 0 or AudioServer.get_bus_effect_count(i) == 0:
+		return
+	var r := AudioServer.get_bus_effect(i, 0) as AudioEffectReverb
+	var pr: Dictionary = SPACES[space]
+	for k in pr:
+		r.set(k, float(pr[k]))
+
+## the player's own shot: the gun's cue and, under it, the action cycling
+func gun(cue: String, volume_db := 0.0) -> void:
+	sfx(cue, volume_db, 0.05)
+	sfx("gun_mech", volume_db + MECH_DB, 0.07)
 
 func _player(bus: String) -> AudioStreamPlayer:
 	var p := AudioStreamPlayer.new()
@@ -133,6 +193,7 @@ func sfx(name: String, volume_db := 0.0, jitter := 0.08) -> void:
 		return
 	_pool_i += 1
 	p.stream = s
+	p.bus = bus_for(name)
 	p.volume_db = volume_db
 	p.pitch_scale = 1.0 + randf_range(-jitter, jitter)
 	p.play()

@@ -10,7 +10,8 @@ const Sound := preload("res://scripts/audio/sound.gd")
 
 ## the shot cue per frame (audio/sfx, scripts/build-sfx.py)
 const SHOT_CUES := { "AUTO": "rifle", "SNIPER": "sniper", "FUSION": "fusion", "SMG": "smg", "SHOTGUN": "shotgun", "SIDEARM": "sidearm", "LMG": "lmg", "HEAVY": "heavy",
-	"PISTOL": "sidearm", "MARKSMAN": "sniper", "ROCKET": "", "GL": "", "BOW": "swing" }
+	"PISTOL": "sidearm", "MARKSMAN": "sniper", "ROCKET": "", "GL": "", "BOW": "swing", "COMBAT_SHOTGUN": "shotgun",
+	"AUTO_SHOTGUN": "shotgun", "PULSE": "rifle", "TRACE": "fusion", "HEAVY_SNIPER": "sniper", "RAILGUN": "heavy", "MINIGUN": "lmg" }
 const Weapons := preload("res://scripts/combat/weapons.gd")
 const Grenades := preload("res://scripts/combat/grenades.gd")
 const CloseCombat := preload("res://scripts/combat/close_combat.gd")
@@ -18,6 +19,7 @@ const HeavyWeapons := preload("res://scripts/combat/heavy_weapons.gd")
 const Feats := preload("res://scripts/progress/feats.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
 const Feel := preload("res://scripts/combat/feel.gd")
+const AimAssist := preload("res://scripts/combat/aim_assist.gd")
 ## Tracer's mark: a marked Target takes this much more from every bolt and grenade
 const MARK_MULT := 1.33
 const MODELS := "res://models/weapons/"
@@ -108,8 +110,15 @@ var holstered := false
 var _aim_cam: Camera3D     # the camera of the last step: the rifle is pointed again once the skeleton has posed
 var _hand_bone := -1
 var _posed_sk: Skeleton3D    # the skeleton whose skeleton_updated points the gun (connected once, remounts reuse it)
-## aim help: shots go to a live foe within this many degrees of the crosshair (on by default on a touch screen)
-var assist_deg := 7.0 if (DisplayServer.is_touchscreen_available() or OS.has_feature("mobile")) else 0.0
+## aim help (aim_assist.gd, Dec 3): the setting's strength on a thumb or a stick (0 with a mouse, or set OFF), and the
+## bullet magnetism that goes with it — a shot goes to a live foe within this many degrees of the crosshair
+var assist_s := AimAssist.strength(String(Settings.get_value("aim_assist"))) if AimAssist.device_ok() else 0.0
+var assist_deg := 7.0 * minf(assist_s, 1.2)
+## the target the assist is on (its Target), its direction from the camera last frame, and the ADS snap left (s)
+var _aa_t: Target = null
+var _aa_prev := Vector2.ZERO
+var _aa_snap := 0.0
+var _ads_was := false
 var shots_fired := 0
 var hits_landed := 0
 ## aiming down the sights (the ADS button / right mouse / left trigger): eased 0..1 by the gun's handling, it narrows the
@@ -141,21 +150,121 @@ var _mags := 0
 ## made troopers tougher; a flat half-mag ran the rifle dry by the second lockdown wave)
 func scavenge(t: Target = null) -> void:
 	for g in guns:
+		# special and heavy ammo comes from bricks (drop_bricks), as in Destiny; a kill feeds the primaries
+		if g.ammo != "primary":
+			continue
 		var f: Dictionary = Weapons.FRAMES.get(g.frame, {})
 		var mag := int(f.get("mag", 10))
 		var back := maxi(1, mag / 2)
 		if t != null and t.max_hp > 0.0:
-			var per := Weapons.BASE_DAMAGE * float(f.get("damage", 1.0)) * Weapons.pellets(g.frame) * maxf(g.mult, 0.1)
+			var per := Weapons.BASE_DAMAGE * float(f.get("damage", 1.0)) * Weapons.pellets(g.frame, g.arch) * maxf(g.mult, 0.1)
 			var needed := (t.max_hp + t.shield_max) / maxf(per, 0.1)
 			back = clampi(int(ceil(needed * 2.0)), maxi(1, mag / 2), mag * 2)
 		g.reserve = mini(int(g.reserve) + back, int(f.get("reserve", 0)))
+
+# ------------------------------------------------------------------------------------------- ammo bricks (Destiny)
+## a downed foe may leave a brick of SPECIAL (green) or HEAVY (purple) ammo on the ground: a trooper now and then, a
+## tougher one more often, a boss always both. Walk over it to take it; it fades after BRICK_LIFE seconds.
+const BRICK_LIFE := 25.0
+const BRICK_REACH := 1.9
+const BRICK_SPECIAL := 0.16
+const BRICK_HEAVY := 0.05
+var bricks: Array = []        # [{node, kind, t}]
+## set by a test: every roll comes up (1.0) or never (0.0); -1 rolls the dice
+var brick_roll := -1.0
+signal ammo_picked(kind: String)
+
+func drop_bricks(t: Target, at: Vector3) -> void:
+	if t == null:
+		return
+	# how tough it was: a trooper ~70 hull, an elite 150+, a boss 500+
+	var tough := clampf((t.max_hp + t.shield_max) / 70.0, 1.0, 12.0)
+	var r1 := brick_roll if brick_roll >= 0.0 else _rng.randf()
+	var r2 := brick_roll if brick_roll >= 0.0 else _rng.randf()
+	if r1 < BRICK_SPECIAL * tough or (brick_roll < 0.0 and tough >= 7.0):
+		_spawn_brick("special", at + Vector3(0.4, 0, 0))
+	if r2 < BRICK_HEAVY * tough or (brick_roll < 0.0 and tough >= 7.0):
+		_spawn_brick("heavy", at + Vector3(-0.4, 0, 0.3))
+
+func _spawn_brick(kind: String, at: Vector3) -> void:
+	var c: Color = Weapons.AMMO_COLOR[kind]
+	var n := Node3D.new()
+	n.name = "AmmoBrick"
+	n.top_level = true
+	add_child(n)
+	var y := at.y
+	if player and player.get("ground_at") is Callable:
+		y = float(player.ground_at.call(at.x, at.z))
+	n.global_position = Vector3(at.x, y, at.z)
+	var box := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = Vector3(0.34, 0.18, 0.22)
+	box.mesh = bm
+	var m := StandardMaterial3D.new()
+	m.albedo_color = c.darkened(0.35)
+	m.metallic = 0.5
+	m.roughness = 0.35
+	m.emission_enabled = true
+	m.emission = c
+	m.emission_energy_multiplier = 2.2
+	box.material_override = m
+	box.position.y = 0.35
+	box.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	n.add_child(box)
+	var l := OmniLight3D.new()
+	l.light_color = c
+	l.light_energy = 1.4
+	l.omni_range = 2.4
+	l.position.y = 0.45
+	n.add_child(l)
+	bricks.append({ "node": n, "box": box, "kind": kind, "t": 0.0 })
+
+func _step_bricks(dt: float) -> void:
+	if bricks.is_empty():
+		return
+	var at: Vector3 = (player as Node3D).global_position if player and player is Node3D and (player as Node3D).is_inside_tree() else Vector3.INF
+	var keep: Array = []
+	for b in bricks:
+		var n: Node3D = b.node
+		if not is_instance_valid(n):
+			continue
+		b.t = float(b.t) + dt
+		var box: Node3D = b.box
+		box.rotation.y += dt * 1.6
+		box.position.y = 0.35 + sin(float(b.t) * 3.0) * 0.06
+		var near := at != Vector3.INF and Vector2(at.x - n.global_position.x, at.z - n.global_position.z).length() < BRICK_REACH and absf(at.y - n.global_position.y) < 2.5
+		if near and take_brick(String(b.kind)):
+			n.queue_free()
+			continue
+		if float(b.t) > BRICK_LIFE:
+			n.queue_free()
+			continue
+		keep.append(b)
+	bricks = keep
+
+## a brick's rounds into the carried guns of its kind (to each frame's full reserve); false when none of them has room,
+## so the brick stays on the ground for later
+func take_brick(kind: String) -> bool:
+	var took := false
+	for g in guns:
+		if g.ammo != kind:
+			continue
+		var cap := int(g.def().reserve)
+		if g.reserve < cap:
+			g.reserve = mini(cap, g.reserve + Weapons.brick_rounds(g.frame, g.arch))
+			took = true
+	if took:
+		Sound.sfx("pickup", -6.0)
+		ammo_picked.emit(kind)
+	return took
 
 ## a full restock (a chapter's start, standing back up after going down — Destiny refills there too): every carried
 ## gun's reserve to its frame's full load and a fresh magazine
 func resupply() -> void:
 	for g in guns:
 		var f: Dictionary = Weapons.FRAMES.get(g.frame, {})
-		g.reserve = int(f.get("reserve", g.reserve))
+		# special and heavy back up to what they go out with, never down from more
+		g.reserve = maxi(int(g.reserve), Weapons.start_reserve(g.frame, g.arch)) if g.ammo != "primary" else int(f.get("reserve", g.reserve))
 		if not f.has("draw"):
 			g.mag = int(f.get("mag", g.mag))
 		g.cancel_reload()
@@ -407,39 +516,112 @@ func _make_bow() -> Node3D:
 
 ## aim help on a touch screen while the trigger is held: the camera eases toward the nearest live foe within 14° of the
 ## crosshair, faster the closer it already is (a thumb cannot track a strafing trooper the way a mouse can)
-func _pull_aim(dt: float, cam: Camera3D) -> void:
-	if not cam or not is_instance_valid(cam) or not player:
+## the assist (aim_assist.gd): the look slowed over a target, the view following a tracked target's motion, the sights
+## snapping on as they rise. Only live, hostile targets in plain sight count — never one behind a wall or a crate.
+## the setting changed (settings_view.gd): the strength and the magnetism follow at once
+func refresh_assist() -> void:
+	assist_s = AimAssist.strength(String(Settings.get_value("aim_assist"))) if AimAssist.device_ok() else 0.0
+	assist_deg = 7.0 * minf(assist_s, 1.2)
+
+func _assist(dt: float, cam: Camera3D, moving_speed: float) -> void:
+	if player and "look_scale" in player:
+		player.look_scale = 1.0
+	var raising := aiming and not _ads_was
+	_ads_was = aiming
+	if assist_s <= 0.0 or holstered or not cam or not is_instance_valid(cam) or not player or dt <= 0.0:
+		_aa_t = null
 		return
 	var from := cam.global_position
 	var dir := -cam.global_transform.basis.z
-	var best: Target = null
-	var best_a := deg_to_rad(14.0)
+	var cands: Array = []
+	var owners: Array[Target] = []
 	for t in targets:
 		if not t.alive():
 			continue
 		if t.has_meta("cover") or t.has_meta("prop") or t.has_meta("cover_box") or (t.has_meta("roster") and t.get_meta("enemy").team == t.get_meta("roster").operator_team):
 			continue
 		var c: Vector3 = t.box.get_center() + Vector3(0, t.box.size.y * 0.15, 0)
-		var to_c := c - from
-		if to_c.length() > 80.0 or to_c.length() < 1.0:
+		var to := c - from
+		var d := to.length()
+		if d > AimAssist.MAX_DIST or d < 0.8:
 			continue
-		var a := dir.angle_to(to_c)
-		if a < best_a:
-			best_a = a
-			best = t
-	if best == null:
+		# a quick cone test before the sight line (the snap's cone is the widest the assist looks)
+		if dir.angle_to(to) > maxf(AimAssist.SNAP_CONE, AimAssist.BUBBLE_MAX) * 1.05:
+			continue
+		if not _in_sight(from, c):
+			continue
+		cands.append({ "p": c, "r": maxf(t.box.size.x, t.box.size.z) * 0.5 })
+		owners.append(t)
+	var pick := AimAssist.pick(from, dir, cands)
+	# the ADS snap: the sights coming up with a target near the crosshair
+	if raising:
+		_aa_snap = 0.0
+		for i in cands.size():
+			if dir.angle_to((cands[i].p as Vector3) - from) < AimAssist.SNAP_CONE:
+				_aa_t = owners[i]
+				_aa_snap = maxf(gun().ads_time(), 0.3)
+				break
+	if _aa_snap > 0.0 and _aa_t != null and _aa_t.alive() and aiming:
+		_aa_snap -= dt
+		var to_s: Vector3 = _aa_t.box.get_center() + Vector3(0, _aa_t.box.size.y * 0.15, 0) - from
+		# the chase camera orbits the shoulder: turning it by δ swings the view on a target d metres out by only about
+		# δ·(1 − r/d) (r the camera's reach), so the step is scaled back up to land on it
+		var reach := cam.global_position.distance_to(player.eye())
+		var k := minf(1.0, AimAssist.snap_k(dt, assist_s) / maxf(0.45, 1.0 - reach / maxf(to_s.length(), 0.1)))
+		if to_s.normalized().angle_to(dir) < 0.004:
+			_aa_snap = 0.0     # on it
+		player.cam_yaw += wrapf(AimAssist.yaw_of(to_s) - AimAssist.yaw_of(dir), -PI, PI) * k
+		player.cam_pitch = clampf(player.cam_pitch + (AimAssist.pitch_of(to_s) - AimAssist.pitch_of(dir)) * k, -0.9, 0.45)
+	else:
+		_aa_snap = 0.0
+	if int(pick.i) < 0:
+		_aa_t = null
 		return
-	var c2: Vector3 = best.box.get_center() + Vector3(0, best.box.size.y * 0.15, 0)
-	var d2 := (c2 - from).normalized()
-	var want_yaw := atan2(-d2.x, -d2.z)
-	var want_pitch := asin(clampf(d2.y, -1.0, 1.0))
-	var k := minf(1.0, dt * lerpf(9.0, 3.0, best_a / deg_to_rad(14.0)))
-	player.cam_yaw = lerp_angle(player.cam_yaw, want_yaw, k)
-	player.cam_pitch = clampf(lerpf(player.cam_pitch, want_pitch, k * 0.6), -0.9, 0.45)
+	var t2: Target = owners[int(pick.i)]
+	var to2: Vector3 = cands[int(pick.i)].p - from
+	var now := Vector2(AimAssist.yaw_of(to2), AimAssist.pitch_of(to2))
+	player.look_scale = AimAssist.slowdown(float(pick.ratio), ads, assist_s)
+	# the follow: only on the same target as last frame, and only while the thumb is working (moving or looking)
+	var engaged: bool = moving_speed > 0.5 or ("look_in" in player and (player.look_in as Vector2).length() > 0.05)
+	if t2 == _aa_t:
+		var f := AimAssist.follow(now.x - _aa_prev.x, now.y - _aa_prev.y, engaged, ads, assist_s)
+		player.cam_yaw += f.x
+		player.cam_pitch = clampf(player.cam_pitch + f.y, -0.9, 0.45)
+	_aa_t = t2
+	_aa_prev = now
+
+## nothing solid between the camera and a point (the obstacle boxes; the operator's own spot does not count)
+func _in_sight(from: Vector3, to: Vector3) -> bool:
+	var lo := Vector3(minf(from.x, to.x), minf(from.y, to.y), minf(from.z, to.z))
+	var hi := Vector3(maxf(from.x, to.x), maxf(from.y, to.y), maxf(from.z, to.z))
+	var eye: Vector3 = player.eye() if player else from
+	for b in obstacles:
+		var box := b as AABB
+		if box.end.x < lo.x or box.position.x > hi.x or box.end.z < lo.z or box.position.z > hi.z or box.end.y < lo.y or box.position.y > hi.y:
+			continue
+		if box.has_point(from) or box.has_point(eye) or box.has_point(to):
+			continue   # the camera backed into it, or the target stands in it (a doorway's frame box)
+		if box.intersects_segment(from, to) != null:
+			return false
+	return true
 
 ## the gun rides the right hand but points where the crosshair does. Hung off the hand bone at a fixed angle it followed
 ## the unarmed walk and run clips' arm swing, so it pointed at the sky, behind the back or hung upside down (owner's phone
 ## test, Nov 9: "my gun was upside down"); now the barrel aims at the crosshair's point from wherever the hand is
+## past this (cos ~55°) between the chest and the crosshair the gun stays along the chest
+const READY_DOT := 0.57
+
+## the way the body's chest faces, flat (the rig's +Z: operator_player.gd sets rig.rotation.y = heading), or zero
+func _body_forward() -> Vector3:
+	if not player:
+		return Vector3.ZERO
+	var rig: Variant = player.get("rig")
+	if not (rig is Node3D) or not is_instance_valid(rig):
+		return Vector3.ZERO
+	var f: Vector3 = (rig as Node3D).global_transform.basis.z
+	f.y = 0.0
+	return f.normalized() if f.length() > 0.01 else Vector3.ZERO
+
 func _point_gun(cam: Camera3D) -> void:
 	if not _held or not _hand or holstered or not cam or not is_instance_valid(cam):
 		return
@@ -458,6 +640,18 @@ func _point_gun(cam: Camera3D) -> void:
 		# run, Nov 24); this close the barrel just follows the camera
 		dir = -cam.global_transform.basis.z
 	dir = dir.normalized()
+	# the barrel goes where the BODY faces unless the body faces the shot (owner, Dec 3: the weapons "still show up
+	# backwards while shooting and holding them"): only in a fight or down the sights does the body square up to the
+	# camera (operator_player.gd); walking toward the camera, sideways or sprinting it faces where it goes, and a gun still
+	# aimed at the crosshair pointed back through the chest. Off the aim, or past a wide angle from the chest (the body
+	# still turning to the shot), it is carried at the low ready along the body's own heading.
+	var fwd := _body_forward()
+	if fwd != Vector3.ZERO:
+		var flat := Vector3(dir.x, 0.0, dir.z)
+		var ch: Variant = player.get("combat_hold") if player else null
+		var aimed: bool = (ch != null and float(ch) > 0.0) or (player != null and player.get("sights") == true)
+		if not aimed or flat.length() < 0.05 or flat.normalized().dot(fwd) < READY_DOT:
+			dir = (fwd + Vector3(0, -0.32 if not aimed else 0.0, 0)).normalized()
 	if absf(dir.y) > 0.98:
 		return
 	var b := Basis.looking_at(dir, Vector3.UP)
@@ -471,6 +665,22 @@ func _point_gun(cam: Camera3D) -> void:
 		b = b * Basis(Vector3(0, 0, 1), roll) * Basis(Vector3(1, 0, 0), pitch)
 	if g.frame == "BOW":
 		b = b * Basis(Vector3.UP, PI)     # the built bow faces +Z (string drawn back down -Z); the GLB guns face -Z
+	var fw := -cam.global_transform.basis.z
+	var dt := clampf(get_process_delta_time(), 0.001, 0.1)
+	if _sway_prev != Vector3.ZERO:
+		var d_yaw := atan2(_sway_prev.x, _sway_prev.z) - atan2(fw.x, fw.z)
+		d_yaw = wrapf(d_yaw, -PI, PI)
+		var d_pitch := asin(clampf(fw.y, -1.0, 1.0)) - asin(clampf(_sway_prev.y, -1.0, 1.0))
+		_sway += Vector2(d_yaw, -d_pitch) * 0.6
+	_sway_prev = fw
+	_sway = _sway.limit_length(0.12).lerp(Vector2.ZERO, 1.0 - exp(-12.0 * dt))
+	if g.frame != "BOW":
+		var ads_k := 1.0 - 0.75 * ads
+		b = Basis(Vector3.UP, _sway.x * ads_k) * b * Basis(Vector3(1, 0, 0), _sway.y * ads_k) * Basis(Vector3(0, 0, 1), -_sway.x * 1.6 * ads_k)
+	if _gun_kick > 0.001 and g.frame != "BOW":
+		# the visual kick: muzzle up, the gun back into the hand
+		b = b * Basis(Vector3(1, 0, 0), 0.14 * _gun_kick)
+		at += b.z * 0.07 * _gun_kick
 	_held.global_transform = Transform3D(b, at)
 	if g.frame == "BOW" and lm0:
 		var pull: float = g.draw_frac()
@@ -539,7 +749,7 @@ func set_loadout(list: Array) -> void:
 	guns.clear()
 	for w in list:
 		var f := Weapons.frame_for(w)
-		var g := Weapons.Gun.new(f)
+		var g := Weapons.Gun.new(f, Weapons.arch_for(w))
 		g.label = String(w.name)
 		g.mult = float(w.mult)
 		g.element = String(w.get("element", "BALLISTIC")).to_upper()
@@ -553,6 +763,7 @@ func set_loadout(list: Array) -> void:
 		g.damage_bonus = float(md.get("damage", 1.0))
 		g.handling_bonus = float(md.get("handling", 0.0)) + float(feats.get("handling", 0.0))
 		g.mag = g.mag_max()
+		g.reserve = Weapons.start_reserve(f, g.arch)
 		g.model = String(w.get("model", ""))
 		guns.append(g)
 	# the worn melee weapon rides the back (gear_store.gd model_for); the save is read here so every view gets it
@@ -572,19 +783,66 @@ func select_weapon(i: int) -> void:
 	if player and player.rig and player.rig.action and player.rig.action.current() == "reload":
 		player.rig.action.stop()
 	gun().cancel_reload()
+	if gun().ammo != "heavy":
+		_last_light = current
 	current = i
 	gun().draw()
 	_show_current()
 	_card()
 
+## SWAP tapped. Destiny's three (a gear loadout, at most three guns): back and forth between the primary and the special
+## — from the heavy, back to the one held before it; with no second gun it goes to the heavy. A bigger kit (a test's
+## bare frames) steps through in order.
 func next_weapon() -> void:
-	if player and player.rig and player.rig.action and player.rig.action.current() == "reload":
-		player.rig.action.stop()
-	gun().cancel_reload()
-	current = (current + 1) % guns.size()
-	gun().draw()
-	_show_current()
-	_card()
+	if guns.size() <= 1:
+		return
+	if guns.size() > 3:
+		select_weapon((current + 1) % guns.size())
+		return
+	var here: String = gun().ammo
+	var pick := -1
+	if here == "heavy":
+		pick = _last_light if _last_light >= 0 and _last_light < guns.size() and _last_light != current else -1
+		if pick < 0:
+			pick = _first_of(["primary", "special"])
+	else:
+		# the other of the two light guns (two primaries swap with each other too, as in Destiny)
+		pick = _first_of(["special" if here == "primary" else "primary", here])
+		if pick < 0:
+			pick = _first_of(["heavy"])
+	if pick >= 0:
+		select_weapon(pick)
+
+## SWAP held: the heavy weapon out (Destiny); held again on it, back to the gun before
+func draw_heavy() -> void:
+	var h := _first_of(["heavy"])
+	if h < 0:
+		return
+	if h == current:
+		next_weapon()
+	else:
+		select_weapon(h)
+
+## the last primary / special held: where SWAP goes back to from the heavy
+var _last_light := -1
+
+func _first_of(kinds: Array) -> int:
+	for k in kinds:
+		for i in guns.size():
+			if i != current and guns[i].ammo == k:
+				return i
+	return -1
+
+## the three for the HUD (board_hud.gd): [{name, ammo, mag, reserve, current, empty}] in slot order
+func hud_weapons() -> Array:
+	var out: Array = []
+	for k in ["primary", "special", "heavy"]:
+		for i in guns.size():
+			var g: Weapons.Gun = guns[i]
+			if g.ammo == k:
+				out.append({ "i": i, "name": g.display_name(), "ammo": k, "mag": g.mag, "reserve": g.reserve, "current": i == current,
+					"empty": g.mag + g.reserve <= 0, "category": String(g.def().get("category", g.frame)) })
+	return out
 
 ## where a round leaves from: the muzzle, or the eye when the muzzle is pushed into a wall (shouldered up against a
 ## building's corner every round went into the wall at 0 m while the target stood in plain view 10 m off — the Lockdown
@@ -655,7 +913,7 @@ func _card() -> void:
 	if not c or not c.has_method("toast") or guns.is_empty() or holstered:
 		return
 	var g: Weapons.Gun = gun()
-	var st := Weapons.stats(g.frame, g.mult, g.element, g.perks)
+	var st := Weapons.stats(g.frame, g.mult, g.element, g.perks, g.arch)
 	var line := "%s · %s" % [g.display_name().to_upper(), st.category]
 	if g.element != "BALLISTIC":
 		line += " · " + g.element
@@ -687,11 +945,16 @@ func _step_ads(dt: float, cam: Camera3D) -> void:
 
 func step(dt: float, cam: Camera3D, trigger: bool, reload: bool, moving_speed: float) -> void:
 	warm += dt
+	# primary ammo never runs dry (Destiny): the bag holds at least a magazine behind the one loaded
+	for pg in guns:
+		if pg.ammo == "primary" and pg.reserve < pg.mag_max():
+			pg.reserve = pg.mag_max()
+	_step_bricks(dt)
+	_gun_kick = move_toward(_gun_kick, 0.0, dt * 9.0)
 	_step_ads(dt, cam)
 	if player and "armed_pose" in player:
 		player.armed_pose = not holstered
-	if trigger and assist_deg > 0.0 and not holstered:
-		_pull_aim(dt, cam)
+	_assist(dt, cam, moving_speed)
 	_aim_cam = cam
 	_point_gun(cam)
 	if holstered:
@@ -742,13 +1005,16 @@ func step(dt: float, cam: Camera3D, trigger: bool, reload: bool, moving_speed: f
 	for i in n:
 		var cue: String = SHOT_CUES.get(gun().frame, "rifle")
 		if cue != "":
-			Sound.sfx(cue, -2.0 if gun().frame != "BOW" else -8.0, 0.05)
+			if gun().frame == "BOW":
+				Sound.sfx(cue, -8.0, 0.05)
+			else:
+				Sound.gun(cue, -2.0)      # the shot with the action cycling under it (audio.gd)
 		if gun().frame != "BOW":
 			_muzzle_flash(cam)
 		if gun().def().has("projectile"):
 			_launch(cam)
 			continue
-		for k in Weapons.pellets(gun().frame):
+		for k in Weapons.pellets(gun().frame, gun().arch):
 			_fire_one(cam, moving_speed)
 		if not gun().def().has("draw"):
 			_eject(cam)
@@ -853,7 +1119,7 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 		var head := not cover and end.y > hit_t.box.position.y + hit_t.box.size.y * 0.82
 		var g: Weapons.Gun = gun()
 		var el := Weapons.element_of(g.element)
-		var dmg: float = Weapons.damage(g.frame, dist, head) * g.damage_mult() * (MARK_MULT if hit_t.mark > 0.0 else 1.0)
+		var dmg: float = Weapons.damage(g.frame, dist, head, g.arch) * g.damage_mult() * (MARK_MULT if hit_t.mark > 0.0 else 1.0)
 		if g.def().has("draw"):
 			dmg *= g.last_charge
 		if not cover:
@@ -894,6 +1160,37 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 		Sound.sfx_at("headshot" if head else "hit", end, from, -3.0)
 		if hit_t.hp <= 0.0:
 			_down_target(hit_t, end, head)
+		# a railgun slug or a heavy sniper round goes on through: the next bodies along the same line, short of a wall
+		var pierce := int(g.def().get("pierce", 0))
+		if pierce > 0:
+			_pierce(from, dir, hit_t, pierce, dmg * 0.85)
+
+## the bodies behind the first one along a piercing bolt, up to `n` more, each taking `dmg` (body shots), stopping at a wall
+func _pierce(from: Vector3, dir: Vector3, first: Target, n: int, dmg: float) -> void:
+	var wall := 400.0
+	for b in obstacles:
+		var p: Variant = b.intersects_ray(from, dir)
+		if p != null and not (first and b == first.box):
+			var dd := from.distance_to(p)
+			if dd > from.distance_to(first.box.get_center()) + 0.5:
+				wall = minf(wall, dd)
+	var along: Array = []
+	for t in targets:
+		if t == first or not t.alive() or t.has_meta("cover_box") or t.has_meta("prop"):
+			continue
+		var p2: Variant = t.box.intersects_ray(from, dir)
+		if p2 != null and from.distance_to(p2) < wall:
+			along.append([from.distance_to(p2), t])
+	along.sort_custom(func(a, b): return a[0] < b[0])
+	for k in mini(n, along.size()):
+		var t2: Target = along[k][1]
+		t2.take(dmg, false, 1.5)
+		hits_landed += 1
+		hit.emit(t2, dmg, false)
+		var at: Vector3 = from + dir * float(along[k][0])
+		spark(at, true, Color(t2.get_meta("blood", Color(0.85, 0.1, 0.08))))
+		if t2.hp <= 0.0:
+			_down_target(t2, at, false)
 
 ## a foe down to a gun: the count, the sound, the resupply, the perks that feed on kills (and burst on precision ones)
 func _down_target(t: Target, at: Vector3, head: bool) -> void:
@@ -905,6 +1202,7 @@ func _down_target(t: Target, at: Vector3, head: bool) -> void:
 	kills += 1
 	Sound.sfx_at("down", at, player.position if player else at, -4.0)
 	scavenge(t)
+	drop_bricks(t, at)
 	if not guns.is_empty():
 		var g: Weapons.Gun = gun()
 		g.on_kill(head)
@@ -918,11 +1216,28 @@ func _down_target(t: Target, at: Vector3, head: bool) -> void:
 
 ## the gun's kick (weapons.gd recoil_kick): up into the camera's pitch, which settles back, and a sideways drift into
 ## its yaw, which stays (the pattern to learn and pull against)
+##
+## Recoil control (Dec 3): crouched the kick is a fifth less (CoD's crouch-spray); and on top of the aim's kick a VISUAL
+## kick that never moves the aim — the gun in hand punches back and its muzzle rises (`_gun_kick`), the camera rolls a
+## hair (operator_player.gd visual_kick) — so a gun feels heavy without being harder to hold on target
+const GUN_PUNCH := { "HEAVY_SNIPER": 1.0, "RAILGUN": 1.0, "COMBAT_SHOTGUN": 0.9, "AUTO_SHOTGUN": 0.7, "MINIGUN": 0.4, "PULSE": 0.5, "TRACE": 0.15, "SNIPER": 1.0, "SHOTGUN": 1.0, "HEAVY": 1.0, "FUSION": 0.8, "LMG": 0.55, "AUTO": 0.45, "SMG": 0.35, "SIDEARM": 0.6, "PISTOL": 0.6 }
+var _gun_kick := 0.0
+## the gun's sway (owner, Dec 5, after an ADS-sway sketch): turning the camera, the gun in hand trails the turn a touch
+## and tilts into it, then springs back; a quarter of that down the sights so the aim stays steady
+var _sway := Vector2.ZERO        # x: yaw lag, y: pitch lag (radians)
+var _sway_prev := Vector3.ZERO   # last frame's camera forward
+
 func _kick() -> void:
 	var g: Weapons.Gun = gun()
-	var k := Weapons.recoil_kick(g.frame, g.shot_i, ads > 0.5, g.stability_bonus())
+	var k := Weapons.recoil_kick(g.frame, g.shot_i, ads > 0.5, g.stability_bonus(), g.arch)
+	if "crouched" in player and bool(player.crouched):
+		k *= 0.8
 	player.recoil = minf(player.recoil + k.y, 0.25)
 	player.cam_yaw += k.x * 0.6
+	var punch := float(GUN_PUNCH.get(g.frame, 0.5))
+	_gun_kick = minf(1.0, _gun_kick + punch)
+	if player.has_method("visual_kick"):
+		player.visual_kick((0.004 + 0.008 * punch) * (1.0 if randf() < 0.5 else -1.0) * (0.6 if ads > 0.5 else 1.0))
 
 ## a rocket or a grenade-launcher shell: launched along the crosshair from the muzzle, flown by the ordnance node
 func _launch(cam: Camera3D) -> void:
@@ -1391,29 +1706,18 @@ static func _model_box(m: Node3D) -> AABB:
 		first = false
 	return box
 
-## weapon attachments by frame (asset catalog §5): a red-dot optic on the rifles, SMG and LMG, a laser module under the
-## barrel of the rifle, SMG and sidearm (its beam shows while the gun is in the fight), a suppressor on the sidearm
-const OPTIC := ["AUTO", "LMG", "SMG", "MARKSMAN"]
+## the laser's beam under the barrel of the rifle, SMG and sidearm (it shows while the gun is in the fight)
 const LASER := ["AUTO", "SMG", "SIDEARM", "PISTOL"]
 func _attach(m: Node3D, f: String) -> void:
+	# the Meshy guns carry their own sights, rails and muzzles: the grey boxes that used to be bolted on (a red-dot block,
+	# a laser module, a pistol "suppressor" that landed on the grip end) read as toy parts floating off a real gun (owner,
+	# Dec 3: "the weapons in players hands need to look real"). Only the laser's beam stays, from under the barrel's front.
 	var b := _model_box(m)
 	if b.size.z < 0.1:
 		return
-	var dark := StandardMaterial3D.new()
-	dark.albedo_color = Color(0.07, 0.07, 0.08)
-	dark.metallic = 0.6
-	dark.roughness = 0.45
-	if f in OPTIC:
-		var zo := b.get_center().z - b.size.z * 0.12
-		_part(m, Vector3(0.04, 0.045, 0.09), Vector3(0, b.end.y + 0.022, zo), dark)
-		var lens := StandardMaterial3D.new()
-		lens.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		lens.albedo_color = Color(1.0, 0.15, 0.1)
-		_part(m, Vector3(0.012, 0.012, 0.004), Vector3(0, b.end.y + 0.03, zo - 0.046), lens)
 	if f in LASER:
 		var z_front := b.position.z + b.size.z * 0.22     # the front: the models point their barrel down -Z
 		var y_low := b.position.y + b.size.y * 0.32
-		_part(m, Vector3(0.028, 0.028, 0.07), Vector3(0, y_low, z_front), dark)
 		var beam := MeshInstance3D.new()
 		var bm := BoxMesh.new()
 		bm.size = Vector3(0.006, 0.006, 1.0)
@@ -1424,7 +1728,7 @@ func _attach(m: Node3D, f: String) -> void:
 		lmat.albedo_color = Color(1.0, 0.1, 0.1, 0.45)
 		beam.material_override = lmat
 		beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		# a pivot at the module's front: scaling its z stretches the beam forward along the barrel
+		# a pivot at the barrel's front: scaling its z stretches the beam forward along the barrel
 		var pivot := Node3D.new()
 		pivot.position = Vector3(0, y_low, z_front - 0.035)
 		m.add_child(pivot)
@@ -1432,28 +1736,6 @@ func _attach(m: Node3D, f: String) -> void:
 		pivot.add_child(beam)
 		pivot.visible = false
 		m.set_meta("laser", pivot)
-	if f == "SIDEARM":
-		var sup := MeshInstance3D.new()
-		var cm := CylinderMesh.new()
-		cm.top_radius = 0.019
-		cm.bottom_radius = 0.019
-		cm.height = 0.13
-		cm.radial_segments = 10
-		sup.mesh = cm
-		sup.material_override = dark
-		sup.rotation.x = PI * 0.5
-		sup.position = Vector3(0, b.end.y - b.size.y * 0.22, b.end.z + 0.06)
-		m.add_child(sup)
-
-func _part(m: Node3D, size: Vector3, at: Vector3, mat: Material) -> void:
-	var mi := MeshInstance3D.new()
-	var bx := BoxMesh.new()
-	bx.size = size
-	mi.mesh = bx
-	mi.material_override = mat
-	mi.position = at
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	m.add_child(mi)
 
 ## the spent magazine out of the gun as a reload starts (asset catalog §5): it drops, bounces once and lies a few
 ## seconds; the fusion rifle's is a glowing cell, the shotgun has none. At most MAGS_MAX on the ground.
@@ -1656,6 +1938,7 @@ func _shield_flash(t: Target, broke: bool) -> void:
 	_dot(c, Color(0.35, 0.8, 1.0, 0.28), maxf(t.box.size.y, t.box.size.x) * 0.55, 0.16)
 	Sound.sfx_at("shield_break" if broke else "shield", c, player.position, -4.0)
 	if broke:
+		_marker("break")     # the shield popped: its own marker (touch_controls.gd), over a plain hit's
 		for i in 10:
 			_dot(c, Color(0.4, 0.9, 1.0), 0.04, 0.4, Vector3(randf() - 0.5, randf() * 0.7, randf() - 0.5) * 6.0)
 
