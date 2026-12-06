@@ -69,11 +69,15 @@ void fragment() {
 	// foam: a broken band along the shore, and on the crests in deep water a few flecks
 	float band = 1.0 - smoothstep(0.0, foam_depth, thick);
 	float broken = smoothstep(0.35, 0.75, vnoise(p * 1.4 + vec2(t * 0.3, -t * 0.2)) + band * 0.5);
-	// surf (the beaches, Dec 3): lines of white water rolling in over the shallows, breaking up as they come
-	float roll = sin(thick * 2.3 - t * 1.25 + vnoise(p * 0.045) * 4.0) * 0.5 + 0.5;
-	float surf = smoothstep(0.84, 0.97, roll) * smoothstep(0.15, 0.45, thick) * (1.0 - smoothstep(0.9, 3.2, thick))
-		* smoothstep(0.3, 0.7, vnoise(p * 0.9 + vec2(t * 0.25, 0.0)));
-	band = max(band, surf * 0.85);
+	// surf (the beaches, Dec 3; the owner's pictures, Dec 5: layered white breaks rolling in): lines of white water over
+	// the shallows, two sets at different paces, breaking up as they come; brighter and wider than the first pass
+	float roll = sin(thick * 1.6 - t * 1.1 + vnoise(p * 0.03) * 5.0) * 0.5 + 0.5;
+	float roll2 = sin(thick * 2.7 - t * 1.6 + vnoise(p * 0.05 + 7.0) * 4.0) * 0.5 + 0.5;
+	float reach = smoothstep(0.1, 0.35, thick) * (1.0 - smoothstep(1.5, 5.5, thick));
+	float surf = (smoothstep(0.8, 0.96, roll) + smoothstep(0.86, 0.98, roll2) * 0.6) * reach
+		* smoothstep(0.25, 0.65, vnoise(p * 0.7 + vec2(t * 0.25, 0.0)));
+	surf = clamp(surf, 0.0, 1.0);
+	band = max(band, surf);
 	float crest = smoothstep(0.82 - wind.z * 0.22, 0.95 - wind.z * 0.12, vnoise(p * 0.22 + vec2(t * 0.08, t * 0.05))) * smoothstep(0.6, 1.0, deep) * 0.35;
 	float f = clamp(band * broken + crest * wave, 0.0, 1.0) * foam;
 	c = mix(c, vec3(0.92, 0.95, 0.97), f);

@@ -324,6 +324,13 @@ void fragment() {
 		// the damp a little higher up, drying in patches
 		float damp = (1.0 - smoothstep(swash + 0.2, swash + 0.55, rel)) * smoothstep(0.35, 0.65, vnoise(w * 0.3));
 		sc *= 1.0 - 0.1 * damp;
+		// caustics on the sand under the clear shallows (the owner's ocean pictures): the sun's light network, moving
+		if (rel < 0.0) {
+			float ca = vnoise(w * 0.85 + vec2(TIME * 0.35, TIME * 0.2));
+			float cb = vnoise(w * 1.1 - vec2(TIME * 0.27, -TIME * 0.31) + 3.7);
+			float caust = pow(1.0 - abs(ca - cb) * 2.0, 6.0);
+			sc += vec3(0.55, 0.62, 0.6) * caust * (1.0 - smoothstep(0.0, 4.5, -rel)) * 0.6;
+		}
 		c = mix(c, sc, sand);
 		rough = mix(rough, mix(0.92, 0.16, wetv), sand);
 	}

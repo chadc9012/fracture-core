@@ -7,6 +7,7 @@ const Radio := preload("res://scripts/audio/radio.gd")
 const Phone := preload("res://scripts/phone.gd")
 const WetNight := preload("res://scripts/city/wet_night.gd")
 const NightFX := preload("res://scripts/city/night_fx.gd")
+const CoastFront := preload("res://scripts/city/coast_front.gd")
 ## Nexus City street slice: one block of a Nexus avenue at golden hour, built to chase the owner's concept frames (wet
 ## reflective asphalt, palms and planters, a café terrace, mid-rise apartments over shopfronts, glass towers behind, warm
 ## low sun through haze). Meshy-generated props from res://models/city/, the fleet cars parked at the kerb.
@@ -292,6 +293,8 @@ func _ready() -> void:
 		world.add_child(crowd)
 		crowd.setup(90 if Phone.on_phone() else 160, -LENGTH * 0.5, LENGTH * 0.5, ROAD_W * 0.5 + WALK_W * 0.5, WALK_W)
 	_buildings()
+	if style == "coast":
+		CoastFront.build(self, 0, world)     # Ocean Drive's beach (the hub block)
 	_skyline()
 	_props()
 	_cars()
@@ -847,6 +850,8 @@ func _build_tile(k: int) -> Node3D:
 	_rng.seed = 2207 + k * 101
 	_street()
 	_buildings()
+	if style == "coast":
+		CoastFront.build(self, k, root)
 	_props()
 	_cars()
 	_dressing()
@@ -1175,6 +1180,31 @@ func _environment() -> void:
 		env.volumetric_fog_albedo = Color(0.85, 0.9, 1.0)
 		env.adjustment_contrast = 1.08
 		env.adjustment_saturation = 1.2
+		_day_probe()
+	if style == "coast" and not night:
+		# Ocean Drive by day (owner, Dec 5, his South Beach picture): a clear blue sky with soft cumulus, warm late-
+		# afternoon sun casting crisp shadows across the sand and the promenade — not the sepia golden-hour haze
+		sun.light_color = Color(1.0, 0.88, 0.7)
+		sun.light_energy = 2.2
+		sun.rotation_degrees = Vector3(-30.0, 235.0, 0.0)
+		sun.light_volumetric_fog_energy = 0.4
+		sky.sky_material = day_sky()
+		sky.process_mode = Sky.PROCESS_MODE_INCREMENTAL
+		sky.radiance_size = Sky.RADIANCE_SIZE_128
+		env.ambient_light_energy = 1.0
+		env.tonemap_exposure = 1.04
+		env.glow_intensity = 0.4
+		env.glow_hdr_threshold = 1.3
+		env.fog_light_color = Color(0.78, 0.86, 0.96)
+		env.fog_density = 0.00025
+		env.fog_sun_scatter = 0.05
+		env.fog_aerial_perspective = 0.4
+		env.volumetric_fog_enabled = false
+		env.volumetric_fog_density = 0.0
+		env.tonemap_exposure = 0.92
+		env.volumetric_fog_albedo = Color(0.95, 0.92, 0.9)
+		env.adjustment_contrast = 1.08
+		env.adjustment_saturation = 1.18
 		_day_probe()
 	if night:
 		sun.light_color = Color(0.55, 0.62, 0.9)
@@ -1649,11 +1679,14 @@ func _buildings() -> void:
 	# tower, a hotel and a glass office tower. Neon City keeps its neon in the signs and the night, not in the buildings.
 	var kinds: Array = [["../buildings/city-brick-corner.glb", 21.0], ["../buildings/city-limestone-mid.glb", 28.0], ["../buildings/city-glass-shops.glb", 18.0], ["../buildings/city-artdeco.glb", 40.0], ["../buildings/city-brick-corner.glb", 23.0], ["../buildings/city-hq-glass.glb", 34.0], ["../buildings/city-limestone-mid.glb", 30.0], ["../buildings/city-res-tower.glb", 52.0], ["../buildings/city-glass-shops.glb", 20.0], ["../buildings/city-glass-tower.glb", 70.0]]
 	if style == "coast":
-		kinds = [["../buildings/city-glass-shops.glb", 15.0], ["../buildings/city-brick-corner.glb", 16.0], ["../buildings/city-limestone-mid.glb", 20.0], ["../buildings/city-glass-shops.glb", 14.0]]
+		# Ocean Drive (owner, Dec 5: his South Beach picture): low art-deco fronts, washed in pastels (CoastFront.pastel)
+		kinds = [["../buildings/city-artdeco.glb", 20.0], ["../buildings/city-limestone-mid.glb", 17.0], ["../buildings/city-artdeco.glb", 24.0], ["../buildings/city-glass-shops.glb", 14.0], ["../buildings/city-limestone-mid.glb", 19.0]]
 	elif style == "neon":
 		kinds = [["../buildings/city-brick-corner.glb", 22.0], ["../buildings/city-glass-shops.glb", 20.0], ["../buildings/city-limestone-mid.glb", 26.0], ["../buildings/city-hotel-tower.glb", 46.0], ["../buildings/city-brick-corner.glb", 20.0], ["../buildings/city-hq-glass.glb", 34.0], ["../buildings/city-artdeco.glb", 38.0], ["../buildings/city-res-tower.glb", 50.0]]
 	var k := 0
 	for side: float in [-1.0, 1.0]:
+		if style == "coast" and side > 0:
+			continue      # the sea side is the beach (CoastFront.build)
 		var z := -LENGTH * 0.5 + 6.0
 		while z < LENGTH * 0.5 - 10.0:
 			if _tile_k == 0 and side > 0 and absf(z + 9.0 - GARAGE_Z) < 12.0:
@@ -1680,6 +1713,8 @@ func _buildings() -> void:
 				width = size.x
 				b.position.x = side * (half + size.z * 0.5)     # the facade sits on the back of the sidewalk
 				b.position.z = z + width * 0.5
+				if style == "coast":
+					CoastFront.pastel(b, k, side, size)
 				if String(pick[0]) == "casino.glb":
 					_casino_at = b.position
 					# the tower rises behind the podium, its foot clear of the podium's back
