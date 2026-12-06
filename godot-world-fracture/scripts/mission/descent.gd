@@ -224,8 +224,28 @@ func _setup_world(world: String, start_poi: String) -> void:
 	# the trace, the swamp edge, the relay, the terminal and the core all lie out from where you stand, toward the map's edge
 	_dir = Vector3(1, 0, 0.35).normalized()
 	_relays.clear()
+	# each relay keeps RELAY_MARGIN inside the map: the third used to run past the edge and be clamped onto it, and since
+	# the Dec 5 coast reshaping that edge is a cliff over a beach — its guards stood on two levels a player could not
+	# reach between, and fd-03 could not be finished on a fresh save. A relay past the line slides back along its own.
 	for i in 3:
-		_relays.append(_on_ground(_spawn_origin + _dir * (90.0 + i * 110.0) + Vector3(0, 0, (i - 1) * 40.0)))
+		var side := Vector3(0, 0, (i - 1) * 40.0)
+		var dist := 90.0 + i * 110.0
+		var inner := half - RELAY_MARGIN
+		# …and on foot from the one before: no step on the way steeper than a body climbs (the third, pulled in off the
+		# coast, first landed on a plateau a cliff above the second — the walk there stalled)
+		var from: Vector3 = _relays[i - 1] if i > 0 else _spawn_origin
+		var fallback := -1.0
+		while dist > 40.0:
+			var p := _spawn_origin + _dir * dist + side
+			if absf(p.x) <= inner and absf(p.z) <= inner:
+				if fallback < 0.0:
+					fallback = dist
+				if _walkable(from, p):
+					break
+			dist -= 10.0
+		if dist <= 40.0 and fallback > 0.0:
+			dist = fallback      # nothing walkable on the line: the first spot inside the map, as before
+		_relays.append(_on_ground(_spawn_origin + _dir * dist + side))
 	_edge = _on_ground(_spawn_origin + _dir * minf(520.0, half - 40.0))
 	if wildlife:
 		# the forest's dens, nests and crag keep off the mission's ground: the relays, the far edge and every POI
@@ -334,6 +354,60 @@ func _on_ground(p: Vector3) -> Vector3:
 				break
 	q.y = region.ground(q.x, q.z)
 	return q
+
+## how far inside the map's edge a relay stays (the swamp edge itself sits 40 m in)
+const RELAY_MARGIN := 45.0
+## the steepest rise a straight walk may meet: metres up (or down) per WALK_STEP metres along the ground
+const WALK_RISE := 1.6
+const WALK_STEP := 3.0
+
+## a straight walk from `a` to `b` over the region's ground meets no step steeper than WALK_RISE per WALK_STEP, no water
+## and nothing standing in the way (a 20 m crag sat on the line to the third relay: the walk there stalled against it)
+func _walkable(a: Vector3, b: Vector3) -> bool:
+	if operator:
+		for bx in operator.obstacles:
+			var box: AABB = bx
+			if box.size.y < 1.2:
+				continue
+			var ya: float = region.ground(a.x, a.z) + 1.0
+			var yb: float = region.ground(b.x, b.z) + 1.0
+			if box.intersects_segment(Vector3(a.x, ya, a.z), Vector3(b.x, yb, b.z)) != null:
+				return false
+	var flat := Vector2(b.x - a.x, b.z - a.z)
+	var n := maxi(1, int(ceil(flat.length() / WALK_STEP)))
+	var prev: float = region.ground(a.x, a.z)
+	var wl: float = region.water_level()
+	for k in range(1, n + 1):
+		var t := float(k) / n
+		var gy: float = region.ground(lerpf(a.x, b.x, t), lerpf(a.z, b.z, t))
+		if absf(gy - prev) > WALK_RISE * (flat.length() / n) / WALK_STEP or gy < wl:
+			return false
+		prev = gy
+	return true
+
+## where a guard of `center` stands, toward bearing `a`: on dry ground near the center's own height. The ring at 12 m
+## used to put guards wherever it landed — since the Dec 5 coast reshaping the fd-03 source's ring dropped one scout
+## under the sea (-2 m) and set one on a 17 m cliff, so no one could reach them and the chapter could not be finished.
+## Tries the 12 m ring, then nearer and further rings round from that bearing; never under water, at most GUARD_RISE
+## above or below the center, 4 m clear of the other guards; the center's own open ground if nothing fits.
+const GUARD_RISE := 3.0
+func _guard_spot(center: Vector3, a: float) -> Vector3:
+	var wl: float = region.water_level()
+	var cy: float = region.ground(center.x, center.z)
+	for rad: float in [12.0, 9.0, 15.0, 7.0, 18.0]:
+		for k in 12:
+			var b := a + (k / 2) * (TAU / 12.0) * (1.0 if k % 2 == 0 else -1.0)
+			var p := _on_ground(center + Vector3(cos(b), 0, sin(b)) * rad)
+			if p.y > wl + 0.3 and absf(p.y - cy) <= GUARD_RISE and _apart(p):
+				return p
+	return _on_ground(center + Vector3(cos(a), 0, sin(a)) * 4.0)
+
+## at least 4 m from the guards already out (near a map edge the ring's points clamp onto one spot)
+func _apart(p: Vector3) -> bool:
+	for e in _guards:
+		if Vector2(e.mover.position.x - p.x, e.mover.position.z - p.z).length() < 4.0:
+			return false
+	return true
 
 ## no obstacle box within 4 m of p (on the map plane)
 func _open_ground(p: Vector3) -> bool:
@@ -756,7 +830,7 @@ func _spawn_guards() -> void:
 	_set_waypoint(_relays[2], true)
 	for k in 3:
 		var a := k * TAU / 3.0
-		var e: RefCounted = enemies.spawn(_who("marksman" if k == 0 else "scout"), _on_ground(_relays[2] + Vector3(cos(a), 0, sin(a)) * 12.0))
+		var e: RefCounted = enemies.spawn(_who("marksman" if k == 0 else "scout"), _guard_spot(_relays[2], a))
 		e.stays_down = true      # a shot guard stays down (they used to stand again 8 s later)
 		_guards.append(e)
 
@@ -847,7 +921,7 @@ func _spawn_guards_at(at: Vector3) -> void:
 		return
 	for k in 3:
 		var a := k * TAU / 3.0
-		var e: RefCounted = enemies.spawn(_who("marksman" if k == 0 else "scout"), _on_ground(at + Vector3(cos(a), 0, sin(a)) * 12.0))
+		var e: RefCounted = enemies.spawn(_who("marksman" if k == 0 else "scout"), _guard_spot(at, a))
 		e.stays_down = true
 		_guards.append(e)
 

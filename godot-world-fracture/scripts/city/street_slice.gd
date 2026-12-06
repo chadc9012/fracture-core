@@ -29,7 +29,7 @@ const DOORS := [
 	{ "id": "garage", "label": "GARAGE", "x": 1.0, "z": 8.0, "color": Color(0.3, 0.9, 1.0), "kind": "none", "style": "any" },
 	{ "id": "mall", "label": "GALLERIA MALL", "x": -1.0, "z": -100.0, "color": Color(1.0, 0.6, 0.9), "kind": "door" },
 	# the casino is Neon City's alone (owner, Nov 9): the Neon City Grand Casino; its door is set at the podium in _buildings
-	{ "id": "casino", "label": "NEON CITY GRAND CASINO", "x": -1.0, "z": -82.0, "color": Color(0.95, 0.72, 0.32), "kind": "door", "style": "neon" },
+	{ "id": "casino", "label": "NEON CITY GRAND CASINO", "x": -1.0, "z": -82.0, "color": Color(0.95, 0.72, 0.32), "kind": "door", "style": ["neon", "coast"] },
 	# Nexus City International / Neon City International (main.gd opens the street's own city's airport)
 	# Fort Kessler, the military airbase (owner, Nov 23: "I need my game to look like this", GTA's Fort Zancudo)
 	{ "id": "fort", "label": "FORT KESSLER · MILITARY BASE", "x": 1.0, "z": 96.0, "color": Color(0.6, 0.75, 0.4), "kind": "stop", "style": "any" },
@@ -109,7 +109,7 @@ func _build_gps(span: Vector2) -> void:
 				else:
 					gps.marks.append({ "p": Vector2(sd * (Nexus.MOUTH_OUT + Nexus.COURT_OUT) * 0.5, mz), "color": Color(0.75, 0.85, 1.0, 0.9), "label": nm.capitalize().substr(0, 18), "near": 120.0 })
 	for d in DOORS:
-		if String(d.get("style", "nexus")) != "any" and String(d.get("style", "nexus")) != style:
+		if not door_here(d, style):
 			continue
 		var c: Color = d.color
 		gps.marks.append({ "p": Vector2(float(d.x) * (ROAD_W * 0.5 + WALK_W), float(d.z)), "color": c, "label": String(d.label).capitalize().substr(0, 18), "near": 40.0 })
@@ -142,6 +142,16 @@ var night := false
 ## neon; "coast": Miami Art Deco and Caribbean resort, pastel and palm-lined
 var style := "nexus"
 const STYLES := ["nexus", "neon", "coast"]
+## the streets the Neon City Grand Casino opens from: Neon City is the neon canyon at night and its South Beach strip
+## ("coast") by day (main.gd _open_street, Dec 5) — the casino was neon-only, so by day nobody could get in (beta check)
+const CASINO_STYLES := ["neon", "coast"]
+
+## a DOORS entry stands on this street: its "style" is one street, a list of them, or "any" (missing = Nexus)
+static func door_here(d: Dictionary, st: String) -> bool:
+	var only: Variant = d.get("style", "nexus")
+	if only is Array:
+		return st in (only as Array)
+	return String(only) == "any" or String(only) == st
 const STYLE_NAMES := { "nexus": "NEXUS CITY", "neon": "NEON CITY", "coast": "MIAMI COAST" }
 ## each city's car garage (catalog.gd shop ids)
 const CITY_GARAGE := { "nexus": "nexus-customs", "neon": "neon-performance", "coast": "sunset-kustoms" }
@@ -384,7 +394,7 @@ func _ready() -> void:
 	_bar().add_child(clothes)
 	var casino := Button.new()
 	casino.text = "ENTER NEON CITY GRAND CASINO"
-	casino.visible = style == "neon"
+	casino.visible = style in CASINO_STYLES
 	casino.add_theme_color_override("font_color", Color(0.95, 0.72, 0.32))
 	casino.pressed.connect(open_casino)
 	_bar().add_child(casino)
@@ -2878,8 +2888,7 @@ func _doors() -> void:
 		var dp := Infra.plot_door(pid, style)
 		_door_spots.append({ "id": "prop:" + pid, "label": String(preload("res://scripts/property/property.gd").listing(pid).get("name", pid)).to_upper(), "pos": dp })
 	for d in DOORS:
-		var only := String(d.get("style", "nexus"))
-		if only != "any" and only != style:
+		if not door_here(d, style):
 			continue
 		var side := float(d.x)
 		var pos := Vector3(side * (half + WALK_W - 2.2), 0.18, float(d.z))
@@ -3156,8 +3165,8 @@ func close_mall() -> void:
 func open_casino() -> void:
 	if casino_overlay or mall_overlay or garage_overlay or sports_overlay:
 		return
-	if style != "neon":
-		return     # the Neon City Grand Casino is Neon City's alone
+	if not style in CASINO_STYLES:
+		return     # the Neon City Grand Casino is Neon City's alone (its night street or its day strip)
 	casino_overlay = Casino.new()
 	casino_overlay.closed.connect(close_casino)
 	add_child(casino_overlay)
