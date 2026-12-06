@@ -16,6 +16,9 @@ extends RefCounted
 
 const ROAD_HALF := 8.0
 const RoadKit := preload("res://scripts/world/road_kit.gd")
+const RoadSpline := preload("res://scripts/roads/road_spline_builder.gd")
+const RoadPresets := preload("res://scripts/roads/road_presets.gd")
+const Intersection := preload("res://scripts/roads/road_intersection_controller.gd")
 const FACADE := 15.0              # ROAD_W / 2 + WALK_W
 const LOT_D := 30.0               # how deep a lot runs back from the facade line
 const CROSS_LZ := -20.0           # the crossing on every block, 20 m before the block's middle
@@ -207,7 +210,23 @@ func _crossing() -> void:
 			if absf(dz - side * 6.0) > 1.0:
 				box(Vector3(0.12, 2.8, 0.12), pc + Vector3(0, 1.4, 0), pole)
 			heads.append(_walk_head(pc + Vector3(0, 2.6, 0), -signf(pc.x)))
-	s.signals.append({ "k": k, "z": k * TILE + c, "heads": heads, "state": "" })
+	# the crossing's clock is the owner's intersection controller (scripts/roads/road_intersection_controller.gd): NS_GO
+	# is the avenue's green, NS_CAUTION its amber, EW (the walkers and the cross street) its red; the avenue's cycle
+	# (14 s green, 3 amber, 10 red) and each block's 7 s offset as before
+	var ctl: Node3D = Intersection.new()
+	ctl.ns_go_duration = 14.0
+	ctl.caution_duration = 3.0
+	ctl.ew_go_duration = 7.0
+	var p0 := fposmod(k * 7.0, CYCLE)
+	var phase := 0 if p0 < 14.0 else (1 if p0 < 17.0 else (2 if p0 < 24.0 else 3))
+	var left: float = [14.0, 17.0, 24.0, 27.0][phase] - p0
+	ctl.position = Vector3(0, 0, c)
+	root.add_child(ctl)
+	# (its _ready starts it at NS_GO; the block's place in the cycle after that; step() keeps it on the street's clock)
+	ctl.current_phase = phase
+	ctl.set("_phase_timer", left)
+	ctl.set_process(false)
+	s.signals.append({ "k": k, "z": k * TILE + c, "heads": heads, "state": "", "ctl": ctl })
 
 ## a three-lamp head facing the oncoming lane (`side` +1: the +x lane, coming down -z, looks toward +z)
 func _head(at: Vector3, side: float, x_off: float) -> Dictionary:
@@ -259,6 +278,14 @@ static func step(slice, t: float) -> void:
 			continue
 		keep.append(sg)
 		var st := light(int(sg.k), t)
+		var ctl = sg.get("ctl")
+		if ctl != null and is_instance_valid(ctl):
+			# the owner's controller holds the crossing's phase (what can_approach_proceed and phase_changed report to
+			# the traffic and the walkers); the street's clock moves it, so every crossing stays on the city's cycle
+			var ph := 0 if st == "green" else (1 if st == "amber" else (2 if fposmod(t + int(sg.k) * 7.0, CYCLE) < 24.0 else 3))
+			if int(ctl.current_phase) != ph:
+				ctl.current_phase = ph
+				ctl.phase_changed.emit(ph)
 		if st != "green":
 			red.append(float(sg.z))
 		if st == String(sg.state):
@@ -281,6 +308,18 @@ static func step(slice, t: float) -> void:
 	for cr in slice.cranes:
 		if is_instance_valid(cr):
 			(cr as Node3D).rotation.y = 0.9 + 0.7 * sin(t * 0.06 + (cr as Node3D).position.z * 0.01)
+
+## the owner's spline road builder on a Path3D in this block (Path3D first, then the builder: it builds in _ready)
+func _spline_road(curve: Curve3D, data: RoadSegmentData) -> Node3D:
+	var path := Path3D.new()
+	path.curve = curve
+	root.add_child(path)
+	var b: Node3D = RoadSpline.new()
+	b.path_3d = path
+	b.road_data = data
+	b.step_length = 3.0
+	root.add_child(b)
+	return b
 
 # --------------------------------------------------------------------------------------------- the lots
 ## the lot's ground, its side fences and its back wall
@@ -558,19 +597,22 @@ func _overpass(side: float, z0: float, z1: float) -> void:
 			var at := Vector3(lx, DECK_Y, lz + sz * (DECK_W * 0.5 - 0.3))
 			box(Vector3(0.2, 6.0, 0.2), at + Vector3(0, 3.0, 0), m(Color(0.3, 0.32, 0.35), 0.4, 0.8))
 			box(Vector3(0.5, 0.15, 1.6), at + Vector3(0, 6.0, -sz * 0.8), m(Color(1.0, 0.85, 0.55), 0.4, 0.0, 4.0))
-	# slip ramps curving down off the deck behind the street walls (the interchange)
+	# slip ramps curving down off the deck behind the street walls (the interchange): each one the owner's spline road
+	# (scripts/roads/road_spline_builder.gd) on a Path3D, a RAMP_ON_OFF road (scripts/roads/road_presets.gd: 8 m, banked,
+	# bridge rails), on piers
 	for sx: float in [-1.0, 1.0]:
 		for sz: float in [-1.0, 1.0]:
 			var n := 12
-			for i in n:
+			var curve := Curve3D.new()
+			for i in n + 1:
 				var a := float(i) / n
 				var px := sx * (70.0 + a * 60.0)
 				var pz := lz + sz * (DECK_W * 0.5 + 6.0 + a * a * 30.0)
 				var y := DECK_Y * (1.0 - a)
-				var seg := box(Vector3(6.0, 0.8, 9.0), Vector3(px, y - 0.4, pz), deck)
-				seg.rotation.y = sz * sx * a * 0.9
-				if y > 1.5:
+				curve.add_point(Vector3(px, y + 0.05, pz))
+				if y > 1.5 and i < n:
 					box(Vector3(1.2, y - 0.8, 1.2), Vector3(px, (y - 0.8) * 0.5, pz), concrete)
+			_spline_road(curve, RoadPresets.make(RoadSegmentData.RoadKind.RAMP_ON_OFF))
 	# the tunnels: a portal at each end, cut into a hillside
 	for sx: float in [-1.0, 1.0]:
 		var px := sx * DECK_X

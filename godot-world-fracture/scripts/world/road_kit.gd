@@ -81,6 +81,8 @@ static func material(style := "city", opts := {}) -> ShaderMaterial:
 	m.set_shader_parameter("dirt", 1.0 if bool(st.get("dirt", false)) else 0.0)
 	m.set_shader_parameter("paint_on", 1.0 if bool(st.get("paint", true)) else 0.0)
 	m.set_shader_parameter("width_from_uv2", 1.0 if bool(st.get("width_uv2", false)) else 0.0)
+	m.set_shader_parameter("unit_uv", 1.0 if bool(st.get("unit_uv", false)) else 0.0)
+	m.set_shader_parameter("uv_along", float(st.get("along", 10.0)))
 	if st.has("neon"):
 		var nn: Array = st.neon
 		m.set_shader_parameter("neon_a", Vector3((nn[0] as Color).r, (nn[0] as Color).g, (nn[0] as Color).b))
@@ -145,6 +147,9 @@ uniform float night = 0.0;
 uniform float paint_on = 1.0;
 // 1: each vertex carries its road's half width in UV2.x (one material for roads of many widths)
 uniform float width_from_uv2 = 0.0;
+// 1: the owner's road builder's UV (scripts/roads/road_spline_builder.gd): u 0..1 across, v = distance / `uv_along`
+uniform float unit_uv = 0.0;
+uniform float uv_along = 10.0;
 // the colours of the night's lights smeared in the wet (no screen-space reflections on the phone renderer)
 uniform vec3 neon_a = vec3(1.0, 0.25, 0.65);
 uniform vec3 neon_b = vec3(0.2, 0.8, 1.0);
@@ -176,6 +181,7 @@ void fragment() {
 	vec2 rp = UV;
 	if (use_world > 0.5 && use_world < 1.5) { rp = vec2(wpos.x - centre_x, wpos.z); }
 	if (use_world > 1.5) { rp = vec2(wpos.z - centre_x, wpos.x); }
+	if (unit_uv > 0.5) { rp = vec2((UV.x - 0.5) * 2.0 * half_w, UV.y * uv_along); }
 	float x = rp.x;
 	float y = rp.y;
 	float ax = abs(x);
