@@ -91,6 +91,26 @@ func _init() -> void:
 	rw.build(Store.clean({"frame": "goliath", "body": "female", "wear": []}), false)
 	ok(rw._wear_nodes.is_empty(), "a rebuild without wear clears it")
 	rw.free()
+	# the human heads are MakeHuman's (Dec 6, scripts/mh_head.py): their own eyes, cornea, brows and lashes kept as they
+	# are, a MakeHuman hairstyle where the style has one, the scalp under it flagged for the skin shader
+	var rm := Rig.new()
+	root.add_child(rm)
+	rm.build(Store.apply_face(Store.clean({"frame": "goliath", "body": "male"}), "m-elite"), false)
+	ok(rm.mh_head, "Elite's head is a MakeHuman one")
+	var parts := []
+	for si in rm.head_mesh.mesh.get_surface_count():
+		parts.append(Rig._mh_part(rm.head_mesh.mesh.surface_get_material(si)))
+	ok(parts.size() == 5 and parts[0] == "" and parts.has("Eyes") and parts.has("Cornea") and parts.has("Brows") and parts.has("Lashes"), "skin, eyes, cornea, brows, lashes " + str(parts))
+	ok(rm.hair_mesh != null and rm.hair_mesh.name == "Hair" and rm.hair_mesh.mesh.get_faces().size() > 1000, "As modelled on Goliath's head is MakeHuman's short02")
+	var cu: PackedFloat32Array = rm.head_mesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_CUSTOM0]
+	var flagged := 0
+	for k in cu.size() / 4:
+		if cu[k * 4 + 3] > 0.5:
+			flagged += 1
+	ok(flagged > 300 and flagged < cu.size() / 8, "the scalp under the hair is flagged, the face isn't (%d)" % flagged)
+	rm.build(Store.clean({"frame": "goliath", "body": "male", "head": "m-goliath", "hair": "mohawk"}), false)
+	ok(rm.hair_mesh != null and rm.hair_mesh.name != "Hair", "a style with no MakeHuman match is still built")
+	rm.free()
 	root.free()
 	print("character: %d checks, %d failed" % [checks, failed])
 	quit(1 if failed else 0)

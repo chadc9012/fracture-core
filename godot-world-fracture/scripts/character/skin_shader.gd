@@ -73,7 +73,8 @@ static func _marking(m: Dictionary) -> String:
 			return "\t{ float a = %s; vec3 g = q * 330.0; vec3 cell = floor(g); float h = wf_hash(cell); vec3 o = vec3(wf_hash(cell + 7.1), wf_hash(cell + 3.3), wf_hash(cell + 5.9)) * 0.5 + 0.25; float d = length(g - cell - o); float rad = 0.14 + 0.16 * wf_hash(cell + 1.7); float spot = step(0.72, h) * (1.0 - smoothstep(rad * 0.5, rad, d)) * a; col = mix(col, col * vec3(0.7, 0.58, 0.5), spot * 0.7); }\n" % a
 	return ""
 
-## hair_mode: 0 keep the cut head's hair, 1 bald (scalp hair to skin), 2 recolour/cut it for a built style
+## hair_mode: 0 keep the cut head's hair, 1 bald (scalp hair to skin), 2 recolour/cut it for a built style, 3 a MakeHuman
+## head's scalp under MakeHuman strands (the flagged scalp in the hair's colour, right down to the hairline: no bangs)
 static func code(hair_mode: int, beard: String, marks: Array, has_normal: bool) -> String:
 	var sk: Dictionary = Catalog.data().get("skull", {"centre": [0, 0.09, -0.005], "radii": [0.085, 0.11, 0.1]})
 	# both faces: the generated heads carry triangles wound the wrong way, which culling cut out as holes (owner, Nov 11)
@@ -150,7 +151,7 @@ void fragment() {
 	vec3 hairTone = %s;
 	col = mix(col, hairTone, max(scalp, kept));
 	}
-""" % (["0.0", "0.098", "0.104", "mix(bald, vec3(dot(bald, vec3(0.3, 0.59, 0.11))), 0.22) * 1.18 * (0.94 + 0.08 * smoothstep(0.0, 0.2, l))"] if hair_mode == 1 else ["1.0", "0.088", "0.094", "hair * clamp(l / 0.06, 0.3, 1.6)"])
+""" % (["0.0", "0.098", "0.104", "mix(bald, vec3(dot(bald, vec3(0.3, 0.59, 0.11))), 0.22) * 1.18 * (0.94 + 0.08 * smoothstep(0.0, 0.2, l))"] if hair_mode == 1 else ["0.0" if hair_mode == 3 else "1.0", "0.088", "0.094", "hair * clamp(l / 0.06, 0.3, 1.6)"])
 	s += "\tc = col;\n\tvec3 q = wf_map(p);\n"
 	s += _beard(beard)
 	for id: String in marks:

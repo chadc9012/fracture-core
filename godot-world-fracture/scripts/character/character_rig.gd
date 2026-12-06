@@ -19,6 +19,7 @@ var body_root: Node3D
 var skeleton: Skeleton3D
 var head_mesh: MeshInstance3D
 var hair_mesh: MeshInstance3D
+var mh_head := false            # the head is a MakeHuman one (scripts/mh_head.py): its own eyes, brows and lashes
 ## loose-strand shells over a built hairstyle (hair_shell_material): set before build() where the camera is close
 ## (character_creator.gd, title.gd, tools/face_portraits.gd); 0 in the crowds, where it would only cost
 var hair_shells := 0
@@ -75,6 +76,8 @@ func build(new_look: Dictionary, animate := true) -> void:
 	look = new_look
 	for c in get_children():
 		c.free()
+	mh_head = false
+	hair_mesh = null
 	var hero := Catalog.hero_model(look)
 	var armour := String(look.get("armour_set", ""))
 	var ps: PackedScene = load(hero if hero != "" else Catalog.body_path(look.frame, look.body, bool(look.get("civ", false)), armour))
@@ -501,9 +504,13 @@ func _attach_head(body_head: int) -> void:
 			custom[k * 4 + 2] = p.z
 			head_pts.append(p)
 		arr[Mesh.ARRAY_VERTEX] = vs
-		if not robot:
+		# a MakeHuman head's eyes, cornea, brows and lashes (MH_ surfaces, scripts/mh_head.py) are kept whole
+		var part := _mh_part(src_mesh.surface_get_material(s))
+		if part != "":
+			mh_head = true
+		if not robot and part == "":
 			_trim_collar(arr, custom, src_mesh.surface_get_material(s), String(look.get("body", "")) == "female")
-		if real_body and not robot and arr[Mesh.ARRAY_INDEX] != null:
+		if real_body and not robot and part == "" and arr[Mesh.ARRAY_INDEX] != null:
 			# on an armour body the scan's loose scraps (the cut collar and headset) showed under the jaw
 			arr[Mesh.ARRAY_INDEX] = _drop_flecks(arr[Mesh.ARRAY_INDEX], custom)
 		# smooth normals across the scan's split vertices, sculpted or not (Dec 5, "rendering still needs work"): the Meshy
@@ -516,11 +523,19 @@ func _attach_head(body_head: int) -> void:
 	# for the skin shader to colour as scalp — one smooth surface, where cutting it out texel by texel by colour left
 	# specks, a ragged edge and an egg-shaped cap showing through (GTA pass, Nov 22)
 	var kind := String(Catalog.find("hair", look.hair).get("kind", "authored"))
-	if not robot and kind != "authored":
+	if not robot and kind != "authored" and not mh_head:
 		var skull := HairBuilder.new()
 		skull.fit_skull(head_pts)
 		for b in built:
 			_press_hair(b[0], b[1], src_mesh.surface_get_material(b[2]), skull, head_rest.origin, unit, cal)
+	# a MakeHuman head under MakeHuman hair: the scalp the strands cover is flagged for the skin shader to colour as hair,
+	# so the skin doesn't show between the cards or along a ragged hairline
+	if mh_head and not robot and (_mh_style() != "" or kind == "none"):
+		# bald: the whole scalp is flagged, and the skin shader's bald mode turns the texture's own close crop to skin
+		var hv := _mh_hair_points(_mh_style()) if kind != "none" else {}
+		for b in built:
+			if _mh_part(src_mesh.surface_get_material(b[2])) == "":
+				_flag_scalp(b[1], hv, kind == "none")
 	for b in built:
 		var arr: Array = b[0]
 		arr[Mesh.ARRAY_CUSTOM0] = b[1]
@@ -569,7 +584,14 @@ func _attach_head(body_head: int) -> void:
 		sm.backlight = _scalp_tone() * 0.3
 		sc.material_override = sm
 		holder.add_child(sc)
-	var hm := hb.build(style) if not robot else null
+	# on a MakeHuman head, a MakeHuman hairstyle where the style has one ("mh" in data/character.json; "As modelled" is the
+	# head's own "mhHair"): strand cards fitted to that head, in place of the built shell
+	var mh_style := _mh_style() if not robot else ""
+	if mh_style != "":
+		hair_mesh = _mh_hair(mh_style, hair_col)
+		if hair_mesh:
+			holder.add_child(hair_mesh)
+	var hm := hb.build(style) if not robot and mh_style == "" else null
 	if hm:
 		hair_mesh = MeshInstance3D.new()
 		hair_mesh.mesh = hm
@@ -598,10 +620,114 @@ func _attach_head(body_head: int) -> void:
 		var lift: float = { "beanie": 0.024, "beanie-red": 0.024, "cap": 0.016, "bandana": 0.014 }[look.headgear]
 		var mean_r := (hb.radii.x + hb.radii.y + (hb.az_front + hb.az_back) * 0.5) / 3.0
 		var hm2 := hair_mesh.material_override as ShaderMaterial
+		if hm2 == null:
+			# MakeHuman strands under a hat: the cards are hidden, the hat covers the scalp
+			hair_mesh.visible = false
+			return
 		hm2.set_shader_parameter("tuck", 1.0)
 		hm2.set_shader_parameter("skull_c", hb.centre)
 		hm2.set_shader_parameter("skull_r", Vector3(hb.radii.x, hb.radii.y, (hb.az_front + hb.az_back) * 0.5))
 		hm2.set_shader_parameter("tuck_k", 1.0 + (lift - 0.004) / mean_r)
+
+## the MakeHuman hairstyle for this look on a MakeHuman head ("" for none): the style's "mh", or for "As modelled" the
+## head's own "mhHair"
+func _mh_style() -> String:
+	if not mh_head:
+		return ""
+	var style := Catalog.find("hair", look.hair)
+	if String(style.get("kind", "authored")) == "authored":
+		return String(Catalog.head(look.body, look.head).get("mhHair", ""))
+	return String(style.get("mh", ""))
+
+## the hairstyle's points on this head, in head space, bucketed by 1.5 cm cell
+func _mh_hair_points(style_id: String) -> Dictionary:
+	var path := "res://models/operators/hair/%s.glb" % style_id
+	var out := {}
+	if not ResourceLoader.exists(path):
+		return out
+	var root: Node = (load(path) as PackedScene).instantiate()
+	var src := root.find_child(String(look.head), true, false) as MeshInstance3D
+	if src and src.mesh:
+		# the cards' corners, and their middles and edge midpoints (a card is up to a few centimetres across)
+		var arr := src.mesh.surface_get_arrays(0)
+		var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+		var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+		var pts := vs.duplicate()
+		for t in range(0, idx.size(), 3):
+			var a := vs[idx[t]]; var b := vs[idx[t + 1]]; var c := vs[idx[t + 2]]
+			pts.append_array([(a + b + c) / 3.0, (a + b) * 0.5, (b + c) * 0.5, (c + a) * 0.5])
+		for v: Vector3 in pts:
+			var p := v + (FaceMorphs.displacement(look.morphs, v) if not FaceMorphs.is_neutral(look.morphs) else Vector3.ZERO)
+			var key := Vector3i((p / 0.015).floor())
+			var cell: PackedVector3Array = out.get(key, PackedVector3Array())
+			cell.append(p)
+			out[key] = cell          # a packed array taken out of a Dictionary is a copy: put back
+	root.free()
+	return out
+
+## CUSTOM0.w (the skin shader's scalp flag) from how near the hair lies over each point: within 1 cm full, gone by 1.8 cm;
+## never on the face, the forehead or the ears
+static func _flag_scalp(hs: PackedFloat32Array, cells: Dictionary, all := false) -> void:
+	for k in hs.size() / 4:
+		var p := Vector3(hs[k * 4], hs[k * 4 + 1], hs[k * 4 + 2])
+		# not the face, the forehead below a hairline (13 cm up in front), or the ears
+		if (p.y < 0.095 and p.z > 0.01) or (p.y < 0.13 and p.z > 0.02) or (absf(p.x) > 0.06 and p.y < 0.1):
+			continue
+		if all:
+			hs[k * 4 + 3] = 1.0
+			continue
+		var c := Vector3i((p / 0.015).floor())
+		var best := 1.0
+		for dx in range(-1, 2):
+			for dy in range(-1, 2):
+				for dz in range(-1, 2):
+					var cell: Variant = cells.get(c + Vector3i(dx, dy, dz))
+					if cell == null:
+						continue
+					for q: Vector3 in cell:
+						best = minf(best, p.distance_squared_to(q))
+		# in front the paint fades in over 2 cm up from the hairline, the way fine hair thins out (a hard edge read as a band)
+		var front := smoothstep(0.13, 0.15, p.y) if p.z > 0.02 else 1.0
+		hs[k * 4 + 3] = (1.0 - smoothstep(0.01, 0.018, sqrt(best))) * front
+
+## a MakeHuman hairstyle (models/operators/hair/<style>.glb, scripts/mh_head.py): the mesh fitted to this head, in its head
+## space, moved by the face's sculpt like the head under it, its grey strand mask tinted the hair colour
+func _mh_hair(style_id: String, col: Color) -> MeshInstance3D:
+	var path := "res://models/operators/hair/%s.glb" % style_id
+	if not ResourceLoader.exists(path):
+		return null
+	var root: Node = (load(path) as PackedScene).instantiate()
+	var src := root.find_child(String(look.head), true, false) as MeshInstance3D
+	if not src or not src.mesh:
+		root.free()
+		return null
+	var arr := src.mesh.surface_get_arrays(0)
+	if not FaceMorphs.is_neutral(look.morphs):
+		var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+		for k in vs.size():
+			vs[k] += FaceMorphs.displacement(look.morphs, vs[k])
+		arr[Mesh.ARRAY_VERTEX] = vs
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	var m := (src.mesh.surface_get_material(0) as BaseMaterial3D).duplicate() as BaseMaterial3D
+	# near-black swatches lifted a little, or the strands' own light and shade in the mask is lost in black
+	var lum := col.get_luminance()
+	m.albedo_color = col.lerp(Color(0.16, 0.12, 0.09), clampf((0.09 - lum) / 0.09, 0.0, 1.0) * 0.6)
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	m.alpha_scissor_threshold = 0.4
+	m.alpha_antialiasing_mode = BaseMaterial3D.ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE
+	m.roughness = 0.72
+	m.specular = 0.06          # the creator's cyan rim light turned the strands teal (Dec 6)
+	m.normal_enabled = false   # the cards' normal maps lit them in bands across the strands
+	m.backlight_enabled = true
+	m.backlight = col * 0.25
+	mesh.surface_set_material(0, m)
+	root.free()
+	var mi := MeshInstance3D.new()
+	mi.name = "Hair"
+	mi.mesh = mesh
+	return mi
 
 ## vertex normals rebuilt after the sculpt, welded by position so the head's UV seams don't show
 static func _normals(vs: PackedVector3Array, idx: PackedInt32Array, old: PackedVector3Array) -> PackedVector3Array:
@@ -638,8 +764,26 @@ static func _two_sided(m: Material) -> Material:
 		return d
 	return m
 
+## "Eyes", "Cornea", "Brows" or "Lashes" for a MakeHuman head's own parts (materials named MH_<part>), else ""
+static func _mh_part(m: Material) -> String:
+	return m.resource_name.substr(3) if m and m.resource_name.begins_with("MH_") else ""
+
 var _skin_lum := 0.2
 func _head_material(m: Material, robot: bool) -> Material:
+	var part := _mh_part(m)
+	if part != "" and not robot:
+		var d := (m as BaseMaterial3D).duplicate() as BaseMaterial3D
+		if part == "Brows":
+			# the brows take the hair's colour, a shade darker (the texture is a grey strand mask)
+			var hc: Variant = Catalog.swatch("hairColors", look.hairColor)
+			var c: Color = hc if hc != null else Color("#2a2019")
+			d.albedo_color = c.darkened(0.15)
+		elif part == "Eyes":
+			d.roughness = 0.25
+		elif part == "Cornea":
+			d.metallic_specular = 0.9
+			d.roughness = 0.03
+		return d
 	if robot:
 		var d: Material = m.duplicate() if m else StandardMaterial3D.new()
 		if d is StandardMaterial3D:
@@ -669,6 +813,8 @@ func _head_material(m: Material, robot: bool) -> Material:
 	var style := Catalog.find("hair", look.hair)
 	var kind: String = style.get("kind", "authored")
 	var hair_mode := 0 if kind == "authored" else (1 if kind == "none" else 2)
+	if mh_head and _mh_style() != "":
+		hair_mode = 3          # the MakeHuman scalp under its strands (_flag_scalp)
 	var tone: Variant = Catalog.swatch("skin", look.skin)
 	var civ := bool(look.get("civ", false))
 	if not std or (not civ and tone == null and hair_mode == 0 and look.marks.is_empty() and look.beard == "clean"):
