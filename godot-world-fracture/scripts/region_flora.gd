@@ -1604,8 +1604,11 @@ static func floor(r: Node, clear: PackedByteArray) -> void:
 			elif cv in wild and (cv in marsh or absf(y - water) < 0.9) and y > water - 0.4 and not coast:
 				if roll < 0.3 and reeds.size() < FLOOR_CAP:
 					reeds.append(Transform3D(yaw.scaled(Vector3.ONE * (0.8 + rng.randf() * 0.6)), Vector3(x, maxf(y, water - 0.2), z)))
-			elif coast and y < water - 0.4 and y > water - 3.5:
-				if roll < 0.25 and corals.size() < FLOOR_CAP:
+			elif coast and y < water - 2.2 and y > water - 7.0:
+				# (Dec 6: the water is see-through now — a coral head every few metres in the swimming shallows showed as
+				# dark blotches all over the owner's clear turquoise (pictures 15–17). The shallows are clean sand; the reef
+				# starts where the shelf drops, in sparse clumps)
+				if roll < 0.07 and corals.size() < FLOOR_CAP:
 					corals.append(Transform3D(yaw.scaled(Vector3.ONE * (0.8 + rng.randf() * 1.2)), Vector3(x, y, z)))
 			if bog and (cv in forest or cv in marsh) and rng.randf() < 0.07 and flies.size() < FLOOR_CAP:
 				flies.append(Transform3D(Basis().scaled(Vector3.ONE * (0.6 + rng.randf() * 0.8)), Vector3(x, maxf(y, water) + 0.6 + rng.randf() * 2.4, z)))

@@ -6,6 +6,7 @@ const Weather := preload("res://scripts/region_weather.gd")
 const WeatherRules := preload("res://scripts/world/weather.gd")
 const TerrainBake := preload("res://scripts/world/terrain_bake.gd")
 const Chunks := preload("res://scripts/world/terrain_chunks.gd")
+const CoastWater := preload("res://scripts/world/coast_water.gd")
 const Barks := preload("res://scripts/cinema/barks.gd")
 ## A region in 3D (owner's map packs: "3D City" and "Street View"), built from the same data as its map: the ground from the
 ## exported height grid, coloured by land cover; the sea; every building extruded to its height with floors and windows; the
@@ -846,8 +847,10 @@ func _style_for(id: String) -> Dictionary:
 		"azure-isles":
 			# the owner's "OCEAN" photo: a deep blue sky with white cloud, a bright sun, turquoise water
 			s.merge({"top": "#1d68cc", "hor": "#bfe2f4", "fog": "#a8d8ea", "fog_d": 0.0006, "sun": 1.45, "sun_col": "#fff6e2", "sun_el": 48.0, "sun_az": 150.0,
-				"amb": 0.5, "sat": 1.15, "exp": 0.6, "sky": "day",
-				"tint": Vector3(0.96, 0.9, 0.78)}, true)   # the beaches blew out to white (Nov 18)
+				"amb": 0.5, "sat": 1.15, "exp": 0.6, "sky": "day", "hdri_amt": 0.5,
+				"tint": Vector3(0.96, 0.9, 0.78)}, true)   # the beaches blew out to white (Nov 18); Dec 6: the owner's cove
+				# picture 15 — the painted bright blue carries the sky, the photographed cloud only half over it (the full
+				# panorama read as a dark storm top)
 		"frostveil":
 			# a low polar sun across the ice under thin high cloud, blue shadows (it read as white haze)
 			s.merge({"top": "#3a64a0", "hor": "#d8e6f2", "fog": "#b8cade", "fog_d": 0.0016, "sun": 1.15, "sun_col": "#ffe0c4", "sun_el": 11.0, "sun_az": 150.0,
@@ -1114,32 +1117,21 @@ func _build_water() -> void:
 	pm.subdivide_depth = 4
 	mi.mesh = pm
 	mi.position = Vector3(0, _water, 0)
-	var mat := ShaderMaterial.new()
-	mat.shader = load("res://shaders/water3d.gdshader")
-	if map_id == "shattered-reefs":
-		mat.set_shader_parameter("shallow_col", Color(0.1, 0.52, 0.56))
-		mat.set_shader_parameter("clarity", 0.55)
-	elif map_id == "azure-isles":
-		mat.set_shader_parameter("shallow_col", Color(0.12, 0.7, 0.72))
-		mat.set_shader_parameter("clarity", 0.7)
-	elif map_id == "frostveil":
-		mat.set_shader_parameter("deep_col", Color(0.02, 0.08, 0.14))
-		mat.set_shader_parameter("shallow_col", Color(0.12, 0.3, 0.38))
-	elif _style.night > 0.5:
-		mat.set_shader_parameter("deep_col", Color(0.02, 0.03, 0.08))
-		# the beaches' shallows still show over the sand under the moon (Neon City's South Beach, Nexus)
-		mat.set_shader_parameter("shallow_col", Beaches.shallow(map_id, true) if shore_n > 0 and Beaches.kind(map_id) != "none" else Color(0.05, 0.08, 0.16))
-	elif Beaches.kind(map_id) != "none" and shore_n > 0:
-		# the beaches' shallows: turquoise over the sand in the warm seas (Aruba, Jamaica), blue-green in the temperate
-		mat.set_shader_parameter("shallow_col", Beaches.shallow(map_id, false))
-	# what the water reflects: the night sky, or the day's blue
-	mat.set_shader_parameter("sky_col", Color(0.06, 0.08, 0.16) if _style.night > 0.5 else Color(0.55, 0.68, 0.82))
-	# the owner's destination switcher (Dec 5): South Beach / Long Beach / the Caribbean / the volcanic badlands presets
-	# set the water by depth and the sand's albedo, wet band and tint
-	Switcher.apply(map_id, mat, _ground_mat, _style.night > 0.5)
-	if map_id == "swamps":
-		mat.set_shader_parameter("wave", 0.25)
-		mat.set_shader_parameter("foam", 0.3)
+	# the owner's ocean & shoreline foam shader (Dec 6: "i gave you code … use it"), his colours or his land preset
+	var night: bool = float(_style.night) > 0.5
+	var mat := CoastWater.material(map_id, night)
+	if map_id == "frostveil":
+		CoastWater.colours(mat, Color(0.12, 0.3, 0.38), Color(0.02, 0.08, 0.14), night)
+	elif map_id == "swamps":
+		CoastWater.colours(mat, Color(0.16, 0.2, 0.12), Color(0.04, 0.06, 0.04), night)
+		mat.set_shader_parameter("wave_height", 0.04)
+	elif Switcher.for_land(map_id).is_empty() and not (Beaches.kind(map_id) != "none" and shore_n > 0):
+		# a land with no beach (lakes, rivers, the cold coasts): a darker, less tropical water than his turquoise
+		CoastWater.colours(mat, Color(0.1, 0.36, 0.42), Color(0.03, 0.12, 0.2), night)
+	elif Switcher.for_land(map_id).is_empty():
+		CoastWater.colours(mat, Beaches.shallow(map_id, false), CoastWater.DEEP, night)
+	# the ground's sand, wet band and tint from his presets (the switcher; the water already has his colours)
+	Switcher.apply(map_id, null, _ground_mat, night)
 	mi.material_override = mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_world.add_child(mi)

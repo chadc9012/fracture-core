@@ -249,10 +249,15 @@ static func shape(r: Node) -> int:
 				continue
 			if keep[k] == 1:
 				continue
-			if h < water - DEEP_KEEP:
-				continue        # deep water stays deep (a drop-off, a channel: the subs dive there)
+			# (Dec 6, the owner's cove picture: the water is see-through now, so the shelf must be a clean slope — the
+			# map's lumps showed as white sandbars and its pits as dark holes all over the shallows. Near the beach the
+			# floor IS the slope, both ways; further out it only fills up toward it, and deep water stays deep)
 			var target := water - 0.1 - dl * FALL
+			var near := 1.0 - smoothstep(SHELF_M * 0.45, SHELF_M * 0.75, dl)
+			if h < water - DEEP_KEEP and near <= 0.0:
+				continue        # deep water stays deep (a drop-off, a channel: the subs dive there)
 			var nh := lerpf(maxf(h, target), h, smoothstep(SHELF_M * 0.6, SHELF_M, dl))
+			nh = lerpf(nh, target, near)
 			nh = minf(nh, water - 0.06)       # the shelf never comes out of the water: the coastline stays where it was
 			if absf(nh - h) > 0.01:
 				out[k] = nh
@@ -438,15 +443,20 @@ static func divi_mesh() -> Mesh:
 		var b := Basis(Quaternion(Vector3.UP, dir))
 		parts.append([_cyl_m(0.16 - i * 0.022, 0.2 - i * 0.022, len, 6), Transform3D(b, mid), bark])
 		p += dir * len
-	# the crown: flattened lumps trailing off the bent top
-	for i in 4:
-		var c := p + Vector3(0.6 * i - 0.4, 0.15 - 0.1 * i, (i % 2) * 0.4 - 0.2)
-		var s := SphereMesh.new()
-		s.radius = 1.0
-		s.height = 2.0
-		s.radial_segments = 8
-		s.rings = 4
-		parts.append([s, Transform3D(Basis().scaled(Vector3(1.4 - i * 0.18, 0.32, 1.1 - i * 0.12)), c), leaf.darkened(0.08 * i)])
+	# the crown: a mass of small leaf clumps streaming off the bent top downwind, thick at the trunk and thinning out
+	# (Dec 6: the four big flat lumps read as mushrooms from the air)
+	var r := RandomNumberGenerator.new()
+	r.seed = 5
+	for i in 14:
+		var along := r.randf_range(-0.4, 2.6)
+		var c := p + Vector3(along, 0.25 - along * 0.12 + r.randf_range(-0.2, 0.25), r.randf_range(-0.9, 0.9) * (1.0 - along * 0.2))
+		var sp := SphereMesh.new()
+		sp.radius = 1.0
+		sp.height = 2.0
+		sp.radial_segments = 7
+		sp.rings = 4
+		var rad := r.randf_range(0.45, 0.8) * (1.0 - along * 0.15)
+		parts.append([sp, Transform3D(Basis().scaled(Vector3(rad * 1.2, rad * 0.62, rad)), c), leaf.darkened(r.randf_range(0.0, 0.25)).lerp(Color(0.4, 0.5, 0.2), r.randf() * 0.25)])
 	return _assemble(parts)
 
 static func driftwood_mesh() -> Mesh:
@@ -549,7 +559,9 @@ static func dress(r: Node) -> Dictionary:
 			if not r._space_claim(p.x, p.y, 2.2):
 				continue
 			var lean := Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, rng.randf_range(0.08, 0.3))   # leaning out over the sand
-			if warm and id in ["azure-isles", "shattered-reefs", "solara", "horizon-gate", "wastelands"] and rng.randf() < 0.3:
+			# (Dec 6: the isles and the reefs are the owner's palm cove, picture 15 — coconut palms only; the bent divi-divi
+			# stays on the dry Aruba-like coasts)
+			if warm and id in ["solara", "horizon-gate", "wastelands"] and rng.randf() < 0.3:
 				divi_xf.append(Transform3D(Basis(Vector3.UP, rng.randf() * 0.6 - 0.3).scaled(Vector3.ONE * rng.randf_range(1.1, 1.6)), Vector3(p.x, e.y - 0.1, p.y)))
 			else:
 				palm_xf.append(Transform3D(lean.scaled(Vector3.ONE * rng.randf_range(0.8, 1.2)), Vector3(p.x, e.y - 0.15, p.y)))

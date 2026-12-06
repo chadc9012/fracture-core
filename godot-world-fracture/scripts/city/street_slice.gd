@@ -358,6 +358,10 @@ func _ready() -> void:
 	_weather_setup()
 	if walk:
 		_spawn_player()
+	if style == "coast" and operator:
+		# the owner's footprints on Ocean Drive's sand (Dec 6: his track spawner): the beach is the sea side past the walk
+		preload("res://scripts/world/footprints.gd").attach(world, operator, CoastFront.WATER_Y,
+			func(p: Vector3) -> bool: return p.x > ROAD_W * 0.5 + WALK_W + 1.0, 0.22)
 	sound_on()
 	var back := Button.new()
 	back.text = "← BACK"

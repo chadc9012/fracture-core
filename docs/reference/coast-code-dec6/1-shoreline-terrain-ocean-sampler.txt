@@ -1,0 +1,157 @@
+1. Shoreline, Wet Sand & Beach Biome Visual ReferencesClose-Up Shoreline Transition: Shows the three material bands you need on terrain—white foaming wave edge, dark low-roughness wet sand (roughness ~0.12), and matte dry sand (roughness ~0.88) holding tire tracks and footprints.Wide Tidal Cove & Dunes: Shows how wide wet-sand flats reflect the sky and clouds near the waterline before transitioning into wind-rippled dunes, coastal scrub, and rock outcrops.Rocky Bay & Submerged Seabed: Demonstrates depth-based water absorption—crystal-clear shallow water revealing submerged cobbles and sand ripples, shifting into deep teal offshore.Low-Angle / Golden-Hour Specular Response: Highlights how lowered roughness and darkened albedo on wet sand produce crisp mirror reflections of the sun and horizon.2. Godot 4 Terrain Shoreline & Wet-Sand Shader (res://shaders/beach_shoreline_terrain.gdshader)Apply this to your coastal terrain MeshInstance3D (or Terrain3D custom material). It drives underwater seabed → dark glossy wet shore → dry sand → upper grass/rock directly from world height relative to water_level, plus subtle wave-wash wetness pulsing up the slope.OpenGL Shading Languageshader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back;
+
+uniform float water_level : hint_range(-100.0, 100.0) = 0.0;
+uniform float wet_band_height : hint_range(0.1, 6.0) = 1.35;
+uniform float dry_sand_height : hint_range(0.5, 25.0) = 5.5;
+uniform float grass_blend_range : hint_range(0.5, 15.0) = 3.0;
+uniform float wash_amplitude : hint_range(0.0, 1.0) = 0.25;
+uniform float wash_speed : hint_range(0.0, 4.0) = 1.15;
+
+uniform vec3 seabed_albedo : source_color = vec3(0.42, 0.36, 0.26);
+uniform vec3 dry_sand_albedo : source_color = vec3(0.84, 0.74, 0.54);
+uniform vec3 wet_sand_tint : source_color = vec3(0.46, 0.42, 0.36);
+uniform vec3 grass_albedo : source_color = vec3(0.24, 0.34, 0.17);
+uniform vec3 rock_albedo : source_color = vec3(0.28, 0.27, 0.25);
+
+uniform sampler2D sand_normal_map : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D rock_normal_map : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform float uv_scale : hint_range(0.02, 2.0) = 0.18;
+uniform float slope_rock_threshold : hint_range(0.1, 1.0) = 0.62;
+
+varying vec3 v_world_pos;
+varying vec3 v_world_normal;
+
+void vertex() {
+	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+
+void fragment() {
+	vec2 world_uv = v_world_pos.xz * uv_scale;
+
+	// Dynamic tidal/wave swash offset along shoreline
+	float swash = sin(TIME * wash_speed + v_world_pos.x * 0.12 + v_world_pos.z * 0.09) * wash_amplitude;
+	float h_above_water = v_world_pos.y - (water_level + swash);
+
+	// 1. Wetness mask: 1.0 underwater & in swash zone, fading smoothly to 0.0 on dry sand
+	float wetness = 1.0 - smoothstep(-0.15, wet_band_height, h_above_water);
+
+	// 2. Sand color: blend seabed -> dry sand -> darkened wet sand
+	vec3 base_sand = mix(seabed_albedo, dry_sand_albedo, smoothstep(-1.2, 0.4, h_above_water));
+	vec3 sand_col = mix(base_sand, base_sand * wet_sand_tint * 1.45, wetness);
+
+	// 3. Upper terrain transition from dry sand to coastal grass/soil
+	float grass_mask = smoothstep(dry_sand_height, dry_sand_height + grass_blend_range, h_above_water);
+	vec3 ground_col = mix(sand_col, grass_albedo, grass_mask);
+
+	// 4. Steep cliff/headland rock mask from world normal Y
+	float rock_mask = 1.0 - smoothstep(slope_rock_threshold - 0.12, slope_rock_threshold + 0.08, v_world_normal.y);
+	ALBEDO = mix(ground_col, rock_albedo, rock_mask);
+
+	// 5. Roughness: glossy wet sand (0.12) vs matte dry sand (0.88) vs grass/rock
+	float sand_rough = mix(0.88, 0.12, wetness);
+	float ground_rough = mix(sand_rough, 0.85, grass_mask);
+	ROUGHNESS = mix(ground_rough, 0.78, rock_mask);
+	SPECULAR = mix(0.5, 0.78, wetness * (1.0 - rock_mask));
+
+	// 6. Micro-ripple & rock normal maps (flatten sand ripples slightly where water film sits)
+	vec3 sand_n = texture(sand_normal_map, world_uv).rgb;
+	vec3 rock_n = texture(rock_normal_map, world_uv * 0.65).rgb;
+	NORMAL_MAP = mix(sand_n, rock_n, rock_mask);
+	NORMAL_MAP_DEPTH = mix(mix(0.85, 0.35, wetness), 1.15, rock_mask);
+}
+3. Godot 4 Depth-Based Ocean & Shoreline Foam Shader (res://shaders/ocean_shoreline_water.gdshader)Attach this to a subdivided ocean MeshInstance3D plane at y = water_level. It uses DEPTH_TEXTURE to compute true water depth above your terrain mesh—rendering transparent shallows over submerged sand/pebbles, exponential deep-water color absorption, animated shoreline surf foam where depth approaches zero, and dual-scroll normal ripples.OpenGL Shading Languageshader_type spatial;
+render_mode blend_mix, depth_draw_always, cull_back;
+
+uniform sampler2D depth_tex : hint_depth_texture, filter_linear_mipmap;
+uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap;
+uniform sampler2D wave_normal_a : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D wave_normal_b : hint_normal, filter_linear_mipmap, repeat_enable;
+
+uniform vec3 shallow_color : source_color = vec3(0.06, 0.76, 0.82);
+uniform vec3 deep_color : source_color = vec3(0.015, 0.09, 0.24);
+uniform vec3 foam_color : source_color = vec3(0.95, 0.98, 1.0);
+
+uniform float depth_fade_distance : hint_range(0.5, 30.0) = 6.5;
+uniform float refraction_strength : hint_range(0.0, 0.1) = 0.025;
+uniform float wave_scale : hint_range(0.005, 0.5) = 0.045;
+uniform float wave_speed : hint_range(0.0, 2.0) = 0.06;
+uniform float wave_height : hint_range(0.0, 1.5) = 0.18;
+
+uniform float foam_depth_max : hint_range(0.05, 3.0) = 0.85;
+uniform float foam_wave_freq : hint_range(1.0, 25.0) = 9.0;
+uniform float foam_speed : hint_range(0.0, 6.0) = 2.4;
+
+varying vec3 v_world_pos;
+
+void vertex() {
+	vec3 wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	float swell = sin(wpos.x * 0.18 + TIME * 1.3) * cos(wpos.z * 0.15 + TIME * 1.1);
+	VERTEX.y += swell * wave_height;
+	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+
+void fragment() {
+	// Reconstruct linear seabed depth behind water surface
+	float raw_depth = texture(depth_tex, SCREEN_UV).r;
+	vec3 ndc = vec3(SCREEN_UV * 2.0 - 1.0, raw_depth);
+	vec4 view_pos = INV_PROJECTION_MATRIX * vec4(ndc, 1.0);
+	view_pos.xyz /= view_pos.w;
+	float linear_depth = max(-view_pos.z - (-VERTEX.z), 0.0);
+
+	// Dual scrolling wave normals
+	vec2 uv_a = v_world_pos.xz * wave_scale + vec2(TIME * wave_speed, TIME * wave_speed * 0.6);
+	vec2 uv_b = v_world_pos.xz * (wave_scale * 1.65) - vec2(TIME * wave_speed * 0.8, -TIME * wave_speed * 0.5);
+	vec3 n_a = texture(wave_normal_a, uv_a).rgb;
+	vec3 n_b = texture(wave_normal_b, uv_b).rgb;
+	vec3 blended_n = normalize(mix(n_a, n_b, 0.5) * 2.0 - 1.0);
+
+	// Refracted seabed color + Beer-Lambert style depth tint
+	vec2 refract_uv = clamp(SCREEN_UV + blended_n.xy * refraction_strength * clamp(linear_depth, 0.0, 1.0), 0.001, 0.999);
+	vec3 seabed_col = texture(screen_tex, refract_uv).rgb;
+	float depth_factor = 1.0 - exp(-linear_depth / max(depth_fade_distance, 0.01));
+	vec3 water_tint = mix(shallow_color, deep_color, depth_factor);
+	vec3 water_col = mix(seabed_col * mix(vec3(1.0), shallow_color, 0.45), water_tint, clamp(depth_factor * 1.15, 0.0, 0.96));
+
+	// Animated shoreline surf foam lines where water meets sand/rocks
+	float shore_band = 1.0 - smoothstep(0.0, foam_depth_max, linear_depth);
+	float surf_ripples = sin(linear_depth * foam_wave_freq - TIME * foam_speed + blended_n.x * 3.0);
+	float foam_mask = clamp(smoothstep(0.35, 0.85, surf_ripples) * shore_band + smoothstep(0.18, 0.0, linear_depth), 0.0, 1.0);
+
+	// Fresnel grazing reflection boost
+	float fresnel = pow(1.0 - clamp(dot(normalize(VIEW), normalize(NORMAL)), 0.0, 1.0), 4.0);
+
+	ALBEDO = mix(water_col, foam_color, foam_mask);
+	ROUGHNESS = mix(0.05, 0.65, foam_mask);
+	SPECULAR = mix(0.85, 0.25, foam_mask);
+	METALLIC = fresnel * 0.15 * (1.0 - foam_mask);
+	NORMAL_MAP = mix(n_a, n_b, 0.5);
+	NORMAL_MAP_DEPTH = mix(0.75, 0.15, foam_mask);
+	ALPHA = clamp(smoothstep(0.0, 0.08, linear_depth) + foam_mask * 0.85, 0.0, 1.0);
+}
+4. Synchronizing Shoreline Height & Surface Traction (res://scripts/world/shoreline_surface_sampler.gd)Attach this helper to your coastal zone manager so vehicles, tires, and footsteps automatically detect whether they are on wet sand, dry beach sand, coastal grass, or submerged seabed, driving grip and mud/sand buildup cleanly:GDScriptclass_name ShorelineSurfaceSampler
+extends Node
+
+@export var water_level: float = 0.0
+@export var wet_band_height: float = 1.35
+@export var dry_sand_height: float = 5.5
+
+func get_shoreline_surface(world_pos: Vector3, ground_normal: Vector3 = Vector3.UP) -> Dictionary:
+	var h_above := world_pos.y - water_level
+
+	if ground_normal.y < 0.62:
+		return {"tag": "rock", "wetness": 0.0, "grip_mult": 0.88, "dirt_rate": 0.15}
+
+	if h_above < 0.0:
+		return {"tag": "submerged_sand", "wetness": 1.0, "grip_mult": 0.55, "dirt_rate": 0.4}
+
+	if h_above <= wet_band_height:
+		var wet := 1.0 - (h_above / maxf(wet_band_height, 0.01))
+		return {"tag": "wet_sand", "wetness": wet, "grip_mult": lerpf(0.74, 0.82, wet), "dirt_rate": 0.85}
+
+	if h_above <= dry_sand_height:
+		return {"tag": "dry_sand", "wetness": 0.0, "grip_mult": 0.68, "dirt_rate": 1.15}
+
+	return {"tag": "coastal_grass", "wetness": 0.0, "grip_mult": 0.84, "dirt_rate": 0.65}
+Quick Integration NotesSynchronize water_level: Keep water_level identical across beach_shoreline_terrain.gdshader, your ocean plane's Y position, and ShorelineSurfaceSampler so the visual wet-sand specular band and physical tire grip shift at the exact same elevation.Subdivide Your Ocean Plane: Give the ocean PlaneMesh enough subdivisions (e.g., 128 × 128 per chunk) so vertex waves (VERTEX.y += swell * wave_height) roll smoothly onto the sloped beach terrain without jagged triangles.

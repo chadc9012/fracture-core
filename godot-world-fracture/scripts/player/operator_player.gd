@@ -43,6 +43,10 @@ var ground_at: Callable = func(_x: float, _z: float) -> float: return 0.0
 var ground_below: Callable
 ## what the feet land on (region_3d.gd `surface`): the footstep cue; unset = the paving step
 var surface_at: Callable
+## each footfall of the operator the camera follows: (position, cue, heading, left foot) — the beaches lay the owner's
+## footprints from it (surface_track_spawner.gd, Dec 6)
+var on_step: Callable
+var _left_foot := false
 ## a body without the camera (an enemy, a story person walking) is heard from here when it's set — its steps within
 ## 16 m, at the listener's distance
 var listener: Node3D
@@ -890,6 +894,9 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 				var db := -16.0 + minf(sp, 7.2) * 0.9
 				if cam:
 					Sound.sfx(cue, db, 0.15)
+					_left_foot = not _left_foot
+					if on_step.is_valid():
+						on_step.call(global_position, cue, heading, _left_foot)
 				else:
 					Sound.sfx_at(cue, global_position, listener.global_position, db - 4.0)
 		else:

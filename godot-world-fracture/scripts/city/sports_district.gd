@@ -225,10 +225,10 @@ func _environment() -> void:
 	beach.background_mode = Environment.BG_SKY
 	beach.sky = bs
 	beach.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	beach.ambient_light_energy = 0.9
+	beach.ambient_light_energy = 0.6
 	beach.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	beach.tonemap_mode = Environment.TONE_MAPPER_ACES
-	beach.tonemap_exposure = 1.0
+	beach.tonemap_exposure = 0.85
 	beach.tonemap_white = 6.0
 	beach.ssao_enabled = fp
 	beach.ssao_intensity = 1.2
@@ -246,8 +246,8 @@ func _environment() -> void:
 	_envs["beach"] = beach
 	_sun = DirectionalLight3D.new()
 	_sun.rotation_degrees = Vector3(-42, 155, 0)
-	_sun.light_energy = 1.35
-	_sun.light_color = Color(1.0, 0.95, 0.86)
+	_sun.light_energy = 1.1
+	_sun.light_color = Color(1.0, 0.92, 0.78)
 	_sun.shadow_enabled = true
 	_sun.directional_shadow_max_distance = 70.0
 	_sun.visible = false
@@ -504,30 +504,26 @@ func end_volley() -> void:
 ## palms, dune grass, a snack shack and a little bleacher, and the beach's own name on a board
 func _beach() -> void:
 	var o := BEACH
-	var sand := Materials.pbr("coast_sand_01", Color(1.0, 0.97, 0.9), 10.0)
-	var damp := Materials.pbr("damp_beach_sand", Color(0.92, 0.86, 0.76), 10.0)
-	# the dry beach (the sea toward +z), then the damp band and the bed sloping away under the water
-	_box(Vector3(220, 1.0, 96), o + Vector3(0, -0.5, -21), sand)
-	var slope := _box(Vector3(220, 1.0, 70), o + Vector3(0, -0.5 - 3.2, 27 + 34.0), damp)
-	slope.rotation.x = atan2(6.4, 68.0)
-	_box(Vector3(220, 1.0, 400), o + Vector3(0, -8.0, 95 + 200), damp)
+	# the owner's shoreline terrain shader (Dec 6) on the beach, keyed to the sea's level (his note: keep them identical).
+	# The beach rises 1.6 m from the waterline to the court, so his wet band (1.35 m) is the strip at the water, the
+	# court and the rows above it dry
+	var water_y := o.y - 1.6
+	var shore: ShaderMaterial = preload("res://scripts/world/coast_water.gd").sand_material(water_y)
+	# the dry beach (the sea toward +z) to z = 8, then the slope down through the wet band into the water and under it
+	_box(Vector3(600, 1.0, 77), o + Vector3(0, -0.5, -30.5), shore)
+	var fall := atan2(6.4, 70.0)
+	var slope := _box(Vector3(600, 1.0, 70.3), o + Vector3(0, -3.2 - 0.5 * cos(fall), 43.0 - 0.5 * sin(fall)), shore)
+	slope.rotation.x = fall
+	_box(Vector3(600, 1.0, 400), o + Vector3(0, -6.9, 278), shore)
 	var sea := MeshInstance3D.new()
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(1400, 900)
-	pm.subdivide_width = 4
-	pm.subdivide_depth = 4
+	pm.subdivide_width = 192          # (his note: enough subdivision for the swell to roll onto the beach smoothly)
+	pm.subdivide_depth = 128
 	sea.mesh = pm
-	sea.position = o + Vector3(0, -0.55, 33 + 450)
-	var wm := ShaderMaterial.new()
-	wm.shader = load("res://shaders/water3d.gdshader")
-	wm.set_shader_parameter("shallow_col", Color(0.12, 0.72, 0.72))
-	wm.set_shader_parameter("deep_col", Color(0.02, 0.18, 0.4))
-	wm.set_shader_parameter("sky_col", Color(0.3, 0.52, 0.78))
-	wm.set_shader_parameter("clarity", 0.8)
-	wm.set_shader_parameter("max_depth", 6.0)
-	wm.set_shader_parameter("foam_depth", 0.3)
-	wm.set_shader_parameter("foam", 0.6)
-	wm.set_shader_parameter("wave", 0.6)
+	sea.position = o + Vector3(0, -1.6, 25 + 450)
+	# the owner's ocean & shoreline foam shader (Dec 6), his colours
+	var wm: ShaderMaterial = preload("res://scripts/world/coast_water.gd").material()
 	sea.material_override = wm
 	sea.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	world.add_child(sea)
@@ -627,7 +623,7 @@ void fragment() {
 	var tower := MeshInstance3D.new()
 	tower.mesh = Beaches.tower_mesh(Color(1.0, 0.78, 0.8), Color(0.3, 0.78, 0.82))
 	tower.material_override = Beaches._mat()
-	tower.position = o + Vector3(26, 0, 14)
+	tower.position = o + Vector3(26, 0, 4)
 	world.add_child(tower)
 	# umbrellas and loungers: rows between the court and the water, either side of a clear lane to the court
 	var ucols := [[Color(0.95, 0.35, 0.3), Color(0.98, 0.97, 0.92)], [Color(0.2, 0.55, 0.9), Color(0.98, 0.97, 0.92)],
@@ -645,7 +641,7 @@ void fragment() {
 			var ux := -60.0 + k * 8.0 + (4.0 if row == 1 else 0.0)
 			if absf(ux) < 14.0:
 				continue
-			var uz := 12.0 + row * 7.0 + r.randf_range(-0.6, 0.6)
+			var uz := 1.0 + row * 6.0 + r.randf_range(-0.6, 0.6)
 			var u := MeshInstance3D.new()
 			u.mesh = umesh[(k + row) % umesh.size()]
 			u.material_override = mat
@@ -803,6 +799,32 @@ void fragment() {
 	_box(Vector3(9.0, 1.3, 0.12), o + Vector3(0, 2.6, -12.08), flat(Color(0.06, 0.22, 0.15), 0.6))
 	_box(Vector3(9.2, 0.08, 0.16), o + Vector3(0, 1.92, -12.06), flat(Color(0.86, 0.95, 0.2), 0.4, 0.0, 2.5))
 	_label("SUNSET TENNIS CLUB", o + Vector3(0, 2.6, -11.98), 0.0, Color(0.95, 0.98, 0.9), 120, 0.0085)
+
+## the district's palms are the city's scanned coconut palm (models/city/palm.glb, as on Ocean Drive) — a curved ringed
+## trunk and a full drooping crown — not the casino's box fronds; each one leans a little its own way. The box palm
+## stays as the fallback when the model isn't there.
+static var _palm_src: Mesh
+static var _palm_box := AABB()
+func _palm(base: Vector3, h: float) -> void:
+	if _palm_src == null and ResourceLoader.exists("res://models/city/palm.glb"):
+		var sc := (load("res://models/city/palm.glb") as PackedScene).instantiate()
+		var mis := sc.find_children("*", "MeshInstance3D", true, false)
+		if not mis.is_empty():
+			_palm_src = (mis[0] as MeshInstance3D).mesh
+			_palm_box = _palm_src.get_aabb()
+		sc.free()
+	if _palm_src == null:
+		super._palm(base, h)
+		return
+	var k := h / maxf(_palm_box.size.y, 0.01)
+	var r := _palm_rng
+	var lean := Basis(Vector3.BACK, deg_to_rad(r.randf_range(-6.0, 6.0))) * Basis(Vector3.RIGHT, deg_to_rad(r.randf_range(-6.0, 6.0)))
+	var b := lean * Basis(Vector3.UP, r.randf() * TAU).scaled(Vector3.ONE * k)
+	var mi := MeshInstance3D.new()
+	mi.mesh = _palm_src
+	mi.transform = Transform3D(b, base + b * Vector3(-(_palm_box.position.x + _palm_box.size.x * 0.5), -_palm_box.position.y, -(_palm_box.position.z + _palm_box.size.z * 0.5)) - Vector3(0, 0.1, 0))
+	world.add_child(mi)
+var _palm_rng := RandomNumberGenerator.new()
 
 static func _meshy_ok(paths: Array) -> bool:
 	for p: String in paths:

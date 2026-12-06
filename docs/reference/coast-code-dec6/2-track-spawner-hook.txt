@@ -1,0 +1,135 @@
+Here is a Godot 4 system for spawning tire tracks and footprints along wet/dry sand, dirt, and trails—using pooled Decal nodes (or MeshInstance3D quad decals) with a clean ring buffer so performance stays steady without spawning unbounded nodes.
+1. Pooled Tire Track & Footprint Spawner (res://scripts/world/surface_track_spawner.gd)
+Attach this to a Node3D in your scene and assign a PackedScene (a lightweight scene with a Decal or textured MeshInstance3D aligned to +Y up) or a Texture2D. When a vehicle wheel or player foot touches sand/dirt/mud, it drops a track stamp only after moving min_spacing meters, automatically fading or recycling old stamps once max_tracks is reached.
+GDScript
+class_name SurfaceTrackSpawner
+extends Node3D
+
+@export var track_texture: Texture2D
+@export var track_size: Vector3 = Vector3(0.42, 0.25, 0.65)
+@export var min_spacing: float = 0.55
+@export var max_tracks: int = 240
+@export var fade_time: float = 18.0
+@export var wet_sand_albedo_tint: Color = Color(0.24, 0.20, 0.15, 0.85)
+@export var dry_sand_albedo_tint: Color = Color(0.55, 0.45, 0.30, 0.65)
+
+var _tracks: Array[Dictionary] = []
+var _last_positions: Dictionary = {} # emitter_id -> Vector3
+
+func try_spawn_track(
+	emitter_id: String,
+	world_pos: Vector3,
+	ground_normal: Vector3,
+	forward_dir: Vector3,
+	surface_tag: String = "dry_sand",
+	custom_size: Vector3 = Vector3.ZERO
+) -> void:
+	if track_texture == null:
+		return
+
+	if _last_positions.has(emitter_id):
+		var last_pos: Vector3 = _last_positions[emitter_id]
+		if world_pos.distance_to(last_pos) < min_spacing:
+			return
+
+	_last_positions[emitter_id] = world_pos
+
+	var decal := _acquire_decal()
+	var size_to_use := custom_size if custom_size != Vector3.ZERO else track_size
+	decal.size = size_to_use
+	decal.albedo_mix = 1.0
+	decal.modulate = _tint_for_surface(surface_tag)
+
+	var up := ground_normal.normalized()
+	if up.length_squared() < 0.01:
+		up = Vector3.UP
+	var fwd := (forward_dir - up * forward_dir.dot(up)).normalized()
+	if fwd.length_squared() < 0.01:
+		fwd = Vector3.FORWARD
+	var right := up.cross(fwd).normalized()
+	fwd = right.cross(up).normalized()
+
+	# Godot Decal projects along local -Y by default; orient local +Y along surface normal
+	decal.global_basis = Basis(right, up, -fwd)
+	decal.global_position = world_pos + up * (size_to_use.y * 0.35)
+	decal.visible = true
+
+	_tracks.append({
+		"node": decal,
+		"age": 0.0,
+		"base_color": decal.modulate
+	})
+
+func _process(delta: float) -> void:
+	var i := _tracks.size() - 1
+	while i >= 0:
+		var entry: Dictionary = _tracks[i]
+		var age: float = float(entry["age"]) + delta
+		entry["age"] = age
+
+		var decal: Decal = entry["node"]
+		if age >= fade_time:
+			decal.visible = false
+			_tracks.remove_at(i)
+		else:
+			var t := 1.0 - (age / maxf(fade_time, 0.01))
+			var base_c: Color = entry["base_color"]
+			decal.modulate = Color(base_c.r, base_c.g, base_c.b, base_c.a * t)
+		i -= 1
+
+func _acquire_decal() -> Decal:
+	if _tracks.size() >= max_tracks:
+		var oldest: Dictionary = _tracks.pop_front()
+		return oldest["node"] as Decal
+
+	var d := Decal.new()
+	d.texture_albedo = track_texture
+	d.cull_mask = 0xFFFFF
+	add_child(d)
+	return d
+
+func _tint_for_surface(tag: String) -> Color:
+	match tag:
+		"wet_sand", "submerged_sand", "mud":
+			return wet_sand_albedo_tint
+		_:
+			return dry_sand_albedo_tint
+2. Hook Into Vehicles, Footsteps & ShorelineSurfaceSampler (res://scripts/world/track_emitter_hook.gd)
+Attach this small helper to a wheel contact point or foot/character root, point it at your SurfaceTrackSpawner and ShorelineSurfaceSampler, and call emit_at(pos, normal, velocity) on wheel contact or step events.
+GDScript
+class_name TrackEmitterHook
+extends Node3D
+
+@export var spawner: SurfaceTrackSpawner
+@export var shoreline_sampler: ShorelineSurfaceSampler
+@export var emitter_id: String = "wheel_fl"
+@export var track_scale_override: Vector3 = Vector3.ZERO
+@export var allowed_surfaces: PackedStringArray = PackedStringArray([
+	"wet_sand", "dry_sand", "submerged_sand", "coastal_grass", "dirt", "mud"
+])
+
+func emit_at(world_pos: Vector3, ground_normal: Vector3, move_velocity: Vector3) -> Dictionary:
+	var surface_info := {
+		"tag": "dry_sand",
+		"wetness": 0.0,
+		"grip_mult": 0.75,
+		"dirt_rate": 0.8
+	}
+	if shoreline_sampler != null:
+		surface_info = shoreline_sampler.get_shoreline_surface(world_pos, ground_normal)
+
+	var tag: String = str(surface_info.get("tag", "dry_sand"))
+	if spawner != null and allowed_surfaces.has(tag) and move_velocity.length_squared() > 0.25:
+		spawner.try_spawn_track(
+			emitter_id,
+			world_pos,
+			ground_normal,
+			move_velocity.normalized(),
+			tag,
+			track_scale_override
+		)
+
+	return surface_info
+Tuning Tips for Sand & Dirt Tracks
+Keep max_tracks Bounded: A ring buffer of 180–300 Decal nodes with a 15–25s fade keeps draw calls predictable on mid-range and older hardware while still leaving clear trails behind ATVs, dirt bikes, and characters.
+Match Wet vs. Dry Depth: Wet sand holds sharper, darker ruts (wet_sand_albedo_tint slightly higher alpha/darker tone), whereas dry sand softens edges faster and kicks up more loose dust/dirt buildup on tires.

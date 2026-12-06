@@ -4,6 +4,7 @@ extends RefCounted
 ## forest's ground, runs down whoever is in front of it, and gets you to the circle. You cannot shoot from the wheel.
 
 const CarMud := preload("res://scripts/driving/car_mud.gd")
+const WheelRig := preload("res://scripts/vehicles/wheel_surface_rig.gd")
 const StreetCar := preload("res://scripts/driving/street_car.gd")
 const Handling := preload("res://scripts/driving/vehicle_handling.gd")
 const Catalog := preload("res://scripts/garage/catalog.gd")
@@ -20,7 +21,9 @@ var car: StreetCar          # the one being driven, or null
 ## the mud on the one you drive (scripts/driving/car_mud.gd): the island's dirt and sand build up on it as you go, the
 ## sea washes it off. `water_y`: the sea level (the view sets it), below which a car is in the water.
 var water_y := -100000.0
-var muds := {}              # car node -> CarMud
+var muds := {}              # car node -> the owner's wheel rig (wheel_surface_rig.gd: tracks, grip, roost, his dirt)
+## whether ground is soft (sand, dirt) for his wheel systems; unset = all of it (the island and the fort are off-road)
+var soft_at: Callable
 var rammed := 0
 var _cam_dist := 4.2
 var _cam_pivot := Vector3(0, 1.55, 0)
@@ -153,14 +156,10 @@ func step(dt: float, operator: Node3D, controls: Node, foes: Array) -> void:
 		steer = (1.0 if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT) else 0.0) - (1.0 if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT) else 0.0)
 	car.step(dt, throttle, steer, controls.brake(), false)
 	var c: Node3D = car.node
+	# the owner's wheel systems (Dec 6): tyre tracks in the sand, his grip per surface, the roost, the dirt and its wash-off
 	if not muds.has(c):
-		var m := CarMud.new(c)
-		muds[c] = m
-	var mud: RefCounted = muds[c]
-	if c.position.y < water_y - 0.15:
-		mud.wash(dt)
-	elif absf(car.speed) > 3.0:
-		mud.soil(dt, 0.012 + absf(car.speed) * 0.0012)
+		muds[c] = WheelRig.new(c.get_parent(), car, water_y if water_y > -1000.0 else -100.0, soft_at)
+	(muds[c] as RefCounted).step(dt)
 	operator.position = c.position
 	operator.velocity = car.forward() * car.speed
 	if absf(car.speed) > RAM_SPEED:

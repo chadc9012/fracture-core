@@ -111,6 +111,12 @@ func _ready() -> void:
 	operator.bounds = Rect2(-half, -half, half * 2.0, half * 2.0)
 	operator.ground_at = func(x: float, z: float) -> float: return region.ground(x, z)
 	operator.ground_below = func(x: float, z: float, y: float) -> float: return region.ground_below(x, z, y)
+	# what the feet land on (sand, grass, dirt, snow, water: the footstep's sound), and the owner's footprints on the
+	# beaches (Dec 6: his track spawner, picture 01)
+	operator.surface_at = func(x: float, z: float) -> String: return region.surface(x, z)
+	preload("res://scripts/world/footprints.gd").attach(region.world(), operator, region.water_level(),
+		func(p: Vector3) -> bool: return region.surface(p.x, p.z) == "step_sand",
+		float(preload("res://scripts/world/destination_switcher.gd").for_land(String(region.map_id)).get("wet_band", 1.35)))
 	operator.obstacles = region.building_boxes()
 	operator.position = region.stand_point()
 	if border:

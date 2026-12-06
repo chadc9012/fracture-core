@@ -223,10 +223,7 @@ func _sea_plane() -> void:
 	_sea = MeshInstance3D.new()
 	_sea.mesh = pm
 	_sea.position = Vector3(0, Gen.SEA, 0)
-	var m := ShaderMaterial.new()
-	m.shader = load("res://shaders/water3d.gdshader")
-	m.set_shader_parameter("deep_col", Color(0.02, 0.14, 0.24))
-	m.set_shader_parameter("shallow_col", Color(0.1, 0.42, 0.46))
+	var m: ShaderMaterial = preload("res://scripts/world/coast_water.gd").material()   # the owner's ocean shader (Dec 6)
 	_sea.material_override = m
 	_sea.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_world.add_child(_sea)

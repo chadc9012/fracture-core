@@ -57,5 +57,5 @@ static func apply(land: String, water_mat: ShaderMaterial, ground_mat: ShaderMat
 		var wt: Color = p.wet_tint
 		ground_mat.set_shader_parameter("sand_col", Vector3(sc.r, sc.g, sc.b))
 		ground_mat.set_shader_parameter("wet_tint_mult", Vector3(wt.r, wt.g, wt.b) / maxf(0.01, (sc.r + sc.g + sc.b) / 3.0))
-		ground_mat.set_shader_parameter("wet_band_height", float(p.wet_band))
+		ground_mat.set_shader_parameter("wet_band_height", float(p.wet_band))   # his per-beach band (his Dec 6 shader's default 1.35 m elsewhere)
 	return true

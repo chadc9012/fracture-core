@@ -5,7 +5,7 @@ extends RefCounted
 ##   a low white seawall with gaps to the sand, sea oats at its foot, coconut palms in a neat row (the owner's promenade
 ##   layout: 9 m apart, a 5° lean), the white-coral sand falling gently to the water with a darker damp band, red
 ##   lifeguard stands, striped umbrellas with loungers and towels, then the sea — clear turquoise over the sand out to deep
-##   blue (water3d.gdshader with the owner's south_beach preset: destination_switcher.gd), boats at anchor offshore.
+##   blue (the owner's ocean_shoreline_water.gdshader with his south_beach preset: coast_water.gd), boats at anchor offshore.
 ## The other side keeps its buildings, washed in the art-deco pastels (pastel() below; street_slice._buildings) with
 ## vertical sign fins.
 
@@ -48,23 +48,22 @@ static func build(s: Node, k: int, root: Node3D) -> void:
 	st.generate_normals()
 	var sand := MeshInstance3D.new()
 	sand.mesh = st.commit()
-	sand.material_override = _sand_material(sand_col)
+	# the owner's shoreline terrain shader (Dec 6) keyed to the sea's level, his South Beach sand and wet band (Dec 5)
+	var shore_m: ShaderMaterial = preload("res://scripts/world/coast_water.gd").sand_material(WATER_Y, sand_col)
+	shore_m.set_shader_parameter("wet_band_height", float(Switcher.for_land("neon-city").get("wet_band", 0.22)))
+	sand.material_override = shore_m
 	sand.name = "Beach"
 	root.add_child(sand)
 	# --- the sea
 	var sea := MeshInstance3D.new()
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(SEA_W, L)
-	pm.subdivide_width = 40
-	pm.subdivide_depth = 20
+	pm.subdivide_width = 256          # (his note: enough subdivision for the swell to roll onto the beach smoothly)
+	pm.subdivide_depth = 128
 	sea.mesh = pm
 	sea.position = Vector3(half + 0.6 + SAND_W - 6.0 + SEA_W * 0.5, WATER_Y, 0)
-	var wm := ShaderMaterial.new()
-	wm.shader = load("res://shaders/water3d.gdshader")
-	wm.set_shader_parameter("sky_col", Color(0.55, 0.72, 0.88))
-	Switcher.apply("neon-city", wm, null, false)
-	wm.set_shader_parameter("max_depth", 7.0)
-	sea.material_override = wm
+	# the owner's ocean & shoreline foam shader (Dec 6), his South Beach preset
+	sea.material_override = preload("res://scripts/world/coast_water.gd").material("neon-city", false)
 	sea.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	sea.name = "Sea"
 	root.add_child(sea)

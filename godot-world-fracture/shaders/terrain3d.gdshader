@@ -28,7 +28,11 @@ uniform float shore_on = 0.0;
 uniform vec3 sand_col = vec3(0.88, 0.8, 0.62);
 uniform float water_y = -2.5;
 // the owner's beach_shore recipe (Dec 5): how far up the swash darkens the sand, and the tint it darkens to
-uniform float wet_band_height = 0.22;
+uniform float wet_band_height = 1.35;   // the owner's Dec 6 shoreline shader (his Dec 5 presets set 0.16–0.45)
+uniform float wash_amplitude = 0.25;
+uniform float wash_speed = 1.15;
+uniform vec3 seabed_albedo : source_color = vec3(0.42, 0.36, 0.26);
+uniform vec3 wet_sand_tint : source_color = vec3(0.46, 0.42, 0.36);
 uniform vec3 wet_tint_mult = vec3(0.7, 0.67, 0.64); // the Shrouded Swamps: standing water through the marsh and the drowned forest
 
 // real ground detail (Poly Haven CC0, textures/terrain_detail.jpg: a 4x2 atlas imported as one texture array, 512 px a layer):
@@ -121,6 +125,7 @@ void fragment() {
 	// (Verdant Forest pass, Nov 18)
 	float grain = vnoise(w * 2.3) * 0.6 + vnoise(w * 7.1 + 5.3) * 0.4 - 0.5;
 	float rough = 0.92;
+	float spec_wet = 0.0;   // the owner's shoreline shader: specular rises on the wet sand
 	vec3 emit = vec3(0.0);
 	if (cover == i_forest || cover == i_dense || cover == i_marsh) {
 		float crown = vnoise(w * 0.8);
@@ -274,12 +279,16 @@ void fragment() {
 		float rip = sin((w.x * 0.82 + w.y * 0.57) * 1.7 + warp);
 		float rip2 = sin((w.x * -0.4 + w.y * 0.9) * 0.9 + warp * 0.6);
 		c *= 1.0 + 0.11 * rip + 0.06 * rip2;
-		float silt = smoothstep(0.52, 0.74, vnoise(w * 0.07 + 5.0) * 0.65 + vnoise(w * 0.31) * 0.35);
-		c = mix(c, c * vec3(0.55, 0.62, 0.7), silt * 0.7);
+		// (Dec 6, the owner's cove picture: under clear water the floor near the beach is clean pale sand — the darker
+		// silt and weed patches only come in with depth, soft-edged, and the pebbles are fewer there)
+		float below = water_y - wy;
+		float deepish = smoothstep(1.2, 6.0, below);
+		float silt = smoothstep(0.5, 0.8, vnoise(w * 0.05 + 5.0) * 0.65 + vnoise(w * 0.23) * 0.35);
+		c = mix(c, c * vec3(0.62, 0.7, 0.72), silt * mix(0.12, 0.55, deepish));
 		float shell = step(0.988, hash2(floor(w * 5.0))) * (1.0 - smoothstep(0.12, 0.3, length(fract(w * 5.0) - 0.5)));
 		c += vec3(0.5, 0.45, 0.4) * shell * 0.5;
 		float pebble = step(0.97, hash2(floor(w * 2.2 + 17.0))) * (1.0 - smoothstep(0.18, 0.4, length(fract(w * 2.2 + 17.0) - 0.5)));
-		c = mix(c, vec3(0.22, 0.26, 0.3), pebble * 0.7);
+		c = mix(c, vec3(0.22, 0.26, 0.3), pebble * mix(0.25, 0.7, deepish));
 		// steep faces are bare rock with strata that follow the contours
 		float strata = 0.5 + 0.5 * sin(w.x * 0.3 + w.y * 0.22 + vnoise(w * 0.4) * 5.0) ;
 		float rock = smoothstep(0.16, 0.34, steep);
@@ -289,7 +298,16 @@ void fragment() {
 		float k1 = 1.0 - abs(vnoise(w * 0.33 + vec2(TIME * 0.17, -TIME * 0.11)) * 2.0 - 1.0);
 		float k2 = 1.0 - abs(vnoise(w * 0.47 + vec2(-TIME * 0.13, TIME * 0.19) + 7.0) * 2.0 - 1.0);
 		float caus = pow(k1 * k2, 6.0) * 1.6;
-		c += vec3(0.35, 0.7, 0.75) * caus * (1.0 - rock);
+		c += vec3(0.35, 0.7, 0.75) * caus * (1.0 - rock) * 0.35;   // the water draws the sharp caustics now (water3d)
+	}
+	// under a coast's water: the owner's beach_shoreline_terrain.gdshader (Dec 6) — his seabed albedo below the swash,
+	// blending up into the dry sand (the map's own sea colours stay only far out)
+	if (shore_on > 0.5 && sea < 0.5 && wy < water_y) {
+		float swash_u = sin(TIME * wash_speed + w.x * 0.12 + w.y * 0.09) * wash_amplitude;
+		float h_u = wy - (water_y + swash_u);
+		vec3 bed = mix(seabed_albedo, sand_col, smoothstep(-1.2, 0.4, h_u)) / max(tint, vec3(0.3));
+		c = mix(bed, c, smoothstep(6.0, 20.0, water_y - wy));
+		rough = 0.12;
 	}
 	// the beach: powder sand over whatever the map painted, rippled by the wind, darker and glossy where the swash runs up
 	// and drains back (it moves), the sea bed sand under the shallows
@@ -323,19 +341,16 @@ void fragment() {
 		float shell = step(0.993, hash2(floor(w * 4.0))) * (1.0 - smoothstep(0.1, 0.3, length(fract(w * 4.0) - 0.5)));
 		sc = mix(sc, vec3(0.97, 0.94, 0.9), shell * 0.6);
 		float rel = wy - water_y;
-		// the owner's shoreline notes (Dec 5): the swash runs up and drains back (noise-warped, so the edge is a wavy line,
-		// not a level ring); just under it the sand is soaked, dark and glossy enough to mirror the sky (roughness 0.12–
-		// 0.30); above, a damp band to ~0.8 m drying in patches; the dry sand stays matte (0.85+)
-		float warp = vnoise(w * 0.09 + vec2(TIME * 0.05, 0.0)) * 0.16 + vnoise(w * 0.4) * 0.05;
-		float swash = 0.07 + 0.11 * (0.5 + 0.5 * sin(TIME * 0.45 + vnoise(w * 0.03) * 6.0)) + warp;
-		float wetv = 1.0 - smoothstep(swash, swash + wet_band_height, rel);
-		sc = mix(sc, sc * wet_tint_mult, wetv);
-		float damp = (1.0 - smoothstep(swash + wet_band_height, 0.8, rel)) * smoothstep(0.3, 0.7, vnoise(w * 0.3) + 0.25);
-		sc *= 1.0 - 0.14 * damp;
-		// the swash's foam edge: a thin, continuous, noise-wobbled line where the run-up stops, fading as it drains
-		float edge = 1.0 - smoothstep(0.0, 0.035 + 0.02 * vnoise(w * 2.0), abs(rel - swash));
-		float fresh = 0.5 + 0.5 * cos(TIME * 0.45 + vnoise(w * 0.03) * 6.0);
-		sc = mix(sc, vec3(0.94, 0.96, 0.97) / max(tint, vec3(0.3)), edge * (0.35 + 0.5 * fresh) * smoothstep(0.2, 0.6, vnoise(w * 1.3 + 4.0) + 0.3));
+		// the owner's beach_shoreline_terrain.gdshader (Dec 6), his bands as written: the swash pulses up the slope; wet
+		// from under the water to wet_band_height above it; the wet sand darkened by his tint ×1.45; glossy wet
+		// (roughness 0.12) to matte dry (0.88), specular up where it is wet
+		float swash = sin(TIME * wash_speed + w.x * 0.12 + w.y * 0.09) * wash_amplitude;
+		float h_above_water = wy - (water_y + swash);
+		float wetv = 1.0 - smoothstep(-0.15, wet_band_height, h_above_water);
+		vec3 base_sand = mix(seabed_albedo / max(tint, vec3(0.3)), sc, smoothstep(-1.2, 0.4, h_above_water));
+		sc = mix(base_sand, base_sand * wet_sand_tint * 1.45, wetv);
+		float damp = 0.0;
+		spec_wet = wetv;
 		// caustics on the sand under the clear shallows (the owner's ocean pictures): the sun's light network, moving
 		if (rel < 0.0) {
 			float ca = vnoise(w * 0.85 + vec2(TIME * 0.35, TIME * 0.2));
@@ -344,7 +359,7 @@ void fragment() {
 			sc += vec3(0.55, 0.62, 0.6) * caust * (1.0 - smoothstep(0.0, 4.5, -rel)) * 0.6;
 		}
 		c = mix(c, sc, sand);
-		rough = mix(rough, mix(mix(0.9, 0.78, damp), 0.2, wetv), sand);
+		rough = mix(rough, mix(0.88, 0.12, wetv), sand);   // the owner's Dec 6 shoreline shader: glossy wet, matte dry
 	}
 	if (detail_on > 0.0 && sea < 0.5) {
 		int layer = 4;
@@ -387,5 +402,6 @@ void fragment() {
 	AO = occ;
 	AO_LIGHT_AFFECT = 0.35;
 	ROUGHNESS = rough;
+	SPECULAR = mix(0.5, 0.78, spec_wet);
 	EMISSION = emit;
 }
