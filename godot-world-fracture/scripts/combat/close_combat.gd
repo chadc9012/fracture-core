@@ -21,6 +21,7 @@ const Gear := preload("res://scripts/gear/gear_store.gd")
 const AbilityFx := preload("res://scripts/vfx/ability_fx.gd")
 const Abilities := preload("res://scripts/combat/abilities.gd")
 const Feats := preload("res://scripts/progress/feats.gd")
+const FreeFlow := preload("res://scripts/combat/freeflow.gd")
 
 const HEAVY_HOLD := 0.32       # seconds MELEE is held before it is a heavy
 const COMBO_GRACE := 0.35      # seconds after a swing ends that a press carries the chain on
@@ -90,6 +91,11 @@ var _guard_idle := 99.0
 var _guard_broken := 0.0
 var _block_t := 99.0           # seconds since BLOCK went down
 var _block_was := false
+## free-flow (freeflow.gd): the chain of blows, the foe whose wind-up can be countered, the foe the next strike is aimed at
+var flow := FreeFlow.new()
+var threat_e: Variant = null
+var _flow_to: Variant = null
+var counters := 0
 var counter := 0.0             # seconds the counter stays ready
 var deflect := 0.0             # seconds a melee weapon's after-swing deflect lasts
 ## the tallies (the tests): swings, landed blows, parries, finishers, dodges, blocked damage
@@ -170,6 +176,8 @@ func step(dt: float, cam: Camera3D) -> void:
 	var off: bool = gunplay.holstered or _down() or (c != null and String(c.get("mode")) != "foot")
 	# timers
 	_since_swing += dt
+	flow.tick(dt)
+	_scan_threat(c, off_now())
 	counter = maxf(0.0, counter - dt)
 	deflect = maxf(0.0, deflect - dt)
 	_dodge_cool = maxf(0.0, _dodge_cool - dt)
@@ -212,7 +220,10 @@ func step(dt: float, cam: Camera3D) -> void:
 	# melee: a press starts the hold; a release before HEAVY_HOLD is a light swing, holding past it a heavy
 	if press_melee:
 		var ft: Variant = _finisher_target()
-		if ft != null and phase == "":
+		if threat_e != null and phase == "" and not want_guard:
+			_flow_counter(threat_e)
+			_hold = -1.0
+		elif ft != null and phase == "":
 			_finisher(ft)
 			_hold = -1.0
 		elif phase == "light" and _hit_at < 0.0:
@@ -337,6 +348,30 @@ func _dodge(cam: Camera3D, c: Node) -> void:
 
 ## the nearest foe in front within the lunge: the body turns to it and closes to arm's length
 func _lunge() -> void:
+	if _flow_to != null and _flow_to.alive():
+		var tg: Variant = _flow_to
+		_flow_to = null
+		_face_point(tg.box.get_center())
+		_close_on(tg.box.get_center(), 1.25)
+		return
+	_flow_to = null
+	# free-flow: the stick's push picks the foe, over a longer reach once a chain is running
+	var cs := _controls()
+	var push := Vector3.ZERO
+	if cs and cs.get("move") is Vector2 and (cs.move as Vector2).length() > 0.3:
+		var mv: Vector2 = cs.move
+		var yaw: float = player.cam_yaw
+		push = Vector3(-sin(yaw), 0, -cos(yaw)) * mv.y + Vector3(cos(yaw), 0, -sin(yaw)) * mv.x
+	var cand: Array = _foes()
+	var info: Array = []
+	for t in cand:
+		info.append({ "pos": t.box.get_center() })
+	var pi := flow.pick(player.position, push, info)
+	if pi >= 0 and (push.length() > 0.3 or flow.chain > 0):
+		var tf = cand[pi]
+		_face_point(tf.box.get_center())
+		_close_on(tf.box.get_center(), 1.25)
+		return
 	var best: Variant = null
 	var best_d := float(kit.lunge)
 	var fwd := _cam_fwd()
@@ -378,6 +413,40 @@ func _close_on(p: Vector3, stop: float) -> void:
 		player.dodge_len = player.dodge_t
 		player.dodge_speed = d / player.dodge_t / 1.0
 
+## melee foes about to land a blow: the counter prompt (`threat_e` is the enemy record, null when none)
+func off_now() -> bool:
+	return gunplay.holstered or _down() or player.guard
+
+func _scan_threat(c: Node, off: bool) -> void:
+	var was := threat_e != null
+	threat_e = null
+	var roster: Node = gunplay.get("roster") if gunplay else null
+	if not off and roster and phase in ["", "light"] and not player.dodging():
+		var list: Array = []
+		var recs: Array = []
+		for e in roster.enemies:
+			if e.target.alive() and e.def.melee and e.windup > 0.0:
+				list.append({ "pos": e.mover.position, "windup": e.windup, "melee": true })
+				recs.append(e)
+		var i := FreeFlow.threat(player.position, list)
+		if i >= 0:
+			threat_e = recs[i]
+	if threat_e != null and not was and c and c.has_method("toast"):
+		c.toast("COUNTER — press MELEE")
+
+## the countering strike: step in on the foe winding up, knock it off its swing, and hit back doubled
+func _flow_counter(e: Variant) -> void:
+	threat_e = null
+	counters += 1
+	counter = COUNTER_S
+	e.windup = 0.0
+	e.target.impact += 500.0
+	e.target.knock += _fwd() * 2.0
+	_flow_to = e.target
+	flow.hit(1)
+	Sound.sfx("parry", -4.0)
+	_light(0)
+
 ## the live hostiles a swing can land on: bots of the other team, the boss, wildlife — never cover, props or allies
 func _foes() -> Array:
 	var out: Array = []
@@ -410,7 +479,7 @@ func _finisher_target() -> Variant:
 ## the blow lands: every foe inside the reach and the arc
 func _land() -> void:
 	var spec := _spec
-	var dmg: float = float(spec.dmg) * float(weapon.get("damage", 1.0)) * (float(feats.get("counter", 2.0)) if counter > 0.0 else 1.0) * (float(abilities.melee_mult()) if abilities else 1.0) * float(feats.get("melee", 1.0))
+	var dmg: float = float(spec.dmg) * float(weapon.get("damage", 1.0)) * (float(feats.get("counter", 2.0)) if counter > 0.0 else 1.0) * (float(abilities.melee_mult()) if abilities else 1.0) * flow.mult() * float(feats.get("melee", 1.0))
 	var reach := float(spec.get("reach", FINISH_REACH)) + float(weapon.get("reach", 0.0)) * 0.6
 	var arc := deg_to_rad(float(spec.get("arc", 120.0))) * 0.5
 	var fwd := _fwd()
@@ -432,6 +501,7 @@ func _land() -> void:
 		gunplay.melee_hit(t, dmg, hit_at, dir * float(spec.get("knock", 1.0)), float(spec.get("poise", 20.0)), bool(spec.get("heavy", false)), bool(kit.energy))
 		landed += 1
 	if landed > 0:
+		flow.hit(landed)
 		blows += landed
 		Sound.sfx("punch", -3.0, 0.08)
 		player.add_shake(float(spec.get("shake", 0.12)))
@@ -507,6 +577,8 @@ func incoming(damage: float, src: Vector3, melee: bool, attacker: Variant = null
 		return damage
 	if player.iframes > 0.0 or phase == "finisher":
 		return 0.0
+	if damage > 0.0 and not player.guard:
+		flow.broken()     # a blow taken ends the chain
 	if abilities:
 		damage *= abilities.damage_taken_mult()
 	if deflect > 0.0:

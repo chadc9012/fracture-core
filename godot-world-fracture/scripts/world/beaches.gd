@@ -27,6 +27,7 @@ const EDGE_DEEP := 9.0     # the sea's depth at the map's edge where a low coast
 const PORT_WORDS := ["port", "dock", "marina", "pier", "ferry", "harbor", "harbour", "wharf", "quay", "yacht"]        # how far into a bluff the beach at its foot is cut
 const EDGE_M := 34.0       # a low coast at the map's edge: this much of it (on average) goes under as the shelf       # land higher than this over the water at the coast stays a cliff / headland
 const RISE := 0.062        # metres up per metre inland
+const BERM := 0.35         # the step up the beach a few metres above the waterline
 const FALL := 0.072        # metres down per metre out
 
 ## warm: palms, divi-divi, towers, umbrellas, palapas · temperate: towers, a few palms, driftwood · cold: driftwood, rocks
@@ -229,7 +230,9 @@ static func shape(r: Node) -> int:
 				mask[k] = s if h < water + 2.5 else 0.0
 				continue
 			mask[k] = s
-			var target := water + 0.08 + d * RISE
+			# a berm (the owner's shoreline notes, Dec 5): the beach steps up ~0.35 m a few metres above the tide line, so
+			# it reads as shaped by the waves, not a flat plane into the sea
+			var target := water + 0.08 + d * RISE + BERM * smoothstep(4.0, 10.0, d)
 			var nh := lerpf(minf(h, target), h, smoothstep(reach * 0.62, reach, d))
 			if absf(nh - h) > 0.01:
 				out[k] = nh
@@ -837,3 +840,18 @@ static func _headland_rocks(r: Node, rng: RandomNumberGenerator) -> int:
 		return 0
 	r._multimesh(mesh, xf, null, 700.0)
 	return xf.size()
+
+
+## the surf's loudness at a point (the owner's notes, Dec 5: "surf along beaches"): loud on the sand by the water, gone
+## 60 m inland; -80 dB where there is no beach
+static func surf_db(r: Node, p: Vector3) -> float:
+	if int(r.shore_n) < 2:
+		return -80.0
+	var water: float = r._water
+	var best := 0.0
+	for ring in [0.0, 20.0, 40.0]:
+		for a in (1 if ring == 0.0 else 8):
+			var q: Vector2 = Vector2(p.x, p.z) + Vector2.from_angle(TAU * a / 8.0) * ring
+			if sand_at(r, q.x, q.y) > 0.5 and r._h(q.x, q.y) < water + 1.5:
+				best = maxf(best, 1.0 - ring / 60.0)
+	return -80.0 if best <= 0.0 else lerpf(-26.0, -9.0, best)

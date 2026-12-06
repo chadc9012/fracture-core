@@ -365,5 +365,40 @@ func _init() -> void:
 	check("a finisher spends the stagger", not b2.staggered())
 	check("new attacks are on the table", Boss.ATTACKS.has("SWEEP") and Boss.ATTACKS.has("CHARGE") and Boss.ATTACKS.has("SPIKES") and Boss.FOLLOW.has("SLAM"))
 
+	# --- free-flow (freeflow.gd, Dec 5): a melee foe's wind-up raises the counter prompt; the counter staggers it and hits
+	# back doubled; a chain flows the next strike to a foe off to the side; a blow taken breaks the chain
+	c.block = false
+	run(0.3)
+	close.flow.broken()
+	close.phase = ""
+	close._end_phase()
+	en.hull = en.hull_max
+	en.shield = en.shield_max
+	en.spawn_guard = 0.0
+	var bw = en.spawn("brawler", p.position + Vector3(0, 0, -2.4))
+	bw.set_meta("foe", null)
+	bw.windup = 0.3
+	close._scan_threat(c, false)
+	check("a brawler's wind-up raises the counter prompt", close.threat_e == bw)
+	bw.windup = 0.0
+	close._scan_threat(c, false)
+	check("the prompt drops once it is not winding up", close.threat_e == null)
+	bw.windup = 0.3
+	close._scan_threat(c, false)
+	var cn: int = close.counters
+	close._flow_counter(close.threat_e)
+	check("COUNTER: the foe is knocked off its swing, the counter readied, the chain begun", bw.windup == 0.0 and close.counter > 0.0 and close.counters == cn + 1 and close.flow.chain >= 1 and bw.target.impact > 100.0)
+	run(0.8)
+	var far = en.spawn("scout", p.position + Vector3(6, 0, 0))
+	close.flow.hit(2)
+	c.move = Vector2(1, 0)
+	close._flow_to = null
+	close._lunge()
+	c.move = Vector2.ZERO
+	check("a running chain flows the strike to the foe 6 m off to the right", close.flow.pick(p.position, Vector3(1, 0, 0), [{ "pos": far.target.box.get_center() }]) == 0)
+	close.flow.hit(3)
+	close.incoming(5.0, p.position + Vector3(0, 0, -2), true)
+	check("a blow taken breaks the chain", close.flow.chain == 0)
+
 	print("close combat: %d failed" % fails)
 	quit(1 if fails > 0 else 0)

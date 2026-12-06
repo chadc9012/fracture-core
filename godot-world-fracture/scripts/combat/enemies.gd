@@ -1002,6 +1002,8 @@ func _hit_operator(damage: float, src := Vector3.INF, melee := false, attacker: 
 		damage = close.incoming(damage, src, melee, attacker)
 		if damage <= 0.0:
 			return
+	if player and player.has_method("cover_mult"):
+		damage *= player.cover_mult(src, melee)     # behind cover (cover.gd): a shot from the far side mostly lands on the wall
 	damage *= level_damage(level)   # the hostile's level (a boss's too: it hits through here)
 	if gunplay and gunplay.feats is Dictionary:
 		damage *= float(gunplay.feats.get("taken", 1.0))     # the chest's Concussive Dampener (gear_store.gd MODS)

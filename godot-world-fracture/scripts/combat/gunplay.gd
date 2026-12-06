@@ -1076,6 +1076,8 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 	# down the sights the gun holds its aimed spread (a little looser on the move); the string's bloom opens it a touch
 	spread = lerpf(spread, float(d.spread) * float(d.ads_spread) * (1.0 + 0.4 * steady), ads)
 	spread *= lerpf(1.0, float(feats.get("ads_spread", 1.0)), ads)    # the Deadeye holds steadier down the sights
+	if player and bool(player.get("blind_fire")):
+		spread = spread * 2.5 + 0.03      # fired blind over the cover: wide
 	spread *= 1.0 + minf(gun().shot_i, 8) * 0.03 * (1.0 - float(d.get("stability", 50)) / 100.0)
 	var side := dir.cross(Vector3.UP).normalized()
 	var up := side.cross(dir)
