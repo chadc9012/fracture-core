@@ -22,8 +22,40 @@ var _speaker: Label
 var _caption: Label
 var _skip: Button
 var _bar := 0.0
+## the hand-off (Dec 5, missions flow): the camera eases from the gameplay view into the first shot and from the last shot
+## back out to gameplay instead of cutting. This node runs last each frame (process_priority), after the game has placed
+## its own camera, so the blend reads that view as the target.
+const BLEND_IN := 0.5
+const BLEND_OUT := 0.8
+var _blend_from := Transform3D.IDENTITY
+var _blend_t := 99.0
+var _blend_len := BLEND_OUT
+var _blending := false
+
+static func ease_k(t: float, dur: float) -> float:
+	var k := clampf(t / maxf(dur, 0.01), 0.0, 1.0)
+	return k * k * (3.0 - 2.0 * k)
+
+func _start_blend(dur: float) -> void:
+	if _cam == null or not _cam.is_inside_tree():
+		return
+	_blend_from = _cam.global_transform
+	_blend_t = 0.0
+	_blend_len = dur
+	_blending = true
+
+func _apply_blend(dt: float) -> void:
+	if not _blending or _cam == null or not _cam.is_inside_tree():
+		_blending = false
+		return
+	_blend_t += dt
+	var k := ease_k(_blend_t, _blend_len)
+	_cam.global_transform = _blend_from.interpolate_with(_cam.global_transform, k)
+	if _blend_t >= _blend_len:
+		_blending = false
 
 func _ready() -> void:
+	process_priority = 100
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_top = ColorRect.new()
@@ -78,6 +110,7 @@ func play(beats: Array, cam: Camera3D) -> void:
 	playing = true
 	visible = true
 	_bar = 0.0
+	_start_blend(BLEND_IN)
 	_next()
 
 func _next() -> void:
@@ -129,6 +162,7 @@ func _place(b: Dictionary, k: float) -> void:
 
 func _process(dt: float) -> void:
 	if not playing:
+		_apply_blend(dt)      # the camera easing back out to the game
 		return
 	dt = minf(dt, 0.1)   # a hitch (a region building behind the scene) must not swallow a beat
 	_bar = move_toward(_bar, 1.0, dt * 2.5)
@@ -142,6 +176,7 @@ func _process(dt: float) -> void:
 	_caption.modulate.a = clampf(_t * 3.0, 0.0, 1.0) * clampf((secs - _t) * 3.0 + 0.2, 0.0, 1.0)
 	if _t >= secs:
 		_next()
+	_apply_blend(dt)
 
 func _gui_input(event: InputEvent) -> void:
 	if playing and (event is InputEventMouseButton and event.pressed or event is InputEventScreenTouch and event.pressed):
@@ -152,6 +187,7 @@ func _end() -> void:
 		return
 	playing = false
 	visible = false
+	_start_blend(BLEND_OUT)
 	finished.emit()
 
 ## a beat from a voiced campaign line by id (speaker and text from the index, the recording plays)
