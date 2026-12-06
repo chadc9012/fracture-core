@@ -42,13 +42,16 @@ export function ring(x0: number, x1: number, z0: number, z1: number, base: numbe
 //  west   the Galleria: a walled two-storey mall (open atrium), its mezzanine up an escalator, doors on every side
 //  mid    your billboard deck over the mid lane by your spawn, a stair down into the Central Plaza (zone B) and the
 //         vehicle street that crosses the map at z 0 with cars parked along it
-//  east   the tower: its roof 6 m up is the Rooftop Path over the east lane, a stair from your spawn and a skybridge
-//         across to the billboard deck
+//  east   the tower: its roof 6 m up is the Rooftop Path over the east lane, a stair from your spawn and a walled
+//         skybridge across to the billboard deck
 // Their side is the same turned round the centre: their mall in the east, their tower in the west.
 const NS_ROOFS_HALF: ArenaRoof[] = [
   { id: "mezzanine", name: "Galleria Mezzanine", x0: -52, x1: -45, z0: 8, z1: 32, top: 24.5 },
   { id: "tower", name: "Rooftop Path", x0: 30, x1: 50, z0: 12, z1: 32, top: 26 },
   { id: "deck", name: "Billboard Deck", x0: -12, x1: 12, z0: 24, z1: 32, top: 26 },
+  // the Skybridge is a walled connector, not an open span: in this format the floor under an open bridge would be the
+  // bridge's top (an invisible wall at street level), so it stands on a block you can see and walk round
+  { id: "skybridge", name: "Skybridge", x0: 12, x1: 30, z0: 26.25, z1: 29.75, top: 26 },
 ];
 const NS_WALKS_HALF: ArenaWalk[] = [
   // the escalator from the atrium floor up to the mezzanine (4.5 m over 10 m)
@@ -57,8 +60,6 @@ const NS_WALKS_HALF: ArenaWalk[] = [
   { id: "tower-stair", x: 47, z: 38, along: "z", length: 12, width: 4, top: 26, topB: 20, rails: true },
   // the deck stair down to the plaza
   { id: "deck-stair", x: 0, z: 17.5, along: "z", length: 13, width: 4, top: 20, topB: 26, rails: true },
-  // the Skybridge: the deck to the tower over the gap between them
-  { id: "skybridge", x: 21, z: 28, along: "x", length: 20, width: 3.5, top: 26, topB: 26, rails: true },
 ];
 const NS_LEDGES_HALF: ArenaWall[] = [
   // the Galleria: its walls 6 m tall, doors to the plaza side, the spawn, the mid lane and the outer lane
@@ -73,6 +74,8 @@ const NS_LEDGES_HALF: ArenaWall[] = [
   ...ring(30, 50, 12, 32, 19.5, 26, [{ side: "s", from: 45, to: 49 }, { side: "w", from: 26.25, to: 29.75 }]),
   // the deck: walled from below, open at its stair (south) and the skybridge (east)
   ...ring(-12, 12, 24, 32, 19.5, 26, [{ side: "n", from: -2, to: 2 }, { side: "e", from: 26.25, to: 29.75 }]),
+  // the skybridge's flanks
+  { ax: 12, az: 26.25, bx: 30, bz: 26.25, base: 19.5, top: 26 }, { ax: 12, az: 29.75, bx: 30, bz: 29.75, base: 19.5, top: 26 },
 ];
 const NS_COVER_HALF: ArenaCover[] = [
   // the spawn screens: leave through the gaps
