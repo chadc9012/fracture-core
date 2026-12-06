@@ -83,6 +83,7 @@ func build(t: Track) -> void:
 	_ground()
 	_road()
 	_scenery()
+	_grass()
 	_checkpoints()
 	# the street championship's tracks: what the design's route passes (tunnels, bridges, the pit lane...)
 	if t.def.has("features"):
@@ -567,6 +568,40 @@ func _scenery() -> void:
 		"water":
 			_scatter(_dune_mesh(Color(0.35, 0.55, 0.3)), 400.0, 120.0, 600.0, Vector3(80, 18, 60), Vector3(220, 50, 160))
 			_scatter(_palm_mesh(), 220.0, 60.0, 140.0, Vector3(1, 1, 1), Vector3(1.4, 1.6, 1.4))
+
+## real grass blades round the car on the grassy lands, on computers (the desktop renderer; owner, Dec 6: "best graphics
+## now"; the Mac shots showed bare smooth hills): scripts/vfx/grass_field.gd, kept off the road and the shoulders and off
+## the steep rock faces. Phones keep the ground texture alone.
+const GRASS := { "mountain": [Color(0.13, 0.16, 0.06), Color(0.56, 0.52, 0.26)], "circuit": [Color(0.1, 0.2, 0.06), Color(0.42, 0.56, 0.24)],
+	"forest": [Color(0.08, 0.16, 0.05), Color(0.32, 0.46, 0.18)], "highway": [Color(0.2, 0.2, 0.08), Color(0.66, 0.58, 0.3)] }
+var grass: Node
+var _grow_cache := {}
+
+func _grass() -> void:
+	if not GRASS.has(env_id) or RenderingServer.get_current_rendering_method() != "forward_plus" or not _flora_ok():
+		return
+	var g := preload("res://scripts/vfx/grass_field.gd").new()
+	add_child(g)
+	grass = g
+	var col: Array = GRASS[env_id]
+	g.setup(_grass_here, func(x: float, z: float) -> float: return terrain_y(Vector3(x, 0.0, z)) if env_id == "mountain" else _base_y() - 0.35, col[0], col[1])
+
+func _grass_here(x: float, z: float) -> bool:
+	var k := Vector2i(int(floor(x * 0.5)), int(floor(z * 0.5)))
+	if _grow_cache.has(k):
+		return _grow_cache[k]
+	var p := Vector3(x, 0.0, z)
+	var ok := float(track.nearest(p)[1]) > track.width * 0.5 + 2.2
+	if ok and env_id == "mountain":
+		# not on the rock faces: the slope over a metre each way
+		var h := terrain_y(p)
+		var sx := absf(terrain_y(p + Vector3(1.0, 0, 0)) - h)
+		var sz := absf(terrain_y(p + Vector3(0, 0, 1.0)) - h)
+		ok = maxf(sx, sz) < 0.75
+	if _grow_cache.size() > 200000:
+		_grow_cache.clear()
+	_grow_cache[k] = ok
+	return ok
 
 ## `mesh` every ~`every` metres, both sides, between `near` and `far` from the centre, scaled between lo..hi;
 ## never on the road (a lap that comes back near itself would put a tower on the other leg)
