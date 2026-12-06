@@ -701,11 +701,45 @@ func _h(lx: float, lz: float) -> float:
 func _loc(x: float, z: float) -> Vector2:
 	return Vector2(x - _ox, z - _oz)
 
+## Neon City and Nexus keep a day-night cycle (owner, Dec 5: daylight like the South Beach and Long Beach pictures,
+## the neon at night): "day" 7–18, "dusk" 18–20 and 6–7, "night" the rest, by the device's clock when the land loads.
+## city_hour (or CITY_HOUR in the environment) pins the hour; headless (the tests) keeps the night the tests were made for.
+static var city_hour := -1
+static func city_phase() -> String:
+	var h := city_hour
+	if h < 0 and OS.get_environment("CITY_HOUR") != "":
+		h = int(OS.get_environment("CITY_HOUR"))
+	if h < 0:
+		if DisplayServer.get_name() == "headless":
+			return "night"
+		h = int(Time.get_datetime_dict_from_system().hour)
+	if h >= 7 and h < 18:
+		return "day"
+	if (h >= 18 and h < 20) or h == 6:
+		return "dusk"
+	return "night"
+
 func _style_for(id: String) -> Dictionary:
 	# the owner's target frames: gritty daylight in the wilds (cracked planet overhead), the cities at night with wet streets
 	var s := {"top": "#4a77a6", "hor": "#c2ccd2", "fog": "#aab4ba", "fog_d": 0.0011, "sun": 1.25, "sun_col": "#fff1dc", "sun_el": 38.0,
 		"amb": 0.55, "night": 0.0, "neon": 0.0, "wet": 0.0, "sat": 0.86, "planet": true, "under": false}
 	match id:
+		"neon-city" when city_phase() == "day":
+			# South Beach by day (owner, Dec 5: "Day-night cycle" — "make neon city like South beach Miami"): warm late-
+			# afternoon sun low enough for long crisp shadows on the sand and the pastel fronts, a deep blue sky going
+			# peach at the horizon, a little warm haze
+			s.merge({"top": "#2f78d0", "hor": "#ffd6a6", "fog": "#f0d2b2", "fog_d": 0.0008, "sun": 1.3, "sun_col": "#ffd7a0", "sun_el": 30.0,
+				"amb": 0.8, "amb_col": "#c8a88c", "night": 0.0, "neon": 0.2, "wet": 0.0, "sat": 1.12, "exp": 1.0, "planet": false}, true)
+		"nexus" when city_phase() == "day":
+			# GTA V's California by day (owner, Dec 5): bright high sun, a pale blue sky into a white marine haze that softens
+			# the distance (Long Beach), warm light on the stucco
+			s.merge({"top": "#4f8fd2", "hor": "#dfe8ec", "fog": "#cdd8de", "fog_d": 0.0013, "sun": 1.25, "sun_col": "#fff0d6", "sun_el": 54.0,
+				"amb": 0.78, "amb_col": "#a2b6c8", "night": 0.0, "neon": 0.0, "wet": 0.0, "sat": 1.0, "exp": 1.0, "planet": false}, true)
+		"neon-city", "nexus" when city_phase() == "dusk":
+			# the evening between: the sun down on the sea, an orange horizon under violet, the neon and windows coming on
+			s.merge({"top": "#1d1a4a", "hor": "#ff8a52", "fog": "#6a4a5e", "fog_d": 0.0014, "sun": 1.0, "sun_col": "#ff9a5c", "sun_el": 7.0,
+				"amb": 0.6, "amb_col": "#6a5272", "night": 0.4, "neon": 0.8, "wet": 0.2, "sat": 1.08, "exp": 1.0, "planet": false, "sky": "sunset",
+				"sky_set": {"cover": 0.35, "cloud_dark": Color("#3a2440"), "cloud_lit": Color("#ffa060"), "streak": 0.6}}, true)
 		"neon-city":
 			# the owner's Neon boards (Nov 15, NFS night): the moonlit navy sky over a magenta horizon glow, navy light on
 			# the walls (not a violet wash), warm windows and sodium streets with the neon as the accent (Nov 18 pass)
