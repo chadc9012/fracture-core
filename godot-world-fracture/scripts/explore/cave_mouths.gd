@@ -27,7 +27,7 @@ static func site_for(map_id: String) -> String:
 ## where the mouth hides: a place of the land, picked by the cave's own id (not the dungeon's), clear of `taken`
 static func anchor(map_id: String, md: Dictionary, taken: Array, site_id: String) -> Vector2:
 	var pois: Array = md.get("pois", [])
-	if pois.is_empty() or not md.has("bounds"):
+	if not md.has("bounds"):
 		return Vector2.INF
 	var b: Dictionary = md.bounds
 	var inner := Rect2(float(b.x0), float(b.z0), float(b.span), float(b.span)).grow(-float(b.span) * 0.08)
@@ -48,7 +48,19 @@ static func anchor(map_id: String, md: Dictionary, taken: Array, site_id: String
 	if not any.is_empty():
 		var c: Dictionary = any[absi(site_id.hash()) % any.size()]
 		return Vector2(float(c.x), float(c.z))
-	return Vector2.INF
+	# (a land whose places are all spoken for: the spot inside it farthest from everything already there)
+	var best := inner.get_center()
+	var best_d := -1.0
+	for i in 7:
+		for j in 7:
+			var c := inner.position + inner.size * Vector2((i + 0.5) / 7.0, (j + 0.5) / 7.0)
+			var dmin := INF
+			for t: Vector2 in taken:
+				dmin = minf(dmin, t.distance_to(c))
+			if dmin > best_d:
+				best_d = dmin
+				best = c
+	return best
 
 ## builds the mouth into the region's 3D world; {} when the land has no cave. Returns { id, node, at (local), at_map, yaw }
 static func build(region: Node, map_id: String, taken: Array = []) -> Dictionary:
