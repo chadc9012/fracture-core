@@ -479,6 +479,15 @@ def kokoro(model_dir, voice, text, out_wav, pace=1.0):
     os.remove(raw)
 
 
+try:
+    import piper as _piper_probe  # noqa: F401
+    HAVE_PIPER = True
+except ImportError:
+    HAVE_PIPER = False
+# the takes already in the game (the Piper machine voices are kept from here when Piper is not installed)
+REPO_LINES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "audio", "voices", "lines")
+
+
 def synth(model_dir, model, speaker, text, out_wav, pace=1.0):
     if model == "kokoro":
         kokoro(model_dir, speaker, text, out_wav, pace)
@@ -641,6 +650,15 @@ def main():
                     # machine voices (Piper's alan / amy) stay as they are
                     if model == LT and key in KOKORO_CAST:
                         model, spk = "kokoro", KOKORO_CAST[key]
+                    if model != "kokoro" and not HAVE_PIPER:
+                        # the machine voices stay Piper's: keep the take the game already has; with no Piper here and
+                        # no take yet (a line added since), the nearest Kokoro voice says it through the same treatment
+                        kept = os.path.join(REPO_LINES, lid + var + ".ogg")
+                        if os.path.exists(kept) and os.path.abspath(kept) != os.path.abspath(out):
+                            shutil.copyfile(kept, out)
+                            made.append(var)
+                            continue
+                        model, spk = "kokoro", ("bf_emma" if "amy" in model else "bm_lewis" if "alan" in model else "am_michael")
                     # the same cast voice saying the same words (PLAYER_m and the robot PLAYER_r share one) is spoken once
                     wav = os.path.join(tmp, "%s-%s-%d.wav" % (model, spk, abs(hash(text))))
                     # a shout comes out quicker than a conversation (the street's reactions, RX_)
