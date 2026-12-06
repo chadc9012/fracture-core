@@ -538,7 +538,16 @@ func _scenery() -> void:
 				_scatter(_palm_mesh(), 35.0, track.width * 0.5 + 6.0, 40.0, Vector3(0.9, 0.9, 0.9), Vector3(1.2, 1.5, 1.2))
 			# rocks in the surf past the land (the owner's coast pictures: dark boulders in the shallows)
 			_scatter(_rock_mesh(Color(0.3, 0.3, 0.3)), 50.0, track.width * 0.5 + 92.0, track.width * 0.5 + 130.0, Vector3.ONE * 3.0, Vector3.ONE * 9.0, false, true)
-			_scatter(_block_mesh(Color(0.95, 0.85, 0.75)), 140.0, 50.0, 85.0, Vector3(12, 8, 12), Vector3(26, 24, 26))
+			# the beachfront (the owner's art-deco beachfront and boardwalk pictures): the realistic city's deco, limestone and
+			# apartment buildings set back from the road; the pastel blocks only when the models are missing
+			var front := 0
+			for b in [["city-artdeco", 22.0, 34.0], ["city-limestone-mid", 18.0, 26.0], ["city-res-tower", 30.0, 48.0]]:
+				var bm := _model("res://models/buildings/%s" % b[0])
+				if bm:
+					_scatter(bm, 260.0, 55.0, 85.0, Vector3.ONE * float(b[1]), Vector3.ONE * float(b[2]), false, true, 400.0, 1200.0)
+					front += 1
+			if front == 0:
+				_scatter(_block_mesh(Color(0.95, 0.85, 0.75)), 140.0, 50.0, 85.0, Vector3(12, 8, 12), Vector3(26, 24, 26))
 		"forest":
 			# Eldergrove: old broadleaf trees and pines close on both sides, mossy boulders, the odd giant
 			_trees("broadleaf", 11.0, track.width * 0.5 + 4.0, 90.0, 12.0, 22.0)
