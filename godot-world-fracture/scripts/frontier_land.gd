@@ -8,6 +8,7 @@ extends RefCounted
 ## (a spire forest is two draws), the spires' and arches' feet are boxes in `r.extra_boxes` so the operator walks round
 ## them, and each group marks a board spot (look-dev: `eye:board:<name>`). `build(r, rng)` places the set per map.
 
+const WaterfallFX := preload("res://scripts/vfx/waterfall_fx.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 const Flora := preload("res://scripts/region_flora.gd")
 const Board := preload("res://scripts/region_board.gd")
@@ -404,25 +405,9 @@ static func islet(r: Node, at: Vector2, rad: float, alt: float, rock: Material, 
 			Sound.emitter(root, "waterfall", fall.position, -4.0, 80.0)
 	r._world.add_child(root)
 
-## a fall that thins to spray as it drops (the board's islet falls never reach the ground)
-static var _spray: ShaderMaterial
+## a fall that thins to spray as it drops (the board's islet falls never reach the ground): waterfall_fx.gd's sheet
 static func _spray_fall_material() -> ShaderMaterial:
-	if _spray:
-		return _spray
-	var sh := Shader.new()
-	sh.code = """shader_type spatial;
-render_mode unshaded, cull_disabled, depth_draw_never;
-void fragment() {
-	float streak = sin(UV.x * 40.0 + sin(UV.x * 11.0) * 3.0) * 0.5 + 0.5;
-	float flow = fract(UV.y * 3.0 - TIME * 1.6 + streak * 0.3);
-	float edge = smoothstep(0.0, 0.18, UV.x) * smoothstep(1.0, 0.82, UV.x);
-	float fade = 1.0 - smoothstep(0.35, 1.0, UV.y);
-	ALBEDO = vec3(0.88, 0.95, 1.0);
-	ALPHA = edge * fade * (0.3 + 0.35 * streak * flow);
-}"""
-	_spray = ShaderMaterial.new()
-	_spray.shader = sh
-	return _spray
+	return WaterfallFX.sheet(true)
 
 # ------------------------------------------------------------------------------------------------ terraces
 
@@ -457,6 +442,7 @@ static func terraces(r: Node, at: Vector2, rock: Material, cap: Material, rng: R
 		fall.position = Vector3(fp.x, top - drop * 0.5, fp.y)
 		fall.rotation.y = atan2(dir.x, dir.y)
 		root.add_child(fall)
+		WaterfallFX.foot(root, Vector3(fp.x + dir.x * 1.5, top - drop, fp.y + dir.y * 1.5), q.size.x)
 		Sound.emitter(root, "waterfall", fall.position, -2.0, 70.0)
 		r.extra_boxes.append(AABB(Vector3(p.x - rad * 0.7, top - h - 4.0, p.y - rad * 0.7), Vector3(rad * 1.4, h + 4.0, rad * 1.4)))
 	_clear(r, at - dir * 22.0, 70.0)

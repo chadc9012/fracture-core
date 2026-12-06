@@ -341,15 +341,18 @@ func _build_slope_rock() -> void:
 			rocks.append(Transform3D(Basis.from_euler(Vector3(rng.randf_range(-0.4, 0.4), rng.randf() * TAU, rng.randf_range(-0.4, 0.4))).scaled(Vector3(s * 1.4, s * 0.8, s)), Vector3(lx, y - s * 0.25, lz)))
 	if rocks.is_empty():
 		return
-	var mesh := SphereMesh.new()
-	mesh.radius = 1.0
-	mesh.height = 2.0
-	mesh.radial_segments = 6
-	mesh.rings = 3
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = {"frostspire": Color("#6d737d"), "frostveil": Color("#3a3e46"), "ember": Color("#2a2420"), "crystal-badlands": Color("#6b4e5e"), "wastelands": Color("#7a5a3e"), "horizon-gate": Color("#8a5236"), "skyhaven": Color("#6c665e"), "aurora-gate": Color("#4a4e58")}.get(map_id, Color("#555555"))
-	mat.roughness = 0.95
-	_multimesh(mesh, rocks, mat, 700.0, false)
+	var col: Color = {"frostspire": Color("#6d737d"), "frostveil": Color("#3a3e46"), "ember": Color("#2a2420"), "crystal-badlands": Color("#6b4e5e"), "wastelands": Color("#7a5a3e"), "horizon-gate": Color("#8a5236"), "skyhaven": Color("#6c665e"), "aurora-gate": Color("#4a4e58")}.get(map_id, Color("#555555"))
+	# the Meshy granite boulder in the mountain's colour (it was a six-sided sphere in one flat colour; Dec 5 environment
+	# guide): the scan is 2.2 m tall, the outcrops were spheres 2 m across, so the same transforms fit it
+	var mesh: Mesh = Flora.glb_mesh("res://models/foliage/boulder.glb", 1.6)
+	if mesh == null:
+		var sm := SphereMesh.new()
+		sm.radius = 1.0
+		sm.height = 2.0
+		sm.radial_segments = 6
+		sm.rings = 3
+		mesh = sm
+	_multimesh(mesh, rocks, Flora.boulder_material(col), 700.0, false)
 
 # ---------------- building the region ----------------
 
@@ -561,6 +564,7 @@ func show_region(id: String, at: Variant = null, start_mode: Mode = Mode.CITY, s
 	_build_rings()
 	_space = {}
 	space_rejected = 0
+	Flora.dress_for(self)   # the land's moss and waterline for every rock material built from here
 	if staged:
 		await get_tree().process_frame
 		if _world != w:
@@ -572,6 +576,7 @@ func show_region(id: String, at: Variant = null, start_mode: Mode = Mode.CITY, s
 			return
 	_build_slope_rock()
 	Flora.rocks(self, _clearings())
+	Flora.talus(self, _clearings())
 	if staged:
 		await get_tree().process_frame
 		if _world != w:
@@ -2312,21 +2317,8 @@ func _floating_extras(floats: Array, rock: Material, grass: Material) -> void:
 	cm2.mesh = caps.commit()
 	cm2.material_override = grass
 	_world.add_child(cm2)
-	# the falls: white water scrolling down, thinning into mist at the foot
-	var fsh := Shader.new()
-	fsh.code = """shader_type spatial;
-render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
-float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float n(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
-void fragment() {
-	float streak = n(vec2(UV.x * 9.0, UV.y * 6.0 - TIME * 1.6)) * 0.7 + n(vec2(UV.x * 23.0, UV.y * 14.0 - TIME * 2.6)) * 0.4;
-	float edge = smoothstep(0.0, 0.2, UV.x) * smoothstep(1.0, 0.8, UV.x);
-	float fade = 1.0 - smoothstep(0.55, 1.0, UV.y);
-	ALBEDO = vec3(0.75, 0.86, 0.95) * streak * edge * fade * 0.9;
-}"""
-	var fm := ShaderMaterial.new()
-	fm.shader = fsh
+	# the falls: streaked white water thinning to spray, they pour off into nothing (scripts/vfx/waterfall_fx.gd)
+	var fm := preload("res://scripts/vfx/waterfall_fx.gd").sheet(true)
 	var fmi := MeshInstance3D.new()
 	fmi.mesh = falls.commit()
 	fmi.material_override = fm
@@ -2766,6 +2758,7 @@ func map_point(lx: float, lz: float) -> Vector2:
 ## the buildings as world boxes (local space, metres from the region centre), for the on-foot movers to slide around
 ## boxes the region's own set pieces add to the walls (region_board.gd: the overlook crag's cliffs)
 var extra_boxes: Array[AABB] = []
+var talus_count := 0   # boulder piles placed (Flora.talus)
 func building_boxes() -> Array[AABB]:
 	var out: Array[AABB] = []
 	if _open_sea:

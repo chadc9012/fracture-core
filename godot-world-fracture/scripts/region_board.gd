@@ -18,6 +18,7 @@ extends RefCounted
 ## Everything is built here in code (no new models): sizes are the board's read at the region's scale (a ~600 m map),
 ## and nothing is put within reach of a place (the clearing round every POI stays free for Street View and the paths).
 
+const WaterfallFX := preload("res://scripts/vfx/waterfall_fx.gd")
 const Flora := preload("res://scripts/region_flora.gd")
 const Fx := preload("res://scripts/vfx/fx.gd")
 const Overlook := preload("res://scripts/city/overlook.gd")
@@ -431,6 +432,8 @@ static func _oasis(r: Node, at: Vector2, rad: float, rock: Material, rng: Random
 	fall.position = Vector3(fp.x, wy + 6.0, fp.y)
 	fall.rotation.y = atan2(-lead.x, -lead.y)
 	root.add_child(fall)
+	WaterfallFX.foot(root, Vector3(fp.x, wy, fp.y), 3.5)
+	WaterfallFX.lip(root, Vector3(fp.x, wy + 12.0, fp.y), 3.5)
 	var foam := MeshInstance3D.new()
 	var fm := SphereMesh.new()
 	fm.radius = 2.4
@@ -470,20 +473,9 @@ void fragment() {
 	m.shader = sh
 	return m
 
+## the falling water (scripts/vfx/waterfall_fx.gd: streaks, white water, fraying edges, lit by the sun)
 static func _fall_material() -> ShaderMaterial:
-	var sh := Shader.new()
-	sh.code = """shader_type spatial;
-render_mode unshaded, cull_disabled, depth_draw_never;
-void fragment() {
-	float streak = sin(UV.x * 40.0 + sin(UV.x * 11.0) * 3.0) * 0.5 + 0.5;
-	float flow = fract(UV.y * 3.0 - TIME * 1.6 + streak * 0.3);
-	float edge = smoothstep(0.0, 0.18, UV.x) * smoothstep(1.0, 0.82, UV.x);
-	ALBEDO = vec3(0.86, 0.94, 1.0);
-	ALPHA = edge * (0.45 + 0.4 * streak * flow);
-}"""
-	var m := ShaderMaterial.new()
-	m.shader = sh
-	return m
+	return WaterfallFX.sheet()
 
 ## palms at the points (the city palm model, 9-13 m), standing on the ground
 static func _palms(r: Node, pts: Array[Vector2], rng: RandomNumberGenerator, bank := -INF, bank_at := Vector2.ZERO, bank_r := 0.0) -> void:
@@ -657,6 +649,9 @@ static func _verdant(r: Node, rng: RandomNumberGenerator) -> void:
 			fall.position = Vector3(fp.x + off.x, gy + drop * 0.5, fp.y + off.y)
 			fall.rotation.y = atan2(face.x, face.y)
 			root.add_child(fall)
+			# the plunge where it lands, a little out from the cliff's foot
+			WaterfallFX.foot(root, Vector3(fp.x + off.x + face.x * 1.5, r._h(fp.x + off.x + face.x * 1.5, fp.y + off.y + face.y * 1.5), fp.y + off.y + face.y * 1.5), fq.size.x)
+			WaterfallFX.lip(root, Vector3(fp.x + off.x, gy + drop - 0.5, fp.y + off.y), fq.size.x)
 		var mist := _mist(Color(0.9, 0.95, 1.0), 9.0)
 		mist.position = Vector3(fp.x + face.x * 4.0, gy + 1.0, fp.y + face.y * 4.0)
 		root.add_child(mist)

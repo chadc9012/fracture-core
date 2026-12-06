@@ -193,6 +193,8 @@ func _ready() -> void:
 		var big := float(sp.r) / 100.0
 		loot.scatter(sp.p, float(sp.r), _all_boxes, int(10 * big), int(14 * big), int(3 * big))
 	rides = Rides.new()
+	if region.has_method("water_level"):
+		rides.water_y = float(region.water_level())
 	for id in ["port-veyra", "fort-ridgeback", "greenfield", "saltmarsh", "quarry-nine"]:
 		var spt: Dictionary = gen.spot(id)
 		rides.scatter(region.world(), spt.p, float(spt.r) + 40.0, _rng, operator.ground_at, _all_boxes)
