@@ -165,6 +165,31 @@ func _on_hit(t: Gunplay.Target, damage: float, head: bool) -> void:
 	if rules.dead:
 		target.hp = 0.0
 
+
+## what the boss learns from the operator this frame (player_habits.gd): range, cover, the side of a dodge, a jump
+var _was_dodging := false
+var _was_airborne := false
+func _watch(dt: float, dist: float, to: Vector3) -> void:
+	var covered := false
+	var eye := position + Vector3(0, size * 0.6, 0)
+	var at := operator.position + Vector3(0, 1.0, 0)
+	for b in obstacles:
+		if b.intersects_segment(eye, at) != null:
+			covered = true
+			break
+	rules.observe(dt, dist, covered)
+	var dodging: bool = operator.has_method("dodging") and bool(operator.dodging())
+	if dodging and not _was_dodging and to.length() > 0.1:
+		# which side of the boss's line to the operator the dodge went: +1 its right, -1 its left
+		var dd: Vector3 = operator.get("dodge_dir") if operator.get("dodge_dir") != null else Vector3.ZERO
+		var cr := to.normalized().cross(Vector3(dd.x, 0, dd.z).normalized()).y
+		rules.note_dodge(0 if absf(cr) < 0.25 else (1 if cr < 0.0 else -1))
+	_was_dodging = dodging
+	var air := _airborne()
+	if air and not _was_airborne:
+		rules.note_jump()
+	_was_airborne = air
+
 ## the gimmick said out loud, at most every few seconds: too far from a closing boss, an element it has learned
 var _hint_t := 0.0
 func _gimmick_hint(kind: String, away: float) -> void:
@@ -213,6 +238,7 @@ func step(dt: float) -> void:
 	var to := operator.position - position
 	to.y = 0.0
 	var dist := to.length()
+	_watch(dt, dist, to)
 	rules.tick(dt, dist)
 	# face and move
 	if dist > 0.1:
@@ -243,6 +269,7 @@ func step(dt: float) -> void:
 	for e in rules.drain():
 		match String(e.kind):
 			"telegraph":
+				_lead = int(e.get("lead", 0))
 				Sound.sfx_at("roar", position, operator.position, -4.0 if size > 4.0 else -9.0)
 				_flash = float(e.seconds)
 				_ring.visible = true
@@ -273,6 +300,9 @@ func step(dt: float) -> void:
 					_adds.append(add)
 				if n > 0:
 					toast.call("%s calls its brood" % String(rules.def.name))
+			"adapt":
+				# it has noticed how you fight (boss.gd "it learns you"): said once per new counter
+				toast.call("%s: %s" % [String(rules.def.name), String(e.tell)])
 			"phase":
 				toast.call("%s — %s" % [String(e.label), String(e.telegraph)])
 				_resupply(2)
@@ -439,6 +469,21 @@ func _airborne() -> bool:
 
 ## the telegraph's marks: the CHARGE's line toward where the operator stands now, the SPIKES' circles under and around
 ## them; both stay where they were laid (move off them), both fade when the attack lands
+## where it aims when it has learned the dodge side: the charge swung toward it, the spikes laid ahead of it
+var _lead := 0
+func _led(dir: Vector3, d: float) -> Vector3:
+	if _lead == 0 or d < 1.0:
+		return dir
+	var right := dir.cross(Vector3.UP).normalized()      # the boss's right as it faces the operator
+	return (dir + right * float(_lead) * clampf(3.2 / d, 0.0, 0.6)).normalized()
+
+func _lead_off() -> Vector3:
+	if _lead == 0:
+		return Vector3.ZERO
+	var to := operator.position - position
+	to.y = 0.0
+	return to.normalized().cross(Vector3.UP).normalized() * float(_lead) * 2.6
+
 func _telegraph(attack: String, _seconds: float) -> void:
 	_clear_marks()
 	match attack:
@@ -446,6 +491,7 @@ func _telegraph(attack: String, _seconds: float) -> void:
 			var to := operator.position - position
 			to.y = 0.0
 			_charge_dir = to.normalized() if to.length() > 0.1 else Vector3(sin(heading), 0, cos(heading))
+			_charge_dir = _led(_charge_dir, to.length())
 			heading = atan2(_charge_dir.x, _charge_dir.z)
 			var len := float(Boss.ATTACKS.CHARGE.reach)
 			_mark_line(position + Vector3(0, 0.12, 0), position + _charge_dir * len + Vector3(0, 0.12, 0), float(Boss.ATTACKS.CHARGE.radius))
@@ -454,7 +500,7 @@ func _telegraph(attack: String, _seconds: float) -> void:
 			var n := int(Boss.ATTACKS.SPIKES.count) + rules.phase
 			for i in n:
 				var off := Vector3.ZERO if i == 0 else Vector3(cos(TAU * i / maxf(n - 1, 1)), 0, sin(TAU * i / maxf(n - 1, 1))) * 3.2
-				var at: Vector3 = operator.position + off
+				var at: Vector3 = operator.position + off + _lead_off()
 				at.y = _ground(at.x, at.z, position.y) + 0.1
 				_spikes.append(at)
 				_mark_circle(at, float(Boss.ATTACKS.SPIKES.radius))

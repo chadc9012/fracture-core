@@ -39,6 +39,11 @@ static func loop_stop(key: String) -> void:
 	if inst:
 		inst.loop_stop(key)
 
+## 0 = in the air, 1 = fully under: muffles the whole mix and brings in the water bed (audio.gd, eased)
+static func underwater(amount: float) -> void:
+	if inst:
+		inst.set_underwater(amount)
+
 static func loops_stop() -> void:
 	if inst:
 		inst.loops_stop()

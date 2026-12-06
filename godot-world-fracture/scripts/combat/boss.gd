@@ -1,4 +1,5 @@
 extends RefCounted
+const PlayerHabits := preload("res://scripts/combat/player_habits.gd")
 ## Fracture creatures & bosses (asset catalog): the Rift Gate's five (the owner's board less Vyrak, a
 ## unique encounter only since Nov 23), the story and the unique bosses as one rule set, pure and headless-testable,
 ## with the web game's boss systems ported — three escalating phases (boss-phases.ts: ENGAGED / OVERDRIVEN / OVERLOADED by
@@ -20,8 +21,8 @@ const BASE_HULL := 360.0 * 10.0
 
 const PHASES := [
 	{ "label": "ENGAGED", "telegraph": "Reading your approach.", "speed": 1.0, "damage": 1.0, "cooldown": 1.0 },
-	{ "label": "OVERDRIVEN", "telegraph": "Systems overdriving — faster, harder hits.", "speed": 1.2, "damage": 1.3, "cooldown": 0.85 },
-	{ "label": "OVERLOADED", "telegraph": "Critical overload — maximum output, slower recovery.", "speed": 1.4, "damage": 1.6, "cooldown": 1.3 },
+	{ "label": "OVERDRIVEN", "telegraph": "Systems overdriving — faster, harder hits.", "speed": 1.25, "damage": 1.3, "cooldown": 0.75 },
+	{ "label": "OVERLOADED", "telegraph": "Critical overload — maximum output, no mercy.", "speed": 1.45, "damage": 1.6, "cooldown": 0.9 },
 ]
 
 ## the Rift Gate's five. `model` under models/bosses (bespoke Meshy 7.1 hulls since Nov 23, the Astravore's since Nov 24 —
@@ -157,6 +158,80 @@ func set_gimmick(g: String, kinds: Array = []) -> void:
 	attuned = String(attune_elements[0])
 	_attune_t = ATTUNE_EVERY
 
+# ---------------------------------------------------------------------------------------------------- it learns you
+## (owner list Dec 5) The boss watches how the operator fights (player_habits.gd) and, every ADAPT_EVERY seconds once it has
+## seen MIN_SECONDS of it, picks counters: a CAMPER (hides or keeps far) is closed on with CHARGE / VOLLEY / SPIKES / BREATH; a
+## BRAWLER (stays in its face) eats the wide ones, SLAM / SWEEP; a JUMPER meets attacks a jump does not clear; a PARRIER meets a
+## feint (the telegraph held back a beat, every other attack); a favoured dodge SIDE is led (events carry `lead` ±1, and the
+## view aims CHARGE and SPIKES at where the dodge lands); the weapon element that does most of the damage is resisted a little.
+## Each new counter is announced with an `adapt` event (the HUD tells the player the boss has noticed). BELOW ENRAGE of its
+## hull it chains tighter.
+const ADAPT_EVERY := 5.0
+const RESIST_MAX := 0.28
+const ENRAGE := 0.15
+const FEINT_EXTRA := 0.35
+const CAMP_ATTACKS := ["CHARGE", "VOLLEY", "SPIKES", "BREATH"]
+const BRAWL_ATTACKS := ["SLAM", "SWEEP"]
+const TELLS := {
+	"camper": "It has noticed you keeping your distance — it is closing the gap.",
+	"brawler": "It has noticed you in its face — wide strikes now.",
+	"side": "It has learned which way you dodge.",
+	"jumper": "It has noticed you jumping — ground strikes that don't clear.",
+	"parrier": "It has noticed your parries — expect a feint.",
+	"weapon": "It is adapting to your weapon.",
+}
+var habits := PlayerHabits.new()
+var counters: Array = []
+var _adapt_t := 0.0
+var _feint_toggle := false
+var feints := 0
+
+## the view reports: how the operator moved this frame, behind cover or not
+func observe(dt: float, dist: float, covered: bool) -> void:
+	habits.observe(dt, dist, covered)
+
+func note_dodge(side: int) -> void:
+	habits.note_dodge(side)
+
+func note_jump() -> void:
+	habits.note_jump()
+
+func _adapt_step(dt: float) -> void:
+	_adapt_t -= dt
+	if _adapt_t > 0.0:
+		return
+	_adapt_t = ADAPT_EVERY
+	var now: Array = habits.counters(float(def.range))
+	for c in now:
+		if not counters.has(c):
+			events.append({ "kind": "adapt", "counter": c, "tell": String(TELLS.get(c, "It is adapting.")) })
+	counters = now
+
+## the attack the boss reaches for next: the cycle's own, unless a counter swaps it for one that suits
+func _choose(next: String) -> String:
+	var pool: Array = def.attacks
+	if counters.has("camper") and not next in CAMP_ATTACKS:
+		for a in CAMP_ATTACKS:
+			if pool.has(a):
+				return a
+	elif counters.has("brawler") and not next in BRAWL_ATTACKS:
+		for a in BRAWL_ATTACKS:
+			if pool.has(a):
+				return a
+	if counters.has("jumper") and next in JUMPABLE:
+		for a in pool:
+			if not a in JUMPABLE and a != "SUMMON":
+				return a
+	return next
+
+func resist_mult(kind: String) -> float:
+	if not counters.has("weapon") or kind == "" or habits.dominant_weapon() != kind:
+		return 1.0
+	return 1.0 - RESIST_MAX * clampf((habits.weapon_share(kind) - 0.5) * 2.0, 0.0, 1.0)
+
+func lead_side() -> int:
+	return habits.favoured_side() if counters.has("side") else 0
+
 ## attack timings (s) and effects: telegraph before, cooldown after; damage in the operator's hull units (enemies.gd damage
 ## scale), `radius` for area hits, `bolts` for volleys
 ## Patterns (Nov 22, owner: "boss combat patterns and stagger systems"): from OVERDRIVEN on, an attack chains straight
@@ -241,7 +316,8 @@ func hit(damage: float, kind := "", dist := 0.0) -> float:
 	if gimmick == "closing" and dist > CLOSE_RANGE:
 		damage *= g      # cut out of the air: no poise from it either
 		g = 1.0
-	var mult := (STAGGER_MULT if staggered() else (WEAK_MULT if weak_point() else 1.0)) * g
+	habits.note_damage(kind, damage)
+	var mult := (STAGGER_MULT if staggered() else (WEAK_MULT if weak_point() else 1.0)) * g * resist_mult(kind)
 	var dealt := damage * mult
 	hull = maxf(0.0, hull - dealt)
 	# poise: never during a stagger, nor in the refractory after one
@@ -280,6 +356,7 @@ func tick(dt: float, dist: float) -> void:
 	if dead:
 		return
 	clock += dt
+	_adapt_step(dt)
 	if gimmick == "adaptive":
 		for k in familiar:
 			familiar[k] = float(familiar[k]) * exp(-FAMILIAR_DECAY * dt)
@@ -301,21 +378,28 @@ func tick(dt: float, dist: float) -> void:
 				timer = 0.6
 				events.append({ "kind": "recover" })
 		Step.APPROACH:
-			var next: String = chained if chained != "" else def.attacks[attack_i % (def.attacks as Array).size()]
+			var next: String = chained if chained != "" else _choose(String(def.attacks[attack_i % (def.attacks as Array).size()]))
 			var reach: float = float(def.range) if next in ["VOLLEY", "BREATH", "SUMMON"] else float(ATTACKS[next].get("reach", def.range))
 			if dist <= reach or next in ["SUMMON", "SPIKES", "CHARGE"] or chained != "":
 				attack = next
 				chained = ""
 				step = Step.TELEGRAPH
 				timer = float(ATTACKS[attack].telegraph) / float(t.speed)
-				events.append({ "kind": "telegraph", "attack": attack, "seconds": timer })
+				var feint := false
+				if counters.has("parrier") and attack in PARRYABLE:
+					_feint_toggle = not _feint_toggle
+					if _feint_toggle:
+						feint = true
+						feints += 1
+						timer += FEINT_EXTRA
+				events.append({ "kind": "telegraph", "attack": attack, "seconds": timer, "feint": feint, "lead": lead_side() })
 		Step.TELEGRAPH:
 			timer -= dt
 			if timer <= 0.0:
 				step = Step.ATTACK
 				attack_t = 0.0
 				var a: Dictionary = ATTACKS[attack]
-				events.append({ "kind": "attack", "attack": attack, "damage": float(a.damage) * float(t.damage), "radius": float(a.get("radius", 0.0)), "bolts": int(a.get("bolts", 0)), "reach": float(a.get("reach", def.range)), "cone": float(a.get("cone", 0.0)), "arc": float(a.get("arc", 0.0)), "count": int(a.get("count", 0)) })
+				events.append({ "kind": "attack", "attack": attack, "damage": float(a.damage) * float(t.damage), "radius": float(a.get("radius", 0.0)), "bolts": int(a.get("bolts", 0)), "reach": float(a.get("reach", def.range)), "cone": float(a.get("cone", 0.0)), "arc": float(a.get("arc", 0.0)), "count": int(a.get("count", 0)), "lead": lead_side() })
 				if attack == "SUMMON":
 					var n := int(def.adds[1]) + phase
 					summoned += n
@@ -332,7 +416,7 @@ func tick(dt: float, dist: float) -> void:
 				if chain and FOLLOW.has(attack) and attack != "SUMMON":
 					chained = String(FOLLOW[attack])
 					chains += 1
-					timer = 0.35
+					timer = 0.25 if hull < hull_max * ENRAGE else 0.35
 				else:
 					timer = float(ATTACKS[attack].cooldown) * float(t.cooldown)
 		Step.COOLDOWN:
@@ -360,6 +444,7 @@ func parried() -> void:
 	if dead or staggered() or clock < stagger_until + POISE_REFRACTORY:
 		return
 	parries += 1
+	habits.note_parry()
 	poise += PARRY_POISE
 	if poise >= POISE_MAX:
 		poise = 0.0

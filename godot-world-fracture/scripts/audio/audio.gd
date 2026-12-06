@@ -251,6 +251,44 @@ func loops_stop() -> void:
 	for k in _loops:
 		(_loops[k] as AudioStreamPlayer).stop()
 
+
+# ------------------------------------------------------------------------------------------------ underwater
+## Under the surface everything is muffled (owner list Dec 5, "Sound: ... underwater"): a low-pass on the Master bus whose
+## cutoff closes as `amount` goes 0 -> 1, plus a bed of rumble and bubbles. `set_underwater` is the target; it eases in and
+## out (a dive is not a switch) from `_process` (`_underwater_step`).
+const UW_OPEN_HZ := 20500.0
+const UW_SHUT_HZ := 650.0
+var _uw := 0.0
+var _uw_target := 0.0
+var _uw_fx: AudioEffectLowPassFilter
+
+## the low-pass cutoff for a muffle amount (exponential, so it sweeps evenly to the ear)
+static func underwater_cutoff(amount: float) -> float:
+	return UW_OPEN_HZ * pow(UW_SHUT_HZ / UW_OPEN_HZ, clampf(amount, 0.0, 1.0))
+
+func set_underwater(amount: float) -> void:
+	_uw_target = clampf(amount, 0.0, 1.0)
+
+func underwater_now() -> float:
+	return _uw
+
+func _underwater_step(dt: float) -> void:
+	if is_equal_approx(_uw, _uw_target):
+		return
+	_uw = move_toward(_uw, _uw_target, dt * 3.0)
+	_apply_underwater()
+
+func _apply_underwater() -> void:
+	if _uw_fx == null:
+		_uw_fx = AudioEffectLowPassFilter.new()
+		AudioServer.add_bus_effect(0, _uw_fx)
+	AudioServer.set_bus_effect_enabled(0, AudioServer.get_bus_effect_count(0) - 1, _uw > 0.001)
+	_uw_fx.cutoff_hz = underwater_cutoff(_uw)
+	if _uw > 0.001:
+		loop("underwater", "underwater", lerpf(-40.0, -14.0, _uw), 1.0)
+	else:
+		loop_stop("underwater")
+
 # ---------------------------------------------------------------------------------------------------- ambience
 static func bed_for(region_or_style: String) -> String:
 	return String(BEDS.get(region_or_style, "nexus-hum"))
@@ -282,6 +320,7 @@ func ambience(bed: String, volume_db := -10.0) -> void:
 	target.set_meta("base_db", volume_db)
 
 func _process(dt: float) -> void:
+	_underwater_step(dt)
 	# the ambience crossfade
 	var want := 1.0 if _amb_to_b else 0.0
 	_amb_fade = move_toward(_amb_fade, want, dt / 1.8)
