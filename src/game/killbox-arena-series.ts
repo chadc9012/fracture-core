@@ -135,4 +135,102 @@ export const NEON_SKYLINE: KillboxArena = {
   modes: MODES,
 };
 
-export const SERIES = [NEON_SKYLINE] as const;
+/* ---------------- Solara Canyon ---------------- */
+// A desert industrial outpost on two mesas split by a canyon, 112 x 92 m, in full sun. The canyon runs across the map at
+// z 0 (8 m wide, a 20 m drop: a fall is a death); the sides meet three ways:
+//  mid    the Canyon Bridge (zone B), a steel truss deck in the open, the longest sightlines on the map down the canyon
+//  west   the Underground: a service cut ramps 4 m down from your mesa into a culvert floor in the canyon and up the far
+//         side (and its twin in the east), out of the snipers' sight
+//  sides  your Refinery (walled, tanks, a catwalk up a stair, zone A) in the west of your mesa, the Command Deck (6 m up,
+//         walled, a stair from your spawn, an open parapet over the canyon) in the east
+// Their mesa is the same turned round the centre.
+const SC_GROUND: ArenaRoof[] = [
+  { id: "mesa-n", name: "North Mesa", x0: -56, x1: 56, z0: 16, z1: 46, top: 20 },
+  { id: "rim-nw", name: "North Rim", x0: -56, x1: -44, z0: 4, z1: 16, top: 20 },
+  { id: "rim-n", name: "North Rim", x0: -38, x1: 38, z0: 4, z1: 16, top: 20 },
+  { id: "rim-ne", name: "North Rim", x0: 44, x1: 56, z0: 4, z1: 16, top: 20 },
+  { id: "mesa-s", name: "South Mesa", x0: -56, x1: 56, z0: -46, z1: -16, top: 20 },
+  { id: "rim-sw", name: "South Rim", x0: -56, x1: -44, z0: -16, z1: -4, top: 20 },
+  { id: "rim-s", name: "South Rim", x0: -38, x1: 38, z0: -16, z1: -4, top: 20 },
+  { id: "rim-se", name: "South Rim", x0: 44, x1: 56, z0: -16, z1: -4, top: 20 },
+  { id: "bridge", name: "Canyon Bridge", x0: -4, x1: 4, z0: -4, z1: 4, top: 20 },
+];
+const SC_ROOFS_HALF: ArenaRoof[] = [
+  { id: "catwalk", name: "Refinery Catwalk", x0: -34, x1: -29, z0: 18, z1: 34, top: 23.5 },
+  { id: "command", name: "Command Deck", x0: 16, x1: 34, z0: 16, z1: 28, top: 26 },
+  { id: "culvert", name: "Underground", x0: -44, x1: -38, z0: -4, z1: 4, top: 16 },
+];
+const SC_WALKS_HALF: ArenaWalk[] = [
+  // the catwalk stair inside the refinery
+  { id: "catwalk-stair", x: -25, z: 30, along: "x", length: 8, width: 3, top: 23.5, topB: 20, rails: true },
+  // the Command Deck stair from your spawn
+  { id: "command-stair", x: 31, z: 34, along: "z", length: 12, width: 4, top: 26, topB: 20, rails: true },
+  // the Underground: down from your rim into the culvert, up the far side
+  { id: "cut-n", x: -41, z: 10, along: "z", length: 12, width: 6, top: 16, topB: 20, rails: false },
+  { id: "cut-s", x: -41, z: -10, along: "z", length: 12, width: 6, top: 20, topB: 16, rails: false },
+];
+const SC_LEDGES_HALF: ArenaWall[] = [
+  // the Refinery: 6 m walls, doors to the canyon, your spawn and the mid lane
+  ...ring(-34, -14, 18, 34, 19.5, 26, [{ side: "n", from: -28, to: -24 }, { side: "n", from: -19, to: -16 }, { side: "s", from: -26, to: -22 }, { side: "e", from: 25, to: 29 }]),
+  // the catwalk's face over the refinery floor, open where its stair arrives
+  { ax: -29, az: 18, bx: -29, bz: 28.5, base: 19.5, top: 23.5 }, { ax: -29, az: 31.5, bx: -29, bz: 34, base: 19.5, top: 23.5 },
+  // the Command Deck: walled from below on three sides (its stair through the south face), a waist-high parapet over the canyon
+  { ax: 16, az: 16, bx: 16, bz: 28, base: 19.5, top: 26 }, { ax: 34, az: 16, bx: 34, bz: 28, base: 19.5, top: 26 },
+  { ax: 16, az: 28, bx: 29, bz: 28, base: 19.5, top: 26 }, { ax: 33, az: 28, bx: 34, bz: 28, base: 19.5, top: 26 },
+  { ax: 16, az: 16, bx: 22, bz: 16, base: 19.5, top: 27.1 }, { ax: 27, az: 16, bx: 34, bz: 16, base: 19.5, top: 27.1 },
+  // the Underground's retaining walls, a rail's height over the rim
+  { ax: -44, az: 4, bx: -44, bz: 16, base: 15.5, top: 21.1 }, { ax: -38, az: 4, bx: -38, bz: 16, base: 15.5, top: 21.1 },
+  { ax: -44, az: -16, bx: -44, bz: -4, base: 15.5, top: 21.1 }, { ax: -38, az: -16, bx: -38, bz: -4, base: 15.5, top: 21.1 },
+];
+const SC_COVER_HALF: ArenaCover[] = [
+  // the spawn screens
+  { id: "spawn-wall-w", kind: "wall", x: -20, z: 37.5, w: 8, d: 0.8, h: 3 },
+  { id: "spawn-wall-e", kind: "wall", x: 18, z: 37.5, w: 7, d: 0.8, h: 3 },
+  // the Refinery: two process tanks, crates by the canyon door, a control console, crates up on the catwalk
+  { id: "ref-tank-n", kind: "tank", x: -17, z: 31, w: 3, d: 3, h: 3.6 },
+  { id: "ref-tank-s", kind: "tank", x: -17, z: 21.5, w: 3, d: 3, h: 3.6 },
+  { id: "ref-crates", kind: "crate", x: -26, z: 21.5, w: 1.6, d: 1.6, h: 1.2 },
+  { id: "ref-console", kind: "console", x: -21, z: 26, w: 2.2, d: 1.2, h: 1.2 },
+  { id: "cat-crate", kind: "crate", x: -31.5, z: 23, w: 1.4, d: 1.4, h: 1.1 },
+  // the Command Deck: plant on the roof
+  { id: "cmd-hvac", kind: "hvac", x: 25, z: 23, w: 3, d: 2, h: 1.4 },
+  { id: "cmd-console", kind: "console", x: 19.5, z: 24.5, w: 2, d: 1.1, h: 1.2 },
+  // the rim: barriers, a container and crates short of the canyon
+  { id: "rim-barrier", kind: "barrier", x: -10, z: 8, w: 3, d: 1.2, h: 1.2 },
+  { id: "rim-container", kind: "container", x: 14, z: 10, w: 6, d: 2.4, h: 2.6 },
+  { id: "rim-crates", kind: "crate", x: -27, z: 10, w: 2, d: 2, h: 1.3 },
+  { id: "rim-tank", kind: "tank", x: 28, z: 8, w: 3, d: 3, h: 3.2 },
+  // the mid lane between the refinery and the deck
+  { id: "mid-barrier", kind: "barrier", x: 0, z: 22, w: 4, d: 1.2, h: 1.2 },
+  { id: "mid-crates", kind: "crate", x: 6, z: 30, w: 2, d: 2, h: 1.3 },
+  { id: "mid-vent", kind: "vent", x: -7, z: 13, w: 2.2, d: 2.2, h: 1.4 },
+  // the outer lanes: rock stacks in the west, a container and crates in the east
+  { id: "west-rock", kind: "pillar", x: -48, z: 26, w: 3, d: 3, h: 4 },
+  { id: "west-crate", kind: "crate", x: -51, z: 12, w: 2, d: 2, h: 1.3 },
+  { id: "east-container", kind: "container", x: 48, z: 24, w: 2.4, d: 6, h: 2.6 },
+  { id: "east-crates", kind: "crate", x: 44, z: 34, w: 2, d: 2, h: 1.3 },
+  // a barrier on the bridge
+  { id: "bridge-barrier", kind: "barrier", x: -2.2, z: 2.5, w: 2, d: 0.8, h: 1.2 },
+];
+const SC_SHIFTERS_HALF: ArenaShifter[] = [
+  // the bridge's blast shields rise in the sandstorm, leaving a zig-zag through
+  { id: "bridge-shield", x: 2.2, z: 1, w: 2, d: 0.8, h: 2.4, phase: "down" },
+];
+
+export const SOLARA_CANYON: KillboxArena = {
+  id: "solara-canyon", name: "Solara Canyon", region: "Solara · Desert Industrial Outpost", size: "large",
+  blurb: "A desert refinery outpost on two mesas split by a deep canyon. Cross on the open Canyon Bridge in the middle, or drop into the Underground culverts on the flanks; hold the Refinery and its catwalk, or the Command Deck over the canyon. In a sandstorm sight drops and the bridge's blast shields rise.",
+  site: { x: 3500, z: 1180 }, base: BASE, look: "solara-canyon",
+  roofs: [...SC_GROUND, ...roofs(SC_ROOFS_HALF)],
+  walks: walks(SC_WALKS_HALF), cover: cover(SC_COVER_HALF), ledges: walls(SC_LEDGES_HALF), shifters: shifters(SC_SHIFTERS_HALF),
+  spawns: {
+    us: [[-36, 42], [-18, 42], [0, 41], [14, 42], [38, 42], [-50, 40]],
+    them: [[36, -42], [18, -42], [0, -41], [-14, -42], [-38, -42], [50, -40]],
+  },
+  zones: [{ id: "A", dx: -23, dz: 24 }, { id: "B", dx: 0, dz: 0 }, { id: "C", dx: 23, dz: -24 }], objective: [0, 0],
+  killPlane: 10,
+  fracture: { name: "Sandstorm", brief: "A wall of sand rolls down the canyon: sight drops to a few metres and the bridge's blast shields rise.", first: 90, every: 150, length: 25, warn: 10, visibility: 0.5 },
+  modes: MODES,
+};
+
+export const SERIES = [NEON_SKYLINE, SOLARA_CANYON] as const;

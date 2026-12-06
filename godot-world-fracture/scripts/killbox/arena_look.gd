@@ -1,4 +1,5 @@
 extends RefCounted
+const CanyonDress := preload("res://scripts/killbox/canyon_dress.gd")
 ## The Killbox arenas' look (owner, Nov 22: "Work on killbox"): a sky per arena, the city (or the dunes, the ice, the
 ## sea floor, the void) around it, surfaced facades and decks, and detail on the cover. Look only — the arena's shapes,
 ## its boxes and the rules stay in arena.gd / killbox_match.gd. Everything here is procedural (shaders on the mobile
@@ -13,6 +14,7 @@ const SCENES := {
 	"neon-yard": { "kind": "city", "ground": Color(0.04, 0.04, 0.06), "sun": Color(0.5, 0.55, 0.9), "sun_e": 0.7, "amb": Color(0.25, 0.2, 0.4), "amb_e": 1.3, "stars": 0.5 },
 	"glass-spire": { "kind": "city", "ground": Color(0.03, 0.04, 0.07), "sun": Color(0.55, 0.65, 0.95), "sun_e": 0.8, "amb": Color(0.2, 0.24, 0.42), "amb_e": 1.3, "stars": 0.9, "far": true },
 	"riverfront": { "kind": "city", "ground": Color(0.02, 0.05, 0.09), "sun": Color(0.5, 0.55, 0.9), "sun_e": 0.7, "amb": Color(0.25, 0.2, 0.4), "amb_e": 1.3, "stars": 0.5, "water": true },
+	"solara-canyon": { "kind": "desert", "canyon": true, "day": true, "ledge": "ribbed", "ground": Color(0.62, 0.42, 0.27), "sun": Color(1.0, 0.92, 0.78), "sun_e": 1.35, "amb": Color(0.62, 0.62, 0.7), "amb_e": 0.55, "stars": 0.0 },
 	"solara-outpost": { "kind": "desert", "ground": Color(0.78, 0.63, 0.42), "sun": Color(1.0, 0.93, 0.8), "sun_e": 1.25, "amb": Color(0.6, 0.66, 0.78), "amb_e": 0.6, "stars": 0.0 },
 	"frostveil-ring": { "kind": "ice", "ground": Color(0.62, 0.7, 0.8), "sun": Color(0.6, 0.75, 1.0), "sun_e": 0.9, "amb": Color(0.3, 0.4, 0.6), "amb_e": 1.2, "stars": 1.0 },
 	"thalassia-dome": { "kind": "sea", "ground": Color(0.03, 0.14, 0.18), "sun": Color(0.35, 0.85, 0.9), "sun_e": 0.8, "amb": Color(0.1, 0.35, 0.42), "amb_e": 1.3, "stars": 0.0 },
@@ -38,6 +40,7 @@ const ORBS := {
 	"glass-spire": [Vector3(-0.6, 0.55, -0.55), Color(0.8, 0.88, 1.0), 0.06, 0.0],
 	"riverfront": [Vector3(0.1, 0.32, -0.95), Color(1.0, 0.9, 0.75), 0.08, 0.0],
 	"solara-outpost": [Vector3(0.45, 0.6, -0.65), Color(3.0, 2.7, 2.0), 0.045, 0.0],
+	"solara-canyon": [Vector3(0.5, 0.55, -0.65), Color(3.0, 2.7, 2.0), 0.045, 0.0],
 	"frostveil-ring": [Vector3(-0.35, 0.42, -0.85), Color(0.75, 0.82, 1.0), 0.13, 1.0],
 	"void-rift": [Vector3(0.0, 0.45, -0.9), Color(0.1, 0.02, 0.16), 0.16, 0.0],
 	"foundry": [Vector3(0.5, 0.62, -0.6), Color(3.0, 2.8, 2.3), 0.04, 0.0],
@@ -334,6 +337,8 @@ static func deck(look: Dictionary, look_id: String) -> ShaderMaterial:
 		m.set_shader_parameter("skin_tile", 2.0 if city else 3.0)
 	if city:
 		m.set_shader_parameter("seam_k", 0.18)
+	elif sc.get("canyon", false):
+		m.set_shader_parameter("seam_k", 0.12)   # weathered concrete slabs, the joints barely lighter
 	return m
 
 ## a shipping container's ribbed steel, a little rust low down, in the given paint
@@ -1071,8 +1076,10 @@ static func _mesas(world: Node3D, c: Vector2, r0: float, rng: RandomNumberGenera
 	cm.height = 1.0
 	cm.radial_segments = 9
 	cm.rings = 1
-	_mm(world, cm, flat(Color(0.74, 0.5, 0.32), 0.95), xfs)
-	_mm(world, cm, flat(Color(0.8, 0.58, 0.38), 0.95), caps)
+	# layered sandstone (canyon_dress.gd), the strata at the scale of each butte
+	cm.radial_segments = 16
+	_mm(world, cm, CanyonDress.sandstone(0.0, 1.6), xfs)
+	_mm(world, cm, CanyonDress.sandstone(0.0, 1.6), caps)
 
 ## ice peaks round the ring, snow below
 static func _peaks(world: Node3D, c: Vector2, r0: float, rng: RandomNumberGenerator) -> void:
