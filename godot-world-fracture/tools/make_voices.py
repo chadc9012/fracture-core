@@ -64,6 +64,14 @@ CAST = {
     "MEDICAL OFFICER": (LT, 366, "plain"),
     "TECHNICIAN": (LT, 374, "plain"),
     "EMERGENCY BROADCAST": (LT, 412, "radio"),
+    # Chapter 8, Missions 89–91 (Dec 6, conv-5)
+    "UNKNOWN VOICE ONE": (LT, 72, "tv"),
+    "FOURTH VOICE": (LT, 131, "tv"),
+    # Chapter 7, Missions 83–88 (Dec 6, conv-5)
+    "THIRD FIGURE": (LT, 67, "plain"),
+    "PRESERVATION WARDEN": ("en-gb-alan-low", None, "fracture"),
+    "MAINTAINER": (LT, 119, "plain"),
+    "FIRST VOICE": (LT, 172, "tv"),
     # Chapters 6–7, Missions 65–82 (Dec 6, conv-5): the First Respondent, the Last Keeper, the machines
     "FIRST RESPONDENT": ("en-us-libritts-high", 120, "fracture"),
     "COMMANDER": (LT, 51, "plain"),

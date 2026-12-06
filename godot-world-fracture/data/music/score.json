@@ -3641,6 +3641,405 @@
      "prompt": "Mysterious cinematic exploration music, the question in the signal in Substrate Foundation — The First Witness Observatory, glassy synth textures, low strings, slow, curious, loopable"
     }
    }
+  },
+  "83": {
+   "title": "The World Beyond the Boundary",
+   "cues": {
+    "crossing_the_line": {
+     "scene": "Crossing the Line",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Boundary crossing | Expansive orchestral choir, distant piano and atmospheric strings | | Outer Expanse reveal | Grand cinematic orchestration with a mysterious Genesis melody | | Signal marker exploration | Sparse electronic pulses and delicate strings | | Empty settlement | Emotional piano, restrained cello and distant ambient voices | | Receiver activation | Gr",
+     "prompt": "Mysterious cinematic exploration music, crossing the line in First Boundary Vault — The Outer Expanse, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "survey_the_outer_expanse": {
+     "scene": "Survey the Outer Expanse",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Boundary crossing | Expansive orchestral choir, distant piano and atmospheric strings | | Outer Expanse reveal | Grand cinematic orchestration with a mysterious Genesis melody | | Signal marker exploration | Sparse electronic pulses and delicate strings | | Empty settlement | Emotional piano, restrained cello and distant ambient voices | | Receiver activation | Gr",
+     "prompt": "Mysterious cinematic exploration music, survey the outer expanse in First Boundary Vault — The Outer Expanse, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "find_the_source_of_the_trans": {
+     "scene": "Find the Source of the Transmission",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Boundary crossing | Expansive orchestral choir, distant piano and atmospheric strings | | Outer Expanse reveal | Grand cinematic orchestration with a mysterious Genesis melody | | Signal marker exploration | Sparse electronic pulses and delicate strings | | Empty settlement | Emotional piano, restrained cello and distant ambient voices | | Receiver activation | Gr",
+     "prompt": "Mysterious cinematic exploration music, find the source of the transmission in First Boundary Vault — The Outer Expanse, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "investigate_the_empty_settle": {
+     "scene": "Investigate the Empty Settlement",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Boundary crossing | Expansive orchestral choir, distant piano and atmospheric strings | | Outer Expanse reveal | Grand cinematic orchestration with a mysterious Genesis melody | | Signal marker exploration | Sparse electronic pulses and delicate strings | | Empty settlement | Emotional piano, restrained cello and distant ambient voices | | Receiver activation | Gr",
+     "prompt": "Mysterious cinematic exploration music, investigate the empty settlement in First Boundary Vault — The Outer Expanse, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "activate_the_outer_receiver": {
+     "scene": "Activate the Outer Receiver",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Boundary crossing | Expansive orchestral choir, distant piano and atmospheric strings | | Outer Expanse reveal | Grand cinematic orchestration with a mysterious Genesis melody | | Signal marker exploration | Sparse electronic pulses and delicate strings | | Empty settlement | Emotional piano, restrained cello and distant ambient voices | | Receiver activation | Gr",
+     "prompt": "Mysterious cinematic exploration music, activate the outer receiver in First Boundary Vault — The Outer Expanse, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_expanse_guardian": {
+     "scene": "The Expanse Guardian",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Boundary crossing | Expansive orchestral choir, distant piano and atmospheric strings | | Outer Expanse reveal | Grand cinematic orchestration with a mysterious Genesis melody | | Signal marker exploration | Sparse electronic pulses and delicate strings | | Empty settlement | Emotional piano, restrained cello and distant ambient voices | | Receiver activation | Gr",
+     "prompt": "Epic cinematic boss battle music, the expanse guardian in First Boundary Vault — The Outer Expanse, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "someone_answered": {
+     "scene": "Someone Answered",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Boundary crossing | Expansive orchestral choir, distant piano and atmospheric strings | | Outer Expanse reveal | Grand cinematic orchestration with a mysterious Genesis melody | | Signal marker exploration | Sparse electronic pulses and delicate strings | | Empty settlement | Emotional piano, restrained cello and distant ambient voices | | Receiver activation | Gr",
+     "prompt": "Mysterious cinematic exploration music, someone answered in First Boundary Vault — The Outer Expanse, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "84": {
+   "title": "What Remains Connected",
+   "cues": {
+    "the_warning": {
+     "scene": "The Warning",
+     "type": "dark",
+     "direction": "| Scene | Music direction | ||| | Seven connections reveal | Expansive orchestral strings and layered ancient motifs | | Ruin exploration | Atmospheric piano, distant choir and restrained electronic textures | | Seven connection records | Seven short variations of the same unresolved melodic idea | | Central connection activation | Rising orchestral build with layered percussion | | Connection col",
+     "prompt": "Dark minimal cinematic cue, the warning in Outer Expanse — The Connected Ruins, low drone, distant brass, near silence, slow, ominous, loopable"
+    },
+    "follow_the_active_connection": {
+     "scene": "Follow the Active Connections",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Seven connections reveal | Expansive orchestral strings and layered ancient motifs | | Ruin exploration | Atmospheric piano, distant choir and restrained electronic textures | | Seven connection records | Seven short variations of the same unresolved melodic idea | | Central connection activation | Rising orchestral build with layered percussion | | Connection col",
+     "prompt": "Cinematic tension, follow the active connections in Outer Expanse — The Connected Ruins, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "discover_the_seven_connectio": {
+     "scene": "Discover the Seven Connections",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Seven connections reveal | Expansive orchestral strings and layered ancient motifs | | Ruin exploration | Atmospheric piano, distant choir and restrained electronic textures | | Seven connection records | Seven short variations of the same unresolved melodic idea | | Central connection activation | Rising orchestral build with layered percussion | | Connection col",
+     "prompt": "Mysterious cinematic exploration music, discover the seven connections in Outer Expanse — The Connected Ruins, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restore_the_central_connecti": {
+     "scene": "Restore the Central Connection",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Seven connections reveal | Expansive orchestral strings and layered ancient motifs | | Ruin exploration | Atmospheric piano, distant choir and restrained electronic textures | | Seven connection records | Seven short variations of the same unresolved melodic idea | | Central connection activation | Rising orchestral build with layered percussion | | Connection col",
+     "prompt": "Mysterious cinematic exploration music, restore the central connection in Outer Expanse — The Connected Ruins, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "survive_the_connection_colla": {
+     "scene": "Survive the Connection Collapse",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Seven connections reveal | Expansive orchestral strings and layered ancient motifs | | Ruin exploration | Atmospheric piano, distant choir and restrained electronic textures | | Seven connection records | Seven short variations of the same unresolved melodic idea | | Central connection activation | Rising orchestral build with layered percussion | | Connection col",
+     "prompt": "Driving hybrid orchestral combat music, survive the connection collapse in Outer Expanse — The Connected Ruins, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_connected_warden": {
+     "scene": "The Connected Warden",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Seven connections reveal | Expansive orchestral strings and layered ancient motifs | | Ruin exploration | Atmospheric piano, distant choir and restrained electronic textures | | Seven connection records | Seven short variations of the same unresolved melodic idea | | Central connection activation | Rising orchestral build with layered percussion | | Connection col",
+     "prompt": "Epic cinematic boss battle music, the connected warden in Outer Expanse — The Connected Ruins, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_route_that_knows_nova": {
+     "scene": "The Route That Knows NOVA",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Seven connections reveal | Expansive orchestral strings and layered ancient motifs | | Ruin exploration | Atmospheric piano, distant choir and restrained electronic textures | | Seven connection records | Seven short variations of the same unresolved melodic idea | | Central connection activation | Rising orchestral build with layered percussion | | Connection col",
+     "prompt": "Mysterious cinematic exploration music, the route that knows nova in Outer Expanse — The Connected Ruins, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "85": {
+   "title": "The Memory That Was Separated",
+   "cues": {
+    "the_fragment": {
+     "scene": "The Fragment",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Memory fragment reveal | Quiet piano, restrained strings and a delicate sixthchannel motif | | Memory Vault entrance | Ethereal choir, low orchestral drones and ancient textures | | First memory fragment | Warm strings with a distant fivenote pattern | | Separation memory | Emotional cello and suspended orchestral harmony | | NOVA diagnostic | Distorted NOVA theme",
+     "prompt": "Mysterious cinematic exploration music, the fragment in Outer Expanse — The Memory Vault, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_memory_vault": {
+     "scene": "Enter the Memory Vault",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Memory fragment reveal | Quiet piano, restrained strings and a delicate sixthchannel motif | | Memory Vault entrance | Ethereal choir, low orchestral drones and ancient textures | | First memory fragment | Warm strings with a distant fivenote pattern | | Separation memory | Emotional cello and suspended orchestral harmony | | NOVA diagnostic | Distorted NOVA theme",
+     "prompt": "Cinematic tension, enter the memory vault in Outer Expanse — The Memory Vault, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "reconstruct_the_separated_me": {
+     "scene": "Reconstruct the Separated Memory",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Memory fragment reveal | Quiet piano, restrained strings and a delicate sixthchannel motif | | Memory Vault entrance | Ethereal choir, low orchestral drones and ancient textures | | First memory fragment | Warm strings with a distant fivenote pattern | | Separation memory | Emotional cello and suspended orchestral harmony | | NOVA diagnostic | Distorted NOVA theme",
+     "prompt": "Mysterious cinematic exploration music, reconstruct the separated memory in Outer Expanse — The Memory Vault, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "examine_nova_s_pattern": {
+     "scene": "Examine NOVA's Pattern",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Memory fragment reveal | Quiet piano, restrained strings and a delicate sixthchannel motif | | Memory Vault entrance | Ethereal choir, low orchestral drones and ancient textures | | First memory fragment | Warm strings with a distant fivenote pattern | | Separation memory | Emotional cello and suspended orchestral harmony | | NOVA diagnostic | Distorted NOVA theme",
+     "prompt": "Mysterious cinematic exploration music, examine nova's pattern in Outer Expanse — The Memory Vault, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "protect_the_memory_vault": {
+     "scene": "Protect the Memory Vault",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Memory fragment reveal | Quiet piano, restrained strings and a delicate sixthchannel motif | | Memory Vault entrance | Ethereal choir, low orchestral drones and ancient textures | | First memory fragment | Warm strings with a distant fivenote pattern | | Separation memory | Emotional cello and suspended orchestral harmony | | NOVA diagnostic | Distorted NOVA theme",
+     "prompt": "Driving hybrid orchestral combat music, protect the memory vault in Outer Expanse — The Memory Vault, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_memory_guardian": {
+     "scene": "The Memory Guardian",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Memory fragment reveal | Quiet piano, restrained strings and a delicate sixthchannel motif | | Memory Vault entrance | Ethereal choir, low orchestral drones and ancient textures | | First memory fragment | Warm strings with a distant fivenote pattern | | Separation memory | Emotional cello and suspended orchestral harmony | | NOVA diagnostic | Distorted NOVA theme",
+     "prompt": "Epic cinematic boss battle music, the memory guardian in Outer Expanse — The Memory Vault, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_unfinished_instruction": {
+     "scene": "The Unfinished Instruction",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Memory fragment reveal | Quiet piano, restrained strings and a delicate sixthchannel motif | | Memory Vault entrance | Ethereal choir, low orchestral drones and ancient textures | | First memory fragment | Warm strings with a distant fivenote pattern | | Separation memory | Emotional cello and suspended orchestral harmony | | NOVA diagnostic | Distorted NOVA theme",
+     "prompt": "Mysterious cinematic exploration music, the unfinished instruction in Outer Expanse — The Memory Vault, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "86": {
+   "title": "The Structure That Kept It",
+   "cues": {
+    "a_structure_without_a_founda": {
+     "scene": "A Structure Without a Foundation",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Arrival | Vast atmospheric strings, low brass and a restrained ancient motif | | Outer Ring traversal | Rhythmic electronic pulses with orchestral percussion | | Anchor restoration | Three variations of the First Keeper motif | | Memory projection | Emotional strings, distant choir and sparse piano | | Warden introduction | Heavy brass, percussion and distorted fi",
+     "prompt": "Mysterious cinematic exploration music, a structure without a foundation in Outer Expanse — The Preservation Structure, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "objective_a_cross_the_outer": {
+     "scene": "Objective A: Cross the Outer Ring",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Arrival | Vast atmospheric strings, low brass and a restrained ancient motif | | Outer Ring traversal | Rhythmic electronic pulses with orchestral percussion | | Anchor restoration | Three variations of the First Keeper motif | | Memory projection | Emotional strings, distant choir and sparse piano | | Warden introduction | Heavy brass, percussion and distorted fi",
+     "prompt": "Cinematic tension, objective a: cross the outer ring in Outer Expanse — The Preservation Structure, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "objective_b_restore_the_thre": {
+     "scene": "Objective B: Restore the Three Anchors",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Arrival | Vast atmospheric strings, low brass and a restrained ancient motif | | Outer Ring traversal | Rhythmic electronic pulses with orchestral percussion | | Anchor restoration | Three variations of the First Keeper motif | | Memory projection | Emotional strings, distant choir and sparse piano | | Warden introduction | Heavy brass, percussion and distorted fi",
+     "prompt": "Mysterious cinematic exploration music, objective b: restore the three anchors in Outer Expanse — The Preservation Structure, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "objective_c_enter_the_centra": {
+     "scene": "Objective C: Enter the Central Chamber",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Arrival | Vast atmospheric strings, low brass and a restrained ancient motif | | Outer Ring traversal | Rhythmic electronic pulses with orchestral percussion | | Anchor restoration | Three variations of the First Keeper motif | | Memory projection | Emotional strings, distant choir and sparse piano | | Warden introduction | Heavy brass, percussion and distorted fi",
+     "prompt": "Cinematic tension, objective c: enter the central chamber in Outer Expanse — The Preservation Structure, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "the_maintained_promise": {
+     "scene": "The Maintained Promise",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Arrival | Vast atmospheric strings, low brass and a restrained ancient motif | | Outer Ring traversal | Rhythmic electronic pulses with orchestral percussion | | Anchor restoration | Three variations of the First Keeper motif | | Memory projection | Emotional strings, distant choir and sparse piano | | Warden introduction | Heavy brass, percussion and distorted fi",
+     "prompt": "Mysterious cinematic exploration music, the maintained promise in Outer Expanse — The Preservation Structure, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_preservation_warden": {
+     "scene": "The Preservation Warden",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Arrival | Vast atmospheric strings, low brass and a restrained ancient motif | | Outer Ring traversal | Rhythmic electronic pulses with orchestral percussion | | Anchor restoration | Three variations of the First Keeper motif | | Memory projection | Emotional strings, distant choir and sparse piano | | Warden introduction | Heavy brass, percussion and distorted fi",
+     "prompt": "Epic cinematic boss battle music, the preservation warden in Outer Expanse — The Preservation Structure, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_central_revelation": {
+     "scene": "The Central Revelation",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Arrival | Vast atmospheric strings, low brass and a restrained ancient motif | | Outer Ring traversal | Rhythmic electronic pulses with orchestral percussion | | Anchor restoration | Three variations of the First Keeper motif | | Memory projection | Emotional strings, distant choir and sparse piano | | Warden introduction | Heavy brass, percussion and distorted fi",
+     "prompt": "Mysterious cinematic exploration music, the central revelation in Outer Expanse — The Preservation Structure, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "87": {
+   "title": "The People Who Maintained the Silence",
+   "cues": {
+    "the_settlement_that_never_sl": {
+     "scene": "The Settlement That Never Slept",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Settlement reveal | Warm atmospheric strings with distant choir | | Residential investigation | Sparse piano, subtle electronic textures and gentle ambient tones | | Maintenance Quarter | Rhythmic mechanical percussion and low strings | | Assembly Hall debate | Three contrasting variations of the ancient motif | | Underground descent | Low drones, restrained pulse",
+     "prompt": "Mysterious cinematic exploration music, the settlement that never slept in Outer Expanse — The Silent Settlement, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "objective_a_enter_the_reside": {
+     "scene": "Objective A: Enter the Residential Quarter",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Settlement reveal | Warm atmospheric strings with distant choir | | Residential investigation | Sparse piano, subtle electronic textures and gentle ambient tones | | Maintenance Quarter | Rhythmic mechanical percussion and low strings | | Assembly Hall debate | Three contrasting variations of the ancient motif | | Underground descent | Low drones, restrained pulse",
+     "prompt": "Cinematic tension, objective a: enter the residential quarter in Outer Expanse — The Silent Settlement, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "objective_b_restore_the_asse": {
+     "scene": "Objective B: Restore the Assembly Hall",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Settlement reveal | Warm atmospheric strings with distant choir | | Residential investigation | Sparse piano, subtle electronic textures and gentle ambient tones | | Maintenance Quarter | Rhythmic mechanical percussion and low strings | | Assembly Hall debate | Three contrasting variations of the ancient motif | | Underground descent | Low drones, restrained pulse",
+     "prompt": "Mysterious cinematic exploration music, objective b: restore the assembly hall in Outer Expanse — The Silent Settlement, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "objective_c_locate_the_livin": {
+     "scene": "Objective C: Locate the Living Record",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Settlement reveal | Warm atmospheric strings with distant choir | | Residential investigation | Sparse piano, subtle electronic textures and gentle ambient tones | | Maintenance Quarter | Rhythmic mechanical percussion and low strings | | Assembly Hall debate | Three contrasting variations of the ancient motif | | Underground descent | Low drones, restrained pulse",
+     "prompt": "Mysterious cinematic exploration music, objective c: locate the living record in Outer Expanse — The Silent Settlement, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_maintainer": {
+     "scene": "The Maintainer",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Settlement reveal | Warm atmospheric strings with distant choir | | Residential investigation | Sparse piano, subtle electronic textures and gentle ambient tones | | Maintenance Quarter | Rhythmic mechanical percussion and low strings | | Assembly Hall debate | Three contrasting variations of the ancient motif | | Underground descent | Low drones, restrained pulse",
+     "prompt": "Mysterious cinematic exploration music, the maintainer in Outer Expanse — The Silent Settlement, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_silent_executor": {
+     "scene": "The Silent Executor",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Settlement reveal | Warm atmospheric strings with distant choir | | Residential investigation | Sparse piano, subtle electronic textures and gentle ambient tones | | Maintenance Quarter | Rhythmic mechanical percussion and low strings | | Assembly Hall debate | Three contrasting variations of the ancient motif | | Underground descent | Low drones, restrained pulse",
+     "prompt": "Epic cinematic boss battle music, the silent executor in Outer Expanse — The Silent Settlement, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_recovered_record": {
+     "scene": "The Recovered Record",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Settlement reveal | Warm atmospheric strings with distant choir | | Residential investigation | Sparse piano, subtle electronic textures and gentle ambient tones | | Maintenance Quarter | Rhythmic mechanical percussion and low strings | | Assembly Hall debate | Three contrasting variations of the ancient motif | | Underground descent | Low drones, restrained pulse",
+     "prompt": "Mysterious cinematic exploration music, the recovered record in Outer Expanse — The Silent Settlement, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "88": {
+   "title": "The Door That Was Never Meant to Open",
+   "cues": {
+    "the_final_approach": {
+     "scene": "The Final Approach",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Door reveal | Monumental low brass, sustained strings and distant choir | | Sixpylon traversal | Six musical variations that gradually combine | | Gatebound combat | Driving hybrid orchestral percussion and aggressive strings | | First door response | Music drops to sparse ambient tones and isolated notes | | Threshold Guardian introduction | Full cinematic orches",
+     "prompt": "Mysterious cinematic exploration music, the final approach in Outer Expanse — The Original Access Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_threshold_guardian": {
+     "scene": "The Threshold Guardian",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Door reveal | Monumental low brass, sustained strings and distant choir | | Sixpylon traversal | Six musical variations that gradually combine | | Gatebound combat | Driving hybrid orchestral percussion and aggressive strings | | First door response | Music drops to sparse ambient tones and isolated notes | | Threshold Guardian introduction | Full cinematic orches",
+     "prompt": "Epic cinematic boss battle music, the threshold guardian in Outer Expanse — The Original Access Chamber, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "but_not_completely": {
+     "scene": "But Not Completely",
+     "type": "grand",
+     "direction": "| Scene | Music direction | ||| | Door reveal | Monumental low brass, sustained strings and distant choir | | Sixpylon traversal | Six musical variations that gradually combine | | Gatebound combat | Driving hybrid orchestral percussion and aggressive strings | | First door response | Music drops to sparse ambient tones and isolated notes | | Threshold Guardian introduction | Full cinematic orches",
+     "prompt": "Grand cinematic orchestral finale, but not completely in Outer Expanse — The Original Access Chamber, swelling brass and choir, wide and vast, 70 bpm, loopable"
+    }
+   }
+  },
+  "89": {
+   "title": "The Signal That Answered Back",
+   "cues": {
+    "the_signal_travels": {
+     "scene": "The Signal Travels",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Resonance Fields reveal | Expansive orchestral strings with distant sixnote motif | | Signal tower activation | Pulsing electronic textures and rising brass | | Relay restoration | Fivenote ancient motif gradually joined by the sixth | | First voice | Restrained choir, low piano and atmospheric strings | | Second voice interruption | Sudden drop to silence followe",
+     "prompt": "Mysterious cinematic exploration music, the signal travels in Outer Expanse — The Resonance Fields, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "locate_the_first_resonance_t": {
+     "scene": "Locate the First Resonance Tower",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Resonance Fields reveal | Expansive orchestral strings with distant sixnote motif | | Signal tower activation | Pulsing electronic textures and rising brass | | Relay restoration | Fivenote ancient motif gradually joined by the sixth | | First voice | Restrained choir, low piano and atmospheric strings | | Second voice interruption | Sudden drop to silence followe",
+     "prompt": "Mysterious cinematic exploration music, locate the first resonance tower in Outer Expanse — The Resonance Fields, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restore_the_signal_array": {
+     "scene": "Restore the Signal Array",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Resonance Fields reveal | Expansive orchestral strings with distant sixnote motif | | Signal tower activation | Pulsing electronic textures and rising brass | | Relay restoration | Fivenote ancient motif gradually joined by the sixth | | First voice | Restrained choir, low piano and atmospheric strings | | Second voice interruption | Sudden drop to silence followe",
+     "prompt": "Mysterious cinematic exploration music, restore the signal array in Outer Expanse — The Resonance Fields, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "trace_the_second_transmissio": {
+     "scene": "Trace the Second Transmission",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Resonance Fields reveal | Expansive orchestral strings with distant sixnote motif | | Signal tower activation | Pulsing electronic textures and rising brass | | Relay restoration | Fivenote ancient motif gradually joined by the sixth | | First voice | Restrained choir, low piano and atmospheric strings | | Second voice interruption | Sudden drop to silence followe",
+     "prompt": "Mysterious cinematic exploration music, trace the second transmission in Outer Expanse — The Resonance Fields, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "two_different_warnings": {
+     "scene": "Two Different Warnings",
+     "type": "dark",
+     "direction": "| Scene | Music direction | ||| | Resonance Fields reveal | Expansive orchestral strings with distant sixnote motif | | Signal tower activation | Pulsing electronic textures and rising brass | | Relay restoration | Fivenote ancient motif gradually joined by the sixth | | First voice | Restrained choir, low piano and atmospheric strings | | Second voice interruption | Sudden drop to silence followe",
+     "prompt": "Dark minimal cinematic cue, two different warnings in Outer Expanse — The Resonance Fields, low drone, distant brass, near silence, slow, ominous, loopable"
+    },
+    "the_resonance_devourer": {
+     "scene": "The Resonance Devourer",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Resonance Fields reveal | Expansive orchestral strings with distant sixnote motif | | Signal tower activation | Pulsing electronic textures and rising brass | | Relay restoration | Fivenote ancient motif gradually joined by the sixth | | First voice | Restrained choir, low piano and atmospheric strings | | Second voice interruption | Sudden drop to silence followe",
+     "prompt": "Epic cinematic boss battle music, the resonance devourer in Outer Expanse — The Resonance Fields, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_signal_s_true_message": {
+     "scene": "The Signal's True Message",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Resonance Fields reveal | Expansive orchestral strings with distant sixnote motif | | Signal tower activation | Pulsing electronic textures and rising brass | | Relay restoration | Fivenote ancient motif gradually joined by the sixth | | First voice | Restrained choir, low piano and atmospheric strings | | Second voice interruption | Sudden drop to silence followe",
+     "prompt": "Mysterious cinematic exploration music, the signal's true message in Outer Expanse — The Resonance Fields, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "90": {
+   "title": "The Voice That Remembered",
+   "cues": {
+    "a_memory_that_continues": {
+     "scene": "A Memory That Continues",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Archive reveal | Emotional strings, restrained choir and delicate piano | | Memory reconstruction | Layered fivenote variations with atmospheric electronic textures | | Security activation | Rhythmic percussion and sharp orchestral accents | | Witness appearance | Sparse piano and distant vocal textures | | Broken Agreement encounter | Driving hybrid orchestral ac",
+     "prompt": "Mysterious cinematic exploration music, a memory that continues in Outer Expanse — The Archive of Echoes, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_first_memory_hall": {
+     "scene": "Enter the First Memory Hall",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Archive reveal | Emotional strings, restrained choir and delicate piano | | Memory reconstruction | Layered fivenote variations with atmospheric electronic textures | | Security activation | Rhythmic percussion and sharp orchestral accents | | Witness appearance | Sparse piano and distant vocal textures | | Broken Agreement encounter | Driving hybrid orchestral ac",
+     "prompt": "Cinematic tension, enter the first memory hall in Outer Expanse — The Archive of Echoes, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "reconstruct_the_sequence": {
+     "scene": "Reconstruct the Sequence",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Archive reveal | Emotional strings, restrained choir and delicate piano | | Memory reconstruction | Layered fivenote variations with atmospheric electronic textures | | Security activation | Rhythmic percussion and sharp orchestral accents | | Witness appearance | Sparse piano and distant vocal textures | | Broken Agreement encounter | Driving hybrid orchestral ac",
+     "prompt": "Mysterious cinematic exploration music, reconstruct the sequence in Outer Expanse — The Archive of Echoes, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_memory_network": {
+     "scene": "Defend the Memory Network",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Archive reveal | Emotional strings, restrained choir and delicate piano | | Memory reconstruction | Layered fivenote variations with atmospheric electronic textures | | Security activation | Rhythmic percussion and sharp orchestral accents | | Witness appearance | Sparse piano and distant vocal textures | | Broken Agreement encounter | Driving hybrid orchestral ac",
+     "prompt": "Driving hybrid orchestral combat music, defend the memory network in Outer Expanse — The Archive of Echoes, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_witness": {
+     "scene": "The Witness",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Archive reveal | Emotional strings, restrained choir and delicate piano | | Memory reconstruction | Layered fivenote variations with atmospheric electronic textures | | Security activation | Rhythmic percussion and sharp orchestral accents | | Witness appearance | Sparse piano and distant vocal textures | | Broken Agreement encounter | Driving hybrid orchestral ac",
+     "prompt": "Mysterious cinematic exploration music, the witness in Outer Expanse — The Archive of Echoes, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_echo_custodian": {
+     "scene": "The Echo Custodian",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Archive reveal | Emotional strings, restrained choir and delicate piano | | Memory reconstruction | Layered fivenote variations with atmospheric electronic textures | | Security activation | Rhythmic percussion and sharp orchestral accents | | Witness appearance | Sparse piano and distant vocal textures | | Broken Agreement encounter | Driving hybrid orchestral ac",
+     "prompt": "Epic cinematic boss battle music, the echo custodian in Outer Expanse — The Archive of Echoes, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_final_memory": {
+     "scene": "The Final Memory",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Archive reveal | Emotional strings, restrained choir and delicate piano | | Memory reconstruction | Layered fivenote variations with atmospheric electronic textures | | Security activation | Rhythmic percussion and sharp orchestral accents | | Witness appearance | Sparse piano and distant vocal textures | | Broken Agreement encounter | Driving hybrid orchestral ac",
+     "prompt": "Mysterious cinematic exploration music, the final memory in Outer Expanse — The Archive of Echoes, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "91": {
+   "title": "The Chamber They Erased",
+   "cues": {
+    "a_place_without_a_name": {
+     "scene": "A Place Without a Name",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Erased chamber reveal | Deep atmospheric strings, distant choir and restrained brass | | Outer chamber investigation | Suspenseful piano and fragmented ancient motif | | Recording network restoration | Pulsing electronic rhythms with orchestral percussion | | First voice appearance | Controlled, cold orchestral arrangement | | Second voice interruption | Abrupt mu",
+     "prompt": "Mysterious cinematic exploration music, a place without a name in Outer Expanse — The First Response Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "search_the_outer_chamber": {
+     "scene": "Search the Outer Chamber",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Erased chamber reveal | Deep atmospheric strings, distant choir and restrained brass | | Outer chamber investigation | Suspenseful piano and fragmented ancient motif | | Recording network restoration | Pulsing electronic rhythms with orchestral percussion | | First voice appearance | Controlled, cold orchestral arrangement | | Second voice interruption | Abrupt mu",
+     "prompt": "Mysterious cinematic exploration music, search the outer chamber in Outer Expanse — The First Response Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restore_the_recording_networ": {
+     "scene": "Restore the Recording Network",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Erased chamber reveal | Deep atmospheric strings, distant choir and restrained brass | | Outer chamber investigation | Suspenseful piano and fragmented ancient motif | | Recording network restoration | Pulsing electronic rhythms with orchestral percussion | | First voice appearance | Controlled, cold orchestral arrangement | | Second voice interruption | Abrupt mu",
+     "prompt": "Mysterious cinematic exploration music, restore the recording network in Outer Expanse — The First Response Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "reconstruct_the_first_respon": {
+     "scene": "Reconstruct the First Response",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Erased chamber reveal | Deep atmospheric strings, distant choir and restrained brass | | Outer chamber investigation | Suspenseful piano and fragmented ancient motif | | Recording network restoration | Pulsing electronic rhythms with orchestral percussion | | First voice appearance | Controlled, cold orchestral arrangement | | Second voice interruption | Abrupt mu",
+     "prompt": "Mysterious cinematic exploration music, reconstruct the first response in Outer Expanse — The First Response Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_first_voice_returns": {
+     "scene": "The First Voice Returns",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Erased chamber reveal | Deep atmospheric strings, distant choir and restrained brass | | Outer chamber investigation | Suspenseful piano and fragmented ancient motif | | Recording network restoration | Pulsing electronic rhythms with orchestral percussion | | First voice appearance | Controlled, cold orchestral arrangement | | Second voice interruption | Abrupt mu",
+     "prompt": "Mysterious cinematic exploration music, the first voice returns in Outer Expanse — The First Response Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_erasure_engine": {
+     "scene": "The Erasure Engine",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Erased chamber reveal | Deep atmospheric strings, distant choir and restrained brass | | Outer chamber investigation | Suspenseful piano and fragmented ancient motif | | Recording network restoration | Pulsing electronic rhythms with orchestral percussion | | First voice appearance | Controlled, cold orchestral arrangement | | Second voice interruption | Abrupt mu",
+     "prompt": "Epic cinematic boss battle music, the erasure engine in Outer Expanse — The First Response Chamber, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_original_response": {
+     "scene": "The Original Response",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Erased chamber reveal | Deep atmospheric strings, distant choir and restrained brass | | Outer chamber investigation | Suspenseful piano and fragmented ancient motif | | Recording network restoration | Pulsing electronic rhythms with orchestral percussion | | First voice appearance | Controlled, cold orchestral arrangement | | Second voice interruption | Abrupt mu",
+     "prompt": "Mysterious cinematic exploration music, the original response in Outer Expanse — The First Response Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
   }
  }
 }

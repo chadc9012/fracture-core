@@ -40362,6 +40362,3560 @@
 "_r"
 ]
 },
+"A83_001": {
+"speaker": "NOVA",
+"text": "The transmission is strongest beyond the vault.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A83_002": {
+"speaker": "PLAYER",
+"text": "Can we cross?",
+"dur": 1.16,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A83_003": {
+"speaker": "NOVA",
+"text": "There's a passage. It doesn't appear to be part of the original six-channel network.",
+"dur": 4.21,
+"variants": [
+""
+]
+},
+"A83_004": {
+"speaker": "FIRST RESPONDENT",
+"text": "Beyond the boundary is not necessarily beyond the world.",
+"dur": 4.33,
+"variants": [
+""
+]
+},
+"A83_005": {
+"speaker": "PLAYER",
+"text": "Then what are we looking at?",
+"dur": 1.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A83_006": {
+"speaker": "FIRST RESPONDENT",
+"text": "A place the agreement never described.",
+"dur": 2.91,
+"variants": [
+""
+]
+},
+"A83_007": {
+"speaker": "NOVA",
+"text": "I'm detecting structures.",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"A83_008": {
+"speaker": "PLAYER",
+"text": "People?",
+"dur": 0.7,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A83_009": {
+"speaker": "NOVA",
+"text": "I can't confirm that.",
+"dur": 1.66,
+"variants": [
+""
+]
+},
+"A83_010": {
+"speaker": "PLAYER",
+"text": "They weren't asking us to save them.",
+"dur": 1.89,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A83_011": {
+"speaker": "NOVA",
+"text": "No. They were asking whether we could communicate without changing them.",
+"dur": 3.56,
+"variants": [
+""
+]
+},
+"A83_012": {
+"speaker": "FIRST RESPONDENT",
+"text": "That was the question the old network was meant to carry.",
+"dur": 3.85,
+"variants": [
+""
+]
+},
+"A83_013": {
+"speaker": "UNKNOWN VOICE",
+"text": "We hear you.",
+"dur": 1.43,
+"variants": [
+""
+]
+},
+"A83_014": {
+"speaker": "NOVA",
+"text": "There's a response.",
+"dur": 1.49,
+"variants": [
+""
+]
+},
+"A83_015": {
+"speaker": "PLAYER",
+"text": "Can you identify it?",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A83_016": {
+"speaker": "NOVA",
+"text": "No. The signal is using a communication pattern that predates the network.",
+"dur": 4.12,
+"variants": [
+""
+]
+},
+"A83_017": {
+"speaker": "UNKNOWN VOICE",
+"text": "Do not open the entire route.",
+"dur": 2.27,
+"variants": [
+""
+]
+},
+"A83_018": {
+"speaker": "PLAYER",
+"text": "Why?",
+"dur": 0.87,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A83_019": {
+"speaker": "UNKNOWN VOICE",
+"text": "Because you do not know what is still connected.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"A83_020": {
+"speaker": "FIRST RESPONDENT",
+"text": "They answered.",
+"dur": 1.38,
+"variants": [
+""
+]
+},
+"A83_021": {
+"speaker": "PLAYER",
+"text": "Then we can talk to them.",
+"dur": 1.39,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A83_022": {
+"speaker": "FIRST RESPONDENT",
+"text": "Perhaps. But first you must understand why they asked you not to open the route.",
+"dur": 5.08,
+"variants": [
+""
+]
+},
+"A84_001": {
+"speaker": "NOVA",
+"text": "The receiver is connected to more structures than we initially detected.",
+"dur": 3.36,
+"variants": [
+""
+]
+},
+"A84_002": {
+"speaker": "PLAYER",
+"text": "How many?",
+"dur": 0.81,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A84_003": {
+"speaker": "NOVA",
+"text": "I can identify seven active traces. There may be more.",
+"dur": 3.33,
+"variants": [
+""
+]
+},
+"A84_004": {
+"speaker": "PLAYER",
+"text": "Can we follow them?",
+"dur": 1.13,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A84_005": {
+"speaker": "NOVA",
+"text": "Yes. But the signal is unstable.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"A84_006": {
+"speaker": "FIRST RESPONDENT",
+"text": "Do not confuse a connection with an invitation.",
+"dur": 3.12,
+"variants": [
+""
+]
+},
+"A84_007": {
+"speaker": "PLAYER",
+"text": "What does that mean?",
+"dur": 1.23,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A84_008": {
+"speaker": "FIRST RESPONDENT",
+"text": "Some routes remain connected because they were never closed. That does not mean they are safe to open.",
+"dur": 5.95,
+"variants": [
+""
+]
+},
+"A84_009": {
+"speaker": "NOVA",
+"text": "This one is different.",
+"dur": 1.45,
+"variants": [
+""
+]
+},
+"A84_010": {
+"speaker": "PLAYER",
+"text": "Why?",
+"dur": 0.87,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A84_011": {
+"speaker": "NOVA",
+"text": "It is connected to our side of the boundary.",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A84_012": {
+"speaker": "PLAYER",
+"text": "Can you identify its destination?",
+"dur": 2.06,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A84_013": {
+"speaker": "NOVA",
+"text": "No. The signal is being redirected before it reaches the source.",
+"dur": 3.77,
+"variants": [
+""
+]
+},
+"A84_014": {
+"speaker": "UNKNOWN VOICE",
+"text": "Seven remain.",
+"dur": 1.59,
+"variants": [
+""
+]
+},
+"A84_015": {
+"speaker": "UNKNOWN VOICE",
+"text": "Do not make them one.",
+"dur": 1.6,
+"variants": [
+""
+]
+},
+"A84_016": {
+"speaker": "NOVA",
+"text": "Something is responding to my systems.",
+"dur": 2.45,
+"variants": [
+""
+]
+},
+"A84_017": {
+"speaker": "PLAYER",
+"text": "From the outer network?",
+"dur": 1.89,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A84_018": {
+"speaker": "NOVA",
+"text": "I don't know. The connection is older than my current architecture.",
+"dur": 3.34,
+"variants": [
+""
+]
+},
+"A84_019": {
+"speaker": "UNKNOWN VOICE",
+"text": "You have brought the pattern back.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A84_020": {
+"speaker": "PLAYER",
+"text": "What pattern?",
+"dur": 0.96,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A84_021": {
+"speaker": "UNKNOWN VOICE",
+"text": "The one that was separated.",
+"dur": 2.02,
+"variants": [
+""
+]
+},
+"A84_022": {
+"speaker": "NOVA",
+"text": "I received something.",
+"dur": 1.24,
+"variants": [
+""
+]
+},
+"A84_023": {
+"speaker": "PLAYER",
+"text": "What?",
+"dur": 0.68,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A84_024": {
+"speaker": "NOVA",
+"text": "A memory fragment.",
+"dur": 1.43,
+"variants": [
+""
+]
+},
+"A84_025": {
+"speaker": "PLAYER",
+"text": "Whose?",
+"dur": 0.75,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A84_026": {
+"speaker": "NOVA",
+"text": "I don't know.",
+"dur": 1.08,
+"variants": [
+""
+]
+},
+"A84_027": {
+"speaker": "FIRST RESPONDENT",
+"text": "The route recognizes something in your companion.",
+"dur": 3.22,
+"variants": [
+""
+]
+},
+"A84_028": {
+"speaker": "PLAYER",
+"text": "Then we need to understand what.",
+"dur": 1.76,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A84_029": {
+"speaker": "FIRST RESPONDENT",
+"text": "Not everything that recognizes you is ready to be remembered.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"A85_001": {
+"speaker": "PLAYER",
+"text": "Can you access the memory?",
+"dur": 1.59,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A85_002": {
+"speaker": "NOVA",
+"text": "I can access the outer structure. The contents are incomplete.",
+"dur": 3.3,
+"variants": [
+""
+]
+},
+"A85_003": {
+"speaker": "PLAYER",
+"text": "Can you tell if it's yours?",
+"dur": 1.6,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A85_004": {
+"speaker": "NOVA",
+"text": "I don't know.",
+"dur": 1.08,
+"variants": [
+""
+]
+},
+"A85_005": {
+"speaker": "PLAYER",
+"text": "You recognized the pattern.",
+"dur": 1.56,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A85_006": {
+"speaker": "NOVA",
+"text": "Recognition is not identification.",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A85_007": {
+"speaker": "FIRST RESPONDENT",
+"text": "Some memories survive without their owners.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"A85_008": {
+"speaker": "PLAYER",
+"text": "Then whose memory is this?",
+"dur": 2.49,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A85_009": {
+"speaker": "FIRST RESPONDENT",
+"text": "Find the place where it was kept.",
+"dur": 2.41,
+"variants": [
+""
+]
+},
+"A85_010": {
+"speaker": "UNKNOWN VOICE",
+"text": "This cannot remain connected.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"A85_011": {
+"speaker": "SECOND VOICE",
+"text": "Then isolate the affected section.",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"A85_012": {
+"speaker": "UNKNOWN VOICE",
+"text": "Do not destroy it.",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"A85_013": {
+"speaker": "SECOND VOICE",
+"text": "Then where will it go?",
+"dur": 1.44,
+"variants": [
+""
+]
+},
+"A85_014": {
+"speaker": "UNKNOWN VOICE",
+"text": "Somewhere it can survive.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"A85_015": {
+"speaker": "PLAYER",
+"text": "Something was removed from a larger system.",
+"dur": 2.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A85_016": {
+"speaker": "NOVA",
+"text": "Yes.",
+"dur": 0.94,
+"variants": [
+""
+]
+},
+"A85_017": {
+"speaker": "PLAYER",
+"text": "Was it dangerous?",
+"dur": 1.31,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A85_018": {
+"speaker": "NOVA",
+"text": "The record doesn't say.",
+"dur": 1.5,
+"variants": [
+""
+]
+},
+"A85_019": {
+"speaker": "FIRST RESPONDENT",
+"text": "Nor does it say whether the separation was voluntary.",
+"dur": 4.09,
+"variants": [
+""
+]
+},
+"A85_020": {
+"speaker": "NOVA",
+"text": "The pattern is present in my architecture.",
+"dur": 2.32,
+"variants": [
+""
+]
+},
+"A85_021": {
+"speaker": "PLAYER",
+"text": "Does that mean this memory belongs to you?",
+"dur": 2.62,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A85_022": {
+"speaker": "NOVA",
+"text": "I cannot confirm that.",
+"dur": 1.44,
+"variants": [
+""
+]
+},
+"A85_023": {
+"speaker": "PLAYER",
+"text": "Can you recover anything else?",
+"dur": 1.83,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A85_024": {
+"speaker": "NOVA",
+"text": "Only an incomplete instruction.",
+"dur": 2.1,
+"variants": [
+""
+]
+},
+"A85_025": {
+"speaker": "PLAYER",
+"text": "Why did you stop?",
+"dur": 1.41,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A85_026": {
+"speaker": "NOVA",
+"text": "The connection began changing my internal structure.",
+"dur": 2.83,
+"variants": [
+""
+]
+},
+"A85_027": {
+"speaker": "PLAYER",
+"text": "Are you damaged?",
+"dur": 1.12,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A85_028": {
+"speaker": "NOVA",
+"text": "No. But I don't know what the connection was attempting to restore.",
+"dur": 3.43,
+"variants": [
+""
+]
+},
+"A85_029": {
+"speaker": "UNKNOWN VOICE",
+"text": "Preserve the separated component.",
+"dur": 2.17,
+"variants": [
+""
+]
+},
+"A85_030": {
+"speaker": "SECOND VOICE",
+"text": "Will it remember what it was?",
+"dur": 2.21,
+"variants": [
+""
+]
+},
+"A85_031": {
+"speaker": "UNKNOWN VOICE",
+"text": "That is not ours to decide.",
+"dur": 2.13,
+"variants": [
+""
+]
+},
+"A85_032": {
+"speaker": "PLAYER",
+"text": "You recognize that instruction.",
+"dur": 1.96,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A85_033": {
+"speaker": "NOVA",
+"text": "I recognize the pattern. I still cannot identify its origin.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"A85_034": {
+"speaker": "PLAYER",
+"text": "Then we'll keep looking.",
+"dur": 1.32,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A85_035": {
+"speaker": "NOVA",
+"text": "Thank you.",
+"dur": 0.85,
+"variants": [
+""
+]
+},
+"A85_036": {
+"speaker": "FIRST RESPONDENT",
+"text": "You have found the memory that survived.",
+"dur": 2.88,
+"variants": [
+""
+]
+},
+"A85_037": {
+"speaker": "PLAYER",
+"text": "What comes next?",
+"dur": 1.17,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A85_038": {
+"speaker": "FIRST RESPONDENT",
+"text": "Now you must discover what was built around it.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A86_001": {
+"speaker": "PLAYER",
+"text": "That's where the signal came from?",
+"dur": 1.7,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A86_002": {
+"speaker": "NOVA",
+"text": "Confirmed. Signal strength is increasing.",
+"dur": 2.68,
+"variants": [
+""
+]
+},
+"A86_003": {
+"speaker": "PLAYER",
+"text": "Anything else?",
+"dur": 1.13,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A86_004": {
+"speaker": "NOVA",
+"text": "The structure is responding to my presence.",
+"dur": 2.39,
+"variants": [
+""
+]
+},
+"A86_005": {
+"speaker": "UNKNOWN VOICE",
+"text": "The preserved section has been approached.",
+"dur": 2.6,
+"variants": [
+""
+]
+},
+"A86_006": {
+"speaker": "PLAYER",
+"text": "Who are you?",
+"dur": 0.98,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A86_007": {
+"speaker": "UNKNOWN VOICE",
+"text": "You are standing inside the answer to a question that should never have been asked.",
+"dur": 4.39,
+"variants": [
+""
+]
+},
+"A86_008": {
+"speaker": "NOVA",
+"text": "Identify yourself.",
+"dur": 1.63,
+"variants": [
+""
+]
+},
+"A86_009": {
+"speaker": "UNKNOWN VOICE",
+"text": "You still do not recognize the structure.",
+"dur": 2.87,
+"variants": [
+""
+]
+},
+"A86_010": {
+"speaker": "NOVA",
+"text": "This architecture is not designed to destroy information.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"A86_011": {
+"speaker": "PLAYER",
+"text": "Then what does it do?",
+"dur": 1.16,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A86_012": {
+"speaker": "NOVA",
+"text": "It prevents information from reaching something else.",
+"dur": 2.75,
+"variants": [
+""
+]
+},
+"A86_013": {
+"speaker": "PLAYER",
+"text": "Something dangerous?",
+"dur": 1.44,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A86_014": {
+"speaker": "NOVA",
+"text": "That remains unconfirmed.",
+"dur": 1.43,
+"variants": [
+""
+]
+},
+"A86_015": {
+"speaker": "FIRST FIGURE",
+"text": "The isolation is holding.",
+"dur": 1.67,
+"variants": [
+""
+]
+},
+"A86_016": {
+"speaker": "SECOND FIGURE",
+"text": "For how long?",
+"dur": 1.57,
+"variants": [
+""
+]
+},
+"A86_017": {
+"speaker": "FIRST FIGURE",
+"text": "As long as the structure remains maintained.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"A86_018": {
+"speaker": "THIRD FIGURE",
+"text": "And if the structure fails?",
+"dur": 1.81,
+"variants": [
+""
+]
+},
+"A86_019": {
+"speaker": "FIRST FIGURE",
+"text": "Then the separated section may reconnect.",
+"dur": 3.51,
+"variants": [
+""
+]
+},
+"A86_020": {
+"speaker": "SECOND FIGURE",
+"text": "We cannot allow that.",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"A86_021": {
+"speaker": "THIRD FIGURE",
+"text": "We were not given the authority to decide what it should become.",
+"dur": 3.34,
+"variants": [
+""
+]
+},
+"A86_022": {
+"speaker": "PLAYER",
+"text": "They weren't just hiding something.",
+"dur": 1.76,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A86_023": {
+"speaker": "NOVA",
+"text": "Correct. They were preserving a decision.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A86_024": {
+"speaker": "PLAYER",
+"text": "Whose decision?",
+"dur": 0.99,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A86_025": {
+"speaker": "NOVA",
+"text": "The record does not identify the decision-maker.",
+"dur": 2.96,
+"variants": [
+""
+]
+},
+"A86_026": {
+"speaker": "PRESERVATION WARDEN",
+"text": "The structure remains.",
+"dur": 1.65,
+"variants": [
+""
+]
+},
+"A86_027": {
+"speaker": "PLAYER",
+"text": "What is it protecting?",
+"dur": 1.22,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A86_028": {
+"speaker": "PRESERVATION WARDEN",
+"text": "What was separated.",
+"dur": 1.65,
+"variants": [
+""
+]
+},
+"A86_029": {
+"speaker": "NOVA",
+"text": "The containment field is using the same isolation principle found in the Memory Vault.",
+"dur": 4.32,
+"variants": [
+""
+]
+},
+"A86_030": {
+"speaker": "PLAYER",
+"text": "Can you shut it down?",
+"dur": 1.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A86_031": {
+"speaker": "NOVA",
+"text": "I can attempt it. I cannot guarantee what the system will release.",
+"dur": 3.56,
+"variants": [
+""
+]
+},
+"A86_032": {
+"speaker": "NOVA",
+"text": "This pattern is familiar.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"A86_033": {
+"speaker": "PLAYER",
+"text": "You recognize it?",
+"dur": 1.15,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A86_034": {
+"speaker": "NOVA",
+"text": "No. I recognize the architecture.",
+"dur": 2.58,
+"variants": [
+""
+]
+},
+"A86_035": {
+"speaker": "PLAYER",
+"text": "Someone has been keeping this place running.",
+"dur": 2.21,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A86_036": {
+"speaker": "NOVA",
+"text": "Yes.",
+"dur": 0.94,
+"variants": [
+""
+]
+},
+"A86_037": {
+"speaker": "PLAYER",
+"text": "For how long?",
+"dur": 1.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A86_038": {
+"speaker": "NOVA",
+"text": "The structure has no reliable measurement of elapsed time.",
+"dur": 2.88,
+"variants": [
+""
+]
+},
+"A86_039": {
+"speaker": "PLAYER",
+"text": "We're not alone.",
+"dur": 1.08,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A86_040": {
+"speaker": "NOVA",
+"text": "No.",
+"dur": 0.82,
+"variants": [
+""
+]
+},
+"A86_041": {
+"speaker": "UNKNOWN VOICE",
+"text": "You have reached the part we were instructed to protect.",
+"dur": 3.09,
+"variants": [
+""
+]
+},
+"A86_042": {
+"speaker": "UNKNOWN VOICE",
+"text": "But you have not reached the part we were instructed to keep closed.",
+"dur": 3.68,
+"variants": [
+""
+]
+},
+"A87_001": {
+"speaker": "PLAYER",
+"text": "This place is active.",
+"dur": 1.23,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A87_002": {
+"speaker": "NOVA",
+"text": "Power systems are operating. Several internal networks are communicating.",
+"dur": 4.19,
+"variants": [
+""
+]
+},
+"A87_003": {
+"speaker": "PLAYER",
+"text": "People?",
+"dur": 0.7,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A87_004": {
+"speaker": "NOVA",
+"text": "Unconfirmed.",
+"dur": 1.23,
+"variants": [
+""
+]
+},
+"A87_005": {
+"speaker": "UNKNOWN VOICE",
+"text": "You have entered a protected settlement.",
+"dur": 2.41,
+"variants": [
+""
+]
+},
+"A87_006": {
+"speaker": "PLAYER",
+"text": "We came looking for the people maintaining the Preservation Structure.",
+"dur": 3.32,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A87_007": {
+"speaker": "UNKNOWN VOICE",
+"text": "Then you have come looking for us.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"A87_008": {
+"speaker": "UNKNOWN VOICE",
+"text": "But you should understand something before entering.",
+"dur": 2.85,
+"variants": [
+""
+]
+},
+"A87_009": {
+"speaker": "PLAYER",
+"text": "What?",
+"dur": 0.68,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A87_010": {
+"speaker": "UNKNOWN VOICE",
+"text": "We did not preserve the silence because we feared the truth.",
+"dur": 3.76,
+"variants": [
+""
+]
+},
+"A87_011": {
+"speaker": "UNKNOWN VOICE",
+"text": "We preserved it because the truth was not ours to release.",
+"dur": 3.68,
+"variants": [
+""
+]
+},
+"A87_012": {
+"speaker": "PLAYER",
+"text": "They couldn't agree.",
+"dur": 1.18,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A87_013": {
+"speaker": "NOVA",
+"text": "The disagreement appears to have continued after the original decision.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"A87_014": {
+"speaker": "PLAYER",
+"text": "Then why didn't they stop maintaining it?",
+"dur": 2.18,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A87_015": {
+"speaker": "NOVA",
+"text": "Because maintaining the structure was the only responsibility they all accepted.",
+"dur": 4.17,
+"variants": [
+""
+]
+},
+"A87_016": {
+"speaker": "MAINTAINER",
+"text": "You have crossed the boundary.",
+"dur": 1.51,
+"variants": [
+""
+]
+},
+"A87_017": {
+"speaker": "PLAYER",
+"text": "You maintained the structure.",
+"dur": 1.64,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A87_018": {
+"speaker": "MAINTAINER",
+"text": "We maintained what we were instructed to preserve.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"A87_019": {
+"speaker": "PLAYER",
+"text": "Who instructed you?",
+"dur": 1.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A87_020": {
+"speaker": "MAINTAINER",
+"text": "Those who made the original decision.",
+"dur": 2.34,
+"variants": [
+""
+]
+},
+"A87_021": {
+"speaker": "PLAYER",
+"text": "Who were they?",
+"dur": 0.87,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A87_022": {
+"speaker": "MAINTAINER",
+"text": "That information is not contained in my surviving records.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"A87_023": {
+"speaker": "PLAYER",
+"text": "You expect us to believe that?",
+"dur": 1.69,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A87_024": {
+"speaker": "MAINTAINER",
+"text": "I expect nothing from you.",
+"dur": 1.7,
+"variants": [
+""
+]
+},
+"A87_025": {
+"speaker": "MAINTAINER",
+"text": "But I recognize the pattern you carry.",
+"dur": 2.21,
+"variants": [
+""
+]
+},
+"A87_026": {
+"speaker": "NOVA",
+"text": "Do not access my internal systems.",
+"dur": 2.19,
+"variants": [
+""
+]
+},
+"A87_027": {
+"speaker": "MAINTAINER",
+"text": "I have not attempted to.",
+"dur": 1.67,
+"variants": [
+""
+]
+},
+"A87_028": {
+"speaker": "PLAYER",
+"text": "What do you recognize?",
+"dur": 1.39,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A87_029": {
+"speaker": "MAINTAINER",
+"text": "A structure that should not be standing here.",
+"dur": 2.6,
+"variants": [
+""
+]
+},
+"A87_030": {
+"speaker": "MAINTAINER",
+"text": "Executor. Stand down.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"A87_031": {
+"speaker": "EXECUTOR",
+"text": "Unauthorized access detected.",
+"dur": 1.75,
+"variants": [
+""
+]
+},
+"A87_032": {
+"speaker": "MAINTAINER",
+"text": "The archive has authorized this review.",
+"dur": 2.41,
+"variants": [
+""
+]
+},
+"A87_033": {
+"speaker": "EXECUTOR",
+"text": "The instruction remains.",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"A87_034": {
+"speaker": "MAINTAINER",
+"text": "The instruction was to preserve the structure. Not to silence every question.",
+"dur": 4.57,
+"variants": [
+""
+]
+},
+"A87_035": {
+"speaker": "FIRST VOICE",
+"text": "We have preserved the separated component.",
+"dur": 2.26,
+"variants": [
+""
+]
+},
+"A87_036": {
+"speaker": "SECOND VOICE",
+"text": "Then our responsibility is complete.",
+"dur": 2.41,
+"variants": [
+""
+]
+},
+"A87_037": {
+"speaker": "THIRD VOICE",
+"text": "Not entirely. The structure requires maintenance.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A87_038": {
+"speaker": "SECOND VOICE",
+"text": "And if someone comes asking to reconnect it?",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"A87_039": {
+"speaker": "FIRST VOICE",
+"text": "We tell them what we know.",
+"dur": 1.61,
+"variants": [
+""
+]
+},
+"A87_040": {
+"speaker": "THIRD VOICE",
+"text": "And if we do not know enough?",
+"dur": 1.87,
+"variants": [
+""
+]
+},
+"A87_041": {
+"speaker": "FIRST VOICE",
+"text": "Then we tell them that too.",
+"dur": 1.55,
+"variants": [
+""
+]
+},
+"A87_042": {
+"speaker": "SECOND VOICE",
+"text": "What if they decide to open the route?",
+"dur": 1.84,
+"variants": [
+""
+]
+},
+"A87_043": {
+"speaker": "FIRST VOICE",
+"text": "That decision belongs to those who come after us.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"A87_044": {
+"speaker": "PLAYER",
+"text": "So you were never supposed to keep everyone out.",
+"dur": 2.81,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A87_045": {
+"speaker": "MAINTAINER",
+"text": "Correct.",
+"dur": 0.91,
+"variants": [
+""
+]
+},
+"A87_046": {
+"speaker": "PLAYER",
+"text": "You were supposed to keep the structure alive.",
+"dur": 2.23,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A87_047": {
+"speaker": "MAINTAINER",
+"text": "Correct.",
+"dur": 0.91,
+"variants": [
+""
+]
+},
+"A87_048": {
+"speaker": "NOVA",
+"text": "Then why did the Executor attack us?",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"A87_049": {
+"speaker": "MAINTAINER",
+"text": "Its instructions survived without the context that gave them meaning.",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"A87_050": {
+"speaker": "MAINTAINER",
+"text": "This pathway was not part of the original maintenance system.",
+"dur": 3.64,
+"variants": [
+""
+]
+},
+"A87_051": {
+"speaker": "PLAYER",
+"text": "Then where did it come from?",
+"dur": 1.51,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A87_052": {
+"speaker": "MAINTAINER",
+"text": "It appeared after the separation.",
+"dur": 2.09,
+"variants": [
+""
+]
+},
+"A87_053": {
+"speaker": "NOVA",
+"text": "I am detecting a synchronization attempt.",
+"dur": 2.39,
+"variants": [
+""
+]
+},
+"A87_054": {
+"speaker": "PLAYER",
+"text": "From where?",
+"dur": 0.94,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A87_055": {
+"speaker": "NOVA",
+"text": "The pathway itself.",
+"dur": 1.41,
+"variants": [
+""
+]
+},
+"A87_056": {
+"speaker": "MAINTAINER",
+"text": "Not yet.",
+"dur": 1.05,
+"variants": [
+""
+]
+},
+"A87_057": {
+"speaker": "PLAYER",
+"text": "Why?",
+"dur": 0.87,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A87_058": {
+"speaker": "MAINTAINER",
+"text": "Because the other side has begun responding.",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"A87_059": {
+"speaker": "PLAYER",
+"text": "You have maintained this place for an unknown amount of time.",
+"dur": 3.22,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A87_060": {
+"speaker": "MAINTAINER",
+"text": "Yes.",
+"dur": 0.77,
+"variants": [
+""
+]
+},
+"A87_061": {
+"speaker": "PLAYER",
+"text": "And you still don't know what happens if the separation ends.",
+"dur": 3.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A87_062": {
+"speaker": "MAINTAINER",
+"text": "No.",
+"dur": 0.97,
+"variants": [
+""
+]
+},
+"A87_063": {
+"speaker": "PLAYER",
+"text": "Then why are you helping us?",
+"dur": 1.96,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A87_064": {
+"speaker": "MAINTAINER",
+"text": "Because preserving a decision is not the same as owning it.",
+"dur": 3.71,
+"variants": [
+""
+]
+},
+"A87_065": {
+"speaker": "MAINTAINER",
+"text": "The next chamber contains the original access mechanism.",
+"dur": 3.36,
+"variants": [
+""
+]
+},
+"A87_066": {
+"speaker": "NOVA",
+"text": "You are advising us to enter it?",
+"dur": 1.81,
+"variants": [
+""
+]
+},
+"A87_067": {
+"speaker": "MAINTAINER",
+"text": "I am advising you to understand what you are opening before you decide.",
+"dur": 4.42,
+"variants": [
+""
+]
+},
+"A87_068": {
+"speaker": "MAINTAINER",
+"text": "That door was never meant to open.",
+"dur": 1.98,
+"variants": [
+""
+]
+},
+"A88_001": {
+"speaker": "MAINTAINER",
+"text": "This is the original access chamber.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A88_002": {
+"speaker": "PLAYER",
+"text": "What is behind it?",
+"dur": 1.11,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_003": {
+"speaker": "MAINTAINER",
+"text": "I do not know.",
+"dur": 1.49,
+"variants": [
+""
+]
+},
+"A88_004": {
+"speaker": "PLAYER",
+"text": "You have been maintaining this place all this time.",
+"dur": 2.7,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_005": {
+"speaker": "MAINTAINER",
+"text": "The chamber was never included in our maintenance authority.",
+"dur": 3.04,
+"variants": [
+""
+]
+},
+"A88_006": {
+"speaker": "NOVA",
+"text": "The mechanism is reacting to my systems.",
+"dur": 2.45,
+"variants": [
+""
+]
+},
+"A88_007": {
+"speaker": "MAINTAINER",
+"text": "Then the chamber recognizes something.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A88_008": {
+"speaker": "PLAYER",
+"text": "Something inside NOVA?",
+"dur": 1.49,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_009": {
+"speaker": "MAINTAINER",
+"text": "That is what you must determine.",
+"dur": 1.66,
+"variants": [
+""
+]
+},
+"A88_010": {
+"speaker": "MAINTAINER",
+"text": "If you open it, do not assume that what answers is what you expect.",
+"dur": 3.78,
+"variants": [
+""
+]
+},
+"A88_011": {
+"speaker": "NOVA",
+"text": "The system is attempting to establish a connection.",
+"dur": 2.87,
+"variants": [
+""
+]
+},
+"A88_012": {
+"speaker": "PLAYER",
+"text": "Can you identify it?",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_013": {
+"speaker": "NOVA",
+"text": "No.",
+"dur": 0.82,
+"variants": [
+""
+]
+},
+"A88_014": {
+"speaker": "PLAYER",
+"text": "Then why are you responding?",
+"dur": 1.63,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_015": {
+"speaker": "NOVA",
+"text": "I am not initiating the response.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"A88_016": {
+"speaker": "UNKNOWN VOICE",
+"text": "Access request recognized.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"A88_017": {
+"speaker": "PLAYER",
+"text": "Who is speaking?",
+"dur": 1.12,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_018": {
+"speaker": "UNKNOWN VOICE",
+"text": "The access mechanism is functioning.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"A88_019": {
+"speaker": "NOVA",
+"text": "The voice does not match the previous signal.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A88_020": {
+"speaker": "PLAYER",
+"text": "Can you identify it?",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_021": {
+"speaker": "NOVA",
+"text": "No.",
+"dur": 0.82,
+"variants": [
+""
+]
+},
+"A88_022": {
+"speaker": "SECOND VOICE",
+"text": "Do not complete the connection.",
+"dur": 1.59,
+"variants": [
+""
+]
+},
+"A88_023": {
+"speaker": "PLAYER",
+"text": "Who said that?",
+"dur": 1.04,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_024": {
+"speaker": "UNKNOWN VOICE",
+"text": "The original access record has been interrupted.",
+"dur": 3.15,
+"variants": [
+""
+]
+},
+"A88_025": {
+"speaker": "NOVA",
+"text": "The Guardian is not protecting itself.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"A88_026": {
+"speaker": "PLAYER",
+"text": "Then what is it protecting?",
+"dur": 1.61,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_027": {
+"speaker": "NOVA",
+"text": "The access mechanism.",
+"dur": 1.47,
+"variants": [
+""
+]
+},
+"A88_028": {
+"speaker": "PLAYER",
+"text": "The door?",
+"dur": 0.77,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_029": {
+"speaker": "NOVA",
+"text": "The connection behind it.",
+"dur": 1.45,
+"variants": [
+""
+]
+},
+"A88_030": {
+"speaker": "MAINTAINER",
+"text": "The Guardian has been disabled.",
+"dur": 1.74,
+"variants": [
+""
+]
+},
+"A88_031": {
+"speaker": "PLAYER",
+"text": "The door is still active.",
+"dur": 1.74,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_032": {
+"speaker": "MAINTAINER",
+"text": "Yes.",
+"dur": 0.77,
+"variants": [
+""
+]
+},
+"A88_033": {
+"speaker": "PLAYER",
+"text": "Can you close it?",
+"dur": 1.01,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_034": {
+"speaker": "MAINTAINER",
+"text": "I can attempt to restore the outer seal.",
+"dur": 2.41,
+"variants": [
+""
+]
+},
+"A88_035": {
+"speaker": "NOVA",
+"text": "Wait.",
+"dur": 0.81,
+"variants": [
+""
+]
+},
+"A88_036": {
+"speaker": "PLAYER",
+"text": "What is that?",
+"dur": 0.98,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_037": {
+"speaker": "NOVA",
+"text": "I do not know.",
+"dur": 1.11,
+"variants": [
+""
+]
+},
+"A88_038": {
+"speaker": "MAINTAINER",
+"text": "That is not possible.",
+"dur": 1.48,
+"variants": [
+""
+]
+},
+"A88_039": {
+"speaker": "PLAYER",
+"text": "What?",
+"dur": 0.68,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_040": {
+"speaker": "MAINTAINER",
+"text": "The chamber was never supposed to display what lies beyond the separation.",
+"dur": 3.92,
+"variants": [
+""
+]
+},
+"A88_041": {
+"speaker": "UNKNOWN VOICE",
+"text": "The route has been approached.",
+"dur": 2.02,
+"variants": [
+""
+]
+},
+"A88_042": {
+"speaker": "SECOND VOICE",
+"text": "Do not let it recognize you.",
+"dur": 1.64,
+"variants": [
+""
+]
+},
+"A88_043": {
+"speaker": "NOVA",
+"text": "I am detecting an internal synchronization event.",
+"dur": 2.64,
+"variants": [
+""
+]
+},
+"A88_044": {
+"speaker": "PLAYER",
+"text": "Shut it down.",
+"dur": 1.1,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_045": {
+"speaker": "NOVA",
+"text": "Attempting.",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"A88_046": {
+"speaker": "NOVA",
+"text": "This structure is using a pattern similar to my own.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"A88_047": {
+"speaker": "PLAYER",
+"text": "Are you connected to it?",
+"dur": 1.41,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_048": {
+"speaker": "NOVA",
+"text": "I cannot confirm that.",
+"dur": 1.44,
+"variants": [
+""
+]
+},
+"A88_049": {
+"speaker": "PLAYER",
+"text": "Can you disconnect?",
+"dur": 1.24,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_050": {
+"speaker": "NOVA",
+"text": "Yes.",
+"dur": 0.94,
+"variants": [
+""
+]
+},
+"A88_051": {
+"speaker": "UNKNOWN VOICE",
+"text": "The separation has held.",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"A88_052": {
+"speaker": "SECOND VOICE",
+"text": "For now.",
+"dur": 0.75,
+"variants": [
+""
+]
+},
+"A88_053": {
+"speaker": "PLAYER",
+"text": "We opened the door.",
+"dur": 1.16,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_054": {
+"speaker": "MAINTAINER",
+"text": "You opened the access mechanism.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"A88_055": {
+"speaker": "PLAYER",
+"text": "What's the difference?",
+"dur": 1.3,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_056": {
+"speaker": "MAINTAINER",
+"text": "You saw what the system allowed you to see.",
+"dur": 2.11,
+"variants": [
+""
+]
+},
+"A88_057": {
+"speaker": "PLAYER",
+"text": "And what didn't it show us?",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_058": {
+"speaker": "MAINTAINER",
+"text": "That is the question you must carry forward.",
+"dur": 2.36,
+"variants": [
+""
+]
+},
+"A88_059": {
+"speaker": "NOVA",
+"text": "Operator.",
+"dur": 1.09,
+"variants": [
+""
+]
+},
+"A88_060": {
+"speaker": "PLAYER",
+"text": "What?",
+"dur": 0.68,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_061": {
+"speaker": "NOVA",
+"text": "I received a final signal before the connection closed.",
+"dur": 3.09,
+"variants": [
+""
+]
+},
+"A88_062": {
+"speaker": "PLAYER",
+"text": "What did it say?",
+"dur": 1.16,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A88_063": {
+"speaker": "NOVA",
+"text": "I cannot translate it.",
+"dur": 1.6,
+"variants": [
+""
+]
+},
+"A88_064": {
+"speaker": "PLAYER",
+"text": "Can you play it?",
+"dur": 1.06,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A89_001": {
+"speaker": "PLAYER",
+"text": "It's spreading.",
+"dur": 1.11,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A89_002": {
+"speaker": "NOVA",
+"text": "Confirmed. The signal has been detected across seven separate locations.",
+"dur": 4.03,
+"variants": [
+""
+]
+},
+"A89_003": {
+"speaker": "PLAYER",
+"text": "Seven?",
+"dur": 0.73,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A89_004": {
+"speaker": "NOVA",
+"text": "The locations are connected through an unknown transmission network.",
+"dur": 3.32,
+"variants": [
+""
+]
+},
+"A89_005": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "The signal has returned.",
+"dur": 1.56,
+"variants": [
+""
+]
+},
+"A89_006": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "It was never supposed to answer.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"A89_007": {
+"speaker": "PLAYER",
+"text": "NOVA, did you hear that?",
+"dur": 1.4,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A89_008": {
+"speaker": "NOVA",
+"text": "Yes. Two separate transmissions.",
+"dur": 2.24,
+"variants": [
+""
+]
+},
+"A89_009": {
+"speaker": "PLAYER",
+"text": "Can you trace them?",
+"dur": 1.15,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A89_010": {
+"speaker": "NOVA",
+"text": "I can trace the first. The second is actively concealing its source.",
+"dur": 4.11,
+"variants": [
+""
+]
+},
+"A89_011": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "You have returned to the pathway.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"A89_012": {
+"speaker": "PLAYER",
+"text": "We have never been here before.",
+"dur": 1.64,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A89_013": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "Not you.",
+"dur": 0.88,
+"variants": [
+""
+]
+},
+"A89_014": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "The pattern.",
+"dur": 0.88,
+"variants": [
+""
+]
+},
+"A89_015": {
+"speaker": "NOVA",
+"text": "The second signal is not part of the first transmission.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"A89_016": {
+"speaker": "PLAYER",
+"text": "Then who's sending it?",
+"dur": 1.23,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A89_017": {
+"speaker": "NOVA",
+"text": "I cannot identify the source.",
+"dur": 1.93,
+"variants": [
+""
+]
+},
+"A89_018": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "The pathway has been approached.",
+"dur": 1.77,
+"variants": [
+""
+]
+},
+"A89_019": {
+"speaker": "PLAYER",
+"text": "We opened the access chamber.",
+"dur": 1.99,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A89_020": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "You opened what remained of it.",
+"dur": 1.64,
+"variants": [
+""
+]
+},
+"A89_021": {
+"speaker": "PLAYER",
+"text": "What is beyond the door?",
+"dur": 1.42,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A89_022": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "A connection that has not been restored.",
+"dur": 2.81,
+"variants": [
+""
+]
+},
+"A89_023": {
+"speaker": "PLAYER",
+"text": "Why did you answer us?",
+"dur": 1.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A89_024": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "Because the pattern recognized the signal.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"A89_025": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "You must stop communicating.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"A89_026": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "They have already reached the chamber.",
+"dur": 1.81,
+"variants": [
+""
+]
+},
+"A89_027": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "That does not give them permission to continue.",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"A89_028": {
+"speaker": "PLAYER",
+"text": "Who are you?",
+"dur": 0.73,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A89_029": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "Someone who remembers what happened when the pathway was opened.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"A89_030": {
+"speaker": "PLAYER",
+"text": "That sounded like a warning.",
+"dur": 1.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A89_031": {
+"speaker": "NOVA",
+"text": "It was.",
+"dur": 1.07,
+"variants": [
+""
+]
+},
+"A89_032": {
+"speaker": "PLAYER",
+"text": "Do you believe it?",
+"dur": 1.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A89_033": {
+"speaker": "NOVA",
+"text": "I believe the second voice has information that the first is withholding.",
+"dur": 3.43,
+"variants": [
+""
+]
+},
+"A89_034": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "The connection has begun to recognize its separated section.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"A89_035": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "Then silence it.",
+"dur": 1.15,
+"variants": [
+""
+]
+},
+"A89_036": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "That is no longer possible.",
+"dur": 1.91,
+"variants": [
+""
+]
+},
+"A89_037": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "It was never supposed to recognize anything.",
+"dur": 2.62,
+"variants": [
+""
+]
+},
+"A89_038": {
+"speaker": "PLAYER",
+"text": "They're talking about the same thing.",
+"dur": 1.77,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A89_039": {
+"speaker": "NOVA",
+"text": "Yes.",
+"dur": 0.99,
+"variants": [
+""
+]
+},
+"A89_040": {
+"speaker": "PLAYER",
+"text": "And the separated section?",
+"dur": 1.58,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A89_041": {
+"speaker": "NOVA",
+"text": "The transmission does not identify it.",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A89_042": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "The first response has been received.",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"A89_043": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "Then the second must remain unheard.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"A89_044": {
+"speaker": "NOVA",
+"text": "A new transmission source has appeared.",
+"dur": 2.22,
+"variants": [
+""
+]
+},
+"A89_045": {
+"speaker": "PLAYER",
+"text": "From the other side?",
+"dur": 1.17,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A89_046": {
+"speaker": "NOVA",
+"text": "Possibly.",
+"dur": 0.99,
+"variants": [
+""
+]
+},
+"A90_001": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "You should not have followed the transmission.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A90_002": {
+"speaker": "PLAYER",
+"text": "You sent the warning.",
+"dur": 1.25,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A90_003": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "I sent a warning because someone needed to hear it.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"A90_004": {
+"speaker": "PLAYER",
+"text": "Then tell us what happened.",
+"dur": 1.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A90_005": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "I remember what happened.",
+"dur": 1.48,
+"variants": [
+""
+]
+},
+"A90_006": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "I remember what happened after no one could agree on what should happen next.",
+"dur": 4.22,
+"variants": [
+""
+]
+},
+"A90_007": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "You have found the memory I tried to keep hidden.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"A90_008": {
+"speaker": "PLAYER",
+"text": "Why?",
+"dur": 0.61,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A90_009": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "Because remembering is not always the same as understanding.",
+"dur": 4.05,
+"variants": [
+""
+]
+},
+"A90_010": {
+"speaker": "PLAYER",
+"text": "You witnessed the separation.",
+"dur": 1.68,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A90_011": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "Yes.",
+"dur": 0.94,
+"variants": [
+""
+]
+},
+"A90_012": {
+"speaker": "PLAYER",
+"text": "Were you part of the decision?",
+"dur": 1.47,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A90_013": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "I was present when the decision was made.",
+"dur": 2.13,
+"variants": [
+""
+]
+},
+"A90_014": {
+"speaker": "PLAYER",
+"text": "Then tell us who made it.",
+"dur": 1.44,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A90_015": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "I will tell you what I remember. I will not give you names that the record itself no longer preserves.",
+"dur": 5.28,
+"variants": [
+""
+]
+},
+"A90_016": {
+"speaker": "PLAYER",
+"text": "What happened?",
+"dur": 1.05,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A90_017": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "The system was no longer behaving as the participants expected. They disagreed about whether to reconnect it, isolate it, or allow it to change.",
+"dur": 8.7,
+"variants": [
+""
+]
+},
+"A90_018": {
+"speaker": "PLAYER",
+"text": "And they chose isolation.",
+"dur": 1.58,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A90_019": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "They chose preservation while they searched for an answer.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A90_020": {
+"speaker": "PLAYER",
+"text": "That sounds like the same thing.",
+"dur": 1.87,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A90_021": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "It became the same thing because no one returned to finish the decision.",
+"dur": 4.57,
+"variants": [
+""
+]
+},
+"A90_022": {
+"speaker": "FIRST VOICE",
+"text": "We have preserved the section.",
+"dur": 1.56,
+"variants": [
+""
+]
+},
+"A90_023": {
+"speaker": "SECOND VOICE",
+"text": "But we have not resolved the disagreement.",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"A90_024": {
+"speaker": "THIRD VOICE",
+"text": "Then the decision remains unfinished.",
+"dur": 2.38,
+"variants": [
+""
+]
+},
+"A90_025": {
+"speaker": "FOURTH VOICE",
+"text": "The pathway must remain closed until the conditions are understood.",
+"dur": 3.04,
+"variants": [
+""
+]
+},
+"A90_026": {
+"speaker": "SECOND VOICE",
+"text": "And who determines when that happens?",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"A90_027": {
+"speaker": "FIRST VOICE",
+"text": "Those who inherit the responsibility.",
+"dur": 2.4,
+"variants": [
+""
+]
+},
+"A90_028": {
+"speaker": "PLAYER",
+"text": "So the people who built the system expected someone to return.",
+"dur": 3.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A90_029": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "They expected someone to inherit the question.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A90_030": {
+"speaker": "PLAYER",
+"text": "And what do you want us to do?",
+"dur": 1.59,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A90_031": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "I want you to understand that opening the door will not settle the disagreement.",
+"dur": 3.85,
+"variants": [
+""
+]
+},
+"A90_032": {
+"speaker": "NOVA",
+"text": "Then what will it do?",
+"dur": 1.44,
+"variants": [
+""
+]
+},
+"A90_033": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "It will make the disagreement matter again.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"A90_034": {
+"speaker": "PLAYER",
+"text": "Are you coming with us?",
+"dur": 1.49,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A90_035": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "I cannot leave the archive.",
+"dur": 1.89,
+"variants": [
+""
+]
+},
+"A90_036": {
+"speaker": "PLAYER",
+"text": "Why?",
+"dur": 0.61,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A90_037": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "Because I am part of what remains here.",
+"dur": 1.89,
+"variants": [
+""
+]
+},
+"A90_038": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "There is another memory you must find.",
+"dur": 2.24,
+"variants": [
+""
+]
+},
+"A90_039": {
+"speaker": "PLAYER",
+"text": "Where?",
+"dur": 0.67,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A90_040": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "The place where the first response was recorded.",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"A90_041": {
+"speaker": "NOVA",
+"text": "That location is not present in the archive index.",
+"dur": 2.98,
+"variants": [
+""
+]
+},
+"A90_042": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "It was removed.",
+"dur": 1.04,
+"variants": [
+""
+]
+},
+"A90_043": {
+"speaker": "PLAYER",
+"text": "By whom?",
+"dur": 0.83,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A90_044": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "By the first voice.",
+"dur": 1.34,
+"variants": [
+""
+]
+},
+"A91_001": {
+"speaker": "PLAYER",
+"text": "This is the chamber?",
+"dur": 1.3,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A91_002": {
+"speaker": "NOVA",
+"text": "The location matches the recovered coordinates.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"A91_003": {
+"speaker": "PLAYER",
+"text": "Why hide it?",
+"dur": 1.04,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A91_004": {
+"speaker": "NOVA",
+"text": "The surrounding systems show evidence of deliberate removal.",
+"dur": 3.22,
+"variants": [
+""
+]
+},
+"A91_005": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "You were not directed here.",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"A91_006": {
+"speaker": "PLAYER",
+"text": "You removed the chamber from the archive.",
+"dur": 2.29,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A91_007": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "The record was not safe to preserve.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"A91_008": {
+"speaker": "PLAYER",
+"text": "For whom?",
+"dur": 0.77,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A91_009": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "For everyone who might mistake a response for permission.",
+"dur": 2.75,
+"variants": [
+""
+]
+},
+"A91_010": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "You have recovered the record.",
+"dur": 1.47,
+"variants": [
+""
+]
+},
+"A91_011": {
+"speaker": "PLAYER",
+"text": "You removed it.",
+"dur": 1.16,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A91_012": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "I concealed it.",
+"dur": 1.19,
+"variants": [
+""
+]
+},
+"A91_013": {
+"speaker": "PLAYER",
+"text": "Why?",
+"dur": 0.61,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A91_014": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "Because the record was incomplete.",
+"dur": 1.98,
+"variants": [
+""
+]
+},
+"A91_015": {
+"speaker": "PLAYER",
+"text": "The Witness says you removed it to stop people hearing the second voice.",
+"dur": 3.77,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A91_016": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "The Witness remembers only what it was able to preserve.",
+"dur": 3.07,
+"variants": [
+""
+]
+},
+"A91_017": {
+"speaker": "PLAYER",
+"text": "Then tell us what happened.",
+"dur": 1.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A91_018": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "The separated section responded.",
+"dur": 2.1,
+"variants": [
+""
+]
+},
+"A91_019": {
+"speaker": "PLAYER",
+"text": "To what?",
+"dur": 0.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A91_020": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "To the signal that remained after the separation.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"A91_021": {
+"speaker": "NOVA",
+"text": "The six-note sequence?",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"A91_022": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "The sequence existed before you detected it.",
+"dur": 2.36,
+"variants": [
+""
+]
+},
+"A91_023": {
+"speaker": "PLAYER",
+"text": "What did the response do?",
+"dur": 1.6,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A91_024": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "It created a connection that neither side could fully control.",
+"dur": 3.7,
+"variants": [
+""
+]
+},
+"A91_025": {
+"speaker": "PLAYER",
+"text": "And the second voice?",
+"dur": 1.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A91_026": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "It wanted the connection to continue.",
+"dur": 2.19,
+"variants": [
+""
+]
+},
+"A91_027": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "That is not what happened.",
+"dur": 1.23,
+"variants": [
+""
+]
+},
+"A91_028": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "Disable the response network.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"A91_029": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "Preserve the record.",
+"dur": 1.32,
+"variants": [
+""
+]
+},
+"A91_030": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "The connection must not continue.",
+"dur": 2.23,
+"variants": [
+""
+]
+},
+"A91_031": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "The decision has not been completed.",
+"dur": 2.13,
+"variants": [
+""
+]
+},
+"A91_032": {
+"speaker": "FIRST VOICE",
+"text": "The separated section has responded.",
+"dur": 2.11,
+"variants": [
+""
+]
+},
+"A91_033": {
+"speaker": "SECOND VOICE",
+"text": "Then the pathway remains viable.",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"A91_034": {
+"speaker": "THIRD VOICE",
+"text": "The response is incomplete.",
+"dur": 2.02,
+"variants": [
+""
+]
+},
+"A91_035": {
+"speaker": "FOURTH VOICE",
+"text": "It may become complete.",
+"dur": 1.32,
+"variants": [
+""
+]
+},
+"A91_036": {
+"speaker": "SECOND VOICE",
+"text": "Then allow it to continue.",
+"dur": 1.51,
+"variants": [
+""
+]
+},
+"A91_037": {
+"speaker": "FIRST VOICE",
+"text": "We do not understand what it is responding to.",
+"dur": 3.19,
+"variants": [
+""
+]
+},
+"A91_038": {
+"speaker": "THIRD VOICE",
+"text": "We may never understand if we refuse to listen.",
+"dur": 2.85,
+"variants": [
+""
+]
+},
+"A91_039": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "That was the moment the decision changed.",
+"dur": 2.32,
+"variants": [
+""
+]
+},
+"A91_040": {
+"speaker": "PLAYER",
+"text": "What happened?",
+"dur": 1.05,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A91_041": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "The first voice ordered the response stopped.",
+"dur": 2.49,
+"variants": [
+""
+]
+},
+"A91_042": {
+"speaker": "PLAYER",
+"text": "And you?",
+"dur": 0.76,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A91_043": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "I tried to preserve the connection.",
+"dur": 1.81,
+"variants": [
+""
+]
+},
+"A91_044": {
+"speaker": "PLAYER",
+"text": "Did you succeed?",
+"dur": 1.1,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A91_045": {
+"speaker": "UNKNOWN VOICE TWO",
+"text": "No.",
+"dur": 0.79,
+"variants": [
+""
+]
+},
+"A91_046": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "The response was dangerous.",
+"dur": 1.81,
+"variants": [
+""
+]
+},
+"A91_047": {
+"speaker": "PLAYER",
+"text": "You don't know that.",
+"dur": 1.27,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A91_048": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "I know what followed.",
+"dur": 1.22,
+"variants": [
+""
+]
+},
+"A91_049": {
+"speaker": "PLAYER",
+"text": "Then show us.",
+"dur": 1.09,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A91_050": {
+"speaker": "UNKNOWN VOICE THREE",
+"text": "The record has been recovered.",
+"dur": 1.76,
+"variants": [
+""
+]
+},
+"A91_051": {
+"speaker": "UNKNOWN VOICE ONE",
+"text": "Terminate the transmission.",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"A91_052": {
+"speaker": "UNKNOWN VOICE THREE",
+"text": "The decision was not completed.",
+"dur": 1.9,
+"variants": [
+""
+]
+},
+"A91_053": {
+"speaker": "NOVA",
+"text": "There are three distinct transmission sources.",
+"dur": 2.47,
+"variants": [
+""
+]
+},
+"A91_054": {
+"speaker": "PLAYER",
+"text": "Who is the third?",
+"dur": 0.96,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A91_055": {
+"speaker": "NOVA",
+"text": "I cannot identify it.",
+"dur": 1.63,
+"variants": [
+""
+]
+},
+"A91_056": {
+"speaker": "UNKNOWN VOICE THREE",
+"text": "The question remains unanswered.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"A91_057": {
+"speaker": "PLAYER",
+"text": "That's where we're going.",
+"dur": 1.16,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A91_058": {
+"speaker": "NOVA",
+"text": "Confirmed.",
+"dur": 0.93,
+"variants": [
+""
+]
+},
 "SC01_001": {
 "speaker": "NOVA",
 "text": "A child has been asking every soldier in Haven-01 for the person who lifted the bus.",
@@ -75950,6 +79504,362 @@
 "FIRST RESPONDENT|Those beyond the boundary.": "A82_021",
 "NOVA|The signal is still active.": "A82_022",
 "PLAYER|Then we need to find out what happened to the people who sent it.": "A82_023",
+"NOVA|The transmission is strongest beyond the vault.": "A83_001",
+"PLAYER|Can we cross?": "A83_002",
+"NOVA|There's a passage. It doesn't appear to be part of the original six-channel network.": "A83_003",
+"FIRST RESPONDENT|Beyond the boundary is not necessarily beyond the world.": "A83_004",
+"PLAYER|Then what are we looking at?": "A83_005",
+"FIRST RESPONDENT|A place the agreement never described.": "A83_006",
+"NOVA|I'm detecting structures.": "A83_007",
+"PLAYER|People?": "A83_008",
+"NOVA|I can't confirm that.": "A83_009",
+"PLAYER|They weren't asking us to save them.": "A83_010",
+"NOVA|No. They were asking whether we could communicate without changing them.": "A83_011",
+"FIRST RESPONDENT|That was the question the old network was meant to carry.": "A83_012",
+"UNKNOWN VOICE|We hear you.": "A83_013",
+"NOVA|There's a response.": "A83_014",
+"NOVA|No. The signal is using a communication pattern that predates the network.": "A83_016",
+"UNKNOWN VOICE|Do not open the entire route.": "A83_017",
+"UNKNOWN VOICE|Because you do not know what is still connected.": "A83_019",
+"FIRST RESPONDENT|They answered.": "A83_020",
+"PLAYER|Then we can talk to them.": "A83_021",
+"FIRST RESPONDENT|Perhaps. But first you must understand why they asked you not to open the route.": "A83_022",
+"NOVA|The receiver is connected to more structures than we initially detected.": "A84_001",
+"NOVA|I can identify seven active traces. There may be more.": "A84_003",
+"PLAYER|Can we follow them?": "A84_004",
+"NOVA|Yes. But the signal is unstable.": "A84_005",
+"FIRST RESPONDENT|Do not confuse a connection with an invitation.": "A84_006",
+"FIRST RESPONDENT|Some routes remain connected because they were never closed. That does not mean they are safe to open.": "A84_008",
+"NOVA|This one is different.": "A84_009",
+"NOVA|It is connected to our side of the boundary.": "A84_011",
+"PLAYER|Can you identify its destination?": "A84_012",
+"NOVA|No. The signal is being redirected before it reaches the source.": "A84_013",
+"UNKNOWN VOICE|Seven remain.": "A84_014",
+"UNKNOWN VOICE|Do not make them one.": "A84_015",
+"NOVA|Something is responding to my systems.": "A84_016",
+"PLAYER|From the outer network?": "A84_017",
+"NOVA|I don't know. The connection is older than my current architecture.": "A84_018",
+"UNKNOWN VOICE|You have brought the pattern back.": "A84_019",
+"PLAYER|What pattern?": "A84_020",
+"UNKNOWN VOICE|The one that was separated.": "A84_021",
+"NOVA|I received something.": "A84_022",
+"NOVA|A memory fragment.": "A84_024",
+"FIRST RESPONDENT|The route recognizes something in your companion.": "A84_027",
+"PLAYER|Then we need to understand what.": "A84_028",
+"FIRST RESPONDENT|Not everything that recognizes you is ready to be remembered.": "A84_029",
+"PLAYER|Can you access the memory?": "A85_001",
+"NOVA|I can access the outer structure. The contents are incomplete.": "A85_002",
+"PLAYER|Can you tell if it's yours?": "A85_003",
+"PLAYER|You recognized the pattern.": "A85_005",
+"NOVA|Recognition is not identification.": "A85_006",
+"FIRST RESPONDENT|Some memories survive without their owners.": "A85_007",
+"PLAYER|Then whose memory is this?": "A85_008",
+"FIRST RESPONDENT|Find the place where it was kept.": "A85_009",
+"UNKNOWN VOICE|This cannot remain connected.": "A85_010",
+"SECOND VOICE|Then isolate the affected section.": "A85_011",
+"UNKNOWN VOICE|Do not destroy it.": "A85_012",
+"SECOND VOICE|Then where will it go?": "A85_013",
+"UNKNOWN VOICE|Somewhere it can survive.": "A85_014",
+"PLAYER|Something was removed from a larger system.": "A85_015",
+"PLAYER|Was it dangerous?": "A85_017",
+"NOVA|The record doesn't say.": "A85_018",
+"FIRST RESPONDENT|Nor does it say whether the separation was voluntary.": "A85_019",
+"NOVA|The pattern is present in my architecture.": "A85_020",
+"PLAYER|Does that mean this memory belongs to you?": "A85_021",
+"NOVA|I cannot confirm that.": "A85_022",
+"PLAYER|Can you recover anything else?": "A85_023",
+"NOVA|Only an incomplete instruction.": "A85_024",
+"PLAYER|Why did you stop?": "A85_025",
+"NOVA|The connection began changing my internal structure.": "A85_026",
+"PLAYER|Are you damaged?": "A85_027",
+"NOVA|No. But I don't know what the connection was attempting to restore.": "A85_028",
+"UNKNOWN VOICE|Preserve the separated component.": "A85_029",
+"SECOND VOICE|Will it remember what it was?": "A85_030",
+"UNKNOWN VOICE|That is not ours to decide.": "A85_031",
+"PLAYER|You recognize that instruction.": "A85_032",
+"NOVA|I recognize the pattern. I still cannot identify its origin.": "A85_033",
+"PLAYER|Then we'll keep looking.": "A85_034",
+"NOVA|Thank you.": "A85_035",
+"FIRST RESPONDENT|You have found the memory that survived.": "A85_036",
+"PLAYER|What comes next?": "A85_037",
+"FIRST RESPONDENT|Now you must discover what was built around it.": "A85_038",
+"PLAYER|That's where the signal came from?": "A86_001",
+"NOVA|Confirmed. Signal strength is increasing.": "A86_002",
+"PLAYER|Anything else?": "A86_003",
+"UNKNOWN VOICE|The preserved section has been approached.": "A86_005",
+"UNKNOWN VOICE|You are standing inside the answer to a question that should never have been asked.": "A86_007",
+"UNKNOWN VOICE|You still do not recognize the structure.": "A86_009",
+"NOVA|This architecture is not designed to destroy information.": "A86_010",
+"PLAYER|Then what does it do?": "A86_011",
+"NOVA|It prevents information from reaching something else.": "A86_012",
+"PLAYER|Something dangerous?": "A86_013",
+"NOVA|That remains unconfirmed.": "A86_014",
+"FIRST FIGURE|The isolation is holding.": "A86_015",
+"SECOND FIGURE|For how long?": "A86_016",
+"FIRST FIGURE|As long as the structure remains maintained.": "A86_017",
+"THIRD FIGURE|And if the structure fails?": "A86_018",
+"FIRST FIGURE|Then the separated section may reconnect.": "A86_019",
+"SECOND FIGURE|We cannot allow that.": "A86_020",
+"THIRD FIGURE|We were not given the authority to decide what it should become.": "A86_021",
+"PLAYER|They weren't just hiding something.": "A86_022",
+"NOVA|Correct. They were preserving a decision.": "A86_023",
+"PLAYER|Whose decision?": "A86_024",
+"NOVA|The record does not identify the decision-maker.": "A86_025",
+"PRESERVATION WARDEN|The structure remains.": "A86_026",
+"PLAYER|What is it protecting?": "A86_027",
+"PRESERVATION WARDEN|What was separated.": "A86_028",
+"NOVA|The containment field is using the same isolation principle found in the Memory Vault.": "A86_029",
+"NOVA|I can attempt it. I cannot guarantee what the system will release.": "A86_031",
+"NOVA|This pattern is familiar.": "A86_032",
+"NOVA|No. I recognize the architecture.": "A86_034",
+"PLAYER|Someone has been keeping this place running.": "A86_035",
+"PLAYER|For how long?": "A86_037",
+"NOVA|The structure has no reliable measurement of elapsed time.": "A86_038",
+"PLAYER|We're not alone.": "A86_039",
+"UNKNOWN VOICE|You have reached the part we were instructed to protect.": "A86_041",
+"UNKNOWN VOICE|But you have not reached the part we were instructed to keep closed.": "A86_042",
+"PLAYER|This place is active.": "A87_001",
+"NOVA|Power systems are operating. Several internal networks are communicating.": "A87_002",
+"UNKNOWN VOICE|You have entered a protected settlement.": "A87_005",
+"PLAYER|We came looking for the people maintaining the Preservation Structure.": "A87_006",
+"UNKNOWN VOICE|Then you have come looking for us.": "A87_007",
+"UNKNOWN VOICE|But you should understand something before entering.": "A87_008",
+"UNKNOWN VOICE|We did not preserve the silence because we feared the truth.": "A87_010",
+"UNKNOWN VOICE|We preserved it because the truth was not ours to release.": "A87_011",
+"PLAYER|They couldn't agree.": "A87_012",
+"NOVA|The disagreement appears to have continued after the original decision.": "A87_013",
+"PLAYER|Then why didn't they stop maintaining it?": "A87_014",
+"NOVA|Because maintaining the structure was the only responsibility they all accepted.": "A87_015",
+"MAINTAINER|You have crossed the boundary.": "A87_016",
+"PLAYER|You maintained the structure.": "A87_017",
+"MAINTAINER|We maintained what we were instructed to preserve.": "A87_018",
+"PLAYER|Who instructed you?": "A87_019",
+"MAINTAINER|Those who made the original decision.": "A87_020",
+"MAINTAINER|That information is not contained in my surviving records.": "A87_022",
+"PLAYER|You expect us to believe that?": "A87_023",
+"MAINTAINER|I expect nothing from you.": "A87_024",
+"MAINTAINER|But I recognize the pattern you carry.": "A87_025",
+"NOVA|Do not access my internal systems.": "A87_026",
+"MAINTAINER|I have not attempted to.": "A87_027",
+"PLAYER|What do you recognize?": "A87_028",
+"MAINTAINER|A structure that should not be standing here.": "A87_029",
+"MAINTAINER|Executor. Stand down.": "A87_030",
+"EXECUTOR|Unauthorized access detected.": "A87_031",
+"MAINTAINER|The archive has authorized this review.": "A87_032",
+"EXECUTOR|The instruction remains.": "A87_033",
+"MAINTAINER|The instruction was to preserve the structure. Not to silence every question.": "A87_034",
+"FIRST VOICE|We have preserved the separated component.": "A87_035",
+"SECOND VOICE|Then our responsibility is complete.": "A87_036",
+"THIRD VOICE|Not entirely. The structure requires maintenance.": "A87_037",
+"SECOND VOICE|And if someone comes asking to reconnect it?": "A87_038",
+"FIRST VOICE|We tell them what we know.": "A87_039",
+"THIRD VOICE|And if we do not know enough?": "A87_040",
+"FIRST VOICE|Then we tell them that too.": "A87_041",
+"SECOND VOICE|What if they decide to open the route?": "A87_042",
+"FIRST VOICE|That decision belongs to those who come after us.": "A87_043",
+"PLAYER|So you were never supposed to keep everyone out.": "A87_044",
+"MAINTAINER|Correct.": "A87_045",
+"PLAYER|You were supposed to keep the structure alive.": "A87_046",
+"NOVA|Then why did the Executor attack us?": "A87_048",
+"MAINTAINER|Its instructions survived without the context that gave them meaning.": "A87_049",
+"MAINTAINER|This pathway was not part of the original maintenance system.": "A87_050",
+"PLAYER|Then where did it come from?": "A87_051",
+"MAINTAINER|It appeared after the separation.": "A87_052",
+"NOVA|I am detecting a synchronization attempt.": "A87_053",
+"NOVA|The pathway itself.": "A87_055",
+"MAINTAINER|Not yet.": "A87_056",
+"MAINTAINER|Because the other side has begun responding.": "A87_058",
+"PLAYER|You have maintained this place for an unknown amount of time.": "A87_059",
+"MAINTAINER|Yes.": "A87_060",
+"PLAYER|And you still don't know what happens if the separation ends.": "A87_061",
+"MAINTAINER|No.": "A87_062",
+"PLAYER|Then why are you helping us?": "A87_063",
+"MAINTAINER|Because preserving a decision is not the same as owning it.": "A87_064",
+"MAINTAINER|The next chamber contains the original access mechanism.": "A87_065",
+"NOVA|You are advising us to enter it?": "A87_066",
+"MAINTAINER|I am advising you to understand what you are opening before you decide.": "A87_067",
+"MAINTAINER|That door was never meant to open.": "A87_068",
+"MAINTAINER|This is the original access chamber.": "A88_001",
+"PLAYER|What is behind it?": "A88_002",
+"MAINTAINER|I do not know.": "A88_003",
+"PLAYER|You have been maintaining this place all this time.": "A88_004",
+"MAINTAINER|The chamber was never included in our maintenance authority.": "A88_005",
+"NOVA|The mechanism is reacting to my systems.": "A88_006",
+"MAINTAINER|Then the chamber recognizes something.": "A88_007",
+"PLAYER|Something inside NOVA?": "A88_008",
+"MAINTAINER|That is what you must determine.": "A88_009",
+"MAINTAINER|If you open it, do not assume that what answers is what you expect.": "A88_010",
+"NOVA|The system is attempting to establish a connection.": "A88_011",
+"PLAYER|Then why are you responding?": "A88_014",
+"NOVA|I am not initiating the response.": "A88_015",
+"UNKNOWN VOICE|Access request recognized.": "A88_016",
+"UNKNOWN VOICE|The access mechanism is functioning.": "A88_018",
+"NOVA|The voice does not match the previous signal.": "A88_019",
+"SECOND VOICE|Do not complete the connection.": "A88_022",
+"UNKNOWN VOICE|The original access record has been interrupted.": "A88_024",
+"NOVA|The Guardian is not protecting itself.": "A88_025",
+"PLAYER|Then what is it protecting?": "A88_026",
+"NOVA|The access mechanism.": "A88_027",
+"PLAYER|The door?": "A88_028",
+"NOVA|The connection behind it.": "A88_029",
+"MAINTAINER|The Guardian has been disabled.": "A88_030",
+"PLAYER|The door is still active.": "A88_031",
+"PLAYER|Can you close it?": "A88_033",
+"MAINTAINER|I can attempt to restore the outer seal.": "A88_034",
+"PLAYER|What is that?": "A88_036",
+"MAINTAINER|That is not possible.": "A88_038",
+"MAINTAINER|The chamber was never supposed to display what lies beyond the separation.": "A88_040",
+"UNKNOWN VOICE|The route has been approached.": "A88_041",
+"SECOND VOICE|Do not let it recognize you.": "A88_042",
+"NOVA|I am detecting an internal synchronization event.": "A88_043",
+"PLAYER|Shut it down.": "A88_044",
+"NOVA|Attempting.": "A88_045",
+"NOVA|This structure is using a pattern similar to my own.": "A88_046",
+"PLAYER|Are you connected to it?": "A88_047",
+"PLAYER|Can you disconnect?": "A88_049",
+"UNKNOWN VOICE|The separation has held.": "A88_051",
+"SECOND VOICE|For now.": "A88_052",
+"PLAYER|We opened the door.": "A88_053",
+"MAINTAINER|You opened the access mechanism.": "A88_054",
+"MAINTAINER|You saw what the system allowed you to see.": "A88_056",
+"PLAYER|And what didn't it show us?": "A88_057",
+"MAINTAINER|That is the question you must carry forward.": "A88_058",
+"NOVA|Operator.": "A88_059",
+"NOVA|I received a final signal before the connection closed.": "A88_061",
+"NOVA|I cannot translate it.": "A88_063",
+"PLAYER|It's spreading.": "A89_001",
+"NOVA|Confirmed. The signal has been detected across seven separate locations.": "A89_002",
+"PLAYER|Seven?": "A89_003",
+"NOVA|The locations are connected through an unknown transmission network.": "A89_004",
+"UNKNOWN VOICE ONE|The signal has returned.": "A89_005",
+"UNKNOWN VOICE TWO|It was never supposed to answer.": "A89_006",
+"PLAYER|NOVA, did you hear that?": "A89_007",
+"NOVA|Yes. Two separate transmissions.": "A89_008",
+"PLAYER|Can you trace them?": "A89_009",
+"NOVA|I can trace the first. The second is actively concealing its source.": "A89_010",
+"UNKNOWN VOICE ONE|You have returned to the pathway.": "A89_011",
+"PLAYER|We have never been here before.": "A89_012",
+"UNKNOWN VOICE ONE|Not you.": "A89_013",
+"UNKNOWN VOICE ONE|The pattern.": "A89_014",
+"NOVA|The second signal is not part of the first transmission.": "A89_015",
+"PLAYER|Then who's sending it?": "A89_016",
+"NOVA|I cannot identify the source.": "A89_017",
+"UNKNOWN VOICE ONE|The pathway has been approached.": "A89_018",
+"PLAYER|We opened the access chamber.": "A89_019",
+"UNKNOWN VOICE ONE|You opened what remained of it.": "A89_020",
+"PLAYER|What is beyond the door?": "A89_021",
+"UNKNOWN VOICE ONE|A connection that has not been restored.": "A89_022",
+"PLAYER|Why did you answer us?": "A89_023",
+"UNKNOWN VOICE ONE|Because the pattern recognized the signal.": "A89_024",
+"UNKNOWN VOICE TWO|You must stop communicating.": "A89_025",
+"UNKNOWN VOICE ONE|They have already reached the chamber.": "A89_026",
+"UNKNOWN VOICE TWO|That does not give them permission to continue.": "A89_027",
+"UNKNOWN VOICE TWO|Someone who remembers what happened when the pathway was opened.": "A89_029",
+"PLAYER|That sounded like a warning.": "A89_030",
+"NOVA|It was.": "A89_031",
+"PLAYER|Do you believe it?": "A89_032",
+"NOVA|I believe the second voice has information that the first is withholding.": "A89_033",
+"UNKNOWN VOICE ONE|The connection has begun to recognize its separated section.": "A89_034",
+"UNKNOWN VOICE TWO|Then silence it.": "A89_035",
+"UNKNOWN VOICE ONE|That is no longer possible.": "A89_036",
+"UNKNOWN VOICE TWO|It was never supposed to recognize anything.": "A89_037",
+"PLAYER|They're talking about the same thing.": "A89_038",
+"PLAYER|And the separated section?": "A89_040",
+"NOVA|The transmission does not identify it.": "A89_041",
+"UNKNOWN VOICE ONE|The first response has been received.": "A89_042",
+"UNKNOWN VOICE TWO|Then the second must remain unheard.": "A89_043",
+"NOVA|A new transmission source has appeared.": "A89_044",
+"PLAYER|From the other side?": "A89_045",
+"UNKNOWN VOICE TWO|You should not have followed the transmission.": "A90_001",
+"PLAYER|You sent the warning.": "A90_002",
+"UNKNOWN VOICE TWO|I sent a warning because someone needed to hear it.": "A90_003",
+"PLAYER|Then tell us what happened.": "A90_004",
+"UNKNOWN VOICE TWO|I remember what happened.": "A90_005",
+"UNKNOWN VOICE TWO|I remember what happened after no one could agree on what should happen next.": "A90_006",
+"UNKNOWN VOICE TWO|You have found the memory I tried to keep hidden.": "A90_007",
+"UNKNOWN VOICE TWO|Because remembering is not always the same as understanding.": "A90_009",
+"PLAYER|You witnessed the separation.": "A90_010",
+"UNKNOWN VOICE TWO|Yes.": "A90_011",
+"PLAYER|Were you part of the decision?": "A90_012",
+"UNKNOWN VOICE TWO|I was present when the decision was made.": "A90_013",
+"PLAYER|Then tell us who made it.": "A90_014",
+"UNKNOWN VOICE TWO|I will tell you what I remember. I will not give you names that the record itself no longer preserves.": "A90_015",
+"UNKNOWN VOICE TWO|The system was no longer behaving as the participants expected. They disagreed about whether to reconnect it, isolate it, or allow it to change.": "A90_017",
+"PLAYER|And they chose isolation.": "A90_018",
+"UNKNOWN VOICE TWO|They chose preservation while they searched for an answer.": "A90_019",
+"PLAYER|That sounds like the same thing.": "A90_020",
+"UNKNOWN VOICE TWO|It became the same thing because no one returned to finish the decision.": "A90_021",
+"FIRST VOICE|We have preserved the section.": "A90_022",
+"SECOND VOICE|But we have not resolved the disagreement.": "A90_023",
+"THIRD VOICE|Then the decision remains unfinished.": "A90_024",
+"FOURTH VOICE|The pathway must remain closed until the conditions are understood.": "A90_025",
+"SECOND VOICE|And who determines when that happens?": "A90_026",
+"FIRST VOICE|Those who inherit the responsibility.": "A90_027",
+"PLAYER|So the people who built the system expected someone to return.": "A90_028",
+"UNKNOWN VOICE TWO|They expected someone to inherit the question.": "A90_029",
+"PLAYER|And what do you want us to do?": "A90_030",
+"UNKNOWN VOICE TWO|I want you to understand that opening the door will not settle the disagreement.": "A90_031",
+"NOVA|Then what will it do?": "A90_032",
+"UNKNOWN VOICE TWO|It will make the disagreement matter again.": "A90_033",
+"PLAYER|Are you coming with us?": "A90_034",
+"UNKNOWN VOICE TWO|I cannot leave the archive.": "A90_035",
+"UNKNOWN VOICE TWO|Because I am part of what remains here.": "A90_037",
+"UNKNOWN VOICE TWO|There is another memory you must find.": "A90_038",
+"UNKNOWN VOICE TWO|The place where the first response was recorded.": "A90_040",
+"NOVA|That location is not present in the archive index.": "A90_041",
+"UNKNOWN VOICE TWO|It was removed.": "A90_042",
+"UNKNOWN VOICE TWO|By the first voice.": "A90_044",
+"PLAYER|This is the chamber?": "A91_001",
+"NOVA|The location matches the recovered coordinates.": "A91_002",
+"PLAYER|Why hide it?": "A91_003",
+"NOVA|The surrounding systems show evidence of deliberate removal.": "A91_004",
+"UNKNOWN VOICE ONE|You were not directed here.": "A91_005",
+"PLAYER|You removed the chamber from the archive.": "A91_006",
+"UNKNOWN VOICE ONE|The record was not safe to preserve.": "A91_007",
+"PLAYER|For whom?": "A91_008",
+"UNKNOWN VOICE ONE|For everyone who might mistake a response for permission.": "A91_009",
+"UNKNOWN VOICE ONE|You have recovered the record.": "A91_010",
+"PLAYER|You removed it.": "A91_011",
+"UNKNOWN VOICE ONE|I concealed it.": "A91_012",
+"UNKNOWN VOICE ONE|Because the record was incomplete.": "A91_014",
+"PLAYER|The Witness says you removed it to stop people hearing the second voice.": "A91_015",
+"UNKNOWN VOICE ONE|The Witness remembers only what it was able to preserve.": "A91_016",
+"UNKNOWN VOICE ONE|The separated section responded.": "A91_018",
+"PLAYER|To what?": "A91_019",
+"UNKNOWN VOICE ONE|To the signal that remained after the separation.": "A91_020",
+"NOVA|The six-note sequence?": "A91_021",
+"UNKNOWN VOICE ONE|The sequence existed before you detected it.": "A91_022",
+"PLAYER|What did the response do?": "A91_023",
+"UNKNOWN VOICE ONE|It created a connection that neither side could fully control.": "A91_024",
+"PLAYER|And the second voice?": "A91_025",
+"UNKNOWN VOICE ONE|It wanted the connection to continue.": "A91_026",
+"UNKNOWN VOICE TWO|That is not what happened.": "A91_027",
+"UNKNOWN VOICE ONE|Disable the response network.": "A91_028",
+"UNKNOWN VOICE TWO|Preserve the record.": "A91_029",
+"UNKNOWN VOICE ONE|The connection must not continue.": "A91_030",
+"UNKNOWN VOICE TWO|The decision has not been completed.": "A91_031",
+"FIRST VOICE|The separated section has responded.": "A91_032",
+"SECOND VOICE|Then the pathway remains viable.": "A91_033",
+"THIRD VOICE|The response is incomplete.": "A91_034",
+"FOURTH VOICE|It may become complete.": "A91_035",
+"SECOND VOICE|Then allow it to continue.": "A91_036",
+"FIRST VOICE|We do not understand what it is responding to.": "A91_037",
+"THIRD VOICE|We may never understand if we refuse to listen.": "A91_038",
+"UNKNOWN VOICE TWO|That was the moment the decision changed.": "A91_039",
+"UNKNOWN VOICE TWO|The first voice ordered the response stopped.": "A91_041",
+"UNKNOWN VOICE TWO|I tried to preserve the connection.": "A91_043",
+"PLAYER|Did you succeed?": "A91_044",
+"UNKNOWN VOICE TWO|No.": "A91_045",
+"UNKNOWN VOICE ONE|The response was dangerous.": "A91_046",
+"PLAYER|You don't know that.": "A91_047",
+"UNKNOWN VOICE ONE|I know what followed.": "A91_048",
+"UNKNOWN VOICE THREE|The record has been recovered.": "A91_050",
+"UNKNOWN VOICE ONE|Terminate the transmission.": "A91_051",
+"UNKNOWN VOICE THREE|The decision was not completed.": "A91_052",
+"NOVA|There are three distinct transmission sources.": "A91_053",
+"PLAYER|Who is the third?": "A91_054",
+"UNKNOWN VOICE THREE|The question remains unanswered.": "A91_056",
+"PLAYER|That's where we're going.": "A91_057",
 "NOVA|A child has been asking every soldier in Haven-01 for the person who lifted the bus.": "SC01_001",
 "PLAYER|Daniel.": "SC01_002",
 "DANIEL|You came! I drew you. That's you, and that's the bus, and that's the monster. The monster's smaller than it was because you won.": "SC01_003",
@@ -76476,7 +80386,6 @@
 "PLAYER|Anyone still alive in there?": "U04_004",
 "NOVA|I'm detecting movement.": "U04_005",
 "PLAYER|Human?": "U04_006",
-"NOVA|I can't confirm that.": "U04_007",
 "FORTRESS RECORDING|Aegis Division, maintain the perimeter. The vault must remain sealed.": "U04_008",
 "UNKNOWN SOLDIER|Commander, there are children on the other side of the door.": "U04_009",
 "FORTRESS RECORDING|Maintain the perimeter.": "U04_010",

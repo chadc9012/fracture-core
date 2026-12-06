@@ -79,7 +79,16 @@
   "79-the-boundary-keeper": "astravore",
   "80-the-route-executioner": "lockdown-warden",
   "81-the-reconnection-sentine": "fracture-commander",
-  "82-the-first-witness": "subject-zero"
+  "82-the-first-witness": "subject-zero",
+  "83-the-expanse-guardian": "outer-seal-guardian",
+  "84-the-connected-warden": "relay-guardian",
+  "85-the-memory-guardian": "archive-warden",
+  "86-the-preservation-warden": "fracture-guardian",
+  "87-the-silent-executor": "ascendant-construct",
+  "88-the-threshold-guardian": "colossus",
+  "89-the-resonance-devourer": "outer-seal-guardian",
+  "90-the-echo-custodian": "relay-guardian",
+  "91-the-erasure-engine": "archive-warden"
  },
  "source": "The owner's Chapter 1 screenplays (Nov 22), Missions 2–7, every spoken line verbatim in the script's order (tools/campaign/aftershock.py); Missions 8 onward from tools/campaign/story/ch*.py. Mission 1 is Mission 01 (scripts/mission/mission_01.gd).",
  "missions": [
@@ -12609,6 +12618,1264 @@
       "A82_021",
       "A82_022",
       "A82_023"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "83",
+   "title": "The World Beyond the Boundary",
+   "region": "First Boundary Vault — The Outer Expanse",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    7,
+    "The Unwritten Beginning"
+   ],
+   "chapters": [
+    {
+     "id": "A83A",
+     "title": "Crossing the Line",
+     "location": "FIRST BOUNDARY VAULT — THE OUTER EXPANSE",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "crossing_the_line",
+     "open": [
+      "A83_001",
+      "A83_002",
+      "A83_003",
+      "A83_004",
+      "A83_005",
+      "A83_006",
+      "A83_007",
+      "A83_008",
+      "A83_009"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A83B",
+     "title": "Survey the Outer Expanse",
+     "location": "FIRST BOUNDARY VAULT — THE OUTER EXPANSE",
+     "kind": "trace",
+     "to": "sr-fracture",
+     "label": "Survey the Outer Expanse",
+     "music": "survey_the_outer_expanse",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A83C",
+     "title": "Find the Source of the Transmission",
+     "location": "FIRST BOUNDARY VAULT — THE OUTER EXPANSE",
+     "kind": "trace",
+     "to": "sr-echo",
+     "label": "Find the Source of the Transmission",
+     "music": "find_the_source_of_the_trans",
+     "open": [],
+     "close": [
+      "A83_010",
+      "A83_011",
+      "A83_012"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A83D",
+     "title": "Investigate the Empty Settlement",
+     "location": "FIRST BOUNDARY VAULT — THE OUTER EXPANSE",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Investigate the Empty Settlement",
+     "music": "investigate_the_empty_settle",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A83E",
+     "title": "Activate the Outer Receiver",
+     "location": "FIRST BOUNDARY VAULT — THE OUTER EXPANSE",
+     "kind": "hack",
+     "to": "sr-spire",
+     "amount": 3,
+     "label": "Activate the Outer Receiver",
+     "music": "activate_the_outer_receiver",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A83F",
+     "title": "The Expanse Guardian",
+     "location": "FIRST BOUNDARY VAULT — THE OUTER EXPANSE",
+     "kind": "boss",
+     "boss": "83-the-expanse-guardian",
+     "boss_name": "The Expanse Guardian",
+     "label": "Defeat The Expanse Guardian",
+     "music": "the_expanse_guardian",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A83G",
+     "title": "Someone Answered",
+     "location": "FIRST BOUNDARY VAULT — THE OUTER EXPANSE",
+     "kind": "cutscene",
+     "music": "someone_answered",
+     "open": [
+      "A83_013",
+      "A83_014",
+      "A83_015",
+      "A83_016",
+      "A83_017",
+      "A83_018",
+      "A83_019",
+      "A83_020",
+      "A83_021",
+      "A83_022"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "84",
+   "title": "What Remains Connected",
+   "region": "Outer Expanse — The Connected Ruins",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    7,
+    "The Unwritten Beginning"
+   ],
+   "chapters": [
+    {
+     "id": "A84A",
+     "title": "The Warning",
+     "location": "OUTER EXPANSE — THE CONNECTED RUINS",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "the_warning",
+     "open": [
+      "A84_001",
+      "A84_002",
+      "A84_003",
+      "A84_004",
+      "A84_005",
+      "A84_006",
+      "A84_007",
+      "A84_008"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A84B",
+     "title": "Follow the Active Connections",
+     "location": "OUTER EXPANSE — THE CONNECTED RUINS",
+     "kind": "reach",
+     "to": "sr-fracture",
+     "label": "Follow the Active Connections",
+     "music": "follow_the_active_connection",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A84C",
+     "title": "Discover the Seven Connections",
+     "location": "OUTER EXPANSE — THE CONNECTED RUINS",
+     "kind": "trace",
+     "to": "sr-echo",
+     "label": "Discover the Seven Connections",
+     "music": "discover_the_seven_connectio",
+     "open": [],
+     "close": [
+      "A84_009",
+      "A84_010",
+      "A84_011",
+      "A84_012",
+      "A84_013"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A84D",
+     "title": "Restore the Central Connection",
+     "location": "OUTER EXPANSE — THE CONNECTED RUINS",
+     "kind": "hack",
+     "to": "sr-vault",
+     "amount": 3,
+     "label": "Restore the Central Connection",
+     "music": "restore_the_central_connecti",
+     "open": [],
+     "close": [
+      "A84_014",
+      "A84_015"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A84E",
+     "title": "Survive the Connection Collapse",
+     "location": "OUTER EXPANSE — THE CONNECTED RUINS",
+     "kind": "survive",
+     "to": "sr-spire",
+     "amount": 70,
+     "label": "Survive the Connection Collapse",
+     "music": "survive_the_connection_colla",
+     "open": [],
+     "close": [],
+     "stage": "street_battle"
+    },
+    {
+     "id": "A84F",
+     "title": "The Connected Warden",
+     "location": "OUTER EXPANSE — THE CONNECTED RUINS",
+     "kind": "boss",
+     "boss": "84-the-connected-warden",
+     "boss_name": "The Connected Warden",
+     "label": "Defeat The Connected Warden",
+     "music": "the_connected_warden",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A84G",
+     "title": "The Route That Knows NOVA",
+     "location": "OUTER EXPANSE — THE CONNECTED RUINS",
+     "kind": "cutscene",
+     "music": "the_route_that_knows_nova",
+     "open": [
+      "A84_016",
+      "A84_017",
+      "A84_018",
+      "A84_019",
+      "A84_020",
+      "A84_021",
+      "A84_022",
+      "A84_023",
+      "A84_024",
+      "A84_025",
+      "A84_026",
+      "A84_027",
+      "A84_028",
+      "A84_029"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "85",
+   "title": "The Memory That Was Separated",
+   "region": "Outer Expanse — The Memory Vault",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    7,
+    "The Unwritten Beginning"
+   ],
+   "chapters": [
+    {
+     "id": "A85A",
+     "title": "The Fragment",
+     "location": "OUTER EXPANSE — THE MEMORY VAULT",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "the_fragment",
+     "open": [
+      "A85_001",
+      "A85_002",
+      "A85_003",
+      "A85_004",
+      "A85_005",
+      "A85_006",
+      "A85_007",
+      "A85_008",
+      "A85_009"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A85B",
+     "title": "Enter the Memory Vault",
+     "location": "OUTER EXPANSE — THE MEMORY VAULT",
+     "kind": "reach",
+     "to": "sr-fracture",
+     "label": "Enter the Memory Vault",
+     "music": "enter_the_memory_vault",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A85C",
+     "title": "Reconstruct the Separated Memory",
+     "location": "OUTER EXPANSE — THE MEMORY VAULT",
+     "kind": "hack",
+     "to": "sr-echo",
+     "amount": 3,
+     "label": "Reconstruct the Separated Memory",
+     "music": "reconstruct_the_separated_me",
+     "open": [],
+     "close": [
+      "A85_010",
+      "A85_011",
+      "A85_012",
+      "A85_013",
+      "A85_014",
+      "A85_015",
+      "A85_016",
+      "A85_017",
+      "A85_018",
+      "A85_019"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A85D",
+     "title": "Examine NOVA's Pattern",
+     "location": "OUTER EXPANSE — THE MEMORY VAULT",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Examine NOVA's Pattern",
+     "music": "examine_nova_s_pattern",
+     "open": [],
+     "close": [
+      "A85_020",
+      "A85_021",
+      "A85_022",
+      "A85_023",
+      "A85_024",
+      "A85_025",
+      "A85_026",
+      "A85_027",
+      "A85_028"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A85E",
+     "title": "Protect the Memory Vault",
+     "location": "OUTER EXPANSE — THE MEMORY VAULT",
+     "kind": "survive",
+     "to": "sr-spire",
+     "amount": 70,
+     "label": "Protect the Memory Vault",
+     "music": "protect_the_memory_vault",
+     "open": [],
+     "close": [],
+     "stage": "street_battle"
+    },
+    {
+     "id": "A85F",
+     "title": "The Memory Guardian",
+     "location": "OUTER EXPANSE — THE MEMORY VAULT",
+     "kind": "boss",
+     "boss": "85-the-memory-guardian",
+     "boss_name": "The Memory Guardian",
+     "label": "Defeat The Memory Guardian",
+     "music": "the_memory_guardian",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A85G",
+     "title": "The Unfinished Instruction",
+     "location": "OUTER EXPANSE — THE MEMORY VAULT",
+     "kind": "cutscene",
+     "music": "the_unfinished_instruction",
+     "open": [
+      "A85_029",
+      "A85_030",
+      "A85_031",
+      "A85_032",
+      "A85_033",
+      "A85_034",
+      "A85_035",
+      "A85_036",
+      "A85_037",
+      "A85_038"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "86",
+   "title": "The Structure That Kept It",
+   "region": "Outer Expanse — The Preservation Structure",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    7,
+    "The Unwritten Beginning"
+   ],
+   "chapters": [
+    {
+     "id": "A86A",
+     "title": "A Structure Without a Foundation",
+     "location": "OUTER EXPANSE — THE PRESERVATION STRUCTURE",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "a_structure_without_a_founda",
+     "open": [
+      "A86_001",
+      "A86_002",
+      "A86_003",
+      "A86_004",
+      "A86_005",
+      "A86_006",
+      "A86_007",
+      "A86_008",
+      "A86_009"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A86B",
+     "title": "Cross the Outer Ring",
+     "location": "OUTER EXPANSE — THE PRESERVATION STRUCTURE",
+     "kind": "reach",
+     "to": "sr-fracture",
+     "label": "Cross the Outer Ring",
+     "music": "objective_a_cross_the_outer",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A86C",
+     "title": "Restore the Three Anchors",
+     "location": "OUTER EXPANSE — THE PRESERVATION STRUCTURE",
+     "kind": "hack",
+     "to": "sr-echo",
+     "amount": 3,
+     "label": "Restore the Three Anchors",
+     "music": "objective_b_restore_the_thre",
+     "open": [],
+     "close": [
+      "A86_010",
+      "A86_011",
+      "A86_012",
+      "A86_013",
+      "A86_014"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A86D",
+     "title": "Enter the Central Chamber",
+     "location": "OUTER EXPANSE — THE PRESERVATION STRUCTURE",
+     "kind": "reach",
+     "to": "sr-vault",
+     "label": "Enter the Central Chamber",
+     "music": "objective_c_enter_the_centra",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A86E",
+     "title": "The Maintained Promise",
+     "location": "OUTER EXPANSE — THE PRESERVATION STRUCTURE",
+     "kind": "cutscene",
+     "music": "the_maintained_promise",
+     "open": [
+      "A86_015",
+      "A86_016",
+      "A86_017",
+      "A86_018",
+      "A86_019",
+      "A86_020",
+      "A86_021",
+      "A86_022",
+      "A86_023",
+      "A86_024",
+      "A86_025"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A86F",
+     "title": "The Preservation Warden",
+     "location": "OUTER EXPANSE — THE PRESERVATION STRUCTURE",
+     "kind": "boss",
+     "boss": "86-the-preservation-warden",
+     "boss_name": "The Preservation Warden",
+     "label": "Defeat The Preservation Warden",
+     "music": "the_preservation_warden",
+     "open": [],
+     "close": [
+      "A86_026",
+      "A86_027",
+      "A86_028"
+     ],
+     "radio": [
+      "A86_029",
+      "A86_030",
+      "A86_031"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A86G",
+     "title": "The Central Revelation",
+     "location": "OUTER EXPANSE — THE PRESERVATION STRUCTURE",
+     "kind": "cutscene",
+     "music": "the_central_revelation",
+     "open": [
+      "A86_032",
+      "A86_033",
+      "A86_034",
+      "A86_035",
+      "A86_036",
+      "A86_037",
+      "A86_038",
+      "A86_039",
+      "A86_040",
+      "A86_041",
+      "A86_042"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "87",
+   "title": "The People Who Maintained the Silence",
+   "region": "Outer Expanse — The Silent Settlement",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    7,
+    "The Unwritten Beginning"
+   ],
+   "chapters": [
+    {
+     "id": "A87A",
+     "title": "The Settlement That Never Slept",
+     "location": "OUTER EXPANSE — THE SILENT SETTLEMENT",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "the_settlement_that_never_sl",
+     "open": [
+      "A87_001",
+      "A87_002",
+      "A87_003",
+      "A87_004",
+      "A87_005",
+      "A87_006",
+      "A87_007",
+      "A87_008",
+      "A87_009",
+      "A87_010",
+      "A87_011"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A87B",
+     "title": "Enter the Residential Quarter",
+     "location": "OUTER EXPANSE — THE SILENT SETTLEMENT",
+     "kind": "reach",
+     "to": "sr-fracture",
+     "label": "Enter the Residential Quarter",
+     "music": "objective_a_enter_the_reside",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A87C",
+     "title": "Restore the Assembly Hall",
+     "location": "OUTER EXPANSE — THE SILENT SETTLEMENT",
+     "kind": "hack",
+     "to": "sr-echo",
+     "amount": 3,
+     "label": "Restore the Assembly Hall",
+     "music": "objective_b_restore_the_asse",
+     "open": [],
+     "close": [
+      "A87_012",
+      "A87_013",
+      "A87_014",
+      "A87_015"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A87D",
+     "title": "Locate the Living Record",
+     "location": "OUTER EXPANSE — THE SILENT SETTLEMENT",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Locate the Living Record",
+     "music": "objective_c_locate_the_livin",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A87E",
+     "title": "The Maintainer",
+     "location": "OUTER EXPANSE — THE SILENT SETTLEMENT",
+     "kind": "cutscene",
+     "music": "the_maintainer",
+     "open": [
+      "A87_016",
+      "A87_017",
+      "A87_018",
+      "A87_019",
+      "A87_020",
+      "A87_021",
+      "A87_022",
+      "A87_023",
+      "A87_024",
+      "A87_025",
+      "A87_026",
+      "A87_027",
+      "A87_028",
+      "A87_029"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A87F",
+     "title": "The Silent Executor",
+     "location": "OUTER EXPANSE — THE SILENT SETTLEMENT",
+     "kind": "boss",
+     "boss": "87-the-silent-executor",
+     "boss_name": "The Silent Executor",
+     "label": "Defeat The Silent Executor",
+     "music": "the_silent_executor",
+     "open": [],
+     "close": [
+      "A87_030",
+      "A87_031",
+      "A87_032",
+      "A87_033",
+      "A87_034"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A87G",
+     "title": "The Recovered Record",
+     "location": "OUTER EXPANSE — THE SILENT SETTLEMENT",
+     "kind": "cutscene",
+     "music": "the_recovered_record",
+     "open": [
+      "A87_035",
+      "A87_036",
+      "A87_037",
+      "A87_038",
+      "A87_039",
+      "A87_040",
+      "A87_041",
+      "A87_042",
+      "A87_043",
+      "A87_044",
+      "A87_045",
+      "A87_046",
+      "A87_047",
+      "A87_048",
+      "A87_049",
+      "A87_050",
+      "A87_051",
+      "A87_052",
+      "A87_053",
+      "A87_054",
+      "A87_055",
+      "A87_056",
+      "A87_057",
+      "A87_058",
+      "A87_059",
+      "A87_060",
+      "A87_061",
+      "A87_062",
+      "A87_063",
+      "A87_064",
+      "A87_065",
+      "A87_066",
+      "A87_067",
+      "A87_068"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "88",
+   "title": "The Door That Was Never Meant to Open",
+   "region": "Outer Expanse — The Original Access Chamber",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    7,
+    "The Unwritten Beginning"
+   ],
+   "chapters": [
+    {
+     "id": "A88A",
+     "title": "The Final Approach",
+     "location": "OUTER EXPANSE — THE ORIGINAL ACCESS CHAMBER",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "the_final_approach",
+     "open": [
+      "A88_001",
+      "A88_002",
+      "A88_003",
+      "A88_004",
+      "A88_005",
+      "A88_006",
+      "A88_007",
+      "A88_008",
+      "A88_009",
+      "A88_010",
+      "A88_011",
+      "A88_012",
+      "A88_013",
+      "A88_014",
+      "A88_015",
+      "A88_016",
+      "A88_017",
+      "A88_018",
+      "A88_019",
+      "A88_020",
+      "A88_021",
+      "A88_022",
+      "A88_023",
+      "A88_024"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A88B",
+     "title": "The Threshold Guardian",
+     "location": "OUTER EXPANSE — THE ORIGINAL ACCESS CHAMBER",
+     "kind": "boss",
+     "boss": "88-the-threshold-guardian",
+     "boss_name": "The Threshold Guardian",
+     "label": "Defeat The Threshold Guardian",
+     "music": "the_threshold_guardian",
+     "open": [],
+     "close": [
+      "A88_025",
+      "A88_026",
+      "A88_027",
+      "A88_028",
+      "A88_029"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A88C",
+     "title": "But Not Completely",
+     "location": "OUTER EXPANSE — THE ORIGINAL ACCESS CHAMBER",
+     "kind": "cutscene",
+     "music": "but_not_completely",
+     "open": [
+      "A88_030",
+      "A88_031",
+      "A88_032",
+      "A88_033",
+      "A88_034",
+      "A88_035",
+      "A88_036",
+      "A88_037",
+      "A88_038",
+      "A88_039",
+      "A88_040",
+      "A88_041",
+      "A88_042",
+      "A88_043",
+      "A88_044",
+      "A88_045",
+      "A88_046",
+      "A88_047",
+      "A88_048",
+      "A88_049",
+      "A88_050",
+      "A88_051",
+      "A88_052",
+      "A88_053",
+      "A88_054",
+      "A88_055",
+      "A88_056",
+      "A88_057",
+      "A88_058",
+      "A88_059",
+      "A88_060",
+      "A88_061",
+      "A88_062",
+      "A88_063",
+      "A88_064"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "89",
+   "title": "The Signal That Answered Back",
+   "region": "Outer Expanse — The Resonance Fields",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    8,
+    "The Voices Beyond"
+   ],
+   "chapters": [
+    {
+     "id": "A89A",
+     "title": "The Signal Travels",
+     "location": "OUTER EXPANSE — THE RESONANCE FIELDS",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "the_signal_travels",
+     "open": [
+      "A89_001",
+      "A89_002",
+      "A89_003",
+      "A89_004",
+      "A89_005",
+      "A89_006",
+      "A89_007",
+      "A89_008",
+      "A89_009",
+      "A89_010"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A89B",
+     "title": "Locate the First Resonance Tower",
+     "location": "OUTER EXPANSE — THE RESONANCE FIELDS",
+     "kind": "trace",
+     "to": "sr-fracture",
+     "label": "Locate the First Resonance Tower",
+     "music": "locate_the_first_resonance_t",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A89C",
+     "title": "Restore the Signal Array",
+     "location": "OUTER EXPANSE — THE RESONANCE FIELDS",
+     "kind": "hack",
+     "to": "sr-echo",
+     "amount": 3,
+     "label": "Restore the Signal Array",
+     "music": "restore_the_signal_array",
+     "open": [],
+     "close": [
+      "A89_011",
+      "A89_012",
+      "A89_013",
+      "A89_014"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A89D",
+     "title": "Trace the Second Transmission",
+     "location": "OUTER EXPANSE — THE RESONANCE FIELDS",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Trace the Second Transmission",
+     "music": "trace_the_second_transmissio",
+     "open": [],
+     "close": [
+      "A89_015",
+      "A89_016",
+      "A89_017"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A89E",
+     "title": "Two Different Warnings",
+     "location": "OUTER EXPANSE — THE RESONANCE FIELDS",
+     "kind": "cutscene",
+     "music": "two_different_warnings",
+     "open": [
+      "A89_018",
+      "A89_019",
+      "A89_020",
+      "A89_021",
+      "A89_022",
+      "A89_023",
+      "A89_024",
+      "A89_025",
+      "A89_026",
+      "A89_027",
+      "A89_028",
+      "A89_029",
+      "A89_030",
+      "A89_031",
+      "A89_032",
+      "A89_033"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A89F",
+     "title": "The Resonance Devourer",
+     "location": "OUTER EXPANSE — THE RESONANCE FIELDS",
+     "kind": "boss",
+     "boss": "89-the-resonance-devourer",
+     "boss_name": "The Resonance Devourer",
+     "label": "Defeat The Resonance Devourer",
+     "music": "the_resonance_devourer",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A89G",
+     "title": "The Signal's True Message",
+     "location": "OUTER EXPANSE — THE RESONANCE FIELDS",
+     "kind": "cutscene",
+     "music": "the_signal_s_true_message",
+     "open": [
+      "A89_034",
+      "A89_035",
+      "A89_036",
+      "A89_037",
+      "A89_038",
+      "A89_039",
+      "A89_040",
+      "A89_041",
+      "A89_042",
+      "A89_043",
+      "A89_044",
+      "A89_045",
+      "A89_046"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "90",
+   "title": "The Voice That Remembered",
+   "region": "Outer Expanse — The Archive of Echoes",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    8,
+    "The Voices Beyond"
+   ],
+   "chapters": [
+    {
+     "id": "A90A",
+     "title": "A Memory That Continues",
+     "location": "OUTER EXPANSE — THE ARCHIVE OF ECHOES",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "a_memory_that_continues",
+     "open": [
+      "A90_001",
+      "A90_002",
+      "A90_003",
+      "A90_004",
+      "A90_005",
+      "A90_006"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A90B",
+     "title": "Enter the First Memory Hall",
+     "location": "OUTER EXPANSE — THE ARCHIVE OF ECHOES",
+     "kind": "reach",
+     "to": "sr-fracture",
+     "label": "Enter the First Memory Hall",
+     "music": "enter_the_first_memory_hall",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A90C",
+     "title": "Reconstruct the Sequence",
+     "location": "OUTER EXPANSE — THE ARCHIVE OF ECHOES",
+     "kind": "hack",
+     "to": "sr-echo",
+     "amount": 3,
+     "label": "Reconstruct the Sequence",
+     "music": "reconstruct_the_sequence",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A90D",
+     "title": "Defend the Memory Network",
+     "location": "OUTER EXPANSE — THE ARCHIVE OF ECHOES",
+     "kind": "survive",
+     "to": "sr-vault",
+     "amount": 70,
+     "label": "Defend the Memory Network",
+     "music": "defend_the_memory_network",
+     "open": [],
+     "close": [],
+     "stage": "street_battle"
+    },
+    {
+     "id": "A90E",
+     "title": "The Witness",
+     "location": "OUTER EXPANSE — THE ARCHIVE OF ECHOES",
+     "kind": "cutscene",
+     "music": "the_witness",
+     "open": [
+      "A90_007",
+      "A90_008",
+      "A90_009",
+      "A90_010",
+      "A90_011",
+      "A90_012",
+      "A90_013",
+      "A90_014",
+      "A90_015",
+      "A90_016",
+      "A90_017",
+      "A90_018",
+      "A90_019",
+      "A90_020",
+      "A90_021"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A90F",
+     "title": "The Echo Custodian",
+     "location": "OUTER EXPANSE — THE ARCHIVE OF ECHOES",
+     "kind": "boss",
+     "boss": "90-the-echo-custodian",
+     "boss_name": "The Echo Custodian",
+     "label": "Defeat The Echo Custodian",
+     "music": "the_echo_custodian",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A90G",
+     "title": "The Final Memory",
+     "location": "OUTER EXPANSE — THE ARCHIVE OF ECHOES",
+     "kind": "cutscene",
+     "music": "the_final_memory",
+     "open": [
+      "A90_022",
+      "A90_023",
+      "A90_024",
+      "A90_025",
+      "A90_026",
+      "A90_027",
+      "A90_028",
+      "A90_029",
+      "A90_030",
+      "A90_031",
+      "A90_032",
+      "A90_033",
+      "A90_034",
+      "A90_035",
+      "A90_036",
+      "A90_037",
+      "A90_038",
+      "A90_039",
+      "A90_040",
+      "A90_041",
+      "A90_042",
+      "A90_043",
+      "A90_044"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "91",
+   "title": "The Chamber They Erased",
+   "region": "Outer Expanse — The First Response Chamber",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    8,
+    "The Voices Beyond"
+   ],
+   "chapters": [
+    {
+     "id": "A91A",
+     "title": "A Place Without a Name",
+     "location": "OUTER EXPANSE — THE FIRST RESPONSE CHAMBER",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "a_place_without_a_name",
+     "open": [
+      "A91_001",
+      "A91_002",
+      "A91_003",
+      "A91_004",
+      "A91_005",
+      "A91_006",
+      "A91_007",
+      "A91_008",
+      "A91_009"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A91B",
+     "title": "Search the Outer Chamber",
+     "location": "OUTER EXPANSE — THE FIRST RESPONSE CHAMBER",
+     "kind": "trace",
+     "to": "sr-fracture",
+     "label": "Search the Outer Chamber",
+     "music": "search_the_outer_chamber",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A91C",
+     "title": "Restore the Recording Network",
+     "location": "OUTER EXPANSE — THE FIRST RESPONSE CHAMBER",
+     "kind": "hack",
+     "to": "sr-echo",
+     "amount": 3,
+     "label": "Restore the Recording Network",
+     "music": "restore_the_recording_networ",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A91D",
+     "title": "Reconstruct the First Response",
+     "location": "OUTER EXPANSE — THE FIRST RESPONSE CHAMBER",
+     "kind": "hack",
+     "to": "sr-vault",
+     "amount": 3,
+     "label": "Reconstruct the First Response",
+     "music": "reconstruct_the_first_respon",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A91E",
+     "title": "The First Voice Returns",
+     "location": "OUTER EXPANSE — THE FIRST RESPONSE CHAMBER",
+     "kind": "cutscene",
+     "music": "the_first_voice_returns",
+     "open": [
+      "A91_010",
+      "A91_011",
+      "A91_012",
+      "A91_013",
+      "A91_014",
+      "A91_015",
+      "A91_016",
+      "A91_017",
+      "A91_018",
+      "A91_019",
+      "A91_020",
+      "A91_021",
+      "A91_022",
+      "A91_023",
+      "A91_024",
+      "A91_025",
+      "A91_026",
+      "A91_027"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A91F",
+     "title": "The Erasure Engine",
+     "location": "OUTER EXPANSE — THE FIRST RESPONSE CHAMBER",
+     "kind": "boss",
+     "boss": "91-the-erasure-engine",
+     "boss_name": "The Erasure Engine",
+     "label": "Defeat The Erasure Engine",
+     "music": "the_erasure_engine",
+     "open": [],
+     "close": [
+      "A91_028",
+      "A91_029",
+      "A91_030",
+      "A91_031"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A91G",
+     "title": "The Original Response",
+     "location": "OUTER EXPANSE — THE FIRST RESPONSE CHAMBER",
+     "kind": "cutscene",
+     "music": "the_original_response",
+     "open": [
+      "A91_032",
+      "A91_033",
+      "A91_034",
+      "A91_035",
+      "A91_036",
+      "A91_037",
+      "A91_038",
+      "A91_039",
+      "A91_040",
+      "A91_041",
+      "A91_042",
+      "A91_043",
+      "A91_044",
+      "A91_045",
+      "A91_046",
+      "A91_047",
+      "A91_048",
+      "A91_049",
+      "A91_050",
+      "A91_051",
+      "A91_052",
+      "A91_053",
+      "A91_054",
+      "A91_055",
+      "A91_056",
+      "A91_057",
+      "A91_058"
      ],
      "close": [],
      "stage": "memory"
@@ -38404,6 +39671,2472 @@
    "mission": "82",
    "speaker": "PLAYER",
    "text": "Then we need to find out what happened to the people who sent it."
+  },
+  {
+   "id": "A83_001",
+   "mission": "83",
+   "speaker": "NOVA",
+   "text": "The transmission is strongest beyond the vault."
+  },
+  {
+   "id": "A83_002",
+   "mission": "83",
+   "speaker": "PLAYER",
+   "text": "Can we cross?"
+  },
+  {
+   "id": "A83_003",
+   "mission": "83",
+   "speaker": "NOVA",
+   "text": "There's a passage. It doesn't appear to be part of the original six-channel network."
+  },
+  {
+   "id": "A83_004",
+   "mission": "83",
+   "speaker": "FIRST RESPONDENT",
+   "text": "Beyond the boundary is not necessarily beyond the world."
+  },
+  {
+   "id": "A83_005",
+   "mission": "83",
+   "speaker": "PLAYER",
+   "text": "Then what are we looking at?"
+  },
+  {
+   "id": "A83_006",
+   "mission": "83",
+   "speaker": "FIRST RESPONDENT",
+   "text": "A place the agreement never described."
+  },
+  {
+   "id": "A83_007",
+   "mission": "83",
+   "speaker": "NOVA",
+   "text": "I'm detecting structures."
+  },
+  {
+   "id": "A83_008",
+   "mission": "83",
+   "speaker": "PLAYER",
+   "text": "People?"
+  },
+  {
+   "id": "A83_009",
+   "mission": "83",
+   "speaker": "NOVA",
+   "text": "I can't confirm that."
+  },
+  {
+   "id": "A83_010",
+   "mission": "83",
+   "speaker": "PLAYER",
+   "text": "They weren't asking us to save them."
+  },
+  {
+   "id": "A83_011",
+   "mission": "83",
+   "speaker": "NOVA",
+   "text": "No. They were asking whether we could communicate without changing them."
+  },
+  {
+   "id": "A83_012",
+   "mission": "83",
+   "speaker": "FIRST RESPONDENT",
+   "text": "That was the question the old network was meant to carry."
+  },
+  {
+   "id": "A83_013",
+   "mission": "83",
+   "speaker": "UNKNOWN VOICE",
+   "text": "We hear you."
+  },
+  {
+   "id": "A83_014",
+   "mission": "83",
+   "speaker": "NOVA",
+   "text": "There's a response."
+  },
+  {
+   "id": "A83_015",
+   "mission": "83",
+   "speaker": "PLAYER",
+   "text": "Can you identify it?"
+  },
+  {
+   "id": "A83_016",
+   "mission": "83",
+   "speaker": "NOVA",
+   "text": "No. The signal is using a communication pattern that predates the network."
+  },
+  {
+   "id": "A83_017",
+   "mission": "83",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Do not open the entire route."
+  },
+  {
+   "id": "A83_018",
+   "mission": "83",
+   "speaker": "PLAYER",
+   "text": "Why?"
+  },
+  {
+   "id": "A83_019",
+   "mission": "83",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Because you do not know what is still connected."
+  },
+  {
+   "id": "A83_020",
+   "mission": "83",
+   "speaker": "FIRST RESPONDENT",
+   "text": "They answered."
+  },
+  {
+   "id": "A83_021",
+   "mission": "83",
+   "speaker": "PLAYER",
+   "text": "Then we can talk to them."
+  },
+  {
+   "id": "A83_022",
+   "mission": "83",
+   "speaker": "FIRST RESPONDENT",
+   "text": "Perhaps. But first you must understand why they asked you not to open the route."
+  },
+  {
+   "id": "A84_001",
+   "mission": "84",
+   "speaker": "NOVA",
+   "text": "The receiver is connected to more structures than we initially detected."
+  },
+  {
+   "id": "A84_002",
+   "mission": "84",
+   "speaker": "PLAYER",
+   "text": "How many?"
+  },
+  {
+   "id": "A84_003",
+   "mission": "84",
+   "speaker": "NOVA",
+   "text": "I can identify seven active traces. There may be more."
+  },
+  {
+   "id": "A84_004",
+   "mission": "84",
+   "speaker": "PLAYER",
+   "text": "Can we follow them?"
+  },
+  {
+   "id": "A84_005",
+   "mission": "84",
+   "speaker": "NOVA",
+   "text": "Yes. But the signal is unstable."
+  },
+  {
+   "id": "A84_006",
+   "mission": "84",
+   "speaker": "FIRST RESPONDENT",
+   "text": "Do not confuse a connection with an invitation."
+  },
+  {
+   "id": "A84_007",
+   "mission": "84",
+   "speaker": "PLAYER",
+   "text": "What does that mean?"
+  },
+  {
+   "id": "A84_008",
+   "mission": "84",
+   "speaker": "FIRST RESPONDENT",
+   "text": "Some routes remain connected because they were never closed. That does not mean they are safe to open."
+  },
+  {
+   "id": "A84_009",
+   "mission": "84",
+   "speaker": "NOVA",
+   "text": "This one is different."
+  },
+  {
+   "id": "A84_010",
+   "mission": "84",
+   "speaker": "PLAYER",
+   "text": "Why?"
+  },
+  {
+   "id": "A84_011",
+   "mission": "84",
+   "speaker": "NOVA",
+   "text": "It is connected to our side of the boundary."
+  },
+  {
+   "id": "A84_012",
+   "mission": "84",
+   "speaker": "PLAYER",
+   "text": "Can you identify its destination?"
+  },
+  {
+   "id": "A84_013",
+   "mission": "84",
+   "speaker": "NOVA",
+   "text": "No. The signal is being redirected before it reaches the source."
+  },
+  {
+   "id": "A84_014",
+   "mission": "84",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Seven remain."
+  },
+  {
+   "id": "A84_015",
+   "mission": "84",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Do not make them one."
+  },
+  {
+   "id": "A84_016",
+   "mission": "84",
+   "speaker": "NOVA",
+   "text": "Something is responding to my systems."
+  },
+  {
+   "id": "A84_017",
+   "mission": "84",
+   "speaker": "PLAYER",
+   "text": "From the outer network?"
+  },
+  {
+   "id": "A84_018",
+   "mission": "84",
+   "speaker": "NOVA",
+   "text": "I don't know. The connection is older than my current architecture."
+  },
+  {
+   "id": "A84_019",
+   "mission": "84",
+   "speaker": "UNKNOWN VOICE",
+   "text": "You have brought the pattern back."
+  },
+  {
+   "id": "A84_020",
+   "mission": "84",
+   "speaker": "PLAYER",
+   "text": "What pattern?"
+  },
+  {
+   "id": "A84_021",
+   "mission": "84",
+   "speaker": "UNKNOWN VOICE",
+   "text": "The one that was separated."
+  },
+  {
+   "id": "A84_022",
+   "mission": "84",
+   "speaker": "NOVA",
+   "text": "I received something."
+  },
+  {
+   "id": "A84_023",
+   "mission": "84",
+   "speaker": "PLAYER",
+   "text": "What?"
+  },
+  {
+   "id": "A84_024",
+   "mission": "84",
+   "speaker": "NOVA",
+   "text": "A memory fragment."
+  },
+  {
+   "id": "A84_025",
+   "mission": "84",
+   "speaker": "PLAYER",
+   "text": "Whose?"
+  },
+  {
+   "id": "A84_026",
+   "mission": "84",
+   "speaker": "NOVA",
+   "text": "I don't know."
+  },
+  {
+   "id": "A84_027",
+   "mission": "84",
+   "speaker": "FIRST RESPONDENT",
+   "text": "The route recognizes something in your companion."
+  },
+  {
+   "id": "A84_028",
+   "mission": "84",
+   "speaker": "PLAYER",
+   "text": "Then we need to understand what."
+  },
+  {
+   "id": "A84_029",
+   "mission": "84",
+   "speaker": "FIRST RESPONDENT",
+   "text": "Not everything that recognizes you is ready to be remembered."
+  },
+  {
+   "id": "A85_001",
+   "mission": "85",
+   "speaker": "PLAYER",
+   "text": "Can you access the memory?"
+  },
+  {
+   "id": "A85_002",
+   "mission": "85",
+   "speaker": "NOVA",
+   "text": "I can access the outer structure. The contents are incomplete."
+  },
+  {
+   "id": "A85_003",
+   "mission": "85",
+   "speaker": "PLAYER",
+   "text": "Can you tell if it's yours?"
+  },
+  {
+   "id": "A85_004",
+   "mission": "85",
+   "speaker": "NOVA",
+   "text": "I don't know."
+  },
+  {
+   "id": "A85_005",
+   "mission": "85",
+   "speaker": "PLAYER",
+   "text": "You recognized the pattern."
+  },
+  {
+   "id": "A85_006",
+   "mission": "85",
+   "speaker": "NOVA",
+   "text": "Recognition is not identification."
+  },
+  {
+   "id": "A85_007",
+   "mission": "85",
+   "speaker": "FIRST RESPONDENT",
+   "text": "Some memories survive without their owners."
+  },
+  {
+   "id": "A85_008",
+   "mission": "85",
+   "speaker": "PLAYER",
+   "text": "Then whose memory is this?"
+  },
+  {
+   "id": "A85_009",
+   "mission": "85",
+   "speaker": "FIRST RESPONDENT",
+   "text": "Find the place where it was kept."
+  },
+  {
+   "id": "A85_010",
+   "mission": "85",
+   "speaker": "UNKNOWN VOICE",
+   "text": "This cannot remain connected."
+  },
+  {
+   "id": "A85_011",
+   "mission": "85",
+   "speaker": "SECOND VOICE",
+   "text": "Then isolate the affected section."
+  },
+  {
+   "id": "A85_012",
+   "mission": "85",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Do not destroy it."
+  },
+  {
+   "id": "A85_013",
+   "mission": "85",
+   "speaker": "SECOND VOICE",
+   "text": "Then where will it go?"
+  },
+  {
+   "id": "A85_014",
+   "mission": "85",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Somewhere it can survive."
+  },
+  {
+   "id": "A85_015",
+   "mission": "85",
+   "speaker": "PLAYER",
+   "text": "Something was removed from a larger system."
+  },
+  {
+   "id": "A85_016",
+   "mission": "85",
+   "speaker": "NOVA",
+   "text": "Yes."
+  },
+  {
+   "id": "A85_017",
+   "mission": "85",
+   "speaker": "PLAYER",
+   "text": "Was it dangerous?"
+  },
+  {
+   "id": "A85_018",
+   "mission": "85",
+   "speaker": "NOVA",
+   "text": "The record doesn't say."
+  },
+  {
+   "id": "A85_019",
+   "mission": "85",
+   "speaker": "FIRST RESPONDENT",
+   "text": "Nor does it say whether the separation was voluntary."
+  },
+  {
+   "id": "A85_020",
+   "mission": "85",
+   "speaker": "NOVA",
+   "text": "The pattern is present in my architecture."
+  },
+  {
+   "id": "A85_021",
+   "mission": "85",
+   "speaker": "PLAYER",
+   "text": "Does that mean this memory belongs to you?"
+  },
+  {
+   "id": "A85_022",
+   "mission": "85",
+   "speaker": "NOVA",
+   "text": "I cannot confirm that."
+  },
+  {
+   "id": "A85_023",
+   "mission": "85",
+   "speaker": "PLAYER",
+   "text": "Can you recover anything else?"
+  },
+  {
+   "id": "A85_024",
+   "mission": "85",
+   "speaker": "NOVA",
+   "text": "Only an incomplete instruction."
+  },
+  {
+   "id": "A85_025",
+   "mission": "85",
+   "speaker": "PLAYER",
+   "text": "Why did you stop?"
+  },
+  {
+   "id": "A85_026",
+   "mission": "85",
+   "speaker": "NOVA",
+   "text": "The connection began changing my internal structure."
+  },
+  {
+   "id": "A85_027",
+   "mission": "85",
+   "speaker": "PLAYER",
+   "text": "Are you damaged?"
+  },
+  {
+   "id": "A85_028",
+   "mission": "85",
+   "speaker": "NOVA",
+   "text": "No. But I don't know what the connection was attempting to restore."
+  },
+  {
+   "id": "A85_029",
+   "mission": "85",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Preserve the separated component."
+  },
+  {
+   "id": "A85_030",
+   "mission": "85",
+   "speaker": "SECOND VOICE",
+   "text": "Will it remember what it was?"
+  },
+  {
+   "id": "A85_031",
+   "mission": "85",
+   "speaker": "UNKNOWN VOICE",
+   "text": "That is not ours to decide."
+  },
+  {
+   "id": "A85_032",
+   "mission": "85",
+   "speaker": "PLAYER",
+   "text": "You recognize that instruction."
+  },
+  {
+   "id": "A85_033",
+   "mission": "85",
+   "speaker": "NOVA",
+   "text": "I recognize the pattern. I still cannot identify its origin."
+  },
+  {
+   "id": "A85_034",
+   "mission": "85",
+   "speaker": "PLAYER",
+   "text": "Then we'll keep looking."
+  },
+  {
+   "id": "A85_035",
+   "mission": "85",
+   "speaker": "NOVA",
+   "text": "Thank you."
+  },
+  {
+   "id": "A85_036",
+   "mission": "85",
+   "speaker": "FIRST RESPONDENT",
+   "text": "You have found the memory that survived."
+  },
+  {
+   "id": "A85_037",
+   "mission": "85",
+   "speaker": "PLAYER",
+   "text": "What comes next?"
+  },
+  {
+   "id": "A85_038",
+   "mission": "85",
+   "speaker": "FIRST RESPONDENT",
+   "text": "Now you must discover what was built around it."
+  },
+  {
+   "id": "A86_001",
+   "mission": "86",
+   "speaker": "PLAYER",
+   "text": "That's where the signal came from?"
+  },
+  {
+   "id": "A86_002",
+   "mission": "86",
+   "speaker": "NOVA",
+   "text": "Confirmed. Signal strength is increasing."
+  },
+  {
+   "id": "A86_003",
+   "mission": "86",
+   "speaker": "PLAYER",
+   "text": "Anything else?"
+  },
+  {
+   "id": "A86_004",
+   "mission": "86",
+   "speaker": "NOVA",
+   "text": "The structure is responding to my presence."
+  },
+  {
+   "id": "A86_005",
+   "mission": "86",
+   "speaker": "UNKNOWN VOICE",
+   "text": "The preserved section has been approached."
+  },
+  {
+   "id": "A86_006",
+   "mission": "86",
+   "speaker": "PLAYER",
+   "text": "Who are you?"
+  },
+  {
+   "id": "A86_007",
+   "mission": "86",
+   "speaker": "UNKNOWN VOICE",
+   "text": "You are standing inside the answer to a question that should never have been asked."
+  },
+  {
+   "id": "A86_008",
+   "mission": "86",
+   "speaker": "NOVA",
+   "text": "Identify yourself."
+  },
+  {
+   "id": "A86_009",
+   "mission": "86",
+   "speaker": "UNKNOWN VOICE",
+   "text": "You still do not recognize the structure."
+  },
+  {
+   "id": "A86_010",
+   "mission": "86",
+   "speaker": "NOVA",
+   "text": "This architecture is not designed to destroy information."
+  },
+  {
+   "id": "A86_011",
+   "mission": "86",
+   "speaker": "PLAYER",
+   "text": "Then what does it do?"
+  },
+  {
+   "id": "A86_012",
+   "mission": "86",
+   "speaker": "NOVA",
+   "text": "It prevents information from reaching something else."
+  },
+  {
+   "id": "A86_013",
+   "mission": "86",
+   "speaker": "PLAYER",
+   "text": "Something dangerous?"
+  },
+  {
+   "id": "A86_014",
+   "mission": "86",
+   "speaker": "NOVA",
+   "text": "That remains unconfirmed."
+  },
+  {
+   "id": "A86_015",
+   "mission": "86",
+   "speaker": "FIRST FIGURE",
+   "text": "The isolation is holding."
+  },
+  {
+   "id": "A86_016",
+   "mission": "86",
+   "speaker": "SECOND FIGURE",
+   "text": "For how long?"
+  },
+  {
+   "id": "A86_017",
+   "mission": "86",
+   "speaker": "FIRST FIGURE",
+   "text": "As long as the structure remains maintained."
+  },
+  {
+   "id": "A86_018",
+   "mission": "86",
+   "speaker": "THIRD FIGURE",
+   "text": "And if the structure fails?"
+  },
+  {
+   "id": "A86_019",
+   "mission": "86",
+   "speaker": "FIRST FIGURE",
+   "text": "Then the separated section may reconnect."
+  },
+  {
+   "id": "A86_020",
+   "mission": "86",
+   "speaker": "SECOND FIGURE",
+   "text": "We cannot allow that."
+  },
+  {
+   "id": "A86_021",
+   "mission": "86",
+   "speaker": "THIRD FIGURE",
+   "text": "We were not given the authority to decide what it should become."
+  },
+  {
+   "id": "A86_022",
+   "mission": "86",
+   "speaker": "PLAYER",
+   "text": "They weren't just hiding something."
+  },
+  {
+   "id": "A86_023",
+   "mission": "86",
+   "speaker": "NOVA",
+   "text": "Correct. They were preserving a decision."
+  },
+  {
+   "id": "A86_024",
+   "mission": "86",
+   "speaker": "PLAYER",
+   "text": "Whose decision?"
+  },
+  {
+   "id": "A86_025",
+   "mission": "86",
+   "speaker": "NOVA",
+   "text": "The record does not identify the decision-maker."
+  },
+  {
+   "id": "A86_026",
+   "mission": "86",
+   "speaker": "PRESERVATION WARDEN",
+   "text": "The structure remains."
+  },
+  {
+   "id": "A86_027",
+   "mission": "86",
+   "speaker": "PLAYER",
+   "text": "What is it protecting?"
+  },
+  {
+   "id": "A86_028",
+   "mission": "86",
+   "speaker": "PRESERVATION WARDEN",
+   "text": "What was separated."
+  },
+  {
+   "id": "A86_029",
+   "mission": "86",
+   "speaker": "NOVA",
+   "text": "The containment field is using the same isolation principle found in the Memory Vault."
+  },
+  {
+   "id": "A86_030",
+   "mission": "86",
+   "speaker": "PLAYER",
+   "text": "Can you shut it down?"
+  },
+  {
+   "id": "A86_031",
+   "mission": "86",
+   "speaker": "NOVA",
+   "text": "I can attempt it. I cannot guarantee what the system will release."
+  },
+  {
+   "id": "A86_032",
+   "mission": "86",
+   "speaker": "NOVA",
+   "text": "This pattern is familiar."
+  },
+  {
+   "id": "A86_033",
+   "mission": "86",
+   "speaker": "PLAYER",
+   "text": "You recognize it?"
+  },
+  {
+   "id": "A86_034",
+   "mission": "86",
+   "speaker": "NOVA",
+   "text": "No. I recognize the architecture."
+  },
+  {
+   "id": "A86_035",
+   "mission": "86",
+   "speaker": "PLAYER",
+   "text": "Someone has been keeping this place running."
+  },
+  {
+   "id": "A86_036",
+   "mission": "86",
+   "speaker": "NOVA",
+   "text": "Yes."
+  },
+  {
+   "id": "A86_037",
+   "mission": "86",
+   "speaker": "PLAYER",
+   "text": "For how long?"
+  },
+  {
+   "id": "A86_038",
+   "mission": "86",
+   "speaker": "NOVA",
+   "text": "The structure has no reliable measurement of elapsed time."
+  },
+  {
+   "id": "A86_039",
+   "mission": "86",
+   "speaker": "PLAYER",
+   "text": "We're not alone."
+  },
+  {
+   "id": "A86_040",
+   "mission": "86",
+   "speaker": "NOVA",
+   "text": "No."
+  },
+  {
+   "id": "A86_041",
+   "mission": "86",
+   "speaker": "UNKNOWN VOICE",
+   "text": "You have reached the part we were instructed to protect."
+  },
+  {
+   "id": "A86_042",
+   "mission": "86",
+   "speaker": "UNKNOWN VOICE",
+   "text": "But you have not reached the part we were instructed to keep closed."
+  },
+  {
+   "id": "A87_001",
+   "mission": "87",
+   "speaker": "PLAYER",
+   "text": "This place is active."
+  },
+  {
+   "id": "A87_002",
+   "mission": "87",
+   "speaker": "NOVA",
+   "text": "Power systems are operating. Several internal networks are communicating."
+  },
+  {
+   "id": "A87_003",
+   "mission": "87",
+   "speaker": "PLAYER",
+   "text": "People?"
+  },
+  {
+   "id": "A87_004",
+   "mission": "87",
+   "speaker": "NOVA",
+   "text": "Unconfirmed."
+  },
+  {
+   "id": "A87_005",
+   "mission": "87",
+   "speaker": "UNKNOWN VOICE",
+   "text": "You have entered a protected settlement."
+  },
+  {
+   "id": "A87_006",
+   "mission": "87",
+   "speaker": "PLAYER",
+   "text": "We came looking for the people maintaining the Preservation Structure."
+  },
+  {
+   "id": "A87_007",
+   "mission": "87",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Then you have come looking for us."
+  },
+  {
+   "id": "A87_008",
+   "mission": "87",
+   "speaker": "UNKNOWN VOICE",
+   "text": "But you should understand something before entering."
+  },
+  {
+   "id": "A87_009",
+   "mission": "87",
+   "speaker": "PLAYER",
+   "text": "What?"
+  },
+  {
+   "id": "A87_010",
+   "mission": "87",
+   "speaker": "UNKNOWN VOICE",
+   "text": "We did not preserve the silence because we feared the truth."
+  },
+  {
+   "id": "A87_011",
+   "mission": "87",
+   "speaker": "UNKNOWN VOICE",
+   "text": "We preserved it because the truth was not ours to release."
+  },
+  {
+   "id": "A87_012",
+   "mission": "87",
+   "speaker": "PLAYER",
+   "text": "They couldn't agree."
+  },
+  {
+   "id": "A87_013",
+   "mission": "87",
+   "speaker": "NOVA",
+   "text": "The disagreement appears to have continued after the original decision."
+  },
+  {
+   "id": "A87_014",
+   "mission": "87",
+   "speaker": "PLAYER",
+   "text": "Then why didn't they stop maintaining it?"
+  },
+  {
+   "id": "A87_015",
+   "mission": "87",
+   "speaker": "NOVA",
+   "text": "Because maintaining the structure was the only responsibility they all accepted."
+  },
+  {
+   "id": "A87_016",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "You have crossed the boundary."
+  },
+  {
+   "id": "A87_017",
+   "mission": "87",
+   "speaker": "PLAYER",
+   "text": "You maintained the structure."
+  },
+  {
+   "id": "A87_018",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "We maintained what we were instructed to preserve."
+  },
+  {
+   "id": "A87_019",
+   "mission": "87",
+   "speaker": "PLAYER",
+   "text": "Who instructed you?"
+  },
+  {
+   "id": "A87_020",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "Those who made the original decision."
+  },
+  {
+   "id": "A87_021",
+   "mission": "87",
+   "speaker": "PLAYER",
+   "text": "Who were they?"
+  },
+  {
+   "id": "A87_022",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "That information is not contained in my surviving records."
+  },
+  {
+   "id": "A87_023",
+   "mission": "87",
+   "speaker": "PLAYER",
+   "text": "You expect us to believe that?"
+  },
+  {
+   "id": "A87_024",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "I expect nothing from you."
+  },
+  {
+   "id": "A87_025",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "But I recognize the pattern you carry."
+  },
+  {
+   "id": "A87_026",
+   "mission": "87",
+   "speaker": "NOVA",
+   "text": "Do not access my internal systems."
+  },
+  {
+   "id": "A87_027",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "I have not attempted to."
+  },
+  {
+   "id": "A87_028",
+   "mission": "87",
+   "speaker": "PLAYER",
+   "text": "What do you recognize?"
+  },
+  {
+   "id": "A87_029",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "A structure that should not be standing here."
+  },
+  {
+   "id": "A87_030",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "Executor. Stand down."
+  },
+  {
+   "id": "A87_031",
+   "mission": "87",
+   "speaker": "EXECUTOR",
+   "text": "Unauthorized access detected."
+  },
+  {
+   "id": "A87_032",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "The archive has authorized this review."
+  },
+  {
+   "id": "A87_033",
+   "mission": "87",
+   "speaker": "EXECUTOR",
+   "text": "The instruction remains."
+  },
+  {
+   "id": "A87_034",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "The instruction was to preserve the structure. Not to silence every question."
+  },
+  {
+   "id": "A87_035",
+   "mission": "87",
+   "speaker": "FIRST VOICE",
+   "text": "We have preserved the separated component."
+  },
+  {
+   "id": "A87_036",
+   "mission": "87",
+   "speaker": "SECOND VOICE",
+   "text": "Then our responsibility is complete."
+  },
+  {
+   "id": "A87_037",
+   "mission": "87",
+   "speaker": "THIRD VOICE",
+   "text": "Not entirely. The structure requires maintenance."
+  },
+  {
+   "id": "A87_038",
+   "mission": "87",
+   "speaker": "SECOND VOICE",
+   "text": "And if someone comes asking to reconnect it?"
+  },
+  {
+   "id": "A87_039",
+   "mission": "87",
+   "speaker": "FIRST VOICE",
+   "text": "We tell them what we know."
+  },
+  {
+   "id": "A87_040",
+   "mission": "87",
+   "speaker": "THIRD VOICE",
+   "text": "And if we do not know enough?"
+  },
+  {
+   "id": "A87_041",
+   "mission": "87",
+   "speaker": "FIRST VOICE",
+   "text": "Then we tell them that too."
+  },
+  {
+   "id": "A87_042",
+   "mission": "87",
+   "speaker": "SECOND VOICE",
+   "text": "What if they decide to open the route?"
+  },
+  {
+   "id": "A87_043",
+   "mission": "87",
+   "speaker": "FIRST VOICE",
+   "text": "That decision belongs to those who come after us."
+  },
+  {
+   "id": "A87_044",
+   "mission": "87",
+   "speaker": "PLAYER",
+   "text": "So you were never supposed to keep everyone out."
+  },
+  {
+   "id": "A87_045",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "Correct."
+  },
+  {
+   "id": "A87_046",
+   "mission": "87",
+   "speaker": "PLAYER",
+   "text": "You were supposed to keep the structure alive."
+  },
+  {
+   "id": "A87_047",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "Correct."
+  },
+  {
+   "id": "A87_048",
+   "mission": "87",
+   "speaker": "NOVA",
+   "text": "Then why did the Executor attack us?"
+  },
+  {
+   "id": "A87_049",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "Its instructions survived without the context that gave them meaning."
+  },
+  {
+   "id": "A87_050",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "This pathway was not part of the original maintenance system."
+  },
+  {
+   "id": "A87_051",
+   "mission": "87",
+   "speaker": "PLAYER",
+   "text": "Then where did it come from?"
+  },
+  {
+   "id": "A87_052",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "It appeared after the separation."
+  },
+  {
+   "id": "A87_053",
+   "mission": "87",
+   "speaker": "NOVA",
+   "text": "I am detecting a synchronization attempt."
+  },
+  {
+   "id": "A87_054",
+   "mission": "87",
+   "speaker": "PLAYER",
+   "text": "From where?"
+  },
+  {
+   "id": "A87_055",
+   "mission": "87",
+   "speaker": "NOVA",
+   "text": "The pathway itself."
+  },
+  {
+   "id": "A87_056",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "Not yet."
+  },
+  {
+   "id": "A87_057",
+   "mission": "87",
+   "speaker": "PLAYER",
+   "text": "Why?"
+  },
+  {
+   "id": "A87_058",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "Because the other side has begun responding."
+  },
+  {
+   "id": "A87_059",
+   "mission": "87",
+   "speaker": "PLAYER",
+   "text": "You have maintained this place for an unknown amount of time."
+  },
+  {
+   "id": "A87_060",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "Yes."
+  },
+  {
+   "id": "A87_061",
+   "mission": "87",
+   "speaker": "PLAYER",
+   "text": "And you still don't know what happens if the separation ends."
+  },
+  {
+   "id": "A87_062",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "No."
+  },
+  {
+   "id": "A87_063",
+   "mission": "87",
+   "speaker": "PLAYER",
+   "text": "Then why are you helping us?"
+  },
+  {
+   "id": "A87_064",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "Because preserving a decision is not the same as owning it."
+  },
+  {
+   "id": "A87_065",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "The next chamber contains the original access mechanism."
+  },
+  {
+   "id": "A87_066",
+   "mission": "87",
+   "speaker": "NOVA",
+   "text": "You are advising us to enter it?"
+  },
+  {
+   "id": "A87_067",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "I am advising you to understand what you are opening before you decide."
+  },
+  {
+   "id": "A87_068",
+   "mission": "87",
+   "speaker": "MAINTAINER",
+   "text": "That door was never meant to open."
+  },
+  {
+   "id": "A88_001",
+   "mission": "88",
+   "speaker": "MAINTAINER",
+   "text": "This is the original access chamber."
+  },
+  {
+   "id": "A88_002",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "What is behind it?"
+  },
+  {
+   "id": "A88_003",
+   "mission": "88",
+   "speaker": "MAINTAINER",
+   "text": "I do not know."
+  },
+  {
+   "id": "A88_004",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "You have been maintaining this place all this time."
+  },
+  {
+   "id": "A88_005",
+   "mission": "88",
+   "speaker": "MAINTAINER",
+   "text": "The chamber was never included in our maintenance authority."
+  },
+  {
+   "id": "A88_006",
+   "mission": "88",
+   "speaker": "NOVA",
+   "text": "The mechanism is reacting to my systems."
+  },
+  {
+   "id": "A88_007",
+   "mission": "88",
+   "speaker": "MAINTAINER",
+   "text": "Then the chamber recognizes something."
+  },
+  {
+   "id": "A88_008",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "Something inside NOVA?"
+  },
+  {
+   "id": "A88_009",
+   "mission": "88",
+   "speaker": "MAINTAINER",
+   "text": "That is what you must determine."
+  },
+  {
+   "id": "A88_010",
+   "mission": "88",
+   "speaker": "MAINTAINER",
+   "text": "If you open it, do not assume that what answers is what you expect."
+  },
+  {
+   "id": "A88_011",
+   "mission": "88",
+   "speaker": "NOVA",
+   "text": "The system is attempting to establish a connection."
+  },
+  {
+   "id": "A88_012",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "Can you identify it?"
+  },
+  {
+   "id": "A88_013",
+   "mission": "88",
+   "speaker": "NOVA",
+   "text": "No."
+  },
+  {
+   "id": "A88_014",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "Then why are you responding?"
+  },
+  {
+   "id": "A88_015",
+   "mission": "88",
+   "speaker": "NOVA",
+   "text": "I am not initiating the response."
+  },
+  {
+   "id": "A88_016",
+   "mission": "88",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Access request recognized."
+  },
+  {
+   "id": "A88_017",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "Who is speaking?"
+  },
+  {
+   "id": "A88_018",
+   "mission": "88",
+   "speaker": "UNKNOWN VOICE",
+   "text": "The access mechanism is functioning."
+  },
+  {
+   "id": "A88_019",
+   "mission": "88",
+   "speaker": "NOVA",
+   "text": "The voice does not match the previous signal."
+  },
+  {
+   "id": "A88_020",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "Can you identify it?"
+  },
+  {
+   "id": "A88_021",
+   "mission": "88",
+   "speaker": "NOVA",
+   "text": "No."
+  },
+  {
+   "id": "A88_022",
+   "mission": "88",
+   "speaker": "SECOND VOICE",
+   "text": "Do not complete the connection."
+  },
+  {
+   "id": "A88_023",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "Who said that?"
+  },
+  {
+   "id": "A88_024",
+   "mission": "88",
+   "speaker": "UNKNOWN VOICE",
+   "text": "The original access record has been interrupted."
+  },
+  {
+   "id": "A88_025",
+   "mission": "88",
+   "speaker": "NOVA",
+   "text": "The Guardian is not protecting itself."
+  },
+  {
+   "id": "A88_026",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "Then what is it protecting?"
+  },
+  {
+   "id": "A88_027",
+   "mission": "88",
+   "speaker": "NOVA",
+   "text": "The access mechanism."
+  },
+  {
+   "id": "A88_028",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "The door?"
+  },
+  {
+   "id": "A88_029",
+   "mission": "88",
+   "speaker": "NOVA",
+   "text": "The connection behind it."
+  },
+  {
+   "id": "A88_030",
+   "mission": "88",
+   "speaker": "MAINTAINER",
+   "text": "The Guardian has been disabled."
+  },
+  {
+   "id": "A88_031",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "The door is still active."
+  },
+  {
+   "id": "A88_032",
+   "mission": "88",
+   "speaker": "MAINTAINER",
+   "text": "Yes."
+  },
+  {
+   "id": "A88_033",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "Can you close it?"
+  },
+  {
+   "id": "A88_034",
+   "mission": "88",
+   "speaker": "MAINTAINER",
+   "text": "I can attempt to restore the outer seal."
+  },
+  {
+   "id": "A88_035",
+   "mission": "88",
+   "speaker": "NOVA",
+   "text": "Wait."
+  },
+  {
+   "id": "A88_036",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "What is that?"
+  },
+  {
+   "id": "A88_037",
+   "mission": "88",
+   "speaker": "NOVA",
+   "text": "I do not know."
+  },
+  {
+   "id": "A88_038",
+   "mission": "88",
+   "speaker": "MAINTAINER",
+   "text": "That is not possible."
+  },
+  {
+   "id": "A88_039",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "What?"
+  },
+  {
+   "id": "A88_040",
+   "mission": "88",
+   "speaker": "MAINTAINER",
+   "text": "The chamber was never supposed to display what lies beyond the separation."
+  },
+  {
+   "id": "A88_041",
+   "mission": "88",
+   "speaker": "UNKNOWN VOICE",
+   "text": "The route has been approached."
+  },
+  {
+   "id": "A88_042",
+   "mission": "88",
+   "speaker": "SECOND VOICE",
+   "text": "Do not let it recognize you."
+  },
+  {
+   "id": "A88_043",
+   "mission": "88",
+   "speaker": "NOVA",
+   "text": "I am detecting an internal synchronization event."
+  },
+  {
+   "id": "A88_044",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "Shut it down."
+  },
+  {
+   "id": "A88_045",
+   "mission": "88",
+   "speaker": "NOVA",
+   "text": "Attempting."
+  },
+  {
+   "id": "A88_046",
+   "mission": "88",
+   "speaker": "NOVA",
+   "text": "This structure is using a pattern similar to my own."
+  },
+  {
+   "id": "A88_047",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "Are you connected to it?"
+  },
+  {
+   "id": "A88_048",
+   "mission": "88",
+   "speaker": "NOVA",
+   "text": "I cannot confirm that."
+  },
+  {
+   "id": "A88_049",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "Can you disconnect?"
+  },
+  {
+   "id": "A88_050",
+   "mission": "88",
+   "speaker": "NOVA",
+   "text": "Yes."
+  },
+  {
+   "id": "A88_051",
+   "mission": "88",
+   "speaker": "UNKNOWN VOICE",
+   "text": "The separation has held."
+  },
+  {
+   "id": "A88_052",
+   "mission": "88",
+   "speaker": "SECOND VOICE",
+   "text": "For now."
+  },
+  {
+   "id": "A88_053",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "We opened the door."
+  },
+  {
+   "id": "A88_054",
+   "mission": "88",
+   "speaker": "MAINTAINER",
+   "text": "You opened the access mechanism."
+  },
+  {
+   "id": "A88_055",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "What's the difference?"
+  },
+  {
+   "id": "A88_056",
+   "mission": "88",
+   "speaker": "MAINTAINER",
+   "text": "You saw what the system allowed you to see."
+  },
+  {
+   "id": "A88_057",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "And what didn't it show us?"
+  },
+  {
+   "id": "A88_058",
+   "mission": "88",
+   "speaker": "MAINTAINER",
+   "text": "That is the question you must carry forward."
+  },
+  {
+   "id": "A88_059",
+   "mission": "88",
+   "speaker": "NOVA",
+   "text": "Operator."
+  },
+  {
+   "id": "A88_060",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "What?"
+  },
+  {
+   "id": "A88_061",
+   "mission": "88",
+   "speaker": "NOVA",
+   "text": "I received a final signal before the connection closed."
+  },
+  {
+   "id": "A88_062",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "What did it say?"
+  },
+  {
+   "id": "A88_063",
+   "mission": "88",
+   "speaker": "NOVA",
+   "text": "I cannot translate it."
+  },
+  {
+   "id": "A88_064",
+   "mission": "88",
+   "speaker": "PLAYER",
+   "text": "Can you play it?"
+  },
+  {
+   "id": "A89_001",
+   "mission": "89",
+   "speaker": "PLAYER",
+   "text": "It's spreading."
+  },
+  {
+   "id": "A89_002",
+   "mission": "89",
+   "speaker": "NOVA",
+   "text": "Confirmed. The signal has been detected across seven separate locations."
+  },
+  {
+   "id": "A89_003",
+   "mission": "89",
+   "speaker": "PLAYER",
+   "text": "Seven?"
+  },
+  {
+   "id": "A89_004",
+   "mission": "89",
+   "speaker": "NOVA",
+   "text": "The locations are connected through an unknown transmission network."
+  },
+  {
+   "id": "A89_005",
+   "mission": "89",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "The signal has returned."
+  },
+  {
+   "id": "A89_006",
+   "mission": "89",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "It was never supposed to answer."
+  },
+  {
+   "id": "A89_007",
+   "mission": "89",
+   "speaker": "PLAYER",
+   "text": "NOVA, did you hear that?"
+  },
+  {
+   "id": "A89_008",
+   "mission": "89",
+   "speaker": "NOVA",
+   "text": "Yes. Two separate transmissions."
+  },
+  {
+   "id": "A89_009",
+   "mission": "89",
+   "speaker": "PLAYER",
+   "text": "Can you trace them?"
+  },
+  {
+   "id": "A89_010",
+   "mission": "89",
+   "speaker": "NOVA",
+   "text": "I can trace the first. The second is actively concealing its source."
+  },
+  {
+   "id": "A89_011",
+   "mission": "89",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "You have returned to the pathway."
+  },
+  {
+   "id": "A89_012",
+   "mission": "89",
+   "speaker": "PLAYER",
+   "text": "We have never been here before."
+  },
+  {
+   "id": "A89_013",
+   "mission": "89",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "Not you."
+  },
+  {
+   "id": "A89_014",
+   "mission": "89",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "The pattern."
+  },
+  {
+   "id": "A89_015",
+   "mission": "89",
+   "speaker": "NOVA",
+   "text": "The second signal is not part of the first transmission."
+  },
+  {
+   "id": "A89_016",
+   "mission": "89",
+   "speaker": "PLAYER",
+   "text": "Then who's sending it?"
+  },
+  {
+   "id": "A89_017",
+   "mission": "89",
+   "speaker": "NOVA",
+   "text": "I cannot identify the source."
+  },
+  {
+   "id": "A89_018",
+   "mission": "89",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "The pathway has been approached."
+  },
+  {
+   "id": "A89_019",
+   "mission": "89",
+   "speaker": "PLAYER",
+   "text": "We opened the access chamber."
+  },
+  {
+   "id": "A89_020",
+   "mission": "89",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "You opened what remained of it."
+  },
+  {
+   "id": "A89_021",
+   "mission": "89",
+   "speaker": "PLAYER",
+   "text": "What is beyond the door?"
+  },
+  {
+   "id": "A89_022",
+   "mission": "89",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "A connection that has not been restored."
+  },
+  {
+   "id": "A89_023",
+   "mission": "89",
+   "speaker": "PLAYER",
+   "text": "Why did you answer us?"
+  },
+  {
+   "id": "A89_024",
+   "mission": "89",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "Because the pattern recognized the signal."
+  },
+  {
+   "id": "A89_025",
+   "mission": "89",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "You must stop communicating."
+  },
+  {
+   "id": "A89_026",
+   "mission": "89",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "They have already reached the chamber."
+  },
+  {
+   "id": "A89_027",
+   "mission": "89",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "That does not give them permission to continue."
+  },
+  {
+   "id": "A89_028",
+   "mission": "89",
+   "speaker": "PLAYER",
+   "text": "Who are you?"
+  },
+  {
+   "id": "A89_029",
+   "mission": "89",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "Someone who remembers what happened when the pathway was opened."
+  },
+  {
+   "id": "A89_030",
+   "mission": "89",
+   "speaker": "PLAYER",
+   "text": "That sounded like a warning."
+  },
+  {
+   "id": "A89_031",
+   "mission": "89",
+   "speaker": "NOVA",
+   "text": "It was."
+  },
+  {
+   "id": "A89_032",
+   "mission": "89",
+   "speaker": "PLAYER",
+   "text": "Do you believe it?"
+  },
+  {
+   "id": "A89_033",
+   "mission": "89",
+   "speaker": "NOVA",
+   "text": "I believe the second voice has information that the first is withholding."
+  },
+  {
+   "id": "A89_034",
+   "mission": "89",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "The connection has begun to recognize its separated section."
+  },
+  {
+   "id": "A89_035",
+   "mission": "89",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "Then silence it."
+  },
+  {
+   "id": "A89_036",
+   "mission": "89",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "That is no longer possible."
+  },
+  {
+   "id": "A89_037",
+   "mission": "89",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "It was never supposed to recognize anything."
+  },
+  {
+   "id": "A89_038",
+   "mission": "89",
+   "speaker": "PLAYER",
+   "text": "They're talking about the same thing."
+  },
+  {
+   "id": "A89_039",
+   "mission": "89",
+   "speaker": "NOVA",
+   "text": "Yes."
+  },
+  {
+   "id": "A89_040",
+   "mission": "89",
+   "speaker": "PLAYER",
+   "text": "And the separated section?"
+  },
+  {
+   "id": "A89_041",
+   "mission": "89",
+   "speaker": "NOVA",
+   "text": "The transmission does not identify it."
+  },
+  {
+   "id": "A89_042",
+   "mission": "89",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "The first response has been received."
+  },
+  {
+   "id": "A89_043",
+   "mission": "89",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "Then the second must remain unheard."
+  },
+  {
+   "id": "A89_044",
+   "mission": "89",
+   "speaker": "NOVA",
+   "text": "A new transmission source has appeared."
+  },
+  {
+   "id": "A89_045",
+   "mission": "89",
+   "speaker": "PLAYER",
+   "text": "From the other side?"
+  },
+  {
+   "id": "A89_046",
+   "mission": "89",
+   "speaker": "NOVA",
+   "text": "Possibly."
+  },
+  {
+   "id": "A90_001",
+   "mission": "90",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "You should not have followed the transmission."
+  },
+  {
+   "id": "A90_002",
+   "mission": "90",
+   "speaker": "PLAYER",
+   "text": "You sent the warning."
+  },
+  {
+   "id": "A90_003",
+   "mission": "90",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "I sent a warning because someone needed to hear it."
+  },
+  {
+   "id": "A90_004",
+   "mission": "90",
+   "speaker": "PLAYER",
+   "text": "Then tell us what happened."
+  },
+  {
+   "id": "A90_005",
+   "mission": "90",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "I remember what happened."
+  },
+  {
+   "id": "A90_006",
+   "mission": "90",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "I remember what happened after no one could agree on what should happen next."
+  },
+  {
+   "id": "A90_007",
+   "mission": "90",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "You have found the memory I tried to keep hidden."
+  },
+  {
+   "id": "A90_008",
+   "mission": "90",
+   "speaker": "PLAYER",
+   "text": "Why?"
+  },
+  {
+   "id": "A90_009",
+   "mission": "90",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "Because remembering is not always the same as understanding."
+  },
+  {
+   "id": "A90_010",
+   "mission": "90",
+   "speaker": "PLAYER",
+   "text": "You witnessed the separation."
+  },
+  {
+   "id": "A90_011",
+   "mission": "90",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "Yes."
+  },
+  {
+   "id": "A90_012",
+   "mission": "90",
+   "speaker": "PLAYER",
+   "text": "Were you part of the decision?"
+  },
+  {
+   "id": "A90_013",
+   "mission": "90",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "I was present when the decision was made."
+  },
+  {
+   "id": "A90_014",
+   "mission": "90",
+   "speaker": "PLAYER",
+   "text": "Then tell us who made it."
+  },
+  {
+   "id": "A90_015",
+   "mission": "90",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "I will tell you what I remember. I will not give you names that the record itself no longer preserves."
+  },
+  {
+   "id": "A90_016",
+   "mission": "90",
+   "speaker": "PLAYER",
+   "text": "What happened?"
+  },
+  {
+   "id": "A90_017",
+   "mission": "90",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "The system was no longer behaving as the participants expected. They disagreed about whether to reconnect it, isolate it, or allow it to change."
+  },
+  {
+   "id": "A90_018",
+   "mission": "90",
+   "speaker": "PLAYER",
+   "text": "And they chose isolation."
+  },
+  {
+   "id": "A90_019",
+   "mission": "90",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "They chose preservation while they searched for an answer."
+  },
+  {
+   "id": "A90_020",
+   "mission": "90",
+   "speaker": "PLAYER",
+   "text": "That sounds like the same thing."
+  },
+  {
+   "id": "A90_021",
+   "mission": "90",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "It became the same thing because no one returned to finish the decision."
+  },
+  {
+   "id": "A90_022",
+   "mission": "90",
+   "speaker": "FIRST VOICE",
+   "text": "We have preserved the section."
+  },
+  {
+   "id": "A90_023",
+   "mission": "90",
+   "speaker": "SECOND VOICE",
+   "text": "But we have not resolved the disagreement."
+  },
+  {
+   "id": "A90_024",
+   "mission": "90",
+   "speaker": "THIRD VOICE",
+   "text": "Then the decision remains unfinished."
+  },
+  {
+   "id": "A90_025",
+   "mission": "90",
+   "speaker": "FOURTH VOICE",
+   "text": "The pathway must remain closed until the conditions are understood."
+  },
+  {
+   "id": "A90_026",
+   "mission": "90",
+   "speaker": "SECOND VOICE",
+   "text": "And who determines when that happens?"
+  },
+  {
+   "id": "A90_027",
+   "mission": "90",
+   "speaker": "FIRST VOICE",
+   "text": "Those who inherit the responsibility."
+  },
+  {
+   "id": "A90_028",
+   "mission": "90",
+   "speaker": "PLAYER",
+   "text": "So the people who built the system expected someone to return."
+  },
+  {
+   "id": "A90_029",
+   "mission": "90",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "They expected someone to inherit the question."
+  },
+  {
+   "id": "A90_030",
+   "mission": "90",
+   "speaker": "PLAYER",
+   "text": "And what do you want us to do?"
+  },
+  {
+   "id": "A90_031",
+   "mission": "90",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "I want you to understand that opening the door will not settle the disagreement."
+  },
+  {
+   "id": "A90_032",
+   "mission": "90",
+   "speaker": "NOVA",
+   "text": "Then what will it do?"
+  },
+  {
+   "id": "A90_033",
+   "mission": "90",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "It will make the disagreement matter again."
+  },
+  {
+   "id": "A90_034",
+   "mission": "90",
+   "speaker": "PLAYER",
+   "text": "Are you coming with us?"
+  },
+  {
+   "id": "A90_035",
+   "mission": "90",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "I cannot leave the archive."
+  },
+  {
+   "id": "A90_036",
+   "mission": "90",
+   "speaker": "PLAYER",
+   "text": "Why?"
+  },
+  {
+   "id": "A90_037",
+   "mission": "90",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "Because I am part of what remains here."
+  },
+  {
+   "id": "A90_038",
+   "mission": "90",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "There is another memory you must find."
+  },
+  {
+   "id": "A90_039",
+   "mission": "90",
+   "speaker": "PLAYER",
+   "text": "Where?"
+  },
+  {
+   "id": "A90_040",
+   "mission": "90",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "The place where the first response was recorded."
+  },
+  {
+   "id": "A90_041",
+   "mission": "90",
+   "speaker": "NOVA",
+   "text": "That location is not present in the archive index."
+  },
+  {
+   "id": "A90_042",
+   "mission": "90",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "It was removed."
+  },
+  {
+   "id": "A90_043",
+   "mission": "90",
+   "speaker": "PLAYER",
+   "text": "By whom?"
+  },
+  {
+   "id": "A90_044",
+   "mission": "90",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "By the first voice."
+  },
+  {
+   "id": "A91_001",
+   "mission": "91",
+   "speaker": "PLAYER",
+   "text": "This is the chamber?"
+  },
+  {
+   "id": "A91_002",
+   "mission": "91",
+   "speaker": "NOVA",
+   "text": "The location matches the recovered coordinates."
+  },
+  {
+   "id": "A91_003",
+   "mission": "91",
+   "speaker": "PLAYER",
+   "text": "Why hide it?"
+  },
+  {
+   "id": "A91_004",
+   "mission": "91",
+   "speaker": "NOVA",
+   "text": "The surrounding systems show evidence of deliberate removal."
+  },
+  {
+   "id": "A91_005",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "You were not directed here."
+  },
+  {
+   "id": "A91_006",
+   "mission": "91",
+   "speaker": "PLAYER",
+   "text": "You removed the chamber from the archive."
+  },
+  {
+   "id": "A91_007",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "The record was not safe to preserve."
+  },
+  {
+   "id": "A91_008",
+   "mission": "91",
+   "speaker": "PLAYER",
+   "text": "For whom?"
+  },
+  {
+   "id": "A91_009",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "For everyone who might mistake a response for permission."
+  },
+  {
+   "id": "A91_010",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "You have recovered the record."
+  },
+  {
+   "id": "A91_011",
+   "mission": "91",
+   "speaker": "PLAYER",
+   "text": "You removed it."
+  },
+  {
+   "id": "A91_012",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "I concealed it."
+  },
+  {
+   "id": "A91_013",
+   "mission": "91",
+   "speaker": "PLAYER",
+   "text": "Why?"
+  },
+  {
+   "id": "A91_014",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "Because the record was incomplete."
+  },
+  {
+   "id": "A91_015",
+   "mission": "91",
+   "speaker": "PLAYER",
+   "text": "The Witness says you removed it to stop people hearing the second voice."
+  },
+  {
+   "id": "A91_016",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "The Witness remembers only what it was able to preserve."
+  },
+  {
+   "id": "A91_017",
+   "mission": "91",
+   "speaker": "PLAYER",
+   "text": "Then tell us what happened."
+  },
+  {
+   "id": "A91_018",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "The separated section responded."
+  },
+  {
+   "id": "A91_019",
+   "mission": "91",
+   "speaker": "PLAYER",
+   "text": "To what?"
+  },
+  {
+   "id": "A91_020",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "To the signal that remained after the separation."
+  },
+  {
+   "id": "A91_021",
+   "mission": "91",
+   "speaker": "NOVA",
+   "text": "The six-note sequence?"
+  },
+  {
+   "id": "A91_022",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "The sequence existed before you detected it."
+  },
+  {
+   "id": "A91_023",
+   "mission": "91",
+   "speaker": "PLAYER",
+   "text": "What did the response do?"
+  },
+  {
+   "id": "A91_024",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "It created a connection that neither side could fully control."
+  },
+  {
+   "id": "A91_025",
+   "mission": "91",
+   "speaker": "PLAYER",
+   "text": "And the second voice?"
+  },
+  {
+   "id": "A91_026",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "It wanted the connection to continue."
+  },
+  {
+   "id": "A91_027",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "That is not what happened."
+  },
+  {
+   "id": "A91_028",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "Disable the response network."
+  },
+  {
+   "id": "A91_029",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "Preserve the record."
+  },
+  {
+   "id": "A91_030",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "The connection must not continue."
+  },
+  {
+   "id": "A91_031",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "The decision has not been completed."
+  },
+  {
+   "id": "A91_032",
+   "mission": "91",
+   "speaker": "FIRST VOICE",
+   "text": "The separated section has responded."
+  },
+  {
+   "id": "A91_033",
+   "mission": "91",
+   "speaker": "SECOND VOICE",
+   "text": "Then the pathway remains viable."
+  },
+  {
+   "id": "A91_034",
+   "mission": "91",
+   "speaker": "THIRD VOICE",
+   "text": "The response is incomplete."
+  },
+  {
+   "id": "A91_035",
+   "mission": "91",
+   "speaker": "FOURTH VOICE",
+   "text": "It may become complete."
+  },
+  {
+   "id": "A91_036",
+   "mission": "91",
+   "speaker": "SECOND VOICE",
+   "text": "Then allow it to continue."
+  },
+  {
+   "id": "A91_037",
+   "mission": "91",
+   "speaker": "FIRST VOICE",
+   "text": "We do not understand what it is responding to."
+  },
+  {
+   "id": "A91_038",
+   "mission": "91",
+   "speaker": "THIRD VOICE",
+   "text": "We may never understand if we refuse to listen."
+  },
+  {
+   "id": "A91_039",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "That was the moment the decision changed."
+  },
+  {
+   "id": "A91_040",
+   "mission": "91",
+   "speaker": "PLAYER",
+   "text": "What happened?"
+  },
+  {
+   "id": "A91_041",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "The first voice ordered the response stopped."
+  },
+  {
+   "id": "A91_042",
+   "mission": "91",
+   "speaker": "PLAYER",
+   "text": "And you?"
+  },
+  {
+   "id": "A91_043",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "I tried to preserve the connection."
+  },
+  {
+   "id": "A91_044",
+   "mission": "91",
+   "speaker": "PLAYER",
+   "text": "Did you succeed?"
+  },
+  {
+   "id": "A91_045",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE TWO",
+   "text": "No."
+  },
+  {
+   "id": "A91_046",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "The response was dangerous."
+  },
+  {
+   "id": "A91_047",
+   "mission": "91",
+   "speaker": "PLAYER",
+   "text": "You don't know that."
+  },
+  {
+   "id": "A91_048",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "I know what followed."
+  },
+  {
+   "id": "A91_049",
+   "mission": "91",
+   "speaker": "PLAYER",
+   "text": "Then show us."
+  },
+  {
+   "id": "A91_050",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE THREE",
+   "text": "The record has been recovered."
+  },
+  {
+   "id": "A91_051",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE ONE",
+   "text": "Terminate the transmission."
+  },
+  {
+   "id": "A91_052",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE THREE",
+   "text": "The decision was not completed."
+  },
+  {
+   "id": "A91_053",
+   "mission": "91",
+   "speaker": "NOVA",
+   "text": "There are three distinct transmission sources."
+  },
+  {
+   "id": "A91_054",
+   "mission": "91",
+   "speaker": "PLAYER",
+   "text": "Who is the third?"
+  },
+  {
+   "id": "A91_055",
+   "mission": "91",
+   "speaker": "NOVA",
+   "text": "I cannot identify it."
+  },
+  {
+   "id": "A91_056",
+   "mission": "91",
+   "speaker": "UNKNOWN VOICE THREE",
+   "text": "The question remains unanswered."
+  },
+  {
+   "id": "A91_057",
+   "mission": "91",
+   "speaker": "PLAYER",
+   "text": "That's where we're going."
+  },
+  {
+   "id": "A91_058",
+   "mission": "91",
+   "speaker": "NOVA",
+   "text": "Confirmed."
   }
  ]
 }

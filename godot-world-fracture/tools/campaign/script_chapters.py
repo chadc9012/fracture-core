@@ -77,7 +77,7 @@ def main():
                 name = st.split("—", 1)[-1].strip()
                 chs.append(dict(kind="cutscene", title=name, open=[i], start=True, stage="command_post" if not chs else "void"))
             elif low.startswith("objective") or "gameplay sequence" in low:
-                name = st.split("—", 1)[-1].strip()
+                name = re.sub(r"^(objective|gameplay sequence)\s*[A-Z0-9]*\s*[:—–-]\s*", "", st, flags=re.I).strip() or st
                 k, amt = kind_of(name)
                 c = dict(kind=k, title=name, amt=amt, close=[i] if s["lines"] else [], label=name, stage="street_battle" if k in ("survive", "kills") else "chamber")
                 if k not in ("survive", "kills", "hack") or True:
