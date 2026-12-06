@@ -243,6 +243,8 @@ func _process(dt: float) -> void:
 		return
 	if _step_mouth():
 		return
+	if map_id == "thalassia" and _step_tube(dt):
+		return
 	if beacon:
 		beacon.step(dt, operator)
 	_safe_step(dt)
@@ -353,6 +355,45 @@ func _step_mouth() -> bool:
 		enter_cave()
 		return true
 	return false
+
+## THE LOOP, Thalassia's tube (thalassia_retro.gd): at a station ENTER rides you up the lift, round the loop and down at
+## the next one (true: this frame went to the ride)
+const ThalRetro := preload("res://scripts/thalassia_retro.gd")
+const TUBE_RIDE_S := 6.0
+var tube_ride: Dictionary = {}
+var _tube_prompt := ""
+func _step_tube(dt: float) -> bool:
+	if not tube_ride.is_empty():
+		tube_ride.t = float(tube_ride.t) + dt / TUBE_RIDE_S
+		var t := minf(1.0, float(tube_ride.t))
+		operator.position = ThalRetro.ride_point(int(tube_ride.i), t)
+		operator.velocity = Vector3.ZERO
+		if t >= 1.0:
+			var n := int(tube_ride.i) + 1
+			tube_ride = {}
+			controls.toast("THE LOOP · %s" % String(ThalRetro.stations[n % ThalRetro.stations.size()].name))
+		return true
+	if ThalRetro.stations.size() < 2:
+		return false
+	var near := -1
+	for i in ThalRetro.stations.size():
+		var at: Vector3 = ThalRetro.stations[i].at
+		if Vector2(operator.position.x - at.x, operator.position.z - at.z).length() < 3.2:
+			near = i
+	var label := ("RIDE THE LOOP  ·  to %s" % String(ThalRetro.stations[(near + 1) % ThalRetro.stations.size()].name)) if near >= 0 else ""
+	if label != _tube_prompt:
+		_tube_prompt = label
+		controls.prompt(label)
+	if near >= 0 and controls.take_enter():
+		ride_tube(near)
+		return true
+	return false
+
+func ride_tube(from: int) -> void:
+	_tube_prompt = ""
+	controls.prompt("")
+	tube_ride = { "i": from, "t": 0.0 }
+	load("res://scripts/audio/sound.gd").sfx("portal", -6.0)
 
 func enter_cave() -> void:
 	if cave_view or mouth.is_empty():

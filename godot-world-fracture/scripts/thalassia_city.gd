@@ -23,6 +23,7 @@ var _deck_y := -INF
 ## what thalassia_streets.gd built (counts), for the tests
 var streets: RefCounted
 var venues: RefCounted
+var retro: RefCounted
 
 func build(root: Node3D, m: Dictionary, loc: Callable, h: Callable) -> void:
 	_root = root
@@ -74,6 +75,9 @@ func build(root: Node3D, m: Dictionary, loc: Callable, h: Callable) -> void:
 	venues.build(root, spots, dome, dome_r, _deck_y)
 	streets = preload("res://scripts/thalassia_streets.gd").new()
 	streets.build(root, spots, dome, dome_r, _deck_y, budget)
+	# the retro-future pass (owner's list, Dec 5): fin-and-bubble towers, the Loop's tube ride, saucer kiosks
+	retro = preload("res://scripts/thalassia_retro.gd").new()
+	retro.build(root, spots, dome, dome_r, _deck_y)
 	_flush()
 
 # ---------------------------------------------------------------- helpers
