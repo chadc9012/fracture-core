@@ -10,6 +10,7 @@ const Entrances := preload("res://scripts/dungeon/dungeon_entrances.gd")
 const Kit := preload("res://scripts/dungeon/dungeon_kit.gd")
 const NavMarkers := preload("res://scripts/nav/nav_markers.gd")
 const CaveBuild := preload("res://scripts/explore/cave_build.gd")
+const Dress := preload("res://scripts/explore/ruin_dress.gd")
 
 const FIND_R := 30.0
 const ENTER_R := 4.5
@@ -101,10 +102,12 @@ static func build(region: Node, map_id: String, taken: Array = []) -> Dictionary
 	var land := String(Caves.site(site_id).land)
 	var rc: Color = CaveBuild.ROCK.get(land, CaveBuild.ROCK[""])
 	var gc: Color = CaveBuild.GLOW.get(land, CaveBuild.GLOW[""])
-	var stone := Kit.stone(rc, 3.0, 0.9, base)
-	var dark := Kit.stone(rc.darkened(0.6), 2.0, 0.9, base)
+	# (picture 06: moss, snow, sand or ash on the tops of the stones, by land)
+	var stone := Dress.stone(land, rc, base, 3.0)
+	var dark := Dress.stone(land, rc.darkened(0.6), base, 2.0)
 	var ext: Array = []
 	_mouth(root, stone, dark, gc, rng, ext)
+	_dress(root, stone, land, rng, ext)
 	var xf := root.transform
 	for bx: AABB in ext:
 		var lo := xf * bx.position
@@ -147,6 +150,25 @@ static func _mouth(root: Node3D, stone: Material, dark: Material, gc: Color, rng
 	Kit.slab(root, Vector3(0.16, 2.4, 0.16), Vector3(-3.4, 1.2, 2.6), dark, 0.02)
 	Kit.slab(root, Vector3(0.05, 0.5, 0.7), Vector3(-3.4, 2.0, 2.95), Kit.glyph(gc * 0.7, 0.6), 0.0, 0.0, false)
 	Kit.rubble(root, Vector3(0, 0, 3.0), 6.0, 10, stone, rng, 0.6)
+
+## picture 06 (docs/reference/world-dec6): two glyph monoliths standing guard either side, vines off the lintel and the
+## slabs' brows, glow plants at the foot, a shaft of sun on the threshold
+static func _dress(root: Node3D, stone: Material, land: String, rng: RandomNumberGenerator, ext: Array) -> void:
+	for sx in [-1.0, 1.0]:
+		var h := rng.randf_range(5.5, 7.5)
+		ext.append(Dress.monolith(root, Vector3(sx * 5.6, 0, 0.6), h, sx * -0.25, stone, rng, rng.randf_range(-0.05, 0.05)))
+	Dress.vines(root, Vector3(-3.0, 3.85, -0.15), Vector3(3.0, 3.85, -0.15), 14, 2.6, land, rng)
+	# off the brows of the slabs piled round the back (the first nine boxes _mouth logged), on their near faces
+	for i in mini(9, ext.size()):
+		var b: AABB = ext[i]
+		if i % 2 == 0:
+			var y := b.size.y * 0.82
+			var z := b.end.z - 0.2
+			Dress.vines(root, Vector3(b.position.x + 0.3, y, z), Vector3(b.end.x - 0.3, y, z), 4, minf(3.5, y * 0.6), land, rng)
+	Dress.glow_plants(root, Vector3(-4.6, 0, 1.8), 1.0, 3, land, rng)
+	Dress.glow_plants(root, Vector3(4.4, 0, 1.4), 1.0, 3, land, rng)
+	if land != "thalassia":
+		Kit.light_shaft(root, Vector3(-5.0, 16.0, -4.0), Vector3(0.0, 0.0, 1.5), 1.6, 2.6, Color(1.0, 0.9, 0.7), 0.35)
 
 static func show_marker(m: Dictionary) -> void:
 	var n: Node3D = m.node

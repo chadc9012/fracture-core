@@ -1419,7 +1419,7 @@ func _shoot(path: String, opts: Array) -> void:
 			if pq.size() > 1:
 				ps._tab = pq[1]
 				ps._rebuild()
-		# fort[:x,y,z:tx,ty,tz]  Fort Kessler from the street, then a fixed look-dev camera
+		# fort[:x,y,z:tx,ty,tz][:night]  Fort Kessler from the street, then a fixed look-dev camera
 		if String(o).begins_with("fort"):
 			var fq := String(o).split(":")
 			_open_street(false, "nexus", true)
@@ -1428,6 +1428,9 @@ func _shoot(path: String, opts: Array) -> void:
 			if fq.size() > 2 and _from_street and _from_street.has_method("look_from"):
 				var ff := fq[1].split_floats(","); var ft := fq[2].split_floats(",")
 				_from_street.look_from(Vector3(ff[0], ff[1], ff[2]), Vector3(ft[0], ft[1], ft[2]))
+			# fort:...:night  NIGHT RAID's dusk (the owner's picture 09)
+			if fq.has("night") and _from_street and _from_street.has_method("set_night"):
+				_from_street.set_night(true)
 		# overlook[:bunker]  the Highlands Overlook from the street's funicular door; :bunker looks at the bunker beside its foot
 		if String(o).begins_with("overlook"):
 			_open_street(false, "nexus", true)

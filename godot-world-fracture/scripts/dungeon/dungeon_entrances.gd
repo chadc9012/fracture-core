@@ -17,6 +17,7 @@ extends RefCounted
 const Kit := preload("res://scripts/dungeon/dungeon_kit.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
 const NavMarkers := preload("res://scripts/nav/nav_markers.gd")
+const Dress := preload("res://scripts/explore/ruin_dress.gd")
 
 const FIND_R := 30.0       # metres: within this you have found it
 const ENTER_R := 5.5       # metres from the seal: ENTER
@@ -170,11 +171,13 @@ static func build(region: Node, map_id: String, taken: Array = []) -> Dictionary
 	root.position = Vector3(best.x, base, best.y)
 	root.rotation.y = yaw
 	region.world().add_child(root)
-	var stone := Kit.stone(land.stone, 2.6, 0.86, base)
-	var dark := Kit.stone((land.stone as Color).darkened(0.55), 2.0, 0.8, base)
+	# (picture 06, docs/reference/world-dec6: the land's growth on the stones' tops, vines, glow plants)
+	var stone := Dress.stone(map_id, land.stone, base, 2.6)
+	var dark := Dress.stone(map_id, (land.stone as Color).darkened(0.55), base, 2.0)
 	var glow := Kit.glyph(land.glow, 2.8)
 	var ext: Array = []
 	_gateway(root, stone, dark, glow, land.glow, rng, ext)
+	_overgrow(root, map_id, rng)
 	# the boxes, from the gateway's own frame into the region's
 	var xf := root.transform
 	for bx: AABB in ext:
@@ -265,6 +268,14 @@ static func _gateway(root: Node3D, stone: Material, dark: Material, glow: Materi
 			wb.rotation = Vector3(0, sx * (0.12 + k * 0.1), rng.randf_range(-0.05, 0.05))
 			ext.append(AABB(Vector3(wx - 1.5, -0.6, -4.2 + k * 0.6), Vector3(3.0, h, 2.0)))
 	Kit.rubble(root, Vector3(0, 0, 2.0), 9.0, 14, stone, rng, 0.9)
+
+## picture 06: vines off the lintel and the pier caps, glow plants on the dais' corners
+static func _overgrow(root: Node3D, land: String, rng: RandomNumberGenerator) -> void:
+	var fy := 0.9
+	Dress.vines(root, Vector3(-5.4, fy + 10.62, -1.35), Vector3(5.4, fy + 10.62, -1.35), 18, 4.5, land, rng)
+	for sx in [-1.0, 1.0]:
+		Dress.vines(root, Vector3(sx * 4.3 - 1.1, fy + 9.9, -1.42), Vector3(sx * 4.3 + 1.1, fy + 9.9, -1.42), 4, 3.0, land, rng)
+		Dress.glow_plants(root, Vector3(sx * 5.8, 0.3, 3.2), 1.0, 3, land, rng)
 
 # ---------------------------------------------------------------- in play
 

@@ -1125,6 +1125,112 @@ static func rocks(r: Node, clear: PackedByteArray) -> void:
 			ice.emission = Color(0.25, 0.55, 0.8)
 			ice.emission_energy_multiplier = 0.25
 			r._multimesh(st.commit(), spires, ice, 1200.0)
+	if id == "ember":
+		badlands(r, clear, rng)
+
+# ---------------------------------------------------------------- Ember's badlands (the owner's picture 18)
+
+## docs/reference/world-dec6 18, the lava badlands: black basalt stacks twisting up out of the ledges in groups, and the
+## ground split by glowing lava cracks — the only warm light in the land (the dusk sky and the embers are its profile's)
+static func badlands(r: Node, clear: PackedByteArray, rng: RandomNumberGenerator) -> void:
+	var span: float = r._span
+	var water: float = r._water
+	var stacks: Array[Transform3D] = []
+	var cracks: Array[Transform3D] = []
+	for i in 6000:
+		if stacks.size() >= 140:
+			break
+		var x := (rng.randf() - 0.5) * span * 0.9
+		var z := (rng.randf() - 0.5) * span * 0.9
+		var y: float = r._h(x, z)
+		if y < water + 0.5 or clear[r._cell(x, z)] == 1:
+			continue
+		var s := 1.4 + rng.randf() * 2.6
+		if not r._space_claim(x, z, 1.4 * s):
+			continue
+		stacks.append(Transform3D(Basis.from_euler(Vector3((rng.randf() - 0.5) * 0.16, rng.randf() * TAU, (rng.randf() - 0.5) * 0.16)).scaled(Vector3(s, s * (0.9 + rng.randf() * 0.9), s)), Vector3(x, y - 0.3, z)))
+		for k in rng.randi() % 3:
+			var a := rng.randf() * TAU
+			var s2 := s * (0.35 + rng.randf() * 0.3)
+			var px := x + sin(a) * s * 1.6
+			var pz := z + cos(a) * s * 1.6
+			stacks.append(Transform3D(Basis.from_euler(Vector3((rng.randf() - 0.5) * 0.3, rng.randf() * TAU, (rng.randf() - 0.5) * 0.3)).scaled(Vector3(s2, s2 * 0.8, s2)), Vector3(px, r._h(px, pz) - 0.2, pz)))
+	for i in 9000:
+		if cracks.size() >= 320:
+			break
+		var x := (rng.randf() - 0.5) * span * 0.9
+		var z := (rng.randf() - 0.5) * span * 0.9
+		var y: float = r._h(x, z)
+		if y < water + 0.4 or clear[r._cell(x, z)] == 1:
+			continue
+		# only on ground flat enough to lie on (a crack on a cliff face reads as paint)
+		if absf(r._h(x + 3.0, z) - r._h(x - 3.0, z)) > 1.2 or absf(r._h(x, z + 3.0) - r._h(x, z - 3.0)) > 1.2:
+			continue
+		var s := 0.7 + rng.randf() * 1.3
+		cracks.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, 1.0, s)), Vector3(x, y + 0.06, z)))
+	if not stacks.is_empty():
+		r._multimesh(stack_mesh(), stacks, rock_material(Color(0.13, 0.12, 0.12)), 1400.0)
+	if not cracks.is_empty():
+		var lava := StandardMaterial3D.new()
+		lava.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		lava.albedo_color = Color(1.0, 0.36, 0.08)
+		lava.vertex_color_use_as_albedo = true
+		lava.cull_mode = BaseMaterial3D.CULL_DISABLED
+		r._multimesh(crack_mesh(), cracks, lava, 700.0, false)
+
+## a basalt stack: four slabs piled off-centre, each turned a little more, narrowing up, 6 sides (about 4 m at scale 1)
+static func stack_mesh() -> Mesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var y := 0.0
+	var off := Vector2.ZERO
+	var rngs := RandomNumberGenerator.new()
+	rngs.seed = 1818
+	for k in 4:
+		var cm := CylinderMesh.new()
+		var rb := 0.95 - k * 0.17
+		cm.bottom_radius = rb
+		cm.top_radius = rb * (0.78 + rngs.randf() * 0.15)
+		cm.height = 0.8 + rngs.randf() * 0.5
+		cm.radial_segments = 6
+		cm.rings = 1
+		var b := Basis(Vector3.UP, k * 0.55).scaled(Vector3(1.0, 1.0, 0.7 + rngs.randf() * 0.25))
+		st.append_from(cm, 0, Transform3D(b, Vector3(off.x, y + cm.height * 0.5, off.y)))
+		y += cm.height * 0.92
+		off += Vector2(rngs.randf_range(-0.22, 0.22), rngs.randf_range(-0.22, 0.22))
+	st.generate_normals()
+	return st.commit()
+
+## a lava crack lying on the ground: a jagged branching strip, bright at its heart, darker at its tips (vertex colour)
+static func crack_mesh() -> Mesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rngc := RandomNumberGenerator.new()
+	rngc.seed = 1819
+	var branches := [[Vector2(-3.5, 0.0), 0.0, 9, 0.35], [Vector2(-0.6, 0.1), 0.9, 4, 0.18], [Vector2(1.2, -0.2), -1.1, 4, 0.16]]
+	for br in branches:
+		var at: Vector2 = br[0]
+		var ang: float = br[1]
+		var n: int = br[2]
+		var w: float = br[3]
+		for k in n:
+			ang += rngc.randf_range(-0.6, 0.6)
+			var nx := at + Vector2(cos(ang), sin(ang)) * 0.8
+			var t := float(k) / n
+			var w0 := w * (1.0 - t * 0.7)
+			var w1 := w * (1.0 - (t + 1.0 / n) * 0.7)
+			var d := (nx - at).normalized()
+			var nrm := Vector2(-d.y, d.x)
+			var c0 := Color(1.0, 0.75, 0.3).lerp(Color(0.7, 0.12, 0.02), t)
+			var c1 := Color(1.0, 0.75, 0.3).lerp(Color(0.7, 0.12, 0.02), t + 1.0 / n)
+			var q := [at + nrm * w0, at - nrm * w0, nx - nrm * w1, nx + nrm * w1]
+			var cs := [c0, c0, c1, c1]
+			for i in [0, 1, 2, 0, 2, 3]:
+				st.set_color(cs[i] * 2.2)
+				st.set_normal(Vector3.UP)
+				st.add_vertex(Vector3(q[i].x, 0.0, q[i].y))
+			at = nx
+	return st.commit()
 
 # ---------------------------------------------------------------- vines off the floating islands
 

@@ -34,6 +34,8 @@ const TankGunner := preload("res://scripts/military/tank_gunner.gd")
 const FortOps := preload("res://scripts/military/fort_ops.gd")
 const FortDuty := preload("res://scripts/military/fort_duty.gd")
 const FortTurrets := preload("res://scripts/military/fort_turrets.gd")
+const Kit := preload("res://scripts/dungeon/dungeon_kit.gd")
+const FortPad := preload("res://scripts/military/fort_pad.gd")
 const OPS_BOARD := Vector3(GATE_X + 12.0, 0, GATE_Z + 88.0)    # the OPS board by the road outside the gate
 const BUNKER := Vector3(GATE_X - 64.0, 0, GATE_Z + 70.0)        # the Wastelands Bunker's hatch, off the road (property.gd)
 
@@ -109,6 +111,8 @@ var _env: Environment
 var _sun: DirectionalLight3D
 var _day_sky: Material
 var _night_lights: Array[Light3D] = []
+var _night_dress: Array[Node3D] = []   # the beams, masts and beacons that only stand at night
+var _beacons: Array = []
 var night := false
 var _welcomed := false
 
@@ -230,35 +234,75 @@ func _environment() -> void:
 	world.add_child(sun)
 	_sun = sun
 
-## NIGHT RAID's dark (fort_ops.gd): a moonlit sky, a cold low moon for the sun, the haze gone navy and sodium floodlights
-## at the gate, the tower, the hangar row and the motor pool; off again restores the midday
+## NIGHT RAID's dark (fort_ops.gd), after the owner's picture 09 (docs/reference/world-dec6, the desert base at dusk):
+## the last light — a violet sky over an ember-orange line on the ridges, the sun just under them; sodium floodlights on
+## their masts throwing beams down on the gate, the tower, the hangar row and the motor pool; red beacons blinking on the
+## hangar fronts and the tower; the hangar mouths lit warm. Off again restores the midday
 func set_night(on: bool) -> void:
 	if on == night or _env == null:
 		return
 	night = on
-	var moon_rot := Vector3(-38, 60, 0)
+	var dusk_rot := Vector3(-4, 105, 0)
 	if on:
-		_env.sky.sky_material = load("res://scripts/region_sky.gd").make("moon", { "top": "#050a1c", "hor": "#1c2a4a", "fog": "#0e1628", "sun_col": "#9fb4ff" },
-			Basis.from_euler(moon_rot * PI / 180.0).z)
-		_env.ambient_light_energy = 0.22
-		_env.fog_light_color = Color(0.08, 0.11, 0.2)
+		_env.sky.sky_material = load("res://scripts/region_sky.gd").make("sunset", { "top": "#140f2e", "hor": "#c4603c", "fog": "#3a2a3a", "sun_col": "#ff8a50",
+			"sky_set": { "cover": 0.3, "cloud_dark": Color("#24182e"), "cloud_lit": Color("#e07a4a"), "streak": 0.5 } },
+			Basis.from_euler(dusk_rot * PI / 180.0).z)
+		_env.ambient_light_energy = 0.3
+		_env.fog_light_color = Color(0.2, 0.14, 0.2)
 		_env.tonemap_exposure = 1.0
-		_sun.rotation_degrees = moon_rot
-		_sun.light_energy = 0.32
-		_sun.light_color = Color(0.62, 0.72, 1.0)
+		_sun.rotation_degrees = dusk_rot
+		_sun.light_energy = 0.45
+		_sun.light_color = Color(1.0, 0.55, 0.36)
 		if _night_lights.is_empty():
-			var spots := [Vector3(GATE_X + 10, 9, GATE_Z - 8), TOWER + Vector3(0, 14, 14), Vector3(GATE_X + 14, 9, 52),
-				Vector3(HANGAR_X + 30, 10, HANGAR_Z[1]), Vector3(HANGAR_X + 30, 10, HANGAR_Z[3]), Vector3(30, 10, -52), Vector3(RUNWAY_X, 8, 200)]
-			for at in spots:
-				var l := OmniLight3D.new()
+			var spots := [Vector3(GATE_X + 10, 12, GATE_Z - 8), TOWER + Vector3(0, 14, 14), Vector3(GATE_X + 14, 12, 52),
+				Vector3(HANGAR_X + 30, 12, HANGAR_Z[1]), Vector3(HANGAR_X + 30, 12, HANGAR_Z[3]), Vector3(30, 12, -52), Vector3(RUNWAY_X, 10, 200)]
+			var mast := Look.flat(Color(0.3, 0.3, 0.32), 0.5, 0.8)
+			var lamp := Look.flat(Color(1.0, 0.8, 0.5), 0.3, 0.0, 6.0)
+			for k in spots.size():
+				var at: Vector3 = spots[k]
+				# the beam leans out from its mast toward the middle of the base, a pool of light where it lands
+				var out := Vector3(-at.x, 0, 100.0 - at.z).normalized() * 9.0
+				var l := SpotLight3D.new()
 				l.position = at
-				l.omni_range = 38.0
-				l.light_energy = 2.6
-				l.light_color = Color(1.0, 0.72, 0.38)
+				l.light_color = Color(1.0, 0.74, 0.42)
+				l.light_energy = 6.0
+				l.spot_range = 40.0
+				l.spot_angle = 38.0
+				l.spot_attenuation = 0.8
 				world.add_child(l)
+				l.look_at(at + out + Vector3(0, -at.y, 0), Vector3.UP)
 				_night_lights.append(l)
+				var fill := OmniLight3D.new()
+				fill.position = at + out * 0.6 + Vector3(0, -at.y + 3.0, 0)
+				fill.light_color = Color(1.0, 0.7, 0.4)
+				fill.light_energy = 1.2
+				fill.omni_range = 18.0
+				world.add_child(fill)
+				_night_lights.append(fill)
+				var beam := Kit.light_shaft(world, at, at + out + Vector3(0, -at.y, 0), 0.35, 5.5, Color(1.0, 0.78, 0.5), 0.22)
+				_night_dress.append(beam)
+				_night_dress.append(_box(Vector3(0.35, at.y, 0.35), Vector3(at.x, at.y * 0.5, at.z), mast))
+				_night_dress.append(_box(Vector3(1.6, 0.5, 0.9), at + Vector3(0, 0.3, 0), lamp))
+			# red beacons on the hangar fronts' top corners and the tower's top
+			var pts: Array = [TOWER + Vector3(0, TOWER_H + 0.6, 0)]
+			for z in HANGAR_Z:
+				for sz in [-1.0, 1.0]:
+					pts.append(Vector3(HANGAR_X + 28.3, 14.0, z + sz * 31.0))
+			_beacons = FortPad.beacons(world, pts)
+			_night_dress.append_array(_beacons)
+			# the hangar mouths: warm light spilling out of the open doors onto the apron
+			for z in HANGAR_Z:
+				var hl := OmniLight3D.new()
+				hl.position = Vector3(HANGAR_X + 22.0, 8.0, z)
+				hl.light_color = Color(1.0, 0.82, 0.6)
+				hl.light_energy = 2.2
+				hl.omni_range = 26.0
+				world.add_child(hl)
+				_night_lights.append(hl)
 		for l in _night_lights:
 			l.visible = true
+		for d in _night_dress:
+			d.visible = true
 	else:
 		_env.sky.sky_material = _day_sky
 		_env.ambient_light_energy = 0.6
@@ -269,6 +313,8 @@ func set_night(on: bool) -> void:
 		_sun.light_color = Color(1.0, 0.96, 0.88)
 		for l in _night_lights:
 			l.visible = false
+		for d in _night_dress:
+			d.visible = false
 
 func _plane(size: Vector2, pos: Vector3, mat: Material, parent: Node3D = null) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
@@ -928,7 +974,9 @@ func _vehicles() -> void:
 		for h2 in hv:
 			if h2:
 				h2.set_meta("minigun", true)
-	# the gunship on its pad by the tower: the Meshy attack helicopter (Nov 28) when it is in, else the fleet's Rift
+	# the gunship on its pad by the tower (the pad lit after the owner's picture 05; its conduit runs to the ops block):
+	# the Meshy attack helicopter (Nov 28) when it is in, else the fleet's Rift
+	FortPad.build(world, Vector3(10.0, 0, 120.0), TOWER + Vector3(22.0, 0, 2.0))
 	if ResourceLoader.exists(Rides.FLEET + "attack-helicopter.glb"):
 		_park("attack-helicopter.glb", "rift-helicopter", 15.0, Vector3(10.0, 0, 120.0), 0.4)
 	else:
@@ -1291,6 +1339,10 @@ func _seen() -> bool:
 	return false
 
 func _process(dt: float) -> void:
+	if night and not _beacons.is_empty():
+		var on := fmod(Time.get_ticks_msec() / 1000.0, 1.6) < 0.9
+		for b: Node3D in _beacons:
+			b.visible = on
 	dt = minf(dt, 0.05)
 	if _wasted > 0.0:
 		_wasted -= dt
