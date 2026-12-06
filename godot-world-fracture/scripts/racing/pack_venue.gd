@@ -11,6 +11,21 @@ const Track := preload("res://scripts/racing/track.gd")
 const Flora := preload("res://scripts/region_flora.gd")
 const SeriesDress := preload("res://scripts/racing/series_dress.gd")
 const RoadKit := preload("res://scripts/world/road_kit.gd")
+const GroundKit := preload("res://scripts/world/ground_kit.gd")
+## per environment: the photographed sky (GroundKit.sky, Poly Haven), its light, and the ground's look (GroundKit.LOOKS)
+## — the owner's reference pictures (Dec 6): real skies and real ground instead of colour gradients and flat colour
+const WORLD := {
+	"city": ["kloppenheim_02_puresky", 0.6, ""], "highway-night": ["kloppenheim_02_puresky", 0.6, ""],
+	"circuit": ["kloofendal_38d_partly_cloudy_puresky", 1.0, "meadow"], "highway": ["qwantani_sunset_puresky", 1.0, "dry"],
+	"desert": ["syferfontein_18d_clear_puresky", 1.0, "dry"], "snow": ["snow_field_puresky", 1.0, "snow"],
+	"coast": ["kloofendal_48d_partly_cloudy_puresky", 1.0, "beach"], "forest": ["kloofendal_misty_morning_puresky", 1.0, "forest"],
+	"mountain": ["qwantani_late_afternoon_puresky", 1.0, "grass"], "volcano": ["industrial_sunset_puresky", 0.9, "lava"],
+	"fracture": ["qwantani_dusk_2_puresky", 0.8, "rock"], "water": ["qwantani_sunset_puresky", 1.0, ""],
+}
+## the Poly Haven rock scans each land scatters (models/ph, ~3k triangles)
+const ROCKS := { "desert": ["namaqualand_boulder_02", "namaqualand_boulder_05"], "mountain": ["boulder_01", "rock_moss_set_01", "namaqualand_boulder_05"],
+	"snow": ["boulder_01", "namaqualand_boulder_02"], "forest": ["rock_moss_set_01", "boulder_01"], "circuit": ["boulder_01"],
+	"highway": ["namaqualand_boulder_02"], "coast": ["coast_rocks_05"] }
 ## the road kit's style per environment (road_kit.gd; owner, Dec 6: roads as clean as NFS / GTA / Forza / Midnight Club);
 ## the desert rally keeps its packed-sand road and the water lane its buoys
 const ROAD_STYLE := { "city": "city", "highway-night": "highway", "highway": "highway", "circuit": "circuit", "coast": "coast",
@@ -116,6 +131,16 @@ func _environment() -> void:
 		psm.sun_angle_max = 0.0
 	sky.sky_material = psm
 	env.sky = sky
+	var w: Array = WORLD.get(env_id, [])
+	if not w.is_empty() and GroundKit.has_sky(String(w[0])):
+		env.sky = GroundKit.sky(String(w[0]), float(w[1]))
+		# the photographed sky lights the scene as well: the sun and the ambient come down to match it, the sun's
+		# colour moves toward white (a tinted sun on top of a real sky turned the mountain gold and the coast white)
+		if not bool(ev.night):
+			sun.light_energy = float(ev.sun_e) * 0.6
+			sun.light_color = (ev.sun as Color).lerp(Color(1, 0.97, 0.92), 0.5)
+			env.ambient_light_energy = 0.55
+			env.tonemap_exposure = 0.92
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	env.ambient_light_energy = 1.4 if bool(ev.night) else 0.9
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
@@ -174,7 +199,10 @@ func _ground() -> void:
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(5000, 5000)
 	ground.mesh = pm
-	var gm := _mat(e().ground, 0.95)
+	var gm: Material = _mat(e().ground, 0.95)
+	var look: String = String(WORLD.get(env_id, ["", 1.0, ""])[2])
+	if look != "" and GroundKit.has(look):
+		gm = GroundKit.material(look)
 	if env_id == "water":
 		gm = _mat(Color(0.03, 0.16, 0.25), 0.15, 0.1)
 	ground.material_override = gm
@@ -229,7 +257,7 @@ func _road() -> void:
 	var shoulder := _mat(e().shoulder, 0.95)
 	var paint := _mat(Color(0.92, 0.92, 0.88), 0.6)
 	var kerb_r := _mat(Color(0.8, 0.12, 0.1), 0.6)
-	var land := _mat(Color(0.86, 0.78, 0.58), 0.95)
+	var land: Material = GroundKit.material("beach") if GroundKit.has("beach") else _mat(Color(0.86, 0.78, 0.58), 0.95)
 	var pillar := _mat(Color(0.45, 0.45, 0.48), 0.8)
 	var base := _base_y()
 	kit = road_material()
@@ -481,28 +509,50 @@ func _scenery() -> void:
 				_scatter(_tree_mesh(Color(0.22, 0.45, 0.2)), 30.0, track.width * 0.5 + 18.0, 55.0, Vector3(0.8, 0.8, 0.8), Vector3(1.4, 1.6, 1.4))
 		"highway":
 			_scatter(_lamp_mesh(Color(1.0, 0.8, 0.5)), 60.0, track.width * 0.5 + 1.5, track.width * 0.5 + 1.6, Vector3.ONE, Vector3.ONE, true)
-			_scatter(_tree_mesh(Color(0.35, 0.42, 0.2)), 35.0, track.width * 0.5 + 12.0, 120.0, Vector3(0.8, 0.8, 0.8), Vector3(1.6, 1.8, 1.6))
+			_trees("broadleaf", 35.0, track.width * 0.5 + 12.0, 120.0, 9.0, 15.0)
 			_scatter(_block_mesh(Color(0.7, 0.62, 0.55)), 300.0, 80.0, 300.0, Vector3(20, 10, 20), Vector3(40, 50, 40))
 		"desert":
 			_scatter(_dune_mesh(), 60.0, 40.0, 260.0, Vector3(30, 6, 18), Vector3(80, 22, 50))
-			_scatter(_rock_mesh(Color(0.6, 0.4, 0.28)), 45.0, track.width * 0.5 + 6.0, 90.0, Vector3(2, 2, 2), Vector3(9, 7, 9))
+			_scatter(_rock_mesh(Color(0.6, 0.4, 0.28)), 45.0, track.width * 0.5 + 6.0, 90.0, Vector3(1.5, 1.5, 1.5), Vector3(6, 6, 6), false, true)
+			_scatter(_rock_mesh(Color(0.6, 0.4, 0.28)), 80.0, track.width * 0.5 + 10.0, 140.0, Vector3(2, 2, 2), Vector3(8, 8, 8), false, true)
 			_scatter(_cactus_mesh(), 70.0, track.width * 0.5 + 8.0, 60.0, Vector3(0.8, 0.8, 0.8), Vector3(1.3, 1.5, 1.3))
 		"mountain":
-			var pines := _cards("conifer")
-			_scatter(pines if pines else _pine_mesh(), 16.0, track.width * 0.5 + 7.0, 140.0, Vector3.ONE * (11.0 if pines else 0.9), Vector3.ONE * (19.0 if pines else 1.6), false, pines != null)
-			_scatter(_rock_mesh(Color(0.42, 0.36, 0.3)), 45.0, track.width * 0.5 + 6.0, 120.0, Vector3(3, 2, 3), Vector3(12, 8, 12))
+			_trees("conifer", 7.0, track.width * 0.5 + 5.0, 120.0, 11.0, 22.0)
+			_trees("conifer", 16.0, track.width * 0.5 + 40.0, 260.0, 14.0, 26.0)
+			_scatter(_rock_mesh(Color(0.42, 0.36, 0.3)), 45.0, track.width * 0.5 + 6.0, 120.0, Vector3(2, 2, 2), Vector3(7, 7, 7), false, true)
+			_scatter(_rock_mesh(Color(0.42, 0.36, 0.3)), 70.0, track.width * 0.5 + 9.0, 160.0, Vector3(1.5, 1.5, 1.5), Vector3(5, 5, 5), false, true)
+			# outcrops on the slopes: the scanned mountainside and cliff, house-sized
+			for o in (["mountainside", "namaqualand_cliff_01"] if _flora_ok() else []):
+				var om := GroundKit.rock(o, 1.0)
+				if om:
+					_scatter(om, 260.0, 70.0, 320.0, Vector3.ONE * 14.0, Vector3.ONE * 32.0, false, true)
 		"snow":
-			_scatter(_pine_mesh(), 18.0, track.width * 0.5 + 6.0, 110.0, Vector3(0.8, 0.8, 0.8), Vector3(1.5, 2.0, 1.5))
-			_scatter(_rock_mesh(Color(0.45, 0.47, 0.52)), 60.0, track.width * 0.5 + 10.0, 140.0, Vector3(3, 2, 3), Vector3(14, 10, 14))
+			_trees("conifer", 18.0, track.width * 0.5 + 6.0, 110.0, 9.0, 17.0)
+			_scatter(_rock_mesh(Color(0.45, 0.47, 0.52)), 60.0, track.width * 0.5 + 10.0, 140.0, Vector3(2, 2, 2), Vector3(8, 8, 8), false, true)
 			_scatter(_dune_mesh(Color(0.95, 0.96, 1.0)), 90.0, track.width * 0.5 + 4.0, 30.0, Vector3(8, 1.5, 4), Vector3(18, 3, 8))
 		"coast":
-			_scatter(_palm_mesh(), 35.0, track.width * 0.5 + 6.0, 40.0, Vector3(0.9, 0.9, 0.9), Vector3(1.2, 1.5, 1.2))
-			_scatter(_block_mesh(Color(0.95, 0.85, 0.75)), 140.0, 50.0, 85.0, Vector3(12, 8, 12), Vector3(26, 24, 26))
+			var palm: Mesh = Flora.glb_mesh("res://models/foliage/palm-a.glb", 1.0) if _flora_ok() else null
+			if palm:
+				_scatter(palm, 30.0, track.width * 0.5 + 6.0, 40.0, Vector3.ONE * 8.0, Vector3.ONE * 13.0, false, true, 300.0, 600.0)
+			else:
+				_scatter(_palm_mesh(), 35.0, track.width * 0.5 + 6.0, 40.0, Vector3(0.9, 0.9, 0.9), Vector3(1.2, 1.5, 1.2))
+			# rocks in the surf past the land (the owner's coast pictures: dark boulders in the shallows)
+			_scatter(_rock_mesh(Color(0.3, 0.3, 0.3)), 50.0, track.width * 0.5 + 92.0, track.width * 0.5 + 130.0, Vector3.ONE * 3.0, Vector3.ONE * 9.0, false, true)
+			# the beachfront (the owner's art-deco beachfront and boardwalk pictures): the realistic city's deco, limestone and
+			# apartment buildings set back from the road; the pastel blocks only when the models are missing
+			var front := 0
+			for b in [["city-artdeco", 22.0, 34.0], ["city-limestone-mid", 18.0, 26.0], ["city-res-tower", 30.0, 48.0]]:
+				var bm: Mesh = _model("res://models/buildings/%s" % b[0]) if _flora_ok() else null
+				if bm:
+					_scatter(bm, 260.0, 55.0, 85.0, Vector3.ONE * float(b[1]), Vector3.ONE * float(b[2]), false, true, 400.0, 1200.0)
+					front += 1
+			if front == 0:
+				_scatter(_block_mesh(Color(0.95, 0.85, 0.75)), 140.0, 50.0, 85.0, Vector3(12, 8, 12), Vector3(26, 24, 26))
 		"forest":
 			# Eldergrove: old broadleaf trees and pines close on both sides, mossy boulders, the odd giant
-			_scatter(_tree_mesh(Color(0.16, 0.38, 0.15)), 9.0, track.width * 0.5 + 4.0, 90.0, Vector3(1.0, 1.2, 1.0), Vector3(1.8, 2.6, 1.8))
-			_scatter(_pine_mesh(), 14.0, track.width * 0.5 + 6.0, 120.0, Vector3(0.9, 1.0, 0.9), Vector3(1.6, 2.4, 1.6))
-			_scatter(_rock_mesh(Color(0.3, 0.38, 0.25)), 40.0, track.width * 0.5 + 3.0, 60.0, Vector3(2, 1.5, 2), Vector3(7, 5, 7))
+			_trees("broadleaf", 11.0, track.width * 0.5 + 4.0, 90.0, 12.0, 22.0)
+			_trees("conifer", 16.0, track.width * 0.5 + 6.0, 120.0, 14.0, 24.0)
+			_scatter(_rock_mesh(Color(0.3, 0.38, 0.25)), 40.0, track.width * 0.5 + 3.0, 60.0, Vector3(1.5, 1.5, 1.5), Vector3(5, 5, 5), false, true)
 			_scatter(_tree_mesh(Color(0.12, 0.32, 0.12)), 260.0, 50.0, 200.0, Vector3(4, 5, 4), Vector3(6, 8, 6))
 		"volcano":
 			# Obsidian Reach: black basalt, lava running in channels beside the road, cones smoking on the skyline
@@ -523,7 +573,7 @@ func _scenery() -> void:
 ## `uniform`: one scale on all three axes (a model keeps its proportions; the stretched ones read as boxes)
 ## `piece`: the multimesh block size (smaller blocks cull closer to what is in view)
 ## `draw_to`: how far the blocks stay drawn (0: the venue's DRAW)
-func _scatter(mesh: Mesh, every: float, near: float, far: float, lo: Vector3, hi: Vector3, regular := false, uniform := false, piece := 2000.0, draw_to := 0.0) -> void:
+func _scatter(mesh: Mesh, every: float, near: float, far: float, lo: Vector3, hi: Vector3, regular := false, uniform := false, piece := 2000.0, draw_to := 0.0) -> Array:
 	var xf: Array = []
 	var ext := mesh.get_aabb().size
 	var d := _rng.randf() * every
@@ -547,14 +597,39 @@ func _scatter(mesh: Mesh, every: float, near: float, far: float, lo: Vector3, hi
 				y = terrain_y(p) - 0.3
 			if env_id == "coast":
 				y = c.y - 0.3
+				if off > track.width * 0.5 + 91.0:
+					y = -1.2     # out in the surf
 			# a lamp's arm (its +z) reaches over the road; anything else turns at random
 			var yaw := atan2(-s * side.x, -s * side.z) if regular else _rng.randf() * TAU
 			xf.append(Transform3D(Basis(Vector3.UP, yaw).scaled(sc), Vector3(p.x, y, p.z)))
 		d += every * (1.0 if regular else _rng.randf_range(0.6, 1.4))
-	_multi(mesh, xf, piece, draw_to)
+	if piece > 0.0:
+		_multi(mesh, xf, piece, draw_to)
+	return xf
+
+## real trees (owner, Dec 6: the reference pictures' pine forests): the full Meshy tree (models/foliage/<kind>.glb,
+## ~10k triangles) near the road out to the phone's tree-detail range, its leaf cards beyond (region_flora tree_lods),
+## in 160 m blocks so the switch happens tree-block by tree-block; the cards alone when the full tree is missing
+func _trees(kind: String, every: float, near: float, far: float, hmin: float, hmax: float) -> void:
+	if not _flora_ok():
+		_scatter(_pine_mesh(), every * 1.5, near, far, Vector3.ONE * 0.9, Vector3.ONE * 1.6)
+		return
+	var lods: Array = Flora.tree_lods(kind, 1.0)
+	if lods.is_empty():
+		var c := _cards(kind)
+		if c:
+			_scatter(c, every, near, far, Vector3.ONE * hmin, Vector3.ONE * hmax, false, true)
+		return
+	var xf := _scatter(lods[0][0], every, near, far, Vector3.ONE * hmin, Vector3.ONE * hmax, false, true, 0.0)
+	var range_m: float = float(lods[0][1])
+	_multi(lods[0][0], xf, 160.0, range_m, 0.0)
+	_multi(lods[1][0], xf, 160.0, float(lods[1][1]), range_m)
+	trees_full += xf.size()
+
+var trees_full := 0
 
 ## one MultiMeshInstance3D per 2 km of lap, so the far ones aren't drawn
-func _multi(mesh: Mesh, xf: Array, piece: float, draw_to := 0.0) -> void:
+func _multi(mesh: Mesh, xf: Array, piece: float, draw_to := 0.0, draw_from := 0.0) -> void:
 	var groups := {}
 	for t: Transform3D in xf:
 		var k := Vector2i(int(floor(t.origin.x / piece)), int(floor(t.origin.z / piece)))
@@ -576,6 +651,8 @@ func _multi(mesh: Mesh, xf: Array, piece: float, draw_to := 0.0) -> void:
 		mmi.multimesh = mm
 		mmi.position = org
 		mmi.visibility_range_end = (draw_to if draw_to > 0.0 else DRAW) + piece * 0.7
+		if draw_from > 0.0:
+			mmi.visibility_range_begin = maxf(0.0, draw_from - piece * 0.7)
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mmi)
 		scenery += 1
@@ -695,7 +772,19 @@ func _dune_mesh(c := Color(0.86, 0.7, 0.46)) -> Mesh:
 	sm.rings = 4
 	return _merged([[sm, Transform3D(), _mat(c, 1.0)]])
 
+## the model loader (region_flora.gd) compiles only with the game's autoloads; a bare headless script keeps the primitives
+func _flora_ok() -> bool:
+	return (Flora as GDScript).can_instantiate()
+
 func _rock_mesh(c: Color) -> Mesh:
+	var scans: Array = ROCKS.get(env_id, [])
+	if not scans.is_empty() and _flora_ok():
+		var m := GroundKit.rock(String(scans[_rng.randi() % scans.size()]), 1.0)
+		if m:
+			return m
+	return _rock_mesh_box(c)
+
+func _rock_mesh_box(c: Color) -> Mesh:
 	var sm := SphereMesh.new()
 	sm.radius = 0.5
 	sm.height = 0.8

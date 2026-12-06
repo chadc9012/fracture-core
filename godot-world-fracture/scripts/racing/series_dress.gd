@@ -106,6 +106,12 @@ func _mat(key: String) -> Material:
 		m.roughness = 0.55
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_mats[key] = m
+	# rock is the scanned cliff face (ground_kit "rock"), not a flat brown
+	if key == "rock":
+		var gm: Material = preload("res://scripts/world/ground_kit.gd").material("rock")
+		if gm:
+			_mats[key] = gm
+			return gm
 	return m
 
 ## a box `size` (x across, y up, z along) at the frame `t`, offset by `off` in it
@@ -297,9 +303,12 @@ func _ground() -> void:
 	var nz := int(o.nz)
 	var cell := float(o.cell)
 	var h: PackedInt32Array = o.h
-	var mat := StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo = true
-	mat.roughness = 0.95
+	var mat: Material = preload("res://scripts/world/ground_kit.gd").material("grass")
+	if mat == null:
+		var vm := StandardMaterial3D.new()
+		vm.vertex_color_use_as_albedo = true
+		vm.roughness = 0.95
+		mat = vm
 	var T := 32
 	var tiles := 0
 	for tz in range(0, nz - 1, T):
