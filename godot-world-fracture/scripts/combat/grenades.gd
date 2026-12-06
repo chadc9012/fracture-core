@@ -187,6 +187,8 @@ func part_smoke_line(a: Vector3, b: Vector3) -> void:
 
 ## a blast (a grenade's, a rocket's) blows holes in every cloud near it
 func _on_blast(at: Vector3, radius: float, _dmg := 0.0) -> void:
+	if gunplay and gunplay.has_method("blast_cover"):
+		gunplay.blast_cover(at, radius, maxf(_dmg, 30.0))
 	for gr in live:
 		if gr.zone and gr.has("field"):
 			(gr.field as RefCounted).part(at + Vector3(0, 1.2, 0), radius * 1.4, 1.0)

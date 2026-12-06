@@ -13,6 +13,7 @@ const SHOT_CUES := { "AUTO": "rifle", "SNIPER": "sniper", "FUSION": "fusion", "S
 	"PISTOL": "sidearm", "MARKSMAN": "sniper", "ROCKET": "", "GL": "", "BOW": "swing", "COMBAT_SHOTGUN": "shotgun",
 	"AUTO_SHOTGUN": "shotgun", "PULSE": "rifle", "TRACE": "fusion", "HEAVY_SNIPER": "sniper", "RAILGUN": "heavy", "MINIGUN": "lmg" }
 const Weapons := preload("res://scripts/combat/weapons.gd")
+const DebrisRules := preload("res://scripts/fx/debris_rules.gd")
 const Grenades := preload("res://scripts/combat/grenades.gd")
 const CloseCombat := preload("res://scripts/combat/close_combat.gd")
 const HeavyWeapons := preload("res://scripts/combat/heavy_weapons.gd")
@@ -1772,7 +1773,7 @@ func _drop_mag() -> void:
 	_tracers.append({ "node": mi, "t": 6.0, "vel": Vector3(randf() - 0.5, -0.5, randf() - 0.5) * 0.8, "life": 6.0, "spin": Vector3(randf() - 0.5, randf() - 0.5, randf() - 0.5) * 6.0, "floor": player.position.y, "mag": true })
 
 ## chunks thrown off a hit (asset catalog §5 combat debris): small blocks that fly, tumble, land and lie a few seconds
-const DEBRIS_MAX := 40
+const DEBRIS_MAX := 64
 var _debris_n := 0
 func _debris(at: Vector3, n: int, col: Color, size := 0.08) -> void:
 	var mat := StandardMaterial3D.new()
@@ -1955,7 +1956,7 @@ func add_cover(box: AABB, node: Node3D, hp: float, box_index: int, col := Color(
 	targets.append(t)
 	return t
 
-func _break_cover(t: Target) -> void:
+func _break_cover(t: Target, origin := Vector3.INF) -> void:
 	t.hp = 0.0
 	t.down = INF
 	var idx := int(t.get_meta("cover_box"))
@@ -1964,6 +1965,69 @@ func _break_cover(t: Target) -> void:
 	if t.node:
 		t.node.visible = false
 	var c := t.box.get_center()
-	_debris(c, 12, t.get_meta("cover_color", Color(0.45, 0.45, 0.45)), clampf(t.box.size.length() * 0.06, 0.08, 0.22))
+	_chunks(t.box, t.get_meta("cover_color", Color(0.45, 0.45, 0.45)), origin)
 	Sound.sfx_at("debris", c, player.position, -2.0)
 	cover_broken.emit(t)
+
+## a box coming apart (fx/debris_rules.gd): as many chunks as its size says, starting where they were in it, thrown away
+## from a blast (`origin`) or slumping out of its heart when it just gives way
+func _chunks(box: AABB, col: Color, origin := Vector3.INF, radius := 8.0) -> void:
+	var n := DebrisRules.count(box.size)
+	var edge := DebrisRules.chunk_edge(box.size, n)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = col
+	mat.roughness = 0.9
+	var c := box.get_center()
+	var floor_y := box.position.y
+	if player.ground_at.is_valid():
+		floor_y = float(player.ground_at.call(c.x, c.z))
+	for i in n:
+		if _debris_n >= DEBRIS_MAX:
+			break
+		var rnd := Vector3(randf() - 0.5, randf() - 0.5, randf() - 0.5) * 2.0
+		var mi := MeshInstance3D.new()
+		var bx := BoxMesh.new()
+		var k := edge * (0.6 + randf() * 0.8)
+		bx.size = Vector3(k, k * (0.5 + randf()), k * (0.6 + randf() * 0.6))
+		mi.mesh = bx
+		mi.material_override = mat
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mi)
+		var at := DebrisRules.start_in(box, i, n, rnd * 0.5)
+		mi.global_position = at
+		var v := DebrisRules.launch(at, c, origin, radius, rnd)
+		_debris_n += 1
+		_tracers.append({ "node": mi, "t": 6.0, "vel": v, "life": 6.0, "spin": Vector3(randf() - 0.5, randf() - 0.5, randf() - 0.5) * 14.0, "floor": floor_y, "debris": true })
+	_dot(c, Color(col.r, col.g, col.b, 0.35), clampf(box.size.length() * 0.8, 0.4, 2.5), 0.6)
+
+## a blast at `at`: breaks the destructible cover and props in its radius (the closer, the harder) and throws the debris
+## already lying about (grenades.gd and heavy_weapons.gd call this where they go off)
+func blast_cover(at: Vector3, radius: float, dmg: float) -> void:
+	for t in targets.duplicate():
+		if not t.alive() or not (t.has_meta("cover_box") or t.has_meta("prop")):
+			continue
+		var b: AABB = t.box
+		var q := Vector3(clampf(at.x, b.position.x, b.end.x), clampf(at.y, b.position.y, b.end.y), clampf(at.z, b.position.z, b.end.z))
+		var d := q.distance_to(at)
+		if d >= radius:
+			continue
+		t.take(dmg * (1.0 - 0.6 * d / radius), true, 1.0)
+		if t.hp > 0.0:
+			continue
+		if t.has_meta("cover_box"):
+			_break_cover(t, at)
+		else:
+			t.hp = 0.0
+			t.down = INF
+			if t.node:
+				t.node.visible = false
+			_chunks(t.box, t.get_meta("blood", Color(0.7, 0.65, 0.55)), at, radius)
+			Sound.sfx_at("debris", t.box.get_center(), player.position, -2.0)
+			killed.emit(t)
+	for tr in _tracers:
+		if tr.has("debris") and tr.node and is_instance_valid(tr.node):
+			var pos: Vector3 = (tr.node as Node3D).global_position
+			var nv := DebrisRules.shove(pos, tr.vel, at, radius)
+			if nv != tr.vel:
+				tr.vel = nv
+				tr.t = maxf(float(tr.t), 3.0)
