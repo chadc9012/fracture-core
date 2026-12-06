@@ -664,6 +664,18 @@ func _point_gun(cam: Camera3D) -> void:
 		b = b * Basis(Vector3(0, 0, 1), roll) * Basis(Vector3(1, 0, 0), pitch)
 	if g.frame == "BOW":
 		b = b * Basis(Vector3.UP, PI)     # the built bow faces +Z (string drawn back down -Z); the GLB guns face -Z
+	var fw := -cam.global_transform.basis.z
+	var dt := clampf(get_process_delta_time(), 0.001, 0.1)
+	if _sway_prev != Vector3.ZERO:
+		var d_yaw := atan2(_sway_prev.x, _sway_prev.z) - atan2(fw.x, fw.z)
+		d_yaw = wrapf(d_yaw, -PI, PI)
+		var d_pitch := asin(clampf(fw.y, -1.0, 1.0)) - asin(clampf(_sway_prev.y, -1.0, 1.0))
+		_sway += Vector2(d_yaw, -d_pitch) * 0.6
+	_sway_prev = fw
+	_sway = _sway.limit_length(0.12).lerp(Vector2.ZERO, 1.0 - exp(-12.0 * dt))
+	if g.frame != "BOW":
+		var ads_k := 1.0 - 0.75 * ads
+		b = Basis(Vector3.UP, _sway.x * ads_k) * b * Basis(Vector3(1, 0, 0), _sway.y * ads_k) * Basis(Vector3(0, 0, 1), -_sway.x * 1.6 * ads_k)
 	if _gun_kick > 0.001 and g.frame != "BOW":
 		# the visual kick: muzzle up, the gun back into the hand
 		b = b * Basis(Vector3(1, 0, 0), 0.14 * _gun_kick)
@@ -1178,6 +1190,10 @@ func _down_target(t: Target, at: Vector3, head: bool) -> void:
 ## hair (operator_player.gd visual_kick) — so a gun feels heavy without being harder to hold on target
 const GUN_PUNCH := { "SNIPER": 1.0, "SHOTGUN": 1.0, "HEAVY": 1.0, "FUSION": 0.8, "LMG": 0.55, "AUTO": 0.45, "SMG": 0.35, "SIDEARM": 0.6, "PISTOL": 0.6 }
 var _gun_kick := 0.0
+## the gun's sway (owner, Dec 5, after an ADS-sway sketch): turning the camera, the gun in hand trails the turn a touch
+## and tilts into it, then springs back; a quarter of that down the sights so the aim stays steady
+var _sway := Vector2.ZERO        # x: yaw lag, y: pitch lag (radians)
+var _sway_prev := Vector3.ZERO   # last frame's camera forward
 
 func _kick() -> void:
 	var g: Weapons.Gun = gun()
