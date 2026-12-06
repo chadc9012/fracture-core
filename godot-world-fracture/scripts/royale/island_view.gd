@@ -8,6 +8,7 @@ signal closed
 ## a building came down: its footprint box (royale_view crushes whoever is in it)
 signal crushed(box: AABB)
 
+const RoadKit := preload("res://scripts/world/road_kit.gd")
 const Gen := preload("res://scripts/royale/island_gen.gd")
 const Destructible := preload("res://scripts/royale/destructible.gd")
 const Flora := preload("res://scripts/region_flora.gd")
@@ -238,23 +239,30 @@ func _roads() -> void:
 	lines.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for rd in gen.roads:
 		var pts: PackedVector2Array = rd
+		var along := 0.0
 		for k in pts.size() - 1:
 			var a := pts[k]
 			var b := pts[k + 1]
 			var dir := (b - a).normalized()
 			var side := Vector2(-dir.y, dir.x)
+			var seg := a.distance_to(b)
+			var from := along
 			var quad := func(tool: SurfaceTool, half: float, lift: float, t0 := 0.0, t1 := 1.0) -> void:
 				var p0 := a.lerp(b, t0)
 				var p1 := a.lerp(b, t1)
 				var v := [p0 + side * half, p0 - side * half, p1 + side * half, p1 - side * half]
+				# the road kit's UV: metres across from the centre line, metres along the road
+				var uv := [Vector2(half, from + seg * t0), Vector2(-half, from + seg * t0), Vector2(half, from + seg * t1), Vector2(-half, from + seg * t1)]
 				var y := []
 				for q in v:
 					y.append(gen.height(q.x, q.y) + lift)
 				tool.set_normal(Vector3.UP)
 				for idx in [0, 1, 2, 1, 3, 2]:
+					tool.set_uv(uv[idx])
 					tool.add_vertex(Vector3(v[idx].x, y[idx], v[idx].y))
 			quad.call(st, 4.5, 0.18)
 			quad.call(lines, 0.12, 0.2, 0.1, 0.45)
+			along += seg
 	# Port Veyra's street grid: asphalt between the blocks, both ways (island_gen.gd lays its lots 34 m apart)
 	for sp in gen.spots:
 		if sp.kind != "city":
@@ -273,12 +281,17 @@ func _roads() -> void:
 				var b := c + (Vector2(off, half) if along == 0 else Vector2(half, off))
 				var side := (Vector2(-1, 0) if along == 0 else Vector2(0, 1)) * 5.0   # (the roads' winding: left of the way along)
 				var v := [a + side, a - side, b + side, b - side]
+				var ln := a.distance_to(b)
+				var uv := [Vector2(5.0, 0.0), Vector2(-5.0, 0.0), Vector2(5.0, ln), Vector2(-5.0, ln)]
 				st.set_normal(Vector3.UP)
 				for idx in [0, 1, 2, 1, 3, 2]:
+					st.set_uv(uv[idx])
 					st.add_vertex(Vector3(v[idx].x, y, v[idx].y))
 	var road := MeshInstance3D.new()
 	road.mesh = st.commit()
-	road.material_override = Materials.pbr("asphalt_02", Color(0.55, 0.55, 0.55), 3.0, 0.9)
+	# the road kit's surface (owner, Dec 6: "take over and fix all the roads"): worn asphalt, its own centre dash is the
+	# painted ribbon below, so the kit draws the surface and the edge lines
+	road.material_override = RoadKit.material("coast", { "half_width": 4.5, "lanes": 1, "centre": "none", "wear": 0.6 })
 	road.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_world.add_child(road)
 	var paint := MeshInstance3D.new()

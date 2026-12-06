@@ -15,6 +15,7 @@ extends RefCounted
 ## Built into each district tile by street_slice.gd `_build_tile`; `step` runs the lights and the crane.
 
 const ROAD_HALF := 8.0
+const RoadKit := preload("res://scripts/world/road_kit.gd")
 const FACADE := 15.0              # ROAD_W / 2 + WALK_W
 const LOT_D := 30.0               # how deep a lot runs back from the facade line
 const CROSS_LZ := -20.0           # the crossing on every block, 20 m before the block's middle
@@ -180,6 +181,16 @@ func _crossing() -> void:
 		x += 1.2
 	box(Vector3(ROAD_HALF, 0.02, 0.4), Vector3(ROAD_HALF * 0.5, 0.012, c + 5.0), white)
 	box(Vector3(ROAD_HALF, 0.02, 0.4), Vector3(-ROAD_HALF * 0.5, 0.012, c - 5.0), white)
+	# a straight-ahead arrow painted in each lane before its stop line (GTA's streets; owner, Dec 6: "use browser for
+	# examples and references"): the +x lane runs toward -z, the -x lane toward +z
+	for lane: float in [1.0, -1.0]:
+		var ax := lane * 3.0
+		var az := c + lane * 14.0
+		var dirz := -lane
+		box(Vector3(0.32, 0.02, 3.2), Vector3(ax, 0.013, az), white)
+		for k in 3:
+			var w := 1.5 - k * 0.5
+			box(Vector3(w, 0.02, 0.36), Vector3(ax, 0.013, az + dirz * (1.75 + k * 0.32)), white)
 	var pole := m(Color(0.16, 0.17, 0.19), 0.5, 0.7)
 	var heads: Array = []
 	# the mast arms: one on each kerb, reaching over the lane that stops at it
@@ -513,17 +524,16 @@ func _overpass(side: float, z0: float, z1: float) -> void:
 		return
 	# the deck, avenue to tunnel both ways, on piers; parapets, lane lines and lamps along it
 	var deck := m(Color(0.6, 0.6, 0.58), 0.9)
-	var asphalt := m(Color(0.12, 0.12, 0.13), 0.9)
-	var white := m(Color(0.9, 0.9, 0.86), 0.7)
 	box(Vector3(DECK_X * 2.0, 1.2, DECK_W), Vector3(0, DECK_Y - 0.6, lz), deck)
-	box(Vector3(DECK_X * 2.0, 0.05, DECK_W - 1.0), Vector3(0, DECK_Y + 0.03, lz), asphalt)
+	# the road kit's highway surface on the deck (owner, Dec 6: "take over and fix all the roads"; his coastal highway
+	# picture): lanes dashed both ways, solid edges, a concrete median barrier down the middle
+	var road: Material = RoadKit.material_world("highway", { "half_width": DECK_W * 0.5 - 0.5, "lanes": 4, "axis": "x", "centre_x": lz })
+	box(Vector3(DECK_X * 2.0, 0.05, DECK_W - 1.0), Vector3(0, DECK_Y + 0.03, lz), road)
+	box(Vector3(DECK_X * 2.0, 0.35, 0.7), Vector3(0, DECK_Y + 0.2, lz), concrete)
+	box(Vector3(DECK_X * 2.0, 0.55, 0.28), Vector3(0, DECK_Y + 0.62, lz), concrete)
 	for sz: float in [-1.0, 1.0]:
 		box(Vector3(DECK_X * 2.0, 1.1, 0.4), Vector3(0, DECK_Y + 0.55, lz + sz * (DECK_W * 0.5 - 0.2)), concrete)
 		box(Vector3(DECK_X * 2.0, 0.08, 0.05), Vector3(0, DECK_Y + 1.12, lz + sz * (DECK_W * 0.5 - 0.2)), m(cyan, 0.4, 0.0, 2.5))
-	var x := -DECK_X + 2.0
-	while x < DECK_X - 2.0:
-		box(Vector3(3.0, 0.02, 0.18), Vector3(x, DECK_Y + 0.06, lz), white)
-		x += 6.0
 	for px in range(-130, 131, 30):
 		if absf(px) < 45.0:
 			continue

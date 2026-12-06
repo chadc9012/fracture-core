@@ -1533,7 +1533,12 @@ func _plate(holder: Node3D, d: float, face: Material, rim: Material, rim_w: floa
 # --------------------------------------------------------------------------------------------- street
 func _street() -> void:
 	var half := ROAD_W * 0.5
-	_box(Vector3(ROAD_W, 0.1, LENGTH), Vector3(0, -0.05, 0), asphalt())
+	# the road kit's surface (owner, Dec 6: "take over and fix all the roads"): real asphalt with its wear, patches,
+	# cracks and wheel tracks, the paint drawn crisp in the shader — the double yellow down the middle, white edge
+	# lines in from the kerbs (the owner's city intersection picture) — and the wet the weather leaves (_apply_wet)
+	_road_mat = RoadKit.material_world("city", { "half_width": half, "lanes": 1, "night": night,
+		"neon": [Color(1.0, 0.3, 0.7), Color(0.25, 0.8, 1.0)] if style == "neon" else [Color(1.0, 0.75, 0.45), Color(0.6, 0.8, 1.0)] })
+	_box(Vector3(ROAD_W, 0.1, LENGTH), Vector3(0, -0.05, 0), _road_mat)
 	var pave := paving()
 	_pavings.append(pave)
 	if night:
@@ -1552,18 +1557,15 @@ func _street() -> void:
 		# buildings along the walk's back edge, and the gutter along the kerb
 		ContactShadow.strip(_root(), Vector3(side * (half + WALK_W - 0.7), 0.186, 0), Vector2(1.4, LENGTH), side > 0.0, 0.32)
 		ContactShadow.strip(_root(), Vector3(side * (half - 0.35), 0.004, 0), Vector2(0.7, LENGTH), side > 0.0, 0.5)
-	# lane paint, worn, and a pedestrian crossing at the end of the block
-	var paint := flat(Color(0.85, 0.85, 0.82), 0.5)
-	var z := -LENGTH * 0.5 + 4.0
-	while z < LENGTH * 0.5 - 4.0:
-		_box(Vector3(0.15, 0.012, 3.0), Vector3(0, 0.006, z), paint)
-		z += 9.0
-	for side: float in [-1.0, 1.0]:
-		_box(Vector3(0.15, 0.012, LENGTH), Vector3(side * (half - 0.6), 0.006, 0), paint)
+	# a pedestrian crossing at the end of the block (the lane paint is the road kit's, in the surface)
+	var paint := flat(Color(0.88, 0.88, 0.85), 0.5)
 	var x := -half + 1.0
 	while x < half - 0.5:
 		_box(Vector3(0.9, 0.012, 4.0), Vector3(x, 0.006, -62.0), paint)
 		x += 1.8
+
+const RoadKit := preload("res://scripts/world/road_kit.gd")
+var _road_mat: ShaderMaterial
 
 ## the rain-soaked night of the owner's renders (scripts/city/wet_night.gd): the walks go dark and glossy, a mirror
 ## overlay on the road and both walks, rain round the camera
@@ -1687,6 +1689,8 @@ var _wet_check := -1.0
 
 func _apply_wet(w: float) -> void:
 	road_wet = clampf(w, 0.0, 1.0)
+	if _road_mat:
+		_road_mat.set_shader_parameter("wet", road_wet)
 	if night or style == "nexus":
 		for sm: ShaderMaterial in _pavings:
 			_wet_paving(sm, road_wet)

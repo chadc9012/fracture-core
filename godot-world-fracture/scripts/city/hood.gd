@@ -12,6 +12,7 @@ const Materials := preload("res://scripts/city/materials.gd")
 const NAME := { "nexus": "THE LOWLINE", "neon": "PALM HOLLOW", "coast": "PALM HOLLOW" }
 const STORE := { "nexus": "LOWLINE CORNER MART", "neon": "HOLLOW BODEGA", "coast": "HOLLOW BODEGA" }
 const ROAD_HALF := 5.0
+const RoadKit := preload("res://scripts/world/road_kit.gd")
 const WALK := 3.0
 const ALLEYS := [-60.0, -120.0]      # the dirt cross streets (z)
 const ALLEY_HALF := 3.0
@@ -144,7 +145,10 @@ static func _ground(v, rng: RandomNumberGenerator, tropic: bool) -> void:
 	var zc := SOUTH * 0.5
 	# everything off the road is dirt and broken ground
 	v.box(Vector3(SIDE_OUT * 2.0 + 40.0, 0.4, len + 40.0), Vector3(0, -0.2, zc), dirt, false)
-	v.box(Vector3(ROAD_HALF * 2.0, 0.06, len), Vector3(0, 0.03, zc), road, false)
+	# the road kit's worn street (owner, Dec 6: "take over and fix all the roads"; his back-alley picture): tired asphalt,
+	# sealed cracks, patches, a centre dash worn half away; the potholes below stay on top of it
+	var kit: Material = RoadKit.material_world("rural", { "half_width": ROAD_HALF, "wear": 0.95 })
+	v.box(Vector3(ROAD_HALF * 2.0, 0.06, len), Vector3(0, 0.03, zc), kit if kit else road, false)
 	# the walks: cracked slabs with pieces missing (dirt shows through)
 	for side: float in [-1.0, 1.0]:
 		var z := 0.0

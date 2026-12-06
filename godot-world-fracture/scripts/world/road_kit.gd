@@ -26,12 +26,12 @@ const DIR := "res://textures/pbr/"
 ## per style: lanes per direction, centre ("dash", "double", "none", "solid_white"), dash and gap lengths, edge lines,
 ## line width, the wear (0 fresh .. 1 tired), the base tone
 const STYLES := {
-	"city": { "lanes": 2, "centre": "double", "dash": 3.0, "gap": 9.0, "edge": true, "line_w": 0.15, "wear": 0.65, "tone": 0.09, "racing": false },
-	"highway": { "lanes": 4, "centre": "lanes", "dash": 3.0, "gap": 9.0, "edge": true, "line_w": 0.2, "wear": 0.35, "tone": 0.095, "racing": false },
-	"coast": { "lanes": 1, "centre": "dash", "dash": 3.0, "gap": 9.0, "edge": true, "line_w": 0.15, "wear": 0.4, "tone": 0.1, "racing": false },
-	"mountain": { "lanes": 1, "centre": "double", "dash": 3.0, "gap": 9.0, "edge": true, "line_w": 0.12, "wear": 0.55, "tone": 0.1, "racing": false },
-	"circuit": { "lanes": 1, "centre": "none", "dash": 3.0, "gap": 9.0, "edge": true, "line_w": 0.25, "wear": 0.2, "tone": 0.085, "racing": true },
-	"rural": { "lanes": 1, "centre": "dash", "dash": 3.0, "gap": 12.0, "edge": false, "line_w": 0.12, "wear": 0.8, "tone": 0.11, "racing": false },
+	"city": { "lanes": 2, "centre": "double", "dash": 3.0, "gap": 9.0, "edge": true, "line_w": 0.15, "wear": 0.65, "tone": 0.21, "racing": false },
+	"highway": { "lanes": 4, "centre": "lanes", "dash": 3.0, "gap": 9.0, "edge": true, "line_w": 0.2, "wear": 0.35, "tone": 0.23, "racing": false },
+	"coast": { "lanes": 1, "centre": "dash", "dash": 3.0, "gap": 9.0, "edge": true, "line_w": 0.15, "wear": 0.4, "tone": 0.22, "racing": false },
+	"mountain": { "lanes": 1, "centre": "double", "dash": 3.0, "gap": 9.0, "edge": true, "line_w": 0.12, "wear": 0.55, "tone": 0.2, "racing": false },
+	"circuit": { "lanes": 1, "centre": "none", "dash": 3.0, "gap": 9.0, "edge": true, "line_w": 0.25, "wear": 0.2, "tone": 0.17, "racing": true },
+	"rural": { "lanes": 1, "centre": "dash", "dash": 3.0, "gap": 12.0, "edge": false, "line_w": 0.12, "wear": 0.8, "tone": 0.23, "racing": false },
 	# a dirt road (the owner's trail reference, Dec 6): packed earth and loose gravel, two wandering tyre ruts per lane,
 	# darker and damp in the ruts, stones thrown to the verges; no paint
 	"dirt": { "lanes": 1, "centre": "none", "dash": 3.0, "gap": 9.0, "edge": false, "line_w": 0.1, "wear": 1.0, "tone": 0.36, "racing": false, "dirt": true },
@@ -79,6 +79,8 @@ static func material(style := "city", opts := {}) -> ShaderMaterial:
 	m.set_shader_parameter("seed", float(st.get("seed", 0.0)))
 	m.set_shader_parameter("night", 1.0 if bool(st.get("night", false)) else 0.0)
 	m.set_shader_parameter("dirt", 1.0 if bool(st.get("dirt", false)) else 0.0)
+	m.set_shader_parameter("paint_on", 1.0 if bool(st.get("paint", true)) else 0.0)
+	m.set_shader_parameter("width_from_uv2", 1.0 if bool(st.get("width_uv2", false)) else 0.0)
 	if st.has("neon"):
 		var nn: Array = st.neon
 		m.set_shader_parameter("neon_a", Vector3((nn[0] as Color).r, (nn[0] as Color).g, (nn[0] as Color).b))
@@ -104,7 +106,8 @@ static func material_world(style := "city", opts := {}) -> ShaderMaterial:
 	var o := opts.duplicate()
 	o["world"] = true
 	var m := material(style, o).duplicate() as ShaderMaterial
-	m.set_shader_parameter("use_world", 1.0)
+	# a road along z (across = x - centre_x), or with "axis": "x" a road along x (across = z - centre_x)
+	m.set_shader_parameter("use_world", 2.0 if String(opts.get("axis", "z")) == "x" else 1.0)
 	m.set_shader_parameter("centre_x", float(opts.get("centre_x", 0.0)))
 	return m
 
@@ -138,6 +141,10 @@ uniform vec3 tint = vec3(1.0);
 uniform float use_world = 0.0;
 uniform float centre_x = 0.0;
 uniform float night = 0.0;
+// 0: the surface only (a road whose paint is laid as its own geometry); 1: the kit draws the markings
+uniform float paint_on = 1.0;
+// 1: each vertex carries its road's half width in UV2.x (one material for roads of many widths)
+uniform float width_from_uv2 = 0.0;
 // the colours of the night's lights smeared in the wet (no screen-space reflections on the phone renderer)
 uniform vec3 neon_a = vec3(1.0, 0.25, 0.65);
 uniform vec3 neon_b = vec3(0.2, 0.8, 1.0);
@@ -167,10 +174,13 @@ float dashes(float y, float on, float off) {
 
 void fragment() {
 	vec2 rp = UV;
-	if (use_world > 0.5) { rp = vec2(wpos.x - centre_x, wpos.z); }
+	if (use_world > 0.5 && use_world < 1.5) { rp = vec2(wpos.x - centre_x, wpos.z); }
+	if (use_world > 1.5) { rp = vec2(wpos.z - centre_x, wpos.x); }
 	float x = rp.x;
 	float y = rp.y;
 	float ax = abs(x);
+	float HW = half_w;
+	if (width_from_uv2 > 0.5 && UV2.x > 0.0) { HW = UV2.x; }
 	vec2 wp = wpos.xz;
 
 	// ---- asphalt: the real grain at true scale, broken by big swells so it never repeats
@@ -180,7 +190,8 @@ void fragment() {
 	float swell = fbm(wp * 0.025);
 	vec3 base = vec3(tone) * tint * (0.5 + 1.0 * lum) * (0.82 + 0.36 * swell);
 	float rough = has_grain > 0.5 ? texture(grain_arm, wp * 0.33).g : 0.85;
-	rough = mix(0.78, 0.95, rough);
+	// a little sheen toward the sun, as sunlit asphalt has (Forza, GTA)
+	rough = mix(0.6, 0.86, rough);
 
 	if (dirt > 0.5) {
 		// packed earth: the trail's own colour and grain, ruts wandering down each wheel line, damp and dark in them,
@@ -193,10 +204,10 @@ void fragment() {
 			rut = max(rut, exp(-pow((x - wob - s * 0.95) / 0.28, 2.0)));
 		}
 		rut *= 0.6 + 0.4 * fbm(vec2(x * 0.7, y * 0.2));
-		float gravel = smoothstep(0.62, 0.7, vnoise(wp * 9.0)) * smoothstep(half_w * 0.35, half_w, ax);
+		float gravel = smoothstep(0.62, 0.7, vnoise(wp * 9.0)) * smoothstep(HW * 0.35, HW, ax);
 		vec3 dcol = mix(earth, earth * vec3(0.55, 0.48, 0.42), rut);
 		dcol = mix(dcol, vec3(0.55, 0.53, 0.5), gravel * 0.5);
-		if (ax > half_w) { dcol = mix(dcol, dcol * vec3(0.85, 0.95, 0.75), 0.5); }
+		if (ax > HW) { dcol = mix(dcol, dcol * vec3(0.85, 0.95, 0.75), 0.5); }
 		float dpuddle = smoothstep(0.6, 0.72, fbm(wp * 0.08)) * wet * rut;
 		ALBEDO = dcol * mix(1.0, 0.6, clamp(wet * 0.6 + dpuddle, 0.0, 1.0));
 		ROUGHNESS = mix(0.95, 0.15, dpuddle);
@@ -221,17 +232,17 @@ void fragment() {
 	base *= 1.0 - 0.55 * crack;
 
 	// ---- the lanes: each lane's two wheel tracks polished darker and smoother, an oil drip down the middle
-	float lane_w = half_w / max(lanes, 1.0);
+	float lane_w = HW / max(lanes, 1.0);
 	float track_dark = 0.0;
 	float oil = 0.0;
 	if (racing > 0.5) {
 		// the circuit's racing line: rubbered black and smoother in a broad band, swinging across with the corners
-		float line_x = (fbm(vec2(y * 0.004, 1.0)) - 0.5) * half_w * 1.2;
-		track_dark = exp(-pow((x - line_x) / (half_w * 0.35), 2.0)) * 0.55;
+		float line_x = (fbm(vec2(y * 0.004, 1.0)) - 0.5) * HW * 1.2;
+		track_dark = exp(-pow((x - line_x) / (HW * 0.35), 2.0)) * 0.55;
 	} else if (centre_mode > 2.5) {
 		// lanes all one way (a highway carriageway): lanes across the whole width
-		float lw = half_w * 2.0 / max(lanes, 1.0);
-		float lc = mod(x + half_w, lw) - lw * 0.5;
+		float lw = HW * 2.0 / max(lanes, 1.0);
+		float lc = mod(x + HW, lw) - lw * 0.5;
 		track_dark = (exp(-pow((abs(lc) - 0.9) / 0.32, 2.0))) * 0.42;
 		oil = exp(-pow(lc / 0.35, 2.0)) * 0.3;
 	} else {
@@ -244,16 +255,21 @@ void fragment() {
 	rough -= track_dark * 0.28 + oil * 0.3;
 
 	// grime toward the edges and on the shoulders past the edge line
-	float edge_d = half_w - ax;
+	float edge_d = HW - ax;
 	base *= mix(1.0, 0.8, (1.0 - smoothstep(0.0, 0.8, edge_d)) * wear);
-	if (ax > half_w) { base = mix(base, base * 1.25 + vec3(0.02), 0.6); rough = 0.95; }
+	// the shoulder past the edge line: loose gravel and grit, lighter and rougher
+	if (ax > HW) {
+		float grit = vnoise(wp * 7.0);
+		base = mix(base * 1.15 + vec3(0.03), vec3(0.32, 0.3, 0.27) * (0.7 + 0.6 * grit), smoothstep(HW, HW + 1.5, ax) * 0.7);
+		rough = 0.95;
+	}
 
 	// ---- the paint, worn where the tyres run
 	float paint = 0.0;
 	vec3 paint_col = vec3(0.86, 0.86, 0.82);
 	float yel = 0.0;
 	if (edge_lines > 0.5) {
-		float e = band(ax, half_w - 0.3 - line_w, half_w - 0.3);
+		float e = band(ax, HW - 0.3 - line_w, HW - 0.3);
 		paint = max(paint, e);
 		// a one-way carriageway's inside (left) edge line is yellow (the owner's coastal highway reference)
 		if (centre_mode > 2.5 && centre_mode < 3.5 && x > 0.0) { yel = max(yel, e); }
@@ -270,19 +286,19 @@ void fragment() {
 	// lane dashes between lanes (both sides of a two-way road; across a one-way carriageway)
 	if (lanes > 1.5) {
 		if (centre_mode > 2.5 && centre_mode < 3.5) {
-			float lw = half_w * 2.0 / lanes;
-			float k = mod(x + half_w + lw * 0.5, lw) - lw * 0.5;
-			float inner = step(lw * 0.5, half_w - ax);
+			float lw = HW * 2.0 / lanes;
+			float k = mod(x + HW + lw * 0.5, lw) - lw * 0.5;
+			float inner = step(lw * 0.5, HW - ax);
 			paint = max(paint, band(k, -line_w * 0.5, line_w * 0.5) * dashes(y, dash_len, gap_len) * inner);
 		} else {
 			float k2 = mod(ax + lane_w * 0.5, lane_w) - lane_w * 0.5;
-			float inner = step(lane_w * 0.5, ax) * step(ax, half_w - lane_w * 0.5);
+			float inner = step(lane_w * 0.5, ax) * step(ax, HW - lane_w * 0.5);
 			paint = max(paint, band(k2, -line_w * 0.5, line_w * 0.5) * dashes(y, dash_len, gap_len) * inner);
 		}
 	}
 	// worn: the paint flakes in the grain, and fades where the wheel tracks cross it
 	float flake = smoothstep(0.25, 0.6, fbm(wp * 3.1) + 0.45 - wear * 0.35);
-	paint *= flake * (1.0 - track_dark * 0.6);
+	paint *= flake * (1.0 - track_dark * 0.6) * paint_on;
 	paint_col = mix(paint_col, vec3(0.9, 0.66, 0.1), yel);
 	vec3 col = mix(base, paint_col * (0.85 + 0.15 * lum), paint);
 	rough = mix(rough, 0.55, paint);
@@ -296,11 +312,21 @@ void fragment() {
 	ALBEDO = col;
 	// road paint carries glass beads: at night it throws the headlights back (a faint glow keeps the lines readable)
 	EMISSION = paint_col * paint * night * 0.55;
+	// night: the street lamps' warm pools on the road, one every 30 m on alternate sides (Need for Speed's lit streets)
+	if (night > 0.5) {
+		float sd = x > 0.0 ? 1.0 : -1.0;
+		float ph = mod(y + (sd > 0.0 ? 15.0 : 0.0), 30.0) - 15.0;
+		float pool = exp(-ph * ph / 72.0) * exp(-pow(ax - HW * 0.7, 2.0) / (2.0 * pow(HW * 0.45, 2.0)));
+		EMISSION += vec3(1.0, 0.62, 0.3) * pool * 0.16 * (1.0 - paint);
+		// in the wet each lamp stretches into a long bright streak toward the camera
+		float streak = exp(-pow(x - sd * (HW - 1.2), 2.0) / 0.5) * exp(-ph * ph / 400.0);
+		EMISSION += vec3(1.0, 0.7, 0.4) * streak * wet * 0.9;
+	}
 	// the neon's long vertical smears in the wet, strongest in the puddles: streaks down the road, swapping colour
 	if (night > 0.5 && wet > 0.0) {
 		float streak = pow(vnoise(vec2(x * 0.9, y * 0.015)), 4.0) * 1.6;
 		vec3 nc = mix(neon_a, neon_b, step(0.5, vnoise(vec2(x * 0.15 + 3.0, y * 0.004))));
-		float lamp = pow(max(0.0, sin(y * 0.105)), 18.0) * smoothstep(half_w * 0.2, half_w, ax);
+		float lamp = pow(max(0.0, sin(y * 0.105)), 18.0) * smoothstep(HW * 0.2, HW, ax);
 		EMISSION += (nc * streak + vec3(1.0, 0.78, 0.5) * lamp * 0.6) * (wet * 0.35 + puddle * 1.2) * 0.45;
 	}
 	ROUGHNESS = clamp(rough, 0.04, 1.0);

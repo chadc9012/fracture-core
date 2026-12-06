@@ -1423,6 +1423,12 @@ func _build_roads() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var any := false
+	# the asphalt roads (mains, streets, bridges) in the road kit's surface (owner, Dec 6: "take over and fix all the
+	# roads"): UV = metres across from the centre line and along the road, UV2.x = the road's half width; their paint is
+	# the road grammar's own geometry (_build_road_paint), so the kit draws the surface only
+	var sk := SurfaceTool.new()
+	sk.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var any_kit := false
 	for r in m.roads:
 		var cls: String = r.cls
 		if not ROAD.has(cls) or cls == "highway" or cls == "track" or cls == "trail":
@@ -1446,6 +1452,8 @@ func _build_roads() -> void:
 		var lift := 0.18
 		var deck_a := 0.0
 		var deck_b := 0.0
+		var kit := cls == "main" or cls == "street" or cls == "bridge"
+		var along := 0.0
 		if cls == "bridge":
 			deck_a = maxf(_h(line[0].x, line[0].y), _water + 2.5)
 			deck_b = maxf(_h(line[-1].x, line[-1].y), _water + 2.5)
@@ -1467,11 +1475,24 @@ func _build_roads() -> void:
 				ya = maxf(ya, _water + 0.6)
 				yb = maxf(yb, _water + 0.6)
 			var q := [Vector3(a.x - nrm.x, ya, a.y - nrm.y), Vector3(a.x + nrm.x, ya, a.y + nrm.y), Vector3(b.x + nrm.x, yb, b.y + nrm.y), Vector3(b.x - nrm.x, yb, b.y - nrm.y)]
-			for t in [[0, 1, 2], [0, 2, 3]]:
-				for vi in t:
-					st.set_color(col)
-					st.add_vertex(q[vi])
-			any = true
+			var seg := a.distance_to(b)
+			if kit:
+				var hw := w / 2.0
+				var uvs := [Vector2(-hw, along), Vector2(hw, along), Vector2(hw, along + seg), Vector2(-hw, along + seg)]
+				for t in [[0, 1, 2], [0, 2, 3]]:
+					for vi in t:
+						sk.set_uv(uvs[vi])
+						sk.set_uv2(Vector2(hw, 0.0))
+						sk.set_normal(Vector3.UP)
+						sk.add_vertex(q[vi])
+				any_kit = true
+			else:
+				for t in [[0, 1, 2], [0, 2, 3]]:
+					for vi in t:
+						st.set_color(col)
+						st.add_vertex(q[vi])
+				any = true
+			along += seg
 	for p in m.pavements:
 		var c := _loc(p[0], p[1])
 		var y := _h(c.x, c.y) + 0.12
@@ -1493,6 +1514,13 @@ func _build_roads() -> void:
 				st.set_color(col)
 				st.add_vertex(q[vi])
 		any = true
+	if any_kit:
+		var rk := MeshInstance3D.new()
+		rk.name = "RoadKitRoads"
+		rk.mesh = sk.commit()
+		rk.material_override = RoadKitR.material("city", { "lanes": 1, "paint": false, "width_uv2": true,
+			"wet": float(_style.wet), "night": float(_style.night) > 0.3 })
+		_world.add_child(rk)
 	if not any:
 		return
 	st.generate_normals()
@@ -3125,6 +3153,11 @@ static func _off_existing(roads: Array, extra: Array) -> Array:
 ## and drivable where it stands above the ground (_decks). Two draws: the concrete/asphalt mesh and the glowing trim.
 func _build_highways() -> void:
 	var st := SurfaceTool.new()
+	# the deck tops in the road kit's surface (owner, Dec 6: "take over and fix all the roads"): UV across / along,
+	# UV2.x the half width; the lane paint stays the strips below
+	var hk := SurfaceTool.new()
+	hk.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var any_hk := false
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var glow := SurfaceTool.new()
 	glow.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -3303,7 +3336,14 @@ func _build_highways() -> void:
 			var high := maxf(ya - gnd[i], yb - gnd[i + 1])
 			var wet := gnd[i] < _water + 0.3 or gnd[i + 1] < _water + 0.3
 			# deck top
-			_quad(st, Vector3(a.x - na.x * hw, ya, a.y - na.y * hw), Vector3(a.x + na.x * hw, ya, a.y + na.y * hw), Vector3(b.x + nb.x * hw, yb, b.y + nb.y * hw), Vector3(b.x - nb.x * hw, yb, b.y - nb.y * hw), asphalt)
+			var dq := [Vector3(a.x - na.x * hw, ya, a.y - na.y * hw), Vector3(a.x + na.x * hw, ya, a.y + na.y * hw), Vector3(b.x + nb.x * hw, yb, b.y + nb.y * hw), Vector3(b.x - nb.x * hw, yb, b.y - nb.y * hw)]
+			var duv := [Vector2(-hw, dash), Vector2(hw, dash), Vector2(hw, dash + seg), Vector2(-hw, dash + seg)]
+			for vi in [0, 1, 2, 0, 2, 3]:
+				hk.set_uv(duv[vi])
+				hk.set_uv2(Vector2(hw, 0.0))
+				hk.set_normal(Vector3.UP)
+				hk.add_vertex(dq[vi])
+			any_hk = true
 			for off: float in [-0.18, 0.18]:
 				_strip(st, a, b, ya + 0.03, yb + 0.03, off, 0.12, na, nb, yellow)
 			for off2: float in [-hw + 0.9, hw - 0.9]:
@@ -3366,6 +3406,13 @@ func _build_highways() -> void:
 		mi.material_override = mat
 		mi.name = "Highways"
 		_world.add_child(mi)
+	if any_hk:
+		var hm := MeshInstance3D.new()
+		hm.name = "HighwayDecks"
+		hm.mesh = hk.commit()
+		hm.material_override = RoadKitR.material("highway", { "lanes": 4, "paint": false, "width_uv2": true,
+			"wet": float(_style.wet), "night": float(_style.night) > 0.3 })
+		_world.add_child(hm)
 	if any_glow:
 		var gm2 := StandardMaterial3D.new()
 		gm2.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -4089,6 +4136,7 @@ func _build_facade_fins_batch_19_43() -> void:
 ## (owner, Dec 5 list: "Roads … dividers, dirt roads, side roads, alleys, sidewalks — read as real"; world/road_grammar.gd)
 ## each map road's kind, worked out once per land: [kind per m.roads index]
 const RoadGrammar := preload("res://scripts/world/road_grammar.gd")
+const RoadKitR := preload("res://scripts/world/road_kit.gd")
 var road_kinds: Array = []
 ## what the grammar built (the tests): sidewalk / median segments laid
 var grammar_counts := { "sidewalk": 0, "median": 0, "skipped": 0 }
