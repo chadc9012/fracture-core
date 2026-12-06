@@ -22,7 +22,9 @@ import json, os, re, subprocess, sys, tempfile, wave
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROVIDED = os.path.join(os.path.dirname(ROOT), "assets-src", "voices-provided")
-OUT = os.path.join(ROOT, "audio", "voices", "lines")
+# VOICES_OUT / VOICES_INDEX: write the takes and the index elsewhere (a long re-voice runs outside the git work tree,
+# then the results are copied in)
+OUT = os.environ.get("VOICES_OUT") or os.path.join(ROOT, "audio", "voices", "lines")
 
 LT = "en-us-libritts-high"
 # speaker -> (model, libritts speaker id or None, treatment)
@@ -546,7 +548,7 @@ def relink(lines):
     text no id carries any more is removed, so a line is never played with another line's audio (Dec 6). Returns the
     index rebuilt for the takes that remain. No TTS needed: `make_voices.py --relink`."""
     import shutil
-    idx_path = os.path.join(ROOT, "data", "dialogue", "voices.json")
+    idx_path = os.environ.get("VOICES_INDEX") or os.path.join(ROOT, "data", "dialogue", "voices.json")
     old = json.load(open(idx_path)) if os.path.exists(idx_path) else {"lines": {}, "by_text": {}}
     new_by_id = {l["id"]: l for l in lines if l.get("speaker")}
     stale = {lid: e for lid, e in old["lines"].items()
