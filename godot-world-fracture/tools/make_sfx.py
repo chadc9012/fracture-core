@@ -265,7 +265,27 @@ def land(d=0.25):
     return mix(d, (0, sweep(d, 120, 50, 0.05), 1.0), (0, bp(noise(d), 400, 3000) * env(d, 0.001, 0.03), 0.6))
 
 
+def tennis_hit(d=0.16):
+    """a racket on a tennis ball (Dec 6, tennis_view.gd): the strings' hollow "pock" — a short tuned knock near 1.1 kHz
+    with a felt-soft click and a little body from the frame — not a gunshot's crack"""
+    tt = t(d)
+    knock = np.sin(2 * np.pi * 1080 * tt + 2.2 * np.sin(2 * np.pi * 540 * tt)) * np.exp(-tt / 0.018)
+    body = np.sin(2 * np.pi * 330 * tt) * np.exp(-tt / 0.03) * 0.45
+    click = bp(noise(d), 2500, 7000) * env(d, 0.0005, 0.004) * 0.6
+    return finish(lp(knock + body + click, 6000, 1), peak=0.8, drive=1.2)
+
+
+def tennis_bounce(d=0.12):
+    """the ball off a hard court: a duller, lower pock with the court's slap under it"""
+    tt = t(d)
+    knock = np.sin(2 * np.pi * 620 * tt) * np.exp(-tt / 0.014)
+    slap = lp(noise(d), 1800, 2) * env(d, 0.0005, 0.012) * 0.9
+    return finish(knock * 0.7 + slap, peak=0.6, drive=1.1)
+
+
 SOUNDS = {
+    "tennis_hit": tennis_hit,
+    "tennis_bounce": tennis_bounce,
     "rifle": lambda: finish(gun(0.55)),
     "smg": lambda: finish(gun(0.4, crack=0.9, body=0.9, body_decay=0.03, thump=0.7, thump_f=(170, 60), tail=0.35, tail_decay=0.16)),
     "lmg": lambda: finish(gun(0.6, body=1.1, body_decay=0.05, thump=1.2, thump_f=(130, 45), tail=0.55)),
@@ -450,7 +470,7 @@ def write(name, x):
 
 
 ## the shots get two more takes each (name_2, name_3): Audio.sfx picks one at random so a burst never repeats a sample
-VARIANTS = ["step", "step_grass", "step_dirt", "step_sand", "step_snow", "step_water", "rifle", "smg", "lmg", "sidearm", "sniper", "shotgun", "heavy", "explosion", "hit", "tank_cannon"]
+VARIANTS = ["tennis_hit", "tennis_bounce", "step", "step_grass", "step_dirt", "step_sand", "step_snow", "step_water", "rifle", "smg", "lmg", "sidearm", "sniper", "shotgun", "heavy", "explosion", "hit", "tank_cannon"]
 
 ## the loops this file doesn't synthesize (jet, hover, rotor, wind, water came from the older set): `--seam` crossfades
 ## their ends in place so they wrap without a click

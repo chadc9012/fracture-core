@@ -3,6 +3,8 @@ extends "res://scripts/city/casino_interior.gd"
 ##  - PULSE ARENA: the home of the Nexus Voltage — a maple court under a centre-hung scoreboard, a full seating bowl with a
 ##    crowd on its feet, ribbon boards, benches and the scorer's table, and a game in progress.
 ##  - SUNSET COURTS: floodlit street courts by the water with palms, chain-link, a mural wall, bleachers and pickup games.
+##  - SUNSET TENNIS CLUB: a floodlit hard court behind the street courts' mural wall, palms and a chain-link fence, an
+##    umpire's chair — and a match to play (tennis_view.gd over tennis_game.gd).
 ##  - IRON PULSE FITNESS: a gym floor — squat racks, benches and barbells, dumbbell racks, cable towers, treadmills and
 ##    bikes, kettlebells, heavy bags and a boxing ring, mirrors and screens, people training.
 ## All original names. NEXT VIEW and the place buttons move between them.
@@ -10,6 +12,8 @@ extends "res://scripts/city/casino_interior.gd"
 const ARENA := Vector3(0, 0, 0)
 const COURTS := Vector3(420, 0, 0)
 const GYM := Vector3(-420, 0, 0)
+## the Sunset Tennis Club, through the mural wall north of the street courts (Dec 6, the owner's activities list)
+const TENNIS := Vector3(420, 0, -75)
 const HOME := Color(0.1, 0.85, 1.0)
 const AWAY := Color(1.0, 0.45, 0.1)
 
@@ -23,6 +27,8 @@ func _ready() -> void:
 		["IRON PULSE — FREE WEIGHTS", GYM + Vector3(-6, 1.7, 1.5), GYM + Vector3(-13, 1.0, -9)],
 		["IRON PULSE — CARDIO", GYM + Vector3(5, 1.8, 2.5), GYM + Vector3(12, 0.9, -6)],
 		["IRON PULSE — THE RING", GYM + Vector3(4, 2.6, 4), GYM + Vector3(14, 1.2, -7)],
+		["SUNSET TENNIS CLUB", TENNIS + Vector3(-21, 7.5, 16), TENNIS + Vector3(0, 0.5, 0)],
+		["SUNSET TENNIS — BASELINE", TENNIS + Vector3(-16.5, 1.8, 2.5), TENNIS + Vector3(4, 1.2, -1)],
 	]
 	_rng.seed = 91
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -45,6 +51,7 @@ func _ready() -> void:
 	_arena()
 	_courts()
 	_gym()
+	_tennis_club()
 	_merge_static()
 	cam = Camera3D.new()
 	cam.fov = 62.0
@@ -66,7 +73,9 @@ func _ready() -> void:
 	add.call("ARENA", func(): show_view(0))
 	add.call("STREET COURTS", func(): show_view(3))
 	add.call("GYM", func(): show_view(5))
+	add.call("TENNIS", func(): show_view(TENNIS_VIEW))
 	add.call("PLAY 3V3", func(): play_hoops())
+	add.call("PLAY TENNIS", func(): play_tennis())
 	_buttons = row
 	_title = Label.new()
 	_title.add_theme_font_size_override("font_size", 22)
@@ -78,12 +87,14 @@ func _ready() -> void:
 	add_child(_title)
 	show_view(0)
 
+const TENNIS_VIEW := 8
 func show_view(i: int) -> void:
 	_view = posmod(i, _views.size())
-	if hoops:
+	if hoops or tennis:
 		return
 	if _we:
-		_we.environment = _envs["arena" if _view <= 2 else ("courts" if _view <= 4 else "gym")]
+		# the tennis club shares the street courts' night (the same lot, over the wall)
+		_we.environment = _envs["arena" if _view <= 2 else ("courts" if _view <= 4 or _view >= TENNIS_VIEW else "gym")]
 	cam.position = _views[_view][1]
 	cam.look_at(_views[_view][2])
 	_title.text = "SPORTS DISTRICT · " + String(_views[_view][0])
@@ -347,7 +358,7 @@ var _buttons: Control
 
 ## a pickup game on the court the camera is at: Pulse Arena's floor, or Sunset Courts' north court
 func play_hoops(seed := 0) -> void:
-	if hoops:
+	if hoops or tennis:
 		return
 	var at := ARENA if _view <= 2 else (COURTS + Vector3(0, 0, -10) if _view <= 4 else ARENA)
 	if _view > 4:
@@ -374,6 +385,135 @@ func end_hoops() -> void:
 	_buttons.visible = true
 	_title.visible = true
 	show_view(_view)
+
+# --------------------------------------------------------------------------------------------- tennis
+const TennisView := preload("res://scripts/sports/tennis_view.gd")
+## the match in play (tennis_view.gd), or null
+var tennis: Node
+
+func play_tennis(seed := 0) -> void:
+	if tennis or hoops:
+		return
+	show_view(TENNIS_VIEW)
+	tennis = TennisView.new()
+	add_child(tennis)
+	tennis.start(world, cam, TENNIS, self, seed)
+	tennis.closed.connect(end_tennis)
+	_buttons.visible = false
+	_title.visible = false
+
+func end_tennis() -> void:
+	if tennis == null:
+		return
+	tennis.stop()
+	tennis.queue_free()
+	tennis = null
+	_buttons.visible = true
+	_title.visible = true
+	show_view(TENNIS_VIEW)
+
+## the Sunset Tennis Club: a hard court (blue inside the doubles lines, green run-off), every line of a real court in
+## white, the net on its posts with the tape and the centre strap, a chain-link fence, floodlights, palms along the
+## water side, the players' benches and the umpire's chair, and the club's name over the fence
+func _tennis_club() -> void:
+	var o := TENNIS
+	var line := flat(Color(0.96, 0.96, 0.94), 0.6)
+	_box(Vector3(46, 0.4, 32), o + Vector3(0, -0.2, 0), Materials.pbr("asphalt_02", Color(0.8, 0.8, 0.82), 4.0))
+	_box(Vector3(36.6, 0.04, 18.3), o + Vector3(0, 0.02, 0), flat(Color(0.16, 0.4, 0.3), 0.75))
+	_box(Vector3(23.77, 0.04, 10.97), o + Vector3(0, 0.03, 0), flat(Color(0.12, 0.28, 0.55), 0.75))
+	var lw := 0.05
+	var hl := 11.885
+	var dw := 5.485
+	var sw := 4.115
+	for sx: float in [-1.0, 1.0]:
+		_box(Vector3(lw, 0.01, dw * 2.0), o + Vector3(sx * hl, 0.055, 0), line)          # baselines
+		_box(Vector3(lw, 0.01, sw * 2.0), o + Vector3(sx * 6.40, 0.055, 0), line)        # service lines
+		_box(Vector3(0.1, 0.01, lw), o + Vector3(sx * (hl - 0.05), 0.055, 0), line)      # centre marks
+	for sz: float in [-1.0, 1.0]:
+		_box(Vector3(hl * 2.0, 0.01, lw), o + Vector3(0, 0.055, sz * dw), line)          # doubles sidelines
+		_box(Vector3(hl * 2.0, 0.01, lw), o + Vector3(0, 0.055, sz * sw), line)          # singles sidelines
+	_box(Vector3(12.8, 0.01, lw), o + Vector3(0, 0.055, 0), line)                         # the centre service line
+	# the net: dark mesh to the tape, white tape and centre strap, posts outside the doubles lines
+	var mesh := _shader("""
+shader_type spatial;
+render_mode cull_disabled;
+void fragment() {
+	vec2 g = abs(fract(UV * vec2(420.0, 22.0)) - 0.5);
+	if (min(g.x, g.y) > 0.12) discard;
+	ALBEDO = vec3(0.05, 0.05, 0.06);
+	ROUGHNESS = 0.9;
+}
+""")
+	var post_z := dw + 0.914
+	var net := _box(Vector3(0.02, 0.88, post_z * 2.0), o + Vector3(0, 0.47, 0), mesh)
+	net.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_box(Vector3(0.05, 0.06, post_z * 2.0), o + Vector3(0, 0.914, 0), line)
+	_box(Vector3(0.05, 0.9, 0.05), o + Vector3(0, 0.46, 0), line)
+	var post := flat(Color(0.12, 0.3, 0.2), 0.4, 0.6)
+	for sz: float in [-1.0, 1.0]:
+		_cyl(0.04, 1.07, o + Vector3(0, 0.535, sz * post_z), post, null, -1.0, 10)
+	# the chain-link fence (the street courts' weave) round the run-off
+	var link := _shader("""
+shader_type spatial;
+render_mode cull_disabled;
+void fragment() {
+	vec2 p = UV * vec2(260.0, 40.0);
+	vec2 d = abs(fract(vec2(p.x + p.y, p.x - p.y) * 0.5) - 0.5);
+	float wire = 1.0 - smoothstep(0.03, 0.08, min(d.x, d.y));
+	if (wire < 0.5) discard;
+	ALBEDO = vec3(0.16, 0.3, 0.22);
+	METALLIC = 0.6;
+	ROUGHNESS = 0.45;
+}
+""")
+	var fpost := flat(Color(0.14, 0.28, 0.2), 0.4, 0.7)
+	for side in 4:
+		var along_x := side < 2
+		var sgn := 1.0 if side % 2 == 0 else -1.0
+		var length := 40.0 if along_x else 24.0
+		var pos := o + (Vector3(0, 1.8, sgn * 12.0) if along_x else Vector3(sgn * 20.0, 1.8, 0))
+		var f := _box(Vector3(length, 3.6, 0.02) if along_x else Vector3(0.02, 3.6, length), pos, link)
+		f.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		for k in int(length / 3.0) + 1:
+			var t := -length * 0.5 + k * 3.0
+			_cyl(0.04, 3.7, pos + (Vector3(t, 0, 0) if along_x else Vector3(0, 0, t)), fpost, null, -1.0, 6)
+	# floodlights at the four corners, aimed in, and a soft wash so the court reads on a phone
+	var head := flat(Color(1.0, 0.97, 0.9), 0.3, 0.0, 7.0)
+	for px: float in [-16.0, 16.0]:
+		for pz: float in [-11.0, 11.0]:
+			_cyl(0.1, 10, o + Vector3(px, 5.0, pz), fpost, null, 0.07, 8)
+			_box(Vector3(1.6, 0.5, 0.4), o + Vector3(px, 10, pz - signf(pz) * 0.3), head)
+			var sp := SpotLight3D.new()
+			sp.position = o + Vector3(px, 9.8, pz)
+			sp.look_at_from_position(sp.position, o + Vector3(px * 0.35, 0, pz * 0.2))
+			sp.light_energy = 16.0
+			sp.spot_range = 30.0
+			sp.spot_angle = 55.0
+			sp.light_color = Color(1.0, 0.96, 0.88)
+			sp.shadow_enabled = px < 0.0 and pz < 0.0
+			world.add_child(sp)
+	for x2: float in [-7.0, 7.0]:
+		_light(o + Vector3(x2, 8.0, 0), Color(1.0, 0.95, 0.86), 2.8, 18.0)
+	# the umpire's chair at the net, the players' benches either side of it, palms on the water side
+	var white := flat(Color(0.92, 0.93, 0.9), 0.5)
+	var dark := flat(Color(0.2, 0.22, 0.24), 0.6)
+	var cz := -(post_z + 1.2)
+	for lx: float in [-0.35, 0.35]:
+		for lz: float in [-0.35, 0.35]:
+			_cyl(0.03, 2.0, o + Vector3(lx, 1.0, cz + lz), white, null, -1.0, 6)
+	_box(Vector3(0.9, 0.08, 0.9), o + Vector3(0, 2.0, cz), white)
+	_box(Vector3(0.9, 0.6, 0.06), o + Vector3(0, 2.33, cz - 0.42), white)
+	for bx: float in [-2.2, 2.2]:
+		_box(Vector3(1.8, 0.08, 0.5), o + Vector3(bx, 0.45, cz - 0.4), dark)
+		_box(Vector3(1.8, 0.45, 0.06), o + Vector3(bx, 0.7, cz - 0.62), dark)
+	var r := RandomNumberGenerator.new()
+	r.seed = 61
+	for k in 5:
+		_palm(o + Vector3(-16.0 + k * 8.0, 0, 14.5), r.randf_range(7.0, 10.0))
+	# the club's name on a board on the far fence, lit from below
+	_box(Vector3(9.0, 1.3, 0.12), o + Vector3(0, 2.6, -12.08), flat(Color(0.06, 0.22, 0.15), 0.6))
+	_box(Vector3(9.2, 0.08, 0.16), o + Vector3(0, 1.92, -12.06), flat(Color(0.86, 0.95, 0.2), 0.4, 0.0, 2.5))
+	_label("SUNSET TENNIS CLUB", o + Vector3(0, 2.6, -11.98), 0.0, Color(0.95, 0.98, 0.9), 120, 0.0085)
 
 static func _meshy_ok(paths: Array) -> bool:
 	for p: String in paths:
