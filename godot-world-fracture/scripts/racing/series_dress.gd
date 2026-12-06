@@ -372,6 +372,30 @@ func _bridge(d0: float, d1: float) -> void:
 		for s: float in [-1.0, 1.0]:
 			box(Vector3(0.6, 2.2, 6.3), t, "steel", Vector3(s * (hw * 0.6), -2.6, 0))
 			box(Vector3(0.12, 1.1, 6.1), t, "steel", Vector3(s * (hw + 0.5), 0.55, 0)))
+	if env == "mountain" or env == "coast":
+		# a steel through-truss over the gorge (the owner's trail reference, Dec 6): top chords 6 m up, verticals every
+		# 8 m, the diagonals alternating, cross-bracing overhead
+		var step := 8.0
+		var k := 0
+		var d := d0
+		while d + step <= d1 + 0.01:
+			for s: float in [-1.0, 1.0]:
+				var a0 := track.at(d) + _side(d) * s * (hw + 1.2)
+				var a1 := track.at(d + step) + _side(d + step) * s * (hw + 1.2)
+				var up := Vector3(0, 6.0, 0)
+				beam(a0, a0 + up, 0.35, "steel")
+				beam(a0 + up, a1 + up, 0.45, "steel")
+				beam(a0 + (up if k % 2 == 0 else Vector3.ZERO), a1 + (Vector3.ZERO if k % 2 == 0 else up), 0.3, "steel")
+			var l := track.at(d) + _side(d) * -(hw + 1.2) + Vector3(0, 6.0, 0)
+			var r := track.at(d) + _side(d) * (hw + 1.2) + Vector3(0, 6.0, 0)
+			beam(l, r, 0.3, "steel")
+			k += 1
+			d += step
+		var dl := track.at(d) + _side(d) * -(hw + 1.2)
+		var dr := track.at(d) + _side(d) * (hw + 1.2)
+		beam(dl, dl + Vector3(0, 6.0, 0), 0.35, "steel")
+		beam(dr, dr + Vector3(0, 6.0, 0), 0.35, "steel")
+		built["truss"] = k
 	var c0 := track.at(d0)
 	_each(d0 + 20.0, d1 - 10.0, 55.0, func(d: float) -> void:
 		var t := frame(d)

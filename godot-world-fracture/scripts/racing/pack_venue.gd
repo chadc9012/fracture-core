@@ -10,6 +10,11 @@ extends Node3D
 const Track := preload("res://scripts/racing/track.gd")
 const Flora := preload("res://scripts/region_flora.gd")
 const SeriesDress := preload("res://scripts/racing/series_dress.gd")
+const RoadKit := preload("res://scripts/world/road_kit.gd")
+## the road kit's style per environment (road_kit.gd; owner, Dec 6: roads as clean as NFS / GTA / Forza / Midnight Club);
+## the desert rally keeps its packed-sand road and the water lane its buoys
+const ROAD_STYLE := { "city": "city", "highway-night": "highway", "highway": "highway", "circuit": "circuit", "coast": "coast",
+	"mountain": "mountain", "forest": "coast", "snow": "mountain", "volcano": "dirt", "fracture": "circuit", "desert": "dirt" }
 const Phone := preload("res://scripts/phone.gd")
 const CHUNK := 400.0
 const SAMPLE := 8.0
@@ -190,6 +195,7 @@ func _road() -> void:
 	var land := _mat(Color(0.86, 0.78, 0.58), 0.95)
 	var pillar := _mat(Color(0.45, 0.45, 0.48), 0.8)
 	var base := _base_y()
+	kit = road_material()
 	var d0 := 0.0
 	while d0 < track.length:
 		var d1 := minf(d0 + CHUNK, track.length)
@@ -197,13 +203,17 @@ func _road() -> void:
 		var mesh := ArrayMesh.new()
 		var mid := track.at((d0 + d1) * 0.5)
 		node.position = Vector3(mid.x, 0, mid.z)
-		if env_id != "water":
+		if env_id != "water" and kit:
+			# one strip, shoulder to shoulder, in the kit's surface (its paint is drawn in the shader)
+			_strip(mesh, d0, d1, -w - 3.0, w + 3.0, 0.03, kit, mid, false, 0.0, Callable(), true)
+		elif env_id != "water":
 			_strip(mesh, d0, d1, -w, w, 0.03, asphalt, mid)
 			_strip(mesh, d0, d1, w, w + 3.0, 0.0, shoulder, mid)
 			_strip(mesh, d0, d1, -w - 3.0, -w, 0.0, shoulder, mid)
 			_strip(mesh, d0, d1, w - 0.6, w - 0.35, 0.05, paint, mid)
 			_strip(mesh, d0, d1, -w + 0.35, -w + 0.6, 0.05, paint, mid)
 			_strip(mesh, d0, d1, -0.12, 0.12, 0.05, paint, mid, true)
+		if env_id != "water":
 			if env_id == "circuit":
 				_strip(mesh, d0, d1, w, w + 1.2, 0.06, kerb_r, mid, true)
 				_strip(mesh, d0, d1, -w - 1.2, -w, 0.06, kerb_r, mid, true)
@@ -240,10 +250,90 @@ func _road() -> void:
 		d0 = d1
 	if env_id == "water":
 		_buoys()
+	_road_dress()
 
 func _side(d: float) -> Vector3:
 	var f := track.dir_at(d)
 	return Vector3(f.z, 0, -f.x)
+
+var kit: Material
+
+## the road kit's surface for this track (null for the desert's sand and the water lane): its style by environment, lanes
+## to the width (a lane is ~3.6 m), wet at night, a lighter grey on the snow
+func road_material() -> Material:
+	if not ROAD_STYLE.has(env_id):
+		return null
+	var style: String = ROAD_STYLE[env_id]
+	var hw := track.width * 0.5
+	var lanes: int = maxi(1, int(round(hw / 3.6))) if style != "highway" else maxi(2, int(round(track.width / 4.2)))
+	var opts := { "half_width": hw, "lanes": lanes, "wet": 0.55 if bool(e().night) else 0.0, "seed": float(hash(track.id) % 97), "night": bool(e().night) }
+	if style == "dirt":
+		opts.lanes = 1
+		opts.half_width = minf(hw, 4.5)   # one rutted track down the middle; the rest of the width is loose verge
+		if env_id == "volcano":
+			opts.tint = Color(0.45, 0.4, 0.4)
+	if env_id == "snow":
+		opts.tint = Color(1.35, 1.38, 1.45)
+	if env_id == "fracture":
+		opts.tint = Color(0.8, 0.7, 1.0)
+	return RoadKit.material(style, opts)
+
+## the kit's dressing: reflective studs on the lane lines at night, and green sign gantries over the highways every
+## ~1.8 km with the region's destinations
+func _road_dress() -> void:
+	if kit == null:
+		return
+	var style: String = ROAD_STYLE[env_id]
+	if style == "dirt":
+		return
+	var night := bool(e().night)
+	var hw := track.width * 0.5
+	if night or style == "highway":
+		var lanes := int((kit as ShaderMaterial).get_shader_parameter("lanes"))
+		var offs: Array = [-(hw - 0.4), hw - 0.4]
+		if style == "highway":
+			for k in range(1, lanes):
+				offs.append(-hw + k * track.width / lanes)
+		else:
+			for k in range(1, lanes):
+				offs.append(k * hw / lanes)
+				offs.append(-k * hw / lanes)
+			offs.append(0.0)
+		var groups := {}
+		var d := 0.0
+		while d < track.length:
+			var c := track.at(d)
+			var sd := _side(d)
+			var f := track.dir_at(d)
+			var key := int(d / CHUNK)
+			if not groups.has(key):
+				groups[key] = [[], []]
+			for o: float in offs:
+				(groups[key][0] as Array).append(c + sd * o)
+				(groups[key][1] as Array).append(f)
+			d += 12.0
+		for key in groups:
+			var mi := RoadKit.studs(groups[key][0], groups[key][1], night)
+			add_child(mi)
+			studs += 1
+	if style == "highway":
+		var places := ["NEON CITY", "NEXUS CITY", "AIRPORT", "HARBOR", "EXPRESSWAY 9", "DOWNTOWN", "COAST HWY", "SOLARA"]
+		var d := 900.0
+		var i := hash(track.id) % places.size()
+		while d < track.length - 200.0:
+			var f := track.dir_at(d)
+			f = Vector3(f.x, 0, f.z).normalized()
+			var sd := Vector3(f.z, 0, -f.x)
+			var t := Transform3D(Basis(sd, Vector3.UP, f), track.at(d))
+			var a: String = places[i % places.size()]
+			var b: String = places[(i + 3) % places.size()]
+			add_child(RoadKit.gantry(t, track.width, [[a, "%d km" % (2 + (i * 3) % 9)], [b + "  EXIT %d" % (10 + i), "%d km" % (4 + (i * 5) % 12)]], night))
+			gantries += 1
+			i += 1
+			d += 1800.0
+
+var studs := 0
+var gantries := 0
 
 ## the street championship's stretches (track.gd `feature_ranges`): over water (a bridge, the flood channel), or where
 ## the road is held up by something of its own (a bridge's piers, a garage's floors) rather than plain pillars
@@ -262,7 +352,7 @@ func terrain_y(p: Vector3) -> float:
 
 ## a ribbon from `a` to `b` metres across the road (right positive), `dy` above it, between d0 and d1, relative to `org`;
 ## `dashed` leaves every other 8 m piece out; `drop` lowers the outer edge (a shore falling to the sea)
-func _strip(mesh: ArrayMesh, d0: float, d1: float, a: float, b: float, dy: float, mat: Material, org: Vector3, dashed := false, drop := 0.0, keep := Callable()) -> void:
+func _strip(mesh: ArrayMesh, d0: float, d1: float, a: float, b: float, dy: float, mat: Material, org: Vector3, dashed := false, drop := 0.0, keep := Callable(), road_uv := false) -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var d := d0
@@ -286,14 +376,19 @@ func _strip(mesh: ArrayMesh, d0: float, d1: float, a: float, b: float, dy: float
 			var p10 := c1 + s1 * a + Vector3(0, ya, 0) - off
 			var p11 := c1 + s1 * b + Vector3(0, yb, 0) - off
 			st.set_normal(Vector3.UP)
-			for v in [p00, p01, p10, p01, p11, p10]:
-				st.set_uv(Vector2(v.x, v.z) * 0.1)
+			# the road kit's UV: metres across from the centre line, metres along
+			var uvs := [Vector2(a, d), Vector2(b, d), Vector2(a, dn), Vector2(b, d), Vector2(b, dn), Vector2(a, dn)]
+			var vs := [p00, p01, p10, p01, p11, p10]
+			for q in 6:
+				var v: Vector3 = vs[q]
+				st.set_uv(uvs[q] if road_uv else Vector2(v.x, v.z) * 0.1)
 				st.add_vertex(v)
 			any = true
 		d = dn
 		k += 1
 	if any:
-		(mat as BaseMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
+		if mat is BaseMaterial3D:
+			(mat as BaseMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
 		st.set_material(mat)
 		st.commit(mesh)
 
