@@ -1282,7 +1282,7 @@ func _process(dt: float) -> void:
 	for e in enemies.enemies:
 		if not e.target.alive() and e.target.down <= 0.0:
 			e.target.down = 1e9
-	for x in ops.targets():
+	for x in ops.targets() + turrets.targets():
 		if not x.target.alive() and x.target.down <= 0.0:
 			x.target.down = 1e9
 	var prompt := ""

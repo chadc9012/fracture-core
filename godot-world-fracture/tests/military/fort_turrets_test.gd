@@ -59,12 +59,15 @@ func _ready() -> void:
 		v._process(0.05)
 	check("shot out: down, smoking, one star more (%d → %d)" % [stars0, v.stars], near.dead and tr.alive_count() == 7 and v.stars == stars0 + 1 and (near.node as Node3D).has_meta("smoke"))
 	check("a downed sentry leaves the minigun's list", tr.targets().size() == 7)
-	var shots_dead := tr.shots
-	# lost: the stars go, they stand down
+	var shots_dead: int = tr.shots
+	# lost: the stars go, they stand down (just outside the gate, still in the gate pair's range: inside the wire the
+	# trespass warning would raise a star again)
 	v._lose()
-	var shots_lost := tr.shots
+	v._warn = 0.0
+	var outside := Vector3(-195, 0, 330)
+	var shots_lost: int = tr.shots
 	for i in 60:
-		v.operator.position = spot
+		v.operator.position = outside
 		v._process(0.05)
 	check("stars lost: asleep, no more fire", not tr.awake and v.stars == 0 and tr.shots == shots_lost)
 	# an OPS start rebuilds the downed one

@@ -12,7 +12,7 @@ const Sound := preload("res://scripts/audio/sound.gd")
 
 const FILE := "res://models/military/sentry-turret.glb"
 const TALL := 3.2            # metres, footing to the sensor on top
-const MUZZLE_Y := 2.1        # the guns' height
+const MUZZLE_Y := 1.95       # the guns' height
 const HP := 320.0
 const RANGE := 85.0
 const TURN_RATE := 1.6       # rad/s while tracking
@@ -21,10 +21,13 @@ const ON_TARGET := 0.06      # rad: the guns open up inside this
 const BURST := 9             # rounds a burst
 const ROUND_S := 0.09        # between rounds
 const PAUSE_S := 1.4         # between bursts
-const DAMAGE := 5.0          # a round that lands
+const DAMAGE := 5.0          # a round that lands, at four stars and up
+## the share of DAMAGE by stars: a trespasser at one star has ~12 s standing still in a gate sentry's sights (the
+## operator's hull is 100), a base at war shreds you
+const STAR_K := { 1: 0.3, 2: 0.4, 3: 0.65, 4: 1.0, 5: 1.0 }
 const SPREAD := 2.4          # metres of scatter at RANGE (less up close)
-## the model's guns point along local -z after `FACING` (radians) — 0 for the primitive stand-in
-var facing := 0.0
+## the Meshy sentry's guns point along its +z: a half turn puts them on the -z the aim works in
+const MODEL_FACING := PI
 ## the posts, inside the wire, guns out: the gate pair, the long sides, the north fence and the runway's far end
 const SPOTS := [
 	Vector3(-178.0, 0, 290.0), Vector3(-222.0, 0, 290.0),
@@ -83,7 +86,7 @@ func _build(p: Vector3) -> Node3D:
 		m.scale = Vector3.ONE * k
 		var c := box.get_center() * k
 		m.position = Vector3(-c.x, -box.position.y * k, -c.z)
-		m.rotation.y = facing
+		m.rotation.y = MODEL_FACING
 		return root
 	# the stand-in until the Meshy sentry is in: a concrete footing, a steel pedestal, a gun head with twin barrels
 	var steel := StandardMaterial3D.new()
@@ -193,15 +196,15 @@ func _fire(t: Dictionary, me: Vector3, dist: float) -> void:
 	shots += 1
 	var yaw := float(t.yaw)
 	var fwd := Vector3(-sin(yaw), 0, -cos(yaw))
-	var muzzle: Vector3 = t.pos + Vector3(0, MUZZLE_Y, 0) + fwd * 2.2
-	var scatter := SPREAD * clampf(dist / RANGE, 0.25, 1.0)
+	var muzzle: Vector3 = t.pos + Vector3(0, MUZZLE_Y, 0) + fwd * 1.7
+	var scatter := SPREAD * clampf(dist / RANGE, 0.45, 1.0)
 	# a moving target is harder to hold: up to double the scatter at a sprint
 	var speed := Vector2(v.operator.velocity.x, v.operator.velocity.z).length()
 	scatter *= 1.0 + clampf(speed / 8.0, 0.0, 1.0)
 	var hit := me + Vector3(_rng.randf_range(-scatter, scatter), _rng.randf_range(0.4, 1.6), _rng.randf_range(-scatter, scatter))
 	if Vector2(hit.x - me.x, hit.z - me.z).length() < 0.75:
 		hits += 1
-		v.enemies._hit_operator(DAMAGE, muzzle)
+		v.enemies._hit_operator(DAMAGE * float(STAR_K.get(v.stars, 1.0)), muzzle)
 		v.gunplay.spark(hit, true)
 	else:
 		hit.y = 0.05
