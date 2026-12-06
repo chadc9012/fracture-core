@@ -283,7 +283,26 @@ def tennis_bounce(d=0.12):
     return finish(knock * 0.7 + slap, peak=0.6, drive=1.1)
 
 
+def volley_hit(d=0.2):
+    """forearms or a palm on a beach volleyball (Dec 6, volley_view.gd): a low hollow leather "thup" — a pumped ball's
+    resonance near 260 Hz, the skin's slap on top; a spike gets it louder in the view"""
+    tt = t(d)
+    shell = np.sin(2 * np.pi * 255 * tt + 1.4 * np.sin(2 * np.pi * 128 * tt)) * np.exp(-tt / 0.035)
+    slap = bp(noise(d), 900, 4200) * env(d, 0.0008, 0.012) * 0.9
+    return finish(lp(shell + slap, 5000, 1), peak=0.8, drive=1.3)
+
+
+def volley_sand(d=0.3):
+    """the ball into the sand: a soft dull thump and the grains thrown up, no bounce"""
+    tt = t(d)
+    thump = np.sin(2 * np.pi * 110 * tt) * np.exp(-tt / 0.03)
+    grains = bp(noise(d), 1500, 7000) * env(d, 0.004, 0.12) * 0.35
+    return finish(thump + lp(noise(d), 600, 2) * env(d, 0.001, 0.04) * 0.7 + grains, peak=0.65)
+
+
 SOUNDS = {
+    "volley_hit": volley_hit,
+    "volley_sand": volley_sand,
     "tennis_hit": tennis_hit,
     "tennis_bounce": tennis_bounce,
     "rifle": lambda: finish(gun(0.55)),
@@ -470,7 +489,7 @@ def write(name, x):
 
 
 ## the shots get two more takes each (name_2, name_3): Audio.sfx picks one at random so a burst never repeats a sample
-VARIANTS = ["tennis_hit", "tennis_bounce", "step", "step_grass", "step_dirt", "step_sand", "step_snow", "step_water", "rifle", "smg", "lmg", "sidearm", "sniper", "shotgun", "heavy", "explosion", "hit", "tank_cannon"]
+VARIANTS = ["volley_hit", "volley_sand", "tennis_hit", "tennis_bounce", "step", "step_grass", "step_dirt", "step_sand", "step_snow", "step_water", "rifle", "smg", "lmg", "sidearm", "sniper", "shotgun", "heavy", "explosion", "hit", "tank_cannon"]
 
 ## the loops this file doesn't synthesize (jet, hover, rotor, wind, water came from the older set): `--seam` crossfades
 ## their ends in place so they wrap without a click

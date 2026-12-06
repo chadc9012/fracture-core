@@ -5,6 +5,9 @@ extends "res://scripts/city/casino_interior.gd"
 ##  - SUNSET COURTS: floodlit street courts by the water with palms, chain-link, a mural wall, bleachers and pickup games.
 ##  - SUNSET TENNIS CLUB: a floodlit hard court behind the street courts' mural wall, palms and a chain-link fence, an
 ##    umpire's chair — and a match to play (tennis_view.gd over tennis_game.gd).
+##  - SUNSET BEACH: a sand volleyball court on a wide white beach in the afternoon sun — turquoise shallows, striped
+##    umbrellas and loungers, a pastel lifeguard tower, palms and dune grass along a boardwalk — and a 2 v 2 to play
+##    (volley_view.gd over volley_game.gd; the owner's pictures 10 and 14).
 ##  - IRON PULSE FITNESS: a gym floor — squat racks, benches and barbells, dumbbell racks, cable towers, treadmills and
 ##    bikes, kettlebells, heavy bags and a boxing ring, mirrors and screens, people training.
 ## All original names. NEXT VIEW and the place buttons move between them.
@@ -14,6 +17,9 @@ const COURTS := Vector3(420, 0, 0)
 const GYM := Vector3(-420, 0, 0)
 ## the Sunset Tennis Club, through the mural wall north of the street courts (Dec 6, the owner's activities list)
 const TENNIS := Vector3(420, 0, -75)
+## Sunset Beach, out along the shore past the street courts, far enough that the district's night stays out of its day
+const BEACH := Vector3(1400, 0, 0)
+const Beaches := preload("res://scripts/world/beaches.gd")
 const HOME := Color(0.1, 0.85, 1.0)
 const AWAY := Color(1.0, 0.45, 0.1)
 
@@ -29,6 +35,8 @@ func _ready() -> void:
 		["IRON PULSE — THE RING", GYM + Vector3(4, 2.6, 4), GYM + Vector3(14, 1.2, -7)],
 		["SUNSET TENNIS CLUB", TENNIS + Vector3(-21, 7.5, 16), TENNIS + Vector3(0, 0.5, 0)],
 		["SUNSET TENNIS — BASELINE", TENNIS + Vector3(-16.5, 1.8, 2.5), TENNIS + Vector3(4, 1.2, -1)],
+		["SUNSET BEACH", BEACH + Vector3(-18, 6.0, 17), BEACH + Vector3(0, 1.0, -5)],
+		["SUNSET BEACH — THE NET", BEACH + Vector3(-4.5, 1.7, -7.0), BEACH + Vector3(3, 1.5, 5)],
 	]
 	_rng.seed = 91
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -52,6 +60,7 @@ func _ready() -> void:
 	_courts()
 	_gym()
 	_tennis_club()
+	_beach()
 	_merge_static()
 	cam = Camera3D.new()
 	cam.fov = 62.0
@@ -74,8 +83,10 @@ func _ready() -> void:
 	add.call("STREET COURTS", func(): show_view(3))
 	add.call("GYM", func(): show_view(5))
 	add.call("TENNIS", func(): show_view(TENNIS_VIEW))
+	add.call("BEACH", func(): show_view(BEACH_VIEW))
 	add.call("PLAY 3V3", func(): play_hoops())
 	add.call("PLAY TENNIS", func(): play_tennis())
+	add.call("PLAY VOLLEYBALL", func(): play_volley())
 	_buttons = row
 	_title = Label.new()
 	_title.add_theme_font_size_override("font_size", 22)
@@ -88,13 +99,17 @@ func _ready() -> void:
 	show_view(0)
 
 const TENNIS_VIEW := 8
+const BEACH_VIEW := 10
 func show_view(i: int) -> void:
 	_view = posmod(i, _views.size())
-	if hoops or tennis:
+	if hoops or tennis or volley:
 		return
 	if _we:
-		# the tennis club shares the street courts' night (the same lot, over the wall)
-		_we.environment = _envs["arena" if _view <= 2 else ("courts" if _view <= 4 or _view >= TENNIS_VIEW else "gym")]
+		# the tennis club shares the street courts' night (the same lot, over the wall); the beach has its own afternoon
+		var day := _view >= BEACH_VIEW
+		_we.environment = _envs["beach" if day else ("arena" if _view <= 2 else ("courts" if _view <= 4 or _view >= TENNIS_VIEW else "gym"))]
+		_moon.visible = not day
+		_sun.visible = day
 	cam.position = _views[_view][1]
 	cam.look_at(_views[_view][2])
 	_title.text = "SPORTS DISTRICT · " + String(_views[_view][0])
@@ -106,6 +121,8 @@ func show_view(i: int) -> void:
 ## punchy colour); the gym keeps the district's old look
 var _we: WorldEnvironment
 var _envs := {}
+var _moon: DirectionalLight3D
+var _sun: DirectionalLight3D
 func _environment() -> void:
 	var fp := Data.forward_plus()
 	var arena := Environment.new()
@@ -192,6 +209,49 @@ func _environment() -> void:
 	moon.light_color = Color(0.6, 0.7, 1.0)
 	moon.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	world.add_child(moon)
+	_moon = moon
+	# the beach's afternoon (the owner's pictures 10 and 14): a deep blue sky paling to a hazy horizon, a warm sun high
+	# over the sea's shoulder throwing crisp shadows on the sand, the ambient from the sky so the shade stays blue
+	var bsky := ProceduralSkyMaterial.new()
+	bsky.sky_top_color = Color(0.16, 0.38, 0.78)
+	bsky.sky_horizon_color = Color(0.68, 0.8, 0.9)
+	bsky.ground_horizon_color = Color(0.68, 0.78, 0.84)
+	bsky.ground_bottom_color = Color(0.3, 0.42, 0.5)
+	bsky.sun_angle_max = 25.0
+	bsky.sun_curve = 0.12
+	var bs := Sky.new()
+	bs.sky_material = bsky
+	var beach := Environment.new()
+	beach.background_mode = Environment.BG_SKY
+	beach.sky = bs
+	beach.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	beach.ambient_light_energy = 0.9
+	beach.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	beach.tonemap_mode = Environment.TONE_MAPPER_ACES
+	beach.tonemap_exposure = 1.0
+	beach.tonemap_white = 6.0
+	beach.ssao_enabled = fp
+	beach.ssao_intensity = 1.2
+	beach.glow_enabled = true
+	beach.glow_intensity = 0.4
+	beach.glow_bloom = 0.03
+	beach.glow_hdr_threshold = 1.4
+	beach.fog_enabled = true
+	beach.fog_light_color = Color(0.72, 0.82, 0.9)
+	beach.fog_density = 0.0012
+	beach.fog_sky_affect = 0.0
+	beach.adjustment_enabled = true
+	beach.adjustment_contrast = 1.06
+	beach.adjustment_saturation = 1.12
+	_envs["beach"] = beach
+	_sun = DirectionalLight3D.new()
+	_sun.rotation_degrees = Vector3(-42, 155, 0)
+	_sun.light_energy = 1.35
+	_sun.light_color = Color(1.0, 0.95, 0.86)
+	_sun.shadow_enabled = true
+	_sun.directional_shadow_max_distance = 70.0
+	_sun.visible = false
+	world.add_child(_sun)
 
 # --------------------------------------------------------------------------------------------- shared pieces
 ## a basketball court surface with its lines, centred at `at`; the plane is `size` (the playing area is 28 x 15 in its
@@ -358,7 +418,7 @@ var _buttons: Control
 
 ## a pickup game on the court the camera is at: Pulse Arena's floor, or Sunset Courts' north court
 func play_hoops(seed := 0) -> void:
-	if hoops or tennis:
+	if hoops or tennis or volley:
 		return
 	var at := ARENA if _view <= 2 else (COURTS + Vector3(0, 0, -10) if _view <= 4 else ARENA)
 	if _view > 4:
@@ -392,7 +452,7 @@ const TennisView := preload("res://scripts/sports/tennis_view.gd")
 var tennis: Node
 
 func play_tennis(seed := 0) -> void:
-	if tennis or hoops:
+	if tennis or hoops or volley:
 		return
 	show_view(TENNIS_VIEW)
 	tennis = TennisView.new()
@@ -411,6 +471,235 @@ func end_tennis() -> void:
 	_buttons.visible = true
 	_title.visible = true
 	show_view(TENNIS_VIEW)
+
+# --------------------------------------------------------------------------------------------- beach volleyball
+const VolleyView := preload("res://scripts/sports/volley_view.gd")
+## the match in play (volley_view.gd), or null
+var volley: Node
+
+func play_volley(seed := 0) -> void:
+	if volley or hoops or tennis:
+		return
+	show_view(BEACH_VIEW)
+	volley = VolleyView.new()
+	add_child(volley)
+	volley.start(world, cam, BEACH, self, seed)
+	volley.closed.connect(end_volley)
+	_buttons.visible = false
+	_title.visible = false
+
+func end_volley() -> void:
+	if volley == null:
+		return
+	volley.stop()
+	volley.queue_free()
+	volley = null
+	_buttons.visible = true
+	_title.visible = true
+	show_view(BEACH_VIEW)
+
+## Sunset Beach (the owner's pictures 10 and 14): a wide white beach falling to clear turquoise water, a regulation sand
+## court (16 x 8, blue boundary straps, the net at 2.43 m on padded posts with its antennae and guy ropes, the ref's
+## stand), rows of striped umbrellas and loungers toward the water, a pastel lifeguard tower, a boardwalk behind with
+## palms, dune grass, a snack shack and a little bleacher, and the beach's own name on a board
+func _beach() -> void:
+	var o := BEACH
+	var sand := Materials.pbr("coast_sand_01", Color(1.0, 0.97, 0.9), 10.0)
+	var damp := Materials.pbr("damp_beach_sand", Color(0.92, 0.86, 0.76), 10.0)
+	# the dry beach (the sea toward +z), then the damp band and the bed sloping away under the water
+	_box(Vector3(220, 1.0, 96), o + Vector3(0, -0.5, -21), sand)
+	var slope := _box(Vector3(220, 1.0, 70), o + Vector3(0, -0.5 - 3.2, 27 + 34.0), damp)
+	slope.rotation.x = atan2(6.4, 68.0)
+	_box(Vector3(220, 1.0, 400), o + Vector3(0, -8.0, 95 + 200), damp)
+	var sea := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(1400, 900)
+	pm.subdivide_width = 4
+	pm.subdivide_depth = 4
+	sea.mesh = pm
+	sea.position = o + Vector3(0, -0.55, 33 + 450)
+	var wm := ShaderMaterial.new()
+	wm.shader = load("res://shaders/water3d.gdshader")
+	wm.set_shader_parameter("shallow_col", Color(0.12, 0.72, 0.72))
+	wm.set_shader_parameter("deep_col", Color(0.02, 0.18, 0.4))
+	wm.set_shader_parameter("sky_col", Color(0.3, 0.52, 0.78))
+	wm.set_shader_parameter("clarity", 0.8)
+	wm.set_shader_parameter("max_depth", 6.0)
+	wm.set_shader_parameter("foam_depth", 0.3)
+	wm.set_shader_parameter("foam", 0.6)
+	wm.set_shader_parameter("wave", 0.6)
+	sea.material_override = wm
+	sea.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	world.add_child(sea)
+	# the court: the sand raked smooth inside, blue straps on the lines (anchored at the corners), the centre under the net
+	_box(Vector3(22, 0.02, 14), o + Vector3(0, 0.005, 0), Materials.pbr("coast_sand_02", Color(1.0, 0.98, 0.93), 6.0))
+	var strap := flat(Color(0.08, 0.32, 0.8), 0.6)
+	var hl := 8.0
+	var hw := 4.0
+	for sx: float in [-1.0, 1.0]:
+		_box(Vector3(0.05, 0.012, hw * 2.0 + 0.05), o + Vector3(sx * hl, 0.03, 0), strap)
+	for sz: float in [-1.0, 1.0]:
+		_box(Vector3(hl * 2.0 + 0.05, 0.012, 0.05), o + Vector3(0, 0.03, sz * hw), strap)
+	for sx: float in [-1.0, 1.0]:
+		for sz: float in [-1.0, 1.0]:
+			_box(Vector3(0.14, 0.02, 0.14), o + Vector3(sx * hl, 0.035, sz * hw), flat(Color(0.9, 0.9, 0.9), 0.5))
+	# the net: a metre of black mesh hung under the white tape at 2.43, a band at the bottom, padded posts a metre
+	# outside the sidelines, the red-and-white antennae over each sideline, guy ropes out to the sand
+	var mesh := _shader("""
+shader_type spatial;
+render_mode cull_disabled;
+void fragment() {
+	vec2 g = abs(fract(UV * vec2(85.0, 10.0)) - 0.5);
+	if (min(g.x, g.y) > 0.08) discard;
+	ALBEDO = vec3(0.04, 0.04, 0.05);
+	ROUGHNESS = 0.9;
+}
+""")
+	var post_z := hw + 1.0
+	var net := _box(Vector3(0.02, 0.92, post_z * 2.0), o + Vector3(0, 2.43 - 0.5, 0), mesh)
+	net.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var white := flat(Color(0.96, 0.96, 0.94), 0.55)
+	_box(Vector3(0.04, 0.07, post_z * 2.0), o + Vector3(0, 2.43 - 0.035, 0), white)
+	_box(Vector3(0.03, 0.05, post_z * 2.0), o + Vector3(0, 1.45, 0), white)
+	var pad := flat(Color(0.08, 0.3, 0.75), 0.7)
+	var steel := flat(Color(0.82, 0.84, 0.86), 0.35, 0.8)
+	var red := flat(Color(0.88, 0.12, 0.1), 0.5)
+	for sz: float in [-1.0, 1.0]:
+		_cyl(0.05, 2.7, o + Vector3(0, 1.35, sz * post_z), steel, null, -1.0, 10)
+		_cyl(0.13, 1.9, o + Vector3(0, 0.95, sz * post_z), pad, null, -1.0, 12)
+		for k in 9:
+			_cyl(0.006, 0.2, o + Vector3(0, 2.0 + k * 0.2 + 0.1, sz * hw), red if k % 2 == 0 else white, null, -1.0, 5)
+		# the guy rope: from the post's top out to a stake in the sand along the net's line
+		var a := o + Vector3(0, 2.65, sz * post_z)
+		var b := o + Vector3(0, 0.05, sz * (post_z + 2.4))
+		var rope := _cyl(0.008, a.distance_to(b), (a + b) * 0.5, white, null, -1.0, 4)
+		rope.rotation.x = -sz * atan2(2.4, 2.6)
+		_cyl(0.03, 0.25, b + Vector3(0, 0.08, 0), steel, null, -1.0, 6)
+	# the referee's stand at the net, on the boardwalk side
+	var alu := flat(Color(0.88, 0.89, 0.9), 0.4, 0.6)
+	for lx: float in [-0.3, 0.3]:
+		for lz: float in [-0.3, 0.3]:
+			_cyl(0.025, 1.9, o + Vector3(lx, 0.95, -(post_z + 1.0) + lz), alu, null, -1.0, 6)
+	_box(Vector3(0.8, 0.07, 0.8), o + Vector3(0, 1.9, -(post_z + 1.0)), alu)
+	_box(Vector3(0.8, 0.5, 0.05), o + Vector3(0, 2.2, -(post_z + 1.38)), pad)
+	# a bleacher on the boardwalk side, a cooler and towels by the court
+	var plank := Materials.pbr("wood_floor_deck", Color(0.95, 0.9, 0.82), 2.0)
+	for k in 4:
+		_box(Vector3(10, 0.08, 0.5), o + Vector3(-6.5, 0.35 + k * 0.4, -9.5 - k * 0.55), plank)
+		_box(Vector3(10, 0.35 + k * 0.4, 0.06), o + Vector3(-6.5, (0.35 + k * 0.4) * 0.5, -9.27 - k * 0.55), alu)
+	_box(Vector3(0.7, 0.45, 0.45), o + Vector3(10.5, 0.23, -5.5), flat(Color(0.9, 0.2, 0.15), 0.5))
+	_box(Vector3(0.72, 0.06, 0.47), o + Vector3(10.5, 0.48, -5.5), white)
+	for t: Array in [[Vector3(-4.0, 0.02, 7.2), Color(0.95, 0.4, 0.55)], [Vector3(3.0, 0.02, 7.6), Color(0.2, 0.75, 0.8)]]:
+		_box(Vector3(0.9, 0.012, 1.8), o + t[0], flat(t[1], 0.9), null, 0.3)
+	# the boardwalk behind: weathered deck planks on posts, a rail, palms along it in a line, dune grass in the sand
+	var walk_z := -24.0
+	_box(Vector3(220, 0.18, 5.0), o + Vector3(0, 0.45, walk_z), plank)
+	for k in 45:
+		_cyl(0.12, 0.6, o + Vector3(-108.0 + k * 4.9, 0.1, walk_z + 2.4), plank, null, -1.0, 6)
+	_box(Vector3(220, 0.08, 0.1), o + Vector3(0, 1.45, walk_z + 2.45), plank)
+	for k in 45:
+		_box(Vector3(0.1, 1.0, 0.1), o + Vector3(-108.0 + k * 4.9, 1.0, walk_z + 2.45), plank)
+	var r := RandomNumberGenerator.new()
+	r.seed = 77
+	for k in 17:
+		_palm(o + Vector3(-64.0 + k * 8.0 + r.randf_range(-1.2, 1.2), 0, walk_z + 4.2 + r.randf_range(-0.4, 0.6)), r.randf_range(8.0, 12.0))
+	var grass := flat(Color(0.56, 0.6, 0.3), 0.9)
+	var straw := flat(Color(0.74, 0.68, 0.42), 0.9)
+	for k in 70:
+		var gx := r.randf_range(-90.0, 90.0)
+		if absf(gx) < 16.0 and r.randf() < 0.7:
+			continue
+		var gz := walk_z + r.randf_range(3.0, 7.5)
+		for b2 in 5:
+			var blade := _cyl(0.05, r.randf_range(0.5, 0.95), o + Vector3(gx + r.randf_range(-0.35, 0.35), 0.3, gz + r.randf_range(-0.35, 0.35)), grass if b2 % 2 == 0 else straw, null, 0.0, 4)
+			blade.rotation = Vector3(r.randf_range(-0.35, 0.35), 0, r.randf_range(-0.35, 0.35))
+	# the snack shack on the boardwalk: a pastel hut with a striped awning and a counter, its name on the fascia
+	var shack := o + Vector3(14, 0.55, walk_z - 4.5)
+	_box(Vector3(7, 3.2, 4), shack + Vector3(0, 1.6, 0), flat(Color(0.74, 0.95, 0.84), 0.8))
+	_box(Vector3(7.4, 0.25, 4.4), shack + Vector3(0, 3.3, 0), white)
+	_box(Vector3(5, 1.4, 0.05), shack + Vector3(0, 1.9, 2.02), flat(Color(0.12, 0.1, 0.1), 0.6))
+	_box(Vector3(5.2, 0.12, 0.6), shack + Vector3(0, 1.15, 2.25), white)
+	for k in 7:
+		var aw := _box(Vector3(1.0, 0.06, 1.6), shack + Vector3(-3.0 + k * 1.0, 2.9, 2.6), flat(Color(1.0, 0.55, 0.6) if k % 2 == 0 else Color(0.97, 0.96, 0.92), 0.8))
+		aw.rotation.x = 0.35
+	_label("SUNSET SHACK", shack + Vector3(0, 3.3, 2.23), 0.0, Color(0.1, 0.45, 0.55), 110, 0.0075)
+	# the beach's lifeguard tower toward the water, facing the sea
+	var tower := MeshInstance3D.new()
+	tower.mesh = Beaches.tower_mesh(Color(1.0, 0.78, 0.8), Color(0.3, 0.78, 0.82))
+	tower.material_override = Beaches._mat()
+	tower.position = o + Vector3(26, 0, 14)
+	world.add_child(tower)
+	# umbrellas and loungers: rows between the court and the water, either side of a clear lane to the court
+	var ucols := [[Color(0.95, 0.35, 0.3), Color(0.98, 0.97, 0.92)], [Color(0.2, 0.55, 0.9), Color(0.98, 0.97, 0.92)],
+		[Color(0.98, 0.8, 0.25), Color(0.2, 0.6, 0.6)], [Color(0.3, 0.8, 0.6), Color(0.98, 0.97, 0.92)]]
+	var pads := [Color(0.2, 0.55, 0.85), Color(0.95, 0.5, 0.35), Color(0.97, 0.95, 0.9), Color(0.3, 0.75, 0.7)]
+	var umesh: Array = []
+	for c: Array in ucols:
+		umesh.append(Beaches.umbrella_mesh(c[0], c[1]))
+	var lmesh: Array = []
+	for c: Color in pads:
+		lmesh.append(Beaches.lounger_mesh(c))
+	var mat := Beaches._mat()
+	for row in 2:
+		for k in 16:
+			var ux := -60.0 + k * 8.0 + (4.0 if row == 1 else 0.0)
+			if absf(ux) < 14.0:
+				continue
+			var uz := 12.0 + row * 7.0 + r.randf_range(-0.6, 0.6)
+			var u := MeshInstance3D.new()
+			u.mesh = umesh[(k + row) % umesh.size()]
+			u.material_override = mat
+			u.position = o + Vector3(ux, 0, uz)
+			u.rotation = Vector3(r.randf_range(-0.08, 0.08), r.randf() * TAU, r.randf_range(-0.08, 0.08))
+			world.add_child(u)
+			for side2: float in [-0.8, 0.8]:
+				var l := MeshInstance3D.new()
+				l.mesh = lmesh[(k + int(side2 > 0.0)) % lmesh.size()]
+				l.material_override = mat
+				l.position = o + Vector3(ux + side2, 0, uz - 0.4)
+				l.rotation.y = PI + r.randf_range(-0.15, 0.15)        # the backs to the boardwalk, facing the sea
+				world.add_child(l)
+	# the name on a board past the rivals' end, facing down the court to the broadcast camera
+	var sign_at := o + Vector3(14.5, 0, 0)
+	for pz: float in [-2.6, 2.6]:
+		_cyl(0.08, 3.0, sign_at + Vector3(0, 1.5, pz), plank, null, -1.0, 8)
+	_box(Vector3(0.12, 1.1, 6.0), sign_at + Vector3(0, 2.6, 0), flat(Color(0.08, 0.36, 0.42), 0.8))
+	_box(Vector3(0.16, 0.12, 6.1), sign_at + Vector3(0, 2.0, 0), flat(Color(1.0, 0.55, 0.6), 0.6))
+	_label("SUNSET BEACH VOLLEY", sign_at + Vector3(-0.07, 2.62, 0), -PI * 0.5, Color(1.0, 0.97, 0.9), 110, 0.0068)
+	# behind the boardwalk, the beachfront: a paved promenade and a row of art-deco hotels in the pastels (picture 14) —
+	# stepped parapets, white eyebrow bands over dark window strips, porthole accents and a tall name fin on each
+	_box(Vector3(220, 0.2, 10), o + Vector3(0, 0.1, -36), Materials.pbr("interlocking_concrete_pavers", Color(0.95, 0.9, 0.85), 3.0))
+	var pastels := [Color(1.0, 0.78, 0.8), Color(0.74, 0.95, 0.84), Color(1.0, 0.95, 0.7), Color(0.76, 0.88, 1.0), Color(1.0, 0.84, 0.7), Color(0.86, 0.8, 1.0)]
+	var names := ["THE CORALINE", "MARLOWE", "SEABREEZE", "PALMETTO", "AZURA", "LUNA MAR", "THE TIDEWAY", "HALCYON"]
+	var glass := flat(Color(0.12, 0.2, 0.26), 0.15, 0.4)
+	var hx := -66.0
+	var hi := 0
+	while hx < 70.0:
+		var w := r.randf_range(14.0, 19.0)
+		var h := r.randf_range(12.0, 20.0)
+		var c: Color = pastels[hi % pastels.size()]
+		var base := o + Vector3(hx + w * 0.5, 0, -50)
+		_box(Vector3(w, h, 16), base + Vector3(0, h * 0.5, 0), flat(c, 0.85))
+		_box(Vector3(w * 0.5, 2.4, 14), base + Vector3(0, h + 1.2, 0), flat(c, 0.85))          # the stepped crown
+		_box(Vector3(w * 0.22, 1.4, 12), base + Vector3(0, h + 3.1, 0), flat(c.lightened(0.2), 0.85))
+		var floors := int((h - 3.0) / 3.2)
+		for f in floors:
+			var y := 3.6 + f * 3.2
+			_box(Vector3(w - 2.0, 1.3, 0.1), base + Vector3(0, y, 8.02), glass)
+			_box(Vector3(w - 1.4, 0.18, 0.7), base + Vector3(0, y + 0.85, 8.3), white)              # the eyebrows
+		_box(Vector3(w, 3.0, 0.1), base + Vector3(0, 1.5, 8.05), glass)                          # the lobby glass
+		_box(Vector3(w + 0.3, 0.3, 2.0), base + Vector3(0, 3.1, 8.9), white)                     # the canopy
+		# the name fin, standing off the facade's corner, its letters down it
+		var fin_x := (w * 0.5 - 1.2) * (1.0 if hi % 2 == 0 else -1.0)
+		_box(Vector3(0.35, h * 0.6, 1.6), base + Vector3(fin_x, h * 0.55, 8.9), white)
+		var nm: String = names[hi % names.size()]
+		var letters := ""
+		for ch in nm.replace(" ", ""):
+			letters += ch + "\n"
+		var lab := _label(letters.strip_edges(), base + Vector3(fin_x, h * 0.55, 9.72), 0.0, Color(0.1, 0.55, 0.62) if hi % 2 == 0 else Color(0.95, 0.35, 0.45), 90, 0.009)
+		lab.line_spacing = -18.0
+		hi += 1
+		hx += w + r.randf_range(1.5, 4.0)
 
 ## the Sunset Tennis Club: a hard court (blue inside the doubles lines, green run-off), every line of a real court in
 ## white, the net on its posts with the tape and the centre strap, a chain-link fence, floodlights, palms along the
