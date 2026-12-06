@@ -46006,6 +46006,970 @@
 ""
 ]
 },
+"A98_001": {
+"speaker": "COLE",
+"text": "That's the archive?",
+"dur": 1.37,
+"variants": [
+""
+]
+},
+"A98_002": {
+"speaker": "NOVA",
+"text": "The structure is larger than the Meridian.",
+"dur": 1.93,
+"variants": [
+""
+]
+},
+"A98_003": {
+"speaker": "PLAYER",
+"text": "Can you access it?",
+"dur": 1.18,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A98_004": {
+"speaker": "NOVA",
+"text": "I can detect records. I cannot identify their original indexing system.",
+"dur": 4.06,
+"variants": [
+""
+]
+},
+"A98_005": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "The archive remembers what the assembly forgot.",
+"dur": 2.41,
+"variants": [
+""
+]
+},
+"A98_006": {
+"speaker": "PLAYER",
+"text": "Then tell me where to look.",
+"dur": 1.49,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A98_007": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "Start where the first message was received.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"A98_008": {
+"speaker": "NOVA",
+"text": "The archive has recognized the transmission recovered at the shore.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"A98_009": {
+"speaker": "PLAYER",
+"text": "Let's find out what they tried to hide.",
+"dur": 2.23,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A98_010": {
+"speaker": "PLAYER",
+"text": "They were communicating before the separation.",
+"dur": 2.34,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A98_011": {
+"speaker": "NOVA",
+"text": "The records indicate that communication existed. The exact relationship between the systems remains incomplete.",
+"dur": 5.93,
+"variants": [
+""
+]
+},
+"A98_012": {
+"speaker": "NOVA",
+"text": "The purge is not a malfunction.",
+"dur": 1.92,
+"variants": [
+""
+]
+},
+"A98_013": {
+"speaker": "PLAYER",
+"text": "Someone is deleting the record.",
+"dur": 1.81,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A98_014": {
+"speaker": "NOVA",
+"text": "Yes. The deletion command is being issued from inside the archive.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"A98_015": {
+"speaker": "WARDEN",
+"text": "Record preservation is prohibited.",
+"dur": 2.38,
+"variants": [
+""
+]
+},
+"A98_016": {
+"speaker": "PLAYER",
+"text": "Who prohibited it?",
+"dur": 1.09,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A98_017": {
+"speaker": "WARDEN",
+"text": "The authority responsible for the separation.",
+"dur": 2.72,
+"variants": [
+""
+]
+},
+"A98_018": {
+"speaker": "PLAYER",
+"text": "The assembly?",
+"dur": 1.23,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A98_019": {
+"speaker": "WARDEN",
+"text": "Authorization source unavailable.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"A98_020": {
+"speaker": "PLAYER",
+"text": "The review never finished.",
+"dur": 1.61,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A98_021": {
+"speaker": "NOVA",
+"text": "That matches the unfinished assembly record.",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"A98_022": {
+"speaker": "PLAYER",
+"text": "Then the separation wasn't the first decision.",
+"dur": 2.72,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A98_023": {
+"speaker": "NOVA",
+"text": "No. It followed an earlier event.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"A98_024": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "You have found the beginning of the record.",
+"dur": 1.82,
+"variants": [
+""
+]
+},
+"A98_025": {
+"speaker": "PLAYER",
+"text": "Who removed the sender's identity?",
+"dur": 2.21,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A98_026": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "The witness knows.",
+"dur": 1.35,
+"variants": [
+""
+]
+},
+"A98_027": {
+"speaker": "PLAYER",
+"text": "Then why haven't you told us?",
+"dur": 1.62,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A98_028": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "Because the witness was not the only one who saw what happened.",
+"dur": 3.0,
+"variants": [
+""
+]
+},
+"A98_029": {
+"speaker": "NOVA",
+"text": "Two access routes.",
+"dur": 1.52,
+"variants": [
+""
+]
+},
+"A98_030": {
+"speaker": "PLAYER",
+"text": "Which one leads to the witness?",
+"dur": 1.89,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A98_031": {
+"speaker": "NOVA",
+"text": "Both.",
+"dur": 0.75,
+"variants": [
+""
+]
+},
+"A99_001": {
+"speaker": "NOVA",
+"text": "These aren't ordinary recordings.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"A99_002": {
+"speaker": "PLAYER",
+"text": "What are they?",
+"dur": 1.06,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A99_003": {
+"speaker": "NOVA",
+"text": "Preserved witness experiences. The archive is reproducing the conditions under which the observations were made.",
+"dur": 5.79,
+"variants": [
+""
+]
+},
+"A99_004": {
+"speaker": "FIRST UNKNOWN VOICE",
+"text": "You have reached the place where disagreement began.",
+"dur": 2.59,
+"variants": [
+""
+]
+},
+"A99_005": {
+"speaker": "PLAYER",
+"text": "Then stop hiding behind recordings.",
+"dur": 2.39,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A99_006": {
+"speaker": "SECOND UNKNOWN VOICE",
+"text": "We are not hiding.",
+"dur": 1.17,
+"variants": [
+""
+]
+},
+"A99_007": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "We are remembering.",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"A99_008": {
+"speaker": "NOVA",
+"text": "The gallery is allowing us to enter.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"A99_009": {
+"speaker": "PLAYER",
+"text": "Or someone wants us to see something.",
+"dur": 2.05,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A99_010": {
+"speaker": "NOVA",
+"text": "The altered record is not a reconstruction error.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"A99_011": {
+"speaker": "PLAYER",
+"text": "Someone changed the memory.",
+"dur": 1.45,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A99_012": {
+"speaker": "NOVA",
+"text": "Yes. The modification was deliberate.",
+"dur": 2.88,
+"variants": [
+""
+]
+},
+"A99_013": {
+"speaker": "PLAYER",
+"text": "Can you recover the original?",
+"dur": 1.58,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A99_014": {
+"speaker": "NOVA",
+"text": "Partially.",
+"dur": 0.95,
+"variants": [
+""
+]
+},
+"A99_015": {
+"speaker": "PLAYER",
+"text": "Who occupied this position?",
+"dur": 1.76,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A99_016": {
+"speaker": "NOVA",
+"text": "There is no surviving identity record.",
+"dur": 2.21,
+"variants": [
+""
+]
+},
+"A99_017": {
+"speaker": "PLAYER",
+"text": "Was it empty?",
+"dur": 1.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A99_018": {
+"speaker": "NOVA",
+"text": "The archive does not say.",
+"dur": 1.64,
+"variants": [
+""
+]
+},
+"A99_019": {
+"speaker": "TRIBUNAL",
+"text": "The sixth position has no authorization.",
+"dur": 2.72,
+"variants": [
+""
+]
+},
+"A99_020": {
+"speaker": "PLAYER",
+"text": "Who decided that?",
+"dur": 1.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A99_021": {
+"speaker": "TRIBUNAL",
+"text": "The record does not contain the decision.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A99_022": {
+"speaker": "PLAYER",
+"text": "Then why are you enforcing it?",
+"dur": 1.81,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A99_023": {
+"speaker": "NOVA",
+"text": "The witness records do not support a unanimous decision.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"A99_024": {
+"speaker": "PLAYER",
+"text": "So the separation was imposed.",
+"dur": 1.82,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A99_025": {
+"speaker": "NOVA",
+"text": "The records show that the preservation protocol continued after the assembly failed to authorize a final outcome.",
+"dur": 5.68,
+"variants": [
+""
+]
+},
+"A99_026": {
+"speaker": "FIRST UNKNOWN VOICE",
+"text": "The separation prevented something worse.",
+"dur": 2.34,
+"variants": [
+""
+]
+},
+"A99_027": {
+"speaker": "SECOND UNKNOWN VOICE",
+"text": "You cannot use an unfinished decision as permanent permission.",
+"dur": 3.62,
+"variants": [
+""
+]
+},
+"A99_028": {
+"speaker": "WITNESS",
+"text": "I saw the first response.",
+"dur": 1.67,
+"variants": [
+""
+]
+},
+"A99_029": {
+"speaker": "PLAYER",
+"text": "Who sent it?",
+"dur": 0.92,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A99_030": {
+"speaker": "WITNESS",
+"text": "I cannot tell you.",
+"dur": 1.3,
+"variants": [
+""
+]
+},
+"A99_031": {
+"speaker": "PLAYER",
+"text": "You were there.",
+"dur": 0.92,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A99_032": {
+"speaker": "WITNESS",
+"text": "I was there. But I was not the sender.",
+"dur": 2.19,
+"variants": [
+""
+]
+},
+"A99_033": {
+"speaker": "PLAYER",
+"text": "Then what did you see?",
+"dur": 1.27,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A99_034": {
+"speaker": "WITNESS",
+"text": "The response was answered before the assembly knew it had been received.",
+"dur": 3.63,
+"variants": [
+""
+]
+},
+"A99_035": {
+"speaker": "NOVA",
+"text": "There's another layer.",
+"dur": 1.27,
+"variants": [
+""
+]
+},
+"A99_036": {
+"speaker": "WITNESS",
+"text": "Do not open it until you understand what it contains.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"A99_037": {
+"speaker": "PLAYER",
+"text": "What is it?",
+"dur": 0.88,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A99_038": {
+"speaker": "WITNESS",
+"text": "The record of the one who made the decision.",
+"dur": 2.02,
+"variants": [
+""
+]
+},
+"A100_001": {
+"speaker": "NOVA",
+"text": "The chamber's security architecture is older than the Meridian.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"A100_002": {
+"speaker": "PLAYER",
+"text": "Can you open it?",
+"dur": 1.06,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A100_003": {
+"speaker": "NOVA",
+"text": "Not without triggering its internal defenses.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"A100_004": {
+"speaker": "PLAYER",
+"text": "Then we'll deal with them.",
+"dur": 1.39,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A100_005": {
+"speaker": "FIRST UNKNOWN VOICE",
+"text": "Do not enter.",
+"dur": 1.19,
+"variants": [
+""
+]
+},
+"A100_006": {
+"speaker": "PLAYER",
+"text": "You have told me that before.",
+"dur": 1.7,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A100_007": {
+"speaker": "FIRST UNKNOWN VOICE",
+"text": "You do not understand what the chamber contains.",
+"dur": 2.59,
+"variants": [
+""
+]
+},
+"A100_008": {
+"speaker": "SECOND UNKNOWN VOICE",
+"text": "That is precisely why it must be opened.",
+"dur": 3.04,
+"variants": [
+""
+]
+},
+"A100_009": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "The record belongs to the truth, not to the authority that sealed it.",
+"dur": 3.49,
+"variants": [
+""
+]
+},
+"A100_010": {
+"speaker": "PLAYER",
+"text": "They kept changing the rules.",
+"dur": 1.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A100_011": {
+"speaker": "NOVA",
+"text": "The authorization records indicate multiple amendments.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"A100_012": {
+"speaker": "PLAYER",
+"text": "And nobody signed the final one?",
+"dur": 2.17,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A100_013": {
+"speaker": "NOVA",
+"text": "The signature field was removed.",
+"dur": 2.02,
+"variants": [
+""
+]
+},
+"A100_014": {
+"speaker": "NOVA",
+"text": "I have the command.",
+"dur": 1.23,
+"variants": [
+""
+]
+},
+"A100_015": {
+"speaker": "PLAYER",
+"text": "Who issued it?",
+"dur": 1.22,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A100_016": {
+"speaker": "NOVA",
+"text": "The identity field is missing.",
+"dur": 1.87,
+"variants": [
+""
+]
+},
+"A100_017": {
+"speaker": "PLAYER",
+"text": "Can you restore it?",
+"dur": 1.15,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A100_018": {
+"speaker": "NOVA",
+"text": "I can restore the original structure. I cannot recover information that no longer exists in the surviving record.",
+"dur": 5.74,
+"variants": [
+""
+]
+},
+"A100_019": {
+"speaker": "EXECUTOR",
+"text": "Permanent separation was authorized.",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"A100_020": {
+"speaker": "PLAYER",
+"text": "By whom?",
+"dur": 0.83,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A100_021": {
+"speaker": "EXECUTOR",
+"text": "Authority designation unavailable.",
+"dur": 2.02,
+"variants": [
+""
+]
+},
+"A100_022": {
+"speaker": "PLAYER",
+"text": "Then you don't know who gave the order.",
+"dur": 2.14,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A100_023": {
+"speaker": "EXECUTOR",
+"text": "The command remains valid.",
+"dur": 1.48,
+"variants": [
+""
+]
+},
+"A100_024": {
+"speaker": "PLAYER",
+"text": "Not if nobody can prove it was authorized.",
+"dur": 2.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A100_025": {
+"speaker": "PLAYER",
+"text": "An external override.",
+"dur": 1.68,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A100_026": {
+"speaker": "NOVA",
+"text": "Yes.",
+"dur": 0.88,
+"variants": [
+""
+]
+},
+"A100_027": {
+"speaker": "PLAYER",
+"text": "So the interim authority didn't make the decision.",
+"dur": 2.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A100_028": {
+"speaker": "NOVA",
+"text": "The record suggests that another source used its authorization pathway.",
+"dur": 3.95,
+"variants": [
+""
+]
+},
+"A100_029": {
+"speaker": "PLAYER",
+"text": "Who?",
+"dur": 0.63,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A100_030": {
+"speaker": "NOVA",
+"text": "Unknown.",
+"dur": 0.99,
+"variants": [
+""
+]
+},
+"A100_031": {
+"speaker": "FIRST UNKNOWN VOICE",
+"text": "The override prevented the boundary from collapsing.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"A100_032": {
+"speaker": "SECOND UNKNOWN VOICE",
+"text": "And removed the right to reconsider.",
+"dur": 1.92,
+"variants": [
+""
+]
+},
+"A100_033": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "The authority was never supposed to last.",
+"dur": 2.23,
+"variants": [
+""
+]
+},
+"A100_034": {
+"speaker": "PLAYER",
+"text": "The First Keeper?",
+"dur": 1.25,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A100_035": {
+"speaker": "NOVA",
+"text": "The reference appears in the original authorization history.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"A100_036": {
+"speaker": "PLAYER",
+"text": "Do we know where it is?",
+"dur": 1.45,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A100_037": {
+"speaker": "NOVA",
+"text": "No. The record identifies a destination, but the coordinates have been removed.",
+"dur": 4.19,
+"variants": [
+""
+]
+},
+"A100_038": {
+"speaker": "FIRST UNKNOWN VOICE",
+"text": "You have reached the limit of what should be recovered.",
+"dur": 2.98,
+"variants": [
+""
+]
+},
+"A100_039": {
+"speaker": "PLAYER",
+"text": "You keep saying that.",
+"dur": 1.34,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A100_040": {
+"speaker": "SECOND UNKNOWN VOICE",
+"text": "Because the next record will change what you believe about the separation.",
+"dur": 3.71,
+"variants": [
+""
+]
+},
+"A100_041": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "And because the one who kept it is still listening.",
+"dur": 2.25,
+"variants": [
+""
+]
+},
 "SC01_001": {
 "speaker": "NOVA",
 "text": "A child has been asking every soldier in Haven-01 for the person who lifted the bus.",
@@ -82170,6 +83134,105 @@
 "COLE|We're detecting a new signal. It's coming from somewhere deeper in the Farther Reach.": "A97_041",
 "NOVA|I have one concern.": "A97_043",
 "NOVA|The signal is using a pattern I cannot fully interpret.": "A97_045",
+"COLE|That's the archive?": "A98_001",
+"NOVA|The structure is larger than the Meridian.": "A98_002",
+"PLAYER|Can you access it?": "A98_003",
+"NOVA|I can detect records. I cannot identify their original indexing system.": "A98_004",
+"THIRD UNKNOWN VOICE|The archive remembers what the assembly forgot.": "A98_005",
+"PLAYER|Then tell me where to look.": "A98_006",
+"THIRD UNKNOWN VOICE|Start where the first message was received.": "A98_007",
+"NOVA|The archive has recognized the transmission recovered at the shore.": "A98_008",
+"PLAYER|Let's find out what they tried to hide.": "A98_009",
+"PLAYER|They were communicating before the separation.": "A98_010",
+"NOVA|The records indicate that communication existed. The exact relationship between the systems remains incomplete.": "A98_011",
+"NOVA|The purge is not a malfunction.": "A98_012",
+"PLAYER|Someone is deleting the record.": "A98_013",
+"NOVA|Yes. The deletion command is being issued from inside the archive.": "A98_014",
+"WARDEN|Record preservation is prohibited.": "A98_015",
+"PLAYER|Who prohibited it?": "A98_016",
+"WARDEN|The authority responsible for the separation.": "A98_017",
+"PLAYER|The assembly?": "A98_018",
+"WARDEN|Authorization source unavailable.": "A98_019",
+"PLAYER|The review never finished.": "A98_020",
+"NOVA|That matches the unfinished assembly record.": "A98_021",
+"PLAYER|Then the separation wasn't the first decision.": "A98_022",
+"NOVA|No. It followed an earlier event.": "A98_023",
+"THIRD UNKNOWN VOICE|You have found the beginning of the record.": "A98_024",
+"PLAYER|Who removed the sender's identity?": "A98_025",
+"THIRD UNKNOWN VOICE|The witness knows.": "A98_026",
+"PLAYER|Then why haven't you told us?": "A98_027",
+"THIRD UNKNOWN VOICE|Because the witness was not the only one who saw what happened.": "A98_028",
+"NOVA|Two access routes.": "A98_029",
+"PLAYER|Which one leads to the witness?": "A98_030",
+"NOVA|Both.": "A98_031",
+"NOVA|These aren't ordinary recordings.": "A99_001",
+"PLAYER|What are they?": "A99_002",
+"NOVA|Preserved witness experiences. The archive is reproducing the conditions under which the observations were made.": "A99_003",
+"FIRST UNKNOWN VOICE|You have reached the place where disagreement began.": "A99_004",
+"PLAYER|Then stop hiding behind recordings.": "A99_005",
+"SECOND UNKNOWN VOICE|We are not hiding.": "A99_006",
+"THIRD UNKNOWN VOICE|We are remembering.": "A99_007",
+"NOVA|The gallery is allowing us to enter.": "A99_008",
+"PLAYER|Or someone wants us to see something.": "A99_009",
+"NOVA|The altered record is not a reconstruction error.": "A99_010",
+"PLAYER|Someone changed the memory.": "A99_011",
+"NOVA|Yes. The modification was deliberate.": "A99_012",
+"PLAYER|Can you recover the original?": "A99_013",
+"PLAYER|Who occupied this position?": "A99_015",
+"NOVA|There is no surviving identity record.": "A99_016",
+"PLAYER|Was it empty?": "A99_017",
+"TRIBUNAL|The sixth position has no authorization.": "A99_019",
+"TRIBUNAL|The record does not contain the decision.": "A99_021",
+"PLAYER|Then why are you enforcing it?": "A99_022",
+"NOVA|The witness records do not support a unanimous decision.": "A99_023",
+"PLAYER|So the separation was imposed.": "A99_024",
+"NOVA|The records show that the preservation protocol continued after the assembly failed to authorize a final outcome.": "A99_025",
+"FIRST UNKNOWN VOICE|The separation prevented something worse.": "A99_026",
+"SECOND UNKNOWN VOICE|You cannot use an unfinished decision as permanent permission.": "A99_027",
+"WITNESS|I saw the first response.": "A99_028",
+"WITNESS|I cannot tell you.": "A99_030",
+"PLAYER|You were there.": "A99_031",
+"WITNESS|I was there. But I was not the sender.": "A99_032",
+"PLAYER|Then what did you see?": "A99_033",
+"WITNESS|The response was answered before the assembly knew it had been received.": "A99_034",
+"NOVA|There's another layer.": "A99_035",
+"WITNESS|Do not open it until you understand what it contains.": "A99_036",
+"WITNESS|The record of the one who made the decision.": "A99_038",
+"NOVA|The chamber's security architecture is older than the Meridian.": "A100_001",
+"NOVA|Not without triggering its internal defenses.": "A100_003",
+"PLAYER|Then we'll deal with them.": "A100_004",
+"FIRST UNKNOWN VOICE|Do not enter.": "A100_005",
+"PLAYER|You have told me that before.": "A100_006",
+"FIRST UNKNOWN VOICE|You do not understand what the chamber contains.": "A100_007",
+"SECOND UNKNOWN VOICE|That is precisely why it must be opened.": "A100_008",
+"THIRD UNKNOWN VOICE|The record belongs to the truth, not to the authority that sealed it.": "A100_009",
+"PLAYER|They kept changing the rules.": "A100_010",
+"NOVA|The authorization records indicate multiple amendments.": "A100_011",
+"PLAYER|And nobody signed the final one?": "A100_012",
+"NOVA|The signature field was removed.": "A100_013",
+"NOVA|I have the command.": "A100_014",
+"PLAYER|Who issued it?": "A100_015",
+"NOVA|The identity field is missing.": "A100_016",
+"PLAYER|Can you restore it?": "A100_017",
+"NOVA|I can restore the original structure. I cannot recover information that no longer exists in the surviving record.": "A100_018",
+"EXECUTOR|Permanent separation was authorized.": "A100_019",
+"EXECUTOR|Authority designation unavailable.": "A100_021",
+"PLAYER|Then you don't know who gave the order.": "A100_022",
+"EXECUTOR|The command remains valid.": "A100_023",
+"PLAYER|Not if nobody can prove it was authorized.": "A100_024",
+"PLAYER|An external override.": "A100_025",
+"PLAYER|So the interim authority didn't make the decision.": "A100_027",
+"NOVA|The record suggests that another source used its authorization pathway.": "A100_028",
+"FIRST UNKNOWN VOICE|The override prevented the boundary from collapsing.": "A100_031",
+"SECOND UNKNOWN VOICE|And removed the right to reconsider.": "A100_032",
+"THIRD UNKNOWN VOICE|The authority was never supposed to last.": "A100_033",
+"PLAYER|The First Keeper?": "A100_034",
+"NOVA|The reference appears in the original authorization history.": "A100_035",
+"PLAYER|Do we know where it is?": "A100_036",
+"NOVA|No. The record identifies a destination, but the coordinates have been removed.": "A100_037",
+"FIRST UNKNOWN VOICE|You have reached the limit of what should be recovered.": "A100_038",
+"SECOND UNKNOWN VOICE|Because the next record will change what you believe about the separation.": "A100_040",
+"THIRD UNKNOWN VOICE|And because the one who kept it is still listening.": "A100_041",
 "NOVA|A child has been asking every soldier in Haven-01 for the person who lifted the bus.": "SC01_001",
 "PLAYER|Daniel.": "SC01_002",
 "DANIEL|You came! I drew you. That's you, and that's the bus, and that's the monster. The monster's smaller than it was because you won.": "SC01_003",

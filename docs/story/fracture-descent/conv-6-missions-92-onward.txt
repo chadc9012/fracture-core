@@ -1962,3 +1962,914 @@ All major combat scenes receive bespoke cinematic arrangements. Music dynamicall
 - Ensure the main campaign remains independent of the globally limited unique-encounter reward system.</WritingBlock>
 
 **Chapter 8 progression:** Missions 95–97 establish that the Farther Reach received an earlier transmission, that it was rejected before the original assembly finished its decision, and that a third voice knows something about the missing record. The next three missions can take the Operator to the Archive of First Contact and begin uncovering what happened before the separation.
+=====ROLE:user
+next
+=====ROLE:assistant
+Continuing Chapter 8: **The Voices Beyond**, with Missions 98–100. This section takes the Operator into the Archive of First Contact, where the investigation moves from the rejected transmission to the people and authority responsible for recording the original events.
+
+These remain mission designs, not implemented or gameplay-verified content.
+
+<WritingBlock id="63817" variant="document"># World Fracture — Mission 98: The Archive of First Contact
+
+**Chapter:** 8 — The Voices Beyond  
+**Mission:** 98  
+**Type:** Main Story — Exploration / Investigation / Combat  
+**Location:** The Farther Reach — Archive of First Contact  
+**Recommended Level:** 51  
+**Estimated Playtime:** 45–55 minutes
+
+## Mission premise
+
+The Unanswered Shore revealed that an earlier transmission was rejected before the original assembly completed its decision.
+
+The Operator follows the third voice's coordinates to the Archive of First Contact, an immense historical repository built to preserve communications between separated systems.
+
+The archive contains records older than the known six-channel arrangement. Some are intact. Others have been deliberately removed.
+
+The Operator must recover the first-contact record before the archive's remaining security systems erase it.
+
+## Opening cinematic — The library beyond time
+
+**Camera:** Begin with the Operator's vessel approaching a colossal structure suspended inside a ring of fractured light.
+
+The archive resembles an enormous circular city built around a central tower. Thousands of illuminated chambers extend across its surface.
+
+**Captain Cole:** "That's the archive?"
+
+**NOVA:** "The structure is larger than the Meridian."
+
+**Operator:** "Can you access it?"
+
+**NOVA:** "I can detect records. I cannot identify their original indexing system."
+
+A transmission enters the channel.
+
+**Third Unknown Voice:** "The archive remembers what the assembly forgot."
+
+**Operator:** "Then tell me where to look."
+
+**Third Unknown Voice:** "Start where the first message was received."
+
+The central tower illuminates. A massive door opens.
+
+**NOVA:** "The archive has recognized the transmission recovered at the shore."
+
+**Operator:** "Let's find out what they tried to hide."
+
+## Environment and atmosphere
+
+The Archive of First Contact is a vast ancient information complex.
+
+Visual elements:
+- Circular towers rising through enormous open chambers.
+- Suspended archive platforms.
+- Transparent floors with moving information beneath them.
+- Holographic records that form temporary physical pathways.
+- Broken sections exposing distant cosmic structures.
+- Autonomous archival machines.
+- Sealed chambers with no visible access points.
+
+The archive should feel ancient, functional and monumental. It is not a conventional computer facility. Its architecture is designed around preserving information as physical structures and spatial relationships.
+
+## Gameplay sequence
+
+### Objective 1 — Enter the central archive
+
+The Operator must cross the outer archive ring.
+
+Gameplay:
+- Traverse moving platforms.
+- Avoid unstable archive projections.
+- Activate dormant bridges.
+- Disable defensive systems without destroying the record chambers.
+
+Enemy types:
+- **Archive Keepers:** Defensive machines that protect record chambers.
+- **Memory Shards:** Fast constructs that split into smaller threats.
+- **Index Sentinels:** Units that mark and track the player.
+- **Record Guardians:** Heavy enemies that defend central access points.
+
+The encounter teaches the player to use the archive's moving architecture to create advantageous positions.
+
+### Objective 2 — Reconstruct the first-contact sequence
+
+The central archive contains three incomplete records.
+
+The player must reconstruct their original order using visual clues, timestamps and signal relationships.
+
+**Record One — Before Contact**
+
+A group of separated systems detects an unknown signal outside its established network.
+
+**Record Two — The First Reply**
+
+A response is sent. The receiving system records an unexpected change in its internal relationships.
+
+**Record Three — The Assembly Request**
+
+The systems begin preparing a formal review to determine whether further communication should be permitted.
+
+The archive confirms that the first-contact event occurred before the known preservation decision.
+
+**Operator:** "They were communicating before the separation."
+
+**NOVA:** "The records indicate that communication existed. The exact relationship between the systems remains incomplete."
+
+### Objective 3 — Open the restricted record chamber
+
+Three archive terminals must be activated.
+
+- The first terminal requires a signal-pattern reconstruction.
+- The second requires restoring a damaged energy conduit.
+- The third requires defending an archival machine while it completes its retrieval.
+
+Optional rooms contain:
+- Old expedition uniforms.
+- Maps of unmapped regions.
+- A damaged record of the first assembly.
+- A reference to a location called the **Witness Gallery**.
+
+### Objective 4 — Protect the original record
+
+Once the restricted chamber opens, an automated purge begins.
+
+The Operator must:
+- Defend the central record.
+- Destroy purge relays.
+- Stop Memory Shards from reaching the archive core.
+- Activate a preservation mechanism before the countdown expires.
+
+**NOVA:** "The purge is not a malfunction."
+
+**Operator:** "Someone is deleting the record."
+
+**NOVA:** "Yes. The deletion command is being issued from inside the archive."
+
+## Major encounter — The First Contact Warden
+
+The Warden emerges from the archive's central security chamber.
+
+It is an enormous machine with a rotating core surrounded by floating archival plates.
+
+### Phase 1 — Preserve the record
+- Deploys defensive drones.
+- Uses wide energy arcs.
+- Creates temporary barriers around its core.
+- The player must destroy its external plates to expose the central mechanism.
+
+### Phase 2 — Record erasure
+- Activates the archive purge system.
+- Periodically removes sections of the arena from active space.
+- Forces the player to move between surviving platforms.
+- The player must disable three purge conduits.
+
+### Phase 3 — The preserved contradiction
+
+The Warden attempts to destroy the first-contact record.
+
+The Operator disables its final protection system.
+
+The Warden stops moving.
+
+**Warden:** "Record preservation is prohibited."
+
+**Operator:** "Who prohibited it?"
+
+**Warden:** "The authority responsible for the separation."
+
+**Operator:** "The assembly?"
+
+**Warden:** "Authorization source unavailable."
+
+The Warden shuts down.
+
+## Major discovery — The first response
+
+NOVA retrieves the preserved record.
+
+The archive confirms:
+
+- The original systems were not always isolated.
+- A first-contact event preceded the formal separation process.
+- The response altered the relationship between the communicating systems.
+- The assembly began its review afterward.
+- The original sender's identity is missing from the surviving record.
+
+The record contains one additional statement:
+
+`FIRST RESPONSE: ACKNOWLEDGED.`
+
+`REVIEW REQUEST: SUBMITTED.`
+
+`REVIEW STATUS: INTERRUPTED.`
+
+**Operator:** "The review never finished."
+
+**NOVA:** "That matches the unfinished assembly record."
+
+**Operator:** "Then the separation wasn't the first decision."
+
+**NOVA:** "No. It followed an earlier event."
+
+## Ending cinematic — The witness
+
+The archive displays a final coordinate.
+
+It points to the Witness Gallery.
+
+**Third Unknown Voice:** "You have found the beginning of the record."
+
+**Operator:** "Who removed the sender's identity?"
+
+**Third Unknown Voice:** "The witness knows."
+
+**Operator:** "Then why haven't you told us?"
+
+**Third Unknown Voice:** "Because the witness was not the only one who saw what happened."
+
+The camera pulls back to show two enormous doors opening in opposite directions.
+
+One is marked with the original assembly symbol.
+
+The other carries an unfamiliar symbol.
+
+**NOVA:** "Two access routes."
+
+**Operator:** "Which one leads to the witness?"
+
+**NOVA:** "Both."
+
+The doors begin to close.
+
+**Mission objective:** Proceed to the Witness Gallery.
+
+## Cinematic music direction
+
+| Scene | Music direction |
+|---|---|
+| Archive approach | Expansive strings, restrained brass and a slowly developing ancient motif |
+| Entering the archive | Ethereal choir, low orchestral drones and delicate electronic textures |
+| First-contact reconstruction | Piano and layered strings with subtle five-note variations |
+| Archive purge | Urgent orchestral percussion and aggressive string ostinatos |
+| First Contact Warden | Heavy brass, deep drums and mechanical rhythmic pulses |
+| Record erasure phase | Fragmented percussion and rising orchestral tension |
+| First response discovery | Sudden reduction to piano and sustained strings |
+| Two doors reveal | The three voice motifs overlap, ending on an unresolved sixth note |
+
+## Rewards
+
+- Archive of First Contact access.
+- High-tier upgrade materials.
+- New exploration reputation.
+- Codex entry: **The First Response**.
+- Hidden discovery: **The Interrupted Review**.
+
+## Optional discoveries
+
+**The Missing Sender:** A concealed record contains a partially destroyed identifier.
+
+**The Unfinished Review:** A damaged archive terminal confirms that the first review was interrupted before a final decision.
+
+**The Witness Gallery Map:** An optional map reveals several chambers that are not part of the main route.
+
+## Continuity tracker
+
+- First contact occurred before the original separation process.
+- The first response triggered a formal review.
+- The review was interrupted.
+- The archive's deletion command came from an unidentified authority.
+- The original sender remains unidentified.
+- The Witness Gallery is the next destination.
+
+**Next mission:** Mission 99 — The Witness Gallery.</WritingBlock>
+
+<WritingBlock id="48261" variant="document"># World Fracture — Mission 99: The Witness Gallery
+
+**Chapter:** 8 — The Voices Beyond  
+**Mission:** 99  
+**Type:** Main Story — Investigation / Stealth / Combat / Character Revelation  
+**Location:** The Farther Reach — Witness Gallery  
+**Recommended Level:** 52  
+**Estimated Playtime:** 45–55 minutes
+
+## Mission premise
+
+The Archive of First Contact identified the Witness Gallery as the place where the original first-contact event was observed and recorded.
+
+The Operator enters a complex containing the memories of multiple witnesses. Some records are preserved as living projections, while others have been deliberately altered.
+
+The mission reveals that the original event was witnessed by individuals who disagreed about its meaning.
+
+The first unknown voice, second unknown voice and third unknown voice are connected to this history, but their identities remain concealed.
+
+## Opening cinematic — The people who saw it
+
+**Camera:** The Operator enters a long corridor filled with transparent chambers.
+
+Each chamber contains a different scene: a distant structure, a group of figures, a signal crossing an empty space.
+
+The scenes briefly overlap.
+
+**NOVA:** "These aren't ordinary recordings."
+
+**Operator:** "What are they?"
+
+**NOVA:** "Preserved witness experiences. The archive is reproducing the conditions under which the observations were made."
+
+A voice enters.
+
+**First Unknown Voice:** "You have reached the place where disagreement began."
+
+**Operator:** "Then stop hiding behind recordings."
+
+**Second Unknown Voice:** "We are not hiding."
+
+**Third Unknown Voice:** "We are remembering."
+
+The corridor lights turn on.
+
+A sealed chamber opens.
+
+**NOVA:** "The gallery is allowing us to enter."
+
+**Operator:** "Or someone wants us to see something."
+
+## Environment and atmosphere
+
+The Witness Gallery is a long, multi-level complex with observation chambers arranged around a central hall.
+
+Visual features:
+- Vast transparent memory chambers.
+- Suspended platforms connecting different witness stations.
+- Reconstructed environments that appear and disappear as the player moves.
+- Figures visible inside distant chambers.
+- Damaged observation instruments.
+- A central chamber with six empty positions.
+
+The player should feel as though they are walking through a preserved historical event rather than exploring a conventional facility.
+
+## Gameplay sequence
+
+### Objective 1 — Activate the witness chambers
+
+The Operator must activate four observation stations.
+
+Each station presents a different perspective of the original first-contact event.
+
+**Witness One — The Arrival**
+
+A signal entered the network from beyond the known boundary.
+
+**Witness Two — The Response**
+
+The signal was answered, producing a change in the relationship between the communicating systems.
+
+**Witness Three — The Concern**
+
+One participant believed the response could not be safely understood without further investigation.
+
+**Witness Four — The Opportunity**
+
+Another participant believed communication should continue because separation could create a different kind of danger.
+
+The player must identify the shared event appearing in all four memories.
+
+### Objective 2 — Follow the altered records
+
+The Operator discovers that one set of witness records has been changed.
+
+The original memory shows a participant requesting that the assembly delay its decision.
+
+The altered memory removes that request.
+
+NOVA compares both versions.
+
+**NOVA:** "The altered record is not a reconstruction error."
+
+**Operator:** "Someone changed the memory."
+
+**NOVA:** "Yes. The modification was deliberate."
+
+**Operator:** "Can you recover the original?"
+
+**NOVA:** "Partially."
+
+### Objective 3 — Reach the central gallery
+
+The route is protected by a network of defensive constructs.
+
+Enemy types:
+- **Gallery Sentinels:** Protect the witness stations.
+- **Echo Hunters:** Mimic the player's movement patterns.
+- **Memory Wardens:** Create false environmental projections.
+- **Record Suppressors:** Temporarily block access to observation terminals.
+
+Combat includes:
+- Distinguishing real enemies from projected decoys.
+- Destroying suppression devices.
+- Using observation chambers as cover.
+- Activating environmental controls to expose concealed enemies.
+
+### Objective 4 — Reconstruct the disagreement
+
+The central gallery contains five illuminated witness positions and a sixth empty position.
+
+The player must restore the five recorded statements in the correct sequence.
+
+The recovered statements establish that the witnesses disagreed about three issues:
+
+1. Whether the first response was safe.
+2. Whether separation was necessary.
+3. Whether the systems should retain the right to decide later.
+
+The sixth position contains no statement.
+
+**Operator:** "Who occupied this position?"
+
+**NOVA:** "There is no surviving identity record."
+
+**Operator:** "Was it empty?"
+
+**NOVA:** "The archive does not say."
+
+## Major encounter — The Memory Tribunal
+
+The Tribunal is a defensive construct that activates when the Operator completes the reconstruction.
+
+It uses projections of the original witnesses to confuse the player.
+
+### Phase 1 — Conflicting memories
+- Creates multiple false targets.
+- Uses delayed attacks from projected figures.
+- Summons Gallery Sentinels.
+- The player must identify the real energy source.
+
+### Phase 2 — The altered testimony
+- The arena changes to reproduce different witness memories.
+- Environmental hazards shift according to the active memory.
+- The player must activate the correct witness station to stabilize the arena.
+
+### Phase 3 — The sixth position
+The Tribunal creates a projection of the sixth position.
+
+The projection is incomplete and cannot be identified.
+
+**Tribunal:** "The sixth position has no authorization."
+
+**Operator:** "Who decided that?"
+
+**Tribunal:** "The record does not contain the decision."
+
+**Operator:** "Then why are you enforcing it?"
+
+The Tribunal's core becomes exposed.
+
+The Operator destroys the central mechanism.
+
+## Major revelation — The disagreement was never resolved
+
+The recovered witness record reveals that no final agreement was reached about the meaning of the first response.
+
+The five positions had differing views. The sixth position did not provide a surviving final statement.
+
+The assembly remained unfinished.
+
+A later authority acted as though a decision had already been made.
+
+**NOVA:** "The witness records do not support a unanimous decision."
+
+**Operator:** "So the separation was imposed."
+
+**NOVA:** "The records show that the preservation protocol continued after the assembly failed to authorize a final outcome."
+
+The first unknown voice speaks.
+
+**First Unknown Voice:** "The separation prevented something worse."
+
+The second voice answers.
+
+**Second Unknown Voice:** "You cannot use an unfinished decision as permanent permission."
+
+The third voice remains silent.
+
+## Ending cinematic — The witness who remained
+
+A final chamber opens.
+
+Inside is a preserved figure whose face is obscured by damaged light.
+
+The figure speaks.
+
+**Witness:** "I saw the first response."
+
+**Operator:** "Who sent it?"
+
+**Witness:** "I cannot tell you."
+
+**Operator:** "You were there."
+
+**Witness:** "I was there. But I was not the sender."
+
+**Operator:** "Then what did you see?"
+
+**Witness:** "The response was answered before the assembly knew it had been received."
+
+NOVA detects an additional record beneath the witness chamber.
+
+**NOVA:** "There's another layer."
+
+**Witness:** "Do not open it until you understand what it contains."
+
+**Operator:** "What is it?"
+
+**Witness:** "The record of the one who made the decision."
+
+The chamber closes.
+
+A destination appears: **The Chamber of the Unnamed**.
+
+## Cinematic music direction
+
+| Scene | Music direction |
+|---|---|
+| Gallery entrance | Delicate strings, atmospheric piano and distant choir |
+| Witness chamber activation | Five-note ancient motif, subtly altered for each witness |
+| Altered memory discovery | Suspenseful low strings and restrained electronic pulses |
+| Gallery combat | Fast orchestral percussion and sharp string accents |
+| Memory Tribunal introduction | Layered choir, heavy brass and shifting rhythmic patterns |
+| Altered testimony phase | Music moves between contrasting witness motifs |
+| Sixth position reveal | A sustained unresolved sixth note over near silence |
+| Final witness scene | Intimate piano and warm strings, ending with a distant low-frequency pulse |
+
+## Rewards
+
+- Witness Gallery access.
+- High-tier upgrade materials.
+- New codex entries.
+- Hidden discovery: **The Unresolved Testimony**.
+- New lore record: **The Sixth Position**.
+
+## Optional discoveries
+
+**The Witness Who Left:** A recording describes a participant who abandoned the gallery after the disagreement.
+
+**The Altered Sentence:** A hidden record preserves the original wording of a statement removed from the official testimony.
+
+**The Empty Position:** A concealed chamber reveals that the sixth position was deliberately excluded from later indexing.
+
+## Persistent world consequences
+
+- The Operator establishes that the original assembly never reached a unanimous decision.
+- The witness records become accessible.
+- The archive's altered testimony is preserved.
+- The three voices are now clearly connected to the original disagreement, though their identities are still unknown.
+- The Chamber of the Unnamed becomes the next destination.
+
+## Continuity tracker
+
+- The first-contact event was witnessed by multiple participants.
+- They disagreed about whether communication should continue.
+- The sixth position has no surviving final statement.
+- No final agreement was authorized.
+- A later authority enforced permanent separation.
+- A witness saw the response answered before the assembly knew it had arrived.
+- The record of the decision-maker remains concealed.
+
+**Next mission:** Mission 100 — The Chamber of the Unnamed.</WritingBlock>
+
+<WritingBlock id="91563" variant="document"># World Fracture — Mission 100: The Chamber of the Unnamed
+
+**Chapter:** 8 — The Voices Beyond  
+**Mission:** 100  
+**Type:** Main Story — Major Revelation / Combat / Cinematic Set Piece  
+**Location:** The Farther Reach — Chamber of the Unnamed  
+**Recommended Level:** 53  
+**Estimated Playtime:** 50–60 minutes
+
+## Mission premise
+
+The Witness Gallery revealed that the original assembly never completed its decision and that a later authority enforced permanent separation.
+
+The Operator now enters the Chamber of the Unnamed, where the record of that authority is supposedly preserved.
+
+The chamber contains the original authorization structure, but its identity records have been deliberately separated from its actions.
+
+The Operator must reconstruct the authorization sequence and determine whether the authority acted independently or followed another instruction.
+
+This mission closes the first major investigation arc in the Farther Reach while opening a larger mystery about the authority behind the separation.
+
+## Opening cinematic — A name removed
+
+**Camera:** Begin with the Operator standing before a vast sealed door.
+
+The door carries six vertical markings. Five are illuminated. The sixth is dark.
+
+**NOVA:** "The chamber's security architecture is older than the Meridian."
+
+**Operator:** "Can you open it?"
+
+**NOVA:** "Not without triggering its internal defenses."
+
+**Operator:** "Then we'll deal with them."
+
+A voice interrupts.
+
+**First Unknown Voice:** "Do not enter."
+
+**Operator:** "You have told me that before."
+
+**First Unknown Voice:** "You do not understand what the chamber contains."
+
+**Second Unknown Voice:** "That is precisely why it must be opened."
+
+**Third Unknown Voice:** "The record belongs to the truth, not to the authority that sealed it."
+
+The sixth marking illuminates briefly.
+
+The door opens.
+
+## Environment and atmosphere
+
+The Chamber of the Unnamed is a monumental structure containing the original authorization records.
+
+Visual design:
+- A central circular platform surrounded by six towering pillars.
+- Five active authorization terminals.
+- One sealed sixth terminal.
+- Enormous suspended record structures.
+- A lower chamber containing the original separation mechanism.
+- Energy conduits connecting the pillars to a central core.
+
+The architecture is severe and ceremonial. It feels like a place built to preserve authority rather than celebrate it.
+
+## Gameplay sequence
+
+### Objective 1 — Restore the authorization sequence
+
+The Operator must activate five terminals.
+
+Each terminal contains part of the original preservation protocol.
+
+The recovered sequence establishes:
+
+1. The original assembly failed to reach final authorization.
+2. The interim authority continued the preservation protocol.
+3. The authority later restricted further review.
+4. A subsequent order made the restriction permanent.
+5. The identity of the issuing authority was removed from the record.
+
+**Operator:** "They kept changing the rules."
+
+**NOVA:** "The authorization records indicate multiple amendments."
+
+**Operator:** "And nobody signed the final one?"
+
+**NOVA:** "The signature field was removed."
+
+### Objective 2 — Access the lower chamber
+
+The Operator descends through a massive machinery structure.
+
+Gameplay:
+- Traverse vertical platforms.
+- Redirect energy conduits.
+- Disable rotating defense mechanisms.
+- Navigate sections where the environment shifts between two spatial states.
+
+Enemy types:
+- **Authority Constructs:** Heavy defensive units.
+- **Seal Enforcers:** Tactical enemies that coordinate attacks.
+- **Amendment Drones:** Units that disable terminals.
+- **Protocol Guardians:** Elite units with temporary damage resistance.
+
+The player must protect three terminals while NOVA reconstructs the sequence.
+
+### Objective 3 — Recover the issuing record
+
+The lower chamber contains a central authorization core.
+
+The core holds the missing record, but its identity data has been separated from the command itself.
+
+NOVA begins reconstructing the record.
+
+**NOVA:** "I have the command."
+
+**Operator:** "Who issued it?"
+
+**NOVA:** "The identity field is missing."
+
+**Operator:** "Can you restore it?"
+
+**NOVA:** "I can restore the original structure. I cannot recover information that no longer exists in the surviving record."
+
+A new message appears:
+
+`FINAL REVIEW: SUSPENDED.`
+
+`PERMANENT SEPARATION: AUTHORIZED.`
+
+`AUTHORIZATION SOURCE: WITHHELD.`
+
+### Objective 4 — Defend the reconstruction
+
+The chamber's defenses activate.
+
+The Operator must defend the authorization core while NOVA reconstructs the missing command history.
+
+The encounter includes:
+- Multiple waves of Authority Constructs.
+- Heavy Protocol Guardians.
+- Signal interference that disables selected terminals.
+- Environmental hazards caused by unstable authorization conduits.
+
+The player must keep the central core active until reconstruction is complete.
+
+## Major encounter — The Unnamed Executor
+
+The Unnamed Executor emerges from the central chamber.
+
+It is an enormous ancient construct designed to protect the authorization record.
+
+### Phase 1 — Enforce the command
+- Uses heavy melee attacks.
+- Deploys ranged energy strikes.
+- Summons Seal Enforcers.
+- Creates defensive fields around the central authorization core.
+
+### Phase 2 — The missing authority
+The Executor activates the five original authorization pillars.
+
+- Each pillar creates a different arena hazard.
+- The player must disable them in sequence.
+- The Executor becomes vulnerable whenever a pillar is deactivated.
+
+### Phase 3 — The authority's command
+
+The Executor reveals a hidden command embedded within its core.
+
+**Executor:** "Permanent separation was authorized."
+
+**Operator:** "By whom?"
+
+**Executor:** "Authority designation unavailable."
+
+**Operator:** "Then you don't know who gave the order."
+
+**Executor:** "The command remains valid."
+
+**Operator:** "Not if nobody can prove it was authorized."
+
+The Executor's core becomes unstable.
+
+The Operator destroys the central protection system.
+
+The Executor collapses.
+
+## Major revelation — The order without a signature
+
+NOVA reconstructs the surviving command history.
+
+The chamber confirms that permanent separation was not authorized by the original assembly.
+
+Instead, the command was issued through an interim authority pathway after the assembly failed to reach a final decision.
+
+However, the original issuing identity is missing.
+
+The record reveals one additional detail:
+
+`AUTHORITY PATHWAY: INTERIM.`
+
+`COMMAND ORIGIN: EXTERNAL OVERRIDE.`
+
+`IDENTITY: REMOVED.`
+
+**Operator:** "An external override."
+
+**NOVA:** "Yes."
+
+**Operator:** "So the interim authority didn't make the decision."
+
+**NOVA:** "The record suggests that another source used its authorization pathway."
+
+**Operator:** "Who?"
+
+**NOVA:** "Unknown."
+
+The first voice speaks.
+
+**First Unknown Voice:** "The override prevented the boundary from collapsing."
+
+The second voice responds.
+
+**Second Unknown Voice:** "And removed the right to reconsider."
+
+The third voice speaks quietly.
+
+**Third Unknown Voice:** "The authority was never supposed to last."
+
+## Ending cinematic — The next question
+
+The chamber's central structure opens.
+
+A new map appears, showing the original six-channel system and several locations beyond the Farther Reach.
+
+One location remains hidden behind a sealed marker.
+
+NOVA identifies a surviving reference:
+
+`SOURCE RECORD: FIRST KEEPER.`
+
+**Operator:** "The First Keeper?"
+
+**NOVA:** "The reference appears in the original authorization history."
+
+**Operator:** "Do we know where it is?"
+
+**NOVA:** "No. The record identifies a destination, but the coordinates have been removed."
+
+The first unknown voice returns.
+
+**First Unknown Voice:** "You have reached the limit of what should be recovered."
+
+**Operator:** "You keep saying that."
+
+**Second Unknown Voice:** "Because the next record will change what you believe about the separation."
+
+**Third Unknown Voice:** "And because the one who kept it is still listening."
+
+The chamber goes dark.
+
+The camera pulls back through the Farther Reach. Far beyond the settlement, a distant structure begins to illuminate.
+
+A new chapter marker appears:
+
+**CHAPTER 9 — THE FIRST KEEPER**
+
+## Cinematic music direction
+
+| Scene | Music direction |
+|---|---|
+| Chamber entrance | Deep orchestral drones, solemn brass and a restrained ancient motif |
+| Authorization sequence | Layered strings with five distinct musical phrases |
+| Lower chamber traversal | Slow percussion and evolving electronic textures |
+| Defense encounter | Driving hybrid orchestral percussion and aggressive brass |
+| Unnamed Executor introduction | Full orchestral impact, heavy drums and distorted ancient motifs |
+| Five-pillar phase | Five musical phrases layered into a shifting rhythmic pattern |
+| Missing authority reveal | Music falls away into a sustained sixth-channel note |
+| External override revelation | Low strings, distant choir and a slow orchestral rise |
+| Chapter transition | First Keeper motif appears for the first time, unresolved and partially obscured |
+
+The Executor's phases must use continuous adaptive musical arrangements. The major revelation must have a deliberate silence before the external override is spoken.
+
+## Rewards
+
+- Chamber of the Unnamed access.
+- High-tier upgrade materials.
+- Chapter 8 completion rewards.
+- New codex entries:
+  - **The External Override**
+  - **The Authority Without a Signature**
+  - **The First Keeper Reference**
+- New exploration destination marker for Chapter 9.
+
+## Optional discoveries
+
+**The Removed Signature:** A concealed terminal confirms that the issuing identity was deliberately removed rather than lost through ordinary damage.
+
+**The Interim Authority's Last Message:** A damaged recording suggests that the interim authority objected to the permanent amendment.
+
+**The Sixth Terminal:** A hidden chamber reveals that the sixth authorization position was not destroyed. It was sealed before the external override.
+
+## Persistent world consequences
+
+- The Operator proves that permanent separation was not authorized by the original assembly.
+- The interim authority's pathway was used by an external override.
+- The issuing identity remains unknown.
+- The Farther Reach's inhabitants learn that the Operator has recovered the authorization record.
+- Chapter 9's First Keeper investigation becomes available.
+
+## Continuity tracker
+
+- The original assembly never authorized permanent separation.
+- The interim authority was meant to preserve the system until review.
+- An external override used the interim authority pathway.
+- The command's issuing identity was removed.
+- The First Keeper appears in the original authorization history.
+- The three unknown voices disagree about whether the override was necessary.
+- NOVA's origin, the First Keeper's identity and the full reason for the Fracture remain unresolved.
+
+**Chapter 8 status:** Missions 89–100 are now drafted.
+
+**Next chapter:** Chapter 9 — The First Keeper.
+
+## Production requirements
+
+- Build the Chamber of the Unnamed as a major story location.
+- Implement the five-terminal authorization reconstruction.
+- Create the Unnamed Executor's three-phase boss encounter.
+- Add the external override as a persistent campaign record.
+- Preserve the distinction between the interim authority and the unknown external source.
+- Do not reveal the First Keeper's complete identity or NOVA's origin.
+- Keep the main campaign finale and future out-of-space DLC story intact.</WritingBlock>
+
+**Chapter 8 now reaches Mission 100.** The Operator has uncovered evidence of an external override, but not the identity of the authority behind it. Chapter 9 begins the investigation into the First Keeper, which should deepen the mystery rather than immediately answer it.

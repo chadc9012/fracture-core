@@ -170,5 +170,5 @@ static func next_mission() -> String:
 	var d: Variant = JSON.parse_string(f.get_as_text())
 	if d is Dictionary:
 		var cur := String(d.get("current", ""))
-		return "" if cur == ACT_END else cur.substr(1, 2)
+		return "" if cur == ACT_END else cur.substr(1, cur.length() - 2)   # "A07J" -> "07", "A100A" -> "100"
 	return "02"

@@ -64,6 +64,9 @@ CAST = {
     "MEDICAL OFFICER": (LT, 366, "plain"),
     "TECHNICIAN": (LT, 374, "plain"),
     "EMERGENCY BROADCAST": (LT, 412, "radio"),
+    # Chapter 8, Missions 98–100 (Dec 6, conv-6)
+    "TRIBUNAL": ("en-gb-alan-low", None, "fracture"),
+    "WITNESS": (LT, 86, "tv"),
     # Chapter 8, Missions 92–97 (Dec 6, conv-6)
     "FIFTH VOICE": (LT, 81, "tv"),
     "SECOND UNKNOWN VOICE": (LT, 121, "tv"),

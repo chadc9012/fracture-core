@@ -416,6 +416,48 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 - **Direction (your script):** A grand cinematic mystery theme as distant structures answer.
 - **Prompt:** Grand cinematic mystery finale, distant ancient structures awakening, low brass, choir, rising unresolved ending, slow
 
+## Mission 100 — The Chamber of the Unnamed
+
+### a_name_removed — A Name Removed
+- **File:** `godot-world-fracture/audio/score/m100/a_name_removed.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Chamber entrance | Deep orchestral drones, solemn brass and a restrained ancient motif | | Authorization sequence | Layered strings with five distinct musical phrases | | Lower chamber traversal | Slow percussion and evolving electronic textures | | Defense encounter | Driving hybrid orchestral percussion and aggressive brass | | Unnamed Executor introduction | Fu
+- **Prompt:** Mysterious cinematic exploration music, a name removed in The Farther Reach — Chamber of the Unnamed, glassy synth textures, low strings, slow, curious, loopable
+
+### gameplay_sequence — Gameplay Sequence
+- **File:** `godot-world-fracture/audio/score/m100/gameplay_sequence.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Chamber entrance | Deep orchestral drones, solemn brass and a restrained ancient motif | | Authorization sequence | Layered strings with five distinct musical phrases | | Lower chamber traversal | Slow percussion and evolving electronic textures | | Defense encounter | Driving hybrid orchestral percussion and aggressive brass | | Unnamed Executor introduction | Fu
+- **Prompt:** Mysterious cinematic exploration music, gameplay sequence in The Farther Reach — Chamber of the Unnamed, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_authorization_se — Restore the Authorization Sequence
+- **File:** `godot-world-fracture/audio/score/m100/restore_the_authorization_se.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Chamber entrance | Deep orchestral drones, solemn brass and a restrained ancient motif | | Authorization sequence | Layered strings with five distinct musical phrases | | Lower chamber traversal | Slow percussion and evolving electronic textures | | Defense encounter | Driving hybrid orchestral percussion and aggressive brass | | Unnamed Executor introduction | Fu
+- **Prompt:** Mysterious cinematic exploration music, restore the authorization sequence in The Farther Reach — Chamber of the Unnamed, glassy synth textures, low strings, slow, curious, loopable
+
+### access_the_lower_chamber — Access the Lower Chamber
+- **File:** `godot-world-fracture/audio/score/m100/access_the_lower_chamber.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Chamber entrance | Deep orchestral drones, solemn brass and a restrained ancient motif | | Authorization sequence | Layered strings with five distinct musical phrases | | Lower chamber traversal | Slow percussion and evolving electronic textures | | Defense encounter | Driving hybrid orchestral percussion and aggressive brass | | Unnamed Executor introduction | Fu
+- **Prompt:** Mysterious cinematic exploration music, access the lower chamber in The Farther Reach — Chamber of the Unnamed, glassy synth textures, low strings, slow, curious, loopable
+
+### recover_the_issuing_record — Recover the Issuing Record
+- **File:** `godot-world-fracture/audio/score/m100/recover_the_issuing_record.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Chamber entrance | Deep orchestral drones, solemn brass and a restrained ancient motif | | Authorization sequence | Layered strings with five distinct musical phrases | | Lower chamber traversal | Slow percussion and evolving electronic textures | | Defense encounter | Driving hybrid orchestral percussion and aggressive brass | | Unnamed Executor introduction | Fu
+- **Prompt:** Mysterious cinematic exploration music, recover the issuing record in The Farther Reach — Chamber of the Unnamed, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_reconstruction — Defend the Reconstruction
+- **File:** `godot-world-fracture/audio/score/m100/defend_the_reconstruction.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Chamber entrance | Deep orchestral drones, solemn brass and a restrained ancient motif | | Authorization sequence | Layered strings with five distinct musical phrases | | Lower chamber traversal | Slow percussion and evolving electronic textures | | Defense encounter | Driving hybrid orchestral percussion and aggressive brass | | Unnamed Executor introduction | Fu
+- **Prompt:** Driving hybrid orchestral combat music, defend the reconstruction in The Farther Reach — Chamber of the Unnamed, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_unnamed_executor — The Unnamed Executor
+- **File:** `godot-world-fracture/audio/score/m100/the_unnamed_executor.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Chamber entrance | Deep orchestral drones, solemn brass and a restrained ancient motif | | Authorization sequence | Layered strings with five distinct musical phrases | | Lower chamber traversal | Slow percussion and evolving electronic textures | | Defense encounter | Driving hybrid orchestral percussion and aggressive brass | | Unnamed Executor introduction | Fu
+- **Prompt:** Epic cinematic boss battle music, the unnamed executor in The Farther Reach — Chamber of the Unnamed, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_order_without_a_signatur — The Order Without a Signature
+- **File:** `godot-world-fracture/audio/score/m100/the_order_without_a_signatur.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Chamber entrance | Deep orchestral drones, solemn brass and a restrained ancient motif | | Authorization sequence | Layered strings with five distinct musical phrases | | Lower chamber traversal | Slow percussion and evolving electronic textures | | Defense encounter | Driving hybrid orchestral percussion and aggressive brass | | Unnamed Executor introduction | Fu
+- **Prompt:** Mysterious cinematic exploration music, the order without a signature in The Farther Reach — Chamber of the Unnamed, glassy synth textures, low strings, slow, curious, loopable
+
 ## Mission 11 — After the First Seal
 
 ### hollow_victory — A Victory That Doesn't Feel Like One
@@ -3394,4 +3436,88 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 - **File:** `godot-world-fracture/audio/score/m97/the_transmission_that_was_re.ogg`
 - **Direction (your script):** | Scene | Music direction | ||| | Opening voyage | Broad orchestral strings, distant choir and a restrained sixthchannel pulse | | Landing and camp defense | Driving cinematic percussion, aggressive brass and rapid string ostinatos | | Transmission tower discovery | Sparse piano, low strings and the ancient fivenote motif | | Expedition log investigation | Suspenseful electronic textures beneath r
 - **Prompt:** Mysterious cinematic exploration music, the transmission that was rejected in The Farther Reach — The Unanswered Shore, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 98 — The Archive of First Contact
+
+### the_library_beyond_time — The Library Beyond Time
+- **File:** `godot-world-fracture/audio/score/m98/the_library_beyond_time.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Archive approach | Expansive strings, restrained brass and a slowly developing ancient motif | | Entering the archive | Ethereal choir, low orchestral drones and delicate electronic textures | | Firstcontact reconstruction | Piano and layered strings with subtle fivenote variations | | Archive purge | Urgent orchestral percussion and aggressive string ostinatos | 
+- **Prompt:** Grand cinematic orchestral finale, the library beyond time in The Farther Reach — Archive of First Contact, swelling brass and choir, wide and vast, 70 bpm, loopable
+
+### gameplay_sequence — Gameplay Sequence
+- **File:** `godot-world-fracture/audio/score/m98/gameplay_sequence.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Archive approach | Expansive strings, restrained brass and a slowly developing ancient motif | | Entering the archive | Ethereal choir, low orchestral drones and delicate electronic textures | | Firstcontact reconstruction | Piano and layered strings with subtle fivenote variations | | Archive purge | Urgent orchestral percussion and aggressive string ostinatos | 
+- **Prompt:** Mysterious cinematic exploration music, gameplay sequence in The Farther Reach — Archive of First Contact, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_central_archive — Enter the Central Archive
+- **File:** `godot-world-fracture/audio/score/m98/enter_the_central_archive.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Archive approach | Expansive strings, restrained brass and a slowly developing ancient motif | | Entering the archive | Ethereal choir, low orchestral drones and delicate electronic textures | | Firstcontact reconstruction | Piano and layered strings with subtle fivenote variations | | Archive purge | Urgent orchestral percussion and aggressive string ostinatos | 
+- **Prompt:** Cinematic tension, enter the central archive in The Farther Reach — Archive of First Contact, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### reconstruct_the_first_contac — Reconstruct the First-contact Sequence
+- **File:** `godot-world-fracture/audio/score/m98/reconstruct_the_first_contac.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Archive approach | Expansive strings, restrained brass and a slowly developing ancient motif | | Entering the archive | Ethereal choir, low orchestral drones and delicate electronic textures | | Firstcontact reconstruction | Piano and layered strings with subtle fivenote variations | | Archive purge | Urgent orchestral percussion and aggressive string ostinatos | 
+- **Prompt:** Mysterious cinematic exploration music, reconstruct the first-contact sequence in The Farther Reach — Archive of First Contact, glassy synth textures, low strings, slow, curious, loopable
+
+### open_the_restricted_record_c — Open the Restricted Record Chamber
+- **File:** `godot-world-fracture/audio/score/m98/open_the_restricted_record_c.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Archive approach | Expansive strings, restrained brass and a slowly developing ancient motif | | Entering the archive | Ethereal choir, low orchestral drones and delicate electronic textures | | Firstcontact reconstruction | Piano and layered strings with subtle fivenote variations | | Archive purge | Urgent orchestral percussion and aggressive string ostinatos | 
+- **Prompt:** Mysterious cinematic exploration music, open the restricted record chamber in The Farther Reach — Archive of First Contact, glassy synth textures, low strings, slow, curious, loopable
+
+### protect_the_original_record — Protect the Original Record
+- **File:** `godot-world-fracture/audio/score/m98/protect_the_original_record.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Archive approach | Expansive strings, restrained brass and a slowly developing ancient motif | | Entering the archive | Ethereal choir, low orchestral drones and delicate electronic textures | | Firstcontact reconstruction | Piano and layered strings with subtle fivenote variations | | Archive purge | Urgent orchestral percussion and aggressive string ostinatos | 
+- **Prompt:** Driving hybrid orchestral combat music, protect the original record in The Farther Reach — Archive of First Contact, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_first_contact_warden — The First Contact Warden
+- **File:** `godot-world-fracture/audio/score/m98/the_first_contact_warden.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Archive approach | Expansive strings, restrained brass and a slowly developing ancient motif | | Entering the archive | Ethereal choir, low orchestral drones and delicate electronic textures | | Firstcontact reconstruction | Piano and layered strings with subtle fivenote variations | | Archive purge | Urgent orchestral percussion and aggressive string ostinatos | 
+- **Prompt:** Epic cinematic boss battle music, the first contact warden in The Farther Reach — Archive of First Contact, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_first_response — The First Response
+- **File:** `godot-world-fracture/audio/score/m98/the_first_response.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Archive approach | Expansive strings, restrained brass and a slowly developing ancient motif | | Entering the archive | Ethereal choir, low orchestral drones and delicate electronic textures | | Firstcontact reconstruction | Piano and layered strings with subtle fivenote variations | | Archive purge | Urgent orchestral percussion and aggressive string ostinatos | 
+- **Prompt:** Mysterious cinematic exploration music, the first response in The Farther Reach — Archive of First Contact, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 99 — The Witness Gallery
+
+### the_people_who_saw_it — The People Who Saw It
+- **File:** `godot-world-fracture/audio/score/m99/the_people_who_saw_it.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Gallery entrance | Delicate strings, atmospheric piano and distant choir | | Witness chamber activation | Fivenote ancient motif, subtly altered for each witness | | Altered memory discovery | Suspenseful low strings and restrained electronic pulses | | Gallery combat | Fast orchestral percussion and sharp string accents | | Memory Tribunal introduction | Layered 
+- **Prompt:** Mysterious cinematic exploration music, the people who saw it in The Farther Reach — Witness Gallery, glassy synth textures, low strings, slow, curious, loopable
+
+### gameplay_sequence — Gameplay Sequence
+- **File:** `godot-world-fracture/audio/score/m99/gameplay_sequence.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Gallery entrance | Delicate strings, atmospheric piano and distant choir | | Witness chamber activation | Fivenote ancient motif, subtly altered for each witness | | Altered memory discovery | Suspenseful low strings and restrained electronic pulses | | Gallery combat | Fast orchestral percussion and sharp string accents | | Memory Tribunal introduction | Layered 
+- **Prompt:** Mysterious cinematic exploration music, gameplay sequence in The Farther Reach — Witness Gallery, glassy synth textures, low strings, slow, curious, loopable
+
+### activate_the_witness_chamber — Activate the Witness Chambers
+- **File:** `godot-world-fracture/audio/score/m99/activate_the_witness_chamber.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Gallery entrance | Delicate strings, atmospheric piano and distant choir | | Witness chamber activation | Fivenote ancient motif, subtly altered for each witness | | Altered memory discovery | Suspenseful low strings and restrained electronic pulses | | Gallery combat | Fast orchestral percussion and sharp string accents | | Memory Tribunal introduction | Layered 
+- **Prompt:** Mysterious cinematic exploration music, activate the witness chambers in The Farther Reach — Witness Gallery, glassy synth textures, low strings, slow, curious, loopable
+
+### follow_the_altered_records — Follow the Altered Records
+- **File:** `godot-world-fracture/audio/score/m99/follow_the_altered_records.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Gallery entrance | Delicate strings, atmospheric piano and distant choir | | Witness chamber activation | Fivenote ancient motif, subtly altered for each witness | | Altered memory discovery | Suspenseful low strings and restrained electronic pulses | | Gallery combat | Fast orchestral percussion and sharp string accents | | Memory Tribunal introduction | Layered 
+- **Prompt:** Cinematic tension, follow the altered records in The Farther Reach — Witness Gallery, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### reach_the_central_gallery — Reach the Central Gallery
+- **File:** `godot-world-fracture/audio/score/m99/reach_the_central_gallery.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Gallery entrance | Delicate strings, atmospheric piano and distant choir | | Witness chamber activation | Fivenote ancient motif, subtly altered for each witness | | Altered memory discovery | Suspenseful low strings and restrained electronic pulses | | Gallery combat | Fast orchestral percussion and sharp string accents | | Memory Tribunal introduction | Layered 
+- **Prompt:** Cinematic tension, reach the central gallery in The Farther Reach — Witness Gallery, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### reconstruct_the_disagreement — Reconstruct the Disagreement
+- **File:** `godot-world-fracture/audio/score/m99/reconstruct_the_disagreement.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Gallery entrance | Delicate strings, atmospheric piano and distant choir | | Witness chamber activation | Fivenote ancient motif, subtly altered for each witness | | Altered memory discovery | Suspenseful low strings and restrained electronic pulses | | Gallery combat | Fast orchestral percussion and sharp string accents | | Memory Tribunal introduction | Layered 
+- **Prompt:** Mysterious cinematic exploration music, reconstruct the disagreement in The Farther Reach — Witness Gallery, glassy synth textures, low strings, slow, curious, loopable
+
+### the_memory_tribunal — The Memory Tribunal
+- **File:** `godot-world-fracture/audio/score/m99/the_memory_tribunal.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Gallery entrance | Delicate strings, atmospheric piano and distant choir | | Witness chamber activation | Fivenote ancient motif, subtly altered for each witness | | Altered memory discovery | Suspenseful low strings and restrained electronic pulses | | Gallery combat | Fast orchestral percussion and sharp string accents | | Memory Tribunal introduction | Layered 
+- **Prompt:** Epic cinematic boss battle music, the memory tribunal in The Farther Reach — Witness Gallery, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_disagreement_was_never_r — The Disagreement Was Never Resolved
+- **File:** `godot-world-fracture/audio/score/m99/the_disagreement_was_never_r.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Gallery entrance | Delicate strings, atmospheric piano and distant choir | | Witness chamber activation | Fivenote ancient motif, subtly altered for each witness | | Altered memory discovery | Suspenseful low strings and restrained electronic pulses | | Gallery combat | Fast orchestral percussion and sharp string accents | | Memory Tribunal introduction | Layered 
+- **Prompt:** Mysterious cinematic exploration music, the disagreement was never resolved in The Farther Reach — Witness Gallery, glassy synth textures, low strings, slow, curious, loopable
 

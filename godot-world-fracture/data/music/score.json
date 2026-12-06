@@ -534,6 +534,59 @@
     }
    }
   },
+  "100": {
+   "title": "The Chamber of the Unnamed",
+   "cues": {
+    "a_name_removed": {
+     "scene": "A Name Removed",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Chamber entrance | Deep orchestral drones, solemn brass and a restrained ancient motif | | Authorization sequence | Layered strings with five distinct musical phrases | | Lower chamber traversal | Slow percussion and evolving electronic textures | | Defense encounter | Driving hybrid orchestral percussion and aggressive brass | | Unnamed Executor introduction | Fu",
+     "prompt": "Mysterious cinematic exploration music, a name removed in The Farther Reach — Chamber of the Unnamed, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "gameplay_sequence": {
+     "scene": "Gameplay Sequence",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Chamber entrance | Deep orchestral drones, solemn brass and a restrained ancient motif | | Authorization sequence | Layered strings with five distinct musical phrases | | Lower chamber traversal | Slow percussion and evolving electronic textures | | Defense encounter | Driving hybrid orchestral percussion and aggressive brass | | Unnamed Executor introduction | Fu",
+     "prompt": "Mysterious cinematic exploration music, gameplay sequence in The Farther Reach — Chamber of the Unnamed, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restore_the_authorization_se": {
+     "scene": "Restore the Authorization Sequence",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Chamber entrance | Deep orchestral drones, solemn brass and a restrained ancient motif | | Authorization sequence | Layered strings with five distinct musical phrases | | Lower chamber traversal | Slow percussion and evolving electronic textures | | Defense encounter | Driving hybrid orchestral percussion and aggressive brass | | Unnamed Executor introduction | Fu",
+     "prompt": "Mysterious cinematic exploration music, restore the authorization sequence in The Farther Reach — Chamber of the Unnamed, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "access_the_lower_chamber": {
+     "scene": "Access the Lower Chamber",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Chamber entrance | Deep orchestral drones, solemn brass and a restrained ancient motif | | Authorization sequence | Layered strings with five distinct musical phrases | | Lower chamber traversal | Slow percussion and evolving electronic textures | | Defense encounter | Driving hybrid orchestral percussion and aggressive brass | | Unnamed Executor introduction | Fu",
+     "prompt": "Mysterious cinematic exploration music, access the lower chamber in The Farther Reach — Chamber of the Unnamed, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_issuing_record": {
+     "scene": "Recover the Issuing Record",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Chamber entrance | Deep orchestral drones, solemn brass and a restrained ancient motif | | Authorization sequence | Layered strings with five distinct musical phrases | | Lower chamber traversal | Slow percussion and evolving electronic textures | | Defense encounter | Driving hybrid orchestral percussion and aggressive brass | | Unnamed Executor introduction | Fu",
+     "prompt": "Mysterious cinematic exploration music, recover the issuing record in The Farther Reach — Chamber of the Unnamed, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_reconstruction": {
+     "scene": "Defend the Reconstruction",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Chamber entrance | Deep orchestral drones, solemn brass and a restrained ancient motif | | Authorization sequence | Layered strings with five distinct musical phrases | | Lower chamber traversal | Slow percussion and evolving electronic textures | | Defense encounter | Driving hybrid orchestral percussion and aggressive brass | | Unnamed Executor introduction | Fu",
+     "prompt": "Driving hybrid orchestral combat music, defend the reconstruction in The Farther Reach — Chamber of the Unnamed, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_unnamed_executor": {
+     "scene": "The Unnamed Executor",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Chamber entrance | Deep orchestral drones, solemn brass and a restrained ancient motif | | Authorization sequence | Layered strings with five distinct musical phrases | | Lower chamber traversal | Slow percussion and evolving electronic textures | | Defense encounter | Driving hybrid orchestral percussion and aggressive brass | | Unnamed Executor introduction | Fu",
+     "prompt": "Epic cinematic boss battle music, the unnamed executor in The Farther Reach — Chamber of the Unnamed, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_order_without_a_signatur": {
+     "scene": "The Order Without a Signature",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Chamber entrance | Deep orchestral drones, solemn brass and a restrained ancient motif | | Authorization sequence | Layered strings with five distinct musical phrases | | Lower chamber traversal | Slow percussion and evolving electronic textures | | Defense encounter | Driving hybrid orchestral percussion and aggressive brass | | Unnamed Executor introduction | Fu",
+     "prompt": "Mysterious cinematic exploration music, the order without a signature in The Farther Reach — Chamber of the Unnamed, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
   "11": {
    "title": "After the First Seal",
    "cues": {
@@ -4332,6 +4385,112 @@
      "type": "mystery",
      "direction": "| Scene | Music direction | ||| | Opening voyage | Broad orchestral strings, distant choir and a restrained sixthchannel pulse | | Landing and camp defense | Driving cinematic percussion, aggressive brass and rapid string ostinatos | | Transmission tower discovery | Sparse piano, low strings and the ancient fivenote motif | | Expedition log investigation | Suspenseful electronic textures beneath r",
      "prompt": "Mysterious cinematic exploration music, the transmission that was rejected in The Farther Reach — The Unanswered Shore, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "98": {
+   "title": "The Archive of First Contact",
+   "cues": {
+    "the_library_beyond_time": {
+     "scene": "The Library Beyond Time",
+     "type": "grand",
+     "direction": "| Scene | Music direction | ||| | Archive approach | Expansive strings, restrained brass and a slowly developing ancient motif | | Entering the archive | Ethereal choir, low orchestral drones and delicate electronic textures | | Firstcontact reconstruction | Piano and layered strings with subtle fivenote variations | | Archive purge | Urgent orchestral percussion and aggressive string ostinatos | ",
+     "prompt": "Grand cinematic orchestral finale, the library beyond time in The Farther Reach — Archive of First Contact, swelling brass and choir, wide and vast, 70 bpm, loopable"
+    },
+    "gameplay_sequence": {
+     "scene": "Gameplay Sequence",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Archive approach | Expansive strings, restrained brass and a slowly developing ancient motif | | Entering the archive | Ethereal choir, low orchestral drones and delicate electronic textures | | Firstcontact reconstruction | Piano and layered strings with subtle fivenote variations | | Archive purge | Urgent orchestral percussion and aggressive string ostinatos | ",
+     "prompt": "Mysterious cinematic exploration music, gameplay sequence in The Farther Reach — Archive of First Contact, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_central_archive": {
+     "scene": "Enter the Central Archive",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Archive approach | Expansive strings, restrained brass and a slowly developing ancient motif | | Entering the archive | Ethereal choir, low orchestral drones and delicate electronic textures | | Firstcontact reconstruction | Piano and layered strings with subtle fivenote variations | | Archive purge | Urgent orchestral percussion and aggressive string ostinatos | ",
+     "prompt": "Cinematic tension, enter the central archive in The Farther Reach — Archive of First Contact, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "reconstruct_the_first_contac": {
+     "scene": "Reconstruct the First-contact Sequence",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Archive approach | Expansive strings, restrained brass and a slowly developing ancient motif | | Entering the archive | Ethereal choir, low orchestral drones and delicate electronic textures | | Firstcontact reconstruction | Piano and layered strings with subtle fivenote variations | | Archive purge | Urgent orchestral percussion and aggressive string ostinatos | ",
+     "prompt": "Mysterious cinematic exploration music, reconstruct the first-contact sequence in The Farther Reach — Archive of First Contact, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "open_the_restricted_record_c": {
+     "scene": "Open the Restricted Record Chamber",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Archive approach | Expansive strings, restrained brass and a slowly developing ancient motif | | Entering the archive | Ethereal choir, low orchestral drones and delicate electronic textures | | Firstcontact reconstruction | Piano and layered strings with subtle fivenote variations | | Archive purge | Urgent orchestral percussion and aggressive string ostinatos | ",
+     "prompt": "Mysterious cinematic exploration music, open the restricted record chamber in The Farther Reach — Archive of First Contact, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "protect_the_original_record": {
+     "scene": "Protect the Original Record",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Archive approach | Expansive strings, restrained brass and a slowly developing ancient motif | | Entering the archive | Ethereal choir, low orchestral drones and delicate electronic textures | | Firstcontact reconstruction | Piano and layered strings with subtle fivenote variations | | Archive purge | Urgent orchestral percussion and aggressive string ostinatos | ",
+     "prompt": "Driving hybrid orchestral combat music, protect the original record in The Farther Reach — Archive of First Contact, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_first_contact_warden": {
+     "scene": "The First Contact Warden",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Archive approach | Expansive strings, restrained brass and a slowly developing ancient motif | | Entering the archive | Ethereal choir, low orchestral drones and delicate electronic textures | | Firstcontact reconstruction | Piano and layered strings with subtle fivenote variations | | Archive purge | Urgent orchestral percussion and aggressive string ostinatos | ",
+     "prompt": "Epic cinematic boss battle music, the first contact warden in The Farther Reach — Archive of First Contact, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_first_response": {
+     "scene": "The First Response",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Archive approach | Expansive strings, restrained brass and a slowly developing ancient motif | | Entering the archive | Ethereal choir, low orchestral drones and delicate electronic textures | | Firstcontact reconstruction | Piano and layered strings with subtle fivenote variations | | Archive purge | Urgent orchestral percussion and aggressive string ostinatos | ",
+     "prompt": "Mysterious cinematic exploration music, the first response in The Farther Reach — Archive of First Contact, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "99": {
+   "title": "The Witness Gallery",
+   "cues": {
+    "the_people_who_saw_it": {
+     "scene": "The People Who Saw It",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Gallery entrance | Delicate strings, atmospheric piano and distant choir | | Witness chamber activation | Fivenote ancient motif, subtly altered for each witness | | Altered memory discovery | Suspenseful low strings and restrained electronic pulses | | Gallery combat | Fast orchestral percussion and sharp string accents | | Memory Tribunal introduction | Layered ",
+     "prompt": "Mysterious cinematic exploration music, the people who saw it in The Farther Reach — Witness Gallery, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "gameplay_sequence": {
+     "scene": "Gameplay Sequence",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Gallery entrance | Delicate strings, atmospheric piano and distant choir | | Witness chamber activation | Fivenote ancient motif, subtly altered for each witness | | Altered memory discovery | Suspenseful low strings and restrained electronic pulses | | Gallery combat | Fast orchestral percussion and sharp string accents | | Memory Tribunal introduction | Layered ",
+     "prompt": "Mysterious cinematic exploration music, gameplay sequence in The Farther Reach — Witness Gallery, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "activate_the_witness_chamber": {
+     "scene": "Activate the Witness Chambers",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Gallery entrance | Delicate strings, atmospheric piano and distant choir | | Witness chamber activation | Fivenote ancient motif, subtly altered for each witness | | Altered memory discovery | Suspenseful low strings and restrained electronic pulses | | Gallery combat | Fast orchestral percussion and sharp string accents | | Memory Tribunal introduction | Layered ",
+     "prompt": "Mysterious cinematic exploration music, activate the witness chambers in The Farther Reach — Witness Gallery, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "follow_the_altered_records": {
+     "scene": "Follow the Altered Records",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Gallery entrance | Delicate strings, atmospheric piano and distant choir | | Witness chamber activation | Fivenote ancient motif, subtly altered for each witness | | Altered memory discovery | Suspenseful low strings and restrained electronic pulses | | Gallery combat | Fast orchestral percussion and sharp string accents | | Memory Tribunal introduction | Layered ",
+     "prompt": "Cinematic tension, follow the altered records in The Farther Reach — Witness Gallery, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "reach_the_central_gallery": {
+     "scene": "Reach the Central Gallery",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Gallery entrance | Delicate strings, atmospheric piano and distant choir | | Witness chamber activation | Fivenote ancient motif, subtly altered for each witness | | Altered memory discovery | Suspenseful low strings and restrained electronic pulses | | Gallery combat | Fast orchestral percussion and sharp string accents | | Memory Tribunal introduction | Layered ",
+     "prompt": "Cinematic tension, reach the central gallery in The Farther Reach — Witness Gallery, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "reconstruct_the_disagreement": {
+     "scene": "Reconstruct the Disagreement",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Gallery entrance | Delicate strings, atmospheric piano and distant choir | | Witness chamber activation | Fivenote ancient motif, subtly altered for each witness | | Altered memory discovery | Suspenseful low strings and restrained electronic pulses | | Gallery combat | Fast orchestral percussion and sharp string accents | | Memory Tribunal introduction | Layered ",
+     "prompt": "Mysterious cinematic exploration music, reconstruct the disagreement in The Farther Reach — Witness Gallery, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_memory_tribunal": {
+     "scene": "The Memory Tribunal",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Gallery entrance | Delicate strings, atmospheric piano and distant choir | | Witness chamber activation | Fivenote ancient motif, subtly altered for each witness | | Altered memory discovery | Suspenseful low strings and restrained electronic pulses | | Gallery combat | Fast orchestral percussion and sharp string accents | | Memory Tribunal introduction | Layered ",
+     "prompt": "Epic cinematic boss battle music, the memory tribunal in The Farther Reach — Witness Gallery, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_disagreement_was_never_r": {
+     "scene": "The Disagreement Was Never Resolved",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Gallery entrance | Delicate strings, atmospheric piano and distant choir | | Witness chamber activation | Fivenote ancient motif, subtly altered for each witness | | Altered memory discovery | Suspenseful low strings and restrained electronic pulses | | Gallery combat | Fast orchestral percussion and sharp string accents | | Memory Tribunal introduction | Layered ",
+     "prompt": "Mysterious cinematic exploration music, the disagreement was never resolved in The Farther Reach — Witness Gallery, glassy synth textures, low strings, slow, curious, loopable"
     }
    }
   }
