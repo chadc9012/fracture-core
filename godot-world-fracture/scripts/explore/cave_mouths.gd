@@ -167,7 +167,8 @@ static func _dress(root: Node3D, stone: Material, land: String, rng: RandomNumbe
 			Dress.vines(root, Vector3(b.position.x + 0.3, y, z), Vector3(b.end.x - 0.3, y, z), 4, minf(3.5, y * 0.6), land, rng)
 	Dress.glow_plants(root, Vector3(-4.6, 0, 1.8), 1.0, 3, land, rng)
 	Dress.glow_plants(root, Vector3(4.4, 0, 1.4), 1.0, 3, land, rng)
-	if land != "thalassia":
+	# (only where the sun is up: Ember's dusk and the night lands showed it as a lit white cone)
+	if land in ["veridan", "solara"]:
 		Kit.light_shaft(root, Vector3(-6.0, 9.5, -2.0), Vector3(0.0, 0.0, 1.5), 1.2, 2.4, Color(1.0, 0.9, 0.7), 0.18)
 
 static func show_marker(m: Dictionary) -> void:

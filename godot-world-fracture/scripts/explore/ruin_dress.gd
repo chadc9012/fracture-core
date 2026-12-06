@@ -98,7 +98,8 @@ static func monolith(p: Node3D, at: Vector3, h: float, yaw: float, mat: Material
 	var cap := Kit.slab(n, Vector3(w * 0.72, w * 0.72, d * 0.96), Vector3(0, h, 0), mat, 0.06)
 	cap.rotation.z = PI * 0.25
 	# the glyphs: a carved column of marks, each a few strokes of light
-	var g := Kit.glyph(GLYPH, 2.6)
+	# (1.3: at 2.6 the strokes burned out to white under the tonemap; the picture's are cyan)
+	var g := Kit.glyph(GLYPH, 1.3)
 	var marks := int(clampf(h / 1.3, 3, 7))
 	for m in marks:
 		var cy := h * 0.88 - (m + 0.5) * (h * 0.72 / marks)

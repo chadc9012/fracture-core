@@ -207,6 +207,11 @@ static func _good(region: Node, c: Vector2, boxes: Array, water: float) -> bool:
 	for b: AABB in boxes:
 		if b.intersects(foot):
 			return false
+	# off the roads too (an Ember cave mouth stood across the highway, Dec 6)
+	if region.has_method("_on_other_road"):
+		region._road_kinds_now()
+		if region._on_other_road(c, -1, 9.0):
+			return false
 	return true
 
 ## the gateway in its own frame: +z is out of the doorway toward you, y = 0 the lowest ground under it
