@@ -247,8 +247,13 @@ func set_night(on: bool) -> void:
 		_env.sky.sky_material = load("res://scripts/region_sky.gd").make("sunset", { "top": "#140f2e", "hor": "#c4603c", "fog": "#3a2a3a", "sun_col": "#ff8a50",
 			"sky_set": { "cover": 0.3, "cloud_dark": Color("#24182e"), "cloud_lit": Color("#e07a4a"), "streak": 0.5 } },
 			Basis.from_euler(dusk_rot * PI / 180.0).z)
-		_env.ambient_light_energy = 0.22
-		_env.fog_light_color = Color(0.2, 0.14, 0.2)
+		# (the sky's orange horizon lit the ranges from all round: a fixed violet ambient and a thicker haze instead, so
+		# the ridges go to dark shapes against the glow)
+		_env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		_env.ambient_light_color = Color(0.2, 0.18, 0.3)
+		_env.ambient_light_energy = 0.5
+		_env.fog_light_color = Color(0.16, 0.12, 0.2)
+		_env.fog_density = 0.0006
 		_env.tonemap_exposure = 1.0
 		_sun.rotation_degrees = dusk_rot
 		# (the ridges stand dark against the sky in the picture: only a rim of the last light on them)
@@ -306,6 +311,8 @@ func set_night(on: bool) -> void:
 			d.visible = true
 	else:
 		_env.sky.sky_material = _day_sky
+		_env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+		_env.fog_density = 0.00016
 		_env.ambient_light_energy = 0.6
 		_env.fog_light_color = Color(0.66, 0.76, 0.88)
 		_env.tonemap_exposure = 0.85
