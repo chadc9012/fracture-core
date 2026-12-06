@@ -1050,7 +1050,11 @@ func _apron_kit() -> void:
 			v._cyl(0.22, 0.75, at + Vector3(0, 0.375, 0), cone, null, 0.03, 8)
 			v._cyl(0.2, 0.12, at + Vector3(0, 0.5, 0), white, null, 0.12, 8)
 			v._box(Vector3(0.45, 0.04, 0.45), at + Vector3(0, 0.02, 0), cone)
-		# a bag trolley by the hold, its bags in a heap
+		# the turnaround's Meshy ground equipment (airport_props.gd), or the old bag trolley without it
+		if Props.has_model("baggage-cart"):
+			for b in Props.turnaround(v, p):
+				v.obstacles.append(b)
+			continue
 		var tr: Vector3 = p + Vector3(-5.0, 0, 4.0)
 		v._box(Vector3(2.4, 0.15, 1.5), tr + Vector3(0, 0.55, 0), dark)
 		for w in [-1.0, 1.0]:

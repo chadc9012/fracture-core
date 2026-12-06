@@ -155,6 +155,9 @@ uniform sampler2D marble_n : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D weave_n : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform vec2 rot_c = vec2(0.0, -2.0);
 uniform float rot_r = 12.6;
+const vec3 lamp[8] = vec3[](vec3(0.0, 6.2, 33.0), vec3(0.0, 6.2, 25.0), vec3(0.0, 6.2, 17.0), vec3(-16.5, 6.2, 0.0),
+	vec3(-16.5, 6.2, -12.0), vec3(-16.5, 6.2, 12.0), vec3(0.0, 13.0, -2.0), vec3(31.0, 6.2, 22.0));
+const float lamp_r[8] = float[](1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 2.5, 1.0);
 float sd_rr(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
 float path_d(vec2 p) {
 	float loop = abs(sd_rr(p, vec2(24.0, 27.0), 6.0)) - 2.0;
@@ -178,19 +181,21 @@ vec3 carpet(vec2 p) {
 	col = mix(col, vec3(0.02, 0.2, 0.22), fan);
 	col = mix(col, vec3(0.62, 0.45, 0.2), max(rings, ray) * 0.55);
 	col = mix(col, vec3(0.7, 0.62, 0.5), edge * 0.6);
-	return col * (0.88 + 0.2 * vn(p * 70.0));
+	col *= 0.88 + 0.2 * vn(p * 70.0);
+	float fw = length(fwidth(p)) / 0.5;
+	return mix(col, vec3(0.09, 0.13, 0.12), smoothstep(0.12, 0.45, fw));
 }
 void fragment() {
 	vec2 p = wp.xz;
 	float d = path_d(p);
 	float m = step(d, 0.0);
 	// marble in 1.2 m slabs, each slab its own patch of the stone so the veins don't repeat
-	vec2 slab = floor(p / 1.2);
+	vec2 slab = floor(p / 2.4);
 	vec2 off = vec2(h2(slab), h2(slab + 7.0));
-	vec2 muv = fract(p / 1.2) * 0.5 + off * 0.5;
-	vec3 mb = texture(marble, muv).rgb * vec3(1.02, 0.98, 0.92);
-	vec2 jf = fract(p / 1.2);
-	float joint = smoothstep(0.004, 0.0, min(min(jf.x, 1.0 - jf.x), min(jf.y, 1.0 - jf.y)));
+	vec2 muv = fract(p / 2.4) * 0.6 + off * 0.4;
+	vec3 mb = mix(texture(marble, muv).rgb, vec3(0.93, 0.9, 0.85), 0.35) * vec3(1.03, 1.0, 0.95);
+	vec2 jf = fract(p / 2.4);
+	float joint = smoothstep(0.002, 0.0, min(min(jf.x, 1.0 - jf.x), min(jf.y, 1.0 - jf.y))) * (1.0 - smoothstep(0.003, 0.01, length(fwidth(p)) / 2.4));
 	mb = mix(mb, vec3(0.55, 0.5, 0.45), joint * 0.5);
 	float b1 = smoothstep(0.015, 0.0, abs(d + 0.16) - 0.035);
 	float b2 = smoothstep(0.015, 0.0, abs(d + 0.4) - 0.14);
@@ -214,6 +219,23 @@ void fragment() {
 	vec3 nm = texture(marble_n, muv).rgb;
 	vec3 nc = texture(weave_n, p / 0.45).rgb;
 	NORMAL_MAP = mix(nc, mix(nm, vec3(0.5, 0.5, 1.0), 0.6), m);
+	vec3 V = normalize(wp - CAMERA_POSITION_WORLD);
+	vec3 R = vec3(V.x, -V.y, V.z);
+	float tc = (6.95 - wp.y) / max(R.y, 0.03);
+	vec3 hit = wp + R * tc;
+	float blur = 0.06 + tc * 0.006;
+	vec2 dq = (fract(hit.xz / 4.0 + 0.5) - 0.5) * 4.0;
+	float spots = exp(-dot(dq, dq) / (blur * blur)) * step(12.4, length(hit.xz - rot_c));
+	float lamps = 0.0;
+	for (int i = 0; i < 8; i++) {
+		vec3 L = lamp[i];
+		vec3 to = L - wp;
+		float a = dot(R, normalize(to));
+		lamps += smoothstep(0.9975 - 0.002 * lamp_r[i], 0.99995, a) * 0.6;
+	}
+	float dome = smoothstep(0.0, 4.0, 12.4 - length(hit.xz - rot_c)) * 0.25;
+	float fres = 0.08 + 0.92 * pow(1.0 - clamp(-V.y, 0.0, 1.0), 4.0);
+	EMISSION = m * (1.0 - b2) * fres * (vec3(1.0, 0.9, 0.75) * spots * 1.2 + vec3(1.0, 0.85, 0.62) * lamps * 2.2 + vec3(0.9, 0.7, 0.5) * dome);
 }
 """, { "marble": _tex("marble_01_diff"), "marble_n": _tex("marble_01_nor"), "weave_n": _tex("quatrefoil_jacquard_fabric_nor") })
 	var fl := MeshInstance3D.new()
@@ -236,7 +258,8 @@ void fragment() {
 	vec2 f = fract(g) - 0.5;
 	float e = max(abs(f.x), abs(f.y));
 	float beam = smoothstep(0.43, 0.45, e);
-	float trim = smoothstep(0.005, 0.0, abs(e - 0.4));
+	float far = smoothstep(0.02, 0.08, length(fwidth(g)));
+	float trim = smoothstep(0.005, 0.0, abs(e - 0.4)) * (1.0 - far * 0.8);
 	float cove = smoothstep(0.04, 0.0, abs(e - 0.36)) * (1.0 - trim);
 	vec3 col = vec3(0.07, 0.045, 0.03);
 	col = mix(col, vec3(0.13, 0.085, 0.055), beam);
@@ -244,7 +267,7 @@ void fragment() {
 	vec2 q = (fract(g + 0.5) - 0.5) * 4.0;
 	float dl = smoothstep(0.08, 0.05, length(q));
 	ALBEDO = col;
-	ROUGHNESS = mix(0.18, 0.25, trim);
+	ROUGHNESS = mix(0.5, 0.3, trim);
 	METALLIC = trim * 0.9;
 	EMISSION = vec3(1.0, 0.7, 0.4) * cove * 0.3 + vec3(1.0, 0.9, 0.75) * dl * 9.0;
 }
@@ -525,6 +548,22 @@ static func _mm(c: Control, mesh: Mesh, rows: Array, mat: Material, colors := fa
 	c.world.add_child(mi)
 	return mi
 
+## contact shadows: soft dark footprints on the floor under things (what grounds them in photos and AAA games); one
+## MultiMesh per call. xfs: the things' transforms (feet at the floor); size: the footprint; a: how dark
+static func _blobs(c: Control, xfs: Array, size: Vector2, a: float, lift := Vector3.ZERO) -> void:
+	if xfs.is_empty():
+		return
+	if not _mats.has("blob"):
+		_mats["blob"] = _sh(c, "shader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled;\nvoid fragment() { vec2 u = abs(UV * 2.0 - 1.0); float d = length(max(u - 0.4, 0.0)) / 0.6; ALBEDO = vec3(0.0); ALPHA = COLOR.a * (1.0 - smoothstep(0.0, 1.0, d)); }")
+	var rows: Array = []
+	for xf: Transform3D in xfs:
+		var b := Basis(Vector3.UP, xf.basis.get_euler().y).scaled(Vector3(size.x, 1.0, size.y))
+		rows.append([Transform3D(b, Vector3(xf.origin.x, 0.012, xf.origin.z) + lift), Color(0, 0, 0, a), Color()])
+	var pm := PlaneMesh.new()
+	pm.size = Vector2.ONE
+	var mi := _mm(c, pm, rows, _mats["blob"], true)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
 ## a model from models/ph, many times: every mesh in it becomes one MultiMesh; `fit` is the height it's scaled to
 static var _model_cache := {}
 static func _model_parts(path: String) -> Array:
@@ -550,7 +589,7 @@ static func _model_parts(path: String) -> Array:
 	_model_cache[path] = parts
 	return parts
 
-static func _models(c: Control, path: String, xfs: Array, fit: float) -> void:
+static func _models(c: Control, path: String, xfs: Array, fit: float, shade := 0.45) -> void:
 	var parts := _model_parts(path)
 	if parts.is_empty() or xfs.is_empty():
 		return
@@ -562,6 +601,8 @@ static func _models(c: Control, path: String, xfs: Array, fit: float) -> void:
 		for xf: Transform3D in xfs:
 			rows.append([xf * base * (parts[k][1] as Transform3D), Color.WHITE, Color()])
 		_mm(c, parts[k][0], rows, null)
+	if shade > 0.0 and xfs[0].origin.y < 0.5:
+		_blobs(c, xfs, Vector2(bb.size.x, bb.size.z) * s * 1.25, shade)
 
 ## machines: [Transform3D (world, feet), theme, seed]
 static func _machines(c: Control, ms: Array, stools := true) -> void:
@@ -589,6 +630,8 @@ static func _machines(c: Control, ms: Array, stools := true) -> void:
 	_mm(c, cab.screen, rows_scr, _mat(c, "screen"), false, true).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_mm(c, cab.topscreen, rows_top, _mat(c, "screen"), false, true).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_models(c, PH + "bar_chair_round_01/bar_chair_round_01_1k.gltf", stool_xf, 0.95)
+	var cab_xf: Array = ms.map(func(m: Array) -> Transform3D: return (m[0] as Transform3D) * Transform3D(Basis(), Vector3(0, 0, 0.06)))
+	_blobs(c, cab_xf, Vector2(0.95, 1.0), 0.6)
 
 static var _seed := 0
 ## a bank: two rows back to back, a slim black-glass plaque over the middle with the game's name in gold and its
@@ -706,7 +749,8 @@ static func _table_mesh() -> Dictionary:
 static func _pendant(c: Control, at: Vector3) -> void:
 	_models(c, PH + "modern_ceiling_lamp_01/modern_ceiling_lamp_01_1k.gltf", [Transform3D(Basis(), at)], 0.55)
 	c._box(Vector3(0.012, CEIL - at.y - 0.5, 0.012), Vector3(at.x, (CEIL + at.y + 0.5) * 0.5, at.z), _mat(c, "gold"))
-	c._light(at + Vector3(0, -0.1, 0), Color(1.0, 0.82, 0.6), 1.4, 4.5)
+	# on the strong phones and desktops the lamp casts real shadows: the chairs, chips and players on the felt
+	c._light(at + Vector3(0, -0.1, 0), Color(1.0, 0.82, 0.6), 1.4, 4.5, _shadows())
 
 static func _blackjack(c: Control, at: Vector3, yaw: float, limit: String) -> void:
 	var b := Basis(Vector3.UP, yaw)
@@ -756,7 +800,13 @@ static func _blackjack(c: Control, at: Vector3, yaw: float, limit: String) -> vo
 	c._box(Vector3(0.36, 0.2, 0.03), sp + Vector3(0, 1.32, 0), _mat(c, "black_glass"), null, yaw)
 	c._label(limit, sp + b * Vector3(0, 1.32, 0.02), yaw, Color(1.0, 0.2, 0.08) * 0.8, 34, 0.0045)
 	_pendant(c, at + Vector3(0, 2.6, 0.1))
+	_blobs(c, [Transform3D(b, at + b * Vector3(0, 0, 0.25))], Vector2(3.6, 2.2), 0.55)
 	_spots.append([at + b * Vector3(0, 0, -0.62), yaw, "work_counter", "dealer", ""])
+
+## real shadows from the table lamps and the showroom's key spot: the high tier only (each costs a shadow pass)
+static func _shadows() -> bool:
+	var Phone: GDScript = load("res://scripts/phone.gd")
+	return Phone.tier() == "high"
 
 static func _chip_mat(c: Control) -> Material:
 	if not _mats.has("chip"):
@@ -775,6 +825,7 @@ static func _craps(c: Control, at: Vector3, yaw: float) -> void:
 		pl.rotation = Vector3(-PI / 2, yaw + (0.0 if e > 0 else PI), 0)
 	_pendant(c, at + b * Vector3(-1.2, 0, 0) + Vector3(0, 2.6, 0))
 	_pendant(c, at + b * Vector3(1.2, 0, 0) + Vector3(0, 2.6, 0))
+	_blobs(c, [Transform3D(b, at)], Vector2(6.2, 3.3), 0.6)
 	_spots.append([at + b * Vector3(0, 0, -1.55), yaw, "work_counter", "dealer", ""])
 	for k in 4:
 		var x := -1.9 + k * 1.25
@@ -786,6 +837,7 @@ static func _roulette(c: Control, at: Vector3, yaw: float) -> void:
 		c._box(Vector3(4.2, 0.9, 1.7), at + Vector3(0, 0.45, 0), _mat(c, "walnut"), null, yaw)
 		c._box(Vector3(4.0, 0.04, 1.5), at + Vector3(0, 0.92, 0), _mat(c, "felt"), null, yaw)
 	_pendant(c, at + Vector3(0, 2.7, 0))
+	_blobs(c, [Transform3D(b, at)], Vector2(5.0, 2.4), 0.55)
 	var chairs: Array = []
 	for k in 3:
 		var cp := b * Vector3(-1.0 + k * 1.0, 0, 1.35)
@@ -885,11 +937,13 @@ void fragment() {
 	_mm(c, vp, rows, _mat(c, "screen"), false, true).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_models(c, PH + "bar_chair_round_01/bar_chair_round_01_1k.gltf", stools, 1.02)
 	# the back bar: a walnut drum with lit glass shelves of bottles, a black glass crown
-	c._cyl(2.2, 4.6, at + Vector3(0, 2.3, 0), _mat(c, "walnut"), null, -1.0, 32)
+	var back := _sh(c, "shader_type spatial;\nvarying vec3 lp;\nvoid vertex() { lp = VERTEX; }\nvoid fragment() { float y = lp.y / 4.6 + 0.5; float band = 0.5 + 0.5 * sin(atan(lp.z, lp.x) * 18.0); vec3 c = mix(vec3(1.0, 0.55, 0.2), vec3(1.0, 0.82, 0.55), y) * (0.75 + 0.25 * band); ALBEDO = c * 0.2; EMISSION = c * 1.3 * smoothstep(0.02, 0.2, y) * (1.0 - smoothstep(0.9, 1.0, y)); ROUGHNESS = 0.2; }")
+	c._cyl(2.1, 4.6, at + Vector3(0, 2.3, 0), back, null, -1.0, 32)
+	c._cyl(2.16, 0.9, at + Vector3(0, 0.45, 0), _mat(c, "walnut"), null, -1.0, 32)
 	var bottle_cols := [Color(0.75, 0.42, 0.1), Color(0.2, 0.45, 0.25), Color(0.7, 0.12, 0.15), Color(0.85, 0.85, 0.8), Color(0.55, 0.32, 0.12)]
 	var brows: Array = []
 	for shelf in 4:
-		c._cyl(2.36, 0.03, at + Vector3(0, 1.4 + shelf * 0.8, 0), c.flat(Color(1.0, 0.85, 0.6), 0.1, 0.0, 1.4), null, -1.0, 32)
+		c._cyl(2.38, 0.025, at + Vector3(0, 1.4 + shelf * 0.8, 0), c.glass(Color(0.95, 0.9, 0.8, 0.35)), null, -1.0, 32)
 		for k3 in 26:
 			var a3 := TAU * k3 / 26.0 + shelf * 0.3
 			brows.append([Transform3D(Basis(), at + Vector3(sin(a3) * 2.27, 1.58 + shelf * 0.8, cos(a3) * 2.27)), bottle_cols[(k3 + shelf) % 5], Color()])
@@ -903,7 +957,7 @@ void fragment() {
 	glass.roughness = 0.05
 	glass.metallic_specular = 0.9
 	glass.emission_enabled = true
-	glass.emission = Color(0.25, 0.15, 0.05)
+	glass.emission = Color(0.06, 0.035, 0.012)
 	_mm(c, bottle, brows, glass, true).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	c._cyl(2.5, 0.3, at + Vector3(0, 4.75, 0), _mat(c, "black_glass"), null, -1.0, 32)
 	c._cyl(2.52, 0.03, at + Vector3(0, 4.6, 0), _mat(c, "gold"), null, -1.0, 32)
@@ -987,6 +1041,8 @@ void fragment() {
 			float btn = length((uv - vec2(0.8, 0.89)) * vec2(1.0, 1.7));
 			col = mix(col, tc * 2.0, smoothstep(0.1, 0.085, btn));
 		}
+		float tiny = smoothstep(0.004, 0.012, length(fwidth(uv)));
+		col = mix(col, mix(tc * 0.55, vec3(0.9, 0.85, 0.7), 0.18), tiny * 0.85);
 		col = mix(col, vec3(1.0, 0.78, 0.3) * 1.3, step(0.965, max(abs(uv.x - 0.5) * 2.0, abs(uv.y - 0.5) * 2.0)));
 	}
 	ALBEDO = col;
@@ -1186,9 +1242,9 @@ static func _showroom(c: Control, at: Vector3) -> void:
 	c._label("WIN THE NIGHTFALL GT", plinth + Vector3(0.13, 0.62, 0.13), -PI * 0.25 + PI, GOLD * 0.85, 40, 0.0055)
 	for k in 3:
 		var a2 := TAU * k / 3.0
-		c._light(at + Vector3(sin(a2) * 3.2, 4.2, cos(a2) * 3.2), Color(1.0, 0.9, 0.78), 2.0, 7.0)
+		c._light(at + Vector3(sin(a2) * 3.2, 4.2, cos(a2) * 3.2), Color(1.0, 0.9, 0.78), 2.0, 7.0, _shadows() and k == 0)
 
-## plants, lounges and art: potted palms at the aisle corners, a lounge by the doors, framed art on the walls
+## plants and a lounge: potted palms at the aisle corners, a lounge by the doors
 static func _decor(c: Control) -> void:
 	var big: Array = []
 	var small: Array = []
@@ -1207,11 +1263,7 @@ static func _decor(c: Control) -> void:
 	_models(c, PH + "mid_century_lounge_chair/mid_century_lounge_chair_1k.gltf", [Transform3D(Basis(Vector3.UP, -PI * 0.5), lc + Vector3(2.7, 0, 0))], 0.9)
 	_spots.append([lc + Vector3(0.6, 0.02, -1.55), 0.0, "sit", "", ""])
 	_spots.append([lc + Vector3(-0.7, 0.02, 1.55), PI, "sit", "", ""])
-	# framed art down the side walls between the onyx bays
-	var frames: Array = []
-	for z: float in [-30.4, -24.0, -11.2, -4.8, 8.0, 14.4, 27.2]:
-		frames.append(Transform3D(Basis(Vector3.UP, -PI * 0.5), Vector3(W * 0.5 - 0.05, 2.2, z + 1.6)))
-	_models(c, PH + "hanging_picture_frame_02/hanging_picture_frame_02_1k.gltf", frames, 1.3)
+
 
 # --------------------------------------------------------------------------------------------- people
 ## the owner's Meshy cast (catalog.gd) placed at the spots: dealers and bartenders in black, players seated, others
@@ -1231,7 +1283,7 @@ static func _people(c: Control) -> void:
 		_spots.append([g[0], float(hash(g[0])) * 0.001, g[1], "", ""])
 	# a budget by phone tier (each of the owner's people is ~31k triangles): the staff first, then the guests spread
 	# over the floor (every other seat before the rest)
-	var budget := int(40 * share)
+	var budget := int(56 * share)
 	var order: Array = range(_spots.size())
 	order.sort_custom(func(a: int, b: int) -> bool:
 		var sa := String(_spots[a][3]) != ""
@@ -1240,6 +1292,7 @@ static func _people(c: Control) -> void:
 			return sa
 		return (a % 2) < (b % 2) if (a % 2) != (b % 2) else a < b)
 	var placed := 0
+	var feet: Array = []
 	for k: int in order:
 		var sp: Array = _spots[k]
 		var staff := String(sp[3]) != ""
@@ -1267,6 +1320,8 @@ static func _people(c: Control) -> void:
 			for gi in p.find_children("*", "GeometryInstance3D", true, false):
 				(gi as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		placed += 1
+		feet.append(Transform3D(Basis(), Vector3(p.position.x, 0, p.position.z)))
+	_blobs(c, feet, Vector2(0.75, 0.75), 0.5)
 
 ## every frame: the progressive jackpots climb (a cent at a time, like the real meters)
 static func step(dt: float) -> void:

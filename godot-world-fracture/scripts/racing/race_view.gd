@@ -1,4 +1,5 @@
 extends Control
+const CarMud := preload("res://scripts/driving/car_mud.gd")
 const Progression := preload("res://scripts/progress/progression.gd")
 const ContactShadow := preload("res://scripts/vfx/contact_shadow.gd")
 const StaticBatch = preload("res://scripts/static_batch.gd")
@@ -808,17 +809,14 @@ func _mud() -> void:
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	world.add_child(mi)
 
-## the caking: a multiply overlay toward wet brown over every mesh of the hull (its own, not the damage tint: that one
-## lights the bonnet smoke)
-static func _cake(hull: Node, k: float) -> void:
-	var m := StandardMaterial3D.new()
-	m.blend_mode = BaseMaterial3D.BLEND_MODE_MUL
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.albedo_color = Color.WHITE.lerp(Color(0.5, 0.38, 0.26), clampf(k, 0.0, 1.0) * 0.8)
-	for mi in hull.find_children("*", "MeshInstance3D", true, false):
-		if not (mi as MeshInstance3D).material_overlay or (mi as MeshInstance3D).material_overlay.has_meta("mud"):
-			m.set_meta("mud", true)
-			(mi as MeshInstance3D).material_overlay = m
+## the caking (scripts/driving/car_mud.gd): mud that builds low on the body and up the doors, clumped and splattered,
+## over the car's own paint — it was a flat multiply tint over the whole hull, which the phone's renderer drew as a hard
+## dark wash. One per car, made when it first gets dirty.
+var _mud_of := {}     # StreetCar -> CarMud
+func _mud_for(sc) -> RefCounted:
+	if not _mud_of.has(sc):
+		_mud_of[sc] = CarMud.new(sc.node)
+	return _mud_of[sc]
 
 ## in the mud: the slither, the spray, the caking — for every car on the grid
 func _step_mud(dt: float) -> void:
@@ -862,14 +860,18 @@ func _step_mud(dt: float) -> void:
 				sc.node.add_child(spray)
 				_mud_spray[sc] = spray
 			spray.emitting = absf(sc.speed) > 2.0
-			var caked: int = int(sc.node.get_meta("mud", 0))
-			if caked < 100:
-				caked = mini(100, caked + int(absf(sc.speed) * dt * 2.0) + 1)
-				sc.node.set_meta("mud", caked)
-				if caked % 10 == 0:
-					_cake(sc.node, caked / 100.0)
-		elif spray:
-			spray.emitting = false
+			# a wallow cakes it fast, the faster you hit it the more
+			var mm = _mud_for(sc)
+			mm.soil(dt, 0.25 + absf(sc.speed) * 0.03)
+			sc.node.set_meta("mud", int(mm.amount * 100.0))
+		else:
+			if spray:
+				spray.emitting = false
+			# the dirt of the off-road run itself, a little all the way round
+			if absf(sc.speed) > 3.0:
+				var mm2 = _mud_for(sc)
+				mm2.soil(dt, 0.006)
+				sc.node.set_meta("mud", int(mm2.amount * 100.0))
 
 ## the GPS (owner, Nov 18): the track ahead and the rivals on it, under the standings board
 var gps: Control

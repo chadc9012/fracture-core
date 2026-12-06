@@ -1,0 +1,64 @@
+extends SceneTree
+## property.gd (owner, Dec 5: "Allow buying business, bunkers, Hangers garages"): buying with Nex, income that builds
+## while away only while supplied, supplies running out and bought back, the cap, upgrades, raids on unguarded stock,
+## hangars through the airports, garage spaces.
+## Run: godot --headless --path . --script res://tests/property/property_test.gd
+const Property = preload("res://scripts/property/property.gd")
+
+var ok := true
+
+func check(what: String, cond: bool) -> void:
+	print(("ok   " if cond else "FAIL ") + what)
+	ok = ok and cond
+
+func _init() -> void:
+	var p := { "nex": 20000 }
+	var t := 1_000_000.0
+	var H := 3600.0
+	check("too poor for the car wash: " + Property.buy(p, "wash-sudline", t), not Property.owns(p, "wash-sudline") and int(p.nex) == 20000)
+	p.nex = 200000
+	print("     " + Property.buy(p, "wash-sudline", t))
+	check("bought: owned, the price paid", Property.owns(p, "wash-sudline") and int(p.nex) == 174000)
+	check("a fresh business: nothing to collect, full supplies", Property.ready(p, "wash-sudline", t) == 0 and Property.supplies(p, "wash-sudline", t) >= 0.99)
+	var r3 := Property.ready(p, "wash-sudline", t + 3.0 * H)
+	check("three hours away: 3 × 1100 made (%d), supplies half gone" % r3, r3 == 3300 and absf(Property.supplies(p, "wash-sudline", t + 3.0 * H) - 0.5) < 0.01)
+	var r12 := Property.ready(p, "wash-sudline", t + 12.0 * H)
+	check("twelve hours: it stopped when the supplies ran out at six (%d)" % r12, r12 == 6600 and Property.supplies(p, "wash-sudline", t + 12.0 * H) <= 0.0)
+	var before := int(p.nex)
+	print("     " + Property.collect(p, "wash-sudline", t + 12.0 * H, 0.99))
+	check("collected into Nex", int(p.nex) == before + 6600 and Property.ready(p, "wash-sudline", t + 12.0 * H) == 0)
+	check("empty supplies: nothing more builds", Property.ready(p, "wash-sudline", t + 20.0 * H) == 0)
+	var rp := Property.resupply_price(p, "wash-sudline", t + 20.0 * H)
+	print("     " + Property.resupply(p, "wash-sudline", t + 20.0 * H))
+	check("resupplied for the full load (%d)" % rp, rp == 1400 and Property.supplies(p, "wash-sudline", t + 20.0 * H) >= 0.99)
+	# upgrades
+	print("     " + Property.buy_upgrade(p, "wash-sudline", "equipment", t + 20.0 * H))
+	print("     " + Property.buy_upgrade(p, "wash-sudline", "staff", t + 20.0 * H))
+	var up := Property.ready(p, "wash-sudline", t + 21.0 * H)
+	check("equipment and staff: an hour now makes 1100 × 1.5 × 1.3 (%d)" % up, up == int(1100.0 * 1.5 * 1.3))
+	check("staff: the load lasts nine hours, not six", absf(Property.supplies(p, "wash-sudline", t + 21.0 * H) - (1.0 - 1.0 / 9.0)) < 0.01)
+	# the cap and a raid
+	Property.buy(p, "club-afterglow", t)
+	var capd := Property.ready(p, "club-afterglow", t + 30.0 * H)
+	check("a business never holds more than its six-hour supply run, under the 10 h cap (%d)" % capd, capd == 6 * 4200)
+	var raided_before := int(p.nex)
+	var line := Property.collect(p, "club-afterglow", t + 30.0 * H, 0.0)
+	print("     " + line)
+	check("unguarded and full: a rival crew takes 40%", line.contains("rival crew") and int(p.nex) - raided_before == 25200 - int(25200 * 0.4))
+	Property.resupply(p, "club-afterglow", t + 30.0 * H)
+	Property.buy_upgrade(p, "club-afterglow", "security", t + 30.0 * H)
+	Property.ready(p, "club-afterglow", t + 40.0 * H)
+	var safe := Property.collect(p, "club-afterglow", t + 40.0 * H, 0.0)
+	check("with security nobody gets the stock: " + safe, not safe.contains("rival crew"))
+	# hangars come from the airports
+	var hl := Property.buy(p, "hangar-NXC", t)
+	print("     " + hl)
+	check("a hangar bought here is the airport's hangar", Property.owned_ids(p).has("hangar-NXC") and preload("res://scripts/airport/airport.gd").owns_hangar(p, "NXC"))
+	# garages
+	p["cars_owned"] = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"]
+	Property.buy(p, "garage-midtown", t)
+	var park := Property.parking(p)
+	check("ten cars in the Midtown Garage, two on the street", park.size() == 2 and (park[0].cars as Array).size() == 10 and (park[1].cars as Array).size() == 2 and Property.spaces(p) == 10)
+	check("every kind is on the market", ["business", "bunker", "hangar", "garage"].all(func(k): return Property.listings().any(func(l): return String(l.kind) == k)))
+	print("property: %s" % ("0 failed" if ok else "FAILED"))
+	quit(0 if ok else 1)

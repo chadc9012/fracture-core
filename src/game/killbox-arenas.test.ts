@@ -6,6 +6,7 @@ import { PVP_MODES, ZONE_RADIUS } from "./pvp";
 import { activityById, currentTarget, startActivity } from "./activities";
 import { DEFAULT_PROGRESSION } from "./progression";
 import { validSpot } from "./resume-spot";
+import { SERIES } from "./killbox-arena-series";
 
 const deckAtLocal = (dx: number, dz: number) => { const w = toWorld(A, dx, dz); return districtDeckAt(w.x, w.z) - A.base; };
 
@@ -214,7 +215,8 @@ describe("map rotation", () => {
   it("each arena playlist rotates through its maps match to match (the large Celestial Span plays Clash, Dominion and Freefall, not the round modes)", () => {
     const fourteen = ["kaiju-complex", "fracture-floor", "killbox-prime", "skydock", "neon-yard", "glass-spire", "riverfront", "solara-outpost", "frostveil-ring", "thalassia-dome", "void-rift", "foundry-row", "sanctum", "rig-nine"];
     for (const m of ["clash", "dominion", "freefall", "lockdown", "ascendancy"] as const) {
-      const maps = m === "lockdown" || m === "ascendancy" ? fourteen : [...fourteen, "celestial-span"];
+      // the large maps (Celestial Span and the PvP Arena Series) play the lobby modes, not the round modes
+      const maps = m === "lockdown" || m === "ascendancy" ? fourteen : [...fourteen, "celestial-span", ...SERIES.map((a) => a.id)];
       expect(arenasForMode(m).map((a) => a.id)).toEqual(maps);
       expect(Array.from({ length: maps.length + 1 }, (_, n) => arenaForRun(m, n)?.id)).toEqual([...maps, "kaiju-complex"]);
     }

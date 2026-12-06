@@ -825,7 +825,8 @@ func set_mode(m: String) -> void:
 	if _fire_button:
 		_fire_button.visible = not drive and not fly and weapons_out
 	if _gas_button:
-		_gas_button.visible = drive
+		_gas_button.visible = drive or (fly and has_burner)
+		_gas_button.text = "BURN" if fly else "GAS"
 		_gas_held = false
 		_lit(_gas_button, false)
 	if _stick_label:
@@ -892,6 +893,11 @@ func set_armed(on: bool) -> void:
 	if not on:
 		fire = false
 	set_mode(mode)
+
+## a jet's afterburner (skyways_view.gd, Dec 4): the GAS button reads BURN in the air; held (or E) it lights the burner
+var has_burner := false
+func burner() -> bool:
+	return mode == "fly" and has_burner and (_gas_held or (not touch_ui and Input.is_key_pressed(KEY_E)))
 
 ## flight (mode "fly"): UP held (or Space) climbs, DOWN toggled (or Shift) descends — 0..1
 func ascend() -> float:

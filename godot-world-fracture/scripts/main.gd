@@ -331,9 +331,16 @@ func _open_drive() -> void:
 
 var street: Control
 ## Nexus City opens at night (the owner's Nov 8 references: neon, wet streets, the spire's rings); DAY toggles it back
+## the streets follow the cities' day-night cycle (owner, Dec 5: "Day-night cycle" — daylight like the South Beach and
+## Long Beach pictures, the neon at night): night unless the clock says day (Region3D.city_phase; headless stays night)
+func _clock_night() -> bool:
+	return Region3D.city_phase() != "day"
+
 func _open_street(night := true, style := "nexus", walk := true) -> void:
 	if street or driving or garage:
 		return
+	if style == "neon" and not night:
+		style = "coast"      # Neon City by day is its South Beach strip (Ocean Drive); the neon canyon is its night
 	street = StreetSlice.new()
 	street.night = night
 	street.style = style
@@ -514,11 +521,11 @@ func _title_action(action: String) -> void:
 	match action:
 		"continue":
 			_close_title()
-			_open_street(true, "nexus", true)
+			_open_street(_clock_night(), "nexus", true)
 		"story":
 			# the main story at the next mission (title.gd STORY): the street, then the crash-site transport at once
 			_close_title()
-			_open_street(true, "nexus", true)
+			_open_street(_clock_night(), "nexus", true)
 			_street_door.call_deferred("descent")
 		"new":
 			_close_title()
@@ -573,7 +580,7 @@ func _director_launch(action: String, arg: String) -> void:
 			_open_map(arg)     # a destination's map, Destiny's director view of it (region_map.gd activities)
 		"tower":
 			# the Tower off Nexus City's avenue (interiors.gd "tower"): the street first, then in through its door
-			_open_street(true, "nexus", true)
+			_open_street(_clock_night(), "nexus", true)
 			await get_tree().process_frame
 			await get_tree().process_frame
 			_street_door("tower")
@@ -590,7 +597,7 @@ func _director_launch(action: String, arg: String) -> void:
 			if not Mission01.done_before():
 				_open_mission()
 			else:
-				_open_street(true, "nexus", true)
+				_open_street(_clock_night(), "nexus", true)
 				await get_tree().process_frame
 				await get_tree().process_frame
 				_street_door("descent")
@@ -910,7 +917,7 @@ func _open_mission() -> void:
 func _mission_on_to_story() -> void:
 	_mission_from_onboarding = false
 	_close_mission()
-	_open_street(true, "nexus", true)
+	_open_street(_clock_night(), "nexus", true)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	_street_door("descent")
@@ -925,7 +932,7 @@ func _close_mission() -> void:
 	if _mission_from_onboarding:
 		# the opening done: the city is home
 		_mission_from_onboarding = false
-		_open_street(true, "nexus", true)
+		_open_street(_clock_night(), "nexus", true)
 
 func _close_creator() -> void:
 	if creator:
@@ -1353,6 +1360,34 @@ func _shoot(path: String, opts: Array) -> void:
 					pts.append(Vector3(n[0], n[1], n[2]))
 			if pts.size() == 2 and _from_street and _from_street.has_method("look_from"):
 				_from_street.look_from(pts[0], pts[1])
+		# property[:tab[:demo]]  the PROPERTIES screen on that tab; demo first gives the profile Nex and a few places with
+		# money waiting (a look-dev shot run under its own XDG_DATA_HOME, never on a player's save)
+		if String(o).begins_with("property"):
+			var pq := String(o).split(":")
+			if pq.size() > 2 and pq[2] == "demo":
+				var PropertyM := preload("res://scripts/property/property.gd")
+				var GearM := preload("res://scripts/gear/gear_store.gd")
+				var pp := GearM.profile_load()
+				pp.nex = 400000
+				pp["cars_owned"] = ["street-coupe", "rally-hatch", "night-gt"]
+				var t0 := Time.get_unix_time_from_system() - 4.0 * 3600.0
+				for id in ["club-afterglow", "wash-sudline", "bunker-wastes", "garage-midtown"]:
+					PropertyM.buy(pp, id, t0)
+				PropertyM.buy_upgrade(pp, "club-afterglow", "equipment", t0)
+				GearM.profile_save(pp)
+			var ps = load("res://scripts/property/property_screen.gd").open(get_tree())
+			if pq.size() > 1:
+				ps._tab = pq[1]
+				ps._rebuild()
+		# fort[:x,y,z:tx,ty,tz]  Fort Kessler from the street, then a fixed look-dev camera
+		if String(o).begins_with("fort"):
+			var fq := String(o).split(":")
+			_open_street(false, "nexus", true)
+			await get_tree().process_frame
+			_street_door("fort")
+			if fq.size() > 2 and _from_street and _from_street.has_method("look_from"):
+				var ff := fq[1].split_floats(","); var ft := fq[2].split_floats(",")
+				_from_street.look_from(Vector3(ff[0], ff[1], ff[2]), Vector3(ft[0], ft[1], ft[2]))
 		if String(o).begins_with("airport"):
 			var aq := String(o).split(":")
 			var ac := aq[1] if aq.size() > 1 else "NXC"
@@ -1631,8 +1666,23 @@ func _shoot(path: String, opts: Array) -> void:
 			for id in ["fracture-floor", "killbox-prime", "skydock", "neon-yard", "glass-spire", "riverfront", "solara-outpost", "frostveil-ring", "thalassia-dome", "void-rift", "foundry-row", "sanctum", "rig-nine", "celestial-span"]:
 				if String(o).contains(String(id).split("-")[0] if id != "killbox-prime" else "prime"):
 					killbox.arena_id = id
+			# any arena by id: killbox:arena=neon-skyline
+			if String(o).contains("arena="):
+				killbox.arena_id = String(o).split("arena=")[1].split(":")[0].split(" ")[0]
 			killbox.closed.connect(_close_killbox)
 			add_child(killbox)
+			# a camera of your own for map checks: WF_KB_CAM="x,y,z:tx,ty,tz" in arena metres
+			if OS.has_environment("WF_KB_CAM"):
+				var q := OS.get_environment("WF_KB_CAM").split(":")
+				var a := q[0].split_floats(",")
+				var b := q[1].split_floats(",")
+				var look_cam := Camera3D.new()
+				look_cam.far = 4000.0
+				look_cam.fov = 70.0
+				killbox.world.add_child(look_cam)
+				look_cam.position = Vector3(a[0], a[1], a[2])
+				look_cam.look_at(Vector3(b[0], b[1], b[2]))
+				look_cam.current = true
 			if String(o).contains("fight"):
 				killbox.controls.scripted = true
 				if killbox.arena_id == "kaiju-complex":

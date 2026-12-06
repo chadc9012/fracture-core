@@ -19,9 +19,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLOSE = ("models/characters", "models/operators", "models/hd")
 
 
+def is_normal(name: str) -> bool:
+    """A normal map by its file name: Meshy's "_normal", Poly Haven's "_nor_gl" / "_nor_dx" (Dec 5: the Poly Haven
+    props' normal maps were missed and GPU-compressed as colour, which blocks up their relief on the phone)."""
+    n = name.lower()
+    return "normal" in n or "_nor_gl" in n or "_nor_dx" in n or re.search(r"_nor(\.|_)", n) is not None
+
+
 def cap_for(rel: str) -> int:
     close = rel.startswith(CLOSE)
-    normal = "normal" in os.path.basename(rel).lower()
+    normal = is_normal(os.path.basename(rel))
     if close and not normal:
         return 2048
     return 1024
@@ -45,7 +52,7 @@ def check(fix: bool) -> int:
             m = re.search(r"process/size_limit=(\d+)", new)
             if m and (int(m.group(1)) == 0 or int(m.group(1)) > cap):
                 new = new.replace(m.group(0), "process/size_limit=%d" % cap)
-            if "normal" in f.lower():
+            if is_normal(f):
                 new = new.replace("compress/normal_map=0", "compress/normal_map=1")
             if new != t:
                 bad += 1

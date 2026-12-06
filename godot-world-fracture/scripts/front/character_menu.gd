@@ -1865,7 +1865,7 @@ func _weapon_stats(it: Dictionary) -> Dictionary:
 	var w := it.duplicate()
 	w.slot = slot
 	var f := Weapons.frame_for(w)
-	return Weapons.stats(f, Gear.damage_mult(float(it.get("power", 100))), String(it.get("element", "BALLISTIC")).to_upper())
+	return Weapons.stats(f, Gear.damage_mult(float(it.get("power", 100))), String(it.get("element", "BALLISTIC")).to_upper(), [], Weapons.arch_for(w))
 
 ## a stat bar: the value, and a tick where the worn weapon's value sits (green past it, red short of it)
 func _stat_bar(name: String, value: int, worn: int, scale := 100.0) -> Control:

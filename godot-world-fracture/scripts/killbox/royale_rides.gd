@@ -3,6 +3,7 @@ extends RefCounted
 ## field. ENTER by one gets in, ENTER when it has slowed gets out; it drives by the street's rules (street_car.gd) on the
 ## forest's ground, runs down whoever is in front of it, and gets you to the circle. You cannot shoot from the wheel.
 
+const CarMud := preload("res://scripts/driving/car_mud.gd")
 const StreetCar := preload("res://scripts/driving/street_car.gd")
 const Handling := preload("res://scripts/driving/vehicle_handling.gd")
 const Catalog := preload("res://scripts/garage/catalog.gd")
@@ -16,6 +17,10 @@ const RAM_SPEED := 7.0
 
 var parked: Array[Node3D] = []
 var car: StreetCar          # the one being driven, or null
+## the mud on the one you drive (scripts/driving/car_mud.gd): the island's dirt and sand build up on it as you go, the
+## sea washes it off. `water_y`: the sea level (the view sets it), below which a car is in the water.
+var water_y := -100000.0
+var muds := {}              # car node -> CarMud
 var rammed := 0
 var _cam_dist := 4.2
 var _cam_pivot := Vector3(0, 1.55, 0)
@@ -148,6 +153,14 @@ func step(dt: float, operator: Node3D, controls: Node, foes: Array) -> void:
 		steer = (1.0 if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT) else 0.0) - (1.0 if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT) else 0.0)
 	car.step(dt, throttle, steer, controls.brake(), false)
 	var c: Node3D = car.node
+	if not muds.has(c):
+		var m := CarMud.new(c)
+		muds[c] = m
+	var mud: RefCounted = muds[c]
+	if c.position.y < water_y - 0.15:
+		mud.wash(dt)
+	elif absf(car.speed) > 3.0:
+		mud.soil(dt, 0.012 + absf(car.speed) * 0.0012)
 	operator.position = c.position
 	operator.velocity = car.forward() * car.speed
 	if absf(car.speed) > RAM_SPEED:

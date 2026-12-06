@@ -63,6 +63,16 @@ var _oz := 0.0
 var _span := 1000.0
 var _water := -2.5
 var _hn := 2
+## the beaches (scripts/world/beaches.gd): the sand mask over the height grid, 0 none … 1 sand
+const Beaches := preload("res://scripts/world/beaches.gd")
+const Switcher := preload("res://scripts/world/destination_switcher.gd")     # the owner's biome presets (Dec 5)
+const Promenade := preload("res://scripts/world/coastal_promenade_layout.gd")   # the owner's promenade layout (Dec 5)
+var promenade: Dictionary = {}
+var shore := PackedFloat32Array()
+var shore_n := 0
+var shore_dist := PackedFloat32Array()   # metres to the water per height cell (Beaches.shape), for the promenades
+var shore_tex: Texture2D
+var beach_things: Dictionary = {}     # what Beaches.dress put on the sand, by kind
 var _heights := PackedFloat32Array()
 var _vp: SubViewport
 var _world: Node3D
@@ -331,15 +341,18 @@ func _build_slope_rock() -> void:
 			rocks.append(Transform3D(Basis.from_euler(Vector3(rng.randf_range(-0.4, 0.4), rng.randf() * TAU, rng.randf_range(-0.4, 0.4))).scaled(Vector3(s * 1.4, s * 0.8, s)), Vector3(lx, y - s * 0.25, lz)))
 	if rocks.is_empty():
 		return
-	var mesh := SphereMesh.new()
-	mesh.radius = 1.0
-	mesh.height = 2.0
-	mesh.radial_segments = 6
-	mesh.rings = 3
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = {"frostspire": Color("#6d737d"), "frostveil": Color("#3a3e46"), "ember": Color("#2a2420"), "crystal-badlands": Color("#6b4e5e"), "wastelands": Color("#7a5a3e"), "horizon-gate": Color("#8a5236"), "skyhaven": Color("#6c665e"), "aurora-gate": Color("#4a4e58")}.get(map_id, Color("#555555"))
-	mat.roughness = 0.95
-	_multimesh(mesh, rocks, mat, 700.0, false)
+	var col: Color = {"frostspire": Color("#6d737d"), "frostveil": Color("#3a3e46"), "ember": Color("#2a2420"), "crystal-badlands": Color("#6b4e5e"), "wastelands": Color("#7a5a3e"), "horizon-gate": Color("#8a5236"), "skyhaven": Color("#6c665e"), "aurora-gate": Color("#4a4e58")}.get(map_id, Color("#555555"))
+	# the Meshy granite boulder in the mountain's colour (it was a six-sided sphere in one flat colour; Dec 5 environment
+	# guide): the scan is 2.2 m tall, the outcrops were spheres 2 m across, so the same transforms fit it
+	var mesh: Mesh = Flora.glb_mesh("res://models/foliage/boulder.glb", 1.6)
+	if mesh == null:
+		var sm := SphereMesh.new()
+		sm.radius = 1.0
+		sm.height = 2.0
+		sm.radial_segments = 6
+		sm.rings = 3
+		mesh = sm
+	_multimesh(mesh, rocks, Flora.boulder_material(col), 700.0, false)
 
 # ---------------- building the region ----------------
 
@@ -497,6 +510,7 @@ func show_region(id: String, at: Variant = null, start_mode: Mode = Mode.CITY, s
 	if id == "thalassia":
 		_flatten_city_dome()
 		_shape_seabed()
+	Beaches.shape(self)       # the coasts eased into beaches, the sand mask baked (owner, Dec 3)
 	_style = _style_for(id)
 	_decks.clear()
 	_deck_grid_n = -1
@@ -550,6 +564,7 @@ func show_region(id: String, at: Variant = null, start_mode: Mode = Mode.CITY, s
 	_build_rings()
 	_space = {}
 	space_rejected = 0
+	Flora.dress_for(self)   # the land's moss and waterline for every rock material built from here
 	if staged:
 		await get_tree().process_frame
 		if _world != w:
@@ -561,11 +576,16 @@ func show_region(id: String, at: Variant = null, start_mode: Mode = Mode.CITY, s
 			return
 	_build_slope_rock()
 	Flora.rocks(self, _clearings())
+	Flora.talus(self, _clearings())
 	if staged:
 		await get_tree().process_frame
 		if _world != w:
 			return
 	Flora.floor(self, _clearings())
+	# the owner's coastal promenade layout (Dec 5): South Beach's promenade and seawall, Long Beach's bike path and
+	# boardwalk, the Caribbean's leaning palms — along a line back from the water
+	promenade = Promenade.build(self, Switcher.biome_tag(map_id))
+	beach_things = Beaches.dress(self)
 	_build_grass_field()
 	_build_floating()
 	_build_ruins()
@@ -693,11 +713,45 @@ func _h(lx: float, lz: float) -> float:
 func _loc(x: float, z: float) -> Vector2:
 	return Vector2(x - _ox, z - _oz)
 
+## Neon City and Nexus keep a day-night cycle (owner, Dec 5: daylight like the South Beach and Long Beach pictures,
+## the neon at night): "day" 7–18, "dusk" 18–20 and 6–7, "night" the rest, by the device's clock when the land loads.
+## city_hour (or CITY_HOUR in the environment) pins the hour; headless (the tests) keeps the night the tests were made for.
+static var city_hour := -1
+static func city_phase() -> String:
+	var h := city_hour
+	if h < 0 and OS.get_environment("CITY_HOUR") != "":
+		h = int(OS.get_environment("CITY_HOUR"))
+	if h < 0:
+		if DisplayServer.get_name() == "headless":
+			return "night"
+		h = int(Time.get_datetime_dict_from_system().hour)
+	if h >= 7 and h < 18:
+		return "day"
+	if (h >= 18 and h < 20) or h == 6:
+		return "dusk"
+	return "night"
+
 func _style_for(id: String) -> Dictionary:
 	# the owner's target frames: gritty daylight in the wilds (cracked planet overhead), the cities at night with wet streets
 	var s := {"top": "#4a77a6", "hor": "#c2ccd2", "fog": "#aab4ba", "fog_d": 0.0011, "sun": 1.25, "sun_col": "#fff1dc", "sun_el": 38.0,
 		"amb": 0.55, "night": 0.0, "neon": 0.0, "wet": 0.0, "sat": 0.86, "planet": true, "under": false}
 	match id:
+		"neon-city" when city_phase() == "day":
+			# South Beach by day (owner, Dec 5: "Day-night cycle" — "make neon city like South beach Miami"): warm late-
+			# afternoon sun low enough for long crisp shadows on the sand and the pastel fronts, a deep blue sky going
+			# peach at the horizon, a little warm haze
+			s.merge({"top": "#2f78d0", "hor": "#ffd6a6", "fog": "#f0d2b2", "fog_d": 0.0008, "sun": 1.3, "sun_col": "#ffd7a0", "sun_el": 30.0,
+				"amb": 0.8, "amb_col": "#c8a88c", "night": 0.0, "neon": 0.2, "wet": 0.0, "sat": 1.12, "exp": 1.0, "planet": false}, true)
+		"nexus" when city_phase() == "day":
+			# GTA V's California by day (owner, Dec 5): bright high sun, a pale blue sky into a white marine haze that softens
+			# the distance (Long Beach), warm light on the stucco
+			s.merge({"top": "#4f8fd2", "hor": "#dfe8ec", "fog": "#cdd8de", "fog_d": 0.0013, "sun": 1.25, "sun_col": "#fff0d6", "sun_el": 54.0,
+				"amb": 0.78, "amb_col": "#a2b6c8", "night": 0.0, "neon": 0.0, "wet": 0.0, "sat": 1.0, "exp": 1.0, "planet": false}, true)
+		"neon-city", "nexus" when city_phase() == "dusk":
+			# the evening between: the sun down on the sea, an orange horizon under violet, the neon and windows coming on
+			s.merge({"top": "#1d1a4a", "hor": "#ff8a52", "fog": "#6a4a5e", "fog_d": 0.0014, "sun": 1.0, "sun_col": "#ff9a5c", "sun_el": 7.0,
+				"amb": 0.6, "amb_col": "#6a5272", "night": 0.4, "neon": 0.8, "wet": 0.2, "sat": 1.08, "exp": 1.0, "planet": false, "sky": "sunset",
+				"sky_set": {"cover": 0.35, "cloud_dark": Color("#3a2440"), "cloud_lit": Color("#ffa060"), "streak": 0.6}}, true)
 		"neon-city":
 			# the owner's Neon boards (Nov 15, NFS night): the moonlit navy sky over a magenta horizon glow, navy light on
 			# the walls (not a violet wash), warm windows and sodium streets with the neon as the accent (Nov 18 pass)
@@ -816,6 +870,13 @@ func _style_for(id: String) -> Dictionary:
 		"thalassia":
 			# the city inside the dome carries its own lights: a dimmer, bluer deep so they read (it was blown out to white)
 			s.merge({"fog": "#07506c", "fog_d": 0.018, "sun": 0.45, "sun_col": "#a8e6ff", "sun_el": 70.0, "amb": 0.45, "amb_col": "#2f86a6", "planet": false, "under": true, "night": 0.6, "exp": 0.8, "tint": Vector3(1.9, 1.8, 1.55)}, true)
+	# the owner's env presets by biome (Dec 5): warm gold for Miami, soft marine haze for Long Beach, crisp tropical light
+	# for the Caribbean — by day (the night keeps its moon)
+	var bp := Switcher.for_land(id)
+	if not bp.is_empty() and float(s.get("night", 0.0)) < 0.5:
+		if String(bp.sun_col) != "":
+			s.sun_col = bp.sun_col
+		s.fog_d = float(s.get("fog_d", 0.0011)) + float(bp.haze)
 	return s
 
 func _build_env() -> void:
@@ -978,6 +1039,12 @@ func _build_ground() -> void:
 	mat.set_shader_parameter("embers", float(_style.get("embers", 0.0)))
 	mat.set_shader_parameter("tint", _style.get("tint", Vector3.ONE))
 	mat.set_shader_parameter("sea", 1.0 if _style.get("under", false) else 0.0)
+	if shore_tex:
+		var sc := Beaches.sand_colour(map_id)
+		mat.set_shader_parameter("shore_tex", shore_tex)
+		mat.set_shader_parameter("shore_on", 1.0)
+		mat.set_shader_parameter("sand_col", Vector3(sc.r, sc.g, sc.b))
+		mat.set_shader_parameter("water_y", _water)
 	# real ground detail (terrain3d.gdshader `detail`); the lowest phone tier keeps the plain palette
 	if ResourceLoader.exists("res://textures/terrain_detail.jpg"):
 		mat.set_shader_parameter("detail", load("res://textures/terrain_detail.jpg"))
@@ -1050,9 +1117,16 @@ func _build_water() -> void:
 		mat.set_shader_parameter("shallow_col", Color(0.12, 0.3, 0.38))
 	elif _style.night > 0.5:
 		mat.set_shader_parameter("deep_col", Color(0.02, 0.03, 0.08))
-		mat.set_shader_parameter("shallow_col", Color(0.05, 0.08, 0.16))
+		# the beaches' shallows still show over the sand under the moon (Neon City's South Beach, Nexus)
+		mat.set_shader_parameter("shallow_col", Beaches.shallow(map_id, true) if shore_n > 0 and Beaches.kind(map_id) != "none" else Color(0.05, 0.08, 0.16))
+	elif Beaches.kind(map_id) != "none" and shore_n > 0:
+		# the beaches' shallows: turquoise over the sand in the warm seas (Aruba, Jamaica), blue-green in the temperate
+		mat.set_shader_parameter("shallow_col", Beaches.shallow(map_id, false))
 	# what the water reflects: the night sky, or the day's blue
 	mat.set_shader_parameter("sky_col", Color(0.06, 0.08, 0.16) if _style.night > 0.5 else Color(0.55, 0.68, 0.82))
+	# the owner's destination switcher (Dec 5): South Beach / Long Beach / the Caribbean / the volcanic badlands presets
+	# set the water by depth and the sand's albedo, wet band and tint
+	Switcher.apply(map_id, mat, _ground_mat, _style.night > 0.5)
 	if map_id == "swamps":
 		mat.set_shader_parameter("wave", 0.25)
 		mat.set_shader_parameter("foam", 0.3)
@@ -1703,6 +1777,8 @@ func _build_trees() -> void:
 			if clear[_cell(lx, lz)] == 1:
 				continue
 			if chance.has(cv) and roll < chance[cv] and trees.size() < TREE_CAP:
+				if shore_n > 0 and Beaches.sand_at(self, lx, lz) > 0.4:
+					continue        # no forest on the sand: the beach grows palms (Beaches.dress)
 				var y := _h(lx, lz)
 				if y >= _water + 0.5:
 					_tree_pts.append(Vector2(lx, lz))
@@ -1737,7 +1813,11 @@ func _build_trees() -> void:
 			var pines := Flora.plant(self, trees)
 			# the deserts keep their baobabs and palms but grow no pines in the sand (a lone green pine stood in the
 			# Wastelands sandstorm, Nov 28 "clean up those scenes"); the root flares go only under the trees that stand
-			if map_id in ["wastelands", "horizon-gate", "solara"] and not pines.is_empty():
+			# Neon City and Nexus are South Beach and California (owner, Dec 3–5): no pine forest by the sea — half the
+			# conifers' places grow palms (thinner, the way palms stand), the rest open ground
+			if map_id in ["neon-city", "nexus"] and not pines.is_empty():
+				_palms(pines, 2)
+			if map_id in ["wastelands", "horizon-gate", "solara", "neon-city", "nexus"] and not pines.is_empty():
 				var gone := {}
 				for t in pines:
 					gone[t.origin] = true
@@ -1777,7 +1857,7 @@ func _build_trees() -> void:
 		_multimesh(cm, shards, mat)
 
 ## the tropical isles grow palms, not oaks: the city's palm model, scaled to 7-11 m, one in three of the forest's places
-func _palms(trees: Array[Transform3D]) -> bool:
+func _palms(trees: Array[Transform3D], every := 3) -> bool:
 	const PALM := "res://models/city/palm.glb"
 	if not ResourceLoader.exists(PALM):
 		return false
@@ -1793,7 +1873,7 @@ func _palms(trees: Array[Transform3D]) -> bool:
 	var lift := Vector3(-(bb.position.x + bb.size.x * 0.5), -bb.position.y, -(bb.position.z + bb.size.z * 0.5)) * k
 	var xf: Array[Transform3D] = []
 	for i in trees.size():
-		if i % 3 != 0:
+		if i % every != 0:
 			continue
 		var t := trees[i]
 		var s := t.basis.get_scale().y
@@ -2237,21 +2317,8 @@ func _floating_extras(floats: Array, rock: Material, grass: Material) -> void:
 	cm2.mesh = caps.commit()
 	cm2.material_override = grass
 	_world.add_child(cm2)
-	# the falls: white water scrolling down, thinning into mist at the foot
-	var fsh := Shader.new()
-	fsh.code = """shader_type spatial;
-render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
-float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float n(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
-void fragment() {
-	float streak = n(vec2(UV.x * 9.0, UV.y * 6.0 - TIME * 1.6)) * 0.7 + n(vec2(UV.x * 23.0, UV.y * 14.0 - TIME * 2.6)) * 0.4;
-	float edge = smoothstep(0.0, 0.2, UV.x) * smoothstep(1.0, 0.8, UV.x);
-	float fade = 1.0 - smoothstep(0.55, 1.0, UV.y);
-	ALBEDO = vec3(0.75, 0.86, 0.95) * streak * edge * fade * 0.9;
-}"""
-	var fm := ShaderMaterial.new()
-	fm.shader = fsh
+	# the falls: streaked white water thinning to spray, they pour off into nothing (scripts/vfx/waterfall_fx.gd)
+	var fm := preload("res://scripts/vfx/waterfall_fx.gd").sheet(true)
 	var fmi := MeshInstance3D.new()
 	fmi.mesh = falls.commit()
 	fmi.material_override = fm
@@ -2634,6 +2701,8 @@ var _cover_w := 0
 func surface(lx: float, lz: float) -> String:
 	if _off_map(lx, lz) or over_water(lx, lz):
 		return "step_water"
+	if shore_n > 0 and Beaches.sand_at(self, lx, lz) > 0.5:
+		return "step_sand"
 	return String(STEP_FOR.get(cover_at(lx, lz), "step"))
 
 ## the map's land cover under a point ("grass", "crop", "dirt" …; "" off the map or without data)
@@ -2689,6 +2758,7 @@ func map_point(lx: float, lz: float) -> Vector2:
 ## the buildings as world boxes (local space, metres from the region centre), for the on-foot movers to slide around
 ## boxes the region's own set pieces add to the walls (region_board.gd: the overlook crag's cliffs)
 var extra_boxes: Array[AABB] = []
+var talus_count := 0   # boulder piles placed (Flora.talus)
 func building_boxes() -> Array[AABB]:
 	var out: Array[AABB] = []
 	if _open_sea:
@@ -2957,6 +3027,10 @@ func _grass_here(lx: float, lz: float) -> bool:
 	var jj := int((lz / _span + 0.5) * (_road_mask_n - 1))
 	if ii < 0 or jj < 0 or ii >= _road_mask_n or jj >= _road_mask_n or _road_mask[jj * _road_mask_n + ii] == 1:
 		return false
+	if shore_n > 0 and Beaches.sand_at(self, lx, lz) > 0.35:
+		return false
+	if shore_n > 0 and absf(_h(lx + 1.0, lz) - _h(lx - 1.0, lz)) + absf(_h(lx, lz + 1.0) - _h(lx, lz - 1.0)) > 2.6:
+		return false        # no blades up a bluff's face (it is rock)
 	return surface(lx, lz) == "step_grass" and _h(lx, lz) > _water + 0.25
 
 ## the generated road network (tools/gen_road_net.gd → data/road_net.json; owner, Nov 23 "Generate roads and highway"):

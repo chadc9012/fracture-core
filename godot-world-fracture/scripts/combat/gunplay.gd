@@ -10,7 +10,8 @@ const Sound := preload("res://scripts/audio/sound.gd")
 
 ## the shot cue per frame (audio/sfx, scripts/build-sfx.py)
 const SHOT_CUES := { "AUTO": "rifle", "SNIPER": "sniper", "FUSION": "fusion", "SMG": "smg", "SHOTGUN": "shotgun", "SIDEARM": "sidearm", "LMG": "lmg", "HEAVY": "heavy",
-	"PISTOL": "sidearm", "MARKSMAN": "sniper", "ROCKET": "", "GL": "", "BOW": "swing" }
+	"PISTOL": "sidearm", "MARKSMAN": "sniper", "ROCKET": "", "GL": "", "BOW": "swing", "COMBAT_SHOTGUN": "shotgun",
+	"AUTO_SHOTGUN": "shotgun", "PULSE": "rifle", "TRACE": "fusion", "HEAVY_SNIPER": "sniper", "RAILGUN": "heavy", "MINIGUN": "lmg" }
 const Weapons := preload("res://scripts/combat/weapons.gd")
 const Grenades := preload("res://scripts/combat/grenades.gd")
 const CloseCombat := preload("res://scripts/combat/close_combat.gd")
@@ -156,7 +157,7 @@ func scavenge(t: Target = null) -> void:
 		var mag := int(f.get("mag", 10))
 		var back := maxi(1, mag / 2)
 		if t != null and t.max_hp > 0.0:
-			var per := Weapons.BASE_DAMAGE * float(f.get("damage", 1.0)) * Weapons.pellets(g.frame) * maxf(g.mult, 0.1)
+			var per := Weapons.BASE_DAMAGE * float(f.get("damage", 1.0)) * Weapons.pellets(g.frame, g.arch) * maxf(g.mult, 0.1)
 			var needed := (t.max_hp + t.shield_max) / maxf(per, 0.1)
 			back = clampi(int(ceil(needed * 2.0)), maxi(1, mag / 2), mag * 2)
 		g.reserve = mini(int(g.reserve) + back, int(f.get("reserve", 0)))
@@ -248,9 +249,9 @@ func take_brick(kind: String) -> bool:
 	for g in guns:
 		if g.ammo != kind:
 			continue
-		var cap := int(Weapons.FRAMES[g.frame].reserve)
+		var cap := int(g.def().reserve)
 		if g.reserve < cap:
-			g.reserve = mini(cap, g.reserve + Weapons.brick_rounds(g.frame))
+			g.reserve = mini(cap, g.reserve + Weapons.brick_rounds(g.frame, g.arch))
 			took = true
 	if took:
 		Sound.sfx("pickup", -6.0)
@@ -263,7 +264,7 @@ func resupply() -> void:
 	for g in guns:
 		var f: Dictionary = Weapons.FRAMES.get(g.frame, {})
 		# special and heavy back up to what they go out with, never down from more
-		g.reserve = maxi(int(g.reserve), Weapons.start_reserve(g.frame)) if g.ammo != "primary" else int(f.get("reserve", g.reserve))
+		g.reserve = maxi(int(g.reserve), Weapons.start_reserve(g.frame, g.arch)) if g.ammo != "primary" else int(f.get("reserve", g.reserve))
 		if not f.has("draw"):
 			g.mag = int(f.get("mag", g.mag))
 		g.cancel_reload()
@@ -664,6 +665,18 @@ func _point_gun(cam: Camera3D) -> void:
 		b = b * Basis(Vector3(0, 0, 1), roll) * Basis(Vector3(1, 0, 0), pitch)
 	if g.frame == "BOW":
 		b = b * Basis(Vector3.UP, PI)     # the built bow faces +Z (string drawn back down -Z); the GLB guns face -Z
+	var fw := -cam.global_transform.basis.z
+	var dt := clampf(get_process_delta_time(), 0.001, 0.1)
+	if _sway_prev != Vector3.ZERO:
+		var d_yaw := atan2(_sway_prev.x, _sway_prev.z) - atan2(fw.x, fw.z)
+		d_yaw = wrapf(d_yaw, -PI, PI)
+		var d_pitch := asin(clampf(fw.y, -1.0, 1.0)) - asin(clampf(_sway_prev.y, -1.0, 1.0))
+		_sway += Vector2(d_yaw, -d_pitch) * 0.6
+	_sway_prev = fw
+	_sway = _sway.limit_length(0.12).lerp(Vector2.ZERO, 1.0 - exp(-12.0 * dt))
+	if g.frame != "BOW":
+		var ads_k := 1.0 - 0.75 * ads
+		b = Basis(Vector3.UP, _sway.x * ads_k) * b * Basis(Vector3(1, 0, 0), _sway.y * ads_k) * Basis(Vector3(0, 0, 1), -_sway.x * 1.6 * ads_k)
 	if _gun_kick > 0.001 and g.frame != "BOW":
 		# the visual kick: muzzle up, the gun back into the hand
 		b = b * Basis(Vector3(1, 0, 0), 0.14 * _gun_kick)
@@ -736,7 +749,7 @@ func set_loadout(list: Array) -> void:
 	guns.clear()
 	for w in list:
 		var f := Weapons.frame_for(w)
-		var g := Weapons.Gun.new(f)
+		var g := Weapons.Gun.new(f, Weapons.arch_for(w))
 		g.label = String(w.name)
 		g.mult = float(w.mult)
 		g.element = String(w.get("element", "BALLISTIC")).to_upper()
@@ -750,7 +763,7 @@ func set_loadout(list: Array) -> void:
 		g.damage_bonus = float(md.get("damage", 1.0))
 		g.handling_bonus = float(md.get("handling", 0.0)) + float(feats.get("handling", 0.0))
 		g.mag = g.mag_max()
-		g.reserve = Weapons.start_reserve(f)
+		g.reserve = Weapons.start_reserve(f, g.arch)
 		g.model = String(w.get("model", ""))
 		guns.append(g)
 	# the worn melee weapon rides the back (gear_store.gd model_for); the save is read here so every view gets it
@@ -900,7 +913,7 @@ func _card() -> void:
 	if not c or not c.has_method("toast") or guns.is_empty() or holstered:
 		return
 	var g: Weapons.Gun = gun()
-	var st := Weapons.stats(g.frame, g.mult, g.element, g.perks)
+	var st := Weapons.stats(g.frame, g.mult, g.element, g.perks, g.arch)
 	var line := "%s · %s" % [g.display_name().to_upper(), st.category]
 	if g.element != "BALLISTIC":
 		line += " · " + g.element
@@ -1001,7 +1014,7 @@ func step(dt: float, cam: Camera3D, trigger: bool, reload: bool, moving_speed: f
 		if gun().def().has("projectile"):
 			_launch(cam)
 			continue
-		for k in Weapons.pellets(gun().frame):
+		for k in Weapons.pellets(gun().frame, gun().arch):
 			_fire_one(cam, moving_speed)
 		if not gun().def().has("draw"):
 			_eject(cam)
@@ -1106,7 +1119,7 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 		var head := not cover and end.y > hit_t.box.position.y + hit_t.box.size.y * 0.82
 		var g: Weapons.Gun = gun()
 		var el := Weapons.element_of(g.element)
-		var dmg: float = Weapons.damage(g.frame, dist, head) * g.damage_mult() * (MARK_MULT if hit_t.mark > 0.0 else 1.0)
+		var dmg: float = Weapons.damage(g.frame, dist, head, g.arch) * g.damage_mult() * (MARK_MULT if hit_t.mark > 0.0 else 1.0)
 		if g.def().has("draw"):
 			dmg *= g.last_charge
 		if not cover:
@@ -1147,6 +1160,37 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 		Sound.sfx_at("headshot" if head else "hit", end, from, -3.0)
 		if hit_t.hp <= 0.0:
 			_down_target(hit_t, end, head)
+		# a railgun slug or a heavy sniper round goes on through: the next bodies along the same line, short of a wall
+		var pierce := int(g.def().get("pierce", 0))
+		if pierce > 0:
+			_pierce(from, dir, hit_t, pierce, dmg * 0.85)
+
+## the bodies behind the first one along a piercing bolt, up to `n` more, each taking `dmg` (body shots), stopping at a wall
+func _pierce(from: Vector3, dir: Vector3, first: Target, n: int, dmg: float) -> void:
+	var wall := 400.0
+	for b in obstacles:
+		var p: Variant = b.intersects_ray(from, dir)
+		if p != null and not (first and b == first.box):
+			var dd := from.distance_to(p)
+			if dd > from.distance_to(first.box.get_center()) + 0.5:
+				wall = minf(wall, dd)
+	var along: Array = []
+	for t in targets:
+		if t == first or not t.alive() or t.has_meta("cover_box") or t.has_meta("prop"):
+			continue
+		var p2: Variant = t.box.intersects_ray(from, dir)
+		if p2 != null and from.distance_to(p2) < wall:
+			along.append([from.distance_to(p2), t])
+	along.sort_custom(func(a, b): return a[0] < b[0])
+	for k in mini(n, along.size()):
+		var t2: Target = along[k][1]
+		t2.take(dmg, false, 1.5)
+		hits_landed += 1
+		hit.emit(t2, dmg, false)
+		var at: Vector3 = from + dir * float(along[k][0])
+		spark(at, true, Color(t2.get_meta("blood", Color(0.85, 0.1, 0.08))))
+		if t2.hp <= 0.0:
+			_down_target(t2, at, false)
 
 ## a foe down to a gun: the count, the sound, the resupply, the perks that feed on kills (and burst on precision ones)
 func _down_target(t: Target, at: Vector3, head: bool) -> void:
@@ -1176,12 +1220,16 @@ func _down_target(t: Target, at: Vector3, head: bool) -> void:
 ## Recoil control (Dec 3): crouched the kick is a fifth less (CoD's crouch-spray); and on top of the aim's kick a VISUAL
 ## kick that never moves the aim — the gun in hand punches back and its muzzle rises (`_gun_kick`), the camera rolls a
 ## hair (operator_player.gd visual_kick) — so a gun feels heavy without being harder to hold on target
-const GUN_PUNCH := { "SNIPER": 1.0, "SHOTGUN": 1.0, "HEAVY": 1.0, "FUSION": 0.8, "LMG": 0.55, "AUTO": 0.45, "SMG": 0.35, "SIDEARM": 0.6, "PISTOL": 0.6 }
+const GUN_PUNCH := { "HEAVY_SNIPER": 1.0, "RAILGUN": 1.0, "COMBAT_SHOTGUN": 0.9, "AUTO_SHOTGUN": 0.7, "MINIGUN": 0.4, "PULSE": 0.5, "TRACE": 0.15, "SNIPER": 1.0, "SHOTGUN": 1.0, "HEAVY": 1.0, "FUSION": 0.8, "LMG": 0.55, "AUTO": 0.45, "SMG": 0.35, "SIDEARM": 0.6, "PISTOL": 0.6 }
 var _gun_kick := 0.0
+## the gun's sway (owner, Dec 5, after an ADS-sway sketch): turning the camera, the gun in hand trails the turn a touch
+## and tilts into it, then springs back; a quarter of that down the sights so the aim stays steady
+var _sway := Vector2.ZERO        # x: yaw lag, y: pitch lag (radians)
+var _sway_prev := Vector3.ZERO   # last frame's camera forward
 
 func _kick() -> void:
 	var g: Weapons.Gun = gun()
-	var k := Weapons.recoil_kick(g.frame, g.shot_i, ads > 0.5, g.stability_bonus())
+	var k := Weapons.recoil_kick(g.frame, g.shot_i, ads > 0.5, g.stability_bonus(), g.arch)
 	if "crouched" in player and bool(player.crouched):
 		k *= 0.8
 	player.recoil = minf(player.recoil + k.y, 0.25)

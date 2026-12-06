@@ -197,6 +197,14 @@ var _fov_applied := 0.0
 var _dip := 0.0
 var _dip_v := 0.0
 var _cam_len := -1.0
+## the seat hand-off (owner, Dec 5): getting into or out of a vehicle eases the camera's pivot and distance from where
+## they were to the new ones over HAND_OFF seconds (smoothstep), instead of snapping to the roof or to the kerb
+const HAND_OFF := 0.4
+var _hand_t := 1.0
+var _hand_pivot := Vector3.ZERO
+var _hand_dist := 0.0
+var _last_pivot := Vector3.INF
+var _last_dist := 0.0
 ## a quick view tick (degrees, eases back): a kill confirmed zooms in a hair (gunplay.gd)
 var _punch := 0.0
 ## the aim assist's slowdown (gunplay.gd sets it each frame from aim_assist.gd; 1 = untouched) and this frame's look drag
@@ -1072,6 +1080,14 @@ func _animate(speed: float, sprint: bool) -> void:
 	else:
 		anim.speed_scale = 1.0
 
+## start an eased camera hand-off from the view as it is now (street_slice.gd: enter_car / exit_car)
+func hand_off() -> void:
+	if _last_pivot == Vector3.INF:
+		return
+	_hand_t = 0.0
+	_hand_pivot = _last_pivot
+	_hand_dist = _last_dist
+
 func _place_camera(dt: float) -> void:
 	if not cam:
 		return
@@ -1082,10 +1098,18 @@ func _place_camera(dt: float) -> void:
 		_dip_v += (-DIP_W * DIP_W * _dip - 2.0 * DIP_W * _dip_v) * h
 		_dip += _dip_v * h
 	var pivot := position + cam_pivot - Vector3(0, 0.5 * _crouch_k, 0) + Vector3(0, _dip, 0)
+	var dist := cam_dist
+	if _hand_t < 1.0:
+		_hand_t = minf(1.0, _hand_t + minf(dt, 0.1) / HAND_OFF)
+		var e := _hand_t * _hand_t * (3.0 - 2.0 * _hand_t)
+		pivot = _hand_pivot.lerp(pivot, e)
+		dist = lerpf(_hand_dist, cam_dist, e)
+	_last_pivot = pivot
+	_last_dist = dist
 	var pitch := clampf(cam_pitch + recoil, -0.9, 0.6)
 	var back := Vector3(sin(cam_yaw) * cos(pitch), -sin(pitch), cos(cam_yaw) * cos(pitch))
 	var side := Vector3(cos(cam_yaw), 0, -sin(cam_yaw)) * CAM_SIDE
-	var want := pivot + back * cam_dist * (1.0 - 0.4 * ads_blend) + side * (1.0 + 0.3 * ads_blend)
+	var want := pivot + back * dist * (1.0 - 0.4 * ads_blend) + side * (1.0 + 0.3 * ads_blend)
 	# keep the camera out of the walls: pull it in along the bounds, and never below the ground
 	want.x = clampf(want.x, bounds.position.x + 0.3, bounds.end.x - 0.3)
 	want.z = clampf(want.z, bounds.position.y + 0.3, bounds.end.y - 0.3)

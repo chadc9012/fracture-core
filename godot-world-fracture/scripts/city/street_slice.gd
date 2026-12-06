@@ -2749,7 +2749,9 @@ func _doors() -> void:
 		holder.position = pos
 		holder.rotation.y = PI * 0.5 if side < 0 else -PI * 0.5
 		world.add_child(holder)
-		match kind:
+		# the casino's front (casino_frontage.gd) is its door: glass doors under the named canopy; no marker over it
+		var fronted := String(d.id) == "casino" and _casino_front != null
+		match kind if not fronted else "fronted":
 			"door":
 				_box(Vector3(2.2, 3.2, 0.3), Vector3(0, 1.6, -1.0), flat(Color(0.08, 0.08, 0.1), 0.5, 0.3), holder)
 				_box(Vector3(1.6, 2.6, 0.08), Vector3(0, 1.3, -0.85), _neon_mat(col * 0.6, 1.2), holder)
@@ -2783,7 +2785,7 @@ func _doors() -> void:
 			"portal":
 				# the Rift Gate: a ring standing on the walk with a live vortex in it (scripts/vfx/fx.gd)
 				holder.add_child(preload("res://scripts/vfx/fx.gd").portal(1.7, col))
-		if kind != "none":
+		if kind != "none" and not fronted:
 			var name_l := Label3D.new()
 			name_l.text = String(d.label)
 			name_l.font_size = 64
@@ -3197,6 +3199,7 @@ func enter_car(c: Node3D) -> void:
 				wear.append("helmet")
 				operator.rig.look.wear = wear
 				operator.rig._wear()
+	operator.hand_off()
 	operator.cam_dist = 14.0 if Handling.BY_ID.has(id) else (7.0 if _bike else 9.0)
 	operator.cam_pivot = Vector3(0, 3.2 if Handling.BY_ID.has(id) else 2.4, 0)
 	operator.cam_yaw = c.rotation.y
@@ -3222,6 +3225,23 @@ func enter_car(c: Node3D) -> void:
 		controls._enter_button.text = "EXIT"
 		controls._enter_button.visible = true
 
+## where to step out (owner, Dec 5): the kerb side first, then the road side, behind, in front — the first spot inside
+## the street and clear of every box (walls, posts, parked cars); the kerb side if none is clear
+func _exit_spot(at: Vector3, f: Vector3, side: Vector3) -> Vector3:
+	var tries: Array[Vector3] = [at + side * -2.3, at + side * 2.3, at - f * 3.4, at + f * 3.4, at + side * -3.2 - f * 1.5]
+	for p: Vector3 in tries:
+		if not operator.bounds.has_point(Vector2(p.x, p.z)):
+			continue
+		var clear := true
+		for b: AABB in operator.obstacles:
+			var g := b.grow(0.4)
+			if p.x > g.position.x and p.x < g.end.x and p.z > g.position.z and p.z < g.end.z and g.end.y > at.y and g.position.y < at.y + 1.8:
+				clear = false
+				break
+		if clear:
+			return p
+	return tries[0]
+
 func exit_car() -> void:
 	if life:
 		life.on_exit()
@@ -3238,7 +3258,8 @@ func exit_car() -> void:
 	var own := int(c.get_meta("box_index", -1))
 	if own >= 0:
 		operator.obstacles[own] = car.box()
-	operator.position = c.position + side * -2.3
+	operator.hand_off()
+	operator.position = _exit_spot(c.position, f, side)
 	operator.position.y = operator.ground_at.call(operator.position.x, operator.position.z)
 	operator.velocity = Vector3.ZERO
 	operator.heading = c.rotation.y + PI   # the body faces +z at heading 0; the car's nose is -z

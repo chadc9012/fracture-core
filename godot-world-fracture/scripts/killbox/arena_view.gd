@@ -27,6 +27,7 @@ const OutfitLook := preload("res://scripts/gear/outfit_look.gd")
 const PROFILE := "user://profile.json"
 const BOT_TYPES := ["scout", "elite", "marksman", "scout", "executor"]
 ## the palette per arena `look` (killbox-arenas.ts): neon trim colours, the facade and roof tones, the sign text
+const StreetDress := preload("res://scripts/killbox/street_dress.gd")
 const LOOKS := {
 	"neon-rooftops": { "trim": [Color(1.0, 0.18, 0.62), Color(0.15, 0.85, 1.0), Color(0.62, 0.3, 1.0), Color(1.0, 0.62, 0.15), Color(0.25, 1.0, 0.55)], "facade": Color(0.1, 0.1, 0.14), "roof": Color(0.12, 0.12, 0.15), "sky": Color(0.03, 0.02, 0.07), "fog": Color(0.2, 0.12, 0.35), "sign": "KAIJU", "sign_color": Color(1.0, 0.18, 0.62) },
 	"nexus-grid": { "trim": [Color(0.2, 0.9, 1.0), Color(0.6, 0.95, 1.0), Color(0.3, 0.6, 1.0)], "facade": Color(0.08, 0.1, 0.14), "roof": Color(0.1, 0.12, 0.16), "sky": Color(0.01, 0.03, 0.06), "fog": Color(0.08, 0.2, 0.3), "sign": "NEXUS UPLINK", "sign_color": Color(0.2, 0.9, 1.0) },
@@ -42,6 +43,7 @@ const LOOKS := {
 	"sanctum": { "trim": [Color(1.0, 0.8, 0.35), Color(0.3, 0.95, 0.85), Color(0.95, 0.9, 1.0)], "facade": Color(0.5, 0.46, 0.42), "roof": Color(0.46, 0.43, 0.42), "sky": Color(0.07, 0.06, 0.26), "fog": Color(0.5, 0.3, 0.42), "sign": "SANCTUM", "sign_color": Color(1.0, 0.8, 0.35) },
 	"rig": { "trim": [Color(1.0, 0.5, 0.1), Color(1.0, 0.85, 0.2), Color(0.3, 0.85, 1.0)], "facade": Color(0.25, 0.27, 0.3), "roof": Color(0.3, 0.31, 0.33), "sky": Color(0.12, 0.1, 0.3), "fog": Color(0.95, 0.5, 0.28), "sign": "RIG NINE", "sign_color": Color(1.0, 0.5, 0.1) },
 	"void-rift": { "trim": [Color(0.78, 0.42, 1.0), Color(0.5, 0.96, 1.0), Color(1.0, 0.23, 0.85)], "facade": Color(0.23, 0.19, 0.25), "roof": Color(0.17, 0.17, 0.19), "sky": Color(0.05, 0.0, 0.1), "fog": Color(0.2, 0.06, 0.3), "sign": "NULL RIFT", "sign_color": Color(0.78, 0.42, 1.0) },
+	"neon-skyline": { "trim": [Color(1.0, 0.2, 0.75), Color(0.2, 0.85, 1.0), Color(0.65, 0.35, 1.0), Color(1.0, 0.65, 0.2)], "facade": Color(0.09, 0.09, 0.13), "roof": Color(0.13, 0.13, 0.16), "sky": Color(0.012, 0.016, 0.028), "fog": Color(0.2, 0.16, 0.13), "sign": "NEON SKYLINE", "sign_color": Color(1.0, 0.2, 0.75) },
 	"prime-roof": { "trim": [Color(0.75, 0.3, 1.0), Color(1.0, 0.3, 0.5), Color(0.4, 0.5, 1.0)], "facade": Color(0.09, 0.07, 0.13), "roof": Color(0.11, 0.1, 0.15), "sky": Color(0.04, 0.01, 0.07), "fog": Color(0.22, 0.1, 0.32), "sign": "KILLBOX PRIME", "sign_color": Color(0.75, 0.3, 1.0) },
 }
 
@@ -211,6 +213,8 @@ func _start() -> void:
 	_roofs()
 	_walks()
 	_cover()
+	if Look.scene(String(arena.def.look)).get("streets", false):
+		StreetDress.build(self)   # the city-street dressing (Neon Skyline, Dec 5)
 	_signs()
 	_shifters()
 	_zones()
@@ -377,7 +381,7 @@ func _roofs() -> void:
 		for edge in [[Vector3(c.x, 0, float(r.z0)), Vector3(w, 0.05, 0.08)], [Vector3(c.x, 0, float(r.z1)), Vector3(w, 0.05, 0.08)], [Vector3(float(r.x0), 0, c.z), Vector3(0.08, 0.05, d)], [Vector3(float(r.x1), 0, c.z), Vector3(0.08, 0.05, d)]]:
 			var mi := _box(edge[1], Vector3((edge[0] as Vector3).x, float(r.top) + 1.1, (edge[0] as Vector3).z), _mat(neon, 0.4, 0.0, 3.5))
 			signs.append(mi)
-	var concrete := _mat(Color(0.3, 0.3, 0.33), 0.8)
+	var concrete: Material = _cover_mat("concrete_wall_008", Color(0.46, 0.46, 0.5), 4.0, Color(0.3, 0.3, 0.33), 0.8)   # cast concrete, real scan
 	var ledge_skin := String(Look.scene(String(arena.def.look)).get("ledge", ""))
 	var shed := Look.facade(look, 0.1, 0.5)
 	shed.set_shader_parameter("floor_h", 3.6)
@@ -397,6 +401,8 @@ func _walks() -> void:
 	var steel := _mat(Color(0.35, 0.37, 0.4), 0.5, 0.6)
 	var grate := Look.grate()
 	for w in arena.def.walks:
+		if _streets() and absf(float(w.topB) - float(w.top)) > 0.2:
+			continue   # a city stair: street_dress.gd draws its treads, stringers and balustrades
 		var q := Arena._walk_rect(w)
 		var lo := float(w.top)
 		var hi := float(w.topB)
@@ -432,6 +438,8 @@ func _cover() -> void:
 		var top: float = arena.surface_at(float(c.x), float(c.z))
 		if top == -INF:
 			top = 0.0
+		if c.kind == "car" or (_streets() and StreetDress.DRAWN.has(String(c.kind))):
+			continue   # drawn by street_dress.gd (a fleet car, a CC0 street-furniture model, the holo statue); the box stays the solid
 		var m: Material = mats.get(String(c.kind), mats.crate)
 		if Arena.breakable(String(c.kind)):
 			_breakable_cover(c, top, m)
@@ -540,16 +548,24 @@ func _signs() -> void:
 		sign_lights.append(l)
 
 ## the moving cover: data pillars (Fracture Floor) / glass walls (Killbox Prime) that stand in one phase of the event
+func _streets() -> bool:
+	return bool(Look.scene(String(arena.def.look)).get("streets", false))
+
 func _shifters() -> void:
-	var glass := _mat(Color(0.5, 0.85, 1.0, 0.4), 0.1, 0.2, 0.25)
-	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	var glass: Material = _mat(Color(0.5, 0.85, 1.0, 0.4), 0.1, 0.2, 0.25)
+	(glass as StandardMaterial3D).transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	var shutter: Material = glass
+	if _streets():
+		# on a city street: a scanning hologram wall, and a ribbed steel security shutter
+		glass = StreetDress.holo_wall(look.trim[1])
+		shutter = Look.ribbed(Color(0.42, 0.44, 0.48))
 	for sh in arena.def.get("shifters", []):
 		var top: float = arena.surface_at(float(sh.x), float(sh.z))
 		if top == -INF:
 			top = 0.0
 		var h := float(sh.h)
 		var up := String(sh.phase) == "up"
-		var mi := _box(Vector3(float(sh.w), h, float(sh.d)), Vector3(float(sh.x), top + h / 2.0, float(sh.z)), glass)
+		var mi := _box(Vector3(float(sh.w), h, float(sh.d)), Vector3(float(sh.x), top + h / 2.0, float(sh.z)), glass if up else shutter)
 		var lid := _box(Vector3(float(sh.w), 0.06, float(sh.d)), Vector3(0, h / 2.0, 0), _mat(look.trim[0], 0.4, 0.0, 2.5))
 		lid.reparent(mi)
 		lid.position = Vector3(0, h / 2.0, 0)
@@ -591,7 +607,7 @@ func _set_event(on: bool) -> void:
 	if float(f.get("visibility", 1.0)) < 1.0:
 		for s in signs:
 			if is_instance_valid(s):   # a broken crate's lights went with it
-				(s as MeshInstance3D).visible = not on
+				(s as Node3D).visible = not on
 		for l in sign_lights:
 			(l as OmniLight3D).light_energy = 0.3 if on else 2.5
 	if not _shifter_nodes.is_empty():

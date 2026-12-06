@@ -7,8 +7,13 @@ extends RefCounted
 ## set's look a slot wears (the numbers never change). Drops come from the catalogue's loot and boss pools. Pure: the save is
 ## a Dictionary passed in and out, so tests/gear/gear_store_test.gd runs headless.
 
+const Weapons := preload("res://scripts/combat/weapons.gd")
+
 const PATH := "user://inventory.json"
 const DATA := "res://data/gear.json"
+## the Godot-only weapon lines (Dec 5, Destiny's frame families): named guns with a family, merged into the catalogue's
+## weapons at load — kept apart so a re-export of gear.json from the web catalogue never drops them
+const LINES := "res://data/weapon_lines.json"
 const WEAPON_SLOTS := ["primary", "secondary", "heavy", "melee"]
 const ARMOR_SLOTS := ["helmet", "chest", "gauntlets", "legs", "classItem"]
 const SLOT_NAME := { "primary": "Primary", "secondary": "Special", "heavy": "Heavy", "melee": "Melee", "helmet": "Helmet", "chest": "Chest", "gauntlets": "Gauntlets", "legs": "Legs", "classItem": "Class Item" }
@@ -17,15 +22,21 @@ const SLOT_NAME := { "primary": "Primary", "secondary": "Special", "heavy": "Hea
 ## green-ammo guns (shotguns, snipers, fusion rifles, grenade launchers), the HEAVY slot the purple-ammo ones (machine
 ## guns, heavy cannons, rockets). An item's slot follows its frame: the catalogue and old saves are sorted on load.
 const SLOT_FRAMES := {
-	"primary": ["AUTO", "SMG", "SIDEARM", "PISTOL", "MARKSMAN", "BOW"],
-	"secondary": ["SHOTGUN", "SNIPER", "FUSION", "GL"],
-	"heavy": ["LMG", "HEAVY", "ROCKET"],
+	"primary": ["AUTO", "SMG", "SIDEARM", "PISTOL", "MARKSMAN", "BOW", "PULSE"],
+	"secondary": ["SHOTGUN", "SNIPER", "FUSION", "GL", "COMBAT_SHOTGUN", "AUTO_SHOTGUN", "TRACE"],
+	"heavy": ["LMG", "HEAVY", "ROCKET", "HEAVY_SNIPER", "RAILGUN", "MINIGUN"],
 }
 ## the ammo each slot fires, and its colour on the HUD and the bricks (white / green / purple)
 const AMMO := { "primary": "primary", "secondary": "special", "heavy": "heavy" }
 
 ## the gun slot a frame belongs in ("" for a frame no slot takes)
-static func slot_for_frame(frame: String) -> String:
+static func slot_for_frame(frame: String, arch := "") -> String:
+	# a family that moves a gun to another ammo moves it to that ammo's slot (a linear fusion / drum launcher: heavy)
+	var fam: Dictionary = (Weapons.ARCHETYPES.get(frame, {}) as Dictionary).get(arch, {})
+	if fam.has("ammo"):
+		for sl in AMMO:
+			if AMMO[sl] == String(fam.ammo):
+				return sl
 	for slot in SLOT_FRAMES:
 		if frame in (SLOT_FRAMES[slot] as Array):
 			return slot
@@ -37,7 +48,7 @@ static func reslot(it: Dictionary) -> void:
 		it.frame = "SHOTGUN"
 		it.cls = "shotgun"
 	if str(it.get("slot", "")) in ["primary", "secondary", "heavy"]:
-		var want := slot_for_frame(str(it.get("frame", "")))
+		var want := slot_for_frame(str(it.get("frame", "")), str(it.get("arch", "")))
 		if want != "":
 			it.slot = want
 
@@ -52,6 +63,21 @@ static func data() -> Dictionary:
 			var d: Variant = JSON.parse_string(f.get_as_text())
 			if d is Dictionary:
 				_data = d
+				var lf := FileAccess.open(LINES, FileAccess.READ)
+				if lf:
+					var ld: Variant = JSON.parse_string(lf.get_as_text())
+					if ld is Dictionary:
+						var have := {}
+						for it in _data.get("weapons", []):
+							have[str(it.get("id", ""))] = true
+						for it in ld.get("weapons", []):
+							if it is Dictionary and not have.has(str(it.get("id", ""))):
+								(_data["weapons"] as Array).append(it)
+						var labels: Dictionary = _data.get("classLabel", {})
+						for k in (ld.get("classLabel", {}) as Dictionary):
+							if not labels.has(k):
+								labels[k] = ld.classLabel[k]
+						_data["classLabel"] = labels
 				for k in ["starter", "weapons"]:
 					for it in _data.get(k, []):
 						if it is Dictionary:
@@ -316,6 +342,9 @@ static func model_for(it: Dictionary) -> String:
 		pick = str(_wm.exotic.file)
 	else:
 		var key := "melee" if str(it.get("slot", "")) == "melee" else str(it.get("frame", ""))
+		# a melee class with models of its own (the energy blade, Dec 5) shows one of those
+		if key == "melee" and (_wm.get("frames", {}) as Dictionary).has("melee:" + str(it.get("cls", ""))):
+			key = "melee:" + str(it.get("cls", ""))
 		var list: Array = (_wm.get("frames", {}) as Dictionary).get(key, [])
 		var have: Array = list.filter(func(m: Variant) -> bool: return ResourceLoader.exists(WEAPON_DIR + str(m)))
 		if not have.is_empty():
@@ -329,7 +358,7 @@ static func loadout(d: Dictionary) -> Array:
 		var it := worn(d, slot)
 		if not it.is_empty():
 			out.append({ "slot": slot, "id": it.id, "name": it.name, "frame": str(it.get("frame", "AUTO")), "power": float(it.power), "mult": damage_mult(float(it.power)), "cls": str(it.get("cls", "")),
-				"element": str(it.get("element", "BALLISTIC")), "rarity": str(it.get("rarity", "")), "mod": str(it.get("mod", "")), "model": model_for(it) })
+				"element": str(it.get("element", "BALLISTIC")), "rarity": str(it.get("rarity", "")), "mod": str(it.get("mod", "")), "model": model_for(it), "arch": str(it.get("arch", "")) })
 	return out
 
 ## a drop from the catalogue: enemies roll the loot pool, elites and bosses the boss pool too; `roll` is one uniform 0..1.
