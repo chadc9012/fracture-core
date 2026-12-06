@@ -1,22 +1,24 @@
-"""Chapter 1 — The Awakening, Missions 6–10: the owner's full scripts (Dec 6, docs/story/fracture-descent/
-mission-06-the-first-siege.txt, mission-07-beneath-the-ashes.txt, missions-08-10-chapter-1-finale.txt), every spoken line
-verbatim and in the script's order. Missions 2–5 are still the earlier screenplays in tools/campaign/aftershock.py until
-the owner's new scripts for them arrive.
+"""Chapter 1 — The Awakening, Missions 2–10: the owner's full scripts (Dec 6, docs/story/fracture-descent/:
+chat-2-expand-storyline-integration.txt for Missions 2–4, mission-06-the-first-siege.txt, mission-07-beneath-the-ashes.txt,
+missions-08-10-chapter-1-finale.txt), every spoken line verbatim and in the script's order. Mission 1 is Mission 01
+(scripts/mission/mission_01.gd). Mission 5's full script has not arrived: it plays as a bridge built from the beats and
+the lines the owner's continuity bible gives it, until the script comes.
 
-The cast from Mission 6 (owner, Dec 6: the new cast replaces the old): Lieutenant Mara Voss (MARA; not the Mission 01
-neighbour), Sergeant Elias Rook (ROOK), Captain Cole (COLE, dies in Mission 6 and stays dead), Commander Sera Kade (KADE,
-from Mission 8), NOVA, the First Keeper (Mission 9 on), the Harbinger.
+The cast (owner, Dec 6: the new cast replaces the old): Captain Cole (COLE, met at Haven-01 in Mission 2, dies in
+Mission 6 and stays dead), Lieutenant Mara Voss (MARA; not the Mission 01 neighbour) and Sergeant Elias Rook (ROOK), both
+from Mission 3, Commander Sera Kade (KADE, from Mission 8), NOVA, the First Keeper (Mission 9 on), the Harbinger.
 
 Each chapter is one of the runner's kinds (scripts/mission/campaign.gd): its scene's lines open it, its objective is
 played, its after-lines close it. Two fields the scripts asked for:
   radio  lines called out DURING the objective (the scripts' battlefield dialogue), spoken one by one as the fight goes
   music  the chapter's cue in this mission's own score (scripts/audio/score.gd, data/music/score.json): every mission
          has its own music, every action scene its own cue (owner, Dec 6)
-On-screen read-outs (terminal and archive text the scripts show) are TERMINAL lines: captions, never voiced.
+On-screen read-outs (terminal and archive text the scripts show) are TERMINAL lines.
 
-The bosses: the Siege Beast and the Harbinger (story bosses, boss.gd STORY), the Research Guardian (Mission 7), the Relay
-Guardian (Mission 8), the Outer Seal Guardian (Mission 9). All are campaign bosses, never one-claim unique encounters.
-Aetherion (Missions 9–10) is played on Skyhaven's highlands (the abbey is the ancient structure)."""
+The bosses, all campaign bosses (never one-claim unique encounters): Mission 2's heavy attacker (the Fracture
+Executioner's hull), the Watcher Sentinel (Mission 3), the Fracture Guardian (Mission 4), the Siege Beast and the
+Harbinger (Mission 6), the Research Guardian (Mission 7), the Relay Guardian (Mission 8), the Outer Seal Guardian
+(Mission 9). Aetherion (Missions 9–10) is played on Skyhaven's highlands (the abbey is the ancient structure)."""
 from common import *
 
 CHAPTER = (1, "The Awakening")
@@ -25,6 +27,10 @@ MARA, ROOK, KADE = "MARA", "ROOK", "KADE"
 FK = "THE FIRST KEEPER"
 TERM = "TERMINAL"
 UV = "UNKNOWN VOICE"
+# Missions 2–4's people
+SURV, OFF, OFF2, MILOFF, WOMAN = "SURVIVOR", "OFFICER", "SECOND OFFICER", "MILITARY OFFICER", "WOMAN"
+TECH, UCMD, TRANSPORT, UMIL = "RECORDED TECHNICIAN", "UNKNOWN COMMANDER", "TRANSPORT SYSTEM", "UNKNOWN MILITARY VOICE"
+DIR, FSYS = "FACILITY DIRECTOR", "FACILITY SYSTEM"
 
 
 def T(*texts):
@@ -33,6 +39,500 @@ def T(*texts):
 
 
 MISSIONS = [
+    # =========================================================================================== MISSION 2
+    {"id": "02", "title": "No Way Back", "region": "Nexus City — the transit network and Haven-01", "world": "nexus",
+     "beat": "Survival / rescue / first major combat operation", "chapters": [
+        {"id": "02A", "title": "The Stalled Transport", "location": "NEXUS CITY — UNDERGROUND TRANSIT NETWORK", "kind": "cutscene",
+         "start": "terminal:nexus", "music": "stalled_transport",
+         "open": L(O, "How far are we from the surface?")
+         + L(N, "Approximately six hundred meters.")
+         + L(O, "And where are we going?")
+         + L(N, "An emergency evacuation center. Its last broadcast identified it as a protected civilian location.")
+         + L(O, "Last broadcast?")
+         + L(N, "That was seventeen minutes ago.")
+         + L(O, "Why didn't you say that?")
+         + L(N, "Because I was attempting to establish whether the signal was still valid.")
+         + L(TRANSPORT, "WARNING. TRACK OBSTRUCTION DETECTED.")
+         + L(SURV, "What's happening?")
+         + L(N, "Something is moving through the tunnel."),
+         "close": []},
+        {"id": "02B", "title": "Restore the Transport", "location": "THE MAINTENANCE TRANSPORT — REAR CARRIAGE", "kind": "hack", "amount": 2,
+         "label": "Reroute auxiliary power and release the emergency door", "music": "stalled_transport",
+         "open": L(SURV, "Help me! I can't move my leg!")
+         + L(O, "Did you see that?")
+         + L(SURV, "See what?")
+         + L(N, "Your energy output increased.")
+         + L(O, "Can you stop talking like I'm a science experiment?")
+         + L(N, "I'm trying to understand what happened to you.")
+         + L(O, "Get in line."),
+         "close": []},
+        {"id": "02C", "title": "The Abandoned Maintenance Tunnel", "location": "THE MAINTENANCE PASSAGE", "kind": "trace",
+         "label": "Lead the survivors to the maintenance access point", "music": "maintenance_tunnel",
+         "open": L(N, "There's an active signal beyond this passage.")
+         + L(O, "Emergency services?")
+         + L(N, "Possibly.")
+         + L(O, "Possibly isn't good enough.")
+         + L(N, "It's better than having no signal."),
+         "close": L(N, "These structures are responding to something.")
+         + L(O, "Something like what?")
+         + L(N, "I don't know. But they weren't here before.")
+         + L(TECH, "Maintenance log, 06:42. We're getting another power fluctuation from the lower access network. That's the third one this week. Control says it's a sensor problem, but the readings don't look electrical.",
+             "There's something wrong with the space down here. I know how that sounds. I'm just saying somebody needs to come look at it.")},
+        {"id": "02D", "title": "First Organized Resistance", "location": "UNDERGROUND TRANSIT JUNCTION — THE BARRICADE", "kind": "survive", "amount": 60,
+         "label": "Help secure the evacuation junction", "music": "junction_defense",
+         "open": L(OFF, "Hold it! Stop right there!")
+         + L(O, "We're civilians. We need help.")
+         + L(OFF, "Anybody bitten? Any of you exposed to those things?")
+         + L(O, "We came through the maintenance tunnel. Something attacked the transport.")
+         + L(OFF, "How many?")
+         + L(O, "I don't know.")
+         + L(OFF2, "Get them behind the barricade. We don't have time."),
+         "close": []},
+        {"id": "02E", "title": "The Final Obstruction", "location": "UNDERGROUND TRANSIT JUNCTION", "kind": "kills", "amount": 4,
+         "label": "Bring down the larger creature with the defenders", "music": "junction_defense",
+         "open": [],
+         "close": L(OFF, "What the hell are you?")
+         + L(O, "I'm the person who just helped you.")
+         + L(OFF, "Fair enough.")},
+        {"id": "02F", "title": "The Evacuation Broadcast", "location": "UNDERGROUND TRANSIT JUNCTION", "kind": "cutscene", "music": "evacuation_broadcast",
+         "open": L(UCMD, "All surviving civilian units, this is Haven control. If you can hear this transmission, proceed to the western civic evacuation district. Repeat, proceed to the western civic evacuation district.")
+         + L(OFF, "Haven-01.")
+         + L(O, "What's Haven-01?")
+         + L(OFF, "Temporary civilian shelter. Security command established it near the western district.")
+         + L(O, "How far?")
+         + L(OFF, "Normally? Ten minutes.")
+         + L(OFF, "Today? Depends on what's waiting outside.")
+         + L(N, "That location has the strongest surviving emergency network in this area.")
+         + L(O, "Then that's where we're going.")
+         + L(OFF, "You can help us get these people there. We have wounded, and our route is compromised.")
+         + L(O, "I'm not a soldier.")
+         + L(OFF, "Neither am I. Not anymore."),
+         "close": []},
+        {"id": "02G", "title": "The Surface Route", "location": "NEXUS CITY — STREET LEVEL", "kind": "reach", "to": "nexus-central-plaza",
+         "label": "Reach the western evacuation district", "music": "surface_route",
+         "open": L(O, "That thing is still growing.")
+         + L(N, "Yes.")
+         + L(O, "Can it be stopped?")
+         + L(N, "I don't know.")
+         + L(O, "You're really not good at reassuring people.")
+         + L(N, "False reassurance would be worse."),
+         "close": []},
+        {"id": "02H", "title": "The Larger Military Response", "location": "THE EMERGENCY CHECKPOINT", "kind": "talk", "who": OFF, "to": "nexus-bastion",
+         "label": "Reach the emergency checkpoint", "music": "surface_route",
+         "open": [],
+         "close": L(MILOFF, "Command, this is Western Perimeter. We have multiple civilian groups inbound. Requesting additional transport and medical support.")
+         + L(MILOFF, "Command, do you copy?")
+         + L(OFF2, "Where did you come from?")
+         + L(O, "The underground transit station.")
+         + L(OFF2, "Did you see any organized enemy movement?")
+         + L(O, "Organized?")
+         + L(OFF2, "Anything that looked like it was directing the others.")
+         + L(O, "There was something. It wasn't attacking. It was watching us.")
+         + L(OFF2, "That's not the first report we've had.")},
+        {"id": "02I", "title": "The Western District Breach", "location": "THE WESTERN PERIMETER", "kind": "survive", "amount": 60,
+         "label": "Defend the evacuation convoy", "music": "western_breach",
+         "open": L(MILOFF, "Contact! Contact front!"),
+         "close": []},
+        {"id": "02J", "title": "The Heavy Attacker", "location": "THE WESTERN PERIMETER — THE INTERSECTION", "kind": "boss",
+         "boss": "fracture-executioner", "boss_name": "The Heavy Attacker", "label": "Bring down the heavy attacker", "music": "heavy_attacker",
+         "open": [],
+         "close": L(N, "The structure was sustaining the breach.")
+         + L(O, "So destroy those things and the Fracture closes?")
+         + L(N, "That conclusion would be premature.")
+         + L(O, "Of course it would.")},
+        {"id": "02K", "title": "Arrival at Haven-01", "location": "HAVEN-01 — THE CENTRAL COURTYARD", "kind": "talk", "who": COLE, "to": "nexus-harbor",
+         "label": "Bring the convoy into Haven-01", "music": "haven_arrival",
+         "open": [],
+         "close": L("MEDIC", "Bring the injured over here! We need to separate the critical cases!")
+         + L(OFF, "You got them here. That's more than most people managed today.")
+         + L(O, "How many made it?")
+         + L(OFF, "Not enough.")
+         + L(WOMAN, "Wait! Is that you?")
+         + L(COLE, "You're the one who helped bring this convoy through?")
+         + L(O, "Everyone helped.")
+         + L(COLE, "That's not what my people reported.")
+         + L(COLE, "They said you disrupted one of those things without a weapon.")
+         + L(COLE, "I'm not going to ask you to explain something you don't understand yourself.")
+         + L(COLE, "But I am going to ask you to stay close. We have a lot of unanswered questions, and I suspect you're carrying a few of them.")
+         + L(O, "I just want to know what happened.")
+         + L(COLE, "So do I.")},
+        {"id": "02L", "title": "The Haven Briefing", "location": "HAVEN-01 COMMAND BUILDING", "kind": "cutscene", "music": "haven_briefing",
+         "open": L(COLE, "We've lost contact with central command. The eastern districts are compromised. The northern evacuation routes are blocked. We have multiple unidentified hostile groups moving through the city.")
+         + L(OFF, "We've secured the immediate perimeter, but our sensors keep picking up energy readings beneath the city.")
+         + L(COLE, "How far beneath?")
+         + L(OFF, "We can't tell. The readings aren't consistent with anything in our database.")
+         + L(COLE, "You encountered something underground.")
+         + L(O, "More than one thing.")
+         + L(COLE, "Did you see where they came from?")
+         + L(O, "Not exactly. There were these... crystals. Growing out of the walls. They were all pointing in the same direction.")
+         + L(N, "The formations appeared to be responding to a common energy source.")
+         + L(COLE, "Who was that?")
+         + L(O, "An intelligence system. It started talking to me during the evacuation.")
+         + L(N, "My designation is not currently available.")
+         + L(COLE, "Not available?")
+         + L(N, "Correct.")
+         + L(COLE, "All right. We'll come back to that.")
+         + L(COLE, "Nobody goes underground alone. We need to understand what is happening before we lose another district.")
+         + L(OFF, "That's the old monitoring facility.")
+         + L(COLE, "I thought it was abandoned.")
+         + L(OFF, "It was. But something is transmitting from inside.")
+         + L(COLE, "You said you wanted answers. We may have found somewhere to start."),
+         "close": []},
+        {"id": "02M", "title": "The First Night", "location": "HAVEN-01 — NIGHT", "kind": "cutscene", "music": "first_night",
+         "open": L(O, "Is anywhere safe?")
+         + L(N, "Not permanently.")
+         + L(O, "That's not what I asked.")
+         + L(N, "Then no. Not yet.")
+         + L(O, "How many people are out there?")
+         + L(N, "I cannot determine that.")
+         + L(O, "Can you at least tell me why this happened?")
+         + L(N, "I have fragments of information. Nothing that establishes a complete explanation.")
+         + L(O, "Then we'll find it.")
+         + L(N, "That may be considerably more difficult than you expect.")
+         + L(O, "Everything today has been more difficult than I expected.")
+         + T("MISSION COMPLETE — NO WAY BACK", "Survival was only the beginning."),
+         "close": []},
+    ]},
+    # =========================================================================================== MISSION 3
+    {"id": "03", "title": "The Missing Signal", "region": "Nexus City — the eastern industrial district", "world": "nexus",
+     "beat": "Investigation / reconnaissance / combat / discovery", "chapters": [
+        {"id": "03A", "title": "Haven-01 Command Center", "location": "HAVEN-01 COMMAND CENTER", "kind": "cutscene", "start": "nexus-harbor",
+         "music": "missing_signal_briefing",
+         "open": L(MARA, "Transmission is coming from the eastern industrial district. Old atmospheric monitoring station.")
+         + L(COLE, "That facility was shut down.")
+         + L(ROOK, "Three years ago. No active personnel. No maintenance contract.")
+         + L(COLE, "Then why is it transmitting?")
+         + L(MARA, "That's the problem. It isn't transmitting continuously. It sends a signal, stops, then repeats.")
+         + L(COLE, "Good. You're here.")
+         + L(O, "What's happened?")
+         + L(COLE, "We picked up a transmission from an abandoned monitoring station. It might contain information about what happened to this city.")
+         + L(O, "Then send a team.")
+         + L(COLE, "I am. You're going with them.")
+         + L(O, "I'm still not a soldier.")
+         + L(COLE, "Nobody's asking you to be one. But you've encountered these things and survived. We need someone who can recognize what we're walking into.")
+         + L(N, "The transmission contains an unusual signal structure.")
+         + L(MARA, "That's your intelligence system?")
+         + L(O, "Unfortunately, yes.")
+         + L(N, "I heard that.")
+         + L(O, "Good.")
+         + L(COLE, "Lieutenant Voss will lead the team. Rook will handle security. Your priority is getting that transmission back here.")
+         + L(COLE, "And whatever you find, don't assume the facility is empty."),
+         "close": []},
+        {"id": "03B", "title": "Departure from Haven-01", "location": "HAVEN-01 — THE COMMUNICATIONS STATION", "kind": "talk", "who": MARA, "to": "nexus-harbor",
+         "label": "Prepare for the reconnaissance operation", "music": "haven_prep",
+         "open": L("MEDIC", "You brought those people through the western perimeter, didn't you?")
+         + L(O, "We all did.")
+         + L("MEDIC", "Maybe. But they wouldn't be here without you."),
+         "close": L(MARA, "Listen to this.")
+         + L(UV, "...not a natural event... repeat... not a natural event...")
+         + L(O, "Who is that?")
+         + L(MARA, "We don't know.")
+         + L(N, "The voice pattern is partially corrupted.")
+         + L(MARA, "Can you recover it?")
+         + L(N, "Possibly. I need the original recording.")
+         + L(O, "Then let's go get it.")},
+        {"id": "03C", "title": "The Eastern Industrial District", "location": "EN ROUTE — THE ARMORED RESPONSE VEHICLE", "kind": "reach", "to": "nexus-university",
+         "label": "Reach the monitoring facility", "music": "industrial_approach",
+         "open": L("RADIO", "Western perimeter, report.")
+         + L("RADIO", "Anyone receiving? We have movement near the northern access road.")
+         + L(ROOK, "That's been happening all morning.")
+         + L(MARA, "Command says the network is deteriorating.")
+         + L(ROOK, "Command says a lot of things.")
+         + L(MARA, "That shouldn't be moving.")
+         + L(N, "Power is being supplied from an external source.")
+         + L(O, "Can you identify it?")
+         + L(N, "No.")
+         + L(MARA, "All right. We move on foot."),
+         "close": L(ROOK, "Looks like somebody left in a hurry.")
+         + L(MARA, "Or somebody didn't get the chance to leave.")
+         + L(N, "Multiple energy signatures detected inside.")
+         + L(O, "How many?")
+         + L(N, "Unable to establish a reliable count.")
+         + L(ROOK, "Great.")},
+        {"id": "03D", "title": "Something Is Still Working", "location": "THE MONITORING FACILITY — MAIN LOBBY", "kind": "hack", "amount": 3,
+         "label": "Restore facility access and reconnect the monitoring system", "music": "facility_investigation",
+         "open": L(MARA, "Security system is still active.")
+         + L(ROOK, "Facility's been abandoned for years. Why?")
+         + L(N, "Because something is maintaining its power supply.")
+         + L(O, "Can you open it?")
+         + L(N, "I can attempt to interface with the access system."),
+         "close": []},
+        {"id": "03E", "title": "Before Everything Changed", "location": "THE MONITORING FACILITY — SECURITY AND CONTROL", "kind": "cutscene", "music": "facility_investigation",
+         "open": L(DIR, "Restricted observation log. We've been receiving unusual atmospheric readings across multiple regions. Initially, we believed these were sensor calibration problems.")
+         + L(DIR, "They aren't.")
+         + L(DIR, "The readings are appearing simultaneously. They're not following conventional weather patterns. They're not consistent with known electromagnetic activity.")
+         + L(DIR, "Something is affecting the structure of the environment itself.")
+         + L(DIR, "If anyone finds this, the lower observation chamber must remain sealed. We were instructed to continue monitoring the readings, but nobody has explained what we're actually monitoring.")
+         + L(O, "You said you'd seen this pattern before.")
+         + L(N, "I said I recognized the pattern. I did not say I understood it.")
+         + L(O, "That's an important distinction you keep making.")
+         + L(N, "Because it is an important distinction.")
+         + L(MARA, "There's another problem.")
+         + L(MARA, "Someone was working here right up until the Fracture."),
+         "close": []},
+        {"id": "03F", "title": "Observation Breach", "location": "THE MONITORING FACILITY — OBSERVATION WING", "kind": "kills", "amount": 8,
+         "label": "Hold the access corridor and bring down the Brute", "music": "observation_breach",
+         "open": L(ROOK, "Movement!"),
+         "close": L(ROOK, "That thing was protecting something.")
+         + L(MARA, "Or protecting us from getting closer to something.")},
+        {"id": "03G", "title": "The Lower Observation Chamber", "location": "THE ACCESS ELEVATOR — DESCENDING", "kind": "trace",
+         "label": "Access the lower observation chamber", "music": "lower_chamber",
+         "open": [],
+         "close": L(O, "Are those locations around the world?")
+         + L(N, "Yes.")
+         + L(MARA, "How many?")
+         + L(N, "More than this facility should be capable of monitoring.")
+         + L(ROOK, "Tell me that isn't what I think it is.")
+         + L(N, "I cannot.")},
+        {"id": "03H", "title": "The Missing Signal", "location": "THE LOWER OBSERVATION CHAMBER", "kind": "cutscene", "music": "lower_chamber",
+         "open": L(DIR, "Final observation log. We received confirmation that the phenomenon is not isolated to our region.")
+         + L(DIR, "Something is responding to the readings.")
+         + L(DIR, "We thought we were observing an event.")
+         + L(DIR, "We were observing something that was observing us.")
+         + L(N, "Wait.")
+         + L(O, "What?")
+         + L(N, "This signal...")
+         + L(O, "What about it?")
+         + L(N, "It's not coming from the structure.")
+         + L(O, "Then where is it coming from?")
+         + L(N, "It's being transmitted through it.")
+         + T("SIGNAL ORIGIN: UNKNOWN", "SOURCE STATUS: ACTIVE", "OBSERVATION STATUS: RECIPROCAL")
+         + L(MARA, "What does that mean?")
+         + L(FSYS, "Unauthorized observation detected.", "Containment protocol initiated."),
+         "close": []},
+        {"id": "03I", "title": "The Watcher Sentinel", "location": "THE LOWER OBSERVATION CHAMBER", "kind": "boss",
+         "boss": "watcher-sentinel", "boss_name": "The Watcher Sentinel", "label": "Destroy the Watcher Sentinel", "music": "watcher_sentinel",
+         "open": [],
+         "close": L(ROOK, "Is it dead?")
+         + L(N, "Inactive.")
+         + L(O, "That's not the same thing.")
+         + L(N, "No.")
+         + L(O, "Something built that.")
+         + L(N, "Or something repurposed it.")},
+        {"id": "03J", "title": "A Signal from Before the Fracture", "location": "THE CENTRAL MONITORING TERMINAL", "kind": "cutscene", "music": "signal_discovery",
+         "open": L(UV, "Observation cycle complete.", "Subject response detected.", "Initiate secondary observation.")
+         + L(O, "Subject?")
+         + L(O, "Who were they talking about?")
+         + L(N, "I don't know.")
+         + L(O, "Could it be me?")
+         + L(N, "I don't have enough evidence to answer that.")
+         + L(N, "Your energy signature is matching the recovered signal.")
+         + L(O, "That's impossible.")
+         + L(N, "I agree."),
+         "close": []},
+        {"id": "03K", "title": "Facility Collapse", "location": "THE MONITORING FACILITY — THE ESCAPE ROUTE", "kind": "reach", "to": "nexus-university",
+         "label": "Escape the monitoring facility", "music": "facility_collapse",
+         "open": L(FSYS, "Containment failure.", "Lower observation chamber compromised.", "Evacuation required."),
+         "radio": L(ROOK, "Go! I'll catch up!")
+         + L(O, "Not leaving you here!"),
+         "close": L(ROOK, "All right. I owe you one.")
+         + L(O, "Get in line.")},
+        {"id": "03L", "title": "Something Has Noticed", "location": "THE ARMORED VEHICLE — RETURNING TO HAVEN-01", "kind": "cutscene", "music": "something_noticed",
+         "open": L(MARA, "There's something else.")
+         + L(MARA, "It was sent before the facility started receiving the readings.")
+         + L(O, "From where?")
+         + L(MARA, "We can't identify the location.")
+         + L(N, "I have recovered an additional data fragment.")
+         + L(O, "Go ahead.")
+         + L(N, "The original signal included a response.")
+         + L(O, "A response from what?")
+         + L(N, "Something outside the monitoring facility.")
+         + L(UV, "...the signal has been found.")
+         + L(O, "Did you hear that?")
+         + L(N, "Yes.")
+         + L(O, "Who was it?")
+         + L(N, "I don't know.")
+         + L(N, "But I believe it knows we're listening.")
+         + T("MISSION COMPLETE — THE MISSING SIGNAL", "Somebody knew the Fracture was coming."),
+         "close": []},
+    ]},
+    # =========================================================================================== MISSION 4
+    {"id": "04", "title": "First Contact", "region": "Nexus City — the northern communications array", "world": "nexus",
+     "beat": "Investigation / first contact / multi-stage combat", "chapters": [
+        {"id": "04A", "title": "The Transmission", "location": "HAVEN-01 COMMUNICATIONS ROOM", "kind": "cutscene", "start": "nexus-harbor",
+         "music": "first_contact_transmission",
+         "open": L(COLE, "You're back.")
+         + L(O, "Mostly.")
+         + L(ROOK, "That's better than some of the reports we've been getting.")
+         + L(MARA, "We recovered something from the facility.")
+         + L(MARA, "The transmission was recorded before the Fracture. But there's another layer underneath it.")
+         + L(COLE, "Explain.")
+         + L(MARA, "The facility wasn't just receiving atmospheric readings. It was transmitting information somewhere.")
+         + L(O, "To who?")
+         + L(MARA, "That's what we haven't figured out.")
+         + L(N, "I have detected a new transmission.")
+         + L(COLE, "From where?")
+         + L(N, "Unknown.")
+         + L(UV, "Observation acknowledged.")
+         + L(UV, "Response expected.")
+         + L(ROOK, "Please tell me that wasn't coming from our equipment.")
+         + L(MARA, "It wasn't.")
+         + L(COLE, "Where did it originate?")
+         + L(N, "The transmission appears to be coming from outside the current communications network.")
+         + L(O, "Outside how?")
+         + L(N, "I cannot establish a conventional origin.")
+         + L(COLE, "Can you trace it?")
+         + L(N, "Not from here.")
+         + L(COLE, "Then we're going to find out where it's coming from."),
+         "close": []},
+        {"id": "04B", "title": "A New Kind of Operation", "location": "HAVEN-01 — THE PREPARATION AREA", "kind": "talk", "who": OFF, "to": "nexus-harbor",
+         "label": "Prepare for the communications investigation", "music": "haven_prep",
+         "open": L(SURV, "I heard you went out there again.")
+         + L(O, "Just trying to figure out what's happening.")
+         + L(SURV, "Well, don't forget there are people here who need you to come back."),
+         "close": L(OFF, "That transmission has been repeating every few minutes.")
+         + L(O, "Does it say anything else?")
+         + L(OFF, "Not in any language we've recognized.")
+         + L(N, "The signal contains repeating structures that resemble encoded instructions.")
+         + L(OFF, "Can you translate them?")
+         + L(N, "Not yet.")},
+        {"id": "04C", "title": "Northern Communications Array", "location": "EN ROUTE — NORTH OF HAVEN-01", "kind": "reach", "to": "nexus-bastion",
+         "label": "Reach the northern communications array", "music": "array_approach",
+         "open": L(ROOK, "Ever notice how every place we visit is abandoned?")
+         + L(MARA, "Would you prefer somewhere crowded?")
+         + L(ROOK, "I'd prefer somewhere that isn't trying to kill us.")
+         + L(O, "Let me know when you find one.")
+         + L(ROOK, "Deal.")
+         + L(N, "We are approaching the transmission source.")
+         + L(O, "How close?")
+         + L(N, "Approximately two hundred meters.")
+         + L(MARA, "That's not good.")
+         + L(ROOK, "Why?")
+         + L(MARA, "Because something just noticed us."),
+         "close": []},
+        {"id": "04D", "title": "The Abandoned Array", "location": "NORTHERN COMMUNICATIONS ARRAY — THE PERIMETER", "kind": "trace",
+         "label": "Secure the communications perimeter", "music": "array_approach",
+         "open": [],
+         "close": L(ROOK, "This place wasn't abandoned.")
+         + L(MARA, "Not recently, anyway.")
+         + L(O, "Who was working here?")
+         + L(N, "I cannot identify the personnel.")
+         + L(UV, "Observation subject approaching.")
+         + L(O, "Subject?")
+         + L(MARA, "Did it just say subject?")
+         + L(N, "Yes.")
+         + L(O, "Why does it keep referring to me?")},
+        {"id": "04E", "title": "Inside the Communications Building", "location": "NORTHERN COMMUNICATIONS ARRAY — MAIN CONTROL", "kind": "hack", "amount": 3,
+         "label": "Align the three receiver arrays", "music": "array_puzzle",
+         "open": [],
+         "close": L(UV, "Do not allow the connection to complete.", "Do not allow the subject to respond.")
+         + L(O, "Who is that?")
+         + L(N, "I cannot identify the speaker.")
+         + L(MARA, "Sounds like someone was trying to stop this.")
+         + L(ROOK, "Or trying to stop us.")},
+        {"id": "04F", "title": "Communications Breach", "location": "NORTHERN COMMUNICATIONS ARRAY — THE CONTROL ROOM", "kind": "survive", "amount": 70,
+         "label": "Keep the antenna controls operational", "music": "communications_breach",
+         "open": T("EXTERNAL ACCESS DETECTED", "DEFENSE NETWORK ACTIVE", "CONTAINMENT MODE ENGAGED")
+         + L(N, "Hostile movement detected.")
+         + L(O, "They're coming for the antenna?")
+         + L(N, "That appears to be their objective.")
+         + L(MARA, "Then we need to keep it operational."),
+         "close": []},
+        {"id": "04G", "title": "The Fracture Perimeter", "location": "THE INDUSTRIAL INTERSECTION — THE FRACTURE SITE", "kind": "reach", "to": "nexus-central-plaza",
+         "label": "Follow the signal to the fracture site", "music": "fracture_perimeter",
+         "open": [],
+         "close": L(O, "Is that where the signal is coming from?")
+         + L(N, "Not exactly.")
+         + L(O, "Then what is it?")
+         + L(N, "The fracture is acting as a transmission medium.")
+         + L(MARA, "You're saying something is using the fracture to communicate?")
+         + L(N, "That is my current assessment.")
+         + L(UV, "Connection established.")
+         + L(UV, "Observation subject identified.")
+         + L(O, "Who are you?")
+         + L(UV, "Designation unavailable.")
+         + L(O, "Sounds familiar.")
+         + L(N, "That response is not a coincidence.")
+         + L(UV, "Your presence is inconsistent with the recorded sequence.")
+         + L(O, "What recorded sequence?")
+         + L(UV, "You were not expected to awaken.")
+         + L(O, "What do you mean, awaken?")},
+        {"id": "04H", "title": "The Fracture Guardian", "location": "THE INDUSTRIAL FRACTURE PERIMETER", "kind": "boss",
+         "boss": "fracture-guardian", "boss_name": "The Fracture Guardian", "label": "Defeat the Fracture Guardian", "music": "fracture_guardian",
+         "open": [],
+         "close": L(UV, "Unexpected resistance.")
+         + L(O, "You've been watching us.")
+         + L(UV, "Observation continues.")
+         + L(O, "Who are you?")
+         + L(UV, "That information is not available to you.")
+         + L(O, "Then tell me why this is happening.")
+         + L(UV, "The opening has begun.")
+         + L(O, "What opening?")
+         + L(UV, "Your world is no longer isolated.")
+         + L(O, "Wait! What does that mean?")
+         + L(UV, "Look beyond the sky.")
+         + L(MARA, "Did you understand any of that?")
+         + L(O, "Not a word.")
+         + L(ROOK, "Well, that's reassuring.")
+         + L(N, "I have recovered another fragment.")
+         + L(O, "What?")
+         + L(N, "The transmission contained a secondary data stream.")
+         + L(N, "I believe this symbol is connected to the source of the Fracture.")
+         + L(O, "Can you identify it?")
+         + L(N, "Not yet.")},
+        {"id": "04I", "title": "The Signal Recognizes NOVA", "location": "NORTHERN COMMUNICATIONS ARRAY — MAIN CONTROL", "kind": "cutscene", "music": "nova_recognized",
+         "open": L(N, "Wait.")
+         + L(O, "What now?")
+         + L(N, "The transmission attempted to access my internal systems.")
+         + L(O, "Did it get in?")
+         + L(N, "No.")
+         + L(O, "Then what's the problem?")
+         + L(N, "It recognized me.")
+         + L(MARA, "What does that mean?")
+         + L(N, "I don't know.")
+         + L(O, "You've been telling us you don't know a lot today.")
+         + L(N, "Because I am missing information.")
+         + L(O, "How much?")
+         + L(N, "More than I previously believed."),
+         "close": []},
+        {"id": "04J", "title": "The Beginning of Something Larger", "location": "HAVEN-01 COMMAND CENTER", "kind": "cutscene", "music": "something_larger",
+         "open": L(COLE, "Report.")
+         + L(MARA, "The transmission originated from a fracture site outside the communications array.")
+         + L(COLE, "And the source?")
+         + L(MARA, "We made contact.")
+         + L(COLE, "With what?")
+         + L(O, "Something that knew we were coming.")
+         + L(COLE, "What did it say?")
+         + L(O, "It said the opening had begun. It said our world was no longer isolated.")
+         + L(COLE, "Then we need to understand what that means before the next one appears.")
+         + L(N, "Captain Cole, I have detected a new transmission.")
+         + L(COLE, "From the same source?")
+         + L(N, "No.")
+         + L(MARA, "Those are civilian emergency beacons.")
+         + L(ROOK, "How many?")
+         + L(N, "More than thirty.")
+         + L(UMIL, "All available units, respond. We are under attack. Multiple hostile formations moving toward the western evacuation corridor.")
+         + L(COLE, "Get everybody ready. We're not losing that corridor.")
+         + L(COLE, "I hope you're ready. Because I think we're about to find out what these things really want.")
+         + T("MISSION COMPLETE — FIRST CONTACT", "The enemy knows you're here."),
+         "close": []},
+    ]},
+    # =========================================================================================== MISSION 5
+    # The owner's full Mission 05 script has not arrived: this bridge plays the beats the owner set down for it (the
+    # continuity bible's Mission 05 and the chat's "Next mission — The Gathering Storm"), with only the bible's own
+    # lines. Rebuilt from the full script when it comes.
+    {"id": "05", "title": "The Gathering Storm", "region": "Nexus City — Haven-01 and the western corridor", "world": "nexus",
+     "beat": "Defend the evacuation routes / prepare Haven-01 / the threat escalates", "chapters": [
+        {"id": "05A", "title": "The Western Evacuation Corridor", "location": "THE WESTERN EVACUATION CORRIDOR", "kind": "survive", "amount": 70,
+         "start": "nexus-central-plaza", "label": "Hold the western evacuation corridor", "music": "western_corridor",
+         "open": [], "close": []},
+        {"id": "05B", "title": "Supplies", "location": "NEXUS CITY — THE ABANDONED DEPOTS", "kind": "trace",
+         "label": "Recover equipment and supplies for Haven-01", "music": "gathering_supplies", "open": [], "close": []},
+        {"id": "05C", "title": "The Defensive Network", "location": "HAVEN-01 — THE OUTER WALL", "kind": "core", "amount": 3, "to": "nexus-harbor",
+         "label": "Bring Haven-01's defensive network online", "music": "defensive_network", "open": [], "close": []},
+        {"id": "05D", "title": "The Hostile Formations", "location": "BEYOND THE WESTERN ROAD", "kind": "reach", "to": "nexus-bastion",
+         "label": "Scout the hostile formations massing around the shelter", "music": "hostile_formations", "open": [], "close": []},
+        {"id": "05E", "title": "Captain Cole", "location": "HAVEN-01 — THE WALLS", "kind": "talk", "who": COLE, "to": "nexus-harbor",
+         "label": "Report to Captain Cole", "music": "cole_theme",
+         "open": [],
+         "close": L(COLE, "You made it through the breach. That makes you useful. But don't mistake survival for being ready.")
+         + L(O, "I didn't ask for any of this.")
+         + L(COLE, "Neither did the people behind those walls. They're counting on us anyway.")},
+        {"id": "05F", "title": "The Gathering Storm", "location": "HAVEN-01 COMMAND CENTER", "kind": "cutscene", "music": "gathering_storm",
+         "open": T("HAVEN-01 LONG-RANGE SENSORS — MASSIVE ENTITY APPROACHING")
+         + L(COLE, "All units, defensive positions. We're not losing this settlement."),
+         "close": []},
+    ]},
     # =========================================================================================== MISSION 6
     {"id": "06", "title": "The First Siege", "region": "Nexus City — Haven-01", "world": "nexus",
      "beat": "Large-scale siege / survival / boss encounters / cinematic story", "chapters": [
@@ -553,6 +1053,14 @@ MISSIONS = [
 ]
 
 STAGES = {
+    "02A": "subway", "02B": "subway", "02C": "subway", "02D": "subway", "02E": "subway", "02F": "subway",
+    "02G": "street", "02H": "checkpoint", "02I": "street_battle", "02J": "street_battle", "02K": "haven",
+    "02L": "command_post", "02M": "haven",
+    "03A": "command_post", "03B": "haven", "03C": "street", "03D": "lab", "03E": "recording", "03F": "lab_red",
+    "03G": "lab", "03H": "chamber", "03I": "chamber", "03J": "recording", "03K": "lab_red", "03L": "street",
+    "04A": "command_post", "04B": "haven", "04C": "street", "04D": "tower", "04E": "lab", "04F": "lab_red",
+    "04G": "street_battle", "04H": "street_battle", "04I": "lab", "04J": "command_post",
+    "05A": "street_battle", "05B": "street", "05C": "haven", "05D": "battlefield", "05E": "haven", "05F": "command_post",
     "06A": "command_post", "06B": "haven", "06C": "haven", "06D": "battlefield", "06E": "haven", "06F": "corridor",
     "06G": "corridor", "06H": "corridor", "06I": "lab", "06J": "command_post",
     "07A": "haven", "07B": "street", "07C": "subway", "07D": "subway", "07E": "lab", "07F": "lab_red", "07G": "chamber",
@@ -565,4 +1073,4 @@ STAGES = {
     "10F": "sanctuary", "10G": "sanctuary", "10H": "sanctuary",
 }
 ACTS = {}
-BOSSES = {"research-guardian": "research-guardian", "relay-guardian": "relay-guardian", "outer-seal-guardian": "outer-seal-guardian"}
+BOSSES = {"watcher-sentinel": "watcher-sentinel", "fracture-guardian": "fracture-guardian", "research-guardian": "research-guardian", "relay-guardian": "relay-guardian", "outer-seal-guardian": "outer-seal-guardian"}

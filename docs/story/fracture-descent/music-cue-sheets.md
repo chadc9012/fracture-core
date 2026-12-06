@@ -8,6 +8,184 @@ the boss's health falls. Make loops 60–120 s long, OGG Vorbis, no fade-out at 
 
 Recurring themes live in `audio/score/themes/` and play in every mission that uses them.
 
+## Mission 02 — No Way Back
+
+### stalled_transport — The stalled transport and the rear carriage
+- **File:** `godot-world-fracture/audio/score/m02/stalled_transport.ogg`
+- **Direction (your script):** Low mechanical ambience, restrained tension (the owner's script).
+- **Prompt:** Restrained cinematic tension, underground train tunnel, low mechanical rumble, sparse pulsing synth bass, distant metallic hits, 80 bpm, uneasy, loopable
+
+### maintenance_tunnel — The abandoned maintenance tunnel and the crystals
+- **File:** `godot-world-fracture/audio/score/m02/maintenance_tunnel.ogg`
+- **Direction (your script):** Distant metallic impacts, electrical interference.
+- **Prompt:** Dark ambient mystery, narrow maintenance tunnel, distant metallic impacts, crackling electrical interference, glassy crystal tones, slow, eerie, loopable
+
+### junction_defense — Junction defense at the barricade
+- **File:** `godot-world-fracture/audio/score/m02/junction_defense.ogg`
+- **Direction (your script):** Percussion, weapons, shouted commands.
+- **Prompt:** Gritty hybrid action music, outnumbered civilians and security holding a subway barricade, driving percussion, tense low strings, 128 bpm, desperate, loopable
+
+### evacuation_broadcast — The Haven control broadcast
+- **File:** `godot-world-fracture/audio/score/m02/evacuation_broadcast.ogg`
+- **Direction (your script):** A breath after the fight; hope through static.
+- **Prompt:** Quiet hopeful cinematic underscore, radio static texture, soft piano and warm strings, fragile hope, slow, loopable
+
+### surface_route — The surface route and the checkpoint
+- **File:** `godot-world-fracture/audio/score/m02/surface_route.ogg`
+- **Direction (your script):** Wide cinematic orchestral atmosphere.
+- **Prompt:** Wide cinematic orchestral atmosphere, ruined city skyline, a vast rift in the sky, slow brass swells, low choir, awe and dread, 70 bpm, loopable
+
+### western_breach — The western district breach, defending the convoy
+- **File:** `godot-world-fracture/audio/score/m02/western_breach.ogg`
+- **Direction (your script):** Large-scale combat score, layered enemy sounds.
+- **Prompt:** Large-scale hybrid orchestral combat score, convoy under attack, pounding taiko, urgent string ostinato, brass hits, 136 bpm, relentless, loopable
+
+### heavy_attacker — The heavy attacker
+- **File:** `godot-world-fracture/audio/score/m02/heavy_attacker.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** Large-scale combat score; climbs as the armored attacker breaks.
+- **Prompt:** Heavy boss battle music, armored creature charging, massive drums, distorted low brass, rising choir in later phases, 140 bpm, aggressive, loopable
+
+### haven_arrival — Arrival at Haven-01, meeting Captain Cole
+- **File:** `godot-world-fracture/audio/score/m02/haven_arrival.ogg`
+- **Direction (your script):** Emotional orchestral theme with human environmental audio.
+- **Prompt:** Emotional orchestral theme, crowded refugee shelter, warm strings and solo horn, exhausted relief, slow, human, loopable
+
+### haven_briefing — The Haven briefing
+- **File:** `godot-world-fracture/audio/score/m02/haven_briefing.ogg`
+- **Direction (your script):** Quiet command-room tension under the briefing.
+- **Prompt:** Low cinematic briefing underscore, war room, soft pulsing synth, muted strings, measured tension, 72 bpm, loopable
+
+### first_night — The first night
+- **File:** `godot-world-fracture/audio/score/m02/first_night.ogg`
+- **Direction (your script):** Introduces a recurring musical motif for the campaign mystery.
+- **Prompt:** Mysterious cinematic night theme, recurring mystery motif on celesta and low strings, distant rift hum, quiet, haunting, slow, loopable
+
+## Mission 03 — The Missing Signal
+
+### missing_signal_briefing — Haven-01 command center, the repeating signal
+- **File:** `godot-world-fracture/audio/score/m03/missing_signal_briefing.ogg`
+- **Direction (your script):** A signal that sends, stops, repeats: the music pulses with it.
+- **Prompt:** Cinematic investigation tension, repeating radio pulse motif, low synth drones, ticking percussion, 76 bpm, curious and uneasy, loopable
+
+### haven_prep — Haven-01 before departure
+- **File:** `godot-world-fracture/audio/score/m03/haven_prep.ogg`
+- **Direction (your script):** The shelter as a place worth coming back to.
+- **Prompt:** Gentle cinematic underscore, shelter camp life, soft guitar and strings, quiet warmth with an undercurrent of worry, slow, loopable
+
+### industrial_approach — The drive into the eastern industrial district
+- **File:** `godot-world-fracture/audio/score/m03/industrial_approach.ogg`
+- **Direction (your script):** Deserted roads, fragmented radio, a rotating antenna that should not move.
+- **Prompt:** Desolate industrial approach, abandoned factories, sparse metallic percussion, radio static, low drone, 84 bpm, ominous, loopable
+
+### facility_investigation — Inside the monitoring facility and the director's logs
+- **File:** `godot-world-fracture/audio/score/m03/facility_investigation.ogg`
+- **Direction (your script):** An investigator, not a soldier: careful, curious music.
+- **Prompt:** Cinematic investigation music, abandoned research facility, glassy synth arpeggio, soft low strings, flickering electronics, slow, mysterious, loopable
+
+### observation_breach — Observation breach, holding the corridor and the Brute
+- **File:** `godot-world-fracture/audio/score/m03/observation_breach.ogg`
+- **Direction (your script):** Close-quarters, emergency lights, a heavy enemy.
+- **Prompt:** Intense close-quarters action music, emergency red lights, staccato strings, metallic percussion, hybrid synth bass, 132 bpm, urgent, loopable
+
+### lower_chamber — The descent and the lower observation chamber
+- **File:** `godot-world-fracture/audio/score/m03/lower_chamber.ogg`
+- **Direction (your script):** Something watching back; it changes when you look away.
+- **Prompt:** Unsettling cinematic mystery, enormous chamber, suspended crystal, shimmering reversed textures, deep sub drone, sparse choir, very slow, eerie, loopable
+
+### watcher_sentinel — The Watcher Sentinel
+- **File:** `godot-world-fracture/audio/score/m03/watcher_sentinel.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** Precise, deliberate, tracking: the music watches the player before it strikes.
+- **Prompt:** Boss battle music, mechanical-organic sentinel that studies its prey, precise ticking rhythms, scanning synth sweeps, heavy brass, 138 bpm, rising intensity in later phases, loopable
+
+### signal_discovery — A signal from before the Fracture
+- **File:** `godot-world-fracture/audio/score/m03/signal_discovery.ogg`
+- **Direction (your script):** Subject response detected: the player's own energy matches.
+- **Prompt:** Haunting revelation cue, a decoded transmission, pulsing heartbeat synth, cold strings, recurring mystery motif, slow, loopable
+
+### facility_collapse — Facility collapse, the escape
+- **File:** `godot-world-fracture/audio/score/m03/facility_collapse.ogg`
+- **Direction (your script):** Alarms and falling debris; get everyone out.
+- **Prompt:** Urgent escape action music, collapsing facility, alarm-like brass, fast string runs, pounding drums, 144 bpm, frantic, loopable
+
+### something_noticed — Something has noticed
+- **File:** `godot-world-fracture/audio/score/m03/something_noticed.ogg`
+- **Direction (your script):** The signal has been found; it knows we are listening.
+- **Prompt:** Dark cinematic outro, an unknown presence listening, low distorted drone, faint transmission static, a single piano note, slow, ominous, loopable
+
+## Mission 04 — First Contact
+
+### first_contact_transmission — The transmission in the communications room
+- **File:** `godot-world-fracture/audio/score/m04/first_contact_transmission.ogg`
+- **Direction (your script):** Observation acknowledged. Response expected.
+- **Prompt:** Cinematic first-contact tension, alien signal on a display, low pulsing synth, sparse orchestral hits, unknown symbols texture, 72 bpm, uneasy, loopable
+
+### array_approach — The northern communications array and its perimeter
+- **File:** `godot-world-fracture/audio/score/m04/array_approach.ogg`
+- **Direction (your script):** Elevated ground over damaged districts; something just noticed us.
+- **Prompt:** Tense exploration music, abandoned communications array on a hill, rotating antenna whir, sparse percussion, low strings, 88 bpm, wary, loopable
+
+### array_puzzle — Aligning the three receiver arrays
+- **File:** `godot-world-fracture/audio/score/m04/array_puzzle.ogg`
+- **Direction (your script):** Three signals: traffic, symbols and a faint voice.
+- **Prompt:** Investigation puzzle music, tuning radio receivers, layered static and tones, gentle arpeggio, slow, curious, loopable
+
+### communications_breach — Communications breach, protecting the antenna
+- **File:** `godot-world-fracture/audio/score/m04/communications_breach.ogg`
+- **Direction (your script):** The enemy follows an objective for the first time.
+- **Prompt:** Hybrid orchestral defense battle music, protecting a communications array, driving percussion, brass stabs, electronic pulses, 134 bpm, intense, loopable
+
+### fracture_perimeter — The fracture perimeter, the voice speaks
+- **File:** `godot-world-fracture/audio/score/m04/fracture_perimeter.ogg`
+- **Direction (your script):** A stable fracture used as a transmission medium.
+- **Prompt:** Dark cinematic first contact, a stable rift humming over a ruined intersection, reversed choir, deep sub drone, distorted voice textures, slow, alien, loopable
+
+### fracture_guardian — The Fracture Guardian
+- **File:** `godot-world-fracture/audio/score/m04/fracture_guardian.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** Alien and dangerous; it drinks from the fracture.
+- **Prompt:** Epic alien boss battle music, crystalline guardian, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, overwhelming, loopable
+
+### nova_recognized — The signal recognizes NOVA
+- **File:** `godot-world-fracture/audio/score/m04/nova_recognized.ogg`
+- **Direction (your script):** NOVA becomes part of the mystery.
+- **Prompt:** Intimate uncertain cue, an AI realizing it is missing pieces of itself, soft synth pad, fragile piano, recurring mystery motif, slow, loopable
+
+### something_larger — The beginning of something larger
+- **File:** `godot-world-fracture/audio/score/m04/something_larger.ogg`
+- **Direction (your script):** Thirty beacons and a military distress call: the storm turns toward Haven.
+- **Prompt:** Building cinematic tension, war room as distress calls flood in, rising strings, war drums swelling, 90 bpm, foreboding, loopable
+
+### haven_prep — Haven-01 before the communications investigation
+- **File:** `godot-world-fracture/audio/score/m04/haven_prep.ogg`
+- **Direction (your script):** The shelter growing into a hub; people who need you to come back.
+- **Prompt:** Warm restrained cinematic underscore, a shelter becoming a home, soft strings and piano, quiet resolve, slow, loopable
+
+## Mission 05 — The Gathering Storm
+
+### western_corridor — Holding the western evacuation corridor
+- **File:** `godot-world-fracture/audio/score/m05/western_corridor.ogg`
+- **Direction (your script):** The corridor Cole will not lose.
+- **Prompt:** Hybrid orchestral battle music, holding an evacuation corridor, driving taiko, urgent strings, brass, 132 bpm, determined, loopable
+
+### gathering_supplies — Recovering supplies for Haven-01
+- **File:** `godot-world-fracture/audio/score/m05/gathering_supplies.ogg`
+- **Direction (your script):** Quiet scavenging while the threat builds.
+- **Prompt:** Low tension scavenging music, empty depots, soft pulse, sparse percussion, distant thunder, 84 bpm, wary, loopable
+
+### defensive_network — Bringing Haven-01's defenses online
+- **File:** `godot-world-fracture/audio/score/m05/defensive_network.ogg`
+- **Direction (your script):** Building the wall people will stand behind.
+- **Prompt:** Building cinematic preparation music, fortifying a shelter, steady drums, rising strings and horns, resolve, 96 bpm, loopable
+
+### hostile_formations — Scouting the hostile formations
+- **File:** `godot-world-fracture/audio/score/m05/hostile_formations.ogg`
+- **Direction (your script):** The enemy concentrating around the shelter.
+- **Prompt:** Dark ominous scouting music, an enemy army massing on a plain, low brass, deep drums far away, sub drone, slow, dread, loopable
+
+### gathering_storm — Haven-01 detects a massive approaching entity
+- **File:** `godot-world-fracture/audio/score/m05/gathering_storm.ogg`
+- **Direction (your script):** The storm arrives: straight into The First Siege.
+- **Prompt:** Rising cinematic tension, red alert, massive entity approaching, swelling brass, war drums, choir building to a cliff, 80 bpm, loopable
+
 ## Mission 06 — The First Siege
 
 ### siege_alarm — The alarm in Haven-01's command center

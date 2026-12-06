@@ -4463,25 +4463,27 @@
 ]
 },
 "A02_001": {
-"speaker": "NOVA",
-"text": "Operator? Can you hear me?",
-"dur": 1.96,
+"speaker": "PLAYER",
+"text": "How far are we from the surface?",
+"dur": 1.82,
 "variants": [
-""
+"_m",
+"_f",
+"_r"
 ]
 },
 "A02_002": {
 "speaker": "NOVA",
-"text": "Your biometric readings are unstable. Please respond.",
-"dur": 3.29,
+"text": "Approximately six hundred meters.",
+"dur": 2.12,
 "variants": [
 ""
 ]
 },
 "A02_003": {
 "speaker": "PLAYER",
-"text": "What the hell happened?",
-"dur": 1.25,
+"text": "And where are we going?",
+"dur": 1.33,
 "variants": [
 "_m",
 "_f",
@@ -4490,16 +4492,16 @@
 },
 "A02_004": {
 "speaker": "NOVA",
-"text": "A Fracture event has occurred approximately 1.8 kilometres from your current position.",
-"dur": 4.67,
+"text": "An emergency evacuation center. Its last broadcast identified it as a protected civilian location.",
+"dur": 5.74,
 "variants": [
 ""
 ]
 },
 "A02_005": {
 "speaker": "PLAYER",
-"text": "Another one?",
-"dur": 1.04,
+"text": "Last broadcast?",
+"dur": 1.39,
 "variants": [
 "_m",
 "_f",
@@ -4508,16 +4510,16 @@
 },
 "A02_006": {
 "speaker": "NOVA",
-"text": "I am detecting an anomalous energy signature across the entire city.",
-"dur": 3.92,
+"text": "That was seventeen minutes ago.",
+"dur": 1.94,
 "variants": [
 ""
 ]
 },
 "A02_007": {
 "speaker": "PLAYER",
-"text": "People are still inside those buildings!",
-"dur": 2.7,
+"text": "Why didn't you say that?",
+"dur": 1.31,
 "variants": [
 "_m",
 "_f",
@@ -4526,52 +4528,48 @@
 },
 "A02_008": {
 "speaker": "NOVA",
-"text": "Correct. Approximately 340 civilians remain inside the immediate danger zone.",
-"dur": 5.21,
+"text": "Because I was attempting to establish whether the signal was still valid.",
+"dur": 3.66,
 "variants": [
 ""
 ]
 },
 "A02_009": {
-"speaker": "PLAYER",
-"text": "Then we're getting them out.",
-"dur": 1.27,
+"speaker": "TRANSPORT SYSTEM",
+"text": "WARNING. TRACK OBSTRUCTION DETECTED.",
+"dur": 2.97,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A02_010": {
-"speaker": "NOVA",
-"text": "That decision is statistically dangerous.",
-"dur": 2.51,
+"speaker": "SURVIVOR",
+"text": "What's happening?",
+"dur": 1.2,
 "variants": [
 ""
 ]
 },
 "A02_011": {
-"speaker": "PLAYER",
-"text": "Get used to it.",
-"dur": 1.27,
+"speaker": "NOVA",
+"text": "Something is moving through the tunnel.",
+"dur": 1.97,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A02_012": {
-"speaker": "BOY",
-"text": "Please! Somebody help my dad!",
-"dur": 2.06,
+"speaker": "SURVIVOR",
+"text": "Help me! I can't move my leg!",
+"dur": 2.34,
 "variants": [
 ""
 ]
 },
 "A02_013": {
 "speaker": "PLAYER",
-"text": "Hey. Look at me. What's your name?",
-"dur": 2.14,
+"text": "Did you see that?",
+"dur": 1.17,
 "variants": [
 "_m",
 "_f",
@@ -4579,86 +4577,180 @@
 ]
 },
 "A02_014": {
-"speaker": "BOY",
-"text": "Daniel.",
-"dur": 0.77,
+"speaker": "SURVIVOR",
+"text": "See what?",
+"dur": 0.76,
 "variants": [
 ""
 ]
 },
 "A02_015": {
-"speaker": "PLAYER",
-"text": "Daniel, I'm going to get your dad out. Stay right here.",
-"dur": 2.85,
+"speaker": "NOVA",
+"text": "Your energy output increased.",
+"dur": 2.03,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A02_016": {
-"speaker": "MAN",
-"text": "Don't... don't worry about me. Get my son somewhere safe.",
-"dur": 2.57,
+"speaker": "PLAYER",
+"text": "Can you stop talking like I'm a science experiment?",
+"dur": 2.42,
 "variants": [
-""
+"_m",
+"_f",
+"_r"
 ]
 },
 "A02_017": {
-"speaker": "PLAYER",
-"text": "I'm getting both of you out.",
-"dur": 1.55,
+"speaker": "NOVA",
+"text": "I'm trying to understand what happened to you.",
+"dur": 2.15,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A02_018": {
-"speaker": "NOVA",
-"text": "Operator, movement detected beneath the overturned vehicle.",
-"dur": 3.29,
+"speaker": "PLAYER",
+"text": "Get in line.",
+"dur": 1.03,
 "variants": [
-""
+"_m",
+"_f",
+"_r"
 ]
 },
 "A02_019": {
-"speaker": "PLAYER",
-"text": "What kind of movement?",
-"dur": 1.4,
+"speaker": "NOVA",
+"text": "There's an active signal beyond this passage.",
+"dur": 2.32,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A02_020": {
-"speaker": "NOVA",
-"text": "Unknown biological signatures.",
-"dur": 2.22,
-"variants": [
-""
-]
-},
-"A02_021": {
 "speaker": "PLAYER",
-"text": "Daniel! Get behind me!",
-"dur": 1.76,
+"text": "Emergency services?",
+"dur": 1.64,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A02_022": {
-"speaker": "DANIEL",
-"text": "What was that thing?",
-"dur": 1.15,
+"A02_021": {
+"speaker": "NOVA",
+"text": "Possibly.",
+"dur": 1.09,
 "variants": [
 ""
 ]
 },
+"A02_022": {
+"speaker": "PLAYER",
+"text": "Possibly isn't good enough.",
+"dur": 2.06,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
 "A02_023": {
+"speaker": "NOVA",
+"text": "It's better than having no signal.",
+"dur": 1.96,
+"variants": [
+""
+]
+},
+"A02_024": {
+"speaker": "NOVA",
+"text": "These structures are responding to something.",
+"dur": 2.51,
+"variants": [
+""
+]
+},
+"A02_025": {
+"speaker": "PLAYER",
+"text": "Something like what?",
+"dur": 1.18,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A02_026": {
+"speaker": "NOVA",
+"text": "I don't know. But they weren't here before.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"A02_027": {
+"speaker": "RECORDED TECHNICIAN",
+"text": "Maintenance log, 06:42. We're getting another power fluctuation from the lower access network. That's the third one this week. Control says it's a sensor problem, but the readings don't look electrical.",
+"dur": 10.81,
+"variants": [
+""
+]
+},
+"A02_028": {
+"speaker": "RECORDED TECHNICIAN",
+"text": "There's something wrong with the space down here. I know how that sounds. I'm just saying somebody needs to come look at it.",
+"dur": 6.21,
+"variants": [
+""
+]
+},
+"A02_029": {
+"speaker": "OFFICER",
+"text": "Hold it! Stop right there!",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"A02_030": {
+"speaker": "PLAYER",
+"text": "We're civilians. We need help.",
+"dur": 2.0,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A02_031": {
+"speaker": "OFFICER",
+"text": "Anybody bitten? Any of you exposed to those things?",
+"dur": 3.2,
+"variants": [
+""
+]
+},
+"A02_032": {
+"speaker": "PLAYER",
+"text": "We came through the maintenance tunnel. Something attacked the transport.",
+"dur": 3.41,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A02_033": {
+"speaker": "OFFICER",
+"text": "How many?",
+"dur": 0.92,
+"variants": [
+""
+]
+},
+"A02_034": {
 "speaker": "PLAYER",
 "text": "I don't know.",
 "dur": 1.08,
@@ -4668,124 +4760,26 @@
 "_r"
 ]
 },
-"A02_024": {
-"speaker": "NOVA",
-"text": "I have identified the biological structure.",
-"dur": 2.36,
-"variants": [
-""
-]
-},
-"A02_025": {
-"speaker": "PLAYER",
-"text": "What is it?",
-"dur": 0.87,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A02_026": {
-"speaker": "NOVA",
-"text": "I cannot classify it.",
-"dur": 1.72,
-"variants": [
-""
-]
-},
-"A02_027": {
-"speaker": "NOVA",
-"text": "And I am detecting hundreds more.",
-"dur": 1.93,
-"variants": [
-""
-]
-},
-"A02_028": {
-"speaker": "PLAYER",
-"text": "They keep coming straight for me. Why?",
-"dur": 2.14,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A02_029": {
-"speaker": "NOVA",
-"text": "I don't know yet. Whatever crossed over is reacting to your presence.",
-"dur": 3.44,
-"variants": [
-""
-]
-},
-"A02_030": {
-"speaker": "PLAYER",
-"text": "You're going to have to give me better answers.",
-"dur": 2.29,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A02_031": {
-"speaker": "NOVA",
-"text": "Parts of me are missing. I'm trying to remember who I was.",
-"dur": 3.22,
-"variants": [
-""
-]
-},
-"A02_032": {
-"speaker": "VOSS",
-"text": "Stop right there! Identify yourself!",
-"dur": 2.38,
-"variants": [
-""
-]
-},
-"A02_033": {
-"speaker": "PLAYER",
-"text": "I'm not your enemy.",
-"dur": 1.38,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A02_034": {
-"speaker": "VOSS",
-"text": "That's what everyone says until one of those things starts wearing their face.",
-"dur": 4.36,
-"variants": [
-""
-]
-},
 "A02_035": {
-"speaker": "PLAYER",
-"text": "I've been helping civilians get out.",
-"dur": 1.91,
+"speaker": "SECOND OFFICER",
+"text": "Get them behind the barricade. We don't have time.",
+"dur": 2.33,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A02_036": {
-"speaker": "VOSS",
-"text": "You survived the initial event?",
-"dur": 1.91,
+"speaker": "OFFICER",
+"text": "What the hell are you?",
+"dur": 1.28,
 "variants": [
 ""
 ]
 },
 "A02_037": {
 "speaker": "PLAYER",
-"text": "Apparently.",
-"dur": 0.89,
+"text": "I'm the person who just helped you.",
+"dur": 1.74,
 "variants": [
 "_m",
 "_f",
@@ -4793,101 +4787,103 @@
 ]
 },
 "A02_038": {
-"speaker": "VOSS",
-"text": "Then you're either incredibly lucky or something happened to you.",
-"dur": 3.1,
+"speaker": "OFFICER",
+"text": "Fair enough.",
+"dur": 0.91,
 "variants": [
 ""
 ]
 },
 "A02_039": {
-"speaker": "NOVA",
-"text": "Operator, this individual has access to military command networks.",
-"dur": 3.98,
+"speaker": "UNKNOWN COMMANDER",
+"text": "All surviving civilian units, this is Haven control. If you can hear this transmission, proceed to the western civic evacuation district. Repeat, proceed to the western civic evacuation district.",
+"dur": 11.2,
 "variants": [
 ""
 ]
 },
 "A02_040": {
+"speaker": "OFFICER",
+"text": "Haven-01.",
+"dur": 1.39,
+"variants": [
+""
+]
+},
+"A02_041": {
 "speaker": "PLAYER",
-"text": "Can you identify him?",
-"dur": 1.44,
+"text": "What's Haven-01?",
+"dur": 1.58,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A02_041": {
-"speaker": "NOVA",
-"text": "Commander Elias Voss. Frontier Defense Initiative.",
-"dur": 3.17,
-"variants": [
-""
-]
-},
 "A02_042": {
-"speaker": "MILITARY RADIO",
-"text": "Command, this is Outpost Seven! We're under attack! Repeat, we're under attack!",
-"dur": 4.42,
+"speaker": "OFFICER",
+"text": "Temporary civilian shelter. Security command established it near the western district.",
+"dur": 5.02,
 "variants": [
 ""
 ]
 },
 "A02_043": {
-"speaker": "VOSS",
-"text": "Everyone, defensive positions! Move!",
-"dur": 2.54,
-"variants": [
-""
-]
-},
-"A02_044": {
-"speaker": "VOSS",
-"text": "You wanted to help? Here's your chance.",
-"dur": 2.14,
-"variants": [
-""
-]
-},
-"A02_045": {
-"speaker": "VOSS",
-"text": "What the hell are those things?",
-"dur": 2.31,
-"variants": [
-""
-]
-},
-"A02_046": {
 "speaker": "PLAYER",
-"text": "You tell me. You're the military.",
-"dur": 1.83,
+"text": "How far?",
+"dur": 0.98,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A02_047": {
-"speaker": "VOSS",
-"text": "We've been shooting at them for twenty minutes. Nothing seems to work!",
-"dur": 3.17,
+"A02_044": {
+"speaker": "OFFICER",
+"text": "Normally? Ten minutes.",
+"dur": 1.71,
 "variants": [
 ""
 ]
 },
-"A02_048": {
+"A02_045": {
+"speaker": "OFFICER",
+"text": "Today? Depends on what's waiting outside.",
+"dur": 2.53,
+"variants": [
+""
+]
+},
+"A02_046": {
 "speaker": "NOVA",
-"text": "Operator, the larger entity appears to be coordinating the smaller hostiles.",
-"dur": 4.27,
+"text": "That location has the strongest surviving emergency network in this area.",
+"dur": 3.92,
+"variants": [
+""
+]
+},
+"A02_047": {
+"speaker": "PLAYER",
+"text": "Then that's where we're going.",
+"dur": 1.45,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A02_048": {
+"speaker": "OFFICER",
+"text": "You can help us get these people there. We have wounded, and our route is compromised.",
+"dur": 4.16,
 "variants": [
 ""
 ]
 },
 "A02_049": {
 "speaker": "PLAYER",
-"text": "You mean it's commanding them?",
-"dur": 1.54,
+"text": "I'm not a soldier.",
+"dur": 1.16,
 "variants": [
 "_m",
 "_f",
@@ -4895,33 +4891,35 @@
 ]
 },
 "A02_050": {
-"speaker": "NOVA",
-"text": "Affirmative.",
-"dur": 1.11,
+"speaker": "OFFICER",
+"text": "Neither am I. Not anymore.",
+"dur": 2.12,
 "variants": [
 ""
 ]
 },
 "A02_051": {
-"speaker": "VOSS",
-"text": "You heard that? Take out the big one!",
-"dur": 2.28,
+"speaker": "PLAYER",
+"text": "That thing is still growing.",
+"dur": 1.45,
 "variants": [
-""
+"_m",
+"_f",
+"_r"
 ]
 },
 "A02_052": {
 "speaker": "NOVA",
-"text": "This is not random biological mutation.",
-"dur": 2.52,
+"text": "Yes.",
+"dur": 0.94,
 "variants": [
 ""
 ]
 },
 "A02_053": {
 "speaker": "PLAYER",
-"text": "Then what is it?",
-"dur": 1.34,
+"text": "Can it be stopped?",
+"dur": 1.18,
 "variants": [
 "_m",
 "_f",
@@ -4930,16 +4928,16 @@
 },
 "A02_054": {
 "speaker": "NOVA",
-"text": "Technology.",
-"dur": 1.06,
+"text": "I don't know.",
+"dur": 1.07,
 "variants": [
 ""
 ]
 },
 "A02_055": {
 "speaker": "PLAYER",
-"text": "Technology? From where?",
-"dur": 1.61,
+"text": "You're really not good at reassuring people.",
+"dur": 2.39,
 "variants": [
 "_m",
 "_f",
@@ -4948,42 +4946,40 @@
 },
 "A02_056": {
 "speaker": "NOVA",
-"text": "Unknown.",
-"dur": 1.07,
+"text": "False reassurance would be worse.",
+"dur": 2.04,
 "variants": [
 ""
 ]
 },
 "A02_057": {
-"speaker": "SERAPHINE",
-"text": "You. You're the one who survived the first wave?",
-"dur": 2.41,
+"speaker": "MILITARY OFFICER",
+"text": "Command, this is Western Perimeter. We have multiple civilian groups inbound. Requesting additional transport and medical support.",
+"dur": 7.46,
 "variants": [
 ""
 ]
 },
 "A02_058": {
-"speaker": "PLAYER",
-"text": "Depends who's asking.",
-"dur": 1.38,
+"speaker": "MILITARY OFFICER",
+"text": "Command, do you copy?",
+"dur": 1.62,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A02_059": {
-"speaker": "SERAPHINE",
-"text": "Dr. Seraphine Vale. Fracture research division.",
-"dur": 2.96,
+"speaker": "SECOND OFFICER",
+"text": "Where did you come from?",
+"dur": 1.26,
 "variants": [
 ""
 ]
 },
 "A02_060": {
 "speaker": "PLAYER",
-"text": "You study those things?",
-"dur": 1.58,
+"text": "The underground transit station.",
+"dur": 1.85,
 "variants": [
 "_m",
 "_f",
@@ -4991,17 +4987,17 @@
 ]
 },
 "A02_061": {
-"speaker": "SERAPHINE",
-"text": "I studied the energy signatures before today.",
-"dur": 2.53,
+"speaker": "SECOND OFFICER",
+"text": "Did you see any organized enemy movement?",
+"dur": 2.36,
 "variants": [
 ""
 ]
 },
 "A02_062": {
 "speaker": "PLAYER",
-"text": "Before today?",
-"dur": 0.97,
+"text": "Organized?",
+"dur": 0.89,
 "variants": [
 "_m",
 "_f",
@@ -5009,17 +5005,17 @@
 ]
 },
 "A02_063": {
-"speaker": "SERAPHINE",
-"text": "We've been detecting anomalies for months.",
-"dur": 2.24,
+"speaker": "SECOND OFFICER",
+"text": "Anything that looked like it was directing the others.",
+"dur": 2.54,
 "variants": [
 ""
 ]
 },
 "A02_064": {
 "speaker": "PLAYER",
-"text": "And nobody thought to tell the public?",
-"dur": 1.92,
+"text": "There was something. It wasn't attacking. It was watching us.",
+"dur": 3.29,
 "variants": [
 "_m",
 "_f",
@@ -5027,35 +5023,33 @@
 ]
 },
 "A02_065": {
-"speaker": "SERAPHINE",
-"text": "We didn't know what they were.",
-"dur": 1.55,
+"speaker": "SECOND OFFICER",
+"text": "That's not the first report we've had.",
+"dur": 1.98,
 "variants": [
 ""
 ]
 },
 "A02_066": {
-"speaker": "PLAYER",
-"text": "That's convenient.",
-"dur": 1.22,
+"speaker": "MILITARY OFFICER",
+"text": "Contact! Contact front!",
+"dur": 2.11,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A02_067": {
-"speaker": "SERAPHINE",
-"text": "There is something you need to understand. The event that destroyed this city wasn't the beginning.",
-"dur": 4.43,
+"speaker": "NOVA",
+"text": "The structure was sustaining the breach.",
+"dur": 2.02,
 "variants": [
 ""
 ]
 },
 "A02_068": {
 "speaker": "PLAYER",
-"text": "What do you mean?",
-"dur": 0.98,
+"text": "So destroy those things and the Fracture closes?",
+"dur": 2.67,
 "variants": [
 "_m",
 "_f",
@@ -5063,17 +5057,17 @@
 ]
 },
 "A02_069": {
-"speaker": "SERAPHINE",
-"text": "Something opened the door.",
-"dur": 1.4,
+"speaker": "NOVA",
+"text": "That conclusion would be premature.",
+"dur": 2.03,
 "variants": [
 ""
 ]
 },
 "A02_070": {
 "speaker": "PLAYER",
-"text": "And what's on the other side?",
-"dur": 1.58,
+"text": "Of course it would.",
+"dur": 0.92,
 "variants": [
 "_m",
 "_f",
@@ -5081,25 +5075,25 @@
 ]
 },
 "A02_071": {
-"speaker": "SERAPHINE",
-"text": "That's what I'm afraid we're about to find out.",
-"dur": 2.27,
+"speaker": "MEDIC",
+"text": "Bring the injured over here! We need to separate the critical cases!",
+"dur": 3.43,
 "variants": [
 ""
 ]
 },
 "A02_072": {
-"speaker": "NOVA",
-"text": "Operator, I have located an active signal beneath Nexus City.",
-"dur": 3.7,
+"speaker": "OFFICER",
+"text": "You got them here. That's more than most people managed today.",
+"dur": 3.24,
 "variants": [
 ""
 ]
 },
 "A02_073": {
 "speaker": "PLAYER",
-"text": "Another survivor?",
-"dur": 1.31,
+"text": "How many made it?",
+"dur": 1.11,
 "variants": [
 "_m",
 "_f",
@@ -5107,77 +5101,75 @@
 ]
 },
 "A02_074": {
-"speaker": "NOVA",
-"text": "Negative.",
-"dur": 0.95,
+"speaker": "OFFICER",
+"text": "Not enough.",
+"dur": 1.06,
 "variants": [
 ""
 ]
 },
 "A02_075": {
-"speaker": "PLAYER",
-"text": "Then what?",
-"dur": 0.8,
+"speaker": "WOMAN",
+"text": "Wait! Is that you?",
+"dur": 1.48,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A02_076": {
-"speaker": "NOVA",
-"text": "A research facility.",
-"dur": 1.43,
+"speaker": "COLE",
+"text": "You're the one who helped bring this convoy through?",
+"dur": 2.31,
 "variants": [
 ""
 ]
 },
 "A02_077": {
-"speaker": "SERAPHINE",
-"text": "Which facility?",
-"dur": 1.19,
-"variants": [
-""
-]
-},
-"A02_078": {
-"speaker": "NOVA",
-"text": "Sublevel Research Complex 09.",
-"dur": 2.33,
-"variants": [
-""
-]
-},
-"A02_079": {
-"speaker": "SERAPHINE",
-"text": "That's impossible.",
-"dur": 1.19,
-"variants": [
-""
-]
-},
-"A02_080": {
 "speaker": "PLAYER",
-"text": "Why?",
-"dur": 0.79,
+"text": "Everyone helped.",
+"dur": 1.23,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
+"A02_078": {
+"speaker": "COLE",
+"text": "That's not what my people reported.",
+"dur": 1.91,
+"variants": [
+""
+]
+},
+"A02_079": {
+"speaker": "COLE",
+"text": "They said you disrupted one of those things without a weapon.",
+"dur": 2.92,
+"variants": [
+""
+]
+},
+"A02_080": {
+"speaker": "COLE",
+"text": "I'm not going to ask you to explain something you don't understand yourself.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
 "A02_081": {
-"speaker": "SERAPHINE",
-"text": "Because that facility was sealed six months ago.",
-"dur": 2.59,
+"speaker": "COLE",
+"text": "But I am going to ask you to stay close. We have a lot of unanswered questions, and I suspect you're carrying a few of them.",
+"dur": 6.02,
 "variants": [
 ""
 ]
 },
 "A02_082": {
 "speaker": "PLAYER",
-"text": "What were they researching?",
-"dur": 1.38,
+"text": "I just want to know what happened.",
+"dur": 1.67,
 "variants": [
 "_m",
 "_f",
@@ -5185,116 +5177,364 @@
 ]
 },
 "A02_083": {
-"speaker": "SERAPHINE",
-"text": "The Fractures.",
-"dur": 1.08,
+"speaker": "COLE",
+"text": "So do I.",
+"dur": 1.05,
 "variants": [
 ""
 ]
 },
 "A02_084": {
-"speaker": "PLAYER",
-"text": "You said nobody knew what they were.",
-"dur": 1.82,
+"speaker": "COLE",
+"text": "We've lost contact with central command. The eastern districts are compromised. The northern evacuation routes are blocked. We have multiple unidentified hostile groups moving through the city.",
+"dur": 9.92,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A02_085": {
-"speaker": "SERAPHINE",
-"text": "I said we didn't understand them.",
-"dur": 1.6,
+"speaker": "OFFICER",
+"text": "We've secured the immediate perimeter, but our sensors keep picking up energy readings beneath the city.",
+"dur": 5.59,
 "variants": [
 ""
 ]
 },
 "A02_086": {
-"speaker": "SERAPHINE",
-"text": "There's a difference.",
-"dur": 1.17,
+"speaker": "COLE",
+"text": "How far beneath?",
+"dur": 1.18,
 "variants": [
 ""
 ]
 },
 "A02_087": {
-"speaker": "SCIENTIST",
-"text": "Day 184. The signal has changed again.",
-"dur": 4.29,
+"speaker": "OFFICER",
+"text": "We can't tell. The readings aren't consistent with anything in our database.",
+"dur": 4.23,
 "variants": [
 ""
 ]
 },
 "A02_088": {
-"speaker": "SCIENTIST",
-"text": "We've confirmed that the energy signature is responding to human consciousness.",
-"dur": 5.0,
+"speaker": "COLE",
+"text": "You encountered something underground.",
+"dur": 1.84,
 "variants": [
 ""
 ]
 },
 "A02_089": {
-"speaker": "SCIENTIST",
-"text": "No... no, that's not possible.",
-"dur": 1.8,
-"variants": [
-""
-]
-},
-"A02_090": {
-"speaker": "SCIENTIST",
-"text": "If anyone finds this recording, listen carefully.",
-"dur": 3.15,
-"variants": [
-""
-]
-},
-"A02_091": {
-"speaker": "SCIENTIST",
-"text": "It knew we were coming.",
-"dur": 1.24,
-"variants": [
-""
-]
-},
-"A02_092": {
-"speaker": "NOVA",
-"text": "Operator...",
-"dur": 1.09,
-"variants": [
-""
-]
-},
-"A02_093": {
 "speaker": "PLAYER",
-"text": "What?",
-"dur": 0.63,
+"text": "More than one thing.",
+"dur": 1.27,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A02_094": {
-"speaker": "NOVA",
-"text": "I've found something.",
-"dur": 1.37,
+"A02_090": {
+"speaker": "COLE",
+"text": "Did you see where they came from?",
+"dur": 1.52,
 "variants": [
 ""
 ]
 },
+"A02_091": {
+"speaker": "PLAYER",
+"text": "Not exactly. There were these... crystals. Growing out of the walls. They were all pointing in the same direction.",
+"dur": 6.39,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A02_092": {
+"speaker": "NOVA",
+"text": "The formations appeared to be responding to a common energy source.",
+"dur": 3.47,
+"variants": [
+""
+]
+},
+"A02_093": {
+"speaker": "COLE",
+"text": "Who was that?",
+"dur": 1.01,
+"variants": [
+""
+]
+},
+"A02_094": {
+"speaker": "PLAYER",
+"text": "An intelligence system. It started talking to me during the evacuation.",
+"dur": 3.83,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
 "A02_095": {
 "speaker": "NOVA",
-"text": "I don't think we were the first civilization to encounter this.",
-"dur": 3.22,
+"text": "My designation is not currently available.",
+"dur": 2.42,
+"variants": [
+""
+]
+},
+"A02_096": {
+"speaker": "COLE",
+"text": "Not available?",
+"dur": 1.11,
+"variants": [
+""
+]
+},
+"A02_097": {
+"speaker": "NOVA",
+"text": "Correct.",
+"dur": 0.87,
+"variants": [
+""
+]
+},
+"A02_098": {
+"speaker": "COLE",
+"text": "All right. We'll come back to that.",
+"dur": 2.0,
+"variants": [
+""
+]
+},
+"A02_099": {
+"speaker": "COLE",
+"text": "Nobody goes underground alone. We need to understand what is happening before we lose another district.",
+"dur": 4.94,
+"variants": [
+""
+]
+},
+"A02_100": {
+"speaker": "OFFICER",
+"text": "That's the old monitoring facility.",
+"dur": 2.24,
+"variants": [
+""
+]
+},
+"A02_101": {
+"speaker": "COLE",
+"text": "I thought it was abandoned.",
+"dur": 1.31,
+"variants": [
+""
+]
+},
+"A02_102": {
+"speaker": "OFFICER",
+"text": "It was. But something is transmitting from inside.",
+"dur": 3.17,
+"variants": [
+""
+]
+},
+"A02_103": {
+"speaker": "COLE",
+"text": "You said you wanted answers. We may have found somewhere to start.",
+"dur": 3.41,
+"variants": [
+""
+]
+},
+"A02_104": {
+"speaker": "PLAYER",
+"text": "Is anywhere safe?",
+"dur": 1.17,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A02_105": {
+"speaker": "NOVA",
+"text": "Not permanently.",
+"dur": 1.23,
+"variants": [
+""
+]
+},
+"A02_106": {
+"speaker": "PLAYER",
+"text": "That's not what I asked.",
+"dur": 1.64,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A02_107": {
+"speaker": "NOVA",
+"text": "Then no. Not yet.",
+"dur": 1.5,
+"variants": [
+""
+]
+},
+"A02_108": {
+"speaker": "PLAYER",
+"text": "How many people are out there?",
+"dur": 1.81,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A02_109": {
+"speaker": "NOVA",
+"text": "I cannot determine that.",
+"dur": 1.57,
+"variants": [
+""
+]
+},
+"A02_110": {
+"speaker": "PLAYER",
+"text": "Can you at least tell me why this happened?",
+"dur": 2.24,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A02_111": {
+"speaker": "NOVA",
+"text": "I have fragments of information. Nothing that establishes a complete explanation.",
+"dur": 4.21,
+"variants": [
+""
+]
+},
+"A02_112": {
+"speaker": "PLAYER",
+"text": "Then we'll find it.",
+"dur": 1.18,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A02_113": {
+"speaker": "NOVA",
+"text": "That may be considerably more difficult than you expect.",
+"dur": 2.88,
+"variants": [
+""
+]
+},
+"A02_114": {
+"speaker": "PLAYER",
+"text": "Everything today has been more difficult than I expected.",
+"dur": 3.05,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A02_115": {
+"speaker": "TERMINAL",
+"text": "MISSION COMPLETE — NO WAY BACK",
+"dur": 2.79,
+"variants": [
+""
+]
+},
+"A02_116": {
+"speaker": "TERMINAL",
+"text": "Survival was only the beginning.",
+"dur": 2.9,
 "variants": [
 ""
 ]
 },
 "A03_001": {
+"speaker": "MARA",
+"text": "Transmission is coming from the eastern industrial district. Old atmospheric monitoring station.",
+"dur": 5.17,
+"variants": [
+""
+]
+},
+"A03_002": {
+"speaker": "COLE",
+"text": "That facility was shut down.",
+"dur": 1.7,
+"variants": [
+""
+]
+},
+"A03_003": {
+"speaker": "ROOK",
+"text": "Three years ago. No active personnel. No maintenance contract.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"A03_004": {
+"speaker": "COLE",
+"text": "Then why is it transmitting?",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"A03_005": {
+"speaker": "MARA",
+"text": "That's the problem. It isn't transmitting continuously. It sends a signal, stops, then repeats.",
+"dur": 5.36,
+"variants": [
+""
+]
+},
+"A03_006": {
+"speaker": "COLE",
+"text": "Good. You're here.",
+"dur": 1.35,
+"variants": [
+""
+]
+},
+"A03_007": {
 "speaker": "PLAYER",
-"text": "This is the place?",
+"text": "What's happened?",
+"dur": 0.99,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A03_008": {
+"speaker": "COLE",
+"text": "We picked up a transmission from an abandoned monitoring station. It might contain information about what happened to this city.",
+"dur": 5.78,
+"variants": [
+""
+]
+},
+"A03_009": {
+"speaker": "PLAYER",
+"text": "Then send a team.",
 "dur": 1.22,
 "variants": [
 "_m",
@@ -5302,41 +5542,343 @@
 "_r"
 ]
 },
-"A03_002": {
-"speaker": "SERAPHINE",
-"text": "Yes. Research Complex 09.",
-"dur": 2.27,
+"A03_010": {
+"speaker": "COLE",
+"text": "I am. You're going with them.",
+"dur": 1.73,
 "variants": [
 ""
 ]
 },
-"A03_003": {
+"A03_011": {
 "speaker": "PLAYER",
-"text": "You said it was shut down six months ago.",
-"dur": 2.07,
+"text": "I'm still not a soldier.",
+"dur": 1.33,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A03_004": {
-"speaker": "SERAPHINE",
-"text": "It was supposed to be.",
-"dur": 1.42,
+"A03_012": {
+"speaker": "COLE",
+"text": "Nobody's asking you to be one. But you've encountered these things and survived. We need someone who can recognize what we're walking into.",
+"dur": 6.67,
 "variants": [
 ""
 ]
 },
-"A03_005": {
+"A03_013": {
 "speaker": "NOVA",
-"text": "I've detected an active power source behind the blast door.",
-"dur": 3.07,
+"text": "The transmission contains an unusual signal structure.",
+"dur": 2.97,
 "variants": [
 ""
 ]
 },
-"A03_006": {
+"A03_014": {
+"speaker": "MARA",
+"text": "That's your intelligence system?",
+"dur": 1.75,
+"variants": [
+""
+]
+},
+"A03_015": {
+"speaker": "PLAYER",
+"text": "Unfortunately, yes.",
+"dur": 1.7,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A03_016": {
+"speaker": "NOVA",
+"text": "I heard that.",
+"dur": 1.09,
+"variants": [
+""
+]
+},
+"A03_017": {
+"speaker": "PLAYER",
+"text": "Good.",
+"dur": 0.61,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A03_018": {
+"speaker": "COLE",
+"text": "Lieutenant Voss will lead the team. Rook will handle security. Your priority is getting that transmission back here.",
+"dur": 6.01,
+"variants": [
+""
+]
+},
+"A03_019": {
+"speaker": "COLE",
+"text": "And whatever you find, don't assume the facility is empty.",
+"dur": 3.34,
+"variants": [
+""
+]
+},
+"A03_020": {
+"speaker": "MEDIC",
+"text": "You brought those people through the western perimeter, didn't you?",
+"dur": 2.83,
+"variants": [
+""
+]
+},
+"A03_021": {
+"speaker": "PLAYER",
+"text": "We all did.",
+"dur": 0.89,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A03_022": {
+"speaker": "MEDIC",
+"text": "Maybe. But they wouldn't be here without you.",
+"dur": 2.47,
+"variants": [
+""
+]
+},
+"A03_023": {
+"speaker": "MARA",
+"text": "Listen to this.",
+"dur": 1.31,
+"variants": [
+""
+]
+},
+"A03_024": {
+"speaker": "UNKNOWN VOICE",
+"text": "...not a natural event... repeat... not a natural event...",
+"dur": 3.95,
+"variants": [
+""
+]
+},
+"A03_025": {
+"speaker": "PLAYER",
+"text": "Who is that?",
+"dur": 0.88,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A03_026": {
+"speaker": "MARA",
+"text": "We don't know.",
+"dur": 0.97,
+"variants": [
+""
+]
+},
+"A03_027": {
+"speaker": "NOVA",
+"text": "The voice pattern is partially corrupted.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"A03_028": {
+"speaker": "MARA",
+"text": "Can you recover it?",
+"dur": 1.18,
+"variants": [
+""
+]
+},
+"A03_029": {
+"speaker": "NOVA",
+"text": "Possibly. I need the original recording.",
+"dur": 2.58,
+"variants": [
+""
+]
+},
+"A03_030": {
+"speaker": "PLAYER",
+"text": "Then let's go get it.",
+"dur": 1.3,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A03_031": {
+"speaker": "RADIO",
+"text": "Western perimeter, report.",
+"dur": 1.55,
+"variants": [
+""
+]
+},
+"A03_032": {
+"speaker": "RADIO",
+"text": "Anyone receiving? We have movement near the northern access road.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"A03_033": {
+"speaker": "ROOK",
+"text": "That's been happening all morning.",
+"dur": 1.51,
+"variants": [
+""
+]
+},
+"A03_034": {
+"speaker": "MARA",
+"text": "Command says the network is deteriorating.",
+"dur": 2.34,
+"variants": [
+""
+]
+},
+"A03_035": {
+"speaker": "ROOK",
+"text": "Command says a lot of things.",
+"dur": 1.82,
+"variants": [
+""
+]
+},
+"A03_036": {
+"speaker": "MARA",
+"text": "That shouldn't be moving.",
+"dur": 1.6,
+"variants": [
+""
+]
+},
+"A03_037": {
+"speaker": "NOVA",
+"text": "Power is being supplied from an external source.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"A03_038": {
+"speaker": "PLAYER",
+"text": "Can you identify it?",
+"dur": 1.49,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A03_039": {
+"speaker": "NOVA",
+"text": "No.",
+"dur": 0.82,
+"variants": [
+""
+]
+},
+"A03_040": {
+"speaker": "MARA",
+"text": "All right. We move on foot.",
+"dur": 1.83,
+"variants": [
+""
+]
+},
+"A03_041": {
+"speaker": "ROOK",
+"text": "Looks like somebody left in a hurry.",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"A03_042": {
+"speaker": "MARA",
+"text": "Or somebody didn't get the chance to leave.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"A03_043": {
+"speaker": "NOVA",
+"text": "Multiple energy signatures detected inside.",
+"dur": 2.79,
+"variants": [
+""
+]
+},
+"A03_044": {
+"speaker": "PLAYER",
+"text": "How many?",
+"dur": 0.87,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A03_045": {
+"speaker": "NOVA",
+"text": "Unable to establish a reliable count.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"A03_046": {
+"speaker": "ROOK",
+"text": "Great.",
+"dur": 0.66,
+"variants": [
+""
+]
+},
+"A03_047": {
+"speaker": "MARA",
+"text": "Security system is still active.",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A03_048": {
+"speaker": "ROOK",
+"text": "Facility's been abandoned for years. Why?",
+"dur": 2.55,
+"variants": [
+""
+]
+},
+"A03_049": {
+"speaker": "NOVA",
+"text": "Because something is maintaining its power supply.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"A03_050": {
 "speaker": "PLAYER",
 "text": "Can you open it?",
 "dur": 0.96,
@@ -5346,861 +5888,359 @@
 "_r"
 ]
 },
-"A03_007": {
-"speaker": "NOVA",
-"text": "I can attempt to access the security network.",
-"dur": 2.5,
-"variants": [
-""
-]
-},
-"A03_008": {
-"speaker": "SERAPHINE",
-"text": "This facility was never connected to the public network. It had its own isolated system.",
-"dur": 4.73,
-"variants": [
-""
-]
-},
-"A03_009": {
-"speaker": "PLAYER",
-"text": "Tell me that was the ventilation system.",
-"dur": 2.62,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A03_010": {
-"speaker": "NOVA",
-"text": "It was not.",
-"dur": 1.1,
-"variants": [
-""
-]
-},
-"A03_011": {
-"speaker": "NOVA",
-"text": "Welcome back, Dr. Vale.",
-"dur": 2.11,
-"variants": [
-""
-]
-},
-"A03_012": {
-"speaker": "SERAPHINE",
-"text": "What did you just say?",
-"dur": 1.25,
-"variants": [
-""
-]
-},
-"A03_013": {
-"speaker": "NOVA",
-"text": "I said welcome back, Dr. Vale.",
-"dur": 2.45,
-"variants": [
-""
-]
-},
-"A03_014": {
-"speaker": "SERAPHINE",
-"text": "I have never accessed this terminal.",
-"dur": 1.91,
-"variants": [
-""
-]
-},
-"A03_015": {
-"speaker": "SERAPHINE",
-"text": "These systems are still active. Somebody has been conducting experiments here.",
-"dur": 3.87,
-"variants": [
-""
-]
-},
-"A03_016": {
-"speaker": "PLAYER",
-"text": "Six months after the facility supposedly closed?",
-"dur": 2.93,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A03_017": {
-"speaker": "SERAPHINE",
-"text": "Apparently.",
-"dur": 0.94,
-"variants": [
-""
-]
-},
-"A03_018": {
-"speaker": "NOVA",
-"text": "I have detected 27 biological signatures.",
-"dur": 2.84,
-"variants": [
-""
-]
-},
-"A03_019": {
-"speaker": "PLAYER",
-"text": "Where are they?",
-"dur": 0.88,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A03_020": {
-"speaker": "NOVA",
-"text": "Unclear.",
-"dur": 1.07,
-"variants": [
-""
-]
-},
-"A03_021": {
-"speaker": "DR. CROSS",
-"text": "If you're watching this, then the containment protocols have failed. We thought the Fracture was an opening. A doorway into another dimension. We were wrong.",
-"dur": 8.33,
-"variants": [
-""
-]
-},
-"A03_022": {
-"speaker": "DR. CROSS",
-"text": "It's not opening into somewhere else. Something is opening into us.",
-"dur": 3.75,
-"variants": [
-""
-]
-},
-"A03_023": {
-"speaker": "SERAPHINE",
-"text": "They were trying to synchronize human biology with Fracture energy.",
-"dur": 3.65,
-"variants": [
-""
-]
-},
-"A03_024": {
-"speaker": "PLAYER",
-"text": "Why?",
-"dur": 0.74,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A03_025": {
-"speaker": "SERAPHINE",
-"text": "To create soldiers who could survive inside a Fracture.",
-"dur": 2.98,
-"variants": [
-""
-]
-},
-"A03_026": {
-"speaker": "NOVA",
-"text": "Warning. Biological activity increasing.",
-"dur": 2.97,
-"variants": [
-""
-]
-},
-"A03_027": {
-"speaker": "PLAYER",
-"text": "Is it dead?",
-"dur": 0.92,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A03_028": {
-"speaker": "NOVA",
-"text": "Biological activity has ceased.",
-"dur": 2.08,
-"variants": [
-""
-]
-},
-"A03_029": {
-"speaker": "SERAPHINE",
-"text": "I've seen this symbol before. In the original Fracture research files.",
-"dur": 3.93,
-"variants": [
-""
-]
-},
-"A03_030": {
-"speaker": "PLAYER",
-"text": "NOVA, open it.",
-"dur": 1.12,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A03_031": {
-"speaker": "NOVA",
-"text": "Access denied.",
-"dur": 1.37,
-"variants": [
-""
-]
-},
-"A03_032": {
-"speaker": "PLAYER",
-"text": "Try again.",
-"dur": 1.04,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A03_033": {
-"speaker": "PLAYER",
-"text": "What?",
-"dur": 0.68,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A03_034": {
-"speaker": "NOVA",
-"text": "The system has identified your biometric signature.",
-"dur": 3.1,
-"variants": [
-""
-]
-},
-"A03_035": {
-"speaker": "PLAYER",
-"text": "I've never been here.",
-"dur": 1.31,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A03_036": {
-"speaker": "NOVA",
-"text": "I understand.",
-"dur": 1.32,
-"variants": [
-""
-]
-},
-"A03_037": {
-"speaker": "DR. CROSS",
-"text": "There are five signatures. Five points of contact between our world and something far older. We believed they were individuals. But they aren't just connected to the Fractures. They are connected to why the Fractures exist.",
-"dur": 12.79,
-"variants": [
-""
-]
-},
-"A03_038": {
-"speaker": "SERAPHINE",
-"text": "Five signatures...",
-"dur": 1.27,
-"variants": [
-""
-]
-},
-"A03_039": {
-"speaker": "PLAYER",
-"text": "You know what they are?",
-"dur": 1.26,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A03_040": {
-"speaker": "SERAPHINE",
-"text": "No. But I think we've been looking in the wrong direction.",
-"dur": 2.75,
-"variants": [
-""
-]
-},
-"A03_041": {
-"speaker": "NOVA",
-"text": "Energy signature detected.",
-"dur": 1.8,
-"variants": [
-""
-]
-},
-"A03_042": {
-"speaker": "SERAPHINE",
-"text": "That's not a gateway.",
-"dur": 1.41,
-"variants": [
-""
-]
-},
-"A03_043": {
-"speaker": "PLAYER",
-"text": "Then what is it?",
-"dur": 1.02,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A03_044": {
-"speaker": "SERAPHINE",
-"text": "A receiver.",
-"dur": 1.01,
-"variants": [
-""
-]
-},
-"A03_045": {
-"speaker": "UNKNOWN VOICE",
-"text": "...connection established...",
-"dur": 2.08,
-"variants": [
-""
-]
-},
-"A03_046": {
-"speaker": "PLAYER",
-"text": "NOVA?",
-"dur": 0.73,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A03_047": {
-"speaker": "NOVA",
-"text": "That transmission is not originating from our network.",
-"dur": 2.68,
-"variants": [
-""
-]
-},
-"A03_048": {
-"speaker": "UNKNOWN VOICE",
-"text": "...we have found you...",
-"dur": 1.57,
-"variants": [
-""
-]
-},
-"A03_049": {
-"speaker": "SERAPHINE",
-"text": "Shut it down!",
-"dur": 1.08,
-"variants": [
-""
-]
-},
-"A03_050": {
-"speaker": "NOVA",
-"text": "I'm attempting to—",
-"dur": 1.45,
-"variants": [
-""
-]
-},
 "A03_051": {
-"speaker": "UNKNOWN VOICE",
-"text": "...the first has awakened...",
-"dur": 1.77,
+"speaker": "NOVA",
+"text": "I can attempt to interface with the access system.",
+"dur": 2.72,
 "variants": [
 ""
 ]
 },
 "A03_052": {
-"speaker": "NOVA",
-"text": "Warning. Structural integrity compromised.",
-"dur": 2.48,
+"speaker": "FACILITY DIRECTOR",
+"text": "Restricted observation log. We've been receiving unusual atmospheric readings across multiple regions. Initially, we believed these were sensor calibration problems.",
+"dur": 8.97,
 "variants": [
 ""
 ]
 },
 "A03_053": {
-"speaker": "PLAYER",
-"text": "We need to get out!",
-"dur": 1.17,
+"speaker": "FACILITY DIRECTOR",
+"text": "They aren't.",
+"dur": 1.01,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A03_054": {
-"speaker": "SERAPHINE",
-"text": "The emergency elevator is on the eastern side!",
-"dur": 2.75,
+"speaker": "FACILITY DIRECTOR",
+"text": "The readings are appearing simultaneously. They're not following conventional weather patterns. They're not consistent with known electromagnetic activity.",
+"dur": 7.47,
 "variants": [
 ""
 ]
 },
 "A03_055": {
-"speaker": "NOVA",
-"text": "Negative. The elevator is inaccessible. Maintenance tunnel, approximately 180 metres ahead.",
-"dur": 6.25,
+"speaker": "FACILITY DIRECTOR",
+"text": "Something is affecting the structure of the environment itself.",
+"dur": 3.49,
 "variants": [
 ""
 ]
 },
 "A03_056": {
-"speaker": "PLAYER",
-"text": "How much do you know about this project?",
-"dur": 2.07,
+"speaker": "FACILITY DIRECTOR",
+"text": "If anyone finds this, the lower observation chamber must remain sealed. We were instructed to continue monitoring the readings, but nobody has explained what we're actually monitoring.",
+"dur": 9.61,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A03_057": {
-"speaker": "SERAPHINE",
-"text": "Not enough.",
-"dur": 0.81,
+"speaker": "PLAYER",
+"text": "You said you'd seen this pattern before.",
+"dur": 2.1,
 "variants": [
-""
+"_m",
+"_f",
+"_r"
 ]
 },
 "A03_058": {
-"speaker": "PLAYER",
-"text": "Try again.",
-"dur": 1.08,
+"speaker": "NOVA",
+"text": "I said I recognized the pattern. I did not say I understood it.",
+"dur": 3.18,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A03_059": {
-"speaker": "SERAPHINE",
-"text": "I knew the research existed. I didn't know what they were building.",
-"dur": 3.22,
+"speaker": "PLAYER",
+"text": "That's an important distinction you keep making.",
+"dur": 2.38,
 "variants": [
-""
+"_m",
+"_f",
+"_r"
 ]
 },
 "A03_060": {
-"speaker": "PLAYER",
-"text": "And you expect me to believe that?",
-"dur": 2.05,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A03_061": {
-"speaker": "SERAPHINE",
-"text": "No. But I need you to understand something. If that machine was communicating with something outside our reality, then the Fracture wasn't an invasion.",
-"dur": 7.73,
-"variants": [
-""
-]
-},
-"A03_062": {
-"speaker": "PLAYER",
-"text": "What was it?",
-"dur": 0.9,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A03_063": {
-"speaker": "SERAPHINE",
-"text": "An invitation.",
-"dur": 1.19,
-"variants": [
-""
-]
-},
-"A03_064": {
 "speaker": "NOVA",
-"text": "Operator, we have a problem.",
-"dur": 1.79,
-"variants": [
-""
-]
-},
-"A03_065": {
-"speaker": "PLAYER",
-"text": "What now?",
-"dur": 0.9,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A03_066": {
-"speaker": "NOVA",
-"text": "The signal we detected underground has been transmitted.",
-"dur": 3.01,
-"variants": [
-""
-]
-},
-"A03_067": {
-"speaker": "SERAPHINE",
-"text": "Transmitted where?",
-"dur": 1.25,
-"variants": [
-""
-]
-},
-"A03_068": {
-"speaker": "NOVA",
-"text": "I don't know. But something has responded.",
-"dur": 2.23,
-"variants": [
-""
-]
-},
-"A03_069": {
-"speaker": "PLAYER",
-"text": "NOVA... how many?",
-"dur": 1.03,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A03_070": {
-"speaker": "NOVA",
-"text": "Multiple incoming signatures.",
-"dur": 2.06,
-"variants": [
-""
-]
-},
-"A03_071": {
-"speaker": "UNKNOWN VOICE",
-"text": "The first door is open.",
-"dur": 1.9,
-"variants": [
-""
-]
-},
-"A03_072": {
-"speaker": "UNKNOWN FIGURE",
-"text": "The first signal has been received.",
-"dur": 3.14,
-"variants": [
-""
-]
-},
-"A03_073": {
-"speaker": "SECOND FIGURE",
-"text": "And the vessel?",
-"dur": 1.75,
-"variants": [
-""
-]
-},
-"A03_074": {
-"speaker": "UNKNOWN FIGURE",
-"text": "Awakened.",
-"dur": 1.55,
-"variants": [
-""
-]
-},
-"A03_075": {
-"speaker": "SECOND FIGURE",
-"text": "Find the five.",
-"dur": 1.77,
-"variants": [
-""
-]
-},
-"A04_001": {
-"speaker": "VOSS",
-"text": "You're late.",
-"dur": 0.86,
-"variants": [
-""
-]
-},
-"A04_002": {
-"speaker": "PLAYER",
-"text": "Didn't realize I had an appointment.",
-"dur": 1.97,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A04_003": {
-"speaker": "VOSS",
-"text": "After what happened underground, you're lucky you're still breathing.",
-"dur": 3.15,
-"variants": [
-""
-]
-},
-"A04_004": {
-"speaker": "PLAYER",
-"text": "You knew about that facility?",
-"dur": 1.76,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A04_005": {
-"speaker": "VOSS",
-"text": "I knew it existed. I didn't know what they were doing inside.",
-"dur": 2.99,
-"variants": [
-""
-]
-},
-"A04_006": {
-"speaker": "SERAPHINE",
-"text": "That's convenient.",
-"dur": 1.27,
-"variants": [
-""
-]
-},
-"A04_007": {
-"speaker": "VOSS",
-"text": "Doctor, I suggest you choose your next words carefully.",
-"dur": 2.89,
-"variants": [
-""
-]
-},
-"A04_008": {
-"speaker": "SERAPHINE",
-"text": "People died because your organization concealed information.",
-"dur": 3.03,
-"variants": [
-""
-]
-},
-"A04_009": {
-"speaker": "VOSS",
-"text": "People are dying right now because we don't understand what's coming through those openings.",
-"dur": 4.52,
-"variants": [
-""
-]
-},
-"A04_010": {
-"speaker": "OFFICER",
-"text": "Commander, General Rainer is ready.",
+"text": "Because it is an important distinction.",
 "dur": 2.0,
 "variants": [
 ""
 ]
 },
-"A04_011": {
-"speaker": "RAINER",
-"text": "Twenty minutes ago, we lost communication with three military installations.",
-"dur": 4.44,
+"A03_061": {
+"speaker": "MARA",
+"text": "There's another problem.",
+"dur": 1.33,
 "variants": [
 ""
 ]
 },
-"A04_012": {
+"A03_062": {
+"speaker": "MARA",
+"text": "Someone was working here right up until the Fracture.",
+"dur": 2.81,
+"variants": [
+""
+]
+},
+"A03_063": {
+"speaker": "ROOK",
+"text": "Movement!",
+"dur": 0.8,
+"variants": [
+""
+]
+},
+"A03_064": {
+"speaker": "ROOK",
+"text": "That thing was protecting something.",
+"dur": 1.91,
+"variants": [
+""
+]
+},
+"A03_065": {
+"speaker": "MARA",
+"text": "Or protecting us from getting closer to something.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"A03_066": {
 "speaker": "PLAYER",
-"text": "What happened?",
-"dur": 1.09,
+"text": "Are those locations around the world?",
+"dur": 2.23,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A04_013": {
-"speaker": "RAINER",
-"text": "They were attacked.",
-"dur": 1.02,
+"A03_067": {
+"speaker": "NOVA",
+"text": "Yes.",
+"dur": 1.01,
 "variants": [
 ""
 ]
 },
-"A04_014": {
-"speaker": "SERAPHINE",
-"text": "By the same creatures?",
-"dur": 1.42,
+"A03_068": {
+"speaker": "MARA",
+"text": "How many?",
+"dur": 0.98,
 "variants": [
 ""
 ]
 },
-"A04_015": {
-"speaker": "RAINER",
+"A03_069": {
+"speaker": "NOVA",
+"text": "More than this facility should be capable of monitoring.",
+"dur": 3.05,
+"variants": [
+""
+]
+},
+"A03_070": {
+"speaker": "ROOK",
+"text": "Tell me that isn't what I think it is.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"A03_071": {
+"speaker": "NOVA",
+"text": "I cannot.",
+"dur": 0.96,
+"variants": [
+""
+]
+},
+"A03_072": {
+"speaker": "FACILITY DIRECTOR",
+"text": "Final observation log. We received confirmation that the phenomenon is not isolated to our region.",
+"dur": 5.44,
+"variants": [
+""
+]
+},
+"A03_073": {
+"speaker": "FACILITY DIRECTOR",
+"text": "Something is responding to the readings.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"A03_074": {
+"speaker": "FACILITY DIRECTOR",
+"text": "We thought we were observing an event.",
+"dur": 1.91,
+"variants": [
+""
+]
+},
+"A03_075": {
+"speaker": "FACILITY DIRECTOR",
+"text": "We were observing something that was observing us.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"A03_076": {
+"speaker": "NOVA",
+"text": "Wait.",
+"dur": 0.79,
+"variants": [
+""
+]
+},
+"A03_077": {
+"speaker": "PLAYER",
+"text": "What?",
+"dur": 0.63,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A03_078": {
+"speaker": "NOVA",
+"text": "This signal...",
+"dur": 1.07,
+"variants": [
+""
+]
+},
+"A03_079": {
+"speaker": "PLAYER",
+"text": "What about it?",
+"dur": 0.91,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A03_080": {
+"speaker": "NOVA",
+"text": "It's not coming from the structure.",
+"dur": 1.79,
+"variants": [
+""
+]
+},
+"A03_081": {
+"speaker": "PLAYER",
+"text": "Then where is it coming from?",
+"dur": 1.78,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A03_082": {
+"speaker": "NOVA",
+"text": "It's being transmitted through it.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"A03_083": {
+"speaker": "TERMINAL",
+"text": "SIGNAL ORIGIN: UNKNOWN",
+"dur": 2.66,
+"variants": [
+""
+]
+},
+"A03_084": {
+"speaker": "TERMINAL",
+"text": "SOURCE STATUS: ACTIVE",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"A03_085": {
+"speaker": "TERMINAL",
+"text": "OBSERVATION STATUS: RECIPROCAL",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"A03_086": {
+"speaker": "MARA",
+"text": "What does that mean?",
+"dur": 1.05,
+"variants": [
+""
+]
+},
+"A03_087": {
+"speaker": "FACILITY SYSTEM",
+"text": "Unauthorized observation detected.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"A03_088": {
+"speaker": "FACILITY SYSTEM",
+"text": "Containment protocol initiated.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"A03_089": {
+"speaker": "ROOK",
+"text": "Is it dead?",
+"dur": 0.92,
+"variants": [
+""
+]
+},
+"A03_090": {
+"speaker": "NOVA",
+"text": "Inactive.",
+"dur": 1.15,
+"variants": [
+""
+]
+},
+"A03_091": {
+"speaker": "PLAYER",
+"text": "That's not the same thing.",
+"dur": 1.45,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A03_092": {
+"speaker": "NOVA",
 "text": "No.",
-"dur": 0.76,
+"dur": 0.82,
 "variants": [
 ""
 ]
 },
-"A04_016": {
-"speaker": "RAINER",
-"text": "These things are different.",
-"dur": 1.25,
-"variants": [
-""
-]
-},
-"A04_017": {
-"speaker": "VOSS",
-"text": "They use weapons. They communicate. They coordinate attacks.",
-"dur": 3.54,
-"variants": [
-""
-]
-},
-"A04_018": {
+"A03_093": {
 "speaker": "PLAYER",
-"text": "So they're soldiers.",
-"dur": 1.27,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A04_019": {
-"speaker": "RAINER",
-"text": "Exactly.",
-"dur": 1.09,
-"variants": [
-""
-]
-},
-"A04_020": {
-"speaker": "SERAPHINE",
-"text": "That's not instinctive behavior.",
-"dur": 1.92,
-"variants": [
-""
-]
-},
-"A04_021": {
-"speaker": "NOVA",
-"text": "Correct. Their movements indicate a centralized command structure.",
-"dur": 3.73,
-"variants": [
-""
-]
-},
-"A04_022": {
-"speaker": "PLAYER",
-"text": "Can we identify their leader?",
-"dur": 2.21,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A04_023": {
-"speaker": "NOVA",
-"text": "Negative.",
-"dur": 1.05,
-"variants": [
-""
-]
-},
-"A04_024": {
-"speaker": "NOVA",
-"text": "However, this entity appears to control nearby hostiles.",
-"dur": 2.98,
-"variants": [
-""
-]
-},
-"A04_025": {
-"speaker": "RAINER",
-"text": "We need that thing captured or destroyed.",
-"dur": 2.13,
-"variants": [
-""
-]
-},
-"A04_026": {
-"speaker": "VOSS",
-"text": "And we need the eastern district secured.",
-"dur": 2.13,
-"variants": [
-""
-]
-},
-"A04_027": {
-"speaker": "PLAYER",
-"text": "When do we leave?",
-"dur": 1.05,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A04_028": {
-"speaker": "RAINER",
-"text": "Immediately.",
-"dur": 1.06,
-"variants": [
-""
-]
-},
-"A04_029": {
-"speaker": "VOSS",
-"text": "Listen carefully. You're not military.",
-"dur": 2.18,
-"variants": [
-""
-]
-},
-"A04_030": {
-"speaker": "PLAYER",
-"text": "Never claimed to be.",
-"dur": 1.37,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A04_031": {
-"speaker": "VOSS",
-"text": "Out there, that distinction won't matter.",
-"dur": 2.07,
-"variants": [
-""
-]
-},
-"A04_032": {
-"speaker": "PLAYER",
-"text": "Then why bring me?",
+"text": "Something built that.",
 "dur": 1.28,
 "variants": [
 "_m",
@@ -6208,195 +6248,187 @@
 "_r"
 ]
 },
-"A04_033": {
-"speaker": "VOSS",
-"text": "Because you survived something that killed trained soldiers.",
-"dur": 2.75,
-"variants": [
-""
-]
-},
-"A04_034": {
-"speaker": "PLAYER",
-"text": "That's your entire recruitment strategy?",
-"dur": 2.14,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A04_035": {
-"speaker": "VOSS",
-"text": "For now.",
-"dur": 0.73,
-"variants": [
-""
-]
-},
-"A04_036": {
+"A03_094": {
 "speaker": "NOVA",
-"text": "Approaching the designated combat zone.",
-"dur": 2.29,
+"text": "Or something repurposed it.",
+"dur": 1.65,
 "variants": [
 ""
 ]
 },
-"A04_037": {
-"speaker": "SOLDIER",
-"text": "Contact! Front!",
-"dur": 1.4,
+"A03_095": {
+"speaker": "UNKNOWN VOICE",
+"text": "Observation cycle complete.",
+"dur": 2.22,
 "variants": [
 ""
 ]
 },
-"A04_038": {
-"speaker": "VOSS",
-"text": "Everyone out! Defensive formation!",
-"dur": 2.17,
-"variants": [
-""
-]
-},
-"A04_039": {
-"speaker": "NOVA",
-"text": "Warning. Unknown hostile approaching.",
-"dur": 2.35,
-"variants": [
-""
-]
-},
-"A04_040": {
-"speaker": "PLAYER",
-"text": "I can see that.",
-"dur": 1.16,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A04_041": {
-"speaker": "ENEMY COMMANDER",
-"text": "Identify... the awakened one.",
-"dur": 2.11,
-"variants": [
-""
-]
-},
-"A04_042": {
-"speaker": "PLAYER",
-"text": "Did you hear that?",
-"dur": 0.92,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A04_043": {
-"speaker": "NOVA",
-"text": "Affirmative.",
-"dur": 0.99,
-"variants": [
-""
-]
-},
-"A04_044": {
-"speaker": "ENEMY COMMANDER",
-"text": "You were not meant to awaken.",
-"dur": 1.81,
-"variants": [
-""
-]
-},
-"A04_045": {
-"speaker": "PLAYER",
-"text": "Who are you?",
-"dur": 0.87,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A04_046": {
-"speaker": "ENEMY COMMANDER",
-"text": "The question is not who I am.",
+"A03_096": {
+"speaker": "UNKNOWN VOICE",
+"text": "Subject response detected.",
 "dur": 2.3,
 "variants": [
 ""
 ]
 },
-"A04_047": {
-"speaker": "ENEMY COMMANDER",
-"text": "The question is what you have become.",
-"dur": 2.26,
+"A03_097": {
+"speaker": "UNKNOWN VOICE",
+"text": "Initiate secondary observation.",
+"dur": 2.66,
 "variants": [
 ""
 ]
 },
-"A04_048": {
+"A03_098": {
 "speaker": "PLAYER",
-"text": "Who sent you?",
-"dur": 0.9,
+"text": "Subject?",
+"dur": 0.8,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A04_049": {
-"speaker": "ENEMY COMMANDER",
-"text": "You still believe this is an invasion.",
-"dur": 2.53,
-"variants": [
-""
-]
-},
-"A04_050": {
+"A03_099": {
 "speaker": "PLAYER",
-"text": "Isn't it?",
-"dur": 0.83,
+"text": "Who were they talking about?",
+"dur": 1.52,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A04_051": {
-"speaker": "ENEMY COMMANDER",
-"text": "No.",
-"dur": 1.06,
-"variants": [
-""
-]
-},
-"A04_052": {
-"speaker": "ENEMY COMMANDER",
-"text": "It is a reclamation.",
-"dur": 1.71,
-"variants": [
-""
-]
-},
-"A04_053": {
-"speaker": "ENEMY COMMANDER",
-"text": "Tell the five... the covenant has been broken.",
-"dur": 2.74,
-"variants": [
-""
-]
-},
-"A04_054": {
+"A03_100": {
 "speaker": "NOVA",
-"text": "Transmission detected.",
-"dur": 1.49,
+"text": "I don't know.",
+"dur": 0.96,
 "variants": [
 ""
 ]
 },
-"A04_055": {
+"A03_101": {
+"speaker": "PLAYER",
+"text": "Could it be me?",
+"dur": 0.99,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A03_102": {
+"speaker": "NOVA",
+"text": "I don't have enough evidence to answer that.",
+"dur": 2.23,
+"variants": [
+""
+]
+},
+"A03_103": {
+"speaker": "NOVA",
+"text": "Your energy signature is matching the recovered signal.",
+"dur": 2.94,
+"variants": [
+""
+]
+},
+"A03_104": {
+"speaker": "PLAYER",
+"text": "That's impossible.",
+"dur": 1.19,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A03_105": {
+"speaker": "NOVA",
+"text": "I agree.",
+"dur": 1.02,
+"variants": [
+""
+]
+},
+"A03_106": {
+"speaker": "FACILITY SYSTEM",
+"text": "Containment failure.",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"A03_107": {
+"speaker": "FACILITY SYSTEM",
+"text": "Lower observation chamber compromised.",
+"dur": 3.43,
+"variants": [
+""
+]
+},
+"A03_108": {
+"speaker": "FACILITY SYSTEM",
+"text": "Evacuation required.",
+"dur": 2.34,
+"variants": [
+""
+]
+},
+"A03_109": {
+"speaker": "ROOK",
+"text": "All right. I owe you one.",
+"dur": 1.66,
+"variants": [
+""
+]
+},
+"A03_110": {
+"speaker": "PLAYER",
+"text": "Get in line.",
+"dur": 1.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A03_111": {
+"speaker": "ROOK",
+"text": "Go! I'll catch up!",
+"dur": 1.4,
+"variants": [
+""
+]
+},
+"A03_112": {
+"speaker": "PLAYER",
+"text": "Not leaving you here!",
+"dur": 1.3,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A03_113": {
+"speaker": "MARA",
+"text": "There's something else.",
+"dur": 1.27,
+"variants": [
+""
+]
+},
+"A03_114": {
+"speaker": "MARA",
+"text": "It was sent before the facility started receiving the readings.",
+"dur": 3.21,
+"variants": [
+""
+]
+},
+"A03_115": {
 "speaker": "PLAYER",
 "text": "From where?",
 "dur": 0.88,
@@ -6406,109 +6438,445 @@
 "_r"
 ]
 },
-"A04_056": {
-"speaker": "NOVA",
-"text": "The defeated entity.",
-"dur": 1.38,
+"A03_116": {
+"speaker": "MARA",
+"text": "We can't identify the location.",
+"dur": 2.03,
 "variants": [
 ""
 ]
 },
-"A04_057": {
+"A03_117": {
+"speaker": "NOVA",
+"text": "I have recovered an additional data fragment.",
+"dur": 2.38,
+"variants": [
+""
+]
+},
+"A03_118": {
 "speaker": "PLAYER",
-"text": "Can you trace it?",
-"dur": 1.22,
+"text": "Go ahead.",
+"dur": 0.79,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A04_058": {
+"A03_119": {
+"speaker": "NOVA",
+"text": "The original signal included a response.",
+"dur": 2.51,
+"variants": [
+""
+]
+},
+"A03_120": {
+"speaker": "PLAYER",
+"text": "A response from what?",
+"dur": 1.39,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A03_121": {
+"speaker": "NOVA",
+"text": "Something outside the monitoring facility.",
+"dur": 2.09,
+"variants": [
+""
+]
+},
+"A03_122": {
+"speaker": "UNKNOWN VOICE",
+"text": "...the signal has been found.",
+"dur": 2.12,
+"variants": [
+""
+]
+},
+"A03_123": {
+"speaker": "PLAYER",
+"text": "Did you hear that?",
+"dur": 0.92,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A03_124": {
 "speaker": "NOVA",
 "text": "Yes.",
-"dur": 0.94,
+"dur": 1.01,
 "variants": [
 ""
 ]
 },
-"A04_059": {
-"speaker": "NOVA",
-"text": "It originated from Earth.",
-"dur": 1.65,
-"variants": [
-""
-]
-},
-"A04_060": {
-"speaker": "RAINER",
-"text": "You destroyed our only opportunity to capture one alive!",
-"dur": 2.88,
-"variants": [
-""
-]
-},
-"A04_061": {
+"A03_125": {
 "speaker": "PLAYER",
-"text": "It was trying to kill me.",
-"dur": 1.46,
+"text": "Who was it?",
+"dur": 0.92,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A04_062": {
-"speaker": "RAINER",
-"text": "We needed intelligence!",
-"dur": 1.49,
+"A03_126": {
+"speaker": "NOVA",
+"text": "I don't know.",
+"dur": 0.96,
 "variants": [
 ""
 ]
 },
-"A04_063": {
-"speaker": "SERAPHINE",
-"text": "General, the creature communicated with us.",
-"dur": 2.75,
+"A03_127": {
+"speaker": "NOVA",
+"text": "But I believe it knows we're listening.",
+"dur": 1.79,
 "variants": [
 ""
 ]
 },
-"A04_064": {
-"speaker": "RAINER",
-"text": "What?",
-"dur": 0.6,
+"A03_128": {
+"speaker": "TERMINAL",
+"text": "MISSION COMPLETE — THE MISSING SIGNAL",
+"dur": 2.86,
 "variants": [
 ""
 ]
 },
-"A04_065": {
-"speaker": "SERAPHINE",
-"text": "It knew about five individuals. It mentioned something called the Covenant.",
-"dur": 3.78,
+"A03_129": {
+"speaker": "TERMINAL",
+"text": "Somebody knew the Fracture was coming.",
+"dur": 3.32,
 "variants": [
 ""
 ]
 },
-"A04_066": {
-"speaker": "VOSS",
-"text": "General?",
+"A04_001": {
+"speaker": "COLE",
+"text": "You're back.",
+"dur": 0.84,
+"variants": [
+""
+]
+},
+"A04_002": {
+"speaker": "PLAYER",
+"text": "Mostly.",
+"dur": 0.81,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A04_003": {
+"speaker": "ROOK",
+"text": "That's better than some of the reports we've been getting.",
+"dur": 2.43,
+"variants": [
+""
+]
+},
+"A04_004": {
+"speaker": "MARA",
+"text": "We recovered something from the facility.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A04_005": {
+"speaker": "MARA",
+"text": "The transmission was recorded before the Fracture. But there's another layer underneath it.",
+"dur": 4.38,
+"variants": [
+""
+]
+},
+"A04_006": {
+"speaker": "COLE",
+"text": "Explain.",
+"dur": 0.97,
+"variants": [
+""
+]
+},
+"A04_007": {
+"speaker": "MARA",
+"text": "The facility wasn't just receiving atmospheric readings. It was transmitting information somewhere.",
+"dur": 5.28,
+"variants": [
+""
+]
+},
+"A04_008": {
+"speaker": "PLAYER",
+"text": "To who?",
+"dur": 0.63,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A04_009": {
+"speaker": "MARA",
+"text": "That's what we haven't figured out.",
+"dur": 1.76,
+"variants": [
+""
+]
+},
+"A04_010": {
+"speaker": "NOVA",
+"text": "I have detected a new transmission.",
+"dur": 2.01,
+"variants": [
+""
+]
+},
+"A04_011": {
+"speaker": "COLE",
+"text": "From where?",
+"dur": 0.89,
+"variants": [
+""
+]
+},
+"A04_012": {
+"speaker": "NOVA",
+"text": "Unknown.",
+"dur": 1.07,
+"variants": [
+""
+]
+},
+"A04_013": {
+"speaker": "UNKNOWN VOICE",
+"text": "Observation acknowledged.",
+"dur": 2.12,
+"variants": [
+""
+]
+},
+"A04_014": {
+"speaker": "UNKNOWN VOICE",
+"text": "Response expected.",
+"dur": 1.83,
+"variants": [
+""
+]
+},
+"A04_015": {
+"speaker": "ROOK",
+"text": "Please tell me that wasn't coming from our equipment.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"A04_016": {
+"speaker": "MARA",
+"text": "It wasn't.",
+"dur": 1.01,
+"variants": [
+""
+]
+},
+"A04_017": {
+"speaker": "COLE",
+"text": "Where did it originate?",
+"dur": 1.37,
+"variants": [
+""
+]
+},
+"A04_018": {
+"speaker": "NOVA",
+"text": "The transmission appears to be coming from outside the current communications network.",
+"dur": 4.19,
+"variants": [
+""
+]
+},
+"A04_019": {
+"speaker": "PLAYER",
+"text": "Outside how?",
 "dur": 0.88,
 "variants": [
-""
+"_m",
+"_f",
+"_r"
 ]
 },
-"A04_067": {
-"speaker": "RAINER",
-"text": "Dismissed.",
-"dur": 0.93,
+"A04_020": {
+"speaker": "NOVA",
+"text": "I cannot establish a conventional origin.",
+"dur": 2.48,
 "variants": [
 ""
 ]
 },
-"A04_068": {
+"A04_021": {
+"speaker": "COLE",
+"text": "Can you trace it?",
+"dur": 1.33,
+"variants": [
+""
+]
+},
+"A04_022": {
+"speaker": "NOVA",
+"text": "Not from here.",
+"dur": 1.11,
+"variants": [
+""
+]
+},
+"A04_023": {
+"speaker": "COLE",
+"text": "Then we're going to find out where it's coming from.",
+"dur": 2.26,
+"variants": [
+""
+]
+},
+"A04_024": {
+"speaker": "SURVIVOR",
+"text": "I heard you went out there again.",
+"dur": 1.68,
+"variants": [
+""
+]
+},
+"A04_025": {
 "speaker": "PLAYER",
-"text": "Excuse me?",
+"text": "Just trying to figure out what's happening.",
+"dur": 2.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A04_026": {
+"speaker": "SURVIVOR",
+"text": "Well, don't forget there are people here who need you to come back.",
+"dur": 3.5,
+"variants": [
+""
+]
+},
+"A04_027": {
+"speaker": "OFFICER",
+"text": "That transmission has been repeating every few minutes.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A04_028": {
+"speaker": "PLAYER",
+"text": "Does it say anything else?",
+"dur": 1.62,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A04_029": {
+"speaker": "OFFICER",
+"text": "Not in any language we've recognized.",
+"dur": 2.26,
+"variants": [
+""
+]
+},
+"A04_030": {
+"speaker": "NOVA",
+"text": "The signal contains repeating structures that resemble encoded instructions.",
+"dur": 4.03,
+"variants": [
+""
+]
+},
+"A04_031": {
+"speaker": "OFFICER",
+"text": "Can you translate them?",
+"dur": 1.54,
+"variants": [
+""
+]
+},
+"A04_032": {
+"speaker": "NOVA",
+"text": "Not yet.",
+"dur": 1.06,
+"variants": [
+""
+]
+},
+"A04_033": {
+"speaker": "ROOK",
+"text": "Ever notice how every place we visit is abandoned?",
+"dur": 2.77,
+"variants": [
+""
+]
+},
+"A04_034": {
+"speaker": "MARA",
+"text": "Would you prefer somewhere crowded?",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"A04_035": {
+"speaker": "ROOK",
+"text": "I'd prefer somewhere that isn't trying to kill us.",
+"dur": 2.72,
+"variants": [
+""
+]
+},
+"A04_036": {
+"speaker": "PLAYER",
+"text": "Let me know when you find one.",
+"dur": 1.85,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A04_037": {
+"speaker": "ROOK",
+"text": "Deal.",
+"dur": 0.7,
+"variants": [
+""
+]
+},
+"A04_038": {
+"speaker": "NOVA",
+"text": "We are approaching the transmission source.",
+"dur": 2.32,
+"variants": [
+""
+]
+},
+"A04_039": {
+"speaker": "PLAYER",
+"text": "How close?",
 "dur": 1.09,
 "variants": [
 "_m",
@@ -6516,35 +6884,57 @@
 "_r"
 ]
 },
-"A04_069": {
-"speaker": "RAINER",
-"text": "I said dismissed.",
-"dur": 1.19,
+"A04_040": {
+"speaker": "NOVA",
+"text": "Approximately two hundred meters.",
+"dur": 2.16,
 "variants": [
 ""
 ]
 },
-"A04_070": {
-"speaker": "PLAYER",
-"text": "You know something.",
-"dur": 1.17,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A04_071": {
-"speaker": "RAINER",
-"text": "You have no idea what you're involved in.",
-"dur": 2.09,
+"A04_041": {
+"speaker": "MARA",
+"text": "That's not good.",
+"dur": 1.16,
 "variants": [
 ""
 ]
 },
-"A04_072": {
+"A04_042": {
+"speaker": "ROOK",
+"text": "Why?",
+"dur": 0.74,
+"variants": [
+""
+]
+},
+"A04_043": {
+"speaker": "MARA",
+"text": "Because something just noticed us.",
+"dur": 1.88,
+"variants": [
+""
+]
+},
+"A04_044": {
+"speaker": "ROOK",
+"text": "This place wasn't abandoned.",
+"dur": 1.66,
+"variants": [
+""
+]
+},
+"A04_045": {
+"speaker": "MARA",
+"text": "Not recently, anyway.",
+"dur": 1.64,
+"variants": [
+""
+]
+},
+"A04_046": {
 "speaker": "PLAYER",
-"text": "Then explain it.",
+"text": "Who was working here?",
 "dur": 1.16,
 "variants": [
 "_m",
@@ -6552,108 +6942,336 @@
 "_r"
 ]
 },
-"A04_073": {
-"speaker": "RAINER",
-"text": "Not here.",
-"dur": 0.76,
+"A04_047": {
+"speaker": "NOVA",
+"text": "I cannot identify the personnel.",
+"dur": 1.97,
 "variants": [
 ""
 ]
 },
-"A04_074": {
-"speaker": "VOSS",
-"text": "Meet me at the old transit terminal tonight.",
-"dur": 2.26,
+"A04_048": {
+"speaker": "UNKNOWN VOICE",
+"text": "Observation subject approaching.",
+"dur": 2.62,
 "variants": [
 ""
 ]
 },
-"A04_075": {
+"A04_049": {
 "speaker": "PLAYER",
-"text": "Why?",
-"dur": 0.61,
+"text": "Subject?",
+"dur": 0.8,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A04_076": {
-"speaker": "VOSS",
-"text": "Because I think someone inside our organization is working with them.",
-"dur": 3.4,
-"variants": [
-""
-]
-},
-"A04_077": {
-"speaker": "UNKNOWN FIGURE",
-"text": "The first contact has been made.",
-"dur": 3.09,
-"variants": [
-""
-]
-},
-"A04_078": {
-"speaker": "SECOND FIGURE",
-"text": "And the awakened one?",
-"dur": 2.01,
-"variants": [
-""
-]
-},
-"A04_079": {
-"speaker": "UNKNOWN FIGURE",
-"text": "Confirmed.",
-"dur": 1.6,
-"variants": [
-""
-]
-},
-"A04_080": {
-"speaker": "SECOND FIGURE",
-"text": "Then the prophecy was correct.",
-"dur": 2.76,
-"variants": [
-""
-]
-},
-"A04_081": {
-"speaker": "UNKNOWN FIGURE",
-"text": "No.",
+"A04_050": {
+"speaker": "MARA",
+"text": "Did it just say subject?",
 "dur": 1.47,
 "variants": [
 ""
 ]
 },
+"A04_051": {
+"speaker": "NOVA",
+"text": "Yes.",
+"dur": 1.01,
+"variants": [
+""
+]
+},
+"A04_052": {
+"speaker": "PLAYER",
+"text": "Why does it keep referring to me?",
+"dur": 1.78,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A04_053": {
+"speaker": "UNKNOWN VOICE",
+"text": "Do not allow the connection to complete.",
+"dur": 2.53,
+"variants": [
+""
+]
+},
+"A04_054": {
+"speaker": "UNKNOWN VOICE",
+"text": "Do not allow the subject to respond.",
+"dur": 2.62,
+"variants": [
+""
+]
+},
+"A04_055": {
+"speaker": "PLAYER",
+"text": "Who is that?",
+"dur": 0.88,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A04_056": {
+"speaker": "NOVA",
+"text": "I cannot identify the speaker.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"A04_057": {
+"speaker": "MARA",
+"text": "Sounds like someone was trying to stop this.",
+"dur": 2.53,
+"variants": [
+""
+]
+},
+"A04_058": {
+"speaker": "ROOK",
+"text": "Or trying to stop us.",
+"dur": 1.46,
+"variants": [
+""
+]
+},
+"A04_059": {
+"speaker": "TERMINAL",
+"text": "EXTERNAL ACCESS DETECTED",
+"dur": 2.7,
+"variants": [
+""
+]
+},
+"A04_060": {
+"speaker": "TERMINAL",
+"text": "DEFENSE NETWORK ACTIVE",
+"dur": 2.44,
+"variants": [
+""
+]
+},
+"A04_061": {
+"speaker": "TERMINAL",
+"text": "CONTAINMENT MODE ENGAGED",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"A04_062": {
+"speaker": "NOVA",
+"text": "Hostile movement detected.",
+"dur": 1.82,
+"variants": [
+""
+]
+},
+"A04_063": {
+"speaker": "PLAYER",
+"text": "They're coming for the antenna?",
+"dur": 1.47,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A04_064": {
+"speaker": "NOVA",
+"text": "That appears to be their objective.",
+"dur": 1.88,
+"variants": [
+""
+]
+},
+"A04_065": {
+"speaker": "MARA",
+"text": "Then we need to keep it operational.",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"A04_066": {
+"speaker": "PLAYER",
+"text": "Is that where the signal is coming from?",
+"dur": 2.4,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A04_067": {
+"speaker": "NOVA",
+"text": "Not exactly.",
+"dur": 1.13,
+"variants": [
+""
+]
+},
+"A04_068": {
+"speaker": "PLAYER",
+"text": "Then what is it?",
+"dur": 1.34,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A04_069": {
+"speaker": "NOVA",
+"text": "The fracture is acting as a transmission medium.",
+"dur": 2.59,
+"variants": [
+""
+]
+},
+"A04_070": {
+"speaker": "MARA",
+"text": "You're saying something is using the fracture to communicate?",
+"dur": 2.96,
+"variants": [
+""
+]
+},
+"A04_071": {
+"speaker": "NOVA",
+"text": "That is my current assessment.",
+"dur": 1.77,
+"variants": [
+""
+]
+},
+"A04_072": {
+"speaker": "UNKNOWN VOICE",
+"text": "Connection established.",
+"dur": 1.9,
+"variants": [
+""
+]
+},
+"A04_073": {
+"speaker": "UNKNOWN VOICE",
+"text": "Observation subject identified.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"A04_074": {
+"speaker": "PLAYER",
+"text": "Who are you?",
+"dur": 0.87,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A04_075": {
+"speaker": "UNKNOWN VOICE",
+"text": "Designation unavailable.",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A04_076": {
+"speaker": "PLAYER",
+"text": "Sounds familiar.",
+"dur": 1.23,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A04_077": {
+"speaker": "NOVA",
+"text": "That response is not a coincidence.",
+"dur": 2.1,
+"variants": [
+""
+]
+},
+"A04_078": {
+"speaker": "UNKNOWN VOICE",
+"text": "Your presence is inconsistent with the recorded sequence.",
+"dur": 3.54,
+"variants": [
+""
+]
+},
+"A04_079": {
+"speaker": "PLAYER",
+"text": "What recorded sequence?",
+"dur": 1.59,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A04_080": {
+"speaker": "UNKNOWN VOICE",
+"text": "You were not expected to awaken.",
+"dur": 2.3,
+"variants": [
+""
+]
+},
+"A04_081": {
+"speaker": "PLAYER",
+"text": "What do you mean, awaken?",
+"dur": 1.22,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
 "A04_082": {
-"speaker": "UNKNOWN FIGURE",
-"text": "The prophecy was incomplete.",
-"dur": 2.71,
+"speaker": "UNKNOWN VOICE",
+"text": "Unexpected resistance.",
+"dur": 2.24,
 "variants": [
 ""
 ]
 },
 "A04_083": {
-"speaker": "SECOND FIGURE",
-"text": "What is the sixth?",
-"dur": 1.89,
+"speaker": "PLAYER",
+"text": "You've been watching us.",
+"dur": 1.51,
 "variants": [
-""
+"_m",
+"_f",
+"_r"
 ]
 },
 "A04_084": {
-"speaker": "UNKNOWN FIGURE",
-"text": "A mistake.",
-"dur": 1.68,
+"speaker": "UNKNOWN VOICE",
+"text": "Observation continues.",
+"dur": 2.18,
 "variants": [
 ""
 ]
 },
 "A04_085": {
 "speaker": "PLAYER",
-"text": "You said you had answers.",
-"dur": 1.35,
+"text": "Who are you?",
+"dur": 0.8,
 "variants": [
 "_m",
 "_f",
@@ -6661,129 +7279,131 @@
 ]
 },
 "A04_086": {
-"speaker": "VOSS",
-"text": "I have questions. That's worse.",
-"dur": 2.18,
+"speaker": "UNKNOWN VOICE",
+"text": "That information is not available to you.",
+"dur": 2.66,
 "variants": [
 ""
 ]
 },
 "A04_087": {
-"speaker": "VOSS",
-"text": "Six months ago, General Rainer authorized a classified operation.",
-"dur": 3.44,
+"speaker": "PLAYER",
+"text": "Then tell me why this is happening.",
+"dur": 1.81,
 "variants": [
-""
+"_m",
+"_f",
+"_r"
 ]
 },
 "A04_088": {
-"speaker": "PLAYER",
-"text": "Project Genesis?",
-"dur": 1.42,
+"speaker": "UNKNOWN VOICE",
+"text": "The opening has begun.",
+"dur": 1.96,
 "variants": [
-"_m",
-"_f",
-"_r"
+""
 ]
 },
 "A04_089": {
-"speaker": "VOSS",
-"text": "They weren't studying the Fractures.",
-"dur": 1.85,
+"speaker": "PLAYER",
+"text": "What opening?",
+"dur": 1.1,
 "variants": [
-""
+"_m",
+"_f",
+"_r"
 ]
 },
 "A04_090": {
-"speaker": "PLAYER",
-"text": "Then what?",
-"dur": 0.74,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A04_091": {
-"speaker": "VOSS",
-"text": "They were trying to communicate with whatever was inside them.",
-"dur": 3.03,
-"variants": [
-""
-]
-},
-"A04_092": {
-"speaker": "PLAYER",
-"text": "Why?",
-"dur": 0.73,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A04_093": {
-"speaker": "VOSS",
-"text": "Because somebody promised them they could control it.",
+"speaker": "UNKNOWN VOICE",
+"text": "Your world is no longer isolated.",
 "dur": 2.61,
 "variants": [
 ""
 ]
 },
-"A04_094": {
-"speaker": "NOVA",
-"text": "Operator. Incoming transmission.",
-"dur": 2.29,
-"variants": [
-""
-]
-},
-"A04_095": {
-"speaker": "UNKNOWN VOICE",
-"text": "We know you are listening.",
-"dur": 1.78,
-"variants": [
-""
-]
-},
-"A04_096": {
-"speaker": "UNKNOWN VOICE",
-"text": "You have awakened something that should have remained asleep.",
-"dur": 3.14,
-"variants": [
-""
-]
-},
-"A04_097": {
-"speaker": "NOVA",
-"text": "Operator...",
-"dur": 1.0,
-"variants": [
-""
-]
-},
-"A04_098": {
+"A04_091": {
 "speaker": "PLAYER",
-"text": "What?",
-"dur": 0.62,
+"text": "Wait! What does that mean?",
+"dur": 1.74,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
+"A04_092": {
+"speaker": "UNKNOWN VOICE",
+"text": "Look beyond the sky.",
+"dur": 1.9,
+"variants": [
+""
+]
+},
+"A04_093": {
+"speaker": "MARA",
+"text": "Did you understand any of that?",
+"dur": 1.78,
+"variants": [
+""
+]
+},
+"A04_094": {
+"speaker": "PLAYER",
+"text": "Not a word.",
+"dur": 0.91,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A04_095": {
+"speaker": "ROOK",
+"text": "Well, that's reassuring.",
+"dur": 1.92,
+"variants": [
+""
+]
+},
+"A04_096": {
+"speaker": "NOVA",
+"text": "I have recovered another fragment.",
+"dur": 1.85,
+"variants": [
+""
+]
+},
+"A04_097": {
+"speaker": "PLAYER",
+"text": "What?",
+"dur": 0.68,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A04_098": {
+"speaker": "NOVA",
+"text": "The transmission contained a secondary data stream.",
+"dur": 2.8,
+"variants": [
+""
+]
+},
 "A04_099": {
 "speaker": "NOVA",
-"text": "I have discovered something in my own system.",
-"dur": 2.32,
+"text": "I believe this symbol is connected to the source of the Fracture.",
+"dur": 2.91,
 "variants": [
 ""
 ]
 },
 "A04_100": {
 "speaker": "PLAYER",
-"text": "What did you find?",
-"dur": 1.11,
+"text": "Can you identify it?",
+"dur": 1.49,
 "variants": [
 "_m",
 "_f",
@@ -6792,15 +7412,23 @@
 },
 "A04_101": {
 "speaker": "NOVA",
-"text": "An encrypted directive.",
-"dur": 1.59,
+"text": "Not yet.",
+"dur": 1.06,
 "variants": [
 ""
 ]
 },
 "A04_102": {
+"speaker": "NOVA",
+"text": "Wait.",
+"dur": 0.79,
+"variants": [
+""
+]
+},
+"A04_103": {
 "speaker": "PLAYER",
-"text": "From who?",
+"text": "What now?",
 "dur": 0.9,
 "variants": [
 "_m",
@@ -6808,479 +7436,267 @@
 "_r"
 ]
 },
-"A04_103": {
+"A04_104": {
 "speaker": "NOVA",
-"text": "From someone who knew you before the Fracture.",
-"dur": 2.16,
+"text": "The transmission attempted to access my internal systems.",
+"dur": 3.05,
 "variants": [
 ""
 ]
 },
-"A05_001": {
-"speaker": "VOSS",
-"text": "This contains everything I could recover from the Genesis operation.",
-"dur": 3.51,
-"variants": [
-""
-]
-},
-"A05_002": {
+"A04_105": {
 "speaker": "PLAYER",
-"text": "And General Rainer?",
-"dur": 1.28,
+"text": "Did it get in?",
+"dur": 1.12,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A05_003": {
-"speaker": "VOSS",
-"text": "He's not going to make this easy.",
-"dur": 1.67,
-"variants": [
-""
-]
-},
-"A05_004": {
+"A04_106": {
 "speaker": "NOVA",
-"text": "I've decrypted part of the transmission. It references an individual identified as Subject Six.",
-"dur": 5.1,
+"text": "No.",
+"dur": 0.82,
 "variants": [
 ""
 ]
 },
-"A05_005": {
-"speaker": "VOSS",
-"text": "The Genesis project only documented five signatures.",
-"dur": 3.08,
-"variants": [
-""
-]
-},
-"A05_006": {
+"A04_107": {
 "speaker": "PLAYER",
-"text": "Then what is Subject Six?",
-"dur": 1.63,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A05_007": {
-"speaker": "VOSS",
-"text": "That's what we're going to find out.",
-"dur": 1.73,
-"variants": [
-""
-]
-},
-"A05_008": {
-"speaker": "WARD",
-"text": "So this is the one.",
+"text": "Then what's the problem?",
 "dur": 1.47,
 "variants": [
-""
-]
-},
-"A05_009": {
-"speaker": "PLAYER",
-"text": "I'm standing right here.",
-"dur": 1.52,
-"variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A05_010": {
-"speaker": "WARD",
-"text": "Good. I prefer people who speak for themselves. We've reviewed your combat recordings.",
-"dur": 4.05,
-"variants": [
-""
-]
-},
-"A05_011": {
-"speaker": "PLAYER",
-"text": "Without asking?",
-"dur": 1.19,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A05_012": {
-"speaker": "WARD",
-"text": "The world ended yesterday. Privacy regulations are having a difficult week.",
-"dur": 3.57,
-"variants": [
-""
-]
-},
-"A05_013": {
-"speaker": "SERAPHINE",
-"text": "Director, we need to discuss Research Complex 09.",
-"dur": 3.13,
-"variants": [
-""
-]
-},
-"A05_014": {
-"speaker": "WARD",
-"text": "Not here.",
-"dur": 0.83,
-"variants": [
-""
-]
-},
-"A05_015": {
-"speaker": "SERAPHINE",
-"text": "That's exactly the problem. Nobody wants to discuss it anywhere.",
-"dur": 3.37,
-"variants": [
-""
-]
-},
-"A05_016": {
-"speaker": "WARD",
-"text": "Our priority is survival. We protect settlements, secure resources and establish safe territories.",
-"dur": 5.38,
-"variants": [
-""
-]
-},
-"A05_017": {
-"speaker": "SERAPHINE",
-"text": "The Ascendancy has been collecting Fracture samples since before the disaster.",
-"dur": 4.28,
-"variants": [
-""
-]
-},
-"A05_018": {
-"speaker": "PLAYER",
-"text": "And nobody stopped them?",
-"dur": 1.25,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A05_019": {
-"speaker": "VOSS",
-"text": "They have facilities outside our jurisdiction.",
-"dur": 2.28,
-"variants": [
-""
-]
-},
-"A05_020": {
-"speaker": "PLAYER",
-"text": "So humanity is already fighting itself.",
-"dur": 3.55,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A05_021": {
-"speaker": "WARD",
-"text": "Humanity has always fought itself. The Fractures simply gave us something bigger to fight over.",
-"dur": 4.2,
-"variants": [
-""
-]
-},
-"A05_022": {
-"speaker": "PLAYER",
-"text": "You're Kael Draven?",
-"dur": 1.39,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A05_023": {
-"speaker": "KAEL",
-"text": "Depends who's asking.",
-"dur": 1.55,
-"variants": [
-""
-]
-},
-"A05_024": {
-"speaker": "PLAYER",
-"text": "Someone who keeps hearing your name.",
-"dur": 1.83,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A05_025": {
-"speaker": "KAEL",
-"text": "That's usually a bad sign.",
-"dur": 2.12,
-"variants": [
-""
-]
-},
-"A05_026": {
-"speaker": "KAEL",
-"text": "Everybody down there thinks they're saving the world.",
-"dur": 3.66,
-"variants": [
-""
-]
-},
-"A05_027": {
-"speaker": "PLAYER",
-"text": "And you don't?",
-"dur": 0.92,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A05_028": {
-"speaker": "KAEL",
-"text": "I think people need saving. The world can sort itself out.",
-"dur": 3.97,
-"variants": [
-""
-]
-},
-"A05_029": {
-"speaker": "KAEL",
-"text": "My people operate outside military control. We rescue civilians, recover supplies and hunt anything that comes through those openings.",
-"dur": 8.91,
-"variants": [
-""
-]
-},
-"A05_030": {
-"speaker": "PLAYER",
-"text": "Sounds useful.",
-"dur": 1.15,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A05_031": {
-"speaker": "KAEL",
-"text": "It is. Until somebody decides we're criminals. If you ever get tired of taking orders, give me a call.",
-"dur": 7.64,
-"variants": [
-""
-]
-},
-"A05_032": {
-"speaker": "SERAPHINE",
-"text": "These readings were recorded over several years. The sixth was deliberately removed from the official records.",
-"dur": 5.41,
-"variants": [
-""
-]
-},
-"A05_033": {
+"A04_108": {
 "speaker": "NOVA",
-"text": "Operator. I have located the encrypted directive.",
-"dur": 2.88,
+"text": "It recognized me.",
+"dur": 1.43,
 "variants": [
 ""
 ]
 },
-"A05_034": {
+"A04_109": {
+"speaker": "MARA",
+"text": "What does that mean?",
+"dur": 1.05,
+"variants": [
+""
+]
+},
+"A04_110": {
+"speaker": "NOVA",
+"text": "I don't know.",
+"dur": 0.96,
+"variants": [
+""
+]
+},
+"A04_111": {
 "speaker": "PLAYER",
-"text": "NOVA, what is this?",
-"dur": 1.84,
+"text": "You've been telling us you don't know a lot today.",
+"dur": 2.29,
 "variants": [
 "_m",
 "_f",
 "_r"
 ]
 },
-"A05_035": {
+"A04_112": {
 "speaker": "NOVA",
-"text": "I cannot determine the original authorization source.",
+"text": "Because I am missing information.",
+"dur": 1.74,
+"variants": [
+""
+]
+},
+"A04_113": {
+"speaker": "PLAYER",
+"text": "How much?",
+"dur": 0.81,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A04_114": {
+"speaker": "NOVA",
+"text": "More than I previously believed.",
+"dur": 1.82,
+"variants": [
+""
+]
+},
+"A04_115": {
+"speaker": "COLE",
+"text": "Report.",
+"dur": 0.87,
+"variants": [
+""
+]
+},
+"A04_116": {
+"speaker": "MARA",
+"text": "The transmission originated from a fracture site outside the communications array.",
+"dur": 4.25,
+"variants": [
+""
+]
+},
+"A04_117": {
+"speaker": "COLE",
+"text": "And the source?",
+"dur": 1.11,
+"variants": [
+""
+]
+},
+"A04_118": {
+"speaker": "MARA",
+"text": "We made contact.",
+"dur": 1.35,
+"variants": [
+""
+]
+},
+"A04_119": {
+"speaker": "COLE",
+"text": "With what?",
+"dur": 0.86,
+"variants": [
+""
+]
+},
+"A04_120": {
+"speaker": "PLAYER",
+"text": "Something that knew we were coming.",
+"dur": 1.88,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A04_121": {
+"speaker": "COLE",
+"text": "What did it say?",
+"dur": 1.05,
+"variants": [
+""
+]
+},
+"A04_122": {
+"speaker": "PLAYER",
+"text": "It said the opening had begun. It said our world was no longer isolated.",
+"dur": 4.25,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A04_123": {
+"speaker": "COLE",
+"text": "Then we need to understand what that means before the next one appears.",
+"dur": 3.49,
+"variants": [
+""
+]
+},
+"A04_124": {
+"speaker": "NOVA",
+"text": "Captain Cole, I have detected a new transmission.",
+"dur": 2.83,
+"variants": [
+""
+]
+},
+"A04_125": {
+"speaker": "COLE",
+"text": "From the same source?",
+"dur": 1.32,
+"variants": [
+""
+]
+},
+"A04_126": {
+"speaker": "NOVA",
+"text": "No.",
+"dur": 0.82,
+"variants": [
+""
+]
+},
+"A04_127": {
+"speaker": "MARA",
+"text": "Those are civilian emergency beacons.",
+"dur": 2.32,
+"variants": [
+""
+]
+},
+"A04_128": {
+"speaker": "ROOK",
+"text": "How many?",
+"dur": 0.9,
+"variants": [
+""
+]
+},
+"A04_129": {
+"speaker": "NOVA",
+"text": "More than thirty.",
+"dur": 1.14,
+"variants": [
+""
+]
+},
+"A04_130": {
+"speaker": "UNKNOWN MILITARY VOICE",
+"text": "All available units, respond. We are under attack. Multiple hostile formations moving toward the western evacuation corridor.",
+"dur": 10.05,
+"variants": [
+""
+]
+},
+"A04_131": {
+"speaker": "COLE",
+"text": "Get everybody ready. We're not losing that corridor.",
+"dur": 2.49,
+"variants": [
+""
+]
+},
+"A04_132": {
+"speaker": "COLE",
+"text": "I hope you're ready. Because I think we're about to find out what these things really want.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"A04_133": {
+"speaker": "TERMINAL",
+"text": "MISSION COMPLETE — FIRST CONTACT",
 "dur": 2.87,
 "variants": [
 ""
 ]
 },
-"A05_036": {
-"speaker": "PLAYER",
-"text": "Who programmed you?",
-"dur": 1.25,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A05_037": {
-"speaker": "NOVA",
-"text": "I don't know.",
-"dur": 1.07,
+"A04_134": {
+"speaker": "TERMINAL",
+"text": "The enemy knows you're here.",
+"dur": 2.2,
 "variants": [
 ""
 ]
 },
-"A05_038": {
-"speaker": "RAINER",
-"text": "Six months ago, we received a transmission.",
-"dur": 2.59,
-"variants": [
-""
-]
-},
-"A05_039": {
-"speaker": "SERAPHINE",
-"text": "From whom?",
-"dur": 0.8,
-"variants": [
-""
-]
-},
-"A05_040": {
-"speaker": "RAINER",
-"text": "We never identified the sender. It contained information about Fracture technology, advanced energy systems and something called the Ascension Protocol.",
-"dur": 7.85,
-"variants": [
-""
-]
-},
-"A05_041": {
-"speaker": "PLAYER",
-"text": "And you responded?",
-"dur": 1.26,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A05_042": {
-"speaker": "VOSS",
-"text": "You opened communication with them?",
-"dur": 1.77,
-"variants": [
-""
-]
-},
-"A05_043": {
-"speaker": "RAINER",
-"text": "We believed we could control the situation.",
-"dur": 2.37,
-"variants": [
-""
-]
-},
-"A05_044": {
-"speaker": "PLAYER",
-"text": "And now?",
-"dur": 0.77,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A05_045": {
-"speaker": "RAINER",
-"text": "Now I believe we made a terrible mistake.",
-"dur": 2.3,
-"variants": [
-""
-]
-},
-"A05_046": {
-"speaker": "NOVA",
-"text": "Unauthorized access detected in the eastern security sector.",
-"dur": 3.59,
-"variants": [
-""
-]
-},
-"A05_047": {
-"speaker": "PLAYER",
-"text": "Stop right there!",
-"dur": 1.25,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A05_048": {
-"speaker": "FRACTURE INFILTRATOR",
-"text": "The sixth has been located.",
-"dur": 2.21,
-"variants": [
-""
-]
-},
-"A05_049": {
-"speaker": "PLAYER",
-"text": "Who sent you?",
-"dur": 1.02,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A05_050": {
-"speaker": "FRACTURE INFILTRATOR",
-"text": "The ones who remember.",
-"dur": 1.83,
-"variants": [
-""
-]
-},
-"A05_051": {
-"speaker": "NOVA",
-"text": "Commander Voss is routing every evacuee in the district to one place. A walled settlement on the harbor flats. Haven-01.",
-"dur": 7.24,
-"variants": [
-""
-]
-},
-"A05_052": {
-"speaker": "VOSS",
-"text": "Eighteen thousand people behind a wall we built in two days. If they're hunting the sixth, they'll come where the people are.",
-"dur": 6.7,
-"variants": [
-""
-]
-},
-"A05_053": {
-"speaker": "VOSS",
-"text": "Go and meet the man holding that wall. Captain Cole. Don't let him scare you off.",
-"dur": 4.13,
-"variants": [
-""
-]
-},
-"A05_054": {
-"speaker": "COLE",
-"text": "So you're the one who walked out of the breach.",
-"dur": 1.98,
-"variants": [
-""
-]
-},
-"A05_055": {
+"A05_001": {
 "speaker": "COLE",
 "text": "You made it through the breach. That makes you useful. But don't mistake survival for being ready.",
 "dur": 4.48,
@@ -7288,7 +7704,7 @@
 ""
 ]
 },
-"A05_056": {
+"A05_002": {
 "speaker": "PLAYER",
 "text": "I didn't ask for any of this.",
 "dur": 1.63,
@@ -7298,7 +7714,7 @@
 "_r"
 ]
 },
-"A05_057": {
+"A05_003": {
 "speaker": "COLE",
 "text": "Neither did the people behind those walls. They're counting on us anyway.",
 "dur": 3.56,
@@ -7306,74 +7722,18 @@
 ""
 ]
 },
-"A05_058": {
+"A05_004": {
+"speaker": "TERMINAL",
+"text": "HAVEN-01 LONG-RANGE SENSORS — MASSIVE ENTITY APPROACHING",
+"dur": 5.21,
+"variants": [
+""
+]
+},
+"A05_005": {
 "speaker": "COLE",
-"text": "Get some sleep in the barracks. Tomorrow I'll walk you along the northern wall. It's the part I worry about.",
-"dur": 5.84,
-"variants": [
-""
-]
-},
-"A05_059": {
-"speaker": "NOVA",
-"text": "Haven-01's long-range sensors are logging something far out on the northern plain. Small. Distant. Probably nothing.",
-"dur": 7.01,
-"variants": [
-""
-]
-},
-"A05_060": {
-"speaker": "COLE",
-"text": "Probably. Out here, 'probably' is how it always starts.",
-"dur": 2.98,
-"variants": [
-""
-]
-},
-"A05_061": {
-"speaker": "SECOND FIGURE",
-"text": "The sixth has awakened.",
-"dur": 2.22,
-"variants": [
-""
-]
-},
-"A05_062": {
-"speaker": "UNKNOWN FIGURE",
-"text": "Yes.",
-"dur": 1.32,
-"variants": [
-""
-]
-},
-"A05_063": {
-"speaker": "SECOND FIGURE",
-"text": "Then the Covenant must be restored.",
-"dur": 2.69,
-"variants": [
-""
-]
-},
-"A05_064": {
-"speaker": "UNKNOWN FIGURE",
-"text": "Not yet. The vessel is incomplete.",
-"dur": 4.12,
-"variants": [
-""
-]
-},
-"A05_065": {
-"speaker": "SECOND FIGURE",
-"text": "And the five?",
-"dur": 1.63,
-"variants": [
-""
-]
-},
-"A05_066": {
-"speaker": "UNKNOWN FIGURE",
-"text": "They must remember who they were.",
-"dur": 2.98,
+"text": "All units, defensive positions. We're not losing this settlement.",
+"dur": 3.7,
 "variants": [
 ""
 ]
@@ -53456,331 +53816,372 @@
 "PLAYER|That will do for today.": "M25_D05",
 "CAPTAIN ROURKE|So. What do you do with a world you kept?": "M25_D06",
 "NOVA|Campaign complete. The world is still running. So are we.": "M25_D07",
-"NOVA|Operator? Can you hear me?": "A02_001",
-"NOVA|Your biometric readings are unstable. Please respond.": "A02_002",
-"PLAYER|What the hell happened?": "A02_003",
-"NOVA|A Fracture event has occurred approximately 1.8 kilometres from your current position.": "A02_004",
-"PLAYER|Another one?": "A02_005",
-"NOVA|I am detecting an anomalous energy signature across the entire city.": "A02_006",
-"PLAYER|People are still inside those buildings!": "A02_007",
-"NOVA|Correct. Approximately 340 civilians remain inside the immediate danger zone.": "A02_008",
-"PLAYER|Then we're getting them out.": "A02_009",
-"NOVA|That decision is statistically dangerous.": "A02_010",
-"PLAYER|Get used to it.": "A02_011",
-"BOY|Please! Somebody help my dad!": "A02_012",
-"PLAYER|Hey. Look at me. What's your name?": "A02_013",
-"BOY|Daniel.": "A02_014",
-"PLAYER|Daniel, I'm going to get your dad out. Stay right here.": "A02_015",
-"MAN|Don't... don't worry about me. Get my son somewhere safe.": "A02_016",
-"PLAYER|I'm getting both of you out.": "A02_017",
-"NOVA|Operator, movement detected beneath the overturned vehicle.": "A02_018",
-"PLAYER|What kind of movement?": "A02_019",
-"NOVA|Unknown biological signatures.": "A02_020",
-"PLAYER|Daniel! Get behind me!": "A02_021",
-"DANIEL|What was that thing?": "A02_022",
-"PLAYER|I don't know.": "A02_023",
-"NOVA|I have identified the biological structure.": "A02_024",
-"NOVA|I cannot classify it.": "A02_026",
-"NOVA|And I am detecting hundreds more.": "A02_027",
-"PLAYER|They keep coming straight for me. Why?": "A02_028",
-"NOVA|I don't know yet. Whatever crossed over is reacting to your presence.": "A02_029",
-"PLAYER|You're going to have to give me better answers.": "A02_030",
-"NOVA|Parts of me are missing. I'm trying to remember who I was.": "A02_031",
-"VOSS|Stop right there! Identify yourself!": "A02_032",
-"PLAYER|I'm not your enemy.": "A02_033",
-"VOSS|That's what everyone says until one of those things starts wearing their face.": "A02_034",
-"PLAYER|I've been helping civilians get out.": "A02_035",
-"VOSS|You survived the initial event?": "A02_036",
-"PLAYER|Apparently.": "A02_037",
-"VOSS|Then you're either incredibly lucky or something happened to you.": "A02_038",
-"NOVA|Operator, this individual has access to military command networks.": "A02_039",
-"PLAYER|Can you identify him?": "A02_040",
-"NOVA|Commander Elias Voss. Frontier Defense Initiative.": "A02_041",
-"MILITARY RADIO|Command, this is Outpost Seven! We're under attack! Repeat, we're under attack!": "A02_042",
-"VOSS|Everyone, defensive positions! Move!": "A02_043",
-"VOSS|You wanted to help? Here's your chance.": "A02_044",
-"VOSS|What the hell are those things?": "A02_045",
-"PLAYER|You tell me. You're the military.": "A02_046",
-"VOSS|We've been shooting at them for twenty minutes. Nothing seems to work!": "A02_047",
-"NOVA|Operator, the larger entity appears to be coordinating the smaller hostiles.": "A02_048",
-"PLAYER|You mean it's commanding them?": "A02_049",
-"NOVA|Affirmative.": "A02_050",
-"VOSS|You heard that? Take out the big one!": "A02_051",
-"NOVA|This is not random biological mutation.": "A02_052",
-"PLAYER|Then what is it?": "A02_053",
-"NOVA|Technology.": "A02_054",
-"PLAYER|Technology? From where?": "A02_055",
-"NOVA|Unknown.": "A02_056",
-"SERAPHINE|You. You're the one who survived the first wave?": "A02_057",
-"PLAYER|Depends who's asking.": "A02_058",
-"SERAPHINE|Dr. Seraphine Vale. Fracture research division.": "A02_059",
-"PLAYER|You study those things?": "A02_060",
-"SERAPHINE|I studied the energy signatures before today.": "A02_061",
-"PLAYER|Before today?": "A02_062",
-"SERAPHINE|We've been detecting anomalies for months.": "A02_063",
-"PLAYER|And nobody thought to tell the public?": "A02_064",
-"SERAPHINE|We didn't know what they were.": "A02_065",
-"PLAYER|That's convenient.": "A02_066",
-"SERAPHINE|There is something you need to understand. The event that destroyed this city wasn't the beginning.": "A02_067",
-"PLAYER|What do you mean?": "A02_068",
-"SERAPHINE|Something opened the door.": "A02_069",
-"PLAYER|And what's on the other side?": "A02_070",
-"SERAPHINE|That's what I'm afraid we're about to find out.": "A02_071",
-"NOVA|Operator, I have located an active signal beneath Nexus City.": "A02_072",
-"PLAYER|Another survivor?": "A02_073",
-"NOVA|Negative.": "A02_074",
-"PLAYER|Then what?": "A02_075",
-"NOVA|A research facility.": "A02_076",
-"SERAPHINE|Which facility?": "A02_077",
-"NOVA|Sublevel Research Complex 09.": "A02_078",
-"SERAPHINE|That's impossible.": "A02_079",
-"SERAPHINE|Because that facility was sealed six months ago.": "A02_081",
-"PLAYER|What were they researching?": "A02_082",
-"SERAPHINE|The Fractures.": "A02_083",
-"PLAYER|You said nobody knew what they were.": "A02_084",
-"SERAPHINE|I said we didn't understand them.": "A02_085",
-"SERAPHINE|There's a difference.": "A02_086",
-"SCIENTIST|Day 184. The signal has changed again.": "A02_087",
-"SCIENTIST|We've confirmed that the energy signature is responding to human consciousness.": "A02_088",
-"SCIENTIST|No... no, that's not possible.": "A02_089",
-"SCIENTIST|If anyone finds this recording, listen carefully.": "A02_090",
-"SCIENTIST|It knew we were coming.": "A02_091",
-"NOVA|Operator...": "A02_092",
-"PLAYER|What?": "A02_093",
-"NOVA|I've found something.": "A02_094",
-"NOVA|I don't think we were the first civilization to encounter this.": "A02_095",
-"PLAYER|This is the place?": "A03_001",
-"SERAPHINE|Yes. Research Complex 09.": "A03_002",
-"PLAYER|You said it was shut down six months ago.": "A03_003",
-"SERAPHINE|It was supposed to be.": "A03_004",
-"NOVA|I've detected an active power source behind the blast door.": "A03_005",
-"PLAYER|Can you open it?": "A03_006",
-"NOVA|I can attempt to access the security network.": "A03_007",
-"SERAPHINE|This facility was never connected to the public network. It had its own isolated system.": "A03_008",
-"PLAYER|Tell me that was the ventilation system.": "A03_009",
-"NOVA|It was not.": "A03_010",
-"NOVA|Welcome back, Dr. Vale.": "A03_011",
-"SERAPHINE|What did you just say?": "A03_012",
-"NOVA|I said welcome back, Dr. Vale.": "A03_013",
-"SERAPHINE|I have never accessed this terminal.": "A03_014",
-"SERAPHINE|These systems are still active. Somebody has been conducting experiments here.": "A03_015",
-"PLAYER|Six months after the facility supposedly closed?": "A03_016",
-"SERAPHINE|Apparently.": "A03_017",
-"NOVA|I have detected 27 biological signatures.": "A03_018",
-"PLAYER|Where are they?": "A03_019",
-"NOVA|Unclear.": "A03_020",
-"DR. CROSS|If you're watching this, then the containment protocols have failed. We thought the Fracture was an opening. A doorway into another dimension. We were wrong.": "A03_021",
-"DR. CROSS|It's not opening into somewhere else. Something is opening into us.": "A03_022",
-"SERAPHINE|They were trying to synchronize human biology with Fracture energy.": "A03_023",
-"SERAPHINE|To create soldiers who could survive inside a Fracture.": "A03_025",
-"NOVA|Warning. Biological activity increasing.": "A03_026",
-"PLAYER|Is it dead?": "A03_027",
-"NOVA|Biological activity has ceased.": "A03_028",
-"SERAPHINE|I've seen this symbol before. In the original Fracture research files.": "A03_029",
-"PLAYER|NOVA, open it.": "A03_030",
-"NOVA|Access denied.": "A03_031",
-"PLAYER|Try again.": "A03_032",
-"NOVA|The system has identified your biometric signature.": "A03_034",
-"PLAYER|I've never been here.": "A03_035",
-"NOVA|I understand.": "A03_036",
-"DR. CROSS|There are five signatures. Five points of contact between our world and something far older. We believed they were individuals. But they aren't just connected to the Fractures. They are connected to why the Fractures exist.": "A03_037",
-"SERAPHINE|Five signatures...": "A03_038",
-"PLAYER|You know what they are?": "A03_039",
-"SERAPHINE|No. But I think we've been looking in the wrong direction.": "A03_040",
-"NOVA|Energy signature detected.": "A03_041",
-"SERAPHINE|That's not a gateway.": "A03_042",
-"SERAPHINE|A receiver.": "A03_044",
-"UNKNOWN VOICE|...connection established...": "A03_045",
-"PLAYER|NOVA?": "A03_046",
-"NOVA|That transmission is not originating from our network.": "A03_047",
-"UNKNOWN VOICE|...we have found you...": "A03_048",
-"SERAPHINE|Shut it down!": "A03_049",
-"NOVA|I'm attempting to—": "A03_050",
-"UNKNOWN VOICE|...the first has awakened...": "A03_051",
-"NOVA|Warning. Structural integrity compromised.": "A03_052",
-"PLAYER|We need to get out!": "A03_053",
-"SERAPHINE|The emergency elevator is on the eastern side!": "A03_054",
-"NOVA|Negative. The elevator is inaccessible. Maintenance tunnel, approximately 180 metres ahead.": "A03_055",
-"PLAYER|How much do you know about this project?": "A03_056",
-"SERAPHINE|Not enough.": "A03_057",
-"SERAPHINE|I knew the research existed. I didn't know what they were building.": "A03_059",
-"PLAYER|And you expect me to believe that?": "A03_060",
-"SERAPHINE|No. But I need you to understand something. If that machine was communicating with something outside our reality, then the Fracture wasn't an invasion.": "A03_061",
-"PLAYER|What was it?": "A03_062",
-"SERAPHINE|An invitation.": "A03_063",
-"NOVA|Operator, we have a problem.": "A03_064",
-"PLAYER|What now?": "A03_065",
-"NOVA|The signal we detected underground has been transmitted.": "A03_066",
-"SERAPHINE|Transmitted where?": "A03_067",
-"NOVA|I don't know. But something has responded.": "A03_068",
-"PLAYER|NOVA... how many?": "A03_069",
-"NOVA|Multiple incoming signatures.": "A03_070",
-"UNKNOWN VOICE|The first door is open.": "A03_071",
-"UNKNOWN FIGURE|The first signal has been received.": "A03_072",
-"SECOND FIGURE|And the vessel?": "A03_073",
-"UNKNOWN FIGURE|Awakened.": "A03_074",
-"SECOND FIGURE|Find the five.": "A03_075",
-"VOSS|You're late.": "A04_001",
-"PLAYER|Didn't realize I had an appointment.": "A04_002",
-"VOSS|After what happened underground, you're lucky you're still breathing.": "A04_003",
-"PLAYER|You knew about that facility?": "A04_004",
-"VOSS|I knew it existed. I didn't know what they were doing inside.": "A04_005",
-"SERAPHINE|That's convenient.": "A04_006",
-"VOSS|Doctor, I suggest you choose your next words carefully.": "A04_007",
-"SERAPHINE|People died because your organization concealed information.": "A04_008",
-"VOSS|People are dying right now because we don't understand what's coming through those openings.": "A04_009",
-"OFFICER|Commander, General Rainer is ready.": "A04_010",
-"RAINER|Twenty minutes ago, we lost communication with three military installations.": "A04_011",
-"PLAYER|What happened?": "A04_012",
-"RAINER|They were attacked.": "A04_013",
-"SERAPHINE|By the same creatures?": "A04_014",
-"RAINER|No.": "A04_015",
-"RAINER|These things are different.": "A04_016",
-"VOSS|They use weapons. They communicate. They coordinate attacks.": "A04_017",
-"PLAYER|So they're soldiers.": "A04_018",
-"RAINER|Exactly.": "A04_019",
-"SERAPHINE|That's not instinctive behavior.": "A04_020",
-"NOVA|Correct. Their movements indicate a centralized command structure.": "A04_021",
-"PLAYER|Can we identify their leader?": "A04_022",
-"NOVA|However, this entity appears to control nearby hostiles.": "A04_024",
-"RAINER|We need that thing captured or destroyed.": "A04_025",
-"VOSS|And we need the eastern district secured.": "A04_026",
-"PLAYER|When do we leave?": "A04_027",
-"RAINER|Immediately.": "A04_028",
-"VOSS|Listen carefully. You're not military.": "A04_029",
-"PLAYER|Never claimed to be.": "A04_030",
-"VOSS|Out there, that distinction won't matter.": "A04_031",
-"PLAYER|Then why bring me?": "A04_032",
-"VOSS|Because you survived something that killed trained soldiers.": "A04_033",
-"PLAYER|That's your entire recruitment strategy?": "A04_034",
-"VOSS|For now.": "A04_035",
-"NOVA|Approaching the designated combat zone.": "A04_036",
-"SOLDIER|Contact! Front!": "A04_037",
-"VOSS|Everyone out! Defensive formation!": "A04_038",
-"NOVA|Warning. Unknown hostile approaching.": "A04_039",
-"PLAYER|I can see that.": "A04_040",
-"ENEMY COMMANDER|Identify... the awakened one.": "A04_041",
-"PLAYER|Did you hear that?": "A04_042",
-"ENEMY COMMANDER|You were not meant to awaken.": "A04_044",
-"PLAYER|Who are you?": "A04_045",
-"ENEMY COMMANDER|The question is not who I am.": "A04_046",
-"ENEMY COMMANDER|The question is what you have become.": "A04_047",
-"PLAYER|Who sent you?": "A04_048",
-"ENEMY COMMANDER|You still believe this is an invasion.": "A04_049",
-"PLAYER|Isn't it?": "A04_050",
-"ENEMY COMMANDER|No.": "A04_051",
-"ENEMY COMMANDER|It is a reclamation.": "A04_052",
-"ENEMY COMMANDER|Tell the five... the covenant has been broken.": "A04_053",
-"NOVA|Transmission detected.": "A04_054",
-"PLAYER|From where?": "A04_055",
-"NOVA|The defeated entity.": "A04_056",
-"PLAYER|Can you trace it?": "A04_057",
-"NOVA|Yes.": "A04_058",
-"NOVA|It originated from Earth.": "A04_059",
-"RAINER|You destroyed our only opportunity to capture one alive!": "A04_060",
-"PLAYER|It was trying to kill me.": "A04_061",
-"RAINER|We needed intelligence!": "A04_062",
-"SERAPHINE|General, the creature communicated with us.": "A04_063",
-"RAINER|What?": "A04_064",
-"SERAPHINE|It knew about five individuals. It mentioned something called the Covenant.": "A04_065",
-"VOSS|General?": "A04_066",
-"RAINER|Dismissed.": "A04_067",
-"PLAYER|Excuse me?": "A04_068",
-"RAINER|I said dismissed.": "A04_069",
-"PLAYER|You know something.": "A04_070",
-"RAINER|You have no idea what you're involved in.": "A04_071",
-"PLAYER|Then explain it.": "A04_072",
-"RAINER|Not here.": "A04_073",
-"VOSS|Meet me at the old transit terminal tonight.": "A04_074",
-"VOSS|Because I think someone inside our organization is working with them.": "A04_076",
-"UNKNOWN FIGURE|The first contact has been made.": "A04_077",
-"SECOND FIGURE|And the awakened one?": "A04_078",
-"UNKNOWN FIGURE|Confirmed.": "A04_079",
-"SECOND FIGURE|Then the prophecy was correct.": "A04_080",
-"UNKNOWN FIGURE|No.": "A04_081",
-"UNKNOWN FIGURE|The prophecy was incomplete.": "A04_082",
-"SECOND FIGURE|What is the sixth?": "A04_083",
-"UNKNOWN FIGURE|A mistake.": "A04_084",
-"PLAYER|You said you had answers.": "A04_085",
-"VOSS|I have questions. That's worse.": "A04_086",
-"VOSS|Six months ago, General Rainer authorized a classified operation.": "A04_087",
-"PLAYER|Project Genesis?": "A04_088",
-"VOSS|They weren't studying the Fractures.": "A04_089",
-"VOSS|They were trying to communicate with whatever was inside them.": "A04_091",
-"VOSS|Because somebody promised them they could control it.": "A04_093",
-"NOVA|Operator. Incoming transmission.": "A04_094",
-"UNKNOWN VOICE|We know you are listening.": "A04_095",
-"UNKNOWN VOICE|You have awakened something that should have remained asleep.": "A04_096",
-"NOVA|I have discovered something in my own system.": "A04_099",
-"PLAYER|What did you find?": "A04_100",
-"NOVA|An encrypted directive.": "A04_101",
-"PLAYER|From who?": "A04_102",
-"NOVA|From someone who knew you before the Fracture.": "A04_103",
-"VOSS|This contains everything I could recover from the Genesis operation.": "A05_001",
-"PLAYER|And General Rainer?": "A05_002",
-"VOSS|He's not going to make this easy.": "A05_003",
-"NOVA|I've decrypted part of the transmission. It references an individual identified as Subject Six.": "A05_004",
-"VOSS|The Genesis project only documented five signatures.": "A05_005",
-"PLAYER|Then what is Subject Six?": "A05_006",
-"VOSS|That's what we're going to find out.": "A05_007",
-"WARD|So this is the one.": "A05_008",
-"PLAYER|I'm standing right here.": "A05_009",
-"WARD|Good. I prefer people who speak for themselves. We've reviewed your combat recordings.": "A05_010",
-"PLAYER|Without asking?": "A05_011",
-"WARD|The world ended yesterday. Privacy regulations are having a difficult week.": "A05_012",
-"SERAPHINE|Director, we need to discuss Research Complex 09.": "A05_013",
-"WARD|Not here.": "A05_014",
-"SERAPHINE|That's exactly the problem. Nobody wants to discuss it anywhere.": "A05_015",
-"WARD|Our priority is survival. We protect settlements, secure resources and establish safe territories.": "A05_016",
-"SERAPHINE|The Ascendancy has been collecting Fracture samples since before the disaster.": "A05_017",
-"PLAYER|And nobody stopped them?": "A05_018",
-"VOSS|They have facilities outside our jurisdiction.": "A05_019",
-"PLAYER|So humanity is already fighting itself.": "A05_020",
-"WARD|Humanity has always fought itself. The Fractures simply gave us something bigger to fight over.": "A05_021",
-"PLAYER|You're Kael Draven?": "A05_022",
-"KAEL|Depends who's asking.": "A05_023",
-"PLAYER|Someone who keeps hearing your name.": "A05_024",
-"KAEL|That's usually a bad sign.": "A05_025",
-"KAEL|Everybody down there thinks they're saving the world.": "A05_026",
-"PLAYER|And you don't?": "A05_027",
-"KAEL|I think people need saving. The world can sort itself out.": "A05_028",
-"KAEL|My people operate outside military control. We rescue civilians, recover supplies and hunt anything that comes through those openings.": "A05_029",
-"PLAYER|Sounds useful.": "A05_030",
-"KAEL|It is. Until somebody decides we're criminals. If you ever get tired of taking orders, give me a call.": "A05_031",
-"SERAPHINE|These readings were recorded over several years. The sixth was deliberately removed from the official records.": "A05_032",
-"NOVA|Operator. I have located the encrypted directive.": "A05_033",
-"PLAYER|NOVA, what is this?": "A05_034",
-"NOVA|I cannot determine the original authorization source.": "A05_035",
-"PLAYER|Who programmed you?": "A05_036",
-"NOVA|I don't know.": "A05_037",
-"RAINER|Six months ago, we received a transmission.": "A05_038",
-"SERAPHINE|From whom?": "A05_039",
-"RAINER|We never identified the sender. It contained information about Fracture technology, advanced energy systems and something called the Ascension Protocol.": "A05_040",
-"PLAYER|And you responded?": "A05_041",
-"VOSS|You opened communication with them?": "A05_042",
-"RAINER|We believed we could control the situation.": "A05_043",
-"PLAYER|And now?": "A05_044",
-"RAINER|Now I believe we made a terrible mistake.": "A05_045",
-"NOVA|Unauthorized access detected in the eastern security sector.": "A05_046",
-"PLAYER|Stop right there!": "A05_047",
-"FRACTURE INFILTRATOR|The sixth has been located.": "A05_048",
-"FRACTURE INFILTRATOR|The ones who remember.": "A05_050",
-"NOVA|Commander Voss is routing every evacuee in the district to one place. A walled settlement on the harbor flats. Haven-01.": "A05_051",
-"VOSS|Eighteen thousand people behind a wall we built in two days. If they're hunting the sixth, they'll come where the people are.": "A05_052",
-"VOSS|Go and meet the man holding that wall. Captain Cole. Don't let him scare you off.": "A05_053",
-"COLE|So you're the one who walked out of the breach.": "A05_054",
-"COLE|You made it through the breach. That makes you useful. But don't mistake survival for being ready.": "A05_055",
-"PLAYER|I didn't ask for any of this.": "A05_056",
-"COLE|Neither did the people behind those walls. They're counting on us anyway.": "A05_057",
-"COLE|Get some sleep in the barracks. Tomorrow I'll walk you along the northern wall. It's the part I worry about.": "A05_058",
-"NOVA|Haven-01's long-range sensors are logging something far out on the northern plain. Small. Distant. Probably nothing.": "A05_059",
-"COLE|Probably. Out here, 'probably' is how it always starts.": "A05_060",
-"SECOND FIGURE|The sixth has awakened.": "A05_061",
-"UNKNOWN FIGURE|Yes.": "A05_062",
-"SECOND FIGURE|Then the Covenant must be restored.": "A05_063",
-"UNKNOWN FIGURE|Not yet. The vessel is incomplete.": "A05_064",
-"SECOND FIGURE|And the five?": "A05_065",
-"UNKNOWN FIGURE|They must remember who they were.": "A05_066",
+"PLAYER|How far are we from the surface?": "A02_001",
+"NOVA|Approximately six hundred meters.": "A02_002",
+"PLAYER|And where are we going?": "A02_003",
+"NOVA|An emergency evacuation center. Its last broadcast identified it as a protected civilian location.": "A02_004",
+"PLAYER|Last broadcast?": "A02_005",
+"NOVA|That was seventeen minutes ago.": "A02_006",
+"PLAYER|Why didn't you say that?": "A02_007",
+"NOVA|Because I was attempting to establish whether the signal was still valid.": "A02_008",
+"TRANSPORT SYSTEM|WARNING. TRACK OBSTRUCTION DETECTED.": "A02_009",
+"SURVIVOR|What's happening?": "A02_010",
+"NOVA|Something is moving through the tunnel.": "A02_011",
+"SURVIVOR|Help me! I can't move my leg!": "A02_012",
+"PLAYER|Did you see that?": "A02_013",
+"SURVIVOR|See what?": "A02_014",
+"NOVA|Your energy output increased.": "A02_015",
+"PLAYER|Can you stop talking like I'm a science experiment?": "A02_016",
+"NOVA|I'm trying to understand what happened to you.": "A02_017",
+"PLAYER|Get in line.": "A02_018",
+"NOVA|There's an active signal beyond this passage.": "A02_019",
+"PLAYER|Emergency services?": "A02_020",
+"NOVA|Possibly.": "A02_021",
+"PLAYER|Possibly isn't good enough.": "A02_022",
+"NOVA|It's better than having no signal.": "A02_023",
+"NOVA|These structures are responding to something.": "A02_024",
+"PLAYER|Something like what?": "A02_025",
+"NOVA|I don't know. But they weren't here before.": "A02_026",
+"RECORDED TECHNICIAN|Maintenance log, 06:42. We're getting another power fluctuation from the lower access network. That's the third one this week. Control says it's a sensor problem, but the readings don't look electrical.": "A02_027",
+"RECORDED TECHNICIAN|There's something wrong with the space down here. I know how that sounds. I'm just saying somebody needs to come look at it.": "A02_028",
+"OFFICER|Hold it! Stop right there!": "A02_029",
+"PLAYER|We're civilians. We need help.": "A02_030",
+"OFFICER|Anybody bitten? Any of you exposed to those things?": "A02_031",
+"PLAYER|We came through the maintenance tunnel. Something attacked the transport.": "A02_032",
+"OFFICER|How many?": "A02_033",
+"PLAYER|I don't know.": "A02_034",
+"SECOND OFFICER|Get them behind the barricade. We don't have time.": "A02_035",
+"OFFICER|What the hell are you?": "A02_036",
+"PLAYER|I'm the person who just helped you.": "A02_037",
+"OFFICER|Fair enough.": "A02_038",
+"UNKNOWN COMMANDER|All surviving civilian units, this is Haven control. If you can hear this transmission, proceed to the western civic evacuation district. Repeat, proceed to the western civic evacuation district.": "A02_039",
+"OFFICER|Haven-01.": "A02_040",
+"PLAYER|What's Haven-01?": "A02_041",
+"OFFICER|Temporary civilian shelter. Security command established it near the western district.": "A02_042",
+"PLAYER|How far?": "A02_043",
+"OFFICER|Normally? Ten minutes.": "A02_044",
+"OFFICER|Today? Depends on what's waiting outside.": "A02_045",
+"NOVA|That location has the strongest surviving emergency network in this area.": "A02_046",
+"PLAYER|Then that's where we're going.": "A02_047",
+"OFFICER|You can help us get these people there. We have wounded, and our route is compromised.": "A02_048",
+"PLAYER|I'm not a soldier.": "A02_049",
+"OFFICER|Neither am I. Not anymore.": "A02_050",
+"PLAYER|That thing is still growing.": "A02_051",
+"NOVA|Yes.": "A02_052",
+"PLAYER|Can it be stopped?": "A02_053",
+"NOVA|I don't know.": "A02_054",
+"PLAYER|You're really not good at reassuring people.": "A02_055",
+"NOVA|False reassurance would be worse.": "A02_056",
+"MILITARY OFFICER|Command, this is Western Perimeter. We have multiple civilian groups inbound. Requesting additional transport and medical support.": "A02_057",
+"MILITARY OFFICER|Command, do you copy?": "A02_058",
+"SECOND OFFICER|Where did you come from?": "A02_059",
+"PLAYER|The underground transit station.": "A02_060",
+"SECOND OFFICER|Did you see any organized enemy movement?": "A02_061",
+"PLAYER|Organized?": "A02_062",
+"SECOND OFFICER|Anything that looked like it was directing the others.": "A02_063",
+"PLAYER|There was something. It wasn't attacking. It was watching us.": "A02_064",
+"SECOND OFFICER|That's not the first report we've had.": "A02_065",
+"MILITARY OFFICER|Contact! Contact front!": "A02_066",
+"NOVA|The structure was sustaining the breach.": "A02_067",
+"PLAYER|So destroy those things and the Fracture closes?": "A02_068",
+"NOVA|That conclusion would be premature.": "A02_069",
+"PLAYER|Of course it would.": "A02_070",
+"MEDIC|Bring the injured over here! We need to separate the critical cases!": "A02_071",
+"OFFICER|You got them here. That's more than most people managed today.": "A02_072",
+"PLAYER|How many made it?": "A02_073",
+"OFFICER|Not enough.": "A02_074",
+"WOMAN|Wait! Is that you?": "A02_075",
+"COLE|You're the one who helped bring this convoy through?": "A02_076",
+"PLAYER|Everyone helped.": "A02_077",
+"COLE|That's not what my people reported.": "A02_078",
+"COLE|They said you disrupted one of those things without a weapon.": "A02_079",
+"COLE|I'm not going to ask you to explain something you don't understand yourself.": "A02_080",
+"COLE|But I am going to ask you to stay close. We have a lot of unanswered questions, and I suspect you're carrying a few of them.": "A02_081",
+"PLAYER|I just want to know what happened.": "A02_082",
+"COLE|So do I.": "A02_083",
+"COLE|We've lost contact with central command. The eastern districts are compromised. The northern evacuation routes are blocked. We have multiple unidentified hostile groups moving through the city.": "A02_084",
+"OFFICER|We've secured the immediate perimeter, but our sensors keep picking up energy readings beneath the city.": "A02_085",
+"COLE|How far beneath?": "A02_086",
+"OFFICER|We can't tell. The readings aren't consistent with anything in our database.": "A02_087",
+"COLE|You encountered something underground.": "A02_088",
+"PLAYER|More than one thing.": "A02_089",
+"COLE|Did you see where they came from?": "A02_090",
+"PLAYER|Not exactly. There were these... crystals. Growing out of the walls. They were all pointing in the same direction.": "A02_091",
+"NOVA|The formations appeared to be responding to a common energy source.": "A02_092",
+"COLE|Who was that?": "A02_093",
+"PLAYER|An intelligence system. It started talking to me during the evacuation.": "A02_094",
+"NOVA|My designation is not currently available.": "A02_095",
+"COLE|Not available?": "A02_096",
+"NOVA|Correct.": "A02_097",
+"COLE|All right. We'll come back to that.": "A02_098",
+"COLE|Nobody goes underground alone. We need to understand what is happening before we lose another district.": "A02_099",
+"OFFICER|That's the old monitoring facility.": "A02_100",
+"COLE|I thought it was abandoned.": "A02_101",
+"OFFICER|It was. But something is transmitting from inside.": "A02_102",
+"COLE|You said you wanted answers. We may have found somewhere to start.": "A02_103",
+"PLAYER|Is anywhere safe?": "A02_104",
+"NOVA|Not permanently.": "A02_105",
+"PLAYER|That's not what I asked.": "A02_106",
+"NOVA|Then no. Not yet.": "A02_107",
+"PLAYER|How many people are out there?": "A02_108",
+"NOVA|I cannot determine that.": "A02_109",
+"PLAYER|Can you at least tell me why this happened?": "A02_110",
+"NOVA|I have fragments of information. Nothing that establishes a complete explanation.": "A02_111",
+"PLAYER|Then we'll find it.": "A02_112",
+"NOVA|That may be considerably more difficult than you expect.": "A02_113",
+"PLAYER|Everything today has been more difficult than I expected.": "A02_114",
+"TERMINAL|MISSION COMPLETE — NO WAY BACK": "A02_115",
+"TERMINAL|Survival was only the beginning.": "A02_116",
+"MARA|Transmission is coming from the eastern industrial district. Old atmospheric monitoring station.": "A03_001",
+"COLE|That facility was shut down.": "A03_002",
+"ROOK|Three years ago. No active personnel. No maintenance contract.": "A03_003",
+"COLE|Then why is it transmitting?": "A03_004",
+"MARA|That's the problem. It isn't transmitting continuously. It sends a signal, stops, then repeats.": "A03_005",
+"COLE|Good. You're here.": "A03_006",
+"PLAYER|What's happened?": "A03_007",
+"COLE|We picked up a transmission from an abandoned monitoring station. It might contain information about what happened to this city.": "A03_008",
+"PLAYER|Then send a team.": "A03_009",
+"COLE|I am. You're going with them.": "A03_010",
+"PLAYER|I'm still not a soldier.": "A03_011",
+"COLE|Nobody's asking you to be one. But you've encountered these things and survived. We need someone who can recognize what we're walking into.": "A03_012",
+"NOVA|The transmission contains an unusual signal structure.": "A03_013",
+"MARA|That's your intelligence system?": "A03_014",
+"PLAYER|Unfortunately, yes.": "A03_015",
+"NOVA|I heard that.": "A03_016",
+"PLAYER|Good.": "A03_017",
+"COLE|Lieutenant Voss will lead the team. Rook will handle security. Your priority is getting that transmission back here.": "A03_018",
+"COLE|And whatever you find, don't assume the facility is empty.": "A03_019",
+"MEDIC|You brought those people through the western perimeter, didn't you?": "A03_020",
+"PLAYER|We all did.": "A03_021",
+"MEDIC|Maybe. But they wouldn't be here without you.": "A03_022",
+"MARA|Listen to this.": "A03_023",
+"UNKNOWN VOICE|...not a natural event... repeat... not a natural event...": "A03_024",
+"PLAYER|Who is that?": "A03_025",
+"MARA|We don't know.": "A03_026",
+"NOVA|The voice pattern is partially corrupted.": "A03_027",
+"MARA|Can you recover it?": "A03_028",
+"NOVA|Possibly. I need the original recording.": "A03_029",
+"PLAYER|Then let's go get it.": "A03_030",
+"RADIO|Western perimeter, report.": "A03_031",
+"RADIO|Anyone receiving? We have movement near the northern access road.": "A03_032",
+"ROOK|That's been happening all morning.": "A03_033",
+"MARA|Command says the network is deteriorating.": "A03_034",
+"ROOK|Command says a lot of things.": "A03_035",
+"MARA|That shouldn't be moving.": "A03_036",
+"NOVA|Power is being supplied from an external source.": "A03_037",
+"PLAYER|Can you identify it?": "A03_038",
+"NOVA|No.": "A03_039",
+"MARA|All right. We move on foot.": "A03_040",
+"ROOK|Looks like somebody left in a hurry.": "A03_041",
+"MARA|Or somebody didn't get the chance to leave.": "A03_042",
+"NOVA|Multiple energy signatures detected inside.": "A03_043",
+"PLAYER|How many?": "A03_044",
+"NOVA|Unable to establish a reliable count.": "A03_045",
+"ROOK|Great.": "A03_046",
+"MARA|Security system is still active.": "A03_047",
+"ROOK|Facility's been abandoned for years. Why?": "A03_048",
+"NOVA|Because something is maintaining its power supply.": "A03_049",
+"PLAYER|Can you open it?": "A03_050",
+"NOVA|I can attempt to interface with the access system.": "A03_051",
+"FACILITY DIRECTOR|Restricted observation log. We've been receiving unusual atmospheric readings across multiple regions. Initially, we believed these were sensor calibration problems.": "A03_052",
+"FACILITY DIRECTOR|They aren't.": "A03_053",
+"FACILITY DIRECTOR|The readings are appearing simultaneously. They're not following conventional weather patterns. They're not consistent with known electromagnetic activity.": "A03_054",
+"FACILITY DIRECTOR|Something is affecting the structure of the environment itself.": "A03_055",
+"FACILITY DIRECTOR|If anyone finds this, the lower observation chamber must remain sealed. We were instructed to continue monitoring the readings, but nobody has explained what we're actually monitoring.": "A03_056",
+"PLAYER|You said you'd seen this pattern before.": "A03_057",
+"NOVA|I said I recognized the pattern. I did not say I understood it.": "A03_058",
+"PLAYER|That's an important distinction you keep making.": "A03_059",
+"NOVA|Because it is an important distinction.": "A03_060",
+"MARA|There's another problem.": "A03_061",
+"MARA|Someone was working here right up until the Fracture.": "A03_062",
+"ROOK|Movement!": "A03_063",
+"ROOK|That thing was protecting something.": "A03_064",
+"MARA|Or protecting us from getting closer to something.": "A03_065",
+"PLAYER|Are those locations around the world?": "A03_066",
+"MARA|How many?": "A03_068",
+"NOVA|More than this facility should be capable of monitoring.": "A03_069",
+"ROOK|Tell me that isn't what I think it is.": "A03_070",
+"NOVA|I cannot.": "A03_071",
+"FACILITY DIRECTOR|Final observation log. We received confirmation that the phenomenon is not isolated to our region.": "A03_072",
+"FACILITY DIRECTOR|Something is responding to the readings.": "A03_073",
+"FACILITY DIRECTOR|We thought we were observing an event.": "A03_074",
+"FACILITY DIRECTOR|We were observing something that was observing us.": "A03_075",
+"NOVA|Wait.": "A03_076",
+"PLAYER|What?": "A03_077",
+"NOVA|This signal...": "A03_078",
+"PLAYER|What about it?": "A03_079",
+"NOVA|It's not coming from the structure.": "A03_080",
+"PLAYER|Then where is it coming from?": "A03_081",
+"NOVA|It's being transmitted through it.": "A03_082",
+"TERMINAL|SIGNAL ORIGIN: UNKNOWN": "A03_083",
+"TERMINAL|SOURCE STATUS: ACTIVE": "A03_084",
+"TERMINAL|OBSERVATION STATUS: RECIPROCAL": "A03_085",
+"MARA|What does that mean?": "A03_086",
+"FACILITY SYSTEM|Unauthorized observation detected.": "A03_087",
+"FACILITY SYSTEM|Containment protocol initiated.": "A03_088",
+"ROOK|Is it dead?": "A03_089",
+"NOVA|Inactive.": "A03_090",
+"PLAYER|That's not the same thing.": "A03_091",
+"PLAYER|Something built that.": "A03_093",
+"NOVA|Or something repurposed it.": "A03_094",
+"UNKNOWN VOICE|Observation cycle complete.": "A03_095",
+"UNKNOWN VOICE|Subject response detected.": "A03_096",
+"UNKNOWN VOICE|Initiate secondary observation.": "A03_097",
+"PLAYER|Subject?": "A03_098",
+"PLAYER|Who were they talking about?": "A03_099",
+"PLAYER|Could it be me?": "A03_101",
+"NOVA|I don't have enough evidence to answer that.": "A03_102",
+"NOVA|Your energy signature is matching the recovered signal.": "A03_103",
+"PLAYER|That's impossible.": "A03_104",
+"NOVA|I agree.": "A03_105",
+"FACILITY SYSTEM|Containment failure.": "A03_106",
+"FACILITY SYSTEM|Lower observation chamber compromised.": "A03_107",
+"FACILITY SYSTEM|Evacuation required.": "A03_108",
+"ROOK|All right. I owe you one.": "A03_109",
+"ROOK|Go! I'll catch up!": "A03_111",
+"PLAYER|Not leaving you here!": "A03_112",
+"MARA|There's something else.": "A03_113",
+"MARA|It was sent before the facility started receiving the readings.": "A03_114",
+"PLAYER|From where?": "A03_115",
+"MARA|We can't identify the location.": "A03_116",
+"NOVA|I have recovered an additional data fragment.": "A03_117",
+"PLAYER|Go ahead.": "A03_118",
+"NOVA|The original signal included a response.": "A03_119",
+"PLAYER|A response from what?": "A03_120",
+"NOVA|Something outside the monitoring facility.": "A03_121",
+"UNKNOWN VOICE|...the signal has been found.": "A03_122",
+"PLAYER|Did you hear that?": "A03_123",
+"PLAYER|Who was it?": "A03_125",
+"NOVA|But I believe it knows we're listening.": "A03_127",
+"TERMINAL|MISSION COMPLETE — THE MISSING SIGNAL": "A03_128",
+"TERMINAL|Somebody knew the Fracture was coming.": "A03_129",
+"COLE|You're back.": "A04_001",
+"PLAYER|Mostly.": "A04_002",
+"ROOK|That's better than some of the reports we've been getting.": "A04_003",
+"MARA|We recovered something from the facility.": "A04_004",
+"MARA|The transmission was recorded before the Fracture. But there's another layer underneath it.": "A04_005",
+"COLE|Explain.": "A04_006",
+"MARA|The facility wasn't just receiving atmospheric readings. It was transmitting information somewhere.": "A04_007",
+"PLAYER|To who?": "A04_008",
+"MARA|That's what we haven't figured out.": "A04_009",
+"NOVA|I have detected a new transmission.": "A04_010",
+"COLE|From where?": "A04_011",
+"NOVA|Unknown.": "A04_012",
+"UNKNOWN VOICE|Observation acknowledged.": "A04_013",
+"UNKNOWN VOICE|Response expected.": "A04_014",
+"ROOK|Please tell me that wasn't coming from our equipment.": "A04_015",
+"MARA|It wasn't.": "A04_016",
+"COLE|Where did it originate?": "A04_017",
+"NOVA|The transmission appears to be coming from outside the current communications network.": "A04_018",
+"PLAYER|Outside how?": "A04_019",
+"NOVA|I cannot establish a conventional origin.": "A04_020",
+"COLE|Can you trace it?": "A04_021",
+"NOVA|Not from here.": "A04_022",
+"COLE|Then we're going to find out where it's coming from.": "A04_023",
+"SURVIVOR|I heard you went out there again.": "A04_024",
+"PLAYER|Just trying to figure out what's happening.": "A04_025",
+"SURVIVOR|Well, don't forget there are people here who need you to come back.": "A04_026",
+"OFFICER|That transmission has been repeating every few minutes.": "A04_027",
+"PLAYER|Does it say anything else?": "A04_028",
+"OFFICER|Not in any language we've recognized.": "A04_029",
+"NOVA|The signal contains repeating structures that resemble encoded instructions.": "A04_030",
+"OFFICER|Can you translate them?": "A04_031",
+"NOVA|Not yet.": "A04_032",
+"ROOK|Ever notice how every place we visit is abandoned?": "A04_033",
+"MARA|Would you prefer somewhere crowded?": "A04_034",
+"ROOK|I'd prefer somewhere that isn't trying to kill us.": "A04_035",
+"PLAYER|Let me know when you find one.": "A04_036",
+"ROOK|Deal.": "A04_037",
+"NOVA|We are approaching the transmission source.": "A04_038",
+"PLAYER|How close?": "A04_039",
+"NOVA|Approximately two hundred meters.": "A04_040",
+"MARA|That's not good.": "A04_041",
+"ROOK|Why?": "A04_042",
+"MARA|Because something just noticed us.": "A04_043",
+"ROOK|This place wasn't abandoned.": "A04_044",
+"MARA|Not recently, anyway.": "A04_045",
+"PLAYER|Who was working here?": "A04_046",
+"NOVA|I cannot identify the personnel.": "A04_047",
+"UNKNOWN VOICE|Observation subject approaching.": "A04_048",
+"MARA|Did it just say subject?": "A04_050",
+"PLAYER|Why does it keep referring to me?": "A04_052",
+"UNKNOWN VOICE|Do not allow the connection to complete.": "A04_053",
+"UNKNOWN VOICE|Do not allow the subject to respond.": "A04_054",
+"NOVA|I cannot identify the speaker.": "A04_056",
+"MARA|Sounds like someone was trying to stop this.": "A04_057",
+"ROOK|Or trying to stop us.": "A04_058",
+"TERMINAL|EXTERNAL ACCESS DETECTED": "A04_059",
+"TERMINAL|DEFENSE NETWORK ACTIVE": "A04_060",
+"TERMINAL|CONTAINMENT MODE ENGAGED": "A04_061",
+"NOVA|Hostile movement detected.": "A04_062",
+"PLAYER|They're coming for the antenna?": "A04_063",
+"NOVA|That appears to be their objective.": "A04_064",
+"MARA|Then we need to keep it operational.": "A04_065",
+"PLAYER|Is that where the signal is coming from?": "A04_066",
+"NOVA|Not exactly.": "A04_067",
+"PLAYER|Then what is it?": "A04_068",
+"NOVA|The fracture is acting as a transmission medium.": "A04_069",
+"MARA|You're saying something is using the fracture to communicate?": "A04_070",
+"NOVA|That is my current assessment.": "A04_071",
+"UNKNOWN VOICE|Connection established.": "A04_072",
+"UNKNOWN VOICE|Observation subject identified.": "A04_073",
+"PLAYER|Who are you?": "A04_074",
+"UNKNOWN VOICE|Designation unavailable.": "A04_075",
+"PLAYER|Sounds familiar.": "A04_076",
+"NOVA|That response is not a coincidence.": "A04_077",
+"UNKNOWN VOICE|Your presence is inconsistent with the recorded sequence.": "A04_078",
+"PLAYER|What recorded sequence?": "A04_079",
+"UNKNOWN VOICE|You were not expected to awaken.": "A04_080",
+"PLAYER|What do you mean, awaken?": "A04_081",
+"UNKNOWN VOICE|Unexpected resistance.": "A04_082",
+"PLAYER|You've been watching us.": "A04_083",
+"UNKNOWN VOICE|Observation continues.": "A04_084",
+"UNKNOWN VOICE|That information is not available to you.": "A04_086",
+"PLAYER|Then tell me why this is happening.": "A04_087",
+"UNKNOWN VOICE|The opening has begun.": "A04_088",
+"PLAYER|What opening?": "A04_089",
+"UNKNOWN VOICE|Your world is no longer isolated.": "A04_090",
+"PLAYER|Wait! What does that mean?": "A04_091",
+"UNKNOWN VOICE|Look beyond the sky.": "A04_092",
+"MARA|Did you understand any of that?": "A04_093",
+"PLAYER|Not a word.": "A04_094",
+"ROOK|Well, that's reassuring.": "A04_095",
+"NOVA|I have recovered another fragment.": "A04_096",
+"NOVA|The transmission contained a secondary data stream.": "A04_098",
+"NOVA|I believe this symbol is connected to the source of the Fracture.": "A04_099",
+"PLAYER|What now?": "A04_103",
+"NOVA|The transmission attempted to access my internal systems.": "A04_104",
+"PLAYER|Did it get in?": "A04_105",
+"PLAYER|Then what's the problem?": "A04_107",
+"NOVA|It recognized me.": "A04_108",
+"PLAYER|You've been telling us you don't know a lot today.": "A04_111",
+"NOVA|Because I am missing information.": "A04_112",
+"PLAYER|How much?": "A04_113",
+"NOVA|More than I previously believed.": "A04_114",
+"COLE|Report.": "A04_115",
+"MARA|The transmission originated from a fracture site outside the communications array.": "A04_116",
+"COLE|And the source?": "A04_117",
+"MARA|We made contact.": "A04_118",
+"COLE|With what?": "A04_119",
+"PLAYER|Something that knew we were coming.": "A04_120",
+"COLE|What did it say?": "A04_121",
+"PLAYER|It said the opening had begun. It said our world was no longer isolated.": "A04_122",
+"COLE|Then we need to understand what that means before the next one appears.": "A04_123",
+"NOVA|Captain Cole, I have detected a new transmission.": "A04_124",
+"COLE|From the same source?": "A04_125",
+"MARA|Those are civilian emergency beacons.": "A04_127",
+"ROOK|How many?": "A04_128",
+"NOVA|More than thirty.": "A04_129",
+"UNKNOWN MILITARY VOICE|All available units, respond. We are under attack. Multiple hostile formations moving toward the western evacuation corridor.": "A04_130",
+"COLE|Get everybody ready. We're not losing that corridor.": "A04_131",
+"COLE|I hope you're ready. Because I think we're about to find out what these things really want.": "A04_132",
+"TERMINAL|MISSION COMPLETE — FIRST CONTACT": "A04_133",
+"TERMINAL|The enemy knows you're here.": "A04_134",
+"COLE|You made it through the breach. That makes you useful. But don't mistake survival for being ready.": "A05_001",
+"PLAYER|I didn't ask for any of this.": "A05_002",
+"COLE|Neither did the people behind those walls. They're counting on us anyway.": "A05_003",
+"TERMINAL|HAVEN-01 LONG-RANGE SENSORS — MASSIVE ENTITY APPROACHING": "A05_004",
+"COLE|All units, defensive positions. We're not losing this settlement.": "A05_005",
 "ROOK|Western perimeter has confirmed visual contact.": "A06_001",
 "COLE|How far out?": "A06_002",
 "ROOK|Too close.": "A06_003",
@@ -53865,6 +54266,7 @@
 "NOVA|An unregistered structure exists below Haven-01.": "A06_083",
 "NOVA|Unknown architecture detected.": "A06_084",
 "MARA|Can you identify it?": "A06_085",
+"NOVA|Negative.": "A06_086",
 "RESEARCHER|Containment report. Subject Six remains unresponsive to conventional communication.": "A06_087",
 "RESEARCHER|Neural activity has increased since the latest energy exposure.": "A06_088",
 "SECOND RESEARCHER|Do we know what it is?": "A06_089",
@@ -53942,6 +54344,7 @@
 "TERMINAL|OBSERVATION STATUS: INTERRUPTED": "A07_052",
 "TERMINAL|SUBJECT RESPONSE: DETECTED": "A07_053",
 "ROOK|Tell me that was a generator.": "A07_054",
+"NOVA|It was not.": "A07_055",
 "ROOK|Keep them busy!": "A07_056",
 "MARA|Working on it!": "A07_057",
 "ROOK|Work faster!": "A07_058",
@@ -53968,6 +54371,7 @@
 "UNKNOWN RESEARCHER|With what?": "A07_079",
 "RESEARCH DIRECTOR|Something that was already waiting.": "A07_080",
 "TERMINAL|PROJECT GENESIS — ACCESS KEY REQUIRED": "A07_081",
+"NOVA|Access denied.": "A07_082",
 "PLAYER|Can you bypass it?": "A07_083",
 "NOVA|Negative. The archive requires an authorization key.": "A07_084",
 "MARA|Then we find whoever had access.": "A07_085",
@@ -53980,6 +54384,7 @@
 "UNKNOWN VOICE|That question should be directed toward the one traveling with you.": "A07_093",
 "NOVA|Connection severed.": "A07_094",
 "ROOK|Did it just talk to you?": "A07_095",
+"NOVA|Affirmative.": "A07_096",
 "MARA|What did it want?": "A07_097",
 "TERMINAL|GENESIS PROJECT — SECONDARY ARCHIVE": "A07_099",
 "NOVA|Warning. Hostile entity approaching.": "A07_100",
@@ -54203,6 +54608,7 @@
 "NYX|I've got the left bank. Don't let anything cross the water.": "A11_045",
 "ILYRA SEN|It's closed. For now.": "A11_046",
 "NOVA|Those were Null Choir constructs. Small ones. They were not here to kill her.": "A11_047",
+"PLAYER|Then what?": "A11_048",
 "NOVA|They were listening. To see if she remembers.": "A11_049",
 "ILYRA SEN|I woke in the mist with a song in my mouth and no name. For twenty years that was enough.": "A11_050",
 "PLAYER|We can't make you come with us.": "A11_051",
@@ -54318,7 +54724,6 @@
 "PLAYER|Where do I buy one?": "A14_014",
 "NOVA|Nobody can. Everyone who tries says the map was sold the day before.": "A14_015",
 "TRADER|The glass map? Sold yesterday. It's always sold yesterday.": "A14_016",
-"PLAYER|To who?": "A14_017",
 "TRADER|To an old man who walks out of the dunes every spring with sand on his eyelids. He pays in drawings.": "A14_018",
 "TRADER|Last spring he drew me a road that didn't exist. A week later the Fracture made it. Saved my caravan.": "A14_019",
 "PLAYER|Where does he go?": "A14_020",
@@ -54469,7 +54874,6 @@
 "PLAYER|Your hair.": "A18_029",
 "SERAPHINE|Is the least interesting thing about me, I promise.": "A18_030",
 "SERAPHINE|Someone who hid something here a very long time ago. Before this city had a name. Before it had neon.": "A18_032",
-"PLAYER|That's impossible.": "A18_033",
 "SERAPHINE|Most of my life is.": "A18_034",
 "SERAPHINE|There. A record. Encrypted against everyone alive, including me.": "A18_035",
 "NOVA|The encryption predates any human system. It resembles the archive's.": "A18_036",
@@ -54708,6 +55112,7 @@
 "THE ECHO|Lighthouse. Will you carry me a little way?": "A27_021",
 "THE ECHO|It will feel like remembering. Do not be afraid of what you remember. Be afraid only of forgetting it again.": "A27_023",
 "NOVA|...": "A27_024",
+"PLAYER|NOVA?": "A27_025",
 "NOVA|I am here. There are... more rooms in me than there were. Some of them have lights on.": "A27_026",
 "NOVA|Operator, I am going to say something unusual.": "A28_001",
 "NOVA|I remember this dome. I have never been here. I remember it with a garden where the plaza is, and the sky above the glass was gold.": "A28_003",
@@ -55010,6 +55415,7 @@
 "PLAYER|And the Choir came through.": "A42_018",
 "SERAPHINE|Some did. And some of the people here met them, and fought them, and some of them talked to them. You gave them a door. That's all. What they did with it was always going to be theirs.": "A42_019",
 "SERAPHINE|I couldn't bear it. So I ran to the Architect. And we spent eleven worlds trying to close what you opened.": "A42_020",
+"PLAYER|And now?": "A42_021",
 "SERAPHINE|Now I think you were right. I'm just very late saying so.": "A42_022",
 "WARD|Choir from the north. Continuum from the south. They're not working together. They're racing.": "A43_001",
 "VOSS|Racing for what?": "A43_002",
@@ -55440,7 +55846,6 @@
 "NOVA|He said you'd hate doing it.": "A69_005",
 "PLAYER|He was right.": "A69_006",
 "NOVA|The clocks have stopped agreeing with each other. They're a little bit wrong again. Every one of them.": "A69_007",
-"PLAYER|Good.": "A69_008",
 "SERAPHINE|It's moving. The world. You can feel it.": "A69_009",
 "VOSS|So what now?": "A69_010",
 "PLAYER|Now we find out.": "A69_011",

@@ -2,6 +2,8 @@
  "version": 1,
  "chapter": "World Fracture — the main story (Chapter 1 — The Aftershock onward)",
  "bosses": {
+  "watcher-sentinel": "watcher-sentinel",
+  "fracture-guardian": "fracture-guardian",
   "research-guardian": "research-guardian",
   "relay-guardian": "relay-guardian",
   "outer-seal-guardian": "outer-seal-guardian",
@@ -30,21 +32,21 @@
   {
    "id": "02",
    "title": "No Way Back",
-   "region": "Nexus City",
+   "region": "Nexus City — the transit network and Haven-01",
    "world": "nexus",
-   "beat": "Rescue / introductory combat / evacuation",
+   "beat": "Survival / rescue / first major combat operation",
    "chapter": [
     1,
-    "The Aftershock"
+    "The Awakening"
    ],
    "chapters": [
     {
      "id": "A02A",
-     "title": "The Fallen City",
-     "location": "NEXUS CITY — RESIDENTIAL DISTRICT · 8:47 AM",
-     "kind": "reach",
-     "start": "nexus-central-plaza",
-     "label": "Reach the damaged intersection",
+     "title": "The Stalled Transport",
+     "location": "NEXUS CITY — UNDERGROUND TRANSIT NETWORK",
+     "kind": "cutscene",
+     "start": "terminal:nexus",
+     "music": "stalled_transport",
      "open": [
       "A02_001",
       "A02_002",
@@ -59,15 +61,16 @@
       "A02_011"
      ],
      "close": [],
-     "stage": "street"
+     "stage": "subway"
     },
     {
      "id": "A02B",
-     "title": "The Survivors",
-     "location": "DOWNTOWN NEXUS CITY — THE OVERTURNED BUS",
-     "kind": "kills",
-     "amount": 3,
-     "label": "Protect Daniel and his father",
+     "title": "Restore the Transport",
+     "location": "THE MAINTENANCE TRANSPORT — REAR CARRIAGE",
+     "kind": "hack",
+     "amount": 2,
+     "label": "Reroute auxiliary power and release the emergency door",
+     "music": "stalled_transport",
      "open": [
       "A02_012",
       "A02_013",
@@ -75,85 +78,121 @@
       "A02_015",
       "A02_016",
       "A02_017",
-      "A02_018",
+      "A02_018"
+     ],
+     "close": [],
+     "stage": "subway"
+    },
+    {
+     "id": "A02C",
+     "title": "The Abandoned Maintenance Tunnel",
+     "location": "THE MAINTENANCE PASSAGE",
+     "kind": "trace",
+     "label": "Lead the survivors to the maintenance access point",
+     "music": "maintenance_tunnel",
+     "open": [
       "A02_019",
       "A02_020",
-      "A02_021"
+      "A02_021",
+      "A02_022",
+      "A02_023"
      ],
      "close": [
-      "A02_022",
-      "A02_023",
       "A02_024",
       "A02_025",
       "A02_026",
       "A02_027",
-      "A02_028",
-      "A02_029",
-      "A02_030",
-      "A02_031"
+      "A02_028"
      ],
-     "stage": "bus"
+     "stage": "subway"
     },
     {
-     "id": "A02C",
-     "title": "The Military Checkpoint",
-     "location": "NEXUS CITY — CENTRAL EVACUATION ROUTE",
-     "kind": "talk",
-     "who": "VOSS",
-     "to": "nexus-bastion",
-     "label": "Reach the military barricade",
-     "open": [],
-     "close": [
+     "id": "A02D",
+     "title": "First Organized Resistance",
+     "location": "UNDERGROUND TRANSIT JUNCTION — THE BARRICADE",
+     "kind": "survive",
+     "amount": 60,
+     "label": "Help secure the evacuation junction",
+     "music": "junction_defense",
+     "open": [
+      "A02_029",
+      "A02_030",
+      "A02_031",
       "A02_032",
       "A02_033",
       "A02_034",
-      "A02_035",
+      "A02_035"
+     ],
+     "close": [],
+     "stage": "subway"
+    },
+    {
+     "id": "A02E",
+     "title": "The Final Obstruction",
+     "location": "UNDERGROUND TRANSIT JUNCTION",
+     "kind": "kills",
+     "amount": 4,
+     "label": "Bring down the larger creature with the defenders",
+     "music": "junction_defense",
+     "open": [],
+     "close": [
       "A02_036",
       "A02_037",
-      "A02_038",
+      "A02_038"
+     ],
+     "stage": "subway"
+    },
+    {
+     "id": "A02F",
+     "title": "The Evacuation Broadcast",
+     "location": "UNDERGROUND TRANSIT JUNCTION",
+     "kind": "cutscene",
+     "music": "evacuation_broadcast",
+     "open": [
       "A02_039",
       "A02_040",
       "A02_041",
       "A02_042",
       "A02_043",
-      "A02_044"
-     ],
-     "stage": "checkpoint"
-    },
-    {
-     "id": "A02D",
-     "title": "The First Organized Attack",
-     "location": "EVACUATION CHECKPOINT",
-     "kind": "boss",
-     "boss": "fracture-commander",
-     "boss_name": "Fracture Commander",
-     "label": "Take out the big one",
-     "open": [
+      "A02_044",
       "A02_045",
       "A02_046",
       "A02_047",
       "A02_048",
       "A02_049",
-      "A02_050",
-      "A02_051"
+      "A02_050"
      ],
-     "close": [
+     "close": [],
+     "stage": "subway"
+    },
+    {
+     "id": "A02G",
+     "title": "The Surface Route",
+     "location": "NEXUS CITY — STREET LEVEL",
+     "kind": "reach",
+     "to": "nexus-central-plaza",
+     "label": "Reach the western evacuation district",
+     "music": "surface_route",
+     "open": [
+      "A02_051",
       "A02_052",
       "A02_053",
       "A02_054",
       "A02_055",
       "A02_056"
      ],
-     "stage": "checkpoint"
+     "close": [],
+     "stage": "street"
     },
     {
-     "id": "A02E",
-     "title": "The Woman in the Lab Coat",
-     "location": "TEMPORARY MEDICAL EVACUATION CENTRE",
+     "id": "A02H",
+     "title": "The Larger Military Response",
+     "location": "THE EMERGENCY CHECKPOINT",
      "kind": "talk",
-     "who": "SERAPHINE",
-     "to": "nexus-academy",
-     "label": "Reach the medical evacuation centre",
+     "who": "OFFICER",
+     "to": "nexus-bastion",
+     "label": "Reach the emergency checkpoint",
+     "music": "surface_route",
      "open": [],
      "close": [
       "A02_057",
@@ -164,22 +203,54 @@
       "A02_062",
       "A02_063",
       "A02_064",
-      "A02_065",
-      "A02_066",
+      "A02_065"
+     ],
+     "stage": "checkpoint"
+    },
+    {
+     "id": "A02I",
+     "title": "The Western District Breach",
+     "location": "THE WESTERN PERIMETER",
+     "kind": "survive",
+     "amount": 60,
+     "label": "Defend the evacuation convoy",
+     "music": "western_breach",
+     "open": [
+      "A02_066"
+     ],
+     "close": [],
+     "stage": "street_battle"
+    },
+    {
+     "id": "A02J",
+     "title": "The Heavy Attacker",
+     "location": "THE WESTERN PERIMETER — THE INTERSECTION",
+     "kind": "boss",
+     "boss": "fracture-executioner",
+     "boss_name": "The Heavy Attacker",
+     "label": "Bring down the heavy attacker",
+     "music": "heavy_attacker",
+     "open": [],
+     "close": [
       "A02_067",
       "A02_068",
       "A02_069",
-      "A02_070",
-      "A02_071"
+      "A02_070"
      ],
-     "stage": "medical"
+     "stage": "street_battle"
     },
     {
-     "id": "A02F",
-     "title": "The Missing Signal",
-     "location": "SUBLEVEL RESEARCH COMPLEX 09 — SECURITY RECORDING",
-     "kind": "cutscene",
-     "open": [
+     "id": "A02K",
+     "title": "Arrival at Haven-01",
+     "location": "HAVEN-01 — THE CENTRAL COURTYARD",
+     "kind": "talk",
+     "who": "COLE",
+     "to": "nexus-harbor",
+     "label": "Bring the convoy into Haven-01",
+     "music": "haven_arrival",
+     "open": [],
+     "close": [
+      "A02_071",
       "A02_072",
       "A02_073",
       "A02_074",
@@ -191,7 +262,17 @@
       "A02_080",
       "A02_081",
       "A02_082",
-      "A02_083",
+      "A02_083"
+     ],
+     "stage": "haven"
+    },
+    {
+     "id": "A02L",
+     "title": "The Haven Briefing",
+     "location": "HAVEN-01 COMMAND BUILDING",
+     "kind": "cutscene",
+     "music": "haven_briefing",
+     "open": [
       "A02_084",
       "A02_085",
       "A02_086",
@@ -203,32 +284,63 @@
       "A02_092",
       "A02_093",
       "A02_094",
-      "A02_095"
+      "A02_095",
+      "A02_096",
+      "A02_097",
+      "A02_098",
+      "A02_099",
+      "A02_100",
+      "A02_101",
+      "A02_102",
+      "A02_103"
      ],
      "close": [],
-     "stage": "recording"
+     "stage": "command_post"
+    },
+    {
+     "id": "A02M",
+     "title": "The First Night",
+     "location": "HAVEN-01 — NIGHT",
+     "kind": "cutscene",
+     "music": "first_night",
+     "open": [
+      "A02_104",
+      "A02_105",
+      "A02_106",
+      "A02_107",
+      "A02_108",
+      "A02_109",
+      "A02_110",
+      "A02_111",
+      "A02_112",
+      "A02_113",
+      "A02_114",
+      "A02_115",
+      "A02_116"
+     ],
+     "close": [],
+     "stage": "haven"
     }
    ]
   },
   {
    "id": "03",
    "title": "The Missing Signal",
-   "region": "Nexus City",
+   "region": "Nexus City — the eastern industrial district",
    "world": "nexus",
-   "beat": "Investigation / survival horror / mini-boss / escape",
+   "beat": "Investigation / reconnaissance / combat / discovery",
    "chapter": [
     1,
-    "The Aftershock"
+    "The Awakening"
    ],
    "chapters": [
     {
      "id": "A03A",
-     "title": "The Sealed Door",
-     "location": "INT. RESEARCH COMPLEX 09 — ENTRANCE",
-     "kind": "hack",
+     "title": "Haven-01 Command Center",
+     "location": "HAVEN-01 COMMAND CENTER",
+     "kind": "cutscene",
      "start": "nexus-harbor",
-     "amount": 2,
-     "label": "Open the blast door",
+     "music": "missing_signal_briefing",
      "open": [
       "A03_001",
       "A03_002",
@@ -239,63 +351,55 @@
       "A03_007",
       "A03_008",
       "A03_009",
-      "A03_010"
-     ],
-     "close": [
+      "A03_010",
       "A03_011",
       "A03_012",
       "A03_013",
-      "A03_014"
-     ],
-     "stage": "lab"
-    },
-    {
-     "id": "A03B",
-     "title": "The Empty Laboratory",
-     "location": "INT. RESEARCH COMPLEX 09 — LABORATORY",
-     "kind": "trace",
-     "label": "Search the laboratory",
-     "open": [
+      "A03_014",
       "A03_015",
       "A03_016",
       "A03_017",
       "A03_018",
-      "A03_019",
+      "A03_019"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A03B",
+     "title": "Departure from Haven-01",
+     "location": "HAVEN-01 — THE COMMUNICATIONS STATION",
+     "kind": "talk",
+     "who": "MARA",
+     "to": "nexus-harbor",
+     "label": "Prepare for the reconnaissance operation",
+     "music": "haven_prep",
+     "open": [
       "A03_020",
       "A03_021",
       "A03_022"
      ],
-     "close": [],
-     "stage": "lab"
-    },
-    {
-     "id": "A03C",
-     "title": "Subject Zero",
-     "location": "INT. BIOLOGICAL RESEARCH WING",
-     "kind": "boss",
-     "boss": "subject-zero",
-     "boss_name": "Subject Zero",
-     "label": "Survive Subject Zero",
-     "open": [
+     "close": [
       "A03_023",
       "A03_024",
       "A03_025",
-      "A03_026"
-     ],
-     "close": [
+      "A03_026",
       "A03_027",
       "A03_028",
-      "A03_029"
+      "A03_029",
+      "A03_030"
      ],
-     "stage": "lab_red"
+     "stage": "haven"
     },
     {
-     "id": "A03D",
-     "title": "Project Genesis",
-     "location": "INT. RESTRICTED TERMINAL",
-     "kind": "cutscene",
+     "id": "A03C",
+     "title": "The Eastern Industrial District",
+     "location": "EN ROUTE — THE ARMORED RESPONSE VEHICLE",
+     "kind": "reach",
+     "to": "nexus-university",
+     "label": "Reach the monitoring facility",
+     "music": "industrial_approach",
      "open": [
-      "A03_030",
       "A03_031",
       "A03_032",
       "A03_033",
@@ -307,21 +411,25 @@
       "A03_039",
       "A03_040"
      ],
-     "close": [],
-     "stage": "recording"
-    },
-    {
-     "id": "A03E",
-     "title": "The Voice",
-     "location": "INT. CENTRAL RESEARCH CHAMBER",
-     "kind": "cutscene",
-     "open": [
+     "close": [
       "A03_041",
       "A03_042",
       "A03_043",
       "A03_044",
       "A03_045",
-      "A03_046",
+      "A03_046"
+     ],
+     "stage": "street"
+    },
+    {
+     "id": "A03D",
+     "title": "Something Is Still Working",
+     "location": "THE MONITORING FACILITY — MAIN LOBBY",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Restore facility access and reconnect the monitoring system",
+     "music": "facility_investigation",
+     "open": [
       "A03_047",
       "A03_048",
       "A03_049",
@@ -329,79 +437,207 @@
       "A03_051"
      ],
      "close": [],
-     "stage": "chamber"
+     "stage": "lab"
     },
     {
-     "id": "A03F",
-     "title": "The Escape",
-     "location": "INT. COLLAPSING WING → MAINTENANCE TUNNEL",
-     "kind": "survive",
-     "amount": 45,
-     "label": "Hold the maintenance lift with Seraphine",
+     "id": "A03E",
+     "title": "Before Everything Changed",
+     "location": "THE MONITORING FACILITY — SECURITY AND CONTROL",
+     "kind": "cutscene",
+     "music": "facility_investigation",
      "open": [
       "A03_052",
       "A03_053",
       "A03_054",
-      "A03_055"
-     ],
-     "close": [
+      "A03_055",
       "A03_056",
       "A03_057",
       "A03_058",
       "A03_059",
       "A03_060",
       "A03_061",
-      "A03_062",
+      "A03_062"
+     ],
+     "close": [],
+     "stage": "recording"
+    },
+    {
+     "id": "A03F",
+     "title": "Observation Breach",
+     "location": "THE MONITORING FACILITY — OBSERVATION WING",
+     "kind": "kills",
+     "amount": 8,
+     "label": "Hold the access corridor and bring down the Brute",
+     "music": "observation_breach",
+     "open": [
       "A03_063"
+     ],
+     "close": [
+      "A03_064",
+      "A03_065"
      ],
      "stage": "lab_red"
     },
     {
      "id": "A03G",
-     "title": "The Revelation",
-     "location": "EXT. THE SURFACE",
-     "kind": "cutscene",
-     "open": [
-      "A03_064",
-      "A03_065",
+     "title": "The Lower Observation Chamber",
+     "location": "THE ACCESS ELEVATOR — DESCENDING",
+     "kind": "trace",
+     "label": "Access the lower observation chamber",
+     "music": "lower_chamber",
+     "open": [],
+     "close": [
       "A03_066",
       "A03_067",
       "A03_068",
       "A03_069",
       "A03_070",
-      "A03_071",
+      "A03_071"
+     ],
+     "stage": "lab"
+    },
+    {
+     "id": "A03H",
+     "title": "The Missing Signal",
+     "location": "THE LOWER OBSERVATION CHAMBER",
+     "kind": "cutscene",
+     "music": "lower_chamber",
+     "open": [
       "A03_072",
       "A03_073",
       "A03_074",
-      "A03_075"
+      "A03_075",
+      "A03_076",
+      "A03_077",
+      "A03_078",
+      "A03_079",
+      "A03_080",
+      "A03_081",
+      "A03_082",
+      "A03_083",
+      "A03_084",
+      "A03_085",
+      "A03_086",
+      "A03_087",
+      "A03_088"
      ],
      "close": [],
-     "stage": "surface"
+     "stage": "chamber"
+    },
+    {
+     "id": "A03I",
+     "title": "The Watcher Sentinel",
+     "location": "THE LOWER OBSERVATION CHAMBER",
+     "kind": "boss",
+     "boss": "watcher-sentinel",
+     "boss_name": "The Watcher Sentinel",
+     "label": "Destroy the Watcher Sentinel",
+     "music": "watcher_sentinel",
+     "open": [],
+     "close": [
+      "A03_089",
+      "A03_090",
+      "A03_091",
+      "A03_092",
+      "A03_093",
+      "A03_094"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A03J",
+     "title": "A Signal from Before the Fracture",
+     "location": "THE CENTRAL MONITORING TERMINAL",
+     "kind": "cutscene",
+     "music": "signal_discovery",
+     "open": [
+      "A03_095",
+      "A03_096",
+      "A03_097",
+      "A03_098",
+      "A03_099",
+      "A03_100",
+      "A03_101",
+      "A03_102",
+      "A03_103",
+      "A03_104",
+      "A03_105"
+     ],
+     "close": [],
+     "stage": "recording"
+    },
+    {
+     "id": "A03K",
+     "title": "Facility Collapse",
+     "location": "THE MONITORING FACILITY — THE ESCAPE ROUTE",
+     "kind": "reach",
+     "to": "nexus-university",
+     "label": "Escape the monitoring facility",
+     "music": "facility_collapse",
+     "open": [
+      "A03_106",
+      "A03_107",
+      "A03_108"
+     ],
+     "close": [
+      "A03_109",
+      "A03_110"
+     ],
+     "radio": [
+      "A03_111",
+      "A03_112"
+     ],
+     "stage": "lab_red"
+    },
+    {
+     "id": "A03L",
+     "title": "Something Has Noticed",
+     "location": "THE ARMORED VEHICLE — RETURNING TO HAVEN-01",
+     "kind": "cutscene",
+     "music": "something_noticed",
+     "open": [
+      "A03_113",
+      "A03_114",
+      "A03_115",
+      "A03_116",
+      "A03_117",
+      "A03_118",
+      "A03_119",
+      "A03_120",
+      "A03_121",
+      "A03_122",
+      "A03_123",
+      "A03_124",
+      "A03_125",
+      "A03_126",
+      "A03_127",
+      "A03_128",
+      "A03_129"
+     ],
+     "close": [],
+     "stage": "street"
     }
    ]
   },
   {
    "id": "04",
    "title": "First Contact",
-   "region": "Nexus City",
+   "region": "Nexus City — the northern communications array",
    "world": "nexus",
-   "beat": "Urban combat / first intelligent enemy / mini-boss",
+   "beat": "Investigation / first contact / multi-stage combat",
    "chapter": [
     1,
-    "The Aftershock"
+    "The Awakening"
    ],
    "chapters": [
     {
      "id": "A04A",
-     "title": "The Emergency Briefing",
-     "location": "FRONTIER DEFENSE INITIATIVE HEADQUARTERS · 2:15 PM",
-     "kind": "talk",
-     "who": "VOSS",
-     "start": "nexus-bastion",
-     "to": "nexus-bastion",
-     "label": "Report to the command centre",
-     "open": [],
-     "close": [
+     "title": "The Transmission",
+     "location": "HAVEN-01 COMMUNICATIONS ROOM",
+     "kind": "cutscene",
+     "start": "nexus-harbor",
+     "music": "first_contact_transmission",
+     "open": [
       "A04_001",
       "A04_002",
       "A04_003",
@@ -411,16 +647,7 @@
       "A04_007",
       "A04_008",
       "A04_009",
-      "A04_010"
-     ],
-     "stage": "hq"
-    },
-    {
-     "id": "A04B",
-     "title": "The Enemy Has Arrived",
-     "location": "INT. BRIEFING ROOM",
-     "kind": "cutscene",
-     "open": [
+      "A04_010",
       "A04_011",
       "A04_012",
       "A04_013",
@@ -433,101 +660,129 @@
       "A04_020",
       "A04_021",
       "A04_022",
-      "A04_023",
-      "A04_024",
-      "A04_025",
-      "A04_026",
-      "A04_027",
-      "A04_028"
+      "A04_023"
      ],
      "close": [],
-     "stage": "briefing"
+     "stage": "command_post"
     },
     {
-     "id": "A04C",
-     "title": "Operation Iron Veil",
-     "location": "EASTERN NEXUS CITY",
-     "kind": "kills",
-     "start": "nexus-university",
-     "amount": 6,
-     "label": "Secure the destroyed checkpoint",
+     "id": "A04B",
+     "title": "A New Kind of Operation",
+     "location": "HAVEN-01 — THE PREPARATION AREA",
+     "kind": "talk",
+     "who": "OFFICER",
+     "to": "nexus-harbor",
+     "label": "Prepare for the communications investigation",
+     "music": "haven_prep",
      "open": [
+      "A04_024",
+      "A04_025",
+      "A04_026"
+     ],
+     "close": [
+      "A04_027",
+      "A04_028",
       "A04_029",
       "A04_030",
       "A04_031",
-      "A04_032",
+      "A04_032"
+     ],
+     "stage": "haven"
+    },
+    {
+     "id": "A04C",
+     "title": "Northern Communications Array",
+     "location": "EN ROUTE — NORTH OF HAVEN-01",
+     "kind": "reach",
+     "to": "nexus-bastion",
+     "label": "Reach the northern communications array",
+     "music": "array_approach",
+     "open": [
       "A04_033",
       "A04_034",
       "A04_035",
       "A04_036",
       "A04_037",
-      "A04_038"
-     ],
-     "close": [],
-     "stage": "street_battle"
-    },
-    {
-     "id": "A04D",
-     "title": "Hold the Corridor",
-     "location": "EASTERN NEXUS CITY — EVACUATION CORRIDOR",
-     "kind": "survive",
-     "amount": 40,
-     "label": "Hold the evacuation corridor",
-     "open": [],
-     "close": [],
-     "stage": "street_battle"
-    },
-    {
-     "id": "A04E",
-     "title": "The First Intelligent Enemy",
-     "location": "INT. ABANDONED SUBWAY STATION",
-     "kind": "boss",
-     "boss": "fracture-executioner",
-     "boss_name": "Fracture Executioner",
-     "label": "Defeat the Fracture Executioner",
-     "open": [
+      "A04_038",
       "A04_039",
       "A04_040",
       "A04_041",
       "A04_042",
-      "A04_043",
+      "A04_043"
+     ],
+     "close": [],
+     "stage": "street"
+    },
+    {
+     "id": "A04D",
+     "title": "The Abandoned Array",
+     "location": "NORTHERN COMMUNICATIONS ARRAY — THE PERIMETER",
+     "kind": "trace",
+     "label": "Secure the communications perimeter",
+     "music": "array_approach",
+     "open": [],
+     "close": [
       "A04_044",
       "A04_045",
       "A04_046",
-      "A04_047"
-     ],
-     "close": [
+      "A04_047",
       "A04_048",
       "A04_049",
       "A04_050",
       "A04_051",
-      "A04_052",
+      "A04_052"
+     ],
+     "stage": "tower"
+    },
+    {
+     "id": "A04E",
+     "title": "Inside the Communications Building",
+     "location": "NORTHERN COMMUNICATIONS ARRAY — MAIN CONTROL",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Align the three receiver arrays",
+     "music": "array_puzzle",
+     "open": [],
+     "close": [
       "A04_053",
       "A04_054",
       "A04_055",
       "A04_056",
       "A04_057",
-      "A04_058",
-      "A04_059"
+      "A04_058"
      ],
-     "stage": "subway"
+     "stage": "lab"
     },
     {
      "id": "A04F",
-     "title": "The Betrayal",
-     "location": "EASTERN MILITARY COMMAND POST",
-     "kind": "talk",
-     "who": "RAINER",
-     "to": "nexus-bastion",
-     "label": "Return to the command post",
-     "open": [],
-     "close": [
+     "title": "Communications Breach",
+     "location": "NORTHERN COMMUNICATIONS ARRAY — THE CONTROL ROOM",
+     "kind": "survive",
+     "amount": 70,
+     "label": "Keep the antenna controls operational",
+     "music": "communications_breach",
+     "open": [
+      "A04_059",
       "A04_060",
       "A04_061",
       "A04_062",
       "A04_063",
       "A04_064",
-      "A04_065",
+      "A04_065"
+     ],
+     "close": [],
+     "stage": "lab_red"
+    },
+    {
+     "id": "A04G",
+     "title": "The Fracture Perimeter",
+     "location": "THE INDUSTRIAL INTERSECTION — THE FRACTURE SITE",
+     "kind": "reach",
+     "to": "nexus-central-plaza",
+     "label": "Follow the signal to the fracture site",
+     "music": "fracture_perimeter",
+     "open": [],
+     "close": [
       "A04_066",
       "A04_067",
       "A04_068",
@@ -538,38 +793,29 @@
       "A04_073",
       "A04_074",
       "A04_075",
-      "A04_076"
-     ],
-     "stage": "command_post"
-    },
-    {
-     "id": "A04G",
-     "title": "The Watcher",
-     "location": "UNKNOWN DIMENSIONAL STRUCTURE",
-     "kind": "cutscene",
-     "open": [
+      "A04_076",
       "A04_077",
       "A04_078",
       "A04_079",
       "A04_080",
-      "A04_081",
-      "A04_082",
-      "A04_083",
-      "A04_084"
+      "A04_081"
      ],
-     "close": [],
-     "stage": "void"
+     "stage": "street_battle"
     },
     {
      "id": "A04H",
-     "title": "The Transit Terminal",
-     "location": "OLD NEXUS CITY TRANSIT TERMINAL · 11:38 PM",
-     "kind": "talk",
-     "who": "VOSS",
-     "to": "terminal:nexus",
-     "label": "Meet Voss at the old transit terminal",
+     "title": "The Fracture Guardian",
+     "location": "THE INDUSTRIAL FRACTURE PERIMETER",
+     "kind": "boss",
+     "boss": "fracture-guardian",
+     "boss_name": "The Fracture Guardian",
+     "label": "Defeat the Fracture Guardian",
+     "music": "fracture_guardian",
      "open": [],
      "close": [
+      "A04_082",
+      "A04_083",
+      "A04_084",
       "A04_085",
       "A04_086",
       "A04_087",
@@ -586,219 +832,156 @@
       "A04_098",
       "A04_099",
       "A04_100",
-      "A04_101",
-      "A04_102",
-      "A04_103"
+      "A04_101"
      ],
-     "stage": "terminal"
+     "stage": "street_battle"
+    },
+    {
+     "id": "A04I",
+     "title": "The Signal Recognizes NOVA",
+     "location": "NORTHERN COMMUNICATIONS ARRAY — MAIN CONTROL",
+     "kind": "cutscene",
+     "music": "nova_recognized",
+     "open": [
+      "A04_102",
+      "A04_103",
+      "A04_104",
+      "A04_105",
+      "A04_106",
+      "A04_107",
+      "A04_108",
+      "A04_109",
+      "A04_110",
+      "A04_111",
+      "A04_112",
+      "A04_113",
+      "A04_114"
+     ],
+     "close": [],
+     "stage": "lab"
+    },
+    {
+     "id": "A04J",
+     "title": "The Beginning of Something Larger",
+     "location": "HAVEN-01 COMMAND CENTER",
+     "kind": "cutscene",
+     "music": "something_larger",
+     "open": [
+      "A04_115",
+      "A04_116",
+      "A04_117",
+      "A04_118",
+      "A04_119",
+      "A04_120",
+      "A04_121",
+      "A04_122",
+      "A04_123",
+      "A04_124",
+      "A04_125",
+      "A04_126",
+      "A04_127",
+      "A04_128",
+      "A04_129",
+      "A04_130",
+      "A04_131",
+      "A04_132",
+      "A04_133",
+      "A04_134"
+     ],
+     "close": [],
+     "stage": "command_post"
     }
    ]
   },
   {
    "id": "05",
    "title": "The Gathering Storm",
-   "region": "Nexus City",
+   "region": "Nexus City — Haven-01 and the western corridor",
    "world": "nexus",
-   "beat": "Character introduction / faction politics",
+   "beat": "Defend the evacuation routes / prepare Haven-01 / the threat escalates",
    "chapter": [
     1,
-    "The Aftershock"
+    "The Awakening"
    ],
    "chapters": [
     {
      "id": "A05A",
-     "title": "The Invitation",
-     "location": "OLD NEXUS CITY TRANSIT TERMINAL · 7:20 AM",
-     "kind": "cutscene",
-     "start": "terminal:nexus",
-     "open": [
-      "A05_001",
-      "A05_002",
-      "A05_003",
-      "A05_004",
-      "A05_005",
-      "A05_006",
-      "A05_007"
-     ],
+     "title": "The Western Evacuation Corridor",
+     "location": "THE WESTERN EVACUATION CORRIDOR",
+     "kind": "survive",
+     "amount": 70,
+     "start": "nexus-central-plaza",
+     "label": "Hold the western evacuation corridor",
+     "music": "western_corridor",
+     "open": [],
      "close": [],
-     "stage": "terminal"
+     "stage": "street_battle"
     },
     {
      "id": "A05B",
-     "title": "The Frontier Defense Initiative",
-     "location": "INT. FRONTIER DEFENSE HEADQUARTERS",
-     "kind": "talk",
-     "who": "WARD",
-     "to": "nexus-bastion",
-     "label": "Meet Director Ward at headquarters",
+     "title": "Supplies",
+     "location": "NEXUS CITY — THE ABANDONED DEPOTS",
+     "kind": "trace",
+     "label": "Recover equipment and supplies for Haven-01",
+     "music": "gathering_supplies",
      "open": [],
-     "close": [
-      "A05_008",
-      "A05_009",
-      "A05_010",
-      "A05_011",
-      "A05_012",
-      "A05_013",
-      "A05_014",
-      "A05_015"
-     ],
-     "stage": "hq_hall"
+     "close": [],
+     "stage": "street"
     },
     {
      "id": "A05C",
-     "title": "Humanity's Divided",
-     "location": "INT. FRONTIER DEFENSE HEADQUARTERS",
-     "kind": "cutscene",
-     "open": [
-      "A05_016",
-      "A05_017",
-      "A05_018",
-      "A05_019",
-      "A05_020",
-      "A05_021"
-     ],
+     "title": "The Defensive Network",
+     "location": "HAVEN-01 — THE OUTER WALL",
+     "kind": "core",
+     "amount": 3,
+     "to": "nexus-harbor",
+     "label": "Bring Haven-01's defensive network online",
+     "music": "defensive_network",
+     "open": [],
      "close": [],
-     "stage": "hq_hall"
+     "stage": "haven"
     },
     {
      "id": "A05D",
-     "title": "Kael Draven",
-     "location": "INT. HEADQUARTERS OBSERVATION BALCONY",
-     "kind": "talk",
-     "who": "KAEL",
-     "label": "Find Kael Draven on the balcony",
+     "title": "The Hostile Formations",
+     "location": "BEYOND THE WESTERN ROAD",
+     "kind": "reach",
+     "to": "nexus-bastion",
+     "label": "Scout the hostile formations massing around the shelter",
+     "music": "hostile_formations",
      "open": [],
-     "close": [
-      "A05_022",
-      "A05_023",
-      "A05_024",
-      "A05_025",
-      "A05_026",
-      "A05_027",
-      "A05_028",
-      "A05_029",
-      "A05_030",
-      "A05_031"
-     ],
-     "stage": "balcony"
+     "close": [],
+     "stage": "battlefield"
     },
     {
      "id": "A05E",
-     "title": "The Hidden Directive",
-     "location": "INT. RESEARCH DIVISION",
-     "kind": "cutscene",
-     "open": [
-      "A05_032",
-      "A05_033",
-      "A05_034",
-      "A05_035",
-      "A05_036",
-      "A05_037"
-     ],
-     "close": [],
-     "stage": "lab"
-    },
-    {
-     "id": "A05F",
-     "title": "The General's Secret",
-     "location": "INT. COMMAND CHAMBER",
-     "kind": "cutscene",
-     "open": [
-      "A05_038",
-      "A05_039",
-      "A05_040",
-      "A05_041",
-      "A05_042",
-      "A05_043",
-      "A05_044",
-      "A05_045",
-      "A05_046"
-     ],
-     "close": [],
-     "stage": "briefing"
-    },
-    {
-     "id": "A05G",
-     "title": "Headquarters Attack",
-     "location": "INT. EASTERN SECURITY SECTOR",
-     "kind": "hack",
-     "amount": 3,
-     "label": "Defend the research division and reach the security terminal",
-     "open": [],
-     "close": [
-      "A05_047",
-      "A05_048",
-      "A05_049",
-      "A05_050"
-     ],
-     "stage": "lab_red"
-    },
-    {
-     "id": "A05H",
-     "title": "The Choice",
-     "location": "INT. FRONTIER DEFENSE HEADQUARTERS",
-     "kind": "choice",
-     "prompt": "Director Ward lays out three paths. Who do you stand with?",
-     "options": [
-      [
-       "fdi",
-       "Support the Frontier Defense Initiative",
-       "Military resources and secure facilities — more scrutiny from the independent Operators"
-      ],
-      [
-       "free",
-       "Work with the Free Operators",
-       "Kael's settlements and black-market contacts — less military support"
-      ],
-      [
-       "ascendancy",
-       "Investigate the Ascendancy",
-       "Advanced research and Fracture discoveries — dangerous experiments, suspicion from the others"
-      ]
-     ],
-     "open": [],
-     "close": [],
-     "stage": "hq_hall"
-    },
-    {
-     "id": "A05J",
-     "title": "Haven-01",
-     "location": "EXT. HAVEN-01 — THE HARBOR FLATS · DUSK",
+     "title": "Captain Cole",
+     "location": "HAVEN-01 — THE WALLS",
      "kind": "talk",
      "who": "COLE",
-     "start": "nexus-harbor",
-     "label": "Find Captain Cole at Haven-01",
-     "open": [
-      "A05_051",
-      "A05_052",
-      "A05_053"
-     ],
+     "to": "nexus-harbor",
+     "label": "Report to Captain Cole",
+     "music": "cole_theme",
+     "open": [],
      "close": [
-      "A05_054",
-      "A05_055",
-      "A05_056",
-      "A05_057",
-      "A05_058",
-      "A05_059",
-      "A05_060"
+      "A05_001",
+      "A05_002",
+      "A05_003"
      ],
      "stage": "haven"
     },
     {
-     "id": "A05I",
-     "title": "The Final Transmission",
-     "location": "UNKNOWN DIMENSIONAL STRUCTURE",
+     "id": "A05F",
+     "title": "The Gathering Storm",
+     "location": "HAVEN-01 COMMAND CENTER",
      "kind": "cutscene",
+     "music": "gathering_storm",
      "open": [
-      "A05_061",
-      "A05_062",
-      "A05_063",
-      "A05_064",
-      "A05_065",
-      "A05_066"
+      "A05_004",
+      "A05_005"
      ],
      "close": [],
-     "stage": "void"
+     "stage": "command_post"
     }
    ]
   },
@@ -7152,2036 +7335,2306 @@
   {
    "id": "A02_001",
    "mission": "02",
-   "speaker": "NOVA",
-   "text": "Operator? Can you hear me?"
+   "speaker": "PLAYER",
+   "text": "How far are we from the surface?"
   },
   {
    "id": "A02_002",
    "mission": "02",
    "speaker": "NOVA",
-   "text": "Your biometric readings are unstable. Please respond."
+   "text": "Approximately six hundred meters."
   },
   {
    "id": "A02_003",
    "mission": "02",
    "speaker": "PLAYER",
-   "text": "What the hell happened?"
+   "text": "And where are we going?"
   },
   {
    "id": "A02_004",
    "mission": "02",
    "speaker": "NOVA",
-   "text": "A Fracture event has occurred approximately 1.8 kilometres from your current position."
+   "text": "An emergency evacuation center. Its last broadcast identified it as a protected civilian location."
   },
   {
    "id": "A02_005",
    "mission": "02",
    "speaker": "PLAYER",
-   "text": "Another one?"
+   "text": "Last broadcast?"
   },
   {
    "id": "A02_006",
    "mission": "02",
    "speaker": "NOVA",
-   "text": "I am detecting an anomalous energy signature across the entire city."
+   "text": "That was seventeen minutes ago."
   },
   {
    "id": "A02_007",
    "mission": "02",
    "speaker": "PLAYER",
-   "text": "People are still inside those buildings!"
+   "text": "Why didn't you say that?"
   },
   {
    "id": "A02_008",
    "mission": "02",
    "speaker": "NOVA",
-   "text": "Correct. Approximately 340 civilians remain inside the immediate danger zone."
+   "text": "Because I was attempting to establish whether the signal was still valid."
   },
   {
    "id": "A02_009",
    "mission": "02",
-   "speaker": "PLAYER",
-   "text": "Then we're getting them out."
+   "speaker": "TRANSPORT SYSTEM",
+   "text": "WARNING. TRACK OBSTRUCTION DETECTED."
   },
   {
    "id": "A02_010",
    "mission": "02",
-   "speaker": "NOVA",
-   "text": "That decision is statistically dangerous."
+   "speaker": "SURVIVOR",
+   "text": "What's happening?"
   },
   {
    "id": "A02_011",
    "mission": "02",
-   "speaker": "PLAYER",
-   "text": "Get used to it."
+   "speaker": "NOVA",
+   "text": "Something is moving through the tunnel."
   },
   {
    "id": "A02_012",
    "mission": "02",
-   "speaker": "BOY",
-   "text": "Please! Somebody help my dad!"
+   "speaker": "SURVIVOR",
+   "text": "Help me! I can't move my leg!"
   },
   {
    "id": "A02_013",
    "mission": "02",
    "speaker": "PLAYER",
-   "text": "Hey. Look at me. What's your name?"
+   "text": "Did you see that?"
   },
   {
    "id": "A02_014",
    "mission": "02",
-   "speaker": "BOY",
-   "text": "Daniel."
+   "speaker": "SURVIVOR",
+   "text": "See what?"
   },
   {
    "id": "A02_015",
    "mission": "02",
-   "speaker": "PLAYER",
-   "text": "Daniel, I'm going to get your dad out. Stay right here."
+   "speaker": "NOVA",
+   "text": "Your energy output increased."
   },
   {
    "id": "A02_016",
    "mission": "02",
-   "speaker": "MAN",
-   "text": "Don't... don't worry about me. Get my son somewhere safe."
+   "speaker": "PLAYER",
+   "text": "Can you stop talking like I'm a science experiment?"
   },
   {
    "id": "A02_017",
    "mission": "02",
-   "speaker": "PLAYER",
-   "text": "I'm getting both of you out."
+   "speaker": "NOVA",
+   "text": "I'm trying to understand what happened to you."
   },
   {
    "id": "A02_018",
    "mission": "02",
-   "speaker": "NOVA",
-   "text": "Operator, movement detected beneath the overturned vehicle."
+   "speaker": "PLAYER",
+   "text": "Get in line."
   },
   {
    "id": "A02_019",
    "mission": "02",
-   "speaker": "PLAYER",
-   "text": "What kind of movement?"
+   "speaker": "NOVA",
+   "text": "There's an active signal beyond this passage."
   },
   {
    "id": "A02_020",
    "mission": "02",
-   "speaker": "NOVA",
-   "text": "Unknown biological signatures."
+   "speaker": "PLAYER",
+   "text": "Emergency services?"
   },
   {
    "id": "A02_021",
    "mission": "02",
-   "speaker": "PLAYER",
-   "text": "Daniel! Get behind me!"
+   "speaker": "NOVA",
+   "text": "Possibly."
   },
   {
    "id": "A02_022",
    "mission": "02",
-   "speaker": "DANIEL",
-   "text": "What was that thing?"
+   "speaker": "PLAYER",
+   "text": "Possibly isn't good enough."
   },
   {
    "id": "A02_023",
    "mission": "02",
-   "speaker": "PLAYER",
-   "text": "I don't know."
+   "speaker": "NOVA",
+   "text": "It's better than having no signal."
   },
   {
    "id": "A02_024",
    "mission": "02",
    "speaker": "NOVA",
-   "text": "I have identified the biological structure."
+   "text": "These structures are responding to something."
   },
   {
    "id": "A02_025",
    "mission": "02",
    "speaker": "PLAYER",
-   "text": "What is it?"
+   "text": "Something like what?"
   },
   {
    "id": "A02_026",
    "mission": "02",
    "speaker": "NOVA",
-   "text": "I cannot classify it."
+   "text": "I don't know. But they weren't here before."
   },
   {
    "id": "A02_027",
    "mission": "02",
-   "speaker": "NOVA",
-   "text": "And I am detecting hundreds more."
+   "speaker": "RECORDED TECHNICIAN",
+   "text": "Maintenance log, 06:42. We're getting another power fluctuation from the lower access network. That's the third one this week. Control says it's a sensor problem, but the readings don't look electrical."
   },
   {
    "id": "A02_028",
    "mission": "02",
-   "speaker": "PLAYER",
-   "text": "They keep coming straight for me. Why?"
+   "speaker": "RECORDED TECHNICIAN",
+   "text": "There's something wrong with the space down here. I know how that sounds. I'm just saying somebody needs to come look at it."
   },
   {
    "id": "A02_029",
    "mission": "02",
-   "speaker": "NOVA",
-   "text": "I don't know yet. Whatever crossed over is reacting to your presence."
+   "speaker": "OFFICER",
+   "text": "Hold it! Stop right there!"
   },
   {
    "id": "A02_030",
    "mission": "02",
    "speaker": "PLAYER",
-   "text": "You're going to have to give me better answers."
+   "text": "We're civilians. We need help."
   },
   {
    "id": "A02_031",
    "mission": "02",
-   "speaker": "NOVA",
-   "text": "Parts of me are missing. I'm trying to remember who I was."
+   "speaker": "OFFICER",
+   "text": "Anybody bitten? Any of you exposed to those things?"
   },
   {
    "id": "A02_032",
    "mission": "02",
-   "speaker": "VOSS",
-   "text": "Stop right there! Identify yourself!"
+   "speaker": "PLAYER",
+   "text": "We came through the maintenance tunnel. Something attacked the transport."
   },
   {
    "id": "A02_033",
    "mission": "02",
-   "speaker": "PLAYER",
-   "text": "I'm not your enemy."
+   "speaker": "OFFICER",
+   "text": "How many?"
   },
   {
    "id": "A02_034",
    "mission": "02",
-   "speaker": "VOSS",
-   "text": "That's what everyone says until one of those things starts wearing their face."
+   "speaker": "PLAYER",
+   "text": "I don't know."
   },
   {
    "id": "A02_035",
    "mission": "02",
-   "speaker": "PLAYER",
-   "text": "I've been helping civilians get out."
+   "speaker": "SECOND OFFICER",
+   "text": "Get them behind the barricade. We don't have time."
   },
   {
    "id": "A02_036",
    "mission": "02",
-   "speaker": "VOSS",
-   "text": "You survived the initial event?"
+   "speaker": "OFFICER",
+   "text": "What the hell are you?"
   },
   {
    "id": "A02_037",
    "mission": "02",
    "speaker": "PLAYER",
-   "text": "Apparently."
+   "text": "I'm the person who just helped you."
   },
   {
    "id": "A02_038",
    "mission": "02",
-   "speaker": "VOSS",
-   "text": "Then you're either incredibly lucky or something happened to you."
+   "speaker": "OFFICER",
+   "text": "Fair enough."
   },
   {
    "id": "A02_039",
    "mission": "02",
-   "speaker": "NOVA",
-   "text": "Operator, this individual has access to military command networks."
+   "speaker": "UNKNOWN COMMANDER",
+   "text": "All surviving civilian units, this is Haven control. If you can hear this transmission, proceed to the western civic evacuation district. Repeat, proceed to the western civic evacuation district."
   },
   {
    "id": "A02_040",
    "mission": "02",
-   "speaker": "PLAYER",
-   "text": "Can you identify him?"
+   "speaker": "OFFICER",
+   "text": "Haven-01."
   },
   {
    "id": "A02_041",
    "mission": "02",
-   "speaker": "NOVA",
-   "text": "Commander Elias Voss. Frontier Defense Initiative."
+   "speaker": "PLAYER",
+   "text": "What's Haven-01?"
   },
   {
    "id": "A02_042",
    "mission": "02",
-   "speaker": "MILITARY RADIO",
-   "text": "Command, this is Outpost Seven! We're under attack! Repeat, we're under attack!"
+   "speaker": "OFFICER",
+   "text": "Temporary civilian shelter. Security command established it near the western district."
   },
   {
    "id": "A02_043",
    "mission": "02",
-   "speaker": "VOSS",
-   "text": "Everyone, defensive positions! Move!"
+   "speaker": "PLAYER",
+   "text": "How far?"
   },
   {
    "id": "A02_044",
    "mission": "02",
-   "speaker": "VOSS",
-   "text": "You wanted to help? Here's your chance."
+   "speaker": "OFFICER",
+   "text": "Normally? Ten minutes."
   },
   {
    "id": "A02_045",
    "mission": "02",
-   "speaker": "VOSS",
-   "text": "What the hell are those things?"
+   "speaker": "OFFICER",
+   "text": "Today? Depends on what's waiting outside."
   },
   {
    "id": "A02_046",
    "mission": "02",
-   "speaker": "PLAYER",
-   "text": "You tell me. You're the military."
+   "speaker": "NOVA",
+   "text": "That location has the strongest surviving emergency network in this area."
   },
   {
    "id": "A02_047",
    "mission": "02",
-   "speaker": "VOSS",
-   "text": "We've been shooting at them for twenty minutes. Nothing seems to work!"
+   "speaker": "PLAYER",
+   "text": "Then that's where we're going."
   },
   {
    "id": "A02_048",
    "mission": "02",
-   "speaker": "NOVA",
-   "text": "Operator, the larger entity appears to be coordinating the smaller hostiles."
+   "speaker": "OFFICER",
+   "text": "You can help us get these people there. We have wounded, and our route is compromised."
   },
   {
    "id": "A02_049",
    "mission": "02",
    "speaker": "PLAYER",
-   "text": "You mean it's commanding them?"
+   "text": "I'm not a soldier."
   },
   {
    "id": "A02_050",
    "mission": "02",
-   "speaker": "NOVA",
-   "text": "Affirmative."
+   "speaker": "OFFICER",
+   "text": "Neither am I. Not anymore."
   },
   {
    "id": "A02_051",
    "mission": "02",
-   "speaker": "VOSS",
-   "text": "You heard that? Take out the big one!"
+   "speaker": "PLAYER",
+   "text": "That thing is still growing."
   },
   {
    "id": "A02_052",
    "mission": "02",
    "speaker": "NOVA",
-   "text": "This is not random biological mutation."
+   "text": "Yes."
   },
   {
    "id": "A02_053",
    "mission": "02",
    "speaker": "PLAYER",
-   "text": "Then what is it?"
+   "text": "Can it be stopped?"
   },
   {
    "id": "A02_054",
    "mission": "02",
    "speaker": "NOVA",
-   "text": "Technology."
+   "text": "I don't know."
   },
   {
    "id": "A02_055",
    "mission": "02",
    "speaker": "PLAYER",
-   "text": "Technology? From where?"
+   "text": "You're really not good at reassuring people."
   },
   {
    "id": "A02_056",
    "mission": "02",
    "speaker": "NOVA",
-   "text": "Unknown."
+   "text": "False reassurance would be worse."
   },
   {
    "id": "A02_057",
    "mission": "02",
-   "speaker": "SERAPHINE",
-   "text": "You. You're the one who survived the first wave?"
+   "speaker": "MILITARY OFFICER",
+   "text": "Command, this is Western Perimeter. We have multiple civilian groups inbound. Requesting additional transport and medical support."
   },
   {
    "id": "A02_058",
    "mission": "02",
-   "speaker": "PLAYER",
-   "text": "Depends who's asking."
+   "speaker": "MILITARY OFFICER",
+   "text": "Command, do you copy?"
   },
   {
    "id": "A02_059",
    "mission": "02",
-   "speaker": "SERAPHINE",
-   "text": "Dr. Seraphine Vale. Fracture research division."
+   "speaker": "SECOND OFFICER",
+   "text": "Where did you come from?"
   },
   {
    "id": "A02_060",
    "mission": "02",
    "speaker": "PLAYER",
-   "text": "You study those things?"
+   "text": "The underground transit station."
   },
   {
    "id": "A02_061",
    "mission": "02",
-   "speaker": "SERAPHINE",
-   "text": "I studied the energy signatures before today."
+   "speaker": "SECOND OFFICER",
+   "text": "Did you see any organized enemy movement?"
   },
   {
    "id": "A02_062",
    "mission": "02",
    "speaker": "PLAYER",
-   "text": "Before today?"
+   "text": "Organized?"
   },
   {
    "id": "A02_063",
    "mission": "02",
-   "speaker": "SERAPHINE",
-   "text": "We've been detecting anomalies for months."
+   "speaker": "SECOND OFFICER",
+   "text": "Anything that looked like it was directing the others."
   },
   {
    "id": "A02_064",
    "mission": "02",
    "speaker": "PLAYER",
-   "text": "And nobody thought to tell the public?"
+   "text": "There was something. It wasn't attacking. It was watching us."
   },
   {
    "id": "A02_065",
    "mission": "02",
-   "speaker": "SERAPHINE",
-   "text": "We didn't know what they were."
+   "speaker": "SECOND OFFICER",
+   "text": "That's not the first report we've had."
   },
   {
    "id": "A02_066",
    "mission": "02",
-   "speaker": "PLAYER",
-   "text": "That's convenient."
+   "speaker": "MILITARY OFFICER",
+   "text": "Contact! Contact front!"
   },
   {
    "id": "A02_067",
    "mission": "02",
-   "speaker": "SERAPHINE",
-   "text": "There is something you need to understand. The event that destroyed this city wasn't the beginning."
+   "speaker": "NOVA",
+   "text": "The structure was sustaining the breach."
   },
   {
    "id": "A02_068",
    "mission": "02",
    "speaker": "PLAYER",
-   "text": "What do you mean?"
+   "text": "So destroy those things and the Fracture closes?"
   },
   {
    "id": "A02_069",
    "mission": "02",
-   "speaker": "SERAPHINE",
-   "text": "Something opened the door."
+   "speaker": "NOVA",
+   "text": "That conclusion would be premature."
   },
   {
    "id": "A02_070",
    "mission": "02",
    "speaker": "PLAYER",
-   "text": "And what's on the other side?"
+   "text": "Of course it would."
   },
   {
    "id": "A02_071",
    "mission": "02",
-   "speaker": "SERAPHINE",
-   "text": "That's what I'm afraid we're about to find out."
+   "speaker": "MEDIC",
+   "text": "Bring the injured over here! We need to separate the critical cases!"
   },
   {
    "id": "A02_072",
    "mission": "02",
-   "speaker": "NOVA",
-   "text": "Operator, I have located an active signal beneath Nexus City."
+   "speaker": "OFFICER",
+   "text": "You got them here. That's more than most people managed today."
   },
   {
    "id": "A02_073",
    "mission": "02",
    "speaker": "PLAYER",
-   "text": "Another survivor?"
+   "text": "How many made it?"
   },
   {
    "id": "A02_074",
    "mission": "02",
-   "speaker": "NOVA",
-   "text": "Negative."
+   "speaker": "OFFICER",
+   "text": "Not enough."
   },
   {
    "id": "A02_075",
    "mission": "02",
-   "speaker": "PLAYER",
-   "text": "Then what?"
+   "speaker": "WOMAN",
+   "text": "Wait! Is that you?"
   },
   {
    "id": "A02_076",
    "mission": "02",
-   "speaker": "NOVA",
-   "text": "A research facility."
+   "speaker": "COLE",
+   "text": "You're the one who helped bring this convoy through?"
   },
   {
    "id": "A02_077",
    "mission": "02",
-   "speaker": "SERAPHINE",
-   "text": "Which facility?"
+   "speaker": "PLAYER",
+   "text": "Everyone helped."
   },
   {
    "id": "A02_078",
    "mission": "02",
-   "speaker": "NOVA",
-   "text": "Sublevel Research Complex 09."
+   "speaker": "COLE",
+   "text": "That's not what my people reported."
   },
   {
    "id": "A02_079",
    "mission": "02",
-   "speaker": "SERAPHINE",
-   "text": "That's impossible."
+   "speaker": "COLE",
+   "text": "They said you disrupted one of those things without a weapon."
   },
   {
    "id": "A02_080",
    "mission": "02",
-   "speaker": "PLAYER",
-   "text": "Why?"
+   "speaker": "COLE",
+   "text": "I'm not going to ask you to explain something you don't understand yourself."
   },
   {
    "id": "A02_081",
    "mission": "02",
-   "speaker": "SERAPHINE",
-   "text": "Because that facility was sealed six months ago."
+   "speaker": "COLE",
+   "text": "But I am going to ask you to stay close. We have a lot of unanswered questions, and I suspect you're carrying a few of them."
   },
   {
    "id": "A02_082",
    "mission": "02",
    "speaker": "PLAYER",
-   "text": "What were they researching?"
+   "text": "I just want to know what happened."
   },
   {
    "id": "A02_083",
    "mission": "02",
-   "speaker": "SERAPHINE",
-   "text": "The Fractures."
+   "speaker": "COLE",
+   "text": "So do I."
   },
   {
    "id": "A02_084",
    "mission": "02",
-   "speaker": "PLAYER",
-   "text": "You said nobody knew what they were."
+   "speaker": "COLE",
+   "text": "We've lost contact with central command. The eastern districts are compromised. The northern evacuation routes are blocked. We have multiple unidentified hostile groups moving through the city."
   },
   {
    "id": "A02_085",
    "mission": "02",
-   "speaker": "SERAPHINE",
-   "text": "I said we didn't understand them."
+   "speaker": "OFFICER",
+   "text": "We've secured the immediate perimeter, but our sensors keep picking up energy readings beneath the city."
   },
   {
    "id": "A02_086",
    "mission": "02",
-   "speaker": "SERAPHINE",
-   "text": "There's a difference."
+   "speaker": "COLE",
+   "text": "How far beneath?"
   },
   {
    "id": "A02_087",
    "mission": "02",
-   "speaker": "SCIENTIST",
-   "text": "Day 184. The signal has changed again."
+   "speaker": "OFFICER",
+   "text": "We can't tell. The readings aren't consistent with anything in our database."
   },
   {
    "id": "A02_088",
    "mission": "02",
-   "speaker": "SCIENTIST",
-   "text": "We've confirmed that the energy signature is responding to human consciousness."
+   "speaker": "COLE",
+   "text": "You encountered something underground."
   },
   {
    "id": "A02_089",
    "mission": "02",
-   "speaker": "SCIENTIST",
-   "text": "No... no, that's not possible."
+   "speaker": "PLAYER",
+   "text": "More than one thing."
   },
   {
    "id": "A02_090",
    "mission": "02",
-   "speaker": "SCIENTIST",
-   "text": "If anyone finds this recording, listen carefully."
+   "speaker": "COLE",
+   "text": "Did you see where they came from?"
   },
   {
    "id": "A02_091",
    "mission": "02",
-   "speaker": "SCIENTIST",
-   "text": "It knew we were coming."
+   "speaker": "PLAYER",
+   "text": "Not exactly. There were these... crystals. Growing out of the walls. They were all pointing in the same direction."
   },
   {
    "id": "A02_092",
    "mission": "02",
    "speaker": "NOVA",
-   "text": "Operator..."
+   "text": "The formations appeared to be responding to a common energy source."
   },
   {
    "id": "A02_093",
    "mission": "02",
-   "speaker": "PLAYER",
-   "text": "What?"
+   "speaker": "COLE",
+   "text": "Who was that?"
   },
   {
    "id": "A02_094",
    "mission": "02",
-   "speaker": "NOVA",
-   "text": "I've found something."
+   "speaker": "PLAYER",
+   "text": "An intelligence system. It started talking to me during the evacuation."
   },
   {
    "id": "A02_095",
    "mission": "02",
    "speaker": "NOVA",
-   "text": "I don't think we were the first civilization to encounter this."
+   "text": "My designation is not currently available."
+  },
+  {
+   "id": "A02_096",
+   "mission": "02",
+   "speaker": "COLE",
+   "text": "Not available?"
+  },
+  {
+   "id": "A02_097",
+   "mission": "02",
+   "speaker": "NOVA",
+   "text": "Correct."
+  },
+  {
+   "id": "A02_098",
+   "mission": "02",
+   "speaker": "COLE",
+   "text": "All right. We'll come back to that."
+  },
+  {
+   "id": "A02_099",
+   "mission": "02",
+   "speaker": "COLE",
+   "text": "Nobody goes underground alone. We need to understand what is happening before we lose another district."
+  },
+  {
+   "id": "A02_100",
+   "mission": "02",
+   "speaker": "OFFICER",
+   "text": "That's the old monitoring facility."
+  },
+  {
+   "id": "A02_101",
+   "mission": "02",
+   "speaker": "COLE",
+   "text": "I thought it was abandoned."
+  },
+  {
+   "id": "A02_102",
+   "mission": "02",
+   "speaker": "OFFICER",
+   "text": "It was. But something is transmitting from inside."
+  },
+  {
+   "id": "A02_103",
+   "mission": "02",
+   "speaker": "COLE",
+   "text": "You said you wanted answers. We may have found somewhere to start."
+  },
+  {
+   "id": "A02_104",
+   "mission": "02",
+   "speaker": "PLAYER",
+   "text": "Is anywhere safe?"
+  },
+  {
+   "id": "A02_105",
+   "mission": "02",
+   "speaker": "NOVA",
+   "text": "Not permanently."
+  },
+  {
+   "id": "A02_106",
+   "mission": "02",
+   "speaker": "PLAYER",
+   "text": "That's not what I asked."
+  },
+  {
+   "id": "A02_107",
+   "mission": "02",
+   "speaker": "NOVA",
+   "text": "Then no. Not yet."
+  },
+  {
+   "id": "A02_108",
+   "mission": "02",
+   "speaker": "PLAYER",
+   "text": "How many people are out there?"
+  },
+  {
+   "id": "A02_109",
+   "mission": "02",
+   "speaker": "NOVA",
+   "text": "I cannot determine that."
+  },
+  {
+   "id": "A02_110",
+   "mission": "02",
+   "speaker": "PLAYER",
+   "text": "Can you at least tell me why this happened?"
+  },
+  {
+   "id": "A02_111",
+   "mission": "02",
+   "speaker": "NOVA",
+   "text": "I have fragments of information. Nothing that establishes a complete explanation."
+  },
+  {
+   "id": "A02_112",
+   "mission": "02",
+   "speaker": "PLAYER",
+   "text": "Then we'll find it."
+  },
+  {
+   "id": "A02_113",
+   "mission": "02",
+   "speaker": "NOVA",
+   "text": "That may be considerably more difficult than you expect."
+  },
+  {
+   "id": "A02_114",
+   "mission": "02",
+   "speaker": "PLAYER",
+   "text": "Everything today has been more difficult than I expected."
+  },
+  {
+   "id": "A02_115",
+   "mission": "02",
+   "speaker": "TERMINAL",
+   "text": "MISSION COMPLETE — NO WAY BACK"
+  },
+  {
+   "id": "A02_116",
+   "mission": "02",
+   "speaker": "TERMINAL",
+   "text": "Survival was only the beginning."
   },
   {
    "id": "A03_001",
    "mission": "03",
-   "speaker": "PLAYER",
-   "text": "This is the place?"
+   "speaker": "MARA",
+   "text": "Transmission is coming from the eastern industrial district. Old atmospheric monitoring station."
   },
   {
    "id": "A03_002",
    "mission": "03",
-   "speaker": "SERAPHINE",
-   "text": "Yes. Research Complex 09."
+   "speaker": "COLE",
+   "text": "That facility was shut down."
   },
   {
    "id": "A03_003",
    "mission": "03",
-   "speaker": "PLAYER",
-   "text": "You said it was shut down six months ago."
+   "speaker": "ROOK",
+   "text": "Three years ago. No active personnel. No maintenance contract."
   },
   {
    "id": "A03_004",
    "mission": "03",
-   "speaker": "SERAPHINE",
-   "text": "It was supposed to be."
+   "speaker": "COLE",
+   "text": "Then why is it transmitting?"
   },
   {
    "id": "A03_005",
    "mission": "03",
-   "speaker": "NOVA",
-   "text": "I've detected an active power source behind the blast door."
+   "speaker": "MARA",
+   "text": "That's the problem. It isn't transmitting continuously. It sends a signal, stops, then repeats."
   },
   {
    "id": "A03_006",
    "mission": "03",
-   "speaker": "PLAYER",
-   "text": "Can you open it?"
+   "speaker": "COLE",
+   "text": "Good. You're here."
   },
   {
    "id": "A03_007",
    "mission": "03",
-   "speaker": "NOVA",
-   "text": "I can attempt to access the security network."
+   "speaker": "PLAYER",
+   "text": "What's happened?"
   },
   {
    "id": "A03_008",
    "mission": "03",
-   "speaker": "SERAPHINE",
-   "text": "This facility was never connected to the public network. It had its own isolated system."
+   "speaker": "COLE",
+   "text": "We picked up a transmission from an abandoned monitoring station. It might contain information about what happened to this city."
   },
   {
    "id": "A03_009",
    "mission": "03",
    "speaker": "PLAYER",
-   "text": "Tell me that was the ventilation system."
+   "text": "Then send a team."
   },
   {
    "id": "A03_010",
    "mission": "03",
-   "speaker": "NOVA",
-   "text": "It was not."
+   "speaker": "COLE",
+   "text": "I am. You're going with them."
   },
   {
    "id": "A03_011",
    "mission": "03",
-   "speaker": "NOVA",
-   "text": "Welcome back, Dr. Vale."
+   "speaker": "PLAYER",
+   "text": "I'm still not a soldier."
   },
   {
    "id": "A03_012",
    "mission": "03",
-   "speaker": "SERAPHINE",
-   "text": "What did you just say?"
+   "speaker": "COLE",
+   "text": "Nobody's asking you to be one. But you've encountered these things and survived. We need someone who can recognize what we're walking into."
   },
   {
    "id": "A03_013",
    "mission": "03",
    "speaker": "NOVA",
-   "text": "I said welcome back, Dr. Vale."
+   "text": "The transmission contains an unusual signal structure."
   },
   {
    "id": "A03_014",
    "mission": "03",
-   "speaker": "SERAPHINE",
-   "text": "I have never accessed this terminal."
+   "speaker": "MARA",
+   "text": "That's your intelligence system?"
   },
   {
    "id": "A03_015",
    "mission": "03",
-   "speaker": "SERAPHINE",
-   "text": "These systems are still active. Somebody has been conducting experiments here."
+   "speaker": "PLAYER",
+   "text": "Unfortunately, yes."
   },
   {
    "id": "A03_016",
    "mission": "03",
-   "speaker": "PLAYER",
-   "text": "Six months after the facility supposedly closed?"
+   "speaker": "NOVA",
+   "text": "I heard that."
   },
   {
    "id": "A03_017",
    "mission": "03",
-   "speaker": "SERAPHINE",
-   "text": "Apparently."
+   "speaker": "PLAYER",
+   "text": "Good."
   },
   {
    "id": "A03_018",
    "mission": "03",
-   "speaker": "NOVA",
-   "text": "I have detected 27 biological signatures."
+   "speaker": "COLE",
+   "text": "Lieutenant Voss will lead the team. Rook will handle security. Your priority is getting that transmission back here."
   },
   {
    "id": "A03_019",
    "mission": "03",
-   "speaker": "PLAYER",
-   "text": "Where are they?"
+   "speaker": "COLE",
+   "text": "And whatever you find, don't assume the facility is empty."
   },
   {
    "id": "A03_020",
    "mission": "03",
-   "speaker": "NOVA",
-   "text": "Unclear."
+   "speaker": "MEDIC",
+   "text": "You brought those people through the western perimeter, didn't you?"
   },
   {
    "id": "A03_021",
    "mission": "03",
-   "speaker": "DR. CROSS",
-   "text": "If you're watching this, then the containment protocols have failed. We thought the Fracture was an opening. A doorway into another dimension. We were wrong."
+   "speaker": "PLAYER",
+   "text": "We all did."
   },
   {
    "id": "A03_022",
    "mission": "03",
-   "speaker": "DR. CROSS",
-   "text": "It's not opening into somewhere else. Something is opening into us."
+   "speaker": "MEDIC",
+   "text": "Maybe. But they wouldn't be here without you."
   },
   {
    "id": "A03_023",
    "mission": "03",
-   "speaker": "SERAPHINE",
-   "text": "They were trying to synchronize human biology with Fracture energy."
+   "speaker": "MARA",
+   "text": "Listen to this."
   },
   {
    "id": "A03_024",
    "mission": "03",
-   "speaker": "PLAYER",
-   "text": "Why?"
+   "speaker": "UNKNOWN VOICE",
+   "text": "...not a natural event... repeat... not a natural event..."
   },
   {
    "id": "A03_025",
    "mission": "03",
-   "speaker": "SERAPHINE",
-   "text": "To create soldiers who could survive inside a Fracture."
+   "speaker": "PLAYER",
+   "text": "Who is that?"
   },
   {
    "id": "A03_026",
    "mission": "03",
-   "speaker": "NOVA",
-   "text": "Warning. Biological activity increasing."
+   "speaker": "MARA",
+   "text": "We don't know."
   },
   {
    "id": "A03_027",
    "mission": "03",
-   "speaker": "PLAYER",
-   "text": "Is it dead?"
+   "speaker": "NOVA",
+   "text": "The voice pattern is partially corrupted."
   },
   {
    "id": "A03_028",
    "mission": "03",
-   "speaker": "NOVA",
-   "text": "Biological activity has ceased."
+   "speaker": "MARA",
+   "text": "Can you recover it?"
   },
   {
    "id": "A03_029",
    "mission": "03",
-   "speaker": "SERAPHINE",
-   "text": "I've seen this symbol before. In the original Fracture research files."
+   "speaker": "NOVA",
+   "text": "Possibly. I need the original recording."
   },
   {
    "id": "A03_030",
    "mission": "03",
    "speaker": "PLAYER",
-   "text": "NOVA, open it."
+   "text": "Then let's go get it."
   },
   {
    "id": "A03_031",
    "mission": "03",
-   "speaker": "NOVA",
-   "text": "Access denied."
+   "speaker": "RADIO",
+   "text": "Western perimeter, report."
   },
   {
    "id": "A03_032",
    "mission": "03",
-   "speaker": "PLAYER",
-   "text": "Try again."
+   "speaker": "RADIO",
+   "text": "Anyone receiving? We have movement near the northern access road."
   },
   {
    "id": "A03_033",
+   "mission": "03",
+   "speaker": "ROOK",
+   "text": "That's been happening all morning."
+  },
+  {
+   "id": "A03_034",
+   "mission": "03",
+   "speaker": "MARA",
+   "text": "Command says the network is deteriorating."
+  },
+  {
+   "id": "A03_035",
+   "mission": "03",
+   "speaker": "ROOK",
+   "text": "Command says a lot of things."
+  },
+  {
+   "id": "A03_036",
+   "mission": "03",
+   "speaker": "MARA",
+   "text": "That shouldn't be moving."
+  },
+  {
+   "id": "A03_037",
+   "mission": "03",
+   "speaker": "NOVA",
+   "text": "Power is being supplied from an external source."
+  },
+  {
+   "id": "A03_038",
+   "mission": "03",
+   "speaker": "PLAYER",
+   "text": "Can you identify it?"
+  },
+  {
+   "id": "A03_039",
+   "mission": "03",
+   "speaker": "NOVA",
+   "text": "No."
+  },
+  {
+   "id": "A03_040",
+   "mission": "03",
+   "speaker": "MARA",
+   "text": "All right. We move on foot."
+  },
+  {
+   "id": "A03_041",
+   "mission": "03",
+   "speaker": "ROOK",
+   "text": "Looks like somebody left in a hurry."
+  },
+  {
+   "id": "A03_042",
+   "mission": "03",
+   "speaker": "MARA",
+   "text": "Or somebody didn't get the chance to leave."
+  },
+  {
+   "id": "A03_043",
+   "mission": "03",
+   "speaker": "NOVA",
+   "text": "Multiple energy signatures detected inside."
+  },
+  {
+   "id": "A03_044",
+   "mission": "03",
+   "speaker": "PLAYER",
+   "text": "How many?"
+  },
+  {
+   "id": "A03_045",
+   "mission": "03",
+   "speaker": "NOVA",
+   "text": "Unable to establish a reliable count."
+  },
+  {
+   "id": "A03_046",
+   "mission": "03",
+   "speaker": "ROOK",
+   "text": "Great."
+  },
+  {
+   "id": "A03_047",
+   "mission": "03",
+   "speaker": "MARA",
+   "text": "Security system is still active."
+  },
+  {
+   "id": "A03_048",
+   "mission": "03",
+   "speaker": "ROOK",
+   "text": "Facility's been abandoned for years. Why?"
+  },
+  {
+   "id": "A03_049",
+   "mission": "03",
+   "speaker": "NOVA",
+   "text": "Because something is maintaining its power supply."
+  },
+  {
+   "id": "A03_050",
+   "mission": "03",
+   "speaker": "PLAYER",
+   "text": "Can you open it?"
+  },
+  {
+   "id": "A03_051",
+   "mission": "03",
+   "speaker": "NOVA",
+   "text": "I can attempt to interface with the access system."
+  },
+  {
+   "id": "A03_052",
+   "mission": "03",
+   "speaker": "FACILITY DIRECTOR",
+   "text": "Restricted observation log. We've been receiving unusual atmospheric readings across multiple regions. Initially, we believed these were sensor calibration problems."
+  },
+  {
+   "id": "A03_053",
+   "mission": "03",
+   "speaker": "FACILITY DIRECTOR",
+   "text": "They aren't."
+  },
+  {
+   "id": "A03_054",
+   "mission": "03",
+   "speaker": "FACILITY DIRECTOR",
+   "text": "The readings are appearing simultaneously. They're not following conventional weather patterns. They're not consistent with known electromagnetic activity."
+  },
+  {
+   "id": "A03_055",
+   "mission": "03",
+   "speaker": "FACILITY DIRECTOR",
+   "text": "Something is affecting the structure of the environment itself."
+  },
+  {
+   "id": "A03_056",
+   "mission": "03",
+   "speaker": "FACILITY DIRECTOR",
+   "text": "If anyone finds this, the lower observation chamber must remain sealed. We were instructed to continue monitoring the readings, but nobody has explained what we're actually monitoring."
+  },
+  {
+   "id": "A03_057",
+   "mission": "03",
+   "speaker": "PLAYER",
+   "text": "You said you'd seen this pattern before."
+  },
+  {
+   "id": "A03_058",
+   "mission": "03",
+   "speaker": "NOVA",
+   "text": "I said I recognized the pattern. I did not say I understood it."
+  },
+  {
+   "id": "A03_059",
+   "mission": "03",
+   "speaker": "PLAYER",
+   "text": "That's an important distinction you keep making."
+  },
+  {
+   "id": "A03_060",
+   "mission": "03",
+   "speaker": "NOVA",
+   "text": "Because it is an important distinction."
+  },
+  {
+   "id": "A03_061",
+   "mission": "03",
+   "speaker": "MARA",
+   "text": "There's another problem."
+  },
+  {
+   "id": "A03_062",
+   "mission": "03",
+   "speaker": "MARA",
+   "text": "Someone was working here right up until the Fracture."
+  },
+  {
+   "id": "A03_063",
+   "mission": "03",
+   "speaker": "ROOK",
+   "text": "Movement!"
+  },
+  {
+   "id": "A03_064",
+   "mission": "03",
+   "speaker": "ROOK",
+   "text": "That thing was protecting something."
+  },
+  {
+   "id": "A03_065",
+   "mission": "03",
+   "speaker": "MARA",
+   "text": "Or protecting us from getting closer to something."
+  },
+  {
+   "id": "A03_066",
+   "mission": "03",
+   "speaker": "PLAYER",
+   "text": "Are those locations around the world?"
+  },
+  {
+   "id": "A03_067",
+   "mission": "03",
+   "speaker": "NOVA",
+   "text": "Yes."
+  },
+  {
+   "id": "A03_068",
+   "mission": "03",
+   "speaker": "MARA",
+   "text": "How many?"
+  },
+  {
+   "id": "A03_069",
+   "mission": "03",
+   "speaker": "NOVA",
+   "text": "More than this facility should be capable of monitoring."
+  },
+  {
+   "id": "A03_070",
+   "mission": "03",
+   "speaker": "ROOK",
+   "text": "Tell me that isn't what I think it is."
+  },
+  {
+   "id": "A03_071",
+   "mission": "03",
+   "speaker": "NOVA",
+   "text": "I cannot."
+  },
+  {
+   "id": "A03_072",
+   "mission": "03",
+   "speaker": "FACILITY DIRECTOR",
+   "text": "Final observation log. We received confirmation that the phenomenon is not isolated to our region."
+  },
+  {
+   "id": "A03_073",
+   "mission": "03",
+   "speaker": "FACILITY DIRECTOR",
+   "text": "Something is responding to the readings."
+  },
+  {
+   "id": "A03_074",
+   "mission": "03",
+   "speaker": "FACILITY DIRECTOR",
+   "text": "We thought we were observing an event."
+  },
+  {
+   "id": "A03_075",
+   "mission": "03",
+   "speaker": "FACILITY DIRECTOR",
+   "text": "We were observing something that was observing us."
+  },
+  {
+   "id": "A03_076",
+   "mission": "03",
+   "speaker": "NOVA",
+   "text": "Wait."
+  },
+  {
+   "id": "A03_077",
    "mission": "03",
    "speaker": "PLAYER",
    "text": "What?"
   },
   {
-   "id": "A03_034",
+   "id": "A03_078",
    "mission": "03",
    "speaker": "NOVA",
-   "text": "The system has identified your biometric signature."
+   "text": "This signal..."
   },
   {
-   "id": "A03_035",
+   "id": "A03_079",
    "mission": "03",
    "speaker": "PLAYER",
-   "text": "I've never been here."
+   "text": "What about it?"
   },
   {
-   "id": "A03_036",
+   "id": "A03_080",
    "mission": "03",
    "speaker": "NOVA",
-   "text": "I understand."
+   "text": "It's not coming from the structure."
   },
   {
-   "id": "A03_037",
-   "mission": "03",
-   "speaker": "DR. CROSS",
-   "text": "There are five signatures. Five points of contact between our world and something far older. We believed they were individuals. But they aren't just connected to the Fractures. They are connected to why the Fractures exist."
-  },
-  {
-   "id": "A03_038",
-   "mission": "03",
-   "speaker": "SERAPHINE",
-   "text": "Five signatures..."
-  },
-  {
-   "id": "A03_039",
+   "id": "A03_081",
    "mission": "03",
    "speaker": "PLAYER",
-   "text": "You know what they are?"
+   "text": "Then where is it coming from?"
   },
   {
-   "id": "A03_040",
-   "mission": "03",
-   "speaker": "SERAPHINE",
-   "text": "No. But I think we've been looking in the wrong direction."
-  },
-  {
-   "id": "A03_041",
+   "id": "A03_082",
    "mission": "03",
    "speaker": "NOVA",
-   "text": "Energy signature detected."
+   "text": "It's being transmitted through it."
   },
   {
-   "id": "A03_042",
+   "id": "A03_083",
    "mission": "03",
-   "speaker": "SERAPHINE",
-   "text": "That's not a gateway."
+   "speaker": "TERMINAL",
+   "text": "SIGNAL ORIGIN: UNKNOWN"
   },
   {
-   "id": "A03_043",
+   "id": "A03_084",
+   "mission": "03",
+   "speaker": "TERMINAL",
+   "text": "SOURCE STATUS: ACTIVE"
+  },
+  {
+   "id": "A03_085",
+   "mission": "03",
+   "speaker": "TERMINAL",
+   "text": "OBSERVATION STATUS: RECIPROCAL"
+  },
+  {
+   "id": "A03_086",
+   "mission": "03",
+   "speaker": "MARA",
+   "text": "What does that mean?"
+  },
+  {
+   "id": "A03_087",
+   "mission": "03",
+   "speaker": "FACILITY SYSTEM",
+   "text": "Unauthorized observation detected."
+  },
+  {
+   "id": "A03_088",
+   "mission": "03",
+   "speaker": "FACILITY SYSTEM",
+   "text": "Containment protocol initiated."
+  },
+  {
+   "id": "A03_089",
+   "mission": "03",
+   "speaker": "ROOK",
+   "text": "Is it dead?"
+  },
+  {
+   "id": "A03_090",
+   "mission": "03",
+   "speaker": "NOVA",
+   "text": "Inactive."
+  },
+  {
+   "id": "A03_091",
    "mission": "03",
    "speaker": "PLAYER",
-   "text": "Then what is it?"
+   "text": "That's not the same thing."
   },
   {
-   "id": "A03_044",
+   "id": "A03_092",
    "mission": "03",
-   "speaker": "SERAPHINE",
-   "text": "A receiver."
+   "speaker": "NOVA",
+   "text": "No."
   },
   {
-   "id": "A03_045",
+   "id": "A03_093",
+   "mission": "03",
+   "speaker": "PLAYER",
+   "text": "Something built that."
+  },
+  {
+   "id": "A03_094",
+   "mission": "03",
+   "speaker": "NOVA",
+   "text": "Or something repurposed it."
+  },
+  {
+   "id": "A03_095",
    "mission": "03",
    "speaker": "UNKNOWN VOICE",
-   "text": "...connection established..."
+   "text": "Observation cycle complete."
   },
   {
-   "id": "A03_046",
-   "mission": "03",
-   "speaker": "PLAYER",
-   "text": "NOVA?"
-  },
-  {
-   "id": "A03_047",
-   "mission": "03",
-   "speaker": "NOVA",
-   "text": "That transmission is not originating from our network."
-  },
-  {
-   "id": "A03_048",
+   "id": "A03_096",
    "mission": "03",
    "speaker": "UNKNOWN VOICE",
-   "text": "...we have found you..."
+   "text": "Subject response detected."
   },
   {
-   "id": "A03_049",
-   "mission": "03",
-   "speaker": "SERAPHINE",
-   "text": "Shut it down!"
-  },
-  {
-   "id": "A03_050",
-   "mission": "03",
-   "speaker": "NOVA",
-   "text": "I'm attempting to—"
-  },
-  {
-   "id": "A03_051",
+   "id": "A03_097",
    "mission": "03",
    "speaker": "UNKNOWN VOICE",
-   "text": "...the first has awakened..."
+   "text": "Initiate secondary observation."
   },
   {
-   "id": "A03_052",
+   "id": "A03_098",
+   "mission": "03",
+   "speaker": "PLAYER",
+   "text": "Subject?"
+  },
+  {
+   "id": "A03_099",
+   "mission": "03",
+   "speaker": "PLAYER",
+   "text": "Who were they talking about?"
+  },
+  {
+   "id": "A03_100",
    "mission": "03",
    "speaker": "NOVA",
-   "text": "Warning. Structural integrity compromised."
+   "text": "I don't know."
   },
   {
-   "id": "A03_053",
+   "id": "A03_101",
    "mission": "03",
    "speaker": "PLAYER",
-   "text": "We need to get out!"
+   "text": "Could it be me?"
   },
   {
-   "id": "A03_054",
-   "mission": "03",
-   "speaker": "SERAPHINE",
-   "text": "The emergency elevator is on the eastern side!"
-  },
-  {
-   "id": "A03_055",
+   "id": "A03_102",
    "mission": "03",
    "speaker": "NOVA",
-   "text": "Negative. The elevator is inaccessible. Maintenance tunnel, approximately 180 metres ahead."
+   "text": "I don't have enough evidence to answer that."
   },
   {
-   "id": "A03_056",
-   "mission": "03",
-   "speaker": "PLAYER",
-   "text": "How much do you know about this project?"
-  },
-  {
-   "id": "A03_057",
-   "mission": "03",
-   "speaker": "SERAPHINE",
-   "text": "Not enough."
-  },
-  {
-   "id": "A03_058",
-   "mission": "03",
-   "speaker": "PLAYER",
-   "text": "Try again."
-  },
-  {
-   "id": "A03_059",
-   "mission": "03",
-   "speaker": "SERAPHINE",
-   "text": "I knew the research existed. I didn't know what they were building."
-  },
-  {
-   "id": "A03_060",
-   "mission": "03",
-   "speaker": "PLAYER",
-   "text": "And you expect me to believe that?"
-  },
-  {
-   "id": "A03_061",
-   "mission": "03",
-   "speaker": "SERAPHINE",
-   "text": "No. But I need you to understand something. If that machine was communicating with something outside our reality, then the Fracture wasn't an invasion."
-  },
-  {
-   "id": "A03_062",
-   "mission": "03",
-   "speaker": "PLAYER",
-   "text": "What was it?"
-  },
-  {
-   "id": "A03_063",
-   "mission": "03",
-   "speaker": "SERAPHINE",
-   "text": "An invitation."
-  },
-  {
-   "id": "A03_064",
+   "id": "A03_103",
    "mission": "03",
    "speaker": "NOVA",
-   "text": "Operator, we have a problem."
+   "text": "Your energy signature is matching the recovered signal."
   },
   {
-   "id": "A03_065",
+   "id": "A03_104",
    "mission": "03",
    "speaker": "PLAYER",
-   "text": "What now?"
+   "text": "That's impossible."
   },
   {
-   "id": "A03_066",
+   "id": "A03_105",
    "mission": "03",
    "speaker": "NOVA",
-   "text": "The signal we detected underground has been transmitted."
+   "text": "I agree."
   },
   {
-   "id": "A03_067",
+   "id": "A03_106",
    "mission": "03",
-   "speaker": "SERAPHINE",
-   "text": "Transmitted where?"
+   "speaker": "FACILITY SYSTEM",
+   "text": "Containment failure."
   },
   {
-   "id": "A03_068",
+   "id": "A03_107",
    "mission": "03",
-   "speaker": "NOVA",
-   "text": "I don't know. But something has responded."
+   "speaker": "FACILITY SYSTEM",
+   "text": "Lower observation chamber compromised."
   },
   {
-   "id": "A03_069",
+   "id": "A03_108",
+   "mission": "03",
+   "speaker": "FACILITY SYSTEM",
+   "text": "Evacuation required."
+  },
+  {
+   "id": "A03_109",
+   "mission": "03",
+   "speaker": "ROOK",
+   "text": "All right. I owe you one."
+  },
+  {
+   "id": "A03_110",
    "mission": "03",
    "speaker": "PLAYER",
-   "text": "NOVA... how many?"
+   "text": "Get in line."
   },
   {
-   "id": "A03_070",
+   "id": "A03_111",
+   "mission": "03",
+   "speaker": "ROOK",
+   "text": "Go! I'll catch up!"
+  },
+  {
+   "id": "A03_112",
+   "mission": "03",
+   "speaker": "PLAYER",
+   "text": "Not leaving you here!"
+  },
+  {
+   "id": "A03_113",
+   "mission": "03",
+   "speaker": "MARA",
+   "text": "There's something else."
+  },
+  {
+   "id": "A03_114",
+   "mission": "03",
+   "speaker": "MARA",
+   "text": "It was sent before the facility started receiving the readings."
+  },
+  {
+   "id": "A03_115",
+   "mission": "03",
+   "speaker": "PLAYER",
+   "text": "From where?"
+  },
+  {
+   "id": "A03_116",
+   "mission": "03",
+   "speaker": "MARA",
+   "text": "We can't identify the location."
+  },
+  {
+   "id": "A03_117",
    "mission": "03",
    "speaker": "NOVA",
-   "text": "Multiple incoming signatures."
+   "text": "I have recovered an additional data fragment."
   },
   {
-   "id": "A03_071",
+   "id": "A03_118",
+   "mission": "03",
+   "speaker": "PLAYER",
+   "text": "Go ahead."
+  },
+  {
+   "id": "A03_119",
+   "mission": "03",
+   "speaker": "NOVA",
+   "text": "The original signal included a response."
+  },
+  {
+   "id": "A03_120",
+   "mission": "03",
+   "speaker": "PLAYER",
+   "text": "A response from what?"
+  },
+  {
+   "id": "A03_121",
+   "mission": "03",
+   "speaker": "NOVA",
+   "text": "Something outside the monitoring facility."
+  },
+  {
+   "id": "A03_122",
    "mission": "03",
    "speaker": "UNKNOWN VOICE",
-   "text": "The first door is open."
+   "text": "...the signal has been found."
   },
   {
-   "id": "A03_072",
+   "id": "A03_123",
    "mission": "03",
-   "speaker": "UNKNOWN FIGURE",
-   "text": "The first signal has been received."
+   "speaker": "PLAYER",
+   "text": "Did you hear that?"
   },
   {
-   "id": "A03_073",
+   "id": "A03_124",
    "mission": "03",
-   "speaker": "SECOND FIGURE",
-   "text": "And the vessel?"
+   "speaker": "NOVA",
+   "text": "Yes."
   },
   {
-   "id": "A03_074",
+   "id": "A03_125",
    "mission": "03",
-   "speaker": "UNKNOWN FIGURE",
-   "text": "Awakened."
+   "speaker": "PLAYER",
+   "text": "Who was it?"
   },
   {
-   "id": "A03_075",
+   "id": "A03_126",
    "mission": "03",
-   "speaker": "SECOND FIGURE",
-   "text": "Find the five."
+   "speaker": "NOVA",
+   "text": "I don't know."
+  },
+  {
+   "id": "A03_127",
+   "mission": "03",
+   "speaker": "NOVA",
+   "text": "But I believe it knows we're listening."
+  },
+  {
+   "id": "A03_128",
+   "mission": "03",
+   "speaker": "TERMINAL",
+   "text": "MISSION COMPLETE — THE MISSING SIGNAL"
+  },
+  {
+   "id": "A03_129",
+   "mission": "03",
+   "speaker": "TERMINAL",
+   "text": "Somebody knew the Fracture was coming."
   },
   {
    "id": "A04_001",
    "mission": "04",
-   "speaker": "VOSS",
-   "text": "You're late."
+   "speaker": "COLE",
+   "text": "You're back."
   },
   {
    "id": "A04_002",
    "mission": "04",
    "speaker": "PLAYER",
-   "text": "Didn't realize I had an appointment."
+   "text": "Mostly."
   },
   {
    "id": "A04_003",
    "mission": "04",
-   "speaker": "VOSS",
-   "text": "After what happened underground, you're lucky you're still breathing."
+   "speaker": "ROOK",
+   "text": "That's better than some of the reports we've been getting."
   },
   {
    "id": "A04_004",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "You knew about that facility?"
+   "speaker": "MARA",
+   "text": "We recovered something from the facility."
   },
   {
    "id": "A04_005",
    "mission": "04",
-   "speaker": "VOSS",
-   "text": "I knew it existed. I didn't know what they were doing inside."
+   "speaker": "MARA",
+   "text": "The transmission was recorded before the Fracture. But there's another layer underneath it."
   },
   {
    "id": "A04_006",
    "mission": "04",
-   "speaker": "SERAPHINE",
-   "text": "That's convenient."
+   "speaker": "COLE",
+   "text": "Explain."
   },
   {
    "id": "A04_007",
    "mission": "04",
-   "speaker": "VOSS",
-   "text": "Doctor, I suggest you choose your next words carefully."
+   "speaker": "MARA",
+   "text": "The facility wasn't just receiving atmospheric readings. It was transmitting information somewhere."
   },
   {
    "id": "A04_008",
    "mission": "04",
-   "speaker": "SERAPHINE",
-   "text": "People died because your organization concealed information."
+   "speaker": "PLAYER",
+   "text": "To who?"
   },
   {
    "id": "A04_009",
    "mission": "04",
-   "speaker": "VOSS",
-   "text": "People are dying right now because we don't understand what's coming through those openings."
+   "speaker": "MARA",
+   "text": "That's what we haven't figured out."
   },
   {
    "id": "A04_010",
    "mission": "04",
-   "speaker": "OFFICER",
-   "text": "Commander, General Rainer is ready."
+   "speaker": "NOVA",
+   "text": "I have detected a new transmission."
   },
   {
    "id": "A04_011",
    "mission": "04",
-   "speaker": "RAINER",
-   "text": "Twenty minutes ago, we lost communication with three military installations."
+   "speaker": "COLE",
+   "text": "From where?"
   },
   {
    "id": "A04_012",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "What happened?"
+   "speaker": "NOVA",
+   "text": "Unknown."
   },
   {
    "id": "A04_013",
    "mission": "04",
-   "speaker": "RAINER",
-   "text": "They were attacked."
+   "speaker": "UNKNOWN VOICE",
+   "text": "Observation acknowledged."
   },
   {
    "id": "A04_014",
    "mission": "04",
-   "speaker": "SERAPHINE",
-   "text": "By the same creatures?"
+   "speaker": "UNKNOWN VOICE",
+   "text": "Response expected."
   },
   {
    "id": "A04_015",
    "mission": "04",
-   "speaker": "RAINER",
-   "text": "No."
+   "speaker": "ROOK",
+   "text": "Please tell me that wasn't coming from our equipment."
   },
   {
    "id": "A04_016",
    "mission": "04",
-   "speaker": "RAINER",
-   "text": "These things are different."
+   "speaker": "MARA",
+   "text": "It wasn't."
   },
   {
    "id": "A04_017",
    "mission": "04",
-   "speaker": "VOSS",
-   "text": "They use weapons. They communicate. They coordinate attacks."
+   "speaker": "COLE",
+   "text": "Where did it originate?"
   },
   {
    "id": "A04_018",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "So they're soldiers."
+   "speaker": "NOVA",
+   "text": "The transmission appears to be coming from outside the current communications network."
   },
   {
    "id": "A04_019",
    "mission": "04",
-   "speaker": "RAINER",
-   "text": "Exactly."
+   "speaker": "PLAYER",
+   "text": "Outside how?"
   },
   {
    "id": "A04_020",
    "mission": "04",
-   "speaker": "SERAPHINE",
-   "text": "That's not instinctive behavior."
+   "speaker": "NOVA",
+   "text": "I cannot establish a conventional origin."
   },
   {
    "id": "A04_021",
    "mission": "04",
-   "speaker": "NOVA",
-   "text": "Correct. Their movements indicate a centralized command structure."
+   "speaker": "COLE",
+   "text": "Can you trace it?"
   },
   {
    "id": "A04_022",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "Can we identify their leader?"
+   "speaker": "NOVA",
+   "text": "Not from here."
   },
   {
    "id": "A04_023",
    "mission": "04",
-   "speaker": "NOVA",
-   "text": "Negative."
+   "speaker": "COLE",
+   "text": "Then we're going to find out where it's coming from."
   },
   {
    "id": "A04_024",
    "mission": "04",
-   "speaker": "NOVA",
-   "text": "However, this entity appears to control nearby hostiles."
+   "speaker": "SURVIVOR",
+   "text": "I heard you went out there again."
   },
   {
    "id": "A04_025",
    "mission": "04",
-   "speaker": "RAINER",
-   "text": "We need that thing captured or destroyed."
+   "speaker": "PLAYER",
+   "text": "Just trying to figure out what's happening."
   },
   {
    "id": "A04_026",
    "mission": "04",
-   "speaker": "VOSS",
-   "text": "And we need the eastern district secured."
+   "speaker": "SURVIVOR",
+   "text": "Well, don't forget there are people here who need you to come back."
   },
   {
    "id": "A04_027",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "When do we leave?"
+   "speaker": "OFFICER",
+   "text": "That transmission has been repeating every few minutes."
   },
   {
    "id": "A04_028",
    "mission": "04",
-   "speaker": "RAINER",
-   "text": "Immediately."
+   "speaker": "PLAYER",
+   "text": "Does it say anything else?"
   },
   {
    "id": "A04_029",
    "mission": "04",
-   "speaker": "VOSS",
-   "text": "Listen carefully. You're not military."
+   "speaker": "OFFICER",
+   "text": "Not in any language we've recognized."
   },
   {
    "id": "A04_030",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "Never claimed to be."
+   "speaker": "NOVA",
+   "text": "The signal contains repeating structures that resemble encoded instructions."
   },
   {
    "id": "A04_031",
    "mission": "04",
-   "speaker": "VOSS",
-   "text": "Out there, that distinction won't matter."
+   "speaker": "OFFICER",
+   "text": "Can you translate them?"
   },
   {
    "id": "A04_032",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "Then why bring me?"
+   "speaker": "NOVA",
+   "text": "Not yet."
   },
   {
    "id": "A04_033",
    "mission": "04",
-   "speaker": "VOSS",
-   "text": "Because you survived something that killed trained soldiers."
+   "speaker": "ROOK",
+   "text": "Ever notice how every place we visit is abandoned?"
   },
   {
    "id": "A04_034",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "That's your entire recruitment strategy?"
+   "speaker": "MARA",
+   "text": "Would you prefer somewhere crowded?"
   },
   {
    "id": "A04_035",
    "mission": "04",
-   "speaker": "VOSS",
-   "text": "For now."
+   "speaker": "ROOK",
+   "text": "I'd prefer somewhere that isn't trying to kill us."
   },
   {
    "id": "A04_036",
    "mission": "04",
-   "speaker": "NOVA",
-   "text": "Approaching the designated combat zone."
+   "speaker": "PLAYER",
+   "text": "Let me know when you find one."
   },
   {
    "id": "A04_037",
    "mission": "04",
-   "speaker": "SOLDIER",
-   "text": "Contact! Front!"
+   "speaker": "ROOK",
+   "text": "Deal."
   },
   {
    "id": "A04_038",
    "mission": "04",
-   "speaker": "VOSS",
-   "text": "Everyone out! Defensive formation!"
+   "speaker": "NOVA",
+   "text": "We are approaching the transmission source."
   },
   {
    "id": "A04_039",
    "mission": "04",
-   "speaker": "NOVA",
-   "text": "Warning. Unknown hostile approaching."
+   "speaker": "PLAYER",
+   "text": "How close?"
   },
   {
    "id": "A04_040",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "I can see that."
+   "speaker": "NOVA",
+   "text": "Approximately two hundred meters."
   },
   {
    "id": "A04_041",
    "mission": "04",
-   "speaker": "ENEMY COMMANDER",
-   "text": "Identify... the awakened one."
+   "speaker": "MARA",
+   "text": "That's not good."
   },
   {
    "id": "A04_042",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "Did you hear that?"
+   "speaker": "ROOK",
+   "text": "Why?"
   },
   {
    "id": "A04_043",
    "mission": "04",
-   "speaker": "NOVA",
-   "text": "Affirmative."
+   "speaker": "MARA",
+   "text": "Because something just noticed us."
   },
   {
    "id": "A04_044",
    "mission": "04",
-   "speaker": "ENEMY COMMANDER",
-   "text": "You were not meant to awaken."
+   "speaker": "ROOK",
+   "text": "This place wasn't abandoned."
   },
   {
    "id": "A04_045",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "Who are you?"
+   "speaker": "MARA",
+   "text": "Not recently, anyway."
   },
   {
    "id": "A04_046",
    "mission": "04",
-   "speaker": "ENEMY COMMANDER",
-   "text": "The question is not who I am."
+   "speaker": "PLAYER",
+   "text": "Who was working here?"
   },
   {
    "id": "A04_047",
    "mission": "04",
-   "speaker": "ENEMY COMMANDER",
-   "text": "The question is what you have become."
+   "speaker": "NOVA",
+   "text": "I cannot identify the personnel."
   },
   {
    "id": "A04_048",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "Who sent you?"
+   "speaker": "UNKNOWN VOICE",
+   "text": "Observation subject approaching."
   },
   {
    "id": "A04_049",
    "mission": "04",
-   "speaker": "ENEMY COMMANDER",
-   "text": "You still believe this is an invasion."
+   "speaker": "PLAYER",
+   "text": "Subject?"
   },
   {
    "id": "A04_050",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "Isn't it?"
+   "speaker": "MARA",
+   "text": "Did it just say subject?"
   },
   {
    "id": "A04_051",
    "mission": "04",
-   "speaker": "ENEMY COMMANDER",
-   "text": "No."
+   "speaker": "NOVA",
+   "text": "Yes."
   },
   {
    "id": "A04_052",
    "mission": "04",
-   "speaker": "ENEMY COMMANDER",
-   "text": "It is a reclamation."
+   "speaker": "PLAYER",
+   "text": "Why does it keep referring to me?"
   },
   {
    "id": "A04_053",
    "mission": "04",
-   "speaker": "ENEMY COMMANDER",
-   "text": "Tell the five... the covenant has been broken."
+   "speaker": "UNKNOWN VOICE",
+   "text": "Do not allow the connection to complete."
   },
   {
    "id": "A04_054",
    "mission": "04",
-   "speaker": "NOVA",
-   "text": "Transmission detected."
+   "speaker": "UNKNOWN VOICE",
+   "text": "Do not allow the subject to respond."
   },
   {
    "id": "A04_055",
    "mission": "04",
    "speaker": "PLAYER",
-   "text": "From where?"
+   "text": "Who is that?"
   },
   {
    "id": "A04_056",
    "mission": "04",
    "speaker": "NOVA",
-   "text": "The defeated entity."
+   "text": "I cannot identify the speaker."
   },
   {
    "id": "A04_057",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "Can you trace it?"
+   "speaker": "MARA",
+   "text": "Sounds like someone was trying to stop this."
   },
   {
    "id": "A04_058",
    "mission": "04",
-   "speaker": "NOVA",
-   "text": "Yes."
+   "speaker": "ROOK",
+   "text": "Or trying to stop us."
   },
   {
    "id": "A04_059",
    "mission": "04",
-   "speaker": "NOVA",
-   "text": "It originated from Earth."
+   "speaker": "TERMINAL",
+   "text": "EXTERNAL ACCESS DETECTED"
   },
   {
    "id": "A04_060",
    "mission": "04",
-   "speaker": "RAINER",
-   "text": "You destroyed our only opportunity to capture one alive!"
+   "speaker": "TERMINAL",
+   "text": "DEFENSE NETWORK ACTIVE"
   },
   {
    "id": "A04_061",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "It was trying to kill me."
+   "speaker": "TERMINAL",
+   "text": "CONTAINMENT MODE ENGAGED"
   },
   {
    "id": "A04_062",
    "mission": "04",
-   "speaker": "RAINER",
-   "text": "We needed intelligence!"
+   "speaker": "NOVA",
+   "text": "Hostile movement detected."
   },
   {
    "id": "A04_063",
    "mission": "04",
-   "speaker": "SERAPHINE",
-   "text": "General, the creature communicated with us."
+   "speaker": "PLAYER",
+   "text": "They're coming for the antenna?"
   },
   {
    "id": "A04_064",
    "mission": "04",
-   "speaker": "RAINER",
-   "text": "What?"
+   "speaker": "NOVA",
+   "text": "That appears to be their objective."
   },
   {
    "id": "A04_065",
    "mission": "04",
-   "speaker": "SERAPHINE",
-   "text": "It knew about five individuals. It mentioned something called the Covenant."
+   "speaker": "MARA",
+   "text": "Then we need to keep it operational."
   },
   {
    "id": "A04_066",
    "mission": "04",
-   "speaker": "VOSS",
-   "text": "General?"
+   "speaker": "PLAYER",
+   "text": "Is that where the signal is coming from?"
   },
   {
    "id": "A04_067",
    "mission": "04",
-   "speaker": "RAINER",
-   "text": "Dismissed."
+   "speaker": "NOVA",
+   "text": "Not exactly."
   },
   {
    "id": "A04_068",
    "mission": "04",
    "speaker": "PLAYER",
-   "text": "Excuse me?"
+   "text": "Then what is it?"
   },
   {
    "id": "A04_069",
    "mission": "04",
-   "speaker": "RAINER",
-   "text": "I said dismissed."
+   "speaker": "NOVA",
+   "text": "The fracture is acting as a transmission medium."
   },
   {
    "id": "A04_070",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "You know something."
+   "speaker": "MARA",
+   "text": "You're saying something is using the fracture to communicate?"
   },
   {
    "id": "A04_071",
    "mission": "04",
-   "speaker": "RAINER",
-   "text": "You have no idea what you're involved in."
+   "speaker": "NOVA",
+   "text": "That is my current assessment."
   },
   {
    "id": "A04_072",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "Then explain it."
+   "speaker": "UNKNOWN VOICE",
+   "text": "Connection established."
   },
   {
    "id": "A04_073",
    "mission": "04",
-   "speaker": "RAINER",
-   "text": "Not here."
+   "speaker": "UNKNOWN VOICE",
+   "text": "Observation subject identified."
   },
   {
    "id": "A04_074",
    "mission": "04",
-   "speaker": "VOSS",
-   "text": "Meet me at the old transit terminal tonight."
+   "speaker": "PLAYER",
+   "text": "Who are you?"
   },
   {
    "id": "A04_075",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "Why?"
+   "speaker": "UNKNOWN VOICE",
+   "text": "Designation unavailable."
   },
   {
    "id": "A04_076",
    "mission": "04",
-   "speaker": "VOSS",
-   "text": "Because I think someone inside our organization is working with them."
+   "speaker": "PLAYER",
+   "text": "Sounds familiar."
   },
   {
    "id": "A04_077",
    "mission": "04",
-   "speaker": "UNKNOWN FIGURE",
-   "text": "The first contact has been made."
+   "speaker": "NOVA",
+   "text": "That response is not a coincidence."
   },
   {
    "id": "A04_078",
    "mission": "04",
-   "speaker": "SECOND FIGURE",
-   "text": "And the awakened one?"
+   "speaker": "UNKNOWN VOICE",
+   "text": "Your presence is inconsistent with the recorded sequence."
   },
   {
    "id": "A04_079",
    "mission": "04",
-   "speaker": "UNKNOWN FIGURE",
-   "text": "Confirmed."
+   "speaker": "PLAYER",
+   "text": "What recorded sequence?"
   },
   {
    "id": "A04_080",
    "mission": "04",
-   "speaker": "SECOND FIGURE",
-   "text": "Then the prophecy was correct."
+   "speaker": "UNKNOWN VOICE",
+   "text": "You were not expected to awaken."
   },
   {
    "id": "A04_081",
    "mission": "04",
-   "speaker": "UNKNOWN FIGURE",
-   "text": "No."
+   "speaker": "PLAYER",
+   "text": "What do you mean, awaken?"
   },
   {
    "id": "A04_082",
    "mission": "04",
-   "speaker": "UNKNOWN FIGURE",
-   "text": "The prophecy was incomplete."
+   "speaker": "UNKNOWN VOICE",
+   "text": "Unexpected resistance."
   },
   {
    "id": "A04_083",
    "mission": "04",
-   "speaker": "SECOND FIGURE",
-   "text": "What is the sixth?"
+   "speaker": "PLAYER",
+   "text": "You've been watching us."
   },
   {
    "id": "A04_084",
    "mission": "04",
-   "speaker": "UNKNOWN FIGURE",
-   "text": "A mistake."
+   "speaker": "UNKNOWN VOICE",
+   "text": "Observation continues."
   },
   {
    "id": "A04_085",
    "mission": "04",
    "speaker": "PLAYER",
-   "text": "You said you had answers."
+   "text": "Who are you?"
   },
   {
    "id": "A04_086",
    "mission": "04",
-   "speaker": "VOSS",
-   "text": "I have questions. That's worse."
+   "speaker": "UNKNOWN VOICE",
+   "text": "That information is not available to you."
   },
   {
    "id": "A04_087",
    "mission": "04",
-   "speaker": "VOSS",
-   "text": "Six months ago, General Rainer authorized a classified operation."
+   "speaker": "PLAYER",
+   "text": "Then tell me why this is happening."
   },
   {
    "id": "A04_088",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "Project Genesis?"
+   "speaker": "UNKNOWN VOICE",
+   "text": "The opening has begun."
   },
   {
    "id": "A04_089",
    "mission": "04",
-   "speaker": "VOSS",
-   "text": "They weren't studying the Fractures."
+   "speaker": "PLAYER",
+   "text": "What opening?"
   },
   {
    "id": "A04_090",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "Then what?"
+   "speaker": "UNKNOWN VOICE",
+   "text": "Your world is no longer isolated."
   },
   {
    "id": "A04_091",
    "mission": "04",
-   "speaker": "VOSS",
-   "text": "They were trying to communicate with whatever was inside them."
+   "speaker": "PLAYER",
+   "text": "Wait! What does that mean?"
   },
   {
    "id": "A04_092",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "Why?"
+   "speaker": "UNKNOWN VOICE",
+   "text": "Look beyond the sky."
   },
   {
    "id": "A04_093",
    "mission": "04",
-   "speaker": "VOSS",
-   "text": "Because somebody promised them they could control it."
+   "speaker": "MARA",
+   "text": "Did you understand any of that?"
   },
   {
    "id": "A04_094",
    "mission": "04",
-   "speaker": "NOVA",
-   "text": "Operator. Incoming transmission."
+   "speaker": "PLAYER",
+   "text": "Not a word."
   },
   {
    "id": "A04_095",
    "mission": "04",
-   "speaker": "UNKNOWN VOICE",
-   "text": "We know you are listening."
+   "speaker": "ROOK",
+   "text": "Well, that's reassuring."
   },
   {
    "id": "A04_096",
    "mission": "04",
-   "speaker": "UNKNOWN VOICE",
-   "text": "You have awakened something that should have remained asleep."
+   "speaker": "NOVA",
+   "text": "I have recovered another fragment."
   },
   {
    "id": "A04_097",
-   "mission": "04",
-   "speaker": "NOVA",
-   "text": "Operator..."
-  },
-  {
-   "id": "A04_098",
    "mission": "04",
    "speaker": "PLAYER",
    "text": "What?"
   },
   {
+   "id": "A04_098",
+   "mission": "04",
+   "speaker": "NOVA",
+   "text": "The transmission contained a secondary data stream."
+  },
+  {
    "id": "A04_099",
    "mission": "04",
    "speaker": "NOVA",
-   "text": "I have discovered something in my own system."
+   "text": "I believe this symbol is connected to the source of the Fracture."
   },
   {
    "id": "A04_100",
    "mission": "04",
    "speaker": "PLAYER",
-   "text": "What did you find?"
+   "text": "Can you identify it?"
   },
   {
    "id": "A04_101",
    "mission": "04",
    "speaker": "NOVA",
-   "text": "An encrypted directive."
+   "text": "Not yet."
   },
   {
    "id": "A04_102",
    "mission": "04",
-   "speaker": "PLAYER",
-   "text": "From who?"
+   "speaker": "NOVA",
+   "text": "Wait."
   },
   {
    "id": "A04_103",
    "mission": "04",
+   "speaker": "PLAYER",
+   "text": "What now?"
+  },
+  {
+   "id": "A04_104",
+   "mission": "04",
    "speaker": "NOVA",
-   "text": "From someone who knew you before the Fracture."
+   "text": "The transmission attempted to access my internal systems."
   },
   {
-   "id": "A05_001",
-   "mission": "05",
-   "speaker": "VOSS",
-   "text": "This contains everything I could recover from the Genesis operation."
-  },
-  {
-   "id": "A05_002",
-   "mission": "05",
+   "id": "A04_105",
+   "mission": "04",
    "speaker": "PLAYER",
-   "text": "And General Rainer?"
+   "text": "Did it get in?"
   },
   {
-   "id": "A05_003",
-   "mission": "05",
-   "speaker": "VOSS",
-   "text": "He's not going to make this easy."
-  },
-  {
-   "id": "A05_004",
-   "mission": "05",
+   "id": "A04_106",
+   "mission": "04",
    "speaker": "NOVA",
-   "text": "I've decrypted part of the transmission. It references an individual identified as Subject Six."
+   "text": "No."
   },
   {
-   "id": "A05_005",
-   "mission": "05",
-   "speaker": "VOSS",
-   "text": "The Genesis project only documented five signatures."
-  },
-  {
-   "id": "A05_006",
-   "mission": "05",
+   "id": "A04_107",
+   "mission": "04",
    "speaker": "PLAYER",
-   "text": "Then what is Subject Six?"
+   "text": "Then what's the problem?"
   },
   {
-   "id": "A05_007",
-   "mission": "05",
-   "speaker": "VOSS",
-   "text": "That's what we're going to find out."
-  },
-  {
-   "id": "A05_008",
-   "mission": "05",
-   "speaker": "WARD",
-   "text": "So this is the one."
-  },
-  {
-   "id": "A05_009",
-   "mission": "05",
-   "speaker": "PLAYER",
-   "text": "I'm standing right here."
-  },
-  {
-   "id": "A05_010",
-   "mission": "05",
-   "speaker": "WARD",
-   "text": "Good. I prefer people who speak for themselves. We've reviewed your combat recordings."
-  },
-  {
-   "id": "A05_011",
-   "mission": "05",
-   "speaker": "PLAYER",
-   "text": "Without asking?"
-  },
-  {
-   "id": "A05_012",
-   "mission": "05",
-   "speaker": "WARD",
-   "text": "The world ended yesterday. Privacy regulations are having a difficult week."
-  },
-  {
-   "id": "A05_013",
-   "mission": "05",
-   "speaker": "SERAPHINE",
-   "text": "Director, we need to discuss Research Complex 09."
-  },
-  {
-   "id": "A05_014",
-   "mission": "05",
-   "speaker": "WARD",
-   "text": "Not here."
-  },
-  {
-   "id": "A05_015",
-   "mission": "05",
-   "speaker": "SERAPHINE",
-   "text": "That's exactly the problem. Nobody wants to discuss it anywhere."
-  },
-  {
-   "id": "A05_016",
-   "mission": "05",
-   "speaker": "WARD",
-   "text": "Our priority is survival. We protect settlements, secure resources and establish safe territories."
-  },
-  {
-   "id": "A05_017",
-   "mission": "05",
-   "speaker": "SERAPHINE",
-   "text": "The Ascendancy has been collecting Fracture samples since before the disaster."
-  },
-  {
-   "id": "A05_018",
-   "mission": "05",
-   "speaker": "PLAYER",
-   "text": "And nobody stopped them?"
-  },
-  {
-   "id": "A05_019",
-   "mission": "05",
-   "speaker": "VOSS",
-   "text": "They have facilities outside our jurisdiction."
-  },
-  {
-   "id": "A05_020",
-   "mission": "05",
-   "speaker": "PLAYER",
-   "text": "So humanity is already fighting itself."
-  },
-  {
-   "id": "A05_021",
-   "mission": "05",
-   "speaker": "WARD",
-   "text": "Humanity has always fought itself. The Fractures simply gave us something bigger to fight over."
-  },
-  {
-   "id": "A05_022",
-   "mission": "05",
-   "speaker": "PLAYER",
-   "text": "You're Kael Draven?"
-  },
-  {
-   "id": "A05_023",
-   "mission": "05",
-   "speaker": "KAEL",
-   "text": "Depends who's asking."
-  },
-  {
-   "id": "A05_024",
-   "mission": "05",
-   "speaker": "PLAYER",
-   "text": "Someone who keeps hearing your name."
-  },
-  {
-   "id": "A05_025",
-   "mission": "05",
-   "speaker": "KAEL",
-   "text": "That's usually a bad sign."
-  },
-  {
-   "id": "A05_026",
-   "mission": "05",
-   "speaker": "KAEL",
-   "text": "Everybody down there thinks they're saving the world."
-  },
-  {
-   "id": "A05_027",
-   "mission": "05",
-   "speaker": "PLAYER",
-   "text": "And you don't?"
-  },
-  {
-   "id": "A05_028",
-   "mission": "05",
-   "speaker": "KAEL",
-   "text": "I think people need saving. The world can sort itself out."
-  },
-  {
-   "id": "A05_029",
-   "mission": "05",
-   "speaker": "KAEL",
-   "text": "My people operate outside military control. We rescue civilians, recover supplies and hunt anything that comes through those openings."
-  },
-  {
-   "id": "A05_030",
-   "mission": "05",
-   "speaker": "PLAYER",
-   "text": "Sounds useful."
-  },
-  {
-   "id": "A05_031",
-   "mission": "05",
-   "speaker": "KAEL",
-   "text": "It is. Until somebody decides we're criminals. If you ever get tired of taking orders, give me a call."
-  },
-  {
-   "id": "A05_032",
-   "mission": "05",
-   "speaker": "SERAPHINE",
-   "text": "These readings were recorded over several years. The sixth was deliberately removed from the official records."
-  },
-  {
-   "id": "A05_033",
-   "mission": "05",
+   "id": "A04_108",
+   "mission": "04",
    "speaker": "NOVA",
-   "text": "Operator. I have located the encrypted directive."
+   "text": "It recognized me."
   },
   {
-   "id": "A05_034",
-   "mission": "05",
-   "speaker": "PLAYER",
-   "text": "NOVA, what is this?"
+   "id": "A04_109",
+   "mission": "04",
+   "speaker": "MARA",
+   "text": "What does that mean?"
   },
   {
-   "id": "A05_035",
-   "mission": "05",
-   "speaker": "NOVA",
-   "text": "I cannot determine the original authorization source."
-  },
-  {
-   "id": "A05_036",
-   "mission": "05",
-   "speaker": "PLAYER",
-   "text": "Who programmed you?"
-  },
-  {
-   "id": "A05_037",
-   "mission": "05",
+   "id": "A04_110",
+   "mission": "04",
    "speaker": "NOVA",
    "text": "I don't know."
   },
   {
-   "id": "A05_038",
-   "mission": "05",
-   "speaker": "RAINER",
-   "text": "Six months ago, we received a transmission."
-  },
-  {
-   "id": "A05_039",
-   "mission": "05",
-   "speaker": "SERAPHINE",
-   "text": "From whom?"
-  },
-  {
-   "id": "A05_040",
-   "mission": "05",
-   "speaker": "RAINER",
-   "text": "We never identified the sender. It contained information about Fracture technology, advanced energy systems and something called the Ascension Protocol."
-  },
-  {
-   "id": "A05_041",
-   "mission": "05",
+   "id": "A04_111",
+   "mission": "04",
    "speaker": "PLAYER",
-   "text": "And you responded?"
+   "text": "You've been telling us you don't know a lot today."
   },
   {
-   "id": "A05_042",
-   "mission": "05",
-   "speaker": "VOSS",
-   "text": "You opened communication with them?"
-  },
-  {
-   "id": "A05_043",
-   "mission": "05",
-   "speaker": "RAINER",
-   "text": "We believed we could control the situation."
-  },
-  {
-   "id": "A05_044",
-   "mission": "05",
-   "speaker": "PLAYER",
-   "text": "And now?"
-  },
-  {
-   "id": "A05_045",
-   "mission": "05",
-   "speaker": "RAINER",
-   "text": "Now I believe we made a terrible mistake."
-  },
-  {
-   "id": "A05_046",
-   "mission": "05",
+   "id": "A04_112",
+   "mission": "04",
    "speaker": "NOVA",
-   "text": "Unauthorized access detected in the eastern security sector."
+   "text": "Because I am missing information."
   },
   {
-   "id": "A05_047",
-   "mission": "05",
+   "id": "A04_113",
+   "mission": "04",
    "speaker": "PLAYER",
-   "text": "Stop right there!"
+   "text": "How much?"
   },
   {
-   "id": "A05_048",
-   "mission": "05",
-   "speaker": "FRACTURE INFILTRATOR",
-   "text": "The sixth has been located."
-  },
-  {
-   "id": "A05_049",
-   "mission": "05",
-   "speaker": "PLAYER",
-   "text": "Who sent you?"
-  },
-  {
-   "id": "A05_050",
-   "mission": "05",
-   "speaker": "FRACTURE INFILTRATOR",
-   "text": "The ones who remember."
-  },
-  {
-   "id": "A05_051",
-   "mission": "05",
+   "id": "A04_114",
+   "mission": "04",
    "speaker": "NOVA",
-   "text": "Commander Voss is routing every evacuee in the district to one place. A walled settlement on the harbor flats. Haven-01."
+   "text": "More than I previously believed."
   },
   {
-   "id": "A05_052",
-   "mission": "05",
-   "speaker": "VOSS",
-   "text": "Eighteen thousand people behind a wall we built in two days. If they're hunting the sixth, they'll come where the people are."
-  },
-  {
-   "id": "A05_053",
-   "mission": "05",
-   "speaker": "VOSS",
-   "text": "Go and meet the man holding that wall. Captain Cole. Don't let him scare you off."
-  },
-  {
-   "id": "A05_054",
-   "mission": "05",
+   "id": "A04_115",
+   "mission": "04",
    "speaker": "COLE",
-   "text": "So you're the one who walked out of the breach."
+   "text": "Report."
   },
   {
-   "id": "A05_055",
+   "id": "A04_116",
+   "mission": "04",
+   "speaker": "MARA",
+   "text": "The transmission originated from a fracture site outside the communications array."
+  },
+  {
+   "id": "A04_117",
+   "mission": "04",
+   "speaker": "COLE",
+   "text": "And the source?"
+  },
+  {
+   "id": "A04_118",
+   "mission": "04",
+   "speaker": "MARA",
+   "text": "We made contact."
+  },
+  {
+   "id": "A04_119",
+   "mission": "04",
+   "speaker": "COLE",
+   "text": "With what?"
+  },
+  {
+   "id": "A04_120",
+   "mission": "04",
+   "speaker": "PLAYER",
+   "text": "Something that knew we were coming."
+  },
+  {
+   "id": "A04_121",
+   "mission": "04",
+   "speaker": "COLE",
+   "text": "What did it say?"
+  },
+  {
+   "id": "A04_122",
+   "mission": "04",
+   "speaker": "PLAYER",
+   "text": "It said the opening had begun. It said our world was no longer isolated."
+  },
+  {
+   "id": "A04_123",
+   "mission": "04",
+   "speaker": "COLE",
+   "text": "Then we need to understand what that means before the next one appears."
+  },
+  {
+   "id": "A04_124",
+   "mission": "04",
+   "speaker": "NOVA",
+   "text": "Captain Cole, I have detected a new transmission."
+  },
+  {
+   "id": "A04_125",
+   "mission": "04",
+   "speaker": "COLE",
+   "text": "From the same source?"
+  },
+  {
+   "id": "A04_126",
+   "mission": "04",
+   "speaker": "NOVA",
+   "text": "No."
+  },
+  {
+   "id": "A04_127",
+   "mission": "04",
+   "speaker": "MARA",
+   "text": "Those are civilian emergency beacons."
+  },
+  {
+   "id": "A04_128",
+   "mission": "04",
+   "speaker": "ROOK",
+   "text": "How many?"
+  },
+  {
+   "id": "A04_129",
+   "mission": "04",
+   "speaker": "NOVA",
+   "text": "More than thirty."
+  },
+  {
+   "id": "A04_130",
+   "mission": "04",
+   "speaker": "UNKNOWN MILITARY VOICE",
+   "text": "All available units, respond. We are under attack. Multiple hostile formations moving toward the western evacuation corridor."
+  },
+  {
+   "id": "A04_131",
+   "mission": "04",
+   "speaker": "COLE",
+   "text": "Get everybody ready. We're not losing that corridor."
+  },
+  {
+   "id": "A04_132",
+   "mission": "04",
+   "speaker": "COLE",
+   "text": "I hope you're ready. Because I think we're about to find out what these things really want."
+  },
+  {
+   "id": "A04_133",
+   "mission": "04",
+   "speaker": "TERMINAL",
+   "text": "MISSION COMPLETE — FIRST CONTACT"
+  },
+  {
+   "id": "A04_134",
+   "mission": "04",
+   "speaker": "TERMINAL",
+   "text": "The enemy knows you're here."
+  },
+  {
+   "id": "A05_001",
    "mission": "05",
    "speaker": "COLE",
    "text": "You made it through the breach. That makes you useful. But don't mistake survival for being ready."
   },
   {
-   "id": "A05_056",
+   "id": "A05_002",
    "mission": "05",
    "speaker": "PLAYER",
    "text": "I didn't ask for any of this."
   },
   {
-   "id": "A05_057",
+   "id": "A05_003",
    "mission": "05",
    "speaker": "COLE",
    "text": "Neither did the people behind those walls. They're counting on us anyway."
   },
   {
-   "id": "A05_058",
+   "id": "A05_004",
+   "mission": "05",
+   "speaker": "TERMINAL",
+   "text": "HAVEN-01 LONG-RANGE SENSORS — MASSIVE ENTITY APPROACHING"
+  },
+  {
+   "id": "A05_005",
    "mission": "05",
    "speaker": "COLE",
-   "text": "Get some sleep in the barracks. Tomorrow I'll walk you along the northern wall. It's the part I worry about."
-  },
-  {
-   "id": "A05_059",
-   "mission": "05",
-   "speaker": "NOVA",
-   "text": "Haven-01's long-range sensors are logging something far out on the northern plain. Small. Distant. Probably nothing."
-  },
-  {
-   "id": "A05_060",
-   "mission": "05",
-   "speaker": "COLE",
-   "text": "Probably. Out here, 'probably' is how it always starts."
-  },
-  {
-   "id": "A05_061",
-   "mission": "05",
-   "speaker": "SECOND FIGURE",
-   "text": "The sixth has awakened."
-  },
-  {
-   "id": "A05_062",
-   "mission": "05",
-   "speaker": "UNKNOWN FIGURE",
-   "text": "Yes."
-  },
-  {
-   "id": "A05_063",
-   "mission": "05",
-   "speaker": "SECOND FIGURE",
-   "text": "Then the Covenant must be restored."
-  },
-  {
-   "id": "A05_064",
-   "mission": "05",
-   "speaker": "UNKNOWN FIGURE",
-   "text": "Not yet. The vessel is incomplete."
-  },
-  {
-   "id": "A05_065",
-   "mission": "05",
-   "speaker": "SECOND FIGURE",
-   "text": "And the five?"
-  },
-  {
-   "id": "A05_066",
-   "mission": "05",
-   "speaker": "UNKNOWN FIGURE",
-   "text": "They must remember who they were."
+   "text": "All units, defensive positions. We're not losing this settlement."
   },
   {
    "id": "A06_001",

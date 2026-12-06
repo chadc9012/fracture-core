@@ -106,6 +106,12 @@ const STORY := {
 	# the owner's Chapter 1 scripts (Dec 6, docs/story/fracture-descent): Mission 7's Research Guardian, Mission 8's Relay
 	# Guardian ("not a recolored Research Guardian: more mobile, built around controlling the arena"), Mission 9's Outer
 	# Seal Guardian ("colossal, multi-section, floating armor plates"). Campaign bosses, never one-claim uniques.
+	# Mission 3's Watcher Sentinel ("mechanical-organic, built from the facility's equipment and crystal; it watches before
+	# it attacks") and Mission 4's Fracture Guardian ("alien and dangerous, not a generic oversized monster")
+	"watcher-sentinel": { "name": "The Watcher Sentinel", "model": "archive-warden.glb", "size": 4.0, "hull": 0.85, "speed": 3.8, "range": 15.0, "attacks": ["VOLLEY", "VOLLEY", "SUMMON", "SWEEP"], "adds": ["drone", 2], "reward": [820, 520],
+			"blurb": "A guardian grown out of the monitoring facility's own equipment and crystal, rotating sensors where a head should be. It studies how you move before it fires: repeat yourself and it stops missing." },
+	"fracture-guardian": { "name": "The Fracture Guardian", "model": "aberration-boss.glb", "size": 5.0, "hull": 0.95, "speed": 5.0, "range": 12.0, "attacks": ["SLAM", "SWEEP", "VOLLEY", "CHARGE"], "adds": ["scout", 2], "reward": [880, 560],
+			"blurb": "A fracture-altered heavy entity, crystal across its shoulders and a glowing core in its chest, its face never one shape. It shields itself, then drinks from the fracture behind it." },
 	"research-guardian": { "name": "The Research Guardian", "model": "guardian-boss.glb", "size": 5.2, "hull": 1.1, "speed": 3.4, "range": 12.0, "attacks": ["VOLLEY", "SWEEP", "SLAM", "VOLLEY"], "adds": ["drone", 2], "reward": [1150, 740],
 			"blurb": "The research complex's defense system: heavy armor over artificial components and an energy structure that should not exist. A frontal shield fed by two conduits; when the shield goes, it starts tracking you." },
 	"relay-guardian": { "name": "The Relay Guardian", "model": "ascendant-construct.glb", "size": 4.6, "hull": 1.2, "speed": 6.0, "range": 14.0, "attacks": ["VOLLEY", "LUNGE", "SPIKES", "SUMMON"], "adds": ["drone", 3], "reward": [1300, 840],

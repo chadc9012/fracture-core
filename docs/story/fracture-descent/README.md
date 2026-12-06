@@ -16,19 +16,21 @@ Owner decisions (Dec 6):
 | File | Covers | In the game |
 | --- | --- | --- |
 | 00-campaign-rules-and-mission-01-draft.txt | campaign rules, unique-encounter rules, Mission 01 draft | rules |
-| 00-chapter-1-continuity-bible.txt | Chapter 1 outline, Missions 01–10 | outline only for 01–05, 07 (full scripts pending) |
+| 00-chapter-1-continuity-bible.txt | Chapter 1 outline, Missions 01–10 | Mission 05's beats and lines play as a bridge until its full script comes |
 | mission-06-the-first-siege.txt | Mission 06 full script | built |
 | missions-08-10-chapter-1-finale.txt | Missions 08, 09, 10 full scripts | built |
 | mission-07-beneath-the-ashes.txt | Mission 07 full script, plus the rule that every action scene gets its own cinematic music | built |
 | mission-13-the-silent-witness.txt | Mission 13 full script | waiting for 11–12 |
 | mission-16-the-second-boundary.txt | Mission 16 full script (Chapter 2 finale) | waiting for 11–15 |
 | mission-19-the-truth-beneath-the-first-seal.txt | Mission 19 full script | waiting for 17–18 |
-
 | missions-26-31-chapter-4.txt | Chapter 4: Missions 26–31 full scripts | waiting for 11–25 |
-
-| chat-2-expand-storyline-integration.txt | Missions 02, 03, 04, 05 full scripts (shared chat, read Dec 6) | next to build |
+| chat-2-expand-storyline-integration.txt | Missions 02, 03, 04 full scripts (shared chat, read Dec 6); it ends with only the outline of 05 | 02–04 built; 05 a bridge |
 | chat-2b-mission-06.txt | Mission 06 as shared (same script as mission-06-the-first-siege.txt) | built |
 | chat-3-expand-storyline-integration.txt | Missions 23, 24, 25 and 26–31 full scripts (shared chat) | waiting for 11–22 |
 
-Still to come from the owner: full scripts for Missions 01, 11, 12, 14, 15, 17, 18, 20, 21, 22 (Chapter 2 is 11–16, Chapter 3 is 17–25, Chapter 4 from 26).
+Still to come from the owner: full scripts for Missions 01, 05, 11, 12, 14, 15, 17, 18, 20, 21, 22 (Chapter 2 is 11–16, Chapter 3 is 17–25, Chapter 4 from 26).
 Note: in the new story Dr. Ilyra Sen is a researcher (Missions 16, 19); the old Missions 11–12 made Ilyra Sen a singing keeper.
+Note: the old Chapter 1 people (Commander Elias Voss, Dr. Seraphine Vale, Director Ward, Kael Draven, General Rainer) are gone
+from Missions 02–05 but still speak in the old Missions 11 onward, which stay playable until their new scripts come. Their
+avenue walk-ons now wait for Chapter 1's end, since the new Mission 05 has no faction choice (faction side missions open
+after Mission 08 for everyone).

@@ -3,7 +3,7 @@ extends "res://tests/mission/descent_play_test.gd"
 ## without a window: every chapter of Missions 2 onward loads on its own story line (not the original campaign's save or profile keys),
 ## every line of every chapter is voiced, every story person stands where the talk chapters need them and every boss
 ## has a hull; then the whole chapter is played through in order — each chapter begins on its world with its objective,
-## the boss chapters' bosses go down, the talk chapters' people are met, Mission 5's choice lands as `a05_choice`, each
+## the boss chapters' bosses go down, the talk chapters' people are met, each choice lands as `a<mission>_choice`, each
 ## mission goes to `aftershock_done`; after Mission 10 the story hands over to the Fracture Descent and comes back for
 ## Chapter 2 once it is cleared; the last card is back to the city.
 ##   godot --headless --path godot-world-fracture res://tests/mission/aftershock_play.tscn
@@ -162,7 +162,8 @@ func _play_through() -> void:
 	var order: Array = d.chapters.map(func(c): return String(c.id))
 	ok(d.progress.done == order, "in the script's order")
 	var p := Campaign._profile()
-	ok(String(p.get("a05_choice", "")) == "free" and String(p.get("m05_choice", "")) == "", "Mission 5's choice lands as a05_choice (the original's m05_choice untouched)")
+	# the owner's Dec 6 Chapter 1 has no Mission 5 choice: a choice lands as a<mission>_choice (the later chapters' own)
+	ok(String(p.get("a05_choice", "")) == "" and String(p.get("m05_choice", "")) == "", "no Mission 5 choice any more (and the original's m05_choice untouched)")
 	var story: Dictionary = Campaign.data_of(Aftershock.AFTERSHOCK_DATA)
 	var mids: Array = story.missions.map(func(m): return String(m.id))
 	ok((p.get("aftershock_done", []) as Array) == mids, "every mission in aftershock_done: %s" % str(p.get("aftershock_done", [])))

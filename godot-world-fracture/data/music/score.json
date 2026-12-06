@@ -1,6 +1,233 @@
 {
  "about": "Every mission's own score (owner, Dec 6). Cue ids are what a chapter's `music` names (tools/campaign/story/ch*.py). type: tension, action, boss, emotional, mystery, grand, dark. theme: a recurring theme shared across missions (one file in audio/score/themes). The owner's tracks go to audio/score/m<mission>/<cue>.ogg or audio/score/themes/<cue>.ogg; tools/make_score.py writes placeholders under audio/score/placeholder/.",
  "missions": {
+  "02": {
+   "title": "No Way Back",
+   "cues": {
+    "stalled_transport": {
+     "scene": "The stalled transport and the rear carriage",
+     "type": "tension",
+     "direction": "Low mechanical ambience, restrained tension (the owner's script).",
+     "prompt": "Restrained cinematic tension, underground train tunnel, low mechanical rumble, sparse pulsing synth bass, distant metallic hits, 80 bpm, uneasy, loopable"
+    },
+    "maintenance_tunnel": {
+     "scene": "The abandoned maintenance tunnel and the crystals",
+     "type": "mystery",
+     "direction": "Distant metallic impacts, electrical interference.",
+     "prompt": "Dark ambient mystery, narrow maintenance tunnel, distant metallic impacts, crackling electrical interference, glassy crystal tones, slow, eerie, loopable"
+    },
+    "junction_defense": {
+     "scene": "Junction defense at the barricade",
+     "type": "action",
+     "direction": "Percussion, weapons, shouted commands.",
+     "prompt": "Gritty hybrid action music, outnumbered civilians and security holding a subway barricade, driving percussion, tense low strings, 128 bpm, desperate, loopable"
+    },
+    "evacuation_broadcast": {
+     "scene": "The Haven control broadcast",
+     "type": "emotional",
+     "direction": "A breath after the fight; hope through static.",
+     "prompt": "Quiet hopeful cinematic underscore, radio static texture, soft piano and warm strings, fragile hope, slow, loopable"
+    },
+    "surface_route": {
+     "scene": "The surface route and the checkpoint",
+     "type": "grand",
+     "direction": "Wide cinematic orchestral atmosphere.",
+     "prompt": "Wide cinematic orchestral atmosphere, ruined city skyline, a vast rift in the sky, slow brass swells, low choir, awe and dread, 70 bpm, loopable"
+    },
+    "western_breach": {
+     "scene": "The western district breach, defending the convoy",
+     "type": "action",
+     "direction": "Large-scale combat score, layered enemy sounds.",
+     "prompt": "Large-scale hybrid orchestral combat score, convoy under attack, pounding taiko, urgent string ostinato, brass hits, 136 bpm, relentless, loopable"
+    },
+    "heavy_attacker": {
+     "scene": "The heavy attacker",
+     "type": "boss",
+     "direction": "Large-scale combat score; climbs as the armored attacker breaks.",
+     "prompt": "Heavy boss battle music, armored creature charging, massive drums, distorted low brass, rising choir in later phases, 140 bpm, aggressive, loopable"
+    },
+    "haven_arrival": {
+     "scene": "Arrival at Haven-01, meeting Captain Cole",
+     "type": "emotional",
+     "direction": "Emotional orchestral theme with human environmental audio.",
+     "prompt": "Emotional orchestral theme, crowded refugee shelter, warm strings and solo horn, exhausted relief, slow, human, loopable"
+    },
+    "haven_briefing": {
+     "scene": "The Haven briefing",
+     "type": "tension",
+     "direction": "Quiet command-room tension under the briefing.",
+     "prompt": "Low cinematic briefing underscore, war room, soft pulsing synth, muted strings, measured tension, 72 bpm, loopable"
+    },
+    "first_night": {
+     "scene": "The first night",
+     "type": "mystery",
+     "direction": "Introduces a recurring musical motif for the campaign mystery.",
+     "prompt": "Mysterious cinematic night theme, recurring mystery motif on celesta and low strings, distant rift hum, quiet, haunting, slow, loopable",
+     "motif": "five"
+    }
+   }
+  },
+  "03": {
+   "title": "The Missing Signal",
+   "cues": {
+    "missing_signal_briefing": {
+     "scene": "Haven-01 command center, the repeating signal",
+     "type": "tension",
+     "direction": "A signal that sends, stops, repeats: the music pulses with it.",
+     "prompt": "Cinematic investigation tension, repeating radio pulse motif, low synth drones, ticking percussion, 76 bpm, curious and uneasy, loopable"
+    },
+    "haven_prep": {
+     "scene": "Haven-01 before departure",
+     "type": "emotional",
+     "direction": "The shelter as a place worth coming back to.",
+     "prompt": "Gentle cinematic underscore, shelter camp life, soft guitar and strings, quiet warmth with an undercurrent of worry, slow, loopable"
+    },
+    "industrial_approach": {
+     "scene": "The drive into the eastern industrial district",
+     "type": "tension",
+     "direction": "Deserted roads, fragmented radio, a rotating antenna that should not move.",
+     "prompt": "Desolate industrial approach, abandoned factories, sparse metallic percussion, radio static, low drone, 84 bpm, ominous, loopable"
+    },
+    "facility_investigation": {
+     "scene": "Inside the monitoring facility and the director's logs",
+     "type": "mystery",
+     "direction": "An investigator, not a soldier: careful, curious music.",
+     "prompt": "Cinematic investigation music, abandoned research facility, glassy synth arpeggio, soft low strings, flickering electronics, slow, mysterious, loopable"
+    },
+    "observation_breach": {
+     "scene": "Observation breach, holding the corridor and the Brute",
+     "type": "action",
+     "direction": "Close-quarters, emergency lights, a heavy enemy.",
+     "prompt": "Intense close-quarters action music, emergency red lights, staccato strings, metallic percussion, hybrid synth bass, 132 bpm, urgent, loopable"
+    },
+    "lower_chamber": {
+     "scene": "The descent and the lower observation chamber",
+     "type": "mystery",
+     "direction": "Something watching back; it changes when you look away.",
+     "prompt": "Unsettling cinematic mystery, enormous chamber, suspended crystal, shimmering reversed textures, deep sub drone, sparse choir, very slow, eerie, loopable"
+    },
+    "watcher_sentinel": {
+     "scene": "The Watcher Sentinel",
+     "type": "boss",
+     "direction": "Precise, deliberate, tracking: the music watches the player before it strikes.",
+     "prompt": "Boss battle music, mechanical-organic sentinel that studies its prey, precise ticking rhythms, scanning synth sweeps, heavy brass, 138 bpm, rising intensity in later phases, loopable"
+    },
+    "signal_discovery": {
+     "scene": "A signal from before the Fracture",
+     "type": "mystery",
+     "direction": "Subject response detected: the player's own energy matches.",
+     "prompt": "Haunting revelation cue, a decoded transmission, pulsing heartbeat synth, cold strings, recurring mystery motif, slow, loopable",
+     "motif": "five"
+    },
+    "facility_collapse": {
+     "scene": "Facility collapse, the escape",
+     "type": "action",
+     "direction": "Alarms and falling debris; get everyone out.",
+     "prompt": "Urgent escape action music, collapsing facility, alarm-like brass, fast string runs, pounding drums, 144 bpm, frantic, loopable"
+    },
+    "something_noticed": {
+     "scene": "Something has noticed",
+     "type": "dark",
+     "direction": "The signal has been found; it knows we are listening.",
+     "prompt": "Dark cinematic outro, an unknown presence listening, low distorted drone, faint transmission static, a single piano note, slow, ominous, loopable"
+    }
+   }
+  },
+  "04": {
+   "title": "First Contact",
+   "cues": {
+    "first_contact_transmission": {
+     "scene": "The transmission in the communications room",
+     "type": "tension",
+     "direction": "Observation acknowledged. Response expected.",
+     "prompt": "Cinematic first-contact tension, alien signal on a display, low pulsing synth, sparse orchestral hits, unknown symbols texture, 72 bpm, uneasy, loopable"
+    },
+    "array_approach": {
+     "scene": "The northern communications array and its perimeter",
+     "type": "tension",
+     "direction": "Elevated ground over damaged districts; something just noticed us.",
+     "prompt": "Tense exploration music, abandoned communications array on a hill, rotating antenna whir, sparse percussion, low strings, 88 bpm, wary, loopable"
+    },
+    "array_puzzle": {
+     "scene": "Aligning the three receiver arrays",
+     "type": "mystery",
+     "direction": "Three signals: traffic, symbols and a faint voice.",
+     "prompt": "Investigation puzzle music, tuning radio receivers, layered static and tones, gentle arpeggio, slow, curious, loopable"
+    },
+    "communications_breach": {
+     "scene": "Communications breach, protecting the antenna",
+     "type": "action",
+     "direction": "The enemy follows an objective for the first time.",
+     "prompt": "Hybrid orchestral defense battle music, protecting a communications array, driving percussion, brass stabs, electronic pulses, 134 bpm, intense, loopable"
+    },
+    "fracture_perimeter": {
+     "scene": "The fracture perimeter, the voice speaks",
+     "type": "dark",
+     "direction": "A stable fracture used as a transmission medium.",
+     "prompt": "Dark cinematic first contact, a stable rift humming over a ruined intersection, reversed choir, deep sub drone, distorted voice textures, slow, alien, loopable"
+    },
+    "fracture_guardian": {
+     "scene": "The Fracture Guardian",
+     "type": "boss",
+     "direction": "Alien and dangerous; it drinks from the fracture.",
+     "prompt": "Epic alien boss battle music, crystalline guardian, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, overwhelming, loopable"
+    },
+    "nova_recognized": {
+     "scene": "The signal recognizes NOVA",
+     "type": "emotional",
+     "direction": "NOVA becomes part of the mystery.",
+     "prompt": "Intimate uncertain cue, an AI realizing it is missing pieces of itself, soft synth pad, fragile piano, recurring mystery motif, slow, loopable",
+     "motif": "five"
+    },
+    "something_larger": {
+     "scene": "The beginning of something larger",
+     "type": "tension",
+     "direction": "Thirty beacons and a military distress call: the storm turns toward Haven.",
+     "prompt": "Building cinematic tension, war room as distress calls flood in, rising strings, war drums swelling, 90 bpm, foreboding, loopable"
+    },
+    "haven_prep": {
+     "scene": "Haven-01 before the communications investigation",
+     "type": "emotional",
+     "direction": "The shelter growing into a hub; people who need you to come back.",
+     "prompt": "Warm restrained cinematic underscore, a shelter becoming a home, soft strings and piano, quiet resolve, slow, loopable"
+    }
+   }
+  },
+  "05": {
+   "title": "The Gathering Storm",
+   "cues": {
+    "western_corridor": {
+     "scene": "Holding the western evacuation corridor",
+     "type": "action",
+     "direction": "The corridor Cole will not lose.",
+     "prompt": "Hybrid orchestral battle music, holding an evacuation corridor, driving taiko, urgent strings, brass, 132 bpm, determined, loopable"
+    },
+    "gathering_supplies": {
+     "scene": "Recovering supplies for Haven-01",
+     "type": "tension",
+     "direction": "Quiet scavenging while the threat builds.",
+     "prompt": "Low tension scavenging music, empty depots, soft pulse, sparse percussion, distant thunder, 84 bpm, wary, loopable"
+    },
+    "defensive_network": {
+     "scene": "Bringing Haven-01's defenses online",
+     "type": "grand",
+     "direction": "Building the wall people will stand behind.",
+     "prompt": "Building cinematic preparation music, fortifying a shelter, steady drums, rising strings and horns, resolve, 96 bpm, loopable"
+    },
+    "hostile_formations": {
+     "scene": "Scouting the hostile formations",
+     "type": "dark",
+     "direction": "The enemy concentrating around the shelter.",
+     "prompt": "Dark ominous scouting music, an enemy army massing on a plain, low brass, deep drums far away, sub drone, slow, dread, loopable"
+    },
+    "gathering_storm": {
+     "scene": "Haven-01 detects a massive approaching entity",
+     "type": "tension",
+     "direction": "The storm arrives: straight into The First Siege.",
+     "prompt": "Rising cinematic tension, red alert, massive entity approaching, swelling brass, war drums, choir building to a cliff, 80 bpm, loopable"
+    }
+   }
+  },
   "06": {
    "title": "The First Siege",
    "cues": {

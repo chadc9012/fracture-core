@@ -70,15 +70,15 @@ const PEOPLE := [
 	{ "id": "vale", "name": "Captain Rourke", "age": 44, "body": "female", "build": "athletic", "job": "Operator response captain", "personality": "proud",
 		"outfit": "olive-utility", "tier": 3, "needs": "m05_choice", "beat": [-40.0, 40.0], "schedule": [[9, 13, "precinct", "patrol"], [13, 19, "plaza", "work"]] },
 	# Chapter 1 — The Aftershock's people (the owner's Nov 22 screenplays, scripts/mission/aftershock.gd): on the avenue
-	# once you've made Mission 5's choice (profile a05_choice); the general and the captain only in the story itself
+	# once Chapter 1 is done (aftershock_done has 10: the Dec 6 story has no Mission 5 choice any more); the general and the captain only in the story itself
 	{ "id": "voss", "name": "Commander Elias Voss", "age": 49, "body": "male", "build": "athletic", "job": "Frontier Defense Initiative commander", "personality": "gruff",
-		"outfit": "npc-swat", "tier": 3, "needs": "a05_choice", "beat": [-30.0, 30.0], "schedule": [[8, 20, "precinct", "patrol"]] },
+		"outfit": "npc-swat", "tier": 3, "needs": "aftershock_done:10", "beat": [-30.0, 30.0], "schedule": [[8, 20, "precinct", "patrol"]] },
 	{ "id": "seraphine", "name": "Dr. Seraphine Vale", "age": 38, "body": "female", "build": "slim", "job": "Fracture researcher", "personality": "proud",
-		"outfit": "npc-doctor", "tier": 3, "needs": "a05_choice", "away": [["36", "62"]], "schedule": [[9, 18, "plaza", "work"]] },
+		"outfit": "npc-doctor", "tier": 3, "needs": "aftershock_done:10", "away": [["36", "62"]], "schedule": [[9, 18, "plaza", "work"]] },
 	{ "id": "ward", "name": "Director Helena Ward", "age": 55, "body": "female", "build": "slim", "job": "Frontier Defense Initiative director", "personality": "cynical",
-		"outfit": "npc-business", "tier": 3, "needs": "a05_choice", "away": [["43", ""]], "schedule": [[10, 16, "precinct", "work"]] },
+		"outfit": "npc-business", "tier": 3, "needs": "aftershock_done:10", "away": [["43", ""]], "schedule": [[10, 16, "precinct", "work"]] },
 	{ "id": "kael", "name": "Kael Draven", "age": 36, "body": "male", "build": "athletic", "job": "Free Operators leader", "personality": "cynical",
-		"outfit": "npc-all-black", "tier": 3, "needs": "a05_choice", "schedule": [[18, 2, "rift", "work"]] },
+		"outfit": "npc-all-black", "tier": 3, "needs": "aftershock_done:10", "schedule": [[18, 2, "rift", "work"]] },
 	{ "id": "rainer", "name": "General Marcus Rainer", "age": 61, "body": "male", "build": "heavy", "job": "Frontier Defense Initiative general", "personality": "proud",
 		"outfit": "npc-swat", "tier": 3, "needs": "story_only", "schedule": [[10, 14, "precinct", "work"]] },
 	{ "id": "cole", "name": "Captain Adrian Cole", "age": 33, "body": "male", "build": "athletic", "job": "Haven-01 captain", "personality": "warm",

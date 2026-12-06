@@ -48,6 +48,16 @@ CAST = {
     "UNKNOWN RESEARCHER": (LT, 448, "tv"),
     "UNKNOWN TRANSMISSION": (LT, 427, "radio"),
     "TERMINAL": ("en-us-amy-low", None, "pa"),   # what a screen reads out
+    # Missions 02-04 (Dec 6, chat-2-expand-storyline-integration.txt): the transit, the junction, the monitoring facility
+    "SECOND OFFICER": (LT, 84, "plain"),
+    "MILITARY OFFICER": (LT, 118, "plain"),
+    "WOMAN": (LT, 163, "plain"),
+    "RECORDED TECHNICIAN": (LT, 198, "phone"),
+    "UNKNOWN COMMANDER": (LT, 229, "radio"),
+    "FACILITY DIRECTOR": (LT, 289, "tv"),
+    "UNKNOWN MILITARY VOICE": (LT, 311, "radio"),
+    "TRANSPORT SYSTEM": ("en-us-amy-low", None, "pa"),
+    "FACILITY SYSTEM": ("en-gb-alan-low", None, "pa"),
     "NEXUS ALERT": ("en-us-amy-low", None, "phone"),
     "BUILDING": ("en-gb-alan-low", None, "pa"),
     "RESIDENT": (LT, 45, "shout"),
