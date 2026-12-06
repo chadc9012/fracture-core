@@ -12,11 +12,11 @@ extends RefCounted
 ## Gaps where the line runs through a building, a road or under water.
 
 const STYLE := {
-	"south_beach": { "back": 30.0, "walk_w": 6.0, "wall": true, "bike": false, "palm_spacing": 9.0, "palm_lateral_offset": 3.6,
+	"south_beach": { "back": 62.0, "walk_w": 6.0, "wall": true, "bike": false, "palm_spacing": 9.0, "palm_lateral_offset": 3.6,
 		"palm_lean_deg": 5.0, "prop_spacing": 18.0, "prop_lateral_offset": -2.6, "oats": true },
-	"long_beach": { "back": 34.0, "walk_w": 3.4, "wall": false, "bike": true, "palm_spacing": 14.0, "palm_lateral_offset": 5.2,
+	"long_beach": { "back": 80.0, "walk_w": 3.4, "wall": false, "bike": true, "palm_spacing": 14.0, "palm_lateral_offset": 5.2,
 		"palm_lean_deg": 8.0, "prop_spacing": 22.0, "prop_lateral_offset": -4.4, "oats": false, "rail": true, "clusters": true },
-	"caribbean": { "back": 26.0, "walk_w": 0.0, "wall": false, "bike": false, "palm_spacing": 11.0, "palm_lateral_offset": 0.0,
+	"caribbean": { "back": 40.0, "walk_w": 0.0, "wall": false, "bike": false, "palm_spacing": 11.0, "palm_lateral_offset": 0.0,
 		"palm_lean_deg": 14.0, "prop_spacing": 0.0, "prop_lateral_offset": 0.0, "oats": false },
 }
 
@@ -147,7 +147,9 @@ static func build(r: Node, biome: String) -> Dictionary:
 		if r._h(p.x, p.y) < water + 0.6 or clear[r._cell(p.x, p.y)] == 1:
 			return false
 		return absf(r._h(p.x + 2.0, p.y) - r._h(p.x - 2.0, p.y)) + absf(r._h(p.x, p.y + 2.0) - r._h(p.x, p.y - 2.0)) < 1.6
-	var lines := iso_lines(r.shore_dist, n, span, float(st.back), valid)
+	# right behind the sand: the back edge of the beaches' sand mask (the owner's pictures: the walk runs along the top of
+	# the beach, the sand in front of it), not a fixed distance (on a bluff coast that put it up on the hill)
+	var lines := iso_lines(r.shore, n, span, 0.42, valid)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(r.map_id + ":promenade")
 	var palm_xf: Array[Transform3D] = []

@@ -7,6 +7,8 @@ var _n := 0
 var _main: Node
 
 func _ready() -> void:
+	# WEATHER=clear (default) holds the sky for a fair frame (weather.gd's look-dev override)
+	load("res://scripts/world/weather.gd").forced = OS.get_environment("WEATHER") if OS.get_environment("WEATHER") != "" else "clear"
 	_main = load("res://scenes/main.tscn").instantiate()
 	add_child(_main)
 
@@ -25,7 +27,16 @@ func _process(_d: float) -> void:
 		op.position.x += float(OS.get_environment("X")) if OS.get_environment("X") != "" else 0.0
 		if OS.get_environment("YAW") != "" and "cam_yaw" in op:
 			op.cam_yaw += deg_to_rad(float(OS.get_environment("YAW")))
+	if _n == 27 and OS.get_environment("CAM") != "":
+		# a fixed camera: CAM="x,y,z,lx,ly,lz" (from, looking at) — the street's own look-dev hook (_look_pts)
+		var v := OS.get_environment("CAM").split(",")
+		_main.street._look_pts = [Vector3(float(v[0]), float(v[1]), float(v[2])), Vector3(float(v[3]), float(v[4]), float(v[5]))]
+	if _n == 59:
+		for nm in ["Beach", "Sea"]:
+			for n in _main.street.find_children(nm, "", true, false):
+				print("found ", nm, " at ", (n as Node3D).global_position, " vis ", (n as Node3D).is_visible_in_tree())
 	if _n == 60:
-		get_viewport().get_texture().get_image().save_png(OS.get_environment("OUT"))
+		var img: Image = (_main.street._vp as SubViewport).get_texture().get_image() if OS.get_environment("RAW") == "1" else get_viewport().get_texture().get_image()
+		img.save_png(OS.get_environment("OUT"))
 		print("wrote ", OS.get_environment("OUT"))
 		get_tree().quit()

@@ -22,6 +22,7 @@ var sprint := false
 var crouch := false
 var _crouch_button: Button
 var _x_was := false
+var _cover_was := false
 var _shift_was := false
 var fire := false
 var _jump := false
@@ -344,6 +345,12 @@ func _ready() -> void:
 		bind(cr, func(): toggle_crouch())
 		add_child(cr)
 		_crouch_button = cr
+		var cv := _button("COVER")
+		cv.custom_minimum_size = Vector2(104, 48)
+		cv.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+		cv.position = Vector2(-232, -58)
+		bind(cv, func(): get_tree().call_group("operator_body", "toggle_cover"))
+		add_child(cv)
 		var ent := _button("ENTER")
 		ent.custom_minimum_size = Vector2(150, 64)
 		ent.set_anchors_preset(Control.PRESET_CENTER)
@@ -1206,6 +1213,9 @@ func _process(_dt: float) -> void:
 	if Input.is_key_pressed(KEY_X) and not _x_was and mode == "foot":
 		toggle_crouch()
 	_x_was = Input.is_key_pressed(KEY_X)
+	if Input.is_key_pressed(KEY_B) and not _cover_was and mode == "foot":
+		get_tree().call_group("operator_body", "toggle_cover")
+	_cover_was = Input.is_key_pressed(KEY_B)
 	if Input.is_key_pressed(KEY_SPACE) and not _space_was:
 		_jump = true
 		stand_up()

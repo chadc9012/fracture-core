@@ -202,10 +202,28 @@ func _ready() -> void:
 	create_tween().tween_property(veil, "color:a", 0.0, 1.6)
 	get_tree().create_timer(1.7).timeout.connect(veil.queue_free)
 
+## a fixed look-dev camera (main.gd --shot overlook:x,y,z:tx,ty,tz): its own camera, made current
+func look_from(from: Vector3, to: Vector3) -> void:
+	var cam := Camera3D.new()
+	cam.far = 4000.0
+	region.world().add_child(cam)
+	cam.global_position = from
+	cam.look_at(to)
+	cam.current = true
+
 func _process(dt: float) -> void:
 	if _panel or not operator:
 		return
 	dt = minf(dt, 0.05)
+	# the surf on the beaches (owner's notes, Dec 5), a few times a second
+	_surf_t -= dt
+	if _surf_t <= 0.0 and region:
+		_surf_t = 0.3
+		var db: float = region.Beaches.surf_db(region, operator.position)
+		if db > -60.0:
+			load("res://scripts/audio/sound.gd").loop("surf", "beach_surf", db)
+		else:
+			load("res://scripts/audio/sound.gd").loop_stop("surf")
 	if npcs:
 		npcs.step(dt)
 		if npcs.busy:
@@ -552,5 +570,7 @@ func _safe_step(dt: float) -> void:
 func _enter_tree() -> void:
 	load("res://scripts/audio/sound.gd").space_push(self, "open")
 
+var _surf_t := 0.0
 func _exit_tree() -> void:
 	load("res://scripts/audio/sound.gd").space_pop(self)
+	load("res://scripts/audio/sound.gd").loop_stop("surf")

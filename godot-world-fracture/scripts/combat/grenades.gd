@@ -1,6 +1,7 @@
 extends Node3D
 const CombatFx := preload("res://scripts/vfx/combat_fx.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
+const SmokeField := preload("res://scripts/combat/smoke_field.gd")
 const CharacterStore := preload("res://scripts/character/character_store.gd")
 ## Operator grenades (owner ask Nov 10: "different kinds of grenades that are unique to the three operators"), the Godot
 ## port of the web build's src/game/grenades.ts + player-grenades.ts — same nine grenades, same numbers, damage × 10 (the
@@ -119,6 +120,7 @@ var _mats := {}
 
 func setup(g: Node3D) -> void:
 	gunplay = g
+	exploded.connect(_on_blast)
 	top_level = true     # grenades live in world space whatever gunplay hangs off
 	if g.get("feats") is Dictionary:
 		recharge_rate = float(g.feats.get("grenade_rate", 1.0))
@@ -167,6 +169,29 @@ func in_smoke(p: Vector3) -> bool:
 		if gr.zone and GRENADES[gr.kind].effect == "SMOKE" and Vector2(gr.pos.x - p.x, gr.pos.z - p.z).length() < float(GRENADES[gr.kind].radius):
 			return true
 	return false
+
+## the share of an enemy's sight left looking from `a` to `b` through the live smoke (1 = clear): the field's density along
+## the line, so a lane walked through the cloud, a blast or a bullet opens it up (smoke_field.gd)
+func smoke_sight(a: Vector3, b: Vector3) -> float:
+	var k := 1.0
+	for gr in live:
+		if gr.zone and gr.has("field"):
+			k = minf(k, float((gr.field as RefCounted).sight_mult(a, b)))
+	return k
+
+## a bullet's path through any smoke
+func part_smoke_line(a: Vector3, b: Vector3) -> void:
+	for gr in live:
+		if gr.zone and gr.has("field"):
+			(gr.field as RefCounted).part_line(a, b, 0.8, 0.45)
+
+## a blast (a grenade's, a rocket's) blows holes in every cloud near it
+func _on_blast(at: Vector3, radius: float, _dmg := 0.0) -> void:
+	if gunplay and gunplay.has_method("blast_cover"):
+		gunplay.blast_cover(at, radius, maxf(_dmg, 30.0))
+	for gr in live:
+		if gr.zone and gr.has("field"):
+			(gr.field as RefCounted).part(at + Vector3(0, 1.2, 0), radius * 1.4, 1.0)
 
 ## a step: input (throw / cycle), the pouch, the flights, the effects, the visuals
 func step(dt: float, cam: Camera3D, throw := false, cycle_now := false) -> void:
@@ -365,6 +390,21 @@ func _step_one(gr: Dictionary, dt: float) -> void:
 	gr.life -= dt
 	var r := zone_radius(g)
 	match g.effect:
+		"SMOKE":
+			if gr.has("field"):
+				var f: RefCounted = gr.field
+				var t_s := Time.get_ticks_msec() * 0.001
+				f.step(dt, Vector3(1.6 + sin(t_s * 0.11) * 0.8, 0, 0.7 + cos(t_s * 0.07) * 0.5), clampf(float(gr.life) / 2.0, 0.0, 1.0))
+				# anything moving through it parts it (standing still holds no hole open): the operator and the bots
+				var me: Node3D = gunplay.player
+				var sp: float = Vector2(me.velocity.x, me.velocity.z).length() if me.get("velocity") is Vector3 else 0.0
+				if sp > 1.0:
+					f.part(me.position + Vector3(0, 1.0, 0), 1.3, dt * 4.0 * minf(sp / 5.0, 1.0))
+				for t in _near(gr.pos, r + 4.0):
+					var mv: Variant = t.get_meta("enemy").mover if t.has_meta("enemy") else null
+					var sp2: float = Vector2(mv.velocity.x, mv.velocity.z).length() if mv != null and mv.get("velocity") is Vector3 else 0.0
+					if sp2 > 1.0:
+						f.part(_feet(t) + Vector3(0, 1.0, 0), 1.2, dt * 4.0 * minf(sp2 / 5.0, 1.0))
 		"BURN":
 			for t in _near(gr.pos, r):
 				_hurt(t, float(g.tick) * dt, gr.pos)
@@ -460,19 +500,18 @@ func _zone_look(gr: Dictionary) -> void:
 	root.add_child(ring)
 	match g.effect:
 		"SMOKE":
-			var rng := RandomNumberGenerator.new()
-			rng.seed = 7
-			for i in 14:
+			var base := Vector3(gr.pos.x, _ground(gr.pos.x, gr.pos.z) + 0.05, gr.pos.z)
+			var fld = SmokeField.make(base, r, 22, 7)
+			gr["field"] = fld
+			for i in fld.puffs.size():
 				var puff := MeshInstance3D.new()
 				var s := SphereMesh.new()
-				s.radius = 1.4 + rng.randf() * 0.8
+				s.radius = float(fld.puffs[i].r)
 				s.height = s.radius * 1.6
 				puff.mesh = s
 				puff.material_override = _glow(Color(0.77, 0.74, 0.82), 0.55)
-				var a := rng.randf() * TAU
-				var rr := rng.randf() * r * 0.8
-				puff.position = Vector3(cos(a) * rr, 0.9 + rng.randf() * 2.0, sin(a) * rr)
-				puff.name = "puff"
+				puff.position = (fld.puffs[i].pos as Vector3) - base
+				puff.name = "puff%d" % i
 				root.add_child(puff)
 		"BURN", "HEAL":
 			var disc := MeshInstance3D.new()
@@ -534,8 +573,14 @@ func _place(gr: Dictionary, dt: float) -> void:
 	if ring2 and g2.effect == "PULL":
 		var k2 := 1.0 - maxf(0.0, float(gr.life)) / float(g2.duration)
 		ring2.scale = Vector3.ONE * (1.0 - 0.8 * k2)
+	var fld2: Variant = gr.get("field", null)
 	for c in n.get_children():
 		if c.name.begins_with("puff"):
+			if fld2 != null:
+				# a puff follows the field: where it was pushed to, as thick as it is left
+				var pf: Dictionary = fld2.puffs[int(String(c.name).substr(4))]
+				c.position = (pf.pos as Vector3) - n.position
+				c.scale = Vector3.ONE * clampf(float(pf.d) * float(fld2.fade), 0.02, 1.0)
 			c.rotate_y(dt * 0.3)
 	# the last second fades the zone out
 	n.visible = float(gr.life) > 0.0

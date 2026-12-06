@@ -7,6 +7,7 @@ const Radio := preload("res://scripts/audio/radio.gd")
 const Phone := preload("res://scripts/phone.gd")
 const WetNight := preload("res://scripts/city/wet_night.gd")
 const NightFX := preload("res://scripts/city/night_fx.gd")
+const CoastFront := preload("res://scripts/city/coast_front.gd")
 ## Nexus City street slice: one block of a Nexus avenue at golden hour, built to chase the owner's concept frames (wet
 ## reflective asphalt, palms and planters, a café terrace, mid-rise apartments over shopfronts, glass towers behind, warm
 ## low sun through haze). Meshy-generated props from res://models/city/, the fleet cars parked at the kerb.
@@ -170,6 +171,8 @@ var wanted_view: Node          # world/wanted_view.gd: the street's wanted level
 var range_spots: Array = []    # the practice dummies: shooting at them is no crime
 var street_events: Node        # world/street_events_view.gd: muggings, robberies, fights, crashes, someone down
 var activities: Node           # world/activities_view.gd: shards, stunt jumps, courier, taxi, freerun
+var turf_war: Node             # world/turf_war_view.gd: the factions' war over the districts
+var weaving: Node              # driving/weaving_view.gd: near misses through traffic, a chain that banks or is clipped away
 ## the other players in this city (online_world.gd), when online play is on
 var online: Node
 ## district streaming (district.gd): the authored slice is tile 0 and stays; the blocks either way along the avenue are
@@ -209,6 +212,8 @@ const GarageState = preload("res://scripts/garage/garage_state.gd")
 const WantedView = preload("res://scripts/world/wanted_view.gd")
 const StreetEventsView = preload("res://scripts/world/street_events_view.gd")
 const ActivitiesView = preload("res://scripts/world/activities_view.gd")
+const TurfWarView = preload("res://scripts/world/turf_war_view.gd")
+const WeavingView = preload("res://scripts/driving/weaving_view.gd")
 const Facility := preload("res://scripts/garage/facility.gd")
 const CarDetail := preload("res://scripts/driving/car_detail.gd")
 const Burnt := preload("res://scripts/fx/burnt.gd")
@@ -217,6 +222,8 @@ const CAR_IDS := { "street-racer-lod.glb": "street-racer", "muscle-car-lod.glb":
 ## the hulls that are not garage cars drive on vehicle_handling.gd's numbers (web vehicle-handling.ts): max speed from the
 ## base 62 m/s × profile top × fleet speed, braking / acceleration from the profile; the tank pivots on the spot
 const Handling := preload("res://scripts/driving/vehicle_handling.gd")
+const VehicleSound := preload("res://scripts/audio/vehicle_sound.gd")
+const EngineBank := preload("res://scripts/audio/engine_bank.gd")
 static func hull_perf(id: String) -> Dictionary:
 	var kind := Handling.kind_of(id)
 	var p: Dictionary = Handling.profile(kind)
@@ -284,11 +291,14 @@ func _ready() -> void:
 	if night:
 		_wet_night()
 	# the sidewalk crowd (crowd.gd): one MultiMesh walking in the shader, denser on a desktop; the district narrows it
-	if style != "coast":
-		crowd = Crowd.new()
-		world.add_child(crowd)
-		crowd.setup(90 if Phone.on_phone() else 160, -LENGTH * 0.5, LENGTH * 0.5, ROAD_W * 0.5 + WALK_W * 0.5, WALK_W)
+	crowd = Crowd.new()
+	world.add_child(crowd)
+	crowd.setup(90 if Phone.on_phone() else 160, -LENGTH * 0.5, LENGTH * 0.5, ROAD_W * 0.5 + WALK_W * 0.5, WALK_W)
+	if style == "coast":
+		CoastFront.summer(crowd)      # Ocean Drive's walkers in summer colours (GTA 6's Vice City, owner Dec 5)
 	_buildings()
+	if style == "coast":
+		CoastFront.build(self, 0, world)     # Ocean Drive's beach (the hub block)
 	_skyline()
 	_props()
 	_cars()
@@ -304,6 +314,7 @@ func _ready() -> void:
 		# LIFE in the street (progress/life_world.gd): your businesses, your crew on its turf, your spouse at home
 		preload("res://scripts/progress/life_world.gd").build(self)
 	_civic_life()
+	Infra.plots_style = style      # which city's properties stand on its avenue (infrastructure.gd PLOTS)
 	Infra.build(self, 0, world)    # the hub block's crossing (infrastructure.gd)
 	if night:
 		_neon()
@@ -629,6 +640,14 @@ func _after_enemies() -> void:
 	add_child(activities)
 	activities.setup(self)
 	_door_spots.append_array(activities.door_spots())
+	# the turf war (owner, Dec 3: part 4 of "open world"): the factions fight over the districts in real time
+	turf_war = TurfWarView.new()
+	add_child(turf_war)
+	turf_war.setup(self)
+	# traffic weaving (owner, Dec 5 list: "cutting through traffic works only if the player drives it well")
+	weaving = WeavingView.new()
+	add_child(weaving)
+	weaving.setup(self)
 	# skate races on the sidewalks (skate_race.gd): the meet is a door spot, ENTER starts it
 	skate = SkateRace.new()
 	add_child(skate)
@@ -840,6 +859,8 @@ func _build_tile(k: int) -> Node3D:
 	_rng.seed = 2207 + k * 101
 	_street()
 	_buildings()
+	if style == "coast":
+		CoastFront.build(self, k, root)
 	_props()
 	_cars()
 	_dressing()
@@ -919,6 +940,11 @@ func _process(dt: float) -> void:
 	WetNight.follow(_rain, cam)
 	if not operator or not controls:
 		return
+	_weather_step(minf(dt, 0.05))
+	if style == "coast":
+		# Ocean Drive's surf (owner's notes, Dec 5): louder the nearer the water you walk
+		var near := clampf((operator.position.x - (ROAD_W * 0.5 + WALK_W)) / CoastFront.SAND_W, 0.0, 1.0)
+		Sound.loop("surf", "beach_surf", lerpf(-20.0, -8.0, near) if operator.position.x > -ROAD_W else -28.0)
 	if cel:
 		cel.on = cel_forced or in_black_market() or (life != null and life.busy()) or (skate != null and skate.busy())
 	if mall_overlay or casino_overlay or condo_overlay or sports_overlay or garage_overlay or inventory_overlay or shop_overlay:
@@ -973,6 +999,7 @@ func _process(dt: float) -> void:
 		traffic.walker_boxes = civilians.on_road() if civilians else []
 		traffic.watch_point = operator.position
 		traffic.watch_box = driving_car.box() if driving_car else AABB()
+		traffic.watch_vel = (driving_car.forward() as Vector3) * float(driving_car.speed) if driving_car else Vector3.ZERO
 		traffic.step(minf(dt, 0.05))
 		_traffic_sound()
 	if heavy:
@@ -987,7 +1014,13 @@ func _process(dt: float) -> void:
 			wanted_view.step(minf(dt, 0.05))
 		if activities:
 			activities.step(minf(dt, 0.05))
+		if turf_war:
+			turf_war.step(minf(dt, 0.05))
+		if weaving:
+			weaving.step(minf(dt, 0.05))
 		return
+	if weaving and weaving.rules.chain > 0:
+		weaving.step(minf(dt, 0.05))      # out of the car: the chain banks
 	if life:
 		life.step(minf(dt, 0.05))
 	if wanted_view:
@@ -996,6 +1029,8 @@ func _process(dt: float) -> void:
 		street_events.step(minf(dt, 0.05))
 	if activities:
 		activities.step(minf(dt, 0.05))
+	if turf_war:
+		turf_war.step(minf(dt, 0.05))
 	if npcs:
 		npcs.step(minf(dt, 0.05))
 		if npcs.busy:
@@ -1164,6 +1199,40 @@ func _environment() -> void:
 		env.volumetric_fog_albedo = Color(0.85, 0.9, 1.0)
 		env.adjustment_contrast = 1.08
 		env.adjustment_saturation = 1.2
+		# GTA V's Los Santos (owner, Dec 5: "nexus like GTA V California", "think GTA 5 and 6"): a warm afternoon sun and a
+		# pale sky going to a light brown-gold smog haze at the horizon that softens the towers behind
+		sun.light_color = Color(1.0, 0.9, 0.74)
+		sun.rotation_degrees = Vector3(-40.0, 205.0, 0.0)
+		(sky.sky_material as ShaderMaterial).set_shader_parameter("horizon", Color(0.86, 0.82, 0.74))
+		(sky.sky_material as ShaderMaterial).set_shader_parameter("zenith", Color(0.22, 0.45, 0.78))
+		env.fog_light_color = Color(0.86, 0.8, 0.68)
+		env.fog_density = 0.0013
+		env.fog_aerial_perspective = 0.85
+		_day_probe()
+	if style == "coast" and not night:
+		# Ocean Drive by day (owner, Dec 5, his South Beach picture): a clear blue sky with soft cumulus, warm late-
+		# afternoon sun casting crisp shadows across the sand and the promenade — not the sepia golden-hour haze
+		sun.light_color = Color(1.0, 0.88, 0.7)
+		sun.light_energy = 2.2
+		sun.rotation_degrees = Vector3(-30.0, 235.0, 0.0)
+		sun.light_volumetric_fog_energy = 0.4
+		sky.sky_material = day_sky()
+		sky.process_mode = Sky.PROCESS_MODE_INCREMENTAL
+		sky.radiance_size = Sky.RADIANCE_SIZE_128
+		env.ambient_light_energy = 1.0
+		env.tonemap_exposure = 1.04
+		env.glow_intensity = 0.4
+		env.glow_hdr_threshold = 1.3
+		env.fog_light_color = Color(0.78, 0.86, 0.96)
+		env.fog_density = 0.00025
+		env.fog_sun_scatter = 0.05
+		env.fog_aerial_perspective = 0.4
+		env.volumetric_fog_enabled = false
+		env.volumetric_fog_density = 0.0
+		env.tonemap_exposure = 0.92
+		env.volumetric_fog_albedo = Color(0.95, 0.92, 0.9)
+		env.adjustment_contrast = 1.08
+		env.adjustment_saturation = 1.18
 		_day_probe()
 	if night:
 		sun.light_color = Color(0.55, 0.62, 0.9)
@@ -1458,22 +1527,30 @@ var _tree_feet: Array = []
 ## every paving material this slice made (tiles stream in later), so the night can wet them all
 var _pavings: Array[ShaderMaterial] = []
 
-func _wet_paving(sm: ShaderMaterial) -> void:
-	# the owner's Nov 15 plaza render: pale polished pavers under a film of water, mirroring every neon — lighter stone
-	# than the Nov 8 pass and fully wet
-	sm.set_shader_parameter("wet", 1.0)
-	sm.set_shader_parameter("puddle_noise", _noise_tex(0.004, 4, 512))
-	# dark wet stone, as the frame (the pale pavers read lilac under the night light; Nov 22 benchmark)
-	sm.set_shader_parameter("lo_col", Vector3(0.17, 0.17, 0.19))
-	sm.set_shader_parameter("hi_col", Vector3(0.25, 0.245, 0.26))
+## how wet each paving looks: 0 dry .. 1 soaked (world/weather.gd `wetness`, eased). Night: dark wet stone under a film
+## of water mirroring every neon (the owner's Nov 15 plaza render); Nexus by day: polished pale pavers with glossy
+## patches. Dry, the stone is matte and the puddles are gone (owner, Dec 5: "no wet road look unless it has rained").
+const PAVE_WET_NIGHT := [Vector3(0.17, 0.17, 0.19), Vector3(0.25, 0.245, 0.26)]
+const PAVE_DRY_NIGHT := [Vector3(0.30, 0.29, 0.29), Vector3(0.40, 0.39, 0.38)]
+const PAVE_DAY_NEXUS := [Vector3(0.55, 0.54, 0.52), Vector3(0.66, 0.64, 0.60)]
+func _wet_paving(sm: ShaderMaterial, w := -1.0) -> void:
+	if w < 0.0:
+		w = road_wet
+	if not sm.has_meta("puddles"):
+		sm.set_meta("puddles", true)
+		sm.set_shader_parameter("puddle_noise", _noise_tex(0.004, 4, 512))
+	if night:
+		sm.set_shader_parameter("wet", w)
+		if style != "coast":
+			sm.set_shader_parameter("lo_col", (PAVE_DRY_NIGHT[0] as Vector3).lerp(PAVE_WET_NIGHT[0], w))
+			sm.set_shader_parameter("hi_col", (PAVE_DRY_NIGHT[1] as Vector3).lerp(PAVE_WET_NIGHT[1], w))
+	else:
+		sm.set_shader_parameter("wet", w * 0.6)
 
-## Nexus by day: polished pale pavers, freshly hosed — a light sheen everywhere and shallow glossy patches that
-## catch the towers and the sky (owner's street frame)
 func _day_sheen(sm: ShaderMaterial) -> void:
-	sm.set_shader_parameter("wet", 0.32)
-	sm.set_shader_parameter("puddle_noise", _noise_tex(0.004, 4, 512))
-	sm.set_shader_parameter("lo_col", Vector3(0.55, 0.54, 0.52))
-	sm.set_shader_parameter("hi_col", Vector3(0.66, 0.64, 0.60))
+	sm.set_shader_parameter("lo_col", PAVE_DAY_NEXUS[0])
+	sm.set_shader_parameter("hi_col", PAVE_DAY_NEXUS[1])
+	_wet_paving(sm, road_wet)
 
 ## one reflection probe over the block, baked once: the mobile renderer has no SSR, so the glossy pavers and glass
 ## would otherwise mirror only the sky
@@ -1492,6 +1569,7 @@ func _day_probe() -> void:
 ## region_weather.gd node the regions use, over the street's own sun and sky — rain, fog, storms with lightning over
 ## the towers, the wind in the palms and banners' shaders. Nexus and Neon share the city climate; the coast its own.
 const StreetWeather := preload("res://scripts/region_weather.gd")
+const WeatherRules := preload("res://scripts/world/weather.gd")
 const WEATHER_REGION := { "nexus": "nexus", "neon": "neon-city", "coast": "azure-isles" }
 var weather: Node3D
 func _weather_setup() -> void:
@@ -1505,21 +1583,68 @@ func _weather_setup() -> void:
 	weather.focus_at = func() -> Vector3: return cam.global_position - cam.global_basis.z * 220.0
 	weather.setup(String(WEATHER_REGION.get(style, "nexus")), env, false)
 	weather.follow(cam)
+	# arrive to the ground as wet as it is now, not easing in from dry
+	wet_target = WeatherRules.wetness(String(weather.region_id), Time.get_unix_time_from_system(), bool(weather.winter))
+	_wet_check = WET_CHECK
+	_apply_wet(wet_target)
 
+## the mirror overlays on the road and both walks (night only); their strength follows the wetness
+var _wet_overlays: Array = []      # [[MeshInstance3D, ShaderMaterial, strength, base_wet]]
 func _wet_night() -> void:
 	var half := ROAD_W * 0.5
-	for sm: ShaderMaterial in _pavings:
-		_wet_paving(sm)
 	if WetNight.supported():
 		var road := WetNight.overlay_material(1.0, 0.6)
-		WetNight.overlay(world, Vector2(ROAD_W, LENGTH), Vector3(0, 0.0, 0), road)
-		var walks := WetNight.overlay_material(0.95, 0.55)
+		_wet_overlays.append([WetNight.overlay(world, Vector2(ROAD_W, LENGTH), Vector3(0, 0.0, 0), road), road, 1.0, 0.6])
 		for side: float in [-1.0, 1.0]:
-			WetNight.overlay(world, Vector2(WALK_W, LENGTH), Vector3(side * (half + WALK_W * 0.5), 0.18, 0), walks)
-	# a clear night after the rain (the owner's Nov 15 plaza render has no rain falling): the particles stay off
-	# unless RAIN is set
+			var walks := WetNight.overlay_material(0.95, 0.55)
+			_wet_overlays.append([WetNight.overlay(world, Vector2(WALK_W, LENGTH), Vector3(side * (half + WALK_W * 0.5), 0.18, 0), walks), walks, 0.95, 0.55])
+	_apply_wet(road_wet)
+	# the rain itself is region_weather.gd's (it falls when the weather rains); the old always-on particles stay off
 	if RAIN:
 		_rain = WetNight.rain(world, 700 if Phone.on_phone() else 1400)
+
+## THE WEATHER THAT MATTERS (owner, Dec 5): the ground is as wet as the day's rain left it (world/weather.gd
+## `wetness`, eased in over WET_EASE s) — the pavers' film, the puddles and the mirror overlays all follow it, by night
+## and by day; the weather in force changes driving (`grip`, `crosswind` on the car you drive) and how far the
+## troopers see (`sight`). The fog on the street is region_weather.gd's.
+const WET_CHECK := 5.0
+const WET_EASE := 20.0
+var road_wet := 0.0               # what's drawn now
+var wet_target := 0.0             # what the weather history says
+var _wet_check := -1.0
+
+func _apply_wet(w: float) -> void:
+	road_wet = clampf(w, 0.0, 1.0)
+	if night or style == "nexus":
+		for sm: ShaderMaterial in _pavings:
+			_wet_paving(sm, road_wet)
+	for o: Array in _wet_overlays:
+		var mi: MeshInstance3D = o[0]
+		var m: ShaderMaterial = o[1]
+		if is_instance_valid(mi):
+			mi.visible = road_wet > 0.02
+			m.set_shader_parameter("strength", float(o[2]) * road_wet)
+			m.set_shader_parameter("base_wet", float(o[3]) * road_wet)
+
+## the weather's hold on the street this frame
+func _weather_step(dt: float) -> void:
+	if not weather:
+		return
+	_wet_check -= dt
+	if _wet_check <= 0.0:
+		_wet_check = WET_CHECK
+		wet_target = WeatherRules.wetness(String(weather.region_id), Time.get_unix_time_from_system(), bool(weather.winter))
+	if absf(wet_target - road_wet) > 0.001:
+		_apply_wet(move_toward(road_wet, wet_target, dt / WET_EASE))
+	var st: Dictionary = weather.shown if not weather.shown.is_empty() else weather.current
+	# a scripted run (the tests) on the live clock's weather drives and fights in the calm: only a held weather bites
+	if controls and bool(controls.get("scripted")) and WeatherRules.held() == "":
+		st = {}
+	if enemies:
+		enemies.sight_mult = WeatherRules.sight(st)
+	if driving_car:
+		driving_car.road_grip = WeatherRules.grip(st, road_wet if not st.is_empty() else 0.0)
+		driving_car.wind_push = WeatherRules.crosswind(st)
 
 # --------------------------------------------------------------------------------------------- loading models
 ## a Meshy prop scaled so its height is `height` metres, base on the ground, centred on x/z
@@ -1637,12 +1762,19 @@ func _buildings() -> void:
 	# brick walk-ups with shops, limestone and art-deco mid-rises, a glass retail block, a dark-glass HQ, a residential
 	# tower, a hotel and a glass office tower. Neon City keeps its neon in the signs and the night, not in the buildings.
 	var kinds: Array = [["../buildings/city-brick-corner.glb", 21.0], ["../buildings/city-limestone-mid.glb", 28.0], ["../buildings/city-glass-shops.glb", 18.0], ["../buildings/city-artdeco.glb", 40.0], ["../buildings/city-brick-corner.glb", 23.0], ["../buildings/city-hq-glass.glb", 34.0], ["../buildings/city-limestone-mid.glb", 30.0], ["../buildings/city-res-tower.glb", 52.0], ["../buildings/city-glass-shops.glb", 20.0], ["../buildings/city-glass-tower.glb", 70.0]]
+	if style == "nexus":
+		# Los Santos, not Manhattan (owner, Dec 5: "nexus like GTA V California", "think GTA 5 and 6"): no brick walk-ups
+		# with fire escapes — limestone and stucco mid-rises, glass retail and the downtown towers
+		kinds = [["../buildings/city-limestone-mid.glb", 22.0], ["../buildings/city-glass-shops.glb", 18.0], ["../buildings/city-artdeco.glb", 32.0], ["../buildings/city-hq-glass.glb", 34.0], ["../buildings/city-limestone-mid.glb", 28.0], ["../buildings/city-res-tower.glb", 52.0], ["../buildings/city-glass-shops.glb", 20.0], ["../buildings/city-glass-tower.glb", 70.0]]
 	if style == "coast":
-		kinds = [["../buildings/city-glass-shops.glb", 15.0], ["../buildings/city-brick-corner.glb", 16.0], ["../buildings/city-limestone-mid.glb", 20.0], ["../buildings/city-glass-shops.glb", 14.0]]
+		# Ocean Drive (owner, Dec 5: his South Beach picture): low art-deco fronts, washed in pastels (CoastFront.pastel)
+		kinds = [["../buildings/city-artdeco.glb", 20.0], ["../buildings/city-limestone-mid.glb", 17.0], ["../buildings/city-artdeco.glb", 24.0], ["../buildings/city-glass-shops.glb", 14.0], ["../buildings/city-limestone-mid.glb", 19.0]]
 	elif style == "neon":
 		kinds = [["../buildings/city-brick-corner.glb", 22.0], ["../buildings/city-glass-shops.glb", 20.0], ["../buildings/city-limestone-mid.glb", 26.0], ["../buildings/city-hotel-tower.glb", 46.0], ["../buildings/city-brick-corner.glb", 20.0], ["../buildings/city-hq-glass.glb", 34.0], ["../buildings/city-artdeco.glb", 38.0], ["../buildings/city-res-tower.glb", 50.0]]
 	var k := 0
 	for side: float in [-1.0, 1.0]:
+		if style == "coast" and side > 0:
+			continue      # the sea side is the beach (CoastFront.build)
 		var z := -LENGTH * 0.5 + 6.0
 		while z < LENGTH * 0.5 - 10.0:
 			if _tile_k == 0 and side > 0 and absf(z + 9.0 - GARAGE_Z) < 12.0:
@@ -1669,6 +1801,8 @@ func _buildings() -> void:
 				width = size.x
 				b.position.x = side * (half + size.z * 0.5)     # the facade sits on the back of the sidewalk
 				b.position.z = z + width * 0.5
+				if style == "coast":
+					CoastFront.pastel(b, k, side, size)
 				if String(pick[0]) == "casino.glb":
 					_casino_at = b.position
 					# the tower rises behind the podium, its foot clear of the podium's back
@@ -2729,6 +2863,11 @@ func _doors() -> void:
 	if style == "nexus":
 		# the court shops (nexus_districts.gd builds their fronts with the tile)
 		_door_spots.append_array(Nexus.door_spots())
+	# the properties you can buy, at their lots (property.gd; infrastructure.gd PLOTS): walking up shows their name
+	for pl in Infra.PLOTS.get(style, []):
+		var pid := String(pl[0])
+		var dp := Infra.plot_door(pid, style)
+		_door_spots.append({ "id": "prop:" + pid, "label": String(preload("res://scripts/property/property.gd").listing(pid).get("name", pid)).to_upper(), "pos": dp })
 	for d in DOORS:
 		var only := String(d.get("style", "nexus"))
 		if only != "any" and only != style:
@@ -2796,6 +2935,28 @@ func _doors() -> void:
 			name_l.shaded = false
 			holder.add_child(name_l)
 
+## a property's door (property.gd): one you own opens its rooms where the city has them (the club, the agency's office
+## floor, a garage's parking levels, the auto shop's customs bay), else its page on the PROPERTIES screen; one you don't
+## own opens its listing so you can buy it there
+const PROPERTY_ROOMS := { "club-afterglow": "nightclub", "agency-blackline": "office", "garage-midtown": "parking", "garage-harbor": "parking",
+	"garage-skyline": "parking" }
+func _property_door(pid: String) -> void:
+	var Property := preload("res://scripts/property/property.gd")
+	var owned := Property.owns(preload("res://scripts/gear/gear_store.gd").profile_load(), pid)
+	var name := String(Property.listing(pid).get("name", pid))
+	if owned and pid == "auto-torque":
+		controls.toast("%s · YOUR SHOP" % name.to_upper())
+		open_garage()
+		return
+	if owned and PROPERTY_ROOMS.has(pid):
+		controls.toast("%s · YOURS" % name.to_upper())
+		door.emit(String(PROPERTY_ROOMS[pid]))
+		return
+	controls.toast(("%s · YOURS" if owned else "%s · FOR SALE") % name.to_upper())
+	var ps = load("res://scripts/property/property_screen.gd").open(get_tree())
+	ps._tab = "yours" if owned else String(Property.listing(pid).get("kind", "business"))
+	ps._rebuild()
+
 ## back up from the metro at the far end of the avenue: on the walk there, facing back up it
 func come_up_at(p: Vector3) -> void:
 	if driving_car:
@@ -2812,6 +2973,9 @@ func _enter_door(id: String) -> void:
 	if id.begins_with("act:"):
 		controls.prompt("")
 		activities.enter(id)
+		return
+	if id.begins_with("prop:"):
+		_property_door(id.substr(5))
 		return
 	if id.begins_with("life:"):
 		preload("res://scripts/progress/life_world.gd").enter(self, id)
@@ -2855,6 +3019,10 @@ func _garage_front() -> void:
 	world.add_child(g)
 	var wall := flat(Color(0.16, 0.17, 0.19), 0.6, 0.3)
 	var trim := flat(Color(0.08, 0.08, 0.09), 0.4, 0.7)
+	if style == "coast":
+		# on Ocean Drive the garage is a pastel stucco deco box with white trim (it stood on the beach as a black block)
+		wall = flat(Color(0.98, 0.76, 0.72), 0.85, 0.0)
+		trim = flat(Color(0.96, 0.96, 0.93), 0.6, 0.0)
 	# the shell: 22 m wide, 9 m tall, 16 m deep, open at the street
 	_box(Vector3(16.0, 0.4, 22.0), Vector3(8.0, 9.0, 0), wall, g)
 	_box(Vector3(0.4, 9.0, 22.0), Vector3(16.0, 4.5, 0), wall, g)
@@ -3073,6 +3241,9 @@ func close_shop() -> void:
 const CelPost := preload("res://scripts/vfx/cel_post.gd")
 const LookPost := preload("res://scripts/vfx/look_post.gd")   # the phone look: depth AO + grade (Dec 1)
 var cel: MeshInstance3D
+var _last_throttle := 0.0
+var _pull_s := 0.0
+var _bank: Dictionary = EngineBank.for_class("street")     # this car class's engine (engine_bank.gd)
 var _skid := 0.0     # the tyres' squeal, eased (the sound pass)
 var look: MeshInstance3D
 var cel_forced := false
@@ -3212,7 +3383,10 @@ func enter_car(c: Node3D) -> void:
 	else:
 		controls.toast("Driving " + _car_name(c) + " · hold BRAKE to stop, EXIT to get out")
 	Sound.sfx("click", -6.0)
-	Sound.loop("engine", "hover" if bool(perf.get("hover", false)) else "engine", -9.0, 0.5 if Handling.kind_of(id) == "TANK" else 0.8)
+	_bank = EngineBank.for_class(String(Catalog.vehicle(id).get("cls", "street")))
+	Sound.loop("engine", "hover" if bool(perf.get("hover", false)) else String(_bank.sample), -9.0 + float(_bank.db), 0.5 if Handling.kind_of(id) == "TANK" else 0.8)
+	if tank:
+		Sound.loop("treads", "tank_tread", -60.0, 0.6)
 	# the tyres (Dec 1, the sound pass): road roar with speed, a squeal when the car slides; a hover car has neither
 	if not bool(perf.get("hover", false)):
 		Sound.loop("tyres", "tyre_roll", -60.0, 0.6)
@@ -3280,6 +3454,7 @@ func exit_car() -> void:
 	Sound.loop_stop("engine")
 	Sound.loop_stop("tyres")
 	Sound.loop_stop("skid")
+	Sound.loop_stop("treads")
 	Sound.radio_off()
 	_radio_button.visible = false
 
@@ -3299,7 +3474,10 @@ var _traffic_on := false
 func _traffic_sound() -> void:
 	var best := 1e9
 	var spd := 0.0
+	var rel_pos := Vector3.ZERO
+	var rel_vel := Vector3.ZERO
 	var me: Vector3 = driving_car.node.position if driving_car else operator.position
+	var my_vel: Vector3 = (driving_car.forward() * float(driving_car.speed)) if driving_car else Vector3(operator.velocity.x, 0, operator.velocity.z)
 	for c in traffic.cars:
 		if c.wreck > 0.0 or not c.sc.node.visible or absf(float(c.sc.speed)) < 1.0:
 			continue
@@ -3307,14 +3485,18 @@ func _traffic_sound() -> void:
 		if d < best:
 			best = d
 			spd = absf(float(c.sc.speed))
+			rel_pos = (c.sc.node.position as Vector3) - me
+			rel_vel = c.sc.forward() * float(c.sc.speed) - my_vel
 	if best < 35.0:
 		var k := clampf(spd / 14.0, 0.0, 1.0)
-		var db := -18.0 - best * 0.55 + k * 4.0
+		var db := EngineBank.pass_db(best, spd)
+		# the doppler: pitched up closing, down leaving, the swell at the pass (engine_bank.gd)
+		var pitch := (0.7 + k * 0.5) * EngineBank.doppler(rel_pos, rel_vel)
 		if not _traffic_on:
-			Sound.loop("traffic", "engine", db, 0.7 + k * 0.5)
+			Sound.loop("traffic", "engine", db, pitch)
 			_traffic_on = true
 		else:
-			Sound.loop_set("traffic", 0.7 + k * 0.5, db)
+			Sound.loop_set("traffic", pitch, db)
 	elif _traffic_on:
 		Sound.loop_stop("traffic")
 		_traffic_on = false
@@ -3329,6 +3511,7 @@ func sound_off() -> void:
 
 func _exit_tree() -> void:
 	sound_off()
+	Sound.loop_stop("surf")
 
 ## your own car (driven out of the garage) takes damage when it hits something above this speed (m/s); armour cuts it
 ## (facility.gd damage_through) and the garage repairs it
@@ -3428,6 +3611,9 @@ func _drive(dt: float) -> void:
 	var speed_was: float = absf(car.speed)
 	var hits_was: int = car.hits
 	car.step(dt, throttle, steer, controls.brake(), controls.nitro())
+	# a lane car clipped: the weave chain is gone and, at speed, the car spins (driving/weaving_view.gd)
+	if car.hits > hits_was and weaving:
+		weaving.clipped(car, speed_was)
 	if car.hits > hits_was and speed_was > CRASH_SPEED and bool(car.node.get_meta("yours", false)):
 		_crash_damage(car, speed_was)
 	# a hit you feel (Dec 4 feel pass): the body knocks on its springs and the camera shakes with the speed lost
@@ -3489,11 +3675,21 @@ func _drive(dt: float) -> void:
 	# the engine's note climbs through each gear and drops on the shift (street_car.gd gears); a tank just growls with speed
 	if Handling.kind_of(String(c.get_meta("vehicle", ""))) == "TANK" or bool(car.profile.get("hover", false)):
 		Sound.loop_set("engine", (0.5 if Handling.kind_of(String(c.get_meta("vehicle", ""))) == "TANK" else 0.8) + k * 1.1, -12.0 + k * 6.0)
+		if Handling.kind_of(String(c.get_meta("vehicle", ""))) == "TANK":
+			# the tracks: links slapping the road, faster with speed, a settled rumble at rest
+			Sound.loop_set("treads", 0.55 + k * 1.2, -60.0 if absf(car.speed) < 0.3 else -20.0 + k * 10.0)
 	else:
-		var note: float = 0.62 + float(car.gear) * 0.06 + float(car.rpm) * 0.62
-		Sound.loop_set("engine", note, -13.0 + k * 5.0 + (2.0 if throttle > 0.1 else -2.0))
+		var note: float = EngineBank.note(_bank, int(car.gear), float(car.rpm))
+		Sound.loop_set("engine", note, -13.0 + float(_bank.db) + k * 5.0 + (2.0 if throttle > 0.1 else -2.0))
 		if car.shifted and throttle > 0.3:
 			operator.add_shake(0.12)
+		# an exhaust pop on a hard upshift or when the throttle is lifted at high revs; a turbo's blow-off on a lift after a long pull
+		if VehicleSound.backfire(car.shifted, float(car.rpm), throttle, _last_throttle):
+			Sound.sfx("backfire", -9.0, 0.1)
+		if VehicleSound.blowoff(_last_throttle, throttle, k, _pull_s):
+			Sound.sfx("blowoff", -12.0, 0.06)
+		_pull_s = _pull_s + dt if throttle > 0.8 else 0.0
+		_last_throttle = throttle
 	var sp := absf(car.speed)
 	var roll := clampf(sp / 40.0, 0.0, 1.0)
 	Sound.loop_set("tyres", 0.6 + roll * 0.8, -60.0 if sp < 0.5 else -28.0 + roll * 16.0)

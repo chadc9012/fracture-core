@@ -60,5 +60,25 @@ func _init() -> void:
 	var park := Property.parking(p)
 	check("ten cars in the Midtown Garage, two on the street", park.size() == 2 and (park[0].cars as Array).size() == 10 and (park[1].cars as Array).size() == 2 and Property.spaces(p) == 10)
 	check("every kind is on the market", ["business", "bunker", "hangar", "garage"].all(func(k): return Property.listings().any(func(l): return String(l.kind) == k)))
+	# every business and garage stands on its city's avenue; the bunkers have their own places (fort_view.gd, overlook.gd)
+	var Infra = load("res://scripts/city/infrastructure.gd")
+	for id in Property.CATALOG:
+		var kind := String(Property.CATALOG[id].kind)
+		if kind in ["business", "garage"]:
+			var style := "neon" if String(Property.CATALOG[id].city) == "Neon City" else "nexus"
+			check("%s stands on %s's avenue" % [id, style], Infra.plot_door(id, style) != Vector3.INF)
+	# between the North Gate and the docks (tiles ±3 close the avenue: the gate's canopy and the quay)
+	for st in Infra.PLOTS:
+		for l in Infra.PLOTS[st]:
+			check("%s is on a walkable block (%d)" % [l[0], int(l[1])], absi(int(l[1])) <= 2)
+	var placed := {}
+	for st in Infra.PLOTS:
+		for l in Infra.PLOTS[st]:
+			for k in placed:
+				if placed[k][0] == st and int(placed[k][1]) == int(l[1]) and float(placed[k][2]) == float(l[2]) and absf(float(placed[k][3]) - float(l[3])) < 1.0:
+					check("%s and %s don't share a lot" % [k, l[0]], false)
+			placed[String(l[0])] = [st, l[1], l[2], l[3]]
+			for lot in Infra.LOTS:
+				check("%s clear of the %s lot" % [l[0], lot[0]], not (int(lot[1]) == int(l[1]) and float(lot[2]) == float(l[2]) and float(lot[3]) < float(l[4]) and float(l[3]) < float(lot[4])))
 	print("property: %s" % ("0 failed" if ok else "FAILED"))
 	quit(0 if ok else 1)

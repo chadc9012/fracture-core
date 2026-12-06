@@ -19,6 +19,9 @@ var body_root: Node3D
 var skeleton: Skeleton3D
 var head_mesh: MeshInstance3D
 var hair_mesh: MeshInstance3D
+## loose-strand shells over a built hairstyle (hair_shell_material): set before build() where the camera is close
+## (character_creator.gd, title.gd, tools/face_portraits.gd); 0 in the crowds, where it would only cost
+var hair_shells := 0
 var _body_meshes: Array = []
 ## a Meshy armour body (catalog.gd armour_body): its own clothes in its own texture, no painted outfit
 var real_body := false
@@ -503,7 +506,10 @@ func _attach_head(body_head: int) -> void:
 		if real_body and not robot and arr[Mesh.ARRAY_INDEX] != null:
 			# on an armour body the scan's loose scraps (the cut collar and headset) showed under the jaw
 			arr[Mesh.ARRAY_INDEX] = _drop_flecks(arr[Mesh.ARRAY_INDEX], custom)
-		if sculpt:
+		# smooth normals across the scan's split vertices, sculpted or not (Dec 5, "rendering still needs work"): the Meshy
+		# heads come in cut along every UV island, a quarter to two thirds of their points split with each piece's own
+		# normal, and the face lit in hard facets; welded by position they shade as one surface
+		if not robot:
 			arr[Mesh.ARRAY_NORMAL] = _normals(vs, arr[Mesh.ARRAY_INDEX], arr[Mesh.ARRAY_NORMAL])
 		built.append([arr, custom, s])
 	# a built hairstyle or a bald head: the scan's own hair is pressed down onto the fitted skull and flagged (CUSTOM0.w)
@@ -573,6 +579,16 @@ func _attach_head(body_head: int) -> void:
 				curly = true
 		hair_mesh.material_override = hair_material(hair_col, curly)
 		holder.add_child(hair_mesh)
+		# up close (the creator, the title, the portraits): shells of loose strands over the built style, so its outline
+		# breaks up into hair and it has volume instead of reading as a helmet (Dec 5, "rendering still needs work")
+		if hair_shells > 0 and not look.headgear in ["beanie", "beanie-red", "cap", "bandana"]:
+			for i in hair_shells:
+				var sh := MeshInstance3D.new()
+				sh.name = "HairShell%d" % i
+				sh.mesh = hm
+				sh.material_override = hair_shell_material(hair_col, curly, float(i + 1) / float(hair_shells))
+				sh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				holder.add_child(sh)
 	var gear := _gear(hb, hair_col)
 	if gear:
 		holder.add_child(gear)
@@ -972,9 +988,12 @@ func _neck_tube(rings: Array, a: Vector3, up: Vector3, side: Vector3, fwd: Vecto
 			var q0 := p0 + seg
 			var q1 := p1 + seg
 			idx.append_array([p0, q0, p1, p1, q0, q1])
-	# which way the triangles face: outward from the axis, or they are culled from the front
+	# which way the triangles face: outward from the axis. Godot's front faces wind clockwise, so a triangle whose
+	# counter-clockwise normal points OUT is the one to flip (Dec 5: the other way round, the tube's front was culled and
+	# what showed was the inside of its back wall, normals facing away — the creator's and the title's rim lights from
+	# behind lit it pale grey on every face)
 	var tri_n := (vs[idx[1]] - vs[idx[0]]).cross(vs[idx[2]] - vs[idx[0]])
-	if tri_n.dot(ns[idx[0]]) < 0.0:
+	if tri_n.dot(ns[idx[0]]) > 0.0:
 		for t in range(0, idx.size(), 3):
 			var tmp := idx[t + 1]
 			idx[t + 1] = idx[t + 2]
@@ -1210,6 +1229,45 @@ void fragment() {
 }
 """
 static var _hair_shader: Shader
+
+## one shell of loose strands: the hair mesh pushed out along its normals by `layer` (0..1 of 7 mm), only the strands
+## kept (a scissor on a strand noise that thins toward the outer shells), shaded like the hair under it
+const HAIR_SHELL := """
+shader_type spatial;
+render_mode cull_disabled, shadows_disabled;
+uniform vec3 tint : source_color = vec3(0.07);
+uniform float layer = 0.5;
+uniform float curly = 0.0;
+uniform float push = 0.007;
+float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float n1(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
+void vertex() {
+	VERTEX += NORMAL * push * layer;
+}
+void fragment() {
+	float straight = n1(vec2(UV.x * 520.0, UV.y * 7.0)) * 0.7 + n1(vec2(UV.x * 1300.0, UV.y * 15.0)) * 0.3;
+	float curl = n1(UV * vec2(260.0, 260.0)) * 0.6 + n1(UV * vec2(640.0, 640.0)) * 0.4;
+	float s = mix(straight, curl, curly);
+	ALPHA = step(0.42 + 0.33 * layer, s);
+	ALPHA_SCISSOR_THRESHOLD = 0.5;
+	ALBEDO = tint * (0.5 + 0.7 * s) * (0.75 + 0.35 * layer);
+	ROUGHNESS = 0.5;
+	SPECULAR = 0.45;
+	BACKLIGHT = tint * 0.6;
+}
+"""
+static var _shell_shader: Shader
+static func hair_shell_material(col: Color, curly: bool, layer: float) -> ShaderMaterial:
+	if not _shell_shader:
+		_shell_shader = Shader.new()
+		_shell_shader.code = HAIR_SHELL
+	var m := ShaderMaterial.new()
+	m.shader = _shell_shader
+	m.set_shader_parameter("tint", col)
+	m.set_shader_parameter("curly", 1.0 if curly else 0.0)
+	m.set_shader_parameter("layer", layer)
+	return m
 
 static func hair_material(col: Color, curly := false, knit := false) -> ShaderMaterial:
 	if not _hair_shader:

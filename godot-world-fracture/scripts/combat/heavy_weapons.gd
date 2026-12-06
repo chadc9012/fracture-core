@@ -389,6 +389,8 @@ func _explode(at: Vector3, radius: float, dmg: float, big: bool) -> void:
 			for i in 5:
 				_puff(w + Vector3(0, 1.2 + i * 0.5, 0) + _jit(0.6), Color(0.07, 0.07, 0.07, 0.75), 0.8, 3.0, 4.0 + i * 0.5, false, Vector3(0, 2.6, 0) + _jit(0.4))
 			Sound.sfx_at("car_explode", w, ears, 0.0)
+	if gunplay and gunplay.has_method("blast_cover"):
+		gunplay.blast_cover(at, radius, dmg)
 	exploded.emit(at, radius)
 
 func _shake_at(at: Vector3, amount: float) -> void:

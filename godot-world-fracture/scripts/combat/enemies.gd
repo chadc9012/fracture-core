@@ -60,6 +60,8 @@ const TYPES := {
 	"drone": { "name": "Surveillance Drone", "frame": "", "plating": "", "optics": "cyan", "hull": 22.0, "range": 9.0, "speed": 0.9, "damage": 3.0, "cool": 0.9, "burst": 2, "spread": 0.06, "melee": false, "fly": 4.0, "weapon": "", "scale": 1.0, "poise": 25.0, "evade": 0.0, "guard": "", "role": "suppress", "aggro": 0.5 },
 }
 const SIGHT := 40.0
+## the weather on their eyes (world/weather.gd `sight`; the street sets it): fog, snow and sand shorten how far they see
+var sight_mult := 1.0
 const RESPAWN := 8.0
 const STUCK_S := 1.2          # seconds wanting to move but going nowhere before a step-off
 const STUCK_SPEED := 0.4      # m/s: slower than this while pushing is "going nowhere"
@@ -641,10 +643,10 @@ func _step_enemy(e: Enemy, dt: float) -> void:
 	if friendly and e.state == State.ENGAGE:
 		e.state = State.PATROL
 	# Shroud smoke (grenades.gd): nothing sees into or out of it past SMOKE_SIGHT of its range
-	var sight := SIGHT
+	var sight := SIGHT * sight_mult
 	var gr: Node = gunplay.get("grenades") if gunplay else null
-	if gr and not gr.live.is_empty() and (gr.in_smoke(foe_pos) or gr.in_smoke(m.position)):
-		sight = SIGHT * float(gr.SMOKE_SIGHT)
+	if gr and not gr.live.is_empty():
+		sight = SIGHT * float(gr.smoke_sight(m.position + Vector3(0, 1.4, 0), foe_pos + Vector3(0, 1.2, 0)))
 	# NYX's Shadow Step (abilities.gd): the operator is unseen past arm's reach while it lasts
 	var cl: Node = gunplay.get("close") if gunplay else null
 	if foe == null and cl and cl.abilities and float(cl.abilities.cloaked) > 0.0:
@@ -1000,6 +1002,8 @@ func _hit_operator(damage: float, src := Vector3.INF, melee := false, attacker: 
 		damage = close.incoming(damage, src, melee, attacker)
 		if damage <= 0.0:
 			return
+	if player and player.has_method("cover_mult"):
+		damage *= player.cover_mult(src, melee)     # behind cover (cover.gd): a shot from the far side mostly lands on the wall
 	damage *= level_damage(level)   # the hostile's level (a boss's too: it hits through here)
 	if gunplay and gunplay.feats is Dictionary:
 		damage *= float(gunplay.feats.get("taken", 1.0))     # the chest's Concussive Dampener (gear_store.gd MODS)

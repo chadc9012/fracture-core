@@ -30,6 +30,42 @@ const LOTS := [
 	["overpass", 3, -1.0, -111.0, -79.0],
 	["overpass", 3, 1.0, -111.0, -79.0],
 ]
+## the properties you can buy (property.gd, owner Dec 5: "make sure each business and building is actually in the
+## game"): their own lots on the avenue of their city — [id, block k, side, z from, z to]. The facade line opens for
+## them like the lots above; the building is its Meshy model (models/property/<id>.glb) with its name over the walk.
+const PLOTS := {
+	"nexus": [
+		["wash-sudline", 1, -1.0, 66.0, 124.0],
+		["auto-torque", 1, 1.0, 66.0, 124.0],
+		["cargo-pier9", 2, 1.0, 66.0, 124.0],
+		["agency-blackline", -1, 1.0, -124.0, -66.0],
+		["garage-midtown", -1, -1.0, -124.0, -66.0],
+		["garage-harbor", 2, -1.0, -124.0, -66.0],
+	],
+	"neon": [
+		["club-afterglow", 1, 1.0, 66.0, 124.0],
+		["arcade-pixelhaus", 1, -1.0, 66.0, 124.0],
+		["garage-skyline", -1, 1.0, -124.0, -66.0],
+	],
+}
+## each building's height (the model is scaled to it, then held inside its lot)
+const PLOT_H := { "wash-sudline": 7.0, "auto-torque": 9.0, "cargo-pier9": 12.0, "agency-blackline": 34.0, "garage-midtown": 16.0,
+	"garage-harbor": 10.0, "club-afterglow": 14.0, "arcade-pixelhaus": 8.0, "garage-skyline": 12.0 }
+## a model whose working front isn't its +z: the extra turn that brings that face round to the avenue (the auto shop's
+## roll-up doors are on its side)
+const PLOT_TURN := { "auto-torque": -PI * 0.5 }
+static var plots_style := "nexus"     # street_slice.gd sets it: which city's properties stand on the avenue
+
+static func plots() -> Array:
+	return PLOTS.get(plots_style, [])
+
+## where a property's door is on the avenue (its lot's middle, on the walk); Vector3.INF when it isn't on this street
+static func plot_door(id: String, style: String) -> Vector3:
+	for l in PLOTS.get(style, []):
+		if String(l[0]) == id:
+			return Vector3(float(l[2]) * (FACADE - 2.2), 0.18, int(l[1]) * TILE + (float(l[3]) + float(l[4])) * 0.5)
+	return Vector3.INF
+
 ## the expressway: its deck height, how far out it runs each way before the tunnels, its traffic
 const DECK_Y := 11.0
 const DECK_W := 20.0
@@ -38,7 +74,7 @@ const TILE := 260.0
 
 ## the lot standing on this side of block k at z along it ("" for none)
 static func lot_at(k: int, side: float, lz: float, pad := 0.0) -> String:
-	for l in LOTS:
+	for l in LOTS + plots():
 		if int(l[1]) == k and float(l[2]) == side and lz > float(l[3]) - pad and lz < float(l[4]) + pad:
 			return String(l[0])
 	return ""
@@ -46,7 +82,7 @@ static func lot_at(k: int, side: float, lz: float, pad := 0.0) -> String:
 ## the z ranges (along block k) where the facade line on `side` stands open for a lot
 static func gaps(k: int, side: float) -> Array:
 	var out: Array = []
-	for l in LOTS:
+	for l in LOTS + plots():
 		if int(l[1]) == k and float(l[2]) == side:
 			out.append(Vector2(float(l[3]), float(l[4])))
 	return out
@@ -77,6 +113,9 @@ static func build(slice, block_k: int, block_root: Node3D) -> void:
 	for l in LOTS:
 		if int(l[1]) == block_k:
 			b.call("_" + String(l[0]), float(l[2]), float(l[3]), float(l[4]))
+	for l in plots():
+		if int(l[1]) == block_k:
+			b._plot(String(l[0]), float(l[2]), float(l[3]), float(l[4]))
 
 static var _mats := {}
 
@@ -244,6 +283,45 @@ func _lot_frame(side: float, z0: float, z1: float, ground: Color, wall_h := 6.0)
 		solid(Vector3(LOT_D, wall_h, 0.4), lp(side, LOT_D * 0.5, 0.0, zz))
 	box(Vector3(0.6, wall_h + 4.0, len), lp(side, LOT_D, (wall_h + 4.0) * 0.5, lz), wall)
 	solid(Vector3(0.6, wall_h + 4.0, len), lp(side, LOT_D, 0.0, lz))
+
+## a property's lot: paved, walled at the sides, its building (the Meshy model scaled to its height and kept inside the
+## lot, its front to the avenue), its name on a sign by the walk, and FOR SALE or OWNED under it
+func _plot(id: String, side: float, z0: float, z1: float) -> void:
+	_lot_frame(side, z0, z1, Color(0.36, 0.36, 0.38), 3.0)
+	var lz := (z0 + z1) * 0.5
+	var Property := load("res://scripts/property/property.gd")
+	var l: Dictionary = Property.listing(id)
+	var path := "res://models/property/%s.glb" % id
+	if ResourceLoader.exists(path):
+		var n := (load(path) as PackedScene).instantiate() as Node3D
+		var hb := AABB()
+		var first := true
+		for mi in n.find_children("*", "MeshInstance3D", true, false):
+			var bb: AABB = (mi as MeshInstance3D).transform * (mi as MeshInstance3D).get_aabb()
+			hb = bb if first else hb.merge(bb)
+			first = false
+		# its height, but never wider than the lot (z1 - z0 - 4) or deeper than it (LOT_D - 4)
+		var turn := float(PLOT_TURN.get(id, 0.0))
+		var along := hb.size.z if turn != 0.0 else hb.size.x     # its width along the avenue, and its depth back from it
+		var back := hb.size.x if turn != 0.0 else hb.size.z
+		var k2 := float(PLOT_H.get(id, 10.0)) / maxf(0.01, hb.size.y)
+		k2 = minf(k2, minf((z1 - z0 - 4.0) / maxf(0.01, along), (LOT_D - 4.0) / maxf(0.01, back)))
+		n.scale = Vector3.ONE * k2
+		n.rotation.y = -side * PI * 0.5 + turn      # the model's front (+z, or the turned face) to the avenue
+		var depth := back * k2
+		var hc := hb.get_center() * k2
+		hc = hc.rotated(Vector3.UP, n.rotation.y)
+		n.position = lp(side, 2.0 + depth * 0.5, 0.18, lz) - Vector3(hc.x, hb.position.y * k2, hc.z)
+		root.add_child(n)
+		solid(Vector3(depth, hb.size.y * k2, along * k2), lp(side, 2.0 + depth * 0.5, 0.0, lz))
+	var name := String(l.get("name", id)).to_upper()
+	var owned: bool = Property.owns(load("res://scripts/gear/gear_store.gd").profile_load(), id)
+	var col := Color(1.0, 0.78, 0.3) if String(l.get("kind", "")) == "business" else Color(0.82, 0.6, 1.0)
+	box(Vector3(0.3, 4.2, 0.3), lp(side, 0.8, 2.1, z1 - 4.0), m(Color(0.15, 0.15, 0.17), 0.5, 0.6))
+	box(Vector3(0.2, 1.6, 5.4), lp(side, 0.8, 4.4, z1 - 4.0), m(Color(0.06, 0.07, 0.09), 0.5))
+	label(name, lp(side, 0.66, 4.6, z1 - 4.0), -PI * 0.5 * side, col, 72)
+	label("OWNED" if owned else "FOR SALE · %s NEX" % load("res://scripts/property/property_screen.gd")._fmt(int(l.get("price", 0))), lp(side, 0.66, 3.95, z1 - 4.0), -PI * 0.5 * side,
+		Color(0.4, 1.0, 0.55) if owned else Color(1.0, 0.45, 0.35), 52)
 
 ## VoltCharge: a canopy over two pump islands, EV chargers, the mart at the back, the price pylon by the walk
 func _gas(side: float, z0: float, z1: float) -> void:

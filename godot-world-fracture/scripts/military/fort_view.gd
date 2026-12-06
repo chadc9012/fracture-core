@@ -35,6 +35,7 @@ const FortOps := preload("res://scripts/military/fort_ops.gd")
 const FortDuty := preload("res://scripts/military/fort_duty.gd")
 const FortTurrets := preload("res://scripts/military/fort_turrets.gd")
 const OPS_BOARD := Vector3(GATE_X + 12.0, 0, GATE_Z + 88.0)    # the OPS board by the road outside the gate
+const BUNKER := Vector3(GATE_X - 64.0, 0, GATE_Z + 70.0)        # the Wastelands Bunker's hatch, off the road (property.gd)
 
 ## the wire: x -260..260, z -520..300; the gate on the south side at x = GATE_X; the road runs out to z = ROAD_END
 const WIRE := Rect2(-260, -520, 520, 820)
@@ -324,7 +325,7 @@ func _mm(mesh: Mesh, mat: Material, xfs: Array, shadows := true) -> void:
 ## a Meshy model from models/military/ (Nov 24: hangar, control-tower), fitted so its longest side is `span` metres
 ## (or its height `tall` metres when given), standing on the ground at `at`, turned `yaw`. null when the file is missing.
 func _model(file: String, at: Vector3, yaw: float, span := 0.0, tall := 0.0) -> Node3D:
-	var path := MIL + file
+	var path := file if file.begins_with("res://") else MIL + file
 	if not ResourceLoader.exists(path):
 		return null
 	var n := (load(path) as PackedScene).instantiate() as Node3D
@@ -784,6 +785,7 @@ func _yard_props() -> void:
 		for k3 in 8:
 			_box(Vector3(2.4, 1.4, 1.6), Vector3(-40.0 + (k3 % 4) * 2.6, 0.7 + (k3 / 4) * 1.4, -310.0), crate, k3 < 4)
 	_meshy_kit()
+	_bunker()
 	for p2 in [Vector3(-30, 0, -200), Vector3(85, 0, -40), Vector3(85, 0, -260), Vector3(-170, 0, 150), Vector3(GATE_X + 18.0, 0, GATE_Z - 20.0)]:
 		_cyl(0.25, 16.0, p2 + Vector3(0, 8.0, 0), Look.flat(Color(0.55, 0.55, 0.56), 0.5, 0.7))
 		_box(Vector3(2.4, 0.9, 0.5), p2 + Vector3(0, 16.2, 0), Look.flat(Color(0.3, 0.3, 0.3), 0.5, 0.6))
@@ -839,6 +841,26 @@ func _meshy_kit() -> void:
 		_kit("mrap.glb", Vector3(GATE_X + s5 * 12.0, 0, GATE_Z - 44.0), PI * 0.5, 2.7)     # noses (-x in the model) out of the gate
 	for i6 in 2:
 		_kit("missile-truck.glb", Vector3(-62.0, 0, -50.0 - i6 * 26.0), PI, 3.6)     # noses toward the apron
+
+## the Wastelands Bunker (property.gd, owner Dec 5: "make sure each business and building is actually in the game"):
+## its hatch in the sand off the road outside the gate, with its sign; walking up to it opens its page
+func _bunker() -> void:
+	var at := BUNKER + Vector3(0, terrain(BUNKER.x, BUNKER.z), 0)
+	var n := _model("res://models/property/bunker-wastes.glb", at, PI * 0.25, 0.0, 6.0)
+	if n:
+		obstacles.append(AABB(at - Vector3(6, 0, 6), Vector3(12, 6, 12)))
+	var owned: bool = load("res://scripts/property/property.gd").owns(Gear.profile_load(), "bunker-wastes")
+	for i in 2:
+		var l := Label3D.new()
+		l.text = "WASTELANDS BUNKER\n" + ("OWNED" if owned else "FOR SALE · %s NEX" % load("res://scripts/property/property_screen.gd")._fmt(int(load("res://scripts/property/property.gd").listing("bunker-wastes").get("price", 0))))
+		l.font_size = 64
+		l.pixel_size = 0.01
+		l.modulate = Color(0.5, 1.0, 0.6) if owned else Color(1.0, 0.75, 0.4)
+		l.position = at + Vector3(0, 7.5, 0)
+		l.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+		l.shaded = false
+		static_root.add_child(l)
+		break
 
 var _hw := 0.0
 ## one HESCO section's width along its run, once it is in
@@ -1349,6 +1371,13 @@ func _process(dt: float) -> void:
 					controls.toast("Signed out to %s · the tank is yours" % Army.title(soldier))
 				elif tank and stars < 3:
 					_raise(3, "Main battle tank stolen" + (" · the tank needs the rank of Sergeant" if Army.enlisted(soldier) else ""))
+		elif Vector2(operator.position.x - BUNKER.x, operator.position.z - BUNKER.z).length() < 9.0:
+			prompt = "WASTELANDS BUNKER"
+			if controls.take_enter():
+				var Property := load("res://scripts/property/property.gd")
+				var ps = load("res://scripts/property/property_screen.gd").open(get_tree())
+				ps._tab = "yours" if Property.owns(Gear.profile_load(), "bunker-wastes") else "bunker"
+				ps._rebuild()
 		elif Vector2(operator.position.x - OPS_BOARD.x, operator.position.z - OPS_BOARD.z).length() < 4.0:
 			prompt = "OPS BOARD"
 			if controls.take_enter():

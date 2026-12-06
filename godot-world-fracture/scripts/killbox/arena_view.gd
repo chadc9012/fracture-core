@@ -28,6 +28,7 @@ const PROFILE := "user://profile.json"
 const BOT_TYPES := ["scout", "elite", "marksman", "scout", "executor"]
 ## the palette per arena `look` (killbox-arenas.ts): neon trim colours, the facade and roof tones, the sign text
 const StreetDress := preload("res://scripts/killbox/street_dress.gd")
+const CanyonDress := preload("res://scripts/killbox/canyon_dress.gd")
 const LOOKS := {
 	"neon-rooftops": { "trim": [Color(1.0, 0.18, 0.62), Color(0.15, 0.85, 1.0), Color(0.62, 0.3, 1.0), Color(1.0, 0.62, 0.15), Color(0.25, 1.0, 0.55)], "facade": Color(0.1, 0.1, 0.14), "roof": Color(0.12, 0.12, 0.15), "sky": Color(0.03, 0.02, 0.07), "fog": Color(0.2, 0.12, 0.35), "sign": "KAIJU", "sign_color": Color(1.0, 0.18, 0.62) },
 	"nexus-grid": { "trim": [Color(0.2, 0.9, 1.0), Color(0.6, 0.95, 1.0), Color(0.3, 0.6, 1.0)], "facade": Color(0.08, 0.1, 0.14), "roof": Color(0.1, 0.12, 0.16), "sky": Color(0.01, 0.03, 0.06), "fog": Color(0.08, 0.2, 0.3), "sign": "NEXUS UPLINK", "sign_color": Color(0.2, 0.9, 1.0) },
@@ -43,6 +44,7 @@ const LOOKS := {
 	"sanctum": { "trim": [Color(1.0, 0.8, 0.35), Color(0.3, 0.95, 0.85), Color(0.95, 0.9, 1.0)], "facade": Color(0.5, 0.46, 0.42), "roof": Color(0.46, 0.43, 0.42), "sky": Color(0.07, 0.06, 0.26), "fog": Color(0.5, 0.3, 0.42), "sign": "SANCTUM", "sign_color": Color(1.0, 0.8, 0.35) },
 	"rig": { "trim": [Color(1.0, 0.5, 0.1), Color(1.0, 0.85, 0.2), Color(0.3, 0.85, 1.0)], "facade": Color(0.25, 0.27, 0.3), "roof": Color(0.3, 0.31, 0.33), "sky": Color(0.12, 0.1, 0.3), "fog": Color(0.95, 0.5, 0.28), "sign": "RIG NINE", "sign_color": Color(1.0, 0.5, 0.1) },
 	"void-rift": { "trim": [Color(0.78, 0.42, 1.0), Color(0.5, 0.96, 1.0), Color(1.0, 0.23, 0.85)], "facade": Color(0.23, 0.19, 0.25), "roof": Color(0.17, 0.17, 0.19), "sky": Color(0.05, 0.0, 0.1), "fog": Color(0.2, 0.06, 0.3), "sign": "NULL RIFT", "sign_color": Color(0.78, 0.42, 1.0) },
+	"solara-canyon": { "trim": [Color(1.0, 0.6, 0.2), Color(0.95, 0.95, 0.9), Color(0.3, 0.6, 1.0)], "facade": Color(0.82, 0.72, 0.55), "roof": Color(0.74, 0.6, 0.44), "sky": Color(0.36, 0.6, 0.88), "fog": Color(0.9, 0.78, 0.62), "sign": "SOLARA CANYON", "sign_color": Color(1.0, 0.6, 0.2) },
 	"neon-skyline": { "trim": [Color(1.0, 0.2, 0.75), Color(0.2, 0.85, 1.0), Color(0.65, 0.35, 1.0), Color(1.0, 0.65, 0.2)], "facade": Color(0.09, 0.09, 0.13), "roof": Color(0.13, 0.13, 0.16), "sky": Color(0.012, 0.016, 0.028), "fog": Color(0.2, 0.16, 0.13), "sign": "NEON SKYLINE", "sign_color": Color(1.0, 0.2, 0.75) },
 	"prime-roof": { "trim": [Color(0.75, 0.3, 1.0), Color(1.0, 0.3, 0.5), Color(0.4, 0.5, 1.0)], "facade": Color(0.09, 0.07, 0.13), "roof": Color(0.11, 0.1, 0.15), "sky": Color(0.04, 0.01, 0.07), "fog": Color(0.22, 0.1, 0.32), "sign": "KILLBOX PRIME", "sign_color": Color(0.75, 0.3, 1.0) },
 }
@@ -213,6 +215,8 @@ func _start() -> void:
 	_roofs()
 	_walks()
 	_cover()
+	if Look.scene(String(arena.def.look)).get("canyon", false):
+		CanyonDress.build(self)
 	if Look.scene(String(arena.def.look)).get("streets", false):
 		StreetDress.build(self)   # the city-street dressing (Neon Skyline, Dec 5)
 	_signs()
@@ -359,13 +363,22 @@ func _street() -> void:
 		base = INF
 		for r0 in arena.def.roofs:
 			base = minf(base, float(r0.top))
+	var canyon := bool(sc.get("canyon", false))
 	for r in arena.def.roofs:
 		var w := float(r.x1) - float(r.x0)
 		var d := float(r.z1) - float(r.z0)
 		var top := float(r.top)
 		if top - base < 0.5:
 			continue
-		_box(Vector3(w, top - base, d), Vector3((float(r.x0) + float(r.x1)) / 2.0, (top + base) / 2.0, (float(r.z0) + float(r.z1)) / 2.0), facade)
+		var bm: Material = facade
+		if canyon:
+			# rock for the mesas, concrete for the culvert dams, nothing under the bridge (canyon_dress.gd)
+			bm = CanyonDress.block_material(String(r.id))
+			if bm == null:
+				continue
+			if top > 21.0:
+				continue   # a raised floor (catwalk, command deck) stands on the mesa: its walls are the ledges
+		_box(Vector3(w, top - base, d), Vector3((float(r.x0) + float(r.x1)) / 2.0, (top + base) / 2.0, (float(r.z0) + float(r.z1)) / 2.0), bm)
 
 func _roofs() -> void:
 	var wet := Look.deck(look, String(arena.def.look))   # panels, seams and standing water in the shader
@@ -378,6 +391,8 @@ func _roofs() -> void:
 		# parapets as drawn walls where the data puts them; neon trim along every edge
 		var neon: Color = look.trim[trim_k % (look.trim as Array).size()]
 		trim_k += 1
+		if Look.scene(String(arena.def.look)).get("canyon", false):
+			continue   # a desert outpost in daylight has no neon on its edges
 		for edge in [[Vector3(c.x, 0, float(r.z0)), Vector3(w, 0.05, 0.08)], [Vector3(c.x, 0, float(r.z1)), Vector3(w, 0.05, 0.08)], [Vector3(float(r.x0), 0, c.z), Vector3(0.08, 0.05, d)], [Vector3(float(r.x1), 0, c.z), Vector3(0.08, 0.05, d)]]:
 			var mi := _box(edge[1], Vector3((edge[0] as Vector3).x, float(r.top) + 1.1, (edge[0] as Vector3).z), _mat(neon, 0.4, 0.0, 3.5))
 			signs.append(mi)
@@ -385,16 +400,22 @@ func _roofs() -> void:
 	var ledge_skin := String(Look.scene(String(arena.def.look)).get("ledge", ""))
 	var shed := Look.facade(look, 0.1, 0.5)
 	shed.set_shader_parameter("floor_h", 3.6)
-	var ribbed := Look.ribbed(Color(0.5, 0.36, 0.14))
+	var ribbed: Material = Look.ribbed(Color(0.5, 0.36, 0.14))
+	var canyon_walls := bool(Look.scene(String(arena.def.look)).get("canyon", false))
+	if canyon_walls:
+		ribbed = _cover_mat("corrugated_iron", Color(0.66, 0.64, 0.6), 2.5, Color(0.55, 0.53, 0.5), 0.6, 0.5)   # galvanised cladding, a real scan
 	for b in arena.boxes():
 		# the parapets and ledges from the data, drawn as concrete
-		if b.size.y > 0.9 and (b.size.x < 0.5 or b.size.z < 0.5) and b.size.y < 5.0:
+		# (on the canyon the outpost's sheds are walls only, no block under them, so their full height is drawn here)
+		if b.size.y > 0.9 and (b.size.x < 0.5 or b.size.z < 0.5) and (b.size.y < 5.0 or canyon_walls):
 			# a tall face is the side of a building on the lane maps: brick and windows (Foundry Row), ribbed steel (Rig Nine)
 			var face: Material = concrete
 			if b.size.y > 3.0 and ledge_skin == "facade":
 				face = shed
 			elif b.size.y > 3.0 and ledge_skin == "ribbed":
 				face = ribbed
+			if canyon_walls and b.position.y < 19.0:
+				face = concrete   # the Underground's retaining walls are cast, not clad
 			_box(b.size, b.get_center(), face)
 
 func _walks() -> void:
@@ -407,7 +428,10 @@ func _walks() -> void:
 		var lo := float(w.top)
 		var hi := float(w.topB)
 		var c := Vector3(q.get_center().x, (lo + hi) / 2.0, q.get_center().y)
-		var mi := _box(Vector3(q.size.x, 0.25, q.size.y), c, grate)
+		var skin: Material = grate
+		if not w.rails and Look.scene(String(arena.def.look)).get("canyon", false):
+			skin = _cover_mat("concrete_floor_worn_001", Color(0.85, 0.78, 0.68), 3.0, Color(0.5, 0.46, 0.4), 0.9)   # a cast ramp, not a grate
+		var mi := _box(Vector3(q.size.x, 0.25, q.size.y), c, skin)
 		var rise := hi - lo
 		var run := q.size.y if w.along == "z" else q.size.x
 		if absf(rise) > 0.01:
@@ -434,6 +458,10 @@ func _cover() -> void:
 		"barrier": _cover_mat("dirty_concrete", Color(1.0, 0.45, 0.35), 2.0, Color(0.85, 0.3, 0.2), 0.7), "pillar": _cover_mat("concrete_wall_008", Color(0.9, 0.9, 0.95), 3.0, Color(0.5, 0.5, 0.55), 0.7),
 		"monolith": _mat(Color(0.1, 0.08, 0.13), 0.35, 0.3), "planter": _cover_mat("dirty_concrete", Color(0.8, 0.8, 0.85), 2.0, Color(0.36, 0.36, 0.4), 0.8),
 		"dropship": _cover_mat("metal_plate_02", Color(0.6, 0.65, 0.72), 2.5, Color(0.3, 0.33, 0.38), 0.4, 0.7), "wall": _cover_mat("cracked_concrete_wall", Color(0.95, 0.95, 0.95), 3.0, Color(0.5, 0.5, 0.5), 0.85) }
+	if _canyon():
+		# a realistic desert outpost: a container in faded desert paint, the rock stacks in sandstone
+		mats.container = Look.ribbed(Color(0.48, 0.42, 0.32))
+		mats.pillar = CanyonDress.sandstone(0.0)
 	for c in arena.def.cover:
 		var top: float = arena.surface_at(float(c.x), float(c.z))
 		if top == -INF:
@@ -444,6 +472,12 @@ func _cover() -> void:
 		if Arena.breakable(String(c.kind)):
 			_breakable_cover(c, top, m)
 			continue
+		if _canyon():
+			var holder2 := Node3D.new()
+			world.add_child(holder2)
+			if CanyonDress.draw_cover(holder2, String(c.kind), Vector3(float(c.w), float(c.h), float(c.d)), Vector3(float(c.x), top + float(c.h) / 2.0, float(c.z))):
+				continue
+			holder2.queue_free()
 		if c.kind == "tank":
 			var mi := MeshInstance3D.new()
 			var cm := CylinderMesh.new()
@@ -460,7 +494,7 @@ func _cover() -> void:
 			if c.kind == "sign":
 				var face := _box(Vector3(float(c.w) - 0.4, float(c.h) - 0.4, 0.05), Vector3(float(c.x), top + float(c.h) / 2.0, float(c.z) + float(c.d) / 2.0 + 0.03), _mat(look.trim[1], 0.4, 0.0, 3.0))
 				signs.append(face)
-			else:
+			elif not _canyon():
 				signs.append_array(Look.dress(world, String(c.kind), Vector3(float(c.x), top + float(c.h) / 2.0, float(c.z)), Vector3(float(c.w), float(c.h), float(c.d)), look))
 
 ## destructible cover (asset catalog §5): a crate, barrier, vent, HVAC unit, console or sign is a Gunplay target with the
@@ -473,9 +507,14 @@ func _breakable_cover(c: Dictionary, top: float, m: Material) -> void:
 	world.add_child(holder)
 	var size := Vector3(float(c.w), float(c.h), float(c.d))
 	var pos := Vector3(float(c.x), top + float(c.h) / 2.0, float(c.z))
-	var mi := _box(size, pos, m)
-	mi.reparent(holder)
-	if c.kind == "sign":
+	if _canyon() and CanyonDress.draw_cover(holder, String(c.kind), size, pos):
+		pass   # a real model (CanyonDress.COVER_MODELS); it breaks with the holder
+	else:
+		var mi := _box(size, pos, m)
+		mi.reparent(holder)
+	if _canyon() and CanyonDress.COVER_MODELS.has(String(c.kind)):
+		pass
+	elif c.kind == "sign":
 		var face := _box(Vector3(float(c.w) - 0.4, float(c.h) - 0.4, 0.05), pos + Vector3(0, 0, float(c.d) / 2.0 + 0.03), _mat(look.trim[1], 0.4, 0.0, 3.0))
 		face.reparent(holder)
 		signs.append(face)
@@ -486,7 +525,7 @@ func _breakable_cover(c: Dictionary, top: float, m: Material) -> void:
 	elif c.kind == "barrier":
 		var stripe := _box(Vector3(size.x + 0.02, 0.18, size.z + 0.02), pos + Vector3(0, size.y * 0.2, 0), _mat(Color(0.95, 0.95, 0.9), 0.6))
 		stripe.reparent(holder)
-	if c.kind != "sign":
+	if c.kind != "sign" and not _canyon():
 		signs.append_array(Look.dress(holder, String(c.kind), pos, size, look))
 	var t := Gunplay.Target.new(arena.cover_box(c), float(Arena.BREAKABLE[String(c.kind)]), holder)
 	t.set_meta("prop", String(c.kind))
@@ -510,6 +549,8 @@ func _sync_obstacles() -> void:
 
 ## the arena's sign over the north roof, the sign lights
 func _signs() -> void:
+	if _canyon():
+		return   # no floating name board over a realistic outpost
 	var r: Dictionary = arena.def.roofs[0]
 	for cand in arena.def.roofs:
 		if float(cand.z1) > float(r.z1) or (float(cand.z1) == float(r.z1) and absf(float(cand.x0) + float(cand.x1)) < absf(float(r.x0) + float(r.x1))):
@@ -548,6 +589,9 @@ func _signs() -> void:
 		sign_lights.append(l)
 
 ## the moving cover: data pillars (Fracture Floor) / glass walls (Killbox Prime) that stand in one phase of the event
+func _canyon() -> bool:
+	return bool(Look.scene(String(arena.def.look)).get("canyon", false))
+
 func _streets() -> bool:
 	return bool(Look.scene(String(arena.def.look)).get("streets", false))
 

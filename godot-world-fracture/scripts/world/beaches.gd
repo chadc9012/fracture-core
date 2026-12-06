@@ -27,6 +27,7 @@ const EDGE_DEEP := 9.0     # the sea's depth at the map's edge where a low coast
 const PORT_WORDS := ["port", "dock", "marina", "pier", "ferry", "harbor", "harbour", "wharf", "quay", "yacht"]        # how far into a bluff the beach at its foot is cut
 const EDGE_M := 34.0       # a low coast at the map's edge: this much of it (on average) goes under as the shelf       # land higher than this over the water at the coast stays a cliff / headland
 const RISE := 0.062        # metres up per metre inland
+const BERM := 0.35         # the step up the beach a few metres above the waterline
 const FALL := 0.072        # metres down per metre out
 
 ## warm: palms, divi-divi, towers, umbrellas, palapas · temperate: towers, a few palms, driftwood · cold: driftwood, rocks
@@ -46,9 +47,10 @@ const SAND_DEFAULT := Color(0.88, 0.8, 0.62)
 ## nexus like GTA V California Jamaica Dominican Republic"): towers closer, umbrella rows bigger, more palms, palapas,
 ## the shallows' colour, and at night neon on the towers (Ocean Drive)
 const THEME := {
-	"neon-city": { "tower_gap": 85.0, "umbrellas": [6, 10], "palms": 0.3, "palapa": 0.0, "shallow": Color(0.1, 0.66, 0.68), "neon": true },
-	"nexus": { "tower_gap": 110.0, "umbrellas": [4, 7], "palms": 0.28, "palapa": 0.03, "shallow": Color(0.12, 0.6, 0.62), "neon": false },
-	"azure-isles": { "palapa": 0.02 },
+	"neon-city": { "red_towers": true, "boats": 5, "tower_gap": 85.0, "umbrellas": [6, 10], "palms": 0.3, "palapa": 0.0, "shallow": Color(0.1, 0.66, 0.68), "neon": true },
+	"nexus": { "boats": 4, "harbour": true, "tower_gap": 110.0, "umbrellas": [4, 7], "palms": 0.28, "palapa": 0.03, "shallow": Color(0.12, 0.6, 0.62), "neon": false },
+	"azure-isles": { "sand": 40.0, "palapa": 0.02, "boulders": true, "boats": 4 },
+	"shattered-reefs": { "sand": 36.0, "boulders": true, "boats": 2 },
 }
 static func theme(id: String) -> Dictionary:
 	return THEME.get(id, {})
@@ -228,7 +230,9 @@ static func shape(r: Node) -> int:
 				mask[k] = s if h < water + 2.5 else 0.0
 				continue
 			mask[k] = s
-			var target := water + 0.08 + d * RISE
+			# a berm (the owner's shoreline notes, Dec 5): the beach steps up ~0.35 m a few metres above the tide line, so
+			# it reads as shaped by the waves, not a flat plane into the sea
+			var target := water + 0.08 + d * RISE + BERM * smoothstep(4.0, 10.0, d)
 			var nh := lerpf(minf(h, target), h, smoothstep(reach * 0.62, reach, d))
 			if absf(nh - h) > 0.01:
 				out[k] = nh
@@ -383,22 +387,12 @@ static func neon_mesh() -> Mesh:
 
 ## a beach umbrella: a pole and an eight-sided canopy in alternating stripes, tilted a little
 static func umbrella_mesh(a: Color, b: Color) -> Mesh:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var seg := 8
-	var r := 1.35
-	var top := Vector3(0, 2.45, 0)
-	for i in seg:
-		var t0 := TAU * i / seg
-		var t1 := TAU * (i + 1) / seg
-		var p0 := Vector3(cos(t0) * r, 2.0, sin(t0) * r)
-		var p1 := Vector3(cos(t1) * r, 2.0, sin(t1) * r)
-		st.set_color(a if i % 2 == 0 else b)
-		for v in [top, p1, p0]:
-			st.add_vertex(v)
-	st.generate_normals()
-	var canopy := st.commit()
-	return _assemble([[canopy, Transform3D(), null],
+	# the canopy: a shallow cone in the main colour, a band of the second round its rim and a cap on top (the striped
+	# fan of triangles before rendered unreliably — Dec 5, poles without tops on Ocean Drive)
+	return _assemble([
+		[_cyl_m(0.06, 1.35, 0.5, 10), Transform3D(Basis(), Vector3(0, 2.2, 0)), a],
+		[_cyl_m(1.36, 1.38, 0.12, 10), Transform3D(Basis(), Vector3(0, 1.98, 0)), b],
+		[_cyl_m(0.04, 0.12, 0.14, 6), Transform3D(Basis(), Vector3(0, 2.5, 0)), b],
 		[_cyl_m(0.025, 0.03, 2.5, 5), Transform3D(Basis(), Vector3(0, 1.25, 0)), Color(0.92, 0.92, 0.9)]])
 
 ## a sun lounger: a white frame, a padded seat raised at the back
@@ -457,7 +451,7 @@ static func driftwood_mesh() -> Mesh:
 
 ## the beach's things, placed along the sand. Returns counts by kind (for the test and the look-dev tool).
 static func dress(r: Node) -> Dictionary:
-	var counts := { "palm": 0, "divi": 0, "tower": 0, "umbrella": 0, "lounger": 0, "palapa": 0, "driftwood": 0, "rock": 0 }
+	var counts := { "palm": 0, "divi": 0, "tower": 0, "umbrella": 0, "lounger": 0, "palapa": 0, "driftwood": 0, "rock": 0, "boulder": 0, "boat": 0, "crane": 0 }
 	var id: String = r.map_id
 	var k := kind(id)
 	if k == "none" or int(r.shore_n) < 2:
@@ -589,6 +583,10 @@ static func dress(r: Node) -> Dictionary:
 	# Miami's pastels: pink, turquoise, lemon, lilac (night lands keep them, under the moon)
 	var tower_cols := [[Color(0.98, 0.62, 0.7), Color(0.25, 0.78, 0.8)], [Color(0.4, 0.82, 0.82), Color(0.98, 0.84, 0.3)],
 		[Color(0.99, 0.88, 0.42), Color(0.95, 0.45, 0.5)], [Color(0.74, 0.64, 0.92), Color(0.3, 0.7, 0.86)]]
+	if bool(th.get("red_towers", false)):
+		# the owner's South Beach picture: red lifeguard stands with white trim
+		tower_cols = [[Color(0.86, 0.16, 0.12), Color(0.96, 0.96, 0.94)], [Color(0.9, 0.2, 0.14), Color(0.98, 0.84, 0.3)],
+			[Color(0.82, 0.14, 0.12), Color(0.96, 0.96, 0.94)], [Color(0.88, 0.18, 0.14), Color(0.25, 0.78, 0.8)]]
 	for ci in 4:
 		var xf: Array[Transform3D] = []
 		for t in towers:
@@ -635,7 +633,179 @@ static func dress(r: Node) -> Dictionary:
 	counts.umbrella = umbrellas.size()
 	counts.lounger = loungers.size()
 	counts.rock = _headland_rocks(r, rng)
+	if bool(th.get("boulders", false)):
+		counts.boulder = _shore_boulders(r, rng)
+	if int(th.get("boats", 0)) > 0:
+		counts.boat = _boats(r, rng, int(th.boats))
+	if bool(th.get("harbour", false)):
+		counts.crane = _harbour(r, rng)
 	return counts
+
+## the owner's Caribbean picture: smooth dark boulders in clusters along the waterline, some out in the clear shallows
+static func _shore_boulders(r: Node, rng: RandomNumberGenerator) -> int:
+	const BOULDER := "res://models/foliage/boulder.glb"
+	if not ResourceLoader.exists(BOULDER):
+		return 0
+	var span: float = r._span
+	var water: float = r._water
+	var xf: Array[Transform3D] = []
+	var tries := 0
+	while xf.size() < 220 and tries < 9000:
+		tries += 1
+		var x := (rng.randf() - 0.5) * span * 0.94
+		var z := (rng.randf() - 0.5) * span * 0.94
+		var y: float = r._h(x, z)
+		if y < water - 1.2 or y > water + 0.7 or sand_at(r, x, z) < 0.6:
+			continue
+		# a cluster of three to seven, the big ones in the middle
+		var n := 3 + rng.randi() % 5
+		for k in n:
+			var o := Vector2(x, z) + Vector2(rng.randf_range(-4.0, 4.0), rng.randf_range(-4.0, 4.0)) * (0.4 + float(k) / n)
+			var oy: float = r._h(o.x, o.y)
+			var sc := rng.randf_range(0.5, 1.9) * (1.3 if k == 0 else 1.0)
+			if not r._space_claim(o.x, o.y, sc * 0.9):
+				continue
+			xf.append(Transform3D(Basis.from_euler(Vector3(rng.randf() * 0.4, rng.randf() * TAU, rng.randf() * 0.4)).scaled(Vector3(sc, sc * rng.randf_range(0.55, 0.85), sc)), Vector3(o.x, oy - sc * 0.3, o.y)))
+	if xf.is_empty():
+		return 0
+	var mesh: Mesh = preload("res://scripts/region_flora.gd").glb_mesh(BOULDER, 2.0)
+	if mesh == null:
+		return 0
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.2, 0.2, 0.21)       # dark, wet-smooth basalt
+	m.roughness = 0.45
+	r._multimesh(mesh, xf, m, 600.0)
+	return xf.size()
+
+## boats at anchor off the beaches (the owner's pictures: a speedboat in the shallows, yachts offshore) — the fleet's own
+## models, never built here
+static func _boats(r: Node, rng: RandomNumberGenerator, n: int) -> int:
+	var models := ["res://models/fleet/craft/corsair-speedboat.glb", "res://models/fleet/craft/leviathan-yacht.glb", "res://models/fleet/craft/aurora-superyacht.glb"]
+	var span: float = r._span
+	var water: float = r._water
+	var placed := 0
+	var tries := 0
+	while placed < n and tries < 4000:
+		tries += 1
+		var x := (rng.randf() - 0.5) * span * 0.9
+		var z := (rng.randf() - 0.5) * span * 0.9
+		var y: float = r._h(x, z)
+		# over the shelf, 25–120 m off a beach, in water deep enough to float
+		if y > water - 1.6 or sand_at(r, x, z) < 0.5:
+			continue
+		var near := false
+		for d in [Vector2(30, 0), Vector2(-30, 0), Vector2(0, 30), Vector2(0, -30)]:
+			if r._h(x + d.x, z + d.y) > water + 0.3:
+				near = true
+		if not near or not r._space_claim(x, z, 12.0):
+			continue
+		var path: String = models[0] if placed % 3 != 2 else models[1 + placed % 2]
+		if not ResourceLoader.exists(path):
+			continue
+		var node := (load(path) as PackedScene).instantiate() as Node3D
+		var aabb := _aabb_of(node)
+		var length := 9.0 if placed % 3 != 2 else 40.0
+		var k := length / maxf(maxf(aabb.size.x, aabb.size.z), 0.01)
+		node.scale = Vector3.ONE * k
+		node.rotation.y = rng.randf() * TAU
+		node.position = Vector3(x, water - aabb.position.y * k - aabb.size.y * k * 0.18, z)
+		node.name = "AnchoredBoat"
+		r._world.add_child(node)
+		placed += 1
+	return placed
+
+static func _aabb_of(n: Node3D) -> AABB:
+	var out := AABB()
+	var first := true
+	for mi in n.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		if m.mesh == null:
+			continue
+		var b := m.transform * m.mesh.get_aabb()
+		out = b if first else out.merge(b)
+		first = false
+	return out
+
+## the owner's Long Beach picture: the harbour's container cranes and stacks in the haze, by the seaport
+static func _harbour(r: Node, rng: RandomNumberGenerator) -> int:
+	var at := Vector2.INF
+	for poi in (r.m.get("pois", []) as Array):
+		if String(poi.get("id", "")).begins_with("seaport"):
+			at = r._loc(float(poi.x), float(poi.z))
+	if at == Vector2.INF:
+		return 0
+	var water: float = r._water
+	# the quay: the seaport's shoreline, the sea's way from it
+	var best := Vector2.ZERO
+	for a in 16:
+		var d := Vector2.from_angle(TAU * a / 16.0)
+		if r._h(at.x + d.x * 40.0, at.y + d.y * 40.0) < water - 1.0:
+			best += d
+	if best.length() < 0.1:
+		return 0
+	var sea := best.normalized()
+	var along := Vector2(-sea.y, sea.x)
+	var crane := crane_mesh()
+	var cxf: Array[Transform3D] = []
+	var stacks: Array[Transform3D] = []
+	var cols := [Color(0.75, 0.25, 0.2), Color(0.2, 0.45, 0.7), Color(0.85, 0.65, 0.2), Color(0.3, 0.55, 0.35), Color(0.7, 0.7, 0.72)]
+	var stack_cols: Array = []
+	for i in 4:
+		var p := at + along * (float(i) - 1.5) * 34.0 + sea * 6.0
+		var y: float = maxf(r._h(p.x, p.y), water + 0.5)
+		cxf.append(Transform3D(Basis(Vector3.UP, atan2(sea.x, sea.y)), Vector3(p.x, y, p.y)))
+	# the container yard behind the quay
+	for row in 6:
+		for col in 10:
+			var p := at + along * (float(col) - 4.5) * 13.0 - sea * (22.0 + row * 4.0)
+			if r._h(p.x, p.y) < water + 0.3 or rng.randf() < 0.15:
+				continue
+			var h := 1 + rng.randi() % 3
+			for lv in h:
+				stacks.append(Transform3D(Basis(Vector3.UP, atan2(along.x, along.y)), Vector3(p.x, r._h(p.x, p.y) + 1.3 + lv * 2.6, p.y)))
+				stack_cols.append(cols[rng.randi() % cols.size()])
+	var cm := StandardMaterial3D.new()
+	cm.albedo_color = Color(0.82, 0.3, 0.18)      # the harbour's red-orange cranes
+	cm.roughness = 0.6
+	cm.metallic = 0.3
+	r._multimesh(crane, cxf, cm, 2500.0)
+	# the containers: one MultiMesh, coloured per instance
+	if not stacks.is_empty():
+		var box := BoxMesh.new()
+		box.size = Vector3(12.0, 2.6, 2.5)
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = true
+		mm.mesh = box
+		mm.instance_count = stacks.size()
+		for i in stacks.size():
+			mm.set_instance_transform(i, stacks[i])
+			mm.set_instance_color(i, stack_cols[i])
+		var mmi := MultiMeshInstance3D.new()
+		mmi.multimesh = mm
+		var bm := StandardMaterial3D.new()
+		bm.vertex_color_use_as_albedo = true
+		bm.roughness = 0.7
+		mmi.material_override = bm
+		mmi.name = "Containers"
+		r._world.add_child(mmi)
+	return cxf.size()
+
+## a ship-to-shore container crane: four legs, a portal frame, the boom out over the water (+z), an A-frame on top
+static func crane_mesh() -> Mesh:
+	var parts: Array = []
+	var w := Color.WHITE
+	for x in [-9.0, 9.0]:
+		for z in [-6.0, 6.0]:
+			parts.append([_box_m(Vector3(1.0, 36.0, 1.0)), Transform3D(Basis(), Vector3(x, 18.0, z)), w])
+		parts.append([_box_m(Vector3(1.0, 1.2, 13.0)), Transform3D(Basis(), Vector3(x, 12.0, 0)), w])
+	parts.append([_box_m(Vector3(19.0, 1.6, 1.4)), Transform3D(Basis(), Vector3(0, 34.0, -6.0)), w])
+	parts.append([_box_m(Vector3(19.0, 1.6, 1.4)), Transform3D(Basis(), Vector3(0, 34.0, 6.0)), w])
+	parts.append([_box_m(Vector3(3.0, 2.4, 80.0)), Transform3D(Basis(), Vector3(0, 37.0, 14.0)), w])      # the boom
+	parts.append([_box_m(Vector3(6.0, 4.0, 6.0)), Transform3D(Basis(), Vector3(0, 33.0, 2.0)), w])        # the cab / trolley
+	parts.append([_box_m(Vector3(0.8, 18.0, 0.8)), Transform3D(Basis(Vector3.RIGHT, 0.5), Vector3(0, 46.0, -2.0)), w])
+	parts.append([_box_m(Vector3(0.8, 18.0, 0.8)), Transform3D(Basis(Vector3.RIGHT, -0.5), Vector3(0, 46.0, 6.0)), w])
+	return _assemble(parts)
 
 ## dark rocks where the sand runs out against higher ground at the water (California's coves, Negril's cliffs)
 static func _headland_rocks(r: Node, rng: RandomNumberGenerator) -> int:
@@ -670,3 +840,18 @@ static func _headland_rocks(r: Node, rng: RandomNumberGenerator) -> int:
 		return 0
 	r._multimesh(mesh, xf, null, 700.0)
 	return xf.size()
+
+
+## the surf's loudness at a point (the owner's notes, Dec 5: "surf along beaches"): loud on the sand by the water, gone
+## 60 m inland; -80 dB where there is no beach
+static func surf_db(r: Node, p: Vector3) -> float:
+	if int(r.shore_n) < 2:
+		return -80.0
+	var water: float = r._water
+	var best := 0.0
+	for ring in [0.0, 20.0, 40.0]:
+		for a in (1 if ring == 0.0 else 8):
+			var q: Vector2 = Vector2(p.x, p.z) + Vector2.from_angle(TAU * a / 8.0) * ring
+			if sand_at(r, q.x, q.y) > 0.5 and r._h(q.x, q.y) < water + 1.5:
+				best = maxf(best, 1.0 - ring / 60.0)
+	return -80.0 if best <= 0.0 else lerpf(-26.0, -9.0, best)
