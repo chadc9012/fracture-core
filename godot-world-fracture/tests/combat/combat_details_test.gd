@@ -103,7 +103,7 @@ func _run() -> void:
 		var c := crate.box.get_center()
 		st.operator.position = Vector3(c.x, 0.18, c.z + 7.0)
 		st.operator.velocity = Vector3.ZERO
-		for i in 120:
+		for i in 320:     # long enough to reload once (the AUTO frame's damage per bolt fell with the Dec 5 balance)
 			st.operator.recoil = 0.0     # a player pulls down against the kick
 			gp.aim_at(crate, st.cam)
 			gp.step(0.05, st.cam, true, false, 0.0)

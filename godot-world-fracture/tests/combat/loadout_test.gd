@@ -26,7 +26,8 @@ func _run() -> void:
 		ok(slot != "" and Weapons.ammo_of(f) == want, "%s goes in %s and fires %s ammo" % [f, slot, Weapons.ammo_of(f)])
 	var wrong: Array = []
 	for w in Gear.data().get("weapons", []):
-		if String(w.slot) in Gear.SLOT_FRAMES and String(w.frame) not in (Gear.SLOT_FRAMES[String(w.slot)] as Array):
+		# a frame family can move a gun to another ammo's slot (a linear fusion, a drum launcher: heavy; weapons.gd ARCHETYPES)
+		if String(w.slot) in Gear.SLOT_FRAMES and Gear.slot_for_frame(String(w.frame), String(w.get("arch", ""))) != String(w.slot):
 			wrong.append(w.name)
 	ok(wrong.is_empty(), "every catalogue gun sits in its frame's slot %s" % str(wrong.slice(0, 5)))
 	ok(Gear.SLOT_NAME.secondary == "Special", "the second slot reads SPECIAL")
@@ -102,7 +103,7 @@ func _run() -> void:
 	ok(gp.bricks.size() == 2, "an unlucky one drops none")
 	p.global_position = Vector3(0, 0, -4)
 	gp.step(0.016, null, false, false, 0.0)
-	ok(sn.reserve == Weapons.brick_rounds("SNIPER") and gp.bricks.is_empty(), "walking over them: the special's brick into the sniper (%d), both taken" % sn.reserve)
+	ok(sn.reserve == Weapons.brick_rounds(sn.frame, sn.arch) and gp.bricks.is_empty(), "walking over them: the special's brick into the sniper (%d), both taken" % sn.reserve)
 	sn.reserve = int(Weapons.FRAMES.SNIPER.reserve)
 	ok(not gp.take_brick("special"), "a full special leaves a brick on the ground")
 	print("loadout test: %d failed" % fails)
