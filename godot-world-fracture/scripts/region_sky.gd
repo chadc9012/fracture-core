@@ -23,6 +23,12 @@ uniform vec3 cloud_dark : source_color;
 uniform vec3 cloud_lit : source_color;
 uniform float cloud_scale = 1.3;
 uniform float streak = 0.0;                // stretch the clouds into bands (sunset)
+// a photographed sky blended in (vfx/hdri_sky.gd, Dec 6): the panorama, how much of it, its turn, its brightness
+uniform sampler2D pano : filter_linear, repeat_enable;
+uniform float pano_amt = 0.0;
+uniform float pano_rot = 0.0;
+uniform float pano_gain = 0.55;
+uniform float pano_tint = 0.3;             // how far the style's horizon colour grades the photograph
 float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
@@ -59,6 +65,14 @@ void sky() {
 		vec3 cc = mix(cloud_dark, cloud_lit, lit) + glow * glow_amt * pow(1.0 - d.y, 6.0) * 0.6;
 		cc = mix(cc, horizon, t * 0.45);   // the far deck fades into the horizon haze
 		c = mix(c, cc, cl);
+		if (pano_amt > 0.0) {
+			vec2 pu = vec2(fract(atan(d.x, -d.z) / 6.2831853 + 0.5 + pano_rot), acos(clamp(d.y, -1.0, 1.0)) / 3.14159265);
+			vec3 pc = min(texture(pano, pu).rgb * pano_gain, vec3(6.0));
+			float hl = max(dot(horizon, vec3(0.299, 0.587, 0.114)), 0.05);
+			pc *= mix(vec3(1.0), horizon / hl, pano_tint);
+			c = mix(c, pc + glow * glow_amt * pow(1.0 - d.y, 12.0), pano_amt);
+			cl *= 1.0 - pano_amt;
+		}
 		c = mix(c, mc, disc * (1.0 - cl * 0.8));
 		c += light_col * 3.0 * sd * (1.0 - cl * 0.9);
 		COLOR = c;
@@ -87,6 +101,11 @@ static func make(look: String, s: Dictionary, light_dir: Vector3) -> ShaderMater
 			p.merge({"sun_disc": 1.0, "cover": 0.42, "cloud_dark": Color("#5b3046"), "cloud_lit": Color("#ffb070"), "cloud_scale": 0.8, "streak": 0.8}, true)
 		"day":
 			p.merge({"sun_disc": 1.0, "cover": 0.34, "cloud_dark": Color("#9aa8b8"), "cloud_lit": Color("#ffffff"), "cloud_scale": 1.0}, true)
+	# the photographed sky under it (vfx/hdri_sky.gd): a style may name its own ("hdri"), or none ("hdri": "")
+	var Hdri := preload("res://scripts/vfx/hdri_sky.gd")
+	var pano_name := String(s.get("hdri", Hdri.FOR_LOOK.get(look, "")))
+	if pano_name != "":
+		p.merge(Hdri.params(pano_name, light_dir, float(s.get("hdri_amt", Hdri.AMOUNT.get(look, 0.8)))), true)
 	for k in s.get("sky_set", {}):
 		p[k] = s.sky_set[k]
 	for k in p:

@@ -1293,6 +1293,11 @@ uniform vec3 zenith : source_color = vec3(0.13, 0.34, 0.72);
 uniform vec3 horizon : source_color = vec3(0.62, 0.78, 0.95);
 uniform vec3 ground : source_color = vec3(0.30, 0.31, 0.33);
 uniform float cover = 0.48;
+// the photographed sky under the painted one (vfx/hdri_sky.gd, Dec 6), turned so its sun sits on LIGHT0
+uniform sampler2D pano : filter_linear, repeat_enable;
+uniform float pano_amt = 0.0;
+uniform float pano_sun_u = 0.6;
+uniform float pano_gain = 0.6;
 float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
@@ -1312,12 +1317,26 @@ void sky() {
 		float shade = fbm(uv + sd.xz * 0.25);
 		vec3 cc = mix(vec3(1.0), vec3(0.72, 0.76, 0.84), clamp((shade - cl * 0.4) * 1.2, 0.0, 1.0));
 		cl *= smoothstep(0.0, 0.08, d.y);
-		COLOR = mix(c, cc * (1.0 + 0.25 * sun), cl * 0.9);
+		vec3 painted = mix(c, cc * (1.0 + 0.25 * sun), cl * 0.9);
+		if (pano_amt > 0.0) {
+			float rot = pano_sun_u - (atan(sd.x, -sd.z) / 6.2831853 + 0.5);
+			vec2 pu = vec2(fract(atan(d.x, -d.z) / 6.2831853 + 0.5 + rot), acos(clamp(d.y, -1.0, 1.0)) / 3.14159265);
+			vec3 pc = min(texture(pano, pu).rgb * pano_gain, vec3(8.0));
+			painted = mix(painted, pc + LIGHT0_COLOR * pow(sun, 900.0) * 30.0, pano_amt);
+		}
+		COLOR = painted;
 	}
 }
 """
 	var m := ShaderMaterial.new()
 	m.shader = sh
+	var Hdri := preload("res://scripts/vfx/hdri_sky.gd")
+	var pn := "kloofendal_48d_partly_cloudy_puresky"
+	var pt: Texture2D = Hdri.texture(pn) if OS.get_environment("NOHDRI") != "1" else null
+	if pt:
+		m.set_shader_parameter("pano", pt)
+		m.set_shader_parameter("pano_amt", 0.85)
+		m.set_shader_parameter("pano_sun_u", float(Hdri.SUN_U[pn]))
 	return m
 
 # --------------------------------------------------------------------------------------------- materials
@@ -1352,7 +1371,8 @@ void fragment() {
 	float g = dot(texture(grain, p * 0.28).rgb, vec3(0.33)) * 1.6;
 	float puddle = smoothstep(0.52, 0.62, texture(puddle_noise, p * 0.018).r * 0.8 + texture(puddle_noise, p * 0.07).r * 0.3);
 	float wetness = clamp(wet * 0.55 + puddle * wet, 0.0, 1.0);
-	vec3 base = vec3(0.075, 0.078, 0.085) * (0.75 + 0.5 * g);
+	// the photographed asphalt's own colour, graded to a dark road (Dec 6 realism pass: clean_asphalt)
+	vec3 base = mix(vec3(0.075, 0.078, 0.085) * (0.75 + 0.5 * g), texture(grain, p * 0.28).rgb * 0.42, 0.65);
 	ALBEDO = mix(base, base * 0.55, wetness);
 	ROUGHNESS = mix(0.86, 0.05, wetness);
 	SPECULAR = mix(0.4, 0.75, wetness);
@@ -1363,10 +1383,11 @@ void fragment() {
 	var m := ShaderMaterial.new()
 	m.shader = sh
 	m.set_shader_parameter("puddle_noise", _noise_tex(0.004, 4, 512))
-	# real asphalt (Poly Haven asphalt_02) for the grain and its bump; noise if the set is missing
-	if ResourceLoader.exists("res://textures/pbr/asphalt_02_diff.jpg"):
-		m.set_shader_parameter("grain", load("res://textures/pbr/asphalt_02_diff.jpg"))
-		m.set_shader_parameter("grain_n", load("res://textures/pbr/asphalt_02_nor.jpg"))
+	# real asphalt (Poly Haven clean_asphalt, Dec 6; asphalt_02 before) for the grain and its bump; noise if missing
+	var road_set := "clean_asphalt" if ResourceLoader.exists("res://textures/pbr/clean_asphalt_diff.jpg") else "asphalt_02"
+	if ResourceLoader.exists("res://textures/pbr/%s_diff.jpg" % road_set):
+		m.set_shader_parameter("grain", load("res://textures/pbr/%s_diff.jpg" % road_set))
+		m.set_shader_parameter("grain_n", load("res://textures/pbr/%s_nor.jpg" % road_set))
 	else:
 		m.set_shader_parameter("grain", _noise_tex(0.09, 3, 512))
 		m.set_shader_parameter("grain_n", _noise_tex(0.09, 3, 512, true))
@@ -1404,10 +1425,16 @@ void fragment() {
 """
 	var m := ShaderMaterial.new()
 	m.shader = sh
-	m.set_shader_parameter("grain", _noise_tex(0.12, 3, 256))
-	if ResourceLoader.exists("res://textures/pbr/brushed_concrete_nor.jpg"):
-		m.set_shader_parameter("grain_n", load("res://textures/pbr/brushed_concrete_nor.jpg"))
+	# the slabs' grain and bump from real concrete paving (Poly Haven concrete_pavement, Dec 6)
+	if ResourceLoader.exists("res://textures/pbr/concrete_pavement_diff.jpg"):
+		m.set_shader_parameter("grain", load("res://textures/pbr/concrete_pavement_diff.jpg"))
+		m.set_shader_parameter("grain_n", load("res://textures/pbr/concrete_pavement_nor.jpg"))
 		m.set_shader_parameter("has_n", true)
+	else:
+		m.set_shader_parameter("grain", _noise_tex(0.12, 3, 256))
+		if ResourceLoader.exists("res://textures/pbr/brushed_concrete_nor.jpg"):
+			m.set_shader_parameter("grain_n", load("res://textures/pbr/brushed_concrete_nor.jpg"))
+			m.set_shader_parameter("has_n", true)
 	return m
 
 static func flat(c: Color, rough := 0.8, metal := 0.0, emit := 0.0) -> StandardMaterial3D:

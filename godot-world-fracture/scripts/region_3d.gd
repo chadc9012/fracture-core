@@ -1051,9 +1051,9 @@ func _build_ground() -> void:
 	# real ground detail (terrain3d.gdshader `detail`); the lowest phone tier keeps the plain palette
 	if ResourceLoader.exists("res://textures/terrain_detail.jpg"):
 		mat.set_shader_parameter("detail", load("res://textures/terrain_detail.jpg"))
-		mat.set_shader_parameter("detail_mean", PackedVector3Array([Vector3(0.416, 0.352, 0.264), Vector3(0.395, 0.329, 0.201),
-			Vector3(0.509, 0.448, 0.358), Vector3(0.384, 0.335, 0.285), Vector3(0.575, 0.503, 0.418), Vector3(0.536, 0.513, 0.468),
-			Vector3(0.319, 0.294, 0.261), Vector3(0.579, 0.517, 0.454)]))
+		mat.set_shader_parameter("detail_mean", PackedVector3Array([Vector3(0.416, 0.352, 0.265), Vector3(0.396, 0.329, 0.201),
+			Vector3(0.507, 0.447, 0.357), Vector3(0.385, 0.336, 0.286), Vector3(0.575, 0.503, 0.418), Vector3(0.536, 0.513, 0.468),
+			Vector3(0.513, 0.412, 0.316), Vector3(0.579, 0.517, 0.454)]))   # tools/build_terrain_detail.py (Dec 6: 1K layers, rock_face_03 cliffs)
 		mat.set_shader_parameter("detail_on", 0.0 if Phone.tier() == "low" else 1.0)
 	var bake := TerrainBake.texture(map_id)
 	if bake != null and Phone.tier() != "low":
