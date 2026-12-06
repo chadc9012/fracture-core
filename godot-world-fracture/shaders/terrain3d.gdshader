@@ -202,7 +202,9 @@ void fragment() {
 		float breathe = 0.85 + 0.15 * sin(TIME * 1.3 + vnoise(w * 0.02) * 6.0);
 		// magma (the crater, the pools) is mostly molten with crust rafts floating on it — it was solid white-hot and
 		// blew out the whole crater (Nov 18, against the owner's volcano photo: dark rock, orange-red seams)
-		float hot = cover == i_magma ? mix(0.15, 0.85, smoothstep(0.55, 0.95, seam)) * breathe
+		// (Dec 6, the owner's picture 18, docs/reference/world-dec6: black crust with the glow only in its cracks — the
+		// pools read as one orange sheet across the land; now crust with bright seams, a little heat everywhere)
+		float hot = cover == i_magma ? mix(0.03, 0.9, smoothstep(0.72, 0.96, seam)) * breathe
 			: max(smoothstep(0.8, 0.97, seam), smoothstep(0.86, 0.99, v)) * breathe;
 		vec3 crust = vec3(0.07, 0.05, 0.05) * (0.8 + 0.4 * vnoise(fl * 3.0));
 		c = mix(crust, vec3(0.95, 0.38, 0.1), hot);
