@@ -4,6 +4,8 @@ extends SceneTree
 ## models that are in the build.
 ##   godot --headless --path godot-world-fracture --script res://tests/city/ph_props_test.gd
 const PhProps := preload("res://scripts/city/ph_props.gd")
+## the scanned outcrops (World look, the race venues' slopes): house-sized on purpose
+const ROCKS := ["mountainside", "namaqualand_cliff_01"]
 var failed := 0
 
 func ok(c: bool, w: String) -> void:
@@ -25,7 +27,7 @@ func _initialize() -> void:
 		for mi in n.find_children("*", "MeshInstance3D", true, false):
 			var m := (mi as MeshInstance3D).get_active_material(0) as BaseMaterial3D
 			textured = textured or (m != null and m.albedo_texture != null)
-		ok(textured and absf(ab.position.y) < 0.02 and ab.size.y > 0.02 and ab.size.y < 8.0, "%s: textured, feet on the ground, %.2f m tall" % [d, ab.size.y])
+		ok(textured and absf(ab.position.y) < 0.02 and ab.size.y > 0.02 and ab.size.y < (30.0 if d in ROCKS else 8.0), "%s: textured, feet on the ground, %.2f m tall" % [d, ab.size.y])
 		n.free()
 	# the variant packs split
 	var whole := PhProps.make("fire_hydrant")
