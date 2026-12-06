@@ -89,8 +89,8 @@ static func beacons(parent: Node3D, points: Array) -> Array:
 	for pt: Vector3 in points:
 		var b := MeshInstance3D.new()
 		var sm := SphereMesh.new()
-		sm.radius = 0.28
-		sm.height = 0.56
+		sm.radius = 0.55
+		sm.height = 1.1
 		b.mesh = sm
 		b.material_override = red
 		b.position = pt
@@ -98,8 +98,8 @@ static func beacons(parent: Node3D, points: Array) -> Array:
 		parent.add_child(b)
 		var l := OmniLight3D.new()
 		l.light_color = Color(1.0, 0.15, 0.1)
-		l.light_energy = 1.2
-		l.omni_range = 6.0
+		l.light_energy = 2.0
+		l.omni_range = 9.0
 		b.add_child(l)
 		out.append(b)
 	return out

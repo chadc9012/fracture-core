@@ -247,12 +247,13 @@ func set_night(on: bool) -> void:
 		_env.sky.sky_material = load("res://scripts/region_sky.gd").make("sunset", { "top": "#140f2e", "hor": "#c4603c", "fog": "#3a2a3a", "sun_col": "#ff8a50",
 			"sky_set": { "cover": 0.3, "cloud_dark": Color("#24182e"), "cloud_lit": Color("#e07a4a"), "streak": 0.5 } },
 			Basis.from_euler(dusk_rot * PI / 180.0).z)
-		_env.ambient_light_energy = 0.3
+		_env.ambient_light_energy = 0.22
 		_env.fog_light_color = Color(0.2, 0.14, 0.2)
 		_env.tonemap_exposure = 1.0
 		_sun.rotation_degrees = dusk_rot
-		_sun.light_energy = 0.45
-		_sun.light_color = Color(1.0, 0.55, 0.36)
+		# (the ridges stand dark against the sky in the picture: only a rim of the last light on them)
+		_sun.light_energy = 0.2
+		_sun.light_color = Color(1.0, 0.5, 0.4)
 		if _night_lights.is_empty():
 			var spots := [Vector3(GATE_X + 10, 12, GATE_Z - 8), TOWER + Vector3(0, 14, 14), Vector3(GATE_X + 14, 12, 52),
 				Vector3(HANGAR_X + 30, 12, HANGAR_Z[1]), Vector3(HANGAR_X + 30, 12, HANGAR_Z[3]), Vector3(30, 12, -52), Vector3(RUNWAY_X, 10, 200)]
@@ -283,11 +284,11 @@ func set_night(on: bool) -> void:
 				_night_dress.append(beam)
 				_night_dress.append(_box(Vector3(0.35, at.y, 0.35), Vector3(at.x, at.y * 0.5, at.z), mast))
 				_night_dress.append(_box(Vector3(1.6, 0.5, 0.9), at + Vector3(0, 0.3, 0), lamp))
-			# red beacons on the hangar fronts' top corners and the tower's top
+			# red beacons either side of each hangar's doors (the arched roofs give no corner to sit on) and on the tower
 			var pts: Array = [TOWER + Vector3(0, TOWER_H + 0.6, 0)]
 			for z in HANGAR_Z:
 				for sz in [-1.0, 1.0]:
-					pts.append(Vector3(HANGAR_X + 28.3, 14.0, z + sz * 31.0))
+					pts.append(Vector3(HANGAR_X + 29.0, 3.2, z + sz * 22.0))
 			_beacons = FortPad.beacons(world, pts)
 			_night_dress.append_array(_beacons)
 			# the hangar mouths: warm light spilling out of the open doors onto the apron
@@ -1342,7 +1343,7 @@ func _process(dt: float) -> void:
 	if night and not _beacons.is_empty():
 		var on := fmod(Time.get_ticks_msec() / 1000.0, 1.6) < 0.9
 		for b: Node3D in _beacons:
-			b.visible = on
+			(b.get_child(0) as Light3D).light_energy = 2.0 if on else 0.4
 	dt = minf(dt, 0.05)
 	if _wasted > 0.0:
 		_wasted -= dt
