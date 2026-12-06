@@ -134,6 +134,13 @@ func _environment() -> void:
 	var w: Array = WORLD.get(env_id, [])
 	if not w.is_empty() and GroundKit.has_sky(String(w[0])):
 		env.sky = GroundKit.sky(String(w[0]), float(w[1]))
+		# the photographed sky lights the scene as well: the sun and the ambient come down to match it, the sun's
+		# colour moves toward white (a tinted sun on top of a real sky turned the mountain gold and the coast white)
+		if not bool(ev.night):
+			sun.light_energy = float(ev.sun_e) * 0.6
+			sun.light_color = (ev.sun as Color).lerp(Color(1, 0.97, 0.92), 0.5)
+			env.ambient_light_energy = 0.55
+			env.tonemap_exposure = 0.92
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	env.ambient_light_energy = 1.4 if bool(ev.night) else 0.9
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
@@ -510,7 +517,8 @@ func _scenery() -> void:
 			_scatter(_rock_mesh(Color(0.6, 0.4, 0.28)), 80.0, track.width * 0.5 + 10.0, 140.0, Vector3(2, 2, 2), Vector3(8, 8, 8), false, true)
 			_scatter(_cactus_mesh(), 70.0, track.width * 0.5 + 8.0, 60.0, Vector3(0.8, 0.8, 0.8), Vector3(1.3, 1.5, 1.3))
 		"mountain":
-			_trees("conifer", 14.0, track.width * 0.5 + 7.0, 140.0, 11.0, 21.0)
+			_trees("conifer", 7.0, track.width * 0.5 + 5.0, 120.0, 11.0, 22.0)
+			_trees("conifer", 16.0, track.width * 0.5 + 40.0, 260.0, 14.0, 26.0)
 			_scatter(_rock_mesh(Color(0.42, 0.36, 0.3)), 45.0, track.width * 0.5 + 6.0, 120.0, Vector3(2, 2, 2), Vector3(7, 7, 7), false, true)
 			_scatter(_rock_mesh(Color(0.42, 0.36, 0.3)), 70.0, track.width * 0.5 + 9.0, 160.0, Vector3(1.5, 1.5, 1.5), Vector3(5, 5, 5), false, true)
 			# outcrops on the slopes: the scanned mountainside and cliff, house-sized

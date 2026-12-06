@@ -17,11 +17,11 @@ const SKY := "res://textures/sky/"
 
 ## look -> [flat ground set, steep rock set, metres per tile, tint]
 const LOOKS := {
-	"grass": ["aerial_grass_rock", "cliff_side", 9.0, Color(1, 1, 1)],
+	"grass": ["aerial_grass_rock", "cliff_side", 9.0, Color(0.82, 0.92, 0.78)],
 	"meadow": ["sparse_grass", "rock_ground", 6.0, Color(1, 1, 1)],
 	"dry": ["dry_ground_rocks", "rock_ground", 6.0, Color(1.05, 0.98, 0.9)],
 	"snow": ["snow_02", "dark_rock", 7.0, Color(1, 1, 1)],
-	"beach": ["aerial_beach_01", "cliff_side", 8.0, Color(1, 1, 1)],
+	"beach": ["aerial_beach_01", "cliff_side", 8.0, Color(0.88, 0.84, 0.76)],
 	"forest": ["forest_ground_05", "cliff_side", 5.0, Color(1, 1, 1)],
 	"lava": ["dark_rock", "dark_rock", 6.0, Color(0.7, 0.66, 0.66)],
 	"rock": ["cliff_side", "cliff_side", 6.0, Color(1, 1, 1)],
