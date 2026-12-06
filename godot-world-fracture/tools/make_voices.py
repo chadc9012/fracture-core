@@ -18,6 +18,7 @@ Usage: python3 tools/make_voices.py <piper voices dir> [--force] [--only ID_PREF
 Re-running skips lines whose .ogg exists (unless --force). Every run first relinks: ids are positions, and a take is
 moved with its text when lines are written in (relink), never left under an id that now says something else.
 """
+import shutil
 import json, os, re, subprocess, sys, tempfile, wave
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
