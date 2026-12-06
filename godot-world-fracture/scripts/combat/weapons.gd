@@ -40,17 +40,37 @@ const FRAMES := {
 	"BOW": { "name": "Combat Bow", "model": "", "damage": 5.2, "fire_rate": 0.25, "burst": 1, "burst_gap": 0.0, "spread": 0.004, "ads_spread": 0.3, "recoil": 0.02, "mag": 1, "reserve": 40, "reload": 0.0,
 		"range_full": 60.0, "range_end": 110.0, "range_floor": 0.8, "precision": 2.0, "muzzle_dz": 0.0, "stability": 80, "handling": 65, "pattern": 96, "zoom": 0.6, "category": "Bow", "perks": ["archers_tempo", "firefly", "outlaw"],
 		"draw": 0.6, "label": "Draw and release · silent" },
+	# the owner's Dec 5 list ("swords lightsabors shotguns combat shotguns automatic shotguns auto rifles light mechine
+	# guns rocket launchers grenade launcher rail guns mini guns snipers heavy snipers and other futuristic weapons from
+	# destiny"): the frames the game did not have yet. `spin` is a minigun's spool-up (seconds held before it fires);
+	# `pierce` is how many bodies one bolt goes through (gunplay.gd _fire_one)
+	"COMBAT_SHOTGUN": { "name": "Combat Shotgun", "model": "shotgun-combat.glb", "damage": 0.72, "pellets": 8, "fire_rate": 0.3, "burst": 1, "burst_gap": 0.0, "spread": 0.07, "ads_spread": 0.75, "recoil": 0.032, "mag": 8, "reserve": 48, "reload": 2.6,
+		"range_full": 9.0, "range_end": 22.0, "range_floor": 0.2, "precision": 1.15, "muzzle_dz": 0.0, "stability": 42, "handling": 66, "pattern": 80, "zoom": 0.9, "category": "Combat Shotgun", "perks": ["trench_barrel", "rampage", "subsistence", "outlaw"], "label": "Semi-auto · fast follow-ups" },
+	"AUTO_SHOTGUN": { "name": "Auto Shotgun", "model": "shotgun-auto.glb", "damage": 0.5, "pellets": 7, "fire_rate": 0.16, "burst": 1, "burst_gap": 0.0, "spread": 0.08, "ads_spread": 0.8, "recoil": 0.026, "mag": 12, "reserve": 48, "reload": 3.0,
+		"range_full": 7.0, "range_end": 18.0, "range_floor": 0.2, "precision": 1.1, "muzzle_dz": 0.0, "stability": 38, "handling": 55, "pattern": 70, "zoom": 0.9, "category": "Auto Shotgun", "perks": ["rampage", "subsistence", "kill_clip", "trench_barrel"], "label": "Drum-fed · full auto, close" },
+	"PULSE": { "name": "Pulse Rifle", "model": "pulse-rifle.glb", "damage": 0.9, "fire_rate": 0.32, "burst": 3, "burst_gap": 0.06, "spread": 0.022, "ads_spread": 0.3, "recoil": 0.009, "mag": 36, "reserve": 216, "reload": 1.8,
+		"range_full": 36.0, "range_end": 64.0, "range_floor": 0.7, "precision": 1.6, "muzzle_dz": 0.0, "stability": 66, "handling": 60, "pattern": 84, "zoom": 0.7, "category": "Pulse Rifle", "perks": ["rapid_hit", "kill_clip", "rampage", "outlaw"], "label": "Three-round burst · mid range" },
+	"TRACE": { "name": "Trace Rifle", "model": "trace-rifle.glb", "damage": 0.4, "fire_rate": 0.045, "burst": 1, "burst_gap": 0.0, "spread": 0.004, "ads_spread": 0.5, "recoil": 0.001, "mag": 90, "reserve": 180, "reload": 2.2,
+		"range_full": 30.0, "range_end": 55.0, "range_floor": 0.6, "precision": 1.3, "muzzle_dz": 0.0, "stability": 95, "handling": 60, "pattern": 98, "zoom": 0.8, "category": "Trace Rifle", "perks": ["rampage", "subsistence", "dragonfly", "kill_clip"], "label": "Continuous beam · no recoil" },
+	"HEAVY_SNIPER": { "name": "Heavy Sniper", "model": "sniper-am.glb", "damage": 11.0, "pierce": 2, "fire_rate": 1.5, "burst": 1, "burst_gap": 0.0, "spread": 0.07, "ads_spread": 0.05, "recoil": 0.11, "mag": 3, "reserve": 12, "reload": 3.2,
+		"range_full": 220.0, "range_end": 350.0, "range_floor": 0.95, "precision": 2.6, "muzzle_dz": 0.372, "stability": 30, "handling": 20, "pattern": 94, "zoom": 0.22, "category": "Heavy Sniper", "perks": ["box_breathing", "firefly", "outlaw", "snapshot"], "label": "Anti-materiel · through two bodies" },
+	"RAILGUN": { "name": "Railgun", "model": "railgun.glb", "damage": 14.0, "pierce": 4, "charge": 0.7, "fire_rate": 1.4, "burst": 1, "burst_gap": 0.0, "spread": 0.003, "ads_spread": 0.5, "recoil": 0.09, "mag": 3, "reserve": 12, "reload": 3.0,
+		"range_full": 300.0, "range_end": 400.0, "range_floor": 1.0, "precision": 1.8, "muzzle_dz": 0.2, "stability": 45, "handling": 25, "pattern": 99, "zoom": 0.45, "category": "Railgun", "perks": ["firefly", "backup_plan", "rampage"], "label": "Charge · a slug through four bodies" },
+	"MINIGUN": { "name": "Minigun", "model": "minigun.glb", "damage": 0.55, "spin": 0.6, "fire_rate": 0.035, "burst": 1, "burst_gap": 0.0, "spread": 0.05, "ads_spread": 0.6, "recoil": 0.004, "mag": 240, "reserve": 240, "reload": 4.2,
+		"range_full": 30.0, "range_end": 60.0, "range_floor": 0.6, "precision": 1.2, "muzzle_dz": 0.1, "stability": 75, "handling": 10, "pattern": 60, "zoom": 0.85, "category": "Minigun", "perks": ["rampage", "subsistence", "dragonfly"], "label": "Spins up · a wall of lead" },
 }
 const ORDER := ["AUTO", "SNIPER", "FUSION", "SMG", "SHOTGUN", "SIDEARM", "LMG", "HEAVY"]
 ## every frame a gear item can fire as (ORDER is the bare kit a view starts with)
-const ALL := ["AUTO", "SNIPER", "FUSION", "SMG", "SHOTGUN", "SIDEARM", "LMG", "HEAVY", "PISTOL", "MARKSMAN", "ROCKET", "GL", "BOW"]
+const ALL := ["AUTO", "SNIPER", "FUSION", "SMG", "SHOTGUN", "SIDEARM", "LMG", "HEAVY", "PISTOL", "MARKSMAN", "ROCKET", "GL", "BOW",
+	"COMBAT_SHOTGUN", "AUTO_SHOTGUN", "PULSE", "TRACE", "HEAVY_SNIPER", "RAILGUN", "MINIGUN"]
 
 ## Destiny's three ammo types (owner, Dec 3: "gun load out should be like destiny"), by frame: PRIMARY (white) never
 ## runs dry, SPECIAL (green) and HEAVY (purple) come from the bricks foes drop (gunplay.gd). The gear's slots follow the
 ## same split (gear_store.gd SLOT_FRAMES: primary / special / heavy).
 const AMMO_OF := { "AUTO": "primary", "SMG": "primary", "SIDEARM": "primary", "PISTOL": "primary", "MARKSMAN": "primary",
 	"BOW": "primary", "SHOTGUN": "special", "SNIPER": "special", "FUSION": "special", "GL": "special", "LMG": "heavy",
-	"HEAVY": "heavy", "ROCKET": "heavy" }
+	"HEAVY": "heavy", "ROCKET": "heavy", "PULSE": "primary", "COMBAT_SHOTGUN": "special", "AUTO_SHOTGUN": "special",
+	"TRACE": "special", "HEAVY_SNIPER": "heavy", "RAILGUN": "heavy", "MINIGUN": "heavy" }
 const AMMO_COLOR := { "primary": Color(0.93, 0.93, 0.9), "special": Color(0.35, 0.95, 0.45), "heavy": Color(0.72, 0.42, 1.0) }
 
 static func ammo_of(frame: String) -> String:
@@ -105,6 +125,8 @@ static func frame_for(item: Dictionary) -> String:
 	var f := known(String(item.get("frame", "AUTO")))
 	if cls in ["bow", "crossbow"]:
 		return "BOW"
+	if f == "ROCKET":
+		return "ROCKET"
 	if cls == "launcher" or name.contains(" gl") or name.ends_with("gl"):
 		return "GL"
 	if String(item.get("slot", "")) == "heavy" and (name.contains("rocket") or name.contains("cataclysm") or name.contains("ender") or name.contains("launcher")):
@@ -240,6 +262,7 @@ class Gun:
 	var reload_full := 0.0       # this reload's whole length, for its animation
 	var charge := 0.0            # a bow's draw, seconds
 	var spool := 0.0             # a fusion rifle's charge, seconds
+	var spin := 0.0              # a minigun's barrels, seconds of spool (0..def.spin)
 	var last_charge := 1.0       # the released draw, 0..1 (damage scales with it)
 	var _was_trigger := false
 	var _stacks := 0             # rampage
@@ -377,6 +400,12 @@ class Gun:
 				spool = 0.0
 			else:
 				spool = 0.0
+				return shots
+		# a minigun spools up while the trigger is held and only fires once the barrels are up to speed; it spools down
+		# twice as fast when let go
+		if def().has("spin"):
+			spin = clampf(spin + (dt if trigger else -dt * 2.0), 0.0, float(def().spin))
+			if spin < float(def().spin):
 				return shots
 		if trigger and cool <= 0.0:
 			cool = float(def().fire_rate)

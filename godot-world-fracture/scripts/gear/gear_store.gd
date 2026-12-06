@@ -17,9 +17,9 @@ const SLOT_NAME := { "primary": "Primary", "secondary": "Special", "heavy": "Hea
 ## green-ammo guns (shotguns, snipers, fusion rifles, grenade launchers), the HEAVY slot the purple-ammo ones (machine
 ## guns, heavy cannons, rockets). An item's slot follows its frame: the catalogue and old saves are sorted on load.
 const SLOT_FRAMES := {
-	"primary": ["AUTO", "SMG", "SIDEARM", "PISTOL", "MARKSMAN", "BOW"],
-	"secondary": ["SHOTGUN", "SNIPER", "FUSION", "GL"],
-	"heavy": ["LMG", "HEAVY", "ROCKET"],
+	"primary": ["AUTO", "SMG", "SIDEARM", "PISTOL", "MARKSMAN", "BOW", "PULSE"],
+	"secondary": ["SHOTGUN", "SNIPER", "FUSION", "GL", "COMBAT_SHOTGUN", "AUTO_SHOTGUN", "TRACE"],
+	"heavy": ["LMG", "HEAVY", "ROCKET", "HEAVY_SNIPER", "RAILGUN", "MINIGUN"],
 }
 ## the ammo each slot fires, and its colour on the HUD and the bricks (white / green / purple)
 const AMMO := { "primary": "primary", "secondary": "special", "heavy": "heavy" }
@@ -316,6 +316,9 @@ static func model_for(it: Dictionary) -> String:
 		pick = str(_wm.exotic.file)
 	else:
 		var key := "melee" if str(it.get("slot", "")) == "melee" else str(it.get("frame", ""))
+		# a melee class with models of its own (the energy blade, Dec 5) shows one of those
+		if key == "melee" and (_wm.get("frames", {}) as Dictionary).has("melee:" + str(it.get("cls", ""))):
+			key = "melee:" + str(it.get("cls", ""))
 		var list: Array = (_wm.get("frames", {}) as Dictionary).get(key, [])
 		var have: Array = list.filter(func(m: Variant) -> bool: return ResourceLoader.exists(WEAPON_DIR + str(m)))
 		if not have.is_empty():

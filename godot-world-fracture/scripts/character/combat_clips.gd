@@ -394,7 +394,8 @@ const RELOADS := {
 ## the frames added Nov 22 reload like their nearest kin: the pistol works its slide like the hand cannon, the marksman
 ## rifle its bolt and box like the sniper, the rocket launcher loads from behind like the heavy cannon and the grenade
 ## launcher feeds shells one at a time like the shotgun
-const RELOAD_KIN := { "PISTOL": "SIDEARM", "MARKSMAN": "SNIPER", "ROCKET": "HEAVY", "GL": "SHOTGUN" }
+const RELOAD_KIN := { "PISTOL": "SIDEARM", "MARKSMAN": "SNIPER", "ROCKET": "HEAVY", "GL": "SHOTGUN", "COMBAT_SHOTGUN": "SHOTGUN",
+	"AUTO_SHOTGUN": "LMG", "PULSE": "AUTO", "TRACE": "AUTO", "HEAVY_SNIPER": "SNIPER", "RAILGUN": "SNIPER", "MINIGUN": "LMG" }
 static func reload_for(frame: String) -> Dictionary:
 	return RELOADS.get(RELOAD_KIN.get(frame, frame), RELOADS.AUTO)
 

@@ -10,7 +10,8 @@ const Sound := preload("res://scripts/audio/sound.gd")
 
 ## the shot cue per frame (audio/sfx, scripts/build-sfx.py)
 const SHOT_CUES := { "AUTO": "rifle", "SNIPER": "sniper", "FUSION": "fusion", "SMG": "smg", "SHOTGUN": "shotgun", "SIDEARM": "sidearm", "LMG": "lmg", "HEAVY": "heavy",
-	"PISTOL": "sidearm", "MARKSMAN": "sniper", "ROCKET": "", "GL": "", "BOW": "swing" }
+	"PISTOL": "sidearm", "MARKSMAN": "sniper", "ROCKET": "", "GL": "", "BOW": "swing", "COMBAT_SHOTGUN": "shotgun",
+	"AUTO_SHOTGUN": "shotgun", "PULSE": "rifle", "TRACE": "fusion", "HEAVY_SNIPER": "sniper", "RAILGUN": "heavy", "MINIGUN": "lmg" }
 const Weapons := preload("res://scripts/combat/weapons.gd")
 const Grenades := preload("res://scripts/combat/grenades.gd")
 const CloseCombat := preload("res://scripts/combat/close_combat.gd")
@@ -1159,6 +1160,37 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 		Sound.sfx_at("headshot" if head else "hit", end, from, -3.0)
 		if hit_t.hp <= 0.0:
 			_down_target(hit_t, end, head)
+		# a railgun slug or a heavy sniper round goes on through: the next bodies along the same line, short of a wall
+		var pierce := int(g.def().get("pierce", 0))
+		if pierce > 0:
+			_pierce(from, dir, hit_t, pierce, dmg * 0.85)
+
+## the bodies behind the first one along a piercing bolt, up to `n` more, each taking `dmg` (body shots), stopping at a wall
+func _pierce(from: Vector3, dir: Vector3, first: Target, n: int, dmg: float) -> void:
+	var wall := 400.0
+	for b in obstacles:
+		var p: Variant = b.intersects_ray(from, dir)
+		if p != null and not (first and b == first.box):
+			var dd := from.distance_to(p)
+			if dd > from.distance_to(first.box.get_center()) + 0.5:
+				wall = minf(wall, dd)
+	var along: Array = []
+	for t in targets:
+		if t == first or not t.alive() or t.has_meta("cover_box") or t.has_meta("prop"):
+			continue
+		var p2: Variant = t.box.intersects_ray(from, dir)
+		if p2 != null and from.distance_to(p2) < wall:
+			along.append([from.distance_to(p2), t])
+	along.sort_custom(func(a, b): return a[0] < b[0])
+	for k in mini(n, along.size()):
+		var t2: Target = along[k][1]
+		t2.take(dmg, false, 1.5)
+		hits_landed += 1
+		hit.emit(t2, dmg, false)
+		var at: Vector3 = from + dir * float(along[k][0])
+		spark(at, true, Color(t2.get_meta("blood", Color(0.85, 0.1, 0.08))))
+		if t2.hp <= 0.0:
+			_down_target(t2, at, false)
 
 ## a foe down to a gun: the count, the sound, the resupply, the perks that feed on kills (and burst on precision ones)
 func _down_target(t: Target, at: Vector3, head: bool) -> void:
@@ -1188,7 +1220,7 @@ func _down_target(t: Target, at: Vector3, head: bool) -> void:
 ## Recoil control (Dec 3): crouched the kick is a fifth less (CoD's crouch-spray); and on top of the aim's kick a VISUAL
 ## kick that never moves the aim — the gun in hand punches back and its muzzle rises (`_gun_kick`), the camera rolls a
 ## hair (operator_player.gd visual_kick) — so a gun feels heavy without being harder to hold on target
-const GUN_PUNCH := { "SNIPER": 1.0, "SHOTGUN": 1.0, "HEAVY": 1.0, "FUSION": 0.8, "LMG": 0.55, "AUTO": 0.45, "SMG": 0.35, "SIDEARM": 0.6, "PISTOL": 0.6 }
+const GUN_PUNCH := { "HEAVY_SNIPER": 1.0, "RAILGUN": 1.0, "COMBAT_SHOTGUN": 0.9, "AUTO_SHOTGUN": 0.7, "MINIGUN": 0.4, "PULSE": 0.5, "TRACE": 0.15, "SNIPER": 1.0, "SHOTGUN": 1.0, "HEAVY": 1.0, "FUSION": 0.8, "LMG": 0.55, "AUTO": 0.45, "SMG": 0.35, "SIDEARM": 0.6, "PISTOL": 0.6 }
 var _gun_kick := 0.0
 ## the gun's sway (owner, Dec 5, after an ADS-sway sketch): turning the camera, the gun in hand trails the turn a touch
 ## and tilts into it, then springs back; a quarter of that down the sights so the aim stays steady
