@@ -15,7 +15,9 @@ var failed := 0
 
 ## the distance each frame is fought at (its job), metres
 const RANGE_OF := { "SHOTGUN": 6.0, "SMG": 10.0, "PISTOL": 12.0, "SIDEARM": 15.0, "FUSION": 12.0, "AUTO": 20.0, "LMG": 22.0,
-	"MARKSMAN": 35.0, "BOW": 30.0, "SNIPER": 50.0, "HEAVY": 25.0, "ROCKET": 25.0, "GL": 20.0 }
+	"MARKSMAN": 35.0, "BOW": 30.0, "SNIPER": 50.0, "HEAVY": 25.0, "ROCKET": 25.0, "GL": 20.0,
+	# the Dec 5 frames (weapons.gd)
+	"COMBAT_SHOTGUN": 7.0, "AUTO_SHOTGUN": 7.0, "PULSE": 25.0, "TRACE": 18.0, "HEAVY_SNIPER": 60.0, "RAILGUN": 55.0, "MINIGUN": 22.0 }
 
 func ok(cond: bool, what: String) -> void:
 	print(("ok   " if cond else "FAIL ") + what)
