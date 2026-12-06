@@ -12,6 +12,12 @@ extends Node3D
 
 const Track := preload("res://scripts/racing/track.gd")
 const PIECE := 500.0
+## computers (the desktop renderer): the owner's building shader on the concrete and walls, and shadows from all of it
+static var DESKTOP: bool = RenderingServer.get_current_rendering_method() == "forward_plus"
+const Grime := preload("res://shaders/building_triplanar_grime.gdshader")
+## wall material -> the Poly Haven surface it wears under the owner's grime shader
+const GRIME_WALLS := { "concrete": ["concrete_wall_008"], "white": ["grey_plaster"], "dark": ["dirty_concrete"],
+	"plaster": ["grey_plaster"], "corrugated": ["corrugated_iron"], "rust": ["factory_wall"], "stone": ["cracked_concrete_wall"] }
 const DRAW := 1600.0
 
 var v: Node3D          # pack_venue.gd
@@ -78,6 +84,11 @@ func frame(d: float, lat := 0.0, up := 0.0) -> Transform3D:
 func _mat(key: String) -> Material:
 	if _mats.has(key):
 		return _mats[key]
+	if DESKTOP and GRIME_WALLS.has(key):
+		var g := _grime(key)
+		if g:
+			_mats[key] = g
+			return g
 	var m := StandardMaterial3D.new()
 	var spec: Array = {
 		"concrete": [Color(0.55, 0.55, 0.53), 0.9, 0.0], "dark": [Color(0.2, 0.2, 0.22), 0.85, 0.0],
@@ -91,6 +102,8 @@ func _mat(key: String) -> Material:
 		"rust": [Color(0.5, 0.26, 0.14), 0.8, 0.3], "asphalt": [Color(0.12, 0.12, 0.13), 0.9, 0.0],
 		"grass": [Color(0.2, 0.34, 0.14), 0.95, 0.0], "seat": [Color(0.15, 0.3, 0.7), 0.6, 0.0],
 	}.get(key, [])
+	if DESKTOP and key == "seat":
+		spec = [Color(0.17, 0.18, 0.2), 0.45, 0.0]   # moulded grey seats, not a bright blue block
 	if not spec.is_empty():
 		m.albedo_color = spec[0]
 		m.roughness = spec[1]
@@ -114,6 +127,38 @@ func _mat(key: String) -> Material:
 			return gm
 	return m
 
+static var _noise: NoiseTexture2D
+static var _wall_only: ImageTexture
+## the owner's building shader (shaders/building_triplanar_grime.gdshader, Dec 6 17:07) on a wall: the Poly Haven surface,
+## his world-space grime heavier toward the ground, the zone mask all wall (these boxes have no windows or trim of their own)
+func _grime(key: String) -> ShaderMaterial:
+	var spec: Array = GRIME_WALLS[key]
+	var base := "res://textures/pbr/%s" % spec[0]
+	if not ResourceLoader.exists(base + "_diff.jpg"):
+		return null
+	if _noise == null:
+		var fn := FastNoiseLite.new()
+		fn.frequency = 0.012
+		fn.fractal_octaves = 4
+		_noise = NoiseTexture2D.new()
+		_noise.width = 512
+		_noise.height = 512
+		_noise.seamless = true
+		_noise.noise = fn
+		var img := Image.create(4, 4, false, Image.FORMAT_RGB8)
+		img.fill(Color(1, 0, 0))
+		_wall_only = ImageTexture.create_from_image(img)   # R = wall, no trim (G) or glass (B)
+	var m := ShaderMaterial.new()
+	m.shader = Grime
+	m.set_shader_parameter("wall_albedo_tex", load(base + "_diff.jpg"))
+	if ResourceLoader.exists(base + "_nor.jpg"):
+		m.set_shader_parameter("wall_normal_tex", load(base + "_nor.jpg"))
+	m.set_shader_parameter("grime_noise_tex", _noise)
+	m.set_shader_parameter("zone_mask_tex", _wall_only)
+	# his UV is base_uv = UV * uv_scale * 6; the faces carry metres, so one texture tile ~2.5 m
+	m.set_shader_parameter("uv_scale", 0.066)
+	return m
+
 ## a box `size` (x across, y up, z along) at the frame `t`, offset by `off` in it
 func box(size: Vector3, t: Transform3D, mat: String, off := Vector3.ZERO) -> void:
 	var xf := Transform3D(t.basis, t.origin + t.basis * off)
@@ -123,10 +168,34 @@ func box(size: Vector3, t: Transform3D, mat: String, off := Vector3.ZERO) -> voi
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		_st[key] = st
-	var bm := _box_mesh()
 	var org := Vector3((k.x + 0.5) * PIECE, 0, (k.y + 0.5) * PIECE)
+	if DESKTOP:
+		# real-metre UVs on every face, so the owner's building shader's wall texture keeps its size on any box
+		_metre_box(_st[key], size, Transform3D(xf.basis, xf.origin - org))
+		return
+	var bm := _box_mesh()
 	var scaled := Transform3D(xf.basis.scaled_local(size), xf.origin - org)
 	(_st[key] as SurfaceTool).append_from(bm, 0, scaled)
+
+## six faces of a `size` box at `t`, UV in metres along each face
+func _metre_box(st: SurfaceTool, size: Vector3, t: Transform3D) -> void:
+	var h := size * 0.5
+	# each face: its normal axis, and the two axes across it
+	for f in [[Vector3.RIGHT, Vector3.BACK, Vector3.UP], [Vector3.LEFT, Vector3.FORWARD, Vector3.UP], [Vector3.UP, Vector3.RIGHT, Vector3.BACK],
+			[Vector3.DOWN, Vector3.RIGHT, Vector3.FORWARD], [Vector3.BACK, Vector3.LEFT, Vector3.UP], [Vector3.FORWARD, Vector3.RIGHT, Vector3.UP]]:
+		var n: Vector3 = f[0]
+		var u: Vector3 = f[1]
+		var w: Vector3 = f[2]
+		var c := n * h
+		var hu := (u * h).length()
+		var hw := (w * h).length()
+		var q := [c - u * hu - w * hw, c + u * hu - w * hw, c + u * hu + w * hw, c - u * hu + w * hw]
+		var uv := [Vector2(0, 0), Vector2(hu * 2.0, 0), Vector2(hu * 2.0, -hw * 2.0), Vector2(0, -hw * 2.0)]
+		var wn := (t.basis * n).normalized()
+		for i in [0, 1, 2, 0, 2, 3]:
+			st.set_normal(wn)
+			st.set_uv(uv[i] + Vector2(t.origin.x + t.origin.z, t.origin.y) * 0.37)
+			st.add_vertex(t * (q[i] as Vector3))
 
 var _bm: BoxMesh
 func _box_mesh() -> BoxMesh:
@@ -157,13 +226,15 @@ func _commit() -> void:
 		if not pieces.has(k):
 			pieces[k] = ArrayMesh.new()
 		var st: SurfaceTool = _st[key]
+		if DESKTOP:
+			st.generate_tangents()
 		st.set_material(_mat(String(key[1])))
 		st.commit(pieces[k])
 	for k: Vector2i in pieces:
 		var mi := MeshInstance3D.new()
 		mi.mesh = pieces[k]
 		mi.position = Vector3((k.x + 0.5) * PIECE, 0, (k.y + 0.5) * PIECE)
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if DESKTOP else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.visibility_range_end = DRAW
 		mi.visibility_range_end_margin = 100.0
 		mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
@@ -580,7 +651,12 @@ func _pit(d0: float, d1: float) -> void:
 	_each(d0 + 20.0, d1 - 20.0, 13.0, func(d: float) -> void:
 		var t := frame(d)
 		box(Vector3(12.0, 6.0, 12.0), t, "white", Vector3(hw + 22.0, 3.0, 0))
-		box(Vector3(0.3, 4.6, 10.0), t, "paint:" + String(teams[(int(d / 13.0)) % teams.size()]), Vector3(hw + 15.9, 2.4, 0))
+		if DESKTOP:
+			# (owner, Dec 6 17:07: no flat colour blocks) a grimy roller door, the team's colour a thin sign band over it
+			box(Vector3(0.3, 4.0, 10.0), t, "corrugated", Vector3(hw + 15.9, 2.0, 0))
+			box(Vector3(0.35, 0.6, 10.0), t, "paint:" + String(teams[(int(d / 13.0)) % teams.size()]), Vector3(hw + 15.9, 4.4, 0))
+		else:
+			box(Vector3(0.3, 4.6, 10.0), t, "paint:" + String(teams[(int(d / 13.0)) % teams.size()]), Vector3(hw + 15.9, 2.4, 0))
 		box(Vector3(12.6, 0.4, 12.6), t, "dark", Vector3(hw + 22.0, 6.2, 0)))
 	# the start grid's boxes on the straight, two by two
 	for g in 16:
@@ -611,8 +687,16 @@ func _stands(d0: float, d1: float) -> void:
 ## the crowd: one small multimesh body per seat taken, in shirt colours
 func _crowd() -> void:
 	# a body is a box (12 triangles): a full Grand Prix stand seats thousands
-	var cm := BoxMesh.new()
-	cm.size = Vector3(0.45, 1.1, 0.35)
+	var cm: PrimitiveMesh = BoxMesh.new()
+	(cm as BoxMesh).size = Vector3(0.45, 1.1, 0.35)
+	if DESKTOP:
+		# a rounded body, not a box (owner, Dec 6 17:07: blocky stands read as an early-2000s game)
+		var cap := CapsuleMesh.new()
+		cap.radius = 0.21
+		cap.height = 1.1
+		cap.radial_segments = 8
+		cap.rings = 2
+		cm = cap
 	var mat := StandardMaterial3D.new()
 	mat.vertex_color_use_as_albedo = true
 	cm.material = mat
@@ -623,6 +707,9 @@ func _crowd() -> void:
 			groups[k] = []
 		(groups[k] as Array).append(t)
 	var shirts := [Color(0.85, 0.15, 0.15), Color(0.15, 0.35, 0.85), Color(0.95, 0.85, 0.2), Color(0.95, 0.95, 0.95), Color(0.1, 0.1, 0.12), Color(0.2, 0.65, 0.3)]
+	if DESKTOP:
+		# everyday clothes: muted, mostly dark, the odd team colour
+		shirts = [Color(0.12, 0.12, 0.14), Color(0.22, 0.24, 0.3), Color(0.55, 0.53, 0.5), Color(0.75, 0.74, 0.7), Color(0.3, 0.2, 0.15), Color(0.6, 0.12, 0.12), Color(0.15, 0.25, 0.45), Color(0.4, 0.42, 0.32)]
 	for k: Vector2i in groups:
 		var list: Array = groups[k]
 		var mm := MultiMesh.new()

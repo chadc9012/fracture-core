@@ -262,6 +262,7 @@ func _road() -> void:
 	var pillar := _mat(Color(0.45, 0.45, 0.48), 0.8)
 	var base := _base_y()
 	kit = road_material()
+	owner_road = owner_road_material()
 	var d0 := 0.0
 	while d0 < track.length:
 		var d1 := minf(d0 + CHUNK, track.length)
@@ -269,7 +270,13 @@ func _road() -> void:
 		var mesh := ArrayMesh.new()
 		var mid := track.at((d0 + d1) * 0.5)
 		node.position = Vector3(mid.x, 0, mid.z)
-		if env_id != "water" and kit:
+		if env_id != "water" and owner_road:
+			# the owner's road shader across the carriageway (UV.x 0..1 edge to edge, UV.y metres along: arc length, as his
+			# path_road_builder.gd lays it), the kit's verge either side
+			_strip(mesh, d0, d1, -w, w, 0.03, owner_road, mid, false, 0.0, Callable(), true, w)
+			_strip(mesh, d0, d1, w, w + 3.0, 0.02, kit, mid, false, 0.0, Callable(), true)
+			_strip(mesh, d0, d1, -w - 3.0, -w, 0.02, kit, mid, false, 0.0, Callable(), true)
+		elif env_id != "water" and kit:
 			# one strip, shoulder to shoulder, in the kit's surface (its paint is drawn in the shader)
 			_strip(mesh, d0, d1, -w - 3.0, w + 3.0, 0.03, kit, mid, false, 0.0, Callable(), true)
 		elif env_id != "water":
@@ -323,6 +330,39 @@ func _side(d: float) -> Vector3:
 	return Vector3(f.z, 0, -f.x)
 
 var kit: Material
+var owner_road: Material
+## tests: -1 the renderer decides; 0 build the phone's look, 1 the computer's
+static var force_look := -1
+static func desktop() -> bool:
+	return RenderingServer.get_current_rendering_method() == "forward_plus" if force_look < 0 else force_look == 1
+
+## the owner's road shader (shaders/road_asphalt_markings.gdshader, Dec 6 17:07) on computers for the daylight tracks: real
+## asphalt grain (the Poly Haven asphalt normal), roughness that varies between the matte aggregate and the polished wheel
+## tracks, worn markings. Tiled so the grain is as long as it is wide (his UV.x spans the road, UV.y is metres): with W the
+## road's width, length_tile = 0.5 / W and noise_scale 8. Night tracks keep the kit's wet neon road; dirt keeps its ruts.
+func owner_road_material() -> Material:
+	if not desktop() or bool(e().night):
+		return null
+	if not String(ROAD_STYLE.get(env_id, "")) in ["highway", "circuit", "coast", "mountain"]:
+		return null
+	var nor := "res://textures/pbr/asphalt_02_nor.jpg"
+	if not ResourceLoader.exists(nor):
+		return null
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://shaders/road_asphalt_markings.gdshader")
+	m.set_shader_parameter("asphalt_normal_tex", load(nor))
+	var fn := FastNoiseLite.new()
+	fn.frequency = 0.02
+	fn.fractal_octaves = 4
+	var nt := NoiseTexture2D.new()
+	nt.width = 512
+	nt.height = 512
+	nt.seamless = true
+	nt.noise = fn
+	m.set_shader_parameter("wear_noise_tex", nt)
+	m.set_shader_parameter("length_tile", 0.5 / track.width)
+	m.set_shader_parameter("noise_scale", 8.0)
+	return m
 
 ## the road kit's surface for this track (null for the desert's sand and the water lane): its style by environment, lanes
 ## to the width (a lane is ~3.6 m), wet at night, a lighter grey on the snow
@@ -418,7 +458,7 @@ func terrain_y(p: Vector3) -> float:
 
 ## a ribbon from `a` to `b` metres across the road (right positive), `dy` above it, between d0 and d1, relative to `org`;
 ## `dashed` leaves every other 8 m piece out; `drop` lowers the outer edge (a shore falling to the sea)
-func _strip(mesh: ArrayMesh, d0: float, d1: float, a: float, b: float, dy: float, mat: Material, org: Vector3, dashed := false, drop := 0.0, keep := Callable(), road_uv := false) -> void:
+func _strip(mesh: ArrayMesh, d0: float, d1: float, a: float, b: float, dy: float, mat: Material, org: Vector3, dashed := false, drop := 0.0, keep := Callable(), road_uv := false, unit_hw := 0.0) -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var d := d0
@@ -443,7 +483,9 @@ func _strip(mesh: ArrayMesh, d0: float, d1: float, a: float, b: float, dy: float
 			var p11 := c1 + s1 * b + Vector3(0, yb, 0) - off
 			st.set_normal(Vector3.UP)
 			# the road kit's UV: metres across from the centre line, metres along
-			var uvs := [Vector2(a, d), Vector2(b, d), Vector2(a, dn), Vector2(b, d), Vector2(b, dn), Vector2(a, dn)]
+			var ua := a if unit_hw <= 0.0 else (a + unit_hw) / (2.0 * unit_hw)
+			var ub := b if unit_hw <= 0.0 else (b + unit_hw) / (2.0 * unit_hw)
+			var uvs := [Vector2(ua, d), Vector2(ub, d), Vector2(ua, dn), Vector2(ub, d), Vector2(ub, dn), Vector2(ua, dn)]
 			var vs := [p00, p01, p10, p01, p11, p10]
 			for q in 6:
 				var v: Vector3 = vs[q]
@@ -453,6 +495,8 @@ func _strip(mesh: ArrayMesh, d0: float, d1: float, a: float, b: float, dy: float
 		d = dn
 		k += 1
 	if any:
+		if unit_hw > 0.0:
+			st.generate_tangents()
 		if mat is BaseMaterial3D:
 			(mat as BaseMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
 		st.set_material(mat)
@@ -578,7 +622,7 @@ var grass: Node
 var _grow_cache := {}
 
 func _grass() -> void:
-	if not GRASS.has(env_id) or RenderingServer.get_current_rendering_method() != "forward_plus" or not _flora_ok():
+	if not GRASS.has(env_id) or not desktop() or not _flora_ok():
 		return
 	var g := preload("res://scripts/vfx/grass_field.gd").new()
 	add_child(g)
