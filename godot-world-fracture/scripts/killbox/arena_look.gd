@@ -14,7 +14,7 @@ const SCENES := {
 	"neon-yard": { "kind": "city", "ground": Color(0.04, 0.04, 0.06), "sun": Color(0.5, 0.55, 0.9), "sun_e": 0.7, "amb": Color(0.25, 0.2, 0.4), "amb_e": 1.3, "stars": 0.5 },
 	"glass-spire": { "kind": "city", "ground": Color(0.03, 0.04, 0.07), "sun": Color(0.55, 0.65, 0.95), "sun_e": 0.8, "amb": Color(0.2, 0.24, 0.42), "amb_e": 1.3, "stars": 0.9, "far": true },
 	"riverfront": { "kind": "city", "ground": Color(0.02, 0.05, 0.09), "sun": Color(0.5, 0.55, 0.9), "sun_e": 0.7, "amb": Color(0.25, 0.2, 0.4), "amb_e": 1.3, "stars": 0.5, "water": true },
-	"solara-canyon": { "kind": "desert", "canyon": true, "day": true, "ledge": "ribbed", "ground": Color(0.62, 0.42, 0.27), "sun": Color(1.0, 0.92, 0.78), "sun_e": 1.35, "amb": Color(0.62, 0.62, 0.7), "amb_e": 0.55, "stars": 0.0 },
+	"solara-canyon": { "kind": "desert", "canyon": true, "day": true, "ledge": "ribbed", "ground": Color(0.55, 0.4, 0.27), "sun": Color(1.0, 0.9, 0.74), "sun_e": 1.7, "amb": Color(0.5, 0.56, 0.68), "amb_e": 0.42, "stars": 0.0 },
 	"solara-outpost": { "kind": "desert", "ground": Color(0.78, 0.63, 0.42), "sun": Color(1.0, 0.93, 0.8), "sun_e": 1.25, "amb": Color(0.6, 0.66, 0.78), "amb_e": 0.6, "stars": 0.0 },
 	"frostveil-ring": { "kind": "ice", "ground": Color(0.62, 0.7, 0.8), "sun": Color(0.6, 0.75, 1.0), "sun_e": 0.9, "amb": Color(0.3, 0.4, 0.6), "amb_e": 1.2, "stars": 1.0 },
 	"thalassia-dome": { "kind": "sea", "ground": Color(0.03, 0.14, 0.18), "sun": Color(0.35, 0.85, 0.9), "sun_e": 0.8, "amb": Color(0.1, 0.35, 0.42), "amb_e": 1.3, "stars": 0.0 },
@@ -161,6 +161,20 @@ static func environment(world: Node3D, look_id: String, look: Dictionary) -> Env
 	env.fog_sky_affect = 0.0
 	env.glow_enabled = true
 	env.glow_intensity = 0.6
+	if sc.get("canyon", false):
+		# a filmic desert: ACES with a touch less exposure so the sand holds detail, a dusty haze that greys the distance,
+		# a cooler, lower sky fill so shade has depth (CoD's desert grade), glow only on real lights
+		env.tonemap_mode = Environment.TONE_MAPPER_ACES
+		env.tonemap_exposure = 0.92
+		env.tonemap_white = 6.0
+		env.fog_light_color = Color(0.78, 0.7, 0.6)
+		env.fog_density = 0.0016
+		env.fog_sky_affect = 0.15
+		env.glow_intensity = 0.25
+		env.glow_hdr_threshold = 1.4
+		env.adjustment_enabled = true
+		env.adjustment_saturation = 0.88
+		env.adjustment_contrast = 1.08
 	var we := WorldEnvironment.new()
 	we.environment = env
 	world.add_child(we)

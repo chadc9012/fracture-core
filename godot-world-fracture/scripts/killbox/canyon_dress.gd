@@ -204,6 +204,7 @@ static func build(view: Node) -> void:
 	_pipelines(world)
 	_industry(view, world, y0)
 	_shed_frames(arena, world)
+	_outpost(world)
 
 static func _tex(m: ShaderMaterial, slot: String, set: String) -> void:
 	var dir := "res://textures/pbr/" + set
@@ -496,3 +497,104 @@ static func _shed_frames(arena: RefCounted, world: Node3D) -> void:
 		# a purlin along each side and a run of process pipe over the floor
 		for xx: float in [x0, x1]:
 			_box(world, Vector3(0.3, 0.3, 16.4), Vector3(xx, 28.5, 26.0 * s), orange)
+
+## cover drawn as real models on the canyon (the box stays the solid): HESCO bastions for the spawn screens, cast jersey
+## barriers, ammo crates, an electrical cabinet for the consoles, an air-con unit, a fuel tank (CoD's outposts, not
+## painted boxes). Returns false for a kind it doesn't draw.
+const COVER_MODELS := {
+	"wall": ["res://models/military/hesco.glb", true],
+	"barrier": ["res://models/ph/concrete_road_barrier/concrete_road_barrier_1k.gltf", true],
+	"crate": ["res://models/military/ammo-crates.glb", false],
+	"console": ["res://models/ph/utility_box_02/utility_box_02_1k.gltf", false],
+	"hvac": ["res://models/ph/exterior_aircon_unit/exterior_aircon_unit_1k.gltf", false],
+	"tank": ["res://models/military/fuel-tank.glb", false],
+}
+
+static func draw_cover(holder: Node3D, kind: String, size: Vector3, centre: Vector3) -> bool:
+	if not COVER_MODELS.has(kind):
+		return false
+	var path: String = COVER_MODELS[kind][0]
+	if not ResourceLoader.exists(path):
+		return false
+	var tile: bool = COVER_MODELS[kind][1]
+	var probe := (load(path) as PackedScene).instantiate() as Node3D
+	var bb := _aabb(probe)
+	probe.free()
+	var foot := centre - Vector3(0, size.y * 0.5, 0)
+	var box_long_x := size.x >= size.z
+	var model_long_x := bb.size.x >= bb.size.z
+	var turn := 0.0 if box_long_x == model_long_x else PI * 0.5
+	var m_long := maxf(bb.size.x, bb.size.z)
+	var m_short := minf(bb.size.x, bb.size.z)
+	var b_long := maxf(size.x, size.z)
+	var b_short := minf(size.x, size.z)
+	if tile:
+		# a row of them along the box: scaled to its height, as many as fit its length, stretched a little to fill it
+		var s := size.y / maxf(bb.size.y, 0.01)
+		var n := maxi(1, int(round(b_long / maxf(m_long * s, 0.01))))
+		var along := s * (b_long / (n * m_long * s)) if n > 0 else s
+		for i in n:
+			var t := (i + 0.5) / n - 0.5
+			var at := foot + (Vector3(t * b_long, 0, 0) if box_long_x else Vector3(0, 0, t * b_long))
+			_put(holder, path, bb, at, turn, Vector3(along, s, s * clampf(b_short / maxf(m_short * s, 0.01), 0.8, 1.3)))
+	else:
+		var s2 := minf(size.y / maxf(bb.size.y, 0.01), minf(b_long / maxf(m_long, 0.01), b_short / maxf(m_short, 0.01)))
+		_put(holder, path, bb, foot, turn, Vector3.ONE * s2)
+	return true
+
+## one model, its footprint centred on `at`, its base on `at`'s height; `sc` is scale along its own long axis, up, across
+static func _put(holder: Node3D, path: String, bb: AABB, at: Vector3, turn: float, sc: Vector3) -> void:
+	var model := (load(path) as PackedScene).instantiate() as Node3D
+	var pivot := Node3D.new()
+	holder.add_child(pivot)
+	pivot.add_child(model)
+	var long_x := bb.size.x >= bb.size.z
+	var k := Vector3(sc.x, sc.y, sc.z) if long_x else Vector3(sc.z, sc.y, sc.x)
+	model.scale = k
+	model.position = Vector3(-(bb.position.x + bb.size.x * 0.5) * k.x, -bb.position.y * k.y, -(bb.position.z + bb.size.z * 0.5) * k.z)
+	pivot.rotation.y = turn
+	pivot.global_position = at
+
+static func _aabb(n: Node3D) -> AABB:
+	var bb := AABB()
+	var first := true
+	for mi: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
+		var xf := mi.transform
+		var up := mi.get_parent()
+		while up != n and up is Node3D:
+			xf = (up as Node3D).transform * xf
+			up = up.get_parent()
+		var a: AABB = xf * mi.get_aabb()
+		bb = a if first else bb.merge(a)
+		first = false
+	return bb
+
+## the outpost round the fight, past the map's edges: watchtowers at the spawn corners, a radar, parked trucks and an MRAP,
+## a barracks and sandbag nests (existing models, looks only)
+static func _outpost(world: Node3D) -> void:
+	var spots := [
+		["res://models/military/watchtower.glb", Vector3(-61, 20, 42), 0.0, 9.0],
+		["res://models/military/watchtower.glb", Vector3(61, 20, 30), PI, 9.0],
+		["res://models/military/radar.glb", Vector3(-70, 20, 24), 0.6, 8.0],
+		["res://models/military/mrap.glb", Vector3(66, 20, 40), 1.4, 2.8],
+		["res://models/military/cargo-truck.glb", Vector3(-68, 20, 36), -1.2, 3.2],
+		["res://models/military/barracks.glb", Vector3(-40, 20, 58), 0.0, 4.5],
+		["res://models/military/sandbags.glb", Vector3(-58.5, 20, 20), PI * 0.5, 1.1],
+		["res://models/military/sandbags.glb", Vector3(58.5, 20, 16), PI * 0.5, 1.1],
+	]
+	for side: float in [1.0, -1.0]:
+		for sp: Array in spots:
+			var path: String = sp[0]
+			if not ResourceLoader.exists(path):
+				continue
+			var model := (load(path) as PackedScene).instantiate() as Node3D
+			var bb := _aabb(model)
+			var holder := Node3D.new()
+			world.add_child(holder)
+			holder.add_child(model)
+			var s := float(sp[3]) / maxf(bb.size.y, 0.01)
+			model.scale = Vector3.ONE * s
+			model.position = Vector3(-(bb.position.x + bb.size.x * 0.5) * s, -bb.position.y * s, -(bb.position.z + bb.size.z * 0.5) * s)
+			var p: Vector3 = sp[1]
+			holder.position = Vector3(p.x * side, p.y, p.z * side)
+			holder.rotation.y = float(sp[2]) + (PI if side < 0.0 else 0.0)
