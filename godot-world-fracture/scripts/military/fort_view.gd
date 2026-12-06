@@ -58,6 +58,10 @@ const GARRISON_MAX := 18
 var world: Node3D
 var static_root: Node3D
 var cam: Camera3D
+var _look: Array = []        # [from, to] for a fixed look-dev camera (main.gd --shot fort:x,y,z:tx,ty,tz)
+
+func look_from(from: Vector3, to: Vector3) -> void:
+	_look = [from, to]
 var operator: Node3D
 var controls: Control
 var gunplay: Node3D
@@ -672,12 +676,13 @@ func _gate() -> void:
 	for k in 3:
 		var strip := _box(Vector3(5.0, 0.12, 1.2), c + Vector3(-6.0 + k * 6.0, 5.94, 0), Look.flat(Color(1.0, 0.98, 0.9), 0.3, 0.0, 3.0))
 		strip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	# the booth on the island between the lanes
+	# the booth on the island between the lanes: the Meshy gatehouse (Dec 5) when it is in
 	_box(Vector3(2.0, 0.25, 9.0), c + Vector3(0, 0.12, 0), Look.flat(Color(0.95, 0.8, 0.15), 0.7), true)
-	_box(Vector3(3.0, 2.6, 3.4), c + Vector3(0, 1.55, 1.5), concrete, true)
-	for s in [-1.0, 1.0]:
-		_box(Vector3(0.08, 1.1, 2.6), c + Vector3(s * 1.52, 1.9, 1.5), Look.glass())
-	_box(Vector3(3.4, 0.25, 3.8), c + Vector3(0, 2.95, 1.5), Look.flat(Color(0.3, 0.3, 0.3)))
+	if not _kit("gatehouse.glb", c + Vector3(0, 0.25, 1.5), PI * 0.5, 3.2):
+		_box(Vector3(3.0, 2.6, 3.4), c + Vector3(0, 1.55, 1.5), concrete, true)
+		for s in [-1.0, 1.0]:
+			_box(Vector3(0.08, 1.1, 2.6), c + Vector3(s * 1.52, 1.9, 1.5), Look.glass())
+		_box(Vector3(3.4, 0.25, 3.8), c + Vector3(0, 2.95, 1.5), Look.flat(Color(0.3, 0.3, 0.3)))
 	# the barrier arm across the inbound lane, striped, on its post
 	_barrier = Node3D.new()
 	_barrier.position = c + Vector3(-1.2, 1.1, -3.0)
@@ -704,15 +709,17 @@ func _gate() -> void:
 	for s2 in [-1.0, 1.0]:
 		_box(Vector3(0.3, 4.0, 0.3), board + Vector3(s2 * 9.0, 2.0, 0), Look.flat(Color(0.4, 0.4, 0.4), 0.5, 0.7))
 	_box(Vector3(16.0, 2.4, 0.3), board + Vector3(0, 4.6, 0), Look.flat(Color(0.18, 0.26, 0.18), 0.8))
-	var name := Label3D.new()
-	name.text = "FORT KESSLER\nRESTRICTED AREA · USE OF DEADLY FORCE AUTHORISED"
-	name.font_size = 64
-	name.pixel_size = 0.012
-	name.modulate = Color(0.95, 0.95, 0.9)
-	name.outline_size = 0
-	name.shaded = true
-	name.position = board + Vector3(0, 4.6, 0.17)
-	static_root.add_child(name)
+	# two lines sized to the board: the name large, the warning small enough to sit inside its 16 m
+	for line in [["FORT KESSLER", 0.011, 5.15], ["RESTRICTED AREA · USE OF DEADLY FORCE AUTHORISED", 0.0042, 4.05]]:
+		var name := Label3D.new()
+		name.text = String(line[0])
+		name.font_size = 64
+		name.pixel_size = float(line[1])
+		name.modulate = Color(0.95, 0.95, 0.9)
+		name.outline_size = 0
+		name.shaded = true
+		name.position = board + Vector3(0, float(line[2]), 0.17)
+		static_root.add_child(name)
 	# jersey barriers either side of the road outside, funnelling into the gate
 	for k3 in 6:
 		for s3 in [-1.0, 1.0]:
@@ -756,6 +763,8 @@ func _ops_board() -> void:
 func _yard_props() -> void:
 	var sand := Look.flat(Color(0.66, 0.6, 0.46), 0.95)
 	for pos in [Vector3(-180, 0, 270), Vector3(-220, 0, 270), Vector3(70, 0, -320), Vector3(-30, 0, 40)]:
+		if _kit("sandbags.glb", pos, 0.0, 1.3):
+			continue
 		for k in 5:
 			for row in 2:
 				var b := _box(Vector3(0.9, 0.35, 0.5), pos + Vector3(-2.0 + k * 0.95 + row * 0.45, 0.18 + row * 0.33, 0), sand)
@@ -765,14 +774,94 @@ func _yard_props() -> void:
 	for k2 in 14:
 		_cyl(0.3, 0.9, Vector3(30.0 + (k2 % 7) * 0.65, 0.45, -330.0 + (k2 / 7) * 0.65), drum)
 	var crate := Look.flat(Color(0.34, 0.38, 0.24), 0.85)
-	for k3 in 8:
-		_box(Vector3(2.4, 1.4, 1.6), Vector3(-40.0 + (k3 % 4) * 2.6, 0.7 + (k3 / 4) * 1.4, -310.0), crate, k3 < 4)
+	if not _kit("ammo-crates.glb", Vector3(-36.0, 0, -310.0), 0.0, 1.4):
+		for k3 in 8:
+			_box(Vector3(2.4, 1.4, 1.6), Vector3(-40.0 + (k3 % 4) * 2.6, 0.7 + (k3 / 4) * 1.4, -310.0), crate, k3 < 4)
+	_meshy_kit()
 	for p2 in [Vector3(-30, 0, -200), Vector3(85, 0, -40), Vector3(85, 0, -260), Vector3(-170, 0, 150), Vector3(GATE_X + 18.0, 0, GATE_Z - 20.0)]:
 		_cyl(0.25, 16.0, p2 + Vector3(0, 8.0, 0), Look.flat(Color(0.55, 0.55, 0.56), 0.5, 0.7))
 		_box(Vector3(2.4, 0.9, 0.5), p2 + Vector3(0, 16.2, 0), Look.flat(Color(0.3, 0.3, 0.3), 0.5, 0.6))
 	var cabin := Look.render_wall(Color(0.85, 0.84, 0.8))
 	for k4 in 3:
 		_box(Vector3(9.0, 2.8, 3.0), Vector3(-60.0, 1.4, 180.0 + k4 * 6.0), cabin, true)
+
+## a Meshy prop from models/military/ (Dec 5, owner: "my military bases need rework"), scaled to `tall` metres,
+## standing where it is put and blocking the operator. Returns false when the model is not in.
+func _kit(file: String, at: Vector3, yaw: float, tall: float) -> bool:
+	var n := _model(file, at, yaw, 0.0, tall)
+	if n == null:
+		return false
+	var box := AABB()
+	var first := true
+	for mi in n.find_children("*", "MeshInstance3D", true, false):
+		var b: AABB = (mi as MeshInstance3D).global_transform * (mi as MeshInstance3D).get_aabb()
+		box = b if first else box.merge(b)
+		first = false
+	if not first and box.size.y > 0.6:
+		obstacles.append(box)
+	return true
+
+## the base as a working base, like Fort Zancudo's: a HESCO wall each side of the gate, a tent camp behind the barracks,
+## a fuel farm and an ammo depot each walled in HESCO, a radar by the tower, and the heavy kit parked — cargo trucks in
+## the motor pool, armoured patrol vehicles at the gate, missile launchers by the apron
+func _meshy_kit() -> void:
+	if not ResourceLoader.exists(MIL + "hesco.glb"):
+		return
+	var hw := _hesco_w()
+	# the gate's wall: a run of HESCO each side, just inside the wire
+	for side in [-1.0, 1.0]:
+		for k in 8:
+			_kit("hesco.glb", Vector3(GATE_X + side * (14.0 + hw * (k + 0.5)), 0, GATE_Z - 4.0), 0.0, 2.0)
+	# the tent camp
+	for i in 3:
+		for j in 2:
+			_kit("tent.glb", Vector3(-102.0 + i * 16.0, 0, 248.0 + j * 18.0), PI * 0.5, 3.2)
+	# the fuel farm: three tanks inside a HESCO square
+	for i2 in 3:
+		_kit("fuel-tank.glb", Vector3(-12.0 + i2 * 14.0, 0, -400.0), 0.0, 3.5)
+	_hesco_ring(Vector3(2.0, 0, -400.0), Vector2(52.0, 20.0), hw, 4.0)
+	# the ammo depot: more crates, walled
+	for i3 in 4:
+		_kit("ammo-crates.glb", Vector3(-48.0 + (i3 % 2) * 6.0, 0, -318.0 - (i3 / 2) * 5.0), 0.3 * i3, 1.4)
+	_hesco_ring(Vector3(-40.0, 0, -314.0), Vector2(26.0, 20.0), hw, 3.0)
+	# the radar by the tower
+	_kit("radar.glb", Vector3(-72.0, 0, 112.0), 0.6, 6.0)
+	# the heavy kit, parked (looks only; the drivable ones are the fleet's, _vehicles)
+	for i4 in 3:
+		_kit("cargo-truck.glb", Vector3(GATE_X + 66.0 + i4 * 8.0, 0, 62.0), PI * 0.5, 3.2)
+	for s5 in [-1.0, 1.0]:
+		_kit("mrap.glb", Vector3(GATE_X + s5 * 12.0, 0, GATE_Z - 44.0), PI, 2.7)
+	for i6 in 2:
+		_kit("missile-truck.glb", Vector3(-62.0, 0, -50.0 - i6 * 26.0), 0.0, 3.6)
+
+var _hw := 0.0
+## one HESCO section's width along its run, once it is in
+func _hesco_w() -> float:
+	if _hw > 0.0:
+		return _hw
+	var n := (load(MIL + "hesco.glb") as PackedScene).instantiate() as Node3D
+	var box := AABB()
+	var first := true
+	for mi in n.find_children("*", "MeshInstance3D", true, false):
+		var b: AABB = (mi as MeshInstance3D).transform * (mi as MeshInstance3D).get_aabb()
+		box = b if first else box.merge(b)
+		first = false
+	n.free()
+	_hw = box.size.x * (2.0 / maxf(0.01, box.size.y)) - 0.05
+	return _hw
+
+## a HESCO wall round a rectangle, a gap of `gap` metres in the middle of its near (+z) side
+func _hesco_ring(c: Vector3, size: Vector2, hw: float, gap: float) -> void:
+	for side in [-1.0, 1.0]:
+		var nx := int(size.x / hw)
+		for k in nx:
+			var x := -size.x * 0.5 + hw * (k + 0.5)
+			if side > 0.0 and absf(x) < gap * 0.5 + hw * 0.5:
+				continue
+			_kit("hesco.glb", c + Vector3(x, 0, side * size.y * 0.5), 0.0, 2.0)
+		var nz := int(size.y / hw)
+		for k2 in nz:
+			_kit("hesco.glb", c + Vector3(side * size.x * 0.5, 0, -size.y * 0.5 + hw * (k2 + 0.5)), PI * 0.5, 2.0)
 
 # ------------------------------------------------------------------------------------------------ what stands on it
 
@@ -1307,6 +1396,9 @@ func _process(dt: float) -> void:
 	if _barrier:
 		var want_up := rides.driving() and operator.position.distance_to(Vector3(GATE_X, 0, GATE_Z)) < 20.0
 		_barrier.rotation.z = move_toward(_barrier.rotation.z, (-1.4 if want_up else 0.0), dt * 1.5)
+	if not _look.is_empty():
+		cam.global_position = _look[0]
+		cam.look_at(_look[1])
 	if prompt != _near:
 		_near = prompt
 		controls.prompt(prompt)

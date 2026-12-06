@@ -318,6 +318,9 @@ static func checkin_position(v, at: Vector3, yaw: float, accent: Color, night: b
 ## a self-service kiosk: a slim pedestal with a tilted touchscreen, a printer slot and a card reader
 static func kiosk(v, at: Vector3, yaw: float, accent: Color) -> Array:
 	var g := _group(v, at, yaw)
+	if model(v, "kiosk", Vector3.ZERO, 0.0, g):
+		# the Meshy kiosk (0.57 x 0.44 x 1.65: touchscreen, printer, card and passport readers)
+		return [_aabb(g, Vector3(0, 0.8, 0), Vector3(0.57, 1.65, 0.44))]
 	var shell := _flat(Color(0.92, 0.93, 0.95), 0.3, 0.2)
 	var dark := _flat(Color(0.12, 0.13, 0.16), 0.35, 0.4)
 	v._box(Vector3(0.55, 0.05, 0.45), Vector3(0, 0.025, 0), dark, g)

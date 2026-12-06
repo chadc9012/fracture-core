@@ -1353,6 +1353,15 @@ func _shoot(path: String, opts: Array) -> void:
 					pts.append(Vector3(n[0], n[1], n[2]))
 			if pts.size() == 2 and _from_street and _from_street.has_method("look_from"):
 				_from_street.look_from(pts[0], pts[1])
+		# fort[:x,y,z:tx,ty,tz]  Fort Kessler from the street, then a fixed look-dev camera
+		if String(o).begins_with("fort"):
+			var fq := String(o).split(":")
+			_open_street(false, "nexus", true)
+			await get_tree().process_frame
+			_street_door("fort")
+			if fq.size() > 2 and _from_street and _from_street.has_method("look_from"):
+				var ff := fq[1].split_floats(","); var ft := fq[2].split_floats(",")
+				_from_street.look_from(Vector3(ff[0], ff[1], ff[2]), Vector3(ft[0], ft[1], ft[2]))
 		if String(o).begins_with("airport"):
 			var aq := String(o).split(":")
 			var ac := aq[1] if aq.size() > 1 else "NXC"
