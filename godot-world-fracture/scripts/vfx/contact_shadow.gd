@@ -89,7 +89,13 @@ static func _quad(size: Vector2, mat: ShaderMaterial) -> MeshInstance3D:
 	mi.visibility_range_end = 90.0
 	mi.visibility_range_end_margin = 10.0
 	mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+	# on computers the desktop renderer's real sun shadows and ambient occlusion do this, and the flat quad fought the
+	# road for depth there: striped rectangles under every car and along every rail (owner's Mac shots, Dec 6)
+	mi.visible = not desktop()
 	return mi
+
+static func desktop() -> bool:
+	return RenderingServer.get_current_rendering_method() == "forward_plus"
 
 ## under a person standing at `rig`'s origin (its feet): a soft round patch a little wider than the shoulders
 static func person(rig: Node3D, radius := 0.62) -> MeshInstance3D:
@@ -190,5 +196,6 @@ static func strip(parent: Node3D, center: Vector3, size: Vector2, dark_plus_x: b
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	mi.position = center
+	mi.visible = not desktop()
 	parent.add_child(mi)
 	return mi

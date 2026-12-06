@@ -4,17 +4,17 @@ extends Node
 ## graphics now"). The game draws with Godot's desktop renderer (Forward+) on PC / Mac (project.godot; phones keep the
 ## mobile renderer and are left exactly as they were). On Forward+, every scene that comes into the tree is lit the way
 ## current games are, without each scene having to ask:
-##   * global illumination: SDFGI, light bouncing off the ground and the walls into the shade (the flat, unlit-looking
-##     shadows were the biggest "old game" tell)
 ##   * screen-space reflections (wet streets, glass, polished floors mirror what's around them), ambient occlusion and
-##     screen-space indirect light in the corners and under things
-##   * volumetric fog that the sun and lamps shine through (light shafts, lamp halos), from the scene's own fog colour
-##   * ACES tone mapping, a little bloom, soft filtered sun shadows over a long range in four cascades
+##     screen-space indirect light (bounce) in the corners and under things
+##   * light distance + height fog (no SDFGI or volumetric fog: the owner's plan, Dec 6 16:47 — they stall an Intel
+##     Mac's GPU; scenes that are not built in code bake LightmapGI instead)
+##   * ACES tone mapping, a little bloom, filtered sun shadows in four cascades
 ## A scene opts out with set_meta("keep_look", true) on its Environment. Autoload (project.godot: DesktopLook).
 
 ## for tests: how many environments and suns were brought up
 var envs := 0
 var suns := 0
+var fills := 0
 
 static func active() -> bool:
 	return RenderingServer.get_current_rendering_method() == "forward_plus"
@@ -51,16 +51,38 @@ func _upgrade_sun(sun: DirectionalLight3D) -> void:
 	if not is_instance_valid(sun) or sun.has_meta("keep_look"):
 		return
 	sun.shadow_enabled = true
+	# the owner's lighting steps (Dec 6 16:48): a daytime key light off-axis at 30-45 degrees elevation, energy 1.2-2.2,
+	# and a soft fill from the opposite side so the shadow side and silhouettes separate (a moon is left as it is)
+	var day := sun.light_energy >= 0.6
+	if day:
+		sun.rotation_degrees.x = clampf(sun.rotation_degrees.x, -45.0, -30.0)
+		sun.light_energy = clampf(sun.light_energy, 1.2, 2.2)
+		_fill(sun)
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-	sun.directional_shadow_max_distance = maxf(sun.directional_shadow_max_distance, 260.0)
+	sun.directional_shadow_max_distance = clampf(sun.directional_shadow_max_distance, 120.0, 200.0)
 	# filtered (PCF) edges, not the angular-size (PCSS) penumbra: on the Mac GPU that striped every car's and rail's
 	# shadow (Mac shots, Dec 6)
 	sun.light_angular_distance = 0.0
 	sun.shadow_blur = 1.5
 	sun.shadow_bias = maxf(sun.shadow_bias, 0.04)
 	sun.shadow_normal_bias = maxf(sun.shadow_normal_bias, 1.5)
-	sun.light_volumetric_fog_energy = 1.4
 	suns += 1
+
+## a shadowless fill light from the far side of the sun, a quarter of its strength, a little cooler (sky light)
+func _fill(sun: DirectionalLight3D) -> void:
+	var p := sun.get_parent()
+	if p == null or p.has_node("DesktopFill"):
+		return
+	var f := DirectionalLight3D.new()
+	f.name = "DesktopFill"
+	f.set_meta("keep_look", true)
+	f.shadow_enabled = false
+	f.light_energy = sun.light_energy * 0.25
+	f.light_color = sun.light_color.lerp(Color(0.7, 0.8, 1.0), 0.6)
+	f.light_specular = 0.2
+	f.rotation_degrees = Vector3(-20.0, sun.rotation_degrees.y + 180.0, 0.0)
+	p.add_child(f)
+	fills += 1
 
 ## bring one Environment up to the current-generation look (idempotent: a second call changes nothing)
 func upgrade(env: Environment) -> void:
@@ -68,40 +90,28 @@ func upgrade(env: Environment) -> void:
 		return
 	env.set_meta("desktop_look", true)
 	var night := env.ambient_light_energy > 1.2 or (env.background_mode == Environment.BG_COLOR and env.background_color.get_luminance() < 0.1)
-	# bounce light
-	env.sdfgi_enabled = true
-	env.sdfgi_use_occlusion = true
-	env.sdfgi_cascades = 4
-	env.sdfgi_min_cell_size = 0.2
-	env.sdfgi_bounce_feedback = 0.5
-	env.sdfgi_energy = 1.0
-	# reflections and contact shading
+	# the owner's plan (Dec 6 16:47): no heavy real-time GI or volumetric fog — they stall an Intel Mac's GPU; bounce
+	# light and contact shading from the cheap screen-space passes, and plain distance + height fog for the air
+	env.sdfgi_enabled = false
+	env.volumetric_fog_enabled = false
 	env.ssr_enabled = true
-	env.ssr_max_steps = 96
+	env.ssr_max_steps = 48
 	env.ssr_fade_in = 0.1
-	env.ssr_fade_out = 3.0
+	env.ssr_fade_out = 2.0
 	env.ssr_depth_tolerance = 0.3
 	env.ssao_enabled = true
-	env.ssao_radius = 1.4
-	env.ssao_intensity = 1.6
-	env.ssao_power = 1.4
+	env.ssao_radius = 1.2
+	env.ssao_intensity = 1.8
+	env.ssao_power = 1.5
 	env.ssil_enabled = true
-	env.ssil_radius = 5.0
-	env.ssil_intensity = 1.0
-	# the air: volumetric fog in the scene's own fog colour, lit by the sun and the lamps; the distance fog thinned to
-	# match so the horizon still fades
-	env.volumetric_fog_enabled = true
-	env.volumetric_fog_albedo = env.fog_light_color if env.fog_enabled else Color(0.82, 0.86, 0.92)
-	# thin: a clear day reads crisp to the skyline (Mac shots, Dec 6: a denser fog turned the city into beige soup)
-	env.volumetric_fog_density = clampf(env.fog_density * 0.6, 0.0006, 0.006 if night else 0.0025) if env.fog_enabled else (0.004 if night else 0.0008)
-	env.volumetric_fog_anisotropy = 0.55
-	env.volumetric_fog_length = 260.0
-	env.volumetric_fog_gi_inject = 1.0
+	env.ssil_radius = 4.0
+	env.ssil_intensity = 0.9
 	if env.fog_enabled:
-		env.fog_density *= 0.35
+		env.fog_density = minf(env.fog_density, 0.0025 if night else 0.0012)
+		env.fog_height_density = maxf(env.fog_height_density, 0.02)
 	# the image
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_exposure = maxf(env.tonemap_exposure, 1.0)
+	env.tonemap_exposure = clampf(env.tonemap_exposure, 0.95, 1.1)
 	env.tonemap_white = 6.0
 	env.glow_enabled = true
 	# glow only on what is truly bright (signs, lamps), never a wash over the whole frame
