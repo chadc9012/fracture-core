@@ -26,12 +26,12 @@ const DIR := "res://textures/pbr/"
 ## per style: lanes per direction, centre ("dash", "double", "none", "solid_white"), dash and gap lengths, edge lines,
 ## line width, the wear (0 fresh .. 1 tired), the base tone
 const STYLES := {
-	"city": { "lanes": 2, "centre": "double", "dash": 3.0, "gap": 9.0, "edge": true, "line_w": 0.15, "wear": 0.65, "tone": 0.09, "racing": false },
-	"highway": { "lanes": 4, "centre": "lanes", "dash": 3.0, "gap": 9.0, "edge": true, "line_w": 0.2, "wear": 0.35, "tone": 0.095, "racing": false },
-	"coast": { "lanes": 1, "centre": "dash", "dash": 3.0, "gap": 9.0, "edge": true, "line_w": 0.15, "wear": 0.4, "tone": 0.1, "racing": false },
-	"mountain": { "lanes": 1, "centre": "double", "dash": 3.0, "gap": 9.0, "edge": true, "line_w": 0.12, "wear": 0.55, "tone": 0.1, "racing": false },
-	"circuit": { "lanes": 1, "centre": "none", "dash": 3.0, "gap": 9.0, "edge": true, "line_w": 0.25, "wear": 0.2, "tone": 0.085, "racing": true },
-	"rural": { "lanes": 1, "centre": "dash", "dash": 3.0, "gap": 12.0, "edge": false, "line_w": 0.12, "wear": 0.8, "tone": 0.11, "racing": false },
+	"city": { "lanes": 2, "centre": "double", "dash": 3.0, "gap": 9.0, "edge": true, "line_w": 0.15, "wear": 0.65, "tone": 0.21, "racing": false },
+	"highway": { "lanes": 4, "centre": "lanes", "dash": 3.0, "gap": 9.0, "edge": true, "line_w": 0.2, "wear": 0.35, "tone": 0.23, "racing": false },
+	"coast": { "lanes": 1, "centre": "dash", "dash": 3.0, "gap": 9.0, "edge": true, "line_w": 0.15, "wear": 0.4, "tone": 0.22, "racing": false },
+	"mountain": { "lanes": 1, "centre": "double", "dash": 3.0, "gap": 9.0, "edge": true, "line_w": 0.12, "wear": 0.55, "tone": 0.2, "racing": false },
+	"circuit": { "lanes": 1, "centre": "none", "dash": 3.0, "gap": 9.0, "edge": true, "line_w": 0.25, "wear": 0.2, "tone": 0.17, "racing": true },
+	"rural": { "lanes": 1, "centre": "dash", "dash": 3.0, "gap": 12.0, "edge": false, "line_w": 0.12, "wear": 0.8, "tone": 0.23, "racing": false },
 	# a dirt road (the owner's trail reference, Dec 6): packed earth and loose gravel, two wandering tyre ruts per lane,
 	# darker and damp in the ruts, stones thrown to the verges; no paint
 	"dirt": { "lanes": 1, "centre": "none", "dash": 3.0, "gap": 9.0, "edge": false, "line_w": 0.1, "wear": 1.0, "tone": 0.36, "racing": false, "dirt": true },
@@ -190,7 +190,8 @@ void fragment() {
 	float swell = fbm(wp * 0.025);
 	vec3 base = vec3(tone) * tint * (0.5 + 1.0 * lum) * (0.82 + 0.36 * swell);
 	float rough = has_grain > 0.5 ? texture(grain_arm, wp * 0.33).g : 0.85;
-	rough = mix(0.78, 0.95, rough);
+	// a little sheen toward the sun, as sunlit asphalt has (Forza, GTA)
+	rough = mix(0.6, 0.86, rough);
 
 	if (dirt > 0.5) {
 		// packed earth: the trail's own colour and grain, ruts wandering down each wheel line, damp and dark in them,
@@ -256,7 +257,12 @@ void fragment() {
 	// grime toward the edges and on the shoulders past the edge line
 	float edge_d = HW - ax;
 	base *= mix(1.0, 0.8, (1.0 - smoothstep(0.0, 0.8, edge_d)) * wear);
-	if (ax > HW) { base = mix(base, base * 1.25 + vec3(0.02), 0.6); rough = 0.95; }
+	// the shoulder past the edge line: loose gravel and grit, lighter and rougher
+	if (ax > HW) {
+		float grit = vnoise(wp * 7.0);
+		base = mix(base * 1.15 + vec3(0.03), vec3(0.32, 0.3, 0.27) * (0.7 + 0.6 * grit), smoothstep(HW, HW + 1.5, ax) * 0.7);
+		rough = 0.95;
+	}
 
 	// ---- the paint, worn where the tyres run
 	float paint = 0.0;
@@ -306,6 +312,16 @@ void fragment() {
 	ALBEDO = col;
 	// road paint carries glass beads: at night it throws the headlights back (a faint glow keeps the lines readable)
 	EMISSION = paint_col * paint * night * 0.55;
+	// night: the street lamps' warm pools on the road, one every 30 m on alternate sides (Need for Speed's lit streets)
+	if (night > 0.5) {
+		float sd = x > 0.0 ? 1.0 : -1.0;
+		float ph = mod(y + (sd > 0.0 ? 15.0 : 0.0), 30.0) - 15.0;
+		float pool = exp(-ph * ph / 72.0) * exp(-pow(ax - HW * 0.7, 2.0) / (2.0 * pow(HW * 0.45, 2.0)));
+		EMISSION += vec3(1.0, 0.62, 0.3) * pool * 0.16 * (1.0 - paint);
+		// in the wet each lamp stretches into a long bright streak toward the camera
+		float streak = exp(-pow(x - sd * (HW - 1.2), 2.0) / 0.5) * exp(-ph * ph / 400.0);
+		EMISSION += vec3(1.0, 0.7, 0.4) * streak * wet * 0.9;
+	}
 	// the neon's long vertical smears in the wet, strongest in the puddles: streaks down the road, swapping colour
 	if (night > 0.5 && wet > 0.0) {
 		float streak = pow(vnoise(vec2(x * 0.9, y * 0.015)), 4.0) * 1.6;

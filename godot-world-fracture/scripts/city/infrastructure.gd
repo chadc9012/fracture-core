@@ -181,6 +181,16 @@ func _crossing() -> void:
 		x += 1.2
 	box(Vector3(ROAD_HALF, 0.02, 0.4), Vector3(ROAD_HALF * 0.5, 0.012, c + 5.0), white)
 	box(Vector3(ROAD_HALF, 0.02, 0.4), Vector3(-ROAD_HALF * 0.5, 0.012, c - 5.0), white)
+	# a straight-ahead arrow painted in each lane before its stop line (GTA's streets; owner, Dec 6: "use browser for
+	# examples and references"): the +x lane runs toward -z, the -x lane toward +z
+	for lane: float in [1.0, -1.0]:
+		var ax := lane * 3.0
+		var az := c + lane * 14.0
+		var dirz := -lane
+		box(Vector3(0.32, 0.02, 3.2), Vector3(ax, 0.013, az), white)
+		for k in 3:
+			var w := 1.5 - k * 0.5
+			box(Vector3(w, 0.02, 0.36), Vector3(ax, 0.013, az + dirz * (1.75 + k * 0.32)), white)
 	var pole := m(Color(0.16, 0.17, 0.19), 0.5, 0.7)
 	var heads: Array = []
 	# the mast arms: one on each kerb, reaching over the lane that stops at it
