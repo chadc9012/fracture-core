@@ -90,6 +90,18 @@ func _init() -> void:
 		en.step(1.0 / 60.0)
 		gr.step(1.0 / 60.0, null)
 	check("a scout 20 m off can't see the operator in it", watcher.state == Enemies.State.PATROL)
+	# interactive smoke (smoke_field.gd): a bullet's thread, a walk through and a blast open it; sight is what's left of it
+	var line_a := Vector3(0, 1.4, -20)
+	var line_b: Vector3 = p.position + Vector3(0, 1.2, 0)
+	var shut: float = gr.smoke_sight(line_a, line_b)
+	check("the Shroud blocks the line to the operator (%.2f of sight left)" % shut, shut < 0.4)
+	gr.part_smoke_line(line_a, line_b)
+	for i in 8:
+		gr.part_smoke_line(line_a, line_b)
+	var thread: float = gr.smoke_sight(line_a, line_b)
+	check("bullets along the line thin it (%.2f -> %.2f)" % [shut, thread], thread > shut + 0.2)
+	gr._on_blast(p.position, 5.0)
+	check("a blast beside it blows it open (%.2f)" % gr.smoke_sight(line_a, line_b), gr.smoke_sight(line_a, line_b) > 0.8)
 	_run(8.0)
 	check("the smoke clears", not gr.in_smoke(p.position))
 	watcher.target.hp = 0.0

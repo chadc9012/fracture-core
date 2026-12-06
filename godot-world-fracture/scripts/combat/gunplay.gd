@@ -1070,6 +1070,8 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 	var from := _shot_origin()
 	var to := aim_point(cam)
 	var dir := (to - from).normalized()
+	if grenades and not grenades.live.is_empty():
+		grenades.part_smoke_line(from, to)     # a bullet through smoke leaves a thread of clear air
 	# standing still steadies the gun toward its aimed spread; running opens it to the hip spread
 	var steady := clampf(moving_speed / 5.4, 0.0, 1.0)
 	var spread := float(d.spread) * lerpf(float(d.ads_spread), 1.0, steady)

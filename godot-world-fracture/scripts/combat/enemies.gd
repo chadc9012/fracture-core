@@ -645,8 +645,8 @@ func _step_enemy(e: Enemy, dt: float) -> void:
 	# Shroud smoke (grenades.gd): nothing sees into or out of it past SMOKE_SIGHT of its range
 	var sight := SIGHT * sight_mult
 	var gr: Node = gunplay.get("grenades") if gunplay else null
-	if gr and not gr.live.is_empty() and (gr.in_smoke(foe_pos) or gr.in_smoke(m.position)):
-		sight = SIGHT * float(gr.SMOKE_SIGHT)
+	if gr and not gr.live.is_empty():
+		sight = SIGHT * float(gr.smoke_sight(m.position + Vector3(0, 1.4, 0), foe_pos + Vector3(0, 1.2, 0)))
 	# NYX's Shadow Step (abilities.gd): the operator is unseen past arm's reach while it lasts
 	var cl: Node = gunplay.get("close") if gunplay else null
 	if foe == null and cl and cl.abilities and float(cl.abilities.cloaked) > 0.0:
