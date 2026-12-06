@@ -1647,8 +1647,23 @@ func _shoot(path: String, opts: Array) -> void:
 			for id in ["fracture-floor", "killbox-prime", "skydock", "neon-yard", "glass-spire", "riverfront", "solara-outpost", "frostveil-ring", "thalassia-dome", "void-rift", "foundry-row", "sanctum", "rig-nine", "celestial-span"]:
 				if String(o).contains(String(id).split("-")[0] if id != "killbox-prime" else "prime"):
 					killbox.arena_id = id
+			# any arena by id: killbox:arena=neon-skyline
+			if String(o).contains("arena="):
+				killbox.arena_id = String(o).split("arena=")[1].split(":")[0].split(" ")[0]
 			killbox.closed.connect(_close_killbox)
 			add_child(killbox)
+			# a camera of your own for map checks: WF_KB_CAM="x,y,z:tx,ty,tz" in arena metres
+			if OS.has_environment("WF_KB_CAM"):
+				var q := OS.get_environment("WF_KB_CAM").split(":")
+				var a := q[0].split_floats(",")
+				var b := q[1].split_floats(",")
+				var look_cam := Camera3D.new()
+				look_cam.far = 4000.0
+				look_cam.fov = 70.0
+				killbox.world.add_child(look_cam)
+				look_cam.position = Vector3(a[0], a[1], a[2])
+				look_cam.look_at(Vector3(b[0], b[1], b[2]))
+				look_cam.current = true
 			if String(o).contains("fight"):
 				killbox.controls.scripted = true
 				if killbox.arena_id == "kaiju-complex":
