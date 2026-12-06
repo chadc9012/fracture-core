@@ -18,6 +18,10 @@ var finish_frac := 1.0
 func _init(t: Track, laps := 3) -> void:
 	track = t
 	laps_to_go = laps
+	if t.open():
+		# a sprint is one run from the start line to the finish line
+		laps_to_go = 1
+		finish_frac = t.finish_frac()
 
 func add(name: String, player := false) -> Dictionary:
 	var e := { "name": name, "player": player, "laps": 0, "frac": 0.0, "last_frac": 0.0, "lap_start": 0.0, "last_lap": 0.0, "best_lap": 0.0, "finished_at": -1.0, "armed": false }
@@ -44,7 +48,7 @@ func tick(dt: float, positions: Array) -> void:
 		# arm once the car has gone a tenth of a lap, so the grid start (just behind the line) doesn't count as a lap
 		if f > 0.1 and f < 0.9:
 			e.armed = true
-		if e.armed and e.last_frac > 0.8 and f < 0.2:
+		if e.armed and e.last_frac > 0.8 and f < 0.2 and not track.open():
 			e.laps += 1
 			e.last_lap = time - e.lap_start
 			e.best_lap = e.last_lap if e.best_lap <= 0.0 else minf(e.best_lap, e.last_lap)
@@ -53,7 +57,8 @@ func tick(dt: float, positions: Array) -> void:
 			if e.laps >= laps_to_go:
 				e.finished_at = time
 				results.append(e)
-		if finish_frac < 1.0 and e.laps == laps_to_go - 1 and e.armed and f >= finish_frac and f < 0.9 and e.finished_at < 0.0:
+		# (a sprint's progress never wraps, so its finish can sit anywhere up to the road's end)
+		if finish_frac < 1.0 and e.laps == laps_to_go - 1 and e.armed and f >= finish_frac and (f < 0.9 or track.open()) and e.finished_at < 0.0:
 			e.laps = laps_to_go
 			e.last_lap = time - e.lap_start
 			e.best_lap = e.last_lap if e.best_lap <= 0.0 else minf(e.best_lap, e.last_lap)

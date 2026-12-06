@@ -1742,6 +1742,16 @@ func _shoot(path: String, opts: Array) -> void:
 				race_view.countdown = 0.05
 				race_view.controls.scripted = true
 				race_view.autopilot = true
+			# race:<track>:at=<metres>  the player's car that far down the road from the start line (looking at a stretch)
+			if String(o).contains("at="):
+				var m := float(String(o).split("at=")[1].split(":")[0])
+				var tr = race_view.track
+				var dd: float = float(tr.def.start) + m
+				var f: Vector3 = tr.dir_at(dd)
+				race_view.player.node.position = tr.at(dd)
+				race_view.player.node.rotation.y = atan2(-f.x, -f.z)
+				race_view.cam_yaw = race_view.player.node.rotation.y
+				race_view._place_camera(1.0)
 		if String(o).begins_with("char"):
 			var c := String(o).split(":")
 			var lk := CharacterStore.default_look()

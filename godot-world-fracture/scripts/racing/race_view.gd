@@ -45,6 +45,13 @@ const RIVAL_NAMES := ["K. Voss", "Mara Lin", "D. Okafor"]
 const STREET_NAMES := ["Ghost", "Vex", "Nightjar"]
 ## the street crews drive the underground tuners (Nov 28)
 const STREET_FILES := ["kaiju-gt.glb", "nightfall-gt.glb", "phantom-fastback.glb"]
+## the street championship's grid: every street car in the fleet, so a full field isn't three cars over and over
+const SERIES_FILES := ["kaiju-gt.glb", "nightfall-gt.glb", "phantom-fastback.glb", "street-racer-lod.glb", "muscle-car-lod.glb", "concept-gt.glb", "tuner.glb"]
+## a round of the World Street Championship (street_championship.gd): the finish scores it and shows the standings
+var season := false
+const Championship := preload("res://scripts/racing/street_championship.gd")
+const StreetCareer := preload("res://scripts/racing/street_career.gd")
+var season_result := {}
 
 var track_id := "nexus-speedway"
 ## the lobby's lap pick (0: the track's own); Track Pack tracks offer the board's range
@@ -628,7 +635,7 @@ func _spawn_car(file: String, at: Transform3D, vehicle: String) -> RefCounted:
 
 func _grid() -> void:
 	race = Race.new(track, laps if laps > 0 else int(track.def.laps))
-	if race_km > 0.0 and race.laps_to_go == 1 and race_km * 1000.0 < track.length * 0.88:
+	if race_km > 0.0 and race.laps_to_go == 1 and race_km * 1000.0 < track.length * 0.88 and not track.open():
 		race.finish_frac = clampf(race_km * 1000.0 / track.length, 0.15, 0.88)
 	var v := Catalog.vehicle(vehicle_id)
 	var file := String(v.get("model", FLEET + "tuner.glb")) if not v.is_empty() else "tuner.glb"
@@ -645,25 +652,39 @@ func _grid() -> void:
 	# rivals take the front rows, you start last — in your class: bikes against bikes (riders on them), off-roaders
 	# against off-roaders on the rally, the mountain and the volcano
 	var files := _rival_files()
-	for i in 3:
-		var sc := _spawn_car(files[i], track.grid(i), "")
+	var names: Array = track.def.get("rivals", STREET_NAMES if track.street() else RIVAL_NAMES)
+	var n_rivals := rival_count()
+	# a championship grid is the season's fastest drivers who fit it (the end of the list), slowest at the front
+	if track.def.has("series"):
+		names = names.slice(names.size() - n_rivals)
+	var skill: Array = track.def.get("skill", [0.86, 0.96])
+	for i in n_rivals:
+		var sc := _spawn_car(files[i % files.size()], track.grid(i), "")
 		# a rival is seen from behind and ahead, never in your lap: its 80-100k board model steps down to its import
 		# LODs as soon as a parked car does (car_detail.gd), not at full detail across the whole grid
 		for mi: MeshInstance3D in sc.node.find_children("*", "MeshInstance3D", true, false):
 			mi.lod_bias = RIVAL_LOD_BIAS
-		var names: Array = track.def.get("rivals", STREET_NAMES if track.street() else RIVAL_NAMES)
-		var e := race.add(String(names[i]))
+		var e := race.add(String(names[i % names.size()]))
 		e["node"] = sc.node
-		rivals.append({ "sc": sc, "entry": e, "skill": 0.86 + i * 0.05 })
+		var sk: float = 0.86 + i * 0.05 if n_rivals == 3 and not track.def.has("series") else lerpf(float(skill[0]), float(skill[1]), float(i) / maxf(n_rivals - 1, 1))
+		rivals.append({ "sc": sc, "entry": e, "skill": sk })
 		if race_class() == "bike":
 			_mount_rider(sc, _rival_look(i))
-	player = _spawn_car(file, track.grid(3), vehicle_id)
+	player = _spawn_car(file, track.grid(n_rivals), vehicle_id)
 	var me2 := race.add("You", true)
 	me2["node"] = player.node
 	cam_yaw = player.yaw()
 	_mount_rider()
 	_mud()
 	_dress_cars()
+
+## how many rivals line up: three, or a championship track's own field (its design's grid, less you), held to what the
+## device draws well (each rival is a full car model): 11 on a computer, 7 on a mid phone, 5 on a low one
+func rival_count() -> int:
+	if not track.def.has("field"):
+		return 3
+	var cap: int = {"low": 5, "medium": 7}.get(Phone.tier(), 11)
+	return clampi(int(track.def.field) - 1, 3, cap)
 
 ## the cars' lamps, clear coat, underglow and tail streaks (race_fx.gd); rivals glow in neon on a street race, you in
 ## your garage underglow (cyan when none is fitted)
@@ -710,6 +731,8 @@ func _rival_files() -> Array:
 			return OFFROAD_RIVALS
 	if track.street():
 		return STREET_FILES
+	if track.def.has("series"):
+		return SERIES_FILES
 	return RIVAL_FILES
 
 ## a rival rider's look: a civilian frame and face, seeded by the slot so the same rider turns up at the same track
@@ -1056,7 +1079,7 @@ func _step_remotes(dt: float) -> void:
 ## alone on the line: the track's pace sets your place (inside it, +6%, +12%)
 func _pace_place() -> int:
 	var kind := "pack" if track.pack() else ("street" if track.street() else "venue")
-	var dist: float = track.length * (race.laps_to_go if race.finish_frac >= 1.0 else race.finish_frac)
+	var dist: float = track.span() * (race.laps_to_go if race.finish_frac >= 1.0 else race.finish_frac)
 	var par: float = dist / float(PACE[kind])
 	var me: Dictionary = race.player()
 	var p := 1
@@ -1067,7 +1090,7 @@ func _pace_place() -> int:
 
 func pace_time() -> float:
 	var kind := "pack" if track.pack() else ("street" if track.street() else "venue")
-	return track.length * (race.laps_to_go if race.finish_frac >= 1.0 else race.finish_frac) / float(PACE[kind])
+	return track.span() * (race.laps_to_go if race.finish_frac >= 1.0 else race.finish_frac) / float(PACE[kind])
 
 var _engine_on := false
 var _lit_was := 0
@@ -1137,8 +1160,8 @@ func _process(dt: float) -> void:
 		var to: Vector3 = aim - player.node.position
 		var err := wrapf(atan2(-to.x, -to.z) - player.node.rotation.y, -PI, PI)
 		steer = clampf(err * 2.5, -1.0, 1.0)
-		var pc: float = maxf(track.curvature_ahead(player.node.position, 26.0), track.curvature_ahead(player.node.position, 44.0) if track.street() else 0.0)
-		throttle = clampf((float(player.profile.max_speed) * (1.0 - (0.68 if track.street() else 0.55) * pc) - player.speed) / 4.0, -1.0, 1.0)
+		var pc: float = maxf(track.curvature_ahead(player.node.position, 26.0), track.curvature_ahead(player.node.position, 44.0) if track.tight() else 0.0)
+		throttle = clampf((float(player.profile.max_speed) * (1.0 - (0.68 if track.tight() else 0.55) * pc) - player.speed) / 4.0, -1.0, 1.0)
 	if race.finished or race.player().finished_at >= 0.0:
 		throttle = 0.0
 	_step_car(player, dt, throttle, steer, controls.brake(), controls.nitro())
@@ -1159,7 +1182,7 @@ func _process(dt: float) -> void:
 		var further: Vector3 = track.ahead(n.position, 24.0)
 		var along := Vector3(further.x - aim.x, 0, further.z - aim.z).normalized()
 		var right := Vector3(-along.z, 0, along.x)
-		var lane: float = track.width * 0.2 * float(ri - 1)
+		var lane: float = track.width * 0.18 * float(ri % 5 - 2)
 		var blocked := 0.0
 		for other in [player] + rivals.map(func(q): return q.sc):
 			if other == sc:
@@ -1175,8 +1198,8 @@ func _process(dt: float) -> void:
 		var to := aim - n.position
 		var want_yaw := atan2(-to.x, -to.z)
 		var err := wrapf(want_yaw - n.rotation.y, -PI, PI)
-		var curve: float = maxf(track.curvature_ahead(n.position, 26.0), track.curvature_ahead(n.position, 44.0) if track.street() else 0.0)
-		var top: float = float(sc.profile.max_speed) * float(r.skill) * (1.0 - (0.68 if track.street() else 0.55) * curve)
+		var curve: float = maxf(track.curvature_ahead(n.position, 26.0), track.curvature_ahead(n.position, 44.0) if track.tight() else 0.0)
+		var top: float = float(sc.profile.max_speed) * float(r.skill) * (1.0 - (0.68 if track.tight() else 0.55) * curve)
 		var thr := clampf((top - sc.speed) / 4.0, -1.0, 1.0)
 		if blocked > 0.0 and sc.speed > 6.0:
 			thr = minf(thr, 0.6 - blocked * 0.8)
@@ -1196,16 +1219,20 @@ func _process(dt: float) -> void:
 	hud.text = "P%d / %d   LAP %d / %d   %s\n%d km/h%s" % [place, race.entries.size(), mini(me.laps + 1, race.laps_to_go), race.laps_to_go, _fmt(race.time - me.lap_start), int(absf(player.speed) * 3.6), ("   best " + _fmt(me.best_lap)) if me.best_lap > 0.0 else ""]
 	if track.pack():
 		# the owner's checkpoints passed this lap, and the distance left in the race
-		var d_now: float = float(me.frac) * track.length if me.armed or float(me.frac) < 0.5 else 0.0
+		var d_now: float = float(me.frac) * track.span() if me.armed or float(me.frac) < 0.5 or track.open() else 0.0
 		var cp := 0
 		for a in _cp:
-			if float(a) <= d_now + 1.0:
+			if float(a) - float(track.def.start) <= d_now + 1.0:
 				cp += 1
 		var left: float = maxf(0.0, (race.laps_to_go - int(me.laps)) * track.length - d_now)
 		if race.finish_frac < 1.0:
-			left = maxf(0.0, race.finish_frac * track.length - d_now)
+			left = maxf(0.0, race.finish_frac * track.span() - d_now)
 		hud.text += "   CP %d / %d   %.1f km to go" % [cp, _cp.size(), left / 1000.0]
 		_hud_extra = "CP %d/%d · %.1f KM TO GO" % [cp, _cp.size(), left / 1000.0]
+		# the championship's tracks name what's next on the route (the design's checkpoints)
+		var cp_names: Array = track.def.get("checkpoint_names", [])
+		if not cp_names.is_empty():
+			_hud_extra += " · " + (("NEXT: " + String(cp_names[cp]).to_upper()) if cp < cp_names.size() else "FINISH")
 	rhud.set_data({ "speed": player.speed, "top": float(player.profile.get("max_speed", 30.0)), "throttle": throttle,
 		"nos": player.nos_tank, "has_nos": float(player.profile.get("nos", 0.0)) > 0.0, "boosting": player.boosting,
 		"place": place, "cars": race.entries.size(), "lap": mini(me.laps + 1, race.laps_to_go), "laps": race.laps_to_go,
@@ -1338,6 +1365,28 @@ func _finish() -> void:
 	var res := Progression.grant(profile, "race", prize, 150, "Race")
 	for l in res.lines:
 		controls.toast(String(l))
+	var season_lines := ""
+	if season and not online:
+		var champ := Championship.load_or_fresh()
+		var career := StreetCareer.load_or_fresh()
+		season_result = champ.record(track_id, race.order().map(func(e): return String(e.name)), career)
+		if season_result.scored:
+			champ.save()
+			career.save()
+			var rows: Array = champ.standings()
+			season_lines = "\nROUND %d · +%d PTS · CHAMPIONSHIP P%d" % [season_result.round, season_result.points, champ.position_of(Championship.PLAYER)]
+			for i in mini(5, rows.size()):
+				season_lines += "\n%d. %s  %d" % [i + 1, rows[i][0], rows[i][1]]
+			if season_result.rep.has("rep"):
+				season_lines += "\n+%d street rep%s" % [int(season_result.rep.rep), ("  · " + String(season_result.rep.tier_up)) if String(season_result.rep.get("tier_up", "")) != "" else ""]
+			if season_result.done:
+				if int(season_result.bonus) > 0:
+					Progression.grant(profile, "race", int(season_result.bonus), 500, "World Street Championship")
+				season_lines += "\n%s · %s%s" % ["SEASON OVER", "YOU ARE " + Championship.TITLE.to_upper() if season_result.title != "" else String(season_result.champion) + " TAKES THE TITLE", ("  +%d Nex" % int(season_result.bonus)) if int(season_result.bonus) > 0 else ""]
+			else:
+				season_lines += "\nNEXT: ROUND %d · %s" % [season_result.round + 1, String(Track.def_of(champ.next_round()).get("name", ""))]
+		else:
+			season_lines = "\nPRACTICE · this round is already scored"
 	var w := FileAccess.open(PROFILE, FileAccess.WRITE)
 	if w:
 		w.store_string(JSON.stringify(profile))
@@ -1347,7 +1396,7 @@ func _finish() -> void:
 	var v := VBoxContainer.new()
 	finish_panel.add_child(v)
 	var t := Label.new()
-	t.text = "P%d · %s\n%s\n+%d Nex   +150 XP" % [place_won, String(track.def.name), ("%s · the track's pace %s" % [_fmt(float(me.finished_at)), _fmt(pace_time())]) if solo else "best lap " + _fmt(me.best_lap), prize]
+	t.text = "P%d · %s\n%s\n+%d Nex   +150 XP" % [place_won, String(track.def.name), ("%s · the track's pace %s" % [_fmt(float(me.finished_at)), _fmt(pace_time())]) if solo else ("time " + _fmt(float(me.finished_at)) if track.open() else "best lap " + _fmt(me.best_lap)), prize] + season_lines
 	t.add_theme_font_size_override("font_size", 22)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(t)
