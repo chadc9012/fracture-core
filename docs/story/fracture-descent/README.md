@@ -26,5 +26,9 @@ Owner decisions (Dec 6):
 
 | missions-26-31-chapter-4.txt | Chapter 4: Missions 26–31 full scripts | waiting for 11–25 |
 
-Still to come from the owner: full scripts for Missions 01–05, 11, 12, 14, 15, 17, 18 (Chapter 2 is 11–16, Chapter 3 starts at 17).
+| chat-2-expand-storyline-integration.txt | Missions 02, 03, 04, 05 full scripts (shared chat, read Dec 6) | next to build |
+| chat-2b-mission-06.txt | Mission 06 as shared (same script as mission-06-the-first-siege.txt) | built |
+| chat-3-expand-storyline-integration.txt | Missions 23, 24, 25 and 26–31 full scripts (shared chat) | waiting for 11–22 |
+
+Still to come from the owner: full scripts for Missions 01, 11, 12, 14, 15, 17, 18, 20, 21, 22 (Chapter 2 is 11–16, Chapter 3 is 17–25, Chapter 4 from 26).
 Note: in the new story Dr. Ilyra Sen is a researcher (Missions 16, 19); the old Missions 11–12 made Ilyra Sen a singing keeper.
