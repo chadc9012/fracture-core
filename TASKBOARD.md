@@ -37,6 +37,24 @@ A row you cannot finish (blocked on the owner, a device check, credits) gets **B
 | Owner ask (Dec 3 15:27, "open world" → "do all 4"): (1) a GTA wanted level — stars 1–5 from crimes on foot and in cars, police on foot and in cars, roadblocks, heavy units at the top, lose them by breaking sight, busted / wasted with a cost; next, in order: (2) street events (muggings, robberies, crashes, fights, people needing help), (3) open-world activities (collectibles, rooftop parkour runs, stunt jumps, delivery and taxi jobs), (4) a faction turf war over the districts. Files: a new scripts/world/wanted.gd (+ view), street_slice.gd, civilians.gd — (1) wanted level DONE Dec 4 (tests/world/wanted_test.gd); (2) street events DONE Dec 4 (tests/world/street_events_test.gd); (3) open-world activities next | https://claude.ai/code/session_01BYbdaSv5NptxoJHKBKWqiM | Dec 3 |
 
 ## Open (unclaimed)
+- **Owner, Dec 5 19:34 — the "GTA V + Destiny, then past them" list.** One row each; claim one at a time (finish-first rule). Names of real guns, cars and brands are changed for legal reasons; vehicles are Meshy only and go through the pixelation gate.
+  - Weapons: swords, energy swords (the "lightsaber", renamed), combat / auto shotguns, auto rifles, LMGs, rocket launchers, grenade launchers, rail guns, miniguns, snipers and heavy snipers, more Destiny-style exotics — renamed, Meshy models, in the PRIMARY / SPECIAL / HEAVY loadout (9496a36a).
+  - Property, like GTA Online: buy businesses, bunkers, hangars and garages, with income, storage for cars / aircraft, and missions run from them.
+  - Gap audit against the big games (GTA V, Destiny 2, CoD, Forza, Spider-Man, Arkham): materials, fabric and texture, mechanics, functionality — write the list in docs/, then fill it.
+  - Missions: every mission makes sense and rolls into the next (story order, hand-offs, no dead ends); smooth transitions from cutscene to gameplay with cutaway camera angles.
+  - Bosses: more intense, more action, and they learn the player's patterns (track dodge side, cover use, range, weapon) and counter them.
+  - More cinematic cutscenes.
+  - Voices: replace every voice in the game (owner: "i don't like any of the voices").
+  - Sound: tyres and engines, aircraft, tanks, underwater.
+  - Exploration: caves, underground tunnels, underwater caves to search, with secrets layered so the late game keeps opening up ("when you thought you seen it all you're really just getting started").
+  - Activities: street, water and air racing, skating, parkour, gym, tennis, beach volleyball, shopping, nightlife (basketball, casino exist — bring them up to the same level).
+  - The hood: a slums district south of Nexus and of Neon City on each continent.
+  - Free-flow combat (Arkham-style counters and chains) and interactive smoke, fog and debris.
+  - Vehicles from the GTA V list the owner sent (share.google link): real-world silhouettes and eras (luxury saloon like a Rolls-Royce, boxy luxury 4x4 like a G-Class, and more) with fake brands and names, no real badges; plain stylised cars for traffic.
+  - The underwater city in the style of Futurama (flying cars, tube transport, retro-future towers) — the style only, none of the show's characters, logos or names.
+  - Roads: highways with on- and off-ramps, dividers, dirt roads, side roads, alleys, sidewalks — read as real.
+  - Weather that matters: no wet road look unless it has rained that day; rain, wind and fog persist and change driving and visibility.
+  - Traffic weaving rewards skill: cutting through traffic works only if the player drives it well (near-miss scoring, crashes for sloppy lines).
 - Owner: add the release keystore secrets (ANDROID_KEYSTORE_BASE64 / _USER / _PASS) and run the Godot APK workflow's release job; read the frame-time readout on the S22 Ultra in a Nexus firefight (gate: 30 fps); check the cloud save both ways; send the playtest bug list for step 12.
 
 ## Deferred (lead's call)
