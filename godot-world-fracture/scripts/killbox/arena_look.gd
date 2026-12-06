@@ -24,7 +24,7 @@ const SCENES := {
 	"celestial-span": { "kind": "city", "far": true, "water": true, "ground": Color(0.03, 0.07, 0.12), "sun": Color(1.0, 0.62, 0.42), "sun_e": 1.0, "amb": Color(0.34, 0.26, 0.46), "amb_e": 1.15, "stars": 0.35 },
 	# the PvP Arena Series (owner's sheet, Dec 5): Neon Skyline is a city block's top in the night skyline, its building
 	# walls dressed as facades
-	"neon-skyline": { "kind": "city", "ledge": "facade", "far": true, "streets": true, "ground": Color(0.04, 0.04, 0.06), "sun": Color(0.5, 0.45, 0.85), "sun_e": 0.45, "amb": Color(0.22, 0.17, 0.36), "amb_e": 0.75, "stars": 0.7 },
+	"neon-skyline": { "kind": "city", "ledge": "facade", "far": true, "streets": true, "skyline": "downtown", "ground": Color(0.035, 0.035, 0.04), "sun": Color(0.6, 0.66, 0.8), "sun_e": 0.4, "amb": Color(0.16, 0.17, 0.21), "amb_e": 0.8, "stars": 0.25, "clouds": 0.85, "sky_glow": Color(0.42, 0.3, 0.22) },
 	"void-rift": { "kind": "void", "ground": Color(0.02, 0.0, 0.04), "sun": Color(0.7, 0.5, 1.0), "sun_e": 0.8, "amb": Color(0.28, 0.14, 0.42), "amb_e": 1.3, "stars": 1.0 },
 }
 
@@ -44,7 +44,6 @@ const ORBS := {
 	"sanctum": [Vector3(-0.25, 0.3, -0.92), Color(1.0, 0.82, 0.5), 0.14, 1.0],
 	"rig": [Vector3(0.15, 0.09, -0.98), Color(3.0, 1.5, 0.6), 0.075, 0.0],
 	"celestial-span": [Vector3(-0.95, 0.08, -0.25), Color(3.0, 1.6, 0.8), 0.07, 0.0],
-	"neon-skyline": [Vector3(0.55, 0.38, -0.75), Color(0.95, 0.8, 1.0), 0.09, 0.0],
 }
 
 static func scene(look_id: String) -> Dictionary:
@@ -68,7 +67,12 @@ uniform vec3 orb_dir = vec3(0.0, 1.0, 0.0);
 uniform vec3 orb : source_color = vec3(0.0);
 uniform float orb_size = 0.0;
 uniform float orb_ring = 0.0;
+uniform float clouds = 0.0;                                   // a low overcast lit from below by the city
+uniform vec3 cloud_top : source_color = vec3(0.03, 0.035, 0.05);
 float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float vn2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }
+float fbm(vec2 p) { float a = 0.5, v = 0.0; for (int i = 0; i < 5; i++) { v += vn2(p) * a; p = p * 2.03 + 11.7; a *= 0.5; } return v; }
 void sky() {
 	vec3 d = normalize(EYEDIR);
 	float t = clamp(d.y, 0.0, 1.0);
@@ -83,6 +87,16 @@ void sky() {
 	float h = h21(id);
 	float s = step(0.99, h) * smoothstep(0.4, 0.0, length(fract(uv) - 0.5)) * smoothstep(0.03, 0.3, d.y);
 	c += vec3(s) * stars * (0.5 + 0.5 * h21(id + 7.0));
+	if (clouds > 0.0 && d.y > 0.0) {
+		// the overcast: a cloud deck over the dome, thick near the horizon, the city's sodium light on its underside,
+		// thin gaps where the dark sky and a few stars show
+		vec2 cu = d.xz / (d.y + 0.12) * 0.9 + vec2(TIME * 0.004, TIME * 0.0015);
+		float n = fbm(cu * 1.3);
+		float cover = smoothstep(0.38, 0.72, n + (1.0 - t) * 0.25) * clouds;
+		float under = pow(1.0 - t, 2.2);
+		vec3 cl = mix(cloud_top, glow * 0.6 + cloud_top, clamp(under * 1.2 + (n - 0.5) * 0.5, 0.0, 1.0));
+		c = mix(c, cl, cover);
+	}
 	// curtains of light over the ice
 	float band = sin(d.x * 6.0 + sin(d.z * 4.0) * 2.0) * 0.5 + 0.5;
 	c += vec3(0.15, 0.9, 0.55) * aurora * band * smoothstep(0.15, 0.4, d.y) * smoothstep(0.85, 0.45, d.y) * 0.35;
@@ -120,7 +134,8 @@ static func environment(world: Node3D, look_id: String, look: Dictionary) -> Env
 	sm.set_shader_parameter("top", look.sky)
 	var day := bool(sc.get("day", sc.kind == "desert"))
 	sm.set_shader_parameter("horizon", look.fog if day else (look.fog as Color) * 0.75)
-	sm.set_shader_parameter("glow", Color(0, 0, 0) if day else (look.trim[0] as Color).lerp(look.fog, 0.5))
+	sm.set_shader_parameter("glow", Color(0, 0, 0) if day else sc.get("sky_glow", (look.trim[0] as Color).lerp(look.fog, 0.5)))
+	sm.set_shader_parameter("clouds", float(sc.get("clouds", 0.0)))
 	sm.set_shader_parameter("stars", float(sc.stars))
 	sm.set_shader_parameter("aurora", 1.0 if sc.kind == "ice" else 0.0)
 	var orb: Array = ORBS.get(look_id, [])
@@ -438,7 +453,10 @@ static func backdrop(world: Node3D, look_id: String, look: Dictionary, keep: Rec
 	var r0 := maxf(keep.size.x, keep.size.y) * 0.5 + 40.0
 	match String(sc.kind):
 		"city":
-			_city(world, look, c, r0, rng, bool(sc.get("far", false)))
+			if String(sc.get("skyline", "")) == "downtown":
+				_downtown(world, look, c, r0, rng)
+			else:
+				_city(world, look, c, r0, rng, bool(sc.get("far", false)))
 		"desert":
 			_mesas(world, c, r0, rng)
 		"ice":
@@ -895,6 +913,143 @@ static func _city(world: Node3D, look: Dictionary, c: Vector2, r0: float, rng: R
 	if not crowns.is_empty():
 		# a band of the arena's neon round some tower tops
 		_mm(world, bm, flat(look.trim[0], 0.4, 0.0, 3.0), crowns)
+
+## a glass curtain wall: the sky's gradient and the city glow reflected in it, spandrel bands at each floor, thin
+## mullions, whole office floors lit cool-white (cleaners, late shifts) and scattered single lit bays
+const CURTAIN := """
+shader_type spatial;
+uniform vec3 glass : source_color = vec3(0.05, 0.07, 0.09);
+uniform vec3 spandrel : source_color = vec3(0.12, 0.12, 0.13);
+uniform vec3 city_glow : source_color = vec3(0.5, 0.36, 0.25);
+uniform float floor_h = 4.0;
+uniform float bay = 1.5;
+uniform float lit_floors = 0.18;
+uniform float concrete = 0.0;     // 1 = punched windows in a stone grid instead of glass
+varying vec3 wp;
+varying vec3 wn;
+varying vec3 base_p;
+float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+void vertex() {
+	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	base_p = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+}
+void fragment() {
+	float side = step(abs(wn.y), 0.5);
+	vec3 T = normalize(cross(vec3(0.0, 1.0, 0.0), wn + vec3(0.0001)));
+	float u = dot(wp, T);
+	float tower = h21(base_p.xz);
+	vec2 g = vec2(u / bay, wp.y / floor_h);
+	vec2 c = floor(g);
+	vec2 f = fract(g);
+	float fw = length(fwidth(g));
+	float aaon = 1.0 - smoothstep(0.15, 0.5, fw);
+	float spand = mix(step(f.y, 0.22), step(f.y, 0.38) + step(f.x, 0.22) + step(0.78, f.x), concrete);
+	spand = clamp(spand, 0.0, 1.0) * aaon + (1.0 - aaon) * 0.3;
+	float mull = step(0.94, f.x) * (1.0 - concrete) * aaon;
+	// what lights up: a few whole floors, and single bays elsewhere
+	float floor_on = step(1.0 - lit_floors, h21(vec2(c.y, tower * 91.0)));
+	float bay_on = step(0.965, h21(c + tower * 37.0));
+	float on = max(floor_on * step(0.12, h21(c + 3.0)), bay_on) * side * mix(0.35, 1.0, aaon);
+	vec3 office = mix(vec3(0.85, 0.92, 1.0), vec3(1.0, 0.85, 0.62), step(0.6, h21(vec2(c.y, tower))));
+	// the reflection: dark sky above, the city's glow low, stronger at grazing angles
+	vec3 V = normalize(wp - CAMERA_POSITION_WORLD);
+	vec3 R = reflect(V, normalize(wn));
+	float fres = 0.08 + 0.6 * pow(1.0 - abs(dot(V, wn)), 3.0);
+	vec3 refl = mix(city_glow * 0.18, vec3(0.012, 0.016, 0.03), smoothstep(-0.1, 0.4, R.y)) * fres;
+	vec3 stone = spandrel * (0.85 + 0.3 * h21(vec2(c.y, tower)));
+	vec3 col = mix(glass, stone, spand);
+	col = mix(col, spandrel * 1.4, mull);
+	ALBEDO = mix(col, spandrel, 1.0 - side);
+	ROUGHNESS = mix(0.08, 0.8, max(spand, 1.0 - side));
+	METALLIC = 0.6 * (1.0 - spand) * side;
+	EMISSION = (office * on * (0.6 + 0.6 * h21(c + 9.0)) * 1.3 + refl * (1.0 - on)) * (1.0 - spand) * side;
+}
+"""
+
+## a downtown skyline round a street-level map: a ring of mid-rise blocks just past the arena, then clusters of real
+## towers — podium, shaft and stepped crown — in glass or stone, a few landmark towers with a spire; rooftop plant,
+## antenna masts with red aircraft lights, crown lighting in warm white (not the arena's neon); the haze takes the far ones
+static func _downtown(world: Node3D, look: Dictionary, c: Vector2, r0: float, rng: RandomNumberGenerator) -> void:
+	var glass_m := ShaderMaterial.new()
+	glass_m.shader = _shader(CURTAIN)
+	var stone_m := ShaderMaterial.new()
+	stone_m.shader = _shader(CURTAIN)
+	stone_m.set_shader_parameter("concrete", 1.0)
+	stone_m.set_shader_parameter("spandrel", Color(0.2, 0.19, 0.18))
+	stone_m.set_shader_parameter("bay", 2.2)
+	stone_m.set_shader_parameter("floor_h", 3.6)
+	stone_m.set_shader_parameter("lit_floors", 0.1)
+	var glass_x: Array = []
+	var stone_x: Array = []
+	var plant: Array = []
+	var masts: Array = []
+	var reds: Array = []
+	var crowns: Array = []
+	var add := func(p: Vector2, w: float, d: float, h: float, yaw: float, glassy: bool) -> void:
+		var b := Basis(Vector3.UP, yaw)
+		var list: Array = glass_x if glassy else stone_x
+		list.append(Transform3D(b.scaled(Vector3(w, h, d)), Vector3(p.x, h * 0.5, p.y)))
+	# the near ring: mid-rise city blocks, 6-14 storeys, mostly stone
+	for i in 26:
+		var a := TAU * (i + rng.randf_range(-0.3, 0.3)) / 26.0
+		var r := r0 + rng.randf_range(25.0, 60.0)
+		var p := c + Vector2(cos(a), sin(a)) * r
+		var w := rng.randf_range(18.0, 32.0)
+		var h := rng.randf_range(22.0, 48.0)
+		var yaw := -a + snappedf(0.0, 1.0)
+		add.call(p, w, rng.randf_range(16.0, 26.0), h, yaw, rng.randf() < 0.3)
+		plant.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(w * 0.35, 2.5, 5.0)), Vector3(p.x, h + 1.25, p.y)))
+	# the towers in three clusters (the downtown core is on one side, so the skyline has a shape) and a scatter
+	var cores := [rng.randf() * TAU]
+	cores.append(cores[0] + rng.randf_range(1.8, 2.4))
+	cores.append(cores[0] - rng.randf_range(1.8, 2.4))
+	for k in 70:
+		var core: float = cores[k % 3] if k < 54 else rng.randf() * TAU
+		var a2 := core + rng.randf_range(-0.45, 0.45)
+		var r2 := r0 + rng.randf_range(140.0, 620.0)
+		var p2 := c + Vector2(cos(a2), sin(a2)) * r2
+		var big := k % 3 == 0 and k < 54
+		var w2 := rng.randf_range(26.0, 44.0)
+		var d2 := w2 * rng.randf_range(0.7, 1.2)
+		var h2 := rng.randf_range(70.0, 150.0) * (1.6 if big else 1.0)
+		var yaw2 := snappedf(rng.randf() * TAU, PI * 0.25)
+		var glassy := rng.randf() < 0.7
+		# podium, shaft, and one or two setbacks toward the crown
+		add.call(p2, w2 * 1.35, d2 * 1.35, 18.0, yaw2, false)
+		add.call(p2, w2, d2, h2, yaw2, glassy)
+		var top := h2
+		var tiers := 1 + int(rng.randf() < 0.6)
+		var tw := w2
+		var td := d2
+		for _t in tiers:
+			tw *= 0.72
+			td *= 0.72
+			var th := rng.randf_range(12.0, 30.0)
+			var t_xf := Transform3D(Basis(Vector3.UP, yaw2).scaled(Vector3(tw, th, td)), Vector3(p2.x, top + th * 0.5, p2.y))
+			(glass_x if glassy else stone_x).append(t_xf)
+			top += th
+		crowns.append(Transform3D(Basis(Vector3.UP, yaw2).scaled(Vector3(tw + 0.4, 1.0, td + 0.4)), Vector3(p2.x, top - 0.5, p2.y)))
+		plant.append(Transform3D(Basis(Vector3.UP, yaw2).scaled(Vector3(tw * 0.5, 3.0, td * 0.4)), Vector3(p2.x, top + 1.5, p2.y)))
+		if big or rng.randf() < 0.35:
+			var mh := rng.randf_range(15.0, 45.0) * (1.8 if big else 1.0)
+			masts.append(Transform3D(Basis().scaled(Vector3(0.9, mh, 0.9)), Vector3(p2.x, top + mh * 0.5, p2.y)))
+			reds.append(Transform3D(Basis().scaled(Vector3.ONE * 2.2), Vector3(p2.x, top + mh, p2.y)))
+		reds.append(Transform3D(Basis().scaled(Vector3.ONE * 1.4), Vector3(p2.x + tw * 0.4, top + 0.6, p2.y)))
+	var bm := BoxMesh.new()
+	_mm(world, bm, glass_m, glass_x)
+	_mm(world, bm, stone_m, stone_x)
+	_mm(world, bm, flat(Color(0.07, 0.07, 0.075), 0.8, 0.3), plant)
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 0.25
+	cyl.bottom_radius = 1.0
+	cyl.radial_segments = 6
+	_mm(world, cyl, flat(Color(0.1, 0.1, 0.1), 0.6, 0.6), masts)
+	var sm := SphereMesh.new()
+	sm.radial_segments = 8
+	sm.rings = 4
+	_mm(world, sm, flat(Color(1.0, 0.08, 0.05), 0.5, 0.0, 8.0), reds)
+	_mm(world, bm, flat(Color(1.0, 0.92, 0.8), 0.4, 0.0, 1.6), crowns)
 
 ## sandstone mesas and rock stacks under a bright sky
 static func _mesas(world: Node3D, c: Vector2, r0: float, rng: RandomNumberGenerator) -> void:
