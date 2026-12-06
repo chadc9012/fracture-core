@@ -3153,6 +3153,11 @@ static func _off_existing(roads: Array, extra: Array) -> Array:
 ## and drivable where it stands above the ground (_decks). Two draws: the concrete/asphalt mesh and the glowing trim.
 func _build_highways() -> void:
 	var st := SurfaceTool.new()
+	# the deck tops in the road kit's surface (owner, Dec 6: "take over and fix all the roads"): UV across / along,
+	# UV2.x the half width; the lane paint stays the strips below
+	var hk := SurfaceTool.new()
+	hk.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var any_hk := false
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var glow := SurfaceTool.new()
 	glow.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -3331,7 +3336,14 @@ func _build_highways() -> void:
 			var high := maxf(ya - gnd[i], yb - gnd[i + 1])
 			var wet := gnd[i] < _water + 0.3 or gnd[i + 1] < _water + 0.3
 			# deck top
-			_quad(st, Vector3(a.x - na.x * hw, ya, a.y - na.y * hw), Vector3(a.x + na.x * hw, ya, a.y + na.y * hw), Vector3(b.x + nb.x * hw, yb, b.y + nb.y * hw), Vector3(b.x - nb.x * hw, yb, b.y - nb.y * hw), asphalt)
+			var dq := [Vector3(a.x - na.x * hw, ya, a.y - na.y * hw), Vector3(a.x + na.x * hw, ya, a.y + na.y * hw), Vector3(b.x + nb.x * hw, yb, b.y + nb.y * hw), Vector3(b.x - nb.x * hw, yb, b.y - nb.y * hw)]
+			var duv := [Vector2(-hw, dash), Vector2(hw, dash), Vector2(hw, dash + seg), Vector2(-hw, dash + seg)]
+			for vi in [0, 1, 2, 0, 2, 3]:
+				hk.set_uv(duv[vi])
+				hk.set_uv2(Vector2(hw, 0.0))
+				hk.set_normal(Vector3.UP)
+				hk.add_vertex(dq[vi])
+			any_hk = true
 			for off: float in [-0.18, 0.18]:
 				_strip(st, a, b, ya + 0.03, yb + 0.03, off, 0.12, na, nb, yellow)
 			for off2: float in [-hw + 0.9, hw - 0.9]:
@@ -3394,6 +3406,13 @@ func _build_highways() -> void:
 		mi.material_override = mat
 		mi.name = "Highways"
 		_world.add_child(mi)
+	if any_hk:
+		var hm := MeshInstance3D.new()
+		hm.name = "HighwayDecks"
+		hm.mesh = hk.commit()
+		hm.material_override = RoadKitR.material("highway", { "lanes": 4, "paint": false, "width_uv2": true,
+			"wet": float(_style.wet), "night": float(_style.night) > 0.3 })
+		_world.add_child(hm)
 	if any_glow:
 		var gm2 := StandardMaterial3D.new()
 		gm2.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
