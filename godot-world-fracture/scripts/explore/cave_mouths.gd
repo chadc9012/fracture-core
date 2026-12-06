@@ -152,7 +152,7 @@ static func _mouth(root: Node3D, stone: Material, dark: Material, gc: Color, rng
 	Kit.rubble(root, Vector3(0, 0, 3.0), 6.0, 10, stone, rng, 0.6)
 
 ## picture 06 (docs/reference/world-dec6): two glyph monoliths standing guard either side, vines off the lintel and the
-## slabs' brows, glow plants at the foot, a shaft of sun on the threshold
+## slabs' brows, glow plants at the foot, a slanting shaft of sun on the threshold (kept short: a tall one read as a pillar in the sky)
 static func _dress(root: Node3D, stone: Material, land: String, rng: RandomNumberGenerator, ext: Array) -> void:
 	for sx in [-1.0, 1.0]:
 		var h := rng.randf_range(5.5, 7.5)
@@ -168,7 +168,7 @@ static func _dress(root: Node3D, stone: Material, land: String, rng: RandomNumbe
 	Dress.glow_plants(root, Vector3(-4.6, 0, 1.8), 1.0, 3, land, rng)
 	Dress.glow_plants(root, Vector3(4.4, 0, 1.4), 1.0, 3, land, rng)
 	if land != "thalassia":
-		Kit.light_shaft(root, Vector3(-5.0, 16.0, -4.0), Vector3(0.0, 0.0, 1.5), 1.6, 2.6, Color(1.0, 0.9, 0.7), 0.35)
+		Kit.light_shaft(root, Vector3(-6.0, 9.5, -2.0), Vector3(0.0, 0.0, 1.5), 1.2, 2.4, Color(1.0, 0.9, 0.7), 0.18)
 
 static func show_marker(m: Dictionary) -> void:
 	var n: Node3D = m.node
