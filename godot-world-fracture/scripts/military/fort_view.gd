@@ -7,7 +7,8 @@ extends Control
 ##
 ## The wanted level: the garrison leaves you alone outside the wire. Past the gate you get a warning, then a star;
 ## shooting near them or putting one down adds stars. Stars bring more soldiers from the barracks, and from four stars
-## jets come in low along the runway and strafe. Get outside the wire and out of sight a while and they lose you.
+## jets come in low along the runway and strafe; from the first star the perimeter sentries (fort_turrets.gd) wake and
+## fire too. Get outside the wire and out of sight a while and they lose you.
 
 signal closed
 
@@ -32,6 +33,7 @@ const FortJet := preload("res://scripts/military/fort_jet.gd")
 const TankGunner := preload("res://scripts/military/tank_gunner.gd")
 const FortOps := preload("res://scripts/military/fort_ops.gd")
 const FortDuty := preload("res://scripts/military/fort_duty.gd")
+const FortTurrets := preload("res://scripts/military/fort_turrets.gd")
 const OPS_BOARD := Vector3(GATE_X + 12.0, 0, GATE_Z + 88.0)    # the OPS board by the road outside the gate
 const BUNKER := Vector3(GATE_X - 64.0, 0, GATE_Z + 70.0)        # the Wastelands Bunker's hatch, off the road (property.gd)
 
@@ -72,6 +74,7 @@ var air := FortJet.new()     # the apron fighters you can steal and fly
 var tank_gun := TankGunner.new()   # the drivable Goliath's turret, cannon and missile pod
 var ops := FortOps.new()           # the OPS board's scenarios (fort_ops.gd)
 var duty := FortDuty.new()         # a soldier's DUTY ROSTER at the barracks (fort_duty.gd)
+var turrets := FortTurrets.new()   # the perimeter sentries, awake while the base has stars on you (fort_turrets.gd)
 var _banner_t := 0.0
 var _mg_t := 0.0             # the Humvee minigun (_minigun): next round, spin-up, heat, overheat lockout, hits
 var _mg_spin := 0.0
@@ -88,6 +91,7 @@ var _reinforce_t := 0.0
 var _garrison: Array = []      # the Enemy rows of the soldiers here
 var _barrier: Node3D
 var _stars_lbl: Label
+var _approach_lbl: Label     # a stolen jet's runway cue (fort_jet.gd approach)
 var _banner: Label
 var _vp: SubViewport
 var _rng := RandomNumberGenerator.new()
@@ -179,6 +183,8 @@ func _ready() -> void:
 	_ops_board()
 	duty.setup(self)
 	duty.uniform()
+	turrets.setup(self)
+	air.runway = [Vector3(RUNWAY_X, 0, RUNWAY.x), Vector3(RUNWAY_X, 0, RUNWAY.y)]
 	_duty_board()
 	Sound.loops_stop()
 	Sound.ambience("wasteland-wind", -12.0)
@@ -865,7 +871,7 @@ func _hesco_w() -> float:
 	var box := AABB()
 	var first := true
 	for mi in n.find_children("*", "MeshInstance3D", true, false):
-		var b: AABB = (mi as MeshInstance3D).transform * (mi as MeshInstance3D).get_aabb()
+		var b: AABB = load("res://scripts/city/infrastructure.gd").to_model(mi as Node3D, n) * (mi as MeshInstance3D).get_aabb()
 		box = b if first else box.merge(b)
 		first = false
 	n.free()
@@ -1109,7 +1115,7 @@ func _mg_round() -> void:
 			best = e
 			best_t = t
 	var extra: Variant = null
-	for x in ops.targets():
+	for x in ops.targets() + turrets.targets():
 		var cx: Vector3 = x.pos + Vector3(0, 1.0, 0)
 		var tox := Vector3(cx.x - muzzle.x, 0, cx.z - muzzle.z)
 		var tx := tox.dot(flat)
@@ -1166,6 +1172,7 @@ func _reset_base() -> void:
 	for jt in _jets:
 		(jt.node as Node3D).queue_free()
 	_jets.clear()
+	turrets.reset()
 	enemies.down = 0.0
 	enemies.hull = enemies.hull_max
 	enemies.shield = enemies.shield_max
@@ -1244,6 +1251,16 @@ func _hud() -> void:
 	_stars_lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
 	_stars_lbl.add_theme_constant_override("outline_size", 8)
 	add_child(_stars_lbl)
+	_approach_lbl = Label.new()
+	_approach_lbl.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_approach_lbl.position = Vector2(-260, 120)
+	_approach_lbl.custom_minimum_size = Vector2(520, 0)
+	_approach_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_approach_lbl.add_theme_font_size_override("font_size", 24)
+	_approach_lbl.add_theme_color_override("font_color", Color(0.55, 1.0, 0.6))
+	_approach_lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	_approach_lbl.add_theme_constant_override("outline_size", 6)
+	add_child(_approach_lbl)
 	_banner = Label.new()
 	_banner.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	_banner.position = Vector2(-300, -60)
@@ -1287,12 +1304,13 @@ func _process(dt: float) -> void:
 	for e in enemies.enemies:
 		if not e.target.alive() and e.target.down <= 0.0:
 			e.target.down = 1e9
-	for x in ops.targets():
+	for x in ops.targets() + turrets.targets():
 		if not x.target.alive() and x.target.down <= 0.0:
 			x.target.down = 1e9
 	var prompt := ""
 	if air.flying():
 		air.step(dt, operator, controls, obstacles, enemies.enemies, gunplay.spark, terrain)
+		_approach_lbl.text = air.approach
 		if air.crashed:
 			_jet_down()
 		elif not air.airborne() and absf(air.state.speed) < 4.0:
@@ -1381,6 +1399,9 @@ func _process(dt: float) -> void:
 	enemies.step(dt)
 	ops.step(dt)
 	duty.step(dt)
+	turrets.step(dt)
+	if not air.flying() and _approach_lbl.text != "":
+		_approach_lbl.text = ""
 	if _banner_t > 0.0:
 		_banner_t -= dt
 		if _banner_t <= 0.0 and _wasted <= 0.0:

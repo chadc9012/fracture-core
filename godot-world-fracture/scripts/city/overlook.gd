@@ -101,7 +101,7 @@ func _bunker(c: Vector2, away: Vector2) -> void:
 		var hb := AABB()
 		var first := true
 		for mi in n.find_children("*", "MeshInstance3D", true, false):
-			var bb: AABB = (mi as MeshInstance3D).transform * (mi as MeshInstance3D).get_aabb()
+			var bb: AABB = load("res://scripts/city/infrastructure.gd").to_model(mi as Node3D, n) * (mi as MeshInstance3D).get_aabb()
 			hb = bb if first else hb.merge(bb)
 			first = false
 		var k := 7.0 / maxf(0.01, hb.size.y)

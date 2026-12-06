@@ -88,6 +88,25 @@ func _process(_d: float) -> void:
 		get_tree().quit()
 	if _n >= 5 and mode in ["board", "convoy"]:
 		return
+	# the perimeter sentries (fort_turrets.gd): the gate pair awake on a one-star trespasser, from beside the gate
+	if _n == 5 and mode == "sentry":
+		_v.set_process(false)
+		_v.controls.scripted = true
+		_v.enemies.hull = 1e9
+		_v.operator.position = Vector3(-195, 0, 262)
+		_v._raise(1, "look-dev")
+		for k in 60:
+			_v._process(0.05)
+	if _n > 5 and _n < 50 and mode == "sentry":
+		_v.operator.position = Vector3(-195, 0, 262)
+		_v._process(0.016)
+		_v.cam.global_position = Vector3(-171, 2.6, 281)
+		_v.cam.look_at(Vector3(-178, 1.6, 290))
+	if _n == 50 and mode == "sentry":
+		get_viewport().get_texture().get_image().save_png("%s-%s.png" % [_out, mode])
+		get_tree().quit()
+	if _n >= 5 and mode == "sentry":
+		return
 	if _n == 5 and OS.get_environment("WF_FORT") == "tank":
 		# the Goliath in the motor pool firing up the road toward the gate
 		_v.set_process(false)
