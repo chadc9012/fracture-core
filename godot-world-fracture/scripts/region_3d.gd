@@ -65,8 +65,12 @@ var _water := -2.5
 var _hn := 2
 ## the beaches (scripts/world/beaches.gd): the sand mask over the height grid, 0 none … 1 sand
 const Beaches := preload("res://scripts/world/beaches.gd")
+const Switcher := preload("res://scripts/world/destination_switcher.gd")     # the owner's biome presets (Dec 5)
+const Promenade := preload("res://scripts/world/coastal_promenade_layout.gd")   # the owner's promenade layout (Dec 5)
+var promenade: Dictionary = {}
 var shore := PackedFloat32Array()
 var shore_n := 0
+var shore_dist := PackedFloat32Array()   # metres to the water per height cell (Beaches.shape), for the promenades
 var shore_tex: Texture2D
 var beach_things: Dictionary = {}     # what Beaches.dress put on the sand, by kind
 var _heights := PackedFloat32Array()
@@ -573,6 +577,9 @@ func show_region(id: String, at: Variant = null, start_mode: Mode = Mode.CITY, s
 		if _world != w:
 			return
 	Flora.floor(self, _clearings())
+	# the owner's coastal promenade layout (Dec 5): South Beach's promenade and seawall, Long Beach's bike path and
+	# boardwalk, the Caribbean's leaning palms — along a line back from the water
+	promenade = Promenade.build(self, Switcher.biome_tag(map_id))
 	beach_things = Beaches.dress(self)
 	_build_grass_field()
 	_build_floating()
@@ -858,6 +865,13 @@ func _style_for(id: String) -> Dictionary:
 		"thalassia":
 			# the city inside the dome carries its own lights: a dimmer, bluer deep so they read (it was blown out to white)
 			s.merge({"fog": "#07506c", "fog_d": 0.018, "sun": 0.45, "sun_col": "#a8e6ff", "sun_el": 70.0, "amb": 0.45, "amb_col": "#2f86a6", "planet": false, "under": true, "night": 0.6, "exp": 0.8, "tint": Vector3(1.9, 1.8, 1.55)}, true)
+	# the owner's env presets by biome (Dec 5): warm gold for Miami, soft marine haze for Long Beach, crisp tropical light
+	# for the Caribbean — by day (the night keeps its moon)
+	var bp := Switcher.for_land(id)
+	if not bp.is_empty() and float(s.get("night", 0.0)) < 0.5:
+		if String(bp.sun_col) != "":
+			s.sun_col = bp.sun_col
+		s.fog_d = float(s.get("fog_d", 0.0011)) + float(bp.haze)
 	return s
 
 func _build_env() -> void:
@@ -1105,6 +1119,9 @@ func _build_water() -> void:
 		mat.set_shader_parameter("shallow_col", Beaches.shallow(map_id, false))
 	# what the water reflects: the night sky, or the day's blue
 	mat.set_shader_parameter("sky_col", Color(0.06, 0.08, 0.16) if _style.night > 0.5 else Color(0.55, 0.68, 0.82))
+	# the owner's destination switcher (Dec 5): South Beach / Long Beach / the Caribbean / the volcanic badlands presets
+	# set the water by depth and the sand's albedo, wet band and tint
+	Switcher.apply(map_id, mat, _ground_mat, _style.night > 0.5)
 	if map_id == "swamps":
 		mat.set_shader_parameter("wave", 0.25)
 		mat.set_shader_parameter("foam", 0.3)

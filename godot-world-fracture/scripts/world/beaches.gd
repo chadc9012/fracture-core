@@ -280,6 +280,7 @@ static func shape(r: Node) -> int:
 	r._heights = out
 	r.shore = soft
 	r.shore_n = n
+	r.shore_dist = to_water        # metres from each height cell to the beach's water (the promenade follows a line of it)
 	# B: how much the ground was reshaped here (the baked erosion normals, made from the old heights, fade out there)
 	var im := Image.create(n, n, false, Image.FORMAT_RGB8)
 	for j in n:

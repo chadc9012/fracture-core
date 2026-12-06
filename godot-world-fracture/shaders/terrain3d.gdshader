@@ -26,7 +26,10 @@ uniform float occ_amt = 0.0;
 uniform sampler2D shore_tex : filter_linear, repeat_disable, hint_default_black;
 uniform float shore_on = 0.0;
 uniform vec3 sand_col = vec3(0.88, 0.8, 0.62);
-uniform float water_y = -2.5; // the Shrouded Swamps: standing water through the marsh and the drowned forest
+uniform float water_y = -2.5;
+// the owner's beach_shore recipe (Dec 5): how far up the swash darkens the sand, and the tint it darkens to
+uniform float wet_band_height = 0.22;
+uniform vec3 wet_tint_mult = vec3(0.7, 0.67, 0.64); // the Shrouded Swamps: standing water through the marsh and the drowned forest
 
 // real ground detail (Poly Haven CC0, textures/terrain_detail.jpg: a 4x2 atlas imported as one texture array, 512 px a layer):
 // 0 forest floor, 1 mud and leaves, 2 sand, 3 burned ground, 4 rocky trail, 5 dirty concrete, 6 rock wall, 7 gravel concrete.
@@ -316,8 +319,8 @@ void fragment() {
 		sc = mix(sc, vec3(0.97, 0.94, 0.9), shell * 0.6);
 		float rel = wy - water_y;
 		float swash = 0.09 + 0.07 * sin(TIME * 0.5 + vnoise(w * 0.04) * 6.0) + 0.03 * sin(TIME * 1.3 + w.x * 0.05);
-		float wetv = 1.0 - smoothstep(swash, swash + 0.22, rel);
-		sc = mix(sc, sc * vec3(0.7, 0.67, 0.64), wetv);
+		float wetv = 1.0 - smoothstep(swash, swash + wet_band_height, rel);
+		sc = mix(sc, sc * wet_tint_mult, wetv);
 		// the damp a little higher up, drying in patches
 		float damp = (1.0 - smoothstep(swash + 0.2, swash + 0.55, rel)) * smoothstep(0.35, 0.65, vnoise(w * 0.3));
 		sc *= 1.0 - 0.1 * damp;

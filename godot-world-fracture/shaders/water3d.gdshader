@@ -9,6 +9,10 @@ uniform vec3 deep_col : source_color = vec3(0.03, 0.12, 0.2);
 uniform vec3 shallow_col : source_color = vec3(0.1, 0.36, 0.42);
 uniform vec3 sky_col : source_color = vec3(0.55, 0.68, 0.82);
 uniform float clarity = 0.72;
+// the owner's depth_ocean.gdshader blend (Dec 5, scripts/world/destination_switcher.gd sets it per land): water colour by
+// depth over max_depth, mix(shallow, deep, pow(ratio, 0.65)), the shore foam out to foam_depth; 0 keeps the old curve
+uniform float max_depth = 0.0;
+uniform float foam_depth = 0.7;
 uniform float foam = 1.0;
 uniform float wave = 1.0;          // calmer lakes and bog pools set it lower
 global uniform vec4 wind;      // scripts/world/weather.gd: the sea gets up with the wind
@@ -56,9 +60,14 @@ void fragment() {
 	float deep = 1.0 - exp(-thick * 0.18);
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);
 	vec3 body = mix(shallow_col * 1.15, deep_col, deep);
+	if (max_depth > 0.0) {
+		float depth_ratio = clamp(thick / max_depth, 0.0, 1.0);
+		body = mix(shallow_col, deep_col, pow(depth_ratio, 0.65));
+		deep = depth_ratio;
+	}
 	vec3 c = mix(body, sky_col, clamp(fres * 0.6, 0.0, 0.6));
 	// foam: a broken band along the shore, and on the crests in deep water a few flecks
-	float band = 1.0 - smoothstep(0.0, 0.7, thick);
+	float band = 1.0 - smoothstep(0.0, foam_depth, thick);
 	float broken = smoothstep(0.35, 0.75, vnoise(p * 1.4 + vec2(t * 0.3, -t * 0.2)) + band * 0.5);
 	// surf (the beaches, Dec 3): lines of white water rolling in over the shallows, breaking up as they come
 	float roll = sin(thick * 2.3 - t * 1.25 + vnoise(p * 0.045) * 4.0) * 0.5 + 0.5;
