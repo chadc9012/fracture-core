@@ -58,6 +58,11 @@ const UPGRADES := {
 	"security": { "name": "Security", "share": 0.2, "line": "No more raids on your stock" },
 }
 
+## the listing photo (textures/property/, Meshy-generated, Dec 5: "show the buildings user will be buying like Gta")
+static func photo(id: String) -> Texture2D:
+	var path := "res://textures/property/%s.jpg" % ("hangar" if id.begins_with("hangar-") else id)
+	return load(path) as Texture2D if ResourceLoader.exists(path) else null
+
 static func earns(kind: String) -> bool:
 	return kind in ["business", "bunker"]
 

@@ -147,9 +147,23 @@ func _card(l: Dictionary) -> VBoxContainer:
 	sb.content_margin_bottom = 10
 	panel.add_theme_stylebox_override("panel", sb)
 	_list.add_child(panel)
+	# the listing like GTA's real-estate site: the building's photo beside its details
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 14)
+	panel.add_child(h)
+	var tex := Property.photo(String(l.id))
+	if tex:
+		var pic := TextureRect.new()
+		pic.texture = tex
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		pic.custom_minimum_size = Vector2(300, 168)
+		pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(pic)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
-	panel.add_child(v)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(v)
 	var name := Label.new()
 	name.text = "%s   ·   %s" % [String(l.name), String(l.city)]
 	name.add_theme_font_size_override("font_size", 20)
