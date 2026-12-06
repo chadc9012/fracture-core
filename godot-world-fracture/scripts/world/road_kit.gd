@@ -78,6 +78,8 @@ static func material(style := "city", opts := {}) -> ShaderMaterial:
 	m.set_shader_parameter("wet", float(st.get("wet", 0.0)))
 	m.set_shader_parameter("seed", float(st.get("seed", 0.0)))
 	m.set_shader_parameter("night", 1.0 if bool(st.get("night", false)) else 0.0)
+	# the desktop renderer draws real reflections and real lamp light: the painted-on stand-ins are for the phone only
+	m.set_shader_parameter("faked_light", 0.0 if RenderingServer.get_current_rendering_method() == "forward_plus" else 1.0)
 	m.set_shader_parameter("dirt", 1.0 if bool(st.get("dirt", false)) else 0.0)
 	m.set_shader_parameter("paint_on", 1.0 if bool(st.get("paint", true)) else 0.0)
 	m.set_shader_parameter("width_from_uv2", 1.0 if bool(st.get("width_uv2", false)) else 0.0)
@@ -154,6 +156,7 @@ uniform float uv_along = 10.0;
 uniform vec3 neon_a = vec3(1.0, 0.25, 0.65);
 uniform vec3 neon_b = vec3(0.2, 0.8, 1.0);
 uniform float dirt = 0.0;
+uniform float faked_light = 1.0;
 varying vec3 wpos;
 
 void vertex() { wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
@@ -319,7 +322,7 @@ void fragment() {
 	// road paint carries glass beads: at night it throws the headlights back (a faint glow keeps the lines readable)
 	EMISSION = paint_col * paint * night * 0.55;
 	// night: the street lamps' warm pools on the road, one every 30 m on alternate sides (Need for Speed's lit streets)
-	if (night > 0.5) {
+	if (night > 0.5 && faked_light > 0.5) {
 		float sd = x > 0.0 ? 1.0 : -1.0;
 		float ph = mod(y + (sd > 0.0 ? 15.0 : 0.0), 30.0) - 15.0;
 		float pool = exp(-ph * ph / 72.0) * exp(-pow(ax - HW * 0.7, 2.0) / (2.0 * pow(HW * 0.45, 2.0)));
@@ -329,7 +332,7 @@ void fragment() {
 		EMISSION += vec3(1.0, 0.7, 0.4) * streak * wet * 0.9;
 	}
 	// the neon's long vertical smears in the wet, strongest in the puddles: streaks down the road, swapping colour
-	if (night > 0.5 && wet > 0.0) {
+	if (night > 0.5 && wet > 0.0 && faked_light > 0.5) {
 		float streak = pow(vnoise(vec2(x * 0.9, y * 0.015)), 4.0) * 1.6;
 		vec3 nc = mix(neon_a, neon_b, step(0.5, vnoise(vec2(x * 0.15 + 3.0, y * 0.004))));
 		float lamp = pow(max(0.0, sin(y * 0.105)), 18.0) * smoothstep(HW * 0.2, HW, ax);

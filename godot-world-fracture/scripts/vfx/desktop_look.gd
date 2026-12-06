@@ -53,8 +53,12 @@ func _upgrade_sun(sun: DirectionalLight3D) -> void:
 	sun.shadow_enabled = true
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.directional_shadow_max_distance = maxf(sun.directional_shadow_max_distance, 260.0)
-	sun.light_angular_distance = 0.6          # soft penumbra, as the real sun gives
-	sun.shadow_blur = 1.2
+	# filtered (PCF) edges, not the angular-size (PCSS) penumbra: on the Mac GPU that striped every car's and rail's
+	# shadow (Mac shots, Dec 6)
+	sun.light_angular_distance = 0.0
+	sun.shadow_blur = 1.5
+	sun.shadow_bias = maxf(sun.shadow_bias, 0.04)
+	sun.shadow_normal_bias = maxf(sun.shadow_normal_bias, 1.5)
 	sun.light_volumetric_fog_energy = 1.4
 	suns += 1
 
@@ -88,20 +92,22 @@ func upgrade(env: Environment) -> void:
 	# match so the horizon still fades
 	env.volumetric_fog_enabled = true
 	env.volumetric_fog_albedo = env.fog_light_color if env.fog_enabled else Color(0.82, 0.86, 0.92)
-	env.volumetric_fog_density = clampf(env.fog_density * 2.0, 0.003, 0.02) if env.fog_enabled else (0.012 if night else 0.004)
+	# thin: a clear day reads crisp to the skyline (Mac shots, Dec 6: a denser fog turned the city into beige soup)
+	env.volumetric_fog_density = clampf(env.fog_density * 0.6, 0.0006, 0.006 if night else 0.0025) if env.fog_enabled else (0.004 if night else 0.0008)
 	env.volumetric_fog_anisotropy = 0.55
 	env.volumetric_fog_length = 260.0
 	env.volumetric_fog_gi_inject = 1.0
 	if env.fog_enabled:
-		env.fog_density *= 0.5
+		env.fog_density *= 0.35
 	# the image
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.tonemap_exposure = maxf(env.tonemap_exposure, 1.0)
 	env.tonemap_white = 6.0
 	env.glow_enabled = true
-	env.glow_intensity = maxf(env.glow_intensity, 0.9 if night else 0.35)
-	env.glow_bloom = maxf(env.glow_bloom, 0.06 if night else 0.02)
-	env.glow_hdr_threshold = 1.0
+	# glow only on what is truly bright (signs, lamps), never a wash over the whole frame
+	env.glow_intensity = 0.55 if night else 0.3
+	env.glow_bloom = 0.0
+	env.glow_hdr_threshold = 1.4 if night else 1.2
 	if not env.adjustment_enabled:
 		env.adjustment_enabled = true
 		env.adjustment_contrast = 1.06
