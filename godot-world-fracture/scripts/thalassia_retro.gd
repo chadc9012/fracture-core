@@ -21,9 +21,9 @@ static var loop_y := 0.0
 const STATION_NAMES := ["PLAZA LOOP", "PALACE GATE", "PORT SIDE", "NEON MILE"]
 const KIOSKS := [["ATOMIC DONUTS", Color(1.0, 0.45, 0.75)], ["ROCKET ROLLS", Color(0.4, 1.0, 0.8)], ["MOONBEAM MALTS", Color(1.0, 0.85, 0.35)],
 	["STARLANE DINER", Color(0.5, 0.8, 1.0)], ["PLANET PAWN", Color(1.0, 0.55, 0.2)], ["ORBIT OPTICS", Color(0.75, 0.55, 1.0)]]
-const TOWER_SIGNS := ["HYPERDYNE", "LUNA LOFTS", "CORAL CORP", "TOMORROWTEL", "BUBBLE BANK", "NEPTUNIA", "AQUAMATIC", "GLOBEX TOWERS"]
-const BODY := [Color(0.72, 0.9, 0.82), Color(0.95, 0.84, 0.66), Color(0.78, 0.74, 0.95), Color(0.96, 0.72, 0.66), Color(0.7, 0.86, 0.96)]
-const NEON := [Color(1.0, 0.35, 0.7), Color(0.35, 1.0, 0.75), Color(1.0, 0.6, 0.2), Color(0.5, 0.7, 1.0)]
+const TOWER_SIGNS := ["DEEPLINE", "LUNA LOFTS", "CORAL CORP", "TIDEWORKS", "PEARL BANK", "NEPTUNIA", "AQUAMATIC", "BRINE TOWERS"]
+const BODY := [Color(0.62, 0.74, 0.88), Color(0.5, 0.64, 0.84), Color(0.66, 0.62, 0.92), Color(0.55, 0.78, 0.9), Color(0.72, 0.8, 0.94)]
+const NEON := [Color(0.35, 0.85, 1.0), Color(0.55, 0.45, 1.0), Color(0.3, 1.0, 0.85), Color(0.5, 0.7, 1.0)]
 
 const POD_SHADER := """
 shader_type spatial;

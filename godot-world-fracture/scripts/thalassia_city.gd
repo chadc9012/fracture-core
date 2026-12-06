@@ -24,6 +24,7 @@ var _deck_y := -INF
 var streets: RefCounted
 var venues: RefCounted
 var retro: RefCounted
+var glass: RefCounted
 
 func build(root: Node3D, m: Dictionary, loc: Callable, h: Callable) -> void:
 	_root = root
@@ -75,6 +76,9 @@ func build(root: Node3D, m: Dictionary, loc: Callable, h: Callable) -> void:
 	venues.build(root, spots, dome, dome_r, _deck_y)
 	streets = preload("res://scripts/thalassia_streets.gd").new()
 	streets.build(root, spots, dome, dome_r, _deck_y, budget)
+	# the glass-and-light pass (owner, Dec 6: the two Thalassia reference pictures), before the retro towers so they keep clear
+	glass = preload("res://scripts/thalassia_glass.gd").new()
+	glass.build(root, spots, dome, dome_r, _deck_y)
 	# the retro-future pass (owner's list, Dec 5): fin-and-bubble towers, the Loop's tube ride, saucer kiosks
 	retro = preload("res://scripts/thalassia_retro.gd").new()
 	retro.build(root, spots, dome, dome_r, _deck_y)

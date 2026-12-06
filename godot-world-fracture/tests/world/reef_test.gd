@@ -59,6 +59,6 @@ func _init() -> void:
 	for k in ["arcade", "cinema", "palace", "theatre", "bazaar", "conservatory", "farm", "harbour", "lab", "ride-wheel", "ride-carousel", "ride-tower", "ride-coaster"]:
 		check(Interiors.VENUES.has(k), "interiors: %s has a room" % k)
 	check(city.venues.sites(Vector2.ZERO).size() == 3, "venues: three new sites, no casino")
-	check(root4.get_child_count() < 215, "streets: %d nodes under the city" % root4.get_child_count())   # 190, +25 for the retro pass (Dec 6: towers, the Loop, kiosks: merged per material, 18 neon names)
+	check(root4.get_child_count() < 260, "streets: %d nodes under the city" % root4.get_child_count())   # 225 with the glass pass (domes, blocks, spire: merged per material, 14 signs); 190, +25 for the retro pass (Dec 6: towers, the Loop, kiosks: merged per material, 18 neon names)
 	print("reef test: %d failed" % failed)
 	quit(1 if failed > 0 else 0)
