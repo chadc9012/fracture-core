@@ -443,6 +443,8 @@ def piper(model_dir, model, speaker, text, out_wav, pace=1.0):
 # LibriTTS; a CAST entry ("kokoro", "<voice>", fx) uses it. The model files (kokoro-v1.0.onnx, voices-v1.0.bin, from
 # github.com/thewh1teagle/kokoro-onnx releases) live in $KOKORO_DIR (default: the voices dir given on the command line).
 _kokoro = []
+_kc = os.path.join(ROOT, "data", "dialogue", "kokoro_cast.json")
+KOKORO_CAST = json.load(open(_kc)) if os.path.exists(_kc) and os.environ.get("VOICE_ENGINE", "kokoro") == "kokoro" else {}
 
 
 def kokoro(model_dir, voice, text, out_wav, pace=1.0):
@@ -617,6 +619,10 @@ def main():
                     ffmpeg(os.path.join(PROVIDED, prov), out, FX["robot"])
                 else:
                     model, spk, fx = CAST.get(key, person_voice(l) if l.get("body") else FALLBACK)
+                    # the Dec 6 re-voice: every LibriTTS voice goes to its Kokoro casting (tools/kokoro_cast.py); the
+                    # machine voices (Piper's alan / amy) stay as they are
+                    if model == LT and key in KOKORO_CAST:
+                        model, spk = "kokoro", KOKORO_CAST[key]
                     # the same cast voice saying the same words (PLAYER_m and the robot PLAYER_r share one) is spoken once
                     wav = os.path.join(tmp, "%s-%s-%d.wav" % (model, spk, abs(hash(text))))
                     # a shout comes out quicker than a conversation (the street's reactions, RX_)
