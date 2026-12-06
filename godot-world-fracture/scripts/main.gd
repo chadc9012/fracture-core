@@ -331,9 +331,16 @@ func _open_drive() -> void:
 
 var street: Control
 ## Nexus City opens at night (the owner's Nov 8 references: neon, wet streets, the spire's rings); DAY toggles it back
+## the streets follow the cities' day-night cycle (owner, Dec 5: "Day-night cycle" — daylight like the South Beach and
+## Long Beach pictures, the neon at night): night unless the clock says day (Region3D.city_phase; headless stays night)
+func _clock_night() -> bool:
+	return Region3D.city_phase() != "day"
+
 func _open_street(night := true, style := "nexus", walk := true) -> void:
 	if street or driving or garage:
 		return
+	if style == "neon" and not night:
+		style = "coast"      # Neon City by day is its South Beach strip (Ocean Drive); the neon canyon is its night
 	street = StreetSlice.new()
 	street.night = night
 	street.style = style
@@ -514,11 +521,11 @@ func _title_action(action: String) -> void:
 	match action:
 		"continue":
 			_close_title()
-			_open_street(true, "nexus", true)
+			_open_street(_clock_night(), "nexus", true)
 		"story":
 			# the main story at the next mission (title.gd STORY): the street, then the crash-site transport at once
 			_close_title()
-			_open_street(true, "nexus", true)
+			_open_street(_clock_night(), "nexus", true)
 			_street_door.call_deferred("descent")
 		"new":
 			_close_title()
@@ -573,7 +580,7 @@ func _director_launch(action: String, arg: String) -> void:
 			_open_map(arg)     # a destination's map, Destiny's director view of it (region_map.gd activities)
 		"tower":
 			# the Tower off Nexus City's avenue (interiors.gd "tower"): the street first, then in through its door
-			_open_street(true, "nexus", true)
+			_open_street(_clock_night(), "nexus", true)
 			await get_tree().process_frame
 			await get_tree().process_frame
 			_street_door("tower")
@@ -590,7 +597,7 @@ func _director_launch(action: String, arg: String) -> void:
 			if not Mission01.done_before():
 				_open_mission()
 			else:
-				_open_street(true, "nexus", true)
+				_open_street(_clock_night(), "nexus", true)
 				await get_tree().process_frame
 				await get_tree().process_frame
 				_street_door("descent")
@@ -910,7 +917,7 @@ func _open_mission() -> void:
 func _mission_on_to_story() -> void:
 	_mission_from_onboarding = false
 	_close_mission()
-	_open_street(true, "nexus", true)
+	_open_street(_clock_night(), "nexus", true)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	_street_door("descent")
@@ -925,7 +932,7 @@ func _close_mission() -> void:
 	if _mission_from_onboarding:
 		# the opening done: the city is home
 		_mission_from_onboarding = false
-		_open_street(true, "nexus", true)
+		_open_street(_clock_night(), "nexus", true)
 
 func _close_creator() -> void:
 	if creator:
