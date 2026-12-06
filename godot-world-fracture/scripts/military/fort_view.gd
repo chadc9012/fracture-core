@@ -678,7 +678,7 @@ func _gate() -> void:
 		strip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# the booth on the island between the lanes: the Meshy gatehouse (Dec 5) when it is in
 	_box(Vector3(2.0, 0.25, 9.0), c + Vector3(0, 0.12, 0), Look.flat(Color(0.95, 0.8, 0.15), 0.7), true)
-	if not _kit("gatehouse.glb", c + Vector3(0, 0.25, 1.5), PI * 0.5, 3.2):
+	if not _kit("gatehouse.glb", c + Vector3(0, 0.25, 1.5), 0.0, 3.2):     # its windows to both lanes
 		_box(Vector3(3.0, 2.6, 3.4), c + Vector3(0, 1.55, 1.5), concrete, true)
 		for s in [-1.0, 1.0]:
 			_box(Vector3(0.08, 1.1, 2.6), c + Vector3(s * 1.52, 1.9, 1.5), Look.glass())
@@ -830,9 +830,9 @@ func _meshy_kit() -> void:
 	for i4 in 3:
 		_kit("cargo-truck.glb", Vector3(GATE_X + 66.0 + i4 * 8.0, 0, 62.0), PI * 0.5, 3.2)
 	for s5 in [-1.0, 1.0]:
-		_kit("mrap.glb", Vector3(GATE_X + s5 * 12.0, 0, GATE_Z - 44.0), PI, 2.7)
+		_kit("mrap.glb", Vector3(GATE_X + s5 * 12.0, 0, GATE_Z - 44.0), PI * 0.5, 2.7)     # noses (-x in the model) out of the gate
 	for i6 in 2:
-		_kit("missile-truck.glb", Vector3(-62.0, 0, -50.0 - i6 * 26.0), 0.0, 3.6)
+		_kit("missile-truck.glb", Vector3(-62.0, 0, -50.0 - i6 * 26.0), PI, 3.6)     # noses toward the apron
 
 var _hw := 0.0
 ## one HESCO section's width along its run, once it is in

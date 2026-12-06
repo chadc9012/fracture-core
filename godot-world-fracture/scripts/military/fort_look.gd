@@ -69,37 +69,58 @@ void fragment() {
 	m.set_shader_parameter("skids", skids)
 	return m
 
-## the land outside the slabs: dry grass, bare dirt, scrub
+## the land outside the slabs (owner, Dec 5: the base "needs rework"): photo-scanned ground, not noise and green dots —
+## dry rocky trail and sand from the PBR sets, mixed at two scales by a broad noise so it never tiles, darker in the
+## low patches, with their normal maps for relief
+const PBR := "res://textures/pbr/"
+static func _tex(n: String) -> Texture2D:
+	return load(PBR + n) as Texture2D if ResourceLoader.exists(PBR + n) else null
+
 static func scrub() -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = _shader("""
 shader_type spatial;
+uniform sampler2D trail : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D trail_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D sand : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D sand_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 varying vec3 wp;
 """ + NOISE + """
 void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
 void fragment() {
 	vec2 p = wp.xz;
-	float n = fbm(p * 0.02);
-	float d = fbm(p * 0.11 + 9.0);
-	vec3 grass = mix(vec3(0.56, 0.5, 0.31), vec3(0.42, 0.45, 0.24), smoothstep(0.35, 0.7, n));
-	vec3 dirt = vec3(0.6, 0.5, 0.38);
-	vec3 c = mix(grass, dirt, smoothstep(0.5, 0.7, d));
-	// scrub: small dark green tufts
-	float tuft = smoothstep(0.82, 0.9, vn(p * 2.2)) * (1.0 - smoothstep(0.5, 0.7, d));
-	c = mix(c, vec3(0.2, 0.26, 0.12), tuft * 0.8);
-	c *= 0.85 + 0.3 * vn(p * 6.0);
+	float n = fbm(p * 0.015);
+	float d = smoothstep(0.38, 0.68, fbm(p * 0.045 + 9.0));
+	// two scales of each so the repeat breaks up close and far
+	vec3 t = mix(texture(trail, p / 3.5).rgb, texture(trail, p / 11.0 + 0.37).rgb, 0.45);
+	vec3 s = mix(texture(sand, p / 4.0).rgb, texture(sand, p / 13.0 + 0.61).rgb, 0.45);
+	vec3 c = mix(t, s * vec3(1.04, 0.98, 0.9), d);
+	// sun-bleached tan overall, a little olive in the low patches
+	c *= mix(vec3(1.06, 1.0, 0.88), vec3(0.9, 0.94, 0.8), smoothstep(0.55, 0.8, n));
+	c *= 0.88 + 0.22 * vn(p * 0.35);
 	ALBEDO = c;
+	vec3 nt = mix(texture(trail_n, p / 3.5).rgb, texture(sand_n, p / 4.0).rgb, d);
+	NORMAL_MAP = nt;
+	NORMAL_MAP_DEPTH = 1.2;
 	ROUGHNESS = 0.95;
-	SPECULAR = 0.2;
+	SPECULAR = 0.25;
 }
 """)
+	m.set_shader_parameter("trail", _tex("rocky_trail_diff.jpg"))
+	m.set_shader_parameter("trail_n", _tex("rocky_trail_nor.jpg"))
+	m.set_shader_parameter("sand", _tex("coast_sand_01_diff.jpg"))
+	m.set_shader_parameter("sand_n", _tex("coast_sand_01_nor.jpg"))
 	return m
 
-## the ranges: bare tan rock on the steep faces, chaparral green in the folds, paler with distance
+## the ranges: scanned rock on the steep faces (rock_wall_08, projected from the side so it never smears), dry trail
+## ground on the gentle ones with chaparral green in the folds, paler with distance
 static func range_rock() -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = _shader("""
 shader_type spatial;
+uniform sampler2D rock : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D rock_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D ground : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 varying vec3 wp;
 varying vec3 wn;
 """ + NOISE + """
@@ -110,18 +131,26 @@ void vertex() {
 void fragment() {
 	vec2 p = wp.xz;
 	float steep = 1.0 - wn.y;
-	vec3 rock = mix(vec3(0.5, 0.39, 0.28), vec3(0.4, 0.31, 0.23), fbm(p * 0.01));
+	vec3 bw = pow(abs(wn), vec3(4.0)); bw /= (bw.x + bw.y + bw.z);
+	float sc = 1.0 / 24.0;
+	vec3 r = texture(rock, wp.zy * sc).rgb * bw.x + texture(rock, wp.xz * sc).rgb * bw.y + texture(rock, wp.xy * sc).rgb * bw.z;
+	r *= vec3(1.08, 0.95, 0.8);
+	vec3 g = texture(ground, p / 30.0).rgb * vec3(1.05, 1.0, 0.85);
 	vec3 bush = mix(vec3(0.33, 0.36, 0.2), vec3(0.24, 0.3, 0.16), fbm(p * 0.03 + 5.0));
 	float folds = smoothstep(0.36, 0.56, fbm(p * 0.006 + 2.0)) * (1.0 - smoothstep(0.25, 0.65, steep));
-	vec3 c = mix(rock, bush, folds * 0.85);
-	// dark speckle of shrubs on the slopes
-	c = mix(c, vec3(0.2, 0.24, 0.13), smoothstep(0.8, 0.9, vn(p * 0.35)) * (1.0 - steep) * 0.7);
-	c *= 0.85 + 0.25 * vn(p * 0.2);
+	vec3 c = mix(g, r, smoothstep(0.18, 0.45, steep));
+	c = mix(c, bush, folds * 0.6);
+	c *= 0.85 + 0.25 * vn(p * 0.05);
 	ALBEDO = c;
+	NORMAL_MAP = texture(rock_n, wp.xz * sc).rgb * bw.y + texture(rock_n, wp.zy * sc).rgb * bw.x + texture(rock_n, wp.xy * sc).rgb * bw.z;
+	NORMAL_MAP_DEPTH = 1.5;
 	ROUGHNESS = 0.97;
 	SPECULAR = 0.15;
 }
 """)
+	m.set_shader_parameter("rock", _tex("rock_wall_08_diff.jpg"))
+	m.set_shader_parameter("rock_n", _tex("rock_wall_08_nor.jpg"))
+	m.set_shader_parameter("ground", _tex("rocky_trail_diff.jpg"))
 	return m
 
 ## corrugated steel cladding: ribs across the wall's width, streaks of rust and dirt down from the top
