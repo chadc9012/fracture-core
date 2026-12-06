@@ -12,13 +12,13 @@ extends RefCounted
 ## the owner's presets, his colours as he sent them; sand / wet band / light from his build recipe
 const PRESETS := {
 	"south_beach": { "shallow": Color(0.06, 0.80, 0.82), "deep": Color(0.03, 0.24, 0.45), "wet_tint": Color(0.58, 0.56, 0.52),
-		"sand": Color(0.8, 0.77, 0.71), "wet_band": 0.22, "max_depth": 9.0, "foam_depth": 0.85,
+		"sand": Color(0.8, 0.77, 0.71), "wet_band": 0.22, "max_depth": 9.0, "foam_depth": 0.35, "surf": 0.7,
 		"sun_col": "#ffd49a", "haze": 0.0, "preset_mode": 0 },
 	"long_beach": { "shallow": Color(0.11, 0.52, 0.58), "deep": Color(0.03, 0.16, 0.28), "wet_tint": Color(0.45, 0.40, 0.34),
-		"sand": Color(0.86, 0.72, 0.5), "wet_band": 0.45, "max_depth": 14.0, "foam_depth": 1.2,
+		"sand": Color(0.86, 0.72, 0.5), "wet_band": 0.45, "max_depth": 14.0, "foam_depth": 0.45, "surf": 1.25,
 		"sun_col": "#fff1dc", "haze": 0.0006, "preset_mode": 0 },
 	"caribbean": { "shallow": Color(0.05, 0.85, 0.78), "deep": Color(0.01, 0.12, 0.36), "wet_tint": Color(0.60, 0.58, 0.54),
-		"sand": Color(0.84, 0.8, 0.71), "wet_band": 0.16, "max_depth": 16.0, "foam_depth": 0.7,
+		"sand": Color(0.72, 0.67, 0.56), "wet_band": 0.16, "max_depth": 16.0, "foam_depth": 0.25, "surf": 0.35,
 		"sun_col": "#fffaf0", "haze": 0.0, "preset_mode": 0 },
 	"volcanic_badlands": { "shallow": Color(0.45, 0.12, 0.06), "deep": Color(0.08, 0.03, 0.04), "wet_tint": Color(0.28, 0.24, 0.22),
 		"sand": Color(0.16, 0.15, 0.15), "wet_band": 0.2, "max_depth": 10.0, "foam_depth": 0.8,
@@ -51,6 +51,7 @@ static func apply(land: String, water_mat: ShaderMaterial, ground_mat: ShaderMat
 		water_mat.set_shader_parameter("deep_col", (p.deep as Color) * (0.6 if night else 1.0))
 		water_mat.set_shader_parameter("max_depth", float(p.max_depth))
 		water_mat.set_shader_parameter("foam_depth", float(p.foam_depth))
+		water_mat.set_shader_parameter("surf_amt", float(p.get("surf", 1.0)))
 	if ground_mat:
 		var sc: Color = p.sand
 		var wt: Color = p.wet_tint

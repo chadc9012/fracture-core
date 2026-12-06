@@ -13,6 +13,7 @@ uniform float clarity = 0.72;
 // depth over max_depth, mix(shallow, deep, pow(ratio, 0.65)), the shore foam out to foam_depth; 0 keeps the old curve
 uniform float max_depth = 0.0;
 uniform float foam_depth = 0.7;
+uniform float surf_amt = 1.0;      // how much the surf breaks (calm Caribbean ... Pacific swell; destination_switcher.gd)
 uniform float foam = 1.0;
 uniform float wave = 1.0;          // calmer lakes and bog pools set it lower
 global uniform vec4 wind;      // scripts/world/weather.gd: the sea gets up with the wind
@@ -76,7 +77,7 @@ void fragment() {
 	float reach = smoothstep(0.1, 0.35, thick) * (1.0 - smoothstep(1.5, 5.5, thick));
 	float surf = (smoothstep(0.8, 0.96, roll) + smoothstep(0.86, 0.98, roll2) * 0.6) * reach
 		* smoothstep(0.25, 0.65, vnoise(p * 0.7 + vec2(t * 0.25, 0.0)));
-	surf = clamp(surf, 0.0, 1.0);
+	surf = clamp(surf * surf_amt, 0.0, 1.0);
 	band = max(band, surf);
 	float crest = smoothstep(0.82 - wind.z * 0.22, 0.95 - wind.z * 0.12, vnoise(p * 0.22 + vec2(t * 0.08, t * 0.05))) * smoothstep(0.6, 1.0, deep) * 0.35;
 	float f = clamp(band * broken + crest * wave, 0.0, 1.0) * foam;

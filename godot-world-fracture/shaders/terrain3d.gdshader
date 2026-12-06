@@ -314,7 +314,10 @@ void fragment() {
 		float ripple = sin(w.x * 1.4 + w.y * 0.8 + vnoise(w * 0.18) * 5.0);
 		float fine = vnoise(w * 9.0) * 0.5 + vnoise(w * 23.0) * 0.5;
 		float drift = vnoise(w * 0.035);
-		vec3 sc = sand_col / max(tint, vec3(0.3)) * (0.94 + 0.035 * ripple + 0.1 * (fine - 0.5) + 0.08 * (drift - 0.5));
+		// the land's tint keeps its brightness on the sand but not its hue: the isles' warm tint (their Nov 18 fix against
+		// the white blow-out) still dims it; a green land's tint no longer turns the sand green
+		vec3 tn = max(tint, vec3(0.3));
+		vec3 sc = sand_col * (dot(tn, vec3(0.3, 0.59, 0.11)) / tn) * (0.94 + 0.035 * ripple + 0.1 * (fine - 0.5) + 0.08 * (drift - 0.5));
 		float shell = step(0.993, hash2(floor(w * 4.0))) * (1.0 - smoothstep(0.1, 0.3, length(fract(w * 4.0) - 0.5)));
 		sc = mix(sc, vec3(0.97, 0.94, 0.9), shell * 0.6);
 		float rel = wy - water_y;
@@ -339,7 +342,7 @@ void fragment() {
 			sc += vec3(0.55, 0.62, 0.6) * caust * (1.0 - smoothstep(0.0, 4.5, -rel)) * 0.6;
 		}
 		c = mix(c, sc, sand);
-		rough = mix(rough, mix(mix(0.9, 0.55, damp), 0.18, wetv), sand);
+		rough = mix(rough, mix(mix(0.9, 0.78, damp), 0.2, wetv), sand);
 	}
 	if (detail_on > 0.0 && sea < 0.5) {
 		int layer = 4;

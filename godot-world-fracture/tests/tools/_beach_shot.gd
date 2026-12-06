@@ -8,6 +8,7 @@ extends Node
 const ArrivalView := preload("res://scripts/airport/arrival_view.gd")
 
 func _ready() -> void:
+	load("res://scripts/world/weather.gd").forced = OS.get_environment("WEATHER") if OS.get_environment("WEATHER") != "" else "clear"
 	var v: Control = ArrivalView.new()
 	v.dest = "NXC"
 	v.region_id = OS.get_environment("REGION") if OS.get_environment("REGION") != "" else "thalassia"

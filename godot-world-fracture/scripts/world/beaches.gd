@@ -275,6 +275,14 @@ static func shape(r: Node) -> int:
 					for di in [-1, 0, 1]:
 						sum += src[k + dj * n + di] * (4.0 if di == 0 and dj == 0 else (2.0 if di == 0 or dj == 0 else 1.0))
 				out[k] = sum / 16.0
+	# no sand up a steep face (a cut bluff's slope stays the bluff's: sandstone, not a sand wall)
+	for j in range(1, n - 1):
+		for i in range(1, n - 1):
+			var k := j * n + i
+			if mask[k] <= 0.0 or out[k] < water:
+				continue
+			var sl := maxf(absf(out[k + 1] - out[k - 1]), absf(out[k + n] - out[k - n])) / (2.0 * cell)
+			mask[k] *= 1.0 - smoothstep(0.2, 0.38, sl)
 	# soften the mask once (its edges are the grid's)
 	var soft := mask.duplicate()
 	for j in range(1, n - 1):
