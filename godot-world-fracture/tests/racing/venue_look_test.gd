@@ -48,7 +48,7 @@ func _run() -> void:
 	add_child(v)
 	v.build(t)
 	ok(v.owner_road is ShaderMaterial and _shaders(v, "res://shaders/road_asphalt_markings.gdshader") > 0, "the Grand Prix road wears the owner's road shader (%d pieces)" % _shaders(v, "res://shaders/road_asphalt_markings.gdshader"))
-	ok(is_equal_approx(float((v.owner_road as ShaderMaterial).get_shader_parameter("length_tile")), 0.5 / t.width), "its grain as long as it is wide")
+	ok(float((v.owner_road as ShaderMaterial).get_shader_parameter("length_tile")) > 0.1, "its grain fine along the road")
 	var road_mi: MeshInstance3D
 	for m in v.get_children():
 		if m is MeshInstance3D and (m as MeshInstance3D).mesh and (m as MeshInstance3D).mesh.get_surface_count() > 0 and (m as MeshInstance3D).mesh.surface_get_material(0) == v.owner_road:

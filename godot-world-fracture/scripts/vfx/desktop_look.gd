@@ -16,6 +16,10 @@ var envs := 0
 var suns := 0
 var fills := 0
 
+## integrated graphics (Intel): the lighter set
+static func integrated() -> bool:
+	return RenderingServer.get_video_adapter_vendor().to_lower().contains("intel") or RenderingServer.get_video_adapter_name().to_lower().contains("intel")
+
 static func active() -> bool:
 	return RenderingServer.get_current_rendering_method() == "forward_plus"
 
@@ -106,6 +110,11 @@ func upgrade(env: Environment) -> void:
 	env.ssil_enabled = true
 	env.ssil_radius = 4.0
 	env.ssil_intensity = 0.9
+	if integrated():
+		# an Intel GPU (the owner's MacBook Pro) lost its device in the city street with SSIL + SSR on top of 4.6M
+		# triangles (Mac shots, Dec 6): ambient occlusion only there
+		env.ssil_enabled = false
+		env.ssr_enabled = false
 	if env.fog_enabled:
 		env.fog_density = minf(env.fog_density, 0.0025 if night else 0.0012)
 		env.fog_height_density = maxf(env.fog_height_density, 0.02)

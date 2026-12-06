@@ -338,8 +338,8 @@ static func desktop() -> bool:
 
 ## the owner's road shader (shaders/road_asphalt_markings.gdshader, Dec 6 17:07) on computers for the daylight tracks: real
 ## asphalt grain (the Poly Haven asphalt normal), roughness that varies between the matte aggregate and the polished wheel
-## tracks, worn markings. Tiled so the grain is as long as it is wide (his UV.x spans the road, UV.y is metres): with W the
-## road's width, length_tile = 0.5 / W and noise_scale 8. Night tracks keep the kit's wet neon road; dirt keeps its ruts.
+## tracks, worn markings (his UV.x spans the road, UV.y is metres). Night tracks keep the kit's wet neon road; dirt keeps
+## its ruts.
 func owner_road_material() -> Material:
 	if not desktop() or bool(e().night):
 		return null
@@ -360,8 +360,13 @@ func owner_road_material() -> Material:
 	nt.seamless = true
 	nt.noise = fn
 	m.set_shader_parameter("wear_noise_tex", nt)
-	m.set_shader_parameter("length_tile", 0.5 / track.width)
-	m.set_shader_parameter("noise_scale", 8.0)
+	# his parameters, tuned on the Mac shots: a mid-grey aggregate (0.14 read as black plastic), the grain ~1.5 m along
+	# (his UV.x fixes it at two tiles across), a deeper normal
+	m.set_shader_parameter("length_tile", 0.17)
+	m.set_shader_parameter("noise_scale", 0.5)
+	m.set_shader_parameter("asphalt_base_color", Color(0.23, 0.23, 0.24))
+	m.set_shader_parameter("worn_track_color", Color(0.17, 0.17, 0.18))
+	m.set_shader_parameter("normal_strength", 1.6)
 	return m
 
 ## the road kit's surface for this track (null for the desert's sand and the water lane): its style by environment, lanes
