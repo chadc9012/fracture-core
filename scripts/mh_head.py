@@ -237,7 +237,7 @@ class Glb:
 
 def split(pos, uv, polys, polyuv):
     """one vertex per (position, uv) pair; polygons fanned into triangles"""
-    key, outv, outuv, tris = {}, [], [], []
+    key, outv, outuv, tris, src = {}, [], [], [], []
     for f, fu in zip(polys, polyuv):
         ids = []
         for vi, ti in zip(f, fu):
@@ -246,9 +246,11 @@ def split(pos, uv, polys, polyuv):
                 key[k] = len(outv)
                 outv.append(pos[vi])
                 outuv.append(uv[ti])
+                src.append(vi)
             ids.append(key[k])
         for t in range(1, len(ids) - 1):
             tris.append([ids[0], ids[t], ids[t + 1]])
+    split.src = np.array(src, dtype=np.int64)     # each output vertex's source index, for the blend shapes
     return np.array(outv, dtype=np.float64), np.array(outuv, dtype=np.float64), np.array(tris, dtype=np.uint32)
 
 
@@ -268,25 +270,65 @@ def normals(v, t):
     return n / np.maximum(ln, 1e-9)
 
 
+# The creator's face sliders as blend shapes made of MakeHuman's own face targets (owner, Dec 6, "use what im posting":
+# his guides drive the face with blend shapes on the base head — jaw_wide / jaw_narrow, nose_prominent / nose_refined,
+# brow_heavy / brow_soft — set with set_blend_shape_value). One pair per slider in data/character.json "morphs": the
+# slider's + side drives "<a>", its - side "<b>" (character_rig.gd _mh_blend).
+SHAPES = {
+    "width": ("head_wide", {"head/head-scale-horiz-incr": 0.5}, "head_narrow", {"head/head-scale-horiz-decr": 0.5}),
+    "jaw": ("jaw_wide", {"chin/chin-bones-incr": 1.0, "chin/chin-width-incr": 0.4}, "jaw_narrow", {"chin/chin-bones-decr": 1.0, "chin/chin-width-decr": 0.4}),
+    "chin": ("chin_prominent", {"chin/chin-prominent-incr": 1.0, "chin/chin-height-incr": 0.3}, "chin_receding", {"chin/chin-prominent-decr": 1.0}),
+    "cheeks": ("cheeks_full", {"cheek/l-cheek-volume-incr": 0.8, "cheek/r-cheek-volume-incr": 0.8, "cheek/l-cheek-bones-incr": 0.5, "cheek/r-cheek-bones-incr": 0.5},
+               "cheeks_hollow", {"cheek/l-cheek-volume-decr": 0.8, "cheek/r-cheek-volume-decr": 0.8}),
+    "nose": ("nose_prominent", {"nose/nose-scale-depth-incr": 0.7, "nose/nose-hump-incr": 0.5, "nose/nose-scale-vert-incr": 0.3},
+             "nose_refined", {"nose/nose-scale-depth-decr": 0.6, "nose/nose-volume-decr": 0.5}),
+    "noseWidth": ("nose_wide", {"nose/nose-scale-horiz-incr": 0.7, "nose/nose-nostrils-width-incr": 0.6}, "nose_narrow", {"nose/nose-scale-horiz-decr": 0.7, "nose/nose-nostrils-width-decr": 0.5}),
+    "brow": ("brow_heavy", {"eyebrows/eyebrows-trans-forward": 1.0, "eyebrows/eyebrows-trans-down": 0.4, "forehead/forehead-nubian-incr": 0.4},
+             "brow_soft", {"eyebrows/eyebrows-trans-backward": 0.8, "eyebrows/eyebrows-trans-up": 0.3}),
+    "eyes": ("eyes_large", {"eyes/l-eye-scale-incr": 0.6, "eyes/r-eye-scale-incr": 0.6}, "eyes_small", {"eyes/l-eye-scale-decr": 0.6, "eyes/r-eye-scale-decr": 0.6}),
+    "forehead": ("forehead_tall", {"forehead/forehead-scale-vert-incr": 0.8}, "forehead_short", {"forehead/forehead-scale-vert-decr": 0.8}),
+    "lips": ("lips_full", {"mouth/mouth-upperlip-volume-incr": 0.8, "mouth/mouth-lowerlip-volume-incr": 0.8}, "lips_thin", {"mouth/mouth-upperlip-volume-decr": 0.7, "mouth/mouth-lowerlip-volume-decr": 0.7}),
+}
+
+
+def shape_list():
+    out = []
+    for slider, (a, ta, b, tb) in SHAPES.items():
+        out.append((a, ta))
+        out.append((b, tb))
+    return out
+
+
 def build(hid, S):
     V = shape(S)
     P = V * 0.1                       # decimetres to metres
     H = frame(P)
-    N = H - np.array([0.0, 0.07, 0.01])
+    # the Neck bone where the game's bodies have it relative to their Head bone (6.8 cm under, 0.7 cm behind: measured on
+    # the operator skeleton), so the neck the head now carries down into the collar rides the body's Neck bone with no
+    # stretch (owner, Dec 6: the jagged neck cut and the collar tube clipping the jaw; his guide: "extend the neck cleanly
+    # into a torso/suit mesh")
+    N = H + np.array([0.0, -0.068, -0.007])
     T = H + np.array([0.0, 0.18, 0.0])
-    cut = H[1] - 0.04
+    cut = N[1] - 0.035
 
     g = Glb()
     prims = []
+    VS = [(name, V + sum(w * target(rel + ".target.gz") for rel, w in ts.items())) for name, ts in shape_list()]
 
-    def prim(pos, uv, polys, polyuv, mat):
+    def prim(pos, uv, polys, polyuv, mat, morphs):
         v, t, tris = split(pos, uv, polys, polyuv)
         if len(tris) == 0:
             return
+        srci = split.src
         n = normals(v, tris)
+        targets = []
+        for mp in morphs:
+            mv = mp[srci]
+            targets.append({"POSITION": g.acc((mv - v).astype(np.float32), 5126, "VEC3", 34962, True)})
         t = t.copy()
         t[:, 1] = 1.0 - t[:, 1]           # OBJ's v runs up, glTF's down
-        wn = np.clip((H[1] - v[:, 1] - 0.005) / 0.05, 0.0, 1.0)      # under the jaw the Neck bone takes over
+        # the Head bone carries everything above the jaw, the Neck bone the neck's foot, a smooth blend down the throat
+        wn = np.clip((H[1] - 0.02 - v[:, 1]) / max(0.02, (H[1] - 0.02) - (N[1] + 0.015)), 0.0, 1.0)
         joints = np.zeros((len(v), 4), np.uint8)
         joints[:, 1] = 1
         w = np.zeros((len(v), 4), np.float32)
@@ -298,13 +340,20 @@ def build(hid, S):
             "TEXCOORD_0": g.acc(t.astype(np.float32), 5126, "VEC2", 34962),
             "JOINTS_0": g.acc(joints, 5121, "VEC4", 34962),
             "WEIGHTS_0": g.acc(w, 5126, "VEC4", 34962)},
-            "indices": g.acc(tris.reshape(-1), 5125, "SCALAR", 34963), "material": mat})
+            "indices": g.acc(tris.reshape(-1), 5125, "SCALAR", 34963), "material": mat, "targets": targets})
 
     # the skin: the body's faces above the cut
     skin_dir = os.path.join(assets, "skins", S["skin"])
     skin_mat = [os.path.join(skin_dir, f) for f in os.listdir(skin_dir) if f.endswith(".mhmat")][0]
     # kept by the polygon's middle, the points below the line lifted onto it: a straight edge, not a comb of whole quads
-    body = [(f, fu) for f, fu, gr in zip(faces, fuv, fgroup) if gr == "body" and np.mean([P[v][1] for v in f]) > cut]
+    # the head and the neck down to its foot: below the jaw only what lies within the neck's own column (not the
+    # shoulders' slope)
+    def keep(f):
+        c = P[f].mean(0)
+        if c[1] <= cut:
+            return False
+        return c[1] > H[1] - 0.045 or (abs(c[0]) < 0.068 and abs(c[2] - N[2]) < 0.075)
+    body = [(f, fu) for f, fu, gr in zip(faces, fuv, fgroup) if gr == "body" and keep(f)]
     PS = P.copy()
     PS[:, 1] = np.maximum(PS[:, 1], cut)
     # the skin texture is the whole body's, and the head's pieces lie in three corners of it: kept at full size (2048), and
@@ -328,26 +377,36 @@ def build(hid, S):
     Image.fromarray(a).save(tmp)
     global TEX
     TEX = 2048
-    prim(PS, UV, [b[0] for b in body], [b[1] for b in body], g.material("FaceSkin", tmp, rough=0.66))
+    skin_m = []
+    for _, Vs in VS:
+        Q = Vs * 0.1
+        Q[:, 1] = np.maximum(Q[:, 1], cut)
+        skin_m.append(Q)
+    prim(PS, UV, [b[0] for b in body], [b[1] for b in body], g.material("FaceSkin", tmp, rough=0.66), skin_m)
     TEX = 1024
     os.remove(tmp)
 
     # the eyes and the clear cornea over them (the cornea's UVs sit in the texture's bottom-right corner)
-    pos, puv, pf, pfu, _ = mhclo(os.path.join(assets, "eyes", "high-poly", "high-poly.mhclo"), V)
+    eclo = os.path.join(assets, "eyes", "high-poly", "high-poly.mhclo")
+    pos, puv, pf, pfu, _ = mhclo(eclo, V)
+    em = [mhclo(eclo, Vs)[0] * 0.1 for _, Vs in VS]
     corn = [all(puv[t][0] > 0.8 and puv[t][1] < 0.2 for t in fu) for fu in pfu]
     eye_tex = mhmat_texture(os.path.join(assets, "eyes", "materials", S.get("eyes", "brown") + ".mhmat"))
     prim(pos * 0.1, puv, [f for f, c in zip(pf, corn) if not c], [f for f, c in zip(pfu, corn) if not c],
-         g.material("MH_Eyes", eye_tex, rough=0.3))
+         g.material("MH_Eyes", eye_tex, rough=0.3), em)
     prim(pos * 0.1, puv, [f for f, c in zip(pf, corn) if c], [f for f, c in zip(pfu, corn) if c],
-         g.material("MH_Cornea", None, "BLEND", (1, 1, 1, 0.05), rough=0.03))
+         g.material("MH_Cornea", None, "BLEND", (1, 1, 1, 0.05), rough=0.03), em)
     for part, name in (("eyebrows", S.get("eyebrows", "eyebrow001")), ("eyelashes", S.get("eyelashes", "eyelashes01"))):
-        pos, puv, pf, pfu, mat = mhclo(os.path.join(assets, part, name, name + ".mhclo"), V)
+        clo = os.path.join(assets, part, name, name + ".mhclo")
+        pos, puv, pf, pfu, mat = mhclo(clo, V)
+        pm = [mhclo(clo, Vs)[0] * 0.1 for _, Vs in VS]
         mname = "MH_Brows" if part == "eyebrows" else "MH_Lashes"
-        prim(pos * 0.1, puv, pf, pfu, g.material(mname, mhmat_texture(mat), "MASK", rough=0.75, double=True, mask=part == "eyebrows"))
+        prim(pos * 0.1, puv, pf, pfu, g.material(mname, mhmat_texture(mat), "MASK", rough=0.75, double=True, mask=part == "eyebrows"), pm)
 
     # the skeleton: Armature > Neck > Head > HeadTop_End, translations only; the skinned mesh beside it
     j = g.j
-    j["meshes"].append({"name": hid, "primitives": prims})
+    j["meshes"].append({"name": hid, "primitives": prims, "weights": [0.0] * len(VS),
+                        "extras": {"targetNames": [n for n, _ in VS]}})
     j["nodes"] = [
         {"name": "Armature", "children": [1, 4]},
         {"name": "mixamorig:Neck", "translation": N.tolist(), "children": [2]},

@@ -108,6 +108,14 @@ func _init() -> void:
 		if cu[k * 4 + 3] > 0.5:
 			flagged += 1
 	ok(flagged > 300 and flagged < cu.size() / 8, "the scalp under the hair is flagged, the face isn't (%d)" % flagged)
+	ok(rm.neck_mesh == null, "a MakeHuman head carries its own neck: no built tube or collar ring")
+	ok(rm.head_mesh.find_blend_shape_by_name("jaw_wide") >= 0 and rm.head_mesh.mesh.get_blend_shape_count() == 20, "the ten face sliders are twenty MakeHuman blend shapes")
+	var lj := Store.apply_face(Store.clean({"frame": "goliath", "body": "male"}), "m-elite")
+	lj.morphs = {"jaw": 0.8, "nose": -0.5}
+	rm.build(lj, false)
+	ok(is_equal_approx(rm.head_mesh.get_blend_shape_value(rm.head_mesh.find_blend_shape_by_name("jaw_wide")), 0.8)
+		and is_equal_approx(rm.head_mesh.get_blend_shape_value(rm.head_mesh.find_blend_shape_by_name("nose_refined")), 0.5)
+		and rm.head_mesh.get_blend_shape_value(rm.head_mesh.find_blend_shape_by_name("jaw_narrow")) == 0.0, "a slider's side sets its shape key")
 	rm.build(Store.clean({"frame": "goliath", "body": "male", "head": "m-goliath", "hair": "mohawk"}), false)
 	ok(rm.hair_mesh != null and rm.hair_mesh.name != "Hair", "a style with no MakeHuman match is still built")
 	rm.free()

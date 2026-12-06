@@ -3,18 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c8klcxoe7t5le"
-path="res://.godot/imported/m-cipher_0.jpg-9d95564fd99ab0c9f2758ba586bfde0a.ctex"
+path.s3tc="res://.godot/imported/m-cipher_0.jpg-9d95564fd99ab0c9f2758ba586bfde0a.s3tc.ctex"
+path.etc2="res://.godot/imported/m-cipher_0.jpg-9d95564fd99ab0c9f2758ba586bfde0a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "9679adf83e73dd36b3911dfe432d7088"
+"md5": "b077b9f853208a12f1ca78a960af7424"
 }
 
 [deps]
 
 source_file="res://models/operators/heads/m-cipher_0.jpg"
-dest_files=["res://.godot/imported/m-cipher_0.jpg-9d95564fd99ab0c9f2758ba586bfde0a.ctex"]
+dest_files=["res://.godot/imported/m-cipher_0.jpg-9d95564fd99ab0c9f2758ba586bfde0a.s3tc.ctex", "res://.godot/imported/m-cipher_0.jpg-9d95564fd99ab0c9f2758ba586bfde0a.etc2.ctex"]
 
 [params]
 

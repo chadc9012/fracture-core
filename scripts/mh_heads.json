@@ -10,7 +10,7 @@
    "age": 0.55,
    "muscle": 0.75,
    "skin": "young_caucasian_male",
-   "eyes": "brown",
+   "eyes": "brownlight",
    "eyebrows": "eyebrow001",
    "eyelashes": "eyelashes01",
    "targets": {
@@ -49,7 +49,7 @@
    "age": 0.48,
    "muscle": 0.6,
    "skin": "young_african_male",
-   "eyes": "brown",
+   "eyes": "brownlight",
    "eyebrows": "eyebrow001",
    "eyelashes": "eyelashes01",
    "targets": {
@@ -66,7 +66,7 @@
    "age": 0.78,
    "muscle": 0.5,
    "skin": "middleage_african_male",
-   "eyes": "brown",
+   "eyes": "brownlight",
    "eyebrows": "eyebrow006",
    "eyelashes": "eyelashes01",
    "targets": {
@@ -85,7 +85,7 @@
    "age": 0.58,
    "muscle": 0.6,
    "skin": "young_caucasian_male2",
-   "eyes": "brown",
+   "eyes": "brownlight",
    "eyebrows": "eyebrow002",
    "eyelashes": "eyelashes01",
    "targets": {
@@ -104,7 +104,7 @@
    "age": 0.55,
    "muscle": 0.65,
    "skin": "young_asian_male",
-   "eyes": "brown",
+   "eyes": "brownlight",
    "eyebrows": "eyebrow002",
    "eyelashes": "eyelashes01",
    "targets": {
@@ -139,7 +139,7 @@
    },
    "age": 0.5,
    "skin": "young_caucasian_female2",
-   "eyes": "brown",
+   "eyes": "brownlight",
    "eyebrows": "eyebrow011",
    "eyelashes": "eyelashes02",
    "targets": {

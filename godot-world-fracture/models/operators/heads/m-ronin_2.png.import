@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://csj4r5wp7m8qy"
-path="res://.godot/imported/m-ronin_2.png-e95dd252a44f14f39297d37f86522483.ctex"
+path.s3tc="res://.godot/imported/m-ronin_2.png-e95dd252a44f14f39297d37f86522483.s3tc.ctex"
+path.etc2="res://.godot/imported/m-ronin_2.png-e95dd252a44f14f39297d37f86522483.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "56e7bf3e93689761588250b418e5c8b3"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/operators/heads/m-ronin_2.png"
-dest_files=["res://.godot/imported/m-ronin_2.png-e95dd252a44f14f39297d37f86522483.ctex"]
+dest_files=["res://.godot/imported/m-ronin_2.png-e95dd252a44f14f39297d37f86522483.s3tc.ctex", "res://.godot/imported/m-ronin_2.png-e95dd252a44f14f39297d37f86522483.etc2.ctex"]
 
 [params]
 

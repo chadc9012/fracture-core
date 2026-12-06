@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cs60tvemtdhm5"
-path="res://.godot/imported/m-goliath_2.png-eb479167c159b8dc57c13592aa6c2a15.ctex"
+path.s3tc="res://.godot/imported/m-goliath_2.png-eb479167c159b8dc57c13592aa6c2a15.s3tc.ctex"
+path.etc2="res://.godot/imported/m-goliath_2.png-eb479167c159b8dc57c13592aa6c2a15.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "70ef985a9a23d15c581edd52d6db3bc7"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/operators/heads/m-goliath_2.png"
-dest_files=["res://.godot/imported/m-goliath_2.png-eb479167c159b8dc57c13592aa6c2a15.ctex"]
+dest_files=["res://.godot/imported/m-goliath_2.png-eb479167c159b8dc57c13592aa6c2a15.s3tc.ctex", "res://.godot/imported/m-goliath_2.png-eb479167c159b8dc57c13592aa6c2a15.etc2.ctex"]
 
 [params]
 

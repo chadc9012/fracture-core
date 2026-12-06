@@ -3,18 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://65sfmj313lv"
-path="res://.godot/imported/m-nomad_0.jpg-6f7d7d72f0a12db40505f90d5523fe10.ctex"
+path.s3tc="res://.godot/imported/m-nomad_0.jpg-6f7d7d72f0a12db40505f90d5523fe10.s3tc.ctex"
+path.etc2="res://.godot/imported/m-nomad_0.jpg-6f7d7d72f0a12db40505f90d5523fe10.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "7e2cb6984edfcdbaeb5f2653f632050e"
+"md5": "b8fb82a0602f69f843d414d6c65ef707"
 }
 
 [deps]
 
 source_file="res://models/operators/heads/m-nomad_0.jpg"
-dest_files=["res://.godot/imported/m-nomad_0.jpg-6f7d7d72f0a12db40505f90d5523fe10.ctex"]
+dest_files=["res://.godot/imported/m-nomad_0.jpg-6f7d7d72f0a12db40505f90d5523fe10.s3tc.ctex", "res://.godot/imported/m-nomad_0.jpg-6f7d7d72f0a12db40505f90d5523fe10.etc2.ctex"]
 
 [params]
 

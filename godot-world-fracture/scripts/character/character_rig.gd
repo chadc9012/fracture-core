@@ -78,6 +78,7 @@ func build(new_look: Dictionary, animate := true) -> void:
 		c.free()
 	mh_head = false
 	hair_mesh = null
+	neck_mesh = null
 	var hero := Catalog.hero_model(look)
 	var armour := String(look.get("armour_set", ""))
 	var ps: PackedScene = load(hero if hero != "" else Catalog.body_path(look.frame, look.body, bool(look.get("civ", false)), armour))
@@ -487,12 +488,16 @@ func _attach_head(body_head: int) -> void:
 	var head_pts := PackedVector3Array()
 	var src_mesh: Mesh = src.mesh
 	var built: Array = []          # [arrays, custom, surface] per surface, added to the mesh once the skull is fitted
+	for s0 in src_mesh.get_surface_count():
+		if _mh_part(src_mesh.surface_get_material(s0)) != "":
+			mh_head = true
 	for s in src_mesh.get_surface_count():
 		var arr := src_mesh.surface_get_arrays(s)
 		var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 		var custom := PackedFloat32Array()
 		custom.resize(vs.size() * 4)
-		var sculpt := not robot and not FaceMorphs.is_neutral(look.morphs)
+		# a MakeHuman head's face is shaped by its own blend shapes (_mh_blend), not the displacement field
+		var sculpt := not robot and not mh_head and not FaceMorphs.is_neutral(look.morphs)
 		for k in vs.size():
 			var p := (vs[k] - head_rest.origin) / unit + cal
 			if sculpt:
@@ -506,9 +511,8 @@ func _attach_head(body_head: int) -> void:
 		arr[Mesh.ARRAY_VERTEX] = vs
 		# a MakeHuman head's eyes, cornea, brows and lashes (MH_ surfaces, scripts/mh_head.py) are kept whole
 		var part := _mh_part(src_mesh.surface_get_material(s))
-		if part != "":
-			mh_head = true
-		if not robot and part == "":
+		# a MakeHuman head carries its own whole neck down into the collar (scripts/mh_head.py): nothing is trimmed
+		if not robot and part == "" and not mh_head:
 			_trim_collar(arr, custom, src_mesh.surface_get_material(s), String(look.get("body", "")) == "female")
 		if real_body and not robot and part == "" and arr[Mesh.ARRAY_INDEX] != null:
 			# on an armour body the scan's loose scraps (the cut collar and headset) showed under the jaw
@@ -518,7 +522,7 @@ func _attach_head(body_head: int) -> void:
 		# normal, and the face lit in hard facets; welded by position they shade as one surface
 		if not robot:
 			arr[Mesh.ARRAY_NORMAL] = _normals(vs, arr[Mesh.ARRAY_INDEX], arr[Mesh.ARRAY_NORMAL])
-		built.append([arr, custom, s])
+		built.append([arr, custom, s, src_mesh.surface_get_blend_shape_arrays(s) if mh_head and src_mesh is ArrayMesh else []])
 	# a built hairstyle or a bald head: the scan's own hair is pressed down onto the fitted skull and flagged (CUSTOM0.w)
 	# for the skin shader to colour as scalp — one smooth surface, where cutting it out texel by texel by colour left
 	# specks, a ragged edge and an egg-shaped cap showing through (GTA pass, Nov 22)
@@ -536,24 +540,35 @@ func _attach_head(body_head: int) -> void:
 		for b in built:
 			if _mh_part(src_mesh.surface_get_material(b[2])) == "":
 				_flag_scalp(b[1], hv, kind == "none")
+	if mh_head and src_mesh is ArrayMesh:
+		var am := src_mesh as ArrayMesh
+		mesh.blend_shape_mode = am.blend_shape_mode
+		for i in am.get_blend_shape_count():
+			mesh.add_blend_shape(am.get_blend_shape_name(i))
 	for b in built:
 		var arr: Array = b[0]
 		arr[Mesh.ARRAY_CUSTOM0] = b[1]
 		var fmt: int = (src_mesh as ArrayMesh).surface_get_format(b[2]) if src_mesh is ArrayMesh else 0
 		var flags: int = (Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) | (fmt & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS)
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {}, flags)
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, b[3], {}, flags)
 		mesh.surface_set_material(mesh.get_surface_count() - 1, _head_material(src_mesh.surface_get_material(b[2]), robot))
 	head_mesh = MeshInstance3D.new()
 	head_mesh.name = "Head"
 	head_mesh.mesh = mesh
 	head_mesh.skin = _align_binds(_fit_skin(src.skin, skeleton), hsk, skeleton)
+	if mh_head:
+		_mh_blend()
 	var head_turn := _turn_from(head_rest.basis, skeleton.get_bone_global_rest(body_head).basis) if body_head >= 0 else Transform3D.IDENTITY
 	skeleton.add_child(head_mesh)
 	head_mesh.skeleton = head_mesh.get_path_to(skeleton)
 	hroot.free()
 	if body_head < 0:
 		return
-	if real_body:
+	# a MakeHuman head's own neck runs from the jaw into the collar on the body's Neck bone: no tube, no fabric collar ring
+	# (owner, Dec 6: the collar tube clipping the jaw and the jagged neck seam)
+	if mh_head:
+		pass
+	elif real_body:
 		_real_neck(body_head)
 	elif not robot:
 		_neck(body_head)
@@ -629,6 +644,30 @@ func _attach_head(body_head: int) -> void:
 		hm2.set_shader_parameter("skull_r", Vector3(hb.radii.x, hb.radii.y, (hb.az_front + hb.az_back) * 0.5))
 		hm2.set_shader_parameter("tuck_k", 1.0 + (lift - 0.004) / mean_r)
 
+## The face sliders on a MakeHuman head, as blend shapes (owner, Dec 6: "use what im posting" — his guides' heritage
+## builder: each slider's + side and - side are a pair of shape keys on the base head, set with set_blend_shape_value;
+## scripts/mh_head.py bakes them from MakeHuman's own face targets). Heritage's resemblance mixes the two parents'
+## slider values (heritage.gd blend_morphs), so it blends these shapes too.
+const MH_SHAPES := {
+	"width": ["head_wide", "head_narrow"], "jaw": ["jaw_wide", "jaw_narrow"], "chin": ["chin_prominent", "chin_receding"],
+	"cheeks": ["cheeks_full", "cheeks_hollow"], "nose": ["nose_prominent", "nose_refined"],
+	"noseWidth": ["nose_wide", "nose_narrow"], "brow": ["brow_heavy", "brow_soft"], "eyes": ["eyes_large", "eyes_small"],
+	"forehead": ["forehead_tall", "forehead_short"], "lips": ["lips_full", "lips_thin"],
+}
+func _mh_blend() -> void:
+	var morphs: Dictionary = look.get("morphs", {})
+	for slider: String in MH_SHAPES:
+		var v := clampf(float(morphs.get(slider, 0.0)), -1.0, 1.0)
+		_set_blend_safe(MH_SHAPES[slider][0], maxf(v, 0.0))
+		_set_blend_safe(MH_SHAPES[slider][1], maxf(-v, 0.0))
+
+func _set_blend_safe(blend_name: String, weight: float) -> void:
+	if head_mesh == null:
+		return
+	var idx := head_mesh.find_blend_shape_by_name(blend_name)
+	if idx >= 0:
+		head_mesh.set_blend_shape_value(idx, weight)
+
 ## the MakeHuman hairstyle for this look on a MakeHuman head ("" for none): the style's "mh", or for "As modelled" the
 ## head's own "mhHair"
 func _mh_style() -> String:
@@ -674,7 +713,7 @@ static func _flag_scalp(hs: PackedFloat32Array, cells: Dictionary, all := false)
 		if (p.y < 0.095 and p.z > 0.01) or (p.y < 0.13 and p.z > 0.02) or (absf(p.x) > 0.06 and p.y < 0.1):
 			continue
 		if all:
-			hs[k * 4 + 3] = 1.0
+			hs[k * 4 + 3] = smoothstep(0.14, 0.17, p.y) if p.z > 0.02 else 1.0
 			continue
 		var c := Vector3i((p / 0.015).floor())
 		var best := 1.0
@@ -715,7 +754,7 @@ func _mh_hair(style_id: String, col: Color) -> MeshInstance3D:
 	m.albedo_color = col.lerp(Color(0.16, 0.12, 0.09), clampf((0.09 - lum) / 0.09, 0.0, 1.0) * 0.6)
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-	m.alpha_scissor_threshold = 0.4
+	m.alpha_scissor_threshold = 0.45      # the owner's guide (Dec 6): ALPHA_SCISSOR at 0.45
 	m.alpha_antialiasing_mode = BaseMaterial3D.ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE
 	m.roughness = 0.72
 	m.specular = 0.06          # the creator's cyan rim light turned the strands teal (Dec 6)

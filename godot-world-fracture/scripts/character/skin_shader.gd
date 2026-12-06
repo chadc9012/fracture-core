@@ -158,10 +158,35 @@ void fragment() {
 		var m := Catalog.find("markings", id)
 		if not m.is_empty():
 			s += _marking(m)
+	# deep and bronze tones came out orange (the retint multiplies a saturated swatch): pulled back toward their own grey
+	s += "\tfloat csat = (max(col.r, max(col.g, col.b)) - min(col.r, min(col.g, col.b))) / max(max(col.r, max(col.g, col.b)), 1e-3);\n"
+	s += "\tcol = mix(col, vec3(dot(col, vec3(0.3, 0.59, 0.11))), k * 0.4 * smoothstep(0.45, 0.8, csat));\n"
 	s += "\tALBEDO = col;\n\tROUGHNESS = roughness_v;\n\tEMISSION = vec3(0.15, 0.85, 1.0) * glow * 1.6;\n"
 	# skin: a little light through it at the edges (ears, nose), a soft sheen; the forehead and nose a touch glossier
 	s += "\tBACKLIGHT = col * 0.3 * k;\n\tSPECULAR = 0.45;\n\tROUGHNESS = mix(roughness_v, roughness_v * 0.82, k * smoothstep(0.08, 0.12, p.y) * smoothstep(0.03, 0.06, p.z));\n"
+	# the owner's skin guide (Dec 6, "use what im posting"): roughness that varies over the face between 0.42 and 0.78 (the
+	# T-zone and lips glossier, cheeks between, neck and scalp matte), a warm subsurface glow where the skin turns from
+	# the view (ears, nose wings, the jaw's edge), and pore detail from the skin texture's own fine light and shade
+	s += """
+	float tzone = smoothstep(0.035, 0.07, p.z) * (1.0 - smoothstep(0.022, 0.04, abs(p.x)));
+	float lips = smoothstep(0.012, 0.0, abs(p.y - 0.012)) * smoothstep(0.07, 0.09, p.z) * (1.0 - smoothstep(0.02, 0.03, abs(p.x)));
+	float matte = max(smoothstep(0.0, -0.03, p.y), smoothstep(0.14, 0.17, p.y) * smoothstep(0.03, 0.0, p.z));
+	ROUGHNESS = mix(ROUGHNESS, mix(mix(mix(0.62, 0.52, tzone), 0.42, lips), 0.78, matte), k);
+	float ndv = clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0);
+	EMISSION += vec3(0.95, 0.28, 0.18) * pow(1.0 - ndv, 2.5) * 0.55 * 0.25 * k * clamp(dot(col, vec3(0.333)) * 3.0 - 0.2, 0.0, 1.0);
+"""
 	if has_normal:
 		s += "\tNORMAL_MAP = texture(normal_tex, UV).rgb;\n"
+	else:
+		# pores: a bump from the skin texture's luminance, a texel either side
+		s += """
+	vec2 tx = 1.0 / vec2(textureSize(albedo_tex, 0));
+	float l0 = dot(texture(albedo_tex, UV).rgb, vec3(0.3, 0.59, 0.11));
+	float lx = dot(texture(albedo_tex, UV + vec2(tx.x, 0.0)).rgb, vec3(0.3, 0.59, 0.11));
+	float ly = dot(texture(albedo_tex, UV + vec2(0.0, tx.y)).rgb, vec3(0.3, 0.59, 0.11));
+	vec2 g = vec2(lx - l0, ly - l0) / max(l0, 0.05) * 1.6 * k;
+	NORMAL_MAP = normalize(vec3(-g, 1.0)) * 0.5 + 0.5;
+	NORMAL_MAP_DEPTH = 0.85;
+"""
 	s += "}\n"
 	return s

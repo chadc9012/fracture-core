@@ -3,18 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmsqhbxa8aviw"
-path="res://.godot/imported/f-nyx_0.jpg-e3f1b983615721ca2de4114b56984d58.ctex"
+path.s3tc="res://.godot/imported/f-nyx_0.jpg-e3f1b983615721ca2de4114b56984d58.s3tc.ctex"
+path.etc2="res://.godot/imported/f-nyx_0.jpg-e3f1b983615721ca2de4114b56984d58.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "5df066d5c2efb6df4f232b4bb4889462"
+"md5": "5867c98404baa8de308a00957a3a8a24"
 }
 
 [deps]
 
 source_file="res://models/operators/heads/f-nyx_0.jpg"
-dest_files=["res://.godot/imported/f-nyx_0.jpg-e3f1b983615721ca2de4114b56984d58.ctex"]
+dest_files=["res://.godot/imported/f-nyx_0.jpg-e3f1b983615721ca2de4114b56984d58.s3tc.ctex", "res://.godot/imported/f-nyx_0.jpg-e3f1b983615721ca2de4114b56984d58.etc2.ctex"]
 
 [params]
 

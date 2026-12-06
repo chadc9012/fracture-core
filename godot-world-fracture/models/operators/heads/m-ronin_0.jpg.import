@@ -3,18 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ccutkd640hxtr"
-path="res://.godot/imported/m-ronin_0.jpg-262b3f2917d056eda06e059e6b424d3f.ctex"
+path.s3tc="res://.godot/imported/m-ronin_0.jpg-262b3f2917d056eda06e059e6b424d3f.s3tc.ctex"
+path.etc2="res://.godot/imported/m-ronin_0.jpg-262b3f2917d056eda06e059e6b424d3f.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "e8062247f33ef1daa214145f06fa1f07"
+"md5": "93e790c8e12887237e7c85a17890e2ad"
 }
 
 [deps]
 
 source_file="res://models/operators/heads/m-ronin_0.jpg"
-dest_files=["res://.godot/imported/m-ronin_0.jpg-262b3f2917d056eda06e059e6b424d3f.ctex"]
+dest_files=["res://.godot/imported/m-ronin_0.jpg-262b3f2917d056eda06e059e6b424d3f.s3tc.ctex", "res://.godot/imported/m-ronin_0.jpg-262b3f2917d056eda06e059e6b424d3f.etc2.ctex"]
 
 [params]
 

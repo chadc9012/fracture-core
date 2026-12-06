@@ -3,18 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://clu62bkwbwysm"
-path="res://.godot/imported/m-veteran_0.jpg-6e3f5a14588f09d0169193508af60564.ctex"
+path.s3tc="res://.godot/imported/m-veteran_0.jpg-6e3f5a14588f09d0169193508af60564.s3tc.ctex"
+path.etc2="res://.godot/imported/m-veteran_0.jpg-6e3f5a14588f09d0169193508af60564.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "b80ce98906fcf207c971dee7a40b5ec4"
+"md5": "1a6e5015f410bc4f24f1e9ab824976d8"
 }
 
 [deps]
 
 source_file="res://models/operators/heads/m-veteran_0.jpg"
-dest_files=["res://.godot/imported/m-veteran_0.jpg-6e3f5a14588f09d0169193508af60564.ctex"]
+dest_files=["res://.godot/imported/m-veteran_0.jpg-6e3f5a14588f09d0169193508af60564.s3tc.ctex", "res://.godot/imported/m-veteran_0.jpg-6e3f5a14588f09d0169193508af60564.etc2.ctex"]
 
 [params]
 

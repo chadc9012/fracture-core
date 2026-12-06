@@ -3,18 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://be6mqv1fc44xe"
-path="res://.godot/imported/f-shade_1.jpg-40e6239aa6530097dbe29bfb9f02d1ea.ctex"
+path.s3tc="res://.godot/imported/f-shade_1.jpg-40e6239aa6530097dbe29bfb9f02d1ea.s3tc.ctex"
+path.etc2="res://.godot/imported/f-shade_1.jpg-40e6239aa6530097dbe29bfb9f02d1ea.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "24b851db83aa5403778d34ace53ba079"
+"md5": "b44d2e45dbb2fb171a29c42c78f4b3eb"
 }
 
 [deps]
 
 source_file="res://models/operators/heads/f-shade_1.jpg"
-dest_files=["res://.godot/imported/f-shade_1.jpg-40e6239aa6530097dbe29bfb9f02d1ea.ctex"]
+dest_files=["res://.godot/imported/f-shade_1.jpg-40e6239aa6530097dbe29bfb9f02d1ea.s3tc.ctex", "res://.godot/imported/f-shade_1.jpg-40e6239aa6530097dbe29bfb9f02d1ea.etc2.ctex"]
 
 [params]
 

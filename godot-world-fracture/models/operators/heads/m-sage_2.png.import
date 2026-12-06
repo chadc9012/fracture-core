@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dm57k7sp486bo"
-path="res://.godot/imported/m-sage_2.png-a3d045e9ab374c5af58de6524a9b3468.ctex"
+path.s3tc="res://.godot/imported/m-sage_2.png-a3d045e9ab374c5af58de6524a9b3468.s3tc.ctex"
+path.etc2="res://.godot/imported/m-sage_2.png-a3d045e9ab374c5af58de6524a9b3468.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4dcd223b79c8128da5327ff96ccb1572"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/operators/heads/m-sage_2.png"
-dest_files=["res://.godot/imported/m-sage_2.png-a3d045e9ab374c5af58de6524a9b3468.ctex"]
+dest_files=["res://.godot/imported/m-sage_2.png-a3d045e9ab374c5af58de6524a9b3468.s3tc.ctex", "res://.godot/imported/m-sage_2.png-a3d045e9ab374c5af58de6524a9b3468.etc2.ctex"]
 
 [params]
 
