@@ -80,6 +80,20 @@ func forward() -> Vector3:
 	return -node.transform.basis.z
 
 ## `throttle` -1..1, `steer` -1..1 (left positive, as drive_input.gd), `brake` 0..1
+## a stunt jump (world/activities_view.gd): height above the road, its climb (m/s), and landings so far
+const AIR_G := 12.0
+var air := 0.0
+var air_v := 0.0
+var landed := 0
+
+## off a ramp at `up` m/s: the car flies until it comes down
+func launch(up: float) -> void:
+	air_v = maxf(air_v, up)
+	air = maxf(air, 0.01)
+
+func airborne() -> bool:
+	return air > 0.0
+
 func step(dt: float, throttle: float, steer: float, brake: float, boost := false) -> void:
 	var prof := profile
 	var nos := float(profile.get("nos", 0.0))
@@ -138,6 +152,17 @@ func step(dt: float, throttle: float, steer: float, brake: float, boost := false
 		speed = move_toward(speed, 0.0, absf(speed) * (0.6 * head_on * head_on + 1.2 * dt * (1.0 - head_on)) + 2.0 * dt * head_on)
 		hits += 1
 	p.y = (ground_at.call(p.x, p.z) as float) + (0.9 + sin(Time.get_ticks_msec() * 0.003) * 0.08 if bool(profile.get("hover", false)) else 0.0)
+	# a stunt jump in the air (world/activities_view.gd `launch`): up on the ramp's kick, down under gravity, nose with it
+	if air > 0.0 or air_v > 0.0:
+		air_v -= AIR_G * dt
+		air = maxf(0.0, air + air_v * dt)
+		if air <= 0.0:
+			air_v = 0.0
+			landed += 1
+		p.y += air
+		node.rotation.x = clampf(air_v * 0.025, -0.35, 0.35)
+	elif node.rotation.x != 0.0:
+		node.rotation.x = move_toward(node.rotation.x, 0.0, dt * 2.0)
 	node.position = p
 	_lean(dt, steer, slide)
 	_gears()
