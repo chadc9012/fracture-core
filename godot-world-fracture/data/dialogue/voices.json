@@ -4694,7 +4694,7 @@
 ""
 ]
 },
-"A02_028": {
+"A02_032": {
 "speaker": "VOSS",
 "text": "Stop right there! Identify yourself!",
 "dur": 2.38,
@@ -4702,7 +4702,7 @@
 ""
 ]
 },
-"A02_029": {
+"A02_033": {
 "speaker": "PLAYER",
 "text": "I'm not your enemy.",
 "dur": 1.38,
@@ -4712,7 +4712,7 @@
 "_r"
 ]
 },
-"A02_030": {
+"A02_034": {
 "speaker": "VOSS",
 "text": "That's what everyone says until one of those things starts wearing their face.",
 "dur": 4.36,
@@ -4720,7 +4720,7 @@
 ""
 ]
 },
-"A02_031": {
+"A02_035": {
 "speaker": "PLAYER",
 "text": "I've been helping civilians get out.",
 "dur": 1.91,
@@ -4730,7 +4730,7 @@
 "_r"
 ]
 },
-"A02_032": {
+"A02_036": {
 "speaker": "VOSS",
 "text": "You survived the initial event?",
 "dur": 1.91,
@@ -4738,7 +4738,7 @@
 ""
 ]
 },
-"A02_033": {
+"A02_037": {
 "speaker": "PLAYER",
 "text": "Apparently.",
 "dur": 0.89,
@@ -4748,7 +4748,7 @@
 "_r"
 ]
 },
-"A02_034": {
+"A02_038": {
 "speaker": "VOSS",
 "text": "Then you're either incredibly lucky or something happened to you.",
 "dur": 3.1,
@@ -4756,7 +4756,7 @@
 ""
 ]
 },
-"A02_035": {
+"A02_039": {
 "speaker": "NOVA",
 "text": "Operator, this individual has access to military command networks.",
 "dur": 3.98,
@@ -4764,7 +4764,7 @@
 ""
 ]
 },
-"A02_036": {
+"A02_040": {
 "speaker": "PLAYER",
 "text": "Can you identify him?",
 "dur": 1.44,
@@ -4774,7 +4774,7 @@
 "_r"
 ]
 },
-"A02_037": {
+"A02_041": {
 "speaker": "NOVA",
 "text": "Commander Elias Voss. Frontier Defense Initiative.",
 "dur": 3.17,
@@ -4782,7 +4782,7 @@
 ""
 ]
 },
-"A02_038": {
+"A02_042": {
 "speaker": "MILITARY RADIO",
 "text": "Command, this is Outpost Seven! We're under attack! Repeat, we're under attack!",
 "dur": 4.42,
@@ -4790,7 +4790,7 @@
 ""
 ]
 },
-"A02_039": {
+"A02_043": {
 "speaker": "VOSS",
 "text": "Everyone, defensive positions! Move!",
 "dur": 2.54,
@@ -4798,7 +4798,7 @@
 ""
 ]
 },
-"A02_040": {
+"A02_044": {
 "speaker": "VOSS",
 "text": "You wanted to help? Here's your chance.",
 "dur": 2.14,
@@ -4806,7 +4806,7 @@
 ""
 ]
 },
-"A02_041": {
+"A02_045": {
 "speaker": "VOSS",
 "text": "What the hell are those things?",
 "dur": 2.31,
@@ -4814,7 +4814,7 @@
 ""
 ]
 },
-"A02_042": {
+"A02_046": {
 "speaker": "PLAYER",
 "text": "You tell me. You're the military.",
 "dur": 1.83,
@@ -4824,7 +4824,7 @@
 "_r"
 ]
 },
-"A02_043": {
+"A02_047": {
 "speaker": "VOSS",
 "text": "We've been shooting at them for twenty minutes. Nothing seems to work!",
 "dur": 3.17,
@@ -4832,7 +4832,7 @@
 ""
 ]
 },
-"A02_044": {
+"A02_048": {
 "speaker": "NOVA",
 "text": "Operator, the larger entity appears to be coordinating the smaller hostiles.",
 "dur": 4.27,
@@ -4840,7 +4840,7 @@
 ""
 ]
 },
-"A02_045": {
+"A02_049": {
 "speaker": "PLAYER",
 "text": "You mean it's commanding them?",
 "dur": 1.54,
@@ -4850,7 +4850,7 @@
 "_r"
 ]
 },
-"A02_046": {
+"A02_050": {
 "speaker": "NOVA",
 "text": "Affirmative.",
 "dur": 1.11,
@@ -4858,7 +4858,7 @@
 ""
 ]
 },
-"A02_047": {
+"A02_051": {
 "speaker": "VOSS",
 "text": "You heard that? Take out the big one!",
 "dur": 2.28,
@@ -4866,7 +4866,7 @@
 ""
 ]
 },
-"A02_048": {
+"A02_052": {
 "speaker": "NOVA",
 "text": "This is not random biological mutation.",
 "dur": 2.52,
@@ -4874,7 +4874,7 @@
 ""
 ]
 },
-"A02_049": {
+"A02_053": {
 "speaker": "PLAYER",
 "text": "Then what is it?",
 "dur": 1.34,
@@ -4884,7 +4884,7 @@
 "_r"
 ]
 },
-"A02_050": {
+"A02_054": {
 "speaker": "NOVA",
 "text": "Technology.",
 "dur": 1.06,
@@ -4892,7 +4892,7 @@
 ""
 ]
 },
-"A02_051": {
+"A02_055": {
 "speaker": "PLAYER",
 "text": "Technology? From where?",
 "dur": 1.61,
@@ -4902,7 +4902,7 @@
 "_r"
 ]
 },
-"A02_052": {
+"A02_056": {
 "speaker": "NOVA",
 "text": "Unknown.",
 "dur": 1.07,
@@ -4910,7 +4910,7 @@
 ""
 ]
 },
-"A02_053": {
+"A02_057": {
 "speaker": "SERAPHINE",
 "text": "You. You're the one who survived the first wave?",
 "dur": 2.41,
@@ -4918,7 +4918,7 @@
 ""
 ]
 },
-"A02_054": {
+"A02_058": {
 "speaker": "PLAYER",
 "text": "Depends who's asking.",
 "dur": 1.38,
@@ -4928,7 +4928,7 @@
 "_r"
 ]
 },
-"A02_055": {
+"A02_059": {
 "speaker": "SERAPHINE",
 "text": "Dr. Seraphine Vale. Fracture research division.",
 "dur": 2.96,
@@ -4936,7 +4936,7 @@
 ""
 ]
 },
-"A02_056": {
+"A02_060": {
 "speaker": "PLAYER",
 "text": "You study those things?",
 "dur": 1.58,
@@ -4946,7 +4946,7 @@
 "_r"
 ]
 },
-"A02_057": {
+"A02_061": {
 "speaker": "SERAPHINE",
 "text": "I studied the energy signatures before today.",
 "dur": 2.53,
@@ -4954,7 +4954,7 @@
 ""
 ]
 },
-"A02_058": {
+"A02_062": {
 "speaker": "PLAYER",
 "text": "Before today?",
 "dur": 0.97,
@@ -4964,7 +4964,7 @@
 "_r"
 ]
 },
-"A02_059": {
+"A02_063": {
 "speaker": "SERAPHINE",
 "text": "We've been detecting anomalies for months.",
 "dur": 2.24,
@@ -4972,7 +4972,7 @@
 ""
 ]
 },
-"A02_060": {
+"A02_064": {
 "speaker": "PLAYER",
 "text": "And nobody thought to tell the public?",
 "dur": 1.92,
@@ -4982,7 +4982,7 @@
 "_r"
 ]
 },
-"A02_061": {
+"A02_065": {
 "speaker": "SERAPHINE",
 "text": "We didn't know what they were.",
 "dur": 1.55,
@@ -4990,7 +4990,7 @@
 ""
 ]
 },
-"A02_062": {
+"A02_066": {
 "speaker": "PLAYER",
 "text": "That's convenient.",
 "dur": 1.22,
@@ -5000,7 +5000,7 @@
 "_r"
 ]
 },
-"A02_063": {
+"A02_067": {
 "speaker": "SERAPHINE",
 "text": "There is something you need to understand. The event that destroyed this city wasn't the beginning.",
 "dur": 4.43,
@@ -5008,7 +5008,7 @@
 ""
 ]
 },
-"A02_064": {
+"A02_068": {
 "speaker": "PLAYER",
 "text": "What do you mean?",
 "dur": 0.98,
@@ -5018,7 +5018,7 @@
 "_r"
 ]
 },
-"A02_065": {
+"A02_069": {
 "speaker": "SERAPHINE",
 "text": "Something opened the door.",
 "dur": 1.4,
@@ -5026,7 +5026,7 @@
 ""
 ]
 },
-"A02_066": {
+"A02_070": {
 "speaker": "PLAYER",
 "text": "And what's on the other side?",
 "dur": 1.58,
@@ -5036,7 +5036,7 @@
 "_r"
 ]
 },
-"A02_067": {
+"A02_071": {
 "speaker": "SERAPHINE",
 "text": "That's what I'm afraid we're about to find out.",
 "dur": 2.27,
@@ -5044,7 +5044,7 @@
 ""
 ]
 },
-"A02_068": {
+"A02_072": {
 "speaker": "NOVA",
 "text": "Operator, I have located an active signal beneath Nexus City.",
 "dur": 3.7,
@@ -5052,7 +5052,7 @@
 ""
 ]
 },
-"A02_069": {
+"A02_073": {
 "speaker": "PLAYER",
 "text": "Another survivor?",
 "dur": 1.31,
@@ -5062,7 +5062,7 @@
 "_r"
 ]
 },
-"A02_070": {
+"A02_074": {
 "speaker": "NOVA",
 "text": "Negative.",
 "dur": 0.95,
@@ -5070,7 +5070,7 @@
 ""
 ]
 },
-"A02_071": {
+"A02_075": {
 "speaker": "PLAYER",
 "text": "Then what?",
 "dur": 0.8,
@@ -5080,7 +5080,7 @@
 "_r"
 ]
 },
-"A02_072": {
+"A02_076": {
 "speaker": "NOVA",
 "text": "A research facility.",
 "dur": 1.43,
@@ -5088,7 +5088,7 @@
 ""
 ]
 },
-"A02_073": {
+"A02_077": {
 "speaker": "SERAPHINE",
 "text": "Which facility?",
 "dur": 1.19,
@@ -5096,7 +5096,7 @@
 ""
 ]
 },
-"A02_074": {
+"A02_078": {
 "speaker": "NOVA",
 "text": "Sublevel Research Complex 09.",
 "dur": 2.33,
@@ -5104,7 +5104,7 @@
 ""
 ]
 },
-"A02_075": {
+"A02_079": {
 "speaker": "SERAPHINE",
 "text": "That's impossible.",
 "dur": 1.19,
@@ -5112,7 +5112,7 @@
 ""
 ]
 },
-"A02_076": {
+"A02_080": {
 "speaker": "PLAYER",
 "text": "Why?",
 "dur": 0.79,
@@ -5122,7 +5122,7 @@
 "_r"
 ]
 },
-"A02_077": {
+"A02_081": {
 "speaker": "SERAPHINE",
 "text": "Because that facility was sealed six months ago.",
 "dur": 2.59,
@@ -5130,7 +5130,7 @@
 ""
 ]
 },
-"A02_078": {
+"A02_082": {
 "speaker": "PLAYER",
 "text": "What were they researching?",
 "dur": 1.38,
@@ -5140,7 +5140,7 @@
 "_r"
 ]
 },
-"A02_079": {
+"A02_083": {
 "speaker": "SERAPHINE",
 "text": "The Fractures.",
 "dur": 1.08,
@@ -5148,7 +5148,7 @@
 ""
 ]
 },
-"A02_080": {
+"A02_084": {
 "speaker": "PLAYER",
 "text": "You said nobody knew what they were.",
 "dur": 1.82,
@@ -5158,7 +5158,7 @@
 "_r"
 ]
 },
-"A02_081": {
+"A02_085": {
 "speaker": "SERAPHINE",
 "text": "I said we didn't understand them.",
 "dur": 1.6,
@@ -5166,7 +5166,7 @@
 ""
 ]
 },
-"A02_082": {
+"A02_086": {
 "speaker": "SERAPHINE",
 "text": "There's a difference.",
 "dur": 1.17,
@@ -5174,7 +5174,7 @@
 ""
 ]
 },
-"A02_083": {
+"A02_087": {
 "speaker": "SCIENTIST",
 "text": "Day 184. The signal has changed again.",
 "dur": 4.29,
@@ -5182,7 +5182,7 @@
 ""
 ]
 },
-"A02_084": {
+"A02_088": {
 "speaker": "SCIENTIST",
 "text": "We've confirmed that the energy signature is responding to human consciousness.",
 "dur": 5.0,
@@ -5190,7 +5190,7 @@
 ""
 ]
 },
-"A02_085": {
+"A02_089": {
 "speaker": "SCIENTIST",
 "text": "No... no, that's not possible.",
 "dur": 1.8,
@@ -5198,7 +5198,7 @@
 ""
 ]
 },
-"A02_086": {
+"A02_090": {
 "speaker": "SCIENTIST",
 "text": "If anyone finds this recording, listen carefully.",
 "dur": 3.15,
@@ -5206,7 +5206,7 @@
 ""
 ]
 },
-"A02_087": {
+"A02_091": {
 "speaker": "SCIENTIST",
 "text": "It knew we were coming.",
 "dur": 1.24,
@@ -5214,7 +5214,7 @@
 ""
 ]
 },
-"A02_088": {
+"A02_092": {
 "speaker": "NOVA",
 "text": "Operator...",
 "dur": 1.09,
@@ -5222,7 +5222,7 @@
 ""
 ]
 },
-"A02_089": {
+"A02_093": {
 "speaker": "PLAYER",
 "text": "What?",
 "dur": 0.63,
@@ -5232,7 +5232,7 @@
 "_r"
 ]
 },
-"A02_090": {
+"A02_094": {
 "speaker": "NOVA",
 "text": "I've found something.",
 "dur": 1.37,
@@ -5240,7 +5240,7 @@
 ""
 ]
 },
-"A02_091": {
+"A02_095": {
 "speaker": "NOVA",
 "text": "I don't think we were the first civilization to encounter this.",
 "dur": 3.22,
@@ -7204,7 +7204,7 @@
 ""
 ]
 },
-"A05_051": {
+"A05_061": {
 "speaker": "SECOND FIGURE",
 "text": "The sixth has awakened.",
 "dur": 2.22,
@@ -7212,7 +7212,7 @@
 ""
 ]
 },
-"A05_052": {
+"A05_062": {
 "speaker": "UNKNOWN FIGURE",
 "text": "Yes.",
 "dur": 1.32,
@@ -7220,7 +7220,7 @@
 ""
 ]
 },
-"A05_053": {
+"A05_063": {
 "speaker": "SECOND FIGURE",
 "text": "Then the Covenant must be restored.",
 "dur": 2.69,
@@ -7228,7 +7228,7 @@
 ""
 ]
 },
-"A05_054": {
+"A05_064": {
 "speaker": "UNKNOWN FIGURE",
 "text": "Not yet. The vessel is incomplete.",
 "dur": 4.12,
@@ -7236,7 +7236,7 @@
 ""
 ]
 },
-"A05_055": {
+"A05_065": {
 "speaker": "SECOND FIGURE",
 "text": "And the five?",
 "dur": 1.63,
@@ -7244,7 +7244,7 @@
 ""
 ]
 },
-"A05_056": {
+"A05_066": {
 "speaker": "UNKNOWN FIGURE",
 "text": "They must remember who they were.",
 "dur": 2.98,
@@ -7828,7 +7828,7 @@
 ""
 ]
 },
-"A06_068": {
+"A06_077": {
 "speaker": "GLOBAL BROADCAST",
 "text": "Attention. All surviving settlements. This is an international emergency transmission. Multiple Fracture incursions have been confirmed across the planet. All remaining military organizations are ordered to establish defensive positions.",
 "dur": 15.3,
@@ -7836,7 +7836,7 @@
 ""
 ]
 },
-"A06_069": {
+"A06_078": {
 "speaker": "UNKNOWN RULER",
 "text": "Did you find the sixth?",
 "dur": 2.06,
@@ -7844,7 +7844,7 @@
 ""
 ]
 },
-"A06_070": {
+"A06_079": {
 "speaker": "THE HARBINGER",
 "text": "Yes.",
 "dur": 1.04,
@@ -7852,7 +7852,7 @@
 ""
 ]
 },
-"A06_071": {
+"A06_080": {
 "speaker": "UNKNOWN RULER",
 "text": "And the five?",
 "dur": 1.42,
@@ -7860,7 +7860,7 @@
 ""
 ]
 },
-"A06_072": {
+"A06_081": {
 "speaker": "THE HARBINGER",
 "text": "Still scattered.",
 "dur": 1.43,
@@ -7868,7 +7868,7 @@
 ""
 ]
 },
-"A06_073": {
+"A06_082": {
 "speaker": "UNKNOWN RULER",
 "text": "Then the First War will continue. Prepare the Covenant.",
 "dur": 4.24,
@@ -7876,7 +7876,7 @@
 ""
 ]
 },
-"A06_074": {
+"A06_083": {
 "speaker": "UNKNOWN RULER",
 "text": "The old world is ending.",
 "dur": 2.41,
@@ -8560,7 +8560,7 @@
 ""
 ]
 },
-"A07_080": {
+"A07_083": {
 "speaker": "UNKNOWN FIGURE",
 "text": "The sanctuary has remembered.",
 "dur": 2.8,
@@ -8568,7 +8568,7 @@
 ""
 ]
 },
-"A07_081": {
+"A07_084": {
 "speaker": "SECOND FIGURE",
 "text": "Then the sixth will remember too.",
 "dur": 2.64,
@@ -8576,7 +8576,7 @@
 ""
 ]
 },
-"A07_082": {
+"A07_085": {
 "speaker": "UNKNOWN FIGURE",
 "text": "Not if the keepers reach them first.",
 "dur": 2.81,
@@ -8584,7 +8584,7 @@
 ""
 ]
 },
-"A07_083": {
+"A07_086": {
 "speaker": "UNKNOWN FIGURE",
 "text": "Find the first keeper.",
 "dur": 2.26,
@@ -9072,15 +9072,7 @@
 "_r"
 ]
 },
-"A08_057": {
-"speaker": "CRANE",
-"text": "Nothing is anyone's anymore. Meet my answer to the end of the world.",
-"dur": 3.77,
-"variants": [
-""
-]
-},
-"A08_058": {
+"A08_059": {
 "speaker": "CRANE",
 "text": "Enough! Enough. It's yours.",
 "dur": 2.13,
@@ -9088,7 +9080,7 @@
 ""
 ]
 },
-"A08_059": {
+"A08_060": {
 "speaker": "PLAYER",
 "text": "Who opened the vault for you?",
 "dur": 1.52,
@@ -9098,7 +9090,7 @@
 "_r"
 ]
 },
-"A08_060": {
+"A08_061": {
 "speaker": "CRANE",
 "text": "Nobody opened it for me. I came for the core, yes. But someone was already inside when we arrived.",
 "dur": 6.23,
@@ -9106,7 +9098,7 @@
 ""
 ]
 },
-"A08_061": {
+"A08_062": {
 "speaker": "NOVA",
 "text": "The vault logs were erased at 3:12 AM. Your team breached at 3:20.",
 "dur": 3.72,
@@ -9114,7 +9106,7 @@
 ""
 ]
 },
-"A08_062": {
+"A08_063": {
 "speaker": "CRANE",
 "text": "You see? I'm a thief, Operator. Not the only one.",
 "dur": 2.97,
@@ -9122,7 +9114,7 @@
 ""
 ]
 },
-"A08_063": {
+"A08_064": {
 "speaker": "VOSS",
 "text": "Rainer's cell is empty. The guard on duty doesn't remember his own shift.",
 "dur": 3.57,
@@ -9130,7 +9122,7 @@
 ""
 ]
 },
-"A08_064": {
+"A08_065": {
 "speaker": "PLAYER",
 "text": "Doesn't remember?",
 "dur": 1.11,
@@ -9140,7 +9132,7 @@
 "_r"
 ]
 },
-"A08_065": {
+"A08_066": {
 "speaker": "SERAPHINE",
 "text": "Memory erasure. Clean. Professional. Whoever took Rainer also opened the vault.",
 "dur": 4.76,
@@ -9148,7 +9140,7 @@
 ""
 ]
 },
-"A08_066": {
+"A08_067": {
 "speaker": "WARD",
 "text": "The Free Operators are pulling out of the joint command. The Ascendancy is denying everything. Three days into the end of the world and the alliance is already ash.",
 "dur": 8.43,
@@ -9156,7 +9148,7 @@
 ""
 ]
 },
-"A08_067": {
+"A08_068": {
 "speaker": "KAEL",
 "text": "There never was an alliance, Director. There was a broadcast and a lot of scared people standing in the same room.",
 "dur": 6.92,
@@ -9164,15 +9156,7 @@
 ""
 ]
 },
-"A08_068": {
-"speaker": "NOVA",
-"text": "I have restored part of the core. It contains a list. Five names, recorded in a script older than any human language.",
-"dur": 6.28,
-"variants": [
-""
-]
-},
-"A08_069": {
+"A08_071": {
 "speaker": "PLAYER",
 "text": "The five keepers.",
 "dur": 1.33,
@@ -9182,15 +9166,7 @@
 "_r"
 ]
 },
-"A08_070": {
-"speaker": "NOVA",
-"text": "And coordinates. The first points to Eldergrove, in the Verdant Forest.",
-"dur": 3.67,
-"variants": [
-""
-]
-},
-"A08_071": {
+"A08_073": {
 "speaker": "SERAPHINE",
 "text": "Then that's where we go. Before whoever erased that guard gets there first.",
 "dur": 3.65,
@@ -9198,7 +9174,7 @@
 ""
 ]
 },
-"A08_072": {
+"A08_074": {
 "speaker": "CRANE",
 "text": "Take my advice, Operator. When you find the first keeper, don't ask them what they remember. Ask them what they were made to forget.",
 "dur": 6.21,
@@ -9708,14 +9684,6 @@
 ""
 ]
 },
-"A09_059": {
-"speaker": "KAEL",
-"text": "My people know the Eldergrove trails. Rangers still run the village up there.",
-"dur": 6.0,
-"variants": [
-""
-]
-},
 "A09_060": {
 "speaker": "WARD",
 "text": "Frontier Defense will hold Nexus. If this city falls while you're chasing ghosts, there'll be nothing to come back to.",
@@ -9742,15 +9710,7 @@
 ""
 ]
 },
-"A09_063": {
-"speaker": "NOVA",
-"text": "Before we go. There is something in the archive I have not shown anyone. A memory, sealed to the sixth signature. I believe it will only open for you.",
-"dur": 7.4,
-"variants": [
-""
-]
-},
-"A09_064": {
+"A09_065": {
 "speaker": "PLAYER",
 "text": "Then let's open it.",
 "dur": 1.18,
@@ -9760,431 +9720,7 @@
 "_r"
 ]
 },
-"A10_001": {
-"speaker": "SERAPHINE",
-"text": "The dais is warm. It wasn't last time.",
-"dur": 2.32,
-"variants": [
-""
-]
-},
-"A10_002": {
-"speaker": "NOVA",
-"text": "The seal is waiting for a biometric match. Yours.",
-"dur": 3.29,
-"variants": [
-""
-]
-},
-"A10_003": {
-"speaker": "PLAYER",
-"text": "And if this goes wrong?",
-"dur": 1.42,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A10_004": {
-"speaker": "NOVA",
-"text": "Then I will pull you out. I am fairly confident I can pull you out.",
-"dur": 3.44,
-"variants": [
-""
-]
-},
-"A10_005": {
-"speaker": "PLAYER",
-"text": "Fairly.",
-"dur": 0.73,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A10_006": {
-"speaker": "NOVA",
-"text": "Seventy-one percent.",
-"dur": 1.54,
-"variants": [
-""
-]
-},
-"A10_007": {
-"speaker": "ARCHIVE WARDEN",
-"text": "The sixth asks to remember. The archive permits one memory. Choose nothing. See everything.",
-"dur": 6.66,
-"variants": [
-""
-]
-},
-"A10_008": {
-"speaker": "ILYRA SEN",
-"text": "They are coming through every gate at once. The Choir has stopped negotiating.",
-"dur": 4.45,
-"variants": [
-""
-]
-},
-"A10_009": {
-"speaker": "AUREN THALE",
-"text": "I have mapped eleven breaches. By nightfall there will be forty.",
-"dur": 3.37,
-"variants": [
-""
-]
-},
-"A10_010": {
-"speaker": "VAEL TUROG",
-"text": "Then we do what the Choir asks. We close the possibilities that are failing. We save what can be saved.",
-"dur": 8.53,
-"variants": [
-""
-]
-},
-"A10_011": {
-"speaker": "ILYRA SEN",
-"text": "You mean we erase them.",
-"dur": 1.45,
-"variants": [
-""
-]
-},
-"A10_012": {
-"speaker": "VAEL TUROG",
-"text": "I mean we stop them from suffering.",
-"dur": 2.75,
-"variants": [
-""
-]
-},
-"A10_013": {
-"speaker": "VEILED SOVEREIGN",
-"text": "The lock was built to protect this world, Vael. Not to choose which of its futures deserve to exist.",
-"dur": 6.34,
-"variants": [
-""
-]
-},
-"A10_014": {
-"speaker": "THE ECHO",
-"text": "...the world called Earth is listening... it does not know it is the lock...",
-"dur": 5.19,
-"variants": [
-""
-]
-},
-"A10_015": {
-"speaker": "PLAYER",
-"text": "Then we don't tell it. We hold the gate.",
-"dur": 2.34,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A10_016": {
-"speaker": "VAEL TUROG",
-"text": "You always say that. And every time, you are the one who decides when the gate opens.",
-"dur": 6.86,
-"variants": [
-""
-]
-},
-"A10_017": {
-"speaker": "VEILED SOVEREIGN",
-"text": "Because the sixth is the promise. That was the agreement.",
-"dur": 3.96,
-"variants": [
-""
-]
-},
-"A10_018": {
-"speaker": "VAEL TUROG",
-"text": "Agreements end.",
-"dur": 1.7,
-"variants": [
-""
-]
-},
-"A10_019": {
-"speaker": "NOVA",
-"text": "Operator, this is a reconstruction. I cannot tell which parts are memory and which are the archive guessing.",
-"dur": 5.1,
-"variants": [
-""
-]
-},
-"A10_020": {
-"speaker": "PLAYER",
-"text": "It feels real.",
-"dur": 1.48,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A10_021": {
-"speaker": "NOVA",
-"text": "That is what worries me.",
-"dur": 1.38,
-"variants": [
-""
-]
-},
-"A10_022": {
-"speaker": "ILYRA SEN",
-"text": "Keepers! To the walls!",
-"dur": 1.87,
-"variants": [
-""
-]
-},
-"A10_023": {
-"speaker": "AUREN THALE",
-"text": "Every map I made says this is where we lose.",
-"dur": 2.68,
-"variants": [
-""
-]
-},
-"A10_024": {
-"speaker": "PLAYER",
-"text": "Then draw a new one.",
-"dur": 1.37,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A10_025": {
-"speaker": "ILYRA SEN",
-"text": "They're breaking. Hold!",
-"dur": 1.54,
-"variants": [
-""
-]
-},
-"A10_026": {
-"speaker": "VAEL TUROG",
-"text": "No. They're making room. For me.",
-"dur": 2.83,
-"variants": [
-""
-]
-},
-"A10_027": {
-"speaker": "VAEL TUROG",
-"text": "I am sorry. I truly am. Every world you save will end anyway, only slower and in more pain.",
-"dur": 8.44,
-"variants": [
-""
-]
-},
-"A10_028": {
-"speaker": "PLAYER",
-"text": "That's not your choice to make.",
-"dur": 1.59,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A10_029": {
-"speaker": "VAEL TUROG",
-"text": "It was never yours either. Raise your weapon, promise. Let us see if you remember how this ends.",
-"dur": 7.18,
-"variants": [
-""
-]
-},
-"A10_030": {
-"speaker": "VAEL TUROG",
-"text": "Yes. This is how it ended. You beat me. And then you did the thing none of us could forgive.",
-"dur": 6.92,
-"variants": [
-""
-]
-},
-"A10_031": {
-"speaker": "VEILED SOVEREIGN",
-"text": "Don't. If you open it now, the Covenant breaks. All of it.",
-"dur": 4.11,
-"variants": [
-""
-]
-},
-"A10_032": {
-"speaker": "PLAYER",
-"text": "If I don't, the Choir walks through and there's nothing left to protect.",
-"dur": 3.64,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A10_033": {
-"speaker": "ILYRA SEN",
-"text": "There must be another way.",
-"dur": 1.56,
-"variants": [
-""
-]
-},
-"A10_034": {
-"speaker": "PLAYER",
-"text": "There isn't time for another way.",
-"dur": 1.82,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A10_035": {
-"speaker": "AUREN THALE",
-"text": "The map is changing. I can't see past this moment. I can't see anything past you.",
-"dur": 5.16,
-"variants": [
-""
-]
-},
-"A10_036": {
-"speaker": "VEILED SOVEREIGN",
-"text": "Then I won't stand here and watch you break it.",
-"dur": 2.86,
-"variants": [
-""
-]
-},
-"A10_037": {
-"speaker": "ILYRA SEN",
-"text": "Sovereign! Where are you going?",
-"dur": 1.75,
-"variants": [
-""
-]
-},
-"A10_038": {
-"speaker": "VEILED SOVEREIGN",
-"text": "To someone who can stop this from ever happening again.",
-"dur": 3.67,
-"variants": [
-""
-]
-},
-"A10_039": {
-"speaker": "THE ECHO",
-"text": "...the lock turns... the sanctuary sleeps... the promise forgets...",
-"dur": 5.48,
-"variants": [
-""
-]
-},
-"A10_040": {
-"speaker": "NOVA",
-"text": "Operator! The memory is collapsing! I am pulling you out!",
-"dur": 3.74,
-"variants": [
-""
-]
-},
-"A10_041": {
-"speaker": "PLAYER",
-"text": "Wait! Who did she go to? Who?",
-"dur": 2.09,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A10_042": {
-"speaker": "SERAPHINE",
-"text": "You stopped breathing for nine seconds.",
-"dur": 2.03,
-"variants": [
-""
-]
-},
-"A10_043": {
-"speaker": "PLAYER",
-"text": "I opened it. The gate. I broke the Covenant.",
-"dur": 2.53,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A10_044": {
-"speaker": "NOVA",
-"text": "You opened a gate. The archive does not record why the Covenant broke. It records two departures in the same moment.",
-"dur": 5.77,
-"variants": [
-""
-]
-},
-"A10_045": {
-"speaker": "PLAYER",
-"text": "The Sovereign left. She said she was going to someone who could stop it happening again.",
-"dur": 4.35,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A10_046": {
-"speaker": "SERAPHINE",
-"text": "Did you see her face?",
-"dur": 1.61,
-"variants": [
-""
-]
-},
-"A10_047": {
-"speaker": "PLAYER",
-"text": "No. She wore a veil.",
-"dur": 1.7,
-"variants": [
-"_m",
-"_f",
-"_r"
-]
-},
-"A10_048": {
-"speaker": "SERAPHINE",
-"text": "Of course she did.",
-"dur": 1.25,
-"variants": [
-""
-]
-},
-"A10_049": {
-"speaker": "NOVA",
-"text": "Operator. Something else is in the archive with us.",
-"dur": 3.01,
-"variants": [
-""
-]
-},
-"A10_050": {
-"speaker": "THE ARCHITECT",
-"text": "You saw too much, too soon. That was never in the plan.",
-"dur": 4.78,
-"variants": [
-""
-]
-},
-"A10_051": {
+"A09_083": {
 "speaker": "PLAYER",
 "text": "Who are you?",
 "dur": 1.11,
@@ -10194,7 +9730,415 @@
 "_r"
 ]
 },
+"A10_022": {
+"speaker": "SERAPHINE",
+"text": "The dais is warm. It wasn't last time.",
+"dur": 2.32,
+"variants": [
+""
+]
+},
+"A10_023": {
+"speaker": "NOVA",
+"text": "The seal is waiting for a biometric match. Yours.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"A10_024": {
+"speaker": "PLAYER",
+"text": "And if this goes wrong?",
+"dur": 1.42,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A10_025": {
+"speaker": "NOVA",
+"text": "Then I will pull you out. I am fairly confident I can pull you out.",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"A10_026": {
+"speaker": "PLAYER",
+"text": "Fairly.",
+"dur": 0.73,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A10_027": {
+"speaker": "NOVA",
+"text": "Seventy-one percent.",
+"dur": 1.54,
+"variants": [
+""
+]
+},
+"A10_029": {
+"speaker": "ILYRA SEN",
+"text": "They are coming through every gate at once. The Choir has stopped negotiating.",
+"dur": 4.45,
+"variants": [
+""
+]
+},
+"A10_030": {
+"speaker": "AUREN THALE",
+"text": "I have mapped eleven breaches. By nightfall there will be forty.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"A10_031": {
+"speaker": "VAEL TUROG",
+"text": "Then we do what the Choir asks. We close the possibilities that are failing. We save what can be saved.",
+"dur": 8.53,
+"variants": [
+""
+]
+},
+"A10_032": {
+"speaker": "ILYRA SEN",
+"text": "You mean we erase them.",
+"dur": 1.45,
+"variants": [
+""
+]
+},
+"A10_033": {
+"speaker": "VAEL TUROG",
+"text": "I mean we stop them from suffering.",
+"dur": 2.75,
+"variants": [
+""
+]
+},
+"A10_034": {
+"speaker": "VEILED SOVEREIGN",
+"text": "The lock was built to protect this world, Vael. Not to choose which of its futures deserve to exist.",
+"dur": 6.34,
+"variants": [
+""
+]
+},
+"A10_035": {
+"speaker": "THE ECHO",
+"text": "...the world called Earth is listening... it does not know it is the lock...",
+"dur": 5.19,
+"variants": [
+""
+]
+},
+"A10_036": {
+"speaker": "PLAYER",
+"text": "Then we don't tell it. We hold the gate.",
+"dur": 2.34,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A10_037": {
+"speaker": "VAEL TUROG",
+"text": "You always say that. And every time, you are the one who decides when the gate opens.",
+"dur": 6.86,
+"variants": [
+""
+]
+},
+"A10_038": {
+"speaker": "VEILED SOVEREIGN",
+"text": "Because the sixth is the promise. That was the agreement.",
+"dur": 3.96,
+"variants": [
+""
+]
+},
+"A10_039": {
+"speaker": "VAEL TUROG",
+"text": "Agreements end.",
+"dur": 1.7,
+"variants": [
+""
+]
+},
+"A10_040": {
+"speaker": "NOVA",
+"text": "Operator, this is a reconstruction. I cannot tell which parts are memory and which are the archive guessing.",
+"dur": 5.1,
+"variants": [
+""
+]
+},
+"A10_041": {
+"speaker": "PLAYER",
+"text": "It feels real.",
+"dur": 1.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A10_042": {
+"speaker": "NOVA",
+"text": "That is what worries me.",
+"dur": 1.38,
+"variants": [
+""
+]
+},
+"A10_043": {
+"speaker": "ILYRA SEN",
+"text": "Keepers! To the walls!",
+"dur": 1.87,
+"variants": [
+""
+]
+},
+"A10_044": {
+"speaker": "AUREN THALE",
+"text": "Every map I made says this is where we lose.",
+"dur": 2.68,
+"variants": [
+""
+]
+},
+"A10_045": {
+"speaker": "PLAYER",
+"text": "Then draw a new one.",
+"dur": 1.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A10_046": {
+"speaker": "ILYRA SEN",
+"text": "They're breaking. Hold!",
+"dur": 1.54,
+"variants": [
+""
+]
+},
+"A10_047": {
+"speaker": "VAEL TUROG",
+"text": "No. They're making room. For me.",
+"dur": 2.83,
+"variants": [
+""
+]
+},
+"A10_048": {
+"speaker": "VAEL TUROG",
+"text": "I am sorry. I truly am. Every world you save will end anyway, only slower and in more pain.",
+"dur": 8.44,
+"variants": [
+""
+]
+},
+"A10_049": {
+"speaker": "PLAYER",
+"text": "That's not your choice to make.",
+"dur": 1.59,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A10_050": {
+"speaker": "VAEL TUROG",
+"text": "It was never yours either. Raise your weapon, promise. Let us see if you remember how this ends.",
+"dur": 7.18,
+"variants": [
+""
+]
+},
+"A10_051": {
+"speaker": "VAEL TUROG",
+"text": "Yes. This is how it ended. You beat me. And then you did the thing none of us could forgive.",
+"dur": 6.92,
+"variants": [
+""
+]
+},
 "A10_052": {
+"speaker": "VEILED SOVEREIGN",
+"text": "Don't. If you open it now, the Covenant breaks. All of it.",
+"dur": 4.11,
+"variants": [
+""
+]
+},
+"A10_053": {
+"speaker": "PLAYER",
+"text": "If I don't, the Choir walks through and there's nothing left to protect.",
+"dur": 3.64,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A10_054": {
+"speaker": "ILYRA SEN",
+"text": "There must be another way.",
+"dur": 1.56,
+"variants": [
+""
+]
+},
+"A10_055": {
+"speaker": "PLAYER",
+"text": "There isn't time for another way.",
+"dur": 1.82,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A10_056": {
+"speaker": "AUREN THALE",
+"text": "The map is changing. I can't see past this moment. I can't see anything past you.",
+"dur": 5.16,
+"variants": [
+""
+]
+},
+"A10_057": {
+"speaker": "VEILED SOVEREIGN",
+"text": "Then I won't stand here and watch you break it.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"A10_058": {
+"speaker": "ILYRA SEN",
+"text": "Sovereign! Where are you going?",
+"dur": 1.75,
+"variants": [
+""
+]
+},
+"A10_059": {
+"speaker": "VEILED SOVEREIGN",
+"text": "To someone who can stop this from ever happening again.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"A10_060": {
+"speaker": "THE ECHO",
+"text": "...the lock turns... the sanctuary sleeps... the promise forgets...",
+"dur": 5.48,
+"variants": [
+""
+]
+},
+"A10_061": {
+"speaker": "NOVA",
+"text": "Operator! The memory is collapsing! I am pulling you out!",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"A10_062": {
+"speaker": "PLAYER",
+"text": "Wait! Who did she go to? Who?",
+"dur": 2.09,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A10_063": {
+"speaker": "SERAPHINE",
+"text": "You stopped breathing for nine seconds.",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A10_064": {
+"speaker": "PLAYER",
+"text": "I opened it. The gate. I broke the Covenant.",
+"dur": 2.53,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A10_065": {
+"speaker": "NOVA",
+"text": "You opened a gate. The archive does not record why the Covenant broke. It records two departures in the same moment.",
+"dur": 5.77,
+"variants": [
+""
+]
+},
+"A10_066": {
+"speaker": "PLAYER",
+"text": "The Sovereign left. She said she was going to someone who could stop it happening again.",
+"dur": 4.35,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A10_067": {
+"speaker": "SERAPHINE",
+"text": "Did you see her face?",
+"dur": 1.61,
+"variants": [
+""
+]
+},
+"A10_068": {
+"speaker": "PLAYER",
+"text": "No. She wore a veil.",
+"dur": 1.7,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A10_069": {
+"speaker": "SERAPHINE",
+"text": "Of course she did.",
+"dur": 1.25,
+"variants": [
+""
+]
+},
+"A10_071": {
+"speaker": "THE ARCHITECT",
+"text": "You saw too much, too soon. That was never in the plan.",
+"dur": 4.78,
+"variants": [
+""
+]
+},
+"A10_073": {
 "speaker": "THE ARCHITECT",
 "text": "Someone who has watched this world end more times than you have lived. Go to Eldergrove. Wake the Voice. And when you are ready to understand what you did, I will be waiting.",
 "dur": 10.93,
@@ -10202,7 +10146,7 @@
 ""
 ]
 },
-"A10_053": {
+"A10_074": {
 "speaker": "SERAPHINE",
 "text": "...",
 "dur": 0.3,
@@ -10210,7 +10154,7 @@
 ""
 ]
 },
-"A10_054": {
+"A10_075": {
 "speaker": "NOVA",
 "text": "The presence is gone. Seraphine, your heart rate is extremely elevated.",
 "dur": 3.95,
@@ -10218,7 +10162,7 @@
 ""
 ]
 },
-"A10_055": {
+"A10_076": {
 "speaker": "SERAPHINE",
 "text": "I know that voice. I don't know how. But I know it.",
 "dur": 3.1,
@@ -10466,14 +10410,6 @@
 ""
 ]
 },
-"A11_029": {
-"speaker": "NOVA",
-"text": "There is a resonance coming from the falls. It matches the archive's first seal.",
-"dur": 4.12,
-"variants": [
-""
-]
-},
 "A11_030": {
 "speaker": "PLAYER",
 "text": "The first keeper.",
@@ -10684,14 +10620,6 @@
 "speaker": "ILYRA SEN",
 "text": "I don't know. I only know it's true.",
 "dur": 2.17,
-"variants": [
-""
-]
-},
-"A11_055": {
-"speaker": "NOVA",
-"text": "There are standing stones above the shrine. They carry the same glyphs as the archive. If the first seal sleeps anywhere, it sleeps there.",
-"dur": 7.11,
 "variants": [
 ""
 ]
@@ -10994,14 +10922,6 @@
 "speaker": "ILYRA SEN",
 "text": "I am Ilyra Sen. Voice of the Concord. Keeper of the first seal. I was asked to sing the world asleep. I'm going to sing it awake instead.",
 "dur": 7.97,
-"variants": [
-""
-]
-},
-"A12_035": {
-"speaker": "NOVA",
-"text": "First seal restored. I am reading the lock on the far side of the planet shifting by a fraction of a degree.",
-"dur": 5.4,
 "variants": [
 ""
 ]
@@ -53143,69 +53063,69 @@
 "NOVA|I have identified the biological structure.": "A02_024",
 "NOVA|I cannot classify it.": "A02_026",
 "NOVA|And I am detecting hundreds more.": "A02_027",
-"VOSS|Stop right there! Identify yourself!": "A02_028",
-"PLAYER|I'm not your enemy.": "A02_029",
-"VOSS|That's what everyone says until one of those things starts wearing their face.": "A02_030",
-"PLAYER|I've been helping civilians get out.": "A02_031",
-"VOSS|You survived the initial event?": "A02_032",
-"PLAYER|Apparently.": "A02_033",
-"VOSS|Then you're either incredibly lucky or something happened to you.": "A02_034",
-"NOVA|Operator, this individual has access to military command networks.": "A02_035",
-"PLAYER|Can you identify him?": "A02_036",
-"NOVA|Commander Elias Voss. Frontier Defense Initiative.": "A02_037",
-"MILITARY RADIO|Command, this is Outpost Seven! We're under attack! Repeat, we're under attack!": "A02_038",
-"VOSS|Everyone, defensive positions! Move!": "A02_039",
-"VOSS|You wanted to help? Here's your chance.": "A02_040",
-"VOSS|What the hell are those things?": "A02_041",
-"PLAYER|You tell me. You're the military.": "A02_042",
-"VOSS|We've been shooting at them for twenty minutes. Nothing seems to work!": "A02_043",
-"NOVA|Operator, the larger entity appears to be coordinating the smaller hostiles.": "A02_044",
-"PLAYER|You mean it's commanding them?": "A02_045",
-"NOVA|Affirmative.": "A02_046",
-"VOSS|You heard that? Take out the big one!": "A02_047",
-"NOVA|This is not random biological mutation.": "A02_048",
-"PLAYER|Then what is it?": "A02_049",
-"NOVA|Technology.": "A02_050",
-"PLAYER|Technology? From where?": "A02_051",
-"NOVA|Unknown.": "A02_052",
-"SERAPHINE|You. You're the one who survived the first wave?": "A02_053",
-"PLAYER|Depends who's asking.": "A02_054",
-"SERAPHINE|Dr. Seraphine Vale. Fracture research division.": "A02_055",
-"PLAYER|You study those things?": "A02_056",
-"SERAPHINE|I studied the energy signatures before today.": "A02_057",
-"PLAYER|Before today?": "A02_058",
-"SERAPHINE|We've been detecting anomalies for months.": "A02_059",
-"PLAYER|And nobody thought to tell the public?": "A02_060",
-"SERAPHINE|We didn't know what they were.": "A02_061",
-"PLAYER|That's convenient.": "A02_062",
-"SERAPHINE|There is something you need to understand. The event that destroyed this city wasn't the beginning.": "A02_063",
-"PLAYER|What do you mean?": "A02_064",
-"SERAPHINE|Something opened the door.": "A02_065",
-"PLAYER|And what's on the other side?": "A02_066",
-"SERAPHINE|That's what I'm afraid we're about to find out.": "A02_067",
-"NOVA|Operator, I have located an active signal beneath Nexus City.": "A02_068",
-"PLAYER|Another survivor?": "A02_069",
-"NOVA|Negative.": "A02_070",
-"PLAYER|Then what?": "A02_071",
-"NOVA|A research facility.": "A02_072",
-"SERAPHINE|Which facility?": "A02_073",
-"NOVA|Sublevel Research Complex 09.": "A02_074",
-"SERAPHINE|That's impossible.": "A02_075",
-"SERAPHINE|Because that facility was sealed six months ago.": "A02_077",
-"PLAYER|What were they researching?": "A02_078",
-"SERAPHINE|The Fractures.": "A02_079",
-"PLAYER|You said nobody knew what they were.": "A02_080",
-"SERAPHINE|I said we didn't understand them.": "A02_081",
-"SERAPHINE|There's a difference.": "A02_082",
-"SCIENTIST|Day 184. The signal has changed again.": "A02_083",
-"SCIENTIST|We've confirmed that the energy signature is responding to human consciousness.": "A02_084",
-"SCIENTIST|No... no, that's not possible.": "A02_085",
-"SCIENTIST|If anyone finds this recording, listen carefully.": "A02_086",
-"SCIENTIST|It knew we were coming.": "A02_087",
-"NOVA|Operator...": "A02_088",
-"PLAYER|What?": "A02_089",
-"NOVA|I've found something.": "A02_090",
-"NOVA|I don't think we were the first civilization to encounter this.": "A02_091",
+"VOSS|Stop right there! Identify yourself!": "A02_032",
+"PLAYER|I'm not your enemy.": "A02_033",
+"VOSS|That's what everyone says until one of those things starts wearing their face.": "A02_034",
+"PLAYER|I've been helping civilians get out.": "A02_035",
+"VOSS|You survived the initial event?": "A02_036",
+"PLAYER|Apparently.": "A02_037",
+"VOSS|Then you're either incredibly lucky or something happened to you.": "A02_038",
+"NOVA|Operator, this individual has access to military command networks.": "A02_039",
+"PLAYER|Can you identify him?": "A02_040",
+"NOVA|Commander Elias Voss. Frontier Defense Initiative.": "A02_041",
+"MILITARY RADIO|Command, this is Outpost Seven! We're under attack! Repeat, we're under attack!": "A02_042",
+"VOSS|Everyone, defensive positions! Move!": "A02_043",
+"VOSS|You wanted to help? Here's your chance.": "A02_044",
+"VOSS|What the hell are those things?": "A02_045",
+"PLAYER|You tell me. You're the military.": "A02_046",
+"VOSS|We've been shooting at them for twenty minutes. Nothing seems to work!": "A02_047",
+"NOVA|Operator, the larger entity appears to be coordinating the smaller hostiles.": "A02_048",
+"PLAYER|You mean it's commanding them?": "A02_049",
+"NOVA|Affirmative.": "A02_050",
+"VOSS|You heard that? Take out the big one!": "A02_051",
+"NOVA|This is not random biological mutation.": "A02_052",
+"PLAYER|Then what is it?": "A02_053",
+"NOVA|Technology.": "A02_054",
+"PLAYER|Technology? From where?": "A02_055",
+"NOVA|Unknown.": "A02_056",
+"SERAPHINE|You. You're the one who survived the first wave?": "A02_057",
+"PLAYER|Depends who's asking.": "A02_058",
+"SERAPHINE|Dr. Seraphine Vale. Fracture research division.": "A02_059",
+"PLAYER|You study those things?": "A02_060",
+"SERAPHINE|I studied the energy signatures before today.": "A02_061",
+"PLAYER|Before today?": "A02_062",
+"SERAPHINE|We've been detecting anomalies for months.": "A02_063",
+"PLAYER|And nobody thought to tell the public?": "A02_064",
+"SERAPHINE|We didn't know what they were.": "A02_065",
+"PLAYER|That's convenient.": "A02_066",
+"SERAPHINE|There is something you need to understand. The event that destroyed this city wasn't the beginning.": "A02_067",
+"PLAYER|What do you mean?": "A02_068",
+"SERAPHINE|Something opened the door.": "A02_069",
+"PLAYER|And what's on the other side?": "A02_070",
+"SERAPHINE|That's what I'm afraid we're about to find out.": "A02_071",
+"NOVA|Operator, I have located an active signal beneath Nexus City.": "A02_072",
+"PLAYER|Another survivor?": "A02_073",
+"NOVA|Negative.": "A02_074",
+"PLAYER|Then what?": "A02_075",
+"NOVA|A research facility.": "A02_076",
+"SERAPHINE|Which facility?": "A02_077",
+"NOVA|Sublevel Research Complex 09.": "A02_078",
+"SERAPHINE|That's impossible.": "A02_079",
+"SERAPHINE|Because that facility was sealed six months ago.": "A02_081",
+"PLAYER|What were they researching?": "A02_082",
+"SERAPHINE|The Fractures.": "A02_083",
+"PLAYER|You said nobody knew what they were.": "A02_084",
+"SERAPHINE|I said we didn't understand them.": "A02_085",
+"SERAPHINE|There's a difference.": "A02_086",
+"SCIENTIST|Day 184. The signal has changed again.": "A02_087",
+"SCIENTIST|We've confirmed that the energy signature is responding to human consciousness.": "A02_088",
+"SCIENTIST|No... no, that's not possible.": "A02_089",
+"SCIENTIST|If anyone finds this recording, listen carefully.": "A02_090",
+"SCIENTIST|It knew we were coming.": "A02_091",
+"NOVA|Operator...": "A02_092",
+"PLAYER|What?": "A02_093",
+"NOVA|I've found something.": "A02_094",
+"NOVA|I don't think we were the first civilization to encounter this.": "A02_095",
 "PLAYER|This is the place?": "A03_001",
 "SERAPHINE|Yes. Research Complex 09.": "A03_002",
 "PLAYER|You said it was shut down six months ago.": "A03_003",
@@ -53422,12 +53342,12 @@
 "PLAYER|Stop right there!": "A05_047",
 "FRACTURE INFILTRATOR|The sixth has been located.": "A05_048",
 "FRACTURE INFILTRATOR|The ones who remember.": "A05_050",
-"SECOND FIGURE|The sixth has awakened.": "A05_051",
-"UNKNOWN FIGURE|Yes.": "A05_052",
-"SECOND FIGURE|Then the Covenant must be restored.": "A05_053",
-"UNKNOWN FIGURE|Not yet. The vessel is incomplete.": "A05_054",
-"SECOND FIGURE|And the five?": "A05_055",
-"UNKNOWN FIGURE|They must remember who they were.": "A05_056",
+"SECOND FIGURE|The sixth has awakened.": "A05_061",
+"UNKNOWN FIGURE|Yes.": "A05_062",
+"SECOND FIGURE|Then the Covenant must be restored.": "A05_063",
+"UNKNOWN FIGURE|Not yet. The vessel is incomplete.": "A05_064",
+"SECOND FIGURE|And the five?": "A05_065",
+"UNKNOWN FIGURE|They must remember who they were.": "A05_066",
 "NOVA|Current population estimate: 18,420 civilians.": "A06_001",
 "PLAYER|How many soldiers?": "A06_002",
 "NOVA|Approximately 2,300 military personnel and 640 independent Operators.": "A06_003",
@@ -53492,13 +53412,13 @@
 "SERAPHINE|This isn't an enemy insignia. It's an identification mark.": "A06_064",
 "NOVA|The sixth signature matches the Operator.": "A06_065",
 "PLAYER|What does that mean?": "A06_066",
-"GLOBAL BROADCAST|Attention. All surviving settlements. This is an international emergency transmission. Multiple Fracture incursions have been confirmed across the planet. All remaining military organizations are ordered to establish defensive positions.": "A06_068",
-"UNKNOWN RULER|Did you find the sixth?": "A06_069",
-"THE HARBINGER|Yes.": "A06_070",
-"UNKNOWN RULER|And the five?": "A06_071",
-"THE HARBINGER|Still scattered.": "A06_072",
-"UNKNOWN RULER|Then the First War will continue. Prepare the Covenant.": "A06_073",
-"UNKNOWN RULER|The old world is ending.": "A06_074",
+"GLOBAL BROADCAST|Attention. All surviving settlements. This is an international emergency transmission. Multiple Fracture incursions have been confirmed across the planet. All remaining military organizations are ordered to establish defensive positions.": "A06_077",
+"UNKNOWN RULER|Did you find the sixth?": "A06_078",
+"THE HARBINGER|Yes.": "A06_079",
+"UNKNOWN RULER|And the five?": "A06_080",
+"THE HARBINGER|Still scattered.": "A06_081",
+"UNKNOWN RULER|Then the First War will continue. Prepare the Covenant.": "A06_082",
+"UNKNOWN RULER|The old world is ending.": "A06_083",
 "VOSS|We found this under three city blocks. The siege cracked the ground open.": "A07_001",
 "PLAYER|How far down?": "A07_002",
 "VOSS|Our scanners can't find the bottom.": "A07_003",
@@ -53576,10 +53496,10 @@
 "NOVA|These coordinates correspond to five distinct energy readings.": "A07_077",
 "PLAYER|The five signatures.": "A07_078",
 "SERAPHINE|And the keepers.": "A07_079",
-"UNKNOWN FIGURE|The sanctuary has remembered.": "A07_080",
-"SECOND FIGURE|Then the sixth will remember too.": "A07_081",
-"UNKNOWN FIGURE|Not if the keepers reach them first.": "A07_082",
-"UNKNOWN FIGURE|Find the first keeper.": "A07_083",
+"UNKNOWN FIGURE|The sanctuary has remembered.": "A07_083",
+"SECOND FIGURE|Then the sixth will remember too.": "A07_084",
+"UNKNOWN FIGURE|Not if the keepers reach them first.": "A07_085",
+"UNKNOWN FIGURE|Find the first keeper.": "A07_086",
 "WARD|Eleven settlements went dark overnight. Three of them asked for help. Eight of them didn't have time to.": "A08_001",
 "VOSS|And the broadcast told every frightened warlord on the planet that the world is up for grabs.": "A08_002",
 "PLAYER|Where's Rainer?": "A08_003",
@@ -53636,22 +53556,19 @@
 "PLAYER|Give me the core.": "A08_054",
 "CRANE|Do you know what's on it? Five names. Five keys. And a sixth that the archive tried very hard to forget.": "A08_055",
 "PLAYER|Then you know it isn't yours.": "A08_056",
-"CRANE|Nothing is anyone's anymore. Meet my answer to the end of the world.": "A08_057",
-"CRANE|Enough! Enough. It's yours.": "A08_058",
-"PLAYER|Who opened the vault for you?": "A08_059",
-"CRANE|Nobody opened it for me. I came for the core, yes. But someone was already inside when we arrived.": "A08_060",
-"NOVA|The vault logs were erased at 3:12 AM. Your team breached at 3:20.": "A08_061",
-"CRANE|You see? I'm a thief, Operator. Not the only one.": "A08_062",
-"VOSS|Rainer's cell is empty. The guard on duty doesn't remember his own shift.": "A08_063",
-"PLAYER|Doesn't remember?": "A08_064",
-"SERAPHINE|Memory erasure. Clean. Professional. Whoever took Rainer also opened the vault.": "A08_065",
-"WARD|The Free Operators are pulling out of the joint command. The Ascendancy is denying everything. Three days into the end of the world and the alliance is already ash.": "A08_066",
-"KAEL|There never was an alliance, Director. There was a broadcast and a lot of scared people standing in the same room.": "A08_067",
-"NOVA|I have restored part of the core. It contains a list. Five names, recorded in a script older than any human language.": "A08_068",
-"PLAYER|The five keepers.": "A08_069",
-"NOVA|And coordinates. The first points to Eldergrove, in the Verdant Forest.": "A08_070",
-"SERAPHINE|Then that's where we go. Before whoever erased that guard gets there first.": "A08_071",
-"CRANE|Take my advice, Operator. When you find the first keeper, don't ask them what they remember. Ask them what they were made to forget.": "A08_072",
+"CRANE|Enough! Enough. It's yours.": "A08_059",
+"PLAYER|Who opened the vault for you?": "A08_060",
+"CRANE|Nobody opened it for me. I came for the core, yes. But someone was already inside when we arrived.": "A08_061",
+"NOVA|The vault logs were erased at 3:12 AM. Your team breached at 3:20.": "A08_062",
+"CRANE|You see? I'm a thief, Operator. Not the only one.": "A08_063",
+"VOSS|Rainer's cell is empty. The guard on duty doesn't remember his own shift.": "A08_064",
+"PLAYER|Doesn't remember?": "A08_065",
+"SERAPHINE|Memory erasure. Clean. Professional. Whoever took Rainer also opened the vault.": "A08_066",
+"WARD|The Free Operators are pulling out of the joint command. The Ascendancy is denying everything. Three days into the end of the world and the alliance is already ash.": "A08_067",
+"KAEL|There never was an alliance, Director. There was a broadcast and a lot of scared people standing in the same room.": "A08_068",
+"PLAYER|The five keepers.": "A08_071",
+"SERAPHINE|Then that's where we go. Before whoever erased that guard gets there first.": "A08_073",
+"CRANE|Take my advice, Operator. When you find the first keeper, don't ask them what they remember. Ask them what they were made to forget.": "A08_074",
 "NOVA|Translation complete for the first five entries.": "A09_001",
 "SERAPHINE|Read them.": "A09_002",
 "NOVA|Ilyra Sen, the Voice. Auren Thale, the Cartographer. The Echo Before Names. Vael Turog, the Severant.": "A09_003",
@@ -53709,65 +53626,61 @@
 "PLAYER|That's the short version.": "A09_056",
 "VOSS|I hate the short version.": "A09_057",
 "SERAPHINE|If the keepers are waking anyway, we need to reach them before Turog or these observers do.": "A09_058",
-"KAEL|My people know the Eldergrove trails. Rangers still run the village up there.": "A09_059",
 "WARD|Frontier Defense will hold Nexus. If this city falls while you're chasing ghosts, there'll be nothing to come back to.": "A09_060",
 "PLAYER|Seraphine. What did he mean? Your name on his list.": "A09_061",
 "SERAPHINE|I don't know. And that frightens me more than anything he said.": "A09_062",
-"NOVA|Before we go. There is something in the archive I have not shown anyone. A memory, sealed to the sixth signature. I believe it will only open for you.": "A09_063",
-"PLAYER|Then let's open it.": "A09_064",
-"SERAPHINE|The dais is warm. It wasn't last time.": "A10_001",
-"NOVA|The seal is waiting for a biometric match. Yours.": "A10_002",
-"PLAYER|And if this goes wrong?": "A10_003",
-"NOVA|Then I will pull you out. I am fairly confident I can pull you out.": "A10_004",
-"PLAYER|Fairly.": "A10_005",
-"NOVA|Seventy-one percent.": "A10_006",
-"ARCHIVE WARDEN|The sixth asks to remember. The archive permits one memory. Choose nothing. See everything.": "A10_007",
-"ILYRA SEN|They are coming through every gate at once. The Choir has stopped negotiating.": "A10_008",
-"AUREN THALE|I have mapped eleven breaches. By nightfall there will be forty.": "A10_009",
-"VAEL TUROG|Then we do what the Choir asks. We close the possibilities that are failing. We save what can be saved.": "A10_010",
-"ILYRA SEN|You mean we erase them.": "A10_011",
-"VAEL TUROG|I mean we stop them from suffering.": "A10_012",
-"VEILED SOVEREIGN|The lock was built to protect this world, Vael. Not to choose which of its futures deserve to exist.": "A10_013",
-"THE ECHO|...the world called Earth is listening... it does not know it is the lock...": "A10_014",
-"PLAYER|Then we don't tell it. We hold the gate.": "A10_015",
-"VAEL TUROG|You always say that. And every time, you are the one who decides when the gate opens.": "A10_016",
-"VEILED SOVEREIGN|Because the sixth is the promise. That was the agreement.": "A10_017",
-"VAEL TUROG|Agreements end.": "A10_018",
-"NOVA|Operator, this is a reconstruction. I cannot tell which parts are memory and which are the archive guessing.": "A10_019",
-"PLAYER|It feels real.": "A10_020",
-"NOVA|That is what worries me.": "A10_021",
-"ILYRA SEN|Keepers! To the walls!": "A10_022",
-"AUREN THALE|Every map I made says this is where we lose.": "A10_023",
-"PLAYER|Then draw a new one.": "A10_024",
-"ILYRA SEN|They're breaking. Hold!": "A10_025",
-"VAEL TUROG|No. They're making room. For me.": "A10_026",
-"VAEL TUROG|I am sorry. I truly am. Every world you save will end anyway, only slower and in more pain.": "A10_027",
-"PLAYER|That's not your choice to make.": "A10_028",
-"VAEL TUROG|It was never yours either. Raise your weapon, promise. Let us see if you remember how this ends.": "A10_029",
-"VAEL TUROG|Yes. This is how it ended. You beat me. And then you did the thing none of us could forgive.": "A10_030",
-"VEILED SOVEREIGN|Don't. If you open it now, the Covenant breaks. All of it.": "A10_031",
-"PLAYER|If I don't, the Choir walks through and there's nothing left to protect.": "A10_032",
-"ILYRA SEN|There must be another way.": "A10_033",
-"PLAYER|There isn't time for another way.": "A10_034",
-"AUREN THALE|The map is changing. I can't see past this moment. I can't see anything past you.": "A10_035",
-"VEILED SOVEREIGN|Then I won't stand here and watch you break it.": "A10_036",
-"ILYRA SEN|Sovereign! Where are you going?": "A10_037",
-"VEILED SOVEREIGN|To someone who can stop this from ever happening again.": "A10_038",
-"THE ECHO|...the lock turns... the sanctuary sleeps... the promise forgets...": "A10_039",
-"NOVA|Operator! The memory is collapsing! I am pulling you out!": "A10_040",
-"PLAYER|Wait! Who did she go to? Who?": "A10_041",
-"SERAPHINE|You stopped breathing for nine seconds.": "A10_042",
-"PLAYER|I opened it. The gate. I broke the Covenant.": "A10_043",
-"NOVA|You opened a gate. The archive does not record why the Covenant broke. It records two departures in the same moment.": "A10_044",
-"PLAYER|The Sovereign left. She said she was going to someone who could stop it happening again.": "A10_045",
-"SERAPHINE|Did you see her face?": "A10_046",
-"PLAYER|No. She wore a veil.": "A10_047",
-"SERAPHINE|Of course she did.": "A10_048",
-"NOVA|Operator. Something else is in the archive with us.": "A10_049",
-"THE ARCHITECT|You saw too much, too soon. That was never in the plan.": "A10_050",
-"THE ARCHITECT|Someone who has watched this world end more times than you have lived. Go to Eldergrove. Wake the Voice. And when you are ready to understand what you did, I will be waiting.": "A10_052",
-"NOVA|The presence is gone. Seraphine, your heart rate is extremely elevated.": "A10_054",
-"SERAPHINE|I know that voice. I don't know how. But I know it.": "A10_055",
+"PLAYER|Then let's open it.": "A09_065",
+"SERAPHINE|The dais is warm. It wasn't last time.": "A10_022",
+"NOVA|The seal is waiting for a biometric match. Yours.": "A10_023",
+"PLAYER|And if this goes wrong?": "A10_024",
+"NOVA|Then I will pull you out. I am fairly confident I can pull you out.": "A10_025",
+"PLAYER|Fairly.": "A10_026",
+"NOVA|Seventy-one percent.": "A10_027",
+"ILYRA SEN|They are coming through every gate at once. The Choir has stopped negotiating.": "A10_029",
+"AUREN THALE|I have mapped eleven breaches. By nightfall there will be forty.": "A10_030",
+"VAEL TUROG|Then we do what the Choir asks. We close the possibilities that are failing. We save what can be saved.": "A10_031",
+"ILYRA SEN|You mean we erase them.": "A10_032",
+"VAEL TUROG|I mean we stop them from suffering.": "A10_033",
+"VEILED SOVEREIGN|The lock was built to protect this world, Vael. Not to choose which of its futures deserve to exist.": "A10_034",
+"THE ECHO|...the world called Earth is listening... it does not know it is the lock...": "A10_035",
+"PLAYER|Then we don't tell it. We hold the gate.": "A10_036",
+"VAEL TUROG|You always say that. And every time, you are the one who decides when the gate opens.": "A10_037",
+"VEILED SOVEREIGN|Because the sixth is the promise. That was the agreement.": "A10_038",
+"VAEL TUROG|Agreements end.": "A10_039",
+"NOVA|Operator, this is a reconstruction. I cannot tell which parts are memory and which are the archive guessing.": "A10_040",
+"PLAYER|It feels real.": "A10_041",
+"NOVA|That is what worries me.": "A10_042",
+"ILYRA SEN|Keepers! To the walls!": "A10_043",
+"AUREN THALE|Every map I made says this is where we lose.": "A10_044",
+"PLAYER|Then draw a new one.": "A10_045",
+"ILYRA SEN|They're breaking. Hold!": "A10_046",
+"VAEL TUROG|No. They're making room. For me.": "A10_047",
+"VAEL TUROG|I am sorry. I truly am. Every world you save will end anyway, only slower and in more pain.": "A10_048",
+"PLAYER|That's not your choice to make.": "A10_049",
+"VAEL TUROG|It was never yours either. Raise your weapon, promise. Let us see if you remember how this ends.": "A10_050",
+"VAEL TUROG|Yes. This is how it ended. You beat me. And then you did the thing none of us could forgive.": "A10_051",
+"VEILED SOVEREIGN|Don't. If you open it now, the Covenant breaks. All of it.": "A10_052",
+"PLAYER|If I don't, the Choir walks through and there's nothing left to protect.": "A10_053",
+"ILYRA SEN|There must be another way.": "A10_054",
+"PLAYER|There isn't time for another way.": "A10_055",
+"AUREN THALE|The map is changing. I can't see past this moment. I can't see anything past you.": "A10_056",
+"VEILED SOVEREIGN|Then I won't stand here and watch you break it.": "A10_057",
+"ILYRA SEN|Sovereign! Where are you going?": "A10_058",
+"VEILED SOVEREIGN|To someone who can stop this from ever happening again.": "A10_059",
+"THE ECHO|...the lock turns... the sanctuary sleeps... the promise forgets...": "A10_060",
+"NOVA|Operator! The memory is collapsing! I am pulling you out!": "A10_061",
+"PLAYER|Wait! Who did she go to? Who?": "A10_062",
+"SERAPHINE|You stopped breathing for nine seconds.": "A10_063",
+"PLAYER|I opened it. The gate. I broke the Covenant.": "A10_064",
+"NOVA|You opened a gate. The archive does not record why the Covenant broke. It records two departures in the same moment.": "A10_065",
+"PLAYER|The Sovereign left. She said she was going to someone who could stop it happening again.": "A10_066",
+"SERAPHINE|Did you see her face?": "A10_067",
+"PLAYER|No. She wore a veil.": "A10_068",
+"SERAPHINE|Of course she did.": "A10_069",
+"THE ARCHITECT|You saw too much, too soon. That was never in the plan.": "A10_071",
+"THE ARCHITECT|Someone who has watched this world end more times than you have lived. Go to Eldergrove. Wake the Voice. And when you are ready to understand what you did, I will be waiting.": "A10_073",
+"NOVA|The presence is gone. Seraphine, your heart rate is extremely elevated.": "A10_075",
+"SERAPHINE|I know that voice. I don't know how. But I know it.": "A10_076",
 "NOVA|Eldergrove. Population before the Fracture: four thousand. Current estimate: unknown.": "A11_001",
 "PLAYER|It's quiet.": "A11_002",
 "NOVA|Too quiet. There are no birds.": "A11_003",
@@ -53795,7 +53708,6 @@
 "COLLECTOR|...retrieval team two, the asset is moving to the falls... the sixth is with them...": "A11_026",
 "PLAYER|They know where she is.": "A11_027",
 "NYX|Then we'd better get there before they do.": "A11_028",
-"NOVA|There is a resonance coming from the falls. It matches the archive's first seal.": "A11_029",
 "PLAYER|The first keeper.": "A11_030",
 "NOVA|Or something wearing her signature.": "A11_031",
 "ILYRA SEN|You walk loudly for someone being hunted.": "A11_032",
@@ -53820,7 +53732,6 @@
 "ILYRA SEN|No. But you'll come back. Your kind always comes back.": "A11_052",
 "NYX|\"Your kind.\" What does that mean?": "A11_053",
 "ILYRA SEN|I don't know. I only know it's true.": "A11_054",
-"NOVA|There are standing stones above the shrine. They carry the same glyphs as the archive. If the first seal sleeps anywhere, it sleeps there.": "A11_055",
 "ILYRA SEN|The stones hum when I pass them. I always thought it was the wind.": "A11_056",
 "PLAYER|Show us in the morning.": "A11_057",
 "NYX|Collector tracks everywhere. They came back in the night.": "A12_001",
@@ -53856,7 +53767,6 @@
 "ILYRA SEN|I'm ready. Stand with me.": "A12_032",
 "NOVA|The stones are synchronising. The first seal is responding.": "A12_033",
 "ILYRA SEN|I am Ilyra Sen. Voice of the Concord. Keeper of the first seal. I was asked to sing the world asleep. I'm going to sing it awake instead.": "A12_034",
-"NOVA|First seal restored. I am reading the lock on the far side of the planet shifting by a fraction of a degree.": "A12_035",
 "ILYRA SEN|Listen to me. The sixth was our promise. You were meant to open the lock when this world was ready to meet what lies beyond it.": "A12_036",
 "PLAYER|And I opened it early.": "A12_037",
 "ILYRA SEN|You opened it to save us. I've been angry with you for longer than this world has had a name. I don't think I am anymore.": "A12_038",

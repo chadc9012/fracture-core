@@ -14,7 +14,9 @@ Writes audio/voices/lines/<id>.ogg and data/dialogue/voices.json:
   { "lines": { id: { "speaker", "text", "dur", "variants": [..] } }, "by_text": { "SPEAKER|text": id } }
 
 Usage: python3 tools/make_voices.py <piper voices dir> [--force] [--only ID_PREFIX]
-Re-running skips lines whose .ogg exists (unless --force).
+       python3 tools/make_voices.py --relink      # only move takes to their lines' current ids (no TTS)
+Re-running skips lines whose .ogg exists (unless --force). Every run first relinks: ids are positions, and a take is
+moved with its text when lines are written in (relink), never left under an id that now says something else.
 """
 import json, os, re, subprocess, sys, tempfile, wave
 
@@ -350,7 +352,60 @@ def speakable(text):
     return t.capitalize() if t.isupper() else t
 
 
+def relink(lines):
+    """Line ids are positions (aftershock.json numbers each mission's lines A<mission>_<nnn> in order), so a line written
+    into a mission shifts every id after it, and the .ogg named for an id would then belong to another line. Before
+    anything is voiced, every existing take is moved to the id that now carries its speaker and text, and a take whose
+    text no id carries any more is removed, so a line is never played with another line's audio (Dec 6). Returns the
+    index rebuilt for the takes that remain. No TTS needed: `make_voices.py --relink`."""
+    import shutil
+    idx_path = os.path.join(ROOT, "data", "dialogue", "voices.json")
+    old = json.load(open(idx_path)) if os.path.exists(idx_path) else {"lines": {}, "by_text": {}}
+    new_by_id = {l["id"]: l for l in lines if l.get("speaker")}
+    stale = {lid: e for lid, e in old["lines"].items()
+             if lid not in new_by_id or (new_by_id[lid]["speaker"], new_by_id[lid]["text"]) != (e["speaker"], e["text"])}
+    hold = tempfile.mkdtemp()
+    parked = {}   # "SPEAKER|text" -> (old entry, {variant: parked path})
+    for lid, e in stale.items():
+        files = {}
+        for var in e.get("variants", [""]):
+            src = os.path.join(OUT, lid + var + ".ogg")
+            if os.path.exists(src):
+                dst = os.path.join(hold, lid + var + ".ogg")
+                shutil.move(src, dst)
+                files[var] = dst
+            imp = src + ".import"
+            if os.path.exists(imp):
+                os.remove(imp)
+        parked.setdefault(e["speaker"] + "|" + e["text"], (e, files))
+    moved = dropped = 0
+    out = {"lines": {}, "by_text": {}}
+    for lid, l in new_by_id.items():
+        key = l["speaker"] + "|" + l["text"]
+        if lid in old["lines"] and lid not in stale:
+            out["lines"][lid] = old["lines"][lid]
+        elif key in parked and parked[key][1]:
+            e, files = parked.pop(key)
+            for var, path in files.items():
+                shutil.move(path, os.path.join(OUT, lid + var + ".ogg"))
+            out["lines"][lid] = dict(e, variants=sorted(files.keys(), key=lambda v: ["", "_m", "_f", "_r"].index(v)))
+            moved += 1
+        else:
+            continue
+        out["by_text"].setdefault(key, lid)
+    for _, files in parked.values():
+        dropped += len(files)
+    shutil.rmtree(hold, ignore_errors=True)
+    json.dump(out, open(idx_path, "w"), indent=0, ensure_ascii=False)
+    print("relink: %d takes moved to their new ids, %d stale takes removed" % (moved, dropped), flush=True)
+    return out
+
+
 def main():
+    if "--relink" in sys.argv:
+        relink(load_lines())
+        return
+    relink(load_lines())
     model_dir = sys.argv[1]
     force = "--force" in sys.argv
     only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else ""

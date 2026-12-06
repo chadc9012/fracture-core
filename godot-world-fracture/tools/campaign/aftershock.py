@@ -60,7 +60,12 @@ MISSIONS = [
          + L(O, "I don't know.")
          + L(N, "I have identified the biological structure.")
          + L(O, "What is it?")
-         + L(N, "I cannot classify it.", "And I am detecting hundreds more.")},
+         + L(N, "I cannot classify it.", "And I am detecting hundreds more.")
+         # story bible (Dec 6): NOVA starts damaged and incomplete, remembering as the campaign goes
+         + L(O, "They keep coming straight for me. Why?")
+         + L(N, "I don't know yet. Whatever crossed over is reacting to your presence.")
+         + L(O, "You're going to have to give me better answers.")
+         + L(N, "Parts of me are missing. I'm trying to remember who I was.")},
         {"id": "02C", "title": "The Military Checkpoint", "location": "NEXUS CITY — CENTRAL EVACUATION ROUTE",
          "kind": "talk", "who": "VOSS", "to": "nexus-bastion", "label": "Reach the military barricade",
          "open": [],
@@ -430,6 +435,19 @@ MISSIONS = [
                      ["free", "Work with the Free Operators", "Kael's settlements and black-market contacts — less military support"],
                      ["ascendancy", "Investigate the Ascendancy", "Advanced research and Fracture discoveries — dangerous experiments, suspicion from the others"]],
          "open": [], "close": []},
+        {"id": "05J", "title": "Haven-01", "location": "EXT. HAVEN-01 — THE HARBOR FLATS · DUSK",
+         "kind": "talk", "who": "COLE", "start": "nexus-harbor", "label": "Find Captain Cole at Haven-01",
+         # story bible (Dec 6): Haven-01 is set up and Captain Cole met before the siege, so his sacrifice is earned
+         "open": L(N, "Commander Voss is routing every evacuee in the district to one place. A walled settlement on the harbor flats. Haven-01.")
+         + L(VOSS, "Eighteen thousand people behind a wall we built in two days. If they're hunting the sixth, they'll come where the people are.")
+         + L(VOSS, "Go and meet the man holding that wall. Captain Cole. Don't let him scare you off."),
+         "close": L(COLE, "So you're the one who walked out of the breach.")
+         + L(COLE, "You made it through the breach. That makes you useful. But don't mistake survival for being ready.")
+         + L(O, "I didn't ask for any of this.")
+         + L(COLE, "Neither did the people behind those walls. They're counting on us anyway.")
+         + L(COLE, "Get some sleep in the barracks. Tomorrow I'll walk you along the northern wall. It's the part I worry about.")
+         + L(N, "Haven-01's long-range sensors are logging something far out on the northern plain. Small. Distant. Probably nothing.")
+         + L(COLE, "Probably. Out here, 'probably' is how it always starts.")},
         {"id": "05I", "title": "The Final Transmission", "location": "UNKNOWN DIMENSIONAL STRUCTURE",
          "kind": "cutscene",
          "open": L("SECOND FIGURE", "The sixth has awakened.")
@@ -523,7 +541,18 @@ MISSIONS = [
          + L(SERA, "This isn't an enemy insignia. It's an identification mark.")
          + L(N, "The sixth signature matches the Operator.")
          + L(O, "What does that mean?")
-         + L(N, "I don't know."),
+         + L(N, "I don't know.")
+         # story bible (Dec 6): the Harbinger leaves Haven-01 alive (its return in The First War has a reason), and NOVA
+         # knows its signature without the memory behind it
+         + L(VOSS, "And the one in the crown?")
+         + L(O, "Gone. It wasn't running. It said 'not yet'.")
+         + L(VOSS, "Then it's coming back.")
+         + L(O, "NOVA. That thing. You knew it.")
+         + L(N, "I have seen its signature before.")
+         + L(O, "Where?")
+         + L(N, "I can't access the memory.")
+         + L(O, "You're telling me you know something and can't remember it?")
+         + L(N, "I'm telling you that whatever I was before this... it knew."),
          "close": []},
         {"id": "06H", "title": "The World Changes", "location": "GLOBAL EMERGENCY BROADCAST",
          "kind": "cutscene",
@@ -634,6 +663,9 @@ MISSIONS = [
          + L(N, "These coordinates correspond to five distinct energy readings.")
          + L(O, "The five signatures.")
          + L(SERA, "And the keepers.")
+         + L(N, "This wasn't an invasion of opportunity.")
+         + L(O, "They came here for something.")
+         + L(N, "No. They came here for someone.")
          + L("UNKNOWN FIGURE", "The sanctuary has remembered.")
          + L("SECOND FIGURE", "Then the sixth will remember too.")
          + L("UNKNOWN FIGURE", "Not if the keepers reach them first.", "Find the first keeper."),
@@ -648,7 +680,7 @@ STAGES = {
     "04A": "hq", "04B": "briefing", "04C": "street_battle", "04D": "street_battle", "04E": "subway", "04F": "command_post",
     "04G": "void", "04H": "terminal",
     "05A": "terminal", "05B": "hq_hall", "05C": "hq_hall", "05D": "balcony", "05E": "lab", "05F": "briefing",
-    "05G": "lab_red", "05H": "hq_hall", "05I": "void",
+    "05G": "lab_red", "05H": "hq_hall", "05J": "haven", "05I": "void",
     "06A": "haven", "06B": "tower", "06C": "haven", "06D": "haven", "06E": "corridor", "06F": "battlefield",
     "06G": "command_post", "06H": "broadcast",
     "07A": "crater", "07B": "shaft", "07C": "archive", "07D": "archive", "07E": "memory", "07F": "archive", "07G": "crater",

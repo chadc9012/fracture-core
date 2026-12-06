@@ -1,0 +1,1187 @@
+MISSION 06 — THE FIRST SIEGE
+
+1. Mission Overview
+
+Campaign: The Fracture Descent
+Chapter: 1 — The Awakening
+Mission: 06 of 10
+Mission Type: Main Story — Large-Scale Siege / Survival / Boss Encounters / Cinematic Story
+Primary Location: Haven-01 and the western Nexus City defensive perimeter
+Recommended Level: 6
+Estimated Completion Time: 60–80 minutes
+Primary Characters: Player Operator, Captain Cole, Lieutenant Mara Voss, Sergeant Elias Rook, NOVA
+Major Threats: Siege Beast, Harbinger, coordinated Fracture forces
+
+Mission Premise
+
+Haven-01 has completed its emergency defensive preparations, but the approaching hostile formations are far larger than anticipated.
+
+The enemy begins a coordinated assault on the shelter.
+
+The player must defend the outer perimeter, protect the civilians, prevent the enemy from destroying the shelter's power systems, and confront the enormous creature leading the assault.
+
+But the Siege Beast is not the true threat.
+
+Something else is directing the invasion.
+
+Something that recognizes the player's energy signature.
+
+By the end of the mission, Haven-01 will survive—but Captain Cole will not.
+
+The player will also discover that the Fracture is connected to a much older experiment involving a mysterious entity known as Subject Six.
+
+2. Opening Cinematic — The Alarm
+
+Location: Haven-01 Command Center
+
+The mission begins seconds after Mission 05.
+
+Red emergency lights flash across the command center.
+
+The radar display is almost completely covered with hostile indicators.
+
+Soldiers move into defensive positions. Technicians begin locking down the shelter's internal access points.
+
+Captain Cole stands in front of the central tactical display.
+
+Rook:
+"Western perimeter has confirmed visual contact."
+
+Cole:
+"How far out?"
+
+Rook:
+"Too close."
+
+Mara:
+"Outer sensors are detecting multiple heavy signatures."
+
+NOVA appears on the command display.
+
+NOVA:
+"Warning. Hostile concentration exceeds Haven-01 defensive capacity."
+
+Cole:
+"Can we hold the perimeter?"
+
+NOVA:
+"Estimated survival probability is declining."
+
+Cole:
+"That's not an answer."
+
+NOVA:
+"It is the most accurate answer available."
+
+Cole turns toward the player.
+
+Cole:
+"We knew this was coming. We've got civilians underground, soldiers on the walls, and nowhere left to retreat."
+
+He picks up his rifle.
+
+Cole:
+"Today, this shelter does not fall."
+
+The camera moves through the blast doors.
+
+Outside, the western skyline is almost completely obscured by smoke and dark clouds.
+
+A deep roar echoes across the city.
+
+The first hostile formation appears.
+
+Then another.
+
+Then hundreds more.
+
+The shelter's warning sirens intensify.
+
+Cole:
+"DEFENSIVE POSITIONS! NOW!"
+
+Mission Begins
+
+Objective: Reach the western defensive perimeter.
+
+3. Mission Section One — The Outer Wall
+
+Environment
+
+Haven-01's exterior defensive perimeter is a combination of:
+
+Reinforced concrete barriers.
+
+Military barricades.
+
+Automated weapon platforms.
+
+Emergency floodlights.
+
+Portable shield generators.
+
+Salvaged military vehicles.
+
+Elevated observation platforms.
+
+The sky is dark, with the Fracture visible through the clouds.
+
+The ground shakes intermittently as distant impacts strike the city.
+
+The player runs through the defensive corridor.
+
+Soldiers shout orders. Ammunition crates are distributed. Engineers attempt to stabilize the perimeter generators.
+
+Mara joins the player.
+
+Mara:
+"Stay close. We don't know what they're bringing."
+
+Rook contacts the team.
+
+Rook:
+"First wave approaching the western road!"
+
+Objective 1: Defend the Outer Wall
+
+The first large combat encounter begins.
+
+This is the first time the player experiences a true battlefield with allied forces fighting across multiple positions.
+
+Enemy Composition
+
+Fracture Runners
+
+Rush defensive positions.
+
+Attempt to overwhelm isolated soldiers.
+
+Force the player to protect vulnerable sections.
+
+Fracture Stalkers
+
+Move through damaged structures.
+
+Attack from elevated positions.
+
+Target defensive operators.
+
+Fracture Brutes
+
+Advance toward barricades.
+
+Absorb sustained damage.
+
+Attempt to break through defensive positions.
+
+Fracture Disruptors
+
+Interfere with automated turrets.
+
+Create temporary areas of electronic disruption.
+
+Must be prioritized before defensive systems become ineffective.
+
+Battlefield Structure
+
+The battlefield contains three defensive lanes.
+
+Lane A — Main Road
+
+The largest concentration of enemies approaches directly.
+
+Lane B — Elevated Structures
+
+Stalkers attempt to flank the defenders from above.
+
+Lane C — Generator Access
+
+Disruptors target the power systems supporting the outer wall.
+
+The player can move between lanes.
+
+Allied soldiers provide support, but the player must respond to whichever lane becomes vulnerable.
+
+Dynamic Battlefield Dialogue
+
+Rook:
+"Main road! They're pushing through!"
+
+Mara:
+"Elevated walkway! I've got movement!"
+
+Soldier:
+"Generator access is compromised!"
+
+Cole:
+"Hold your positions! Don't let them reach the inner gate!"
+
+The encounter concludes when the first wave is defeated.
+
+However, the enemy does not retreat.
+
+The ground begins shaking.
+
+4. Mission Section Two — The Siege Beast
+
+Cinematic: Something Bigger
+
+The camera moves beyond the western barricades.
+
+The smoke begins moving.
+
+Not from the wind.
+
+Something enormous is pushing through it.
+
+A massive creature emerges between the damaged buildings.
+
+Its body is heavily armored, with enormous limbs and multiple fracture-energy conduits running along its exterior.
+
+Its head is protected by a thick organic armor plate.
+
+It moves with the weight of a living siege engine.
+
+Every step damages the surrounding street.
+
+A soldier on the wall stares at it.
+
+Soldier:
+"What the hell is that?"
+
+NOVA scans the creature.
+
+NOVA:
+"Hostile signature exceeds previously recorded biological mass."
+
+Cole:
+"Can we stop it?"
+
+NOVA:
+"Unknown."
+
+Cole raises his rifle.
+
+Cole:
+"Then we'll find out."
+
+Objective 2: Stop the Siege Beast
+
+Major Boss Encounter — Siege Beast
+
+Encounter Type: Multi-stage siege boss
+Arena: Western defensive road and outer wall
+Combat Role: Heavy assault creature / fortification breaker
+
+The Siege Beast is not designed as a conventional humanoid boss.
+
+It is a massive battlefield threat whose primary objective is to destroy the shelter's defensive structures.
+
+Boss Design
+
+The Siege Beast has:
+
+Heavy external armor.
+
+Reinforced forelimbs.
+
+A protected central energy chamber.
+
+Multiple fracture-energy conduits.
+
+A vulnerable internal core.
+
+Its movement changes the arena.
+
+Barricades collapse. Vehicles are displaced. Concrete platforms break apart.
+
+The player must adapt to an evolving battlefield.
+
+Phase One — The Breach
+
+The Siege Beast approaches the outer wall.
+
+Objective: Destroy its exposed energy conduits.
+
+Gameplay mechanics:
+
+The creature periodically exposes its conduits while preparing attacks.
+
+Players must attack these conduits to interrupt its assault.
+
+Allied turrets provide limited damage support.
+
+The creature attacks defensive structures rather than focusing exclusively on the player.
+
+The player must also eliminate smaller enemies attempting to exploit the chaos.
+
+Rook:
+"Those conduits! They're powering its armor!"
+
+Mara:
+"Hit them when they expose!"
+
+Phase Two — The Collapse
+
+The Siege Beast destroys part of the outer wall.
+
+The arena changes.
+
+A section of the defensive structure collapses, creating a new combat area.
+
+The player must retreat through the breach while avoiding falling debris.
+
+Objective: Prevent the Siege Beast from reaching the inner gate.
+
+New mechanics:
+
+Heavy ground impacts create expanding shockwaves.
+
+The creature uses its forelimbs to sweep across the battlefield.
+
+Exposed conduits become vulnerable during recovery animations.
+
+Destroying a conduit temporarily disables one of its attacks.
+
+Allied soldiers attempt to activate emergency barriers.
+
+Cole:
+"Close that gate!"
+
+Rook:
+"We can't! The system's offline!"
+
+Cole:
+"Then get it online!"
+
+Phase Three — The Exposed Core
+
+The Siege Beast becomes more aggressive.
+
+Its armor begins separating around the central chamber.
+
+A bright energy source is visible inside its chest.
+
+NOVA:
+"Internal energy chamber exposed. Recommend concentrated fire."
+
+Mara:
+"That's our opening!"
+
+The player must damage the core while avoiding the creature's attacks.
+
+The boss uses:
+
+A forward charge.
+
+A sweeping limb attack.
+
+A concentrated energy discharge.
+
+Ground impacts that disrupt positioning.
+
+When the core reaches its final threshold, the Siege Beast staggers.
+
+The player delivers the finishing attack.
+
+The creature collapses against the damaged wall.
+
+Its body crashes into the street.
+
+A shockwave travels through the battlefield.
+
+For a moment, the fighting stops.
+
+Then the radar begins filling again.
+
+5. Mission Section Three — The Second Wave
+
+The Siege Beast's defeat does not end the assault.
+
+Instead, the smaller enemies become more aggressive.
+
+Rook:
+"That was the heavy unit?"
+
+Mara:
+"Looks like it."
+
+NOVA interrupts.
+
+NOVA:
+"Warning. Additional hostile signatures detected."
+
+The tactical display changes.
+
+A new signal appears.
+
+It is unlike anything previously recorded.
+
+The signal does not move like the other enemies.
+
+It appears in the distance beyond the destroyed western wall.
+
+NOVA:
+"Unknown entity detected."
+
+Cole:
+"Another one?"
+
+NOVA:
+"Classification unavailable."
+
+The camera moves toward the battlefield.
+
+The clouds above the city begin rotating around a dark fracture.
+
+A figure becomes visible.
+
+It stands in the middle of the advancing hostile formation.
+
+The surrounding creatures stop moving.
+
+They turn toward it.
+
+The figure raises one hand.
+
+The entire formation advances simultaneously.
+
+6. Mission Section Four — Harbinger
+
+Cinematic: The Commander
+
+The camera slowly approaches the figure.
+
+Harbinger appears humanoid, but its body is partially concealed by an unnatural armored structure.
+
+Its presence distorts the surrounding fracture energy.
+
+Unlike the Siege Beast, Harbinger does not need to attack to command attention.
+
+The surrounding creatures move according to its gestures.
+
+NOVA's display begins flickering.
+
+NOVA:
+"Unknown entity. Energy pattern—"
+
+The display cuts out.
+
+It reappears.
+
+NOVA:
+"That signature..."
+
+Mara:
+"What is it?"
+
+NOVA does not respond.
+
+Harbinger turns its head.
+
+It looks directly toward the player.
+
+A brief energy pulse moves through the battlefield.
+
+The player experiences a short visual distortion.
+
+A voice enters the player's communications system.
+
+Harbinger:
+"You."
+
+The voice is distorted, layered and difficult to identify.
+
+Harbinger:
+"Awake."
+
+The connection ends.
+
+Rook:
+"Did it just speak?"
+
+Cole:
+"Everyone fall back to the inner perimeter!"
+
+Objective 3: Survive Harbinger's Assault
+
+This is not yet the full Harbinger boss battle.
+
+It is a major scripted combat encounter designed to establish the threat.
+
+Harbinger remains at a distance while directing the hostile forces.
+
+The player must fight through several coordinated enemy groups.
+
+Enemy Behavior Changes
+
+After Harbinger appears:
+
+Enemies attack in synchronized formations.
+
+Runners target isolated soldiers.
+
+Brutes focus on damaged barriers.
+
+Disruptors target defensive generators.
+
+Stalkers attack from multiple angles.
+
+The player is no longer fighting disconnected creatures.
+
+The enemy is adapting.
+
+Objective 4: Protect the Inner Gate
+
+The player reaches the inner gate.
+
+The defensive system is failing.
+
+Rook attempts to restore the barrier controls.
+
+Rook:
+"Power system is overloaded!"
+
+Mara:
+"We need to get the civilians deeper underground!"
+
+Cole orders the remaining soldiers to retreat.
+
+Cole:
+"Fall back! Everybody inside!"
+
+The player must cover the retreat.
+
+A final enemy group breaks through the damaged exterior.
+
+The player defeats the group, but the inner gate begins failing.
+
+7. Mission Section Five — The Choice
+
+Location: Haven-01 Inner Access Corridor
+
+The team reaches the inner access corridor.
+
+The shelter's internal systems are damaged.
+
+A warning appears on the control panel:
+
+CRITICAL POWER FAILURE
+
+The blast doors are unable to close.
+
+Cole examines the controls.
+
+Cole:
+"How long?"
+
+Rook:
+"Without manual stabilization? Maybe two minutes."
+
+Mara:
+"Then we evacuate the command section."
+
+Cole:
+"We can't leave the inner gate open."
+
+Mara:
+"We'll find another way."
+
+Cole looks at the power system.
+
+A manual override requires someone to remain at the control station while the emergency barrier closes.
+
+The system is unstable.
+
+The operator must hold the mechanism in place until the gate completes its lockdown cycle.
+
+Rook attempts to access the controls.
+
+The panel sparks.
+
+Rook:
+"Manual control is damaged."
+
+Mara:
+"Then we need to repair it."
+
+Cole looks at the player.
+
+Cole:
+"Get the civilians through. I'll stabilize the system."
+
+Player:
+"You're coming with us."
+
+Cole:
+"That's an order."
+
+Player:
+"Then give me a better one."
+
+Cole looks at the player.
+
+For a moment, he almost smiles.
+
+Cole:
+"You're starting to sound like an officer."
+
+Mara interrupts.
+
+Mara:
+"Captain, we need to move!"
+
+Cole turns toward the gate.
+
+Cole:
+"Get everyone inside."
+
+8. Mission Section Six — Captain Cole's Last Stand
+
+Gameplay: The Final Defense
+
+The player, Mara and Rook move civilians through the inner access corridor.
+
+The player must:
+
+Defend the evacuation route.
+
+Activate the emergency doors.
+
+Clear the final hostile attackers.
+
+Help wounded soldiers reach the protected section.
+
+Keep the evacuation route open.
+
+The fighting becomes increasingly intense.
+
+The shelter shakes as enemies attack the outer structure.
+
+Cole remains at the manual override.
+
+Final Dialogue
+
+The camera cuts between Cole and the player.
+
+Cole:
+"How many left?"
+
+Mara:
+"Last group is moving!"
+
+Cole:
+"Then get them out!"
+
+The player turns toward Cole.
+
+Player:
+"Captain, we're not leaving you."
+
+Cole looks at the player through the damaged doorway.
+
+Cole:
+"Listen to me."
+
+He pauses.
+
+Cole:
+"Those people down there? They're not soldiers. They're not fighters. They didn't choose this."
+
+The gate begins to close.
+
+Cole:
+"They deserve a chance to see tomorrow."
+
+Player:
+"There's another way!"
+
+Cole:
+"Maybe."
+
+He looks toward the player.
+
+Cole:
+"But not today."
+
+Mara tries to move back toward him.
+
+Cole:
+"Voss! That's an order!"
+
+Mara freezes.
+
+Cole:
+"Take care of them."
+
+He looks directly at the player.
+
+Cole:
+"And don't let this place become the reason you forget who you are."
+
+The gate begins closing.
+
+The player reaches toward him.
+
+Cole gives a final nod.
+
+The blast door seals.
+
+Cinematic — The Sacrifice
+
+The camera remains on the other side of the gate.
+
+Cole activates the emergency stabilization system.
+
+The barrier begins locking into place.
+
+The manual controls overload.
+
+The corridor shakes.
+
+A massive impact hits the exterior wall.
+
+The screen flashes.
+
+Cole's silhouette disappears behind the energy discharge.
+
+The emergency barrier finally stabilizes.
+
+The warning lights change from red to yellow.
+
+Silence.
+
+The player stands motionless.
+
+Mara lowers her weapon.
+
+Rook looks down.
+
+Neither speaks.
+
+NOVA's voice returns.
+
+NOVA:
+"Captain Cole's life-signature is no longer detectable."
+
+The player does not move.
+
+Mara quietly speaks.
+
+Mara:
+"He got them through."
+
+A long pause.
+
+Mara:
+"He got everyone through."
+
+9. Mission Section Seven — The Signal Beneath the Siege
+
+Location: Lower Haven-01 Research Chamber
+
+The shelter is still standing, but the defensive systems have suffered extensive damage.
+
+The player, Mara and Rook return to the command center.
+
+NOVA begins detecting a strange signal beneath the shelter.
+
+It is coming from an older underground section not listed on Haven-01's current facility plans.
+
+NOVA:
+"Anomalous energy signature detected beneath the shelter."
+
+Rook:
+"How far down?"
+
+NOVA:
+"Approximately four levels below the current command structure."
+
+Mara:
+"There's nothing beneath us on the facility plans."
+
+NOVA:
+"That statement is incorrect."
+
+A hidden access point appears on the map.
+
+NOVA:
+"An unregistered structure exists below Haven-01."
+
+Objective 5: Investigate the Hidden Facility
+
+The player descends with Mara and Rook.
+
+The environment changes.
+
+The upper shelter is military infrastructure.
+
+The lower levels are something else.
+
+The walls are older, smooth and dark.
+
+The architecture does not resemble the rest of Haven-01.
+
+There are no military markings.
+
+No modern power conduits.
+
+Only a strange material embedded within the walls.
+
+The player discovers an abandoned research facility.
+
+Environmental Storytelling
+
+The lower facility contains:
+
+Damaged observation windows.
+
+Abandoned medical equipment.
+
+Old research terminals.
+
+Energy containment chambers.
+
+Personnel records.
+
+A sealed central chamber.
+
+NOVA begins experiencing interference.
+
+NOVA:
+"Unknown architecture detected."
+
+Mara:
+"Can you identify it?"
+
+NOVA:
+"Negative."
+
+The player approaches a research terminal.
+
+Its display activates.
+
+A recording begins.
+
+10. The Subject Six Revelation
+
+Recovered Research Recording
+
+The recording shows a researcher standing inside the facility.
+
+The footage is damaged.
+
+Researcher:
+"Containment report. Subject Six remains unresponsive to conventional communication."
+
+The researcher looks toward a large chamber.
+
+A figure is barely visible behind the glass.
+
+Researcher:
+"Neural activity has increased since the latest energy exposure."
+
+The footage distorts.
+
+A second researcher speaks off-camera.
+
+Second Researcher:
+"Do we know what it is?"
+
+Researcher:
+"No."
+
+A pause.
+
+Second Researcher:
+"Then why are we keeping it here?"
+
+The first researcher looks toward the observation chamber.
+
+Researcher:
+"Because it responded."
+
+The recording ends.
+
+A second file automatically opens.
+
+Research Archive — Restricted
+
+The screen displays:
+
+SUBJECT SIX
+
+PROJECT STATUS: CLASSIFICATION WITHHELD
+
+CONNECTION STATUS: UNKNOWN
+
+ORIGIN: UNCONFIRMED
+
+NOVA:
+"Accessing archive..."
+
+The display flickers.
+
+A waveform appears.
+
+It matches the strange energy signature previously detected at the communications array.
+
+Mara:
+"That's the same signal."
+
+Rook:
+"Then this place was connected to the Fracture before it happened."
+
+NOVA remains silent for several seconds.
+
+NOVA:
+"Archive contains information that conflicts with my current operational records."
+
+Player:
+"What does that mean?"
+
+NOVA:
+"I do not know."
+
+A final line appears on the terminal:
+
+SUBJECT SIX — GENESIS
+
+The screen goes black.
+
+Important Story Rule
+
+This revelation establishes the existence of Subject Six and the name Genesis, but does not fully explain:
+
+Who or what Genesis is.
+
+Why Subject Six was contained.
+
+Who created the research facility.
+
+How the facility relates to the Fracture.
+
+NOVA's complete origin.
+
+The relationship between Genesis and Harbinger.
+
+Those revelations remain for later campaign missions.
+
+11. Final Cinematic — Something Has Changed
+
+The player exits the research chamber.
+
+The shelter is quieter.
+
+Survivors are being moved into protected areas.
+
+Soldiers are collecting equipment from the damaged perimeter.
+
+Mara stands beside a window overlooking the destroyed western district.
+
+Mara:
+"We held the shelter."
+
+The player looks toward her.
+
+Mara:
+"But I don't think we understand what we're fighting."
+
+Rook approaches.
+
+He holds Cole's identification tag.
+
+Rook:
+"Found this near the command station."
+
+He gives it to the player.
+
+Rook:
+"He'd want you to have it."
+
+The player looks down at the tag.
+
+NOVA activates.
+
+NOVA:
+"Additional archive data has been detected."
+
+The screen displays a new location.
+
+A signal is coming from beneath the ruined eastern district.
+
+NOVA:
+"The signal appears to be connected to the Subject Six archive."
+
+Mara looks toward the map.
+
+Mara:
+"Then that's where we're going."
+
+The camera moves outside Haven-01.
+
+The shelter is damaged, but its lights remain on.
+
+The city stretches beyond it.
+
+The Fracture hangs above the skyline.
+
+For the first time, the player understands that surviving the invasion is not enough.
+
+The truth must be uncovered.
+
+MISSION COMPLETE
+
+12. Rewards and Progression
+
+Guaranteed Rewards
+
+Campaign XP.
+
+Weapon upgrade materials.
+
+Armor upgrade materials.
+
+Haven-01 campaign progression.
+
+Captain Cole's identification tag.
+
+Subject Six research archive.
+
+Genesis investigation access.
+
+Campaign Unlocks
+
+Mission 07: Beneath the Ashes.
+
+Subject Six codex entry.
+
+Genesis research archive.
+
+New Haven-01 memorial area.
+
+Updated shelter dialogue.
+
+New post-siege environmental state.
+
+Memorial
+
+A small memorial is established inside Haven-01.
+
+Captain Cole's name is displayed alongside the defenders who died protecting the shelter.
+
+The memorial remains in the world after the mission.
+
+The player can return to it.
+
+13. Audio and Cinematic Direction
+
+Siege Opening
+
+Large-scale orchestral percussion, distant military communications, heavy impacts and layered battlefield ambience.
+
+The music should make the player feel surrounded.
+
+Siege Beast
+
+Use powerful low-frequency impacts, heavy creature movement and distorted energy sounds.
+
+Each boss attack should have a distinct audio warning.
+
+Harbinger Arrival
+
+The soundtrack drops away.
+
+The enemy's presence is communicated through silence, distorted communications and subtle environmental changes.
+
+Its voice should sound intelligent, controlled and unsettling—not like a generic monster.
+
+Captain Cole's Sacrifice
+
+The music becomes restrained.
+
+No dramatic vocal choir.
+
+No exaggerated heroic speech.
+
+Allow silence and environmental audio to carry the scene.
+
+Subject Six Revelation
+
+Use a subtle atmospheric score with unfamiliar electronic textures.
+
+The music should communicate discovery and unease rather than explain the mystery.
+
+14. Mission Design and Continuity Requirements
+
+This mission permanently establishes:
+
+Haven-01 has survived its first major siege.
+
+Captain Cole is dead.
+
+Mara and Rook have lost their commanding officer.
+
+The Siege Beast is defeated.
+
+Harbinger is an intelligent force coordinating the enemy.
+
+Harbinger recognizes the player.
+
+NOVA reacts strangely to the newly discovered research archive.
+
+Subject Six exists.
+
+Genesis is connected to Subject Six.
+
+The research facility beneath Haven-01 predates the current shelter infrastructure.
+
+Important Continuity Restrictions
+
+Captain Cole must remain dead. His sacrifice cannot be casually reversed.
+
+The Siege Beast is a mandatory campaign boss, not a globally exclusive unique encounter.
+
+Harbinger's appearance here is an introduction, not its final defeat.
+
+Subject Six and Genesis must not be fully explained in this mission.
+
+NOVA's true origin must remain unresolved.
+
+The Five must not be prematurely revealed.
+
+The player must not suddenly become an expert military commander.
+
+The player should feel the consequences of the siege in subsequent missions.
+
+15. Production Requirements
+
+Required content:
+
+Haven-01 siege environment and destructible perimeter sections.
+
+Large-scale allied combat encounters.
+
+Three-lane defensive encounter system.
+
+Siege Beast model, animation set and multi-phase boss mechanics.
+
+Harbinger character model and cinematic presentation.
+
+Coordinated enemy formation behavior.
+
+Emergency gate sequence.
+
+Captain Cole sacrifice cinematic.
+
+Lower research facility environment.
+
+Subject Six archive and interactive terminal.
+
+Persistent post-siege Haven-01 world state.
+
+Memorial environment.
+
+Mission 07 transition.
+
+Implementation status: This is a detailed campaign design. The mission, boss encounters, cinematic sequences and story systems have not been implemented or gameplay-tested in the project code.

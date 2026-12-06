@@ -1,5 +1,12 @@
 """Chapter 1 — The Aftershock, Missions 8–10 (the chapter tracker's "The Broken Alliance", "The Five", "The First War"),
-written to follow the owner's Missions 2–7 (tools/campaign/aftershock.py) out of Beneath the Ashes."""
+written to follow the owner's Missions 2–7 (tools/campaign/aftershock.py) out of Beneath the Ashes.
+
+Story bible (owner, Dec 6): Mission 8 pursues the Relay Guardian (Crane's construct, wired into the Spire relay) and the
+Ascendancy connection; the relay network names the Five and points to Aetherion. Mission 9 goes down through the archive
+into Aetherion: the Outer Seal Guardian and the First Keeper (the echo Ilyra Sen left at the seal; Ilyra herself is found
+in Eldergrove, Mission 11, and sings the seal awake in Mission 12). Mission 10 is the first allied offensive: the line,
+the siege pylons, the Harbinger's return (thrown back, not killed: his end is Dunegate, Mission 17) and the First Seal
+secured, where the seal's one memory (the ancient First War) plays."""
 from common import *
 
 CHAPTER = (1, "The Aftershock")
@@ -72,12 +79,13 @@ MISSIONS = [
          "close": L(O, "We're getting these people out when this is done.")
          + L(N, "I have flagged every cell. Crane is on the top floor with the core.")},
         {"id": "08F", "title": "The Ascendant", "location": "INT. ASCENDANCY TOWER — THE CROWN FLOOR", "kind": "boss",
-         "boss": "ascendant-construct", "boss_name": "The Ascendant Construct", "label": "Bring down Crane's construct",
+         "boss": "ascendant-construct", "boss_name": "The Relay Guardian", "label": "Bring down the Relay Guardian",
          "open": L(CRANE, "You came alone. That's either courage or arrogance.")
          + L(O, "Give me the core.")
          + L(CRANE, "Do you know what's on it? Five names. Five keys. And a sixth that the archive tried very hard to forget.")
          + L(O, "Then you know it isn't yours.")
-         + L(CRANE, "Nothing is anyone's anymore. Meet my answer to the end of the world."),
+         + L(CRANE, "Nothing is anyone's anymore. The Spire relay hears every frequency on this continent, and the core is wired into it.")
+         + L(CRANE, "Its guardian is my answer to the end of the world."),
          "close": L(CRANE, "Enough! Enough. It's yours.")
          + L(O, "Who opened the vault for you?")
          + L(CRANE, "Nobody opened it for me. I came for the core, yes. But someone was already inside when we arrived.")
@@ -89,9 +97,10 @@ MISSIONS = [
          + L(SERA, "Memory erasure. Clean. Professional. Whoever took Rainer also opened the vault.")
          + L(WARD, "The Free Operators are pulling out of the joint command. The Ascendancy is denying everything. Three days into the end of the world and the alliance is already ash.")
          + L(KAEL, "There never was an alliance, Director. There was a broadcast and a lot of scared people standing in the same room.")
-         + L(N, "I have restored part of the core. It contains a list. Five names, recorded in a script older than any human language.")
+         + L(N, "When the guardian fell, the core was still wired into the Spire relay. The whole network woke for eleven seconds.")
+         + L(N, "It was enough. The core contains a list. Five names, recorded in a script older than any human language.")
          + L(O, "The five keepers.")
-         + L(N, "And coordinates. The first points to Eldergrove, in the Verdant Forest.")
+         + L(N, "And one place the relays have never heard of. Aetherion. The first sanctuary. Its signal is coming from beneath the Old Quarter crater.")
          + L(SERA, "Then that's where we go. Before whoever erased that guard gets there first.")
          + L(CRANE, "Take my advice, Operator. When you find the first keeper, don't ask them what they remember. Ask them what they were made to forget."),
          "close": []},
@@ -169,18 +178,94 @@ MISSIONS = [
          + L(O, "That's the short version.")
          + L(VOSS, "I hate the short version.")
          + L(SERA, "If the keepers are waking anyway, we need to reach them before Turog or these observers do.")
-         + L(KAEL, "My people know the Eldergrove trails. Rangers still run the village up there.")
+         + L(KAEL, "My people dug half the Old Quarter out after the siege. If there's a way down past that archive, they've seen the cracks.")
          + L(WARD, "Frontier Defense will hold Nexus. If this city falls while you're chasing ghosts, there'll be nothing to come back to.")
          + L(O, "Seraphine. What did he mean? Your name on his list.")
          + L(SERA, "I don't know. And that frightens me more than anything he said.")
-         + L(N, "Before we go. There is something in the archive I have not shown anyone. A memory, sealed to the sixth signature. I believe it will only open for you.")
+         + L(N, "Before we go. There is a door beneath the archive dais that would not open for me. It is keyed to the sixth signature.")
+         + L(N, "The relay signal from Aetherion comes from the other side of it.")
          + L(O, "Then let's open it."),
+         "close": []},
+        # story bible (Dec 6): "Travel to Aetherion, confront the First Keeper and the Outer Seal Guardian, learn about the First Seal"
+        {"id": "09G", "title": "The Outer Door", "location": "INT. THE ASHEN ARCHIVE — BENEATH THE DAIS", "kind": "reach", "start": "nexus-central-plaza",
+         "label": "Go down through the outer door",
+         "open": L(SERA, "These stairs weren't here last time.")
+         + L(N, "They were. They were waiting for a key. You.")
+         + L(O, "Where do they go?")
+         + L(N, "Down. And then somewhere that is not down."),
+         "close": L(N, "Air breathable. Gravity normal. Operator, we are no longer under Nexus City.")
+         + L(SERA, "Then where are we?")
+         + L(N, "The archive's word for it is Aetherion. The first sanctuary.")},
+        {"id": "09H", "title": "Aetherion", "location": "AETHERION — THE CITY OF WHITE STONE", "kind": "cutscene",
+         "open": L(SERA, "White stone. A whole city of it. It's the place in the recording.")
+         + L(O, "It's empty.")
+         + L(N, "Not empty. Asleep. Every structure here is drawing a trickle of power from one point ahead of us.")
+         + L(N, "The archive marks it as the First Seal. Something is standing in front of it."),
+         "close": []},
+        {"id": "09I", "title": "The Outer Seal", "location": "AETHERION — THE OUTER RING OF THE FIRST SEAL", "kind": "boss",
+         "boss": "outer-seal-guardian", "boss_name": "The Outer Seal Guardian", "label": "Get past the Outer Seal Guardian",
+         "open": L("OUTER SEAL GUARDIAN", "Breaker. The outer seal remembers your hand.")
+         + L(O, "I'm not here to break anything.")
+         + L("OUTER SEAL GUARDIAN", "That is what you said the last time.")
+         + L(N, "Its core is fused to the seal's outer ring. Break the ring and it falls."),
+         "close": L("OUTER SEAL GUARDIAN", "The keeper... will judge... what I could not.")},
+        {"id": "09J", "title": "The First Keeper", "location": "AETHERION — BEFORE THE FIRST SEAL", "kind": "cutscene",
+         "open": L("THE FIRST KEEPER", "So the sixth comes home. A weapon in its hand and a voice in its ear.")
+         + L(O, "Who are you?")
+         + L("THE FIRST KEEPER", "The First Keeper. Or what she left at the door when she went to sleep among you.")
+         + L(SERA, "An echo. Like the recording in the archive.")
+         + L("THE FIRST KEEPER", "A promise kept by stone. The Voice who held this seal walks your world without her name.")
+         + L(O, "Then tell me where to find her.")
+         + L("THE FIRST KEEPER", "I am sworn not to open my record to the one who broke the Covenant.")
+         + L(O, "I don't remember breaking anything.")
+         + L("THE FIRST KEEPER", "Forgetting is not innocence.")
+         + L(O, "Something is hunting the seals. The Harbinger. We're here to stop it.")
+         + L("THE FIRST KEEPER", "You believe defeating the enemy will end this?")
+         + L(O, "Isn't that the point?")
+         + L("THE FIRST KEEPER", "You are fighting what escaped. You haven't yet discovered what opened the door.")
+         + L(N, "Operator. The First Seal's resonance is falling. Something on the surface is drawing on it.")
+         + L("THE FIRST KEEPER", "The crowned one has found the crater. He means to drain the seal and walk through it with an army behind him.")
+         + L("THE FIRST KEEPER", "Hold the seal, sixth. Then perhaps I will show you what you were.")
+         + L(VOSS, "Operator, come in! Every hostile in the district just dug in around the Old Quarter crater. Siege pylons, shield walls, the lot.")
+         + L(VOSS, "Ward's calling every unit we have left. Kael's people are coming back in. We take that crater at first light.")
+         + L(O, "Then the war starts at dawn."),
          "close": []},
     ]},
     # =========================================================================================== MISSION 10
     {"id": "10", "title": "The First War", "region": "Nexus City", "world": "nexus",
-     "beat": "Playable memory / the Covenant's last stand / revelation", "chapters": [
-        {"id": "10A", "title": "The Memory Gate", "location": "INT. THE ASHEN ARCHIVE — THE DAIS", "kind": "reach", "start": "nexus-central-plaza",
+     "beat": "Combined offensive / the Harbinger returns / the First Seal / playable memory", "chapters": [
+        # story bible (Dec 6): the first organised offensive, bigger than the Haven-01 siege; the Harbinger comes back for the
+        # seal (he left Haven-01 with "not yet") and is thrown back, not killed (his end is Dunegate, Mission 17)
+        {"id": "10P", "title": "First Light", "location": "EXT. OLD QUARTER — THE ALLIED LINE · DAWN", "kind": "cutscene", "start": "nexus-central-plaza",
+         "open": L(WARD, "Every unit Frontier Defense has left is on this line. If we lose today, there is no second line.")
+         + L(KAEL, "Free Operators don't take orders, Director. We take positions. Ours is the east flank.")
+         + L(VOSS, "Three siege pylons are feeding a shield wall around the crater. Knock them out and the wall drops.")
+         + L(SERA, "And the Harbinger?")
+         + L(VOSS, "Somewhere behind the wall. That one's yours, Operator.")
+         + L(N, "For the record: this is the largest coordinated force assembled since the Fracture.")
+         + L(O, "Then let's make it count. Move!"),
+         "close": []},
+        {"id": "10Q", "title": "Break the Line", "location": "EXT. OLD QUARTER — THE ENEMY LINE", "kind": "kills", "amount": 8,
+         "label": "Break through the enemy line",
+         "open": L(VOSS, "All units, advance! Push them back to the pylons!")
+         + L(KAEL, "East flank's moving. Don't leave us out here alone."),
+         "close": L(VOSS, "The line's broken! Pylons are open!")},
+        {"id": "10R", "title": "The Siege Pylons", "location": "EXT. OLD QUARTER — THE SHIELD WALL", "kind": "core", "amount": 3,
+         "label": "Destroy the three siege pylons",
+         "open": L(N, "Each pylon has an exposed core. Break all three and the shield wall collapses."),
+         "close": L(N, "Shield wall down. The crater is open.")
+         + L(SERA, "Something is coming up out of it.")},
+        {"id": "10S", "title": "The Harbinger Returns", "location": "EXT. THE OLD QUARTER CRATER", "kind": "boss",
+         "boss": "harbinger", "boss_name": "The Harbinger", "label": "Stop the Harbinger reaching the First Seal",
+         "open": L("THE HARBINGER", "I told you. Not yet. Now it is time.")
+         + L(O, "You're not getting that seal.")
+         + L("THE HARBINGER", "The seal was ours before your kind learned to make fire. I have only come to take it back.")
+         + L(N, "It is drawing power straight out of the seal. Every second you keep it busy, the seal recovers."),
+         "close": L("THE HARBINGER", "The seal... answers you. Still.")
+         + L("THE HARBINGER", "Enjoy it, sixth. The five are waking, and when they remember, they will remember you.")
+         + L(N, "It has withdrawn through a Fracture. It is not dead.")
+         + L(VOSS, "The enemy's breaking everywhere! Get down there and lock that seal!")},
+        {"id": "10A", "title": "The First Seal", "location": "AETHERION — THE FIRST SEAL", "kind": "reach",
          "label": "Stand on the seal",
          "open": L(SERA, "The dais is warm. It wasn't last time.")
          + L(N, "The seal is waiting for a biometric match. Yours.")
@@ -188,7 +273,7 @@ MISSIONS = [
          + L(N, "Then I will pull you out. I am fairly confident I can pull you out.")
          + L(O, "Fairly.")
          + L(N, "Seventy-one percent."),
-         "close": L("ARCHIVE WARDEN", "The sixth asks to remember. The archive permits one memory. Choose nothing. See everything.")}
+         "close": L("THE FIRST KEEPER", "You held it. The seal is secure. And it asks the sixth to remember. It permits one memory. Choose nothing. See everything.")}
         ,
         {"id": "10B", "title": "Aetherion, Before", "location": "MEMORY — THE FIRST SANCTUARY, AETHERION", "kind": "cutscene",
          "open": L(ILYRA, "They are coming through every gate at once. The Choir has stopped negotiating.")
@@ -234,7 +319,7 @@ MISSIONS = [
          + L(N, "Operator! The memory is collapsing! I am pulling you out!")
          + L(O, "Wait! Who did she go to? Who?"),
          "close": []},
-        {"id": "10F", "title": "Waking", "location": "INT. THE ASHEN ARCHIVE — THE DAIS", "kind": "cutscene",
+        {"id": "10F", "title": "Waking", "location": "AETHERION — THE FIRST SEAL", "kind": "cutscene",
          "open": L(SERA, "You stopped breathing for nine seconds.")
          + L(O, "I opened it. The gate. I broke the Covenant.")
          + L(N, "You opened a gate. The archive does not record why the Covenant broke. It records two departures in the same moment.")
@@ -242,13 +327,19 @@ MISSIONS = [
          + L(SERA, "Did you see her face?")
          + L(O, "No. She wore a veil.")
          + L(SERA, "Of course she did.")
-         + L(N, "Operator. Something else is in the archive with us.")
+         + L(N, "Operator. Something else is in the sanctuary with us.")
          + L(ARCH, "You saw too much, too soon. That was never in the plan.")
          + L(O, "Who are you?")
          + L(ARCH, "Someone who has watched this world end more times than you have lived. Go to Eldergrove. Wake the Voice. And when you are ready to understand what you did, I will be waiting.")
          + L(SERA, "...")
          + L(N, "The presence is gone. Seraphine, your heart rate is extremely elevated.")
-         + L(SERA, "I know that voice. I don't know how. But I know it."),
+         + L(SERA, "I know that voice. I don't know how. But I know it.")
+         # story bible (Dec 6): Chapter 1's last word — one seal held, the war begun, NOVA's missing memory
+         + L(N, "One seal has been secured.")
+         + L(O, "How many are left?")
+         + L(N, "I don't know.")
+         + L(O, "You keep saying that.")
+         + L(N, "Because I'm beginning to suspect I was never meant to remember."),
          "close": []},
     ]},
 ]
@@ -256,9 +347,11 @@ MISSIONS = [
 STAGES = {
     "08A": "hq_hall", "08B": "hq_hall", "08C": "lab_red", "08D": "street_battle", "08E": "lab", "08F": "chamber", "08G": "balcony",
     "09A": "lab", "09B": "street", "09C": "terminal", "09D": "terminal", "09E": "surface", "09F": "command_post",
-    "10A": "archive", "10B": "sanctuary", "10C": "sanctuary", "10D": "sanctuary", "10E": "sanctuary", "10F": "memory",
+    "09G": "archive", "09H": "sanctuary", "09I": "sanctuary", "09J": "sanctuary",
+    "10P": "command_post", "10Q": "street_battle", "10R": "street_battle", "10S": "crater",
+    "10A": "sanctuary", "10B": "sanctuary", "10C": "sanctuary", "10D": "sanctuary", "10E": "sanctuary", "10F": "sanctuary",
 }
 ACTS = {
     "10E": {"...the lock turns... the sanctuary sleeps... the promise forgets...": "seal"},
 }
-BOSSES = {"ascendant-construct": "ascendant-construct", "vael-turog-memory": "vael-turog-memory"}
+BOSSES = {"ascendant-construct": "ascendant-construct", "vael-turog-memory": "vael-turog-memory", "outer-seal-guardian": "outer-seal-guardian"}

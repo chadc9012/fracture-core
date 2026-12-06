@@ -48,7 +48,7 @@ MISSIONS = [
          + L(NYX, "Then we'd better get there before they do.")}
         ,
         {"id": "11D", "title": "The Falls", "location": "EXT. ELDERGROVE FALLS", "kind": "reach", "to": "eg-falls", "label": "Reach the falls",
-         "open": L(N, "There is a resonance coming from the falls. It matches the archive's first seal.")
+         "open": L(N, "There is a resonance coming from the falls. It matches the First Seal we held at Aetherion.")
          + L(O, "The first keeper.")
          + L(N, "Or something wearing her signature."),
          "close": []},
@@ -83,7 +83,7 @@ MISSIONS = [
          + L(ILYRA, "No. But you'll come back. Your kind always comes back.")
          + L(NYX, "\"Your kind.\" What does that mean?")
          + L(ILYRA, "I don't know. I only know it's true.")
-         + L(N, "There are standing stones above the shrine. They carry the same glyphs as the archive. If the first seal sleeps anywhere, it sleeps there.")
+         + L(N, "There are standing stones above the shrine. They carry the First Seal's glyphs. If her voice still reaches the seal, it reaches it through them.")
          + L(ILYRA, "The stones hum when I pass them. I always thought it was the wind.")
          + L(O, "Show us in the morning."),
          "close": []},
@@ -136,7 +136,7 @@ MISSIONS = [
          "open": L(ILYRA, "I'm ready. Stand with me.")
          + L(N, "The stones are synchronising. The first seal is responding.")
          + L(ILYRA, "I am Ilyra Sen. Voice of the Concord. Keeper of the first seal. I was asked to sing the world asleep. I'm going to sing it awake instead.")
-         + L(N, "First seal restored. I am reading the lock on the far side of the planet shifting by a fraction of a degree.")
+         + L(N, "The First Seal is answering her. We only held it at Aetherion; now it is awake. I am reading the lock on the far side of the planet shifting by a fraction of a degree.")
          + L(ILYRA, "Listen to me. The sixth was our promise. You were meant to open the lock when this world was ready to meet what lies beyond it.")
          + L(O, "And I opened it early.")
          + L(ILYRA, "You opened it to save us. I've been angry with you for longer than this world has had a name. I don't think I am anymore."),
@@ -431,7 +431,7 @@ STAGES = {
     "17A": "market", "17B": "market", "17C": "market", "17D": "market", "17E": "map_room",
 }
 ACTS = {
-    "12E": {"First seal restored. I am reading the lock on the far side of the planet shifting by a fraction of a degree.": "seal"},
+    "12E": {"The First Seal is answering her. We only held it at Aetherion; now it is awake. I am reading the lock on the far side of the planet shifting by a fraction of a degree.": "seal"},
     "17E": {"Second seal restored. The glass map has stopped drawing us. It is drawing a route to the sea.": "seal"},
 }
 BOSSES = {"collector-prime": "rift-hound", "executor-prime": "crystal-stalker"}

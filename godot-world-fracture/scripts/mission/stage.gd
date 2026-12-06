@@ -55,6 +55,8 @@ const EXTRAS := {
 	"DR. CROSS": ["npc-doctor", "male", "athletic", 1.0], "CIVILIAN": ["npc-tee-jeans", "female", "slim", 1.0],
 	"MEDIC": ["npc-paramedic", "female", "athletic", 1.0], "CRANE": ["npc-beige-suit", "male", "slim", 1.0],
 	"OREN VASQ": ["npc-all-black", "male", "athletic", 1.0], "ILYRA SEN": ["npc-summer", "female", "slim", 1.0, "ilyra-sen"],
+	# the echo Ilyra left at the First Seal (Mission 9, story bible Dec 6): her own look
+	"THE FIRST KEEPER": ["npc-summer", "female", "slim", 1.0, "ilyra-sen"],
 	"AUREN THALE": ["npc-elder", "male", "heavy", 1.0, "auren-thale"], "ELDER MAREN": ["npc-hunter", "female", "heavy", 1.0],
 	"TRADER": ["npc-apron", "male", "heavy", 1.0], "RANGER": ["npc-hunter", "male", "athletic", 1.0],
 	"GOLIATH": ["", "male", "heavy", 1.0, "titan"], "NYX": ["", "female", "slim", 1.0, "hunter"],
@@ -121,6 +123,8 @@ const FIGURES := {
 	"ENEMY COMMANDER": ["fracture-executioner.glb", 3.4, Color(0.9, 0.3, 0.3)], "FRACTURE INFILTRATOR": ["aberration-elite.glb", 2.4, Color(0.5, 0.9, 1.0)],
 	"ARCHIVE WARDEN": ["archive-warden.glb", 5.0, Color(1.0, 0.8, 0.45)], "VAEL TUROG": ["vael-turog.glb", 3.0, Color(0.75, 0.35, 1.0)],
 	"THE ARCHITECT": ["dark-knight.glb", 3.0, Color(0.95, 0.95, 1.0)],
+	# Mission 9 at Aetherion (story bible, Dec 6): the guardian of the First Seal's outer ring
+	"OUTER SEAL GUARDIAN": ["colossus.glb", 7.0, Color(1.0, 0.85, 0.5)],
 	# the unique encounters' bosses when they speak outside their fight (in it, the boss itself speaks: `_cast`)
 	"DARK KNIGHT": ["dark-knight.glb", 2.9, Color(0.6, 0.3, 1.0)], "SERIK VALE": ["dark-knight.glb", 2.9, Color(0.5, 0.5, 0.7)],
 	"DROWNED MONARCH": ["abyssal-boss.glb", 5.5, Color(0.4, 0.8, 1.0)], "HOLLOW SAINT": ["aberration-elite.glb", 3.6, Color(1.0, 0.95, 0.7)],

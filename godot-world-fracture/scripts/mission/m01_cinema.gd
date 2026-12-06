@@ -512,5 +512,8 @@ static func new_world(m: Node) -> Array:
 		{ "dur": 8.0, "pos": [p + Vector3(6.0, 9.0, 14.0), Vector3(12.0, 48.0, 90.0)], "look": [p + Vector3(0, 12.0, -60.0), Vector3(-10.0, 45.0, -420.0)], "fov": [54.0, 50.0],
 			"lines": ["M01X_WORLD_2", "M01X_WORLD_3"], "line_at": 1.2 },
 		{ "dur": 9.0, "pos": [Vector3(12.0, 48.0, 90.0), Vector3(16.0, 58.0, 110.0)], "look": [Vector3(-10.0, 45.0, -420.0), Vector3(-10.0, 60.0, -440.0)], "fov": 50.0,
-			"title": ["WORLD FRACTURE", "CHAPTER ONE  ·  COMPLETE"], "title_at": 1.4, "title_for": 6.6, "sfx": [[1.4, "title_hit", -2.0]], "fade_out": 1.2 },
+			# story bible (Dec 6): NOVA's last word before the title; Mission 01 is the first of Chapter 1's ten missions, so
+			# the card closes the mission, not the chapter
+			"lines": ["M01X_WORLD_4"], "line_at": 0.3,
+			"title": ["WORLD FRACTURE", "MISSION 01  ·  THE DAY EVERYTHING CHANGED"], "title_at": 3.4, "title_for": 5.2, "sfx": [[3.4, "title_hit", -2.0]], "fade_out": 1.2 },
 	]

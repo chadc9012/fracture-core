@@ -4,6 +4,7 @@
  "bosses": {
   "ascendant-construct": "ascendant-construct",
   "vael-turog-memory": "vael-turog-memory",
+  "outer-seal-guardian": "outer-seal-guardian",
   "collector-prime": "rift-hound",
   "executor-prime": "crystal-stalker",
   "executor-vanguard": "rift-hound",
@@ -85,7 +86,11 @@
       "A02_024",
       "A02_025",
       "A02_026",
-      "A02_027"
+      "A02_027",
+      "A02_028",
+      "A02_029",
+      "A02_030",
+      "A02_031"
      ],
      "stage": "bus"
     },
@@ -99,10 +104,6 @@
      "label": "Reach the military barricade",
      "open": [],
      "close": [
-      "A02_028",
-      "A02_029",
-      "A02_030",
-      "A02_031",
       "A02_032",
       "A02_033",
       "A02_034",
@@ -111,7 +112,11 @@
       "A02_037",
       "A02_038",
       "A02_039",
-      "A02_040"
+      "A02_040",
+      "A02_041",
+      "A02_042",
+      "A02_043",
+      "A02_044"
      ],
      "stage": "checkpoint"
     },
@@ -124,20 +129,20 @@
      "boss_name": "Fracture Commander",
      "label": "Take out the big one",
      "open": [
-      "A02_041",
-      "A02_042",
-      "A02_043",
-      "A02_044",
       "A02_045",
       "A02_046",
-      "A02_047"
-     ],
-     "close": [
+      "A02_047",
       "A02_048",
       "A02_049",
       "A02_050",
-      "A02_051",
-      "A02_052"
+      "A02_051"
+     ],
+     "close": [
+      "A02_052",
+      "A02_053",
+      "A02_054",
+      "A02_055",
+      "A02_056"
      ],
      "stage": "checkpoint"
     },
@@ -151,10 +156,6 @@
      "label": "Reach the medical evacuation centre",
      "open": [],
      "close": [
-      "A02_053",
-      "A02_054",
-      "A02_055",
-      "A02_056",
       "A02_057",
       "A02_058",
       "A02_059",
@@ -165,7 +166,11 @@
       "A02_064",
       "A02_065",
       "A02_066",
-      "A02_067"
+      "A02_067",
+      "A02_068",
+      "A02_069",
+      "A02_070",
+      "A02_071"
      ],
      "stage": "medical"
     },
@@ -175,10 +180,6 @@
      "location": "SUBLEVEL RESEARCH COMPLEX 09 — SECURITY RECORDING",
      "kind": "cutscene",
      "open": [
-      "A02_068",
-      "A02_069",
-      "A02_070",
-      "A02_071",
       "A02_072",
       "A02_073",
       "A02_074",
@@ -198,7 +199,11 @@
       "A02_088",
       "A02_089",
       "A02_090",
-      "A02_091"
+      "A02_091",
+      "A02_092",
+      "A02_093",
+      "A02_094",
+      "A02_095"
      ],
      "close": [],
      "stage": "recording"
@@ -756,17 +761,41 @@
      "stage": "hq_hall"
     },
     {
+     "id": "A05J",
+     "title": "Haven-01",
+     "location": "EXT. HAVEN-01 — THE HARBOR FLATS · DUSK",
+     "kind": "talk",
+     "who": "COLE",
+     "start": "nexus-harbor",
+     "label": "Find Captain Cole at Haven-01",
+     "open": [
+      "A05_051",
+      "A05_052",
+      "A05_053"
+     ],
+     "close": [
+      "A05_054",
+      "A05_055",
+      "A05_056",
+      "A05_057",
+      "A05_058",
+      "A05_059",
+      "A05_060"
+     ],
+     "stage": "haven"
+    },
+    {
      "id": "A05I",
      "title": "The Final Transmission",
      "location": "UNKNOWN DIMENSIONAL STRUCTURE",
      "kind": "cutscene",
      "open": [
-      "A05_051",
-      "A05_052",
-      "A05_053",
-      "A05_054",
-      "A05_055",
-      "A05_056"
+      "A05_061",
+      "A05_062",
+      "A05_063",
+      "A05_064",
+      "A05_065",
+      "A05_066"
      ],
      "close": [],
      "stage": "void"
@@ -935,7 +964,16 @@
       "A06_064",
       "A06_065",
       "A06_066",
-      "A06_067"
+      "A06_067",
+      "A06_068",
+      "A06_069",
+      "A06_070",
+      "A06_071",
+      "A06_072",
+      "A06_073",
+      "A06_074",
+      "A06_075",
+      "A06_076"
      ],
      "close": [],
      "stage": "command_post"
@@ -946,13 +984,13 @@
      "location": "GLOBAL EMERGENCY BROADCAST",
      "kind": "cutscene",
      "open": [
-      "A06_068",
-      "A06_069",
-      "A06_070",
-      "A06_071",
-      "A06_072",
-      "A06_073",
-      "A06_074"
+      "A06_077",
+      "A06_078",
+      "A06_079",
+      "A06_080",
+      "A06_081",
+      "A06_082",
+      "A06_083"
      ],
      "close": [],
      "stage": "broadcast"
@@ -1135,7 +1173,10 @@
       "A07_080",
       "A07_081",
       "A07_082",
-      "A07_083"
+      "A07_083",
+      "A07_084",
+      "A07_085",
+      "A07_086"
      ],
      "close": [],
      "stage": "crater"
@@ -1274,21 +1315,22 @@
      "location": "INT. ASCENDANCY TOWER — THE CROWN FLOOR",
      "kind": "boss",
      "boss": "ascendant-construct",
-     "boss_name": "The Ascendant Construct",
-     "label": "Bring down Crane's construct",
+     "boss_name": "The Relay Guardian",
+     "label": "Bring down the Relay Guardian",
      "open": [
       "A08_053",
       "A08_054",
       "A08_055",
       "A08_056",
-      "A08_057"
+      "A08_057",
+      "A08_058"
      ],
      "close": [
-      "A08_058",
       "A08_059",
       "A08_060",
       "A08_061",
-      "A08_062"
+      "A08_062",
+      "A08_063"
      ],
      "stage": "chamber"
     },
@@ -1298,7 +1340,6 @@
      "location": "EXT. ASCENDANCY TOWER ROOF — DAWN",
      "kind": "cutscene",
      "open": [
-      "A08_063",
       "A08_064",
       "A08_065",
       "A08_066",
@@ -1307,7 +1348,9 @@
       "A08_069",
       "A08_070",
       "A08_071",
-      "A08_072"
+      "A08_072",
+      "A08_073",
+      "A08_074"
      ],
      "close": [],
      "stage": "balcony"
@@ -1454,10 +1497,93 @@
       "A09_061",
       "A09_062",
       "A09_063",
-      "A09_064"
+      "A09_064",
+      "A09_065"
      ],
      "close": [],
      "stage": "command_post"
+    },
+    {
+     "id": "A09G",
+     "title": "The Outer Door",
+     "location": "INT. THE ASHEN ARCHIVE — BENEATH THE DAIS",
+     "kind": "reach",
+     "start": "nexus-central-plaza",
+     "label": "Go down through the outer door",
+     "open": [
+      "A09_066",
+      "A09_067",
+      "A09_068",
+      "A09_069"
+     ],
+     "close": [
+      "A09_070",
+      "A09_071",
+      "A09_072"
+     ],
+     "stage": "archive"
+    },
+    {
+     "id": "A09H",
+     "title": "Aetherion",
+     "location": "AETHERION — THE CITY OF WHITE STONE",
+     "kind": "cutscene",
+     "open": [
+      "A09_073",
+      "A09_074",
+      "A09_075",
+      "A09_076"
+     ],
+     "close": [],
+     "stage": "sanctuary"
+    },
+    {
+     "id": "A09I",
+     "title": "The Outer Seal",
+     "location": "AETHERION — THE OUTER RING OF THE FIRST SEAL",
+     "kind": "boss",
+     "boss": "outer-seal-guardian",
+     "boss_name": "The Outer Seal Guardian",
+     "label": "Get past the Outer Seal Guardian",
+     "open": [
+      "A09_077",
+      "A09_078",
+      "A09_079",
+      "A09_080"
+     ],
+     "close": [
+      "A09_081"
+     ],
+     "stage": "sanctuary"
+    },
+    {
+     "id": "A09J",
+     "title": "The First Keeper",
+     "location": "AETHERION — BEFORE THE FIRST SEAL",
+     "kind": "cutscene",
+     "open": [
+      "A09_082",
+      "A09_083",
+      "A09_084",
+      "A09_085",
+      "A09_086",
+      "A09_087",
+      "A09_088",
+      "A09_089",
+      "A09_090",
+      "A09_091",
+      "A09_092",
+      "A09_093",
+      "A09_094",
+      "A09_095",
+      "A09_096",
+      "A09_097",
+      "A09_098",
+      "A09_099",
+      "A09_100"
+     ],
+     "close": [],
+     "stage": "sanctuary"
     }
    ]
   },
@@ -1466,31 +1592,102 @@
    "title": "The First War",
    "region": "Nexus City",
    "world": "nexus",
-   "beat": "Playable memory / the Covenant's last stand / revelation",
+   "beat": "Combined offensive / the Harbinger returns / the First Seal / playable memory",
    "chapter": [
     1,
     "The Aftershock"
    ],
    "chapters": [
     {
-     "id": "A10A",
-     "title": "The Memory Gate",
-     "location": "INT. THE ASHEN ARCHIVE — THE DAIS",
-     "kind": "reach",
+     "id": "A10P",
+     "title": "First Light",
+     "location": "EXT. OLD QUARTER — THE ALLIED LINE · DAWN",
+     "kind": "cutscene",
      "start": "nexus-central-plaza",
-     "label": "Stand on the seal",
      "open": [
       "A10_001",
       "A10_002",
       "A10_003",
       "A10_004",
       "A10_005",
-      "A10_006"
-     ],
-     "close": [
+      "A10_006",
       "A10_007"
      ],
-     "stage": "archive"
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A10Q",
+     "title": "Break the Line",
+     "location": "EXT. OLD QUARTER — THE ENEMY LINE",
+     "kind": "kills",
+     "amount": 8,
+     "label": "Break through the enemy line",
+     "open": [
+      "A10_008",
+      "A10_009"
+     ],
+     "close": [
+      "A10_010"
+     ],
+     "stage": "street_battle"
+    },
+    {
+     "id": "A10R",
+     "title": "The Siege Pylons",
+     "location": "EXT. OLD QUARTER — THE SHIELD WALL",
+     "kind": "core",
+     "amount": 3,
+     "label": "Destroy the three siege pylons",
+     "open": [
+      "A10_011"
+     ],
+     "close": [
+      "A10_012",
+      "A10_013"
+     ],
+     "stage": "street_battle"
+    },
+    {
+     "id": "A10S",
+     "title": "The Harbinger Returns",
+     "location": "EXT. THE OLD QUARTER CRATER",
+     "kind": "boss",
+     "boss": "harbinger",
+     "boss_name": "The Harbinger",
+     "label": "Stop the Harbinger reaching the First Seal",
+     "open": [
+      "A10_014",
+      "A10_015",
+      "A10_016",
+      "A10_017"
+     ],
+     "close": [
+      "A10_018",
+      "A10_019",
+      "A10_020",
+      "A10_021"
+     ],
+     "stage": "crater"
+    },
+    {
+     "id": "A10A",
+     "title": "The First Seal",
+     "location": "AETHERION — THE FIRST SEAL",
+     "kind": "reach",
+     "label": "Stand on the seal",
+     "open": [
+      "A10_022",
+      "A10_023",
+      "A10_024",
+      "A10_025",
+      "A10_026",
+      "A10_027"
+     ],
+     "close": [
+      "A10_028"
+     ],
+     "stage": "sanctuary"
     },
     {
      "id": "A10B",
@@ -1498,20 +1695,20 @@
      "location": "MEMORY — THE FIRST SANCTUARY, AETHERION",
      "kind": "cutscene",
      "open": [
-      "A10_008",
-      "A10_009",
-      "A10_010",
-      "A10_011",
-      "A10_012",
-      "A10_013",
-      "A10_014",
-      "A10_015",
-      "A10_016",
-      "A10_017",
-      "A10_018",
-      "A10_019",
-      "A10_020",
-      "A10_021"
+      "A10_029",
+      "A10_030",
+      "A10_031",
+      "A10_032",
+      "A10_033",
+      "A10_034",
+      "A10_035",
+      "A10_036",
+      "A10_037",
+      "A10_038",
+      "A10_039",
+      "A10_040",
+      "A10_041",
+      "A10_042"
      ],
      "close": [],
      "stage": "sanctuary"
@@ -1524,13 +1721,13 @@
      "amount": 60,
      "label": "Hold the sanctuary with the keepers",
      "open": [
-      "A10_022",
-      "A10_023",
-      "A10_024"
+      "A10_043",
+      "A10_044",
+      "A10_045"
      ],
      "close": [
-      "A10_025",
-      "A10_026"
+      "A10_046",
+      "A10_047"
      ],
      "stage": "sanctuary"
     },
@@ -1543,12 +1740,12 @@
      "boss_name": "Vael Turog, the Severant",
      "label": "Stand against Vael Turog",
      "open": [
-      "A10_027",
-      "A10_028",
-      "A10_029"
+      "A10_048",
+      "A10_049",
+      "A10_050"
      ],
      "close": [
-      "A10_030"
+      "A10_051"
      ],
      "stage": "sanctuary"
     },
@@ -1558,47 +1755,52 @@
      "location": "MEMORY — THE GATE",
      "kind": "cutscene",
      "open": [
-      "A10_031",
-      "A10_032",
-      "A10_033",
-      "A10_034",
-      "A10_035",
-      "A10_036",
-      "A10_037",
-      "A10_038",
-      "A10_039",
-      "A10_040",
-      "A10_041"
+      "A10_052",
+      "A10_053",
+      "A10_054",
+      "A10_055",
+      "A10_056",
+      "A10_057",
+      "A10_058",
+      "A10_059",
+      "A10_060",
+      "A10_061",
+      "A10_062"
      ],
      "close": [],
      "stage": "sanctuary",
      "acts": {
-      "A10_039": "seal"
+      "A10_060": "seal"
      }
     },
     {
      "id": "A10F",
      "title": "Waking",
-     "location": "INT. THE ASHEN ARCHIVE — THE DAIS",
+     "location": "AETHERION — THE FIRST SEAL",
      "kind": "cutscene",
      "open": [
-      "A10_042",
-      "A10_043",
-      "A10_044",
-      "A10_045",
-      "A10_046",
-      "A10_047",
-      "A10_048",
-      "A10_049",
-      "A10_050",
-      "A10_051",
-      "A10_052",
-      "A10_053",
-      "A10_054",
-      "A10_055"
+      "A10_063",
+      "A10_064",
+      "A10_065",
+      "A10_066",
+      "A10_067",
+      "A10_068",
+      "A10_069",
+      "A10_070",
+      "A10_071",
+      "A10_072",
+      "A10_073",
+      "A10_074",
+      "A10_075",
+      "A10_076",
+      "A10_077",
+      "A10_078",
+      "A10_079",
+      "A10_080",
+      "A10_081"
      ],
      "close": [],
-     "stage": "memory"
+     "stage": "sanctuary"
     }
    ]
   },
@@ -7068,383 +7270,407 @@
   {
    "id": "A02_028",
    "mission": "02",
-   "speaker": "VOSS",
-   "text": "Stop right there! Identify yourself!"
+   "speaker": "PLAYER",
+   "text": "They keep coming straight for me. Why?"
   },
   {
    "id": "A02_029",
    "mission": "02",
-   "speaker": "PLAYER",
-   "text": "I'm not your enemy."
+   "speaker": "NOVA",
+   "text": "I don't know yet. Whatever crossed over is reacting to your presence."
   },
   {
    "id": "A02_030",
    "mission": "02",
-   "speaker": "VOSS",
-   "text": "That's what everyone says until one of those things starts wearing their face."
+   "speaker": "PLAYER",
+   "text": "You're going to have to give me better answers."
   },
   {
    "id": "A02_031",
    "mission": "02",
-   "speaker": "PLAYER",
-   "text": "I've been helping civilians get out."
+   "speaker": "NOVA",
+   "text": "Parts of me are missing. I'm trying to remember who I was."
   },
   {
    "id": "A02_032",
    "mission": "02",
    "speaker": "VOSS",
-   "text": "You survived the initial event?"
+   "text": "Stop right there! Identify yourself!"
   },
   {
    "id": "A02_033",
    "mission": "02",
    "speaker": "PLAYER",
-   "text": "Apparently."
+   "text": "I'm not your enemy."
   },
   {
    "id": "A02_034",
    "mission": "02",
    "speaker": "VOSS",
-   "text": "Then you're either incredibly lucky or something happened to you."
+   "text": "That's what everyone says until one of those things starts wearing their face."
   },
   {
    "id": "A02_035",
+   "mission": "02",
+   "speaker": "PLAYER",
+   "text": "I've been helping civilians get out."
+  },
+  {
+   "id": "A02_036",
+   "mission": "02",
+   "speaker": "VOSS",
+   "text": "You survived the initial event?"
+  },
+  {
+   "id": "A02_037",
+   "mission": "02",
+   "speaker": "PLAYER",
+   "text": "Apparently."
+  },
+  {
+   "id": "A02_038",
+   "mission": "02",
+   "speaker": "VOSS",
+   "text": "Then you're either incredibly lucky or something happened to you."
+  },
+  {
+   "id": "A02_039",
    "mission": "02",
    "speaker": "NOVA",
    "text": "Operator, this individual has access to military command networks."
   },
   {
-   "id": "A02_036",
+   "id": "A02_040",
    "mission": "02",
    "speaker": "PLAYER",
    "text": "Can you identify him?"
   },
   {
-   "id": "A02_037",
+   "id": "A02_041",
    "mission": "02",
    "speaker": "NOVA",
    "text": "Commander Elias Voss. Frontier Defense Initiative."
   },
   {
-   "id": "A02_038",
+   "id": "A02_042",
    "mission": "02",
    "speaker": "MILITARY RADIO",
    "text": "Command, this is Outpost Seven! We're under attack! Repeat, we're under attack!"
   },
   {
-   "id": "A02_039",
+   "id": "A02_043",
    "mission": "02",
    "speaker": "VOSS",
    "text": "Everyone, defensive positions! Move!"
   },
   {
-   "id": "A02_040",
+   "id": "A02_044",
    "mission": "02",
    "speaker": "VOSS",
    "text": "You wanted to help? Here's your chance."
   },
   {
-   "id": "A02_041",
+   "id": "A02_045",
    "mission": "02",
    "speaker": "VOSS",
    "text": "What the hell are those things?"
   },
   {
-   "id": "A02_042",
+   "id": "A02_046",
    "mission": "02",
    "speaker": "PLAYER",
    "text": "You tell me. You're the military."
   },
   {
-   "id": "A02_043",
+   "id": "A02_047",
    "mission": "02",
    "speaker": "VOSS",
    "text": "We've been shooting at them for twenty minutes. Nothing seems to work!"
   },
   {
-   "id": "A02_044",
+   "id": "A02_048",
    "mission": "02",
    "speaker": "NOVA",
    "text": "Operator, the larger entity appears to be coordinating the smaller hostiles."
   },
   {
-   "id": "A02_045",
+   "id": "A02_049",
    "mission": "02",
    "speaker": "PLAYER",
    "text": "You mean it's commanding them?"
   },
   {
-   "id": "A02_046",
+   "id": "A02_050",
    "mission": "02",
    "speaker": "NOVA",
    "text": "Affirmative."
   },
   {
-   "id": "A02_047",
+   "id": "A02_051",
    "mission": "02",
    "speaker": "VOSS",
    "text": "You heard that? Take out the big one!"
   },
   {
-   "id": "A02_048",
+   "id": "A02_052",
    "mission": "02",
    "speaker": "NOVA",
    "text": "This is not random biological mutation."
   },
   {
-   "id": "A02_049",
+   "id": "A02_053",
    "mission": "02",
    "speaker": "PLAYER",
    "text": "Then what is it?"
   },
   {
-   "id": "A02_050",
+   "id": "A02_054",
    "mission": "02",
    "speaker": "NOVA",
    "text": "Technology."
   },
   {
-   "id": "A02_051",
+   "id": "A02_055",
    "mission": "02",
    "speaker": "PLAYER",
    "text": "Technology? From where?"
   },
   {
-   "id": "A02_052",
+   "id": "A02_056",
    "mission": "02",
    "speaker": "NOVA",
    "text": "Unknown."
   },
   {
-   "id": "A02_053",
+   "id": "A02_057",
    "mission": "02",
    "speaker": "SERAPHINE",
    "text": "You. You're the one who survived the first wave?"
   },
   {
-   "id": "A02_054",
+   "id": "A02_058",
    "mission": "02",
    "speaker": "PLAYER",
    "text": "Depends who's asking."
   },
   {
-   "id": "A02_055",
+   "id": "A02_059",
    "mission": "02",
    "speaker": "SERAPHINE",
    "text": "Dr. Seraphine Vale. Fracture research division."
   },
   {
-   "id": "A02_056",
+   "id": "A02_060",
    "mission": "02",
    "speaker": "PLAYER",
    "text": "You study those things?"
   },
   {
-   "id": "A02_057",
+   "id": "A02_061",
    "mission": "02",
    "speaker": "SERAPHINE",
    "text": "I studied the energy signatures before today."
   },
   {
-   "id": "A02_058",
+   "id": "A02_062",
    "mission": "02",
    "speaker": "PLAYER",
    "text": "Before today?"
   },
   {
-   "id": "A02_059",
+   "id": "A02_063",
    "mission": "02",
    "speaker": "SERAPHINE",
    "text": "We've been detecting anomalies for months."
   },
   {
-   "id": "A02_060",
+   "id": "A02_064",
    "mission": "02",
    "speaker": "PLAYER",
    "text": "And nobody thought to tell the public?"
   },
   {
-   "id": "A02_061",
+   "id": "A02_065",
    "mission": "02",
    "speaker": "SERAPHINE",
    "text": "We didn't know what they were."
   },
   {
-   "id": "A02_062",
+   "id": "A02_066",
    "mission": "02",
    "speaker": "PLAYER",
    "text": "That's convenient."
   },
   {
-   "id": "A02_063",
+   "id": "A02_067",
    "mission": "02",
    "speaker": "SERAPHINE",
    "text": "There is something you need to understand. The event that destroyed this city wasn't the beginning."
   },
   {
-   "id": "A02_064",
+   "id": "A02_068",
    "mission": "02",
    "speaker": "PLAYER",
    "text": "What do you mean?"
   },
   {
-   "id": "A02_065",
+   "id": "A02_069",
    "mission": "02",
    "speaker": "SERAPHINE",
    "text": "Something opened the door."
   },
   {
-   "id": "A02_066",
+   "id": "A02_070",
    "mission": "02",
    "speaker": "PLAYER",
    "text": "And what's on the other side?"
   },
   {
-   "id": "A02_067",
+   "id": "A02_071",
    "mission": "02",
    "speaker": "SERAPHINE",
    "text": "That's what I'm afraid we're about to find out."
   },
   {
-   "id": "A02_068",
+   "id": "A02_072",
    "mission": "02",
    "speaker": "NOVA",
    "text": "Operator, I have located an active signal beneath Nexus City."
   },
   {
-   "id": "A02_069",
+   "id": "A02_073",
    "mission": "02",
    "speaker": "PLAYER",
    "text": "Another survivor?"
   },
   {
-   "id": "A02_070",
+   "id": "A02_074",
    "mission": "02",
    "speaker": "NOVA",
    "text": "Negative."
   },
   {
-   "id": "A02_071",
+   "id": "A02_075",
    "mission": "02",
    "speaker": "PLAYER",
    "text": "Then what?"
   },
   {
-   "id": "A02_072",
+   "id": "A02_076",
    "mission": "02",
    "speaker": "NOVA",
    "text": "A research facility."
   },
   {
-   "id": "A02_073",
+   "id": "A02_077",
    "mission": "02",
    "speaker": "SERAPHINE",
    "text": "Which facility?"
   },
   {
-   "id": "A02_074",
+   "id": "A02_078",
    "mission": "02",
    "speaker": "NOVA",
    "text": "Sublevel Research Complex 09."
   },
   {
-   "id": "A02_075",
+   "id": "A02_079",
    "mission": "02",
    "speaker": "SERAPHINE",
    "text": "That's impossible."
   },
   {
-   "id": "A02_076",
+   "id": "A02_080",
    "mission": "02",
    "speaker": "PLAYER",
    "text": "Why?"
   },
   {
-   "id": "A02_077",
+   "id": "A02_081",
    "mission": "02",
    "speaker": "SERAPHINE",
    "text": "Because that facility was sealed six months ago."
   },
   {
-   "id": "A02_078",
+   "id": "A02_082",
    "mission": "02",
    "speaker": "PLAYER",
    "text": "What were they researching?"
   },
   {
-   "id": "A02_079",
+   "id": "A02_083",
    "mission": "02",
    "speaker": "SERAPHINE",
    "text": "The Fractures."
   },
   {
-   "id": "A02_080",
+   "id": "A02_084",
    "mission": "02",
    "speaker": "PLAYER",
    "text": "You said nobody knew what they were."
   },
   {
-   "id": "A02_081",
+   "id": "A02_085",
    "mission": "02",
    "speaker": "SERAPHINE",
    "text": "I said we didn't understand them."
   },
   {
-   "id": "A02_082",
+   "id": "A02_086",
    "mission": "02",
    "speaker": "SERAPHINE",
    "text": "There's a difference."
   },
   {
-   "id": "A02_083",
+   "id": "A02_087",
    "mission": "02",
    "speaker": "SCIENTIST",
    "text": "Day 184. The signal has changed again."
   },
   {
-   "id": "A02_084",
+   "id": "A02_088",
    "mission": "02",
    "speaker": "SCIENTIST",
    "text": "We've confirmed that the energy signature is responding to human consciousness."
   },
   {
-   "id": "A02_085",
+   "id": "A02_089",
    "mission": "02",
    "speaker": "SCIENTIST",
    "text": "No... no, that's not possible."
   },
   {
-   "id": "A02_086",
+   "id": "A02_090",
    "mission": "02",
    "speaker": "SCIENTIST",
    "text": "If anyone finds this recording, listen carefully."
   },
   {
-   "id": "A02_087",
+   "id": "A02_091",
    "mission": "02",
    "speaker": "SCIENTIST",
    "text": "It knew we were coming."
   },
   {
-   "id": "A02_088",
+   "id": "A02_092",
    "mission": "02",
    "speaker": "NOVA",
    "text": "Operator..."
   },
   {
-   "id": "A02_089",
+   "id": "A02_093",
    "mission": "02",
    "speaker": "PLAYER",
    "text": "What?"
   },
   {
-   "id": "A02_090",
+   "id": "A02_094",
    "mission": "02",
    "speaker": "NOVA",
    "text": "I've found something."
   },
   {
-   "id": "A02_091",
+   "id": "A02_095",
    "mission": "02",
    "speaker": "NOVA",
    "text": "I don't think we were the first civilization to encounter this."
@@ -8820,35 +9046,95 @@
   {
    "id": "A05_051",
    "mission": "05",
+   "speaker": "NOVA",
+   "text": "Commander Voss is routing every evacuee in the district to one place. A walled settlement on the harbor flats. Haven-01."
+  },
+  {
+   "id": "A05_052",
+   "mission": "05",
+   "speaker": "VOSS",
+   "text": "Eighteen thousand people behind a wall we built in two days. If they're hunting the sixth, they'll come where the people are."
+  },
+  {
+   "id": "A05_053",
+   "mission": "05",
+   "speaker": "VOSS",
+   "text": "Go and meet the man holding that wall. Captain Cole. Don't let him scare you off."
+  },
+  {
+   "id": "A05_054",
+   "mission": "05",
+   "speaker": "COLE",
+   "text": "So you're the one who walked out of the breach."
+  },
+  {
+   "id": "A05_055",
+   "mission": "05",
+   "speaker": "COLE",
+   "text": "You made it through the breach. That makes you useful. But don't mistake survival for being ready."
+  },
+  {
+   "id": "A05_056",
+   "mission": "05",
+   "speaker": "PLAYER",
+   "text": "I didn't ask for any of this."
+  },
+  {
+   "id": "A05_057",
+   "mission": "05",
+   "speaker": "COLE",
+   "text": "Neither did the people behind those walls. They're counting on us anyway."
+  },
+  {
+   "id": "A05_058",
+   "mission": "05",
+   "speaker": "COLE",
+   "text": "Get some sleep in the barracks. Tomorrow I'll walk you along the northern wall. It's the part I worry about."
+  },
+  {
+   "id": "A05_059",
+   "mission": "05",
+   "speaker": "NOVA",
+   "text": "Haven-01's long-range sensors are logging something far out on the northern plain. Small. Distant. Probably nothing."
+  },
+  {
+   "id": "A05_060",
+   "mission": "05",
+   "speaker": "COLE",
+   "text": "Probably. Out here, 'probably' is how it always starts."
+  },
+  {
+   "id": "A05_061",
+   "mission": "05",
    "speaker": "SECOND FIGURE",
    "text": "The sixth has awakened."
   },
   {
-   "id": "A05_052",
+   "id": "A05_062",
    "mission": "05",
    "speaker": "UNKNOWN FIGURE",
    "text": "Yes."
   },
   {
-   "id": "A05_053",
+   "id": "A05_063",
    "mission": "05",
    "speaker": "SECOND FIGURE",
    "text": "Then the Covenant must be restored."
   },
   {
-   "id": "A05_054",
+   "id": "A05_064",
    "mission": "05",
    "speaker": "UNKNOWN FIGURE",
    "text": "Not yet. The vessel is incomplete."
   },
   {
-   "id": "A05_055",
+   "id": "A05_065",
    "mission": "05",
    "speaker": "SECOND FIGURE",
    "text": "And the five?"
   },
   {
-   "id": "A05_056",
+   "id": "A05_066",
    "mission": "05",
    "speaker": "UNKNOWN FIGURE",
    "text": "They must remember who they were."
@@ -9258,41 +9544,95 @@
   {
    "id": "A06_068",
    "mission": "06",
+   "speaker": "VOSS",
+   "text": "And the one in the crown?"
+  },
+  {
+   "id": "A06_069",
+   "mission": "06",
+   "speaker": "PLAYER",
+   "text": "Gone. It wasn't running. It said 'not yet'."
+  },
+  {
+   "id": "A06_070",
+   "mission": "06",
+   "speaker": "VOSS",
+   "text": "Then it's coming back."
+  },
+  {
+   "id": "A06_071",
+   "mission": "06",
+   "speaker": "PLAYER",
+   "text": "NOVA. That thing. You knew it."
+  },
+  {
+   "id": "A06_072",
+   "mission": "06",
+   "speaker": "NOVA",
+   "text": "I have seen its signature before."
+  },
+  {
+   "id": "A06_073",
+   "mission": "06",
+   "speaker": "PLAYER",
+   "text": "Where?"
+  },
+  {
+   "id": "A06_074",
+   "mission": "06",
+   "speaker": "NOVA",
+   "text": "I can't access the memory."
+  },
+  {
+   "id": "A06_075",
+   "mission": "06",
+   "speaker": "PLAYER",
+   "text": "You're telling me you know something and can't remember it?"
+  },
+  {
+   "id": "A06_076",
+   "mission": "06",
+   "speaker": "NOVA",
+   "text": "I'm telling you that whatever I was before this... it knew."
+  },
+  {
+   "id": "A06_077",
+   "mission": "06",
    "speaker": "GLOBAL BROADCAST",
    "text": "Attention. All surviving settlements. This is an international emergency transmission. Multiple Fracture incursions have been confirmed across the planet. All remaining military organizations are ordered to establish defensive positions."
   },
   {
-   "id": "A06_069",
+   "id": "A06_078",
    "mission": "06",
    "speaker": "UNKNOWN RULER",
    "text": "Did you find the sixth?"
   },
   {
-   "id": "A06_070",
+   "id": "A06_079",
    "mission": "06",
    "speaker": "THE HARBINGER",
    "text": "Yes."
   },
   {
-   "id": "A06_071",
+   "id": "A06_080",
    "mission": "06",
    "speaker": "UNKNOWN RULER",
    "text": "And the five?"
   },
   {
-   "id": "A06_072",
+   "id": "A06_081",
    "mission": "06",
    "speaker": "THE HARBINGER",
    "text": "Still scattered."
   },
   {
-   "id": "A06_073",
+   "id": "A06_082",
    "mission": "06",
    "speaker": "UNKNOWN RULER",
    "text": "Then the First War will continue. Prepare the Covenant."
   },
   {
-   "id": "A06_074",
+   "id": "A06_083",
    "mission": "06",
    "speaker": "UNKNOWN RULER",
    "text": "The old world is ending."
@@ -9774,23 +10114,41 @@
   {
    "id": "A07_080",
    "mission": "07",
+   "speaker": "NOVA",
+   "text": "This wasn't an invasion of opportunity."
+  },
+  {
+   "id": "A07_081",
+   "mission": "07",
+   "speaker": "PLAYER",
+   "text": "They came here for something."
+  },
+  {
+   "id": "A07_082",
+   "mission": "07",
+   "speaker": "NOVA",
+   "text": "No. They came here for someone."
+  },
+  {
+   "id": "A07_083",
+   "mission": "07",
    "speaker": "UNKNOWN FIGURE",
    "text": "The sanctuary has remembered."
   },
   {
-   "id": "A07_081",
+   "id": "A07_084",
    "mission": "07",
    "speaker": "SECOND FIGURE",
    "text": "Then the sixth will remember too."
   },
   {
-   "id": "A07_082",
+   "id": "A07_085",
    "mission": "07",
    "speaker": "UNKNOWN FIGURE",
    "text": "Not if the keepers reach them first."
   },
   {
-   "id": "A07_083",
+   "id": "A07_086",
    "mission": "07",
    "speaker": "UNKNOWN FIGURE",
    "text": "Find the first keeper."
@@ -10135,94 +10493,106 @@
    "id": "A08_057",
    "mission": "08",
    "speaker": "CRANE",
-   "text": "Nothing is anyone's anymore. Meet my answer to the end of the world."
+   "text": "Nothing is anyone's anymore. The Spire relay hears every frequency on this continent, and the core is wired into it."
   },
   {
    "id": "A08_058",
    "mission": "08",
    "speaker": "CRANE",
-   "text": "Enough! Enough. It's yours."
+   "text": "Its guardian is my answer to the end of the world."
   },
   {
    "id": "A08_059",
+   "mission": "08",
+   "speaker": "CRANE",
+   "text": "Enough! Enough. It's yours."
+  },
+  {
+   "id": "A08_060",
    "mission": "08",
    "speaker": "PLAYER",
    "text": "Who opened the vault for you?"
   },
   {
-   "id": "A08_060",
+   "id": "A08_061",
    "mission": "08",
    "speaker": "CRANE",
    "text": "Nobody opened it for me. I came for the core, yes. But someone was already inside when we arrived."
   },
   {
-   "id": "A08_061",
+   "id": "A08_062",
    "mission": "08",
    "speaker": "NOVA",
    "text": "The vault logs were erased at 3:12 AM. Your team breached at 3:20."
   },
   {
-   "id": "A08_062",
+   "id": "A08_063",
    "mission": "08",
    "speaker": "CRANE",
    "text": "You see? I'm a thief, Operator. Not the only one."
   },
   {
-   "id": "A08_063",
+   "id": "A08_064",
    "mission": "08",
    "speaker": "VOSS",
    "text": "Rainer's cell is empty. The guard on duty doesn't remember his own shift."
   },
   {
-   "id": "A08_064",
+   "id": "A08_065",
    "mission": "08",
    "speaker": "PLAYER",
    "text": "Doesn't remember?"
   },
   {
-   "id": "A08_065",
+   "id": "A08_066",
    "mission": "08",
    "speaker": "SERAPHINE",
    "text": "Memory erasure. Clean. Professional. Whoever took Rainer also opened the vault."
   },
   {
-   "id": "A08_066",
+   "id": "A08_067",
    "mission": "08",
    "speaker": "WARD",
    "text": "The Free Operators are pulling out of the joint command. The Ascendancy is denying everything. Three days into the end of the world and the alliance is already ash."
   },
   {
-   "id": "A08_067",
+   "id": "A08_068",
    "mission": "08",
    "speaker": "KAEL",
    "text": "There never was an alliance, Director. There was a broadcast and a lot of scared people standing in the same room."
   },
   {
-   "id": "A08_068",
-   "mission": "08",
-   "speaker": "NOVA",
-   "text": "I have restored part of the core. It contains a list. Five names, recorded in a script older than any human language."
-  },
-  {
    "id": "A08_069",
    "mission": "08",
-   "speaker": "PLAYER",
-   "text": "The five keepers."
+   "speaker": "NOVA",
+   "text": "When the guardian fell, the core was still wired into the Spire relay. The whole network woke for eleven seconds."
   },
   {
    "id": "A08_070",
    "mission": "08",
    "speaker": "NOVA",
-   "text": "And coordinates. The first points to Eldergrove, in the Verdant Forest."
+   "text": "It was enough. The core contains a list. Five names, recorded in a script older than any human language."
   },
   {
    "id": "A08_071",
+   "mission": "08",
+   "speaker": "PLAYER",
+   "text": "The five keepers."
+  },
+  {
+   "id": "A08_072",
+   "mission": "08",
+   "speaker": "NOVA",
+   "text": "And one place the relays have never heard of. Aetherion. The first sanctuary. Its signal is coming from beneath the Old Quarter crater."
+  },
+  {
+   "id": "A08_073",
    "mission": "08",
    "speaker": "SERAPHINE",
    "text": "Then that's where we go. Before whoever erased that guard gets there first."
   },
   {
-   "id": "A08_072",
+   "id": "A08_074",
    "mission": "08",
    "speaker": "CRANE",
    "text": "Take my advice, Operator. When you find the first keeper, don't ask them what they remember. Ask them what they were made to forget."
@@ -10579,7 +10949,7 @@
    "id": "A09_059",
    "mission": "09",
    "speaker": "KAEL",
-   "text": "My people know the Eldergrove trails. Rangers still run the village up there."
+   "text": "My people dug half the Old Quarter out after the siege. If there's a way down past that archive, they've seen the cracks."
   },
   {
    "id": "A09_060",
@@ -10603,343 +10973,715 @@
    "id": "A09_063",
    "mission": "09",
    "speaker": "NOVA",
-   "text": "Before we go. There is something in the archive I have not shown anyone. A memory, sealed to the sixth signature. I believe it will only open for you."
+   "text": "Before we go. There is a door beneath the archive dais that would not open for me. It is keyed to the sixth signature."
   },
   {
    "id": "A09_064",
+   "mission": "09",
+   "speaker": "NOVA",
+   "text": "The relay signal from Aetherion comes from the other side of it."
+  },
+  {
+   "id": "A09_065",
    "mission": "09",
    "speaker": "PLAYER",
    "text": "Then let's open it."
   },
   {
+   "id": "A09_066",
+   "mission": "09",
+   "speaker": "SERAPHINE",
+   "text": "These stairs weren't here last time."
+  },
+  {
+   "id": "A09_067",
+   "mission": "09",
+   "speaker": "NOVA",
+   "text": "They were. They were waiting for a key. You."
+  },
+  {
+   "id": "A09_068",
+   "mission": "09",
+   "speaker": "PLAYER",
+   "text": "Where do they go?"
+  },
+  {
+   "id": "A09_069",
+   "mission": "09",
+   "speaker": "NOVA",
+   "text": "Down. And then somewhere that is not down."
+  },
+  {
+   "id": "A09_070",
+   "mission": "09",
+   "speaker": "NOVA",
+   "text": "Air breathable. Gravity normal. Operator, we are no longer under Nexus City."
+  },
+  {
+   "id": "A09_071",
+   "mission": "09",
+   "speaker": "SERAPHINE",
+   "text": "Then where are we?"
+  },
+  {
+   "id": "A09_072",
+   "mission": "09",
+   "speaker": "NOVA",
+   "text": "The archive's word for it is Aetherion. The first sanctuary."
+  },
+  {
+   "id": "A09_073",
+   "mission": "09",
+   "speaker": "SERAPHINE",
+   "text": "White stone. A whole city of it. It's the place in the recording."
+  },
+  {
+   "id": "A09_074",
+   "mission": "09",
+   "speaker": "PLAYER",
+   "text": "It's empty."
+  },
+  {
+   "id": "A09_075",
+   "mission": "09",
+   "speaker": "NOVA",
+   "text": "Not empty. Asleep. Every structure here is drawing a trickle of power from one point ahead of us."
+  },
+  {
+   "id": "A09_076",
+   "mission": "09",
+   "speaker": "NOVA",
+   "text": "The archive marks it as the First Seal. Something is standing in front of it."
+  },
+  {
+   "id": "A09_077",
+   "mission": "09",
+   "speaker": "OUTER SEAL GUARDIAN",
+   "text": "Breaker. The outer seal remembers your hand."
+  },
+  {
+   "id": "A09_078",
+   "mission": "09",
+   "speaker": "PLAYER",
+   "text": "I'm not here to break anything."
+  },
+  {
+   "id": "A09_079",
+   "mission": "09",
+   "speaker": "OUTER SEAL GUARDIAN",
+   "text": "That is what you said the last time."
+  },
+  {
+   "id": "A09_080",
+   "mission": "09",
+   "speaker": "NOVA",
+   "text": "Its core is fused to the seal's outer ring. Break the ring and it falls."
+  },
+  {
+   "id": "A09_081",
+   "mission": "09",
+   "speaker": "OUTER SEAL GUARDIAN",
+   "text": "The keeper... will judge... what I could not."
+  },
+  {
+   "id": "A09_082",
+   "mission": "09",
+   "speaker": "THE FIRST KEEPER",
+   "text": "So the sixth comes home. A weapon in its hand and a voice in its ear."
+  },
+  {
+   "id": "A09_083",
+   "mission": "09",
+   "speaker": "PLAYER",
+   "text": "Who are you?"
+  },
+  {
+   "id": "A09_084",
+   "mission": "09",
+   "speaker": "THE FIRST KEEPER",
+   "text": "The First Keeper. Or what she left at the door when she went to sleep among you."
+  },
+  {
+   "id": "A09_085",
+   "mission": "09",
+   "speaker": "SERAPHINE",
+   "text": "An echo. Like the recording in the archive."
+  },
+  {
+   "id": "A09_086",
+   "mission": "09",
+   "speaker": "THE FIRST KEEPER",
+   "text": "A promise kept by stone. The Voice who held this seal walks your world without her name."
+  },
+  {
+   "id": "A09_087",
+   "mission": "09",
+   "speaker": "PLAYER",
+   "text": "Then tell me where to find her."
+  },
+  {
+   "id": "A09_088",
+   "mission": "09",
+   "speaker": "THE FIRST KEEPER",
+   "text": "I am sworn not to open my record to the one who broke the Covenant."
+  },
+  {
+   "id": "A09_089",
+   "mission": "09",
+   "speaker": "PLAYER",
+   "text": "I don't remember breaking anything."
+  },
+  {
+   "id": "A09_090",
+   "mission": "09",
+   "speaker": "THE FIRST KEEPER",
+   "text": "Forgetting is not innocence."
+  },
+  {
+   "id": "A09_091",
+   "mission": "09",
+   "speaker": "PLAYER",
+   "text": "Something is hunting the seals. The Harbinger. We're here to stop it."
+  },
+  {
+   "id": "A09_092",
+   "mission": "09",
+   "speaker": "THE FIRST KEEPER",
+   "text": "You believe defeating the enemy will end this?"
+  },
+  {
+   "id": "A09_093",
+   "mission": "09",
+   "speaker": "PLAYER",
+   "text": "Isn't that the point?"
+  },
+  {
+   "id": "A09_094",
+   "mission": "09",
+   "speaker": "THE FIRST KEEPER",
+   "text": "You are fighting what escaped. You haven't yet discovered what opened the door."
+  },
+  {
+   "id": "A09_095",
+   "mission": "09",
+   "speaker": "NOVA",
+   "text": "Operator. The First Seal's resonance is falling. Something on the surface is drawing on it."
+  },
+  {
+   "id": "A09_096",
+   "mission": "09",
+   "speaker": "THE FIRST KEEPER",
+   "text": "The crowned one has found the crater. He means to drain the seal and walk through it with an army behind him."
+  },
+  {
+   "id": "A09_097",
+   "mission": "09",
+   "speaker": "THE FIRST KEEPER",
+   "text": "Hold the seal, sixth. Then perhaps I will show you what you were."
+  },
+  {
+   "id": "A09_098",
+   "mission": "09",
+   "speaker": "VOSS",
+   "text": "Operator, come in! Every hostile in the district just dug in around the Old Quarter crater. Siege pylons, shield walls, the lot."
+  },
+  {
+   "id": "A09_099",
+   "mission": "09",
+   "speaker": "VOSS",
+   "text": "Ward's calling every unit we have left. Kael's people are coming back in. We take that crater at first light."
+  },
+  {
+   "id": "A09_100",
+   "mission": "09",
+   "speaker": "PLAYER",
+   "text": "Then the war starts at dawn."
+  },
+  {
    "id": "A10_001",
    "mission": "10",
-   "speaker": "SERAPHINE",
-   "text": "The dais is warm. It wasn't last time."
+   "speaker": "WARD",
+   "text": "Every unit Frontier Defense has left is on this line. If we lose today, there is no second line."
   },
   {
    "id": "A10_002",
    "mission": "10",
-   "speaker": "NOVA",
-   "text": "The seal is waiting for a biometric match. Yours."
+   "speaker": "KAEL",
+   "text": "Free Operators don't take orders, Director. We take positions. Ours is the east flank."
   },
   {
    "id": "A10_003",
    "mission": "10",
-   "speaker": "PLAYER",
-   "text": "And if this goes wrong?"
+   "speaker": "VOSS",
+   "text": "Three siege pylons are feeding a shield wall around the crater. Knock them out and the wall drops."
   },
   {
    "id": "A10_004",
    "mission": "10",
-   "speaker": "NOVA",
-   "text": "Then I will pull you out. I am fairly confident I can pull you out."
+   "speaker": "SERAPHINE",
+   "text": "And the Harbinger?"
   },
   {
    "id": "A10_005",
    "mission": "10",
-   "speaker": "PLAYER",
-   "text": "Fairly."
+   "speaker": "VOSS",
+   "text": "Somewhere behind the wall. That one's yours, Operator."
   },
   {
    "id": "A10_006",
    "mission": "10",
    "speaker": "NOVA",
-   "text": "Seventy-one percent."
+   "text": "For the record: this is the largest coordinated force assembled since the Fracture."
   },
   {
    "id": "A10_007",
    "mission": "10",
-   "speaker": "ARCHIVE WARDEN",
-   "text": "The sixth asks to remember. The archive permits one memory. Choose nothing. See everything."
+   "speaker": "PLAYER",
+   "text": "Then let's make it count. Move!"
   },
   {
    "id": "A10_008",
    "mission": "10",
-   "speaker": "ILYRA SEN",
-   "text": "They are coming through every gate at once. The Choir has stopped negotiating."
+   "speaker": "VOSS",
+   "text": "All units, advance! Push them back to the pylons!"
   },
   {
    "id": "A10_009",
    "mission": "10",
-   "speaker": "AUREN THALE",
-   "text": "I have mapped eleven breaches. By nightfall there will be forty."
+   "speaker": "KAEL",
+   "text": "East flank's moving. Don't leave us out here alone."
   },
   {
    "id": "A10_010",
    "mission": "10",
-   "speaker": "VAEL TUROG",
-   "text": "Then we do what the Choir asks. We close the possibilities that are failing. We save what can be saved."
+   "speaker": "VOSS",
+   "text": "The line's broken! Pylons are open!"
   },
   {
    "id": "A10_011",
    "mission": "10",
-   "speaker": "ILYRA SEN",
-   "text": "You mean we erase them."
+   "speaker": "NOVA",
+   "text": "Each pylon has an exposed core. Break all three and the shield wall collapses."
   },
   {
    "id": "A10_012",
    "mission": "10",
-   "speaker": "VAEL TUROG",
-   "text": "I mean we stop them from suffering."
+   "speaker": "NOVA",
+   "text": "Shield wall down. The crater is open."
   },
   {
    "id": "A10_013",
    "mission": "10",
-   "speaker": "VEILED SOVEREIGN",
-   "text": "The lock was built to protect this world, Vael. Not to choose which of its futures deserve to exist."
+   "speaker": "SERAPHINE",
+   "text": "Something is coming up out of it."
   },
   {
    "id": "A10_014",
    "mission": "10",
-   "speaker": "THE ECHO",
-   "text": "...the world called Earth is listening... it does not know it is the lock..."
+   "speaker": "THE HARBINGER",
+   "text": "I told you. Not yet. Now it is time."
   },
   {
    "id": "A10_015",
    "mission": "10",
    "speaker": "PLAYER",
-   "text": "Then we don't tell it. We hold the gate."
+   "text": "You're not getting that seal."
   },
   {
    "id": "A10_016",
    "mission": "10",
-   "speaker": "VAEL TUROG",
-   "text": "You always say that. And every time, you are the one who decides when the gate opens."
+   "speaker": "THE HARBINGER",
+   "text": "The seal was ours before your kind learned to make fire. I have only come to take it back."
   },
   {
    "id": "A10_017",
    "mission": "10",
-   "speaker": "VEILED SOVEREIGN",
-   "text": "Because the sixth is the promise. That was the agreement."
+   "speaker": "NOVA",
+   "text": "It is drawing power straight out of the seal. Every second you keep it busy, the seal recovers."
   },
   {
    "id": "A10_018",
    "mission": "10",
-   "speaker": "VAEL TUROG",
-   "text": "Agreements end."
+   "speaker": "THE HARBINGER",
+   "text": "The seal... answers you. Still."
   },
   {
    "id": "A10_019",
    "mission": "10",
-   "speaker": "NOVA",
-   "text": "Operator, this is a reconstruction. I cannot tell which parts are memory and which are the archive guessing."
+   "speaker": "THE HARBINGER",
+   "text": "Enjoy it, sixth. The five are waking, and when they remember, they will remember you."
   },
   {
    "id": "A10_020",
    "mission": "10",
-   "speaker": "PLAYER",
-   "text": "It feels real."
+   "speaker": "NOVA",
+   "text": "It has withdrawn through a Fracture. It is not dead."
   },
   {
    "id": "A10_021",
    "mission": "10",
-   "speaker": "NOVA",
-   "text": "That is what worries me."
+   "speaker": "VOSS",
+   "text": "The enemy's breaking everywhere! Get down there and lock that seal!"
   },
   {
    "id": "A10_022",
    "mission": "10",
-   "speaker": "ILYRA SEN",
-   "text": "Keepers! To the walls!"
+   "speaker": "SERAPHINE",
+   "text": "The dais is warm. It wasn't last time."
   },
   {
    "id": "A10_023",
    "mission": "10",
-   "speaker": "AUREN THALE",
-   "text": "Every map I made says this is where we lose."
+   "speaker": "NOVA",
+   "text": "The seal is waiting for a biometric match. Yours."
   },
   {
    "id": "A10_024",
    "mission": "10",
    "speaker": "PLAYER",
-   "text": "Then draw a new one."
+   "text": "And if this goes wrong?"
   },
   {
    "id": "A10_025",
    "mission": "10",
-   "speaker": "ILYRA SEN",
-   "text": "They're breaking. Hold!"
+   "speaker": "NOVA",
+   "text": "Then I will pull you out. I am fairly confident I can pull you out."
   },
   {
    "id": "A10_026",
    "mission": "10",
-   "speaker": "VAEL TUROG",
-   "text": "No. They're making room. For me."
+   "speaker": "PLAYER",
+   "text": "Fairly."
   },
   {
    "id": "A10_027",
    "mission": "10",
-   "speaker": "VAEL TUROG",
-   "text": "I am sorry. I truly am. Every world you save will end anyway, only slower and in more pain."
+   "speaker": "NOVA",
+   "text": "Seventy-one percent."
   },
   {
    "id": "A10_028",
    "mission": "10",
-   "speaker": "PLAYER",
-   "text": "That's not your choice to make."
+   "speaker": "THE FIRST KEEPER",
+   "text": "You held it. The seal is secure. And it asks the sixth to remember. It permits one memory. Choose nothing. See everything."
   },
   {
    "id": "A10_029",
    "mission": "10",
-   "speaker": "VAEL TUROG",
-   "text": "It was never yours either. Raise your weapon, promise. Let us see if you remember how this ends."
+   "speaker": "ILYRA SEN",
+   "text": "They are coming through every gate at once. The Choir has stopped negotiating."
   },
   {
    "id": "A10_030",
    "mission": "10",
-   "speaker": "VAEL TUROG",
-   "text": "Yes. This is how it ended. You beat me. And then you did the thing none of us could forgive."
+   "speaker": "AUREN THALE",
+   "text": "I have mapped eleven breaches. By nightfall there will be forty."
   },
   {
    "id": "A10_031",
    "mission": "10",
-   "speaker": "VEILED SOVEREIGN",
-   "text": "Don't. If you open it now, the Covenant breaks. All of it."
+   "speaker": "VAEL TUROG",
+   "text": "Then we do what the Choir asks. We close the possibilities that are failing. We save what can be saved."
   },
   {
    "id": "A10_032",
    "mission": "10",
-   "speaker": "PLAYER",
-   "text": "If I don't, the Choir walks through and there's nothing left to protect."
+   "speaker": "ILYRA SEN",
+   "text": "You mean we erase them."
   },
   {
    "id": "A10_033",
    "mission": "10",
-   "speaker": "ILYRA SEN",
-   "text": "There must be another way."
+   "speaker": "VAEL TUROG",
+   "text": "I mean we stop them from suffering."
   },
   {
    "id": "A10_034",
    "mission": "10",
-   "speaker": "PLAYER",
-   "text": "There isn't time for another way."
+   "speaker": "VEILED SOVEREIGN",
+   "text": "The lock was built to protect this world, Vael. Not to choose which of its futures deserve to exist."
   },
   {
    "id": "A10_035",
    "mission": "10",
-   "speaker": "AUREN THALE",
-   "text": "The map is changing. I can't see past this moment. I can't see anything past you."
+   "speaker": "THE ECHO",
+   "text": "...the world called Earth is listening... it does not know it is the lock..."
   },
   {
    "id": "A10_036",
    "mission": "10",
-   "speaker": "VEILED SOVEREIGN",
-   "text": "Then I won't stand here and watch you break it."
+   "speaker": "PLAYER",
+   "text": "Then we don't tell it. We hold the gate."
   },
   {
    "id": "A10_037",
    "mission": "10",
-   "speaker": "ILYRA SEN",
-   "text": "Sovereign! Where are you going?"
+   "speaker": "VAEL TUROG",
+   "text": "You always say that. And every time, you are the one who decides when the gate opens."
   },
   {
    "id": "A10_038",
    "mission": "10",
    "speaker": "VEILED SOVEREIGN",
-   "text": "To someone who can stop this from ever happening again."
+   "text": "Because the sixth is the promise. That was the agreement."
   },
   {
    "id": "A10_039",
    "mission": "10",
-   "speaker": "THE ECHO",
-   "text": "...the lock turns... the sanctuary sleeps... the promise forgets..."
+   "speaker": "VAEL TUROG",
+   "text": "Agreements end."
   },
   {
    "id": "A10_040",
    "mission": "10",
    "speaker": "NOVA",
-   "text": "Operator! The memory is collapsing! I am pulling you out!"
+   "text": "Operator, this is a reconstruction. I cannot tell which parts are memory and which are the archive guessing."
   },
   {
    "id": "A10_041",
    "mission": "10",
    "speaker": "PLAYER",
-   "text": "Wait! Who did she go to? Who?"
+   "text": "It feels real."
   },
   {
    "id": "A10_042",
    "mission": "10",
-   "speaker": "SERAPHINE",
-   "text": "You stopped breathing for nine seconds."
+   "speaker": "NOVA",
+   "text": "That is what worries me."
   },
   {
    "id": "A10_043",
    "mission": "10",
-   "speaker": "PLAYER",
-   "text": "I opened it. The gate. I broke the Covenant."
+   "speaker": "ILYRA SEN",
+   "text": "Keepers! To the walls!"
   },
   {
    "id": "A10_044",
    "mission": "10",
-   "speaker": "NOVA",
-   "text": "You opened a gate. The archive does not record why the Covenant broke. It records two departures in the same moment."
+   "speaker": "AUREN THALE",
+   "text": "Every map I made says this is where we lose."
   },
   {
    "id": "A10_045",
    "mission": "10",
    "speaker": "PLAYER",
-   "text": "The Sovereign left. She said she was going to someone who could stop it happening again."
+   "text": "Then draw a new one."
   },
   {
    "id": "A10_046",
+   "mission": "10",
+   "speaker": "ILYRA SEN",
+   "text": "They're breaking. Hold!"
+  },
+  {
+   "id": "A10_047",
+   "mission": "10",
+   "speaker": "VAEL TUROG",
+   "text": "No. They're making room. For me."
+  },
+  {
+   "id": "A10_048",
+   "mission": "10",
+   "speaker": "VAEL TUROG",
+   "text": "I am sorry. I truly am. Every world you save will end anyway, only slower and in more pain."
+  },
+  {
+   "id": "A10_049",
+   "mission": "10",
+   "speaker": "PLAYER",
+   "text": "That's not your choice to make."
+  },
+  {
+   "id": "A10_050",
+   "mission": "10",
+   "speaker": "VAEL TUROG",
+   "text": "It was never yours either. Raise your weapon, promise. Let us see if you remember how this ends."
+  },
+  {
+   "id": "A10_051",
+   "mission": "10",
+   "speaker": "VAEL TUROG",
+   "text": "Yes. This is how it ended. You beat me. And then you did the thing none of us could forgive."
+  },
+  {
+   "id": "A10_052",
+   "mission": "10",
+   "speaker": "VEILED SOVEREIGN",
+   "text": "Don't. If you open it now, the Covenant breaks. All of it."
+  },
+  {
+   "id": "A10_053",
+   "mission": "10",
+   "speaker": "PLAYER",
+   "text": "If I don't, the Choir walks through and there's nothing left to protect."
+  },
+  {
+   "id": "A10_054",
+   "mission": "10",
+   "speaker": "ILYRA SEN",
+   "text": "There must be another way."
+  },
+  {
+   "id": "A10_055",
+   "mission": "10",
+   "speaker": "PLAYER",
+   "text": "There isn't time for another way."
+  },
+  {
+   "id": "A10_056",
+   "mission": "10",
+   "speaker": "AUREN THALE",
+   "text": "The map is changing. I can't see past this moment. I can't see anything past you."
+  },
+  {
+   "id": "A10_057",
+   "mission": "10",
+   "speaker": "VEILED SOVEREIGN",
+   "text": "Then I won't stand here and watch you break it."
+  },
+  {
+   "id": "A10_058",
+   "mission": "10",
+   "speaker": "ILYRA SEN",
+   "text": "Sovereign! Where are you going?"
+  },
+  {
+   "id": "A10_059",
+   "mission": "10",
+   "speaker": "VEILED SOVEREIGN",
+   "text": "To someone who can stop this from ever happening again."
+  },
+  {
+   "id": "A10_060",
+   "mission": "10",
+   "speaker": "THE ECHO",
+   "text": "...the lock turns... the sanctuary sleeps... the promise forgets..."
+  },
+  {
+   "id": "A10_061",
+   "mission": "10",
+   "speaker": "NOVA",
+   "text": "Operator! The memory is collapsing! I am pulling you out!"
+  },
+  {
+   "id": "A10_062",
+   "mission": "10",
+   "speaker": "PLAYER",
+   "text": "Wait! Who did she go to? Who?"
+  },
+  {
+   "id": "A10_063",
+   "mission": "10",
+   "speaker": "SERAPHINE",
+   "text": "You stopped breathing for nine seconds."
+  },
+  {
+   "id": "A10_064",
+   "mission": "10",
+   "speaker": "PLAYER",
+   "text": "I opened it. The gate. I broke the Covenant."
+  },
+  {
+   "id": "A10_065",
+   "mission": "10",
+   "speaker": "NOVA",
+   "text": "You opened a gate. The archive does not record why the Covenant broke. It records two departures in the same moment."
+  },
+  {
+   "id": "A10_066",
+   "mission": "10",
+   "speaker": "PLAYER",
+   "text": "The Sovereign left. She said she was going to someone who could stop it happening again."
+  },
+  {
+   "id": "A10_067",
    "mission": "10",
    "speaker": "SERAPHINE",
    "text": "Did you see her face?"
   },
   {
-   "id": "A10_047",
+   "id": "A10_068",
    "mission": "10",
    "speaker": "PLAYER",
    "text": "No. She wore a veil."
   },
   {
-   "id": "A10_048",
+   "id": "A10_069",
    "mission": "10",
    "speaker": "SERAPHINE",
    "text": "Of course she did."
   },
   {
-   "id": "A10_049",
+   "id": "A10_070",
    "mission": "10",
    "speaker": "NOVA",
-   "text": "Operator. Something else is in the archive with us."
+   "text": "Operator. Something else is in the sanctuary with us."
   },
   {
-   "id": "A10_050",
+   "id": "A10_071",
    "mission": "10",
    "speaker": "THE ARCHITECT",
    "text": "You saw too much, too soon. That was never in the plan."
   },
   {
-   "id": "A10_051",
+   "id": "A10_072",
    "mission": "10",
    "speaker": "PLAYER",
    "text": "Who are you?"
   },
   {
-   "id": "A10_052",
+   "id": "A10_073",
    "mission": "10",
    "speaker": "THE ARCHITECT",
    "text": "Someone who has watched this world end more times than you have lived. Go to Eldergrove. Wake the Voice. And when you are ready to understand what you did, I will be waiting."
   },
   {
-   "id": "A10_053",
+   "id": "A10_074",
    "mission": "10",
    "speaker": "SERAPHINE",
    "text": "..."
   },
   {
-   "id": "A10_054",
+   "id": "A10_075",
    "mission": "10",
    "speaker": "NOVA",
    "text": "The presence is gone. Seraphine, your heart rate is extremely elevated."
   },
   {
-   "id": "A10_055",
+   "id": "A10_076",
    "mission": "10",
    "speaker": "SERAPHINE",
    "text": "I know that voice. I don't know how. But I know it."
+  },
+  {
+   "id": "A10_077",
+   "mission": "10",
+   "speaker": "NOVA",
+   "text": "One seal has been secured."
+  },
+  {
+   "id": "A10_078",
+   "mission": "10",
+   "speaker": "PLAYER",
+   "text": "How many are left?"
+  },
+  {
+   "id": "A10_079",
+   "mission": "10",
+   "speaker": "NOVA",
+   "text": "I don't know."
+  },
+  {
+   "id": "A10_080",
+   "mission": "10",
+   "speaker": "PLAYER",
+   "text": "You keep saying that."
+  },
+  {
+   "id": "A10_081",
+   "mission": "10",
+   "speaker": "NOVA",
+   "text": "Because I'm beginning to suspect I was never meant to remember."
   },
   {
    "id": "A11_001",
@@ -11113,7 +11855,7 @@
    "id": "A11_029",
    "mission": "11",
    "speaker": "NOVA",
-   "text": "There is a resonance coming from the falls. It matches the archive's first seal."
+   "text": "There is a resonance coming from the falls. It matches the First Seal we held at Aetherion."
   },
   {
    "id": "A11_030",
@@ -11269,7 +12011,7 @@
    "id": "A11_055",
    "mission": "11",
    "speaker": "NOVA",
-   "text": "There are standing stones above the shrine. They carry the same glyphs as the archive. If the first seal sleeps anywhere, it sleeps there."
+   "text": "There are standing stones above the shrine. They carry the First Seal's glyphs. If her voice still reaches the seal, it reaches it through them."
   },
   {
    "id": "A11_056",
@@ -11491,7 +12233,7 @@
    "id": "A12_035",
    "mission": "12",
    "speaker": "NOVA",
-   "text": "First seal restored. I am reading the lock on the far side of the planet shifting by a fraction of a degree."
+   "text": "The First Seal is answering her. We only held it at Aetherion; now it is awake. I am reading the lock on the far side of the planet shifting by a fraction of a degree."
   },
   {
    "id": "A12_036",
