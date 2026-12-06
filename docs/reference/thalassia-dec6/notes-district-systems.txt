@@ -1,0 +1,102 @@
+To build Thalassia as a true 100% seabed metropolis—matching the submerged dome/tunnel layout in Thalassia_ Underwater Metropolis.png rather than a coastal/surface city (Thalassia_ Futuristic Underwater City.png)—you want three core systems in Godot 4: a District & Pressure/Habitat Registry, a Transparent Tunnel & Pressurized/Flooded Zone Switcher, and a Verdant Forest Submersible / Dock Connector.   
+Thalassia_ Underwater Metropolis.png
++ 1
+1. Thalassia District & Habitat Registry (res://scripts/world/thalassia_district_manager.gd)
+Tracks all seven districts (thalassia_central, ocean_heights, neptune_plaza, abyssal_harbor, deepwater_research, triton_entertainment, the_abyss), distinguishes pressurized indoor/domed habitats from flooded/open-ocean sectors, and hooks into your destination/bounty progression.   
+Thalassia_ Underwater Metropolis.png
+GDScript
+class_name ThalassiaDistrictManager
+extends Node
+
+signal district_changed(district_id: String, is_pressurized: bool, depth_m: float)
+
+@export var progression_manager: Node
+@export var default_district: String = "thalassia_central"
+
+var districts: Dictionary = {
+	"thalassia_central": {"label": "Thalassia Central", "depth_m": 1200.0, "pressurized": true, "danger": 1},
+	"ocean_heights": {"label": "Ocean Heights", "depth_m": 1150.0, "pressurized": true, "danger": 1},
+	"neptune_plaza": {"label": "Neptune Plaza", "depth_m": 1180.0, "pressurized": true, "danger": 1},
+	"abyssal_harbor": {"label": "Abyssal Harbor", "depth_m": 1250.0, "pressurized": false, "danger": 2},
+	"deepwater_research": {"label": "Deepwater Research", "depth_m": 1450.0, "pressurized": true, "danger": 3},
+	"triton_entertainment": {"label": "Triton Entertainment", "depth_m": 1220.0, "pressurized": true, "danger": 1},
+	"the_abyss": {"label": "The Abyss", "depth_m": 2100.0, "pressurized": false, "danger": 5}
+}
+
+var current_district_id: String = ""
+
+func _ready() -> void:
+	enter_district(default_district)
+
+func enter_district(district_id: String) -> void:
+	if not districts.has(district_id):
+		return
+	current_district_id = district_id
+	var info: Dictionary = districts[district_id]
+	var pressurized: bool = bool(info.get("pressurized", true))
+	var depth_m: float = float(info.get("depth_m", 1200.0))
+
+	if progression_manager != null and progression_manager.has_method("set_destination"):
+		progression_manager.call("set_destination", district_id)
+
+	district_changed.emit(district_id, pressurized, depth_m)
+2. Transparent Tunnel & Pressurized/Flooded Transition Zone (res://scripts/world/habitat_tunnel_zone.gd)
+Attach this to an Area3D spanning transparent pressure tunnels, airlock bulkheads, or dock thresholds between pressurized habitats and open deep-sea water. It toggles player/vehicle buoyancy and underwater fog/tint smoothly when crossing between interior air/pressure and exterior water.   
+Thalassia_ Underwater Metropolis.png
+GDScript
+extends Area3D
+
+signal habitat_state_changed(in_water: bool, tunnel_id: String)
+
+@export var tunnel_id: String = "central_to_harbor_tunnel"
+@export var target_district_id: String = "abyssal_harbor"
+@export var district_manager: ThalassiaDistrictManager
+@export var sets_open_water_physics: bool = false
+@export var fog_density_override: float = 0.012
+@export var water_tint_override: Color = Color(0.03, 0.28, 0.42, 1.0)
+@export var world_environment: WorldEnvironment
+
+func _ready() -> void:
+	body_entered.connect(_on_body_entered)
+
+func _on_body_entered(body: Node3D) -> void:
+	if district_manager != null and target_district_id != "":
+		district_manager.enter_district(target_district_id)
+
+	if "in_water" in body:
+		body.in_water = sets_open_water_physics
+
+	if world_environment != null and world_environment.environment != null:
+		var env := world_environment.environment
+		env.volumetric_fog_enabled = true
+		env.volumetric_fog_density = fog_density_override
+		env.volumetric_fog_albedo = water_tint_override
+
+	habitat_state_changed.emit(sets_open_water_physics, tunnel_id)
+3. Verdant Forest Submersible & Dock Link (res://scripts/world/verdant_submersible_dock.gd)
+Connects Thalassia (Abyssal Harbor / Deepwater Research) to Verdant Forest via a docking airlock / submersible transit point so players can move between the underwater metropolis and the forest biome seamlessly.   
+Thalassia_ Underwater Metropolis.png
+GDScript
+extends Area3D
+
+signal transit_requested(target_scene_or_zone: String, spawn_marker_name: String)
+
+@export var route_id: String = "thalassia_to_verdant_forest"
+@export var target_zone_id: String = "verdant_forest_dock"
+@export var spawn_marker_name: String = "SubmersibleDockSpawn"
+@export var requires_submersible: bool = false
+
+func trigger_transit(vehicle_or_player: Node3D) -> bool:
+	if requires_submersible:
+		var is_sub := ("is_submersible" in vehicle_or_player and bool(vehicle_or_player.is_submersible)) or ("max_boat_speed" in vehicle_or_player)
+		if not is_sub:
+			return false
+	transit_requested.emit(target_zone_id, spawn_marker_name)
+	return true
+Scene & Art Guidelines for Thalassia
+Keep the Horizon Locked Under Water: Use a deep ocean dome/sky shader, overhead caustics/light shafts, and deep-blue/cyan volumetric fog rather than surface sky, clouds, or coastal beaches—and keep marine fauna/submersibles outside glass domes and tunnels so the city reads as submerged at every angle.   
+Thalassia_ Underwater Metropolis.png
++ 1
+Color-Code Districts & Danger: Give clean civic/commercial hubs (Thalassia Central, Ocean Heights, Neptune Plaza, Triton Entertainment) crisp cyan/white energy accents, industrial/research zones (Abyssal Harbor, Deepwater Research) amber/teal conduits, and The Abyss darker deep-sea lighting with higher-threat encounters.   
+Thalassia_ Underwater Metropolis.png
+Connect Roads & Tunnels Cleanly: Use RoadSplineBuilder (ROAD_KIND = BRIDGE / enclosed tunnel rib) along curved Path3D routes so underwater roads and transparent tubes link districts continuously without seams.
