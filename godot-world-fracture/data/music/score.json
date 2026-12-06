@@ -196,35 +196,71 @@
   "05": {
    "title": "The Gathering Storm",
    "cues": {
-    "western_corridor": {
-     "scene": "Holding the western evacuation corridor",
-     "type": "action",
-     "direction": "The corridor Cole will not lose.",
-     "prompt": "Hybrid orchestral battle music, holding an evacuation corridor, driving taiko, urgent strings, brass, 132 bpm, determined, loopable"
+    "shelter": {
+     "scene": "Haven-01's shelter and its people",
+     "type": "emotional",
+     "direction": "Low cinematic orchestral atmosphere, subtle electronic textures, distant conversations, generator vibrations, radio chatter (the owner's script).",
+     "prompt": "Low cinematic orchestral atmosphere, crowded underground shelter, soft strings, subtle electronic textures, generator hum, warm and worried, slow, loopable"
     },
-    "gathering_supplies": {
-     "scene": "Recovering supplies for Haven-01",
+    "depot_approach": {
+     "scene": "The drive to and through the logistics depot",
      "type": "tension",
-     "direction": "Quiet scavenging while the threat builds.",
-     "prompt": "Low tension scavenging music, empty depots, soft pulse, sparse percussion, distant thunder, 84 bpm, wary, loopable"
+     "direction": "Industrial ambience, metal impacts, distant creature movement, environmental creaking.",
+     "prompt": "Industrial tension music, abandoned logistics warehouse, metal impacts, creaking structure, low synth drone, sparse percussion, 86 bpm, wary, loopable"
     },
-    "defensive_network": {
-     "scene": "Bringing Haven-01's defenses online",
-     "type": "grand",
-     "direction": "Building the wall people will stand behind.",
-     "prompt": "Building cinematic preparation music, fortifying a shelter, steady drums, rising strings and horns, resolve, 96 bpm, loopable"
+    "depot_breach": {
+     "scene": "Depot security breach",
+     "type": "action",
+     "direction": "Tension-focused percussion during combat; coordinated enemies, not numbers.",
+     "prompt": "Tense hybrid combat music, flanking creatures in a warehouse, tight percussion, staccato strings, metallic hits, 128 bpm, loopable"
     },
-    "hostile_formations": {
-     "scene": "Scouting the hostile formations",
+    "relay_defense": {
+     "scene": "Defending the first relay through three waves",
+     "type": "action",
+     "direction": "Hold thirty seconds that feel like three minutes.",
+     "prompt": "Driving defense battle music, holding a relay station on an elevated road, taiko and snare, urgent strings, brass hits, 134 bpm, loopable"
+    },
+    "flooded_relay": {
+     "scene": "The flooded transit maintenance facility",
+     "type": "mystery",
+     "direction": "Electrified water, limited visibility, fracture interference.",
+     "prompt": "Dark underwater-tunnel ambience, flooded maintenance tunnels, dripping echoes, electrical buzz, low drone, slow, tense, loopable"
+    },
+    "rooftop_relay": {
+     "scene": "The rooftop relay, something tore through it",
+     "type": "tension",
+     "direction": "Not caused by the Fracture: something else.",
+     "prompt": "Uneasy rooftop tension, wind over a ruined skyline, high string harmonics, low pulse, 76 bpm, ominous, loopable"
+    },
+    "something_watching": {
+     "scene": "The observation tower, the formations and the silhouette",
      "type": "dark",
-     "direction": "The enemy concentrating around the shelter.",
-     "prompt": "Dark ominous scouting music, an enemy army massing on a plain, low brass, deep drums far away, sub drone, slow, dread, loopable"
+     "direction": "Music gradually becomes quieter as the player discovers the formations; the distant roar felt before it is heard.",
+     "prompt": "Very quiet dark cinematic cue, enemy formations surrounding a shelter, near silence, deep sub rumble, distant mechanical roar, slow, dread, loopable"
+    },
+    "evacuation_road": {
+     "scene": "Reaching the stranded civilians",
+     "type": "tension",
+     "direction": "Abandoned buses, burning wreckage, distress signals.",
+     "prompt": "Urgent cinematic tension, racing to stranded civilians on a burning highway, pulsing strings, low drums, 100 bpm, loopable"
+    },
+    "holding_road": {
+     "scene": "Holding the road for the evacuation group",
+     "type": "action",
+     "direction": "Protect the children; a Brute tests the line.",
+     "prompt": "Desperate defensive battle music, protecting civilians on a highway, pounding drums, heroic but strained brass, 136 bpm, loopable"
     },
     "gathering_storm": {
-     "scene": "Haven-01 detects a massive approaching entity",
+     "scene": "Back at Haven-01: the map fills with red",
      "type": "tension",
-     "direction": "The storm arrives: straight into The First Siege.",
-     "prompt": "Rising cinematic tension, red alert, massive entity approaching, swelling brass, war drums, choir building to a cliff, 80 bpm, loopable"
+     "direction": "The score builds slowly; low brass and strings with restrained futuristic sound design.",
+     "prompt": "Slow-building cinematic dread, low brass and orchestral strings, restrained futuristic textures, war room as the map fills with enemies, 70 bpm, loopable"
+    },
+    "enemy_arrives": {
+     "scene": "The enemy arrives",
+     "type": "dark",
+     "direction": "As the formation appears the music drops almost completely; the final alarm dominates. Dread, not a trailer crescendo.",
+     "prompt": "Minimal dark cinematic outro, music nearly silent, low brass swell then drop, a distant siren, enormous silhouettes watching, slow, dread, loopable"
     }
    }
   },
@@ -495,6 +531,1986 @@
      "direction": "A grand cinematic mystery theme as distant structures answer.",
      "prompt": "Grand cinematic mystery finale, distant ancient structures awakening, low brass, choir, rising unresolved ending, slow",
      "motif": "five"
+    }
+   }
+  },
+  "11": {
+   "title": "After the First Seal",
+   "cues": {
+    "hollow_victory": {
+     "scene": "A Victory That Doesn't Feel Like One",
+     "type": "emotional",
+     "direction": "| Scene | Music direction | ||| | First Seal aftermath | Restrained strings, distant choir, subdued First Seal motif | | Command shelter | Low ambient electronics and soft piano; dialogue remains foregrounded | | Eastern perimeter | Building orchestral percussion, urgent strings and brass | | Siege Engine arrival | Heavy industrial percussion and low brass | | Siege Engine phases | Escalating boss",
+     "prompt": "Restrained emotional cinematic underscore, a victory that doesn't feel like one in Aetherion — the First Seal Front, soft strings and piano, slow, loopable"
+    },
+    "perimeter_attack": {
+     "scene": "The Eastern Perimeter",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | First Seal aftermath | Restrained strings, distant choir, subdued First Seal motif | | Command shelter | Low ambient electronics and soft piano; dialogue remains foregrounded | | Eastern perimeter | Building orchestral percussion, urgent strings and brass | | Siege Engine arrival | Heavy industrial percussion and low brass | | Siege Engine phases | Escalating boss",
+     "prompt": "Driving hybrid orchestral combat music, the eastern perimeter in Aetherion — the First Seal Front, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "siege_engine": {
+     "scene": "The Siege Engine",
+     "type": "boss",
+     "direction": "The boss begins with heavy brass, industrial percussion and a slow, deliberate rhythm that reflects the machine's size. Phase Two introduces rapid strings and rising electronic tension as its charge builds. Phase Three shifts to a more urgent orchestral arrangement with a recognizable First Seal motif underneath it. The final discharge is accompanied by a sudden musical drop. The score returns wit",
+     "prompt": "Epic cinematic boss battle music, the siege engine in Aetherion — the First Seal Front, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "machine_investigation": {
+     "scene": "The Machine Was Not Attacking Randomly",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | First Seal aftermath | Restrained strings, distant choir, subdued First Seal motif | | Command shelter | Low ambient electronics and soft piano; dialogue remains foregrounded | | Eastern perimeter | Building orchestral percussion, urgent strings and brass | | Siege Engine arrival | Heavy industrial percussion and low brass | | Siege Engine phases | Escalating boss",
+     "prompt": "Mysterious cinematic exploration music, the machine was not attacking randomly in Aetherion — the First Seal Front, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "second_signal": {
+     "scene": "A Second Signal",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | First Seal aftermath | Restrained strings, distant choir, subdued First Seal motif | | Command shelter | Low ambient electronics and soft piano; dialogue remains foregrounded | | Eastern perimeter | Building orchestral percussion, urgent strings and brass | | Siege Engine arrival | Heavy industrial percussion and low brass | | Siege Engine phases | Escalating boss",
+     "prompt": "Mysterious cinematic exploration music, a second signal in Aetherion — the First Seal Front, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "12": {
+   "title": "The Drowned Archive",
+   "cues": {
+    "beneath_surface": {
+     "scene": "Beneath the Surface",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Azure Isles arrival | Expansive cinematic strings, soft choir and ocean ambience | | Thalassia reveal | Wonderdriven orchestral theme with glasslike electronic textures | | Silent Plaza | Restrained piano, distant choral layers and aquatic ambience | | Drowned Sentinel combat | Hybrid orchestral action with fluid percussion | | Pressure Gardens | Atmospheric strin",
+     "prompt": "Mysterious cinematic exploration music, beneath the surface in Thalassia, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "thalassia": {
+     "scene": "Entering the Underwater City",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Azure Isles arrival | Expansive cinematic strings, soft choir and ocean ambience | | Thalassia reveal | Wonderdriven orchestral theme with glasslike electronic textures | | Silent Plaza | Restrained piano, distant choral layers and aquatic ambience | | Drowned Sentinel combat | Hybrid orchestral action with fluid percussion | | Pressure Gardens | Atmospheric strin",
+     "prompt": "Cinematic tension, entering the underwater city in Thalassia, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "drowned_sentinels": {
+     "scene": "Drowned Sentinels",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Azure Isles arrival | Expansive cinematic strings, soft choir and ocean ambience | | Thalassia reveal | Wonderdriven orchestral theme with glasslike electronic textures | | Silent Plaza | Restrained piano, distant choral layers and aquatic ambience | | Drowned Sentinel combat | Hybrid orchestral action with fluid percussion | | Pressure Gardens | Atmospheric strin",
+     "prompt": "Driving hybrid orchestral combat music, drowned sentinels in Thalassia, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "drowned_archive": {
+     "scene": "The Drowned Archive",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Azure Isles arrival | Expansive cinematic strings, soft choir and ocean ambience | | Thalassia reveal | Wonderdriven orchestral theme with glasslike electronic textures | | Silent Plaza | Restrained piano, distant choral layers and aquatic ambience | | Drowned Sentinel combat | Hybrid orchestral action with fluid percussion | | Pressure Gardens | Atmospheric strin",
+     "prompt": "Mysterious cinematic exploration music, the drowned archive in Thalassia, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "abyssal_warden": {
+     "scene": "The Abyssal Warden",
+     "type": "boss",
+     "direction": "The opening uses deep strings, low brass and submerged percussion, with long reverberant textures suggesting immense underwater space. Phase One introduces a driving orchestral rhythm. Phase Two uses faster percussion, distorted electronic pulses and rising strings as the chamber becomes unstable. Phase Three brings back the fivenote ancient motif in a darker arrangement. When the Warden falls, th",
+     "prompt": "Epic cinematic boss battle music, the abyssal warden in Thalassia, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "something_remembers": {
+     "scene": "Something Remembers",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Azure Isles arrival | Expansive cinematic strings, soft choir and ocean ambience | | Thalassia reveal | Wonderdriven orchestral theme with glasslike electronic textures | | Silent Plaza | Restrained piano, distant choral layers and aquatic ambience | | Drowned Sentinel combat | Hybrid orchestral action with fluid percussion | | Pressure Gardens | Atmospheric strin",
+     "prompt": "Mysterious cinematic exploration music, something remembers in Thalassia, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "13": {
+   "title": "The Silent Witness",
+   "cues": {
+    "frozen_signal": {
+     "scene": "The Frozen Signal",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Frostveil approach | Cold atmospheric orchestral score, low strings and distant choir | | Mountain traversal | Restrained tension with wind and subtle percussion | | Mountain patrol | Aggressive hybrid orchestral combat | | Frost Spire entrance | Ancient, mysterious strings and resonant electronic tones | | Three Observations puzzle | Minimal piano and the fivenot",
+     "prompt": "Mysterious cinematic exploration music, the frozen signal in Frost Spire, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "frozen_approach": {
+     "scene": "Cross the Frozen Approach",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Frostveil approach | Cold atmospheric orchestral score, low strings and distant choir | | Mountain traversal | Restrained tension with wind and subtle percussion | | Mountain patrol | Aggressive hybrid orchestral combat | | Frost Spire entrance | Ancient, mysterious strings and resonant electronic tones | | Three Observations puzzle | Minimal piano and the fivenot",
+     "prompt": "Cinematic tension, cross the frozen approach in Frost Spire, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "mountain_patrol": {
+     "scene": "The Mountain Patrol",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Frostveil approach | Cold atmospheric orchestral score, low strings and distant choir | | Mountain traversal | Restrained tension with wind and subtle percussion | | Mountain patrol | Aggressive hybrid orchestral combat | | Frost Spire entrance | Ancient, mysterious strings and resonant electronic tones | | Three Observations puzzle | Minimal piano and the fivenot",
+     "prompt": "Driving hybrid orchestral combat music, the mountain patrol in Frost Spire, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "frost_spire": {
+     "scene": "The Three Observations",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Frostveil approach | Cold atmospheric orchestral score, low strings and distant choir | | Mountain traversal | Restrained tension with wind and subtle percussion | | Mountain patrol | Aggressive hybrid orchestral combat | | Frost Spire entrance | Ancient, mysterious strings and resonant electronic tones | | Three Observations puzzle | Minimal piano and the fivenot",
+     "prompt": "Mysterious cinematic exploration music, the three observations in Frost Spire, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "observatory": {
+     "scene": "The Silent Observatory",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Frostveil approach | Cold atmospheric orchestral score, low strings and distant choir | | Mountain traversal | Restrained tension with wind and subtle percussion | | Mountain patrol | Aggressive hybrid orchestral combat | | Frost Spire entrance | Ancient, mysterious strings and resonant electronic tones | | Three Observations puzzle | Minimal piano and the fivenot",
+     "prompt": "Mysterious cinematic exploration music, the silent observatory in Frost Spire, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_witness": {
+     "scene": "The Witness",
+     "type": "boss",
+     "direction": "The Witness needs its own musical identity. Its opening theme begins with isolated high strings, low choir and a repeating fivenote pattern. The music should feel intelligent, unsettling and deliberate rather than simply aggressive. Phase One introduces measured percussion and pulsing electronic textures. Phase Two adds faster strings, irregular percussion and shifting musical patterns to reflect ",
+     "prompt": "Epic cinematic boss battle music, the witness in Frost Spire, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    }
+   }
+  },
+  "14": {
+   "title": "Beneath the Burning Sky",
+   "cues": {
+    "burning_sky": {
+     "scene": "Coordinates in the Sand",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Desert arrival | Expansive orchestral theme with warm strings and distant choir | | Desert exploration | Sparse percussion, atmospheric strings and wind | | Sunken Highway | Hybrid action music with brass and driving drums | | Excavation site | Industrial suspense with low strings and mechanical pulses | | Expedition recordings | Restrained piano and atmospheric s",
+     "prompt": "Mysterious cinematic exploration music, coordinates in the sand in Glasswind Basin, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "sunken_highway": {
+     "scene": "The Sunken Highway",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Desert arrival | Expansive orchestral theme with warm strings and distant choir | | Desert exploration | Sparse percussion, atmospheric strings and wind | | Sunken Highway | Hybrid action music with brass and driving drums | | Excavation site | Industrial suspense with low strings and mechanical pulses | | Expedition recordings | Restrained piano and atmospheric s",
+     "prompt": "Driving hybrid orchestral combat music, the sunken highway in Glasswind Basin, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "buried_site": {
+     "scene": "The Buried Expedition Site",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Desert arrival | Expansive orchestral theme with warm strings and distant choir | | Desert exploration | Sparse percussion, atmospheric strings and wind | | Sunken Highway | Hybrid action music with brass and driving drums | | Excavation site | Industrial suspense with low strings and mechanical pulses | | Expedition recordings | Restrained piano and atmospheric s",
+     "prompt": "Mysterious cinematic exploration music, the buried expedition site in Glasswind Basin, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "dune_colossus": {
+     "scene": "The Dune Colossus",
+     "type": "boss",
+     "direction": "The Colossus receives a heavy desertwar theme: low brass, large cinematic drums, distorted metallic impacts and a deep rhythmic pulse. Phase Two adds faster strings and swirling electronic textures to reflect the unstable arena. Phase Three introduces the main ancient fivenote motif, distorted and layered beneath the action score. When the Colossus falls, percussion stops abruptly. A deep subterra",
+     "prompt": "Epic cinematic boss battle music, the dune colossus in Glasswind Basin, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    }
+   }
+  },
+  "15": {
+   "title": "The Enemy Beneath",
+   "cues": {
+    "enemy_territory": {
+     "scene": "Inside Enemy Territory",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Excavation observation | Restrained strings and industrial ambience | | Perimeter infiltration | Low electronic suspense and subtle percussion | | Control network combat | Hybrid orchestral action | | Research wing | Emotional piano and restrained strings | | Researcher recording | Atmospheric mystery score | | Lower Boundary Works reveal | Expansive ancient orche",
+     "prompt": "Mysterious cinematic exploration music, inside enemy territory in Glasswind Basin — the Ascendancy excavation, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "control_network": {
+     "scene": "The Control Network",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Excavation observation | Restrained strings and industrial ambience | | Perimeter infiltration | Low electronic suspense and subtle percussion | | Control network combat | Hybrid orchestral action | | Research wing | Emotional piano and restrained strings | | Researcher recording | Atmospheric mystery score | | Lower Boundary Works reveal | Expansive ancient orche",
+     "prompt": "Mysterious cinematic exploration music, the control network in Glasswind Basin — the Ascendancy excavation, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "rescue": {
+     "scene": "Rescue the Researchers",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Excavation observation | Restrained strings and industrial ambience | | Perimeter infiltration | Low electronic suspense and subtle percussion | | Control network combat | Hybrid orchestral action | | Research wing | Emotional piano and restrained strings | | Researcher recording | Atmospheric mystery score | | Lower Boundary Works reveal | Expansive ancient orche",
+     "prompt": "Cinematic tension, rescue the researchers in Glasswind Basin — the Ascendancy excavation, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "boundary_works": {
+     "scene": "The Lower Boundary Works",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Excavation observation | Restrained strings and industrial ambience | | Perimeter infiltration | Low electronic suspense and subtle percussion | | Control network combat | Hybrid orchestral action | | Research wing | Emotional piano and restrained strings | | Researcher recording | Atmospheric mystery score | | Lower Boundary Works reveal | Expansive ancient orche",
+     "prompt": "Mysterious cinematic exploration music, the lower boundary works in Glasswind Basin — the Ascendancy excavation, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "excavation_overseer": {
+     "scene": "The Excavation Overseer",
+     "type": "boss",
+     "direction": "The Overseer receives a harsh industrial combat theme with metallic percussion, aggressive brass and mechanical rhythm. Phase Two introduces rising strings and unstable electronic pulses. Phase Three layers the Fracture motif into the machinery's rhythm. As the Overseer draws directly from the boundary, the music becomes increasingly distorted. Its destruction is followed by a brief silence, then ",
+     "prompt": "Epic cinematic boss battle music, the excavation overseer in Glasswind Basin — the Ascendancy excavation, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "cost_of_interference": {
+     "scene": "The Cost of Interference",
+     "type": "dark",
+     "direction": "| Scene | Music direction | ||| | Excavation observation | Restrained strings and industrial ambience | | Perimeter infiltration | Low electronic suspense and subtle percussion | | Control network combat | Hybrid orchestral action | | Research wing | Emotional piano and restrained strings | | Researcher recording | Atmospheric mystery score | | Lower Boundary Works reveal | Expansive ancient orche",
+     "prompt": "Dark minimal cinematic cue, the cost of interference in Glasswind Basin — the Ascendancy excavation, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
+  "16": {
+   "title": "The Second Boundary",
+   "cues": {
+    "final_warning": {
+     "scene": "The Final Warning",
+     "type": "dark",
+     "direction": "| Scene | Music direction | ||| | Opening briefing | Restrained strings, low brass and the campaign war motif | | Excavation assault | Largescale orchestral action with layered percussion | | Drilling machinery encounters | Industrial hybrid score with rising tension | | Ancient trial | Fivenote motif, piano and evolving orchestral textures | | Harbinger appearance | Dark antagonist theme with res",
+     "prompt": "Dark minimal cinematic cue, the final warning in Glasswind Basin — the second boundary, low drone, distant brass, near silence, slow, ominous, loopable"
+    },
+    "boundary_assault": {
+     "scene": "Break the Outer Defenses",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening briefing | Restrained strings, low brass and the campaign war motif | | Excavation assault | Largescale orchestral action with layered percussion | | Drilling machinery encounters | Industrial hybrid score with rising tension | | Ancient trial | Fivenote motif, piano and evolving orchestral textures | | Harbinger appearance | Dark antagonist theme with res",
+     "prompt": "Driving hybrid orchestral combat music, break the outer defenses in Glasswind Basin — the second boundary, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "ancient_trial": {
+     "scene": "The Ancient Trial",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening briefing | Restrained strings, low brass and the campaign war motif | | Excavation assault | Largescale orchestral action with layered percussion | | Drilling machinery encounters | Industrial hybrid score with rising tension | | Ancient trial | Fivenote motif, piano and evolving orchestral textures | | Harbinger appearance | Dark antagonist theme with res",
+     "prompt": "Mysterious cinematic exploration music, the ancient trial in Glasswind Basin — the second boundary, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "harbingers_chosen": {
+     "scene": "Harbinger's Chosen",
+     "type": "boss",
+     "direction": "The boss theme begins with Harbinger's antagonist motif, supported by heavy orchestral brass and aggressive percussion. Phase Two introduces the Fracture motif, distorted and layered with rapid strings and electronic pulses. Phase Three combines both themes into a full cinematic battle arrangement. At the moment the connection is severed, the music stops. A deep resonant sound from the boundary re",
+     "prompt": "Epic cinematic boss battle music, harbinger's chosen in Glasswind Basin — the second boundary, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "boundary_stabilized": {
+     "scene": "Stabilize the Second Boundary",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening briefing | Restrained strings, low brass and the campaign war motif | | Excavation assault | Largescale orchestral action with layered percussion | | Drilling machinery encounters | Industrial hybrid score with rising tension | | Ancient trial | Fivenote motif, piano and evolving orchestral textures | | Harbinger appearance | Dark antagonist theme with res",
+     "prompt": "Driving hybrid orchestral combat music, stabilize the second boundary in Glasswind Basin — the second boundary, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "war_expands": {
+     "scene": "The War Expands",
+     "type": "grand",
+     "direction": "| Scene | Music direction | ||| | Opening briefing | Restrained strings, low brass and the campaign war motif | | Excavation assault | Largescale orchestral action with layered percussion | | Drilling machinery encounters | Industrial hybrid score with rising tension | | Ancient trial | Fivenote motif, piano and evolving orchestral textures | | Harbinger appearance | Dark antagonist theme with res",
+     "prompt": "Grand cinematic orchestral finale, the war expands in Glasswind Basin — the second boundary, swelling brass and choir, wide and vast, 70 bpm, loopable"
+    }
+   }
+  },
+  "17": {
+   "title": "A World Out of Balance",
+   "cues": {
+    "out_of_balance": {
+     "scene": "The World Is Changing",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Planetary montage | Expansive orchestral theme with subtle regional variations | | Haven01 briefing | Restrained strings and investigative electronics | | Forest investigation | Atmospheric woodwinds, piano and natural ambience | | Patrol rescue | Urgent hybrid orchestral action | | Settlement scenes | Emotional piano and warm strings | | Generator defense | Drivi",
+     "prompt": "Mysterious cinematic exploration music, the world is changing in The eastern transit settlement, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "forest_road_mystery": {
+     "scene": "The Evacuation Road",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Planetary montage | Expansive orchestral theme with subtle regional variations | | Haven01 briefing | Restrained strings and investigative electronics | | Forest investigation | Atmospheric woodwinds, piano and natural ambience | | Patrol rescue | Urgent hybrid orchestral action | | Settlement scenes | Emotional piano and warm strings | | Generator defense | Drivi",
+     "prompt": "Mysterious cinematic exploration music, the evacuation road in The eastern transit settlement, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "forest_road": {
+     "scene": "The Forest Road",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Planetary montage | Expansive orchestral theme with subtle regional variations | | Haven01 briefing | Restrained strings and investigative electronics | | Forest investigation | Atmospheric woodwinds, piano and natural ambience | | Patrol rescue | Urgent hybrid orchestral action | | Settlement scenes | Emotional piano and warm strings | | Generator defense | Drivi",
+     "prompt": "Driving hybrid orchestral combat music, the forest road in The eastern transit settlement, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "settlement": {
+     "scene": "The Settlement's Problem",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Planetary montage | Expansive orchestral theme with subtle regional variations | | Haven01 briefing | Restrained strings and investigative electronics | | Forest investigation | Atmospheric woodwinds, piano and natural ambience | | Patrol rescue | Urgent hybrid orchestral action | | Settlement scenes | Emotional piano and warm strings | | Generator defense | Drivi",
+     "prompt": "Mysterious cinematic exploration music, the settlement's problem in The eastern transit settlement, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "hollow_sentinel": {
+     "scene": "The Hollow Sentinel",
+     "type": "boss",
+     "direction": "The Hollow Sentinel's theme begins with low strings, woodwind textures and distant metallic percussion. It should feel ancient and tragic rather than purely hostile. Phase Two introduces heavier percussion and rising orchestral layers as the forest becomes unstable. Phase Three uses a powerful orchestral arrangement with the Fracture motif woven into the rhythm. When the core breaks, the music tra",
+     "prompt": "Epic cinematic boss battle music, the hollow sentinel in The eastern transit settlement, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "forest_warning": {
+     "scene": "A Warning from the Forest",
+     "type": "dark",
+     "direction": "| Scene | Music direction | ||| | Planetary montage | Expansive orchestral theme with subtle regional variations | | Haven01 briefing | Restrained strings and investigative electronics | | Forest investigation | Atmospheric woodwinds, piano and natural ambience | | Patrol rescue | Urgent hybrid orchestral action | | Settlement scenes | Emotional piano and warm strings | | Generator defense | Drivi",
+     "prompt": "Dark minimal cinematic cue, a warning from the forest in The eastern transit settlement, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
+  "18": {
+   "title": "The Forgotten Custodian",
+   "cues": {
+    "message_from_dead": {
+     "scene": "A Message from the Dead",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Research briefing | Restrained investigative score | | Forest approach | Atmospheric strings and natural ambience | | Sanctuary entrance | Ancient choir and low orchestral textures | | Hall of Names | Minimal piano and resonant percussion | | Moving Foundation | Rhythmic strings and suspense percussion | | Unfinished Record | Mysterious fivenote motif | | Custodia",
+     "prompt": "Mysterious cinematic exploration music, a message from the dead in The northern forest sanctuary, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "forgotten_sanctuary": {
+     "scene": "Find the Forgotten Sanctuary",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Research briefing | Restrained investigative score | | Forest approach | Atmospheric strings and natural ambience | | Sanctuary entrance | Ancient choir and low orchestral textures | | Hall of Names | Minimal piano and resonant percussion | | Moving Foundation | Rhythmic strings and suspense percussion | | Unfinished Record | Mysterious fivenote motif | | Custodia",
+     "prompt": "Cinematic tension, find the forgotten sanctuary in The northern forest sanctuary, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "sanctuary_defenders": {
+     "scene": "The Sanctuary Defenders",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Research briefing | Restrained investigative score | | Forest approach | Atmospheric strings and natural ambience | | Sanctuary entrance | Ancient choir and low orchestral textures | | Hall of Names | Minimal piano and resonant percussion | | Moving Foundation | Rhythmic strings and suspense percussion | | Unfinished Record | Mysterious fivenote motif | | Custodia",
+     "prompt": "Driving hybrid orchestral combat music, the sanctuary defenders in The northern forest sanctuary, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "custodians_path": {
+     "scene": "The Custodian's Path",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Research briefing | Restrained investigative score | | Forest approach | Atmospheric strings and natural ambience | | Sanctuary entrance | Ancient choir and low orchestral textures | | Hall of Names | Minimal piano and resonant percussion | | Moving Foundation | Rhythmic strings and suspense percussion | | Unfinished Record | Mysterious fivenote motif | | Custodia",
+     "prompt": "Mysterious cinematic exploration music, the custodian's path in The northern forest sanctuary, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "forgotten_custodian": {
+     "scene": "The Forgotten Custodian",
+     "type": "boss",
+     "direction": "The Custodian's music should feel different from the mechanical bosses. Its opening theme uses deep strings, restrained choir and a slow fivenote motif. Phase Two introduces a stronger orchestral rhythm and a more personal melodic line, suggesting that this enemy is not simply a machine. Phase Three uses full brass and strings, but the melody becomes increasingly sorrowful. After defeat, the music",
+     "prompt": "Epic cinematic boss battle music, the forgotten custodian in The northern forest sanctuary, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "history_buried": {
+     "scene": "A History Deliberately Buried",
+     "type": "dark",
+     "direction": "| Scene | Music direction | ||| | Research briefing | Restrained investigative score | | Forest approach | Atmospheric strings and natural ambience | | Sanctuary entrance | Ancient choir and low orchestral textures | | Hall of Names | Minimal piano and resonant percussion | | Moving Foundation | Rhythmic strings and suspense percussion | | Unfinished Record | Mysterious fivenote motif | | Custodia",
+     "prompt": "Dark minimal cinematic cue, a history deliberately buried in The northern forest sanctuary, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
+  "19": {
+   "title": "The Truth Beneath the First Seal",
+   "cues": {
+    "return_beginning": {
+     "scene": "Returning to the Beginning",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Aetherion return | Main campaign theme with a warmer, victorious arrangement | | Ascendancy attack | Largescale orchestral war music | | Vault entrance | Deep ancient choir, low strings and resonant ambience | | Agreement memory | Restrained strings and fivenote motif | | Disagreement memory | Conflicting orchestral melodies and subtle percussion | | Missing Custo",
+     "prompt": "Mysterious cinematic exploration music, returning to the beginning in Aetherion — beneath the First Seal, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "ascendancy_interruption": {
+     "scene": "The Ascendancy Interruption",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Aetherion return | Main campaign theme with a warmer, victorious arrangement | | Ascendancy attack | Largescale orchestral war music | | Vault entrance | Deep ancient choir, low strings and resonant ambience | | Agreement memory | Restrained strings and fivenote motif | | Disagreement memory | Conflicting orchestral melodies and subtle percussion | | Missing Custo",
+     "prompt": "Driving hybrid orchestral combat music, the ascendancy interruption in Aetherion — beneath the First Seal, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "memory_vault": {
+     "scene": "The Subterranean Memory Vault",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Aetherion return | Main campaign theme with a warmer, victorious arrangement | | Ascendancy attack | Largescale orchestral war music | | Vault entrance | Deep ancient choir, low strings and resonant ambience | | Agreement memory | Restrained strings and fivenote motif | | Disagreement memory | Conflicting orchestral melodies and subtle percussion | | Missing Custo",
+     "prompt": "Cinematic tension, the subterranean memory vault in Aetherion — beneath the First Seal, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "missing_history": {
+     "scene": "Reconstruct the Missing History",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Aetherion return | Main campaign theme with a warmer, victorious arrangement | | Ascendancy attack | Largescale orchestral war music | | Vault entrance | Deep ancient choir, low strings and resonant ambience | | Agreement memory | Restrained strings and fivenote motif | | Disagreement memory | Conflicting orchestral melodies and subtle percussion | | Missing Custo",
+     "prompt": "Mysterious cinematic exploration music, reconstruct the missing history in Aetherion — beneath the First Seal, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "keeper_confrontation": {
+     "scene": "The Confrontation",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Aetherion return | Main campaign theme with a warmer, victorious arrangement | | Ascendancy attack | Largescale orchestral war music | | Vault entrance | Deep ancient choir, low strings and resonant ambience | | Agreement memory | Restrained strings and fivenote motif | | Disagreement memory | Conflicting orchestral melodies and subtle percussion | | Missing Custo",
+     "prompt": "Mysterious cinematic exploration music, the confrontation in Aetherion — beneath the First Seal, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "memory_warden": {
+     "scene": "The Memory Warden",
+     "type": "boss",
+     "direction": "The Memory Warden's theme combines the ancient fivenote motif with fragmented orchestral melodies. Phase One uses deep brass, measured percussion and restrained choir. Phase Two introduces overlapping musical patterns, reversed strings and shifting electronic textures to represent the fragmented memories. Phase Three combines the campaign's ancient and Fracture motifs into a full orchestral confro",
+     "prompt": "Epic cinematic boss battle music, the memory warden in Aetherion — beneath the First Seal, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "someone_listening": {
+     "scene": "Someone Else Is Listening",
+     "type": "dark",
+     "direction": "| Scene | Music direction | ||| | Aetherion return | Main campaign theme with a warmer, victorious arrangement | | Ascendancy attack | Largescale orchestral war music | | Vault entrance | Deep ancient choir, low strings and resonant ambience | | Agreement memory | Restrained strings and fivenote motif | | Disagreement memory | Conflicting orchestral melodies and subtle percussion | | Missing Custo",
+     "prompt": "Dark minimal cinematic cue, someone else is listening in Aetherion — beneath the First Seal, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
+  "20": {
+   "title": "The Road That Remembers",
+   "cues": {
+    "road_coordinates": {
+     "scene": "The Coordinates",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening coordinates | Restrained low strings, distant metallic pulses, and a slowly developing fivenote motif. | | First convoy departure | Expansive orchestral percussion with rhythmic strings and restrained electronic bass. | | Road ambush | Fast hybrid action score; driving percussion, aggressive strings, and sharp brass accents. | | Nomad Crossing | ",
+     "prompt": "Mysterious cinematic exploration music, the coordinates in The Meridian road, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "survey_convoy": {
+     "scene": "Protect the Survey Convoy",
+     "type": "action",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening coordinates | Restrained low strings, distant metallic pulses, and a slowly developing fivenote motif. | | First convoy departure | Expansive orchestral percussion with rhythmic strings and restrained electronic bass. | | Road ambush | Fast hybrid action score; driving percussion, aggressive strings, and sharp brass accents. | | Nomad Crossing | ",
+     "prompt": "Driving hybrid orchestral combat music, protect the survey convoy in The Meridian road, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "nomad_crossing": {
+     "scene": "Nomad Crossing",
+     "type": "tension",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening coordinates | Restrained low strings, distant metallic pulses, and a slowly developing fivenote motif. | | First convoy departure | Expansive orchestral percussion with rhythmic strings and restrained electronic bass. | | Road ambush | Fast hybrid action score; driving percussion, aggressive strings, and sharp brass accents. | | Nomad Crossing | ",
+     "prompt": "Cinematic tension, nomad crossing in The Meridian road, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "buried_meridian": {
+     "scene": "The Buried Meridian",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening coordinates | Restrained low strings, distant metallic pulses, and a slowly developing fivenote motif. | | First convoy departure | Expansive orchestral percussion with rhythmic strings and restrained electronic bass. | | Road ambush | Fast hybrid action score; driving percussion, aggressive strings, and sharp brass accents. | | Nomad Crossing | ",
+     "prompt": "Mysterious cinematic exploration music, the buried meridian in The Meridian road, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "cartographer_engine": {
+     "scene": "The Cartographer Engine",
+     "type": "boss",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening coordinates | Restrained low strings, distant metallic pulses, and a slowly developing fivenote motif. | | First convoy departure | Expansive orchestral percussion with rhythmic strings and restrained electronic bass. | | Road ambush | Fast hybrid action score; driving percussion, aggressive strings, and sharp brass accents. | | Nomad Crossing | ",
+     "prompt": "Epic cinematic boss battle music, the cartographer engine in The Meridian road, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "road_remembers": {
+     "scene": "Something Remembers",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening coordinates | Restrained low strings, distant metallic pulses, and a slowly developing fivenote motif. | | First convoy departure | Expansive orchestral percussion with rhythmic strings and restrained electronic bass. | | Road ambush | Fast hybrid action score; driving percussion, aggressive strings, and sharp brass accents. | | Nomad Crossing | ",
+     "prompt": "Mysterious cinematic exploration music, something remembers in The Meridian road, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "21": {
+   "title": "The Borrowed Voices",
+   "cues": {
+    "borrowed_voices": {
+     "scene": "The Voice on the Radio",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening city panorama | Modern orchestralelectronic hybrid with restrained synth pulses and cinematic strings. | | Captain Cole transmission | Briefly introduce Cole's established memorial motif, played with muted piano and low strings. | | Transit station investigation | Tense rhythmic percussion and subtle electronic textures. | | Residential tower | W",
+     "prompt": "Mysterious cinematic exploration music, the voice on the radio in Nexus City — the broadcast network, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "follow_transmission": {
+     "scene": "Follow the Transmission",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening city panorama | Modern orchestralelectronic hybrid with restrained synth pulses and cinematic strings. | | Captain Cole transmission | Briefly introduce Cole's established memorial motif, played with muted piano and low strings. | | Transit station investigation | Tense rhythmic percussion and subtle electronic textures. | | Residential tower | W",
+     "prompt": "Mysterious cinematic exploration music, follow the transmission in Nexus City — the broadcast network, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "tower_infiltration": {
+     "scene": "The Tower Infiltration",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening city panorama | Modern orchestralelectronic hybrid with restrained synth pulses and cinematic strings. | | Captain Cole transmission | Briefly introduce Cole's established memorial motif, played with muted piano and low strings. | | Transit station investigation | Tense rhythmic percussion and subtle electronic textures. | | Residential tower | W",
+     "prompt": "Mysterious cinematic exploration music, the tower infiltration in Nexus City — the broadcast network, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "voice_shouldnt_exist": {
+     "scene": "The Voice That Shouldn't Exist",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening city panorama | Modern orchestralelectronic hybrid with restrained synth pulses and cinematic strings. | | Captain Cole transmission | Briefly introduce Cole's established memorial motif, played with muted piano and low strings. | | Transit station investigation | Tense rhythmic percussion and subtle electronic textures. | | Residential tower | W",
+     "prompt": "Mysterious cinematic exploration music, the voice that shouldn't exist in Nexus City — the broadcast network, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "signal_broker": {
+     "scene": "The Signal Broker",
+     "type": "boss",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening city panorama | Modern orchestralelectronic hybrid with restrained synth pulses and cinematic strings. | | Captain Cole transmission | Briefly introduce Cole's established memorial motif, played with muted piano and low strings. | | Transit station investigation | Tense rhythmic percussion and subtle electronic textures. | | Residential tower | W",
+     "prompt": "Epic cinematic boss battle music, the signal broker in Nexus City — the broadcast network, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "keeper_message": {
+     "scene": "A Message for the First Keeper",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening city panorama | Modern orchestralelectronic hybrid with restrained synth pulses and cinematic strings. | | Captain Cole transmission | Briefly introduce Cole's established memorial motif, played with muted piano and low strings. | | Transit station investigation | Tense rhythmic percussion and subtle electronic textures. | | Residential tower | W",
+     "prompt": "Mysterious cinematic exploration music, a message for the first keeper in Nexus City — the broadcast network, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "22": {
+   "title": "The Keeper's Debt",
+   "cues": {
+    "keepers_debt": {
+     "scene": "Beneath the Ocean",
+     "type": "emotional",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening underwater approach | Expansive atmospheric strings, low choir, and deep resonant tones suggesting the scale of Thalassia. | | Thalassia docking | Restrained orchestral theme with soft piano and subtle futuristic textures. | | First Keeper warning | Introduce the fivenote motif with low strings and a distant choir. | | Transit network exploration",
+     "prompt": "Restrained emotional cinematic underscore, beneath the ocean in Thalassia — the Hall of Witnesses, soft strings and piano, slow, loopable"
+    },
+    "city_warning": {
+     "scene": "The City's Warning",
+     "type": "tension",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening underwater approach | Expansive atmospheric strings, low choir, and deep resonant tones suggesting the scale of Thalassia. | | Thalassia docking | Restrained orchestral theme with soft piano and subtle futuristic textures. | | First Keeper warning | Introduce the fivenote motif with low strings and a distant choir. | | Transit network exploration",
+     "prompt": "Cinematic tension, the city's warning in Thalassia — the Hall of Witnesses, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "sunken_transit": {
+     "scene": "The Sunken Transit Network",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening underwater approach | Expansive atmospheric strings, low choir, and deep resonant tones suggesting the scale of Thalassia. | | Thalassia docking | Restrained orchestral theme with soft piano and subtle futuristic textures. | | First Keeper warning | Introduce the fivenote motif with low strings and a distant choir. | | Transit network exploration",
+     "prompt": "Mysterious cinematic exploration music, the sunken transit network in Thalassia — the Hall of Witnesses, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "hall_of_witnesses": {
+     "scene": "The Hall of Witnesses",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening underwater approach | Expansive atmospheric strings, low choir, and deep resonant tones suggesting the scale of Thalassia. | | Thalassia docking | Restrained orchestral theme with soft piano and subtle futuristic textures. | | First Keeper warning | Introduce the fivenote motif with low strings and a distant choir. | | Transit network exploration",
+     "prompt": "Mysterious cinematic exploration music, the hall of witnesses in Thalassia — the Hall of Witnesses, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "oathbound_executor": {
+     "scene": "The Oathbound Executor",
+     "type": "boss",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening underwater approach | Expansive atmospheric strings, low choir, and deep resonant tones suggesting the scale of Thalassia. | | Thalassia docking | Restrained orchestral theme with soft piano and subtle futuristic textures. | | First Keeper warning | Introduce the fivenote motif with low strings and a distant choir. | | Transit network exploration",
+     "prompt": "Epic cinematic boss battle music, the oathbound executor in Thalassia — the Hall of Witnesses, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "cost_of_silence": {
+     "scene": "The Cost of Silence",
+     "type": "dark",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening underwater approach | Expansive atmospheric strings, low choir, and deep resonant tones suggesting the scale of Thalassia. | | Thalassia docking | Restrained orchestral theme with soft piano and subtle futuristic textures. | | First Keeper warning | Introduce the fivenote motif with low strings and a distant choir. | | Transit network exploration",
+     "prompt": "Dark minimal cinematic cue, the cost of silence in Thalassia — the Hall of Witnesses, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
+  "23": {
+   "title": "The Fifth Signal",
+   "cues": {
+    "fifth_signal": {
+     "scene": "The World Responds",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Three simultaneous attacks | Urgent orchestral percussion, rapidly layered strings, and rising brass. | | Strategic selection | Restrained tactical score, with distinct musical accents for each operation. | | Archive convoy | Fast cinematic action with rhythmic percussion and driving strings. | | Eastern Relay defense | Largescale war score with powerful",
+     "prompt": "Mysterious cinematic exploration music, the world responds in The Eastern Relay District and the Aetherion Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "selected_operation": {
+     "scene": "The Selected Operation",
+     "type": "action",
+     "direction": "| Scene | Cinematic music direction | ||| | Three simultaneous attacks | Urgent orchestral percussion, rapidly layered strings, and rising brass. | | Strategic selection | Restrained tactical score, with distinct musical accents for each operation. | | Archive convoy | Fast cinematic action with rhythmic percussion and driving strings. | | Eastern Relay defense | Largescale war score with powerful",
+     "prompt": "Driving hybrid orchestral combat music, the selected operation in The Eastern Relay District and the Aetherion Observatory, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "four_transmissions": {
+     "scene": "The Four Transmissions",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Three simultaneous attacks | Urgent orchestral percussion, rapidly layered strings, and rising brass. | | Strategic selection | Restrained tactical score, with distinct musical accents for each operation. | | Archive convoy | Fast cinematic action with rhythmic percussion and driving strings. | | Eastern Relay defense | Largescale war score with powerful",
+     "prompt": "Mysterious cinematic exploration music, the four transmissions in The Eastern Relay District and the Aetherion Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "signal_marshal": {
+     "scene": "The Ascendancy Signal Marshal",
+     "type": "boss",
+     "direction": "| Scene | Cinematic music direction | ||| | Three simultaneous attacks | Urgent orchestral percussion, rapidly layered strings, and rising brass. | | Strategic selection | Restrained tactical score, with distinct musical accents for each operation. | | Archive convoy | Fast cinematic action with rhythmic percussion and driving strings. | | Eastern Relay defense | Largescale war score with powerful",
+     "prompt": "Epic cinematic boss battle music, the ascendancy signal marshal in The Eastern Relay District and the Aetherion Observatory, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "missing_component": {
+     "scene": "The Missing Component",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Three simultaneous attacks | Urgent orchestral percussion, rapidly layered strings, and rising brass. | | Strategic selection | Restrained tactical score, with distinct musical accents for each operation. | | Archive convoy | Fast cinematic action with rhythmic percussion and driving strings. | | Eastern Relay defense | Largescale war score with powerful",
+     "prompt": "Mysterious cinematic exploration music, the missing component in The Eastern Relay District and the Aetherion Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "24": {
+   "title": "The City Beneath the Dust",
+   "cues": {
+    "ground_opens": {
+     "scene": "The Ground Opens",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Desert expedition | Broad orchestral strings, distant percussion, and restrained atmospheric electronics. | | City emergence | Massive cinematic brass and choir, with a gradual orchestral crescendo. | | Descent | Low strings, deep drones, and subtle rhythmic pulses. | | Residential quarter | Emotional piano and restrained strings. | | Council chamber | A",
+     "prompt": "Mysterious cinematic exploration music, the ground opens in The buried city, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "descent": {
+     "scene": "The Descent",
+     "type": "action",
+     "direction": "| Scene | Cinematic music direction | ||| | Desert expedition | Broad orchestral strings, distant percussion, and restrained atmospheric electronics. | | City emergence | Massive cinematic brass and choir, with a gradual orchestral crescendo. | | Descent | Low strings, deep drones, and subtle rhythmic pulses. | | Residential quarter | Emotional piano and restrained strings. | | Council chamber | A",
+     "prompt": "Driving hybrid orchestral combat music, the descent in The buried city, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "residential_quarter": {
+     "scene": "The Residential Quarter",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Desert expedition | Broad orchestral strings, distant percussion, and restrained atmospheric electronics. | | City emergence | Massive cinematic brass and choir, with a gradual orchestral crescendo. | | Descent | Low strings, deep drones, and subtle rhythmic pulses. | | Residential quarter | Emotional piano and restrained strings. | | Council chamber | A",
+     "prompt": "Mysterious cinematic exploration music, the residential quarter in The buried city, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "council_chamber": {
+     "scene": "The Council Chamber",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Desert expedition | Broad orchestral strings, distant percussion, and restrained atmospheric electronics. | | City emergence | Massive cinematic brass and choir, with a gradual orchestral crescendo. | | Descent | Low strings, deep drones, and subtle rhythmic pulses. | | Residential quarter | Emotional piano and restrained strings. | | Council chamber | A",
+     "prompt": "Mysterious cinematic exploration music, the council chamber in The buried city, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "hollow_architect": {
+     "scene": "The Hollow Architect",
+     "type": "boss",
+     "direction": "| Scene | Cinematic music direction | ||| | Desert expedition | Broad orchestral strings, distant percussion, and restrained atmospheric electronics. | | City emergence | Massive cinematic brass and choir, with a gradual orchestral crescendo. | | Descent | Low strings, deep drones, and subtle rhythmic pulses. | | Residential quarter | Emotional piano and restrained strings. | | Council chamber | A",
+     "prompt": "Epic cinematic boss battle music, the hollow architect in The buried city, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "fifth_seat": {
+     "scene": "The Fifth Seat",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Desert expedition | Broad orchestral strings, distant percussion, and restrained atmospheric electronics. | | City emergence | Massive cinematic brass and choir, with a gradual orchestral crescendo. | | Descent | Low strings, deep drones, and subtle rhythmic pulses. | | Residential quarter | Emotional piano and restrained strings. | | Council chamber | A",
+     "prompt": "Mysterious cinematic exploration music, the fifth seat in The buried city, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "25": {
+   "title": "The Boundary That Refused",
+   "cues": {
+    "army_horizon": {
+     "scene": "The Army Beneath the Horizon",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Ascendancy army reveal | Massive orchestral war theme with pounding percussion, brass, choir, and urgent strings. | | Outer defensive line | Fast, aggressive cinematic action score with changing percussion layers. | | Heavy armor assault | Deep brass, heavy drums, and powerful lowstring ostinatos. | | Aerial attack | Faster orchestral rhythm with sweepin",
+     "prompt": "Mysterious cinematic exploration music, the army beneath the horizon in The buried city — the Threshold Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "outer_approach": {
+     "scene": "Hold the Outer Approach",
+     "type": "action",
+     "direction": "| Scene | Cinematic music direction | ||| | Ascendancy army reveal | Massive orchestral war theme with pounding percussion, brass, choir, and urgent strings. | | Outer defensive line | Fast, aggressive cinematic action score with changing percussion layers. | | Heavy armor assault | Deep brass, heavy drums, and powerful lowstring ostinatos. | | Aerial attack | Faster orchestral rhythm with sweepin",
+     "prompt": "Driving hybrid orchestral combat music, hold the outer approach in The buried city — the Threshold Chamber, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "city_under_attack": {
+     "scene": "The City Under Attack",
+     "type": "action",
+     "direction": "| Scene | Cinematic music direction | ||| | Ascendancy army reveal | Massive orchestral war theme with pounding percussion, brass, choir, and urgent strings. | | Outer defensive line | Fast, aggressive cinematic action score with changing percussion layers. | | Heavy armor assault | Deep brass, heavy drums, and powerful lowstring ostinatos. | | Aerial attack | Faster orchestral rhythm with sweepin",
+     "prompt": "Driving hybrid orchestral combat music, the city under attack in The buried city — the Threshold Chamber, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "vanguard": {
+     "scene": "Harbinger's Vanguard",
+     "type": "boss",
+     "direction": "| Scene | Cinematic music direction | ||| | Ascendancy army reveal | Massive orchestral war theme with pounding percussion, brass, choir, and urgent strings. | | Outer defensive line | Fast, aggressive cinematic action score with changing percussion layers. | | Heavy armor assault | Deep brass, heavy drums, and powerful lowstring ostinatos. | | Aerial attack | Faster orchestral rhythm with sweepin",
+     "prompt": "Epic cinematic boss battle music, harbinger's vanguard in The buried city — the Threshold Chamber, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "threshold_descent": {
+     "scene": "The Descent to the Threshold Chamber",
+     "type": "tension",
+     "direction": "| Scene | Cinematic music direction | ||| | Ascendancy army reveal | Massive orchestral war theme with pounding percussion, brass, choir, and urgent strings. | | Outer defensive line | Fast, aggressive cinematic action score with changing percussion layers. | | Heavy armor assault | Deep brass, heavy drums, and powerful lowstring ostinatos. | | Aerial attack | Faster orchestral rhythm with sweepin",
+     "prompt": "Cinematic tension, the descent to the threshold chamber in The buried city — the Threshold Chamber, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "harbinger_battle": {
+     "scene": "Harbinger",
+     "type": "boss",
+     "direction": "| Scene | Cinematic music direction | ||| | Ascendancy army reveal | Massive orchestral war theme with pounding percussion, brass, choir, and urgent strings. | | Outer defensive line | Fast, aggressive cinematic action score with changing percussion layers. | | Heavy armor assault | Deep brass, heavy drums, and powerful lowstring ostinatos. | | Aerial attack | Faster orchestral rhythm with sweepin",
+     "prompt": "Epic cinematic boss battle music, harbinger in The buried city — the Threshold Chamber, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "boundary_refuses": {
+     "scene": "The Boundary Refuses",
+     "type": "dark",
+     "direction": "| Scene | Cinematic music direction | ||| | Ascendancy army reveal | Massive orchestral war theme with pounding percussion, brass, choir, and urgent strings. | | Outer defensive line | Fast, aggressive cinematic action score with changing percussion layers. | | Heavy armor assault | Deep brass, heavy drums, and powerful lowstring ostinatos. | | Aerial attack | Faster orchestral rhythm with sweepin",
+     "prompt": "Dark minimal cinematic cue, the boundary refuses in The buried city — the Threshold Chamber, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
+  "26": {
+   "title": "Where the Fifth Signal Began",
+   "cues": {
+    "fifth_signal_began": {
+     "scene": "The Signal Beneath the Water",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Arrival at Blackwater Reach | Atmospheric strings, soft woodwind textures, distant percussion, and subtle water resonance. | | Lantern Village | Warm piano, restrained strings, and gentle ambient instrumentation. | | Boat journey | Suspenseful low strings, subtle rhythmic pulses, and environmental percussion. | | Marsh ambush | Fast orchestral action, he",
+     "prompt": "Mysterious cinematic exploration music, the signal beneath the water in The western marsh — Lantern Village, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "lantern_village": {
+     "scene": "Lantern Village",
+     "type": "tension",
+     "direction": "| Scene | Cinematic music direction | ||| | Arrival at Blackwater Reach | Atmospheric strings, soft woodwind textures, distant percussion, and subtle water resonance. | | Lantern Village | Warm piano, restrained strings, and gentle ambient instrumentation. | | Boat journey | Suspenseful low strings, subtle rhythmic pulses, and environmental percussion. | | Marsh ambush | Fast orchestral action, he",
+     "prompt": "Cinematic tension, lantern village in The western marsh — Lantern Village, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "drowned_route": {
+     "scene": "The Drowned Route",
+     "type": "action",
+     "direction": "| Scene | Cinematic music direction | ||| | Arrival at Blackwater Reach | Atmospheric strings, soft woodwind textures, distant percussion, and subtle water resonance. | | Lantern Village | Warm piano, restrained strings, and gentle ambient instrumentation. | | Boat journey | Suspenseful low strings, subtle rhythmic pulses, and environmental percussion. | | Marsh ambush | Fast orchestral action, he",
+     "prompt": "Driving hybrid orchestral combat music, the drowned route in The western marsh — Lantern Village, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "listening_post": {
+     "scene": "The First Listening Post",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Arrival at Blackwater Reach | Atmospheric strings, soft woodwind textures, distant percussion, and subtle water resonance. | | Lantern Village | Warm piano, restrained strings, and gentle ambient instrumentation. | | Boat journey | Suspenseful low strings, subtle rhythmic pulses, and environmental percussion. | | Marsh ambush | Fast orchestral action, he",
+     "prompt": "Mysterious cinematic exploration music, the first listening post in The western marsh — Lantern Village, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "mirebound_listener": {
+     "scene": "The Mirebound Listener",
+     "type": "boss",
+     "direction": "| Scene | Cinematic music direction | ||| | Arrival at Blackwater Reach | Atmospheric strings, soft woodwind textures, distant percussion, and subtle water resonance. | | Lantern Village | Warm piano, restrained strings, and gentle ambient instrumentation. | | Boat journey | Suspenseful low strings, subtle rhythmic pulses, and environmental percussion. | | Marsh ambush | Fast orchestral action, he",
+     "prompt": "Epic cinematic boss battle music, the mirebound listener in The western marsh — Lantern Village, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "first_warning": {
+     "scene": "The First Warning",
+     "type": "dark",
+     "direction": "| Scene | Cinematic music direction | ||| | Arrival at Blackwater Reach | Atmospheric strings, soft woodwind textures, distant percussion, and subtle water resonance. | | Lantern Village | Warm piano, restrained strings, and gentle ambient instrumentation. | | Boat journey | Suspenseful low strings, subtle rhythmic pulses, and environmental percussion. | | Marsh ambush | Fast orchestral action, he",
+     "prompt": "Dark minimal cinematic cue, the first warning in The western marsh — Lantern Village, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
+  "27": {
+   "title": "The Names We Buried",
+   "cues": {
+    "empty_records": {
+     "scene": "The Empty Records",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening at Frost Spire | Restrained orchestral strings, cold atmospheric textures, and distant piano. | | First Keeper confession | Low strings and a slow fivenote motif. | | Frozen approach | Expansive cinematic percussion and tense strings. | | Research Wing combat | Fast hybrid action with aggressive strings and heavy percussion. | | Observation Galle",
+     "prompt": "Mysterious cinematic exploration music, the empty records in Frost Spire — the Silent Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "frozen_approach_return": {
+     "scene": "The Frozen Approach",
+     "type": "action",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening at Frost Spire | Restrained orchestral strings, cold atmospheric textures, and distant piano. | | First Keeper confession | Low strings and a slow fivenote motif. | | Frozen approach | Expansive cinematic percussion and tense strings. | | Research Wing combat | Fast hybrid action with aggressive strings and heavy percussion. | | Observation Galle",
+     "prompt": "Driving hybrid orchestral combat music, the frozen approach in Frost Spire — the Silent Observatory, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "silent_observatory_return": {
+     "scene": "Infiltrate the Silent Observatory",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening at Frost Spire | Restrained orchestral strings, cold atmospheric textures, and distant piano. | | First Keeper confession | Low strings and a slow fivenote motif. | | Frozen approach | Expansive cinematic percussion and tense strings. | | Research Wing combat | Fast hybrid action with aggressive strings and heavy percussion. | | Observation Galle",
+     "prompt": "Mysterious cinematic exploration music, infiltrate the silent observatory in Frost Spire — the Silent Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "archive_of_names": {
+     "scene": "The Archive of Names",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening at Frost Spire | Restrained orchestral strings, cold atmospheric textures, and distant piano. | | First Keeper confession | Low strings and a slow fivenote motif. | | Frozen approach | Expansive cinematic percussion and tense strings. | | Research Wing combat | Fast hybrid action with aggressive strings and heavy percussion. | | Observation Galle",
+     "prompt": "Mysterious cinematic exploration music, the archive of names in Frost Spire — the Silent Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "nameless_regent": {
+     "scene": "The Nameless Regent",
+     "type": "boss",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening at Frost Spire | Restrained orchestral strings, cold atmospheric textures, and distant piano. | | First Keeper confession | Low strings and a slow fivenote motif. | | Frozen approach | Expansive cinematic percussion and tense strings. | | Research Wing combat | Fast hybrid action with aggressive strings and heavy percussion. | | Observation Galle",
+     "prompt": "Epic cinematic boss battle music, the nameless regent in Frost Spire — the Silent Observatory, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "keepers_confession": {
+     "scene": "The Keeper's Confession",
+     "type": "emotional",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening at Frost Spire | Restrained orchestral strings, cold atmospheric textures, and distant piano. | | First Keeper confession | Low strings and a slow fivenote motif. | | Frozen approach | Expansive cinematic percussion and tense strings. | | Research Wing combat | Fast hybrid action with aggressive strings and heavy percussion. | | Observation Galle",
+     "prompt": "Restrained emotional cinematic underscore, the keeper's confession in Frost Spire — the Silent Observatory, soft strings and piano, slow, loopable"
+    }
+   }
+  },
+  "28": {
+   "title": "A Debt Paid in Light",
+   "cues": {
+    "last_reserve": {
+     "scene": "The Last Reserve",
+     "type": "mystery",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening at Frost Spire | Emotional low strings, restrained piano, and a slowly developing ancient motif. | | Ascendancy approach | Largescale orchestral war score with heavy percussion and brass. | | Outer camp assault | Fast action strings and aggressive percussion. | | Extraction Commander introduction | Heavy brass, metallic impacts, and industrial rh",
+     "prompt": "Mysterious cinematic exploration music, the last reserve in The White Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "northern_defense": {
+     "scene": "The Northern Defense",
+     "type": "action",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening at Frost Spire | Emotional low strings, restrained piano, and a slowly developing ancient motif. | | Ascendancy approach | Largescale orchestral war score with heavy percussion and brass. | | Outer camp assault | Fast action strings and aggressive percussion. | | Extraction Commander introduction | Heavy brass, metallic impacts, and industrial rh",
+     "prompt": "Driving hybrid orchestral combat music, the northern defense in The White Meridian, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "extraction_commander": {
+     "scene": "The Extraction Commander",
+     "type": "boss",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening at Frost Spire | Emotional low strings, restrained piano, and a slowly developing ancient motif. | | Ascendancy approach | Largescale orchestral war score with heavy percussion and brass. | | Outer camp assault | Fast action strings and aggressive percussion. | | Extraction Commander introduction | Heavy brass, metallic impacts, and industrial rh",
+     "prompt": "Epic cinematic boss battle music, the extraction commander in The White Meridian, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "lightwell": {
+     "scene": "The Lightwell",
+     "type": "tension",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening at Frost Spire | Emotional low strings, restrained piano, and a slowly developing ancient motif. | | Ascendancy approach | Largescale orchestral war score with heavy percussion and brass. | | Outer camp assault | Fast action strings and aggressive percussion. | | Extraction Commander introduction | Heavy brass, metallic impacts, and industrial rh",
+     "prompt": "Cinematic tension, the lightwell in The White Meridian, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "lightwell_guardian": {
+     "scene": "The Lightwell Guardian",
+     "type": "boss",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening at Frost Spire | Emotional low strings, restrained piano, and a slowly developing ancient motif. | | Ascendancy approach | Largescale orchestral war score with heavy percussion and brass. | | Outer camp assault | Fast action strings and aggressive percussion. | | Extraction Commander introduction | Heavy brass, metallic impacts, and industrial rh",
+     "prompt": "Epic cinematic boss battle music, the lightwell guardian in The White Meridian, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "keeper_carried": {
+     "scene": "What the Keeper Carried",
+     "type": "emotional",
+     "direction": "| Scene | Cinematic music direction | ||| | Opening at Frost Spire | Emotional low strings, restrained piano, and a slowly developing ancient motif. | | Ascendancy approach | Largescale orchestral war score with heavy percussion and brass. | | Outer camp assault | Fast action strings and aggressive percussion. | | Extraction Commander introduction | Heavy brass, metallic impacts, and industrial rh",
+     "prompt": "Restrained emotional cinematic underscore, what the keeper carried in The White Meridian, soft strings and piano, slow, loopable"
+    }
+   }
+  },
+  "29": {
+   "title": "The Settlement That Never Existed",
+   "cues": {
+    "never_existed": {
+     "scene": "The Road Beyond Frostveil",
+     "type": "grand",
+     "direction": "The Road Beyond Frostveil",
+     "prompt": "Grand cinematic orchestral finale, the road beyond frostveil in Beyond Frostveil — Eidolon Crossing, swelling brass and choir, wide and vast, 70 bpm, loopable"
+    },
+    "eidolon_gate": {
+     "scene": "Entering the Settlement",
+     "type": "tension",
+     "direction": "Entering the Settlement",
+     "prompt": "Cinematic tension, entering the settlement in Beyond Frostveil — Eidolon Crossing, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "settlement_defenders": {
+     "scene": "The Settlement Defenders",
+     "type": "action",
+     "direction": "The Settlement Defenders",
+     "prompt": "Driving hybrid orchestral combat music, the settlement defenders in Beyond Frostveil — Eidolon Crossing, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "residential_district": {
+     "scene": "The Residential District",
+     "type": "mystery",
+     "direction": "The Residential District",
+     "prompt": "Mysterious cinematic exploration music, the residential district in Beyond Frostveil — Eidolon Crossing, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "last_address_warden": {
+     "scene": "The Warden of the Last Address",
+     "type": "boss",
+     "direction": "The Warden of the Last Address",
+     "prompt": "Epic cinematic boss battle music, the warden of the last address in Beyond Frostveil — Eidolon Crossing, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "erased_records": {
+     "scene": "The Erased Records",
+     "type": "dark",
+     "direction": "The Erased Records",
+     "prompt": "Dark minimal cinematic cue, the erased records in Beyond Frostveil — Eidolon Crossing, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
+  "30": {
+   "title": "The House of Listening",
+   "cues": {
+    "mountain_hears": {
+     "scene": "The Mountain That Hears",
+     "type": "mystery",
+     "direction": "The Mountain That Hears",
+     "prompt": "Mysterious cinematic exploration music, the mountain that hears in The House of Listening, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "silent_approach": {
+     "scene": "The Silent Approach",
+     "type": "tension",
+     "direction": "The Silent Approach",
+     "prompt": "Cinematic tension, the silent approach in The House of Listening, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "resonance_chamber": {
+     "scene": "The Resonance Chamber",
+     "type": "mystery",
+     "direction": "The Resonance Chamber",
+     "prompt": "Mysterious cinematic exploration music, the resonance chamber in The House of Listening, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "ascendancy_intrusion": {
+     "scene": "The Ascendancy Intrusion",
+     "type": "action",
+     "direction": "The Ascendancy Intrusion",
+     "prompt": "Driving hybrid orchestral combat music, the ascendancy intrusion in The House of Listening, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "resonance_collector": {
+     "scene": "The Resonance Collector",
+     "type": "boss",
+     "direction": "The Resonance Collector",
+     "prompt": "Epic cinematic boss battle music, the resonance collector in The House of Listening, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "second_message": {
+     "scene": "The Second Message",
+     "type": "mystery",
+     "direction": "The Second Message",
+     "prompt": "Mysterious cinematic exploration music, the second message in The House of Listening, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "31": {
+   "title": "The Boundary That Moved",
+   "cues": {
+    "changing_coordinates": {
+     "scene": "The Changing Coordinates",
+     "type": "mystery",
+     "direction": "The Changing Coordinates",
+     "prompt": "Mysterious cinematic exploration music, the changing coordinates in The ice shelf — the third boundary, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "surface_assault": {
+     "scene": "Surface Assault",
+     "type": "action",
+     "direction": "Surface Assault",
+     "prompt": "Driving hybrid orchestral combat music, surface assault in The ice shelf — the third boundary, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "research_station": {
+     "scene": "The Research Station",
+     "type": "mystery",
+     "direction": "The Research Station",
+     "prompt": "Mysterious cinematic exploration music, the research station in The ice shelf — the third boundary, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "cavern_descent": {
+     "scene": "Descent into the Cavern",
+     "type": "action",
+     "direction": "Descent into the Cavern",
+     "prompt": "Driving hybrid orchestral combat music, descent into the cavern in The ice shelf — the third boundary, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "anchor_colossus": {
+     "scene": "The Anchor Colossus",
+     "type": "boss",
+     "direction": "The Anchor Colossus",
+     "prompt": "Epic cinematic boss battle music, the anchor colossus in The ice shelf — the third boundary, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "original_agreement": {
+     "scene": "Inside the Moving Boundary",
+     "type": "mystery",
+     "direction": "Inside the Moving Boundary",
+     "prompt": "Mysterious cinematic exploration music, inside the moving boundary in The ice shelf — the third boundary, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "world_beyond": {
+     "scene": "The World Beyond",
+     "type": "grand",
+     "direction": "The World Beyond",
+     "prompt": "Grand cinematic orchestral finale, the world beyond in The ice shelf — the third boundary, swelling brass and choir, wide and vast, 70 bpm, loopable"
+    }
+   }
+  },
+  "32": {
+   "title": "The Signal Beneath the World",
+   "cues": {
+    "signal_beneath": {
+     "scene": "Return to Thalassia",
+     "type": "mystery",
+     "direction": "Return to Thalassia",
+     "prompt": "Mysterious cinematic exploration music, return to thalassia in Beneath Thalassia — the Signal Cathedral, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "harbor_investigation": {
+     "scene": "Harbor Investigation",
+     "type": "mystery",
+     "direction": "Harbor Investigation",
+     "prompt": "Mysterious cinematic exploration music, harbor investigation in Beneath Thalassia — the Signal Cathedral, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "abyssal_descent": {
+     "scene": "The Abyssal Descent",
+     "type": "tension",
+     "direction": "The Abyssal Descent",
+     "prompt": "Cinematic tension, the abyssal descent in Beneath Thalassia — the Signal Cathedral, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "deepwater_intruders": {
+     "scene": "The Deepwater Intruders",
+     "type": "action",
+     "direction": "The Deepwater Intruders",
+     "prompt": "Driving hybrid orchestral combat music, the deepwater intruders in Beneath Thalassia — the Signal Cathedral, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "abyssal_guardian": {
+     "scene": "The Abyssal Guardian",
+     "type": "boss",
+     "direction": "The Abyssal Guardian",
+     "prompt": "Epic cinematic boss battle music, the abyssal guardian in Beneath Thalassia — the Signal Cathedral, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "signal_cathedral": {
+     "scene": "The Signal Cathedral",
+     "type": "mystery",
+     "direction": "The Signal Cathedral",
+     "prompt": "Mysterious cinematic exploration music, the signal cathedral in Beneath Thalassia — the Signal Cathedral, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "33": {
+   "title": "The City That Remembered",
+   "cues": {
+    "city_remembered": {
+     "scene": "Familiar Strangers",
+     "type": "mystery",
+     "direction": "Familiar Strangers",
+     "prompt": "Mysterious cinematic exploration music, familiar strangers in Neon City, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "protect_district": {
+     "scene": "Protect the Residential District",
+     "type": "action",
+     "direction": "Protect the Residential District",
+     "prompt": "Driving hybrid orchestral combat music, protect the residential district in Neon City, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "maras_discovery": {
+     "scene": "Mara's Discovery",
+     "type": "tension",
+     "direction": "Mara's Discovery",
+     "prompt": "Cinematic tension, mara's discovery in Neon City, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "old_transit": {
+     "scene": "The Old Transit Station",
+     "type": "tension",
+     "direction": "The Old Transit Station",
+     "prompt": "Cinematic tension, the old transit station in Neon City, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "memory_breaker": {
+     "scene": "The Memory Breaker",
+     "type": "boss",
+     "direction": "The Memory Breaker",
+     "prompt": "Epic cinematic boss battle music, the memory breaker in Neon City, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "message_left_behind": {
+     "scene": "The Message Left Behind",
+     "type": "mystery",
+     "direction": "The Message Left Behind",
+     "prompt": "Mysterious cinematic exploration music, the message left behind in Neon City, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "34": {
+   "title": "The Beginning Beneath the Beginning",
+   "cues": {
+    "beneath_beginning": {
+     "scene": "Beneath the Known Chamber",
+     "type": "mystery",
+     "direction": "Beneath the Known Chamber",
+     "prompt": "Mysterious cinematic exploration music, beneath the known chamber in Beneath the First Seal, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "unwritten_passage": {
+     "scene": "The Descent",
+     "type": "mystery",
+     "direction": "The Descent",
+     "prompt": "Mysterious cinematic exploration music, the descent in Beneath the First Seal, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "original_defenders": {
+     "scene": "The Ascendancy Arrives",
+     "type": "action",
+     "direction": "The Ascendancy Arrives",
+     "prompt": "Driving hybrid orchestral combat music, the ascendancy arrives in Beneath the First Seal, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "original_warden": {
+     "scene": "The Original Warden",
+     "type": "boss",
+     "direction": "The Original Warden",
+     "prompt": "Epic cinematic boss battle music, the original warden in Beneath the First Seal, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "sixth_channel": {
+     "scene": "The Original Connection Chamber",
+     "type": "mystery",
+     "direction": "The Original Connection Chamber",
+     "prompt": "Mysterious cinematic exploration music, the original connection chamber in Beneath the First Seal, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "next_warning": {
+     "scene": "The Next Warning",
+     "type": "dark",
+     "direction": "The Next Warning",
+     "prompt": "Dark minimal cinematic cue, the next warning in Beneath the First Seal, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
+  "35": {
+   "title": "Something Is Coming Through",
+   "cues": {
+    "sky_changes": {
+     "scene": "The Sky Changes",
+     "type": "mystery",
+     "direction": "The Sky Changes",
+     "prompt": "Mysterious cinematic exploration music, the sky changes in The arrival site, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "approaching_army": {
+     "scene": "Establish the Defensive Perimeter",
+     "type": "action",
+     "direction": "Establish the Defensive Perimeter",
+     "prompt": "Driving hybrid orchestral combat music, establish the defensive perimeter in The arrival site, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "falling_fortress": {
+     "scene": "The Falling Fortress",
+     "type": "tension",
+     "direction": "The Falling Fortress",
+     "prompt": "Cinematic tension, the falling fortress in The arrival site, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "arrival_sentinel": {
+     "scene": "The Arrival Chamber",
+     "type": "boss",
+     "direction": "The Arrival Chamber",
+     "prompt": "Epic cinematic boss battle music, the arrival chamber in The arrival site, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "warning_spreads": {
+     "scene": "The Warning Spreads",
+     "type": "dark",
+     "direction": "The Warning Spreads",
+     "prompt": "Dark minimal cinematic cue, the warning spreads in The arrival site, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
+  "36": {
+   "title": "The World Holds Its Breath",
+   "cues": {
+    "holds_breath": {
+     "scene": "Three Warnings",
+     "type": "dark",
+     "direction": "Three Warnings",
+     "prompt": "Dark minimal cinematic cue, three warnings in Aetherion, Thalassia and Frostveil, low drone, distant brass, near silence, slow, ominous, loopable"
+    },
+    "silent_front": {
+     "scene": "Aetherion: The Silent Front",
+     "type": "mystery",
+     "direction": "Aetherion: The Silent Front",
+     "prompt": "Mysterious cinematic exploration music, aetherion: the silent front in Aetherion, Thalassia and Frostveil, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "closed_city": {
+     "scene": "Thalassia: The Closed City",
+     "type": "mystery",
+     "direction": "Thalassia: The Closed City",
+     "prompt": "Mysterious cinematic exploration music, thalassia: the closed city in Aetherion, Thalassia and Frostveil, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "empty_observatory": {
+     "scene": "Frostveil: The Empty Observatory",
+     "type": "action",
+     "direction": "Frostveil: The Empty Observatory",
+     "prompt": "Driving hybrid orchestral combat music, frostveil: the empty observatory in Aetherion, Thalassia and Frostveil, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "protocol_enforcer": {
+     "scene": "The Protocol Enforcer",
+     "type": "boss",
+     "direction": "The Protocol Enforcer",
+     "prompt": "Epic cinematic boss battle music, the protocol enforcer in Aetherion, Thalassia and Frostveil, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "unregistered_destination": {
+     "scene": "The Unregistered Destination",
+     "type": "mystery",
+     "direction": "The Unregistered Destination",
+     "prompt": "Mysterious cinematic exploration music, the unregistered destination in Aetherion, Thalassia and Frostveil, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "37": {
+   "title": "The Place Between Worlds",
+   "cues": {
+    "place_between": {
+     "scene": "The Doorway Without a Door",
+     "type": "mystery",
+     "direction": "The Doorway Without a Door",
+     "prompt": "Mysterious cinematic exploration music, the doorway without a door in The Convergence, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "shifting_passage": {
+     "scene": "The Shifting Passage",
+     "type": "tension",
+     "direction": "The Shifting Passage",
+     "prompt": "Cinematic tension, the shifting passage in The Convergence, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "convergence_hunters": {
+     "scene": "The Convergence Hunters",
+     "type": "action",
+     "direction": "The Convergence Hunters",
+     "prompt": "Driving hybrid orchestral combat music, the convergence hunters in The Convergence, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "convergence_keeper": {
+     "scene": "The Convergence Keeper",
+     "type": "boss",
+     "direction": "The Convergence Keeper",
+     "prompt": "Epic cinematic boss battle music, the convergence keeper in The Convergence, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "listener_theme": {
+     "scene": "The Chamber of Intersections",
+     "type": "tension",
+     "direction": "The Chamber of Intersections",
+     "prompt": "Cinematic tension, the chamber of intersections in The Convergence, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "next_choice": {
+     "scene": "The Next Choice",
+     "type": "emotional",
+     "direction": "The Next Choice",
+     "prompt": "Restrained emotional cinematic underscore, the next choice in The Convergence, soft strings and piano, slow, loopable"
+    }
+   }
+  },
+  "38": {
+   "title": "The Memory NOVA Lost",
+   "cues": {
+    "memory_nova_lost": {
+     "scene": "A Voice Without a Beginning",
+     "type": "mystery",
+     "direction": "A Voice Without a Beginning",
+     "prompt": "Mysterious cinematic exploration music, a voice without a beginning in The Convergence and the Unwritten Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "rooms_never_happened": {
+     "scene": "The Rooms That Never Happened",
+     "type": "mystery",
+     "direction": "The Rooms That Never Happened",
+     "prompt": "Mysterious cinematic exploration music, the rooms that never happened in The Convergence and the Unwritten Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "memory_chamber_defense": {
+     "scene": "Ascendancy Intrusion",
+     "type": "action",
+     "direction": "Ascendancy Intrusion",
+     "prompt": "Driving hybrid orchestral combat music, ascendancy intrusion in The Convergence and the Unwritten Observatory, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "unwritten_archivist": {
+     "scene": "The Archivist of Unwritten Things",
+     "type": "boss",
+     "direction": "The Archivist of Unwritten Things",
+     "prompt": "Epic cinematic boss battle music, the archivist of unwritten things in The Convergence and the Unwritten Observatory, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "memory_without_owner": {
+     "scene": "A Memory Without an Owner",
+     "type": "dark",
+     "direction": "A Memory Without an Owner",
+     "prompt": "Dark minimal cinematic cue, a memory without an owner in The Convergence and the Unwritten Observatory, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
+  "39": {
+   "title": "The Sixth Authority",
+   "cues": {
+    "sixth_authority": {
+     "scene": "A Disagreement Older Than the War",
+     "type": "mystery",
+     "direction": "A Disagreement Older Than the War",
+     "prompt": "Mysterious cinematic exploration music, a disagreement older than the war in The Meridian Expanse — the Authority Engine, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "meridian_expanse": {
+     "scene": "The Route That Changes Its Destination",
+     "type": "tension",
+     "direction": "The Route That Changes Its Destination",
+     "prompt": "Cinematic tension, the route that changes its destination in The Meridian Expanse — the Authority Engine, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "authority_trials": {
+     "scene": "The Authority Engine",
+     "type": "mystery",
+     "direction": "The Authority Engine",
+     "prompt": "Mysterious cinematic exploration music, the authority engine in The Meridian Expanse — the Authority Engine, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "engine_assault": {
+     "scene": "Ascendancy Takes the Engine",
+     "type": "action",
+     "direction": "Ascendancy Takes the Engine",
+     "prompt": "Driving hybrid orchestral combat music, ascendancy takes the engine in The Meridian Expanse — the Authority Engine, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "authority_arbiter": {
+     "scene": "The Authority Arbiter",
+     "type": "boss",
+     "direction": "The Authority Arbiter",
+     "prompt": "Epic cinematic boss battle music, the authority arbiter in The Meridian Expanse — the Authority Engine, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "authority_not_weapon": {
+     "scene": "The Authority Is Not a Weapon",
+     "type": "mystery",
+     "direction": "The Authority Is Not a Weapon",
+     "prompt": "Mysterious cinematic exploration music, the authority is not a weapon in The Meridian Expanse — the Authority Engine, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "40": {
+   "title": "The Price of an Answer",
+   "cues": {
+    "keepers_refusal": {
+     "scene": "The Keeper's Refusal",
+     "type": "dark",
+     "direction": "The Keeper's Refusal",
+     "prompt": "Dark minimal cinematic cue, the keeper's refusal in Aetherion — beneath the First Seal, low drone, distant brass, near silence, slow, ominous, loopable"
+    },
+    "front_revisited": {
+     "scene": "The First Seal Front Revisited",
+     "type": "tension",
+     "direction": "The First Seal Front Revisited",
+     "prompt": "Cinematic tension, the first seal front revisited in Aetherion — beneath the First Seal, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "reliquary_entrance": {
+     "scene": "The Reliquary Entrance",
+     "type": "action",
+     "direction": "The Reliquary Entrance",
+     "prompt": "Driving hybrid orchestral combat music, the reliquary entrance in Aetherion — beneath the First Seal, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "reliquary": {
+     "scene": "The Keeper's Reliquary",
+     "type": "mystery",
+     "direction": "The Keeper's Reliquary",
+     "prompt": "Mysterious cinematic exploration music, the keeper's reliquary in Aetherion — beneath the First Seal, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "reliquary_warden": {
+     "scene": "The Reliquary Warden",
+     "type": "boss",
+     "direction": "The Reliquary Warden",
+     "prompt": "Epic cinematic boss battle music, the reliquary warden in Aetherion — beneath the First Seal, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "harbinger_battle": {
+     "scene": "Harbinger Arrives",
+     "type": "boss",
+     "direction": "Harbinger Arrives",
+     "prompt": "Epic cinematic boss battle music, harbinger arrives in Aetherion — beneath the First Seal, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "price_of_answer": {
+     "scene": "The Price of an Answer",
+     "type": "dark",
+     "direction": "The Price of an Answer",
+     "prompt": "Dark minimal cinematic cue, the price of an answer in Aetherion — beneath the First Seal, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
+  "41": {
+   "title": "When the World Answers",
+   "cues": {
+    "first_public_response": {
+     "scene": "The First Public Response",
+     "type": "mystery",
+     "direction": "The First Public Response",
+     "prompt": "Mysterious cinematic exploration music, the first public response in Nexus City — Haven's Reach, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "silent_district": {
+     "scene": "The Silent District",
+     "type": "action",
+     "direction": "The Silent District",
+     "prompt": "Driving hybrid orchestral combat music, the silent district in Nexus City — Haven's Reach, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "evacuation_center": {
+     "scene": "The Evacuation Center",
+     "type": "tension",
+     "direction": "The Evacuation Center",
+     "prompt": "Cinematic tension, the evacuation center in Nexus City — Haven's Reach, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "missing_residents": {
+     "scene": "The Missing Residents",
+     "type": "mystery",
+     "direction": "The Missing Residents",
+     "prompt": "Mysterious cinematic exploration music, the missing residents in Nexus City — Haven's Reach, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "civilian_extraction": {
+     "scene": "Ascendancy Extraction",
+     "type": "action",
+     "direction": "Ascendancy Extraction",
+     "prompt": "Driving hybrid orchestral combat music, ascendancy extraction in Nexus City — Haven's Reach, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "district_anchor": {
+     "scene": "The District Anchor",
+     "type": "boss",
+     "direction": "The District Anchor",
+     "prompt": "Epic cinematic boss battle music, the district anchor in Nexus City — Haven's Reach, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "response_without_voice": {
+     "scene": "A Response Without a Voice",
+     "type": "mystery",
+     "direction": "A Response Without a Voice",
+     "prompt": "Mysterious cinematic exploration music, a response without a voice in Nexus City — Haven's Reach, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "42": {
+   "title": "The People Who Remember",
+   "cues": {
+    "memories_not_belong": {
+     "scene": "Memories That Do Not Belong",
+     "type": "mystery",
+     "direction": "Memories That Do Not Belong",
+     "prompt": "Mysterious cinematic exploration music, memories that do not belong in Verdant Forest — Greenhaven, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "greenhaven": {
+     "scene": "The Settlement's Testimony",
+     "type": "tension",
+     "direction": "The Settlement's Testimony",
+     "prompt": "Cinematic tension, the settlement's testimony in Verdant Forest — Greenhaven, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "memory_trail": {
+     "scene": "The Memory Trail",
+     "type": "mystery",
+     "direction": "The Memory Trail",
+     "prompt": "Mysterious cinematic exploration music, the memory trail in Verdant Forest — Greenhaven, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "old_growth": {
+     "scene": "The Old Growth Sanctuary",
+     "type": "tension",
+     "direction": "The Old Growth Sanctuary",
+     "prompt": "Cinematic tension, the old growth sanctuary in Verdant Forest — Greenhaven, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "memory_division": {
+     "scene": "The Ascendancy Memory Division",
+     "type": "action",
+     "direction": "The Ascendancy Memory Division",
+     "prompt": "Driving hybrid orchestral combat music, the ascendancy memory division in Verdant Forest — Greenhaven, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "rootbound_custodian": {
+     "scene": "The Rootbound Custodian",
+     "type": "boss",
+     "direction": "The Rootbound Custodian",
+     "prompt": "Epic cinematic boss battle music, the rootbound custodian in Verdant Forest — Greenhaven, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "forest_remembers": {
+     "scene": "The Person the Forest Remembers",
+     "type": "emotional",
+     "direction": "The Person the Forest Remembers",
+     "prompt": "Restrained emotional cinematic underscore, the person the forest remembers in Verdant Forest — Greenhaven, soft strings and piano, slow, loopable"
+    }
+   }
+  },
+  "43": {
+   "title": "The Voice Beneath Thalassia",
+   "cues": {
+    "voice_beneath": {
+     "scene": "Descent into the Deep",
+     "type": "mystery",
+     "direction": "Descent into the Deep",
+     "prompt": "Mysterious cinematic exploration music, descent into the deep in Thalassia — the lower network, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "sealed_transit": {
+     "scene": "The Sealed Transit Network",
+     "type": "action",
+     "direction": "The Sealed Transit Network",
+     "prompt": "Driving hybrid orchestral combat music, the sealed transit network in Thalassia — the lower network, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "lower_network": {
+     "scene": "The Abandoned Lower Network",
+     "type": "mystery",
+     "direction": "The Abandoned Lower Network",
+     "prompt": "Mysterious cinematic exploration music, the abandoned lower network in Thalassia — the lower network, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "deepwater_division": {
+     "scene": "The Deepwater Division",
+     "type": "action",
+     "direction": "The Deepwater Division",
+     "prompt": "Driving hybrid orchestral combat music, the deepwater division in Thalassia — the lower network, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "resonance_guardian": {
+     "scene": "The First Resonance Chamber",
+     "type": "boss",
+     "direction": "The First Resonance Chamber",
+     "prompt": "Epic cinematic boss battle music, the first resonance chamber in Thalassia — the lower network, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "voice_recognizes_nova": {
+     "scene": "The Voice Recognizes NOVA",
+     "type": "mystery",
+     "direction": "The Voice Recognizes NOVA",
+     "prompt": "Mysterious cinematic exploration music, the voice recognizes nova in Thalassia — the lower network, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "44": {
+   "title": "The City Built Above the Truth",
+   "cues": {
+    "buried_foundation": {
+     "scene": "A City with Something Beneath It",
+     "type": "dark",
+     "direction": "A City with Something Beneath It",
+     "prompt": "Dark minimal cinematic cue, a city with something beneath it in Beneath Thalassia — the Buried Foundation, low drone, distant brass, near silence, slow, ominous, loopable"
+    },
+    "foundation_descent": {
+     "scene": "The Descent Route",
+     "type": "action",
+     "direction": "The Descent Route",
+     "prompt": "Driving hybrid orchestral combat music, the descent route in Beneath Thalassia — the Buried Foundation, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "predates_thalassia": {
+     "scene": "The Structure That Predates Thalassia",
+     "type": "mystery",
+     "direction": "The Structure That Predates Thalassia",
+     "prompt": "Mysterious cinematic exploration music, the structure that predates thalassia in Beneath Thalassia — the Buried Foundation, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "city_attacked": {
+     "scene": "The City Is Attacked",
+     "type": "action",
+     "direction": "The City Is Attacked",
+     "prompt": "Driving hybrid orchestral combat music, the city is attacked in Beneath Thalassia — the Buried Foundation, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "foundation_warden": {
+     "scene": "The Foundation Warden",
+     "type": "boss",
+     "direction": "The Foundation Warden",
+     "prompt": "Epic cinematic boss battle music, the foundation warden in Beneath Thalassia — the Buried Foundation, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "built_to_protect": {
+     "scene": "The City Was Built to Protect It",
+     "type": "mystery",
+     "direction": "The City Was Built to Protect It",
+     "prompt": "Mysterious cinematic exploration music, the city was built to protect it in Beneath Thalassia — the Buried Foundation, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "45": {
+   "title": "The Silent Deep",
+   "cues": {
+    "silent_deep": {
+     "scene": "Beyond the City Lights",
+     "type": "grand",
+     "direction": "The Silent Deep should feel genuinely isolated. There is no conventional ambient music during the opening exploration section. The player hears: Vehicle hull creaks. Distant whalelike calls. Pressure changes. Lowfrequency structural resonance. The occasional sound of something moving outside the vehicle.",
+     "prompt": "Grand cinematic orchestral finale, beyond the city lights in The southern trench — the Silent Deep, swelling brass and choir, wide and vast, 70 bpm, loopable"
+    },
+    "research_platform": {
+     "scene": "The Abandoned Research Platform",
+     "type": "mystery",
+     "direction": "The Silent Deep should feel genuinely isolated. There is no conventional ambient music during the opening exploration section. The player hears: Vehicle hull creaks. Distant whalelike calls. Pressure changes. Lowfrequency structural resonance. The occasional sound of something moving outside the vehicle.",
+     "prompt": "Mysterious cinematic exploration music, the abandoned research platform in The southern trench — the Silent Deep, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "deep_descent": {
+     "scene": "The Descent into the Silent Deep",
+     "type": "action",
+     "direction": "The Silent Deep should feel genuinely isolated. There is no conventional ambient music during the opening exploration section. The player hears: Vehicle hull creaks. Distant whalelike calls. Pressure changes. Lowfrequency structural resonance. The occasional sound of something moving outside the vehicle.",
+     "prompt": "Driving hybrid orchestral combat music, the descent into the silent deep in The southern trench — the Silent Deep, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "monitoring_structure": {
+     "scene": "The Monitoring Structure",
+     "type": "mystery",
+     "direction": "The Silent Deep should feel genuinely isolated. There is no conventional ambient music during the opening exploration section. The player hears: Vehicle hull creaks. Distant whalelike calls. Pressure changes. Lowfrequency structural resonance. The occasional sound of something moving outside the vehicle.",
+     "prompt": "Mysterious cinematic exploration music, the monitoring structure in The southern trench — the Silent Deep, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "silent_deep_guardian": {
+     "scene": "The Silent Deep Guardian",
+     "type": "boss",
+     "direction": "The Silent Deep should feel genuinely isolated. There is no conventional ambient music during the opening exploration section. The player hears: Vehicle hull creaks. Distant whalelike calls. Pressure changes. Lowfrequency structural resonance. The occasional sound of something moving outside the vehicle.",
+     "prompt": "Epic cinematic boss battle music, the silent deep guardian in The southern trench — the Silent Deep, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "inside_connection": {
+     "scene": "The Signal Inside the Connection",
+     "type": "mystery",
+     "direction": "The Silent Deep should feel genuinely isolated. There is no conventional ambient music during the opening exploration section. The player hears: Vehicle hull creaks. Distant whalelike calls. Pressure changes. Lowfrequency structural resonance. The occasional sound of something moving outside the vehicle.",
+     "prompt": "Mysterious cinematic exploration music, the signal inside the connection in The southern trench — the Silent Deep, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "46": {
+   "title": "The Listener's First Warning",
+   "cues": {
+    "first_warning_46": {
+     "scene": "The First Warning",
+     "type": "dark",
+     "direction": "The First Warning",
+     "prompt": "Dark minimal cinematic cue, the first warning in Frostveil — the First Listening Grounds, low drone, distant brass, near silence, slow, ominous, loopable"
+    },
+    "mountain_approach": {
+     "scene": "The Mountain Approach",
+     "type": "action",
+     "direction": "The Mountain Approach",
+     "prompt": "Driving hybrid orchestral combat music, the mountain approach in Frostveil — the First Listening Grounds, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "abandoned_outpost": {
+     "scene": "The Abandoned Outpost",
+     "type": "mystery",
+     "direction": "The Abandoned Outpost",
+     "prompt": "Mysterious cinematic exploration music, the abandoned outpost in Frostveil — the First Listening Grounds, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "listening_chamber": {
+     "scene": "The First Listening Chamber",
+     "type": "mystery",
+     "direction": "The First Listening Chamber",
+     "prompt": "Mysterious cinematic exploration music, the first listening chamber in Frostveil — the First Listening Grounds, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recovery_operation": {
+     "scene": "The Ascendancy Recovery Operation",
+     "type": "action",
+     "direction": "The Ascendancy Recovery Operation",
+     "prompt": "Driving hybrid orchestral combat music, the ascendancy recovery operation in Frostveil — the First Listening Grounds, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "first_listener_guardian": {
+     "scene": "The First Listener Guardian",
+     "type": "boss",
+     "direction": "The First Listener Guardian",
+     "prompt": "Epic cinematic boss battle music, the first listener guardian in Frostveil — the First Listening Grounds, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "warning_not_finished": {
+     "scene": "The Warning Was Not Finished",
+     "type": "dark",
+     "direction": "The Warning Was Not Finished",
+     "prompt": "Dark minimal cinematic cue, the warning was not finished in Frostveil — the First Listening Grounds, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
+  "47": {
+   "title": "The Warning They Buried",
+   "cues": {
+    "warning_buried": {
+     "scene": "The Missing Words",
+     "type": "dark",
+     "direction": "| Scene | Music direction | ||| | Opening | Atmospheric strings, distant choir, restrained First Keeper motif | | White Descent | Cold orchestral textures, low percussion, winddriven ambience | | Observatory assault | Full cinematic hybrid action score, aggressive brass and driving percussion | | Memory reconstruction | Piano, soft strings, reversed textures and layered voices | | Redacted Warden ",
+     "prompt": "Dark minimal cinematic cue, the missing words in Frostveil — the Sealed Memory Annex, low drone, distant brass, near silence, slow, ominous, loopable"
+    },
+    "white_descent": {
+     "scene": "The White Descent",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Opening | Atmospheric strings, distant choir, restrained First Keeper motif | | White Descent | Cold orchestral textures, low percussion, winddriven ambience | | Observatory assault | Full cinematic hybrid action score, aggressive brass and driving percussion | | Memory reconstruction | Piano, soft strings, reversed textures and layered voices | | Redacted Warden ",
+     "prompt": "Cinematic tension, the white descent in Frostveil — the Sealed Memory Annex, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "observatory_assault": {
+     "scene": "The Observatory Assault",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening | Atmospheric strings, distant choir, restrained First Keeper motif | | White Descent | Cold orchestral textures, low percussion, winddriven ambience | | Observatory assault | Full cinematic hybrid action score, aggressive brass and driving percussion | | Memory reconstruction | Piano, soft strings, reversed textures and layered voices | | Redacted Warden ",
+     "prompt": "Driving hybrid orchestral combat music, the observatory assault in Frostveil — the Sealed Memory Annex, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "memory_annex": {
+     "scene": "The Memory Annex",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Atmospheric strings, distant choir, restrained First Keeper motif | | White Descent | Cold orchestral textures, low percussion, winddriven ambience | | Observatory assault | Full cinematic hybrid action score, aggressive brass and driving percussion | | Memory reconstruction | Piano, soft strings, reversed textures and layered voices | | Redacted Warden ",
+     "prompt": "Mysterious cinematic exploration music, the memory annex in Frostveil — the Sealed Memory Annex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "redacted_warden": {
+     "scene": "The Redacted Warden",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening | Atmospheric strings, distant choir, restrained First Keeper motif | | White Descent | Cold orchestral textures, low percussion, winddriven ambience | | Observatory assault | Full cinematic hybrid action score, aggressive brass and driving percussion | | Memory reconstruction | Piano, soft strings, reversed textures and layered voices | | Redacted Warden ",
+     "prompt": "Epic cinematic boss battle music, the redacted warden in Frostveil — the Sealed Memory Annex, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "recovered_warning": {
+     "scene": "The Recovered Warning",
+     "type": "dark",
+     "direction": "| Scene | Music direction | ||| | Opening | Atmospheric strings, distant choir, restrained First Keeper motif | | White Descent | Cold orchestral textures, low percussion, winddriven ambience | | Observatory assault | Full cinematic hybrid action score, aggressive brass and driving percussion | | Memory reconstruction | Piano, soft strings, reversed textures and layered voices | | Redacted Warden ",
+     "prompt": "Dark minimal cinematic cue, the recovered warning in Frostveil — the Sealed Memory Annex, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
+  "48": {
+   "title": "The Voice Behind the Signal",
+   "cues": {
+    "voice_behind_signal": {
+     "scene": "A Voice with No Location",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Thalassia ambience, Listener motif and distant low strings | | Outer Boundary investigation | Mysterious orchestral pulses and restrained percussion | | Passage entry | Expansive choir, rising strings and deep cinematic bass | | Spatial traversal | Layered electronic textures, orchestral movement and environmental rhythm | | Sentinel introduction | Heavy",
+     "prompt": "Mysterious cinematic exploration music, a voice with no location in Beneath the Outer Boundary Network, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "finding_passage": {
+     "scene": "Finding the Passage",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Opening | Thalassia ambience, Listener motif and distant low strings | | Outer Boundary investigation | Mysterious orchestral pulses and restrained percussion | | Passage entry | Expansive choir, rising strings and deep cinematic bass | | Spatial traversal | Layered electronic textures, orchestral movement and environmental rhythm | | Sentinel introduction | Heavy",
+     "prompt": "Cinematic tension, finding the passage in Beneath the Outer Boundary Network, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "spaces_between": {
+     "scene": "The Spaces Between",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Thalassia ambience, Listener motif and distant low strings | | Outer Boundary investigation | Mysterious orchestral pulses and restrained percussion | | Passage entry | Expansive choir, rising strings and deep cinematic bass | | Spatial traversal | Layered electronic textures, orchestral movement and environmental rhythm | | Sentinel introduction | Heavy",
+     "prompt": "Mysterious cinematic exploration music, the spaces between in Beneath the Outer Boundary Network, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "passage_sentinel": {
+     "scene": "The Passage Sentinel",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening | Thalassia ambience, Listener motif and distant low strings | | Outer Boundary investigation | Mysterious orchestral pulses and restrained percussion | | Passage entry | Expansive choir, rising strings and deep cinematic bass | | Spatial traversal | Layered electronic textures, orchestral movement and environmental rhythm | | Sentinel introduction | Heavy",
+     "prompt": "Epic cinematic boss battle music, the passage sentinel in Beneath the Outer Boundary Network, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "first_conversation": {
+     "scene": "The First Conversation",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Thalassia ambience, Listener motif and distant low strings | | Outer Boundary investigation | Mysterious orchestral pulses and restrained percussion | | Passage entry | Expansive choir, rising strings and deep cinematic bass | | Spatial traversal | Layered electronic textures, orchestral movement and environmental rhythm | | Sentinel introduction | Heavy",
+     "prompt": "Mysterious cinematic exploration music, the first conversation in Beneath the Outer Boundary Network, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "passage_collapses": {
+     "scene": "The Passage Collapses",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Opening | Thalassia ambience, Listener motif and distant low strings | | Outer Boundary investigation | Mysterious orchestral pulses and restrained percussion | | Passage entry | Expansive choir, rising strings and deep cinematic bass | | Spatial traversal | Layered electronic textures, orchestral movement and environmental rhythm | | Sentinel introduction | Heavy",
+     "prompt": "Cinematic tension, the passage collapses in Beneath the Outer Boundary Network, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "novas_missing_memory": {
+     "scene": "NOVA's Missing Memory",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Thalassia ambience, Listener motif and distant low strings | | Outer Boundary investigation | Mysterious orchestral pulses and restrained percussion | | Passage entry | Expansive choir, rising strings and deep cinematic bass | | Spatial traversal | Layered electronic textures, orchestral movement and environmental rhythm | | Sentinel introduction | Heavy",
+     "prompt": "Mysterious cinematic exploration music, nova's missing memory in Beneath the Outer Boundary Network, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "49": {
+   "title": "The Memory NOVA Forgot",
+   "cues": {
+    "nova_forgot": {
+     "scene": "The Record That Should Not Exist",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Thalassia theme with deep underwater orchestral ambience | | District defense | Energetic hybrid action music, driving percussion and brass | | Foundation descent | Slow strings, deep resonant tones and distant choir | | Memory channel activation | Layered piano, strings and subtle rhythmic pulses | | Devourer introduction | Dark orchestral choir, low br",
+     "prompt": "Mysterious cinematic exploration music, the record that should not exist in Thalassia — the foundation, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "thalassia_pressure": {
+     "scene": "Thalassia Under Pressure",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening | Thalassia theme with deep underwater orchestral ambience | | District defense | Energetic hybrid action music, driving percussion and brass | | Foundation descent | Slow strings, deep resonant tones and distant choir | | Memory channel activation | Layered piano, strings and subtle rhythmic pulses | | Devourer introduction | Dark orchestral choir, low br",
+     "prompt": "Driving hybrid orchestral combat music, thalassia under pressure in Thalassia — the foundation, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "foundation_descent_49": {
+     "scene": "The Foundation Descent",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Opening | Thalassia theme with deep underwater orchestral ambience | | District defense | Energetic hybrid action music, driving percussion and brass | | Foundation descent | Slow strings, deep resonant tones and distant choir | | Memory channel activation | Layered piano, strings and subtle rhythmic pulses | | Devourer introduction | Dark orchestral choir, low br",
+     "prompt": "Cinematic tension, the foundation descent in Thalassia — the foundation, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "protecting_memory": {
+     "scene": "Protecting the Memory",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening | Thalassia theme with deep underwater orchestral ambience | | District defense | Energetic hybrid action music, driving percussion and brass | | Foundation descent | Slow strings, deep resonant tones and distant choir | | Memory channel activation | Layered piano, strings and subtle rhythmic pulses | | Devourer introduction | Dark orchestral choir, low br",
+     "prompt": "Driving hybrid orchestral combat music, protecting the memory in Thalassia — the foundation, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "memory_devourer": {
+     "scene": "The Memory Devourer",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening | Thalassia theme with deep underwater orchestral ambience | | District defense | Energetic hybrid action music, driving percussion and brass | | Foundation descent | Slow strings, deep resonant tones and distant choir | | Memory channel activation | Layered piano, strings and subtle rhythmic pulses | | Devourer introduction | Dark orchestral choir, low br",
+     "prompt": "Epic cinematic boss battle music, the memory devourer in Thalassia — the foundation, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "recovered_memory": {
+     "scene": "NOVA's Recovered Memory",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Thalassia theme with deep underwater orchestral ambience | | District defense | Energetic hybrid action music, driving percussion and brass | | Foundation descent | Slow strings, deep resonant tones and distant choir | | Memory channel activation | Layered piano, strings and subtle rhythmic pulses | | Devourer introduction | Dark orchestral choir, low br",
+     "prompt": "Mysterious cinematic exploration music, nova's recovered memory in Thalassia — the foundation, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "50": {
+   "title": "The Memory Beneath the Seal",
+   "cues": {
+    "beneath_seal": {
+     "scene": "Returning to the First Seal",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | First Keeper motif with restrained strings and distant choir | | First Seal combat | Full cinematic war score, driving percussion and aggressive brass | | Descent | Deep orchestral ambience, low strings and resonant tones | | Memory reconstruction | Emotional strings, piano and the Fivenote motif | | Colossus introduction | Massive brass, choir and risin",
+     "prompt": "Mysterious cinematic exploration music, returning to the first seal in Aetherion — beneath the First Seal, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "secure_descent": {
+     "scene": "Secure the Descent",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening | First Keeper motif with restrained strings and distant choir | | First Seal combat | Full cinematic war score, driving percussion and aggressive brass | | Descent | Deep orchestral ambience, low strings and resonant tones | | Memory reconstruction | Emotional strings, piano and the Fivenote motif | | Colossus introduction | Massive brass, choir and risin",
+     "prompt": "Driving hybrid orchestral combat music, secure the descent in Aetherion — beneath the First Seal, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "original_descent": {
+     "scene": "The Original Descent",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Opening | First Keeper motif with restrained strings and distant choir | | First Seal combat | Full cinematic war score, driving percussion and aggressive brass | | Descent | Deep orchestral ambience, low strings and resonant tones | | Memory reconstruction | Emotional strings, piano and the Fivenote motif | | Colossus introduction | Massive brass, choir and risin",
+     "prompt": "Cinematic tension, the original descent in Aetherion — beneath the First Seal, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "divided_memory": {
+     "scene": "Reconstructing the Divided Memory",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | First Keeper motif with restrained strings and distant choir | | First Seal combat | Full cinematic war score, driving percussion and aggressive brass | | Descent | Deep orchestral ambience, low strings and resonant tones | | Memory reconstruction | Emotional strings, piano and the Fivenote motif | | Colossus introduction | Massive brass, choir and risin",
+     "prompt": "Mysterious cinematic exploration music, reconstructing the divided memory in Aetherion — beneath the First Seal, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "mnemonic_colossus": {
+     "scene": "The Mnemonic Colossus",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening | First Keeper motif with restrained strings and distant choir | | First Seal combat | Full cinematic war score, driving percussion and aggressive brass | | Descent | Deep orchestral ambience, low strings and resonant tones | | Memory reconstruction | Emotional strings, piano and the Fivenote motif | | Colossus introduction | Massive brass, choir and risin",
+     "prompt": "Epic cinematic boss battle music, the mnemonic colossus in Aetherion — beneath the First Seal, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "sixth_authority_wakes": {
+     "scene": "The Sixth Authority",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | First Keeper motif with restrained strings and distant choir | | First Seal combat | Full cinematic war score, driving percussion and aggressive brass | | Descent | Deep orchestral ambience, low strings and resonant tones | | Memory reconstruction | Emotional strings, piano and the Fivenote motif | | Colossus introduction | Massive brass, choir and risin",
+     "prompt": "Mysterious cinematic exploration music, the sixth authority in Aetherion — beneath the First Seal, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "51": {
+   "title": "The Right to Choose",
+   "cues": {
+    "right_to_choose": {
+     "scene": "An Agreement Without Permission",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Reflective First Keeper motif and low strings | | Meridian crossing | Expansive orchestral adventure score with rhythmic percussion | | Five gates | Five distinct musical variations built from the ancient motif | | First Keeper scene | Emotional strings and restrained piano | | Accord Keeper introduction | Monumental brass and choir | | Boss phases | Dyn",
+     "prompt": "Mysterious cinematic exploration music, an agreement without permission in The Meridian Expanse — the Hall of Accord, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "meridian_crossing": {
+     "scene": "The Meridian Crossing",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Opening | Reflective First Keeper motif and low strings | | Meridian crossing | Expansive orchestral adventure score with rhythmic percussion | | Five gates | Five distinct musical variations built from the ancient motif | | First Keeper scene | Emotional strings and restrained piano | | Accord Keeper introduction | Monumental brass and choir | | Boss phases | Dyn",
+     "prompt": "Cinematic tension, the meridian crossing in The Meridian Expanse — the Hall of Accord, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "five_gates": {
+     "scene": "The Five Gates",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Reflective First Keeper motif and low strings | | Meridian crossing | Expansive orchestral adventure score with rhythmic percussion | | Five gates | Five distinct musical variations built from the ancient motif | | First Keeper scene | Emotional strings and restrained piano | | Accord Keeper introduction | Monumental brass and choir | | Boss phases | Dyn",
+     "prompt": "Mysterious cinematic exploration music, the five gates in The Meridian Expanse — the Hall of Accord, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "hall_of_accord": {
+     "scene": "The Hall of Accord",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Reflective First Keeper motif and low strings | | Meridian crossing | Expansive orchestral adventure score with rhythmic percussion | | Five gates | Five distinct musical variations built from the ancient motif | | First Keeper scene | Emotional strings and restrained piano | | Accord Keeper introduction | Monumental brass and choir | | Boss phases | Dyn",
+     "prompt": "Mysterious cinematic exploration music, the hall of accord in The Meridian Expanse — the Hall of Accord, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "accord_keeper": {
+     "scene": "The Accord Keeper",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening | Reflective First Keeper motif and low strings | | Meridian crossing | Expansive orchestral adventure score with rhythmic percussion | | Five gates | Five distinct musical variations built from the ancient motif | | First Keeper scene | Emotional strings and restrained piano | | Accord Keeper introduction | Monumental brass and choir | | Boss phases | Dyn",
+     "prompt": "Epic cinematic boss battle music, the accord keeper in The Meridian Expanse — the Hall of Accord, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "world_has_vote": {
+     "scene": "The World Has a Vote",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Reflective First Keeper motif and low strings | | Meridian crossing | Expansive orchestral adventure score with rhythmic percussion | | Five gates | Five distinct musical variations built from the ancient motif | | First Keeper scene | Emotional strings and restrained piano | | Accord Keeper introduction | Monumental brass and choir | | Boss phases | Dyn",
+     "prompt": "Mysterious cinematic exploration music, the world has a vote in The Meridian Expanse — the Hall of Accord, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "52": {
+   "title": "The Agreement That Broke",
+   "cues": {
+    "agreement_broke": {
+     "scene": "What Happened That Day?",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Reflective orchestral theme with First Keeper motif | | Meridian battle | Largescale cinematic war music, aggressive percussion and brass | | Original connection exploration | Deep choir, resonant strings and ancient atmospheric tones | | Historical reconstruction | Emotional orchestral storytelling with distinct character motifs | | Accord Breaker intro",
+     "prompt": "Mysterious cinematic exploration music, what happened that day? in Aetherion — the original connection, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "battle_meridian": {
+     "scene": "The Battle for the Meridian",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening | Reflective orchestral theme with First Keeper motif | | Meridian battle | Largescale cinematic war music, aggressive percussion and brass | | Original connection exploration | Deep choir, resonant strings and ancient atmospheric tones | | Historical reconstruction | Emotional orchestral storytelling with distinct character motifs | | Accord Breaker intro",
+     "prompt": "Driving hybrid orchestral combat music, the battle for the meridian in Aetherion — the original connection, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "original_failure": {
+     "scene": "The Original Connection",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Reflective orchestral theme with First Keeper motif | | Meridian battle | Largescale cinematic war music, aggressive percussion and brass | | Original connection exploration | Deep choir, resonant strings and ancient atmospheric tones | | Historical reconstruction | Emotional orchestral storytelling with distinct character motifs | | Accord Breaker intro",
+     "prompt": "Mysterious cinematic exploration music, the original connection in Aetherion — the original connection, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "accord_breaker": {
+     "scene": "The Accord Breaker",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening | Reflective orchestral theme with First Keeper motif | | Meridian battle | Largescale cinematic war music, aggressive percussion and brass | | Original connection exploration | Deep choir, resonant strings and ancient atmospheric tones | | Historical reconstruction | Emotional orchestral storytelling with distinct character motifs | | Accord Breaker intro",
+     "prompt": "Epic cinematic boss battle music, the accord breaker in Aetherion — the original connection, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "world_begins_answer": {
+     "scene": "The World Begins to Answer",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Reflective orchestral theme with First Keeper motif | | Meridian battle | Largescale cinematic war music, aggressive percussion and brass | | Original connection exploration | Deep choir, resonant strings and ancient atmospheric tones | | Historical reconstruction | Emotional orchestral storytelling with distinct character motifs | | Accord Breaker intro",
+     "prompt": "Mysterious cinematic exploration music, the world begins to answer in Aetherion — the original connection, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "53": {
+   "title": "When the World Answers",
+   "cues": {
+    "first_response": {
+     "scene": "The First Response",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Main campaign theme with restrained tension | | Nexus City defense | Modern cinematic action score with percussion, strings and brass | | Verdant Forest | Organic orchestral textures, woodwinds and evolving strings | | Thalassia crisis | Deep underwater ambience, low brass and pulsing orchestral rhythms | | Signal alignment | Three regional musical theme",
+     "prompt": "Mysterious cinematic exploration music, the first response in Nexus City, Verdant Forest and Thalassia, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "silent_district_53": {
+     "scene": "Nexus City: The Silent District",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Main campaign theme with restrained tension | | Nexus City defense | Modern cinematic action score with percussion, strings and brass | | Verdant Forest | Organic orchestral textures, woodwinds and evolving strings | | Thalassia crisis | Deep underwater ambience, low brass and pulsing orchestral rhythms | | Signal alignment | Three regional musical theme",
+     "prompt": "Mysterious cinematic exploration music, nexus city: the silent district in Nexus City, Verdant Forest and Thalassia, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "living_signal": {
+     "scene": "Verdant Forest: The Living Signal",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Main campaign theme with restrained tension | | Nexus City defense | Modern cinematic action score with percussion, strings and brass | | Verdant Forest | Organic orchestral textures, woodwinds and evolving strings | | Thalassia crisis | Deep underwater ambience, low brass and pulsing orchestral rhythms | | Signal alignment | Three regional musical theme",
+     "prompt": "Mysterious cinematic exploration music, verdant forest: the living signal in Nexus City, Verdant Forest and Thalassia, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "city_that_hears": {
+     "scene": "Thalassia: The City That Hears",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Opening | Main campaign theme with restrained tension | | Nexus City defense | Modern cinematic action score with percussion, strings and brass | | Verdant Forest | Organic orchestral textures, woodwinds and evolving strings | | Thalassia crisis | Deep underwater ambience, low brass and pulsing orchestral rhythms | | Signal alignment | Three regional musical theme",
+     "prompt": "Cinematic tension, thalassia: the city that hears in Nexus City, Verdant Forest and Thalassia, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "convergence_engine": {
+     "scene": "The Three Signals Converge",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening | Main campaign theme with restrained tension | | Nexus City defense | Modern cinematic action score with percussion, strings and brass | | Verdant Forest | Organic orchestral textures, woodwinds and evolving strings | | Thalassia crisis | Deep underwater ambience, low brass and pulsing orchestral rhythms | | Signal alignment | Three regional musical theme",
+     "prompt": "Epic cinematic boss battle music, the three signals converge in Nexus City, Verdant Forest and Thalassia, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "not_one_voice": {
+     "scene": "The World Is Not One Voice",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Main campaign theme with restrained tension | | Nexus City defense | Modern cinematic action score with percussion, strings and brass | | Verdant Forest | Organic orchestral textures, woodwinds and evolving strings | | Thalassia crisis | Deep underwater ambience, low brass and pulsing orchestral rhythms | | Signal alignment | Three regional musical theme",
+     "prompt": "Mysterious cinematic exploration music, the world is not one voice in Nexus City, Verdant Forest and Thalassia, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "54": {
+   "title": "The People Left Outside",
+   "cues": {
+    "left_outside": {
+     "scene": "Outside the Protection",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Wastelands theme with low strings and restrained percussion | | Desert crossing | Cinematic adventure score with rhythmic percussion and expansive brass | | Settlement exploration | Warm acoustic textures and understated orchestral ambience | | Rebel confrontation | Tense strings and restrained low percussion | | Settlement assault | Full hybrid action s",
+     "prompt": "Mysterious cinematic exploration music, outside the protection in The western Wastelands, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "crossing_wastelands": {
+     "scene": "Crossing the Wastelands",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Opening | Wastelands theme with low strings and restrained percussion | | Desert crossing | Cinematic adventure score with rhythmic percussion and expansive brass | | Settlement exploration | Warm acoustic textures and understated orchestral ambience | | Rebel confrontation | Tense strings and restrained low percussion | | Settlement assault | Full hybrid action s",
+     "prompt": "Cinematic tension, crossing the wastelands in The western Wastelands, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "the_settlement": {
+     "scene": "The Settlement",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Opening | Wastelands theme with low strings and restrained percussion | | Desert crossing | Cinematic adventure score with rhythmic percussion and expansive brass | | Settlement exploration | Warm acoustic textures and understated orchestral ambience | | Rebel confrontation | Tense strings and restrained low percussion | | Settlement assault | Full hybrid action s",
+     "prompt": "Cinematic tension, the settlement in The western Wastelands, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "station_assault": {
+     "scene": "The Monitoring Station Assault",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening | Wastelands theme with low strings and restrained percussion | | Desert crossing | Cinematic adventure score with rhythmic percussion and expansive brass | | Settlement exploration | Warm acoustic textures and understated orchestral ambience | | Rebel confrontation | Tense strings and restrained low percussion | | Settlement assault | Full hybrid action s",
+     "prompt": "Driving hybrid orchestral combat music, the monitoring station assault in The western Wastelands, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "exclusion_marshal": {
+     "scene": "The Exclusion Marshal",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening | Wastelands theme with low strings and restrained percussion | | Desert crossing | Cinematic adventure score with rhythmic percussion and expansive brass | | Settlement exploration | Warm acoustic textures and understated orchestral ambience | | Rebel confrontation | Tense strings and restrained low percussion | | Settlement assault | Full hybrid action s",
+     "prompt": "Epic cinematic boss battle music, the exclusion marshal in The western Wastelands, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "place_on_map": {
+     "scene": "A Place on the Map",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Wastelands theme with low strings and restrained percussion | | Desert crossing | Cinematic adventure score with rhythmic percussion and expansive brass | | Settlement exploration | Warm acoustic textures and understated orchestral ambience | | Rebel confrontation | Tense strings and restrained low percussion | | Settlement assault | Full hybrid action s",
+     "prompt": "Mysterious cinematic exploration music, a place on the map in The western Wastelands, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "55": {
+   "title": "The False Authority",
+   "cues": {
+    "false_authority": {
+     "scene": "A Stolen Decision",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Dark Ascendancy motif blended with the campaign theme | | Blacksite infiltration | Tense orchestral strings, low percussion and restrained electronic textures | | Research laboratories | Mechanical rhythmic textures with unsettling orchestral undertones | | Experiment activation | Rising brass and layered choir | | False Arbiter introduction | Heavy cine",
+     "prompt": "Mysterious cinematic exploration music, a stolen decision in Obsidian Reach — the blacksite, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "infiltration": {
+     "scene": "Infiltration",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Opening | Dark Ascendancy motif blended with the campaign theme | | Blacksite infiltration | Tense orchestral strings, low percussion and restrained electronic textures | | Research laboratories | Mechanical rhythmic textures with unsettling orchestral undertones | | Experiment activation | Rising brass and layered choir | | False Arbiter introduction | Heavy cine",
+     "prompt": "Cinematic tension, infiltration in Obsidian Reach — the blacksite, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "artificial_archive": {
+     "scene": "The Artificial Archive",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Dark Ascendancy motif blended with the campaign theme | | Blacksite infiltration | Tense orchestral strings, low percussion and restrained electronic textures | | Research laboratories | Mechanical rhythmic textures with unsettling orchestral undertones | | Experiment activation | Rising brass and layered choir | | False Arbiter introduction | Heavy cine",
+     "prompt": "Mysterious cinematic exploration music, the artificial archive in Obsidian Reach — the blacksite, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "false_arbiter": {
+     "scene": "The False Arbiter",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening | Dark Ascendancy motif blended with the campaign theme | | Blacksite infiltration | Tense orchestral strings, low percussion and restrained electronic textures | | Research laboratories | Mechanical rhythmic textures with unsettling orchestral undertones | | Experiment activation | Rising brass and layered choir | | False Arbiter introduction | Heavy cine",
+     "prompt": "Epic cinematic boss battle music, the false arbiter in Obsidian Reach — the blacksite, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "hidden_recording": {
+     "scene": "The Hidden Recording",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Dark Ascendancy motif blended with the campaign theme | | Blacksite infiltration | Tense orchestral strings, low percussion and restrained electronic textures | | Research laboratories | Mechanical rhythmic textures with unsettling orchestral undertones | | Experiment activation | Rising brass and layered choir | | False Arbiter introduction | Heavy cine",
+     "prompt": "Mysterious cinematic exploration music, the hidden recording in Obsidian Reach — the blacksite, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "project_dominion": {
+     "scene": "Project Dominion",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Dark Ascendancy motif blended with the campaign theme | | Blacksite infiltration | Tense orchestral strings, low percussion and restrained electronic textures | | Research laboratories | Mechanical rhythmic textures with unsettling orchestral undertones | | Experiment activation | Rising brass and layered choir | | False Arbiter introduction | Heavy cine",
+     "prompt": "Mysterious cinematic exploration music, project dominion in Obsidian Reach — the blacksite, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "56": {
+   "title": "The Three Dominion Sites",
+   "cues": {
+    "dominion_sites": {
+     "scene": "Three Points on the Map",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Project Dominion motif with low orchestral strings | | Site Alpha | Mechanical orchestral rhythm, industrial percussion | | Site Beta | Heavy brass, deep percussion and tense strings | | Site Gamma | Escalating military action score | | Siege Architect introduction | Massive brass and choir | | Boss phases | Dynamic hybrid orchestral score with escalatin",
+     "prompt": "Mysterious cinematic exploration music, three points on the map in Project Dominion — Sites Alpha, Beta and Gamma, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "archive_factory": {
+     "scene": "Site Alpha — The Archive Factory",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening | Project Dominion motif with low orchestral strings | | Site Alpha | Mechanical orchestral rhythm, industrial percussion | | Site Beta | Heavy brass, deep percussion and tense strings | | Site Gamma | Escalating military action score | | Siege Architect introduction | Massive brass and choir | | Boss phases | Dynamic hybrid orchestral score with escalatin",
+     "prompt": "Driving hybrid orchestral combat music, site alpha — the archive factory in Project Dominion — Sites Alpha, Beta and Gamma, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "crucible": {
+     "scene": "Site Beta — The Crucible",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening | Project Dominion motif with low orchestral strings | | Site Alpha | Mechanical orchestral rhythm, industrial percussion | | Site Beta | Heavy brass, deep percussion and tense strings | | Site Gamma | Escalating military action score | | Siege Architect introduction | Massive brass and choir | | Boss phases | Dynamic hybrid orchestral score with escalatin",
+     "prompt": "Driving hybrid orchestral combat music, site beta — the crucible in Project Dominion — Sites Alpha, Beta and Gamma, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "synchronization_tower": {
+     "scene": "Site Gamma — The Synchronization Tower",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Opening | Project Dominion motif with low orchestral strings | | Site Alpha | Mechanical orchestral rhythm, industrial percussion | | Site Beta | Heavy brass, deep percussion and tense strings | | Site Gamma | Escalating military action score | | Siege Architect introduction | Massive brass and choir | | Boss phases | Dynamic hybrid orchestral score with escalatin",
+     "prompt": "Cinematic tension, site gamma — the synchronization tower in Project Dominion — Sites Alpha, Beta and Gamma, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "siege_architect": {
+     "scene": "Dominion Siege Architect",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening | Project Dominion motif with low orchestral strings | | Site Alpha | Mechanical orchestral rhythm, industrial percussion | | Site Beta | Heavy brass, deep percussion and tense strings | | Site Gamma | Escalating military action score | | Siege Architect introduction | Massive brass and choir | | Boss phases | Dynamic hybrid orchestral score with escalatin",
+     "prompt": "Epic cinematic boss battle music, dominion siege architect in Project Dominion — Sites Alpha, Beta and Gamma, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "foundation_remains": {
+     "scene": "The Foundation Remains",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Project Dominion motif with low orchestral strings | | Site Alpha | Mechanical orchestral rhythm, industrial percussion | | Site Beta | Heavy brass, deep percussion and tense strings | | Site Gamma | Escalating military action score | | Siege Architect introduction | Massive brass and choir | | Boss phases | Dynamic hybrid orchestral score with escalatin",
+     "prompt": "Mysterious cinematic exploration music, the foundation remains in Project Dominion — Sites Alpha, Beta and Gamma, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "57": {
+   "title": "The City Beneath the Black Glass",
+   "cues": {
+    "black_glass": {
+     "scene": "The Sealed City",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Dark atmospheric orchestral score with low strings | | Surface exploration | Minimal piano, distant choir and subtle environmental textures | | Lower city | Suspenseful strings and restrained electronic ambience | | Memory reconstruction | Emotional orchestral themes with fragmented musical motifs | | Glassbound Sovereign introduction | Deep choir, low b",
+     "prompt": "Mysterious cinematic exploration music, the sealed city in Veyra — the sealed city, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "empty_streets": {
+     "scene": "The Empty Streets",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Dark atmospheric orchestral score with low strings | | Surface exploration | Minimal piano, distant choir and subtle environmental textures | | Lower city | Suspenseful strings and restrained electronic ambience | | Memory reconstruction | Emotional orchestral themes with fragmented musical motifs | | Glassbound Sovereign introduction | Deep choir, low b",
+     "prompt": "Mysterious cinematic exploration music, the empty streets in Veyra — the sealed city, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "lower_city": {
+     "scene": "The Lower City",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening | Dark atmospheric orchestral score with low strings | | Surface exploration | Minimal piano, distant choir and subtle environmental textures | | Lower city | Suspenseful strings and restrained electronic ambience | | Memory reconstruction | Emotional orchestral themes with fragmented musical motifs | | Glassbound Sovereign introduction | Deep choir, low b",
+     "prompt": "Driving hybrid orchestral combat music, the lower city in Veyra — the sealed city, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "veyra_remembers": {
+     "scene": "The City Remembers",
+     "type": "emotional",
+     "direction": "| Scene | Music direction | ||| | Opening | Dark atmospheric orchestral score with low strings | | Surface exploration | Minimal piano, distant choir and subtle environmental textures | | Lower city | Suspenseful strings and restrained electronic ambience | | Memory reconstruction | Emotional orchestral themes with fragmented musical motifs | | Glassbound Sovereign introduction | Deep choir, low b",
+     "prompt": "Restrained emotional cinematic underscore, the city remembers in Veyra — the sealed city, soft strings and piano, slow, loopable"
+    },
+    "glassbound_sovereign": {
+     "scene": "The Glassbound Sovereign",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening | Dark atmospheric orchestral score with low strings | | Surface exploration | Minimal piano, distant choir and subtle environmental textures | | Lower city | Suspenseful strings and restrained electronic ambience | | Memory reconstruction | Emotional orchestral themes with fragmented musical motifs | | Glassbound Sovereign introduction | Deep choir, low b",
+     "prompt": "Epic cinematic boss battle music, the glassbound sovereign in Veyra — the sealed city, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "first_respondent_57": {
+     "scene": "The First Respondent",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Dark atmospheric orchestral score with low strings | | Surface exploration | Minimal piano, distant choir and subtle environmental textures | | Lower city | Suspenseful strings and restrained electronic ambience | | Memory reconstruction | Emotional orchestral themes with fragmented musical motifs | | Glassbound Sovereign introduction | Deep choir, low b",
+     "prompt": "Mysterious cinematic exploration music, the first respondent in Veyra — the sealed city, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "58": {
+   "title": "The First Respondent",
+   "cues": {
+    "broken_horizon": {
+     "scene": "The Broken Horizon",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Expansive orchestral exploration theme with distant choir | | Broken Meridian | Atmospheric strings, deep percussion and evolving brass | | Observation trials | Minimal music that responds to puzzle progress | | First transmission | Gentle piano, strings and restrained choir | | Warden introduction | Grand orchestral brass and percussion | | Boss combat ",
+     "prompt": "Mysterious cinematic exploration music, the broken horizon in The Observatory — the Broken Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "broken_meridian": {
+     "scene": "The Broken Meridian",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Opening | Expansive orchestral exploration theme with distant choir | | Broken Meridian | Atmospheric strings, deep percussion and evolving brass | | Observation trials | Minimal music that responds to puzzle progress | | First transmission | Gentle piano, strings and restrained choir | | Warden introduction | Grand orchestral brass and percussion | | Boss combat ",
+     "prompt": "Cinematic tension, the broken meridian in The Observatory — the Broken Meridian, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "observation_trials": {
+     "scene": "The Observation Trials",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Expansive orchestral exploration theme with distant choir | | Broken Meridian | Atmospheric strings, deep percussion and evolving brass | | Observation trials | Minimal music that responds to puzzle progress | | First transmission | Gentle piano, strings and restrained choir | | Warden introduction | Grand orchestral brass and percussion | | Boss combat ",
+     "prompt": "Mysterious cinematic exploration music, the observation trials in The Observatory — the Broken Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "original_transmission": {
+     "scene": "The Original Transmission",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Expansive orchestral exploration theme with distant choir | | Broken Meridian | Atmospheric strings, deep percussion and evolving brass | | Observation trials | Minimal music that responds to puzzle progress | | First transmission | Gentle piano, strings and restrained choir | | Warden introduction | Grand orchestral brass and percussion | | Boss combat ",
+     "prompt": "Mysterious cinematic exploration music, the original transmission in The Observatory — the Broken Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "first_response_warden": {
+     "scene": "The First Response Warden",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening | Expansive orchestral exploration theme with distant choir | | Broken Meridian | Atmospheric strings, deep percussion and evolving brass | | Observation trials | Minimal music that responds to puzzle progress | | First transmission | Gentle piano, strings and restrained choir | | Warden introduction | Grand orchestral brass and percussion | | Boss combat ",
+     "prompt": "Epic cinematic boss battle music, the first response warden in The Observatory — the Broken Meridian, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "novas_reaction": {
+     "scene": "NOVA's Reaction",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Expansive orchestral exploration theme with distant choir | | Broken Meridian | Atmospheric strings, deep percussion and evolving brass | | Observation trials | Minimal music that responds to puzzle progress | | First transmission | Gentle piano, strings and restrained choir | | Warden introduction | Grand orchestral brass and percussion | | Boss combat ",
+     "prompt": "Mysterious cinematic exploration music, nova's reaction in The Observatory — the Broken Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "response_continues": {
+     "scene": "The Response Continues",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening | Expansive orchestral exploration theme with distant choir | | Broken Meridian | Atmospheric strings, deep percussion and evolving brass | | Observation trials | Minimal music that responds to puzzle progress | | First transmission | Gentle piano, strings and restrained choir | | Warden introduction | Grand orchestral brass and percussion | | Boss combat ",
+     "prompt": "Mysterious cinematic exploration music, the response continues in The Observatory — the Broken Meridian, glassy synth textures, low strings, slow, curious, loopable"
     }
    }
   }

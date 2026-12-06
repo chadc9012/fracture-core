@@ -22,3 +22,22 @@ DANIEL = "DANIEL"
 
 def L(sp, *texts):
     return [(sp, t) for t in texts]
+
+
+# the owner's Dec 6 scripts, read verbatim by place (tools/campaign/script_parse.py): R(mission, "3:1-4,5")
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+import script_parse as _sp
+
+CONV3 = _os.path.join(_sp.DOCS, "conv-3-missions-08-onward.txt")
+CONV4 = _os.path.join(_sp.DOCS, "conv-4-missions-35-onward.txt")   # Missions 38 onward
+
+
+def R(mid, spec, script=CONV3):
+    """the script's own lines for mission `mid`, by section and line number (script_parse.py prints the numbering)"""
+    return list(_sp.refs(script, mid, spec))
+
+
+def T(*texts):
+    """what a screen shows: a caption"""
+    return [("TERMINAL", t) for t in texts]

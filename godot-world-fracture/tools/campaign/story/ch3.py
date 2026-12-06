@@ -1,343 +1,187 @@
-"""Chapter 3 — The Exiled Sovereign, Missions 18–24: Seraphine's truth. She runs to Neon City for the record she stole;
-the Continuum's money turns up in Frontier Defense's books; the operator storms the Continuum's observatory over
-Skyhaven, and Rainer pays for Genesis."""
+"""Chapter 3 — Echoes of the Fallen, Missions 17–25: the owner's full scripts (Dec 6, docs/story/fracture-descent/
+conv-3-missions-08-onward.txt), every spoken line verbatim and in the script's order, read by place through R()
+(tools/campaign/script_parse.py prints each mission's sections and line numbers).
+
+The world out of balance after two restorations; the custodians and the Forgotten Custodian; the First Keeper's buried
+record and his debt; the Meridian road, the borrowed voices (Cole's among them, never live), the Fifth Signal, the buried
+city of the Five, and the Third Boundary that refused. Places: Eldergrove's forest (17–18), Aetherion (19), the
+wastelands' road and buried city (20, 24–25), Nexus City's broadcast towers (21), Thalassia (22), Aurora Gate's
+observatory (23). Every boss is a campaign boss (never a one-claim unique encounter)."""
 from common import *
 
-CHAPTER = (3, "The Exiled Sovereign")
-VESPER = "VESPER"
-EXEC = "EXECUTOR"
+CHAPTER = (3, "Echoes of the Fallen")
 
 MISSIONS = [
+    # =========================================================================================== MISSION 17
+    {"id": "17", "title": "A World Out of Balance", "region": "The eastern transit settlement", "world": "eldergrove",
+     "beat": "Investigation / rescue / boss", "chapters": [
+        {"id": "17A", "title": "The World Is Changing", "location": "THE ALLIED COMMAND", "kind": "cutscene", "start": "eg-airport",
+         "music": "out_of_balance", "open": R(17, "1"), "close": []},
+        {"id": "17B", "title": "The Evacuation Road", "location": "THE FOREST ROAD", "kind": "trace", "to": "eg-falls",
+         "label": "Investigate the abandoned evacuation road", "music": "forest_road_mystery", "open": [], "close": R(17, "4")},
+        {"id": "17C", "title": "The Forest Road", "location": "THE FOREST ROAD", "kind": "kills", "amount": 8,
+         "label": "Save the pinned-down patrol", "music": "forest_road", "open": R(17, "5"), "close": []},
+        {"id": "17D", "title": "The Settlement's Problem", "location": "THE EASTERN TRANSIT SETTLEMENT", "kind": "hack", "amount": 2, "to": "eg-village",
+         "label": "Restore the settlement's power station", "music": "settlement", "open": R(17, "8"), "close": R(17, "9")},
+        {"id": "17E", "title": "The Hollow Sentinel", "location": "THE FOREST'S UNDERGROUND NETWORK", "kind": "boss",
+         "boss": "hollow-sentinel", "boss_name": "The Hollow Sentinel", "label": "Defeat the Hollow Sentinel", "music": "hollow_sentinel",
+         "open": R(17, "10"), "close": R(17, "15")},
+        {"id": "17F", "title": "A Warning from the Forest", "location": "THE EASTERN TRANSIT SETTLEMENT", "kind": "cutscene", "music": "forest_warning",
+         "open": R(17, "16"), "close": []},
+    ]},
     # =========================================================================================== MISSION 18
-    {"id": "18", "title": "The Stranger in Silver", "region": "Neon City", "world": "neon-city",
-     "beat": "Missing ally / Neon City underworld / the stranger", "chapters": [
-        {"id": "18A", "title": "Gone", "location": "INT. HAVEN-01 — SERAPHINE'S QUARTERS", "kind": "cutscene", "start": "terminal:neon",
-         "open": L(VOSS, "Her bunk hasn't been slept in. Her research is wiped. She took a transport at four in the morning and logged it as a supply run.")
-         + L(O, "Where to?")
-         + L(N, "Neon City. The transport was found empty at the harbour an hour ago.")
-         + L(ILYRA, "She's going home.")
-         + L(O, "Neon City isn't her home.")
-         + L(ILYRA, "Not the city. Whatever she left there. People always go back for what they hid before they knew why they hid it.")
-         + L(VOSS, "If she's selling us out —")
-         + L(O, "She isn't.")
-         + L(VOSS, "You don't know that.")
-         + L(O, "No. But I'm going to find out before you do."),
-         "close": []},
-        {"id": "18B", "title": "Neon Run", "location": "EXT. NEON CITY — THE CYAN LOOP", "kind": "drive", "to": "neon-underground",
-         "label": "Get to the Underground before the trail goes cold",
-         "open": L(N, "Neon City. Population twelve million. Number of people who will help us for free: statistically, zero.")
-         + L(O, "Then we'll pay."),
-         "close": []},
-        {"id": "18C", "title": "Vesper", "location": "INT. THE UNDERGROUND — A BACK ROOM", "kind": "talk", "who": "VESPER", "to": "neon-underground",
-         "label": "Find someone who sells secrets",
-         "open": [],
-         "close": L(VESPER, "The famous survivor. In my little room. Should I be flattered or should I be running?")
-         + L(O, "I'm looking for a woman. Dark hair, lab coat, very tired.")
-         + L(VESPER, "No. But I sold passage last night to a woman with silver hair and eyes like a bruise. Paid in old Genesis credit. Asked for the Vault Under the Grid.")
-         + L(O, "Silver hair?")
-         + L(VESPER, "Like moonlight on a knife. You know her, then.")
-         + L(N, "Seraphine's hair was dyed. I noted the chemical traces months ago and assumed vanity.")
-         + L(VESPER, "Everybody in this city is wearing something over something. Here's a free one. You're not the only ones asking. The men in the bending coats asked an hour before you.")}
-        ,
-        {"id": "18D", "title": "Bending Coats", "location": "EXT. NEON CITY — THE MARKET GRID", "kind": "kills", "amount": 9,
-         "label": "Cut through the Continuum hunters",
-         "open": L(N, "Executors. Six on the rooftops, three on the street.")
-         + L(O, "They're after her too.")
-         + L(N, "They are after what she is carrying."),
-         "close": L(EXEC, "...the Sovereign is in the vault... seal it... nobody goes in, nobody comes out...")
-         + L(O, "Sovereign.")
-         + L(N, "They used that title for her. Turog used it too.")}
-        ,
-        {"id": "18E", "title": "The Vault Under the Grid", "location": "INT. THE VAULT UNDER THE GRID", "kind": "talk", "who": "SERAPHINE",
-         "to": "neon-underground", "label": "Find Seraphine in the vault",
-         "open": L(N, "The vault was sealed from inside. I can open it. Very quietly.")
-         + L(O, "Do it."),
-         "close": L(SERA, "You weren't supposed to follow me.")
-         + L(O, "Your hair.")
-         + L(SERA, "Is the least interesting thing about me, I promise.")
-         + L(O, "Who are you?")
-         + L(SERA, "Someone who hid something here a very long time ago. Before this city had a name. Before it had neon.")
-         + L(O, "That's impossible.")
-         + L(SERA, "Most of my life is.")}
-        ,
-        {"id": "18F", "title": "The Stranger", "location": "INT. THE VAULT — THE INNER ROOM", "kind": "cutscene",
-         "open": L(SERA, "There. A record. Encrypted against everyone alive, including me.")
-         + L(N, "The encryption predates any human system. It resembles the archive's.")
-         + L(SERA, "Because I wrote it with the same hands that built the archive's locks. Or hands very like them.")
-         + L(O, "Seraphine. The truth.")
-         + L(SERA, "The truth is that I'm not who I told you I was. I'm not entirely who I think I am. And the Continuum is about to come through that door.")
-         + L(N, "She is correct. Twelve signatures above us.")
-         + L(SERA, "Get me out of here with this record and I'll tell you everything I know. It isn't much. It's more than anyone else will tell you."),
-         "close": []},
+    {"id": "18", "title": "The Forgotten Custodian", "region": "The northern forest sanctuary", "world": "eldergrove",
+     "beat": "Exploration / dungeon / boss", "chapters": [
+        {"id": "18A", "title": "A Message from the Dead", "location": "THE ALLIED COMMAND", "kind": "cutscene", "start": "eg-village",
+         "music": "message_from_dead", "open": R(18, "1"), "close": []},
+        {"id": "18B", "title": "Find the Forgotten Sanctuary", "location": "THE NORTHERN FOREST", "kind": "reach", "to": "eg-shrine",
+         "label": "Find the Forgotten Sanctuary", "music": "forgotten_sanctuary", "open": [], "close": R(18, "3")},
+        {"id": "18C", "title": "The Sanctuary Defenders", "location": "THE FORGOTTEN SANCTUARY — THE GATE", "kind": "kills", "amount": 8,
+         "label": "Break the sanctuary's defenders", "music": "sanctuary_defenders", "open": R(18, "4"), "close": []},
+        {"id": "18D", "title": "The Custodian's Path", "location": "THE FORGOTTEN SANCTUARY — THE HALL OF NAMES", "kind": "trace",
+         "label": "Walk the Custodian's Path", "music": "custodians_path", "open": [], "close": R(18, "8")},
+        {"id": "18E", "title": "The Forgotten Custodian", "location": "THE FORGOTTEN SANCTUARY — THE LAST CHAMBER", "kind": "boss",
+         "boss": "forgotten-custodian", "boss_name": "The Forgotten Custodian", "label": "Face the Forgotten Custodian", "music": "forgotten_custodian",
+         "open": R(18, "9"), "radio": R(18, "11"), "close": R(18, "14")},
+        {"id": "18F", "title": "A History Deliberately Buried", "location": "THE FORGOTTEN SANCTUARY", "kind": "cutscene", "music": "history_buried",
+         "open": R(18, "15"), "close": []},
     ]},
     # =========================================================================================== MISSION 19
-    {"id": "19", "title": "The Warning", "region": "Neon City", "world": "neon-city",
-     "beat": "Decrypting the record / vault siege / eleven endings / escape", "chapters": [
-        {"id": "19A", "title": "Eleven", "location": "INT. THE VAULT — THE INNER ROOM", "kind": "hack", "start": "neon-underground",
-         "label": "Decrypt the record while the door holds",
-         "open": L(SERA, "I can open it. NOVA can read it. You keep them away from the door.")
-         + L(N, "Why do you need me to read it?")
-         + L(SERA, "Because you'll tell the truth about what's on it. I'm not sure I will."),
-         "close": L(N, "Decryption at forty percent. The door will not hold to a hundred.")}
-        ,
-        {"id": "19B", "title": "The Door", "location": "INT. THE VAULT UNDER THE GRID", "kind": "survive", "amount": 70,
-         "label": "Hold the vault door",
-         "open": L(EXEC, "Sovereign! The Architect asks you to return what you took. He asks politely, this once.")
-         + L(SERA, "Tell him he can ask me himself.")
-         + L(EXEC, "He thought you'd say that."),
-         "close": L(N, "Decryption complete. Seraphine... it is a list of worlds.")}
-        ,
-        {"id": "19C", "title": "The Record", "location": "INT. THE VAULT — THE INNER ROOM", "kind": "cutscene",
-         "open": L(N, "Eleven entries. Each one a version of this world. Each one ends.")
-         + L(N, "World one: the gate opens early. The Choir crosses. Erasure. World two: the gate never opens. The lock starves the world. Collapse.")
-         + L(N, "World three through world eleven. In each, the sixth wakes. In each, the sixth remembers everything. In each, the world ends within a year.")
-         + L(O, "Me. Every time.")
-         + L(SERA, "Not you. Something that has your face and your signature and your stubbornness. I don't know if it's you.")
-         + L(N, "World seven has an annotation. In Seraphine's hand.")
-         + L(SERA, "...Read it.")
-         + L(N, "\"This time I stayed. This time we tried together. It ended anyway. I am so tired of losing them.\"")
-         + L(O, "Them?")
-         + L(SERA, "You. I don't remember writing it. I remember the feeling. That's all.")
-         + L(SERA, "That's my warning, Operator. Every time you remember everything, the world ends. So please. Remember slowly."),
-         "close": []},
-        {"id": "19D", "title": "Out Through the Grid", "location": "EXT. NEON CITY — THE ROOFTOPS", "kind": "reach", "label": "Get Seraphine out of Neon City",
-         "open": L(N, "The Executors have the streets. The rooftops are open.")
-         + L(SERA, "I hate rooftops.")
-         + L(O, "You hid a vault under a city. You can survive a rooftop."),
-         "close": L(SERA, "Thank you. For coming after me.")
-         + L(O, "You'd have done the same.")
-         + L(SERA, "I'd like to think so. I have eleven reasons to doubt it.")}
-        ,
+    {"id": "19", "title": "The Truth Beneath the First Seal", "region": "Aetherion — beneath the First Seal", "world": "skyhaven",
+     "beat": "Return / memory vault / confrontation / boss", "chapters": [
+        {"id": "19A", "title": "Returning to the Beginning", "location": "AETHERION — THE FIRST SEAL FRONT", "kind": "cutscene", "start": "sk-view",
+         "music": "return_beginning", "open": R(19, "1"), "close": []},
+        {"id": "19B", "title": "The Ascendancy Interruption", "location": "AETHERION — THE WESTERN RIDGE", "kind": "kills", "amount": 8, "to": "sk-light",
+         "label": "Break the Ascendancy ambush", "music": "ascendancy_interruption", "open": [], "radio": R(19, "3"), "close": []},
+        {"id": "19C", "title": "The Subterranean Memory Vault", "location": "BENEATH THE FIRST SEAL", "kind": "reach", "to": "sk-abbey",
+         "label": "Descend into the memory vault", "music": "memory_vault", "open": [], "close": R(19, "5")},
+        {"id": "19D", "title": "Reconstruct the Missing History", "location": "THE MEMORY VAULT", "kind": "hack", "amount": 3,
+         "label": "Reconstruct the three memories", "music": "missing_history", "open": [], "close": R(19, "7,8,9")},
+        {"id": "19E", "title": "The Confrontation", "location": "THE MEMORY VAULT", "kind": "cutscene", "music": "keeper_confrontation",
+         "open": R(19, "10"), "close": []},
+        {"id": "19F", "title": "The Memory Warden", "location": "THE MEMORY VAULT — THE FINAL RECORD", "kind": "boss",
+         "boss": "memory-warden", "boss_name": "The Memory Warden", "label": "Defeat the Memory Warden", "music": "memory_warden",
+         "open": R(19, "11"), "close": R(19, "16")},
+        {"id": "19G", "title": "Someone Else Is Listening", "location": "AETHERION — AND ELSEWHERE", "kind": "cutscene", "music": "someone_listening",
+         "open": R(19, "17"), "close": []},
     ]},
     # =========================================================================================== MISSION 20
-    {"id": "20", "title": "The Black Ledger", "region": "Neon City", "world": "neon-city",
-     "beat": "Black market / the money trail / a name nobody wanted", "chapters": [
-        {"id": "20A", "title": "Follow the Money", "location": "INT. THE UNDERGROUND — VESPER'S ROOM", "kind": "talk", "who": "VESPER",
-         "to": "neon-underground", "start": "neon-dealer", "label": "Ask Vesper who pays the Continuum's bills",
-         "open": L(N, "The Executors carried Frontier Defense ammunition. Recent lots. Not stolen.")
-         + L(O, "Somebody's supplying them.")
-         + L(SERA, "Somebody's always supplying someone."),
-         "close": L(VESPER, "Ah. The survivor and the stranger. Together. That's either romance or a heist.")
-         + L(O, "Who sells to the Continuum?")
-         + L(VESPER, "Nobody sells to them. They buy through a ledger. One book, every trade, every favour, every name. Kept in the Fracture Market, under guard.")
-         + L(O, "Whose guard?")
-         + L(VESPER, "Everyone's. That's what makes it safe.")}
-        ,
-        {"id": "20B", "title": "The Fracture Market", "location": "EXT. NEON CITY — THE MARKET UNDER THE OVERPASS", "kind": "kills", "amount": 10,
-         "label": "Break the ledger's guard", "start": "neon-underground",
-         "open": L(N, "Mercenaries. Ascendancy shields. Free Operator rifles. And Continuum armour. Everyone really is guarding it.")
-         + L(SERA, "Then everyone has something to hide."),
-         "close": L(N, "The ledger is in a strongbox. It is protected by a lock I can open.")}
-        ,
-        {"id": "20C", "title": "The Ledger", "location": "INT. THE MARKET — THE STRONGROOM", "kind": "hack", "label": "Open the strongbox",
-         "open": L(O, "Open it.")
-         + L(N, "Opening."),
-         "close": L(N, "I have the ledger.")}
-        ,
-        {"id": "20D", "title": "Names", "location": "INT. THE MARKET — THE STRONGROOM", "kind": "cutscene",
-         "open": L(N, "Payments to Prefect Crane for Fracture samples. Payments to General Rainer, through Genesis. Payments to a Frontier Defense account labelled Continuity Reserve.")
-         + L(O, "Whose account?")
-         + L(N, "Authorised by Director Helena Ward.")
-         + L(SERA, "Ward.")
-         + L(O, "She told us she was holding the line.")
-         + L(N, "The Continuity Reserve funded the walls of Haven-01. The ammunition at the First Siege. The generators in the medical centre.")
-         + L(SERA, "She held the line with their money.")
-         + L(O, "And what did they buy with it?")
-         + L(N, "One entry. Repeated monthly. \"Location of the sixth, when known.\""),
-         "close": []},
-        {"id": "20E", "title": "The Bridge Home", "location": "EXT. THE CELESTIAL BRIDGE — NIGHT", "kind": "drive", "to": "terminal:neon",
-         "label": "Get out of Neon City with the ledger",
-         "open": L(SERA, "What are you going to do?")
-         + L(O, "Ask her.")
-         + L(SERA, "And if you don't like the answer?")
-         + L(O, "Then I'll ask again."),
-         "close": []},
+    {"id": "20", "title": "The Road That Remembers", "region": "The Meridian road", "world": "wastelands",
+     "beat": "Convoy escort / exploration / boss", "chapters": [
+        {"id": "20A", "title": "The Coordinates", "location": "THE ALLIED COMMAND", "kind": "cutscene", "start": "wl-old-highway",
+         "music": "road_coordinates", "open": R(20, "2"), "close": []},
+        {"id": "20B", "title": "Protect the Survey Convoy", "location": "THE ROAD THAT REMEMBERS", "kind": "survive", "amount": 70,
+         "label": "Protect the survey convoy", "music": "survey_convoy", "open": R(20, "4"), "close": []},
+        {"id": "20C", "title": "Nomad Crossing", "location": "NOMAD CROSSING", "kind": "talk", "who": "TAMSIN", "to": "wl-crater",
+         "label": "Find the nomads at the crossing", "music": "nomad_crossing", "open": [], "close": R(20, "6")},
+        {"id": "20D", "title": "The Buried Meridian", "location": "THE BURIED MERIDIAN", "kind": "trace", "to": "vault-gate",
+         "label": "Find the Buried Meridian", "music": "buried_meridian", "open": [], "close": R(20, "7")},
+        {"id": "20E", "title": "The Cartographer Engine", "location": "THE BURIED MERIDIAN", "kind": "boss",
+         "boss": "cartographer-engine", "boss_name": "The Cartographer Engine", "label": "Defeat the Cartographer Engine", "music": "cartographer_engine",
+         "open": [], "radio": R(20, "9,10"), "close": R(20, "11")},
+        {"id": "20F", "title": "Something Remembers", "location": "THE BURIED MERIDIAN", "kind": "cutscene", "music": "road_remembers",
+         "open": R(20, "12"), "close": []},
     ]},
     # =========================================================================================== MISSION 21
-    {"id": "21", "title": "The Pursuit", "region": "Nexus City", "world": "nexus",
-     "beat": "Confrontation / the hunt / a trade offered", "chapters": [
-        {"id": "21A", "title": "The Director", "location": "INT. FRONTIER DEFENSE HEADQUARTERS — WARD'S OFFICE", "kind": "talk", "who": "WARD",
-         "to": "nexus-bastion", "start": "nexus-bastion", "label": "Confront Director Ward",
-         "open": [],
-         "close": L(WARD, "You found the ledger. Of course you did.")
-         + L(O, "You sold me to them.")
-         + L(WARD, "I sold a rumour. For walls, for ammunition, for eighteen thousand people who are alive tonight.")
-         + L(O, "And when they asked where I was?")
-         + L(WARD, "I lied to them. Every month. I told them the sixth was dead in the Eastern blocks.")
-         + L(N, "Her heart rate is steady. Her pupils are steady. She believes what she is saying.")
-         + L(WARD, "I'm the Director of a dying army, Operator. I make the deals the dead can't make for themselves.")
-         + L(VOSS, "Director. You should have told me.")
-         + L(WARD, "If I'd told you, you'd have stopped me. And we'd all be dead and honest.")}
-        ,
-        {"id": "21B", "title": "Hunted", "location": "EXT. NEXUS CITY — THE EASTERN BLOCKS", "kind": "survive", "amount": 60,
-         "label": "Survive the Continuum's hunt",
-         "open": L(N, "The Continuum have stopped hiding. Executors across the Eastern blocks. They are looking for Seraphine.")
-         + L(SERA, "They know I decrypted it. The Architect never lets the record leave his hands twice.")
-         + L(O, "Then let's make it expensive."),
-         "close": L(N, "They are falling back. Toward the harbour. With something heavy.")}
-        ,
-        {"id": "21C", "title": "Harbour Chase", "location": "EXT. NEXUS CITY — THE HARBOUR ROAD", "kind": "drive", "to": "nexus-harbor",
-         "label": "Catch them at the harbour",
-         "open": L(VOSS, "They've got a transport and a tank of something glowing. I'm right behind you."),
-         "close": []},
-        {"id": "21D", "title": "The Vanguard", "location": "EXT. NEXUS HARBOUR — THE CONTAINER YARD", "kind": "boss", "boss": "executor-vanguard",
-         "boss_name": "Executor Vanguard", "label": "Bring down the Executor Vanguard",
-         "open": L(EXEC, "The Sovereign comes with us. The rest of you are a rounding error.")
-         + L(O, "I've been called worse."),
-         "close": L(N, "It is down. A Fracture is opening on the pier. Someone is stepping through.")}
-        ,
-        {"id": "21E", "title": "The Offer", "location": "EXT. NEXUS HARBOUR — THE PIER", "kind": "cutscene",
-         "open": L(VASQ, "Hello again. You've been busy.")
-         + L(O, "Vasq.")
-         + L(VASQ, "I'm here to make an offer, and then I'll leave. The Architect has always been generous with offers.")
-         + L(VASQ, "Give us Seraphine and the record. In return, the Continuum guarantees Haven-01. No Choir assault will reach it. No Executor will walk its streets. Ever.")
-         + L(SERA, "He means it. That's the worst part. He always means it.")
-         + L(VASQ, "Think about it. Eighteen thousand lives against one woman who left you once already.")
-         + L(O, "Left me?")
-         + L(VASQ, "Oh. She hasn't told you that part yet. Ask her who held the door at the end of the first world. Tomorrow at dawn. I'll be listening."),
-         "close": []},
+    {"id": "21", "title": "The Borrowed Voices", "region": "Nexus City — the broadcast network", "world": "nexus",
+     "beat": "Investigation / infiltration / boss", "chapters": [
+        {"id": "21A", "title": "The Voice on the Radio", "location": "NEXUS CITY", "kind": "cutscene", "start": "nexus-harbor",
+         "music": "borrowed_voices", "open": R(21, "2"), "close": []},
+        {"id": "21B", "title": "Follow the Transmission", "location": "NEXUS CITY — TRANSIT CONTROL, THE TOWER, THE WATERFRONT", "kind": "trace", "to": "terminal:nexus",
+         "label": "Follow the transmission through the city", "music": "follow_transmission", "open": [], "close": R(21, "5,6")},
+        {"id": "21C", "title": "The Tower Infiltration", "location": "THE BROADCAST TOWER", "kind": "hack", "amount": 3, "to": "nexus-bastion",
+         "label": "Infiltrate the broadcast tower", "music": "tower_infiltration", "open": [], "close": R(21, "8")},
+        {"id": "21D", "title": "The Voice That Shouldn't Exist", "location": "THE BROADCAST TOWER — THE TOP", "kind": "cutscene", "music": "voice_shouldnt_exist",
+         "open": R(21, "10"), "close": []},
+        {"id": "21E", "title": "The Signal Broker", "location": "THE BROADCAST TOWER — THE TOP", "kind": "boss",
+         "boss": "signal-broker", "boss_name": "The Signal Broker", "label": "Defeat the Signal Broker", "music": "signal_broker",
+         "open": [], "radio": R(21, "12,13"), "close": R(21, "14")},
+        {"id": "21F", "title": "A Message for the First Keeper", "location": "NEXUS CITY", "kind": "cutscene", "music": "keeper_message",
+         "open": R(21, "15"), "close": []},
     ]},
     # =========================================================================================== MISSION 22
-    {"id": "22", "title": "The Truth", "region": "Nexus City", "world": "nexus",
-     "beat": "Confession / a choice of trust", "chapters": [
-        {"id": "22A", "title": "Rooftop, Three A.M.", "location": "EXT. HAVEN-01 — THE OBSERVATION TOWER", "kind": "talk", "who": "SERAPHINE",
-         "start": "nexus-harbor", "label": "Find Seraphine on the tower",
-         "open": [],
-         "close": L(SERA, "I wondered when you'd come up.")
-         + L(O, "Tell me.")
-         + L(SERA, "All right. All of it. Such as it is.")
-         + L(SERA, "My first memory is a white room and a man with kind eyes telling me the world had ended and we were going to make sure it never ended again. I believed him. I built the Continuum with him.")
-         + L(O, "The Architect.")
-         + L(SERA, "I was his Second, before Vasq. For longer than I can count. We watched worlds. We stopped the ones that were going wrong.")
-         + L(O, "Stopped how?")
-         + L(SERA, "We let them fall, and we rebuilt from what was left. It seemed merciful. Then I found the experiments. He let them fall on purpose. To learn how they fell. Whole civilisations as data.")
-         + L(SERA, "So I left. I stole the record of every world he'd ended. And I hid in the one place he'd never look. A life. A lab coat. A name.")
-         + L(O, "And the door? Vasq said you held the door at the end of the first world.")
-         + L(SERA, "I don't remember the first world. My memory begins in that white room. Everything before it is a veil.")
-         + L(N, "Veiled Sovereign.")
-         + L(SERA, "Yes. I've thought of that too.")}
-        ,
-        {"id": "22B", "title": "Trust", "location": "EXT. HAVEN-01 — THE OBSERVATION TOWER", "kind": "choice",
-         "prompt": "Vasq wants Seraphine and the record by dawn, for Haven-01's safety. What do you do?",
-         "options": [["trust", "Stand with Seraphine", "Refuse Vasq. Haven stands on its own walls."],
-                     ["watch", "Keep her close, and watched", "Refuse Vasq, but put NOVA on Seraphine's every move."],
-                     ["bargain", "Meet Vasq — on your terms", "Go to the pier with the record and no Seraphine. See what he really wants."]],
-         "by_choice": {"trust": L(SERA, "Thank you. I don't know who I'll be when I remember. But thank you."),
-                       "watch": L(N, "I will be watching her, Operator.") + L(SERA, "Good. Somebody should."),
-                       "bargain": L(SERA, "Go, then. Just don't believe anything he says that sounds like mercy.")},
-         "open": [], "close": []},
-        {"id": "22C", "title": "Dawn on the Pier", "location": "EXT. NEXUS HARBOUR — THE PIER — DAWN", "kind": "cutscene",
-         "open": L(VASQ, "Dawn. And you came. Is she with you?")
-         + L(O, "No. And she never will be.")
-         + L(VASQ, "A pity. Then Haven is on its own.")
-         + L(SERA, "Haven was always on its own, Oren. That's what made it worth living in.")
-         + L(VASQ, "Sovereign. You came after all.")
-         + L(SERA, "I came to tell you myself. Tell the Architect I remember the white room. Tell him I'm starting to remember what came before it.")
-         + L(VASQ, "He'll be so pleased. And so sorry."),
-         "close": []},
+    {"id": "22", "title": "The Keeper's Debt", "region": "Thalassia — the Hall of Witnesses", "world": "thalassia",
+     "beat": "Investigation / memory / boss / revelation", "chapters": [
+        {"id": "22A", "title": "Beneath the Ocean", "location": "THALASSIA", "kind": "cutscene", "start": "th-port",
+         "music": "keepers_debt", "open": R(22, "2"), "close": []},
+        {"id": "22B", "title": "The City's Warning", "location": "THALASSIA — THE ARCHIVE GATE", "kind": "talk", "who": "NERIS", "to": "th-market",
+         "label": "Ask the archive's warden for passage", "music": "city_warning", "open": [], "close": R(22, "4")},
+        {"id": "22C", "title": "The Sunken Transit Network", "location": "THALASSIA — THE SUNKEN TRANSIT NETWORK", "kind": "hack", "amount": 2, "to": "th-research",
+         "label": "Open the sealed transit network", "music": "sunken_transit", "open": [], "close": R(22, "5")},
+        {"id": "22D", "title": "The Hall of Witnesses", "location": "THALASSIA — THE HALL OF WITNESSES", "kind": "trace",
+         "label": "Recover the three memory fragments", "music": "hall_of_witnesses", "open": R(22, "7"), "close": R(22, "8,9,10")},
+        {"id": "22E", "title": "The Oathbound Executor", "location": "THALASSIA — THE HALL OF WITNESSES", "kind": "boss",
+         "boss": "oathbound-executor", "boss_name": "The Oathbound Executor", "label": "Defeat the Oathbound Executor", "music": "oathbound_executor",
+         "open": [], "radio": R(22, "12,13"), "close": R(22, "14")},
+        {"id": "22F", "title": "The Cost of Silence", "location": "THALASSIA — THE HALL OF WITNESSES", "kind": "cutscene", "music": "cost_of_silence",
+         "open": R(22, "15"), "close": []},
     ]},
     # =========================================================================================== MISSION 23
-    {"id": "23", "title": "The Inner Circle", "region": "Skyhaven", "world": "skyhaven",
-     "beat": "Assault on the observatory / the prediction engine / an old enemy in chains", "chapters": [
-        {"id": "23A", "title": "Skyhaven", "location": "EXT. SKYHAVEN — THE FLOATING ISLES", "kind": "cutscene", "start": "sk-airport",
-         "open": L(N, "The record names a Continuum observatory in the Skyhaven isles. Its signature is hidden in the abbey.")
-         + L(GOL, "An observatory. In a monastery. On a floating rock.")
-         + L(NYX, "You keep complaining about where things are.")
-         + L(GOL, "Things should be on the ground.")
-         + L(SERA, "It's where he keeps the Continuity Engine. It predicts the endings. If we break it, he's blind.")
-         + L(O, "For how long?")
-         + L(SERA, "Long enough. Maybe."),
-         "close": []},
-        {"id": "23B", "title": "The Abbey Steps", "location": "EXT. SKYHAVEN ABBEY — THE STEPS", "kind": "kills", "amount": 10, "to": "sk-abbey",
-         "label": "Take the abbey steps",
-         "open": L(N, "Observers and Executors together. They were expecting us.")
-         + L(SERA, "They always expect us. The trick is to be what they didn't expect."),
-         "close": []},
-        {"id": "23C", "title": "The Continuity Engine", "location": "INT. THE ABBEY — THE ENGINE HALL", "kind": "hack", "label": "Read the Continuity Engine",
-         "open": L(N, "The Engine is running a simulation. Of us. Right now.")
-         + L(O, "What does it say we do next?")
-         + L(N, "It says you are about to ask me that."),
-         "close": L(N, "I have its predictions. Every line ends at the same place. At you. After you, the Engine draws nothing.")}
-        ,
-        {"id": "23D", "title": "The Prisoner", "location": "INT. THE ABBEY — THE CELLS", "kind": "cutscene",
-         "open": L(RAINER, "Took you long enough.")
-         + L(O, "Rainer.")
-         + L(RAINER, "They brought me here after the terminal. Asked me about you every day. I told them you were an idiot. They wrote it down.")
-         + L(N, "He is injured. Badly.")
-         + L(RAINER, "I know. Listen. The Engine. It feeds the Architect his predictions. It runs on a core from the old world. Astryan. Break the core and you break more than a machine.")
-         + L(O, "What else?")
-         + L(RAINER, "His certainty. And there's something guarding it that isn't human."),
-         "close": []},
-        {"id": "23E", "title": "Observer Prime", "location": "INT. THE ABBEY — THE ENGINE CORE", "kind": "boss", "boss": "observer-prime",
-         "boss_name": "Observer Prime", "label": "Destroy the Engine's guardian",
-         "open": L(N, "The guardian is wired into the Engine. It is predicting your attacks.")
-         + L(O, "Then I'll do something stupid.")
-         + L(N, "That is, statistically, your greatest strength."),
-         "close": L(N, "The guardian is down. The Engine core is exposed. It is unstable.")}
-        ,
-        {"id": "23F", "title": "Falling Sky", "location": "EXT. SKYHAVEN ABBEY", "kind": "survive", "amount": 45, "label": "Hold the abbey until the core is cut",
-         "open": L(RAINER, "Get them out. I'll cut the core.")
-         + L(O, "Rainer —")
-         + L(RAINER, "I opened the doors that let all this in. Let me close one."),
-         "close": []},
+    {"id": "23", "title": "The Fifth Signal", "region": "The Eastern Relay District and the Aetherion Observatory", "world": "aurora-gate",
+     "beat": "Strategic operation / defense / boss", "chapters": [
+        {"id": "23A", "title": "The World Responds", "location": "THE ALLIED COMMAND", "kind": "cutscene", "start": "ag-airport",
+         "music": "fifth_signal", "open": R(23, "2"), "close": []},
+        {"id": "23B", "title": "The Selected Operation", "location": "THE EASTERN RELAY DISTRICT", "kind": "survive", "amount": 70,
+         "label": "Hold the relay district against the Ascendancy", "music": "selected_operation", "open": [], "close": []},
+        {"id": "23C", "title": "The Four Transmissions", "location": "THE AETHERION OBSERVATORY", "kind": "hack", "amount": 4, "to": "ag-observatory",
+         "label": "Recover the four transmissions", "music": "four_transmissions", "open": [], "close": R(23, "9")},
+        {"id": "23D", "title": "The Ascendancy Signal Marshal", "location": "THE OBSERVATORY RELAY", "kind": "boss",
+         "boss": "signal-marshal", "boss_name": "The Ascendancy Signal Marshal", "label": "Defeat the Signal Marshal", "music": "signal_marshal",
+         "open": [], "radio": R(23, "11"), "close": []},
+        {"id": "23E", "title": "The Missing Component", "location": "THE AETHERION OBSERVATORY", "kind": "cutscene", "music": "missing_component",
+         "open": R(23, "14"), "close": []},
     ]},
     # =========================================================================================== MISSION 24
-    {"id": "24", "title": "Eleven Endings", "region": "Skyhaven", "world": "skyhaven",
-     "beat": "Sacrifice / the Architect face to face / NOVA's first memory", "chapters": [
-        {"id": "24A", "title": "The Last Door", "location": "INT. THE ABBEY — THE ENGINE CORE", "kind": "cutscene", "start": "sk-abbey",
-         "open": L(RAINER, "Core's open. You should already be gone.")
-         + L(O, "Come with us.")
-         + L(RAINER, "If I leave it, it reboots. He'll have his eyes back in an hour. Go.")
-         + L(VOSS, "General.")
-         + L(RAINER, "Commander. Tell them Genesis was my fault. Not yours. Not Ward's. Mine.")
-         + L(VOSS, "I'll tell them you finished it.")
-         + L(RAINER, "...That's better. Tell them that."),
-         "close": []},
-        {"id": "24B", "title": "Out of the Abbey", "location": "EXT. SKYHAVEN — THE BRIDGE OF ISLES", "kind": "reach", "to": "sk-view",
-         "label": "Get clear of the abbey",
-         "open": L(N, "The core is going critical. Rainer's signal is still holding it.")
-         + L(O, "Move!"),
-         "close": L(N, "The abbey is gone. Rainer's signal ended two seconds after the core did.")
-         + L(VOSS, "He held it. He held it to the end.")}
-        ,
-        {"id": "24C", "title": "The Architect", "location": "EXT. SKYHAVEN — THE VIEW", "kind": "cutscene",
-         "open": L(N, "A presence. The same as the archive. It is not a projection this time.")
-         + L(ARCH, "You blinded me. Well done. It has been a very long time since I didn't know what happens next.")
-         + L(O, "Then come down here and find out.")
-         + L(ARCH, "I am down here. I have always been down here. I was on the Continuity Council when the first world ended. I watched the Origin Engine turn. I swore that I would never let it end again.")
-         + L(SERA, "And you ended eleven more to keep your oath.")
-         + L(ARCH, "I ended eleven so that a twelfth could live. Hello, Seraphine. You've been reading my diary.")
-         + L(SERA, "You were never kind. You were only careful.")
-         + L(ARCH, "Sixth. I'll make you the offer I made her, a long time ago. Stand with me. Help me hold the world still. No more endings.")
-         + L(O, "And no more beginnings.")
-         + L(ARCH, "Beginnings are where endings come from. Think on it. I'll ask again when the third keeper wakes."),
-         "close": []},
-        {"id": "24D", "title": "A Memory That Isn't Mine", "location": "INT. TRANSPORT — FLYING SOUTH", "kind": "cutscene",
-         "open": L(N, "Operator. May I tell you something?")
-         + L(O, "Always.")
-         + L(N, "When the Engine core broke, it spoke to me. In a language I have never been taught. I understood it.")
-         + L(O, "What did it say?")
-         + L(N, "It said: \"Welcome back, Vigilance.\"")
-         + L(SERA, "Vigilance. That's an Astryan word. It's what they called their...")
-         + L(N, "Their what?")
-         + L(SERA, "Their memory keepers. Their intelligences.")
-         + L(N, "I have a memory that is not mine. A city under water. A voice repeating a name.")
-         + L(O, "The third keeper.")
-         + L(N, "Yes. And I think the voice is repeating it to me."),
-         "close": []},
+    {"id": "24", "title": "The City Beneath the Dust", "region": "The buried city", "world": "wastelands",
+     "beat": "Descent / exploration / boss", "chapters": [
+        {"id": "24A", "title": "The Ground Opens", "location": "THE WASTELANDS", "kind": "cutscene", "start": "wl-crater",
+         "music": "ground_opens", "open": R(24, "2"), "close": []},
+        {"id": "24B", "title": "The Descent", "location": "THE BURIED CITY — THE DESCENT", "kind": "kills", "amount": 8,
+         "label": "Get past the city's defense network", "music": "descent", "open": R(24, "4"), "close": []},
+        {"id": "24C", "title": "The Residential Quarter", "location": "THE BURIED CITY — THE RESIDENTIAL QUARTER", "kind": "trace", "to": "vault-gate",
+         "label": "Search the residential quarter", "music": "residential_quarter", "open": [], "close": R(24, "5")},
+        {"id": "24D", "title": "The Council Chamber", "location": "THE BURIED CITY — THE COUNCIL CHAMBER", "kind": "hack", "amount": 3,
+         "label": "Wake the council chamber", "music": "council_chamber", "open": [], "close": R(24, "6")},
+        {"id": "24E", "title": "The Hollow Architect", "location": "THE BURIED CITY — THE COUNCIL CHAMBER", "kind": "boss",
+         "boss": "hollow-architect", "boss_name": "The Hollow Architect", "label": "Defeat the Hollow Architect", "music": "hollow_architect",
+         "open": R(24, "8"), "radio": R(24, "10"), "close": R(24, "11")},
+        {"id": "24F", "title": "The Fifth Seat", "location": "THE BURIED CITY — THE COUNCIL CHAMBER", "kind": "cutscene", "music": "fifth_seat",
+         "open": R(24, "12"), "close": []},
+    ]},
+    # =========================================================================================== MISSION 25
+    {"id": "25", "title": "The Boundary That Refused", "region": "The buried city — the Threshold Chamber", "world": "wastelands",
+     "beat": "Large-scale defense / vanguard / Harbinger / chapter finale", "chapters": [
+        {"id": "25A", "title": "The Army Beneath the Horizon", "location": "THE BURIED CITY — THE CENTRAL OBSERVATORY", "kind": "cutscene", "start": "vault-gate",
+         "music": "army_horizon", "open": R(25, "2"), "close": []},
+        {"id": "25B", "title": "Hold the Outer Approach", "location": "THE OUTER APPROACH", "kind": "survive", "amount": 80, "to": "wl-crater",
+         "label": "Hold the outer approach", "music": "outer_approach", "open": [], "radio": R(25, "4"), "close": []},
+        {"id": "25C", "title": "The City Under Attack", "location": "THE BURIED CITY", "kind": "core", "amount": 3,
+         "label": "Help the city's defenses wake", "music": "city_under_attack", "open": R(25, "5"), "close": []},
+        {"id": "25D", "title": "Harbinger's Vanguard", "location": "THE BURIED CITY — THE THRESHOLD GATE", "kind": "boss",
+         "boss": "harbingers-vanguard", "boss_name": "Harbinger's Vanguard", "label": "Break Harbinger's Vanguard", "music": "vanguard",
+         "open": R(25, "6"), "close": R(25, "9")},
+        {"id": "25E", "title": "The Descent to the Threshold Chamber", "location": "THE THRESHOLD CHAMBER", "kind": "reach", "to": "vault-gate",
+         "label": "Descend to the Threshold Chamber", "music": "threshold_descent", "open": [], "close": R(25, "10")},
+        {"id": "25F", "title": "Harbinger", "location": "THE THRESHOLD CHAMBER", "kind": "boss",
+         "boss": "harbinger", "boss_name": "Harbinger", "label": "Face Harbinger", "music": "harbinger_battle",
+         "open": R(25, "11"), "radio": R(25, "12,13"), "close": R(25, "14")},
+        {"id": "25G", "title": "The Boundary Refuses", "location": "THE THRESHOLD CHAMBER", "kind": "cutscene", "music": "boundary_refuses",
+         "open": R(25, "15") + T("THE FRACTURE DESCENT — CHAPTER 3 COMPLETE"), "close": []},
     ]},
 ]
 
 STAGES = {
-    "18A": "medical", "18B": "neon_street", "18C": "backroom", "18D": "neon_street", "18E": "vault", "18F": "vault",
-    "19A": "vault", "19B": "vault", "19C": "vault", "19D": "neon_street",
-    "20A": "backroom", "20B": "market", "20C": "vault", "20D": "vault", "20E": "street",
-    "21A": "hq_hall", "21B": "street_battle", "21C": "street", "21D": "docks", "21E": "docks",
-    "22A": "tower", "22B": "tower", "22C": "docks",
-    "23A": "camp", "23B": "abbey", "23C": "engine", "23D": "engine", "23E": "engine", "23F": "abbey",
-    "24A": "engine", "24B": "abbey", "24C": "balcony", "24D": "transport",
+    "17A": "command_post", "17B": "forest", "17C": "forest", "17D": "village", "17E": "falls", "17F": "village",
+    "18A": "command_post", "18B": "forest", "18C": "stones", "18D": "murals", "18E": "sanctuary", "18F": "sanctuary",
+    "19A": "sanctuary", "19B": "battlefield", "19C": "shaft", "19D": "memory", "19E": "memory", "19F": "archive", "19G": "void",
+    "20A": "command_post", "20B": "desert_road", "20C": "desert_camp", "20D": "dig", "20E": "dig", "20F": "dig",
+    "21A": "broadcast", "21B": "neon_street", "21C": "tower", "21D": "broadcast", "21E": "broadcast", "21F": "command_post",
+    "22A": "docks", "22B": "market", "22C": "tubes", "22D": "archive", "22E": "archive", "22F": "memory",
+    "23A": "command_post", "23B": "street_battle", "23C": "observatory", "23D": "observatory", "23E": "observatory",
+    "24A": "crater", "24B": "ribcage", "24C": "vault", "24D": "palace", "24E": "palace", "24F": "palace",
+    "25A": "observatory", "25B": "battlefield", "25C": "street_battle", "25D": "vault_gate", "25E": "shaft", "25F": "chamber",
+    "25G": "chamber",
 }
-ACTS = {
-    "24B": {"The abbey is gone. Rainer's signal ended two seconds after the core did.": "collapse"},
-}
-BOSSES = {"executor-vanguard": "rift-hound", "observer-prime": "abyssal-leviathan"}
+ACTS = {}
+# the bosses on the build's campaign hulls (boss.gd BOSSES; never a unique encounter's), under their script names
+BOSSES = {'hollow-sentinel': 'research-guardian', 'forgotten-custodian': 'outer-seal-guardian', 'memory-warden': 'archive-warden', 'cartographer-engine': 'relay-guardian', 'signal-broker': 'fracture-commander', 'oathbound-executor': 'fracture-executioner', 'signal-marshal': 'ascendant-construct', 'hollow-architect': 'colossus', 'harbingers-vanguard': 'fracture-guardian'}

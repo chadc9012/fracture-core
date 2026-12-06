@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Reads the owner's mission scripts (docs/story/fracture-descent/conv-*.txt, markdown as the conversations hold them)
+into numbered sections of spoken lines, verbatim, so a chapter file can name its lines by place instead of retyping them.
+
+    python3 tools/campaign/script_parse.py <script file> <mission number>     # prints the sections and their lines
+
+The script's own format: a speaker in bold on its own line ("**Mara:**") with the line in quotes below it, or on the same
+line ("**Mara:** \"…\""); a run of quoted paragraphs under one speaker is one line each. Headings (#, ##, ###) start
+sections. On-screen text (a quoted line with no speaker) is left out; the chapter file adds it as TERMINAL lines.
+
+`refs(script, mission, "3:1-4,5:2")` returns [(SPEAKER, text), …] for sections 3 (lines 1–4) and 5 (line 2).
+"""
+import os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+DOCS = os.path.join(ROOT, "docs", "story", "fracture-descent")
+
+# the script's names for the cast -> the game's speakers
+NAMES = {
+    "player": "PLAYER", "player operator": "PLAYER", "operator": "PLAYER", "the player": "PLAYER",
+    "nova": "NOVA", "mara": "MARA", "mara voss": "MARA", "lieutenant mara voss": "MARA", "lt. mara voss": "MARA",
+    "rook": "ROOK", "elias rook": "ROOK", "sergeant elias rook": "ROOK", "sergeant rook": "ROOK",
+    "kade": "KADE", "commander kade": "KADE", "sera kade": "KADE", "commander sera kade": "KADE",
+    "cole": "COLE", "captain cole": "COLE",
+    "first keeper": "THE FIRST KEEPER", "the first keeper": "THE FIRST KEEPER",
+    "harbinger": "THE HARBINGER", "the harbinger": "THE HARBINGER",
+    "captain cole's recorded voice": "COLE", "recorded voice — captain cole": "COLE", "recorded voice — mara": "MARA",
+    "recorded voice — unknown child": "CHILD",
+    "the listener": "LISTENER", "listener": "LISTENER",
+    "dr. sen": "ILYRA SEN", "dr. ilyra sen": "ILYRA SEN", "ilyra sen": "ILYRA SEN", "ilyra": "ILYRA SEN",
+}
+
+_cache = {}
+
+
+def speaker(raw):
+    k = raw.strip().strip("*").strip().rstrip(":").strip()
+    k = re.sub(r"\s*\(.*?\)\s*", " ", k).split(",")[0].strip()
+    return NAMES.get(k.lower(), k.upper())
+
+
+def _clean(t):
+    t = t.strip()
+    t = re.sub(r"\s+", " ", t)
+    if t and t[0] in "\"“":
+        t = t[1:]
+    if t and t[-1] in "\"”":
+        t = t[:-1]
+    return t.strip()
+
+
+def mission_text(path, mid):
+    """the block of the script for one mission: from its MISSION heading to the next mission's (or the next turn)"""
+    text = open(path).read()
+    pat = re.compile(r"^(?:<WritingBlock[^>]*>)?#{1,3}\s*(?:World Fracture\s*[—-]\s*)?(?:MISSION|Mission)\s*0*%d\b[^\n]*$" % int(mid), re.M)
+    starts = [m.start() for m in pat.finditer(text)]
+    if not starts:
+        raise KeyError("no Mission %s heading in %s" % (mid, path))
+    # the heading that opens the script itself: the first one followed by a section heading soon after
+    start = starts[0]
+    for s in starts:
+        if "# 1." in text[s:s + 3000] or "## Mission premise" in text[s:s + 3000]:
+            start = s
+            break
+    nxt = re.compile(r"^(?:<WritingBlock[^>]*>)?#{1,3}\s*(?:World Fracture\s*[—-]\s*)?(?:MISSION|Mission)\s*0*(\d+)\b|^=====ROLE:|^:::\s*$|</WritingBlock>", re.M)
+    end = len(text)
+    for m in nxt.finditer(text, start + 1):
+        if m.group(1) and int(m.group(1)) == int(mid):
+            continue
+        end = m.start()
+        break
+    return text[start:end]
+
+
+def sections(path, mid):
+    key = (path, mid)
+    if key in _cache:
+        return _cache[key]
+    block = mission_text(path, mid)
+    out = [{"title": "(top)", "lines": []}]
+    who = None
+    for raw in block.split("\n"):
+        line = raw.strip()
+        h = re.match(r"^(#{1,4})\s+(.*)$", line)
+        if h:
+            out.append({"title": h.group(2).strip(), "lines": []})
+            who = None
+            continue
+        if not line:
+            continue
+        m = re.match(r"^\*\*([^*]{1,60}?):\*\*\s*(.*)$", line)
+        if m:
+            who = speaker(m.group(1))
+            rest = m.group(2).strip()
+            if rest and rest[0] in "\"“":
+                out[-1]["lines"].append((who, _clean(rest)))
+            elif rest:
+                who = None      # "**Objective:** …": not a speaker
+            continue
+        if who and line[0] in "\"“":
+            out[-1]["lines"].append((who, _clean(line)))
+            continue
+        who = None
+    out = [s for s in out if s["title"] != "(top)" or s["lines"]]
+    _cache[key] = out
+    return out
+
+
+def refs(path, mid, spec):
+    """'3:1-4,5,7:2' -> the lines (1-based) of those sections, in that order"""
+    secs = sections(path, mid)
+    res = []
+    for part in [p.strip() for p in spec.split(",") if p.strip()]:
+        if ":" in part:
+            si, rng = part.split(":")
+            lines = secs[int(si)]["lines"]
+            if "-" in rng:
+                a, b = rng.split("-")
+                res += lines[int(a) - 1:int(b)]
+            else:
+                res.append(lines[int(rng) - 1])
+        else:
+            res += secs[int(part)]["lines"]
+    return res
+
+
+if __name__ == "__main__":
+    path = sys.argv[1] if os.path.exists(sys.argv[1]) else os.path.join(DOCS, sys.argv[1])
+    for i, s in enumerate(sections(path, sys.argv[2])):
+        print("[%d] %s" % (i, s["title"]))
+        for j, (sp, t) in enumerate(s["lines"], 1):
+            print("    %d %s: %s" % (j, sp, t))

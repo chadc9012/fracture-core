@@ -4,7 +4,7 @@ Architect falls and the sixth decides his fate; the Choir pours through the fail
 everything — and the world does not end; the last choice for the lock; the world unwritten; after the ashes."""
 from common import *
 
-CHAPTER = (9, "The Unwritten")
+CHAPTER = (8, "The Unwritten")
 MAKER = "ASTRYAN MAKER"
 PROTO = "SEVENTH PROTOCOL"
 CHOIR = "CHOIR VOICE"

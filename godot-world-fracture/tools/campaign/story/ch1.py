@@ -1,8 +1,7 @@
 """Chapter 1 — The Awakening, Missions 2–10: the owner's full scripts (Dec 6, docs/story/fracture-descent/:
-chat-2-expand-storyline-integration.txt for Missions 2–4, mission-06-the-first-siege.txt, mission-07-beneath-the-ashes.txt,
+chat-2-expand-storyline-integration.txt for Missions 2–4, conv-2-missions-01-05.txt for Mission 5, mission-06-the-first-siege.txt, mission-07-beneath-the-ashes.txt,
 missions-08-10-chapter-1-finale.txt), every spoken line verbatim and in the script's order. Mission 1 is Mission 01
-(scripts/mission/mission_01.gd). Mission 5's full script has not arrived: it plays as a bridge built from the beats and
-the lines the owner's continuity bible gives it, until the script comes.
+(scripts/mission/mission_01.gd). Mission 5 from the owner's conversation (conv-2-missions-01-05.txt).
 
 The cast (owner, Dec 6: the new cast replaces the old): Captain Cole (COLE, met at Haven-01 in Mission 2, dies in
 Mission 6 and stays dead), Lieutenant Mara Voss (MARA; not the Mission 01 neighbour) and Sergeant Elias Rook (ROOK), both
@@ -31,6 +30,7 @@ UV = "UNKNOWN VOICE"
 SURV, OFF, OFF2, MILOFF, WOMAN = "SURVIVOR", "OFFICER", "SECOND OFFICER", "MILITARY OFFICER", "WOMAN"
 TECH, UCMD, TRANSPORT, UMIL = "RECORDED TECHNICIAN", "UNKNOWN COMMANDER", "TRANSPORT SYSTEM", "UNKNOWN MILITARY VOICE"
 DIR, FSYS = "FACILITY DIRECTOR", "FACILITY SYSTEM"
+VOL, MEDO, TECHN, EBC = "VOLUNTEER", "MEDICAL OFFICER", "TECHNICIAN", "EMERGENCY BROADCAST"
 
 
 def T(*texts):
@@ -508,29 +508,154 @@ MISSIONS = [
          "close": []},
     ]},
     # =========================================================================================== MISSION 5
-    # The owner's full Mission 05 script has not arrived: this bridge plays the beats the owner set down for it (the
-    # continuity bible's Mission 05 and the chat's "Next mission — The Gathering Storm"), with only the bible's own
-    # lines. Rebuilt from the full script when it comes.
-    {"id": "05", "title": "The Gathering Storm", "region": "Nexus City — Haven-01 and the western corridor", "world": "nexus",
-     "beat": "Defend the evacuation routes / prepare Haven-01 / the threat escalates", "chapters": [
-        {"id": "05A", "title": "The Western Evacuation Corridor", "location": "THE WESTERN EVACUATION CORRIDOR", "kind": "survive", "amount": 70,
-         "start": "nexus-central-plaza", "label": "Hold the western evacuation corridor", "music": "western_corridor",
-         "open": [], "close": []},
-        {"id": "05B", "title": "Supplies", "location": "NEXUS CITY — THE ABANDONED DEPOTS", "kind": "trace",
-         "label": "Recover equipment and supplies for Haven-01", "music": "gathering_supplies", "open": [], "close": []},
-        {"id": "05C", "title": "The Defensive Network", "location": "HAVEN-01 — THE OUTER WALL", "kind": "core", "amount": 3, "to": "nexus-harbor",
-         "label": "Bring Haven-01's defensive network online", "music": "defensive_network", "open": [], "close": []},
-        {"id": "05D", "title": "The Hostile Formations", "location": "BEYOND THE WESTERN ROAD", "kind": "reach", "to": "nexus-bastion",
-         "label": "Scout the hostile formations massing around the shelter", "music": "hostile_formations", "open": [], "close": []},
-        {"id": "05E", "title": "Captain Cole", "location": "HAVEN-01 — THE WALLS", "kind": "talk", "who": COLE, "to": "nexus-harbor",
-         "label": "Report to Captain Cole", "music": "cole_theme",
+    {"id": "05", "title": "The Gathering Storm", "region": "Nexus City — Haven-01 and the western district", "world": "nexus",
+     "beat": "Defense preparation / investigation / combat", "chapters": [
+        {"id": "05A", "title": "The Shelter", "location": "HAVEN-01 COMMAND CENTER", "kind": "cutscene", "start": "nexus-harbor",
+         "music": "shelter",
+         "open": L(ROOK, "Captain. We've got another problem.")
+         + L(COLE, "That sentence is becoming a tradition.")
+         + L(ROOK, "Western perimeter sensors are reporting movement.")
+         + L(MARA, "How much movement?")
+         + L(ROOK, "Enough that the system stopped counting.")
+         + L(COLE, "Are they moving toward us?")
+         + L(ROOK, "Not exactly.")
+         + L(MARA, "Then what are they doing?")
+         + L(ROOK, "They're taking positions.")
+         + L(COLE, "All right. We stop pretending this is an evacuation problem.")
+         + L(COLE, "We're preparing for a fight.")
+         + L(N, "Warning. Multiple hostile signatures detected. Their movement patterns indicate coordinated behavior.")
+         + L(COLE, "Can you tell us what they're planning?")
+         + L(N, "Negative.")
+         + L(COLE, "Then tell me what we need to do.")
+         + L(N, "Improve your chances of survival.")
+         + L(COLE, "Well, that's encouraging."),
+         "close": []},
+        {"id": "05B", "title": "The People of Haven-01", "location": "HAVEN-01 — THE SHELTER", "kind": "trace", "to": "nexus-harbor",
+         "label": "Inspect the shelter: residences, medical, engineering, defense", "music": "shelter",
+         "open": L(VOL, "You're the one who helped get people out of the eastern district, aren't you?")
+         + L(VOL, "Maybe. But people need something to believe in right now.")
+         + L(N, "Children frequently reproduce traumatic events through symbolic imagery.")
+         + L(N, "That drawing is unusually accurate.")
+         + L(MEDO, "We have enough for the people already here. We don't have enough for the people still coming.")
+         + L(O, "What do you need?")
+         + L(MEDO, "Medical packs. Antiseptics. Power cells for the refrigeration units. Anything that keeps these people alive."),
+         "close": L(TECHN, "We can keep the lights running, but the perimeter system is another story.")
+         + L(O, "What's wrong with it?")
+         + L(TECHN, "Three defense relays are offline. If something hits this place hard enough, the whole network goes dark.")
+         + L(N, "Power distribution efficiency is below acceptable operational levels.")
+         + L(TECHN, "Does it ever say anything encouraging?")
+         + L(N, "Encouragement does not improve electrical efficiency.")
+         + L(ROOK, "We've got three problems. Our western sensors are blind, the automated defenses aren't connected, and we don't have enough ammunition.")
+         + L(O, "Where do we start?")
+         + L(ROOK, "Outside.")},
+        {"id": "05C", "title": "The Logistics Depot", "location": "ABANDONED NEXUS CITY LOGISTICS DEPOT", "kind": "reach", "to": "nexus-university",
+         "label": "Reach the logistics depot", "music": "depot_approach",
+         "open": L(EBC, "All remaining civilians are advised to proceed to designated evacuation shelters. Avoid the western industrial corridor. Military response teams are currently—")
+         + L(MARA, "We'll need another way in.")
+         + L(ROOK, "Loading bay. Around the east side."),
+         "close": L(MARA, "Little help!")
+         + L(MARA, "Thanks. I'd rather not die in a warehouse.")
+         + L(ROOK, "Stay focused. We've got movement.")},
+        {"id": "05D", "title": "Depot Security Breach", "location": "THE LOGISTICS DEPOT — THE WAREHOUSE", "kind": "kills", "amount": 8,
+         "label": "Clear the warehouse", "music": "depot_breach",
          "open": [],
-         "close": L(COLE, "You made it through the breach. That makes you useful. But don't mistake survival for being ready.")
+         "radio": L(ROOK, "Left side! Two moving through the shelves!")
+         + L(MARA, "Brute coming through the loading bay!"),
+         "close": []},
+        {"id": "05E", "title": "Recover the Supplies", "location": "THE LOGISTICS DEPOT — SUPPLY INVENTORY", "kind": "trace",
+         "label": "Recover medical supplies, ammunition, power cells and relay components", "music": "depot_approach",
+         "open": [],
+         "close": L(MARA, "Someone was here before us.")
+         + L(ROOK, "Military?")
+         + L(MARA, "Doesn't look like it.")
+         + L(N, "Evidence indicates that the materials were removed recently.")
+         + L(O, "By the creatures?")
+         + L(N, "Uncertain.")},
+        {"id": "05F", "title": "The First Defense Relay", "location": "WESTERN DISTRICT RELAY STATION", "kind": "survive", "amount": 60, "to": "nexus-central-plaza",
+         "label": "Defend the relay while it reboots", "music": "relay_defense",
+         "open": [],
+         "radio": L(MARA, "I need another thirty seconds!")
+         + L(ROOK, "You've got twenty!")
+         + L(MARA, "Then stop counting!"),
+         "close": L(N, "Relay One restored.")
+         + L(ROOK, "One down. Two to go.")},
+        {"id": "05G", "title": "The Second Defense Relay", "location": "FLOODED TRANSIT MAINTENANCE FACILITY", "kind": "hack", "amount": 2, "start": "terminal:nexus",
+         "label": "Reroute power around the flood and restore Relay Two", "music": "flooded_relay",
+         "open": [],
+         "close": L(N, "Relay Two operational. Defensive network integrity improving.")},
+        {"id": "05H", "title": "The Third Defense Relay", "location": "ABANDONED COMMERCIAL BUILDING — THE ROOF", "kind": "reach", "to": "nexus-mall",
+         "label": "Reach the rooftop relay", "music": "rooftop_relay",
+         "open": [],
+         "close": L(MARA, "This wasn't caused by the Fracture.")
+         + L(ROOK, "Then what did it?")
+         + L(N, "Unknown. Residual energy readings are inconsistent with previously observed hostile signatures.")
+         + L(N, "All three relays operational.")
+         + L(ROOK, "Now we're starting to look like a proper military installation.")
+         + L(MARA, "Don't get comfortable.")},
+        {"id": "05I", "title": "Something Is Watching", "location": "WESTERN OBSERVATION TOWER", "kind": "trace", "to": "nexus-bastion",
+         "label": "Scan the approaching formation from the tower", "music": "something_watching",
+         "open": [],
+         "close": L(MARA, "They're not just heading toward the shelter.")
+         + L(ROOK, "They're closing the roads.")
+         + L(O, "Why?")
+         + L(N, "Observed formation indicates an attempt to restrict available movement corridors.")
+         + L(MARA, "They're surrounding us.")
+         + L(N, "That is the most probable explanation.")
+         + L(MARA, "Did you see that?")
+         + L(ROOK, "I saw something.")
+         + L(N, "Unable to establish visual identification.")
+         + L(O, "What was it?")
+         + L(N, "Unknown.")},
+        {"id": "05J", "title": "The Evacuation Corridor", "location": "THE WESTERN CHECKPOINT ROAD", "kind": "reach", "to": "nexus-central-plaza",
+         "label": "Reach the stranded civilians", "music": "evacuation_road",
+         "open": L(COLE, "We've got civilians pinned down on the western road. They're too close to the hostile formation.")
+         + L(MARA, "We can't leave them there.")
+         + L(COLE, "Agreed. Get them moving. We'll keep the shelter's perimeter active."),
+         "close": L(VOL, "Please! We have children here!")
+         + L(MARA, "Everyone behind us. We're getting you out.")
+         + L(ROOK, "We've got company.")},
+        {"id": "05K", "title": "Holding the Road", "location": "THE WESTERN CHECKPOINT ROAD", "kind": "survive", "amount": 70,
+         "label": "Defend the evacuation group", "music": "holding_road",
+         "open": [],
+         "close": L("CHILD", "Are the monsters coming here too?")
+         + L(MARA, "We're going to keep them safe.")},
+        {"id": "05L", "title": "Report to Captain Cole", "location": "HAVEN-01 COMMAND CENTER", "kind": "talk", "who": COLE, "to": "nexus-harbor",
+         "label": "Report to Captain Cole", "music": "gathering_storm",
+         "open": [],
+         "close": L(COLE, "Three relays restored. Supplies recovered. Civilians brought home.")
+         + L(COLE, "That's a good day's work.")
+         + L(ROOK, "Except for the part where the entire western district is crawling with those things.")
+         + L(COLE, "Yes. That part.")
+         + L(MARA, "They're not moving randomly. They're establishing positions around the shelter.")
+         + L(COLE, "How many?")
+         + L(MARA, "More than we can handle with the personnel we've got.")
+         + L(N, "Additional hostile signatures detected.")
+         + L(ROOK, "That's impossible.")
+         + L(N, "Current readings indicate a substantial increase in hostile concentration.")
+         + L(COLE, "Can the defenses hold?")
+         + L(N, "Insufficient data.")
+         + L(COLE, "Then we make sure they have every advantage we can give them.")
+         + L(COLE, "Full defensive readiness. Nobody leaves the perimeter without authorization. Get the civilians below ground.")},
+        {"id": "05M", "title": "The Final Defensive Checks", "location": "HAVEN-01 — THE PERIMETER", "kind": "core", "amount": 3,
+         "label": "Check the turrets, the barriers and the shelter communications", "music": "gathering_storm",
+         "open": [],
+         "close": L(COLE, "You've done more in the last few days than most people manage in a lifetime.")
          + L(O, "I didn't ask for any of this.")
-         + L(COLE, "Neither did the people behind those walls. They're counting on us anyway.")},
-        {"id": "05F", "title": "The Gathering Storm", "location": "HAVEN-01 COMMAND CENTER", "kind": "cutscene", "music": "gathering_storm",
-         "open": T("HAVEN-01 LONG-RANGE SENSORS — MASSIVE ENTITY APPROACHING")
-         + L(COLE, "All units, defensive positions. We're not losing this settlement."),
+         + L(COLE, "Nobody did.")
+         + L(COLE, "When this started, I thought my job was to get people out.")
+         + L(COLE, "Now I think my job is to make sure they have somewhere left to go.")
+         + L(O, "Then we'll hold this place.")
+         + L(COLE, "That's the plan.")},
+        {"id": "05N", "title": "The Enemy Arrives", "location": "HAVEN-01 — THE WESTERN DISTRICT", "kind": "cutscene", "music": "enemy_arrives",
+         "open": L(ROOK, "Captain...")
+         + L(ROOK, "We've got movement.")
+         + L(COLE, "How much?")
+         + L(N, "Multiple hostile formations approaching Haven-01.")
+         + L(COLE, "Sound the alarm.")
+         + L(COLE, "All personnel to defensive positions. Seal the outer gates. Move every civilian below ground.")
+         + L(MARA, "Looks like we're about to find out how good those defenses are.")
+         + T("MISSION COMPLETE — THE GATHERING STORM")
+         + L(UV, "The gathering has begun."),
          "close": []},
     ]},
     # =========================================================================================== MISSION 6
@@ -1060,7 +1185,9 @@ STAGES = {
     "03G": "lab", "03H": "chamber", "03I": "chamber", "03J": "recording", "03K": "lab_red", "03L": "street",
     "04A": "command_post", "04B": "haven", "04C": "street", "04D": "tower", "04E": "lab", "04F": "lab_red",
     "04G": "street_battle", "04H": "street_battle", "04I": "lab", "04J": "command_post",
-    "05A": "street_battle", "05B": "street", "05C": "haven", "05D": "battlefield", "05E": "haven", "05F": "command_post",
+    "05A": "command_post", "05B": "haven", "05C": "street", "05D": "lab_red", "05E": "lab", "05F": "street_battle",
+    "05G": "subway", "05H": "tower", "05I": "tower", "05J": "street", "05K": "street_battle", "05L": "command_post",
+    "05M": "haven", "05N": "battlefield",
     "06A": "command_post", "06B": "haven", "06C": "haven", "06D": "battlefield", "06E": "haven", "06F": "corridor",
     "06G": "corridor", "06H": "corridor", "06I": "lab", "06J": "command_post",
     "07A": "haven", "07B": "street", "07C": "subway", "07D": "subway", "07E": "lab", "07F": "lab_red", "07G": "chamber",

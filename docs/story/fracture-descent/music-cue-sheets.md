@@ -161,30 +161,60 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 
 ## Mission 05 — The Gathering Storm
 
-### western_corridor — Holding the western evacuation corridor
-- **File:** `godot-world-fracture/audio/score/m05/western_corridor.ogg`
-- **Direction (your script):** The corridor Cole will not lose.
-- **Prompt:** Hybrid orchestral battle music, holding an evacuation corridor, driving taiko, urgent strings, brass, 132 bpm, determined, loopable
+### shelter — Haven-01's shelter and its people
+- **File:** `godot-world-fracture/audio/score/m05/shelter.ogg`
+- **Direction (your script):** Low cinematic orchestral atmosphere, subtle electronic textures, distant conversations, generator vibrations, radio chatter (the owner's script).
+- **Prompt:** Low cinematic orchestral atmosphere, crowded underground shelter, soft strings, subtle electronic textures, generator hum, warm and worried, slow, loopable
 
-### gathering_supplies — Recovering supplies for Haven-01
-- **File:** `godot-world-fracture/audio/score/m05/gathering_supplies.ogg`
-- **Direction (your script):** Quiet scavenging while the threat builds.
-- **Prompt:** Low tension scavenging music, empty depots, soft pulse, sparse percussion, distant thunder, 84 bpm, wary, loopable
+### depot_approach — The drive to and through the logistics depot
+- **File:** `godot-world-fracture/audio/score/m05/depot_approach.ogg`
+- **Direction (your script):** Industrial ambience, metal impacts, distant creature movement, environmental creaking.
+- **Prompt:** Industrial tension music, abandoned logistics warehouse, metal impacts, creaking structure, low synth drone, sparse percussion, 86 bpm, wary, loopable
 
-### defensive_network — Bringing Haven-01's defenses online
-- **File:** `godot-world-fracture/audio/score/m05/defensive_network.ogg`
-- **Direction (your script):** Building the wall people will stand behind.
-- **Prompt:** Building cinematic preparation music, fortifying a shelter, steady drums, rising strings and horns, resolve, 96 bpm, loopable
+### depot_breach — Depot security breach
+- **File:** `godot-world-fracture/audio/score/m05/depot_breach.ogg`
+- **Direction (your script):** Tension-focused percussion during combat; coordinated enemies, not numbers.
+- **Prompt:** Tense hybrid combat music, flanking creatures in a warehouse, tight percussion, staccato strings, metallic hits, 128 bpm, loopable
 
-### hostile_formations — Scouting the hostile formations
-- **File:** `godot-world-fracture/audio/score/m05/hostile_formations.ogg`
-- **Direction (your script):** The enemy concentrating around the shelter.
-- **Prompt:** Dark ominous scouting music, an enemy army massing on a plain, low brass, deep drums far away, sub drone, slow, dread, loopable
+### relay_defense — Defending the first relay through three waves
+- **File:** `godot-world-fracture/audio/score/m05/relay_defense.ogg`
+- **Direction (your script):** Hold thirty seconds that feel like three minutes.
+- **Prompt:** Driving defense battle music, holding a relay station on an elevated road, taiko and snare, urgent strings, brass hits, 134 bpm, loopable
 
-### gathering_storm — Haven-01 detects a massive approaching entity
+### flooded_relay — The flooded transit maintenance facility
+- **File:** `godot-world-fracture/audio/score/m05/flooded_relay.ogg`
+- **Direction (your script):** Electrified water, limited visibility, fracture interference.
+- **Prompt:** Dark underwater-tunnel ambience, flooded maintenance tunnels, dripping echoes, electrical buzz, low drone, slow, tense, loopable
+
+### rooftop_relay — The rooftop relay, something tore through it
+- **File:** `godot-world-fracture/audio/score/m05/rooftop_relay.ogg`
+- **Direction (your script):** Not caused by the Fracture: something else.
+- **Prompt:** Uneasy rooftop tension, wind over a ruined skyline, high string harmonics, low pulse, 76 bpm, ominous, loopable
+
+### something_watching — The observation tower, the formations and the silhouette
+- **File:** `godot-world-fracture/audio/score/m05/something_watching.ogg`
+- **Direction (your script):** Music gradually becomes quieter as the player discovers the formations; the distant roar felt before it is heard.
+- **Prompt:** Very quiet dark cinematic cue, enemy formations surrounding a shelter, near silence, deep sub rumble, distant mechanical roar, slow, dread, loopable
+
+### evacuation_road — Reaching the stranded civilians
+- **File:** `godot-world-fracture/audio/score/m05/evacuation_road.ogg`
+- **Direction (your script):** Abandoned buses, burning wreckage, distress signals.
+- **Prompt:** Urgent cinematic tension, racing to stranded civilians on a burning highway, pulsing strings, low drums, 100 bpm, loopable
+
+### holding_road — Holding the road for the evacuation group
+- **File:** `godot-world-fracture/audio/score/m05/holding_road.ogg`
+- **Direction (your script):** Protect the children; a Brute tests the line.
+- **Prompt:** Desperate defensive battle music, protecting civilians on a highway, pounding drums, heroic but strained brass, 136 bpm, loopable
+
+### gathering_storm — Back at Haven-01: the map fills with red
 - **File:** `godot-world-fracture/audio/score/m05/gathering_storm.ogg`
-- **Direction (your script):** The storm arrives: straight into The First Siege.
-- **Prompt:** Rising cinematic tension, red alert, massive entity approaching, swelling brass, war drums, choir building to a cliff, 80 bpm, loopable
+- **Direction (your script):** The score builds slowly; low brass and strings with restrained futuristic sound design.
+- **Prompt:** Slow-building cinematic dread, low brass and orchestral strings, restrained futuristic textures, war room as the map fills with enemies, 70 bpm, loopable
+
+### enemy_arrives — The enemy arrives
+- **File:** `godot-world-fracture/audio/score/m05/enemy_arrives.ogg`
+- **Direction (your script):** As the formation appears the music drops almost completely; the final alarm dominates. Dread, not a trailer crescendo.
+- **Prompt:** Minimal dark cinematic outro, music nearly silent, low brass swell then drop, a distant siren, enormous silhouettes watching, slow, dread, loopable
 
 ## Mission 06 — The First Siege
 
@@ -385,4 +415,1550 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 - **File:** `godot-world-fracture/audio/score/m10/chapter_finale.ogg`
 - **Direction (your script):** A grand cinematic mystery theme as distant structures answer.
 - **Prompt:** Grand cinematic mystery finale, distant ancient structures awakening, low brass, choir, rising unresolved ending, slow
+
+## Mission 11 — After the First Seal
+
+### hollow_victory — A Victory That Doesn't Feel Like One
+- **File:** `godot-world-fracture/audio/score/m11/hollow_victory.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | First Seal aftermath | Restrained strings, distant choir, subdued First Seal motif | | Command shelter | Low ambient electronics and soft piano; dialogue remains foregrounded | | Eastern perimeter | Building orchestral percussion, urgent strings and brass | | Siege Engine arrival | Heavy industrial percussion and low brass | | Siege Engine phases | Escalating boss
+- **Prompt:** Restrained emotional cinematic underscore, a victory that doesn't feel like one in Aetherion — the First Seal Front, soft strings and piano, slow, loopable
+
+### perimeter_attack — The Eastern Perimeter
+- **File:** `godot-world-fracture/audio/score/m11/perimeter_attack.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | First Seal aftermath | Restrained strings, distant choir, subdued First Seal motif | | Command shelter | Low ambient electronics and soft piano; dialogue remains foregrounded | | Eastern perimeter | Building orchestral percussion, urgent strings and brass | | Siege Engine arrival | Heavy industrial percussion and low brass | | Siege Engine phases | Escalating boss
+- **Prompt:** Driving hybrid orchestral combat music, the eastern perimeter in Aetherion — the First Seal Front, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### siege_engine — The Siege Engine
+- **File:** `godot-world-fracture/audio/score/m11/siege_engine.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The boss begins with heavy brass, industrial percussion and a slow, deliberate rhythm that reflects the machine's size. Phase Two introduces rapid strings and rising electronic tension as its charge builds. Phase Three shifts to a more urgent orchestral arrangement with a recognizable First Seal motif underneath it. The final discharge is accompanied by a sudden musical drop. The score returns wit
+- **Prompt:** Epic cinematic boss battle music, the siege engine in Aetherion — the First Seal Front, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### machine_investigation — The Machine Was Not Attacking Randomly
+- **File:** `godot-world-fracture/audio/score/m11/machine_investigation.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | First Seal aftermath | Restrained strings, distant choir, subdued First Seal motif | | Command shelter | Low ambient electronics and soft piano; dialogue remains foregrounded | | Eastern perimeter | Building orchestral percussion, urgent strings and brass | | Siege Engine arrival | Heavy industrial percussion and low brass | | Siege Engine phases | Escalating boss
+- **Prompt:** Mysterious cinematic exploration music, the machine was not attacking randomly in Aetherion — the First Seal Front, glassy synth textures, low strings, slow, curious, loopable
+
+### second_signal — A Second Signal
+- **File:** `godot-world-fracture/audio/score/m11/second_signal.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | First Seal aftermath | Restrained strings, distant choir, subdued First Seal motif | | Command shelter | Low ambient electronics and soft piano; dialogue remains foregrounded | | Eastern perimeter | Building orchestral percussion, urgent strings and brass | | Siege Engine arrival | Heavy industrial percussion and low brass | | Siege Engine phases | Escalating boss
+- **Prompt:** Mysterious cinematic exploration music, a second signal in Aetherion — the First Seal Front, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 12 — The Drowned Archive
+
+### beneath_surface — Beneath the Surface
+- **File:** `godot-world-fracture/audio/score/m12/beneath_surface.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Azure Isles arrival | Expansive cinematic strings, soft choir and ocean ambience | | Thalassia reveal | Wonderdriven orchestral theme with glasslike electronic textures | | Silent Plaza | Restrained piano, distant choral layers and aquatic ambience | | Drowned Sentinel combat | Hybrid orchestral action with fluid percussion | | Pressure Gardens | Atmospheric strin
+- **Prompt:** Mysterious cinematic exploration music, beneath the surface in Thalassia, glassy synth textures, low strings, slow, curious, loopable
+
+### thalassia — Entering the Underwater City
+- **File:** `godot-world-fracture/audio/score/m12/thalassia.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Azure Isles arrival | Expansive cinematic strings, soft choir and ocean ambience | | Thalassia reveal | Wonderdriven orchestral theme with glasslike electronic textures | | Silent Plaza | Restrained piano, distant choral layers and aquatic ambience | | Drowned Sentinel combat | Hybrid orchestral action with fluid percussion | | Pressure Gardens | Atmospheric strin
+- **Prompt:** Cinematic tension, entering the underwater city in Thalassia, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### drowned_sentinels — Drowned Sentinels
+- **File:** `godot-world-fracture/audio/score/m12/drowned_sentinels.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Azure Isles arrival | Expansive cinematic strings, soft choir and ocean ambience | | Thalassia reveal | Wonderdriven orchestral theme with glasslike electronic textures | | Silent Plaza | Restrained piano, distant choral layers and aquatic ambience | | Drowned Sentinel combat | Hybrid orchestral action with fluid percussion | | Pressure Gardens | Atmospheric strin
+- **Prompt:** Driving hybrid orchestral combat music, drowned sentinels in Thalassia, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### drowned_archive — The Drowned Archive
+- **File:** `godot-world-fracture/audio/score/m12/drowned_archive.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Azure Isles arrival | Expansive cinematic strings, soft choir and ocean ambience | | Thalassia reveal | Wonderdriven orchestral theme with glasslike electronic textures | | Silent Plaza | Restrained piano, distant choral layers and aquatic ambience | | Drowned Sentinel combat | Hybrid orchestral action with fluid percussion | | Pressure Gardens | Atmospheric strin
+- **Prompt:** Mysterious cinematic exploration music, the drowned archive in Thalassia, glassy synth textures, low strings, slow, curious, loopable
+
+### abyssal_warden — The Abyssal Warden
+- **File:** `godot-world-fracture/audio/score/m12/abyssal_warden.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The opening uses deep strings, low brass and submerged percussion, with long reverberant textures suggesting immense underwater space. Phase One introduces a driving orchestral rhythm. Phase Two uses faster percussion, distorted electronic pulses and rising strings as the chamber becomes unstable. Phase Three brings back the fivenote ancient motif in a darker arrangement. When the Warden falls, th
+- **Prompt:** Epic cinematic boss battle music, the abyssal warden in Thalassia, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### something_remembers — Something Remembers
+- **File:** `godot-world-fracture/audio/score/m12/something_remembers.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Azure Isles arrival | Expansive cinematic strings, soft choir and ocean ambience | | Thalassia reveal | Wonderdriven orchestral theme with glasslike electronic textures | | Silent Plaza | Restrained piano, distant choral layers and aquatic ambience | | Drowned Sentinel combat | Hybrid orchestral action with fluid percussion | | Pressure Gardens | Atmospheric strin
+- **Prompt:** Mysterious cinematic exploration music, something remembers in Thalassia, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 13 — The Silent Witness
+
+### frozen_signal — The Frozen Signal
+- **File:** `godot-world-fracture/audio/score/m13/frozen_signal.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Frostveil approach | Cold atmospheric orchestral score, low strings and distant choir | | Mountain traversal | Restrained tension with wind and subtle percussion | | Mountain patrol | Aggressive hybrid orchestral combat | | Frost Spire entrance | Ancient, mysterious strings and resonant electronic tones | | Three Observations puzzle | Minimal piano and the fivenot
+- **Prompt:** Mysterious cinematic exploration music, the frozen signal in Frost Spire, glassy synth textures, low strings, slow, curious, loopable
+
+### frozen_approach — Cross the Frozen Approach
+- **File:** `godot-world-fracture/audio/score/m13/frozen_approach.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Frostveil approach | Cold atmospheric orchestral score, low strings and distant choir | | Mountain traversal | Restrained tension with wind and subtle percussion | | Mountain patrol | Aggressive hybrid orchestral combat | | Frost Spire entrance | Ancient, mysterious strings and resonant electronic tones | | Three Observations puzzle | Minimal piano and the fivenot
+- **Prompt:** Cinematic tension, cross the frozen approach in Frost Spire, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### mountain_patrol — The Mountain Patrol
+- **File:** `godot-world-fracture/audio/score/m13/mountain_patrol.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Frostveil approach | Cold atmospheric orchestral score, low strings and distant choir | | Mountain traversal | Restrained tension with wind and subtle percussion | | Mountain patrol | Aggressive hybrid orchestral combat | | Frost Spire entrance | Ancient, mysterious strings and resonant electronic tones | | Three Observations puzzle | Minimal piano and the fivenot
+- **Prompt:** Driving hybrid orchestral combat music, the mountain patrol in Frost Spire, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### frost_spire — The Three Observations
+- **File:** `godot-world-fracture/audio/score/m13/frost_spire.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Frostveil approach | Cold atmospheric orchestral score, low strings and distant choir | | Mountain traversal | Restrained tension with wind and subtle percussion | | Mountain patrol | Aggressive hybrid orchestral combat | | Frost Spire entrance | Ancient, mysterious strings and resonant electronic tones | | Three Observations puzzle | Minimal piano and the fivenot
+- **Prompt:** Mysterious cinematic exploration music, the three observations in Frost Spire, glassy synth textures, low strings, slow, curious, loopable
+
+### observatory — The Silent Observatory
+- **File:** `godot-world-fracture/audio/score/m13/observatory.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Frostveil approach | Cold atmospheric orchestral score, low strings and distant choir | | Mountain traversal | Restrained tension with wind and subtle percussion | | Mountain patrol | Aggressive hybrid orchestral combat | | Frost Spire entrance | Ancient, mysterious strings and resonant electronic tones | | Three Observations puzzle | Minimal piano and the fivenot
+- **Prompt:** Mysterious cinematic exploration music, the silent observatory in Frost Spire, glassy synth textures, low strings, slow, curious, loopable
+
+### the_witness — The Witness
+- **File:** `godot-world-fracture/audio/score/m13/the_witness.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Witness needs its own musical identity. Its opening theme begins with isolated high strings, low choir and a repeating fivenote pattern. The music should feel intelligent, unsettling and deliberate rather than simply aggressive. Phase One introduces measured percussion and pulsing electronic textures. Phase Two adds faster strings, irregular percussion and shifting musical patterns to reflect 
+- **Prompt:** Epic cinematic boss battle music, the witness in Frost Spire, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+## Mission 14 — Beneath the Burning Sky
+
+### burning_sky — Coordinates in the Sand
+- **File:** `godot-world-fracture/audio/score/m14/burning_sky.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Desert arrival | Expansive orchestral theme with warm strings and distant choir | | Desert exploration | Sparse percussion, atmospheric strings and wind | | Sunken Highway | Hybrid action music with brass and driving drums | | Excavation site | Industrial suspense with low strings and mechanical pulses | | Expedition recordings | Restrained piano and atmospheric s
+- **Prompt:** Mysterious cinematic exploration music, coordinates in the sand in Glasswind Basin, glassy synth textures, low strings, slow, curious, loopable
+
+### sunken_highway — The Sunken Highway
+- **File:** `godot-world-fracture/audio/score/m14/sunken_highway.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Desert arrival | Expansive orchestral theme with warm strings and distant choir | | Desert exploration | Sparse percussion, atmospheric strings and wind | | Sunken Highway | Hybrid action music with brass and driving drums | | Excavation site | Industrial suspense with low strings and mechanical pulses | | Expedition recordings | Restrained piano and atmospheric s
+- **Prompt:** Driving hybrid orchestral combat music, the sunken highway in Glasswind Basin, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### buried_site — The Buried Expedition Site
+- **File:** `godot-world-fracture/audio/score/m14/buried_site.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Desert arrival | Expansive orchestral theme with warm strings and distant choir | | Desert exploration | Sparse percussion, atmospheric strings and wind | | Sunken Highway | Hybrid action music with brass and driving drums | | Excavation site | Industrial suspense with low strings and mechanical pulses | | Expedition recordings | Restrained piano and atmospheric s
+- **Prompt:** Mysterious cinematic exploration music, the buried expedition site in Glasswind Basin, glassy synth textures, low strings, slow, curious, loopable
+
+### dune_colossus — The Dune Colossus
+- **File:** `godot-world-fracture/audio/score/m14/dune_colossus.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Colossus receives a heavy desertwar theme: low brass, large cinematic drums, distorted metallic impacts and a deep rhythmic pulse. Phase Two adds faster strings and swirling electronic textures to reflect the unstable arena. Phase Three introduces the main ancient fivenote motif, distorted and layered beneath the action score. When the Colossus falls, percussion stops abruptly. A deep subterra
+- **Prompt:** Epic cinematic boss battle music, the dune colossus in Glasswind Basin, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+## Mission 15 — The Enemy Beneath
+
+### enemy_territory — Inside Enemy Territory
+- **File:** `godot-world-fracture/audio/score/m15/enemy_territory.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Excavation observation | Restrained strings and industrial ambience | | Perimeter infiltration | Low electronic suspense and subtle percussion | | Control network combat | Hybrid orchestral action | | Research wing | Emotional piano and restrained strings | | Researcher recording | Atmospheric mystery score | | Lower Boundary Works reveal | Expansive ancient orche
+- **Prompt:** Mysterious cinematic exploration music, inside enemy territory in Glasswind Basin — the Ascendancy excavation, glassy synth textures, low strings, slow, curious, loopable
+
+### control_network — The Control Network
+- **File:** `godot-world-fracture/audio/score/m15/control_network.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Excavation observation | Restrained strings and industrial ambience | | Perimeter infiltration | Low electronic suspense and subtle percussion | | Control network combat | Hybrid orchestral action | | Research wing | Emotional piano and restrained strings | | Researcher recording | Atmospheric mystery score | | Lower Boundary Works reveal | Expansive ancient orche
+- **Prompt:** Mysterious cinematic exploration music, the control network in Glasswind Basin — the Ascendancy excavation, glassy synth textures, low strings, slow, curious, loopable
+
+### rescue — Rescue the Researchers
+- **File:** `godot-world-fracture/audio/score/m15/rescue.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Excavation observation | Restrained strings and industrial ambience | | Perimeter infiltration | Low electronic suspense and subtle percussion | | Control network combat | Hybrid orchestral action | | Research wing | Emotional piano and restrained strings | | Researcher recording | Atmospheric mystery score | | Lower Boundary Works reveal | Expansive ancient orche
+- **Prompt:** Cinematic tension, rescue the researchers in Glasswind Basin — the Ascendancy excavation, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### boundary_works — The Lower Boundary Works
+- **File:** `godot-world-fracture/audio/score/m15/boundary_works.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Excavation observation | Restrained strings and industrial ambience | | Perimeter infiltration | Low electronic suspense and subtle percussion | | Control network combat | Hybrid orchestral action | | Research wing | Emotional piano and restrained strings | | Researcher recording | Atmospheric mystery score | | Lower Boundary Works reveal | Expansive ancient orche
+- **Prompt:** Mysterious cinematic exploration music, the lower boundary works in Glasswind Basin — the Ascendancy excavation, glassy synth textures, low strings, slow, curious, loopable
+
+### excavation_overseer — The Excavation Overseer
+- **File:** `godot-world-fracture/audio/score/m15/excavation_overseer.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Overseer receives a harsh industrial combat theme with metallic percussion, aggressive brass and mechanical rhythm. Phase Two introduces rising strings and unstable electronic pulses. Phase Three layers the Fracture motif into the machinery's rhythm. As the Overseer draws directly from the boundary, the music becomes increasingly distorted. Its destruction is followed by a brief silence, then 
+- **Prompt:** Epic cinematic boss battle music, the excavation overseer in Glasswind Basin — the Ascendancy excavation, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### cost_of_interference — The Cost of Interference
+- **File:** `godot-world-fracture/audio/score/m15/cost_of_interference.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Excavation observation | Restrained strings and industrial ambience | | Perimeter infiltration | Low electronic suspense and subtle percussion | | Control network combat | Hybrid orchestral action | | Research wing | Emotional piano and restrained strings | | Researcher recording | Atmospheric mystery score | | Lower Boundary Works reveal | Expansive ancient orche
+- **Prompt:** Dark minimal cinematic cue, the cost of interference in Glasswind Basin — the Ascendancy excavation, low drone, distant brass, near silence, slow, ominous, loopable
+
+## Mission 16 — The Second Boundary
+
+### final_warning — The Final Warning
+- **File:** `godot-world-fracture/audio/score/m16/final_warning.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening briefing | Restrained strings, low brass and the campaign war motif | | Excavation assault | Largescale orchestral action with layered percussion | | Drilling machinery encounters | Industrial hybrid score with rising tension | | Ancient trial | Fivenote motif, piano and evolving orchestral textures | | Harbinger appearance | Dark antagonist theme with res
+- **Prompt:** Dark minimal cinematic cue, the final warning in Glasswind Basin — the second boundary, low drone, distant brass, near silence, slow, ominous, loopable
+
+### boundary_assault — Break the Outer Defenses
+- **File:** `godot-world-fracture/audio/score/m16/boundary_assault.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening briefing | Restrained strings, low brass and the campaign war motif | | Excavation assault | Largescale orchestral action with layered percussion | | Drilling machinery encounters | Industrial hybrid score with rising tension | | Ancient trial | Fivenote motif, piano and evolving orchestral textures | | Harbinger appearance | Dark antagonist theme with res
+- **Prompt:** Driving hybrid orchestral combat music, break the outer defenses in Glasswind Basin — the second boundary, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### ancient_trial — The Ancient Trial
+- **File:** `godot-world-fracture/audio/score/m16/ancient_trial.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening briefing | Restrained strings, low brass and the campaign war motif | | Excavation assault | Largescale orchestral action with layered percussion | | Drilling machinery encounters | Industrial hybrid score with rising tension | | Ancient trial | Fivenote motif, piano and evolving orchestral textures | | Harbinger appearance | Dark antagonist theme with res
+- **Prompt:** Mysterious cinematic exploration music, the ancient trial in Glasswind Basin — the second boundary, glassy synth textures, low strings, slow, curious, loopable
+
+### harbingers_chosen — Harbinger's Chosen
+- **File:** `godot-world-fracture/audio/score/m16/harbingers_chosen.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The boss theme begins with Harbinger's antagonist motif, supported by heavy orchestral brass and aggressive percussion. Phase Two introduces the Fracture motif, distorted and layered with rapid strings and electronic pulses. Phase Three combines both themes into a full cinematic battle arrangement. At the moment the connection is severed, the music stops. A deep resonant sound from the boundary re
+- **Prompt:** Epic cinematic boss battle music, harbinger's chosen in Glasswind Basin — the second boundary, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### boundary_stabilized — Stabilize the Second Boundary
+- **File:** `godot-world-fracture/audio/score/m16/boundary_stabilized.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening briefing | Restrained strings, low brass and the campaign war motif | | Excavation assault | Largescale orchestral action with layered percussion | | Drilling machinery encounters | Industrial hybrid score with rising tension | | Ancient trial | Fivenote motif, piano and evolving orchestral textures | | Harbinger appearance | Dark antagonist theme with res
+- **Prompt:** Driving hybrid orchestral combat music, stabilize the second boundary in Glasswind Basin — the second boundary, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### war_expands — The War Expands
+- **File:** `godot-world-fracture/audio/score/m16/war_expands.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening briefing | Restrained strings, low brass and the campaign war motif | | Excavation assault | Largescale orchestral action with layered percussion | | Drilling machinery encounters | Industrial hybrid score with rising tension | | Ancient trial | Fivenote motif, piano and evolving orchestral textures | | Harbinger appearance | Dark antagonist theme with res
+- **Prompt:** Grand cinematic orchestral finale, the war expands in Glasswind Basin — the second boundary, swelling brass and choir, wide and vast, 70 bpm, loopable
+
+## Mission 17 — A World Out of Balance
+
+### out_of_balance — The World Is Changing
+- **File:** `godot-world-fracture/audio/score/m17/out_of_balance.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Planetary montage | Expansive orchestral theme with subtle regional variations | | Haven01 briefing | Restrained strings and investigative electronics | | Forest investigation | Atmospheric woodwinds, piano and natural ambience | | Patrol rescue | Urgent hybrid orchestral action | | Settlement scenes | Emotional piano and warm strings | | Generator defense | Drivi
+- **Prompt:** Mysterious cinematic exploration music, the world is changing in The eastern transit settlement, glassy synth textures, low strings, slow, curious, loopable
+
+### forest_road_mystery — The Evacuation Road
+- **File:** `godot-world-fracture/audio/score/m17/forest_road_mystery.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Planetary montage | Expansive orchestral theme with subtle regional variations | | Haven01 briefing | Restrained strings and investigative electronics | | Forest investigation | Atmospheric woodwinds, piano and natural ambience | | Patrol rescue | Urgent hybrid orchestral action | | Settlement scenes | Emotional piano and warm strings | | Generator defense | Drivi
+- **Prompt:** Mysterious cinematic exploration music, the evacuation road in The eastern transit settlement, glassy synth textures, low strings, slow, curious, loopable
+
+### forest_road — The Forest Road
+- **File:** `godot-world-fracture/audio/score/m17/forest_road.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Planetary montage | Expansive orchestral theme with subtle regional variations | | Haven01 briefing | Restrained strings and investigative electronics | | Forest investigation | Atmospheric woodwinds, piano and natural ambience | | Patrol rescue | Urgent hybrid orchestral action | | Settlement scenes | Emotional piano and warm strings | | Generator defense | Drivi
+- **Prompt:** Driving hybrid orchestral combat music, the forest road in The eastern transit settlement, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### settlement — The Settlement's Problem
+- **File:** `godot-world-fracture/audio/score/m17/settlement.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Planetary montage | Expansive orchestral theme with subtle regional variations | | Haven01 briefing | Restrained strings and investigative electronics | | Forest investigation | Atmospheric woodwinds, piano and natural ambience | | Patrol rescue | Urgent hybrid orchestral action | | Settlement scenes | Emotional piano and warm strings | | Generator defense | Drivi
+- **Prompt:** Mysterious cinematic exploration music, the settlement's problem in The eastern transit settlement, glassy synth textures, low strings, slow, curious, loopable
+
+### hollow_sentinel — The Hollow Sentinel
+- **File:** `godot-world-fracture/audio/score/m17/hollow_sentinel.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Hollow Sentinel's theme begins with low strings, woodwind textures and distant metallic percussion. It should feel ancient and tragic rather than purely hostile. Phase Two introduces heavier percussion and rising orchestral layers as the forest becomes unstable. Phase Three uses a powerful orchestral arrangement with the Fracture motif woven into the rhythm. When the core breaks, the music tra
+- **Prompt:** Epic cinematic boss battle music, the hollow sentinel in The eastern transit settlement, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### forest_warning — A Warning from the Forest
+- **File:** `godot-world-fracture/audio/score/m17/forest_warning.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Planetary montage | Expansive orchestral theme with subtle regional variations | | Haven01 briefing | Restrained strings and investigative electronics | | Forest investigation | Atmospheric woodwinds, piano and natural ambience | | Patrol rescue | Urgent hybrid orchestral action | | Settlement scenes | Emotional piano and warm strings | | Generator defense | Drivi
+- **Prompt:** Dark minimal cinematic cue, a warning from the forest in The eastern transit settlement, low drone, distant brass, near silence, slow, ominous, loopable
+
+## Mission 18 — The Forgotten Custodian
+
+### message_from_dead — A Message from the Dead
+- **File:** `godot-world-fracture/audio/score/m18/message_from_dead.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Research briefing | Restrained investigative score | | Forest approach | Atmospheric strings and natural ambience | | Sanctuary entrance | Ancient choir and low orchestral textures | | Hall of Names | Minimal piano and resonant percussion | | Moving Foundation | Rhythmic strings and suspense percussion | | Unfinished Record | Mysterious fivenote motif | | Custodia
+- **Prompt:** Mysterious cinematic exploration music, a message from the dead in The northern forest sanctuary, glassy synth textures, low strings, slow, curious, loopable
+
+### forgotten_sanctuary — Find the Forgotten Sanctuary
+- **File:** `godot-world-fracture/audio/score/m18/forgotten_sanctuary.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Research briefing | Restrained investigative score | | Forest approach | Atmospheric strings and natural ambience | | Sanctuary entrance | Ancient choir and low orchestral textures | | Hall of Names | Minimal piano and resonant percussion | | Moving Foundation | Rhythmic strings and suspense percussion | | Unfinished Record | Mysterious fivenote motif | | Custodia
+- **Prompt:** Cinematic tension, find the forgotten sanctuary in The northern forest sanctuary, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### sanctuary_defenders — The Sanctuary Defenders
+- **File:** `godot-world-fracture/audio/score/m18/sanctuary_defenders.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Research briefing | Restrained investigative score | | Forest approach | Atmospheric strings and natural ambience | | Sanctuary entrance | Ancient choir and low orchestral textures | | Hall of Names | Minimal piano and resonant percussion | | Moving Foundation | Rhythmic strings and suspense percussion | | Unfinished Record | Mysterious fivenote motif | | Custodia
+- **Prompt:** Driving hybrid orchestral combat music, the sanctuary defenders in The northern forest sanctuary, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### custodians_path — The Custodian's Path
+- **File:** `godot-world-fracture/audio/score/m18/custodians_path.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Research briefing | Restrained investigative score | | Forest approach | Atmospheric strings and natural ambience | | Sanctuary entrance | Ancient choir and low orchestral textures | | Hall of Names | Minimal piano and resonant percussion | | Moving Foundation | Rhythmic strings and suspense percussion | | Unfinished Record | Mysterious fivenote motif | | Custodia
+- **Prompt:** Mysterious cinematic exploration music, the custodian's path in The northern forest sanctuary, glassy synth textures, low strings, slow, curious, loopable
+
+### forgotten_custodian — The Forgotten Custodian
+- **File:** `godot-world-fracture/audio/score/m18/forgotten_custodian.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Custodian's music should feel different from the mechanical bosses. Its opening theme uses deep strings, restrained choir and a slow fivenote motif. Phase Two introduces a stronger orchestral rhythm and a more personal melodic line, suggesting that this enemy is not simply a machine. Phase Three uses full brass and strings, but the melody becomes increasingly sorrowful. After defeat, the music
+- **Prompt:** Epic cinematic boss battle music, the forgotten custodian in The northern forest sanctuary, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### history_buried — A History Deliberately Buried
+- **File:** `godot-world-fracture/audio/score/m18/history_buried.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Research briefing | Restrained investigative score | | Forest approach | Atmospheric strings and natural ambience | | Sanctuary entrance | Ancient choir and low orchestral textures | | Hall of Names | Minimal piano and resonant percussion | | Moving Foundation | Rhythmic strings and suspense percussion | | Unfinished Record | Mysterious fivenote motif | | Custodia
+- **Prompt:** Dark minimal cinematic cue, a history deliberately buried in The northern forest sanctuary, low drone, distant brass, near silence, slow, ominous, loopable
+
+## Mission 19 — The Truth Beneath the First Seal
+
+### return_beginning — Returning to the Beginning
+- **File:** `godot-world-fracture/audio/score/m19/return_beginning.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Aetherion return | Main campaign theme with a warmer, victorious arrangement | | Ascendancy attack | Largescale orchestral war music | | Vault entrance | Deep ancient choir, low strings and resonant ambience | | Agreement memory | Restrained strings and fivenote motif | | Disagreement memory | Conflicting orchestral melodies and subtle percussion | | Missing Custo
+- **Prompt:** Mysterious cinematic exploration music, returning to the beginning in Aetherion — beneath the First Seal, glassy synth textures, low strings, slow, curious, loopable
+
+### ascendancy_interruption — The Ascendancy Interruption
+- **File:** `godot-world-fracture/audio/score/m19/ascendancy_interruption.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Aetherion return | Main campaign theme with a warmer, victorious arrangement | | Ascendancy attack | Largescale orchestral war music | | Vault entrance | Deep ancient choir, low strings and resonant ambience | | Agreement memory | Restrained strings and fivenote motif | | Disagreement memory | Conflicting orchestral melodies and subtle percussion | | Missing Custo
+- **Prompt:** Driving hybrid orchestral combat music, the ascendancy interruption in Aetherion — beneath the First Seal, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### memory_vault — The Subterranean Memory Vault
+- **File:** `godot-world-fracture/audio/score/m19/memory_vault.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Aetherion return | Main campaign theme with a warmer, victorious arrangement | | Ascendancy attack | Largescale orchestral war music | | Vault entrance | Deep ancient choir, low strings and resonant ambience | | Agreement memory | Restrained strings and fivenote motif | | Disagreement memory | Conflicting orchestral melodies and subtle percussion | | Missing Custo
+- **Prompt:** Cinematic tension, the subterranean memory vault in Aetherion — beneath the First Seal, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### missing_history — Reconstruct the Missing History
+- **File:** `godot-world-fracture/audio/score/m19/missing_history.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Aetherion return | Main campaign theme with a warmer, victorious arrangement | | Ascendancy attack | Largescale orchestral war music | | Vault entrance | Deep ancient choir, low strings and resonant ambience | | Agreement memory | Restrained strings and fivenote motif | | Disagreement memory | Conflicting orchestral melodies and subtle percussion | | Missing Custo
+- **Prompt:** Mysterious cinematic exploration music, reconstruct the missing history in Aetherion — beneath the First Seal, glassy synth textures, low strings, slow, curious, loopable
+
+### keeper_confrontation — The Confrontation
+- **File:** `godot-world-fracture/audio/score/m19/keeper_confrontation.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Aetherion return | Main campaign theme with a warmer, victorious arrangement | | Ascendancy attack | Largescale orchestral war music | | Vault entrance | Deep ancient choir, low strings and resonant ambience | | Agreement memory | Restrained strings and fivenote motif | | Disagreement memory | Conflicting orchestral melodies and subtle percussion | | Missing Custo
+- **Prompt:** Mysterious cinematic exploration music, the confrontation in Aetherion — beneath the First Seal, glassy synth textures, low strings, slow, curious, loopable
+
+### memory_warden — The Memory Warden
+- **File:** `godot-world-fracture/audio/score/m19/memory_warden.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Memory Warden's theme combines the ancient fivenote motif with fragmented orchestral melodies. Phase One uses deep brass, measured percussion and restrained choir. Phase Two introduces overlapping musical patterns, reversed strings and shifting electronic textures to represent the fragmented memories. Phase Three combines the campaign's ancient and Fracture motifs into a full orchestral confro
+- **Prompt:** Epic cinematic boss battle music, the memory warden in Aetherion — beneath the First Seal, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### someone_listening — Someone Else Is Listening
+- **File:** `godot-world-fracture/audio/score/m19/someone_listening.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Aetherion return | Main campaign theme with a warmer, victorious arrangement | | Ascendancy attack | Largescale orchestral war music | | Vault entrance | Deep ancient choir, low strings and resonant ambience | | Agreement memory | Restrained strings and fivenote motif | | Disagreement memory | Conflicting orchestral melodies and subtle percussion | | Missing Custo
+- **Prompt:** Dark minimal cinematic cue, someone else is listening in Aetherion — beneath the First Seal, low drone, distant brass, near silence, slow, ominous, loopable
+
+## Mission 20 — The Road That Remembers
+
+### road_coordinates — The Coordinates
+- **File:** `godot-world-fracture/audio/score/m20/road_coordinates.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening coordinates | Restrained low strings, distant metallic pulses, and a slowly developing fivenote motif. | | First convoy departure | Expansive orchestral percussion with rhythmic strings and restrained electronic bass. | | Road ambush | Fast hybrid action score; driving percussion, aggressive strings, and sharp brass accents. | | Nomad Crossing | 
+- **Prompt:** Mysterious cinematic exploration music, the coordinates in The Meridian road, glassy synth textures, low strings, slow, curious, loopable
+
+### survey_convoy — Protect the Survey Convoy
+- **File:** `godot-world-fracture/audio/score/m20/survey_convoy.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening coordinates | Restrained low strings, distant metallic pulses, and a slowly developing fivenote motif. | | First convoy departure | Expansive orchestral percussion with rhythmic strings and restrained electronic bass. | | Road ambush | Fast hybrid action score; driving percussion, aggressive strings, and sharp brass accents. | | Nomad Crossing | 
+- **Prompt:** Driving hybrid orchestral combat music, protect the survey convoy in The Meridian road, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### nomad_crossing — Nomad Crossing
+- **File:** `godot-world-fracture/audio/score/m20/nomad_crossing.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening coordinates | Restrained low strings, distant metallic pulses, and a slowly developing fivenote motif. | | First convoy departure | Expansive orchestral percussion with rhythmic strings and restrained electronic bass. | | Road ambush | Fast hybrid action score; driving percussion, aggressive strings, and sharp brass accents. | | Nomad Crossing | 
+- **Prompt:** Cinematic tension, nomad crossing in The Meridian road, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### buried_meridian — The Buried Meridian
+- **File:** `godot-world-fracture/audio/score/m20/buried_meridian.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening coordinates | Restrained low strings, distant metallic pulses, and a slowly developing fivenote motif. | | First convoy departure | Expansive orchestral percussion with rhythmic strings and restrained electronic bass. | | Road ambush | Fast hybrid action score; driving percussion, aggressive strings, and sharp brass accents. | | Nomad Crossing | 
+- **Prompt:** Mysterious cinematic exploration music, the buried meridian in The Meridian road, glassy synth textures, low strings, slow, curious, loopable
+
+### cartographer_engine — The Cartographer Engine
+- **File:** `godot-world-fracture/audio/score/m20/cartographer_engine.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening coordinates | Restrained low strings, distant metallic pulses, and a slowly developing fivenote motif. | | First convoy departure | Expansive orchestral percussion with rhythmic strings and restrained electronic bass. | | Road ambush | Fast hybrid action score; driving percussion, aggressive strings, and sharp brass accents. | | Nomad Crossing | 
+- **Prompt:** Epic cinematic boss battle music, the cartographer engine in The Meridian road, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### road_remembers — Something Remembers
+- **File:** `godot-world-fracture/audio/score/m20/road_remembers.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening coordinates | Restrained low strings, distant metallic pulses, and a slowly developing fivenote motif. | | First convoy departure | Expansive orchestral percussion with rhythmic strings and restrained electronic bass. | | Road ambush | Fast hybrid action score; driving percussion, aggressive strings, and sharp brass accents. | | Nomad Crossing | 
+- **Prompt:** Mysterious cinematic exploration music, something remembers in The Meridian road, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 21 — The Borrowed Voices
+
+### borrowed_voices — The Voice on the Radio
+- **File:** `godot-world-fracture/audio/score/m21/borrowed_voices.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening city panorama | Modern orchestralelectronic hybrid with restrained synth pulses and cinematic strings. | | Captain Cole transmission | Briefly introduce Cole's established memorial motif, played with muted piano and low strings. | | Transit station investigation | Tense rhythmic percussion and subtle electronic textures. | | Residential tower | W
+- **Prompt:** Mysterious cinematic exploration music, the voice on the radio in Nexus City — the broadcast network, glassy synth textures, low strings, slow, curious, loopable
+
+### follow_transmission — Follow the Transmission
+- **File:** `godot-world-fracture/audio/score/m21/follow_transmission.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening city panorama | Modern orchestralelectronic hybrid with restrained synth pulses and cinematic strings. | | Captain Cole transmission | Briefly introduce Cole's established memorial motif, played with muted piano and low strings. | | Transit station investigation | Tense rhythmic percussion and subtle electronic textures. | | Residential tower | W
+- **Prompt:** Mysterious cinematic exploration music, follow the transmission in Nexus City — the broadcast network, glassy synth textures, low strings, slow, curious, loopable
+
+### tower_infiltration — The Tower Infiltration
+- **File:** `godot-world-fracture/audio/score/m21/tower_infiltration.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening city panorama | Modern orchestralelectronic hybrid with restrained synth pulses and cinematic strings. | | Captain Cole transmission | Briefly introduce Cole's established memorial motif, played with muted piano and low strings. | | Transit station investigation | Tense rhythmic percussion and subtle electronic textures. | | Residential tower | W
+- **Prompt:** Mysterious cinematic exploration music, the tower infiltration in Nexus City — the broadcast network, glassy synth textures, low strings, slow, curious, loopable
+
+### voice_shouldnt_exist — The Voice That Shouldn't Exist
+- **File:** `godot-world-fracture/audio/score/m21/voice_shouldnt_exist.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening city panorama | Modern orchestralelectronic hybrid with restrained synth pulses and cinematic strings. | | Captain Cole transmission | Briefly introduce Cole's established memorial motif, played with muted piano and low strings. | | Transit station investigation | Tense rhythmic percussion and subtle electronic textures. | | Residential tower | W
+- **Prompt:** Mysterious cinematic exploration music, the voice that shouldn't exist in Nexus City — the broadcast network, glassy synth textures, low strings, slow, curious, loopable
+
+### signal_broker — The Signal Broker
+- **File:** `godot-world-fracture/audio/score/m21/signal_broker.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening city panorama | Modern orchestralelectronic hybrid with restrained synth pulses and cinematic strings. | | Captain Cole transmission | Briefly introduce Cole's established memorial motif, played with muted piano and low strings. | | Transit station investigation | Tense rhythmic percussion and subtle electronic textures. | | Residential tower | W
+- **Prompt:** Epic cinematic boss battle music, the signal broker in Nexus City — the broadcast network, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### keeper_message — A Message for the First Keeper
+- **File:** `godot-world-fracture/audio/score/m21/keeper_message.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening city panorama | Modern orchestralelectronic hybrid with restrained synth pulses and cinematic strings. | | Captain Cole transmission | Briefly introduce Cole's established memorial motif, played with muted piano and low strings. | | Transit station investigation | Tense rhythmic percussion and subtle electronic textures. | | Residential tower | W
+- **Prompt:** Mysterious cinematic exploration music, a message for the first keeper in Nexus City — the broadcast network, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 22 — The Keeper's Debt
+
+### keepers_debt — Beneath the Ocean
+- **File:** `godot-world-fracture/audio/score/m22/keepers_debt.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening underwater approach | Expansive atmospheric strings, low choir, and deep resonant tones suggesting the scale of Thalassia. | | Thalassia docking | Restrained orchestral theme with soft piano and subtle futuristic textures. | | First Keeper warning | Introduce the fivenote motif with low strings and a distant choir. | | Transit network exploration
+- **Prompt:** Restrained emotional cinematic underscore, beneath the ocean in Thalassia — the Hall of Witnesses, soft strings and piano, slow, loopable
+
+### city_warning — The City's Warning
+- **File:** `godot-world-fracture/audio/score/m22/city_warning.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening underwater approach | Expansive atmospheric strings, low choir, and deep resonant tones suggesting the scale of Thalassia. | | Thalassia docking | Restrained orchestral theme with soft piano and subtle futuristic textures. | | First Keeper warning | Introduce the fivenote motif with low strings and a distant choir. | | Transit network exploration
+- **Prompt:** Cinematic tension, the city's warning in Thalassia — the Hall of Witnesses, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### sunken_transit — The Sunken Transit Network
+- **File:** `godot-world-fracture/audio/score/m22/sunken_transit.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening underwater approach | Expansive atmospheric strings, low choir, and deep resonant tones suggesting the scale of Thalassia. | | Thalassia docking | Restrained orchestral theme with soft piano and subtle futuristic textures. | | First Keeper warning | Introduce the fivenote motif with low strings and a distant choir. | | Transit network exploration
+- **Prompt:** Mysterious cinematic exploration music, the sunken transit network in Thalassia — the Hall of Witnesses, glassy synth textures, low strings, slow, curious, loopable
+
+### hall_of_witnesses — The Hall of Witnesses
+- **File:** `godot-world-fracture/audio/score/m22/hall_of_witnesses.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening underwater approach | Expansive atmospheric strings, low choir, and deep resonant tones suggesting the scale of Thalassia. | | Thalassia docking | Restrained orchestral theme with soft piano and subtle futuristic textures. | | First Keeper warning | Introduce the fivenote motif with low strings and a distant choir. | | Transit network exploration
+- **Prompt:** Mysterious cinematic exploration music, the hall of witnesses in Thalassia — the Hall of Witnesses, glassy synth textures, low strings, slow, curious, loopable
+
+### oathbound_executor — The Oathbound Executor
+- **File:** `godot-world-fracture/audio/score/m22/oathbound_executor.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening underwater approach | Expansive atmospheric strings, low choir, and deep resonant tones suggesting the scale of Thalassia. | | Thalassia docking | Restrained orchestral theme with soft piano and subtle futuristic textures. | | First Keeper warning | Introduce the fivenote motif with low strings and a distant choir. | | Transit network exploration
+- **Prompt:** Epic cinematic boss battle music, the oathbound executor in Thalassia — the Hall of Witnesses, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### cost_of_silence — The Cost of Silence
+- **File:** `godot-world-fracture/audio/score/m22/cost_of_silence.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening underwater approach | Expansive atmospheric strings, low choir, and deep resonant tones suggesting the scale of Thalassia. | | Thalassia docking | Restrained orchestral theme with soft piano and subtle futuristic textures. | | First Keeper warning | Introduce the fivenote motif with low strings and a distant choir. | | Transit network exploration
+- **Prompt:** Dark minimal cinematic cue, the cost of silence in Thalassia — the Hall of Witnesses, low drone, distant brass, near silence, slow, ominous, loopable
+
+## Mission 23 — The Fifth Signal
+
+### fifth_signal — The World Responds
+- **File:** `godot-world-fracture/audio/score/m23/fifth_signal.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Three simultaneous attacks | Urgent orchestral percussion, rapidly layered strings, and rising brass. | | Strategic selection | Restrained tactical score, with distinct musical accents for each operation. | | Archive convoy | Fast cinematic action with rhythmic percussion and driving strings. | | Eastern Relay defense | Largescale war score with powerful
+- **Prompt:** Mysterious cinematic exploration music, the world responds in The Eastern Relay District and the Aetherion Observatory, glassy synth textures, low strings, slow, curious, loopable
+
+### selected_operation — The Selected Operation
+- **File:** `godot-world-fracture/audio/score/m23/selected_operation.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Three simultaneous attacks | Urgent orchestral percussion, rapidly layered strings, and rising brass. | | Strategic selection | Restrained tactical score, with distinct musical accents for each operation. | | Archive convoy | Fast cinematic action with rhythmic percussion and driving strings. | | Eastern Relay defense | Largescale war score with powerful
+- **Prompt:** Driving hybrid orchestral combat music, the selected operation in The Eastern Relay District and the Aetherion Observatory, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### four_transmissions — The Four Transmissions
+- **File:** `godot-world-fracture/audio/score/m23/four_transmissions.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Three simultaneous attacks | Urgent orchestral percussion, rapidly layered strings, and rising brass. | | Strategic selection | Restrained tactical score, with distinct musical accents for each operation. | | Archive convoy | Fast cinematic action with rhythmic percussion and driving strings. | | Eastern Relay defense | Largescale war score with powerful
+- **Prompt:** Mysterious cinematic exploration music, the four transmissions in The Eastern Relay District and the Aetherion Observatory, glassy synth textures, low strings, slow, curious, loopable
+
+### signal_marshal — The Ascendancy Signal Marshal
+- **File:** `godot-world-fracture/audio/score/m23/signal_marshal.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Three simultaneous attacks | Urgent orchestral percussion, rapidly layered strings, and rising brass. | | Strategic selection | Restrained tactical score, with distinct musical accents for each operation. | | Archive convoy | Fast cinematic action with rhythmic percussion and driving strings. | | Eastern Relay defense | Largescale war score with powerful
+- **Prompt:** Epic cinematic boss battle music, the ascendancy signal marshal in The Eastern Relay District and the Aetherion Observatory, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### missing_component — The Missing Component
+- **File:** `godot-world-fracture/audio/score/m23/missing_component.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Three simultaneous attacks | Urgent orchestral percussion, rapidly layered strings, and rising brass. | | Strategic selection | Restrained tactical score, with distinct musical accents for each operation. | | Archive convoy | Fast cinematic action with rhythmic percussion and driving strings. | | Eastern Relay defense | Largescale war score with powerful
+- **Prompt:** Mysterious cinematic exploration music, the missing component in The Eastern Relay District and the Aetherion Observatory, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 24 — The City Beneath the Dust
+
+### ground_opens — The Ground Opens
+- **File:** `godot-world-fracture/audio/score/m24/ground_opens.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Desert expedition | Broad orchestral strings, distant percussion, and restrained atmospheric electronics. | | City emergence | Massive cinematic brass and choir, with a gradual orchestral crescendo. | | Descent | Low strings, deep drones, and subtle rhythmic pulses. | | Residential quarter | Emotional piano and restrained strings. | | Council chamber | A
+- **Prompt:** Mysterious cinematic exploration music, the ground opens in The buried city, glassy synth textures, low strings, slow, curious, loopable
+
+### descent — The Descent
+- **File:** `godot-world-fracture/audio/score/m24/descent.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Desert expedition | Broad orchestral strings, distant percussion, and restrained atmospheric electronics. | | City emergence | Massive cinematic brass and choir, with a gradual orchestral crescendo. | | Descent | Low strings, deep drones, and subtle rhythmic pulses. | | Residential quarter | Emotional piano and restrained strings. | | Council chamber | A
+- **Prompt:** Driving hybrid orchestral combat music, the descent in The buried city, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### residential_quarter — The Residential Quarter
+- **File:** `godot-world-fracture/audio/score/m24/residential_quarter.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Desert expedition | Broad orchestral strings, distant percussion, and restrained atmospheric electronics. | | City emergence | Massive cinematic brass and choir, with a gradual orchestral crescendo. | | Descent | Low strings, deep drones, and subtle rhythmic pulses. | | Residential quarter | Emotional piano and restrained strings. | | Council chamber | A
+- **Prompt:** Mysterious cinematic exploration music, the residential quarter in The buried city, glassy synth textures, low strings, slow, curious, loopable
+
+### council_chamber — The Council Chamber
+- **File:** `godot-world-fracture/audio/score/m24/council_chamber.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Desert expedition | Broad orchestral strings, distant percussion, and restrained atmospheric electronics. | | City emergence | Massive cinematic brass and choir, with a gradual orchestral crescendo. | | Descent | Low strings, deep drones, and subtle rhythmic pulses. | | Residential quarter | Emotional piano and restrained strings. | | Council chamber | A
+- **Prompt:** Mysterious cinematic exploration music, the council chamber in The buried city, glassy synth textures, low strings, slow, curious, loopable
+
+### hollow_architect — The Hollow Architect
+- **File:** `godot-world-fracture/audio/score/m24/hollow_architect.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Desert expedition | Broad orchestral strings, distant percussion, and restrained atmospheric electronics. | | City emergence | Massive cinematic brass and choir, with a gradual orchestral crescendo. | | Descent | Low strings, deep drones, and subtle rhythmic pulses. | | Residential quarter | Emotional piano and restrained strings. | | Council chamber | A
+- **Prompt:** Epic cinematic boss battle music, the hollow architect in The buried city, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### fifth_seat — The Fifth Seat
+- **File:** `godot-world-fracture/audio/score/m24/fifth_seat.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Desert expedition | Broad orchestral strings, distant percussion, and restrained atmospheric electronics. | | City emergence | Massive cinematic brass and choir, with a gradual orchestral crescendo. | | Descent | Low strings, deep drones, and subtle rhythmic pulses. | | Residential quarter | Emotional piano and restrained strings. | | Council chamber | A
+- **Prompt:** Mysterious cinematic exploration music, the fifth seat in The buried city, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 25 — The Boundary That Refused
+
+### army_horizon — The Army Beneath the Horizon
+- **File:** `godot-world-fracture/audio/score/m25/army_horizon.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Ascendancy army reveal | Massive orchestral war theme with pounding percussion, brass, choir, and urgent strings. | | Outer defensive line | Fast, aggressive cinematic action score with changing percussion layers. | | Heavy armor assault | Deep brass, heavy drums, and powerful lowstring ostinatos. | | Aerial attack | Faster orchestral rhythm with sweepin
+- **Prompt:** Mysterious cinematic exploration music, the army beneath the horizon in The buried city — the Threshold Chamber, glassy synth textures, low strings, slow, curious, loopable
+
+### outer_approach — Hold the Outer Approach
+- **File:** `godot-world-fracture/audio/score/m25/outer_approach.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Ascendancy army reveal | Massive orchestral war theme with pounding percussion, brass, choir, and urgent strings. | | Outer defensive line | Fast, aggressive cinematic action score with changing percussion layers. | | Heavy armor assault | Deep brass, heavy drums, and powerful lowstring ostinatos. | | Aerial attack | Faster orchestral rhythm with sweepin
+- **Prompt:** Driving hybrid orchestral combat music, hold the outer approach in The buried city — the Threshold Chamber, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### city_under_attack — The City Under Attack
+- **File:** `godot-world-fracture/audio/score/m25/city_under_attack.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Ascendancy army reveal | Massive orchestral war theme with pounding percussion, brass, choir, and urgent strings. | | Outer defensive line | Fast, aggressive cinematic action score with changing percussion layers. | | Heavy armor assault | Deep brass, heavy drums, and powerful lowstring ostinatos. | | Aerial attack | Faster orchestral rhythm with sweepin
+- **Prompt:** Driving hybrid orchestral combat music, the city under attack in The buried city — the Threshold Chamber, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### vanguard — Harbinger's Vanguard
+- **File:** `godot-world-fracture/audio/score/m25/vanguard.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Ascendancy army reveal | Massive orchestral war theme with pounding percussion, brass, choir, and urgent strings. | | Outer defensive line | Fast, aggressive cinematic action score with changing percussion layers. | | Heavy armor assault | Deep brass, heavy drums, and powerful lowstring ostinatos. | | Aerial attack | Faster orchestral rhythm with sweepin
+- **Prompt:** Epic cinematic boss battle music, harbinger's vanguard in The buried city — the Threshold Chamber, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### threshold_descent — The Descent to the Threshold Chamber
+- **File:** `godot-world-fracture/audio/score/m25/threshold_descent.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Ascendancy army reveal | Massive orchestral war theme with pounding percussion, brass, choir, and urgent strings. | | Outer defensive line | Fast, aggressive cinematic action score with changing percussion layers. | | Heavy armor assault | Deep brass, heavy drums, and powerful lowstring ostinatos. | | Aerial attack | Faster orchestral rhythm with sweepin
+- **Prompt:** Cinematic tension, the descent to the threshold chamber in The buried city — the Threshold Chamber, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### harbinger_battle — Harbinger
+- **File:** `godot-world-fracture/audio/score/m25/harbinger_battle.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Ascendancy army reveal | Massive orchestral war theme with pounding percussion, brass, choir, and urgent strings. | | Outer defensive line | Fast, aggressive cinematic action score with changing percussion layers. | | Heavy armor assault | Deep brass, heavy drums, and powerful lowstring ostinatos. | | Aerial attack | Faster orchestral rhythm with sweepin
+- **Prompt:** Epic cinematic boss battle music, harbinger in The buried city — the Threshold Chamber, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### boundary_refuses — The Boundary Refuses
+- **File:** `godot-world-fracture/audio/score/m25/boundary_refuses.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Ascendancy army reveal | Massive orchestral war theme with pounding percussion, brass, choir, and urgent strings. | | Outer defensive line | Fast, aggressive cinematic action score with changing percussion layers. | | Heavy armor assault | Deep brass, heavy drums, and powerful lowstring ostinatos. | | Aerial attack | Faster orchestral rhythm with sweepin
+- **Prompt:** Dark minimal cinematic cue, the boundary refuses in The buried city — the Threshold Chamber, low drone, distant brass, near silence, slow, ominous, loopable
+
+## Mission 26 — Where the Fifth Signal Began
+
+### fifth_signal_began — The Signal Beneath the Water
+- **File:** `godot-world-fracture/audio/score/m26/fifth_signal_began.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Arrival at Blackwater Reach | Atmospheric strings, soft woodwind textures, distant percussion, and subtle water resonance. | | Lantern Village | Warm piano, restrained strings, and gentle ambient instrumentation. | | Boat journey | Suspenseful low strings, subtle rhythmic pulses, and environmental percussion. | | Marsh ambush | Fast orchestral action, he
+- **Prompt:** Mysterious cinematic exploration music, the signal beneath the water in The western marsh — Lantern Village, glassy synth textures, low strings, slow, curious, loopable
+
+### lantern_village — Lantern Village
+- **File:** `godot-world-fracture/audio/score/m26/lantern_village.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Arrival at Blackwater Reach | Atmospheric strings, soft woodwind textures, distant percussion, and subtle water resonance. | | Lantern Village | Warm piano, restrained strings, and gentle ambient instrumentation. | | Boat journey | Suspenseful low strings, subtle rhythmic pulses, and environmental percussion. | | Marsh ambush | Fast orchestral action, he
+- **Prompt:** Cinematic tension, lantern village in The western marsh — Lantern Village, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### drowned_route — The Drowned Route
+- **File:** `godot-world-fracture/audio/score/m26/drowned_route.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Arrival at Blackwater Reach | Atmospheric strings, soft woodwind textures, distant percussion, and subtle water resonance. | | Lantern Village | Warm piano, restrained strings, and gentle ambient instrumentation. | | Boat journey | Suspenseful low strings, subtle rhythmic pulses, and environmental percussion. | | Marsh ambush | Fast orchestral action, he
+- **Prompt:** Driving hybrid orchestral combat music, the drowned route in The western marsh — Lantern Village, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### listening_post — The First Listening Post
+- **File:** `godot-world-fracture/audio/score/m26/listening_post.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Arrival at Blackwater Reach | Atmospheric strings, soft woodwind textures, distant percussion, and subtle water resonance. | | Lantern Village | Warm piano, restrained strings, and gentle ambient instrumentation. | | Boat journey | Suspenseful low strings, subtle rhythmic pulses, and environmental percussion. | | Marsh ambush | Fast orchestral action, he
+- **Prompt:** Mysterious cinematic exploration music, the first listening post in The western marsh — Lantern Village, glassy synth textures, low strings, slow, curious, loopable
+
+### mirebound_listener — The Mirebound Listener
+- **File:** `godot-world-fracture/audio/score/m26/mirebound_listener.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Arrival at Blackwater Reach | Atmospheric strings, soft woodwind textures, distant percussion, and subtle water resonance. | | Lantern Village | Warm piano, restrained strings, and gentle ambient instrumentation. | | Boat journey | Suspenseful low strings, subtle rhythmic pulses, and environmental percussion. | | Marsh ambush | Fast orchestral action, he
+- **Prompt:** Epic cinematic boss battle music, the mirebound listener in The western marsh — Lantern Village, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### first_warning — The First Warning
+- **File:** `godot-world-fracture/audio/score/m26/first_warning.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Arrival at Blackwater Reach | Atmospheric strings, soft woodwind textures, distant percussion, and subtle water resonance. | | Lantern Village | Warm piano, restrained strings, and gentle ambient instrumentation. | | Boat journey | Suspenseful low strings, subtle rhythmic pulses, and environmental percussion. | | Marsh ambush | Fast orchestral action, he
+- **Prompt:** Dark minimal cinematic cue, the first warning in The western marsh — Lantern Village, low drone, distant brass, near silence, slow, ominous, loopable
+
+## Mission 27 — The Names We Buried
+
+### empty_records — The Empty Records
+- **File:** `godot-world-fracture/audio/score/m27/empty_records.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening at Frost Spire | Restrained orchestral strings, cold atmospheric textures, and distant piano. | | First Keeper confession | Low strings and a slow fivenote motif. | | Frozen approach | Expansive cinematic percussion and tense strings. | | Research Wing combat | Fast hybrid action with aggressive strings and heavy percussion. | | Observation Galle
+- **Prompt:** Mysterious cinematic exploration music, the empty records in Frost Spire — the Silent Observatory, glassy synth textures, low strings, slow, curious, loopable
+
+### frozen_approach_return — The Frozen Approach
+- **File:** `godot-world-fracture/audio/score/m27/frozen_approach_return.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening at Frost Spire | Restrained orchestral strings, cold atmospheric textures, and distant piano. | | First Keeper confession | Low strings and a slow fivenote motif. | | Frozen approach | Expansive cinematic percussion and tense strings. | | Research Wing combat | Fast hybrid action with aggressive strings and heavy percussion. | | Observation Galle
+- **Prompt:** Driving hybrid orchestral combat music, the frozen approach in Frost Spire — the Silent Observatory, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### silent_observatory_return — Infiltrate the Silent Observatory
+- **File:** `godot-world-fracture/audio/score/m27/silent_observatory_return.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening at Frost Spire | Restrained orchestral strings, cold atmospheric textures, and distant piano. | | First Keeper confession | Low strings and a slow fivenote motif. | | Frozen approach | Expansive cinematic percussion and tense strings. | | Research Wing combat | Fast hybrid action with aggressive strings and heavy percussion. | | Observation Galle
+- **Prompt:** Mysterious cinematic exploration music, infiltrate the silent observatory in Frost Spire — the Silent Observatory, glassy synth textures, low strings, slow, curious, loopable
+
+### archive_of_names — The Archive of Names
+- **File:** `godot-world-fracture/audio/score/m27/archive_of_names.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening at Frost Spire | Restrained orchestral strings, cold atmospheric textures, and distant piano. | | First Keeper confession | Low strings and a slow fivenote motif. | | Frozen approach | Expansive cinematic percussion and tense strings. | | Research Wing combat | Fast hybrid action with aggressive strings and heavy percussion. | | Observation Galle
+- **Prompt:** Mysterious cinematic exploration music, the archive of names in Frost Spire — the Silent Observatory, glassy synth textures, low strings, slow, curious, loopable
+
+### nameless_regent — The Nameless Regent
+- **File:** `godot-world-fracture/audio/score/m27/nameless_regent.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening at Frost Spire | Restrained orchestral strings, cold atmospheric textures, and distant piano. | | First Keeper confession | Low strings and a slow fivenote motif. | | Frozen approach | Expansive cinematic percussion and tense strings. | | Research Wing combat | Fast hybrid action with aggressive strings and heavy percussion. | | Observation Galle
+- **Prompt:** Epic cinematic boss battle music, the nameless regent in Frost Spire — the Silent Observatory, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### keepers_confession — The Keeper's Confession
+- **File:** `godot-world-fracture/audio/score/m27/keepers_confession.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening at Frost Spire | Restrained orchestral strings, cold atmospheric textures, and distant piano. | | First Keeper confession | Low strings and a slow fivenote motif. | | Frozen approach | Expansive cinematic percussion and tense strings. | | Research Wing combat | Fast hybrid action with aggressive strings and heavy percussion. | | Observation Galle
+- **Prompt:** Restrained emotional cinematic underscore, the keeper's confession in Frost Spire — the Silent Observatory, soft strings and piano, slow, loopable
+
+## Mission 28 — A Debt Paid in Light
+
+### last_reserve — The Last Reserve
+- **File:** `godot-world-fracture/audio/score/m28/last_reserve.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening at Frost Spire | Emotional low strings, restrained piano, and a slowly developing ancient motif. | | Ascendancy approach | Largescale orchestral war score with heavy percussion and brass. | | Outer camp assault | Fast action strings and aggressive percussion. | | Extraction Commander introduction | Heavy brass, metallic impacts, and industrial rh
+- **Prompt:** Mysterious cinematic exploration music, the last reserve in The White Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+### northern_defense — The Northern Defense
+- **File:** `godot-world-fracture/audio/score/m28/northern_defense.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening at Frost Spire | Emotional low strings, restrained piano, and a slowly developing ancient motif. | | Ascendancy approach | Largescale orchestral war score with heavy percussion and brass. | | Outer camp assault | Fast action strings and aggressive percussion. | | Extraction Commander introduction | Heavy brass, metallic impacts, and industrial rh
+- **Prompt:** Driving hybrid orchestral combat music, the northern defense in The White Meridian, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### extraction_commander — The Extraction Commander
+- **File:** `godot-world-fracture/audio/score/m28/extraction_commander.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening at Frost Spire | Emotional low strings, restrained piano, and a slowly developing ancient motif. | | Ascendancy approach | Largescale orchestral war score with heavy percussion and brass. | | Outer camp assault | Fast action strings and aggressive percussion. | | Extraction Commander introduction | Heavy brass, metallic impacts, and industrial rh
+- **Prompt:** Epic cinematic boss battle music, the extraction commander in The White Meridian, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### lightwell — The Lightwell
+- **File:** `godot-world-fracture/audio/score/m28/lightwell.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening at Frost Spire | Emotional low strings, restrained piano, and a slowly developing ancient motif. | | Ascendancy approach | Largescale orchestral war score with heavy percussion and brass. | | Outer camp assault | Fast action strings and aggressive percussion. | | Extraction Commander introduction | Heavy brass, metallic impacts, and industrial rh
+- **Prompt:** Cinematic tension, the lightwell in The White Meridian, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### lightwell_guardian — The Lightwell Guardian
+- **File:** `godot-world-fracture/audio/score/m28/lightwell_guardian.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening at Frost Spire | Emotional low strings, restrained piano, and a slowly developing ancient motif. | | Ascendancy approach | Largescale orchestral war score with heavy percussion and brass. | | Outer camp assault | Fast action strings and aggressive percussion. | | Extraction Commander introduction | Heavy brass, metallic impacts, and industrial rh
+- **Prompt:** Epic cinematic boss battle music, the lightwell guardian in The White Meridian, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### keeper_carried — What the Keeper Carried
+- **File:** `godot-world-fracture/audio/score/m28/keeper_carried.ogg`
+- **Direction (your script):** | Scene | Cinematic music direction | ||| | Opening at Frost Spire | Emotional low strings, restrained piano, and a slowly developing ancient motif. | | Ascendancy approach | Largescale orchestral war score with heavy percussion and brass. | | Outer camp assault | Fast action strings and aggressive percussion. | | Extraction Commander introduction | Heavy brass, metallic impacts, and industrial rh
+- **Prompt:** Restrained emotional cinematic underscore, what the keeper carried in The White Meridian, soft strings and piano, slow, loopable
+
+## Mission 29 — The Settlement That Never Existed
+
+### never_existed — The Road Beyond Frostveil
+- **File:** `godot-world-fracture/audio/score/m29/never_existed.ogg`
+- **Direction (your script):** The Road Beyond Frostveil
+- **Prompt:** Grand cinematic orchestral finale, the road beyond frostveil in Beyond Frostveil — Eidolon Crossing, swelling brass and choir, wide and vast, 70 bpm, loopable
+
+### eidolon_gate — Entering the Settlement
+- **File:** `godot-world-fracture/audio/score/m29/eidolon_gate.ogg`
+- **Direction (your script):** Entering the Settlement
+- **Prompt:** Cinematic tension, entering the settlement in Beyond Frostveil — Eidolon Crossing, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### settlement_defenders — The Settlement Defenders
+- **File:** `godot-world-fracture/audio/score/m29/settlement_defenders.ogg`
+- **Direction (your script):** The Settlement Defenders
+- **Prompt:** Driving hybrid orchestral combat music, the settlement defenders in Beyond Frostveil — Eidolon Crossing, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### residential_district — The Residential District
+- **File:** `godot-world-fracture/audio/score/m29/residential_district.ogg`
+- **Direction (your script):** The Residential District
+- **Prompt:** Mysterious cinematic exploration music, the residential district in Beyond Frostveil — Eidolon Crossing, glassy synth textures, low strings, slow, curious, loopable
+
+### last_address_warden — The Warden of the Last Address
+- **File:** `godot-world-fracture/audio/score/m29/last_address_warden.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Warden of the Last Address
+- **Prompt:** Epic cinematic boss battle music, the warden of the last address in Beyond Frostveil — Eidolon Crossing, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### erased_records — The Erased Records
+- **File:** `godot-world-fracture/audio/score/m29/erased_records.ogg`
+- **Direction (your script):** The Erased Records
+- **Prompt:** Dark minimal cinematic cue, the erased records in Beyond Frostveil — Eidolon Crossing, low drone, distant brass, near silence, slow, ominous, loopable
+
+## Mission 30 — The House of Listening
+
+### mountain_hears — The Mountain That Hears
+- **File:** `godot-world-fracture/audio/score/m30/mountain_hears.ogg`
+- **Direction (your script):** The Mountain That Hears
+- **Prompt:** Mysterious cinematic exploration music, the mountain that hears in The House of Listening, glassy synth textures, low strings, slow, curious, loopable
+
+### silent_approach — The Silent Approach
+- **File:** `godot-world-fracture/audio/score/m30/silent_approach.ogg`
+- **Direction (your script):** The Silent Approach
+- **Prompt:** Cinematic tension, the silent approach in The House of Listening, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### resonance_chamber — The Resonance Chamber
+- **File:** `godot-world-fracture/audio/score/m30/resonance_chamber.ogg`
+- **Direction (your script):** The Resonance Chamber
+- **Prompt:** Mysterious cinematic exploration music, the resonance chamber in The House of Listening, glassy synth textures, low strings, slow, curious, loopable
+
+### ascendancy_intrusion — The Ascendancy Intrusion
+- **File:** `godot-world-fracture/audio/score/m30/ascendancy_intrusion.ogg`
+- **Direction (your script):** The Ascendancy Intrusion
+- **Prompt:** Driving hybrid orchestral combat music, the ascendancy intrusion in The House of Listening, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### resonance_collector — The Resonance Collector
+- **File:** `godot-world-fracture/audio/score/m30/resonance_collector.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Resonance Collector
+- **Prompt:** Epic cinematic boss battle music, the resonance collector in The House of Listening, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### second_message — The Second Message
+- **File:** `godot-world-fracture/audio/score/m30/second_message.ogg`
+- **Direction (your script):** The Second Message
+- **Prompt:** Mysterious cinematic exploration music, the second message in The House of Listening, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 31 — The Boundary That Moved
+
+### changing_coordinates — The Changing Coordinates
+- **File:** `godot-world-fracture/audio/score/m31/changing_coordinates.ogg`
+- **Direction (your script):** The Changing Coordinates
+- **Prompt:** Mysterious cinematic exploration music, the changing coordinates in The ice shelf — the third boundary, glassy synth textures, low strings, slow, curious, loopable
+
+### surface_assault — Surface Assault
+- **File:** `godot-world-fracture/audio/score/m31/surface_assault.ogg`
+- **Direction (your script):** Surface Assault
+- **Prompt:** Driving hybrid orchestral combat music, surface assault in The ice shelf — the third boundary, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### research_station — The Research Station
+- **File:** `godot-world-fracture/audio/score/m31/research_station.ogg`
+- **Direction (your script):** The Research Station
+- **Prompt:** Mysterious cinematic exploration music, the research station in The ice shelf — the third boundary, glassy synth textures, low strings, slow, curious, loopable
+
+### cavern_descent — Descent into the Cavern
+- **File:** `godot-world-fracture/audio/score/m31/cavern_descent.ogg`
+- **Direction (your script):** Descent into the Cavern
+- **Prompt:** Driving hybrid orchestral combat music, descent into the cavern in The ice shelf — the third boundary, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### anchor_colossus — The Anchor Colossus
+- **File:** `godot-world-fracture/audio/score/m31/anchor_colossus.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Anchor Colossus
+- **Prompt:** Epic cinematic boss battle music, the anchor colossus in The ice shelf — the third boundary, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### original_agreement — Inside the Moving Boundary
+- **File:** `godot-world-fracture/audio/score/m31/original_agreement.ogg`
+- **Direction (your script):** Inside the Moving Boundary
+- **Prompt:** Mysterious cinematic exploration music, inside the moving boundary in The ice shelf — the third boundary, glassy synth textures, low strings, slow, curious, loopable
+
+### world_beyond — The World Beyond
+- **File:** `godot-world-fracture/audio/score/m31/world_beyond.ogg`
+- **Direction (your script):** The World Beyond
+- **Prompt:** Grand cinematic orchestral finale, the world beyond in The ice shelf — the third boundary, swelling brass and choir, wide and vast, 70 bpm, loopable
+
+## Mission 32 — The Signal Beneath the World
+
+### signal_beneath — Return to Thalassia
+- **File:** `godot-world-fracture/audio/score/m32/signal_beneath.ogg`
+- **Direction (your script):** Return to Thalassia
+- **Prompt:** Mysterious cinematic exploration music, return to thalassia in Beneath Thalassia — the Signal Cathedral, glassy synth textures, low strings, slow, curious, loopable
+
+### harbor_investigation — Harbor Investigation
+- **File:** `godot-world-fracture/audio/score/m32/harbor_investigation.ogg`
+- **Direction (your script):** Harbor Investigation
+- **Prompt:** Mysterious cinematic exploration music, harbor investigation in Beneath Thalassia — the Signal Cathedral, glassy synth textures, low strings, slow, curious, loopable
+
+### abyssal_descent — The Abyssal Descent
+- **File:** `godot-world-fracture/audio/score/m32/abyssal_descent.ogg`
+- **Direction (your script):** The Abyssal Descent
+- **Prompt:** Cinematic tension, the abyssal descent in Beneath Thalassia — the Signal Cathedral, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### deepwater_intruders — The Deepwater Intruders
+- **File:** `godot-world-fracture/audio/score/m32/deepwater_intruders.ogg`
+- **Direction (your script):** The Deepwater Intruders
+- **Prompt:** Driving hybrid orchestral combat music, the deepwater intruders in Beneath Thalassia — the Signal Cathedral, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### abyssal_guardian — The Abyssal Guardian
+- **File:** `godot-world-fracture/audio/score/m32/abyssal_guardian.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Abyssal Guardian
+- **Prompt:** Epic cinematic boss battle music, the abyssal guardian in Beneath Thalassia — the Signal Cathedral, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### signal_cathedral — The Signal Cathedral
+- **File:** `godot-world-fracture/audio/score/m32/signal_cathedral.ogg`
+- **Direction (your script):** The Signal Cathedral
+- **Prompt:** Mysterious cinematic exploration music, the signal cathedral in Beneath Thalassia — the Signal Cathedral, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 33 — The City That Remembered
+
+### city_remembered — Familiar Strangers
+- **File:** `godot-world-fracture/audio/score/m33/city_remembered.ogg`
+- **Direction (your script):** Familiar Strangers
+- **Prompt:** Mysterious cinematic exploration music, familiar strangers in Neon City, glassy synth textures, low strings, slow, curious, loopable
+
+### protect_district — Protect the Residential District
+- **File:** `godot-world-fracture/audio/score/m33/protect_district.ogg`
+- **Direction (your script):** Protect the Residential District
+- **Prompt:** Driving hybrid orchestral combat music, protect the residential district in Neon City, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### maras_discovery — Mara's Discovery
+- **File:** `godot-world-fracture/audio/score/m33/maras_discovery.ogg`
+- **Direction (your script):** Mara's Discovery
+- **Prompt:** Cinematic tension, mara's discovery in Neon City, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### old_transit — The Old Transit Station
+- **File:** `godot-world-fracture/audio/score/m33/old_transit.ogg`
+- **Direction (your script):** The Old Transit Station
+- **Prompt:** Cinematic tension, the old transit station in Neon City, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### memory_breaker — The Memory Breaker
+- **File:** `godot-world-fracture/audio/score/m33/memory_breaker.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Memory Breaker
+- **Prompt:** Epic cinematic boss battle music, the memory breaker in Neon City, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### message_left_behind — The Message Left Behind
+- **File:** `godot-world-fracture/audio/score/m33/message_left_behind.ogg`
+- **Direction (your script):** The Message Left Behind
+- **Prompt:** Mysterious cinematic exploration music, the message left behind in Neon City, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 34 — The Beginning Beneath the Beginning
+
+### beneath_beginning — Beneath the Known Chamber
+- **File:** `godot-world-fracture/audio/score/m34/beneath_beginning.ogg`
+- **Direction (your script):** Beneath the Known Chamber
+- **Prompt:** Mysterious cinematic exploration music, beneath the known chamber in Beneath the First Seal, glassy synth textures, low strings, slow, curious, loopable
+
+### unwritten_passage — The Descent
+- **File:** `godot-world-fracture/audio/score/m34/unwritten_passage.ogg`
+- **Direction (your script):** The Descent
+- **Prompt:** Mysterious cinematic exploration music, the descent in Beneath the First Seal, glassy synth textures, low strings, slow, curious, loopable
+
+### original_defenders — The Ascendancy Arrives
+- **File:** `godot-world-fracture/audio/score/m34/original_defenders.ogg`
+- **Direction (your script):** The Ascendancy Arrives
+- **Prompt:** Driving hybrid orchestral combat music, the ascendancy arrives in Beneath the First Seal, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### original_warden — The Original Warden
+- **File:** `godot-world-fracture/audio/score/m34/original_warden.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Original Warden
+- **Prompt:** Epic cinematic boss battle music, the original warden in Beneath the First Seal, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### sixth_channel — The Original Connection Chamber
+- **File:** `godot-world-fracture/audio/score/m34/sixth_channel.ogg`
+- **Direction (your script):** The Original Connection Chamber
+- **Prompt:** Mysterious cinematic exploration music, the original connection chamber in Beneath the First Seal, glassy synth textures, low strings, slow, curious, loopable
+
+### next_warning — The Next Warning
+- **File:** `godot-world-fracture/audio/score/m34/next_warning.ogg`
+- **Direction (your script):** The Next Warning
+- **Prompt:** Dark minimal cinematic cue, the next warning in Beneath the First Seal, low drone, distant brass, near silence, slow, ominous, loopable
+
+## Mission 35 — Something Is Coming Through
+
+### sky_changes — The Sky Changes
+- **File:** `godot-world-fracture/audio/score/m35/sky_changes.ogg`
+- **Direction (your script):** The Sky Changes
+- **Prompt:** Mysterious cinematic exploration music, the sky changes in The arrival site, glassy synth textures, low strings, slow, curious, loopable
+
+### approaching_army — Establish the Defensive Perimeter
+- **File:** `godot-world-fracture/audio/score/m35/approaching_army.ogg`
+- **Direction (your script):** Establish the Defensive Perimeter
+- **Prompt:** Driving hybrid orchestral combat music, establish the defensive perimeter in The arrival site, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### falling_fortress — The Falling Fortress
+- **File:** `godot-world-fracture/audio/score/m35/falling_fortress.ogg`
+- **Direction (your script):** The Falling Fortress
+- **Prompt:** Cinematic tension, the falling fortress in The arrival site, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### arrival_sentinel — The Arrival Chamber
+- **File:** `godot-world-fracture/audio/score/m35/arrival_sentinel.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Arrival Chamber
+- **Prompt:** Epic cinematic boss battle music, the arrival chamber in The arrival site, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### warning_spreads — The Warning Spreads
+- **File:** `godot-world-fracture/audio/score/m35/warning_spreads.ogg`
+- **Direction (your script):** The Warning Spreads
+- **Prompt:** Dark minimal cinematic cue, the warning spreads in The arrival site, low drone, distant brass, near silence, slow, ominous, loopable
+
+## Mission 36 — The World Holds Its Breath
+
+### holds_breath — Three Warnings
+- **File:** `godot-world-fracture/audio/score/m36/holds_breath.ogg`
+- **Direction (your script):** Three Warnings
+- **Prompt:** Dark minimal cinematic cue, three warnings in Aetherion, Thalassia and Frostveil, low drone, distant brass, near silence, slow, ominous, loopable
+
+### silent_front — Aetherion: The Silent Front
+- **File:** `godot-world-fracture/audio/score/m36/silent_front.ogg`
+- **Direction (your script):** Aetherion: The Silent Front
+- **Prompt:** Mysterious cinematic exploration music, aetherion: the silent front in Aetherion, Thalassia and Frostveil, glassy synth textures, low strings, slow, curious, loopable
+
+### closed_city — Thalassia: The Closed City
+- **File:** `godot-world-fracture/audio/score/m36/closed_city.ogg`
+- **Direction (your script):** Thalassia: The Closed City
+- **Prompt:** Mysterious cinematic exploration music, thalassia: the closed city in Aetherion, Thalassia and Frostveil, glassy synth textures, low strings, slow, curious, loopable
+
+### empty_observatory — Frostveil: The Empty Observatory
+- **File:** `godot-world-fracture/audio/score/m36/empty_observatory.ogg`
+- **Direction (your script):** Frostveil: The Empty Observatory
+- **Prompt:** Driving hybrid orchestral combat music, frostveil: the empty observatory in Aetherion, Thalassia and Frostveil, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### protocol_enforcer — The Protocol Enforcer
+- **File:** `godot-world-fracture/audio/score/m36/protocol_enforcer.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Protocol Enforcer
+- **Prompt:** Epic cinematic boss battle music, the protocol enforcer in Aetherion, Thalassia and Frostveil, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### unregistered_destination — The Unregistered Destination
+- **File:** `godot-world-fracture/audio/score/m36/unregistered_destination.ogg`
+- **Direction (your script):** The Unregistered Destination
+- **Prompt:** Mysterious cinematic exploration music, the unregistered destination in Aetherion, Thalassia and Frostveil, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 37 — The Place Between Worlds
+
+### place_between — The Doorway Without a Door
+- **File:** `godot-world-fracture/audio/score/m37/place_between.ogg`
+- **Direction (your script):** The Doorway Without a Door
+- **Prompt:** Mysterious cinematic exploration music, the doorway without a door in The Convergence, glassy synth textures, low strings, slow, curious, loopable
+
+### shifting_passage — The Shifting Passage
+- **File:** `godot-world-fracture/audio/score/m37/shifting_passage.ogg`
+- **Direction (your script):** The Shifting Passage
+- **Prompt:** Cinematic tension, the shifting passage in The Convergence, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### convergence_hunters — The Convergence Hunters
+- **File:** `godot-world-fracture/audio/score/m37/convergence_hunters.ogg`
+- **Direction (your script):** The Convergence Hunters
+- **Prompt:** Driving hybrid orchestral combat music, the convergence hunters in The Convergence, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### convergence_keeper — The Convergence Keeper
+- **File:** `godot-world-fracture/audio/score/m37/convergence_keeper.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Convergence Keeper
+- **Prompt:** Epic cinematic boss battle music, the convergence keeper in The Convergence, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### listener_theme — The Chamber of Intersections
+- **File:** `godot-world-fracture/audio/score/m37/listener_theme.ogg`
+- **Direction (your script):** The Chamber of Intersections
+- **Prompt:** Cinematic tension, the chamber of intersections in The Convergence, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### next_choice — The Next Choice
+- **File:** `godot-world-fracture/audio/score/m37/next_choice.ogg`
+- **Direction (your script):** The Next Choice
+- **Prompt:** Restrained emotional cinematic underscore, the next choice in The Convergence, soft strings and piano, slow, loopable
+
+## Mission 38 — The Memory NOVA Lost
+
+### memory_nova_lost — A Voice Without a Beginning
+- **File:** `godot-world-fracture/audio/score/m38/memory_nova_lost.ogg`
+- **Direction (your script):** A Voice Without a Beginning
+- **Prompt:** Mysterious cinematic exploration music, a voice without a beginning in The Convergence and the Unwritten Observatory, glassy synth textures, low strings, slow, curious, loopable
+
+### rooms_never_happened — The Rooms That Never Happened
+- **File:** `godot-world-fracture/audio/score/m38/rooms_never_happened.ogg`
+- **Direction (your script):** The Rooms That Never Happened
+- **Prompt:** Mysterious cinematic exploration music, the rooms that never happened in The Convergence and the Unwritten Observatory, glassy synth textures, low strings, slow, curious, loopable
+
+### memory_chamber_defense — Ascendancy Intrusion
+- **File:** `godot-world-fracture/audio/score/m38/memory_chamber_defense.ogg`
+- **Direction (your script):** Ascendancy Intrusion
+- **Prompt:** Driving hybrid orchestral combat music, ascendancy intrusion in The Convergence and the Unwritten Observatory, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### unwritten_archivist — The Archivist of Unwritten Things
+- **File:** `godot-world-fracture/audio/score/m38/unwritten_archivist.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Archivist of Unwritten Things
+- **Prompt:** Epic cinematic boss battle music, the archivist of unwritten things in The Convergence and the Unwritten Observatory, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### memory_without_owner — A Memory Without an Owner
+- **File:** `godot-world-fracture/audio/score/m38/memory_without_owner.ogg`
+- **Direction (your script):** A Memory Without an Owner
+- **Prompt:** Dark minimal cinematic cue, a memory without an owner in The Convergence and the Unwritten Observatory, low drone, distant brass, near silence, slow, ominous, loopable
+
+## Mission 39 — The Sixth Authority
+
+### sixth_authority — A Disagreement Older Than the War
+- **File:** `godot-world-fracture/audio/score/m39/sixth_authority.ogg`
+- **Direction (your script):** A Disagreement Older Than the War
+- **Prompt:** Mysterious cinematic exploration music, a disagreement older than the war in The Meridian Expanse — the Authority Engine, glassy synth textures, low strings, slow, curious, loopable
+
+### meridian_expanse — The Route That Changes Its Destination
+- **File:** `godot-world-fracture/audio/score/m39/meridian_expanse.ogg`
+- **Direction (your script):** The Route That Changes Its Destination
+- **Prompt:** Cinematic tension, the route that changes its destination in The Meridian Expanse — the Authority Engine, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### authority_trials — The Authority Engine
+- **File:** `godot-world-fracture/audio/score/m39/authority_trials.ogg`
+- **Direction (your script):** The Authority Engine
+- **Prompt:** Mysterious cinematic exploration music, the authority engine in The Meridian Expanse — the Authority Engine, glassy synth textures, low strings, slow, curious, loopable
+
+### engine_assault — Ascendancy Takes the Engine
+- **File:** `godot-world-fracture/audio/score/m39/engine_assault.ogg`
+- **Direction (your script):** Ascendancy Takes the Engine
+- **Prompt:** Driving hybrid orchestral combat music, ascendancy takes the engine in The Meridian Expanse — the Authority Engine, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### authority_arbiter — The Authority Arbiter
+- **File:** `godot-world-fracture/audio/score/m39/authority_arbiter.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Authority Arbiter
+- **Prompt:** Epic cinematic boss battle music, the authority arbiter in The Meridian Expanse — the Authority Engine, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### authority_not_weapon — The Authority Is Not a Weapon
+- **File:** `godot-world-fracture/audio/score/m39/authority_not_weapon.ogg`
+- **Direction (your script):** The Authority Is Not a Weapon
+- **Prompt:** Mysterious cinematic exploration music, the authority is not a weapon in The Meridian Expanse — the Authority Engine, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 40 — The Price of an Answer
+
+### keepers_refusal — The Keeper's Refusal
+- **File:** `godot-world-fracture/audio/score/m40/keepers_refusal.ogg`
+- **Direction (your script):** The Keeper's Refusal
+- **Prompt:** Dark minimal cinematic cue, the keeper's refusal in Aetherion — beneath the First Seal, low drone, distant brass, near silence, slow, ominous, loopable
+
+### front_revisited — The First Seal Front Revisited
+- **File:** `godot-world-fracture/audio/score/m40/front_revisited.ogg`
+- **Direction (your script):** The First Seal Front Revisited
+- **Prompt:** Cinematic tension, the first seal front revisited in Aetherion — beneath the First Seal, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### reliquary_entrance — The Reliquary Entrance
+- **File:** `godot-world-fracture/audio/score/m40/reliquary_entrance.ogg`
+- **Direction (your script):** The Reliquary Entrance
+- **Prompt:** Driving hybrid orchestral combat music, the reliquary entrance in Aetherion — beneath the First Seal, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### reliquary — The Keeper's Reliquary
+- **File:** `godot-world-fracture/audio/score/m40/reliquary.ogg`
+- **Direction (your script):** The Keeper's Reliquary
+- **Prompt:** Mysterious cinematic exploration music, the keeper's reliquary in Aetherion — beneath the First Seal, glassy synth textures, low strings, slow, curious, loopable
+
+### reliquary_warden — The Reliquary Warden
+- **File:** `godot-world-fracture/audio/score/m40/reliquary_warden.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Reliquary Warden
+- **Prompt:** Epic cinematic boss battle music, the reliquary warden in Aetherion — beneath the First Seal, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### harbinger_battle — Harbinger Arrives
+- **File:** `godot-world-fracture/audio/score/m40/harbinger_battle.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** Harbinger Arrives
+- **Prompt:** Epic cinematic boss battle music, harbinger arrives in Aetherion — beneath the First Seal, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### price_of_answer — The Price of an Answer
+- **File:** `godot-world-fracture/audio/score/m40/price_of_answer.ogg`
+- **Direction (your script):** The Price of an Answer
+- **Prompt:** Dark minimal cinematic cue, the price of an answer in Aetherion — beneath the First Seal, low drone, distant brass, near silence, slow, ominous, loopable
+
+## Mission 41 — When the World Answers
+
+### first_public_response — The First Public Response
+- **File:** `godot-world-fracture/audio/score/m41/first_public_response.ogg`
+- **Direction (your script):** The First Public Response
+- **Prompt:** Mysterious cinematic exploration music, the first public response in Nexus City — Haven's Reach, glassy synth textures, low strings, slow, curious, loopable
+
+### silent_district — The Silent District
+- **File:** `godot-world-fracture/audio/score/m41/silent_district.ogg`
+- **Direction (your script):** The Silent District
+- **Prompt:** Driving hybrid orchestral combat music, the silent district in Nexus City — Haven's Reach, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### evacuation_center — The Evacuation Center
+- **File:** `godot-world-fracture/audio/score/m41/evacuation_center.ogg`
+- **Direction (your script):** The Evacuation Center
+- **Prompt:** Cinematic tension, the evacuation center in Nexus City — Haven's Reach, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### missing_residents — The Missing Residents
+- **File:** `godot-world-fracture/audio/score/m41/missing_residents.ogg`
+- **Direction (your script):** The Missing Residents
+- **Prompt:** Mysterious cinematic exploration music, the missing residents in Nexus City — Haven's Reach, glassy synth textures, low strings, slow, curious, loopable
+
+### civilian_extraction — Ascendancy Extraction
+- **File:** `godot-world-fracture/audio/score/m41/civilian_extraction.ogg`
+- **Direction (your script):** Ascendancy Extraction
+- **Prompt:** Driving hybrid orchestral combat music, ascendancy extraction in Nexus City — Haven's Reach, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### district_anchor — The District Anchor
+- **File:** `godot-world-fracture/audio/score/m41/district_anchor.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The District Anchor
+- **Prompt:** Epic cinematic boss battle music, the district anchor in Nexus City — Haven's Reach, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### response_without_voice — A Response Without a Voice
+- **File:** `godot-world-fracture/audio/score/m41/response_without_voice.ogg`
+- **Direction (your script):** A Response Without a Voice
+- **Prompt:** Mysterious cinematic exploration music, a response without a voice in Nexus City — Haven's Reach, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 42 — The People Who Remember
+
+### memories_not_belong — Memories That Do Not Belong
+- **File:** `godot-world-fracture/audio/score/m42/memories_not_belong.ogg`
+- **Direction (your script):** Memories That Do Not Belong
+- **Prompt:** Mysterious cinematic exploration music, memories that do not belong in Verdant Forest — Greenhaven, glassy synth textures, low strings, slow, curious, loopable
+
+### greenhaven — The Settlement's Testimony
+- **File:** `godot-world-fracture/audio/score/m42/greenhaven.ogg`
+- **Direction (your script):** The Settlement's Testimony
+- **Prompt:** Cinematic tension, the settlement's testimony in Verdant Forest — Greenhaven, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### memory_trail — The Memory Trail
+- **File:** `godot-world-fracture/audio/score/m42/memory_trail.ogg`
+- **Direction (your script):** The Memory Trail
+- **Prompt:** Mysterious cinematic exploration music, the memory trail in Verdant Forest — Greenhaven, glassy synth textures, low strings, slow, curious, loopable
+
+### old_growth — The Old Growth Sanctuary
+- **File:** `godot-world-fracture/audio/score/m42/old_growth.ogg`
+- **Direction (your script):** The Old Growth Sanctuary
+- **Prompt:** Cinematic tension, the old growth sanctuary in Verdant Forest — Greenhaven, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### memory_division — The Ascendancy Memory Division
+- **File:** `godot-world-fracture/audio/score/m42/memory_division.ogg`
+- **Direction (your script):** The Ascendancy Memory Division
+- **Prompt:** Driving hybrid orchestral combat music, the ascendancy memory division in Verdant Forest — Greenhaven, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### rootbound_custodian — The Rootbound Custodian
+- **File:** `godot-world-fracture/audio/score/m42/rootbound_custodian.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Rootbound Custodian
+- **Prompt:** Epic cinematic boss battle music, the rootbound custodian in Verdant Forest — Greenhaven, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### forest_remembers — The Person the Forest Remembers
+- **File:** `godot-world-fracture/audio/score/m42/forest_remembers.ogg`
+- **Direction (your script):** The Person the Forest Remembers
+- **Prompt:** Restrained emotional cinematic underscore, the person the forest remembers in Verdant Forest — Greenhaven, soft strings and piano, slow, loopable
+
+## Mission 43 — The Voice Beneath Thalassia
+
+### voice_beneath — Descent into the Deep
+- **File:** `godot-world-fracture/audio/score/m43/voice_beneath.ogg`
+- **Direction (your script):** Descent into the Deep
+- **Prompt:** Mysterious cinematic exploration music, descent into the deep in Thalassia — the lower network, glassy synth textures, low strings, slow, curious, loopable
+
+### sealed_transit — The Sealed Transit Network
+- **File:** `godot-world-fracture/audio/score/m43/sealed_transit.ogg`
+- **Direction (your script):** The Sealed Transit Network
+- **Prompt:** Driving hybrid orchestral combat music, the sealed transit network in Thalassia — the lower network, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### lower_network — The Abandoned Lower Network
+- **File:** `godot-world-fracture/audio/score/m43/lower_network.ogg`
+- **Direction (your script):** The Abandoned Lower Network
+- **Prompt:** Mysterious cinematic exploration music, the abandoned lower network in Thalassia — the lower network, glassy synth textures, low strings, slow, curious, loopable
+
+### deepwater_division — The Deepwater Division
+- **File:** `godot-world-fracture/audio/score/m43/deepwater_division.ogg`
+- **Direction (your script):** The Deepwater Division
+- **Prompt:** Driving hybrid orchestral combat music, the deepwater division in Thalassia — the lower network, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### resonance_guardian — The First Resonance Chamber
+- **File:** `godot-world-fracture/audio/score/m43/resonance_guardian.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The First Resonance Chamber
+- **Prompt:** Epic cinematic boss battle music, the first resonance chamber in Thalassia — the lower network, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### voice_recognizes_nova — The Voice Recognizes NOVA
+- **File:** `godot-world-fracture/audio/score/m43/voice_recognizes_nova.ogg`
+- **Direction (your script):** The Voice Recognizes NOVA
+- **Prompt:** Mysterious cinematic exploration music, the voice recognizes nova in Thalassia — the lower network, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 44 — The City Built Above the Truth
+
+### buried_foundation — A City with Something Beneath It
+- **File:** `godot-world-fracture/audio/score/m44/buried_foundation.ogg`
+- **Direction (your script):** A City with Something Beneath It
+- **Prompt:** Dark minimal cinematic cue, a city with something beneath it in Beneath Thalassia — the Buried Foundation, low drone, distant brass, near silence, slow, ominous, loopable
+
+### foundation_descent — The Descent Route
+- **File:** `godot-world-fracture/audio/score/m44/foundation_descent.ogg`
+- **Direction (your script):** The Descent Route
+- **Prompt:** Driving hybrid orchestral combat music, the descent route in Beneath Thalassia — the Buried Foundation, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### predates_thalassia — The Structure That Predates Thalassia
+- **File:** `godot-world-fracture/audio/score/m44/predates_thalassia.ogg`
+- **Direction (your script):** The Structure That Predates Thalassia
+- **Prompt:** Mysterious cinematic exploration music, the structure that predates thalassia in Beneath Thalassia — the Buried Foundation, glassy synth textures, low strings, slow, curious, loopable
+
+### city_attacked — The City Is Attacked
+- **File:** `godot-world-fracture/audio/score/m44/city_attacked.ogg`
+- **Direction (your script):** The City Is Attacked
+- **Prompt:** Driving hybrid orchestral combat music, the city is attacked in Beneath Thalassia — the Buried Foundation, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### foundation_warden — The Foundation Warden
+- **File:** `godot-world-fracture/audio/score/m44/foundation_warden.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Foundation Warden
+- **Prompt:** Epic cinematic boss battle music, the foundation warden in Beneath Thalassia — the Buried Foundation, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### built_to_protect — The City Was Built to Protect It
+- **File:** `godot-world-fracture/audio/score/m44/built_to_protect.ogg`
+- **Direction (your script):** The City Was Built to Protect It
+- **Prompt:** Mysterious cinematic exploration music, the city was built to protect it in Beneath Thalassia — the Buried Foundation, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 45 — The Silent Deep
+
+### silent_deep — Beyond the City Lights
+- **File:** `godot-world-fracture/audio/score/m45/silent_deep.ogg`
+- **Direction (your script):** The Silent Deep should feel genuinely isolated. There is no conventional ambient music during the opening exploration section. The player hears: Vehicle hull creaks. Distant whalelike calls. Pressure changes. Lowfrequency structural resonance. The occasional sound of something moving outside the vehicle.
+- **Prompt:** Grand cinematic orchestral finale, beyond the city lights in The southern trench — the Silent Deep, swelling brass and choir, wide and vast, 70 bpm, loopable
+
+### research_platform — The Abandoned Research Platform
+- **File:** `godot-world-fracture/audio/score/m45/research_platform.ogg`
+- **Direction (your script):** The Silent Deep should feel genuinely isolated. There is no conventional ambient music during the opening exploration section. The player hears: Vehicle hull creaks. Distant whalelike calls. Pressure changes. Lowfrequency structural resonance. The occasional sound of something moving outside the vehicle.
+- **Prompt:** Mysterious cinematic exploration music, the abandoned research platform in The southern trench — the Silent Deep, glassy synth textures, low strings, slow, curious, loopable
+
+### deep_descent — The Descent into the Silent Deep
+- **File:** `godot-world-fracture/audio/score/m45/deep_descent.ogg`
+- **Direction (your script):** The Silent Deep should feel genuinely isolated. There is no conventional ambient music during the opening exploration section. The player hears: Vehicle hull creaks. Distant whalelike calls. Pressure changes. Lowfrequency structural resonance. The occasional sound of something moving outside the vehicle.
+- **Prompt:** Driving hybrid orchestral combat music, the descent into the silent deep in The southern trench — the Silent Deep, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### monitoring_structure — The Monitoring Structure
+- **File:** `godot-world-fracture/audio/score/m45/monitoring_structure.ogg`
+- **Direction (your script):** The Silent Deep should feel genuinely isolated. There is no conventional ambient music during the opening exploration section. The player hears: Vehicle hull creaks. Distant whalelike calls. Pressure changes. Lowfrequency structural resonance. The occasional sound of something moving outside the vehicle.
+- **Prompt:** Mysterious cinematic exploration music, the monitoring structure in The southern trench — the Silent Deep, glassy synth textures, low strings, slow, curious, loopable
+
+### silent_deep_guardian — The Silent Deep Guardian
+- **File:** `godot-world-fracture/audio/score/m45/silent_deep_guardian.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Silent Deep should feel genuinely isolated. There is no conventional ambient music during the opening exploration section. The player hears: Vehicle hull creaks. Distant whalelike calls. Pressure changes. Lowfrequency structural resonance. The occasional sound of something moving outside the vehicle.
+- **Prompt:** Epic cinematic boss battle music, the silent deep guardian in The southern trench — the Silent Deep, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### inside_connection — The Signal Inside the Connection
+- **File:** `godot-world-fracture/audio/score/m45/inside_connection.ogg`
+- **Direction (your script):** The Silent Deep should feel genuinely isolated. There is no conventional ambient music during the opening exploration section. The player hears: Vehicle hull creaks. Distant whalelike calls. Pressure changes. Lowfrequency structural resonance. The occasional sound of something moving outside the vehicle.
+- **Prompt:** Mysterious cinematic exploration music, the signal inside the connection in The southern trench — the Silent Deep, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 46 — The Listener's First Warning
+
+### first_warning_46 — The First Warning
+- **File:** `godot-world-fracture/audio/score/m46/first_warning_46.ogg`
+- **Direction (your script):** The First Warning
+- **Prompt:** Dark minimal cinematic cue, the first warning in Frostveil — the First Listening Grounds, low drone, distant brass, near silence, slow, ominous, loopable
+
+### mountain_approach — The Mountain Approach
+- **File:** `godot-world-fracture/audio/score/m46/mountain_approach.ogg`
+- **Direction (your script):** The Mountain Approach
+- **Prompt:** Driving hybrid orchestral combat music, the mountain approach in Frostveil — the First Listening Grounds, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### abandoned_outpost — The Abandoned Outpost
+- **File:** `godot-world-fracture/audio/score/m46/abandoned_outpost.ogg`
+- **Direction (your script):** The Abandoned Outpost
+- **Prompt:** Mysterious cinematic exploration music, the abandoned outpost in Frostveil — the First Listening Grounds, glassy synth textures, low strings, slow, curious, loopable
+
+### listening_chamber — The First Listening Chamber
+- **File:** `godot-world-fracture/audio/score/m46/listening_chamber.ogg`
+- **Direction (your script):** The First Listening Chamber
+- **Prompt:** Mysterious cinematic exploration music, the first listening chamber in Frostveil — the First Listening Grounds, glassy synth textures, low strings, slow, curious, loopable
+
+### recovery_operation — The Ascendancy Recovery Operation
+- **File:** `godot-world-fracture/audio/score/m46/recovery_operation.ogg`
+- **Direction (your script):** The Ascendancy Recovery Operation
+- **Prompt:** Driving hybrid orchestral combat music, the ascendancy recovery operation in Frostveil — the First Listening Grounds, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### first_listener_guardian — The First Listener Guardian
+- **File:** `godot-world-fracture/audio/score/m46/first_listener_guardian.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The First Listener Guardian
+- **Prompt:** Epic cinematic boss battle music, the first listener guardian in Frostveil — the First Listening Grounds, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### warning_not_finished — The Warning Was Not Finished
+- **File:** `godot-world-fracture/audio/score/m46/warning_not_finished.ogg`
+- **Direction (your script):** The Warning Was Not Finished
+- **Prompt:** Dark minimal cinematic cue, the warning was not finished in Frostveil — the First Listening Grounds, low drone, distant brass, near silence, slow, ominous, loopable
+
+## Mission 47 — The Warning They Buried
+
+### warning_buried — The Missing Words
+- **File:** `godot-world-fracture/audio/score/m47/warning_buried.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Atmospheric strings, distant choir, restrained First Keeper motif | | White Descent | Cold orchestral textures, low percussion, winddriven ambience | | Observatory assault | Full cinematic hybrid action score, aggressive brass and driving percussion | | Memory reconstruction | Piano, soft strings, reversed textures and layered voices | | Redacted Warden 
+- **Prompt:** Dark minimal cinematic cue, the missing words in Frostveil — the Sealed Memory Annex, low drone, distant brass, near silence, slow, ominous, loopable
+
+### white_descent — The White Descent
+- **File:** `godot-world-fracture/audio/score/m47/white_descent.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Atmospheric strings, distant choir, restrained First Keeper motif | | White Descent | Cold orchestral textures, low percussion, winddriven ambience | | Observatory assault | Full cinematic hybrid action score, aggressive brass and driving percussion | | Memory reconstruction | Piano, soft strings, reversed textures and layered voices | | Redacted Warden 
+- **Prompt:** Cinematic tension, the white descent in Frostveil — the Sealed Memory Annex, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### observatory_assault — The Observatory Assault
+- **File:** `godot-world-fracture/audio/score/m47/observatory_assault.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Atmospheric strings, distant choir, restrained First Keeper motif | | White Descent | Cold orchestral textures, low percussion, winddriven ambience | | Observatory assault | Full cinematic hybrid action score, aggressive brass and driving percussion | | Memory reconstruction | Piano, soft strings, reversed textures and layered voices | | Redacted Warden 
+- **Prompt:** Driving hybrid orchestral combat music, the observatory assault in Frostveil — the Sealed Memory Annex, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### memory_annex — The Memory Annex
+- **File:** `godot-world-fracture/audio/score/m47/memory_annex.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Atmospheric strings, distant choir, restrained First Keeper motif | | White Descent | Cold orchestral textures, low percussion, winddriven ambience | | Observatory assault | Full cinematic hybrid action score, aggressive brass and driving percussion | | Memory reconstruction | Piano, soft strings, reversed textures and layered voices | | Redacted Warden 
+- **Prompt:** Mysterious cinematic exploration music, the memory annex in Frostveil — the Sealed Memory Annex, glassy synth textures, low strings, slow, curious, loopable
+
+### redacted_warden — The Redacted Warden
+- **File:** `godot-world-fracture/audio/score/m47/redacted_warden.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Atmospheric strings, distant choir, restrained First Keeper motif | | White Descent | Cold orchestral textures, low percussion, winddriven ambience | | Observatory assault | Full cinematic hybrid action score, aggressive brass and driving percussion | | Memory reconstruction | Piano, soft strings, reversed textures and layered voices | | Redacted Warden 
+- **Prompt:** Epic cinematic boss battle music, the redacted warden in Frostveil — the Sealed Memory Annex, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### recovered_warning — The Recovered Warning
+- **File:** `godot-world-fracture/audio/score/m47/recovered_warning.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Atmospheric strings, distant choir, restrained First Keeper motif | | White Descent | Cold orchestral textures, low percussion, winddriven ambience | | Observatory assault | Full cinematic hybrid action score, aggressive brass and driving percussion | | Memory reconstruction | Piano, soft strings, reversed textures and layered voices | | Redacted Warden 
+- **Prompt:** Dark minimal cinematic cue, the recovered warning in Frostveil — the Sealed Memory Annex, low drone, distant brass, near silence, slow, ominous, loopable
+
+## Mission 48 — The Voice Behind the Signal
+
+### voice_behind_signal — A Voice with No Location
+- **File:** `godot-world-fracture/audio/score/m48/voice_behind_signal.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Thalassia ambience, Listener motif and distant low strings | | Outer Boundary investigation | Mysterious orchestral pulses and restrained percussion | | Passage entry | Expansive choir, rising strings and deep cinematic bass | | Spatial traversal | Layered electronic textures, orchestral movement and environmental rhythm | | Sentinel introduction | Heavy
+- **Prompt:** Mysterious cinematic exploration music, a voice with no location in Beneath the Outer Boundary Network, glassy synth textures, low strings, slow, curious, loopable
+
+### finding_passage — Finding the Passage
+- **File:** `godot-world-fracture/audio/score/m48/finding_passage.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Thalassia ambience, Listener motif and distant low strings | | Outer Boundary investigation | Mysterious orchestral pulses and restrained percussion | | Passage entry | Expansive choir, rising strings and deep cinematic bass | | Spatial traversal | Layered electronic textures, orchestral movement and environmental rhythm | | Sentinel introduction | Heavy
+- **Prompt:** Cinematic tension, finding the passage in Beneath the Outer Boundary Network, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### spaces_between — The Spaces Between
+- **File:** `godot-world-fracture/audio/score/m48/spaces_between.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Thalassia ambience, Listener motif and distant low strings | | Outer Boundary investigation | Mysterious orchestral pulses and restrained percussion | | Passage entry | Expansive choir, rising strings and deep cinematic bass | | Spatial traversal | Layered electronic textures, orchestral movement and environmental rhythm | | Sentinel introduction | Heavy
+- **Prompt:** Mysterious cinematic exploration music, the spaces between in Beneath the Outer Boundary Network, glassy synth textures, low strings, slow, curious, loopable
+
+### passage_sentinel — The Passage Sentinel
+- **File:** `godot-world-fracture/audio/score/m48/passage_sentinel.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Thalassia ambience, Listener motif and distant low strings | | Outer Boundary investigation | Mysterious orchestral pulses and restrained percussion | | Passage entry | Expansive choir, rising strings and deep cinematic bass | | Spatial traversal | Layered electronic textures, orchestral movement and environmental rhythm | | Sentinel introduction | Heavy
+- **Prompt:** Epic cinematic boss battle music, the passage sentinel in Beneath the Outer Boundary Network, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### first_conversation — The First Conversation
+- **File:** `godot-world-fracture/audio/score/m48/first_conversation.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Thalassia ambience, Listener motif and distant low strings | | Outer Boundary investigation | Mysterious orchestral pulses and restrained percussion | | Passage entry | Expansive choir, rising strings and deep cinematic bass | | Spatial traversal | Layered electronic textures, orchestral movement and environmental rhythm | | Sentinel introduction | Heavy
+- **Prompt:** Mysterious cinematic exploration music, the first conversation in Beneath the Outer Boundary Network, glassy synth textures, low strings, slow, curious, loopable
+
+### passage_collapses — The Passage Collapses
+- **File:** `godot-world-fracture/audio/score/m48/passage_collapses.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Thalassia ambience, Listener motif and distant low strings | | Outer Boundary investigation | Mysterious orchestral pulses and restrained percussion | | Passage entry | Expansive choir, rising strings and deep cinematic bass | | Spatial traversal | Layered electronic textures, orchestral movement and environmental rhythm | | Sentinel introduction | Heavy
+- **Prompt:** Cinematic tension, the passage collapses in Beneath the Outer Boundary Network, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### novas_missing_memory — NOVA's Missing Memory
+- **File:** `godot-world-fracture/audio/score/m48/novas_missing_memory.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Thalassia ambience, Listener motif and distant low strings | | Outer Boundary investigation | Mysterious orchestral pulses and restrained percussion | | Passage entry | Expansive choir, rising strings and deep cinematic bass | | Spatial traversal | Layered electronic textures, orchestral movement and environmental rhythm | | Sentinel introduction | Heavy
+- **Prompt:** Mysterious cinematic exploration music, nova's missing memory in Beneath the Outer Boundary Network, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 49 — The Memory NOVA Forgot
+
+### nova_forgot — The Record That Should Not Exist
+- **File:** `godot-world-fracture/audio/score/m49/nova_forgot.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Thalassia theme with deep underwater orchestral ambience | | District defense | Energetic hybrid action music, driving percussion and brass | | Foundation descent | Slow strings, deep resonant tones and distant choir | | Memory channel activation | Layered piano, strings and subtle rhythmic pulses | | Devourer introduction | Dark orchestral choir, low br
+- **Prompt:** Mysterious cinematic exploration music, the record that should not exist in Thalassia — the foundation, glassy synth textures, low strings, slow, curious, loopable
+
+### thalassia_pressure — Thalassia Under Pressure
+- **File:** `godot-world-fracture/audio/score/m49/thalassia_pressure.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Thalassia theme with deep underwater orchestral ambience | | District defense | Energetic hybrid action music, driving percussion and brass | | Foundation descent | Slow strings, deep resonant tones and distant choir | | Memory channel activation | Layered piano, strings and subtle rhythmic pulses | | Devourer introduction | Dark orchestral choir, low br
+- **Prompt:** Driving hybrid orchestral combat music, thalassia under pressure in Thalassia — the foundation, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### foundation_descent_49 — The Foundation Descent
+- **File:** `godot-world-fracture/audio/score/m49/foundation_descent_49.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Thalassia theme with deep underwater orchestral ambience | | District defense | Energetic hybrid action music, driving percussion and brass | | Foundation descent | Slow strings, deep resonant tones and distant choir | | Memory channel activation | Layered piano, strings and subtle rhythmic pulses | | Devourer introduction | Dark orchestral choir, low br
+- **Prompt:** Cinematic tension, the foundation descent in Thalassia — the foundation, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### protecting_memory — Protecting the Memory
+- **File:** `godot-world-fracture/audio/score/m49/protecting_memory.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Thalassia theme with deep underwater orchestral ambience | | District defense | Energetic hybrid action music, driving percussion and brass | | Foundation descent | Slow strings, deep resonant tones and distant choir | | Memory channel activation | Layered piano, strings and subtle rhythmic pulses | | Devourer introduction | Dark orchestral choir, low br
+- **Prompt:** Driving hybrid orchestral combat music, protecting the memory in Thalassia — the foundation, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### memory_devourer — The Memory Devourer
+- **File:** `godot-world-fracture/audio/score/m49/memory_devourer.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Thalassia theme with deep underwater orchestral ambience | | District defense | Energetic hybrid action music, driving percussion and brass | | Foundation descent | Slow strings, deep resonant tones and distant choir | | Memory channel activation | Layered piano, strings and subtle rhythmic pulses | | Devourer introduction | Dark orchestral choir, low br
+- **Prompt:** Epic cinematic boss battle music, the memory devourer in Thalassia — the foundation, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### recovered_memory — NOVA's Recovered Memory
+- **File:** `godot-world-fracture/audio/score/m49/recovered_memory.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Thalassia theme with deep underwater orchestral ambience | | District defense | Energetic hybrid action music, driving percussion and brass | | Foundation descent | Slow strings, deep resonant tones and distant choir | | Memory channel activation | Layered piano, strings and subtle rhythmic pulses | | Devourer introduction | Dark orchestral choir, low br
+- **Prompt:** Mysterious cinematic exploration music, nova's recovered memory in Thalassia — the foundation, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 50 — The Memory Beneath the Seal
+
+### beneath_seal — Returning to the First Seal
+- **File:** `godot-world-fracture/audio/score/m50/beneath_seal.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | First Keeper motif with restrained strings and distant choir | | First Seal combat | Full cinematic war score, driving percussion and aggressive brass | | Descent | Deep orchestral ambience, low strings and resonant tones | | Memory reconstruction | Emotional strings, piano and the Fivenote motif | | Colossus introduction | Massive brass, choir and risin
+- **Prompt:** Mysterious cinematic exploration music, returning to the first seal in Aetherion — beneath the First Seal, glassy synth textures, low strings, slow, curious, loopable
+
+### secure_descent — Secure the Descent
+- **File:** `godot-world-fracture/audio/score/m50/secure_descent.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | First Keeper motif with restrained strings and distant choir | | First Seal combat | Full cinematic war score, driving percussion and aggressive brass | | Descent | Deep orchestral ambience, low strings and resonant tones | | Memory reconstruction | Emotional strings, piano and the Fivenote motif | | Colossus introduction | Massive brass, choir and risin
+- **Prompt:** Driving hybrid orchestral combat music, secure the descent in Aetherion — beneath the First Seal, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### original_descent — The Original Descent
+- **File:** `godot-world-fracture/audio/score/m50/original_descent.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | First Keeper motif with restrained strings and distant choir | | First Seal combat | Full cinematic war score, driving percussion and aggressive brass | | Descent | Deep orchestral ambience, low strings and resonant tones | | Memory reconstruction | Emotional strings, piano and the Fivenote motif | | Colossus introduction | Massive brass, choir and risin
+- **Prompt:** Cinematic tension, the original descent in Aetherion — beneath the First Seal, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### divided_memory — Reconstructing the Divided Memory
+- **File:** `godot-world-fracture/audio/score/m50/divided_memory.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | First Keeper motif with restrained strings and distant choir | | First Seal combat | Full cinematic war score, driving percussion and aggressive brass | | Descent | Deep orchestral ambience, low strings and resonant tones | | Memory reconstruction | Emotional strings, piano and the Fivenote motif | | Colossus introduction | Massive brass, choir and risin
+- **Prompt:** Mysterious cinematic exploration music, reconstructing the divided memory in Aetherion — beneath the First Seal, glassy synth textures, low strings, slow, curious, loopable
+
+### mnemonic_colossus — The Mnemonic Colossus
+- **File:** `godot-world-fracture/audio/score/m50/mnemonic_colossus.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | First Keeper motif with restrained strings and distant choir | | First Seal combat | Full cinematic war score, driving percussion and aggressive brass | | Descent | Deep orchestral ambience, low strings and resonant tones | | Memory reconstruction | Emotional strings, piano and the Fivenote motif | | Colossus introduction | Massive brass, choir and risin
+- **Prompt:** Epic cinematic boss battle music, the mnemonic colossus in Aetherion — beneath the First Seal, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### sixth_authority_wakes — The Sixth Authority
+- **File:** `godot-world-fracture/audio/score/m50/sixth_authority_wakes.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | First Keeper motif with restrained strings and distant choir | | First Seal combat | Full cinematic war score, driving percussion and aggressive brass | | Descent | Deep orchestral ambience, low strings and resonant tones | | Memory reconstruction | Emotional strings, piano and the Fivenote motif | | Colossus introduction | Massive brass, choir and risin
+- **Prompt:** Mysterious cinematic exploration music, the sixth authority in Aetherion — beneath the First Seal, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 51 — The Right to Choose
+
+### right_to_choose — An Agreement Without Permission
+- **File:** `godot-world-fracture/audio/score/m51/right_to_choose.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Reflective First Keeper motif and low strings | | Meridian crossing | Expansive orchestral adventure score with rhythmic percussion | | Five gates | Five distinct musical variations built from the ancient motif | | First Keeper scene | Emotional strings and restrained piano | | Accord Keeper introduction | Monumental brass and choir | | Boss phases | Dyn
+- **Prompt:** Mysterious cinematic exploration music, an agreement without permission in The Meridian Expanse — the Hall of Accord, glassy synth textures, low strings, slow, curious, loopable
+
+### meridian_crossing — The Meridian Crossing
+- **File:** `godot-world-fracture/audio/score/m51/meridian_crossing.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Reflective First Keeper motif and low strings | | Meridian crossing | Expansive orchestral adventure score with rhythmic percussion | | Five gates | Five distinct musical variations built from the ancient motif | | First Keeper scene | Emotional strings and restrained piano | | Accord Keeper introduction | Monumental brass and choir | | Boss phases | Dyn
+- **Prompt:** Cinematic tension, the meridian crossing in The Meridian Expanse — the Hall of Accord, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### five_gates — The Five Gates
+- **File:** `godot-world-fracture/audio/score/m51/five_gates.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Reflective First Keeper motif and low strings | | Meridian crossing | Expansive orchestral adventure score with rhythmic percussion | | Five gates | Five distinct musical variations built from the ancient motif | | First Keeper scene | Emotional strings and restrained piano | | Accord Keeper introduction | Monumental brass and choir | | Boss phases | Dyn
+- **Prompt:** Mysterious cinematic exploration music, the five gates in The Meridian Expanse — the Hall of Accord, glassy synth textures, low strings, slow, curious, loopable
+
+### hall_of_accord — The Hall of Accord
+- **File:** `godot-world-fracture/audio/score/m51/hall_of_accord.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Reflective First Keeper motif and low strings | | Meridian crossing | Expansive orchestral adventure score with rhythmic percussion | | Five gates | Five distinct musical variations built from the ancient motif | | First Keeper scene | Emotional strings and restrained piano | | Accord Keeper introduction | Monumental brass and choir | | Boss phases | Dyn
+- **Prompt:** Mysterious cinematic exploration music, the hall of accord in The Meridian Expanse — the Hall of Accord, glassy synth textures, low strings, slow, curious, loopable
+
+### accord_keeper — The Accord Keeper
+- **File:** `godot-world-fracture/audio/score/m51/accord_keeper.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Reflective First Keeper motif and low strings | | Meridian crossing | Expansive orchestral adventure score with rhythmic percussion | | Five gates | Five distinct musical variations built from the ancient motif | | First Keeper scene | Emotional strings and restrained piano | | Accord Keeper introduction | Monumental brass and choir | | Boss phases | Dyn
+- **Prompt:** Epic cinematic boss battle music, the accord keeper in The Meridian Expanse — the Hall of Accord, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### world_has_vote — The World Has a Vote
+- **File:** `godot-world-fracture/audio/score/m51/world_has_vote.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Reflective First Keeper motif and low strings | | Meridian crossing | Expansive orchestral adventure score with rhythmic percussion | | Five gates | Five distinct musical variations built from the ancient motif | | First Keeper scene | Emotional strings and restrained piano | | Accord Keeper introduction | Monumental brass and choir | | Boss phases | Dyn
+- **Prompt:** Mysterious cinematic exploration music, the world has a vote in The Meridian Expanse — the Hall of Accord, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 52 — The Agreement That Broke
+
+### agreement_broke — What Happened That Day?
+- **File:** `godot-world-fracture/audio/score/m52/agreement_broke.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Reflective orchestral theme with First Keeper motif | | Meridian battle | Largescale cinematic war music, aggressive percussion and brass | | Original connection exploration | Deep choir, resonant strings and ancient atmospheric tones | | Historical reconstruction | Emotional orchestral storytelling with distinct character motifs | | Accord Breaker intro
+- **Prompt:** Mysterious cinematic exploration music, what happened that day? in Aetherion — the original connection, glassy synth textures, low strings, slow, curious, loopable
+
+### battle_meridian — The Battle for the Meridian
+- **File:** `godot-world-fracture/audio/score/m52/battle_meridian.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Reflective orchestral theme with First Keeper motif | | Meridian battle | Largescale cinematic war music, aggressive percussion and brass | | Original connection exploration | Deep choir, resonant strings and ancient atmospheric tones | | Historical reconstruction | Emotional orchestral storytelling with distinct character motifs | | Accord Breaker intro
+- **Prompt:** Driving hybrid orchestral combat music, the battle for the meridian in Aetherion — the original connection, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### original_failure — The Original Connection
+- **File:** `godot-world-fracture/audio/score/m52/original_failure.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Reflective orchestral theme with First Keeper motif | | Meridian battle | Largescale cinematic war music, aggressive percussion and brass | | Original connection exploration | Deep choir, resonant strings and ancient atmospheric tones | | Historical reconstruction | Emotional orchestral storytelling with distinct character motifs | | Accord Breaker intro
+- **Prompt:** Mysterious cinematic exploration music, the original connection in Aetherion — the original connection, glassy synth textures, low strings, slow, curious, loopable
+
+### accord_breaker — The Accord Breaker
+- **File:** `godot-world-fracture/audio/score/m52/accord_breaker.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Reflective orchestral theme with First Keeper motif | | Meridian battle | Largescale cinematic war music, aggressive percussion and brass | | Original connection exploration | Deep choir, resonant strings and ancient atmospheric tones | | Historical reconstruction | Emotional orchestral storytelling with distinct character motifs | | Accord Breaker intro
+- **Prompt:** Epic cinematic boss battle music, the accord breaker in Aetherion — the original connection, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### world_begins_answer — The World Begins to Answer
+- **File:** `godot-world-fracture/audio/score/m52/world_begins_answer.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Reflective orchestral theme with First Keeper motif | | Meridian battle | Largescale cinematic war music, aggressive percussion and brass | | Original connection exploration | Deep choir, resonant strings and ancient atmospheric tones | | Historical reconstruction | Emotional orchestral storytelling with distinct character motifs | | Accord Breaker intro
+- **Prompt:** Mysterious cinematic exploration music, the world begins to answer in Aetherion — the original connection, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 53 — When the World Answers
+
+### first_response — The First Response
+- **File:** `godot-world-fracture/audio/score/m53/first_response.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Main campaign theme with restrained tension | | Nexus City defense | Modern cinematic action score with percussion, strings and brass | | Verdant Forest | Organic orchestral textures, woodwinds and evolving strings | | Thalassia crisis | Deep underwater ambience, low brass and pulsing orchestral rhythms | | Signal alignment | Three regional musical theme
+- **Prompt:** Mysterious cinematic exploration music, the first response in Nexus City, Verdant Forest and Thalassia, glassy synth textures, low strings, slow, curious, loopable
+
+### silent_district_53 — Nexus City: The Silent District
+- **File:** `godot-world-fracture/audio/score/m53/silent_district_53.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Main campaign theme with restrained tension | | Nexus City defense | Modern cinematic action score with percussion, strings and brass | | Verdant Forest | Organic orchestral textures, woodwinds and evolving strings | | Thalassia crisis | Deep underwater ambience, low brass and pulsing orchestral rhythms | | Signal alignment | Three regional musical theme
+- **Prompt:** Mysterious cinematic exploration music, nexus city: the silent district in Nexus City, Verdant Forest and Thalassia, glassy synth textures, low strings, slow, curious, loopable
+
+### living_signal — Verdant Forest: The Living Signal
+- **File:** `godot-world-fracture/audio/score/m53/living_signal.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Main campaign theme with restrained tension | | Nexus City defense | Modern cinematic action score with percussion, strings and brass | | Verdant Forest | Organic orchestral textures, woodwinds and evolving strings | | Thalassia crisis | Deep underwater ambience, low brass and pulsing orchestral rhythms | | Signal alignment | Three regional musical theme
+- **Prompt:** Mysterious cinematic exploration music, verdant forest: the living signal in Nexus City, Verdant Forest and Thalassia, glassy synth textures, low strings, slow, curious, loopable
+
+### city_that_hears — Thalassia: The City That Hears
+- **File:** `godot-world-fracture/audio/score/m53/city_that_hears.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Main campaign theme with restrained tension | | Nexus City defense | Modern cinematic action score with percussion, strings and brass | | Verdant Forest | Organic orchestral textures, woodwinds and evolving strings | | Thalassia crisis | Deep underwater ambience, low brass and pulsing orchestral rhythms | | Signal alignment | Three regional musical theme
+- **Prompt:** Cinematic tension, thalassia: the city that hears in Nexus City, Verdant Forest and Thalassia, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### convergence_engine — The Three Signals Converge
+- **File:** `godot-world-fracture/audio/score/m53/convergence_engine.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Main campaign theme with restrained tension | | Nexus City defense | Modern cinematic action score with percussion, strings and brass | | Verdant Forest | Organic orchestral textures, woodwinds and evolving strings | | Thalassia crisis | Deep underwater ambience, low brass and pulsing orchestral rhythms | | Signal alignment | Three regional musical theme
+- **Prompt:** Epic cinematic boss battle music, the three signals converge in Nexus City, Verdant Forest and Thalassia, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### not_one_voice — The World Is Not One Voice
+- **File:** `godot-world-fracture/audio/score/m53/not_one_voice.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Main campaign theme with restrained tension | | Nexus City defense | Modern cinematic action score with percussion, strings and brass | | Verdant Forest | Organic orchestral textures, woodwinds and evolving strings | | Thalassia crisis | Deep underwater ambience, low brass and pulsing orchestral rhythms | | Signal alignment | Three regional musical theme
+- **Prompt:** Mysterious cinematic exploration music, the world is not one voice in Nexus City, Verdant Forest and Thalassia, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 54 — The People Left Outside
+
+### left_outside — Outside the Protection
+- **File:** `godot-world-fracture/audio/score/m54/left_outside.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Wastelands theme with low strings and restrained percussion | | Desert crossing | Cinematic adventure score with rhythmic percussion and expansive brass | | Settlement exploration | Warm acoustic textures and understated orchestral ambience | | Rebel confrontation | Tense strings and restrained low percussion | | Settlement assault | Full hybrid action s
+- **Prompt:** Mysterious cinematic exploration music, outside the protection in The western Wastelands, glassy synth textures, low strings, slow, curious, loopable
+
+### crossing_wastelands — Crossing the Wastelands
+- **File:** `godot-world-fracture/audio/score/m54/crossing_wastelands.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Wastelands theme with low strings and restrained percussion | | Desert crossing | Cinematic adventure score with rhythmic percussion and expansive brass | | Settlement exploration | Warm acoustic textures and understated orchestral ambience | | Rebel confrontation | Tense strings and restrained low percussion | | Settlement assault | Full hybrid action s
+- **Prompt:** Cinematic tension, crossing the wastelands in The western Wastelands, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### the_settlement — The Settlement
+- **File:** `godot-world-fracture/audio/score/m54/the_settlement.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Wastelands theme with low strings and restrained percussion | | Desert crossing | Cinematic adventure score with rhythmic percussion and expansive brass | | Settlement exploration | Warm acoustic textures and understated orchestral ambience | | Rebel confrontation | Tense strings and restrained low percussion | | Settlement assault | Full hybrid action s
+- **Prompt:** Cinematic tension, the settlement in The western Wastelands, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### station_assault — The Monitoring Station Assault
+- **File:** `godot-world-fracture/audio/score/m54/station_assault.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Wastelands theme with low strings and restrained percussion | | Desert crossing | Cinematic adventure score with rhythmic percussion and expansive brass | | Settlement exploration | Warm acoustic textures and understated orchestral ambience | | Rebel confrontation | Tense strings and restrained low percussion | | Settlement assault | Full hybrid action s
+- **Prompt:** Driving hybrid orchestral combat music, the monitoring station assault in The western Wastelands, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### exclusion_marshal — The Exclusion Marshal
+- **File:** `godot-world-fracture/audio/score/m54/exclusion_marshal.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Wastelands theme with low strings and restrained percussion | | Desert crossing | Cinematic adventure score with rhythmic percussion and expansive brass | | Settlement exploration | Warm acoustic textures and understated orchestral ambience | | Rebel confrontation | Tense strings and restrained low percussion | | Settlement assault | Full hybrid action s
+- **Prompt:** Epic cinematic boss battle music, the exclusion marshal in The western Wastelands, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### place_on_map — A Place on the Map
+- **File:** `godot-world-fracture/audio/score/m54/place_on_map.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Wastelands theme with low strings and restrained percussion | | Desert crossing | Cinematic adventure score with rhythmic percussion and expansive brass | | Settlement exploration | Warm acoustic textures and understated orchestral ambience | | Rebel confrontation | Tense strings and restrained low percussion | | Settlement assault | Full hybrid action s
+- **Prompt:** Mysterious cinematic exploration music, a place on the map in The western Wastelands, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 55 — The False Authority
+
+### false_authority — A Stolen Decision
+- **File:** `godot-world-fracture/audio/score/m55/false_authority.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Dark Ascendancy motif blended with the campaign theme | | Blacksite infiltration | Tense orchestral strings, low percussion and restrained electronic textures | | Research laboratories | Mechanical rhythmic textures with unsettling orchestral undertones | | Experiment activation | Rising brass and layered choir | | False Arbiter introduction | Heavy cine
+- **Prompt:** Mysterious cinematic exploration music, a stolen decision in Obsidian Reach — the blacksite, glassy synth textures, low strings, slow, curious, loopable
+
+### infiltration — Infiltration
+- **File:** `godot-world-fracture/audio/score/m55/infiltration.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Dark Ascendancy motif blended with the campaign theme | | Blacksite infiltration | Tense orchestral strings, low percussion and restrained electronic textures | | Research laboratories | Mechanical rhythmic textures with unsettling orchestral undertones | | Experiment activation | Rising brass and layered choir | | False Arbiter introduction | Heavy cine
+- **Prompt:** Cinematic tension, infiltration in Obsidian Reach — the blacksite, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### artificial_archive — The Artificial Archive
+- **File:** `godot-world-fracture/audio/score/m55/artificial_archive.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Dark Ascendancy motif blended with the campaign theme | | Blacksite infiltration | Tense orchestral strings, low percussion and restrained electronic textures | | Research laboratories | Mechanical rhythmic textures with unsettling orchestral undertones | | Experiment activation | Rising brass and layered choir | | False Arbiter introduction | Heavy cine
+- **Prompt:** Mysterious cinematic exploration music, the artificial archive in Obsidian Reach — the blacksite, glassy synth textures, low strings, slow, curious, loopable
+
+### false_arbiter — The False Arbiter
+- **File:** `godot-world-fracture/audio/score/m55/false_arbiter.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Dark Ascendancy motif blended with the campaign theme | | Blacksite infiltration | Tense orchestral strings, low percussion and restrained electronic textures | | Research laboratories | Mechanical rhythmic textures with unsettling orchestral undertones | | Experiment activation | Rising brass and layered choir | | False Arbiter introduction | Heavy cine
+- **Prompt:** Epic cinematic boss battle music, the false arbiter in Obsidian Reach — the blacksite, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### hidden_recording — The Hidden Recording
+- **File:** `godot-world-fracture/audio/score/m55/hidden_recording.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Dark Ascendancy motif blended with the campaign theme | | Blacksite infiltration | Tense orchestral strings, low percussion and restrained electronic textures | | Research laboratories | Mechanical rhythmic textures with unsettling orchestral undertones | | Experiment activation | Rising brass and layered choir | | False Arbiter introduction | Heavy cine
+- **Prompt:** Mysterious cinematic exploration music, the hidden recording in Obsidian Reach — the blacksite, glassy synth textures, low strings, slow, curious, loopable
+
+### project_dominion — Project Dominion
+- **File:** `godot-world-fracture/audio/score/m55/project_dominion.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Dark Ascendancy motif blended with the campaign theme | | Blacksite infiltration | Tense orchestral strings, low percussion and restrained electronic textures | | Research laboratories | Mechanical rhythmic textures with unsettling orchestral undertones | | Experiment activation | Rising brass and layered choir | | False Arbiter introduction | Heavy cine
+- **Prompt:** Mysterious cinematic exploration music, project dominion in Obsidian Reach — the blacksite, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 56 — The Three Dominion Sites
+
+### dominion_sites — Three Points on the Map
+- **File:** `godot-world-fracture/audio/score/m56/dominion_sites.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Project Dominion motif with low orchestral strings | | Site Alpha | Mechanical orchestral rhythm, industrial percussion | | Site Beta | Heavy brass, deep percussion and tense strings | | Site Gamma | Escalating military action score | | Siege Architect introduction | Massive brass and choir | | Boss phases | Dynamic hybrid orchestral score with escalatin
+- **Prompt:** Mysterious cinematic exploration music, three points on the map in Project Dominion — Sites Alpha, Beta and Gamma, glassy synth textures, low strings, slow, curious, loopable
+
+### archive_factory — Site Alpha — The Archive Factory
+- **File:** `godot-world-fracture/audio/score/m56/archive_factory.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Project Dominion motif with low orchestral strings | | Site Alpha | Mechanical orchestral rhythm, industrial percussion | | Site Beta | Heavy brass, deep percussion and tense strings | | Site Gamma | Escalating military action score | | Siege Architect introduction | Massive brass and choir | | Boss phases | Dynamic hybrid orchestral score with escalatin
+- **Prompt:** Driving hybrid orchestral combat music, site alpha — the archive factory in Project Dominion — Sites Alpha, Beta and Gamma, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### crucible — Site Beta — The Crucible
+- **File:** `godot-world-fracture/audio/score/m56/crucible.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Project Dominion motif with low orchestral strings | | Site Alpha | Mechanical orchestral rhythm, industrial percussion | | Site Beta | Heavy brass, deep percussion and tense strings | | Site Gamma | Escalating military action score | | Siege Architect introduction | Massive brass and choir | | Boss phases | Dynamic hybrid orchestral score with escalatin
+- **Prompt:** Driving hybrid orchestral combat music, site beta — the crucible in Project Dominion — Sites Alpha, Beta and Gamma, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### synchronization_tower — Site Gamma — The Synchronization Tower
+- **File:** `godot-world-fracture/audio/score/m56/synchronization_tower.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Project Dominion motif with low orchestral strings | | Site Alpha | Mechanical orchestral rhythm, industrial percussion | | Site Beta | Heavy brass, deep percussion and tense strings | | Site Gamma | Escalating military action score | | Siege Architect introduction | Massive brass and choir | | Boss phases | Dynamic hybrid orchestral score with escalatin
+- **Prompt:** Cinematic tension, site gamma — the synchronization tower in Project Dominion — Sites Alpha, Beta and Gamma, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### siege_architect — Dominion Siege Architect
+- **File:** `godot-world-fracture/audio/score/m56/siege_architect.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Project Dominion motif with low orchestral strings | | Site Alpha | Mechanical orchestral rhythm, industrial percussion | | Site Beta | Heavy brass, deep percussion and tense strings | | Site Gamma | Escalating military action score | | Siege Architect introduction | Massive brass and choir | | Boss phases | Dynamic hybrid orchestral score with escalatin
+- **Prompt:** Epic cinematic boss battle music, dominion siege architect in Project Dominion — Sites Alpha, Beta and Gamma, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### foundation_remains — The Foundation Remains
+- **File:** `godot-world-fracture/audio/score/m56/foundation_remains.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Project Dominion motif with low orchestral strings | | Site Alpha | Mechanical orchestral rhythm, industrial percussion | | Site Beta | Heavy brass, deep percussion and tense strings | | Site Gamma | Escalating military action score | | Siege Architect introduction | Massive brass and choir | | Boss phases | Dynamic hybrid orchestral score with escalatin
+- **Prompt:** Mysterious cinematic exploration music, the foundation remains in Project Dominion — Sites Alpha, Beta and Gamma, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 57 — The City Beneath the Black Glass
+
+### black_glass — The Sealed City
+- **File:** `godot-world-fracture/audio/score/m57/black_glass.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Dark atmospheric orchestral score with low strings | | Surface exploration | Minimal piano, distant choir and subtle environmental textures | | Lower city | Suspenseful strings and restrained electronic ambience | | Memory reconstruction | Emotional orchestral themes with fragmented musical motifs | | Glassbound Sovereign introduction | Deep choir, low b
+- **Prompt:** Mysterious cinematic exploration music, the sealed city in Veyra — the sealed city, glassy synth textures, low strings, slow, curious, loopable
+
+### empty_streets — The Empty Streets
+- **File:** `godot-world-fracture/audio/score/m57/empty_streets.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Dark atmospheric orchestral score with low strings | | Surface exploration | Minimal piano, distant choir and subtle environmental textures | | Lower city | Suspenseful strings and restrained electronic ambience | | Memory reconstruction | Emotional orchestral themes with fragmented musical motifs | | Glassbound Sovereign introduction | Deep choir, low b
+- **Prompt:** Mysterious cinematic exploration music, the empty streets in Veyra — the sealed city, glassy synth textures, low strings, slow, curious, loopable
+
+### lower_city — The Lower City
+- **File:** `godot-world-fracture/audio/score/m57/lower_city.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Dark atmospheric orchestral score with low strings | | Surface exploration | Minimal piano, distant choir and subtle environmental textures | | Lower city | Suspenseful strings and restrained electronic ambience | | Memory reconstruction | Emotional orchestral themes with fragmented musical motifs | | Glassbound Sovereign introduction | Deep choir, low b
+- **Prompt:** Driving hybrid orchestral combat music, the lower city in Veyra — the sealed city, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### veyra_remembers — The City Remembers
+- **File:** `godot-world-fracture/audio/score/m57/veyra_remembers.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Dark atmospheric orchestral score with low strings | | Surface exploration | Minimal piano, distant choir and subtle environmental textures | | Lower city | Suspenseful strings and restrained electronic ambience | | Memory reconstruction | Emotional orchestral themes with fragmented musical motifs | | Glassbound Sovereign introduction | Deep choir, low b
+- **Prompt:** Restrained emotional cinematic underscore, the city remembers in Veyra — the sealed city, soft strings and piano, slow, loopable
+
+### glassbound_sovereign — The Glassbound Sovereign
+- **File:** `godot-world-fracture/audio/score/m57/glassbound_sovereign.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Dark atmospheric orchestral score with low strings | | Surface exploration | Minimal piano, distant choir and subtle environmental textures | | Lower city | Suspenseful strings and restrained electronic ambience | | Memory reconstruction | Emotional orchestral themes with fragmented musical motifs | | Glassbound Sovereign introduction | Deep choir, low b
+- **Prompt:** Epic cinematic boss battle music, the glassbound sovereign in Veyra — the sealed city, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### first_respondent_57 — The First Respondent
+- **File:** `godot-world-fracture/audio/score/m57/first_respondent_57.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Dark atmospheric orchestral score with low strings | | Surface exploration | Minimal piano, distant choir and subtle environmental textures | | Lower city | Suspenseful strings and restrained electronic ambience | | Memory reconstruction | Emotional orchestral themes with fragmented musical motifs | | Glassbound Sovereign introduction | Deep choir, low b
+- **Prompt:** Mysterious cinematic exploration music, the first respondent in Veyra — the sealed city, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 58 — The First Respondent
+
+### broken_horizon — The Broken Horizon
+- **File:** `godot-world-fracture/audio/score/m58/broken_horizon.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Expansive orchestral exploration theme with distant choir | | Broken Meridian | Atmospheric strings, deep percussion and evolving brass | | Observation trials | Minimal music that responds to puzzle progress | | First transmission | Gentle piano, strings and restrained choir | | Warden introduction | Grand orchestral brass and percussion | | Boss combat 
+- **Prompt:** Mysterious cinematic exploration music, the broken horizon in The Observatory — the Broken Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+### broken_meridian — The Broken Meridian
+- **File:** `godot-world-fracture/audio/score/m58/broken_meridian.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Expansive orchestral exploration theme with distant choir | | Broken Meridian | Atmospheric strings, deep percussion and evolving brass | | Observation trials | Minimal music that responds to puzzle progress | | First transmission | Gentle piano, strings and restrained choir | | Warden introduction | Grand orchestral brass and percussion | | Boss combat 
+- **Prompt:** Cinematic tension, the broken meridian in The Observatory — the Broken Meridian, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### observation_trials — The Observation Trials
+- **File:** `godot-world-fracture/audio/score/m58/observation_trials.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Expansive orchestral exploration theme with distant choir | | Broken Meridian | Atmospheric strings, deep percussion and evolving brass | | Observation trials | Minimal music that responds to puzzle progress | | First transmission | Gentle piano, strings and restrained choir | | Warden introduction | Grand orchestral brass and percussion | | Boss combat 
+- **Prompt:** Mysterious cinematic exploration music, the observation trials in The Observatory — the Broken Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+### original_transmission — The Original Transmission
+- **File:** `godot-world-fracture/audio/score/m58/original_transmission.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Expansive orchestral exploration theme with distant choir | | Broken Meridian | Atmospheric strings, deep percussion and evolving brass | | Observation trials | Minimal music that responds to puzzle progress | | First transmission | Gentle piano, strings and restrained choir | | Warden introduction | Grand orchestral brass and percussion | | Boss combat 
+- **Prompt:** Mysterious cinematic exploration music, the original transmission in The Observatory — the Broken Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+### first_response_warden — The First Response Warden
+- **File:** `godot-world-fracture/audio/score/m58/first_response_warden.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Expansive orchestral exploration theme with distant choir | | Broken Meridian | Atmospheric strings, deep percussion and evolving brass | | Observation trials | Minimal music that responds to puzzle progress | | First transmission | Gentle piano, strings and restrained choir | | Warden introduction | Grand orchestral brass and percussion | | Boss combat 
+- **Prompt:** Epic cinematic boss battle music, the first response warden in The Observatory — the Broken Meridian, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### novas_reaction — NOVA's Reaction
+- **File:** `godot-world-fracture/audio/score/m58/novas_reaction.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Expansive orchestral exploration theme with distant choir | | Broken Meridian | Atmospheric strings, deep percussion and evolving brass | | Observation trials | Minimal music that responds to puzzle progress | | First transmission | Gentle piano, strings and restrained choir | | Warden introduction | Grand orchestral brass and percussion | | Boss combat 
+- **Prompt:** Mysterious cinematic exploration music, nova's reaction in The Observatory — the Broken Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+### response_continues — The Response Continues
+- **File:** `godot-world-fracture/audio/score/m58/response_continues.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening | Expansive orchestral exploration theme with distant choir | | Broken Meridian | Atmospheric strings, deep percussion and evolving brass | | Observation trials | Minimal music that responds to puzzle progress | | First transmission | Gentle piano, strings and restrained choir | | Warden introduction | Grand orchestral brass and percussion | | Boss combat 
+- **Prompt:** Mysterious cinematic exploration music, the response continues in The Observatory — the Broken Meridian, glassy synth textures, low strings, slow, curious, loopable
 

@@ -83,23 +83,25 @@ const PEOPLE := [
 		"outfit": "npc-swat", "tier": 3, "needs": "story_only", "schedule": [[10, 14, "precinct", "work"]] },
 	{ "id": "cole", "name": "Captain Adrian Cole", "age": 33, "body": "male", "build": "athletic", "job": "Haven-01 captain", "personality": "warm",
 		"outfit": "olive-utility", "tier": 3, "needs": "story_only", "schedule": [[8, 18, "plaza", "work"]] },
-	# the main story from Mission 8 (tools/campaign/story/): out on the avenue once their mission is done
+	# the main story from Mission 8 (tools/campaign/story/): out on the avenue once their mission is done. Dec 6: Ilyra Sen
+	# is the researcher rescued in Mission 15; the older story's people (Auren, Nyx, Goliath, Cipher, Oda, Vesper) wait for
+	# Chapter 4's end, since the owner's new Missions 11–37 no longer introduce them
 	# (`needs` "aftershock_done:<mission>"), away while the story has them elsewhere (`away`: [[from, back], …], back ""
 	# = for good)
-	{ "id": "ilyra", "name": "Ilyra Sen", "age": 40, "body": "female", "build": "slim", "job": "Voice of the Concord", "personality": "warm",
-		"outfit": "npc-summer", "tier": 3, "needs": "aftershock_done:12", "schedule": [[6, 11, "plaza", "work"]] },
+	{ "id": "ilyra", "name": "Ilyra Sen", "age": 40, "body": "female", "build": "slim", "job": "Fracture researcher", "personality": "warm",
+		"outfit": "npc-summer", "tier": 3, "needs": "aftershock_done:15", "schedule": [[6, 11, "plaza", "work"]] },
 	{ "id": "auren", "name": "Auren Thale", "age": 70, "body": "male", "build": "heavy", "job": "First Cartographer", "personality": "cynical",
-		"outfit": "npc-elder", "tier": 3, "needs": "aftershock_done:17", "schedule": [[14, 20, "cafe", "work"]] },
+		"outfit": "npc-elder", "tier": 3, "needs": "aftershock_done:37", "schedule": [[14, 20, "cafe", "work"]] },
 	{ "id": "nyx", "name": "Nyx", "age": 27, "body": "female", "build": "slim", "job": "Free Operator tracker", "personality": "cynical",
-		"outfit": "npc-hunter", "tier": 3, "needs": "aftershock_done:11", "schedule": [[19, 3, "plaza", "patrol"]] },
+		"outfit": "npc-hunter", "tier": 3, "needs": "aftershock_done:37", "schedule": [[19, 3, "plaza", "patrol"]] },
 	{ "id": "goliath", "name": "Marcus \"Goliath\" Reyes", "age": 34, "body": "male", "build": "heavy", "job": "Frontier Defense heavy", "personality": "warm",
-		"outfit": "npc-swat", "tier": 3, "needs": "aftershock_done:14", "beat": [-20.0, 20.0], "schedule": [[7, 15, "precinct", "patrol"]] },
+		"outfit": "npc-swat", "tier": 3, "needs": "aftershock_done:37", "beat": [-20.0, 20.0], "schedule": [[7, 15, "precinct", "patrol"]] },
 	{ "id": "cipher", "name": "Ari \"Cipher\" Volk", "age": 30, "body": "male", "build": "slim", "job": "Ascendancy defector", "personality": "proud",
 		"outfit": "npc-leather", "tier": 3, "needs": "aftershock_done:15", "schedule": [[11, 18, "cafe", "work"]] },
 	{ "id": "crane", "name": "Prefect Lysander Crane", "age": 52, "body": "male", "build": "slim", "job": "Ascendancy prefect", "personality": "proud",
 		"outfit": "npc-beige-suit", "tier": 3, "needs": "aftershock_done:08", "schedule": [[12, 17, "plaza", "work"]] },
 	{ "id": "oda", "name": "Chief Oda", "age": 58, "body": "female", "build": "heavy", "job": "Depth Engineers chief", "personality": "gruff",
-		"outfit": "npc-engineer", "tier": 3, "needs": "aftershock_done:30", "schedule": [[6, 10, "garage", "work"]] },
+		"outfit": "npc-engineer", "tier": 3, "needs": "aftershock_done:37", "schedule": [[6, 10, "garage", "work"]] },
 	{ "id": "gloria", "name": "Gloria Haynes", "age": 52, "body": "female", "build": "heavy", "job": "construction foreman", "personality": "gruff",
 		"outfit": "olive-utility", "schedule": [[7, 16, "descent", "work"]] },
 ]
@@ -123,7 +125,7 @@ const NEON_PLACES := {
 ## Neon City wakes up at night: racers, the casino, the night market, hackers; the law works both shifts
 const NEON := [
 	{ "id": "vesper", "name": "Vesper", "age": 35, "body": "female", "build": "slim", "job": "fixer and information broker", "personality": "chatty",
-		"outfit": "npc-leather", "tier": 3, "needs": "aftershock_done:18", "schedule": [[20, 4, "market", "work"]] },
+		"outfit": "npc-leather", "tier": 3, "needs": "aftershock_done:37", "schedule": [[20, 4, "market", "work"]] },
 	{ "id": "kai", "name": "Kai “Redline” Tanaka", "age": 27, "body": "male", "build": "athletic", "job": "street racer", "personality": "proud",
 		"outfit": "midnight-varsity", "schedule": [[20, 4, "garage", "work"]] },
 	{ "id": "vex", "name": "Vex Morales", "age": 30, "body": "female", "build": "heavy", "job": "casino door", "personality": "gruff",
