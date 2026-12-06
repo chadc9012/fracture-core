@@ -51,8 +51,14 @@ func _ready() -> void:
 				var q := Vector2(x, z) + down * 8.0
 				if y - r.ground(q.x, q.y) < 1.5:
 					gentle += 1
-				# 20 m out, the bed is still shallow (the turquoise shelf)
-				var o := Vector2(x, z) + down * 20.0
+				# 15 m past the waterline (walked down to it, the berm and the swash slope between), the bed is still
+				# shallow (the turquoise shelf)
+				var o := Vector2(x, z)
+				for step in 30:
+					if r.over_water(o.x, o.y):
+						break
+					o += down * 2.0
+				o += down * 15.0
 				if r.over_water(o.x, o.y) and r.ground(o.x, o.y) > water - 3.0:
 					shelf += 1
 				if r.surface(x, z) == "step_sand":

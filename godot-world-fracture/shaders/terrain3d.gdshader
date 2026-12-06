@@ -318,12 +318,19 @@ void fragment() {
 		float shell = step(0.993, hash2(floor(w * 4.0))) * (1.0 - smoothstep(0.1, 0.3, length(fract(w * 4.0) - 0.5)));
 		sc = mix(sc, vec3(0.97, 0.94, 0.9), shell * 0.6);
 		float rel = wy - water_y;
-		float swash = 0.09 + 0.07 * sin(TIME * 0.5 + vnoise(w * 0.04) * 6.0) + 0.03 * sin(TIME * 1.3 + w.x * 0.05);
+		// the owner's shoreline notes (Dec 5): the swash runs up and drains back (noise-warped, so the edge is a wavy line,
+		// not a level ring); just under it the sand is soaked, dark and glossy enough to mirror the sky (roughness 0.12–
+		// 0.30); above, a damp band to ~0.8 m drying in patches; the dry sand stays matte (0.85+)
+		float warp = vnoise(w * 0.09 + vec2(TIME * 0.05, 0.0)) * 0.16 + vnoise(w * 0.4) * 0.05;
+		float swash = 0.07 + 0.11 * (0.5 + 0.5 * sin(TIME * 0.45 + vnoise(w * 0.03) * 6.0)) + warp;
 		float wetv = 1.0 - smoothstep(swash, swash + wet_band_height, rel);
 		sc = mix(sc, sc * wet_tint_mult, wetv);
-		// the damp a little higher up, drying in patches
-		float damp = (1.0 - smoothstep(swash + 0.2, swash + 0.55, rel)) * smoothstep(0.35, 0.65, vnoise(w * 0.3));
-		sc *= 1.0 - 0.1 * damp;
+		float damp = (1.0 - smoothstep(swash + wet_band_height, 0.8, rel)) * smoothstep(0.3, 0.7, vnoise(w * 0.3) + 0.25);
+		sc *= 1.0 - 0.14 * damp;
+		// the swash's foam edge: a thin, continuous, noise-wobbled line where the run-up stops, fading as it drains
+		float edge = 1.0 - smoothstep(0.0, 0.035 + 0.02 * vnoise(w * 2.0), abs(rel - swash));
+		float fresh = 0.5 + 0.5 * cos(TIME * 0.45 + vnoise(w * 0.03) * 6.0);
+		sc = mix(sc, vec3(0.94, 0.96, 0.97) / max(tint, vec3(0.3)), edge * (0.35 + 0.5 * fresh) * smoothstep(0.2, 0.6, vnoise(w * 1.3 + 4.0) + 0.3));
 		// caustics on the sand under the clear shallows (the owner's ocean pictures): the sun's light network, moving
 		if (rel < 0.0) {
 			float ca = vnoise(w * 0.85 + vec2(TIME * 0.35, TIME * 0.2));
@@ -332,7 +339,7 @@ void fragment() {
 			sc += vec3(0.55, 0.62, 0.6) * caust * (1.0 - smoothstep(0.0, 4.5, -rel)) * 0.6;
 		}
 		c = mix(c, sc, sand);
-		rough = mix(rough, mix(0.92, 0.16, wetv), sand);
+		rough = mix(rough, mix(mix(0.9, 0.55, damp), 0.18, wetv), sand);
 	}
 	if (detail_on > 0.0 && sea < 0.5) {
 		int layer = 4;

@@ -931,6 +931,10 @@ func _process(dt: float) -> void:
 	WetNight.follow(_rain, cam)
 	if not operator or not controls:
 		return
+	if style == "coast":
+		# Ocean Drive's surf (owner's notes, Dec 5): louder the nearer the water you walk
+		var near := clampf((operator.position.x - (ROAD_W * 0.5 + WALK_W)) / CoastFront.SAND_W, 0.0, 1.0)
+		Sound.loop("surf", "beach_surf", lerpf(-20.0, -8.0, near) if operator.position.x > -ROAD_W else -28.0)
 	if cel:
 		cel.on = cel_forced or in_black_market() or (life != null and life.busy()) or (skate != null and skate.busy())
 	if mall_overlay or casino_overlay or condo_overlay or sports_overlay or garage_overlay or inventory_overlay or shop_overlay:
@@ -3380,6 +3384,7 @@ func sound_off() -> void:
 
 func _exit_tree() -> void:
 	sound_off()
+	Sound.loop_stop("surf")
 
 ## your own car (driven out of the garage) takes damage when it hits something above this speed (m/s); armour cuts it
 ## (facility.gd damage_through) and the garage repairs it

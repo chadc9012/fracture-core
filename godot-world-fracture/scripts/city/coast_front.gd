@@ -32,8 +32,9 @@ static func build(s: Node, k: int, root: Node3D) -> void:
 	# --- the sand: a gentle slope from the wall's foot to the waterline and on under the water
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var xs := [0.0, 4.0, 14.0, 30.0, SAND_W - 8.0, SAND_W, SAND_W + 20.0, SAND_W + 60.0, SAND_W + 140.0]
-	var ys := [0.0, -0.15, -0.45, -0.85, WATER_Y + 0.25, WATER_Y - 0.05, WATER_Y - 1.4, WATER_Y - 4.0, WATER_Y - 12.0]
+	# the dry beach, the berm's face (a step down a few metres above the tide line), the swash slope, the shelf
+	var xs := [0.0, 4.0, 14.0, 30.0, SAND_W - 14.0, SAND_W - 9.0, SAND_W, SAND_W + 20.0, SAND_W + 60.0, SAND_W + 140.0]
+	var ys := [0.0, -0.15, -0.45, -0.7, -0.88, WATER_Y + 0.22, WATER_Y - 0.05, WATER_Y - 1.4, WATER_Y - 4.0, WATER_Y - 12.0]
 	for i in xs.size() - 1:
 		var x0: float = half + 0.6 + xs[i]
 		var x1: float = half + 0.6 + xs[i + 1]
@@ -219,16 +220,22 @@ void fragment() {
 	float pits = smoothstep(0.75, 0.9, vn(w * 1.3)) * 0.06;
 	vec3 c = sand * (0.95 + 0.04 * ripple + 0.08 * (grain - 0.5) - pits);
 	float rel = wp.y - water_y;
-	float swash = 0.08 + 0.06 * sin(TIME * 0.5 + vn(w * 0.04) * 6.0);
+	float warp = vn(w * 0.09 + vec2(TIME * 0.05, 0.0)) * 0.16 + vn(w * 0.4) * 0.05;
+	float swash = 0.07 + 0.11 * (0.5 + 0.5 * sin(TIME * 0.45 + vn(w * 0.03) * 6.0)) + warp;
 	float wet = 1.0 - smoothstep(swash, swash + 0.22, rel);
 	c = mix(c, c * vec3(0.66, 0.63, 0.6), wet);
+	float damp = (1.0 - smoothstep(swash + 0.22, 0.8, rel)) * smoothstep(0.3, 0.7, vn(w * 0.3) + 0.25);
+	c *= 1.0 - 0.14 * damp;
+	float edge = 1.0 - smoothstep(0.0, 0.035 + 0.02 * vn(w * 2.0), abs(rel - swash));
+	float fresh = 0.5 + 0.5 * cos(TIME * 0.45 + vn(w * 0.03) * 6.0);
+	c = mix(c, vec3(0.94, 0.96, 0.97), edge * (0.35 + 0.5 * fresh) * smoothstep(0.2, 0.6, vn(w * 1.3 + 4.0) + 0.3));
 	if (rel < 0.0) {
 		float ca = vn(w * 0.85 + vec2(TIME * 0.35, TIME * 0.2));
 		float cb = vn(w * 1.1 - vec2(TIME * 0.27, -TIME * 0.31) + 3.7);
 		c += vec3(0.5, 0.58, 0.56) * pow(1.0 - abs(ca - cb) * 2.0, 6.0) * (1.0 - smoothstep(0.0, 4.0, -rel)) * 0.6;
 	}
 	ALBEDO = c;
-	ROUGHNESS = mix(0.95, 0.2, wet);
+	ROUGHNESS = mix(mix(0.9, 0.55, damp), 0.18, wet);
 }
 """
 	var m := ShaderMaterial.new()
