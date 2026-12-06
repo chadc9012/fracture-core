@@ -26,6 +26,8 @@ static func active() -> bool:
 func _ready() -> void:
 	if not active():
 		return
+	if integrated():
+		_light_viewport(get_tree().root)
 	get_tree().node_added.connect(_on_node)
 	_walk(get_tree().root)
 
@@ -35,7 +37,10 @@ func _walk(n: Node) -> void:
 		_walk(c)
 
 func _on_node(n: Node) -> void:
-	if n is WorldEnvironment:
+	if n is SubViewport and integrated():
+		# after its host has set it up (Data.tune_viewport / Phone.fit_viewport run right after creating it)
+		get_tree().process_frame.connect(_light_viewport.bind(n), CONNECT_ONE_SHOT)
+	elif n is WorldEnvironment:
 		# scenes often set the environment right after adding the node: look the next frame
 		_upgrade_we.call_deferred(n)
 	elif n is Camera3D:
@@ -87,6 +92,20 @@ func _fill(sun: DirectionalLight3D) -> void:
 	f.rotation_degrees = Vector3(-20.0, sun.rotation_degrees.y + 180.0, 0.0)
 	p.add_child(f)
 	fills += 1
+
+## an Intel GPU (the owner's Iris Plus) lost its device drawing the city at full 1080p with 4x MSAA (Mac shots, Dec 6;
+## 720p was fine): TAA instead of MSAA, and the 3D at 70 % upscaled with FSR 2 — the console way of holding the frame
+## rate; the HUD stays sharp
+func _light_viewport(vp: Viewport) -> void:
+	if not is_instance_valid(vp):
+		return
+	vp.msaa_3d = Viewport.MSAA_DISABLED
+	vp.use_taa = false   # FSR 2 does its own temporal anti-aliasing
+	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2
+	vp.scaling_3d_scale = 0.7
+	light_viewports += 1
+
+var light_viewports := 0
 
 ## bring one Environment up to the current-generation look (idempotent: a second call changes nothing)
 func upgrade(env: Environment) -> void:
