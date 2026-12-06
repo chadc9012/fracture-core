@@ -56,9 +56,12 @@ func _initialize() -> void:
 			bad += 1
 		last_bonus = b
 	ok(bad == 0, "each weapon once, by a real story mission, epics first, slots alternate, power climbs")
-	ok(per_chapter.size() == 9 and per_chapter.values().all(func(n): return n >= 2 and n <= 3), "every one of the 9 chapters pays two or three")
-	ok(MW.bonus("06") == 10 and MW.bonus("70") > MW.bonus("12") and MW.bonus("70") <= 50, "the last weapon is the strongest, within a boss drop's band")
-	ok(MW.weapon_of("06") == "cat-phase-katana" and MW.mission_of("cat-solara-blade") == "70" and MW.weapon_of("07") == "", "lookups both ways")
+	var chapters := {}
+	for m in story.missions:
+		chapters[int(m.chapter[0])] = true
+	ok(per_chapter.size() == chapters.size() and per_chapter.values().all(func(n): return n >= 2 and n <= 4), "every one of the %d chapters pays two to four" % chapters.size())
+	ok(MW.bonus("06") == 10 and MW.bonus("82") > MW.bonus("12") and MW.bonus("82") <= 50, "the last weapon is the strongest, within a boss drop's band")
+	ok(MW.weapon_of("06") == "cat-phase-katana" and MW.mission_of("cat-reality-shift-carbine") == "82" and MW.weapon_of("07") == "", "lookups both ways")
 	var d := Gear.fresh()
 	var it := MW.grant(d, "06", 120.0)
 	ok(not it.is_empty() and it.name == "Phase Katana" and it.slot == "melee" and int(it.power) == 130, "a first clear pays the weapon at operator power + 10")

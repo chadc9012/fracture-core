@@ -1,11 +1,12 @@
 extends RefCounted
 ## The story's weapon rewards (Nov 28: "a balanced mission-by-mission assignment for the 22 weapon rewards that cannot currently
 ## be earned"). The catalogue's 22 mission and quest weapons that no mission paid are handed out one by one over the nine
-## chapters of the main story (data/dialogue/aftershock.json, Missions 02-70), each on the FIRST clear of its mission only:
+## chapters of the main story (data/dialogue/aftershock.json, Missions 02-82: re-spread Dec 6 over the owner's seven
+## chapters), each on the FIRST clear of its mission only:
 ##  - the four epics come first (Chapters 1-2), the eighteen exotics after, and the power they land at climbs with the story
 ##    (operator power + 10..16 for the epics, +20 rising to +49 for the exotics, so the last one is never worse than a boss drop)
-##  - two or three a chapter (2/2/2/3/2/3/2/3/3), at the mission that closes an arc and in the region's own flavour
-##    (Tidebreaker in Thalassia, Sunder of Pyrrath on the Obsidian Reach, Starfall Edge at the war before dawn...)
+##  - three a chapter, four in the last (3/3/3/3/3/3/4), in the region's own flavour where it lands (the Tidebreaker beneath
+##    Thalassia, Sunder of Pyrrath on the Obsidian Reach, the Staff of the Deepmind in the Hall of Witnesses...)
 ##  - melee and primary alternate, so a chapter never hands over two of the same slot back to back: 13 melee, 9 primary
 ## Idempotent: the item id `quest-<catalogue id>` is the key, so a save that already holds one is never paid again, and
 ## `backfill` pays any earlier clear's weapon a save is missing. Pure (a Dictionary in and out), so tests/gear can run it headless.
@@ -14,15 +15,13 @@ const Gear := preload("res://scripts/gear/gear_store.gd")
 
 ## [mission, catalogue weapon id], in story order
 const ORDER := [
-	["06", "cat-phase-katana"], ["10", "cat-skyline-longbow"],
-	["12", "cat-resonance-staff"], ["17", "cat-sunforged-blade"],
-	["20", "cat-fracture-edge"], ["24", "cat-echo-lance"],
-	["26", "cat-tidebreaker"], ["28", "cat-staff-of-the-deepmind"], ["31", "cat-tidebreaker-maul"],
-	["35", "cat-aether-rifle"], ["38", "cat-dawnbreaker-katana"],
-	["39", "cat-sunder-of-pyrrath"], ["41", "cat-sunpillar"], ["45", "cat-core-crusher"],
-	["49", "cat-whisper-of-solara"], ["52", "cat-bow-of-the-fractured-sun"],
-	["54", "cat-starfall-edge"], ["57", "cat-fracture-core-shard"], ["60", "cat-solara-spear"],
-	["63", "cat-worldsplitter"], ["66", "cat-reality-shift-carbine"], ["70", "cat-solara-blade"],
+	["06", "cat-phase-katana"], ["08", "cat-skyline-longbow"], ["10", "cat-sunforged-blade"],
+	["12", "cat-resonance-staff"], ["14", "cat-fracture-edge"], ["16", "cat-echo-lance"],
+	["19", "cat-core-crusher"], ["22", "cat-staff-of-the-deepmind"], ["25", "cat-dawnbreaker-katana"],
+	["28", "cat-starfall-edge"], ["34", "cat-aether-rifle"], ["40", "cat-tidebreaker-maul"],
+	["43", "cat-tidebreaker"], ["46", "cat-bow-of-the-fractured-sun"], ["52", "cat-solara-spear"],
+	["55", "cat-sunder-of-pyrrath"], ["57", "cat-fracture-core-shard"], ["63", "cat-solara-blade"],
+	["72", "cat-whisper-of-solara"], ["75", "cat-sunpillar"], ["79", "cat-worldsplitter"], ["82", "cat-reality-shift-carbine"],
 ]
 
 ## the twelve campaign exotics, paid by the Fracture Descent's chapters and the story bosses' first kills: [key, weapon, power bonus]
