@@ -11,6 +11,8 @@ const PUSH := 0.6             # how far (m) a part shoves a puff off
 
 var center := Vector3.ZERO
 var radius := 5.0
+var refill := REFILL          # density per second a carved puff gets back (fog banks refill slower)
+var optical := OPTICAL        # metres of full-density cloud that blind it (fog banks are far thinner than a Shroud)
 var fade := 1.0               # 1 fresh .. 0 gone (the grenade's life left)
 var puffs: Array = []         # { "pos": Vector3 (world), "r": float, "d": float }
 
@@ -32,7 +34,7 @@ func step(dt: float, wind := Vector3.ZERO, life_k := 1.0) -> void:
 	center += drift
 	for p in puffs:
 		p.pos += drift
-		p.d = minf(1.0, float(p.d) + REFILL * dt)
+		p.d = minf(1.0, float(p.d) + refill * dt)
 
 ## density of the cloud at a world point, 0..1
 func density_at(at: Vector3) -> float:
@@ -75,7 +77,7 @@ func sight_mult(a: Vector3, b: Vector3) -> float:
 	var depth := 0.0
 	for i in n:
 		depth += density_at(a.lerp(b, (float(i) + 0.5) / float(n))) * len / float(n)
-	return clampf(1.0 - depth / OPTICAL, FLOOR, 1.0)
+	return clampf(1.0 - depth / optical, FLOOR, 1.0)
 
 ## the cloud has been cleared to nothing worth drawing
 func thin() -> bool:

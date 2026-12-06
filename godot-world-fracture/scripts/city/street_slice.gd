@@ -242,6 +242,7 @@ const CAR_IDS := { "street-racer-lod.glb": "street-racer", "muscle-car-lod.glb":
 ## base 62 m/s × profile top × fleet speed, braking / acceleration from the profile; the tank pivots on the spot
 const Handling := preload("res://scripts/driving/vehicle_handling.gd")
 const VehicleSound := preload("res://scripts/audio/vehicle_sound.gd")
+const FogBanks := preload("res://scripts/combat/fog_banks.gd")
 const EngineBank := preload("res://scripts/audio/engine_bank.gd")
 static func hull_perf(id: String) -> Dictionary:
 	var kind := Handling.kind_of(id)
@@ -1634,6 +1635,31 @@ func _weather_setup() -> void:
 	_wet_check = WET_CHECK
 	_apply_wet(wet_target)
 
+## ground-fog banks you can move through (fog_banks.gd): only when the weather has fog; parted by the operator, bots and the
+## car; the enemies' sight reads them (grenades.gd folds them in with the Shroud)
+var _fog: Node3D
+func _fog_step(dt: float, fog_k: float) -> void:
+	if fog_k < FogBanks.MIN_STRENGTH and _fog == null:
+		return
+	if _fog == null:
+		_fog = FogBanks.new()
+		_fog.floor_at = func(_x: float, _z: float) -> float: return 0.0
+		world.add_child(_fog)
+		_fog.setup(operator.position, 11)
+		if gunplay and gunplay.grenades:
+			gunplay.grenades.fog = _fog
+	var me: Vector3 = driving_car.node.position if driving_car else operator.position
+	var movers: Array = []
+	var ov: Vector3 = (driving_car.forward() * float(driving_car.speed)) if driving_car else Vector3(operator.velocity.x, 0, operator.velocity.z)
+	movers.append({ "pos": me, "speed": Vector2(ov.x, ov.z).length() })
+	if enemies:
+		for e in enemies.enemies:
+			if e.target.alive():
+				var v: Vector3 = e.mover.velocity if e.mover.get("velocity") is Vector3 else Vector3.ZERO
+				movers.append({ "pos": e.mover.position, "speed": Vector2(v.x, v.z).length() })
+	var wv := WeatherRules.shader_wind(weather.shown if weather and not weather.shown.is_empty() else {}, Time.get_ticks_msec() * 0.001)
+	_fog.step(dt, fog_k, Vector3(wv.x, 0, wv.y) * wv.z * 3.0, me, movers)
+
 ## the mirror overlays on the road and both walks (night only); their strength follows the wetness
 var _wet_overlays: Array = []      # [[MeshInstance3D, ShaderMaterial, strength, base_wet]]
 func _wet_night() -> void:
@@ -1688,6 +1714,7 @@ func _weather_step(dt: float) -> void:
 		st = {}
 	if enemies:
 		enemies.sight_mult = WeatherRules.sight(st)
+	_fog_step(dt, float(st.get("fog", 0.0)))
 	if driving_car:
 		driving_car.road_grip = WeatherRules.grip(st, road_wet if not st.is_empty() else 0.0)
 		driving_car.wind_push = WeatherRules.crosswind(st)

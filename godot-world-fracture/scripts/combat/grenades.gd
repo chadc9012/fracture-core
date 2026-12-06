@@ -170,10 +170,15 @@ func in_smoke(p: Vector3) -> bool:
 			return true
 	return false
 
+## the ground-fog banks of the street (fog_banks.gd), when the weather has fog; set by the view
+var fog: Node3D = null
+
 ## the share of an enemy's sight left looking from `a` to `b` through the live smoke (1 = clear): the field's density along
 ## the line, so a lane walked through the cloud, a blast or a bullet opens it up (smoke_field.gd)
 func smoke_sight(a: Vector3, b: Vector3) -> float:
 	var k := 1.0
+	if fog != null and is_instance_valid(fog):
+		k = float(fog.sight_mult(a, b))      # the ground-fog banks (fog_banks.gd) hide the same way
 	for gr in live:
 		if gr.zone and gr.has("field"):
 			k = minf(k, float((gr.field as RefCounted).sight_mult(a, b)))
@@ -181,12 +186,16 @@ func smoke_sight(a: Vector3, b: Vector3) -> float:
 
 ## a bullet's path through any smoke
 func part_smoke_line(a: Vector3, b: Vector3) -> void:
+	if fog != null and is_instance_valid(fog):
+		fog.part_line(a, b)
 	for gr in live:
 		if gr.zone and gr.has("field"):
 			(gr.field as RefCounted).part_line(a, b, 0.8, 0.45)
 
 ## a blast (a grenade's, a rocket's) blows holes in every cloud near it
 func _on_blast(at: Vector3, radius: float, _dmg := 0.0) -> void:
+	if fog != null and is_instance_valid(fog):
+		fog.blast(at, radius)
 	if gunplay and gunplay.has_method("blast_cover"):
 		gunplay.blast_cover(at, radius, maxf(_dmg, 30.0))
 	for gr in live:
