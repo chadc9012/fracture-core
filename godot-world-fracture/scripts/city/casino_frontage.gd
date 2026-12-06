@@ -206,21 +206,27 @@ void fragment() {
 				_cyl(root, 0.025, at + Vector3(0, 0.85, 0), at + Vector3(1.2, 0.85, 0), velvet)
 	_box(root, Vector3(0.6, 1.1, 0.5), Vector3(4.6, 0.75, -4.2), _flat(Color(0.12, 0.06, 0.03), 0.4))
 	_box(root, Vector3(0.7, 0.06, 0.6), Vector3(4.6, 1.33, -4.2), gold)
-	# palms in gold planters at the corners of the front, lit from below
+	# palms in gold planters just past the canopy's ends (under it their fronds vanished into it), lit from below
 	var palm_path := "res://models/city/palm.glb"
-	for z3: float in [-half_w + 0.9, half_w - 0.9]:
+	for z3: float in [-half_w - 1.4, half_w + 1.4]:
 		_box(root, Vector3(1.4, 0.8, 1.4), Vector3(1.0, 0.4, z3), gold)
 		if ResourceLoader.exists(palm_path):
 			var palm := (load(palm_path) as PackedScene).instantiate() as Node3D
 			var holder := Node3D.new()
 			holder.add_child(palm)
 			var bb := _aabb(palm)
-			var s := 9.0 / maxf(bb.size.y, 0.01)
+			var s := 6.0 / maxf(bb.size.y, 0.01)   # below the 6.5 m canopy, so the crowns show
 			palm.scale = Vector3.ONE * s
 			palm.position = Vector3(-(bb.position.x + bb.size.x * 0.5) * s, -bb.position.y * s, -(bb.position.z + bb.size.z * 0.5) * s)
 			holder.position = Vector3(1.0, 0.8, z3)
 			holder.rotation.y = z3
 			root.add_child(holder)
+			var up := OmniLight3D.new()
+			up.position = Vector3(1.6, 1.2, z3)
+			up.light_color = Color(1.0, 0.85, 0.6)
+			up.light_energy = 2.0
+			up.omni_range = 9.0
+			root.add_child(up)
 	# --- light washing up the facade and pooling under the canopy
 	for z4: float in [-half_w * 0.6, 0.0, half_w * 0.6]:
 		var o := OmniLight3D.new()

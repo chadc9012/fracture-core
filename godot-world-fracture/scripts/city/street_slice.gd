@@ -2738,7 +2738,9 @@ func _doors() -> void:
 		holder.position = pos
 		holder.rotation.y = PI * 0.5 if side < 0 else -PI * 0.5
 		world.add_child(holder)
-		match kind:
+		# the casino's front (casino_frontage.gd) is its door: glass doors under the named canopy; no marker over it
+		var fronted := String(d.id) == "casino" and _casino_front != null
+		match kind if not fronted else "fronted":
 			"door":
 				_box(Vector3(2.2, 3.2, 0.3), Vector3(0, 1.6, -1.0), flat(Color(0.08, 0.08, 0.1), 0.5, 0.3), holder)
 				_box(Vector3(1.6, 2.6, 0.08), Vector3(0, 1.3, -0.85), _neon_mat(col * 0.6, 1.2), holder)
@@ -2772,7 +2774,7 @@ func _doors() -> void:
 			"portal":
 				# the Rift Gate: a ring standing on the walk with a live vortex in it (scripts/vfx/fx.gd)
 				holder.add_child(preload("res://scripts/vfx/fx.gd").portal(1.7, col))
-		if kind != "none":
+		if kind != "none" and not fronted:
 			var name_l := Label3D.new()
 			name_l.text = String(d.label)
 			name_l.font_size = 64

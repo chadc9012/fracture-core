@@ -463,6 +463,7 @@ func _environment() -> void:
 	env.tonemap_exposure = 1.2
 	env.ssr_enabled = Data.forward_plus()
 	env.ssao_enabled = Data.forward_plus()
+	env.ssil_enabled = Data.forward_plus()   # light bouncing off the marble, the felt and the walnut (desktop)
 	env.glow_enabled = true
 	env.glow_intensity = 1.0
 	env.glow_bloom = 0.15

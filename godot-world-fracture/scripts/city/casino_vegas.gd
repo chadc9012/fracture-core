@@ -749,7 +749,8 @@ static func _table_mesh() -> Dictionary:
 static func _pendant(c: Control, at: Vector3) -> void:
 	_models(c, PH + "modern_ceiling_lamp_01/modern_ceiling_lamp_01_1k.gltf", [Transform3D(Basis(), at)], 0.55)
 	c._box(Vector3(0.012, CEIL - at.y - 0.5, 0.012), Vector3(at.x, (CEIL + at.y + 0.5) * 0.5, at.z), _mat(c, "gold"))
-	c._light(at + Vector3(0, -0.1, 0), Color(1.0, 0.82, 0.6), 1.4, 4.5)
+	# on the strong phones and desktops the lamp casts real shadows: the chairs, chips and players on the felt
+	c._light(at + Vector3(0, -0.1, 0), Color(1.0, 0.82, 0.6), 1.4, 4.5, _shadows())
 
 static func _blackjack(c: Control, at: Vector3, yaw: float, limit: String) -> void:
 	var b := Basis(Vector3.UP, yaw)
@@ -801,6 +802,11 @@ static func _blackjack(c: Control, at: Vector3, yaw: float, limit: String) -> vo
 	_pendant(c, at + Vector3(0, 2.6, 0.1))
 	_blobs(c, [Transform3D(b, at + b * Vector3(0, 0, 0.25))], Vector2(3.6, 2.2), 0.55)
 	_spots.append([at + b * Vector3(0, 0, -0.62), yaw, "work_counter", "dealer", ""])
+
+## real shadows from the table lamps and the showroom's key spot: the high tier only (each costs a shadow pass)
+static func _shadows() -> bool:
+	var Phone: GDScript = load("res://scripts/phone.gd")
+	return Phone.tier() == "high"
 
 static func _chip_mat(c: Control) -> Material:
 	if not _mats.has("chip"):
@@ -1236,7 +1242,7 @@ static func _showroom(c: Control, at: Vector3) -> void:
 	c._label("WIN THE NIGHTFALL GT", plinth + Vector3(0.13, 0.62, 0.13), -PI * 0.25 + PI, GOLD * 0.85, 40, 0.0055)
 	for k in 3:
 		var a2 := TAU * k / 3.0
-		c._light(at + Vector3(sin(a2) * 3.2, 4.2, cos(a2) * 3.2), Color(1.0, 0.9, 0.78), 2.0, 7.0)
+		c._light(at + Vector3(sin(a2) * 3.2, 4.2, cos(a2) * 3.2), Color(1.0, 0.9, 0.78), 2.0, 7.0, _shadows() and k == 0)
 
 ## plants and a lounge: potted palms at the aisle corners, a lounge by the doors
 static func _decor(c: Control) -> void:
