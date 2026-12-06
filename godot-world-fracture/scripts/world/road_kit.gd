@@ -79,6 +79,10 @@ static func material(style := "city", opts := {}) -> ShaderMaterial:
 	m.set_shader_parameter("seed", float(st.get("seed", 0.0)))
 	m.set_shader_parameter("night", 1.0 if bool(st.get("night", false)) else 0.0)
 	m.set_shader_parameter("dirt", 1.0 if bool(st.get("dirt", false)) else 0.0)
+	if st.has("neon"):
+		var nn: Array = st.neon
+		m.set_shader_parameter("neon_a", Vector3((nn[0] as Color).r, (nn[0] as Color).g, (nn[0] as Color).b))
+		m.set_shader_parameter("neon_b", Vector3((nn[1] as Color).r, (nn[1] as Color).g, (nn[1] as Color).b))
 	var tint: Color = st.get("tint", Color.WHITE)
 	m.set_shader_parameter("tint", Vector3(tint.r, tint.g, tint.b))
 	if bool(st.get("dirt", false)) and ResourceLoader.exists(DIR + "rocky_trail_diff.jpg"):
@@ -134,6 +138,9 @@ uniform vec3 tint = vec3(1.0);
 uniform float use_world = 0.0;
 uniform float centre_x = 0.0;
 uniform float night = 0.0;
+// the colours of the night's lights smeared in the wet (no screen-space reflections on the phone renderer)
+uniform vec3 neon_a = vec3(1.0, 0.25, 0.65);
+uniform vec3 neon_b = vec3(0.2, 0.8, 1.0);
 uniform float dirt = 0.0;
 varying vec3 wpos;
 
@@ -188,7 +195,7 @@ void fragment() {
 		rut *= 0.6 + 0.4 * fbm(vec2(x * 0.7, y * 0.2));
 		float gravel = smoothstep(0.62, 0.7, vnoise(wp * 9.0)) * smoothstep(half_w * 0.35, half_w, ax);
 		vec3 dcol = mix(earth, earth * vec3(0.55, 0.48, 0.42), rut);
-		dcol = mix(dcol, vec3(0.62, 0.6, 0.56), gravel * 0.7);
+		dcol = mix(dcol, vec3(0.55, 0.53, 0.5), gravel * 0.5);
 		if (ax > half_w) { dcol = mix(dcol, dcol * vec3(0.85, 0.95, 0.75), 0.5); }
 		float dpuddle = smoothstep(0.6, 0.72, fbm(wp * 0.08)) * wet * rut;
 		ALBEDO = dcol * mix(1.0, 0.6, clamp(wet * 0.6 + dpuddle, 0.0, 1.0));
@@ -197,8 +204,7 @@ void fragment() {
 			NORMAL_MAP = texture(grain_n, wp * 0.25).xyz;
 			NORMAL_MAP_DEPTH = 1.3 * (1.0 - rut * 0.5);
 		}
-		return;
-	}
+	} else {
 
 	// resurfaced patches: rectangles of newer, blacker asphalt with crisp seams, here and there
 	vec2 cell = vec2(floor(y / 23.0), floor((x + 40.0) / 3.5));
@@ -250,7 +256,7 @@ void fragment() {
 		float e = band(ax, half_w - 0.3 - line_w, half_w - 0.3);
 		paint = max(paint, e);
 		// a one-way carriageway's inside (left) edge line is yellow (the owner's coastal highway reference)
-		if (centre_mode > 2.5 && centre_mode < 3.5 && x < 0.0) { yel = max(yel, e); }
+		if (centre_mode > 2.5 && centre_mode < 3.5 && x > 0.0) { yel = max(yel, e); }
 	}
 	if (centre_mode > 0.5 && centre_mode < 1.5) {
 		float c = band(x, -line_w * 0.5, line_w * 0.5) * dashes(y, dash_len, gap_len);
@@ -289,12 +295,20 @@ void fragment() {
 
 	ALBEDO = col;
 	// road paint carries glass beads: at night it throws the headlights back (a faint glow keeps the lines readable)
-	EMISSION = paint_col * paint * night * 0.22;
+	EMISSION = paint_col * paint * night * 0.55;
+	// the neon's long vertical smears in the wet, strongest in the puddles: streaks down the road, swapping colour
+	if (night > 0.5 && wet > 0.0) {
+		float streak = pow(vnoise(vec2(x * 0.9, y * 0.015)), 4.0) * 1.6;
+		vec3 nc = mix(neon_a, neon_b, step(0.5, vnoise(vec2(x * 0.15 + 3.0, y * 0.004))));
+		float lamp = pow(max(0.0, sin(y * 0.105)), 18.0) * smoothstep(half_w * 0.2, half_w, ax);
+		EMISSION += (nc * streak + vec3(1.0, 0.78, 0.5) * lamp * 0.6) * (wet * 0.35 + puddle * 1.2) * 0.45;
+	}
 	ROUGHNESS = clamp(rough, 0.04, 1.0);
 	SPECULAR = mix(0.45, 0.8, damp);
 	if (has_grain > 0.5) {
 		NORMAL_MAP = mix(texture(grain_n, wp * 0.33).xyz, vec3(0.5, 0.5, 1.0), clamp(puddle * 1.2 + paint * 0.4, 0.0, 1.0));
 		NORMAL_MAP_DEPTH = 1.0;
+	}
 	}
 }
 """
