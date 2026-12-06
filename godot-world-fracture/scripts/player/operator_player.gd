@@ -7,6 +7,7 @@ const Sound := preload("res://scripts/audio/sound.gd")
 ## of the direction it walks. A chase camera (yaw, pitch, distance) follows from behind. The body's clips (idle / walk / run)
 ## follow the speed. `sprint` runs faster. Whoever owns the scene gives it `ground_at`, `obstacles` and `bounds`.
 
+const CoverRules := preload("res://scripts/combat/cover.gd")
 const Rig := preload("res://scripts/character/character_rig.gd")
 const MoveClips := preload("res://scripts/character/move_clips.gd")
 const Sovereign := preload("res://scripts/mission/sky_sovereign.gd")
@@ -280,6 +281,9 @@ var slide_t := 0.0
 var _slide_dir := Vector3.ZERO
 var _slide_v := 0.0
 var _crouch_was := false
+## take cover (Dec 5, scripts/combat/cover.gd): COVER snaps in behind the box ahead; low cover crouches, sights-up peeks
+var cover := CoverRules.new()
+var blind_fire := false      # firing while hidden behind cover: shots go wide, and the body shows more
 var _crouch_k := 0.0         # 0 standing .. 1 crouched, eased (camera and aim height)
 ## a vault or a mantle in progress: "" when none
 var traverse := ""
@@ -365,6 +369,20 @@ func _boxes_near(x: float, z: float) -> Array[AABB]:
 	if _near_at != Vector3.INF and absf(x - _near_at.x) < NEAR_R - 1.0 and absf(z - _near_at.z) < NEAR_R - 1.0:
 		return _near
 	return obstacles
+
+## COVER: snap in behind the box ahead of the aim, or step out of it again
+func toggle_cover() -> bool:
+	if cover.active:
+		cover.leave()
+		return false
+	if not parkour or not grounded:
+		return false
+	var aim := Vector3(-sin(cam_yaw), 0, -cos(cam_yaw))
+	return cover.enter(CoverRules.find(position, aim, _boxes_near(position.x, position.z)))
+
+## the share of a hit that lands on the operator from `src` (enemies.gd `_hit_operator`)
+func cover_mult(src: Vector3, melee: bool) -> float:
+	return cover.shield_mult(src, position, melee, blind_fire)
 
 ## where an enemy aims and looks for the body: the chest standing, lower crouched, lower still sliding
 func aim_y() -> float:
@@ -676,6 +694,12 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 		crouched = crouch and grounded and not (sprint and mag > 0.6 and slide_t <= 0.0)
 	else:
 		crouched = false
+	if cover.active:
+		if not cover.update(position, sprint, jump, ads_blend > 0.3) or not parkour:
+			cover.leave()
+		elif cover.forces_crouch():
+			crouched = true
+	blind_fire = cover.active and not cover.peek and combat_hold > 0.0
 	_crouch_k = move_toward(_crouch_k, 1.0 if (crouched or slide_t > 0.0) else 0.0, dt * 6.0)
 	_clock += dt
 	if fire_hold > 0.0:
@@ -832,6 +856,10 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 		grounded = false
 	velocity = Vector3(flat.x, y_vel, flat.z)
 	position = Vector3(nx, ny, nz)
+	if cover.active:
+		# held against the face: the body eases to the sit-point's depth, free to slide along the wall
+		var depth := (position - cover.point).dot(cover.normal)
+		position -= cover.normal * depth * minf(1.0, dt * 10.0)
 	# footsteps and the landing, for the operator the camera follows (walkers and bots share this mover, silently)
 	if not grounded:
 		_air_t += dt
