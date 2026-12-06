@@ -169,6 +169,7 @@ var life: Node
 var wanted_view: Node          # world/wanted_view.gd: the street's wanted level (the racing police's heat too)
 var range_spots: Array = []    # the practice dummies: shooting at them is no crime
 var street_events: Node        # world/street_events_view.gd: muggings, robberies, fights, crashes, someone down
+var activities: Node           # world/activities_view.gd: shards, stunt jumps, courier, taxi, freerun
 ## the other players in this city (online_world.gd), when online play is on
 var online: Node
 ## district streaming (district.gd): the authored slice is tile 0 and stays; the blocks either way along the avenue are
@@ -207,6 +208,7 @@ const DriveProfile = preload("res://scripts/driving/drive_profile.gd")
 const GarageState = preload("res://scripts/garage/garage_state.gd")
 const WantedView = preload("res://scripts/world/wanted_view.gd")
 const StreetEventsView = preload("res://scripts/world/street_events_view.gd")
+const ActivitiesView = preload("res://scripts/world/activities_view.gd")
 const Facility := preload("res://scripts/garage/facility.gd")
 const CarDetail := preload("res://scripts/driving/car_detail.gd")
 const Burnt := preload("res://scripts/fx/burnt.gd")
@@ -622,6 +624,11 @@ func _after_enemies() -> void:
 	street_events = StreetEventsView.new()
 	add_child(street_events)
 	street_events.setup(self)
+	# open-world activities (owner, Dec 3: part 3 of "open world"): shards, stunt jumps, courier and taxi jobs, freerun
+	activities = ActivitiesView.new()
+	add_child(activities)
+	activities.setup(self)
+	_door_spots.append_array(activities.door_spots())
 	# skate races on the sidewalks (skate_race.gd): the meet is a door spot, ENTER starts it
 	skate = SkateRace.new()
 	add_child(skate)
@@ -978,6 +985,8 @@ func _process(dt: float) -> void:
 			life.step(minf(dt, 0.05))
 		if wanted_view:
 			wanted_view.step(minf(dt, 0.05))
+		if activities:
+			activities.step(minf(dt, 0.05))
 		return
 	if life:
 		life.step(minf(dt, 0.05))
@@ -985,6 +994,8 @@ func _process(dt: float) -> void:
 		wanted_view.step(minf(dt, 0.05))
 	if street_events:
 		street_events.step(minf(dt, 0.05))
+	if activities:
+		activities.step(minf(dt, 0.05))
 	if npcs:
 		npcs.step(minf(dt, 0.05))
 		if npcs.busy:
@@ -2796,6 +2807,10 @@ func come_up_at(p: Vector3) -> void:
 	controls.toast("METRO · %s" % ("SOUTH END" if p.z > 0.0 else "NORTH END"))
 
 func _enter_door(id: String) -> void:
+	if id.begins_with("act:"):
+		controls.prompt("")
+		activities.enter(id)
+		return
 	if id.begins_with("life:"):
 		preload("res://scripts/progress/life_world.gd").enter(self, id)
 		_near_door = ""      # the prompt redraws with the till's new figure
