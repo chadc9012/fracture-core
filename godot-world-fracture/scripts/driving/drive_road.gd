@@ -4,6 +4,7 @@ extends Node3D
 ## Sizes match the city dressing: the sidewalks sit at x = +-46 (7 m wide), so the carriageway is 85 m kerb to kerb.
 const MeshMerge = preload("res://scripts/mesh_merge.gd")
 const HALF_WIDTH := 42.5
+const RoadKit := preload("res://scripts/world/road_kit.gd")
 const HALF_LENGTH := 122.0
 const AVENUE_HALF := 8.0
 const LANE_XS := [-28.0, -14.0, 14.0, 28.0]
@@ -34,8 +35,11 @@ func _ready() -> void:
 	var yellow := _mat(Color("#e0b030"), 0.6)
 	var kerb := _mat(Color("#9a9c9c"), 0.85)
 	# carriageways (slightly above the ground plane so they never z-fight it)
-	_box(Vector3(HALF_WIDTH * 2.0, 0.04, HALF_LENGTH * 2.0), Vector3(0, 0.02, 0), asphalt)
-	_box(Vector3(240.0, 0.04, AVENUE_HALF * 2.0), Vector3(0, 0.021, 0), asphalt)
+	# the road kit's surface (owner, Dec 6: "take over and fix all the roads"); the lines here are laid as their own boxes
+	var blvd: Material = RoadKit.material_world("city", { "half_width": HALF_WIDTH, "lanes": 3, "paint": false })
+	var ave: Material = RoadKit.material_world("city", { "half_width": AVENUE_HALF, "lanes": 1, "paint": false, "axis": "x" })
+	_box(Vector3(HALF_WIDTH * 2.0, 0.04, HALF_LENGTH * 2.0), Vector3(0, 0.02, 0), blvd if blvd else asphalt)
+	_box(Vector3(240.0, 0.04, AVENUE_HALF * 2.0), Vector3(0, 0.021, 0), ave if ave else asphalt)
 	# kerbs along both sides of the boulevard
 	for side in [-1.0, 1.0]:
 		_box(Vector3(0.4, 0.18, HALF_LENGTH * 2.0), Vector3(side * (HALF_WIDTH + 0.2), 0.09, 0), kerb)
