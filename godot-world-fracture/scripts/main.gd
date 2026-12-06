@@ -1360,6 +1360,25 @@ func _shoot(path: String, opts: Array) -> void:
 					pts.append(Vector3(n[0], n[1], n[2]))
 			if pts.size() == 2 and _from_street and _from_street.has_method("look_from"):
 				_from_street.look_from(pts[0], pts[1])
+		# property[:tab[:demo]]  the PROPERTIES screen on that tab; demo first gives the profile Nex and a few places with
+		# money waiting (a look-dev shot run under its own XDG_DATA_HOME, never on a player's save)
+		if String(o).begins_with("property"):
+			var pq := String(o).split(":")
+			if pq.size() > 2 and pq[2] == "demo":
+				var PropertyM := preload("res://scripts/property/property.gd")
+				var GearM := preload("res://scripts/gear/gear_store.gd")
+				var pp := GearM.profile_load()
+				pp.nex = 400000
+				pp["cars_owned"] = ["street-coupe", "rally-hatch", "night-gt"]
+				var t0 := Time.get_unix_time_from_system() - 4.0 * 3600.0
+				for id in ["club-afterglow", "wash-sudline", "bunker-wastes", "garage-midtown"]:
+					PropertyM.buy(pp, id, t0)
+				PropertyM.buy_upgrade(pp, "club-afterglow", "equipment", t0)
+				GearM.profile_save(pp)
+			var ps = load("res://scripts/property/property_screen.gd").open(get_tree())
+			if pq.size() > 1:
+				ps._tab = pq[1]
+				ps._rebuild()
 		# fort[:x,y,z:tx,ty,tz]  Fort Kessler from the street, then a fixed look-dev camera
 		if String(o).begins_with("fort"):
 			var fq := String(o).split(":")
