@@ -2687,6 +2687,9 @@ func terrain(lx: float, lz: float) -> float:
 	if _off_map(lx, lz):
 		return _water - 18.0
 	return _h(lx, lz)
+func _exit_tree() -> void:
+	Sound.underwater(0.0)
+
 func water_level() -> float:
 	return _water
 
@@ -3527,6 +3530,9 @@ func _apply_cam() -> void:
 		_cam.fov = 70.0
 
 func _process(dt: float) -> void:
+	# under the sea the whole mix goes muffled with a bed of water and bubbles (audio.gd `set_underwater`, eased)
+	if _cam != null and _cam.is_inside_tree():
+		Sound.underwater(1.0 if _cam.global_position.y < _water - 0.05 else 0.0)
 	if _cam == null or mode == Mode.PLAY:
 		return
 	_declutter_t -= dt

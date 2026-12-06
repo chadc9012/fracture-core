@@ -217,6 +217,7 @@ const CAR_IDS := { "street-racer-lod.glb": "street-racer", "muscle-car-lod.glb":
 ## the hulls that are not garage cars drive on vehicle_handling.gd's numbers (web vehicle-handling.ts): max speed from the
 ## base 62 m/s × profile top × fleet speed, braking / acceleration from the profile; the tank pivots on the spot
 const Handling := preload("res://scripts/driving/vehicle_handling.gd")
+const VehicleSound := preload("res://scripts/audio/vehicle_sound.gd")
 static func hull_perf(id: String) -> Dictionary:
 	var kind := Handling.kind_of(id)
 	var p: Dictionary = Handling.profile(kind)
@@ -3073,6 +3074,8 @@ func close_shop() -> void:
 const CelPost := preload("res://scripts/vfx/cel_post.gd")
 const LookPost := preload("res://scripts/vfx/look_post.gd")   # the phone look: depth AO + grade (Dec 1)
 var cel: MeshInstance3D
+var _last_throttle := 0.0
+var _pull_s := 0.0
 var _skid := 0.0     # the tyres' squeal, eased (the sound pass)
 var look: MeshInstance3D
 var cel_forced := false
@@ -3213,6 +3216,8 @@ func enter_car(c: Node3D) -> void:
 		controls.toast("Driving " + _car_name(c) + " · hold BRAKE to stop, EXIT to get out")
 	Sound.sfx("click", -6.0)
 	Sound.loop("engine", "hover" if bool(perf.get("hover", false)) else "engine", -9.0, 0.5 if Handling.kind_of(id) == "TANK" else 0.8)
+	if tank:
+		Sound.loop("treads", "tank_tread", -60.0, 0.6)
 	# the tyres (Dec 1, the sound pass): road roar with speed, a squeal when the car slides; a hover car has neither
 	if not bool(perf.get("hover", false)):
 		Sound.loop("tyres", "tyre_roll", -60.0, 0.6)
@@ -3280,6 +3285,7 @@ func exit_car() -> void:
 	Sound.loop_stop("engine")
 	Sound.loop_stop("tyres")
 	Sound.loop_stop("skid")
+	Sound.loop_stop("treads")
 	Sound.radio_off()
 	_radio_button.visible = false
 
@@ -3489,11 +3495,21 @@ func _drive(dt: float) -> void:
 	# the engine's note climbs through each gear and drops on the shift (street_car.gd gears); a tank just growls with speed
 	if Handling.kind_of(String(c.get_meta("vehicle", ""))) == "TANK" or bool(car.profile.get("hover", false)):
 		Sound.loop_set("engine", (0.5 if Handling.kind_of(String(c.get_meta("vehicle", ""))) == "TANK" else 0.8) + k * 1.1, -12.0 + k * 6.0)
+		if Handling.kind_of(String(c.get_meta("vehicle", ""))) == "TANK":
+			# the tracks: links slapping the road, faster with speed, a settled rumble at rest
+			Sound.loop_set("treads", 0.55 + k * 1.2, -60.0 if absf(car.speed) < 0.3 else -20.0 + k * 10.0)
 	else:
 		var note: float = 0.62 + float(car.gear) * 0.06 + float(car.rpm) * 0.62
 		Sound.loop_set("engine", note, -13.0 + k * 5.0 + (2.0 if throttle > 0.1 else -2.0))
 		if car.shifted and throttle > 0.3:
 			operator.add_shake(0.12)
+		# an exhaust pop on a hard upshift or when the throttle is lifted at high revs; a turbo's blow-off on a lift after a long pull
+		if VehicleSound.backfire(car.shifted, float(car.rpm), throttle, _last_throttle):
+			Sound.sfx("backfire", -9.0, 0.1)
+		if VehicleSound.blowoff(_last_throttle, throttle, k, _pull_s):
+			Sound.sfx("blowoff", -12.0, 0.06)
+		_pull_s = _pull_s + dt if throttle > 0.8 else 0.0
+		_last_throttle = throttle
 	var sp := absf(car.speed)
 	var roll := clampf(sp / 40.0, 0.0, 1.0)
 	Sound.loop_set("tyres", 0.6 + roll * 0.8, -60.0 if sp < 0.5 else -28.0 + roll * 16.0)
