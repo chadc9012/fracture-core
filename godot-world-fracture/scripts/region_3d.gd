@@ -490,6 +490,8 @@ var building := false
 func show_region(id: String, at: Variant = null, start_mode: Mode = Mode.CITY, staged := false) -> void:
 	map_id = id
 	m = Data.map(id)
+	road_kinds = []
+	grammar_counts = { "sidewalk": 0, "median": 0, "skipped": 0 }
 	Sound.ambience(Sound.bed_for(id))
 	if _barks == null:
 		_barks = Barks.new()
@@ -558,6 +560,7 @@ func show_region(id: String, at: Variant = null, start_mode: Mode = Mode.CITY, s
 	_build_roads()
 	_build_tracks()
 	_build_highways()
+	_build_road_grammar()
 	_dress_bridges()
 	if CITY_ROAD_MARKINGS:
 		_build_road_markings_batch_19_43()
@@ -3919,15 +3922,24 @@ func _build_road_markings_batch_19_43() -> void:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var dash_count := 0
 	var edge_count := 0
-	for r in m.roads:
+	var kinds := _road_kinds_now()
+	for ri in m.roads.size():
+		var r: Dictionary = m.roads[ri]
 		var cls: String = r.cls
-		if cls != "main":
+		if cls != "main" and cls != "street":
 			continue   # highways paint their own lanes on the deck (_build_highways)
 		var pts: Array = r.pts
 		if pts.size() < 2:
 			continue
 		var width := maxf(1.2, float(r.w))
 		if width < 5.0:
+			continue
+		# the road grammar (world/road_grammar.gd): a double centre line on two-way mains, lane dashes either side of an
+		# avenue's divider, a centre dash on side streets, nothing on alleys and lanes
+		var prof := RoadGrammar.profile(String(kinds[ri]), width)
+		var centre := String(prof.centre)
+		var lanes: Array = prof.lanes
+		if centre == "" and lanes.is_empty() and not bool(prof.edges):
 			continue
 		var line: Array[Vector2] = []
 		for i in pts.size() - 1:
@@ -3948,26 +3960,37 @@ func _build_road_markings_batch_19_43() -> void:
 				continue
 			var tangent := (b - a) / length
 			var normal := Vector2(-tangent.y, tangent.x)
-			# Dash every 9 m: 4 m paint and 5 m clear. Geometry is split
-			# at segment boundaries, so it follows curved roads naturally.
+			# dashes every 9 m (4 m paint, 5 clear), split at segment ends so they follow the curves: the centre dash
+			# of a side street, the lane dashes beside an avenue's divider
+			var dash_at: Array = lanes.duplicate()
+			if centre == "dash":
+				dash_at.append(0.0)
 			var cursor := 0.0
-			while cursor < length:
+			while cursor < length and not dash_at.is_empty():
 				var phase := fposmod(travelled + cursor, 9.0)
 				var remaining := 4.0 - phase if phase < 4.0 else 9.0 - phase
 				var take := minf(length - cursor, remaining)
 				if phase < 4.0 and take > 0.04:
 					var p0 := a + tangent * cursor
 					var p1 := a + tangent * (cursor + take)
-					_road_paint_quad_pass_19_43(st, p0, p1, normal, 0.10, 0.22,
-						Color(0.85, 0.75, 0.49))
-					dash_count += 1
+					for off: float in dash_at:
+						_road_paint_quad_pass_19_43(st, p0 + normal * off, p1 + normal * off, normal, 0.08, 0.22,
+							Color(0.86, 0.86, 0.82))
+						dash_count += 1
 				cursor += maxf(take, 0.01)
+			# a two-way main road: the double yellow centre line, solid
+			if centre == "double":
+				for off2: float in [-0.14, 0.14]:
+					_road_paint_quad_pass_19_43(st, a + normal * off2, b + normal * off2, normal, 0.06, 0.22,
+						Color(0.85, 0.72, 0.3))
+					dash_count += 1
 			# Subtle outer edge lines avoid full-bright arcade-like streets.
-			for side in [-1.0, 1.0]:
-				var lateral: Vector2 = normal * (side * (width * 0.5 - 0.42))
-				_road_paint_quad_pass_19_43(st, a + lateral, b + lateral,
-					normal, 0.055, 0.22, Color(0.65, 0.67, 0.66))
-				edge_count += 1
+			if bool(prof.edges):
+				for side in [-1.0, 1.0]:
+					var lateral: Vector2 = normal * (side * (width * 0.5 - 0.42))
+					_road_paint_quad_pass_19_43(st, a + lateral, b + lateral,
+						normal, 0.055, 0.22, Color(0.65, 0.67, 0.66))
+					edge_count += 1
 			travelled += length
 			if dash_count + edge_count >= CITY_MAX_ROAD_PAINT_SEGMENTS:
 				break
@@ -4059,5 +4082,150 @@ func _build_facade_fins_batch_19_43() -> void:
 	mat.vertex_color_use_as_albedo = true
 	mat.metallic = 0.62
 	mat.roughness = 0.38
+	mi.material_override = mat
+	_world.add_child(mi)
+
+# --------------------------------------------------------------------------------------------- the road grammar
+## (owner, Dec 5 list: "Roads … dividers, dirt roads, side roads, alleys, sidewalks — read as real"; world/road_grammar.gd)
+## each map road's kind, worked out once per land: [kind per m.roads index]
+const RoadGrammar := preload("res://scripts/world/road_grammar.gd")
+var road_kinds: Array = []
+## what the grammar built (the tests): sidewalk / median segments laid
+var grammar_counts := { "sidewalk": 0, "median": 0, "skipped": 0 }
+var _road_grid := {}              # 32 m buckets of [a, b, half width, road index]
+
+func _road_kinds_now() -> Array:
+	if road_kinds.size() == m.roads.size():
+		return road_kinds
+	var blds: Array = []
+	for bd in m.buildings:
+		blds.append([_loc(bd[0], bd[1]), maxf(float(bd[2]), float(bd[3]))])
+	road_kinds = []
+	_road_grid.clear()
+	for ri in m.roads.size():
+		var r: Dictionary = m.roads[ri]
+		var pts: Array = r.pts
+		var samples: Array = []
+		var hw := float(r.get("w", 4.0)) * 0.5
+		for i in pts.size() - 1:
+			var a := _loc(pts[i][0], pts[i][1])
+			var b := _loc(pts[i + 1][0], pts[i + 1][1])
+			var n := maxi(1, int(a.distance_to(b) / 20.0))
+			for k in n:
+				samples.append(a.lerp(b, float(k) / n))
+			var lo := Vector2i(floori((minf(a.x, b.x) - hw) / 32.0), floori((minf(a.y, b.y) - hw) / 32.0))
+			var hi := Vector2i(floori((maxf(a.x, b.x) + hw) / 32.0), floori((maxf(a.y, b.y) + hw) / 32.0))
+			for gj in range(lo.y, hi.y + 1):
+				for gi in range(lo.x, hi.x + 1):
+					var key := Vector2i(gi, gj)
+					if not _road_grid.has(key):
+						_road_grid[key] = []
+					_road_grid[key].append([a, b, hw, ri])
+		road_kinds.append(RoadGrammar.kind(String(r.cls), float(r.get("w", 4.0)), RoadGrammar.is_town(samples, blds)))
+	return road_kinds
+
+## is `q` on a road other than `own` (within `pad` of its ribbon): a junction, a crossing, a bridge
+func _on_other_road(q: Vector2, own: int, pad: float) -> bool:
+	for gj in range(-1, 2):
+		for gi in range(-1, 2):
+			for sg in _road_grid.get(Vector2i(floori(q.x / 32.0) + gi, floori(q.y / 32.0) + gj), []):
+				if int(sg[3]) == own:
+					continue
+				var a: Vector2 = sg[0]
+				var ab: Vector2 = sg[1] - a
+				var t := 0.0 if ab.length_squared() < 0.001 else clampf((q - a).dot(ab) / ab.length_squared(), 0.0, 1.0)
+				if q.distance_to(a + ab * t) < float(sg[2]) + pad:
+					return true
+	return false
+
+## one raised slab beside or down the middle of a road: the top at `top` over the ground, its faces down to the road
+func _slab(st: SurfaceTool, a: Vector2, b: Vector2, nrm: Vector2, from: float, to: float, base: float, top: float, face: Color, cap: Color) -> void:
+	var pa := [a + nrm * from, a + nrm * to]
+	var pb := [b + nrm * from, b + nrm * to]
+	var ya := [_h(pa[0].x, pa[0].y), _h(pa[1].x, pa[1].y)]
+	var yb := [_h(pb[0].x, pb[0].y), _h(pb[1].x, pb[1].y)]
+	var ga := maxf(ya[0], ya[1])
+	var gb := maxf(yb[0], yb[1])
+	var t := [Vector3(pa[0].x, ga + top, pa[0].y), Vector3(pa[1].x, ga + top, pa[1].y), Vector3(pb[1].x, gb + top, pb[1].y), Vector3(pb[0].x, gb + top, pb[0].y)]
+	for tri in [[0, 1, 2], [0, 2, 3]]:
+		for vi in tri:
+			st.set_color(cap)
+			st.add_vertex(t[vi])
+	# the kerb faces on both long edges, down to the road
+	for e in [[0, 3], [1, 2]]:
+		var p0: Vector3 = t[e[0]]
+		var p1: Vector3 = t[e[1]]
+		var q := [p0, p1, Vector3(p1.x, p1.y - top + base, p1.z), Vector3(p0.x, p0.y - top + base, p0.z)]
+		for tri in [[0, 1, 2], [0, 2, 3]]:
+			for vi in tri:
+				st.set_color(face)
+				st.add_vertex(q[vi])
+
+## the kerbs, sidewalks and dividers (one draw): sidewalks along town roads, open at junctions, bridges and water; a
+## planted divider down the avenues, open at the junctions too
+func _build_road_grammar() -> void:
+	var kinds := _road_kinds_now()
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var walk := Color("#8f8b84")
+	var kerb := Color("#b8b4ab")
+	var plant := Color(0.27, 0.36, 0.2)
+	var any := false
+	const LIFT := 0.18            # the road ribbon's lift (_build_roads)
+	for ri in m.roads.size():
+		var r: Dictionary = m.roads[ri]
+		var k := String(kinds[ri])
+		var w := maxf(1.2, float(r.get("w", 4.0)))
+		var prof := RoadGrammar.profile(k, w)
+		var sw := float(prof.sidewalk)
+		var med := float(prof.median)
+		if sw <= 0.0 and med <= 0.0:
+			continue
+		var pts: Array = r.pts
+		var line: Array[Vector2] = []
+		for i in pts.size() - 1:
+			var a := _loc(pts[i][0], pts[i][1])
+			var b := _loc(pts[i + 1][0], pts[i + 1][1])
+			var steps := maxi(1, int(ceilf(a.distance_to(b) / 4.0)))
+			for s in steps:
+				line.append(a.lerp(b, float(s) / steps))
+		line.append(_loc(pts[-1][0], pts[-1][1]))
+		var hw := w * 0.5
+		for i in line.size() - 1:
+			var a := line[i]
+			var b := line[i + 1]
+			if a.distance_to(b) < 0.05:
+				continue
+			var d := (b - a).normalized()
+			var nrm := Vector2(-d.y, d.x)
+			var mid := (a + b) * 0.5
+			if sw > 0.0:
+				for side: float in [-1.0, 1.0]:
+					var q := mid + nrm * side * (hw + sw * 0.5)
+					if _h(q.x, q.y) < _water + 0.3 or _on_other_road(q, ri, sw * 0.5 + 0.5):
+						grammar_counts.skipped += 1
+						continue
+					_slab(st, a, b, nrm * side, hw, hw + sw, LIFT, LIFT + RoadGrammar.KERB_H, kerb, walk)
+					grammar_counts.sidewalk += 1
+					any = true
+			if med > 0.0:
+				# open where another road crosses, and a turning gap at each end
+				var along := float(i) / maxf(1.0, line.size() - 1.0)
+				var end_gap := 10.0 / maxf(10.0, a.distance_to(line[0]) + a.distance_to(line[-1]))
+				if _on_other_road(mid, ri, 6.0) or along < end_gap or along > 1.0 - end_gap:
+					continue
+				_slab(st, a, b, nrm, -med * 0.5, med * 0.5, LIFT, LIFT + RoadGrammar.KERB_H, kerb, plant)
+				grammar_counts.median += 1
+				any = true
+	if not any:
+		return
+	st.generate_normals()
+	var mat := StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	mat.roughness = lerpf(0.92, 0.35, _style.wet)
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var mi := MeshInstance3D.new()
+	mi.name = "RoadGrammar"
+	mi.mesh = st.commit()
 	mi.material_override = mat
 	_world.add_child(mi)
