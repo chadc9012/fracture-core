@@ -136,7 +136,7 @@ static func decal(v, tex_path: String, at: Vector3, yaw: float, w: float, h: flo
 # ------------------------------------------------------------------------------------------------ the ground
 static func _ground(v, rng: RandomNumberGenerator, tropic: bool) -> void:
 	var dirt = Materials.pbr("dirt" if not tropic else "coast_sand_02", Color(0.82, 0.76, 0.68) if not tropic else Color(0.86, 0.8, 0.7), 3.0)
-	var road = Materials.pbr("road_damaged", Color(0.78, 0.76, 0.74), 5.0, 1.1)
+	var road = Materials.pbr("clean_asphalt", Color(0.72, 0.7, 0.68), 5.0, 1.15)
 	var patch = Materials.pbr("asphalt_02", Color(0.34, 0.33, 0.32), 3.0, 1.0)
 	var walk = Materials.pbr("dirty_concrete", Color(0.78, 0.75, 0.7), 2.5)
 	var gravel = Materials.pbr("gravel_concrete", Color(0.7, 0.66, 0.6), 2.0)

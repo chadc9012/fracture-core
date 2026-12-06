@@ -1372,7 +1372,7 @@ void fragment() {
 	float puddle = smoothstep(0.52, 0.62, texture(puddle_noise, p * 0.018).r * 0.8 + texture(puddle_noise, p * 0.07).r * 0.3);
 	float wetness = clamp(wet * 0.55 + puddle * wet, 0.0, 1.0);
 	// the photographed asphalt's own colour, graded to a dark road (Dec 6 realism pass: clean_asphalt)
-	vec3 base = mix(vec3(0.075, 0.078, 0.085) * (0.75 + 0.5 * g), texture(grain, p * 0.28).rgb * 0.42, 0.65);
+	vec3 base = mix(vec3(0.075, 0.078, 0.085) * (0.75 + 0.5 * g), texture(grain, p * 0.28).rgb * 0.22, 0.6);
 	ALBEDO = mix(base, base * 0.55, wetness);
 	ROUGHNESS = mix(0.86, 0.05, wetness);
 	SPECULAR = mix(0.4, 0.75, wetness);
