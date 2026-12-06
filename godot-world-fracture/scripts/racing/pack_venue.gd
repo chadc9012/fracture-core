@@ -522,7 +522,7 @@ func _scenery() -> void:
 			_scatter(_rock_mesh(Color(0.42, 0.36, 0.3)), 45.0, track.width * 0.5 + 6.0, 120.0, Vector3(2, 2, 2), Vector3(7, 7, 7), false, true)
 			_scatter(_rock_mesh(Color(0.42, 0.36, 0.3)), 70.0, track.width * 0.5 + 9.0, 160.0, Vector3(1.5, 1.5, 1.5), Vector3(5, 5, 5), false, true)
 			# outcrops on the slopes: the scanned mountainside and cliff, house-sized
-			for o in ["mountainside", "namaqualand_cliff_01"]:
+			for o in (["mountainside", "namaqualand_cliff_01"] if _flora_ok() else []):
 				var om := GroundKit.rock(o, 1.0)
 				if om:
 					_scatter(om, 260.0, 70.0, 320.0, Vector3.ONE * 14.0, Vector3.ONE * 32.0, false, true)
@@ -531,7 +531,7 @@ func _scenery() -> void:
 			_scatter(_rock_mesh(Color(0.45, 0.47, 0.52)), 60.0, track.width * 0.5 + 10.0, 140.0, Vector3(2, 2, 2), Vector3(8, 8, 8), false, true)
 			_scatter(_dune_mesh(Color(0.95, 0.96, 1.0)), 90.0, track.width * 0.5 + 4.0, 30.0, Vector3(8, 1.5, 4), Vector3(18, 3, 8))
 		"coast":
-			var palm := Flora.glb_mesh("res://models/foliage/palm-a.glb", 1.0)
+			var palm: Mesh = Flora.glb_mesh("res://models/foliage/palm-a.glb", 1.0) if _flora_ok() else null
 			if palm:
 				_scatter(palm, 30.0, track.width * 0.5 + 6.0, 40.0, Vector3.ONE * 8.0, Vector3.ONE * 13.0, false, true, 300.0, 600.0)
 			else:
@@ -542,7 +542,7 @@ func _scenery() -> void:
 			# apartment buildings set back from the road; the pastel blocks only when the models are missing
 			var front := 0
 			for b in [["city-artdeco", 22.0, 34.0], ["city-limestone-mid", 18.0, 26.0], ["city-res-tower", 30.0, 48.0]]:
-				var bm := _model("res://models/buildings/%s" % b[0])
+				var bm: Mesh = _model("res://models/buildings/%s" % b[0]) if _flora_ok() else null
 				if bm:
 					_scatter(bm, 260.0, 55.0, 85.0, Vector3.ONE * float(b[1]), Vector3.ONE * float(b[2]), false, true, 400.0, 1200.0)
 					front += 1
@@ -611,6 +611,9 @@ func _scatter(mesh: Mesh, every: float, near: float, far: float, lo: Vector3, hi
 ## ~10k triangles) near the road out to the phone's tree-detail range, its leaf cards beyond (region_flora tree_lods),
 ## in 160 m blocks so the switch happens tree-block by tree-block; the cards alone when the full tree is missing
 func _trees(kind: String, every: float, near: float, far: float, hmin: float, hmax: float) -> void:
+	if not _flora_ok():
+		_scatter(_pine_mesh(), every * 1.5, near, far, Vector3.ONE * 0.9, Vector3.ONE * 1.6)
+		return
 	var lods: Array = Flora.tree_lods(kind, 1.0)
 	if lods.is_empty():
 		var c := _cards(kind)
@@ -769,9 +772,13 @@ func _dune_mesh(c := Color(0.86, 0.7, 0.46)) -> Mesh:
 	sm.rings = 4
 	return _merged([[sm, Transform3D(), _mat(c, 1.0)]])
 
+## the model loader (region_flora.gd) compiles only with the game's autoloads; a bare headless script keeps the primitives
+func _flora_ok() -> bool:
+	return (Flora as GDScript).can_instantiate()
+
 func _rock_mesh(c: Color) -> Mesh:
 	var scans: Array = ROCKS.get(env_id, [])
-	if not scans.is_empty():
+	if not scans.is_empty() and _flora_ok():
 		var m := GroundKit.rock(String(scans[_rng.randi() % scans.size()]), 1.0)
 		if m:
 			return m

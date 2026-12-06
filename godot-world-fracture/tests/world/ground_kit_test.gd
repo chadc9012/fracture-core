@@ -1,9 +1,10 @@
-extends SceneTree
+extends Node
 ## The world look (owner, Dec 6: "roads and game still doesnt look nothing like reference images"), headless: every
 ## environment's photographed sky is there and loads as a panorama, every ground look makes a material from its real
 ## textures, the rock and cliff scans load light enough for a phone (under 9k triangles), and the race venues wear
 ## them: the sky, the textured ground, scanned rocks, full trees near the road.
-##   godot --headless --path godot-world-fracture --script res://tests/world/ground_kit_test.gd
+## A scene test (the model loader needs the game's autoloads):
+##   godot --headless --path godot-world-fracture res://tests/world/ground_kit.tscn
 ## Prints "ground kit: N failed".
 
 const GroundKit := preload("res://scripts/world/ground_kit.gd")
@@ -16,7 +17,7 @@ func ok(cond: bool, what: String) -> void:
 	if not cond:
 		failed += 1
 
-func _initialize() -> void:
+func _ready() -> void:
 	_run.call_deferred()
 
 func _run() -> void:
@@ -44,7 +45,7 @@ func _run() -> void:
 	for id in ["wsc-mountain-king", "glass-flats-rally", "wsc-nexus-grand-prix", "wsc-coastal-pursuit"]:
 		var t := Track.new(id)
 		var v := PackVenue.new()
-		root.add_child(v)
+		get_tree().root.add_child(v)
 		v.build(t)
 		var env: Environment = (v.find_children("*", "WorldEnvironment", true, false)[0] as WorldEnvironment).environment
 		ok(env.sky.sky_material is PanoramaSkyMaterial, "%s: under a photographed sky" % t.def.name)
@@ -53,7 +54,7 @@ func _run() -> void:
 		if v.env_id == "mountain":
 			ok(v.trees_full > 300, "the mountain's pines are full trees near the road (%d)" % v.trees_full)
 		v.queue_free()
-		await process_frame
+		await get_tree().process_frame
 
 	print("ground kit: %d failed" % failed)
-	quit(1 if failed > 0 else 0)
+	get_tree().quit(1 if failed > 0 else 0)
