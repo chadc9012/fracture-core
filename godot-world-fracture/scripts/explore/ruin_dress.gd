@@ -9,7 +9,7 @@ const Kit := preload("res://scripts/dungeon/dungeon_kit.gd")
 ## the ancients' glyph light (picture 06's cyan), the same in every land so the marks read as one people's
 const GLYPH := Color(0.32, 0.9, 1.0)
 ## what settles on the tops of the stones, by land
-const TOP := { "veridan": Color(0.24, 0.34, 0.12), "swamps": Color(0.2, 0.3, 0.13), "frostspire": Color(0.9, 0.94, 1.0),
+const TOP := { "veridan": Color(0.17, 0.22, 0.1), "swamps": Color(0.15, 0.2, 0.1), "frostspire": Color(0.9, 0.94, 1.0),
 	"solara": Color(0.86, 0.72, 0.52), "ember": Color(0.2, 0.18, 0.18), "thalassia": Color(0.16, 0.3, 0.24), "": Color(0.32, 0.31, 0.29) }
 ## what hangs: green vines where things grow, dry roots in the desert, kelp under the sea; none on the ice or the lava
 const HANG := { "veridan": Color(0.16, 0.3, 0.08), "swamps": Color(0.18, 0.28, 0.1), "solara": Color(0.36, 0.27, 0.18),
@@ -22,7 +22,8 @@ static func land_key(land: String) -> String:
 
 ## the land's stone with its growth on every upward face (the masonry shader's top layer)
 static func stone(land: String, tint: Color, ground := 0.0, tile := 3.0) -> Material:
-	return Kit.masonry(tint, clampf(tile * 0.55, 0.9, 1.9), tile * 1.25, 0.88, ground, 0.85, 1.0, TOP[land_key(land)])
+	# (0.5: moss in patches on the tops, the grey stone still reading — at 0.85 a whole Veridan gateway went lime green)
+	return Kit.masonry(tint.lerp(Color(0.5, 0.5, 0.48), 0.35 if land in ["veridan", "swamps"] else 0.0), clampf(tile * 0.55, 0.9, 1.9), tile * 1.25, 0.88, ground, 0.5, 1.0, TOP[land_key(land)])
 
 static func hangs(land: String) -> bool:
 	return HANG.has(land) or land == ""
