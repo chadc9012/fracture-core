@@ -288,10 +288,11 @@ func _ready() -> void:
 	if night:
 		_wet_night()
 	# the sidewalk crowd (crowd.gd): one MultiMesh walking in the shader, denser on a desktop; the district narrows it
-	if style != "coast":
-		crowd = Crowd.new()
-		world.add_child(crowd)
-		crowd.setup(90 if Phone.on_phone() else 160, -LENGTH * 0.5, LENGTH * 0.5, ROAD_W * 0.5 + WALK_W * 0.5, WALK_W)
+	crowd = Crowd.new()
+	world.add_child(crowd)
+	crowd.setup(90 if Phone.on_phone() else 160, -LENGTH * 0.5, LENGTH * 0.5, ROAD_W * 0.5 + WALK_W * 0.5, WALK_W)
+	if style == "coast":
+		CoastFront.summer(crowd)      # Ocean Drive's walkers in summer colours (GTA 6's Vice City, owner Dec 5)
 	_buildings()
 	if style == "coast":
 		CoastFront.build(self, 0, world)     # Ocean Drive's beach (the hub block)
@@ -2962,6 +2963,10 @@ func _garage_front() -> void:
 	world.add_child(g)
 	var wall := flat(Color(0.16, 0.17, 0.19), 0.6, 0.3)
 	var trim := flat(Color(0.08, 0.08, 0.09), 0.4, 0.7)
+	if style == "coast":
+		# on Ocean Drive the garage is a pastel stucco deco box with white trim (it stood on the beach as a black block)
+		wall = flat(Color(0.98, 0.76, 0.72), 0.85, 0.0)
+		trim = flat(Color(0.96, 0.96, 0.93), 0.6, 0.0)
 	# the shell: 22 m wide, 9 m tall, 16 m deep, open at the street
 	_box(Vector3(16.0, 0.4, 22.0), Vector3(8.0, 9.0, 0), wall, g)
 	_box(Vector3(0.4, 9.0, 22.0), Vector3(16.0, 4.5, 0), wall, g)

@@ -145,6 +145,23 @@ static func build(s: Node, k: int, root: Node3D) -> void:
 		var tb := BoxMesh.new()
 		tb.size = Vector3(1.0, 0.03, 1.9)
 		_mm(root, tb, _typed(towels[ci]), tw)
+	# --- beachgoers (GTA 6's crowded Vice City sand, the owner's South Beach picture): people standing in twos and threes
+	# by the umbrellas and down at the water's edge, in summer colours (crowd.gd's bystanders, one draw call)
+	var spots: Array = []
+	z = -L * 0.5 + 6.0
+	while z < L * 0.5 - 6.0:
+		var group := 1 + rng.randi() % 3
+		var gx := half + 0.6 + rng.randf_range(10.0, SAND_W + 2.0)
+		var gz := z + rng.randf_range(-4.0, 4.0)
+		for g in group:
+			var px := gx + rng.randf_range(-1.5, 1.5)
+			var pz := gz + rng.randf_range(-1.5, 1.5)
+			spots.append([Vector3(px, _sand_y(px - half - 0.6, xs, ys) - 0.18, pz), rng.randf() * TAU])
+		z += rng.randf_range(5.0, 11.0)
+	var people = load("res://scripts/city/crowd.gd").new()
+	root.add_child(people)
+	people.place(spots, 300 + k)
+	summer(people)
 	# --- boats at anchor offshore (the fleet's speedboat; never built here)
 	const BOAT := "res://models/fleet/craft/corsair-speedboat.glb"
 	if ResourceLoader.exists(BOAT):
@@ -156,6 +173,16 @@ static func build(s: Node, k: int, root: Node3D) -> void:
 			node.position = Vector3(half + SAND_W + rng.randf_range(70.0, 190.0), WATER_Y - bb.position.y * kk - bb.size.y * kk * 0.2, rng.randf_range(-L * 0.45, L * 0.45))
 			node.rotation.y = rng.randf() * TAU
 			root.add_child(node)
+
+## summer colours for a crowd (crowd.gd): swimwear and beach shirts, not city jackets
+static func summer(c: Node) -> void:
+	var mat: ShaderMaterial = c.get("_mat")
+	if mat == null:
+		return
+	var bright := [Color(0.98, 0.45, 0.45), Color(0.2, 0.75, 0.8), Color(0.98, 0.85, 0.3), Color(0.96, 0.96, 0.94), Color(0.95, 0.5, 0.75),
+		Color(0.4, 0.8, 0.45), Color(0.98, 0.6, 0.3), Color(0.55, 0.7, 0.98), Color(0.9, 0.3, 0.35), Color(0.3, 0.5, 0.85)]
+	mat.set_shader_parameter("jackets", PackedVector3Array(bright.map(func(k: Color) -> Vector3: return Vector3(k.r, k.g, k.b))))
+	mat.set_shader_parameter("trousers", PackedVector3Array([Vector3(0.2, 0.35, 0.6), Vector3(0.9, 0.88, 0.82), Vector3(0.95, 0.5, 0.4), Vector3(0.25, 0.6, 0.55), Vector3(0.12, 0.14, 0.2), Vector3(0.8, 0.7, 0.5)]))
 
 static func _typed(a: Array) -> Array[Transform3D]:
 	var out: Array[Transform3D] = []
