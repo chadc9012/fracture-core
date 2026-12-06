@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7tbufm1hta4l"
-path="res://.godot/imported/fuel-truck_Image_2.jpg-93a85e7ece4fe674652b1ee06ac5b77c.ctex"
+path.s3tc="res://.godot/imported/fuel-truck_Image_2.jpg-93a85e7ece4fe674652b1ee06ac5b77c.s3tc.ctex"
+path.etc2="res://.godot/imported/fuel-truck_Image_2.jpg-93a85e7ece4fe674652b1ee06ac5b77c.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "bb7a3fc6964f472c41f7e318fa892e5a"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/airport/fuel-truck_Image_2.jpg"
-dest_files=["res://.godot/imported/fuel-truck_Image_2.jpg-93a85e7ece4fe674652b1ee06ac5b77c.ctex"]
+dest_files=["res://.godot/imported/fuel-truck_Image_2.jpg-93a85e7ece4fe674652b1ee06ac5b77c.s3tc.ctex", "res://.godot/imported/fuel-truck_Image_2.jpg-93a85e7ece4fe674652b1ee06ac5b77c.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

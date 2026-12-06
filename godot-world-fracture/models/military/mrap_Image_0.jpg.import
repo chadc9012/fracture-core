@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://nblqa6c1urt8"
-path="res://.godot/imported/mrap_Image_0.jpg-3608df896623e045afdb647b51b95072.ctex"
+path.s3tc="res://.godot/imported/mrap_Image_0.jpg-3608df896623e045afdb647b51b95072.s3tc.ctex"
+path.etc2="res://.godot/imported/mrap_Image_0.jpg-3608df896623e045afdb647b51b95072.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c029ada92939228c3b160cf1f49d2cf4"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/military/mrap_Image_0.jpg"
-dest_files=["res://.godot/imported/mrap_Image_0.jpg-3608df896623e045afdb647b51b95072.ctex"]
+dest_files=["res://.godot/imported/mrap_Image_0.jpg-3608df896623e045afdb647b51b95072.s3tc.ctex", "res://.godot/imported/mrap_Image_0.jpg-3608df896623e045afdb647b51b95072.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

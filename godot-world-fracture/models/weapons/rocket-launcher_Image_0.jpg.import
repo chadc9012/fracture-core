@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6ae35i48sb6n"
-path="res://.godot/imported/rocket-launcher_Image_0.jpg-1c09ea54ca7b5c47c8b7ca5f6438aa0a.ctex"
+path.s3tc="res://.godot/imported/rocket-launcher_Image_0.jpg-1c09ea54ca7b5c47c8b7ca5f6438aa0a.s3tc.ctex"
+path.etc2="res://.godot/imported/rocket-launcher_Image_0.jpg-1c09ea54ca7b5c47c8b7ca5f6438aa0a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5edb1f560f7d901dfd8feb2d95954600"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/weapons/rocket-launcher_Image_0.jpg"
-dest_files=["res://.godot/imported/rocket-launcher_Image_0.jpg-1c09ea54ca7b5c47c8b7ca5f6438aa0a.ctex"]
+dest_files=["res://.godot/imported/rocket-launcher_Image_0.jpg-1c09ea54ca7b5c47c8b7ca5f6438aa0a.s3tc.ctex", "res://.godot/imported/rocket-launcher_Image_0.jpg-1c09ea54ca7b5c47c8b7ca5f6438aa0a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://giwmmru667sp"
-path="res://.godot/imported/xray_Image_0.jpg-0c031f81853007a2fb6e47f079a14aaa.ctex"
+path.s3tc="res://.godot/imported/xray_Image_0.jpg-0c031f81853007a2fb6e47f079a14aaa.s3tc.ctex"
+path.etc2="res://.godot/imported/xray_Image_0.jpg-0c031f81853007a2fb6e47f079a14aaa.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "70e9ee516465997c0e3afd306d7085ee"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/airport/xray_Image_0.jpg"
-dest_files=["res://.godot/imported/xray_Image_0.jpg-0c031f81853007a2fb6e47f079a14aaa.ctex"]
+dest_files=["res://.godot/imported/xray_Image_0.jpg-0c031f81853007a2fb6e47f079a14aaa.s3tc.ctex", "res://.godot/imported/xray_Image_0.jpg-0c031f81853007a2fb6e47f079a14aaa.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://7dt8afac08ya"
-path="res://.godot/imported/pulse-rifle_Image_2.jpg-72f8ae8700c2c40990c61f153be44834.ctex"
+path.s3tc="res://.godot/imported/pulse-rifle_Image_2.jpg-72f8ae8700c2c40990c61f153be44834.s3tc.ctex"
+path.etc2="res://.godot/imported/pulse-rifle_Image_2.jpg-72f8ae8700c2c40990c61f153be44834.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9d6efa878e380d4d7a0b553cf1e44d64"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/weapons/pulse-rifle_Image_2.jpg"
-dest_files=["res://.godot/imported/pulse-rifle_Image_2.jpg-72f8ae8700c2c40990c61f153be44834.ctex"]
+dest_files=["res://.godot/imported/pulse-rifle_Image_2.jpg-72f8ae8700c2c40990c61f153be44834.s3tc.ctex", "res://.godot/imported/pulse-rifle_Image_2.jpg-72f8ae8700c2c40990c61f153be44834.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bjxb110fqwtsd"
-path="res://.godot/imported/gatehouse_Image_0.jpg-31ccf3ea14bda9fc0bf304b5239a9afc.ctex"
+path.s3tc="res://.godot/imported/gatehouse_Image_0.jpg-31ccf3ea14bda9fc0bf304b5239a9afc.s3tc.ctex"
+path.etc2="res://.godot/imported/gatehouse_Image_0.jpg-31ccf3ea14bda9fc0bf304b5239a9afc.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9d427fe84fa4815261a5446cce59e92e"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/military/gatehouse_Image_0.jpg"
-dest_files=["res://.godot/imported/gatehouse_Image_0.jpg-31ccf3ea14bda9fc0bf304b5239a9afc.ctex"]
+dest_files=["res://.godot/imported/gatehouse_Image_0.jpg-31ccf3ea14bda9fc0bf304b5239a9afc.s3tc.ctex", "res://.godot/imported/gatehouse_Image_0.jpg-31ccf3ea14bda9fc0bf304b5239a9afc.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

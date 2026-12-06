@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://of4ohdmms75e"
-path="res://.godot/imported/missile-truck_Image_1.jpg-c1e43640fd81659ab49975ebf0e84ae7.ctex"
+path.s3tc="res://.godot/imported/missile-truck_Image_1.jpg-c1e43640fd81659ab49975ebf0e84ae7.s3tc.ctex"
+path.etc2="res://.godot/imported/missile-truck_Image_1.jpg-c1e43640fd81659ab49975ebf0e84ae7.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8d35f50c33cc0c00921c311ee02e5e1f"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/military/missile-truck_Image_1.jpg"
-dest_files=["res://.godot/imported/missile-truck_Image_1.jpg-c1e43640fd81659ab49975ebf0e84ae7.ctex"]
+dest_files=["res://.godot/imported/missile-truck_Image_1.jpg-c1e43640fd81659ab49975ebf0e84ae7.s3tc.ctex", "res://.godot/imported/missile-truck_Image_1.jpg-c1e43640fd81659ab49975ebf0e84ae7.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1
