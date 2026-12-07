@@ -209,8 +209,10 @@ void fragment() {
 		// blew out the whole crater (Nov 18, against the owner's volcano photo: dark rock, orange-red seams)
 		// (Dec 6, the owner's picture 18, docs/reference/world-dec6: black crust with the glow only in its cracks — the
 		// pools read as one orange sheet across the land; now crust with bright seams, a little heat everywhere)
-		float hot = cover == i_magma ? mix(0.03, 0.9, smoothstep(0.72, 0.96, seam)) * breathe
-			: max(smoothstep(0.8, 0.97, seam), smoothstep(0.86, 0.99, v)) * breathe;
+		float hot = cover == i_magma ? mix(0.03, 0.9, smoothstep(0.93, 0.99, seam)) * breathe
+			: max(smoothstep(0.94, 0.995, seam), smoothstep(0.96, 0.998, v)) * breathe;
+		// (the seam is a ridge of the noise, 1 - |2n - 1|: from 0.8 up it was a third of the ground, wide orange bands down
+		// the hillsides; from 0.94 it is the thin cracks of the picture)
 		vec3 crust = vec3(0.07, 0.05, 0.05) * (0.8 + 0.4 * vnoise(fl * 3.0));
 		c = mix(crust, vec3(0.95, 0.38, 0.1), hot);
 		emit = mix(vec3(0.75, 0.12, 0.02), vec3(1.0, 0.34, 0.06), hot * hot) * hot * (cover == i_magma ? 1.5 : 2.2);
