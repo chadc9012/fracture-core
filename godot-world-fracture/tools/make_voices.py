@@ -531,6 +531,12 @@ def eq_match(model_dir, model, spk, sp, wav):
     sf.write(wav, out / max(1e-6, np.abs(out).max()) * 0.9, sr)
 
 
+# a treatment that came out silent on a take: the same filters, the compressor ahead of the vibrato (on some NOVA lines
+# the vibrato hands the compressor a bad first sample and it shuts the take to silence, Dec 6: ten lines)
+FX_SAFE = {"nova": FX["nova"].replace(",vibrato=f=5.5:d=0.04,acompressor=threshold=-20dB:ratio=3:attack=4:release=60",
+                                      ",acompressor=threshold=-20dB:ratio=3:attack=4:release=60,vibrato=f=5.5:d=0.04")}
+
+
 def ffmpeg(src, out, af):
     # 0.12 s of air before and after, the treatment, then evened out in two passes: measure the speech's mean level,
     # gain it to -19 dB mean, and a limiter keeps the peaks under -1.5 dB (loudnorm pumps on clips under three seconds)
@@ -679,7 +685,7 @@ def main():
                         synth(model_dir, model, spk, speakable(text), wav, pace)
                         if sp in MATCH:
                             eq_match(model_dir, model, spk, sp, wav)
-                        ffmpeg(wav, out, FX[fx])
+                        ffmpeg(wav, out, FX_SAFE.get(fx, FX[fx]))
                     if not audible(out):
                         print("STILL SILENT", lid + var, flush=True)
                 print("voiced", lid + var, flush=True)
