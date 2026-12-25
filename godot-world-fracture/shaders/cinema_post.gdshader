@@ -68,13 +68,19 @@ void fragment() {
 	}
 	vec3 c = textureLod(screen, uv, 0.0).rgb;
 	// motion blur along the camera's motion
-	if (mblur > 0.0 && length(motion) > 0.0008) {
-		vec2 step = motion * mblur / 6.0;
+	// the player and anything close travel with the camera: they stay sharp, and their pixels are never smeared into the
+	// background behind them (a near sample is skipped)
+	if (mblur > 0.0 && length(motion) > 0.0008 && z > 6.0) {
+		vec2 mstep = motion * mblur / 6.0 * smoothstep(8.0, 30.0, z);
 		vec3 acc = c;
+		float wsum = 1.0;
 		for (int i = 1; i < 6; i++) {
-			acc += textureLod(screen, uv - step * float(i), 0.0).rgb;
+			vec2 q = uv - mstep * float(i);
+			float keep = step(6.0, lin_depth(q, INV_PROJECTION_MATRIX));
+			acc += textureLod(screen, q, 0.0).rgb * keep;
+			wsum += keep;
 		}
-		c = acc / 6.0;
+		c = acc / wsum;
 	}
 	// depth of field: the far distance softens
 	if (dof > 0.0) {

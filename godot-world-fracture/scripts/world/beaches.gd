@@ -36,12 +36,12 @@ const KIND := { "azure-isles": "warm", "nexus": "warm", "neon-city": "warm", "so
 	"old-harrow": "temperate", "crystal-badlands": "temperate", "horizon-gate": "warm", "wastelands": "warm",
 	"frostveil": "cold", "frostspire": "cold", "aurora-gate": "cold", "skyhaven": "temperate", "storm": "cold",
 	"ember": "black", "swamps": "none", "thalassia": "none" }
-## dry sand (the shader darkens it at the waterline): Aruba's powder white, California's gold, Ember's black
-const SAND := { "azure-isles": Color(0.86, 0.82, 0.72), "shattered-reefs": Color(0.86, 0.81, 0.71), "nexus": Color(0.88, 0.8, 0.64),
-	"neon-city": Color(0.9, 0.87, 0.8), "solara": Color(0.88, 0.74, 0.54), "wastelands": Color(0.82, 0.66, 0.5),
-	"horizon-gate": Color(0.86, 0.74, 0.56), "goldenreach": Color(0.9, 0.82, 0.62), "ember": Color(0.16, 0.15, 0.15),
-	"frostveil": Color(0.62, 0.6, 0.56), "frostspire": Color(0.6, 0.58, 0.55), "aurora-gate": Color(0.62, 0.6, 0.57) }
-const SAND_DEFAULT := Color(0.88, 0.8, 0.62)
+## dry sand (the shader darkens it at the waterline): white powder sand on every beach (owner, Dec 25: "beach sand should
+## be white sand") — a hair warmer in the desert lands, a hair cooler in the cold ones; Ember's volcanic beaches stay black
+const SAND := { "solara": Color(0.96, 0.9, 0.79), "wastelands": Color(0.95, 0.89, 0.78), "horizon-gate": Color(0.96, 0.9, 0.79),
+	"goldenreach": Color(0.97, 0.91, 0.8), "ember": Color(0.16, 0.15, 0.15),
+	"frostveil": Color(0.92, 0.92, 0.91), "frostspire": Color(0.92, 0.92, 0.91), "aurora-gate": Color(0.92, 0.92, 0.91) }
+const SAND_DEFAULT := Color(0.97, 0.92, 0.82)
 ## the shallows' colour over the sand (the water shader's shallow_col): turquoise in the warm seas
 ## the owner's looks per land (Dec 3 15:08: "make neon city like South beach Miami with a touch of the Caribbeans and
 ## nexus like GTA V California Jamaica Dominican Republic"): towers closer, umbrella rows bigger, more palms, palapas,

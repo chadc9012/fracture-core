@@ -10,10 +10,10 @@ const Phone := preload("res://scripts/phone.gd")
 
 ## per place: sun shafts, lens flare, heat haze (and from how far), motion blur, depth of field (and from how far)
 const PRESETS := {
-	"day": { "shafts": 0.6, "flare": 0.35, "haze": 0.0, "haze_from": 60.0, "mblur": 0.6, "dof": 0.35, "dof_from": 160.0 },
-	"desert": { "shafts": 0.5, "flare": 0.4, "haze": 1.0, "haze_from": 35.0, "mblur": 0.6, "dof": 0.35, "dof_from": 140.0 },
-	"city_day": { "shafts": 0.7, "flare": 0.3, "haze": 0.35, "haze_from": 50.0, "mblur": 0.6, "dof": 0.25, "dof_from": 180.0 },
-	"night": { "shafts": 0.0, "flare": 0.0, "haze": 0.0, "haze_from": 60.0, "mblur": 0.6, "dof": 0.25, "dof_from": 160.0 },
+	"day": { "shafts": 0.6, "flare": 0.35, "haze": 0.0, "haze_from": 60.0, "mblur": 0.35, "dof": 0.35, "dof_from": 160.0 },
+	"desert": { "shafts": 0.5, "flare": 0.4, "haze": 1.0, "haze_from": 35.0, "mblur": 0.35, "dof": 0.35, "dof_from": 140.0 },
+	"city_day": { "shafts": 0.7, "flare": 0.3, "haze": 0.35, "haze_from": 50.0, "mblur": 0.35, "dof": 0.25, "dof_from": 180.0 },
+	"night": { "shafts": 0.0, "flare": 0.0, "haze": 0.0, "haze_from": 60.0, "mblur": 0.35, "dof": 0.25, "dof_from": 160.0 },
 	"interior": { "shafts": 0.0, "flare": 0.0, "haze": 0.0, "haze_from": 60.0, "mblur": 0.4, "dof": 0.0, "dof_from": 60.0 },
 }
 

@@ -32,7 +32,7 @@ static func colours(m: ShaderMaterial, shallow: Color, deep: Color, night := fal
 ## the beach under it, on the owner's beach_shoreline_terrain.gdshader (Dec 6): his bands from seabed through the dark glossy
 ## wet sand to matte dry sand, keyed to the same water level as the sea (his note: keep them identical), with real sand
 ## and rock normal maps (Poly Haven, already in the game) in his two normal slots
-static func sand_material(water_level: float, dry := Color(0.84, 0.74, 0.54)) -> ShaderMaterial:
+static func sand_material(water_level: float, dry := Color(0.97, 0.92, 0.82)) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/beach_shoreline_terrain.gdshader")
 	m.set_shader_parameter("water_level", water_level)
