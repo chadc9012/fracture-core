@@ -65,6 +65,9 @@ CAST = {
     "MEDICAL OFFICER": (LT, 366, "plain"),
     "TECHNICIAN": (LT, 374, "plain"),
     "EMERGENCY BROADCAST": (LT, 412, "radio"),
+    # Chapter 9, Missions 101–103 (Dec 25, conv-6b)
+    "FIRST KEEPER RECORDING": (LT, 61, "tv"),
+    "SUCCESSION ARBITER": ("en-gb-alan-low", None, "fracture"),
     # Chapter 8, Missions 98–100 (Dec 6, conv-6)
     "TRIBUNAL": ("en-gb-alan-low", None, "fracture"),
     "WITNESS": (LT, 86, "tv"),

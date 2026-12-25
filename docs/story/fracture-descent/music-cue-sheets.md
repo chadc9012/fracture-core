@@ -458,6 +458,117 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 - **Direction (your script):** | Scene | Music direction | ||| | Chamber entrance | Deep orchestral drones, solemn brass and a restrained ancient motif | | Authorization sequence | Layered strings with five distinct musical phrases | | Lower chamber traversal | Slow percussion and evolving electronic textures | | Defense encounter | Driving hybrid orchestral percussion and aggressive brass | | Unnamed Executor introduction | Fu
 - **Prompt:** Mysterious cinematic exploration music, the order without a signature in The Farther Reach — Chamber of the Unnamed, glassy synth textures, low strings, slow, curious, loopable
 
+## Mission 101 — The Keeper's Trail
+
+### opening_cinematic — The Keeper's Trail
+- **File:** `godot-world-fracture/audio/score/m101/opening_cinematic.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening investigation | Restrained piano and low strings | | Causeway traversal | Expansive strings and distant choir | | Security combat | Driving percussion and sharp brass | | Archive defense | Rising strings and urgent hybrid percussion | | Route Custodian | Heavy orchestral rhythm with mechanical accents | | Keeper recording | First Keeper fivenote motif, sof
+- **Prompt:** Mysterious cinematic exploration music, the keeper's trail in Farther Reach — The Keeper's Causeway, glassy synth textures, low strings, slow, curious, loopable
+
+### follow_the_maintenance_route — Follow the Maintenance Route
+- **File:** `godot-world-fracture/audio/score/m101/follow_the_maintenance_route.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening investigation | Restrained piano and low strings | | Causeway traversal | Expansive strings and distant choir | | Security combat | Driving percussion and sharp brass | | Archive defense | Rising strings and urgent hybrid percussion | | Route Custodian | Heavy orchestral rhythm with mechanical accents | | Keeper recording | First Keeper fivenote motif, sof
+- **Prompt:** Cinematic tension, follow the maintenance route in Farther Reach — The Keeper's Causeway, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### investigate_the_abandoned_ma — Investigate the Abandoned Maintenance Station
+- **File:** `godot-world-fracture/audio/score/m101/investigate_the_abandoned_ma.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening investigation | Restrained piano and low strings | | Causeway traversal | Expansive strings and distant choir | | Security combat | Driving percussion and sharp brass | | Archive defense | Rising strings and urgent hybrid percussion | | Route Custodian | Heavy orchestral rhythm with mechanical accents | | Keeper recording | First Keeper fivenote motif, sof
+- **Prompt:** Mysterious cinematic exploration music, investigate the abandoned maintenance station in Farther Reach — The Keeper's Causeway, glassy synth textures, low strings, slow, curious, loopable
+
+### defeat_the_causeway_s_securi — Defeat the Causeway's Security Forces
+- **File:** `godot-world-fracture/audio/score/m101/defeat_the_causeway_s_securi.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening investigation | Restrained piano and low strings | | Causeway traversal | Expansive strings and distant choir | | Security combat | Driving percussion and sharp brass | | Archive defense | Rising strings and urgent hybrid percussion | | Route Custodian | Heavy orchestral rhythm with mechanical accents | | Keeper recording | First Keeper fivenote motif, sof
+- **Prompt:** Driving hybrid orchestral combat music, defeat the causeway's security forces in Farther Reach — The Keeper's Causeway, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### secure_the_final_coordinate — Secure the Final Coordinate Fragment
+- **File:** `godot-world-fracture/audio/score/m101/secure_the_final_coordinate.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening investigation | Restrained piano and low strings | | Causeway traversal | Expansive strings and distant choir | | Security combat | Driving percussion and sharp brass | | Archive defense | Rising strings and urgent hybrid percussion | | Route Custodian | Heavy orchestral rhythm with mechanical accents | | Keeper recording | First Keeper fivenote motif, sof
+- **Prompt:** Mysterious cinematic exploration music, secure the final coordinate fragment in Farther Reach — The Keeper's Causeway, glassy synth textures, low strings, slow, curious, loopable
+
+### the_route_custodian — The Route Custodian
+- **File:** `godot-world-fracture/audio/score/m101/the_route_custodian.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Opening investigation | Restrained piano and low strings | | Causeway traversal | Expansive strings and distant choir | | Security combat | Driving percussion and sharp brass | | Archive defense | Rising strings and urgent hybrid percussion | | Route Custodian | Heavy orchestral rhythm with mechanical accents | | Keeper recording | First Keeper fivenote motif, sof
+- **Prompt:** Epic cinematic boss battle music, the route custodian in Farther Reach — The Keeper's Causeway, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### major_discovery — Major Discovery
+- **File:** `godot-world-fracture/audio/score/m101/major_discovery.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Opening investigation | Restrained piano and low strings | | Causeway traversal | Expansive strings and distant choir | | Security combat | Driving percussion and sharp brass | | Archive defense | Rising strings and urgent hybrid percussion | | Route Custodian | Heavy orchestral rhythm with mechanical accents | | Keeper recording | First Keeper fivenote motif, sof
+- **Prompt:** Mysterious cinematic exploration music, major discovery in Farther Reach — The Keeper's Causeway, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 102 — The Keeper's Observatory
+
+### the_silent_observer — The Silent Observer
+- **File:** `godot-world-fracture/audio/score/m102/the_silent_observer.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Observatory approach | Expansive strings and distant choir | | Observation puzzles | Delicate piano and evolving electronic textures | | Private archive discovery | Restrained First Keeper motif | | Watcher introduction | Heavy brass and mechanical percussion | | False observation phase | Fragmented strings and disorienting rhythmic layers | | Keeper's warning | N
+- **Prompt:** Mysterious cinematic exploration music, the silent observer in Farther Reach — The Keeper's Observatory, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_observation_netw — Restore the Observation Network
+- **File:** `godot-world-fracture/audio/score/m102/restore_the_observation_netw.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Observatory approach | Expansive strings and distant choir | | Observation puzzles | Delicate piano and evolving electronic textures | | Private archive discovery | Restrained First Keeper motif | | Watcher introduction | Heavy brass and mechanical percussion | | False observation phase | Fragmented strings and disorienting rhythmic layers | | Keeper's warning | N
+- **Prompt:** Mysterious cinematic exploration music, restore the observation network in Farther Reach — The Keeper's Observatory, glassy synth textures, low strings, slow, curious, loopable
+
+### investigate_the_official_rec — Investigate the Official Records
+- **File:** `godot-world-fracture/audio/score/m102/investigate_the_official_rec.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Observatory approach | Expansive strings and distant choir | | Observation puzzles | Delicate piano and evolving electronic textures | | Private archive discovery | Restrained First Keeper motif | | Watcher introduction | Heavy brass and mechanical percussion | | False observation phase | Fragmented strings and disorienting rhythmic layers | | Keeper's warning | N
+- **Prompt:** Mysterious cinematic exploration music, investigate the official records in Farther Reach — The Keeper's Observatory, glassy synth textures, low strings, slow, curious, loopable
+
+### find_the_independent_archive — Find the Independent Archive
+- **File:** `godot-world-fracture/audio/score/m102/find_the_independent_archive.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Observatory approach | Expansive strings and distant choir | | Observation puzzles | Delicate piano and evolving electronic textures | | Private archive discovery | Restrained First Keeper motif | | Watcher introduction | Heavy brass and mechanical percussion | | False observation phase | Fragmented strings and disorienting rhythmic layers | | Keeper's warning | N
+- **Prompt:** Mysterious cinematic exploration music, find the independent archive in Farther Reach — The Keeper's Observatory, glassy synth textures, low strings, slow, curious, loopable
+
+### recover_the_keeper_s_private — Recover the Keeper's Private Record
+- **File:** `godot-world-fracture/audio/score/m102/recover_the_keeper_s_private.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Observatory approach | Expansive strings and distant choir | | Observation puzzles | Delicate piano and evolving electronic textures | | Private archive discovery | Restrained First Keeper motif | | Watcher introduction | Heavy brass and mechanical percussion | | False observation phase | Fragmented strings and disorienting rhythmic layers | | Keeper's warning | N
+- **Prompt:** Mysterious cinematic exploration music, recover the keeper's private record in Farther Reach — The Keeper's Observatory, glassy synth textures, low strings, slow, curious, loopable
+
+### the_observatory_watcher — The Observatory Watcher
+- **File:** `godot-world-fracture/audio/score/m102/the_observatory_watcher.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Observatory approach | Expansive strings and distant choir | | Observation puzzles | Delicate piano and evolving electronic textures | | Private archive discovery | Restrained First Keeper motif | | Watcher introduction | Heavy brass and mechanical percussion | | False observation phase | Fragmented strings and disorienting rhythmic layers | | Keeper's warning | N
+- **Prompt:** Epic cinematic boss battle music, the observatory watcher in Farther Reach — The Keeper's Observatory, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_keeper_anticipated_an_ov — The Keeper Anticipated an Override
+- **File:** `godot-world-fracture/audio/score/m102/the_keeper_anticipated_an_ov.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Observatory approach | Expansive strings and distant choir | | Observation puzzles | Delicate piano and evolving electronic textures | | Private archive discovery | Restrained First Keeper motif | | Watcher introduction | Heavy brass and mechanical percussion | | False observation phase | Fragmented strings and disorienting rhythmic layers | | Keeper's warning | N
+- **Prompt:** Mysterious cinematic exploration music, the keeper anticipated an override in Farther Reach — The Keeper's Observatory, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 103 — The Vault of Succession
+
+### the_empty_appointment — The Empty Appointment
+- **File:** `godot-world-fracture/audio/score/m103/the_empty_appointment.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Vault approach | Heavy strings and restrained brass | | Outer vault battle | Driving orchestral percussion and urgent wartheme fragments | | Succession terminals | Three contrasting melodic phrases representing the candidate records | | Sealed chamber discovery | Quiet piano and distant First Keeper motif | | Succession Arbiter introduction | Full orchestral brass
+- **Prompt:** Mysterious cinematic exploration music, the empty appointment in Farther Reach — Vault of Succession, glassy synth textures, low strings, slow, curious, loopable
+
+### establish_control_of_the_out — Establish Control of the Outer Vault
+- **File:** `godot-world-fracture/audio/score/m103/establish_control_of_the_out.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Vault approach | Heavy strings and restrained brass | | Outer vault battle | Driving orchestral percussion and urgent wartheme fragments | | Succession terminals | Three contrasting melodic phrases representing the candidate records | | Sealed chamber discovery | Quiet piano and distant First Keeper motif | | Succession Arbiter introduction | Full orchestral brass
+- **Prompt:** Mysterious cinematic exploration music, establish control of the outer vault in Farther Reach — Vault of Succession, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_transfer_sequenc — Restore the Transfer Sequence
+- **File:** `godot-world-fracture/audio/score/m103/restore_the_transfer_sequenc.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Vault approach | Heavy strings and restrained brass | | Outer vault battle | Driving orchestral percussion and urgent wartheme fragments | | Succession terminals | Three contrasting melodic phrases representing the candidate records | | Sealed chamber discovery | Quiet piano and distant First Keeper motif | | Succession Arbiter introduction | Full orchestral brass
+- **Prompt:** Mysterious cinematic exploration music, restore the transfer sequence in Farther Reach — Vault of Succession, glassy synth textures, low strings, slow, curious, loopable
+
+### investigate_the_sealed_perso — Investigate the Sealed Personnel Chambers
+- **File:** `godot-world-fracture/audio/score/m103/investigate_the_sealed_perso.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Vault approach | Heavy strings and restrained brass | | Outer vault battle | Driving orchestral percussion and urgent wartheme fragments | | Succession terminals | Three contrasting melodic phrases representing the candidate records | | Sealed chamber discovery | Quiet piano and distant First Keeper motif | | Succession Arbiter introduction | Full orchestral brass
+- **Prompt:** Mysterious cinematic exploration music, investigate the sealed personnel chambers in Farther Reach — Vault of Succession, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_succession_mechan — Defend the Succession Mechanism
+- **File:** `godot-world-fracture/audio/score/m103/defend_the_succession_mechan.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Vault approach | Heavy strings and restrained brass | | Outer vault battle | Driving orchestral percussion and urgent wartheme fragments | | Succession terminals | Three contrasting melodic phrases representing the candidate records | | Sealed chamber discovery | Quiet piano and distant First Keeper motif | | Succession Arbiter introduction | Full orchestral brass
+- **Prompt:** Driving hybrid orchestral combat music, defend the succession mechanism in Farther Reach — Vault of Succession, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_succession_arbiter — The Succession Arbiter
+- **File:** `godot-world-fracture/audio/score/m103/the_succession_arbiter.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Vault approach | Heavy strings and restrained brass | | Outer vault battle | Driving orchestral percussion and urgent wartheme fragments | | Succession terminals | Three contrasting melodic phrases representing the candidate records | | Sealed chamber discovery | Quiet piano and distant First Keeper motif | | Succession Arbiter introduction | Full orchestral brass
+- **Prompt:** Epic cinematic boss battle music, the succession arbiter in Farther Reach — Vault of Succession, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_keeper_did_not_abandon_t — The Keeper Did Not Abandon the Boundary
+- **File:** `godot-world-fracture/audio/score/m103/the_keeper_did_not_abandon_t.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Vault approach | Heavy strings and restrained brass | | Outer vault battle | Driving orchestral percussion and urgent wartheme fragments | | Succession terminals | Three contrasting melodic phrases representing the candidate records | | Sealed chamber discovery | Quiet piano and distant First Keeper motif | | Succession Arbiter introduction | Full orchestral brass
+- **Prompt:** Mysterious cinematic exploration music, the keeper did not abandon the boundary in Farther Reach — Vault of Succession, glassy synth textures, low strings, slow, curious, loopable
+
 ## Mission 11 — After the First Seal
 
 ### hollow_victory — A Victory That Doesn't Feel Like One

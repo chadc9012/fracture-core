@@ -1,11 +1,12 @@
 """Chapter 8 — The Voices Beyond, Missions 89–100: the owner's full scripts (Dec 6, docs/story/fracture-descent/
 conv-5-missions-65-onward.txt for 89–91, conv-6-missions-92-onward.txt for 92 on), every spoken line verbatim and in the script's order, read by place through R(…, CONV5);
-drafted by tools/campaign/script_chapters.py. Every boss is a campaign boss (never a one-claim unique encounter)."""
+drafted by tools/campaign/script_chapters.py. Captain Cole's live lines (Missions 95, 97, 98) go to Commander Kade
+(common.cole_lives_on_as: Cole dies in Mission 06 and stays dead). Every boss is a campaign boss (never a one-claim unique encounter)."""
 from common import *
 
 CHAPTER = (8, "The Voices Beyond")
 
-MISSIONS = [
+MISSIONS = cole_lives_on_as([
     # =========================================================================================== MISSION 89
     {"id": "89", "title": 'The Signal That Answered Back', "region": 'Outer Expanse — The Resonance Fields', "world": "shattered-reefs",
      "beat": "From the owner's script", "chapters": [
@@ -143,7 +144,7 @@ MISSIONS = [
         {"id": "100G", "title": 'The Unnamed Executor', "location": 'THE FARTHER REACH — CHAMBER OF THE UNNAMED', "kind": "boss", "boss": "100-the-unnamed-executor", "boss_name": 'The Unnamed Executor', "label": 'Defeat The Unnamed Executor', "music": "the_unnamed_executor", "open": [], "close": R(100, "11", CONV6)},
         {"id": "100H", "title": 'The Order Without a Signature', "location": 'THE FARTHER REACH — CHAMBER OF THE UNNAMED', "kind": "cutscene", "music": "the_order_without_a_signatur", "open": R(100, "12", CONV6) + R(100, "13", CONV6), "close": []},
     ]},
-]
+])
 
 STAGES = {'98A': 'command_post', '98B': 'chamber', '98C': 'chamber', '98D': 'chamber', '98E': 'chamber', '98F': 'street_battle', '98G': 'chamber', '98H': 'memory', '99A': 'command_post', '99B': 'chamber', '99C': 'chamber', '99D': 'chamber', '99E': 'chamber', '99F': 'chamber', '99G': 'chamber', '99H': 'memory', '100A': 'command_post', '100B': 'chamber', '100C': 'chamber', '100D': 'chamber', '100E': 'chamber', '100F': 'street_battle', '100G': 'chamber', '100H': 'memory', '92A': 'command_post', '92B': 'chamber', '92C': 'chamber', '92D': 'street_battle', '92E': 'memory', '92F': 'chamber', '92G': 'memory', '93A': 'command_post', '93B': 'chamber', '93C': 'chamber', '93D': 'chamber', '93E': 'memory', '93F': 'chamber', '93G': 'memory', '94A': 'command_post', '94B': 'chamber', '94C': 'street_battle', '94D': 'memory', '94E': 'chamber', '94F': 'memory', '95A': 'command_post', '95B': 'chamber', '95C': 'street_battle', '95D': 'chamber', '95E': 'chamber', '95F': 'chamber', '95G': 'chamber', '95H': 'memory', '96A': 'command_post', '96B': 'chamber', '96C': 'chamber', '96D': 'chamber', '96E': 'chamber', '96F': 'street_battle', '96G': 'chamber', '96H': 'memory', '97A': 'command_post', '97B': 'chamber', '97C': 'chamber', '97D': 'chamber', '97E': 'chamber', '97F': 'chamber', '97G': 'chamber', '97H': 'memory', '89A': 'command_post', '89B': 'chamber', '89C': 'chamber', '89D': 'chamber', '89E': 'memory', '89F': 'chamber', '89G': 'memory', '90A': 'command_post', '90B': 'chamber', '90C': 'chamber', '90D': 'street_battle', '90E': 'memory', '90F': 'chamber', '90G': 'memory', '91A': 'command_post', '91B': 'chamber', '91C': 'chamber', '91D': 'chamber', '91E': 'memory', '91F': 'chamber', '91G': 'memory'}
 ACTS = {}

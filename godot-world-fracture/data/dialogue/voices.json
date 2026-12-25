@@ -45049,9 +45049,9 @@
 ]
 },
 "A95_004": {
-"speaker": "COLE",
+"speaker": "KADE",
 "text": "We have no mapped territory beyond that point. Whatever is out there, we're entering without support.",
-"dur": 5.96,
+"dur": 5.51,
 "variants": [
 ""
 ]
@@ -45067,9 +45067,9 @@
 ]
 },
 "A95_006": {
-"speaker": "COLE",
+"speaker": "KADE",
 "text": "I know. Just remember that unknown doesn't automatically mean hostile.",
-"dur": 4.23,
+"dur": 4.38,
 "variants": [
 ""
 ]
@@ -45127,9 +45127,9 @@
 ]
 },
 "A95_013": {
-"speaker": "COLE",
+"speaker": "KADE",
 "text": "Your signal just disappeared from our instruments.",
-"dur": 2.78,
+"dur": 3.16,
 "variants": [
 ""
 ]
@@ -45145,9 +45145,9 @@
 ]
 },
 "A95_015": {
-"speaker": "COLE",
+"speaker": "KADE",
 "text": "I can hear you, but the observatory can't locate you. You're outside our entire tracking network.",
-"dur": 6.02,
+"dur": 5.74,
 "variants": [
 ""
 ]
@@ -45615,9 +45615,9 @@
 ]
 },
 "A97_001": {
-"speaker": "COLE",
+"speaker": "KADE",
 "text": "We've received the coordinates. Your signal is weak, but we're tracking the route.",
-"dur": 4.29,
+"dur": 4.4,
 "variants": [
 ""
 ]
@@ -45633,9 +45633,9 @@
 ]
 },
 "A97_003": {
-"speaker": "COLE",
+"speaker": "KADE",
 "text": "Nothing reliable. The Meridian's inhabitants erased most of the records.",
-"dur": 4.46,
+"dur": 4.61,
 "variants": [
 ""
 ]
@@ -45711,9 +45711,9 @@
 ]
 },
 "A97_012": {
-"speaker": "COLE",
+"speaker": "KADE",
 "text": "We're detecting movement across the entire shoreline.",
-"dur": 3.12,
+"dur": 3.44,
 "variants": [
 ""
 ]
@@ -45729,9 +45729,9 @@
 ]
 },
 "A97_014": {
-"speaker": "COLE",
+"speaker": "KADE",
 "text": "Enough that I wouldn't recommend staying.",
-"dur": 2.05,
+"dur": 2.61,
 "variants": [
 ""
 ]
@@ -45963,9 +45963,9 @@
 ]
 },
 "A97_041": {
-"speaker": "COLE",
+"speaker": "KADE",
 "text": "We're detecting a new signal. It's coming from somewhere deeper in the Farther Reach.",
-"dur": 4.78,
+"dur": 4.76,
 "variants": [
 ""
 ]
@@ -46007,9 +46007,9 @@
 ]
 },
 "A98_001": {
-"speaker": "COLE",
+"speaker": "KADE",
 "text": "That's the archive?",
-"dur": 1.31,
+"dur": 1.88,
 "variants": [
 ""
 ]
@@ -46968,6 +46968,596 @@
 "dur": 2.25,
 "variants": [
 ""
+]
+},
+"A101_001": {
+"speaker": "NOVA",
+"text": "The missing coordinates were not entirely erased. Portions were copied into routine maintenance records.",
+"dur": 6.51,
+"variants": [
+""
+]
+},
+"A101_002": {
+"speaker": "PLAYER",
+"text": "Someone expected the original record to disappear.",
+"dur": 3.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A101_003": {
+"speaker": "NOVA",
+"text": "Or someone needed to preserve the route without preserving its destination.",
+"dur": 4.53,
+"variants": [
+""
+]
+},
+"A101_004": {
+"speaker": "KADE",
+"text": "We can hold the chamber, but we cannot guarantee it stays secure. Take whatever you need.",
+"dur": 5.13,
+"variants": [
+""
+]
+},
+"A101_005": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "The Keeper did not build the boundary.",
+"dur": 1.74,
+"variants": [
+""
+]
+},
+"A101_006": {
+"speaker": "PLAYER",
+"text": "Then what did the Keeper do?",
+"dur": 1.86,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A101_007": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "Kept it from becoming permanent.",
+"dur": 1.62,
+"variants": [
+""
+]
+},
+"A101_008": {
+"speaker": "NOVA",
+"text": "These records were intentionally fragmented.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"A101_009": {
+"speaker": "PLAYER",
+"text": "To hide the Keeper?",
+"dur": 1.65,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A101_010": {
+"speaker": "NOVA",
+"text": "Possibly. Or to prevent a single system from controlling the entire route.",
+"dur": 4.7,
+"variants": [
+""
+]
+},
+"A101_011": {
+"speaker": "CUSTODIAN",
+"text": "Keeper route identified.",
+"dur": 2.49,
+"variants": [
+""
+]
+},
+"A101_012": {
+"speaker": "PLAYER",
+"text": "Where does it lead?",
+"dur": 1.43,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A101_013": {
+"speaker": "CUSTODIAN",
+"text": "Authorization required.",
+"dur": 2.6,
+"variants": [
+""
+]
+},
+"A101_014": {
+"speaker": "NOVA",
+"text": "The route is responding to the original maintenance designation.",
+"dur": 4.06,
+"variants": [
+""
+]
+},
+"A101_015": {
+"speaker": "FIRST KEEPER RECORDING",
+"text": "Maintain the separation. Preserve the possibility of return.",
+"dur": 4.59,
+"variants": [
+""
+]
+},
+"A101_016": {
+"speaker": "PLAYER",
+"text": "That doesn't sound like permanent closure.",
+"dur": 2.42,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A101_017": {
+"speaker": "NOVA",
+"text": "It establishes that the Keeper was instructed to preserve a future option.",
+"dur": 4.74,
+"variants": [
+""
+]
+},
+"A101_018": {
+"speaker": "PLAYER",
+"text": "By whom?",
+"dur": 1.18,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A101_019": {
+"speaker": "NOVA",
+"text": "The recording does not identify the issuer.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"A101_020": {
+"speaker": "KADE",
+"text": "We have the route. But another signal entered the station during your fight.",
+"dur": 4.25,
+"variants": [
+""
+]
+},
+"A101_021": {
+"speaker": "PLAYER",
+"text": "Did it get the coordinates?",
+"dur": 1.88,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A101_022": {
+"speaker": "KADE",
+"text": "We don't know.",
+"dur": 1.52,
+"variants": [
+""
+]
+},
+"A101_023": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "The refuge was never meant to be a hiding place.",
+"dur": 2.53,
+"variants": [
+""
+]
+},
+"A101_024": {
+"speaker": "PLAYER",
+"text": "Then what was it?",
+"dur": 1.39,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A101_025": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "A place to wait for the decision that never came.",
+"dur": 2.4,
+"variants": [
+""
+]
+},
+"A102_001": {
+"speaker": "NOVA",
+"text": "The observatory is still collecting information.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"A102_002": {
+"speaker": "PLAYER",
+"text": "After all this time?",
+"dur": 1.82,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A102_003": {
+"speaker": "NOVA",
+"text": "Yes. The boundary has never stopped changing.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"A102_004": {
+"speaker": "KADE",
+"text": "Be careful. If the Keeper protected an independent record, whoever removed the authorization signatures may still be looking for it.",
+"dur": 7.94,
+"variants": [
+""
+]
+},
+"A102_005": {
+"speaker": "FIRST UNKNOWN VOICE",
+"text": "The Keeper's records are incomplete.",
+"dur": 2.02,
+"variants": [
+""
+]
+},
+"A102_006": {
+"speaker": "SECOND UNKNOWN VOICE",
+"text": "Incomplete because someone made them that way.",
+"dur": 2.24,
+"variants": [
+""
+]
+},
+"A102_007": {
+"speaker": "PLAYER",
+"text": "They reported stability even when the boundary was changing.",
+"dur": 3.97,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A102_008": {
+"speaker": "NOVA",
+"text": "The official conclusion omitted the observed responses.",
+"dur": 3.54,
+"variants": [
+""
+]
+},
+"A102_009": {
+"speaker": "FIRST KEEPER RECORDING",
+"text": "A boundary that cannot be questioned is no longer a boundary. It is a prison.",
+"dur": 5.38,
+"variants": [
+""
+]
+},
+"A102_010": {
+"speaker": "PLAYER",
+"text": "The Keeper expected someone to interfere.",
+"dur": 2.71,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A102_011": {
+"speaker": "NOVA",
+"text": "The record shows that the possibility was anticipated.",
+"dur": 3.22,
+"variants": [
+""
+]
+},
+"A102_012": {
+"speaker": "PLAYER",
+"text": "And the successor?",
+"dur": 1.58,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A102_013": {
+"speaker": "NOVA",
+"text": "The appointment was never completed in the surviving record.",
+"dur": 3.5,
+"variants": [
+""
+]
+},
+"A102_014": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "The Keeper could maintain the boundary. The Keeper could not remain forever.",
+"dur": 3.31,
+"variants": [
+""
+]
+},
+"A102_015": {
+"speaker": "PLAYER",
+"text": "What happened when they left?",
+"dur": 1.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A102_016": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "That is the question someone tried to erase.",
+"dur": 2.24,
+"variants": [
+""
+]
+},
+"A103_001": {
+"speaker": "NOVA",
+"text": "The vault was designed to transfer maintenance authority.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"A103_002": {
+"speaker": "PLAYER",
+"text": "Then why is it sealed?",
+"dur": 1.75,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A103_003": {
+"speaker": "NOVA",
+"text": "The transfer sequence was interrupted.",
+"dur": 2.41,
+"variants": [
+""
+]
+},
+"A103_004": {
+"speaker": "KADE",
+"text": "We're seeing hostile signals converging on your position.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"A103_005": {
+"speaker": "PLAYER",
+"text": "Someone doesn't want us opening it.",
+"dur": 2.31,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A103_006": {
+"speaker": "FIRST UNKNOWN VOICE",
+"text": "The succession was necessary.",
+"dur": 2.21,
+"variants": [
+""
+]
+},
+"A103_007": {
+"speaker": "SECOND UNKNOWN VOICE",
+"text": "Then explain why it was stopped.",
+"dur": 1.75,
+"variants": [
+""
+]
+},
+"A103_008": {
+"speaker": "NOVA",
+"text": "The interruption came from outside the vault.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"A103_009": {
+"speaker": "PLAYER",
+"text": "Another override?",
+"dur": 1.69,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A103_010": {
+"speaker": "NOVA",
+"text": "The pattern resembles the authorization pathway recovered in Mission 100.",
+"dur": 4.85,
+"variants": [
+""
+]
+},
+"A103_011": {
+"speaker": "PLAYER",
+"text": "But we can't prove it's the same source.",
+"dur": 2.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A103_012": {
+"speaker": "NOVA",
+"text": "Correct.",
+"dur": 1.09,
+"variants": [
+""
+]
+},
+"A103_013": {
+"speaker": "SUCCESSION ARBITER",
+"text": "Transfer incomplete. Authority retained.",
+"dur": 2.75,
+"variants": [
+""
+]
+},
+"A103_014": {
+"speaker": "PLAYER",
+"text": "Who retains it?",
+"dur": 1.61,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A103_015": {
+"speaker": "SUCCESSION ARBITER",
+"text": "Authorization source unavailable.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A103_016": {
+"speaker": "PLAYER",
+"text": "The Keeper tried to hand over the responsibility.",
+"dur": 3.4,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A103_017": {
+"speaker": "NOVA",
+"text": "Yes. The transfer was stopped before completion.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"A103_018": {
+"speaker": "PLAYER",
+"text": "Then who maintained the boundary afterward?",
+"dur": 2.59,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A103_019": {
+"speaker": "NOVA",
+"text": "We have not established that.",
+"dur": 1.77,
+"variants": [
+""
+]
+},
+"A103_020": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "Something continued the Keeper's work.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"A103_021": {
+"speaker": "PLAYER",
+"text": "Something?",
+"dur": 1.07,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A103_022": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "That is what you need to understand.",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"A103_023": {
+"speaker": "NOVA",
+"text": "The vault is communicating with another facility.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"A103_024": {
+"speaker": "PLAYER",
+"text": "The successor?",
+"dur": 1.35,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A103_025": {
+"speaker": "NOVA",
+"text": "Unknown. The signal identifies an active maintenance process, not a person.",
+"dur": 5.12,
+"variants": [
+""
+]
+},
+"A103_026": {
+"speaker": "KADE",
+"text": "If that process is still operating, it may be the only reason the boundary remains intact.",
+"dur": 5.72,
+"variants": [
+""
+]
+},
+"A103_027": {
+"speaker": "PLAYER",
+"text": "Then we find out what's running it.",
+"dur": 2.27,
+"variants": [
+"_m",
+"_f",
+"_r"
 ]
 },
 "SC01_001": {
@@ -83036,18 +83626,18 @@
 "NOVA|I've recalculated the signal path. It doesn't terminate at the structure.": "A95_001",
 "PLAYER|Then where does it go?": "A95_002",
 "NOVA|Somewhere beyond it.": "A95_003",
-"COLE|We have no mapped territory beyond that point. Whatever is out there, we're entering without support.": "A95_004",
+"KADE|We have no mapped territory beyond that point. Whatever is out there, we're entering without support.": "A95_004",
 "PLAYER|We didn't come this far to turn around.": "A95_005",
-"COLE|I know. Just remember that unknown doesn't automatically mean hostile.": "A95_006",
+"KADE|I know. Just remember that unknown doesn't automatically mean hostile.": "A95_006",
 "UNKNOWN VOICE|You were not expected to follow.": "A95_007",
 "NOVA|That transmission wasn't directed at me.": "A95_008",
 "PLAYER|Then who was it directed at?": "A95_009",
 "NOVA|These platforms aren't responding to our presence. They're responding to the signal.": "A95_010",
 "PLAYER|Can you control them?": "A95_011",
 "NOVA|No. Something else has priority.": "A95_012",
-"COLE|Your signal just disappeared from our instruments.": "A95_013",
+"KADE|Your signal just disappeared from our instruments.": "A95_013",
 "PLAYER|I'm still here.": "A95_014",
-"COLE|I can hear you, but the observatory can't locate you. You're outside our entire tracking network.": "A95_015",
+"KADE|I can hear you, but the observatory can't locate you. You're outside our entire tracking network.": "A95_015",
 "NOVA|This place is maintained.": "A95_016",
 "NOVA|Someone who doesn't want to be seen.": "A95_018",
 "UNKNOWN VOICE|You brought the old signal with you.": "A95_019",
@@ -83097,9 +83687,9 @@
 "NOVA|That is impossible. There are no records of an earlier transmission.": "A96_037",
 "UNKNOWN VOICE|There are no records because someone removed them.": "A96_038",
 "UNKNOWN VOICE|If you want the truth, find what was buried there.": "A96_039",
-"COLE|We've received the coordinates. Your signal is weak, but we're tracking the route.": "A97_001",
+"KADE|We've received the coordinates. Your signal is weak, but we're tracking the route.": "A97_001",
 "PLAYER|What do we know about the location?": "A97_002",
-"COLE|Nothing reliable. The Meridian's inhabitants erased most of the records.": "A97_003",
+"KADE|Nothing reliable. The Meridian's inhabitants erased most of the records.": "A97_003",
 "NOVA|I found a surviving transmission fragment.": "A97_004",
 "PLAYER|From the earlier signal?": "A97_005",
 "NOVA|Yes. It contains a timestamp that predates the assembly.": "A97_006",
@@ -83108,8 +83698,8 @@
 "FIRST UNKNOWN VOICE|Do not mistake an earlier signal for a legitimate one.": "A97_009",
 "SECOND UNKNOWN VOICE|You cannot erase what happened simply because you disagree with it.": "A97_010",
 "PLAYER|Looks like we're not the only ones interested in this place.": "A97_011",
-"COLE|We're detecting movement across the entire shoreline.": "A97_012",
-"COLE|Enough that I wouldn't recommend staying.": "A97_014",
+"KADE|We're detecting movement across the entire shoreline.": "A97_012",
+"KADE|Enough that I wouldn't recommend staying.": "A97_014",
 "PLAYER|Someone tried to contact the assembly.": "A97_015",
 "NOVA|The signal was received, but it was denied.": "A97_016",
 "NOVA|The record does not say.": "A97_018",
@@ -83131,10 +83721,10 @@
 "NOVA|This is not a standard assembly record.": "A97_037",
 "NOVA|A record of an event that was removed from the assembly's history.": "A97_039",
 "THIRD UNKNOWN VOICE|You have found the rejection. Now find the record that came before it.": "A97_040",
-"COLE|We're detecting a new signal. It's coming from somewhere deeper in the Farther Reach.": "A97_041",
+"KADE|We're detecting a new signal. It's coming from somewhere deeper in the Farther Reach.": "A97_041",
 "NOVA|I have one concern.": "A97_043",
 "NOVA|The signal is using a pattern I cannot fully interpret.": "A97_045",
-"COLE|That's the archive?": "A98_001",
+"KADE|That's the archive?": "A98_001",
 "NOVA|The structure is larger than the Meridian.": "A98_002",
 "PLAYER|Can you access it?": "A98_003",
 "NOVA|I can detect records. I cannot identify their original indexing system.": "A98_004",
@@ -83233,6 +83823,71 @@
 "FIRST UNKNOWN VOICE|You have reached the limit of what should be recovered.": "A100_038",
 "SECOND UNKNOWN VOICE|Because the next record will change what you believe about the separation.": "A100_040",
 "THIRD UNKNOWN VOICE|And because the one who kept it is still listening.": "A100_041",
+"NOVA|The missing coordinates were not entirely erased. Portions were copied into routine maintenance records.": "A101_001",
+"PLAYER|Someone expected the original record to disappear.": "A101_002",
+"NOVA|Or someone needed to preserve the route without preserving its destination.": "A101_003",
+"KADE|We can hold the chamber, but we cannot guarantee it stays secure. Take whatever you need.": "A101_004",
+"THIRD UNKNOWN VOICE|The Keeper did not build the boundary.": "A101_005",
+"PLAYER|Then what did the Keeper do?": "A101_006",
+"THIRD UNKNOWN VOICE|Kept it from becoming permanent.": "A101_007",
+"NOVA|These records were intentionally fragmented.": "A101_008",
+"PLAYER|To hide the Keeper?": "A101_009",
+"NOVA|Possibly. Or to prevent a single system from controlling the entire route.": "A101_010",
+"CUSTODIAN|Keeper route identified.": "A101_011",
+"CUSTODIAN|Authorization required.": "A101_013",
+"NOVA|The route is responding to the original maintenance designation.": "A101_014",
+"FIRST KEEPER RECORDING|Maintain the separation. Preserve the possibility of return.": "A101_015",
+"PLAYER|That doesn't sound like permanent closure.": "A101_016",
+"NOVA|It establishes that the Keeper was instructed to preserve a future option.": "A101_017",
+"NOVA|The recording does not identify the issuer.": "A101_019",
+"KADE|We have the route. But another signal entered the station during your fight.": "A101_020",
+"PLAYER|Did it get the coordinates?": "A101_021",
+"KADE|We don't know.": "A101_022",
+"THIRD UNKNOWN VOICE|The refuge was never meant to be a hiding place.": "A101_023",
+"PLAYER|Then what was it?": "A101_024",
+"THIRD UNKNOWN VOICE|A place to wait for the decision that never came.": "A101_025",
+"NOVA|The observatory is still collecting information.": "A102_001",
+"PLAYER|After all this time?": "A102_002",
+"NOVA|Yes. The boundary has never stopped changing.": "A102_003",
+"KADE|Be careful. If the Keeper protected an independent record, whoever removed the authorization signatures may still be looking for it.": "A102_004",
+"FIRST UNKNOWN VOICE|The Keeper's records are incomplete.": "A102_005",
+"SECOND UNKNOWN VOICE|Incomplete because someone made them that way.": "A102_006",
+"PLAYER|They reported stability even when the boundary was changing.": "A102_007",
+"NOVA|The official conclusion omitted the observed responses.": "A102_008",
+"FIRST KEEPER RECORDING|A boundary that cannot be questioned is no longer a boundary. It is a prison.": "A102_009",
+"PLAYER|The Keeper expected someone to interfere.": "A102_010",
+"NOVA|The record shows that the possibility was anticipated.": "A102_011",
+"PLAYER|And the successor?": "A102_012",
+"NOVA|The appointment was never completed in the surviving record.": "A102_013",
+"THIRD UNKNOWN VOICE|The Keeper could maintain the boundary. The Keeper could not remain forever.": "A102_014",
+"PLAYER|What happened when they left?": "A102_015",
+"THIRD UNKNOWN VOICE|That is the question someone tried to erase.": "A102_016",
+"NOVA|The vault was designed to transfer maintenance authority.": "A103_001",
+"PLAYER|Then why is it sealed?": "A103_002",
+"NOVA|The transfer sequence was interrupted.": "A103_003",
+"KADE|We're seeing hostile signals converging on your position.": "A103_004",
+"PLAYER|Someone doesn't want us opening it.": "A103_005",
+"FIRST UNKNOWN VOICE|The succession was necessary.": "A103_006",
+"SECOND UNKNOWN VOICE|Then explain why it was stopped.": "A103_007",
+"NOVA|The interruption came from outside the vault.": "A103_008",
+"PLAYER|Another override?": "A103_009",
+"NOVA|The pattern resembles the authorization pathway recovered in Mission 100.": "A103_010",
+"PLAYER|But we can't prove it's the same source.": "A103_011",
+"SUCCESSION ARBITER|Transfer incomplete. Authority retained.": "A103_013",
+"PLAYER|Who retains it?": "A103_014",
+"SUCCESSION ARBITER|Authorization source unavailable.": "A103_015",
+"PLAYER|The Keeper tried to hand over the responsibility.": "A103_016",
+"NOVA|Yes. The transfer was stopped before completion.": "A103_017",
+"PLAYER|Then who maintained the boundary afterward?": "A103_018",
+"NOVA|We have not established that.": "A103_019",
+"THIRD UNKNOWN VOICE|Something continued the Keeper's work.": "A103_020",
+"PLAYER|Something?": "A103_021",
+"THIRD UNKNOWN VOICE|That is what you need to understand.": "A103_022",
+"NOVA|The vault is communicating with another facility.": "A103_023",
+"PLAYER|The successor?": "A103_024",
+"NOVA|Unknown. The signal identifies an active maintenance process, not a person.": "A103_025",
+"KADE|If that process is still operating, it may be the only reason the boundary remains intact.": "A103_026",
+"PLAYER|Then we find out what's running it.": "A103_027",
 "NOVA|A child has been asking every soldier in Haven-01 for the person who lifted the bus.": "SC01_001",
 "PLAYER|Daniel.": "SC01_002",
 "DANIEL|You came! I drew you. That's you, and that's the bus, and that's the monster. The monster's smaller than it was because you won.": "SC01_003",

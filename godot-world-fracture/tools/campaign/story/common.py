@@ -32,7 +32,8 @@ import script_parse as _sp
 CONV3 = _os.path.join(_sp.DOCS, "conv-3-missions-08-onward.txt")
 CONV4 = _os.path.join(_sp.DOCS, "conv-4-missions-35-onward.txt")   # Missions 38–64
 CONV5 = _os.path.join(_sp.DOCS, "conv-5-missions-65-onward.txt")   # Missions 65–91
-CONV6 = _os.path.join(_sp.DOCS, "conv-6-missions-92-onward.txt")   # Missions 92 onward
+CONV6 = _os.path.join(_sp.DOCS, "conv-6-missions-92-onward.txt")   # Missions 92–100
+CONV6B = _os.path.join(_sp.DOCS, "conv-6b-missions-101-103.txt")  # Missions 101–103 as settled (Dec 25)
 
 
 def R(mid, spec, script=CONV3):
@@ -43,3 +44,14 @@ def R(mid, spec, script=CONV3):
 def T(*texts):
     """what a screen shows: a caption"""
     return [("TERMINAL", t) for t in texts]
+
+
+def cole_lives_on_as(missions, who="KADE"):
+    """Captain Cole dies in Mission 06 and stays dead (the owner's bible). Later scripts sometimes still give him live
+    lines; those go to `who`, who commands after him. Recordings of Cole stay his."""
+    for m in missions:
+        for c in m["chapters"]:
+            for k in ("open", "close", "radio"):
+                if c.get(k):
+                    c[k] = [(who if sp == "COLE" else sp, t) for sp, t in c[k]]
+    return missions

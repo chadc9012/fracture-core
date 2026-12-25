@@ -33,8 +33,9 @@ Owner decisions (Dec 6):
 | conv-4-missions-35-onward.txt | the owner's conversation (4): Missions 35–37 again (same as conv-3), 38–40 (end of Chapter 4) and Chapter 5 The World That Answers 41–46 | 38–40 in ch4.py, 41–52 in ch5.py, 53–64 in ch6.py; its own 65–67 (Nyx, Cipher, Goliath) not used — conv-5 is |
 | conv-5-missions-65-onward.txt | the owner's conversation (5): Missions 65–70 (end of Chapter 6) and Chapter 7 The Unwritten Beginning 71–82, the current cast | 65–70 in ch6.py, 71–88 in ch7.py, Chapter 8 The Voices Beyond 89–91 in ch8.py |
 | conv-6-missions-92-onward.txt | the owner's conversation (6): Chapter 8 Missions 92–97 (the owner plans the main story to end with room for a space DLC) | 92–100 in ch8.py |
+| conv-6b-missions-101-103.txt | Chapter 9 The First Keeper, Missions 101–103 as conversation (6) settled them (Dec 25: 102 is 'The Keeper's Observatory'; the cut-off 'Refuge' draft left out) | 101–103 in ch9.py |
 
-Built through Mission 100 (Dec 6, from the owner's ChatGPT conversations). Chapter 2 is 11–16, Chapter 3 is 17–25, Chapter 4 is 26–40, Chapter 5 is 41–52, Chapter 6 is 53–70, Chapter 7 is 71–88, Chapter 8 is 89 on.
+Built through Mission 103 (Dec 6, from the owner's ChatGPT conversations). Chapter 2 is 11–16, Chapter 3 is 17–25, Chapter 4 is 26–40, Chapter 5 is 41–52, Chapter 6 is 53–70, Chapter 7 is 71–88, Chapter 8 is 89 on.
 Note: in the new story Dr. Ilyra Sen is a researcher (Missions 16, 19); the old Missions 11–12 made Ilyra Sen a singing keeper.
 The older story is now fully replaced (Dec 6: the owner's 65+ come from conversation (5)). Owner Dec 6: Overseer Vey (43–45) and Ilyan (49–53) are two different people of Thalassia until scripts for them come. Chapter files read the conversations' lines by place:
 `python3 godot-world-fracture/tools/campaign/script_parse.py conv-3-missions-08-onward.txt <mission>` prints the numbering.
@@ -42,3 +43,5 @@ Note: the old Chapter 1 people (Commander Elias Voss, Dr. Seraphine Vale, Direct
 from Missions 02–05 and from the old Missions 11–37 (now replaced); some still speak in the old Missions 38 onward. Their
 avenue walk-ons now wait for Chapter 1's end, since the new Mission 05 has no faction choice (faction side missions open
 after Mission 08 for everyone).
+
+Dec 25: Captain Cole dies in Mission 06 and stays dead (the owner's bible), but the later scripts give him live lines in 95, 97, 98 and 101–103; those go to Commander Kade (common.cole_lives_on_as). His recordings (Mission 21) stay his.

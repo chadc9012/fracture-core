@@ -97,7 +97,10 @@
   "97-the-shoreline-executor": "colossus",
   "98-the-first-contact-warden": "outer-seal-guardian",
   "99-the-memory-tribunal": "relay-guardian",
-  "100-the-unnamed-executor": "archive-warden"
+  "100-the-unnamed-executor": "archive-warden",
+  "101-the-route-custodian": "outer-seal-guardian",
+  "102-the-observatory-watcher": "relay-guardian",
+  "103-the-succession-arbiter": "archive-warden"
  },
  "source": "The owner's Chapter 1 screenplays (Nov 22), Missions 2–7, every spoken line verbatim in the script's order (tools/campaign/aftershock.py); Missions 8 onward from tools/campaign/story/ch*.py. Mission 1 is Mission 01 (scripts/mission/mission_01.gd).",
  "missions": [
@@ -15205,6 +15208,376 @@
       "A100_039",
       "A100_040",
       "A100_041"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "101",
+   "title": "The Keeper's Trail",
+   "region": "Farther Reach — The Keeper's Causeway",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    9,
+    "The First Keeper"
+   ],
+   "chapters": [
+    {
+     "id": "A101A",
+     "title": "The Keeper's Trail",
+     "location": "FARTHER REACH — THE KEEPER'S CAUSEWAY",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "opening_cinematic",
+     "open": [
+      "A101_001",
+      "A101_002",
+      "A101_003",
+      "A101_004",
+      "A101_005",
+      "A101_006",
+      "A101_007"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A101B",
+     "title": "Follow the Maintenance Route",
+     "location": "FARTHER REACH — THE KEEPER'S CAUSEWAY",
+     "kind": "reach",
+     "to": "sr-fracture",
+     "label": "Follow the maintenance route",
+     "music": "follow_the_maintenance_route",
+     "open": [],
+     "close": [
+      "A101_008",
+      "A101_009",
+      "A101_010"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A101C",
+     "title": "Investigate the Abandoned Maintenance Station",
+     "location": "FARTHER REACH — THE KEEPER'S CAUSEWAY",
+     "kind": "trace",
+     "to": "sr-echo",
+     "label": "Investigate the abandoned maintenance station",
+     "music": "investigate_the_abandoned_ma",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A101D",
+     "title": "Defeat the Causeway's Security Forces",
+     "location": "FARTHER REACH — THE KEEPER'S CAUSEWAY",
+     "kind": "kills",
+     "to": "sr-vault",
+     "amount": 9,
+     "label": "Defeat the Causeway's security forces",
+     "music": "defeat_the_causeway_s_securi",
+     "open": [],
+     "close": [],
+     "stage": "street_battle"
+    },
+    {
+     "id": "A101E",
+     "title": "Secure the Final Coordinate Fragment",
+     "location": "FARTHER REACH — THE KEEPER'S CAUSEWAY",
+     "kind": "trace",
+     "to": "sr-spire",
+     "label": "Secure the final coordinate fragment",
+     "music": "secure_the_final_coordinate",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A101F",
+     "title": "The Route Custodian",
+     "location": "FARTHER REACH — THE KEEPER'S CAUSEWAY",
+     "kind": "boss",
+     "boss": "101-the-route-custodian",
+     "boss_name": "The Route Custodian",
+     "label": "Defeat The Route Custodian",
+     "music": "the_route_custodian",
+     "open": [],
+     "close": [
+      "A101_011",
+      "A101_012",
+      "A101_013",
+      "A101_014"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A101G",
+     "title": "Major Discovery",
+     "location": "FARTHER REACH — THE KEEPER'S CAUSEWAY",
+     "kind": "cutscene",
+     "music": "major_discovery",
+     "open": [
+      "A101_015",
+      "A101_016",
+      "A101_017",
+      "A101_018",
+      "A101_019",
+      "A101_020",
+      "A101_021",
+      "A101_022",
+      "A101_023",
+      "A101_024",
+      "A101_025"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "102",
+   "title": "The Keeper's Observatory",
+   "region": "Farther Reach — The Keeper's Observatory",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    9,
+    "The First Keeper"
+   ],
+   "chapters": [
+    {
+     "id": "A102A",
+     "title": "The Silent Observer",
+     "location": "FARTHER REACH — THE KEEPER'S OBSERVATORY",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "the_silent_observer",
+     "open": [
+      "A102_001",
+      "A102_002",
+      "A102_003",
+      "A102_004",
+      "A102_005",
+      "A102_006"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A102B",
+     "title": "Restore the Observation Network",
+     "location": "FARTHER REACH — THE KEEPER'S OBSERVATORY",
+     "kind": "hack",
+     "to": "sr-fracture",
+     "amount": 3,
+     "label": "Restore the observation network",
+     "music": "restore_the_observation_netw",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A102C",
+     "title": "Investigate the Official Records",
+     "location": "FARTHER REACH — THE KEEPER'S OBSERVATORY",
+     "kind": "trace",
+     "to": "sr-echo",
+     "label": "Investigate the official records",
+     "music": "investigate_the_official_rec",
+     "open": [],
+     "close": [
+      "A102_007",
+      "A102_008"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A102D",
+     "title": "Find the Independent Archive",
+     "location": "FARTHER REACH — THE KEEPER'S OBSERVATORY",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Find the independent archive",
+     "music": "find_the_independent_archive",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A102E",
+     "title": "Recover the Keeper's Private Record",
+     "location": "FARTHER REACH — THE KEEPER'S OBSERVATORY",
+     "kind": "trace",
+     "to": "sr-spire",
+     "label": "Recover the Keeper's private record",
+     "music": "recover_the_keeper_s_private",
+     "open": [],
+     "close": [
+      "A102_009"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A102F",
+     "title": "The Observatory Watcher",
+     "location": "FARTHER REACH — THE KEEPER'S OBSERVATORY",
+     "kind": "boss",
+     "boss": "102-the-observatory-watcher",
+     "boss_name": "The Observatory Watcher",
+     "label": "Defeat The Observatory Watcher",
+     "music": "the_observatory_watcher",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A102G",
+     "title": "The Keeper Anticipated an Override",
+     "location": "FARTHER REACH — THE KEEPER'S OBSERVATORY",
+     "kind": "cutscene",
+     "music": "the_keeper_anticipated_an_ov",
+     "open": [
+      "A102_010",
+      "A102_011",
+      "A102_012",
+      "A102_013",
+      "A102_014",
+      "A102_015",
+      "A102_016"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "103",
+   "title": "The Vault of Succession",
+   "region": "Farther Reach — Vault of Succession",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    9,
+    "The First Keeper"
+   ],
+   "chapters": [
+    {
+     "id": "A103A",
+     "title": "The Empty Appointment",
+     "location": "FARTHER REACH — VAULT OF SUCCESSION",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "the_empty_appointment",
+     "open": [
+      "A103_001",
+      "A103_002",
+      "A103_003",
+      "A103_004",
+      "A103_005",
+      "A103_006",
+      "A103_007"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A103B",
+     "title": "Establish Control of the Outer Vault",
+     "location": "FARTHER REACH — VAULT OF SUCCESSION",
+     "kind": "trace",
+     "to": "sr-fracture",
+     "label": "Establish control of the outer vault",
+     "music": "establish_control_of_the_out",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A103C",
+     "title": "Restore the Transfer Sequence",
+     "location": "FARTHER REACH — VAULT OF SUCCESSION",
+     "kind": "hack",
+     "to": "sr-echo",
+     "amount": 3,
+     "label": "Restore the transfer sequence",
+     "music": "restore_the_transfer_sequenc",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A103D",
+     "title": "Investigate the Sealed Personnel Chambers",
+     "location": "FARTHER REACH — VAULT OF SUCCESSION",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Investigate the sealed personnel chambers",
+     "music": "investigate_the_sealed_perso",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A103E",
+     "title": "Defend the Succession Mechanism",
+     "location": "FARTHER REACH — VAULT OF SUCCESSION",
+     "kind": "survive",
+     "to": "sr-spire",
+     "amount": 70,
+     "label": "Defend the succession mechanism",
+     "music": "defend_the_succession_mechan",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A103_008",
+      "A103_009",
+      "A103_010",
+      "A103_011",
+      "A103_012"
+     ],
+     "stage": "street_battle"
+    },
+    {
+     "id": "A103F",
+     "title": "The Succession Arbiter",
+     "location": "FARTHER REACH — VAULT OF SUCCESSION",
+     "kind": "boss",
+     "boss": "103-the-succession-arbiter",
+     "boss_name": "The Succession Arbiter",
+     "label": "Defeat The Succession Arbiter",
+     "music": "the_succession_arbiter",
+     "open": [],
+     "close": [
+      "A103_013",
+      "A103_014",
+      "A103_015"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A103G",
+     "title": "The Keeper Did Not Abandon the Boundary",
+     "location": "FARTHER REACH — VAULT OF SUCCESSION",
+     "kind": "cutscene",
+     "music": "the_keeper_did_not_abandon_t",
+     "open": [
+      "A103_016",
+      "A103_017",
+      "A103_018",
+      "A103_019",
+      "A103_020",
+      "A103_021",
+      "A103_022",
+      "A103_023",
+      "A103_024",
+      "A103_025",
+      "A103_026",
+      "A103_027"
      ],
      "close": [],
      "stage": "memory"
@@ -44250,7 +44623,7 @@
   {
    "id": "A95_004",
    "mission": "95",
-   "speaker": "COLE",
+   "speaker": "KADE",
    "text": "We have no mapped territory beyond that point. Whatever is out there, we're entering without support."
   },
   {
@@ -44262,7 +44635,7 @@
   {
    "id": "A95_006",
    "mission": "95",
-   "speaker": "COLE",
+   "speaker": "KADE",
    "text": "I know. Just remember that unknown doesn't automatically mean hostile."
   },
   {
@@ -44304,7 +44677,7 @@
   {
    "id": "A95_013",
    "mission": "95",
-   "speaker": "COLE",
+   "speaker": "KADE",
    "text": "Your signal just disappeared from our instruments."
   },
   {
@@ -44316,7 +44689,7 @@
   {
    "id": "A95_015",
    "mission": "95",
-   "speaker": "COLE",
+   "speaker": "KADE",
    "text": "I can hear you, but the observatory can't locate you. You're outside our entire tracking network."
   },
   {
@@ -44640,7 +45013,7 @@
   {
    "id": "A97_001",
    "mission": "97",
-   "speaker": "COLE",
+   "speaker": "KADE",
    "text": "We've received the coordinates. Your signal is weak, but we're tracking the route."
   },
   {
@@ -44652,7 +45025,7 @@
   {
    "id": "A97_003",
    "mission": "97",
-   "speaker": "COLE",
+   "speaker": "KADE",
    "text": "Nothing reliable. The Meridian's inhabitants erased most of the records."
   },
   {
@@ -44706,7 +45079,7 @@
   {
    "id": "A97_012",
    "mission": "97",
-   "speaker": "COLE",
+   "speaker": "KADE",
    "text": "We're detecting movement across the entire shoreline."
   },
   {
@@ -44718,7 +45091,7 @@
   {
    "id": "A97_014",
    "mission": "97",
-   "speaker": "COLE",
+   "speaker": "KADE",
    "text": "Enough that I wouldn't recommend staying."
   },
   {
@@ -44880,7 +45253,7 @@
   {
    "id": "A97_041",
    "mission": "97",
-   "speaker": "COLE",
+   "speaker": "KADE",
    "text": "We're detecting a new signal. It's coming from somewhere deeper in the Farther Reach."
   },
   {
@@ -44910,7 +45283,7 @@
   {
    "id": "A98_001",
    "mission": "98",
-   "speaker": "COLE",
+   "speaker": "KADE",
    "text": "That's the archive?"
   },
   {
@@ -45566,6 +45939,414 @@
    "mission": "100",
    "speaker": "THIRD UNKNOWN VOICE",
    "text": "And because the one who kept it is still listening."
+  },
+  {
+   "id": "A101_001",
+   "mission": "101",
+   "speaker": "NOVA",
+   "text": "The missing coordinates were not entirely erased. Portions were copied into routine maintenance records."
+  },
+  {
+   "id": "A101_002",
+   "mission": "101",
+   "speaker": "PLAYER",
+   "text": "Someone expected the original record to disappear."
+  },
+  {
+   "id": "A101_003",
+   "mission": "101",
+   "speaker": "NOVA",
+   "text": "Or someone needed to preserve the route without preserving its destination."
+  },
+  {
+   "id": "A101_004",
+   "mission": "101",
+   "speaker": "KADE",
+   "text": "We can hold the chamber, but we cannot guarantee it stays secure. Take whatever you need."
+  },
+  {
+   "id": "A101_005",
+   "mission": "101",
+   "speaker": "THIRD UNKNOWN VOICE",
+   "text": "The Keeper did not build the boundary."
+  },
+  {
+   "id": "A101_006",
+   "mission": "101",
+   "speaker": "PLAYER",
+   "text": "Then what did the Keeper do?"
+  },
+  {
+   "id": "A101_007",
+   "mission": "101",
+   "speaker": "THIRD UNKNOWN VOICE",
+   "text": "Kept it from becoming permanent."
+  },
+  {
+   "id": "A101_008",
+   "mission": "101",
+   "speaker": "NOVA",
+   "text": "These records were intentionally fragmented."
+  },
+  {
+   "id": "A101_009",
+   "mission": "101",
+   "speaker": "PLAYER",
+   "text": "To hide the Keeper?"
+  },
+  {
+   "id": "A101_010",
+   "mission": "101",
+   "speaker": "NOVA",
+   "text": "Possibly. Or to prevent a single system from controlling the entire route."
+  },
+  {
+   "id": "A101_011",
+   "mission": "101",
+   "speaker": "CUSTODIAN",
+   "text": "Keeper route identified."
+  },
+  {
+   "id": "A101_012",
+   "mission": "101",
+   "speaker": "PLAYER",
+   "text": "Where does it lead?"
+  },
+  {
+   "id": "A101_013",
+   "mission": "101",
+   "speaker": "CUSTODIAN",
+   "text": "Authorization required."
+  },
+  {
+   "id": "A101_014",
+   "mission": "101",
+   "speaker": "NOVA",
+   "text": "The route is responding to the original maintenance designation."
+  },
+  {
+   "id": "A101_015",
+   "mission": "101",
+   "speaker": "FIRST KEEPER RECORDING",
+   "text": "Maintain the separation. Preserve the possibility of return."
+  },
+  {
+   "id": "A101_016",
+   "mission": "101",
+   "speaker": "PLAYER",
+   "text": "That doesn't sound like permanent closure."
+  },
+  {
+   "id": "A101_017",
+   "mission": "101",
+   "speaker": "NOVA",
+   "text": "It establishes that the Keeper was instructed to preserve a future option."
+  },
+  {
+   "id": "A101_018",
+   "mission": "101",
+   "speaker": "PLAYER",
+   "text": "By whom?"
+  },
+  {
+   "id": "A101_019",
+   "mission": "101",
+   "speaker": "NOVA",
+   "text": "The recording does not identify the issuer."
+  },
+  {
+   "id": "A101_020",
+   "mission": "101",
+   "speaker": "KADE",
+   "text": "We have the route. But another signal entered the station during your fight."
+  },
+  {
+   "id": "A101_021",
+   "mission": "101",
+   "speaker": "PLAYER",
+   "text": "Did it get the coordinates?"
+  },
+  {
+   "id": "A101_022",
+   "mission": "101",
+   "speaker": "KADE",
+   "text": "We don't know."
+  },
+  {
+   "id": "A101_023",
+   "mission": "101",
+   "speaker": "THIRD UNKNOWN VOICE",
+   "text": "The refuge was never meant to be a hiding place."
+  },
+  {
+   "id": "A101_024",
+   "mission": "101",
+   "speaker": "PLAYER",
+   "text": "Then what was it?"
+  },
+  {
+   "id": "A101_025",
+   "mission": "101",
+   "speaker": "THIRD UNKNOWN VOICE",
+   "text": "A place to wait for the decision that never came."
+  },
+  {
+   "id": "A102_001",
+   "mission": "102",
+   "speaker": "NOVA",
+   "text": "The observatory is still collecting information."
+  },
+  {
+   "id": "A102_002",
+   "mission": "102",
+   "speaker": "PLAYER",
+   "text": "After all this time?"
+  },
+  {
+   "id": "A102_003",
+   "mission": "102",
+   "speaker": "NOVA",
+   "text": "Yes. The boundary has never stopped changing."
+  },
+  {
+   "id": "A102_004",
+   "mission": "102",
+   "speaker": "KADE",
+   "text": "Be careful. If the Keeper protected an independent record, whoever removed the authorization signatures may still be looking for it."
+  },
+  {
+   "id": "A102_005",
+   "mission": "102",
+   "speaker": "FIRST UNKNOWN VOICE",
+   "text": "The Keeper's records are incomplete."
+  },
+  {
+   "id": "A102_006",
+   "mission": "102",
+   "speaker": "SECOND UNKNOWN VOICE",
+   "text": "Incomplete because someone made them that way."
+  },
+  {
+   "id": "A102_007",
+   "mission": "102",
+   "speaker": "PLAYER",
+   "text": "They reported stability even when the boundary was changing."
+  },
+  {
+   "id": "A102_008",
+   "mission": "102",
+   "speaker": "NOVA",
+   "text": "The official conclusion omitted the observed responses."
+  },
+  {
+   "id": "A102_009",
+   "mission": "102",
+   "speaker": "FIRST KEEPER RECORDING",
+   "text": "A boundary that cannot be questioned is no longer a boundary. It is a prison."
+  },
+  {
+   "id": "A102_010",
+   "mission": "102",
+   "speaker": "PLAYER",
+   "text": "The Keeper expected someone to interfere."
+  },
+  {
+   "id": "A102_011",
+   "mission": "102",
+   "speaker": "NOVA",
+   "text": "The record shows that the possibility was anticipated."
+  },
+  {
+   "id": "A102_012",
+   "mission": "102",
+   "speaker": "PLAYER",
+   "text": "And the successor?"
+  },
+  {
+   "id": "A102_013",
+   "mission": "102",
+   "speaker": "NOVA",
+   "text": "The appointment was never completed in the surviving record."
+  },
+  {
+   "id": "A102_014",
+   "mission": "102",
+   "speaker": "THIRD UNKNOWN VOICE",
+   "text": "The Keeper could maintain the boundary. The Keeper could not remain forever."
+  },
+  {
+   "id": "A102_015",
+   "mission": "102",
+   "speaker": "PLAYER",
+   "text": "What happened when they left?"
+  },
+  {
+   "id": "A102_016",
+   "mission": "102",
+   "speaker": "THIRD UNKNOWN VOICE",
+   "text": "That is the question someone tried to erase."
+  },
+  {
+   "id": "A103_001",
+   "mission": "103",
+   "speaker": "NOVA",
+   "text": "The vault was designed to transfer maintenance authority."
+  },
+  {
+   "id": "A103_002",
+   "mission": "103",
+   "speaker": "PLAYER",
+   "text": "Then why is it sealed?"
+  },
+  {
+   "id": "A103_003",
+   "mission": "103",
+   "speaker": "NOVA",
+   "text": "The transfer sequence was interrupted."
+  },
+  {
+   "id": "A103_004",
+   "mission": "103",
+   "speaker": "KADE",
+   "text": "We're seeing hostile signals converging on your position."
+  },
+  {
+   "id": "A103_005",
+   "mission": "103",
+   "speaker": "PLAYER",
+   "text": "Someone doesn't want us opening it."
+  },
+  {
+   "id": "A103_006",
+   "mission": "103",
+   "speaker": "FIRST UNKNOWN VOICE",
+   "text": "The succession was necessary."
+  },
+  {
+   "id": "A103_007",
+   "mission": "103",
+   "speaker": "SECOND UNKNOWN VOICE",
+   "text": "Then explain why it was stopped."
+  },
+  {
+   "id": "A103_008",
+   "mission": "103",
+   "speaker": "NOVA",
+   "text": "The interruption came from outside the vault."
+  },
+  {
+   "id": "A103_009",
+   "mission": "103",
+   "speaker": "PLAYER",
+   "text": "Another override?"
+  },
+  {
+   "id": "A103_010",
+   "mission": "103",
+   "speaker": "NOVA",
+   "text": "The pattern resembles the authorization pathway recovered in Mission 100."
+  },
+  {
+   "id": "A103_011",
+   "mission": "103",
+   "speaker": "PLAYER",
+   "text": "But we can't prove it's the same source."
+  },
+  {
+   "id": "A103_012",
+   "mission": "103",
+   "speaker": "NOVA",
+   "text": "Correct."
+  },
+  {
+   "id": "A103_013",
+   "mission": "103",
+   "speaker": "SUCCESSION ARBITER",
+   "text": "Transfer incomplete. Authority retained."
+  },
+  {
+   "id": "A103_014",
+   "mission": "103",
+   "speaker": "PLAYER",
+   "text": "Who retains it?"
+  },
+  {
+   "id": "A103_015",
+   "mission": "103",
+   "speaker": "SUCCESSION ARBITER",
+   "text": "Authorization source unavailable."
+  },
+  {
+   "id": "A103_016",
+   "mission": "103",
+   "speaker": "PLAYER",
+   "text": "The Keeper tried to hand over the responsibility."
+  },
+  {
+   "id": "A103_017",
+   "mission": "103",
+   "speaker": "NOVA",
+   "text": "Yes. The transfer was stopped before completion."
+  },
+  {
+   "id": "A103_018",
+   "mission": "103",
+   "speaker": "PLAYER",
+   "text": "Then who maintained the boundary afterward?"
+  },
+  {
+   "id": "A103_019",
+   "mission": "103",
+   "speaker": "NOVA",
+   "text": "We have not established that."
+  },
+  {
+   "id": "A103_020",
+   "mission": "103",
+   "speaker": "THIRD UNKNOWN VOICE",
+   "text": "Something continued the Keeper's work."
+  },
+  {
+   "id": "A103_021",
+   "mission": "103",
+   "speaker": "PLAYER",
+   "text": "Something?"
+  },
+  {
+   "id": "A103_022",
+   "mission": "103",
+   "speaker": "THIRD UNKNOWN VOICE",
+   "text": "That is what you need to understand."
+  },
+  {
+   "id": "A103_023",
+   "mission": "103",
+   "speaker": "NOVA",
+   "text": "The vault is communicating with another facility."
+  },
+  {
+   "id": "A103_024",
+   "mission": "103",
+   "speaker": "PLAYER",
+   "text": "The successor?"
+  },
+  {
+   "id": "A103_025",
+   "mission": "103",
+   "speaker": "NOVA",
+   "text": "Unknown. The signal identifies an active maintenance process, not a person."
+  },
+  {
+   "id": "A103_026",
+   "mission": "103",
+   "speaker": "KADE",
+   "text": "If that process is still operating, it may be the only reason the boundary remains intact."
+  },
+  {
+   "id": "A103_027",
+   "mission": "103",
+   "speaker": "PLAYER",
+   "text": "Then we find out what's running it."
   }
  ]
 }

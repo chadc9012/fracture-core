@@ -587,6 +587,147 @@
     }
    }
   },
+  "101": {
+   "title": "The Keeper's Trail",
+   "cues": {
+    "opening_cinematic": {
+     "scene": "The Keeper's Trail",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Restrained piano and low strings | | Causeway traversal | Expansive strings and distant choir | | Security combat | Driving percussion and sharp brass | | Archive defense | Rising strings and urgent hybrid percussion | | Route Custodian | Heavy orchestral rhythm with mechanical accents | | Keeper recording | First Keeper fivenote motif, sof",
+     "prompt": "Mysterious cinematic exploration music, the keeper's trail in Farther Reach — The Keeper's Causeway, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "follow_the_maintenance_route": {
+     "scene": "Follow the Maintenance Route",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Restrained piano and low strings | | Causeway traversal | Expansive strings and distant choir | | Security combat | Driving percussion and sharp brass | | Archive defense | Rising strings and urgent hybrid percussion | | Route Custodian | Heavy orchestral rhythm with mechanical accents | | Keeper recording | First Keeper fivenote motif, sof",
+     "prompt": "Cinematic tension, follow the maintenance route in Farther Reach — The Keeper's Causeway, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "investigate_the_abandoned_ma": {
+     "scene": "Investigate the Abandoned Maintenance Station",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Restrained piano and low strings | | Causeway traversal | Expansive strings and distant choir | | Security combat | Driving percussion and sharp brass | | Archive defense | Rising strings and urgent hybrid percussion | | Route Custodian | Heavy orchestral rhythm with mechanical accents | | Keeper recording | First Keeper fivenote motif, sof",
+     "prompt": "Mysterious cinematic exploration music, investigate the abandoned maintenance station in Farther Reach — The Keeper's Causeway, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defeat_the_causeway_s_securi": {
+     "scene": "Defeat the Causeway's Security Forces",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Restrained piano and low strings | | Causeway traversal | Expansive strings and distant choir | | Security combat | Driving percussion and sharp brass | | Archive defense | Rising strings and urgent hybrid percussion | | Route Custodian | Heavy orchestral rhythm with mechanical accents | | Keeper recording | First Keeper fivenote motif, sof",
+     "prompt": "Driving hybrid orchestral combat music, defeat the causeway's security forces in Farther Reach — The Keeper's Causeway, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "secure_the_final_coordinate": {
+     "scene": "Secure the Final Coordinate Fragment",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Restrained piano and low strings | | Causeway traversal | Expansive strings and distant choir | | Security combat | Driving percussion and sharp brass | | Archive defense | Rising strings and urgent hybrid percussion | | Route Custodian | Heavy orchestral rhythm with mechanical accents | | Keeper recording | First Keeper fivenote motif, sof",
+     "prompt": "Mysterious cinematic exploration music, secure the final coordinate fragment in Farther Reach — The Keeper's Causeway, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_route_custodian": {
+     "scene": "The Route Custodian",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Restrained piano and low strings | | Causeway traversal | Expansive strings and distant choir | | Security combat | Driving percussion and sharp brass | | Archive defense | Rising strings and urgent hybrid percussion | | Route Custodian | Heavy orchestral rhythm with mechanical accents | | Keeper recording | First Keeper fivenote motif, sof",
+     "prompt": "Epic cinematic boss battle music, the route custodian in Farther Reach — The Keeper's Causeway, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "major_discovery": {
+     "scene": "Major Discovery",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Opening investigation | Restrained piano and low strings | | Causeway traversal | Expansive strings and distant choir | | Security combat | Driving percussion and sharp brass | | Archive defense | Rising strings and urgent hybrid percussion | | Route Custodian | Heavy orchestral rhythm with mechanical accents | | Keeper recording | First Keeper fivenote motif, sof",
+     "prompt": "Mysterious cinematic exploration music, major discovery in Farther Reach — The Keeper's Causeway, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "102": {
+   "title": "The Keeper's Observatory",
+   "cues": {
+    "the_silent_observer": {
+     "scene": "The Silent Observer",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Observatory approach | Expansive strings and distant choir | | Observation puzzles | Delicate piano and evolving electronic textures | | Private archive discovery | Restrained First Keeper motif | | Watcher introduction | Heavy brass and mechanical percussion | | False observation phase | Fragmented strings and disorienting rhythmic layers | | Keeper's warning | N",
+     "prompt": "Mysterious cinematic exploration music, the silent observer in Farther Reach — The Keeper's Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restore_the_observation_netw": {
+     "scene": "Restore the Observation Network",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Observatory approach | Expansive strings and distant choir | | Observation puzzles | Delicate piano and evolving electronic textures | | Private archive discovery | Restrained First Keeper motif | | Watcher introduction | Heavy brass and mechanical percussion | | False observation phase | Fragmented strings and disorienting rhythmic layers | | Keeper's warning | N",
+     "prompt": "Mysterious cinematic exploration music, restore the observation network in Farther Reach — The Keeper's Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "investigate_the_official_rec": {
+     "scene": "Investigate the Official Records",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Observatory approach | Expansive strings and distant choir | | Observation puzzles | Delicate piano and evolving electronic textures | | Private archive discovery | Restrained First Keeper motif | | Watcher introduction | Heavy brass and mechanical percussion | | False observation phase | Fragmented strings and disorienting rhythmic layers | | Keeper's warning | N",
+     "prompt": "Mysterious cinematic exploration music, investigate the official records in Farther Reach — The Keeper's Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "find_the_independent_archive": {
+     "scene": "Find the Independent Archive",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Observatory approach | Expansive strings and distant choir | | Observation puzzles | Delicate piano and evolving electronic textures | | Private archive discovery | Restrained First Keeper motif | | Watcher introduction | Heavy brass and mechanical percussion | | False observation phase | Fragmented strings and disorienting rhythmic layers | | Keeper's warning | N",
+     "prompt": "Mysterious cinematic exploration music, find the independent archive in Farther Reach — The Keeper's Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_keeper_s_private": {
+     "scene": "Recover the Keeper's Private Record",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Observatory approach | Expansive strings and distant choir | | Observation puzzles | Delicate piano and evolving electronic textures | | Private archive discovery | Restrained First Keeper motif | | Watcher introduction | Heavy brass and mechanical percussion | | False observation phase | Fragmented strings and disorienting rhythmic layers | | Keeper's warning | N",
+     "prompt": "Mysterious cinematic exploration music, recover the keeper's private record in Farther Reach — The Keeper's Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_observatory_watcher": {
+     "scene": "The Observatory Watcher",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Observatory approach | Expansive strings and distant choir | | Observation puzzles | Delicate piano and evolving electronic textures | | Private archive discovery | Restrained First Keeper motif | | Watcher introduction | Heavy brass and mechanical percussion | | False observation phase | Fragmented strings and disorienting rhythmic layers | | Keeper's warning | N",
+     "prompt": "Epic cinematic boss battle music, the observatory watcher in Farther Reach — The Keeper's Observatory, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_keeper_anticipated_an_ov": {
+     "scene": "The Keeper Anticipated an Override",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Observatory approach | Expansive strings and distant choir | | Observation puzzles | Delicate piano and evolving electronic textures | | Private archive discovery | Restrained First Keeper motif | | Watcher introduction | Heavy brass and mechanical percussion | | False observation phase | Fragmented strings and disorienting rhythmic layers | | Keeper's warning | N",
+     "prompt": "Mysterious cinematic exploration music, the keeper anticipated an override in Farther Reach — The Keeper's Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "103": {
+   "title": "The Vault of Succession",
+   "cues": {
+    "the_empty_appointment": {
+     "scene": "The Empty Appointment",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Vault approach | Heavy strings and restrained brass | | Outer vault battle | Driving orchestral percussion and urgent wartheme fragments | | Succession terminals | Three contrasting melodic phrases representing the candidate records | | Sealed chamber discovery | Quiet piano and distant First Keeper motif | | Succession Arbiter introduction | Full orchestral brass",
+     "prompt": "Mysterious cinematic exploration music, the empty appointment in Farther Reach — Vault of Succession, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "establish_control_of_the_out": {
+     "scene": "Establish Control of the Outer Vault",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Vault approach | Heavy strings and restrained brass | | Outer vault battle | Driving orchestral percussion and urgent wartheme fragments | | Succession terminals | Three contrasting melodic phrases representing the candidate records | | Sealed chamber discovery | Quiet piano and distant First Keeper motif | | Succession Arbiter introduction | Full orchestral brass",
+     "prompt": "Mysterious cinematic exploration music, establish control of the outer vault in Farther Reach — Vault of Succession, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restore_the_transfer_sequenc": {
+     "scene": "Restore the Transfer Sequence",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Vault approach | Heavy strings and restrained brass | | Outer vault battle | Driving orchestral percussion and urgent wartheme fragments | | Succession terminals | Three contrasting melodic phrases representing the candidate records | | Sealed chamber discovery | Quiet piano and distant First Keeper motif | | Succession Arbiter introduction | Full orchestral brass",
+     "prompt": "Mysterious cinematic exploration music, restore the transfer sequence in Farther Reach — Vault of Succession, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "investigate_the_sealed_perso": {
+     "scene": "Investigate the Sealed Personnel Chambers",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Vault approach | Heavy strings and restrained brass | | Outer vault battle | Driving orchestral percussion and urgent wartheme fragments | | Succession terminals | Three contrasting melodic phrases representing the candidate records | | Sealed chamber discovery | Quiet piano and distant First Keeper motif | | Succession Arbiter introduction | Full orchestral brass",
+     "prompt": "Mysterious cinematic exploration music, investigate the sealed personnel chambers in Farther Reach — Vault of Succession, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_succession_mechan": {
+     "scene": "Defend the Succession Mechanism",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Vault approach | Heavy strings and restrained brass | | Outer vault battle | Driving orchestral percussion and urgent wartheme fragments | | Succession terminals | Three contrasting melodic phrases representing the candidate records | | Sealed chamber discovery | Quiet piano and distant First Keeper motif | | Succession Arbiter introduction | Full orchestral brass",
+     "prompt": "Driving hybrid orchestral combat music, defend the succession mechanism in Farther Reach — Vault of Succession, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_succession_arbiter": {
+     "scene": "The Succession Arbiter",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Vault approach | Heavy strings and restrained brass | | Outer vault battle | Driving orchestral percussion and urgent wartheme fragments | | Succession terminals | Three contrasting melodic phrases representing the candidate records | | Sealed chamber discovery | Quiet piano and distant First Keeper motif | | Succession Arbiter introduction | Full orchestral brass",
+     "prompt": "Epic cinematic boss battle music, the succession arbiter in Farther Reach — Vault of Succession, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_keeper_did_not_abandon_t": {
+     "scene": "The Keeper Did Not Abandon the Boundary",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Vault approach | Heavy strings and restrained brass | | Outer vault battle | Driving orchestral percussion and urgent wartheme fragments | | Succession terminals | Three contrasting melodic phrases representing the candidate records | | Sealed chamber discovery | Quiet piano and distant First Keeper motif | | Succession Arbiter introduction | Full orchestral brass",
+     "prompt": "Mysterious cinematic exploration music, the keeper did not abandon the boundary in Farther Reach — Vault of Succession, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
   "11": {
    "title": "After the First Seal",
    "cues": {
