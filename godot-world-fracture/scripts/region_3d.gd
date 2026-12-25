@@ -547,6 +547,7 @@ func show_region(id: String, at: Variant = null, start_mode: Mode = Mode.CITY, s
 		if _world != w:
 			return
 	_build_buildings()
+	_build_works()
 	_build_tower_rooftops_pass_17()
 	_build_civic_roofs()
 	_build_entrances_pass_18()
@@ -1325,6 +1326,42 @@ func _tri(st: SurfaceTool, v: Array, uv: Array, n: Vector3, col: Color, seed: fl
 		st.add_vertex(v[i])
 
 ## a building's height in metres: its real one when the data has it, else from its 0..1 tallness (the city towers)
+## the land's working industry (scripts/world/working_machines.gd; owner, Dec 25: "Machines in factorys will continue
+## working"): a yard of running machinery — gantry crane, conveyor, press, cooling fans, a smoking stack — beside each of
+## the bigger industrial buildings, at most MAX_WORKS, at least 110 m apart; the yard sits off the building's side on dry
+## ground
+const MAX_WORKS := 5
+var works: Array[Node3D] = []
+func _build_works() -> void:
+	if map_id == "thalassia" or Phone.tier() == "low":
+		return
+	var cands: Array = []
+	for bd in m.buildings:
+		if String(bd[5]) == "industrial":
+			cands.append(bd)
+	cands.sort_custom(func(a, b): return float(a[2]) * float(a[3]) > float(b[2]) * float(b[3]))
+	var placed: Array[Vector2] = []
+	for bd in cands:
+		if works.size() >= MAX_WORKS:
+			break
+		var p := _loc(bd[0], bd[1])
+		var hx: float = bd[2]
+		var yaw: float = bd[4]
+		var off := Vector2(hx + 14.0, 0.0).rotated(-yaw)
+		var at := p + off
+		var near := false
+		for q in placed:
+			if q.distance_to(at) < 110.0:
+				near = true
+				break
+		if near or over_water(at.x, at.y) or over_water(at.x + 12.0, at.y) or over_water(at.x - 12.0, at.y):
+			continue
+		var w := preload("res://scripts/world/working_machines.gd").new()
+		_world.add_child(w)
+		w.build(Vector3(at.x, _h(at.x, at.y), at.y), yaw, clampf(_bh(bd) + 8.0, 14.0, 40.0))
+		works.append(w)
+		placed.append(at)
+
 func _bh(bd: Array) -> float:
 	if bd.size() > 8 and float(bd[8]) > 0.0:
 		return float(bd[8])

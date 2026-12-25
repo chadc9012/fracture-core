@@ -25,6 +25,11 @@ func _ready() -> void:
 		var fwd := (n.transform.basis * Vector3(0, 0, 1)).normalized()
 		var at: Vector3 = n.position + Vector3(0, 3.0, 0)
 		v.look_from(at + fwd * 16.0 + Vector3(0, 3.5, 0) + n.transform.basis.x * 4.0, at)
+	# WORKS=n: frame the land's n-th working yard (working_machines.gd) from 30 m off, up a little
+	if OS.get_environment("WORKS") != "" and v.region.works.size() > 0:
+		var wk: Node3D = v.region.works[int(OS.get_environment("WORKS")) % v.region.works.size()]
+		var tgt := wk.global_position + Vector3(0, 4, 0)
+		v.look_from(tgt + wk.global_transform.basis * Vector3(10, 6, 26), tgt)
 	for i in 20:
 		await get_tree().process_frame
 	get_viewport().get_texture().get_image().save_png(OS.get_environment("OUT"))

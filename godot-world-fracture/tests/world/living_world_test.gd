@@ -119,5 +119,24 @@ func _ready() -> void:
 	for i in 60:
 		dog._process(1.0 / 60.0)
 	check("the dog holds its ground", dog.position.distance_to(Vector3(0, 0, 5)) < 0.01)
+	# --- the works keep working on their own clock
+	var works: Node3D = preload("res://scripts/world/working_machines.gd").new()
+	root.add_child(works)
+	works.build(Vector3(500, 0, 0), 0.3, 18.0)
+	var box0: float = works.belt_boxes[0].position.z
+	var fan0: float = works.fans[0].rotation.y
+	var ram_low := false
+	var ram_high := false
+	var crate0: Vector3 = works.cargo.position
+	var carried := false
+	for i in 60 * 90:
+		works.run(1.0 / 60.0)
+		ram_low = ram_low or works.ram.position.y < 1.7
+		ram_high = ram_high or works.ram.position.y > 3.1
+		carried = carried or works.cargo.position.y > 3.0
+	check("the crane lifts crates from stack to stack (%d moved in 90 s)" % works.lifts, works.lifts >= 2 and carried)
+	check("boxes ride the conveyor", absf(works.belt_boxes[0].position.z - box0) > 0.5)
+	check("the cooling fans spin", absf(works.fans[0].rotation.y - fan0) > 1.0)
+	check("the press stamps down and comes back up", ram_low and ram_high)
 	print("living_world: %d failed" % fails)
 	get_tree().quit(1 if fails > 0 else 0)
