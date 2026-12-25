@@ -45,7 +45,10 @@ func _initialize() -> void:
 				# covered hands: no skin tint over the armour (it turned Desert Viper's fatigues pink)
 				var tinted := false
 				for mi: MeshInstance3D in r.skeleton.find_children("*", "MeshInstance3D", true, false):
-					if mi.name != "Head" and mi.mesh and mi.get_surface_override_material_count() > 0 and mi.get_surface_override_material(0) is ShaderMaterial:
+					# the owner's armour shader (operator_armor_compat.gdshader) is a ShaderMaterial too: tinted means the skin match
+					# is on — the old skin shader, or the armour shader's `tone_skin`
+					var om := mi.get_surface_override_material(0) if mi.name != "Head" and mi.mesh and mi.get_surface_override_material_count() > 0 else null
+					if om is ShaderMaterial and (not String((om as ShaderMaterial).shader.resource_path).ends_with("operator_armor_compat.gdshader") or (om as ShaderMaterial).get_shader_parameter("tone_skin") == true):
 						tinted = true
 				check(not tinted, set_id + " " + body + " keeps its own colours")
 			if shot != "":

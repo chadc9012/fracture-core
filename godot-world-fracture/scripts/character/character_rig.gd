@@ -93,7 +93,9 @@ func build(new_look: Dictionary, animate := true) -> void:
 	if not bool(look.get("civ", false)):
 		for mi: MeshInstance3D in _body_meshes:
 			for si in mi.mesh.get_surface_count():
-				mi.set_surface_override_material(si, _two_sided(mi.get_active_material(si)))
+				var src := mi.get_active_material(si)
+				var am := _armor_material(src)
+				mi.set_surface_override_material(si, am if am else _two_sided(src))
 	if anim and skeleton and anim.has_animation("idle"):
 		StandIdle.install(anim, skeleton)
 		WorkIdle.install(anim, skeleton)
@@ -170,6 +172,15 @@ func _tint_real_skin() -> void:
 				continue
 			var own: Variant = _limb_skin(mi, si, std)
 			if own == null:
+				continue
+			# the armour shader does the skin match itself (operator_armor_compat.gdshader `tone_skin`)
+			var cur := mi.get_surface_override_material(si) as ShaderMaterial
+			if cur and cur.shader == _armor_shader:
+				var o2 := (own as Color).srgb_to_linear()
+				var t2 := (_tex_skin as Color).srgb_to_linear()
+				cur.set_shader_parameter("tone_skin", true)
+				cur.set_shader_parameter("from_tone", Vector3(o2.r, o2.g, o2.b))
+				cur.set_shader_parameter("to_tone", Vector3(t2.r, t2.g, t2.b))
 				continue
 			var sm := ShaderMaterial.new()
 			sm.shader = _real_shader
@@ -799,6 +810,33 @@ static func _normals(vs: PackedVector3Array, idx: PackedInt32Array, old: PackedV
 ## the generated (Meshy) bodies and heads carry triangles wound the wrong way round: with back faces culled they showed as
 ## holes and shards ("torn" models, owner Nov 9 and 11). Drawn from both sides they are whole; Godot turns the normal of a
 ## back face toward the viewer, so they light right.
+## the owner's Operator armour shader (shaders/operator_armor_compat.gdshader, Dec 25) over a Meshy body's own textures,
+## with the mask map baked beside them (tools/bake_armor_masks.py: <body>_masks.png); null when the body has none. One
+## material per rig: the skin match differs person to person
+static var _armor_shader: Shader
+static func _armor_material(m: Material) -> ShaderMaterial:
+	var std := m as StandardMaterial3D
+	if std == null or std.albedo_texture == null:
+		return null
+	var mp := std.albedo_texture.resource_path.replace("_texture_0.jpg", "_masks.png")
+	if mp == std.albedo_texture.resource_path or not ResourceLoader.exists(mp):
+		return null
+	if _armor_shader == null:
+		_armor_shader = load("res://shaders/operator_armor_compat.gdshader")
+	var sm := ShaderMaterial.new()
+	sm.shader = _armor_shader
+	sm.set_shader_parameter("albedo_map", std.albedo_texture)
+	sm.set_shader_parameter("mask_map", load(mp))
+	sm.set_shader_parameter("cloth_normal_map", preload("res://textures/cloth_weave_normal.png"))
+	# the Meshy plates are painted (his PBR table: painted armour metallic 0.0, roughness 0.32–0.52); the bare metal is
+	# the worn edges (`wear` lifts them to 0.85)
+	sm.set_shader_parameter("armor_metallic", 0.18)
+	sm.set_shader_parameter("armor_roughness", 0.42)
+	if std.normal_enabled and std.normal_texture:
+		sm.set_shader_parameter("armor_normal_map", std.normal_texture)
+		sm.set_shader_parameter("has_armor_normal", true)
+	return sm
+
 static func _two_sided(m: Material) -> Material:
 	if m is BaseMaterial3D:
 		var d := (m as BaseMaterial3D).duplicate() as BaseMaterial3D

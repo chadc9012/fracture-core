@@ -40,9 +40,10 @@ player_pos={
 }
 
 [rendering]
-; computers draw with the desktop renderer, the current-generation look (owner, Dec 6 15:43: "best graphics now";
-; scripts/vfx/desktop_look.gd lights every scene); phones keep the mobile renderer, the web the compatibility one
-renderer/rendering_method="forward_plus"
+; computers draw with the compatibility renderer (owner, Dec 25: his guides for the Intel MacBook Pro — baked light,
+; reflection probes, PBR contrast, no heavy real-time GI; was forward_plus since Dec 6, scripts/vfx/desktop_look.gd only
+; acts under forward_plus); phones keep the mobile renderer, the web the compatibility one
+renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="mobile"
 renderer/rendering_method.web="gl_compatibility"
 anti_aliasing/quality/msaa_3d=0
