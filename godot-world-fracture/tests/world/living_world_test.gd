@@ -181,5 +181,20 @@ func _ready() -> void:
 	check("a wall mirror's camera stands behind the glass, facing back into the room", absf(wm.origin.z + 3.0) < 0.001 and (-wm.basis.z).z > 0.99)
 	var mirror_node: MeshInstance3D = PR.mirror(root, Vector3(0, 1.5, -2), Vector3(2, 1.5, 0.05), Vector3(0, 0, 1))
 	check("a mirror is placed with its glass shader", mirror_node != null and mirror_node.material_override is ShaderMaterial)
+	# --- a coat's tails sway in the wind on the Warlock frame
+	var body_path := "res://models/operators/bodies/cipher-female.glb"
+	if ResourceLoader.exists(body_path):
+		var body: Node3D = (load(body_path) as PackedScene).instantiate()
+		root.add_child(body)
+		var sk: Skeleton3D = body.find_children("*", "Skeleton3D", true, false)[0]
+		var sway = preload("res://scripts/character/cloth_sway.gd").attach(sk)
+		check("the Warlock frame's coat bones get the sway", sway != null)
+		if sway:
+			var b: int = sway._bones[sway._bones.size() - 1]
+			var rest: Quaternion = sk.get_bone_pose_rotation(b)
+			preload("res://scripts/world/weather.gd").last_wind = Vector4(1, 0, 0.9, 1.0)
+			sway._process_modification()
+			var moved: float = sk.get_bone_pose_rotation(b).angle_to(rest)
+			check("in a strong wind the coat's tip swings (%.2f rad)" % moved, moved > 0.05)
 	print("living_world: %d failed" % fails)
 	get_tree().quit(1 if fails > 0 else 0)

@@ -30,11 +30,26 @@ varying float jit;
 varying float fwd;
 varying vec3 lpos;
 
+global uniform vec4 wind;   // scripts/world/weather.gd: x, y = where it blows, z = strength, w = gust
 void vertex() {
 	zone = clamp(int(round(COLOR.r * 255.0 / 20.0)), 0, 6);
 	jit = COLOR.g;
 	fwd = (COLOR.b - 0.5) * 0.5;
 	lpos = VERTEX;
+	// the cloth in the wind (owner, Dec 25: "wind blowing on loose clothing"): the garment pressed flat on the windward side
+	// and billowing a little to leeward, with ripples running over it — fuller low on a top (the hem hangs loose) and in a
+	// gust, a breath of it in still air; the skin and the shoes stay put
+	if (zone >= 2) {
+		float hh = 1.0 - UV.y;
+		vec3 nw = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+		vec2 wd = length(wind.xy) > 0.01 ? normalize(wind.xy) : vec2(1.0, 0.0);
+		float facing = dot(nw.xz, wd);                     // +1: the side the wind leaves from (billows), -1: windward (pressed)
+		float loose = mix(0.5, 1.0, smoothstep(0.12, -0.05, hh));
+		float ripple = sin(TIME * (6.0 + wind.w * 5.0) + hh * 60.0 + UV.x * 40.0 + dot(lpos.xz, wd) * 25.0);
+		float amt = (0.0015 + 0.006 * wind.z * (0.6 + 0.6 * wind.w)) * loose;
+		float scale = max(length(MODEL_MATRIX[0].xyz), 1e-4);
+		VERTEX += NORMAL * (facing * 0.6 + ripple * 0.5) * amt / scale;
+	}
 }
 
 // part ids (outfits.gd PARTS)

@@ -48,8 +48,13 @@ var _near := ""
 var _t := 0.0
 var _look: Array = []
 
+var _wind_was := Vector4.ZERO
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	# indoors the air is still: clothes and plants don't blow about (the land's wind comes back on the way out)
+	var WR := preload("res://scripts/world/weather.gd")
+	_wind_was = WR.last_wind
+	WR.apply_wind(Vector4(_wind_was.x, _wind_was.y, 0.0, 0.0))
 	profile = Gear.profile_load()
 	var svc := SubViewportContainer.new()
 	svc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -442,3 +447,4 @@ func _enter_tree() -> void:
 
 func _exit_tree() -> void:
 	load("res://scripts/audio/sound.gd").space_pop(self)
+	preload("res://scripts/world/weather.gd").apply_wind(_wind_was)

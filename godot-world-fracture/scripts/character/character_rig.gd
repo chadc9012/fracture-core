@@ -97,6 +97,9 @@ func build(new_look: Dictionary, animate := true) -> void:
 	if anim and skeleton and anim.has_animation("idle"):
 		StandIdle.install(anim, skeleton)
 		WorkIdle.install(anim, skeleton)
+	# a coat's tails and any loose chain sway in the wind and trail the body (owner, Dec 25)
+	if skeleton:
+		preload("res://scripts/character/cloth_sway.gd").attach(skeleton)
 	_body_key = hero if hero != "" else Catalog.body_path(look.frame, look.body, bool(look.get("civ", false)), armour)
 	if anim and animate and anim.has_animation("idle"):
 		anim.get_animation("idle").loop_mode = Animation.LOOP_LINEAR
