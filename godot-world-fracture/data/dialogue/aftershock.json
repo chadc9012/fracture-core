@@ -113,7 +113,8 @@
   "115-the-assembly-arbiter": "archive-warden",
   "116-the-null-warden": "lockdown-warden",
   "117-the-identity-collector": "fracture-commander",
-  "118-the-archive-executioner": "fracture-executioner"
+  "118-the-archive-executioner": "fracture-executioner",
+  "119-the-sixfold-sentinel": "colossus"
  },
  "source": "The owner's Chapter 1 screenplays (Nov 22), Missions 2–7, every spoken line verbatim in the script's order (tools/campaign/aftershock.py); Missions 8 onward from tools/campaign/story/ch*.py. Mission 1 is Mission 01 (scripts/mission/mission_01.gd).",
  "missions": [
@@ -17498,6 +17499,181 @@
      ],
      "close": [],
      "stage": "archive"
+    }
+   ]
+  },
+  {
+   "id": "119",
+   "title": "The Sixth Position",
+   "region": "The Dominion capital — the Observatory",
+   "world": "wastelands",
+   "beat": "Investigation / puzzle / combat / boss / revelation",
+   "chapter": [
+    10,
+    "The Dominion of the Unnamed"
+   ],
+   "chapters": [
+    {
+     "id": "A119A",
+     "title": "Six Positions, One Responsibility",
+     "location": "THE DOMINION CAPITAL",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "six_positions_one",
+     "open": [
+      "A119_001",
+      "A119_002",
+      "A119_003",
+      "A119_004",
+      "A119_005",
+      "A119_006",
+      "A119_007"
+     ],
+     "close": [],
+     "stage": "palace"
+    },
+    {
+     "id": "A119B",
+     "title": "Through the Central District",
+     "location": "THE DOMINION CAPITAL — THE CENTRAL DISTRICT",
+     "kind": "reach",
+     "to": "vault-gate",
+     "label": "Reach the Observatory",
+     "music": "central_district",
+     "open": [],
+     "close": [
+      "A119_008",
+      "A119_009",
+      "A119_010",
+      "A119_011",
+      "A119_012",
+      "A119_013"
+     ],
+     "stage": "street"
+    },
+    {
+     "id": "A119C",
+     "title": "The Six-Channel Mechanism",
+     "location": "THE OBSERVATORY",
+     "kind": "hack",
+     "amount": 6,
+     "label": "Align the six channels without forcing the sixth",
+     "music": "six_channel_mechanism",
+     "open": [],
+     "close": [
+      "A119_014",
+      "A119_015",
+      "A119_016",
+      "A119_017",
+      "A119_018"
+     ],
+     "stage": "observatory"
+    },
+    {
+     "id": "A119D",
+     "title": "Why the Sixth Position Disappeared",
+     "location": "THE OBSERVATORY",
+     "kind": "cutscene",
+     "music": "sixth_disappeared",
+     "open": [
+      "A119_019",
+      "A119_020",
+      "A119_021",
+      "A119_022",
+      "A119_023",
+      "A119_024",
+      "A119_025",
+      "A119_026",
+      "A119_027",
+      "A119_028",
+      "A119_029",
+      "A119_030",
+      "A119_031"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A119E",
+     "title": "Dominion Security Turns",
+     "location": "THE OBSERVATORY",
+     "kind": "survive",
+     "amount": 75,
+     "label": "Survive Dominion security turning on the expedition",
+     "music": "security_turns",
+     "open": [
+      "A119_032",
+      "A119_033",
+      "A119_034",
+      "A119_035",
+      "A119_036",
+      "A119_037",
+      "A119_038",
+      "A119_039"
+     ],
+     "close": [],
+     "radio": [
+      "A119_040",
+      "A119_041",
+      "A119_042",
+      "A119_043",
+      "A119_044",
+      "A119_045"
+     ],
+     "stage": "observatory"
+    },
+    {
+     "id": "A119F",
+     "title": "The Sixfold Sentinel",
+     "location": "THE OBSERVATORY",
+     "kind": "boss",
+     "boss": "119-the-sixfold-sentinel",
+     "boss_name": "The Sixfold Sentinel",
+     "label": "Defeat the Sixfold Sentinel",
+     "music": "sixfold_sentinel",
+     "open": [
+      "A119_046",
+      "A119_047",
+      "A119_048",
+      "A119_049"
+     ],
+     "close": [
+      "A119_050",
+      "A119_051",
+      "A119_052"
+     ],
+     "radio": [
+      "A119_053",
+      "A119_054",
+      "A119_055"
+     ],
+     "stage": "observatory"
+    },
+    {
+     "id": "A119G",
+     "title": "The Nameless Regent",
+     "location": "THE OBSERVATORY",
+     "kind": "cutscene",
+     "music": "nameless_regent_119",
+     "open": [
+      "A119_056",
+      "A119_057",
+      "A119_058",
+      "A119_059",
+      "A119_060",
+      "A119_061",
+      "A119_062",
+      "A119_063",
+      "A119_064",
+      "A119_065",
+      "A119_066",
+      "A119_067",
+      "A119_068",
+      "A119_069",
+      "A119_070"
+     ],
+     "close": [],
+     "stage": "observatory"
     }
    ]
   }
@@ -51048,6 +51224,426 @@
    "mission": "118",
    "speaker": "NOVA",
    "text": "Operator, the transmission carries an authorization signature consistent with the unidentified authority."
+  },
+  {
+   "id": "A119_001",
+   "mission": "119",
+   "speaker": "PLAYER",
+   "text": "That's where the original assembly records are?"
+  },
+  {
+   "id": "A119_002",
+   "mission": "119",
+   "speaker": "ILYRA SEN",
+   "text": "The Observatory was built to preserve the relationship between the six positions. It records more than votes. It records the authority behind them."
+  },
+  {
+   "id": "A119_003",
+   "mission": "119",
+   "speaker": "KAEL",
+   "text": "The Regent will not welcome your visit."
+  },
+  {
+   "id": "A119_004",
+   "mission": "119",
+   "speaker": "PLAYER",
+   "text": "You said you would help."
+  },
+  {
+   "id": "A119_005",
+   "mission": "119",
+   "speaker": "KAEL",
+   "text": "I said I would get you inside. I did not say I agreed with what you're searching for."
+  },
+  {
+   "id": "A119_006",
+   "mission": "119",
+   "speaker": "NOVA",
+   "text": "The sixth tower is receiving a low-frequency signal. It is not completely inactive."
+  },
+  {
+   "id": "A119_007",
+   "mission": "119",
+   "speaker": "ILYRA SEN",
+   "text": "Then something inside still remembers its purpose."
+  },
+  {
+   "id": "A119_008",
+   "mission": "119",
+   "speaker": "CIVILIAN",
+   "text": "Marshal, why are you bringing outsiders into the Observatory?"
+  },
+  {
+   "id": "A119_009",
+   "mission": "119",
+   "speaker": "KAEL",
+   "text": "Official business."
+  },
+  {
+   "id": "A119_010",
+   "mission": "119",
+   "speaker": "CIVILIAN",
+   "text": "There hasn't been official business there in years."
+  },
+  {
+   "id": "A119_011",
+   "mission": "119",
+   "speaker": "KAEL",
+   "text": "Then perhaps it's time."
+  },
+  {
+   "id": "A119_012",
+   "mission": "119",
+   "speaker": "PLAYER",
+   "text": "They don't trust the Regent?"
+  },
+  {
+   "id": "A119_013",
+   "mission": "119",
+   "speaker": "KAEL",
+   "text": "They trust the stability the Regent promised. Whether that is the same thing is becoming harder to answer."
+  },
+  {
+   "id": "A119_014",
+   "mission": "119",
+   "speaker": "NOVA",
+   "text": "The sixth channel does not possess the same control permissions as the other five."
+  },
+  {
+   "id": "A119_015",
+   "mission": "119",
+   "speaker": "PLAYER",
+   "text": "So it can't overrule them?"
+  },
+  {
+   "id": "A119_016",
+   "mission": "119",
+   "speaker": "ILYRA SEN",
+   "text": "Not exactly. It can force their decision to be reviewed."
+  },
+  {
+   "id": "A119_017",
+   "mission": "119",
+   "speaker": "KAEL",
+   "text": "Which means five positions can agree and still be required to explain themselves."
+  },
+  {
+   "id": "A119_018",
+   "mission": "119",
+   "speaker": "PLAYER",
+   "text": "That's what someone wanted removed."
+  },
+  {
+   "id": "A119_019",
+   "mission": "119",
+   "speaker": "FIRST ASSEMBLY MEMBER",
+   "text": "The sixth position has no permanent command authority."
+  },
+  {
+   "id": "A119_020",
+   "mission": "119",
+   "speaker": "SECOND ASSEMBLY MEMBER",
+   "text": "Then how can it challenge a unanimous decision?"
+  },
+  {
+   "id": "A119_021",
+   "mission": "119",
+   "speaker": "SIXTH PARTICIPANT",
+   "text": "Because agreement is not proof of legitimacy."
+  },
+  {
+   "id": "A119_022",
+   "mission": "119",
+   "speaker": "THIRD ASSEMBLY MEMBER",
+   "text": "You would allow a single position to delay five?"
+  },
+  {
+   "id": "A119_023",
+   "mission": "119",
+   "speaker": "SIXTH PARTICIPANT",
+   "text": "I would allow the people affected by our decisions to demand an explanation."
+  },
+  {
+   "id": "A119_024",
+   "mission": "119",
+   "speaker": "FIRST ASSEMBLY MEMBER",
+   "text": "And if the review finds no fault?"
+  },
+  {
+   "id": "A119_025",
+   "mission": "119",
+   "speaker": "SIXTH PARTICIPANT",
+   "text": "Then the decision stands. But it stands because it survived review, not because nobody was permitted to question it."
+  },
+  {
+   "id": "A119_026",
+   "mission": "119",
+   "speaker": "NOVA",
+   "text": "The amendment's authorization signature is inconsistent with the original constitutional record."
+  },
+  {
+   "id": "A119_027",
+   "mission": "119",
+   "speaker": "PLAYER",
+   "text": "Who approved it?"
+  },
+  {
+   "id": "A119_028",
+   "mission": "119",
+   "speaker": "NOVA",
+   "text": "The record identifies a delegated authority. The identity field is missing."
+  },
+  {
+   "id": "A119_029",
+   "mission": "119",
+   "speaker": "ILYRA SEN",
+   "text": "Someone used delegated power to change the limits of the system itself."
+  },
+  {
+   "id": "A119_030",
+   "mission": "119",
+   "speaker": "KAEL",
+   "text": "That is impossible. The Regent's authority was supposed to be temporary."
+  },
+  {
+   "id": "A119_031",
+   "mission": "119",
+   "speaker": "PLAYER",
+   "text": "Then someone used temporary authority to make permanent changes."
+  },
+  {
+   "id": "A119_032",
+   "mission": "119",
+   "speaker": "SECURITY SYSTEM",
+   "text": "UNAUTHORIZED CONSTITUTIONAL ACCESS DETECTED."
+  },
+  {
+   "id": "A119_033",
+   "mission": "119",
+   "speaker": "KAEL",
+   "text": "Shut it down. That's a Dominion security system."
+  },
+  {
+   "id": "A119_034",
+   "mission": "119",
+   "speaker": "NOVA",
+   "text": "The system is no longer responding to local command permissions."
+  },
+  {
+   "id": "A119_035",
+   "mission": "119",
+   "speaker": "PLAYER",
+   "text": "Someone else is controlling it."
+  },
+  {
+   "id": "A119_036",
+   "mission": "119",
+   "speaker": "KAEL",
+   "text": "This is Marshal Kael. Stand down!"
+  },
+  {
+   "id": "A119_037",
+   "mission": "119",
+   "speaker": "SECURITY SYSTEM",
+   "text": "MARSHAL AUTHORITY REVOKED."
+  },
+  {
+   "id": "A119_038",
+   "mission": "119",
+   "speaker": "KAEL",
+   "text": "That's not possible."
+  },
+  {
+   "id": "A119_039",
+   "mission": "119",
+   "speaker": "PLAYER",
+   "text": "Looks like you aren't the one giving orders anymore."
+  },
+  {
+   "id": "A119_040",
+   "mission": "119",
+   "speaker": "KAEL",
+   "text": "These soldiers were assigned to protect this place."
+  },
+  {
+   "id": "A119_041",
+   "mission": "119",
+   "speaker": "PLAYER",
+   "text": "They're being used to protect whoever changed the records."
+  },
+  {
+   "id": "A119_042",
+   "mission": "119",
+   "speaker": "ILYRA SEN",
+   "text": "I have the original document. We need to leave."
+  },
+  {
+   "id": "A119_043",
+   "mission": "119",
+   "speaker": "NOVA",
+   "text": "A secondary command signal has activated beneath the Observatory."
+  },
+  {
+   "id": "A119_044",
+   "mission": "119",
+   "speaker": "PLAYER",
+   "text": "The anchor?"
+  },
+  {
+   "id": "A119_045",
+   "mission": "119",
+   "speaker": "NOVA",
+   "text": "No. Something is approaching from below."
+  },
+  {
+   "id": "A119_046",
+   "mission": "119",
+   "speaker": "SIXFOLD SENTINEL",
+   "text": "REVIEW AUTHORITY IS INVALID."
+  },
+  {
+   "id": "A119_047",
+   "mission": "119",
+   "speaker": "KAEL",
+   "text": "That machine was sealed beneath the Observatory."
+  },
+  {
+   "id": "A119_048",
+   "mission": "119",
+   "speaker": "ILYRA SEN",
+   "text": "It was never part of the public defense network."
+  },
+  {
+   "id": "A119_049",
+   "mission": "119",
+   "speaker": "PLAYER",
+   "text": "Then somebody woke it up."
+  },
+  {
+   "id": "A119_050",
+   "mission": "119",
+   "speaker": "SIXFOLD SENTINEL",
+   "text": "INDEPENDENT REVIEW REMOVED."
+  },
+  {
+   "id": "A119_051",
+   "mission": "119",
+   "speaker": "NOVA",
+   "text": "The original review mechanism is resisting the override."
+  },
+  {
+   "id": "A119_052",
+   "mission": "119",
+   "speaker": "PLAYER",
+   "text": "Then let's give it a chance."
+  },
+  {
+   "id": "A119_053",
+   "mission": "119",
+   "speaker": "NOVA",
+   "text": "The machine is using the independent channel to anticipate and suppress countermeasures."
+  },
+  {
+   "id": "A119_054",
+   "mission": "119",
+   "speaker": "PLAYER",
+   "text": "It was built to review decisions, not attack people."
+  },
+  {
+   "id": "A119_055",
+   "mission": "119",
+   "speaker": "ILYRA SEN",
+   "text": "Someone repurposed it."
+  },
+  {
+   "id": "A119_056",
+   "mission": "119",
+   "speaker": "KAEL",
+   "text": "I spent years defending this government."
+  },
+  {
+   "id": "A119_057",
+   "mission": "119",
+   "speaker": "PLAYER",
+   "text": "You defended what you believed it was."
+  },
+  {
+   "id": "A119_058",
+   "mission": "119",
+   "speaker": "KAEL",
+   "text": "And if the Regent knew?"
+  },
+  {
+   "id": "A119_059",
+   "mission": "119",
+   "speaker": "ILYRA SEN",
+   "text": "Then we need to hear the truth from the Regent."
+  },
+  {
+   "id": "A119_060",
+   "mission": "119",
+   "speaker": "NAMELESS REGENT",
+   "text": "Marshal Kael. You have brought an outside force into the heart of the Dominion."
+  },
+  {
+   "id": "A119_061",
+   "mission": "119",
+   "speaker": "KAEL",
+   "text": "The Observatory's security system attacked us."
+  },
+  {
+   "id": "A119_062",
+   "mission": "119",
+   "speaker": "NAMELESS REGENT",
+   "text": "You accessed a restricted constitutional record."
+  },
+  {
+   "id": "A119_063",
+   "mission": "119",
+   "speaker": "PLAYER",
+   "text": "We found the original sixth position."
+  },
+  {
+   "id": "A119_064",
+   "mission": "119",
+   "speaker": "NAMELESS REGENT",
+   "text": "Then you have found something that should have remained buried."
+  },
+  {
+   "id": "A119_065",
+   "mission": "119",
+   "speaker": "PLAYER",
+   "text": "Who removed its authority?"
+  },
+  {
+   "id": "A119_066",
+   "mission": "119",
+   "speaker": "NAMELESS REGENT",
+   "text": "You believe this is a simple question. It is not."
+  },
+  {
+   "id": "A119_067",
+   "mission": "119",
+   "speaker": "PLAYER",
+   "text": "Then give me a complicated answer."
+  },
+  {
+   "id": "A119_068",
+   "mission": "119",
+   "speaker": "NAMELESS REGENT",
+   "text": "Come to the Citadel. You will hear what the Dominion was built to survive."
+  },
+  {
+   "id": "A119_069",
+   "mission": "119",
+   "speaker": "NOVA",
+   "text": "Operator, the transmission contains the same unidentified authority signature found in the archive."
+  },
+  {
+   "id": "A119_070",
+   "mission": "119",
+   "speaker": "PLAYER",
+   "text": "We're going."
   }
  ]
 }

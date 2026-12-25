@@ -1432,6 +1432,53 @@
     }
    }
   },
+  "119": {
+   "title": "The Sixth Position",
+   "cues": {
+    "six_positions_one": {
+     "scene": "Six Positions, One Responsibility",
+     "type": "mystery",
+     "direction": "Central district arrival: Monumental orchestral music with brass, strings and restrained futuristic percussion. The Dominion's established fivenote motif should be present. Observatory exploration: A mysterious orchestral arrangement built around six musical layers. The sixth layer should sound separated from the other five. Constitutional reveal: Restrained strings and choir, gradually revealing ",
+     "prompt": "Mysterious cinematic exploration music, six positions, one responsibility in The Dominion capital — the Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "central_district": {
+     "scene": "Through the Central District",
+     "type": "tension",
+     "direction": "Central district arrival: Monumental orchestral music with brass, strings and restrained futuristic percussion. The Dominion's established fivenote motif should be present. Observatory exploration: A mysterious orchestral arrangement built around six musical layers. The sixth layer should sound separated from the other five. Constitutional reveal: Restrained strings and choir, gradually revealing ",
+     "prompt": "Cinematic tension, through the central district in The Dominion capital — the Observatory, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "six_channel_mechanism": {
+     "scene": "The Six-Channel Mechanism",
+     "type": "mystery",
+     "direction": "Central district arrival: Monumental orchestral music with brass, strings and restrained futuristic percussion. The Dominion's established fivenote motif should be present. Observatory exploration: A mysterious orchestral arrangement built around six musical layers. The sixth layer should sound separated from the other five. Constitutional reveal: Restrained strings and choir, gradually revealing ",
+     "prompt": "Mysterious cinematic exploration music, the six-channel mechanism in The Dominion capital — the Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "sixth_disappeared": {
+     "scene": "Why the Sixth Position Disappeared",
+     "type": "mystery",
+     "direction": "Central district arrival: Monumental orchestral music with brass, strings and restrained futuristic percussion. The Dominion's established fivenote motif should be present. Observatory exploration: A mysterious orchestral arrangement built around six musical layers. The sixth layer should sound separated from the other five. Constitutional reveal: Restrained strings and choir, gradually revealing ",
+     "prompt": "Mysterious cinematic exploration music, why the sixth position disappeared in The Dominion capital — the Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "security_turns": {
+     "scene": "Dominion Security Turns",
+     "type": "action",
+     "direction": "Central district arrival: Monumental orchestral music with brass, strings and restrained futuristic percussion. The Dominion's established fivenote motif should be present. Observatory exploration: A mysterious orchestral arrangement built around six musical layers. The sixth layer should sound separated from the other five. Constitutional reveal: Restrained strings and choir, gradually revealing ",
+     "prompt": "Driving hybrid orchestral combat music, dominion security turns in The Dominion capital — the Observatory, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "sixfold_sentinel": {
+     "scene": "The Sixfold Sentinel",
+     "type": "boss",
+     "direction": "Central district arrival: Monumental orchestral music with brass, strings and restrained futuristic percussion. The Dominion's established fivenote motif should be present. Observatory exploration: A mysterious orchestral arrangement built around six musical layers. The sixth layer should sound separated from the other five. Constitutional reveal: Restrained strings and choir, gradually revealing ",
+     "prompt": "Epic cinematic boss battle music, the sixfold sentinel in The Dominion capital — the Observatory, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "nameless_regent_119": {
+     "scene": "The Nameless Regent",
+     "type": "mystery",
+     "direction": "Central district arrival: Monumental orchestral music with brass, strings and restrained futuristic percussion. The Dominion's established fivenote motif should be present. Observatory exploration: A mysterious orchestral arrangement built around six musical layers. The sixth layer should sound separated from the other five. Constitutional reveal: Restrained strings and choir, gradually revealing ",
+     "prompt": "Mysterious cinematic exploration music, the nameless regent in The Dominion capital — the Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
   "12": {
    "title": "The Drowned Archive",
    "cues": {

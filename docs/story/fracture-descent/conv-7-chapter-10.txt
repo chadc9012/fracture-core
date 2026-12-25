@@ -3372,3 +3372,510 @@ A collection of civilian accounts reveals that the Unrecorded City was built by 
 **NEXT MISSION: 119 — THE SIXTH POSITION**</WritingBlock>
 
 **Story handoff:** The Operator now has the sixth participant's warning and the location of the Original Authority Anchor. Mission 119 investigates why the sixth position was designed to stand outside the authority it was supposed to review.
+=====ROLE:user
+next
+=====ROLE:assistant
+# World Fracture — Chapter 10: The Dominion of the Unnamed
+
+## Mission 119 — The Sixth Position
+
+<badge color="success">Mission design</badge> <text color="secondary" size="xs">Mission 119</text>
+
+<WritingBlock id="57391" variant="document"># WORLD FRACTURE
+# Mission 119 — The Sixth Position
+
+**Chapter:** 10 — The Dominion of the Unnamed  
+**Mission number:** 119  
+**Location:** Dominion Central Territory — The Sixfold Observatory  
+**Mission type:** Investigation / Infiltration / Puzzle / Large-scale combat / Boss encounter  
+**Estimated playtime:** 45–55 minutes  
+**Primary characters:** Operator, NOVA, Captain Cole, Marshal Kael, Maelin, Ilyra, Aren Voss, the Nameless Regent, the Pale Architect
+
+---
+
+## 1. Mission premise
+
+The sixth participant's message identifies the Original Authority Anchor as a structure beneath the Dominion's central territory.
+
+Before the Operator can reach it, the expedition must understand how the original six-position assembly was designed.
+
+Ilyra believes the Sixfold Observatory contains the architectural records needed to access the underground structure.
+
+But the Observatory is controlled by the Dominion's central administration, and the Nameless Regent has forbidden entry.
+
+Marshal Kael offers the Operator a way inside, provided the expedition does not attack Dominion personnel unless they attack first.
+
+The mission reveals that the sixth position was never intended to be a normal seat of government.
+
+It was an independent safeguard designed to challenge decisions made by the other five positions—even when all five agreed.
+
+Someone eventually removed that safeguard from the system.
+
+---
+
+## 2. Opening cinematic — Six positions, one responsibility
+
+**Camera:** A wide aerial view of the Dominion's central territory.
+
+Unlike the concealed Unrecorded City, the central Dominion is monumental and heavily organized.
+
+Vast government towers rise above elevated transit routes. Large public plazas connect administrative districts. Military patrols move through controlled checkpoints.
+
+At the center stands the Sixfold Observatory, a circular structure surrounded by six enormous vertical towers.
+
+Five towers glow with steady light.
+
+The sixth is dim.
+
+The Operator, Ilyra and Kael approach the entrance.
+
+**Operator:** "That's where the original assembly records are?"
+
+**Ilyra:** "The Observatory was built to preserve the relationship between the six positions. It records more than votes. It records the authority behind them."
+
+**Kael:** "The Regent will not welcome your visit."
+
+**Operator:** "You said you would help."
+
+**Kael:** "I said I would get you inside. I did not say I agreed with what you're searching for."
+
+**NOVA:** "The sixth tower is receiving a low-frequency signal. It is not completely inactive."
+
+**Ilyra:** "Then something inside still remembers its purpose."
+
+The camera rises to reveal the five illuminated towers surrounding the dark sixth.
+
+**MISSION START: THE SIXTH POSITION**
+
+---
+
+## 3. Gameplay sequence — Through the central district
+
+The Operator must reach the Observatory without causing a citywide military response.
+
+### Objectives
+
+1. Follow Kael through the central district.
+2. Scan the six Observatory towers.
+3. Locate the original assembly access terminal.
+4. Enter the administrative concourse.
+5. Reach the Observatory's lower records chamber.
+
+### Environmental design
+
+The central Dominion should feel significantly different from the Unrecorded City.
+
+- Large government buildings and monumental architecture.
+- Elevated rail lines and automated transport.
+- Military checkpoints and security drones.
+- Public information displays.
+- Civilian housing and commercial streets beyond the administrative core.
+- Restricted research and archive facilities.
+- Large plazas with statues representing the five recognized assembly positions.
+
+The city is active, populated and politically divided.
+
+NPCs react differently to Kael, Ilyra and the Operator. Some recognize Kael and salute. Others quietly observe the expedition.
+
+### Dialogue
+
+**Civilian:** "Marshal, why are you bringing outsiders into the Observatory?"
+
+**Kael:** "Official business."
+
+**Civilian:** "There hasn't been official business there in years."
+
+**Kael:** "Then perhaps it's time."
+
+**Operator:** "They don't trust the Regent?"
+
+**Kael:** "They trust the stability the Regent promised. Whether that is the same thing is becoming harder to answer."
+
+---
+
+## 4. Gameplay sequence — The six-channel mechanism
+
+The lower records chamber contains six enormous mechanical rings.
+
+Each ring represents one assembly position.
+
+Five rings are active. The sixth is disconnected from the central mechanism.
+
+Ilyra explains that the Operator must restore the original configuration to access the records.
+
+### Puzzle — The independent position
+
+The player must:
+
+1. Activate the five recognized assembly channels.
+2. Locate the sixth channel's original power connection.
+3. Reconstruct the original authorization sequence.
+4. Separate the sixth channel from the central decision network.
+5. Activate the independent review mechanism.
+
+The puzzle is designed around understanding relationships, not simply matching colors.
+
+The first five positions can authorize a boundary decision.
+
+The sixth can challenge the authority of that decision, initiate an independent review and preserve evidence of disagreement.
+
+It cannot independently command the boundary to open.
+
+**NOVA:** "The sixth channel does not possess the same control permissions as the other five."
+
+**Operator:** "So it can't overrule them?"
+
+**Ilyra:** "Not exactly. It can force their decision to be reviewed."
+
+**Kael:** "Which means five positions can agree and still be required to explain themselves."
+
+**Operator:** "That's what someone wanted removed."
+
+The mechanism activates.
+
+A hidden chamber opens beneath the Observatory.
+
+---
+
+## 5. Story reveal — Why the sixth position disappeared
+
+The chamber contains the original assembly's constitutional record.
+
+The Operator activates it.
+
+A holographic reconstruction shows all six positions functioning together.
+
+**First Assembly Member:** "The sixth position has no permanent command authority."
+
+**Second Assembly Member:** "Then how can it challenge a unanimous decision?"
+
+**Sixth Participant:** "Because agreement is not proof of legitimacy."
+
+**Third Assembly Member:** "You would allow a single position to delay five?"
+
+**Sixth Participant:** "I would allow the people affected by our decisions to demand an explanation."
+
+**First Assembly Member:** "And if the review finds no fault?"
+
+**Sixth Participant:** "Then the decision stands. But it stands because it survived review, not because nobody was permitted to question it."
+
+The recording changes.
+
+The original six-position structure appears.
+
+A second document is displayed.
+
+It contains a later amendment that removes the sixth position's independent review authority.
+
+The amendment is not signed by the original assembly.
+
+**NOVA:** "The amendment's authorization signature is inconsistent with the original constitutional record."
+
+**Operator:** "Who approved it?"
+
+**NOVA:** "The record identifies a delegated authority. The identity field is missing."
+
+**Ilyra:** "Someone used delegated power to change the limits of the system itself."
+
+**Kael:** "That is impossible. The Regent's authority was supposed to be temporary."
+
+**Operator:** "Then someone used temporary authority to make permanent changes."
+
+Kael says nothing.
+
+---
+
+## 6. Major encounter — Dominion security turns against the expedition
+
+An alarm activates.
+
+**Security System:** "UNAUTHORIZED CONSTITUTIONAL ACCESS DETECTED."
+
+**Kael:** "Shut it down. That's a Dominion security system."
+
+**NOVA:** "The system is no longer responding to local command permissions."
+
+**Operator:** "Someone else is controlling it."
+
+Security doors close throughout the Observatory.
+
+Dominion security units enter the chamber.
+
+Kael attempts to issue a command.
+
+**Kael:** "This is Marshal Kael. Stand down!"
+
+The soldiers hesitate, but their targeting systems remain active.
+
+**Security System:** "MARSHAL AUTHORITY REVOKED."
+
+**Kael:** "That's not possible."
+
+**Operator:** "Looks like you aren't the one giving orders anymore."
+
+### Objectives
+
+1. Survive the initial security lockdown.
+2. Protect Ilyra while she retrieves the constitutional record.
+3. Disable the Observatory's targeting network.
+4. Reach the upper transit chamber.
+5. Escape the security response.
+
+### Enemy types
+
+- Dominion security soldiers.
+- Automated suppression drones.
+- Heavy armored guardians.
+- Reprogrammed defensive turrets.
+- Elite security commanders.
+
+The combat should emphasize the danger of fighting within a populated government facility.
+
+The player can use cover, vertical traversal and environmental systems to disable enemy formations.
+
+Optional route: restore local control to several security squads, allowing some soldiers to recognize the false command and stop fighting.
+
+### Dialogue
+
+**Kael:** "These soldiers were assigned to protect this place."
+
+**Operator:** "They're being used to protect whoever changed the records."
+
+**Ilyra:** "I have the original document. We need to leave."
+
+**NOVA:** "A secondary command signal has activated beneath the Observatory."
+
+**Operator:** "The anchor?"
+
+**NOVA:** "No. Something is approaching from below."
+
+---
+
+## 7. Boss encounter — The Sixfold Sentinel
+
+The floor opens.
+
+A massive machine rises from the underground shaft.
+
+Its body is arranged around six rotating structures. Five are active and connected to its central core. The sixth rotates independently.
+
+**Sixfold Sentinel:** "REVIEW AUTHORITY IS INVALID."
+
+**Kael:** "That machine was sealed beneath the Observatory."
+
+**Ilyra:** "It was never part of the public defense network."
+
+**Operator:** "Then somebody woke it up."
+
+### Phase 1 — Fivefold Defense
+
+The Sentinel uses five attack systems:
+- Heavy ranged energy attacks.
+- Rotating area-denial beams.
+- Ground-impact shockwaves.
+- Tracking projectiles.
+- Temporary energy barriers.
+
+The player must destroy five external control nodes.
+
+Each destroyed node reduces the boss's available attacks.
+
+### Phase 2 — Independent Channel
+
+The sixth structure separates from the main body.
+
+The Sentinel becomes more aggressive.
+
+Mechanics:
+- The independent structure creates moving danger zones.
+- The main body launches attacks while the sixth channel changes the arena layout.
+- Players must use cover and carefully time damage windows.
+
+NOVA identifies the sixth structure as the original review channel.
+
+**NOVA:** "The machine is using the independent channel to anticipate and suppress countermeasures."
+
+**Operator:** "It was built to review decisions, not attack people."
+
+**Ilyra:** "Someone repurposed it."
+
+### Phase 3 — Forced Consensus
+
+The Sentinel reconnects all five main systems.
+
+It begins combining their attacks into synchronized sequences.
+
+The player must:
+- Destroy exposed synchronization relays.
+- Interrupt the combined attack.
+- Avoid overlapping energy fields.
+- Use the arena's power conduits to expose the core.
+
+### Phase 4 — The False Authority
+
+The Sentinel attempts to override the sixth channel.
+
+A system message appears:
+
+**Sixfold Sentinel:** "INDEPENDENT REVIEW REMOVED."
+
+The sixth structure resists.
+
+A brief window opens for the player to attack the central core.
+
+**NOVA:** "The original review mechanism is resisting the override."
+
+**Operator:** "Then let's give it a chance."
+
+The player destroys the central core.
+
+The machine collapses.
+
+The sixth structure remains active.
+
+---
+
+## 8. Closing cinematic — The Nameless Regent
+
+The Observatory's security systems deactivate.
+
+Kael looks at the recovered constitutional record.
+
+**Kael:** "I spent years defending this government."
+
+**Operator:** "You defended what you believed it was."
+
+**Kael:** "And if the Regent knew?"
+
+**Ilyra:** "Then we need to hear the truth from the Regent."
+
+A large holographic projection activates.
+
+A figure appears, dressed in dark ceremonial armor.
+
+The face is obscured by a shifting light pattern.
+
+**Nameless Regent:** "Marshal Kael. You have brought an outside force into the heart of the Dominion."
+
+**Kael:** "The Observatory's security system attacked us."
+
+**Nameless Regent:** "You accessed a restricted constitutional record."
+
+**Operator:** "We found the original sixth position."
+
+Silence.
+
+**Nameless Regent:** "Then you have found something that should have remained buried."
+
+**Operator:** "Who removed its authority?"
+
+**Nameless Regent:** "You believe this is a simple question. It is not."
+
+**Operator:** "Then give me a complicated answer."
+
+The Regent looks toward the Operator.
+
+**Nameless Regent:** "Come to the Citadel. You will hear what the Dominion was built to survive."
+
+**NOVA:** "Operator, the transmission contains the same unidentified authority signature found in the archive."
+
+**Operator:** "We're going."
+
+The Regent's projection disappears.
+
+The camera moves toward the enormous Citadel in the distance.
+
+A hidden light pulses beneath the city.
+
+**MISSION COMPLETE**
+
+---
+
+## 9. Music and audio direction
+
+**Central district arrival:** Monumental orchestral music with brass, strings and restrained futuristic percussion. The Dominion's established five-note motif should be present.
+
+**Observatory exploration:** A mysterious orchestral arrangement built around six musical layers. The sixth layer should sound separated from the other five.
+
+**Constitutional reveal:** Restrained strings and choir, gradually revealing the full ancient assembly theme.
+
+**Security lockdown:** Fast cinematic percussion, aggressive strings and brass. Transition directly from the reveal into action without an abrupt music restart.
+
+**Sixfold Sentinel:** Heavy orchestral combat music. Five layers drive the first phase; the sixth enters independently during Phase 2. The final phase combines all six.
+
+**Regent cinematic:** A controlled, intimidating theme that suggests political power and uncertainty. Do not make the Regent sound like a conventional villain.
+
+The boss music must change dynamically between phases and preserve musical continuity.
+
+---
+
+## 10. Rewards and progression
+
+- Original six-position constitutional record.
+- Sixfold Sentinel combat data.
+- Dominion central district access.
+- New high-tier equipment materials.
+- Observatory codex collection.
+- Additional security network access.
+- Chapter 10 progression rewards.
+
+---
+
+## 11. Optional discoveries
+
+**Discovery A — The original limits**
+
+A document shows that the original assembly deliberately separated decision-making, review and implementation.
+
+**Discovery B — The unauthorized amendment**
+
+The sixth position's authority was removed using a delegated authorization signature, but the identity is missing.
+
+**Discovery C — Kael's military record**
+
+An optional record shows Kael previously questioned an order that contradicted the Dominion's original constitutional principles.
+
+**Discovery D — The Sentinel's original purpose**
+
+The machine was originally designed to protect the six-position review mechanism. Its attack behavior was added later.
+
+---
+
+## 12. Persistent consequences
+
+1. The sixth position's independent review role is fully established.
+2. The original assembly's constitutional design is recovered.
+3. The Operator discovers that a later amendment removed the sixth position's authority.
+4. The amendment was not approved by the original assembly.
+5. The Dominion security system is shown to be compromised.
+6. Marshal Kael begins openly questioning the Regent's authority.
+7. The Nameless Regent summons the Operator to the Citadel.
+8. The Original Authority Anchor remains inaccessible.
+
+**Continuity safeguards:**
+- The sixth position cannot independently open or control the boundary.
+- The original boundary remains maintained.
+- The identity behind the unauthorized amendment is not yet confirmed.
+- The Regent's involvement is not yet proven.
+- The Pale Architect remains an unidentified antagonist.
+
+---
+
+## 13. Production requirements
+
+- Build the Sixfold Observatory and surrounding government district.
+- Create the six-channel mechanical puzzle.
+- Implement the original assembly holographic reconstruction.
+- Build the Dominion security lockdown.
+- Create the Sixfold Sentinel boss with four distinct phases.
+- Implement optional security squad recovery.
+- Add the constitutional record cinematic.
+- Add the Regent transmission.
+- Integrate six-layer cinematic music.
+- Test AI command overrides, puzzle persistence and boss phase transitions.
+
+**Implementation status:** Design draft only. No source-code implementation or gameplay verification is claimed.
+
+**NEXT MISSION: 120 — THE SILENT MANDATE**</WritingBlock>
+
+**Story handoff:** The Operator has recovered proof that the sixth position was deliberately stripped of its independent review authority. Mission 120 takes the investigation to the Regent's Citadel, where the Dominion's official explanation of that decision will finally be challenged.

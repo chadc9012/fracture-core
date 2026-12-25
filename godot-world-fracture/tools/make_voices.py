@@ -65,6 +65,13 @@ CAST = {
     "MEDICAL OFFICER": (LT, 366, "plain"),
     "TECHNICIAN": (LT, 374, "plain"),
     "EMERGENCY BROADCAST": (LT, 412, "radio"),
+    # Chapter 10, Mission 119 (Dec 25, conv-7)
+    "FIRST ASSEMBLY MEMBER": (LT, 48, "tv"),
+    "SECOND ASSEMBLY MEMBER": (LT, 79, "tv"),
+    "THIRD ASSEMBLY MEMBER": (LT, 107, "tv"),
+    "SECURITY SYSTEM": ("en-gb-alan-low", None, "fracture"),
+    "SIXFOLD SENTINEL": ("en-gb-alan-low", None, "fracture"),
+    "NAMELESS REGENT": (LT, 134, "plain"),
     # Chapter 10, Missions 116–118 (Dec 25, conv-7): Sera Nahl, Maelin, Aren Voss, Marshal Kael, the sixth participant
     "AREN": (LT, 58, "plain"),
     "UNKNOWN RESIDENT": (LT, 93, "plain"),

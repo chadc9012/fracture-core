@@ -1,4 +1,4 @@
-"""Chapter 10 — The Dominion of the Unnamed, Missions 113–118: the owner's full scripts (116–118 from conv-7-chapter-10.txt, CONV7) (Dec 25, docs/story/fracture-descent/
+"""Chapter 10 — The Dominion of the Unnamed, Missions 113–119: the owner's full scripts (116–119 from conv-7-chapter-10.txt, CONV7) (Dec 25, docs/story/fracture-descent/
 conv-6-missions-92-onward.txt; conversation (7) holds a second draft of 113–114, conv-7-chapter-10.txt, not used), every
 spoken line verbatim and in the script's order, read by place through R(…, CONV6); drafted by
 tools/campaign/script_chapters.py. Captain Cole's live lines go to Commander Kade (common.cole_lives_on_as). Every boss is a
@@ -98,9 +98,28 @@ MISSIONS = cole_lives_on_as([
         {"id": "118G", "title": "The Regent's Warning", "location": "THE ARCHIVE", "kind": "cutscene", "music": "regents_warning",
          "open": R(118, "21", CONV7), "close": []},
     ]},
+    # =========================================================================================== MISSION 119
+    {"id": "119", "title": "The Sixth Position", "region": "The Dominion capital — the Observatory", "world": "wastelands",
+     "beat": "Investigation / puzzle / combat / boss / revelation", "chapters": [
+        {"id": "119A", "title": "Six Positions, One Responsibility", "location": "THE DOMINION CAPITAL", "kind": "cutscene", "start": "wl-old-highway",
+         "music": "six_positions_one", "open": R(119, "3", CONV7), "close": []},
+        {"id": "119B", "title": "Through the Central District", "location": "THE DOMINION CAPITAL — THE CENTRAL DISTRICT", "kind": "reach", "to": "vault-gate",
+         "label": "Reach the Observatory", "music": "central_district", "open": [], "close": R(119, "7", CONV7)},
+        {"id": "119C", "title": "The Six-Channel Mechanism", "location": "THE OBSERVATORY", "kind": "hack", "amount": 6,
+         "label": "Align the six channels without forcing the sixth", "music": "six_channel_mechanism", "open": [], "close": R(119, "9", CONV7)},
+        {"id": "119D", "title": "Why the Sixth Position Disappeared", "location": "THE OBSERVATORY", "kind": "cutscene", "music": "sixth_disappeared",
+         "open": R(119, "10", CONV7), "close": []},
+        {"id": "119E", "title": "Dominion Security Turns", "location": "THE OBSERVATORY", "kind": "survive", "amount": 75,
+         "label": "Survive Dominion security turning on the expedition", "music": "security_turns", "open": R(119, "11", CONV7), "radio": R(119, "14", CONV7), "close": []},
+        {"id": "119F", "title": "The Sixfold Sentinel", "location": "THE OBSERVATORY", "kind": "boss",
+         "boss": "119-the-sixfold-sentinel", "boss_name": "The Sixfold Sentinel", "label": "Defeat the Sixfold Sentinel", "music": "sixfold_sentinel",
+         "open": R(119, "15", CONV7), "radio": R(119, "17", CONV7), "close": R(119, "19", CONV7)},
+        {"id": "119G", "title": "The Nameless Regent", "location": "THE OBSERVATORY", "kind": "cutscene", "music": "nameless_regent_119",
+         "open": R(119, "20", CONV7), "close": []},
+    ]},
 ])
 
-STAGES = {'116A': 'command_post', '116B': 'desert_road', '116C': 'village', '116D': 'battlefield', '116E': 'shaft', '116F': 'tubes', '116G': 'void', '117A': 'neon_street', '117B': 'market', '117C': 'palace', '117D': 'vault', '117E': 'vault', '117F': 'neon_street', '117G': 'neon_street', '118A': 'archive', '118B': 'archive', '118C': 'memory', '118D': 'archive', '118E': 'archive', '118F': 'memory', '118G': 'archive', '113A': 'command_post', '113B': 'chamber', '113C': 'street_battle', '113D': 'chamber', '113E': 'chamber', '113F': 'chamber', '113G': 'memory', '114A': 'command_post', '114B': 'chamber', '114C': 'chamber', '114D': 'street_battle', '114E': 'chamber', '114F': 'chamber', '114G': 'memory', '115A': 'command_post', '115B': 'chamber', '115C': 'chamber', '115D': 'chamber', '115E': 'street_battle', '115F': 'chamber', '115G': 'memory'}
+STAGES = {'119A': 'palace', '119B': 'street', '119C': 'observatory', '119D': 'memory', '119E': 'observatory', '119F': 'observatory', '119G': 'observatory', '116A': 'command_post', '116B': 'desert_road', '116C': 'village', '116D': 'battlefield', '116E': 'shaft', '116F': 'tubes', '116G': 'void', '117A': 'neon_street', '117B': 'market', '117C': 'palace', '117D': 'vault', '117E': 'vault', '117F': 'neon_street', '117G': 'neon_street', '118A': 'archive', '118B': 'archive', '118C': 'memory', '118D': 'archive', '118E': 'archive', '118F': 'memory', '118G': 'archive', '113A': 'command_post', '113B': 'chamber', '113C': 'street_battle', '113D': 'chamber', '113E': 'chamber', '113F': 'chamber', '113G': 'memory', '114A': 'command_post', '114B': 'chamber', '114C': 'chamber', '114D': 'street_battle', '114E': 'chamber', '114F': 'chamber', '114G': 'memory', '115A': 'command_post', '115B': 'chamber', '115C': 'chamber', '115D': 'chamber', '115E': 'street_battle', '115F': 'chamber', '115G': 'memory'}
 ACTS = {}
 # the bosses on the build's campaign hulls (boss.gd BOSSES; never a unique encounter's), under their script names
-BOSSES = {'113-the-dominion-breaker': 'outer-seal-guardian', '114-the-namekeeper': 'relay-guardian', '115-the-assembly-arbiter': 'archive-warden', '116-the-null-warden': 'lockdown-warden', '117-the-identity-collector': 'fracture-commander', '118-the-archive-executioner': 'fracture-executioner'}
+BOSSES = {'113-the-dominion-breaker': 'outer-seal-guardian', '114-the-namekeeper': 'relay-guardian', '115-the-assembly-arbiter': 'archive-warden', '116-the-null-warden': 'lockdown-warden', '117-the-identity-collector': 'fracture-commander', '118-the-archive-executioner': 'fracture-executioner', '119-the-sixfold-sentinel': 'colossus'}

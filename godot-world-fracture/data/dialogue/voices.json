@@ -51558,6 +51558,604 @@
 ""
 ]
 },
+"A119_001": {
+"speaker": "PLAYER",
+"text": "That's where the original assembly records are?",
+"dur": 2.91,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A119_002": {
+"speaker": "ILYRA SEN",
+"text": "The Observatory was built to preserve the relationship between the six positions. It records more than votes. It records the authority behind them.",
+"dur": 8.69,
+"variants": [
+""
+]
+},
+"A119_003": {
+"speaker": "KAEL",
+"text": "The Regent will not welcome your visit.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A119_004": {
+"speaker": "PLAYER",
+"text": "You said you would help.",
+"dur": 1.61,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A119_005": {
+"speaker": "KAEL",
+"text": "I said I would get you inside. I did not say I agreed with what you're searching for.",
+"dur": 5.13,
+"variants": [
+""
+]
+},
+"A119_006": {
+"speaker": "NOVA",
+"text": "The sixth tower is receiving a low-frequency signal. It is not completely inactive.",
+"dur": 5.27,
+"variants": [
+""
+]
+},
+"A119_007": {
+"speaker": "ILYRA SEN",
+"text": "Then something inside still remembers its purpose.",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"A119_008": {
+"speaker": "CIVILIAN",
+"text": "Marshal, why are you bringing outsiders into the Observatory?",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"A119_009": {
+"speaker": "KAEL",
+"text": "Official business.",
+"dur": 1.29,
+"variants": [
+""
+]
+},
+"A119_010": {
+"speaker": "CIVILIAN",
+"text": "There hasn't been official business there in years.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"A119_011": {
+"speaker": "KAEL",
+"text": "Then perhaps it's time.",
+"dur": 1.5,
+"variants": [
+""
+]
+},
+"A119_012": {
+"speaker": "PLAYER",
+"text": "They don't trust the Regent?",
+"dur": 1.86,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A119_013": {
+"speaker": "KAEL",
+"text": "They trust the stability the Regent promised. Whether that is the same thing is becoming harder to answer.",
+"dur": 6.26,
+"variants": [
+""
+]
+},
+"A119_014": {
+"speaker": "NOVA",
+"text": "The sixth channel does not possess the same control permissions as the other five.",
+"dur": 4.89,
+"variants": [
+""
+]
+},
+"A119_015": {
+"speaker": "PLAYER",
+"text": "So it can't overrule them?",
+"dur": 2.01,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A119_016": {
+"speaker": "ILYRA SEN",
+"text": "Not exactly. It can force their decision to be reviewed.",
+"dur": 3.65,
+"variants": [
+""
+]
+},
+"A119_017": {
+"speaker": "KAEL",
+"text": "Which means five positions can agree and still be required to explain themselves.",
+"dur": 5.02,
+"variants": [
+""
+]
+},
+"A119_018": {
+"speaker": "PLAYER",
+"text": "That's what someone wanted removed.",
+"dur": 2.27,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A119_019": {
+"speaker": "FIRST ASSEMBLY MEMBER",
+"text": "The sixth position has no permanent command authority.",
+"dur": 3.72,
+"variants": [
+""
+]
+},
+"A119_020": {
+"speaker": "SECOND ASSEMBLY MEMBER",
+"text": "Then how can it challenge a unanimous decision?",
+"dur": 3.97,
+"variants": [
+""
+]
+},
+"A119_021": {
+"speaker": "SIXTH PARTICIPANT",
+"text": "Because agreement is not proof of legitimacy.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"A119_022": {
+"speaker": "THIRD ASSEMBLY MEMBER",
+"text": "You would allow a single position to delay five?",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"A119_023": {
+"speaker": "SIXTH PARTICIPANT",
+"text": "I would allow the people affected by our decisions to demand an explanation.",
+"dur": 4.74,
+"variants": [
+""
+]
+},
+"A119_024": {
+"speaker": "FIRST ASSEMBLY MEMBER",
+"text": "And if the review finds no fault?",
+"dur": 2.42,
+"variants": [
+""
+]
+},
+"A119_025": {
+"speaker": "SIXTH PARTICIPANT",
+"text": "Then the decision stands. But it stands because it survived review, not because nobody was permitted to question it.",
+"dur": 6.9,
+"variants": [
+""
+]
+},
+"A119_026": {
+"speaker": "NOVA",
+"text": "The amendment's authorization signature is inconsistent with the original constitutional record.",
+"dur": 6.3,
+"variants": [
+""
+]
+},
+"A119_027": {
+"speaker": "PLAYER",
+"text": "Who approved it?",
+"dur": 1.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A119_028": {
+"speaker": "NOVA",
+"text": "The record identifies a delegated authority. The identity field is missing.",
+"dur": 5.04,
+"variants": [
+""
+]
+},
+"A119_029": {
+"speaker": "ILYRA SEN",
+"text": "Someone used delegated power to change the limits of the system itself.",
+"dur": 4.57,
+"variants": [
+""
+]
+},
+"A119_030": {
+"speaker": "KAEL",
+"text": "That is impossible. The Regent's authority was supposed to be temporary.",
+"dur": 4.46,
+"variants": [
+""
+]
+},
+"A119_031": {
+"speaker": "PLAYER",
+"text": "Then someone used temporary authority to make permanent changes.",
+"dur": 4.49,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A119_032": {
+"speaker": "SECURITY SYSTEM",
+"text": "UNAUTHORIZED CONSTITUTIONAL ACCESS DETECTED.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A119_033": {
+"speaker": "KAEL",
+"text": "Shut it down. That's a Dominion security system.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"A119_034": {
+"speaker": "NOVA",
+"text": "The system is no longer responding to local command permissions.",
+"dur": 3.99,
+"variants": [
+""
+]
+},
+"A119_035": {
+"speaker": "PLAYER",
+"text": "Someone else is controlling it.",
+"dur": 2.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A119_036": {
+"speaker": "KAEL",
+"text": "This is Marshal Kael. Stand down!",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A119_037": {
+"speaker": "SECURITY SYSTEM",
+"text": "MARSHAL AUTHORITY REVOKED.",
+"dur": 2.08,
+"variants": [
+""
+]
+},
+"A119_038": {
+"speaker": "KAEL",
+"text": "That's not possible.",
+"dur": 1.37,
+"variants": [
+""
+]
+},
+"A119_039": {
+"speaker": "PLAYER",
+"text": "Looks like you aren't the one giving orders anymore.",
+"dur": 3.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A119_040": {
+"speaker": "KAEL",
+"text": "These soldiers were assigned to protect this place.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"A119_041": {
+"speaker": "PLAYER",
+"text": "They're being used to protect whoever changed the records.",
+"dur": 3.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A119_042": {
+"speaker": "ILYRA SEN",
+"text": "I have the original document. We need to leave.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"A119_043": {
+"speaker": "NOVA",
+"text": "A secondary command signal has activated beneath the Observatory.",
+"dur": 4.23,
+"variants": [
+""
+]
+},
+"A119_044": {
+"speaker": "PLAYER",
+"text": "The anchor?",
+"dur": 1.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A119_045": {
+"speaker": "NOVA",
+"text": "No. Something is approaching from below.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"A119_046": {
+"speaker": "SIXFOLD SENTINEL",
+"text": "REVIEW AUTHORITY IS INVALID.",
+"dur": 2.23,
+"variants": [
+""
+]
+},
+"A119_047": {
+"speaker": "KAEL",
+"text": "That machine was sealed beneath the Observatory.",
+"dur": 2.74,
+"variants": [
+""
+]
+},
+"A119_048": {
+"speaker": "ILYRA SEN",
+"text": "It was never part of the public defense network.",
+"dur": 3.12,
+"variants": [
+""
+]
+},
+"A119_049": {
+"speaker": "PLAYER",
+"text": "Then somebody woke it up.",
+"dur": 1.93,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A119_050": {
+"speaker": "SIXFOLD SENTINEL",
+"text": "INDEPENDENT REVIEW REMOVED.",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"A119_051": {
+"speaker": "NOVA",
+"text": "The original review mechanism is resisting the override.",
+"dur": 3.8,
+"variants": [
+""
+]
+},
+"A119_052": {
+"speaker": "PLAYER",
+"text": "Then let's give it a chance.",
+"dur": 1.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A119_053": {
+"speaker": "NOVA",
+"text": "The machine is using the independent channel to anticipate and suppress countermeasures.",
+"dur": 5.4,
+"variants": [
+""
+]
+},
+"A119_054": {
+"speaker": "PLAYER",
+"text": "It was built to review decisions, not attack people.",
+"dur": 3.55,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A119_055": {
+"speaker": "ILYRA SEN",
+"text": "Someone repurposed it.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"A119_056": {
+"speaker": "KAEL",
+"text": "I spent years defending this government.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A119_057": {
+"speaker": "PLAYER",
+"text": "You defended what you believed it was.",
+"dur": 2.71,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A119_058": {
+"speaker": "KAEL",
+"text": "And if the Regent knew?",
+"dur": 1.39,
+"variants": [
+""
+]
+},
+"A119_059": {
+"speaker": "ILYRA SEN",
+"text": "Then we need to hear the truth from the Regent.",
+"dur": 2.91,
+"variants": [
+""
+]
+},
+"A119_060": {
+"speaker": "NAMELESS REGENT",
+"text": "Marshal Kael. You have brought an outside force into the heart of the Dominion.",
+"dur": 4.78,
+"variants": [
+""
+]
+},
+"A119_061": {
+"speaker": "KAEL",
+"text": "The Observatory's security system attacked us.",
+"dur": 2.8,
+"variants": [
+""
+]
+},
+"A119_062": {
+"speaker": "NAMELESS REGENT",
+"text": "You accessed a restricted constitutional record.",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"A119_063": {
+"speaker": "PLAYER",
+"text": "We found the original sixth position.",
+"dur": 2.61,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A119_064": {
+"speaker": "NAMELESS REGENT",
+"text": "Then you have found something that should have remained buried.",
+"dur": 3.53,
+"variants": [
+""
+]
+},
+"A119_065": {
+"speaker": "PLAYER",
+"text": "Who removed its authority?",
+"dur": 2.1,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A119_066": {
+"speaker": "NAMELESS REGENT",
+"text": "You believe this is a simple question. It is not.",
+"dur": 3.78,
+"variants": [
+""
+]
+},
+"A119_067": {
+"speaker": "PLAYER",
+"text": "Then give me a complicated answer.",
+"dur": 2.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A119_068": {
+"speaker": "NAMELESS REGENT",
+"text": "Come to the Citadel. You will hear what the Dominion was built to survive.",
+"dur": 4.59,
+"variants": [
+""
+]
+},
+"A119_069": {
+"speaker": "NOVA",
+"text": "Operator, the transmission contains the same unidentified authority signature found in the archive.",
+"dur": 6.55,
+"variants": [
+""
+]
+},
+"A119_070": {
+"speaker": "PLAYER",
+"text": "We're going.",
+"dur": 1.22,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
 "SC01_001": {
 "speaker": "NOVA",
 "text": "A child has been asking every soldier in Haven-01 for the person who lifted the bus.",
@@ -88329,6 +88927,75 @@
 "KAEL|That is the Regent.": "A118_074",
 "PLAYER|Good. I have questions.": "A118_075",
 "NOVA|Operator, the transmission carries an authorization signature consistent with the unidentified authority.": "A118_076",
+"PLAYER|That's where the original assembly records are?": "A119_001",
+"ILYRA SEN|The Observatory was built to preserve the relationship between the six positions. It records more than votes. It records the authority behind them.": "A119_002",
+"KAEL|The Regent will not welcome your visit.": "A119_003",
+"PLAYER|You said you would help.": "A119_004",
+"KAEL|I said I would get you inside. I did not say I agreed with what you're searching for.": "A119_005",
+"NOVA|The sixth tower is receiving a low-frequency signal. It is not completely inactive.": "A119_006",
+"ILYRA SEN|Then something inside still remembers its purpose.": "A119_007",
+"CIVILIAN|Marshal, why are you bringing outsiders into the Observatory?": "A119_008",
+"KAEL|Official business.": "A119_009",
+"CIVILIAN|There hasn't been official business there in years.": "A119_010",
+"KAEL|Then perhaps it's time.": "A119_011",
+"PLAYER|They don't trust the Regent?": "A119_012",
+"KAEL|They trust the stability the Regent promised. Whether that is the same thing is becoming harder to answer.": "A119_013",
+"NOVA|The sixth channel does not possess the same control permissions as the other five.": "A119_014",
+"PLAYER|So it can't overrule them?": "A119_015",
+"ILYRA SEN|Not exactly. It can force their decision to be reviewed.": "A119_016",
+"KAEL|Which means five positions can agree and still be required to explain themselves.": "A119_017",
+"PLAYER|That's what someone wanted removed.": "A119_018",
+"FIRST ASSEMBLY MEMBER|The sixth position has no permanent command authority.": "A119_019",
+"SECOND ASSEMBLY MEMBER|Then how can it challenge a unanimous decision?": "A119_020",
+"SIXTH PARTICIPANT|Because agreement is not proof of legitimacy.": "A119_021",
+"THIRD ASSEMBLY MEMBER|You would allow a single position to delay five?": "A119_022",
+"SIXTH PARTICIPANT|I would allow the people affected by our decisions to demand an explanation.": "A119_023",
+"FIRST ASSEMBLY MEMBER|And if the review finds no fault?": "A119_024",
+"SIXTH PARTICIPANT|Then the decision stands. But it stands because it survived review, not because nobody was permitted to question it.": "A119_025",
+"NOVA|The amendment's authorization signature is inconsistent with the original constitutional record.": "A119_026",
+"PLAYER|Who approved it?": "A119_027",
+"NOVA|The record identifies a delegated authority. The identity field is missing.": "A119_028",
+"ILYRA SEN|Someone used delegated power to change the limits of the system itself.": "A119_029",
+"KAEL|That is impossible. The Regent's authority was supposed to be temporary.": "A119_030",
+"PLAYER|Then someone used temporary authority to make permanent changes.": "A119_031",
+"SECURITY SYSTEM|UNAUTHORIZED CONSTITUTIONAL ACCESS DETECTED.": "A119_032",
+"KAEL|Shut it down. That's a Dominion security system.": "A119_033",
+"NOVA|The system is no longer responding to local command permissions.": "A119_034",
+"PLAYER|Someone else is controlling it.": "A119_035",
+"KAEL|This is Marshal Kael. Stand down!": "A119_036",
+"SECURITY SYSTEM|MARSHAL AUTHORITY REVOKED.": "A119_037",
+"KAEL|That's not possible.": "A119_038",
+"PLAYER|Looks like you aren't the one giving orders anymore.": "A119_039",
+"KAEL|These soldiers were assigned to protect this place.": "A119_040",
+"PLAYER|They're being used to protect whoever changed the records.": "A119_041",
+"ILYRA SEN|I have the original document. We need to leave.": "A119_042",
+"NOVA|A secondary command signal has activated beneath the Observatory.": "A119_043",
+"PLAYER|The anchor?": "A119_044",
+"NOVA|No. Something is approaching from below.": "A119_045",
+"SIXFOLD SENTINEL|REVIEW AUTHORITY IS INVALID.": "A119_046",
+"KAEL|That machine was sealed beneath the Observatory.": "A119_047",
+"ILYRA SEN|It was never part of the public defense network.": "A119_048",
+"PLAYER|Then somebody woke it up.": "A119_049",
+"SIXFOLD SENTINEL|INDEPENDENT REVIEW REMOVED.": "A119_050",
+"NOVA|The original review mechanism is resisting the override.": "A119_051",
+"PLAYER|Then let's give it a chance.": "A119_052",
+"NOVA|The machine is using the independent channel to anticipate and suppress countermeasures.": "A119_053",
+"PLAYER|It was built to review decisions, not attack people.": "A119_054",
+"ILYRA SEN|Someone repurposed it.": "A119_055",
+"KAEL|I spent years defending this government.": "A119_056",
+"PLAYER|You defended what you believed it was.": "A119_057",
+"KAEL|And if the Regent knew?": "A119_058",
+"ILYRA SEN|Then we need to hear the truth from the Regent.": "A119_059",
+"NAMELESS REGENT|Marshal Kael. You have brought an outside force into the heart of the Dominion.": "A119_060",
+"KAEL|The Observatory's security system attacked us.": "A119_061",
+"NAMELESS REGENT|You accessed a restricted constitutional record.": "A119_062",
+"PLAYER|We found the original sixth position.": "A119_063",
+"NAMELESS REGENT|Then you have found something that should have remained buried.": "A119_064",
+"PLAYER|Who removed its authority?": "A119_065",
+"NAMELESS REGENT|You believe this is a simple question. It is not.": "A119_066",
+"PLAYER|Then give me a complicated answer.": "A119_067",
+"NAMELESS REGENT|Come to the Citadel. You will hear what the Dominion was built to survive.": "A119_068",
+"NOVA|Operator, the transmission contains the same unidentified authority signature found in the archive.": "A119_069",
 "NOVA|A child has been asking every soldier in Haven-01 for the person who lifted the bus.": "SC01_001",
 "PLAYER|Daniel.": "SC01_002",
 "DANIEL|You came! I drew you. That's you, and that's the bus, and that's the monster. The monster's smaller than it was because you won.": "SC01_003",

@@ -1121,6 +1121,43 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 - **Direction (your script):** Archive introduction: Restrained orchestral strings, piano and subtle atmospheric layers. The ancient fivenote motif should be recognizable but incomplete. First assembly memory: A solemn orchestral arrangement. Each of the six positions has a distinct musical layer; the sixth note remains unresolved. Broken chronology puzzle: Quiet, investigative sound design with subtle rhythmic pulses that resp
 - **Prompt:** Dark minimal cinematic cue, the regent's warning in The city's archive of living memories, low drone, distant brass, near silence, slow, ominous, loopable
 
+## Mission 119 — The Sixth Position
+
+### six_positions_one — Six Positions, One Responsibility
+- **File:** `godot-world-fracture/audio/score/m119/six_positions_one.ogg`
+- **Direction (your script):** Central district arrival: Monumental orchestral music with brass, strings and restrained futuristic percussion. The Dominion's established fivenote motif should be present. Observatory exploration: A mysterious orchestral arrangement built around six musical layers. The sixth layer should sound separated from the other five. Constitutional reveal: Restrained strings and choir, gradually revealing 
+- **Prompt:** Mysterious cinematic exploration music, six positions, one responsibility in The Dominion capital — the Observatory, glassy synth textures, low strings, slow, curious, loopable
+
+### central_district — Through the Central District
+- **File:** `godot-world-fracture/audio/score/m119/central_district.ogg`
+- **Direction (your script):** Central district arrival: Monumental orchestral music with brass, strings and restrained futuristic percussion. The Dominion's established fivenote motif should be present. Observatory exploration: A mysterious orchestral arrangement built around six musical layers. The sixth layer should sound separated from the other five. Constitutional reveal: Restrained strings and choir, gradually revealing 
+- **Prompt:** Cinematic tension, through the central district in The Dominion capital — the Observatory, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### six_channel_mechanism — The Six-Channel Mechanism
+- **File:** `godot-world-fracture/audio/score/m119/six_channel_mechanism.ogg`
+- **Direction (your script):** Central district arrival: Monumental orchestral music with brass, strings and restrained futuristic percussion. The Dominion's established fivenote motif should be present. Observatory exploration: A mysterious orchestral arrangement built around six musical layers. The sixth layer should sound separated from the other five. Constitutional reveal: Restrained strings and choir, gradually revealing 
+- **Prompt:** Mysterious cinematic exploration music, the six-channel mechanism in The Dominion capital — the Observatory, glassy synth textures, low strings, slow, curious, loopable
+
+### sixth_disappeared — Why the Sixth Position Disappeared
+- **File:** `godot-world-fracture/audio/score/m119/sixth_disappeared.ogg`
+- **Direction (your script):** Central district arrival: Monumental orchestral music with brass, strings and restrained futuristic percussion. The Dominion's established fivenote motif should be present. Observatory exploration: A mysterious orchestral arrangement built around six musical layers. The sixth layer should sound separated from the other five. Constitutional reveal: Restrained strings and choir, gradually revealing 
+- **Prompt:** Mysterious cinematic exploration music, why the sixth position disappeared in The Dominion capital — the Observatory, glassy synth textures, low strings, slow, curious, loopable
+
+### security_turns — Dominion Security Turns
+- **File:** `godot-world-fracture/audio/score/m119/security_turns.ogg`
+- **Direction (your script):** Central district arrival: Monumental orchestral music with brass, strings and restrained futuristic percussion. The Dominion's established fivenote motif should be present. Observatory exploration: A mysterious orchestral arrangement built around six musical layers. The sixth layer should sound separated from the other five. Constitutional reveal: Restrained strings and choir, gradually revealing 
+- **Prompt:** Driving hybrid orchestral combat music, dominion security turns in The Dominion capital — the Observatory, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### sixfold_sentinel — The Sixfold Sentinel
+- **File:** `godot-world-fracture/audio/score/m119/sixfold_sentinel.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** Central district arrival: Monumental orchestral music with brass, strings and restrained futuristic percussion. The Dominion's established fivenote motif should be present. Observatory exploration: A mysterious orchestral arrangement built around six musical layers. The sixth layer should sound separated from the other five. Constitutional reveal: Restrained strings and choir, gradually revealing 
+- **Prompt:** Epic cinematic boss battle music, the sixfold sentinel in The Dominion capital — the Observatory, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### nameless_regent_119 — The Nameless Regent
+- **File:** `godot-world-fracture/audio/score/m119/nameless_regent_119.ogg`
+- **Direction (your script):** Central district arrival: Monumental orchestral music with brass, strings and restrained futuristic percussion. The Dominion's established fivenote motif should be present. Observatory exploration: A mysterious orchestral arrangement built around six musical layers. The sixth layer should sound separated from the other five. Constitutional reveal: Restrained strings and choir, gradually revealing 
+- **Prompt:** Mysterious cinematic exploration music, the nameless regent in The Dominion capital — the Observatory, glassy synth textures, low strings, slow, curious, loopable
+
 ## Mission 12 — The Drowned Archive
 
 ### beneath_surface — Beneath the Surface
