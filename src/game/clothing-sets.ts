@@ -23,6 +23,18 @@ export const OUTFITS: readonly Outfit[] = [
   o("racer", "Racer", "A sponsor-patched racing jacket.", "Racer", 1600, "Cylinder & Co Heavy Motorworks", "#c82a2a", "#f2f2f2", "#41e6ff", "#1a1d24"),
   o("gym", "Gym", "Tank top and training shorts.", "Gym", 600, "Scrapyard Bazaar", "#f2f2f2", "#2a2e36", "#59ff7a", "#4a5058"),
   o("casual", "Casual", "A tee and worn denim.", "Casual", 500, "Scrapyard Bazaar", "#8aa0b8", "#2a3a5c", "#92e9f5", "#6a6e74"),
+  // the story's clothing (owner, Dec 25: "clothing outfits … make everything fit with the main storyline"): one look for
+  // each chapter of the Fracture Descent, given when the chapter's done (godot story_rewards.gd), never sold
+  o("apartment-1204", "Apartment 12-04", "The hoodie and jeans you ran out of the building in.", "Story", null, "Chapter 1: The Awakening", "#3a3f48", "#5a6a82", "#92e9f5", "#c8d0dc"),
+  o("haven-fatigues", "Haven-01 Fatigues", "Sergeant Rook's issue: grey fatigues and a Haven patch.", "Story", null, "Chapter 2: The War Beyond the Seal", "#4a5560", "#6d7b5a", "#ffb000", "#20262e"),
+  o("mourning-coat", "Mourning Coat", "A long charcoal coat for the names of the fallen.", "Story", null, "Chapter 3: Echoes of the Fallen", "#1a1d24", "#3a3f48", "#c8d0dc", "#8a8fa0"),
+  o("signal-corps", "Signal Corps", "Headset, cable harness and a NOVA-blue jacket.", "Story", null, "Chapter 4: The Origin of the Signal", "#20262e", "#2a5a7a", "#41e6ff", "#c8d0dc"),
+  o("thalassian-diver", "Thalassian Diver", "A sleek pressure suit from the city beneath the sea.", "Story", null, "Chapter 5: The World That Answers", "#0f3a4a", "#1f8fa8", "#7af0ff", "#d8faff"),
+  o("assembly-formal", "Assembly Formal", "The cream and gold the Assembly wore to the vote that never happened.", "Story", null, "Chapter 6: The World Responds", "#e8e0c8", "#2a2e36", "#ffd25a", "#c9a24a"),
+  o("unwritten-wanderer", "Unwritten Wanderer", "Travel-worn layers in violet and dust.", "Story", null, "Chapter 7: The Unwritten Beginning", "#3a3024", "#5a3a8a", "#9a6aff", "#a07a4a"),
+  o("archive-robes", "Archive Robes", "White witness robes from the Archive of First Contact.", "Story", null, "Chapter 8: The Voices Beyond", "#f2f2f2", "#c8d0dc", "#92e9f5", "#c9a24a"),
+  o("keepers-mantle", "Keeper's Mantle", "The First Keeper's gold-edged mantle over black.", "Story", null, "Chapter 9: The First Keeper", "#15161c", "#3a3024", "#ffd27a", "#c9a24a"),
+  o("null-expanse", "Null Expanse", "Black on black with one thin white seam, from beyond the Dominion's edge.", "Story", null, "Chapter 10: The Dominion of the Unnamed", "#0a0b0e", "#15161c", "#f2f2f2", "#5a5e66"),
   // seasonal (seasonal.ts): sold only while the event runs
   o("halloween-witch", "Haunted Coven", "Black and violet, cobweb lace.", "Halloween", 2500, "Halloween Collection", "#15161c", "#3b1a66", "#7a3aff", "#c85a14", "halloween"),
   o("winter-festive", "Festive Red", "Red and white, fur trim.", "Winter", 2500, "Winter Collection", "#8a1f1f", "#f2f2f2", "#9fd8ff", "#c9a24a", "winter"),

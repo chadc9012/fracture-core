@@ -5,20 +5,20 @@ import type { ArmorEffects, ArmorSet } from "./armor-sets";
  * freely with any other gear and 2/4-piece synergies stay optional. Each collection names where it drops
  * (identifiable sources) and whether vendors may ever sell it (raid/dungeon/exotic gear never).
  */
-export type ArmorFamily = "military" | "ninja" | "sentinel" | "street" | "exotic" | "premium" | "legend" | "encounter";
+export type ArmorFamily = "military" | "ninja" | "sentinel" | "street" | "exotic" | "premium" | "legend" | "encounter" | "chapter";
 /** The board's armor variants & styles (owner, Nov 1): a silhouette and fit, shown on the card; the numbers stay in the bonuses. */
 export type ArmorStyle = "light" | "medium" | "heavy" | "stealth" | "cyber" | "tech" | "ranger" | "tribal" | "royal" | "elemental" | "reality";
 export const STYLE_LABEL: Record<ArmorStyle, string> = { light: "Light (speed)", medium: "Medium (balanced)", heavy: "Heavy (defense)", stealth: "Stealth (infiltration)", cyber: "Cyber", tech: "Tech", ranger: "Ranger", tribal: "Tribal", royal: "Royal", elemental: "Elemental", reality: "Reality (Fracture energy)" };
-export type LootActivity = "public-event" | "patrol" | "story" | "elite" | "dungeon" | "raid" | "secret" | "race" | "parkour" | "black-market" | "unique-encounter";
+export type LootActivity = "public-event" | "patrol" | "story" | "elite" | "dungeon" | "raid" | "secret" | "race" | "parkour" | "black-market" | "unique-encounter" | "chapter";
 export type VendorTier = 1 | 2 | 3 | 4 | 5;
 export type Collection = ArmorSet & { family: ArmorFamily; sources: LootActivity[]; vendorTier: VendorTier | null; style: ArmorStyle };
 
 export const FAMILY_LABEL: Record<ArmorFamily, string> = {
   military: "Military & Tactical", ninja: "Ninja & Assassin", sentinel: "Resonance Guard", street: "Urban Street & Racing", exotic: "Exotic & Reality-Corrupted",
-  premium: "Premium Class Sets", legend: "Legend Sets", encounter: "Unique Encounter Relics",
+  premium: "Premium Class Sets", legend: "Legend Sets", encounter: "Unique Encounter Relics", chapter: "Fracture Descent Chapter Sets",
 };
 /** the default style of a family's collections; a spec may name its own */
-const FAMILY_STYLE: Record<ArmorFamily, ArmorStyle> = { military: "medium", ninja: "stealth", sentinel: "tech", street: "light", exotic: "reality", premium: "heavy", legend: "elemental", encounter: "royal" };
+const FAMILY_STYLE: Record<ArmorFamily, ArmorStyle> = { military: "medium", ninja: "stealth", sentinel: "tech", street: "light", exotic: "reality", premium: "heavy", legend: "elemental", encounter: "royal", chapter: "medium" };
 
 type Spec = [id: string, name: string, color: string, tagline: string, element: ArmorSet["element"], two: [string, Partial<ArmorEffects>], four: [string, Partial<ArmorEffects>], sources: LootActivity[], tier: VendorTier | null, style?: ArmorStyle];
 
@@ -106,6 +106,20 @@ const FAMILIES: Record<ArmorFamily, { slots: [string, string, string, string, st
     ["clockwork-saint", "Clockwork Saint", "#b8f0ff", "Frost-rimed gears that tick a breath behind the world.", "CRYO", ["Stopped Clock", { abilityRecharge: 0.1 }], ["Borrowed Hour", { abilityRecharge: 0.1, regen: 1 }], ["unique-encounter"], null, "reality"],
     ["eternal-huntress", "Eternal Huntress", "#3a6a4a", "The Mistwood huntress's cloak and bone-light armour. It never rustles.", "BIO", ["Mistwalk", { moveSpeed: 0.07 }], ["The Long Hunt", { weaponDamage: 0.1, moveSpeed: 0.04 }], ["unique-encounter"], null, "ranger"],
     ["iron-behemoth", "Iron Behemoth", "#5a6068", "War-machine plate torn off the Behemoth, still scorched.", "KINETIC", ["Armour Plating", { resist: 0.1 }], ["Warzone", { resist: 0.08, weaponDamage: 0.08 }], ["unique-encounter"], null, "heavy"],
+  ] },
+  // the story's own armour (owner, Dec 25: "make everything fit with the main storyline"): one set for each chapter of the
+  // Fracture Descent, handed over whole when the chapter's last mission is done (godot story_rewards.gd). Never sold.
+  chapter: { slots: ["Helm", "Gloves", "Vest", "Trousers", "Insignia"], specs: [
+    ["haven-vanguard", "Haven Vanguard", "#6f8796", "Haven-01 issue plate, handed out the night the first seal broke.", "KINETIC", ["First Night", { resist: 0.06 }], ["The First War", { resist: 0.06, weaponDamage: 0.06 }], ["chapter"], null, "medium"],
+    ["sealbreaker", "Sealbreaker", "#c0502a", "Scorched field kit from the war beyond the seal.", "THERMAL", ["Burning Sky", { weaponDamage: 0.07 }], ["Second Boundary", { weaponDamage: 0.08, resist: 0.05 }], ["chapter"], null, "heavy"],
+    ["fallen-echo", "Fallen Echo", "#8a8fa0", "Grey mourning plate stitched with the names of the fallen.", "ARC", ["Borrowed Voices", { abilityRecharge: 0.07 }], ["The Keeper's Debt", { abilityRecharge: 0.08, regen: 0.8 }], ["chapter"], null, "stealth"],
+    ["fifth-signal", "Fifth Signal", "#41e6ff", "Signal-corps armour that hums on the Fifth Signal's frequency.", "ARC", ["Listening", { abilityRecharge: 0.08 }], ["The Sixth Authority", { abilityRecharge: 0.1, weaponDamage: 0.05 }], ["chapter"], null, "tech"],
+    ["deep-listener", "Deep Listener", "#1f8fa8", "Thalassian pressure armour from the voice beneath the sea.", "CRYO", ["The Silent Deep", { resist: 0.07 }], ["The Right to Choose", { resist: 0.06, regen: 1 }], ["chapter"], null, "medium"],
+    ["accord-warden", "Accord Warden", "#d8c070", "The armour of those who would not let the Authority be owned.", "KINETIC", ["The Original Accord", { resist: 0.07, weaponDamage: 0.04 }], ["The Five Must Answer", { weaponDamage: 0.08, resist: 0.06 }], ["chapter"], null, "royal"],
+    ["sixth-channel", "Sixth Channel", "#9a6aff", "Unwritten plate that carries the Sixth Channel's light.", "ARC", ["Unwritten", { moveSpeed: 0.06 }], ["What Remains Connected", { abilityRecharge: 0.08, moveSpeed: 0.05 }], ["chapter"], null, "reality"],
+    ["meridian-witness", "Meridian Witness", "#e8e6ff", "White witness armour from the archive of first contact.", "ARC", ["The Witness Gallery", { abilityRecharge: 0.08, resist: 0.04 }], ["The Chamber of the Unnamed", { abilityRecharge: 0.1, resist: 0.06 }], ["chapter"], null, "royal"],
+    ["keepers-succession", "Keeper's Succession", "#ffd27a", "The First Keeper's mantle, passed on in the Vault of Succession.", "ARC", ["Continuance", { regen: 1.2 }], ["The First Keeper", { regen: 1.2, abilityRecharge: 0.08 }], ["chapter"], null, "royal"],
+    ["last-witness", "Last Witness", "#15161c", "Null-black plate from the Dominion's edge. It remembers every name.", "ARC", ["The Null Expanse", { weaponDamage: 0.08, moveSpeed: 0.04 }], ["The Last Unnamed", { weaponDamage: 0.12, resist: 0.06 }], ["chapter"], null, "reality"],
   ] },
 };
 

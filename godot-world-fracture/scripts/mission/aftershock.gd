@@ -32,11 +32,19 @@ func _mission_done(mission: String, title: String) -> void:
 	var done: Array = _profile().get(_done_key(), [])
 	var gear := Gear.load_save()
 	var got := MissionWeapons.backfill(gear, done, Gear.operator_power(gear, int(Gear.profile_load().get("level", 1))))
-	if got.is_empty():
+	# a finished chapter's armour set and outfit (story_rewards.gd, Dec 25)
+	var p := Gear.profile_load()
+	p[_done_key()] = done
+	var chapter_lines := preload("res://scripts/mission/story_rewards.gd").backfill(p, gear)
+	if got.is_empty() and chapter_lines.is_empty():
 		return
 	Gear.save(gear)
+	if not chapter_lines.is_empty():
+		Gear.profile_save(p)
 	for it in got:
 		controls.toast("WEAPON · %s (%s, %d power)" % [String(it.name), String(it.rarity), int(it.power)])
+	for l in chapter_lines:
+		controls.toast(String(l))
 	Sound.sfx("confirm", -3.0)
 
 func _choice_key(mission: String) -> String:
