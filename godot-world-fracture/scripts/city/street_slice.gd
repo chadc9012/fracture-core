@@ -1919,8 +1919,8 @@ func _buildings() -> void:
 			var h: float = float(pick[1]) * _rng.randf_range(0.92, 1.1)
 			# Meshy models face +z; turning by -90 * side faces them across the street
 			var b := prop(String(pick[0]), h, Vector3(side * half, 0.0, z), -90.0 * side)
-			if b and night:
-				_night_facade(b)   # every street's buildings light their own windows at night (the realistic city, Nov 29)
+			if b:
+				_night_facade(b)   # rooms behind every window (interior_rooms.gdshaderinc), lit at night (Nov 29, Dec 25)
 			var width := 18.0
 			if b:
 				var size: Vector3 = b.get_meta("size")
@@ -1952,9 +1952,11 @@ func _night_facade(b: Node3D) -> void:
 			var src := m3.get_active_material(si) as StandardMaterial3D
 			if not src or not src.albedo_texture:
 				continue
-			if not _night_mats.has(src):
-				_night_mats[src] = _night_facade_material(src)
-			m3.set_surface_override_material(si, _night_mats[src])
+			var key := "%d|%s" % [src.get_instance_id(), night]
+			if not _night_mats.has(key):
+				_night_mats[key] = _night_facade_material(src)
+				(_night_mats[key] as ShaderMaterial).set_shader_parameter("night", 1.0 if night else 0.0)
+			m3.set_surface_override_material(si, _night_mats[key])
 
 static var _night_shader: Shader
 static func _night_facade_material(src: StandardMaterial3D) -> ShaderMaterial:
@@ -1962,6 +1964,8 @@ static func _night_facade_material(src: StandardMaterial3D) -> ShaderMaterial:
 		_night_shader = Shader.new()
 		_night_shader.code = """
 shader_type spatial;
+#include "res://shaders/interior_rooms.gdshaderinc"
+uniform float night = 1.0;
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D orm_tex : hint_default_white, filter_linear_mipmap, repeat_enable;
@@ -1974,8 +1978,10 @@ void vertex() { wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; wn = normalize((M
 float h21(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 9137.7); }
 void fragment() {
 	vec3 a = texture(albedo_tex, UV).rgb;
-	float l = dot(a, vec3(0.3, 0.59, 0.11));
-	float mx = max(a.r, max(a.g, a.b)), mn = min(a.r, min(a.g, a.b));
+	// what is glass is read off a blurred copy (three mips down): read pixel by pixel the panes came out as static
+	vec3 ab = texture(albedo_tex, UV, 3.0).rgb;
+	float l = dot(ab, vec3(0.3, 0.59, 0.11));
+	float mx = max(ab.r, max(ab.g, ab.b)), mn = min(ab.r, min(ab.g, ab.b));
 	float s = (mx - mn) / (mx + 1e-4);
 	float upright = 1.0 - smoothstep(0.35, 0.6, abs(wn.y));
 	float glass = smoothstep(0.16, 0.08, s) * smoothstep(0.14, 0.22, l) * smoothstep(0.6, 0.45, l) * upright;
@@ -1995,8 +2001,18 @@ void fragment() {
 	frame = clamp(frame, 0.0, 1.0) * smoothstep(0.06, 0.1, f.y) * smoothstep(0.9, 0.86, f.y);
 	float blind = step(0.7, h21(cell + 3.3)) * smoothstep(0.62, 0.6, f.y) * 0.0 + (1.0 - step(0.7, h21(cell + 3.3)) * step(f.y, 0.55) * 0.75);
 	float inside = mix(0.55, 1.0, smoothstep(0.1, 0.85, f.y)) * blind;
-	ALBEDO = a * mix(wall, 0.18, glass);
-	EMISSION = lamp * glass * on * frame * inside * (0.7 + 0.8 * h21(cell + 7.1));
+	// the rooms behind the glass (interior_rooms.gdshaderinc, owner Dec 25 17:47: GTA 5's interior mapping) — by day
+	// dim rooms behind a reflective pane, by night lit rooms (30% dark), curtains and blinds
+	vec3 room;
+	vec3 glow;
+	float cover;
+	// soft (two mips down, light curtains): the model's own window frames do not line up with the room grid, so the
+	// rooms read as depth and light behind the glass rather than as furniture cut by mullions
+	interior_world(wpos, wn, CAMERA_POSITION_WORLD, vec2(2.8, 3.4), 4.5, 0.0, night, 0.0, TIME, 2.0, 0.35, room, glow, cover);
+	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);
+	float refl = clamp(mix(0.18, 1.0, fres) * 0.7, 0.0, 1.0) * mix(1.0, 0.45, night);
+	ALBEDO = mix(a * mix(1.0, wall, night), a * mix(0.25, 0.6, refl), glass);
+	EMISSION = (room + glow) * glass * (1.0 - refl * 0.7);
 	ROUGHNESS = has_orm ? texture(orm_tex, UV).g : 0.7;
 	ROUGHNESS = mix(ROUGHNESS, 0.12, glass);
 	METALLIC = has_orm ? texture(orm_tex, UV).b : 0.0;
@@ -2005,6 +2021,8 @@ void fragment() {
 """
 	var m := ShaderMaterial.new()
 	m.shader = _night_shader
+	m.set_shader_parameter("room_atlas", preload("res://textures/interior_atlas.png"))
+	m.set_shader_parameter("room_mask", preload("res://textures/interior_atlas_mask.png"))
 	m.set_shader_parameter("albedo_tex", src.albedo_texture)
 	if src.normal_enabled and src.normal_texture:
 		m.set_shader_parameter("normal_tex", src.normal_texture)
