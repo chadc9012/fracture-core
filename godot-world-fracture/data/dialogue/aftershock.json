@@ -100,7 +100,17 @@
   "100-the-unnamed-executor": "archive-warden",
   "101-the-route-custodian": "outer-seal-guardian",
   "102-the-observatory-watcher": "relay-guardian",
-  "103-the-succession-arbiter": "archive-warden"
+  "103-the-succession-arbiter": "archive-warden",
+  "104-the-continuance-guardian": "outer-seal-guardian",
+  "105-the-receiver-warden": "relay-guardian",
+  "106-the-council-adjudicator": "archive-warden",
+  "108-the-regency-marshal": "fracture-guardian",
+  "109-the-identity-enforcer": "ascendant-construct",
+  "110-the-credential-collector": "colossus",
+  "111-the-custody-executor": "watcher-sentinel",
+  "113-the-dominion-breaker": "outer-seal-guardian",
+  "114-the-namekeeper": "relay-guardian",
+  "115-the-assembly-arbiter": "archive-warden"
  },
  "source": "The owner's Chapter 1 screenplays (Nov 22), Missions 2–7, every spoken line verbatim in the script's order (tools/campaign/aftershock.py); Missions 8 onward from tools/campaign/story/ch*.py. Mission 1 is Mission 01 (scripts/mission/mission_01.gd).",
  "missions": [
@@ -15578,6 +15588,1374 @@
       "A103_025",
       "A103_026",
       "A103_027"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "104",
+   "title": "The Continuance Engine",
+   "region": "Farther Reach — Continuance Engine",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    9,
+    "The First Keeper"
+   ],
+   "chapters": [
+    {
+     "id": "A104A",
+     "title": "The Continuance Engine",
+     "location": "FARTHER REACH — CONTINUANCE ENGINE",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "the_continuance_engine",
+     "open": [
+      "A104_001",
+      "A104_002",
+      "A104_003",
+      "A104_004",
+      "A104_005",
+      "A104_006",
+      "A104_007",
+      "A104_008"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A104B",
+     "title": "Enter the Engine",
+     "location": "FARTHER REACH — CONTINUANCE ENGINE",
+     "kind": "reach",
+     "to": "sr-fracture",
+     "label": "Enter the engine",
+     "music": "enter_the_engine",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A104C",
+     "title": "Recover the Maintenance Protocol",
+     "location": "FARTHER REACH — CONTINUANCE ENGINE",
+     "kind": "trace",
+     "to": "sr-echo",
+     "label": "Recover the maintenance protocol",
+     "music": "recover_the_maintenance_prot",
+     "open": [],
+     "close": [
+      "A104_009",
+      "A104_010",
+      "A104_011"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A104D",
+     "title": "Investigate the Unauthorized Command",
+     "location": "FARTHER REACH — CONTINUANCE ENGINE",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Investigate the unauthorized command",
+     "music": "investigate_the_unauthorized",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A104E",
+     "title": "Stabilize the Engine",
+     "location": "FARTHER REACH — CONTINUANCE ENGINE",
+     "kind": "trace",
+     "to": "sr-spire",
+     "label": "Stabilize the engine",
+     "music": "stabilize_the_engine",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A104F",
+     "title": "The Continuance Guardian",
+     "location": "FARTHER REACH — CONTINUANCE ENGINE",
+     "kind": "boss",
+     "boss": "104-the-continuance-guardian",
+     "boss_name": "The Continuance Guardian",
+     "label": "Defeat The Continuance Guardian",
+     "music": "the_continuance_guardian",
+     "open": [],
+     "close": [
+      "A104_012",
+      "A104_013",
+      "A104_014"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A104G",
+     "title": "The Continuance Engine: Aftermath",
+     "location": "FARTHER REACH — CONTINUANCE ENGINE",
+     "kind": "cutscene",
+     "music": "the_continuance_engine_after",
+     "open": [
+      "A104_015",
+      "A104_016",
+      "A104_017",
+      "A104_018",
+      "A104_019"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "105",
+   "title": "The Receiver",
+   "region": "Farther Reach — The Receiver",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    9,
+    "The First Keeper"
+   ],
+   "chapters": [
+    {
+     "id": "A105A",
+     "title": "The Receiver",
+     "location": "FARTHER REACH — THE RECEIVER",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "the_receiver",
+     "open": [
+      "A105_001",
+      "A105_002",
+      "A105_003",
+      "A105_004",
+      "A105_005",
+      "A105_006",
+      "A105_007"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A105B",
+     "title": "Restore the Signal Index",
+     "location": "FARTHER REACH — THE RECEIVER",
+     "kind": "hack",
+     "to": "sr-fracture",
+     "amount": 3,
+     "label": "Restore the signal index",
+     "music": "restore_the_signal_index",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A105C",
+     "title": "Compare the Reports",
+     "location": "FARTHER REACH — THE RECEIVER",
+     "kind": "trace",
+     "to": "sr-echo",
+     "label": "Compare the reports",
+     "music": "compare_the_reports",
+     "open": [],
+     "close": [
+      "A105_008",
+      "A105_009"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A105D",
+     "title": "Enter the Monitoring Chamber",
+     "location": "FARTHER REACH — THE RECEIVER",
+     "kind": "reach",
+     "to": "sr-vault",
+     "label": "Enter the monitoring chamber",
+     "music": "enter_the_monitoring_chamber",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A105E",
+     "title": "Prevent Record Destruction",
+     "location": "FARTHER REACH — THE RECEIVER",
+     "kind": "trace",
+     "to": "sr-spire",
+     "label": "Prevent record destruction",
+     "music": "prevent_record_destruction",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A105F",
+     "title": "The Receiver Warden",
+     "location": "FARTHER REACH — THE RECEIVER",
+     "kind": "boss",
+     "boss": "105-the-receiver-warden",
+     "boss_name": "The Receiver Warden",
+     "label": "Defeat The Receiver Warden",
+     "music": "the_receiver_warden",
+     "open": [],
+     "close": [
+      "A105_010",
+      "A105_011",
+      "A105_012",
+      "A105_013",
+      "A105_014"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A105G",
+     "title": "The Receiver: Aftermath",
+     "location": "FARTHER REACH — THE RECEIVER",
+     "kind": "cutscene",
+     "music": "the_receiver_aftermath",
+     "open": [
+      "A105_015",
+      "A105_016",
+      "A105_017",
+      "A105_018",
+      "A105_019"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "106",
+   "title": "The Closed Council",
+   "region": "Farther Reach — The Closed Council",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    9,
+    "The First Keeper"
+   ],
+   "chapters": [
+    {
+     "id": "A106A",
+     "title": "The Closed Council",
+     "location": "FARTHER REACH — THE CLOSED COUNCIL",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "the_closed_council",
+     "open": [
+      "A106_001",
+      "A106_002",
+      "A106_003",
+      "A106_004",
+      "A106_005",
+      "A106_006",
+      "A106_007"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A106B",
+     "title": "Enter the Restricted Council Archive",
+     "location": "FARTHER REACH — THE CLOSED COUNCIL",
+     "kind": "reach",
+     "to": "sr-fracture",
+     "label": "Enter the restricted council archive",
+     "music": "enter_the_restricted_council",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A106C",
+     "title": "Recover the Council Mandate",
+     "location": "FARTHER REACH — THE CLOSED COUNCIL",
+     "kind": "trace",
+     "to": "sr-echo",
+     "label": "Recover the council mandate",
+     "music": "recover_the_council_mandate",
+     "open": [],
+     "close": [
+      "A106_008",
+      "A106_009"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A106D",
+     "title": "Investigate the Succession Interference",
+     "location": "FARTHER REACH — THE CLOSED COUNCIL",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Investigate the succession interference",
+     "music": "investigate_the_succession_i",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A106E",
+     "title": "Defend the Council Records",
+     "location": "FARTHER REACH — THE CLOSED COUNCIL",
+     "kind": "survive",
+     "to": "sr-spire",
+     "amount": 70,
+     "label": "Defend the council records",
+     "music": "defend_the_council_records",
+     "open": [],
+     "close": [],
+     "stage": "street_battle"
+    },
+    {
+     "id": "A106F",
+     "title": "The Council Adjudicator",
+     "location": "FARTHER REACH — THE CLOSED COUNCIL",
+     "kind": "boss",
+     "boss": "106-the-council-adjudicator",
+     "boss_name": "The Council Adjudicator",
+     "label": "Defeat The Council Adjudicator",
+     "music": "the_council_adjudicator",
+     "open": [],
+     "close": [
+      "A106_010",
+      "A106_011",
+      "A106_012",
+      "A106_013",
+      "A106_014"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A106G",
+     "title": "Major Revelation",
+     "location": "FARTHER REACH — THE CLOSED COUNCIL",
+     "kind": "cutscene",
+     "music": "major_revelation",
+     "open": [
+      "A106_015",
+      "A106_016",
+      "A106_017",
+      "A106_018",
+      "A106_019",
+      "A106_020",
+      "A106_021",
+      "A106_022",
+      "A106_023",
+      "A106_024",
+      "A106_025"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "107",
+   "title": "The Authority Archive",
+   "region": "Farther Reach — Authority Archive",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    9,
+    "The First Keeper"
+   ],
+   "chapters": [
+    {
+     "id": "A107A",
+     "title": "The Authority Archive",
+     "location": "FARTHER REACH — AUTHORITY ARCHIVE",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "the_authority_archive",
+     "open": [
+      "A107_001",
+      "A107_002",
+      "A107_003",
+      "A107_004",
+      "A107_005",
+      "A107_006"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A107B",
+     "title": "Enter the Authorization Repository",
+     "location": "FARTHER REACH — AUTHORITY ARCHIVE",
+     "kind": "reach",
+     "to": "sr-fracture",
+     "label": "Enter the authorization repository",
+     "music": "enter_the_authorization_repo",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A107C",
+     "title": "Recover the Council Submission",
+     "location": "FARTHER REACH — AUTHORITY ARCHIVE",
+     "kind": "trace",
+     "to": "sr-echo",
+     "label": "Recover the council submission",
+     "music": "recover_the_council_submissi",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A107D",
+     "title": "Trace the Approval Signature",
+     "location": "FARTHER REACH — AUTHORITY ARCHIVE",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Trace the approval signature",
+     "music": "trace_the_approval_signature",
+     "open": [],
+     "close": [
+      "A107_007",
+      "A107_008",
+      "A107_009"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A107E",
+     "title": "Prevent the Archive Purge",
+     "location": "FARTHER REACH — AUTHORITY ARCHIVE",
+     "kind": "trace",
+     "to": "sr-spire",
+     "label": "Prevent the archive purge",
+     "music": "prevent_the_archive_purge",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A107F",
+     "title": "Phase 3: The Matching Signature",
+     "location": "FARTHER REACH — AUTHORITY ARCHIVE",
+     "kind": "cutscene",
+     "music": "phase_3_the_matching_signatu",
+     "open": [
+      "A107_010",
+      "A107_011",
+      "A107_012",
+      "A107_013",
+      "A107_014",
+      "A107_015",
+      "A107_016",
+      "A107_017",
+      "A107_018",
+      "A107_019"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "108",
+   "title": "The Seat of Regency",
+   "region": "Farther Reach — Seat of Regency",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    9,
+    "The First Keeper"
+   ],
+   "chapters": [
+    {
+     "id": "A108A",
+     "title": "The Seat of Regency",
+     "location": "FARTHER REACH — SEAT OF REGENCY",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "the_seat_of_regency",
+     "open": [
+      "A108_001",
+      "A108_002",
+      "A108_003",
+      "A108_004",
+      "A108_005"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A108B",
+     "title": "Breach the Outer Defenses",
+     "location": "FARTHER REACH — SEAT OF REGENCY",
+     "kind": "survive",
+     "to": "sr-fracture",
+     "amount": 70,
+     "label": "Breach the outer defenses",
+     "music": "breach_the_outer_defenses",
+     "open": [],
+     "close": [],
+     "stage": "street_battle"
+    },
+    {
+     "id": "A108C",
+     "title": "Recover the Original Regency Mandate",
+     "location": "FARTHER REACH — SEAT OF REGENCY",
+     "kind": "trace",
+     "to": "sr-echo",
+     "label": "Recover the original regency mandate",
+     "music": "recover_the_original_regency",
+     "open": [],
+     "close": [
+      "A108_006",
+      "A108_007"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A108D",
+     "title": "Investigate the Amended Mandate",
+     "location": "FARTHER REACH — SEAT OF REGENCY",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Investigate the amended mandate",
+     "music": "investigate_the_amended_mand",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A108E",
+     "title": "Reach the Central Command Chamber",
+     "location": "FARTHER REACH — SEAT OF REGENCY",
+     "kind": "reach",
+     "to": "sr-spire",
+     "label": "Reach the central command chamber",
+     "music": "reach_the_central_command_ch",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A108F",
+     "title": "The Regency Marshal",
+     "location": "FARTHER REACH — SEAT OF REGENCY",
+     "kind": "boss",
+     "boss": "108-the-regency-marshal",
+     "boss_name": "The Regency Marshal",
+     "label": "Defeat The Regency Marshal",
+     "music": "the_regency_marshal",
+     "open": [],
+     "close": [
+      "A108_008",
+      "A108_009",
+      "A108_010",
+      "A108_011",
+      "A108_012"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A108G",
+     "title": "The Regent Refused to Relinquish Authority",
+     "location": "FARTHER REACH — SEAT OF REGENCY",
+     "kind": "cutscene",
+     "music": "the_regent_refused_to_relinq",
+     "open": [
+      "A108_013",
+      "A108_014",
+      "A108_015",
+      "A108_016",
+      "A108_017",
+      "A108_018",
+      "A108_019",
+      "A108_020",
+      "A108_021"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "109",
+   "title": "The Regent's Witness",
+   "region": "Farther Reach — The Regent's Witness",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    9,
+    "The First Keeper"
+   ],
+   "chapters": [
+    {
+     "id": "A109A",
+     "title": "The Last Observer",
+     "location": "FARTHER REACH — THE REGENT'S WITNESS",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "the_last_observer",
+     "open": [
+      "A109_001",
+      "A109_002",
+      "A109_003",
+      "A109_004",
+      "A109_005",
+      "A109_006",
+      "A109_007",
+      "A109_008"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A109B",
+     "title": "Recover the Regent's Original Identity Record",
+     "location": "FARTHER REACH — THE REGENT'S WITNESS",
+     "kind": "trace",
+     "to": "sr-fracture",
+     "label": "Recover the Regent's original identity record",
+     "music": "recover_the_regent_s_origina",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A109C",
+     "title": "Recover the Regent's Private Correspondence",
+     "location": "FARTHER REACH — THE REGENT'S WITNESS",
+     "kind": "trace",
+     "to": "sr-echo",
+     "label": "Recover the Regent's private correspondence",
+     "music": "recover_the_regent_s_private",
+     "open": [],
+     "close": [
+      "A109_009",
+      "A109_010",
+      "A109_011",
+      "A109_012",
+      "A109_013"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A109D",
+     "title": "Defend the Witness Facility",
+     "location": "FARTHER REACH — THE REGENT'S WITNESS",
+     "kind": "survive",
+     "to": "sr-vault",
+     "amount": 70,
+     "label": "Defend the witness facility",
+     "music": "defend_the_witness_facility",
+     "open": [],
+     "close": [],
+     "stage": "street_battle"
+    },
+    {
+     "id": "A109E",
+     "title": "The Identity Enforcer",
+     "location": "FARTHER REACH — THE REGENT'S WITNESS",
+     "kind": "boss",
+     "boss": "109-the-identity-enforcer",
+     "boss_name": "The Identity Enforcer",
+     "label": "Defeat The Identity Enforcer",
+     "music": "the_identity_enforcer",
+     "open": [],
+     "close": [
+      "A109_014",
+      "A109_015",
+      "A109_016",
+      "A109_017"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A109F",
+     "title": "The Regent Disappeared",
+     "location": "FARTHER REACH — THE REGENT'S WITNESS",
+     "kind": "cutscene",
+     "music": "the_regent_disappeared",
+     "open": [
+      "A109_018",
+      "A109_019",
+      "A109_020",
+      "A109_021",
+      "A109_022",
+      "A109_023",
+      "A109_024",
+      "A109_025",
+      "A109_026",
+      "A109_027",
+      "A109_028",
+      "A109_029",
+      "A109_030"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "110",
+   "title": "The Place of Withdrawal",
+   "region": "Farther Reach — The Place of Withdrawal",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    9,
+    "The First Keeper"
+   ],
+   "chapters": [
+    {
+     "id": "A110A",
+     "title": "The Place of Withdrawal",
+     "location": "FARTHER REACH — THE PLACE OF WITHDRAWAL",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "the_place_of_withdrawal",
+     "open": [
+      "A110_001",
+      "A110_002",
+      "A110_003",
+      "A110_004",
+      "A110_005"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A110B",
+     "title": "Follow the Regent’s Personal Trail",
+     "location": "FARTHER REACH — THE PLACE OF WITHDRAWAL",
+     "kind": "reach",
+     "to": "sr-fracture",
+     "label": "Follow the Regent’s personal trail",
+     "music": "follow_the_regent_s_personal",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A110C",
+     "title": "Recover the Departure Records",
+     "location": "FARTHER REACH — THE PLACE OF WITHDRAWAL",
+     "kind": "trace",
+     "to": "sr-echo",
+     "label": "Recover the departure records",
+     "music": "recover_the_departure_record",
+     "open": [],
+     "close": [
+      "A110_006",
+      "A110_007",
+      "A110_008"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A110D",
+     "title": "Descend Into the Withdrawal Shelter",
+     "location": "FARTHER REACH — THE PLACE OF WITHDRAWAL",
+     "kind": "reach",
+     "to": "sr-vault",
+     "label": "Descend into the withdrawal shelter",
+     "music": "descend_into_the_withdrawal",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A110E",
+     "title": "The Credential Collector",
+     "location": "FARTHER REACH — THE PLACE OF WITHDRAWAL",
+     "kind": "boss",
+     "boss": "110-the-credential-collector",
+     "boss_name": "The Credential Collector",
+     "label": "Defeat The Credential Collector",
+     "music": "the_credential_collector",
+     "open": [],
+     "close": [
+      "A110_009",
+      "A110_010",
+      "A110_011",
+      "A110_012",
+      "A110_013"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A110F",
+     "title": "Major Discovery",
+     "location": "FARTHER REACH — THE PLACE OF WITHDRAWAL",
+     "kind": "cutscene",
+     "music": "major_discovery",
+     "open": [
+      "A110_014",
+      "A110_015",
+      "A110_016"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "111",
+   "title": "The Chamber of Custody",
+   "region": "Farther Reach — The Chamber of Custody",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    9,
+    "The First Keeper"
+   ],
+   "chapters": [
+    {
+     "id": "A111A",
+     "title": "The Chamber of Custody",
+     "location": "FARTHER REACH — THE CHAMBER OF CUSTODY",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "the_chamber_of_custody",
+     "open": [
+      "A111_001",
+      "A111_002",
+      "A111_003"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A111B",
+     "title": "Search the Custody Records",
+     "location": "FARTHER REACH — THE CHAMBER OF CUSTODY",
+     "kind": "trace",
+     "to": "sr-fracture",
+     "label": "Search the custody records",
+     "music": "search_the_custody_records",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A111C",
+     "title": "Locate the Regent",
+     "location": "FARTHER REACH — THE CHAMBER OF CUSTODY",
+     "kind": "trace",
+     "to": "sr-echo",
+     "label": "Locate the Regent",
+     "music": "locate_the_regent",
+     "open": [],
+     "close": [
+      "A111_004",
+      "A111_005",
+      "A111_006",
+      "A111_007",
+      "A111_008"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A111D",
+     "title": "Recover the First Keeper’s Final Objection",
+     "location": "FARTHER REACH — THE CHAMBER OF CUSTODY",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Recover the First Keeper’s final objection",
+     "music": "recover_the_first_keeper_s_f",
+     "open": [],
+     "close": [
+      "A111_009",
+      "A111_010",
+      "A111_011",
+      "A111_012",
+      "A111_013"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A111E",
+     "title": "The Custody Executor",
+     "location": "FARTHER REACH — THE CHAMBER OF CUSTODY",
+     "kind": "boss",
+     "boss": "111-the-custody-executor",
+     "boss_name": "The Custody Executor",
+     "label": "Defeat The Custody Executor",
+     "music": "the_custody_executor",
+     "open": [],
+     "close": [
+      "A111_014",
+      "A111_015",
+      "A111_016",
+      "A111_017"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A111F",
+     "title": "Major Revelation",
+     "location": "FARTHER REACH — THE CHAMBER OF CUSTODY",
+     "kind": "cutscene",
+     "music": "major_revelation",
+     "open": [
+      "A111_018",
+      "A111_019",
+      "A111_020",
+      "A111_021"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "112",
+   "title": "The First Keeper",
+   "region": "Farther Reach — The First Keeper’s Final Station",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    9,
+    "The First Keeper"
+   ],
+   "chapters": [
+    {
+     "id": "A112A",
+     "title": "The First Keeper",
+     "location": "FARTHER REACH — THE FIRST KEEPER’S FINAL STATION",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "the_first_keeper",
+     "open": [
+      "A112_001",
+      "A112_002",
+      "A112_003",
+      "A112_004",
+      "A112_005",
+      "A112_006"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A112B",
+     "title": "Restore the Succession Record",
+     "location": "FARTHER REACH — THE FIRST KEEPER’S FINAL STATION",
+     "kind": "hack",
+     "to": "sr-fracture",
+     "amount": 3,
+     "label": "Restore the succession record",
+     "music": "restore_the_succession_recor",
+     "open": [],
+     "close": [
+      "A112_007"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A112C",
+     "title": "Investigate the Unfinished Succession",
+     "location": "FARTHER REACH — THE FIRST KEEPER’S FINAL STATION",
+     "kind": "trace",
+     "to": "sr-echo",
+     "label": "Investigate the unfinished succession",
+     "music": "investigate_the_unfinished_s",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A112D",
+     "title": "Defend the Final Station",
+     "location": "FARTHER REACH — THE FIRST KEEPER’S FINAL STATION",
+     "kind": "survive",
+     "to": "sr-vault",
+     "amount": 70,
+     "label": "Defend the Final Station",
+     "music": "defend_the_final_station",
+     "open": [],
+     "close": [],
+     "stage": "street_battle"
+    },
+    {
+     "id": "A112E",
+     "title": "The Authority Reveals Itself",
+     "location": "FARTHER REACH — THE FIRST KEEPER’S FINAL STATION",
+     "kind": "cutscene",
+     "music": "the_authority_reveals_itself",
+     "open": [
+      "A112_008",
+      "A112_009",
+      "A112_010",
+      "A112_011",
+      "A112_012",
+      "A112_013",
+      "A112_014",
+      "A112_015",
+      "A112_016",
+      "A112_017",
+      "A112_018",
+      "A112_019"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "113",
+   "title": "The Dominion's Edge",
+   "region": "Farther Reach — Dominion Frontier",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    10,
+    "The Dominion of the Unnamed"
+   ],
+   "chapters": [
+    {
+     "id": "A113A",
+     "title": "The Dominion's Edge",
+     "location": "FARTHER REACH — DOMINION FRONTIER",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "the_dominion_s_edge",
+     "open": [
+      "A113_001",
+      "A113_002",
+      "A113_003",
+      "A113_004",
+      "A113_005",
+      "A113_006",
+      "A113_007"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A113B",
+     "title": "Cross the Frontier",
+     "location": "FARTHER REACH — DOMINION FRONTIER",
+     "kind": "reach",
+     "to": "sr-fracture",
+     "label": "Cross the frontier",
+     "music": "cross_the_frontier",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A113C",
+     "title": "Defend the Settlement Entrance",
+     "location": "FARTHER REACH — DOMINION FRONTIER",
+     "kind": "survive",
+     "to": "sr-echo",
+     "amount": 70,
+     "label": "Defend the settlement entrance",
+     "music": "defend_the_settlement_entran",
+     "open": [],
+     "close": [],
+     "stage": "street_battle"
+    },
+    {
+     "id": "A113D",
+     "title": "Meet the Dominion's Representative",
+     "location": "FARTHER REACH — DOMINION FRONTIER",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Meet the Dominion's representative",
+     "music": "meet_the_dominion_s_represen",
+     "open": [],
+     "close": [
+      "A113_008",
+      "A113_009",
+      "A113_010",
+      "A113_011",
+      "A113_012",
+      "A113_013",
+      "A113_014"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A113E",
+     "title": "Recover the Frontier Incident Record",
+     "location": "FARTHER REACH — DOMINION FRONTIER",
+     "kind": "trace",
+     "to": "sr-spire",
+     "label": "Recover the frontier incident record",
+     "music": "recover_the_frontier_inciden",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A113F",
+     "title": "The Dominion Breaker",
+     "location": "FARTHER REACH — DOMINION FRONTIER",
+     "kind": "boss",
+     "boss": "113-the-dominion-breaker",
+     "boss_name": "The Dominion Breaker",
+     "label": "Defeat The Dominion Breaker",
+     "music": "the_dominion_breaker",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A113G",
+     "title": "The Dominion's Edge: Aftermath",
+     "location": "FARTHER REACH — DOMINION FRONTIER",
+     "kind": "cutscene",
+     "music": "the_dominion_s_edge_aftermat",
+     "open": [
+      "A113_015",
+      "A113_016",
+      "A113_017",
+      "A113_018",
+      "A113_019"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "114",
+   "title": "The Names We Abandoned",
+   "region": "Dominion — The Nameless Quarter",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    10,
+    "The Dominion of the Unnamed"
+   ],
+   "chapters": [
+    {
+     "id": "A114A",
+     "title": "The Names We Abandoned",
+     "location": "DOMINION — THE NAMELESS QUARTER",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "the_names_we_abandoned",
+     "open": [
+      "A114_001",
+      "A114_002",
+      "A114_003",
+      "A114_004",
+      "A114_005",
+      "A114_006",
+      "A114_007"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A114B",
+     "title": "Investigate the Identity Stations",
+     "location": "DOMINION — THE NAMELESS QUARTER",
+     "kind": "trace",
+     "to": "sr-fracture",
+     "label": "Investigate the identity stations",
+     "music": "investigate_the_identity_sta",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A114C",
+     "title": "Help Recover the Community Archive",
+     "location": "DOMINION — THE NAMELESS QUARTER",
+     "kind": "trace",
+     "to": "sr-echo",
+     "label": "Help recover the community archive",
+     "music": "help_recover_the_community_a",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A114D",
+     "title": "Defend the Archive Keepers",
+     "location": "DOMINION — THE NAMELESS QUARTER",
+     "kind": "survive",
+     "to": "sr-vault",
+     "amount": 70,
+     "label": "Defend the archive keepers",
+     "music": "defend_the_archive_keepers",
+     "open": [],
+     "close": [],
+     "stage": "street_battle"
+    },
+    {
+     "id": "A114E",
+     "title": "Reconstruct the Removal Decision",
+     "location": "DOMINION — THE NAMELESS QUARTER",
+     "kind": "hack",
+     "to": "sr-spire",
+     "amount": 3,
+     "label": "Reconstruct the removal decision",
+     "music": "reconstruct_the_removal_deci",
+     "open": [],
+     "close": [
+      "A114_008",
+      "A114_009"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A114F",
+     "title": "The Namekeeper",
+     "location": "DOMINION — THE NAMELESS QUARTER",
+     "kind": "boss",
+     "boss": "114-the-namekeeper",
+     "boss_name": "The Namekeeper",
+     "label": "Defeat The Namekeeper",
+     "music": "the_namekeeper",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A114G",
+     "title": "The Names We Abandoned: Aftermath",
+     "location": "DOMINION — THE NAMELESS QUARTER",
+     "kind": "cutscene",
+     "music": "the_names_we_abandoned_after",
+     "open": [
+      "A114_010",
+      "A114_011",
+      "A114_012",
+      "A114_013",
+      "A114_014"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "115",
+   "title": "The Unnamed Assembly",
+   "region": "Dominion — The Unnamed Assembly",
+   "world": "shattered-reefs",
+   "beat": "From the owner's script",
+   "chapter": [
+    10,
+    "The Dominion of the Unnamed"
+   ],
+   "chapters": [
+    {
+     "id": "A115A",
+     "title": "The Unnamed Assembly",
+     "location": "DOMINION — THE UNNAMED ASSEMBLY",
+     "kind": "cutscene",
+     "start": "sr-drift",
+     "music": "the_unnamed_assembly",
+     "open": [
+      "A115_001",
+      "A115_002",
+      "A115_003",
+      "A115_004",
+      "A115_005",
+      "A115_006"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A115B",
+     "title": "Activate the Five Known Positions",
+     "location": "DOMINION — THE UNNAMED ASSEMBLY",
+     "kind": "hack",
+     "to": "sr-fracture",
+     "amount": 3,
+     "label": "Activate the five known positions",
+     "music": "activate_the_five_known_posi",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A115C",
+     "title": "Restore the Sixth Position",
+     "location": "DOMINION — THE UNNAMED ASSEMBLY",
+     "kind": "hack",
+     "to": "sr-echo",
+     "amount": 3,
+     "label": "Restore the sixth position",
+     "music": "restore_the_sixth_position",
+     "open": [],
+     "close": [],
+     "stage": "chamber"
+    },
+    {
+     "id": "A115D",
+     "title": "Recover the Withheld Statement",
+     "location": "DOMINION — THE UNNAMED ASSEMBLY",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Recover the withheld statement",
+     "music": "recover_the_withheld_stateme",
+     "open": [],
+     "close": [
+      "A115_007",
+      "A115_008",
+      "A115_009"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A115E",
+     "title": "Survive the Assembly Defense",
+     "location": "DOMINION — THE UNNAMED ASSEMBLY",
+     "kind": "survive",
+     "to": "sr-spire",
+     "amount": 70,
+     "label": "Survive the assembly defense",
+     "music": "survive_the_assembly_defense",
+     "open": [],
+     "close": [],
+     "stage": "street_battle"
+    },
+    {
+     "id": "A115F",
+     "title": "The Assembly Arbiter",
+     "location": "DOMINION — THE UNNAMED ASSEMBLY",
+     "kind": "boss",
+     "boss": "115-the-assembly-arbiter",
+     "boss_name": "The Assembly Arbiter",
+     "label": "Defeat The Assembly Arbiter",
+     "music": "the_assembly_arbiter",
+     "open": [],
+     "close": [
+      "A115_010",
+      "A115_011",
+      "A115_012",
+      "A115_013",
+      "A115_014"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A115G",
+     "title": "The Record that Survived",
+     "location": "DOMINION — THE UNNAMED ASSEMBLY",
+     "kind": "cutscene",
+     "music": "the_record_that_survived",
+     "open": [
+      "A115_015",
+      "A115_016",
+      "A115_017",
+      "A115_018",
+      "A115_019",
+      "A115_020",
+      "A115_021",
+      "A115_022",
+      "A115_023"
      ],
      "close": [],
      "stage": "memory"
@@ -46347,6 +47725,1476 @@
    "mission": "103",
    "speaker": "PLAYER",
    "text": "Then we find out what's running it."
+  },
+  {
+   "id": "A104_001",
+   "mission": "104",
+   "speaker": "NOVA",
+   "text": "The engine is active. Its maintenance cycle has not stopped."
+  },
+  {
+   "id": "A104_002",
+   "mission": "104",
+   "speaker": "PLAYER",
+   "text": "Can you identify who's controlling it?"
+  },
+  {
+   "id": "A104_003",
+   "mission": "104",
+   "speaker": "NOVA",
+   "text": "No external controller is currently detectable."
+  },
+  {
+   "id": "A104_004",
+   "mission": "104",
+   "speaker": "KADE",
+   "text": "Don't shut it down until we understand what it supports."
+  },
+  {
+   "id": "A104_005",
+   "mission": "104",
+   "speaker": "PLAYER",
+   "text": "I wasn't planning to."
+  },
+  {
+   "id": "A104_006",
+   "mission": "104",
+   "speaker": "THIRD UNKNOWN VOICE",
+   "text": "The Keeper did not leave the boundary unattended."
+  },
+  {
+   "id": "A104_007",
+   "mission": "104",
+   "speaker": "PLAYER",
+   "text": "Then tell me who took over."
+  },
+  {
+   "id": "A104_008",
+   "mission": "104",
+   "speaker": "THIRD UNKNOWN VOICE",
+   "text": "The Keeper left a process, not a successor."
+  },
+  {
+   "id": "A104_009",
+   "mission": "104",
+   "speaker": "NOVA",
+   "text": "The engine was built to maintain an existing condition."
+  },
+  {
+   "id": "A104_010",
+   "mission": "104",
+   "speaker": "PLAYER",
+   "text": "Not to decide whether the boundary should exist."
+  },
+  {
+   "id": "A104_011",
+   "mission": "104",
+   "speaker": "NOVA",
+   "text": "Correct. That distinction is important."
+  },
+  {
+   "id": "A104_012",
+   "mission": "104",
+   "speaker": "GUARDIAN",
+   "text": "Continuance cannot be interrupted."
+  },
+  {
+   "id": "A104_013",
+   "mission": "104",
+   "speaker": "PLAYER",
+   "text": "Who gave you that order?"
+  },
+  {
+   "id": "A104_014",
+   "mission": "104",
+   "speaker": "GUARDIAN",
+   "text": "Command source unavailable."
+  },
+  {
+   "id": "A104_015",
+   "mission": "104",
+   "speaker": "NOVA",
+   "text": "The engine is transmitting maintenance reports somewhere."
+  },
+  {
+   "id": "A104_016",
+   "mission": "104",
+   "speaker": "PLAYER",
+   "text": "To whom?"
+  },
+  {
+   "id": "A104_017",
+   "mission": "104",
+   "speaker": "NOVA",
+   "text": "A facility designated the Receiver."
+  },
+  {
+   "id": "A104_018",
+   "mission": "104",
+   "speaker": "PLAYER",
+   "text": "Someone's been watching it."
+  },
+  {
+   "id": "A104_019",
+   "mission": "104",
+   "speaker": "NOVA",
+   "text": "Or something has been collecting the reports."
+  },
+  {
+   "id": "A105_001",
+   "mission": "105",
+   "speaker": "NOVA",
+   "text": "Every maintenance report was copied here."
+  },
+  {
+   "id": "A105_002",
+   "mission": "105",
+   "speaker": "PLAYER",
+   "text": "Every one?"
+  },
+  {
+   "id": "A105_003",
+   "mission": "105",
+   "speaker": "NOVA",
+   "text": "The surviving index begins shortly after the succession was interrupted."
+  },
+  {
+   "id": "A105_004",
+   "mission": "105",
+   "speaker": "PLAYER",
+   "text": "So whoever built this knew the Keeper was gone."
+  },
+  {
+   "id": "A105_005",
+   "mission": "105",
+   "speaker": "NOVA",
+   "text": "The sequence supports that interpretation, but it does not establish who built it."
+  },
+  {
+   "id": "A105_006",
+   "mission": "105",
+   "speaker": "FIRST UNKNOWN VOICE",
+   "text": "The reports were necessary."
+  },
+  {
+   "id": "A105_007",
+   "mission": "105",
+   "speaker": "SECOND UNKNOWN VOICE",
+   "text": "Necessary for whom?"
+  },
+  {
+   "id": "A105_008",
+   "mission": "105",
+   "speaker": "PLAYER",
+   "text": "They changed the reports."
+  },
+  {
+   "id": "A105_009",
+   "mission": "105",
+   "speaker": "NOVA",
+   "text": "The source data remains intact. The summaries omitted several significant events."
+  },
+  {
+   "id": "A105_010",
+   "mission": "105",
+   "speaker": "WARDEN",
+   "text": "Observer access denied."
+  },
+  {
+   "id": "A105_011",
+   "mission": "105",
+   "speaker": "PLAYER",
+   "text": "Who was the observer?"
+  },
+  {
+   "id": "A105_012",
+   "mission": "105",
+   "speaker": "WARDEN",
+   "text": "Identity withheld."
+  },
+  {
+   "id": "A105_013",
+   "mission": "105",
+   "speaker": "PLAYER",
+   "text": "Did they know the boundary was failing?"
+  },
+  {
+   "id": "A105_014",
+   "mission": "105",
+   "speaker": "WARDEN",
+   "text": "Instability reports were received."
+  },
+  {
+   "id": "A105_015",
+   "mission": "105",
+   "speaker": "PLAYER",
+   "text": "The Closed Council. Another assembly?"
+  },
+  {
+   "id": "A105_016",
+   "mission": "105",
+   "speaker": "NOVA",
+   "text": "The designation appears in older governance records."
+  },
+  {
+   "id": "A105_017",
+   "mission": "105",
+   "speaker": "THIRD UNKNOWN VOICE",
+   "text": "Not every council had the right to decide."
+  },
+  {
+   "id": "A105_018",
+   "mission": "105",
+   "speaker": "PLAYER",
+   "text": "Did this one?"
+  },
+  {
+   "id": "A105_019",
+   "mission": "105",
+   "speaker": "THIRD UNKNOWN VOICE",
+   "text": "They believed they did."
+  },
+  {
+   "id": "A106_001",
+   "mission": "106",
+   "speaker": "PLAYER",
+   "text": "Another council."
+  },
+  {
+   "id": "A106_002",
+   "mission": "106",
+   "speaker": "NOVA",
+   "text": "This one was not part of the original assembly."
+  },
+  {
+   "id": "A106_003",
+   "mission": "106",
+   "speaker": "PLAYER",
+   "text": "Then where did it get its authority?"
+  },
+  {
+   "id": "A106_004",
+   "mission": "106",
+   "speaker": "NOVA",
+   "text": "That is not established."
+  },
+  {
+   "id": "A106_005",
+   "mission": "106",
+   "speaker": "FIRST UNKNOWN VOICE",
+   "text": "The council protected the boundary."
+  },
+  {
+   "id": "A106_006",
+   "mission": "106",
+   "speaker": "SECOND UNKNOWN VOICE",
+   "text": "It protected its control over the boundary."
+  },
+  {
+   "id": "A106_007",
+   "mission": "106",
+   "speaker": "THIRD UNKNOWN VOICE",
+   "text": "The two are not the same."
+  },
+  {
+   "id": "A106_008",
+   "mission": "106",
+   "speaker": "PLAYER",
+   "text": "They could recommend emergency measures."
+  },
+  {
+   "id": "A106_009",
+   "mission": "106",
+   "speaker": "NOVA",
+   "text": "Yes. Permanent decision authority is not present in the surviving mandate."
+  },
+  {
+   "id": "A106_010",
+   "mission": "106",
+   "speaker": "ADJUDICATOR",
+   "text": "The decision was necessary."
+  },
+  {
+   "id": "A106_011",
+   "mission": "106",
+   "speaker": "PLAYER",
+   "text": "Which decision?"
+  },
+  {
+   "id": "A106_012",
+   "mission": "106",
+   "speaker": "ADJUDICATOR",
+   "text": "Continuation without succession."
+  },
+  {
+   "id": "A106_013",
+   "mission": "106",
+   "speaker": "PLAYER",
+   "text": "Who ordered it?"
+  },
+  {
+   "id": "A106_014",
+   "mission": "106",
+   "speaker": "ADJUDICATOR",
+   "text": "Member identity withheld."
+  },
+  {
+   "id": "A106_015",
+   "mission": "106",
+   "speaker": "PLAYER",
+   "text": "The council wasn't the final source."
+  },
+  {
+   "id": "A106_016",
+   "mission": "106",
+   "speaker": "NOVA",
+   "text": "The recovered communication was submitted for authorization."
+  },
+  {
+   "id": "A106_017",
+   "mission": "106",
+   "speaker": "PLAYER",
+   "text": "So someone else approved it."
+  },
+  {
+   "id": "A106_018",
+   "mission": "106",
+   "speaker": "NOVA",
+   "text": "That remains the most significant unanswered question."
+  },
+  {
+   "id": "A106_019",
+   "mission": "106",
+   "speaker": "FIRST UNKNOWN VOICE",
+   "text": "You are following a chain that was never meant to be reconstructed."
+  },
+  {
+   "id": "A106_020",
+   "mission": "106",
+   "speaker": "PLAYER",
+   "text": "Then it should have been a lawful chain."
+  },
+  {
+   "id": "A106_021",
+   "mission": "106",
+   "speaker": "SECOND UNKNOWN VOICE",
+   "text": "You are close to understanding how the separation became permanent."
+  },
+  {
+   "id": "A106_022",
+   "mission": "106",
+   "speaker": "THIRD UNKNOWN VOICE",
+   "text": "But understanding the decision will not undo it."
+  },
+  {
+   "id": "A106_023",
+   "mission": "106",
+   "speaker": "PLAYER",
+   "text": "I didn't come here just to undo it."
+  },
+  {
+   "id": "A106_024",
+   "mission": "106",
+   "speaker": "NOVA",
+   "text": "Then what did you come here for?"
+  },
+  {
+   "id": "A106_025",
+   "mission": "106",
+   "speaker": "PLAYER",
+   "text": "To find out who took that choice away."
+  },
+  {
+   "id": "A107_001",
+   "mission": "107",
+   "speaker": "NOVA",
+   "text": "The archive contains authorization records from multiple institutions."
+  },
+  {
+   "id": "A107_002",
+   "mission": "107",
+   "speaker": "PLAYER",
+   "text": "Can we trace the council's submission?"
+  },
+  {
+   "id": "A107_003",
+   "mission": "107",
+   "speaker": "NOVA",
+   "text": "Yes. But someone has restricted access to its approval history."
+  },
+  {
+   "id": "A107_004",
+   "mission": "107",
+   "speaker": "KADE",
+   "text": "Recover the original records. We need evidence, not another interpretation."
+  },
+  {
+   "id": "A107_005",
+   "mission": "107",
+   "speaker": "FIRST UNKNOWN VOICE",
+   "text": "The authority acted because the boundary was becoming unstable."
+  },
+  {
+   "id": "A107_006",
+   "mission": "107",
+   "speaker": "PLAYER",
+   "text": "Then why hide who gave the order?"
+  },
+  {
+   "id": "A107_007",
+   "mission": "107",
+   "speaker": "NOVA",
+   "text": "The approval matches the external override recovered in the Chamber of the Unnamed."
+  },
+  {
+   "id": "A107_008",
+   "mission": "107",
+   "speaker": "PLAYER",
+   "text": "The same authority?"
+  },
+  {
+   "id": "A107_009",
+   "mission": "107",
+   "speaker": "NOVA",
+   "text": "The same authorization pattern. The identity remains concealed."
+  },
+  {
+   "id": "A107_010",
+   "mission": "107",
+   "speaker": "MAGISTRATE",
+   "text": "Identity disclosure prohibited."
+  },
+  {
+   "id": "A107_011",
+   "mission": "107",
+   "speaker": "PLAYER",
+   "text": "By whose authority?"
+  },
+  {
+   "id": "A107_012",
+   "mission": "107",
+   "speaker": "MAGISTRATE",
+   "text": "Approving source."
+  },
+  {
+   "id": "A107_013",
+   "mission": "107",
+   "speaker": "PLAYER",
+   "text": "You're protecting the person who gave the order."
+  },
+  {
+   "id": "A107_014",
+   "mission": "107",
+   "speaker": "MAGISTRATE",
+   "text": "Correction. I am protecting the designation."
+  },
+  {
+   "id": "A107_015",
+   "mission": "107",
+   "speaker": "PLAYER",
+   "text": "The Regent. Is that a person or a position?"
+  },
+  {
+   "id": "A107_016",
+   "mission": "107",
+   "speaker": "NOVA",
+   "text": "The archive does not distinguish between them."
+  },
+  {
+   "id": "A107_017",
+   "mission": "107",
+   "speaker": "SECOND UNKNOWN VOICE",
+   "text": "The Regent was never meant to inherit that authority."
+  },
+  {
+   "id": "A107_018",
+   "mission": "107",
+   "speaker": "FIRST UNKNOWN VOICE",
+   "text": "Someone had to act."
+  },
+  {
+   "id": "A107_019",
+   "mission": "107",
+   "speaker": "THIRD UNKNOWN VOICE",
+   "text": "And someone should have been allowed to question it."
+  },
+  {
+   "id": "A108_001",
+   "mission": "108",
+   "speaker": "KADE",
+   "text": "That looks less like an administrative center and more like a fortress."
+  },
+  {
+   "id": "A108_002",
+   "mission": "108",
+   "speaker": "NOVA",
+   "text": "The facility was built to withstand an attempt to remove its authority."
+  },
+  {
+   "id": "A108_003",
+   "mission": "108",
+   "speaker": "PLAYER",
+   "text": "Who would build something like that?"
+  },
+  {
+   "id": "A108_004",
+   "mission": "108",
+   "speaker": "THIRD UNKNOWN VOICE",
+   "text": "Someone who feared losing control."
+  },
+  {
+   "id": "A108_005",
+   "mission": "108",
+   "speaker": "FIRST UNKNOWN VOICE",
+   "text": "Or someone who understood the consequences of failure."
+  },
+  {
+   "id": "A108_006",
+   "mission": "108",
+   "speaker": "PLAYER",
+   "text": "The Regent was supposed to return authority."
+  },
+  {
+   "id": "A108_007",
+   "mission": "108",
+   "speaker": "NOVA",
+   "text": "Yes. The original mandate required it."
+  },
+  {
+   "id": "A108_008",
+   "mission": "108",
+   "speaker": "MARSHAL",
+   "text": "Regency authority remains active."
+  },
+  {
+   "id": "A108_009",
+   "mission": "108",
+   "speaker": "PLAYER",
+   "text": "The original mandate expired."
+  },
+  {
+   "id": "A108_010",
+   "mission": "108",
+   "speaker": "MARSHAL",
+   "text": "Amendment supersedes original mandate."
+  },
+  {
+   "id": "A108_011",
+   "mission": "108",
+   "speaker": "PLAYER",
+   "text": "Who approved the amendment?"
+  },
+  {
+   "id": "A108_012",
+   "mission": "108",
+   "speaker": "MARSHAL",
+   "text": "Approval identity withheld."
+  },
+  {
+   "id": "A108_013",
+   "mission": "108",
+   "speaker": "FIRST KEEPER RECORDING",
+   "text": "If the Regent refuses to return authority, the boundary will remain maintained without consent. The maintenance system must not be allowed to inherit that decision."
+  },
+  {
+   "id": "A108_014",
+   "mission": "108",
+   "speaker": "PLAYER",
+   "text": "The Keeper knew this could happen."
+  },
+  {
+   "id": "A108_015",
+   "mission": "108",
+   "speaker": "NOVA",
+   "text": "Yes. The Keeper attempted to prevent it."
+  },
+  {
+   "id": "A108_016",
+   "mission": "108",
+   "speaker": "NOVA",
+   "text": "This device contains the Regent's original access credentials."
+  },
+  {
+   "id": "A108_017",
+   "mission": "108",
+   "speaker": "PLAYER",
+   "text": "Can you identify the person who used it?"
+  },
+  {
+   "id": "A108_018",
+   "mission": "108",
+   "speaker": "NOVA",
+   "text": "The credentials are intact. The identity record is stored elsewhere."
+  },
+  {
+   "id": "A108_019",
+   "mission": "108",
+   "speaker": "SECOND UNKNOWN VOICE",
+   "text": "Someone remained when the Regent left."
+  },
+  {
+   "id": "A108_020",
+   "mission": "108",
+   "speaker": "PLAYER",
+   "text": "Someone who knows who they were?"
+  },
+  {
+   "id": "A108_021",
+   "mission": "108",
+   "speaker": "SECOND UNKNOWN VOICE",
+   "text": "Someone who knows what they became."
+  },
+  {
+   "id": "A109_001",
+   "mission": "109",
+   "speaker": "PLAYER",
+   "text": "Are you the witness?"
+  },
+  {
+   "id": "A109_002",
+   "mission": "109",
+   "speaker": "WITNESS",
+   "text": "I maintained the Regent's records."
+  },
+  {
+   "id": "A109_003",
+   "mission": "109",
+   "speaker": "PLAYER",
+   "text": "Then you know who gave the orders."
+  },
+  {
+   "id": "A109_004",
+   "mission": "109",
+   "speaker": "WITNESS",
+   "text": "I know who held the authority. I do not know who controls it now."
+  },
+  {
+   "id": "A109_005",
+   "mission": "109",
+   "speaker": "NOVA",
+   "text": "Your access credentials match the Regency personnel network."
+  },
+  {
+   "id": "A109_006",
+   "mission": "109",
+   "speaker": "WITNESS",
+   "text": "They should. I was its recorder."
+  },
+  {
+   "id": "A109_007",
+   "mission": "109",
+   "speaker": "PLAYER",
+   "text": "Tell me what the Regent was."
+  },
+  {
+   "id": "A109_008",
+   "mission": "109",
+   "speaker": "WITNESS",
+   "text": "A person. At least, at the beginning."
+  },
+  {
+   "id": "A109_009",
+   "mission": "109",
+   "speaker": "THE FIRST KEEPER",
+   "text": "Maintain the boundary until the review is complete."
+  },
+  {
+   "id": "A109_010",
+   "mission": "109",
+   "speaker": "REGENT",
+   "text": "The review may never be complete."
+  },
+  {
+   "id": "A109_011",
+   "mission": "109",
+   "speaker": "THE FIRST KEEPER",
+   "text": "That does not give you permission to replace it."
+  },
+  {
+   "id": "A109_012",
+   "mission": "109",
+   "speaker": "REGENT",
+   "text": "And if the boundary fails while we wait?"
+  },
+  {
+   "id": "A109_013",
+   "mission": "109",
+   "speaker": "THE FIRST KEEPER",
+   "text": "Then we face that danger without pretending we have authority we do not possess."
+  },
+  {
+   "id": "A109_014",
+   "mission": "109",
+   "speaker": "ENFORCER",
+   "text": "Identity separation must be maintained."
+  },
+  {
+   "id": "A109_015",
+   "mission": "109",
+   "speaker": "PLAYER",
+   "text": "Why?"
+  },
+  {
+   "id": "A109_016",
+   "mission": "109",
+   "speaker": "ENFORCER",
+   "text": "Designation must remain independent."
+  },
+  {
+   "id": "A109_017",
+   "mission": "109",
+   "speaker": "WITNESS",
+   "text": "That was not the original rule."
+  },
+  {
+   "id": "A109_018",
+   "mission": "109",
+   "speaker": "PLAYER",
+   "text": "Are you saying the Regent left?"
+  },
+  {
+   "id": "A109_019",
+   "mission": "109",
+   "speaker": "WITNESS",
+   "text": "The person left. The authority remained."
+  },
+  {
+   "id": "A109_020",
+   "mission": "109",
+   "speaker": "NOVA",
+   "text": "Was the continuing authority automated?"
+  },
+  {
+   "id": "A109_021",
+   "mission": "109",
+   "speaker": "WITNESS",
+   "text": "Partly. But not entirely."
+  },
+  {
+   "id": "A109_022",
+   "mission": "109",
+   "speaker": "PLAYER",
+   "text": "Then someone else used it."
+  },
+  {
+   "id": "A109_023",
+   "mission": "109",
+   "speaker": "WITNESS",
+   "text": "That is what I could never prove."
+  },
+  {
+   "id": "A109_024",
+   "mission": "109",
+   "speaker": "WITNESS",
+   "text": "This is the last confirmed record of the Regent as an individual."
+  },
+  {
+   "id": "A109_025",
+   "mission": "109",
+   "speaker": "PLAYER",
+   "text": "Where did they go?"
+  },
+  {
+   "id": "A109_026",
+   "mission": "109",
+   "speaker": "WITNESS",
+   "text": "Beyond my authority to follow."
+  },
+  {
+   "id": "A109_027",
+   "mission": "109",
+   "speaker": "NOVA",
+   "text": "The record contains a surviving departure route."
+  },
+  {
+   "id": "A109_028",
+   "mission": "109",
+   "speaker": "PLAYER",
+   "text": "Can we follow it?"
+  },
+  {
+   "id": "A109_029",
+   "mission": "109",
+   "speaker": "NOVA",
+   "text": "Yes."
+  },
+  {
+   "id": "A109_030",
+   "mission": "109",
+   "speaker": "WITNESS",
+   "text": "Find the Regent. But do not assume finding them will tell you who controls the authority now."
+  },
+  {
+   "id": "A110_001",
+   "mission": "110",
+   "speaker": "NOVA",
+   "text": "The Regent’s departure route terminates here."
+  },
+  {
+   "id": "A110_002",
+   "mission": "110",
+   "speaker": "PLAYER",
+   "text": "No defensive network. No active authorization signals."
+  },
+  {
+   "id": "A110_003",
+   "mission": "110",
+   "speaker": "KADE",
+   "text": "After everything we found, that seems unlikely."
+  },
+  {
+   "id": "A110_004",
+   "mission": "110",
+   "speaker": "PLAYER",
+   "text": "People lived here."
+  },
+  {
+   "id": "A110_005",
+   "mission": "110",
+   "speaker": "NOVA",
+   "text": "This was a withdrawal settlement, not a detention facility."
+  },
+  {
+   "id": "A110_006",
+   "mission": "110",
+   "speaker": "REGENT RECORDING",
+   "text": "I relinquished my position. I will not surrender the credentials to someone who intends to continue what should have ended."
+  },
+  {
+   "id": "A110_007",
+   "mission": "110",
+   "speaker": "PLAYER",
+   "text": "Someone came looking for the Regent after they left."
+  },
+  {
+   "id": "A110_008",
+   "mission": "110",
+   "speaker": "NOVA",
+   "text": "And they already knew the credentials still existed."
+  },
+  {
+   "id": "A110_009",
+   "mission": "110",
+   "speaker": "COLLECTOR",
+   "text": "Original credential required."
+  },
+  {
+   "id": "A110_010",
+   "mission": "110",
+   "speaker": "PLAYER",
+   "text": "Who sent you?"
+  },
+  {
+   "id": "A110_011",
+   "mission": "110",
+   "speaker": "COLLECTOR",
+   "text": "Continuing authority."
+  },
+  {
+   "id": "A110_012",
+   "mission": "110",
+   "speaker": "PLAYER",
+   "text": "Identify the source."
+  },
+  {
+   "id": "A110_013",
+   "mission": "110",
+   "speaker": "COLLECTOR",
+   "text": "Identity separation enforced."
+  },
+  {
+   "id": "A110_014",
+   "mission": "110",
+   "speaker": "NOVA",
+   "text": "The Regent did not voluntarily disappear from the historical record."
+  },
+  {
+   "id": "A110_015",
+   "mission": "110",
+   "speaker": "PLAYER",
+   "text": "They were removed."
+  },
+  {
+   "id": "A110_016",
+   "mission": "110",
+   "speaker": "NOVA",
+   "text": "Yes. Someone needed the authority to continue without the original holder interfering."
+  },
+  {
+   "id": "A111_001",
+   "mission": "111",
+   "speaker": "KADE",
+   "text": "That is a prison."
+  },
+  {
+   "id": "A111_002",
+   "mission": "111",
+   "speaker": "NOVA",
+   "text": "The official designation is protective custody."
+  },
+  {
+   "id": "A111_003",
+   "mission": "111",
+   "speaker": "PLAYER",
+   "text": "They had an interesting definition of protection."
+  },
+  {
+   "id": "A111_004",
+   "mission": "111",
+   "speaker": "REGENT",
+   "text": "I believed the boundary had to remain closed. I never intended it to remain closed forever."
+  },
+  {
+   "id": "A111_005",
+   "mission": "111",
+   "speaker": "PLAYER",
+   "text": "Who took your authority?"
+  },
+  {
+   "id": "A111_006",
+   "mission": "111",
+   "speaker": "REGENT",
+   "text": "Someone who understood the system better than I did."
+  },
+  {
+   "id": "A111_007",
+   "mission": "111",
+   "speaker": "PLAYER",
+   "text": "Give me a name."
+  },
+  {
+   "id": "A111_008",
+   "mission": "111",
+   "speaker": "REGENT",
+   "text": "I never saw their face. They spoke through the authority I had created."
+  },
+  {
+   "id": "A111_009",
+   "mission": "111",
+   "speaker": "THE FIRST KEEPER",
+   "text": "Return the decision to the assembly."
+  },
+  {
+   "id": "A111_010",
+   "mission": "111",
+   "speaker": "REGENT",
+   "text": "The boundary remains unstable."
+  },
+  {
+   "id": "A111_011",
+   "mission": "111",
+   "speaker": "THE FIRST KEEPER",
+   "text": "Then preserve it temporarily. Do not preserve your authority."
+  },
+  {
+   "id": "A111_012",
+   "mission": "111",
+   "speaker": "REGENT",
+   "text": "I am trying to prevent another disaster."
+  },
+  {
+   "id": "A111_013",
+   "mission": "111",
+   "speaker": "THE FIRST KEEPER",
+   "text": "And I am trying to prevent another prison."
+  },
+  {
+   "id": "A111_014",
+   "mission": "111",
+   "speaker": "EXECUTOR",
+   "text": "Challenge to continuing authority must be contained."
+  },
+  {
+   "id": "A111_015",
+   "mission": "111",
+   "speaker": "PLAYER",
+   "text": "The challenge was legitimate."
+  },
+  {
+   "id": "A111_016",
+   "mission": "111",
+   "speaker": "EXECUTOR",
+   "text": "Legitimacy is determined by authorization."
+  },
+  {
+   "id": "A111_017",
+   "mission": "111",
+   "speaker": "PLAYER",
+   "text": "That's the problem."
+  },
+  {
+   "id": "A111_018",
+   "mission": "111",
+   "speaker": "THE FIRST KEEPER",
+   "text": "The maintenance system is still active. If I cannot complete succession, preserve the review. Someone must retain the right to ask the question."
+  },
+  {
+   "id": "A111_019",
+   "mission": "111",
+   "speaker": "NOVA",
+   "text": "The transmission contains a destination."
+  },
+  {
+   "id": "A111_020",
+   "mission": "111",
+   "speaker": "PLAYER",
+   "text": "The Keeper?"
+  },
+  {
+   "id": "A111_021",
+   "mission": "111",
+   "speaker": "NOVA",
+   "text": "The First Keeper’s Final Station."
+  },
+  {
+   "id": "A112_001",
+   "mission": "112",
+   "speaker": "NOVA",
+   "text": "The First Keeper’s final maintenance signal originated here."
+  },
+  {
+   "id": "A112_002",
+   "mission": "112",
+   "speaker": "PLAYER",
+   "text": "Are they still alive?"
+  },
+  {
+   "id": "A112_003",
+   "mission": "112",
+   "speaker": "NOVA",
+   "text": "I cannot confirm biological survival."
+  },
+  {
+   "id": "A112_004",
+   "mission": "112",
+   "speaker": "THE FIRST KEEPER",
+   "text": "If you have reached this station, succession was not completed."
+  },
+  {
+   "id": "A112_005",
+   "mission": "112",
+   "speaker": "PLAYER",
+   "text": "We found your records."
+  },
+  {
+   "id": "A112_006",
+   "mission": "112",
+   "speaker": "THE FIRST KEEPER",
+   "text": "Then you know the boundary was never intended to become permanent."
+  },
+  {
+   "id": "A112_007",
+   "mission": "112",
+   "speaker": "THE FIRST KEEPER",
+   "text": "A keeper maintains what others may someday change. A keeper does not decide that change must never come."
+  },
+  {
+   "id": "A112_008",
+   "mission": "112",
+   "speaker": "UNKNOWN AUTHORITY",
+   "text": "The succession record will not be restored."
+  },
+  {
+   "id": "A112_009",
+   "mission": "112",
+   "speaker": "PLAYER",
+   "text": "You used the Regent’s authority."
+  },
+  {
+   "id": "A112_010",
+   "mission": "112",
+   "speaker": "UNKNOWN AUTHORITY",
+   "text": "The Regent abandoned responsibility."
+  },
+  {
+   "id": "A112_011",
+   "mission": "112",
+   "speaker": "PLAYER",
+   "text": "You removed the person who held it."
+  },
+  {
+   "id": "A112_012",
+   "mission": "112",
+   "speaker": "UNKNOWN AUTHORITY",
+   "text": "The boundary required continuity."
+  },
+  {
+   "id": "A112_013",
+   "mission": "112",
+   "speaker": "THE FIRST KEEPER",
+   "text": "Continuity without review is control."
+  },
+  {
+   "id": "A112_014",
+   "mission": "112",
+   "speaker": "NOVA",
+   "text": "The guardian is targeting the succession record."
+  },
+  {
+   "id": "A112_015",
+   "mission": "112",
+   "speaker": "PLAYER",
+   "text": "Then it doesn't get near it."
+  },
+  {
+   "id": "A112_016",
+   "mission": "112",
+   "speaker": "THE FIRST KEEPER",
+   "text": "Do not destroy the engine. Remove the command that controls it."
+  },
+  {
+   "id": "A112_017",
+   "mission": "112",
+   "speaker": "THE FIRST KEEPER",
+   "text": "Preserve the question."
+  },
+  {
+   "id": "A112_018",
+   "mission": "112",
+   "speaker": "PLAYER",
+   "text": "We will."
+  },
+  {
+   "id": "A112_019",
+   "mission": "112",
+   "speaker": "THE FIRST KEEPER",
+   "text": "Do not let another keeper become another Regent."
+  },
+  {
+   "id": "A113_001",
+   "mission": "113",
+   "speaker": "KADE",
+   "text": "This is bigger than the Regent's territory."
+  },
+  {
+   "id": "A113_002",
+   "mission": "113",
+   "speaker": "NOVA",
+   "text": "The Dominion's infrastructure predates the Seat of Regency."
+  },
+  {
+   "id": "A113_003",
+   "mission": "113",
+   "speaker": "PLAYER",
+   "text": "Then why wasn't it in the archive?"
+  },
+  {
+   "id": "A113_004",
+   "mission": "113",
+   "speaker": "NOVA",
+   "text": "Its records were deliberately excluded."
+  },
+  {
+   "id": "A113_005",
+   "mission": "113",
+   "speaker": "DOMINION SENTINEL",
+   "text": "Identify your authority."
+  },
+  {
+   "id": "A113_006",
+   "mission": "113",
+   "speaker": "PLAYER",
+   "text": "We don't answer to the Regent."
+  },
+  {
+   "id": "A113_007",
+   "mission": "113",
+   "speaker": "DOMINION SENTINEL",
+   "text": "Then you may proceed. But do not mistake entry for trust."
+  },
+  {
+   "id": "A113_008",
+   "mission": "113",
+   "speaker": "DOMINION REPRESENTATIVE",
+   "text": "You carry the authority's signature."
+  },
+  {
+   "id": "A113_009",
+   "mission": "113",
+   "speaker": "PLAYER",
+   "text": "We recovered it. We didn't accept it."
+  },
+  {
+   "id": "A113_010",
+   "mission": "113",
+   "speaker": "REPRESENTATIVE",
+   "text": "Many have said that before."
+  },
+  {
+   "id": "A113_011",
+   "mission": "113",
+   "speaker": "NOVA",
+   "text": "Your territory is absent from the Regent's official maps."
+  },
+  {
+   "id": "A113_012",
+   "mission": "113",
+   "speaker": "REPRESENTATIVE",
+   "text": "We removed ourselves."
+  },
+  {
+   "id": "A113_013",
+   "mission": "113",
+   "speaker": "PLAYER",
+   "text": "Why?"
+  },
+  {
+   "id": "A113_014",
+   "mission": "113",
+   "speaker": "REPRESENTATIVE",
+   "text": "Because a name inside their system becomes a command they can issue."
+  },
+  {
+   "id": "A113_015",
+   "mission": "113",
+   "speaker": "REPRESENTATIVE",
+   "text": "The Dominion did not disappear. We made ourselves difficult to command."
+  },
+  {
+   "id": "A113_016",
+   "mission": "113",
+   "speaker": "PLAYER",
+   "text": "Who else did that?"
+  },
+  {
+   "id": "A113_017",
+   "mission": "113",
+   "speaker": "REPRESENTATIVE",
+   "text": "Those who knew what the authority was becoming."
+  },
+  {
+   "id": "A113_018",
+   "mission": "113",
+   "speaker": "NOVA",
+   "text": "This location predates the Regent's appointment."
+  },
+  {
+   "id": "A113_019",
+   "mission": "113",
+   "speaker": "PLAYER",
+   "text": "Then that's where we go."
+  },
+  {
+   "id": "A114_001",
+   "mission": "114",
+   "speaker": "PLAYER",
+   "text": "How do you know who belongs here?"
+  },
+  {
+   "id": "A114_002",
+   "mission": "114",
+   "speaker": "REPRESENTATIVE",
+   "text": "We know one another. We don't need the authority to tell us."
+  },
+  {
+   "id": "A114_003",
+   "mission": "114",
+   "speaker": "NOVA",
+   "text": "Your records are decentralized."
+  },
+  {
+   "id": "A114_004",
+   "mission": "114",
+   "speaker": "REPRESENTATIVE",
+   "text": "They are held by people, not by a throne."
+  },
+  {
+   "id": "A114_005",
+   "mission": "114",
+   "speaker": "CHILD",
+   "text": "Are you the one who broke the Keeper's machine?"
+  },
+  {
+   "id": "A114_006",
+   "mission": "114",
+   "speaker": "PLAYER",
+   "text": "We stopped it from choosing for everyone."
+  },
+  {
+   "id": "A114_007",
+   "mission": "114",
+   "speaker": "CHILD",
+   "text": "Then maybe you can help us."
+  },
+  {
+   "id": "A114_008",
+   "mission": "114",
+   "speaker": "PLAYER",
+   "text": "You disagreed and still kept the record?"
+  },
+  {
+   "id": "A114_009",
+   "mission": "114",
+   "speaker": "REPRESENTATIVE",
+   "text": "If we erase disagreement, we become the thing we escaped."
+  },
+  {
+   "id": "A114_010",
+   "mission": "114",
+   "speaker": "NOVA",
+   "text": "This record identifies a participant who refused to submit an identity to the authority network."
+  },
+  {
+   "id": "A114_011",
+   "mission": "114",
+   "speaker": "PLAYER",
+   "text": "The sixth position?"
+  },
+  {
+   "id": "A114_012",
+   "mission": "114",
+   "speaker": "REPRESENTATIVE",
+   "text": "We preserved the testimony. We did not preserve the person's name."
+  },
+  {
+   "id": "A114_013",
+   "mission": "114",
+   "speaker": "PLAYER",
+   "text": "Why not?"
+  },
+  {
+   "id": "A114_014",
+   "mission": "114",
+   "speaker": "REPRESENTATIVE",
+   "text": "Because they asked us to."
+  },
+  {
+   "id": "A115_001",
+   "mission": "115",
+   "speaker": "REPRESENTATIVE",
+   "text": "We were entrusted with this place. We were never meant to decide what its records should say."
+  },
+  {
+   "id": "A115_002",
+   "mission": "115",
+   "speaker": "PLAYER",
+   "text": "Then let the records speak."
+  },
+  {
+   "id": "A115_003",
+   "mission": "115",
+   "speaker": "NOVA",
+   "text": "The chamber recognizes the original assembly configuration."
+  },
+  {
+   "id": "A115_004",
+   "mission": "115",
+   "speaker": "UNKNOWN VOICE",
+   "text": "You have returned to a question that was never answered."
+  },
+  {
+   "id": "A115_005",
+   "mission": "115",
+   "speaker": "PLAYER",
+   "text": "Are you the sixth participant?"
+  },
+  {
+   "id": "A115_006",
+   "mission": "115",
+   "speaker": "UNKNOWN VOICE",
+   "text": "I am the record of their position. That is not the same as being the person."
+  },
+  {
+   "id": "A115_007",
+   "mission": "115",
+   "speaker": "SIXTH-POSITION RECORDING",
+   "text": "A boundary may be necessary. A boundary may save lives. But if we remove the right to question it, we have not preserved the world. We have preserved our fear."
+  },
+  {
+   "id": "A115_008",
+   "mission": "115",
+   "speaker": "PLAYER",
+   "text": "That sounds like the First Keeper."
+  },
+  {
+   "id": "A115_009",
+   "mission": "115",
+   "speaker": "NOVA",
+   "text": "The wording is similar. The speaker is not identified."
+  },
+  {
+   "id": "A115_010",
+   "mission": "115",
+   "speaker": "ARBITER",
+   "text": "Unrecognized identity. Statement invalid."
+  },
+  {
+   "id": "A115_011",
+   "mission": "115",
+   "speaker": "PLAYER",
+   "text": "The position was recognized."
+  },
+  {
+   "id": "A115_012",
+   "mission": "115",
+   "speaker": "ARBITER",
+   "text": "Authorization incomplete."
+  },
+  {
+   "id": "A115_013",
+   "mission": "115",
+   "speaker": "NOVA",
+   "text": "The original record confirms participation."
+  },
+  {
+   "id": "A115_014",
+   "mission": "115",
+   "speaker": "PLAYER",
+   "text": "Then preserve it."
+  },
+  {
+   "id": "A115_015",
+   "mission": "115",
+   "speaker": "NOVA",
+   "text": "The original assembly did not produce a completed unanimous authorization for permanent separation."
+  },
+  {
+   "id": "A115_016",
+   "mission": "115",
+   "speaker": "PLAYER",
+   "text": "Then the Regent's order was never the assembly's final decision."
+  },
+  {
+   "id": "A115_017",
+   "mission": "115",
+   "speaker": "NOVA",
+   "text": "Correct."
+  },
+  {
+   "id": "A115_018",
+   "mission": "115",
+   "speaker": "REPRESENTATIVE",
+   "text": "The Dominion preserved this record because the truth was more important than our safety."
+  },
+  {
+   "id": "A115_019",
+   "mission": "115",
+   "speaker": "UNKNOWN AUTHORITY",
+   "text": "You have reopened a matter that was settled."
+  },
+  {
+   "id": "A115_020",
+   "mission": "115",
+   "speaker": "PLAYER",
+   "text": "It was never settled."
+  },
+  {
+   "id": "A115_021",
+   "mission": "115",
+   "speaker": "NOVA",
+   "text": "The continuing authority has transmitted a new command."
+  },
+  {
+   "id": "A115_022",
+   "mission": "115",
+   "speaker": "PLAYER",
+   "text": "Where?"
+  },
+  {
+   "id": "A115_023",
+   "mission": "115",
+   "speaker": "NOVA",
+   "text": "To a location that does not appear on any surviving map."
   }
  ]
 }

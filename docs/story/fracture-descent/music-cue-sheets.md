@@ -569,6 +569,218 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 - **Direction (your script):** | Scene | Music direction | ||| | Vault approach | Heavy strings and restrained brass | | Outer vault battle | Driving orchestral percussion and urgent wartheme fragments | | Succession terminals | Three contrasting melodic phrases representing the candidate records | | Sealed chamber discovery | Quiet piano and distant First Keeper motif | | Succession Arbiter introduction | Full orchestral brass
 - **Prompt:** Mysterious cinematic exploration music, the keeper did not abandon the boundary in Farther Reach — Vault of Succession, glassy synth textures, low strings, slow, curious, loopable
 
+## Mission 104 — The Continuance Engine
+
+### the_continuance_engine — The Continuance Engine
+- **File:** `godot-world-fracture/audio/score/m104/the_continuance_engine.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Engine approach | Deep industrial percussion and distant orchestral strings | | Mechanical traversal | Rhythmic electronic pulses | | Maintenance investigation | Restrained piano and First Keeper motif | | Guardian introduction | Heavy brass and mechanical percussion | | Energy redistribution | Accelerating strings and layered drums | | Termination command | Abrup
+- **Prompt:** Mysterious cinematic exploration music, the continuance engine in Farther Reach — Continuance Engine, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_engine — Enter the Engine
+- **File:** `godot-world-fracture/audio/score/m104/enter_the_engine.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Engine approach | Deep industrial percussion and distant orchestral strings | | Mechanical traversal | Rhythmic electronic pulses | | Maintenance investigation | Restrained piano and First Keeper motif | | Guardian introduction | Heavy brass and mechanical percussion | | Energy redistribution | Accelerating strings and layered drums | | Termination command | Abrup
+- **Prompt:** Cinematic tension, enter the engine in Farther Reach — Continuance Engine, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### recover_the_maintenance_prot — Recover the Maintenance Protocol
+- **File:** `godot-world-fracture/audio/score/m104/recover_the_maintenance_prot.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Engine approach | Deep industrial percussion and distant orchestral strings | | Mechanical traversal | Rhythmic electronic pulses | | Maintenance investigation | Restrained piano and First Keeper motif | | Guardian introduction | Heavy brass and mechanical percussion | | Energy redistribution | Accelerating strings and layered drums | | Termination command | Abrup
+- **Prompt:** Mysterious cinematic exploration music, recover the maintenance protocol in Farther Reach — Continuance Engine, glassy synth textures, low strings, slow, curious, loopable
+
+### investigate_the_unauthorized — Investigate the Unauthorized Command
+- **File:** `godot-world-fracture/audio/score/m104/investigate_the_unauthorized.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Engine approach | Deep industrial percussion and distant orchestral strings | | Mechanical traversal | Rhythmic electronic pulses | | Maintenance investigation | Restrained piano and First Keeper motif | | Guardian introduction | Heavy brass and mechanical percussion | | Energy redistribution | Accelerating strings and layered drums | | Termination command | Abrup
+- **Prompt:** Mysterious cinematic exploration music, investigate the unauthorized command in Farther Reach — Continuance Engine, glassy synth textures, low strings, slow, curious, loopable
+
+### stabilize_the_engine — Stabilize the Engine
+- **File:** `godot-world-fracture/audio/score/m104/stabilize_the_engine.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Engine approach | Deep industrial percussion and distant orchestral strings | | Mechanical traversal | Rhythmic electronic pulses | | Maintenance investigation | Restrained piano and First Keeper motif | | Guardian introduction | Heavy brass and mechanical percussion | | Energy redistribution | Accelerating strings and layered drums | | Termination command | Abrup
+- **Prompt:** Mysterious cinematic exploration music, stabilize the engine in Farther Reach — Continuance Engine, glassy synth textures, low strings, slow, curious, loopable
+
+### the_continuance_guardian — The Continuance Guardian
+- **File:** `godot-world-fracture/audio/score/m104/the_continuance_guardian.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Engine approach | Deep industrial percussion and distant orchestral strings | | Mechanical traversal | Rhythmic electronic pulses | | Maintenance investigation | Restrained piano and First Keeper motif | | Guardian introduction | Heavy brass and mechanical percussion | | Energy redistribution | Accelerating strings and layered drums | | Termination command | Abrup
+- **Prompt:** Epic cinematic boss battle music, the continuance guardian in Farther Reach — Continuance Engine, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_continuance_engine_after — The Continuance Engine: Aftermath
+- **File:** `godot-world-fracture/audio/score/m104/the_continuance_engine_after.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Engine approach | Deep industrial percussion and distant orchestral strings | | Mechanical traversal | Rhythmic electronic pulses | | Maintenance investigation | Restrained piano and First Keeper motif | | Guardian introduction | Heavy brass and mechanical percussion | | Energy redistribution | Accelerating strings and layered drums | | Termination command | Abrup
+- **Prompt:** Mysterious cinematic exploration music, the continuance engine: aftermath in Farther Reach — Continuance Engine, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 105 — The Receiver
+
+### the_receiver — The Receiver
+- **File:** `godot-world-fracture/audio/score/m105/the_receiver.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Receiver approach | Suspenseful strings and distant signal pulses | | Signal restoration | Minimal electronic rhythm and piano | | Report comparison | Low strings and restrained tension | | Record destruction | Urgent orchestral percussion | | Receiver Warden | Heavy brass and fragmented signal motifs | | Observer revelation | Near silence with a single sustained 
+- **Prompt:** Mysterious cinematic exploration music, the receiver in Farther Reach — The Receiver, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_signal_index — Restore the Signal Index
+- **File:** `godot-world-fracture/audio/score/m105/restore_the_signal_index.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Receiver approach | Suspenseful strings and distant signal pulses | | Signal restoration | Minimal electronic rhythm and piano | | Report comparison | Low strings and restrained tension | | Record destruction | Urgent orchestral percussion | | Receiver Warden | Heavy brass and fragmented signal motifs | | Observer revelation | Near silence with a single sustained 
+- **Prompt:** Mysterious cinematic exploration music, restore the signal index in Farther Reach — The Receiver, glassy synth textures, low strings, slow, curious, loopable
+
+### compare_the_reports — Compare the Reports
+- **File:** `godot-world-fracture/audio/score/m105/compare_the_reports.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Receiver approach | Suspenseful strings and distant signal pulses | | Signal restoration | Minimal electronic rhythm and piano | | Report comparison | Low strings and restrained tension | | Record destruction | Urgent orchestral percussion | | Receiver Warden | Heavy brass and fragmented signal motifs | | Observer revelation | Near silence with a single sustained 
+- **Prompt:** Mysterious cinematic exploration music, compare the reports in Farther Reach — The Receiver, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_monitoring_chamber — Enter the Monitoring Chamber
+- **File:** `godot-world-fracture/audio/score/m105/enter_the_monitoring_chamber.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Receiver approach | Suspenseful strings and distant signal pulses | | Signal restoration | Minimal electronic rhythm and piano | | Report comparison | Low strings and restrained tension | | Record destruction | Urgent orchestral percussion | | Receiver Warden | Heavy brass and fragmented signal motifs | | Observer revelation | Near silence with a single sustained 
+- **Prompt:** Cinematic tension, enter the monitoring chamber in Farther Reach — The Receiver, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### prevent_record_destruction — Prevent Record Destruction
+- **File:** `godot-world-fracture/audio/score/m105/prevent_record_destruction.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Receiver approach | Suspenseful strings and distant signal pulses | | Signal restoration | Minimal electronic rhythm and piano | | Report comparison | Low strings and restrained tension | | Record destruction | Urgent orchestral percussion | | Receiver Warden | Heavy brass and fragmented signal motifs | | Observer revelation | Near silence with a single sustained 
+- **Prompt:** Mysterious cinematic exploration music, prevent record destruction in Farther Reach — The Receiver, glassy synth textures, low strings, slow, curious, loopable
+
+### the_receiver_warden — The Receiver Warden
+- **File:** `godot-world-fracture/audio/score/m105/the_receiver_warden.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Receiver approach | Suspenseful strings and distant signal pulses | | Signal restoration | Minimal electronic rhythm and piano | | Report comparison | Low strings and restrained tension | | Record destruction | Urgent orchestral percussion | | Receiver Warden | Heavy brass and fragmented signal motifs | | Observer revelation | Near silence with a single sustained 
+- **Prompt:** Epic cinematic boss battle music, the receiver warden in Farther Reach — The Receiver, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_receiver_aftermath — The Receiver: Aftermath
+- **File:** `godot-world-fracture/audio/score/m105/the_receiver_aftermath.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Receiver approach | Suspenseful strings and distant signal pulses | | Signal restoration | Minimal electronic rhythm and piano | | Report comparison | Low strings and restrained tension | | Record destruction | Urgent orchestral percussion | | Receiver Warden | Heavy brass and fragmented signal motifs | | Observer revelation | Near silence with a single sustained 
+- **Prompt:** Mysterious cinematic exploration music, the receiver: aftermath in Farther Reach — The Receiver, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 106 — The Closed Council
+
+### the_closed_council — The Closed Council
+- **File:** `godot-world-fracture/audio/score/m106/the_closed_council.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Council approach | Dark orchestral strings and restrained brass | | Restricted archive | Quiet electronic pulses and distant choir | | Council combat | Driving percussion and aggressive brass | | Adjudicator introduction | Heavy orchestral impact | | Competing mandates | Fragmented ancient motifs and changing rhythms | | Withheld member revelation | Music recedes 
+- **Prompt:** Mysterious cinematic exploration music, the closed council in Farther Reach — The Closed Council, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_restricted_council — Enter the Restricted Council Archive
+- **File:** `godot-world-fracture/audio/score/m106/enter_the_restricted_council.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Council approach | Dark orchestral strings and restrained brass | | Restricted archive | Quiet electronic pulses and distant choir | | Council combat | Driving percussion and aggressive brass | | Adjudicator introduction | Heavy orchestral impact | | Competing mandates | Fragmented ancient motifs and changing rhythms | | Withheld member revelation | Music recedes 
+- **Prompt:** Cinematic tension, enter the restricted council archive in Farther Reach — The Closed Council, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### recover_the_council_mandate — Recover the Council Mandate
+- **File:** `godot-world-fracture/audio/score/m106/recover_the_council_mandate.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Council approach | Dark orchestral strings and restrained brass | | Restricted archive | Quiet electronic pulses and distant choir | | Council combat | Driving percussion and aggressive brass | | Adjudicator introduction | Heavy orchestral impact | | Competing mandates | Fragmented ancient motifs and changing rhythms | | Withheld member revelation | Music recedes 
+- **Prompt:** Mysterious cinematic exploration music, recover the council mandate in Farther Reach — The Closed Council, glassy synth textures, low strings, slow, curious, loopable
+
+### investigate_the_succession_i — Investigate the Succession Interference
+- **File:** `godot-world-fracture/audio/score/m106/investigate_the_succession_i.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Council approach | Dark orchestral strings and restrained brass | | Restricted archive | Quiet electronic pulses and distant choir | | Council combat | Driving percussion and aggressive brass | | Adjudicator introduction | Heavy orchestral impact | | Competing mandates | Fragmented ancient motifs and changing rhythms | | Withheld member revelation | Music recedes 
+- **Prompt:** Mysterious cinematic exploration music, investigate the succession interference in Farther Reach — The Closed Council, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_council_records — Defend the Council Records
+- **File:** `godot-world-fracture/audio/score/m106/defend_the_council_records.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Council approach | Dark orchestral strings and restrained brass | | Restricted archive | Quiet electronic pulses and distant choir | | Council combat | Driving percussion and aggressive brass | | Adjudicator introduction | Heavy orchestral impact | | Competing mandates | Fragmented ancient motifs and changing rhythms | | Withheld member revelation | Music recedes 
+- **Prompt:** Driving hybrid orchestral combat music, defend the council records in Farther Reach — The Closed Council, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_council_adjudicator — The Council Adjudicator
+- **File:** `godot-world-fracture/audio/score/m106/the_council_adjudicator.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Council approach | Dark orchestral strings and restrained brass | | Restricted archive | Quiet electronic pulses and distant choir | | Council combat | Driving percussion and aggressive brass | | Adjudicator introduction | Heavy orchestral impact | | Competing mandates | Fragmented ancient motifs and changing rhythms | | Withheld member revelation | Music recedes 
+- **Prompt:** Epic cinematic boss battle music, the council adjudicator in Farther Reach — The Closed Council, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### major_revelation — Major Revelation
+- **File:** `godot-world-fracture/audio/score/m106/major_revelation.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Council approach | Dark orchestral strings and restrained brass | | Restricted archive | Quiet electronic pulses and distant choir | | Council combat | Driving percussion and aggressive brass | | Adjudicator introduction | Heavy orchestral impact | | Competing mandates | Fragmented ancient motifs and changing rhythms | | Withheld member revelation | Music recedes 
+- **Prompt:** Mysterious cinematic exploration music, major revelation in Farther Reach — The Closed Council, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 107 — The Authority Archive
+
+### the_authority_archive — The Authority Archive
+- **File:** `godot-world-fracture/audio/score/m107/the_authority_archive.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Archive approach | Restrained brass and distant choir | | Signature reconstruction | Tense strings and low electronic pulses | | Record purge | Driving orchestral percussion | | Archive Magistrate | Heavy brass and fragmented ancient motifs | | Regent designation reveal | Silence followed by a single unresolved sixth note |
+- **Prompt:** Mysterious cinematic exploration music, the authority archive in Farther Reach — Authority Archive, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_authorization_repo — Enter the Authorization Repository
+- **File:** `godot-world-fracture/audio/score/m107/enter_the_authorization_repo.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Archive approach | Restrained brass and distant choir | | Signature reconstruction | Tense strings and low electronic pulses | | Record purge | Driving orchestral percussion | | Archive Magistrate | Heavy brass and fragmented ancient motifs | | Regent designation reveal | Silence followed by a single unresolved sixth note |
+- **Prompt:** Cinematic tension, enter the authorization repository in Farther Reach — Authority Archive, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### recover_the_council_submissi — Recover the Council Submission
+- **File:** `godot-world-fracture/audio/score/m107/recover_the_council_submissi.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Archive approach | Restrained brass and distant choir | | Signature reconstruction | Tense strings and low electronic pulses | | Record purge | Driving orchestral percussion | | Archive Magistrate | Heavy brass and fragmented ancient motifs | | Regent designation reveal | Silence followed by a single unresolved sixth note |
+- **Prompt:** Mysterious cinematic exploration music, recover the council submission in Farther Reach — Authority Archive, glassy synth textures, low strings, slow, curious, loopable
+
+### trace_the_approval_signature — Trace the Approval Signature
+- **File:** `godot-world-fracture/audio/score/m107/trace_the_approval_signature.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Archive approach | Restrained brass and distant choir | | Signature reconstruction | Tense strings and low electronic pulses | | Record purge | Driving orchestral percussion | | Archive Magistrate | Heavy brass and fragmented ancient motifs | | Regent designation reveal | Silence followed by a single unresolved sixth note |
+- **Prompt:** Mysterious cinematic exploration music, trace the approval signature in Farther Reach — Authority Archive, glassy synth textures, low strings, slow, curious, loopable
+
+### prevent_the_archive_purge — Prevent the Archive Purge
+- **File:** `godot-world-fracture/audio/score/m107/prevent_the_archive_purge.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Archive approach | Restrained brass and distant choir | | Signature reconstruction | Tense strings and low electronic pulses | | Record purge | Driving orchestral percussion | | Archive Magistrate | Heavy brass and fragmented ancient motifs | | Regent designation reveal | Silence followed by a single unresolved sixth note |
+- **Prompt:** Mysterious cinematic exploration music, prevent the archive purge in Farther Reach — Authority Archive, glassy synth textures, low strings, slow, curious, loopable
+
+### phase_3_the_matching_signatu — Phase 3: The Matching Signature
+- **File:** `godot-world-fracture/audio/score/m107/phase_3_the_matching_signatu.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Archive approach | Restrained brass and distant choir | | Signature reconstruction | Tense strings and low electronic pulses | | Record purge | Driving orchestral percussion | | Archive Magistrate | Heavy brass and fragmented ancient motifs | | Regent designation reveal | Silence followed by a single unresolved sixth note |
+- **Prompt:** Mysterious cinematic exploration music, phase 3: the matching signature in Farther Reach — Authority Archive, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 108 — The Seat of Regency
+
+### the_seat_of_regency — The Seat of Regency
+- **File:** `godot-world-fracture/audio/score/m108/the_seat_of_regency.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Regency fortress approach | Heavy orchestral strings and distant brass | | Outer defenses | Full cinematic percussion and wartheme fragments | | Original mandate | Restrained piano and First Keeper motif | | Regency Marshal introduction | Powerful brass, drums and mechanical accents | | Emergency mandate phase | Accelerating strings and distorted ancient motifs | | First Ke
+- **Prompt:** Mysterious cinematic exploration music, the seat of regency in Farther Reach — Seat of Regency, glassy synth textures, low strings, slow, curious, loopable
+
+### breach_the_outer_defenses — Breach the Outer Defenses
+- **File:** `godot-world-fracture/audio/score/m108/breach_the_outer_defenses.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Regency fortress approach | Heavy orchestral strings and distant brass | | Outer defenses | Full cinematic percussion and wartheme fragments | | Original mandate | Restrained piano and First Keeper motif | | Regency Marshal introduction | Powerful brass, drums and mechanical accents | | Emergency mandate phase | Accelerating strings and distorted ancient motifs | | First Ke
+- **Prompt:** Driving hybrid orchestral combat music, breach the outer defenses in Farther Reach — Seat of Regency, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### recover_the_original_regency — Recover the Original Regency Mandate
+- **File:** `godot-world-fracture/audio/score/m108/recover_the_original_regency.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Regency fortress approach | Heavy orchestral strings and distant brass | | Outer defenses | Full cinematic percussion and wartheme fragments | | Original mandate | Restrained piano and First Keeper motif | | Regency Marshal introduction | Powerful brass, drums and mechanical accents | | Emergency mandate phase | Accelerating strings and distorted ancient motifs | | First Ke
+- **Prompt:** Mysterious cinematic exploration music, recover the original regency mandate in Farther Reach — Seat of Regency, glassy synth textures, low strings, slow, curious, loopable
+
+### investigate_the_amended_mand — Investigate the Amended Mandate
+- **File:** `godot-world-fracture/audio/score/m108/investigate_the_amended_mand.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Regency fortress approach | Heavy orchestral strings and distant brass | | Outer defenses | Full cinematic percussion and wartheme fragments | | Original mandate | Restrained piano and First Keeper motif | | Regency Marshal introduction | Powerful brass, drums and mechanical accents | | Emergency mandate phase | Accelerating strings and distorted ancient motifs | | First Ke
+- **Prompt:** Mysterious cinematic exploration music, investigate the amended mandate in Farther Reach — Seat of Regency, glassy synth textures, low strings, slow, curious, loopable
+
+### reach_the_central_command_ch — Reach the Central Command Chamber
+- **File:** `godot-world-fracture/audio/score/m108/reach_the_central_command_ch.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Regency fortress approach | Heavy orchestral strings and distant brass | | Outer defenses | Full cinematic percussion and wartheme fragments | | Original mandate | Restrained piano and First Keeper motif | | Regency Marshal introduction | Powerful brass, drums and mechanical accents | | Emergency mandate phase | Accelerating strings and distorted ancient motifs | | First Ke
+- **Prompt:** Cinematic tension, reach the central command chamber in Farther Reach — Seat of Regency, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### the_regency_marshal — The Regency Marshal
+- **File:** `godot-world-fracture/audio/score/m108/the_regency_marshal.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music | ||| | Regency fortress approach | Heavy orchestral strings and distant brass | | Outer defenses | Full cinematic percussion and wartheme fragments | | Original mandate | Restrained piano and First Keeper motif | | Regency Marshal introduction | Powerful brass, drums and mechanical accents | | Emergency mandate phase | Accelerating strings and distorted ancient motifs | | First Ke
+- **Prompt:** Epic cinematic boss battle music, the regency marshal in Farther Reach — Seat of Regency, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_regent_refused_to_relinq — The Regent Refused to Relinquish Authority
+- **File:** `godot-world-fracture/audio/score/m108/the_regent_refused_to_relinq.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Regency fortress approach | Heavy orchestral strings and distant brass | | Outer defenses | Full cinematic percussion and wartheme fragments | | Original mandate | Restrained piano and First Keeper motif | | Regency Marshal introduction | Powerful brass, drums and mechanical accents | | Emergency mandate phase | Accelerating strings and distorted ancient motifs | | First Ke
+- **Prompt:** Dark minimal cinematic cue, the regent refused to relinquish authority in Farther Reach — Seat of Regency, low drone, distant brass, near silence, slow, ominous, loopable
+
+## Mission 109 — The Regent's Witness
+
+### the_last_observer — The Last Observer
+- **File:** `godot-world-fracture/audio/score/m109/the_last_observer.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Witness introduction | Intimate piano and restrained strings | | Private correspondence | First Keeper motif against a darker regency theme | | Facility assault | Driving orchestral percussion and urgent brass | | Identity Enforcer introduction | Mechanical percussion and distorted authorization motif | | Record protection phase | Rapid strings and escalating perc
+- **Prompt:** Mysterious cinematic exploration music, the last observer in Farther Reach — The Regent's Witness, glassy synth textures, low strings, slow, curious, loopable
+
+### recover_the_regent_s_origina — Recover the Regent's Original Identity Record
+- **File:** `godot-world-fracture/audio/score/m109/recover_the_regent_s_origina.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Witness introduction | Intimate piano and restrained strings | | Private correspondence | First Keeper motif against a darker regency theme | | Facility assault | Driving orchestral percussion and urgent brass | | Identity Enforcer introduction | Mechanical percussion and distorted authorization motif | | Record protection phase | Rapid strings and escalating perc
+- **Prompt:** Mysterious cinematic exploration music, recover the regent's original identity record in Farther Reach — The Regent's Witness, glassy synth textures, low strings, slow, curious, loopable
+
+### recover_the_regent_s_private — Recover the Regent's Private Correspondence
+- **File:** `godot-world-fracture/audio/score/m109/recover_the_regent_s_private.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Witness introduction | Intimate piano and restrained strings | | Private correspondence | First Keeper motif against a darker regency theme | | Facility assault | Driving orchestral percussion and urgent brass | | Identity Enforcer introduction | Mechanical percussion and distorted authorization motif | | Record protection phase | Rapid strings and escalating perc
+- **Prompt:** Mysterious cinematic exploration music, recover the regent's private correspondence in Farther Reach — The Regent's Witness, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_witness_facility — Defend the Witness Facility
+- **File:** `godot-world-fracture/audio/score/m109/defend_the_witness_facility.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Witness introduction | Intimate piano and restrained strings | | Private correspondence | First Keeper motif against a darker regency theme | | Facility assault | Driving orchestral percussion and urgent brass | | Identity Enforcer introduction | Mechanical percussion and distorted authorization motif | | Record protection phase | Rapid strings and escalating perc
+- **Prompt:** Driving hybrid orchestral combat music, defend the witness facility in Farther Reach — The Regent's Witness, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_identity_enforcer — The Identity Enforcer
+- **File:** `godot-world-fracture/audio/score/m109/the_identity_enforcer.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music direction | ||| | Witness introduction | Intimate piano and restrained strings | | Private correspondence | First Keeper motif against a darker regency theme | | Facility assault | Driving orchestral percussion and urgent brass | | Identity Enforcer introduction | Mechanical percussion and distorted authorization motif | | Record protection phase | Rapid strings and escalating perc
+- **Prompt:** Epic cinematic boss battle music, the identity enforcer in Farther Reach — The Regent's Witness, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_regent_disappeared — The Regent Disappeared
+- **File:** `godot-world-fracture/audio/score/m109/the_regent_disappeared.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Witness introduction | Intimate piano and restrained strings | | Private correspondence | First Keeper motif against a darker regency theme | | Facility assault | Driving orchestral percussion and urgent brass | | Identity Enforcer introduction | Mechanical percussion and distorted authorization motif | | Record protection phase | Rapid strings and escalating perc
+- **Prompt:** Mysterious cinematic exploration music, the regent disappeared in Farther Reach — The Regent's Witness, glassy synth textures, low strings, slow, curious, loopable
+
 ## Mission 11 — After the First Seal
 
 ### hollow_victory — A Victory That Doesn't Feel Like One
@@ -595,6 +807,208 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 - **File:** `godot-world-fracture/audio/score/m11/second_signal.ogg`
 - **Direction (your script):** | Scene | Music direction | ||| | First Seal aftermath | Restrained strings, distant choir, subdued First Seal motif | | Command shelter | Low ambient electronics and soft piano; dialogue remains foregrounded | | Eastern perimeter | Building orchestral percussion, urgent strings and brass | | Siege Engine arrival | Heavy industrial percussion and low brass | | Siege Engine phases | Escalating boss
 - **Prompt:** Mysterious cinematic exploration music, a second signal in Aetherion — the First Seal Front, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 110 — The Place of Withdrawal
+
+### the_place_of_withdrawal — The Place of Withdrawal
+- **File:** `godot-world-fracture/audio/score/m110/the_place_of_withdrawal.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Settlement arrival | Lonely piano and distant atmospheric strings | | Regent’s personal records | Reflective orchestral theme | | Credential Hunter assault | Heavy percussion and distorted regency motif | | Collector introduction | Mechanical brass and low strings | | Final boss phase | Full orchestral escalation | | Custody revelation | Quiet strings and unresolved ancient
+- **Prompt:** Mysterious cinematic exploration music, the place of withdrawal in Farther Reach — The Place of Withdrawal, glassy synth textures, low strings, slow, curious, loopable
+
+### follow_the_regent_s_personal — Follow the Regent’s Personal Trail
+- **File:** `godot-world-fracture/audio/score/m110/follow_the_regent_s_personal.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Settlement arrival | Lonely piano and distant atmospheric strings | | Regent’s personal records | Reflective orchestral theme | | Credential Hunter assault | Heavy percussion and distorted regency motif | | Collector introduction | Mechanical brass and low strings | | Final boss phase | Full orchestral escalation | | Custody revelation | Quiet strings and unresolved ancient
+- **Prompt:** Cinematic tension, follow the regent’s personal trail in Farther Reach — The Place of Withdrawal, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### recover_the_departure_record — Recover the Departure Records
+- **File:** `godot-world-fracture/audio/score/m110/recover_the_departure_record.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Settlement arrival | Lonely piano and distant atmospheric strings | | Regent’s personal records | Reflective orchestral theme | | Credential Hunter assault | Heavy percussion and distorted regency motif | | Collector introduction | Mechanical brass and low strings | | Final boss phase | Full orchestral escalation | | Custody revelation | Quiet strings and unresolved ancient
+- **Prompt:** Mysterious cinematic exploration music, recover the departure records in Farther Reach — The Place of Withdrawal, glassy synth textures, low strings, slow, curious, loopable
+
+### descend_into_the_withdrawal — Descend Into the Withdrawal Shelter
+- **File:** `godot-world-fracture/audio/score/m110/descend_into_the_withdrawal.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Settlement arrival | Lonely piano and distant atmospheric strings | | Regent’s personal records | Reflective orchestral theme | | Credential Hunter assault | Heavy percussion and distorted regency motif | | Collector introduction | Mechanical brass and low strings | | Final boss phase | Full orchestral escalation | | Custody revelation | Quiet strings and unresolved ancient
+- **Prompt:** Cinematic tension, descend into the withdrawal shelter in Farther Reach — The Place of Withdrawal, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### the_credential_collector — The Credential Collector
+- **File:** `godot-world-fracture/audio/score/m110/the_credential_collector.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music | ||| | Settlement arrival | Lonely piano and distant atmospheric strings | | Regent’s personal records | Reflective orchestral theme | | Credential Hunter assault | Heavy percussion and distorted regency motif | | Collector introduction | Mechanical brass and low strings | | Final boss phase | Full orchestral escalation | | Custody revelation | Quiet strings and unresolved ancient
+- **Prompt:** Epic cinematic boss battle music, the credential collector in Farther Reach — The Place of Withdrawal, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### major_discovery — Major Discovery
+- **File:** `godot-world-fracture/audio/score/m110/major_discovery.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Settlement arrival | Lonely piano and distant atmospheric strings | | Regent’s personal records | Reflective orchestral theme | | Credential Hunter assault | Heavy percussion and distorted regency motif | | Collector introduction | Mechanical brass and low strings | | Final boss phase | Full orchestral escalation | | Custody revelation | Quiet strings and unresolved ancient
+- **Prompt:** Mysterious cinematic exploration music, major discovery in Farther Reach — The Place of Withdrawal, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 111 — The Chamber of Custody
+
+### the_chamber_of_custody — The Chamber of Custody
+- **File:** `godot-world-fracture/audio/score/m111/the_chamber_of_custody.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Prison arrival | Low strings and distant metallic ambience | | Regent testimony | Restrained piano and mournful orchestration | | First Keeper exchange | Emotional counterpoint between Keeper and Regent themes | | Custody Executor | Heavy cinematic percussion and brass | | Final objection recovery | Silence followed by the First Keeper motif | | Final Station discovery | Ex
+- **Prompt:** Mysterious cinematic exploration music, the chamber of custody in Farther Reach — The Chamber of Custody, glassy synth textures, low strings, slow, curious, loopable
+
+### search_the_custody_records — Search the Custody Records
+- **File:** `godot-world-fracture/audio/score/m111/search_the_custody_records.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Prison arrival | Low strings and distant metallic ambience | | Regent testimony | Restrained piano and mournful orchestration | | First Keeper exchange | Emotional counterpoint between Keeper and Regent themes | | Custody Executor | Heavy cinematic percussion and brass | | Final objection recovery | Silence followed by the First Keeper motif | | Final Station discovery | Ex
+- **Prompt:** Mysterious cinematic exploration music, search the custody records in Farther Reach — The Chamber of Custody, glassy synth textures, low strings, slow, curious, loopable
+
+### locate_the_regent — Locate the Regent
+- **File:** `godot-world-fracture/audio/score/m111/locate_the_regent.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Prison arrival | Low strings and distant metallic ambience | | Regent testimony | Restrained piano and mournful orchestration | | First Keeper exchange | Emotional counterpoint between Keeper and Regent themes | | Custody Executor | Heavy cinematic percussion and brass | | Final objection recovery | Silence followed by the First Keeper motif | | Final Station discovery | Ex
+- **Prompt:** Mysterious cinematic exploration music, locate the regent in Farther Reach — The Chamber of Custody, glassy synth textures, low strings, slow, curious, loopable
+
+### recover_the_first_keeper_s_f — Recover the First Keeper’s Final Objection
+- **File:** `godot-world-fracture/audio/score/m111/recover_the_first_keeper_s_f.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Prison arrival | Low strings and distant metallic ambience | | Regent testimony | Restrained piano and mournful orchestration | | First Keeper exchange | Emotional counterpoint between Keeper and Regent themes | | Custody Executor | Heavy cinematic percussion and brass | | Final objection recovery | Silence followed by the First Keeper motif | | Final Station discovery | Ex
+- **Prompt:** Mysterious cinematic exploration music, recover the first keeper’s final objection in Farther Reach — The Chamber of Custody, glassy synth textures, low strings, slow, curious, loopable
+
+### the_custody_executor — The Custody Executor
+- **File:** `godot-world-fracture/audio/score/m111/the_custody_executor.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music | ||| | Prison arrival | Low strings and distant metallic ambience | | Regent testimony | Restrained piano and mournful orchestration | | First Keeper exchange | Emotional counterpoint between Keeper and Regent themes | | Custody Executor | Heavy cinematic percussion and brass | | Final objection recovery | Silence followed by the First Keeper motif | | Final Station discovery | Ex
+- **Prompt:** Epic cinematic boss battle music, the custody executor in Farther Reach — The Chamber of Custody, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### major_revelation — Major Revelation
+- **File:** `godot-world-fracture/audio/score/m111/major_revelation.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Prison arrival | Low strings and distant metallic ambience | | Regent testimony | Restrained piano and mournful orchestration | | First Keeper exchange | Emotional counterpoint between Keeper and Regent themes | | Custody Executor | Heavy cinematic percussion and brass | | Final objection recovery | Silence followed by the First Keeper motif | | Final Station discovery | Ex
+- **Prompt:** Mysterious cinematic exploration music, major revelation in Farther Reach — The Chamber of Custody, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 112 — The First Keeper
+
+### the_first_keeper — The First Keeper
+- **File:** `godot-world-fracture/audio/score/m112/the_first_keeper.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Final Station arrival | Monumental strings, choir and ancient Keeper motif | | Succession restoration | Slowly building orchestral tension | | Unknown authority reveal | Deep brass and distorted regency theme | | Continuance Sovereign introduction | Full orchestral power and heavy percussion | | Phase 2 — Boundary breaks | Rapid strings, hybrid electronics and esc
+- **Prompt:** Mysterious cinematic exploration music, the first keeper in Farther Reach — The First Keeper’s Final Station, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_succession_recor — Restore the Succession Record
+- **File:** `godot-world-fracture/audio/score/m112/restore_the_succession_recor.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Final Station arrival | Monumental strings, choir and ancient Keeper motif | | Succession restoration | Slowly building orchestral tension | | Unknown authority reveal | Deep brass and distorted regency theme | | Continuance Sovereign introduction | Full orchestral power and heavy percussion | | Phase 2 — Boundary breaks | Rapid strings, hybrid electronics and esc
+- **Prompt:** Mysterious cinematic exploration music, restore the succession record in Farther Reach — The First Keeper’s Final Station, glassy synth textures, low strings, slow, curious, loopable
+
+### investigate_the_unfinished_s — Investigate the Unfinished Succession
+- **File:** `godot-world-fracture/audio/score/m112/investigate_the_unfinished_s.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Final Station arrival | Monumental strings, choir and ancient Keeper motif | | Succession restoration | Slowly building orchestral tension | | Unknown authority reveal | Deep brass and distorted regency theme | | Continuance Sovereign introduction | Full orchestral power and heavy percussion | | Phase 2 — Boundary breaks | Rapid strings, hybrid electronics and esc
+- **Prompt:** Mysterious cinematic exploration music, investigate the unfinished succession in Farther Reach — The First Keeper’s Final Station, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_final_station — Defend the Final Station
+- **File:** `godot-world-fracture/audio/score/m112/defend_the_final_station.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Final Station arrival | Monumental strings, choir and ancient Keeper motif | | Succession restoration | Slowly building orchestral tension | | Unknown authority reveal | Deep brass and distorted regency theme | | Continuance Sovereign introduction | Full orchestral power and heavy percussion | | Phase 2 — Boundary breaks | Rapid strings, hybrid electronics and esc
+- **Prompt:** Driving hybrid orchestral combat music, defend the final station in Farther Reach — The First Keeper’s Final Station, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_authority_reveals_itself — The Authority Reveals Itself
+- **File:** `godot-world-fracture/audio/score/m112/the_authority_reveals_itself.ogg`
+- **Direction (your script):** | Scene | Music direction | ||| | Final Station arrival | Monumental strings, choir and ancient Keeper motif | | Succession restoration | Slowly building orchestral tension | | Unknown authority reveal | Deep brass and distorted regency theme | | Continuance Sovereign introduction | Full orchestral power and heavy percussion | | Phase 2 — Boundary breaks | Rapid strings, hybrid electronics and esc
+- **Prompt:** Mysterious cinematic exploration music, the authority reveals itself in Farther Reach — The First Keeper’s Final Station, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 113 — The Dominion's Edge
+
+### the_dominion_s_edge — The Dominion's Edge
+- **File:** `godot-world-fracture/audio/score/m113/the_dominion_s_edge.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Dominion approach | Expansive orchestral strings with unfamiliar regional percussion | | Frontier crossing | Restrained tension and distant choir | | Settlement defense | Main campaign war theme with Dominion percussion | | Representative dialogue | Sparse strings and a new threenote motif | | Dominion Breaker | Heavy brass, drums and mechanical rhythm | | Unnamed Assembly 
+- **Prompt:** Mysterious cinematic exploration music, the dominion's edge in Farther Reach — Dominion Frontier, glassy synth textures, low strings, slow, curious, loopable
+
+### cross_the_frontier — Cross the Frontier
+- **File:** `godot-world-fracture/audio/score/m113/cross_the_frontier.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Dominion approach | Expansive orchestral strings with unfamiliar regional percussion | | Frontier crossing | Restrained tension and distant choir | | Settlement defense | Main campaign war theme with Dominion percussion | | Representative dialogue | Sparse strings and a new threenote motif | | Dominion Breaker | Heavy brass, drums and mechanical rhythm | | Unnamed Assembly 
+- **Prompt:** Cinematic tension, cross the frontier in Farther Reach — Dominion Frontier, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### defend_the_settlement_entran — Defend the Settlement Entrance
+- **File:** `godot-world-fracture/audio/score/m113/defend_the_settlement_entran.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Dominion approach | Expansive orchestral strings with unfamiliar regional percussion | | Frontier crossing | Restrained tension and distant choir | | Settlement defense | Main campaign war theme with Dominion percussion | | Representative dialogue | Sparse strings and a new threenote motif | | Dominion Breaker | Heavy brass, drums and mechanical rhythm | | Unnamed Assembly 
+- **Prompt:** Driving hybrid orchestral combat music, defend the settlement entrance in Farther Reach — Dominion Frontier, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### meet_the_dominion_s_represen — Meet the Dominion's Representative
+- **File:** `godot-world-fracture/audio/score/m113/meet_the_dominion_s_represen.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Dominion approach | Expansive orchestral strings with unfamiliar regional percussion | | Frontier crossing | Restrained tension and distant choir | | Settlement defense | Main campaign war theme with Dominion percussion | | Representative dialogue | Sparse strings and a new threenote motif | | Dominion Breaker | Heavy brass, drums and mechanical rhythm | | Unnamed Assembly 
+- **Prompt:** Mysterious cinematic exploration music, meet the dominion's representative in Farther Reach — Dominion Frontier, glassy synth textures, low strings, slow, curious, loopable
+
+### recover_the_frontier_inciden — Recover the Frontier Incident Record
+- **File:** `godot-world-fracture/audio/score/m113/recover_the_frontier_inciden.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Dominion approach | Expansive orchestral strings with unfamiliar regional percussion | | Frontier crossing | Restrained tension and distant choir | | Settlement defense | Main campaign war theme with Dominion percussion | | Representative dialogue | Sparse strings and a new threenote motif | | Dominion Breaker | Heavy brass, drums and mechanical rhythm | | Unnamed Assembly 
+- **Prompt:** Mysterious cinematic exploration music, recover the frontier incident record in Farther Reach — Dominion Frontier, glassy synth textures, low strings, slow, curious, loopable
+
+### the_dominion_breaker — The Dominion Breaker
+- **File:** `godot-world-fracture/audio/score/m113/the_dominion_breaker.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music | ||| | Dominion approach | Expansive orchestral strings with unfamiliar regional percussion | | Frontier crossing | Restrained tension and distant choir | | Settlement defense | Main campaign war theme with Dominion percussion | | Representative dialogue | Sparse strings and a new threenote motif | | Dominion Breaker | Heavy brass, drums and mechanical rhythm | | Unnamed Assembly 
+- **Prompt:** Epic cinematic boss battle music, the dominion breaker in Farther Reach — Dominion Frontier, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_dominion_s_edge_aftermat — The Dominion's Edge: Aftermath
+- **File:** `godot-world-fracture/audio/score/m113/the_dominion_s_edge_aftermat.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Dominion approach | Expansive orchestral strings with unfamiliar regional percussion | | Frontier crossing | Restrained tension and distant choir | | Settlement defense | Main campaign war theme with Dominion percussion | | Representative dialogue | Sparse strings and a new threenote motif | | Dominion Breaker | Heavy brass, drums and mechanical rhythm | | Unnamed Assembly 
+- **Prompt:** Mysterious cinematic exploration music, the dominion's edge: aftermath in Farther Reach — Dominion Frontier, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 114 — The Names We Abandoned
+
+### the_names_we_abandoned — The Names We Abandoned
+- **File:** `godot-world-fracture/audio/score/m114/the_names_we_abandoned.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Residential quarter | Warm strings and restrained regional percussion | | Identity stations | Sparse piano and subtle electronic pulses | | Archive infiltration | Low strings and rhythmic ticking percussion | | Archive defense | Urgent orchestral action theme | | Namekeeper | Distorted vocal textures and heavy percussion | | Sixthposition discovery | Sixnote sequence, with 
+- **Prompt:** Mysterious cinematic exploration music, the names we abandoned in Dominion — The Nameless Quarter, glassy synth textures, low strings, slow, curious, loopable
+
+### investigate_the_identity_sta — Investigate the Identity Stations
+- **File:** `godot-world-fracture/audio/score/m114/investigate_the_identity_sta.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Residential quarter | Warm strings and restrained regional percussion | | Identity stations | Sparse piano and subtle electronic pulses | | Archive infiltration | Low strings and rhythmic ticking percussion | | Archive defense | Urgent orchestral action theme | | Namekeeper | Distorted vocal textures and heavy percussion | | Sixthposition discovery | Sixnote sequence, with 
+- **Prompt:** Mysterious cinematic exploration music, investigate the identity stations in Dominion — The Nameless Quarter, glassy synth textures, low strings, slow, curious, loopable
+
+### help_recover_the_community_a — Help Recover the Community Archive
+- **File:** `godot-world-fracture/audio/score/m114/help_recover_the_community_a.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Residential quarter | Warm strings and restrained regional percussion | | Identity stations | Sparse piano and subtle electronic pulses | | Archive infiltration | Low strings and rhythmic ticking percussion | | Archive defense | Urgent orchestral action theme | | Namekeeper | Distorted vocal textures and heavy percussion | | Sixthposition discovery | Sixnote sequence, with 
+- **Prompt:** Mysterious cinematic exploration music, help recover the community archive in Dominion — The Nameless Quarter, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_archive_keepers — Defend the Archive Keepers
+- **File:** `godot-world-fracture/audio/score/m114/defend_the_archive_keepers.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Residential quarter | Warm strings and restrained regional percussion | | Identity stations | Sparse piano and subtle electronic pulses | | Archive infiltration | Low strings and rhythmic ticking percussion | | Archive defense | Urgent orchestral action theme | | Namekeeper | Distorted vocal textures and heavy percussion | | Sixthposition discovery | Sixnote sequence, with 
+- **Prompt:** Driving hybrid orchestral combat music, defend the archive keepers in Dominion — The Nameless Quarter, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### reconstruct_the_removal_deci — Reconstruct the Removal Decision
+- **File:** `godot-world-fracture/audio/score/m114/reconstruct_the_removal_deci.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Residential quarter | Warm strings and restrained regional percussion | | Identity stations | Sparse piano and subtle electronic pulses | | Archive infiltration | Low strings and rhythmic ticking percussion | | Archive defense | Urgent orchestral action theme | | Namekeeper | Distorted vocal textures and heavy percussion | | Sixthposition discovery | Sixnote sequence, with 
+- **Prompt:** Mysterious cinematic exploration music, reconstruct the removal decision in Dominion — The Nameless Quarter, glassy synth textures, low strings, slow, curious, loopable
+
+### the_namekeeper — The Namekeeper
+- **File:** `godot-world-fracture/audio/score/m114/the_namekeeper.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music | ||| | Residential quarter | Warm strings and restrained regional percussion | | Identity stations | Sparse piano and subtle electronic pulses | | Archive infiltration | Low strings and rhythmic ticking percussion | | Archive defense | Urgent orchestral action theme | | Namekeeper | Distorted vocal textures and heavy percussion | | Sixthposition discovery | Sixnote sequence, with 
+- **Prompt:** Epic cinematic boss battle music, the namekeeper in Dominion — The Nameless Quarter, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_names_we_abandoned_after — The Names We Abandoned: Aftermath
+- **File:** `godot-world-fracture/audio/score/m114/the_names_we_abandoned_after.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Residential quarter | Warm strings and restrained regional percussion | | Identity stations | Sparse piano and subtle electronic pulses | | Archive infiltration | Low strings and rhythmic ticking percussion | | Archive defense | Urgent orchestral action theme | | Namekeeper | Distorted vocal textures and heavy percussion | | Sixthposition discovery | Sixnote sequence, with 
+- **Prompt:** Mysterious cinematic exploration music, the names we abandoned: aftermath in Dominion — The Nameless Quarter, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 115 — The Unnamed Assembly
+
+### the_unnamed_assembly — The Unnamed Assembly
+- **File:** `godot-world-fracture/audio/score/m115/the_unnamed_assembly.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Assembly chamber opening | Monumental ancient choir and low strings | | Five positions restoration | Fivenote motif, each position adding a distinct orchestral layer | | Sixth position activation | Complete sixnote sequence, final note sustained but unresolved | | Assembly Arbiter introduction | Heavy brass and ceremonial percussion | | Boss phase transitions | Dynamic orch
+- **Prompt:** Mysterious cinematic exploration music, the unnamed assembly in Dominion — The Unnamed Assembly, glassy synth textures, low strings, slow, curious, loopable
+
+### activate_the_five_known_posi — Activate the Five Known Positions
+- **File:** `godot-world-fracture/audio/score/m115/activate_the_five_known_posi.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Assembly chamber opening | Monumental ancient choir and low strings | | Five positions restoration | Fivenote motif, each position adding a distinct orchestral layer | | Sixth position activation | Complete sixnote sequence, final note sustained but unresolved | | Assembly Arbiter introduction | Heavy brass and ceremonial percussion | | Boss phase transitions | Dynamic orch
+- **Prompt:** Mysterious cinematic exploration music, activate the five known positions in Dominion — The Unnamed Assembly, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_sixth_position — Restore the Sixth Position
+- **File:** `godot-world-fracture/audio/score/m115/restore_the_sixth_position.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Assembly chamber opening | Monumental ancient choir and low strings | | Five positions restoration | Fivenote motif, each position adding a distinct orchestral layer | | Sixth position activation | Complete sixnote sequence, final note sustained but unresolved | | Assembly Arbiter introduction | Heavy brass and ceremonial percussion | | Boss phase transitions | Dynamic orch
+- **Prompt:** Mysterious cinematic exploration music, restore the sixth position in Dominion — The Unnamed Assembly, glassy synth textures, low strings, slow, curious, loopable
+
+### recover_the_withheld_stateme — Recover the Withheld Statement
+- **File:** `godot-world-fracture/audio/score/m115/recover_the_withheld_stateme.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Assembly chamber opening | Monumental ancient choir and low strings | | Five positions restoration | Fivenote motif, each position adding a distinct orchestral layer | | Sixth position activation | Complete sixnote sequence, final note sustained but unresolved | | Assembly Arbiter introduction | Heavy brass and ceremonial percussion | | Boss phase transitions | Dynamic orch
+- **Prompt:** Mysterious cinematic exploration music, recover the withheld statement in Dominion — The Unnamed Assembly, glassy synth textures, low strings, slow, curious, loopable
+
+### survive_the_assembly_defense — Survive the Assembly Defense
+- **File:** `godot-world-fracture/audio/score/m115/survive_the_assembly_defense.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Assembly chamber opening | Monumental ancient choir and low strings | | Five positions restoration | Fivenote motif, each position adding a distinct orchestral layer | | Sixth position activation | Complete sixnote sequence, final note sustained but unresolved | | Assembly Arbiter introduction | Heavy brass and ceremonial percussion | | Boss phase transitions | Dynamic orch
+- **Prompt:** Driving hybrid orchestral combat music, survive the assembly defense in Dominion — The Unnamed Assembly, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_assembly_arbiter — The Assembly Arbiter
+- **File:** `godot-world-fracture/audio/score/m115/the_assembly_arbiter.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** | Scene | Music | ||| | Assembly chamber opening | Monumental ancient choir and low strings | | Five positions restoration | Fivenote motif, each position adding a distinct orchestral layer | | Sixth position activation | Complete sixnote sequence, final note sustained but unresolved | | Assembly Arbiter introduction | Heavy brass and ceremonial percussion | | Boss phase transitions | Dynamic orch
+- **Prompt:** Epic cinematic boss battle music, the assembly arbiter in Dominion — The Unnamed Assembly, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_record_that_survived — The Record that Survived
+- **File:** `godot-world-fracture/audio/score/m115/the_record_that_survived.ogg`
+- **Direction (your script):** | Scene | Music | ||| | Assembly chamber opening | Monumental ancient choir and low strings | | Five positions restoration | Fivenote motif, each position adding a distinct orchestral layer | | Sixth position activation | Complete sixnote sequence, final note sustained but unresolved | | Assembly Arbiter introduction | Heavy brass and ceremonial percussion | | Boss phase transitions | Dynamic orch
+- **Prompt:** Mysterious cinematic exploration music, the record that survived in Dominion — The Unnamed Assembly, glassy synth textures, low strings, slow, curious, loopable
 
 ## Mission 12 — The Drowned Archive
 

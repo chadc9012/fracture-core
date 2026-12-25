@@ -65,6 +65,18 @@ CAST = {
     "MEDICAL OFFICER": (LT, 366, "plain"),
     "TECHNICIAN": (LT, 374, "plain"),
     "EMERGENCY BROADCAST": (LT, 412, "radio"),
+    # Chapters 9–10, Missions 104–115 (Dec 25, conv-6)
+    "ADJUDICATOR": ("en-gb-alan-low", None, "fracture"),
+    "MAGISTRATE": (LT, 66, "plain"),
+    "MARSHAL": ("en-gb-alan-low", None, "fracture"),
+    "REGENT": (LT, 106, "plain"),
+    "REGENT RECORDING": (LT, 143, "tv"),
+    "UNKNOWN AUTHORITY": (LT, 184, "plain"),
+    "DOMINION SENTINEL": ("en-gb-alan-low", None, "fracture"),
+    "DOMINION REPRESENTATIVE": (LT, 219, "plain"),
+    "REPRESENTATIVE": (LT, 256, "plain"),
+    "SIXTH-POSITION RECORDING": (LT, 287, "tv"),
+    "ARBITER": ("en-gb-alan-low", None, "fracture"),
     # Chapter 9, Missions 101–103 (Dec 25, conv-6b)
     "FIRST KEEPER RECORDING": (LT, 61, "tv"),
     "SUCCESSION ARBITER": ("en-gb-alan-low", None, "fracture"),

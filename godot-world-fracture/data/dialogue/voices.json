@@ -47560,6 +47560,2130 @@
 "_r"
 ]
 },
+"A104_001": {
+"speaker": "NOVA",
+"text": "The engine is active. Its maintenance cycle has not stopped.",
+"dur": 3.93,
+"variants": [
+""
+]
+},
+"A104_002": {
+"speaker": "PLAYER",
+"text": "Can you identify who's controlling it?",
+"dur": 2.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A104_003": {
+"speaker": "NOVA",
+"text": "No external controller is currently detectable.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A104_004": {
+"speaker": "KADE",
+"text": "Don't shut it down until we understand what it supports.",
+"dur": 3.59,
+"variants": [
+""
+]
+},
+"A104_005": {
+"speaker": "PLAYER",
+"text": "I wasn't planning to.",
+"dur": 1.67,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A104_006": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "The Keeper did not leave the boundary unattended.",
+"dur": 2.64,
+"variants": [
+""
+]
+},
+"A104_007": {
+"speaker": "PLAYER",
+"text": "Then tell me who took over.",
+"dur": 2.1,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A104_008": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "The Keeper left a process, not a successor.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"A104_009": {
+"speaker": "NOVA",
+"text": "The engine was built to maintain an existing condition.",
+"dur": 3.5,
+"variants": [
+""
+]
+},
+"A104_010": {
+"speaker": "PLAYER",
+"text": "Not to decide whether the boundary should exist.",
+"dur": 3.12,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A104_011": {
+"speaker": "NOVA",
+"text": "Correct. That distinction is important.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"A104_012": {
+"speaker": "GUARDIAN",
+"text": "Continuance cannot be interrupted.",
+"dur": 2.37,
+"variants": [
+""
+]
+},
+"A104_013": {
+"speaker": "PLAYER",
+"text": "Who gave you that order?",
+"dur": 1.9,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A104_014": {
+"speaker": "GUARDIAN",
+"text": "Command source unavailable.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"A104_015": {
+"speaker": "NOVA",
+"text": "The engine is transmitting maintenance reports somewhere.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"A104_016": {
+"speaker": "PLAYER",
+"text": "To whom?",
+"dur": 1.16,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A104_017": {
+"speaker": "NOVA",
+"text": "A facility designated the Receiver.",
+"dur": 2.58,
+"variants": [
+""
+]
+},
+"A104_018": {
+"speaker": "PLAYER",
+"text": "Someone's been watching it.",
+"dur": 1.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A104_019": {
+"speaker": "NOVA",
+"text": "Or something has been collecting the reports.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"A105_001": {
+"speaker": "NOVA",
+"text": "Every maintenance report was copied here.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"A105_002": {
+"speaker": "PLAYER",
+"text": "Every one?",
+"dur": 1.29,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A105_003": {
+"speaker": "NOVA",
+"text": "The surviving index begins shortly after the succession was interrupted.",
+"dur": 4.46,
+"variants": [
+""
+]
+},
+"A105_004": {
+"speaker": "PLAYER",
+"text": "So whoever built this knew the Keeper was gone.",
+"dur": 2.89,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A105_005": {
+"speaker": "NOVA",
+"text": "The sequence supports that interpretation, but it does not establish who built it.",
+"dur": 4.85,
+"variants": [
+""
+]
+},
+"A105_006": {
+"speaker": "FIRST UNKNOWN VOICE",
+"text": "The reports were necessary.",
+"dur": 1.7,
+"variants": [
+""
+]
+},
+"A105_007": {
+"speaker": "SECOND UNKNOWN VOICE",
+"text": "Necessary for whom?",
+"dur": 1.33,
+"variants": [
+""
+]
+},
+"A105_008": {
+"speaker": "PLAYER",
+"text": "They changed the reports.",
+"dur": 1.86,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A105_009": {
+"speaker": "NOVA",
+"text": "The source data remains intact. The summaries omitted several significant events.",
+"dur": 5.27,
+"variants": [
+""
+]
+},
+"A105_010": {
+"speaker": "WARDEN",
+"text": "Observer access denied.",
+"dur": 1.94,
+"variants": [
+""
+]
+},
+"A105_011": {
+"speaker": "PLAYER",
+"text": "Who was the observer?",
+"dur": 1.67,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A105_012": {
+"speaker": "WARDEN",
+"text": "Identity withheld.",
+"dur": 1.68,
+"variants": [
+""
+]
+},
+"A105_013": {
+"speaker": "PLAYER",
+"text": "Did they know the boundary was failing?",
+"dur": 2.29,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A105_014": {
+"speaker": "WARDEN",
+"text": "Instability reports were received.",
+"dur": 2.37,
+"variants": [
+""
+]
+},
+"A105_015": {
+"speaker": "PLAYER",
+"text": "The Closed Council. Another assembly?",
+"dur": 2.74,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A105_016": {
+"speaker": "NOVA",
+"text": "The designation appears in older governance records.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"A105_017": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "Not every council had the right to decide.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"A105_018": {
+"speaker": "PLAYER",
+"text": "Did this one?",
+"dur": 1.39,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A105_019": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "They believed they did.",
+"dur": 1.45,
+"variants": [
+""
+]
+},
+"A106_001": {
+"speaker": "PLAYER",
+"text": "Another council.",
+"dur": 1.58,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A106_002": {
+"speaker": "NOVA",
+"text": "This one was not part of the original assembly.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A106_003": {
+"speaker": "PLAYER",
+"text": "Then where did it get its authority?",
+"dur": 2.44,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A106_004": {
+"speaker": "NOVA",
+"text": "That is not established.",
+"dur": 1.69,
+"variants": [
+""
+]
+},
+"A106_005": {
+"speaker": "FIRST UNKNOWN VOICE",
+"text": "The council protected the boundary.",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"A106_006": {
+"speaker": "SECOND UNKNOWN VOICE",
+"text": "It protected its control over the boundary.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"A106_007": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "The two are not the same.",
+"dur": 1.45,
+"variants": [
+""
+]
+},
+"A106_008": {
+"speaker": "PLAYER",
+"text": "They could recommend emergency measures.",
+"dur": 2.89,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A106_009": {
+"speaker": "NOVA",
+"text": "Yes. Permanent decision authority is not present in the surviving mandate.",
+"dur": 4.78,
+"variants": [
+""
+]
+},
+"A106_010": {
+"speaker": "ADJUDICATOR",
+"text": "The decision was necessary.",
+"dur": 1.91,
+"variants": [
+""
+]
+},
+"A106_011": {
+"speaker": "PLAYER",
+"text": "Which decision?",
+"dur": 1.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A106_012": {
+"speaker": "ADJUDICATOR",
+"text": "Continuation without succession.",
+"dur": 2.15,
+"variants": [
+""
+]
+},
+"A106_013": {
+"speaker": "PLAYER",
+"text": "Who ordered it?",
+"dur": 1.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A106_014": {
+"speaker": "ADJUDICATOR",
+"text": "Member identity withheld.",
+"dur": 2.06,
+"variants": [
+""
+]
+},
+"A106_015": {
+"speaker": "PLAYER",
+"text": "The council wasn't the final source.",
+"dur": 2.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A106_016": {
+"speaker": "NOVA",
+"text": "The recovered communication was submitted for authorization.",
+"dur": 3.8,
+"variants": [
+""
+]
+},
+"A106_017": {
+"speaker": "PLAYER",
+"text": "So someone else approved it.",
+"dur": 1.99,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A106_018": {
+"speaker": "NOVA",
+"text": "That remains the most significant unanswered question.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A106_019": {
+"speaker": "FIRST UNKNOWN VOICE",
+"text": "You are following a chain that was never meant to be reconstructed.",
+"dur": 3.32,
+"variants": [
+""
+]
+},
+"A106_020": {
+"speaker": "PLAYER",
+"text": "Then it should have been a lawful chain.",
+"dur": 2.25,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A106_021": {
+"speaker": "SECOND UNKNOWN VOICE",
+"text": "You are close to understanding how the separation became permanent.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"A106_022": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "But understanding the decision will not undo it.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"A106_023": {
+"speaker": "PLAYER",
+"text": "I didn't come here just to undo it.",
+"dur": 2.44,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A106_024": {
+"speaker": "NOVA",
+"text": "Then what did you come here for?",
+"dur": 1.92,
+"variants": [
+""
+]
+},
+"A106_025": {
+"speaker": "PLAYER",
+"text": "To find out who took that choice away.",
+"dur": 2.57,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A107_001": {
+"speaker": "NOVA",
+"text": "The archive contains authorization records from multiple institutions.",
+"dur": 4.59,
+"variants": [
+""
+]
+},
+"A107_002": {
+"speaker": "PLAYER",
+"text": "Can we trace the council's submission?",
+"dur": 2.35,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A107_003": {
+"speaker": "NOVA",
+"text": "Yes. But someone has restricted access to its approval history.",
+"dur": 3.93,
+"variants": [
+""
+]
+},
+"A107_004": {
+"speaker": "KADE",
+"text": "Recover the original records. We need evidence, not another interpretation.",
+"dur": 4.91,
+"variants": [
+""
+]
+},
+"A107_005": {
+"speaker": "FIRST UNKNOWN VOICE",
+"text": "The authority acted because the boundary was becoming unstable.",
+"dur": 3.64,
+"variants": [
+""
+]
+},
+"A107_006": {
+"speaker": "PLAYER",
+"text": "Then why hide who gave the order?",
+"dur": 2.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A107_007": {
+"speaker": "NOVA",
+"text": "The approval matches the external override recovered in the Chamber of the Unnamed.",
+"dur": 5.25,
+"variants": [
+""
+]
+},
+"A107_008": {
+"speaker": "PLAYER",
+"text": "The same authority?",
+"dur": 1.75,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A107_009": {
+"speaker": "NOVA",
+"text": "The same authorization pattern. The identity remains concealed.",
+"dur": 4.14,
+"variants": [
+""
+]
+},
+"A107_010": {
+"speaker": "MAGISTRATE",
+"text": "Identity disclosure prohibited.",
+"dur": 2.1,
+"variants": [
+""
+]
+},
+"A107_011": {
+"speaker": "PLAYER",
+"text": "By whose authority?",
+"dur": 1.75,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A107_012": {
+"speaker": "MAGISTRATE",
+"text": "Approving source.",
+"dur": 1.26,
+"variants": [
+""
+]
+},
+"A107_013": {
+"speaker": "PLAYER",
+"text": "You're protecting the person who gave the order.",
+"dur": 2.99,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A107_014": {
+"speaker": "MAGISTRATE",
+"text": "Correction. I am protecting the designation.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"A107_015": {
+"speaker": "PLAYER",
+"text": "The Regent. Is that a person or a position?",
+"dur": 3.1,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A107_016": {
+"speaker": "NOVA",
+"text": "The archive does not distinguish between them.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"A107_017": {
+"speaker": "SECOND UNKNOWN VOICE",
+"text": "The Regent was never meant to inherit that authority.",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"A107_018": {
+"speaker": "FIRST UNKNOWN VOICE",
+"text": "Someone had to act.",
+"dur": 1.54,
+"variants": [
+""
+]
+},
+"A107_019": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "And someone should have been allowed to question it.",
+"dur": 2.06,
+"variants": [
+""
+]
+},
+"A108_001": {
+"speaker": "KADE",
+"text": "That looks less like an administrative center and more like a fortress.",
+"dur": 4.23,
+"variants": [
+""
+]
+},
+"A108_002": {
+"speaker": "NOVA",
+"text": "The facility was built to withstand an attempt to remove its authority.",
+"dur": 4.27,
+"variants": [
+""
+]
+},
+"A108_003": {
+"speaker": "PLAYER",
+"text": "Who would build something like that?",
+"dur": 2.1,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A108_004": {
+"speaker": "THIRD UNKNOWN VOICE",
+"text": "Someone who feared losing control.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"A108_005": {
+"speaker": "FIRST UNKNOWN VOICE",
+"text": "Or someone who understood the consequences of failure.",
+"dur": 3.21,
+"variants": [
+""
+]
+},
+"A108_006": {
+"speaker": "PLAYER",
+"text": "The Regent was supposed to return authority.",
+"dur": 3.08,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A108_007": {
+"speaker": "NOVA",
+"text": "Yes. The original mandate required it.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"A108_008": {
+"speaker": "MARSHAL",
+"text": "Regency authority remains active.",
+"dur": 2.74,
+"variants": [
+""
+]
+},
+"A108_009": {
+"speaker": "PLAYER",
+"text": "The original mandate expired.",
+"dur": 2.25,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A108_010": {
+"speaker": "MARSHAL",
+"text": "Amendment supersedes original mandate.",
+"dur": 2.9,
+"variants": [
+""
+]
+},
+"A108_011": {
+"speaker": "PLAYER",
+"text": "Who approved the amendment?",
+"dur": 1.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A108_012": {
+"speaker": "MARSHAL",
+"text": "Approval identity withheld.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"A108_013": {
+"speaker": "FIRST KEEPER RECORDING",
+"text": "If the Regent refuses to return authority, the boundary will remain maintained without consent. The maintenance system must not be allowed to inherit that decision.",
+"dur": 10.95,
+"variants": [
+""
+]
+},
+"A108_014": {
+"speaker": "PLAYER",
+"text": "The Keeper knew this could happen.",
+"dur": 2.16,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A108_015": {
+"speaker": "NOVA",
+"text": "Yes. The Keeper attempted to prevent it.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"A108_016": {
+"speaker": "NOVA",
+"text": "This device contains the Regent's original access credentials.",
+"dur": 4.08,
+"variants": [
+""
+]
+},
+"A108_017": {
+"speaker": "PLAYER",
+"text": "Can you identify the person who used it?",
+"dur": 2.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A108_018": {
+"speaker": "NOVA",
+"text": "The credentials are intact. The identity record is stored elsewhere.",
+"dur": 4.12,
+"variants": [
+""
+]
+},
+"A108_019": {
+"speaker": "SECOND UNKNOWN VOICE",
+"text": "Someone remained when the Regent left.",
+"dur": 2.34,
+"variants": [
+""
+]
+},
+"A108_020": {
+"speaker": "PLAYER",
+"text": "Someone who knows who they were?",
+"dur": 1.9,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A108_021": {
+"speaker": "SECOND UNKNOWN VOICE",
+"text": "Someone who knows what they became.",
+"dur": 2.11,
+"variants": [
+""
+]
+},
+"A109_001": {
+"speaker": "PLAYER",
+"text": "Are you the witness?",
+"dur": 1.65,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A109_002": {
+"speaker": "WITNESS",
+"text": "I maintained the Regent's records.",
+"dur": 1.81,
+"variants": [
+""
+]
+},
+"A109_003": {
+"speaker": "PLAYER",
+"text": "Then you know who gave the orders.",
+"dur": 2.25,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A109_004": {
+"speaker": "WITNESS",
+"text": "I know who held the authority. I do not know who controls it now.",
+"dur": 3.24,
+"variants": [
+""
+]
+},
+"A109_005": {
+"speaker": "NOVA",
+"text": "Your access credentials match the Regency personnel network.",
+"dur": 3.99,
+"variants": [
+""
+]
+},
+"A109_006": {
+"speaker": "WITNESS",
+"text": "They should. I was its recorder.",
+"dur": 1.88,
+"variants": [
+""
+]
+},
+"A109_007": {
+"speaker": "PLAYER",
+"text": "Tell me what the Regent was.",
+"dur": 2.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A109_008": {
+"speaker": "WITNESS",
+"text": "A person. At least, at the beginning.",
+"dur": 2.23,
+"variants": [
+""
+]
+},
+"A109_009": {
+"speaker": "THE FIRST KEEPER",
+"text": "Maintain the boundary until the review is complete.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"A109_010": {
+"speaker": "REGENT",
+"text": "The review may never be complete.",
+"dur": 1.93,
+"variants": [
+""
+]
+},
+"A109_011": {
+"speaker": "THE FIRST KEEPER",
+"text": "That does not give you permission to replace it.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"A109_012": {
+"speaker": "REGENT",
+"text": "And if the boundary fails while we wait?",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A109_013": {
+"speaker": "THE FIRST KEEPER",
+"text": "Then we face that danger without pretending we have authority we do not possess.",
+"dur": 5.65,
+"variants": [
+""
+]
+},
+"A109_014": {
+"speaker": "ENFORCER",
+"text": "Identity separation must be maintained.",
+"dur": 2.81,
+"variants": [
+""
+]
+},
+"A109_015": {
+"speaker": "PLAYER",
+"text": "Why?",
+"dur": 0.94,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A109_016": {
+"speaker": "ENFORCER",
+"text": "Designation must remain independent.",
+"dur": 2.74,
+"variants": [
+""
+]
+},
+"A109_017": {
+"speaker": "WITNESS",
+"text": "That was not the original rule.",
+"dur": 1.78,
+"variants": [
+""
+]
+},
+"A109_018": {
+"speaker": "PLAYER",
+"text": "Are you saying the Regent left?",
+"dur": 2.22,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A109_019": {
+"speaker": "WITNESS",
+"text": "The person left. The authority remained.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"A109_020": {
+"speaker": "NOVA",
+"text": "Was the continuing authority automated?",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"A109_021": {
+"speaker": "WITNESS",
+"text": "Partly. But not entirely.",
+"dur": 1.87,
+"variants": [
+""
+]
+},
+"A109_022": {
+"speaker": "PLAYER",
+"text": "Then someone else used it.",
+"dur": 1.97,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A109_023": {
+"speaker": "WITNESS",
+"text": "That is what I could never prove.",
+"dur": 1.66,
+"variants": [
+""
+]
+},
+"A109_024": {
+"speaker": "WITNESS",
+"text": "This is the last confirmed record of the Regent as an individual.",
+"dur": 3.5,
+"variants": [
+""
+]
+},
+"A109_025": {
+"speaker": "PLAYER",
+"text": "Where did they go?",
+"dur": 1.58,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A109_026": {
+"speaker": "WITNESS",
+"text": "Beyond my authority to follow.",
+"dur": 1.64,
+"variants": [
+""
+]
+},
+"A109_027": {
+"speaker": "NOVA",
+"text": "The record contains a surviving departure route.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"A109_028": {
+"speaker": "PLAYER",
+"text": "Can we follow it?",
+"dur": 1.61,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A109_029": {
+"speaker": "NOVA",
+"text": "Yes.",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"A109_030": {
+"speaker": "WITNESS",
+"text": "Find the Regent. But do not assume finding them will tell you who controls the authority now.",
+"dur": 4.27,
+"variants": [
+""
+]
+},
+"A110_001": {
+"speaker": "NOVA",
+"text": "The Regent’s departure route terminates here.",
+"dur": 2.63,
+"variants": [
+""
+]
+},
+"A110_002": {
+"speaker": "PLAYER",
+"text": "No defensive network. No active authorization signals.",
+"dur": 4.36,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A110_003": {
+"speaker": "KADE",
+"text": "After everything we found, that seems unlikely.",
+"dur": 3.21,
+"variants": [
+""
+]
+},
+"A110_004": {
+"speaker": "PLAYER",
+"text": "People lived here.",
+"dur": 1.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A110_005": {
+"speaker": "NOVA",
+"text": "This was a withdrawal settlement, not a detention facility.",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"A110_006": {
+"speaker": "REGENT RECORDING",
+"text": "I relinquished my position. I will not surrender the credentials to someone who intends to continue what should have ended.",
+"dur": 7.26,
+"variants": [
+""
+]
+},
+"A110_007": {
+"speaker": "PLAYER",
+"text": "Someone came looking for the Regent after they left.",
+"dur": 3.31,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A110_008": {
+"speaker": "NOVA",
+"text": "And they already knew the credentials still existed.",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"A110_009": {
+"speaker": "COLLECTOR",
+"text": "Original credential required.",
+"dur": 1.82,
+"variants": [
+""
+]
+},
+"A110_010": {
+"speaker": "PLAYER",
+"text": "Who sent you?",
+"dur": 1.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A110_011": {
+"speaker": "COLLECTOR",
+"text": "Continuing authority.",
+"dur": 1.6,
+"variants": [
+""
+]
+},
+"A110_012": {
+"speaker": "PLAYER",
+"text": "Identify the source.",
+"dur": 1.86,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A110_013": {
+"speaker": "COLLECTOR",
+"text": "Identity separation enforced.",
+"dur": 2.06,
+"variants": [
+""
+]
+},
+"A110_014": {
+"speaker": "NOVA",
+"text": "The Regent did not voluntarily disappear from the historical record.",
+"dur": 4.38,
+"variants": [
+""
+]
+},
+"A110_015": {
+"speaker": "PLAYER",
+"text": "They were removed.",
+"dur": 1.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A110_016": {
+"speaker": "NOVA",
+"text": "Yes. Someone needed the authority to continue without the original holder interfering.",
+"dur": 5.38,
+"variants": [
+""
+]
+},
+"A111_001": {
+"speaker": "KADE",
+"text": "That is a prison.",
+"dur": 1.84,
+"variants": [
+""
+]
+},
+"A111_002": {
+"speaker": "NOVA",
+"text": "The official designation is protective custody.",
+"dur": 3.2,
+"variants": [
+""
+]
+},
+"A111_003": {
+"speaker": "PLAYER",
+"text": "They had an interesting definition of protection.",
+"dur": 3.35,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A111_004": {
+"speaker": "REGENT",
+"text": "I believed the boundary had to remain closed. I never intended it to remain closed forever.",
+"dur": 6.13,
+"variants": [
+""
+]
+},
+"A111_005": {
+"speaker": "PLAYER",
+"text": "Who took your authority?",
+"dur": 1.78,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A111_006": {
+"speaker": "REGENT",
+"text": "Someone who understood the system better than I did.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"A111_007": {
+"speaker": "PLAYER",
+"text": "Give me a name.",
+"dur": 1.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A111_008": {
+"speaker": "REGENT",
+"text": "I never saw their face. They spoke through the authority I had created.",
+"dur": 4.17,
+"variants": [
+""
+]
+},
+"A111_009": {
+"speaker": "THE FIRST KEEPER",
+"text": "Return the decision to the assembly.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"A111_010": {
+"speaker": "REGENT",
+"text": "The boundary remains unstable.",
+"dur": 1.82,
+"variants": [
+""
+]
+},
+"A111_011": {
+"speaker": "THE FIRST KEEPER",
+"text": "Then preserve it temporarily. Do not preserve your authority.",
+"dur": 4.24,
+"variants": [
+""
+]
+},
+"A111_012": {
+"speaker": "REGENT",
+"text": "I am trying to prevent another disaster.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A111_013": {
+"speaker": "THE FIRST KEEPER",
+"text": "And I am trying to prevent another prison.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"A111_014": {
+"speaker": "EXECUTOR",
+"text": "Challenge to continuing authority must be contained.",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"A111_015": {
+"speaker": "PLAYER",
+"text": "The challenge was legitimate.",
+"dur": 2.01,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A111_016": {
+"speaker": "EXECUTOR",
+"text": "Legitimacy is determined by authorization.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"A111_017": {
+"speaker": "PLAYER",
+"text": "That's the problem.",
+"dur": 1.56,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A111_018": {
+"speaker": "THE FIRST KEEPER",
+"text": "The maintenance system is still active. If I cannot complete succession, preserve the review. Someone must retain the right to ask the question.",
+"dur": 9.58,
+"variants": [
+""
+]
+},
+"A111_019": {
+"speaker": "NOVA",
+"text": "The transmission contains a destination.",
+"dur": 2.73,
+"variants": [
+""
+]
+},
+"A111_020": {
+"speaker": "PLAYER",
+"text": "The Keeper?",
+"dur": 1.22,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A111_021": {
+"speaker": "NOVA",
+"text": "The First Keeper’s Final Station.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"A112_001": {
+"speaker": "NOVA",
+"text": "The First Keeper’s final maintenance signal originated here.",
+"dur": 3.52,
+"variants": [
+""
+]
+},
+"A112_002": {
+"speaker": "PLAYER",
+"text": "Are they still alive?",
+"dur": 1.75,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A112_003": {
+"speaker": "NOVA",
+"text": "I cannot confirm biological survival.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"A112_004": {
+"speaker": "THE FIRST KEEPER",
+"text": "If you have reached this station, succession was not completed.",
+"dur": 4.16,
+"variants": [
+""
+]
+},
+"A112_005": {
+"speaker": "PLAYER",
+"text": "We found your records.",
+"dur": 1.73,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A112_006": {
+"speaker": "THE FIRST KEEPER",
+"text": "Then you know the boundary was never intended to become permanent.",
+"dur": 4.64,
+"variants": [
+""
+]
+},
+"A112_007": {
+"speaker": "THE FIRST KEEPER",
+"text": "A keeper maintains what others may someday change. A keeper does not decide that change must never come.",
+"dur": 7.51,
+"variants": [
+""
+]
+},
+"A112_008": {
+"speaker": "UNKNOWN AUTHORITY",
+"text": "The succession record will not be restored.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"A112_009": {
+"speaker": "PLAYER",
+"text": "You used the Regent’s authority.",
+"dur": 2.29,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A112_010": {
+"speaker": "UNKNOWN AUTHORITY",
+"text": "The Regent abandoned responsibility.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"A112_011": {
+"speaker": "PLAYER",
+"text": "You removed the person who held it.",
+"dur": 2.39,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A112_012": {
+"speaker": "UNKNOWN AUTHORITY",
+"text": "The boundary required continuity.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"A112_013": {
+"speaker": "THE FIRST KEEPER",
+"text": "Continuity without review is control.",
+"dur": 3.39,
+"variants": [
+""
+]
+},
+"A112_014": {
+"speaker": "NOVA",
+"text": "The guardian is targeting the succession record.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"A112_015": {
+"speaker": "PLAYER",
+"text": "Then it doesn't get near it.",
+"dur": 1.71,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A112_016": {
+"speaker": "THE FIRST KEEPER",
+"text": "Do not destroy the engine. Remove the command that controls it.",
+"dur": 4.44,
+"variants": [
+""
+]
+},
+"A112_017": {
+"speaker": "THE FIRST KEEPER",
+"text": "Preserve the question.",
+"dur": 1.76,
+"variants": [
+""
+]
+},
+"A112_018": {
+"speaker": "PLAYER",
+"text": "We will.",
+"dur": 1.14,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A112_019": {
+"speaker": "THE FIRST KEEPER",
+"text": "Do not let another keeper become another Regent.",
+"dur": 3.58,
+"variants": [
+""
+]
+},
+"A113_001": {
+"speaker": "KADE",
+"text": "This is bigger than the Regent's territory.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"A113_002": {
+"speaker": "NOVA",
+"text": "The Dominion's infrastructure predates the Seat of Regency.",
+"dur": 3.72,
+"variants": [
+""
+]
+},
+"A113_003": {
+"speaker": "PLAYER",
+"text": "Then why wasn't it in the archive?",
+"dur": 2.42,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A113_004": {
+"speaker": "NOVA",
+"text": "Its records were deliberately excluded.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"A113_005": {
+"speaker": "DOMINION SENTINEL",
+"text": "Identify your authority.",
+"dur": 1.98,
+"variants": [
+""
+]
+},
+"A113_006": {
+"speaker": "PLAYER",
+"text": "We don't answer to the Regent.",
+"dur": 1.9,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A113_007": {
+"speaker": "DOMINION SENTINEL",
+"text": "Then you may proceed. But do not mistake entry for trust.",
+"dur": 3.77,
+"variants": [
+""
+]
+},
+"A113_008": {
+"speaker": "DOMINION REPRESENTATIVE",
+"text": "You carry the authority's signature.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"A113_009": {
+"speaker": "PLAYER",
+"text": "We recovered it. We didn't accept it.",
+"dur": 2.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A113_010": {
+"speaker": "REPRESENTATIVE",
+"text": "Many have said that before.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"A113_011": {
+"speaker": "NOVA",
+"text": "Your territory is absent from the Regent's official maps.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"A113_012": {
+"speaker": "REPRESENTATIVE",
+"text": "We removed ourselves.",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"A113_013": {
+"speaker": "PLAYER",
+"text": "Why?",
+"dur": 0.94,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A113_014": {
+"speaker": "REPRESENTATIVE",
+"text": "Because a name inside their system becomes a command they can issue.",
+"dur": 4.44,
+"variants": [
+""
+]
+},
+"A113_015": {
+"speaker": "REPRESENTATIVE",
+"text": "The Dominion did not disappear. We made ourselves difficult to command.",
+"dur": 4.81,
+"variants": [
+""
+]
+},
+"A113_016": {
+"speaker": "PLAYER",
+"text": "Who else did that?",
+"dur": 1.58,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A113_017": {
+"speaker": "REPRESENTATIVE",
+"text": "Those who knew what the authority was becoming.",
+"dur": 3.31,
+"variants": [
+""
+]
+},
+"A113_018": {
+"speaker": "NOVA",
+"text": "This location predates the Regent's appointment.",
+"dur": 3.05,
+"variants": [
+""
+]
+},
+"A113_019": {
+"speaker": "PLAYER",
+"text": "Then that's where we go.",
+"dur": 1.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A114_001": {
+"speaker": "PLAYER",
+"text": "How do you know who belongs here?",
+"dur": 2.29,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A114_002": {
+"speaker": "REPRESENTATIVE",
+"text": "We know one another. We don't need the authority to tell us.",
+"dur": 3.72,
+"variants": [
+""
+]
+},
+"A114_003": {
+"speaker": "NOVA",
+"text": "Your records are decentralized.",
+"dur": 2.12,
+"variants": [
+""
+]
+},
+"A114_004": {
+"speaker": "REPRESENTATIVE",
+"text": "They are held by people, not by a throne.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A114_005": {
+"speaker": "CHILD",
+"text": "Are you the one who broke the Keeper's machine?",
+"dur": 2.58,
+"variants": [
+""
+]
+},
+"A114_006": {
+"speaker": "PLAYER",
+"text": "We stopped it from choosing for everyone.",
+"dur": 2.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A114_007": {
+"speaker": "CHILD",
+"text": "Then maybe you can help us.",
+"dur": 2.04,
+"variants": [
+""
+]
+},
+"A114_008": {
+"speaker": "PLAYER",
+"text": "You disagreed and still kept the record?",
+"dur": 2.82,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A114_009": {
+"speaker": "REPRESENTATIVE",
+"text": "If we erase disagreement, we become the thing we escaped.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"A114_010": {
+"speaker": "NOVA",
+"text": "This record identifies a participant who refused to submit an identity to the authority network.",
+"dur": 6.4,
+"variants": [
+""
+]
+},
+"A114_011": {
+"speaker": "PLAYER",
+"text": "The sixth position?",
+"dur": 1.63,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A114_012": {
+"speaker": "REPRESENTATIVE",
+"text": "We preserved the testimony. We did not preserve the person's name.",
+"dur": 4.36,
+"variants": [
+""
+]
+},
+"A114_013": {
+"speaker": "PLAYER",
+"text": "Why not?",
+"dur": 1.26,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A114_014": {
+"speaker": "REPRESENTATIVE",
+"text": "Because they asked us to.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A115_001": {
+"speaker": "REPRESENTATIVE",
+"text": "We were entrusted with this place. We were never meant to decide what its records should say.",
+"dur": 5.4,
+"variants": [
+""
+]
+},
+"A115_002": {
+"speaker": "PLAYER",
+"text": "Then let the records speak.",
+"dur": 1.99,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A115_003": {
+"speaker": "NOVA",
+"text": "The chamber recognizes the original assembly configuration.",
+"dur": 4.06,
+"variants": [
+""
+]
+},
+"A115_004": {
+"speaker": "UNKNOWN VOICE",
+"text": "You have returned to a question that was never answered.",
+"dur": 4.36,
+"variants": [
+""
+]
+},
+"A115_005": {
+"speaker": "PLAYER",
+"text": "Are you the sixth participant?",
+"dur": 2.22,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A115_006": {
+"speaker": "UNKNOWN VOICE",
+"text": "I am the record of their position. That is not the same as being the person.",
+"dur": 5.69,
+"variants": [
+""
+]
+},
+"A115_007": {
+"speaker": "SIXTH-POSITION RECORDING",
+"text": "A boundary may be necessary. A boundary may save lives. But if we remove the right to question it, we have not preserved the world. We have preserved our fear.",
+"dur": 9.82,
+"variants": [
+""
+]
+},
+"A115_008": {
+"speaker": "PLAYER",
+"text": "That sounds like the First Keeper.",
+"dur": 2.27,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A115_009": {
+"speaker": "NOVA",
+"text": "The wording is similar. The speaker is not identified.",
+"dur": 3.52,
+"variants": [
+""
+]
+},
+"A115_010": {
+"speaker": "ARBITER",
+"text": "Unrecognized identity. Statement invalid.",
+"dur": 3.3,
+"variants": [
+""
+]
+},
+"A115_011": {
+"speaker": "PLAYER",
+"text": "The position was recognized.",
+"dur": 2.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A115_012": {
+"speaker": "ARBITER",
+"text": "Authorization incomplete.",
+"dur": 2.1,
+"variants": [
+""
+]
+},
+"A115_013": {
+"speaker": "NOVA",
+"text": "The original record confirms participation.",
+"dur": 3.12,
+"variants": [
+""
+]
+},
+"A115_014": {
+"speaker": "PLAYER",
+"text": "Then preserve it.",
+"dur": 1.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A115_015": {
+"speaker": "NOVA",
+"text": "The original assembly did not produce a completed unanimous authorization for permanent separation.",
+"dur": 6.57,
+"variants": [
+""
+]
+},
+"A115_016": {
+"speaker": "PLAYER",
+"text": "Then the Regent's order was never the assembly's final decision.",
+"dur": 4.17,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A115_017": {
+"speaker": "NOVA",
+"text": "Correct.",
+"dur": 1.09,
+"variants": [
+""
+]
+},
+"A115_018": {
+"speaker": "REPRESENTATIVE",
+"text": "The Dominion preserved this record because the truth was more important than our safety.",
+"dur": 5.34,
+"variants": [
+""
+]
+},
+"A115_019": {
+"speaker": "UNKNOWN AUTHORITY",
+"text": "You have reopened a matter that was settled.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"A115_020": {
+"speaker": "PLAYER",
+"text": "It was never settled.",
+"dur": 1.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A115_021": {
+"speaker": "NOVA",
+"text": "The continuing authority has transmitted a new command.",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"A115_022": {
+"speaker": "PLAYER",
+"text": "Where?",
+"dur": 0.97,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A115_023": {
+"speaker": "NOVA",
+"text": "To a location that does not appear on any surviving map.",
+"dur": 3.59,
+"variants": [
+""
+]
+},
 "SC01_001": {
 "speaker": "NOVA",
 "text": "A child has been asking every soldier in Haven-01 for the person who lifted the bus.",
@@ -83888,6 +86012,243 @@
 "NOVA|Unknown. The signal identifies an active maintenance process, not a person.": "A103_025",
 "KADE|If that process is still operating, it may be the only reason the boundary remains intact.": "A103_026",
 "PLAYER|Then we find out what's running it.": "A103_027",
+"NOVA|The engine is active. Its maintenance cycle has not stopped.": "A104_001",
+"PLAYER|Can you identify who's controlling it?": "A104_002",
+"NOVA|No external controller is currently detectable.": "A104_003",
+"KADE|Don't shut it down until we understand what it supports.": "A104_004",
+"PLAYER|I wasn't planning to.": "A104_005",
+"THIRD UNKNOWN VOICE|The Keeper did not leave the boundary unattended.": "A104_006",
+"PLAYER|Then tell me who took over.": "A104_007",
+"THIRD UNKNOWN VOICE|The Keeper left a process, not a successor.": "A104_008",
+"NOVA|The engine was built to maintain an existing condition.": "A104_009",
+"PLAYER|Not to decide whether the boundary should exist.": "A104_010",
+"NOVA|Correct. That distinction is important.": "A104_011",
+"GUARDIAN|Continuance cannot be interrupted.": "A104_012",
+"PLAYER|Who gave you that order?": "A104_013",
+"GUARDIAN|Command source unavailable.": "A104_014",
+"NOVA|The engine is transmitting maintenance reports somewhere.": "A104_015",
+"PLAYER|To whom?": "A104_016",
+"NOVA|A facility designated the Receiver.": "A104_017",
+"PLAYER|Someone's been watching it.": "A104_018",
+"NOVA|Or something has been collecting the reports.": "A104_019",
+"NOVA|Every maintenance report was copied here.": "A105_001",
+"PLAYER|Every one?": "A105_002",
+"NOVA|The surviving index begins shortly after the succession was interrupted.": "A105_003",
+"PLAYER|So whoever built this knew the Keeper was gone.": "A105_004",
+"NOVA|The sequence supports that interpretation, but it does not establish who built it.": "A105_005",
+"FIRST UNKNOWN VOICE|The reports were necessary.": "A105_006",
+"SECOND UNKNOWN VOICE|Necessary for whom?": "A105_007",
+"PLAYER|They changed the reports.": "A105_008",
+"NOVA|The source data remains intact. The summaries omitted several significant events.": "A105_009",
+"WARDEN|Observer access denied.": "A105_010",
+"PLAYER|Who was the observer?": "A105_011",
+"WARDEN|Identity withheld.": "A105_012",
+"PLAYER|Did they know the boundary was failing?": "A105_013",
+"WARDEN|Instability reports were received.": "A105_014",
+"PLAYER|The Closed Council. Another assembly?": "A105_015",
+"NOVA|The designation appears in older governance records.": "A105_016",
+"THIRD UNKNOWN VOICE|Not every council had the right to decide.": "A105_017",
+"PLAYER|Did this one?": "A105_018",
+"THIRD UNKNOWN VOICE|They believed they did.": "A105_019",
+"PLAYER|Another council.": "A106_001",
+"NOVA|This one was not part of the original assembly.": "A106_002",
+"PLAYER|Then where did it get its authority?": "A106_003",
+"NOVA|That is not established.": "A106_004",
+"FIRST UNKNOWN VOICE|The council protected the boundary.": "A106_005",
+"SECOND UNKNOWN VOICE|It protected its control over the boundary.": "A106_006",
+"THIRD UNKNOWN VOICE|The two are not the same.": "A106_007",
+"PLAYER|They could recommend emergency measures.": "A106_008",
+"NOVA|Yes. Permanent decision authority is not present in the surviving mandate.": "A106_009",
+"ADJUDICATOR|The decision was necessary.": "A106_010",
+"PLAYER|Which decision?": "A106_011",
+"ADJUDICATOR|Continuation without succession.": "A106_012",
+"PLAYER|Who ordered it?": "A106_013",
+"ADJUDICATOR|Member identity withheld.": "A106_014",
+"PLAYER|The council wasn't the final source.": "A106_015",
+"NOVA|The recovered communication was submitted for authorization.": "A106_016",
+"PLAYER|So someone else approved it.": "A106_017",
+"NOVA|That remains the most significant unanswered question.": "A106_018",
+"FIRST UNKNOWN VOICE|You are following a chain that was never meant to be reconstructed.": "A106_019",
+"PLAYER|Then it should have been a lawful chain.": "A106_020",
+"SECOND UNKNOWN VOICE|You are close to understanding how the separation became permanent.": "A106_021",
+"THIRD UNKNOWN VOICE|But understanding the decision will not undo it.": "A106_022",
+"PLAYER|I didn't come here just to undo it.": "A106_023",
+"NOVA|Then what did you come here for?": "A106_024",
+"PLAYER|To find out who took that choice away.": "A106_025",
+"NOVA|The archive contains authorization records from multiple institutions.": "A107_001",
+"PLAYER|Can we trace the council's submission?": "A107_002",
+"NOVA|Yes. But someone has restricted access to its approval history.": "A107_003",
+"KADE|Recover the original records. We need evidence, not another interpretation.": "A107_004",
+"FIRST UNKNOWN VOICE|The authority acted because the boundary was becoming unstable.": "A107_005",
+"PLAYER|Then why hide who gave the order?": "A107_006",
+"NOVA|The approval matches the external override recovered in the Chamber of the Unnamed.": "A107_007",
+"PLAYER|The same authority?": "A107_008",
+"NOVA|The same authorization pattern. The identity remains concealed.": "A107_009",
+"MAGISTRATE|Identity disclosure prohibited.": "A107_010",
+"PLAYER|By whose authority?": "A107_011",
+"MAGISTRATE|Approving source.": "A107_012",
+"PLAYER|You're protecting the person who gave the order.": "A107_013",
+"MAGISTRATE|Correction. I am protecting the designation.": "A107_014",
+"PLAYER|The Regent. Is that a person or a position?": "A107_015",
+"NOVA|The archive does not distinguish between them.": "A107_016",
+"SECOND UNKNOWN VOICE|The Regent was never meant to inherit that authority.": "A107_017",
+"FIRST UNKNOWN VOICE|Someone had to act.": "A107_018",
+"THIRD UNKNOWN VOICE|And someone should have been allowed to question it.": "A107_019",
+"KADE|That looks less like an administrative center and more like a fortress.": "A108_001",
+"NOVA|The facility was built to withstand an attempt to remove its authority.": "A108_002",
+"PLAYER|Who would build something like that?": "A108_003",
+"THIRD UNKNOWN VOICE|Someone who feared losing control.": "A108_004",
+"FIRST UNKNOWN VOICE|Or someone who understood the consequences of failure.": "A108_005",
+"PLAYER|The Regent was supposed to return authority.": "A108_006",
+"NOVA|Yes. The original mandate required it.": "A108_007",
+"MARSHAL|Regency authority remains active.": "A108_008",
+"PLAYER|The original mandate expired.": "A108_009",
+"MARSHAL|Amendment supersedes original mandate.": "A108_010",
+"PLAYER|Who approved the amendment?": "A108_011",
+"MARSHAL|Approval identity withheld.": "A108_012",
+"FIRST KEEPER RECORDING|If the Regent refuses to return authority, the boundary will remain maintained without consent. The maintenance system must not be allowed to inherit that decision.": "A108_013",
+"PLAYER|The Keeper knew this could happen.": "A108_014",
+"NOVA|Yes. The Keeper attempted to prevent it.": "A108_015",
+"NOVA|This device contains the Regent's original access credentials.": "A108_016",
+"PLAYER|Can you identify the person who used it?": "A108_017",
+"NOVA|The credentials are intact. The identity record is stored elsewhere.": "A108_018",
+"SECOND UNKNOWN VOICE|Someone remained when the Regent left.": "A108_019",
+"PLAYER|Someone who knows who they were?": "A108_020",
+"SECOND UNKNOWN VOICE|Someone who knows what they became.": "A108_021",
+"PLAYER|Are you the witness?": "A109_001",
+"WITNESS|I maintained the Regent's records.": "A109_002",
+"PLAYER|Then you know who gave the orders.": "A109_003",
+"WITNESS|I know who held the authority. I do not know who controls it now.": "A109_004",
+"NOVA|Your access credentials match the Regency personnel network.": "A109_005",
+"WITNESS|They should. I was its recorder.": "A109_006",
+"PLAYER|Tell me what the Regent was.": "A109_007",
+"WITNESS|A person. At least, at the beginning.": "A109_008",
+"THE FIRST KEEPER|Maintain the boundary until the review is complete.": "A109_009",
+"REGENT|The review may never be complete.": "A109_010",
+"THE FIRST KEEPER|That does not give you permission to replace it.": "A109_011",
+"REGENT|And if the boundary fails while we wait?": "A109_012",
+"THE FIRST KEEPER|Then we face that danger without pretending we have authority we do not possess.": "A109_013",
+"ENFORCER|Identity separation must be maintained.": "A109_014",
+"ENFORCER|Designation must remain independent.": "A109_016",
+"WITNESS|That was not the original rule.": "A109_017",
+"PLAYER|Are you saying the Regent left?": "A109_018",
+"WITNESS|The person left. The authority remained.": "A109_019",
+"NOVA|Was the continuing authority automated?": "A109_020",
+"WITNESS|Partly. But not entirely.": "A109_021",
+"PLAYER|Then someone else used it.": "A109_022",
+"WITNESS|That is what I could never prove.": "A109_023",
+"WITNESS|This is the last confirmed record of the Regent as an individual.": "A109_024",
+"PLAYER|Where did they go?": "A109_025",
+"WITNESS|Beyond my authority to follow.": "A109_026",
+"NOVA|The record contains a surviving departure route.": "A109_027",
+"WITNESS|Find the Regent. But do not assume finding them will tell you who controls the authority now.": "A109_030",
+"NOVA|The Regent’s departure route terminates here.": "A110_001",
+"PLAYER|No defensive network. No active authorization signals.": "A110_002",
+"KADE|After everything we found, that seems unlikely.": "A110_003",
+"PLAYER|People lived here.": "A110_004",
+"NOVA|This was a withdrawal settlement, not a detention facility.": "A110_005",
+"REGENT RECORDING|I relinquished my position. I will not surrender the credentials to someone who intends to continue what should have ended.": "A110_006",
+"PLAYER|Someone came looking for the Regent after they left.": "A110_007",
+"NOVA|And they already knew the credentials still existed.": "A110_008",
+"COLLECTOR|Original credential required.": "A110_009",
+"PLAYER|Who sent you?": "A110_010",
+"COLLECTOR|Continuing authority.": "A110_011",
+"PLAYER|Identify the source.": "A110_012",
+"COLLECTOR|Identity separation enforced.": "A110_013",
+"NOVA|The Regent did not voluntarily disappear from the historical record.": "A110_014",
+"PLAYER|They were removed.": "A110_015",
+"NOVA|Yes. Someone needed the authority to continue without the original holder interfering.": "A110_016",
+"KADE|That is a prison.": "A111_001",
+"NOVA|The official designation is protective custody.": "A111_002",
+"PLAYER|They had an interesting definition of protection.": "A111_003",
+"REGENT|I believed the boundary had to remain closed. I never intended it to remain closed forever.": "A111_004",
+"PLAYER|Who took your authority?": "A111_005",
+"REGENT|Someone who understood the system better than I did.": "A111_006",
+"PLAYER|Give me a name.": "A111_007",
+"REGENT|I never saw their face. They spoke through the authority I had created.": "A111_008",
+"THE FIRST KEEPER|Return the decision to the assembly.": "A111_009",
+"REGENT|The boundary remains unstable.": "A111_010",
+"THE FIRST KEEPER|Then preserve it temporarily. Do not preserve your authority.": "A111_011",
+"REGENT|I am trying to prevent another disaster.": "A111_012",
+"THE FIRST KEEPER|And I am trying to prevent another prison.": "A111_013",
+"EXECUTOR|Challenge to continuing authority must be contained.": "A111_014",
+"PLAYER|The challenge was legitimate.": "A111_015",
+"EXECUTOR|Legitimacy is determined by authorization.": "A111_016",
+"PLAYER|That's the problem.": "A111_017",
+"THE FIRST KEEPER|The maintenance system is still active. If I cannot complete succession, preserve the review. Someone must retain the right to ask the question.": "A111_018",
+"NOVA|The transmission contains a destination.": "A111_019",
+"PLAYER|The Keeper?": "A111_020",
+"NOVA|The First Keeper’s Final Station.": "A111_021",
+"NOVA|The First Keeper’s final maintenance signal originated here.": "A112_001",
+"NOVA|I cannot confirm biological survival.": "A112_003",
+"THE FIRST KEEPER|If you have reached this station, succession was not completed.": "A112_004",
+"PLAYER|We found your records.": "A112_005",
+"THE FIRST KEEPER|Then you know the boundary was never intended to become permanent.": "A112_006",
+"THE FIRST KEEPER|A keeper maintains what others may someday change. A keeper does not decide that change must never come.": "A112_007",
+"UNKNOWN AUTHORITY|The succession record will not be restored.": "A112_008",
+"PLAYER|You used the Regent’s authority.": "A112_009",
+"UNKNOWN AUTHORITY|The Regent abandoned responsibility.": "A112_010",
+"PLAYER|You removed the person who held it.": "A112_011",
+"UNKNOWN AUTHORITY|The boundary required continuity.": "A112_012",
+"THE FIRST KEEPER|Continuity without review is control.": "A112_013",
+"NOVA|The guardian is targeting the succession record.": "A112_014",
+"PLAYER|Then it doesn't get near it.": "A112_015",
+"THE FIRST KEEPER|Do not destroy the engine. Remove the command that controls it.": "A112_016",
+"THE FIRST KEEPER|Preserve the question.": "A112_017",
+"PLAYER|We will.": "A112_018",
+"THE FIRST KEEPER|Do not let another keeper become another Regent.": "A112_019",
+"KADE|This is bigger than the Regent's territory.": "A113_001",
+"NOVA|The Dominion's infrastructure predates the Seat of Regency.": "A113_002",
+"PLAYER|Then why wasn't it in the archive?": "A113_003",
+"NOVA|Its records were deliberately excluded.": "A113_004",
+"DOMINION SENTINEL|Identify your authority.": "A113_005",
+"PLAYER|We don't answer to the Regent.": "A113_006",
+"DOMINION SENTINEL|Then you may proceed. But do not mistake entry for trust.": "A113_007",
+"DOMINION REPRESENTATIVE|You carry the authority's signature.": "A113_008",
+"PLAYER|We recovered it. We didn't accept it.": "A113_009",
+"REPRESENTATIVE|Many have said that before.": "A113_010",
+"NOVA|Your territory is absent from the Regent's official maps.": "A113_011",
+"REPRESENTATIVE|We removed ourselves.": "A113_012",
+"REPRESENTATIVE|Because a name inside their system becomes a command they can issue.": "A113_014",
+"REPRESENTATIVE|The Dominion did not disappear. We made ourselves difficult to command.": "A113_015",
+"PLAYER|Who else did that?": "A113_016",
+"REPRESENTATIVE|Those who knew what the authority was becoming.": "A113_017",
+"NOVA|This location predates the Regent's appointment.": "A113_018",
+"PLAYER|Then that's where we go.": "A113_019",
+"PLAYER|How do you know who belongs here?": "A114_001",
+"REPRESENTATIVE|We know one another. We don't need the authority to tell us.": "A114_002",
+"NOVA|Your records are decentralized.": "A114_003",
+"REPRESENTATIVE|They are held by people, not by a throne.": "A114_004",
+"CHILD|Are you the one who broke the Keeper's machine?": "A114_005",
+"PLAYER|We stopped it from choosing for everyone.": "A114_006",
+"CHILD|Then maybe you can help us.": "A114_007",
+"PLAYER|You disagreed and still kept the record?": "A114_008",
+"REPRESENTATIVE|If we erase disagreement, we become the thing we escaped.": "A114_009",
+"NOVA|This record identifies a participant who refused to submit an identity to the authority network.": "A114_010",
+"PLAYER|The sixth position?": "A114_011",
+"REPRESENTATIVE|We preserved the testimony. We did not preserve the person's name.": "A114_012",
+"REPRESENTATIVE|Because they asked us to.": "A114_014",
+"REPRESENTATIVE|We were entrusted with this place. We were never meant to decide what its records should say.": "A115_001",
+"PLAYER|Then let the records speak.": "A115_002",
+"NOVA|The chamber recognizes the original assembly configuration.": "A115_003",
+"UNKNOWN VOICE|You have returned to a question that was never answered.": "A115_004",
+"PLAYER|Are you the sixth participant?": "A115_005",
+"UNKNOWN VOICE|I am the record of their position. That is not the same as being the person.": "A115_006",
+"SIXTH-POSITION RECORDING|A boundary may be necessary. A boundary may save lives. But if we remove the right to question it, we have not preserved the world. We have preserved our fear.": "A115_007",
+"PLAYER|That sounds like the First Keeper.": "A115_008",
+"NOVA|The wording is similar. The speaker is not identified.": "A115_009",
+"ARBITER|Unrecognized identity. Statement invalid.": "A115_010",
+"PLAYER|The position was recognized.": "A115_011",
+"ARBITER|Authorization incomplete.": "A115_012",
+"NOVA|The original record confirms participation.": "A115_013",
+"PLAYER|Then preserve it.": "A115_014",
+"NOVA|The original assembly did not produce a completed unanimous authorization for permanent separation.": "A115_015",
+"PLAYER|Then the Regent's order was never the assembly's final decision.": "A115_016",
+"REPRESENTATIVE|The Dominion preserved this record because the truth was more important than our safety.": "A115_018",
+"UNKNOWN AUTHORITY|You have reopened a matter that was settled.": "A115_019",
+"PLAYER|It was never settled.": "A115_020",
+"NOVA|The continuing authority has transmitted a new command.": "A115_021",
+"NOVA|To a location that does not appear on any surviving map.": "A115_023",
 "NOVA|A child has been asking every soldier in Haven-01 for the person who lifted the bus.": "SC01_001",
 "PLAYER|Daniel.": "SC01_002",
 "DANIEL|You came! I drew you. That's you, and that's the bus, and that's the monster. The monster's smaller than it was because you won.": "SC01_003",

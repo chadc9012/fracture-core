@@ -86,7 +86,7 @@ def main():
                     c["radio"], c["close"] = [i], []
                 chs.append(c)
             elif "major encounter" in low or "major boss" in low:
-                name = re.sub(r"^.*?(major (boss )?encounter)\s*[—–-]\s*", "", st, flags=re.I).strip()
+                name = re.sub(r"^.*?major (boss|encounter)( encounter)?\s*[—–:-]\s*", "", st, flags=re.I).strip()
                 c = dict(kind="boss", title=name, open=[i] if s["lines"] else [], radio=[], close=[], stage="chamber")
                 j = i + 1
                 while j < len(secs) and (secs[j]["title"].lower().startswith(("phase", "introduction"))):
@@ -117,8 +117,8 @@ def main():
         for c in chs:
             cid = m + next(letter)
             stages[cid] = c["stage"]
-            if c["title"].lower().startswith("closing cinematic"):
-                c["title"] = "The End of " + title if False else title
+            if c["title"].lower() in ("closing cinematic", "opening cinematic", "ending cinematic", "ending", "closing"):
+                c["title"] = title if c["title"].lower().startswith("opening") else title + ": Aftermath"
             c["title"] = tcase(c["title"])
             parts = ['"id": "%s"' % cid, '"title": %r' % c["title"], '"location": %r' % loc.split("→")[-1].strip().upper(), '"kind": "%s"' % c["kind"]]
             if c.get("start"):

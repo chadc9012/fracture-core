@@ -728,6 +728,276 @@
     }
    }
   },
+  "104": {
+   "title": "The Continuance Engine",
+   "cues": {
+    "the_continuance_engine": {
+     "scene": "The Continuance Engine",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Engine approach | Deep industrial percussion and distant orchestral strings | | Mechanical traversal | Rhythmic electronic pulses | | Maintenance investigation | Restrained piano and First Keeper motif | | Guardian introduction | Heavy brass and mechanical percussion | | Energy redistribution | Accelerating strings and layered drums | | Termination command | Abrup",
+     "prompt": "Mysterious cinematic exploration music, the continuance engine in Farther Reach — Continuance Engine, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_engine": {
+     "scene": "Enter the Engine",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Engine approach | Deep industrial percussion and distant orchestral strings | | Mechanical traversal | Rhythmic electronic pulses | | Maintenance investigation | Restrained piano and First Keeper motif | | Guardian introduction | Heavy brass and mechanical percussion | | Energy redistribution | Accelerating strings and layered drums | | Termination command | Abrup",
+     "prompt": "Cinematic tension, enter the engine in Farther Reach — Continuance Engine, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "recover_the_maintenance_prot": {
+     "scene": "Recover the Maintenance Protocol",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Engine approach | Deep industrial percussion and distant orchestral strings | | Mechanical traversal | Rhythmic electronic pulses | | Maintenance investigation | Restrained piano and First Keeper motif | | Guardian introduction | Heavy brass and mechanical percussion | | Energy redistribution | Accelerating strings and layered drums | | Termination command | Abrup",
+     "prompt": "Mysterious cinematic exploration music, recover the maintenance protocol in Farther Reach — Continuance Engine, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "investigate_the_unauthorized": {
+     "scene": "Investigate the Unauthorized Command",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Engine approach | Deep industrial percussion and distant orchestral strings | | Mechanical traversal | Rhythmic electronic pulses | | Maintenance investigation | Restrained piano and First Keeper motif | | Guardian introduction | Heavy brass and mechanical percussion | | Energy redistribution | Accelerating strings and layered drums | | Termination command | Abrup",
+     "prompt": "Mysterious cinematic exploration music, investigate the unauthorized command in Farther Reach — Continuance Engine, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "stabilize_the_engine": {
+     "scene": "Stabilize the Engine",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Engine approach | Deep industrial percussion and distant orchestral strings | | Mechanical traversal | Rhythmic electronic pulses | | Maintenance investigation | Restrained piano and First Keeper motif | | Guardian introduction | Heavy brass and mechanical percussion | | Energy redistribution | Accelerating strings and layered drums | | Termination command | Abrup",
+     "prompt": "Mysterious cinematic exploration music, stabilize the engine in Farther Reach — Continuance Engine, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_continuance_guardian": {
+     "scene": "The Continuance Guardian",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Engine approach | Deep industrial percussion and distant orchestral strings | | Mechanical traversal | Rhythmic electronic pulses | | Maintenance investigation | Restrained piano and First Keeper motif | | Guardian introduction | Heavy brass and mechanical percussion | | Energy redistribution | Accelerating strings and layered drums | | Termination command | Abrup",
+     "prompt": "Epic cinematic boss battle music, the continuance guardian in Farther Reach — Continuance Engine, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_continuance_engine_after": {
+     "scene": "The Continuance Engine: Aftermath",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Engine approach | Deep industrial percussion and distant orchestral strings | | Mechanical traversal | Rhythmic electronic pulses | | Maintenance investigation | Restrained piano and First Keeper motif | | Guardian introduction | Heavy brass and mechanical percussion | | Energy redistribution | Accelerating strings and layered drums | | Termination command | Abrup",
+     "prompt": "Mysterious cinematic exploration music, the continuance engine: aftermath in Farther Reach — Continuance Engine, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "105": {
+   "title": "The Receiver",
+   "cues": {
+    "the_receiver": {
+     "scene": "The Receiver",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Receiver approach | Suspenseful strings and distant signal pulses | | Signal restoration | Minimal electronic rhythm and piano | | Report comparison | Low strings and restrained tension | | Record destruction | Urgent orchestral percussion | | Receiver Warden | Heavy brass and fragmented signal motifs | | Observer revelation | Near silence with a single sustained ",
+     "prompt": "Mysterious cinematic exploration music, the receiver in Farther Reach — The Receiver, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restore_the_signal_index": {
+     "scene": "Restore the Signal Index",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Receiver approach | Suspenseful strings and distant signal pulses | | Signal restoration | Minimal electronic rhythm and piano | | Report comparison | Low strings and restrained tension | | Record destruction | Urgent orchestral percussion | | Receiver Warden | Heavy brass and fragmented signal motifs | | Observer revelation | Near silence with a single sustained ",
+     "prompt": "Mysterious cinematic exploration music, restore the signal index in Farther Reach — The Receiver, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "compare_the_reports": {
+     "scene": "Compare the Reports",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Receiver approach | Suspenseful strings and distant signal pulses | | Signal restoration | Minimal electronic rhythm and piano | | Report comparison | Low strings and restrained tension | | Record destruction | Urgent orchestral percussion | | Receiver Warden | Heavy brass and fragmented signal motifs | | Observer revelation | Near silence with a single sustained ",
+     "prompt": "Mysterious cinematic exploration music, compare the reports in Farther Reach — The Receiver, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_monitoring_chamber": {
+     "scene": "Enter the Monitoring Chamber",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Receiver approach | Suspenseful strings and distant signal pulses | | Signal restoration | Minimal electronic rhythm and piano | | Report comparison | Low strings and restrained tension | | Record destruction | Urgent orchestral percussion | | Receiver Warden | Heavy brass and fragmented signal motifs | | Observer revelation | Near silence with a single sustained ",
+     "prompt": "Cinematic tension, enter the monitoring chamber in Farther Reach — The Receiver, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "prevent_record_destruction": {
+     "scene": "Prevent Record Destruction",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Receiver approach | Suspenseful strings and distant signal pulses | | Signal restoration | Minimal electronic rhythm and piano | | Report comparison | Low strings and restrained tension | | Record destruction | Urgent orchestral percussion | | Receiver Warden | Heavy brass and fragmented signal motifs | | Observer revelation | Near silence with a single sustained ",
+     "prompt": "Mysterious cinematic exploration music, prevent record destruction in Farther Reach — The Receiver, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_receiver_warden": {
+     "scene": "The Receiver Warden",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Receiver approach | Suspenseful strings and distant signal pulses | | Signal restoration | Minimal electronic rhythm and piano | | Report comparison | Low strings and restrained tension | | Record destruction | Urgent orchestral percussion | | Receiver Warden | Heavy brass and fragmented signal motifs | | Observer revelation | Near silence with a single sustained ",
+     "prompt": "Epic cinematic boss battle music, the receiver warden in Farther Reach — The Receiver, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_receiver_aftermath": {
+     "scene": "The Receiver: Aftermath",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Receiver approach | Suspenseful strings and distant signal pulses | | Signal restoration | Minimal electronic rhythm and piano | | Report comparison | Low strings and restrained tension | | Record destruction | Urgent orchestral percussion | | Receiver Warden | Heavy brass and fragmented signal motifs | | Observer revelation | Near silence with a single sustained ",
+     "prompt": "Mysterious cinematic exploration music, the receiver: aftermath in Farther Reach — The Receiver, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "106": {
+   "title": "The Closed Council",
+   "cues": {
+    "the_closed_council": {
+     "scene": "The Closed Council",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Council approach | Dark orchestral strings and restrained brass | | Restricted archive | Quiet electronic pulses and distant choir | | Council combat | Driving percussion and aggressive brass | | Adjudicator introduction | Heavy orchestral impact | | Competing mandates | Fragmented ancient motifs and changing rhythms | | Withheld member revelation | Music recedes ",
+     "prompt": "Mysterious cinematic exploration music, the closed council in Farther Reach — The Closed Council, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_restricted_council": {
+     "scene": "Enter the Restricted Council Archive",
+     "type": "tension",
+     "direction": "| Scene | Music direction | ||| | Council approach | Dark orchestral strings and restrained brass | | Restricted archive | Quiet electronic pulses and distant choir | | Council combat | Driving percussion and aggressive brass | | Adjudicator introduction | Heavy orchestral impact | | Competing mandates | Fragmented ancient motifs and changing rhythms | | Withheld member revelation | Music recedes ",
+     "prompt": "Cinematic tension, enter the restricted council archive in Farther Reach — The Closed Council, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "recover_the_council_mandate": {
+     "scene": "Recover the Council Mandate",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Council approach | Dark orchestral strings and restrained brass | | Restricted archive | Quiet electronic pulses and distant choir | | Council combat | Driving percussion and aggressive brass | | Adjudicator introduction | Heavy orchestral impact | | Competing mandates | Fragmented ancient motifs and changing rhythms | | Withheld member revelation | Music recedes ",
+     "prompt": "Mysterious cinematic exploration music, recover the council mandate in Farther Reach — The Closed Council, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "investigate_the_succession_i": {
+     "scene": "Investigate the Succession Interference",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Council approach | Dark orchestral strings and restrained brass | | Restricted archive | Quiet electronic pulses and distant choir | | Council combat | Driving percussion and aggressive brass | | Adjudicator introduction | Heavy orchestral impact | | Competing mandates | Fragmented ancient motifs and changing rhythms | | Withheld member revelation | Music recedes ",
+     "prompt": "Mysterious cinematic exploration music, investigate the succession interference in Farther Reach — The Closed Council, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_council_records": {
+     "scene": "Defend the Council Records",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Council approach | Dark orchestral strings and restrained brass | | Restricted archive | Quiet electronic pulses and distant choir | | Council combat | Driving percussion and aggressive brass | | Adjudicator introduction | Heavy orchestral impact | | Competing mandates | Fragmented ancient motifs and changing rhythms | | Withheld member revelation | Music recedes ",
+     "prompt": "Driving hybrid orchestral combat music, defend the council records in Farther Reach — The Closed Council, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_council_adjudicator": {
+     "scene": "The Council Adjudicator",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Council approach | Dark orchestral strings and restrained brass | | Restricted archive | Quiet electronic pulses and distant choir | | Council combat | Driving percussion and aggressive brass | | Adjudicator introduction | Heavy orchestral impact | | Competing mandates | Fragmented ancient motifs and changing rhythms | | Withheld member revelation | Music recedes ",
+     "prompt": "Epic cinematic boss battle music, the council adjudicator in Farther Reach — The Closed Council, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "major_revelation": {
+     "scene": "Major Revelation",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Council approach | Dark orchestral strings and restrained brass | | Restricted archive | Quiet electronic pulses and distant choir | | Council combat | Driving percussion and aggressive brass | | Adjudicator introduction | Heavy orchestral impact | | Competing mandates | Fragmented ancient motifs and changing rhythms | | Withheld member revelation | Music recedes ",
+     "prompt": "Mysterious cinematic exploration music, major revelation in Farther Reach — The Closed Council, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "107": {
+   "title": "The Authority Archive",
+   "cues": {
+    "the_authority_archive": {
+     "scene": "The Authority Archive",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Archive approach | Restrained brass and distant choir | | Signature reconstruction | Tense strings and low electronic pulses | | Record purge | Driving orchestral percussion | | Archive Magistrate | Heavy brass and fragmented ancient motifs | | Regent designation reveal | Silence followed by a single unresolved sixth note |",
+     "prompt": "Mysterious cinematic exploration music, the authority archive in Farther Reach — Authority Archive, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_authorization_repo": {
+     "scene": "Enter the Authorization Repository",
+     "type": "tension",
+     "direction": "| Scene | Music | ||| | Archive approach | Restrained brass and distant choir | | Signature reconstruction | Tense strings and low electronic pulses | | Record purge | Driving orchestral percussion | | Archive Magistrate | Heavy brass and fragmented ancient motifs | | Regent designation reveal | Silence followed by a single unresolved sixth note |",
+     "prompt": "Cinematic tension, enter the authorization repository in Farther Reach — Authority Archive, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "recover_the_council_submissi": {
+     "scene": "Recover the Council Submission",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Archive approach | Restrained brass and distant choir | | Signature reconstruction | Tense strings and low electronic pulses | | Record purge | Driving orchestral percussion | | Archive Magistrate | Heavy brass and fragmented ancient motifs | | Regent designation reveal | Silence followed by a single unresolved sixth note |",
+     "prompt": "Mysterious cinematic exploration music, recover the council submission in Farther Reach — Authority Archive, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "trace_the_approval_signature": {
+     "scene": "Trace the Approval Signature",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Archive approach | Restrained brass and distant choir | | Signature reconstruction | Tense strings and low electronic pulses | | Record purge | Driving orchestral percussion | | Archive Magistrate | Heavy brass and fragmented ancient motifs | | Regent designation reveal | Silence followed by a single unresolved sixth note |",
+     "prompt": "Mysterious cinematic exploration music, trace the approval signature in Farther Reach — Authority Archive, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "prevent_the_archive_purge": {
+     "scene": "Prevent the Archive Purge",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Archive approach | Restrained brass and distant choir | | Signature reconstruction | Tense strings and low electronic pulses | | Record purge | Driving orchestral percussion | | Archive Magistrate | Heavy brass and fragmented ancient motifs | | Regent designation reveal | Silence followed by a single unresolved sixth note |",
+     "prompt": "Mysterious cinematic exploration music, prevent the archive purge in Farther Reach — Authority Archive, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "phase_3_the_matching_signatu": {
+     "scene": "Phase 3: The Matching Signature",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Archive approach | Restrained brass and distant choir | | Signature reconstruction | Tense strings and low electronic pulses | | Record purge | Driving orchestral percussion | | Archive Magistrate | Heavy brass and fragmented ancient motifs | | Regent designation reveal | Silence followed by a single unresolved sixth note |",
+     "prompt": "Mysterious cinematic exploration music, phase 3: the matching signature in Farther Reach — Authority Archive, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "108": {
+   "title": "The Seat of Regency",
+   "cues": {
+    "the_seat_of_regency": {
+     "scene": "The Seat of Regency",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Regency fortress approach | Heavy orchestral strings and distant brass | | Outer defenses | Full cinematic percussion and wartheme fragments | | Original mandate | Restrained piano and First Keeper motif | | Regency Marshal introduction | Powerful brass, drums and mechanical accents | | Emergency mandate phase | Accelerating strings and distorted ancient motifs | | First Ke",
+     "prompt": "Mysterious cinematic exploration music, the seat of regency in Farther Reach — Seat of Regency, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "breach_the_outer_defenses": {
+     "scene": "Breach the Outer Defenses",
+     "type": "action",
+     "direction": "| Scene | Music | ||| | Regency fortress approach | Heavy orchestral strings and distant brass | | Outer defenses | Full cinematic percussion and wartheme fragments | | Original mandate | Restrained piano and First Keeper motif | | Regency Marshal introduction | Powerful brass, drums and mechanical accents | | Emergency mandate phase | Accelerating strings and distorted ancient motifs | | First Ke",
+     "prompt": "Driving hybrid orchestral combat music, breach the outer defenses in Farther Reach — Seat of Regency, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "recover_the_original_regency": {
+     "scene": "Recover the Original Regency Mandate",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Regency fortress approach | Heavy orchestral strings and distant brass | | Outer defenses | Full cinematic percussion and wartheme fragments | | Original mandate | Restrained piano and First Keeper motif | | Regency Marshal introduction | Powerful brass, drums and mechanical accents | | Emergency mandate phase | Accelerating strings and distorted ancient motifs | | First Ke",
+     "prompt": "Mysterious cinematic exploration music, recover the original regency mandate in Farther Reach — Seat of Regency, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "investigate_the_amended_mand": {
+     "scene": "Investigate the Amended Mandate",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Regency fortress approach | Heavy orchestral strings and distant brass | | Outer defenses | Full cinematic percussion and wartheme fragments | | Original mandate | Restrained piano and First Keeper motif | | Regency Marshal introduction | Powerful brass, drums and mechanical accents | | Emergency mandate phase | Accelerating strings and distorted ancient motifs | | First Ke",
+     "prompt": "Mysterious cinematic exploration music, investigate the amended mandate in Farther Reach — Seat of Regency, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "reach_the_central_command_ch": {
+     "scene": "Reach the Central Command Chamber",
+     "type": "tension",
+     "direction": "| Scene | Music | ||| | Regency fortress approach | Heavy orchestral strings and distant brass | | Outer defenses | Full cinematic percussion and wartheme fragments | | Original mandate | Restrained piano and First Keeper motif | | Regency Marshal introduction | Powerful brass, drums and mechanical accents | | Emergency mandate phase | Accelerating strings and distorted ancient motifs | | First Ke",
+     "prompt": "Cinematic tension, reach the central command chamber in Farther Reach — Seat of Regency, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "the_regency_marshal": {
+     "scene": "The Regency Marshal",
+     "type": "boss",
+     "direction": "| Scene | Music | ||| | Regency fortress approach | Heavy orchestral strings and distant brass | | Outer defenses | Full cinematic percussion and wartheme fragments | | Original mandate | Restrained piano and First Keeper motif | | Regency Marshal introduction | Powerful brass, drums and mechanical accents | | Emergency mandate phase | Accelerating strings and distorted ancient motifs | | First Ke",
+     "prompt": "Epic cinematic boss battle music, the regency marshal in Farther Reach — Seat of Regency, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_regent_refused_to_relinq": {
+     "scene": "The Regent Refused to Relinquish Authority",
+     "type": "dark",
+     "direction": "| Scene | Music | ||| | Regency fortress approach | Heavy orchestral strings and distant brass | | Outer defenses | Full cinematic percussion and wartheme fragments | | Original mandate | Restrained piano and First Keeper motif | | Regency Marshal introduction | Powerful brass, drums and mechanical accents | | Emergency mandate phase | Accelerating strings and distorted ancient motifs | | First Ke",
+     "prompt": "Dark minimal cinematic cue, the regent refused to relinquish authority in Farther Reach — Seat of Regency, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
+  "109": {
+   "title": "The Regent's Witness",
+   "cues": {
+    "the_last_observer": {
+     "scene": "The Last Observer",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Witness introduction | Intimate piano and restrained strings | | Private correspondence | First Keeper motif against a darker regency theme | | Facility assault | Driving orchestral percussion and urgent brass | | Identity Enforcer introduction | Mechanical percussion and distorted authorization motif | | Record protection phase | Rapid strings and escalating perc",
+     "prompt": "Mysterious cinematic exploration music, the last observer in Farther Reach — The Regent's Witness, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_regent_s_origina": {
+     "scene": "Recover the Regent's Original Identity Record",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Witness introduction | Intimate piano and restrained strings | | Private correspondence | First Keeper motif against a darker regency theme | | Facility assault | Driving orchestral percussion and urgent brass | | Identity Enforcer introduction | Mechanical percussion and distorted authorization motif | | Record protection phase | Rapid strings and escalating perc",
+     "prompt": "Mysterious cinematic exploration music, recover the regent's original identity record in Farther Reach — The Regent's Witness, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_regent_s_private": {
+     "scene": "Recover the Regent's Private Correspondence",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Witness introduction | Intimate piano and restrained strings | | Private correspondence | First Keeper motif against a darker regency theme | | Facility assault | Driving orchestral percussion and urgent brass | | Identity Enforcer introduction | Mechanical percussion and distorted authorization motif | | Record protection phase | Rapid strings and escalating perc",
+     "prompt": "Mysterious cinematic exploration music, recover the regent's private correspondence in Farther Reach — The Regent's Witness, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_witness_facility": {
+     "scene": "Defend the Witness Facility",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Witness introduction | Intimate piano and restrained strings | | Private correspondence | First Keeper motif against a darker regency theme | | Facility assault | Driving orchestral percussion and urgent brass | | Identity Enforcer introduction | Mechanical percussion and distorted authorization motif | | Record protection phase | Rapid strings and escalating perc",
+     "prompt": "Driving hybrid orchestral combat music, defend the witness facility in Farther Reach — The Regent's Witness, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_identity_enforcer": {
+     "scene": "The Identity Enforcer",
+     "type": "boss",
+     "direction": "| Scene | Music direction | ||| | Witness introduction | Intimate piano and restrained strings | | Private correspondence | First Keeper motif against a darker regency theme | | Facility assault | Driving orchestral percussion and urgent brass | | Identity Enforcer introduction | Mechanical percussion and distorted authorization motif | | Record protection phase | Rapid strings and escalating perc",
+     "prompt": "Epic cinematic boss battle music, the identity enforcer in Farther Reach — The Regent's Witness, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_regent_disappeared": {
+     "scene": "The Regent Disappeared",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Witness introduction | Intimate piano and restrained strings | | Private correspondence | First Keeper motif against a darker regency theme | | Facility assault | Driving orchestral percussion and urgent brass | | Identity Enforcer introduction | Mechanical percussion and distorted authorization motif | | Record protection phase | Rapid strings and escalating perc",
+     "prompt": "Mysterious cinematic exploration music, the regent disappeared in Farther Reach — The Regent's Witness, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
   "11": {
    "title": "After the First Seal",
    "cues": {
@@ -760,6 +1030,264 @@
      "type": "mystery",
      "direction": "| Scene | Music direction | ||| | First Seal aftermath | Restrained strings, distant choir, subdued First Seal motif | | Command shelter | Low ambient electronics and soft piano; dialogue remains foregrounded | | Eastern perimeter | Building orchestral percussion, urgent strings and brass | | Siege Engine arrival | Heavy industrial percussion and low brass | | Siege Engine phases | Escalating boss",
      "prompt": "Mysterious cinematic exploration music, a second signal in Aetherion — the First Seal Front, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "110": {
+   "title": "The Place of Withdrawal",
+   "cues": {
+    "the_place_of_withdrawal": {
+     "scene": "The Place of Withdrawal",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Settlement arrival | Lonely piano and distant atmospheric strings | | Regent’s personal records | Reflective orchestral theme | | Credential Hunter assault | Heavy percussion and distorted regency motif | | Collector introduction | Mechanical brass and low strings | | Final boss phase | Full orchestral escalation | | Custody revelation | Quiet strings and unresolved ancient",
+     "prompt": "Mysterious cinematic exploration music, the place of withdrawal in Farther Reach — The Place of Withdrawal, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "follow_the_regent_s_personal": {
+     "scene": "Follow the Regent’s Personal Trail",
+     "type": "tension",
+     "direction": "| Scene | Music | ||| | Settlement arrival | Lonely piano and distant atmospheric strings | | Regent’s personal records | Reflective orchestral theme | | Credential Hunter assault | Heavy percussion and distorted regency motif | | Collector introduction | Mechanical brass and low strings | | Final boss phase | Full orchestral escalation | | Custody revelation | Quiet strings and unresolved ancient",
+     "prompt": "Cinematic tension, follow the regent’s personal trail in Farther Reach — The Place of Withdrawal, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "recover_the_departure_record": {
+     "scene": "Recover the Departure Records",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Settlement arrival | Lonely piano and distant atmospheric strings | | Regent’s personal records | Reflective orchestral theme | | Credential Hunter assault | Heavy percussion and distorted regency motif | | Collector introduction | Mechanical brass and low strings | | Final boss phase | Full orchestral escalation | | Custody revelation | Quiet strings and unresolved ancient",
+     "prompt": "Mysterious cinematic exploration music, recover the departure records in Farther Reach — The Place of Withdrawal, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "descend_into_the_withdrawal": {
+     "scene": "Descend Into the Withdrawal Shelter",
+     "type": "tension",
+     "direction": "| Scene | Music | ||| | Settlement arrival | Lonely piano and distant atmospheric strings | | Regent’s personal records | Reflective orchestral theme | | Credential Hunter assault | Heavy percussion and distorted regency motif | | Collector introduction | Mechanical brass and low strings | | Final boss phase | Full orchestral escalation | | Custody revelation | Quiet strings and unresolved ancient",
+     "prompt": "Cinematic tension, descend into the withdrawal shelter in Farther Reach — The Place of Withdrawal, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "the_credential_collector": {
+     "scene": "The Credential Collector",
+     "type": "boss",
+     "direction": "| Scene | Music | ||| | Settlement arrival | Lonely piano and distant atmospheric strings | | Regent’s personal records | Reflective orchestral theme | | Credential Hunter assault | Heavy percussion and distorted regency motif | | Collector introduction | Mechanical brass and low strings | | Final boss phase | Full orchestral escalation | | Custody revelation | Quiet strings and unresolved ancient",
+     "prompt": "Epic cinematic boss battle music, the credential collector in Farther Reach — The Place of Withdrawal, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "major_discovery": {
+     "scene": "Major Discovery",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Settlement arrival | Lonely piano and distant atmospheric strings | | Regent’s personal records | Reflective orchestral theme | | Credential Hunter assault | Heavy percussion and distorted regency motif | | Collector introduction | Mechanical brass and low strings | | Final boss phase | Full orchestral escalation | | Custody revelation | Quiet strings and unresolved ancient",
+     "prompt": "Mysterious cinematic exploration music, major discovery in Farther Reach — The Place of Withdrawal, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "111": {
+   "title": "The Chamber of Custody",
+   "cues": {
+    "the_chamber_of_custody": {
+     "scene": "The Chamber of Custody",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Prison arrival | Low strings and distant metallic ambience | | Regent testimony | Restrained piano and mournful orchestration | | First Keeper exchange | Emotional counterpoint between Keeper and Regent themes | | Custody Executor | Heavy cinematic percussion and brass | | Final objection recovery | Silence followed by the First Keeper motif | | Final Station discovery | Ex",
+     "prompt": "Mysterious cinematic exploration music, the chamber of custody in Farther Reach — The Chamber of Custody, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "search_the_custody_records": {
+     "scene": "Search the Custody Records",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Prison arrival | Low strings and distant metallic ambience | | Regent testimony | Restrained piano and mournful orchestration | | First Keeper exchange | Emotional counterpoint between Keeper and Regent themes | | Custody Executor | Heavy cinematic percussion and brass | | Final objection recovery | Silence followed by the First Keeper motif | | Final Station discovery | Ex",
+     "prompt": "Mysterious cinematic exploration music, search the custody records in Farther Reach — The Chamber of Custody, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "locate_the_regent": {
+     "scene": "Locate the Regent",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Prison arrival | Low strings and distant metallic ambience | | Regent testimony | Restrained piano and mournful orchestration | | First Keeper exchange | Emotional counterpoint between Keeper and Regent themes | | Custody Executor | Heavy cinematic percussion and brass | | Final objection recovery | Silence followed by the First Keeper motif | | Final Station discovery | Ex",
+     "prompt": "Mysterious cinematic exploration music, locate the regent in Farther Reach — The Chamber of Custody, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_first_keeper_s_f": {
+     "scene": "Recover the First Keeper’s Final Objection",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Prison arrival | Low strings and distant metallic ambience | | Regent testimony | Restrained piano and mournful orchestration | | First Keeper exchange | Emotional counterpoint between Keeper and Regent themes | | Custody Executor | Heavy cinematic percussion and brass | | Final objection recovery | Silence followed by the First Keeper motif | | Final Station discovery | Ex",
+     "prompt": "Mysterious cinematic exploration music, recover the first keeper’s final objection in Farther Reach — The Chamber of Custody, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_custody_executor": {
+     "scene": "The Custody Executor",
+     "type": "boss",
+     "direction": "| Scene | Music | ||| | Prison arrival | Low strings and distant metallic ambience | | Regent testimony | Restrained piano and mournful orchestration | | First Keeper exchange | Emotional counterpoint between Keeper and Regent themes | | Custody Executor | Heavy cinematic percussion and brass | | Final objection recovery | Silence followed by the First Keeper motif | | Final Station discovery | Ex",
+     "prompt": "Epic cinematic boss battle music, the custody executor in Farther Reach — The Chamber of Custody, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "major_revelation": {
+     "scene": "Major Revelation",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Prison arrival | Low strings and distant metallic ambience | | Regent testimony | Restrained piano and mournful orchestration | | First Keeper exchange | Emotional counterpoint between Keeper and Regent themes | | Custody Executor | Heavy cinematic percussion and brass | | Final objection recovery | Silence followed by the First Keeper motif | | Final Station discovery | Ex",
+     "prompt": "Mysterious cinematic exploration music, major revelation in Farther Reach — The Chamber of Custody, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "112": {
+   "title": "The First Keeper",
+   "cues": {
+    "the_first_keeper": {
+     "scene": "The First Keeper",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Final Station arrival | Monumental strings, choir and ancient Keeper motif | | Succession restoration | Slowly building orchestral tension | | Unknown authority reveal | Deep brass and distorted regency theme | | Continuance Sovereign introduction | Full orchestral power and heavy percussion | | Phase 2 — Boundary breaks | Rapid strings, hybrid electronics and esc",
+     "prompt": "Mysterious cinematic exploration music, the first keeper in Farther Reach — The First Keeper’s Final Station, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restore_the_succession_recor": {
+     "scene": "Restore the Succession Record",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Final Station arrival | Monumental strings, choir and ancient Keeper motif | | Succession restoration | Slowly building orchestral tension | | Unknown authority reveal | Deep brass and distorted regency theme | | Continuance Sovereign introduction | Full orchestral power and heavy percussion | | Phase 2 — Boundary breaks | Rapid strings, hybrid electronics and esc",
+     "prompt": "Mysterious cinematic exploration music, restore the succession record in Farther Reach — The First Keeper’s Final Station, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "investigate_the_unfinished_s": {
+     "scene": "Investigate the Unfinished Succession",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Final Station arrival | Monumental strings, choir and ancient Keeper motif | | Succession restoration | Slowly building orchestral tension | | Unknown authority reveal | Deep brass and distorted regency theme | | Continuance Sovereign introduction | Full orchestral power and heavy percussion | | Phase 2 — Boundary breaks | Rapid strings, hybrid electronics and esc",
+     "prompt": "Mysterious cinematic exploration music, investigate the unfinished succession in Farther Reach — The First Keeper’s Final Station, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_final_station": {
+     "scene": "Defend the Final Station",
+     "type": "action",
+     "direction": "| Scene | Music direction | ||| | Final Station arrival | Monumental strings, choir and ancient Keeper motif | | Succession restoration | Slowly building orchestral tension | | Unknown authority reveal | Deep brass and distorted regency theme | | Continuance Sovereign introduction | Full orchestral power and heavy percussion | | Phase 2 — Boundary breaks | Rapid strings, hybrid electronics and esc",
+     "prompt": "Driving hybrid orchestral combat music, defend the final station in Farther Reach — The First Keeper’s Final Station, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_authority_reveals_itself": {
+     "scene": "The Authority Reveals Itself",
+     "type": "mystery",
+     "direction": "| Scene | Music direction | ||| | Final Station arrival | Monumental strings, choir and ancient Keeper motif | | Succession restoration | Slowly building orchestral tension | | Unknown authority reveal | Deep brass and distorted regency theme | | Continuance Sovereign introduction | Full orchestral power and heavy percussion | | Phase 2 — Boundary breaks | Rapid strings, hybrid electronics and esc",
+     "prompt": "Mysterious cinematic exploration music, the authority reveals itself in Farther Reach — The First Keeper’s Final Station, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "113": {
+   "title": "The Dominion's Edge",
+   "cues": {
+    "the_dominion_s_edge": {
+     "scene": "The Dominion's Edge",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Dominion approach | Expansive orchestral strings with unfamiliar regional percussion | | Frontier crossing | Restrained tension and distant choir | | Settlement defense | Main campaign war theme with Dominion percussion | | Representative dialogue | Sparse strings and a new threenote motif | | Dominion Breaker | Heavy brass, drums and mechanical rhythm | | Unnamed Assembly ",
+     "prompt": "Mysterious cinematic exploration music, the dominion's edge in Farther Reach — Dominion Frontier, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "cross_the_frontier": {
+     "scene": "Cross the Frontier",
+     "type": "tension",
+     "direction": "| Scene | Music | ||| | Dominion approach | Expansive orchestral strings with unfamiliar regional percussion | | Frontier crossing | Restrained tension and distant choir | | Settlement defense | Main campaign war theme with Dominion percussion | | Representative dialogue | Sparse strings and a new threenote motif | | Dominion Breaker | Heavy brass, drums and mechanical rhythm | | Unnamed Assembly ",
+     "prompt": "Cinematic tension, cross the frontier in Farther Reach — Dominion Frontier, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "defend_the_settlement_entran": {
+     "scene": "Defend the Settlement Entrance",
+     "type": "action",
+     "direction": "| Scene | Music | ||| | Dominion approach | Expansive orchestral strings with unfamiliar regional percussion | | Frontier crossing | Restrained tension and distant choir | | Settlement defense | Main campaign war theme with Dominion percussion | | Representative dialogue | Sparse strings and a new threenote motif | | Dominion Breaker | Heavy brass, drums and mechanical rhythm | | Unnamed Assembly ",
+     "prompt": "Driving hybrid orchestral combat music, defend the settlement entrance in Farther Reach — Dominion Frontier, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "meet_the_dominion_s_represen": {
+     "scene": "Meet the Dominion's Representative",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Dominion approach | Expansive orchestral strings with unfamiliar regional percussion | | Frontier crossing | Restrained tension and distant choir | | Settlement defense | Main campaign war theme with Dominion percussion | | Representative dialogue | Sparse strings and a new threenote motif | | Dominion Breaker | Heavy brass, drums and mechanical rhythm | | Unnamed Assembly ",
+     "prompt": "Mysterious cinematic exploration music, meet the dominion's representative in Farther Reach — Dominion Frontier, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_frontier_inciden": {
+     "scene": "Recover the Frontier Incident Record",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Dominion approach | Expansive orchestral strings with unfamiliar regional percussion | | Frontier crossing | Restrained tension and distant choir | | Settlement defense | Main campaign war theme with Dominion percussion | | Representative dialogue | Sparse strings and a new threenote motif | | Dominion Breaker | Heavy brass, drums and mechanical rhythm | | Unnamed Assembly ",
+     "prompt": "Mysterious cinematic exploration music, recover the frontier incident record in Farther Reach — Dominion Frontier, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_dominion_breaker": {
+     "scene": "The Dominion Breaker",
+     "type": "boss",
+     "direction": "| Scene | Music | ||| | Dominion approach | Expansive orchestral strings with unfamiliar regional percussion | | Frontier crossing | Restrained tension and distant choir | | Settlement defense | Main campaign war theme with Dominion percussion | | Representative dialogue | Sparse strings and a new threenote motif | | Dominion Breaker | Heavy brass, drums and mechanical rhythm | | Unnamed Assembly ",
+     "prompt": "Epic cinematic boss battle music, the dominion breaker in Farther Reach — Dominion Frontier, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_dominion_s_edge_aftermat": {
+     "scene": "The Dominion's Edge: Aftermath",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Dominion approach | Expansive orchestral strings with unfamiliar regional percussion | | Frontier crossing | Restrained tension and distant choir | | Settlement defense | Main campaign war theme with Dominion percussion | | Representative dialogue | Sparse strings and a new threenote motif | | Dominion Breaker | Heavy brass, drums and mechanical rhythm | | Unnamed Assembly ",
+     "prompt": "Mysterious cinematic exploration music, the dominion's edge: aftermath in Farther Reach — Dominion Frontier, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "114": {
+   "title": "The Names We Abandoned",
+   "cues": {
+    "the_names_we_abandoned": {
+     "scene": "The Names We Abandoned",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Residential quarter | Warm strings and restrained regional percussion | | Identity stations | Sparse piano and subtle electronic pulses | | Archive infiltration | Low strings and rhythmic ticking percussion | | Archive defense | Urgent orchestral action theme | | Namekeeper | Distorted vocal textures and heavy percussion | | Sixthposition discovery | Sixnote sequence, with ",
+     "prompt": "Mysterious cinematic exploration music, the names we abandoned in Dominion — The Nameless Quarter, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "investigate_the_identity_sta": {
+     "scene": "Investigate the Identity Stations",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Residential quarter | Warm strings and restrained regional percussion | | Identity stations | Sparse piano and subtle electronic pulses | | Archive infiltration | Low strings and rhythmic ticking percussion | | Archive defense | Urgent orchestral action theme | | Namekeeper | Distorted vocal textures and heavy percussion | | Sixthposition discovery | Sixnote sequence, with ",
+     "prompt": "Mysterious cinematic exploration music, investigate the identity stations in Dominion — The Nameless Quarter, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "help_recover_the_community_a": {
+     "scene": "Help Recover the Community Archive",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Residential quarter | Warm strings and restrained regional percussion | | Identity stations | Sparse piano and subtle electronic pulses | | Archive infiltration | Low strings and rhythmic ticking percussion | | Archive defense | Urgent orchestral action theme | | Namekeeper | Distorted vocal textures and heavy percussion | | Sixthposition discovery | Sixnote sequence, with ",
+     "prompt": "Mysterious cinematic exploration music, help recover the community archive in Dominion — The Nameless Quarter, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_archive_keepers": {
+     "scene": "Defend the Archive Keepers",
+     "type": "action",
+     "direction": "| Scene | Music | ||| | Residential quarter | Warm strings and restrained regional percussion | | Identity stations | Sparse piano and subtle electronic pulses | | Archive infiltration | Low strings and rhythmic ticking percussion | | Archive defense | Urgent orchestral action theme | | Namekeeper | Distorted vocal textures and heavy percussion | | Sixthposition discovery | Sixnote sequence, with ",
+     "prompt": "Driving hybrid orchestral combat music, defend the archive keepers in Dominion — The Nameless Quarter, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "reconstruct_the_removal_deci": {
+     "scene": "Reconstruct the Removal Decision",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Residential quarter | Warm strings and restrained regional percussion | | Identity stations | Sparse piano and subtle electronic pulses | | Archive infiltration | Low strings and rhythmic ticking percussion | | Archive defense | Urgent orchestral action theme | | Namekeeper | Distorted vocal textures and heavy percussion | | Sixthposition discovery | Sixnote sequence, with ",
+     "prompt": "Mysterious cinematic exploration music, reconstruct the removal decision in Dominion — The Nameless Quarter, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_namekeeper": {
+     "scene": "The Namekeeper",
+     "type": "boss",
+     "direction": "| Scene | Music | ||| | Residential quarter | Warm strings and restrained regional percussion | | Identity stations | Sparse piano and subtle electronic pulses | | Archive infiltration | Low strings and rhythmic ticking percussion | | Archive defense | Urgent orchestral action theme | | Namekeeper | Distorted vocal textures and heavy percussion | | Sixthposition discovery | Sixnote sequence, with ",
+     "prompt": "Epic cinematic boss battle music, the namekeeper in Dominion — The Nameless Quarter, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_names_we_abandoned_after": {
+     "scene": "The Names We Abandoned: Aftermath",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Residential quarter | Warm strings and restrained regional percussion | | Identity stations | Sparse piano and subtle electronic pulses | | Archive infiltration | Low strings and rhythmic ticking percussion | | Archive defense | Urgent orchestral action theme | | Namekeeper | Distorted vocal textures and heavy percussion | | Sixthposition discovery | Sixnote sequence, with ",
+     "prompt": "Mysterious cinematic exploration music, the names we abandoned: aftermath in Dominion — The Nameless Quarter, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "115": {
+   "title": "The Unnamed Assembly",
+   "cues": {
+    "the_unnamed_assembly": {
+     "scene": "The Unnamed Assembly",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Assembly chamber opening | Monumental ancient choir and low strings | | Five positions restoration | Fivenote motif, each position adding a distinct orchestral layer | | Sixth position activation | Complete sixnote sequence, final note sustained but unresolved | | Assembly Arbiter introduction | Heavy brass and ceremonial percussion | | Boss phase transitions | Dynamic orch",
+     "prompt": "Mysterious cinematic exploration music, the unnamed assembly in Dominion — The Unnamed Assembly, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "activate_the_five_known_posi": {
+     "scene": "Activate the Five Known Positions",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Assembly chamber opening | Monumental ancient choir and low strings | | Five positions restoration | Fivenote motif, each position adding a distinct orchestral layer | | Sixth position activation | Complete sixnote sequence, final note sustained but unresolved | | Assembly Arbiter introduction | Heavy brass and ceremonial percussion | | Boss phase transitions | Dynamic orch",
+     "prompt": "Mysterious cinematic exploration music, activate the five known positions in Dominion — The Unnamed Assembly, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restore_the_sixth_position": {
+     "scene": "Restore the Sixth Position",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Assembly chamber opening | Monumental ancient choir and low strings | | Five positions restoration | Fivenote motif, each position adding a distinct orchestral layer | | Sixth position activation | Complete sixnote sequence, final note sustained but unresolved | | Assembly Arbiter introduction | Heavy brass and ceremonial percussion | | Boss phase transitions | Dynamic orch",
+     "prompt": "Mysterious cinematic exploration music, restore the sixth position in Dominion — The Unnamed Assembly, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_withheld_stateme": {
+     "scene": "Recover the Withheld Statement",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Assembly chamber opening | Monumental ancient choir and low strings | | Five positions restoration | Fivenote motif, each position adding a distinct orchestral layer | | Sixth position activation | Complete sixnote sequence, final note sustained but unresolved | | Assembly Arbiter introduction | Heavy brass and ceremonial percussion | | Boss phase transitions | Dynamic orch",
+     "prompt": "Mysterious cinematic exploration music, recover the withheld statement in Dominion — The Unnamed Assembly, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "survive_the_assembly_defense": {
+     "scene": "Survive the Assembly Defense",
+     "type": "action",
+     "direction": "| Scene | Music | ||| | Assembly chamber opening | Monumental ancient choir and low strings | | Five positions restoration | Fivenote motif, each position adding a distinct orchestral layer | | Sixth position activation | Complete sixnote sequence, final note sustained but unresolved | | Assembly Arbiter introduction | Heavy brass and ceremonial percussion | | Boss phase transitions | Dynamic orch",
+     "prompt": "Driving hybrid orchestral combat music, survive the assembly defense in Dominion — The Unnamed Assembly, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_assembly_arbiter": {
+     "scene": "The Assembly Arbiter",
+     "type": "boss",
+     "direction": "| Scene | Music | ||| | Assembly chamber opening | Monumental ancient choir and low strings | | Five positions restoration | Fivenote motif, each position adding a distinct orchestral layer | | Sixth position activation | Complete sixnote sequence, final note sustained but unresolved | | Assembly Arbiter introduction | Heavy brass and ceremonial percussion | | Boss phase transitions | Dynamic orch",
+     "prompt": "Epic cinematic boss battle music, the assembly arbiter in Dominion — The Unnamed Assembly, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_record_that_survived": {
+     "scene": "The Record that Survived",
+     "type": "mystery",
+     "direction": "| Scene | Music | ||| | Assembly chamber opening | Monumental ancient choir and low strings | | Five positions restoration | Fivenote motif, each position adding a distinct orchestral layer | | Sixth position activation | Complete sixnote sequence, final note sustained but unresolved | | Assembly Arbiter introduction | Heavy brass and ceremonial percussion | | Boss phase transitions | Dynamic orch",
+     "prompt": "Mysterious cinematic exploration music, the record that survived in Dominion — The Unnamed Assembly, glassy synth textures, low strings, slow, curious, loopable"
     }
    }
   },
