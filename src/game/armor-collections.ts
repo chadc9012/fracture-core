@@ -5,20 +5,20 @@ import type { ArmorEffects, ArmorSet } from "./armor-sets";
  * freely with any other gear and 2/4-piece synergies stay optional. Each collection names where it drops
  * (identifiable sources) and whether vendors may ever sell it (raid/dungeon/exotic gear never).
  */
-export type ArmorFamily = "military" | "ninja" | "sentinel" | "street" | "exotic" | "premium" | "legend";
+export type ArmorFamily = "military" | "ninja" | "sentinel" | "street" | "exotic" | "premium" | "legend" | "encounter";
 /** The board's armor variants & styles (owner, Nov 1): a silhouette and fit, shown on the card; the numbers stay in the bonuses. */
 export type ArmorStyle = "light" | "medium" | "heavy" | "stealth" | "cyber" | "tech" | "ranger" | "tribal" | "royal" | "elemental" | "reality";
 export const STYLE_LABEL: Record<ArmorStyle, string> = { light: "Light (speed)", medium: "Medium (balanced)", heavy: "Heavy (defense)", stealth: "Stealth (infiltration)", cyber: "Cyber", tech: "Tech", ranger: "Ranger", tribal: "Tribal", royal: "Royal", elemental: "Elemental", reality: "Reality (Fracture energy)" };
-export type LootActivity = "public-event" | "patrol" | "story" | "elite" | "dungeon" | "raid" | "secret" | "race" | "parkour" | "black-market";
+export type LootActivity = "public-event" | "patrol" | "story" | "elite" | "dungeon" | "raid" | "secret" | "race" | "parkour" | "black-market" | "unique-encounter";
 export type VendorTier = 1 | 2 | 3 | 4 | 5;
 export type Collection = ArmorSet & { family: ArmorFamily; sources: LootActivity[]; vendorTier: VendorTier | null; style: ArmorStyle };
 
 export const FAMILY_LABEL: Record<ArmorFamily, string> = {
   military: "Military & Tactical", ninja: "Ninja & Assassin", sentinel: "Resonance Guard", street: "Urban Street & Racing", exotic: "Exotic & Reality-Corrupted",
-  premium: "Premium Class Sets", legend: "Legend Sets",
+  premium: "Premium Class Sets", legend: "Legend Sets", encounter: "Unique Encounter Relics",
 };
 /** the default style of a family's collections; a spec may name its own */
-const FAMILY_STYLE: Record<ArmorFamily, ArmorStyle> = { military: "medium", ninja: "stealth", sentinel: "tech", street: "light", exotic: "reality", premium: "heavy", legend: "elemental" };
+const FAMILY_STYLE: Record<ArmorFamily, ArmorStyle> = { military: "medium", ninja: "stealth", sentinel: "tech", street: "light", exotic: "reality", premium: "heavy", legend: "elemental", encounter: "royal" };
 
 type Spec = [id: string, name: string, color: string, tagline: string, element: ArmorSet["element"], two: [string, Partial<ArmorEffects>], four: [string, Partial<ArmorEffects>], sources: LootActivity[], tier: VendorTier | null, style?: ArmorStyle];
 
@@ -87,6 +87,25 @@ const FAMILIES: Record<ArmorFamily, { slots: [string, string, string, string, st
     ["celestial", "Celestial", "#e8e6ff", "White-gold plate lit from within.", "ARC", ["Starlit", { abilityRecharge: 0.08 }], ["Ascendant", { abilityRecharge: 0.1, resist: 0.05 }], ["raid"], null, "royal"],
     ["shadowborne", "Shadowborne", "#15161c", "Night-black plate with a violet seam.", "ARC", ["Shadowstep", { moveSpeed: 0.06, slideBoost: 0.08 }], ["Nightborn", { weaponDamage: 0.08, moveSpeed: 0.04 }], ["secret", "dungeon"], null, "stealth"],
     ["neon-tactical", "Neon Tactical", "#2fd3ff", "Neon City grid-synced tactical plate.", "ARC", ["Grid Sync", { abilityRecharge: 0.06, moveSpeed: 0.03 }], ["Overclock", { weaponDamage: 0.06, abilityRecharge: 0.06 }], ["elite", "race", "black-market"], 3, "cyber"],
+  ] },
+  // the unique encounters' own armour (owner, Dec 25: "work on armor and rewards for all unique encounters"): one set
+  // for each of the 18 encounters that had none, worn by nobody who didn't beat it — the whole set is the first clear's
+  // reward (godot encounters.gd ENCOUNTER_SET; Rime Alpha, the Dark Knight's Null Sovereign, the Red Ronin's Crimson
+  // Ronin, Vyrak's Dragonite and the Leviathan's Abyssal Warden already had theirs). Never sold, never in another drop.
+  encounter: { slots: ["Visage", "Grips", "Plate", "Greaves", "Seal"], specs: [
+    ["unbroken-glass", "Unbroken Glass", "#bfe9ff", "Prismatic plate grown from the anomaly that would not shatter.", "ARC", ["Refraction", { resist: 0.07, abilityRecharge: 0.04 }], ["Unbroken", { resist: 0.1, regen: 0.8 }], ["unique-encounter"], null, "reality"],
+    ["core-lattice", "Core Lattice", "#36d6ff", "Lattice armour cut from the System Core's shell, still humming.", "ARC", ["Overclocked", { abilityRecharge: 0.1 }], ["System Override", { abilityRecharge: 0.1, weaponDamage: 0.06 }], ["unique-encounter"], null, "tech"],
+    ["hollow-saint", "Hollow Saint", "#e8e2c8", "A pale veil and a cracked halo that still glows in the swamp's dark.", "BIO", ["Benediction", { regen: 1.2 }], ["Last Rite", { regen: 1.2, resist: 0.07 }], ["unique-encounter"], null, "royal"],
+    ["drowned-court", "Drowned Court", "#1f8fa8", "Barnacled royal plate of the Monarch's court, cold from the deep.", "CRYO", ["Tidebound", { resist: 0.08 }], ["The Drowning", { resist: 0.06, weaponDamage: 0.08 }], ["unique-encounter"], null, "royal"],
+    ["vaelith-memory", "Vaelith's Memory", "#ff6a2a", "Scales the dragon who remembers gave freely. They are warm to the touch.", "THERMAL", ["Remembered Fire", { weaponDamage: 0.08 }], ["Old Flame", { weaponDamage: 0.1, regen: 0.8 }], ["unique-encounter"], null, "elemental"],
+    ["colossus-ruin", "Colossus Ruin", "#8c8478", "Ruin-stone plate quarried from the sleeping Colossus. Nothing moves it.", "KINETIC", ["Bedrock", { resist: 0.1 }], ["Slumber's End", { resist: 0.1, weaponDamage: 0.05 }], ["unique-encounter"], null, "heavy"],
+    ["exiled-architect", "Exiled Architect", "#ffd27a", "The Architect's drafting armour: brass, glass and folded light.", "ARC", ["Blueprint", { abilityRecharge: 0.08, slideBoost: 0.08 }], ["Grand Design", { abilityRecharge: 0.12, resist: 0.04 }], ["unique-encounter"], null, "tech"],
+    ["sovereign-grove", "Sovereign Grove", "#4ccf5a", "Living bark and spore-silk from the Verdant Sovereign's grove.", "BIO", ["Root and Crown", { regen: 1.2 }], ["Overgrowth", { regen: 1.4, moveSpeed: 0.04 }], ["unique-encounter"], null, "tribal"],
+    ["phantom-broker", "Phantom Broker", "#ff2fd0", "The Black Market Phantom's coat: a ledger of debts sewn into the lining.", "ARC", ["Off the Books", { moveSpeed: 0.07 }], ["Vanishing Act", { moveSpeed: 0.06, weaponDamage: 0.07 }], ["unique-encounter"], null, "stealth"],
+    ["undercity-king", "Undercity King", "#6a5a3a", "A crown of rebar and a coat of tunnel plate from the King Beneath.", "KINETIC", ["Down Below", { resist: 0.08 }], ["The King's Due", { weaponDamage: 0.08, resist: 0.06 }], ["unique-encounter"], null, "heavy"],
+    ["clockwork-saint", "Clockwork Saint", "#b8f0ff", "Frost-rimed gears that tick a breath behind the world.", "CRYO", ["Stopped Clock", { abilityRecharge: 0.1 }], ["Borrowed Hour", { abilityRecharge: 0.1, regen: 1 }], ["unique-encounter"], null, "reality"],
+    ["eternal-huntress", "Eternal Huntress", "#3a6a4a", "The Mistwood huntress's cloak and bone-light armour. It never rustles.", "BIO", ["Mistwalk", { moveSpeed: 0.07 }], ["The Long Hunt", { weaponDamage: 0.1, moveSpeed: 0.04 }], ["unique-encounter"], null, "ranger"],
+    ["iron-behemoth", "Iron Behemoth", "#5a6068", "War-machine plate torn off the Behemoth, still scorched.", "KINETIC", ["Armour Plating", { resist: 0.1 }], ["Warzone", { resist: 0.08, weaponDamage: 0.08 }], ["unique-encounter"], null, "heavy"],
   ] },
 };
 

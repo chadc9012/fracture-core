@@ -283,6 +283,18 @@ def tennis_bounce(d=0.12):
     return finish(knock * 0.7 + slap, peak=0.6, drive=1.1)
 
 
+def trophy(d=1.1):
+    """a trophy popping (Dec 25, trophy_popup.gd): a soft bright two-note chime over a short shimmer, like a console's"""
+    tt = t(d)
+    def bell(f, start, decay):
+        on = (tt >= start).astype(float)
+        u = np.maximum(tt - start, 0)
+        return on * (np.sin(2 * np.pi * f * u) + 0.4 * np.sin(2 * np.pi * f * 2.76 * u) * np.exp(-u / (decay * 0.4))) * np.exp(-u / decay)
+    tone = bell(1046.5, 0.0, 0.35) * 0.6 + bell(1568.0, 0.11, 0.55) * 0.7
+    shimmer = bp(noise(d), 6000, 12000) * env(d, 0.05, 0.4) * 0.08
+    return finish(tone + shimmer, peak=0.6)
+
+
 def gym_rack(d=0.35):
     """the bar locking out and settling (Dec 25, workout_view.gd): a dull steel clank with a short ring"""
     tt = t(d)
@@ -318,6 +330,7 @@ def volley_sand(d=0.3):
 
 
 SOUNDS = {
+    "trophy": trophy,
     "gym_rack": gym_rack,
     "gym_bag": gym_bag,
     "volley_hit": volley_hit,

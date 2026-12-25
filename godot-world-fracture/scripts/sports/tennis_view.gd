@@ -446,6 +446,8 @@ func _events() -> void:
 			"over":
 				_say(String(e.text))
 				_over_panel.visible = true
+				if int(e.get("by", -1)) == 0 and not scripted:
+					preload("res://scripts/progress/trophies.gd").note("tennis_won")
 	game.events.clear()
 
 func _say(t: String) -> void:

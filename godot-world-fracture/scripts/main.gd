@@ -75,6 +75,7 @@ func _ready() -> void:
 	_overlays.layer = 50
 	add_child(_overlays)
 	add_child(PerfHud.new())   # the frame-time readout over everything (settings: perf_hud)
+	add_child(preload("res://scripts/progress/trophy_popup.gd").new())   # trophies pop here (trophies.gd, Dec 25)
 	planet_view = PlanetView.new()
 	planet_view.set_anchors_preset(Control.PRESET_FULL_RECT)
 	planet_view.open_map.connect(_open_map)

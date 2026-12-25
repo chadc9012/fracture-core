@@ -754,6 +754,22 @@ static func engram_of(d: Dictionary, rarity: String, op_power: float, rng_seed: 
 	d.engrams.append(it)
 	return it
 
+## a whole armour set handed over (a unique encounter's first clear, encounters.gd): its five pieces, unsealed, exotic,
+## at `power`, into the bag (the Postmaster when a slot's full, on save). Returns the pieces ([] when there's no such set)
+static func grant_set(d: Dictionary, set_id: String, power: float, source: String) -> Array:
+	var st := armor_set(set_id)
+	if st.is_empty():
+		return []
+	var out: Array = []
+	for slot in ARMOR_SLOTS:
+		var it := { "name": st.pieces[slot], "slot": slot, "element": st.element, "set": st.id, "frame": "", "cls": "",
+			"rarity": "exotic", "power": int(clampf(power, 80.0, 500.0)), "level": 1, "source": source }
+		it.id = "drop-%d" % int(d.next_id)
+		d.next_id = int(d.next_id) + 1
+		(d.items as Array).append(it)
+		out.append(it)
+	return out
+
 ## decrypts an engram: the piece goes to the bag (the Postmaster when its slot's full); returns it, or {}
 static func decrypt(d: Dictionary, id: String) -> Dictionary:
 	var at := find_any(d, id)
@@ -1028,6 +1044,8 @@ static func profile_load() -> Dictionary:
 	return p
 
 static func profile_save(p: Dictionary) -> void:
+	# the trophies (trophies.gd): every save checks what's newly earned and pays it into this profile before it's written
+	load("res://scripts/progress/trophies.gd").sweep(p)
 	var f := FileAccess.open(PROFILE, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(p))

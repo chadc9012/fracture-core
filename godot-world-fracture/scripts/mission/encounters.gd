@@ -22,6 +22,16 @@ const WORLD_R := 30.0    # metres from a clue's POI
 const SITE_R := 45.0     # metres from the lair
 ## completion is per operator; this build has one operator per profile, so its id is fixed (the web keys by class)
 const OPERATOR := "op"
+## each encounter's own armour (owner, Dec 25: "work on armor and rewards for all unique encounters"): the whole set is
+## the first clear's reward, at the operator's power +30 (src/game/armor-collections.ts, family "encounter")
+const ENCOUNTER_SET := {
+	"unbroken-glass": "unbroken-glass", "system-core": "core-lattice", "rime-alpha": "rime-alpha", "dark-knight": "null-sovereign",
+	"hollow-saint": "hollow-saint", "drowned-monarch": "drowned-court", "vaelith": "vaelith-memory", "red-ronin": "crimson-ronin",
+	"vyrak": "dragonite", "hollow-colossus": "colossus-ruin", "exiled-architect": "exiled-architect",
+	"verdant-sovereign": "sovereign-grove", "black-market-phantom": "phantom-broker", "king-beneath": "undercity-king",
+	"clockwork-saint": "clockwork-saint", "abyssal-leviathan": "abyssal-warden", "eternal-huntress": "eternal-huntress",
+	"iron-behemoth": "iron-behemoth",
+}
 
 static var _data: Dictionary = {}
 static var _pois := {}     # world -> {poi id: Vector2 map position}
@@ -269,7 +279,22 @@ static func clear(p: Dictionary, eid: String) -> Array:
 		relics[String(e.drop)] = int(relics.get(String(e.drop), 0)) + 1
 		p["relics"] = relics
 		lines.append("%s recovered" % String(e.drop_name))
+		lines.append_array(_grant_armor(p, eid, String(e.name)))
 	return lines
+
+## the encounter's armour set, all five pieces, into the operator's inventory (first clear only)
+static func _grant_armor(p: Dictionary, eid: String, ename: String) -> Array:
+	var set_id := String(ENCOUNTER_SET.get(eid, ""))
+	if set_id == "":
+		return []
+	var inv := Gear.load_save()
+	var power := Gear.operator_power(inv, int(p.get("level", 1))) + 30.0
+	var got := Gear.grant_set(inv, set_id, power, "Unique: " + ename)
+	if got.is_empty():
+		return []
+	Gear.save(inv)
+	var st := Gear.armor_set(set_id)
+	return ["ARMOUR · the %s set — all five pieces (%d power)" % [String(st.get("name", set_id)), int(power)]]
 
 ## the journal's counts: discovered / done / all
 ## the count the journal shows: a Unique (sky_sovereign.gd, `unique: true`) is never counted — nobody is told it exists

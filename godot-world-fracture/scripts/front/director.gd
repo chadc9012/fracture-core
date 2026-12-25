@@ -479,12 +479,39 @@ func _story() -> Control:
 	grid.add_child(_card(String(a4.name), "What the world hides", Color(0.72, 0.45, 1.0), 0, "", func(): _launch_screen(a4, Color(0.72, 0.45, 1.0))))
 	return v
 
+## the trophy list over the director, scrollable, with a close button
+var trophy_panel: Control
+func show_trophies() -> void:
+	if is_instance_valid(trophy_panel):
+		trophy_panel.queue_free()
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", Data.box(Color(0.02, 0.03, 0.05, 0.97), Data.RULE, 12))
+	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var col := VBoxContainer.new()
+	panel.add_child(col)
+	var close := Data.button("✕ CLOSE", false)
+	close.pressed.connect(func(): panel.queue_free())
+	col.add_child(close)
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col.add_child(sc)
+	var list: Control = preload("res://scripts/progress/trophy_popup.gd").screen(Gear.profile_load())
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(list)
+	add_child(panel)
+	trophy_panel = panel
+
 ## PURSUITS: the bounties you hold (turn the finished ones in), today's board (pick up to six), the daily goals
 func _pursuits() -> Control:
 	profile = Gear.profile_load()
 	var held := Bounties.held(profile)
 	var v := _page("PURSUITS", "BOUNTIES  ·  %d / %d HELD  ·  THE BOARD RESETS DAILY" % [held.size(), Bounties.HOLD])
 	var grid: GridContainer = v.get_meta("grid")
+	# the trophies (trophies.gd, owner Dec 25: "trophies and rewards for game like Playstation"): one card opens the list
+	var tp := preload("res://scripts/progress/trophies.gd").progress(profile)
+	grid.add_child(_card("TROPHIES", "Bronze · silver · gold · platinum", GOLD, 0,
+		"%d / %d EARNED   ·   PLATINUM %d · GOLD %d · SILVER %d · BRONZE %d" % [tp.earned, tp.all, tp.platinum, tp.gold, tp.silver, tp.bronze],
+		func(): show_trophies()))
 	for r in held:
 		var id := String(r.id)
 		var col := GOLD if bool(r.done) else Color(0.45, 0.8, 1.0)

@@ -297,6 +297,7 @@ func _hud() -> void:
 func _finish(score: float) -> void:
 	var skill: String = Workout.SKILL[game.kind]
 	gained = Skills.train(skill, score)
+	preload("res://scripts/progress/trophies.gd").note("workouts")
 	if game.kind == "bag":
 		Skills.train("stamina", score * 0.35)
 	_result_text.text = ("+%.1f %s" % [gained, skill.to_upper()]) if gained > 0.05 else "TRAINED OUT FOR TODAY"

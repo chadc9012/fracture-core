@@ -379,6 +379,8 @@ func _hud(dt: float) -> void:
 	if game.over and not _over_panel.visible:
 		_over_panel.visible = true
 		var won := game.winner == 0
+		if won:
+			preload("res://scripts/progress/trophies.gd").note("hoops_won")
 		var l := _label(("VOLTAGE WIN" if won else "TIDE WIN") + "  %d – %d" % [game.score[0], game.score[1]], 52, HOME_COL if won else AWAY_COL)
 		_over_panel.add_child(l)
 		var again := Button.new()
