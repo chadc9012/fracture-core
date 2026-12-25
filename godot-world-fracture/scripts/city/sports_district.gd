@@ -8,6 +8,8 @@ extends "res://scripts/city/casino_interior.gd"
 ##  - SUNSET BEACH: a sand volleyball court on a wide white beach in the afternoon sun — turquoise shallows, striped
 ##    umbrellas and loungers, a pastel lifeguard tower, palms and dune grass along a boardwalk — and a 2 v 2 to play
 ##    (volley_view.gd over volley_game.gd; the owner's pictures 10 and 14).
+##  - THE SUNSET SPRINT: a buoy course on the sea off Sunset Beach, raced in the fleet's speedboats against five rivals
+##    (boat_race_view.gd over boat_race_game.gd).
 ##  - IRON PULSE FITNESS: a gym floor — squat racks, benches and barbells, dumbbell racks, cable towers, treadmills and
 ##    bikes, kettlebells, heavy bags and a boxing ring, mirrors and screens, people training.
 ## All original names. NEXT VIEW and the place buttons move between them.
@@ -87,6 +89,7 @@ func _ready() -> void:
 	add.call("PLAY 3V3", func(): play_hoops())
 	add.call("PLAY TENNIS", func(): play_tennis())
 	add.call("PLAY VOLLEYBALL", func(): play_volley())
+	add.call("WATER RACE", func(): play_boat_race())
 	add.call("TREADMILL", func(): play_workout("treadmill"))
 	add.call("BENCH PRESS", func(): play_workout("bench"))
 	add.call("HEAVY BAG", func(): play_workout("bag"))
@@ -105,7 +108,7 @@ const TENNIS_VIEW := 8
 const BEACH_VIEW := 10
 func show_view(i: int) -> void:
 	_view = posmod(i, _views.size())
-	if hoops or tennis or volley or workout:
+	if hoops or tennis or volley or workout or boat:
 		return
 	if _we:
 		# the tennis club shares the street courts' night (the same lot, over the wall); the beach has its own afternoon
@@ -421,7 +424,7 @@ var _buttons: Control
 
 ## a pickup game on the court the camera is at: Pulse Arena's floor, or Sunset Courts' north court
 func play_hoops(seed := 0) -> void:
-	if hoops or tennis or volley or workout:
+	if hoops or tennis or volley or workout or boat:
 		return
 	var at := ARENA if _view <= 2 else (COURTS + Vector3(0, 0, -10) if _view <= 4 else ARENA)
 	if _view > 4:
@@ -455,7 +458,7 @@ const TennisView := preload("res://scripts/sports/tennis_view.gd")
 var tennis: Node
 
 func play_tennis(seed := 0) -> void:
-	if tennis or hoops or volley or workout:
+	if tennis or hoops or volley or workout or boat:
 		return
 	show_view(TENNIS_VIEW)
 	tennis = TennisView.new()
@@ -483,7 +486,7 @@ var workout: Node
 
 ## train at Iron Pulse: "treadmill" (stamina), "bench" or "bag" (strength) — operator_skills.gd keeps what it builds
 func play_workout(kind: String, seed := 0) -> void:
-	if workout or volley or hoops or tennis:
+	if workout or volley or hoops or tennis or boat:
 		return
 	show_view(GYM_VIEW)
 	workout = WorkoutView.new()
@@ -509,7 +512,7 @@ const VolleyView := preload("res://scripts/sports/volley_view.gd")
 var volley: Node
 
 func play_volley(seed := 0) -> void:
-	if volley or hoops or tennis or workout:
+	if volley or hoops or tennis or workout or boat:
 		return
 	show_view(BEACH_VIEW)
 	volley = VolleyView.new()
@@ -525,6 +528,32 @@ func end_volley() -> void:
 	volley.stop()
 	volley.queue_free()
 	volley = null
+	_buttons.visible = true
+	_title.visible = true
+	show_view(BEACH_VIEW)
+
+# --------------------------------------------------------------------------------------------- water racing
+const BoatRaceView := preload("res://scripts/sports/boat_race_view.gd")
+## the race on the water off Sunset Beach (boat_race_view.gd), or null
+var boat: Node
+
+func play_boat_race(seed := 0) -> void:
+	if boat or volley or hoops or tennis or workout:
+		return
+	show_view(BEACH_VIEW)
+	boat = BoatRaceView.new()
+	add_child(boat)
+	boat.start(world, cam, BEACH, self, seed)
+	boat.closed.connect(end_boat_race)
+	_buttons.visible = false
+	_title.visible = false
+
+func end_boat_race() -> void:
+	if boat == null:
+		return
+	boat.stop()
+	boat.queue_free()
+	boat = null
 	_buttons.visible = true
 	_title.visible = true
 	show_view(BEACH_VIEW)

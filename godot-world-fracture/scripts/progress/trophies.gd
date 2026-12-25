@@ -64,6 +64,7 @@ static func list() -> Array:
 		# the city and its activities
 		["tennis-win", "Game, Set, Match", "Win a tennis match at the Sunset Tennis Club.", "bronze", false, "stat", ["tennis_won", 1], ""],
 		["volley-win", "Sand in Your Shoes", "Win a beach volleyball match at Sunset Beach.", "bronze", false, "stat", ["volley_won", 1], ""],
+		["boat-race-win", "Wake Maker", "Win the Sunset Sprint, the buoy race off Sunset Beach.", "bronze", false, "stat", ["boat_race_won", 1], ""],
 		["hoops-win", "Nothing but Net", "Win a game of basketball in the arena.", "bronze", false, "stat", ["hoops_won", 1], ""],
 		["gym-10", "Regular", "Finish ten workouts at Iron Pulse.", "bronze", false, "stat", ["workouts", 10], ""],
 		["stamina-max", "Iron Lungs", "Train your stamina to 100.", "silver", false, "skill", ["stamina", 100], ""],
