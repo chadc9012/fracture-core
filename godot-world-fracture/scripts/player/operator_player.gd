@@ -667,6 +667,9 @@ func attach_camera(c: Camera3D) -> void:
 ## (held or toggled by the controls — touch_controls.gd `crouch`)
 func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, crouch := false) -> void:
 	_pin_contact()
+	# grass, bushes and low branches part round the body (weather.gd body_push)
+	if is_inside_tree():
+		preload("res://scripts/world/weather.gd").apply_player(global_position, Vector2(velocity.x, velocity.z).length() / 7.0)
 	if parkour:
 		_gather_near()
 	# look

@@ -27,14 +27,27 @@ uniform vec3 dry_col : source_color = vec3(0.62, 0.56, 0.3);
 uniform float radius = 26.0;
 uniform vec3 centre = vec3(0.0);
 global uniform vec4 wind;   // scripts/world/weather.gd: x, y = where it blows, z = strength, w = gust
+global uniform vec4 player_pos;   // where the player wades through (weather.gd body_push)
 uniform vec3 crop_base : source_color = vec3(0.35, 0.3, 0.12);
 uniform vec3 crop_tip : source_color = vec3(0.85, 0.72, 0.36);
 varying float vh;
 varying float vtint;
 varying float vkind;
+varying float vwave;
+varying float vblade;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vnoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+vec3 body_push(vec3 wvert, float hgt, float reach) {
+	vec2 d = wvert.xz - player_pos.xz;
+	float dist = length(d);
+	float dy = wvert.y - player_pos.y;
+	if (dist > reach || dy < -0.5 || dy > 2.2) { return vec3(0.0); }
+	float k = (1.0 - dist / reach);
+	k = k * k * (0.55 + 0.45 * player_pos.w);
+	vec2 out_dir = dist > 0.001 ? d / dist : vec2(1.0, 0.0);
+	return vec3(out_dir.x, -0.6, out_dir.y) * k * reach * 0.75 * clamp(hgt, 0.0, 1.0);
+}
 void vertex() {
 	vec3 root = MODEL_MATRIX[3].xyz;
 	vh = UV.y;
@@ -43,16 +56,26 @@ void vertex() {
 	float grow = 1.0 - smoothstep(radius * 0.65, radius, d);
 	VERTEX.y *= grow;
 	VERTEX.xz *= mix(0.4, 1.0, grow);
-	// wind: gusts rolling across the field, more at the tips
-	// gusts roll across the field downwind; a breeze stirs it, a gale lays it over
+	// wind: waves rolling across the field downwind (owner, Dec 25: "wind comes in waves") — long wave fronts square to
+	// the wind, broken up by noise so they wander, each one laying the grass over as it passes; a breeze stirs it, a gale
+	// flattens it; a small flick on top keeps every tip alive
 	float w = wind.z;
-	float gust = vnoise(root.xz * 0.06 - wind.xy * TIME * (0.4 + w * 2.0));
-	float flick = sin(TIME * (2.1 + w * 3.0) + root.x * 0.7 + root.z * 0.5);
-	float push = (0.15 + w * 1.6) * (0.4 + gust * (0.8 + wind.w * 0.6)) + flick * (0.12 + w * 0.3);
-	vec2 off = wind.xy * push * 0.35 * vh * vh;
+	vec2 wd = length(wind.xy) > 0.01 ? normalize(wind.xy) : vec2(1.0, 0.0);
+	float along = dot(root.xz, wd) + vnoise(root.xz * 0.045) * 9.0;
+	float speed = 2.2 + w * 6.0;
+	float wave = pow(0.5 + 0.5 * sin(along * 0.22 - TIME * speed * 0.22), 3.0);
+	float wave2 = pow(0.5 + 0.5 * sin(along * 0.61 - TIME * speed * 0.61 + 1.7), 4.0) * 0.35;
+	float gust = vnoise(root.xz * 0.05 - wd * TIME * (0.4 + w * 2.0));
+	vwave = clamp((wave + wave2) * (0.5 + gust), 0.0, 1.2);
+	float flick = sin(TIME * (2.1 + w * 3.0) + root.x * 0.7 + root.z * 0.5 + UV.x * 9.0);
+	float push = (0.12 + w * 1.5) * (0.25 + vwave * (1.0 + wind.w * 0.6)) + flick * (0.08 + w * 0.22);
+	vec2 off = wd * push * 0.35 * vh * vh;
 	// the push is in the world; each blade is turned and scaled, so take it into the blade's own frame
 	vec3 wo = vec3(off.x, -length(off) * 0.35 * vh, off.y);   // laid over, the blade is shorter
+	// and the player wading through parts it (weather.gd body_push)
+	wo += body_push(root, vh * vh, 0.9);
 	VERTEX += transpose(mat3(MODEL_MATRIX)) * wo / max(dot(MODEL_MATRIX[0].xyz, MODEL_MATRIX[0].xyz), 1e-4);
+	vblade = hash(root.xz + UV.x * 17.0);
 	vtint = hash(root.xz) * 0.6 + vnoise(root.xz * 0.05) * 0.8;
 	vkind = INSTANCE_CUSTOM.r;
 }
@@ -63,15 +86,25 @@ void fragment() {
 	bool rows = vkind > 0.3 && vkind < 0.4;   // a field's green rows: green whatever the season
 	vec3 b = crop ? crop_base : (rows ? vec3(0.12, 0.2, 0.05) : base_col);
 	vec3 t = crop ? crop_tip : (rows ? vec3(0.4, 0.55, 0.2) : tip_col);
-	vec3 c = mix(b, t, smoothstep(0.05, 1.0, vh));
-	c = mix(c, dry_col * mix(0.7, 1.0, vh), smoothstep(0.8, 1.2, vtint) * (crop ? 0.2 : 0.5));
+	// owner, Dec 25: "Give grass dark roots, dark ground, never one green mix with in dry blades": each blade dark and
+	// shadowed down at its root, its own green (yellow-green, blue-green, olive, picked per blade), some blades straw-dry
+	// among the green, whole patches drier
+	vec3 hue = vblade < 0.33 ? vec3(1.08, 1.04, 0.78) : (vblade < 0.66 ? vec3(0.86, 1.0, 1.05) : vec3(1.05, 0.95, 0.82));
+	vec3 tt = t * (crop ? vec3(1.0) : hue);
+	vec3 c = mix(b * 0.32, b, smoothstep(0.0, 0.3, vh));
+	c = mix(c, tt, smoothstep(0.2, 1.0, vh));
+	float dry_patch = smoothstep(0.8, 1.2, vtint);
+	float dry_blade = step(0.8 - dry_patch * 0.35, fract(vblade * 13.7));
+	c = mix(c, dry_col * mix(0.45, 1.05, vh), max(dry_patch * 0.45, dry_blade * 0.85) * (crop ? 0.2 : 1.0) * smoothstep(0.08, 0.35, vh));
 	c *= 0.82 + 0.3 * fract(vtint * 7.3);
+	// a passing wave shows: the laid-over blades turn their paler undersides and the light runs across the field
+	c *= 1.0 + 0.16 * vwave * vh;
 	if (vkind > 0.6) { c *= 0.85; }   // the forest floor, under the canopy
 	ALBEDO = c;
 	ROUGHNESS = 0.75;
 	SPECULAR = 0.3;
 	BACKLIGHT = vec3(0.35, 0.45, 0.15) * vh;   // sun through the blades
-	AO = mix(0.7, 1.0, vh);
+	AO = mix(0.25, 1.0, smoothstep(0.0, 0.6, vh));   // dark down among the roots
 	AO_LIGHT_AFFECT = 0.6;
 }
 """
@@ -129,7 +162,7 @@ static func clump() -> Mesh:
 		var n := Vector3(cos(a), 0.6, sin(a)).normalized()
 		for v in [[p0, 0.0], [p1, 0.0], [m1, 0.55], [p0, 0.0], [m1, 0.55], [m0, 0.55], [m0, 0.55], [m1, 0.55], [tip, 1.0]]:
 			st.set_normal(n)
-			st.set_uv(Vector2(0.5, float(v[1])))
+			st.set_uv(Vector2(float(k) / 5.0, float(v[1])))   # x: which blade (its own green, dry or not)
 			st.add_vertex(v[0])
 	return st.commit()
 

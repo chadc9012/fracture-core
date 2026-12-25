@@ -213,6 +213,10 @@ static func shader_wind(st: Dictionary, gust_t: float) -> Vector4:
 
 ## set the global for every shader in the game (registered in project.godot [shader_globals]; never read it back with
 ## global_shader_parameter_get — that is editor-only and stalls the renderer)
+## where the player stands for body_push (operator_player.gd sets it every step); w 0..1 = how fast they move
+static func apply_player(at: Vector3, moving: float) -> void:
+	RenderingServer.global_shader_parameter_set("player_pos", Vector4(at.x, at.y, at.z, clampf(moving, 0.0, 1.0)))
+
 static func apply_wind(v: Vector4) -> void:
 	last_wind = v
 	RenderingServer.global_shader_parameter_set("wind", v)
@@ -230,5 +234,19 @@ vec2 wind_push(vec3 wpos, float hgt, float size) {
 	float lean = wind.z * (0.6 + 0.6 * wind.w);
 	float bend = hgt * hgt * size * 0.045;
 	return wind.xy * (lean + sway) * bend + vec2(-wind.y, wind.x) * sway * bend * 0.35;
+}
+// the player pushing through (owner, Dec 25: "Bumping branches and bushes out of the way while walking or running
+// through them"): player_pos = xyz where they stand, w = how hard they move (0 standing .. 1 running). A point of
+// something `reach` metres round the body is pushed out and down, more the higher up it is, more at a run.
+global uniform vec4 player_pos;
+vec3 body_push(vec3 wvert, float hgt, float reach) {
+	vec2 d = wvert.xz - player_pos.xz;
+	float dist = length(d);
+	float dy = wvert.y - player_pos.y;
+	if (dist > reach || dy < -0.5 || dy > 2.2) { return vec3(0.0); }
+	float k = (1.0 - dist / reach);
+	k = k * k * (0.55 + 0.45 * player_pos.w);
+	vec2 out_dir = dist > 0.001 ? d / dist : vec2(1.0, 0.0);
+	return vec3(out_dir.x, -0.6, out_dir.y) * k * reach * 0.75 * clamp(hgt, 0.0, 1.0);
 }
 """

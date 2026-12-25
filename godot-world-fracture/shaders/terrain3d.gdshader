@@ -21,6 +21,10 @@ uniform float sea = 0.0; // the sea floor (Thalassia): ripples, silt, shell flec
 // `_contact_occlusion`), white open sky to dark under a footprint — the towers stood on the ground like boxes set on a table
 uniform sampler2D occ_tex : filter_linear, repeat_disable, hint_default_white;
 uniform float occ_amt = 0.0;
+// the 3D grass field's reach round the camera (grass_field.gd; 0 = none): inside it the sward's ground is the dark soil and
+// thatch between the blades (owner, Dec 25: "Give grass dark roots, dark ground"), fading back to the painted sward
+// where the blades melt away
+uniform float grass_near = 0.0;
 // the beaches (scripts/world/beaches.gd, owner Dec 3: "think aruba Miami beach California Jamaica"): the sand mask over
 // the region (1 sand … 0 none), the land's sand colour, the sea's level for the wet tide line
 uniform sampler2D shore_tex : filter_linear, repeat_disable, hint_default_black;
@@ -44,6 +48,7 @@ uniform float detail_on = 0.0;
 uniform vec3 detail_mean[8];
 
 varying vec2 wpos;
+varying vec2 ewpos;   // engine world x/z (wpos is the map's own coordinates), for distances to the camera
 varying vec3 wnorm;
 varying float wy;
 
@@ -62,6 +67,7 @@ float vnoise(vec2 p) {
 
 void vertex() {
 	wpos = bounds.xy + UV * bounds.z;
+	ewpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
 	wy = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y;
 	wnorm = NORMAL;   // the ground mesh is unrotated: its normals are world normals
 }
@@ -150,6 +156,10 @@ void fragment() {
 		c *= 0.8 + 0.32 * tufts + 0.12 * (streak - 0.5);
 		float bare_g = smoothstep(0.66, 0.84, vnoise(w * 0.85 + 13.0) * 0.7 + patchy * 0.35 + (cover == i_scrub ? 0.18 : -0.08));
 		c = mix(c, vec3(0.34, 0.27, 0.19) * (0.8 + 0.4 * tufts), bare_g * 0.5);
+		if (grass_near > 0.0) {
+			float under = 1.0 - smoothstep(grass_near * 0.65, grass_near * 1.05, length(ewpos - CAMERA_POSITION_WORLD.xz));
+			c = mix(c, c * vec3(0.48, 0.44, 0.4) * (0.8 + 0.4 * tufts), under);
+		}
 		rough = 0.95;
 	} else if (cover == i_crop) {
 		// farmland: fields of their own (a hash per 55 m plot) — ripe grain, green rows, fresh ploughing or stubble —

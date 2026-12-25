@@ -33,6 +33,10 @@ wind={
 "type": "vec4",
 "value": Vector4(0.8, 0.6, 0.15, 0.5)
 }
+player_pos={
+"type": "vec4",
+"value": Vector4(0, -10000, 0, 0)
+}
 
 [rendering]
 renderer/rendering_method="mobile"

@@ -196,6 +196,10 @@ void vertex() {
 	// the leaves flutter on top of the lean
 	float fl = sin(TIME * (5.0 + wind.z * 6.0) + VERTEX.x * 3.1 + VERTEX.z * 2.7) * 0.015 * h * tree_h * sc * (0.2 + wind.z);
 	vec3 wo = vec3(push.x + fl * wind.x, 0.0, push.y + fl * wind.y);
+	// bushes and shrubs part round the player walking or running through (weather.gd body_push); trees stand firm
+	if (tree_h * sc < 4.0) {
+		wo += body_push(wpos, h, clamp(tree_h * sc * 0.6, 0.6, 1.5));
+	}
 	VERTEX += transpose(mat3(MODEL_MATRIX)) * wo / max(dot(MODEL_MATRIX[0].xyz, MODEL_MATRIX[0].xyz), 1e-4);
 }
 void fragment() {

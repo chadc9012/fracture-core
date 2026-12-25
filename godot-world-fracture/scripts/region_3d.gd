@@ -3004,6 +3004,8 @@ func _build_grass_field() -> void:
 	var col := _grass_colours()
 	g.setup(_grass_here, func(x: float, z: float) -> float: return _ground(x, z), col[0], col[1], Color(0.62, 0.56, 0.3), _grass_kind)
 	g.colours(col[0], col[1], col[2], col[3])
+	if _ground_mat and g.visible:
+		_ground_mat.set_shader_parameter("grass_near", g.radius)
 
 var _grass_field: Node
 ## the farmland plot's kind at a world point, as terrain3d.gdshader picks it (0..1: grain, green rows, ploughing, stubble)
