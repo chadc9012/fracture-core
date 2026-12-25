@@ -130,6 +130,9 @@ var _rng := RandomNumberGenerator.new()
 ## the operator's energy shield (asset catalog §5): takes hits before the hull, recharges SHIELD_RATE a second once
 ## SHIELD_DELAY seconds pass unhit; the hull itself only mends once the shield is full again
 const SHIELD_MAX := 40.0
+## the elements an enemy's shield comes in (weapons.gd ELEMENTS; the spec's Solar / Arc / Void)
+const SHIELD_ELEMENTS := ["THERMAL", "VOLT", "NULL"]
+var _shield_n := 0
 const SHIELD_DELAY := 3.0
 const SHIELD_RATE := 20.0
 var shield := SHIELD_MAX
@@ -275,6 +278,11 @@ func spawn(type: String, at: Vector3, beat: Array = [], team := -1) -> Enemy:
 	e.target = Gunplay.Target.new(_box(e), float(e.def.hull) * level_hull(level), null)
 	e.target.shield_max = float(e.def.get("shield", 0.0)) * level_hull(level)
 	e.target.shield = e.target.shield_max
+	# an elemental shield (owner's spec, Dec 25: Kinetic / Solar / Arc / Void — here Thermal / Volt / Null): the
+	# matching element strips it twice as fast and pops it in a burst (gunplay.gd); the type's own, or one of the three
+	if e.target.shield_max > 0.0:
+		_shield_n += 1    # (its own count, not the shared rng: the fights' rolls stay as they were)
+		e.target.shield_element = String(e.def.get("shield_el", SHIELD_ELEMENTS[(_shield_n + absi(String(type).hash())) % SHIELD_ELEMENTS.size()]))
 	# what it bleeds (gunplay.spark): machines coolant, people red
 	e.target.set_meta("blood", Color(0.2, 0.9, 1.0) if type in ["drone", "sentinel", "turret"] else Color(0.85, 0.1, 0.08))
 	if e.def.has("outfit"):
@@ -655,7 +663,13 @@ func _step_enemy(e: Enemy, dt: float) -> void:
 	e.set_meta("foe", foe)
 	var move := Vector2.ZERO
 	var sprint := false
+	# the tell before a burst (owner's spec, Dec 25: "a 0.5-second telegraph … before shooting"): half a second before a
+	# gunner's next burst comes due the muzzle glints — time to duck, dodge or beat them to it (the fight's own timing
+	# is untouched: the glint rides the cooldown that was already there)
+	var cool_was := e.cool
 	e.cool = maxf(0.0, e.cool - dt)
+	if cool_was > TELL_S and e.cool <= TELL_S and not e.def.melee and e.def.fly <= 0.0 and e.state == State.ENGAGE:
+		_glint(e)
 	match e.state:
 		State.PATROL:
 			var goal: Vector3 = (e.goal as Vector3) if e.goal != null else e.beat[e.beat_i]
@@ -914,6 +928,35 @@ func _attack(e: Enemy, dist: float) -> void:
 	e.burst_cool = 0.0
 	if e.role == "suppress":
 		e.cool *= 0.7      # suppressing fire: more often, a little wilder (_shoot)
+
+const TELL_S := 0.5
+## the muzzle glint of the tell: a hot point that swells and fades over TELL_S
+func _glint(e: Enemy) -> void:
+	if not is_inside_tree() or e.mover == null:
+		return
+	var at := _muzzle(e)
+	var mi := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 0.06
+	sm.height = 0.12
+	sm.radial_segments = 8
+	sm.rings = 4
+	mi.mesh = sm
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color(1.0, 0.55, 0.2)
+	m.emission_enabled = true
+	m.emission = Color(1.0, 0.55, 0.2)
+	m.emission_energy_multiplier = 6.0
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mi)
+	mi.global_position = at
+	mi.scale = Vector3.ONE * 0.3
+	var tw := mi.create_tween()
+	tw.tween_property(mi, "scale", Vector3.ONE * 2.2, TELL_S * 0.8)
+	tw.tween_property(mi, "scale", Vector3.ONE * 0.1, TELL_S * 0.2)
+	tw.tween_callback(mi.queue_free)
 
 func _muzzle(e: Enemy) -> Vector3:
 	if e.held:

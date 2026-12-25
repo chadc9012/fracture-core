@@ -718,7 +718,14 @@ func _after_enemies() -> void:
 			Gear.save(gear)
 			# an engram (gear_store.gd roll_drop); past ten they wait at the Postmaster
 			var post := String(Gear.find_any(gear, String(it.id)).get("where", "")) == "postmaster"
-			controls.toast("Picked up: %s%s" % [Gear.engram_name(it), "  ·  full: sent to the Dead Drop" if post else "  ·  decrypt it in INVENTORY"]))
+			var line := "Picked up: %s%s" % [Gear.engram_name(it), "  ·  full: sent to the Dead Drop" if post else "  ·  decrypt it in INVENTORY"]
+			# it pops out of the foe as a glowing engram in its rarity's colour; walk over it (gear/engram_drop.gd)
+			var half := ROAD_W * 0.5
+			var drop := preload("res://scripts/gear/engram_drop.gd").new()
+			world.add_child(drop)
+			drop.launch((t as Gunplay.Target).box.get_center() - Vector3(0, 0.9, 0) if t is Gunplay.Target else operator.position, Gear.rarity_of(it), operator,
+				func(x: float, _z: float) -> float: return 0.18 if absf(x) > half else 0.0)
+			drop.picked.connect(func(_r: String) -> void: controls.toast(line)))
 	var inv := Button.new()
 	inv.text = "INVENTORY"
 	inv.pressed.connect(func() -> void: controls.open_character())    # the character menu (front/character_menu.gd)
@@ -1163,6 +1170,7 @@ func _process(dt: float) -> void:
 		var g = gunplay.gun()
 		controls.weapon_name.text = g.display_name() if armed else "UNARMED"
 		controls.ammo.text = "" if not armed else ("RELOADING" if g.reloading > 0.0 else g.ammo_text())
+		controls.show_buffs(g.active_buffs() if armed else [])
 
 # --------------------------------------------------------------------------------------------- light, sky, haze
 func _environment() -> void:

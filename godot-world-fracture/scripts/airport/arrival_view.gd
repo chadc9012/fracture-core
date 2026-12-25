@@ -175,6 +175,8 @@ func _ready() -> void:
 	enemies.hull = enemies.hull_max
 	enemies.level = Progression.level_for(int(Gear.profile_load().get("xp", 0)))
 	enemies.operator_down.connect(func(): _respawn_t = 5.0)
+	# a foe down out here can drop an engram, as on the streets: it pops out of them glowing in its rarity's colour
+	gunplay.killed.connect(_engram_drop)
 	_rift_break()
 	world_id = id
 	scenarios = preload("res://scripts/mission/scenario_runner.gd").new()
@@ -315,6 +317,7 @@ func _process(dt: float) -> void:
 	var g = gunplay.gun()
 	controls.weapon_name.text = g.display_name() if armed else "UNARMED"
 	controls.ammo.text = ("RELOADING" if g.reloading > 0.0 else g.ammo_text()) if armed else ""
+	controls.show_buffs(g.active_buffs() if armed else [])
 
 ## the land's dungeon entrance (dungeon_entrances.gd): its seal turns; within FIND_R it is found (toast, the profile, its
 ## nav marker from then on); at the seal, ENTER opens the dungeon (true: this frame went to that)
@@ -744,4 +747,24 @@ func _wild_step(dt: float) -> void:
 		_wild_centre = at
 	if wildlife:
 		wildlife.step(dt)
+
+## a kill's drop (gear_store.gd roll_drop, rolled at the operator's power) as an engram on the ground (engram_drop.gd);
+## wildlife and broken cover drop nothing
+func _engram_drop(t: Variant) -> void:
+	if not (t is Gunplay.Target) or not (t as Gunplay.Target).has_meta("enemy"):
+		return
+	var e: Variant = t.get_meta("enemy")
+	var source := "elite" if e != null and String(e.type) in ["elite", "executor", "captain"] else "enemy"
+	var gear := Gear.load_save()
+	var it := Gear.roll_drop(gear, source, randf(), Gear.operator_power(gear, Progression.level_for(int(Gear.profile_load().get("xp", 0)))), randi())
+	if it.is_empty():
+		return
+	Gear.save(gear)
+	var post := String(Gear.find_any(gear, String(it.id)).get("where", "")) == "postmaster"
+	var line := "Picked up: %s%s" % [Gear.engram_name(it), "  ·  full: sent to the Dead Drop" if post else "  ·  decrypt it in INVENTORY"]
+	var drop := preload("res://scripts/gear/engram_drop.gd").new()
+	region.world().add_child(drop)
+	drop.launch((t as Gunplay.Target).box.get_center() - Vector3(0, 0.9, 0), Gear.rarity_of(it), operator,
+		func(x: float, z: float) -> float: return region.ground(x, z))
+	drop.picked.connect(func(_r: String) -> void: controls.toast(line))
 

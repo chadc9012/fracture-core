@@ -65,6 +65,7 @@ var _cycle_button: Button
 var grenade_label: Label
 var ammo: Label
 var weapon_name: Label
+var buffs: Label
 var hull_fill: ColorRect
 var _shield_fill: ColorRect
 var hull_back: ColorRect
@@ -647,6 +648,16 @@ func _hud() -> void:
 			_hurt_dir_node.draw_colored_polygon(PackedVector2Array([tip, back + side, back - side]), Color(1.0, 0.16, 0.12, al)))
 	add_child(_hurt_dir_node)
 	move_child(_hurt_dir_node, _hitmark.get_index())
+	# the perk buffs running on the drawn gun, under the weapon card (weapons.gd Gun.active_buffs; show_buffs)
+	buffs = Label.new()
+	buffs.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	buffs.position = Vector2(16, 66)
+	buffs.add_theme_font_size_override("font_size", 13)
+	buffs.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	buffs.add_theme_constant_override("outline_size", 4)
+	buffs.modulate = Color(1.0, 0.86, 0.35)
+	buffs.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(buffs)
 	weapon_name = Label.new()
 	# the read-outs sit at the top left, out of the stick's way (owner, Nov 11: "add controls to screen")
 	weapon_name.set_anchors_preset(Control.PRESET_TOP_LEFT)
@@ -1607,3 +1618,14 @@ func edit_touch(b: Button, rel: Vector2) -> void:
 		(o as Button).modulate = Color(1, 1, 1, hud_opacity)
 	b.modulate = Color(0.6, 1.0, 0.6, 1.0)
 	b.position += rel
+
+## the drawn gun's perk buffs as a row under the weapon card: "RAMPAGE ×2 3s · OUTLAW 5s" (empty when none run)
+func show_buffs(list: Array) -> void:
+	if buffs == null:
+		return
+	var parts: PackedStringArray = []
+	for b: Dictionary in list:
+		var st := (" ×%d" % int(b.stacks)) if int(b.get("stacks", 0)) > 1 else ""
+		parts.append("%s%s %ds" % [String(b.name).to_upper(), st, int(ceil(float(b.t)))])
+	buffs.text = "  ·  ".join(parts)
+

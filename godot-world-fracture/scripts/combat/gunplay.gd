@@ -38,6 +38,7 @@ class Target:
 	## SHIELD_DELAY seconds pass without a hit; energy frames (FUSION) strip it x1.5
 	var shield := 0.0
 	var shield_max := 0.0
+	var shield_element := ""   # "" plain, or THERMAL / VOLT / NULL: the matching element hits it ×2 and pops it in a burst
 	var since := 99.0        # seconds since the last hit
 	## Operator grenades (grenades.gd): seconds stunned (a bot holds still and holds fire) and marked (takes +33% damage)
 	var stun := 0.0
@@ -1150,11 +1151,18 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 				dmg *= float(feats.get("head", 1.0))
 			dmg *= feat_out()
 		var energy: bool = g.frame == "FUSION" or g.element != "BALLISTIC"
-		var res: Dictionary = hit_t.take(dmg, energy, float(el.shield) if g.element != "BALLISTIC" else 1.5)
+		var shield_k: float = float(el.shield) if g.element != "BALLISTIC" else 1.5
+		var matched := shield_matches(hit_t, g.element)
+		if matched:
+			energy = true
+			shield_k *= 2.0     # the shield's own element strips it twice as fast (owner's spec, Dec 25)
+		var res: Dictionary = hit_t.take(dmg, energy, shield_k)
 		if not cover:
 			_element(hit_t, g, end)
 		if float(res.shield) > 0.0:
 			_shield_flash(hit_t, bool(res.broke))
+			if bool(res.broke) and matched:
+				shield_burst(hit_t, g.element)
 		if cover:
 			if not hit_t.alive():
 				if hit_t.has_meta("cover_box"):
@@ -1896,7 +1904,8 @@ func _hit_feedback(t: Target, dmg: float, head: bool) -> void:
 	l.font_size = 46 if dmg < 60.0 else 60
 	l.outline_size = 12
 	l.outline_modulate = Color(0, 0, 0, 0.85)
-	l.modulate = Color(1.0, 0.86, 0.2) if head else (Color(0.45, 0.85, 1.0) if shielded else Color.WHITE)
+	var sh_col: Color = Weapons.element_of(t.shield_element).color if t.shield_element != "" else Color(0.45, 0.85, 1.0)
+	l.modulate = Color(1.0, 0.86, 0.2) if head else (sh_col if shielded else Color.WHITE)
 	l.render_priority = 10
 	add_child(l)
 	var top := t.box.get_center() + Vector3(0, t.box.size.y * 0.55, 0)
@@ -1983,9 +1992,55 @@ func _process(dt: float) -> void:
 		nk.append(d)
 	_numbers = nk
 
+## the shield's element answers to the gun's (old names too: ARC / VOID / SOLAR)
+static func shield_matches(t: Target, element: String) -> bool:
+	if t.shield_element == "" or t.shield <= 0.0:
+		return false
+	var e := element.to_upper()
+	e = String(Weapons.ELEMENT_RENAMED.get(e, e))
+	if e == "SOLAR":
+		e = "THERMAL"
+	return e == t.shield_element
+
+## a shield popped by its own element bursts (owner's spec, Dec 25): the blast hurts everything near it — burns with
+## Thermal, stuns with Volt, weakens with Null — in a ring of the element's colour
+const BURST_R := 4.5
+const BURST_DMG := 30.0
+var bursts := 0
+func shield_burst(t: Target, element: String) -> void:
+	bursts += 1
+	var c := t.box.get_center()
+	var col: Color = Weapons.element_of(t.shield_element).color
+	var dmg := BURST_DMG * (gun().damage_mult() if not guns.is_empty() else 1.0)
+	for o in targets:
+		if o == t or not o.alive() or o.has_meta("cover_box") or o.down > 0.0:
+			continue
+		if o.box.get_center().distance_to(c) <= BURST_R:
+			o.take(dmg, true, 1.5)
+			match t.shield_element:
+				"THERMAL":
+					o.burn = 3.0
+					o.burn_dps = 8.0
+				"VOLT":
+					o.stun = maxf(o.stun, 0.8)
+				"NULL":
+					o.weaken = maxf(o.weaken, 4.0)
+			hit.emit(o, dmg, false)
+			if o.hp <= 0.0:
+				_down_target(o, o.box.get_center(), false)
+	if is_inside_tree():
+		_dot(c, Color(col.r, col.g, col.b, 0.5), BURST_R * 0.6, 0.35)
+		for i in 18:
+			var a := TAU * i / 18.0
+			_dot(c, col, 0.07, 0.5, Vector3(cos(a), randf() * 0.4, sin(a)) * 9.0)
+		Sound.sfx_at("shield_break", c, player.position if player else c, 0.0)
+		if has_method("shake"):
+			call("shake", 0.15)
+
 func _shield_flash(t: Target, broke: bool) -> void:
 	var c := t.box.get_center()
-	_dot(c, Color(0.35, 0.8, 1.0, 0.28), maxf(t.box.size.y, t.box.size.x) * 0.55, 0.16)
+	var sc: Color = Weapons.element_of(t.shield_element).color if t.shield_element != "" else Color(0.35, 0.8, 1.0)
+	_dot(c, Color(sc.r, sc.g, sc.b, 0.28), maxf(t.box.size.y, t.box.size.x) * 0.55, 0.16)
 	Sound.sfx_at("shield_break" if broke else "shield", c, player.position, -4.0)
 	if broke:
 		_marker("break")     # the shield popped: its own marker (touch_controls.gd), over a plain hit's

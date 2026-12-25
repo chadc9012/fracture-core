@@ -479,6 +479,19 @@ class Gun:
 			var take := mini(back, mini(reserve, mag_max() - mag))
 			mag += take
 			reserve -= take
+	## the perks running right now, for the HUD's buff row (owner, Dec 25: "timed buffs appear on the HUD"): each
+	## {name, t (seconds left), max, stacks}
+	func active_buffs() -> Array:
+		var out: Array = []
+		if _stacks > 0 and _stack_t > 0.0:
+			out.append({ "name": "Rampage", "t": _stack_t, "max": 4.5, "stacks": _stacks })
+		if _boost_t > 0.0:
+			out.append({ "name": "Trench Barrel" if _boost >= 1.5 else "Kill Clip", "t": _boost_t, "max": 5.0, "stacks": 0 })
+		if _fast_t > 0.0:
+			out.append({ "name": "Outlaw", "t": _fast_t, "max": 6.0, "stacks": 0 })
+		if _rapid > 0 and _rapid_t > 0.0:
+			out.append({ "name": "Rapid Hit", "t": _rapid_t, "max": 2.0, "stacks": _rapid })
+		return out
 	## the perk clocks
 	func _tick(dt: float) -> void:
 		since_shot += dt
