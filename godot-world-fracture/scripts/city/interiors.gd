@@ -801,6 +801,9 @@ static func _parking(v) -> void:
 	v.light(Vector3(0, 3.0, -30), Color(0.9, 0.95, 1.0), 0.9, 14.0)
 	v.staff([[Vector3(-5.2, 0, -2.4), PI * 0.5, "npc-security", "male"]])
 	v.people([[Vector3(-3.0, 0, -18.0), 0.3], [Vector3(8.0, 0, -26.0), -1.4]], 41)
+	# rats along the back wall and down the far side, minding their own business (owner, Dec 25)
+	preload("res://scripts/city/rats.gd").add(v, Vector3(-19.6, 0, -43.4), Vector3(10.0, 0, -43.4), 2)
+	preload("res://scripts/city/rats.gd").add(v, Vector3(-19.6, 0, -6.0), Vector3(-19.6, 0, -40.0), 1)
 
 # --------------------------------------------------------------------------------------------- the metro
 ## the Central Line platform under the hub: tiled walls, columns, benches and ticket machines, the route map, the yellow
@@ -891,6 +894,9 @@ static func _metro(v) -> void:
 	v.light(Vector3(-3, 4.2, -12), Color(0.95, 0.98, 1.0), 0.8, 16.0)
 	v.light(Vector3(-3, 4.2, -42), Color(0.95, 0.98, 1.0), 0.8, 16.0)
 	v.staff([[Vector3(-6.0, 0, -9.0), 0.6, "npc-police", "female"]])
+	# rats down on the track bed between the rails, and one along the platform's back wall (owner, Dec 25)
+	preload("res://scripts/city/rats.gd").add(v, Vector3(5.6, 0.02, -56.0), Vector3(5.6, 0.02, -4.0), 3)
+	preload("res://scripts/city/rats.gd").add(v, Vector3(-8.6, 0, -50.0), Vector3(-8.6, 0, -20.0), 1)
 	v.people([[Vector3(-4.0, 0, -14.0), 0.8], [Vector3(-1.0, 0, -28.0), -PI * 0.5], [Vector3(-5.5, 0, -36.0), 1.6], [Vector3(-0.5, 0, -46.0), -1.2]], 43)
 
 # --------------------------------------------------------------------------------------------- HIGHWATCH

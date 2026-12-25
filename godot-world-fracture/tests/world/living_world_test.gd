@@ -138,5 +138,37 @@ func _ready() -> void:
 	check("boxes ride the conveyor", absf(works.belt_boxes[0].position.z - box0) > 0.5)
 	check("the cooling fans spin", absf(works.fans[0].rotation.y - fan0) > 1.0)
 	check("the press stamps down and comes back up", ram_low and ram_high)
+	# --- sand off the feet: a slide and a hard landing raise it
+	var fd: Node3D = preload("res://scripts/vfx/foot_dust.gd").new()
+	root.add_child(fd)
+	var op: Node3D = preload("res://scripts/player/operator_player.gd").new()
+	root.add_child(op)
+	fd.setup(op, Color(0.84, 0.66, 0.46))
+	check("the player's hard landings reach the dust", op.landed.is_connected(fd._on_landed))
+	op.landed.emit(10.0)
+	# --- a basement rat keeps to its wall, and bolts and hides when you come near
+	var room := Node3D.new()
+	root.add_child(room)
+	var host := { "world": room, "operator": null }
+	var rats: Array = preload("res://scripts/city/rats.gd").add(host, Vector3(0, 0, 0), Vector3(20, 0, 0), 1)
+	check("a rat is placed along the wall", rats.size() == 1)
+	if rats.size() == 1:
+		var rat: Node3D = rats[0]
+		var seen := {}
+		for i in 600:
+			rat._process(1.0 / 60.0)
+			seen[int(rat.position.x)] = true
+		check("it goes about its business along the wall (%d m covered)" % seen.size(), seen.size() >= 3 and absf(rat.position.z) < 0.01)
+		var who2 := Node3D.new()
+		root.add_child(who2)
+		who2.global_position = rat.global_position + Vector3(1.0, 0, 0)
+		host["operator"] = who2
+		for i in 300:
+			rat._process(1.0 / 60.0)
+		check("it bolts and hides when the player comes near", not rat.visible)
+		who2.global_position = Vector3(200, 0, 0)
+		for i in 60 * 20:
+			rat._process(1.0 / 60.0)
+		check("and comes out again once they've gone", rat.visible)
 	print("living_world: %d failed" % fails)
 	get_tree().quit(1 if fails > 0 else 0)

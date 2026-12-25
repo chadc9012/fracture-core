@@ -225,9 +225,11 @@ func punch_fov(deg: float) -> void:
 	_punch = clampf(_punch + deg, -6.0, 6.0)
 
 ## a landing at `speed` m/s down: the camera dips on its spring, a hard one rumbles
+signal landed(speed: float)   # a hard landing, for the ground's dust (foot_dust.gd)
 func _land_impact(speed: float) -> void:
 	if speed < 3.0:
 		return
+	landed.emit(speed)
 	_dip_v -= minf(speed * 0.5, DIP_MAX_V)
 	if speed > 11.0:
 		add_shake(clampf((speed - 11.0) * 0.04, 0.0, 0.3))

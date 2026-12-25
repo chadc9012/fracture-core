@@ -144,6 +144,11 @@ func _ready() -> void:
 		region.world().add_child(dust)
 		var dry: bool = cine.preset == "desert"
 		dust.setup(operator, dry, Color(1.0, 0.86, 0.66) if dry else Color(1.0, 0.95, 0.85))
+		# and the sand the player's own feet throw up: slides, hard landings, a sprint's strides (desert lands)
+		if dry:
+			var fd := preload("res://scripts/vfx/foot_dust.gd").new()
+			region.world().add_child(fd)
+			fd.setup(operator, Color(0.84, 0.66, 0.46) if region_id != "ember" else Color(0.32, 0.29, 0.27))
 	if map_id == "thalassia":
 		habitat = preload("res://scripts/world/thalassia_habitat.gd").new()
 		habitat.setup(region, operator, controls)
