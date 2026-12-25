@@ -332,6 +332,7 @@ func _ready() -> void:
 	_meshy_props()
 	_ph_street()
 	_meshy_fauna()
+	_loose_props()
 	_hub_dressing()
 	if style != "coast":
 		_doors()
@@ -509,6 +510,8 @@ func _spawn_player() -> void:
 	if controls.hud:
 		controls.hud.set("place", {"neon": "Neon City • Grand Avenue", "nexus": "Nexus City • Central Avenue", "coast": "Neon Coast • Resort Strip"}.get(style, ""))
 	operator = OperatorPlayer.new()
+	Peck.player = operator   # the city animals mind the player only when they come too close
+	preload("res://scripts/world/loose_props.gd").default_player = operator   # and the loose props feel their feet
 	world.add_child(operator)
 	var half := ROAD_W * 0.5
 	var x0 := half + WALK_W
@@ -924,6 +927,7 @@ func _build_tile(k: int) -> Node3D:
 			Nexus.south_quay(self, LENGTH * 0.5 - 0.5)
 		Nexus.tile_skyline(self, _rng)
 	StaticBatch.batch(root)
+	_loose_props()
 	if night:
 		NightFX.build(root, ROAD_W * 0.5, 0.18, style == "neon")
 		NightFX.uplights(root, _tree_feet)
@@ -2581,6 +2585,34 @@ func _meshy_props() -> int:
 				n += 1
 	return n
 
+# --------------------------------------------------------------------------------------------- loose props
+## the street's loose litter and kit you can kick and shove (scripts/world/loose_props.gd; owner, Dec 25): cans and
+## bottles in the gutters and by the benches, flattened boxes and bin bags by the buildings, a cone or two at the kerb,
+## crates and a steel drum in the service spots. Per tile, seeded, so a block's mess is the same every visit.
+const LOOSE := [["soda_can", 6, 0], ["bottle", 3, 0], ["cardboard_box", 3, 1], ["trash_bag", 3, 1], ["traffic_cone", 2, 0], ["wooden_crate", 2, 1], ["steel_drum", 1, 1]]
+func _loose_props() -> void:
+	if style == "coast" or not preload("res://scripts/world/loose_props.gd").exists("soda_can"):
+		return
+	var lp := preload("res://scripts/world/loose_props.gd").new()
+	lp.set_meta("dynamic", true)
+	_root().add_child(lp)
+	var half := ROAD_W * 0.5
+	lp.setup(operator if operator else null, func(x: float, _z: float) -> float: return 0.18 if absf(x) > half else 0.0)
+	var r := RandomNumberGenerator.new()
+	r.seed = 5150 + _tile_k * 7
+	var budget: float = preload("res://scripts/phone.gd").crowd()
+	for row in LOOSE:
+		for i in maxi(1, int(round(int(row[1]) * budget))):
+			var side := -1.0 if r.randf() < 0.5 else 1.0
+			# 0: the gutter and the kerb's edge; 1: back against the buildings
+			var x: float = side * (half + r.randf_range(0.3, 1.4)) if int(row[2]) == 0 else side * (half + WALK_W - r.randf_range(0.5, 1.2))
+			var z := r.randf_range(-LENGTH * 0.5 + 6.0, LENGTH * 0.5 - 6.0)
+			if _tile_k == 0 and side > 0.0 and absf(z - GARAGE_Z) < 16.0:
+				continue
+			if _in_mouth(side, z):
+				continue
+			lp.spawn(String(row[0]), Vector3(x, 0.0, z), r.randf_range(-PI, PI))
+
 # --------------------------------------------------------------------------------------------- the Meshy city animals
 ## The Meshy upgrade's city animals (docs/reference/MESHY_UPGRADE.md batch 3, owner Nov 15 "add everything to game"):
 ## pigeons pecking on the walks, a crow on the kerb, a cat and a dog by the buildings, a rat and a raccoon by the
@@ -2623,6 +2655,9 @@ func _meshy_fauna() -> int:
 			for k in int(row.flock):
 				var a := Peck.new()
 				a.peck = bool(row.peck)
+				var fname := String(row.file)
+				a.kind = "bird" if fname in ["pigeon.glb", "crow.glb", "seagull.glb"] else ("stays" if fname in ["shepherd.glb", "terrier.glb"] else "ground")
+				a.fear = 4.0 if a.kind == "bird" else (2.5 if fname == "rat.glb" else 3.5)
 				var body := (_cache[path] as PackedScene).instantiate() as Node3D
 				a.add_child(body)
 				var aabb := _aabb(body)
@@ -2643,15 +2678,69 @@ func _meshy_fauna() -> int:
 				n += 1
 	return n
 
-## a city animal standing about: a slow look round, and for the pecking birds (and the rat) a quick head-down dip
+## a city animal standing about: a slow look round, and for the pecking birds (and the rat) a quick head-down dip.
+## It minds its own business until the player comes too close (owner, Dec 25: "animals run away when you get to close
+## birds fly away"): the birds burst up and away and come back down to their spot a while after the player has gone;
+## the ground animals dart off away from the player and creep back later. The dogs hold their ground.
 class Peck extends Node3D:
+	static var player: Node3D
 	var peck := false
 	var phase := 0.0
+	var kind := "ground"      # "bird" | "ground" | "stays"
+	var fear := 3.0           # metres
 	var _yaw0 := 0.0
+	var _home := Vector3.ZERO
+	var _away := 0.0          # seconds left away
+	var _vel := Vector3.ZERO
 	func _ready() -> void:
 		_yaw0 = rotation.y
+		_home = position
 	func _process(dt: float) -> void:
 		phase += dt
+		var near := false
+		if player and is_instance_valid(player) and kind != "stays":
+			var d := player.global_position - global_position
+			near = Vector2(d.x, d.z).length() < fear and absf(d.y) < 3.0
+			if near and _away <= 0.0:
+				var off := Vector3(-d.x, 0.0, -d.z).normalized()
+				if off == Vector3.ZERO:
+					off = Vector3(1, 0, 0)
+				off = off.rotated(Vector3.UP, randf_range(-0.6, 0.6))
+				if kind == "bird":
+					_vel = off * randf_range(5.0, 7.5) + Vector3(0, randf_range(4.0, 6.0), 0)
+					_away = randf_range(9.0, 16.0)
+				else:
+					_vel = off * randf_range(3.5, 5.5)
+					_away = randf_range(5.0, 9.0)
+				rotation.y = atan2(off.x, off.z)
+		if _away > 0.0:
+			_away -= dt
+			if kind == "bird":
+				# up and away, flapping (a quick roll), then gone from sight until it comes back to its spot
+				position += _vel * dt
+				_vel.y = maxf(_vel.y - 1.2 * dt, 1.5)
+				rotation.z = sin(phase * 28.0) * 0.35
+				rotation.x = -0.4
+				visible = position.distance_to(_home) < 45.0
+				if _away <= 0.0:
+					if player and is_instance_valid(player) and player.global_position.distance_to(get_parent().to_global(_home)) < fear * 2.5:
+						_away = 4.0   # still there: stay away a while longer
+					else:
+						position = _home
+						visible = true
+						rotation = Vector3(0, _yaw0, 0)
+			else:
+				# a dart off, slowing, then a creep back home
+				if _vel.length() > 0.2:
+					position += _vel * dt
+					_vel = _vel.move_toward(Vector3.ZERO, 3.0 * dt)
+				elif _away < 3.0 and not near:
+					position = position.move_toward(_home, 0.8 * dt)
+					if position.distance_to(_home) > 0.05:
+						rotation.y = atan2(_home.x - position.x, _home.z - position.z)
+				if _away <= 0.0 and position.distance_to(_home) > 0.05:
+					_away = 0.5   # still on its way home
+			return
 		rotation.y = _yaw0 + sin(phase * 0.35) * 0.6
 		if peck:
 			var dip := maxf(0.0, sin(phase * 2.6)) ** 6

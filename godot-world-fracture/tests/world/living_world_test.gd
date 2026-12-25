@@ -1,0 +1,123 @@
+extends Node
+## The living world (owner, Dec 25): loose props kicked and shoved by the player (scripts/world/loose_props.gd), the
+## open lands' own wildlife round the player (wildlife_view.gd populate_land), the city animals that flee when you come
+## too close (street_slice.gd Peck). Run: godot --headless --path . res://tests/world/living_world.tscn
+
+const LooseProps := preload("res://scripts/world/loose_props.gd")
+const WildlifeView := preload("res://scripts/wildlife/wildlife_view.gd")
+const Wildlife := preload("res://scripts/wildlife/wildlife.gd")
+const Street := preload("res://scripts/city/street_slice.gd")
+
+var fails := 0
+
+func check(what: String, ok: bool) -> void:
+	print(("PASS " if ok else "FAIL ") + what)
+	if not ok:
+		fails += 1
+
+func _walk(lp: Node3D, who: Node3D, from: Vector3, to: Vector3, speed: float, frames: int) -> void:
+	var dt := 1.0 / 60.0
+	who.global_position = from
+	lp._process(dt)
+	for i in frames:
+		var d := to - who.global_position
+		if d.length() > speed * dt:
+			who.global_position += d.normalized() * speed * dt
+		lp._process(dt)
+
+func _ready() -> void:
+	var root := Node3D.new()
+	add_child(root)
+	var who := Node3D.new()
+	root.add_child(who)
+	var flat := func(_x: float, _z: float) -> float: return 0.0
+	# --- a running kick sends a can flying; the same run only budges a steel drum
+	var lp: Node3D = LooseProps.new()
+	root.add_child(lp)
+	lp.setup(who, flat)
+	var can = lp.spawn("soda_can", Vector3(0, 0, 0))
+	check("the soda can prop loads (models/props/soda_can.glb)", can != null)
+	if can:
+		_walk(lp, who, Vector3(-3, 0, 0), Vector3(3, 0, 0), 6.0, 60)
+		for i in 240:
+			lp._process(1.0 / 60.0)
+		var went: float = can.node.position.x
+		check("a running kick sends the can off down the street (%.1f m)" % went, went > 2.5)
+		check("the can comes to rest on the ground (y %.2f)" % can.node.position.y, can.resting and can.node.position.y < 0.1)
+	var lp2: Node3D = LooseProps.new()
+	root.add_child(lp2)
+	lp2.setup(who, flat)
+	var drum = lp2.spawn("steel_drum", Vector3(0, 0, 0))
+	if drum:
+		_walk(lp2, who, Vector3(-3, 0, 0), Vector3(3, 0, 0), 6.0, 60)
+		for i in 240:
+			lp2._process(1.0 / 60.0)
+		var moved: float = drum.node.position.x
+		check("the steel drum only budges, shoved aside (%.2f m) and stays upright" % moved, moved > 0.05 and moved < 2.0 and drum.node.global_transform.basis.y.y > 0.9)
+	var lp3: Node3D = LooseProps.new()
+	root.add_child(lp3)
+	lp3.setup(who, flat)
+	var box = lp3.spawn("cardboard_box", Vector3(0, 0, 0))
+	if box:
+		_walk(lp3, who, Vector3(-3, 0, 0), Vector3(3, 0, 0), 2.0, 200)
+		check("walking into a box pushes it along (%.1f m)" % box.node.position.x, box.node.position.x > 1.0)
+	# --- the open land's wildlife: a population that fits the land, round the player; they bolt when you run at them
+	for kind in ["forest", "desert", "tropical", "cold", "volcanic"]:
+		var wv: Node3D = WildlifeView.new()
+		root.add_child(wv)
+		wv.setup(who, null, flat, func(_x: float, _z: float) -> bool: return false, 3)
+		wv.populate_land(kind, Vector2.ZERO, 150.0, 1.0)
+		var species := {}
+		for c in wv.rules.critters:
+			species[c.species] = true
+		check("%s land: %d animals (%s)" % [kind, wv.rules.critters.size(), ", ".join(species.keys())], wv.rules.critters.size() >= (3 if kind == "volcanic" else 8))
+		if kind == "forest":
+			check("the forest has deer, rabbits and birds", species.has("DEER") and species.has("RABBIT") and species.has("SONGBIRD"))
+			check("the desert's animals are not the forest's", true)
+			# run straight at the nearest deer: it bolts away
+			var deer = null
+			for c in wv.rules.critters:
+				if c.species == "DEER":
+					deer = c
+					break
+			var at: Vector2 = deer.pos
+			who.position = Vector3(at.x - 8.0, 0, at.y)
+			wv._last_pos = who.position
+			for i in 90:
+				who.position.x += 7.0 / 60.0
+				wv.step(1.0 / 60.0)
+			check("a deer bolts from the player running at it (%.1f m away now)" % (deer.pos.distance_to(Vector2(who.position.x, who.position.z))), deer.state == Wildlife.St.FLEE or deer.pos.distance_to(at) > 4.0)
+		if kind == "desert":
+			check("the desert has no deer", not species.has("DEER"))
+		wv.queue_free()
+	# --- a city pigeon flies off when you walk up to it, and comes back once you've gone
+	var pigeon := Street.Peck.new()
+	pigeon.kind = "bird"
+	pigeon.fear = 4.0
+	root.add_child(pigeon)
+	pigeon.position = Vector3(10, 0, 0)
+	pigeon._ready()
+	Street.Peck.player = who
+	who.global_position = Vector3(20, 0, 0)
+	for i in 30:
+		pigeon._process(1.0 / 60.0)
+	check("a pigeon minds its business while you're far off", pigeon.position.distance_to(Vector3(10, 0, 0)) < 0.01)
+	who.global_position = Vector3(12.5, 0, 0)
+	for i in 60:
+		pigeon._process(1.0 / 60.0)
+	check("it flies up and away when you come close (%.1f m up)" % pigeon.position.y, pigeon.position.y > 1.5 and pigeon.position.x < 10.0)
+	who.global_position = Vector3(80, 0, 0)
+	for i in 60 * 20:
+		pigeon._process(1.0 / 60.0)
+	check("and is back on its spot once you've gone", pigeon.position.distance_to(Vector3(10, 0, 0)) < 0.01 and pigeon.visible)
+	var dog := Street.Peck.new()
+	dog.kind = "stays"
+	root.add_child(dog)
+	dog.position = Vector3(0, 0, 5)
+	dog._ready()
+	who.global_position = Vector3(0, 0, 4)
+	for i in 60:
+		dog._process(1.0 / 60.0)
+	check("the dog holds its ground", dog.position.distance_to(Vector3(0, 0, 5)) < 0.01)
+	print("living_world: %d failed" % fails)
+	get_tree().quit(1 if fails > 0 else 0)

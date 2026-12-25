@@ -51,6 +51,8 @@ var _near := ""
 var _shots := 0
 var _panel: Control
 var beacon: Node3D     # the map's waypoint (waypoint_beacon.gd)
+var wildlife: Node3D   # the land's own animals (wildlife_view.gd populate_land), round the player, re-centred as they travel
+var _wild_centre := Vector2.INF
 var map_id := ""
 # the Unique Scenarios (scenario_runner.gd, Nov 28): the land you flew to has its own; they bring their own foes, so this
 # view keeps an enemies node (empty until a scenario runs). `world_id`, `boss`, `coop` are what the runner reads.
@@ -291,6 +293,7 @@ func _process(dt: float) -> void:
 		gunplay.next_weapon()
 	gunplay.step(dt, region.camera(), controls.fire and armed, controls.take_reload(), Vector2(operator.velocity.x, operator.velocity.z).length())
 	enemies.step(dt)
+	_wild_step(dt)
 	controls.show_hull(enemies.hull / enemies.hull_max, enemies.hurt, enemies.down, enemies.shield_frac(), enemies.hull_max, enemies.shield_max)
 	if _respawn_t > 0.0:
 		_respawn_t -= dt
@@ -703,3 +706,37 @@ var _surf_t := 0.0
 func _exit_tree() -> void:
 	load("res://scripts/audio/sound.gd").space_pop(self)
 	load("res://scripts/audio/sound.gd").loop_stop("surf")
+
+# ------------------------------------------------------------------------------------------------ the land's animals
+## which wildlife a land keeps (wildlife_view.gd populate_land)
+const WILD_KIND := { "solara": "desert", "wastelands": "desert", "horizon-gate": "desert", "crystal-badlands": "desert",
+	"ember": "volcanic", "azure-isles": "tropical", "shattered-reefs": "tropical", "goldenreach": "tropical",
+	"frostveil": "cold", "frostspire": "cold", "aurora-gate": "cold", "storm": "cold",
+	"veridan": "forest", "eldergrove": "forest", "riverdale": "forest", "old-harrow": "forest", "swamps": "tropical",
+	"skyhaven": "forest", "nexus": "town", "neon-city": "town" }
+const WILD_RADIUS := 150.0
+
+## the animals go about their business round the player whatever the player does (owner, Dec 25): a population per
+## land, laid round where they stand, laid again round them when they have travelled well away from it
+func _wild_step(dt: float) -> void:
+	if map_id == "thalassia" or not region:
+		return
+	var at := Vector2(operator.position.x, operator.position.z)
+	if wildlife == null or _wild_centre.distance_to(at) > WILD_RADIUS * 1.4:
+		if wildlife:
+			wildlife.queue_free()
+		var budget: float = preload("res://scripts/phone.gd").crowd()
+		if budget <= 0.05:
+			_wild_centre = at
+			return
+		wildlife = preload("res://scripts/wildlife/wildlife_view.gd").new()
+		region.world().add_child(wildlife)
+		wildlife.setup(operator, gunplay, func(x: float, z: float) -> float: return region.ground(x, z),
+			func(x: float, z: float) -> bool: return region.over_water(x, z), 11)
+		wildlife.water_level = region.water_level()
+		wildlife.set_night(float(region._style.get("night", 0.0)) > 0.5)
+		wildlife.populate_land(String(WILD_KIND.get(map_id, "forest")), at, WILD_RADIUS, budget)
+		_wild_centre = at
+	if wildlife:
+		wildlife.step(dt)
+

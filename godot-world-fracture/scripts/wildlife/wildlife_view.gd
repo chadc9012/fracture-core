@@ -87,6 +87,94 @@ func populate(centre: Vector2, radius := 160.0, keep_clear: Array[Vector2] = [])
 		_pond = pond
 	_dressing()
 
+## The open lands' own wildlife (owner, Dec 25: "There is a wide world outside separate from the player and that world
+## does not care about the player so animals run away when you get to close birds fly away … The animals just go
+## about there business"): a population that fits the land — `kind` "forest", "desert", "tropical", "cold", "volcanic",
+## "town" — round `centre`, thinned by the phone's crowd budget. The rules are the same as the mission's: they graze,
+## wander, hunt each other, rest by day or night, freeze when you come near and bolt when you come too close; the birds
+## flush and land elsewhere; nothing here hunts the player.
+func populate_land(kind: String, centre: Vector2, radius := 150.0, budget := 1.0) -> void:
+	var r := RandomNumberGenerator.new()
+	r.seed = int(centre.x * 13.0 + centre.y * 7.0) & 0x7fffffff
+	var spot := func(lo: float, hi: float, want_wet: bool) -> Vector2:
+		for tries in 40:
+			var a := r.randf() * TAU
+			var p := centre + Vector2(cos(a), sin(a)) * r.randf_range(lo, hi)
+			if bool(is_wet.call(p.x, p.y)) == want_wet:
+				return p
+		return Vector2.INF
+	var n := func(k: int) -> int: return maxi(1, int(round(k * budget)))
+	var put := func(species: String, lo: float, hi: float, count: int, spread := 5.0) -> void:
+		var at: Vector2 = spot.call(lo, hi, false)
+		if at != Vector2.INF:
+			if count <= 1:
+				_one(species, at)
+			else:
+				_group(species, at, n.call(count), spread)
+	match kind:
+		"forest":
+			put.call("DEER", 35.0, radius, 4)
+			put.call("DEER", 50.0, radius, 3)
+			put.call("BOAR", 50.0, radius, 3)
+			put.call("RABBIT", 18.0, 70.0, 4, 3.0)
+			put.call("RABBIT", 25.0, 90.0, 3, 3.0)
+			put.call("FOX", 30.0, radius, 1)
+			put.call("HORSE", 60.0, radius, 3, 6.0)
+			if budget > 0.5:
+				put.call("WOLF", 90.0, radius, 3, 3.0)
+				put.call("BEAR", 90.0, radius, 1)
+			put.call("SONGBIRD", 12.0, 50.0, 6, 2.0)
+			put.call("SONGBIRD", 20.0, 70.0, 5, 2.0)
+			_one("RAPTOR", centre)
+		"desert":
+			put.call("REPTILE", 10.0, 50.0, 1)
+			put.call("REPTILE", 15.0, 70.0, 1)
+			put.call("REPTILE", 20.0, 90.0, 1)
+			put.call("RABBIT", 25.0, 90.0, 3, 4.0)
+			put.call("FOX", 40.0, radius, 1)
+			put.call("HORSE", 70.0, radius, 3, 7.0)
+			_one("RAPTOR", centre)
+			put.call("SONGBIRD", 15.0, 60.0, 4, 2.0)
+		"tropical":
+			put.call("SONGBIRD", 10.0, 45.0, 6, 2.0)
+			put.call("SONGBIRD", 15.0, 60.0, 5, 2.0)
+			put.call("REPTILE", 10.0, 50.0, 1)
+			put.call("REPTILE", 15.0, 60.0, 1)
+			put.call("RABBIT", 20.0, 70.0, 3, 3.0)
+			put.call("BOAR", 50.0, radius, 3)
+			if budget > 0.5:
+				put.call("PANTHER", 80.0, radius, 1)
+			_one("RAPTOR", centre)
+		"cold":
+			put.call("DEER", 40.0, radius, 4)
+			put.call("RABBIT", 20.0, 80.0, 3, 3.0)
+			put.call("FOX", 30.0, radius, 1)
+			if budget > 0.5:
+				put.call("WOLF", 80.0, radius, 4, 3.0)
+				put.call("BEAR", 90.0, radius, 1)
+			_one("RAPTOR", centre)
+		"volcanic":
+			put.call("REPTILE", 10.0, 60.0, 1)
+			put.call("REPTILE", 20.0, 80.0, 1)
+			_one("RAPTOR", centre)
+		_:
+			put.call("RABBIT", 20.0, 80.0, 3, 3.0)
+			put.call("FOX", 40.0, radius, 1)
+			put.call("SONGBIRD", 10.0, 50.0, 6, 2.0)
+			put.call("DEER", 60.0, radius, 3)
+	# water life wherever there is water near
+	var pond: Vector2 = spot.call(20.0, radius, true)
+	if pond != Vector2.INF:
+		_group("FISH", pond, n.call(6), 2.0)
+		if kind == "tropical" and budget > 0.5:
+			for k in 24:
+				var a := TAU * k / 24.0
+				var q := pond + Vector2(cos(a), sin(a)) * 6.0
+				if not bool(is_wet.call(q.x, q.y)):
+					_one("CROCODILE", q)
+					break
+	_dressing()
+
 func _one(species: String, at: Vector2) -> void:
 	_body(rules.spawn(species, at))
 
@@ -280,7 +368,7 @@ func _dressing() -> void:
 			var den := Node3D.new()
 			den.position = h
 			den.rotation.y = c.heading
-			parent.add_child(den)
+			add_child(den)
 			var mound := MeshInstance3D.new()
 			var sm := SphereMesh.new()
 			sm.radius = 1.0
@@ -308,7 +396,7 @@ func _dressing() -> void:
 				h = Vector3(crag.x, float(ground_at.call(crag.x, crag.y)), crag.y)
 			var snag := Node3D.new()
 			snag.position = h
-			parent.add_child(snag)
+			add_child(snag)
 			var trunk := MeshInstance3D.new()
 			var cm := CylinderMesh.new()
 			cm.top_radius = 0.12 if c.species == "SONGBIRD" else 0.5
@@ -348,7 +436,7 @@ func _dressing() -> void:
 	_track_mm.multimesh = mm
 	_track_mm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_track_mm.visibility_range_end = 60.0
-	parent.add_child(_track_mm)
+	add_child(_track_mm)
 	# the midges over the water
 	if _pond != Vector2.INF:
 		for k in 2:
@@ -375,7 +463,7 @@ func _dressing() -> void:
 			sw.position = Vector3(at.x, water_level + 1.2, at.y)
 			sw.emitting = night
 			sw.visibility_range_end = 50.0
-			parent.add_child(sw)
+			add_child(sw)
 			_swarms.append(sw)
 
 ## a footprint pair every 0.8 m behind a walking ground animal within 40 m of the player
