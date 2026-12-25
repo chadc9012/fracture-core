@@ -6,9 +6,9 @@ extends Node
 ## current games are, without each scene having to ask:
 ##   * screen-space reflections (wet streets, glass, polished floors mirror what's around them), ambient occlusion and
 ##     screen-space indirect light (bounce) in the corners and under things
-##   * light distance + height fog (no SDFGI or volumetric fog: the owner's plan, Dec 6 16:47 — they stall an Intel
-##     Mac's GPU; scenes that are not built in code bake LightmapGI instead)
-##   * ACES tone mapping, a little bloom, filtered sun shadows in four cascades
+##   * light distance + height fog, and on a real graphics card a thin volumetric fog the sun shafts through (none on an
+##     Intel Mac, and no SDFGI anywhere: the owner's plan, Dec 6 16:47 — they stall its GPU)
+##   * each scene's own tone grade kept (ACES where it had none), a little bloom, filtered sun shadows in four cascades
 ## A scene opts out with set_meta("keep_look", true) on its Environment. Autoload (project.godot: DesktopLook).
 
 ## for tests: how many environments and suns were brought up
@@ -66,7 +66,8 @@ func _upgrade_sun(sun: DirectionalLight3D) -> void:
 	if day:
 		sun.rotation_degrees.x = clampf(sun.rotation_degrees.x, -45.0, -30.0)
 		sun.light_energy = clampf(sun.light_energy, 1.2, 2.2)
-		_fill(sun)
+		if OS.get_environment("DL_NOFILL") == "":   # look-dev: DL_NOFILL=1 / DL_NOSSIL=1 to compare without them
+			_fill(sun)
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.directional_shadow_max_distance = clampf(sun.directional_shadow_max_distance, 120.0, 200.0)
 	# filtered (PCF) edges, not the angular-size (PCSS) penumbra: on the Mac GPU that striped every car's and rail's
@@ -113,10 +114,20 @@ func upgrade(env: Environment) -> void:
 		return
 	env.set_meta("desktop_look", true)
 	var night := env.ambient_light_energy > 1.2 or (env.background_mode == Environment.BG_COLOR and env.background_color.get_luminance() < 0.1)
-	# the owner's plan (Dec 6 16:47): no heavy real-time GI or volumetric fog — they stall an Intel Mac's GPU; bounce
-	# light and contact shading from the cheap screen-space passes, and plain distance + height fog for the air
+	# the owner's plan (Dec 6 16:47): no heavy real-time GI, and no volumetric fog on an Intel Mac — they stall its GPU.
+	# On a real graphics card the air itself is lit (owner, Dec 25: "Volumetric Fog / Volumetric light"): a thin
+	# volumetric fog the sun shines through, shafts behind trees and buildings, lamps glowing in it at night
 	env.sdfgi_enabled = false
-	env.volumetric_fog_enabled = false
+	env.volumetric_fog_enabled = not integrated()
+	if env.volumetric_fog_enabled:
+		env.volumetric_fog_density = 0.006 if night else 0.0035
+		env.volumetric_fog_albedo = Color(0.9, 0.92, 0.95)
+		env.volumetric_fog_anisotropy = 0.6          # light scattered forward: the shafts read looking toward the sun
+		env.volumetric_fog_length = 120.0
+		env.volumetric_fog_detail_spread = 2.0
+		env.volumetric_fog_ambient_inject = 0.15
+		env.volumetric_fog_sky_affect = 0.15
+		env.volumetric_fog_temporal_reprojection_enabled = true
 	env.ssr_enabled = true
 	env.ssr_max_steps = 48
 	env.ssr_fade_in = 0.1
@@ -129,6 +140,8 @@ func upgrade(env: Environment) -> void:
 	env.ssil_enabled = true
 	env.ssil_radius = 4.0
 	env.ssil_intensity = 0.9
+	if OS.get_environment("DL_NOSSIL") != "":
+		env.ssil_enabled = false
 	if integrated():
 		# an Intel GPU (the owner's MacBook Pro) lost its device in the city street with SSIL + SSR on top of 4.6M
 		# triangles (Mac shots, Dec 6): ambient occlusion only there
@@ -137,15 +150,20 @@ func upgrade(env: Environment) -> void:
 	if env.fog_enabled:
 		env.fog_density = minf(env.fog_density, 0.0025 if night else 0.0012)
 		env.fog_height_density = maxf(env.fog_height_density, 0.02)
-	# the image
-	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_exposure = clampf(env.tonemap_exposure, 0.95, 1.1)
-	env.tonemap_white = 6.0
-	env.glow_enabled = true
-	# glow only on what is truly bright (signs, lamps), never a wash over the whole frame
-	env.glow_intensity = 0.55 if night else 0.3
-	env.glow_bloom = 0.0
-	env.glow_hdr_threshold = 1.4 if night else 1.2
+	# the image: each scene keeps its own grade — the exposure, white point and glow it was tuned to (and the phones show).
+	# Forcing exposure 0.95-1.1 and white 6 on top (Dec 6) washed every computer frame out flat and pale next to the phone
+	# (Dec 25 side-by-side in Eldergrove: exposure 0.78 / white 1.0 tuned, 0.95 / 6.0 forced); only a scene with no
+	# tone mapping at all is brought to ACES
+	if env.tonemap_mode == Environment.TONE_MAPPER_LINEAR:
+		env.tonemap_mode = Environment.TONE_MAPPER_ACES
+		env.tonemap_exposure = clampf(env.tonemap_exposure, 0.95, 1.1)
+		env.tonemap_white = 6.0
+	if not env.glow_enabled:
+		env.glow_enabled = true
+		# glow only on what is truly bright (signs, lamps), never a wash over the whole frame
+		env.glow_intensity = 0.55 if night else 0.3
+		env.glow_bloom = 0.0
+		env.glow_hdr_threshold = 1.4 if night else 1.2
 	if not env.adjustment_enabled:
 		env.adjustment_enabled = true
 		env.adjustment_contrast = 1.06

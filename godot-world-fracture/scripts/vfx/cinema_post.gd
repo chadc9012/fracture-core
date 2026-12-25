@@ -54,7 +54,10 @@ func apply(name: String) -> void:
 	var p: Dictionary = PRESETS.get(name, PRESETS.day)
 	var tier := Phone.tier()
 	var hi := tier == "high"
-	_mat.set_shader_parameter("shafts", float(p.shafts) if hi else 0.0)
+	# on a computer's graphics card the volumetric fog draws real light shafts (desktop_look.gd): the screen's are lighter
+	var DL := preload("res://scripts/vfx/desktop_look.gd")
+	var real_shafts: bool = DL.active() and not DL.integrated()
+	_mat.set_shader_parameter("shafts", (float(p.shafts) * (0.35 if real_shafts else 1.0)) if hi else 0.0)
 	_mat.set_shader_parameter("flare", float(p.flare))
 	_mat.set_shader_parameter("haze", float(p.haze) * heat)
 	_mat.set_shader_parameter("haze_from", float(p.haze_from))

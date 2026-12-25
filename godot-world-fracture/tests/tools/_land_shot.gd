@@ -5,6 +5,8 @@ extends Node
 const ArrivalView := preload("res://scripts/airport/arrival_view.gd")
 
 func _ready() -> void:
+	if OS.get_environment("NOTAA") != "":
+		get_viewport().use_taa = false
 	var v: Control = ArrivalView.new()
 	v.dest = "NXC"
 	v.region_id = OS.get_environment("REGION")
@@ -32,5 +34,11 @@ func _ready() -> void:
 		v.look_from(tgt + wk.global_transform.basis * Vector3(10, 6, 26), tgt)
 	for i in 20:
 		await get_tree().process_frame
+	if OS.get_environment("DUMPENV") != "":
+		for we in v.find_children("*", "WorldEnvironment", true, false):
+			var e: Environment = (we as WorldEnvironment).environment
+			print("ENV tonemap ", e.tonemap_mode, " exp ", e.tonemap_exposure, " white ", e.tonemap_white, " glow ", e.glow_enabled, " ", e.glow_intensity, " fog ", e.fog_enabled, " ", e.fog_density, " vfog ", e.volumetric_fog_enabled, " ssao ", e.ssao_enabled, " ssil ", e.ssil_enabled, " ssr ", e.ssr_enabled, " adj ", e.adjustment_enabled, " c ", e.adjustment_contrast, " s ", e.adjustment_saturation, " amb ", e.ambient_light_energy, " sky ", e.background_mode)
+		for sun in v.find_children("*", "DirectionalLight3D", true, false):
+			print("SUN ", sun.name, " e ", (sun as DirectionalLight3D).light_energy, " rot ", (sun as Node3D).rotation_degrees)
 	get_viewport().get_texture().get_image().save_png(OS.get_environment("OUT"))
 	get_tree().quit()
