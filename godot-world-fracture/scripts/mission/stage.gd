@@ -538,25 +538,180 @@ func _set_lab_red() -> void:
 	_lab(Color(1.0, 0.22, 0.18), true)
 
 func _lab(lamp: Color, broken: bool) -> void:
-	room(16.0, 18.0, 4.6, Color(0.75, 0.77, 0.8), Color(0.88, 0.9, 0.92), lamp)
-	for i in 3:
-		model(CITY + "office-desk.glb", -5.5, 0, 1.0 + i * 3.4, 2.2, 90.0)
-		model(CITY + "office-desk.glb", 5.5, 0, 1.0 + i * 3.4, 2.2, -90.0)
-	model(CITY + "shelving.glb", -7.2, 0, 11.0, 2.6, 90.0)
-	model(CITY + "tv-wall.glb", 0, 1.0, 14.6, 4.5, 180.0, false)
-	# the containment tank
-	cyl(1.3, 0.5, 0, 0, 7.0, mat(Color(0.25, 0.27, 0.3), 0.4, 0.8))
-	var glass := cyl(1.15, 3.2, 0, 0.5, 7.0, mat(Color(0.55, 0.85, 1.0, 0.22), 0.05, 0.0), true)
-	cyl(0.9, 2.6, 0, 0.7, 7.0, mat(Color(0.25, 0.95, 0.8, 0.35) if not broken else Color(0.6, 0.15, 0.9, 0.35), 0.2, 0.0, 2.2), false)
-	cyl(1.3, 0.4, 0, 3.7, 7.0, mat(Color(0.25, 0.27, 0.3), 0.4, 0.8), false)
-	light(0, 2.2, 7.0, Color(0.3, 1.0, 0.85) if not broken else Color(0.6, 0.2, 1.0), 1.8, 10.0)
-	label("RESEARCH COMPLEX 09\nCONTAINMENT · LEVEL 4", 0, 3.6, 14.2, Color(0.4, 0.9, 1.0), 56)
+	# Research Complex 09 (owner, Dec 25: "Laboratories … make everything fit with the main storyline"): a containment
+	# bay, not an office — epoxy floor on a tile grid, panelled walls with a lit accent line, cryo pods down the left,
+	# server racks down the right, lab benches with screens by the door, the observation window and console at the back,
+	# the Level 4 tank in the middle inside its hazard ring. Broken (lab_red): the breach — red beacons turning, screens
+	# dead or flashing, one pod open, the tank burst and its fluid on the floor, glass and debris.
+	# Kept clear for the cast (_cast slots): |x| < 5.5, z 1.5 … 5.5.
+	var w := 20.0
+	var d := 22.0
+	var h := 5.4
+	var accent := Color(0.35, 0.9, 1.0) if not broken else Color(1.0, 0.18, 0.12)
+	var fluid := Color(0.25, 0.95, 0.8) if not broken else Color(0.62, 0.18, 0.95)
+	room(w, d, h, Color(0.32, 0.34, 0.37), Color(0.86, 0.88, 0.9) if not broken else Color(0.5, 0.48, 0.5), lamp, 4.0)
+	var steel := mat(Color(0.55, 0.58, 0.62), 0.35, 0.85)
+	var dark := mat(Color(0.1, 0.11, 0.13), 0.5, 0.6)
+	var white := mat(Color(0.92, 0.93, 0.95), 0.45)
+	var lit := mat(accent, 0.3, 0.0, 2.5)
+	var z0 := -3.0
+	var z1 := d - 3.0
+	# the floor's tile grid and drain grates
+	var seam := mat(Color(0.22, 0.23, 0.25), 0.7)
+	var gx := -w * 0.5 + 2.0
+	while gx < w * 0.5:
+		box(Vector3(0.03, 0.012, d), gx, 0.0, d * 0.5 - 3.0, seam, false)
+		gx += 2.0
+	var gz := z0 + 2.0
+	while gz < z1:
+		box(Vector3(w, 0.012, 0.03), 0, 0.0, gz, seam, false)
+		gz += 2.0
+	for gp: Vector2 in [Vector2(-3.5, 11.5), Vector2(3.5, 11.5), Vector2(0, 0.5)]:
+		box(Vector3(1.2, 0.015, 0.6), gp.x, 0.0, gp.y, dark, false)
+	# the walls: a dark skirting, panel seams, the lit accent line at hand height
+	for sx: float in [-w * 0.5 + 0.17, w * 0.5 - 0.17]:
+		box(Vector3(0.04, 0.35, d), sx, 0.0, d * 0.5 - 3.0, dark, false)
+		box(Vector3(0.05, 0.06, d), sx, 1.25, d * 0.5 - 3.0, lit, false)
+		var pz := z0 + 1.5
+		while pz < z1:
+			box(Vector3(0.05, h - 0.4, 0.04), sx, 0.35, pz, mat(Color(0.7, 0.72, 0.75), 0.6), false)
+			pz += 3.0
+	# ceiling: two more rows of light panels and a duct run
+	for cx: float in [-6.0, 6.0]:
+		var cz := -1.0
+		while cz < z1 - 1.0:
+			box(Vector3(1.0, 0.05, 2.2), cx, h - 0.08, cz, mat(lamp, 0.4, 0.0, 2.4), false)
+			cz += 4.5
+		light(cx, h - 0.8, 7.0, lamp, 0.8, 11.0)
+	box(Vector3(0.9, 0.5, d - 1.0), -7.6, h - 0.62, d * 0.5 - 3.0, steel, false)
+	# --- the containment tank, in its hazard ring
+	var tz := 8.5
+	for k in 24:
+		var a := TAU * k / 24.0
+		var seg := box(Vector3(0.55, 0.014, 0.22), sin(a) * 3.0, 0.004, tz + cos(a) * 3.0, mat(Color(1.0, 0.8, 0.1) if k % 2 == 0 else Color(0.08, 0.08, 0.08), 0.6), false)
+		seg.rotation.y = yaw_of(-rad_to_deg(a))
+	cyl(2.0, 0.25, 0, 0, tz, dark)
+	cyl(1.65, 0.35, 0, 0.25, tz, steel)
+	if not broken:
+		cyl(1.35, 3.6, 0, 0.6, tz, mat(Color(0.6, 0.9, 1.0, 0.18), 0.04), true)
+		cyl(1.18, 3.2, 0, 0.7, tz, mat(Color(fluid, 0.4), 0.1, 0.0, 1.8), false)
+	else:
+		# burst: the lower glass ring jagged, the fluid gone out across the floor
+		for k in 9:
+			var a2 := TAU * k / 9.0
+			var shard := box(Vector3(0.5, 0.5 + float(k % 3) * 0.45, 0.05), sin(a2) * 1.33, 0.6, tz + cos(a2) * 1.33, mat(Color(0.6, 0.9, 1.0, 0.25), 0.04), false)
+			shard.rotation.y = yaw_of(-rad_to_deg(a2))
+		cyl(3.6, 0.02, 0.6, 0.005, tz - 1.4, mat(Color(fluid, 0.55), 0.05, 0.0, 1.2), false)
+		cyl(1.8, 0.02, -2.6, 0.006, tz - 3.4, mat(Color(fluid, 0.5), 0.05, 0.0, 1.0), false)
+		for k in 14:
+			var sx2 := -4.0 + fmod(k * 2.37, 8.0)
+			var sz2 := tz - 4.0 + fmod(k * 1.71, 6.0)
+			var g := box(Vector3(0.18, 0.02, 0.12), sx2, 0.01, sz2, mat(Color(0.7, 0.95, 1.0, 0.5), 0.05), false)
+			g.rotation.y = yaw_of(k * 37.0)
+	# the specimen: a dark shape curled in the fluid (gone in the breach)
+	if not broken:
+		var spec := cyl(0.32, 1.5, 0, 1.6, tz, mat(Color(0.05, 0.12, 0.12), 0.6), false, 0.18)
+		spec.rotation.z = 0.18
+	cyl(1.6, 0.5, 0, 4.2, tz, steel, false)
+	cyl(1.0, 0.12, 0, 4.7, tz, lit, false)
+	for k in 4:
+		var a3 := TAU * k / 4.0 + 0.4
+		cyl(0.09, h - 4.7, sin(a3) * 0.7, 4.7, tz + cos(a3) * 0.7, dark, false)
+	light(0, 2.4, tz, fluid, 2.2, 11.0)
+	# floor conduits from the tank to the console and the racks
+	box(Vector3(0.22, 0.12, 5.0), 0.0, 0.0, tz + 4.5, dark, false)
+	box(Vector3(5.5, 0.12, 0.22), 3.8, 0.0, tz + 0.3, dark, false)
+	# --- cryo pods down the left wall, angled out
+	for k in 4:
+		var pz2 := 6.0 + k * 2.4
+		var px := -w * 0.5 + 1.3
+		var open := broken and k == 1
+		box(Vector3(1.3, 2.6, 1.2), px - 0.25, 0.0, pz2, white, true)
+		box(Vector3(0.06, 2.1, 0.8), px + 0.43, 0.25, pz2, mat(Color(fluid.lightened(0.3), 0.25 if not open else 0.0), 0.05, 0.0, 0.6), false)
+		box(Vector3(0.05, 0.12, 0.9), px + 0.44, 2.4, pz2, lit if not (broken and k % 2 == 0) else dark, false)
+		if open:
+			var lid := box(Vector3(0.06, 2.1, 0.8), px + 0.85, 0.25, pz2 - 0.55, mat(Color(0.7, 0.95, 1.0, 0.25), 0.05), false, 50.0)
+			lid.rotation.z = 0.1
+		else:
+			box(Vector3(0.25, 1.6, 0.35), px + 0.25, 0.45, pz2, mat(Color(0.12, 0.2, 0.22), 0.6), false)
+		label("POD %02d" % (k + 1), px + 0.47, 2.75, pz2, accent, 28, -90.0)
+	# --- server racks down the right wall, LEDs lit
+	for k in 6:
+		var rz := 5.0 + k * 1.25
+		var rx := w * 0.5 - 0.75
+		box(Vector3(1.0, 2.3, 1.1), rx, 0.0, rz, dark, true)
+		for row in 7:
+			var on := not broken or (row + k) % 3 == 0
+			var led := Color(0.3, 1.0, 0.5) if (row + k) % 4 != 0 else Color(1.0, 0.7, 0.2)
+			if broken:
+				led = Color(1.0, 0.15, 0.1)
+			box(Vector3(0.02, 0.05, 0.7), rx - 0.51, 0.3 + row * 0.27, rz, mat(led, 0.3, 0.0, 3.0) if on else dark, false)
+	label("CORE STORAGE · K9", w * 0.5 - 0.3, 2.9, 8.2, accent, 32, 90.0)
+	# --- lab benches by the door: white tops on steel, screens, kit
+	for side: float in [-1.0, 1.0]:
+		for k in 2:
+			var bx := side * 7.3
+			var bz := -1.4 + k * 2.6
+			box(Vector3(1.4, 0.06, 2.0), bx, 0.92, bz, white, false)
+			box(Vector3(1.3, 0.9, 1.9), bx, 0.0, bz, mat(Color(0.62, 0.65, 0.7), 0.4, 0.6), true)
+			box(Vector3(0.06, 0.55, 0.9), bx + side * 0.45, 1.0, bz, dark, false, 0.0)
+			var screen_c := Color(0.3, 0.75, 1.0) if not broken else (Color(1.0, 0.2, 0.15) if k == 0 else Color(0.05, 0.05, 0.06))
+			box(Vector3(0.02, 0.46, 0.82), bx + side * 0.41, 1.05, bz, mat(screen_c, 0.3, 0.0, 2.0 if screen_c.v > 0.2 else 0.0), false)
+			for j in 3:
+				cyl(0.06, 0.18 + j * 0.04, bx - side * 0.25, 0.95, bz - 0.6 + j * 0.25, mat(Color(fluid, 0.6), 0.1, 0.0, 1.0), false)
+			cyl(0.12, 0.35, bx - side * 0.3, 0.95, bz + 0.6, steel, false)
+	# --- the cleanroom: a glass partition round the fume hood, back left
+	var glass_m := mat(Color(0.7, 0.92, 1.0, 0.16), 0.04)
+	box(Vector3(0.06, 3.0, 4.0), -5.8, 0.0, 14.0 - 2.0, glass_m, true)
+	box(Vector3(0.12, 0.12, 4.0), -5.8, 3.0, 14.0 - 2.0, steel, false)
+	box(Vector3(2.2, 2.4, 1.0), -8.6, 0.0, 14.3, white, true)
+	box(Vector3(2.0, 1.0, 0.05), -8.6, 1.1, 13.78, mat(Color(accent, 0.35), 0.05, 0.0, 1.5), false)
+	label("CLEAN ROOM · GOWN UP", -5.75, 3.4, 12.0, accent, 30, -90.0)
+	# --- the observation window and console at the back
+	var back_z := z1 - 0.2
+	box(Vector3(9.0, 2.6, 0.08), 1.0, 1.6, back_z, mat(Color(0.05, 0.08, 0.1, 0.7), 0.05, 0.3), false)
+	box(Vector3(9.3, 0.15, 0.25), 1.0, 1.5, back_z, steel, false)
+	box(Vector3(9.3, 0.15, 0.25), 1.0, 4.2, back_z, steel, false)
+	light(1.0, 2.6, back_z + 2.0, accent, 1.2, 6.0)
+	box(Vector3(6.0, 0.95, 1.1), 1.0, 0.0, back_z - 1.6, mat(Color(0.2, 0.22, 0.25), 0.4, 0.6), true)
+	for k in 3:
+		var mx := -1.2 + k * 2.2
+		var mon := box(Vector3(1.6, 0.9, 0.05), mx, 1.15, back_z - 1.9, mat(accent.darkened(0.1) if not (broken and k == 1) else Color(0.03, 0.03, 0.04), 0.3, 0.0, 1.8 if not (broken and k == 1) else 0.0), false, 180.0)
+		mon.rotation.x = -0.15
+	var holo := Fx.hologram("globe", accent, 1.4)
+	_root.add_child(holo)
+	holo.global_position = p(1.0, 1.0, back_z - 1.6)
+	label("RESEARCH COMPLEX 09\nCONTAINMENT · LEVEL 4" if not broken else "RESEARCH COMPLEX 09\n⚠ CONTAINMENT BREACH ⚠", 1.0, 4.65, back_z - 0.1, accent, 56)
+	# hazard stripes either side of the front door
+	for side2: float in [-1.0, 1.0]:
+		for k in 5:
+			box(Vector3(0.22, 0.6, 0.04), side2 * 2.25, 0.4 + k * 0.62, z0 + 0.17, mat(Color(1.0, 0.8, 0.1) if k % 2 == 0 else Color(0.06, 0.06, 0.06), 0.6), false)
 	if broken:
-		glass.material_override = mat(Color(0.55, 0.85, 1.0, 0.1), 0.05)
-		for i in 5:
-			rocks(-3.0 + i * 1.6, 3.0 + float(i % 2) * 6.0, 0.5, i * 40.0)
-	_focus = p(0, 1.8, 7.0)
-	_wide = Vector3(6.5, 3.2, -2)
+		# the breach: beacons turning in the corners, a screen flashing, ceiling cable down, debris
+		for c: Vector2 in [Vector2(-w * 0.5 + 0.6, z0 + 0.6), Vector2(w * 0.5 - 0.6, z0 + 0.6), Vector2(-w * 0.5 + 0.6, z1 - 0.6), Vector2(w * 0.5 - 0.6, z1 - 0.6)]:
+			var pivot := Node3D.new()
+			_root.add_child(pivot)
+			pivot.global_position = p(c.x, h - 0.5, c.y)
+			var beam := SpotLight3D.new()
+			beam.light_color = Color(1.0, 0.12, 0.05)
+			beam.light_energy = 6.0
+			beam.spot_range = 16.0
+			beam.spot_angle = 22.0
+			pivot.add_child(beam)
+			beam.rotation.x = -0.5
+			cyl(0.16, 0.22, c.x, h - 0.55, c.y, mat(Color(1.0, 0.15, 0.05), 0.3, 0.0, 4.0), false)
+			var tw := pivot.create_tween().set_loops()
+			tw.tween_property(pivot, "rotation:y", TAU, 1.6).from(0.0)
+		var flash := light(-7.3, 1.6, -1.4, Color(1.0, 0.2, 0.1), 1.5, 4.0)
+		var tw2 := flash.create_tween().set_loops()
+		tw2.tween_property(flash, "light_energy", 0.0, 0.35)
+		tw2.tween_property(flash, "light_energy", 1.5, 0.35)
+		box(Vector3(0.08, 3.0, 0.08), 4.5, h - 3.0, 11.0, dark, false, 20.0).rotation.z = 0.4
+		for i in 6:
+			rocks(-6.0 + i * 2.4, 7.0 + float(i % 3) * 2.5, 0.45, i * 50.0)
+		box(Vector3(1.6, 0.12, 0.9), 5.6, 0.0, 12.6, white, false, 25.0)
+	_focus = p(0, 1.8, tz)
+	_wide = Vector3(7.5, 3.4, -2.2)
 
 ## a security recording: a dark room, the recording standing in the projector's light
 func _set_recording() -> void:
