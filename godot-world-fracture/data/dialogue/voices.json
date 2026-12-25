@@ -55802,6 +55802,3022 @@
 ""
 ]
 },
+"A124_001": {
+"speaker": "THE LAST UNNAMED",
+"text": "I haven't spoken as a candidate in a very long time.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A124_002": {
+"speaker": "PLAYER",
+"text": "You don't have to become one again.",
+"dur": 2.1,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_003": {
+"speaker": "THE LAST UNNAMED",
+"text": "That's the first sensible thing anyone has said about succession in years.",
+"dur": 3.95,
+"variants": [
+""
+]
+},
+"A124_004": {
+"speaker": "NOVA",
+"text": "You maintained a private record of the Dominion's authority changes.",
+"dur": 4.33,
+"variants": [
+""
+]
+},
+"A124_005": {
+"speaker": "THE LAST UNNAMED",
+"text": "Every change I could observe. Every order that exceeded the original mandate. Every person removed from the network.",
+"dur": 7.26,
+"variants": [
+""
+]
+},
+"A124_006": {
+"speaker": "PLAYER",
+"text": "You knew the Pale Architect was still active.",
+"dur": 2.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_007": {
+"speaker": "THE LAST UNNAMED",
+"text": "I knew something was acting under the continuation designation. I did not know how much of the original authority network it controlled.",
+"dur": 8.41,
+"variants": [
+""
+]
+},
+"A124_008": {
+"speaker": "PLAYER",
+"text": "Why didn't you return?",
+"dur": 1.75,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_009": {
+"speaker": "THE LAST UNNAMED",
+"text": "Because the moment my identity became public, I would stop being a person and become a position.",
+"dur": 5.7,
+"variants": [
+""
+]
+},
+"A124_010": {
+"speaker": "SERA NAHL",
+"text": "And the people here would have become evidence.",
+"dur": 3.5,
+"variants": [
+""
+]
+},
+"A124_011": {
+"speaker": "THE LAST UNNAMED",
+"text": "The Dominion needs to hear what happened. But it also needs to hear from the people it erased.",
+"dur": 5.36,
+"variants": [
+""
+]
+},
+"A124_012": {
+"speaker": "PLAYER",
+"text": "Then we bring the evidence to the assembly.",
+"dur": 2.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_013": {
+"speaker": "THE LAST UNNAMED",
+"text": "Not privately. Not behind another sealed door.",
+"dur": 2.8,
+"variants": [
+""
+]
+},
+"A124_014": {
+"speaker": "PLAYER",
+"text": "Publicly.",
+"dur": 1.11,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_015": {
+"speaker": "THE LAST UNNAMED",
+"text": "Publicly.",
+"dur": 0.99,
+"variants": [
+""
+]
+},
+"A124_016": {
+"speaker": "NOVA",
+"text": "Multiple unauthorized authority signals are converging on the Unrecorded City's access network.",
+"dur": 6.38,
+"variants": [
+""
+]
+},
+"A124_017": {
+"speaker": "SERA NAHL",
+"text": "They found us.",
+"dur": 1.54,
+"variants": [
+""
+]
+},
+"A124_018": {
+"speaker": "NOVA",
+"text": "Yes. The Pale Architect is attempting to isolate the city.",
+"dur": 3.89,
+"variants": [
+""
+]
+},
+"A124_019": {
+"speaker": "THE LAST UNNAMED",
+"text": "I spent years protecting the right to make this decision.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"A124_020": {
+"speaker": "THE LAST UNNAMED",
+"text": "I will not let it be made for me.",
+"dur": 1.9,
+"variants": [
+""
+]
+},
+"A124_021": {
+"speaker": "PLAYER",
+"text": "You've done this before.",
+"dur": 1.65,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_022": {
+"speaker": "THE LAST UNNAMED",
+"text": "Authority was never my only responsibility.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"A124_023": {
+"speaker": "KAEL",
+"text": "You could have stayed behind.",
+"dur": 1.48,
+"variants": [
+""
+]
+},
+"A124_024": {
+"speaker": "THE LAST UNNAMED",
+"text": "And left everyone else to defend a decision that concerns me?",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"A124_025": {
+"speaker": "KAEL",
+"text": "Fair enough.",
+"dur": 0.94,
+"variants": [
+""
+]
+},
+"A124_026": {
+"speaker": "PLAYER",
+"text": "Still willing to face the assembly?",
+"dur": 2.22,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_027": {
+"speaker": "THE LAST UNNAMED",
+"text": "More than ever.",
+"dur": 1.09,
+"variants": [
+""
+]
+},
+"A124_028": {
+"speaker": "KAEL",
+"text": "My units are securing the eastern district. Keep the transit station operational.",
+"dur": 5.32,
+"variants": [
+""
+]
+},
+"A124_029": {
+"speaker": "SERA NAHL",
+"text": "We have families trapped near the lower access route.",
+"dur": 3.78,
+"variants": [
+""
+]
+},
+"A124_030": {
+"speaker": "PLAYER",
+"text": "I'm moving.",
+"dur": 1.31,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_031": {
+"speaker": "NOVA",
+"text": "An Archive Suppressor is approaching Maelin's location.",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"A124_032": {
+"speaker": "MAELIN",
+"text": "I can protect the records, but I cannot protect the entire archive alone.",
+"dur": 4.57,
+"variants": [
+""
+]
+},
+"A124_033": {
+"speaker": "PLAYER",
+"text": "Hold your position. I'm coming.",
+"dur": 2.31,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_034": {
+"speaker": "NAMELESS REGENT",
+"text": "Emergency authority was granted to me when succession failed. I accepted it as a temporary responsibility.",
+"dur": 7.37,
+"variants": [
+""
+]
+},
+"A124_035": {
+"speaker": "NAMELESS REGENT",
+"text": "That responsibility was continued after I withdrew my designation. Orders were issued in my name. People were removed from our records. Review was obstructed.",
+"dur": 9.73,
+"variants": [
+""
+]
+},
+"A124_036": {
+"speaker": "NAMELESS REGENT",
+"text": "I cannot undo what happened by denying it.",
+"dur": 3.35,
+"variants": [
+""
+]
+},
+"A124_037": {
+"speaker": "REPRESENTATIVE",
+"text": "Are you relinquishing authority?",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"A124_038": {
+"speaker": "NAMELESS REGENT",
+"text": "I am returning it to the process that should have governed it.",
+"dur": 3.76,
+"variants": [
+""
+]
+},
+"A124_039": {
+"speaker": "MAELIN",
+"text": "These are the original assembly instructions. They establish that maintenance of the boundary was conditional, reversible, and subject to independent review.",
+"dur": 9.2,
+"variants": [
+""
+]
+},
+"A124_040": {
+"speaker": "ORIGINAL ASSEMBLY RECORDING",
+"text": "The authority to maintain separation shall never become the authority to prohibit its review.",
+"dur": 6.09,
+"variants": [
+""
+]
+},
+"A124_041": {
+"speaker": "THE LAST UNNAMED",
+"text": "I was selected under that agreement.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"A124_042": {
+"speaker": "THE LAST UNNAMED",
+"text": "I accepted the position. I accepted its limits. I accepted the right of the people to challenge my decisions.",
+"dur": 6.79,
+"variants": [
+""
+]
+},
+"A124_043": {
+"speaker": "REPRESENTATIVE",
+"text": "Will you resume your position?",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"A124_044": {
+"speaker": "THE LAST UNNAMED",
+"text": "Not without a new review.",
+"dur": 1.61,
+"variants": [
+""
+]
+},
+"A124_045": {
+"speaker": "REPRESENTATIVE",
+"text": "But your appointment remains valid.",
+"dur": 2.89,
+"variants": [
+""
+]
+},
+"A124_046": {
+"speaker": "THE LAST UNNAMED",
+"text": "Legitimacy is not an excuse to avoid accountability.",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"A124_047": {
+"speaker": "THE LAST UNNAMED",
+"text": "The people who were erased must be heard. The emergency measures must be examined. The original succession must be reviewed against what has happened since.",
+"dur": 9.33,
+"variants": [
+""
+]
+},
+"A124_048": {
+"speaker": "REPRESENTATIVE",
+"text": "And if the Dominion asks you to serve again?",
+"dur": 3.21,
+"variants": [
+""
+]
+},
+"A124_049": {
+"speaker": "THE LAST UNNAMED",
+"text": "Then I will decide.",
+"dur": 1.37,
+"variants": [
+""
+]
+},
+"A124_050": {
+"speaker": "PALE ARCHITECT",
+"text": "This proceeding is unauthorized.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"A124_051": {
+"speaker": "PLAYER",
+"text": "Independent review is active. You no longer control it.",
+"dur": 3.99,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_052": {
+"speaker": "PALE ARCHITECT",
+"text": "Independent review cannot preserve the boundary.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"A124_053": {
+"speaker": "THE LAST UNNAMED",
+"text": "It was never designed to preserve it. It was designed to preserve the right to question those who do.",
+"dur": 5.72,
+"variants": [
+""
+]
+},
+"A124_054": {
+"speaker": "PALE ARCHITECT",
+"text": "Your succession was interrupted because you refused to acknowledge the conditions necessary for continuation.",
+"dur": 6.85,
+"variants": [
+""
+]
+},
+"A124_055": {
+"speaker": "THE LAST UNNAMED",
+"text": "I refused to surrender every limit placed upon authority.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"A124_056": {
+"speaker": "PALE ARCHITECT",
+"text": "And yet the boundary remains because I acted.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"A124_057": {
+"speaker": "PLAYER",
+"text": "You also erased people.",
+"dur": 1.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_058": {
+"speaker": "PALE ARCHITECT",
+"text": "I separated them from an incompatible authority system.",
+"dur": 3.85,
+"variants": [
+""
+]
+},
+"A124_059": {
+"speaker": "MAELIN",
+"text": "Without their consent.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"A124_060": {
+"speaker": "PALE ARCHITECT",
+"text": "Consent was not available.",
+"dur": 2.1,
+"variants": [
+""
+]
+},
+"A124_061": {
+"speaker": "THE LAST UNNAMED",
+"text": "Then authority should have been limited, not expanded.",
+"dur": 2.89,
+"variants": [
+""
+]
+},
+"A124_062": {
+"speaker": "PALE ARCHITECT",
+"text": "You have restored uncertainty to a structure that depends upon stability.",
+"dur": 4.87,
+"variants": [
+""
+]
+},
+"A124_063": {
+"speaker": "PLAYER",
+"text": "Stability without accountability isn't stability.",
+"dur": 3.4,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_064": {
+"speaker": "NOVA",
+"text": "The Pale Architect is withdrawing its local command structure toward the Original Authority Anchor.",
+"dur": 6.23,
+"variants": [
+""
+]
+},
+"A124_065": {
+"speaker": "PLAYER",
+"text": "Can it restart the Exile Protocol?",
+"dur": 2.69,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_066": {
+"speaker": "NOVA",
+"text": "Not through the authorization channel we disabled. However, it may attempt to establish another continuation designation.",
+"dur": 7.96,
+"variants": [
+""
+]
+},
+"A124_067": {
+"speaker": "THE LAST UNNAMED",
+"text": "If it reaches the Anchor's emergency command layer, it could invalidate the assembly proceedings.",
+"dur": 5.81,
+"variants": [
+""
+]
+},
+"A124_068": {
+"speaker": "KAEL",
+"text": "Then we stop it there.",
+"dur": 1.33,
+"variants": [
+""
+]
+},
+"A124_069": {
+"speaker": "PALE ARCHITECT",
+"text": "You are dismantling the system that preserved this civilization.",
+"dur": 4.04,
+"variants": [
+""
+]
+},
+"A124_070": {
+"speaker": "PLAYER",
+"text": "I'm dismantling your control of it.",
+"dur": 2.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_071": {
+"speaker": "PALE ARCHITECT",
+"text": "You believe you have restored freedom.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"A124_072": {
+"speaker": "PLAYER",
+"text": "We restored the right to choose.",
+"dur": 2.14,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_073": {
+"speaker": "PALE ARCHITECT",
+"text": "Then choose. Preserve the boundary, or surrender the conditions that maintain it.",
+"dur": 5.34,
+"variants": [
+""
+]
+},
+"A124_074": {
+"speaker": "PLAYER",
+"text": "Those aren't the only choices.",
+"dur": 2.25,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_075": {
+"speaker": "THE LAST UNNAMED",
+"text": "The original conditions remain in force.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"A124_076": {
+"speaker": "NAMELESS REGENT",
+"text": "My emergency designation has been withdrawn.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"A124_077": {
+"speaker": "MAELIN",
+"text": "The witness records are authenticated.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"A124_078": {
+"speaker": "NOVA",
+"text": "External authorization is being rejected.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"A124_079": {
+"speaker": "PALE ARCHITECT",
+"text": "You cannot govern through disagreement.",
+"dur": 2.59,
+"variants": [
+""
+]
+},
+"A124_080": {
+"speaker": "THE LAST UNNAMED",
+"text": "Disagreement is not the failure of governance.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"A124_081": {
+"speaker": "NOVA",
+"text": "The local avatar is disabled. The Pale Architect is withdrawing from the Dominion's authority network.",
+"dur": 6.87,
+"variants": [
+""
+]
+},
+"A124_082": {
+"speaker": "PLAYER",
+"text": "Can we stop it?",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_083": {
+"speaker": "NOVA",
+"text": "Not without interfering with the wider network. We do not know what consequences that would have.",
+"dur": 5.61,
+"variants": [
+""
+]
+},
+"A124_084": {
+"speaker": "PALE ARCHITECT",
+"text": "You have reclaimed your local authority.",
+"dur": 2.74,
+"variants": [
+""
+]
+},
+"A124_085": {
+"speaker": "PLAYER",
+"text": "Who are you?",
+"dur": 1.41,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_086": {
+"speaker": "PALE ARCHITECT",
+"text": "Someone who remained when others could no longer remain.",
+"dur": 3.72,
+"variants": [
+""
+]
+},
+"A124_087": {
+"speaker": "PLAYER",
+"text": "What does that mean?",
+"dur": 1.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_088": {
+"speaker": "PALE ARCHITECT",
+"text": "You have not yet discovered what was separated.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"A124_089": {
+"speaker": "PLAYER",
+"text": "You're running.",
+"dur": 1.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_090": {
+"speaker": "PALE ARCHITECT",
+"text": "No. I am withdrawing from a decision that no longer belongs to me.",
+"dur": 4.49,
+"variants": [
+""
+]
+},
+"A124_091": {
+"speaker": "PALE ARCHITECT",
+"text": "When your review is complete, ask why the boundary still holds without me.",
+"dur": 4.61,
+"variants": [
+""
+]
+},
+"A124_092": {
+"speaker": "NOVA",
+"text": "Boundary maintenance remains stable.",
+"dur": 2.41,
+"variants": [
+""
+]
+},
+"A124_093": {
+"speaker": "PLAYER",
+"text": "Independent review?",
+"dur": 1.78,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_094": {
+"speaker": "NOVA",
+"text": "Active.",
+"dur": 1.09,
+"variants": [
+""
+]
+},
+"A124_095": {
+"speaker": "PLAYER",
+"text": "Exile Protocol?",
+"dur": 1.82,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_096": {
+"speaker": "NOVA",
+"text": "Inactive.",
+"dur": 1.18,
+"variants": [
+""
+]
+},
+"A124_097": {
+"speaker": "PLAYER",
+"text": "And the external network?",
+"dur": 1.9,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_098": {
+"speaker": "NOVA",
+"text": "Still present. Its destinations remain unidentified.",
+"dur": 3.95,
+"variants": [
+""
+]
+},
+"A124_099": {
+"speaker": "PLAYER",
+"text": "Then we're not finished.",
+"dur": 1.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_100": {
+"speaker": "NOVA",
+"text": "No. But the Dominion can continue without its decisions being made for it.",
+"dur": 4.46,
+"variants": [
+""
+]
+},
+"A124_101": {
+"speaker": "ASSEMBLY REPRESENTATIVE",
+"text": "The original succession remains legitimate. Will you accept restoration of your position?",
+"dur": 5.25,
+"variants": [
+""
+]
+},
+"A124_102": {
+"speaker": "THE LAST UNNAMED",
+"text": "I will accept a temporary responsibility under renewed conditions.",
+"dur": 4.04,
+"variants": [
+""
+]
+},
+"A124_103": {
+"speaker": "THE LAST UNNAMED",
+"text": "Independent review will remain active. No identity will be removed without legitimate investigation. Emergency authority will expire unless independently renewed.",
+"dur": 11.16,
+"variants": [
+""
+]
+},
+"A124_104": {
+"speaker": "MAELIN",
+"text": "And the people who were erased must participate in the restoration process.",
+"dur": 4.42,
+"variants": [
+""
+]
+},
+"A124_105": {
+"speaker": "THE LAST UNNAMED",
+"text": "Agreed.",
+"dur": 0.92,
+"variants": [
+""
+]
+},
+"A124_106": {
+"speaker": "NAMELESS REGENT",
+"text": "Then my responsibility ends.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"A124_107": {
+"speaker": "THE LAST UNNAMED",
+"text": "Your responsibility changes. You will answer for the actions taken under your designation.",
+"dur": 5.55,
+"variants": [
+""
+]
+},
+"A124_108": {
+"speaker": "NAMELESS REGENT",
+"text": "As I should.",
+"dur": 1.37,
+"variants": [
+""
+]
+},
+"A124_109": {
+"speaker": "NOVA",
+"text": "The appointment has been authenticated under the original restrictions.",
+"dur": 4.23,
+"variants": [
+""
+]
+},
+"A124_110": {
+"speaker": "PLAYER",
+"text": "They chose to serve.",
+"dur": 1.69,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_111": {
+"speaker": "NOVA",
+"text": "Yes. And retained the right to withdraw.",
+"dur": 2.44,
+"variants": [
+""
+]
+},
+"A124_112": {
+"speaker": "PLAYER",
+"text": "That's different.",
+"dur": 1.35,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_113": {
+"speaker": "NOVA",
+"text": "It is.",
+"dur": 1.13,
+"variants": [
+""
+]
+},
+"A124_114": {
+"speaker": "PLAYER",
+"text": "We found the people they erased. We found the authority they hid.",
+"dur": 4.12,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_115": {
+"speaker": "NOVA",
+"text": "And restored the process that was meant to prevent it.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"A124_116": {
+"speaker": "PLAYER",
+"text": "But the Pale Architect is still out there.",
+"dur": 2.74,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_117": {
+"speaker": "NOVA",
+"text": "Yes.",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"A124_118": {
+"speaker": "PLAYER",
+"text": "It said something was separated.",
+"dur": 2.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_119": {
+"speaker": "NOVA",
+"text": "The original records confirm separation. They do not establish the complete nature of what was separated.",
+"dur": 6.68,
+"variants": [
+""
+]
+},
+"A124_120": {
+"speaker": "PLAYER",
+"text": "Can we trace the external network?",
+"dur": 2.44,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_121": {
+"speaker": "NOVA",
+"text": "Not yet. The local connection was deliberately severed.",
+"dur": 3.54,
+"variants": [
+""
+]
+},
+"A124_122": {
+"speaker": "PLAYER",
+"text": "Then we follow what remains.",
+"dur": 2.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A124_123": {
+"speaker": "UNKNOWN VOICE",
+"text": "Local authority has been reclaimed.",
+"dur": 3.7,
+"variants": [
+""
+]
+},
+"A124_124": {
+"speaker": "SECOND UNKNOWN VOICE",
+"text": "And the boundary?",
+"dur": 1.11,
+"variants": [
+""
+]
+},
+"A124_125": {
+"speaker": "UNKNOWN VOICE",
+"text": "Maintained.",
+"dur": 1.75,
+"variants": [
+""
+]
+},
+"A124_126": {
+"speaker": "SECOND UNKNOWN VOICE",
+"text": "Then the original question remains unanswered.",
+"dur": 2.43,
+"variants": [
+""
+]
+},
+"A125_001": {
+"speaker": "NOVA",
+"text": "The Pale Architect's local authority has been disconnected for eighteen hours.",
+"dur": 4.8,
+"variants": [
+""
+]
+},
+"A125_002": {
+"speaker": "PLAYER",
+"text": "And the boundary hasn't changed?",
+"dur": 2.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A125_003": {
+"speaker": "NOVA",
+"text": "Correct. Its maintenance pattern remains consistent.",
+"dur": 3.22,
+"variants": [
+""
+]
+},
+"A125_004": {
+"speaker": "THE LAST UNNAMED",
+"text": "Then the continuation designation was never the foundation of the boundary.",
+"dur": 4.81,
+"variants": [
+""
+]
+},
+"A125_005": {
+"speaker": "PLAYER",
+"text": "It was using something that already existed.",
+"dur": 2.86,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A125_006": {
+"speaker": "MAELIN",
+"text": "The oldest Dominion histories describe the boundary as an agreement. But none explain the circumstances that made the agreement necessary.",
+"dur": 7.73,
+"variants": [
+""
+]
+},
+"A125_007": {
+"speaker": "THE LAST UNNAMED",
+"text": "This record predates the original assembly.",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"A125_008": {
+"speaker": "PLAYER",
+"text": "Why wasn't it in the succession chamber?",
+"dur": 2.65,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A125_009": {
+"speaker": "THE LAST UNNAMED",
+"text": "Because it was not part of the succession. It was part of the separation itself.",
+"dur": 4.85,
+"variants": [
+""
+]
+},
+"A125_010": {
+"speaker": "NOVA",
+"text": "There is an active archive beneath the western foundations of the Dominion.",
+"dur": 4.48,
+"variants": [
+""
+]
+},
+"A125_011": {
+"speaker": "MAELIN",
+"text": "The First Boundary Archive.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A125_012": {
+"speaker": "PLAYER",
+"text": "Can we access it?",
+"dur": 1.63,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A125_013": {
+"speaker": "THE LAST UNNAMED",
+"text": "Independent review gives us the right to investigate. It does not guarantee the archive will answer.",
+"dur": 6.11,
+"variants": [
+""
+]
+},
+"A125_014": {
+"speaker": "THE LAST UNNAMED",
+"text": "Whatever you find, remember the distinction.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"A125_015": {
+"speaker": "PLAYER",
+"text": "Between what?",
+"dur": 1.31,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A125_016": {
+"speaker": "THE LAST UNNAMED",
+"text": "What our ancestors chose to separate and what they were capable of separating.",
+"dur": 4.38,
+"variants": [
+""
+]
+},
+"A125_017": {
+"speaker": "NOVA",
+"text": "These structures are older than the Dominion's recorded architecture.",
+"dur": 4.1,
+"variants": [
+""
+]
+},
+"A125_018": {
+"speaker": "PLAYER",
+"text": "How much older?",
+"dur": 1.65,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A125_019": {
+"speaker": "NOVA",
+"text": "The archive does not provide a reliable chronology yet.",
+"dur": 3.8,
+"variants": [
+""
+]
+},
+"A125_020": {
+"speaker": "PLAYER",
+"text": "But it was built here.",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A125_021": {
+"speaker": "NOVA",
+"text": "Yes. This structure belongs to the planet. Its wider connections remain unknown.",
+"dur": 5.25,
+"variants": [
+""
+]
+},
+"A125_022": {
+"speaker": "NOVA",
+"text": "The sixth testimony was removed after the original boundary agreement.",
+"dur": 4.48,
+"variants": [
+""
+]
+},
+"A125_023": {
+"speaker": "PLAYER",
+"text": "By the Pale Architect?",
+"dur": 1.82,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A125_024": {
+"speaker": "NOVA",
+"text": "The record does not identify the responsible authority.",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"A125_025": {
+"speaker": "PLAYER",
+"text": "They weren't isolated civilizations.",
+"dur": 2.65,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A125_026": {
+"speaker": "NOVA",
+"text": "The evidence indicates communication between multiple populations.",
+"dur": 4.59,
+"variants": [
+""
+]
+},
+"A125_027": {
+"speaker": "PLAYER",
+"text": "Across the planet?",
+"dur": 1.71,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A125_028": {
+"speaker": "NOVA",
+"text": "Possibly. The record does not establish the geographic limits.",
+"dur": 3.97,
+"variants": [
+""
+]
+},
+"A125_029": {
+"speaker": "WITNESS ONE",
+"text": "Separation is necessary until the condition is understood.",
+"dur": 4.06,
+"variants": [
+""
+]
+},
+"A125_030": {
+"speaker": "WITNESS TWO",
+"text": "Separation will become permanent if we cannot review it.",
+"dur": 3.38,
+"variants": [
+""
+]
+},
+"A125_031": {
+"speaker": "WITNESS THREE",
+"text": "We have not established whether separation addresses the cause.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"A125_032": {
+"speaker": "NOVA",
+"text": "The original disagreement was not simply about whether to separate.",
+"dur": 4.29,
+"variants": [
+""
+]
+},
+"A125_033": {
+"speaker": "PLAYER",
+"text": "It was about whether separation would solve anything.",
+"dur": 3.23,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A125_034": {
+"speaker": "NOVA",
+"text": "The first system failed because its continuation depended on a single authority.",
+"dur": 5.12,
+"variants": [
+""
+]
+},
+"A125_035": {
+"speaker": "PLAYER",
+"text": "That's why they created the assembly.",
+"dur": 2.44,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A125_036": {
+"speaker": "NOVA",
+"text": "That is consistent with the evidence.",
+"dur": 2.24,
+"variants": [
+""
+]
+},
+"A125_037": {
+"speaker": "NOVA",
+"text": "The guardians are not attempting to erase the records.",
+"dur": 3.33,
+"variants": [
+""
+]
+},
+"A125_038": {
+"speaker": "PLAYER",
+"text": "They're protecting them from us.",
+"dur": 2.07,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A125_039": {
+"speaker": "NOVA",
+"text": "More precisely, they are responding to an incomplete authorization sequence.",
+"dur": 4.8,
+"variants": [
+""
+]
+},
+"A125_040": {
+"speaker": "PLAYER",
+"text": "Then we restore the sequence.",
+"dur": 2.07,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A125_041": {
+"speaker": "ORIGINAL ASSEMBLY MEMBER",
+"text": "We have agreed to establish the separation under temporary conditions.",
+"dur": 4.49,
+"variants": [
+""
+]
+},
+"A125_042": {
+"speaker": "SECOND ASSEMBLY MEMBER",
+"text": "And the populations beyond the boundary?",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"A125_043": {
+"speaker": "FIRST ASSEMBLY MEMBER",
+"text": "They retain their own authority.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"A125_044": {
+"speaker": "THIRD ASSEMBLY MEMBER",
+"text": "Then this is not an expulsion.",
+"dur": 1.88,
+"variants": [
+""
+]
+},
+"A125_045": {
+"speaker": "FIRST ASSEMBLY MEMBER",
+"text": "No. It is a suspension of direct connection.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"A125_046": {
+"speaker": "PLAYER",
+"text": "They didn't separate themselves from empty territory.",
+"dur": 3.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A125_047": {
+"speaker": "NOVA",
+"text": "No. The record indicates that another population existed beyond the boundary.",
+"dur": 5.04,
+"variants": [
+""
+]
+},
+"A125_048": {
+"speaker": "PLAYER",
+"text": "A civilization?",
+"dur": 1.65,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A125_049": {
+"speaker": "NOVA",
+"text": "Possibly multiple populations. Their identities remain unknown.",
+"dur": 4.44,
+"variants": [
+""
+]
+},
+"A125_050": {
+"speaker": "SECOND ASSEMBLY MEMBER",
+"text": "Who speaks for them?",
+"dur": 1.48,
+"variants": [
+""
+]
+},
+"A125_051": {
+"speaker": "UNKNOWN HISTORICAL VOICE",
+"text": "We do not require you to speak for us.",
+"dur": 1.91,
+"variants": [
+""
+]
+},
+"A125_052": {
+"speaker": "PLAYER",
+"text": "They were part of the decision.",
+"dur": 1.97,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A125_053": {
+"speaker": "NOVA",
+"text": "The surviving testimony suggests participation. It does not establish unanimous agreement.",
+"dur": 6.17,
+"variants": [
+""
+]
+},
+"A125_054": {
+"speaker": "PLAYER",
+"text": "And someone removed the record of what happened next.",
+"dur": 3.42,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A125_055": {
+"speaker": "NOVA",
+"text": "Yes.",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"A125_056": {
+"speaker": "FIRST SEAL KEEPER",
+"text": "Investigation authorized. Alteration prohibited.",
+"dur": 3.62,
+"variants": [
+""
+]
+},
+"A125_057": {
+"speaker": "FIRST SEAL KEEPER",
+"text": "Original separation conditions protected.",
+"dur": 2.92,
+"variants": [
+""
+]
+},
+"A125_058": {
+"speaker": "PLAYER",
+"text": "We're not changing them.",
+"dur": 1.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A125_059": {
+"speaker": "NOVA",
+"text": "It cannot distinguish investigation from alteration.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"A125_060": {
+"speaker": "NOVA",
+"text": "The First Seal is a terrestrial authority structure.",
+"dur": 3.22,
+"variants": [
+""
+]
+},
+"A125_061": {
+"speaker": "PLAYER",
+"text": "Does it control the boundary?",
+"dur": 2.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A125_062": {
+"speaker": "NOVA",
+"text": "The record identifies it as part of the original separation agreement. Its precise function remains unknown.",
+"dur": 6.96,
+"variants": [
+""
+]
+},
+"A125_063": {
+"speaker": "PLAYER",
+"text": "Then that's where we go next.",
+"dur": 1.99,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A125_064": {
+"speaker": "UNKNOWN HISTORICAL VOICE",
+"text": "If the separation is ever reviewed, preserve the voices of both sides.",
+"dur": 3.85,
+"variants": [
+""
+]
+},
+"A125_065": {
+"speaker": "THE LAST UNNAMED",
+"text": "Then our history has been incomplete from the beginning.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"A126_001": {
+"speaker": "AREN",
+"text": "No Dominion settlement has been established here in generations.",
+"dur": 4.72,
+"variants": [
+""
+]
+},
+"A126_002": {
+"speaker": "PLAYER",
+"text": "Why?",
+"dur": 0.94,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_003": {
+"speaker": "AREN",
+"text": "The official explanation was environmental instability. The unofficial explanation was that people heard things coming from the mountains.",
+"dur": 8.56,
+"variants": [
+""
+]
+},
+"A126_004": {
+"speaker": "PLAYER",
+"text": "What kind of things?",
+"dur": 1.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_005": {
+"speaker": "AREN",
+"text": "Voices. Machinery. Sometimes both.",
+"dur": 3.35,
+"variants": [
+""
+]
+},
+"A126_006": {
+"speaker": "NOVA",
+"text": "The First Seal is approximately eight hundred meters beneath the central formation.",
+"dur": 5.12,
+"variants": [
+""
+]
+},
+"A126_007": {
+"speaker": "PLAYER",
+"text": "Any active authority signals?",
+"dur": 2.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_008": {
+"speaker": "NOVA",
+"text": "One. It is weak, but continuous.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A126_009": {
+"speaker": "PLAYER",
+"text": "The Pale Architect?",
+"dur": 1.69,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_010": {
+"speaker": "NOVA",
+"text": "The signal does not match its local authorization pattern.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"A126_011": {
+"speaker": "PLAYER",
+"text": "This symbol was in the First Boundary Archive.",
+"dur": 3.12,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_012": {
+"speaker": "NOVA",
+"text": "Yes. It appears to represent a relationship that existed before separation.",
+"dur": 5.19,
+"variants": [
+""
+]
+},
+"A126_013": {
+"speaker": "AREN",
+"text": "Tell me that's normal.",
+"dur": 2.1,
+"variants": [
+""
+]
+},
+"A126_014": {
+"speaker": "NOVA",
+"text": "I have no evidence that it is.",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"A126_015": {
+"speaker": "NOVA",
+"text": "The Seal is not a single lock.",
+"dur": 2.26,
+"variants": [
+""
+]
+},
+"A126_016": {
+"speaker": "PLAYER",
+"text": "What is it?",
+"dur": 1.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_017": {
+"speaker": "NOVA",
+"text": "A record of three responsibilities. Agreement, maintenance, and review.",
+"dur": 4.61,
+"variants": [
+""
+]
+},
+"A126_018": {
+"speaker": "PLAYER",
+"text": "Someone disconnected the review mechanism.",
+"dur": 2.99,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_019": {
+"speaker": "NOVA",
+"text": "Yes. The agreement and maintenance systems remain active.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"A126_020": {
+"speaker": "PLAYER",
+"text": "The Dominion restored its right to review. What about the other side?",
+"dur": 4.31,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_021": {
+"speaker": "NOVA",
+"text": "The record indicates that they possessed an equivalent right.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"A126_022": {
+"speaker": "PLAYER",
+"text": "Can they still use it?",
+"dur": 1.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_023": {
+"speaker": "NOVA",
+"text": "I cannot determine that.",
+"dur": 1.73,
+"variants": [
+""
+]
+},
+"A126_024": {
+"speaker": "PLAYER",
+"text": "And the missing condition?",
+"dur": 1.9,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_025": {
+"speaker": "NOVA",
+"text": "It concerns the circumstances under which separation may be reconsidered. The exact language is unavailable.",
+"dur": 7.09,
+"variants": [
+""
+]
+},
+"A126_026": {
+"speaker": "AREN",
+"text": "Someone has spent a very long time making sure we only understand half the agreement.",
+"dur": 5.27,
+"variants": [
+""
+]
+},
+"A126_027": {
+"speaker": "PLAYER",
+"text": "Then we find the other half.",
+"dur": 1.95,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_028": {
+"speaker": "UNKNOWN OPERATIVE",
+"text": "First Seal review restored. Historical conditions are becoming visible.",
+"dur": 4.83,
+"variants": [
+""
+]
+},
+"A126_029": {
+"speaker": "UNKNOWN AUTHORITY",
+"text": "Maintain observation. Do not initiate boundary alteration.",
+"dur": 4.44,
+"variants": [
+""
+]
+},
+"A126_030": {
+"speaker": "PLAYER",
+"text": "They knew we were coming.",
+"dur": 1.75,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_031": {
+"speaker": "NOVA",
+"text": "Yes. More importantly, they were instructed not to alter the boundary.",
+"dur": 4.31,
+"variants": [
+""
+]
+},
+"A126_032": {
+"speaker": "PLAYER",
+"text": "So whoever sent them doesn't want it opened.",
+"dur": 2.95,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_033": {
+"speaker": "NOVA",
+"text": "At least not through this intervention.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A126_034": {
+"speaker": "NOVA",
+"text": "They are extracting historical data.",
+"dur": 2.39,
+"variants": [
+""
+]
+},
+"A126_035": {
+"speaker": "PLAYER",
+"text": "Who are they?",
+"dur": 1.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_036": {
+"speaker": "NOVA",
+"text": "Their authorization signature is unknown.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"A126_037": {
+"speaker": "PLAYER",
+"text": "Architect?",
+"dur": 1.35,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_038": {
+"speaker": "NOVA",
+"text": "Possibly affiliated. Not confirmed.",
+"dur": 2.58,
+"variants": [
+""
+]
+},
+"A126_039": {
+"speaker": "FIRST SEAL KEEPER",
+"text": "Agreement preserved. Maintenance preserved. Review incomplete.",
+"dur": 4.21,
+"variants": [
+""
+]
+},
+"A126_040": {
+"speaker": "PLAYER",
+"text": "Who removed the review history?",
+"dur": 2.31,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_041": {
+"speaker": "FIRST SEAL KEEPER",
+"text": "Authorization record unavailable.",
+"dur": 2.34,
+"variants": [
+""
+]
+},
+"A126_042": {
+"speaker": "PLAYER",
+"text": "Who issued the conflicting command?",
+"dur": 2.42,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_043": {
+"speaker": "FIRST SEAL KEEPER",
+"text": "External designation... unverified.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"A126_044": {
+"speaker": "NOVA",
+"text": "The Keeper is interpreting our investigation as a threat to continued separation.",
+"dur": 5.14,
+"variants": [
+""
+]
+},
+"A126_045": {
+"speaker": "PLAYER",
+"text": "Can we prove otherwise?",
+"dur": 1.82,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_046": {
+"speaker": "NOVA",
+"text": "Yes. The review mechanism is responding to our restored authorization.",
+"dur": 4.55,
+"variants": [
+""
+]
+},
+"A126_047": {
+"speaker": "FIRST SEAL KEEPER",
+"text": "Review request authenticated.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A126_048": {
+"speaker": "UNKNOWN SIGNAL",
+"text": "Maintain historical restrictions.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"A126_049": {
+"speaker": "FIRST SEAL KEEPER",
+"text": "Conflicting instruction.",
+"dur": 1.85,
+"variants": [
+""
+]
+},
+"A126_050": {
+"speaker": "NOVA",
+"text": "Someone is attempting to suppress the review record remotely.",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"A126_051": {
+"speaker": "RECOVERED CONDITION",
+"text": "Separation may be reconsidered only when...",
+"dur": 3.38,
+"variants": [
+""
+]
+},
+"A126_052": {
+"speaker": "PLAYER",
+"text": "Can you recover it?",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_053": {
+"speaker": "NOVA",
+"text": "Not from this Seal. The missing information was transferred into another historical structure.",
+"dur": 5.49,
+"variants": [
+""
+]
+},
+"A126_054": {
+"speaker": "NOVA",
+"text": "The record points to a terrestrial site designated as the Second Witness Chamber.",
+"dur": 5.19,
+"variants": [
+""
+]
+},
+"A126_055": {
+"speaker": "PLAYER",
+"text": "Another seal?",
+"dur": 1.41,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_056": {
+"speaker": "NOVA",
+"text": "Not necessarily. This location appears to preserve testimony rather than maintenance authority.",
+"dur": 6.55,
+"variants": [
+""
+]
+},
+"A126_057": {
+"speaker": "NOVA",
+"text": "There is a structural similarity.",
+"dur": 2.12,
+"variants": [
+""
+]
+},
+"A126_058": {
+"speaker": "PLAYER",
+"text": "So it was the Architect.",
+"dur": 1.86,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_059": {
+"speaker": "NOVA",
+"text": "Not necessarily. The signals may share a common authority system.",
+"dur": 4.38,
+"variants": [
+""
+]
+},
+"A126_060": {
+"speaker": "PLAYER",
+"text": "Meaning someone else could be using the same network.",
+"dur": 3.23,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_061": {
+"speaker": "NOVA",
+"text": "Yes.",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"A126_062": {
+"speaker": "THE LAST UNNAMED",
+"text": "We restored our review process, but the original agreement recognized two independent populations.",
+"dur": 6.41,
+"variants": [
+""
+]
+},
+"A126_063": {
+"speaker": "MAELIN",
+"text": "And both had the right to question the separation.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"A126_064": {
+"speaker": "SERA NAHL",
+"text": "If the other population still exists, why haven't they contacted us?",
+"dur": 5.64,
+"variants": [
+""
+]
+},
+"A126_065": {
+"speaker": "NOVA",
+"text": "There are several possibilities. They may be unable to communicate, unwilling to communicate, or unaware that our review process has been restored.",
+"dur": 8.9,
+"variants": [
+""
+]
+},
+"A126_066": {
+"speaker": "PLAYER",
+"text": "Or someone is preventing the communication.",
+"dur": 3.01,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_067": {
+"speaker": "THE LAST UNNAMED",
+"text": "We cannot make a legitimate decision about the boundary using only our own testimony.",
+"dur": 5.25,
+"variants": [
+""
+]
+},
+"A126_068": {
+"speaker": "PLAYER",
+"text": "Then we recover theirs.",
+"dur": 1.71,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A126_069": {
+"speaker": "UNKNOWN VOICE",
+"text": "Independent review detected.",
+"dur": 3.39,
+"variants": [
+""
+]
+},
+"A126_070": {
+"speaker": "SECOND UNKNOWN VOICE",
+"text": "Has the agreement changed?",
+"dur": 1.42,
+"variants": [
+""
+]
+},
+"A126_071": {
+"speaker": "UNKNOWN VOICE",
+"text": "No.",
+"dur": 1.25,
+"variants": [
+""
+]
+},
+"A126_072": {
+"speaker": "SECOND UNKNOWN VOICE",
+"text": "Then maintain the original conditions.",
+"dur": 2.59,
+"variants": [
+""
+]
+},
+"A127_001": {
+"speaker": "MAELIN",
+"text": "The First Seal preserved the agreement. The Second Witness Chamber preserves the testimony behind it.",
+"dur": 5.7,
+"variants": [
+""
+]
+},
+"A127_002": {
+"speaker": "PLAYER",
+"text": "Why separate the testimony from the agreement?",
+"dur": 2.93,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_003": {
+"speaker": "THE LAST UNNAMED",
+"text": "So no government could control both.",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A127_004": {
+"speaker": "PLAYER",
+"text": "That didn't stop someone from hiding them.",
+"dur": 2.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_005": {
+"speaker": "THE LAST UNNAMED",
+"text": "No. But it made it harder to erase everything.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"A127_006": {
+"speaker": "SERA NAHL",
+"text": "They know we're investigating.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A127_007": {
+"speaker": "PLAYER",
+"text": "Can we send a response?",
+"dur": 1.93,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_008": {
+"speaker": "NOVA",
+"text": "The receiving channel remains inaccessible.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"A127_009": {
+"speaker": "PLAYER",
+"text": "Keep trying.",
+"dur": 1.35,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_010": {
+"speaker": "NOVA",
+"text": "I will preserve the signal without modifying its authorization.",
+"dur": 3.93,
+"variants": [
+""
+]
+},
+"A127_011": {
+"speaker": "THE LAST UNNAMED",
+"text": "Whatever you find, don't interpret their silence as agreement.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"A127_012": {
+"speaker": "PLAYER",
+"text": "I won't.",
+"dur": 1.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_013": {
+"speaker": "PLAYER",
+"text": "This wasn't just a diplomatic facility.",
+"dur": 2.86,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_014": {
+"speaker": "NOVA",
+"text": "Correct. It supported a permanent civilian population.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"A127_015": {
+"speaker": "PLAYER",
+"text": "They lived together.",
+"dur": 1.58,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_016": {
+"speaker": "NOVA",
+"text": "For an extended period. The exact duration remains unavailable.",
+"dur": 4.46,
+"variants": [
+""
+]
+},
+"A127_017": {
+"speaker": "NOVA",
+"text": "These two records describe the same event differently.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"A127_018": {
+"speaker": "PLAYER",
+"text": "Which one is true?",
+"dur": 1.61,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_019": {
+"speaker": "NOVA",
+"text": "The first is a direct witness statement. The second was written after separation.",
+"dur": 5.19,
+"variants": [
+""
+]
+},
+"A127_020": {
+"speaker": "PLAYER",
+"text": "Use the original.",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_021": {
+"speaker": "FIRST WITNESS",
+"text": "We did not agree because we trusted the proposed separation.",
+"dur": 3.56,
+"variants": [
+""
+]
+},
+"A127_022": {
+"speaker": "FIRST WITNESS",
+"text": "We agreed because we believed we could review it.",
+"dur": 3.0,
+"variants": [
+""
+]
+},
+"A127_023": {
+"speaker": "FIRST WITNESS",
+"text": "We believed that if the condition changed, we could return to the discussion.",
+"dur": 4.2,
+"variants": [
+""
+]
+},
+"A127_024": {
+"speaker": "FIRST WITNESS",
+"text": "Those who maintain the boundary must never become those who decide whether it should remain.",
+"dur": 4.79,
+"variants": [
+""
+]
+},
+"A127_025": {
+"speaker": "SECOND WITNESS",
+"text": "Our population accepts temporary separation.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"A127_026": {
+"speaker": "SECOND WITNESS",
+"text": "But we do not surrender our history, our independence, or our right to question the decision.",
+"dur": 5.02,
+"variants": [
+""
+]
+},
+"A127_027": {
+"speaker": "SECOND WITNESS",
+"text": "Record our agreement exactly as spoken.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"A127_028": {
+"speaker": "PLAYER",
+"text": "They knew this could become permanent.",
+"dur": 2.29,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_029": {
+"speaker": "NOVA",
+"text": "Yes. They attempted to prevent that outcome through independent oversight.",
+"dur": 4.5,
+"variants": [
+""
+]
+},
+"A127_030": {
+"speaker": "NOVA",
+"text": "The guardians were responding to corrupted authorization.",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"A127_031": {
+"speaker": "PLAYER",
+"text": "Can we restore their recognition system?",
+"dur": 2.76,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_032": {
+"speaker": "NOVA",
+"text": "Yes. Destroy the suppression relays.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"A127_033": {
+"speaker": "AREN",
+"text": "Didn't expect the old machines to be fighting on our side.",
+"dur": 3.89,
+"variants": [
+""
+]
+},
+"A127_034": {
+"speaker": "PLAYER",
+"text": "They're protecting the testimony. Same as us.",
+"dur": 3.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_035": {
+"speaker": "NOVA",
+"text": "It is attempting to redirect the witness records.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"A127_036": {
+"speaker": "PLAYER",
+"text": "Can we trace the destination?",
+"dur": 2.07,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_037": {
+"speaker": "NOVA",
+"text": "Only if the transmission remains active long enough.",
+"dur": 3.2,
+"variants": [
+""
+]
+},
+"A127_038": {
+"speaker": "PLAYER",
+"text": "Who sent you?",
+"dur": 1.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_039": {
+"speaker": "COMMANDER",
+"text": "You think the boundary is keeping something away from you.",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"A127_040": {
+"speaker": "PLAYER",
+"text": "Isn't it?",
+"dur": 1.22,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_041": {
+"speaker": "COMMANDER",
+"text": "You still haven't asked what it was meant to protect.",
+"dur": 2.55,
+"variants": [
+""
+]
+},
+"A127_042": {
+"speaker": "COMMANDER",
+"text": "These records are no longer relevant.",
+"dur": 1.77,
+"variants": [
+""
+]
+},
+"A127_043": {
+"speaker": "PLAYER",
+"text": "Then why are you trying so hard to destroy them?",
+"dur": 3.42,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_044": {
+"speaker": "COMMANDER",
+"text": "Because you don't understand what they preserve.",
+"dur": 2.13,
+"variants": [
+""
+]
+},
+"A127_045": {
+"speaker": "UNKNOWN REPRESENTATIVE",
+"text": "We are treating separation as a solution to something we do not understand.",
+"dur": 4.85,
+"variants": [
+""
+]
+},
+"A127_046": {
+"speaker": "OPPOSING REPRESENTATIVE",
+"text": "Then what alternative do you propose?",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"A127_047": {
+"speaker": "UNKNOWN REPRESENTATIVE",
+"text": "Independent investigation. Shared observation. No permanent authority until the cause is established.",
+"dur": 6.02,
+"variants": [
+""
+]
+},
+"A127_048": {
+"speaker": "THIRD REPRESENTATIVE",
+"text": "There is not enough time.",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A127_049": {
+"speaker": "PLAYER",
+"text": "NOVA, stop the recording.",
+"dur": 2.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_050": {
+"speaker": "NOVA",
+"text": "The recording has been modified, but not recently.",
+"dur": 3.22,
+"variants": [
+""
+]
+},
+"A127_051": {
+"speaker": "PLAYER",
+"text": "Can you identify when?",
+"dur": 1.97,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_052": {
+"speaker": "NOVA",
+"text": "After the original separation. Before the Dominion's modern succession system.",
+"dur": 5.02,
+"variants": [
+""
+]
+},
+"A127_053": {
+"speaker": "FINAL WITNESS",
+"text": "If this testimony is ever recovered, understand this.",
+"dur": 3.21,
+"variants": [
+""
+]
+},
+"A127_054": {
+"speaker": "FINAL WITNESS",
+"text": "The boundary was not created because our populations were enemies.",
+"dur": 4.23,
+"variants": [
+""
+]
+},
+"A127_055": {
+"speaker": "FINAL WITNESS",
+"text": "It was created because something was happening between us that neither population could explain.",
+"dur": 5.45,
+"variants": [
+""
+]
+},
+"A127_056": {
+"speaker": "NOVA",
+"text": "I have recovered a partial destination signature.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"A127_057": {
+"speaker": "PLAYER",
+"text": "Can you send a message?",
+"dur": 1.75,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_058": {
+"speaker": "NOVA",
+"text": "I can attempt a limited transmission. I cannot guarantee reception.",
+"dur": 4.33,
+"variants": [
+""
+]
+},
+"A127_059": {
+"speaker": "PLAYER",
+"text": "Send this.",
+"dur": 1.22,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_060": {
+"speaker": "PLAYER",
+"text": "This is an independent investigator acting under restored review authority.",
+"dur": 5.49,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_061": {
+"speaker": "PLAYER",
+"text": "We have recovered part of the original agreement.",
+"dur": 3.27,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_062": {
+"speaker": "PLAYER",
+"text": "We are not requesting access or attempting to alter the boundary.",
+"dur": 4.63,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_063": {
+"speaker": "PLAYER",
+"text": "We want to understand what happened.",
+"dur": 2.18,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_064": {
+"speaker": "AREN",
+"text": "Think anyone heard that?",
+"dur": 2.12,
+"variants": [
+""
+]
+},
+"A127_065": {
+"speaker": "NOVA",
+"text": "I cannot confirm reception.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"A127_066": {
+"speaker": "UNKNOWN VOICE",
+"text": "Message received.",
+"dur": 2.27,
+"variants": [
+""
+]
+},
+"A127_067": {
+"speaker": "PLAYER",
+"text": "Identify yourself.",
+"dur": 1.9,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_068": {
+"speaker": "PLAYER",
+"text": "Are you one of the original populations?",
+"dur": 3.01,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_069": {
+"speaker": "UNKNOWN VOICE",
+"text": "Your review authority is recognized.",
+"dur": 3.63,
+"variants": [
+""
+]
+},
+"A127_070": {
+"speaker": "PLAYER",
+"text": "Then answer the question.",
+"dur": 1.97,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_071": {
+"speaker": "UNKNOWN VOICE",
+"text": "Not through this channel.",
+"dur": 2.73,
+"variants": [
+""
+]
+},
+"A127_072": {
+"speaker": "NOVA",
+"text": "The transmission originated through an authority route outside our current mapped network.",
+"dur": 5.17,
+"variants": [
+""
+]
+},
+"A127_073": {
+"speaker": "PLAYER",
+"text": "Can you determine where?",
+"dur": 1.82,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_074": {
+"speaker": "NOVA",
+"text": "No. The route's physical destination remains unconfirmed.",
+"dur": 3.84,
+"variants": [
+""
+]
+},
+"A127_075": {
+"speaker": "MAELIN",
+"text": "This confirms that the original agreement was conditional.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"A127_076": {
+"speaker": "THE LAST UNNAMED",
+"text": "And that both populations questioned it before accepting it.",
+"dur": 3.33,
+"variants": [
+""
+]
+},
+"A127_077": {
+"speaker": "SERA NAHL",
+"text": "But they still accepted it.",
+"dur": 2.01,
+"variants": [
+""
+]
+},
+"A127_078": {
+"speaker": "PLAYER",
+"text": "Because they thought they could change it later.",
+"dur": 2.57,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_079": {
+"speaker": "THE LAST UNNAMED",
+"text": "And we lost the ability to ask.",
+"dur": 1.84,
+"variants": [
+""
+]
+},
+"A127_080": {
+"speaker": "THE LAST UNNAMED",
+"text": "Then someone still remembers the agreement.",
+"dur": 2.44,
+"variants": [
+""
+]
+},
+"A127_081": {
+"speaker": "PLAYER",
+"text": "They wouldn't tell me who they were.",
+"dur": 1.93,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_082": {
+"speaker": "MAELIN",
+"text": "Perhaps they are waiting to see what we do with the truth.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"A127_083": {
+"speaker": "NOVA",
+"text": "The witness referred to a shared investigation facility.",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"A127_084": {
+"speaker": "PLAYER",
+"text": "Location?",
+"dur": 1.29,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A127_085": {
+"speaker": "NOVA",
+"text": "An ancient terrestrial research complex. Designation: The Convergence Site.",
+"dur": 5.23,
+"variants": [
+""
+]
+},
+"A127_086": {
+"speaker": "THE LAST UNNAMED",
+"text": "That would be where both populations studied the condition before separation.",
+"dur": 4.34,
+"variants": [
+""
+]
+},
+"A127_087": {
+"speaker": "PLAYER",
+"text": "Then that's where we find out what they were afraid of.",
+"dur": 3.1,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
 "SC01_001": {
 "speaker": "NOVA",
 "text": "A child has been asking every soldier in Haven-01 for the person who lifted the bus.",
@@ -93040,6 +96056,340 @@
 "UNKNOWN PERSON|No. The Dominion needs to decide what it wants before asking me to become responsible for it.": "A123_130",
 "PLAYER|Will you help us stop the Pale Architect?": "A123_131",
 "UNKNOWN PERSON|I never stopped.": "A123_132",
+"THE LAST UNNAMED|I haven't spoken as a candidate in a very long time.": "A124_001",
+"PLAYER|You don't have to become one again.": "A124_002",
+"THE LAST UNNAMED|That's the first sensible thing anyone has said about succession in years.": "A124_003",
+"NOVA|You maintained a private record of the Dominion's authority changes.": "A124_004",
+"THE LAST UNNAMED|Every change I could observe. Every order that exceeded the original mandate. Every person removed from the network.": "A124_005",
+"PLAYER|You knew the Pale Architect was still active.": "A124_006",
+"THE LAST UNNAMED|I knew something was acting under the continuation designation. I did not know how much of the original authority network it controlled.": "A124_007",
+"PLAYER|Why didn't you return?": "A124_008",
+"THE LAST UNNAMED|Because the moment my identity became public, I would stop being a person and become a position.": "A124_009",
+"SERA NAHL|And the people here would have become evidence.": "A124_010",
+"THE LAST UNNAMED|The Dominion needs to hear what happened. But it also needs to hear from the people it erased.": "A124_011",
+"PLAYER|Then we bring the evidence to the assembly.": "A124_012",
+"THE LAST UNNAMED|Not privately. Not behind another sealed door.": "A124_013",
+"PLAYER|Publicly.": "A124_014",
+"THE LAST UNNAMED|Publicly.": "A124_015",
+"NOVA|Multiple unauthorized authority signals are converging on the Unrecorded City's access network.": "A124_016",
+"SERA NAHL|They found us.": "A124_017",
+"NOVA|Yes. The Pale Architect is attempting to isolate the city.": "A124_018",
+"THE LAST UNNAMED|I spent years protecting the right to make this decision.": "A124_019",
+"THE LAST UNNAMED|I will not let it be made for me.": "A124_020",
+"PLAYER|You've done this before.": "A124_021",
+"THE LAST UNNAMED|Authority was never my only responsibility.": "A124_022",
+"KAEL|You could have stayed behind.": "A124_023",
+"THE LAST UNNAMED|And left everyone else to defend a decision that concerns me?": "A124_024",
+"KAEL|Fair enough.": "A124_025",
+"PLAYER|Still willing to face the assembly?": "A124_026",
+"THE LAST UNNAMED|More than ever.": "A124_027",
+"KAEL|My units are securing the eastern district. Keep the transit station operational.": "A124_028",
+"SERA NAHL|We have families trapped near the lower access route.": "A124_029",
+"PLAYER|I'm moving.": "A124_030",
+"NOVA|An Archive Suppressor is approaching Maelin's location.": "A124_031",
+"MAELIN|I can protect the records, but I cannot protect the entire archive alone.": "A124_032",
+"PLAYER|Hold your position. I'm coming.": "A124_033",
+"NAMELESS REGENT|Emergency authority was granted to me when succession failed. I accepted it as a temporary responsibility.": "A124_034",
+"NAMELESS REGENT|That responsibility was continued after I withdrew my designation. Orders were issued in my name. People were removed from our records. Review was obstructed.": "A124_035",
+"NAMELESS REGENT|I cannot undo what happened by denying it.": "A124_036",
+"REPRESENTATIVE|Are you relinquishing authority?": "A124_037",
+"NAMELESS REGENT|I am returning it to the process that should have governed it.": "A124_038",
+"MAELIN|These are the original assembly instructions. They establish that maintenance of the boundary was conditional, reversible, and subject to independent review.": "A124_039",
+"ORIGINAL ASSEMBLY RECORDING|The authority to maintain separation shall never become the authority to prohibit its review.": "A124_040",
+"THE LAST UNNAMED|I was selected under that agreement.": "A124_041",
+"THE LAST UNNAMED|I accepted the position. I accepted its limits. I accepted the right of the people to challenge my decisions.": "A124_042",
+"REPRESENTATIVE|Will you resume your position?": "A124_043",
+"THE LAST UNNAMED|Not without a new review.": "A124_044",
+"REPRESENTATIVE|But your appointment remains valid.": "A124_045",
+"THE LAST UNNAMED|Legitimacy is not an excuse to avoid accountability.": "A124_046",
+"THE LAST UNNAMED|The people who were erased must be heard. The emergency measures must be examined. The original succession must be reviewed against what has happened since.": "A124_047",
+"REPRESENTATIVE|And if the Dominion asks you to serve again?": "A124_048",
+"THE LAST UNNAMED|Then I will decide.": "A124_049",
+"PALE ARCHITECT|This proceeding is unauthorized.": "A124_050",
+"PLAYER|Independent review is active. You no longer control it.": "A124_051",
+"PALE ARCHITECT|Independent review cannot preserve the boundary.": "A124_052",
+"THE LAST UNNAMED|It was never designed to preserve it. It was designed to preserve the right to question those who do.": "A124_053",
+"PALE ARCHITECT|Your succession was interrupted because you refused to acknowledge the conditions necessary for continuation.": "A124_054",
+"THE LAST UNNAMED|I refused to surrender every limit placed upon authority.": "A124_055",
+"PALE ARCHITECT|And yet the boundary remains because I acted.": "A124_056",
+"PLAYER|You also erased people.": "A124_057",
+"PALE ARCHITECT|I separated them from an incompatible authority system.": "A124_058",
+"MAELIN|Without their consent.": "A124_059",
+"PALE ARCHITECT|Consent was not available.": "A124_060",
+"THE LAST UNNAMED|Then authority should have been limited, not expanded.": "A124_061",
+"PALE ARCHITECT|You have restored uncertainty to a structure that depends upon stability.": "A124_062",
+"PLAYER|Stability without accountability isn't stability.": "A124_063",
+"NOVA|The Pale Architect is withdrawing its local command structure toward the Original Authority Anchor.": "A124_064",
+"PLAYER|Can it restart the Exile Protocol?": "A124_065",
+"NOVA|Not through the authorization channel we disabled. However, it may attempt to establish another continuation designation.": "A124_066",
+"THE LAST UNNAMED|If it reaches the Anchor's emergency command layer, it could invalidate the assembly proceedings.": "A124_067",
+"KAEL|Then we stop it there.": "A124_068",
+"PALE ARCHITECT|You are dismantling the system that preserved this civilization.": "A124_069",
+"PLAYER|I'm dismantling your control of it.": "A124_070",
+"PALE ARCHITECT|You believe you have restored freedom.": "A124_071",
+"PLAYER|We restored the right to choose.": "A124_072",
+"PALE ARCHITECT|Then choose. Preserve the boundary, or surrender the conditions that maintain it.": "A124_073",
+"PLAYER|Those aren't the only choices.": "A124_074",
+"THE LAST UNNAMED|The original conditions remain in force.": "A124_075",
+"NAMELESS REGENT|My emergency designation has been withdrawn.": "A124_076",
+"MAELIN|The witness records are authenticated.": "A124_077",
+"NOVA|External authorization is being rejected.": "A124_078",
+"PALE ARCHITECT|You cannot govern through disagreement.": "A124_079",
+"THE LAST UNNAMED|Disagreement is not the failure of governance.": "A124_080",
+"NOVA|The local avatar is disabled. The Pale Architect is withdrawing from the Dominion's authority network.": "A124_081",
+"PLAYER|Can we stop it?": "A124_082",
+"NOVA|Not without interfering with the wider network. We do not know what consequences that would have.": "A124_083",
+"PALE ARCHITECT|You have reclaimed your local authority.": "A124_084",
+"PALE ARCHITECT|Someone who remained when others could no longer remain.": "A124_086",
+"PALE ARCHITECT|You have not yet discovered what was separated.": "A124_088",
+"PLAYER|You're running.": "A124_089",
+"PALE ARCHITECT|No. I am withdrawing from a decision that no longer belongs to me.": "A124_090",
+"PALE ARCHITECT|When your review is complete, ask why the boundary still holds without me.": "A124_091",
+"NOVA|Boundary maintenance remains stable.": "A124_092",
+"PLAYER|Independent review?": "A124_093",
+"NOVA|Active.": "A124_094",
+"PLAYER|Exile Protocol?": "A124_095",
+"PLAYER|And the external network?": "A124_097",
+"NOVA|Still present. Its destinations remain unidentified.": "A124_098",
+"PLAYER|Then we're not finished.": "A124_099",
+"NOVA|No. But the Dominion can continue without its decisions being made for it.": "A124_100",
+"ASSEMBLY REPRESENTATIVE|The original succession remains legitimate. Will you accept restoration of your position?": "A124_101",
+"THE LAST UNNAMED|I will accept a temporary responsibility under renewed conditions.": "A124_102",
+"THE LAST UNNAMED|Independent review will remain active. No identity will be removed without legitimate investigation. Emergency authority will expire unless independently renewed.": "A124_103",
+"MAELIN|And the people who were erased must participate in the restoration process.": "A124_104",
+"THE LAST UNNAMED|Agreed.": "A124_105",
+"NAMELESS REGENT|Then my responsibility ends.": "A124_106",
+"THE LAST UNNAMED|Your responsibility changes. You will answer for the actions taken under your designation.": "A124_107",
+"NAMELESS REGENT|As I should.": "A124_108",
+"NOVA|The appointment has been authenticated under the original restrictions.": "A124_109",
+"PLAYER|They chose to serve.": "A124_110",
+"NOVA|Yes. And retained the right to withdraw.": "A124_111",
+"PLAYER|That's different.": "A124_112",
+"NOVA|It is.": "A124_113",
+"PLAYER|We found the people they erased. We found the authority they hid.": "A124_114",
+"NOVA|And restored the process that was meant to prevent it.": "A124_115",
+"PLAYER|But the Pale Architect is still out there.": "A124_116",
+"PLAYER|It said something was separated.": "A124_118",
+"NOVA|The original records confirm separation. They do not establish the complete nature of what was separated.": "A124_119",
+"PLAYER|Can we trace the external network?": "A124_120",
+"NOVA|Not yet. The local connection was deliberately severed.": "A124_121",
+"PLAYER|Then we follow what remains.": "A124_122",
+"UNKNOWN VOICE|Local authority has been reclaimed.": "A124_123",
+"SECOND UNKNOWN VOICE|And the boundary?": "A124_124",
+"UNKNOWN VOICE|Maintained.": "A124_125",
+"SECOND UNKNOWN VOICE|Then the original question remains unanswered.": "A124_126",
+"NOVA|The Pale Architect's local authority has been disconnected for eighteen hours.": "A125_001",
+"PLAYER|And the boundary hasn't changed?": "A125_002",
+"NOVA|Correct. Its maintenance pattern remains consistent.": "A125_003",
+"THE LAST UNNAMED|Then the continuation designation was never the foundation of the boundary.": "A125_004",
+"PLAYER|It was using something that already existed.": "A125_005",
+"MAELIN|The oldest Dominion histories describe the boundary as an agreement. But none explain the circumstances that made the agreement necessary.": "A125_006",
+"THE LAST UNNAMED|This record predates the original assembly.": "A125_007",
+"PLAYER|Why wasn't it in the succession chamber?": "A125_008",
+"THE LAST UNNAMED|Because it was not part of the succession. It was part of the separation itself.": "A125_009",
+"NOVA|There is an active archive beneath the western foundations of the Dominion.": "A125_010",
+"MAELIN|The First Boundary Archive.": "A125_011",
+"THE LAST UNNAMED|Independent review gives us the right to investigate. It does not guarantee the archive will answer.": "A125_013",
+"THE LAST UNNAMED|Whatever you find, remember the distinction.": "A125_014",
+"PLAYER|Between what?": "A125_015",
+"THE LAST UNNAMED|What our ancestors chose to separate and what they were capable of separating.": "A125_016",
+"NOVA|These structures are older than the Dominion's recorded architecture.": "A125_017",
+"NOVA|The archive does not provide a reliable chronology yet.": "A125_019",
+"PLAYER|But it was built here.": "A125_020",
+"NOVA|Yes. This structure belongs to the planet. Its wider connections remain unknown.": "A125_021",
+"NOVA|The sixth testimony was removed after the original boundary agreement.": "A125_022",
+"PLAYER|By the Pale Architect?": "A125_023",
+"NOVA|The record does not identify the responsible authority.": "A125_024",
+"PLAYER|They weren't isolated civilizations.": "A125_025",
+"NOVA|The evidence indicates communication between multiple populations.": "A125_026",
+"PLAYER|Across the planet?": "A125_027",
+"NOVA|Possibly. The record does not establish the geographic limits.": "A125_028",
+"WITNESS ONE|Separation is necessary until the condition is understood.": "A125_029",
+"WITNESS TWO|Separation will become permanent if we cannot review it.": "A125_030",
+"WITNESS THREE|We have not established whether separation addresses the cause.": "A125_031",
+"NOVA|The original disagreement was not simply about whether to separate.": "A125_032",
+"PLAYER|It was about whether separation would solve anything.": "A125_033",
+"NOVA|The first system failed because its continuation depended on a single authority.": "A125_034",
+"PLAYER|That's why they created the assembly.": "A125_035",
+"NOVA|That is consistent with the evidence.": "A125_036",
+"NOVA|The guardians are not attempting to erase the records.": "A125_037",
+"PLAYER|They're protecting them from us.": "A125_038",
+"NOVA|More precisely, they are responding to an incomplete authorization sequence.": "A125_039",
+"PLAYER|Then we restore the sequence.": "A125_040",
+"ORIGINAL ASSEMBLY MEMBER|We have agreed to establish the separation under temporary conditions.": "A125_041",
+"SECOND ASSEMBLY MEMBER|And the populations beyond the boundary?": "A125_042",
+"FIRST ASSEMBLY MEMBER|They retain their own authority.": "A125_043",
+"THIRD ASSEMBLY MEMBER|Then this is not an expulsion.": "A125_044",
+"FIRST ASSEMBLY MEMBER|No. It is a suspension of direct connection.": "A125_045",
+"PLAYER|They didn't separate themselves from empty territory.": "A125_046",
+"NOVA|No. The record indicates that another population existed beyond the boundary.": "A125_047",
+"PLAYER|A civilization?": "A125_048",
+"NOVA|Possibly multiple populations. Their identities remain unknown.": "A125_049",
+"SECOND ASSEMBLY MEMBER|Who speaks for them?": "A125_050",
+"UNKNOWN HISTORICAL VOICE|We do not require you to speak for us.": "A125_051",
+"PLAYER|They were part of the decision.": "A125_052",
+"NOVA|The surviving testimony suggests participation. It does not establish unanimous agreement.": "A125_053",
+"PLAYER|And someone removed the record of what happened next.": "A125_054",
+"FIRST SEAL KEEPER|Investigation authorized. Alteration prohibited.": "A125_056",
+"FIRST SEAL KEEPER|Original separation conditions protected.": "A125_057",
+"PLAYER|We're not changing them.": "A125_058",
+"NOVA|It cannot distinguish investigation from alteration.": "A125_059",
+"NOVA|The First Seal is a terrestrial authority structure.": "A125_060",
+"PLAYER|Does it control the boundary?": "A125_061",
+"NOVA|The record identifies it as part of the original separation agreement. Its precise function remains unknown.": "A125_062",
+"PLAYER|Then that's where we go next.": "A125_063",
+"UNKNOWN HISTORICAL VOICE|If the separation is ever reviewed, preserve the voices of both sides.": "A125_064",
+"THE LAST UNNAMED|Then our history has been incomplete from the beginning.": "A125_065",
+"AREN|No Dominion settlement has been established here in generations.": "A126_001",
+"AREN|The official explanation was environmental instability. The unofficial explanation was that people heard things coming from the mountains.": "A126_003",
+"PLAYER|What kind of things?": "A126_004",
+"AREN|Voices. Machinery. Sometimes both.": "A126_005",
+"NOVA|The First Seal is approximately eight hundred meters beneath the central formation.": "A126_006",
+"PLAYER|Any active authority signals?": "A126_007",
+"NOVA|One. It is weak, but continuous.": "A126_008",
+"NOVA|The signal does not match its local authorization pattern.": "A126_010",
+"PLAYER|This symbol was in the First Boundary Archive.": "A126_011",
+"NOVA|Yes. It appears to represent a relationship that existed before separation.": "A126_012",
+"AREN|Tell me that's normal.": "A126_013",
+"NOVA|I have no evidence that it is.": "A126_014",
+"NOVA|The Seal is not a single lock.": "A126_015",
+"NOVA|A record of three responsibilities. Agreement, maintenance, and review.": "A126_017",
+"PLAYER|Someone disconnected the review mechanism.": "A126_018",
+"NOVA|Yes. The agreement and maintenance systems remain active.": "A126_019",
+"PLAYER|The Dominion restored its right to review. What about the other side?": "A126_020",
+"NOVA|The record indicates that they possessed an equivalent right.": "A126_021",
+"PLAYER|Can they still use it?": "A126_022",
+"PLAYER|And the missing condition?": "A126_024",
+"NOVA|It concerns the circumstances under which separation may be reconsidered. The exact language is unavailable.": "A126_025",
+"AREN|Someone has spent a very long time making sure we only understand half the agreement.": "A126_026",
+"PLAYER|Then we find the other half.": "A126_027",
+"UNKNOWN OPERATIVE|First Seal review restored. Historical conditions are becoming visible.": "A126_028",
+"UNKNOWN AUTHORITY|Maintain observation. Do not initiate boundary alteration.": "A126_029",
+"PLAYER|They knew we were coming.": "A126_030",
+"NOVA|Yes. More importantly, they were instructed not to alter the boundary.": "A126_031",
+"PLAYER|So whoever sent them doesn't want it opened.": "A126_032",
+"NOVA|At least not through this intervention.": "A126_033",
+"NOVA|They are extracting historical data.": "A126_034",
+"NOVA|Their authorization signature is unknown.": "A126_036",
+"PLAYER|Architect?": "A126_037",
+"NOVA|Possibly affiliated. Not confirmed.": "A126_038",
+"FIRST SEAL KEEPER|Agreement preserved. Maintenance preserved. Review incomplete.": "A126_039",
+"PLAYER|Who removed the review history?": "A126_040",
+"FIRST SEAL KEEPER|Authorization record unavailable.": "A126_041",
+"PLAYER|Who issued the conflicting command?": "A126_042",
+"FIRST SEAL KEEPER|External designation... unverified.": "A126_043",
+"NOVA|The Keeper is interpreting our investigation as a threat to continued separation.": "A126_044",
+"PLAYER|Can we prove otherwise?": "A126_045",
+"NOVA|Yes. The review mechanism is responding to our restored authorization.": "A126_046",
+"FIRST SEAL KEEPER|Review request authenticated.": "A126_047",
+"UNKNOWN SIGNAL|Maintain historical restrictions.": "A126_048",
+"FIRST SEAL KEEPER|Conflicting instruction.": "A126_049",
+"NOVA|Someone is attempting to suppress the review record remotely.": "A126_050",
+"RECOVERED CONDITION|Separation may be reconsidered only when...": "A126_051",
+"NOVA|Not from this Seal. The missing information was transferred into another historical structure.": "A126_053",
+"NOVA|The record points to a terrestrial site designated as the Second Witness Chamber.": "A126_054",
+"PLAYER|Another seal?": "A126_055",
+"NOVA|Not necessarily. This location appears to preserve testimony rather than maintenance authority.": "A126_056",
+"NOVA|There is a structural similarity.": "A126_057",
+"PLAYER|So it was the Architect.": "A126_058",
+"NOVA|Not necessarily. The signals may share a common authority system.": "A126_059",
+"PLAYER|Meaning someone else could be using the same network.": "A126_060",
+"THE LAST UNNAMED|We restored our review process, but the original agreement recognized two independent populations.": "A126_062",
+"MAELIN|And both had the right to question the separation.": "A126_063",
+"SERA NAHL|If the other population still exists, why haven't they contacted us?": "A126_064",
+"NOVA|There are several possibilities. They may be unable to communicate, unwilling to communicate, or unaware that our review process has been restored.": "A126_065",
+"PLAYER|Or someone is preventing the communication.": "A126_066",
+"THE LAST UNNAMED|We cannot make a legitimate decision about the boundary using only our own testimony.": "A126_067",
+"PLAYER|Then we recover theirs.": "A126_068",
+"UNKNOWN VOICE|Independent review detected.": "A126_069",
+"SECOND UNKNOWN VOICE|Has the agreement changed?": "A126_070",
+"SECOND UNKNOWN VOICE|Then maintain the original conditions.": "A126_072",
+"MAELIN|The First Seal preserved the agreement. The Second Witness Chamber preserves the testimony behind it.": "A127_001",
+"PLAYER|Why separate the testimony from the agreement?": "A127_002",
+"THE LAST UNNAMED|So no government could control both.": "A127_003",
+"PLAYER|That didn't stop someone from hiding them.": "A127_004",
+"THE LAST UNNAMED|No. But it made it harder to erase everything.": "A127_005",
+"SERA NAHL|They know we're investigating.": "A127_006",
+"PLAYER|Can we send a response?": "A127_007",
+"NOVA|The receiving channel remains inaccessible.": "A127_008",
+"PLAYER|Keep trying.": "A127_009",
+"NOVA|I will preserve the signal without modifying its authorization.": "A127_010",
+"THE LAST UNNAMED|Whatever you find, don't interpret their silence as agreement.": "A127_011",
+"PLAYER|I won't.": "A127_012",
+"PLAYER|This wasn't just a diplomatic facility.": "A127_013",
+"NOVA|Correct. It supported a permanent civilian population.": "A127_014",
+"PLAYER|They lived together.": "A127_015",
+"NOVA|For an extended period. The exact duration remains unavailable.": "A127_016",
+"NOVA|These two records describe the same event differently.": "A127_017",
+"PLAYER|Which one is true?": "A127_018",
+"NOVA|The first is a direct witness statement. The second was written after separation.": "A127_019",
+"PLAYER|Use the original.": "A127_020",
+"FIRST WITNESS|We did not agree because we trusted the proposed separation.": "A127_021",
+"FIRST WITNESS|We agreed because we believed we could review it.": "A127_022",
+"FIRST WITNESS|We believed that if the condition changed, we could return to the discussion.": "A127_023",
+"FIRST WITNESS|Those who maintain the boundary must never become those who decide whether it should remain.": "A127_024",
+"SECOND WITNESS|Our population accepts temporary separation.": "A127_025",
+"SECOND WITNESS|But we do not surrender our history, our independence, or our right to question the decision.": "A127_026",
+"SECOND WITNESS|Record our agreement exactly as spoken.": "A127_027",
+"PLAYER|They knew this could become permanent.": "A127_028",
+"NOVA|Yes. They attempted to prevent that outcome through independent oversight.": "A127_029",
+"NOVA|The guardians were responding to corrupted authorization.": "A127_030",
+"PLAYER|Can we restore their recognition system?": "A127_031",
+"NOVA|Yes. Destroy the suppression relays.": "A127_032",
+"AREN|Didn't expect the old machines to be fighting on our side.": "A127_033",
+"PLAYER|They're protecting the testimony. Same as us.": "A127_034",
+"NOVA|It is attempting to redirect the witness records.": "A127_035",
+"PLAYER|Can we trace the destination?": "A127_036",
+"NOVA|Only if the transmission remains active long enough.": "A127_037",
+"COMMANDER|You think the boundary is keeping something away from you.": "A127_039",
+"PLAYER|Isn't it?": "A127_040",
+"COMMANDER|You still haven't asked what it was meant to protect.": "A127_041",
+"COMMANDER|These records are no longer relevant.": "A127_042",
+"PLAYER|Then why are you trying so hard to destroy them?": "A127_043",
+"COMMANDER|Because you don't understand what they preserve.": "A127_044",
+"UNKNOWN REPRESENTATIVE|We are treating separation as a solution to something we do not understand.": "A127_045",
+"OPPOSING REPRESENTATIVE|Then what alternative do you propose?": "A127_046",
+"UNKNOWN REPRESENTATIVE|Independent investigation. Shared observation. No permanent authority until the cause is established.": "A127_047",
+"THIRD REPRESENTATIVE|There is not enough time.": "A127_048",
+"PLAYER|NOVA, stop the recording.": "A127_049",
+"NOVA|The recording has been modified, but not recently.": "A127_050",
+"PLAYER|Can you identify when?": "A127_051",
+"NOVA|After the original separation. Before the Dominion's modern succession system.": "A127_052",
+"FINAL WITNESS|If this testimony is ever recovered, understand this.": "A127_053",
+"FINAL WITNESS|The boundary was not created because our populations were enemies.": "A127_054",
+"FINAL WITNESS|It was created because something was happening between us that neither population could explain.": "A127_055",
+"NOVA|I have recovered a partial destination signature.": "A127_056",
+"PLAYER|Can you send a message?": "A127_057",
+"NOVA|I can attempt a limited transmission. I cannot guarantee reception.": "A127_058",
+"PLAYER|Send this.": "A127_059",
+"PLAYER|This is an independent investigator acting under restored review authority.": "A127_060",
+"PLAYER|We have recovered part of the original agreement.": "A127_061",
+"PLAYER|We are not requesting access or attempting to alter the boundary.": "A127_062",
+"PLAYER|We want to understand what happened.": "A127_063",
+"AREN|Think anyone heard that?": "A127_064",
+"NOVA|I cannot confirm reception.": "A127_065",
+"UNKNOWN VOICE|Message received.": "A127_066",
+"PLAYER|Identify yourself.": "A127_067",
+"PLAYER|Are you one of the original populations?": "A127_068",
+"UNKNOWN VOICE|Your review authority is recognized.": "A127_069",
+"PLAYER|Then answer the question.": "A127_070",
+"UNKNOWN VOICE|Not through this channel.": "A127_071",
+"NOVA|The transmission originated through an authority route outside our current mapped network.": "A127_072",
+"PLAYER|Can you determine where?": "A127_073",
+"NOVA|No. The route's physical destination remains unconfirmed.": "A127_074",
+"MAELIN|This confirms that the original agreement was conditional.": "A127_075",
+"THE LAST UNNAMED|And that both populations questioned it before accepting it.": "A127_076",
+"SERA NAHL|But they still accepted it.": "A127_077",
+"PLAYER|Because they thought they could change it later.": "A127_078",
+"THE LAST UNNAMED|And we lost the ability to ask.": "A127_079",
+"THE LAST UNNAMED|Then someone still remembers the agreement.": "A127_080",
+"PLAYER|They wouldn't tell me who they were.": "A127_081",
+"MAELIN|Perhaps they are waiting to see what we do with the truth.": "A127_082",
+"NOVA|The witness referred to a shared investigation facility.": "A127_083",
+"PLAYER|Location?": "A127_084",
+"NOVA|An ancient terrestrial research complex. Designation: The Convergence Site.": "A127_085",
+"THE LAST UNNAMED|That would be where both populations studied the condition before separation.": "A127_086",
+"PLAYER|Then that's where we find out what they were afraid of.": "A127_087",
 "NOVA|A child has been asking every soldier in Haven-01 for the person who lifted the bus.": "SC01_001",
 "PLAYER|Daniel.": "SC01_002",
 "DANIEL|You came! I drew you. That's you, and that's the bus, and that's the monster. The monster's smaller than it was because you won.": "SC01_003",
@@ -93370,7 +96720,6 @@
 "NOVA|Everyone's out. The boardwalks are under. They'll rebuild.": "SE06_003",
 "CIVILIAN|We always rebuild. The swamp takes, we build. It's a marriage.": "SE06_004",
 "NOVA|The Windward isle is losing altitude. Forty metres an hour. Three hundred people live on it.": "SE07_001",
-"PLAYER|Can we stop it?": "SE07_002",
 "NOVA|The aether temple at its heart is failing. If someone restarts it, maybe.": "SE07_003",
 "NOVA|Something is nesting in it. Something that likes falling.": "SE07_004",
 "NOVA|The isle is holding. Rising, a little.": "SE07_005",

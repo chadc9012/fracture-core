@@ -118,7 +118,11 @@
   "120-the-mandate-enforcer": "astravore",
   "121-the-exile-warden": "research-guardian",
   "122-the-anchor-warden": "watcher-sentinel",
-  "123-the-succession-arbiter": "ascendant-construct"
+  "123-the-succession-arbiter": "ascendant-construct",
+  "124-the-authority-avatar": "subject-zero",
+  "125-the-first-seal-keeper": "archive-warden",
+  "126-the-first-seal-keeper": "outer-seal-guardian",
+  "127-the-redaction-commander": "fracture-commander"
  },
  "source": "The owner's Chapter 1 screenplays (Nov 22), Missions 2–7, every spoken line verbatim in the script's order (tools/campaign/aftershock.py); Missions 8 onward from tools/campaign/story/ch*.py. Mission 1 is Mission 01 (scripts/mission/mission_01.gd).",
  "missions": [
@@ -18635,6 +18639,828 @@
       "A123_130",
       "A123_131",
       "A123_132"
+     ],
+     "close": [],
+     "stage": "market"
+    }
+   ]
+  },
+  {
+   "id": "124",
+   "title": "The Dominion's Choice",
+   "region": "Unrecorded City, Assembly Citadel, Original Authority Anchor",
+   "world": "wastelands",
+   "beat": "Chapter finale: city defense / public assembly / descent / final boss",
+   "chapter": [
+    10,
+    "The Dominion of the Unnamed"
+   ],
+   "chapters": [
+    {
+     "id": "A124A",
+     "title": "The Last Unnamed Speaks",
+     "location": "THE UNRECORDED CITY",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "last_unnamed_speaks",
+     "open": [
+      "A124_001",
+      "A124_002",
+      "A124_003",
+      "A124_004",
+      "A124_005",
+      "A124_006",
+      "A124_007",
+      "A124_008",
+      "A124_009",
+      "A124_010",
+      "A124_011",
+      "A124_012",
+      "A124_013",
+      "A124_014",
+      "A124_015",
+      "A124_016",
+      "A124_017",
+      "A124_018",
+      "A124_019",
+      "A124_020"
+     ],
+     "close": [],
+     "stage": "neon_street"
+    },
+    {
+     "id": "A124B",
+     "title": "Defend the Unrecorded City",
+     "location": "THE UNRECORDED CITY",
+     "kind": "survive",
+     "amount": 80,
+     "label": "Protect the civilian evacuation routes",
+     "music": "defend_unrecorded_city",
+     "open": [],
+     "close": [
+      "A124_021",
+      "A124_022",
+      "A124_023",
+      "A124_024",
+      "A124_025",
+      "A124_026",
+      "A124_027"
+     ],
+     "radio": [
+      "A124_028",
+      "A124_029",
+      "A124_030",
+      "A124_031",
+      "A124_032",
+      "A124_033"
+     ],
+     "stage": "street"
+    },
+    {
+     "id": "A124C",
+     "title": "The Public Assembly",
+     "location": "THE ASSEMBLY CITADEL",
+     "kind": "cutscene",
+     "music": "public_assembly",
+     "open": [
+      "A124_034",
+      "A124_035",
+      "A124_036",
+      "A124_037",
+      "A124_038",
+      "A124_039",
+      "A124_040",
+      "A124_041",
+      "A124_042",
+      "A124_043",
+      "A124_044",
+      "A124_045",
+      "A124_046",
+      "A124_047",
+      "A124_048",
+      "A124_049"
+     ],
+     "close": [],
+     "stage": "palace"
+    },
+    {
+     "id": "A124D",
+     "title": "The Pale Architect's Final Intervention",
+     "location": "THE ASSEMBLY CITADEL",
+     "kind": "cutscene",
+     "music": "final_intervention",
+     "open": [
+      "A124_050",
+      "A124_051",
+      "A124_052",
+      "A124_053",
+      "A124_054",
+      "A124_055",
+      "A124_056",
+      "A124_057",
+      "A124_058",
+      "A124_059",
+      "A124_060",
+      "A124_061",
+      "A124_062",
+      "A124_063",
+      "A124_064",
+      "A124_065",
+      "A124_066",
+      "A124_067",
+      "A124_068"
+     ],
+     "close": [],
+     "stage": "palace"
+    },
+    {
+     "id": "A124E",
+     "title": "The Descent to the Anchor",
+     "location": "THE ORIGINAL AUTHORITY ANCHOR",
+     "kind": "reach",
+     "to": "vault-gate",
+     "label": "Descend to the Anchor",
+     "music": "descent_to_anchor",
+     "open": [],
+     "close": [],
+     "stage": "shaft"
+    },
+    {
+     "id": "A124F",
+     "title": "The Pale Architect's Authority Avatar",
+     "location": "THE ORIGINAL AUTHORITY ANCHOR",
+     "kind": "boss",
+     "boss": "124-the-authority-avatar",
+     "boss_name": "The Pale Architect's Authority Avatar",
+     "label": "Defeat the Authority Avatar",
+     "music": "authority_avatar",
+     "open": [
+      "A124_069",
+      "A124_070"
+     ],
+     "close": [
+      "A124_071",
+      "A124_072",
+      "A124_073",
+      "A124_074"
+     ],
+     "radio": [
+      "A124_075",
+      "A124_076",
+      "A124_077",
+      "A124_078",
+      "A124_079",
+      "A124_080"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A124G",
+     "title": "The Pale Architect's Withdrawal",
+     "location": "THE ORIGINAL AUTHORITY ANCHOR",
+     "kind": "cutscene",
+     "music": "architect_withdrawal",
+     "open": [
+      "A124_081",
+      "A124_082",
+      "A124_083",
+      "A124_084",
+      "A124_085",
+      "A124_086",
+      "A124_087",
+      "A124_088",
+      "A124_089",
+      "A124_090",
+      "A124_091",
+      "A124_092",
+      "A124_093",
+      "A124_094",
+      "A124_095",
+      "A124_096",
+      "A124_097",
+      "A124_098",
+      "A124_099",
+      "A124_100"
+     ],
+     "close": [],
+     "stage": "void"
+    },
+    {
+     "id": "A124H",
+     "title": "The Dominion's Decision",
+     "location": "THE ASSEMBLY CITADEL",
+     "kind": "cutscene",
+     "music": "dominions_decision",
+     "open": [
+      "A124_101",
+      "A124_102",
+      "A124_103",
+      "A124_104",
+      "A124_105",
+      "A124_106",
+      "A124_107",
+      "A124_108",
+      "A124_109",
+      "A124_110",
+      "A124_111",
+      "A124_112",
+      "A124_113"
+     ],
+     "close": [],
+     "stage": "palace"
+    },
+    {
+     "id": "A124I",
+     "title": "The Dominion of the Unnamed",
+     "location": "THE UNRECORDED CITY",
+     "kind": "cutscene",
+     "music": "chapter_10_ending",
+     "open": [
+      "A124_114",
+      "A124_115",
+      "A124_116",
+      "A124_117",
+      "A124_118",
+      "A124_119",
+      "A124_120",
+      "A124_121",
+      "A124_122",
+      "A124_123",
+      "A124_124",
+      "A124_125",
+      "A124_126"
+     ],
+     "close": [],
+     "stage": "market"
+    }
+   ]
+  },
+  {
+   "id": "125",
+   "title": "The Separation Record",
+   "region": "Dominion of the Unnamed — the First Boundary Archive",
+   "world": "wastelands",
+   "beat": "Investigation / archive puzzle / combat / boss / revelation",
+   "chapter": [
+    11,
+    "Beyond the Mandate"
+   ],
+   "chapters": [
+    {
+     "id": "A125A",
+     "title": "A Question Older Than the Dominion",
+     "location": "THE ASSEMBLY CITADEL — THE REVIEW CHAMBER",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "question_older",
+     "open": [
+      "A125_001",
+      "A125_002",
+      "A125_003",
+      "A125_004",
+      "A125_005",
+      "A125_006",
+      "A125_007",
+      "A125_008",
+      "A125_009",
+      "A125_010",
+      "A125_011",
+      "A125_012",
+      "A125_013",
+      "A125_014",
+      "A125_015",
+      "A125_016"
+     ],
+     "close": [],
+     "stage": "palace"
+    },
+    {
+     "id": "A125B",
+     "title": "The First Boundary Archive",
+     "location": "THE FIRST BOUNDARY ARCHIVE",
+     "kind": "reach",
+     "to": "vault-gate",
+     "label": "Enter the First Boundary Archive",
+     "music": "first_boundary_archive",
+     "open": [],
+     "close": [
+      "A125_017",
+      "A125_018",
+      "A125_019",
+      "A125_020",
+      "A125_021"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A125C",
+     "title": "Restore the Original Testimony",
+     "location": "THE FIRST BOUNDARY ARCHIVE",
+     "kind": "hack",
+     "amount": 4,
+     "label": "Restore the four testimony chambers",
+     "music": "original_testimony",
+     "open": [],
+     "close": [
+      "A125_022",
+      "A125_023",
+      "A125_024"
+     ],
+     "radio": [
+      "A125_025",
+      "A125_026",
+      "A125_027",
+      "A125_028",
+      "A125_029",
+      "A125_030",
+      "A125_031",
+      "A125_032",
+      "A125_033",
+      "A125_034",
+      "A125_035",
+      "A125_036"
+     ],
+     "stage": "observatory"
+    },
+    {
+     "id": "A125D",
+     "title": "Archive Recovery Units",
+     "location": "THE FIRST BOUNDARY ARCHIVE",
+     "kind": "kills",
+     "amount": 9,
+     "to": "wl-crater",
+     "label": "Stop the archive recovery units",
+     "music": "archive_recovery_units",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A125_037",
+      "A125_038",
+      "A125_039",
+      "A125_040"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A125E",
+     "title": "The Separation Was Not an Exile",
+     "location": "THE FIRST BOUNDARY ARCHIVE",
+     "kind": "cutscene",
+     "music": "not_an_exile",
+     "open": [
+      "A125_041",
+      "A125_042",
+      "A125_043",
+      "A125_044",
+      "A125_045",
+      "A125_046",
+      "A125_047",
+      "A125_048",
+      "A125_049",
+      "A125_050",
+      "A125_051",
+      "A125_052",
+      "A125_053",
+      "A125_054",
+      "A125_055"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A125F",
+     "title": "The First Seal Keeper",
+     "location": "THE FIRST BOUNDARY ARCHIVE — THE SEAL CHAMBER",
+     "kind": "boss",
+     "boss": "125-the-first-seal-keeper",
+     "boss_name": "The First Seal Keeper",
+     "label": "Defeat the First Seal Keeper",
+     "music": "first_seal_keeper_125",
+     "open": [],
+     "close": [
+      "A125_056"
+     ],
+     "radio": [
+      "A125_057",
+      "A125_058",
+      "A125_059"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A125G",
+     "title": "The First Seal",
+     "location": "THE FIRST BOUNDARY ARCHIVE",
+     "kind": "cutscene",
+     "music": "the_first_seal_125",
+     "open": [
+      "A125_060",
+      "A125_061",
+      "A125_062",
+      "A125_063",
+      "A125_064",
+      "A125_065"
+     ],
+     "close": [],
+     "stage": "void"
+    }
+   ]
+  },
+  {
+   "id": "126",
+   "title": "The First Seal",
+   "region": "The First Seal — ancient terrestrial authority site",
+   "world": "wastelands",
+   "beat": "Expedition / traversal / seal puzzle / combat / boss",
+   "chapter": [
+    11,
+    "Beyond the Mandate"
+   ],
+   "chapters": [
+    {
+     "id": "A126A",
+     "title": "The Land Before the Seal",
+     "location": "THE REMOTE LANDS AROUND THE FIRST SEAL",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "land_before_seal",
+     "open": [
+      "A126_001",
+      "A126_002",
+      "A126_003",
+      "A126_004",
+      "A126_005",
+      "A126_006",
+      "A126_007",
+      "A126_008",
+      "A126_009",
+      "A126_010",
+      "A126_011",
+      "A126_012",
+      "A126_013",
+      "A126_014"
+     ],
+     "close": [],
+     "stage": "desert_road"
+    },
+    {
+     "id": "A126B",
+     "title": "The Road to the Seal",
+     "location": "THE REMOTE LANDS AROUND THE FIRST SEAL",
+     "kind": "reach",
+     "to": "wl-crater",
+     "label": "Cross the land to the First Seal",
+     "music": "road_to_seal",
+     "open": [],
+     "close": [],
+     "stage": "desert_road"
+    },
+    {
+     "id": "A126C",
+     "title": "Restore the Seal's Historical Interface",
+     "location": "THE FIRST SEAL",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Restore the agreement, maintenance and review records",
+     "music": "seal_interface",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A126_015",
+      "A126_016",
+      "A126_017",
+      "A126_018",
+      "A126_019"
+     ],
+     "stage": "observatory"
+    },
+    {
+     "id": "A126D",
+     "title": "The Original Conditions",
+     "location": "THE FIRST SEAL",
+     "kind": "cutscene",
+     "music": "original_conditions",
+     "open": [
+      "A126_020",
+      "A126_021",
+      "A126_022",
+      "A126_023",
+      "A126_024",
+      "A126_025",
+      "A126_026",
+      "A126_027"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A126E",
+     "title": "Unauthorized Investigators",
+     "location": "THE FIRST SEAL",
+     "kind": "survive",
+     "amount": 75,
+     "label": "Stop the unauthorized investigators",
+     "music": "unauthorized_investigators",
+     "open": [],
+     "close": [
+      "A126_028",
+      "A126_029",
+      "A126_030",
+      "A126_031",
+      "A126_032",
+      "A126_033"
+     ],
+     "radio": [
+      "A126_034",
+      "A126_035",
+      "A126_036",
+      "A126_037",
+      "A126_038"
+     ],
+     "stage": "battlefield"
+    },
+    {
+     "id": "A126F",
+     "title": "The First Seal Keeper",
+     "location": "THE FIRST SEAL — THE KEEPER'S RING",
+     "kind": "boss",
+     "boss": "126-the-first-seal-keeper",
+     "boss_name": "The First Seal Keeper",
+     "label": "Defeat the First Seal Keeper",
+     "music": "first_seal_keeper_126",
+     "open": [],
+     "close": [
+      "A126_039",
+      "A126_040",
+      "A126_041",
+      "A126_042",
+      "A126_043"
+     ],
+     "radio": [
+      "A126_044",
+      "A126_045",
+      "A126_046",
+      "A126_047",
+      "A126_048",
+      "A126_049",
+      "A126_050"
+     ],
+     "stage": "shaft"
+    },
+    {
+     "id": "A126G",
+     "title": "The Missing Condition",
+     "location": "THE FIRST SEAL",
+     "kind": "cutscene",
+     "music": "missing_condition",
+     "open": [
+      "A126_051",
+      "A126_052",
+      "A126_053",
+      "A126_054",
+      "A126_055",
+      "A126_056",
+      "A126_057",
+      "A126_058",
+      "A126_059",
+      "A126_060",
+      "A126_061"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A126H",
+     "title": "The Other Side's Right",
+     "location": "THE FIRST SEAL",
+     "kind": "cutscene",
+     "music": "other_sides_right",
+     "open": [
+      "A126_062",
+      "A126_063",
+      "A126_064",
+      "A126_065",
+      "A126_066",
+      "A126_067",
+      "A126_068",
+      "A126_069",
+      "A126_070",
+      "A126_071",
+      "A126_072"
+     ],
+     "close": [],
+     "stage": "void"
+    }
+   ]
+  },
+  {
+   "id": "127",
+   "title": "The Second Witness",
+   "region": "The Second Witness Chamber — the shared settlement",
+   "world": "wastelands",
+   "beat": "Investigation / reconstruction puzzle / combat / boss / revelation",
+   "chapter": [
+    11,
+    "Beyond the Mandate"
+   ],
+   "chapters": [
+    {
+     "id": "A127A",
+     "title": "A History That Was Never Ours",
+     "location": "THE SECOND WITNESS CHAMBER",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "history_never_ours",
+     "open": [
+      "A127_001",
+      "A127_002",
+      "A127_003",
+      "A127_004",
+      "A127_005",
+      "A127_006",
+      "A127_007",
+      "A127_008",
+      "A127_009",
+      "A127_010",
+      "A127_011",
+      "A127_012"
+     ],
+     "close": [],
+     "stage": "village"
+    },
+    {
+     "id": "A127B",
+     "title": "The Shared Settlement",
+     "location": "THE SHARED SETTLEMENT",
+     "kind": "trace",
+     "to": "vault-gate",
+     "label": "Search the four districts of the shared settlement",
+     "music": "shared_settlement",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A127_013",
+      "A127_014",
+      "A127_015",
+      "A127_016"
+     ],
+     "stage": "village"
+    },
+    {
+     "id": "A127C",
+     "title": "Historical Reconstruction",
+     "location": "THE SHARED SETTLEMENT — THE WITNESS VAULT",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Reconcile the two records of the same event",
+     "music": "historical_reconstruction",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A127_017",
+      "A127_018",
+      "A127_019",
+      "A127_020"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A127D",
+     "title": "The First Intact Testimony",
+     "location": "THE WITNESS VAULT",
+     "kind": "cutscene",
+     "music": "first_intact_testimony",
+     "open": [
+      "A127_021",
+      "A127_022",
+      "A127_023",
+      "A127_024",
+      "A127_025",
+      "A127_026",
+      "A127_027",
+      "A127_028",
+      "A127_029"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A127E",
+     "title": "The Silenced Record",
+     "location": "THE WITNESS VAULT",
+     "kind": "survive",
+     "amount": 75,
+     "label": "Protect the witness records",
+     "music": "silenced_record",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A127_030",
+      "A127_031",
+      "A127_032",
+      "A127_033",
+      "A127_034"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A127F",
+     "title": "The Redaction Commander",
+     "location": "THE WITNESS VAULT",
+     "kind": "boss",
+     "boss": "127-the-redaction-commander",
+     "boss_name": "The Redaction Commander",
+     "label": "Defeat the Redaction Commander",
+     "music": "redaction_commander",
+     "open": [],
+     "close": [
+      "A127_035",
+      "A127_036",
+      "A127_037",
+      "A127_038",
+      "A127_039",
+      "A127_040",
+      "A127_041"
+     ],
+     "radio": [
+      "A127_042",
+      "A127_043",
+      "A127_044"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A127G",
+     "title": "The Interrupted Testimony",
+     "location": "THE WITNESS VAULT",
+     "kind": "cutscene",
+     "music": "interrupted_testimony",
+     "open": [
+      "A127_045",
+      "A127_046",
+      "A127_047",
+      "A127_048",
+      "A127_049",
+      "A127_050",
+      "A127_051",
+      "A127_052",
+      "A127_053",
+      "A127_054",
+      "A127_055"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A127H",
+     "title": "The Second Communication Channel",
+     "location": "THE COMMUNICATION HALL",
+     "kind": "cutscene",
+     "music": "second_channel",
+     "open": [
+      "A127_056",
+      "A127_057",
+      "A127_058",
+      "A127_059",
+      "A127_060",
+      "A127_061",
+      "A127_062",
+      "A127_063",
+      "A127_064",
+      "A127_065",
+      "A127_066",
+      "A127_067",
+      "A127_068",
+      "A127_069",
+      "A127_070",
+      "A127_071",
+      "A127_072",
+      "A127_073",
+      "A127_074"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A127I",
+     "title": "The History Between Us",
+     "location": "THE SHARED SETTLEMENT",
+     "kind": "cutscene",
+     "music": "history_between_us",
+     "open": [
+      "A127_075",
+      "A127_076",
+      "A127_077",
+      "A127_078",
+      "A127_079",
+      "A127_080",
+      "A127_081",
+      "A127_082",
+      "A127_083",
+      "A127_084",
+      "A127_085",
+      "A127_086",
+      "A127_087"
      ],
      "close": [],
      "stage": "market"
@@ -55146,6 +55972,2106 @@
    "mission": "123",
    "speaker": "UNKNOWN PERSON",
    "text": "I never stopped."
+  },
+  {
+   "id": "A124_001",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "I haven't spoken as a candidate in a very long time."
+  },
+  {
+   "id": "A124_002",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "You don't have to become one again."
+  },
+  {
+   "id": "A124_003",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "That's the first sensible thing anyone has said about succession in years."
+  },
+  {
+   "id": "A124_004",
+   "mission": "124",
+   "speaker": "NOVA",
+   "text": "You maintained a private record of the Dominion's authority changes."
+  },
+  {
+   "id": "A124_005",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Every change I could observe. Every order that exceeded the original mandate. Every person removed from the network."
+  },
+  {
+   "id": "A124_006",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "You knew the Pale Architect was still active."
+  },
+  {
+   "id": "A124_007",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "I knew something was acting under the continuation designation. I did not know how much of the original authority network it controlled."
+  },
+  {
+   "id": "A124_008",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "Why didn't you return?"
+  },
+  {
+   "id": "A124_009",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Because the moment my identity became public, I would stop being a person and become a position."
+  },
+  {
+   "id": "A124_010",
+   "mission": "124",
+   "speaker": "SERA NAHL",
+   "text": "And the people here would have become evidence."
+  },
+  {
+   "id": "A124_011",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "The Dominion needs to hear what happened. But it also needs to hear from the people it erased."
+  },
+  {
+   "id": "A124_012",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "Then we bring the evidence to the assembly."
+  },
+  {
+   "id": "A124_013",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Not privately. Not behind another sealed door."
+  },
+  {
+   "id": "A124_014",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "Publicly."
+  },
+  {
+   "id": "A124_015",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Publicly."
+  },
+  {
+   "id": "A124_016",
+   "mission": "124",
+   "speaker": "NOVA",
+   "text": "Multiple unauthorized authority signals are converging on the Unrecorded City's access network."
+  },
+  {
+   "id": "A124_017",
+   "mission": "124",
+   "speaker": "SERA NAHL",
+   "text": "They found us."
+  },
+  {
+   "id": "A124_018",
+   "mission": "124",
+   "speaker": "NOVA",
+   "text": "Yes. The Pale Architect is attempting to isolate the city."
+  },
+  {
+   "id": "A124_019",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "I spent years protecting the right to make this decision."
+  },
+  {
+   "id": "A124_020",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "I will not let it be made for me."
+  },
+  {
+   "id": "A124_021",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "You've done this before."
+  },
+  {
+   "id": "A124_022",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Authority was never my only responsibility."
+  },
+  {
+   "id": "A124_023",
+   "mission": "124",
+   "speaker": "KAEL",
+   "text": "You could have stayed behind."
+  },
+  {
+   "id": "A124_024",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "And left everyone else to defend a decision that concerns me?"
+  },
+  {
+   "id": "A124_025",
+   "mission": "124",
+   "speaker": "KAEL",
+   "text": "Fair enough."
+  },
+  {
+   "id": "A124_026",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "Still willing to face the assembly?"
+  },
+  {
+   "id": "A124_027",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "More than ever."
+  },
+  {
+   "id": "A124_028",
+   "mission": "124",
+   "speaker": "KAEL",
+   "text": "My units are securing the eastern district. Keep the transit station operational."
+  },
+  {
+   "id": "A124_029",
+   "mission": "124",
+   "speaker": "SERA NAHL",
+   "text": "We have families trapped near the lower access route."
+  },
+  {
+   "id": "A124_030",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "I'm moving."
+  },
+  {
+   "id": "A124_031",
+   "mission": "124",
+   "speaker": "NOVA",
+   "text": "An Archive Suppressor is approaching Maelin's location."
+  },
+  {
+   "id": "A124_032",
+   "mission": "124",
+   "speaker": "MAELIN",
+   "text": "I can protect the records, but I cannot protect the entire archive alone."
+  },
+  {
+   "id": "A124_033",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "Hold your position. I'm coming."
+  },
+  {
+   "id": "A124_034",
+   "mission": "124",
+   "speaker": "NAMELESS REGENT",
+   "text": "Emergency authority was granted to me when succession failed. I accepted it as a temporary responsibility."
+  },
+  {
+   "id": "A124_035",
+   "mission": "124",
+   "speaker": "NAMELESS REGENT",
+   "text": "That responsibility was continued after I withdrew my designation. Orders were issued in my name. People were removed from our records. Review was obstructed."
+  },
+  {
+   "id": "A124_036",
+   "mission": "124",
+   "speaker": "NAMELESS REGENT",
+   "text": "I cannot undo what happened by denying it."
+  },
+  {
+   "id": "A124_037",
+   "mission": "124",
+   "speaker": "REPRESENTATIVE",
+   "text": "Are you relinquishing authority?"
+  },
+  {
+   "id": "A124_038",
+   "mission": "124",
+   "speaker": "NAMELESS REGENT",
+   "text": "I am returning it to the process that should have governed it."
+  },
+  {
+   "id": "A124_039",
+   "mission": "124",
+   "speaker": "MAELIN",
+   "text": "These are the original assembly instructions. They establish that maintenance of the boundary was conditional, reversible, and subject to independent review."
+  },
+  {
+   "id": "A124_040",
+   "mission": "124",
+   "speaker": "ORIGINAL ASSEMBLY RECORDING",
+   "text": "The authority to maintain separation shall never become the authority to prohibit its review."
+  },
+  {
+   "id": "A124_041",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "I was selected under that agreement."
+  },
+  {
+   "id": "A124_042",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "I accepted the position. I accepted its limits. I accepted the right of the people to challenge my decisions."
+  },
+  {
+   "id": "A124_043",
+   "mission": "124",
+   "speaker": "REPRESENTATIVE",
+   "text": "Will you resume your position?"
+  },
+  {
+   "id": "A124_044",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Not without a new review."
+  },
+  {
+   "id": "A124_045",
+   "mission": "124",
+   "speaker": "REPRESENTATIVE",
+   "text": "But your appointment remains valid."
+  },
+  {
+   "id": "A124_046",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Legitimacy is not an excuse to avoid accountability."
+  },
+  {
+   "id": "A124_047",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "The people who were erased must be heard. The emergency measures must be examined. The original succession must be reviewed against what has happened since."
+  },
+  {
+   "id": "A124_048",
+   "mission": "124",
+   "speaker": "REPRESENTATIVE",
+   "text": "And if the Dominion asks you to serve again?"
+  },
+  {
+   "id": "A124_049",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Then I will decide."
+  },
+  {
+   "id": "A124_050",
+   "mission": "124",
+   "speaker": "PALE ARCHITECT",
+   "text": "This proceeding is unauthorized."
+  },
+  {
+   "id": "A124_051",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "Independent review is active. You no longer control it."
+  },
+  {
+   "id": "A124_052",
+   "mission": "124",
+   "speaker": "PALE ARCHITECT",
+   "text": "Independent review cannot preserve the boundary."
+  },
+  {
+   "id": "A124_053",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "It was never designed to preserve it. It was designed to preserve the right to question those who do."
+  },
+  {
+   "id": "A124_054",
+   "mission": "124",
+   "speaker": "PALE ARCHITECT",
+   "text": "Your succession was interrupted because you refused to acknowledge the conditions necessary for continuation."
+  },
+  {
+   "id": "A124_055",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "I refused to surrender every limit placed upon authority."
+  },
+  {
+   "id": "A124_056",
+   "mission": "124",
+   "speaker": "PALE ARCHITECT",
+   "text": "And yet the boundary remains because I acted."
+  },
+  {
+   "id": "A124_057",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "You also erased people."
+  },
+  {
+   "id": "A124_058",
+   "mission": "124",
+   "speaker": "PALE ARCHITECT",
+   "text": "I separated them from an incompatible authority system."
+  },
+  {
+   "id": "A124_059",
+   "mission": "124",
+   "speaker": "MAELIN",
+   "text": "Without their consent."
+  },
+  {
+   "id": "A124_060",
+   "mission": "124",
+   "speaker": "PALE ARCHITECT",
+   "text": "Consent was not available."
+  },
+  {
+   "id": "A124_061",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Then authority should have been limited, not expanded."
+  },
+  {
+   "id": "A124_062",
+   "mission": "124",
+   "speaker": "PALE ARCHITECT",
+   "text": "You have restored uncertainty to a structure that depends upon stability."
+  },
+  {
+   "id": "A124_063",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "Stability without accountability isn't stability."
+  },
+  {
+   "id": "A124_064",
+   "mission": "124",
+   "speaker": "NOVA",
+   "text": "The Pale Architect is withdrawing its local command structure toward the Original Authority Anchor."
+  },
+  {
+   "id": "A124_065",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "Can it restart the Exile Protocol?"
+  },
+  {
+   "id": "A124_066",
+   "mission": "124",
+   "speaker": "NOVA",
+   "text": "Not through the authorization channel we disabled. However, it may attempt to establish another continuation designation."
+  },
+  {
+   "id": "A124_067",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "If it reaches the Anchor's emergency command layer, it could invalidate the assembly proceedings."
+  },
+  {
+   "id": "A124_068",
+   "mission": "124",
+   "speaker": "KAEL",
+   "text": "Then we stop it there."
+  },
+  {
+   "id": "A124_069",
+   "mission": "124",
+   "speaker": "PALE ARCHITECT",
+   "text": "You are dismantling the system that preserved this civilization."
+  },
+  {
+   "id": "A124_070",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "I'm dismantling your control of it."
+  },
+  {
+   "id": "A124_071",
+   "mission": "124",
+   "speaker": "PALE ARCHITECT",
+   "text": "You believe you have restored freedom."
+  },
+  {
+   "id": "A124_072",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "We restored the right to choose."
+  },
+  {
+   "id": "A124_073",
+   "mission": "124",
+   "speaker": "PALE ARCHITECT",
+   "text": "Then choose. Preserve the boundary, or surrender the conditions that maintain it."
+  },
+  {
+   "id": "A124_074",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "Those aren't the only choices."
+  },
+  {
+   "id": "A124_075",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "The original conditions remain in force."
+  },
+  {
+   "id": "A124_076",
+   "mission": "124",
+   "speaker": "NAMELESS REGENT",
+   "text": "My emergency designation has been withdrawn."
+  },
+  {
+   "id": "A124_077",
+   "mission": "124",
+   "speaker": "MAELIN",
+   "text": "The witness records are authenticated."
+  },
+  {
+   "id": "A124_078",
+   "mission": "124",
+   "speaker": "NOVA",
+   "text": "External authorization is being rejected."
+  },
+  {
+   "id": "A124_079",
+   "mission": "124",
+   "speaker": "PALE ARCHITECT",
+   "text": "You cannot govern through disagreement."
+  },
+  {
+   "id": "A124_080",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Disagreement is not the failure of governance."
+  },
+  {
+   "id": "A124_081",
+   "mission": "124",
+   "speaker": "NOVA",
+   "text": "The local avatar is disabled. The Pale Architect is withdrawing from the Dominion's authority network."
+  },
+  {
+   "id": "A124_082",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "Can we stop it?"
+  },
+  {
+   "id": "A124_083",
+   "mission": "124",
+   "speaker": "NOVA",
+   "text": "Not without interfering with the wider network. We do not know what consequences that would have."
+  },
+  {
+   "id": "A124_084",
+   "mission": "124",
+   "speaker": "PALE ARCHITECT",
+   "text": "You have reclaimed your local authority."
+  },
+  {
+   "id": "A124_085",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "Who are you?"
+  },
+  {
+   "id": "A124_086",
+   "mission": "124",
+   "speaker": "PALE ARCHITECT",
+   "text": "Someone who remained when others could no longer remain."
+  },
+  {
+   "id": "A124_087",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "What does that mean?"
+  },
+  {
+   "id": "A124_088",
+   "mission": "124",
+   "speaker": "PALE ARCHITECT",
+   "text": "You have not yet discovered what was separated."
+  },
+  {
+   "id": "A124_089",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "You're running."
+  },
+  {
+   "id": "A124_090",
+   "mission": "124",
+   "speaker": "PALE ARCHITECT",
+   "text": "No. I am withdrawing from a decision that no longer belongs to me."
+  },
+  {
+   "id": "A124_091",
+   "mission": "124",
+   "speaker": "PALE ARCHITECT",
+   "text": "When your review is complete, ask why the boundary still holds without me."
+  },
+  {
+   "id": "A124_092",
+   "mission": "124",
+   "speaker": "NOVA",
+   "text": "Boundary maintenance remains stable."
+  },
+  {
+   "id": "A124_093",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "Independent review?"
+  },
+  {
+   "id": "A124_094",
+   "mission": "124",
+   "speaker": "NOVA",
+   "text": "Active."
+  },
+  {
+   "id": "A124_095",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "Exile Protocol?"
+  },
+  {
+   "id": "A124_096",
+   "mission": "124",
+   "speaker": "NOVA",
+   "text": "Inactive."
+  },
+  {
+   "id": "A124_097",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "And the external network?"
+  },
+  {
+   "id": "A124_098",
+   "mission": "124",
+   "speaker": "NOVA",
+   "text": "Still present. Its destinations remain unidentified."
+  },
+  {
+   "id": "A124_099",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "Then we're not finished."
+  },
+  {
+   "id": "A124_100",
+   "mission": "124",
+   "speaker": "NOVA",
+   "text": "No. But the Dominion can continue without its decisions being made for it."
+  },
+  {
+   "id": "A124_101",
+   "mission": "124",
+   "speaker": "ASSEMBLY REPRESENTATIVE",
+   "text": "The original succession remains legitimate. Will you accept restoration of your position?"
+  },
+  {
+   "id": "A124_102",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "I will accept a temporary responsibility under renewed conditions."
+  },
+  {
+   "id": "A124_103",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Independent review will remain active. No identity will be removed without legitimate investigation. Emergency authority will expire unless independently renewed."
+  },
+  {
+   "id": "A124_104",
+   "mission": "124",
+   "speaker": "MAELIN",
+   "text": "And the people who were erased must participate in the restoration process."
+  },
+  {
+   "id": "A124_105",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Agreed."
+  },
+  {
+   "id": "A124_106",
+   "mission": "124",
+   "speaker": "NAMELESS REGENT",
+   "text": "Then my responsibility ends."
+  },
+  {
+   "id": "A124_107",
+   "mission": "124",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Your responsibility changes. You will answer for the actions taken under your designation."
+  },
+  {
+   "id": "A124_108",
+   "mission": "124",
+   "speaker": "NAMELESS REGENT",
+   "text": "As I should."
+  },
+  {
+   "id": "A124_109",
+   "mission": "124",
+   "speaker": "NOVA",
+   "text": "The appointment has been authenticated under the original restrictions."
+  },
+  {
+   "id": "A124_110",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "They chose to serve."
+  },
+  {
+   "id": "A124_111",
+   "mission": "124",
+   "speaker": "NOVA",
+   "text": "Yes. And retained the right to withdraw."
+  },
+  {
+   "id": "A124_112",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "That's different."
+  },
+  {
+   "id": "A124_113",
+   "mission": "124",
+   "speaker": "NOVA",
+   "text": "It is."
+  },
+  {
+   "id": "A124_114",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "We found the people they erased. We found the authority they hid."
+  },
+  {
+   "id": "A124_115",
+   "mission": "124",
+   "speaker": "NOVA",
+   "text": "And restored the process that was meant to prevent it."
+  },
+  {
+   "id": "A124_116",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "But the Pale Architect is still out there."
+  },
+  {
+   "id": "A124_117",
+   "mission": "124",
+   "speaker": "NOVA",
+   "text": "Yes."
+  },
+  {
+   "id": "A124_118",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "It said something was separated."
+  },
+  {
+   "id": "A124_119",
+   "mission": "124",
+   "speaker": "NOVA",
+   "text": "The original records confirm separation. They do not establish the complete nature of what was separated."
+  },
+  {
+   "id": "A124_120",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "Can we trace the external network?"
+  },
+  {
+   "id": "A124_121",
+   "mission": "124",
+   "speaker": "NOVA",
+   "text": "Not yet. The local connection was deliberately severed."
+  },
+  {
+   "id": "A124_122",
+   "mission": "124",
+   "speaker": "PLAYER",
+   "text": "Then we follow what remains."
+  },
+  {
+   "id": "A124_123",
+   "mission": "124",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Local authority has been reclaimed."
+  },
+  {
+   "id": "A124_124",
+   "mission": "124",
+   "speaker": "SECOND UNKNOWN VOICE",
+   "text": "And the boundary?"
+  },
+  {
+   "id": "A124_125",
+   "mission": "124",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Maintained."
+  },
+  {
+   "id": "A124_126",
+   "mission": "124",
+   "speaker": "SECOND UNKNOWN VOICE",
+   "text": "Then the original question remains unanswered."
+  },
+  {
+   "id": "A125_001",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "The Pale Architect's local authority has been disconnected for eighteen hours."
+  },
+  {
+   "id": "A125_002",
+   "mission": "125",
+   "speaker": "PLAYER",
+   "text": "And the boundary hasn't changed?"
+  },
+  {
+   "id": "A125_003",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "Correct. Its maintenance pattern remains consistent."
+  },
+  {
+   "id": "A125_004",
+   "mission": "125",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Then the continuation designation was never the foundation of the boundary."
+  },
+  {
+   "id": "A125_005",
+   "mission": "125",
+   "speaker": "PLAYER",
+   "text": "It was using something that already existed."
+  },
+  {
+   "id": "A125_006",
+   "mission": "125",
+   "speaker": "MAELIN",
+   "text": "The oldest Dominion histories describe the boundary as an agreement. But none explain the circumstances that made the agreement necessary."
+  },
+  {
+   "id": "A125_007",
+   "mission": "125",
+   "speaker": "THE LAST UNNAMED",
+   "text": "This record predates the original assembly."
+  },
+  {
+   "id": "A125_008",
+   "mission": "125",
+   "speaker": "PLAYER",
+   "text": "Why wasn't it in the succession chamber?"
+  },
+  {
+   "id": "A125_009",
+   "mission": "125",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Because it was not part of the succession. It was part of the separation itself."
+  },
+  {
+   "id": "A125_010",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "There is an active archive beneath the western foundations of the Dominion."
+  },
+  {
+   "id": "A125_011",
+   "mission": "125",
+   "speaker": "MAELIN",
+   "text": "The First Boundary Archive."
+  },
+  {
+   "id": "A125_012",
+   "mission": "125",
+   "speaker": "PLAYER",
+   "text": "Can we access it?"
+  },
+  {
+   "id": "A125_013",
+   "mission": "125",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Independent review gives us the right to investigate. It does not guarantee the archive will answer."
+  },
+  {
+   "id": "A125_014",
+   "mission": "125",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Whatever you find, remember the distinction."
+  },
+  {
+   "id": "A125_015",
+   "mission": "125",
+   "speaker": "PLAYER",
+   "text": "Between what?"
+  },
+  {
+   "id": "A125_016",
+   "mission": "125",
+   "speaker": "THE LAST UNNAMED",
+   "text": "What our ancestors chose to separate and what they were capable of separating."
+  },
+  {
+   "id": "A125_017",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "These structures are older than the Dominion's recorded architecture."
+  },
+  {
+   "id": "A125_018",
+   "mission": "125",
+   "speaker": "PLAYER",
+   "text": "How much older?"
+  },
+  {
+   "id": "A125_019",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "The archive does not provide a reliable chronology yet."
+  },
+  {
+   "id": "A125_020",
+   "mission": "125",
+   "speaker": "PLAYER",
+   "text": "But it was built here."
+  },
+  {
+   "id": "A125_021",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "Yes. This structure belongs to the planet. Its wider connections remain unknown."
+  },
+  {
+   "id": "A125_022",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "The sixth testimony was removed after the original boundary agreement."
+  },
+  {
+   "id": "A125_023",
+   "mission": "125",
+   "speaker": "PLAYER",
+   "text": "By the Pale Architect?"
+  },
+  {
+   "id": "A125_024",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "The record does not identify the responsible authority."
+  },
+  {
+   "id": "A125_025",
+   "mission": "125",
+   "speaker": "PLAYER",
+   "text": "They weren't isolated civilizations."
+  },
+  {
+   "id": "A125_026",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "The evidence indicates communication between multiple populations."
+  },
+  {
+   "id": "A125_027",
+   "mission": "125",
+   "speaker": "PLAYER",
+   "text": "Across the planet?"
+  },
+  {
+   "id": "A125_028",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "Possibly. The record does not establish the geographic limits."
+  },
+  {
+   "id": "A125_029",
+   "mission": "125",
+   "speaker": "WITNESS ONE",
+   "text": "Separation is necessary until the condition is understood."
+  },
+  {
+   "id": "A125_030",
+   "mission": "125",
+   "speaker": "WITNESS TWO",
+   "text": "Separation will become permanent if we cannot review it."
+  },
+  {
+   "id": "A125_031",
+   "mission": "125",
+   "speaker": "WITNESS THREE",
+   "text": "We have not established whether separation addresses the cause."
+  },
+  {
+   "id": "A125_032",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "The original disagreement was not simply about whether to separate."
+  },
+  {
+   "id": "A125_033",
+   "mission": "125",
+   "speaker": "PLAYER",
+   "text": "It was about whether separation would solve anything."
+  },
+  {
+   "id": "A125_034",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "The first system failed because its continuation depended on a single authority."
+  },
+  {
+   "id": "A125_035",
+   "mission": "125",
+   "speaker": "PLAYER",
+   "text": "That's why they created the assembly."
+  },
+  {
+   "id": "A125_036",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "That is consistent with the evidence."
+  },
+  {
+   "id": "A125_037",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "The guardians are not attempting to erase the records."
+  },
+  {
+   "id": "A125_038",
+   "mission": "125",
+   "speaker": "PLAYER",
+   "text": "They're protecting them from us."
+  },
+  {
+   "id": "A125_039",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "More precisely, they are responding to an incomplete authorization sequence."
+  },
+  {
+   "id": "A125_040",
+   "mission": "125",
+   "speaker": "PLAYER",
+   "text": "Then we restore the sequence."
+  },
+  {
+   "id": "A125_041",
+   "mission": "125",
+   "speaker": "ORIGINAL ASSEMBLY MEMBER",
+   "text": "We have agreed to establish the separation under temporary conditions."
+  },
+  {
+   "id": "A125_042",
+   "mission": "125",
+   "speaker": "SECOND ASSEMBLY MEMBER",
+   "text": "And the populations beyond the boundary?"
+  },
+  {
+   "id": "A125_043",
+   "mission": "125",
+   "speaker": "FIRST ASSEMBLY MEMBER",
+   "text": "They retain their own authority."
+  },
+  {
+   "id": "A125_044",
+   "mission": "125",
+   "speaker": "THIRD ASSEMBLY MEMBER",
+   "text": "Then this is not an expulsion."
+  },
+  {
+   "id": "A125_045",
+   "mission": "125",
+   "speaker": "FIRST ASSEMBLY MEMBER",
+   "text": "No. It is a suspension of direct connection."
+  },
+  {
+   "id": "A125_046",
+   "mission": "125",
+   "speaker": "PLAYER",
+   "text": "They didn't separate themselves from empty territory."
+  },
+  {
+   "id": "A125_047",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "No. The record indicates that another population existed beyond the boundary."
+  },
+  {
+   "id": "A125_048",
+   "mission": "125",
+   "speaker": "PLAYER",
+   "text": "A civilization?"
+  },
+  {
+   "id": "A125_049",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "Possibly multiple populations. Their identities remain unknown."
+  },
+  {
+   "id": "A125_050",
+   "mission": "125",
+   "speaker": "SECOND ASSEMBLY MEMBER",
+   "text": "Who speaks for them?"
+  },
+  {
+   "id": "A125_051",
+   "mission": "125",
+   "speaker": "UNKNOWN HISTORICAL VOICE",
+   "text": "We do not require you to speak for us."
+  },
+  {
+   "id": "A125_052",
+   "mission": "125",
+   "speaker": "PLAYER",
+   "text": "They were part of the decision."
+  },
+  {
+   "id": "A125_053",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "The surviving testimony suggests participation. It does not establish unanimous agreement."
+  },
+  {
+   "id": "A125_054",
+   "mission": "125",
+   "speaker": "PLAYER",
+   "text": "And someone removed the record of what happened next."
+  },
+  {
+   "id": "A125_055",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "Yes."
+  },
+  {
+   "id": "A125_056",
+   "mission": "125",
+   "speaker": "FIRST SEAL KEEPER",
+   "text": "Investigation authorized. Alteration prohibited."
+  },
+  {
+   "id": "A125_057",
+   "mission": "125",
+   "speaker": "FIRST SEAL KEEPER",
+   "text": "Original separation conditions protected."
+  },
+  {
+   "id": "A125_058",
+   "mission": "125",
+   "speaker": "PLAYER",
+   "text": "We're not changing them."
+  },
+  {
+   "id": "A125_059",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "It cannot distinguish investigation from alteration."
+  },
+  {
+   "id": "A125_060",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "The First Seal is a terrestrial authority structure."
+  },
+  {
+   "id": "A125_061",
+   "mission": "125",
+   "speaker": "PLAYER",
+   "text": "Does it control the boundary?"
+  },
+  {
+   "id": "A125_062",
+   "mission": "125",
+   "speaker": "NOVA",
+   "text": "The record identifies it as part of the original separation agreement. Its precise function remains unknown."
+  },
+  {
+   "id": "A125_063",
+   "mission": "125",
+   "speaker": "PLAYER",
+   "text": "Then that's where we go next."
+  },
+  {
+   "id": "A125_064",
+   "mission": "125",
+   "speaker": "UNKNOWN HISTORICAL VOICE",
+   "text": "If the separation is ever reviewed, preserve the voices of both sides."
+  },
+  {
+   "id": "A125_065",
+   "mission": "125",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Then our history has been incomplete from the beginning."
+  },
+  {
+   "id": "A126_001",
+   "mission": "126",
+   "speaker": "AREN",
+   "text": "No Dominion settlement has been established here in generations."
+  },
+  {
+   "id": "A126_002",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "Why?"
+  },
+  {
+   "id": "A126_003",
+   "mission": "126",
+   "speaker": "AREN",
+   "text": "The official explanation was environmental instability. The unofficial explanation was that people heard things coming from the mountains."
+  },
+  {
+   "id": "A126_004",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "What kind of things?"
+  },
+  {
+   "id": "A126_005",
+   "mission": "126",
+   "speaker": "AREN",
+   "text": "Voices. Machinery. Sometimes both."
+  },
+  {
+   "id": "A126_006",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "The First Seal is approximately eight hundred meters beneath the central formation."
+  },
+  {
+   "id": "A126_007",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "Any active authority signals?"
+  },
+  {
+   "id": "A126_008",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "One. It is weak, but continuous."
+  },
+  {
+   "id": "A126_009",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "The Pale Architect?"
+  },
+  {
+   "id": "A126_010",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "The signal does not match its local authorization pattern."
+  },
+  {
+   "id": "A126_011",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "This symbol was in the First Boundary Archive."
+  },
+  {
+   "id": "A126_012",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "Yes. It appears to represent a relationship that existed before separation."
+  },
+  {
+   "id": "A126_013",
+   "mission": "126",
+   "speaker": "AREN",
+   "text": "Tell me that's normal."
+  },
+  {
+   "id": "A126_014",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "I have no evidence that it is."
+  },
+  {
+   "id": "A126_015",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "The Seal is not a single lock."
+  },
+  {
+   "id": "A126_016",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "What is it?"
+  },
+  {
+   "id": "A126_017",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "A record of three responsibilities. Agreement, maintenance, and review."
+  },
+  {
+   "id": "A126_018",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "Someone disconnected the review mechanism."
+  },
+  {
+   "id": "A126_019",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "Yes. The agreement and maintenance systems remain active."
+  },
+  {
+   "id": "A126_020",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "The Dominion restored its right to review. What about the other side?"
+  },
+  {
+   "id": "A126_021",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "The record indicates that they possessed an equivalent right."
+  },
+  {
+   "id": "A126_022",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "Can they still use it?"
+  },
+  {
+   "id": "A126_023",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "I cannot determine that."
+  },
+  {
+   "id": "A126_024",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "And the missing condition?"
+  },
+  {
+   "id": "A126_025",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "It concerns the circumstances under which separation may be reconsidered. The exact language is unavailable."
+  },
+  {
+   "id": "A126_026",
+   "mission": "126",
+   "speaker": "AREN",
+   "text": "Someone has spent a very long time making sure we only understand half the agreement."
+  },
+  {
+   "id": "A126_027",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "Then we find the other half."
+  },
+  {
+   "id": "A126_028",
+   "mission": "126",
+   "speaker": "UNKNOWN OPERATIVE",
+   "text": "First Seal review restored. Historical conditions are becoming visible."
+  },
+  {
+   "id": "A126_029",
+   "mission": "126",
+   "speaker": "UNKNOWN AUTHORITY",
+   "text": "Maintain observation. Do not initiate boundary alteration."
+  },
+  {
+   "id": "A126_030",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "They knew we were coming."
+  },
+  {
+   "id": "A126_031",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "Yes. More importantly, they were instructed not to alter the boundary."
+  },
+  {
+   "id": "A126_032",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "So whoever sent them doesn't want it opened."
+  },
+  {
+   "id": "A126_033",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "At least not through this intervention."
+  },
+  {
+   "id": "A126_034",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "They are extracting historical data."
+  },
+  {
+   "id": "A126_035",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "Who are they?"
+  },
+  {
+   "id": "A126_036",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "Their authorization signature is unknown."
+  },
+  {
+   "id": "A126_037",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "Architect?"
+  },
+  {
+   "id": "A126_038",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "Possibly affiliated. Not confirmed."
+  },
+  {
+   "id": "A126_039",
+   "mission": "126",
+   "speaker": "FIRST SEAL KEEPER",
+   "text": "Agreement preserved. Maintenance preserved. Review incomplete."
+  },
+  {
+   "id": "A126_040",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "Who removed the review history?"
+  },
+  {
+   "id": "A126_041",
+   "mission": "126",
+   "speaker": "FIRST SEAL KEEPER",
+   "text": "Authorization record unavailable."
+  },
+  {
+   "id": "A126_042",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "Who issued the conflicting command?"
+  },
+  {
+   "id": "A126_043",
+   "mission": "126",
+   "speaker": "FIRST SEAL KEEPER",
+   "text": "External designation... unverified."
+  },
+  {
+   "id": "A126_044",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "The Keeper is interpreting our investigation as a threat to continued separation."
+  },
+  {
+   "id": "A126_045",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "Can we prove otherwise?"
+  },
+  {
+   "id": "A126_046",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "Yes. The review mechanism is responding to our restored authorization."
+  },
+  {
+   "id": "A126_047",
+   "mission": "126",
+   "speaker": "FIRST SEAL KEEPER",
+   "text": "Review request authenticated."
+  },
+  {
+   "id": "A126_048",
+   "mission": "126",
+   "speaker": "UNKNOWN SIGNAL",
+   "text": "Maintain historical restrictions."
+  },
+  {
+   "id": "A126_049",
+   "mission": "126",
+   "speaker": "FIRST SEAL KEEPER",
+   "text": "Conflicting instruction."
+  },
+  {
+   "id": "A126_050",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "Someone is attempting to suppress the review record remotely."
+  },
+  {
+   "id": "A126_051",
+   "mission": "126",
+   "speaker": "RECOVERED CONDITION",
+   "text": "Separation may be reconsidered only when..."
+  },
+  {
+   "id": "A126_052",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "Can you recover it?"
+  },
+  {
+   "id": "A126_053",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "Not from this Seal. The missing information was transferred into another historical structure."
+  },
+  {
+   "id": "A126_054",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "The record points to a terrestrial site designated as the Second Witness Chamber."
+  },
+  {
+   "id": "A126_055",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "Another seal?"
+  },
+  {
+   "id": "A126_056",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "Not necessarily. This location appears to preserve testimony rather than maintenance authority."
+  },
+  {
+   "id": "A126_057",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "There is a structural similarity."
+  },
+  {
+   "id": "A126_058",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "So it was the Architect."
+  },
+  {
+   "id": "A126_059",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "Not necessarily. The signals may share a common authority system."
+  },
+  {
+   "id": "A126_060",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "Meaning someone else could be using the same network."
+  },
+  {
+   "id": "A126_061",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "Yes."
+  },
+  {
+   "id": "A126_062",
+   "mission": "126",
+   "speaker": "THE LAST UNNAMED",
+   "text": "We restored our review process, but the original agreement recognized two independent populations."
+  },
+  {
+   "id": "A126_063",
+   "mission": "126",
+   "speaker": "MAELIN",
+   "text": "And both had the right to question the separation."
+  },
+  {
+   "id": "A126_064",
+   "mission": "126",
+   "speaker": "SERA NAHL",
+   "text": "If the other population still exists, why haven't they contacted us?"
+  },
+  {
+   "id": "A126_065",
+   "mission": "126",
+   "speaker": "NOVA",
+   "text": "There are several possibilities. They may be unable to communicate, unwilling to communicate, or unaware that our review process has been restored."
+  },
+  {
+   "id": "A126_066",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "Or someone is preventing the communication."
+  },
+  {
+   "id": "A126_067",
+   "mission": "126",
+   "speaker": "THE LAST UNNAMED",
+   "text": "We cannot make a legitimate decision about the boundary using only our own testimony."
+  },
+  {
+   "id": "A126_068",
+   "mission": "126",
+   "speaker": "PLAYER",
+   "text": "Then we recover theirs."
+  },
+  {
+   "id": "A126_069",
+   "mission": "126",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Independent review detected."
+  },
+  {
+   "id": "A126_070",
+   "mission": "126",
+   "speaker": "SECOND UNKNOWN VOICE",
+   "text": "Has the agreement changed?"
+  },
+  {
+   "id": "A126_071",
+   "mission": "126",
+   "speaker": "UNKNOWN VOICE",
+   "text": "No."
+  },
+  {
+   "id": "A126_072",
+   "mission": "126",
+   "speaker": "SECOND UNKNOWN VOICE",
+   "text": "Then maintain the original conditions."
+  },
+  {
+   "id": "A127_001",
+   "mission": "127",
+   "speaker": "MAELIN",
+   "text": "The First Seal preserved the agreement. The Second Witness Chamber preserves the testimony behind it."
+  },
+  {
+   "id": "A127_002",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "Why separate the testimony from the agreement?"
+  },
+  {
+   "id": "A127_003",
+   "mission": "127",
+   "speaker": "THE LAST UNNAMED",
+   "text": "So no government could control both."
+  },
+  {
+   "id": "A127_004",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "That didn't stop someone from hiding them."
+  },
+  {
+   "id": "A127_005",
+   "mission": "127",
+   "speaker": "THE LAST UNNAMED",
+   "text": "No. But it made it harder to erase everything."
+  },
+  {
+   "id": "A127_006",
+   "mission": "127",
+   "speaker": "SERA NAHL",
+   "text": "They know we're investigating."
+  },
+  {
+   "id": "A127_007",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "Can we send a response?"
+  },
+  {
+   "id": "A127_008",
+   "mission": "127",
+   "speaker": "NOVA",
+   "text": "The receiving channel remains inaccessible."
+  },
+  {
+   "id": "A127_009",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "Keep trying."
+  },
+  {
+   "id": "A127_010",
+   "mission": "127",
+   "speaker": "NOVA",
+   "text": "I will preserve the signal without modifying its authorization."
+  },
+  {
+   "id": "A127_011",
+   "mission": "127",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Whatever you find, don't interpret their silence as agreement."
+  },
+  {
+   "id": "A127_012",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "I won't."
+  },
+  {
+   "id": "A127_013",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "This wasn't just a diplomatic facility."
+  },
+  {
+   "id": "A127_014",
+   "mission": "127",
+   "speaker": "NOVA",
+   "text": "Correct. It supported a permanent civilian population."
+  },
+  {
+   "id": "A127_015",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "They lived together."
+  },
+  {
+   "id": "A127_016",
+   "mission": "127",
+   "speaker": "NOVA",
+   "text": "For an extended period. The exact duration remains unavailable."
+  },
+  {
+   "id": "A127_017",
+   "mission": "127",
+   "speaker": "NOVA",
+   "text": "These two records describe the same event differently."
+  },
+  {
+   "id": "A127_018",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "Which one is true?"
+  },
+  {
+   "id": "A127_019",
+   "mission": "127",
+   "speaker": "NOVA",
+   "text": "The first is a direct witness statement. The second was written after separation."
+  },
+  {
+   "id": "A127_020",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "Use the original."
+  },
+  {
+   "id": "A127_021",
+   "mission": "127",
+   "speaker": "FIRST WITNESS",
+   "text": "We did not agree because we trusted the proposed separation."
+  },
+  {
+   "id": "A127_022",
+   "mission": "127",
+   "speaker": "FIRST WITNESS",
+   "text": "We agreed because we believed we could review it."
+  },
+  {
+   "id": "A127_023",
+   "mission": "127",
+   "speaker": "FIRST WITNESS",
+   "text": "We believed that if the condition changed, we could return to the discussion."
+  },
+  {
+   "id": "A127_024",
+   "mission": "127",
+   "speaker": "FIRST WITNESS",
+   "text": "Those who maintain the boundary must never become those who decide whether it should remain."
+  },
+  {
+   "id": "A127_025",
+   "mission": "127",
+   "speaker": "SECOND WITNESS",
+   "text": "Our population accepts temporary separation."
+  },
+  {
+   "id": "A127_026",
+   "mission": "127",
+   "speaker": "SECOND WITNESS",
+   "text": "But we do not surrender our history, our independence, or our right to question the decision."
+  },
+  {
+   "id": "A127_027",
+   "mission": "127",
+   "speaker": "SECOND WITNESS",
+   "text": "Record our agreement exactly as spoken."
+  },
+  {
+   "id": "A127_028",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "They knew this could become permanent."
+  },
+  {
+   "id": "A127_029",
+   "mission": "127",
+   "speaker": "NOVA",
+   "text": "Yes. They attempted to prevent that outcome through independent oversight."
+  },
+  {
+   "id": "A127_030",
+   "mission": "127",
+   "speaker": "NOVA",
+   "text": "The guardians were responding to corrupted authorization."
+  },
+  {
+   "id": "A127_031",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "Can we restore their recognition system?"
+  },
+  {
+   "id": "A127_032",
+   "mission": "127",
+   "speaker": "NOVA",
+   "text": "Yes. Destroy the suppression relays."
+  },
+  {
+   "id": "A127_033",
+   "mission": "127",
+   "speaker": "AREN",
+   "text": "Didn't expect the old machines to be fighting on our side."
+  },
+  {
+   "id": "A127_034",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "They're protecting the testimony. Same as us."
+  },
+  {
+   "id": "A127_035",
+   "mission": "127",
+   "speaker": "NOVA",
+   "text": "It is attempting to redirect the witness records."
+  },
+  {
+   "id": "A127_036",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "Can we trace the destination?"
+  },
+  {
+   "id": "A127_037",
+   "mission": "127",
+   "speaker": "NOVA",
+   "text": "Only if the transmission remains active long enough."
+  },
+  {
+   "id": "A127_038",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "Who sent you?"
+  },
+  {
+   "id": "A127_039",
+   "mission": "127",
+   "speaker": "COMMANDER",
+   "text": "You think the boundary is keeping something away from you."
+  },
+  {
+   "id": "A127_040",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "Isn't it?"
+  },
+  {
+   "id": "A127_041",
+   "mission": "127",
+   "speaker": "COMMANDER",
+   "text": "You still haven't asked what it was meant to protect."
+  },
+  {
+   "id": "A127_042",
+   "mission": "127",
+   "speaker": "COMMANDER",
+   "text": "These records are no longer relevant."
+  },
+  {
+   "id": "A127_043",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "Then why are you trying so hard to destroy them?"
+  },
+  {
+   "id": "A127_044",
+   "mission": "127",
+   "speaker": "COMMANDER",
+   "text": "Because you don't understand what they preserve."
+  },
+  {
+   "id": "A127_045",
+   "mission": "127",
+   "speaker": "UNKNOWN REPRESENTATIVE",
+   "text": "We are treating separation as a solution to something we do not understand."
+  },
+  {
+   "id": "A127_046",
+   "mission": "127",
+   "speaker": "OPPOSING REPRESENTATIVE",
+   "text": "Then what alternative do you propose?"
+  },
+  {
+   "id": "A127_047",
+   "mission": "127",
+   "speaker": "UNKNOWN REPRESENTATIVE",
+   "text": "Independent investigation. Shared observation. No permanent authority until the cause is established."
+  },
+  {
+   "id": "A127_048",
+   "mission": "127",
+   "speaker": "THIRD REPRESENTATIVE",
+   "text": "There is not enough time."
+  },
+  {
+   "id": "A127_049",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "NOVA, stop the recording."
+  },
+  {
+   "id": "A127_050",
+   "mission": "127",
+   "speaker": "NOVA",
+   "text": "The recording has been modified, but not recently."
+  },
+  {
+   "id": "A127_051",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "Can you identify when?"
+  },
+  {
+   "id": "A127_052",
+   "mission": "127",
+   "speaker": "NOVA",
+   "text": "After the original separation. Before the Dominion's modern succession system."
+  },
+  {
+   "id": "A127_053",
+   "mission": "127",
+   "speaker": "FINAL WITNESS",
+   "text": "If this testimony is ever recovered, understand this."
+  },
+  {
+   "id": "A127_054",
+   "mission": "127",
+   "speaker": "FINAL WITNESS",
+   "text": "The boundary was not created because our populations were enemies."
+  },
+  {
+   "id": "A127_055",
+   "mission": "127",
+   "speaker": "FINAL WITNESS",
+   "text": "It was created because something was happening between us that neither population could explain."
+  },
+  {
+   "id": "A127_056",
+   "mission": "127",
+   "speaker": "NOVA",
+   "text": "I have recovered a partial destination signature."
+  },
+  {
+   "id": "A127_057",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "Can you send a message?"
+  },
+  {
+   "id": "A127_058",
+   "mission": "127",
+   "speaker": "NOVA",
+   "text": "I can attempt a limited transmission. I cannot guarantee reception."
+  },
+  {
+   "id": "A127_059",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "Send this."
+  },
+  {
+   "id": "A127_060",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "This is an independent investigator acting under restored review authority."
+  },
+  {
+   "id": "A127_061",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "We have recovered part of the original agreement."
+  },
+  {
+   "id": "A127_062",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "We are not requesting access or attempting to alter the boundary."
+  },
+  {
+   "id": "A127_063",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "We want to understand what happened."
+  },
+  {
+   "id": "A127_064",
+   "mission": "127",
+   "speaker": "AREN",
+   "text": "Think anyone heard that?"
+  },
+  {
+   "id": "A127_065",
+   "mission": "127",
+   "speaker": "NOVA",
+   "text": "I cannot confirm reception."
+  },
+  {
+   "id": "A127_066",
+   "mission": "127",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Message received."
+  },
+  {
+   "id": "A127_067",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "Identify yourself."
+  },
+  {
+   "id": "A127_068",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "Are you one of the original populations?"
+  },
+  {
+   "id": "A127_069",
+   "mission": "127",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Your review authority is recognized."
+  },
+  {
+   "id": "A127_070",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "Then answer the question."
+  },
+  {
+   "id": "A127_071",
+   "mission": "127",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Not through this channel."
+  },
+  {
+   "id": "A127_072",
+   "mission": "127",
+   "speaker": "NOVA",
+   "text": "The transmission originated through an authority route outside our current mapped network."
+  },
+  {
+   "id": "A127_073",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "Can you determine where?"
+  },
+  {
+   "id": "A127_074",
+   "mission": "127",
+   "speaker": "NOVA",
+   "text": "No. The route's physical destination remains unconfirmed."
+  },
+  {
+   "id": "A127_075",
+   "mission": "127",
+   "speaker": "MAELIN",
+   "text": "This confirms that the original agreement was conditional."
+  },
+  {
+   "id": "A127_076",
+   "mission": "127",
+   "speaker": "THE LAST UNNAMED",
+   "text": "And that both populations questioned it before accepting it."
+  },
+  {
+   "id": "A127_077",
+   "mission": "127",
+   "speaker": "SERA NAHL",
+   "text": "But they still accepted it."
+  },
+  {
+   "id": "A127_078",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "Because they thought they could change it later."
+  },
+  {
+   "id": "A127_079",
+   "mission": "127",
+   "speaker": "THE LAST UNNAMED",
+   "text": "And we lost the ability to ask."
+  },
+  {
+   "id": "A127_080",
+   "mission": "127",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Then someone still remembers the agreement."
+  },
+  {
+   "id": "A127_081",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "They wouldn't tell me who they were."
+  },
+  {
+   "id": "A127_082",
+   "mission": "127",
+   "speaker": "MAELIN",
+   "text": "Perhaps they are waiting to see what we do with the truth."
+  },
+  {
+   "id": "A127_083",
+   "mission": "127",
+   "speaker": "NOVA",
+   "text": "The witness referred to a shared investigation facility."
+  },
+  {
+   "id": "A127_084",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "Location?"
+  },
+  {
+   "id": "A127_085",
+   "mission": "127",
+   "speaker": "NOVA",
+   "text": "An ancient terrestrial research complex. Designation: The Convergence Site."
+  },
+  {
+   "id": "A127_086",
+   "mission": "127",
+   "speaker": "THE LAST UNNAMED",
+   "text": "That would be where both populations studied the condition before separation."
+  },
+  {
+   "id": "A127_087",
+   "mission": "127",
+   "speaker": "PLAYER",
+   "text": "Then that's where we find out what they were afraid of."
   }
  ]
 }

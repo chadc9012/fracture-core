@@ -1388,6 +1388,179 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 - **Direction (your script):** The Person Without a Position
 - **Prompt:** Mysterious cinematic exploration music, the person without a position in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, glassy synth textures, low strings, slow, curious, loopable
 
+## Mission 124 — The Dominion's Choice
+
+### last_unnamed_speaks — The Last Unnamed Speaks
+- **File:** `godot-world-fracture/audio/score/m124/last_unnamed_speaks.ogg`
+- **Direction (your script):** A largescale orchestral action theme begins with urgent strings and deep percussion. As the Operator moves between districts, the music shifts into faster rhythmic patterns. When civilian routes are secured, the score briefly introduces a hopeful version of the Dominion theme before returning to combat.
+- **Prompt:** Mysterious cinematic exploration music, the last unnamed speaks in Unrecorded City, Assembly Citadel, Original Authority Anchor, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_unrecorded_city — Defend the Unrecorded City
+- **File:** `godot-world-fracture/audio/score/m124/defend_unrecorded_city.ogg`
+- **Direction (your script):** A largescale orchestral action theme begins with urgent strings and deep percussion. As the Operator moves between districts, the music shifts into faster rhythmic patterns. When civilian routes are secured, the score briefly introduces a hopeful version of the Dominion theme before returning to combat.
+- **Prompt:** Driving hybrid orchestral combat music, defend the unrecorded city in Unrecorded City, Assembly Citadel, Original Authority Anchor, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### public_assembly — The Public Assembly
+- **File:** `godot-world-fracture/audio/score/m124/public_assembly.ogg`
+- **Direction (your script):** A largescale orchestral action theme begins with urgent strings and deep percussion. As the Operator moves between districts, the music shifts into faster rhythmic patterns. When civilian routes are secured, the score briefly introduces a hopeful version of the Dominion theme before returning to combat.
+- **Prompt:** Mysterious cinematic exploration music, the public assembly in Unrecorded City, Assembly Citadel, Original Authority Anchor, glassy synth textures, low strings, slow, curious, loopable
+
+### final_intervention — The Pale Architect's Final Intervention
+- **File:** `godot-world-fracture/audio/score/m124/final_intervention.ogg`
+- **Direction (your script):** A largescale orchestral action theme begins with urgent strings and deep percussion. As the Operator moves between districts, the music shifts into faster rhythmic patterns. When civilian routes are secured, the score briefly introduces a hopeful version of the Dominion theme before returning to combat.
+- **Prompt:** Mysterious cinematic exploration music, the pale architect's final intervention in Unrecorded City, Assembly Citadel, Original Authority Anchor, glassy synth textures, low strings, slow, curious, loopable
+
+### descent_to_anchor — The Descent to the Anchor
+- **File:** `godot-world-fracture/audio/score/m124/descent_to_anchor.ogg`
+- **Direction (your script):** A largescale orchestral action theme begins with urgent strings and deep percussion. As the Operator moves between districts, the music shifts into faster rhythmic patterns. When civilian routes are secured, the score briefly introduces a hopeful version of the Dominion theme before returning to combat.
+- **Prompt:** Cinematic tension, the descent to the anchor in Unrecorded City, Assembly Citadel, Original Authority Anchor, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### authority_avatar — The Pale Architect's Authority Avatar
+- **File:** `godot-world-fracture/audio/score/m124/authority_avatar.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** A largescale orchestral action theme begins with urgent strings and deep percussion. As the Operator moves between districts, the music shifts into faster rhythmic patterns. When civilian routes are secured, the score briefly introduces a hopeful version of the Dominion theme before returning to combat.
+- **Prompt:** Epic cinematic boss battle music, the pale architect's authority avatar in Unrecorded City, Assembly Citadel, Original Authority Anchor, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### architect_withdrawal — The Pale Architect's Withdrawal
+- **File:** `godot-world-fracture/audio/score/m124/architect_withdrawal.ogg`
+- **Direction (your script):** A largescale orchestral action theme begins with urgent strings and deep percussion. As the Operator moves between districts, the music shifts into faster rhythmic patterns. When civilian routes are secured, the score briefly introduces a hopeful version of the Dominion theme before returning to combat.
+- **Prompt:** Mysterious cinematic exploration music, the pale architect's withdrawal in Unrecorded City, Assembly Citadel, Original Authority Anchor, glassy synth textures, low strings, slow, curious, loopable
+
+### dominions_decision — The Dominion's Decision
+- **File:** `godot-world-fracture/audio/score/m124/dominions_decision.ogg`
+- **Direction (your script):** A largescale orchestral action theme begins with urgent strings and deep percussion. As the Operator moves between districts, the music shifts into faster rhythmic patterns. When civilian routes are secured, the score briefly introduces a hopeful version of the Dominion theme before returning to combat.
+- **Prompt:** Mysterious cinematic exploration music, the dominion's decision in Unrecorded City, Assembly Citadel, Original Authority Anchor, glassy synth textures, low strings, slow, curious, loopable
+
+### chapter_10_ending — The Dominion of the Unnamed
+- **File:** `godot-world-fracture/audio/score/m124/chapter_10_ending.ogg`
+- **Direction (your script):** A largescale orchestral action theme begins with urgent strings and deep percussion. As the Operator moves between districts, the music shifts into faster rhythmic patterns. When civilian routes are secured, the score briefly introduces a hopeful version of the Dominion theme before returning to combat.
+- **Prompt:** Mysterious cinematic exploration music, the dominion of the unnamed in Unrecorded City, Assembly Citadel, Original Authority Anchor, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 125 — The Separation Record
+
+### question_older — A Question Older Than the Dominion
+- **File:** `godot-world-fracture/audio/score/m125/question_older.ogg`
+- **Direction (your script):** The encounter begins with ancient orchestral tension, deep percussion, and distant choir. The second phase introduces faster strings and heavy rhythmic impacts. When the original instruction returns, the music transitions into the sixnote assembly motif, finally completing its melodic phrase for the first time.
+- **Prompt:** Mysterious cinematic exploration music, a question older than the dominion in Dominion of the Unnamed — the First Boundary Archive, glassy synth textures, low strings, slow, curious, loopable
+
+### first_boundary_archive — The First Boundary Archive
+- **File:** `godot-world-fracture/audio/score/m125/first_boundary_archive.ogg`
+- **Direction (your script):** The encounter begins with ancient orchestral tension, deep percussion, and distant choir. The second phase introduces faster strings and heavy rhythmic impacts. When the original instruction returns, the music transitions into the sixnote assembly motif, finally completing its melodic phrase for the first time.
+- **Prompt:** Cinematic tension, the first boundary archive in Dominion of the Unnamed — the First Boundary Archive, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### original_testimony — Restore the Original Testimony
+- **File:** `godot-world-fracture/audio/score/m125/original_testimony.ogg`
+- **Direction (your script):** The encounter begins with ancient orchestral tension, deep percussion, and distant choir. The second phase introduces faster strings and heavy rhythmic impacts. When the original instruction returns, the music transitions into the sixnote assembly motif, finally completing its melodic phrase for the first time.
+- **Prompt:** Mysterious cinematic exploration music, restore the original testimony in Dominion of the Unnamed — the First Boundary Archive, glassy synth textures, low strings, slow, curious, loopable
+
+### archive_recovery_units — Archive Recovery Units
+- **File:** `godot-world-fracture/audio/score/m125/archive_recovery_units.ogg`
+- **Direction (your script):** The encounter begins with ancient orchestral tension, deep percussion, and distant choir. The second phase introduces faster strings and heavy rhythmic impacts. When the original instruction returns, the music transitions into the sixnote assembly motif, finally completing its melodic phrase for the first time.
+- **Prompt:** Driving hybrid orchestral combat music, archive recovery units in Dominion of the Unnamed — the First Boundary Archive, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### not_an_exile — The Separation Was Not an Exile
+- **File:** `godot-world-fracture/audio/score/m125/not_an_exile.ogg`
+- **Direction (your script):** The encounter begins with ancient orchestral tension, deep percussion, and distant choir. The second phase introduces faster strings and heavy rhythmic impacts. When the original instruction returns, the music transitions into the sixnote assembly motif, finally completing its melodic phrase for the first time.
+- **Prompt:** Mysterious cinematic exploration music, the separation was not an exile in Dominion of the Unnamed — the First Boundary Archive, glassy synth textures, low strings, slow, curious, loopable
+
+### first_seal_keeper_125 — The First Seal Keeper
+- **File:** `godot-world-fracture/audio/score/m125/first_seal_keeper_125.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The encounter begins with ancient orchestral tension, deep percussion, and distant choir. The second phase introduces faster strings and heavy rhythmic impacts. When the original instruction returns, the music transitions into the sixnote assembly motif, finally completing its melodic phrase for the first time.
+- **Prompt:** Epic cinematic boss battle music, the first seal keeper in Dominion of the Unnamed — the First Boundary Archive, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_first_seal_125 — The First Seal
+- **File:** `godot-world-fracture/audio/score/m125/the_first_seal_125.ogg`
+- **Direction (your script):** The encounter begins with ancient orchestral tension, deep percussion, and distant choir. The second phase introduces faster strings and heavy rhythmic impacts. When the original instruction returns, the music transitions into the sixnote assembly motif, finally completing its melodic phrase for the first time.
+- **Prompt:** Mysterious cinematic exploration music, the first seal in Dominion of the Unnamed — the First Boundary Archive, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 126 — The First Seal
+
+### land_before_seal — The Land Before the Seal
+- **File:** `godot-world-fracture/audio/score/m126/land_before_seal.ogg`
+- **Direction (your script):** The Land Before the Seal
+- **Prompt:** Mysterious cinematic exploration music, the land before the seal in The First Seal — ancient terrestrial authority site, glassy synth textures, low strings, slow, curious, loopable
+
+### road_to_seal — The Road to the Seal
+- **File:** `godot-world-fracture/audio/score/m126/road_to_seal.ogg`
+- **Direction (your script):** The Road to the Seal
+- **Prompt:** Cinematic tension, the road to the seal in The First Seal — ancient terrestrial authority site, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### seal_interface — Restore the Seal's Historical Interface
+- **File:** `godot-world-fracture/audio/score/m126/seal_interface.ogg`
+- **Direction (your script):** Restore the Seal's Historical Interface
+- **Prompt:** Mysterious cinematic exploration music, restore the seal's historical interface in The First Seal — ancient terrestrial authority site, glassy synth textures, low strings, slow, curious, loopable
+
+### original_conditions — The Original Conditions
+- **File:** `godot-world-fracture/audio/score/m126/original_conditions.ogg`
+- **Direction (your script):** The Original Conditions
+- **Prompt:** Mysterious cinematic exploration music, the original conditions in The First Seal — ancient terrestrial authority site, glassy synth textures, low strings, slow, curious, loopable
+
+### unauthorized_investigators — Unauthorized Investigators
+- **File:** `godot-world-fracture/audio/score/m126/unauthorized_investigators.ogg`
+- **Direction (your script):** Unauthorized Investigators
+- **Prompt:** Driving hybrid orchestral combat music, unauthorized investigators in The First Seal — ancient terrestrial authority site, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### first_seal_keeper_126 — The First Seal Keeper
+- **File:** `godot-world-fracture/audio/score/m126/first_seal_keeper_126.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The First Seal Keeper
+- **Prompt:** Epic cinematic boss battle music, the first seal keeper in The First Seal — ancient terrestrial authority site, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### missing_condition — The Missing Condition
+- **File:** `godot-world-fracture/audio/score/m126/missing_condition.ogg`
+- **Direction (your script):** The Missing Condition
+- **Prompt:** Mysterious cinematic exploration music, the missing condition in The First Seal — ancient terrestrial authority site, glassy synth textures, low strings, slow, curious, loopable
+
+### other_sides_right — The Other Side's Right
+- **File:** `godot-world-fracture/audio/score/m126/other_sides_right.ogg`
+- **Direction (your script):** The Other Side's Right
+- **Prompt:** Mysterious cinematic exploration music, the other side's right in The First Seal — ancient terrestrial authority site, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 127 — The Second Witness
+
+### history_never_ours — A History That Was Never Ours
+- **File:** `godot-world-fracture/audio/score/m127/history_never_ours.ogg`
+- **Direction (your script):** A History That Was Never Ours
+- **Prompt:** Mysterious cinematic exploration music, a history that was never ours in The Second Witness Chamber — the shared settlement, glassy synth textures, low strings, slow, curious, loopable
+
+### shared_settlement — The Shared Settlement
+- **File:** `godot-world-fracture/audio/score/m127/shared_settlement.ogg`
+- **Direction (your script):** The Shared Settlement
+- **Prompt:** Mysterious cinematic exploration music, the shared settlement in The Second Witness Chamber — the shared settlement, glassy synth textures, low strings, slow, curious, loopable
+
+### historical_reconstruction — Historical Reconstruction
+- **File:** `godot-world-fracture/audio/score/m127/historical_reconstruction.ogg`
+- **Direction (your script):** Historical Reconstruction
+- **Prompt:** Mysterious cinematic exploration music, historical reconstruction in The Second Witness Chamber — the shared settlement, glassy synth textures, low strings, slow, curious, loopable
+
+### first_intact_testimony — The First Intact Testimony
+- **File:** `godot-world-fracture/audio/score/m127/first_intact_testimony.ogg`
+- **Direction (your script):** The First Intact Testimony
+- **Prompt:** Mysterious cinematic exploration music, the first intact testimony in The Second Witness Chamber — the shared settlement, glassy synth textures, low strings, slow, curious, loopable
+
+### silenced_record — The Silenced Record
+- **File:** `godot-world-fracture/audio/score/m127/silenced_record.ogg`
+- **Direction (your script):** The Silenced Record
+- **Prompt:** Driving hybrid orchestral combat music, the silenced record in The Second Witness Chamber — the shared settlement, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### redaction_commander — The Redaction Commander
+- **File:** `godot-world-fracture/audio/score/m127/redaction_commander.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Redaction Commander
+- **Prompt:** Epic cinematic boss battle music, the redaction commander in The Second Witness Chamber — the shared settlement, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### interrupted_testimony — The Interrupted Testimony
+- **File:** `godot-world-fracture/audio/score/m127/interrupted_testimony.ogg`
+- **Direction (your script):** The Interrupted Testimony
+- **Prompt:** Mysterious cinematic exploration music, the interrupted testimony in The Second Witness Chamber — the shared settlement, glassy synth textures, low strings, slow, curious, loopable
+
+### second_channel — The Second Communication Channel
+- **File:** `godot-world-fracture/audio/score/m127/second_channel.ogg`
+- **Direction (your script):** The Second Communication Channel
+- **Prompt:** Mysterious cinematic exploration music, the second communication channel in The Second Witness Chamber — the shared settlement, glassy synth textures, low strings, slow, curious, loopable
+
+### history_between_us — The History Between Us
+- **File:** `godot-world-fracture/audio/score/m127/history_between_us.ogg`
+- **Direction (your script):** The History Between Us
+- **Prompt:** Mysterious cinematic exploration music, the history between us in The Second Witness Chamber — the shared settlement, glassy synth textures, low strings, slow, curious, loopable
+
 ## Mission 13 — The Silent Witness
 
 ### frozen_signal — The Frozen Signal
