@@ -83,6 +83,7 @@ func build(t: Track) -> void:
 	_ground()
 	_road()
 	_scenery()
+	_grass()
 	_checkpoints()
 	# the street championship's tracks: what the design's route passes (tunnels, bridges, the pit lane...)
 	if t.def.has("features"):
@@ -261,6 +262,7 @@ func _road() -> void:
 	var pillar := _mat(Color(0.45, 0.45, 0.48), 0.8)
 	var base := _base_y()
 	kit = road_material()
+	owner_road = owner_road_material()
 	var d0 := 0.0
 	while d0 < track.length:
 		var d1 := minf(d0 + CHUNK, track.length)
@@ -268,7 +270,9 @@ func _road() -> void:
 		var mesh := ArrayMesh.new()
 		var mid := track.at((d0 + d1) * 0.5)
 		node.position = Vector3(mid.x, 0, mid.z)
-		if env_id != "water" and kit:
+		if env_id != "water" and owner_road:
+			pass   # the owner's PathRoadBuilder lays the whole lap below
+		elif env_id != "water" and kit:
 			# one strip, shoulder to shoulder, in the kit's surface (its paint is drawn in the shader)
 			_strip(mesh, d0, d1, -w - 3.0, w + 3.0, 0.03, kit, mid, false, 0.0, Callable(), true)
 		elif env_id != "water":
@@ -279,7 +283,7 @@ func _road() -> void:
 			_strip(mesh, d0, d1, -w + 0.35, -w + 0.6, 0.05, paint, mid)
 			_strip(mesh, d0, d1, -0.12, 0.12, 0.05, paint, mid, true)
 		if env_id != "water":
-			if env_id == "circuit":
+			if env_id == "circuit" and not owner_road:
 				_strip(mesh, d0, d1, w, w + 1.2, 0.06, kerb_r, mid, true)
 				_strip(mesh, d0, d1, -w - 1.2, -w, 0.06, kerb_r, mid, true)
 			if env_id == "coast":
@@ -313,15 +317,103 @@ func _road() -> void:
 					add_child(mi)
 			d += 60.0
 		d0 = d1
+	if owner_road:
+		_owner_road()
 	if env_id == "water":
 		_buoys()
 	_road_dress()
+
+## the owner's road builder (scripts/world/path_road_builder.gd, Dec 6 17:07 + 17:20, as given) laying the lap: a Path3D
+## through the track's centre line, his deck in his road shader (UV.y in metres: tile_length_meters 1), his concrete curbs
+## in his building grime shader, his gravel shoulders. Race venues don't collide (the race reads the track), so his
+## collision rebuild is off here.
+var road_builder: Node3D
+func _owner_road() -> void:
+	var path: Path3D = preload("res://scripts/world/path_road_builder.gd").new()
+	var c := Curve3D.new()
+	c.bake_interval = 1.0
+	var d := 0.0
+	while d < track.length:
+		c.add_point(track.at(d) + Vector3(0, 0.03, 0))
+		d += SAMPLE
+	c.add_point(track.at(track.length if track.open() else 0.0) + Vector3(0, 0.03, 0))
+	path.curve = c
+	var mi := MeshInstance3D.new()
+	mi.name = "OwnerRoad"
+	path.add_child(mi)
+	add_child(path)
+	path.set("target_mesh_instance", mi)
+	path.set("road_material", owner_road)
+	path.set("curb_material", SeriesDress.grime_material("concrete"))
+	path.set("shoulder_material", _gravel())
+	path.set("road_width", track.width)
+	path.set("step_length", 1.5)
+	path.set("tile_length_meters", 1.0)
+	path.set("shoulder_width", 3.0)
+	path.set("auto_rebuild_collision", false)
+	path.call("build_road_mesh")
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	road_builder = path
+
+func _gravel() -> Material:
+	var m := StandardMaterial3D.new()
+	var base := "res://textures/pbr/gravel_road"
+	if ResourceLoader.exists(base + "_diff.jpg"):
+		m.albedo_texture = load(base + "_diff.jpg")
+		if ResourceLoader.exists(base + "_nor.jpg"):
+			m.normal_enabled = true
+			m.normal_texture = load(base + "_nor.jpg")
+		m.uv1_triplanar = true
+		m.uv1_world_triplanar = true
+		m.uv1_scale = Vector3.ONE * 0.4
+	else:
+		m.albedo_color = e().shoulder
+	m.roughness = 0.95
+	return m
 
 func _side(d: float) -> Vector3:
 	var f := track.dir_at(d)
 	return Vector3(f.z, 0, -f.x)
 
 var kit: Material
+var owner_road: Material
+## tests: -1 the renderer decides; 0 build the phone's look, 1 the computer's
+static var force_look := -1
+static func desktop() -> bool:
+	return RenderingServer.get_current_rendering_method() == "forward_plus" if force_look < 0 else force_look == 1
+
+## the owner's road shader (shaders/road_asphalt_markings.gdshader, Dec 6 17:07) on computers for the daylight tracks: real
+## asphalt grain (the Poly Haven asphalt normal), roughness that varies between the matte aggregate and the polished wheel
+## tracks, worn markings (his UV.x spans the road, UV.y is metres). Night tracks keep the kit's wet neon road; dirt keeps
+## its ruts.
+func owner_road_material() -> Material:
+	if not desktop() or bool(e().night):
+		return null
+	if not String(ROAD_STYLE.get(env_id, "")) in ["highway", "circuit", "coast", "mountain"]:
+		return null
+	var nor := "res://textures/pbr/asphalt_02_nor.jpg"
+	if not ResourceLoader.exists(nor):
+		return null
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://shaders/road_asphalt_markings.gdshader")
+	m.set_shader_parameter("asphalt_normal_tex", load(nor))
+	var fn := FastNoiseLite.new()
+	fn.frequency = 0.02
+	fn.fractal_octaves = 4
+	var nt := NoiseTexture2D.new()
+	nt.width = 512
+	nt.height = 512
+	nt.seamless = true
+	nt.noise = fn
+	m.set_shader_parameter("wear_noise_tex", nt)
+	# his parameters, tuned on the Mac shots: a mid-grey aggregate (0.14 read as black plastic), the grain ~1.5 m along
+	# (his UV.x fixes it at two tiles across), a deeper normal
+	m.set_shader_parameter("length_tile", 0.17)
+	m.set_shader_parameter("noise_scale", 0.5)
+	m.set_shader_parameter("asphalt_base_color", Color(0.23, 0.23, 0.24))
+	m.set_shader_parameter("worn_track_color", Color(0.17, 0.17, 0.18))
+	m.set_shader_parameter("normal_strength", 1.6)
+	return m
 
 ## the road kit's surface for this track (null for the desert's sand and the water lane): its style by environment, lanes
 ## to the width (a lane is ~3.6 m), wet at night, a lighter grey on the snow
@@ -417,7 +509,7 @@ func terrain_y(p: Vector3) -> float:
 
 ## a ribbon from `a` to `b` metres across the road (right positive), `dy` above it, between d0 and d1, relative to `org`;
 ## `dashed` leaves every other 8 m piece out; `drop` lowers the outer edge (a shore falling to the sea)
-func _strip(mesh: ArrayMesh, d0: float, d1: float, a: float, b: float, dy: float, mat: Material, org: Vector3, dashed := false, drop := 0.0, keep := Callable(), road_uv := false) -> void:
+func _strip(mesh: ArrayMesh, d0: float, d1: float, a: float, b: float, dy: float, mat: Material, org: Vector3, dashed := false, drop := 0.0, keep := Callable(), road_uv := false, unit_hw := 0.0) -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var d := d0
@@ -442,7 +534,9 @@ func _strip(mesh: ArrayMesh, d0: float, d1: float, a: float, b: float, dy: float
 			var p11 := c1 + s1 * b + Vector3(0, yb, 0) - off
 			st.set_normal(Vector3.UP)
 			# the road kit's UV: metres across from the centre line, metres along
-			var uvs := [Vector2(a, d), Vector2(b, d), Vector2(a, dn), Vector2(b, d), Vector2(b, dn), Vector2(a, dn)]
+			var ua := a if unit_hw <= 0.0 else (a + unit_hw) / (2.0 * unit_hw)
+			var ub := b if unit_hw <= 0.0 else (b + unit_hw) / (2.0 * unit_hw)
+			var uvs := [Vector2(ua, d), Vector2(ub, d), Vector2(ua, dn), Vector2(ub, d), Vector2(ub, dn), Vector2(ua, dn)]
 			var vs := [p00, p01, p10, p01, p11, p10]
 			for q in 6:
 				var v: Vector3 = vs[q]
@@ -452,6 +546,8 @@ func _strip(mesh: ArrayMesh, d0: float, d1: float, a: float, b: float, dy: float
 		d = dn
 		k += 1
 	if any:
+		if unit_hw > 0.0:
+			st.generate_tangents()
 		if mat is BaseMaterial3D:
 			(mat as BaseMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
 		st.set_material(mat)
@@ -567,6 +663,40 @@ func _scenery() -> void:
 		"water":
 			_scatter(_dune_mesh(Color(0.35, 0.55, 0.3)), 400.0, 120.0, 600.0, Vector3(80, 18, 60), Vector3(220, 50, 160))
 			_scatter(_palm_mesh(), 220.0, 60.0, 140.0, Vector3(1, 1, 1), Vector3(1.4, 1.6, 1.4))
+
+## real grass blades round the car on the grassy lands, on computers (the desktop renderer; owner, Dec 6: "best graphics
+## now"; the Mac shots showed bare smooth hills): scripts/vfx/grass_field.gd, kept off the road and the shoulders and off
+## the steep rock faces. Phones keep the ground texture alone.
+const GRASS := { "mountain": [Color(0.13, 0.16, 0.06), Color(0.56, 0.52, 0.26)], "circuit": [Color(0.1, 0.2, 0.06), Color(0.42, 0.56, 0.24)],
+	"forest": [Color(0.08, 0.16, 0.05), Color(0.32, 0.46, 0.18)], "highway": [Color(0.2, 0.2, 0.08), Color(0.66, 0.58, 0.3)] }
+var grass: Node
+var _grow_cache := {}
+
+func _grass() -> void:
+	if not GRASS.has(env_id) or not desktop() or not _flora_ok():
+		return
+	var g := preload("res://scripts/vfx/grass_field.gd").new()
+	add_child(g)
+	grass = g
+	var col: Array = GRASS[env_id]
+	g.setup(_grass_here, func(x: float, z: float) -> float: return terrain_y(Vector3(x, 0.0, z)) if env_id == "mountain" else _base_y() - 0.35, col[0], col[1])
+
+func _grass_here(x: float, z: float) -> bool:
+	var k := Vector2i(int(floor(x * 0.5)), int(floor(z * 0.5)))
+	if _grow_cache.has(k):
+		return _grow_cache[k]
+	var p := Vector3(x, 0.0, z)
+	var ok := float(track.nearest(p)[1]) > track.width * 0.5 + 2.2
+	if ok and env_id == "mountain":
+		# not on the rock faces: the slope over a metre each way
+		var h := terrain_y(p)
+		var sx := absf(terrain_y(p + Vector3(1.0, 0, 0)) - h)
+		var sz := absf(terrain_y(p + Vector3(0, 0, 1.0)) - h)
+		ok = maxf(sx, sz) < 0.75
+	if _grow_cache.size() > 200000:
+		_grow_cache.clear()
+	_grow_cache[k] = ok
+	return ok
 
 ## `mesh` every ~`every` metres, both sides, between `near` and `far` from the centre, scaled between lo..hi;
 ## never on the road (a lap that comes back near itself would put a tower on the other leg)
