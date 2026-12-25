@@ -1010,6 +1010,117 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 - **Direction (your script):** | Scene | Music | ||| | Assembly chamber opening | Monumental ancient choir and low strings | | Five positions restoration | Fivenote motif, each position adding a distinct orchestral layer | | Sixth position activation | Complete sixnote sequence, final note sustained but unresolved | | Assembly Arbiter introduction | Heavy brass and ceremonial percussion | | Boss phase transitions | Dynamic orch
 - **Prompt:** Mysterious cinematic exploration music, the record that survived in Dominion — The Unnamed Assembly, glassy synth textures, low strings, slow, curious, loopable
 
+## Mission 116 — The Null Expanse
+
+### null_expanse_departure — Departure
+- **File:** `godot-world-fracture/audio/score/m116/null_expanse_departure.ogg`
+- **Direction (your script):** Opening: Vast cinematic orchestral score with low strings and distant brass. Expanse traversal: Atmospheric strings, restrained percussion and environmental sound design. The score should create scale and isolation without becoming repetitive. Settlement discovery: Emotional orchestral theme with restrained piano and strings. Null Reaver combat: Aggressive hybrid percussion and distorted electroni
+- **Prompt:** Mysterious cinematic exploration music, departure in The Null Expanse — beyond Dominion territory, glassy synth textures, low strings, slow, curious, loopable
+
+### crossing_null — Crossing the Boundary
+- **File:** `godot-world-fracture/audio/score/m116/crossing_null.ogg`
+- **Direction (your script):** Opening: Vast cinematic orchestral score with low strings and distant brass. Expanse traversal: Atmospheric strings, restrained percussion and environmental sound design. The score should create scale and isolation without becoming repetitive. Settlement discovery: Emotional orchestral theme with restrained piano and strings. Null Reaver combat: Aggressive hybrid percussion and distorted electroni
+- **Prompt:** Cinematic tension, crossing the boundary in The Null Expanse — beyond Dominion territory, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### settlement_disappeared — The Settlement That Disappeared
+- **File:** `godot-world-fracture/audio/score/m116/settlement_disappeared.ogg`
+- **Direction (your script):** Opening: Vast cinematic orchestral score with low strings and distant brass. Expanse traversal: Atmospheric strings, restrained percussion and environmental sound design. The score should create scale and isolation without becoming repetitive. Settlement discovery: Emotional orchestral theme with restrained piano and strings. Null Reaver combat: Aggressive hybrid percussion and distorted electroni
+- **Prompt:** Mysterious cinematic exploration music, the settlement that disappeared in The Null Expanse — beyond Dominion territory, glassy synth textures, low strings, slow, curious, loopable
+
+### expanse_patrol — The Expanse Patrol
+- **File:** `godot-world-fracture/audio/score/m116/expanse_patrol.ogg`
+- **Direction (your script):** Opening: Vast cinematic orchestral score with low strings and distant brass. Expanse traversal: Atmospheric strings, restrained percussion and environmental sound design. The score should create scale and isolation without becoming repetitive. Settlement discovery: Emotional orchestral theme with restrained piano and strings. Null Reaver combat: Aggressive hybrid percussion and distorted electroni
+- **Prompt:** Driving hybrid orchestral combat music, the expanse patrol in The Null Expanse — beyond Dominion territory, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### road_beneath_road — The Road Beneath the Road
+- **File:** `godot-world-fracture/audio/score/m116/road_beneath_road.ogg`
+- **Direction (your script):** Opening: Vast cinematic orchestral score with low strings and distant brass. Expanse traversal: Atmospheric strings, restrained percussion and environmental sound design. The score should create scale and isolation without becoming repetitive. Settlement discovery: Emotional orchestral theme with restrained piano and strings. Null Reaver combat: Aggressive hybrid percussion and distorted electroni
+- **Prompt:** Mysterious cinematic exploration music, the road beneath the road in The Null Expanse — beyond Dominion territory, glassy synth textures, low strings, slow, curious, loopable
+
+### null_warden — The Null Warden
+- **File:** `godot-world-fracture/audio/score/m116/null_warden.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** Opening: Vast cinematic orchestral score with low strings and distant brass. Expanse traversal: Atmospheric strings, restrained percussion and environmental sound design. The score should create scale and isolation without becoming repetitive. Settlement discovery: Emotional orchestral theme with restrained piano and strings. Null Reaver combat: Aggressive hybrid percussion and distorted electroni
+- **Prompt:** Epic cinematic boss battle music, the null warden in The Null Expanse — beyond Dominion territory, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### signal_beneath_silence — The Signal Beneath the Silence
+- **File:** `godot-world-fracture/audio/score/m116/signal_beneath_silence.ogg`
+- **Direction (your script):** Opening: Vast cinematic orchestral score with low strings and distant brass. Expanse traversal: Atmospheric strings, restrained percussion and environmental sound design. The score should create scale and isolation without becoming repetitive. Settlement discovery: Emotional orchestral theme with restrained piano and strings. Null Reaver combat: Aggressive hybrid percussion and distorted electroni
+- **Prompt:** Dark minimal cinematic cue, the signal beneath the silence in The Null Expanse — beyond Dominion territory, low drone, distant brass, near silence, slow, ominous, loopable
+
+## Mission 117 — The City Without Records
+
+### city_without_name — A City Without a Name
+- **File:** `godot-world-fracture/audio/score/m117/city_without_name.ogg`
+- **Direction (your script):** City introduction: A warm orchestral and ambient hybrid theme, with human musical elements and restrained futuristic textures. Market exploration: Subtle regional instruments, environmental sound and a lively city ambience. Civic gathering: Intimate strings and piano with a restrained version of the sixthposition motif. Citywide attack: Dynamic orchestral combat score with heavy percussion and rap
+- **Prompt:** Mysterious cinematic exploration music, a city without a name in The city without records, glassy synth textures, low strings, slow, curious, loopable
+
+### entering_city — Entering the City
+- **File:** `godot-world-fracture/audio/score/m117/entering_city.ogg`
+- **Direction (your script):** City introduction: A warm orchestral and ambient hybrid theme, with human musical elements and restrained futuristic textures. Market exploration: Subtle regional instruments, environmental sound and a lively city ambience. Civic gathering: Intimate strings and piano with a restrained version of the sixthposition motif. Citywide attack: Dynamic orchestral combat score with heavy percussion and rap
+- **Prompt:** Cinematic tension, entering the city in The city without records, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### civic_gathering — The Civic Gathering
+- **File:** `godot-world-fracture/audio/score/m117/civic_gathering.ogg`
+- **Direction (your script):** City introduction: A warm orchestral and ambient hybrid theme, with human musical elements and restrained futuristic textures. Market exploration: Subtle regional instruments, environmental sound and a lively city ambience. Civic gathering: Intimate strings and piano with a restrained version of the sixthposition motif. Citywide attack: Dynamic orchestral combat score with heavy percussion and rap
+- **Prompt:** Mysterious cinematic exploration music, the civic gathering in The city without records, glassy synth textures, low strings, slow, curious, loopable
+
+### stolen_records — The Stolen Identity Records
+- **File:** `godot-world-fracture/audio/score/m117/stolen_records.ogg`
+- **Direction (your script):** City introduction: A warm orchestral and ambient hybrid theme, with human musical elements and restrained futuristic textures. Market exploration: Subtle regional instruments, environmental sound and a lively city ambience. Civic gathering: Intimate strings and piano with a restrained version of the sixthposition motif. Citywide attack: Dynamic orchestral combat score with heavy percussion and rap
+- **Prompt:** Driving hybrid orchestral combat music, the stolen identity records in The city without records, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### identity_collector — The Identity Collector
+- **File:** `godot-world-fracture/audio/score/m117/identity_collector.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** City introduction: A warm orchestral and ambient hybrid theme, with human musical elements and restrained futuristic textures. Market exploration: Subtle regional instruments, environmental sound and a lively city ambience. Civic gathering: Intimate strings and piano with a restrained version of the sixthposition motif. Citywide attack: Dynamic orchestral combat score with heavy percussion and rap
+- **Prompt:** Epic cinematic boss battle music, the identity collector in The city without records, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### truth_of_city — The Truth of the City
+- **File:** `godot-world-fracture/audio/score/m117/truth_of_city.ogg`
+- **Direction (your script):** City introduction: A warm orchestral and ambient hybrid theme, with human musical elements and restrained futuristic textures. Market exploration: Subtle regional instruments, environmental sound and a lively city ambience. Civic gathering: Intimate strings and piano with a restrained version of the sixthposition motif. Citywide attack: Dynamic orchestral combat score with heavy percussion and rap
+- **Prompt:** Mysterious cinematic exploration music, the truth of the city in The city without records, glassy synth textures, low strings, slow, curious, loopable
+
+### promise_to_remember — A Promise to Remember
+- **File:** `godot-world-fracture/audio/score/m117/promise_to_remember.ogg`
+- **Direction (your script):** City introduction: A warm orchestral and ambient hybrid theme, with human musical elements and restrained futuristic textures. Market exploration: Subtle regional instruments, environmental sound and a lively city ambience. Civic gathering: Intimate strings and piano with a restrained version of the sixthposition motif. Citywide attack: Dynamic orchestral combat score with heavy percussion and rap
+- **Prompt:** Mysterious cinematic exploration music, a promise to remember in The city without records, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 118 — The Memory Keepers
+
+### people_who_remember — The People Who Remember
+- **File:** `godot-world-fracture/audio/score/m118/people_who_remember.ogg`
+- **Direction (your script):** Archive introduction: Restrained orchestral strings, piano and subtle atmospheric layers. The ancient fivenote motif should be recognizable but incomplete. First assembly memory: A solemn orchestral arrangement. Each of the six positions has a distinct musical layer; the sixth note remains unresolved. Broken chronology puzzle: Quiet, investigative sound design with subtle rhythmic pulses that resp
+- **Prompt:** Mysterious cinematic exploration music, the people who remember in The city's archive of living memories, glassy synth textures, low strings, slow, curious, loopable
+
+### living_memories — The Archive of Living Memories
+- **File:** `godot-world-fracture/audio/score/m118/living_memories.ogg`
+- **Direction (your script):** Archive introduction: Restrained orchestral strings, piano and subtle atmospheric layers. The ancient fivenote motif should be recognizable but incomplete. First assembly memory: A solemn orchestral arrangement. Each of the six positions has a distinct musical layer; the sixth note remains unresolved. Broken chronology puzzle: Quiet, investigative sound design with subtle rhythmic pulses that resp
+- **Prompt:** Mysterious cinematic exploration music, the archive of living memories in The city's archive of living memories, glassy synth textures, low strings, slow, curious, loopable
+
+### broken_chronology — The Memory That Does Not Belong
+- **File:** `godot-world-fracture/audio/score/m118/broken_chronology.ogg`
+- **Direction (your script):** Archive introduction: Restrained orchestral strings, piano and subtle atmospheric layers. The ancient fivenote motif should be recognizable but incomplete. First assembly memory: A solemn orchestral arrangement. Each of the six positions has a distinct musical layer; the sixth note remains unresolved. Broken chronology puzzle: Quiet, investigative sound design with subtle rhythmic pulses that resp
+- **Prompt:** Mysterious cinematic exploration music, the memory that does not belong in The city's archive of living memories, glassy synth textures, low strings, slow, curious, loopable
+
+### archive_breach — The Archive Breach
+- **File:** `godot-world-fracture/audio/score/m118/archive_breach.ogg`
+- **Direction (your script):** Archive introduction: Restrained orchestral strings, piano and subtle atmospheric layers. The ancient fivenote motif should be recognizable but incomplete. First assembly memory: A solemn orchestral arrangement. Each of the six positions has a distinct musical layer; the sixth note remains unresolved. Broken chronology puzzle: Quiet, investigative sound design with subtle rhythmic pulses that resp
+- **Prompt:** Driving hybrid orchestral combat music, the archive breach in The city's archive of living memories, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### archive_executioner — The Archive Executioner
+- **File:** `godot-world-fracture/audio/score/m118/archive_executioner.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** Archive introduction: Restrained orchestral strings, piano and subtle atmospheric layers. The ancient fivenote motif should be recognizable but incomplete. First assembly memory: A solemn orchestral arrangement. Each of the six positions has a distinct musical layer; the sixth note remains unresolved. Broken chronology puzzle: Quiet, investigative sound design with subtle rhythmic pulses that resp
+- **Prompt:** Epic cinematic boss battle music, the archive executioner in The city's archive of living memories, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### sixth_message — The Sixth Participant's Message
+- **File:** `godot-world-fracture/audio/score/m118/sixth_message.ogg`
+- **Direction (your script):** Archive introduction: Restrained orchestral strings, piano and subtle atmospheric layers. The ancient fivenote motif should be recognizable but incomplete. First assembly memory: A solemn orchestral arrangement. Each of the six positions has a distinct musical layer; the sixth note remains unresolved. Broken chronology puzzle: Quiet, investigative sound design with subtle rhythmic pulses that resp
+- **Prompt:** Mysterious cinematic exploration music, the sixth participant's message in The city's archive of living memories, glassy synth textures, low strings, slow, curious, loopable
+
+### regents_warning — The Regent's Warning
+- **File:** `godot-world-fracture/audio/score/m118/regents_warning.ogg`
+- **Direction (your script):** Archive introduction: Restrained orchestral strings, piano and subtle atmospheric layers. The ancient fivenote motif should be recognizable but incomplete. First assembly memory: A solemn orchestral arrangement. Each of the six positions has a distinct musical layer; the sixth note remains unresolved. Broken chronology puzzle: Quiet, investigative sound design with subtle rhythmic pulses that resp
+- **Prompt:** Dark minimal cinematic cue, the regent's warning in The city's archive of living memories, low drone, distant brass, near silence, slow, ominous, loopable
+
 ## Mission 12 — The Drowned Archive
 
 ### beneath_surface — Beneath the Surface

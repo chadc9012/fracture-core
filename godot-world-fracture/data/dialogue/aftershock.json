@@ -110,7 +110,10 @@
   "111-the-custody-executor": "watcher-sentinel",
   "113-the-dominion-breaker": "outer-seal-guardian",
   "114-the-namekeeper": "relay-guardian",
-  "115-the-assembly-arbiter": "archive-warden"
+  "115-the-assembly-arbiter": "archive-warden",
+  "116-the-null-warden": "lockdown-warden",
+  "117-the-identity-collector": "fracture-commander",
+  "118-the-archive-executioner": "fracture-executioner"
  },
  "source": "The owner's Chapter 1 screenplays (Nov 22), Missions 2–7, every spoken line verbatim in the script's order (tools/campaign/aftershock.py); Missions 8 onward from tools/campaign/story/ch*.py. Mission 1 is Mission 01 (scripts/mission/mission_01.gd).",
  "missions": [
@@ -16959,6 +16962,542 @@
      ],
      "close": [],
      "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "116",
+   "title": "The Null Expanse",
+   "region": "The Null Expanse — beyond Dominion territory",
+   "world": "wastelands",
+   "beat": "Exploration / large-scale combat / traversal / investigation / boss",
+   "chapter": [
+    10,
+    "The Dominion of the Unnamed"
+   ],
+   "chapters": [
+    {
+     "id": "A116A",
+     "title": "Departure",
+     "location": "THE DOMINION CAPITAL",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "null_expanse_departure",
+     "open": [
+      "A116_001",
+      "A116_002",
+      "A116_003",
+      "A116_004",
+      "A116_005",
+      "A116_006",
+      "A116_007",
+      "A116_008",
+      "A116_009",
+      "A116_010",
+      "A116_011",
+      "A116_012"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A116B",
+     "title": "Crossing the Boundary",
+     "location": "THE NULL EXPANSE",
+     "kind": "reach",
+     "to": "wl-crater",
+     "label": "Cross into the Null Expanse",
+     "music": "crossing_null",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A116_013",
+      "A116_014",
+      "A116_015",
+      "A116_016",
+      "A116_017",
+      "A116_018",
+      "A116_019"
+     ],
+     "stage": "desert_road"
+    },
+    {
+     "id": "A116C",
+     "title": "The Settlement That Disappeared",
+     "location": "THE NULL EXPANSE — THE EMPTY SETTLEMENT",
+     "kind": "trace",
+     "label": "Search the settlement that disappeared",
+     "music": "settlement_disappeared",
+     "open": [],
+     "close": [
+      "A116_020",
+      "A116_021",
+      "A116_022",
+      "A116_023",
+      "A116_024",
+      "A116_025",
+      "A116_026",
+      "A116_027",
+      "A116_028",
+      "A116_029",
+      "A116_030",
+      "A116_031",
+      "A116_032",
+      "A116_033",
+      "A116_034"
+     ],
+     "stage": "village"
+    },
+    {
+     "id": "A116D",
+     "title": "The Expanse Patrol",
+     "location": "THE NULL EXPANSE",
+     "kind": "kills",
+     "amount": 9,
+     "to": "vault-gate",
+     "label": "Break the Expanse patrol",
+     "music": "expanse_patrol",
+     "open": [
+      "A116_035",
+      "A116_036"
+     ],
+     "close": [
+      "A116_037",
+      "A116_038",
+      "A116_039",
+      "A116_040",
+      "A116_041",
+      "A116_042",
+      "A116_043",
+      "A116_044"
+     ],
+     "stage": "battlefield"
+    },
+    {
+     "id": "A116E",
+     "title": "The Road Beneath the Road",
+     "location": "THE NULL EXPANSE — UNDERGROUND",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Open the road beneath the road",
+     "music": "road_beneath_road",
+     "open": [],
+     "close": [
+      "A116_045",
+      "A116_046",
+      "A116_047",
+      "A116_048",
+      "A116_049",
+      "A116_050"
+     ],
+     "stage": "shaft"
+    },
+    {
+     "id": "A116F",
+     "title": "The Null Warden",
+     "location": "THE NULL EXPANSE — THE BURIED TRANSIT",
+     "kind": "boss",
+     "boss": "116-the-null-warden",
+     "boss_name": "The Null Warden",
+     "label": "Defeat the Null Warden",
+     "music": "null_warden",
+     "open": [
+      "A116_051",
+      "A116_052",
+      "A116_053",
+      "A116_054",
+      "A116_055"
+     ],
+     "close": [
+      "A116_056",
+      "A116_057",
+      "A116_058",
+      "A116_059",
+      "A116_060"
+     ],
+     "radio": [
+      "A116_061",
+      "A116_062",
+      "A116_063"
+     ],
+     "stage": "tubes"
+    },
+    {
+     "id": "A116G",
+     "title": "The Signal Beneath the Silence",
+     "location": "THE NULL EXPANSE",
+     "kind": "cutscene",
+     "music": "signal_beneath_silence",
+     "open": [
+      "A116_064",
+      "A116_065",
+      "A116_066",
+      "A116_067",
+      "A116_068",
+      "A116_069",
+      "A116_070",
+      "A116_071",
+      "A116_072",
+      "A116_073"
+     ],
+     "close": [],
+     "stage": "void"
+    }
+   ]
+  },
+  {
+   "id": "117",
+   "title": "The City Without Records",
+   "region": "The city without records",
+   "world": "wastelands",
+   "beat": "Exploration / social / combat / boss",
+   "chapter": [
+    10,
+    "The Dominion of the Unnamed"
+   ],
+   "chapters": [
+    {
+     "id": "A117A",
+     "title": "A City Without a Name",
+     "location": "THE CITY WITHOUT RECORDS",
+     "kind": "cutscene",
+     "start": "vault-gate",
+     "music": "city_without_name",
+     "open": [
+      "A117_001",
+      "A117_002",
+      "A117_003",
+      "A117_004",
+      "A117_005",
+      "A117_006",
+      "A117_007",
+      "A117_008",
+      "A117_009",
+      "A117_010"
+     ],
+     "close": [],
+     "stage": "neon_street"
+    },
+    {
+     "id": "A117B",
+     "title": "Entering the City",
+     "location": "THE CITY WITHOUT RECORDS",
+     "kind": "talk",
+     "who": "SERA NAHL",
+     "to": "wl-crater",
+     "label": "Ask the city how it works",
+     "music": "entering_city",
+     "open": [],
+     "close": [
+      "A117_011",
+      "A117_012",
+      "A117_013",
+      "A117_014",
+      "A117_015",
+      "A117_016",
+      "A117_017",
+      "A117_018",
+      "A117_019",
+      "A117_020"
+     ],
+     "stage": "market"
+    },
+    {
+     "id": "A117C",
+     "title": "The Civic Gathering",
+     "location": "THE CITY — THE CIVIC GATHERING",
+     "kind": "cutscene",
+     "music": "civic_gathering",
+     "open": [
+      "A117_021",
+      "A117_022",
+      "A117_023",
+      "A117_024",
+      "A117_025",
+      "A117_026",
+      "A117_027",
+      "A117_028",
+      "A117_029"
+     ],
+     "close": [],
+     "stage": "palace"
+    },
+    {
+     "id": "A117D",
+     "title": "The Stolen Identity Records",
+     "location": "THE CITY — THE RECORD VAULT",
+     "kind": "kills",
+     "amount": 9,
+     "to": "wl-old-highway",
+     "label": "Recover the stolen identity records",
+     "music": "stolen_records",
+     "open": [
+      "A117_030",
+      "A117_031",
+      "A117_032",
+      "A117_033",
+      "A117_034"
+     ],
+     "close": [
+      "A117_035",
+      "A117_036",
+      "A117_037",
+      "A117_038",
+      "A117_039",
+      "A117_040"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A117E",
+     "title": "The Identity Collector",
+     "location": "THE CITY — THE RECORD VAULT",
+     "kind": "boss",
+     "boss": "117-the-identity-collector",
+     "boss_name": "The Identity Collector",
+     "label": "Defeat the Identity Collector",
+     "music": "identity_collector",
+     "open": [
+      "A117_041",
+      "A117_042",
+      "A117_043",
+      "A117_044"
+     ],
+     "close": [
+      "A117_045"
+     ],
+     "radio": [
+      "A117_046",
+      "A117_047",
+      "A117_048"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A117F",
+     "title": "The Truth of the City",
+     "location": "THE CITY WITHOUT RECORDS",
+     "kind": "cutscene",
+     "music": "truth_of_city",
+     "open": [
+      "A117_049",
+      "A117_050",
+      "A117_051",
+      "A117_052",
+      "A117_053",
+      "A117_054",
+      "A117_055",
+      "A117_056",
+      "A117_057"
+     ],
+     "close": [],
+     "stage": "neon_street"
+    },
+    {
+     "id": "A117G",
+     "title": "A Promise to Remember",
+     "location": "THE CITY WITHOUT RECORDS",
+     "kind": "cutscene",
+     "music": "promise_to_remember",
+     "open": [
+      "A117_058",
+      "A117_059",
+      "A117_060",
+      "A117_061",
+      "A117_062",
+      "A117_063",
+      "A117_064",
+      "A117_065",
+      "A117_066",
+      "A117_067",
+      "A117_068",
+      "A117_069",
+      "A117_070"
+     ],
+     "close": [],
+     "stage": "neon_street"
+    }
+   ]
+  },
+  {
+   "id": "118",
+   "title": "The Memory Keepers",
+   "region": "The city's archive of living memories",
+   "world": "wastelands",
+   "beat": "Investigation / memory / defense / boss / revelation",
+   "chapter": [
+    10,
+    "The Dominion of the Unnamed"
+   ],
+   "chapters": [
+    {
+     "id": "A118A",
+     "title": "The People Who Remember",
+     "location": "THE ARCHIVE OF LIVING MEMORIES",
+     "kind": "cutscene",
+     "start": "wl-crater",
+     "music": "people_who_remember",
+     "open": [
+      "A118_001",
+      "A118_002",
+      "A118_003",
+      "A118_004",
+      "A118_005",
+      "A118_006",
+      "A118_007",
+      "A118_008",
+      "A118_009"
+     ],
+     "close": [],
+     "stage": "archive"
+    },
+    {
+     "id": "A118B",
+     "title": "The Archive of Living Memories",
+     "location": "THE ARCHIVE OF LIVING MEMORIES",
+     "kind": "trace",
+     "to": "vault-gate",
+     "label": "Walk the archive's memories",
+     "music": "living_memories",
+     "open": [],
+     "close": [
+      "A118_010",
+      "A118_011",
+      "A118_012",
+      "A118_013",
+      "A118_014",
+      "A118_015",
+      "A118_016",
+      "A118_017",
+      "A118_018"
+     ],
+     "stage": "archive"
+    },
+    {
+     "id": "A118C",
+     "title": "The Memory That Does Not Belong",
+     "location": "THE ARCHIVE — THE BROKEN CHRONOLOGY",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Put the broken chronology back in order",
+     "music": "broken_chronology",
+     "open": [
+      "A118_019",
+      "A118_020",
+      "A118_021",
+      "A118_022",
+      "A118_023",
+      "A118_024",
+      "A118_025",
+      "A118_026",
+      "A118_027"
+     ],
+     "close": [
+      "A118_028",
+      "A118_029",
+      "A118_030"
+     ],
+     "stage": "memory"
+    },
+    {
+     "id": "A118D",
+     "title": "The Archive Breach",
+     "location": "THE ARCHIVE",
+     "kind": "survive",
+     "amount": 75,
+     "label": "Hold the archive against the breach",
+     "music": "archive_breach",
+     "open": [
+      "A118_031",
+      "A118_032",
+      "A118_033",
+      "A118_034",
+      "A118_035"
+     ],
+     "close": [],
+     "radio": [
+      "A118_036",
+      "A118_037",
+      "A118_038",
+      "A118_039",
+      "A118_040"
+     ],
+     "stage": "archive"
+    },
+    {
+     "id": "A118E",
+     "title": "The Archive Executioner",
+     "location": "THE ARCHIVE",
+     "kind": "boss",
+     "boss": "118-the-archive-executioner",
+     "boss_name": "The Archive Executioner",
+     "label": "Defeat the Archive Executioner",
+     "music": "archive_executioner",
+     "open": [
+      "A118_041",
+      "A118_042",
+      "A118_043",
+      "A118_044"
+     ],
+     "close": [
+      "A118_045",
+      "A118_046",
+      "A118_047"
+     ],
+     "radio": [
+      "A118_048",
+      "A118_049"
+     ],
+     "stage": "archive"
+    },
+    {
+     "id": "A118F",
+     "title": "The Sixth Participant's Message",
+     "location": "THE ARCHIVE",
+     "kind": "cutscene",
+     "music": "sixth_message",
+     "open": [
+      "A118_050",
+      "A118_051",
+      "A118_052",
+      "A118_053",
+      "A118_054",
+      "A118_055",
+      "A118_056",
+      "A118_057",
+      "A118_058",
+      "A118_059",
+      "A118_060",
+      "A118_061",
+      "A118_062",
+      "A118_063"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A118G",
+     "title": "The Regent's Warning",
+     "location": "THE ARCHIVE",
+     "kind": "cutscene",
+     "music": "regents_warning",
+     "open": [
+      "A118_064",
+      "A118_065",
+      "A118_066",
+      "A118_067",
+      "A118_068",
+      "A118_069",
+      "A118_070",
+      "A118_071",
+      "A118_072",
+      "A118_073",
+      "A118_074",
+      "A118_075",
+      "A118_076"
+     ],
+     "close": [],
+     "stage": "archive"
     }
    ]
   }
@@ -49195,6 +49734,1320 @@
    "mission": "115",
    "speaker": "NOVA",
    "text": "To a location that does not appear on any surviving map."
+  },
+  {
+   "id": "A116_001",
+   "mission": "116",
+   "speaker": "KADE",
+   "text": "That's our destination?"
+  },
+  {
+   "id": "A116_002",
+   "mission": "116",
+   "speaker": "NOVA",
+   "text": "The coordinates are incomplete. The region appears to have been removed from several independent navigation records."
+  },
+  {
+   "id": "A116_003",
+   "mission": "116",
+   "speaker": "AREN",
+   "text": "We call it the Null Expanse."
+  },
+  {
+   "id": "A116_004",
+   "mission": "116",
+   "speaker": "PLAYER",
+   "text": "What's out there?"
+  },
+  {
+   "id": "A116_005",
+   "mission": "116",
+   "speaker": "AREN",
+   "text": "Everything the Dominion decided not to remember."
+  },
+  {
+   "id": "A116_006",
+   "mission": "116",
+   "speaker": "ILYRA SEN",
+   "text": "And everything someone else wanted forgotten."
+  },
+  {
+   "id": "A116_007",
+   "mission": "116",
+   "speaker": "KAEL",
+   "text": "I am authorizing one expedition. No military occupation. No attempt to claim territory."
+  },
+  {
+   "id": "A116_008",
+   "mission": "116",
+   "speaker": "PLAYER",
+   "text": "We're looking for the sixth participant."
+  },
+  {
+   "id": "A116_009",
+   "mission": "116",
+   "speaker": "KAEL",
+   "text": "You're looking for the reason they disappeared."
+  },
+  {
+   "id": "A116_010",
+   "mission": "116",
+   "speaker": "KAEL",
+   "text": "This was recovered from the original assembly archives. It will take you to the first surviving access route."
+  },
+  {
+   "id": "A116_011",
+   "mission": "116",
+   "speaker": "AREN",
+   "text": "And if we find the people who removed the identity?"
+  },
+  {
+   "id": "A116_012",
+   "mission": "116",
+   "speaker": "KAEL",
+   "text": "Find out whether they are still doing it."
+  },
+  {
+   "id": "A116_013",
+   "mission": "116",
+   "speaker": "NOVA",
+   "text": "The terrain is not physically stable."
+  },
+  {
+   "id": "A116_014",
+   "mission": "116",
+   "speaker": "PLAYER",
+   "text": "You mean it's moving?"
+  },
+  {
+   "id": "A116_015",
+   "mission": "116",
+   "speaker": "NOVA",
+   "text": "Not exactly. The region is experiencing localized spatial displacement."
+  },
+  {
+   "id": "A116_016",
+   "mission": "116",
+   "speaker": "KADE",
+   "text": "Can we still cross it?"
+  },
+  {
+   "id": "A116_017",
+   "mission": "116",
+   "speaker": "NOVA",
+   "text": "Yes. I recommend avoiding the structures that appear twice."
+  },
+  {
+   "id": "A116_018",
+   "mission": "116",
+   "speaker": "PLAYER",
+   "text": "Appearing twice?"
+  },
+  {
+   "id": "A116_019",
+   "mission": "116",
+   "speaker": "NOVA",
+   "text": "You will understand when you see them."
+  },
+  {
+   "id": "A116_020",
+   "mission": "116",
+   "speaker": "AREN",
+   "text": "This was a residential settlement."
+  },
+  {
+   "id": "A116_021",
+   "mission": "116",
+   "speaker": "PLAYER",
+   "text": "What happened to the people?"
+  },
+  {
+   "id": "A116_022",
+   "mission": "116",
+   "speaker": "NOVA",
+   "text": "The settlement records indicate an organized evacuation."
+  },
+  {
+   "id": "A116_023",
+   "mission": "116",
+   "speaker": "ILYRA SEN",
+   "text": "No. Look at the buildings."
+  },
+  {
+   "id": "A116_024",
+   "mission": "116",
+   "speaker": "ILYRA SEN",
+   "text": "They didn't evacuate. They were told they would be allowed to return."
+  },
+  {
+   "id": "A116_025",
+   "mission": "116",
+   "speaker": "PLAYER",
+   "text": "And they never did."
+  },
+  {
+   "id": "A116_026",
+   "mission": "116",
+   "speaker": "ILYRA SEN",
+   "text": "Their names were removed from the Dominion's records afterward."
+  },
+  {
+   "id": "A116_027",
+   "mission": "116",
+   "speaker": "UNKNOWN RESIDENT",
+   "text": "They told us the separation was temporary."
+  },
+  {
+   "id": "A116_028",
+   "mission": "116",
+   "speaker": "SECOND RESIDENT",
+   "text": "They said the roads would reopen."
+  },
+  {
+   "id": "A116_029",
+   "mission": "116",
+   "speaker": "UNKNOWN RESIDENT",
+   "text": "My brother is still on the other side."
+  },
+  {
+   "id": "A116_030",
+   "mission": "116",
+   "speaker": "SECOND RESIDENT",
+   "text": "They won't tell us where he went."
+  },
+  {
+   "id": "A116_031",
+   "mission": "116",
+   "speaker": "UNKNOWN RESIDENT",
+   "text": "If anyone finds this, tell them we never agreed to disappear."
+  },
+  {
+   "id": "A116_032",
+   "mission": "116",
+   "speaker": "PLAYER",
+   "text": "They weren't just hiding a person."
+  },
+  {
+   "id": "A116_033",
+   "mission": "116",
+   "speaker": "NOVA",
+   "text": "Correct. They were removing the historical connections associated with that person."
+  },
+  {
+   "id": "A116_034",
+   "mission": "116",
+   "speaker": "AREN",
+   "text": "They made entire communities disappear from the records."
+  },
+  {
+   "id": "A116_035",
+   "mission": "116",
+   "speaker": "NOVA",
+   "text": "Their retrieval pattern matches the operation that removed the sixth participant's identity."
+  },
+  {
+   "id": "A116_036",
+   "mission": "116",
+   "speaker": "PLAYER",
+   "text": "Then we're in the right place."
+  },
+  {
+   "id": "A116_037",
+   "mission": "116",
+   "speaker": "PLAYER",
+   "text": "Who sent you?"
+  },
+  {
+   "id": "A116_038",
+   "mission": "116",
+   "speaker": "COMMANDER",
+   "text": "The record must remain incomplete."
+  },
+  {
+   "id": "A116_039",
+   "mission": "116",
+   "speaker": "PLAYER",
+   "text": "Who ordered it?"
+  },
+  {
+   "id": "A116_040",
+   "mission": "116",
+   "speaker": "COMMANDER",
+   "text": "The authority that does not require a name."
+  },
+  {
+   "id": "A116_041",
+   "mission": "116",
+   "speaker": "NOVA",
+   "text": "That designation is not present in the original Dominion network."
+  },
+  {
+   "id": "A116_042",
+   "mission": "116",
+   "speaker": "COMMANDER",
+   "text": "It was never meant to be."
+  },
+  {
+   "id": "A116_043",
+   "mission": "116",
+   "speaker": "AREN",
+   "text": "They don't even need to know who they're working for."
+  },
+  {
+   "id": "A116_044",
+   "mission": "116",
+   "speaker": "PLAYER",
+   "text": "Someone is making sure of that."
+  },
+  {
+   "id": "A116_045",
+   "mission": "116",
+   "speaker": "NOVA",
+   "text": "This infrastructure predates the Dominion's current transportation network."
+  },
+  {
+   "id": "A116_046",
+   "mission": "116",
+   "speaker": "ILYRA SEN",
+   "text": "It may be part of the original assembly's infrastructure."
+  },
+  {
+   "id": "A116_047",
+   "mission": "116",
+   "speaker": "PLAYER",
+   "text": "Where does it go?"
+  },
+  {
+   "id": "A116_048",
+   "mission": "116",
+   "speaker": "NOVA",
+   "text": "The destination is not a geographic location."
+  },
+  {
+   "id": "A116_049",
+   "mission": "116",
+   "speaker": "AREN",
+   "text": "What does that mean?"
+  },
+  {
+   "id": "A116_050",
+   "mission": "116",
+   "speaker": "NOVA",
+   "text": "It leads to a record."
+  },
+  {
+   "id": "A116_051",
+   "mission": "116",
+   "speaker": "NULL WARDEN",
+   "text": "UNAUTHORIZED RECORD ACCESS."
+  },
+  {
+   "id": "A116_052",
+   "mission": "116",
+   "speaker": "PLAYER",
+   "text": "We're looking for the missing record."
+  },
+  {
+   "id": "A116_053",
+   "mission": "116",
+   "speaker": "NULL WARDEN",
+   "text": "NO RECORD IS MISSING."
+  },
+  {
+   "id": "A116_054",
+   "mission": "116",
+   "speaker": "NOVA",
+   "text": "That statement is inconsistent with the recovered evidence."
+  },
+  {
+   "id": "A116_055",
+   "mission": "116",
+   "speaker": "NULL WARDEN",
+   "text": "EVIDENCE IS NOT AUTHORITY."
+  },
+  {
+   "id": "A116_056",
+   "mission": "116",
+   "speaker": "NOVA",
+   "text": "The record contains a connection to the original maintenance authority."
+  },
+  {
+   "id": "A116_057",
+   "mission": "116",
+   "speaker": "PLAYER",
+   "text": "The First Keeper?"
+  },
+  {
+   "id": "A116_058",
+   "mission": "116",
+   "speaker": "NOVA",
+   "text": "Not directly. The archive references an earlier operation."
+  },
+  {
+   "id": "A116_059",
+   "mission": "116",
+   "speaker": "ILYRA SEN",
+   "text": "What operation?"
+  },
+  {
+   "id": "A116_060",
+   "mission": "116",
+   "speaker": "NOVA",
+   "text": "IDENTITY SEVERANCE."
+  },
+  {
+   "id": "A116_061",
+   "mission": "116",
+   "speaker": "NOVA",
+   "text": "The distortion is attempting to make you doubt your surroundings."
+  },
+  {
+   "id": "A116_062",
+   "mission": "116",
+   "speaker": "PLAYER",
+   "text": "Then keep me focused on what is real."
+  },
+  {
+   "id": "A116_063",
+   "mission": "116",
+   "speaker": "NOVA",
+   "text": "I will."
+  },
+  {
+   "id": "A116_064",
+   "mission": "116",
+   "speaker": "AREN",
+   "text": "That city shouldn't exist."
+  },
+  {
+   "id": "A116_065",
+   "mission": "116",
+   "speaker": "PLAYER",
+   "text": "But it does."
+  },
+  {
+   "id": "A116_066",
+   "mission": "116",
+   "speaker": "ILYRA SEN",
+   "text": "It's been hidden from every Dominion map."
+  },
+  {
+   "id": "A116_067",
+   "mission": "116",
+   "speaker": "KADE",
+   "text": "Then someone has been living there."
+  },
+  {
+   "id": "A116_068",
+   "mission": "116",
+   "speaker": "NOVA",
+   "text": "I am detecting thousands of active signatures."
+  },
+  {
+   "id": "A116_069",
+   "mission": "116",
+   "speaker": "PLAYER",
+   "text": "Who are they?"
+  },
+  {
+   "id": "A116_070",
+   "mission": "116",
+   "speaker": "NOVA",
+   "text": "I cannot determine that."
+  },
+  {
+   "id": "A116_071",
+   "mission": "116",
+   "speaker": "UNKNOWN VOICE",
+   "text": "You have found the place where names go to die."
+  },
+  {
+   "id": "A116_072",
+   "mission": "116",
+   "speaker": "PLAYER",
+   "text": "Who is this?"
+  },
+  {
+   "id": "A116_073",
+   "mission": "116",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Someone who remembers what you are about to forget."
+  },
+  {
+   "id": "A117_001",
+   "mission": "117",
+   "speaker": "KADE",
+   "text": "That's a lot of people to hide."
+  },
+  {
+   "id": "A117_002",
+   "mission": "117",
+   "speaker": "AREN",
+   "text": "They weren't always hidden."
+  },
+  {
+   "id": "A117_003",
+   "mission": "117",
+   "speaker": "PLAYER",
+   "text": "What changed?"
+  },
+  {
+   "id": "A117_004",
+   "mission": "117",
+   "speaker": "AREN",
+   "text": "Someone discovered that removing a person's name could make their history disappear."
+  },
+  {
+   "id": "A117_005",
+   "mission": "117",
+   "speaker": "ILYRA SEN",
+   "text": "The city was built by people who refused to let that happen again."
+  },
+  {
+   "id": "A117_006",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "You shouldn't have come here."
+  },
+  {
+   "id": "A117_007",
+   "mission": "117",
+   "speaker": "PLAYER",
+   "text": "We're looking for the sixth assembly participant."
+  },
+  {
+   "id": "A117_008",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "Then you're looking in the wrong place."
+  },
+  {
+   "id": "A117_009",
+   "mission": "117",
+   "speaker": "PLAYER",
+   "text": "Why?"
+  },
+  {
+   "id": "A117_010",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "Because the person you're searching for came here to make sure nobody could find them."
+  },
+  {
+   "id": "A117_011",
+   "mission": "117",
+   "speaker": "PLAYER",
+   "text": "How do people know who they're dealing with?"
+  },
+  {
+   "id": "A117_012",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "We remember each other."
+  },
+  {
+   "id": "A117_013",
+   "mission": "117",
+   "speaker": "PLAYER",
+   "text": "That sounds simple."
+  },
+  {
+   "id": "A117_014",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "It isn't. We use chosen identifiers, trusted relationships and voluntary records. No central authority can take someone's identity away."
+  },
+  {
+   "id": "A117_015",
+   "mission": "117",
+   "speaker": "NOVA",
+   "text": "That system would be difficult to authenticate across large populations."
+  },
+  {
+   "id": "A117_016",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "That's the point."
+  },
+  {
+   "id": "A117_017",
+   "mission": "117",
+   "speaker": "PLAYER",
+   "text": "What happens when someone commits a crime?"
+  },
+  {
+   "id": "A117_018",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "They answer for what they did. We don't erase their existence to punish them."
+  },
+  {
+   "id": "A117_019",
+   "mission": "117",
+   "speaker": "AREN",
+   "text": "This city survived because people chose to protect each other."
+  },
+  {
+   "id": "A117_020",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "And because we learned not to confuse a person's identity with the permission to control them."
+  },
+  {
+   "id": "A117_021",
+   "mission": "117",
+   "speaker": "REPRESENTATIVE ONE",
+   "text": "They restored the sixth tower. That means the old system can see us again."
+  },
+  {
+   "id": "A117_022",
+   "mission": "117",
+   "speaker": "REPRESENTATIVE TWO",
+   "text": "The old system never stopped looking."
+  },
+  {
+   "id": "A117_023",
+   "mission": "117",
+   "speaker": "REPRESENTATIVE THREE",
+   "text": "We cannot keep hiding forever."
+  },
+  {
+   "id": "A117_024",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "We need to know what the Operator intends to do with the information."
+  },
+  {
+   "id": "A117_025",
+   "mission": "117",
+   "speaker": "PLAYER",
+   "text": "Find out who removed the sixth participant's identity and why."
+  },
+  {
+   "id": "A117_026",
+   "mission": "117",
+   "speaker": "REPRESENTATIVE ONE",
+   "text": "And if that exposes this city?"
+  },
+  {
+   "id": "A117_027",
+   "mission": "117",
+   "speaker": "PLAYER",
+   "text": "Then we protect it."
+  },
+  {
+   "id": "A117_028",
+   "mission": "117",
+   "speaker": "REPRESENTATIVE TWO",
+   "text": "You cannot promise that."
+  },
+  {
+   "id": "A117_029",
+   "mission": "117",
+   "speaker": "PLAYER",
+   "text": "No. But I can promise we won't deliberately erase you to make the problem easier."
+  },
+  {
+   "id": "A117_030",
+   "mission": "117",
+   "speaker": "NOVA",
+   "text": "An external system has penetrated the city's communications network."
+  },
+  {
+   "id": "A117_031",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "They cannot have those records."
+  },
+  {
+   "id": "A117_032",
+   "mission": "117",
+   "speaker": "PLAYER",
+   "text": "Where is the intrusion coming from?"
+  },
+  {
+   "id": "A117_033",
+   "mission": "117",
+   "speaker": "NOVA",
+   "text": "Multiple locations. The attack is distributed."
+  },
+  {
+   "id": "A117_034",
+   "mission": "117",
+   "speaker": "KADE",
+   "text": "Then we split the response."
+  },
+  {
+   "id": "A117_035",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "They are trying to take our names again."
+  },
+  {
+   "id": "A117_036",
+   "mission": "117",
+   "speaker": "PLAYER",
+   "text": "They won't get them."
+  },
+  {
+   "id": "A117_037",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "You say that like you understand."
+  },
+  {
+   "id": "A117_038",
+   "mission": "117",
+   "speaker": "PLAYER",
+   "text": "I know what it's like when someone else decides what you're allowed to remember."
+  },
+  {
+   "id": "A117_039",
+   "mission": "117",
+   "speaker": "NOVA",
+   "text": "The attack is intensifying."
+  },
+  {
+   "id": "A117_040",
+   "mission": "117",
+   "speaker": "PLAYER",
+   "text": "Then we finish it."
+  },
+  {
+   "id": "A117_041",
+   "mission": "117",
+   "speaker": "IDENTITY COLLECTOR",
+   "text": "UNREGISTERED POPULATION DETECTED."
+  },
+  {
+   "id": "A117_042",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "We are not your population!"
+  },
+  {
+   "id": "A117_043",
+   "mission": "117",
+   "speaker": "IDENTITY COLLECTOR",
+   "text": "IDENTITY RECOVERY REQUIRED."
+  },
+  {
+   "id": "A117_044",
+   "mission": "117",
+   "speaker": "PLAYER",
+   "text": "You're not taking anyone."
+  },
+  {
+   "id": "A117_045",
+   "mission": "117",
+   "speaker": "IDENTITY COLLECTOR",
+   "text": "IDENTITY... UNRESOLVED."
+  },
+  {
+   "id": "A117_046",
+   "mission": "117",
+   "speaker": "NOVA",
+   "text": "The system is attempting to replace voluntary identity records with externally assigned designations."
+  },
+  {
+   "id": "A117_047",
+   "mission": "117",
+   "speaker": "PLAYER",
+   "text": "Can you stop it?"
+  },
+  {
+   "id": "A117_048",
+   "mission": "117",
+   "speaker": "NOVA",
+   "text": "I can interrupt the process. You must destroy its central relay."
+  },
+  {
+   "id": "A117_049",
+   "mission": "117",
+   "speaker": "AREN",
+   "text": "They left before the Dominion even existed in its current form."
+  },
+  {
+   "id": "A117_050",
+   "mission": "117",
+   "speaker": "ILYRA SEN",
+   "text": "They knew what the authority network could do."
+  },
+  {
+   "id": "A117_051",
+   "mission": "117",
+   "speaker": "PLAYER",
+   "text": "Did the sixth participant lead them?"
+  },
+  {
+   "id": "A117_052",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "The sixth participant helped establish the first community. But they did not remain here."
+  },
+  {
+   "id": "A117_053",
+   "mission": "117",
+   "speaker": "PLAYER",
+   "text": "Where did they go?"
+  },
+  {
+   "id": "A117_054",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "They left a message for the Memory Keepers."
+  },
+  {
+   "id": "A117_055",
+   "mission": "117",
+   "speaker": "NOVA",
+   "text": "Can we access it?"
+  },
+  {
+   "id": "A117_056",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "Not from here."
+  },
+  {
+   "id": "A117_057",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "The people who protected that message are still alive."
+  },
+  {
+   "id": "A117_058",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "The outside world has found us. Some of you will be afraid. Some will want to leave. Some will want to fight."
+  },
+  {
+   "id": "A117_059",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "But today, someone stood between this city and the system that tried to take our identities."
+  },
+  {
+   "id": "A117_060",
+   "mission": "117",
+   "speaker": "RESIDENT",
+   "text": "Will the city be safe now?"
+  },
+  {
+   "id": "A117_061",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "Safe is not something anyone can promise. But forgotten is something we no longer have to accept."
+  },
+  {
+   "id": "A117_062",
+   "mission": "117",
+   "speaker": "PLAYER",
+   "text": "You said the sixth participant left a message."
+  },
+  {
+   "id": "A117_063",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "Yes."
+  },
+  {
+   "id": "A117_064",
+   "mission": "117",
+   "speaker": "PLAYER",
+   "text": "Where?"
+  },
+  {
+   "id": "A117_065",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "With the Memory Keepers. But the message is not a name. It's a warning."
+  },
+  {
+   "id": "A117_066",
+   "mission": "117",
+   "speaker": "NOVA",
+   "text": "What does it warn against?"
+  },
+  {
+   "id": "A117_067",
+   "mission": "117",
+   "speaker": "SERA NAHL",
+   "text": "Restoring the authority network without understanding what it was built to control."
+  },
+  {
+   "id": "A117_068",
+   "mission": "117",
+   "speaker": "UNKNOWN VOICE",
+   "text": "CIVILIAN RECORDS RECOVERED."
+  },
+  {
+   "id": "A117_069",
+   "mission": "117",
+   "speaker": "NOVA",
+   "text": "Operator, the hidden network has identified the city's location."
+  },
+  {
+   "id": "A117_070",
+   "mission": "117",
+   "speaker": "PLAYER",
+   "text": "Then we move before it returns."
+  },
+  {
+   "id": "A118_001",
+   "mission": "118",
+   "speaker": "NOVA",
+   "text": "Operator, the building ahead is producing a signal unlike the city's other systems."
+  },
+  {
+   "id": "A118_002",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "The archive?"
+  },
+  {
+   "id": "A118_003",
+   "mission": "118",
+   "speaker": "NOVA",
+   "text": "Its architecture appears to preserve information independently of the external network."
+  },
+  {
+   "id": "A118_004",
+   "mission": "118",
+   "speaker": "MAELIN",
+   "text": "You destroyed the machine that came for our records."
+  },
+  {
+   "id": "A118_005",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "It was trying to take more than records."
+  },
+  {
+   "id": "A118_006",
+   "mission": "118",
+   "speaker": "MAELIN",
+   "text": "Yes. It was looking for something that should never have been connected to the authority network."
+  },
+  {
+   "id": "A118_007",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "The sixth participant's message."
+  },
+  {
+   "id": "A118_008",
+   "mission": "118",
+   "speaker": "MAELIN",
+   "text": "The message is inside. But before you see it, you need to understand what we protect."
+  },
+  {
+   "id": "A118_009",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "Then show me."
+  },
+  {
+   "id": "A118_010",
+   "mission": "118",
+   "speaker": "ASSEMBLY MEMBER ONE",
+   "text": "The separation has held longer than anyone expected."
+  },
+  {
+   "id": "A118_011",
+   "mission": "118",
+   "speaker": "ASSEMBLY MEMBER TWO",
+   "text": "That does not mean it can hold forever."
+  },
+  {
+   "id": "A118_012",
+   "mission": "118",
+   "speaker": "ASSEMBLY MEMBER THREE",
+   "text": "The alternative is a return to the instability that nearly destroyed us."
+  },
+  {
+   "id": "A118_013",
+   "mission": "118",
+   "speaker": "SIXTH PARTICIPANT",
+   "text": "Then we must not confuse stability with permanent authority."
+  },
+  {
+   "id": "A118_014",
+   "mission": "118",
+   "speaker": "ASSEMBLY MEMBER ONE",
+   "text": "You are asking us to leave the decision open."
+  },
+  {
+   "id": "A118_015",
+   "mission": "118",
+   "speaker": "SIXTH PARTICIPANT",
+   "text": "I am asking you to leave the people affected by it a way to challenge it."
+  },
+  {
+   "id": "A118_016",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "They weren't arguing about whether the boundary was necessary."
+  },
+  {
+   "id": "A118_017",
+   "mission": "118",
+   "speaker": "MAELIN",
+   "text": "They were arguing about who would be allowed to decide its future."
+  },
+  {
+   "id": "A118_018",
+   "mission": "118",
+   "speaker": "NOVA",
+   "text": "This confirms that the original assembly did not establish unrestricted permanent authority."
+  },
+  {
+   "id": "A118_019",
+   "mission": "118",
+   "speaker": "UNKNOWN FIGURE",
+   "text": "The review process cannot be allowed to resume."
+  },
+  {
+   "id": "A118_020",
+   "mission": "118",
+   "speaker": "SECOND VOICE",
+   "text": "The Keeper's instruction remains active."
+  },
+  {
+   "id": "A118_021",
+   "mission": "118",
+   "speaker": "UNKNOWN FIGURE",
+   "text": "Then the instruction must be separated from its origin."
+  },
+  {
+   "id": "A118_022",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "Who made that recording?"
+  },
+  {
+   "id": "A118_023",
+   "mission": "118",
+   "speaker": "MAELIN",
+   "text": "Nobody here."
+  },
+  {
+   "id": "A118_024",
+   "mission": "118",
+   "speaker": "NOVA",
+   "text": "Its preservation signature predates the city's current archive."
+  },
+  {
+   "id": "A118_025",
+   "mission": "118",
+   "speaker": "ILYRA SEN",
+   "text": "That means it was inserted into the historical sequence."
+  },
+  {
+   "id": "A118_026",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "Someone wanted it to look like part of the original record."
+  },
+  {
+   "id": "A118_027",
+   "mission": "118",
+   "speaker": "MAELIN",
+   "text": "Or someone wanted to hide when it actually happened."
+  },
+  {
+   "id": "A118_028",
+   "mission": "118",
+   "speaker": "NOVA",
+   "text": "The recording is not from the founding period."
+  },
+  {
+   "id": "A118_029",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "It's from the period when someone changed the system."
+  },
+  {
+   "id": "A118_030",
+   "mission": "118",
+   "speaker": "MAELIN",
+   "text": "Then the people who changed it were still active long after the original decision."
+  },
+  {
+   "id": "A118_031",
+   "mission": "118",
+   "speaker": "NOVA",
+   "text": "Multiple unauthorized access attempts detected."
+  },
+  {
+   "id": "A118_032",
+   "mission": "118",
+   "speaker": "MAELIN",
+   "text": "They're inside the lower vault."
+  },
+  {
+   "id": "A118_033",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "Get the residents out."
+  },
+  {
+   "id": "A118_034",
+   "mission": "118",
+   "speaker": "MAELIN",
+   "text": "The memories cannot be moved like ordinary files."
+  },
+  {
+   "id": "A118_035",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "Then we hold the room."
+  },
+  {
+   "id": "A118_036",
+   "mission": "118",
+   "speaker": "KADE",
+   "text": "They're not trying to occupy the building."
+  },
+  {
+   "id": "A118_037",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "They're trying to erase it."
+  },
+  {
+   "id": "A118_038",
+   "mission": "118",
+   "speaker": "NOVA",
+   "text": "Their attack pattern is consistent with targeted information suppression."
+  },
+  {
+   "id": "A118_039",
+   "mission": "118",
+   "speaker": "MAELIN",
+   "text": "They know what we have."
+  },
+  {
+   "id": "A118_040",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "Then whatever is in that vault matters more than they want us to know."
+  },
+  {
+   "id": "A118_041",
+   "mission": "118",
+   "speaker": "ARCHIVE EXECUTIONER",
+   "text": "PRESERVATION AUTHORITY REVOKED."
+  },
+  {
+   "id": "A118_042",
+   "mission": "118",
+   "speaker": "MAELIN",
+   "text": "That machine was never built by the Keepers."
+  },
+  {
+   "id": "A118_043",
+   "mission": "118",
+   "speaker": "NOVA",
+   "text": "Its control architecture matches the external suppression network."
+  },
+  {
+   "id": "A118_044",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "Then let's shut it down."
+  },
+  {
+   "id": "A118_045",
+   "mission": "118",
+   "speaker": "NOVA",
+   "text": "This machine is receiving commands from a system that should no longer have operational authority."
+  },
+  {
+   "id": "A118_046",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "Can you trace it?"
+  },
+  {
+   "id": "A118_047",
+   "mission": "118",
+   "speaker": "NOVA",
+   "text": "Not completely. The signal is being routed through multiple layers of the boundary network."
+  },
+  {
+   "id": "A118_048",
+   "mission": "118",
+   "speaker": "NOVA",
+   "text": "These projections are not independent combatants. They are generated from stored memories."
+  },
+  {
+   "id": "A118_049",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "Then I won't let them distract me."
+  },
+  {
+   "id": "A118_050",
+   "mission": "118",
+   "speaker": "SIXTH PARTICIPANT",
+   "text": "If this message has been recovered, then the review process has likely been interrupted again."
+  },
+  {
+   "id": "A118_051",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "Who are you?"
+  },
+  {
+   "id": "A118_052",
+   "mission": "118",
+   "speaker": "SIXTH PARTICIPANT",
+   "text": "The boundary was created to prevent catastrophe. It was never meant to become a permanent possession."
+  },
+  {
+   "id": "A118_053",
+   "mission": "118",
+   "speaker": "SIXTH PARTICIPANT",
+   "text": "Five positions established the original decision. The sixth was established to preserve the right to question it."
+  },
+  {
+   "id": "A118_054",
+   "mission": "118",
+   "speaker": "NOVA",
+   "text": "The sixth position was designed as an independent review authority."
+  },
+  {
+   "id": "A118_055",
+   "mission": "118",
+   "speaker": "SIXTH PARTICIPANT",
+   "text": "If the sixth position disappears, the remaining authority can become self-perpetuating. No successor should inherit the power to make that permanent."
+  },
+  {
+   "id": "A118_056",
+   "mission": "118",
+   "speaker": "SIXTH PARTICIPANT",
+   "text": "The review authority must remain outside the system it reviews. If the system ever claims that it has become its own final authority, do not believe it."
+  },
+  {
+   "id": "A118_057",
+   "mission": "118",
+   "speaker": "SIXTH PARTICIPANT",
+   "text": "Find the place where the original authority was anchored. The evidence is still there."
+  },
+  {
+   "id": "A118_058",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "The original authority has an anchor."
+  },
+  {
+   "id": "A118_059",
+   "mission": "118",
+   "speaker": "ILYRA SEN",
+   "text": "A physical location?"
+  },
+  {
+   "id": "A118_060",
+   "mission": "118",
+   "speaker": "NOVA",
+   "text": "The map indicates a structure beneath the Dominion's central territory."
+  },
+  {
+   "id": "A118_061",
+   "mission": "118",
+   "speaker": "MAELIN",
+   "text": "That is the place the Dominion has forbidden anyone to enter."
+  },
+  {
+   "id": "A118_062",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "Who controls it?"
+  },
+  {
+   "id": "A118_063",
+   "mission": "118",
+   "speaker": "MAELIN",
+   "text": "The Nameless Regent."
+  },
+  {
+   "id": "A118_064",
+   "mission": "118",
+   "speaker": "KAEL",
+   "text": "You have accessed restricted historical material."
+  },
+  {
+   "id": "A118_065",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "Your people have been hiding evidence."
+  },
+  {
+   "id": "A118_066",
+   "mission": "118",
+   "speaker": "KAEL",
+   "text": "We have been protecting the Dominion."
+  },
+  {
+   "id": "A118_067",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "From the truth?"
+  },
+  {
+   "id": "A118_068",
+   "mission": "118",
+   "speaker": "KAEL",
+   "text": "From what happens when people believe they can change the boundary without understanding it."
+  },
+  {
+   "id": "A118_069",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "The sixth participant left an independent review authority. Someone removed it."
+  },
+  {
+   "id": "A118_070",
+   "mission": "118",
+   "speaker": "KAEL",
+   "text": "You don't understand what lies beneath this city."
+  },
+  {
+   "id": "A118_071",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "Then explain it."
+  },
+  {
+   "id": "A118_072",
+   "mission": "118",
+   "speaker": "KAEL",
+   "text": "That isn't my decision."
+  },
+  {
+   "id": "A118_073",
+   "mission": "118",
+   "speaker": "UNKNOWN TRANSMISSION",
+   "text": "Marshal Kael. Bring the Operator to the central citadel."
+  },
+  {
+   "id": "A118_074",
+   "mission": "118",
+   "speaker": "KAEL",
+   "text": "That is the Regent."
+  },
+  {
+   "id": "A118_075",
+   "mission": "118",
+   "speaker": "PLAYER",
+   "text": "Good. I have questions."
+  },
+  {
+   "id": "A118_076",
+   "mission": "118",
+   "speaker": "NOVA",
+   "text": "Operator, the transmission carries an authorization signature consistent with the unidentified authority."
   }
  ]
 }

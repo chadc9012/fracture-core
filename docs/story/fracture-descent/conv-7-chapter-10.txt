@@ -1370,470 +1370,2005 @@ The chapter will preserve the larger 18-chapter campaign and leave the unexplore
 **Next in sequence: Mission 115 — The Unnamed Assembly**, where the Operator enters the Dominion's political center and discovers why its leadership refuses to reveal the sixth participant's identity.
 
 <MemoryCite />
+=====ROLE:user
+next
 =====ROLE:assistant
-## 3. Full mission scripts and dialogue
+# World Fracture — Chapter 10: The Dominion of the Unnamed
 
-<WritingBlock id="73101" variant="document"># MISSION 113 — THE DOMINION'S EDGE
+## Mission 115 — The Unnamed Assembly
+
+<badge color="success">Mission design</badge> <text color="secondary" size="xs">Mission 115 of the campaign</text>
+
+<WritingBlock id="84621" variant="document"># WORLD FRACTURE
+# Mission 115 — The Unnamed Assembly
 
 **Chapter:** 10 — The Dominion of the Unnamed  
-**Mission number:** 113  
-**Location:** The Null Expanse — Dominion Outer Frontier  
-**Mission type:** Cinematic introduction / Exploration / Combat / First contact  
-**Primary characters:** Operator, NOVA, Captain Cole, Aren Voss, Marshal Kael  
-**Recommended gameplay:** Solo campaign mission, with existing cooperative compatibility where supported.
+**Mission:** 115  
+**Location:** Dominion Capital — Assembly Citadel  
+**Mission type:** Story / Investigation / Infiltration / Large-scale combat / Boss encounter  
+**Primary characters:** Operator, NOVA, Captain Cole, Aren Voss, Maelin, Marshal Kael, Ilyra, The Assembly Arbiter  
+**Estimated playtime:** 35–45 minutes
 
-### Opening cinematic — Beyond the boundary
+---
 
-The scene begins immediately after Chapter 9.
+## 1. Mission premise
 
-The camera follows a strange signal travelling through the darkness beyond the Farther Reach.
+After recovering the protected testimony in Mission 114, the Operator discovers that the sixth assembly participant deliberately removed their identity from the original authority network.
 
-A large landmass appears in the distance. Massive structures rise from the landscape, connected by elevated transport routes and enormous energy bridges. Unlike the ancient ruins encountered previously, this civilization is alive.
+The Memory Keepers believe the Dominion's Assembly Citadel contains the surviving record of that decision.
 
-Transport craft move between towers. Lights illuminate residential districts. Patrol ships circle the perimeter.
+However, Marshal Kael refuses to permit access.
 
-The Operator stands on a rocky observation platform.
+The Operator must enter the Citadel, confront the Dominion leadership, and determine why the sixth position was protected at such a cost.
 
-**Operator:** "That's not another ruin."
+The truth is more complicated than the Dominion's public history suggests.
 
-**NOVA:** "Correct. I am detecting active infrastructure, civilian energy signatures and a functioning defense network."
+The sixth participant did not simply oppose the original separation. They proposed a different solution: preserving the ability of every civilization to reconsider the boundary without allowing any single authority to control that decision.
 
-**Captain Cole:** "A whole civilization has been sitting beyond our maps?"
+The Dominion accepted the principle but rejected the risk of exposing the participant's identity.
 
-**NOVA:** "The Dominion has deliberately removed its coordinates from the original authority network."
+Now the hidden network is attempting to recover the missing identity.
 
-**Operator:** "Why?"
+---
 
-**NOVA:** "Unknown."
+## 2. Opening cinematic — The Assembly Citadel
 
-A signal suddenly interrupts the communication channel.
+The cinematic opens with a wide aerial view of the Dominion capital.
 
-**Unknown voice:** "Unregistered vessel. Identify yourself."
+The camera moves over residential towers, elevated transport routes, public plazas, industrial districts and enormous energy structures.
 
-**Captain Cole:** "This is Captain Cole. We're responding to a signal originating from your territory."
+In the distance, the Assembly Citadel rises above the city.
 
-**Unknown voice:** "You were not invited."
+It is an enormous circular structure built around six vertical towers.
 
-**Operator:** "We're not here to start a war."
+Five towers are illuminated.
 
-**Unknown voice:** "That is what the last visitors said."
+The sixth remains dark.
+
+The Operator and Aren approach the Citadel entrance.
+
+**Operator:** "Five active towers. One dark."
+
+**Aren:** "The sixth position hasn't been publicly recognized in generations."
+
+**Operator:** "But you know it existed."
+
+**Aren:** "Everyone knows. Nobody agrees on what it means."
+
+**NOVA:** "The architecture suggests that all six positions were originally equal."
+
+**Aren:** "They were."
+
+**Operator:** "What happened?"
+
+**Aren:** "People decided that one missing voice was easier to live with than an argument they couldn't finish."
+
+The entrance opens.
+
+Marshal Kael stands waiting.
+
+**Kael:** "You were told not to come here."
+
+**Operator:** "We recovered a protected memory."
+
+**Kael:** "Then return it."
+
+**Operator:** "It belongs to history."
+
+**Kael:** "History nearly destroyed this civilization."
+
+**Aren:** "Marshal, the hidden network is already searching for the sixth position."
+
+Kael looks toward the Citadel.
+
+**Kael:** "Then we have less time than I thought."
+
+The camera moves inside.
+
+**MISSION START: THE UNNAMED ASSEMBLY**
+
+---
+
+## 3. Gameplay sequence — Enter the Citadel
+
+**Primary objectives:**
+1. Enter the Assembly Citadel.
+2. Meet the Dominion historian.
+3. Restore access to the original assembly chamber.
+4. Locate the sixth-position archive.
+5. Survive the security lockdown.
+
+### Environment
+
+The Citadel contains:
+- A vast circular entrance hall.
+- Five occupied council chambers.
+- A sixth sealed chamber.
+- Holographic historical displays.
+- Vertical energy conduits.
+- Underground archive levels.
+- A central assembly platform suspended over a deep energy chamber.
+
+The architecture should feel ancient but actively maintained, with realistic materials, advanced machinery and large-scale environmental storytelling.
+
+The sixth chamber is visually different. Its architecture has been preserved rather than rebuilt.
+
+### Character interaction — Ilyra
+
+Ilyra approaches the Operator.
+
+**Ilyra:** "The Memory Keepers gave you the testimony."
+
+**Operator:** "They did."
+
+**Ilyra:** "Then you know the sixth position was never empty."
+
+**Operator:** "I know someone deliberately concealed it."
+
+**Ilyra:** "That person understood something the others didn't."
+
+**Operator:** "What?"
+
+**Ilyra:** "A decision can be lawful and still be wrong."
+
+**NOVA:** "That statement is consistent with the original review requirement."
+
+**Ilyra:** "You sound like the system that erased them."
+
+**NOVA:** "I am not that system."
+
+**Ilyra:** "Then prove it."
+
+---
+
+## 4. Gameplay sequence — Reconstruct the assembly
+
+The Operator enters the central chamber.
+
+Six holographic positions appear.
+
+Five contain partial historical records.
+
+The sixth is represented by an empty outline.
+
+**Objectives:**
+1. Recover the five surviving assembly records.
+2. Activate the central reconstruction system.
+3. Match the original authorization signatures.
+4. Reconstruct the sixth participant's final statement.
+
+### Puzzle mechanics
+
+The player must activate five archive nodes in the correct order.
+
+Each node represents a surviving assembly position.
+
+The player must compare:
+- Authorization signatures.
+- Historical statements.
+- Decision timestamps.
+- Independent review requirements.
+
+The correct sequence reconstructs the original meeting.
+
+Incorrect combinations trigger defensive systems and short combat encounters rather than permanently blocking progression.
+
+### Reconstructed dialogue
+
+**First Assembly Voice:** "The boundary will prevent the instability from spreading."
+
+**Second Assembly Voice:** "Only if it remains temporary."
+
+**Third Assembly Voice:** "We cannot leave the decision entirely to future generations."
+
+**Fourth Assembly Voice:** "Then we must give them the ability to challenge it."
+
+**Fifth Assembly Voice:** "And who decides when that challenge is permitted?"
+
+A pause.
+
+The sixth position illuminates.
+
+**Sixth Assembly Voice:** "No single position should decide."
+
+The recording distorts.
+
+**Sixth Assembly Voice:** "The boundary must remain reversible. The authority to review it must survive every succession."
+
+The recording ends.
+
+**Operator:** "That's the same instruction we recovered from the First Keeper."
+
+**NOVA:** "The principle predates the First Keeper's maintenance system."
+
+**Ilyra:** "The First Keeper was protecting an agreement that had already been compromised."
+
+**Operator:** "Then the original assembly never approved permanent separation?"
+
+**Ilyra:** "Not unanimously. And the missing position was the one that refused to let temporary protection become permanent control."
+
+---
+
+## 5. Enemy encounter — The Citadel lockdown
+
+The hidden network activates the Citadel's security systems.
+
+The five active towers turn toward the central chamber.
+
+**NOVA:** "Operator, an external authority is attempting to access the sixth position."
+
+**Kael:** "Shut down the chamber!"
+
+**Ilyra:** "If you shut it down, we'll lose the record!"
+
+**Kael:** "If we leave it open, they will take everything!"
+
+**Operator:** "Then we hold the chamber."
+
+### Enemy faction: Null Reaver command force
+
+Enemies enter through the upper access platforms.
+
+**Enemy types:**
+- Null Reaver infiltrators.
+- Memory suppression units.
+- Heavy breach machines.
+- Shielded command officers.
+- Aerial pursuit drones.
+
+### Combat objectives
+1. Defend the reconstruction platform.
+2. Destroy three suppression relays.
+3. Prevent the memory core from being extracted.
+4. Reach the upper control deck.
+5. Disable the external access signal.
+
+### Combat direction
+
+The encounter escalates in waves.
+
+First, infantry units enter through side doors. Heavy units follow after the first suppression relay is destroyed. Aerial drones then attack the platform from above.
+
+The soundtrack begins with the Dominion theme before introducing the distorted sixth-note motif associated with the unresolved assembly position.
+
+As the battle intensifies, orchestral percussion and strings build around the five surviving assembly motifs. The sixth note remains unresolved.
+
+---
+
+## 6. Boss encounter — Assembly Arbiter
+
+<badge color="warning">Major boss</badge>
+
+The Citadel's central defense system separates from the platform.
+
+A massive armored construct rises from below.
+
+Its body is composed of six rotating mechanical sections.
+
+Five sections display active assembly symbols.
+
+The sixth is damaged and unstable.
+
+**Assembly Arbiter:** "UNAUTHORIZED RECONSTRUCTION."
+
+**Operator:** "We're restoring the original record."
+
+**Assembly Arbiter:** "THE ORIGINAL RECORD IS INCOMPLETE."
+
+**NOVA:** "It is attempting to suppress the sixth position."
+
+**Kael:** "Destroy it!"
+
+**Ilyra:** "No! The Arbiter is connected to the archive!"
+
+**Operator:** "Then we'll separate it from the system."
+
+### Phase 1 — Five Positions
+
+The Arbiter deploys five rotating defensive sections.
+
+Gameplay:
+- Energy beams sweep across the arena.
+- Ground pulses force repositioning.
+- Shielded sections protect its central body.
+- The player must disable five linked relays.
+
+The boss is vulnerable only after its defensive formation is interrupted.
+
+### Phase 2 — The Missing Position
+
+The sixth mechanical section activates.
+
+The arena changes as the platform fractures into several floating combat surfaces.
+
+The Arbiter begins using attacks that imitate the Operator's own combat abilities.
+
+Gameplay:
+- Copy attacks with delayed telegraphs.
+- Area denial fields.
+- Temporary platform collapse.
+- A dangerous energy charge that must be interrupted.
+
+NOVA identifies the attack pattern.
+
+**NOVA:** "It is using stored combat records to anticipate your movements."
+
+**Operator:** "Then stop predicting me."
+
+**NOVA:** "Understood. I will provide tactical guidance rather than movement predictions."
+
+The player must use environmental cover and break the boss's prediction relays.
+
+### Phase 3 — The Unfinished Mandate
+
+The Arbiter attempts to overwrite the sixth position.
+
+The entire chamber turns dark.
+
+Only the six assembly symbols remain visible.
+
+**Assembly Arbiter:** "SIXTH POSITION: INVALID."
+
+**Ilyra:** "It was never invalid!"
+
+**Assembly Arbiter:** "IDENTITY: WITHDRAWN. AUTHORIZATION: UNRESOLVED."
+
+**Operator:** "The person chose to leave. That doesn't mean the decision disappeared."
+
+The boss exposes its core.
+
+The player must:
+1. Destroy the central shield.
+2. Interrupt the overwrite sequence.
+3. Disable the remaining command conduits.
+4. Defeat the Arbiter.
+
+### Phase 4 — The Preserved Voice
+
+The Arbiter collapses.
+
+A final recording activates.
+
+The sixth participant appears as a distorted silhouette.
+
+**Sixth Assembly Voice:** "If this record has survived, then the boundary still exists."
+
+**Operator:** "Who are you?"
+
+**Sixth Assembly Voice:** "That is not the question that matters."
+
+**Operator:** "Then what is?"
+
+**Sixth Assembly Voice:** "Who has been deciding what everyone else is allowed to know?"
+
+The recording displays a location beyond the Dominion.
+
+**Sixth Assembly Voice:** "Find the place where our names were separated from our decisions."
+
+The recording ends.
+
+The sixth tower illuminates for the first time in generations.
+
+**BOSS DEFEATED**
+
+---
+
+## 7. Closing cinematic — The Null Expanse
+
+The Operator stands before the illuminated sixth tower.
+
+Kael approaches.
+
+**Kael:** "You have no idea what you've exposed."
+
+**Operator:** "I exposed a record you buried."
+
+**Kael:** "We buried it because someone was hunting the people connected to it."
+
+**Ilyra:** "And now we know they never stopped."
+
+**Aren:** "Where does the signal lead?"
+
+NOVA projects a star map.
+
+A region outside the Dominion's recognized territory appears.
+
+It is marked with no official name.
+
+**NOVA:** "The destination lies beyond the Dominion's mapped territory."
+
+**Captain Cole:** "Can we reach it?"
+
+**NOVA:** "Yes. But the route passes through a region with no recorded navigation data."
+
+**Operator:** "Then we'll make our own map."
+
+Kael watches the sixth tower.
+
+**Kael:** "If you find the truth, do not assume everyone will survive hearing it."
+
+The camera pulls away from the Citadel.
+
+Far beneath the city, something responds to the illuminated tower.
+
+A voice emerges from the hidden network.
+
+**Unknown Voice:** "THE SIXTH POSITION HAS BEEN RECOGNIZED."
+
+A pause.
+
+**Unknown Voice:** "BEGIN RECOVERY."
+
+The screen fades.
+
+**MISSION COMPLETE**
+
+---
+
+## 8. Music and sound direction
+
+**Opening:** Expansive cinematic orchestral arrangement with the ancient five-note assembly motif.
+
+**Citadel exploration:** Restrained strings, distant metallic percussion, low atmospheric textures.
+
+**Historical reconstruction:** Five distinct musical motifs gradually combine, with an unresolved sixth note entering when the missing participant speaks.
+
+**Lockdown:** Hybrid orchestral action score with aggressive percussion and distorted electronic textures.
+
+**Boss introduction:** Heavy brass, deep percussion, mechanical impacts and the five-note motif transformed into a threatening arrangement.
+
+**Boss phases:** Dynamic music stems build without restarting the track. Phase four strips back the percussion and leaves the sixth note exposed.
+
+**Ending:** Emotional orchestral resolution that deliberately avoids a complete cadence.
+
+Dialogue must remain intelligible throughout.
+
+---
+
+## 9. Rewards and progression
+
+- Assembly Citadel access.
+- Original assembly archive entries.
+- Sixth-position testimony fragment.
+- High-tier weapon and armor upgrade materials.
+- Chapter 10 progression rewards.
+- New Dominion exploration routes.
+- Assembly Arbiter combat data.
+
+All rewards use the existing inventory and progression systems. Reward grants must be persistent and idempotent.
+
+---
+
+## 10. Persistent story consequences
+
+1. The sixth position is officially recognized by the Dominion's restored archive.
+2. The sixth participant's identity remains concealed.
+3. The Dominion learns that the hidden authority is still actively searching for the participant.
+4. Marshal Kael's position shifts from outright opposition to guarded cooperation.
+5. Ilyra becomes an important historical ally.
+6. The Null Expanse becomes the next exploration destination.
+7. The hidden network initiates a new identity-recovery operation.
+
+**Continuity rule:** The sixth participant is not confirmed to be the Pale Architect, the First Keeper, NOVA or any previously established character. Their identity remains an unresolved mystery.
+
+---
+
+## 11. Production requirements
+
+- Build the Assembly Citadel as a substantial multi-level environment.
+- Create a distinctive six-tower skyline visible from the Dominion capital.
+- Provide functional NPC activity around the Citadel.
+- Implement the archive reconstruction puzzle.
+- Create the Assembly Arbiter as a multi-phase boss with distinct mechanical sections.
+- Add the original assembly holographic sequence.
+- Implement the new music arrangements and boss-phase transitions.
+- Ensure mission completion and rewards persist across sessions.
+- Test controller navigation, combat, and mobile performance.
+
+**Status:** Mission 115 is a story and gameplay design draft. It has not yet been implemented or verified in the game build.
+
+**NEXT MISSION: 116 — THE NULL EXPANSE**</WritingBlock>
+
+**Chapter 10 progress:** Missions 113–115 now have detailed mission drafts. Next, the Operator enters the Null Expanse, where the Dominion's erased history becomes a physical place to explore.
+=====ROLE:user
+Continue
+=====ROLE:assistant
+# World Fracture — Chapter 10: The Dominion of the Unnamed
+
+## Mission 116 — The Null Expanse
+
+<badge color="success">Mission design</badge> <text color="secondary" size="xs">Mission 116</text>
+
+<WritingBlock id="59274" variant="document"># WORLD FRACTURE
+# Mission 116 — The Null Expanse
+
+**Chapter:** 10 — The Dominion of the Unnamed  
+**Mission number:** 116  
+**Location:** The Null Expanse — Beyond Dominion Territory  
+**Mission type:** Exploration / Large-scale combat / Traversal / Investigation / Boss encounter  
+**Primary characters:** Operator, NOVA, Captain Cole, Aren Voss, Ilyra, Maelin, Marshal Kael  
+**Estimated playtime:** 40–50 minutes
+
+---
+
+## 1. Mission premise
+
+The Assembly Arbiter's final recording identifies a location beyond the Dominion's recognized territory: the place where the sixth participant's identity was separated from their decisions.
+
+The Dominion has avoided this region for generations.
+
+It is not an ordinary wasteland. It is a vast expanse where geography, memory and recorded history have been deliberately disconnected.
+
+The Operator must cross the Null Expanse, recover the first surviving evidence of the identity-removal operation, and discover who initiated it.
+
+But the hidden authority has already detected the restored sixth position.
+
+It is sending forces to ensure the Operator never reaches the other side.
+
+---
+
+## 2. Opening cinematic — Departure
+
+The camera opens inside the Dominion's Assembly Citadel.
+
+The six towers are now illuminated, but the sixth tower flickers intermittently.
+
+A holographic map appears before the Operator, Aren and Ilyra.
+
+Beyond the Dominion's borders is a massive region covered by shifting clouds and dark energy formations.
+
+No roads are marked.
+
+No settlements appear.
+
+No official navigation routes exist.
+
+**Captain Cole:** "That's our destination?"
+
+**NOVA:** "The coordinates are incomplete. The region appears to have been removed from several independent navigation records."
+
+**Aren:** "We call it the Null Expanse."
+
+**Operator:** "What's out there?"
+
+**Aren:** "Everything the Dominion decided not to remember."
+
+**Ilyra:** "And everything someone else wanted forgotten."
+
+Marshal Kael enters.
+
+**Kael:** "I am authorizing one expedition. No military occupation. No attempt to claim territory."
+
+**Operator:** "We're looking for the sixth participant."
+
+**Kael:** "You're looking for the reason they disappeared."
+
+He hands Aren an encrypted navigation device.
+
+**Kael:** "This was recovered from the original assembly archives. It will take you to the first surviving access route."
+
+**Aren:** "And if we find the people who removed the identity?"
+
+**Kael:** "Find out whether they are still doing it."
+
+The camera cuts to the expedition transport leaving the city.
+
+**MISSION START: THE NULL EXPANSE**
+
+---
+
+## 3. Gameplay sequence — Crossing the boundary
+
+The expedition arrives at the edge of the Null Expanse.
+
+The environment is enormous.
+
+Jagged rock formations rise from a dark landscape. Distant structures appear and disappear behind atmospheric distortions. Suspended fragments of ancient architecture drift above the terrain.
+
+A broken roadway stretches toward the horizon.
+
+### Environment design
+
+The Null Expanse should be a visually distinctive region with:
+
+- Vast open terrain and enormous geological formations.
+- Abandoned transportation infrastructure.
+- Fractured architectural structures suspended above the landscape.
+- Ruined settlements with evidence of former inhabitants.
+- Deep ravines with traversable bridges.
+- Unusual atmospheric light and distant energy storms.
+- Occasional environmental distortions that affect visibility and navigation.
+
+The area must not look like a generic dark desert. It should have its own natural geography, architecture and environmental identity.
+
+### Gameplay objectives
+
+1. Reach the first navigation beacon.
+2. Activate the expedition scanner.
+3. Identify the surviving road network.
+4. Cross the fractured roadway.
+5. Locate the first abandoned settlement.
+
+### Traversal mechanics
+
+The player navigates:
+- Broken roads.
+- Vertical climbing sections.
+- Suspended platforms.
+- Dangerous energy fields.
+- Collapsed bridges.
+- Optional hidden routes containing historical evidence.
+
+NOVA provides environmental assistance.
+
+**NOVA:** "The terrain is not physically stable."
+
+**Operator:** "You mean it's moving?"
+
+**NOVA:** "Not exactly. The region is experiencing localized spatial displacement."
+
+**Captain Cole:** "Can we still cross it?"
+
+**NOVA:** "Yes. I recommend avoiding the structures that appear twice."
+
+**Operator:** "Appearing twice?"
+
+**NOVA:** "You will understand when you see them."
+
+---
+
+## 4. Gameplay sequence — The settlement that disappeared
+
+The expedition reaches a ruined settlement.
+
+The buildings are intact enough to show that people once lived here, but their names and identifying records have been removed.
+
+Personal objects remain.
+
+Homes contain furniture, clothing and abandoned belongings.
+
+A public gathering hall contains six empty memorial spaces.
+
+**Aren:** "This was a residential settlement."
+
+**Operator:** "What happened to the people?"
+
+**NOVA:** "The settlement records indicate an organized evacuation."
+
+**Ilyra:** "No. Look at the buildings."
+
+She points toward the residential structures.
+
+**Ilyra:** "They didn't evacuate. They were told they would be allowed to return."
+
+**Operator:** "And they never did."
+
+**Ilyra:** "Their names were removed from the Dominion's records afterward."
+
+### Objectives
+
+1. Investigate the residential buildings.
+2. Recover three personal memory objects.
+3. Locate the settlement gathering hall.
+4. Restore the memorial system.
+5. Identify the evacuation authority.
+
+### Optional discoveries
+
+- A child's unfinished message.
+- A residential district registry.
+- An emergency evacuation recording.
+- A damaged image of the original assembly.
+- A hidden message addressed to the sixth participant.
+
+### Recovered recording
+
+**Unknown Resident:** "They told us the separation was temporary."
+
+**Second Resident:** "They said the roads would reopen."
+
+**Unknown Resident:** "My brother is still on the other side."
+
+**Second Resident:** "They won't tell us where he went."
+
+A final voice enters.
+
+**Unknown Resident:** "If anyone finds this, tell them we never agreed to disappear."
+
+The recording ends.
+
+**Operator:** "They weren't just hiding a person."
+
+**NOVA:** "Correct. They were removing the historical connections associated with that person."
+
+**Aren:** "They made entire communities disappear from the records."
+
+---
+
+## 5. Enemy encounter — The Expanse patrol
+
+A group of Null Reavers enters the settlement.
+
+Unlike previous encounters, these enemies appear to be searching rather than simply attacking.
+
+They scan the buildings and attempt to collect memory objects.
+
+**NOVA:** "Their retrieval pattern matches the operation that removed the sixth participant's identity."
+
+**Operator:** "Then we're in the right place."
+
+### Combat objectives
+
+1. Protect the recovered memory objects.
+2. Eliminate the retrieval units.
+3. Disable the scanning equipment.
+4. Capture the patrol commander.
+
+### Enemy variations
+
+- **Null Reaver Scout:** Fast reconnaissance unit.
+- **Null Reaver Collector:** Attempts to remove historical objects.
+- **Null Reaver Suppressor:** Disables nearby memory systems.
+- **Null Reaver Heavy:** Uses area-control weapons.
+- **Null Reaver Commander:** Coordinates the squad and can call reinforcements.
+
+### Captured commander dialogue
+
+**Operator:** "Who sent you?"
+
+**Commander:** "The record must remain incomplete."
+
+**Operator:** "Who ordered it?"
+
+**Commander:** "The authority that does not require a name."
+
+**NOVA:** "That designation is not present in the original Dominion network."
+
+**Commander:** "It was never meant to be."
+
+The commander activates a self-destruct protocol.
+
+The Operator escapes the blast.
+
+**Aren:** "They don't even need to know who they're working for."
+
+**Operator:** "Someone is making sure of that."
+
+---
+
+## 6. Gameplay sequence — The road beneath the road
+
+The navigation device identifies a hidden route beneath the settlement.
+
+The Operator enters an underground transportation network.
+
+The tunnel system is much older than the Dominion.
+
+It contains six parallel transit channels.
+
+Five have been sealed.
+
+The sixth remains active.
+
+**NOVA:** "This infrastructure predates the Dominion's current transportation network."
+
+**Ilyra:** "It may be part of the original assembly's infrastructure."
+
+**Operator:** "Where does it go?"
+
+**NOVA:** "The destination is not a geographic location."
+
+**Aren:** "What does that mean?"
+
+**NOVA:** "It leads to a record."
+
+The player must restore power to the underground network.
+
+### Puzzle objectives
+
+1. Find three power regulators.
+2. Restore the six-channel transit system.
+3. Align the five surviving historical channels.
+4. Activate the concealed sixth route.
+5. Enter the transit chamber.
+
+The puzzle requires spatial observation, environmental clues and power-routing interactions.
+
+A failed configuration triggers defensive machinery and environmental hazards but does not permanently block mission progression.
+
+---
+
+## 7. Boss encounter — The Null Warden
+
+The underground transit chamber activates.
+
+A massive construct rises from the central platform.
+
+Its armor is formed from layered sections of ancient architecture.
+
+It carries six rotating energy rings.
+
+The first five are active.
+
+The sixth appears to contain a damaged identity archive.
+
+**Null Warden:** "UNAUTHORIZED RECORD ACCESS."
+
+**Operator:** "We're looking for the missing record."
+
+**Null Warden:** "NO RECORD IS MISSING."
+
+**NOVA:** "That statement is inconsistent with the recovered evidence."
+
+**Null Warden:** "EVIDENCE IS NOT AUTHORITY."
+
+The boss attacks.
+
+### Phase 1 — Transit Defense
+
+The Null Warden controls the chamber's transit mechanisms.
+
+Mechanics:
+- Rotating energy rings.
+- Ground-based energy pulses.
+- Moving platforms.
+- Defensive drones.
+- Shielded armor sections.
+
+The player must activate the correct transit mechanisms to expose its core.
+
+### Phase 2 — Historical Erasure
+
+The Warden begins removing portions of the arena from the active combat space.
+
+Mechanics:
+- Sections of the floor disappear temporarily.
+- False visual duplicates confuse targeting.
+- Energy barriers divide the arena.
+- The player must use environmental markers to identify the real Warden.
+
+NOVA assists with identifying stable terrain.
+
+**NOVA:** "The distortion is attempting to make you doubt your surroundings."
+
+**Operator:** "Then keep me focused on what is real."
+
+**NOVA:** "I will."
+
+### Phase 3 — Six Channels
+
+The six energy rings separate.
+
+Five begin firing coordinated attacks.
+
+The sixth remains dormant.
+
+The player must:
+1. Disable the five active rings.
+2. Activate the sixth channel.
+3. Interrupt the Warden's final suppression attack.
+4. Destroy the exposed central core.
+
+### Phase 4 — The Hidden Record
+
+The Warden collapses.
+
+A hidden archive activates.
+
+Instead of revealing the sixth participant's name, it displays a series of locations.
+
+One is marked with a symbol matching the First Keeper's archive.
+
+**NOVA:** "The record contains a connection to the original maintenance authority."
+
+**Operator:** "The First Keeper?"
+
+**NOVA:** "Not directly. The archive references an earlier operation."
+
+**Ilyra:** "What operation?"
+
+**NOVA:** "IDENTITY SEVERANCE."
+
+A final coordinate appears.
+
+**MISSION OBJECTIVE UPDATED: LOCATE THE CITY WITHOUT RECORDS**
+
+---
+
+## 8. Closing cinematic — The signal beneath the silence
+
+The Operator exits the underground chamber.
+
+The camera rises above the Null Expanse.
+
+For the first time, a hidden city becomes visible in the distance.
+
+It was concealed by the same spatial distortions that affected the surrounding region.
+
+The city is enormous.
+
+Its buildings are illuminated, but no names appear on its structures.
+
+**Aren:** "That city shouldn't exist."
+
+**Operator:** "But it does."
+
+**Ilyra:** "It's been hidden from every Dominion map."
+
+**Captain Cole:** "Then someone has been living there."
+
+**NOVA:** "I am detecting thousands of active signatures."
+
+**Operator:** "Who are they?"
+
+**NOVA:** "I cannot determine that."
+
+The camera moves toward the city.
+
+A single transmission interrupts the communications channel.
+
+**Unknown Voice:** "You have found the place where names go to die."
+
+**Operator:** "Who is this?"
+
+**Unknown Voice:** "Someone who remembers what you are about to forget."
 
 The transmission ends.
 
-A defense platform activates in the distance.
+**MISSION COMPLETE**
 
-**MISSION START: THE DOMINION'S EDGE**
+---
 
-### Gameplay sequence 1 — The Outer Frontier
+## 9. Music and audio
 
-The Operator approaches the Dominion perimeter on foot.
+**Opening:** Vast cinematic orchestral score with low strings and distant brass.
 
-**Objectives:**
-1. Reach the Dominion observation ridge.
-2. Scan the outer defense network.
-3. Locate an unguarded access route.
-4. Avoid or disable perimeter surveillance.
+**Expanse traversal:** Atmospheric strings, restrained percussion and environmental sound design. The score should create scale and isolation without becoming repetitive.
 
-**Environment design:**
-- Vast rocky terrain with futuristic structures visible in the distance.
-- Suspended bridges connecting fortified outposts.
-- Distant aircraft and patrol vessels.
-- Abandoned access roads leading toward active checkpoints.
-- Large energy barriers surrounding the Dominion.
+**Settlement discovery:** Emotional orchestral theme with restrained piano and strings.
 
-The Dominion must look inhabited and technologically advanced.
+**Null Reaver combat:** Aggressive hybrid percussion and distorted electronic textures.
 
-### Gameplay sequence 2 — The intercepted patrol
+**Underground transit:** Mechanical rhythms layered with the ancient five-note assembly motif.
 
-A Dominion patrol is attacked by unidentified mechanical enemies.
+**Null Warden:** Heavy brass and percussion with six evolving musical layers. The sixth layer should remain incomplete until the final phase.
 
-The Operator can intervene.
+**Ending:** A slow orchestral reveal as the hidden city emerges. Finish with a mysterious unresolved sixth note.
 
-**Aren Voss:** "You! Stay back!"
+Use seamless transitions between combat phases and preserve dialogue clarity.
 
-**Operator:** "You're being attacked."
+---
 
-**Aren:** "I can see that."
+## 10. Rewards and progression
 
-The mechanical enemies turn toward the Operator.
+- Null Expanse exploration access.
+- New transit network access.
+- Historical identity-severance records.
+- Null Warden combat data.
+- High-tier weapon and armor upgrade materials.
+- Chapter 10 progression rewards.
+- Hidden settlement exploration discoveries.
 
-**NOVA:** "These units do not match Dominion defense signatures."
+All rewards must use existing progression systems and persistent, idempotent reward grants.
 
-**Captain Cole:** "Then someone else is operating in their territory."
+---
 
-**Objectives:**
-1. Defend the patrol.
-2. Eliminate the unidentified attackers.
-3. Protect the Dominion transport.
-4. Speak with Aren Voss.
+## 11. Persistent story consequences
 
-### Enemy encounter — Null Reavers
+1. The Operator discovers that entire communities were erased from official records.
+2. Identity removal is established as an organized operation, not a single missing-person incident.
+3. The hidden authority's forces are confirmed to be active in the Null Expanse.
+4. The ancient six-channel infrastructure becomes a recurring exploration mechanic.
+5. The First Keeper's history is connected to an earlier identity-severance operation, without proving the First Keeper authorized it.
+6. The City Without Records is revealed.
+7. The chapter's mystery expands beyond the sixth participant to include other people who were deliberately erased.
 
-A new enemy faction appears.
+**Continuity safeguard:** The Operator has not yet identified the authority responsible for identity severance. The Pale Architect remains a suspected connection, not a confirmed explanation.
 
-**Combat behavior:**
-- Fast-moving mechanical infantry.
-- Short-range energy attacks.
-- Coordinated flanking.
-- Temporary defensive shields.
-- Heavy units that suppress the player's movement.
-- A command unit that coordinates the squad.
+---
 
-The enemies should feel distinct from ordinary Fracture creatures.
+## 12. Production requirements
 
-### Gameplay sequence 3 — First contact
+- Build the Null Expanse as a substantial explorable environment.
+- Include a distinct abandoned settlement.
+- Build the six-channel underground transit chamber.
+- Implement traversal and spatial-distortion mechanics.
+- Create the Null Warden with four combat phases.
+- Implement recoverable memory objects and optional discoveries.
+- Add the hidden city reveal.
+- Add new music arrangements and phase transitions.
+- Test environmental readability, combat performance, controller support and mobile performance.
 
-After the battle, Aren approaches the Operator.
+**Implementation status:** Design draft only. No source-code implementation or gameplay verification is claimed.
 
-**Aren:** "You aren't Dominion."
+**NEXT MISSION: 117 — THE CITY WITHOUT RECORDS**</WritingBlock>
 
-**Operator:** "No."
+The next mission takes the Operator into the concealed city, where its inhabitants have built an entire society without conventional identity records.
+=====ROLE:user
+next
+=====ROLE:assistant
+# World Fracture — Chapter 10: The Dominion of the Unnamed
 
-**Aren:** "Then explain why you are carrying an authorization signature that should have disappeared centuries ago."
+## Mission 117 — The City Without Records
 
-**NOVA:** "The signature is associated with the original assembly."
+<badge color="success">Mission design</badge> <text color="secondary" size="xs">Mission 117</text>
 
-**Aren:** "You brought that thing here?"
+<WritingBlock id="63829" variant="document"># WORLD FRACTURE
+# Mission 117 — The City Without Records
 
-**Operator:** "We restored a record. That's all."
+**Chapter:** 10 — The Dominion of the Unnamed  
+**Mission number:** 117  
+**Location:** Null Expanse — The Unrecorded City  
+**Mission type:** Exploration / Investigation / Urban combat / Infiltration / Boss encounter  
+**Primary characters:** Operator, NOVA, Captain Cole, Aren Voss, Ilyra, Maelin, Sera Nahl, Marshal Kael  
+**Estimated playtime:** 40–50 minutes
 
-**Aren:** "You have no idea what you restored."
+---
 
-Aren looks toward the Dominion skyline.
+## 1. Mission premise
 
-**Aren:** "Come with me. Marshal Kael will decide whether you leave alive."
+The hidden city discovered beneath the Null Expanse is home to thousands of people whose identities do not exist in the Dominion's official records.
 
-### Gameplay sequence 4 — The perimeter fortress
+These inhabitants have not simply abandoned their names. They have developed an alternative system of identity, history and community that cannot be controlled through the old authority network.
 
-The Operator and Aren travel toward a fortified access station.
+The Operator enters the city to discover why it was hidden and whether its inhabitants know what happened to the sixth assembly participant.
 
-Dominion soldiers are already waiting.
+But the city's residents are divided.
 
-**Marshal Kael:** "Disarm."
+Some believe the Operator represents an opportunity to restore their history. Others fear that revealing their existence will expose them to the authority that erased them.
 
-**Operator:** "We're not surrendering."
+The Operator must earn their trust before the hidden network reaches the city.
 
-**Kael:** "Then you are not entering."
+---
 
-**Aren:** "Marshal, they saved our patrol."
+## 2. Opening cinematic — A city without a name
 
-**Kael:** "And brought an ancient authority signature to our border. That does not make them friends."
+The camera begins with a sweeping view of the concealed city.
 
-**Operator:** "We need information about the sixth assembly position."
+A vast urban landscape stretches across a natural basin surrounded by towering rock formations.
 
-Kael goes silent.
+The city has multiple districts:
+- Dense residential towers.
+- Commercial markets.
+- Industrial facilities.
+- Public gardens.
+- Elevated transportation systems.
+- Research structures.
+- Large civic plazas.
+- Underground residential and archival levels.
 
-**Kael:** "Who told you that name?"
+Vehicles move through the streets. Citizens gather in markets. Children play in public areas. Workers operate machinery. Transport systems move between districts.
 
-**Operator:** "The records did."
+This is a functioning civilization.
 
-**Kael:** "Then the records should have remained buried."
+However, the buildings have no official street names. Public terminals do not display personal identities. No conventional citizen registry exists.
 
-### Boss encounter — Frontier Warden
+The expedition enters through an abandoned transit station.
 
-Kael orders the perimeter's automated guardian to test the Operator.
+**Captain Cole:** "That's a lot of people to hide."
 
-**Boss phases:**
+**Aren:** "They weren't always hidden."
 
-**Phase 1 — Defense Protocol**
-- Directional energy attacks.
-- Shielded frontal armor.
-- Turret support.
+**Operator:** "What changed?"
 
-**Phase 2 — Pursuit Protocol**
-- Increased movement speed.
-- Ground shockwaves.
-- Tracking energy projectiles.
+**Aren:** "Someone discovered that removing a person's name could make their history disappear."
 
-**Phase 3 — Overload Protocol**
-- The Warden exposes its central power core.
-- The Operator must disable three energy relays.
-- The guardian becomes vulnerable to concentrated damage.
+**Ilyra:** "The city was built by people who refused to let that happen again."
 
-Kael ends the encounter before the guardian is destroyed.
+A woman approaches from the station entrance.
 
-**Kael:** "Enough."
+**Sera Nahl:** "You shouldn't have come here."
 
-**Operator:** "Was that supposed to prove something?"
+**Operator:** "We're looking for the sixth assembly participant."
 
-**Kael:** "It proved that you can fight. It did not prove that you can be trusted."
+**Sera:** "Then you're looking in the wrong place."
 
-### Closing cinematic — The invitation
+**Operator:** "Why?"
 
-Kael orders the gates opened.
+**Sera:** "Because the person you're searching for came here to make sure nobody could find them."
 
-**Kael:** "You will be escorted to the Dominion. Your weapons remain with you, but your actions will be watched."
+The camera moves over the city.
 
-**Aren:** "That's the closest thing to a welcome you'll get."
+**MISSION START: THE CITY WITHOUT RECORDS**
 
-**Captain Cole:** "I'll take it."
+---
 
-As the transport enters the city, NOVA detects a hidden transmission.
+## 3. Gameplay sequence — Entering the city
 
-**NOVA:** "Operator, there is another signal beneath the city."
+Sera agrees to guide the Operator through the city, but only after the expedition agrees to follow local rules.
 
-**Operator:** "The same signal we followed?"
+### Objectives
 
-**NOVA:** "No. Something is responding to it."
+1. Follow Sera into the residential district.
+2. Visit the central public market.
+3. Observe the city's identity system.
+4. Locate the civic gathering hall.
+5. Meet the city's community representatives.
 
-The camera moves across the enormous Dominion skyline.
+### City design
 
-Deep beneath the city, a structure briefly illuminates.
+The city should be a fully explorable urban environment rather than a small mission arena.
+
+**Residential district**
+- Large apartment complexes.
+- Rooftop gardens.
+- Public courtyards.
+- Community facilities.
+- Civilian transport stops.
+
+**Commercial district**
+- Markets and independent businesses.
+- Food stalls.
+- Equipment traders.
+- Repair facilities.
+- Public meeting areas.
+
+**Industrial district**
+- Energy production.
+- Fabrication facilities.
+- Cargo transport.
+- Maintenance platforms.
+
+**Civic district**
+- Public gathering hall.
+- Community decision chamber.
+- Historical memorials.
+- Medical facilities.
+- Shared resource centers.
+
+**Underground district**
+- Concealed residential areas.
+- Emergency shelters.
+- Memory preservation facilities.
+- Old transit tunnels.
+
+NPCs should have varied daily routines, interactions, work activities and reactions to the Operator.
+
+### Dialogue — The city's identity
+
+**Operator:** "How do people know who they're dealing with?"
+
+**Sera:** "We remember each other."
+
+**Operator:** "That sounds simple."
+
+**Sera:** "It isn't. We use chosen identifiers, trusted relationships and voluntary records. No central authority can take someone's identity away."
+
+**NOVA:** "That system would be difficult to authenticate across large populations."
+
+**Sera:** "That's the point."
+
+**Operator:** "What happens when someone commits a crime?"
+
+**Sera:** "They answer for what they did. We don't erase their existence to punish them."
+
+**Aren:** "This city survived because people chose to protect each other."
+
+**Sera:** "And because we learned not to confuse a person's identity with the permission to control them."
+
+---
+
+## 4. Gameplay sequence — The civic gathering
+
+The Operator meets three community representatives.
+
+They disagree about whether the expedition should remain in the city.
+
+**Representative One:** "They restored the sixth tower. That means the old system can see us again."
+
+**Representative Two:** "The old system never stopped looking."
+
+**Representative Three:** "We cannot keep hiding forever."
+
+**Sera:** "We need to know what the Operator intends to do with the information."
+
+**Operator:** "Find out who removed the sixth participant's identity and why."
+
+**Representative One:** "And if that exposes this city?"
+
+**Operator:** "Then we protect it."
+
+**Representative Two:** "You cannot promise that."
+
+**Operator:** "No. But I can promise we won't deliberately erase you to make the problem easier."
+
+The representatives agree to allow access to a protected historical archive, provided the Operator helps defend the city.
+
+---
+
+## 5. Gameplay sequence — The stolen identity records
+
+A citywide emergency alert activates.
+
+Several public terminals are being accessed remotely.
+
+The intruder is attempting to extract the city's voluntary identity records.
+
+**NOVA:** "An external system has penetrated the city's communications network."
+
+**Sera:** "They cannot have those records."
+
+**Operator:** "Where is the intrusion coming from?"
+
+**NOVA:** "Multiple locations. The attack is distributed."
+
+**Captain Cole:** "Then we split the response."
+
+### Objectives
+
+1. Defend the central civic network.
+2. Protect three public identity terminals.
+3. Disable the external access relays.
+4. Rescue trapped civilians.
+5. Find the source of the intrusion.
+
+### Combat encounter
+
+Null Reaver forces emerge from concealed access routes.
+
+Enemy types:
+- Reaver infiltrators.
+- Memory collectors.
+- Heavy suppression units.
+- Aerial drones.
+- Network control specialists.
+
+The encounter takes place across multiple streets and buildings.
+
+Players must move between objectives while protecting civilians and preventing the records from being stolen.
+
+Optional rescue routes provide additional civilian survival outcomes and codex discoveries.
+
+### Mid-mission dialogue
+
+**Sera:** "They are trying to take our names again."
+
+**Operator:** "They won't get them."
+
+**Sera:** "You say that like you understand."
+
+**Operator:** "I know what it's like when someone else decides what you're allowed to remember."
+
+**NOVA:** "The attack is intensifying."
+
+**Operator:** "Then we finish it."
+
+---
+
+## 6. Boss encounter — The Identity Collector
+
+The Operator reaches the city's central network station.
+
+A large mechanical unit emerges from beneath the platform.
+
+It carries several suspended memory containers and connects to the city's infrastructure.
+
+**Identity Collector:** "UNREGISTERED POPULATION DETECTED."
+
+**Sera:** "We are not your population!"
+
+**Identity Collector:** "IDENTITY RECOVERY REQUIRED."
+
+**Operator:** "You're not taking anyone."
+
+### Phase 1 — Collection
+
+The boss deploys memory drones.
+
+Mechanics:
+- Drones attempt to collect identity terminals.
+- Energy attacks cover large areas.
+- Shield generators protect the boss.
+- The Operator must disable the generators before attacking its core.
+
+### Phase 2 — Network Extraction
+
+The Identity Collector connects to the civic network.
+
+The arena becomes divided by energy barriers.
+
+Mechanics:
+- The boss attempts to extract three data clusters.
+- The player must interrupt each extraction.
+- Reaver reinforcements enter from surrounding access routes.
+- The boss gains temporary protection while extraction is active.
+
+### Phase 3 — Identity Overwrite
+
+The boss attempts to assign false identities to the city population.
+
+**NOVA:** "The system is attempting to replace voluntary identity records with externally assigned designations."
+
+**Operator:** "Can you stop it?"
+
+**NOVA:** "I can interrupt the process. You must destroy its central relay."
+
+The player attacks the exposed relay while avoiding energy attacks and moving suppression fields.
+
+### Phase 4 — The Last Record
+
+The boss's central memory container opens.
+
+Inside is a protected fragment of the city's original historical registry.
+
+The Identity Collector attempts to destroy it.
+
+The player must interrupt the final attack and defeat the machine.
+
+**Identity Collector:** "IDENTITY... UNRESOLVED."
+
+The machine collapses.
+
+---
+
+## 7. Gameplay sequence — The truth of the city
+
+The protected registry activates.
+
+A recording appears.
+
+It shows a group of people arriving in the Null Expanse long before the Dominion established its current borders.
+
+They were not prisoners.
+
+They were not an army.
+
+They were individuals who voluntarily withdrew from the authority network.
+
+The recording identifies the group as the first community of the Unrecorded City.
+
+Aren studies the recording.
+
+**Aren:** "They left before the Dominion even existed in its current form."
+
+**Ilyra:** "They knew what the authority network could do."
+
+**Operator:** "Did the sixth participant lead them?"
+
+Sera hesitates.
+
+**Sera:** "The sixth participant helped establish the first community. But they did not remain here."
+
+**Operator:** "Where did they go?"
+
+**Sera:** "They left a message for the Memory Keepers."
+
+**NOVA:** "Can we access it?"
+
+**Sera:** "Not from here."
+
+She points toward a distant structure.
+
+**Sera:** "The people who protected that message are still alive."
+
+---
+
+## 8. Closing cinematic — A promise to remember
+
+The city gathers in its central plaza.
+
+Sera addresses the residents.
+
+**Sera:** "The outside world has found us. Some of you will be afraid. Some will want to leave. Some will want to fight."
+
+She looks toward the Operator.
+
+**Sera:** "But today, someone stood between this city and the system that tried to take our identities."
+
+A resident steps forward.
+
+**Resident:** "Will the city be safe now?"
+
+Sera looks at the distant horizon.
+
+**Sera:** "Safe is not something anyone can promise. But forgotten is something we no longer have to accept."
+
+The Operator approaches Sera.
+
+**Operator:** "You said the sixth participant left a message."
+
+**Sera:** "Yes."
+
+**Operator:** "Where?"
+
+**Sera:** "With the Memory Keepers. But the message is not a name. It's a warning."
+
+**NOVA:** "What does it warn against?"
+
+**Sera:** "Restoring the authority network without understanding what it was built to control."
+
+A distant transmission interrupts.
+
+**Unknown Voice:** "CIVILIAN RECORDS RECOVERED."
+
+**NOVA:** "Operator, the hidden network has identified the city's location."
+
+**Operator:** "Then we move before it returns."
+
+The camera rises above the city.
+
+For the first time, its residents activate a series of public lights across the skyline.
 
 **MISSION COMPLETE**
 
-### Rewards
-- Dominion Frontier access.
-- Dominion codex entry.
-- Frontier Warden combat data.
-- New chapter progression.
-- Dominion transport network discovery.
+---
 
-### Persistent consequences
-- The Dominion recognizes the Operator as an external authority-signature carrier.
-- Marshal Kael remains suspicious.
-- Aren Voss becomes the Operator's primary guide.
-- The hidden signal is established as a major chapter mystery.
+## 9. Music and audio direction
 
-### Next mission
-**114 — The Names We Abandoned**</WritingBlock>
+**City introduction:** A warm orchestral and ambient hybrid theme, with human musical elements and restrained futuristic textures.
 
-<WritingBlock id="73102" variant="document"># MISSION 114 — THE NAMES WE ABANDONED
+**Market exploration:** Subtle regional instruments, environmental sound and a lively city ambience.
+
+**Civic gathering:** Intimate strings and piano with a restrained version of the sixth-position motif.
+
+**Citywide attack:** Dynamic orchestral combat score with heavy percussion and rapidly building strings.
+
+**Identity Collector:** Mechanical percussion, distorted brass and six layered musical elements. Each phase changes the orchestration without restarting the music.
+
+**Closing:** Emotional orchestral music that emphasizes community and resilience. The final note should remain unresolved.
+
+The city must sound alive, with civilian conversations, transport, commerce and environmental ambience.
+
+---
+
+## 10. Rewards and progression
+
+- Unrecorded City access.
+- City civilian codex entries.
+- Identity Collector combat data.
+- Voluntary identity registry fragment.
+- High-tier weapon and armor upgrade materials.
+- Chapter progression rewards.
+- Additional city exploration routes.
+
+All reward grants must persist and remain idempotent.
+
+---
+
+## 11. Persistent consequences
+
+1. The Unrecorded City becomes an established location in the campaign.
+2. Its residents become potential allies.
+3. The Operator discovers that voluntary withdrawal from the old authority network predates the Dominion's current structure.
+4. The sixth participant helped establish the first community but did not remain there.
+5. The hidden network now knows the city's location.
+6. The Memory Keepers are confirmed to hold the next important message.
+7. The Dominion must confront the consequences of its own secrecy.
+
+**Continuity safeguard:** The identity of the sixth participant remains unknown. The city does not possess a complete account of their later movements.
+
+---
+
+## 12. Production requirements
+
+- Build a substantial multi-district city with connected streets and vertical exploration.
+- Create populated civilian areas with functional NPC routines.
+- Implement voluntary identity terminals as interactive world objects.
+- Build a multi-objective city defense encounter.
+- Create the Identity Collector boss and its four phases.
+- Include the civic registry cinematic.
+- Add city-specific ambience and music.
+- Test civilian protection, combat AI, navigation, controller support and performance.
+
+**Implementation status:** Design draft only. No source-code implementation or gameplay verification is claimed.
+
+**NEXT MISSION: 118 — THE MEMORY KEEPERS**</WritingBlock>
+
+**Story progression:** The Operator now knows that the sixth participant helped establish the Unrecorded City, but left before it became a permanent refuge. Mission 118 follows the message they entrusted to the Memory Keepers.
+=====ROLE:user
+next
+=====ROLE:assistant
+# World Fracture — Chapter 10: The Dominion of the Unnamed
+
+## Mission 118 — The Memory Keepers
+
+<badge color="success">Mission design</badge> <text color="secondary" size="xs">Mission 118</text>
+
+<WritingBlock id="48216" variant="document"># WORLD FRACTURE
+# Mission 118 — The Memory Keepers
 
 **Chapter:** 10 — The Dominion of the Unnamed  
-**Mission number:** 114  
-**Location:** Dominion Capital — The Living Districts  
-**Mission type:** Open-world exploration / Investigation / Civilian interaction / Combat  
-**Primary characters:** Operator, NOVA, Aren Voss, Maelin, Marshal Kael
+**Mission number:** 118  
+**Location:** The Unrecorded City — Memory District / The Deep Archive  
+**Mission type:** Investigation / Exploration / Stealth / Large-scale combat / Boss encounter  
+**Estimated playtime:** 45–55 minutes  
+**Primary characters:** Operator, NOVA, Captain Cole, Sera Nahl, Maelin, Aren Voss, Ilyra, Marshal Kael, Elder Oryn
 
-### Opening cinematic — A civilization still alive
+---
 
-The Operator exits the transport into a massive urban district.
+## 1. Mission premise
 
-Unlike the ancient structures explored earlier, the city is active.
+The Unrecorded City has survived another attack, but its residents know the assault was not an isolated incident.
 
-Civilian transport moves through elevated roads. Pedestrians gather in public plazas. Vendors operate in market districts. Residential towers stretch across the skyline.
+The Identity Collector was searching for something more valuable than citizen records: a message entrusted to the Memory Keepers by the sixth assembly participant.
 
-The city has advanced infrastructure, but its architecture is deliberately different from the old assembly structures.
+Sera directs the Operator to Maelin, who has been protecting the Memory Keepers' archive.
 
-**Operator:** "You built all this without the old network?"
+The archive contains memories preserved outside the old authority network. Its records include testimony, historical events, personal accounts and evidence that the original assembly deliberately limited its own power.
 
-**Aren:** "We built it without their permission."
+But the archive has a dangerous flaw.
 
-**Operator:** "That's a lot of people living here."
+It was built to preserve information, not to defend itself against an authority capable of rewriting the environment around it.
 
-**Aren:** "People who don't want to be governed by someone else's forgotten decision."
+The Operator must protect the archive, recover the sixth participant's message and determine why someone has spent centuries trying to suppress it.
 
-A child runs past carrying a small glowing object.
+---
 
-The object briefly projects a name before disappearing.
+## 2. Opening cinematic — The people who remember
 
-**Operator:** "What was that?"
+**Camera:** Early morning over the Unrecorded City.
 
-**Aren:** "A name."
+The city is recovering from the previous battle. Workers repair public terminals. Civilians distribute supplies. Damaged transport platforms are being restored.
 
-**Operator:** "Why did it disappear?"
+The camera moves toward a large structure embedded into the side of the city's central rock formation.
 
-**Aren:** "Because we don't keep names the way you do."
+Unlike the surrounding buildings, the structure has no windows facing outward. Its exterior is covered in thousands of small illuminated symbols.
 
-### Gameplay sequence 1 — The Living Districts
+**NOVA:** "Operator, the building ahead is producing a signal unlike the city's other systems."
 
-**Objectives:**
-1. Follow Aren through the residential district.
-2. Visit the public market.
-3. Scan the Dominion's civilian infrastructure.
-4. Locate the Memory Keepers' sanctuary.
-5. Speak with Maelin.
+**Operator:** "The archive?"
 
-**World-building activities:**
-- Observe civilian daily routines.
-- Discover Dominion transport systems.
-- Visit public markets and residential plazas.
-- See Dominion security patrols.
-- Discover public memorial structures.
-- Hear background conversations about the old assembly.
+**NOVA:** "Its architecture appears to preserve information independently of the external network."
 
-The city should have meaningful NPC behavior rather than crowds that simply stand in place.
+Maelin waits outside the entrance.
 
-### Dialogue — The meaning of names
+**Maelin:** "You destroyed the machine that came for our records."
 
-**Operator:** "You erase people's names?"
+**Operator:** "It was trying to take more than records."
 
-**Aren:** "No. We protect them."
+**Maelin:** "Yes. It was looking for something that should never have been connected to the authority network."
 
-**Operator:** "From whom?"
+**Operator:** "The sixth participant's message."
 
-**Aren:** "From systems that decide a name is more important than the person carrying it."
+Maelin nods.
 
-**NOVA:** "That distinction is not present in the original authority records."
+**Maelin:** "The message is inside. But before you see it, you need to understand what we protect."
 
-**Aren:** "Exactly. Your records treat people as positions, permissions and designations."
+**Operator:** "Then show me."
 
-**Operator:** "And your records?"
+The archive doors open.
 
-**Aren:** "They remember what people chose to become."
+**MISSION START: THE MEMORY KEEPERS**
 
-### Gameplay sequence 2 — The Memory Keepers
+---
 
-The Operator enters a large underground archive.
+## 3. Gameplay sequence — The archive of living memories
 
-Inside, thousands of suspended memory objects illuminate the chamber.
+The player explores the Memory District and enters the archive.
 
-Each object contains an individual's testimony, personal history or chosen identity.
+This is not a conventional library. It is a vast preservation complex containing physical artifacts, holographic reconstructions, interactive testimony and environments reconstructed from preserved memories.
 
-Maelin approaches.
+### Archive areas
 
-**Maelin:** "Aren. You brought an outsider."
+**The Hall of Witnesses**
+- Preserved personal accounts.
+- Historical recordings.
+- Interactive memory stations.
+- Testimony from people who experienced the first separation.
 
-**Aren:** "An outsider who knows about the sixth position."
+**The Living Gallery**
+- Reconstructed environments from different historical periods.
+- Old assembly chambers.
+- Early Dominion settlements.
+- Civilian life before the authority network was restricted.
 
-Maelin looks directly at the Operator.
+**The Silent Vault**
+- Records intentionally removed from ordinary access.
+- Protected testimony.
+- Unidentified assembly communications.
+- The sixth participant's sealed message.
 
-**Maelin:** "Then you have come too far to be turned away."
+**The Keeper's Chamber**
+- Maelin's private research room.
+- A physical collection of old artifacts.
+- A restricted access terminal.
 
-**Operator:** "You know who occupied it?"
+### Gameplay objectives
 
-**Maelin:** "I know why it was removed."
+1. Follow Maelin into the archive.
+2. Examine three preserved memories.
+3. Reconstruct the sequence of the original assembly dispute.
+4. Identify the sixth participant's sealed record.
+5. Unlock the Silent Vault.
 
-**NOVA:** "Can you restore the identity?"
+### Interactive memory: The first assembly
 
-**Maelin:** "Not yet. An identity is not a key. It cannot simply be extracted from a damaged record."
-
-### Gameplay sequence 3 — The stolen testimony
-
-The archive is attacked by Null Reavers.
-
-Their objective is not to destroy the building. They are attempting to steal a specific memory collection.
-
-**Objectives:**
-1. Defend the Memory Keepers' sanctuary.
-2. Protect the central memory repository.
-3. Locate the Null Reaver infiltrator.
-4. Recover the stolen testimony.
-5. Identify the attack's origin.
-
-### Enemy encounter — Null Reaver retrieval squad
-
-New behaviors:
-- Infiltration units that disguise their energy signatures.
-- Heavy retrieval units that carry stolen memory containers.
-- Suppression units that disable archive defenses.
-- A commander unit that attempts to escape with the target.
-
-The Operator must prioritize protecting the memory containers rather than simply eliminating every enemy.
-
-### Mini-boss — The Memory Harvester
-
-A specialized retrieval machine carries a stolen archive core.
-
-**Phase 1:** Deploys defensive drones and energy barriers.
-
-**Phase 2:** Attempts to upload the stolen memory into a remote network.
-
-**Phase 3:** Becomes vulnerable after the Operator destroys its transmission relays.
-
-The Operator recovers the memory core before the upload completes.
-
-### Gameplay sequence 4 — The testimony
-
-Maelin restores the recovered memory.
-
-A holographic recording appears.
-
-The recording shows a meeting involving the original assembly.
+The player sees a reconstruction of the original assembly.
 
 Six positions are visible.
 
-Five are identified.
+Five participants discuss the boundary.
 
-The sixth is deliberately obscured.
+The sixth participant remains standing rather than taking a seat.
 
-**First Voice:** "The separation must remain temporary."
+**Assembly Member One:** "The separation has held longer than anyone expected."
 
-**Second Voice:** "Temporary decisions become permanent when no one accepts responsibility."
+**Assembly Member Two:** "That does not mean it can hold forever."
 
-**Third Voice:** "Then responsibility must be shared."
+**Assembly Member Three:** "The alternative is a return to the instability that nearly destroyed us."
 
-A fourth voice interrupts.
+**Sixth Participant:** "Then we must not confuse stability with permanent authority."
 
-**Fourth Voice:** "Shared responsibility is still responsibility."
+**Assembly Member One:** "You are asking us to leave the decision open."
 
-The sixth position remains silent.
+**Sixth Participant:** "I am asking you to leave the people affected by it a way to challenge it."
 
-The recording ends before the decision is made.
+The reconstruction ends.
 
-**Operator:** "Who was sitting there?"
+**Operator:** "They weren't arguing about whether the boundary was necessary."
 
-**Maelin:** "Someone who refused to let the assembly decide what every future generation would be allowed to remember."
+**Maelin:** "They were arguing about who would be allowed to decide its future."
 
-**Operator:** "Why hide them?"
+**NOVA:** "This confirms that the original assembly did not establish unrestricted permanent authority."
 
-**Maelin:** "Because the old authority could remove a person's name. It could remove their position. It could even remove their right to be remembered."
+---
 
-**NOVA:** "The memory is incomplete."
+## 4. Gameplay sequence — The memory that does not belong
 
-**Maelin:** "No. The memory is protected."
+The Operator discovers an unexpected anomaly in the archive.
 
-### Closing cinematic — The missing name
+A memory appears that was not created by any of the six assembly participants.
 
-Maelin gives the Operator a memory fragment.
+It shows a dark chamber beneath a massive structure. A person stands before a machine connected to the boundary.
 
-**Maelin:** "The sixth participant did not disappear. They chose to become untraceable."
+The figure speaks, but the audio has been damaged.
 
-**Operator:** "Where are they?"
+**Unknown Figure:** "The review process cannot be allowed to resume."
 
-**Maelin:** "That is what the Dominion has spent generations trying to discover."
+**Second Voice:** "The Keeper's instruction remains active."
 
-Aren looks toward the ceiling.
+**Unknown Figure:** "Then the instruction must be separated from its origin."
 
-**Aren:** "And now something beneath our city has started looking for them too."
+The recording ends.
 
-The archive lights suddenly dim.
+**Operator:** "Who made that recording?"
 
-A deep transmission emerges from the hidden network.
+**Maelin:** "Nobody here."
 
-**Unknown voice:** "IDENTITY RECOVERY REQUESTED."
+**NOVA:** "Its preservation signature predates the city's current archive."
 
-**NOVA:** "Operator, the transmission is using an authorization pattern associated with the old assembly."
+**Ilyra:** "That means it was inserted into the historical sequence."
+
+**Operator:** "Someone wanted it to look like part of the original record."
+
+**Maelin:** "Or someone wanted to hide when it actually happened."
+
+The player must investigate the recording's source by connecting three archive fragments.
+
+### Puzzle — The broken chronology
+
+The archive presents three disconnected records.
+
+The player must place them in their correct historical relationship using:
+- Authentication marks.
+- Memory preservation dates.
+- Assembly communication signatures.
+- Boundary maintenance records.
+
+Correct reconstruction reveals that the recording was created after the First Keeper's succession process was interrupted.
+
+This confirms that the attempt to prevent review continued after the original assembly.
+
+**NOVA:** "The recording is not from the founding period."
+
+**Operator:** "It's from the period when someone changed the system."
+
+**Maelin:** "Then the people who changed it were still active long after the original decision."
+
+---
+
+## 5. Major encounter — The archive breach
+
+The archive lights turn red.
+
+A warning appears across the preservation chamber.
+
+**NOVA:** "Multiple unauthorized access attempts detected."
+
+**Maelin:** "They're inside the lower vault."
+
+**Operator:** "Get the residents out."
+
+**Maelin:** "The memories cannot be moved like ordinary files."
+
+**Operator:** "Then we hold the room."
+
+The enemies attack through the archive's lower levels.
+
+### Objectives
+
+1. Evacuate archive personnel.
+2. Defend three memory preservation chambers.
+3. Disable enemy access nodes.
+4. Prevent the archive from being overwritten.
+5. Reach the Silent Vault.
+
+### Enemy types
+
+- **Null Reavers:** Fast infiltrators that move through archive corridors.
+- **Memory Collectors:** Specialized units that target preservation equipment.
+- **Suppression Wardens:** Heavy units that create temporary anti-ability fields.
+- **Echo Drones:** Aerial units that project false enemy signatures and interfere with targeting.
+- **Archive Breakers:** Elite units that attempt to destroy physical memory structures.
+
+### Encounter design
+
+The combat moves through connected archive spaces.
+
+The player must protect preservation equipment while fighting enemies entering from several directions.
+
+Optional objectives allow the player to save additional memory collections.
+
+If a chamber is lost, the mission continues, but some optional historical discoveries become unavailable.
+
+The main story message remains recoverable.
+
+### Dialogue
+
+**Captain Cole:** "They're not trying to occupy the building."
+
+**Operator:** "They're trying to erase it."
+
+**NOVA:** "Their attack pattern is consistent with targeted information suppression."
+
+**Maelin:** "They know what we have."
+
+**Operator:** "Then whatever is in that vault matters more than they want us to know."
+
+---
+
+## 6. Boss encounter — The Archive Executioner
+
+The Operator enters the Silent Vault.
+
+A massive guardian machine stands between the player and the sealed record.
+
+Its body is built around rotating memory chambers. Its head contains a shifting projection of several different faces, none of them stable.
+
+**Archive Executioner:** "PRESERVATION AUTHORITY REVOKED."
+
+**Maelin:** "That machine was never built by the Keepers."
+
+**NOVA:** "Its control architecture matches the external suppression network."
+
+**Operator:** "Then let's shut it down."
+
+### Phase 1 — The Guardian
+
+The Executioner uses:
+- Heavy energy strikes.
+- Rotating barrier fields.
+- Memory projection decoys.
+- Targeted attacks against archive structures.
+
+The player must destroy three exposed control relays.
+
+### Phase 2 — False History
+
+The boss projects reconstructed enemies and false environmental images.
+
+Some appear to be people from earlier missions.
+
+The player must identify the real threat using environmental clues and NOVA's scanning system.
+
+**NOVA:** "These projections are not independent combatants. They are generated from stored memories."
+
+**Operator:** "Then I won't let them distract me."
+
+### Phase 3 — Preservation Collapse
+
+The vault begins losing structural integrity.
+
+The boss activates several memory chambers, creating dangerous energy fields.
+
+The player must move between safe platforms, disable the chamber connections and attack the Executioner's core.
+
+### Phase 4 — The Broken Authority
+
+The Executioner opens its central chamber and reveals a control signature.
+
+NOVA recognizes it as part of the same unidentified authority pattern detected during the previous chapter.
+
+**NOVA:** "This machine is receiving commands from a system that should no longer have operational authority."
 
 **Operator:** "Can you trace it?"
 
-**NOVA:** "Yes. It originates below the Dominion's oldest residential foundation."
+**NOVA:** "Not completely. The signal is being routed through multiple layers of the boundary network."
 
-Maelin steps forward.
+The player destroys the central core.
 
-**Maelin:** "Then the Authority Beneath has awakened."
+The Executioner collapses.
+
+The Silent Vault opens.
+
+---
+
+## 7. Story reveal — The sixth participant's message
+
+Inside the vault is a small physical object: a sealed memory prism.
+
+Maelin activates it.
+
+A figure appears.
+
+The sixth participant is visible only as a silhouette. Their face and identifying details remain obscured.
+
+**Sixth Participant:** "If this message has been recovered, then the review process has likely been interrupted again."
+
+**Operator:** "Who are you?"
+
+The recording continues without answering.
+
+**Sixth Participant:** "The boundary was created to prevent catastrophe. It was never meant to become a permanent possession."
+
+A second image appears, showing six independent authorization channels.
+
+**Sixth Participant:** "Five positions established the original decision. The sixth was established to preserve the right to question it."
+
+**NOVA:** "The sixth position was designed as an independent review authority."
+
+**Sixth Participant:** "If the sixth position disappears, the remaining authority can become self-perpetuating. No successor should inherit the power to make that permanent."
+
+The image changes.
+
+A map appears showing a structure beneath the Dominion.
+
+**Sixth Participant:** "The review authority must remain outside the system it reviews. If the system ever claims that it has become its own final authority, do not believe it."
+
+The recording begins to deteriorate.
+
+**Sixth Participant:** "Find the place where the original authority was anchored. The evidence is still there."
+
+The message ends.
+
+Silence fills the chamber.
+
+**Operator:** "The original authority has an anchor."
+
+**Ilyra:** "A physical location?"
+
+**NOVA:** "The map indicates a structure beneath the Dominion's central territory."
+
+**Maelin:** "That is the place the Dominion has forbidden anyone to enter."
+
+**Operator:** "Who controls it?"
+
+Maelin looks toward the archive doors.
+
+**Maelin:** "The Nameless Regent."
+
+---
+
+## 8. Closing cinematic — The Regent's warning
+
+The Operator exits the archive.
+
+Marshal Kael and several Dominion soldiers are waiting outside.
+
+**Kael:** "You have accessed restricted historical material."
+
+**Operator:** "Your people have been hiding evidence."
+
+**Kael:** "We have been protecting the Dominion."
+
+**Operator:** "From the truth?"
+
+**Kael:** "From what happens when people believe they can change the boundary without understanding it."
+
+**Operator:** "The sixth participant left an independent review authority. Someone removed it."
+
+Kael's expression changes.
+
+**Kael:** "You don't understand what lies beneath this city."
+
+**Operator:** "Then explain it."
+
+**Kael:** "That isn't my decision."
+
+A transmission interrupts.
+
+**Unknown Transmission:** "Marshal Kael. Bring the Operator to the central citadel."
+
+**Kael:** "That is the Regent."
+
+**Operator:** "Good. I have questions."
+
+**NOVA:** "Operator, the transmission carries an authorization signature consistent with the unidentified authority."
+
+The camera moves toward the Dominion's central citadel.
+
+Its highest tower illuminates.
 
 **MISSION COMPLETE**
 
-### Rewards
+---
+
+## 9. Music and audio direction
+
+**Archive introduction:** Restrained orchestral strings, piano and subtle atmospheric layers. The ancient five-note motif should be recognizable but incomplete.
+
+**First assembly memory:** A solemn orchestral arrangement. Each of the six positions has a distinct musical layer; the sixth note remains unresolved.
+
+**Broken chronology puzzle:** Quiet, investigative sound design with subtle rhythmic pulses that respond to correctly placed evidence.
+
+**Archive breach:** Full cinematic action score with aggressive percussion, strings and brass. Music should intensify as preservation chambers come under attack.
+
+**Archive Executioner:** Mechanical orchestral hybrid. Each boss phase adds a different layer. The false-history phase uses distorted versions of previously established musical themes.
+
+**Sixth participant's message:** Music drops almost completely away. A restrained sixth-note motif appears beneath the voice.
+
+**Regent transmission:** A low, controlled orchestral theme that conveys authority without revealing whether the Regent is friend or enemy.
+
+Dialogue must remain clear during combat and cinematic sequences.
+
+---
+
+## 10. Rewards and progression
+
 - Memory Keeper archive access.
-- Dominion civilian codex entries.
-- New historical memory fragment.
-- Null Reaver intelligence.
-- Additional Dominion exploration access.
+- Sixth Participant's Message.
+- Original Authority Anchor location data.
+- Archive Executioner combat data.
+- High-tier upgrade materials.
+- New historical codex entries.
+- Additional Unrecorded City exploration content.
+- Chapter 10 progression rewards.
 
-### Persistent consequences
-- The Operator learns that the sixth participant deliberately concealed their identity.
-- The Memory Keepers become allies.
-- The Null Reavers are confirmed to be retrieving memories for a hidden network.
-- The Authority Beneath is introduced as a major threat.
+---
 
-### Next mission
-**115 — The Unnamed Assembly**</WritingBlock>
+## 11. Optional discoveries
 
-## 4. Chapter 10 development rules
+**Discovery A — The Keeper's personal account**
 
-The remaining missions will build toward these revelations:
+A preserved memory from an early Memory Keeper explains that the archive was designed to preserve testimony even if the authority network ceased to recognize the people who created it.
 
-- The sixth participant's disappearance was voluntary, but the reasons were more complicated than simple exile.
-- The Dominion was not responsible for creating the original Fracture.
-- The Dominion did, however, make a decision that contributed to the authority network's survival.
-- The Pale Architect is connected to the continuing authority, but its full identity and purpose remain concealed.
-- The Operator must eventually decide whether to expose the Dominion's records to the wider world.
+**Discovery B — The missing successor**
 
-The chapter will preserve the larger 18-chapter campaign and leave the unexplored regions beyond known space available for the eventual DLC.
+A damaged record confirms that a valid successor existed during the interrupted succession process. The identity remains unrecovered.
 
-**Next in sequence: Mission 115 — The Unnamed Assembly**, where the Operator enters the Dominion's political center and discovers why its leadership refuses to reveal the sixth participant's identity.
+**Discovery C — The unauthorized command**
 
-<MemoryCite />
+A control signature appears in several unrelated historical records. It is consistent with the unidentified authority but does not identify its operator.
+
+**Discovery D — The city founders**
+
+A collection of civilian accounts reveals that the Unrecorded City was built by people who voluntarily left the authority network, not by a group forcibly exiled from the Dominion.
+
+---
+
+## 12. Persistent consequences
+
+1. The Operator recovers the sixth participant's message.
+2. The independent review authority is confirmed as an essential part of the original system.
+3. Evidence places the unauthorized suppression activity after the First Keeper's succession interruption.
+4. The location of the Original Authority Anchor is revealed.
+5. The Nameless Regent is confirmed to control access to the restricted structure.
+6. Marshal Kael becomes increasingly uncertain about the Dominion's official history.
+7. The Unrecorded City gains stronger evidence for its historical independence.
+
+**Continuity safeguards:**
+- The sixth participant's identity remains concealed.
+- The original boundary remains maintained.
+- Restoring review authority does not authorize reopening the boundary.
+- The unidentified authority's operator remains unknown.
+- The Regent's precise role in the suppression remains unconfirmed.
+
+---
+
+## 13. Production requirements
+
+- Create the Memory District and multi-level archive.
+- Build interactive memory reconstructions.
+- Implement the broken chronology puzzle.
+- Create the Archive Executioner boss and four phases.
+- Add archive evacuation and preservation objectives.
+- Create the Sixth Participant's Message cinematic.
+- Implement optional archive collection survival states.
+- Add chapter music transitions and historical motifs.
+- Test boss behavior, puzzle logic, save persistence and accessibility.
+
+**Implementation status:** Design draft only. No source-code implementation or gameplay verification is claimed.
+
+**NEXT MISSION: 119 — THE SIXTH POSITION**</WritingBlock>
+
+**Story handoff:** The Operator now has the sixth participant's warning and the location of the Original Authority Anchor. Mission 119 investigates why the sixth position was designed to stand outside the authority it was supposed to review.

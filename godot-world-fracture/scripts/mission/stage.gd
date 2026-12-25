@@ -67,6 +67,8 @@ const EXTRAS := {
 	"TESSA": ["npc-paramedic", "female", "athletic", 1.0], "ELDER": ["npc-elder", "male", "slim", 1.0],
 	"VEY": ["npc-beige-suit", "female", "slim", 1.0], "JONAS": ["npc-tee-jeans", "male", "slim", 1.0],
 	"DARIAN": ["npc-hunter", "male", "athletic", 1.0], "RHEA": ["npc-leather", "female", "athletic", 1.0],
+	"SERA NAHL": ["npc-leather", "female", "slim", 1.0], "MAELIN": ["npc-elder", "female", "slim", 1.0],
+	"AREN": ["npc-army", "male", "athletic", 1.0], "KAEL": ["npc-swat", "male", "heavy", 1.0],
 	"ILYAN": ["npc-beige-suit", "male", "slim", 1.0],
 	"VOLUNTEER": ["npc-tee-jeans", "female", "athletic", 1.0], "TECHNICIAN": ["npc-engineer", "male", "athletic", 1.0],
 	"MEDICAL OFFICER": ["npc-paramedic", "male", "athletic", 1.0], "SECOND OFFICER": ["npc-swat", "male", "athletic", 1.0],

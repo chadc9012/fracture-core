@@ -1291,6 +1291,147 @@
     }
    }
   },
+  "116": {
+   "title": "The Null Expanse",
+   "cues": {
+    "null_expanse_departure": {
+     "scene": "Departure",
+     "type": "mystery",
+     "direction": "Opening: Vast cinematic orchestral score with low strings and distant brass. Expanse traversal: Atmospheric strings, restrained percussion and environmental sound design. The score should create scale and isolation without becoming repetitive. Settlement discovery: Emotional orchestral theme with restrained piano and strings. Null Reaver combat: Aggressive hybrid percussion and distorted electroni",
+     "prompt": "Mysterious cinematic exploration music, departure in The Null Expanse — beyond Dominion territory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "crossing_null": {
+     "scene": "Crossing the Boundary",
+     "type": "tension",
+     "direction": "Opening: Vast cinematic orchestral score with low strings and distant brass. Expanse traversal: Atmospheric strings, restrained percussion and environmental sound design. The score should create scale and isolation without becoming repetitive. Settlement discovery: Emotional orchestral theme with restrained piano and strings. Null Reaver combat: Aggressive hybrid percussion and distorted electroni",
+     "prompt": "Cinematic tension, crossing the boundary in The Null Expanse — beyond Dominion territory, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "settlement_disappeared": {
+     "scene": "The Settlement That Disappeared",
+     "type": "mystery",
+     "direction": "Opening: Vast cinematic orchestral score with low strings and distant brass. Expanse traversal: Atmospheric strings, restrained percussion and environmental sound design. The score should create scale and isolation without becoming repetitive. Settlement discovery: Emotional orchestral theme with restrained piano and strings. Null Reaver combat: Aggressive hybrid percussion and distorted electroni",
+     "prompt": "Mysterious cinematic exploration music, the settlement that disappeared in The Null Expanse — beyond Dominion territory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "expanse_patrol": {
+     "scene": "The Expanse Patrol",
+     "type": "action",
+     "direction": "Opening: Vast cinematic orchestral score with low strings and distant brass. Expanse traversal: Atmospheric strings, restrained percussion and environmental sound design. The score should create scale and isolation without becoming repetitive. Settlement discovery: Emotional orchestral theme with restrained piano and strings. Null Reaver combat: Aggressive hybrid percussion and distorted electroni",
+     "prompt": "Driving hybrid orchestral combat music, the expanse patrol in The Null Expanse — beyond Dominion territory, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "road_beneath_road": {
+     "scene": "The Road Beneath the Road",
+     "type": "mystery",
+     "direction": "Opening: Vast cinematic orchestral score with low strings and distant brass. Expanse traversal: Atmospheric strings, restrained percussion and environmental sound design. The score should create scale and isolation without becoming repetitive. Settlement discovery: Emotional orchestral theme with restrained piano and strings. Null Reaver combat: Aggressive hybrid percussion and distorted electroni",
+     "prompt": "Mysterious cinematic exploration music, the road beneath the road in The Null Expanse — beyond Dominion territory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "null_warden": {
+     "scene": "The Null Warden",
+     "type": "boss",
+     "direction": "Opening: Vast cinematic orchestral score with low strings and distant brass. Expanse traversal: Atmospheric strings, restrained percussion and environmental sound design. The score should create scale and isolation without becoming repetitive. Settlement discovery: Emotional orchestral theme with restrained piano and strings. Null Reaver combat: Aggressive hybrid percussion and distorted electroni",
+     "prompt": "Epic cinematic boss battle music, the null warden in The Null Expanse — beyond Dominion territory, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "signal_beneath_silence": {
+     "scene": "The Signal Beneath the Silence",
+     "type": "dark",
+     "direction": "Opening: Vast cinematic orchestral score with low strings and distant brass. Expanse traversal: Atmospheric strings, restrained percussion and environmental sound design. The score should create scale and isolation without becoming repetitive. Settlement discovery: Emotional orchestral theme with restrained piano and strings. Null Reaver combat: Aggressive hybrid percussion and distorted electroni",
+     "prompt": "Dark minimal cinematic cue, the signal beneath the silence in The Null Expanse — beyond Dominion territory, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
+  "117": {
+   "title": "The City Without Records",
+   "cues": {
+    "city_without_name": {
+     "scene": "A City Without a Name",
+     "type": "mystery",
+     "direction": "City introduction: A warm orchestral and ambient hybrid theme, with human musical elements and restrained futuristic textures. Market exploration: Subtle regional instruments, environmental sound and a lively city ambience. Civic gathering: Intimate strings and piano with a restrained version of the sixthposition motif. Citywide attack: Dynamic orchestral combat score with heavy percussion and rap",
+     "prompt": "Mysterious cinematic exploration music, a city without a name in The city without records, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "entering_city": {
+     "scene": "Entering the City",
+     "type": "tension",
+     "direction": "City introduction: A warm orchestral and ambient hybrid theme, with human musical elements and restrained futuristic textures. Market exploration: Subtle regional instruments, environmental sound and a lively city ambience. Civic gathering: Intimate strings and piano with a restrained version of the sixthposition motif. Citywide attack: Dynamic orchestral combat score with heavy percussion and rap",
+     "prompt": "Cinematic tension, entering the city in The city without records, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "civic_gathering": {
+     "scene": "The Civic Gathering",
+     "type": "mystery",
+     "direction": "City introduction: A warm orchestral and ambient hybrid theme, with human musical elements and restrained futuristic textures. Market exploration: Subtle regional instruments, environmental sound and a lively city ambience. Civic gathering: Intimate strings and piano with a restrained version of the sixthposition motif. Citywide attack: Dynamic orchestral combat score with heavy percussion and rap",
+     "prompt": "Mysterious cinematic exploration music, the civic gathering in The city without records, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "stolen_records": {
+     "scene": "The Stolen Identity Records",
+     "type": "action",
+     "direction": "City introduction: A warm orchestral and ambient hybrid theme, with human musical elements and restrained futuristic textures. Market exploration: Subtle regional instruments, environmental sound and a lively city ambience. Civic gathering: Intimate strings and piano with a restrained version of the sixthposition motif. Citywide attack: Dynamic orchestral combat score with heavy percussion and rap",
+     "prompt": "Driving hybrid orchestral combat music, the stolen identity records in The city without records, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "identity_collector": {
+     "scene": "The Identity Collector",
+     "type": "boss",
+     "direction": "City introduction: A warm orchestral and ambient hybrid theme, with human musical elements and restrained futuristic textures. Market exploration: Subtle regional instruments, environmental sound and a lively city ambience. Civic gathering: Intimate strings and piano with a restrained version of the sixthposition motif. Citywide attack: Dynamic orchestral combat score with heavy percussion and rap",
+     "prompt": "Epic cinematic boss battle music, the identity collector in The city without records, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "truth_of_city": {
+     "scene": "The Truth of the City",
+     "type": "mystery",
+     "direction": "City introduction: A warm orchestral and ambient hybrid theme, with human musical elements and restrained futuristic textures. Market exploration: Subtle regional instruments, environmental sound and a lively city ambience. Civic gathering: Intimate strings and piano with a restrained version of the sixthposition motif. Citywide attack: Dynamic orchestral combat score with heavy percussion and rap",
+     "prompt": "Mysterious cinematic exploration music, the truth of the city in The city without records, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "promise_to_remember": {
+     "scene": "A Promise to Remember",
+     "type": "mystery",
+     "direction": "City introduction: A warm orchestral and ambient hybrid theme, with human musical elements and restrained futuristic textures. Market exploration: Subtle regional instruments, environmental sound and a lively city ambience. Civic gathering: Intimate strings and piano with a restrained version of the sixthposition motif. Citywide attack: Dynamic orchestral combat score with heavy percussion and rap",
+     "prompt": "Mysterious cinematic exploration music, a promise to remember in The city without records, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "118": {
+   "title": "The Memory Keepers",
+   "cues": {
+    "people_who_remember": {
+     "scene": "The People Who Remember",
+     "type": "mystery",
+     "direction": "Archive introduction: Restrained orchestral strings, piano and subtle atmospheric layers. The ancient fivenote motif should be recognizable but incomplete. First assembly memory: A solemn orchestral arrangement. Each of the six positions has a distinct musical layer; the sixth note remains unresolved. Broken chronology puzzle: Quiet, investigative sound design with subtle rhythmic pulses that resp",
+     "prompt": "Mysterious cinematic exploration music, the people who remember in The city's archive of living memories, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "living_memories": {
+     "scene": "The Archive of Living Memories",
+     "type": "mystery",
+     "direction": "Archive introduction: Restrained orchestral strings, piano and subtle atmospheric layers. The ancient fivenote motif should be recognizable but incomplete. First assembly memory: A solemn orchestral arrangement. Each of the six positions has a distinct musical layer; the sixth note remains unresolved. Broken chronology puzzle: Quiet, investigative sound design with subtle rhythmic pulses that resp",
+     "prompt": "Mysterious cinematic exploration music, the archive of living memories in The city's archive of living memories, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "broken_chronology": {
+     "scene": "The Memory That Does Not Belong",
+     "type": "mystery",
+     "direction": "Archive introduction: Restrained orchestral strings, piano and subtle atmospheric layers. The ancient fivenote motif should be recognizable but incomplete. First assembly memory: A solemn orchestral arrangement. Each of the six positions has a distinct musical layer; the sixth note remains unresolved. Broken chronology puzzle: Quiet, investigative sound design with subtle rhythmic pulses that resp",
+     "prompt": "Mysterious cinematic exploration music, the memory that does not belong in The city's archive of living memories, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "archive_breach": {
+     "scene": "The Archive Breach",
+     "type": "action",
+     "direction": "Archive introduction: Restrained orchestral strings, piano and subtle atmospheric layers. The ancient fivenote motif should be recognizable but incomplete. First assembly memory: A solemn orchestral arrangement. Each of the six positions has a distinct musical layer; the sixth note remains unresolved. Broken chronology puzzle: Quiet, investigative sound design with subtle rhythmic pulses that resp",
+     "prompt": "Driving hybrid orchestral combat music, the archive breach in The city's archive of living memories, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "archive_executioner": {
+     "scene": "The Archive Executioner",
+     "type": "boss",
+     "direction": "Archive introduction: Restrained orchestral strings, piano and subtle atmospheric layers. The ancient fivenote motif should be recognizable but incomplete. First assembly memory: A solemn orchestral arrangement. Each of the six positions has a distinct musical layer; the sixth note remains unresolved. Broken chronology puzzle: Quiet, investigative sound design with subtle rhythmic pulses that resp",
+     "prompt": "Epic cinematic boss battle music, the archive executioner in The city's archive of living memories, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "sixth_message": {
+     "scene": "The Sixth Participant's Message",
+     "type": "mystery",
+     "direction": "Archive introduction: Restrained orchestral strings, piano and subtle atmospheric layers. The ancient fivenote motif should be recognizable but incomplete. First assembly memory: A solemn orchestral arrangement. Each of the six positions has a distinct musical layer; the sixth note remains unresolved. Broken chronology puzzle: Quiet, investigative sound design with subtle rhythmic pulses that resp",
+     "prompt": "Mysterious cinematic exploration music, the sixth participant's message in The city's archive of living memories, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "regents_warning": {
+     "scene": "The Regent's Warning",
+     "type": "dark",
+     "direction": "Archive introduction: Restrained orchestral strings, piano and subtle atmospheric layers. The ancient fivenote motif should be recognizable but incomplete. First assembly memory: A solemn orchestral arrangement. Each of the six positions has a distinct musical layer; the sixth note remains unresolved. Broken chronology puzzle: Quiet, investigative sound design with subtle rhythmic pulses that resp",
+     "prompt": "Dark minimal cinematic cue, the regent's warning in The city's archive of living memories, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
   "12": {
    "title": "The Drowned Archive",
    "cues": {

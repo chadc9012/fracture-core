@@ -60,7 +60,7 @@ def main():
     for mid in range(lo, hi + 1):
         m = str(mid)
         block = sp.mission_text(path, m)
-        title = re.search(r"Mission %s[:—–-]\s*([^\n<*]+)" % m, block).group(1).strip()
+        title = re.search(r"Mission %s\s*[:—–-]\s*([^\n<*]+)" % m, block).group(1).strip()
         loc = (re.search(r"\*\*Location:\*\*\s*([^\n]*)", block) or re.search(r"Location:\*?\*?\s*([^\n]*)", block))
         loc = loc.group(1).strip() if loc else "The original network"
         w = next(x for x in WORLDS if not x[0] or any(k in loc.lower() for k in x[0]))

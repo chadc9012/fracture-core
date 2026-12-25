@@ -49684,6 +49684,1880 @@
 ""
 ]
 },
+"A116_001": {
+"speaker": "KADE",
+"text": "That's our destination?",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"A116_002": {
+"speaker": "NOVA",
+"text": "The coordinates are incomplete. The region appears to have been removed from several independent navigation records.",
+"dur": 7.0,
+"variants": [
+""
+]
+},
+"A116_003": {
+"speaker": "AREN",
+"text": "We call it the Null Expanse.",
+"dur": 2.59,
+"variants": [
+""
+]
+},
+"A116_004": {
+"speaker": "PLAYER",
+"text": "What's out there?",
+"dur": 1.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A116_005": {
+"speaker": "AREN",
+"text": "Everything the Dominion decided not to remember.",
+"dur": 3.8,
+"variants": [
+""
+]
+},
+"A116_006": {
+"speaker": "ILYRA SEN",
+"text": "And everything someone else wanted forgotten.",
+"dur": 3.12,
+"variants": [
+""
+]
+},
+"A116_007": {
+"speaker": "KAEL",
+"text": "I am authorizing one expedition. No military occupation. No attempt to claim territory.",
+"dur": 6.51,
+"variants": [
+""
+]
+},
+"A116_008": {
+"speaker": "PLAYER",
+"text": "We're looking for the sixth participant.",
+"dur": 2.31,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A116_009": {
+"speaker": "KAEL",
+"text": "You're looking for the reason they disappeared.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A116_010": {
+"speaker": "KAEL",
+"text": "This was recovered from the original assembly archives. It will take you to the first surviving access route.",
+"dur": 6.55,
+"variants": [
+""
+]
+},
+"A116_011": {
+"speaker": "AREN",
+"text": "And if we find the people who removed the identity?",
+"dur": 3.59,
+"variants": [
+""
+]
+},
+"A116_012": {
+"speaker": "KAEL",
+"text": "Find out whether they are still doing it.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"A116_013": {
+"speaker": "NOVA",
+"text": "The terrain is not physically stable.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"A116_014": {
+"speaker": "PLAYER",
+"text": "You mean it's moving?",
+"dur": 1.67,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A116_015": {
+"speaker": "NOVA",
+"text": "Not exactly. The region is experiencing localized spatial displacement.",
+"dur": 5.0,
+"variants": [
+""
+]
+},
+"A116_016": {
+"speaker": "KADE",
+"text": "Can we still cross it?",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"A116_017": {
+"speaker": "NOVA",
+"text": "Yes. I recommend avoiding the structures that appear twice.",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"A116_018": {
+"speaker": "PLAYER",
+"text": "Appearing twice?",
+"dur": 1.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A116_019": {
+"speaker": "NOVA",
+"text": "You will understand when you see them.",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A116_020": {
+"speaker": "AREN",
+"text": "This was a residential settlement.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"A116_021": {
+"speaker": "PLAYER",
+"text": "What happened to the people?",
+"dur": 1.78,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A116_022": {
+"speaker": "NOVA",
+"text": "The settlement records indicate an organized evacuation.",
+"dur": 3.72,
+"variants": [
+""
+]
+},
+"A116_023": {
+"speaker": "ILYRA SEN",
+"text": "No. Look at the buildings.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"A116_024": {
+"speaker": "ILYRA SEN",
+"text": "They didn't evacuate. They were told they would be allowed to return.",
+"dur": 3.87,
+"variants": [
+""
+]
+},
+"A116_025": {
+"speaker": "PLAYER",
+"text": "And they never did.",
+"dur": 1.56,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A116_026": {
+"speaker": "ILYRA SEN",
+"text": "Their names were removed from the Dominion's records afterward.",
+"dur": 3.89,
+"variants": [
+""
+]
+},
+"A116_027": {
+"speaker": "UNKNOWN RESIDENT",
+"text": "They told us the separation was temporary.",
+"dur": 3.38,
+"variants": [
+""
+]
+},
+"A116_028": {
+"speaker": "SECOND RESIDENT",
+"text": "They said the roads would reopen.",
+"dur": 1.9,
+"variants": [
+""
+]
+},
+"A116_029": {
+"speaker": "UNKNOWN RESIDENT",
+"text": "My brother is still on the other side.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"A116_030": {
+"speaker": "SECOND RESIDENT",
+"text": "They won't tell us where he went.",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"A116_031": {
+"speaker": "UNKNOWN RESIDENT",
+"text": "If anyone finds this, tell them we never agreed to disappear.",
+"dur": 4.36,
+"variants": [
+""
+]
+},
+"A116_032": {
+"speaker": "PLAYER",
+"text": "They weren't just hiding a person.",
+"dur": 2.22,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A116_033": {
+"speaker": "NOVA",
+"text": "Correct. They were removing the historical connections associated with that person.",
+"dur": 5.1,
+"variants": [
+""
+]
+},
+"A116_034": {
+"speaker": "AREN",
+"text": "They made entire communities disappear from the records.",
+"dur": 4.08,
+"variants": [
+""
+]
+},
+"A116_035": {
+"speaker": "NOVA",
+"text": "Their retrieval pattern matches the operation that removed the sixth participant's identity.",
+"dur": 5.81,
+"variants": [
+""
+]
+},
+"A116_036": {
+"speaker": "PLAYER",
+"text": "Then we're in the right place.",
+"dur": 1.97,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A116_037": {
+"speaker": "PLAYER",
+"text": "Who sent you?",
+"dur": 1.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A116_038": {
+"speaker": "COMMANDER",
+"text": "The record must remain incomplete.",
+"dur": 1.84,
+"variants": [
+""
+]
+},
+"A116_039": {
+"speaker": "PLAYER",
+"text": "Who ordered it?",
+"dur": 1.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A116_040": {
+"speaker": "COMMANDER",
+"text": "The authority that does not require a name.",
+"dur": 2.04,
+"variants": [
+""
+]
+},
+"A116_041": {
+"speaker": "NOVA",
+"text": "That designation is not present in the original Dominion network.",
+"dur": 4.42,
+"variants": [
+""
+]
+},
+"A116_042": {
+"speaker": "COMMANDER",
+"text": "It was never meant to be.",
+"dur": 1.3,
+"variants": [
+""
+]
+},
+"A116_043": {
+"speaker": "AREN",
+"text": "They don't even need to know who they're working for.",
+"dur": 3.21,
+"variants": [
+""
+]
+},
+"A116_044": {
+"speaker": "PLAYER",
+"text": "Someone is making sure of that.",
+"dur": 2.12,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A116_045": {
+"speaker": "NOVA",
+"text": "This infrastructure predates the Dominion's current transportation network.",
+"dur": 4.53,
+"variants": [
+""
+]
+},
+"A116_046": {
+"speaker": "ILYRA SEN",
+"text": "It may be part of the original assembly's infrastructure.",
+"dur": 3.59,
+"variants": [
+""
+]
+},
+"A116_047": {
+"speaker": "PLAYER",
+"text": "Where does it go?",
+"dur": 1.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A116_048": {
+"speaker": "NOVA",
+"text": "The destination is not a geographic location.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"A116_049": {
+"speaker": "AREN",
+"text": "What does that mean?",
+"dur": 1.82,
+"variants": [
+""
+]
+},
+"A116_050": {
+"speaker": "NOVA",
+"text": "It leads to a record.",
+"dur": 1.6,
+"variants": [
+""
+]
+},
+"A116_051": {
+"speaker": "NULL WARDEN",
+"text": "UNAUTHORIZED RECORD ACCESS.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A116_052": {
+"speaker": "PLAYER",
+"text": "We're looking for the missing record.",
+"dur": 2.05,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A116_053": {
+"speaker": "NULL WARDEN",
+"text": "NO RECORD IS MISSING.",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"A116_054": {
+"speaker": "NOVA",
+"text": "That statement is inconsistent with the recovered evidence.",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"A116_055": {
+"speaker": "NULL WARDEN",
+"text": "EVIDENCE IS NOT AUTHORITY.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"A116_056": {
+"speaker": "NOVA",
+"text": "The record contains a connection to the original maintenance authority.",
+"dur": 4.38,
+"variants": [
+""
+]
+},
+"A116_057": {
+"speaker": "PLAYER",
+"text": "The First Keeper?",
+"dur": 1.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A116_058": {
+"speaker": "NOVA",
+"text": "Not directly. The archive references an earlier operation.",
+"dur": 4.08,
+"variants": [
+""
+]
+},
+"A116_059": {
+"speaker": "ILYRA SEN",
+"text": "What operation?",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"A116_060": {
+"speaker": "NOVA",
+"text": "IDENTITY SEVERANCE.",
+"dur": 1.6,
+"variants": [
+""
+]
+},
+"A116_061": {
+"speaker": "NOVA",
+"text": "The distortion is attempting to make you doubt your surroundings.",
+"dur": 3.59,
+"variants": [
+""
+]
+},
+"A116_062": {
+"speaker": "PLAYER",
+"text": "Then keep me focused on what is real.",
+"dur": 2.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A116_063": {
+"speaker": "NOVA",
+"text": "I will.",
+"dur": 1.07,
+"variants": [
+""
+]
+},
+"A116_064": {
+"speaker": "AREN",
+"text": "That city shouldn't exist.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"A116_065": {
+"speaker": "PLAYER",
+"text": "But it does.",
+"dur": 1.26,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A116_066": {
+"speaker": "ILYRA SEN",
+"text": "It's been hidden from every Dominion map.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"A116_067": {
+"speaker": "KADE",
+"text": "Then someone has been living there.",
+"dur": 2.42,
+"variants": [
+""
+]
+},
+"A116_068": {
+"speaker": "NOVA",
+"text": "I am detecting thousands of active signatures.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"A116_069": {
+"speaker": "PLAYER",
+"text": "Who are they?",
+"dur": 1.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A116_070": {
+"speaker": "NOVA",
+"text": "I cannot determine that.",
+"dur": 1.73,
+"variants": [
+""
+]
+},
+"A116_071": {
+"speaker": "UNKNOWN VOICE",
+"text": "You have found the place where names go to die.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"A116_072": {
+"speaker": "PLAYER",
+"text": "Who is this?",
+"dur": 1.43,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A116_073": {
+"speaker": "UNKNOWN VOICE",
+"text": "Someone who remembers what you are about to forget.",
+"dur": 4.13,
+"variants": [
+""
+]
+},
+"A117_001": {
+"speaker": "KADE",
+"text": "That's a lot of people to hide.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A117_002": {
+"speaker": "AREN",
+"text": "They weren't always hidden.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A117_003": {
+"speaker": "PLAYER",
+"text": "What changed?",
+"dur": 1.35,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A117_004": {
+"speaker": "AREN",
+"text": "Someone discovered that removing a person's name could make their history disappear.",
+"dur": 5.36,
+"variants": [
+""
+]
+},
+"A117_005": {
+"speaker": "ILYRA SEN",
+"text": "The city was built by people who refused to let that happen again.",
+"dur": 3.95,
+"variants": [
+""
+]
+},
+"A117_006": {
+"speaker": "SERA NAHL",
+"text": "You shouldn't have come here.",
+"dur": 1.73,
+"variants": [
+""
+]
+},
+"A117_007": {
+"speaker": "PLAYER",
+"text": "We're looking for the sixth assembly participant.",
+"dur": 2.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A117_008": {
+"speaker": "SERA NAHL",
+"text": "Then you're looking in the wrong place.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"A117_009": {
+"speaker": "PLAYER",
+"text": "Why?",
+"dur": 0.94,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A117_010": {
+"speaker": "SERA NAHL",
+"text": "Because the person you're searching for came here to make sure nobody could find them.",
+"dur": 6.28,
+"variants": [
+""
+]
+},
+"A117_011": {
+"speaker": "PLAYER",
+"text": "How do people know who they're dealing with?",
+"dur": 2.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A117_012": {
+"speaker": "SERA NAHL",
+"text": "We remember each other.",
+"dur": 1.61,
+"variants": [
+""
+]
+},
+"A117_013": {
+"speaker": "PLAYER",
+"text": "That sounds simple.",
+"dur": 1.63,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A117_014": {
+"speaker": "SERA NAHL",
+"text": "It isn't. We use chosen identifiers, trusted relationships and voluntary records. No central authority can take someone's identity away.",
+"dur": 14.45,
+"variants": [
+""
+]
+},
+"A117_015": {
+"speaker": "NOVA",
+"text": "That system would be difficult to authenticate across large populations.",
+"dur": 4.5,
+"variants": [
+""
+]
+},
+"A117_016": {
+"speaker": "SERA NAHL",
+"text": "That's the point.",
+"dur": 1.61,
+"variants": [
+""
+]
+},
+"A117_017": {
+"speaker": "PLAYER",
+"text": "What happens when someone commits a crime?",
+"dur": 2.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A117_018": {
+"speaker": "SERA NAHL",
+"text": "They answer for what they did. We don't erase their existence to punish them.",
+"dur": 6.41,
+"variants": [
+""
+]
+},
+"A117_019": {
+"speaker": "AREN",
+"text": "This city survived because people chose to protect each other.",
+"dur": 4.23,
+"variants": [
+""
+]
+},
+"A117_020": {
+"speaker": "SERA NAHL",
+"text": "And because we learned not to confuse a person's identity with the permission to control them.",
+"dur": 8.18,
+"variants": [
+""
+]
+},
+"A117_021": {
+"speaker": "REPRESENTATIVE ONE",
+"text": "They restored the sixth tower. That means the old system can see us again.",
+"dur": 4.59,
+"variants": [
+""
+]
+},
+"A117_022": {
+"speaker": "REPRESENTATIVE TWO",
+"text": "The old system never stopped looking.",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A117_023": {
+"speaker": "REPRESENTATIVE THREE",
+"text": "We cannot keep hiding forever.",
+"dur": 2.12,
+"variants": [
+""
+]
+},
+"A117_024": {
+"speaker": "SERA NAHL",
+"text": "We need to know what the Operator intends to do with the information.",
+"dur": 4.98,
+"variants": [
+""
+]
+},
+"A117_025": {
+"speaker": "PLAYER",
+"text": "Find out who removed the sixth participant's identity and why.",
+"dur": 4.44,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A117_026": {
+"speaker": "REPRESENTATIVE ONE",
+"text": "And if that exposes this city?",
+"dur": 1.93,
+"variants": [
+""
+]
+},
+"A117_027": {
+"speaker": "PLAYER",
+"text": "Then we protect it.",
+"dur": 1.63,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A117_028": {
+"speaker": "REPRESENTATIVE TWO",
+"text": "You cannot promise that.",
+"dur": 1.59,
+"variants": [
+""
+]
+},
+"A117_029": {
+"speaker": "PLAYER",
+"text": "No. But I can promise we won't deliberately erase you to make the problem easier.",
+"dur": 5.38,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A117_030": {
+"speaker": "NOVA",
+"text": "An external system has penetrated the city's communications network.",
+"dur": 4.31,
+"variants": [
+""
+]
+},
+"A117_031": {
+"speaker": "SERA NAHL",
+"text": "They cannot have those records.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"A117_032": {
+"speaker": "PLAYER",
+"text": "Where is the intrusion coming from?",
+"dur": 2.31,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A117_033": {
+"speaker": "NOVA",
+"text": "Multiple locations. The attack is distributed.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"A117_034": {
+"speaker": "KADE",
+"text": "Then we split the response.",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"A117_035": {
+"speaker": "SERA NAHL",
+"text": "They are trying to take our names again.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"A117_036": {
+"speaker": "PLAYER",
+"text": "They won't get them.",
+"dur": 1.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A117_037": {
+"speaker": "SERA NAHL",
+"text": "You say that like you understand.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"A117_038": {
+"speaker": "PLAYER",
+"text": "I know what it's like when someone else decides what you're allowed to remember.",
+"dur": 4.49,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A117_039": {
+"speaker": "NOVA",
+"text": "The attack is intensifying.",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"A117_040": {
+"speaker": "PLAYER",
+"text": "Then we finish it.",
+"dur": 1.58,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A117_041": {
+"speaker": "IDENTITY COLLECTOR",
+"text": "UNREGISTERED POPULATION DETECTED.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"A117_042": {
+"speaker": "SERA NAHL",
+"text": "We are not your population!",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A117_043": {
+"speaker": "IDENTITY COLLECTOR",
+"text": "IDENTITY RECOVERY REQUIRED.",
+"dur": 2.11,
+"variants": [
+""
+]
+},
+"A117_044": {
+"speaker": "PLAYER",
+"text": "You're not taking anyone.",
+"dur": 1.88,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A117_045": {
+"speaker": "IDENTITY COLLECTOR",
+"text": "IDENTITY... UNRESOLVED.",
+"dur": 1.94,
+"variants": [
+""
+]
+},
+"A117_046": {
+"speaker": "NOVA",
+"text": "The system is attempting to replace voluntary identity records with externally assigned designations.",
+"dur": 6.51,
+"variants": [
+""
+]
+},
+"A117_047": {
+"speaker": "PLAYER",
+"text": "Can you stop it?",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A117_048": {
+"speaker": "NOVA",
+"text": "I can interrupt the process. You must destroy its central relay.",
+"dur": 4.01,
+"variants": [
+""
+]
+},
+"A117_049": {
+"speaker": "AREN",
+"text": "They left before the Dominion even existed in its current form.",
+"dur": 4.44,
+"variants": [
+""
+]
+},
+"A117_050": {
+"speaker": "ILYRA SEN",
+"text": "They knew what the authority network could do.",
+"dur": 2.91,
+"variants": [
+""
+]
+},
+"A117_051": {
+"speaker": "PLAYER",
+"text": "Did the sixth participant lead them?",
+"dur": 2.44,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A117_052": {
+"speaker": "SERA NAHL",
+"text": "The sixth participant helped establish the first community. But they did not remain here.",
+"dur": 7.75,
+"variants": [
+""
+]
+},
+"A117_053": {
+"speaker": "PLAYER",
+"text": "Where did they go?",
+"dur": 1.58,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A117_054": {
+"speaker": "SERA NAHL",
+"text": "They left a message for the Memory Keepers.",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"A117_055": {
+"speaker": "NOVA",
+"text": "Can we access it?",
+"dur": 1.45,
+"variants": [
+""
+]
+},
+"A117_056": {
+"speaker": "SERA NAHL",
+"text": "Not from here.",
+"dur": 1.35,
+"variants": [
+""
+]
+},
+"A117_057": {
+"speaker": "SERA NAHL",
+"text": "The people who protected that message are still alive.",
+"dur": 4.4,
+"variants": [
+""
+]
+},
+"A117_058": {
+"speaker": "SERA NAHL",
+"text": "The outside world has found us. Some of you will be afraid. Some will want to leave. Some will want to fight.",
+"dur": 10.54,
+"variants": [
+""
+]
+},
+"A117_059": {
+"speaker": "SERA NAHL",
+"text": "But today, someone stood between this city and the system that tried to take our identities.",
+"dur": 8.18,
+"variants": [
+""
+]
+},
+"A117_060": {
+"speaker": "RESIDENT",
+"text": "Will the city be safe now?",
+"dur": 1.94,
+"variants": [
+""
+]
+},
+"A117_061": {
+"speaker": "SERA NAHL",
+"text": "Safe is not something anyone can promise. But forgotten is something we no longer have to accept.",
+"dur": 9.48,
+"variants": [
+""
+]
+},
+"A117_062": {
+"speaker": "PLAYER",
+"text": "You said the sixth participant left a message.",
+"dur": 2.78,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A117_063": {
+"speaker": "SERA NAHL",
+"text": "Yes.",
+"dur": 1.18,
+"variants": [
+""
+]
+},
+"A117_064": {
+"speaker": "PLAYER",
+"text": "Where?",
+"dur": 0.97,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A117_065": {
+"speaker": "SERA NAHL",
+"text": "With the Memory Keepers. But the message is not a name. It's a warning.",
+"dur": 6.58,
+"variants": [
+""
+]
+},
+"A117_066": {
+"speaker": "NOVA",
+"text": "What does it warn against?",
+"dur": 1.6,
+"variants": [
+""
+]
+},
+"A117_067": {
+"speaker": "SERA NAHL",
+"text": "Restoring the authority network without understanding what it was built to control.",
+"dur": 7.51,
+"variants": [
+""
+]
+},
+"A117_068": {
+"speaker": "UNKNOWN VOICE",
+"text": "CIVILIAN RECORDS RECOVERED.",
+"dur": 3.17,
+"variants": [
+""
+]
+},
+"A117_069": {
+"speaker": "NOVA",
+"text": "Operator, the hidden network has identified the city's location.",
+"dur": 4.16,
+"variants": [
+""
+]
+},
+"A117_070": {
+"speaker": "PLAYER",
+"text": "Then we move before it returns.",
+"dur": 2.35,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_001": {
+"speaker": "NOVA",
+"text": "Operator, the building ahead is producing a signal unlike the city's other systems.",
+"dur": 5.25,
+"variants": [
+""
+]
+},
+"A118_002": {
+"speaker": "PLAYER",
+"text": "The archive?",
+"dur": 1.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_003": {
+"speaker": "NOVA",
+"text": "Its architecture appears to preserve information independently of the external network.",
+"dur": 5.64,
+"variants": [
+""
+]
+},
+"A118_004": {
+"speaker": "MAELIN",
+"text": "You destroyed the machine that came for our records.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"A118_005": {
+"speaker": "PLAYER",
+"text": "It was trying to take more than records.",
+"dur": 2.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_006": {
+"speaker": "MAELIN",
+"text": "Yes. It was looking for something that should never have been connected to the authority network.",
+"dur": 4.7,
+"variants": [
+""
+]
+},
+"A118_007": {
+"speaker": "PLAYER",
+"text": "The sixth participant's message.",
+"dur": 2.16,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_008": {
+"speaker": "MAELIN",
+"text": "The message is inside. But before you see it, you need to understand what we protect.",
+"dur": 4.91,
+"variants": [
+""
+]
+},
+"A118_009": {
+"speaker": "PLAYER",
+"text": "Then show me.",
+"dur": 1.39,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_010": {
+"speaker": "ASSEMBLY MEMBER ONE",
+"text": "The separation has held longer than anyone expected.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"A118_011": {
+"speaker": "ASSEMBLY MEMBER TWO",
+"text": "That does not mean it can hold forever.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"A118_012": {
+"speaker": "ASSEMBLY MEMBER THREE",
+"text": "The alternative is a return to the instability that nearly destroyed us.",
+"dur": 4.49,
+"variants": [
+""
+]
+},
+"A118_013": {
+"speaker": "SIXTH PARTICIPANT",
+"text": "Then we must not confuse stability with permanent authority.",
+"dur": 4.1,
+"variants": [
+""
+]
+},
+"A118_014": {
+"speaker": "ASSEMBLY MEMBER ONE",
+"text": "You are asking us to leave the decision open.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"A118_015": {
+"speaker": "SIXTH PARTICIPANT",
+"text": "I am asking you to leave the people affected by it a way to challenge it.",
+"dur": 4.61,
+"variants": [
+""
+]
+},
+"A118_016": {
+"speaker": "PLAYER",
+"text": "They weren't arguing about whether the boundary was necessary.",
+"dur": 3.91,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_017": {
+"speaker": "MAELIN",
+"text": "They were arguing about who would be allowed to decide its future.",
+"dur": 3.55,
+"variants": [
+""
+]
+},
+"A118_018": {
+"speaker": "NOVA",
+"text": "This confirms that the original assembly did not establish unrestricted permanent authority.",
+"dur": 5.78,
+"variants": [
+""
+]
+},
+"A118_019": {
+"speaker": "UNKNOWN FIGURE",
+"text": "The review process cannot be allowed to resume.",
+"dur": 4.24,
+"variants": [
+""
+]
+},
+"A118_020": {
+"speaker": "SECOND VOICE",
+"text": "The Keeper's instruction remains active.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"A118_021": {
+"speaker": "UNKNOWN FIGURE",
+"text": "Then the instruction must be separated from its origin.",
+"dur": 4.71,
+"variants": [
+""
+]
+},
+"A118_022": {
+"speaker": "PLAYER",
+"text": "Who made that recording?",
+"dur": 1.9,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_023": {
+"speaker": "MAELIN",
+"text": "Nobody here.",
+"dur": 1.52,
+"variants": [
+""
+]
+},
+"A118_024": {
+"speaker": "NOVA",
+"text": "Its preservation signature predates the city's current archive.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"A118_025": {
+"speaker": "ILYRA SEN",
+"text": "That means it was inserted into the historical sequence.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"A118_026": {
+"speaker": "PLAYER",
+"text": "Someone wanted it to look like part of the original record.",
+"dur": 3.78,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_027": {
+"speaker": "MAELIN",
+"text": "Or someone wanted to hide when it actually happened.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"A118_028": {
+"speaker": "NOVA",
+"text": "The recording is not from the founding period.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"A118_029": {
+"speaker": "PLAYER",
+"text": "It's from the period when someone changed the system.",
+"dur": 3.27,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_030": {
+"speaker": "MAELIN",
+"text": "Then the people who changed it were still active long after the original decision.",
+"dur": 4.4,
+"variants": [
+""
+]
+},
+"A118_031": {
+"speaker": "NOVA",
+"text": "Multiple unauthorized access attempts detected.",
+"dur": 3.31,
+"variants": [
+""
+]
+},
+"A118_032": {
+"speaker": "MAELIN",
+"text": "They're inside the lower vault.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"A118_033": {
+"speaker": "PLAYER",
+"text": "Get the residents out.",
+"dur": 1.75,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_034": {
+"speaker": "MAELIN",
+"text": "The memories cannot be moved like ordinary files.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"A118_035": {
+"speaker": "PLAYER",
+"text": "Then we hold the room.",
+"dur": 1.65,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_036": {
+"speaker": "KADE",
+"text": "They're not trying to occupy the building.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"A118_037": {
+"speaker": "PLAYER",
+"text": "They're trying to erase it.",
+"dur": 1.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_038": {
+"speaker": "NOVA",
+"text": "Their attack pattern is consistent with targeted information suppression.",
+"dur": 4.36,
+"variants": [
+""
+]
+},
+"A118_039": {
+"speaker": "MAELIN",
+"text": "They know what we have.",
+"dur": 1.69,
+"variants": [
+""
+]
+},
+"A118_040": {
+"speaker": "PLAYER",
+"text": "Then whatever is in that vault matters more than they want us to know.",
+"dur": 4.49,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_041": {
+"speaker": "ARCHIVE EXECUTIONER",
+"text": "PRESERVATION AUTHORITY REVOKED.",
+"dur": 2.27,
+"variants": [
+""
+]
+},
+"A118_042": {
+"speaker": "MAELIN",
+"text": "That machine was never built by the Keepers.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"A118_043": {
+"speaker": "NOVA",
+"text": "Its control architecture matches the external suppression network.",
+"dur": 4.25,
+"variants": [
+""
+]
+},
+"A118_044": {
+"speaker": "PLAYER",
+"text": "Then let's shut it down.",
+"dur": 1.88,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_045": {
+"speaker": "NOVA",
+"text": "This machine is receiving commands from a system that should no longer have operational authority.",
+"dur": 5.96,
+"variants": [
+""
+]
+},
+"A118_046": {
+"speaker": "PLAYER",
+"text": "Can you trace it?",
+"dur": 1.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_047": {
+"speaker": "NOVA",
+"text": "Not completely. The signal is being routed through multiple layers of the boundary network.",
+"dur": 5.38,
+"variants": [
+""
+]
+},
+"A118_048": {
+"speaker": "NOVA",
+"text": "These projections are not independent combatants. They are generated from stored memories.",
+"dur": 5.49,
+"variants": [
+""
+]
+},
+"A118_049": {
+"speaker": "PLAYER",
+"text": "Then I won't let them distract me.",
+"dur": 2.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_050": {
+"speaker": "SIXTH PARTICIPANT",
+"text": "If this message has been recovered, then the review process has likely been interrupted again.",
+"dur": 5.47,
+"variants": [
+""
+]
+},
+"A118_051": {
+"speaker": "PLAYER",
+"text": "Who are you?",
+"dur": 1.41,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_052": {
+"speaker": "SIXTH PARTICIPANT",
+"text": "The boundary was created to prevent catastrophe. It was never meant to become a permanent possession.",
+"dur": 5.98,
+"variants": [
+""
+]
+},
+"A118_053": {
+"speaker": "SIXTH PARTICIPANT",
+"text": "Five positions established the original decision. The sixth was established to preserve the right to question it.",
+"dur": 6.85,
+"variants": [
+""
+]
+},
+"A118_054": {
+"speaker": "NOVA",
+"text": "The sixth position was designed as an independent review authority.",
+"dur": 4.4,
+"variants": [
+""
+]
+},
+"A118_055": {
+"speaker": "SIXTH PARTICIPANT",
+"text": "If the sixth position disappears, the remaining authority can become self-perpetuating. No successor should inherit the power to make that permanent.",
+"dur": 8.6,
+"variants": [
+""
+]
+},
+"A118_056": {
+"speaker": "SIXTH PARTICIPANT",
+"text": "The review authority must remain outside the system it reviews. If the system ever claims that it has become its own final authority, do not believe it.",
+"dur": 9.01,
+"variants": [
+""
+]
+},
+"A118_057": {
+"speaker": "SIXTH PARTICIPANT",
+"text": "Find the place where the original authority was anchored. The evidence is still there.",
+"dur": 5.08,
+"variants": [
+""
+]
+},
+"A118_058": {
+"speaker": "PLAYER",
+"text": "The original authority has an anchor.",
+"dur": 2.74,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_059": {
+"speaker": "ILYRA SEN",
+"text": "A physical location?",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"A118_060": {
+"speaker": "NOVA",
+"text": "The map indicates a structure beneath the Dominion's central territory.",
+"dur": 4.36,
+"variants": [
+""
+]
+},
+"A118_061": {
+"speaker": "MAELIN",
+"text": "That is the place the Dominion has forbidden anyone to enter.",
+"dur": 3.63,
+"variants": [
+""
+]
+},
+"A118_062": {
+"speaker": "PLAYER",
+"text": "Who controls it?",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_063": {
+"speaker": "MAELIN",
+"text": "The Nameless Regent.",
+"dur": 1.86,
+"variants": [
+""
+]
+},
+"A118_064": {
+"speaker": "KAEL",
+"text": "You have accessed restricted historical material.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"A118_065": {
+"speaker": "PLAYER",
+"text": "Your people have been hiding evidence.",
+"dur": 2.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_066": {
+"speaker": "KAEL",
+"text": "We have been protecting the Dominion.",
+"dur": 1.86,
+"variants": [
+""
+]
+},
+"A118_067": {
+"speaker": "PLAYER",
+"text": "From the truth?",
+"dur": 1.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_068": {
+"speaker": "KAEL",
+"text": "From what happens when people believe they can change the boundary without understanding it.",
+"dur": 5.34,
+"variants": [
+""
+]
+},
+"A118_069": {
+"speaker": "PLAYER",
+"text": "The sixth participant left an independent review authority. Someone removed it.",
+"dur": 5.42,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_070": {
+"speaker": "KAEL",
+"text": "You don't understand what lies beneath this city.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"A118_071": {
+"speaker": "PLAYER",
+"text": "Then explain it.",
+"dur": 1.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_072": {
+"speaker": "KAEL",
+"text": "That isn't my decision.",
+"dur": 1.39,
+"variants": [
+""
+]
+},
+"A118_073": {
+"speaker": "UNKNOWN TRANSMISSION",
+"text": "Marshal Kael. Bring the Operator to the central citadel.",
+"dur": 3.35,
+"variants": [
+""
+]
+},
+"A118_074": {
+"speaker": "KAEL",
+"text": "That is the Regent.",
+"dur": 1.26,
+"variants": [
+""
+]
+},
+"A118_075": {
+"speaker": "PLAYER",
+"text": "Good. I have questions.",
+"dur": 1.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A118_076": {
+"speaker": "NOVA",
+"text": "Operator, the transmission carries an authorization signature consistent with the unidentified authority.",
+"dur": 6.74,
+"variants": [
+""
+]
+},
 "SC01_001": {
 "speaker": "NOVA",
 "text": "A child has been asking every soldier in Haven-01 for the person who lifted the bus.",
@@ -86249,6 +88123,212 @@
 "PLAYER|It was never settled.": "A115_020",
 "NOVA|The continuing authority has transmitted a new command.": "A115_021",
 "NOVA|To a location that does not appear on any surviving map.": "A115_023",
+"KADE|That's our destination?": "A116_001",
+"NOVA|The coordinates are incomplete. The region appears to have been removed from several independent navigation records.": "A116_002",
+"AREN|We call it the Null Expanse.": "A116_003",
+"PLAYER|What's out there?": "A116_004",
+"AREN|Everything the Dominion decided not to remember.": "A116_005",
+"ILYRA SEN|And everything someone else wanted forgotten.": "A116_006",
+"KAEL|I am authorizing one expedition. No military occupation. No attempt to claim territory.": "A116_007",
+"PLAYER|We're looking for the sixth participant.": "A116_008",
+"KAEL|You're looking for the reason they disappeared.": "A116_009",
+"KAEL|This was recovered from the original assembly archives. It will take you to the first surviving access route.": "A116_010",
+"AREN|And if we find the people who removed the identity?": "A116_011",
+"KAEL|Find out whether they are still doing it.": "A116_012",
+"NOVA|The terrain is not physically stable.": "A116_013",
+"PLAYER|You mean it's moving?": "A116_014",
+"NOVA|Not exactly. The region is experiencing localized spatial displacement.": "A116_015",
+"KADE|Can we still cross it?": "A116_016",
+"NOVA|Yes. I recommend avoiding the structures that appear twice.": "A116_017",
+"PLAYER|Appearing twice?": "A116_018",
+"NOVA|You will understand when you see them.": "A116_019",
+"AREN|This was a residential settlement.": "A116_020",
+"NOVA|The settlement records indicate an organized evacuation.": "A116_022",
+"ILYRA SEN|No. Look at the buildings.": "A116_023",
+"ILYRA SEN|They didn't evacuate. They were told they would be allowed to return.": "A116_024",
+"PLAYER|And they never did.": "A116_025",
+"ILYRA SEN|Their names were removed from the Dominion's records afterward.": "A116_026",
+"UNKNOWN RESIDENT|They told us the separation was temporary.": "A116_027",
+"SECOND RESIDENT|They said the roads would reopen.": "A116_028",
+"UNKNOWN RESIDENT|My brother is still on the other side.": "A116_029",
+"SECOND RESIDENT|They won't tell us where he went.": "A116_030",
+"UNKNOWN RESIDENT|If anyone finds this, tell them we never agreed to disappear.": "A116_031",
+"PLAYER|They weren't just hiding a person.": "A116_032",
+"NOVA|Correct. They were removing the historical connections associated with that person.": "A116_033",
+"AREN|They made entire communities disappear from the records.": "A116_034",
+"NOVA|Their retrieval pattern matches the operation that removed the sixth participant's identity.": "A116_035",
+"PLAYER|Then we're in the right place.": "A116_036",
+"COMMANDER|The record must remain incomplete.": "A116_038",
+"COMMANDER|The authority that does not require a name.": "A116_040",
+"NOVA|That designation is not present in the original Dominion network.": "A116_041",
+"COMMANDER|It was never meant to be.": "A116_042",
+"AREN|They don't even need to know who they're working for.": "A116_043",
+"PLAYER|Someone is making sure of that.": "A116_044",
+"NOVA|This infrastructure predates the Dominion's current transportation network.": "A116_045",
+"ILYRA SEN|It may be part of the original assembly's infrastructure.": "A116_046",
+"PLAYER|Where does it go?": "A116_047",
+"NOVA|The destination is not a geographic location.": "A116_048",
+"AREN|What does that mean?": "A116_049",
+"NOVA|It leads to a record.": "A116_050",
+"NULL WARDEN|UNAUTHORIZED RECORD ACCESS.": "A116_051",
+"PLAYER|We're looking for the missing record.": "A116_052",
+"NULL WARDEN|NO RECORD IS MISSING.": "A116_053",
+"NOVA|That statement is inconsistent with the recovered evidence.": "A116_054",
+"NULL WARDEN|EVIDENCE IS NOT AUTHORITY.": "A116_055",
+"NOVA|The record contains a connection to the original maintenance authority.": "A116_056",
+"NOVA|Not directly. The archive references an earlier operation.": "A116_058",
+"ILYRA SEN|What operation?": "A116_059",
+"NOVA|IDENTITY SEVERANCE.": "A116_060",
+"NOVA|The distortion is attempting to make you doubt your surroundings.": "A116_061",
+"PLAYER|Then keep me focused on what is real.": "A116_062",
+"NOVA|I will.": "A116_063",
+"AREN|That city shouldn't exist.": "A116_064",
+"PLAYER|But it does.": "A116_065",
+"ILYRA SEN|It's been hidden from every Dominion map.": "A116_066",
+"KADE|Then someone has been living there.": "A116_067",
+"NOVA|I am detecting thousands of active signatures.": "A116_068",
+"PLAYER|Who are they?": "A116_069",
+"UNKNOWN VOICE|You have found the place where names go to die.": "A116_071",
+"UNKNOWN VOICE|Someone who remembers what you are about to forget.": "A116_073",
+"KADE|That's a lot of people to hide.": "A117_001",
+"AREN|They weren't always hidden.": "A117_002",
+"PLAYER|What changed?": "A117_003",
+"AREN|Someone discovered that removing a person's name could make their history disappear.": "A117_004",
+"ILYRA SEN|The city was built by people who refused to let that happen again.": "A117_005",
+"SERA NAHL|You shouldn't have come here.": "A117_006",
+"PLAYER|We're looking for the sixth assembly participant.": "A117_007",
+"SERA NAHL|Then you're looking in the wrong place.": "A117_008",
+"SERA NAHL|Because the person you're searching for came here to make sure nobody could find them.": "A117_010",
+"PLAYER|How do people know who they're dealing with?": "A117_011",
+"SERA NAHL|We remember each other.": "A117_012",
+"PLAYER|That sounds simple.": "A117_013",
+"SERA NAHL|It isn't. We use chosen identifiers, trusted relationships and voluntary records. No central authority can take someone's identity away.": "A117_014",
+"NOVA|That system would be difficult to authenticate across large populations.": "A117_015",
+"SERA NAHL|That's the point.": "A117_016",
+"PLAYER|What happens when someone commits a crime?": "A117_017",
+"SERA NAHL|They answer for what they did. We don't erase their existence to punish them.": "A117_018",
+"AREN|This city survived because people chose to protect each other.": "A117_019",
+"SERA NAHL|And because we learned not to confuse a person's identity with the permission to control them.": "A117_020",
+"REPRESENTATIVE ONE|They restored the sixth tower. That means the old system can see us again.": "A117_021",
+"REPRESENTATIVE TWO|The old system never stopped looking.": "A117_022",
+"REPRESENTATIVE THREE|We cannot keep hiding forever.": "A117_023",
+"SERA NAHL|We need to know what the Operator intends to do with the information.": "A117_024",
+"PLAYER|Find out who removed the sixth participant's identity and why.": "A117_025",
+"REPRESENTATIVE ONE|And if that exposes this city?": "A117_026",
+"PLAYER|Then we protect it.": "A117_027",
+"REPRESENTATIVE TWO|You cannot promise that.": "A117_028",
+"PLAYER|No. But I can promise we won't deliberately erase you to make the problem easier.": "A117_029",
+"NOVA|An external system has penetrated the city's communications network.": "A117_030",
+"SERA NAHL|They cannot have those records.": "A117_031",
+"PLAYER|Where is the intrusion coming from?": "A117_032",
+"NOVA|Multiple locations. The attack is distributed.": "A117_033",
+"KADE|Then we split the response.": "A117_034",
+"SERA NAHL|They are trying to take our names again.": "A117_035",
+"PLAYER|They won't get them.": "A117_036",
+"SERA NAHL|You say that like you understand.": "A117_037",
+"PLAYER|I know what it's like when someone else decides what you're allowed to remember.": "A117_038",
+"NOVA|The attack is intensifying.": "A117_039",
+"PLAYER|Then we finish it.": "A117_040",
+"IDENTITY COLLECTOR|UNREGISTERED POPULATION DETECTED.": "A117_041",
+"SERA NAHL|We are not your population!": "A117_042",
+"IDENTITY COLLECTOR|IDENTITY RECOVERY REQUIRED.": "A117_043",
+"PLAYER|You're not taking anyone.": "A117_044",
+"IDENTITY COLLECTOR|IDENTITY... UNRESOLVED.": "A117_045",
+"NOVA|The system is attempting to replace voluntary identity records with externally assigned designations.": "A117_046",
+"NOVA|I can interrupt the process. You must destroy its central relay.": "A117_048",
+"AREN|They left before the Dominion even existed in its current form.": "A117_049",
+"ILYRA SEN|They knew what the authority network could do.": "A117_050",
+"PLAYER|Did the sixth participant lead them?": "A117_051",
+"SERA NAHL|The sixth participant helped establish the first community. But they did not remain here.": "A117_052",
+"SERA NAHL|They left a message for the Memory Keepers.": "A117_054",
+"NOVA|Can we access it?": "A117_055",
+"SERA NAHL|Not from here.": "A117_056",
+"SERA NAHL|The people who protected that message are still alive.": "A117_057",
+"SERA NAHL|The outside world has found us. Some of you will be afraid. Some will want to leave. Some will want to fight.": "A117_058",
+"SERA NAHL|But today, someone stood between this city and the system that tried to take our identities.": "A117_059",
+"RESIDENT|Will the city be safe now?": "A117_060",
+"SERA NAHL|Safe is not something anyone can promise. But forgotten is something we no longer have to accept.": "A117_061",
+"PLAYER|You said the sixth participant left a message.": "A117_062",
+"SERA NAHL|Yes.": "A117_063",
+"SERA NAHL|With the Memory Keepers. But the message is not a name. It's a warning.": "A117_065",
+"NOVA|What does it warn against?": "A117_066",
+"SERA NAHL|Restoring the authority network without understanding what it was built to control.": "A117_067",
+"UNKNOWN VOICE|CIVILIAN RECORDS RECOVERED.": "A117_068",
+"NOVA|Operator, the hidden network has identified the city's location.": "A117_069",
+"PLAYER|Then we move before it returns.": "A117_070",
+"NOVA|Operator, the building ahead is producing a signal unlike the city's other systems.": "A118_001",
+"PLAYER|The archive?": "A118_002",
+"NOVA|Its architecture appears to preserve information independently of the external network.": "A118_003",
+"MAELIN|You destroyed the machine that came for our records.": "A118_004",
+"PLAYER|It was trying to take more than records.": "A118_005",
+"MAELIN|Yes. It was looking for something that should never have been connected to the authority network.": "A118_006",
+"PLAYER|The sixth participant's message.": "A118_007",
+"MAELIN|The message is inside. But before you see it, you need to understand what we protect.": "A118_008",
+"PLAYER|Then show me.": "A118_009",
+"ASSEMBLY MEMBER ONE|The separation has held longer than anyone expected.": "A118_010",
+"ASSEMBLY MEMBER TWO|That does not mean it can hold forever.": "A118_011",
+"ASSEMBLY MEMBER THREE|The alternative is a return to the instability that nearly destroyed us.": "A118_012",
+"SIXTH PARTICIPANT|Then we must not confuse stability with permanent authority.": "A118_013",
+"ASSEMBLY MEMBER ONE|You are asking us to leave the decision open.": "A118_014",
+"SIXTH PARTICIPANT|I am asking you to leave the people affected by it a way to challenge it.": "A118_015",
+"PLAYER|They weren't arguing about whether the boundary was necessary.": "A118_016",
+"MAELIN|They were arguing about who would be allowed to decide its future.": "A118_017",
+"NOVA|This confirms that the original assembly did not establish unrestricted permanent authority.": "A118_018",
+"UNKNOWN FIGURE|The review process cannot be allowed to resume.": "A118_019",
+"SECOND VOICE|The Keeper's instruction remains active.": "A118_020",
+"UNKNOWN FIGURE|Then the instruction must be separated from its origin.": "A118_021",
+"PLAYER|Who made that recording?": "A118_022",
+"MAELIN|Nobody here.": "A118_023",
+"NOVA|Its preservation signature predates the city's current archive.": "A118_024",
+"ILYRA SEN|That means it was inserted into the historical sequence.": "A118_025",
+"PLAYER|Someone wanted it to look like part of the original record.": "A118_026",
+"MAELIN|Or someone wanted to hide when it actually happened.": "A118_027",
+"NOVA|The recording is not from the founding period.": "A118_028",
+"PLAYER|It's from the period when someone changed the system.": "A118_029",
+"MAELIN|Then the people who changed it were still active long after the original decision.": "A118_030",
+"NOVA|Multiple unauthorized access attempts detected.": "A118_031",
+"MAELIN|They're inside the lower vault.": "A118_032",
+"PLAYER|Get the residents out.": "A118_033",
+"MAELIN|The memories cannot be moved like ordinary files.": "A118_034",
+"PLAYER|Then we hold the room.": "A118_035",
+"KADE|They're not trying to occupy the building.": "A118_036",
+"PLAYER|They're trying to erase it.": "A118_037",
+"NOVA|Their attack pattern is consistent with targeted information suppression.": "A118_038",
+"MAELIN|They know what we have.": "A118_039",
+"PLAYER|Then whatever is in that vault matters more than they want us to know.": "A118_040",
+"ARCHIVE EXECUTIONER|PRESERVATION AUTHORITY REVOKED.": "A118_041",
+"MAELIN|That machine was never built by the Keepers.": "A118_042",
+"NOVA|Its control architecture matches the external suppression network.": "A118_043",
+"PLAYER|Then let's shut it down.": "A118_044",
+"NOVA|This machine is receiving commands from a system that should no longer have operational authority.": "A118_045",
+"NOVA|Not completely. The signal is being routed through multiple layers of the boundary network.": "A118_047",
+"NOVA|These projections are not independent combatants. They are generated from stored memories.": "A118_048",
+"PLAYER|Then I won't let them distract me.": "A118_049",
+"SIXTH PARTICIPANT|If this message has been recovered, then the review process has likely been interrupted again.": "A118_050",
+"SIXTH PARTICIPANT|The boundary was created to prevent catastrophe. It was never meant to become a permanent possession.": "A118_052",
+"SIXTH PARTICIPANT|Five positions established the original decision. The sixth was established to preserve the right to question it.": "A118_053",
+"NOVA|The sixth position was designed as an independent review authority.": "A118_054",
+"SIXTH PARTICIPANT|If the sixth position disappears, the remaining authority can become self-perpetuating. No successor should inherit the power to make that permanent.": "A118_055",
+"SIXTH PARTICIPANT|The review authority must remain outside the system it reviews. If the system ever claims that it has become its own final authority, do not believe it.": "A118_056",
+"SIXTH PARTICIPANT|Find the place where the original authority was anchored. The evidence is still there.": "A118_057",
+"PLAYER|The original authority has an anchor.": "A118_058",
+"ILYRA SEN|A physical location?": "A118_059",
+"NOVA|The map indicates a structure beneath the Dominion's central territory.": "A118_060",
+"MAELIN|That is the place the Dominion has forbidden anyone to enter.": "A118_061",
+"PLAYER|Who controls it?": "A118_062",
+"MAELIN|The Nameless Regent.": "A118_063",
+"KAEL|You have accessed restricted historical material.": "A118_064",
+"PLAYER|Your people have been hiding evidence.": "A118_065",
+"KAEL|We have been protecting the Dominion.": "A118_066",
+"PLAYER|From the truth?": "A118_067",
+"KAEL|From what happens when people believe they can change the boundary without understanding it.": "A118_068",
+"PLAYER|The sixth participant left an independent review authority. Someone removed it.": "A118_069",
+"KAEL|You don't understand what lies beneath this city.": "A118_070",
+"KAEL|That isn't my decision.": "A118_072",
+"UNKNOWN TRANSMISSION|Marshal Kael. Bring the Operator to the central citadel.": "A118_073",
+"KAEL|That is the Regent.": "A118_074",
+"PLAYER|Good. I have questions.": "A118_075",
+"NOVA|Operator, the transmission carries an authorization signature consistent with the unidentified authority.": "A118_076",
 "NOVA|A child has been asking every soldier in Haven-01 for the person who lifted the bus.": "SC01_001",
 "PLAYER|Daniel.": "SC01_002",
 "DANIEL|You came! I drew you. That's you, and that's the bus, and that's the monster. The monster's smaller than it was because you won.": "SC01_003",
