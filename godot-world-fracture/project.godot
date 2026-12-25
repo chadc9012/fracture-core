@@ -24,6 +24,12 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=6
 
+[gui]
+
+; the one global Theme (owner, Dec 25 HUD & menu guide; built by tools/make_theme.gd): dark translucent cards, 1 px
+; borders, underline tabs, Inter / Rajdhani
+theme/custom="res://ui/game_theme.tres"
+
 [input_devices]
 pointing/emulate_touch_from_mouse=false
 pointing/emulate_mouse_from_touch=true
