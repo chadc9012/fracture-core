@@ -558,6 +558,7 @@ func _beach() -> void:
 	sea.material_override = wm
 	sea.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	world.add_child(sea)
+	preload("res://scripts/vfx/planar_reflection.gd").water(sea)   # true reflections on a graphics card (owner, Dec 25)
 	# the court: the sand raked smooth inside, blue straps on the lines (anchored at the corners), the centre under the net
 	_box(Vector3(22, 0.02, 14), o + Vector3(0, 0.005, 0), Materials.pbr("coast_sand_02", Color(1.0, 0.98, 0.93), 6.0))
 	var strap := flat(Color(0.08, 0.32, 0.8), 0.6)
@@ -1359,7 +1360,7 @@ void fragment() {
 	mirror.albedo_color = Color(0.85, 0.88, 0.9)
 	mirror.metallic = 1.0
 	mirror.roughness = 0.02
-	_box(Vector3(Wd - 2, 2.6, 0.05), o + Vector3(0, 1.6, -Ln * 0.5 + 0.2), mirror)
+	preload("res://scripts/vfx/planar_reflection.gd").mirror(world, o + Vector3(0, 1.6, -Ln * 0.5 + 0.2), Vector3(Wd - 2, 2.6, 0.05), Vector3(0, 0, 1), 14.0)   # a real mirror wall (owner, Dec 25)
 	_box(Vector3(Wd - 2, 0.08, 0.06), o + Vector3(0, 3.05, -Ln * 0.5 + 0.22), flat(Color(0.3, 1.0, 0.5), 0.3, 0.0, 5.0))
 	_label("IRON PULSE FITNESS", o + Vector3(0, 4.3, -Ln * 0.5 + 0.2), 0.0, Color(0.3, 1.0, 0.5), 160, 0.016)
 	_label("NO EXCUSES · 24 / 7", o + Vector3(Wd * 0.5 - 0.2, 4.2, 0), -PI / 2, Color(1.0, 1.0, 1.0), 110, 0.012)

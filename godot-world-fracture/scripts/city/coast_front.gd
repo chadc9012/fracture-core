@@ -67,6 +67,7 @@ static func build(s: Node, k: int, root: Node3D) -> void:
 	sea.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	sea.name = "Sea"
 	root.add_child(sea)
+	preload("res://scripts/vfx/planar_reflection.gd").water(sea)   # true reflections on a graphics card (owner, Dec 25)
 	# --- the seawall, with a gap to the sand every 40 m
 	var wall := StandardMaterial3D.new()
 	wall.albedo_color = Color(0.93, 0.92, 0.88)

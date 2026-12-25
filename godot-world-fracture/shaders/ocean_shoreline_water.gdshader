@@ -23,6 +23,10 @@ uniform float foam_depth_max : hint_range(0.05, 3.0) = 0.85;
 uniform float foam_wave_freq : hint_range(1.0, 25.0) = 9.0;
 uniform float foam_speed : hint_range(0.0, 6.0) = 2.4;
 
+// the reflection (scripts/vfx/planar_reflection.gd, owner Dec 25: "Reflection in water"): the mirrored world, read at
+// this pixel (left-right mirrored), rippled by the waves; 0 on phones, where his Fresnel and the sky do the work
+uniform sampler2D reflection_tex : source_color, filter_linear;
+uniform float reflection_on = 0.0;
 varying vec3 v_world_pos;
 
 void vertex() {
@@ -73,4 +77,11 @@ void fragment() {
 	NORMAL_MAP = mix(n_a, n_b, 0.5);
 	NORMAL_MAP_DEPTH = mix(0.75, 0.15, foam_mask);
 	ALPHA = clamp(smoothstep(0.0, 0.08, linear_depth) + foam_mask * 0.85, 0.0, 1.0);
+	if (reflection_on > 0.0) {
+		vec2 ruv = clamp(vec2(1.0 - SCREEN_UV.x, SCREEN_UV.y) + blended_n.xy * 0.025, 0.001, 0.999);
+		float rk = clamp(0.18 + fresnel * 0.85, 0.0, 0.88) * (1.0 - foam_mask) * reflection_on * smoothstep(0.0, 0.25, linear_depth);
+		EMISSION = texture(reflection_tex, ruv).rgb * rk;
+		ALBEDO *= 1.0 - rk;
+		ALPHA = max(ALPHA, rk);
+	}
 }

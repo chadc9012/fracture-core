@@ -18,6 +18,9 @@ uniform float foam = 1.0;
 uniform float wave = 1.0;          // calmer lakes and bog pools set it lower
 global uniform vec4 wind;      // scripts/world/weather.gd: the sea gets up with the wind
 uniform sampler2D depth_tex : hint_depth_texture, filter_linear;
+// the reflection (scripts/vfx/planar_reflection.gd, owner Dec 25: "Reflection in water"), 0 on phones
+uniform sampler2D reflection_tex : source_color, filter_linear;
+uniform float reflection_on = 0.0;
 
 float hash2(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 float vnoise(vec2 p) {
@@ -88,4 +91,11 @@ void fragment() {
 	SPECULAR = mix(0.75, 0.2, f);
 	// clear in the shallows (the bed shows), opaque in the deep, at grazing angles and in foam
 	ALPHA = clamp(mix(clarity * mix(0.35, 1.0, deep), 0.98, max(fres, f)), 0.0, 1.0);
+	if (reflection_on > 0.0) {
+		vec2 ruv = clamp(vec2(1.0 - SCREEN_UV.x, SCREEN_UV.y) + (NORMAL.xz) * 0.02, 0.001, 0.999);
+		float rk = clamp(0.18 + fres * 0.85, 0.0, 0.88) * (1.0 - f) * reflection_on;
+		EMISSION = texture(reflection_tex, ruv).rgb * rk;
+		ALBEDO *= 1.0 - rk;
+		ALPHA = max(ALPHA, rk);
+	}
 }

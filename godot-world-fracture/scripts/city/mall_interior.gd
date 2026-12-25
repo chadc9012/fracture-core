@@ -424,7 +424,7 @@ func _display(kind: String, c: Color, g: Node3D) -> void:
 				_box(Vector3(0.9, 0.5, 0.9), Vector3(x, 0.6, -6.5), flat(Color(0.12, 0.12, 0.13), 0.4, 0.4), g)
 				_box(Vector3(0.9, 0.9, 0.2), Vector3(x, 1.2, -6.9), flat(Color(0.6, 0.12, 0.1), 0.5), g)
 				_cyl(0.12, 0.5, Vector3(x, 0.25, -6.5), steel, g)
-				_box(Vector3(1.4, 1.6, 0.05), Vector3(x, 1.9, -9.8), flat(Color(0.8, 0.85, 0.9), 0.02, 1.0), g)
+				preload("res://scripts/vfx/planar_reflection.gd").mirror(g, Vector3(x, 1.9, -9.8), Vector3(1.4, 1.6, 0.05), Vector3(0, 0, 1))   # a real mirror (owner, Dec 25)
 			_cyl(0.12, 1.6, Vector3(SHOP_W * 0.5 - 0.6, 2.2, 0.3), flat(Color(0.95, 0.95, 0.95), 0.3, 0, 1.0), g)
 			for i in 4:
 				_cyl(0.13, 0.12, Vector3(SHOP_W * 0.5 - 0.6, 1.6 + i * 0.38, 0.3), flat(Color(0.9, 0.1, 0.1), 0.3, 0, 1.5), g)
@@ -432,7 +432,7 @@ func _display(kind: String, c: Color, g: Node3D) -> void:
 			# styling stations with lit mirrors and a wash basin row
 			for x: float in [-3.5, 0.0, 3.5]:
 				_box(Vector3(0.8, 0.5, 0.8), Vector3(x, 0.55, -6.5), flat(Color(0.92, 0.9, 0.95), 0.4), g)
-				_box(Vector3(1.2, 1.4, 0.05), Vector3(x, 1.9, -9.8), flat(Color(0.85, 0.85, 0.9), 0.02, 1.0), g)
+				preload("res://scripts/vfx/planar_reflection.gd").mirror(g, Vector3(x, 1.9, -9.8), Vector3(1.2, 1.4, 0.05), Vector3(0, 0, 1))   # a real mirror (owner, Dec 25)
 				_box(Vector3(1.3, 0.06, 0.06), Vector3(x, 2.65, -9.7), flat(Color(1.0, 0.95, 0.9), 0.3, 0, 4.0), g)
 			_box(Vector3(5.0, 0.9, 0.8), Vector3(0, 0.45, -2.5), flat(c.lerp(Color.WHITE, 0.5), 0.3), g)
 		"arms":

@@ -1137,6 +1137,14 @@ func _build_water() -> void:
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_world.add_child(mi)
 	_sea = mi
+	# true reflections on the water on a computer's graphics card (planar_reflection.gd; owner, Dec 25)
+	var PR := preload("res://scripts/vfx/planar_reflection.gd")
+	if PR.supported():
+		var refl := PR.new()
+		_world.add_child(refl)
+		refl.setup(mi.global_position, Vector3.UP)
+		refl.add_material(mat)
+		refl.add_surface(mi)
 
 func _build_buildings() -> void:
 	if m.buildings.is_empty():

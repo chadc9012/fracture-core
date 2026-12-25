@@ -170,5 +170,16 @@ func _ready() -> void:
 		for i in 60 * 20:
 			rat._process(1.0 / 60.0)
 		check("and comes out again once they've gone", rat.visible)
+	# --- reflections: the mirrored camera sits below the water looking up at what the real one sees reflected
+	var PR := preload("res://scripts/vfx/planar_reflection.gd")
+	var eye := Transform3D(Basis(), Vector3(0, 5, 10)).looking_at(Vector3(0, 0, 0), Vector3.UP)
+	var m := PR.mirrored(eye, Vector3(0, 1, 0), Vector3.UP)
+	check("the water's mirror camera is as far below the water as the eye is above (%.2f)" % m.origin.y, absf(m.origin.y - (-3.0)) < 0.001 and absf(m.origin.z - 10.0) < 0.001)
+	check("and looks up at the reflected point", (-m.basis.z).y > 0.3 and absf(m.basis.determinant() - 1.0) < 0.001)
+	var wall := Transform3D(Basis(), Vector3(0, 1.7, 3)).looking_at(Vector3(0, 1.7, 0), Vector3.UP)
+	var wm := PR.mirrored(wall, Vector3(0, 0, 0), Vector3(0, 0, 1))
+	check("a wall mirror's camera stands behind the glass, facing back into the room", absf(wm.origin.z + 3.0) < 0.001 and (-wm.basis.z).z > 0.99)
+	var mirror_node: MeshInstance3D = PR.mirror(root, Vector3(0, 1.5, -2), Vector3(2, 1.5, 0.05), Vector3(0, 0, 1))
+	check("a mirror is placed with its glass shader", mirror_node != null and mirror_node.material_override is ShaderMaterial)
 	print("living_world: %d failed" % fails)
 	get_tree().quit(1 if fails > 0 else 0)
