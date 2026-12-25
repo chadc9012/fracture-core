@@ -358,7 +358,8 @@ static func loadout(d: Dictionary) -> Array:
 		var it := worn(d, slot)
 		if not it.is_empty():
 			out.append({ "slot": slot, "id": it.id, "name": it.name, "frame": str(it.get("frame", "AUTO")), "power": float(it.power), "mult": damage_mult(float(it.power)), "cls": str(it.get("cls", "")),
-				"element": str(it.get("element", "BALLISTIC")), "rarity": str(it.get("rarity", "")), "mod": str(it.get("mod", "")), "model": model_for(it), "arch": str(it.get("arch", "")) })
+				"element": str(it.get("element", "BALLISTIC")), "rarity": str(it.get("rarity", "")), "mod": str(it.get("mod", "")), "model": model_for(it), "arch": str(it.get("arch", "")),
+				"runes": (it.get("runes", []) as Array).duplicate() if it.get("runes") is Array else [], "evo": int(it.get("evo", 0)) })
 	return out
 
 ## a drop from the catalogue: enemies roll the loot pool, elites and bosses the boss pool too; `roll` is one uniform 0..1.

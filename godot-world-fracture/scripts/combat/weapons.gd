@@ -397,6 +397,10 @@ class Gun:
 	var reload_bonus := 1.0
 	var handling_bonus := 0.0
 	var damage_bonus := 1.0
+	## the gunsmith's runes (gear/gunsmith.gd) and the evolution stage; `rune_hits` counts this gun's landed bolts
+	var runes: Array = []
+	var evo := 0
+	var rune_hits := 0
 	var shot_i := 0              # shots in the current string (recoil pattern index)
 	var since_shot := 9.0
 	var drawing := 0.0           # seconds until a just-drawn gun can fire

@@ -44,6 +44,16 @@ func _ready() -> void:
 	_nex = Label.new()
 	_nex.add_theme_font_size_override("font_size", 18)
 	head.add_child(_nex)
+	# the gunsmith's bench at the back of the weapon shops (gear/gunsmith.gd): evolve weapons, bind runes
+	if shop in ["rusty", "apex"]:
+		var smith_b := Button.new()
+		smith_b.text = "GUNSMITH · RUNES"
+		smith_b.custom_minimum_size = Vector2(170, 44)
+		smith_b.modulate = Color(1.0, 0.7, 0.3)
+		smith_b.pressed.connect(open_gunsmith)
+		head.add_child(smith_b)
+		if shop == "rusty":
+			JSR.button(smith_b, JSR.ORANGE)
 	if shop == "rusty":
 		JSR.button(close, JSR.YELLOW)
 		title.text = "RUSTY TRIGGER · BLACK MARKET"
@@ -63,6 +73,20 @@ func _ready() -> void:
 	_list.add_theme_constant_override("separation", 6)
 	scroll.add_child(_list)
 	refresh()
+
+## the bench over the shop; back returns to the shelves
+func open_gunsmith() -> Control:
+	var v := preload("res://scripts/gear/gunsmith_view.gd").new()
+	v.smith = shop
+	v.back_label = "← " + { "apex": "APEX GEAR", "rusty": "RUSTY TRIGGER" }.get(shop, "SHOP")
+	v.gear = gear
+	v.profile = profile
+	v.changed.connect(func(): changed.emit())
+	v.closed.connect(func():
+		v.queue_free()
+		refresh())
+	add_child(v)
+	return v
 
 func refresh() -> void:
 	_nex.text = "%d Nex" % int(profile.nex)

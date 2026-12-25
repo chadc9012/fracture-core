@@ -19,6 +19,7 @@ const CloseCombat := preload("res://scripts/combat/close_combat.gd")
 const HeavyWeapons := preload("res://scripts/combat/heavy_weapons.gd")
 const Feats := preload("res://scripts/progress/feats.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
+const Gunsmith := preload("res://scripts/gear/gunsmith.gd")
 const Feel := preload("res://scripts/combat/feel.gd")
 const AimAssist := preload("res://scripts/combat/aim_assist.gd")
 ## Tracer's mark: a marked Target takes this much more from every bolt and grenade
@@ -766,6 +767,8 @@ func set_loadout(list: Array) -> void:
 		g.mag = g.mag_max()
 		g.reserve = Weapons.start_reserve(f, g.arch)
 		g.model = String(w.get("model", ""))
+		g.runes = (w.get("runes", []) as Array).duplicate()
+		g.evo = int(w.get("evo", 0))
 		guns.append(g)
 	# the worn melee weapon rides the back (gear_store.gd model_for); the save is read here so every view gets it
 	melee_model = Gear.model_for(Gear.worn(Gear.load_save(), "melee"))
@@ -920,6 +923,11 @@ func _card() -> void:
 		line += " · " + g.element
 	if not (st.perks as Array).is_empty():
 		line += " · " + ", ".join(st.perks)
+	if not g.runes.is_empty():
+		var names: Array = []
+		for r in g.runes:
+			names.append(String(Gunsmith.RUNES[r].name).replace(" Rune", "").to_upper())
+		line += " · RUNES " + " ".join(names)
 	c.toast(line)
 
 ## aiming: the eased blend, the camera's zoom and the body's slower walk (the stance itself is operator_player.sights)
@@ -1136,6 +1144,7 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 				dmg *= 1.3
 				_still_ads = 0.0
 			dmg *= g.on_hit(head)
+			dmg *= _runes(hit_t, g, end)
 			# the hidden class / techniques (feats.gd): Deadeye and Crown Shot on the head, Last Stand and the Bulwark's weight
 			if head:
 				dmg *= float(feats.get("head", 1.0))
@@ -1213,6 +1222,8 @@ func _down_target(t: Target, at: Vector3, head: bool) -> void:
 		g.on_kill(head)
 		if head and ordnance and (g.has_perk("firefly") or g.has_perk("dragonfly")):
 			ordnance.pop(t.box.get_center(), 3.0 if g.has_perk("firefly") else 4.0, 40.0)
+		if g.runes.has("REAP") and roster and float(roster.down) <= 0.0:
+			roster.hull = minf(float(roster.hull_max), float(roster.hull) + Gunsmith.REAP_HEAL)
 		if g.has_perk("devour") and roster and float(roster.down) <= 0.0:
 			roster.hull = minf(float(roster.hull_max), float(roster.hull) + 25.0)
 			roster.shield = float(roster.shield_max)
@@ -1280,6 +1291,40 @@ func _element(t: Target, g: Weapons.Gun, at: Vector3) -> void:
 		jumps = maxi(jumps, 2)
 	if jumps > 0:
 		_chain(t, Weapons.BASE_DAMAGE * float(g.def().damage) * g.damage_mult() * 0.35, jumps, float(el.get("chain_r", 5.0)))
+
+## the gun's runes on a bolt that landed (gear/gunsmith.gd hit): returns the extra damage factor and sets off the
+## chain, burst, freeze, spores or flash they call for
+func _runes(t: Target, g: Weapons.Gun, at: Vector3) -> float:
+	if g.runes.is_empty():
+		return 1.0
+	g.rune_hits += 1
+	var tough := t.max_hp >= 150.0 or t.has_meta("boss")
+	var r := Gunsmith.hit(g.runes, g.rune_hits, t.slow > 0.0 or t.stun > 0.0, tough)
+	var base := Weapons.BASE_DAMAGE * float(g.def().damage) * g.damage_mult()
+	if int(r.chain) > 0:
+		_chain(t, base * 0.45, int(r.chain), 7.0)
+	if bool(r.burst):
+		if ordnance:
+			ordnance.pop(at, 3.0, base * 1.2)
+		_dot(at, Color(1.0, 0.5, 0.2), 0.7, 0.5)
+	if bool(r.freeze):
+		t.stun = maxf(t.stun, 1.2)
+		t.slow = maxf(t.slow, 2.5)
+		_dot(at, Color(0.7, 0.95, 1.0), 0.5, 0.6)
+	if bool(r.bloom) or bool(r.stun):
+		var reach := 3.0 if bool(r.bloom) else 4.0
+		for o in targets:
+			if not o.alive() or o.has_meta("cover_box") or o.has_meta("prop") or o.box.get_center().distance_to(at) > reach:
+				continue
+			if o.has_meta("roster") and o.get_meta("enemy").team == o.get_meta("roster").operator_team:
+				continue
+			if bool(r.bloom):
+				o.burn = maxf(o.burn, 3.0)
+				o.burn_dps = maxf(o.burn_dps, base * 0.25)
+			if bool(r.stun):
+				o.stun = maxf(o.stun, 1.0)
+		_dot(at, Color(0.55, 1.0, 0.4) if bool(r.bloom) else Color(1.0, 0.92, 0.5), reach * 0.3, 0.5)
+	return float(r.mult)
 
 ## an arc leaps from `from` to the nearest live foes in reach, one after another
 func _chain(from: Target, dmg: float, jumps: int, reach: float) -> void:

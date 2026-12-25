@@ -292,9 +292,13 @@ static func _grant_armor(p: Dictionary, eid: String, ename: String) -> Array:
 	var got := Gear.grant_set(inv, set_id, power, "Unique: " + ename)
 	if got.is_empty():
 		return []
+	# and a rune for the gunsmith's bench (gear/gunsmith.gd), the same one for the same encounter
+	var Smith := load("res://scripts/gear/gunsmith.gd")
+	var rune: String = Smith.ORDER[absi(hash(eid)) % Smith.ORDER.size()]
+	Smith.give_rune(inv, rune)
 	Gear.save(inv)
 	var st := Gear.armor_set(set_id)
-	return ["ARMOUR · the %s set — all five pieces (%d power)" % [String(st.get("name", set_id)), int(power)]]
+	return ["ARMOUR · the %s set — all five pieces (%d power)" % [String(st.get("name", set_id)), int(power)], "RUNE · a %s for the gunsmith's bench" % String(Smith.RUNES[rune].name)]
 
 ## the journal's counts: discovered / done / all
 ## the count the journal shows: a Unique (sky_sovereign.gd, `unique: true`) is never counted — nobody is told it exists

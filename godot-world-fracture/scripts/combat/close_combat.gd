@@ -581,6 +581,9 @@ func incoming(damage: float, src: Vector3, melee: bool, attacker: Variant = null
 		flow.broken()     # a blow taken ends the chain
 	if abilities:
 		damage *= abilities.damage_taken_mult()
+	# the Ward rune on the gun in hand (gear/gunsmith.gd)
+	if gunplay and not gunplay.guns.is_empty() and gunplay.gun().runes.has("WARD") and not gunplay.holstered:
+		damage *= 0.85
 	if deflect > 0.0:
 		damage *= 0.5
 	if not player.guard:

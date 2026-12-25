@@ -65,6 +65,22 @@ func _ready() -> void:
 	_root.modulate.a = 0.0
 	_root.create_tween().tween_property(_root, "modulate:a", 1.0, 0.18)
 
+## the rune bench over the counter (gear/gunsmith_view.gd); it saves the gear and the profile after each change
+func open_gunsmith() -> Control:
+	var v := preload("res://scripts/gear/gunsmith_view.gd").new()
+	v.smith = "highwatch"
+	v.back_label = "← WEAPONSMITH"
+	v.gear = Gear.load_save()
+	v.profile = Gear.profile_load()
+	v.changed.connect(func():
+		Gear.save(v.gear)
+		Gear.profile_save(v.profile))
+	v.closed.connect(func():
+		v.queue_free()
+		refresh())
+	_root.add_child(v)
+	return v
+
 func close() -> void:
 	closed.emit()
 	queue_free()
@@ -103,6 +119,11 @@ func _vendor() -> void:
 	var line := _lbl(String(v.line), 13, Color(0.82, 0.85, 0.9), false)
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_box.add_child(line)
+	# Iris Kade's rune bench (gear/gunsmith.gd): evolve weapons, bind runes
+	if id == "gunsmith":
+		var sb := _btn("GUNSMITH  ·  EVOLVE WEAPONS · BIND RUNES", col)
+		sb.pressed.connect(open_gunsmith)
+		_box.add_child(sb)
 	_box.add_child(_rule())
 	# reputation
 	var rp := Vendors.rank_progress(p, id)
