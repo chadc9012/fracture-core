@@ -214,7 +214,11 @@ static func shader_wind(st: Dictionary, gust_t: float) -> Vector4:
 ## set the global for every shader in the game (registered in project.godot [shader_globals]; never read it back with
 ## global_shader_parameter_get — that is editor-only and stalls the renderer)
 static func apply_wind(v: Vector4) -> void:
+	last_wind = v
 	RenderingServer.global_shader_parameter_set("wind", v)
+
+## the last wind set (apply_wind), for scripts that move things with it (ambient_dust.gd's motes and drifting sand)
+static var last_wind := Vector4(1.0, 0.0, 0.15, 0.5)
 
 ## the GLSL the swaying shaders share: `wind_push(world_pos, height_0_to_1, size_m)` is how far (world metres, x/z) the
 ## wind leans a point that stands `height` of the way up something `size` metres tall

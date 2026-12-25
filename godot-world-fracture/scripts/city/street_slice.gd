@@ -543,6 +543,11 @@ func _spawn_player() -> void:
 	var cine := preload("res://scripts/vfx/cinema_post.gd").new()
 	cine.preset = "night" if night else "city_day"
 	cam.add_child(cine)
+	# motes hanging in the street's sunlight, drifting with the wind (owner, Dec 25: "Dust particles")
+	if not night and preload("res://scripts/vfx/ambient_dust.gd").wanted():
+		var dust := preload("res://scripts/vfx/ambient_dust.gd").new()
+		add_child(dust)
+		dust.setup(operator, false, Color(1.0, 0.95, 0.85))
 	armed = force_armed or story_armed()
 	# two practice dummies by the garage, and the block's cyber troopers (enemies.gd) further down
 	for spot in [Vector3(half + 1.6, 0.18, 19.0), Vector3(half + 4.5, 0.18, -2.0)]:

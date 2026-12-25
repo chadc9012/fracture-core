@@ -136,6 +136,12 @@ func _ready() -> void:
 	var night: bool = float(region._style.get("night", 0.0)) > 0.5
 	cine.preset = "night" if night else ("desert" if region_id in ["solara", "wastelands", "horizon-gate", "crystal-badlands", "ember"] else ("city_day" if region_id in ["nexus", "neon-city"] else "day"))
 	region.camera().add_child(cine)
+	# the air's dust: motes in the light everywhere, sand streaming low over the desert lands in the wind (owner, Dec 25)
+	if not night and preload("res://scripts/vfx/ambient_dust.gd").wanted():
+		var dust := preload("res://scripts/vfx/ambient_dust.gd").new()
+		region.world().add_child(dust)
+		var dry: bool = cine.preset == "desert"
+		dust.setup(operator, dry, Color(1.0, 0.86, 0.66) if dry else Color(1.0, 0.95, 0.85))
 	if map_id == "thalassia":
 		habitat = preload("res://scripts/world/thalassia_habitat.gd").new()
 		habitat.setup(region, operator, controls)
