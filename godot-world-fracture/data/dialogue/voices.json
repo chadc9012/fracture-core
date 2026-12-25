@@ -48537,9 +48537,9 @@
 ]
 },
 "A109_010": {
-"speaker": "REGENT",
+"speaker": "NAMELESS REGENT",
 "text": "The review may never be complete.",
-"dur": 1.93,
+"dur": 2.71,
 "variants": [
 ""
 ]
@@ -48553,9 +48553,9 @@
 ]
 },
 "A109_012": {
-"speaker": "REGENT",
+"speaker": "NAMELESS REGENT",
 "text": "And if the boundary fails while we wait?",
-"dur": 2.25,
+"dur": 3.03,
 "variants": [
 ""
 ]
@@ -48881,9 +48881,9 @@
 ]
 },
 "A111_004": {
-"speaker": "REGENT",
+"speaker": "NAMELESS REGENT",
 "text": "I believed the boundary had to remain closed. I never intended it to remain closed forever.",
-"dur": 6.13,
+"dur": 6.09,
 "variants": [
 ""
 ]
@@ -48899,9 +48899,9 @@
 ]
 },
 "A111_006": {
-"speaker": "REGENT",
+"speaker": "NAMELESS REGENT",
 "text": "Someone who understood the system better than I did.",
-"dur": 3.08,
+"dur": 3.63,
 "variants": [
 ""
 ]
@@ -48917,9 +48917,9 @@
 ]
 },
 "A111_008": {
-"speaker": "REGENT",
+"speaker": "NAMELESS REGENT",
 "text": "I never saw their face. They spoke through the authority I had created.",
-"dur": 4.17,
+"dur": 4.53,
 "variants": [
 ""
 ]
@@ -48933,9 +48933,9 @@
 ]
 },
 "A111_010": {
-"speaker": "REGENT",
+"speaker": "NAMELESS REGENT",
 "text": "The boundary remains unstable.",
-"dur": 1.82,
+"dur": 2.8,
 "variants": [
 ""
 ]
@@ -48949,9 +48949,9 @@
 ]
 },
 "A111_012": {
-"speaker": "REGENT",
+"speaker": "NAMELESS REGENT",
 "text": "I am trying to prevent another disaster.",
-"dur": 2.35,
+"dur": 3.12,
 "variants": [
 ""
 ]
@@ -52154,6 +52154,2512 @@
 "_m",
 "_f",
 "_r"
+]
+},
+"A120_001": {
+"speaker": "KADE",
+"text": "I don't like walking into a place where every door has a security team.",
+"dur": 4.23,
+"variants": [
+""
+]
+},
+"A120_002": {
+"speaker": "AREN",
+"text": "You don't have to like it. Just don't start a war.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"A120_003": {
+"speaker": "KAEL",
+"text": "The Regent agreed to receive us. That is more than most outsiders get.",
+"dur": 4.51,
+"variants": [
+""
+]
+},
+"A120_004": {
+"speaker": "PLAYER",
+"text": "You trust the Regent?",
+"dur": 1.63,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_005": {
+"speaker": "KAEL",
+"text": "I trusted the office. I am still deciding about the person.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"A120_006": {
+"speaker": "NAMELESS REGENT",
+"text": "Welcome to the Dominion's center of authority.",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"A120_007": {
+"speaker": "NAMELESS REGENT",
+"text": "You have found records that were never meant to leave their place of preservation.",
+"dur": 4.72,
+"variants": [
+""
+]
+},
+"A120_008": {
+"speaker": "PLAYER",
+"text": "They were hidden because someone didn't want them found.",
+"dur": 3.21,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_009": {
+"speaker": "NAMELESS REGENT",
+"text": "Or because someone understood what their discovery could cost.",
+"dur": 3.93,
+"variants": [
+""
+]
+},
+"A120_010": {
+"speaker": "NAMELESS REGENT",
+"text": "The original system was not stable.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"A120_011": {
+"speaker": "PLAYER",
+"text": "It was designed to be reviewed.",
+"dur": 2.12,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_012": {
+"speaker": "NAMELESS REGENT",
+"text": "Review does not guarantee survival.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A120_013": {
+"speaker": "ILYRA SEN",
+"text": "Neither does unchecked authority.",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"A120_014": {
+"speaker": "NAMELESS REGENT",
+"text": "You speak of principles. I remember the consequences.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"A120_015": {
+"speaker": "NAMELESS REGENT",
+"text": "Worlds threatened. Settlements disappeared. Entire populations were separated from the places they called home. The system was failing.",
+"dur": 8.15,
+"variants": [
+""
+]
+},
+"A120_016": {
+"speaker": "PLAYER",
+"text": "And the sixth position?",
+"dur": 1.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_017": {
+"speaker": "NAMELESS REGENT",
+"text": "It delayed decisions.",
+"dur": 2.27,
+"variants": [
+""
+]
+},
+"A120_018": {
+"speaker": "KAEL",
+"text": "It protected the right to challenge them.",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"A120_019": {
+"speaker": "NAMELESS REGENT",
+"text": "And what good is a right if nobody survives long enough to exercise it?",
+"dur": 4.63,
+"variants": [
+""
+]
+},
+"A120_020": {
+"speaker": "PLAYER",
+"text": "Who removed it?",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_021": {
+"speaker": "PLAYER",
+"text": "Was it you?",
+"dur": 1.29,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_022": {
+"speaker": "NAMELESS REGENT",
+"text": "I authorized emergency measures. I did not authorize every action taken in my name.",
+"dur": 5.87,
+"variants": [
+""
+]
+},
+"A120_023": {
+"speaker": "NOVA",
+"text": "The Regent's statement is consistent with the previously recovered delegation record. It does not establish who issued the unauthorized amendment.",
+"dur": 9.09,
+"variants": [
+""
+]
+},
+"A120_024": {
+"speaker": "PLAYER",
+"text": "Then show us the orders.",
+"dur": 1.93,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_025": {
+"speaker": "NAMELESS REGENT",
+"text": "The orders are not all mine to reveal.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A120_026": {
+"speaker": "NOVA",
+"text": "The authorization chain is not continuous.",
+"dur": 2.9,
+"variants": [
+""
+]
+},
+"A120_027": {
+"speaker": "PLAYER",
+"text": "Someone inserted themselves into it.",
+"dur": 2.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_028": {
+"speaker": "ILYRA SEN",
+"text": "And used the Regent's designation to make their orders appear legitimate.",
+"dur": 4.7,
+"variants": [
+""
+]
+},
+"A120_029": {
+"speaker": "KAEL",
+"text": "How long?",
+"dur": 0.94,
+"variants": [
+""
+]
+},
+"A120_030": {
+"speaker": "NOVA",
+"text": "The earliest verified alteration predates the Regent's disappearance from active administration.",
+"dur": 5.98,
+"variants": [
+""
+]
+},
+"A120_031": {
+"speaker": "PLAYER",
+"text": "So the system was already compromised while the Regent was still in office.",
+"dur": 4.78,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_032": {
+"speaker": "NAMELESS REGENT",
+"text": "I told you. I did not authorize everything.",
+"dur": 3.35,
+"variants": [
+""
+]
+},
+"A120_033": {
+"speaker": "PLAYER",
+"text": "Then why didn't you stop it?",
+"dur": 2.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_034": {
+"speaker": "NAMELESS REGENT",
+"text": "Because by the time I understood what had happened, the system no longer recognized my authority.",
+"dur": 6.04,
+"variants": [
+""
+]
+},
+"A120_035": {
+"speaker": "NAMELESS REGENT",
+"text": "My emergency designation is withdrawn. The boundary must return to independent review.",
+"dur": 6.13,
+"variants": [
+""
+]
+},
+"A120_036": {
+"speaker": "SYSTEM",
+"text": "MANDATE WITHDRAWAL RECEIVED.",
+"dur": 2.08,
+"variants": [
+""
+]
+},
+"A120_037": {
+"speaker": "SYSTEM",
+"text": "MANDATE CONTINUATION AUTHORIZED.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"A120_038": {
+"speaker": "PLAYER",
+"text": "You tried to withdraw.",
+"dur": 1.78,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_039": {
+"speaker": "NAMELESS REGENT",
+"text": "Yes.",
+"dur": 0.84,
+"variants": [
+""
+]
+},
+"A120_040": {
+"speaker": "PLAYER",
+"text": "And someone kept using your authority.",
+"dur": 2.42,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_041": {
+"speaker": "NAMELESS REGENT",
+"text": "The system accepted a continuation order that I did not issue.",
+"dur": 4.63,
+"variants": [
+""
+]
+},
+"A120_042": {
+"speaker": "NOVA",
+"text": "The recording supports the Regent's account. The continuation order carries the unidentified authority signature.",
+"dur": 7.11,
+"variants": [
+""
+]
+},
+"A120_043": {
+"speaker": "ILYRA SEN",
+"text": "The emergency designation became a mask.",
+"dur": 3.23,
+"variants": [
+""
+]
+},
+"A120_044": {
+"speaker": "KAEL",
+"text": "And the Dominion kept following orders from someone who no longer held the office.",
+"dur": 4.78,
+"variants": [
+""
+]
+},
+"A120_045": {
+"speaker": "NAMELESS REGENT",
+"text": "The mandate was supposed to end. Instead, it became the foundation of a system that could not be questioned.",
+"dur": 6.62,
+"variants": [
+""
+]
+},
+"A120_046": {
+"speaker": "NAMELESS REGENT",
+"text": "You have found the truth about the mandate. You have not yet found the person who controls it.",
+"dur": 5.42,
+"variants": [
+""
+]
+},
+"A120_047": {
+"speaker": "UNKNOWN VOICE",
+"text": "UNAUTHORIZED DISCLOSURE DETECTED.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"A120_048": {
+"speaker": "NAMELESS REGENT",
+"text": "No. Not now.",
+"dur": 1.56,
+"variants": [
+""
+]
+},
+"A120_049": {
+"speaker": "NOVA",
+"text": "An external command has taken control of the Citadel security network.",
+"dur": 4.61,
+"variants": [
+""
+]
+},
+"A120_050": {
+"speaker": "KAEL",
+"text": "All security units, stand down!",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"A120_051": {
+"speaker": "SYSTEM",
+"text": "MARSHAL AUTHORITY REVOKED.",
+"dur": 2.09,
+"variants": [
+""
+]
+},
+"A120_052": {
+"speaker": "PLAYER",
+"text": "It's happening again.",
+"dur": 1.71,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_053": {
+"speaker": "KAEL",
+"text": "Those are my soldiers!",
+"dur": 1.46,
+"variants": [
+""
+]
+},
+"A120_054": {
+"speaker": "PLAYER",
+"text": "They're being controlled by something else.",
+"dur": 2.44,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_055": {
+"speaker": "KAEL",
+"text": "Then we get them back.",
+"dur": 1.26,
+"variants": [
+""
+]
+},
+"A120_056": {
+"speaker": "NAMELESS REGENT",
+"text": "The lower chamber. The command source is beneath the Citadel.",
+"dur": 4.02,
+"variants": [
+""
+]
+},
+"A120_057": {
+"speaker": "NOVA",
+"text": "I detect a second signal. It is stronger than the other authority signatures.",
+"dur": 4.72,
+"variants": [
+""
+]
+},
+"A120_058": {
+"speaker": "PLAYER",
+"text": "The Pale Architect?",
+"dur": 1.69,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_059": {
+"speaker": "NOVA",
+"text": "The signal is consistent with previous unidentified transmissions. Its exact source remains unconfirmed.",
+"dur": 7.41,
+"variants": [
+""
+]
+},
+"A120_060": {
+"speaker": "MANDATE ENFORCER",
+"text": "EMERGENCY AUTHORITY MUST CONTINUE.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"A120_061": {
+"speaker": "NAMELESS REGENT",
+"text": "That machine was never assigned to my command.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"A120_062": {
+"speaker": "PLAYER",
+"text": "Then somebody built an army around your name.",
+"dur": 2.95,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_063": {
+"speaker": "MANDATE ENFORCER",
+"text": "AUTHORITY DOES NOT REQUIRE CONSENT.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"A120_064": {
+"speaker": "PLAYER",
+"text": "Then it isn't authority.",
+"dur": 2.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_065": {
+"speaker": "NAMELESS REGENT",
+"text": "That authority is withdrawn!",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"A120_066": {
+"speaker": "NOVA",
+"text": "The machine is receiving conflicting instructions.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A120_067": {
+"speaker": "PALE ARCHITECT",
+"text": "You have made considerable progress.",
+"dur": 2.27,
+"variants": [
+""
+]
+},
+"A120_068": {
+"speaker": "PLAYER",
+"text": "Who are you?",
+"dur": 1.41,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_069": {
+"speaker": "PALE ARCHITECT",
+"text": "Someone who understands what your questions will destroy.",
+"dur": 3.59,
+"variants": [
+""
+]
+},
+"A120_070": {
+"speaker": "PLAYER",
+"text": "You used the Regent's authority.",
+"dur": 2.29,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_071": {
+"speaker": "PALE ARCHITECT",
+"text": "The Regent's authority was useful. The Regent was not.",
+"dur": 3.95,
+"variants": [
+""
+]
+},
+"A120_072": {
+"speaker": "NAMELESS REGENT",
+"text": "You were never given that power.",
+"dur": 2.59,
+"variants": [
+""
+]
+},
+"A120_073": {
+"speaker": "PALE ARCHITECT",
+"text": "Power is not always granted. Sometimes it is inherited by the system that survives.",
+"dur": 5.77,
+"variants": [
+""
+]
+},
+"A120_074": {
+"speaker": "PLAYER",
+"text": "You removed the sixth position.",
+"dur": 2.22,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_075": {
+"speaker": "PALE ARCHITECT",
+"text": "I removed a weakness.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"A120_076": {
+"speaker": "ILYRA SEN",
+"text": "It was a safeguard.",
+"dur": 1.88,
+"variants": [
+""
+]
+},
+"A120_077": {
+"speaker": "PALE ARCHITECT",
+"text": "Safeguards become obstacles when survival is at stake.",
+"dur": 3.8,
+"variants": [
+""
+]
+},
+"A120_078": {
+"speaker": "PLAYER",
+"text": "Where are you?",
+"dur": 1.39,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_079": {
+"speaker": "PALE ARCHITECT",
+"text": "Beneath the place you have been forbidden to enter.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A120_080": {
+"speaker": "NOVA",
+"text": "The signal originated from the underground structure identified in the sixth participant's message.",
+"dur": 6.13,
+"variants": [
+""
+]
+},
+"A120_081": {
+"speaker": "PLAYER",
+"text": "The Original Authority Anchor.",
+"dur": 2.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_082": {
+"speaker": "NAMELESS REGENT",
+"text": "Then you must not go there without understanding what it protects.",
+"dur": 4.04,
+"variants": [
+""
+]
+},
+"A120_083": {
+"speaker": "PLAYER",
+"text": "We have spent enough time being told what we cannot understand.",
+"dur": 3.93,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_084": {
+"speaker": "KAEL",
+"text": "The emergency orders are suspended. No further command will be accepted from the unidentified channel.",
+"dur": 6.64,
+"variants": [
+""
+]
+},
+"A120_085": {
+"speaker": "NAMELESS REGENT",
+"text": "I cannot undo what was done. I cannot restore the authority I lost.",
+"dur": 4.72,
+"variants": [
+""
+]
+},
+"A120_086": {
+"speaker": "PLAYER",
+"text": "You can help us reach the anchor.",
+"dur": 2.12,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_087": {
+"speaker": "NAMELESS REGENT",
+"text": "The anchor is older than the Dominion. It maintains the boundary's relationship with the original authority network.",
+"dur": 6.92,
+"variants": [
+""
+]
+},
+"A120_088": {
+"speaker": "ILYRA SEN",
+"text": "Then the Pale Architect is operating from the structure that should be under independent review.",
+"dur": 5.53,
+"variants": [
+""
+]
+},
+"A120_089": {
+"speaker": "NAMELESS REGENT",
+"text": "Yes. And if you reach it, you may discover that the authority controlling the system is no longer a person.",
+"dur": 6.38,
+"variants": [
+""
+]
+},
+"A120_090": {
+"speaker": "NOVA",
+"text": "That possibility is consistent with the available evidence.",
+"dur": 3.76,
+"variants": [
+""
+]
+},
+"A120_091": {
+"speaker": "NAMELESS REGENT",
+"text": "I will authorize access to the lower structure. But understand this: the boundary must remain maintained until we know what the anchor does.",
+"dur": 8.05,
+"variants": [
+""
+]
+},
+"A120_092": {
+"speaker": "PLAYER",
+"text": "Agreed.",
+"dur": 1.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A120_093": {
+"speaker": "UNKNOWN VOICE",
+"text": "THE REVIEW PROCESS HAS RETURNED.",
+"dur": 3.34,
+"variants": [
+""
+]
+},
+"A120_094": {
+"speaker": "UNKNOWN VOICE",
+"text": "INITIATE EXILE PROTOCOL.",
+"dur": 3.34,
+"variants": [
+""
+]
+},
+"A121_001": {
+"speaker": "DOMINION SYSTEM",
+"text": "EXILE PROTOCOL INITIATED. POPULATION TRANSFER AUTHORIZED.",
+"dur": 4.09,
+"variants": [
+""
+]
+},
+"A121_002": {
+"speaker": "CIVILIAN",
+"text": "What does that mean?",
+"dur": 1.31,
+"variants": [
+""
+]
+},
+"A121_003": {
+"speaker": "SECOND CIVILIAN",
+"text": "Why are the doors locking?",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"A121_004": {
+"speaker": "SECURITY DRONE",
+"text": "UNREGISTERED POPULATION. REMAIN IN PLACE.",
+"dur": 2.87,
+"variants": [
+""
+]
+},
+"A121_005": {
+"speaker": "NOVA",
+"text": "Operator, the protocol is spreading through the Dominion's central network.",
+"dur": 4.31,
+"variants": [
+""
+]
+},
+"A121_006": {
+"speaker": "KADE",
+"text": "How many people are affected?",
+"dur": 2.27,
+"variants": [
+""
+]
+},
+"A121_007": {
+"speaker": "NOVA",
+"text": "The affected population is increasing. The system is separating citizens from their registered locations.",
+"dur": 7.0,
+"variants": [
+""
+]
+},
+"A121_008": {
+"speaker": "NAMELESS REGENT",
+"text": "The Exile Protocol was never supposed to be used this way.",
+"dur": 4.31,
+"variants": [
+""
+]
+},
+"A121_009": {
+"speaker": "PLAYER",
+"text": "Then we're shutting it down.",
+"dur": 1.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_010": {
+"speaker": "NAMELESS REGENT",
+"text": "You don't understand. If the protocol completes, the people it removes may become impossible to locate through conventional systems.",
+"dur": 7.81,
+"variants": [
+""
+]
+},
+"A121_011": {
+"speaker": "PLAYER",
+"text": "Then we find them before that happens.",
+"dur": 2.35,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_012": {
+"speaker": "CIVILIAN",
+"text": "They told us the transfer was temporary.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"A121_013": {
+"speaker": "PLAYER",
+"text": "Who told you?",
+"dur": 1.39,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_014": {
+"speaker": "CIVILIAN",
+"text": "The system. It said we would be returned when the emergency ended.",
+"dur": 4.02,
+"variants": [
+""
+]
+},
+"A121_015": {
+"speaker": "NOVA",
+"text": "The protocol contains no active return authorization.",
+"dur": 3.69,
+"variants": [
+""
+]
+},
+"A121_016": {
+"speaker": "PLAYER",
+"text": "So they're removing people without a way back.",
+"dur": 3.06,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_017": {
+"speaker": "KADE",
+"text": "We need to stop this before another district goes dark.",
+"dur": 3.55,
+"variants": [
+""
+]
+},
+"A121_018": {
+"speaker": "NOVA",
+"text": "The population is being routed through an isolated spatial channel.",
+"dur": 4.27,
+"variants": [
+""
+]
+},
+"A121_019": {
+"speaker": "PLAYER",
+"text": "Where does it lead?",
+"dur": 1.43,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_020": {
+"speaker": "NOVA",
+"text": "A location that does not appear on the Dominion's geographic records.",
+"dur": 4.36,
+"variants": [
+""
+]
+},
+"A121_021": {
+"speaker": "ILYRA SEN",
+"text": "The Pale Architect is creating another Unrecorded City.",
+"dur": 3.95,
+"variants": [
+""
+]
+},
+"A121_022": {
+"speaker": "PLAYER",
+"text": "Except these people didn't choose to go there.",
+"dur": 2.74,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_023": {
+"speaker": "PLAYER",
+"text": "We found where the population is being sent.",
+"dur": 2.86,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_024": {
+"speaker": "NAMELESS REGENT",
+"text": "Then you have found the original purpose of the Exile Protocol.",
+"dur": 4.21,
+"variants": [
+""
+]
+},
+"A121_025": {
+"speaker": "PLAYER",
+"text": "Explain.",
+"dur": 1.26,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_026": {
+"speaker": "NAMELESS REGENT",
+"text": "It was created to separate a population from an unstable authority network without destroying their lives or memories. It was meant to be temporary.",
+"dur": 9.2,
+"variants": [
+""
+]
+},
+"A121_027": {
+"speaker": "KAEL",
+"text": "Who authorized it?",
+"dur": 1.31,
+"variants": [
+""
+]
+},
+"A121_028": {
+"speaker": "NAMELESS REGENT",
+"text": "The original assembly established the procedure. Its use required independent review and a defined restoration process.",
+"dur": 7.98,
+"variants": [
+""
+]
+},
+"A121_029": {
+"speaker": "PLAYER",
+"text": "And the Pale Architect removed those safeguards.",
+"dur": 3.14,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_030": {
+"speaker": "NAMELESS REGENT",
+"text": "Yes.",
+"dur": 0.84,
+"variants": [
+""
+]
+},
+"A121_031": {
+"speaker": "ILYRA SEN",
+"text": "So the same person who removed the sixth position also removed the return requirement.",
+"dur": 5.45,
+"variants": [
+""
+]
+},
+"A121_032": {
+"speaker": "NAMELESS REGENT",
+"text": "The protocol was altered to make exile permanent.",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"A121_033": {
+"speaker": "PLAYER",
+"text": "How many people were sent there before today?",
+"dur": 2.63,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_034": {
+"speaker": "NAMELESS REGENT",
+"text": "I cannot give you a reliable number. The original records were altered.",
+"dur": 4.68,
+"variants": [
+""
+]
+},
+"A121_035": {
+"speaker": "NOVA",
+"text": "There are historical transfer entries predating the current activation.",
+"dur": 4.33,
+"variants": [
+""
+]
+},
+"A121_036": {
+"speaker": "PLAYER",
+"text": "This has happened before.",
+"dur": 1.9,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_037": {
+"speaker": "NAMELESS REGENT",
+"text": "Yes. The Dominion was built partly by people who were told they would eventually be allowed to return.",
+"dur": 6.06,
+"variants": [
+""
+]
+},
+"A121_038": {
+"speaker": "KAEL",
+"text": "You knew?",
+"dur": 0.88,
+"variants": [
+""
+]
+},
+"A121_039": {
+"speaker": "NAMELESS REGENT",
+"text": "I suspected. I did not have proof.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"A121_040": {
+"speaker": "PLAYER",
+"text": "Then we're getting it.",
+"dur": 1.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_041": {
+"speaker": "AREN",
+"text": "They weren't lost.",
+"dur": 1.54,
+"variants": [
+""
+]
+},
+"A121_042": {
+"speaker": "MAELIN",
+"text": "They were kept somewhere nobody could reach.",
+"dur": 2.59,
+"variants": [
+""
+]
+},
+"A121_043": {
+"speaker": "PLAYER",
+"text": "Then we're bringing them home.",
+"dur": 1.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_044": {
+"speaker": "EXILE WARDEN",
+"text": "RESTORATION REQUEST DENIED.",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A121_045": {
+"speaker": "PLAYER",
+"text": "You're not keeping them.",
+"dur": 1.67,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_046": {
+"speaker": "EXILE WARDEN",
+"text": "EXILE STATUS IS PERMANENT.",
+"dur": 2.19,
+"variants": [
+""
+]
+},
+"A121_047": {
+"speaker": "NOVA",
+"text": "Its control system is connected to all three transfer channels.",
+"dur": 4.12,
+"variants": [
+""
+]
+},
+"A121_048": {
+"speaker": "NOVA",
+"text": "The mechanism is attempting to permanently disconnect the chamber from the boundary network.",
+"dur": 5.34,
+"variants": [
+""
+]
+},
+"A121_049": {
+"speaker": "PLAYER",
+"text": "Then we disconnect it first.",
+"dur": 2.1,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_050": {
+"speaker": "SURVIVOR",
+"text": "Are you from the city above?",
+"dur": 2.01,
+"variants": [
+""
+]
+},
+"A121_051": {
+"speaker": "PLAYER",
+"text": "Yes.",
+"dur": 0.94,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_052": {
+"speaker": "SURVIVOR",
+"text": "Are they coming back for us?",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"A121_053": {
+"speaker": "PLAYER",
+"text": "We're taking you home.",
+"dur": 1.73,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_054": {
+"speaker": "SURVIVOR",
+"text": "They told my grandmother that. She died waiting.",
+"dur": 3.21,
+"variants": [
+""
+]
+},
+"A121_055": {
+"speaker": "PLAYER",
+"text": "Then we'll make sure her story goes with you.",
+"dur": 2.76,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_056": {
+"speaker": "MAELIN",
+"text": "These people were never meant to disappear.",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"A121_057": {
+"speaker": "NOVA",
+"text": "The transfer system contains records of repeated permanent exile operations.",
+"dur": 5.32,
+"variants": [
+""
+]
+},
+"A121_058": {
+"speaker": "ILYRA SEN",
+"text": "This is how the hidden population grew.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"A121_059": {
+"speaker": "PLAYER",
+"text": "And the Pale Architect used the Dominion to hide it.",
+"dur": 3.44,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_060": {
+"speaker": "PALE ARCHITECT",
+"text": "You have interfered with a necessary operation.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"A121_061": {
+"speaker": "PLAYER",
+"text": "You imprisoned thousands of people.",
+"dur": 2.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_062": {
+"speaker": "PALE ARCHITECT",
+"text": "I preserved them.",
+"dur": 1.43,
+"variants": [
+""
+]
+},
+"A121_063": {
+"speaker": "PLAYER",
+"text": "You removed their right to return.",
+"dur": 2.31,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_064": {
+"speaker": "PALE ARCHITECT",
+"text": "Return to what? A system that repeatedly failed them?",
+"dur": 3.78,
+"variants": [
+""
+]
+},
+"A121_065": {
+"speaker": "PLAYER",
+"text": "That wasn't your decision to make.",
+"dur": 2.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_066": {
+"speaker": "PALE ARCHITECT",
+"text": "Someone had to make it.",
+"dur": 1.78,
+"variants": [
+""
+]
+},
+"A121_067": {
+"speaker": "ILYRA SEN",
+"text": "The sixth position existed to challenge that exact authority.",
+"dur": 4.17,
+"variants": [
+""
+]
+},
+"A121_068": {
+"speaker": "PALE ARCHITECT",
+"text": "And it failed.",
+"dur": 1.22,
+"variants": [
+""
+]
+},
+"A121_069": {
+"speaker": "PLAYER",
+"text": "Because you removed it.",
+"dur": 1.69,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_070": {
+"speaker": "PALE ARCHITECT",
+"text": "Because the system could not afford to wait.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"A121_071": {
+"speaker": "NOVA",
+"text": "Operator, these coordinates extend beyond the mapped boundary.",
+"dur": 3.86,
+"variants": [
+""
+]
+},
+"A121_072": {
+"speaker": "PLAYER",
+"text": "Where do they lead?",
+"dur": 1.61,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A121_073": {
+"speaker": "PALE ARCHITECT",
+"text": "To places your civilization chose to forget.",
+"dur": 3.38,
+"variants": [
+""
+]
+},
+"A121_074": {
+"speaker": "NOVA",
+"text": "The transfer destinations are connected to a larger network.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"A121_075": {
+"speaker": "KAEL",
+"text": "How large?",
+"dur": 1.07,
+"variants": [
+""
+]
+},
+"A121_076": {
+"speaker": "NOVA",
+"text": "I cannot determine its limits.",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"A122_001": {
+"speaker": "WOMAN",
+"text": "That's my brother. I know it is. But I can't remember what we called him.",
+"dur": 4.27,
+"variants": [
+""
+]
+},
+"A122_002": {
+"speaker": "CHILD",
+"text": "You said you would remember when we got home.",
+"dur": 2.64,
+"variants": [
+""
+]
+},
+"A122_003": {
+"speaker": "MAELIN",
+"text": "We cannot simply put their names back into the registry.",
+"dur": 3.31,
+"variants": [
+""
+]
+},
+"A122_004": {
+"speaker": "PLAYER",
+"text": "Why not?",
+"dur": 1.26,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_005": {
+"speaker": "MAELIN",
+"text": "Because the registry was part of the system that erased them. If we restore their records without independent verification, we could overwrite what remains.",
+"dur": 8.75,
+"variants": [
+""
+]
+},
+"A122_006": {
+"speaker": "KAEL",
+"text": "Then we protect the people first. The paperwork can wait.",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"A122_007": {
+"speaker": "MAELIN",
+"text": "These are not just records, Marshal. They are lives. Their memories, relationships, and histories must be preserved independently.",
+"dur": 7.32,
+"variants": [
+""
+]
+},
+"A122_008": {
+"speaker": "NOVA",
+"text": "I have isolated a signal from the transfer network.",
+"dur": 3.22,
+"variants": [
+""
+]
+},
+"A122_009": {
+"speaker": "NOVA",
+"text": "The transfer system is receiving instructions from a source deeper than this facility.",
+"dur": 5.32,
+"variants": [
+""
+]
+},
+"A122_010": {
+"speaker": "PLAYER",
+"text": "The Pale Architect?",
+"dur": 1.69,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_011": {
+"speaker": "NOVA",
+"text": "Possibly. The signal carries its authorization pattern, but the underlying structure predates that pattern.",
+"dur": 6.68,
+"variants": [
+""
+]
+},
+"A122_012": {
+"speaker": "AREN",
+"text": "There is an old Dominion story about something beneath the Assembly Citadel. A structure that existed before our government.",
+"dur": 7.17,
+"variants": [
+""
+]
+},
+"A122_013": {
+"speaker": "KAEL",
+"text": "An old story?",
+"dur": 1.16,
+"variants": [
+""
+]
+},
+"A122_014": {
+"speaker": "AREN",
+"text": "An old warning. The first rulers were told never to confuse the authority to maintain the boundary with the authority to own it.",
+"dur": 7.66,
+"variants": [
+""
+]
+},
+"A122_015": {
+"speaker": "NOVA",
+"text": "The Original Authority Anchor.",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A122_016": {
+"speaker": "PLAYER",
+"text": "Can we shut it down?",
+"dur": 1.73,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_017": {
+"speaker": "NOVA",
+"text": "Not safely. We need to determine which functions are compromised before making any changes.",
+"dur": 5.76,
+"variants": [
+""
+]
+},
+"A122_018": {
+"speaker": "MAELIN",
+"text": "Whatever you find down there, bring back the truth. Not another version of it.",
+"dur": 4.27,
+"variants": [
+""
+]
+},
+"A122_019": {
+"speaker": "PLAYER",
+"text": "I will.",
+"dur": 1.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_020": {
+"speaker": "NOVA",
+"text": "The access sequence is valid. However, the system is requesting an additional authorization.",
+"dur": 6.08,
+"variants": [
+""
+]
+},
+"A122_021": {
+"speaker": "PLAYER",
+"text": "From whom?",
+"dur": 1.22,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_022": {
+"speaker": "NOVA",
+"text": "An authority that should no longer exist.",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"A122_023": {
+"speaker": "PLAYER",
+"text": "Someone kept the old authority alive.",
+"dur": 2.63,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_024": {
+"speaker": "NOVA",
+"text": "That is one interpretation.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"A122_025": {
+"speaker": "PLAYER",
+"text": "What's yours?",
+"dur": 1.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_026": {
+"speaker": "NOVA",
+"text": "I believe someone made the system think it was still necessary.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"A122_027": {
+"speaker": "NOVA",
+"text": "Do not route power through the central command channel.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"A122_028": {
+"speaker": "PLAYER",
+"text": "Why?",
+"dur": 0.94,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_029": {
+"speaker": "NOVA",
+"text": "Because the command channel is still accepting instructions from the unidentified authority.",
+"dur": 5.68,
+"variants": [
+""
+]
+},
+"A122_030": {
+"speaker": "NOVA",
+"text": "Independent routing established.",
+"dur": 2.09,
+"variants": [
+""
+]
+},
+"A122_031": {
+"speaker": "NOVA",
+"text": "This is not a command center.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"A122_032": {
+"speaker": "PLAYER",
+"text": "Then what is it?",
+"dur": 1.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_033": {
+"speaker": "NOVA",
+"text": "A control boundary. It records the authority granted to each position and the limits placed upon that authority.",
+"dur": 6.96,
+"variants": [
+""
+]
+},
+"A122_034": {
+"speaker": "ORIGINAL ASSEMBLY RECORD",
+"text": "Maintenance may preserve the boundary. It may not convert preservation into ownership.",
+"dur": 5.45,
+"variants": [
+""
+]
+},
+"A122_035": {
+"speaker": "PLAYER",
+"text": "That was the sixth position's purpose.",
+"dur": 2.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_036": {
+"speaker": "NOVA",
+"text": "Yes. It was not designed to rule. It was designed to prevent any authority from becoming permanent without review.",
+"dur": 6.98,
+"variants": [
+""
+]
+},
+"A122_037": {
+"speaker": "SIXTH PARTICIPANT",
+"text": "If we build a boundary that cannot be questioned, we have not preserved safety. We have created a prison.",
+"dur": 6.15,
+"variants": [
+""
+]
+},
+"A122_038": {
+"speaker": "PALE ARCHITECT",
+"text": "An elegant principle. An impractical one.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"A122_039": {
+"speaker": "PLAYER",
+"text": "Show yourself.",
+"dur": 1.41,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_040": {
+"speaker": "PALE ARCHITECT",
+"text": "You have mistaken a safeguard for a governing principle. Safeguards delay decisions. They introduce uncertainty. They allow the frightened to challenge the necessary.",
+"dur": 10.44,
+"variants": [
+""
+]
+},
+"A122_041": {
+"speaker": "PLAYER",
+"text": "You removed the right to review.",
+"dur": 2.1,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_042": {
+"speaker": "PALE ARCHITECT",
+"text": "I removed the ability to obstruct preservation.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"A122_043": {
+"speaker": "PLAYER",
+"text": "People were exiled.",
+"dur": 1.78,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_044": {
+"speaker": "PALE ARCHITECT",
+"text": "They were protected.",
+"dur": 1.41,
+"variants": [
+""
+]
+},
+"A122_045": {
+"speaker": "PLAYER",
+"text": "From what?",
+"dur": 1.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_046": {
+"speaker": "PALE ARCHITECT",
+"text": "From the consequences of returning.",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"A122_047": {
+"speaker": "PLAYER",
+"text": "You heard that?",
+"dur": 1.31,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_048": {
+"speaker": "NOVA",
+"text": "Yes.",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"A122_049": {
+"speaker": "PLAYER",
+"text": "Something about that answer bothers you.",
+"dur": 2.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_050": {
+"speaker": "NOVA",
+"text": "The Pale Architect is describing exile as though it were a medical procedure. It believes the people it removed cannot safely return to the system.",
+"dur": 9.62,
+"variants": [
+""
+]
+},
+"A122_051": {
+"speaker": "PLAYER",
+"text": "That doesn't make it right.",
+"dur": 1.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_052": {
+"speaker": "NOVA",
+"text": "No. It makes understanding its reasoning more important.",
+"dur": 3.35,
+"variants": [
+""
+]
+},
+"A122_053": {
+"speaker": "NOVA",
+"text": "The sequence is incomplete.",
+"dur": 1.94,
+"variants": [
+""
+]
+},
+"A122_054": {
+"speaker": "PLAYER",
+"text": "Can you reconstruct it?",
+"dur": 1.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_055": {
+"speaker": "NOVA",
+"text": "I can identify the missing authority. I cannot authenticate the person who used it.",
+"dur": 5.08,
+"variants": [
+""
+]
+},
+"A122_056": {
+"speaker": "PLAYER",
+"text": "Then we don't authorize anything.",
+"dur": 2.31,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_057": {
+"speaker": "NOVA",
+"text": "Agreed.",
+"dur": 1.11,
+"variants": [
+""
+]
+},
+"A122_058": {
+"speaker": "NOVA",
+"text": "This network extends beyond the systems currently mapped by the Dominion.",
+"dur": 4.46,
+"variants": [
+""
+]
+},
+"A122_059": {
+"speaker": "PLAYER",
+"text": "How far?",
+"dur": 1.31,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_060": {
+"speaker": "NOVA",
+"text": "I cannot determine that from this connection.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"A122_061": {
+"speaker": "PLAYER",
+"text": "Can it control the boundary?",
+"dur": 2.01,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_062": {
+"speaker": "NOVA",
+"text": "The record does not prove that. It proves that someone connected the Anchor to a wider authority network.",
+"dur": 6.28,
+"variants": [
+""
+]
+},
+"A122_063": {
+"speaker": "UNKNOWN TRANSMISSION",
+"text": "Local review restored. Continuation authority remains active.",
+"dur": 4.53,
+"variants": [
+""
+]
+},
+"A122_064": {
+"speaker": "PLAYER",
+"text": "Who sent that?",
+"dur": 1.43,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_065": {
+"speaker": "NOVA",
+"text": "The transmission originated from within the Anchor.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"A122_066": {
+"speaker": "PLAYER",
+"text": "So the system is answering itself.",
+"dur": 2.44,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_067": {
+"speaker": "NOVA",
+"text": "Or someone is answering through it.",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"A122_068": {
+"speaker": "NOVA",
+"text": "The guardian is following its original defensive instructions. Its target recognition has been altered.",
+"dur": 6.79,
+"variants": [
+""
+]
+},
+"A122_069": {
+"speaker": "PLAYER",
+"text": "Can we disable it?",
+"dur": 1.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_070": {
+"speaker": "NOVA",
+"text": "Not without reaching its central control structure.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"A122_071": {
+"speaker": "ANCHOR WARDEN",
+"text": "Independent review... remains available.",
+"dur": 2.4,
+"variants": [
+""
+]
+},
+"A122_072": {
+"speaker": "NOVA",
+"text": "The original instruction survived.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A122_073": {
+"speaker": "PLAYER",
+"text": "Even after everything?",
+"dur": 1.99,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_074": {
+"speaker": "NOVA",
+"text": "Someone tried to erase it. They did not succeed.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"A122_075": {
+"speaker": "NOVA",
+"text": "The modified command system is forcing the guardian to treat every movement as an unauthorized intervention.",
+"dur": 6.74,
+"variants": [
+""
+]
+},
+"A122_076": {
+"speaker": "PLAYER",
+"text": "Then let's give it something else to worry about.",
+"dur": 2.86,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_077": {
+"speaker": "ANCHOR WARDEN",
+"text": "Review... requested.",
+"dur": 1.53,
+"variants": [
+""
+]
+},
+"A122_078": {
+"speaker": "NOVA",
+"text": "That instruction is still present.",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"A122_079": {
+"speaker": "PALE ARCHITECT",
+"text": "Do not mistake a damaged machine for a moral witness.",
+"dur": 3.8,
+"variants": [
+""
+]
+},
+"A122_080": {
+"speaker": "PLAYER",
+"text": "You modified it.",
+"dur": 1.67,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_081": {
+"speaker": "PALE ARCHITECT",
+"text": "I corrected it.",
+"dur": 1.33,
+"variants": [
+""
+]
+},
+"A122_082": {
+"speaker": "PALE ARCHITECT",
+"text": "You continue to believe that restoring the old authority will restore justice.",
+"dur": 5.19,
+"variants": [
+""
+]
+},
+"A122_083": {
+"speaker": "PLAYER",
+"text": "I believe people should have the right to challenge whoever controls their lives.",
+"dur": 4.81,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_084": {
+"speaker": "PALE ARCHITECT",
+"text": "And when that challenge destroys the boundary?",
+"dur": 2.91,
+"variants": [
+""
+]
+},
+"A122_085": {
+"speaker": "PLAYER",
+"text": "Then we deal with the consequences. We don't imprison entire populations to avoid making a decision.",
+"dur": 6.68,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_086": {
+"speaker": "PALE ARCHITECT",
+"text": "You speak as though the boundary were a wall.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"A122_087": {
+"speaker": "PALE ARCHITECT",
+"text": "The boundary is a condition. A separation maintained through agreements older than your civilization.",
+"dur": 6.83,
+"variants": [
+""
+]
+},
+"A122_088": {
+"speaker": "PLAYER",
+"text": "Who made those agreements?",
+"dur": 1.86,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_089": {
+"speaker": "PALE ARCHITECT",
+"text": "That is not the question you should be asking.",
+"dur": 2.89,
+"variants": [
+""
+]
+},
+"A122_090": {
+"speaker": "PLAYER",
+"text": "Then tell me what I should ask.",
+"dur": 2.12,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_091": {
+"speaker": "PALE ARCHITECT",
+"text": "Why do you believe the boundary was created?",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"A122_092": {
+"speaker": "PLAYER",
+"text": "That was deliberate.",
+"dur": 1.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_093": {
+"speaker": "NOVA",
+"text": "Yes. The Pale Architect is attempting to redirect our investigation.",
+"dur": 4.57,
+"variants": [
+""
+]
+},
+"A122_094": {
+"speaker": "PLAYER",
+"text": "Maybe because we're getting close.",
+"dur": 2.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_095": {
+"speaker": "NOVA",
+"text": "Or because it wants us to discover something.",
+"dur": 2.56,
+"variants": [
+""
+]
+},
+"A122_096": {
+"speaker": "UNKNOWN TRANSMISSION",
+"text": "Anchor integrity compromised. Independent review remains active. Secondary authority has been notified.",
+"dur": 7.37,
+"variants": [
+""
+]
+},
+"A122_097": {
+"speaker": "PLAYER",
+"text": "Secondary authority?",
+"dur": 1.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_098": {
+"speaker": "NOVA",
+"text": "An external response is being prepared.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"A122_099": {
+"speaker": "KAEL",
+"text": "Report.",
+"dur": 0.94,
+"variants": [
+""
+]
+},
+"A122_100": {
+"speaker": "PLAYER",
+"text": "The Anchor is still operating. Someone altered its authorization system and connected it to an external network.",
+"dur": 7.47,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_101": {
+"speaker": "AREN",
+"text": "Can it still maintain the boundary?",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"A122_102": {
+"speaker": "PLAYER",
+"text": "Yes. We didn't change that.",
+"dur": 1.88,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_103": {
+"speaker": "MAELIN",
+"text": "And the review process?",
+"dur": 1.82,
+"variants": [
+""
+]
+},
+"A122_104": {
+"speaker": "PLAYER",
+"text": "Still active. The original instruction survived.",
+"dur": 3.59,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_105": {
+"speaker": "MAELIN",
+"text": "Then the people below us may finally have a chance to be heard.",
+"dur": 3.59,
+"variants": [
+""
+]
+},
+"A122_106": {
+"speaker": "PLAYER",
+"text": "Not yet. Their records must be protected independently. We can't put them back into the same system that erased them.",
+"dur": 7.88,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_107": {
+"speaker": "KAEL",
+"text": "Agreed. I'll establish a civilian protection perimeter and separate the recovered archives from the Dominion registry.",
+"dur": 6.87,
+"variants": [
+""
+]
+},
+"A122_108": {
+"speaker": "AREN",
+"text": "I'll arrange independent witnesses for every identity reconstruction.",
+"dur": 4.91,
+"variants": [
+""
+]
+},
+"A122_109": {
+"speaker": "MAELIN",
+"text": "I will preserve the memory fragments. No one will be required to surrender what remains of their past just to prove they existed.",
+"dur": 7.3,
+"variants": [
+""
+]
+},
+"A122_110": {
+"speaker": "NOVA",
+"text": "The Anchor's secondary authority has acknowledged our intervention.",
+"dur": 4.12,
+"variants": [
+""
+]
+},
+"A122_111": {
+"speaker": "PLAYER",
+"text": "Can we trace it?",
+"dur": 1.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_112": {
+"speaker": "NOVA",
+"text": "Not completely. But I have identified a second authorization source inside the Dominion.",
+"dur": 5.64,
+"variants": [
+""
+]
+},
+"A122_113": {
+"speaker": "KAEL",
+"text": "Where?",
+"dur": 0.77,
+"variants": [
+""
+]
+},
+"A122_114": {
+"speaker": "NOVA",
+"text": "The original succession chamber.",
+"dur": 2.12,
+"variants": [
+""
+]
+},
+"A122_115": {
+"speaker": "AREN",
+"text": "That chamber was sealed generations ago.",
+"dur": 3.31,
+"variants": [
+""
+]
+},
+"A122_116": {
+"speaker": "PLAYER",
+"text": "Then someone has been using it.",
+"dur": 2.14,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A122_117": {
+"speaker": "NOVA",
+"text": "More precisely, someone has been waiting for the succession process to resume.",
+"dur": 4.72,
+"variants": [
+""
+]
+},
+"A122_118": {
+"speaker": "UNKNOWN AUTHORITY",
+"text": "Review position restored.",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"A122_119": {
+"speaker": "UNKNOWN AUTHORITY",
+"text": "Succession status unresolved.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"A122_120": {
+"speaker": "UNKNOWN AUTHORITY",
+"text": "Prepare the final candidate record.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"A122_121": {
+"speaker": "UNKNOWN FIGURE",
+"text": "Not yet.",
+"dur": 1.97,
+"variants": [
+""
 ]
 },
 "SC01_001": {
@@ -88596,9 +91102,9 @@
 "PLAYER|Tell me what the Regent was.": "A109_007",
 "WITNESS|A person. At least, at the beginning.": "A109_008",
 "THE FIRST KEEPER|Maintain the boundary until the review is complete.": "A109_009",
-"REGENT|The review may never be complete.": "A109_010",
+"NAMELESS REGENT|The review may never be complete.": "A109_010",
 "THE FIRST KEEPER|That does not give you permission to replace it.": "A109_011",
-"REGENT|And if the boundary fails while we wait?": "A109_012",
+"NAMELESS REGENT|And if the boundary fails while we wait?": "A109_012",
 "THE FIRST KEEPER|Then we face that danger without pretending we have authority we do not possess.": "A109_013",
 "ENFORCER|Identity separation must be maintained.": "A109_014",
 "ENFORCER|Designation must remain independent.": "A109_016",
@@ -88633,15 +91139,15 @@
 "KADE|That is a prison.": "A111_001",
 "NOVA|The official designation is protective custody.": "A111_002",
 "PLAYER|They had an interesting definition of protection.": "A111_003",
-"REGENT|I believed the boundary had to remain closed. I never intended it to remain closed forever.": "A111_004",
+"NAMELESS REGENT|I believed the boundary had to remain closed. I never intended it to remain closed forever.": "A111_004",
 "PLAYER|Who took your authority?": "A111_005",
-"REGENT|Someone who understood the system better than I did.": "A111_006",
+"NAMELESS REGENT|Someone who understood the system better than I did.": "A111_006",
 "PLAYER|Give me a name.": "A111_007",
-"REGENT|I never saw their face. They spoke through the authority I had created.": "A111_008",
+"NAMELESS REGENT|I never saw their face. They spoke through the authority I had created.": "A111_008",
 "THE FIRST KEEPER|Return the decision to the assembly.": "A111_009",
-"REGENT|The boundary remains unstable.": "A111_010",
+"NAMELESS REGENT|The boundary remains unstable.": "A111_010",
 "THE FIRST KEEPER|Then preserve it temporarily. Do not preserve your authority.": "A111_011",
-"REGENT|I am trying to prevent another disaster.": "A111_012",
+"NAMELESS REGENT|I am trying to prevent another disaster.": "A111_012",
 "THE FIRST KEEPER|And I am trying to prevent another prison.": "A111_013",
 "EXECUTOR|Challenge to continuing authority must be contained.": "A111_014",
 "PLAYER|The challenge was legitimate.": "A111_015",
@@ -88996,6 +91502,281 @@
 "PLAYER|Then give me a complicated answer.": "A119_067",
 "NAMELESS REGENT|Come to the Citadel. You will hear what the Dominion was built to survive.": "A119_068",
 "NOVA|Operator, the transmission contains the same unidentified authority signature found in the archive.": "A119_069",
+"KADE|I don't like walking into a place where every door has a security team.": "A120_001",
+"AREN|You don't have to like it. Just don't start a war.": "A120_002",
+"KAEL|The Regent agreed to receive us. That is more than most outsiders get.": "A120_003",
+"PLAYER|You trust the Regent?": "A120_004",
+"KAEL|I trusted the office. I am still deciding about the person.": "A120_005",
+"NAMELESS REGENT|Welcome to the Dominion's center of authority.": "A120_006",
+"NAMELESS REGENT|You have found records that were never meant to leave their place of preservation.": "A120_007",
+"PLAYER|They were hidden because someone didn't want them found.": "A120_008",
+"NAMELESS REGENT|Or because someone understood what their discovery could cost.": "A120_009",
+"NAMELESS REGENT|The original system was not stable.": "A120_010",
+"PLAYER|It was designed to be reviewed.": "A120_011",
+"NAMELESS REGENT|Review does not guarantee survival.": "A120_012",
+"ILYRA SEN|Neither does unchecked authority.": "A120_013",
+"NAMELESS REGENT|You speak of principles. I remember the consequences.": "A120_014",
+"NAMELESS REGENT|Worlds threatened. Settlements disappeared. Entire populations were separated from the places they called home. The system was failing.": "A120_015",
+"PLAYER|And the sixth position?": "A120_016",
+"NAMELESS REGENT|It delayed decisions.": "A120_017",
+"KAEL|It protected the right to challenge them.": "A120_018",
+"NAMELESS REGENT|And what good is a right if nobody survives long enough to exercise it?": "A120_019",
+"PLAYER|Was it you?": "A120_021",
+"NAMELESS REGENT|I authorized emergency measures. I did not authorize every action taken in my name.": "A120_022",
+"NOVA|The Regent's statement is consistent with the previously recovered delegation record. It does not establish who issued the unauthorized amendment.": "A120_023",
+"PLAYER|Then show us the orders.": "A120_024",
+"NAMELESS REGENT|The orders are not all mine to reveal.": "A120_025",
+"NOVA|The authorization chain is not continuous.": "A120_026",
+"PLAYER|Someone inserted themselves into it.": "A120_027",
+"ILYRA SEN|And used the Regent's designation to make their orders appear legitimate.": "A120_028",
+"KAEL|How long?": "A120_029",
+"NOVA|The earliest verified alteration predates the Regent's disappearance from active administration.": "A120_030",
+"PLAYER|So the system was already compromised while the Regent was still in office.": "A120_031",
+"NAMELESS REGENT|I told you. I did not authorize everything.": "A120_032",
+"PLAYER|Then why didn't you stop it?": "A120_033",
+"NAMELESS REGENT|Because by the time I understood what had happened, the system no longer recognized my authority.": "A120_034",
+"NAMELESS REGENT|My emergency designation is withdrawn. The boundary must return to independent review.": "A120_035",
+"SYSTEM|MANDATE WITHDRAWAL RECEIVED.": "A120_036",
+"SYSTEM|MANDATE CONTINUATION AUTHORIZED.": "A120_037",
+"PLAYER|You tried to withdraw.": "A120_038",
+"NAMELESS REGENT|Yes.": "A120_039",
+"PLAYER|And someone kept using your authority.": "A120_040",
+"NAMELESS REGENT|The system accepted a continuation order that I did not issue.": "A120_041",
+"NOVA|The recording supports the Regent's account. The continuation order carries the unidentified authority signature.": "A120_042",
+"ILYRA SEN|The emergency designation became a mask.": "A120_043",
+"KAEL|And the Dominion kept following orders from someone who no longer held the office.": "A120_044",
+"NAMELESS REGENT|The mandate was supposed to end. Instead, it became the foundation of a system that could not be questioned.": "A120_045",
+"NAMELESS REGENT|You have found the truth about the mandate. You have not yet found the person who controls it.": "A120_046",
+"UNKNOWN VOICE|UNAUTHORIZED DISCLOSURE DETECTED.": "A120_047",
+"NAMELESS REGENT|No. Not now.": "A120_048",
+"NOVA|An external command has taken control of the Citadel security network.": "A120_049",
+"KAEL|All security units, stand down!": "A120_050",
+"SYSTEM|MARSHAL AUTHORITY REVOKED.": "A120_051",
+"PLAYER|It's happening again.": "A120_052",
+"KAEL|Those are my soldiers!": "A120_053",
+"PLAYER|They're being controlled by something else.": "A120_054",
+"KAEL|Then we get them back.": "A120_055",
+"NAMELESS REGENT|The lower chamber. The command source is beneath the Citadel.": "A120_056",
+"NOVA|I detect a second signal. It is stronger than the other authority signatures.": "A120_057",
+"PLAYER|The Pale Architect?": "A120_058",
+"NOVA|The signal is consistent with previous unidentified transmissions. Its exact source remains unconfirmed.": "A120_059",
+"MANDATE ENFORCER|EMERGENCY AUTHORITY MUST CONTINUE.": "A120_060",
+"NAMELESS REGENT|That machine was never assigned to my command.": "A120_061",
+"PLAYER|Then somebody built an army around your name.": "A120_062",
+"MANDATE ENFORCER|AUTHORITY DOES NOT REQUIRE CONSENT.": "A120_063",
+"PLAYER|Then it isn't authority.": "A120_064",
+"NAMELESS REGENT|That authority is withdrawn!": "A120_065",
+"NOVA|The machine is receiving conflicting instructions.": "A120_066",
+"PALE ARCHITECT|You have made considerable progress.": "A120_067",
+"PALE ARCHITECT|Someone who understands what your questions will destroy.": "A120_069",
+"PLAYER|You used the Regent's authority.": "A120_070",
+"PALE ARCHITECT|The Regent's authority was useful. The Regent was not.": "A120_071",
+"NAMELESS REGENT|You were never given that power.": "A120_072",
+"PALE ARCHITECT|Power is not always granted. Sometimes it is inherited by the system that survives.": "A120_073",
+"PLAYER|You removed the sixth position.": "A120_074",
+"PALE ARCHITECT|I removed a weakness.": "A120_075",
+"ILYRA SEN|It was a safeguard.": "A120_076",
+"PALE ARCHITECT|Safeguards become obstacles when survival is at stake.": "A120_077",
+"PLAYER|Where are you?": "A120_078",
+"PALE ARCHITECT|Beneath the place you have been forbidden to enter.": "A120_079",
+"NOVA|The signal originated from the underground structure identified in the sixth participant's message.": "A120_080",
+"PLAYER|The Original Authority Anchor.": "A120_081",
+"NAMELESS REGENT|Then you must not go there without understanding what it protects.": "A120_082",
+"PLAYER|We have spent enough time being told what we cannot understand.": "A120_083",
+"KAEL|The emergency orders are suspended. No further command will be accepted from the unidentified channel.": "A120_084",
+"NAMELESS REGENT|I cannot undo what was done. I cannot restore the authority I lost.": "A120_085",
+"PLAYER|You can help us reach the anchor.": "A120_086",
+"NAMELESS REGENT|The anchor is older than the Dominion. It maintains the boundary's relationship with the original authority network.": "A120_087",
+"ILYRA SEN|Then the Pale Architect is operating from the structure that should be under independent review.": "A120_088",
+"NAMELESS REGENT|Yes. And if you reach it, you may discover that the authority controlling the system is no longer a person.": "A120_089",
+"NOVA|That possibility is consistent with the available evidence.": "A120_090",
+"NAMELESS REGENT|I will authorize access to the lower structure. But understand this: the boundary must remain maintained until we know what the anchor does.": "A120_091",
+"PLAYER|Agreed.": "A120_092",
+"UNKNOWN VOICE|THE REVIEW PROCESS HAS RETURNED.": "A120_093",
+"UNKNOWN VOICE|INITIATE EXILE PROTOCOL.": "A120_094",
+"DOMINION SYSTEM|EXILE PROTOCOL INITIATED. POPULATION TRANSFER AUTHORIZED.": "A121_001",
+"CIVILIAN|What does that mean?": "A121_002",
+"SECOND CIVILIAN|Why are the doors locking?": "A121_003",
+"SECURITY DRONE|UNREGISTERED POPULATION. REMAIN IN PLACE.": "A121_004",
+"NOVA|Operator, the protocol is spreading through the Dominion's central network.": "A121_005",
+"KADE|How many people are affected?": "A121_006",
+"NOVA|The affected population is increasing. The system is separating citizens from their registered locations.": "A121_007",
+"NAMELESS REGENT|The Exile Protocol was never supposed to be used this way.": "A121_008",
+"PLAYER|Then we're shutting it down.": "A121_009",
+"NAMELESS REGENT|You don't understand. If the protocol completes, the people it removes may become impossible to locate through conventional systems.": "A121_010",
+"PLAYER|Then we find them before that happens.": "A121_011",
+"CIVILIAN|They told us the transfer was temporary.": "A121_012",
+"PLAYER|Who told you?": "A121_013",
+"CIVILIAN|The system. It said we would be returned when the emergency ended.": "A121_014",
+"NOVA|The protocol contains no active return authorization.": "A121_015",
+"PLAYER|So they're removing people without a way back.": "A121_016",
+"KADE|We need to stop this before another district goes dark.": "A121_017",
+"NOVA|The population is being routed through an isolated spatial channel.": "A121_018",
+"NOVA|A location that does not appear on the Dominion's geographic records.": "A121_020",
+"ILYRA SEN|The Pale Architect is creating another Unrecorded City.": "A121_021",
+"PLAYER|Except these people didn't choose to go there.": "A121_022",
+"PLAYER|We found where the population is being sent.": "A121_023",
+"NAMELESS REGENT|Then you have found the original purpose of the Exile Protocol.": "A121_024",
+"NAMELESS REGENT|It was created to separate a population from an unstable authority network without destroying their lives or memories. It was meant to be temporary.": "A121_026",
+"KAEL|Who authorized it?": "A121_027",
+"NAMELESS REGENT|The original assembly established the procedure. Its use required independent review and a defined restoration process.": "A121_028",
+"PLAYER|And the Pale Architect removed those safeguards.": "A121_029",
+"ILYRA SEN|So the same person who removed the sixth position also removed the return requirement.": "A121_031",
+"NAMELESS REGENT|The protocol was altered to make exile permanent.": "A121_032",
+"PLAYER|How many people were sent there before today?": "A121_033",
+"NAMELESS REGENT|I cannot give you a reliable number. The original records were altered.": "A121_034",
+"NOVA|There are historical transfer entries predating the current activation.": "A121_035",
+"PLAYER|This has happened before.": "A121_036",
+"NAMELESS REGENT|Yes. The Dominion was built partly by people who were told they would eventually be allowed to return.": "A121_037",
+"KAEL|You knew?": "A121_038",
+"NAMELESS REGENT|I suspected. I did not have proof.": "A121_039",
+"PLAYER|Then we're getting it.": "A121_040",
+"AREN|They weren't lost.": "A121_041",
+"MAELIN|They were kept somewhere nobody could reach.": "A121_042",
+"PLAYER|Then we're bringing them home.": "A121_043",
+"EXILE WARDEN|RESTORATION REQUEST DENIED.": "A121_044",
+"PLAYER|You're not keeping them.": "A121_045",
+"EXILE WARDEN|EXILE STATUS IS PERMANENT.": "A121_046",
+"NOVA|Its control system is connected to all three transfer channels.": "A121_047",
+"NOVA|The mechanism is attempting to permanently disconnect the chamber from the boundary network.": "A121_048",
+"PLAYER|Then we disconnect it first.": "A121_049",
+"SURVIVOR|Are you from the city above?": "A121_050",
+"PLAYER|Yes.": "A121_051",
+"SURVIVOR|Are they coming back for us?": "A121_052",
+"PLAYER|We're taking you home.": "A121_053",
+"SURVIVOR|They told my grandmother that. She died waiting.": "A121_054",
+"PLAYER|Then we'll make sure her story goes with you.": "A121_055",
+"MAELIN|These people were never meant to disappear.": "A121_056",
+"NOVA|The transfer system contains records of repeated permanent exile operations.": "A121_057",
+"ILYRA SEN|This is how the hidden population grew.": "A121_058",
+"PLAYER|And the Pale Architect used the Dominion to hide it.": "A121_059",
+"PALE ARCHITECT|You have interfered with a necessary operation.": "A121_060",
+"PLAYER|You imprisoned thousands of people.": "A121_061",
+"PALE ARCHITECT|I preserved them.": "A121_062",
+"PLAYER|You removed their right to return.": "A121_063",
+"PALE ARCHITECT|Return to what? A system that repeatedly failed them?": "A121_064",
+"PLAYER|That wasn't your decision to make.": "A121_065",
+"PALE ARCHITECT|Someone had to make it.": "A121_066",
+"ILYRA SEN|The sixth position existed to challenge that exact authority.": "A121_067",
+"PALE ARCHITECT|And it failed.": "A121_068",
+"PLAYER|Because you removed it.": "A121_069",
+"PALE ARCHITECT|Because the system could not afford to wait.": "A121_070",
+"NOVA|Operator, these coordinates extend beyond the mapped boundary.": "A121_071",
+"PLAYER|Where do they lead?": "A121_072",
+"PALE ARCHITECT|To places your civilization chose to forget.": "A121_073",
+"NOVA|The transfer destinations are connected to a larger network.": "A121_074",
+"KAEL|How large?": "A121_075",
+"NOVA|I cannot determine its limits.": "A121_076",
+"WOMAN|That's my brother. I know it is. But I can't remember what we called him.": "A122_001",
+"CHILD|You said you would remember when we got home.": "A122_002",
+"MAELIN|We cannot simply put their names back into the registry.": "A122_003",
+"MAELIN|Because the registry was part of the system that erased them. If we restore their records without independent verification, we could overwrite what remains.": "A122_005",
+"KAEL|Then we protect the people first. The paperwork can wait.": "A122_006",
+"MAELIN|These are not just records, Marshal. They are lives. Their memories, relationships, and histories must be preserved independently.": "A122_007",
+"NOVA|I have isolated a signal from the transfer network.": "A122_008",
+"NOVA|The transfer system is receiving instructions from a source deeper than this facility.": "A122_009",
+"NOVA|Possibly. The signal carries its authorization pattern, but the underlying structure predates that pattern.": "A122_011",
+"AREN|There is an old Dominion story about something beneath the Assembly Citadel. A structure that existed before our government.": "A122_012",
+"KAEL|An old story?": "A122_013",
+"AREN|An old warning. The first rulers were told never to confuse the authority to maintain the boundary with the authority to own it.": "A122_014",
+"NOVA|The Original Authority Anchor.": "A122_015",
+"NOVA|Not safely. We need to determine which functions are compromised before making any changes.": "A122_017",
+"MAELIN|Whatever you find down there, bring back the truth. Not another version of it.": "A122_018",
+"PLAYER|I will.": "A122_019",
+"NOVA|The access sequence is valid. However, the system is requesting an additional authorization.": "A122_020",
+"PLAYER|From whom?": "A122_021",
+"NOVA|An authority that should no longer exist.": "A122_022",
+"PLAYER|Someone kept the old authority alive.": "A122_023",
+"PLAYER|What's yours?": "A122_025",
+"NOVA|I believe someone made the system think it was still necessary.": "A122_026",
+"NOVA|Do not route power through the central command channel.": "A122_027",
+"NOVA|Because the command channel is still accepting instructions from the unidentified authority.": "A122_029",
+"NOVA|Independent routing established.": "A122_030",
+"NOVA|This is not a command center.": "A122_031",
+"NOVA|A control boundary. It records the authority granted to each position and the limits placed upon that authority.": "A122_033",
+"ORIGINAL ASSEMBLY RECORD|Maintenance may preserve the boundary. It may not convert preservation into ownership.": "A122_034",
+"PLAYER|That was the sixth position's purpose.": "A122_035",
+"NOVA|Yes. It was not designed to rule. It was designed to prevent any authority from becoming permanent without review.": "A122_036",
+"SIXTH PARTICIPANT|If we build a boundary that cannot be questioned, we have not preserved safety. We have created a prison.": "A122_037",
+"PALE ARCHITECT|An elegant principle. An impractical one.": "A122_038",
+"PLAYER|Show yourself.": "A122_039",
+"PALE ARCHITECT|You have mistaken a safeguard for a governing principle. Safeguards delay decisions. They introduce uncertainty. They allow the frightened to challenge the necessary.": "A122_040",
+"PLAYER|You removed the right to review.": "A122_041",
+"PALE ARCHITECT|I removed the ability to obstruct preservation.": "A122_042",
+"PLAYER|People were exiled.": "A122_043",
+"PALE ARCHITECT|They were protected.": "A122_044",
+"PALE ARCHITECT|From the consequences of returning.": "A122_046",
+"PLAYER|You heard that?": "A122_047",
+"PLAYER|Something about that answer bothers you.": "A122_049",
+"NOVA|The Pale Architect is describing exile as though it were a medical procedure. It believes the people it removed cannot safely return to the system.": "A122_050",
+"PLAYER|That doesn't make it right.": "A122_051",
+"NOVA|No. It makes understanding its reasoning more important.": "A122_052",
+"NOVA|The sequence is incomplete.": "A122_053",
+"PLAYER|Can you reconstruct it?": "A122_054",
+"NOVA|I can identify the missing authority. I cannot authenticate the person who used it.": "A122_055",
+"PLAYER|Then we don't authorize anything.": "A122_056",
+"NOVA|This network extends beyond the systems currently mapped by the Dominion.": "A122_058",
+"NOVA|I cannot determine that from this connection.": "A122_060",
+"PLAYER|Can it control the boundary?": "A122_061",
+"NOVA|The record does not prove that. It proves that someone connected the Anchor to a wider authority network.": "A122_062",
+"UNKNOWN TRANSMISSION|Local review restored. Continuation authority remains active.": "A122_063",
+"NOVA|The transmission originated from within the Anchor.": "A122_065",
+"PLAYER|So the system is answering itself.": "A122_066",
+"NOVA|Or someone is answering through it.": "A122_067",
+"NOVA|The guardian is following its original defensive instructions. Its target recognition has been altered.": "A122_068",
+"PLAYER|Can we disable it?": "A122_069",
+"NOVA|Not without reaching its central control structure.": "A122_070",
+"ANCHOR WARDEN|Independent review... remains available.": "A122_071",
+"NOVA|The original instruction survived.": "A122_072",
+"PLAYER|Even after everything?": "A122_073",
+"NOVA|Someone tried to erase it. They did not succeed.": "A122_074",
+"NOVA|The modified command system is forcing the guardian to treat every movement as an unauthorized intervention.": "A122_075",
+"PLAYER|Then let's give it something else to worry about.": "A122_076",
+"ANCHOR WARDEN|Review... requested.": "A122_077",
+"NOVA|That instruction is still present.": "A122_078",
+"PALE ARCHITECT|Do not mistake a damaged machine for a moral witness.": "A122_079",
+"PLAYER|You modified it.": "A122_080",
+"PALE ARCHITECT|I corrected it.": "A122_081",
+"PALE ARCHITECT|You continue to believe that restoring the old authority will restore justice.": "A122_082",
+"PLAYER|I believe people should have the right to challenge whoever controls their lives.": "A122_083",
+"PALE ARCHITECT|And when that challenge destroys the boundary?": "A122_084",
+"PLAYER|Then we deal with the consequences. We don't imprison entire populations to avoid making a decision.": "A122_085",
+"PALE ARCHITECT|You speak as though the boundary were a wall.": "A122_086",
+"PALE ARCHITECT|The boundary is a condition. A separation maintained through agreements older than your civilization.": "A122_087",
+"PLAYER|Who made those agreements?": "A122_088",
+"PALE ARCHITECT|That is not the question you should be asking.": "A122_089",
+"PLAYER|Then tell me what I should ask.": "A122_090",
+"PALE ARCHITECT|Why do you believe the boundary was created?": "A122_091",
+"PLAYER|That was deliberate.": "A122_092",
+"NOVA|Yes. The Pale Architect is attempting to redirect our investigation.": "A122_093",
+"PLAYER|Maybe because we're getting close.": "A122_094",
+"NOVA|Or because it wants us to discover something.": "A122_095",
+"UNKNOWN TRANSMISSION|Anchor integrity compromised. Independent review remains active. Secondary authority has been notified.": "A122_096",
+"PLAYER|Secondary authority?": "A122_097",
+"NOVA|An external response is being prepared.": "A122_098",
+"KAEL|Report.": "A122_099",
+"PLAYER|The Anchor is still operating. Someone altered its authorization system and connected it to an external network.": "A122_100",
+"AREN|Can it still maintain the boundary?": "A122_101",
+"PLAYER|Yes. We didn't change that.": "A122_102",
+"MAELIN|And the review process?": "A122_103",
+"PLAYER|Still active. The original instruction survived.": "A122_104",
+"MAELIN|Then the people below us may finally have a chance to be heard.": "A122_105",
+"PLAYER|Not yet. Their records must be protected independently. We can't put them back into the same system that erased them.": "A122_106",
+"KAEL|Agreed. I'll establish a civilian protection perimeter and separate the recovered archives from the Dominion registry.": "A122_107",
+"AREN|I'll arrange independent witnesses for every identity reconstruction.": "A122_108",
+"MAELIN|I will preserve the memory fragments. No one will be required to surrender what remains of their past just to prove they existed.": "A122_109",
+"NOVA|The Anchor's secondary authority has acknowledged our intervention.": "A122_110",
+"PLAYER|Can we trace it?": "A122_111",
+"NOVA|Not completely. But I have identified a second authorization source inside the Dominion.": "A122_112",
+"KAEL|Where?": "A122_113",
+"NOVA|The original succession chamber.": "A122_114",
+"AREN|That chamber was sealed generations ago.": "A122_115",
+"PLAYER|Then someone has been using it.": "A122_116",
+"NOVA|More precisely, someone has been waiting for the succession process to resume.": "A122_117",
+"UNKNOWN AUTHORITY|Review position restored.": "A122_118",
+"UNKNOWN AUTHORITY|Succession status unresolved.": "A122_119",
+"UNKNOWN AUTHORITY|Prepare the final candidate record.": "A122_120",
+"UNKNOWN FIGURE|Not yet.": "A122_121",
 "NOVA|A child has been asking every soldier in Haven-01 for the person who lifted the bus.": "SC01_001",
 "PLAYER|Daniel.": "SC01_002",
 "DANIEL|You came! I drew you. That's you, and that's the bus, and that's the monster. The monster's smaller than it was because you won.": "SC01_003",

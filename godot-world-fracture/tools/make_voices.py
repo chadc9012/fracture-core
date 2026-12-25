@@ -65,6 +65,16 @@ CAST = {
     "MEDICAL OFFICER": (LT, 366, "plain"),
     "TECHNICIAN": (LT, 374, "plain"),
     "EMERGENCY BROADCAST": (LT, 412, "radio"),
+    # Chapter 10, Missions 120-122 (Dec 25, conv-8)
+    "SYSTEM": ("en-gb-alan-low", None, "fracture"),
+    "MANDATE ENFORCER": ("en-gb-alan-low", None, "fracture"),
+    "PALE ARCHITECT": (LT, 53, "radio"),
+    "DOMINION SYSTEM": ("en-gb-alan-low", None, "fracture"),
+    "SECOND CIVILIAN": (LT, 92, "plain"),
+    "SECURITY DRONE": ("en-gb-alan-low", None, "fracture"),
+    "EXILE WARDEN": ("en-gb-alan-low", None, "fracture"),
+    "ORIGINAL ASSEMBLY RECORD": (LT, 127, "tv"),
+    "ANCHOR WARDEN": ("en-gb-alan-low", None, "fracture"),
     # Chapter 10, Mission 119 (Dec 25, conv-7)
     "FIRST ASSEMBLY MEMBER": (LT, 48, "tv"),
     "SECOND ASSEMBLY MEMBER": (LT, 79, "tv"),

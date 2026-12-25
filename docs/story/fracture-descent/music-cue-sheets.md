@@ -1190,6 +1190,147 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 - **Direction (your script):** | Scene | Music direction | ||| | Azure Isles arrival | Expansive cinematic strings, soft choir and ocean ambience | | Thalassia reveal | Wonderdriven orchestral theme with glasslike electronic textures | | Silent Plaza | Restrained piano, distant choral layers and aquatic ambience | | Drowned Sentinel combat | Hybrid orchestral action with fluid percussion | | Pressure Gardens | Atmospheric strin
 - **Prompt:** Mysterious cinematic exploration music, something remembers in Thalassia, glassy synth textures, low strings, slow, curious, loopable
 
+## Mission 120 — The Silent Mandate
+
+### the_invitation_120 — The Invitation
+- **File:** `godot-world-fracture/audio/score/m120/the_invitation_120.ogg`
+- **Direction (your script):** Citadel arrival: Grand, controlled orchestral music with a strong brass and string foundation. The fiveposition motif should dominate. Audience chamber: Restrained strings, low choir and a slow pulse. The Regent's theme should suggest authority mixed with regret. Investigation: Quiet investigative music with intermittent variations of the fivenote motif. The sixth note appears when the altered aut
+- **Prompt:** Mysterious cinematic exploration music, the invitation in Dominion Central Territory — the Regent's Citadel, glassy synth textures, low strings, slow, curious, loopable
+
+### citadel_five_authorities — The Citadel of Five Authorities
+- **File:** `godot-world-fracture/audio/score/m120/citadel_five_authorities.ogg`
+- **Direction (your script):** Citadel arrival: Grand, controlled orchestral music with a strong brass and string foundation. The fiveposition motif should dominate. Audience chamber: Restrained strings, low choir and a slow pulse. The Regent's theme should suggest authority mixed with regret. Investigation: Quiet investigative music with intermittent variations of the fivenote motif. The sixth note appears when the altered aut
+- **Prompt:** Mysterious cinematic exploration music, the citadel of five authorities in Dominion Central Territory — the Regent's Citadel, glassy synth textures, low strings, slow, curious, loopable
+
+### regents_account — The Regent's Account
+- **File:** `godot-world-fracture/audio/score/m120/regents_account.ogg`
+- **Direction (your script):** Citadel arrival: Grand, controlled orchestral music with a strong brass and string foundation. The fiveposition motif should dominate. Audience chamber: Restrained strings, low choir and a slow pulse. The Regent's theme should suggest authority mixed with regret. Investigation: Quiet investigative music with intermittent variations of the fivenote motif. The sixth note appears when the altered aut
+- **Prompt:** Cinematic tension, the regent's account in Dominion Central Territory — the Regent's Citadel, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### silent_mandate_trace — The Silent Mandate
+- **File:** `godot-world-fracture/audio/score/m120/silent_mandate_trace.ogg`
+- **Direction (your script):** Citadel arrival: Grand, controlled orchestral music with a strong brass and string foundation. The fiveposition motif should dominate. Audience chamber: Restrained strings, low choir and a slow pulse. The Regent's theme should suggest authority mixed with regret. Investigation: Quiet investigative music with intermittent variations of the fivenote motif. The sixth note appears when the altered aut
+- **Prompt:** Mysterious cinematic exploration music, the silent mandate in Dominion Central Territory — the Regent's Citadel, glassy synth textures, low strings, slow, curious, loopable
+
+### regents_lost_authority — The Regent's Lost Authority
+- **File:** `godot-world-fracture/audio/score/m120/regents_lost_authority.ogg`
+- **Direction (your script):** Citadel arrival: Grand, controlled orchestral music with a strong brass and string foundation. The fiveposition motif should dominate. Audience chamber: Restrained strings, low choir and a slow pulse. The Regent's theme should suggest authority mixed with regret. Investigation: Quiet investigative music with intermittent variations of the fivenote motif. The sixth note appears when the altered aut
+- **Prompt:** Mysterious cinematic exploration music, the regent's lost authority in Dominion Central Territory — the Regent's Citadel, glassy synth textures, low strings, slow, curious, loopable
+
+### citadel_lockdown — The Citadel Lockdown
+- **File:** `godot-world-fracture/audio/score/m120/citadel_lockdown.ogg`
+- **Direction (your script):** Citadel arrival: Grand, controlled orchestral music with a strong brass and string foundation. The fiveposition motif should dominate. Audience chamber: Restrained strings, low choir and a slow pulse. The Regent's theme should suggest authority mixed with regret. Investigation: Quiet investigative music with intermittent variations of the fivenote motif. The sixth note appears when the altered aut
+- **Prompt:** Driving hybrid orchestral combat music, the citadel lockdown in Dominion Central Territory — the Regent's Citadel, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### mandate_enforcer — The Mandate Enforcer
+- **File:** `godot-world-fracture/audio/score/m120/mandate_enforcer.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** Citadel arrival: Grand, controlled orchestral music with a strong brass and string foundation. The fiveposition motif should dominate. Audience chamber: Restrained strings, low choir and a slow pulse. The Regent's theme should suggest authority mixed with regret. Investigation: Quiet investigative music with intermittent variations of the fivenote motif. The sixth note appears when the altered aut
+- **Prompt:** Epic cinematic boss battle music, the mandate enforcer in Dominion Central Territory — the Regent's Citadel, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### pale_architect_speaks — The Pale Architect Speaks
+- **File:** `godot-world-fracture/audio/score/m120/pale_architect_speaks.ogg`
+- **Direction (your script):** Citadel arrival: Grand, controlled orchestral music with a strong brass and string foundation. The fiveposition motif should dominate. Audience chamber: Restrained strings, low choir and a slow pulse. The Regent's theme should suggest authority mixed with regret. Investigation: Quiet investigative music with intermittent variations of the fivenote motif. The sixth note appears when the altered aut
+- **Prompt:** Mysterious cinematic exploration music, the pale architect speaks in Dominion Central Territory — the Regent's Citadel, glassy synth textures, low strings, slow, curious, loopable
+
+### regents_decision — The Regent's Decision
+- **File:** `godot-world-fracture/audio/score/m120/regents_decision.ogg`
+- **Direction (your script):** Citadel arrival: Grand, controlled orchestral music with a strong brass and string foundation. The fiveposition motif should dominate. Audience chamber: Restrained strings, low choir and a slow pulse. The Regent's theme should suggest authority mixed with regret. Investigation: Quiet investigative music with intermittent variations of the fivenote motif. The sixth note appears when the altered aut
+- **Prompt:** Mysterious cinematic exploration music, the regent's decision in Dominion Central Territory — the Regent's Citadel, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 121 — The Exile Protocol
+
+### city_disappearing — A City Begins Disappearing
+- **File:** `godot-world-fracture/audio/score/m121/city_disappearing.ogg`
+- **Direction (your script):** Opening emergency: Immediate cinematic orchestral tension with fast percussion, urgent strings and a rising Dominion motif. Civilian rescue: Emotional strings and restrained piano. Music should emphasize the human consequences without interrupting gameplay dialogue. Three relay encounters: Distinct action arrangements for each environment: Residential tower: tense orchestral percussion. Transit st
+- **Prompt:** Mysterious cinematic exploration music, a city begins disappearing in Dominion Central Territory — the Exile Complex, glassy synth textures, low strings, slow, curious, loopable
+
+### divided_city — The Divided City
+- **File:** `godot-world-fracture/audio/score/m121/divided_city.ogg`
+- **Direction (your script):** Opening emergency: Immediate cinematic orchestral tension with fast percussion, urgent strings and a rising Dominion motif. Civilian rescue: Emotional strings and restrained piano. Music should emphasize the human consequences without interrupting gameplay dialogue. Three relay encounters: Distinct action arrangements for each environment: Residential tower: tense orchestral percussion. Transit st
+- **Prompt:** Driving hybrid orchestral combat music, the divided city in Dominion Central Territory — the Exile Complex, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### three_relays — The Three Relays
+- **File:** `godot-world-fracture/audio/score/m121/three_relays.ogg`
+- **Direction (your script):** Opening emergency: Immediate cinematic orchestral tension with fast percussion, urgent strings and a rising Dominion motif. Civilian rescue: Emotional strings and restrained piano. Music should emphasize the human consequences without interrupting gameplay dialogue. Three relay encounters: Distinct action arrangements for each environment: Residential tower: tense orchestral percussion. Transit st
+- **Prompt:** Mysterious cinematic exploration music, the three relays in Dominion Central Territory — the Exile Complex, glassy synth textures, low strings, slow, curious, loopable
+
+### regents_confession — The Regent's Confession
+- **File:** `godot-world-fracture/audio/score/m121/regents_confession.ogg`
+- **Direction (your script):** Opening emergency: Immediate cinematic orchestral tension with fast percussion, urgent strings and a rising Dominion motif. Civilian rescue: Emotional strings and restrained piano. Music should emphasize the human consequences without interrupting gameplay dialogue. Three relay encounters: Distinct action arrangements for each environment: Residential tower: tense orchestral percussion. Transit st
+- **Prompt:** Restrained emotional cinematic underscore, the regent's confession in Dominion Central Territory — the Exile Complex, soft strings and piano, slow, loopable
+
+### transfer_complex — The Underground Transfer Complex
+- **File:** `godot-world-fracture/audio/score/m121/transfer_complex.ogg`
+- **Direction (your script):** Opening emergency: Immediate cinematic orchestral tension with fast percussion, urgent strings and a rising Dominion motif. Civilian rescue: Emotional strings and restrained piano. Music should emphasize the human consequences without interrupting gameplay dialogue. Three relay encounters: Distinct action arrangements for each environment: Residential tower: tense orchestral percussion. Transit st
+- **Prompt:** Mysterious cinematic exploration music, the underground transfer complex in Dominion Central Territory — the Exile Complex, glassy synth textures, low strings, slow, curious, loopable
+
+### exile_warden — The Exile Warden
+- **File:** `godot-world-fracture/audio/score/m121/exile_warden.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** Opening emergency: Immediate cinematic orchestral tension with fast percussion, urgent strings and a rising Dominion motif. Civilian rescue: Emotional strings and restrained piano. Music should emphasize the human consequences without interrupting gameplay dialogue. Three relay encounters: Distinct action arrangements for each environment: Residential tower: tense orchestral percussion. Transit st
+- **Prompt:** Epic cinematic boss battle music, the exile warden in Dominion Central Territory — the Exile Complex, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### people_beneath — The People Beneath the Dominion
+- **File:** `godot-world-fracture/audio/score/m121/people_beneath.ogg`
+- **Direction (your script):** Opening emergency: Immediate cinematic orchestral tension with fast percussion, urgent strings and a rising Dominion motif. Civilian rescue: Emotional strings and restrained piano. Music should emphasize the human consequences without interrupting gameplay dialogue. Three relay encounters: Distinct action arrangements for each environment: Residential tower: tense orchestral percussion. Transit st
+- **Prompt:** Mysterious cinematic exploration music, the people beneath the dominion in Dominion Central Territory — the Exile Complex, glassy synth textures, low strings, slow, curious, loopable
+
+### pale_architects_message — The Pale Architect's Message
+- **File:** `godot-world-fracture/audio/score/m121/pale_architects_message.ogg`
+- **Direction (your script):** Opening emergency: Immediate cinematic orchestral tension with fast percussion, urgent strings and a rising Dominion motif. Civilian rescue: Emotional strings and restrained piano. Music should emphasize the human consequences without interrupting gameplay dialogue. Three relay encounters: Distinct action arrangements for each environment: Residential tower: tense orchestral percussion. Transit st
+- **Prompt:** Mysterious cinematic exploration music, the pale architect's message in Dominion Central Territory — the Exile Complex, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 122 — The Authority Beneath
+
+### door_below — The Door Below
+- **File:** `godot-world-fracture/audio/score/m122/door_below.ogg`
+- **Direction (your script):** Music must be scenespecific and cinematic. No generic repeating combat loop.
+- **Prompt:** Mysterious cinematic exploration music, the door below in Dominion of the Unnamed — Subterranean Authority Complex, glassy synth textures, low strings, slow, curious, loopable
+
+### authority_complex — Enter the Original Authority Complex
+- **File:** `godot-world-fracture/audio/score/m122/authority_complex.ogg`
+- **Direction (your script):** Music must be scenespecific and cinematic. No generic repeating combat loop.
+- **Prompt:** Cinematic tension, enter the original authority complex in Dominion of the Unnamed — Subterranean Authority Complex, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### lower_transit — Restore the Lower Transit Network
+- **File:** `godot-world-fracture/audio/score/m122/lower_transit.ogg`
+- **Direction (your script):** Music must be scenespecific and cinematic. No generic repeating combat loop.
+- **Prompt:** Driving hybrid orchestral combat music, restore the lower transit network in Dominion of the Unnamed — Subterranean Authority Complex, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### never_a_throne — The Anchor Was Never a Throne
+- **File:** `godot-world-fracture/audio/score/m122/never_a_throne.ogg`
+- **Direction (your script):** Music must be scenespecific and cinematic. No generic repeating combat loop.
+- **Prompt:** Mysterious cinematic exploration music, the anchor was never a throne in Dominion of the Unnamed — Subterranean Authority Complex, glassy synth textures, low strings, slow, curious, loopable
+
+### sixth_channel_puzzle — The Sixth-Channel Puzzle
+- **File:** `godot-world-fracture/audio/score/m122/sixth_channel_puzzle.ogg`
+- **Direction (your script):** Music must be scenespecific and cinematic. No generic repeating combat loop.
+- **Prompt:** Mysterious cinematic exploration music, the sixth-channel puzzle in Dominion of the Unnamed — Subterranean Authority Complex, glassy synth textures, low strings, slow, curious, loopable
+
+### original_authority_record — The Original Authority Record
+- **File:** `godot-world-fracture/audio/score/m122/original_authority_record.ogg`
+- **Direction (your script):** Music must be scenespecific and cinematic. No generic repeating combat loop.
+- **Prompt:** Mysterious cinematic exploration music, the original authority record in Dominion of the Unnamed — Subterranean Authority Complex, glassy synth textures, low strings, slow, curious, loopable
+
+### anchor_warden — The Anchor Warden
+- **File:** `godot-world-fracture/audio/score/m122/anchor_warden.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** Music must be scenespecific and cinematic. No generic repeating combat loop.
+- **Prompt:** Epic cinematic boss battle music, the anchor warden in Dominion of the Unnamed — Subterranean Authority Complex, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### pale_second_message — The Pale Architect's Second Message
+- **File:** `godot-world-fracture/audio/score/m122/pale_second_message.ogg`
+- **Direction (your script):** Music must be scenespecific and cinematic. No generic repeating combat loop.
+- **Prompt:** Mysterious cinematic exploration music, the pale architect's second message in Dominion of the Unnamed — Subterranean Authority Complex, glassy synth textures, low strings, slow, curious, loopable
+
+### return_exile_complex — Return to the Exile Complex
+- **File:** `godot-world-fracture/audio/score/m122/return_exile_complex.ogg`
+- **Direction (your script):** Music must be scenespecific and cinematic. No generic repeating combat loop.
+- **Prompt:** Mysterious cinematic exploration music, return to the exile complex in Dominion of the Unnamed — Subterranean Authority Complex, glassy synth textures, low strings, slow, curious, loopable
+
+### unfinished_succession — The Unfinished Succession
+- **File:** `godot-world-fracture/audio/score/m122/unfinished_succession.ogg`
+- **Direction (your script):** Music must be scenespecific and cinematic. No generic repeating combat loop.
+- **Prompt:** Mysterious cinematic exploration music, the unfinished succession in Dominion of the Unnamed — Subterranean Authority Complex, glassy synth textures, low strings, slow, curious, loopable
+
 ## Mission 13 — The Silent Witness
 
 ### frozen_signal — The Frozen Signal

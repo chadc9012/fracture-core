@@ -1,4 +1,4 @@
-"""Chapter 10 — The Dominion of the Unnamed, Missions 113–119: the owner's full scripts (116–119 from conv-7-chapter-10.txt, CONV7) (Dec 25, docs/story/fracture-descent/
+"""Chapter 10 — The Dominion of the Unnamed, Missions 113–122: the owner's full scripts (116–119 from conv-7-chapter-10.txt, CONV7; 120–122 from conv-8-chapter-10.txt, CONV8) (Dec 25, docs/story/fracture-descent/
 conv-6-missions-92-onward.txt; conversation (7) holds a second draft of 113–114, conv-7-chapter-10.txt, not used), every
 spoken line verbatim and in the script's order, read by place through R(…, CONV6); drafted by
 tools/campaign/script_chapters.py. Captain Cole's live lines go to Commander Kade (common.cole_lives_on_as). Every boss is a
@@ -117,9 +117,78 @@ MISSIONS = cole_lives_on_as([
         {"id": "119G", "title": "The Nameless Regent", "location": "THE OBSERVATORY", "kind": "cutscene", "music": "nameless_regent_119",
          "open": R(119, "20", CONV7), "close": []},
     ]},
+    # =========================================================================================== MISSION 120
+    {"id": "120", "title": "The Silent Mandate", "region": "Dominion Central Territory — the Regent's Citadel", "world": "wastelands",
+     "beat": "Investigation / infiltration / political confrontation / combat / boss", "chapters": [
+        {"id": "120A", "title": "The Invitation", "location": "THE REGENT'S CITADEL", "kind": "cutscene", "start": "wl-old-highway",
+         "music": "the_invitation_120", "open": R(120, "3", CONV8), "close": []},
+        {"id": "120B", "title": "The Citadel of Five Authorities", "location": "THE REGENT'S CITADEL — THE HALL OF MANDATES", "kind": "trace", "to": "vault-gate",
+         "label": "Scan the Hall of Mandates and the Council Gallery", "music": "citadel_five_authorities", "open": [], "close": []},
+        {"id": "120C", "title": "The Regent's Account", "location": "THE REGENT'S AUDIENCE CHAMBER", "kind": "talk", "who": "NAMELESS REGENT",
+         "label": "Attend the audience", "music": "regents_account", "open": R(120, "8", CONV8), "close": []},
+        {"id": "120D", "title": "The Silent Mandate", "location": "THE CITADEL — THE LOWER ADMINISTRATION", "kind": "hack", "amount": 3,
+         "label": "Trace the altered command path", "music": "silent_mandate_trace", "open": [], "close": R(120, "11", CONV8)},
+        {"id": "120E", "title": "The Regent's Lost Authority", "location": "THE REGENT'S AUDIENCE CHAMBER", "kind": "cutscene", "music": "regents_lost_authority",
+         "open": R(120, "12", CONV8), "close": []},
+        {"id": "120F", "title": "The Citadel Lockdown", "location": "THE REGENT'S CITADEL", "kind": "survive", "amount": 80,
+         "label": "Protect the Regent and disable the command relays", "music": "citadel_lockdown", "open": R(120, "13", CONV8), "radio": R(120, "16", CONV8), "close": []},
+        {"id": "120G", "title": "The Mandate Enforcer", "location": "THE CITADEL — THE CENTRAL POWER CHAMBER", "kind": "boss",
+         "boss": "120-the-mandate-enforcer", "boss_name": "The Mandate Enforcer", "label": "Defeat the Mandate Enforcer", "music": "mandate_enforcer",
+         "open": R(120, "17", CONV8), "radio": R(120, "20", CONV8), "close": R(120, "21", CONV8)},
+        {"id": "120H", "title": "The Pale Architect Speaks", "location": "THE CITADEL — THE CENTRAL COMMAND CHAMBER", "kind": "cutscene", "music": "pale_architect_speaks",
+         "open": R(120, "22", CONV8), "close": []},
+        {"id": "120I", "title": "The Regent's Decision", "location": "THE REGENT'S CITADEL", "kind": "cutscene", "music": "regents_decision",
+         "open": R(120, "23", CONV8), "close": []},
+    ]},
+    # =========================================================================================== MISSION 121
+    {"id": "121", "title": "The Exile Protocol", "region": "Dominion Central Territory — the Exile Complex", "world": "wastelands",
+     "beat": "Emergency response / rescue / infiltration / combat / boss", "chapters": [
+        {"id": "121A", "title": "A City Begins Disappearing", "location": "THE DOMINION AT DUSK", "kind": "cutscene", "start": "wl-old-highway",
+         "music": "city_disappearing", "open": R(121, "3", CONV8), "close": []},
+        {"id": "121B", "title": "The Divided City", "location": "THE DOMINION — AN ISOLATED DISTRICT", "kind": "kills", "amount": 9, "to": "vault-gate",
+         "label": "Clear the security units and rescue trapped civilians", "music": "divided_city", "open": [], "close": R(121, "7", CONV8)},
+        {"id": "121C", "title": "The Three Relays", "location": "THE DOMINION — RESIDENTIAL, TRANSIT AND ROUTING RELAYS", "kind": "hack", "amount": 3,
+         "label": "Disable the three Exile Relays", "music": "three_relays", "open": [], "close": R(121, "12", CONV8)},
+        {"id": "121D", "title": "The Regent's Confession", "location": "A DAMAGED COMMUNICATION TERMINAL", "kind": "cutscene", "music": "regents_confession",
+         "open": R(121, "13", CONV8), "close": []},
+        {"id": "121E", "title": "The Underground Transfer Complex", "location": "THE SUBTERRANEAN AUTHORITY NETWORK", "kind": "trace", "to": "wl-crater",
+         "label": "Locate the population transfer chamber", "music": "transfer_complex", "open": [], "close": R(121, "16", CONV8)},
+        {"id": "121F", "title": "The Exile Warden", "location": "THE TRANSFER CHAMBER", "kind": "boss",
+         "boss": "121-the-exile-warden", "boss_name": "The Exile Warden", "label": "Defeat the Exile Warden", "music": "exile_warden",
+         "open": R(121, "17", CONV8), "radio": [], "close": R(121, "21", CONV8)},
+        {"id": "121G", "title": "The People Beneath the Dominion", "location": "THE HIDDEN POPULATION CHAMBER", "kind": "cutscene", "music": "people_beneath",
+         "open": R(121, "22", CONV8), "close": []},
+        {"id": "121H", "title": "The Pale Architect's Message", "location": "THE HIDDEN POPULATION CHAMBER", "kind": "cutscene", "music": "pale_architects_message",
+         "open": R(121, "23", CONV8), "close": []},
+    ]},
+    # =========================================================================================== MISSION 122
+    {"id": "122", "title": "The Authority Beneath", "region": "Dominion of the Unnamed — Subterranean Authority Complex", "world": "wastelands",
+     "beat": "Underground infiltration / investigation / puzzle / boss", "chapters": [
+        {"id": "122A", "title": "The Door Below", "location": "BENEATH THE DOMINION", "kind": "cutscene", "start": "wl-old-highway",
+         "music": "door_below", "open": R(122, "4", CONV8), "close": []},
+        {"id": "122B", "title": "Enter the Original Authority Complex", "location": "THE ORIGINAL AUTHORITY COMPLEX", "kind": "reach", "to": "vault-gate",
+         "label": "Enter the Original Authority Complex", "music": "authority_complex", "open": [], "radio": R(122, "10", CONV8), "close": []},
+        {"id": "122C", "title": "Restore the Lower Transit Network", "location": "THE LOWER TRANSIT NETWORK", "kind": "kills", "amount": 10, "to": "wl-crater",
+         "label": "Fight through the Authority Sentinels and restore the transit network", "music": "lower_transit", "open": [], "radio": R(122, "11", CONV8), "close": []},
+        {"id": "122D", "title": "The Anchor Was Never a Throne", "location": "THE ORIGINAL AUTHORITY ANCHOR", "kind": "cutscene", "music": "never_a_throne",
+         "open": R(122, "17", CONV8), "close": []},
+        {"id": "122E", "title": "The Sixth-Channel Puzzle", "location": "THE ORIGINAL AUTHORITY ANCHOR", "kind": "hack", "amount": 6,
+         "label": "Restore the sixth channel's review path", "music": "sixth_channel_puzzle", "open": [], "radio": R(122, "19", CONV8), "close": []},
+        {"id": "122F", "title": "The Original Authority Record", "location": "THE ORIGINAL AUTHORITY ANCHOR", "kind": "trace", "to": "sr-vault",
+         "label": "Recover the three authority records", "music": "original_authority_record", "open": [], "close": R(122, "23", CONV8)},
+        {"id": "122G", "title": "The Anchor Warden", "location": "THE ORIGINAL AUTHORITY ANCHOR", "kind": "boss",
+         "boss": "122-the-anchor-warden", "boss_name": "The Anchor Warden", "label": "Defeat the Anchor Warden", "music": "anchor_warden",
+         "open": R(122, "26", CONV8), "radio": R(122, "27,28", CONV8), "close": R(122, "29", CONV8)},
+        {"id": "122H", "title": "The Pale Architect's Second Message", "location": "THE ORIGINAL AUTHORITY ANCHOR", "kind": "cutscene", "music": "pale_second_message",
+         "open": R(122, "30", CONV8), "close": []},
+        {"id": "122I", "title": "Return to the Exile Complex", "location": "THE EXILE COMPLEX", "kind": "cutscene", "music": "return_exile_complex",
+         "open": R(122, "31", CONV8), "close": []},
+        {"id": "122J", "title": "The Unfinished Succession", "location": "THE ORIGINAL SUCCESSION CHAMBER", "kind": "cutscene", "music": "unfinished_succession",
+         "open": R(122, "32", CONV8), "close": []},
+    ]},
 ])
 
-STAGES = {'119A': 'palace', '119B': 'street', '119C': 'observatory', '119D': 'memory', '119E': 'observatory', '119F': 'observatory', '119G': 'observatory', '116A': 'command_post', '116B': 'desert_road', '116C': 'village', '116D': 'battlefield', '116E': 'shaft', '116F': 'tubes', '116G': 'void', '117A': 'neon_street', '117B': 'market', '117C': 'palace', '117D': 'vault', '117E': 'vault', '117F': 'neon_street', '117G': 'neon_street', '118A': 'archive', '118B': 'archive', '118C': 'memory', '118D': 'archive', '118E': 'archive', '118F': 'memory', '118G': 'archive', '113A': 'command_post', '113B': 'chamber', '113C': 'street_battle', '113D': 'chamber', '113E': 'chamber', '113F': 'chamber', '113G': 'memory', '114A': 'command_post', '114B': 'chamber', '114C': 'chamber', '114D': 'street_battle', '114E': 'chamber', '114F': 'chamber', '114G': 'memory', '115A': 'command_post', '115B': 'chamber', '115C': 'chamber', '115D': 'chamber', '115E': 'street_battle', '115F': 'chamber', '115G': 'memory'}
+STAGES = {'120A': 'palace', '120B': 'palace', '120C': 'palace', '120D': 'vault', '120E': 'memory', '120F': 'battlefield', '120G': 'vault', '120H': 'void', '120I': 'palace', '121A': 'neon_street', '121B': 'street', '121C': 'market', '121D': 'command_post', '121E': 'shaft', '121F': 'tubes', '121G': 'village', '121H': 'void', '122A': 'shaft', '122B': 'tubes', '122C': 'tubes', '122D': 'memory', '122E': 'observatory', '122F': 'vault', '122G': 'vault', '122H': 'void', '122I': 'village', '122J': 'palace', '119A': 'palace', '119B': 'street', '119C': 'observatory', '119D': 'memory', '119E': 'observatory', '119F': 'observatory', '119G': 'observatory', '116A': 'command_post', '116B': 'desert_road', '116C': 'village', '116D': 'battlefield', '116E': 'shaft', '116F': 'tubes', '116G': 'void', '117A': 'neon_street', '117B': 'market', '117C': 'palace', '117D': 'vault', '117E': 'vault', '117F': 'neon_street', '117G': 'neon_street', '118A': 'archive', '118B': 'archive', '118C': 'memory', '118D': 'archive', '118E': 'archive', '118F': 'memory', '118G': 'archive', '113A': 'command_post', '113B': 'chamber', '113C': 'street_battle', '113D': 'chamber', '113E': 'chamber', '113F': 'chamber', '113G': 'memory', '114A': 'command_post', '114B': 'chamber', '114C': 'chamber', '114D': 'street_battle', '114E': 'chamber', '114F': 'chamber', '114G': 'memory', '115A': 'command_post', '115B': 'chamber', '115C': 'chamber', '115D': 'chamber', '115E': 'street_battle', '115F': 'chamber', '115G': 'memory'}
 ACTS = {}
 # the bosses on the build's campaign hulls (boss.gd BOSSES; never a unique encounter's), under their script names
-BOSSES = {'113-the-dominion-breaker': 'outer-seal-guardian', '114-the-namekeeper': 'relay-guardian', '115-the-assembly-arbiter': 'archive-warden', '116-the-null-warden': 'lockdown-warden', '117-the-identity-collector': 'fracture-commander', '118-the-archive-executioner': 'fracture-executioner', '119-the-sixfold-sentinel': 'colossus'}
+BOSSES = {'113-the-dominion-breaker': 'outer-seal-guardian', '114-the-namekeeper': 'relay-guardian', '115-the-assembly-arbiter': 'archive-warden', '116-the-null-warden': 'lockdown-warden', '117-the-identity-collector': 'fracture-commander', '118-the-archive-executioner': 'fracture-executioner', '119-the-sixfold-sentinel': 'colossus', '120-the-mandate-enforcer': 'astravore', '121-the-exile-warden': 'research-guardian', '122-the-anchor-warden': 'watcher-sentinel'}

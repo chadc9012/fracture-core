@@ -1520,6 +1520,183 @@
     }
    }
   },
+  "120": {
+   "title": "The Silent Mandate",
+   "cues": {
+    "the_invitation_120": {
+     "scene": "The Invitation",
+     "type": "mystery",
+     "direction": "Citadel arrival: Grand, controlled orchestral music with a strong brass and string foundation. The fiveposition motif should dominate. Audience chamber: Restrained strings, low choir and a slow pulse. The Regent's theme should suggest authority mixed with regret. Investigation: Quiet investigative music with intermittent variations of the fivenote motif. The sixth note appears when the altered aut",
+     "prompt": "Mysterious cinematic exploration music, the invitation in Dominion Central Territory — the Regent's Citadel, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "citadel_five_authorities": {
+     "scene": "The Citadel of Five Authorities",
+     "type": "mystery",
+     "direction": "Citadel arrival: Grand, controlled orchestral music with a strong brass and string foundation. The fiveposition motif should dominate. Audience chamber: Restrained strings, low choir and a slow pulse. The Regent's theme should suggest authority mixed with regret. Investigation: Quiet investigative music with intermittent variations of the fivenote motif. The sixth note appears when the altered aut",
+     "prompt": "Mysterious cinematic exploration music, the citadel of five authorities in Dominion Central Territory — the Regent's Citadel, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "regents_account": {
+     "scene": "The Regent's Account",
+     "type": "tension",
+     "direction": "Citadel arrival: Grand, controlled orchestral music with a strong brass and string foundation. The fiveposition motif should dominate. Audience chamber: Restrained strings, low choir and a slow pulse. The Regent's theme should suggest authority mixed with regret. Investigation: Quiet investigative music with intermittent variations of the fivenote motif. The sixth note appears when the altered aut",
+     "prompt": "Cinematic tension, the regent's account in Dominion Central Territory — the Regent's Citadel, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "silent_mandate_trace": {
+     "scene": "The Silent Mandate",
+     "type": "mystery",
+     "direction": "Citadel arrival: Grand, controlled orchestral music with a strong brass and string foundation. The fiveposition motif should dominate. Audience chamber: Restrained strings, low choir and a slow pulse. The Regent's theme should suggest authority mixed with regret. Investigation: Quiet investigative music with intermittent variations of the fivenote motif. The sixth note appears when the altered aut",
+     "prompt": "Mysterious cinematic exploration music, the silent mandate in Dominion Central Territory — the Regent's Citadel, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "regents_lost_authority": {
+     "scene": "The Regent's Lost Authority",
+     "type": "mystery",
+     "direction": "Citadel arrival: Grand, controlled orchestral music with a strong brass and string foundation. The fiveposition motif should dominate. Audience chamber: Restrained strings, low choir and a slow pulse. The Regent's theme should suggest authority mixed with regret. Investigation: Quiet investigative music with intermittent variations of the fivenote motif. The sixth note appears when the altered aut",
+     "prompt": "Mysterious cinematic exploration music, the regent's lost authority in Dominion Central Territory — the Regent's Citadel, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "citadel_lockdown": {
+     "scene": "The Citadel Lockdown",
+     "type": "action",
+     "direction": "Citadel arrival: Grand, controlled orchestral music with a strong brass and string foundation. The fiveposition motif should dominate. Audience chamber: Restrained strings, low choir and a slow pulse. The Regent's theme should suggest authority mixed with regret. Investigation: Quiet investigative music with intermittent variations of the fivenote motif. The sixth note appears when the altered aut",
+     "prompt": "Driving hybrid orchestral combat music, the citadel lockdown in Dominion Central Territory — the Regent's Citadel, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "mandate_enforcer": {
+     "scene": "The Mandate Enforcer",
+     "type": "boss",
+     "direction": "Citadel arrival: Grand, controlled orchestral music with a strong brass and string foundation. The fiveposition motif should dominate. Audience chamber: Restrained strings, low choir and a slow pulse. The Regent's theme should suggest authority mixed with regret. Investigation: Quiet investigative music with intermittent variations of the fivenote motif. The sixth note appears when the altered aut",
+     "prompt": "Epic cinematic boss battle music, the mandate enforcer in Dominion Central Territory — the Regent's Citadel, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "pale_architect_speaks": {
+     "scene": "The Pale Architect Speaks",
+     "type": "mystery",
+     "direction": "Citadel arrival: Grand, controlled orchestral music with a strong brass and string foundation. The fiveposition motif should dominate. Audience chamber: Restrained strings, low choir and a slow pulse. The Regent's theme should suggest authority mixed with regret. Investigation: Quiet investigative music with intermittent variations of the fivenote motif. The sixth note appears when the altered aut",
+     "prompt": "Mysterious cinematic exploration music, the pale architect speaks in Dominion Central Territory — the Regent's Citadel, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "regents_decision": {
+     "scene": "The Regent's Decision",
+     "type": "mystery",
+     "direction": "Citadel arrival: Grand, controlled orchestral music with a strong brass and string foundation. The fiveposition motif should dominate. Audience chamber: Restrained strings, low choir and a slow pulse. The Regent's theme should suggest authority mixed with regret. Investigation: Quiet investigative music with intermittent variations of the fivenote motif. The sixth note appears when the altered aut",
+     "prompt": "Mysterious cinematic exploration music, the regent's decision in Dominion Central Territory — the Regent's Citadel, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "121": {
+   "title": "The Exile Protocol",
+   "cues": {
+    "city_disappearing": {
+     "scene": "A City Begins Disappearing",
+     "type": "mystery",
+     "direction": "Opening emergency: Immediate cinematic orchestral tension with fast percussion, urgent strings and a rising Dominion motif. Civilian rescue: Emotional strings and restrained piano. Music should emphasize the human consequences without interrupting gameplay dialogue. Three relay encounters: Distinct action arrangements for each environment: Residential tower: tense orchestral percussion. Transit st",
+     "prompt": "Mysterious cinematic exploration music, a city begins disappearing in Dominion Central Territory — the Exile Complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "divided_city": {
+     "scene": "The Divided City",
+     "type": "action",
+     "direction": "Opening emergency: Immediate cinematic orchestral tension with fast percussion, urgent strings and a rising Dominion motif. Civilian rescue: Emotional strings and restrained piano. Music should emphasize the human consequences without interrupting gameplay dialogue. Three relay encounters: Distinct action arrangements for each environment: Residential tower: tense orchestral percussion. Transit st",
+     "prompt": "Driving hybrid orchestral combat music, the divided city in Dominion Central Territory — the Exile Complex, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "three_relays": {
+     "scene": "The Three Relays",
+     "type": "mystery",
+     "direction": "Opening emergency: Immediate cinematic orchestral tension with fast percussion, urgent strings and a rising Dominion motif. Civilian rescue: Emotional strings and restrained piano. Music should emphasize the human consequences without interrupting gameplay dialogue. Three relay encounters: Distinct action arrangements for each environment: Residential tower: tense orchestral percussion. Transit st",
+     "prompt": "Mysterious cinematic exploration music, the three relays in Dominion Central Territory — the Exile Complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "regents_confession": {
+     "scene": "The Regent's Confession",
+     "type": "emotional",
+     "direction": "Opening emergency: Immediate cinematic orchestral tension with fast percussion, urgent strings and a rising Dominion motif. Civilian rescue: Emotional strings and restrained piano. Music should emphasize the human consequences without interrupting gameplay dialogue. Three relay encounters: Distinct action arrangements for each environment: Residential tower: tense orchestral percussion. Transit st",
+     "prompt": "Restrained emotional cinematic underscore, the regent's confession in Dominion Central Territory — the Exile Complex, soft strings and piano, slow, loopable"
+    },
+    "transfer_complex": {
+     "scene": "The Underground Transfer Complex",
+     "type": "mystery",
+     "direction": "Opening emergency: Immediate cinematic orchestral tension with fast percussion, urgent strings and a rising Dominion motif. Civilian rescue: Emotional strings and restrained piano. Music should emphasize the human consequences without interrupting gameplay dialogue. Three relay encounters: Distinct action arrangements for each environment: Residential tower: tense orchestral percussion. Transit st",
+     "prompt": "Mysterious cinematic exploration music, the underground transfer complex in Dominion Central Territory — the Exile Complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "exile_warden": {
+     "scene": "The Exile Warden",
+     "type": "boss",
+     "direction": "Opening emergency: Immediate cinematic orchestral tension with fast percussion, urgent strings and a rising Dominion motif. Civilian rescue: Emotional strings and restrained piano. Music should emphasize the human consequences without interrupting gameplay dialogue. Three relay encounters: Distinct action arrangements for each environment: Residential tower: tense orchestral percussion. Transit st",
+     "prompt": "Epic cinematic boss battle music, the exile warden in Dominion Central Territory — the Exile Complex, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "people_beneath": {
+     "scene": "The People Beneath the Dominion",
+     "type": "mystery",
+     "direction": "Opening emergency: Immediate cinematic orchestral tension with fast percussion, urgent strings and a rising Dominion motif. Civilian rescue: Emotional strings and restrained piano. Music should emphasize the human consequences without interrupting gameplay dialogue. Three relay encounters: Distinct action arrangements for each environment: Residential tower: tense orchestral percussion. Transit st",
+     "prompt": "Mysterious cinematic exploration music, the people beneath the dominion in Dominion Central Territory — the Exile Complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "pale_architects_message": {
+     "scene": "The Pale Architect's Message",
+     "type": "mystery",
+     "direction": "Opening emergency: Immediate cinematic orchestral tension with fast percussion, urgent strings and a rising Dominion motif. Civilian rescue: Emotional strings and restrained piano. Music should emphasize the human consequences without interrupting gameplay dialogue. Three relay encounters: Distinct action arrangements for each environment: Residential tower: tense orchestral percussion. Transit st",
+     "prompt": "Mysterious cinematic exploration music, the pale architect's message in Dominion Central Territory — the Exile Complex, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "122": {
+   "title": "The Authority Beneath",
+   "cues": {
+    "door_below": {
+     "scene": "The Door Below",
+     "type": "mystery",
+     "direction": "Music must be scenespecific and cinematic. No generic repeating combat loop.",
+     "prompt": "Mysterious cinematic exploration music, the door below in Dominion of the Unnamed — Subterranean Authority Complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "authority_complex": {
+     "scene": "Enter the Original Authority Complex",
+     "type": "tension",
+     "direction": "Music must be scenespecific and cinematic. No generic repeating combat loop.",
+     "prompt": "Cinematic tension, enter the original authority complex in Dominion of the Unnamed — Subterranean Authority Complex, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "lower_transit": {
+     "scene": "Restore the Lower Transit Network",
+     "type": "action",
+     "direction": "Music must be scenespecific and cinematic. No generic repeating combat loop.",
+     "prompt": "Driving hybrid orchestral combat music, restore the lower transit network in Dominion of the Unnamed — Subterranean Authority Complex, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "never_a_throne": {
+     "scene": "The Anchor Was Never a Throne",
+     "type": "mystery",
+     "direction": "Music must be scenespecific and cinematic. No generic repeating combat loop.",
+     "prompt": "Mysterious cinematic exploration music, the anchor was never a throne in Dominion of the Unnamed — Subterranean Authority Complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "sixth_channel_puzzle": {
+     "scene": "The Sixth-Channel Puzzle",
+     "type": "mystery",
+     "direction": "Music must be scenespecific and cinematic. No generic repeating combat loop.",
+     "prompt": "Mysterious cinematic exploration music, the sixth-channel puzzle in Dominion of the Unnamed — Subterranean Authority Complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "original_authority_record": {
+     "scene": "The Original Authority Record",
+     "type": "mystery",
+     "direction": "Music must be scenespecific and cinematic. No generic repeating combat loop.",
+     "prompt": "Mysterious cinematic exploration music, the original authority record in Dominion of the Unnamed — Subterranean Authority Complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "anchor_warden": {
+     "scene": "The Anchor Warden",
+     "type": "boss",
+     "direction": "Music must be scenespecific and cinematic. No generic repeating combat loop.",
+     "prompt": "Epic cinematic boss battle music, the anchor warden in Dominion of the Unnamed — Subterranean Authority Complex, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "pale_second_message": {
+     "scene": "The Pale Architect's Second Message",
+     "type": "mystery",
+     "direction": "Music must be scenespecific and cinematic. No generic repeating combat loop.",
+     "prompt": "Mysterious cinematic exploration music, the pale architect's second message in Dominion of the Unnamed — Subterranean Authority Complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "return_exile_complex": {
+     "scene": "Return to the Exile Complex",
+     "type": "mystery",
+     "direction": "Music must be scenespecific and cinematic. No generic repeating combat loop.",
+     "prompt": "Mysterious cinematic exploration music, return to the exile complex in Dominion of the Unnamed — Subterranean Authority Complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "unfinished_succession": {
+     "scene": "The Unfinished Succession",
+     "type": "mystery",
+     "direction": "Music must be scenespecific and cinematic. No generic repeating combat loop.",
+     "prompt": "Mysterious cinematic exploration music, the unfinished succession in Dominion of the Unnamed — Subterranean Authority Complex, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
   "13": {
    "title": "The Silent Witness",
    "cues": {

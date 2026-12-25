@@ -26,7 +26,7 @@ NAMES = {
     "harbinger": "THE HARBINGER", "the harbinger": "THE HARBINGER",
     "captain cole's recorded voice": "COLE", "recorded voice — captain cole": "COLE", "recorded voice — mara": "MARA",
     "recorded voice — unknown child": "CHILD",
-    "sera nahl": "SERA NAHL", "sera": "SERA NAHL", "aren voss": "AREN", "marshal kael": "KAEL",
+    "sera nahl": "SERA NAHL", "sera": "SERA NAHL", "aren voss": "AREN", "marshal kael": "KAEL", "regent": "NAMELESS REGENT", "regent, recorded": "NAMELESS REGENT", "sixth participant — historical recording": "SIXTH PARTICIPANT",
     "the listener": "LISTENER", "listener": "LISTENER",
     "dr. sen": "ILYRA SEN", "dr. ilyra sen": "ILYRA SEN", "ilyra sen": "ILYRA SEN", "ilyra": "ILYRA SEN",
 }

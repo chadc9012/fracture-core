@@ -114,7 +114,10 @@
   "116-the-null-warden": "lockdown-warden",
   "117-the-identity-collector": "fracture-commander",
   "118-the-archive-executioner": "fracture-executioner",
-  "119-the-sixfold-sentinel": "colossus"
+  "119-the-sixfold-sentinel": "colossus",
+  "120-the-mandate-enforcer": "astravore",
+  "121-the-exile-warden": "research-guardian",
+  "122-the-anchor-warden": "watcher-sentinel"
  },
  "source": "The owner's Chapter 1 screenplays (Nov 22), Missions 2–7, every spoken line verbatim in the script's order (tools/campaign/aftershock.py); Missions 8 onward from tools/campaign/story/ch*.py. Mission 1 is Mission 01 (scripts/mission/mission_01.gd).",
  "missions": [
@@ -17674,6 +17677,680 @@
      ],
      "close": [],
      "stage": "observatory"
+    }
+   ]
+  },
+  {
+   "id": "120",
+   "title": "The Silent Mandate",
+   "region": "Dominion Central Territory — the Regent's Citadel",
+   "world": "wastelands",
+   "beat": "Investigation / infiltration / political confrontation / combat / boss",
+   "chapter": [
+    10,
+    "The Dominion of the Unnamed"
+   ],
+   "chapters": [
+    {
+     "id": "A120A",
+     "title": "The Invitation",
+     "location": "THE REGENT'S CITADEL",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "the_invitation_120",
+     "open": [
+      "A120_001",
+      "A120_002",
+      "A120_003",
+      "A120_004",
+      "A120_005",
+      "A120_006",
+      "A120_007",
+      "A120_008",
+      "A120_009"
+     ],
+     "close": [],
+     "stage": "palace"
+    },
+    {
+     "id": "A120B",
+     "title": "The Citadel of Five Authorities",
+     "location": "THE REGENT'S CITADEL — THE HALL OF MANDATES",
+     "kind": "trace",
+     "to": "vault-gate",
+     "label": "Scan the Hall of Mandates and the Council Gallery",
+     "music": "citadel_five_authorities",
+     "open": [],
+     "close": [],
+     "stage": "palace"
+    },
+    {
+     "id": "A120C",
+     "title": "The Regent's Account",
+     "location": "THE REGENT'S AUDIENCE CHAMBER",
+     "kind": "talk",
+     "who": "NAMELESS REGENT",
+     "label": "Attend the audience",
+     "music": "regents_account",
+     "open": [
+      "A120_010",
+      "A120_011",
+      "A120_012",
+      "A120_013",
+      "A120_014",
+      "A120_015",
+      "A120_016",
+      "A120_017",
+      "A120_018",
+      "A120_019",
+      "A120_020",
+      "A120_021",
+      "A120_022",
+      "A120_023",
+      "A120_024",
+      "A120_025"
+     ],
+     "close": [],
+     "stage": "palace"
+    },
+    {
+     "id": "A120D",
+     "title": "The Silent Mandate",
+     "location": "THE CITADEL — THE LOWER ADMINISTRATION",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Trace the altered command path",
+     "music": "silent_mandate_trace",
+     "open": [],
+     "close": [
+      "A120_026",
+      "A120_027",
+      "A120_028",
+      "A120_029",
+      "A120_030",
+      "A120_031",
+      "A120_032",
+      "A120_033",
+      "A120_034"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A120E",
+     "title": "The Regent's Lost Authority",
+     "location": "THE REGENT'S AUDIENCE CHAMBER",
+     "kind": "cutscene",
+     "music": "regents_lost_authority",
+     "open": [
+      "A120_035",
+      "A120_036",
+      "A120_037",
+      "A120_038",
+      "A120_039",
+      "A120_040",
+      "A120_041",
+      "A120_042",
+      "A120_043",
+      "A120_044",
+      "A120_045",
+      "A120_046"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A120F",
+     "title": "The Citadel Lockdown",
+     "location": "THE REGENT'S CITADEL",
+     "kind": "survive",
+     "amount": 80,
+     "label": "Protect the Regent and disable the command relays",
+     "music": "citadel_lockdown",
+     "open": [
+      "A120_047",
+      "A120_048",
+      "A120_049",
+      "A120_050",
+      "A120_051",
+      "A120_052"
+     ],
+     "close": [],
+     "radio": [
+      "A120_053",
+      "A120_054",
+      "A120_055",
+      "A120_056",
+      "A120_057",
+      "A120_058",
+      "A120_059"
+     ],
+     "stage": "battlefield"
+    },
+    {
+     "id": "A120G",
+     "title": "The Mandate Enforcer",
+     "location": "THE CITADEL — THE CENTRAL POWER CHAMBER",
+     "kind": "boss",
+     "boss": "120-the-mandate-enforcer",
+     "boss_name": "The Mandate Enforcer",
+     "label": "Defeat the Mandate Enforcer",
+     "music": "mandate_enforcer",
+     "open": [
+      "A120_060",
+      "A120_061",
+      "A120_062"
+     ],
+     "close": [
+      "A120_063",
+      "A120_064"
+     ],
+     "radio": [
+      "A120_065",
+      "A120_066"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A120H",
+     "title": "The Pale Architect Speaks",
+     "location": "THE CITADEL — THE CENTRAL COMMAND CHAMBER",
+     "kind": "cutscene",
+     "music": "pale_architect_speaks",
+     "open": [
+      "A120_067",
+      "A120_068",
+      "A120_069",
+      "A120_070",
+      "A120_071",
+      "A120_072",
+      "A120_073",
+      "A120_074",
+      "A120_075",
+      "A120_076",
+      "A120_077",
+      "A120_078",
+      "A120_079",
+      "A120_080",
+      "A120_081",
+      "A120_082",
+      "A120_083"
+     ],
+     "close": [],
+     "stage": "void"
+    },
+    {
+     "id": "A120I",
+     "title": "The Regent's Decision",
+     "location": "THE REGENT'S CITADEL",
+     "kind": "cutscene",
+     "music": "regents_decision",
+     "open": [
+      "A120_084",
+      "A120_085",
+      "A120_086",
+      "A120_087",
+      "A120_088",
+      "A120_089",
+      "A120_090",
+      "A120_091",
+      "A120_092",
+      "A120_093",
+      "A120_094"
+     ],
+     "close": [],
+     "stage": "palace"
+    }
+   ]
+  },
+  {
+   "id": "121",
+   "title": "The Exile Protocol",
+   "region": "Dominion Central Territory — the Exile Complex",
+   "world": "wastelands",
+   "beat": "Emergency response / rescue / infiltration / combat / boss",
+   "chapter": [
+    10,
+    "The Dominion of the Unnamed"
+   ],
+   "chapters": [
+    {
+     "id": "A121A",
+     "title": "A City Begins Disappearing",
+     "location": "THE DOMINION AT DUSK",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "city_disappearing",
+     "open": [
+      "A121_001",
+      "A121_002",
+      "A121_003",
+      "A121_004",
+      "A121_005",
+      "A121_006",
+      "A121_007",
+      "A121_008",
+      "A121_009",
+      "A121_010",
+      "A121_011"
+     ],
+     "close": [],
+     "stage": "neon_street"
+    },
+    {
+     "id": "A121B",
+     "title": "The Divided City",
+     "location": "THE DOMINION — AN ISOLATED DISTRICT",
+     "kind": "kills",
+     "amount": 9,
+     "to": "vault-gate",
+     "label": "Clear the security units and rescue trapped civilians",
+     "music": "divided_city",
+     "open": [],
+     "close": [
+      "A121_012",
+      "A121_013",
+      "A121_014",
+      "A121_015",
+      "A121_016",
+      "A121_017"
+     ],
+     "stage": "street"
+    },
+    {
+     "id": "A121C",
+     "title": "The Three Relays",
+     "location": "THE DOMINION — RESIDENTIAL, TRANSIT AND ROUTING RELAYS",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Disable the three Exile Relays",
+     "music": "three_relays",
+     "open": [],
+     "close": [
+      "A121_018",
+      "A121_019",
+      "A121_020",
+      "A121_021",
+      "A121_022"
+     ],
+     "stage": "market"
+    },
+    {
+     "id": "A121D",
+     "title": "The Regent's Confession",
+     "location": "A DAMAGED COMMUNICATION TERMINAL",
+     "kind": "cutscene",
+     "music": "regents_confession",
+     "open": [
+      "A121_023",
+      "A121_024",
+      "A121_025",
+      "A121_026",
+      "A121_027",
+      "A121_028",
+      "A121_029",
+      "A121_030",
+      "A121_031",
+      "A121_032",
+      "A121_033",
+      "A121_034",
+      "A121_035",
+      "A121_036",
+      "A121_037",
+      "A121_038",
+      "A121_039",
+      "A121_040"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A121E",
+     "title": "The Underground Transfer Complex",
+     "location": "THE SUBTERRANEAN AUTHORITY NETWORK",
+     "kind": "trace",
+     "to": "wl-crater",
+     "label": "Locate the population transfer chamber",
+     "music": "transfer_complex",
+     "open": [],
+     "close": [
+      "A121_041",
+      "A121_042",
+      "A121_043"
+     ],
+     "stage": "shaft"
+    },
+    {
+     "id": "A121F",
+     "title": "The Exile Warden",
+     "location": "THE TRANSFER CHAMBER",
+     "kind": "boss",
+     "boss": "121-the-exile-warden",
+     "boss_name": "The Exile Warden",
+     "label": "Defeat the Exile Warden",
+     "music": "exile_warden",
+     "open": [
+      "A121_044",
+      "A121_045",
+      "A121_046",
+      "A121_047"
+     ],
+     "close": [
+      "A121_048",
+      "A121_049"
+     ],
+     "stage": "tubes"
+    },
+    {
+     "id": "A121G",
+     "title": "The People Beneath the Dominion",
+     "location": "THE HIDDEN POPULATION CHAMBER",
+     "kind": "cutscene",
+     "music": "people_beneath",
+     "open": [
+      "A121_050",
+      "A121_051",
+      "A121_052",
+      "A121_053",
+      "A121_054",
+      "A121_055",
+      "A121_056",
+      "A121_057",
+      "A121_058",
+      "A121_059"
+     ],
+     "close": [],
+     "stage": "village"
+    },
+    {
+     "id": "A121H",
+     "title": "The Pale Architect's Message",
+     "location": "THE HIDDEN POPULATION CHAMBER",
+     "kind": "cutscene",
+     "music": "pale_architects_message",
+     "open": [
+      "A121_060",
+      "A121_061",
+      "A121_062",
+      "A121_063",
+      "A121_064",
+      "A121_065",
+      "A121_066",
+      "A121_067",
+      "A121_068",
+      "A121_069",
+      "A121_070",
+      "A121_071",
+      "A121_072",
+      "A121_073",
+      "A121_074",
+      "A121_075",
+      "A121_076"
+     ],
+     "close": [],
+     "stage": "void"
+    }
+   ]
+  },
+  {
+   "id": "122",
+   "title": "The Authority Beneath",
+   "region": "Dominion of the Unnamed — Subterranean Authority Complex",
+   "world": "wastelands",
+   "beat": "Underground infiltration / investigation / puzzle / boss",
+   "chapter": [
+    10,
+    "The Dominion of the Unnamed"
+   ],
+   "chapters": [
+    {
+     "id": "A122A",
+     "title": "The Door Below",
+     "location": "BENEATH THE DOMINION",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "door_below",
+     "open": [
+      "A122_001",
+      "A122_002",
+      "A122_003",
+      "A122_004",
+      "A122_005",
+      "A122_006",
+      "A122_007",
+      "A122_008",
+      "A122_009",
+      "A122_010",
+      "A122_011",
+      "A122_012",
+      "A122_013",
+      "A122_014",
+      "A122_015",
+      "A122_016",
+      "A122_017",
+      "A122_018",
+      "A122_019"
+     ],
+     "close": [],
+     "stage": "shaft"
+    },
+    {
+     "id": "A122B",
+     "title": "Enter the Original Authority Complex",
+     "location": "THE ORIGINAL AUTHORITY COMPLEX",
+     "kind": "reach",
+     "to": "vault-gate",
+     "label": "Enter the Original Authority Complex",
+     "music": "authority_complex",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A122_020",
+      "A122_021",
+      "A122_022",
+      "A122_023",
+      "A122_024",
+      "A122_025",
+      "A122_026"
+     ],
+     "stage": "tubes"
+    },
+    {
+     "id": "A122C",
+     "title": "Restore the Lower Transit Network",
+     "location": "THE LOWER TRANSIT NETWORK",
+     "kind": "kills",
+     "amount": 10,
+     "to": "wl-crater",
+     "label": "Fight through the Authority Sentinels and restore the transit network",
+     "music": "lower_transit",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A122_027",
+      "A122_028",
+      "A122_029",
+      "A122_030"
+     ],
+     "stage": "tubes"
+    },
+    {
+     "id": "A122D",
+     "title": "The Anchor Was Never a Throne",
+     "location": "THE ORIGINAL AUTHORITY ANCHOR",
+     "kind": "cutscene",
+     "music": "never_a_throne",
+     "open": [
+      "A122_031",
+      "A122_032",
+      "A122_033",
+      "A122_034",
+      "A122_035",
+      "A122_036",
+      "A122_037",
+      "A122_038",
+      "A122_039",
+      "A122_040",
+      "A122_041",
+      "A122_042",
+      "A122_043",
+      "A122_044",
+      "A122_045",
+      "A122_046",
+      "A122_047",
+      "A122_048",
+      "A122_049",
+      "A122_050",
+      "A122_051",
+      "A122_052"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A122E",
+     "title": "The Sixth-Channel Puzzle",
+     "location": "THE ORIGINAL AUTHORITY ANCHOR",
+     "kind": "hack",
+     "amount": 6,
+     "label": "Restore the sixth channel's review path",
+     "music": "sixth_channel_puzzle",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A122_053",
+      "A122_054",
+      "A122_055",
+      "A122_056",
+      "A122_057"
+     ],
+     "stage": "observatory"
+    },
+    {
+     "id": "A122F",
+     "title": "The Original Authority Record",
+     "location": "THE ORIGINAL AUTHORITY ANCHOR",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Recover the three authority records",
+     "music": "original_authority_record",
+     "open": [],
+     "close": [
+      "A122_058",
+      "A122_059",
+      "A122_060",
+      "A122_061",
+      "A122_062",
+      "A122_063",
+      "A122_064",
+      "A122_065",
+      "A122_066",
+      "A122_067"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A122G",
+     "title": "The Anchor Warden",
+     "location": "THE ORIGINAL AUTHORITY ANCHOR",
+     "kind": "boss",
+     "boss": "122-the-anchor-warden",
+     "boss_name": "The Anchor Warden",
+     "label": "Defeat the Anchor Warden",
+     "music": "anchor_warden",
+     "open": [
+      "A122_068",
+      "A122_069",
+      "A122_070"
+     ],
+     "close": [
+      "A122_071",
+      "A122_072",
+      "A122_073",
+      "A122_074"
+     ],
+     "radio": [
+      "A122_075",
+      "A122_076",
+      "A122_077",
+      "A122_078",
+      "A122_079",
+      "A122_080",
+      "A122_081"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A122H",
+     "title": "The Pale Architect's Second Message",
+     "location": "THE ORIGINAL AUTHORITY ANCHOR",
+     "kind": "cutscene",
+     "music": "pale_second_message",
+     "open": [
+      "A122_082",
+      "A122_083",
+      "A122_084",
+      "A122_085",
+      "A122_086",
+      "A122_087",
+      "A122_088",
+      "A122_089",
+      "A122_090",
+      "A122_091",
+      "A122_092",
+      "A122_093",
+      "A122_094",
+      "A122_095",
+      "A122_096",
+      "A122_097",
+      "A122_098"
+     ],
+     "close": [],
+     "stage": "void"
+    },
+    {
+     "id": "A122I",
+     "title": "Return to the Exile Complex",
+     "location": "THE EXILE COMPLEX",
+     "kind": "cutscene",
+     "music": "return_exile_complex",
+     "open": [
+      "A122_099",
+      "A122_100",
+      "A122_101",
+      "A122_102",
+      "A122_103",
+      "A122_104",
+      "A122_105",
+      "A122_106",
+      "A122_107",
+      "A122_108",
+      "A122_109",
+      "A122_110",
+      "A122_111",
+      "A122_112",
+      "A122_113",
+      "A122_114",
+      "A122_115",
+      "A122_116",
+      "A122_117"
+     ],
+     "close": [],
+     "stage": "village"
+    },
+    {
+     "id": "A122J",
+     "title": "The Unfinished Succession",
+     "location": "THE ORIGINAL SUCCESSION CHAMBER",
+     "kind": "cutscene",
+     "music": "unfinished_succession",
+     "open": [
+      "A122_118",
+      "A122_119",
+      "A122_120",
+      "A122_121"
+     ],
+     "close": [],
+     "stage": "palace"
     }
    ]
   }
@@ -49116,7 +49793,7 @@
   {
    "id": "A109_010",
    "mission": "109",
-   "speaker": "REGENT",
+   "speaker": "NAMELESS REGENT",
    "text": "The review may never be complete."
   },
   {
@@ -49128,7 +49805,7 @@
   {
    "id": "A109_012",
    "mission": "109",
-   "speaker": "REGENT",
+   "speaker": "NAMELESS REGENT",
    "text": "And if the boundary fails while we wait?"
   },
   {
@@ -49356,7 +50033,7 @@
   {
    "id": "A111_004",
    "mission": "111",
-   "speaker": "REGENT",
+   "speaker": "NAMELESS REGENT",
    "text": "I believed the boundary had to remain closed. I never intended it to remain closed forever."
   },
   {
@@ -49368,7 +50045,7 @@
   {
    "id": "A111_006",
    "mission": "111",
-   "speaker": "REGENT",
+   "speaker": "NAMELESS REGENT",
    "text": "Someone who understood the system better than I did."
   },
   {
@@ -49380,7 +50057,7 @@
   {
    "id": "A111_008",
    "mission": "111",
-   "speaker": "REGENT",
+   "speaker": "NAMELESS REGENT",
    "text": "I never saw their face. They spoke through the authority I had created."
   },
   {
@@ -49392,7 +50069,7 @@
   {
    "id": "A111_010",
    "mission": "111",
-   "speaker": "REGENT",
+   "speaker": "NAMELESS REGENT",
    "text": "The boundary remains unstable."
   },
   {
@@ -49404,7 +50081,7 @@
   {
    "id": "A111_012",
    "mission": "111",
-   "speaker": "REGENT",
+   "speaker": "NAMELESS REGENT",
    "text": "I am trying to prevent another disaster."
   },
   {
@@ -51644,6 +52321,1752 @@
    "mission": "119",
    "speaker": "PLAYER",
    "text": "We're going."
+  },
+  {
+   "id": "A120_001",
+   "mission": "120",
+   "speaker": "KADE",
+   "text": "I don't like walking into a place where every door has a security team."
+  },
+  {
+   "id": "A120_002",
+   "mission": "120",
+   "speaker": "AREN",
+   "text": "You don't have to like it. Just don't start a war."
+  },
+  {
+   "id": "A120_003",
+   "mission": "120",
+   "speaker": "KAEL",
+   "text": "The Regent agreed to receive us. That is more than most outsiders get."
+  },
+  {
+   "id": "A120_004",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "You trust the Regent?"
+  },
+  {
+   "id": "A120_005",
+   "mission": "120",
+   "speaker": "KAEL",
+   "text": "I trusted the office. I am still deciding about the person."
+  },
+  {
+   "id": "A120_006",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "Welcome to the Dominion's center of authority."
+  },
+  {
+   "id": "A120_007",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "You have found records that were never meant to leave their place of preservation."
+  },
+  {
+   "id": "A120_008",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "They were hidden because someone didn't want them found."
+  },
+  {
+   "id": "A120_009",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "Or because someone understood what their discovery could cost."
+  },
+  {
+   "id": "A120_010",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "The original system was not stable."
+  },
+  {
+   "id": "A120_011",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "It was designed to be reviewed."
+  },
+  {
+   "id": "A120_012",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "Review does not guarantee survival."
+  },
+  {
+   "id": "A120_013",
+   "mission": "120",
+   "speaker": "ILYRA SEN",
+   "text": "Neither does unchecked authority."
+  },
+  {
+   "id": "A120_014",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "You speak of principles. I remember the consequences."
+  },
+  {
+   "id": "A120_015",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "Worlds threatened. Settlements disappeared. Entire populations were separated from the places they called home. The system was failing."
+  },
+  {
+   "id": "A120_016",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "And the sixth position?"
+  },
+  {
+   "id": "A120_017",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "It delayed decisions."
+  },
+  {
+   "id": "A120_018",
+   "mission": "120",
+   "speaker": "KAEL",
+   "text": "It protected the right to challenge them."
+  },
+  {
+   "id": "A120_019",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "And what good is a right if nobody survives long enough to exercise it?"
+  },
+  {
+   "id": "A120_020",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "Who removed it?"
+  },
+  {
+   "id": "A120_021",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "Was it you?"
+  },
+  {
+   "id": "A120_022",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "I authorized emergency measures. I did not authorize every action taken in my name."
+  },
+  {
+   "id": "A120_023",
+   "mission": "120",
+   "speaker": "NOVA",
+   "text": "The Regent's statement is consistent with the previously recovered delegation record. It does not establish who issued the unauthorized amendment."
+  },
+  {
+   "id": "A120_024",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "Then show us the orders."
+  },
+  {
+   "id": "A120_025",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "The orders are not all mine to reveal."
+  },
+  {
+   "id": "A120_026",
+   "mission": "120",
+   "speaker": "NOVA",
+   "text": "The authorization chain is not continuous."
+  },
+  {
+   "id": "A120_027",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "Someone inserted themselves into it."
+  },
+  {
+   "id": "A120_028",
+   "mission": "120",
+   "speaker": "ILYRA SEN",
+   "text": "And used the Regent's designation to make their orders appear legitimate."
+  },
+  {
+   "id": "A120_029",
+   "mission": "120",
+   "speaker": "KAEL",
+   "text": "How long?"
+  },
+  {
+   "id": "A120_030",
+   "mission": "120",
+   "speaker": "NOVA",
+   "text": "The earliest verified alteration predates the Regent's disappearance from active administration."
+  },
+  {
+   "id": "A120_031",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "So the system was already compromised while the Regent was still in office."
+  },
+  {
+   "id": "A120_032",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "I told you. I did not authorize everything."
+  },
+  {
+   "id": "A120_033",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "Then why didn't you stop it?"
+  },
+  {
+   "id": "A120_034",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "Because by the time I understood what had happened, the system no longer recognized my authority."
+  },
+  {
+   "id": "A120_035",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "My emergency designation is withdrawn. The boundary must return to independent review."
+  },
+  {
+   "id": "A120_036",
+   "mission": "120",
+   "speaker": "SYSTEM",
+   "text": "MANDATE WITHDRAWAL RECEIVED."
+  },
+  {
+   "id": "A120_037",
+   "mission": "120",
+   "speaker": "SYSTEM",
+   "text": "MANDATE CONTINUATION AUTHORIZED."
+  },
+  {
+   "id": "A120_038",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "You tried to withdraw."
+  },
+  {
+   "id": "A120_039",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "Yes."
+  },
+  {
+   "id": "A120_040",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "And someone kept using your authority."
+  },
+  {
+   "id": "A120_041",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "The system accepted a continuation order that I did not issue."
+  },
+  {
+   "id": "A120_042",
+   "mission": "120",
+   "speaker": "NOVA",
+   "text": "The recording supports the Regent's account. The continuation order carries the unidentified authority signature."
+  },
+  {
+   "id": "A120_043",
+   "mission": "120",
+   "speaker": "ILYRA SEN",
+   "text": "The emergency designation became a mask."
+  },
+  {
+   "id": "A120_044",
+   "mission": "120",
+   "speaker": "KAEL",
+   "text": "And the Dominion kept following orders from someone who no longer held the office."
+  },
+  {
+   "id": "A120_045",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "The mandate was supposed to end. Instead, it became the foundation of a system that could not be questioned."
+  },
+  {
+   "id": "A120_046",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "You have found the truth about the mandate. You have not yet found the person who controls it."
+  },
+  {
+   "id": "A120_047",
+   "mission": "120",
+   "speaker": "UNKNOWN VOICE",
+   "text": "UNAUTHORIZED DISCLOSURE DETECTED."
+  },
+  {
+   "id": "A120_048",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "No. Not now."
+  },
+  {
+   "id": "A120_049",
+   "mission": "120",
+   "speaker": "NOVA",
+   "text": "An external command has taken control of the Citadel security network."
+  },
+  {
+   "id": "A120_050",
+   "mission": "120",
+   "speaker": "KAEL",
+   "text": "All security units, stand down!"
+  },
+  {
+   "id": "A120_051",
+   "mission": "120",
+   "speaker": "SYSTEM",
+   "text": "MARSHAL AUTHORITY REVOKED."
+  },
+  {
+   "id": "A120_052",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "It's happening again."
+  },
+  {
+   "id": "A120_053",
+   "mission": "120",
+   "speaker": "KAEL",
+   "text": "Those are my soldiers!"
+  },
+  {
+   "id": "A120_054",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "They're being controlled by something else."
+  },
+  {
+   "id": "A120_055",
+   "mission": "120",
+   "speaker": "KAEL",
+   "text": "Then we get them back."
+  },
+  {
+   "id": "A120_056",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "The lower chamber. The command source is beneath the Citadel."
+  },
+  {
+   "id": "A120_057",
+   "mission": "120",
+   "speaker": "NOVA",
+   "text": "I detect a second signal. It is stronger than the other authority signatures."
+  },
+  {
+   "id": "A120_058",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "The Pale Architect?"
+  },
+  {
+   "id": "A120_059",
+   "mission": "120",
+   "speaker": "NOVA",
+   "text": "The signal is consistent with previous unidentified transmissions. Its exact source remains unconfirmed."
+  },
+  {
+   "id": "A120_060",
+   "mission": "120",
+   "speaker": "MANDATE ENFORCER",
+   "text": "EMERGENCY AUTHORITY MUST CONTINUE."
+  },
+  {
+   "id": "A120_061",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "That machine was never assigned to my command."
+  },
+  {
+   "id": "A120_062",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "Then somebody built an army around your name."
+  },
+  {
+   "id": "A120_063",
+   "mission": "120",
+   "speaker": "MANDATE ENFORCER",
+   "text": "AUTHORITY DOES NOT REQUIRE CONSENT."
+  },
+  {
+   "id": "A120_064",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "Then it isn't authority."
+  },
+  {
+   "id": "A120_065",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "That authority is withdrawn!"
+  },
+  {
+   "id": "A120_066",
+   "mission": "120",
+   "speaker": "NOVA",
+   "text": "The machine is receiving conflicting instructions."
+  },
+  {
+   "id": "A120_067",
+   "mission": "120",
+   "speaker": "PALE ARCHITECT",
+   "text": "You have made considerable progress."
+  },
+  {
+   "id": "A120_068",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "Who are you?"
+  },
+  {
+   "id": "A120_069",
+   "mission": "120",
+   "speaker": "PALE ARCHITECT",
+   "text": "Someone who understands what your questions will destroy."
+  },
+  {
+   "id": "A120_070",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "You used the Regent's authority."
+  },
+  {
+   "id": "A120_071",
+   "mission": "120",
+   "speaker": "PALE ARCHITECT",
+   "text": "The Regent's authority was useful. The Regent was not."
+  },
+  {
+   "id": "A120_072",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "You were never given that power."
+  },
+  {
+   "id": "A120_073",
+   "mission": "120",
+   "speaker": "PALE ARCHITECT",
+   "text": "Power is not always granted. Sometimes it is inherited by the system that survives."
+  },
+  {
+   "id": "A120_074",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "You removed the sixth position."
+  },
+  {
+   "id": "A120_075",
+   "mission": "120",
+   "speaker": "PALE ARCHITECT",
+   "text": "I removed a weakness."
+  },
+  {
+   "id": "A120_076",
+   "mission": "120",
+   "speaker": "ILYRA SEN",
+   "text": "It was a safeguard."
+  },
+  {
+   "id": "A120_077",
+   "mission": "120",
+   "speaker": "PALE ARCHITECT",
+   "text": "Safeguards become obstacles when survival is at stake."
+  },
+  {
+   "id": "A120_078",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "Where are you?"
+  },
+  {
+   "id": "A120_079",
+   "mission": "120",
+   "speaker": "PALE ARCHITECT",
+   "text": "Beneath the place you have been forbidden to enter."
+  },
+  {
+   "id": "A120_080",
+   "mission": "120",
+   "speaker": "NOVA",
+   "text": "The signal originated from the underground structure identified in the sixth participant's message."
+  },
+  {
+   "id": "A120_081",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "The Original Authority Anchor."
+  },
+  {
+   "id": "A120_082",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "Then you must not go there without understanding what it protects."
+  },
+  {
+   "id": "A120_083",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "We have spent enough time being told what we cannot understand."
+  },
+  {
+   "id": "A120_084",
+   "mission": "120",
+   "speaker": "KAEL",
+   "text": "The emergency orders are suspended. No further command will be accepted from the unidentified channel."
+  },
+  {
+   "id": "A120_085",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "I cannot undo what was done. I cannot restore the authority I lost."
+  },
+  {
+   "id": "A120_086",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "You can help us reach the anchor."
+  },
+  {
+   "id": "A120_087",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "The anchor is older than the Dominion. It maintains the boundary's relationship with the original authority network."
+  },
+  {
+   "id": "A120_088",
+   "mission": "120",
+   "speaker": "ILYRA SEN",
+   "text": "Then the Pale Architect is operating from the structure that should be under independent review."
+  },
+  {
+   "id": "A120_089",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "Yes. And if you reach it, you may discover that the authority controlling the system is no longer a person."
+  },
+  {
+   "id": "A120_090",
+   "mission": "120",
+   "speaker": "NOVA",
+   "text": "That possibility is consistent with the available evidence."
+  },
+  {
+   "id": "A120_091",
+   "mission": "120",
+   "speaker": "NAMELESS REGENT",
+   "text": "I will authorize access to the lower structure. But understand this: the boundary must remain maintained until we know what the anchor does."
+  },
+  {
+   "id": "A120_092",
+   "mission": "120",
+   "speaker": "PLAYER",
+   "text": "Agreed."
+  },
+  {
+   "id": "A120_093",
+   "mission": "120",
+   "speaker": "UNKNOWN VOICE",
+   "text": "THE REVIEW PROCESS HAS RETURNED."
+  },
+  {
+   "id": "A120_094",
+   "mission": "120",
+   "speaker": "UNKNOWN VOICE",
+   "text": "INITIATE EXILE PROTOCOL."
+  },
+  {
+   "id": "A121_001",
+   "mission": "121",
+   "speaker": "DOMINION SYSTEM",
+   "text": "EXILE PROTOCOL INITIATED. POPULATION TRANSFER AUTHORIZED."
+  },
+  {
+   "id": "A121_002",
+   "mission": "121",
+   "speaker": "CIVILIAN",
+   "text": "What does that mean?"
+  },
+  {
+   "id": "A121_003",
+   "mission": "121",
+   "speaker": "SECOND CIVILIAN",
+   "text": "Why are the doors locking?"
+  },
+  {
+   "id": "A121_004",
+   "mission": "121",
+   "speaker": "SECURITY DRONE",
+   "text": "UNREGISTERED POPULATION. REMAIN IN PLACE."
+  },
+  {
+   "id": "A121_005",
+   "mission": "121",
+   "speaker": "NOVA",
+   "text": "Operator, the protocol is spreading through the Dominion's central network."
+  },
+  {
+   "id": "A121_006",
+   "mission": "121",
+   "speaker": "KADE",
+   "text": "How many people are affected?"
+  },
+  {
+   "id": "A121_007",
+   "mission": "121",
+   "speaker": "NOVA",
+   "text": "The affected population is increasing. The system is separating citizens from their registered locations."
+  },
+  {
+   "id": "A121_008",
+   "mission": "121",
+   "speaker": "NAMELESS REGENT",
+   "text": "The Exile Protocol was never supposed to be used this way."
+  },
+  {
+   "id": "A121_009",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "Then we're shutting it down."
+  },
+  {
+   "id": "A121_010",
+   "mission": "121",
+   "speaker": "NAMELESS REGENT",
+   "text": "You don't understand. If the protocol completes, the people it removes may become impossible to locate through conventional systems."
+  },
+  {
+   "id": "A121_011",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "Then we find them before that happens."
+  },
+  {
+   "id": "A121_012",
+   "mission": "121",
+   "speaker": "CIVILIAN",
+   "text": "They told us the transfer was temporary."
+  },
+  {
+   "id": "A121_013",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "Who told you?"
+  },
+  {
+   "id": "A121_014",
+   "mission": "121",
+   "speaker": "CIVILIAN",
+   "text": "The system. It said we would be returned when the emergency ended."
+  },
+  {
+   "id": "A121_015",
+   "mission": "121",
+   "speaker": "NOVA",
+   "text": "The protocol contains no active return authorization."
+  },
+  {
+   "id": "A121_016",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "So they're removing people without a way back."
+  },
+  {
+   "id": "A121_017",
+   "mission": "121",
+   "speaker": "KADE",
+   "text": "We need to stop this before another district goes dark."
+  },
+  {
+   "id": "A121_018",
+   "mission": "121",
+   "speaker": "NOVA",
+   "text": "The population is being routed through an isolated spatial channel."
+  },
+  {
+   "id": "A121_019",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "Where does it lead?"
+  },
+  {
+   "id": "A121_020",
+   "mission": "121",
+   "speaker": "NOVA",
+   "text": "A location that does not appear on the Dominion's geographic records."
+  },
+  {
+   "id": "A121_021",
+   "mission": "121",
+   "speaker": "ILYRA SEN",
+   "text": "The Pale Architect is creating another Unrecorded City."
+  },
+  {
+   "id": "A121_022",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "Except these people didn't choose to go there."
+  },
+  {
+   "id": "A121_023",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "We found where the population is being sent."
+  },
+  {
+   "id": "A121_024",
+   "mission": "121",
+   "speaker": "NAMELESS REGENT",
+   "text": "Then you have found the original purpose of the Exile Protocol."
+  },
+  {
+   "id": "A121_025",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "Explain."
+  },
+  {
+   "id": "A121_026",
+   "mission": "121",
+   "speaker": "NAMELESS REGENT",
+   "text": "It was created to separate a population from an unstable authority network without destroying their lives or memories. It was meant to be temporary."
+  },
+  {
+   "id": "A121_027",
+   "mission": "121",
+   "speaker": "KAEL",
+   "text": "Who authorized it?"
+  },
+  {
+   "id": "A121_028",
+   "mission": "121",
+   "speaker": "NAMELESS REGENT",
+   "text": "The original assembly established the procedure. Its use required independent review and a defined restoration process."
+  },
+  {
+   "id": "A121_029",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "And the Pale Architect removed those safeguards."
+  },
+  {
+   "id": "A121_030",
+   "mission": "121",
+   "speaker": "NAMELESS REGENT",
+   "text": "Yes."
+  },
+  {
+   "id": "A121_031",
+   "mission": "121",
+   "speaker": "ILYRA SEN",
+   "text": "So the same person who removed the sixth position also removed the return requirement."
+  },
+  {
+   "id": "A121_032",
+   "mission": "121",
+   "speaker": "NAMELESS REGENT",
+   "text": "The protocol was altered to make exile permanent."
+  },
+  {
+   "id": "A121_033",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "How many people were sent there before today?"
+  },
+  {
+   "id": "A121_034",
+   "mission": "121",
+   "speaker": "NAMELESS REGENT",
+   "text": "I cannot give you a reliable number. The original records were altered."
+  },
+  {
+   "id": "A121_035",
+   "mission": "121",
+   "speaker": "NOVA",
+   "text": "There are historical transfer entries predating the current activation."
+  },
+  {
+   "id": "A121_036",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "This has happened before."
+  },
+  {
+   "id": "A121_037",
+   "mission": "121",
+   "speaker": "NAMELESS REGENT",
+   "text": "Yes. The Dominion was built partly by people who were told they would eventually be allowed to return."
+  },
+  {
+   "id": "A121_038",
+   "mission": "121",
+   "speaker": "KAEL",
+   "text": "You knew?"
+  },
+  {
+   "id": "A121_039",
+   "mission": "121",
+   "speaker": "NAMELESS REGENT",
+   "text": "I suspected. I did not have proof."
+  },
+  {
+   "id": "A121_040",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "Then we're getting it."
+  },
+  {
+   "id": "A121_041",
+   "mission": "121",
+   "speaker": "AREN",
+   "text": "They weren't lost."
+  },
+  {
+   "id": "A121_042",
+   "mission": "121",
+   "speaker": "MAELIN",
+   "text": "They were kept somewhere nobody could reach."
+  },
+  {
+   "id": "A121_043",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "Then we're bringing them home."
+  },
+  {
+   "id": "A121_044",
+   "mission": "121",
+   "speaker": "EXILE WARDEN",
+   "text": "RESTORATION REQUEST DENIED."
+  },
+  {
+   "id": "A121_045",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "You're not keeping them."
+  },
+  {
+   "id": "A121_046",
+   "mission": "121",
+   "speaker": "EXILE WARDEN",
+   "text": "EXILE STATUS IS PERMANENT."
+  },
+  {
+   "id": "A121_047",
+   "mission": "121",
+   "speaker": "NOVA",
+   "text": "Its control system is connected to all three transfer channels."
+  },
+  {
+   "id": "A121_048",
+   "mission": "121",
+   "speaker": "NOVA",
+   "text": "The mechanism is attempting to permanently disconnect the chamber from the boundary network."
+  },
+  {
+   "id": "A121_049",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "Then we disconnect it first."
+  },
+  {
+   "id": "A121_050",
+   "mission": "121",
+   "speaker": "SURVIVOR",
+   "text": "Are you from the city above?"
+  },
+  {
+   "id": "A121_051",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "Yes."
+  },
+  {
+   "id": "A121_052",
+   "mission": "121",
+   "speaker": "SURVIVOR",
+   "text": "Are they coming back for us?"
+  },
+  {
+   "id": "A121_053",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "We're taking you home."
+  },
+  {
+   "id": "A121_054",
+   "mission": "121",
+   "speaker": "SURVIVOR",
+   "text": "They told my grandmother that. She died waiting."
+  },
+  {
+   "id": "A121_055",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "Then we'll make sure her story goes with you."
+  },
+  {
+   "id": "A121_056",
+   "mission": "121",
+   "speaker": "MAELIN",
+   "text": "These people were never meant to disappear."
+  },
+  {
+   "id": "A121_057",
+   "mission": "121",
+   "speaker": "NOVA",
+   "text": "The transfer system contains records of repeated permanent exile operations."
+  },
+  {
+   "id": "A121_058",
+   "mission": "121",
+   "speaker": "ILYRA SEN",
+   "text": "This is how the hidden population grew."
+  },
+  {
+   "id": "A121_059",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "And the Pale Architect used the Dominion to hide it."
+  },
+  {
+   "id": "A121_060",
+   "mission": "121",
+   "speaker": "PALE ARCHITECT",
+   "text": "You have interfered with a necessary operation."
+  },
+  {
+   "id": "A121_061",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "You imprisoned thousands of people."
+  },
+  {
+   "id": "A121_062",
+   "mission": "121",
+   "speaker": "PALE ARCHITECT",
+   "text": "I preserved them."
+  },
+  {
+   "id": "A121_063",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "You removed their right to return."
+  },
+  {
+   "id": "A121_064",
+   "mission": "121",
+   "speaker": "PALE ARCHITECT",
+   "text": "Return to what? A system that repeatedly failed them?"
+  },
+  {
+   "id": "A121_065",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "That wasn't your decision to make."
+  },
+  {
+   "id": "A121_066",
+   "mission": "121",
+   "speaker": "PALE ARCHITECT",
+   "text": "Someone had to make it."
+  },
+  {
+   "id": "A121_067",
+   "mission": "121",
+   "speaker": "ILYRA SEN",
+   "text": "The sixth position existed to challenge that exact authority."
+  },
+  {
+   "id": "A121_068",
+   "mission": "121",
+   "speaker": "PALE ARCHITECT",
+   "text": "And it failed."
+  },
+  {
+   "id": "A121_069",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "Because you removed it."
+  },
+  {
+   "id": "A121_070",
+   "mission": "121",
+   "speaker": "PALE ARCHITECT",
+   "text": "Because the system could not afford to wait."
+  },
+  {
+   "id": "A121_071",
+   "mission": "121",
+   "speaker": "NOVA",
+   "text": "Operator, these coordinates extend beyond the mapped boundary."
+  },
+  {
+   "id": "A121_072",
+   "mission": "121",
+   "speaker": "PLAYER",
+   "text": "Where do they lead?"
+  },
+  {
+   "id": "A121_073",
+   "mission": "121",
+   "speaker": "PALE ARCHITECT",
+   "text": "To places your civilization chose to forget."
+  },
+  {
+   "id": "A121_074",
+   "mission": "121",
+   "speaker": "NOVA",
+   "text": "The transfer destinations are connected to a larger network."
+  },
+  {
+   "id": "A121_075",
+   "mission": "121",
+   "speaker": "KAEL",
+   "text": "How large?"
+  },
+  {
+   "id": "A121_076",
+   "mission": "121",
+   "speaker": "NOVA",
+   "text": "I cannot determine its limits."
+  },
+  {
+   "id": "A122_001",
+   "mission": "122",
+   "speaker": "WOMAN",
+   "text": "That's my brother. I know it is. But I can't remember what we called him."
+  },
+  {
+   "id": "A122_002",
+   "mission": "122",
+   "speaker": "CHILD",
+   "text": "You said you would remember when we got home."
+  },
+  {
+   "id": "A122_003",
+   "mission": "122",
+   "speaker": "MAELIN",
+   "text": "We cannot simply put their names back into the registry."
+  },
+  {
+   "id": "A122_004",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Why not?"
+  },
+  {
+   "id": "A122_005",
+   "mission": "122",
+   "speaker": "MAELIN",
+   "text": "Because the registry was part of the system that erased them. If we restore their records without independent verification, we could overwrite what remains."
+  },
+  {
+   "id": "A122_006",
+   "mission": "122",
+   "speaker": "KAEL",
+   "text": "Then we protect the people first. The paperwork can wait."
+  },
+  {
+   "id": "A122_007",
+   "mission": "122",
+   "speaker": "MAELIN",
+   "text": "These are not just records, Marshal. They are lives. Their memories, relationships, and histories must be preserved independently."
+  },
+  {
+   "id": "A122_008",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "I have isolated a signal from the transfer network."
+  },
+  {
+   "id": "A122_009",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "The transfer system is receiving instructions from a source deeper than this facility."
+  },
+  {
+   "id": "A122_010",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "The Pale Architect?"
+  },
+  {
+   "id": "A122_011",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "Possibly. The signal carries its authorization pattern, but the underlying structure predates that pattern."
+  },
+  {
+   "id": "A122_012",
+   "mission": "122",
+   "speaker": "AREN",
+   "text": "There is an old Dominion story about something beneath the Assembly Citadel. A structure that existed before our government."
+  },
+  {
+   "id": "A122_013",
+   "mission": "122",
+   "speaker": "KAEL",
+   "text": "An old story?"
+  },
+  {
+   "id": "A122_014",
+   "mission": "122",
+   "speaker": "AREN",
+   "text": "An old warning. The first rulers were told never to confuse the authority to maintain the boundary with the authority to own it."
+  },
+  {
+   "id": "A122_015",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "The Original Authority Anchor."
+  },
+  {
+   "id": "A122_016",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Can we shut it down?"
+  },
+  {
+   "id": "A122_017",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "Not safely. We need to determine which functions are compromised before making any changes."
+  },
+  {
+   "id": "A122_018",
+   "mission": "122",
+   "speaker": "MAELIN",
+   "text": "Whatever you find down there, bring back the truth. Not another version of it."
+  },
+  {
+   "id": "A122_019",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "I will."
+  },
+  {
+   "id": "A122_020",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "The access sequence is valid. However, the system is requesting an additional authorization."
+  },
+  {
+   "id": "A122_021",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "From whom?"
+  },
+  {
+   "id": "A122_022",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "An authority that should no longer exist."
+  },
+  {
+   "id": "A122_023",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Someone kept the old authority alive."
+  },
+  {
+   "id": "A122_024",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "That is one interpretation."
+  },
+  {
+   "id": "A122_025",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "What's yours?"
+  },
+  {
+   "id": "A122_026",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "I believe someone made the system think it was still necessary."
+  },
+  {
+   "id": "A122_027",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "Do not route power through the central command channel."
+  },
+  {
+   "id": "A122_028",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Why?"
+  },
+  {
+   "id": "A122_029",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "Because the command channel is still accepting instructions from the unidentified authority."
+  },
+  {
+   "id": "A122_030",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "Independent routing established."
+  },
+  {
+   "id": "A122_031",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "This is not a command center."
+  },
+  {
+   "id": "A122_032",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Then what is it?"
+  },
+  {
+   "id": "A122_033",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "A control boundary. It records the authority granted to each position and the limits placed upon that authority."
+  },
+  {
+   "id": "A122_034",
+   "mission": "122",
+   "speaker": "ORIGINAL ASSEMBLY RECORD",
+   "text": "Maintenance may preserve the boundary. It may not convert preservation into ownership."
+  },
+  {
+   "id": "A122_035",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "That was the sixth position's purpose."
+  },
+  {
+   "id": "A122_036",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "Yes. It was not designed to rule. It was designed to prevent any authority from becoming permanent without review."
+  },
+  {
+   "id": "A122_037",
+   "mission": "122",
+   "speaker": "SIXTH PARTICIPANT",
+   "text": "If we build a boundary that cannot be questioned, we have not preserved safety. We have created a prison."
+  },
+  {
+   "id": "A122_038",
+   "mission": "122",
+   "speaker": "PALE ARCHITECT",
+   "text": "An elegant principle. An impractical one."
+  },
+  {
+   "id": "A122_039",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Show yourself."
+  },
+  {
+   "id": "A122_040",
+   "mission": "122",
+   "speaker": "PALE ARCHITECT",
+   "text": "You have mistaken a safeguard for a governing principle. Safeguards delay decisions. They introduce uncertainty. They allow the frightened to challenge the necessary."
+  },
+  {
+   "id": "A122_041",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "You removed the right to review."
+  },
+  {
+   "id": "A122_042",
+   "mission": "122",
+   "speaker": "PALE ARCHITECT",
+   "text": "I removed the ability to obstruct preservation."
+  },
+  {
+   "id": "A122_043",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "People were exiled."
+  },
+  {
+   "id": "A122_044",
+   "mission": "122",
+   "speaker": "PALE ARCHITECT",
+   "text": "They were protected."
+  },
+  {
+   "id": "A122_045",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "From what?"
+  },
+  {
+   "id": "A122_046",
+   "mission": "122",
+   "speaker": "PALE ARCHITECT",
+   "text": "From the consequences of returning."
+  },
+  {
+   "id": "A122_047",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "You heard that?"
+  },
+  {
+   "id": "A122_048",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "Yes."
+  },
+  {
+   "id": "A122_049",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Something about that answer bothers you."
+  },
+  {
+   "id": "A122_050",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "The Pale Architect is describing exile as though it were a medical procedure. It believes the people it removed cannot safely return to the system."
+  },
+  {
+   "id": "A122_051",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "That doesn't make it right."
+  },
+  {
+   "id": "A122_052",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "No. It makes understanding its reasoning more important."
+  },
+  {
+   "id": "A122_053",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "The sequence is incomplete."
+  },
+  {
+   "id": "A122_054",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Can you reconstruct it?"
+  },
+  {
+   "id": "A122_055",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "I can identify the missing authority. I cannot authenticate the person who used it."
+  },
+  {
+   "id": "A122_056",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Then we don't authorize anything."
+  },
+  {
+   "id": "A122_057",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "Agreed."
+  },
+  {
+   "id": "A122_058",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "This network extends beyond the systems currently mapped by the Dominion."
+  },
+  {
+   "id": "A122_059",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "How far?"
+  },
+  {
+   "id": "A122_060",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "I cannot determine that from this connection."
+  },
+  {
+   "id": "A122_061",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Can it control the boundary?"
+  },
+  {
+   "id": "A122_062",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "The record does not prove that. It proves that someone connected the Anchor to a wider authority network."
+  },
+  {
+   "id": "A122_063",
+   "mission": "122",
+   "speaker": "UNKNOWN TRANSMISSION",
+   "text": "Local review restored. Continuation authority remains active."
+  },
+  {
+   "id": "A122_064",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Who sent that?"
+  },
+  {
+   "id": "A122_065",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "The transmission originated from within the Anchor."
+  },
+  {
+   "id": "A122_066",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "So the system is answering itself."
+  },
+  {
+   "id": "A122_067",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "Or someone is answering through it."
+  },
+  {
+   "id": "A122_068",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "The guardian is following its original defensive instructions. Its target recognition has been altered."
+  },
+  {
+   "id": "A122_069",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Can we disable it?"
+  },
+  {
+   "id": "A122_070",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "Not without reaching its central control structure."
+  },
+  {
+   "id": "A122_071",
+   "mission": "122",
+   "speaker": "ANCHOR WARDEN",
+   "text": "Independent review... remains available."
+  },
+  {
+   "id": "A122_072",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "The original instruction survived."
+  },
+  {
+   "id": "A122_073",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Even after everything?"
+  },
+  {
+   "id": "A122_074",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "Someone tried to erase it. They did not succeed."
+  },
+  {
+   "id": "A122_075",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "The modified command system is forcing the guardian to treat every movement as an unauthorized intervention."
+  },
+  {
+   "id": "A122_076",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Then let's give it something else to worry about."
+  },
+  {
+   "id": "A122_077",
+   "mission": "122",
+   "speaker": "ANCHOR WARDEN",
+   "text": "Review... requested."
+  },
+  {
+   "id": "A122_078",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "That instruction is still present."
+  },
+  {
+   "id": "A122_079",
+   "mission": "122",
+   "speaker": "PALE ARCHITECT",
+   "text": "Do not mistake a damaged machine for a moral witness."
+  },
+  {
+   "id": "A122_080",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "You modified it."
+  },
+  {
+   "id": "A122_081",
+   "mission": "122",
+   "speaker": "PALE ARCHITECT",
+   "text": "I corrected it."
+  },
+  {
+   "id": "A122_082",
+   "mission": "122",
+   "speaker": "PALE ARCHITECT",
+   "text": "You continue to believe that restoring the old authority will restore justice."
+  },
+  {
+   "id": "A122_083",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "I believe people should have the right to challenge whoever controls their lives."
+  },
+  {
+   "id": "A122_084",
+   "mission": "122",
+   "speaker": "PALE ARCHITECT",
+   "text": "And when that challenge destroys the boundary?"
+  },
+  {
+   "id": "A122_085",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Then we deal with the consequences. We don't imprison entire populations to avoid making a decision."
+  },
+  {
+   "id": "A122_086",
+   "mission": "122",
+   "speaker": "PALE ARCHITECT",
+   "text": "You speak as though the boundary were a wall."
+  },
+  {
+   "id": "A122_087",
+   "mission": "122",
+   "speaker": "PALE ARCHITECT",
+   "text": "The boundary is a condition. A separation maintained through agreements older than your civilization."
+  },
+  {
+   "id": "A122_088",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Who made those agreements?"
+  },
+  {
+   "id": "A122_089",
+   "mission": "122",
+   "speaker": "PALE ARCHITECT",
+   "text": "That is not the question you should be asking."
+  },
+  {
+   "id": "A122_090",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Then tell me what I should ask."
+  },
+  {
+   "id": "A122_091",
+   "mission": "122",
+   "speaker": "PALE ARCHITECT",
+   "text": "Why do you believe the boundary was created?"
+  },
+  {
+   "id": "A122_092",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "That was deliberate."
+  },
+  {
+   "id": "A122_093",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "Yes. The Pale Architect is attempting to redirect our investigation."
+  },
+  {
+   "id": "A122_094",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Maybe because we're getting close."
+  },
+  {
+   "id": "A122_095",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "Or because it wants us to discover something."
+  },
+  {
+   "id": "A122_096",
+   "mission": "122",
+   "speaker": "UNKNOWN TRANSMISSION",
+   "text": "Anchor integrity compromised. Independent review remains active. Secondary authority has been notified."
+  },
+  {
+   "id": "A122_097",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Secondary authority?"
+  },
+  {
+   "id": "A122_098",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "An external response is being prepared."
+  },
+  {
+   "id": "A122_099",
+   "mission": "122",
+   "speaker": "KAEL",
+   "text": "Report."
+  },
+  {
+   "id": "A122_100",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "The Anchor is still operating. Someone altered its authorization system and connected it to an external network."
+  },
+  {
+   "id": "A122_101",
+   "mission": "122",
+   "speaker": "AREN",
+   "text": "Can it still maintain the boundary?"
+  },
+  {
+   "id": "A122_102",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Yes. We didn't change that."
+  },
+  {
+   "id": "A122_103",
+   "mission": "122",
+   "speaker": "MAELIN",
+   "text": "And the review process?"
+  },
+  {
+   "id": "A122_104",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Still active. The original instruction survived."
+  },
+  {
+   "id": "A122_105",
+   "mission": "122",
+   "speaker": "MAELIN",
+   "text": "Then the people below us may finally have a chance to be heard."
+  },
+  {
+   "id": "A122_106",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Not yet. Their records must be protected independently. We can't put them back into the same system that erased them."
+  },
+  {
+   "id": "A122_107",
+   "mission": "122",
+   "speaker": "KAEL",
+   "text": "Agreed. I'll establish a civilian protection perimeter and separate the recovered archives from the Dominion registry."
+  },
+  {
+   "id": "A122_108",
+   "mission": "122",
+   "speaker": "AREN",
+   "text": "I'll arrange independent witnesses for every identity reconstruction."
+  },
+  {
+   "id": "A122_109",
+   "mission": "122",
+   "speaker": "MAELIN",
+   "text": "I will preserve the memory fragments. No one will be required to surrender what remains of their past just to prove they existed."
+  },
+  {
+   "id": "A122_110",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "The Anchor's secondary authority has acknowledged our intervention."
+  },
+  {
+   "id": "A122_111",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Can we trace it?"
+  },
+  {
+   "id": "A122_112",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "Not completely. But I have identified a second authorization source inside the Dominion."
+  },
+  {
+   "id": "A122_113",
+   "mission": "122",
+   "speaker": "KAEL",
+   "text": "Where?"
+  },
+  {
+   "id": "A122_114",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "The original succession chamber."
+  },
+  {
+   "id": "A122_115",
+   "mission": "122",
+   "speaker": "AREN",
+   "text": "That chamber was sealed generations ago."
+  },
+  {
+   "id": "A122_116",
+   "mission": "122",
+   "speaker": "PLAYER",
+   "text": "Then someone has been using it."
+  },
+  {
+   "id": "A122_117",
+   "mission": "122",
+   "speaker": "NOVA",
+   "text": "More precisely, someone has been waiting for the succession process to resume."
+  },
+  {
+   "id": "A122_118",
+   "mission": "122",
+   "speaker": "UNKNOWN AUTHORITY",
+   "text": "Review position restored."
+  },
+  {
+   "id": "A122_119",
+   "mission": "122",
+   "speaker": "UNKNOWN AUTHORITY",
+   "text": "Succession status unresolved."
+  },
+  {
+   "id": "A122_120",
+   "mission": "122",
+   "speaker": "UNKNOWN AUTHORITY",
+   "text": "Prepare the final candidate record."
+  },
+  {
+   "id": "A122_121",
+   "mission": "122",
+   "speaker": "UNKNOWN FIGURE",
+   "text": "Not yet."
   }
  ]
 }

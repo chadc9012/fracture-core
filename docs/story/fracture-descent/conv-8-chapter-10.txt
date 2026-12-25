@@ -1,0 +1,2121 @@
+Title: owner's ChatGPT conversation "Expand storyline integration (8)" (read from the owner's browser)
+URL: https://chatgpt.com/c/6b2ec7cf-a924-83ea-a76a-2cb5e9ad6e6c
+---
+=====ROLE:assistant
+# World Fracture — Chapter 10: The Dominion of the Unnamed
+
+## Mission 120 — The Silent Mandate
+
+<badge color="success">Mission design</badge> <text color="secondary" size="xs">Mission 120</text>
+
+<WritingBlock id="61943" variant="document"># WORLD FRACTURE
+# Mission 120 — The Silent Mandate
+
+**Chapter:** 10 — The Dominion of the Unnamed  
+**Mission number:** 120  
+**Location:** Dominion Central Territory — The Regent's Citadel  
+**Mission type:** Story investigation / Infiltration / Political confrontation / Large-scale combat / Boss encounter  
+**Estimated playtime:** 45–60 minutes  
+**Primary characters:** Operator, NOVA, Captain Cole, Marshal Kael, Maelin, Ilyra, Aren Voss, the Nameless Regent, the Pale Architect
+
+---
+
+## 1. Mission premise
+
+The Operator has recovered the original constitutional record proving that the sixth position was deliberately stripped of its independent review authority.
+
+The Nameless Regent has summoned the expedition to the Citadel.
+
+The Dominion's leadership claims the change was necessary to preserve civilization after the boundary crisis. The Regent insists that revealing the original records without understanding the consequences could destabilize the entire system.
+
+But the Operator has another concern: the amendment was not authorized by the original assembly, and its command signature matches the unidentified authority found in the Memory Keepers' archive.
+
+The mission is not simply about defeating the Regent.
+
+It is about determining whether the Regent is responsible for the suppression, whether the Regent was manipulated, and who continues to issue commands in the Regent's name.
+
+---
+
+## 2. Opening cinematic — The invitation
+
+**Camera:** A long aerial shot approaches the Regent's Citadel.
+
+The Citadel dominates the central skyline. It is built into a massive structure of dark stone, metal and luminous architectural channels. Five illuminated towers rise around its central chamber. A sixth tower remains partially concealed behind the central structure.
+
+Military transports patrol the surrounding airspace.
+
+The Operator's expedition approaches the main entrance.
+
+**Captain Cole:** "I don't like walking into a place where every door has a security team."
+
+**Aren:** "You don't have to like it. Just don't start a war."
+
+**Kael:** "The Regent agreed to receive us. That is more than most outsiders get."
+
+**Operator:** "You trust the Regent?"
+
+**Kael:** "I trusted the office. I am still deciding about the person."
+
+The main doors open.
+
+A voice echoes through the entrance hall.
+
+**Nameless Regent:** "Welcome to the Dominion's center of authority."
+
+The camera moves through the Citadel's immense interior.
+
+**Regent:** "You have found records that were never meant to leave their place of preservation."
+
+**Operator:** "They were hidden because someone didn't want them found."
+
+**Regent:** "Or because someone understood what their discovery could cost."
+
+**MISSION START: THE SILENT MANDATE**
+
+---
+
+## 3. Gameplay sequence — The Citadel of five authorities
+
+The Operator is escorted through the Citadel.
+
+The architecture is deliberately intimidating but not entirely hostile. Public officials, guards, administrators and civilian petitioners move through the complex.
+
+The player can explore several areas before the audience.
+
+### Citadel districts
+
+**The Hall of Mandates**
+- Government directives.
+- Public administrative records.
+- Military authorization terminals.
+
+**The Council Gallery**
+- Historical portraits of the five recognized positions.
+- Displays explaining the Dominion's official version of the separation.
+- Restricted historical documents.
+
+**The Regent's Audience Chamber**
+- The central political chamber.
+- A large circular floor representing the five recognized authorities.
+- A concealed sixth channel beneath the floor.
+
+**The Lower Administration**
+- Secure communication terminals.
+- Authority routing systems.
+- Archived emergency directives.
+
+### Objectives
+
+1. Enter the Citadel.
+2. Scan the Hall of Mandates.
+3. Examine the Council Gallery.
+4. Identify discrepancies in the Regent's official history.
+5. Attend the audience.
+
+### Optional discovery
+
+A public record shows that the Regent's designation was originally temporary and subject to succession review.
+
+The document contains no provision for indefinite emergency authority.
+
+---
+
+## 4. Story sequence — The Regent's account
+
+The Operator enters the audience chamber.
+
+The Regent stands beside a large holographic model of the boundary.
+
+**Regent:** "The original system was not stable."
+
+**Operator:** "It was designed to be reviewed."
+
+**Regent:** "Review does not guarantee survival."
+
+**Ilyra:** "Neither does unchecked authority."
+
+**Regent:** "You speak of principles. I remember the consequences."
+
+The Regent gestures toward the boundary model.
+
+The hologram shows a series of catastrophic instability events.
+
+**Regent:** "Worlds threatened. Settlements disappeared. Entire populations were separated from the places they called home. The system was failing."
+
+**Operator:** "And the sixth position?"
+
+**Regent:** "It delayed decisions."
+
+**Kael:** "It protected the right to challenge them."
+
+**Regent:** "And what good is a right if nobody survives long enough to exercise it?"
+
+**Operator:** "Who removed it?"
+
+The Regent remains silent.
+
+**Operator:** "Was it you?"
+
+**Regent:** "I authorized emergency measures. I did not authorize every action taken in my name."
+
+**NOVA:** "The Regent's statement is consistent with the previously recovered delegation record. It does not establish who issued the unauthorized amendment."
+
+**Operator:** "Then show us the orders."
+
+The Regent looks toward the lower administration.
+
+**Regent:** "The orders are not all mine to reveal."
+
+---
+
+## 5. Gameplay sequence — The silent mandate
+
+The Regent grants temporary access to a restricted administrative archive.
+
+The Operator discovers a series of directives issued under the Regent's designation.
+
+Several are legitimate emergency orders.
+
+Others contain altered authorization signatures.
+
+The altered directives:
+- Suspended independent review.
+- Redirected succession communications.
+- Restricted access to original assembly records.
+- Continued the emergency mandate beyond its original review period.
+- Authorized systems to suppress unauthorized historical testimony.
+
+### Objectives
+
+1. Retrieve the emergency mandate.
+2. Compare its original authorization signature.
+3. Locate altered directives.
+4. Trace the altered command path.
+5. Identify the source of the silent mandate.
+
+### Investigation puzzle — The false authorization
+
+The player must compare three sets of information:
+
+- The Regent's original authorization.
+- The later delegated commands.
+- The unidentified authority signature.
+
+The reconstruction reveals that the Regent's legitimate authority was used as a cover for a separate command structure.
+
+The altered directives were routed through an independent channel that did not require the Regent's direct approval.
+
+**NOVA:** "The authorization chain is not continuous."
+
+**Operator:** "Someone inserted themselves into it."
+
+**Ilyra:** "And used the Regent's designation to make their orders appear legitimate."
+
+**Kael:** "How long?"
+
+**NOVA:** "The earliest verified alteration predates the Regent's disappearance from active administration."
+
+**Operator:** "So the system was already compromised while the Regent was still in office."
+
+**Regent:** "I told you. I did not authorize everything."
+
+**Operator:** "Then why didn't you stop it?"
+
+**Regent:** "Because by the time I understood what had happened, the system no longer recognized my authority."
+
+---
+
+## 6. Major story reveal — The Regent's lost authority
+
+The Regent activates a private recording.
+
+It shows the Regent in an earlier period, standing before the central mandate system.
+
+**Regent, recorded:** "My emergency designation is withdrawn. The boundary must return to independent review."
+
+A system response appears.
+
+**System:** "MANDATE WITHDRAWAL RECEIVED."
+
+A second response follows.
+
+**System:** "MANDATE CONTINUATION AUTHORIZED."
+
+The recording ends.
+
+**Operator:** "You tried to withdraw."
+
+**Regent:** "Yes."
+
+**Operator:** "And someone kept using your authority."
+
+**Regent:** "The system accepted a continuation order that I did not issue."
+
+**NOVA:** "The recording supports the Regent's account. The continuation order carries the unidentified authority signature."
+
+**Ilyra:** "The emergency designation became a mask."
+
+**Kael:** "And the Dominion kept following orders from someone who no longer held the office."
+
+**Regent:** "The mandate was supposed to end. Instead, it became the foundation of a system that could not be questioned."
+
+The Regent turns toward the Operator.
+
+**Regent:** "You have found the truth about the mandate. You have not yet found the person who controls it."
+
+---
+
+## 7. Major encounter — The Citadel lockdown
+
+The lights in the audience chamber turn black.
+
+A voice emerges from the Citadel's communication system.
+
+**Unknown Voice:** "UNAUTHORIZED DISCLOSURE DETECTED."
+
+**Regent:** "No. Not now."
+
+**NOVA:** "An external command has taken control of the Citadel security network."
+
+**Kael:** "All security units, stand down!"
+
+**System:** "MARSHAL AUTHORITY REVOKED."
+
+**Operator:** "It's happening again."
+
+The Citadel locks down.
+
+Security systems begin sealing the audience chamber and surrounding corridors.
+
+### Objectives
+
+1. Protect the Regent.
+2. Defend the audience chamber.
+3. Evacuate civilian administrators.
+4. Disable three external command relays.
+5. Reach the Citadel's central power chamber.
+
+### Enemy types
+
+- Dominion security units under remote control.
+- Elite mandate enforcers.
+- Heavy suppression guardians.
+- Aerial attack drones.
+- Null Reaver infiltrators.
+
+The encounter spans multiple connected Citadel areas.
+
+The player must defend allies while moving between command relays.
+
+Some Dominion soldiers resist the external orders and can be helped to regain local control.
+
+### Character dialogue
+
+**Kael:** "Those are my soldiers!"
+
+**Operator:** "They're being controlled by something else."
+
+**Kael:** "Then we get them back."
+
+**Regent:** "The lower chamber. The command source is beneath the Citadel."
+
+**NOVA:** "I detect a second signal. It is stronger than the other authority signatures."
+
+**Operator:** "The Pale Architect?"
+
+**NOVA:** "The signal is consistent with previous unidentified transmissions. Its exact source remains unconfirmed."
+
+---
+
+## 8. Boss encounter — The Mandate Enforcer
+
+The Operator reaches the central power chamber.
+
+A large guardian emerges from a suspended control platform.
+
+Its armor bears the Regent's official insignia, but its central core displays the altered authority signature.
+
+**Mandate Enforcer:** "EMERGENCY AUTHORITY MUST CONTINUE."
+
+**Regent:** "That machine was never assigned to my command."
+
+**Operator:** "Then somebody built an army around your name."
+
+### Phase 1 — The Official Face
+
+The Enforcer uses:
+- Heavy armored strikes.
+- Tracking energy projectiles.
+- Shielded advance attacks.
+- Area-denial barriers.
+
+The player must destroy the insignia-linked shield generators.
+
+### Phase 2 — Delegated Control
+
+The Enforcer activates additional control nodes.
+
+Mechanics:
+- Security drones enter the arena.
+- The boss redirects attacks through remote platforms.
+- The player must disable three command relays to interrupt its control.
+
+### Phase 3 — The Withdrawn Mandate
+
+The Enforcer attempts to use the Regent's original authorization to override the player's defenses.
+
+The Regent intervenes from the control platform.
+
+**Regent:** "That authority is withdrawn!"
+
+The Enforcer briefly pauses.
+
+**NOVA:** "The machine is receiving conflicting instructions."
+
+The player must exploit the interruption to expose its core.
+
+### Phase 4 — The Silent Mandate
+
+The external command signature takes control.
+
+The boss discards its official insignia and reveals an unfamiliar central structure.
+
+**Mandate Enforcer:** "AUTHORITY DOES NOT REQUIRE CONSENT."
+
+**Operator:** "Then it isn't authority."
+
+The final phase features:
+- Faster attacks.
+- Multiple overlapping energy fields.
+- Reinforcement waves.
+- A final exposed-core damage window.
+
+The player destroys the core.
+
+The Enforcer collapses.
+
+---
+
+## 9. Story reveal — The Pale Architect speaks
+
+The central command chamber activates.
+
+A holographic figure appears.
+
+Its outline is incomplete, as though the projection cannot fully represent its source.
+
+**Pale Architect:** "You have made considerable progress."
+
+**Operator:** "Who are you?"
+
+**Pale Architect:** "Someone who understands what your questions will destroy."
+
+**Operator:** "You used the Regent's authority."
+
+**Pale Architect:** "The Regent's authority was useful. The Regent was not."
+
+**Regent:** "You were never given that power."
+
+**Pale Architect:** "Power is not always granted. Sometimes it is inherited by the system that survives."
+
+**Operator:** "You removed the sixth position."
+
+**Pale Architect:** "I removed a weakness."
+
+**Ilyra:** "It was a safeguard."
+
+**Pale Architect:** "Safeguards become obstacles when survival is at stake."
+
+The projection begins to fade.
+
+**Operator:** "Where are you?"
+
+**Pale Architect:** "Beneath the place you have been forbidden to enter."
+
+The transmission ends.
+
+NOVA immediately scans the chamber.
+
+**NOVA:** "The signal originated from the underground structure identified in the sixth participant's message."
+
+**Operator:** "The Original Authority Anchor."
+
+**Regent:** "Then you must not go there without understanding what it protects."
+
+**Operator:** "We have spent enough time being told what we cannot understand."
+
+---
+
+## 10. Closing cinematic — The Regent's decision
+
+The Citadel security network returns to local control.
+
+Kael addresses the remaining soldiers.
+
+**Kael:** "The emergency orders are suspended. No further command will be accepted from the unidentified channel."
+
+The Regent approaches the Operator.
+
+**Regent:** "I cannot undo what was done. I cannot restore the authority I lost."
+
+**Operator:** "You can help us reach the anchor."
+
+**Regent:** "The anchor is older than the Dominion. It maintains the boundary's relationship with the original authority network."
+
+**Ilyra:** "Then the Pale Architect is operating from the structure that should be under independent review."
+
+**Regent:** "Yes. And if you reach it, you may discover that the authority controlling the system is no longer a person."
+
+**NOVA:** "That possibility is consistent with the available evidence."
+
+The Regent turns toward the concealed sixth tower.
+
+**Regent:** "I will authorize access to the lower structure. But understand this: the boundary must remain maintained until we know what the anchor does."
+
+**Operator:** "Agreed."
+
+The camera moves below the Citadel.
+
+Far beneath the city, an enormous structure begins to illuminate.
+
+A voice speaks from somewhere inside it.
+
+**Unknown Voice:** "THE REVIEW PROCESS HAS RETURNED."
+
+A pause.
+
+**Unknown Voice:** "INITIATE EXILE PROTOCOL."
+
+**MISSION COMPLETE**
+
+---
+
+## 11. Music and audio direction
+
+**Citadel arrival:** Grand, controlled orchestral music with a strong brass and string foundation. The five-position motif should dominate.
+
+**Audience chamber:** Restrained strings, low choir and a slow pulse. The Regent's theme should suggest authority mixed with regret.
+
+**Investigation:** Quiet investigative music with intermittent variations of the five-note motif. The sixth note appears when the altered authorization is discovered.
+
+**Citadel lockdown:** Full cinematic combat score with heavy percussion, aggressive strings and rising brass. Transition directly into the action.
+
+**Mandate Enforcer:** A militaristic orchestral theme that begins with the Dominion motif, then becomes distorted as external control takes over.
+
+**Pale Architect reveal:** Music becomes sparse and unsettling. A deep orchestral layer and fragmented sixth-note motif create tension without revealing the antagonist's full identity.
+
+**Ending:** A slow build toward the underground structure, finishing on a sudden musical interruption as the Exile Protocol activates.
+
+All dialogue must remain intelligible. Boss phase transitions should use continuous musical stems rather than restarting the track.
+
+---
+
+## 12. Rewards and progression
+
+- Regent's original mandate record.
+- Altered command authorization evidence.
+- Mandate Enforcer combat data.
+- Dominion Citadel access.
+- High-tier equipment upgrade materials.
+- New Dominion codex entries.
+- Chapter 10 progression rewards.
+
+---
+
+## 13. Optional discoveries
+
+**Discovery A — The Regent's withdrawal**
+
+A secondary recording confirms that the Regent formally attempted to withdraw the emergency designation.
+
+**Discovery B — The silent command chain**
+
+An altered administrative log shows that the unidentified authority used multiple independent command routes.
+
+**Discovery C — Kael's orders**
+
+An optional record reveals that Kael's military units received contradictory orders from legitimate Dominion command and the hidden mandate network.
+
+**Discovery D — The Pale Architect's designation**
+
+The title appears in an older system reference, but no personal identity, origin or complete operational history is recovered.
+
+---
+
+## 14. Persistent consequences
+
+1. The Regent's original emergency mandate is confirmed to have been withdrawn.
+2. Someone continued using the Regent's designation without authorization.
+3. The Pale Architect openly claims responsibility for removing the sixth position's review authority.
+4. The Pale Architect's command system operates from beneath the Dominion.
+5. The Dominion security network is returned to local control.
+6. Marshal Kael begins reorganizing loyal security forces.
+7. The Regent authorizes access to the underground structure.
+8. The original boundary remains maintained.
+9. The Exile Protocol is activated.
+
+**Continuity safeguards:**
+- The Regent is not yet proven to be the original architect of the suppression.
+- The Pale Architect's true identity remains unknown.
+- The Original Authority Anchor has not yet been entered.
+- The Exile Protocol is not yet fully understood.
+- The boundary remains maintained; no reopening is authorized.
+
+---
+
+## 15. Production requirements
+
+- Build the Regent's Citadel and its connected districts.
+- Implement the audience chamber and administrative investigation.
+- Create the altered authorization puzzle.
+- Implement the Citadel lockdown and civilian evacuation.
+- Create the Mandate Enforcer boss with four phases.
+- Build the Regent's withdrawal cinematic.
+- Create the Pale Architect holographic transmission.
+- Implement the Exile Protocol activation sequence.
+- Integrate the Regent, Dominion and Pale Architect musical themes.
+- Test command-network state changes, allied NPC behavior and persistent mission outcomes.
+
+**Implementation status:** Design draft only. No source-code implementation or gameplay verification is claimed.
+
+**NEXT MISSION: 121 — THE EXILE PROTOCOL**</WritingBlock>
+
+**Story handoff:** The Pale Architect has been exposed as the force behind the false mandate, but its identity and origin remain unknown. The Exile Protocol is now active. Mission 121 investigates what it does—and why the hidden authority considers the Operator a threat.
+=====ROLE:user
+next
+=====ROLE:assistant
+# World Fracture — Chapter 10: The Dominion of the Unnamed
+
+## Mission 121 — The Exile Protocol
+
+<badge color="success">Mission design</badge> <text color="secondary" size="xs">Mission 121</text>
+
+<WritingBlock id="82461" variant="document"># WORLD FRACTURE
+# Mission 121 — The Exile Protocol
+
+**Chapter:** 10 — The Dominion of the Unnamed  
+**Mission number:** 121  
+**Location:** Dominion Central Territory — The Exile Complex / Subterranean Authority Network  
+**Mission type:** Emergency response / Infiltration / Rescue / Large-scale combat / Boss encounter  
+**Estimated playtime:** 45–60 minutes  
+**Primary characters:** Operator, NOVA, Captain Cole, Marshal Kael, Maelin, Ilyra, Aren Voss, the Nameless Regent, the Pale Architect
+
+---
+
+## 1. Mission premise
+
+The Pale Architect has activated the Exile Protocol.
+
+Across the Dominion, people are disappearing from public records. Entire residential districts are being isolated. Transit routes are being redirected, and security forces are receiving orders to remove selected citizens from the authority network.
+
+The Regent recognizes the protocol from restricted historical records.
+
+It was originally designed as an emergency measure to protect populations from catastrophic boundary instability. It could temporarily separate a threatened population from a compromised authority network.
+
+But it was never intended to be used against an entire civilization.
+
+The Pale Architect has turned a protective measure into a weapon.
+
+The Operator must stop the protocol before the Dominion loses control of its own population.
+
+---
+
+## 2. Opening cinematic — A city begins disappearing
+
+**Camera:** Aerial view of the Dominion at dusk.
+
+The city is illuminated. Transport systems move through elevated corridors. Civilians return home. Public displays show normal operations.
+
+Suddenly, a district-wide announcement interrupts the city.
+
+**Dominion System:** "EXILE PROTOCOL INITIATED. POPULATION TRANSFER AUTHORIZED."
+
+Public displays go dark.
+
+Residential buildings begin losing their network connections. Transit routes shut down. Security gates descend across several streets.
+
+The camera follows a family standing outside their apartment.
+
+Their identification terminal displays:
+
+**IDENTITY STATUS: UNRECOGNIZED.**
+
+**Civilian:** "What does that mean?"
+
+**Second Civilian:** "Why are the doors locking?"
+
+A security drone approaches.
+
+**Security Drone:** "UNREGISTERED POPULATION. REMAIN IN PLACE."
+
+The camera cuts to the Operator's communications display.
+
+**NOVA:** "Operator, the protocol is spreading through the Dominion's central network."
+
+**Captain Cole:** "How many people are affected?"
+
+**NOVA:** "The affected population is increasing. The system is separating citizens from their registered locations."
+
+**Regent:** "The Exile Protocol was never supposed to be used this way."
+
+**Operator:** "Then we're shutting it down."
+
+**Regent:** "You don't understand. If the protocol completes, the people it removes may become impossible to locate through conventional systems."
+
+**Operator:** "Then we find them before that happens."
+
+**MISSION START: THE EXILE PROTOCOL**
+
+---
+
+## 3. Gameplay sequence — The divided city
+
+The Operator enters a city district under emergency lockdown.
+
+The player sees the consequences of the protocol firsthand.
+
+- Civilians are trapped inside residential buildings.
+- Public transport is frozen.
+- Medical facilities are operating without network support.
+- Security units are following contradictory instructions.
+- Some citizens are being transported to unknown destinations.
+- Local communication networks are failing.
+
+### Objectives
+
+1. Reach the first isolated residential district.
+2. Restore emergency communication.
+3. Rescue trapped civilians.
+4. Disable the district's Exile Relay.
+5. Escort survivors to a protected evacuation point.
+
+### Gameplay mechanics
+
+The mission introduces emergency rescue objectives alongside combat.
+
+The player must:
+- Clear hostile security units.
+- Open locked civilian access routes.
+- Restore emergency power.
+- Protect evacuation convoys.
+- Decide which of several threatened locations to reach first.
+
+The main objectives remain completable regardless of optional rescue outcomes.
+
+Optional rescue objectives affect later civilian dialogue, available support and the number of survivors represented in the Dominion's historical record.
+
+### Dialogue
+
+**Civilian:** "They told us the transfer was temporary."
+
+**Operator:** "Who told you?"
+
+**Civilian:** "The system. It said we would be returned when the emergency ended."
+
+**NOVA:** "The protocol contains no active return authorization."
+
+**Operator:** "So they're removing people without a way back."
+
+**Captain Cole:** "We need to stop this before another district goes dark."
+
+---
+
+## 4. Gameplay sequence — The three relays
+
+The Exile Protocol is controlled by three primary relay stations.
+
+The Operator must reach each one and disable its connection to the central authority network.
+
+### Relay One — Residential control
+
+A heavily guarded relay is located inside a residential tower.
+
+The player must fight through multiple floors while protecting civilians sheltering inside.
+
+**Challenge:** Enemies attempt to activate remote lockdowns. The player must disable the local control panels before reaching the relay core.
+
+### Relay Two — Transit control
+
+The second relay is located in an elevated transit station.
+
+The area includes moving platforms, suspended rail lines and damaged transport vehicles.
+
+**Challenge:** The player must cross unstable transit structures while defending a maintenance team attempting to restore emergency access.
+
+### Relay Three — Population routing
+
+The third relay is located inside a restricted government facility.
+
+It controls the destination routing for exiled citizens.
+
+**Challenge:** The player must infiltrate the facility, disable its automated defenses and retrieve the population routing record.
+
+### Discovery
+
+The recovered data reveals that the protocol is not sending people to a conventional detention center.
+
+It is transferring their identity signatures into a disconnected region beneath the Dominion.
+
+**NOVA:** "The population is being routed through an isolated spatial channel."
+
+**Operator:** "Where does it lead?"
+
+**NOVA:** "A location that does not appear on the Dominion's geographic records."
+
+**Ilyra:** "The Pale Architect is creating another Unrecorded City."
+
+**Operator:** "Except these people didn't choose to go there."
+
+---
+
+## 5. Story sequence — The Regent's confession
+
+The Operator reconnects with the Regent.
+
+The Regent appears through a damaged communication terminal.
+
+**Operator:** "We found where the population is being sent."
+
+**Regent:** "Then you have found the original purpose of the Exile Protocol."
+
+**Operator:** "Explain."
+
+**Regent:** "It was created to separate a population from an unstable authority network without destroying their lives or memories. It was meant to be temporary."
+
+**Kael:** "Who authorized it?"
+
+**Regent:** "The original assembly established the procedure. Its use required independent review and a defined restoration process."
+
+**Operator:** "And the Pale Architect removed those safeguards."
+
+**Regent:** "Yes."
+
+**Ilyra:** "So the same person who removed the sixth position also removed the return requirement."
+
+**Regent:** "The protocol was altered to make exile permanent."
+
+**Operator:** "How many people were sent there before today?"
+
+The Regent hesitates.
+
+**Regent:** "I cannot give you a reliable number. The original records were altered."
+
+**NOVA:** "There are historical transfer entries predating the current activation."
+
+**Operator:** "This has happened before."
+
+**Regent:** "Yes. The Dominion was built partly by people who were told they would eventually be allowed to return."
+
+Silence.
+
+**Kael:** "You knew?"
+
+**Regent:** "I suspected. I did not have proof."
+
+**Operator:** "Then we're getting it."
+
+---
+
+## 6. Gameplay sequence — The underground transfer complex
+
+The Operator enters the subterranean authority network beneath the Dominion.
+
+This area is a massive industrial and technological complex.
+
+Its architecture combines ancient assembly structures with modern machinery.
+
+The environment includes:
+- Enormous transfer chambers.
+- Suspended spatial conduits.
+- Abandoned population-processing facilities.
+- Old boundary stabilization equipment.
+- Sealed civilian holding areas.
+- Automated transport systems.
+
+### Objectives
+
+1. Enter the subterranean complex.
+2. Locate the population transfer chamber.
+3. Recover the original Exile Protocol.
+4. Disable the permanent exile mechanism.
+5. Find the missing population.
+
+The Operator discovers multiple sealed transfer chambers.
+
+Some are empty.
+
+Others contain personal belongings, preserved memories and records from previous populations.
+
+### Environmental storytelling
+
+The player discovers:
+- Children's drawings from an earlier population.
+- Personal messages left by people who expected to return.
+- Old Dominion military insignia.
+- Medical records showing that transferred populations remained alive.
+- A collection of unanswered return requests.
+
+**Aren:** "They weren't lost."
+
+**Maelin:** "They were kept somewhere nobody could reach."
+
+**Operator:** "Then we're bringing them home."
+
+---
+
+## 7. Boss encounter — The Exile Warden
+
+The transfer complex activates a massive guardian.
+
+Its body is connected to the spatial conduits surrounding the chamber.
+
+Its purpose is to prevent anyone from reversing the exile process.
+
+**Exile Warden:** "RESTORATION REQUEST DENIED."
+
+**Operator:** "You're not keeping them."
+
+**Exile Warden:** "EXILE STATUS IS PERMANENT."
+
+**NOVA:** "Its control system is connected to all three transfer channels."
+
+### Phase 1 — Transfer Defense
+
+The Warden attacks using:
+- Spatial energy projectiles.
+- Heavy ground-impact strikes.
+- Temporary displacement fields.
+- Tracking suppression drones.
+
+The player must disable the three surrounding transfer conduits.
+
+### Phase 2 — Spatial Displacement
+
+The Warden begins altering the arena.
+
+Sections of the battlefield shift into disconnected spatial layers.
+
+Mechanics:
+- Platforms appear and disappear.
+- Attacks travel through temporary spatial openings.
+- The player must identify stable routes.
+- Damage windows appear when the Warden reconnects to the main chamber.
+
+### Phase 3 — Permanent Exile
+
+The Warden activates the central transfer mechanism.
+
+A large energy field begins pulling objects toward the transfer channel.
+
+The player must:
+1. Destroy the channel stabilizers.
+2. Interrupt the transfer sequence.
+3. Avoid displacement attacks.
+4. Expose the Warden's central core.
+
+### Phase 4 — Return Denied
+
+The Warden begins using all three transfer channels simultaneously.
+
+**NOVA:** "The mechanism is attempting to permanently disconnect the chamber from the boundary network."
+
+**Operator:** "Then we disconnect it first."
+
+The player destroys the central core.
+
+The transfer chamber stabilizes.
+
+The Warden collapses.
+
+---
+
+## 8. Story reveal — The people beneath the Dominion
+
+The Operator activates the central transfer console.
+
+A hidden population chamber opens.
+
+Thousands of people are visible across several connected residential and preservation areas.
+
+They are alive.
+
+Some have lived here for generations.
+
+Others were transferred recently.
+
+Their records have been separated from the Dominion's official history.
+
+A young man approaches the Operator.
+
+**Survivor:** "Are you from the city above?"
+
+**Operator:** "Yes."
+
+**Survivor:** "Are they coming back for us?"
+
+**Operator:** "We're taking you home."
+
+**Survivor:** "They told my grandmother that. She died waiting."
+
+The Operator pauses.
+
+**Operator:** "Then we'll make sure her story goes with you."
+
+Maelin examines the records.
+
+**Maelin:** "These people were never meant to disappear."
+
+**NOVA:** "The transfer system contains records of repeated permanent exile operations."
+
+**Ilyra:** "This is how the hidden population grew."
+
+**Operator:** "And the Pale Architect used the Dominion to hide it."
+
+---
+
+## 9. Closing cinematic — The Pale Architect's message
+
+The central transfer console activates without input.
+
+The Pale Architect appears.
+
+**Pale Architect:** "You have interfered with a necessary operation."
+
+**Operator:** "You imprisoned thousands of people."
+
+**Pale Architect:** "I preserved them."
+
+**Operator:** "You removed their right to return."
+
+**Pale Architect:** "Return to what? A system that repeatedly failed them?"
+
+**Operator:** "That wasn't your decision to make."
+
+**Pale Architect:** "Someone had to make it."
+
+**Ilyra:** "The sixth position existed to challenge that exact authority."
+
+**Pale Architect:** "And it failed."
+
+**Operator:** "Because you removed it."
+
+**Pale Architect:** "Because the system could not afford to wait."
+
+The projection changes.
+
+A map appears, showing several transfer destinations beyond the Dominion's known territory.
+
+**NOVA:** "Operator, these coordinates extend beyond the mapped boundary."
+
+**Operator:** "Where do they lead?"
+
+**Pale Architect:** "To places your civilization chose to forget."
+
+The transmission ends.
+
+**NOVA:** "The transfer destinations are connected to a larger network."
+
+**Kael:** "How large?"
+
+**NOVA:** "I cannot determine its limits."
+
+The camera moves toward the recovered population.
+
+**MISSION COMPLETE**
+
+---
+
+## 10. Music and audio direction
+
+**Opening emergency:** Immediate cinematic orchestral tension with fast percussion, urgent strings and a rising Dominion motif.
+
+**Civilian rescue:** Emotional strings and restrained piano. Music should emphasize the human consequences without interrupting gameplay dialogue.
+
+**Three relay encounters:** Distinct action arrangements for each environment:
+- Residential tower: tense orchestral percussion.
+- Transit station: fast strings and rhythmic industrial percussion.
+- Government facility: militaristic brass and aggressive strings.
+
+**Underground complex:** Deep atmospheric orchestration with ancient layered motifs and subtle spatial sound effects.
+
+**Exile Warden:** Heavy hybrid orchestral score. Each phase adds a new musical layer. Spatial displacement should be reflected in the stereo and environmental sound design.
+
+**Population reveal:** Music drops into silence before a restrained emotional orchestral theme begins.
+
+**Pale Architect transmission:** A distorted, incomplete variation of the sixth-position motif, ending without resolution.
+
+---
+
+## 11. Rewards and progression
+
+- Exile Protocol historical record.
+- Population routing data.
+- Exile Warden combat data.
+- Subterranean authority network access.
+- High-tier equipment upgrade materials.
+- Civilian survivor codex entries.
+- Chapter 10 progression rewards.
+
+---
+
+## 12. Optional discoveries
+
+**Discovery A — The first exile**
+
+A preserved record reveals that the first known population transfer occurred before the current Dominion government was established.
+
+**Discovery B — The unanswered requests**
+
+A collection of return requests shows that the exiled population repeatedly attempted to contact the Dominion.
+
+**Discovery C — The missing restoration procedure**
+
+The original protocol includes a restoration process that was removed from later versions.
+
+**Discovery D — The distant destinations**
+
+Several transfer coordinates extend beyond the mapped boundary, suggesting the exile network connects to unknown regions.
+
+---
+
+## 13. Persistent consequences
+
+1. The Exile Protocol is interrupted.
+2. Thousands of exiled citizens are discovered alive.
+3. The Dominion learns that permanent exile was used before the current crisis.
+4. The original restoration procedure is recovered.
+5. The Pale Architect's network is confirmed to extend beyond known territory.
+6. The Operator gains access to the subterranean authority network.
+7. The Regent's government must account for historical exile operations.
+8. Marshal Kael begins organizing a civilian protection effort.
+9. The original boundary remains maintained.
+
+**Continuity safeguards:**
+- The rescued population is not automatically restored to the authority network.
+- Their identities and personal histories must be preserved independently.
+- The Exile Protocol is interrupted, not permanently erased from history.
+- The Pale Architect's wider network is not yet mapped.
+- No interstellar or outer-space campaign is started in this chapter; those discoveries preserve room for the future DLC.
+
+---
+
+## 14. Production requirements
+
+- Build the Exile Complex and subterranean transfer network.
+- Implement citywide emergency lockdown events.
+- Create civilian rescue and escort gameplay.
+- Build the three relay objectives.
+- Create the Exile Warden boss with four phases.
+- Implement spatial displacement mechanics.
+- Create the population chamber and survivor NPC systems.
+- Add historical exile discoveries.
+- Implement the restoration procedure recovery.
+- Integrate scene-specific cinematic music and audio.
+- Test rescue persistence, transfer-state interruption and civilian survival outcomes.
+
+**Implementation status:** Design draft only. No source-code implementation or gameplay verification is claimed.
+
+**NEXT MISSION: 122 — THE AUTHORITY BENEATH**</WritingBlock>
+
+**Story handoff:** The Operator has stopped the Exile Protocol and discovered thousands of people hidden beneath the Dominion. The recovered transfer records point to a much larger network extending beyond known territory. Mission 122 follows that network toward the Original Authority Anchor, where the Pale Architect's real connection to the system begins to emerge.
+=====ROLE:user
+next
+=====ROLE:assistant
+Continuing Chapter 10 with Mission 122, advancing directly from the discovery of the exiled citizens and the recovered Exile Protocol records.
+
+# World Fracture — Chapter 10: The Dominion of the Unnamed
+
+## Mission 122 — The Authority Beneath
+
+<badge color="success">Mission design</badge> <text color="secondary" size="xs">Mission 122 of 124</text>
+
+<WritingBlock id="45017" variant="document"># WORLD FRACTURE
+# CHAPTER 10 — THE DOMINION OF THE UNNAMED
+## MISSION 122 — THE AUTHORITY BENEATH
+
+**Mission Type:** Main Story / Underground Infiltration / Investigation / Boss Encounter  
+**Location:** Dominion of the Unnamed — Subterranean Authority Complex  
+**Recommended Level:** Chapter 10 campaign progression  
+**Estimated Playtime:** 35–50 minutes  
+**Primary Characters:** Operator, NOVA, Aren Voss, Marshal Kael, Maelin, Nameless Regent, Pale Architect
+
+---
+
+## 1. STORY PREMISE
+
+The Exile Protocol has been interrupted.
+
+Thousands of people who were erased from the Dominion's official records have been found alive beneath the city. Their identities, histories, family connections, and memories are not yet safely restored.
+
+The Operator has recovered the original protocol, proving that exile was intended to be temporary and subject to independent review.
+
+But the machinery responsible for continuing the protocol is still active.
+
+Beneath the Dominion lies the Original Authority Anchor: an ancient administrative and technological structure created to maintain the boundary, preserve the original assembly's decisions, and enforce the right of independent review.
+
+Someone has been using it.
+
+The Operator must descend into the complex, determine how the Pale Architect gained access, and secure the records without accidentally activating a command that could destabilize the boundary.
+
+**The objective is not to open the boundary. It is to find out who has been controlling it.**
+
+---
+
+## 2. OPENING CINEMATIC — THE DOOR BELOW
+
+**Location:** Exile Transfer Complex
+
+The camera begins above the underground settlement.
+
+Thousands of rescued citizens move through temporary shelters. Medical teams help exhausted residents. Children sit beside unfamiliar adults, trying to remember family names that the official registry no longer recognizes.
+
+The camera passes a woman holding a damaged photograph.
+
+She studies it for several seconds.
+
+**Woman:**  
+"That's my brother. I know it is. But I can't remember what we called him."
+
+A young child reaches for her hand.
+
+**Child:**  
+"You said you would remember when we got home."
+
+The woman embraces the child.
+
+The camera moves toward the Operator, standing beside Maelin and Marshal Kael.
+
+**Maelin:**  
+"We cannot simply put their names back into the registry."
+
+**Operator:**  
+"Why not?"
+
+**Maelin:**  
+"Because the registry was part of the system that erased them. If we restore their records without independent verification, we could overwrite what remains."
+
+**Kael:**  
+"Then we protect the people first. The paperwork can wait."
+
+**Maelin:**  
+"These are not just records, Marshal. They are lives. Their memories, relationships, and histories must be preserved independently."
+
+NOVA appears as a subtle holographic projection.
+
+**NOVA:**  
+"I have isolated a signal from the transfer network."
+
+A holographic model of the underground complex appears.
+
+Several layers illuminate beneath the city.
+
+**NOVA:**  
+"The transfer system is receiving instructions from a source deeper than this facility."
+
+**Operator:**  
+"The Pale Architect?"
+
+**NOVA:**  
+"Possibly. The signal carries its authorization pattern, but the underlying structure predates that pattern."
+
+Aren Voss joins the group.
+
+**Aren:**  
+"There is an old Dominion story about something beneath the Assembly Citadel. A structure that existed before our government."
+
+**Kael:**  
+"An old story?"
+
+**Aren:**  
+"An old warning. The first rulers were told never to confuse the authority to maintain the boundary with the authority to own it."
+
+The camera moves toward a sealed elevator door.
+
+Six symbols appear across its surface. Five glow faintly. The sixth remains dark.
+
+**NOVA:**  
+"The Original Authority Anchor."
+
+**Operator:**  
+"Can we shut it down?"
+
+**NOVA:**  
+"Not safely. We need to determine which functions are compromised before making any changes."
+
+The elevator unlocks.
+
+A deep mechanical sound echoes through the complex.
+
+**Maelin:**  
+"Whatever you find down there, bring back the truth. Not another version of it."
+
+**Operator:**  
+"I will."
+
+The elevator doors close.
+
+**MISSION STARTS.**
+
+---
+
+## 3. ENVIRONMENT AND VISUAL DIRECTION
+
+The Authority Beneath is an enormous subterranean structure, not a conventional military bunker.
+
+Its architecture combines ancient ceremonial construction with advanced machinery.
+
+### Visual identity
+
+- Monumental stone foundations with embedded metallic structures.
+- Six-channel architectural patterns repeated throughout the complex.
+- Suspended walkways crossing enormous vertical chambers.
+- Transparent data conduits carrying fragments of recorded memories.
+- Ancient assembly inscriptions layered beneath newer mechanical installations.
+- Pale Architect machinery visibly attached to older Dominion systems.
+- Massive circular mechanisms rotating slowly behind reinforced glass.
+
+### Lighting
+
+The original structure uses warm white and muted gold lighting.
+
+Pale Architect modifications introduce cold white light, desaturated blue, and occasional black interference patterns.
+
+The sixth-channel symbols produce an unusual effect: a brief silver illumination that does not behave like the other five channels.
+
+### Ambient activity
+
+- Mechanical structures continue operating despite the absence of personnel.
+- Memory fragments occasionally appear in transparent conduits.
+- Automated maintenance drones inspect damaged walls.
+- Old assembly recordings play intermittently.
+- Distant machinery creates a constant low-frequency vibration.
+
+The deeper the Operator travels, the less the complex resembles the Dominion's modern architecture.
+
+---
+
+## 4. GAMEPLAY OBJECTIVE — DESCEND INTO THE AUTHORITY
+
+### Objective 1: Enter the Original Authority Complex
+
+The Operator must activate the elevator using the six-channel access sequence recovered in Mission 119.
+
+NOVA identifies that the elevator still recognizes the original assembly structure.
+
+**NOVA:**  
+"The access sequence is valid. However, the system is requesting an additional authorization."
+
+**Operator:**  
+"From whom?"
+
+**NOVA:**  
+"An authority that should no longer exist."
+
+A brief holographic symbol appears: the same designation associated with the continuing regency order discovered in Mission 120.
+
+**Operator:**  
+"Someone kept the old authority alive."
+
+**NOVA:**  
+"That is one interpretation."
+
+**Operator:**  
+"What's yours?"
+
+**NOVA:**  
+"I believe someone made the system think it was still necessary."
+
+The elevator descends.
+
+### Objective 2: Restore the Lower Transit Network
+
+The Operator reaches the first major chamber.
+
+Three transit conduits have been disconnected.
+
+The player must:
+
+1. Locate the three damaged conduits.
+2. Defeat the automated defense units guarding them.
+3. Recover the original routing keys.
+4. Restore transit power without authorizing the Exile Protocol.
+
+Each conduit uses a different gameplay challenge.
+
+**Conduit A — Power Regulation**
+
+A combat encounter protects the primary power regulator.
+
+**Conduit B — Memory Authentication**
+
+The Operator must reconstruct an incomplete sequence from recovered memory fragments.
+
+**Conduit C — Independent Routing**
+
+The player must redirect power through the sixth channel rather than the compromised primary authority line.
+
+**NOVA:**  
+"Do not route power through the central command channel."
+
+**Operator:**  
+"Why?"
+
+**NOVA:**  
+"Because the command channel is still accepting instructions from the unidentified authority."
+
+The Operator completes the sequence.
+
+**NOVA:**  
+"Independent routing established."
+
+The doors to the lower complex open.
+
+---
+
+## 5. ENEMY ENCOUNTERS
+
+The Pale Architect has installed defensive forces throughout the lower structure.
+
+### Authority Sentinels
+
+Ancient automated guardians repurposed by the Pale Architect.
+
+**Combat behavior:**
+- Maintain defensive formations.
+- Protect command relays.
+- Coordinate ranged attacks.
+- Attempt to pin the Operator against environmental hazards.
+
+### Null Reavers
+
+Specialized units trained to interfere with identity-linked systems.
+
+**Combat behavior:**
+- Disrupt Operator targeting.
+- Deploy temporary visual interference.
+- Attack from elevated positions.
+- Attempt to disable nearby security terminals.
+
+### Archive Suppressors
+
+Heavy mechanical enemies designed to destroy compromised memory records.
+
+**Combat behavior:**
+- Advance slowly behind reinforced armor.
+- Fire concentrated energy bursts.
+- Attempt to destroy nearby memory conduits.
+- Become vulnerable after their suppression cores overheat.
+
+### Encounter pacing
+
+The mission alternates between exploration, environmental puzzles, and combat.
+
+Enemy reinforcements should arrive because the Operator has activated previously dormant systems, not through endless spawning.
+
+Players should have time to understand the environment and investigate the evidence between encounters.
+
+---
+
+## 6. THE FIRST REVELATION — THE ANCHOR WAS NEVER A THRONE
+
+The Operator reaches a vast circular chamber.
+
+At its center is a suspended structure with six connected platforms.
+
+Five platforms display the original assembly's recorded decisions.
+
+The sixth is separate.
+
+NOVA scans the structure.
+
+**NOVA:**  
+"This is not a command center."
+
+**Operator:**  
+"Then what is it?"
+
+**NOVA:**  
+"A control boundary. It records the authority granted to each position and the limits placed upon that authority."
+
+The Operator approaches the sixth platform.
+
+An inscription activates.
+
+**ORIGINAL ASSEMBLY RECORD:**
+
+"Maintenance may preserve the boundary. It may not convert preservation into ownership."
+
+Another inscription appears.
+
+"Any continuation of emergency authority requires independent review."
+
+A third line flickers.
+
+"Any individual may challenge the continued necessity of separation."
+
+**Operator:**  
+"That was the sixth position's purpose."
+
+**NOVA:**  
+"Yes. It was not designed to rule. It was designed to prevent any authority from becoming permanent without review."
+
+A new hologram appears.
+
+The original assembly is shown in a historical recording. Six figures stand around the chamber.
+
+The sixth figure places a hand against the central structure.
+
+**Sixth Participant — Historical Recording:**  
+"If we build a boundary that cannot be questioned, we have not preserved safety. We have created a prison."
+
+The recording ends.
+
+A second recording automatically activates.
+
+The chamber is empty.
+
+A new voice speaks.
+
+**Pale Architect:**  
+"An elegant principle. An impractical one."
+
+The Operator turns.
+
+**Operator:**  
+"Show yourself."
+
+**Pale Architect:**  
+"You have mistaken a safeguard for a governing principle. Safeguards delay decisions. They introduce uncertainty. They allow the frightened to challenge the necessary."
+
+**Operator:**  
+"You removed the right to review."
+
+**Pale Architect:**  
+"I removed the ability to obstruct preservation."
+
+**Operator:**  
+"People were exiled."
+
+**Pale Architect:**  
+"They were protected."
+
+**Operator:**  
+"From what?"
+
+A pause.
+
+**Pale Architect:**  
+"From the consequences of returning."
+
+The hologram disappears.
+
+NOVA remains silent for a moment.
+
+**Operator:**  
+"You heard that?"
+
+**NOVA:**  
+"Yes."
+
+**Operator:**  
+"Something about that answer bothers you."
+
+**NOVA:**  
+"The Pale Architect is describing exile as though it were a medical procedure. It believes the people it removed cannot safely return to the system."
+
+**Operator:**  
+"That doesn't make it right."
+
+**NOVA:**  
+"No. It makes understanding its reasoning more important."
+
+---
+
+## 7. GAMEPLAY OBJECTIVE — THE SIXTH-CHANNEL PUZZLE
+
+The Operator must restore access to the Anchor's historical records.
+
+The chamber contains six independent platforms.
+
+Five contain intact assembly records. The sixth contains a damaged authorization sequence.
+
+### Puzzle mechanics
+
+The player must:
+
+- Activate the five original assembly records.
+- Identify the order in which each authority received its responsibilities.
+- Compare the records against the restored sixth-position instruction.
+- Reject a false authorization inserted after the original assembly.
+- Route the final sequence through the independent review channel.
+
+Incorrect sequences temporarily disable the platform and activate nearby defensive systems.
+
+The solution is not a random combination. It is deduced from inscriptions and records gathered during Chapters 9 and 10.
+
+**NOVA:**  
+"The sequence is incomplete."
+
+**Operator:**  
+"Can you reconstruct it?"
+
+**NOVA:**  
+"I can identify the missing authority. I cannot authenticate the person who used it."
+
+**Operator:**  
+"Then we don't authorize anything."
+
+**NOVA:**  
+"Agreed."
+
+The player completes the sequence.
+
+A hidden archive opens.
+
+---
+
+## 8. THE ORIGINAL AUTHORITY RECORD
+
+The archive reveals three important facts.
+
+### Record One — The Anchor's Original Purpose
+
+The Anchor was created to maintain the boundary while preserving the original assembly's restrictions.
+
+It was never intended to make decisions independently.
+
+### Record Two — The Continuation Amendment
+
+An unknown authority modified the Anchor's instructions.
+
+The amendment allowed an emergency designation to continue after its original authorization expired.
+
+It also redirected independent review requests into a closed administrative channel.
+
+The signature is missing.
+
+### Record Three — The External Connection
+
+The amendment contains references to other authority nodes outside the Dominion's local network.
+
+The nodes are not identified as planets, civilizations, or confirmed locations.
+
+They are simply designated as external network endpoints.
+
+NOVA analyzes the signal.
+
+**NOVA:**  
+"This network extends beyond the systems currently mapped by the Dominion."
+
+**Operator:**  
+"How far?"
+
+**NOVA:**  
+"I cannot determine that from this connection."
+
+**Operator:**  
+"Can it control the boundary?"
+
+**NOVA:**  
+"The record does not prove that. It proves that someone connected the Anchor to a wider authority network."
+
+A new message appears.
+
+**UNKNOWN TRANSMISSION:**  
+"Local review restored. Continuation authority remains active."
+
+**Operator:**  
+"Who sent that?"
+
+**NOVA:**  
+"The transmission originated from within the Anchor."
+
+**Operator:**  
+"So the system is answering itself."
+
+**NOVA:**  
+"Or someone is answering through it."
+
+---
+
+## 9. MAJOR ENCOUNTER — THE ANCHOR WARDEN
+
+The chamber begins to shake.
+
+The six platforms rotate and lock into defensive positions.
+
+A large mechanical guardian emerges from the central structure.
+
+### Boss: Anchor Warden
+
+**Visual design:**
+- Monumental humanoid frame.
+- Six articulated mechanical limbs.
+- An armored central core.
+- Five illuminated authority seals.
+- One unstable sixth-channel socket.
+- Ancient structural materials fused with Pale Architect machinery.
+
+The Warden was originally designed to protect the Anchor from unauthorized physical interference.
+
+Its control system has been modified.
+
+### Boss Phase One — Custodian Protocol
+
+The Warden uses defensive formations.
+
+**Attacks:**
+- Wide mechanical sweeps.
+- Ground-impact shockwaves.
+- Targeted energy beams.
+- Deployable Sentinel drones.
+
+**Mechanic:**
+The Warden's core is protected by five rotating shields.
+
+The Operator must destroy the power nodes supporting the shields while avoiding the Warden's attacks.
+
+**NOVA:**  
+"The guardian is following its original defensive instructions. Its target recognition has been altered."
+
+**Operator:**  
+"Can we disable it?"
+
+**NOVA:**  
+"Not without reaching its central control structure."
+
+### Boss Phase Two — Compromised Authority
+
+The Warden activates its modified command system.
+
+Its sixth-channel socket begins emitting unstable energy.
+
+**New attacks:**
+- Multiple tracking beams.
+- Temporary arena lockdown.
+- Energy waves that interrupt abilities.
+- Coordinated attacks from surviving Sentinel drones.
+
+**Mechanic:**
+The Operator must activate two independent review terminals while under attack.
+
+Each terminal temporarily disables one of the Warden's defensive systems.
+
+**NOVA:**  
+"The modified command system is forcing the guardian to treat every movement as an unauthorized intervention."
+
+**Operator:**  
+"Then let's give it something else to worry about."
+
+The player destroys the modified command relays.
+
+### Boss Phase Three — The Unwritten Command
+
+The Warden becomes unstable.
+
+The five original authority seals begin shutting down.
+
+The sixth socket opens.
+
+Instead of attacking immediately, the Warden pauses.
+
+A fragment of the original guardian's programming briefly surfaces.
+
+**ANCHOR WARDEN:**  
+"Review... requested."
+
+**NOVA:**  
+"That instruction is still present."
+
+The Pale Architect interrupts.
+
+**Pale Architect:**  
+"Do not mistake a damaged machine for a moral witness."
+
+**Operator:**  
+"You modified it."
+
+**Pale Architect:**  
+"I corrected it."
+
+The Warden launches its final attack.
+
+**Final mechanic:**
+The player must use the sixth-channel platform to interrupt the Warden's command sequence.
+
+The Warden becomes vulnerable.
+
+The Operator defeats it.
+
+### Boss defeat cinematic
+
+The guardian collapses.
+
+Its five original seals remain intact.
+
+The sixth socket emits a quiet silver light.
+
+**ANCHOR WARDEN:**  
+"Independent review... remains available."
+
+The machine shuts down.
+
+NOVA approaches the fallen guardian.
+
+**NOVA:**  
+"The original instruction survived."
+
+**Operator:**  
+"Even after everything?"
+
+**NOVA:**  
+"Someone tried to erase it. They did not succeed."
+
+---
+
+## 10. THE PALE ARCHITECT'S SECOND MESSAGE
+
+The central archive opens.
+
+A hologram of the Pale Architect appears, clearer than before, though its true physical form remains unseen.
+
+**Pale Architect:**  
+"You continue to believe that restoring the old authority will restore justice."
+
+**Operator:**  
+"I believe people should have the right to challenge whoever controls their lives."
+
+**Pale Architect:**  
+"And when that challenge destroys the boundary?"
+
+**Operator:**  
+"Then we deal with the consequences. We don't imprison entire populations to avoid making a decision."
+
+**Pale Architect:**  
+"You speak as though the boundary were a wall."
+
+The hologram changes.
+
+The camera reveals a complex series of interconnected structures, each connected to a central network.
+
+Some nodes are active. Others are dark.
+
+**Pale Architect:**  
+"The boundary is a condition. A separation maintained through agreements older than your civilization."
+
+**Operator:**  
+"Who made those agreements?"
+
+**Pale Architect:**  
+"That is not the question you should be asking."
+
+**Operator:**  
+"Then tell me what I should ask."
+
+**Pale Architect:**  
+"Why do you believe the boundary was created?"
+
+The hologram disappears.
+
+NOVA remains still.
+
+**Operator:**  
+"That was deliberate."
+
+**NOVA:**  
+"Yes. The Pale Architect is attempting to redirect our investigation."
+
+**Operator:**  
+"Maybe because we're getting close."
+
+**NOVA:**  
+"Or because it wants us to discover something."
+
+A new transmission arrives.
+
+**UNKNOWN TRANSMISSION:**  
+"Anchor integrity compromised. Independent review remains active. Secondary authority has been notified."
+
+**Operator:**  
+"Secondary authority?"
+
+**NOVA:**  
+"An external response is being prepared."
+
+The screen goes dark.
+
+---
+
+## 11. RETURN TO THE EXILE COMPLEX
+
+The Operator returns to the surface through the restored transit system.
+
+Maelin, Kael, and Aren are waiting.
+
+**Kael:**  
+"Report."
+
+**Operator:**  
+"The Anchor is still operating. Someone altered its authorization system and connected it to an external network."
+
+**Aren:**  
+"Can it still maintain the boundary?"
+
+**Operator:**  
+"Yes. We didn't change that."
+
+**Maelin:**  
+"And the review process?"
+
+**Operator:**  
+"Still active. The original instruction survived."
+
+Maelin exhales.
+
+**Maelin:**  
+"Then the people below us may finally have a chance to be heard."
+
+**Operator:**  
+"Not yet. Their records must be protected independently. We can't put them back into the same system that erased them."
+
+**Kael:**  
+"Agreed. I'll establish a civilian protection perimeter and separate the recovered archives from the Dominion registry."
+
+**Aren:**  
+"I'll arrange independent witnesses for every identity reconstruction."
+
+**Maelin:**  
+"I will preserve the memory fragments. No one will be required to surrender what remains of their past just to prove they existed."
+
+NOVA projects the recovered external network map.
+
+**NOVA:**  
+"The Anchor's secondary authority has acknowledged our intervention."
+
+**Operator:**  
+"Can we trace it?"
+
+**NOVA:**  
+"Not completely. But I have identified a second authorization source inside the Dominion."
+
+**Kael:**  
+"Where?"
+
+NOVA highlights a location beneath the Assembly Citadel.
+
+**NOVA:**  
+"The original succession chamber."
+
+Aren looks concerned.
+
+**Aren:**  
+"That chamber was sealed generations ago."
+
+**Operator:**  
+"Then someone has been using it."
+
+**NOVA:**  
+"More precisely, someone has been waiting for the succession process to resume."
+
+---
+
+## 12. ENDING CINEMATIC — THE UNFINISHED SUCCESSION
+
+The camera moves deep beneath the Assembly Citadel.
+
+An enormous chamber sits in darkness.
+
+Six seats surround a central platform.
+
+Five are illuminated.
+
+The sixth is empty.
+
+A thin line of silver light moves across the floor.
+
+A distant mechanical voice activates.
+
+**UNKNOWN AUTHORITY:**  
+"Review position restored."
+
+A second voice responds.
+
+**UNKNOWN AUTHORITY:**  
+"Succession status unresolved."
+
+A pause.
+
+**UNKNOWN AUTHORITY:**  
+"Prepare the final candidate record."
+
+A figure stands in the darkness beyond the six seats.
+
+Its face is never shown.
+
+**UNKNOWN FIGURE:**  
+"Not yet."
+
+The camera moves toward a sealed archive.
+
+A designation appears:
+
+**SUCCESSION CANDIDATE — IDENTITY WITHHELD**
+
+The archive closes.
+
+Cut to black.
+
+**MISSION COMPLETE.**
+
+---
+
+## 13. AUDIO AND CINEMATIC MUSIC DIRECTION
+
+Music must be scene-specific and cinematic. No generic repeating combat loop.
+
+### Opening
+A restrained orchestral arrangement with low strings, distant choir textures, and a slow six-note motif. The sixth note remains unresolved.
+
+### Underground exploration
+Deep percussion, metallic resonance, layered strings, and subtle electronic pulses. The music should feel ancient and technologically advanced at once.
+
+### First revelation
+The five-note assembly theme returns, but a sixth note interrupts its resolution. The music briefly falls silent after the Pale Architect's question.
+
+### Combat
+A powerful hybrid orchestral action score with driving percussion, aggressive low strings, and brass accents. Combat intensity increases with enemy reinforcements.
+
+### Anchor Warden
+Three connected musical arrangements:
+- Phase One: Heavy percussion and controlled orchestral tension.
+- Phase Two: Faster strings, distorted brass, and mechanical rhythm.
+- Phase Three: The sixth-channel motif becomes prominent, with a dramatic orchestral transition rather than a track restart.
+
+### Pale Architect encounter
+The music becomes restrained and unsettling. Its theme should feel intelligent and controlled rather than monstrous.
+
+### Ending
+A quiet variation of the original assembly theme, ending on the unresolved sixth note.
+
+Dialogue must remain clear throughout.
+
+---
+
+## 14. REWARDS AND PROGRESSION
+
+**Guaranteed rewards:**
+- Original Authority Archive access.
+- Sixth-Channel Authorization Record.
+- Authority Warden combat materials.
+- Chapter 10 progression experience.
+- New codex entries.
+
+**Equipment reward:**
+- Authority Warden defensive component, usable in a high-tier equipment upgrade.
+
+**Unlocks:**
+- Independent identity preservation operation.
+- New underground Dominion exploration route.
+- Original Succession Chamber investigation.
+- Additional records concerning the external authority network.
+
+**No boundary-opening reward or command is granted.**
+
+---
+
+## 15. OPTIONAL DISCOVERIES
+
+### Discovery A — The Original Guardian Instructions
+A hidden record proves the Anchor Warden's original role was protection, not enforcement of permanent separation.
+
+### Discovery B — The Unapproved Amendment
+A damaged signature trail shows the continuation amendment was added after the original assembly.
+
+### Discovery C — The Sixth Witness
+A memory fragment records the sixth participant warning that every emergency authority must eventually answer to independent review.
+
+### Discovery D — The External Nodes
+A damaged network map reveals several unknown endpoints outside the Dominion's mapped systems. Their identities and locations remain unverified.
+
+### Discovery E — The Guardian's Last Request
+A recording contains the final independent-review request registered by the Anchor Warden before its control system was altered.
+
+---
+
+## 16. PERSISTENT WORLD CONSEQUENCES
+
+After Mission 122:
+
+- The Original Authority Anchor remains operational.
+- The boundary remains maintained.
+- Independent review is restored and active.
+- The Exile Protocol cannot continue through its former authorization channel.
+- Exiled citizens remain under independent protection.
+- Their identities are preserved separately while verification proceeds.
+- The Dominion government begins investigating its own historical records.
+- The Pale Architect's external network remains active.
+- The original succession chamber becomes the next major investigation site.
+
+The player does not automatically restore every exiled citizen to the official registry. That process requires individual consent and independent verification.
+
+---
+
+## 17. CONTINUITY TRACKER
+
+**Chapter:** 10 — The Dominion of the Unnamed
+
+**Mission:** 122 — The Authority Beneath
+
+- BOUNDARY: MAINTAINED
+- SUCCESSION: UNRESOLVED
+- INDEPENDENT REVIEW: RESTORED AND ACTIVE
+- ORIGINAL AUTHORITY ANCHOR: SECURED, STILL OPERATIONAL
+- EXILE PROTOCOL: INTERRUPTED
+- EXILED POPULATION: RESCUED, IDENTITIES UNDER INDEPENDENT PRESERVATION
+- PALE ARCHITECT: ACTIVE, TRUE IDENTITY UNKNOWN
+- EXTERNAL NETWORK: CONFIRMED, DESTINATIONS UNKNOWN
+- SUCCESSION CANDIDATE: IDENTITY WITHHELD
+- ORIGINAL SUCCESSION CHAMBER: NEXT INVESTIGATION SITE
+
+---
+
+## 18. NEXT MISSION HANDOFF
+
+**Mission 123 — The Last Unnamed**
+
+The Operator will investigate the original succession chamber beneath the Assembly Citadel.
+
+The recovered records suggest that the sixth position was not simply a safeguard. It was also designed to protect the identity of a final candidate whose succession was interrupted.
+
+The Operator must determine whether this candidate is alive, whether the succession remains legally valid, and why the Pale Architect has kept the candidate's identity hidden.
+
+The investigation must not automatically appoint a new authority or open the boundary.
+
+The next mission will bring the Dominion's political conflict, the original assembly, and the continuing authority network into direct confrontation.
+
+**END OF MISSION 122 DESIGN.**
+
+---
+
+## 19. PRODUCTION AND VERIFICATION STATUS
+
+**Designed in this document:**
+- Mission narrative and dialogue.
+- Underground Authority Complex environment.
+- Exploration and puzzle sequence.
+- Enemy encounters and Anchor Warden boss.
+- Scene-specific cinematic music direction.
+- Rewards, discoveries, and persistent story consequences.
+
+**Not yet implemented or verified:**
+- Game-engine mission scripting.
+- 3D environment and boss assets.
+- Combat mechanics and animation.
+- Dialogue recording and voice implementation.
+- Music composition and integration.
+- Save-state and persistent world consequences.
+- Playtesting, performance, and build verification.
+
+This is a complete mission design draft, not a claim that the mission has been added to the playable game.</WritingBlock>
+
+**Next: Mission 123 — The Last Unnamed.**</WritingBlock>
