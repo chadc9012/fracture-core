@@ -171,6 +171,8 @@ const Gunplay = preload("res://scripts/combat/gunplay.gd")
 const Enemies = preload("res://scripts/combat/enemies.gd")
 const Gear = preload("res://scripts/gear/gear_store.gd")
 const StreetCar = preload("res://scripts/driving/street_car.gd")
+const VehicleRequests = preload("res://scripts/city/vehicle_requests.gd")
+var requests: Control       # the vehicle requests (vehicle_requests.gd)
 const Traffic = preload("res://scripts/driving/traffic.gd")
 var traffic: Node3D
 const HeavyWeapons = preload("res://scripts/combat/heavy_weapons.gd")
@@ -376,6 +378,15 @@ func _ready() -> void:
 	_radio_button.visible = false
 	_radio_button.pressed.connect(_radio_next)
 	add_child(_radio_button)
+	# vehicle requests (owner, Dec 25: GTA's personal vehicle + Destiny's summon): the picker, or V
+	requests = VehicleRequests.new()
+	requests.street = self
+	add_child(requests)
+	var req := Button.new()
+	req.text = "VEHICLES"
+	req.add_theme_color_override("font_color", Color(0.55, 0.88, 1.0))
+	req.pressed.connect(func(): requests.open_picker())
+	_bar().add_child(req)
 	var tod := Button.new()
 	tod.text = "DAY" if night else "NIGHT"
 	tod.pressed.connect(func(): toggle_night.emit())
