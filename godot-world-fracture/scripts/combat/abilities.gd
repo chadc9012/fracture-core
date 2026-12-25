@@ -439,4 +439,5 @@ func damage_taken_mult() -> float:
 	return 0.3 if juggernaut > 0.0 else 1.0
 
 func melee_mult() -> float:
-	return 2.0 if juggernaut > 0.0 else 1.0
+	# (the gym's strength adds to every blow: operator_skills.gd, up to +25%)
+	return (2.0 if juggernaut > 0.0 else 1.0) * preload("res://scripts/sports/operator_skills.gd").melee_mult()

@@ -32,7 +32,7 @@ func _ready() -> void:
 		["SUNSET COURTS — BASELINE", COURTS + Vector3(-17, 1.6, -4), COURTS + Vector3(-2, 2.6, -4)],
 		["IRON PULSE — FREE WEIGHTS", GYM + Vector3(-6, 1.7, 1.5), GYM + Vector3(-13, 1.0, -9)],
 		["IRON PULSE — CARDIO", GYM + Vector3(5, 1.8, 2.5), GYM + Vector3(12, 0.9, -6)],
-		["IRON PULSE — THE RING", GYM + Vector3(4, 2.6, 4), GYM + Vector3(14, 1.2, -7)],
+		["IRON PULSE — THE RING", GYM + Vector3(4, 2.6, -2), GYM + Vector3(13, 1.2, 7.5)],
 		["SUNSET TENNIS CLUB", TENNIS + Vector3(-21, 7.5, 16), TENNIS + Vector3(0, 0.5, 0)],
 		["SUNSET TENNIS — BASELINE", TENNIS + Vector3(-16.5, 1.8, 2.5), TENNIS + Vector3(4, 1.2, -1)],
 		["SUNSET BEACH", BEACH + Vector3(-18, 6.0, 17), BEACH + Vector3(0, 1.0, -5)],
@@ -87,6 +87,9 @@ func _ready() -> void:
 	add.call("PLAY 3V3", func(): play_hoops())
 	add.call("PLAY TENNIS", func(): play_tennis())
 	add.call("PLAY VOLLEYBALL", func(): play_volley())
+	add.call("TREADMILL", func(): play_workout("treadmill"))
+	add.call("BENCH PRESS", func(): play_workout("bench"))
+	add.call("HEAVY BAG", func(): play_workout("bag"))
 	_buttons = row
 	_title = Label.new()
 	_title.add_theme_font_size_override("font_size", 22)
@@ -102,7 +105,7 @@ const TENNIS_VIEW := 8
 const BEACH_VIEW := 10
 func show_view(i: int) -> void:
 	_view = posmod(i, _views.size())
-	if hoops or tennis or volley:
+	if hoops or tennis or volley or workout:
 		return
 	if _we:
 		# the tennis club shares the street courts' night (the same lot, over the wall); the beach has its own afternoon
@@ -418,7 +421,7 @@ var _buttons: Control
 
 ## a pickup game on the court the camera is at: Pulse Arena's floor, or Sunset Courts' north court
 func play_hoops(seed := 0) -> void:
-	if hoops or tennis or volley:
+	if hoops or tennis or volley or workout:
 		return
 	var at := ARENA if _view <= 2 else (COURTS + Vector3(0, 0, -10) if _view <= 4 else ARENA)
 	if _view > 4:
@@ -452,7 +455,7 @@ const TennisView := preload("res://scripts/sports/tennis_view.gd")
 var tennis: Node
 
 func play_tennis(seed := 0) -> void:
-	if tennis or hoops or volley:
+	if tennis or hoops or volley or workout:
 		return
 	show_view(TENNIS_VIEW)
 	tennis = TennisView.new()
@@ -472,13 +475,41 @@ func end_tennis() -> void:
 	_title.visible = true
 	show_view(TENNIS_VIEW)
 
+# --------------------------------------------------------------------------------------------- the gym's workouts
+const WorkoutView := preload("res://scripts/sports/workout_view.gd")
+const GYM_VIEW := 5
+## the workout in progress (workout_view.gd), or null
+var workout: Node
+
+## train at Iron Pulse: "treadmill" (stamina), "bench" or "bag" (strength) — operator_skills.gd keeps what it builds
+func play_workout(kind: String, seed := 0) -> void:
+	if workout or volley or hoops or tennis:
+		return
+	show_view(GYM_VIEW)
+	workout = WorkoutView.new()
+	add_child(workout)
+	workout.start(world, cam, GYM, kind, self, seed)
+	workout.closed.connect(end_workout)
+	_buttons.visible = false
+	_title.visible = false
+
+func end_workout() -> void:
+	if workout == null:
+		return
+	workout.stop()
+	workout.queue_free()
+	workout = null
+	_buttons.visible = true
+	_title.visible = true
+	show_view(GYM_VIEW)
+
 # --------------------------------------------------------------------------------------------- beach volleyball
 const VolleyView := preload("res://scripts/sports/volley_view.gd")
 ## the match in play (volley_view.gd), or null
 var volley: Node
 
 func play_volley(seed := 0) -> void:
-	if volley or hoops or tennis:
+	if volley or hoops or tennis or workout:
 		return
 	show_view(BEACH_VIEW)
 	volley = VolleyView.new()
@@ -1417,7 +1448,7 @@ void fragment() {
 	for k in 3:
 		_box(Vector3(0.08, 1.2, 2.0), o + Vector3(Wd * 0.5 - 0.2, 2.6, -8.0 + k * 4.0), flat(Color(0.2, 0.5, 0.9), 0.3, 0.0, 2.2))
 	# the boxing corner: a ring and heavy bags
-	var ring_at := o + Vector3(12.0, 0, -7.5)
+	var ring_at := o + Vector3(12.0, 0, 7.0)     # (Dec 25: off the treadmill row it stood on)
 	_box(Vector3(6, 0.9, 6), ring_at + Vector3(0, 0.45, 0), flat(Color(0.12, 0.12, 0.14), 0.6))
 	_box(Vector3(5.8, 0.05, 5.8), ring_at + Vector3(0, 0.92, 0), Materials.surface("velour_velvet", Color(0.2, 0.35, 0.75), 0.5))
 	var rope_cols := [flat(Color(0.9, 0.1, 0.15), 0.5), flat(Color(0.95, 0.95, 0.95), 0.5), flat(Color(0.1, 0.3, 0.9), 0.5)]
@@ -1433,13 +1464,13 @@ void fragment() {
 		_box(Vector3(0.04, 0.04, 5.6), ring_at + Vector3(2.8, yy, 0), mat)
 	for k in 4:
 		var bag_at := o + Vector3(4.0 + k * 2.0, 0, -11.5)
-		_cyl(0.01, 1.2, bag_at + Vector3(0, 5.2, 0), chrome)
+		_cyl(0.01, 3.0, bag_at + Vector3(0, 3.4, 0), chrome)     # (Dec 25: hung at punching height, not over heads)
 		var bag := MeshInstance3D.new()
 		var cap := CapsuleMesh.new()
 		cap.radius = 0.22
 		cap.height = 1.2
 		bag.mesh = cap
-		bag.position = bag_at + Vector3(0, 3.9 - 1.6, 0)
+		bag.position = bag_at + Vector3(0, 1.3, 0)
 		bag.material_override = flat([Color(0.6, 0.05, 0.08), Color(0.05, 0.05, 0.06)][k % 2], 0.45, 0.1)
 		world.add_child(bag)
 	# people training
@@ -1450,8 +1481,8 @@ void fragment() {
 	_person(o + Vector3(-6.0, 0, -Ln * 0.5 + 3.4), PI, 1, kit[1], r)
 	_person(o + Vector3(rack_x + 1.0, 0, 0.5), PI / 2, 0, kit[2], r)
 	_person(o + Vector3(rack_x + 1.1, 0, 4.0), PI / 2 + 0.5, 3, kit[3], r)
-	for k in 3:
-		_person(o + Vector3(9.4, 0.23, -9.0 + k * 4.4), PI / 2, 0, kit[(k + 1) % kit.size()], r)
+	for k in [0, 1, 3]:     # (the fifth treadmill is the player's: workout_view.gd)
+		_person(o + Vector3(9.4, 0.23, -9.0 + k * 2.2), PI / 2, 0, kit[(k + 1) % kit.size()], r)
 	_person(ring_at + Vector3(-0.9, 0.92, 0.2), PI / 2, 3, kit[4], r)
 	_person(ring_at + Vector3(0.9, 0.92, -0.2), -PI / 2, 3, kit[0], r)
 	_person(o + Vector3(6.0, 0, -10.8), 0.0, 3, kit[2], r)

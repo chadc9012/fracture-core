@@ -18,6 +18,7 @@ const Feel := preload("res://scripts/combat/feel.gd")
 const WALK := 2.3
 const RUN := 5.4
 const SPRINT := 7.2
+const Skills := preload("res://scripts/sports/operator_skills.gd")
 const ACCEL := 16.0
 const DECEL := 22.0
 const TURN := 11.0           # rad/s toward the move direction
@@ -717,7 +718,8 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 	if parkour:
 		var fast := Vector2(velocity.x, velocity.z).length() > SPRINT * 0.85 and mag > 0.6
 		tactical = Feel.tac_step(tac, dt, _clock, sprint and mag > 0.6, fast, ads_blend > 0.3 or crouched or slide_t > 0.0 or guard or locked > 0.0 or dodge_t > 0.0)
-	var top := ((Feel.TAC_SPRINT if tactical else SPRINT) if sprint and ads_blend < 0.5 else RUN) if mag > 0.6 else WALK
+	# (the gym's stamina lifts the sprint: operator_skills.gd, up to +6%)
+	var top := ((Feel.TAC_SPRINT if tactical else SPRINT * Skills.sprint_mult()) if sprint and ads_blend < 0.5 else RUN) if mag > 0.6 else WALK
 	if crouched:
 		top = CROUCH_SPEED
 	top *= lerpf(1.0, 0.55, ads_blend)

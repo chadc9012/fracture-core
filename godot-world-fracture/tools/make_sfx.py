@@ -283,6 +283,23 @@ def tennis_bounce(d=0.12):
     return finish(knock * 0.7 + slap, peak=0.6, drive=1.1)
 
 
+def gym_rack(d=0.35):
+    """the bar locking out and settling (Dec 25, workout_view.gd): a dull steel clank with a short ring"""
+    tt = t(d)
+    ring = (np.sin(2 * np.pi * 410 * tt) + 0.6 * np.sin(2 * np.pi * 1130 * tt)) * np.exp(-tt / 0.09)
+    knock = lp(noise(d), 900, 2) * env(d, 0.001, 0.03)
+    return finish(ring * 0.5 + knock, peak=0.7)
+
+
+def gym_bag(d=0.25):
+    """a glove into a heavy bag: a deep padded thud, the leather's slap and the chain's jingle"""
+    tt = t(d)
+    thud = np.sin(2 * np.pi * 75 * tt + 2.0 * np.exp(-tt / 0.02)) * np.exp(-tt / 0.05)
+    slap = bp(noise(d), 700, 3500) * env(d, 0.0008, 0.015) * 0.8
+    jingle = bp(noise(d), 4000, 9000) * env(d, 0.02, 0.1) * 0.12
+    return finish(thud + slap + jingle, peak=0.85, drive=1.2)
+
+
 def volley_hit(d=0.2):
     """forearms or a palm on a beach volleyball (Dec 6, volley_view.gd): a low hollow leather "thup" — a pumped ball's
     resonance near 260 Hz, the skin's slap on top; a spike gets it louder in the view"""
@@ -301,6 +318,8 @@ def volley_sand(d=0.3):
 
 
 SOUNDS = {
+    "gym_rack": gym_rack,
+    "gym_bag": gym_bag,
     "volley_hit": volley_hit,
     "volley_sand": volley_sand,
     "tennis_hit": tennis_hit,
@@ -489,7 +508,7 @@ def write(name, x):
 
 
 ## the shots get two more takes each (name_2, name_3): Audio.sfx picks one at random so a burst never repeats a sample
-VARIANTS = ["volley_hit", "volley_sand", "tennis_hit", "tennis_bounce", "step", "step_grass", "step_dirt", "step_sand", "step_snow", "step_water", "rifle", "smg", "lmg", "sidearm", "sniper", "shotgun", "heavy", "explosion", "hit", "tank_cannon"]
+VARIANTS = ["gym_rack", "gym_bag", "volley_hit", "volley_sand", "tennis_hit", "tennis_bounce", "step", "step_grass", "step_dirt", "step_sand", "step_snow", "step_water", "rifle", "smg", "lmg", "sidearm", "sniper", "shotgun", "heavy", "explosion", "hit", "tank_cannon"]
 
 ## the loops this file doesn't synthesize (jet, hover, rotor, wind, water came from the older set): `--seam` crossfades
 ## their ends in place so they wrap without a click
