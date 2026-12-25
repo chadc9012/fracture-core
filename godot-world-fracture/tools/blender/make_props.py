@@ -56,6 +56,135 @@ def finish(obj, mat, bevel=0.0, segments=2):
     obj.location = (0, 0, 0)
 
 
+def weathered(obj, paint, rust=0.45, size=1024, name="worn"):
+    """the owner's "Roughness map / Splits chrome from rust" (Dec 25): paint over steel, worn through to bright bare
+    metal in streaks and chipped into orange-brown rust in patches and drips. Drawn with Blender's procedural nodes,
+    then baked (Cycles) into a colour map and a roughness/metal map so the .glb carries it into the game — chrome
+    reads smooth and metallic (roughness ~0.25, metal 1), rust rough and dead (roughness ~0.9, metal 0), paint between."""
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    sc.cycles.device = "CPU"
+    sc.cycles.samples = 2
+    m = bpy.data.materials.new(name + "_proc")
+    m.use_nodes = True
+    nt = m.node_tree
+    N, L = nt.nodes.new, nt.links.new
+    bsdf = nt.nodes.get("Principled BSDF")
+    out = nt.nodes.get("Material Output")
+    tc = N("ShaderNodeTexCoord")
+    mp = N("ShaderNodeMapping")
+    L(tc.outputs["Object"], mp.inputs["Vector"])
+    mp.inputs["Scale"].default_value = (9.0, 9.0, 3.2)   # stretched up: rust runs down in drips
+
+    def nz(scale, detail, src):
+        n = N("ShaderNodeTexNoise")
+        n.inputs["Scale"].default_value = scale
+        n.inputs["Detail"].default_value = detail
+        n.inputs["Roughness"].default_value = 0.65
+        L(src, n.inputs["Vector"])
+        return n.outputs["Fac"]
+
+    def band(src, a, b):
+        r = N("ShaderNodeMapRange")
+        r.interpolation_type = "SMOOTHSTEP"
+        r.inputs["From Min"].default_value = a
+        r.inputs["From Max"].default_value = b
+        L(src, r.inputs["Value"])
+        return r.outputs["Result"]
+
+    rust_m = band(nz(1.0, 8.0, mp.outputs["Vector"]), 0.62 - rust * 0.2, 0.66 - rust * 0.2)
+    wear_m = band(nz(6.0, 12.0, tc.outputs["Object"]), 0.6, 0.63)    # fine chips worn to bare metal
+
+    def mix3(fac, a, b):
+        x = N("ShaderNodeMix")
+        x.data_type = "RGBA"
+        L(fac, x.inputs[0])
+        if isinstance(a, tuple):
+            x.inputs[6].default_value = (*a, 1.0)
+        else:
+            L(a, x.inputs[6])
+        if isinstance(b, tuple):
+            x.inputs[7].default_value = (*b, 1.0)
+        else:
+            L(b, x.inputs[7])
+        return x.outputs[2]
+
+    def mixf(fac, a, b):
+        x = N("ShaderNodeMix")
+        x.data_type = "FLOAT"
+        L(fac, x.inputs[0])
+        if isinstance(a, float):
+            x.inputs[2].default_value = a
+        else:
+            L(a, x.inputs[2])
+        if isinstance(b, float):
+            x.inputs[3].default_value = b
+        else:
+            L(b, x.inputs[3])
+        return x.outputs[0]
+
+    col = mix3(wear_m, paint, (0.62, 0.62, 0.6))
+    col = mix3(rust_m, col, (0.11, 0.035, 0.012))   # linear: a deep brown-orange rust
+    rgh = mixf(rust_m, mixf(wear_m, 0.5, 0.24), 0.92)
+    met = mixf(rust_m, mixf(wear_m, 0.35, 1.0), 0.0)
+    L(col, bsdf.inputs["Base Color"])
+    L(rgh, bsdf.inputs["Roughness"])
+    L(met, bsdf.inputs["Metallic"])
+    obj.data.materials.clear()
+    obj.data.materials.append(m)
+    bpy.context.view_layer.objects.active = obj
+    obj.select_set(True)
+
+    def bake(kind, value=None):
+        img = bpy.data.images.new(name + "_" + kind, size, size)
+        t = N("ShaderNodeTexImage")
+        t.image = img
+        nt.nodes.active = t
+        if value is not None:   # metallic has no bake pass: show it as emission for one bake
+            em = N("ShaderNodeEmission")
+            L(value, em.inputs["Color"])
+            L(em.outputs[0], out.inputs["Surface"])
+            bpy.ops.object.bake(type="EMIT", margin=8)
+            L(bsdf.outputs[0], out.inputs["Surface"])
+        elif kind == "col":
+            bpy.ops.object.bake(type="DIFFUSE", pass_filter={"COLOR"}, margin=8)
+        else:
+            bpy.ops.object.bake(type="ROUGHNESS", margin=8)
+        return img
+
+    c_img = bake("col", col)   # as emission: a diffuse-colour bake reads black wherever the metal is bare
+    r_img = bake("rough")
+    m_img = bake("metal", met)
+    # one glTF metallic-roughness map: G roughness, B metal
+    import numpy as np
+    rp = np.array(r_img.pixels[:], np.float32).reshape(-1, 4)
+    mpx = np.array(m_img.pixels[:], np.float32).reshape(-1, 4)
+    orm = np.ones_like(rp)
+    orm[:, 1] = rp[:, 0]
+    orm[:, 2] = mpx[:, 0]
+    o_img = bpy.data.images.new(name + "_orm", size, size)
+    o_img.colorspace_settings.name = "Non-Color"
+    o_img.pixels.foreach_set(orm.ravel())
+    o_img.pack()
+    c_img.pack()
+    # the baked material the .glb exports
+    fm = bpy.data.materials.new(name)
+    fm.use_nodes = True
+    ft = fm.node_tree
+    fb = ft.nodes.get("Principled BSDF")
+    ct = ft.nodes.new("ShaderNodeTexImage")
+    ct.image = c_img
+    ft.links.new(ct.outputs["Color"], fb.inputs["Base Color"])
+    ot = ft.nodes.new("ShaderNodeTexImage")
+    ot.image = o_img
+    sp = ft.nodes.new("ShaderNodeSeparateColor")
+    ft.links.new(ot.outputs["Color"], sp.inputs[0])
+    ft.links.new(sp.outputs["Green"], fb.inputs["Roughness"])
+    ft.links.new(sp.outputs["Blue"], fb.inputs["Metallic"])
+    obj.data.materials.clear()
+    obj.data.materials.append(fm)
+
+
 def export(name):
     path = os.path.abspath(os.path.join(OUT, name + ".glb"))
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_yup=True, export_apply=True)
@@ -71,6 +200,7 @@ def soda_can():
             v.co.x *= 0.82
             v.co.y *= 0.82
     finish(o, material("can_red", (0.72, 0.06, 0.05), rough=0.3, metal=0.85), bevel=0.004)
+    weathered(o, (0.72, 0.06, 0.05), rust=0.15, size=512, name="can_worn")
 
 
 def cardboard_box():
@@ -135,6 +265,7 @@ def steel_drum():
             v.co.x *= 1.03
             v.co.y *= 1.03
     finish(o, material("drum_blue_rust", (0.12, 0.25, 0.42), rough=0.55, metal=0.7), bevel=0.006)
+    weathered(o, (0.12, 0.25, 0.42), rust=0.35, size=1024, name="drum_worn")
 
 
 def trash_bag():

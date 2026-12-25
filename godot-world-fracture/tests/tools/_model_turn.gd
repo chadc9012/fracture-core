@@ -5,7 +5,7 @@ var _cam: Camera3D
 var _m: Node3D
 func _ready() -> void:
 	var env := WorldEnvironment.new(); env.environment = Environment.new()
-	env.environment.background_mode = Environment.BG_COLOR; env.environment.background_color = Color(0.55, 0.6, 0.65)
+	env.environment.background_mode = Environment.BG_SKY; env.environment.sky = Sky.new(); env.environment.sky.sky_material = ProceduralSkyMaterial.new()
 	env.environment.ambient_light_color = Color(0.8, 0.8, 0.8); env.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	add_child(env)
 	var sun := DirectionalLight3D.new(); sun.rotation_degrees = Vector3(-50, 30, 0); add_child(sun)

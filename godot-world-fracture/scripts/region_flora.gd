@@ -787,6 +787,13 @@ static func rock_material(col: Color) -> ShaderMaterial:
 uniform vec3 col = vec3(0.6, 0.4, 0.3);
 uniform sampler2D rtex : source_color, repeat_enable, filter_linear_mipmap_anisotropic;   // Poly Haven rock_wall_08
 uniform float rtex_on = 0.0;
+// the cracks (tools/blender/bake_rock_cracks.py, baked in Blender): a seamless fracture network as a normal map, its
+// occlusion (dark down in every crack) and roughness, triplanar in object space; owner, Dec 25: "Normal mapping cut
+// cracks into boulders and rocks", "Ambient occlusion darkens every gap", "Roughness map"
+uniform sampler2D cnor : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D corm : repeat_enable, filter_linear_mipmap_anisotropic;
+uniform float cracks_on = 0.0;
+uniform float crack_scale = 0.085;   // one tile of the fracture network every ~12 m
 uniform vec3 soil = vec3(0.3, 0.25, 0.19);   // the ground at the prop's foot (the seam blends into it)
 varying vec3 lp;
 varying vec3 ln;
@@ -823,6 +830,28 @@ void fragment() {
 	float crease = smoothstep(0.0, 0.7, foot) * (1.0 - smoothstep(0.7, 1.8, foot));
 	vec3 a = clamp(mix(rock, dirt, seam * 0.8) * (1.0 - 0.18 * crease * (1.0 - seam)), 0.0, 1.0);
 	float rgh = mix(0.95, 1.0, seam);
+	if (cracks_on > 0.0) {
+		// triplanar whiteout blend: each plane's tangent normal swizzled onto the object normal, weights by facing
+		vec3 on = normalize(ln);
+		vec3 bw3 = pow(abs(on), vec3(4.0));
+		bw3 /= bw3.x + bw3.y + bw3.z;
+		vec2 ux = lp.zy * crack_scale, uy = lp.xz * crack_scale, uz = lp.xy * crack_scale;
+		vec3 tx = texture(cnor, ux).rgb * 2.0 - 1.0;
+		vec3 ty = texture(cnor, uy).rgb * 2.0 - 1.0;
+		vec3 tz = texture(cnor, uz).rgb * 2.0 - 1.0;
+		tx = vec3(tx.xy + on.zy, abs(tx.z) * on.x);
+		ty = vec3(ty.xy + on.xz, abs(ty.z) * on.y);
+		tz = vec3(tz.xy + on.xy, abs(tz.z) * on.z);
+		vec3 nobj = normalize(tx.zyx * bw3.x + ty.xzy * bw3.y + tz.xyz * bw3.z);
+		nobj = normalize(mix(on, nobj, cracks_on * (1.0 - seam)));
+		NORMAL = normalize((VIEW_MATRIX * (MODEL_MATRIX * vec4(nobj, 0.0))).xyz);
+		vec2 o = texture(corm, ux).rg * bw3.x + texture(corm, uy).rg * bw3.y + texture(corm, uz).rg * bw3.z;
+		float occ = mix(1.0, o.r, cracks_on * (1.0 - seam * 0.7));
+		a *= mix(1.0, occ, 0.6);        // the gaps read dark in the albedo even out of the sun...
+		AO = occ;                        // ...and the ambient light stays out of them
+		AO_LIGHT_AFFECT = 0.25;
+		rgh = mix(rgh, o.g, cracks_on);
+	}
 	dress(a, rgh, wn, wpos);
 	ALBEDO = a;
 	ROUGHNESS = rgh;
@@ -836,6 +865,10 @@ void fragment() {
 	if ResourceLoader.exists("res://textures/pbr/rock_wall_08_diff.jpg"):
 		mat.set_shader_parameter("rtex", load("res://textures/pbr/rock_wall_08_diff.jpg"))
 		mat.set_shader_parameter("rtex_on", 0.85)
+	if ResourceLoader.exists("res://textures/pbr/rock_cracks_nor.png"):
+		mat.set_shader_parameter("cnor", load("res://textures/pbr/rock_cracks_nor.png"))
+		mat.set_shader_parameter("corm", load("res://textures/pbr/rock_cracks_orm.png"))
+		mat.set_shader_parameter("cracks_on", 1.0)
 	return mat
 
 ## the Meshy boulder (models/foliage/boulder.glb, a 2K granite scan) in the land's own rock colour, with the land's moss
