@@ -539,6 +539,10 @@ func _spawn_player() -> void:
 	look = LookPost.new()
 	look.preset = "night" if night else "day"
 	cam.add_child(look)
+	# the cinematic pass (owner, Dec 25): sun rays, lens flare, a little haze over the hot street, motion blur, soft far
+	var cine := preload("res://scripts/vfx/cinema_post.gd").new()
+	cine.preset = "night" if night else "city_day"
+	cam.add_child(cine)
 	armed = force_armed or story_armed()
 	# two practice dummies by the garage, and the block's cyber troopers (enemies.gd) further down
 	for spot in [Vector3(half + 1.6, 0.18, 19.0), Vector3(half + 4.5, 0.18, -2.0)]:

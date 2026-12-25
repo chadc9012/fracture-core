@@ -84,6 +84,23 @@ func _ready() -> void:
 			cam.global_position = Vector3(at.x, maxf(reg.ground(at.x, at.y), reg.water_level()) + h, at.y)
 			cam.look_at(look)
 			await get_tree().process_frame
+	if OS.get_environment("SUNLOOK") != "":
+		# into the sun (the cinematic pass's sun rays and flare, Dec 25): the camera turned toward it, a little below
+		var cam: Camera3D = reg.camera()
+		op.set_process(false)
+		op.set_physics_process(false)
+		v.set_process(false)          # the view's own camera follow
+		v.set_physics_process(false)
+		var sun: DirectionalLight3D = null
+		for dl in get_tree().root.find_children("*", "DirectionalLight3D", true, false):
+			if sun == null or (dl as DirectionalLight3D).light_energy > sun.light_energy:
+				sun = dl
+		if sun:
+			var to_sun := sun.global_transform.basis.z.normalized()
+			for i in 6:
+				cam.global_position = op.global_position + Vector3(0, float(OS.get_environment("SUNLOOK")), 0) - Vector3(to_sun.x, 0, to_sun.z).normalized() * 4.0
+				cam.look_at(cam.global_position + to_sun * 100.0 + Vector3(0, -4.0, 0))
+				await get_tree().process_frame
 	get_viewport().get_texture().get_image().save_png(OS.get_environment("OUT"))
 	print("wrote ", OS.get_environment("OUT"))
 	get_tree().quit(0)

@@ -131,6 +131,11 @@ func _ready() -> void:
 		overlook.arrive_on_cap()
 	operator.attach_camera(region.camera())
 	region.camera().current = true
+	# the cinematic pass (owner, Dec 25: volumetric light, lens flare, heat haze, motion blur, depth of field)
+	var cine := preload("res://scripts/vfx/cinema_post.gd").new()
+	var night: bool = float(region._style.get("night", 0.0)) > 0.5
+	cine.preset = "night" if night else ("desert" if region_id in ["solara", "wastelands", "horizon-gate", "crystal-badlands", "ember"] else ("city_day" if region_id in ["nexus", "neon-city"] else "day"))
+	region.camera().add_child(cine)
 	if map_id == "thalassia":
 		habitat = preload("res://scripts/world/thalassia_habitat.gd").new()
 		habitat.setup(region, operator, controls)

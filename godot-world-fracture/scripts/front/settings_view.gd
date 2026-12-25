@@ -61,6 +61,11 @@ func _ready() -> void:
 	shade.button_pressed = bool(s.get("street_shading", false))
 	shade.toggled.connect(func(on: bool): Store.set_value("street_shading", on))
 	box.add_child(shade)
+	var cine := CheckButton.new()
+	cine.text = "Cinematic effects (sun rays, lens flare, heat haze, motion blur, soft distance)"
+	cine.button_pressed = bool(s.get("cinematic", true))
+	cine.toggled.connect(func(on: bool): Store.set_value("cinematic", on))
+	box.add_child(cine)
 	# screen orientation
 	box.add_child(_label("SCREEN"))
 	var orow := HBoxContainer.new()
