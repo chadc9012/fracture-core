@@ -10,6 +10,8 @@ extends "res://scripts/city/casino_interior.gd"
 ##    (volley_view.gd over volley_game.gd; the owner's pictures 10 and 14).
 ##  - THE SUNSET SPRINT: a buoy course on the sea off Sunset Beach, raced in the fleet's speedboats against five rivals
 ##    (boat_race_view.gd over boat_race_game.gd).
+##  - CONCRETE TIDE SKATEPARK: a poured-concrete park — two quarter pipes, a funbox with ledges and a rail, a flatbar,
+##    a kicker, a bank up to a deck with a handrail — and a session to skate (skate_view.gd over skate_game.gd).
 ##  - IRON PULSE FITNESS: a gym floor — squat racks, benches and barbells, dumbbell racks, cable towers, treadmills and
 ##    bikes, kettlebells, heavy bags and a boxing ring, mirrors and screens, people training.
 ## All original names. NEXT VIEW and the place buttons move between them.
@@ -22,6 +24,9 @@ const TENNIS := Vector3(420, 0, -75)
 ## Sunset Beach, out along the shore past the street courts, far enough that the district's night stays out of its day
 const BEACH := Vector3(1400, 0, 0)
 const Beaches := preload("res://scripts/world/beaches.gd")
+## the Concrete Tide skatepark, inland past the beach in the same afternoon (its surface is skate_game.gd's own)
+const SKATE := Vector3(2600, 0, 0)
+const Skate := preload("res://scripts/sports/skate_game.gd")
 const HOME := Color(0.1, 0.85, 1.0)
 const AWAY := Color(1.0, 0.45, 0.1)
 
@@ -39,6 +44,8 @@ func _ready() -> void:
 		["SUNSET TENNIS — BASELINE", TENNIS + Vector3(-16.5, 1.8, 2.5), TENNIS + Vector3(4, 1.2, -1)],
 		["SUNSET BEACH", BEACH + Vector3(-18, 6.0, 17), BEACH + Vector3(0, 1.0, -5)],
 		["SUNSET BEACH — THE NET", BEACH + Vector3(-4.5, 1.7, -7.0), BEACH + Vector3(3, 1.5, 5)],
+		["CONCRETE TIDE SKATEPARK", SKATE + Vector3(-24, 10, 22), SKATE + Vector3(0, 0, 0)],
+		["CONCRETE TIDE — THE QUARTER", SKATE + Vector3(7, 2.2, -2), SKATE + Vector3(0, 1.6, -12)],
 	]
 	_rng.seed = 91
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -63,6 +70,7 @@ func _ready() -> void:
 	_gym()
 	_tennis_club()
 	_beach()
+	_skatepark()
 	_merge_static()
 	cam = Camera3D.new()
 	cam.fov = 62.0
@@ -86,10 +94,12 @@ func _ready() -> void:
 	add.call("GYM", func(): show_view(5))
 	add.call("TENNIS", func(): show_view(TENNIS_VIEW))
 	add.call("BEACH", func(): show_view(BEACH_VIEW))
+	add.call("SKATEPARK", func(): show_view(SKATE_VIEW))
 	add.call("PLAY 3V3", func(): play_hoops())
 	add.call("PLAY TENNIS", func(): play_tennis())
 	add.call("PLAY VOLLEYBALL", func(): play_volley())
 	add.call("WATER RACE", func(): play_boat_race())
+	add.call("SKATE", func(): play_skate())
 	add.call("TREADMILL", func(): play_workout("treadmill"))
 	add.call("BENCH PRESS", func(): play_workout("bench"))
 	add.call("HEAVY BAG", func(): play_workout("bag"))
@@ -106,9 +116,10 @@ func _ready() -> void:
 
 const TENNIS_VIEW := 8
 const BEACH_VIEW := 10
+const SKATE_VIEW := 12
 func show_view(i: int) -> void:
 	_view = posmod(i, _views.size())
-	if hoops or tennis or volley or workout or boat:
+	if hoops or tennis or volley or workout or boat or skate:
 		return
 	if _we:
 		# the tennis club shares the street courts' night (the same lot, over the wall); the beach has its own afternoon
@@ -424,7 +435,7 @@ var _buttons: Control
 
 ## a pickup game on the court the camera is at: Pulse Arena's floor, or Sunset Courts' north court
 func play_hoops(seed := 0) -> void:
-	if hoops or tennis or volley or workout or boat:
+	if hoops or tennis or volley or workout or boat or skate:
 		return
 	var at := ARENA if _view <= 2 else (COURTS + Vector3(0, 0, -10) if _view <= 4 else ARENA)
 	if _view > 4:
@@ -458,7 +469,7 @@ const TennisView := preload("res://scripts/sports/tennis_view.gd")
 var tennis: Node
 
 func play_tennis(seed := 0) -> void:
-	if tennis or hoops or volley or workout or boat:
+	if tennis or hoops or volley or workout or boat or skate:
 		return
 	show_view(TENNIS_VIEW)
 	tennis = TennisView.new()
@@ -486,7 +497,7 @@ var workout: Node
 
 ## train at Iron Pulse: "treadmill" (stamina), "bench" or "bag" (strength) — operator_skills.gd keeps what it builds
 func play_workout(kind: String, seed := 0) -> void:
-	if workout or volley or hoops or tennis or boat:
+	if workout or volley or hoops or tennis or boat or skate:
 		return
 	show_view(GYM_VIEW)
 	workout = WorkoutView.new()
@@ -512,7 +523,7 @@ const VolleyView := preload("res://scripts/sports/volley_view.gd")
 var volley: Node
 
 func play_volley(seed := 0) -> void:
-	if volley or hoops or tennis or workout or boat:
+	if volley or hoops or tennis or workout or boat or skate:
 		return
 	show_view(BEACH_VIEW)
 	volley = VolleyView.new()
@@ -538,7 +549,7 @@ const BoatRaceView := preload("res://scripts/sports/boat_race_view.gd")
 var boat: Node
 
 func play_boat_race(seed := 0) -> void:
-	if boat or volley or hoops or tennis or workout:
+	if boat or skate or volley or hoops or tennis or workout:
 		return
 	show_view(BEACH_VIEW)
 	boat = BoatRaceView.new()
@@ -557,6 +568,137 @@ func end_boat_race() -> void:
 	_buttons.visible = true
 	_title.visible = true
 	show_view(BEACH_VIEW)
+
+# --------------------------------------------------------------------------------------------- skating
+const SkateView := preload("res://scripts/sports/skate_view.gd")
+## the session in progress (skate_view.gd), or null
+var skate: Node
+
+func play_skate(seed := 0) -> void:
+	if skate or boat or volley or hoops or tennis or workout:
+		return
+	show_view(SKATE_VIEW)
+	skate = SkateView.new()
+	add_child(skate)
+	skate.start(world, cam, SKATE, self, seed)
+	skate.closed.connect(end_skate)
+	_buttons.visible = false
+	_title.visible = false
+
+func end_skate() -> void:
+	if skate == null:
+		return
+	skate.stop()
+	skate.queue_free()
+	skate = null
+	_buttons.visible = true
+	_title.visible = true
+	show_view(SKATE_VIEW)
+
+## the Concrete Tide skatepark: the riding surface is skate_game.gd's own height field turned into a mesh (so the
+## quarter pipes, the funbox, the kicker and the bank are exactly what the skater rides), steel coping on the quarter
+## pipes' lips, angle-iron on the funbox's ledges, round rails on posts, the quarter pipes' block sides and back walls
+## painted up, a chain-link fence round it, a lawn with palms beyond, benches and light poles, and the park's name
+func _skatepark() -> void:
+	var o := SKATE
+	var sg := Skate.new(0)
+	# the lawn and the pad the park is poured on
+	_box(Vector3(260, 0.2, 200), o + Vector3(0, -0.12, 0), flat(Color(0.32, 0.5, 0.22), 0.95))
+	_box(Vector3(48, 0.1, 36), o + Vector3(0, -0.06, 0), Materials.pbr("concrete_pavement", Color(0.8, 0.79, 0.76), 4.0) if Materials.has("concrete_pavement") else flat(Color(0.7, 0.7, 0.68), 0.9))
+	# the riding surface: a height field over the park at 0.2 m
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var x0 := -20.0
+	var y0 := -14.6
+	var step := 0.2
+	var nx := int(40.0 / step) + 1
+	var ny := int(29.2 / step) + 1
+	var hs := PackedFloat32Array()
+	hs.resize(nx * ny)
+	for j in ny:
+		for i in nx:
+			hs[j * nx + i] = sg.height(Vector2(x0 + i * step, y0 + j * step))
+	for j in ny - 1:
+		for i in nx - 1:
+			var q := [Vector2i(i, j), Vector2i(i + 1, j), Vector2i(i + 1, j + 1), Vector2i(i, j + 1)]
+			for k in [0, 1, 2, 0, 2, 3]:
+				var c: Vector2i = q[k]
+				var px := x0 + c.x * step
+				var py := y0 + c.y * step
+				st.set_uv(Vector2(px, py) * 0.3)
+				st.add_vertex(o + Vector3(px, hs[c.y * nx + c.x] + 0.002, py))
+	st.generate_normals()
+	var park := MeshInstance3D.new()
+	park.mesh = st.commit()
+	park.material_override = Materials.pbr("brushed_concrete", Color(0.86, 0.85, 0.82), 3.0) if Materials.has("brushed_concrete") else flat(Color(0.75, 0.74, 0.72), 0.85)
+	world.add_child(park)
+	var steel := flat(Color(0.7, 0.72, 0.75), 0.3, 0.9)
+	var paint := [Color(0.95, 0.3, 0.45), Color(0.15, 0.75, 0.85), Color(1.0, 0.78, 0.15), Color(0.45, 0.85, 0.35)]
+	# the quarter pipes: coping along the lip, block sides at the ends of the curve, a painted back wall
+	for qi in Skate.QPS.size():
+		var q: Dictionary = Skate.QPS[qi]
+		var r: float = q.r
+		var lip_y: float = float(q.y0) + float(q.dir) * r
+		var len_x: float = float(q.x1) - float(q.x0)
+		var cop := _cyl(0.045, len_x, o + Vector3(0, r + 0.02, lip_y), steel, null, -1.0, 12)
+		cop.rotation.z = PI * 0.5
+		var back_y: float = float(q.dir) * 14.7
+		var wall := _box(Vector3(len_x + 0.6, r + 0.4, 0.3), o + Vector3(0, (r + 0.4) * 0.5, back_y), flat(Color(0.82, 0.81, 0.78), 0.9))
+		wall.name = "QuarterBack"
+		for sx in [-1.0, 1.0]:
+			var sxp: float = (float(q.x1) + 0.15) if sx > 0.0 else (float(q.x0) - 0.15)
+			_box(Vector3(0.3, r, absf(back_y - float(q.y0))), o + Vector3(sxp, r * 0.5, (back_y + float(q.y0)) * 0.5), flat(Color(0.78, 0.77, 0.74), 0.9))
+		# a mural on the back wall's outer face: bold blocks of colour and the park's name
+		for m in 5:
+			var pc: Color = paint[(m + qi) % paint.size()]
+			_box(Vector3(len_x / 5.0 - 0.3, r * 0.7, 0.02), o + Vector3(float(q.x0) + (m + 0.5) * len_x / 5.0, r * 0.55, back_y + float(q.dir) * 0.17), flat(pc, 0.8))
+		_label("CONCRETE TIDE", o + Vector3(0, r * 0.6, back_y + float(q.dir) * 0.19), 0.0 if q.dir > 0 else PI, Color(1, 1, 1), 180, 0.01)
+	# the ledges' angle iron and the rails on their posts
+	for rl in Skate.RAILS:
+		var a: Vector3 = rl[0]
+		var b: Vector3 = rl[1]
+		var wa := o + Vector3(a.x, a.z, a.y)
+		var wb := o + Vector3(b.x, b.z, b.y)
+		var mid := (wa + wb) * 0.5
+		var d := wb - wa
+		if String(rl[2]) == "ledge":
+			var e := _box(Vector3(d.length(), 0.05, 0.05), mid + Vector3(0, -0.02, 0), steel)
+			e.rotation.y = -atan2(d.z, d.x)
+			continue
+		var bar := _cyl(0.025, d.length(), mid, steel, null, -1.0, 10)
+		bar.look_at_from_position(mid, wb, Vector3.UP if absf(d.normalized().y) < 0.95 else Vector3.RIGHT)
+		bar.rotate_object_local(Vector3.RIGHT, PI * 0.5)
+		for t in [0.06, 0.94]:
+			var pp := wa.lerp(wb, t)
+			var ground_h := sg.height(Vector2(pp.x - o.x, pp.z - o.z))
+			_cyl(0.03, pp.y - ground_h, Vector3(pp.x, (pp.y + ground_h) * 0.5 + o.y, pp.z), steel, null, -1.0, 8)
+	# the chain-link fence round the park, its posts, a gate gap on the south side
+	var mesh := _shader("""
+shader_type spatial;
+render_mode cull_disabled;
+void fragment() {
+	vec2 g = abs(fract(UV * vec2(120.0, 30.0) + vec2(UV.y * 30.0, 0.0)) - 0.5);
+	if (min(g.x, g.y) > 0.1) discard;
+	ALBEDO = vec3(0.55, 0.57, 0.6);
+	METALLIC = 0.8;
+	ROUGHNESS = 0.45;
+}
+""")
+	for side in [[Vector3(0, 1.5, -16.5), 44.0, 0.0], [Vector3(-22, 1.5, 0), 33.0, PI * 0.5], [Vector3(22, 1.5, 0), 33.0, PI * 0.5], [Vector3(-12.5, 1.5, 16.5), 19.0, 0.0], [Vector3(12.5, 1.5, 16.5), 19.0, 0.0]]:
+		var f := _box(Vector3(side[1], 3.0, 0.02), o + side[0], mesh, null, side[2])
+		f.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# benches and light poles along the outside, palms on the lawn
+	var wood := flat(Color(0.5, 0.33, 0.2), 0.8)
+	for bx in [-14.0, -6.0, 6.0, 14.0]:
+		_box(Vector3(2.0, 0.08, 0.45), o + Vector3(bx, 0.45, 18.2), wood)
+		_box(Vector3(1.8, 0.4, 0.1), o + Vector3(bx, 0.25, 18.2), steel)
+	for lp in [Vector3(-23, 0, -17), Vector3(23, 0, -17), Vector3(-23, 0, 17), Vector3(23, 0, 17)]:
+		_cyl(0.12, 9.0, o + lp + Vector3(0, 4.5, 0), steel, null, -1.0, 10)
+		_box(Vector3(1.2, 0.3, 0.6), o + lp + Vector3(0, 9.1, 0), flat(Color(0.9, 0.9, 0.85), 0.4, 0.0, 1.0))
+	for k in 14:
+		var ang := TAU * k / 14.0
+		_palm(o + Vector3(cos(ang) * 46.0, 0.0, sin(ang) * 38.0), 7.0 + (k % 3) * 1.5)
+	_label("CONCRETE TIDE SKATEPARK", o + Vector3(0, 3.6, 16.6), PI, Color(1.0, 0.85, 0.25), 140, 0.01)
 
 ## Sunset Beach (the owner's pictures 10 and 14): a wide white beach falling to clear turquoise water, a regulation sand
 ## court (16 x 8, blue boundary straps, the net at 2.43 m on padded posts with its antennae and guy ropes, the ref's
