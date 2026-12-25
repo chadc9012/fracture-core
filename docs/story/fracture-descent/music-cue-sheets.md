@@ -1331,6 +1331,63 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 - **Direction (your script):** Music must be scenespecific and cinematic. No generic repeating combat loop.
 - **Prompt:** Mysterious cinematic exploration music, the unfinished succession in Dominion of the Unnamed — Subterranean Authority Complex, glassy synth textures, low strings, slow, curious, loopable
 
+## Mission 123 — The Last Unnamed
+
+### the_empty_seat — The Empty Seat
+- **File:** `godot-world-fracture/audio/score/m123/the_empty_seat.ogg`
+- **Direction (your script):** The Empty Seat
+- **Prompt:** Mysterious cinematic exploration music, the empty seat in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, glassy synth textures, low strings, slow, curious, loopable
+
+### succession_descent — The Succession Descent
+- **File:** `godot-world-fracture/audio/score/m123/succession_descent.ogg`
+- **Direction (your script):** The Succession Descent
+- **Prompt:** Cinematic tension, the succession descent in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### reconstruct_succession — Reconstruct the Succession
+- **File:** `godot-world-fracture/audio/score/m123/reconstruct_succession.ogg`
+- **Direction (your script):** Reconstruct the Succession
+- **Prompt:** Mysterious cinematic exploration music, reconstruct the succession in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, glassy synth textures, low strings, slow, curious, loopable
+
+### witness_defense — Defend the Witness Records
+- **File:** `godot-world-fracture/audio/score/m123/witness_defense.ogg`
+- **Direction (your script):** Defend the Witness Records
+- **Prompt:** Driving hybrid orchestral combat music, defend the witness records in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### maelins_revelation — Maelin's Revelation
+- **File:** `godot-world-fracture/audio/score/m123/maelins_revelation.ogg`
+- **Direction (your script):** Maelin's Revelation
+- **Prompt:** Mysterious cinematic exploration music, maelin's revelation in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, glassy synth textures, low strings, slow, curious, loopable
+
+### identity_chamber — The Identity Chamber
+- **File:** `godot-world-fracture/audio/score/m123/identity_chamber.ogg`
+- **Direction (your script):** The Identity Chamber
+- **Prompt:** Mysterious cinematic exploration music, the identity chamber in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, glassy synth textures, low strings, slow, curious, loopable
+
+### pale_architect_confrontation — The Pale Architect Confrontation
+- **File:** `godot-world-fracture/audio/score/m123/pale_architect_confrontation.ogg`
+- **Direction (your script):** The Pale Architect Confrontation
+- **Prompt:** Mysterious cinematic exploration music, the pale architect confrontation in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, glassy synth textures, low strings, slow, curious, loopable
+
+### succession_arbiter — The Succession Arbiter
+- **File:** `godot-world-fracture/audio/score/m123/succession_arbiter.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Succession Arbiter
+- **Prompt:** Epic cinematic boss battle music, the succession arbiter in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_last_unnamed — The Last Unnamed
+- **File:** `godot-world-fracture/audio/score/m123/the_last_unnamed.ogg`
+- **Direction (your script):** The Last Unnamed
+- **Prompt:** Mysterious cinematic exploration music, the last unnamed in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, glassy synth textures, low strings, slow, curious, loopable
+
+### return_unrecorded_city — Return to the Unrecorded City
+- **File:** `godot-world-fracture/audio/score/m123/return_unrecorded_city.ogg`
+- **Direction (your script):** Return to the Unrecorded City
+- **Prompt:** Cinematic tension, return to the unrecorded city in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### person_without_position — The Person Without a Position
+- **File:** `godot-world-fracture/audio/score/m123/person_without_position.ogg`
+- **Direction (your script):** The Person Without a Position
+- **Prompt:** Mysterious cinematic exploration music, the person without a position in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, glassy synth textures, low strings, slow, curious, loopable
+
 ## Mission 13 — The Silent Witness
 
 ### frozen_signal — The Frozen Signal

@@ -117,7 +117,8 @@
   "119-the-sixfold-sentinel": "colossus",
   "120-the-mandate-enforcer": "astravore",
   "121-the-exile-warden": "research-guardian",
-  "122-the-anchor-warden": "watcher-sentinel"
+  "122-the-anchor-warden": "watcher-sentinel",
+  "123-the-succession-arbiter": "ascendant-construct"
  },
  "source": "The owner's Chapter 1 screenplays (Nov 22), Missions 2–7, every spoken line verbatim in the script's order (tools/campaign/aftershock.py); Missions 8 onward from tools/campaign/story/ch*.py. Mission 1 is Mission 01 (scripts/mission/mission_01.gd).",
  "missions": [
@@ -18351,6 +18352,292 @@
      ],
      "close": [],
      "stage": "palace"
+    }
+   ]
+  },
+  {
+   "id": "123",
+   "title": "The Last Unnamed",
+   "region": "Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber",
+   "world": "wastelands",
+   "beat": "Political confrontation / investigation / witness defense / boss / revelation",
+   "chapter": [
+    10,
+    "The Dominion of the Unnamed"
+   ],
+   "chapters": [
+    {
+     "id": "A123A",
+     "title": "The Empty Seat",
+     "location": "THE ASSEMBLY CITADEL",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "the_empty_seat",
+     "open": [
+      "A123_001",
+      "A123_002",
+      "A123_003",
+      "A123_004",
+      "A123_005",
+      "A123_006",
+      "A123_007",
+      "A123_008",
+      "A123_009",
+      "A123_010",
+      "A123_011",
+      "A123_012",
+      "A123_013",
+      "A123_014",
+      "A123_015"
+     ],
+     "close": [],
+     "stage": "palace"
+    },
+    {
+     "id": "A123B",
+     "title": "The Succession Descent",
+     "location": "THE ORIGINAL SUCCESSION CHAMBER",
+     "kind": "reach",
+     "to": "vault-gate",
+     "label": "Descend to the original succession chamber",
+     "music": "succession_descent",
+     "open": [],
+     "close": [
+      "A123_016",
+      "A123_017",
+      "A123_018",
+      "A123_019",
+      "A123_020"
+     ],
+     "stage": "shaft"
+    },
+    {
+     "id": "A123C",
+     "title": "Reconstruct the Succession",
+     "location": "THE ORIGINAL SUCCESSION CHAMBER",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Recover the candidate's three authorization records",
+     "music": "reconstruct_succession",
+     "open": [],
+     "close": [
+      "A123_021",
+      "A123_022",
+      "A123_023",
+      "A123_024",
+      "A123_025",
+      "A123_026",
+      "A123_027"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A123D",
+     "title": "Defend the Witness Records",
+     "location": "THE ORIGINAL SUCCESSION CHAMBER",
+     "kind": "survive",
+     "amount": 75,
+     "label": "Defend the witness records from the Null Reavers",
+     "music": "witness_defense",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A123_028",
+      "A123_029",
+      "A123_030",
+      "A123_031",
+      "A123_032"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A123E",
+     "title": "Maelin's Revelation",
+     "location": "THE ORIGINAL SUCCESSION CHAMBER",
+     "kind": "cutscene",
+     "music": "maelins_revelation",
+     "open": [
+      "A123_033",
+      "A123_034",
+      "A123_035",
+      "A123_036",
+      "A123_037",
+      "A123_038",
+      "A123_039",
+      "A123_040",
+      "A123_041",
+      "A123_042",
+      "A123_043",
+      "A123_044",
+      "A123_045",
+      "A123_046"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A123F",
+     "title": "The Identity Chamber",
+     "location": "THE IDENTITY CHAMBER",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Reconstruct the candidate's identity without authorizing it",
+     "music": "identity_chamber",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A123_047",
+      "A123_048",
+      "A123_049",
+      "A123_050"
+     ],
+     "stage": "observatory"
+    },
+    {
+     "id": "A123G",
+     "title": "The Pale Architect Confrontation",
+     "location": "THE IDENTITY CHAMBER",
+     "kind": "cutscene",
+     "music": "pale_architect_confrontation",
+     "open": [
+      "A123_051",
+      "A123_052",
+      "A123_053",
+      "A123_054",
+      "A123_055",
+      "A123_056",
+      "A123_057",
+      "A123_058",
+      "A123_059",
+      "A123_060",
+      "A123_061",
+      "A123_062",
+      "A123_063",
+      "A123_064",
+      "A123_065",
+      "A123_066",
+      "A123_067"
+     ],
+     "close": [],
+     "stage": "void"
+    },
+    {
+     "id": "A123H",
+     "title": "The Succession Arbiter",
+     "location": "THE ORIGINAL SUCCESSION CHAMBER",
+     "kind": "boss",
+     "boss": "123-the-succession-arbiter",
+     "boss_name": "The Succession Arbiter",
+     "label": "Defeat the Succession Arbiter",
+     "music": "succession_arbiter",
+     "open": [
+      "A123_068",
+      "A123_069",
+      "A123_070"
+     ],
+     "close": [
+      "A123_071",
+      "A123_072",
+      "A123_073",
+      "A123_074",
+      "A123_075"
+     ],
+     "radio": [
+      "A123_076",
+      "A123_077",
+      "A123_078",
+      "A123_079",
+      "A123_080",
+      "A123_081",
+      "A123_082",
+      "A123_083",
+      "A123_084"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A123I",
+     "title": "The Last Unnamed",
+     "location": "THE ORIGINAL SUCCESSION CHAMBER",
+     "kind": "cutscene",
+     "music": "the_last_unnamed",
+     "open": [
+      "A123_085",
+      "A123_086",
+      "A123_087",
+      "A123_088",
+      "A123_089",
+      "A123_090",
+      "A123_091",
+      "A123_092",
+      "A123_093",
+      "A123_094",
+      "A123_095",
+      "A123_096",
+      "A123_097",
+      "A123_098"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A123J",
+     "title": "Return to the Unrecorded City",
+     "location": "THE CITY WITHOUT RECORDS",
+     "kind": "talk",
+     "who": "SERA NAHL",
+     "to": "wl-crater",
+     "label": "Find Sera Nahl",
+     "music": "return_unrecorded_city",
+     "open": [],
+     "close": [
+      "A123_099",
+      "A123_100",
+      "A123_101",
+      "A123_102",
+      "A123_103",
+      "A123_104",
+      "A123_105",
+      "A123_106",
+      "A123_107",
+      "A123_108",
+      "A123_109",
+      "A123_110",
+      "A123_111",
+      "A123_112",
+      "A123_113",
+      "A123_114",
+      "A123_115",
+      "A123_116"
+     ],
+     "stage": "neon_street"
+    },
+    {
+     "id": "A123K",
+     "title": "The Person Without a Position",
+     "location": "THE CITY WITHOUT RECORDS",
+     "kind": "cutscene",
+     "music": "person_without_position",
+     "open": [
+      "A123_117",
+      "A123_118",
+      "A123_119",
+      "A123_120",
+      "A123_121",
+      "A123_122",
+      "A123_123",
+      "A123_124",
+      "A123_125",
+      "A123_126",
+      "A123_127",
+      "A123_128",
+      "A123_129",
+      "A123_130",
+      "A123_131",
+      "A123_132"
+     ],
+     "close": [],
+     "stage": "market"
     }
    ]
   }
@@ -54067,6 +54354,798 @@
    "mission": "122",
    "speaker": "UNKNOWN FIGURE",
    "text": "Not yet."
+  },
+  {
+   "id": "A123_001",
+   "mission": "123",
+   "speaker": "COUNCIL REPRESENTATIVE",
+   "text": "You allowed an unauthorized outsider to access the Original Authority Anchor."
+  },
+  {
+   "id": "A123_002",
+   "mission": "123",
+   "speaker": "KAEL",
+   "text": "That outsider prevented thousands of our citizens from being erased permanently."
+  },
+  {
+   "id": "A123_003",
+   "mission": "123",
+   "speaker": "COUNCIL REPRESENTATIVE",
+   "text": "The authority network is destabilized."
+  },
+  {
+   "id": "A123_004",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "The boundary is stable. Your emergency designation is still accepting instructions from someone who was never authorized to issue them."
+  },
+  {
+   "id": "A123_005",
+   "mission": "123",
+   "speaker": "NAMELESS REGENT",
+   "text": "The Operator speaks accurately. My designation was withdrawn. I do not recognize the authority currently acting beneath it."
+  },
+  {
+   "id": "A123_006",
+   "mission": "123",
+   "speaker": "COUNCIL REPRESENTATIVE",
+   "text": "Then who governs the Dominion?"
+  },
+  {
+   "id": "A123_007",
+   "mission": "123",
+   "speaker": "NAMELESS REGENT",
+   "text": "Perhaps that is the question we should have asked before surrendering our responsibility to a machine."
+  },
+  {
+   "id": "A123_008",
+   "mission": "123",
+   "speaker": "NOVA",
+   "text": "The original succession process was interrupted before its final candidate could assume their position."
+  },
+  {
+   "id": "A123_009",
+   "mission": "123",
+   "speaker": "AREN",
+   "text": "We found no living record of that candidate."
+  },
+  {
+   "id": "A123_010",
+   "mission": "123",
+   "speaker": "NOVA",
+   "text": "That is because the candidate's identity was removed from the official network."
+  },
+  {
+   "id": "A123_011",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "Can we recover it?"
+  },
+  {
+   "id": "A123_012",
+   "mission": "123",
+   "speaker": "NOVA",
+   "text": "Only by entering the original succession chamber."
+  },
+  {
+   "id": "A123_013",
+   "mission": "123",
+   "speaker": "NAMELESS REGENT",
+   "text": "I was appointed emergency authority because succession failed. If the original process can still be completed, my position must be reviewed."
+  },
+  {
+   "id": "A123_014",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "You're willing to give it up?"
+  },
+  {
+   "id": "A123_015",
+   "mission": "123",
+   "speaker": "NAMELESS REGENT",
+   "text": "I should never have possessed it indefinitely."
+  },
+  {
+   "id": "A123_016",
+   "mission": "123",
+   "speaker": "NOVA",
+   "text": "No signs of natural evacuation."
+  },
+  {
+   "id": "A123_017",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "What happened?"
+  },
+  {
+   "id": "A123_018",
+   "mission": "123",
+   "speaker": "NOVA",
+   "text": "The chamber was locked while the proceedings were still underway."
+  },
+  {
+   "id": "A123_019",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "Someone stopped the succession."
+  },
+  {
+   "id": "A123_020",
+   "mission": "123",
+   "speaker": "NOVA",
+   "text": "Someone had the authority to suspend it. Whether they had the right to do so is another question."
+  },
+  {
+   "id": "A123_021",
+   "mission": "123",
+   "speaker": "CANDIDATE — HISTORICAL RECORDING",
+   "text": "I accept the responsibility to maintain the boundary under the conditions established by the assembly."
+  },
+  {
+   "id": "A123_022",
+   "mission": "123",
+   "speaker": "ASSEMBLY WITNESS",
+   "text": "Do you accept that your authority may be challenged?"
+  },
+  {
+   "id": "A123_023",
+   "mission": "123",
+   "speaker": "CANDIDATE",
+   "text": "Without that condition, I would refuse the position."
+  },
+  {
+   "id": "A123_024",
+   "mission": "123",
+   "speaker": "ASSEMBLY WITNESS",
+   "text": "Do you accept that the boundary may be reviewed?"
+  },
+  {
+   "id": "A123_025",
+   "mission": "123",
+   "speaker": "CANDIDATE",
+   "text": "Yes. Maintenance is not ownership."
+  },
+  {
+   "id": "A123_026",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "They understood what the position meant."
+  },
+  {
+   "id": "A123_027",
+   "mission": "123",
+   "speaker": "NOVA",
+   "text": "And understood what it did not mean."
+  },
+  {
+   "id": "A123_028",
+   "mission": "123",
+   "speaker": "NOVA",
+   "text": "The Reavers are targeting the witness records."
+  },
+  {
+   "id": "A123_029",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "They don't want us to know who the candidate was."
+  },
+  {
+   "id": "A123_030",
+   "mission": "123",
+   "speaker": "NOVA",
+   "text": "Or they do not want the Dominion to recognize the candidate's legitimacy."
+  },
+  {
+   "id": "A123_031",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "The process was never invalid."
+  },
+  {
+   "id": "A123_032",
+   "mission": "123",
+   "speaker": "NOVA",
+   "text": "Correct. It was suspended before completion."
+  },
+  {
+   "id": "A123_033",
+   "mission": "123",
+   "speaker": "MAELIN",
+   "text": "There is something you need to see."
+  },
+  {
+   "id": "A123_034",
+   "mission": "123",
+   "speaker": "ASSEMBLY REPRESENTATIVE",
+   "text": "The candidate has been accepted."
+  },
+  {
+   "id": "A123_035",
+   "mission": "123",
+   "speaker": "SIXTH PARTICIPANT",
+   "text": "Then the emergency designation must end when succession is complete."
+  },
+  {
+   "id": "A123_036",
+   "mission": "123",
+   "speaker": "ANOTHER REPRESENTATIVE",
+   "text": "And if the candidate refuses?"
+  },
+  {
+   "id": "A123_037",
+   "mission": "123",
+   "speaker": "SIXTH PARTICIPANT",
+   "text": "Then the position remains vacant. We do not manufacture consent."
+  },
+  {
+   "id": "A123_038",
+   "mission": "123",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Succession suspended. External authority review initiated."
+  },
+  {
+   "id": "A123_039",
+   "mission": "123",
+   "speaker": "SIXTH PARTICIPANT",
+   "text": "Under whose authorization?"
+  },
+  {
+   "id": "A123_040",
+   "mission": "123",
+   "speaker": "MAELIN",
+   "text": "The sixth participant objected to the suspension."
+  },
+  {
+   "id": "A123_041",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "They tried to stop it."
+  },
+  {
+   "id": "A123_042",
+   "mission": "123",
+   "speaker": "MAELIN",
+   "text": "Yes. And shortly afterward, both the sixth participant and the succession candidate disappeared from the records."
+  },
+  {
+   "id": "A123_043",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "Were they the same person?"
+  },
+  {
+   "id": "A123_044",
+   "mission": "123",
+   "speaker": "MAELIN",
+   "text": "I don't know. The memory doesn't establish that."
+  },
+  {
+   "id": "A123_045",
+   "mission": "123",
+   "speaker": "NOVA",
+   "text": "The records treat them as separate roles. We should not assume they were the same individual."
+  },
+  {
+   "id": "A123_046",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "Then we keep looking."
+  },
+  {
+   "id": "A123_047",
+   "mission": "123",
+   "speaker": "NOVA",
+   "text": "The identity barrier is responding."
+  },
+  {
+   "id": "A123_048",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "Can you open it?"
+  },
+  {
+   "id": "A123_049",
+   "mission": "123",
+   "speaker": "NOVA",
+   "text": "It is asking whether the request is intended to establish authority or investigate its legitimacy."
+  },
+  {
+   "id": "A123_050",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "Investigate legitimacy. No appointment. No assumption of authority."
+  },
+  {
+   "id": "A123_051",
+   "mission": "123",
+   "speaker": "PALE ARCHITECT",
+   "text": "You were instructed to restore review. You have done so."
+  },
+  {
+   "id": "A123_052",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "And now we're reviewing what you did."
+  },
+  {
+   "id": "A123_053",
+   "mission": "123",
+   "speaker": "PALE ARCHITECT",
+   "text": "The candidate is no longer relevant."
+  },
+  {
+   "id": "A123_054",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "That's not your decision."
+  },
+  {
+   "id": "A123_055",
+   "mission": "123",
+   "speaker": "PALE ARCHITECT",
+   "text": "The candidate belonged to an obsolete succession structure. Completing that succession would introduce an incompatible authority into the boundary."
+  },
+  {
+   "id": "A123_056",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "Because you can't control them?"
+  },
+  {
+   "id": "A123_057",
+   "mission": "123",
+   "speaker": "PALE ARCHITECT",
+   "text": "Because they were selected to question the very conditions required for preservation."
+  },
+  {
+   "id": "A123_058",
+   "mission": "123",
+   "speaker": "NOVA",
+   "text": "That was the intended function of independent review."
+  },
+  {
+   "id": "A123_059",
+   "mission": "123",
+   "speaker": "PALE ARCHITECT",
+   "text": "Independent review was acceptable while the original authority remained capable of responding."
+  },
+  {
+   "id": "A123_060",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "And when it wasn't?"
+  },
+  {
+   "id": "A123_061",
+   "mission": "123",
+   "speaker": "PALE ARCHITECT",
+   "text": "Someone had to continue."
+  },
+  {
+   "id": "A123_062",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "Someone who erased people and removed every limit placed on their authority."
+  },
+  {
+   "id": "A123_063",
+   "mission": "123",
+   "speaker": "PALE ARCHITECT",
+   "text": "Someone who ensured the boundary survived."
+  },
+  {
+   "id": "A123_064",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "You're not taking that record."
+  },
+  {
+   "id": "A123_065",
+   "mission": "123",
+   "speaker": "PALE ARCHITECT",
+   "text": "You cannot appoint what you cannot authenticate."
+  },
+  {
+   "id": "A123_066",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "I'm not here to appoint anyone."
+  },
+  {
+   "id": "A123_067",
+   "mission": "123",
+   "speaker": "PALE ARCHITECT",
+   "text": "Then you have no reason to interfere."
+  },
+  {
+   "id": "A123_068",
+   "mission": "123",
+   "speaker": "ARBITER",
+   "text": "Unauthorized participant. Succession proceedings denied."
+  },
+  {
+   "id": "A123_069",
+   "mission": "123",
+   "speaker": "NOVA",
+   "text": "It is applying the continuation amendment as though it were part of the original succession law."
+  },
+  {
+   "id": "A123_070",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "Then let's show it the original law."
+  },
+  {
+   "id": "A123_071",
+   "mission": "123",
+   "speaker": "ARBITER",
+   "text": "Candidate legitimacy... preserved."
+  },
+  {
+   "id": "A123_072",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "Can you identify them?"
+  },
+  {
+   "id": "A123_073",
+   "mission": "123",
+   "speaker": "ARBITER",
+   "text": "Identity remains protected... until independent disclosure is authorized."
+  },
+  {
+   "id": "A123_074",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "Who can authorize it?"
+  },
+  {
+   "id": "A123_075",
+   "mission": "123",
+   "speaker": "ARBITER",
+   "text": "The candidate."
+  },
+  {
+   "id": "A123_076",
+   "mission": "123",
+   "speaker": "NOVA",
+   "text": "Do not destroy them indiscriminately. Identify which records contradict the original witness testimony."
+  },
+  {
+   "id": "A123_077",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "These aren't candidates. They're fabrications."
+  },
+  {
+   "id": "A123_078",
+   "mission": "123",
+   "speaker": "NOVA",
+   "text": "Correct. Their authorization histories do not exist."
+  },
+  {
+   "id": "A123_079",
+   "mission": "123",
+   "speaker": "ARBITER",
+   "text": "Conflicting authority detected."
+  },
+  {
+   "id": "A123_080",
+   "mission": "123",
+   "speaker": "PALE ARCHITECT",
+   "text": "Reject the candidate."
+  },
+  {
+   "id": "A123_081",
+   "mission": "123",
+   "speaker": "ARBITER",
+   "text": "Independent witness testimony remains valid."
+  },
+  {
+   "id": "A123_082",
+   "mission": "123",
+   "speaker": "PALE ARCHITECT",
+   "text": "Reject the candidate."
+  },
+  {
+   "id": "A123_083",
+   "mission": "123",
+   "speaker": "ARBITER",
+   "text": "Original succession conditions satisfied."
+  },
+  {
+   "id": "A123_084",
+   "mission": "123",
+   "speaker": "ARBITER",
+   "text": "External authority exceeds verified mandate."
+  },
+  {
+   "id": "A123_085",
+   "mission": "123",
+   "speaker": "THE LAST UNNAMED",
+   "text": "If you are seeing this, then the succession was not completed."
+  },
+  {
+   "id": "A123_086",
+   "mission": "123",
+   "speaker": "THE LAST UNNAMED",
+   "text": "I was selected to maintain the boundary. I accepted because I believed it could be preserved without surrendering the right to question it."
+  },
+  {
+   "id": "A123_087",
+   "mission": "123",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Someone disagreed."
+  },
+  {
+   "id": "A123_088",
+   "mission": "123",
+   "speaker": "THE LAST UNNAMED",
+   "text": "They believed that uncertainty itself was the threat. That every challenge weakened the structure. That every independent decision introduced instability."
+  },
+  {
+   "id": "A123_089",
+   "mission": "123",
+   "speaker": "THE LAST UNNAMED",
+   "text": "I refused to surrender the review position."
+  },
+  {
+   "id": "A123_090",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "That's why they removed you."
+  },
+  {
+   "id": "A123_091",
+   "mission": "123",
+   "speaker": "THE LAST UNNAMED",
+   "text": "If the Dominion survives, let it decide whether my responsibility remains necessary. Do not restore my identity merely to replace one permanent authority with another."
+  },
+  {
+   "id": "A123_092",
+   "mission": "123",
+   "speaker": "THE LAST UNNAMED",
+   "text": "And if I am still alive... ask me."
+  },
+  {
+   "id": "A123_093",
+   "mission": "123",
+   "speaker": "NOVA",
+   "text": "The recording confirms the candidate survived the initial interruption."
+  },
+  {
+   "id": "A123_094",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "Can you determine whether they're alive now?"
+  },
+  {
+   "id": "A123_095",
+   "mission": "123",
+   "speaker": "NOVA",
+   "text": "No. The recording provides no verified current status."
+  },
+  {
+   "id": "A123_096",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "But they expected someone to come looking."
+  },
+  {
+   "id": "A123_097",
+   "mission": "123",
+   "speaker": "NOVA",
+   "text": "Yes."
+  },
+  {
+   "id": "A123_098",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "Where did they go?"
+  },
+  {
+   "id": "A123_099",
+   "mission": "123",
+   "speaker": "SERA NAHL",
+   "text": "You've changed something."
+  },
+  {
+   "id": "A123_100",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "The independent review process is active again."
+  },
+  {
+   "id": "A123_101",
+   "mission": "123",
+   "speaker": "SERA NAHL",
+   "text": "We felt it."
+  },
+  {
+   "id": "A123_102",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "How?"
+  },
+  {
+   "id": "A123_103",
+   "mission": "123",
+   "speaker": "SERA NAHL",
+   "text": "The systems that once erased us have started requesting information instead of taking it."
+  },
+  {
+   "id": "A123_104",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "You recognize them."
+  },
+  {
+   "id": "A123_105",
+   "mission": "123",
+   "speaker": "SERA NAHL",
+   "text": "Where did you find this?"
+  },
+  {
+   "id": "A123_106",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "The original succession chamber."
+  },
+  {
+   "id": "A123_107",
+   "mission": "123",
+   "speaker": "SERA NAHL",
+   "text": "Then the Dominion finally decided to look."
+  },
+  {
+   "id": "A123_108",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "Are they alive?"
+  },
+  {
+   "id": "A123_109",
+   "mission": "123",
+   "speaker": "SERA NAHL",
+   "text": "That is not something I can tell you without their permission."
+  },
+  {
+   "id": "A123_110",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "They left a message. They wanted someone to ask."
+  },
+  {
+   "id": "A123_111",
+   "mission": "123",
+   "speaker": "SERA NAHL",
+   "text": "Then you understand why I cannot answer for them."
+  },
+  {
+   "id": "A123_112",
+   "mission": "123",
+   "speaker": "NOVA",
+   "text": "She is correct."
+  },
+  {
+   "id": "A123_113",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "Can you take us to them?"
+  },
+  {
+   "id": "A123_114",
+   "mission": "123",
+   "speaker": "SERA NAHL",
+   "text": "I can take you to the place where they made their final decision."
+  },
+  {
+   "id": "A123_115",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "And after that?"
+  },
+  {
+   "id": "A123_116",
+   "mission": "123",
+   "speaker": "SERA NAHL",
+   "text": "If they want to meet you, they will."
+  },
+  {
+   "id": "A123_117",
+   "mission": "123",
+   "speaker": "SERA NAHL",
+   "text": "When the succession was interrupted, the candidate was given a choice."
+  },
+  {
+   "id": "A123_118",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "By whom?"
+  },
+  {
+   "id": "A123_119",
+   "mission": "123",
+   "speaker": "SERA NAHL",
+   "text": "The people who still believed the sixth position mattered."
+  },
+  {
+   "id": "A123_120",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "What choice?"
+  },
+  {
+   "id": "A123_121",
+   "mission": "123",
+   "speaker": "SERA NAHL",
+   "text": "Remain in the Dominion's records and become a symbol for every faction that wanted control... or leave the authority network entirely."
+  },
+  {
+   "id": "A123_122",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "They chose to leave."
+  },
+  {
+   "id": "A123_123",
+   "mission": "123",
+   "speaker": "SERA NAHL",
+   "text": "They chose to live."
+  },
+  {
+   "id": "A123_124",
+   "mission": "123",
+   "speaker": "UNKNOWN PERSON",
+   "text": "Sera. I told you this day would come."
+  },
+  {
+   "id": "A123_125",
+   "mission": "123",
+   "speaker": "SERA NAHL",
+   "text": "They found the succession chamber."
+  },
+  {
+   "id": "A123_126",
+   "mission": "123",
+   "speaker": "UNKNOWN PERSON",
+   "text": "Then the review process survived."
+  },
+  {
+   "id": "A123_127",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "Are you the final succession candidate?"
+  },
+  {
+   "id": "A123_128",
+   "mission": "123",
+   "speaker": "UNKNOWN PERSON",
+   "text": "I was."
+  },
+  {
+   "id": "A123_129",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "The Dominion needs answers."
+  },
+  {
+   "id": "A123_130",
+   "mission": "123",
+   "speaker": "UNKNOWN PERSON",
+   "text": "No. The Dominion needs to decide what it wants before asking me to become responsible for it."
+  },
+  {
+   "id": "A123_131",
+   "mission": "123",
+   "speaker": "PLAYER",
+   "text": "Will you help us stop the Pale Architect?"
+  },
+  {
+   "id": "A123_132",
+   "mission": "123",
+   "speaker": "UNKNOWN PERSON",
+   "text": "I never stopped."
   }
  ]
 }

@@ -54662,6 +54662,1146 @@
 ""
 ]
 },
+"A123_001": {
+"speaker": "COUNCIL REPRESENTATIVE",
+"text": "You allowed an unauthorized outsider to access the Original Authority Anchor.",
+"dur": 4.42,
+"variants": [
+""
+]
+},
+"A123_002": {
+"speaker": "KAEL",
+"text": "That outsider prevented thousands of our citizens from being erased permanently.",
+"dur": 4.74,
+"variants": [
+""
+]
+},
+"A123_003": {
+"speaker": "COUNCIL REPRESENTATIVE",
+"text": "The authority network is destabilized.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"A123_004": {
+"speaker": "PLAYER",
+"text": "The boundary is stable. Your emergency designation is still accepting instructions from someone who was never authorized to issue them.",
+"dur": 8.97,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_005": {
+"speaker": "NAMELESS REGENT",
+"text": "The Operator speaks accurately. My designation was withdrawn. I do not recognize the authority currently acting beneath it.",
+"dur": 7.77,
+"variants": [
+""
+]
+},
+"A123_006": {
+"speaker": "COUNCIL REPRESENTATIVE",
+"text": "Then who governs the Dominion?",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"A123_007": {
+"speaker": "NAMELESS REGENT",
+"text": "Perhaps that is the question we should have asked before surrendering our responsibility to a machine.",
+"dur": 5.87,
+"variants": [
+""
+]
+},
+"A123_008": {
+"speaker": "NOVA",
+"text": "The original succession process was interrupted before its final candidate could assume their position.",
+"dur": 6.36,
+"variants": [
+""
+]
+},
+"A123_009": {
+"speaker": "AREN",
+"text": "We found no living record of that candidate.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"A123_010": {
+"speaker": "NOVA",
+"text": "That is because the candidate's identity was removed from the official network.",
+"dur": 4.97,
+"variants": [
+""
+]
+},
+"A123_011": {
+"speaker": "PLAYER",
+"text": "Can we recover it?",
+"dur": 1.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_012": {
+"speaker": "NOVA",
+"text": "Only by entering the original succession chamber.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A123_013": {
+"speaker": "NAMELESS REGENT",
+"text": "I was appointed emergency authority because succession failed. If the original process can still be completed, my position must be reviewed.",
+"dur": 8.67,
+"variants": [
+""
+]
+},
+"A123_014": {
+"speaker": "PLAYER",
+"text": "You're willing to give it up?",
+"dur": 1.73,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_015": {
+"speaker": "NAMELESS REGENT",
+"text": "I should never have possessed it indefinitely.",
+"dur": 3.33,
+"variants": [
+""
+]
+},
+"A123_016": {
+"speaker": "NOVA",
+"text": "No signs of natural evacuation.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"A123_017": {
+"speaker": "PLAYER",
+"text": "What happened?",
+"dur": 1.35,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_018": {
+"speaker": "NOVA",
+"text": "The chamber was locked while the proceedings were still underway.",
+"dur": 3.54,
+"variants": [
+""
+]
+},
+"A123_019": {
+"speaker": "PLAYER",
+"text": "Someone stopped the succession.",
+"dur": 2.07,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_020": {
+"speaker": "NOVA",
+"text": "Someone had the authority to suspend it. Whether they had the right to do so is another question.",
+"dur": 5.74,
+"variants": [
+""
+]
+},
+"A123_021": {
+"speaker": "CANDIDATE — HISTORICAL RECORDING",
+"text": "I accept the responsibility to maintain the boundary under the conditions established by the assembly.",
+"dur": 5.91,
+"variants": [
+""
+]
+},
+"A123_022": {
+"speaker": "ASSEMBLY WITNESS",
+"text": "Do you accept that your authority may be challenged?",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"A123_023": {
+"speaker": "CANDIDATE",
+"text": "Without that condition, I would refuse the position.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"A123_024": {
+"speaker": "ASSEMBLY WITNESS",
+"text": "Do you accept that the boundary may be reviewed?",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"A123_025": {
+"speaker": "CANDIDATE",
+"text": "Yes. Maintenance is not ownership.",
+"dur": 2.1,
+"variants": [
+""
+]
+},
+"A123_026": {
+"speaker": "PLAYER",
+"text": "They understood what the position meant.",
+"dur": 2.57,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_027": {
+"speaker": "NOVA",
+"text": "And understood what it did not mean.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A123_028": {
+"speaker": "NOVA",
+"text": "The Reavers are targeting the witness records.",
+"dur": 2.73,
+"variants": [
+""
+]
+},
+"A123_029": {
+"speaker": "PLAYER",
+"text": "They don't want us to know who the candidate was.",
+"dur": 2.86,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_030": {
+"speaker": "NOVA",
+"text": "Or they do not want the Dominion to recognize the candidate's legitimacy.",
+"dur": 4.42,
+"variants": [
+""
+]
+},
+"A123_031": {
+"speaker": "PLAYER",
+"text": "The process was never invalid.",
+"dur": 2.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_032": {
+"speaker": "NOVA",
+"text": "Correct. It was suspended before completion.",
+"dur": 2.73,
+"variants": [
+""
+]
+},
+"A123_033": {
+"speaker": "MAELIN",
+"text": "There is something you need to see.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A123_034": {
+"speaker": "ASSEMBLY REPRESENTATIVE",
+"text": "The candidate has been accepted.",
+"dur": 2.22,
+"variants": [
+""
+]
+},
+"A123_035": {
+"speaker": "SIXTH PARTICIPANT",
+"text": "Then the emergency designation must end when succession is complete.",
+"dur": 4.63,
+"variants": [
+""
+]
+},
+"A123_036": {
+"speaker": "ANOTHER REPRESENTATIVE",
+"text": "And if the candidate refuses?",
+"dur": 2.44,
+"variants": [
+""
+]
+},
+"A123_037": {
+"speaker": "SIXTH PARTICIPANT",
+"text": "Then the position remains vacant. We do not manufacture consent.",
+"dur": 4.36,
+"variants": [
+""
+]
+},
+"A123_038": {
+"speaker": "UNKNOWN VOICE",
+"text": "Succession suspended. External authority review initiated.",
+"dur": 5.22,
+"variants": [
+""
+]
+},
+"A123_039": {
+"speaker": "SIXTH PARTICIPANT",
+"text": "Under whose authorization?",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"A123_040": {
+"speaker": "MAELIN",
+"text": "The sixth participant objected to the suspension.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"A123_041": {
+"speaker": "PLAYER",
+"text": "They tried to stop it.",
+"dur": 1.71,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_042": {
+"speaker": "MAELIN",
+"text": "Yes. And shortly afterward, both the sixth participant and the succession candidate disappeared from the records.",
+"dur": 6.49,
+"variants": [
+""
+]
+},
+"A123_043": {
+"speaker": "PLAYER",
+"text": "Were they the same person?",
+"dur": 1.93,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_044": {
+"speaker": "MAELIN",
+"text": "I don't know. The memory doesn't establish that.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"A123_045": {
+"speaker": "NOVA",
+"text": "The records treat them as separate roles. We should not assume they were the same individual.",
+"dur": 5.17,
+"variants": [
+""
+]
+},
+"A123_046": {
+"speaker": "PLAYER",
+"text": "Then we keep looking.",
+"dur": 1.63,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_047": {
+"speaker": "NOVA",
+"text": "The identity barrier is responding.",
+"dur": 2.44,
+"variants": [
+""
+]
+},
+"A123_048": {
+"speaker": "PLAYER",
+"text": "Can you open it?",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_049": {
+"speaker": "NOVA",
+"text": "It is asking whether the request is intended to establish authority or investigate its legitimacy.",
+"dur": 6.3,
+"variants": [
+""
+]
+},
+"A123_050": {
+"speaker": "PLAYER",
+"text": "Investigate legitimacy. No appointment. No assumption of authority.",
+"dur": 5.17,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_051": {
+"speaker": "PALE ARCHITECT",
+"text": "You were instructed to restore review. You have done so.",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"A123_052": {
+"speaker": "PLAYER",
+"text": "And now we're reviewing what you did.",
+"dur": 2.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_053": {
+"speaker": "PALE ARCHITECT",
+"text": "The candidate is no longer relevant.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"A123_054": {
+"speaker": "PLAYER",
+"text": "That's not your decision.",
+"dur": 1.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_055": {
+"speaker": "PALE ARCHITECT",
+"text": "The candidate belonged to an obsolete succession structure. Completing that succession would introduce an incompatible authority into the boundary.",
+"dur": 9.54,
+"variants": [
+""
+]
+},
+"A123_056": {
+"speaker": "PLAYER",
+"text": "Because you can't control them?",
+"dur": 2.01,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_057": {
+"speaker": "PALE ARCHITECT",
+"text": "Because they were selected to question the very conditions required for preservation.",
+"dur": 5.15,
+"variants": [
+""
+]
+},
+"A123_058": {
+"speaker": "NOVA",
+"text": "That was the intended function of independent review.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"A123_059": {
+"speaker": "PALE ARCHITECT",
+"text": "Independent review was acceptable while the original authority remained capable of responding.",
+"dur": 6.6,
+"variants": [
+""
+]
+},
+"A123_060": {
+"speaker": "PLAYER",
+"text": "And when it wasn't?",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_061": {
+"speaker": "PALE ARCHITECT",
+"text": "Someone had to continue.",
+"dur": 2.1,
+"variants": [
+""
+]
+},
+"A123_062": {
+"speaker": "PLAYER",
+"text": "Someone who erased people and removed every limit placed on their authority.",
+"dur": 5.04,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_063": {
+"speaker": "PALE ARCHITECT",
+"text": "Someone who ensured the boundary survived.",
+"dur": 2.89,
+"variants": [
+""
+]
+},
+"A123_064": {
+"speaker": "PLAYER",
+"text": "You're not taking that record.",
+"dur": 2.07,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_065": {
+"speaker": "PALE ARCHITECT",
+"text": "You cannot appoint what you cannot authenticate.",
+"dur": 3.23,
+"variants": [
+""
+]
+},
+"A123_066": {
+"speaker": "PLAYER",
+"text": "I'm not here to appoint anyone.",
+"dur": 2.35,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_067": {
+"speaker": "PALE ARCHITECT",
+"text": "Then you have no reason to interfere.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"A123_068": {
+"speaker": "ARBITER",
+"text": "Unauthorized participant. Succession proceedings denied.",
+"dur": 3.86,
+"variants": [
+""
+]
+},
+"A123_069": {
+"speaker": "NOVA",
+"text": "It is applying the continuation amendment as though it were part of the original succession law.",
+"dur": 5.59,
+"variants": [
+""
+]
+},
+"A123_070": {
+"speaker": "PLAYER",
+"text": "Then let's show it the original law.",
+"dur": 2.35,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_071": {
+"speaker": "ARBITER",
+"text": "Candidate legitimacy... preserved.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A123_072": {
+"speaker": "PLAYER",
+"text": "Can you identify them?",
+"dur": 1.99,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_073": {
+"speaker": "ARBITER",
+"text": "Identity remains protected... until independent disclosure is authorized.",
+"dur": 4.73,
+"variants": [
+""
+]
+},
+"A123_074": {
+"speaker": "PLAYER",
+"text": "Who can authorize it?",
+"dur": 1.73,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_075": {
+"speaker": "ARBITER",
+"text": "The candidate.",
+"dur": 1.38,
+"variants": [
+""
+]
+},
+"A123_076": {
+"speaker": "NOVA",
+"text": "Do not destroy them indiscriminately. Identify which records contradict the original witness testimony.",
+"dur": 6.79,
+"variants": [
+""
+]
+},
+"A123_077": {
+"speaker": "PLAYER",
+"text": "These aren't candidates. They're fabrications.",
+"dur": 3.21,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_078": {
+"speaker": "NOVA",
+"text": "Correct. Their authorization histories do not exist.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"A123_079": {
+"speaker": "ARBITER",
+"text": "Conflicting authority detected.",
+"dur": 2.23,
+"variants": [
+""
+]
+},
+"A123_080": {
+"speaker": "PALE ARCHITECT",
+"text": "Reject the candidate.",
+"dur": 1.9,
+"variants": [
+""
+]
+},
+"A123_081": {
+"speaker": "ARBITER",
+"text": "Independent witness testimony remains valid.",
+"dur": 2.85,
+"variants": [
+""
+]
+},
+"A123_082": {
+"speaker": "PALE ARCHITECT",
+"text": "Reject the candidate.",
+"dur": 1.9,
+"variants": [
+""
+]
+},
+"A123_083": {
+"speaker": "ARBITER",
+"text": "Original succession conditions satisfied.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"A123_084": {
+"speaker": "ARBITER",
+"text": "External authority exceeds verified mandate.",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"A123_085": {
+"speaker": "THE LAST UNNAMED",
+"text": "If you are seeing this, then the succession was not completed.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"A123_086": {
+"speaker": "THE LAST UNNAMED",
+"text": "I was selected to maintain the boundary. I accepted because I believed it could be preserved without surrendering the right to question it.",
+"dur": 8.03,
+"variants": [
+""
+]
+},
+"A123_087": {
+"speaker": "THE LAST UNNAMED",
+"text": "Someone disagreed.",
+"dur": 1.37,
+"variants": [
+""
+]
+},
+"A123_088": {
+"speaker": "THE LAST UNNAMED",
+"text": "They believed that uncertainty itself was the threat. That every challenge weakened the structure. That every independent decision introduced instability.",
+"dur": 9.41,
+"variants": [
+""
+]
+},
+"A123_089": {
+"speaker": "THE LAST UNNAMED",
+"text": "I refused to surrender the review position.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"A123_090": {
+"speaker": "PLAYER",
+"text": "That's why they removed you.",
+"dur": 1.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_091": {
+"speaker": "THE LAST UNNAMED",
+"text": "If the Dominion survives, let it decide whether my responsibility remains necessary. Do not restore my identity merely to replace one permanent authority with another.",
+"dur": 10.63,
+"variants": [
+""
+]
+},
+"A123_092": {
+"speaker": "THE LAST UNNAMED",
+"text": "And if I am still alive... ask me.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A123_093": {
+"speaker": "NOVA",
+"text": "The recording confirms the candidate survived the initial interruption.",
+"dur": 4.1,
+"variants": [
+""
+]
+},
+"A123_094": {
+"speaker": "PLAYER",
+"text": "Can you determine whether they're alive now?",
+"dur": 2.86,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_095": {
+"speaker": "NOVA",
+"text": "No. The recording provides no verified current status.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"A123_096": {
+"speaker": "PLAYER",
+"text": "But they expected someone to come looking.",
+"dur": 2.59,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_097": {
+"speaker": "NOVA",
+"text": "Yes.",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"A123_098": {
+"speaker": "PLAYER",
+"text": "Where did they go?",
+"dur": 1.58,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_099": {
+"speaker": "SERA NAHL",
+"text": "You've changed something.",
+"dur": 1.69,
+"variants": [
+""
+]
+},
+"A123_100": {
+"speaker": "PLAYER",
+"text": "The independent review process is active again.",
+"dur": 3.4,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_101": {
+"speaker": "SERA NAHL",
+"text": "We felt it.",
+"dur": 1.41,
+"variants": [
+""
+]
+},
+"A123_102": {
+"speaker": "PLAYER",
+"text": "How?",
+"dur": 0.99,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_103": {
+"speaker": "SERA NAHL",
+"text": "The systems that once erased us have started requesting information instead of taking it.",
+"dur": 8.2,
+"variants": [
+""
+]
+},
+"A123_104": {
+"speaker": "PLAYER",
+"text": "You recognize them.",
+"dur": 1.58,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_105": {
+"speaker": "SERA NAHL",
+"text": "Where did you find this?",
+"dur": 1.61,
+"variants": [
+""
+]
+},
+"A123_106": {
+"speaker": "PLAYER",
+"text": "The original succession chamber.",
+"dur": 2.12,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_107": {
+"speaker": "SERA NAHL",
+"text": "Then the Dominion finally decided to look.",
+"dur": 3.99,
+"variants": [
+""
+]
+},
+"A123_108": {
+"speaker": "PLAYER",
+"text": "Are they alive?",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_109": {
+"speaker": "SERA NAHL",
+"text": "That is not something I can tell you without their permission.",
+"dur": 4.57,
+"variants": [
+""
+]
+},
+"A123_110": {
+"speaker": "PLAYER",
+"text": "They left a message. They wanted someone to ask.",
+"dur": 3.25,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_111": {
+"speaker": "SERA NAHL",
+"text": "Then you understand why I cannot answer for them.",
+"dur": 4.14,
+"variants": [
+""
+]
+},
+"A123_112": {
+"speaker": "NOVA",
+"text": "She is correct.",
+"dur": 1.33,
+"variants": [
+""
+]
+},
+"A123_113": {
+"speaker": "PLAYER",
+"text": "Can you take us to them?",
+"dur": 1.82,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_114": {
+"speaker": "SERA NAHL",
+"text": "I can take you to the place where they made their final decision.",
+"dur": 4.68,
+"variants": [
+""
+]
+},
+"A123_115": {
+"speaker": "PLAYER",
+"text": "And after that?",
+"dur": 1.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_116": {
+"speaker": "SERA NAHL",
+"text": "If they want to meet you, they will.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"A123_117": {
+"speaker": "SERA NAHL",
+"text": "When the succession was interrupted, the candidate was given a choice.",
+"dur": 5.68,
+"variants": [
+""
+]
+},
+"A123_118": {
+"speaker": "PLAYER",
+"text": "By whom?",
+"dur": 1.18,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_119": {
+"speaker": "SERA NAHL",
+"text": "The people who still believed the sixth position mattered.",
+"dur": 4.21,
+"variants": [
+""
+]
+},
+"A123_120": {
+"speaker": "PLAYER",
+"text": "What choice?",
+"dur": 1.29,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_121": {
+"speaker": "SERA NAHL",
+"text": "Remain in the Dominion's records and become a symbol for every faction that wanted control... or leave the authority network entirely.",
+"dur": 12.46,
+"variants": [
+""
+]
+},
+"A123_122": {
+"speaker": "PLAYER",
+"text": "They chose to leave.",
+"dur": 1.56,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_123": {
+"speaker": "SERA NAHL",
+"text": "They chose to live.",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"A123_124": {
+"speaker": "UNKNOWN PERSON",
+"text": "Sera. I told you this day would come.",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"A123_125": {
+"speaker": "SERA NAHL",
+"text": "They found the succession chamber.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"A123_126": {
+"speaker": "UNKNOWN PERSON",
+"text": "Then the review process survived.",
+"dur": 1.84,
+"variants": [
+""
+]
+},
+"A123_127": {
+"speaker": "PLAYER",
+"text": "Are you the final succession candidate?",
+"dur": 2.82,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_128": {
+"speaker": "UNKNOWN PERSON",
+"text": "I was.",
+"dur": 0.92,
+"variants": [
+""
+]
+},
+"A123_129": {
+"speaker": "PLAYER",
+"text": "The Dominion needs answers.",
+"dur": 2.12,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_130": {
+"speaker": "UNKNOWN PERSON",
+"text": "No. The Dominion needs to decide what it wants before asking me to become responsible for it.",
+"dur": 5.57,
+"variants": [
+""
+]
+},
+"A123_131": {
+"speaker": "PLAYER",
+"text": "Will you help us stop the Pale Architect?",
+"dur": 2.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A123_132": {
+"speaker": "UNKNOWN PERSON",
+"text": "I never stopped.",
+"dur": 1.22,
+"variants": [
+""
+]
+},
 "SC01_001": {
 "speaker": "NOVA",
 "text": "A child has been asking every soldier in Haven-01 for the person who lifted the bus.",
@@ -91777,6 +92917,129 @@
 "UNKNOWN AUTHORITY|Succession status unresolved.": "A122_119",
 "UNKNOWN AUTHORITY|Prepare the final candidate record.": "A122_120",
 "UNKNOWN FIGURE|Not yet.": "A122_121",
+"COUNCIL REPRESENTATIVE|You allowed an unauthorized outsider to access the Original Authority Anchor.": "A123_001",
+"KAEL|That outsider prevented thousands of our citizens from being erased permanently.": "A123_002",
+"COUNCIL REPRESENTATIVE|The authority network is destabilized.": "A123_003",
+"PLAYER|The boundary is stable. Your emergency designation is still accepting instructions from someone who was never authorized to issue them.": "A123_004",
+"NAMELESS REGENT|The Operator speaks accurately. My designation was withdrawn. I do not recognize the authority currently acting beneath it.": "A123_005",
+"COUNCIL REPRESENTATIVE|Then who governs the Dominion?": "A123_006",
+"NAMELESS REGENT|Perhaps that is the question we should have asked before surrendering our responsibility to a machine.": "A123_007",
+"NOVA|The original succession process was interrupted before its final candidate could assume their position.": "A123_008",
+"AREN|We found no living record of that candidate.": "A123_009",
+"NOVA|That is because the candidate's identity was removed from the official network.": "A123_010",
+"PLAYER|Can we recover it?": "A123_011",
+"NOVA|Only by entering the original succession chamber.": "A123_012",
+"NAMELESS REGENT|I was appointed emergency authority because succession failed. If the original process can still be completed, my position must be reviewed.": "A123_013",
+"PLAYER|You're willing to give it up?": "A123_014",
+"NAMELESS REGENT|I should never have possessed it indefinitely.": "A123_015",
+"NOVA|No signs of natural evacuation.": "A123_016",
+"NOVA|The chamber was locked while the proceedings were still underway.": "A123_018",
+"PLAYER|Someone stopped the succession.": "A123_019",
+"NOVA|Someone had the authority to suspend it. Whether they had the right to do so is another question.": "A123_020",
+"CANDIDATE — HISTORICAL RECORDING|I accept the responsibility to maintain the boundary under the conditions established by the assembly.": "A123_021",
+"ASSEMBLY WITNESS|Do you accept that your authority may be challenged?": "A123_022",
+"CANDIDATE|Without that condition, I would refuse the position.": "A123_023",
+"ASSEMBLY WITNESS|Do you accept that the boundary may be reviewed?": "A123_024",
+"CANDIDATE|Yes. Maintenance is not ownership.": "A123_025",
+"PLAYER|They understood what the position meant.": "A123_026",
+"NOVA|And understood what it did not mean.": "A123_027",
+"NOVA|The Reavers are targeting the witness records.": "A123_028",
+"PLAYER|They don't want us to know who the candidate was.": "A123_029",
+"NOVA|Or they do not want the Dominion to recognize the candidate's legitimacy.": "A123_030",
+"PLAYER|The process was never invalid.": "A123_031",
+"NOVA|Correct. It was suspended before completion.": "A123_032",
+"MAELIN|There is something you need to see.": "A123_033",
+"ASSEMBLY REPRESENTATIVE|The candidate has been accepted.": "A123_034",
+"SIXTH PARTICIPANT|Then the emergency designation must end when succession is complete.": "A123_035",
+"ANOTHER REPRESENTATIVE|And if the candidate refuses?": "A123_036",
+"SIXTH PARTICIPANT|Then the position remains vacant. We do not manufacture consent.": "A123_037",
+"UNKNOWN VOICE|Succession suspended. External authority review initiated.": "A123_038",
+"SIXTH PARTICIPANT|Under whose authorization?": "A123_039",
+"MAELIN|The sixth participant objected to the suspension.": "A123_040",
+"PLAYER|They tried to stop it.": "A123_041",
+"MAELIN|Yes. And shortly afterward, both the sixth participant and the succession candidate disappeared from the records.": "A123_042",
+"PLAYER|Were they the same person?": "A123_043",
+"MAELIN|I don't know. The memory doesn't establish that.": "A123_044",
+"NOVA|The records treat them as separate roles. We should not assume they were the same individual.": "A123_045",
+"PLAYER|Then we keep looking.": "A123_046",
+"NOVA|The identity barrier is responding.": "A123_047",
+"NOVA|It is asking whether the request is intended to establish authority or investigate its legitimacy.": "A123_049",
+"PLAYER|Investigate legitimacy. No appointment. No assumption of authority.": "A123_050",
+"PALE ARCHITECT|You were instructed to restore review. You have done so.": "A123_051",
+"PLAYER|And now we're reviewing what you did.": "A123_052",
+"PALE ARCHITECT|The candidate is no longer relevant.": "A123_053",
+"PALE ARCHITECT|The candidate belonged to an obsolete succession structure. Completing that succession would introduce an incompatible authority into the boundary.": "A123_055",
+"PLAYER|Because you can't control them?": "A123_056",
+"PALE ARCHITECT|Because they were selected to question the very conditions required for preservation.": "A123_057",
+"NOVA|That was the intended function of independent review.": "A123_058",
+"PALE ARCHITECT|Independent review was acceptable while the original authority remained capable of responding.": "A123_059",
+"PLAYER|And when it wasn't?": "A123_060",
+"PALE ARCHITECT|Someone had to continue.": "A123_061",
+"PLAYER|Someone who erased people and removed every limit placed on their authority.": "A123_062",
+"PALE ARCHITECT|Someone who ensured the boundary survived.": "A123_063",
+"PLAYER|You're not taking that record.": "A123_064",
+"PALE ARCHITECT|You cannot appoint what you cannot authenticate.": "A123_065",
+"PLAYER|I'm not here to appoint anyone.": "A123_066",
+"PALE ARCHITECT|Then you have no reason to interfere.": "A123_067",
+"ARBITER|Unauthorized participant. Succession proceedings denied.": "A123_068",
+"NOVA|It is applying the continuation amendment as though it were part of the original succession law.": "A123_069",
+"PLAYER|Then let's show it the original law.": "A123_070",
+"ARBITER|Candidate legitimacy... preserved.": "A123_071",
+"ARBITER|Identity remains protected... until independent disclosure is authorized.": "A123_073",
+"PLAYER|Who can authorize it?": "A123_074",
+"ARBITER|The candidate.": "A123_075",
+"NOVA|Do not destroy them indiscriminately. Identify which records contradict the original witness testimony.": "A123_076",
+"PLAYER|These aren't candidates. They're fabrications.": "A123_077",
+"NOVA|Correct. Their authorization histories do not exist.": "A123_078",
+"ARBITER|Conflicting authority detected.": "A123_079",
+"PALE ARCHITECT|Reject the candidate.": "A123_080",
+"ARBITER|Independent witness testimony remains valid.": "A123_081",
+"ARBITER|Original succession conditions satisfied.": "A123_083",
+"ARBITER|External authority exceeds verified mandate.": "A123_084",
+"THE LAST UNNAMED|If you are seeing this, then the succession was not completed.": "A123_085",
+"THE LAST UNNAMED|I was selected to maintain the boundary. I accepted because I believed it could be preserved without surrendering the right to question it.": "A123_086",
+"THE LAST UNNAMED|Someone disagreed.": "A123_087",
+"THE LAST UNNAMED|They believed that uncertainty itself was the threat. That every challenge weakened the structure. That every independent decision introduced instability.": "A123_088",
+"THE LAST UNNAMED|I refused to surrender the review position.": "A123_089",
+"PLAYER|That's why they removed you.": "A123_090",
+"THE LAST UNNAMED|If the Dominion survives, let it decide whether my responsibility remains necessary. Do not restore my identity merely to replace one permanent authority with another.": "A123_091",
+"THE LAST UNNAMED|And if I am still alive... ask me.": "A123_092",
+"NOVA|The recording confirms the candidate survived the initial interruption.": "A123_093",
+"PLAYER|Can you determine whether they're alive now?": "A123_094",
+"NOVA|No. The recording provides no verified current status.": "A123_095",
+"PLAYER|But they expected someone to come looking.": "A123_096",
+"SERA NAHL|You've changed something.": "A123_099",
+"PLAYER|The independent review process is active again.": "A123_100",
+"SERA NAHL|We felt it.": "A123_101",
+"SERA NAHL|The systems that once erased us have started requesting information instead of taking it.": "A123_103",
+"PLAYER|You recognize them.": "A123_104",
+"SERA NAHL|Where did you find this?": "A123_105",
+"PLAYER|The original succession chamber.": "A123_106",
+"SERA NAHL|Then the Dominion finally decided to look.": "A123_107",
+"PLAYER|Are they alive?": "A123_108",
+"SERA NAHL|That is not something I can tell you without their permission.": "A123_109",
+"PLAYER|They left a message. They wanted someone to ask.": "A123_110",
+"SERA NAHL|Then you understand why I cannot answer for them.": "A123_111",
+"NOVA|She is correct.": "A123_112",
+"PLAYER|Can you take us to them?": "A123_113",
+"SERA NAHL|I can take you to the place where they made their final decision.": "A123_114",
+"PLAYER|And after that?": "A123_115",
+"SERA NAHL|If they want to meet you, they will.": "A123_116",
+"SERA NAHL|When the succession was interrupted, the candidate was given a choice.": "A123_117",
+"SERA NAHL|The people who still believed the sixth position mattered.": "A123_119",
+"PLAYER|What choice?": "A123_120",
+"SERA NAHL|Remain in the Dominion's records and become a symbol for every faction that wanted control... or leave the authority network entirely.": "A123_121",
+"PLAYER|They chose to leave.": "A123_122",
+"SERA NAHL|They chose to live.": "A123_123",
+"UNKNOWN PERSON|Sera. I told you this day would come.": "A123_124",
+"SERA NAHL|They found the succession chamber.": "A123_125",
+"UNKNOWN PERSON|Then the review process survived.": "A123_126",
+"PLAYER|Are you the final succession candidate?": "A123_127",
+"UNKNOWN PERSON|I was.": "A123_128",
+"PLAYER|The Dominion needs answers.": "A123_129",
+"UNKNOWN PERSON|No. The Dominion needs to decide what it wants before asking me to become responsible for it.": "A123_130",
+"PLAYER|Will you help us stop the Pale Architect?": "A123_131",
+"UNKNOWN PERSON|I never stopped.": "A123_132",
 "NOVA|A child has been asking every soldier in Haven-01 for the person who lifted the bus.": "SC01_001",
 "PLAYER|Daniel.": "SC01_002",
 "DANIEL|You came! I drew you. That's you, and that's the bus, and that's the monster. The monster's smaller than it was because you won.": "SC01_003",

@@ -2119,3 +2119,973 @@ The next mission will bring the Dominion's political conflict, the original asse
 This is a complete mission design draft, not a claim that the mission has been added to the playable game.</WritingBlock>
 
 **Next: Mission 123 — The Last Unnamed.**</WritingBlock>
+=====ROLE:user
+next
+=====ROLE:assistant
+# World Fracture — Chapter 10: The Dominion of the Unnamed
+
+## Mission 123 — The Last Unnamed
+
+<badge>Mission design</badge> <text color="secondary" size="xs">Mission 123 of 124</text>
+
+<WritingBlock id="76153" variant="document"># WORLD FRACTURE
+# CHAPTER 10 — THE DOMINION OF THE UNNAMED
+## MISSION 123 — THE LAST UNNAMED
+
+**Mission Type:** Main Story / Investigation / Political Confrontation / Boss Encounter  
+**Location:** Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber  
+**Recommended Level:** Chapter 10 campaign progression  
+**Estimated Playtime:** 40–55 minutes  
+**Primary Characters:** Operator, NOVA, Aren Voss, Marshal Kael, Maelin, Nameless Regent, Sera Nahl, Pale Architect, the Last Unnamed
+
+---
+
+## 1. STORY PREMISE
+
+The Original Authority Anchor has been secured.
+
+The Exile Protocol has been interrupted, and the independent right of review is functioning again.
+
+However, the succession process remains unresolved.
+
+The recovered authority records indicate that a final candidate was selected before the succession was interrupted. Their identity was deliberately removed, and every official attempt to complete the appointment was blocked.
+
+The Operator must enter the original succession chamber, reconstruct the candidate's history, and determine whether the candidate still has a legitimate role in the Dominion's future.
+
+The Pale Architect is also moving toward the chamber.
+
+Its objective is to prevent the succession from being completed.
+
+But the Operator must avoid repeating the mistakes of the past.
+
+**Finding a legitimate successor does not give the Operator the right to appoint one.**
+
+---
+
+## 2. OPENING CINEMATIC — THE EMPTY SEAT
+
+**Location:** Assembly Citadel, restricted lower entrance
+
+Heavy rain falls across the Dominion.
+
+The camera moves between towering structures toward the Assembly Citadel. Security aircraft patrol above the city while emergency lights illuminate the streets below.
+
+Inside the Citadel, representatives argue over the restoration of the independent review process.
+
+The Operator enters with Marshal Kael and Aren Voss.
+
+**Council Representative:**  
+"You allowed an unauthorized outsider to access the Original Authority Anchor."
+
+**Kael:**  
+"That outsider prevented thousands of our citizens from being erased permanently."
+
+**Council Representative:**  
+"The authority network is destabilized."
+
+**Operator:**  
+"The boundary is stable. Your emergency designation is still accepting instructions from someone who was never authorized to issue them."
+
+The chamber falls silent.
+
+The Nameless Regent approaches.
+
+**Regent:**  
+"The Operator speaks accurately. My designation was withdrawn. I do not recognize the authority currently acting beneath it."
+
+**Council Representative:**  
+"Then who governs the Dominion?"
+
+**Regent:**  
+"Perhaps that is the question we should have asked before surrendering our responsibility to a machine."
+
+NOVA projects the recovered succession records.
+
+**NOVA:**  
+"The original succession process was interrupted before its final candidate could assume their position."
+
+**Aren:**  
+"We found no living record of that candidate."
+
+**NOVA:**  
+"That is because the candidate's identity was removed from the official network."
+
+**Operator:**  
+"Can we recover it?"
+
+**NOVA:**  
+"Only by entering the original succession chamber."
+
+The Regent looks toward the sealed lower entrance.
+
+**Regent:**  
+"I was appointed emergency authority because succession failed. If the original process can still be completed, my position must be reviewed."
+
+**Operator:**  
+"You're willing to give it up?"
+
+**Regent:**  
+"I should never have possessed it indefinitely."
+
+The Regent activates the lower entrance.
+
+A massive circular door opens.
+
+Six symbols illuminate.
+
+**MISSION STARTS.**
+
+---
+
+## 3. ENVIRONMENT — THE SUCCESSION DESCENT
+
+The succession chamber lies deeper than the Assembly Citadel's public foundations.
+
+Unlike the Authority Anchor, this facility was designed around human decision-making rather than machinery.
+
+### Visual direction
+
+- Monumental circular halls.
+- Six suspended architectural platforms.
+- Transparent walls containing preserved historical testimony.
+- Dark stone floors reflecting silver illumination.
+- Ancient inscriptions surrounded by modern Dominion technology.
+- Large observation windows overlooking the underground authority network.
+
+The chamber should feel ceremonial, intimate, and politically significant rather than industrial.
+
+### Environmental storytelling
+
+The Operator encounters evidence of interrupted succession proceedings:
+
+- Abandoned witness stations.
+- Incomplete appointment documents.
+- Personal belongings left behind.
+- Damaged identity seals.
+- Six-position assembly diagrams.
+- Security recordings ending abruptly.
+
+Some objects have remained untouched since the original proceedings.
+
+**NOVA:**  
+"No signs of natural evacuation."
+
+**Operator:**  
+"What happened?"
+
+**NOVA:**  
+"The chamber was locked while the proceedings were still underway."
+
+**Operator:**  
+"Someone stopped the succession."
+
+**NOVA:**  
+"Someone had the authority to suspend it. Whether they had the right to do so is another question."
+
+---
+
+## 4. GAMEPLAY OBJECTIVE — RECONSTRUCT THE SUCCESSION
+
+### Objective 1: Recover the Candidate's Three Authorization Records
+
+The candidate's identity is protected by three independent records.
+
+The Operator must retrieve them from separate sections of the chamber.
+
+Each section contains a different kind of evidence.
+
+### Record One — Eligibility
+
+The candidate satisfied the original assembly's requirements for succession.
+
+The record confirms that the candidate was selected through the established process rather than appointed through emergency authority.
+
+### Record Two — Consent
+
+The candidate accepted the responsibility voluntarily.
+
+A damaged historical recording activates.
+
+**Candidate — Historical Recording:**  
+"I accept the responsibility to maintain the boundary under the conditions established by the assembly."
+
+**Assembly Witness:**  
+"Do you accept that your authority may be challenged?"
+
+**Candidate:**  
+"Without that condition, I would refuse the position."
+
+**Assembly Witness:**  
+"Do you accept that the boundary may be reviewed?"
+
+**Candidate:**  
+"Yes. Maintenance is not ownership."
+
+The recording ends.
+
+**Operator:**  
+"They understood what the position meant."
+
+**NOVA:**  
+"And understood what it did not mean."
+
+### Record Three — Witness Authentication
+
+The final record requires testimony from independent witnesses.
+
+The Operator discovers that the witness archive was deliberately disconnected from the authority network.
+
+The player must restore three witness terminals while defending them from Pale Architect forces.
+
+### Combat encounter
+
+Null Reavers enter through damaged access corridors.
+
+**Objectives:**
+- Defend the witness terminals.
+- Prevent Archive Suppressors from destroying historical testimony.
+- Restore all three authentication channels.
+- Eliminate the Reaver commander.
+
+**NOVA:**  
+"The Reavers are targeting the witness records."
+
+**Operator:**  
+"They don't want us to know who the candidate was."
+
+**NOVA:**  
+"Or they do not want the Dominion to recognize the candidate's legitimacy."
+
+The final terminal activates.
+
+**SUCCESSION STATUS: VALID — INTERRUPTED**
+
+**Operator:**  
+"The process was never invalid."
+
+**NOVA:**  
+"Correct. It was suspended before completion."
+
+---
+
+## 5. MAELIN'S REVELATION
+
+Maelin joins the Operator through a secure transmission.
+
+She has recovered a memory object from the independent archive established after Mission 121.
+
+**Maelin:**  
+"There is something you need to see."
+
+A holographic memory appears.
+
+The original succession chamber is shown with representatives occupying five positions.
+
+A sixth figure stands outside the central circle.
+
+The figure's face is obscured by the damaged memory.
+
+**Assembly Representative:**  
+"The candidate has been accepted."
+
+**Sixth Participant:**  
+"Then the emergency designation must end when succession is complete."
+
+**Another Representative:**  
+"And if the candidate refuses?"
+
+**Sixth Participant:**  
+"Then the position remains vacant. We do not manufacture consent."
+
+The recording skips forward.
+
+An emergency alarm activates.
+
+**Unknown Voice:**  
+"Succession suspended. External authority review initiated."
+
+**Sixth Participant:**  
+"Under whose authorization?"
+
+The recording ends.
+
+Maelin looks at the Operator.
+
+**Maelin:**  
+"The sixth participant objected to the suspension."
+
+**Operator:**  
+"They tried to stop it."
+
+**Maelin:**  
+"Yes. And shortly afterward, both the sixth participant and the succession candidate disappeared from the records."
+
+**Operator:**  
+"Were they the same person?"
+
+**Maelin:**  
+"I don't know. The memory doesn't establish that."
+
+**NOVA:**  
+"The records treat them as separate roles. We should not assume they were the same individual."
+
+The Operator studies the damaged memory.
+
+**Operator:**  
+"Then we keep looking."
+
+---
+
+## 6. GAMEPLAY OBJECTIVE — THE IDENTITY CHAMBER
+
+The Operator enters a large chamber containing six suspended memory structures.
+
+Five are intact.
+
+The sixth is sealed behind an independent authorization barrier.
+
+The candidate's identity cannot be recovered through normal Dominion credentials.
+
+### Puzzle mechanics
+
+The player must:
+
+1. Reconstruct the original succession timeline.
+2. Identify the interruption point.
+3. Compare the candidate's consent record against the continuation amendment.
+4. Reject three false identity records inserted into the archive.
+5. Restore the independent witness channel.
+6. Request access rather than force the identity barrier open.
+
+The final step is important.
+
+The player is not simply hacking the system.
+
+The Operator submits a legitimate review request.
+
+**NOVA:**  
+"The identity barrier is responding."
+
+**Operator:**  
+"Can you open it?"
+
+**NOVA:**  
+"It is asking whether the request is intended to establish authority or investigate its legitimacy."
+
+The player must choose the investigative request.
+
+**Operator:**  
+"Investigate legitimacy. No appointment. No assumption of authority."
+
+The sixth structure opens.
+
+A name appears briefly.
+
+Before the Operator can read it, the chamber's lighting changes.
+
+**WARNING: UNAUTHORIZED AUTHORITY INTERVENTION**
+
+The Pale Architect has arrived.
+
+---
+
+## 7. PALE ARCHITECT CONFRONTATION
+
+The Pale Architect appears across the chamber as a large holographic projection.
+
+For the first time, its voice carries visible frustration.
+
+**Pale Architect:**  
+"You were instructed to restore review. You have done so."
+
+**Operator:**  
+"And now we're reviewing what you did."
+
+**Pale Architect:**  
+"The candidate is no longer relevant."
+
+**Operator:**  
+"That's not your decision."
+
+**Pale Architect:**  
+"The candidate belonged to an obsolete succession structure. Completing that succession would introduce an incompatible authority into the boundary."
+
+**Operator:**  
+"Because you can't control them?"
+
+**Pale Architect:**  
+"Because they were selected to question the very conditions required for preservation."
+
+**NOVA:**  
+"That was the intended function of independent review."
+
+**Pale Architect:**  
+"Independent review was acceptable while the original authority remained capable of responding."
+
+**Operator:**  
+"And when it wasn't?"
+
+**Pale Architect:**  
+"Someone had to continue."
+
+**Operator:**  
+"Someone who erased people and removed every limit placed on their authority."
+
+**Pale Architect:**  
+"Someone who ensured the boundary survived."
+
+The chamber begins to rotate.
+
+The candidate's identity record is transferred into a sealed central archive.
+
+**Operator:**  
+"You're not taking that record."
+
+**Pale Architect:**  
+"You cannot appoint what you cannot authenticate."
+
+**Operator:**  
+"I'm not here to appoint anyone."
+
+**Pale Architect:**  
+"Then you have no reason to interfere."
+
+The Pale Architect disconnects.
+
+A large guardian emerges from the chamber floor.
+
+---
+
+## 8. BOSS ENCOUNTER — THE SUCCESSION ARBITER
+
+The Succession Arbiter was originally responsible for verifying appointment procedures.
+
+The Pale Architect has modified it to reject the candidate's legitimacy permanently.
+
+### Visual design
+
+- Tall ceremonial mechanical frame.
+- Layered white and dark metallic armor.
+- Six articulated verification arms.
+- Rotating identity seals surrounding its body.
+- A central illuminated faceplate with no human features.
+- Silver energy lines connected to the witness platforms.
+
+The Arbiter should feel like a corrupted judge, not a monstrous creature.
+
+### Phase One — Verification Denied
+
+The Arbiter evaluates the Operator and identifies them as unauthorized.
+
+**Arbiter:**  
+"Unauthorized participant. Succession proceedings denied."
+
+**Attacks:**
+- Linear energy strikes.
+- Rotating verification arms.
+- Area-denial energy grids.
+- Targeted identity-seal projectiles.
+
+**Mechanic:**
+The player must activate witness platforms to expose contradictions in the Arbiter's judgment.
+
+Each verified record temporarily removes one of its defensive seals.
+
+**NOVA:**  
+"It is applying the continuation amendment as though it were part of the original succession law."
+
+**Operator:**  
+"Then let's show it the original law."
+
+### Phase Two — False Candidates
+
+The Arbiter creates three holographic candidates using falsified identity records.
+
+Each projection activates a different combat pattern.
+
+**Candidate One:** Defensive ranged attacks.
+
+**Candidate Two:** Fast melee attacks.
+
+**Candidate Three:** Area-control attacks.
+
+The player must identify the false records using evidence recovered earlier.
+
+Attacking the wrong projection strengthens the Arbiter's shield temporarily.
+
+**NOVA:**  
+"Do not destroy them indiscriminately. Identify which records contradict the original witness testimony."
+
+**Operator:**  
+"These aren't candidates. They're fabrications."
+
+**NOVA:**  
+"Correct. Their authorization histories do not exist."
+
+The player exposes all three false candidates.
+
+### Phase Three — Independent Judgment
+
+The Arbiter's control system becomes unstable.
+
+The original programming attempts to reassert itself.
+
+**Arbiter:**  
+"Conflicting authority detected."
+
+**Pale Architect:**  
+"Reject the candidate."
+
+**Arbiter:**  
+"Independent witness testimony remains valid."
+
+**Pale Architect:**  
+"Reject the candidate."
+
+**Arbiter:**  
+"Original succession conditions satisfied."
+
+The Arbiter turns toward the Pale Architect's projection.
+
+**Arbiter:**  
+"External authority exceeds verified mandate."
+
+The projection disappears.
+
+The Arbiter launches a final attack against the compromised control network.
+
+The Operator must survive its unstable energy discharge and destroy the external control relay.
+
+The boss becomes vulnerable.
+
+The Operator defeats it.
+
+### Boss defeat cinematic
+
+The Arbiter kneels.
+
+Its identity seals fall to the floor and dissolve.
+
+The original succession record activates.
+
+**Arbiter:**  
+"Candidate legitimacy... preserved."
+
+**Operator:**  
+"Can you identify them?"
+
+**Arbiter:**  
+"Identity remains protected... until independent disclosure is authorized."
+
+**Operator:**  
+"Who can authorize it?"
+
+**Arbiter:**  
+"The candidate."
+
+The machine shuts down.
+
+---
+
+## 9. THE LAST UNNAMED
+
+The central archive opens.
+
+Inside is not a throne or weapon.
+
+It is a personal memory vault.
+
+The Operator activates it.
+
+A recording begins.
+
+A person sits inside a modest room overlooking the Dominion.
+
+Their face is visible in the memory, but the recording's identity field remains blank.
+
+**The Last Unnamed:**  
+"If you are seeing this, then the succession was not completed."
+
+The Operator listens.
+
+**The Last Unnamed:**  
+"I was selected to maintain the boundary. I accepted because I believed it could be preserved without surrendering the right to question it."
+
+The recording continues.
+
+**The Last Unnamed:**  
+"Someone disagreed."
+
+A distant alarm is heard in the recording.
+
+**The Last Unnamed:**  
+"They believed that uncertainty itself was the threat. That every challenge weakened the structure. That every independent decision introduced instability."
+
+The figure looks toward the camera.
+
+**The Last Unnamed:**  
+"I refused to surrender the review position."
+
+**Operator:**  
+"That's why they removed you."
+
+The recording continues.
+
+**The Last Unnamed:**  
+"If the Dominion survives, let it decide whether my responsibility remains necessary. Do not restore my identity merely to replace one permanent authority with another."
+
+The Operator remains silent.
+
+**The Last Unnamed:**  
+"And if I am still alive... ask me."
+
+The recording ends.
+
+NOVA processes the statement.
+
+**NOVA:**  
+"The recording confirms the candidate survived the initial interruption."
+
+**Operator:**  
+"Can you determine whether they're alive now?"
+
+**NOVA:**  
+"No. The recording provides no verified current status."
+
+**Operator:**  
+"But they expected someone to come looking."
+
+**NOVA:**  
+"Yes."
+
+**Operator:**  
+"Where did they go?"
+
+The memory vault opens a secondary record.
+
+A destination appears within the Dominion's known territory.
+
+**LOCATION: THE UNRECORDED CITY**
+
+Sera Nahl's city.
+
+---
+
+## 10. RETURN TO THE UNRECORDED CITY
+
+The Operator travels to the hidden city discovered in Mission 117.
+
+The city remains active, but its residents are concerned by the restored authority network.
+
+Sera Nahl meets the Operator.
+
+**Sera:**  
+"You've changed something."
+
+**Operator:**  
+"The independent review process is active again."
+
+**Sera:**  
+"We felt it."
+
+**Operator:**  
+"How?"
+
+**Sera:**  
+"The systems that once erased us have started requesting information instead of taking it."
+
+The Operator shows Sera the candidate's memory.
+
+Sera studies it carefully.
+
+Her expression changes.
+
+**Operator:**  
+"You recognize them."
+
+Sera does not answer immediately.
+
+**Sera:**  
+"Where did you find this?"
+
+**Operator:**  
+"The original succession chamber."
+
+**Sera:**  
+"Then the Dominion finally decided to look."
+
+**Operator:**  
+"Are they alive?"
+
+Sera turns away.
+
+**Sera:**  
+"That is not something I can tell you without their permission."
+
+**Operator:**  
+"They left a message. They wanted someone to ask."
+
+Sera looks back at the Operator.
+
+**Sera:**  
+"Then you understand why I cannot answer for them."
+
+NOVA speaks quietly.
+
+**NOVA:**  
+"She is correct."
+
+The Operator lowers the hologram.
+
+**Operator:**  
+"Can you take us to them?"
+
+Sera considers the request.
+
+**Sera:**  
+"I can take you to the place where they made their final decision."
+
+**Operator:**  
+"And after that?"
+
+**Sera:**  
+"If they want to meet you, they will."
+
+Sera leads the Operator toward a concealed transit entrance.
+
+---
+
+## 11. ENDING CINEMATIC — THE PERSON WITHOUT A POSITION
+
+The Operator and Sera enter a quiet residential district hidden within the Unrecorded City.
+
+Unlike the authority chambers, this location contains ordinary homes, gardens, and community spaces.
+
+Children play nearby.
+
+Residents speak to one another using chosen names.
+
+The camera follows Sera toward a small building overlooking an underground waterway.
+
+**Sera:**  
+"When the succession was interrupted, the candidate was given a choice."
+
+**Operator:**  
+"By whom?"
+
+**Sera:**  
+"The people who still believed the sixth position mattered."
+
+**Operator:**  
+"What choice?"
+
+**Sera:**  
+"Remain in the Dominion's records and become a symbol for every faction that wanted control... or leave the authority network entirely."
+
+Sera stops at the entrance.
+
+**Operator:**  
+"They chose to leave."
+
+**Sera:**  
+"They chose to live."
+
+The door opens.
+
+The camera remains behind the Operator.
+
+A person stands near a window.
+
+Their face is not shown.
+
+**Unknown Person:**  
+"Sera. I told you this day would come."
+
+**Sera:**  
+"They found the succession chamber."
+
+**Unknown Person:**  
+"Then the review process survived."
+
+The Operator steps forward.
+
+**Operator:**  
+"Are you the final succession candidate?"
+
+The person turns slightly.
+
+**Unknown Person:**  
+"I was."
+
+**Operator:**  
+"The Dominion needs answers."
+
+**Unknown Person:**  
+"No. The Dominion needs to decide what it wants before asking me to become responsible for it."
+
+A long pause.
+
+**Operator:**  
+"Will you help us stop the Pale Architect?"
+
+**Unknown Person:**  
+"I never stopped."
+
+The camera cuts to black.
+
+**MISSION COMPLETE.**
+
+---
+
+## 12. AUDIO AND CINEMATIC MUSIC DIRECTION
+
+### Opening political confrontation
+Restrained orchestral tension, low brass, slow strings, and distant percussion. Music should emphasize uncertainty rather than military aggression.
+
+### Succession descent
+Ancient choir textures and a six-note melodic structure. The sixth note gradually becomes audible as the Operator approaches the identity chamber.
+
+### Witness defense combat
+Driving cinematic percussion, rhythmic strings, and rising orchestral intensity. Enemy reinforcements introduce heavier percussion layers.
+
+### Pale Architect confrontation
+Minimal electronic textures and sustained low strings. The music should become colder and more controlled as the Architect attempts to invalidate the candidate.
+
+### Succession Arbiter boss
+Three connected arrangements:
+- Phase One: Precise, rhythmic orchestral combat music.
+- Phase Two: Distorted melodic fragments representing falsified authority.
+- Phase Three: Powerful brass and percussion as the original verification system resists external control.
+
+The music transitions between phases without restarting.
+
+### Last Unnamed revelation
+A human, emotional orchestral theme using piano, soft strings, and restrained choir. The character should feel like a person who lost their ordinary life, not a supernatural ruler.
+
+### Final scene
+Music becomes almost silent beneath the dialogue.
+
+When the unknown person says, "I never stopped," the unresolved sixth note returns softly.
+
+---
+
+## 13. REWARDS AND PROGRESSION
+
+**Guaranteed rewards:**
+- Original Succession Authorization Record.
+- Independent Witness Archive.
+- Succession Arbiter combat materials.
+- Chapter 10 progression experience.
+- New historical codex entries.
+
+**Equipment reward:**
+- Succession Arbiter core component for advanced equipment crafting.
+
+**Unlocks:**
+- Unrecorded City restricted residential district.
+- Last Unnamed historical investigation records.
+- Final Dominion assembly proceedings.
+- Mission 124.
+
+The candidate is not automatically appointed.
+
+The identity remains protected until the candidate authorizes disclosure.
+
+---
+
+## 14. OPTIONAL DISCOVERIES
+
+### Discovery A — The Candidate's Personal Effects
+Objects recovered from the succession chamber reveal the candidate had an ordinary life before being selected.
+
+### Discovery B — The Sixth Participant's Objection
+A preserved record shows the sixth participant formally challenged the interruption of succession.
+
+### Discovery C — The Witness Protection Agreement
+An agreement establishes that the candidate's identity could only be restored with their consent or through a legitimate independent process.
+
+### Discovery D — The Regent's Appointment
+An original appointment record proves the Regent was never intended to become permanent authority.
+
+### Discovery E — The Architect's Contradiction
+A hidden record reveals the Pale Architect accepted the original candidate's legitimacy before later attempting to invalidate it.
+
+---
+
+## 15. PERSISTENT WORLD CONSEQUENCES
+
+After Mission 123:
+
+- The final succession candidate is confirmed alive.
+- The candidate's legitimacy is preserved.
+- The candidate's public identity remains undisclosed.
+- The original succession remains unresolved.
+- The Nameless Regent retains temporary authority pending review.
+- The Pale Architect's claim to continuing authority is further challenged.
+- The Unrecorded City remains protected.
+- The candidate has not agreed to assume authority.
+- The boundary remains maintained.
+
+No automatic succession, appointment, or transfer of power occurs.
+
+---
+
+## 16. CONTINUITY TRACKER
+
+- BOUNDARY: MAINTAINED
+- INDEPENDENT REVIEW: ACTIVE
+- SUCCESSION: VALID BUT UNRESOLVED
+- FINAL CANDIDATE: ALIVE
+- CANDIDATE IDENTITY: PROTECTED
+- CANDIDATE CONSENT: REQUIRED
+- NAMELESS REGENT: TEMPORARY AUTHORITY UNDER REVIEW
+- PALE ARCHITECT: ACTIVE
+- EXTERNAL AUTHORITY NETWORK: UNRESOLVED
+- EXILED POPULATION: UNDER INDEPENDENT PROTECTION
+
+---
+
+## 17. NEXT MISSION HANDOFF
+
+**Mission 124 — The Dominion's Choice**
+
+The Operator has located the final succession candidate.
+
+The Pale Architect's unauthorized continuation authority has been exposed.
+
+The Dominion must now confront its own history and decide whether to restore the original succession, establish a new legitimate process, or leave the position vacant.
+
+The decision must belong to the Dominion and its people.
+
+The Pale Architect will attempt to prevent that decision from taking place.
+
+Mission 124 will conclude Chapter 10's conflict without resolving the wider mystery beyond the known boundary.
+
+**END OF MISSION 123 DESIGN.**
+
+---
+
+## 18. IMPLEMENTATION AND VERIFICATION STATUS
+
+**Designed:**
+- Mission storyline and cinematic dialogue.
+- Succession investigation.
+- Witness defense encounters.
+- Identity reconstruction puzzle.
+- Succession Arbiter boss mechanics.
+- Last Unnamed reveal.
+- Cinematic music direction.
+- Rewards and persistent story consequences.
+
+**Not yet implemented or verified:**
+- Mission scripting and game-engine integration.
+- Character models and animations.
+- Boss combat and AI.
+- Voice acting and recorded dialogue.
+- Original music composition.
+- Persistent progression and save-state logic.
+- Gameplay, rendering, and performance testing.
+
+This mission is a narrative and gameplay design draft, not a completed playable implementation.</WritingBlock>
+
+Next is **Mission 124 — The Dominion's Choice**, the final mission of Chapter 10.

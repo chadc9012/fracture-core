@@ -1697,6 +1697,77 @@
     }
    }
   },
+  "123": {
+   "title": "The Last Unnamed",
+   "cues": {
+    "the_empty_seat": {
+     "scene": "The Empty Seat",
+     "type": "mystery",
+     "direction": "The Empty Seat",
+     "prompt": "Mysterious cinematic exploration music, the empty seat in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "succession_descent": {
+     "scene": "The Succession Descent",
+     "type": "tension",
+     "direction": "The Succession Descent",
+     "prompt": "Cinematic tension, the succession descent in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "reconstruct_succession": {
+     "scene": "Reconstruct the Succession",
+     "type": "mystery",
+     "direction": "Reconstruct the Succession",
+     "prompt": "Mysterious cinematic exploration music, reconstruct the succession in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "witness_defense": {
+     "scene": "Defend the Witness Records",
+     "type": "action",
+     "direction": "Defend the Witness Records",
+     "prompt": "Driving hybrid orchestral combat music, defend the witness records in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "maelins_revelation": {
+     "scene": "Maelin's Revelation",
+     "type": "mystery",
+     "direction": "Maelin's Revelation",
+     "prompt": "Mysterious cinematic exploration music, maelin's revelation in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "identity_chamber": {
+     "scene": "The Identity Chamber",
+     "type": "mystery",
+     "direction": "The Identity Chamber",
+     "prompt": "Mysterious cinematic exploration music, the identity chamber in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "pale_architect_confrontation": {
+     "scene": "The Pale Architect Confrontation",
+     "type": "mystery",
+     "direction": "The Pale Architect Confrontation",
+     "prompt": "Mysterious cinematic exploration music, the pale architect confrontation in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "succession_arbiter": {
+     "scene": "The Succession Arbiter",
+     "type": "boss",
+     "direction": "The Succession Arbiter",
+     "prompt": "Epic cinematic boss battle music, the succession arbiter in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_last_unnamed": {
+     "scene": "The Last Unnamed",
+     "type": "mystery",
+     "direction": "The Last Unnamed",
+     "prompt": "Mysterious cinematic exploration music, the last unnamed in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "return_unrecorded_city": {
+     "scene": "Return to the Unrecorded City",
+     "type": "tension",
+     "direction": "Return to the Unrecorded City",
+     "prompt": "Cinematic tension, return to the unrecorded city in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "person_without_position": {
+     "scene": "The Person Without a Position",
+     "type": "mystery",
+     "direction": "The Person Without a Position",
+     "prompt": "Mysterious cinematic exploration music, the person without a position in Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
   "13": {
    "title": "The Silent Witness",
    "cues": {

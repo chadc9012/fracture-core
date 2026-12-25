@@ -1,4 +1,4 @@
-"""Chapter 10 — The Dominion of the Unnamed, Missions 113–122: the owner's full scripts (116–119 from conv-7-chapter-10.txt, CONV7; 120–122 from conv-8-chapter-10.txt, CONV8) (Dec 25, docs/story/fracture-descent/
+"""Chapter 10 — The Dominion of the Unnamed, Missions 113–123: the owner's full scripts (116–119 from conv-7-chapter-10.txt, CONV7; 120–123 from conv-8-chapter-10.txt, CONV8) (Dec 25, docs/story/fracture-descent/
 conv-6-missions-92-onward.txt; conversation (7) holds a second draft of 113–114, conv-7-chapter-10.txt, not used), every
 spoken line verbatim and in the script's order, read by place through R(…, CONV6); drafted by
 tools/campaign/script_chapters.py. Captain Cole's live lines go to Commander Kade (common.cole_lives_on_as). Every boss is a
@@ -186,9 +186,36 @@ MISSIONS = cole_lives_on_as([
         {"id": "122J", "title": "The Unfinished Succession", "location": "THE ORIGINAL SUCCESSION CHAMBER", "kind": "cutscene", "music": "unfinished_succession",
          "open": R(122, "32", CONV8), "close": []},
     ]},
+    # =========================================================================================== MISSION 123
+    {"id": "123", "title": "The Last Unnamed", "region": "Dominion of the Unnamed — Assembly Citadel and Original Succession Chamber", "world": "wastelands",
+     "beat": "Political confrontation / investigation / witness defense / boss / revelation", "chapters": [
+        {"id": "123A", "title": "The Empty Seat", "location": "THE ASSEMBLY CITADEL", "kind": "cutscene", "start": "wl-old-highway",
+         "music": "the_empty_seat", "open": R(123, "4", CONV8), "close": []},
+        {"id": "123B", "title": "The Succession Descent", "location": "THE ORIGINAL SUCCESSION CHAMBER", "kind": "reach", "to": "vault-gate",
+         "label": "Descend to the original succession chamber", "music": "succession_descent", "open": [], "close": R(123, "7", CONV8)},
+        {"id": "123C", "title": "Reconstruct the Succession", "location": "THE ORIGINAL SUCCESSION CHAMBER", "kind": "trace", "to": "sr-vault",
+         "label": "Recover the candidate's three authorization records", "music": "reconstruct_succession", "open": [], "close": R(123, "11", CONV8)},
+        {"id": "123D", "title": "Defend the Witness Records", "location": "THE ORIGINAL SUCCESSION CHAMBER", "kind": "survive", "amount": 75,
+         "label": "Defend the witness records from the Null Reavers", "music": "witness_defense", "open": [], "radio": R(123, "13", CONV8), "close": []},
+        {"id": "123E", "title": "Maelin's Revelation", "location": "THE ORIGINAL SUCCESSION CHAMBER", "kind": "cutscene", "music": "maelins_revelation",
+         "open": R(123, "14", CONV8), "close": []},
+        {"id": "123F", "title": "The Identity Chamber", "location": "THE IDENTITY CHAMBER", "kind": "hack", "amount": 3,
+         "label": "Reconstruct the candidate's identity without authorizing it", "music": "identity_chamber", "open": [], "radio": R(123, "16", CONV8), "close": []},
+        {"id": "123G", "title": "The Pale Architect Confrontation", "location": "THE IDENTITY CHAMBER", "kind": "cutscene", "music": "pale_architect_confrontation",
+         "open": R(123, "17", CONV8), "close": []},
+        {"id": "123H", "title": "The Succession Arbiter", "location": "THE ORIGINAL SUCCESSION CHAMBER", "kind": "boss",
+         "boss": "123-the-succession-arbiter", "boss_name": "The Succession Arbiter", "label": "Defeat the Succession Arbiter", "music": "succession_arbiter",
+         "open": R(123, "20", CONV8), "radio": R(123, "21,22", CONV8), "close": R(123, "23", CONV8)},
+        {"id": "123I", "title": "The Last Unnamed", "location": "THE ORIGINAL SUCCESSION CHAMBER", "kind": "cutscene", "music": "the_last_unnamed",
+         "open": R(123, "24", CONV8), "close": []},
+        {"id": "123J", "title": "Return to the Unrecorded City", "location": "THE CITY WITHOUT RECORDS", "kind": "talk", "who": "SERA NAHL", "to": "wl-crater",
+         "label": "Find Sera Nahl", "music": "return_unrecorded_city", "open": [], "close": R(123, "25", CONV8)},
+        {"id": "123K", "title": "The Person Without a Position", "location": "THE CITY WITHOUT RECORDS", "kind": "cutscene", "music": "person_without_position",
+         "open": R(123, "26", CONV8), "close": []},
+    ]},
 ])
 
-STAGES = {'120A': 'palace', '120B': 'palace', '120C': 'palace', '120D': 'vault', '120E': 'memory', '120F': 'battlefield', '120G': 'vault', '120H': 'void', '120I': 'palace', '121A': 'neon_street', '121B': 'street', '121C': 'market', '121D': 'command_post', '121E': 'shaft', '121F': 'tubes', '121G': 'village', '121H': 'void', '122A': 'shaft', '122B': 'tubes', '122C': 'tubes', '122D': 'memory', '122E': 'observatory', '122F': 'vault', '122G': 'vault', '122H': 'void', '122I': 'village', '122J': 'palace', '119A': 'palace', '119B': 'street', '119C': 'observatory', '119D': 'memory', '119E': 'observatory', '119F': 'observatory', '119G': 'observatory', '116A': 'command_post', '116B': 'desert_road', '116C': 'village', '116D': 'battlefield', '116E': 'shaft', '116F': 'tubes', '116G': 'void', '117A': 'neon_street', '117B': 'market', '117C': 'palace', '117D': 'vault', '117E': 'vault', '117F': 'neon_street', '117G': 'neon_street', '118A': 'archive', '118B': 'archive', '118C': 'memory', '118D': 'archive', '118E': 'archive', '118F': 'memory', '118G': 'archive', '113A': 'command_post', '113B': 'chamber', '113C': 'street_battle', '113D': 'chamber', '113E': 'chamber', '113F': 'chamber', '113G': 'memory', '114A': 'command_post', '114B': 'chamber', '114C': 'chamber', '114D': 'street_battle', '114E': 'chamber', '114F': 'chamber', '114G': 'memory', '115A': 'command_post', '115B': 'chamber', '115C': 'chamber', '115D': 'chamber', '115E': 'street_battle', '115F': 'chamber', '115G': 'memory'}
+STAGES = {'123A': 'palace', '123B': 'shaft', '123C': 'vault', '123D': 'vault', '123E': 'memory', '123F': 'observatory', '123G': 'void', '123H': 'vault', '123I': 'memory', '123J': 'neon_street', '123K': 'market', '120A': 'palace', '120B': 'palace', '120C': 'palace', '120D': 'vault', '120E': 'memory', '120F': 'battlefield', '120G': 'vault', '120H': 'void', '120I': 'palace', '121A': 'neon_street', '121B': 'street', '121C': 'market', '121D': 'command_post', '121E': 'shaft', '121F': 'tubes', '121G': 'village', '121H': 'void', '122A': 'shaft', '122B': 'tubes', '122C': 'tubes', '122D': 'memory', '122E': 'observatory', '122F': 'vault', '122G': 'vault', '122H': 'void', '122I': 'village', '122J': 'palace', '119A': 'palace', '119B': 'street', '119C': 'observatory', '119D': 'memory', '119E': 'observatory', '119F': 'observatory', '119G': 'observatory', '116A': 'command_post', '116B': 'desert_road', '116C': 'village', '116D': 'battlefield', '116E': 'shaft', '116F': 'tubes', '116G': 'void', '117A': 'neon_street', '117B': 'market', '117C': 'palace', '117D': 'vault', '117E': 'vault', '117F': 'neon_street', '117G': 'neon_street', '118A': 'archive', '118B': 'archive', '118C': 'memory', '118D': 'archive', '118E': 'archive', '118F': 'memory', '118G': 'archive', '113A': 'command_post', '113B': 'chamber', '113C': 'street_battle', '113D': 'chamber', '113E': 'chamber', '113F': 'chamber', '113G': 'memory', '114A': 'command_post', '114B': 'chamber', '114C': 'chamber', '114D': 'street_battle', '114E': 'chamber', '114F': 'chamber', '114G': 'memory', '115A': 'command_post', '115B': 'chamber', '115C': 'chamber', '115D': 'chamber', '115E': 'street_battle', '115F': 'chamber', '115G': 'memory'}
 ACTS = {}
 # the bosses on the build's campaign hulls (boss.gd BOSSES; never a unique encounter's), under their script names
-BOSSES = {'113-the-dominion-breaker': 'outer-seal-guardian', '114-the-namekeeper': 'relay-guardian', '115-the-assembly-arbiter': 'archive-warden', '116-the-null-warden': 'lockdown-warden', '117-the-identity-collector': 'fracture-commander', '118-the-archive-executioner': 'fracture-executioner', '119-the-sixfold-sentinel': 'colossus', '120-the-mandate-enforcer': 'astravore', '121-the-exile-warden': 'research-guardian', '122-the-anchor-warden': 'watcher-sentinel'}
+BOSSES = {'113-the-dominion-breaker': 'outer-seal-guardian', '114-the-namekeeper': 'relay-guardian', '115-the-assembly-arbiter': 'archive-warden', '116-the-null-warden': 'lockdown-warden', '117-the-identity-collector': 'fracture-commander', '118-the-archive-executioner': 'fracture-executioner', '119-the-sixfold-sentinel': 'colossus', '120-the-mandate-enforcer': 'astravore', '121-the-exile-warden': 'research-guardian', '122-the-anchor-warden': 'watcher-sentinel', '123-the-succession-arbiter': 'ascendant-construct'}

@@ -65,6 +65,15 @@ CAST = {
     "MEDICAL OFFICER": (LT, 366, "plain"),
     "TECHNICIAN": (LT, 374, "plain"),
     "EMERGENCY BROADCAST": (LT, 412, "radio"),
+    # Chapter 10, Mission 123 (Dec 25, conv-8); the candidate, the unknown person and the Last Unnamed are one person, one voice
+    "THE LAST UNNAMED": (LT, 384, "plain"),
+    "UNKNOWN PERSON": (LT, 384, "plain"),
+    "CANDIDATE": (LT, 384, "tv"),
+    "CANDIDATE — HISTORICAL RECORDING": (LT, 384, "tv"),
+    "COUNCIL REPRESENTATIVE": (LT, 109, "plain"),
+    "ASSEMBLY WITNESS": (LT, 185, "tv"),
+    "ASSEMBLY REPRESENTATIVE": (LT, 252, "plain"),
+    "ANOTHER REPRESENTATIVE": (LT, 288, "plain"),
     # Chapter 10, Missions 120-122 (Dec 25, conv-8)
     "SYSTEM": ("en-gb-alan-low", None, "fracture"),
     "MANDATE ENFORCER": ("en-gb-alan-low", None, "fracture"),
