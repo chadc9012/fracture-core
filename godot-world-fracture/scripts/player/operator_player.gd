@@ -64,7 +64,59 @@ var shake := 0.0
 var _shake_t := 0.0
 
 func add_shake(amount: float) -> void:
+	if feel_rig and drive_top <= 0.0:
+		# on foot the owner's rig carries it (his decaying trauma, game_feel_rig.gd)
+		feel_rig._shake_trauma = clampf(feel_rig._shake_trauma + amount, 0.0, 1.0)
+		return
 	shake = minf(1.6, shake + amount)
+
+## the owner's game-feel rig (Dec 26, player/game_feel_rig.gd, his code): spring recoil and bob on the gun in hand, the
+## sprint FOV and the trauma shake on the camera. Its camera and weapon pivot are stand-ins (FEEL_FOV is his base_fov);
+## _feel lays what his rig does to them onto the real camera and the gun.
+const GameFeelRig := preload("res://scripts/player/game_feel_rig.gd")
+const FEEL_FOV := 75.0
+var feel_rig: Node3D = null
+var _feel_cam: Camera3D
+var _feel_gun: Node3D
+var feel_fov := 0.0          # degrees his rig widens the view by (the sprint), eased by his rig
+
+func _make_feel_rig() -> void:
+	if feel_rig:
+		return
+	feel_rig = GameFeelRig.new()
+	feel_rig.name = "GameFeelRig"
+	_feel_cam = Camera3D.new()
+	_feel_cam.current = false
+	_feel_cam.fov = FEEL_FOV
+	_feel_gun = Node3D.new()
+	feel_rig.add_child(_feel_cam)
+	feel_rig.add_child(_feel_gun)
+	feel_rig.camera = _feel_cam
+	feel_rig.weapon_pivot = _feel_gun
+	feel_rig.base_fov = FEEL_FOV
+	add_child(feel_rig)
+
+## the gun in hand's offset from his rig (kick back along the barrel, muzzle up, the bob), in the gun's own frame
+func feel_gun() -> Transform3D:
+	if _feel_gun == null:
+		return Transform3D.IDENTITY
+	return _feel_gun.transform
+
+func _feel(dt: float) -> void:
+	if feel_rig == null or drive_top > 0.0:
+		feel_fov = 0.0
+		return
+	var fs := Vector2(velocity.x, velocity.z).length()
+	var sprinting := fs > RUN + 0.4
+	var ratio := fs / (SPRINT if sprinting else RUN)
+	feel_rig.update_feel(minf(dt, 0.1), ratio, grounded, sprinting and ads_blend < 0.5)
+	feel_fov = _feel_cam.fov - FEEL_FOV
+	if not cam.is_inside_tree():
+		return
+	if _feel_cam.position != Vector3.ZERO:
+		cam.position += cam.global_transform.basis * _feel_cam.position
+	if absf(_feel_cam.rotation.z) > 0.00001:
+		cam.rotate_object_local(Vector3(0, 0, 1), _feel_cam.rotation.z)
 const RECOIL_SETTLE := 1.2
 ## the chase camera on foot: closer than it was (4.2 m) so the body fills more of the frame, the way Destiny's and GTA's
 ## third-person cameras hold it (owner, Dec 26: "stiff … doesn't feel like destiny's movement or GTA's")
@@ -248,7 +300,7 @@ func _step_fov(dt: float) -> void:
 		want = FOV_DRIVE * clampf((vs - 8.0) / maxf(drive_top - 8.0, 1.0), 0.0, 1.0) + (FOV_NOS if drive_boost else 0.0)
 	elif parkour:
 		var sp := Vector2(velocity.x, velocity.z).length()
-		want = FOV_SPRINT * clampf((sp - RUN) / (SPRINT - RUN), 0.0, 1.0)
+		want = feel_fov if feel_rig else FOV_SPRINT * clampf((sp - RUN) / (SPRINT - RUN), 0.0, 1.0)
 		if tactical:
 			want = FOV_TAC
 		if slide_t > 0.0:
@@ -696,6 +748,7 @@ func _unhandled_key_input(e: InputEvent) -> void:
 
 func attach_camera(c: Camera3D) -> void:
 	cam = c
+	_make_feel_rig()
 	first_person = bool(load("res://scripts/front/settings_store.gd").get_value("first_person"))
 	parkour = true
 	_fov_applied = 0.0     # the kick lives on the camera it was put on; a new camera starts clean
@@ -1223,6 +1276,7 @@ func _place_camera(dt: float) -> void:
 	var k := 1.0 if dt >= 1.0 else 1.0 - exp(-14.0 * dt)
 	cam.position = cam.position.lerp(want, k)
 	if not cam.is_inside_tree():
+		_feel(dt)
 		return   # a camera not yet in a scene (a headless test): placed, not aimed
 	cam.look_at(pivot + side * 0.6 + Vector3(0, 0.1, 0))
 	# …and tilts a touch with the body as it leans into a turn at speed (a third of its roll), on foot only
@@ -1240,6 +1294,7 @@ func _place_camera(dt: float) -> void:
 		cam.rotate_object_local(Vector3(0, 0, 1), sin(_shake_t * 47.0) * 0.035 * s)
 		cam.rotate_object_local(Vector3(1, 0, 0), cos(_shake_t * 39.0) * 0.02 * s)
 		shake = maxf(0.0, shake - (2.2 * dt if dt < 1.0 else shake))
+	_feel(dt)
 
 ## the first-person camera: at the eyes (lower in a crouch or a slide), a little bob with the stride, turned by the look and
 ## kicked by the recoil and the landing spring; the shake rides on top as in third person
@@ -1266,6 +1321,7 @@ func _place_eyes(dt: float) -> void:
 		cam.rotate_object_local(Vector3(0, 0, 1), sin(_shake_t * 47.0) * 0.035 * s)
 		cam.rotate_object_local(Vector3(1, 0, 0), cos(_shake_t * 39.0) * 0.02 * s)
 		shake = maxf(0.0, shake - (2.2 * dt if dt < 1.0 else shake))
+	_feel(dt)
 
 ## where the eyes are, for anything that wants to look from the operator
 func eye() -> Vector3:

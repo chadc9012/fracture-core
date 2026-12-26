@@ -3799,6 +3799,10 @@ func enter_car(c: Node3D) -> void:
 	if own >= 0:
 		operator.obstacles[own] = AABB(c.position + Vector3(0, -50, 0), Vector3(0.01, 0.01, 0.01))
 	driving_car = car
+	# the owner's raycast-suspension car (Dec 26, his raycast_car_controller.gd) under every car on four wheels; a bike,
+	# a hover car and a tank keep their own handling
+	if String(Catalog.vehicle(id).get("cls", "")) != "bike" and not bool(perf.get("hover", false)) and Handling.kind_of(id) != "TANK":
+		car.use_raycast(world)
 	# lights on while it is driven: dipped beams and tail lamps by day, full at night
 	CarDetail.set_lamps(c, 2.4 if night else 0.8)
 	Sound.sfx("car_chirp", -10.0)
@@ -3866,6 +3870,9 @@ func exit_car() -> void:
 	driving_car = null
 	var c: Node3D = car.node
 	CarDetail.set_lamps(c, 0.0)
+	if car.get("rig") != null:
+		car.drop_raycast()
+		c.position.y = operator.ground_at.call(c.position.x, c.position.z)
 	car.settle()                  # parked level, not frozen mid-lean
 	operator.drive_top = 0.0
 	operator.drive_boost = false

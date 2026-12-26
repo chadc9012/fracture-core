@@ -508,7 +508,7 @@ func _land() -> void:
 		if counter > 0.0:
 			counter = 0.0
 		if phase in ["heavy", "finisher"] and is_inside_tree():
-			AbilityFx.hit_stop(self, 0.09 if phase == "heavy" else 0.14, 0.2)
+			AbilityFx.hit_stop(self, 0.04 if phase == "heavy" else 0.05, 0.2)   # the owner's band (Dec 26 feel rig notes): 0.02–0.05 s, heavy melee only
 	if bool(spec.get("heavy", false)) or phase == "finisher":
 		_ring(kit.color, reach if arc >= PI else 2.0)
 	if int(spec.get("chain", 0)) > 0:

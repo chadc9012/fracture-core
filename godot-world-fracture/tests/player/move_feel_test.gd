@@ -85,6 +85,29 @@ func _init() -> void:
 	var lo: float = ys.slice(60).min()
 	var hi2: float = ys.slice(60).max()
 	ok(hi2 - lo > 0.015 and hi2 - lo < 0.12, "at a sprint it rises and falls with the stride (%.0f mm)" % ((hi2 - lo) * 1000.0))
+	# the owner's game-feel rig (his game_feel_rig.gd) rides the camera and the gun in hand
+	ok(q.feel_rig != null and q.feel_rig.get_script() == preload("res://scripts/player/game_feel_rig.gd"), "the operator carries the owner's game_feel_rig.gd")
+	ok(q.feel_fov > 6.0, "at a sprint his rig widens the view (%.1f° of his 9)" % q.feel_fov)
+	for i in 60:
+		q.step(DT, Vector2.ZERO, Vector2.ZERO, false, false)
+	ok(q.feel_fov < 1.0, "and eases it back at a stand (%.1f°)" % q.feel_fov)
+	q.feel_rig.add_shot_recoil()
+	q.step(DT, Vector2.ZERO, Vector2.ZERO, false, false)
+	var g1: Transform3D = q.feel_gun()
+	ok(g1.origin.z > 0.03 and g1.basis.get_euler().x > 0.02, "a shot kicks the gun back %.0f mm and its muzzle up %.1f°" % [g1.origin.z * 1000.0, rad_to_deg(g1.basis.get_euler().x)])
+	for i in 18:
+		q.step(DT, Vector2.ZERO, Vector2.ZERO, false, false)
+	ok(q.feel_gun().origin.z < g1.origin.z * 0.1, "and his spring brings it home in 0.3 s")
+	q.add_shake(0.8)
+	var moved := 0.0
+	var base_at := c.position
+	for i in 6:
+		q.step(DT, Vector2.ZERO, Vector2.ZERO, false, false)
+		moved = maxf(moved, absf(q.feel_rig._shake_trauma))
+	ok(moved > 0.5, "a blast on foot goes to his trauma shake (%.2f)" % moved)
+	for i in 60:
+		q.step(DT, Vector2.ZERO, Vector2.ZERO, false, false)
+	ok(q.feel_rig._shake_trauma < 0.01, "which dies away within a second")
 	# shooting never twitches the body: combat_hold squares it to the camera's aim smoothly
 	var r := _body()
 	for i in 30:

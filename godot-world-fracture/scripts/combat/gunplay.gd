@@ -688,7 +688,13 @@ func _point_gun(cam: Camera3D) -> void:
 	if g.frame != "BOW":
 		var ads_k := 1.0 - 0.75 * ads
 		b = Basis(Vector3.UP, _sway.x * ads_k) * b * Basis(Vector3(1, 0, 0), _sway.y * ads_k) * Basis(Vector3(0, 0, 1), -_sway.x * 1.6 * ads_k)
-	if _gun_kick > 0.001 and g.frame != "BOW":
+	var feel: Variant = player.get("feel_rig") if player else null
+	if feel != null and g.frame != "BOW":
+		# the owner's rig: his spring kick (back along the barrel, muzzle up, a little yaw and roll) and his walk / sprint bob
+		var fg: Transform3D = player.feel_gun()
+		b = b * fg.basis
+		at += b * fg.origin
+	elif _gun_kick > 0.001 and g.frame != "BOW":
 		# the visual kick: muzzle up, the gun back into the hand
 		b = b * Basis(Vector3(1, 0, 0), 0.14 * _gun_kick)
 		at += b.z * 0.07 * _gun_kick
@@ -1318,6 +1324,12 @@ func _kick() -> void:
 		player.cam_yaw += k.x * 0.6
 	var punch := float(GUN_PUNCH.get(g.frame, 0.5))
 	_gun_kick = minf(1.0, _gun_kick + punch)
+	# the owner's rig (Dec 26, player/game_feel_rig.gd): the gun kicks back and its muzzle rises on his springs, a touch of
+	# trauma shakes the view — his defaults scaled by the frame's punch, the shake far smaller down the sights (his notes:
+	# "Shots feel punchy without making sustained ADS/aiming nauseating")
+	var rig: Variant = player.get("feel_rig")
+	if rig != null:
+		rig.add_shot_recoil(0.06 * punch, 0.045 * punch, 0.015 * punch, 0.18 * punch * (0.3 if ads > 0.5 else 1.0))
 	if player.has_method("visual_kick"):
 		player.visual_kick((0.004 + 0.008 * punch) * (1.0 if randf() < 0.5 else -1.0) * (0.6 if ads > 0.5 else 1.0))
 

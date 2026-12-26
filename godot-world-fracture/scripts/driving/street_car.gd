@@ -88,6 +88,9 @@ var landed := 0
 
 ## off a ramp at `up` m/s: the car flies until it comes down
 func launch(up: float) -> void:
+	if rig:
+		rig.launch(up)
+		return
 	air_v = maxf(air_v, up)
 	air = maxf(air, 0.01)
 
@@ -97,6 +100,20 @@ func airborne() -> bool:
 ## the weather on the road (world/weather.gd `grip`, `crosswind`; the street sets them): 1 / zero = a dry, still day
 var road_grip := 1.0
 var wind_push := Vector2.ZERO
+
+## the owner's raycast-suspension car (driving/raycast_rig.gd, his raycast_car_controller.gd), when the player drives:
+## his RigidBody does the moving and this car follows it
+const RaycastRig := preload("res://scripts/driving/raycast_rig.gd")
+var rig: RefCounted = null
+
+func use_raycast(parent: Node) -> void:
+	if rig == null:
+		rig = RaycastRig.new(self, parent)
+
+func drop_raycast() -> void:
+	if rig:
+		rig.release()
+		rig = null
 
 func step(dt: float, throttle: float, steer: float, brake: float, boost := false) -> void:
 	var prof := profile
@@ -116,6 +133,13 @@ func step(dt: float, throttle: float, steer: float, brake: float, boost := false
 			prof.max_speed = float(profile.get("max_speed", 30.0)) * (1.0 + 0.1 * nos)
 		if _launch_t > 0.0:
 			prof.acceleration = float(prof.get("acceleration", 8.0)) * 1.35
+	if rig:
+		rig.drive(self, dt, throttle, steer, brake)
+		rig.sync(self, dt)
+		_braking = brake > 0.5 and not drifting
+		top_speed = maxf(top_speed, speed)
+		_gears()
+		return
 	# the drift: kicked by the brake with the wheel over at speed, held on the throttle with the wheel over
 	var hover := bool(profile.get("hover", false))
 	if not hover and not drifting and brake > 0.3 and absf(steer) > 0.5 and speed > DRIFT_SPEED:
