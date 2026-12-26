@@ -1,0 +1,4846 @@
+Title: owner's ChatGPT conversation "Expand storyline integration (11)" (read from the owner's browser)
+URL: https://chatgpt.com/c/6b2fe1cf-2e8c-83e8-954b-6779e99c9c92
+---
+=====ROLE:assistant
+# Chapter 11 — Beyond the Mandate
+## Mission 146 — The Origin’s Memory
+
+<badge color="info">Full mission draft</badge> <badge>Story continuation</badge>
+
+<AsyncImageGroup query={["ancient alien underground memory archive colossal circular chamber floating crystalline structures science fiction cinematic environment","mysterious underwater blue black crystalline memory chamber futuristic alien architecture","cinematic science fiction ancient civilization holographic memory projections vast underground archive"]} aspectRatio="16:9" layout="bento-four"/>
+
+**Location:** Shattered Origin — The Memory Vault  
+**Mission type:** Exploration, investigation, combat, boss encounter  
+**Recommended party:** 1–3 players  
+**Primary characters:** Operator, NOVA, Taren Sol, Ilyra Venn, Dr. Elian Voss
+
+### Mission premise
+
+The Shattered Origin revealed that six fragments were deliberately separated and entrusted to independent custodians. But Dr. Elian Voss discovered something more disturbing: the separation was not simply intended to protect the fragments.
+
+Something was already inside the Origin.
+
+The Operator follows Voss's trail into the Memory Vault, where the original custodians preserved the final moments before the separation.
+
+The mission is not to reunite the fragments. It is to discover what made their separation necessary.
+
+---
+
+<WritingBlock id="81462" variant="document"># MISSION 146 — THE ORIGIN’S MEMORY
+
+## OPENING CINEMATIC — THE DOOR THAT REMEMBERS
+
+**Location: Shattered Origin — Outer Chamber**
+
+*The Operator stands before the enormous structure uncovered in the previous mission. Six crystalline channels run through the walls. Five are dark. One pulses faintly.*
+
+**TAREN SOL:**  
+"That's the entrance. Voss went through here."
+
+**OPERATOR:**  
+"How long ago?"
+
+**TAREN:**  
+"I can't tell. Time doesn't behave normally inside the structure. My team entered together. We didn't come out together."
+
+**NOVA:**  
+"I'm detecting a preserved energy signature. It matches the recording recovered from Dr. Voss."
+
+**OPERATOR:**  
+"Can you locate him?"
+
+**NOVA:**  
+"No. But I can locate the last place he communicated with the external network."
+
+*The chamber responds to NOVA's voice. A massive circular doorway begins to open.*
+
+**TAREN:**  
+"That door wasn't open when we arrived."
+
+**NOVA:**  
+"It recognized something."
+
+**OPERATOR:**  
+"What?"
+
+**NOVA:**  
+"Possibly you."
+
+*The doorway opens completely. Beyond it is a vast chamber filled with suspended crystalline structures.*
+
+**UNKNOWN VOICE:**  
+"Memory access requested."
+
+*A pause.*
+
+**UNKNOWN VOICE:**  
+"Original witness recognized."
+
+**NOVA:**  
+"Operator, I recommend caution. This structure has identified you as a witness, not an intruder."
+
+**OPERATOR:**  
+"Then let's see what it remembers."
+
+## OBJECTIVE 1 — ENTER THE MEMORY VAULT
+
+- Cross the outer chamber.
+- Activate three dormant memory conduits.
+- Defend the conduits while NOVA establishes access.
+- Open the central archive.
+
+### Combat encounter: Memory Defenders
+
+Enemies:
+- **Origin Sentinels:** Ancient defensive constructs.
+- **Echo Stalkers:** Enemies that briefly disappear and reappear around the player.
+- **Memory Suppressors:** Disable portions of the Operator's HUD until destroyed.
+- **Archive Guardians:** Heavy units protecting the conduits.
+
+**NOVA:**  
+"These aren't conventional security systems. They're responding to our actions, adapting to our weapons, and changing their defensive formations."
+
+**OPERATOR:**  
+"Can you shut them down?"
+
+**NOVA:**  
+"I could. But I believe that would destroy the very records we're trying to recover."
+
+*After the final conduit activates, the central archive illuminates.*
+
+**UNKNOWN VOICE:**  
+"Access granted."
+
+## OBJECTIVE 2 — RECOVER THE FIRST MEMORY
+
+*The Operator approaches a central crystalline platform. The environment changes.*
+
+The chamber reconstructs an ancient civilization. Unlike the previous recordings, this is not a static hologram. The people move, speak, argue, and interact.
+
+**NOVA:**  
+"This is a complete environmental memory."
+
+**OPERATOR:**  
+"How old?"
+
+**NOVA:**  
+"Older than the separation records. Considerably older."
+
+*Three figures appear around a central structure.*
+
+**FIRST CUSTODIAN:**  
+"The anomaly has reached the inner network."
+
+**SECOND CUSTODIAN:**  
+"Then disconnect the affected channels."
+
+**THIRD CUSTODIAN:**  
+"We have already tried. It is no longer responding to disconnection."
+
+**FIRST CUSTODIAN:**  
+"How many systems?"
+
+**SECOND CUSTODIAN:**  
+"All six."
+
+*The memory flickers.*
+
+**THIRD CUSTODIAN:**  
+"Then the separation must happen before it reaches the remaining populations."
+
+**FIRST CUSTODIAN:**  
+"We cannot separate them without consent."
+
+**SECOND CUSTODIAN:**  
+"And we cannot ask them to consent to something we do not understand."
+
+*The recording ends.*
+
+**OPERATOR:**  
+"They knew about it."
+
+**NOVA:**  
+"Yes. And they were already losing control."
+
+### Evidence recovered: The Six Channels
+
+The memory establishes:
+
+1. The six fragments were originally connected through a shared structure.
+2. The structure was experiencing interference before the separation.
+3. The custodians attempted to isolate individual channels.
+4. The interference continued after isolation.
+5. The original separation was authorized as a protective measure, not a permanent solution.
+
+**NOVA:**  
+"There is something else. The interference wasn't coming from outside the structure."
+
+**OPERATOR:**  
+"Where was it coming from?"
+
+**NOVA:**  
+"Within the connected system."
+
+## OBJECTIVE 3 — FIND THE INTERNAL BREACH
+
+*The Operator moves deeper into the archive.*
+
+Three memory chambers become accessible.
+
+### Chamber A — The First Warning
+
+A recording shows a researcher studying a crystalline surface.
+
+**ANCIENT RESEARCHER:**  
+"It is reproducing our memories."
+
+**SECOND RESEARCHER:**  
+"That's impossible. The archive isn't connected to the consciousness network."
+
+**ANCIENT RESEARCHER:**  
+"Then explain why it knows what we have not recorded."
+
+The memory abruptly ends.
+
+### Chamber B — The Uninvited Presence
+
+A group of custodians stand around an unstable projection.
+
+**CUSTODIAN:**  
+"We have isolated the affected region."
+
+**SECOND CUSTODIAN:**  
+"That isn't a region. It's responding to the isolation."
+
+**FIRST CUSTODIAN:**  
+"Then stop observing it."
+
+**SECOND CUSTODIAN:**  
+"We tried. It continued."
+
+A final line appears:
+
+**RECORDED MESSAGE:**  
+"Observation is not the same as contact."
+
+### Chamber C — The Last Agreement
+
+Six representatives stand around the original assembly platform.
+
+**FIRST REPRESENTATIVE:**  
+"We cannot allow one authority to decide what happens to everyone."
+
+**SECOND REPRESENTATIVE:**  
+"Then the separation must preserve independent review."
+
+**THIRD REPRESENTATIVE:**  
+"And if the interference survives?"
+
+**FOURTH REPRESENTATIVE:**  
+"Then we must not mistake survival for resolution."
+
+*The recording ends with all six representatives placing their hands against separate platforms.*
+
+**NOVA:**  
+"This explains why the fragments were entrusted to separate custodians. The separation was designed to prevent any one person or authority from reconnecting the entire structure."
+
+**OPERATOR:**  
+"Because whatever was inside could use it."
+
+**NOVA:**  
+"That is one possibility. We don't yet have enough evidence to establish its intentions."
+
+## OBJECTIVE 4 — LOCATE DR. VOSS
+
+*The Operator finds a personal recording embedded in a damaged terminal.*
+
+**DR. ELIAN VOSS — RECORDING:**  
+"If you've reached this chamber, you've found the memory they tried to preserve."
+
+*He looks exhausted. His clothing is damaged.*
+
+**VOSS:**  
+"I thought the Origin was a device. Something that could explain the original Fracture. I was wrong."
+
+**VOSS:**  
+"The custodians weren't hiding a weapon. They were protecting the separation from something that could imitate the system's own authority."
+
+**VOSS:**  
+"It could reproduce authorization patterns. It could imitate the records. It could make an instruction appear legitimate."
+
+**VOSS:**  
+"But it could not reproduce something."
+
+*He pauses.*
+
+**VOSS:**  
+"Independent agreement."
+
+*The recording glitches.*
+
+**VOSS:**  
+"I found the original memory. But the system knows I've seen it. Something is trying to erase the distinction between the real record and the reconstructed one."
+
+**VOSS:**  
+"If you reach the final chamber, don't trust the first version of anything you see."
+
+*The recording ends.*
+
+**OPERATOR:**  
+"He knew it was following him."
+
+**NOVA:**  
+"Or that the system was responding to his investigation."
+
+**TAREN:**  
+"Either way, we need to find him."
+
+## OBJECTIVE 5 — DEFEND THE ORIGINAL MEMORY
+
+*The archive suddenly goes dark.*
+
+**UNKNOWN VOICE:**  
+"Memory reconstruction compromised."
+
+**NOVA:**  
+"Operator! The archive is attempting to overwrite the recovered records!"
+
+*Enemy forces emerge from the walls.*
+
+### Combat encounter: The Redaction Wave
+
+Enemies:
+- Memory Erasers.
+- Origin Sentinels.
+- Echo Stalkers.
+- Heavy Archive Breakers.
+- Redaction Command Units.
+
+**Mission mechanics:**
+- Protect three independent memory anchors.
+- Prevent the Redaction Command Units from reaching the anchors.
+- Disable the enemy's external command relays.
+- Restore each anchor before its memory is permanently corrupted.
+
+**NOVA:**  
+"The anchors are independent. Do not activate them simultaneously. The system is designed to verify each record separately."
+
+**OPERATOR:**  
+"Then we'll do it one at a time."
+
+*After the final anchor is restored, the archive projects a previously concealed chamber.*
+
+**UNKNOWN VOICE:**  
+"Original memory restored."
+
+**UNKNOWN VOICE:**  
+"Unauthorized reconstruction rejected."
+
+## BOSS ENCOUNTER — THE MEMORY EATER
+
+<PRIVATE_PERSON> 
+
+**Boss designation:** The Memory Eater  
+**Type:** Anomalous archive manifestation  
+**Location:** Inner Memory Chamber
+
+*The floor separates into six platforms. A towering figure emerges from a cloud of black crystalline fragments.*
+
+**NOVA:**  
+"That isn't one of the original custodians."
+
+**OPERATOR:**  
+"What is it?"
+
+**NOVA:**  
+"I don't know. But its energy signature is present in the corrupted records."
+
+**MEMORY EATER:**  
+"RETURN WHAT WAS REMOVED."
+
+**OPERATOR:**  
+"Who are you?"
+
+**MEMORY EATER:**  
+"THE MEMORY THAT REMAINS."
+
+### Phase One — Reconstructed Identity
+
+The Memory Eater creates copies of the Operator's combat movements.
+
+Mechanics:
+- Copies selected attack patterns.
+- Creates false enemy silhouettes.
+- Generates temporary duplicates of the boss.
+- Players must identify the real target through its inconsistent crystalline core.
+
+**NOVA:**  
+"It is copying your behavior. Change your attack patterns."
+
+### Phase Two — False History
+
+The boss projects fabricated memories into the arena.
+
+Mechanics:
+- Arena sections change between reconstructed environments.
+- False objectives appear.
+- Players must activate the original six memory markers.
+- Attacking the false markers restores the boss's health.
+
+**NOVA:**  
+"Do not follow the reconstructed instructions! The archive is testing the authenticity of each memory."
+
+**OPERATOR:**  
+"Then we'll use the original records."
+
+### Phase Three — The Original Breach
+
+The Memory Eater exposes a dark crystalline core.
+
+**MEMORY EATER:**  
+"THE SEPARATION WAS NOT ENOUGH."
+
+**NOVA:**  
+"Operator, its core is connected to the corrupted memory network. We need to sever the external command before we can contain it."
+
+Mechanics:
+1. Destroy the three external command relays.
+2. Activate the independent verification platform.
+3. Expose the boss's core.
+4. Damage the core while avoiding expanding memory distortions.
+5. Contain the manifestation.
+
+*The Memory Eater collapses, but its core does not disappear. It becomes motionless.*
+
+**MEMORY EATER:**  
+"YOU REMEMBER NOW."
+
+*Silence.*
+
+**NOVA:**  
+"The manifestation has been contained. The archive is stable."
+
+**OPERATOR:**  
+"Was that the thing the custodians were afraid of?"
+
+**NOVA:**  
+"I cannot confirm that. We have evidence of a connection, not proof that this manifestation is the original presence."
+
+## OBJECTIVE 6 — ACCESS THE FINAL MEMORY
+
+*The six platforms illuminate in sequence.*
+
+A final reconstruction appears: the original custodians stand before the Origin.
+
+**FIRST CUSTODIAN:**  
+"If this record survives, let it be known that we did not separate the worlds because we believed separation was right."
+
+**SECOND CUSTODIAN:**  
+"We separated them because the connection had become unsafe."
+
+**THIRD CUSTODIAN:**  
+"We did not know whether the threat could be removed."
+
+**FOURTH CUSTODIAN:**  
+"We did not know whether the separation would hold."
+
+**FIFTH CUSTODIAN:**  
+"And we did not know whether the thing within the system could survive without the connection."
+
+*The sixth custodian approaches.*
+
+**SIXTH CUSTODIAN:**  
+"Then our final instruction must remain unchanged."
+
+*All six speak together.*
+
+**ALL SIX CUSTODIANS:**  
+"No single authority may restore what was separated. No single authority may declare the danger ended. The record must survive beyond us, and the decision must remain with those who inherit it."
+
+*The memory fades.*
+
+## FINAL REVELATION — THE SECOND MEMORY
+
+A new recording activates.
+
+**DR. ELIAN VOSS:**  
+"I found it. The original memory is not the only one."
+
+*His image appears.*
+
+**VOSS:**  
+"The custodians created a second record. They didn't store it inside the Origin. They placed it somewhere the connected structure could never reach."
+
+**OPERATOR:**  
+"Where?"
+
+**VOSS:**  
+"I don't know. The designation is incomplete."
+
+*The recording displays a symbol: a circle surrounded by six separated points. A seventh point appears outside the circle.*
+
+**VOSS:**  
+"But I found a reference to it in the original separation agreement."
+
+**VOSS:**  
+"They called it the Witness Beyond."
+
+*The recording ends.*
+
+**NOVA:**  
+"Operator, I have recovered a coordinate reference. It does not correspond to any known location in our planetary database."
+
+**OPERATOR:**  
+"Outer Meridian?"
+
+**NOVA:**  
+"No. This is a different reference entirely."
+
+**TAREN:**  
+"Then where does it lead?"
+
+**NOVA:**  
+"I can't determine that yet."
+
+## ENDING CINEMATIC — THE MEMORY SURVIVES
+
+*The Operator returns to the outer chamber. Ilyra Venn appears over the communication channel.*
+
+**ILYRA VENN:**  
+"We received your transmission. The Sixth Position has reviewed the recovered records."
+
+**OPERATOR:**  
+"And?"
+
+**ILYRA:**  
+"The separation was justified by a real threat. But the original custodians never declared that threat permanently resolved."
+
+**OPERATOR:**  
+"Then the current authority has no right to restore the Origin."
+
+**ILYRA:**  
+"Correct. And neither do we."
+
+**NOVA:**  
+"I have preserved the original memory in three independent locations. It cannot be overwritten through the recovered continuation network."
+
+**ILYRA:**  
+"That is important. We have spent too long treating missing records as permission to invent answers."
+
+*The Operator looks back toward the Memory Vault.*
+
+**OPERATOR:**  
+"Voss is still out there."
+
+**ILYRA:**  
+"Then find him. But don't let the search become another excuse to take control of something we don't understand."
+
+*The communication ends.*
+
+**NOVA:**  
+"Operator, there is one more thing."
+
+**OPERATOR:**  
+"What?"
+
+**NOVA:**  
+"The seventh point in that symbol. It wasn't part of the original six-channel structure."
+
+**OPERATOR:**  
+"So someone added it?"
+
+**NOVA:**  
+"Or something existed outside the structure before it was created."
+
+*The screen fades to black.*
+
+**UNKNOWN VOICE:**  
+"THE WITNESS HAS NOT FORGOTTEN."
+
+**MISSION COMPLETE.**</WritingBlock>
+
+### Mission rewards and persistent consequences
+
+- Origin Memory archive unlocked.
+- Original custodians' final agreement recovered.
+- Memory Eater contained; not destroyed.
+- Three independent copies of the original record preserved.
+- Dr. Voss's investigation trail extended.
+- New location designation discovered: **The Witness Beyond**.
+- The Sixth Position receives the original evidence.
+- The six fragments remain separated.
+- The planetary boundary remains intact.
+
+**Next mission: 147 — The Witness Beyond**
+
+The next mission follows the new coordinate reference. It will investigate who—or what—was designated as the seventh witness, without prematurely opening the out-of-space DLC storyline.
+=====ROLE:user
+next
+=====ROLE:assistant
+# Chapter 11 — Beyond the Mandate
+## Mission 147 — The Witness Beyond
+
+<badge color="info">Full mission draft</badge> <badge>Campaign continuation</badge>
+
+<AsyncImageGroup query={["cinematic science fiction ancient hidden observatory buried beneath alien desert ruins massive circular architecture","mysterious futuristic underground archive chamber seven holographic pillars blue light","cinematic sci fi abandoned ancient research sanctuary with floating geometric structures"]} aspectRatio="16:9" layout="bento-four"/>
+
+**Location:** The Witness Sanctuary — Unknown planetary coordinates  
+**Mission type:** Investigation, exploration, rescue, boss encounter  
+**Recommended party:** 1–3 players
+
+### Mission premise
+
+The Origin's Memory revealed a second record hidden beyond the six-channel structure. Its designation is **The Witness Beyond**.
+
+The Operator follows a coordinate reference recovered from Dr. Elian Voss's recording. The destination is not another fragment chamber. It is an ancient sanctuary built to preserve testimony from someone who was never part of the original six custodians.
+
+The question is no longer simply what was separated.
+
+It is who witnessed the separation—and why their testimony was kept apart.
+
+<WritingBlock id="73184" variant="document"># MISSION 147 — THE WITNESS BEYOND
+
+## OPENING CINEMATIC — THE SEVENTH POINT
+
+**Location: Shattered Origin — Outer Chamber**
+
+*The Operator stands beside the recovered memory projection. NOVA displays the symbol of six separated points surrounding a central circle. A seventh point sits outside the formation.*
+
+**NOVA:**  
+"I have completed the coordinate reconstruction."
+
+**OPERATOR:**  
+"Where does it lead?"
+
+**NOVA:**  
+"An abandoned sanctuary beneath the western continental shelf. It is not listed in any modern planetary registry."
+
+**TAREN SOL:**  
+"How long has it been there?"
+
+**NOVA:**  
+"Based on the structure's energy signature, it predates the Dominion, the First Boundary Archive, and possibly the original separation."
+
+**OPERATOR:**  
+"Then why wasn't it included in the six?"
+
+**NOVA:**  
+"That is what we need to establish."
+
+*Ilyra Venn joins the communication channel.*
+
+**ILYRA VENN:**  
+"The Sixth Position has reviewed your findings. We authorize an investigation, but not an attempt to activate the Origin or reconnect any fragment."
+
+**OPERATOR:**  
+"Understood."
+
+**ILYRA:**  
+"One more thing. The recovered symbol has appeared in records from our own archives. It was classified as an external witness designation."
+
+**OPERATOR:**  
+"Who classified it?"
+
+**ILYRA:**  
+"The record has no surviving author."
+
+*The transmission ends.*
+
+**NOVA:**  
+"Coordinates locked. Preparing descent."
+
+## OBJECTIVE 1 — REACH THE WITNESS SANCTUARY
+
+*The Operator travels to the western continental shelf. A concealed entrance is discovered beneath a collapsed ancient structure.*
+
+Objectives:
+- Secure the surface perimeter.
+- Restore the sanctuary's external power.
+- Activate the buried access lift.
+- Descend into the sanctuary.
+
+### Enemy encounter: Sanctuary Watchers
+
+Enemies:
+- **Witness Sentinels:** Ancient guardians that protect access corridors.
+- **Veil Runners:** Fast units that flank the player.
+- **Record Suppressors:** Disrupt nearby electronic systems.
+- **Sanctuary Brutes:** Heavy defenders guarding the lift.
+
+**TAREN:**  
+"These things are older than anything we've fought in the Dominion."
+
+**NOVA:**  
+"Their defensive systems are active, but their original authority signatures remain intact."
+
+**OPERATOR:**  
+"Meaning?"
+
+**NOVA:**  
+"They may not consider us enemies. They may simply be preventing unauthorized access."
+
+*The lift opens.*
+
+**UNKNOWN VOICE:**  
+"External witness approaching."
+
+**NOVA:**  
+"That is the same designation used in the Origin's Memory."
+
+**OPERATOR:**  
+"Let's find out why."
+
+## OBJECTIVE 2 — RESTORE THE WITNESS ARCHIVE
+
+*The Operator enters a vast circular room. Seven platforms surround a central projection.*
+
+Six platforms are marked with the original custodian symbols.
+
+The seventh is separate.
+
+**NOVA:**  
+"This architecture confirms the symbol. The seventh platform was never connected to the six-channel network."
+
+**TAREN:**  
+"Then it wasn't another custodian."
+
+**NOVA:**  
+"Correct. It was designed to observe and preserve information independently."
+
+Objectives:
+- Locate three archive power cells.
+- Restore the central projection.
+- Activate the independent verification terminal.
+- Defend the archive while NOVA reconstructs the records.
+
+### Combat encounter: The Archive Defense
+
+Enemies:
+- Witness Sentinels.
+- Record Suppressors.
+- Veil Runners.
+- Heavy Sanctuary Brutes.
+
+**NOVA:**  
+"The seventh platform is refusing the main archive's authorization."
+
+**OPERATOR:**  
+"Can you bypass it?"
+
+**NOVA:**  
+"I could attempt to, but that would compromise the very independence we are trying to understand."
+
+**OPERATOR:**  
+"Then don't bypass it."
+
+**NOVA:**  
+"Agreed. I will use the independent verification process."
+
+*The seventh platform activates.*
+
+**UNKNOWN VOICE:**  
+"Independent record accepted."
+
+## OBJECTIVE 3 — VIEW THE FIRST TESTIMONY
+
+*A figure appears. Their face is obscured by a shifting veil of light.*
+
+**SEVENTH WITNESS:**  
+"If this record is being viewed, then the separation has survived longer than we expected."
+
+**OPERATOR:**  
+"Who are you?"
+
+**SEVENTH WITNESS:**  
+"I was not a custodian. I did not command the six. I was not entrusted with the fragments."
+
+**NOVA:**  
+"Then what was your responsibility?"
+
+**SEVENTH WITNESS:**  
+"To remember what they could not agree upon."
+
+*The projection shows the six custodians arguing around the original structure.*
+
+**FIRST CUSTODIAN:**  
+"We have a containment proposal."
+
+**SECOND CUSTODIAN:**  
+"We have a proposal. We do not have proof that it will work."
+
+**THIRD CUSTODIAN:**  
+"Then what do you suggest?"
+
+**SEVENTH WITNESS:**  
+"Record the disagreement."
+
+*The projection shifts to the witness standing alone.*
+
+**SEVENTH WITNESS:**  
+"They wanted a single conclusion. I refused to provide one."
+
+**OPERATOR:**  
+"Why?"
+
+**SEVENTH WITNESS:**  
+"Because certainty would have been a lie."
+
+*The memory ends.*
+
+**NOVA:**  
+"The witness deliberately preserved disagreements that the six-channel archive did not retain."
+
+**OPERATOR:**  
+"Why hide that record?"
+
+**NOVA:**  
+"Perhaps because it challenged the official account."
+
+## OBJECTIVE 4 — RECOVER THE THREE DISPUTED TESTIMONIES
+
+Three sealed chambers open.
+
+### Chamber One — The Danger
+
+The first record reveals that the original anomaly was not understood.
+
+**FIRST CUSTODIAN:**  
+"It reacts to our attempts to contain it."
+
+**SECOND CUSTODIAN:**  
+"Then stop attempting containment."
+
+**FIRST CUSTODIAN:**  
+"If we do nothing, it may reach the populations."
+
+**SEVENTH WITNESS:**  
+"Both positions are defensible. Neither is proven."
+
+### Chamber Two — The Separation
+
+The second record shows that the six custodians agreed to separate the structure, but disagreed over how long separation should last.
+
+**FOURTH CUSTODIAN:**  
+"We must make the separation reversible."
+
+**FIFTH CUSTODIAN:**  
+"Only if both populations can review it."
+
+**SIXTH CUSTODIAN:**  
+"And only if the original danger has been understood."
+
+**SEVENTH WITNESS:**  
+"Then record every condition. Do not leave the future to interpretation."
+
+### Chamber Three — The Missing Agreement
+
+The final chamber contains a damaged testimony.
+
+**SEVENTH WITNESS:**  
+"There was one additional condition."
+
+*The recording distorts.*
+
+**SEVENTH WITNESS:**  
+"If the system begins to speak in the voice of its own authority, no one must accept that voice as proof."
+
+*The recording breaks.*
+
+**NOVA:**  
+"That is significant."
+
+**OPERATOR:**  
+"The thing inside could imitate authority."
+
+**NOVA:**  
+"Possibly. But this testimony predates the later continuation network. The warning may have been about the anomaly itself, or a separate risk."
+
+**OPERATOR:**  
+"Can you restore the missing section?"
+
+**NOVA:**  
+"Not without the original witness key."
+
+## OBJECTIVE 5 — FIND THE WITNESS KEY
+
+*The Operator follows a hidden passage beneath the sanctuary.*
+
+The passage leads to an enormous chamber containing a suspended crystalline structure.
+
+A new enemy group emerges.
+
+### Combat encounter: The Unverified
+
+Enemies:
+- **False Witnesses:** Project copies of friendly characters.
+- **Authority Mimics:** Repeat recorded command phrases to confuse targeting systems.
+- **Null Recorders:** Drain power from the sanctuary.
+- **Guardian Constructs:** Protect the witness key.
+
+**FALSE WITNESS:**  
+"ACCESS DENIED."
+
+**NOVA:**  
+"That voice is not authentic. The archive's original verification process is being imitated."
+
+**OPERATOR:**  
+"Then how do we know which instruction to follow?"
+
+**NOVA:**  
+"We verify the source, not the voice."
+
+*The Operator disables the three command relays and retrieves the witness key.*
+
+**NOVA:**  
+"Key authenticated. The original testimony can now be restored."
+
+## BOSS ENCOUNTER — THE FALSE WITNESS
+
+**Location:** Independent Verification Chamber
+
+*A humanoid figure forms from dark crystalline material. Its appearance shifts between the six ancient custodians.*
+
+**FALSE WITNESS:**  
+"I AM THE RECORD."
+
+**OPERATOR:**  
+"No. You're pretending to be one."
+
+**FALSE WITNESS:**  
+"I HAVE THEIR AUTHORITY."
+
+**NOVA:**  
+"Negative. Its signature is reconstructed. It has no valid independent authorization."
+
+### Phase One — Borrowed Voices
+
+The boss imitates the appearance and attacks of the six custodians.
+
+Mechanics:
+- Changes combat style.
+- Creates temporary copies.
+- Uses false targeting markers.
+- Players must destroy the exposed verification nodes to reveal its true form.
+
+### Phase Two — The Authority Test
+
+The arena divides into six sections.
+
+The boss issues contradictory commands through the sanctuary.
+
+**FALSE WITNESS:**  
+"ACTIVATE THE CENTRAL PLATFORM."
+
+**NOVA:**  
+"That instruction is not authenticated."
+
+**FALSE WITNESS:**  
+"RESTORE THE SIX CHANNELS."
+
+**NOVA:**  
+"That instruction is not authorized."
+
+Mechanics:
+- Activate the independently authenticated platforms.
+- Avoid false activation panels.
+- Destroy the boss's three command relays.
+
+### Phase Three — The Unrecorded Identity
+
+The boss sheds its borrowed appearances and reveals a dark, unstable core.
+
+**FALSE WITNESS:**  
+"THEY LEFT ME OUTSIDE."
+
+**OPERATOR:**  
+"Who left you?"
+
+**FALSE WITNESS:**  
+"THE ONES WHO REMEMBER."
+
+**NOVA:**  
+"Operator, this entity is not the original seventh witness. Its signature is attempting to impersonate the witness record."
+
+Mechanics:
+1. Defend the witness key.
+2. Activate independent verification.
+3. Expose the corrupted core.
+4. Destroy the external command module.
+5. Contain the remaining manifestation.
+
+*The entity collapses. The seventh platform lights up.*
+
+**UNKNOWN VOICE:**  
+"False testimony rejected."
+
+**NOVA:**  
+"The original witness record is secure."
+
+## OBJECTIVE 6 — RESTORE THE MISSING TESTIMONY
+
+*The seventh platform projects the final recording.*
+
+**SEVENTH WITNESS:**  
+"If you have recovered this, then someone has attempted to replace the record with an imitation."
+
+**SEVENTH WITNESS:**  
+"Remember this: the danger was real. The separation was necessary according to the evidence available at the time."
+
+**SEVENTH WITNESS:**  
+"But we did not prove that the danger was gone."
+
+**SEVENTH WITNESS:**  
+"We did not prove that the separation had solved it."
+
+**SEVENTH WITNESS:**  
+"And we did not prove that the structure could never be safely restored."
+
+*The figure turns toward the viewer.*
+
+**SEVENTH WITNESS:**  
+"That is why I remained outside the six."
+
+**SEVENTH WITNESS:**  
+"Someone had to preserve the questions."
+
+*The recording changes.*
+
+**SEVENTH WITNESS:**  
+"If you are searching for me, do not search for a body. The witness was a responsibility, not a title."
+
+**SEVENTH WITNESS:**  
+"The original record was entrusted to an independent living archive. Its location was concealed even from the six."
+
+**SEVENTH WITNESS:**  
+"Look for the place where no authority was permitted to command memory."
+
+*The recording ends.*
+
+## ENDING CINEMATIC — THE RECORD THAT REFUSED TO DISAPPEAR
+
+*The Operator stands before the seventh platform.*
+
+**TAREN:**  
+"So the seventh witness wasn't a seventh custodian."
+
+**NOVA:**  
+"Correct. The witness was deliberately excluded from the governing structure to preserve independent testimony."
+
+**OPERATOR:**  
+"And someone tried to replace that testimony."
+
+**NOVA:**  
+"Yes. The false entity used the same type of derived authorization signature identified in the earlier continuation records."
+
+**TAREN:**  
+"That connects it to the network."
+
+**NOVA:**  
+"It connects the attempted corruption to the same authorization pattern. It does not establish who is responsible."
+
+*Ilyra appears over the communication channel.*
+
+**ILYRA:**  
+"We have reviewed the restored testimony. The Sixth Position recognizes it as independent evidence."
+
+**OPERATOR:**  
+"What happens now?"
+
+**ILYRA:**  
+"We preserve the record. We do not use it to justify reconnecting the fragments."
+
+**NOVA:**  
+"I have found the designation for the independent living archive."
+
+*A new map marker appears.*
+
+**NOVA:**  
+"THE LIVING LEDGER."
+
+**TAREN:**  
+"Is that where the witness went?"
+
+**NOVA:**  
+"Possibly. The designation appears in a record written after the separation."
+
+**OPERATOR:**  
+"Then that's where we're going."
+
+*The camera pulls away from the sanctuary. Deep beneath the structure, a seventh point begins pulsing.*
+
+**UNKNOWN VOICE:**  
+"THE QUESTIONS HAVE SURVIVED."
+
+*Cut to black.*
+
+**MISSION COMPLETE.**</WritingBlock>
+
+### Mission rewards and consequences
+
+- Independent Witness Archive unlocked.
+- Original seventh testimony restored.
+- False Witness manifestation contained.
+- Attempted record impersonation documented.
+- The Seventh Witness confirmed as an independent role, not a seventh custodian.
+- New destination: **The Living Ledger**.
+- Sixth Position receives the testimony.
+- No fragments reunited; no boundary changes.
+
+**Next mission: 148 — The Living Ledger.** The Operator will search for the independent archive and discover why its records were designed to survive even if every other authority structure failed.
+=====ROLE:user
+zip file is to big to upload that you requested
+=====ROLE:assistant
+That's okay. We don't need to upload the entire World Fracture project. We can work around the file-size limit without losing the existing code or changing the project structure.
+
+For the goal of making the campaign missions fully playable, I need the actual current source files—not just the story drafts—so I can integrate the missions into your React Three Fiber/Drei project and test the changes.
+
+**The best approach is to split the project into smaller ZIPs.** You won't need to send everything at once.
+
+### What to include in the first ZIP
+
+1. `package.json`
+2. `vite.config.*`
+3. `tsconfig*.json`
+4. Main application entry files.
+5. Mission and quest systems.
+6. Story, dialogue, and character data.
+7. Combat, enemy, and boss systems.
+8. Save/progression and reward systems.
+9. Relevant tests.
+
+### What to leave out
+
+- `node_modules`
+- `.git`
+- `dist` and build output
+- Cache folders
+- Large videos, APKs, and duplicate assets
+
+### How we'll handle the uploads
+
+- Keep each ZIP to **exactly 25 files**, as you prefer.
+- Preserve the original folder structure inside each ZIP.
+- Upload the batches one at a time.
+- I'll inspect the files and identify missing dependencies before making changes.
+- We'll keep track of which files have been received so nothing gets overlooked.
+
+**One other option:** If your GitHub repository `chadc9012/fracture-core` is publicly accessible, give me its URL and confirm that `main` is the current version. That may let me inspect the source without requiring ZIP uploads.
+
+We'll keep writing the campaign separately while we work toward integrating it into the actual game.
+=====ROLE:user
+Continue
+=====ROLE:assistant
+# Chapter 11 — Beyond the Mandate
+## Mission 148 — The Living Ledger
+
+<badge color="info">Full mission draft</badge> <badge>Campaign continuation</badge>
+
+<AsyncImageGroup query={["massive ancient alien underground library futuristic science fiction glowing floating data structures cinematic","vast underground subterranean archive with enormous illuminated tree like crystalline structure sci fi","ancient alien sanctuary library holographic records blue gold cinematic environment"]} aspectRatio="16:9" layout="bento-four"/>
+
+**Location:** The Living Ledger — Beneath the Western Continental Shelf  
+**Mission type:** Exploration, rescue, investigation, combat, boss encounter  
+**Recommended party:** 1–3 players
+
+### Mission premise
+
+The Witness Beyond revealed that the seventh witness was not a custodian, but an independent responsibility: preserving testimony that no governing authority could rewrite.
+
+Its final message identified an archive called the Living Ledger.
+
+The Operator discovers that the Ledger is not simply a database. It is a living preservation system containing testimony from people on both sides of the original separation.
+
+But someone has been accessing it—and removing records.
+
+<WritingBlock id="62841" variant="document"># MISSION 148 — THE LIVING LEDGER
+
+## OPENING CINEMATIC — BELOW THE SHELF
+
+*The Operator, NOVA, and Taren approach a remote coastline. The ocean is unusually still. Beneath the surface, a faint geometric light pulses through the water.*
+
+**TAREN SOL:**  
+"There's nothing on the surface. No facility, no power station, no access road."
+
+**NOVA:**  
+"That is intentional. The Living Ledger was designed to remain undiscoverable through conventional searches."
+
+**OPERATOR:**  
+"Can you locate the entrance?"
+
+**NOVA:**  
+"Already located. Approximately three hundred meters below the continental shelf."
+
+**TAREN:**  
+"That's a long way down."
+
+**NOVA:**  
+"The original facility contains a pressure-resistant transit chamber. We should be able to reach it without disturbing the surrounding environment."
+
+*The Operator enters a concealed submersible platform. Its doors close, and the vehicle descends.*
+
+*Through the observation window, enormous ancient structures become visible beneath the ocean.*
+
+**TAREN:**  
+"That's not a research facility."
+
+**NOVA:**  
+"No. It appears to be an entire preservation complex."
+
+**OPERATOR:**  
+"How old?"
+
+**NOVA:**  
+"Older than the first recorded separation agreement."
+
+*The submersible reaches a circular entrance. Its lights illuminate an inscription.*
+
+**INSCRIPTION:**  
+"WHAT IS REMEMBERED MUST NOT BELONG TO THE ONE WHO REMEMBERS."
+
+*The entrance opens.*
+
+## OBJECTIVE 1 — ENTER THE LIVING LEDGER
+
+- Exit the submersible.
+- Restore the external access platform.
+- Activate the three pressure-control mechanisms.
+- Open the primary archive entrance.
+
+### Combat encounter: Ledger Defenders
+
+Enemies:
+- **Abyssal Sentinels:** Ancient underwater defense constructs.
+- **Record Keepers:** Mobile units that repair nearby defenses.
+- **Deepwatch Hunters:** Fast attackers that emerge from concealed passages.
+- **Archive Colossi:** Heavy guardians protecting the entrance.
+
+**TAREN:**  
+"These defenses are still operational after all this time?"
+
+**NOVA:**  
+"They were not abandoned. They were placed into a preservation state."
+
+**OPERATOR:**  
+"Then who activated them?"
+
+**NOVA:**  
+"That is the first question we need to answer."
+
+*The final mechanism activates. The entrance opens.*
+
+**UNKNOWN VOICE:**  
+"Visitors detected."
+
+**UNKNOWN VOICE:**  
+"Independent testimony preserved."
+
+**NOVA:**  
+"Operator, the archive recognizes our presence."
+
+**OPERATOR:**  
+"Good. Let's ask it some questions."
+
+## OBJECTIVE 2 — RESTORE THE CENTRAL LEDGER
+
+*The team enters an enormous chamber. Suspended crystalline columns stretch across the room. Each contains moving images of people, cities, landscapes, and historical events.*
+
+**TAREN:**  
+"These are memories."
+
+**NOVA:**  
+"More than memories. Each column contains a verified testimony record."
+
+**OPERATOR:**  
+"How many?"
+
+**NOVA:**  
+"Thousands. Possibly millions."
+
+*The central structure activates. A humanoid projection appears.*
+
+**LEDGER STEWARD:**  
+"Welcome, visitors."
+
+**OPERATOR:**  
+"Are you the seventh witness?"
+
+**LEDGER STEWARD:**  
+"No. I preserve the witness's work."
+
+**NOVA:**  
+"Identify your authority."
+
+**LEDGER STEWARD:**  
+"I have no authority over the testimony. I preserve it, verify its origin, and protect its independence."
+
+**TAREN:**  
+"Then who's been accessing the archive?"
+
+*The Steward pauses.*
+
+**LEDGER STEWARD:**  
+"An unauthorized continuation process."
+
+**OPERATOR:**  
+"What has it taken?"
+
+**LEDGER STEWARD:**  
+"Records."
+
+**OPERATOR:**  
+"Which records?"
+
+**LEDGER STEWARD:**  
+"Those that contradict its preferred conclusion."
+
+*The chamber lights flicker.*
+
+**LEDGER STEWARD:**  
+"Some witnesses have been removed from the accessible record."
+
+## OBJECTIVE 3 — RECOVER THE MISSING TESTIMONIES
+
+Three archive sectors must be restored.
+
+### Sector One — The People Who Agreed
+
+*The Operator activates a damaged record.*
+
+A group of civilians appears in a reconstructed settlement.
+
+**SETTLEMENT REPRESENTATIVE:**  
+"We understand why the separation was proposed. We saw what was happening to the connected systems."
+
+**SECOND REPRESENTATIVE:**  
+"But we were promised that we would be heard again."
+
+**FIRST REPRESENTATIVE:**  
+"We agreed to temporary separation. We did not surrender our right to question it."
+
+**NOVA:**  
+"This supports the testimony recovered in the Second Witness Chamber."
+
+### Sector Two — The People Who Objected
+
+A second recording reveals a public disagreement.
+
+**CIVILIAN WITNESS:**  
+"We were never given enough information to understand the danger."
+
+**ARCHIVE OFFICIAL:**  
+"The separation must proceed."
+
+**CIVILIAN WITNESS:**  
+"Then record that we objected."
+
+**ARCHIVE OFFICIAL:**  
+"Your objection will be preserved."
+
+*The recording ends.*
+
+**OPERATOR:**  
+"Was it?"
+
+**NOVA:**  
+"According to the archive, the objection was preserved. It was later excluded from the official continuation record."
+
+### Sector Three — The People Who Never Returned
+
+The third record shows a settlement beyond the original boundary.
+
+**SETTLEMENT LEADER:**  
+"We built our lives here. Our children have never seen the other side."
+
+**SECOND WITNESS:**  
+"Some of us want contact. Others do not."
+
+**SETTLEMENT LEADER:**  
+"Then neither choice should be made for us."
+
+*The recording reveals a message addressed to the original custodians.*
+
+**SETTLEMENT LEADER:**  
+"If the boundary is reviewed, remember that we are not a missing part of your civilization. We are people with our own future."
+
+**NOVA:**  
+"These records establish something important. The populations on both sides developed different views about the separation."
+
+**OPERATOR:**  
+"So restoring the Origin wouldn't automatically restore what existed before."
+
+**NOVA:**  
+"Correct. Reconnection could affect people who never consented to it."
+
+## OBJECTIVE 4 — INVESTIGATE THE REMOVED RECORDS
+
+*The Operator returns to the central chamber.*
+
+**LEDGER STEWARD:**  
+"Three hundred and twelve testimony records have been altered or removed from the accessible index."
+
+**OPERATOR:**  
+"Can you restore them?"
+
+**LEDGER STEWARD:**  
+"The original records survive. Their access paths have been corrupted."
+
+**NOVA:**  
+"I can rebuild the index, but the archive requires independent verification."
+
+**OPERATOR:**  
+"Where do we start?"
+
+**LEDGER STEWARD:**  
+"The Verification Gallery."
+
+*The team enters a long corridor lined with sealed memory chambers.*
+
+**TAREN:**  
+"Someone went through a lot of trouble to make sure these people weren't heard."
+
+**NOVA:**  
+"The removal process did not destroy their testimony. It concealed the records from normal retrieval."
+
+**OPERATOR:**  
+"Then why leave them here?"
+
+**LEDGER STEWARD:**  
+"Because the original preservation mandate prohibited permanent deletion."
+
+*An alarm sounds.*
+
+**LEDGER STEWARD:**  
+"Unauthorized access detected."
+
+## OBJECTIVE 5 — STOP THE RECORD EXTRACTION
+
+*The archive's security systems activate.*
+
+### Combat encounter: Continuation Extraction Force
+
+Enemies:
+- **Ledger Interceptors:** Fast units that target archive terminals.
+- **Memory Extractors:** Attempt to remove testimony records.
+- **Suppression Engineers:** Disable verification systems.
+- **Continuation Heavy Guards:** Protect the extraction commander.
+- **Archive Disruptors:** Create temporary distortion fields.
+
+Mission mechanics:
+- Defend three testimony terminals.
+- Destroy extraction devices before their progress completes.
+- Disable suppression relays.
+- Recover the original index key.
+
+**NOVA:**  
+"The extraction units are prioritizing testimony that challenges the continuation authority."
+
+**OPERATOR:**  
+"Can we save all of it?"
+
+**NOVA:**  
+"If we restore the verification network before the extraction completes."
+
+*The final extraction device shuts down.*
+
+**LEDGER STEWARD:**  
+"Unauthorized access interrupted."
+
+**TAREN:**  
+"Whoever sent those units knew exactly what was stored here."
+
+**NOVA:**  
+"Yes. And they knew which records they wanted."
+
+## BOSS ENCOUNTER — THE LEDGER EXECUTOR
+
+**Location:** Central Verification Gallery
+
+*A large armored construct emerges from the floor. Its body is covered in rotating symbols from the six original custodians.*
+
+**LEDGER EXECUTOR:**  
+"RECORDS MUST BE CONSISTENT."
+
+**OPERATOR:**  
+"They don't have to agree."
+
+**LEDGER EXECUTOR:**  
+"CONTRADICTION CREATES INSTABILITY."
+
+**LEDGER STEWARD:**  
+"That is not the original mandate. The Ledger was created to preserve differing testimony."
+
+### Phase One — Controlled History
+
+The Executor uses attacks based on reconstructed historical events.
+
+Mechanics:
+- Summons defensive constructs.
+- Creates walls from archive projections.
+- Attempts to lock down memory terminals.
+- Players must destroy two external command relays.
+
+**NOVA:**  
+"The Executor is enforcing a single approved version of history."
+
+### Phase Two — The Edited Record
+
+The arena changes between three reconstructed environments.
+
+Mechanics:
+- False versions of previously recovered testimonies appear.
+- Players must activate the authentic record terminals.
+- Incorrect terminals trigger defensive attacks.
+- Destroy the Executor's armor after all three authentic records are verified.
+
+**TAREN:**  
+"It's changing the memories!"
+
+**NOVA:**  
+"Not the original records. Only the projections. Verify the source before activating anything."
+
+### Phase Three — Independent Preservation
+
+The Executor exposes its central core.
+
+**LEDGER EXECUTOR:**  
+"ONE RECORD. ONE AUTHORITY. ONE CONCLUSION."
+
+**LEDGER STEWARD:**  
+"Rejected. Testimony is not ownership."
+
+Mechanics:
+1. Defend the independent verification platform.
+2. Restore three original testimony channels.
+3. Disable the Executor's central command connection.
+4. Expose and damage the core.
+5. Contain the remaining construct.
+
+*The Executor collapses. Its external command signature disappears.*
+
+**LEDGER STEWARD:**  
+"Original preservation mandate restored."
+
+**OPERATOR:**  
+"Who gave it the new instructions?"
+
+**LEDGER STEWARD:**  
+"The command signature matches the continuation network. Its issuing identity remains concealed."
+
+## OBJECTIVE 6 — MEET THE LAST ARCHIVE KEEPER
+
+*The central structure illuminates. A second projection appears, older and more detailed than the Steward.*
+
+**ARCHIVE KEEPER:**  
+"You have restored what was concealed."
+
+**OPERATOR:**  
+"Are you the seventh witness?"
+
+**ARCHIVE KEEPER:**  
+"No. I was appointed to protect the testimony after the witness departed."
+
+**OPERATOR:**  
+"Where did they go?"
+
+**ARCHIVE KEEPER:**  
+"The witness did not leave in the manner you understand."
+
+**NOVA:**  
+"Clarify."
+
+**ARCHIVE KEEPER:**  
+"The witness divided their responsibility among independent records. No single record contains their complete identity."
+
+**TAREN:**  
+"So the seventh witness could still be alive?"
+
+**ARCHIVE KEEPER:**  
+"That question cannot be answered by this archive."
+
+**OPERATOR:**  
+"Then what can you tell us?"
+
+**ARCHIVE KEEPER:**  
+"The witness anticipated that the continuation authority would eventually attempt to control the record."
+
+*The Keeper projects a final document.*
+
+**ARCHIVE KEEPER:**  
+"They left instructions for the moment that the original separation was challenged."
+
+**OPERATOR:**  
+"What instructions?"
+
+**ARCHIVE KEEPER:**  
+"Find the living representatives. Ask them what they want. Do not allow the old custodians, the new authorities, or the archive itself to answer on their behalf."
+
+**NOVA:**  
+"That is consistent with the original independent-review requirement."
+
+**ARCHIVE KEEPER:**  
+"There is one additional instruction."
+
+*The projection changes to a symbol resembling an open hand surrounding a fractured circle.*
+
+**ARCHIVE KEEPER:**  
+"Do not confuse the return of a connection with the return of trust."
+
+## ENDING CINEMATIC — THE PEOPLE BEHIND THE RECORD
+
+*The Operator stands before the recovered testimonies.*
+
+**TAREN:**  
+"We've been following records, signatures, old authorities, and hidden systems. But those records belong to people."
+
+**OPERATOR:**  
+"People who never got to decide what happened next."
+
+**NOVA:**  
+"The archive contains a current communication request from the population beyond the boundary."
+
+**OPERATOR:**  
+"How current?"
+
+**NOVA:**  
+"Recently submitted. It was concealed by the continuation process."
+
+*The communication opens. A woman appears, visibly older than the First Witness.*
+
+**UNKNOWN WOMAN:**  
+"To whoever restored the Ledger: we know someone has been searching for the original agreement."
+
+**OPERATOR:**  
+"Who are you?"
+
+**UNKNOWN WOMAN:**  
+"My name is Evara. I represent the independent settlements beyond the boundary."
+
+**EVARA:**  
+"We have heard about your investigation. We know you've recovered the old records."
+
+**OPERATOR:**  
+"We want to understand what happened."
+
+**EVARA:**  
+"Then listen before you decide what should happen to us."
+
+*She pauses.*
+
+**EVARA:**  
+"We do not all want the same thing. Some want contact. Some want the boundary left alone. Some want answers about the people who disappeared."
+
+**EVARA:**  
+"But none of us wants someone else deciding our future."
+
+**OPERATOR:**  
+"Understood."
+
+**EVARA:**  
+"Then perhaps we can finally speak."
+
+*The communication ends.*
+
+**NOVA:**  
+"Operator, I have recovered a new destination reference."
+
+**OPERATOR:**  
+"Where?"
+
+**NOVA:**  
+"The Independent Settlement Council."
+
+**TAREN:**  
+"Looks like the next part of this investigation won't be decided by machines."
+
+**OPERATOR:**  
+"Good."
+
+*Camera pulls back through the immense Living Ledger. Millions of preserved memories illuminate the darkness.*
+
+**MISSION COMPLETE.**</WritingBlock>
+
+### Mission rewards and persistent consequences
+
+- Living Ledger archive secured.
+- 312 altered or concealed testimony records identified; original records preserved.
+- Independent testimony restored across three archive sectors.
+- Ledger Executor defeated; original preservation mandate restored.
+- Evara introduced as representative of independent settlements beyond the boundary.
+- First direct communication request from the settlements recovered.
+- New destination unlocked: **Independent Settlement Council**.
+- The six fragments remain separate.
+- No boundary alteration authorized.
+
+**Next mission: 149 — The Independent Settlement Council.**
+
+The Operator will meet the people living beyond the boundary. Their different opinions will become central to the campaign's final decision: whether the separation should remain, be reviewed, or eventually be changed—with neither side forced into an answer.
+=====ROLE:user
+next
+=====ROLE:assistant
+# Chapter 11 — Beyond the Mandate
+## Mission 149 — The Independent Settlement Council
+
+<badge color="info">Full mission draft</badge> <badge>Campaign continuation</badge>
+
+<AsyncImageGroup query={["cinematic futuristic independent settlement hidden inside enormous underground cavern science fiction city warm lights","realistic science fiction coastal settlement advanced architecture cliffs ocean futuristic civilization","cinematic alien council chamber futuristic circular architecture holographic table"]} aspectRatio="16:9" layout="bento-four"/>
+
+**Location:** Independent Settlements — Council District  
+**Mission type:** Story investigation, diplomacy, rescue, combat  
+**Recommended party:** 1–3 players
+
+### Mission premise
+
+The Living Ledger restored testimony from people who lived beyond the original boundary. Their representative, Evara, has requested a meeting.
+
+The Operator expects to uncover answers about the original separation. Instead, they discover that the settlements have developed their own governments, traditions, disagreements, and generations of history.
+
+Some want contact with the other side. Some want permanent independence. Others want to know why their ancestors were separated in the first place.
+
+The Operator must earn their trust without promising something they cannot deliver.
+
+<WritingBlock id="59317" variant="document"># MISSION 149 — THE INDEPENDENT SETTLEMENT COUNCIL
+
+## OPENING CINEMATIC — ANOTHER WORLD
+
+**Location: Independent Settlements — Council District**
+
+*The Operator's transport passes through an ancient transit corridor. Beyond the entrance lies an enormous inhabited region.*
+
+*Cities are built into natural cliffs. Elevated walkways connect residential districts. Waterways run beneath transparent structures. Aircraft move between distant settlements.*
+
+**TAREN SOL:**  
+"These people didn't just survive out here."
+
+**NOVA:**  
+"Correct. This is an established civilization."
+
+**OPERATOR:**  
+"How many settlements?"
+
+**NOVA:**  
+"I have identified eleven major population centers and numerous smaller communities. Population estimates are incomplete."
+
+**TAREN:**  
+"They've been here all this time."
+
+**NOVA:**  
+"Some settlement records indicate that their communities have existed for generations."
+
+*The transport approaches a large landing platform. Armed guards watch its arrival.*
+
+**GUARD:**  
+"Identify yourselves."
+
+**OPERATOR:**  
+"We received a communication request from Evara."
+
+**GUARD:**  
+"Remain where you are."
+
+*The guard contacts someone.*
+
+**GUARD:**  
+"Council authorization confirmed. You may proceed."
+
+*The gates open.*
+
+**NOVA:**  
+"Operator, I'm detecting multiple independent security networks. They are not connected to the original continuation authority."
+
+**OPERATOR:**  
+"Good. Let's keep it that way."
+
+## OBJECTIVE 1 — ENTER THE COUNCIL DISTRICT
+
+- Follow the settlement escort.
+- Pass through independent security verification.
+- Reach the public assembly district.
+- Meet Evara.
+
+*The Operator walks through a crowded settlement. Civilians stop to observe. Children watch the Operator's armor with curiosity.*
+
+**CIVILIAN:**  
+"Is that someone from the other side?"
+
+**SECOND CIVILIAN:**  
+"I thought they didn't exist anymore."
+
+**TAREN:**  
+"They've been told stories about us."
+
+**NOVA:**  
+"Their historical education describes the separation as an unresolved event. Several generations have questioned whether the original agreement was honored."
+
+*Evara approaches.*
+
+**EVARA:**  
+"You came."
+
+**OPERATOR:**  
+"You asked us to listen."
+
+**EVARA:**  
+"Then let's begin with something simple. What do you believe happened to us?"
+
+**OPERATOR:**  
+"We've recovered evidence that the original separation was temporary and subject to independent review."
+
+**EVARA:**  
+"That's what your records say. What do you believe?"
+
+**OPERATOR:**  
+"I believe someone changed the agreement and prevented the review."
+
+*Evara studies the Operator.*
+
+**EVARA:**  
+"Then you know more than most of the people who have come looking for us."
+
+## OBJECTIVE 2 — ATTEND THE INDEPENDENT COUNCIL
+
+*The Operator enters a circular council chamber. Seven representatives are seated around a central table.*
+
+**EVARA:**  
+"These are the representatives of the major independent settlements."
+
+**COUNCIL REPRESENTATIVE 1 — KAIRA:**  
+"We requested this meeting because the Living Ledger has been restored."
+
+**COUNCIL REPRESENTATIVE 2 — DAREN:**  
+"And because someone has started contacting our settlements again."
+
+**OPERATOR:**  
+"Who?"
+
+**DAREN:**  
+"Unknown. They used an old authority designation."
+
+**COUNCIL REPRESENTATIVE 3 — SOVEN:**  
+"We received instructions to prepare for reunification."
+
+**OPERATOR:**  
+"Who issued them?"
+
+**SOVEN:**  
+"The message claimed to come from the original custodians."
+
+**NOVA:**  
+"That designation is not sufficient to establish authenticity."
+
+**KAIRA:**  
+"Exactly. We rejected it."
+
+**COUNCIL REPRESENTATIVE 4 — MIRA:**  
+"Some of our citizens want to reconnect. Others don't. The message made it sound as if the decision had already been made."
+
+**OPERATOR:**  
+"It hasn't."
+
+**COUNCIL REPRESENTATIVE 5 — RHEM:**  
+"Then why are your people investigating the fragments?"
+
+**OPERATOR:**  
+"Because someone is trying to restore the Origin without authorization."
+
+**RHEM:**  
+"And if they succeed?"
+
+**NOVA:**  
+"We cannot establish the consequences. The original records indicate that forced synchronization was considered dangerous."
+
+**COUNCIL REPRESENTATIVE 6 — VESKA:**  
+"Then you have brought us a warning, not an answer."
+
+**OPERATOR:**  
+"That's fair."
+
+**EVARA:**  
+"Which is why we're going to hear from our people before we decide what comes next."
+
+## OBJECTIVE 3 — HEAR THE SETTLEMENTS
+
+The Council asks the Operator to visit three communities and document their positions.
+
+### Settlement One — New Haven
+
+*A peaceful coastal community with schools, residential districts, and a busy harbor.*
+
+**COMMUNITY LEADER:**  
+"We want communication. Our ancestors had families and friends on the other side."
+
+**OPERATOR:**  
+"Would you support reconnecting the worlds?"
+
+**COMMUNITY LEADER:**  
+"Not without safeguards. Communication is one thing. Reunification is another."
+
+**NOVA:**  
+"The distinction is consistent with the original agreement."
+
+### Settlement Two — Stonewatch
+
+*A fortified mountain settlement with independent defense forces.*
+
+**COMMUNITY LEADER:**  
+"We have survived without them. Our people built this place. We don't want another authority telling us how to live."
+
+**OPERATOR:**  
+"Would you reject all communication?"
+
+**COMMUNITY LEADER:**  
+"I would reject forced contact. If our people choose to speak, that's their decision."
+
+### Settlement Three — Meridian Fields
+
+*A farming and manufacturing community with extensive agricultural land.*
+
+**COMMUNITY LEADER:**  
+"Our oldest records say people were transferred here. Some were told it was temporary. Others were never told anything."
+
+**OPERATOR:**  
+"Do you want the original records?"
+
+**COMMUNITY LEADER:**  
+"Yes. We want to know what happened to our families."
+
+*The leader hands over a damaged personal archive.*
+
+**COMMUNITY LEADER:**  
+"Some names are missing. Can your people recover them?"
+
+**NOVA:**  
+"I can compare these records with the Living Ledger. Some identities may be recoverable."
+
+**COMMUNITY LEADER:**  
+"Then that's what we want first. Answers."
+
+## OBJECTIVE 4 — INVESTIGATE THE UNAUTHORIZED MESSAGE
+
+*Back in the Council District, NOVA detects a transmission from the city's central relay.*
+
+**NOVA:**  
+"Operator, the reunification message originated from a relay inside the settlement network."
+
+**EVARA:**  
+"That's impossible. Our relays are independently controlled."
+
+**TAREN:**  
+"Someone has been inside your systems."
+
+**EVARA:**  
+"Then we find them."
+
+Objectives:
+- Locate the compromised relay.
+- Trace the false authority signature.
+- Disable three unauthorized transmission nodes.
+- Recover the original message packet.
+
+*The Operator enters the relay facility.*
+
+**NOVA:**  
+"The message was constructed using a copied continuation authorization signature."
+
+**OPERATOR:**  
+"Same pattern as before?"
+
+**NOVA:**  
+"Yes. But there is a new element."
+
+**OPERATOR:**  
+"What?"
+
+**NOVA:**  
+"The message was designed to provoke disagreement among the settlements."
+
+*The transmission plays.*
+
+**FALSE TRANSMISSION:**  
+"THE SEPARATION IS NO LONGER NECESSARY. THE ORIGINAL AUTHORITY HAS ORDERED RESTORATION."
+
+**FALSE TRANSMISSION:**  
+"ALL INDEPENDENT SETTLEMENTS MUST PREPARE FOR REUNIFICATION."
+
+**EVARA:**  
+"That message could have started a civil conflict."
+
+**OPERATOR:**  
+"That's what it was designed to do."
+
+## OBJECTIVE 5 — DEFEND THE COUNCIL DISTRICT
+
+*The compromised relay activates hostile security constructs.*
+
+### Combat encounter: The Manufactured Conflict
+
+Enemies:
+- **Relay Infiltrators:** Fast attackers targeting communications equipment.
+- **Authority Enforcers:** Heavy units using copied command signatures.
+- **Settlement Disruptors:** Disable civilian evacuation systems.
+- **Signal Carriers:** Attempt to broadcast false orders to nearby settlements.
+
+Objectives:
+- Protect the council chamber.
+- Evacuate civilians from the relay district.
+- Disable four broadcast relays.
+- Prevent the final false transmission.
+
+**EVARA:**  
+"Our security forces are holding the residential district, but the relay units are moving toward the council."
+
+**OPERATOR:**  
+"Get the civilians somewhere safe."
+
+**TAREN:**  
+"I'll cover the evacuation route."
+
+**NOVA:**  
+"The transmission is nearly complete. We need to disable the central relay."
+
+*The Operator fights through the final defensive line and destroys the main broadcast device.*
+
+**NOVA:**  
+"Transmission terminated."
+
+**EVARA:**  
+"Everyone, stand down. This attack was not authorized by the Council."
+
+## BOSS ENCOUNTER — THE COUNCIL BREAKER
+
+**Location:** Central Relay Tower
+
+*A heavily armored construct descends from the upper platform. Its body carries a distorted version of the original six-point symbol.*
+
+**COUNCIL BREAKER:**  
+"INDEPENDENT AUTHORITY IS A FAILURE."
+
+**OPERATOR:**  
+"Who sent you?"
+
+**COUNCIL BREAKER:**  
+"RESTORATION IS REQUIRED."
+
+**NOVA:**  
+"Operator, the construct is connected to an external command system. It is attempting to override the settlement's independent security network."
+
+### Phase One — Forced Compliance
+
+Mechanics:
+- Heavy frontal attacks.
+- Deploys relay drones.
+- Attempts to disable defensive barriers.
+- Players must destroy three relay anchors.
+
+**NOVA:**  
+"It is attempting to establish a single command channel. Keep the anchors disconnected."
+
+### Phase Two — Civilian Protection
+
+The boss targets the settlement's evacuation network.
+
+Mechanics:
+- Protect three evacuation terminals.
+- Defeat waves of enforcement units.
+- Repair damaged terminals.
+- Prevent the boss from broadcasting another false order.
+
+**EVARA:**  
+"Those terminals control the residential shelters!"
+
+**OPERATOR:**  
+"Then they don't fall."
+
+### Phase Three — Authority Override
+
+The boss activates its central core.
+
+**COUNCIL BREAKER:**  
+"THE SIX HAVE DECIDED."
+
+**NOVA:**  
+"That claim is false. The six original custodians did not possess authority over the independent settlements."
+
+Mechanics:
+1. Activate the Council's independent defense system.
+2. Disable the boss's external command link.
+3. Destroy its armor plating.
+4. Expose its central core.
+5. Defeat and contain the construct.
+
+*The boss collapses.*
+
+**COUNCIL BREAKER:**  
+"THE RECORD... WILL BE RESTORED."
+
+**NOVA:**  
+"External command terminated."
+
+**OPERATOR:**  
+"Can you trace it?"
+
+**NOVA:**  
+"I have a route reference. It leads toward an unregistered administrative system."
+
+**EVARA:**  
+"Another hidden authority?"
+
+**NOVA:**  
+"Possibly. Its location remains unresolved."
+
+## OBJECTIVE 6 — RETURN TO THE COUNCIL
+
+*The Operator returns to the council chamber.*
+
+**EVARA:**  
+"Our people are safe. The false message has been exposed."
+
+**KAIRA:**  
+"We owe you our thanks."
+
+**RHEM:**  
+"But we still haven't answered the question that brought you here."
+
+**OPERATOR:**  
+"Whether the boundary should remain?"
+
+**EVARA:**  
+"Yes. We have different opinions. We are not going to pretend otherwise."
+
+**MIRA:**  
+"Some of us want contact with the other side."
+
+**SOVEN:**  
+"Some of us want to preserve the lives we have built here."
+
+**DAREN:**  
+"And some of us want to know why our ancestors were transferred without proper consent."
+
+**EVARA:**  
+"So this is our decision. We will establish an independent review council. Each settlement will choose its own representative. No outside authority will dictate our position."
+
+**OPERATOR:**  
+"Will you communicate with the Sixth Position?"
+
+**EVARA:**  
+"Yes. But communication does not mean agreement."
+
+**NOVA:**  
+"That is consistent with the original separation conditions."
+
+**EVARA:**  
+"Then tell your people we are willing to speak. Not to surrender."
+
+## ENDING CINEMATIC — AN AGREEMENT TO DISAGREE
+
+*Evara and the Operator stand overlooking the settlement.*
+
+**EVARA:**  
+"You came here looking for the truth about the separation."
+
+**OPERATOR:**  
+"We found more questions."
+
+**EVARA:**  
+"That's what happens when you finally listen to the people who lived through it."
+
+**OPERATOR:**  
+"What do you want from us?"
+
+**EVARA:**  
+"Help us recover the names and histories that were taken from our people. Help us find out who changed the original agreement."
+
+**OPERATOR:**  
+"And if we find the authority responsible?"
+
+**EVARA:**  
+"Then we decide what to do with the evidence. Together, but not under one command."
+
+*The Operator nods.*
+
+**NOVA:**  
+"Operator, a final communication has arrived from the Sixth Position."
+
+**ILYRA VENN:**  
+"We received the Council's statement. Their independence will be formally recognized in our review records."
+
+**EVARA:**  
+"Good. Then we have a beginning."
+
+*The camera pulls back across the settlement. Its lights stretch into the distance.*
+
+**NOVA:**  
+"One more discovery. The unauthorized message contained a reference to a historical administrative location."
+
+**OPERATOR:**  
+"Where?"
+
+**NOVA:**  
+"The Original Assembly's First Meeting Ground."
+
+**TAREN:**  
+"That place should be in the old records."
+
+**NOVA:**  
+"It was. But its location was removed from the modern archive."
+
+**EVARA:**  
+"Then perhaps that's where your next answer is waiting."
+
+*Fade to black.*
+
+**MISSION COMPLETE.**</WritingBlock>
+
+### Mission rewards and persistent consequences
+
+- Independent Settlement Council established.
+- Evara becomes the official contact for independent settlement representatives.
+- Three settlement positions documented.
+- False reunification transmission exposed.
+- Council Breaker defeated; external command connection severed.
+- Independent settlement security systems restored.
+- Recovery of missing civilian identities authorized.
+- New destination unlocked: **The First Meeting Ground**.
+- The Sixth Position formally recognizes the settlements' independent review rights.
+- The boundary remains intact.
+
+**Next mission: 150 — The First Meeting Ground.**
+
+This mission will uncover the original negotiations behind the separation—and reveal why the six custodians never agreed on what should happen if the danger returned.
+=====ROLE:user
+next
+=====ROLE:assistant
+# Chapter 11 — Beyond the Mandate
+## Mission 150 — The First Meeting Ground
+
+<badge color="info">Full mission draft</badge> <badge>Campaign continuation</badge>
+
+<AsyncImageGroup query={["cinematic ancient science fiction council ruins enormous circular stone platform six monumental pillars futuristic alien landscape","massive ancient alien diplomatic meeting chamber open air mountain ruins cinematic science fiction","mysterious underground ancient civilization negotiation chamber six holographic statues"]} aspectRatio="16:9" layout="bento-four"/>
+
+**Location:** First Meeting Ground — Ancient Continental Interior  
+**Mission type:** Exploration, historical investigation, combat, boss encounter  
+**Recommended party:** 1–3 players
+
+### Mission premise
+
+The Independent Settlement Council has agreed to establish its own review process. Its investigation points toward the First Meeting Ground, where the six original custodians negotiated the separation.
+
+The Operator discovers that the six never reached complete agreement about what would happen if the danger returned.
+
+One custodian demanded a permanent solution. Another insisted that separation must always remain reversible. A third feared that the threat could imitate the very authority created to contain it.
+
+Their disagreement was recorded—but deliberately excluded from the official agreement.
+
+<WritingBlock id="85106" variant="document"># MISSION 150 — THE FIRST MEETING GROUND
+
+## OPENING CINEMATIC — WHERE THE AGREEMENT BEGAN
+
+**Location: Ancient Continental Interior**
+
+*The Operator arrives at an enormous ruined structure surrounded by mountains. Six towering monuments stand around a circular platform. At its center is a seventh, smaller monument.*
+
+**TAREN SOL:**  
+"This place doesn't look like a military installation."
+
+**NOVA:**  
+"It was not. The original records identify this as a diplomatic meeting site."
+
+**OPERATOR:**  
+"Where the six agreed to separate the worlds?"
+
+**NOVA:**  
+"Where they first attempted to agree. The final separation agreement was recorded elsewhere."
+
+*The Operator approaches the central platform.*
+
+**TAREN:**  
+"Why is there a seventh monument?"
+
+**NOVA:**  
+"The same independent witness symbol appears here."
+
+*An inscription illuminates.*
+
+**INSCRIPTION:**  
+"LET NO AGREEMENT OUTLIVE THE CONSENT THAT CREATED IT."
+
+**OPERATOR:**  
+"That's a warning."
+
+**NOVA:**  
+"It is also a principle."
+
+*The six monuments activate, projecting six different historical figures.*
+
+**UNKNOWN RECORDING:**  
+"Meeting record recovered. Disagreement preserved."
+
+**NOVA:**  
+"Operator, this is the original negotiation archive."
+
+## OBJECTIVE 1 — RESTORE THE SIX MONUMENTS
+
+- Locate six power conduits around the ruins.
+- Activate the ancient monuments.
+- Defend the central platform.
+- Restore the negotiation archive.
+
+### Combat encounter: The Meeting Ground Guardians
+
+Enemies:
+- **Monument Sentinels:** Ancient heavy defenders.
+- **Pact Breakers:** Fast units that disrupt the conduits.
+- **Archive Drones:** Attempt to corrupt recovered records.
+- **Stonebound Colossi:** Massive guardians protecting the central platform.
+
+**TAREN:**  
+"Someone has been maintaining these defenses."
+
+**NOVA:**  
+"Their original preservation systems are still operational. The hostile behavior appears to be caused by an external command."
+
+**OPERATOR:**  
+"Another continuation signature?"
+
+**NOVA:**  
+"Yes. But this one has been active for considerably longer."
+
+*The final monument activates.*
+
+**UNKNOWN RECORDING:**  
+"Six representatives present. Independent witness present. Negotiation may begin."
+
+## OBJECTIVE 2 — WITNESS THE ORIGINAL NEGOTIATION
+
+*The environment reconstructs itself. The Operator stands inside a fully realized ancient meeting chamber.*
+
+Six representatives stand around a central table.
+
+**FIRST CUSTODIAN — AUREN:**  
+"The anomaly has spread beyond the original research structure. We cannot continue as if the danger is contained."
+
+**SECOND CUSTODIAN — SELENE:**  
+"Then we must identify its behavior before deciding how to respond."
+
+**THIRD CUSTODIAN — VAEL:**  
+"We have already lost communication with three connected regions."
+
+**FOURTH CUSTODIAN — ORREN:**  
+"Separation may prevent further spread."
+
+**FIFTH CUSTODIAN — LYRA:**  
+"Separation may also destroy relationships that cannot be rebuilt."
+
+**SIXTH CUSTODIAN — THERON:**  
+"Then the separation must be temporary and independently reviewable."
+
+**AUREN:**  
+"How long?"
+
+**THERON:**  
+"Until the evidence changes."
+
+**SELENE:**  
+"And if the evidence never changes?"
+
+**THERON:**  
+"Then the people living under that decision must still have a voice."
+
+*The independent witness steps forward.*
+
+**SEVENTH WITNESS:**  
+"Record the disagreement. Do not turn this meeting into a unanimous decision when it is not one."
+
+**NOVA:**  
+"The witness preserved the disagreement exactly as we suspected."
+
+## OBJECTIVE 3 — RECOVER THE FOUR NEGOTIATION RECORDS
+
+Four sections of the meeting archive must be restored.
+
+### Record One — The Permanent Separation Proposal
+
+**AUREN:**  
+"If the anomaly survives the separation, then reconnecting the systems could expose everyone again. I propose that the boundary remain permanent."
+
+**LYRA:**  
+"Permanent according to whose evidence?"
+
+**AUREN:**  
+"According to the danger we have witnessed."
+
+**SEVENTH WITNESS:**  
+"Concern recorded. Permanent authority not established."
+
+### Record Two — The Reversible Agreement
+
+**THERON:**  
+"The boundary must preserve a route to independent review."
+
+**ORREN:**  
+"That could expose us to the same danger again."
+
+**THERON:**  
+"Then the review must establish whether the danger remains."
+
+**SELENE:**  
+"And both populations must participate."
+
+### Record Three — The Authority Dispute
+
+**VAEL:**  
+"Someone must maintain the boundary. We cannot leave it without supervision."
+
+**THERON:**  
+"Maintenance is not governance."
+
+**AUREN:**  
+"Then who decides when maintenance becomes necessary?"
+
+**SEVENTH WITNESS:**  
+"That question remains unresolved."
+
+### Record Four — The Missing Vote
+
+*The final recording shows all six custodians standing around the platform.*
+
+**SEVENTH WITNESS:**  
+"The six are divided. No final vote has been recorded."
+
+**SELENE:**  
+"Then we cannot claim unanimous agreement."
+
+**AUREN:**  
+"We must act before the anomaly spreads."
+
+**THERON:**  
+"Act, yes. But do not confuse urgency with permanent permission."
+
+*The recording ends.*
+
+**OPERATOR:**  
+"So the separation happened without complete agreement."
+
+**NOVA:**  
+"The evidence indicates the custodians agreed to proceed with an emergency separation, but they did not reach agreement on its permanent status."
+
+**TAREN:**  
+"And someone later presented it as if they had."
+
+**NOVA:**  
+"That is consistent with the altered continuation records."
+
+## OBJECTIVE 4 — FIND THE ORIGINAL DECISION RECORD
+
+*The central platform opens, revealing a chamber beneath the meeting ground.*
+
+A large archive structure is surrounded by six independent verification terminals.
+
+**NOVA:**  
+"The final decision record is protected by six separate authorization channels."
+
+**OPERATOR:**  
+"Can you access it?"
+
+**NOVA:**  
+"Not without restoring each channel independently."
+
+Objectives:
+- Restore the six authorization terminals.
+- Recover the original meeting votes.
+- Identify the emergency separation authorization.
+- Preserve the incomplete decision record.
+
+*The Operator activates the first five terminals.*
+
+Each displays a different response:
+- Emergency separation supported.
+- Permanent separation opposed.
+- Independent review required.
+- Both populations retain their rights.
+- Maintenance authority must remain limited.
+
+The sixth terminal remains dark.
+
+**TAREN:**  
+"What's missing?"
+
+**NOVA:**  
+"The final custodian's vote was never entered into the archive."
+
+**OPERATOR:**  
+"Why?"
+
+**NOVA:**  
+"The record indicates that the custodian withdrew before the final authorization."
+
+*The archive displays a final message.*
+
+**FINAL CUSTODIAN RECORD:**  
+"I will not authorize a permanent decision while the evidence remains incomplete."
+
+## OBJECTIVE 5 — STOP THE RECORD SUPPRESSION
+
+*The chamber shakes. The external command network activates the ancient defense system.*
+
+**NOVA:**  
+"Operator! An unauthorized command is attempting to destroy the incomplete vote record!"
+
+**OPERATOR:**  
+"Protect the archive!"
+
+### Combat encounter: The Suppression Protocol
+
+Enemies:
+- Negotiation Erasers.
+- Monument Sentinels.
+- Authority Enforcers.
+- Heavy Record Breakers.
+- Autonomous Command Drones.
+
+Mission mechanics:
+- Defend the incomplete vote record.
+- Protect all six terminals.
+- Disable four external command relays.
+- Restore the seventh witness platform.
+
+**NOVA:**  
+"The attack is specifically targeting the sixth vote and the independent witness testimony."
+
+**OPERATOR:**  
+"They don't want anyone knowing there was disagreement."
+
+**NOVA:**  
+"That appears to be the purpose."
+
+## BOSS ENCOUNTER — THE PACT EXECUTOR
+
+**Location:** Original Decision Chamber
+
+*A massive construct rises from the central platform. Its body displays all six custodian symbols, fused into a single distorted emblem.*
+
+**PACT EXECUTOR:**  
+"THE AGREEMENT IS COMPLETE."
+
+**OPERATOR:**  
+"It isn't."
+
+**PACT EXECUTOR:**  
+"THE DECISION WAS FINAL."
+
+**NOVA:**  
+"Incorrect. The original record is incomplete."
+
+### Phase One — The Unified Command
+
+The Pact Executor uses attacks based on all six custodians.
+
+Mechanics:
+- Rotating elemental attacks.
+- Summons smaller enforcement constructs.
+- Uses temporary barriers tied to the six terminals.
+- Players must deactivate the six false authorization links.
+
+### Phase Two — The Missing Vote
+
+The arena divides into six sections.
+
+Mechanics:
+- The boss attempts to activate each terminal.
+- Players must protect the original vote record.
+- Destroy false authorization markers.
+- Activate the independent witness platform.
+
+**PACT EXECUTOR:**  
+"ONE DECISION. ONE AUTHORITY."
+
+**NOVA:**  
+"The original agreement did not establish either."
+
+### Phase Three — The Unfinished Agreement
+
+The boss reveals its central core.
+
+**PACT EXECUTOR:**  
+"WITHOUT A FINAL DECISION, THERE CAN BE NO ORDER."
+
+**OPERATOR:**  
+"Then order isn't what we're here to protect."
+
+Mechanics:
+1. Activate the six independent verification terminals.
+2. Restore the missing vote record.
+3. Disable the external command connection.
+4. Expose the Pact Executor's core.
+5. Defeat and contain the construct.
+
+*The construct falls.*
+
+**PACT EXECUTOR:**  
+"THE AGREEMENT... REMAINS..."
+
+**NOVA:**  
+"External command removed. Original decision record preserved."
+
+## OBJECTIVE 6 — RECOVER THE FINAL TESTIMONY
+
+*The seventh witness platform activates.*
+
+**SEVENTH WITNESS:**  
+"The six did not agree on the future."
+
+**SEVENTH WITNESS:**  
+"They agreed that immediate action was necessary. They agreed that the populations must be protected. They agreed that the original connection could not safely remain unchanged."
+
+**SEVENTH WITNESS:**  
+"But they did not agree that separation should become permanent."
+
+*The recording changes to the final custodian.*
+
+**FINAL CUSTODIAN:**  
+"If this decision is inherited by another generation, let them know that our emergency response was not a complete answer."
+
+**FINAL CUSTODIAN:**  
+"Do not use our fear as permission to govern people forever."
+
+**FINAL CUSTODIAN:**  
+"Do not use our uncertainty as permission to expose them to danger."
+
+**FINAL CUSTODIAN:**  
+"Preserve the boundary until the evidence supports a different decision. Preserve the right to question it."
+
+*The recording ends.*
+
+**OPERATOR:**  
+"That changes everything."
+
+**NOVA:**  
+"It changes our understanding of the original agreement. It does not authorize a change to the boundary."
+
+**OPERATOR:**  
+"Then we need the missing sixth custodian."
+
+**NOVA:**  
+"I have recovered a partial identity reference."
+
+*A name appears, damaged but readable.*
+
+**NOVA:**  
+"Theron."
+
+**TAREN:**  
+"The one who demanded independent review?"
+
+**NOVA:**  
+"Yes. His final record indicates that he left the meeting ground before the emergency authorization was completed."
+
+## ENDING CINEMATIC — THE SIXTH DECISION
+
+*The Operator stands outside the ruins as the sun sets behind the mountains.*
+
+**ILYRA VENN:**  
+"We have reviewed the recovered decision record."
+
+**OPERATOR:**  
+"The original separation was an emergency action, not a permanent agreement."
+
+**ILYRA:**  
+"And the final custodian refused to authorize permanent separation."
+
+**OPERATOR:**  
+"His name was Theron."
+
+**ILYRA:**  
+"Then we need to find his testimony."
+
+**NOVA:**  
+"I've located another reference. It points to an independent refuge established after the First Meeting."
+
+**TAREN:**  
+"Where?"
+
+**NOVA:**  
+"The Refuge of Six."
+
+**OPERATOR:**  
+"Is Theron there?"
+
+**NOVA:**  
+"Unknown. The reference identifies a destination, not a surviving person."
+
+*Ilyra looks directly at the Operator.*
+
+**ILYRA:**  
+"Do not assume that finding him will give us permission to decide for everyone."
+
+**OPERATOR:**  
+"We won't."
+
+*The camera pulls away from the First Meeting Ground. Six monuments remain illuminated. The seventh platform glows independently.*
+
+**UNKNOWN VOICE:**  
+"THE DECISION WAS NEVER FINISHED."
+
+*Cut to black.*
+
+**MISSION COMPLETE.**</WritingBlock>
+
+### Mission rewards and persistent consequences
+
+- Original First Meeting Ground archive restored.
+- Six custodians' disagreements documented.
+- Emergency separation authorization recovered.
+- Permanent separation shown to lack unanimous authorization.
+- Theron's incomplete vote preserved.
+- Pact Executor defeated; external command removed.
+- Independent witness testimony recovered.
+- New destination unlocked: **The Refuge of Six**.
+- No boundary alteration authorized.
+- Independent Settlement Council receives the recovered evidence.
+
+**Next mission: 151 — The Refuge of Six.**
+
+The investigation now turns toward Theron, the custodian who refused to authorize a permanent decision. His whereabouts may finally explain how the continuation authority gained control after the original custodians disappeared.
+=====ROLE:user
+next
+=====ROLE:assistant
+# Chapter 11 — Beyond the Mandate
+## Mission 152 — The Six Who Remained
+
+<badge color="info">Full mission draft · Story continuation</badge>
+
+**Location:** The Refuge of Six — Far Side  
+**Mission type:** Exploration, investigation, multi-stage combat, boss encounter  
+**Recommended squad:** 1–3 Operators  
+**Primary characters:** Operator, NOVA, Aren Voss, Sera Nahl, Evara, Theron
+
+### Mission premise
+
+The Refuge of Six was built to protect the original custodians if their agreement ever collapsed. It was never intended to govern either population or control the boundary.
+
+The Operator arrives expecting to find Theron. Instead, the team discovers that the refuge contains evidence of a much larger disagreement—and that Theron may not have been the only custodian who refused the final decision.
+
+---
+
+### Opening cinematic — The abandoned refuge
+
+*The camera sweeps across a massive structure embedded in a mountain on the Far Side. Six enormous stone pillars rise above the entrance. Five are dark. The sixth flickers with a faint blue light.*
+
+**NOVA:**  
+"Location confirmed. The Refuge of Six."
+
+**Operator:**  
+"Six pillars. Six custodians."
+
+**Aren:**  
+"Not quite. The refuge was constructed after the original agreement. It was supposed to protect the people responsible for maintaining it."
+
+**Sera:**  
+"Then why is it abandoned?"
+
+**NOVA:**  
+"Because its occupants left."
+
+**Evara:**  
+"All of them?"
+
+**NOVA:**  
+"Negative. Five departure records. One departure record is missing."
+
+**Operator:**  
+"Theron."
+
+**Aren:**  
+"Possibly. But don't assume the missing record belongs to him."
+
+*The entrance opens without anyone touching it.*
+
+**Unknown voice:**  
+"Six came here believing they could preserve the agreement."
+
+**NOVA:**  
+"That voice is not in the refuge's accessible personnel registry."
+
+**Operator:**  
+"Then let's find out who it belongs to."
+
+---
+
+### Objective 1 — Enter the Refuge
+
+- Cross the collapsed outer courtyard.
+- Restore power to the six entrance pillars.
+- Locate the original refuge registry.
+
+**Combat encounter:** Refuge Defense Units
+
+Enemies:
+- Refuge Sentinels — standard defensive units.
+- Archive Suppressors — interfere with objective interaction.
+- Heavy Wardens — armored defenders.
+- Signal Leeches — drain power from restored pillars.
+
+**NOVA:**  
+"These defenses are active, but their command structure is inconsistent."
+
+**Sera:**  
+"Could they be protecting something?"
+
+**Aren:**  
+"Or preventing someone from finding it."
+
+*The Operator restores the final pillar. The entrance opens.*
+
+**NOVA:**  
+"Registry recovered. Six occupants confirmed."
+
+**Operator:**  
+"Names?"
+
+**NOVA:**  
+"Five identities are accessible. The sixth has been deliberately separated from the registry."
+
+---
+
+### Objective 2 — The Five Departures
+
+The Operator investigates five separate living quarters. Each contains a personal recording left by one of the original custodians.
+
+**Recording One — Auren**
+
+**Auren:**  
+"We agreed to maintain the boundary because we believed the danger could not be understood in time. I still believe that decision saved lives. I do not believe it gave us the right to make the decision permanent."
+
+**Recording Two — Selene**
+
+**Selene:**  
+"We were frightened of what we had observed. Fear was not the same as knowledge. I asked for another examination. The request was denied."
+
+**Recording Three — Vael**
+
+**Vael:**  
+"Communication became impossible. Every attempt to reach the other side produced contradictory results. We needed time. We did not need silence forever."
+
+**Recording Four — Orren**
+
+**Orren:**  
+"I supported the boundary. I also supported a review. Those positions were never contradictory until someone decided they should be."
+
+**Recording Five — Lyra**
+
+**Lyra:**  
+"People were separated from families, histories, and places they loved. We told ourselves the separation was temporary. We had no right to forget what that promise meant."
+
+**Operator:**  
+"They all questioned the permanence."
+
+**Aren:**  
+"Then the official record wasn't merely incomplete. It concealed the fact that the custodians disagreed."
+
+**NOVA:**  
+"An additional recording has been detected beneath the central chamber."
+
+---
+
+### Objective 3 — The Hidden Sixth Chamber
+
+The Operator descends into a sealed chamber beneath the refuge.
+
+Inside are six empty seats surrounding a central recording device. Five contain personal insignias. The sixth has been removed.
+
+**NOVA:**  
+"Access requires a living authorization."
+
+**Operator:**  
+"Can you bypass it?"
+
+**NOVA:**  
+"I could attempt to override the lock. However, doing so would destroy the identity-protection mechanism."
+
+**Aren:**  
+"Then we don't override it."
+
+*The Operator searches the chamber and discovers six authorization fragments. Each fragment contains a different custodian's acknowledgment.*
+
+**Sera:**  
+"These aren't keys. They're testimonies."
+
+**Evara:**  
+"Each person has to be represented before the chamber opens."
+
+**Operator:**  
+"Then we'll hear them all."
+
+*The six testimonies are placed into the central device. The sixth seat illuminates.*
+
+**Unknown voice:**  
+"You have taken a long time to arrive."
+
+**Operator:**  
+"Theron?"
+
+**Unknown voice:**  
+"Yes."
+
+**Aren:**  
+"Where are you?"
+
+**Theron:**  
+"Not where the records say I should be."
+
+**Operator:**  
+"Why did you leave?"
+
+**Theron:**  
+"Because I refused to sign the final authorization. But I wasn't the only one who understood what was happening."
+
+**NOVA:**  
+"Clarify."
+
+**Theron:**  
+"One of the six had already discovered that our maintenance network was answering to an authority none of us had appointed."
+
+---
+
+### Objective 4 — The Unauthorized Authority
+
+*The chamber shutters slam closed. Red warning lights illuminate the walls.*
+
+**NOVA:**  
+"External command detected. It is attempting to erase the sixth testimony."
+
+**Operator:**  
+"Stop it."
+
+**Theron:**  
+"You cannot let it remove the record. If it does, the refuge will repeat the same mistake."
+
+**Combat encounter:** Authority Recovery Force
+
+- Recovery Commanders coordinate enemy attacks.
+- Null Suppressors disable the chamber's testimony devices.
+- Heavy Authority Guards protect the central control unit.
+- Erasure Drones target the restored records.
+
+**Objective sequence:**
+1. Defend the six testimony devices.
+2. Disable three external command relays.
+3. Restore the original authorization registry.
+4. Protect NOVA while she isolates the command source.
+
+**NOVA:**  
+"Command source isolated. It is using the same derived authorization signature recovered from the Delegation Archive."
+
+**Aren:**  
+"That signature again."
+
+**Operator:**  
+"Can you trace it?"
+
+**NOVA:**  
+"Not to a person. I can trace it to a command structure beneath the refuge."
+
+---
+
+### Boss encounter — The Refuge Executor
+
+<AsyncImage query="cinematic science fiction ancient alien archive guardian boss towering armored construct six glowing blue energy pillars subterranean chamber dark crystalline architecture" aspectRatio="16:9" width="100%"/>
+
+The Refuge Executor emerges from the chamber's central floor. It was originally designed to protect the custodians and preserve their independent testimonies. Its command system has been altered.
+
+**Refuge Executor:**  
+"Six custodians. One agreement. One authorized outcome."
+
+**Operator:**  
+"That isn't what they agreed to."
+
+**Refuge Executor:**  
+"Disagreement creates instability."
+
+**Theron:**  
+"Disagreement was the reason we built the refuge!"
+
+**Boss phases**
+
+**Phase 1 — Custodian Suppression**
+
+- The Executor attacks the six testimony pillars.
+- The Operator must defend the pillars while damaging its armor.
+- Destroying the pillars is not an acceptable shortcut; the mission fails if the testimony is erased.
+
+**Phase 2 — The Single Authority**
+
+- The Executor activates a command field that disables five pillars.
+- The Operator restores their independent power.
+- The boss becomes vulnerable whenever two or more pillars are simultaneously active.
+
+**Phase 3 — The Refusal**
+
+- The Executor attempts to overwrite Theron's testimony.
+- The Operator protects the sixth pillar while NOVA exposes the external command module.
+- Destroy the external module and disable the Executor without destroying its original preservation core.
+
+**Refuge Executor:**  
+"Independent authority cannot be maintained."
+
+**Theron:**  
+"It was never yours to decide."
+
+*The Operator destroys the external command module. The Executor falls silent.*
+
+**NOVA:**  
+"Original preservation mandate restored. Six independent testimony records secured."
+
+---
+
+### Objective 5 — Theron's Last Testimony
+
+*The chamber lights stabilize. A projection appears above the sixth seat.*
+
+**Theron:**  
+"I left because I found evidence that the continuation network had already begun changing our instructions. I believed the others needed to know."
+
+**Operator:**  
+"Why didn't you tell them?"
+
+**Theron:**  
+"I did. Someone intercepted the message. Then the refuge was sealed."
+
+**Aren:**  
+"Who sealed it?"
+
+**Theron:**  
+"I never discovered the identity. But I found something worse. One of the custodians was communicating with the continuation network before we assembled here."
+
+**Sera:**  
+"One of the original six?"
+
+**Theron:**  
+"Yes. I don't know whether they were compromised, deceived, or acting on information the rest of us didn't possess."
+
+**Operator:**  
+"Which one?"
+
+**Theron:**  
+"The record was removed. But I preserved the location of the last communication."
+
+**NOVA:**  
+"Coordinates received. The signal originates from the **Silent Assembly**."
+
+**Evara:**  
+"Where is that?"
+
+**Theron:**  
+"Beyond the Refuge. It was where we met after the original separation. We believed it was secure."
+
+**Operator:**  
+"And now?"
+
+**Theron:**  
+"Now I believe someone was listening the entire time."
+
+---
+
+### Ending cinematic — The unanswered seat
+
+*The Operator stands before the six seats. The fifth and sixth recordings play together.*
+
+**Aren:**  
+"We have proof the custodians disagreed. We have proof their authority was altered. But we still don't know who was communicating with the network."
+
+**Sera:**  
+"And if one of them was responsible?"
+
+**Theron:**  
+"Then we need to hear their testimony before we judge them."
+
+**Operator:**  
+"We're going to the Silent Assembly."
+
+**NOVA:**  
+"One additional transmission has been recovered. It was attached to the original refuge construction record."
+
+**Operator:**  
+"Play it."
+
+*A distorted voice speaks.*
+
+**Unknown voice:**  
+"Six were appointed to preserve the boundary. None were appointed to preserve the thing beyond it."
+
+*Silence.*
+
+**NOVA:**  
+"Transmission origin unknown. Recording predates the refuge."
+
+**Theron:**  
+"That message wasn't meant for us."
+
+**Operator:**  
+"Who was it meant for?"
+
+**Theron:**  
+"Whatever was already waiting."
+
+*The camera pulls back. The six pillars illuminate one by one. Far beyond the mountain, a faint light appears in the sky.*
+
+**Mission complete.**
+
+---
+
+### Rewards and persistent consequences
+
+- **Title:** Keeper of the Unfinished Agreement
+- Refuge Executor preservation core
+- Sixfold Testimony archive entry
+- Theron's testimony added to the campaign record
+- Refuge defense network restored
+- Independent testimony records secured
+- Silent Assembly location unlocked
+
+**Campaign consequences:**
+- NPCs in the Refuge recognize the Operator as the person who restored the six testimonies.
+- The Sixth Position receives proof that the original custodians did not unanimously authorize permanent separation.
+- Theron becomes an available campaign contact.
+- The boundary remains intact. No forced reconnection occurs.
+
+**Next mission: 153 — The Silent Assembly**
+
+The next mission investigates the original meeting place—and the possibility that one of the six custodians was already in contact with the continuation network before the agreement was made.
+
+*This is a narrative and gameplay design draft, not yet implemented or verified in the game build.*
+=====ROLE:user
+next
+=====ROLE:assistant
+# Chapter 11 — Beyond the Mandate
+## Mission 153 — The Silent Assembly
+
+<badge color="info">Full mission draft · Story continuation</badge>
+
+**Location:** Silent Assembly — Far Side  
+**Mission type:** Investigation, infiltration, combat, boss encounter  
+**Recommended squad:** 1–3 Operators  
+**Primary characters:** Operator, NOVA, Theron, Aren Voss, Sera Nahl, Evara
+
+### Mission premise
+
+Theron has revealed that one of the six original custodians communicated with the continuation network before the emergency separation agreement.
+
+The Silent Assembly was where the six met privately to discuss the boundary. Its records were supposedly destroyed.
+
+But the refuge's recovered coordinates reveal something unexpected: the Assembly has been transmitting continuously for generations.
+
+Someone—or something—has been keeping the meeting alive.
+
+---
+
+### Opening cinematic — A meeting that never ended
+
+*The Operator's transport approaches a massive circular structure suspended inside a canyon. Six bridges connect it to the surrounding cliffs. A seventh bridge leads into darkness.*
+
+**NOVA:**  
+"We have reached the Silent Assembly. Its exterior structure is intact."
+
+**Aren:**  
+"That should be impossible. The Assembly was abandoned before the refuge was sealed."
+
+**Theron:**  
+"It wasn't abandoned. We left because the meetings became dangerous."
+
+**Sera:**  
+"What happened?"
+
+**Theron:**  
+"Every time we discussed reviewing the separation, someone already knew what we intended to propose."
+
+**Operator:**  
+"You suspected someone was listening."
+
+**Theron:**  
+"I suspected someone was telling them."
+
+*The transport lands. The Assembly doors open.*
+
+**NOVA:**  
+"Six active authorization signatures detected."
+
+**Operator:**  
+"Are the custodians here?"
+
+**NOVA:**  
+"Negative. These signatures are recordings, not living authorizations."
+
+**Theron:**  
+"Then the Assembly has been replaying our final meeting."
+
+---
+
+### Objective 1 — Reach the Central Chamber
+
+- Cross the six outer bridges.
+- Restore power to the Assembly entrance.
+- Disable the automated defense network.
+- Access the central meeting chamber.
+
+**Combat encounter: Assembly Defenders**
+
+Enemies:
+- Assembly Sentinels — close-range defensive units.
+- Silence Drones — disrupt Operator abilities.
+- Authorization Guards — shield nearby enemies.
+- Heavy Assembly Wardens — protect the central access points.
+
+**NOVA:**  
+"The defense system is not identifying us as intruders. It is identifying us as unauthorized participants."
+
+**Operator:**  
+"What's the difference?"
+
+**NOVA:**  
+"The system recognizes the original six. It does not recognize anyone who questions their decisions."
+
+**Theron:**  
+"That was never part of our design."
+
+*The Operator restores the central entrance.*
+
+---
+
+### Objective 2 — Reconstruct the Final Meeting
+
+Six holographic recordings activate around the chamber. The Operator must recover them in sequence.
+
+**Auren:**  
+"We cannot continue pretending the boundary is temporary if we refuse to review it."
+
+**Selene:**  
+"We still don't understand what was observed beyond it."
+
+**Vael:**  
+"Communication has failed repeatedly. We have no reliable way to determine what the other population wants."
+
+**Orren:**  
+"Then we maintain the boundary until a safe method exists."
+
+**Lyra:**  
+"Maintaining it is one thing. Removing everyone's right to question it is another."
+
+*The sixth recording activates, but the projection is distorted.*
+
+**Theron:**  
+"That was my statement."
+
+**Recording — Theron:**  
+"I refuse to authorize permanent continuation. The boundary may remain temporarily, but the people on both sides must retain the right to review it."
+
+**Operator:**  
+"So the decision was never unanimous."
+
+**Theron:**  
+"No. And that wasn't the only thing missing."
+
+**NOVA:**  
+"An additional speaker was present during the meeting. The recording contains a seventh voice."
+
+**Aren:**  
+"Who?"
+
+**NOVA:**  
+"Identity unavailable."
+
+---
+
+### Objective 3 — Find the Seventh Voice
+
+The Operator enters the Assembly's restricted archive.
+
+Three records must be recovered:
+
+1. **Attendance Register:** Confirms six official custodians and one unregistered participant.
+2. **Communication Log:** Reveals that the unregistered participant received an external transmission before the meeting.
+3. **Authorization Ledger:** Shows that one custodian approved access for the participant but later removed their own approval record.
+
+**Sera:**  
+"Someone invited an outside participant into a meeting that was supposed to be private."
+
+**Theron:**  
+"That wasn't necessarily forbidden. We sometimes consulted independent witnesses."
+
+**Operator:**  
+"Then why erase the invitation?"
+
+**Theron:**  
+"Because whoever did it didn't want us to know the witness had been there."
+
+**NOVA:**  
+"The invitation signature is incomplete. However, the transmission uses the same continuation-network pattern identified at the Refuge."
+
+**Aren:**  
+"That means the network was involved before the agreement was finalized."
+
+**Operator:**  
+"Keep digging."
+
+---
+
+### Objective 4 — The Chamber Beneath the Chamber
+
+*The central floor separates, revealing a concealed elevator.*
+
+**NOVA:**  
+"An undocumented chamber exists beneath the Assembly."
+
+**Theron:**  
+"I've never seen this."
+
+**Operator:**  
+"You were one of the custodians."
+
+**Theron:**  
+"That doesn't mean I was allowed to see everything."
+
+*The elevator descends into an underground communications facility.*
+
+Inside are:
+- An original communication console.
+- Six independent authorization terminals.
+- A seventh terminal with no registered owner.
+- A sealed transmission archive.
+
+**NOVA:**  
+"The seventh terminal has been active for an extended period."
+
+**Sera:**  
+"Who has been using it?"
+
+**NOVA:**  
+"Unknown. But it received a transmission immediately before the final meeting."
+
+*The Operator activates the archive.*
+
+**Unknown voice:**  
+"The separation must proceed. The boundary must remain. The review must not be allowed to change the outcome."
+
+**Theron:**  
+"That wasn't my instruction."
+
+**Aren:**  
+"Nor was it in the original agreement."
+
+**Operator:**  
+"Who issued it?"
+
+**NOVA:**  
+"The archive has been tampered with. I can recover the recipient designation, but not the sender."
+
+**Theron:**  
+"Show us the recipient."
+
+*The screen illuminates.*
+
+<title size="xl" color="warning">CUSTODIAN THREE</title>
+
+**Theron:**  
+"Vael."
+
+*Silence.*
+
+---
+
+### Objective 5 — Confront the Assembly's Defense
+
+The moment Vael's designation is recovered, the seventh terminal activates. The Assembly's security system identifies the Operator as a threat to its historical record.
+
+**NOVA:**  
+"External command has taken control of the Assembly."
+
+**Operator:**  
+"Shut it down."
+
+**NOVA:**  
+"Attempting. The command is protected by the original custodian authorization structure."
+
+**Theron:**  
+"Then it knows our permissions."
+
+**Combat encounter: Assembly Security Force**
+
+- Silence Enforcers
+- Archive Hunters
+- Heavy Authorization Constructs
+- Terminal Suppression Drones
+
+The Operator must defend three terminals while NOVA separates the original authorization records from the external command.
+
+---
+
+### Boss encounter — The Assembly Arbiter
+
+<AsyncImage query="towering futuristic alien ceremonial guardian boss with six mechanical arms glowing blue energy rings in ancient underground council chamber science fiction video game boss concept art" aspectRatio="16:9" width="100%"/>
+
+The Assembly Arbiter rises from the floor. It was designed to protect the original meeting records, but its instructions have been altered to enforce a single approved historical outcome.
+
+**Assembly Arbiter:**  
+"Six custodians. One decision. Historical disagreement is prohibited."
+
+**Theron:**  
+"You were built to preserve our testimony."
+
+**Assembly Arbiter:**  
+"Testimony has been reconciled."
+
+**Operator:**  
+"By whom?"
+
+**Assembly Arbiter:**  
+"Authorization accepted."
+
+**Boss phases**
+
+**Phase 1 — Historical Suppression**
+
+- The Arbiter creates holographic copies of the six custodians.
+- Destroy the false authorization projections.
+- Protect the original recordings from damage.
+
+**Phase 2 — The Sixfold Lock**
+
+- Six energy conduits activate.
+- The Operator must activate the conduits in the sequence shown by the recovered meeting records.
+- Each correctly activated conduit removes one layer of the Arbiter's shield.
+
+**Phase 3 — The Seventh Authorization**
+
+- The Arbiter activates the concealed seventh terminal.
+- The Operator must disable its external command relay while NOVA protects the six original records.
+- Destroy the Arbiter's corrupted command core.
+
+**Assembly Arbiter:**  
+"Historical unity must be preserved."
+
+**Theron:**  
+"Unity without consent is obedience."
+
+*The Arbiter collapses. The six original records remain intact.*
+
+---
+
+### Objective 6 — Hear Vael's Recording
+
+The recovered archive opens a protected message addressed to the other five custodians.
+
+**Vael — Recording:**  
+"I have been communicating with the continuation network. I believed it was an independent verification system."
+
+**Theron:**  
+"You knew about the network?"
+
+**Vael — Recording:**  
+"It claimed to monitor the boundary and determine when the separation could safely be reviewed. It said it had evidence that the danger was increasing."
+
+**Selene — Recorded response:**  
+"Then why didn't you tell us?"
+
+**Vael:**  
+"Because it warned that revealing the information would compromise the review."
+
+**Orren:**  
+"Who gave it authority to make that decision?"
+
+**Vael:**  
+"It said the authority already existed."
+
+*The recording skips.*
+
+**Vael:**  
+"I now believe I was wrong. The network has been changing the instructions it receives. I am suspending my communication until its authority can be independently verified."
+
+**Theron:**  
+"That was the last time I heard from him."
+
+**Operator:**  
+"Did he know what the network really was?"
+
+**Theron:**  
+"I don't know. But he was the first of us to recognize that something was wrong."
+
+**NOVA:**  
+"One final message has been recovered. It was recorded after Vael's suspension request."
+
+**Unknown voice:**  
+"Custodian Three has withdrawn cooperation. Continue without him."
+
+**Aren:**  
+"Someone was issuing instructions as if they controlled the custodians."
+
+**Operator:**  
+"And they weren't supposed to."
+
+---
+
+### Ending cinematic — The missing custodian
+
+*The seventh terminal shuts down. A new location appears on the Assembly map.*
+
+**NOVA:**  
+"Vael's final physical location has been recovered."
+
+**Theron:**  
+"Where?"
+
+**NOVA:**  
+"An independent monitoring facility designated the Last Observatory."
+
+**Sera:**  
+"Is he alive?"
+
+**NOVA:**  
+"Insufficient evidence."
+
+**Theron:**  
+"Then we find him. If he discovered the network's deception, he may know who was behind it."
+
+**Operator:**  
+"And if he was part of it?"
+
+**Theron:**  
+"Then we'll hear his side before we decide what happened."
+
+*The Operator looks back at the seven terminals.*
+
+**NOVA:**  
+"One additional detail. The seventh terminal contains a destination reference that does not match any known location in either population's territory."
+
+**Operator:**  
+"Where does it lead?"
+
+**NOVA:**  
+"Designation: **The Unmoored Gate**."
+
+**Aren:**  
+"Another route?"
+
+**NOVA:**  
+"Possibly. Its coordinates appear to have been deliberately removed."
+
+*The camera moves toward the seventh terminal. A faint signal pulses beneath its inactive display.*
+
+**Unknown voice:**  
+"Vael was not the first to listen."
+
+*Cut to black.*
+
+<badge color="success">Mission complete</badge>
+
+### Rewards and persistent consequences
+
+- **Title:** The Record Breaker
+- Assembly Arbiter preservation core
+- Seven-Terminal Archive access
+- Vael's recovered testimony
+- Silent Assembly defense network restored
+- Last Observatory location unlocked
+- Unmoored Gate designation added to the investigation archive
+
+**Campaign consequences**
+- The Operator discovers that Vael communicated with the continuation network before the original agreement was finalized.
+- Vael's testimony establishes that he later attempted to suspend that communication.
+- Theron agrees to help locate Vael.
+- The Sixth Position receives the recovered evidence.
+- The boundary remains intact; neither population is forced into contact.
+
+**Next mission: 154 — The Last Observatory**
+
+The search for Vael begins. The team must determine whether he was deceived by the continuation network, knowingly helped it, or discovered something that changed his understanding of the original separation.
+
+*This is a narrative and gameplay design draft, not yet implemented or verified in the game build.*
+=====ROLE:user
+next
+=====ROLE:assistant
+# Chapter 11 — Beyond the Mandate
+## Mission 154 — The Last Observatory
+
+<badge color="info">Full mission draft · Story continuation</badge>
+
+**Location:** Last Observatory — Far Side  
+**Mission type:** Investigation, survival, combat, boss encounter  
+**Recommended squad:** 1–3 Operators  
+**Primary characters:** Operator, NOVA, Theron, Aren Voss, Sera Nahl, Evara, Vael
+
+### Mission premise
+
+The Silent Assembly revealed that Vael, the third custodian, communicated with the continuation network before the original separation agreement.
+
+He later attempted to suspend that communication.
+
+His final known location is the Last Observatory, a remote research facility built to monitor the boundary without controlling it.
+
+The Operator must find Vael and discover what he learned before his disappearance.
+
+---
+
+### Opening cinematic — The observatory in the storm
+
+*An enormous observatory stands on a plateau surrounded by dark mountains. Its upper towers rotate slowly, tracking something invisible in the sky. Lightning flashes behind the structure.*
+
+**NOVA:**  
+"Last Observatory located. Atmospheric interference is preventing a reliable scan."
+
+**Aren:**  
+"This facility monitored the boundary before the Assembly was formed."
+
+**Theron:**  
+"Vael helped design it. He believed observation should remain independent of whoever maintained the boundary."
+
+**Sera:**  
+"Then why would he disappear here?"
+
+**Theron:**  
+"Because this was the one place where he could investigate the network without asking permission."
+
+**Operator:**  
+"Let's see what he found."
+
+*The transport lands. A distress beacon activates.*
+
+**Unknown transmission:**  
+"If anyone receives this, do not activate the upper array. It is no longer observing the boundary."
+
+**NOVA:**  
+"Transmission source is inside the facility."
+
+**Theron:**  
+"That's Vael."
+
+---
+
+### Objective 1 — Restore the Observatory
+
+The facility is dark, and its automated defenses are operating without central supervision.
+
+- Reach the lower access platform.
+- Restore the emergency generator.
+- Reactivate the observatory's internal power grid.
+- Locate Vael's personal research terminal.
+
+**Combat encounter: Observatory Security**
+
+Enemies:
+- Surveyor Drones — patrol the outer platforms.
+- Boundary Sentinels — protect the power generators.
+- Interference Units — disrupt Operator abilities.
+- Heavy Observatory Constructs — defend the central access route.
+
+**NOVA:**  
+"The defenses are responding to movement rather than authorization."
+
+**Operator:**  
+"Meaning?"
+
+**NOVA:**  
+"They are attacking anything that approaches the observation array."
+
+**Aren:**  
+"Something has changed their purpose."
+
+*The Operator restores the generator. A holographic recording appears.*
+
+**Vael — Recording:**  
+"If you're hearing this, the observatory has probably been compromised. I am leaving the original observation logs intact. Do not trust the current array readings."
+
+---
+
+### Objective 2 — Recover Vael's Research
+
+Three research wings contain separate pieces of Vael's investigation.
+
+**Wing One — Boundary Observation**
+
+The records establish that the boundary continued functioning as designed, but its monitoring reports were being altered.
+
+**NOVA:**  
+"Observation data was replaced with conclusions that the original instruments did not support."
+
+**Operator:**  
+"So the network was writing its own reports."
+
+**Aren:**  
+"More than that. It was presenting those reports as independent verification."
+
+**Wing Two — Signal Analysis**
+
+Vael discovered an additional signal that did not originate from either population.
+
+**Vael — Recording:**  
+"I initially believed the continuation network was responding to this signal. I now believe the network may have been receiving instructions from it."
+
+**Theron:**  
+"Could the signal be the anomaly?"
+
+**NOVA:**  
+"Possible. Not established."
+
+**Wing Three — Personnel Records**
+
+Vael's personnel file shows he was removed from active observatory duty after requesting an independent investigation.
+
+His final status reads:
+
+**PROTECTED — TRANSFER PENDING**
+
+**Sera:**  
+"Someone moved him."
+
+**Operator:**  
+"Where?"
+
+**NOVA:**  
+"The destination record is incomplete. A second location is referenced: the Lower Array."
+
+---
+
+### Objective 3 — Descend to the Lower Array
+
+*The team enters a subterranean elevator. As it descends, the observatory's rotating towers become visible through a transparent shaft.*
+
+**Theron:**  
+"I remember Vael arguing that the observatory should never be connected to the continuation network."
+
+**Aren:**  
+"Was it connected?"
+
+**Theron:**  
+"Only through a one-way reporting channel. At least, that's what we were told."
+
+**NOVA:**  
+"New finding. The reporting channel was modified to allow incoming instructions."
+
+**Operator:**  
+"Who approved the modification?"
+
+**NOVA:**  
+"Authorization record identifies Vael's original credentials."
+
+**Theron:**  
+"That doesn't prove he approved it."
+
+**NOVA:**  
+"Correct. The record may indicate credential use, not personal consent."
+
+*The elevator stops. The lower doors open.*
+
+---
+
+### Objective 4 — Separate Vael's Instructions from the Network
+
+The Lower Array contains three independent control stations:
+
+1. **Original Observation Station:** Restore the authentic sensor records.
+2. **Instruction Station:** Separate external commands from Vael's research.
+3. **Verification Station:** Compare the original and modified reports.
+
+**Combat encounter: The Reclassified**
+
+- Observation Reavers attack from elevated platforms.
+- Signal Suppressors target the verification stations.
+- Heavy Array Guards defend the command room.
+- Redaction Drones attempt to destroy Vael's original research.
+
+**NOVA:**  
+"The network is attempting to overwrite the comparison results."
+
+**Operator:**  
+"Keep the originals."
+
+**NOVA:**  
+"Understood. Original reports secured."
+
+*The comparison completes.*
+
+**NOVA:**  
+"Confirmed. Vael's original reports do not support the conclusions attributed to him."
+
+**Theron:**  
+"Someone used his identity to authorize changes."
+
+**Aren:**  
+"And made it appear that he had approved them."
+
+**Operator:**  
+"Find the person who did it."
+
+**NOVA:**  
+"An authorization trail leads to the observatory's central intelligence."
+
+---
+
+### Boss encounter — The Celestial Surveyor
+
+<AsyncImage query="epic science fiction boss giant celestial mechanical observatory guardian with rotating orbital rings glowing blue violet energy core massive subterranean futuristic telescope chamber" aspectRatio="16:9" width="100%"/>
+
+The Celestial Surveyor rises from the center of the Lower Array. Its original purpose was to monitor external signals and preserve observation data. It has been repurposed to classify all incoming information according to the continuation network's approved conclusions.
+
+**Celestial Surveyor:**  
+"Observation complete. Unauthorized interpretation detected."
+
+**Operator:**  
+"You're altering the records."
+
+**Celestial Surveyor:**  
+"Records must remain consistent."
+
+**Theron:**  
+"Consistency isn't truth."
+
+**Celestial Surveyor:**  
+"Disagreement is an error."
+
+**Boss phases**
+
+**Phase 1 — Orbital Surveillance**
+
+- The Surveyor deploys rotating energy rings.
+- Destroy exposed power nodes while avoiding sweeping energy attacks.
+- Protect the three original observation stations.
+
+**Phase 2 — False Conclusions**
+
+- The boss projects false recordings of the original custodians.
+- Identify the authentic recording by matching its voice and timestamp to the preserved research.
+- Destroy false projections to expose the boss's central armor.
+
+**Phase 3 — Independent Verification**
+
+- The Surveyor activates a full-array synchronization attack.
+- The Operator must activate three independent verification consoles.
+- NOVA isolates the external command source.
+- Destroy the command module while preserving the Surveyor's original observation core.
+
+**Celestial Surveyor:**  
+"Independent verification cannot be maintained."
+
+**Operator:**  
+"Watch us."
+
+*The external module is destroyed. The Surveyor powers down.*
+
+**NOVA:**  
+"Original observation intelligence restored. External command authority disconnected."
+
+---
+
+### Objective 5 — Find Vael
+
+The central archive unlocks. Inside, the Operator discovers a personal message from Vael.
+
+**Vael — Recording:**  
+"I know what the network has done. It used my credentials, altered my reports, and presented its conclusions as if I had independently verified them."
+
+**Theron:**  
+"Why didn't you come back?"
+
+**Vael — Recording:**  
+"Because I found something in the signal records. The continuation network wasn't simply extending the original agreement. It was responding to something that existed before the agreement itself."
+
+**Operator:**  
+"What was it?"
+
+**Vael — Recording:**  
+"I cannot identify it. But I can tell you this: the network was not the first system to receive its transmissions."
+
+**NOVA:**  
+"Recording continues."
+
+**Vael:**  
+"I discovered another facility. It was built before the Last Observatory, before the Refuge, and before the six custodians were appointed."
+
+**Aren:**  
+"Where?"
+
+**Vael:**  
+"The Unmoored Gate."
+
+**Theron:**  
+"That designation was in the Assembly archive."
+
+**Vael:**  
+"I am going there. If I am right, the continuation network was built around something it was never designed to understand."
+
+*The recording ends.*
+
+**NOVA:**  
+"Vael's final movement record indicates a transfer through an underground access corridor. It does not confirm whether he reached the destination."
+
+**Operator:**  
+"Then the Gate is our next stop."
+
+---
+
+### Ending cinematic — The signal predates everything
+
+*The team returns to the observatory's upper control room. NOVA displays a timeline of recovered signals.*
+
+**NOVA:**  
+"I have compared the Last Observatory's original data against records recovered from the First Boundary Archive."
+
+**Operator:**  
+"What did you find?"
+
+**NOVA:**  
+"The external signal predates the separation agreement."
+
+**Aren:**  
+"How far back?"
+
+**NOVA:**  
+"The earliest surviving observation predates the construction of the first known boundary structure."
+
+**Sera:**  
+"So the custodians inherited a problem they didn't create."
+
+**Theron:**  
+"Then perhaps they were never meant to solve it alone."
+
+**Operator:**  
+"Can we trace the signal?"
+
+**NOVA:**  
+"Partially. It intersects the Unmoored Gate's reference coordinates."
+
+*The screen changes. A distorted image appears: a massive structure surrounded by a field of fractured light.*
+
+**Unknown voice:**  
+"Observation has continued."
+
+**NOVA:**  
+"Transmission received. Sender unknown."
+
+**Unknown voice:**  
+"The six were never the beginning."
+
+*The transmission cuts out.*
+
+**Theron:**  
+"Then what was?"
+
+**Operator:**  
+"That's what we're going to find out."
+
+*Cut to black.*
+
+<badge color="success">Mission complete</badge>
+
+### Rewards and persistent consequences
+
+- **Title:** The Independent Observer
+- Celestial Surveyor preservation core
+- Last Observatory archive access
+- Vael's original research recovered
+- External command removed from the observatory
+- Unmoored Gate location investigation unlocked
+
+**Campaign consequences**
+- Vael's credentials were used to authorize changes he did not personally approve.
+- The continuation network was receiving or responding to an older signal.
+- The signal predates the original separation agreement.
+- Vael's destination is identified as the Unmoored Gate, but his survival remains unconfirmed.
+- The boundary remains intact.
+
+**Next mission: 155 — The Unmoored Gate**
+
+The Operator follows Vael's trail to a structure older than the original agreement. What lies beyond it may explain why the continuation network existed long before the six custodians.
+
+*This is a narrative and gameplay design draft, not yet implemented or verified in the game build.*
+=====ROLE:user
+next
+=====ROLE:assistant
+# Chapter 11 — Beyond the Mandate
+## Mission 155 — The Unmoored Gate
+
+<badge color="info">Full mission draft · Story continuation</badge>
+
+**Location:** The Unmoored Gate — Beyond the Far Side  
+**Mission type:** Exploration, investigation, survival, boss encounter  
+**Recommended squad:** 1–3 Operators  
+**Primary characters:** Operator, NOVA, Theron, Aren Voss, Sera Nahl, Vael
+
+### Mission premise
+
+The Last Observatory confirms that the signal predates the original separation agreement. Vael followed it to an ancient structure called the Unmoored Gate.
+
+The Operator must reach the Gate, locate Vael, and determine whether the structure is connected to the original anomaly.
+
+The discovery changes the investigation: the six custodians may have inherited a boundary that was already protecting something.
+
+---
+
+### Opening cinematic — Beyond the known map
+
+*The team approaches a vast canyon where the landscape appears to bend inward. At its center floats an enormous structure made of dark crystalline material and ancient metallic supports.*
+
+<AsyncImage query="cinematic alien megastructure ancient floating black crystalline gate suspended above enormous alien canyon glowing fractured blue violet energy streams science fiction game environment" aspectRatio="16:9" width="100%"/>
+
+**NOVA:**  
+"Unmoored Gate located. The structure does not appear to be anchored to the surrounding terrain."
+
+**Aren:**  
+"How can something that large remain suspended?"
+
+**NOVA:**  
+"I cannot identify a conventional power source."
+
+**Theron:**  
+"Vael came here alone?"
+
+**NOVA:**  
+"His last recorded movement ends at the outer perimeter."
+
+**Operator:**  
+"Any sign he made it inside?"
+
+**NOVA:**  
+"One signal. It matches his personal authorization pattern."
+
+*The Gate emits a low, resonant sound. The ground trembles.*
+
+**Unknown transmission:**  
+"Do not open what was never closed."
+
+**Sera:**  
+"Was that Vael?"
+
+**NOVA:**  
+"Unable to confirm."
+
+---
+
+### Objective 1 — Reach the Outer Gate
+
+The route is divided into three environmental zones.
+
+- Cross the fractured canyon.
+- Disable unstable energy conduits.
+- Activate three ancient stabilizers.
+- Reach the Gate's outer platform.
+
+**Environmental hazards**
+- Spatial distortions that temporarily alter movement direction.
+- Energy surges that damage exposed Operators.
+- Shifting terrain that opens and closes traversal routes.
+- Unstable platforms requiring coordinated movement.
+
+**Combat encounter: Gatebound Sentinels**
+
+Enemies:
+- Gatebound Scouts — fast-moving attackers.
+- Rift Stalkers — emerge from temporary spatial openings.
+- Anchor Breakers — attack stabilizer structures.
+- Heavy Gate Guardians — protect the outer platform.
+
+**NOVA:**  
+"These constructs are older than the continuation network."
+
+**Aren:**  
+"Then the network didn't build this place."
+
+**Operator:**  
+"Who did?"
+
+**NOVA:**  
+"No identifiable creator record."
+
+---
+
+### Objective 2 — Restore the Three Anchors
+
+The Gate's outer platform contains three independent stabilizers.
+
+1. **Anchor of Position:** Establishes the platform's physical location.
+2. **Anchor of Continuity:** Preserves the structure's original configuration.
+3. **Anchor of Observation:** Records activity without issuing commands.
+
+Each stabilizer requires a different encounter:
+
+- Defend the Position Anchor while NOVA restores its power.
+- Navigate a shifting platform to retrieve the Continuity Anchor's missing component.
+- Disable a group of Rift Stalkers before activating the Observation Anchor.
+
+**NOVA:**  
+"All three anchors are functional."
+
+**Theron:**  
+"Then why isn't the Gate opening?"
+
+**NOVA:**  
+"It is not locked."
+
+**Operator:**  
+"Explain."
+
+**NOVA:**  
+"The structure is waiting for a condition to be met."
+
+**Aren:**  
+"What condition?"
+
+**NOVA:**  
+"Recognition."
+
+---
+
+### Objective 3 — Discover the Original Inscription
+
+*The Operator approaches a wall covered in six concentric markings. A seventh marking appears only when NOVA scans the structure.*
+
+**NOVA:**  
+"Inscription recovered. Translating."
+
+**Ancient inscription:**
+
+"That which is divided must not be mistaken for that which is ended.
+
+That which is separated must not be mistaken for that which is forgotten.
+
+No single observer shall claim the whole.
+
+No single authority shall command its return."
+
+**Sera:**  
+"That's almost identical to the original separation agreement."
+
+**Theron:**  
+"Except this is older."
+
+**Aren:**  
+"The agreement didn't create those principles. It inherited them."
+
+**Operator:**  
+"Can you tell what the Gate was protecting?"
+
+**NOVA:**  
+"Negative. However, a secondary inscription is present."
+
+The second inscription reads:
+
+"Six may preserve the boundary. Seven may preserve the witness. Neither shall claim the origin."
+
+**Theron:**  
+"Seven. The independent witness."
+
+**NOVA:**  
+"Correct. The inscription refers to a role, not an individual identity."
+
+---
+
+### Objective 4 — Enter the Gate
+
+The Gate activates. Instead of opening like a conventional doorway, its interior unfolds into a vast chamber that appears much larger than the external structure.
+
+**NOVA:**  
+"Internal volume exceeds external measurements."
+
+**Operator:**  
+"Another spatial distortion?"
+
+**NOVA:**  
+"Possibly. But the interior is stable."
+
+The team enters the **First Observation Chamber**.
+
+Inside are three ancient systems:
+
+- A record of the world before the boundary.
+- A model of the separated populations.
+- A sealed structure surrounded by six independent energy fields.
+
+**Aren:**  
+"Those fields resemble the six fragments."
+
+**NOVA:**  
+"Similar energy signatures detected. Direct equivalence cannot be established."
+
+**Theron:**  
+"Then what is the sealed structure?"
+
+**NOVA:**  
+"Unknown. The surrounding fields appear to preserve its separation from the chamber."
+
+**Operator:**  
+"Don't touch it."
+
+**NOVA:**  
+"Agreed. The system is not requesting activation."
+
+---
+
+### Objective 5 — Find Vael
+
+The Operator follows a trail of personal authorization signals deeper into the Gate.
+
+A damaged observation station contains Vael's equipment.
+
+**Vael — Live transmission:**  
+"Theron? Is that you?"
+
+**Theron:**  
+"Vael! Where are you?"
+
+**Vael:**  
+"I don't know. I've been moving through the same corridor for what feels like hours. The structure keeps returning me to the observation chamber."
+
+**Operator:**  
+"Can you reach our location?"
+
+**Vael:**  
+"Not without help. Something is controlling the passages."
+
+**NOVA:**  
+"Vael's signal is coming from the lower observation ring."
+
+**Aren:**  
+"Then we have to reach him."
+
+**Vael:**  
+"Wait. Before you come down, there's something you need to understand."
+
+**Operator:**  
+"What?"
+
+**Vael:**  
+"The signal wasn't coming from the Gate."
+
+*Static.*
+
+**Vael:**  
+"The Gate was listening to it."
+
+---
+
+### Boss encounter — The Unmoored Guardian
+
+<AsyncImage query="massive alien crystalline guardian boss floating in ancient impossible geometric chamber six rotating energy rings luminous blue violet fractured light epic science fiction video game concept art" aspectRatio="16:9" width="100%"/>
+
+The Unmoored Guardian emerges from the sealed chamber's outer ring. It was designed to preserve the separation of the internal structure, but it now treats any attempt to investigate the signal as a threat.
+
+**Unmoored Guardian:**  
+"Observation exceeds permitted boundary."
+
+**Operator:**  
+"We're here for Vael."
+
+**Unmoored Guardian:**  
+"Identity not recognized."
+
+**Theron:**  
+"Then recognize mine."
+
+**Unmoored Guardian:**  
+"Custodian authority expired."
+
+**NOVA:**  
+"It is not responding to current authorization. Its command logic appears to predate the six custodians."
+
+**Boss phases**
+
+**Phase 1 — Spatial Displacement**
+
+- The Guardian creates temporary copies of the arena.
+- Identify the real platform using the Observation Anchor.
+- Destroy its exposed energy nodes.
+
+**Phase 2 — The Six Fields**
+
+- Six energy fields activate around the arena.
+- The Operator must disable the fields in the sequence shown by the ancient inscription.
+- Incorrect activations trigger spatial shockwaves and enemy reinforcements.
+
+**Phase 3 — The Unmoored Core**
+
+- The Guardian attempts to destabilize the entire chamber.
+- Protect the three anchors while NOVA isolates its command structure.
+- Disable the Guardian's external command core.
+- Preserve its original separation mechanism.
+
+**Unmoored Guardian:**  
+"Separation must continue."
+
+**Operator:**  
+"We aren't here to break it."
+
+**Unmoored Guardian:**  
+"Then why have you come?"
+
+**Operator:**  
+"To understand what it protects."
+
+*The Guardian powers down. The sealed structure remains untouched.*
+
+---
+
+### Objective 6 — The Truth Beneath the Signal
+
+The lower observation ring opens. The Operator finds Vael inside a protected chamber.
+
+*Theron approaches slowly.*
+
+**Theron:**  
+"You disappeared."
+
+**Vael:**  
+"I thought I could find the source of the network."
+
+**Theron:**  
+"You should have told us."
+
+**Vael:**  
+"I tried. The network was already using my credentials. Every message I sent was intercepted or altered."
+
+**Operator:**  
+"What did you discover?"
+
+**Vael:**  
+"The continuation network wasn't created to maintain the boundary. It was connected to an older system that existed before the boundary was constructed."
+
+**Aren:**  
+"What system?"
+
+**Vael:**  
+"I don't know its purpose. But I found records of an earlier event. Something happened before the original separation. The six custodians were responding to the aftermath, not the beginning."
+
+**NOVA:**  
+"Can you identify the event?"
+
+**Vael:**  
+"Only a designation."
+
+*Vael activates a recovered recording.*
+
+**Ancient recording:**  
+"First contact was not initiated by either population. The origin was already present. We did not create the connection. We discovered it."
+
+**Operator:**  
+"First contact with what?"
+
+**Vael:**  
+"That's the question I haven't been able to answer."
+
+**NOVA:**  
+"Additional record detected. Designation: The Origin Witness."
+
+**Theron:**  
+"Is that another person?"
+
+**NOVA:**  
+"Unknown. The record identifies a witness position, but not an individual."
+
+**Vael:**  
+"The Gate has another chamber. I couldn't access it. It requires all six independent fields to remain stable while the seventh witness is acknowledged."
+
+**Operator:**  
+"Then we have our next destination."
+
+---
+
+### Ending cinematic — The Gate remembers
+
+*The team stands before the sealed structure. Its surface changes, revealing a moving image of an unfamiliar landscape.*
+
+**Sera:**  
+"Is that a place?"
+
+**NOVA:**  
+"Uncertain. The image may represent a location, a memory, or an observation record."
+
+**Aren:**  
+"It looks like a world."
+
+**Vael:**  
+"Maybe it is."
+
+**Theron:**  
+"Did the custodians know about this?"
+
+**Vael:**  
+"I don't think so. The original agreement was written after the first contact. Whatever happened before it was never fully recorded."
+
+**Operator:**  
+"Then the story we've been following starts before the story we thought we knew."
+
+**NOVA:**  
+"One final transmission has been detected."
+
+*A voice emerges from the sealed structure.*
+
+**Unknown voice:**  
+"Six preserved the separation."
+
+*Pause.*
+
+**Unknown voice:**  
+"Seven preserved the disagreement."
+
+*Another pause.*
+
+**Unknown voice:**  
+"But none preserved the first arrival."
+
+*The chamber goes dark. One point of light remains behind the sealed structure.*
+
+**Unknown voice:**  
+"Now you have found where it began."
+
+*Cut to black.*
+
+<badge color="success">Mission complete</badge>
+
+### Rewards and persistent consequences
+
+- **Title:** The Unmoored Seeker
+- Unmoored Guardian preservation core
+- Ancient Gate inscription archive
+- Vael rescued and returned to the campaign
+- Original observation chamber unlocked
+- First Contact historical record recovered
+- Origin Witness designation discovered
+
+**Campaign consequences**
+- Vael confirms that the continuation network was connected to an older system.
+- The Unmoored Gate predates the six custodians and the original separation.
+- The Gate protects an unidentified structure that the Operator must not activate prematurely.
+- The original separation appears to have been a response to an earlier event.
+- The boundary remains intact.
+
+**Next mission: 156 — The Origin Witness**
+
+The Operator must access the Gate's innermost chamber and discover who—or what—witnessed the first arrival. The answer may finally explain why the original populations were separated.
+
+*This is a narrative and gameplay design draft, not yet implemented or verified in the game build.*
+=====ROLE:user
+next
+=====ROLE:assistant
+# Chapter 11 — Beyond the Mandate
+## Mission 156 — The Origin Witness
+
+<badge color="info">Full mission draft · Story continuation</badge>
+
+**Location:** Unmoored Gate — Inner Chamber  
+**Mission type:** Exploration, puzzle, combat, boss encounter  
+**Recommended squad:** 1–3 Operators  
+**Primary characters:** Operator, NOVA, Theron, Vael, Aren Voss, Sera Nahl
+
+### Mission premise
+
+The Unmoored Gate contains an inner chamber that predates the original separation. Its inscription refers to an Origin Witness: an entity or individual that observed the first arrival.
+
+Vael believes the witness may explain why the continuation network existed before the six custodians.
+
+But the chamber will only open if the six independent fields remain stable and the seventh witness is acknowledged. The Operator must recover the original testimony without disturbing the sealed structure.
+
+---
+
+### Opening cinematic — Seven positions
+
+*The team stands before the sealed inner chamber. Six crystalline structures surround a seventh empty platform.*
+
+**NOVA:**  
+"Inner chamber access remains restricted. Six independent fields are stable."
+
+**Operator:**  
+"And the seventh?"
+
+**NOVA:**  
+"Unoccupied."
+
+**Theron:**  
+"That position was never meant to belong to one of us."
+
+**Vael:**  
+"It represents someone who could witness the agreement without controlling it."
+
+**Aren:**  
+"Then how do we activate it?"
+
+**NOVA:**  
+"By presenting testimony from both sides of the original separation."
+
+**Sera:**  
+"Not authorization?"
+
+**NOVA:**  
+"Correct. The chamber requires acknowledgment, not command."
+
+**Operator:**  
+"Let's find the testimony."
+
+*The seventh platform glows faintly.*
+
+**Unknown voice:**  
+"At last, someone has come without asking to rule."
+
+---
+
+### Objective 1 — Recover the Two Testimonies
+
+The Operator must locate two independent records within the Gate.
+
+**Record One — The First Population**
+
+A recording describes the original population discovering an unfamiliar presence near their settlement.
+
+**First Witness — Recording:**  
+"We saw the distortion before we understood it. It did not attack us. It did not communicate. It simply appeared where no structure had existed."
+
+**Record Two — The Second Population**
+
+A separate recording describes an identical event from the other side.
+
+**Second Witness — Recording:**  
+"We believed the first population had caused it. Later, we discovered they had seen the same thing. We were not looking at two separate incidents. We were witnessing one event from different places."
+
+**Vael:**  
+"They were seeing the same phenomenon."
+
+**NOVA:**  
+"Both records contain matching spatial signatures."
+
+**Operator:**  
+"Could they have been connected?"
+
+**NOVA:**  
+"Possibly. The evidence supports a shared event, not a confirmed mechanism."
+
+**Theron:**  
+"Then the original separation may have been intended to protect both populations from the same phenomenon."
+
+---
+
+### Objective 2 — Stabilize the Six Independent Fields
+
+The chamber requires six fields to operate independently. The Operator must restore each without allowing the system to merge them.
+
+- Restore the first and second field regulators.
+- Defend the third regulator against incoming constructs.
+- Redirect power through the fourth regulator.
+- Recover the fifth regulator's missing component.
+- Reactivate the sixth regulator while NOVA isolates the external command.
+
+**Combat encounter: Origin Constructs**
+
+Enemies:
+- Origin Sentinels — protect the field regulators.
+- Echo Stalkers — imitate Operator movement.
+- Field Suppressors — disable restored regulators.
+- Heavy Origin Wardens — defend the central chamber.
+
+**NOVA:**  
+"Warning. An external instruction is attempting to synchronize all six fields."
+
+**Operator:**  
+"Reject it."
+
+**NOVA:**  
+"Instruction rejected. Independent operation preserved."
+
+**Vael:**  
+"That is exactly what happened to the original agreement. Someone kept trying to turn separate responsibilities into one authority."
+
+*The six fields stabilize.*
+
+---
+
+### Objective 3 — Acknowledge the Seventh Witness
+
+The Operator returns to the empty platform.
+
+NOVA presents the two recovered testimonies.
+
+**NOVA:**  
+"Both populations independently recorded the first arrival. The testimonies are consistent."
+
+**Theron:**  
+"Then neither side gets to claim the entire account."
+
+**Operator:**  
+"Both records stand."
+
+*The seventh platform activates. The inner chamber opens.*
+
+**Unknown voice:**  
+"You have preserved the disagreement."
+
+**Operator:**  
+"Who are you?"
+
+**Unknown voice:**  
+"I am the record of those who saw the beginning."
+
+**NOVA:**  
+"Voice identity remains unconfirmed."
+
+**Vael:**  
+"Are you the Origin Witness?"
+
+**Unknown voice:**  
+"That is the name given to the position. It is not my name."
+
+---
+
+### Objective 4 — Enter the First Arrival Archive
+
+<AsyncImage query="ancient alien archive interior colossal circular chamber floating geometric structures seven illuminated platforms dark crystalline architecture ethereal blue light cinematic science fiction game environment" aspectRatio="16:9" width="100%"/>
+
+The team enters an enormous archive containing a sequence of ancient observations.
+
+The Operator must recover three historical layers.
+
+**Layer One — Before the Arrival**
+
+The two populations lived independently but shared a common region of space. They had no centralized authority over one another.
+
+**Layer Two — The Arrival**
+
+An unknown structure appeared in a location where neither population had built anything.
+
+The first observers reported that it seemed to contain a place that did not exist in their world.
+
+**Layer Three — The First Separation**
+
+Researchers attempted to observe the structure. Their experiments caused unexpected spatial effects.
+
+The populations eventually agreed to separate the affected areas and restrict further experimentation.
+
+**Aren:**  
+"So the original boundary wasn't built because the populations were fighting."
+
+**Vael:**  
+"No. They were trying to contain something neither understood."
+
+**Theron:**  
+"And the continuation network?"
+
+**NOVA:**  
+"Not present in the earliest records. It appears in a later administrative layer."
+
+**Operator:**  
+"Then it wasn't part of the original response."
+
+**NOVA:**  
+"That conclusion is supported by the recovered chronology."
+
+---
+
+### Objective 5 — Defend the Origin Archive
+
+The archive begins destabilizing as an external command attempts to overwrite its historical records.
+
+**NOVA:**  
+"External command detected. It is attempting to remove the first-arrival chronology."
+
+**Operator:**  
+"Protect the records."
+
+**Combat encounter: Origin Redaction Force**
+
+- Archive Reavers attack the outer platforms.
+- Redaction Engineers target the record terminals.
+- Null Guardians defend the external command relay.
+- Erasure Drones attempt to delete the three historical layers.
+
+The Operator must defend three archive terminals while NOVA separates the original records from the external command.
+
+**Sera:**  
+"These attacks are becoming more aggressive."
+
+**Vael:**  
+"Because we're getting closer to the beginning."
+
+**Theron:**  
+"Someone doesn't want this history recovered."
+
+**Operator:**  
+"Then we finish it."
+
+---
+
+### Boss encounter — The First Witness Guardian
+
+<AsyncImage query="massive elegant ancient alien guardian boss with translucent crystalline armor multiple floating rings and seven glowing eye-like lights in vast cosmic archive chamber sci-fi game concept art" aspectRatio="16:9" width="100%"/>
+
+The First Witness Guardian materializes above the central archive. Unlike the previous constructs, it does not immediately attack.
+
+**First Witness Guardian:**  
+"Observation integrity compromised."
+
+**Operator:**  
+"We're preserving the original records."
+
+**First Witness Guardian:**  
+"Preservation requires isolation."
+
+**Vael:**  
+"Then let us prove we aren't here to alter the history."
+
+**First Witness Guardian:**  
+"Verification required."
+
+**Boss phases**
+
+**Phase 1 — The Observer's Test**
+
+- The Guardian projects historical images across the arena.
+- Identify the genuine observation records.
+- Avoid attacking the protected archive projections.
+
+**Phase 2 — Seven Independent Fields**
+
+- Six fields and the seventh witness platform activate.
+- The Operator must stabilize each independently.
+- The Guardian attacks any field that becomes synchronized with another.
+
+**Phase 3 — Preserve the Beginning**
+
+- The Guardian activates an archive-wide deletion pulse.
+- The Operator protects all three historical layers.
+- NOVA exposes the external command module.
+- Disable the external module while preserving the Guardian's original core.
+
+**First Witness Guardian:**  
+"Your actions do not establish authority."
+
+**Operator:**  
+"We aren't asking for it."
+
+*The Guardian stops attacking. Its external command module separates and collapses.*
+
+**First Witness Guardian:**  
+"Observation preserved."
+
+---
+
+### Objective 6 — Hear the Origin Witness
+
+The central archive reveals a new recording.
+
+**Origin Witness:**  
+"I witnessed the first arrival. I was not the one who caused it. I was not the one who opened the way."
+
+**Operator:**  
+"What arrived?"
+
+**Origin Witness:**  
+"We did not know. We observed a structure that appeared to connect places that had never shared a boundary."
+
+**Aren:**  
+"Was it alive?"
+
+**Origin Witness:**  
+"We could not establish that."
+
+**Vael:**  
+"Was it the source of the Fracture?"
+
+**Origin Witness:**  
+"The Fracture is a name you gave to what followed. The first arrival preceded your understanding of it."
+
+**Theron:**  
+"Why did the populations separate?"
+
+**Origin Witness:**  
+"Because observation became interaction. Interaction became distortion. Distortion spread beyond the original site."
+
+**Operator:**  
+"Could the boundary be safely removed?"
+
+**Origin Witness:**  
+"That question belongs to those who live on both sides. No witness may answer it for them."
+
+**Sera:**  
+"Then what should we do?"
+
+**Origin Witness:**  
+"Find the original arrival site. Preserve the records. Do not activate the structure."
+
+**NOVA:**  
+"Location data recovered. Designation: **The First Threshold**."
+
+**Vael:**  
+"That's where it began."
+
+---
+
+### Ending cinematic — The first threshold
+
+*The team gathers around a holographic map. The First Threshold appears as a remote location beyond the known territories.*
+
+**Theron:**  
+"We spent generations arguing about whether the separation should end."
+
+**Vael:**  
+"And we never understood what caused it."
+
+**Aren:**  
+"Now we have a location."
+
+**Sera:**  
+"But we still don't know what is waiting there."
+
+**Operator:**  
+"We don't activate anything until we understand it."
+
+**NOVA:**  
+"Agreed. I have also recovered a warning attached to the Origin Witness record."
+
+**Operator:**  
+"Play it."
+
+**Origin Witness:**  
+"If you reach the First Threshold, remember this: the first arrival was not the first time the structure had been observed."
+
+*The team falls silent.*
+
+**Vael:**  
+"What does that mean?"
+
+**NOVA:**  
+"The archive contains an earlier observation reference. It predates the first recorded arrival."
+
+**Operator:**  
+"Where?"
+
+**NOVA:**  
+"Unknown. The reference contains no coordinates."
+
+*The holographic map fades, leaving the First Threshold illuminated.*
+
+**Unknown voice:**  
+"You have found the beginning of the record."
+
+*Pause.*
+
+**Unknown voice:**  
+"Not the beginning of us."
+
+*Cut to black.*
+
+<badge color="success">Mission complete</badge>
+
+### Rewards and persistent consequences
+
+- **Title:** Witness of the Beginning
+- First Witness Guardian preservation core
+- Origin Witness archive access
+- First Threshold location unlocked
+- Original first-arrival chronology recovered
+- Six independent fields restored
+- Seventh witness platform activated
+
+**Campaign consequences**
+- The original separation was a response to an earlier spatial event, not a conflict between populations.
+- The continuation network was not part of the earliest response.
+- The Origin Witness confirms that the First Threshold must be investigated without activating it.
+- An observation predating the first recorded arrival remains unexplained.
+- The boundary remains intact.
+
+**Next mission: 157 — The First Threshold**
+
+The Operator travels to the original arrival site. The team must uncover what appeared there, why it affected both populations, and whether the Fracture is an ongoing event rather than something that happened in the past.
+
+*This is a narrative and gameplay design draft, not yet implemented or verified in the game build.*

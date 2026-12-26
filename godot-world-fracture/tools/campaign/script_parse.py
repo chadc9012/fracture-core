@@ -68,6 +68,15 @@ def mission_text(path, mid):
         if "# 1." in win or "## Mission premise" in win:
             start = s
             break
+    # a heading in an earlier turn's summary or handoff ("# MISSION 141 — …" closing Mission 140) holds no script: when
+    # the chosen heading's turn has no spoken lines, take the first heading whose turn does
+    def _spoken(s):
+        return len(re.findall(r"^\*\*[^*\n]{1,60}:\*\*\s*\S", text[s:].split("=====ROLE:")[0], re.M))
+    if _spoken(start) < 5:
+        for s in starts:
+            if _spoken(s) >= 5:
+                start = s
+                break
     nxt = re.compile(r"^(?:<WritingBlock[^>]*>)?#{1,3}\s*(?:World Fracture\s*[—-]\s*)?(?:MISSION|Mission)\s*0*(\d+)\b|^=====ROLE:|^:::\s*$|</WritingBlock>", re.M)
     end = len(text)
     for m in nxt.finditer(text, start + 1):

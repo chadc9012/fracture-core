@@ -2949,6 +2949,579 @@
     }
    }
   },
+  "141": {
+   "title": "The Sixth Position’s Response",
+   "cues": {
+    "an_unexpected_summons_141": {
+     "scene": "An unexpected summons",
+     "type": "mystery",
+     "direction": "An unexpected summons",
+     "prompt": "Mysterious cinematic exploration music, an unexpected summons in The Sixth Position’s Response, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "return_to_the_sixfold_observ_141": {
+     "scene": "Return to the Sixfold Observatory",
+     "type": "tension",
+     "direction": "Return to the Sixfold Observatory",
+     "prompt": "Cinematic tension, return to the sixfold observatory in The Sixth Position’s Response, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "recover_the_original_sixth_p_141": {
+     "scene": "Recover the original Sixth Position mandate",
+     "type": "mystery",
+     "direction": "Recover the original Sixth Position mandate",
+     "prompt": "Mysterious cinematic exploration music, recover the original sixth position mandate in The Sixth Position’s Response, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "meet_the_sixth_position_s_re_141": {
+     "scene": "Meet the Sixth Position's representative",
+     "type": "mystery",
+     "direction": "Meet the Sixth Position's representative",
+     "prompt": "Mysterious cinematic exploration music, meet the sixth position's representative in The Sixth Position’s Response, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_observatory_141": {
+     "scene": "Defend the Observatory",
+     "type": "action",
+     "direction": "Defend the Observatory",
+     "prompt": "Driving hybrid orchestral combat music, defend the observatory in The Sixth Position’s Response, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_mandate_executor_141": {
+     "scene": "The Mandate Executor",
+     "type": "boss",
+     "direction": "The Mandate Executor",
+     "prompt": "Epic cinematic boss battle music, the mandate executor in The Sixth Position’s Response, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "hear_the_sixth_position_s_te_141": {
+     "scene": "Hear the Sixth Position's testimony",
+     "type": "mystery",
+     "direction": "Hear the Sixth Position's testimony",
+     "prompt": "Mysterious cinematic exploration music, hear the sixth position's testimony in The Sixth Position’s Response, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_right_to_be_heard_141": {
+     "scene": "The right to be heard",
+     "type": "mystery",
+     "direction": "The right to be heard",
+     "prompt": "Mysterious cinematic exploration music, the right to be heard in The Sixth Position’s Response, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "142": {
+   "title": "The Far Side",
+   "cues": {
+    "beyond_the_known_boundary_142": {
+     "scene": "Beyond the known boundary",
+     "type": "grand",
+     "direction": "Beyond the known boundary",
+     "prompt": "Grand cinematic orchestral finale, beyond the known boundary in The Far Side, swelling brass and choir, wide and vast, 70 bpm, loopable"
+    },
+    "cross_the_separation_corrido_142": {
+     "scene": "Cross the separation corridor",
+     "type": "tension",
+     "direction": "Cross the separation corridor",
+     "prompt": "Cinematic tension, cross the separation corridor in The Far Side, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "restore_the_abandoned_commun_142": {
+     "scene": "Restore the abandoned communication relay",
+     "type": "mystery",
+     "direction": "Restore the abandoned communication relay",
+     "prompt": "Mysterious cinematic exploration music, restore the abandoned communication relay in The Far Side, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "reach_the_first_settlement_142": {
+     "scene": "Reach the First Settlement",
+     "type": "tension",
+     "direction": "Reach the First Settlement",
+     "prompt": "Cinematic tension, reach the first settlement in The Far Side, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "investigate_the_first_witnes_142": {
+     "scene": "Investigate the First Witness archive",
+     "type": "mystery",
+     "direction": "Investigate the First Witness archive",
+     "prompt": "Mysterious cinematic exploration music, investigate the first witness archive in The Far Side, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_missing_testimon_142": {
+     "scene": "Recover the missing testimony",
+     "type": "mystery",
+     "direction": "Recover the missing testimony",
+     "prompt": "Mysterious cinematic exploration music, recover the missing testimony in The Far Side, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "meet_the_first_witness_142": {
+     "scene": "Meet the First Witness",
+     "type": "mystery",
+     "direction": "Meet the First Witness",
+     "prompt": "Mysterious cinematic exploration music, meet the first witness in The Far Side, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "stop_the_continuation_enforc_142": {
+     "scene": "Stop the Continuation Enforcer",
+     "type": "action",
+     "direction": "Stop the Continuation Enforcer",
+     "prompt": "Driving hybrid orchestral combat music, stop the continuation enforcer in The Far Side, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "a_choice_not_a_reunion_142": {
+     "scene": "A choice, not a reunion",
+     "type": "emotional",
+     "direction": "A choice, not a reunion",
+     "prompt": "Restrained emotional cinematic underscore, a choice, not a reunion in The Far Side, soft strings and piano, slow, loopable"
+    }
+   }
+  },
+  "143": {
+   "title": "The Signal Beyond",
+   "cues": {
+    "something_is_listening_143": {
+     "scene": "Something is listening",
+     "type": "dark",
+     "direction": "Something is listening",
+     "prompt": "Dark minimal cinematic cue, something is listening in The Signal Beyond, low drone, distant brass, near silence, slow, ominous, loopable"
+    },
+    "reach_the_outer_observation__143": {
+     "scene": "Reach the Outer Observation Territory",
+     "type": "tension",
+     "direction": "Reach the Outer Observation Territory",
+     "prompt": "Cinematic tension, reach the outer observation territory in The Signal Beyond, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "restore_the_observation_stat_143": {
+     "scene": "Restore the observation station",
+     "type": "mystery",
+     "direction": "Restore the observation station",
+     "prompt": "Mysterious cinematic exploration music, restore the observation station in The Signal Beyond, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "investigate_the_restricted_e_143": {
+     "scene": "Investigate the restricted experimentation wing",
+     "type": "mystery",
+     "direction": "Investigate the restricted experimentation wing",
+     "prompt": "Mysterious cinematic exploration music, investigate the restricted experimentation wing in The Signal Beyond, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_anomaly_chamber_143": {
+     "scene": "Enter the anomaly chamber",
+     "type": "tension",
+     "direction": "Enter the anomaly chamber",
+     "prompt": "Cinematic tension, enter the anomaly chamber in The Signal Beyond, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "recover_the_moving_signal_co_143": {
+     "scene": "Recover the moving signal coordinates",
+     "type": "mystery",
+     "direction": "Recover the moving signal coordinates",
+     "prompt": "Mysterious cinematic exploration music, recover the moving signal coordinates in The Signal Beyond, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "survive_the_first_direct_res_143": {
+     "scene": "Survive the first direct response",
+     "type": "action",
+     "direction": "Survive the first direct response",
+     "prompt": "Driving hybrid orchestral combat music, survive the first direct response in The Signal Beyond, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_threshold_guardian_143": {
+     "scene": "The Threshold Guardian",
+     "type": "boss",
+     "direction": "The Threshold Guardian",
+     "prompt": "Epic cinematic boss battle music, the threshold guardian in The Signal Beyond, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_signal_answers_143": {
+     "scene": "The signal answers",
+     "type": "mystery",
+     "direction": "The signal answers",
+     "prompt": "Mysterious cinematic exploration music, the signal answers in The Signal Beyond, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "144": {
+   "title": "The First Arrival",
+   "cues": {
+    "the_place_that_remembers_144": {
+     "scene": "The place that remembers",
+     "type": "emotional",
+     "direction": "The place that remembers",
+     "prompt": "Restrained emotional cinematic underscore, the place that remembers in The First Arrival, soft strings and piano, slow, loopable"
+    },
+    "establish_an_expedition_foot_144": {
+     "scene": "Establish an expedition foothold",
+     "type": "tension",
+     "direction": "Establish an expedition foothold",
+     "prompt": "Cinematic tension, establish an expedition foothold in The First Arrival, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "follow_the_first_expedition__144": {
+     "scene": "Follow the first expedition route",
+     "type": "tension",
+     "direction": "Follow the first expedition route",
+     "prompt": "Cinematic tension, follow the first expedition route in The First Arrival, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "recover_the_first_arrival_re_144": {
+     "scene": "Recover the First Arrival records",
+     "type": "mystery",
+     "direction": "Recover the First Arrival records",
+     "prompt": "Mysterious cinematic exploration music, recover the first arrival records in The First Arrival, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "locate_the_original_arrival__144": {
+     "scene": "Locate the original arrival chamber",
+     "type": "mystery",
+     "direction": "Locate the original arrival chamber",
+     "prompt": "Mysterious cinematic exploration music, locate the original arrival chamber in The First Arrival, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "survive_the_memory_displacem_144": {
+     "scene": "Survive the memory displacement",
+     "type": "action",
+     "direction": "Survive the memory displacement",
+     "prompt": "Driving hybrid orchestral combat music, survive the memory displacement in The First Arrival, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "investigate_the_origin_of_th_144": {
+     "scene": "Investigate the origin of the fragment",
+     "type": "mystery",
+     "direction": "Investigate the origin of the fragment",
+     "prompt": "Mysterious cinematic exploration music, investigate the origin of the fragment in The First Arrival, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_first_arrival_144": {
+     "scene": "The First Arrival",
+     "type": "boss",
+     "direction": "The First Arrival",
+     "prompt": "Epic cinematic boss battle music, the first arrival in The First Arrival, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "recover_the_final_recording_144": {
+     "scene": "Recover the final recording",
+     "type": "mystery",
+     "direction": "Recover the final recording",
+     "prompt": "Mysterious cinematic exploration music, recover the final recording in The First Arrival, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "six_pieces_of_something_olde_144": {
+     "scene": "Six pieces of something older",
+     "type": "mystery",
+     "direction": "Six pieces of something older",
+     "prompt": "Mysterious cinematic exploration music, six pieces of something older in The First Arrival, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "145": {
+   "title": "The Shattered Origin",
+   "cues": {
+    "the_missing_place_145": {
+     "scene": "The missing place",
+     "type": "mystery",
+     "direction": "The missing place",
+     "prompt": "Mysterious cinematic exploration music, the missing place in The Shattered Origin, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_shattered_origin_145": {
+     "scene": "Enter the Shattered Origin",
+     "type": "tension",
+     "direction": "Enter the Shattered Origin",
+     "prompt": "Cinematic tension, enter the shattered origin in The Shattered Origin, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "locate_the_missing_expeditio_145": {
+     "scene": "Locate the missing expedition",
+     "type": "mystery",
+     "direction": "Locate the missing expedition",
+     "prompt": "Mysterious cinematic exploration music, locate the missing expedition in The Shattered Origin, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restore_the_ancient_transit__145": {
+     "scene": "Restore the ancient transit bridges",
+     "type": "mystery",
+     "direction": "Restore the ancient transit bridges",
+     "prompt": "Mysterious cinematic exploration music, restore the ancient transit bridges in The Shattered Origin, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "discover_the_original_struct_145": {
+     "scene": "Discover the original structure",
+     "type": "mystery",
+     "direction": "Discover the original structure",
+     "prompt": "Mysterious cinematic exploration music, discover the original structure in The Shattered Origin, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_missing_inscript_145": {
+     "scene": "Recover the missing inscription",
+     "type": "mystery",
+     "direction": "Recover the missing inscription",
+     "prompt": "Mysterious cinematic exploration music, recover the missing inscription in The Shattered Origin, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "rescue_the_missing_expeditio_145": {
+     "scene": "Rescue the missing expedition",
+     "type": "mystery",
+     "direction": "Rescue the missing expedition",
+     "prompt": "Mysterious cinematic exploration music, rescue the missing expedition in The Shattered Origin, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "stop_the_forced_synchronizat_145": {
+     "scene": "Stop the forced synchronization",
+     "type": "action",
+     "direction": "Stop the forced synchronization",
+     "prompt": "Driving hybrid orchestral combat music, stop the forced synchronization in The Shattered Origin, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_origin_custodian_145": {
+     "scene": "The Origin Custodian",
+     "type": "boss",
+     "direction": "The Origin Custodian",
+     "prompt": "Epic cinematic boss battle music, the origin custodian in The Shattered Origin, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_missing_piece_145": {
+     "scene": "The missing piece",
+     "type": "mystery",
+     "direction": "The missing piece",
+     "prompt": "Mysterious cinematic exploration music, the missing piece in The Shattered Origin, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "146": {
+   "title": "The Origin’s Memory",
+   "cues": {
+    "the_door_that_remembers_146": {
+     "scene": "The Door That Remembers",
+     "type": "emotional",
+     "direction": "The Door That Remembers",
+     "prompt": "Restrained emotional cinematic underscore, the door that remembers in The Origin’s Memory, soft strings and piano, slow, loopable"
+    },
+    "enter_the_memory_vault_146": {
+     "scene": "Enter The Memory Vault",
+     "type": "tension",
+     "direction": "Enter The Memory Vault",
+     "prompt": "Cinematic tension, enter the memory vault in The Origin’s Memory, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "enter_the_memory_vault_comba_146": {
+     "scene": "Enter The Memory Vault — Combat",
+     "type": "action",
+     "direction": "Enter The Memory Vault — Combat",
+     "prompt": "Driving hybrid orchestral combat music, enter the memory vault — combat in The Origin’s Memory, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "recover_the_first_memory_146": {
+     "scene": "Recover The First Memory",
+     "type": "mystery",
+     "direction": "Recover The First Memory",
+     "prompt": "Mysterious cinematic exploration music, recover the first memory in The Origin’s Memory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "find_the_internal_breach_146": {
+     "scene": "Find The Internal Breach",
+     "type": "mystery",
+     "direction": "Find The Internal Breach",
+     "prompt": "Mysterious cinematic exploration music, find the internal breach in The Origin’s Memory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "locate_dr_voss_146": {
+     "scene": "Locate Dr. Voss",
+     "type": "mystery",
+     "direction": "Locate Dr. Voss",
+     "prompt": "Mysterious cinematic exploration music, locate dr. voss in The Origin’s Memory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_original_memory_146": {
+     "scene": "Defend The Original Memory",
+     "type": "action",
+     "direction": "Defend The Original Memory",
+     "prompt": "Driving hybrid orchestral combat music, defend the original memory in The Origin’s Memory, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_memory_eater_146": {
+     "scene": "The Memory Eater",
+     "type": "boss",
+     "direction": "The Memory Eater",
+     "prompt": "Epic cinematic boss battle music, the memory eater in The Origin’s Memory, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "access_the_final_memory_146": {
+     "scene": "Access The Final Memory",
+     "type": "mystery",
+     "direction": "Access The Final Memory",
+     "prompt": "Mysterious cinematic exploration music, access the final memory in The Origin’s Memory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_second_memory_146": {
+     "scene": "The Second Memory",
+     "type": "mystery",
+     "direction": "The Second Memory",
+     "prompt": "Mysterious cinematic exploration music, the second memory in The Origin’s Memory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_memory_survives_146": {
+     "scene": "The Memory Survives",
+     "type": "mystery",
+     "direction": "The Memory Survives",
+     "prompt": "Mysterious cinematic exploration music, the memory survives in The Origin’s Memory, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "147": {
+   "title": "The Witness Beyond",
+   "cues": {
+    "the_seventh_point_147": {
+     "scene": "The Seventh Point",
+     "type": "mystery",
+     "direction": "The Seventh Point",
+     "prompt": "Mysterious cinematic exploration music, the seventh point in The Witness Beyond, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "reach_the_witness_sanctuary_147": {
+     "scene": "Reach The Witness Sanctuary",
+     "type": "tension",
+     "direction": "Reach The Witness Sanctuary",
+     "prompt": "Cinematic tension, reach the witness sanctuary in The Witness Beyond, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "reach_the_witness_sanctuary__147": {
+     "scene": "Reach The Witness Sanctuary — Combat",
+     "type": "action",
+     "direction": "Reach The Witness Sanctuary — Combat",
+     "prompt": "Driving hybrid orchestral combat music, reach the witness sanctuary — combat in The Witness Beyond, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "restore_the_witness_archive_147": {
+     "scene": "Restore The Witness Archive",
+     "type": "mystery",
+     "direction": "Restore The Witness Archive",
+     "prompt": "Mysterious cinematic exploration music, restore the witness archive in The Witness Beyond, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restore_the_witness_archive__147": {
+     "scene": "Restore The Witness Archive — Combat",
+     "type": "action",
+     "direction": "Restore The Witness Archive — Combat",
+     "prompt": "Driving hybrid orchestral combat music, restore the witness archive — combat in The Witness Beyond, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "view_the_first_testimony_147": {
+     "scene": "View The First Testimony",
+     "type": "mystery",
+     "direction": "View The First Testimony",
+     "prompt": "Mysterious cinematic exploration music, view the first testimony in The Witness Beyond, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_three_disputed_t_147": {
+     "scene": "Recover The Three Disputed Testimonies",
+     "type": "mystery",
+     "direction": "Recover The Three Disputed Testimonies",
+     "prompt": "Mysterious cinematic exploration music, recover the three disputed testimonies in The Witness Beyond, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "find_the_witness_key_147": {
+     "scene": "Find The Witness Key",
+     "type": "mystery",
+     "direction": "Find The Witness Key",
+     "prompt": "Mysterious cinematic exploration music, find the witness key in The Witness Beyond, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "find_the_witness_key_combat_147": {
+     "scene": "Find The Witness Key — Combat",
+     "type": "action",
+     "direction": "Find The Witness Key — Combat",
+     "prompt": "Driving hybrid orchestral combat music, find the witness key — combat in The Witness Beyond, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_false_witness_147": {
+     "scene": "The False Witness",
+     "type": "boss",
+     "direction": "The False Witness",
+     "prompt": "Epic cinematic boss battle music, the false witness in The Witness Beyond, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "restore_the_missing_testimon_147": {
+     "scene": "Restore The Missing Testimony",
+     "type": "mystery",
+     "direction": "Restore The Missing Testimony",
+     "prompt": "Mysterious cinematic exploration music, restore the missing testimony in The Witness Beyond, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_record_that_refused_to_d_147": {
+     "scene": "The Record That Refused To Disappear",
+     "type": "dark",
+     "direction": "The Record That Refused To Disappear",
+     "prompt": "Dark minimal cinematic cue, the record that refused to disappear in The Witness Beyond, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
+  "148": {
+   "title": "The Living Ledger",
+   "cues": {
+    "below_the_shelf_148": {
+     "scene": "Below The Shelf",
+     "type": "mystery",
+     "direction": "Below The Shelf",
+     "prompt": "Mysterious cinematic exploration music, below the shelf in The Living Ledger, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_living_ledger_148": {
+     "scene": "Enter The Living Ledger",
+     "type": "tension",
+     "direction": "Enter The Living Ledger",
+     "prompt": "Cinematic tension, enter the living ledger in The Living Ledger, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "enter_the_living_ledger_comb_148": {
+     "scene": "Enter The Living Ledger — Combat",
+     "type": "action",
+     "direction": "Enter The Living Ledger — Combat",
+     "prompt": "Driving hybrid orchestral combat music, enter the living ledger — combat in The Living Ledger, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "restore_the_central_ledger_148": {
+     "scene": "Restore The Central Ledger",
+     "type": "mystery",
+     "direction": "Restore The Central Ledger",
+     "prompt": "Mysterious cinematic exploration music, restore the central ledger in The Living Ledger, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_missing_testimon_148": {
+     "scene": "Recover The Missing Testimonies",
+     "type": "mystery",
+     "direction": "Recover The Missing Testimonies",
+     "prompt": "Mysterious cinematic exploration music, recover the missing testimonies in The Living Ledger, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "investigate_the_removed_reco_148": {
+     "scene": "Investigate The Removed Records",
+     "type": "mystery",
+     "direction": "Investigate The Removed Records",
+     "prompt": "Mysterious cinematic exploration music, investigate the removed records in The Living Ledger, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "stop_the_record_extraction_148": {
+     "scene": "Stop The Record Extraction",
+     "type": "action",
+     "direction": "Stop The Record Extraction",
+     "prompt": "Driving hybrid orchestral combat music, stop the record extraction in The Living Ledger, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_ledger_executor_148": {
+     "scene": "The Ledger Executor",
+     "type": "boss",
+     "direction": "The Ledger Executor",
+     "prompt": "Epic cinematic boss battle music, the ledger executor in The Living Ledger, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "meet_the_last_archive_keeper_148": {
+     "scene": "Meet The Last Archive Keeper",
+     "type": "mystery",
+     "direction": "Meet The Last Archive Keeper",
+     "prompt": "Mysterious cinematic exploration music, meet the last archive keeper in The Living Ledger, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_people_behind_the_record_148": {
+     "scene": "The People Behind The Record",
+     "type": "mystery",
+     "direction": "The People Behind The Record",
+     "prompt": "Mysterious cinematic exploration music, the people behind the record in The Living Ledger, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "149": {
+   "title": "The Independent Settlement Council",
+   "cues": {
+    "another_world_149": {
+     "scene": "Another World",
+     "type": "mystery",
+     "direction": "Another World",
+     "prompt": "Mysterious cinematic exploration music, another world in The Independent Settlement Council, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_council_district_149": {
+     "scene": "Enter The Council District",
+     "type": "tension",
+     "direction": "Enter The Council District",
+     "prompt": "Cinematic tension, enter the council district in The Independent Settlement Council, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "attend_the_independent_counc_149": {
+     "scene": "Attend The Independent Council",
+     "type": "mystery",
+     "direction": "Attend The Independent Council",
+     "prompt": "Mysterious cinematic exploration music, attend the independent council in The Independent Settlement Council, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "hear_the_settlements_149": {
+     "scene": "Hear The Settlements",
+     "type": "mystery",
+     "direction": "Hear The Settlements",
+     "prompt": "Mysterious cinematic exploration music, hear the settlements in The Independent Settlement Council, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "investigate_the_unauthorized_149": {
+     "scene": "Investigate The Unauthorized Message",
+     "type": "mystery",
+     "direction": "Investigate The Unauthorized Message",
+     "prompt": "Mysterious cinematic exploration music, investigate the unauthorized message in The Independent Settlement Council, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_council_district_149": {
+     "scene": "Defend The Council District",
+     "type": "action",
+     "direction": "Defend The Council District",
+     "prompt": "Driving hybrid orchestral combat music, defend the council district in The Independent Settlement Council, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_council_breaker_149": {
+     "scene": "The Council Breaker",
+     "type": "boss",
+     "direction": "The Council Breaker",
+     "prompt": "Epic cinematic boss battle music, the council breaker in The Independent Settlement Council, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "return_to_the_council_149": {
+     "scene": "Return To The Council",
+     "type": "mystery",
+     "direction": "Return To The Council",
+     "prompt": "Mysterious cinematic exploration music, return to the council in The Independent Settlement Council, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "an_agreement_to_disagree_149": {
+     "scene": "An Agreement To Disagree",
+     "type": "mystery",
+     "direction": "An Agreement To Disagree",
+     "prompt": "Mysterious cinematic exploration music, an agreement to disagree in The Independent Settlement Council, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
   "15": {
    "title": "The Enemy Beneath",
    "cues": {
@@ -2987,6 +3560,354 @@
      "type": "dark",
      "direction": "| Scene | Music direction | ||| | Excavation observation | Restrained strings and industrial ambience | | Perimeter infiltration | Low electronic suspense and subtle percussion | | Control network combat | Hybrid orchestral action | | Research wing | Emotional piano and restrained strings | | Researcher recording | Atmospheric mystery score | | Lower Boundary Works reveal | Expansive ancient orche",
      "prompt": "Dark minimal cinematic cue, the cost of interference in Glasswind Basin — the Ascendancy excavation, low drone, distant brass, near silence, slow, ominous, loopable"
+    }
+   }
+  },
+  "150": {
+   "title": "The First Meeting Ground",
+   "cues": {
+    "where_the_agreement_began_150": {
+     "scene": "Where The Agreement Began",
+     "type": "mystery",
+     "direction": "Where The Agreement Began",
+     "prompt": "Mysterious cinematic exploration music, where the agreement began in The First Meeting Ground, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restore_the_six_monuments_150": {
+     "scene": "Restore The Six Monuments",
+     "type": "mystery",
+     "direction": "Restore The Six Monuments",
+     "prompt": "Mysterious cinematic exploration music, restore the six monuments in The First Meeting Ground, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restore_the_six_monuments_co_150": {
+     "scene": "Restore The Six Monuments — Combat",
+     "type": "action",
+     "direction": "Restore The Six Monuments — Combat",
+     "prompt": "Driving hybrid orchestral combat music, restore the six monuments — combat in The First Meeting Ground, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "witness_the_original_negotia_150": {
+     "scene": "Witness The Original Negotiation",
+     "type": "mystery",
+     "direction": "Witness The Original Negotiation",
+     "prompt": "Mysterious cinematic exploration music, witness the original negotiation in The First Meeting Ground, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_four_negotiation_150": {
+     "scene": "Recover The Four Negotiation Records",
+     "type": "mystery",
+     "direction": "Recover The Four Negotiation Records",
+     "prompt": "Mysterious cinematic exploration music, recover the four negotiation records in The First Meeting Ground, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "find_the_original_decision_r_150": {
+     "scene": "Find The Original Decision Record",
+     "type": "mystery",
+     "direction": "Find The Original Decision Record",
+     "prompt": "Mysterious cinematic exploration music, find the original decision record in The First Meeting Ground, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "stop_the_record_suppression_150": {
+     "scene": "Stop The Record Suppression",
+     "type": "action",
+     "direction": "Stop The Record Suppression",
+     "prompt": "Driving hybrid orchestral combat music, stop the record suppression in The First Meeting Ground, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_pact_executor_150": {
+     "scene": "The Pact Executor",
+     "type": "boss",
+     "direction": "The Pact Executor",
+     "prompt": "Epic cinematic boss battle music, the pact executor in The First Meeting Ground, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "recover_the_final_testimony_150": {
+     "scene": "Recover The Final Testimony",
+     "type": "mystery",
+     "direction": "Recover The Final Testimony",
+     "prompt": "Mysterious cinematic exploration music, recover the final testimony in The First Meeting Ground, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_sixth_decision_150": {
+     "scene": "The Sixth Decision",
+     "type": "mystery",
+     "direction": "The Sixth Decision",
+     "prompt": "Mysterious cinematic exploration music, the sixth decision in The First Meeting Ground, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "152": {
+   "title": "The Six Who Remained",
+   "cues": {
+    "the_abandoned_refuge_152": {
+     "scene": "The abandoned refuge",
+     "type": "mystery",
+     "direction": "The abandoned refuge",
+     "prompt": "Mysterious cinematic exploration music, the abandoned refuge in The Six Who Remained, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_refuge_152": {
+     "scene": "Enter the Refuge",
+     "type": "tension",
+     "direction": "Enter the Refuge",
+     "prompt": "Cinematic tension, enter the refuge in The Six Who Remained, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "the_five_departures_152": {
+     "scene": "The Five Departures",
+     "type": "mystery",
+     "direction": "The Five Departures",
+     "prompt": "Mysterious cinematic exploration music, the five departures in The Six Who Remained, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_hidden_sixth_chamber_152": {
+     "scene": "The Hidden Sixth Chamber",
+     "type": "mystery",
+     "direction": "The Hidden Sixth Chamber",
+     "prompt": "Mysterious cinematic exploration music, the hidden sixth chamber in The Six Who Remained, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_unauthorized_authority_152": {
+     "scene": "The Unauthorized Authority",
+     "type": "mystery",
+     "direction": "The Unauthorized Authority",
+     "prompt": "Mysterious cinematic exploration music, the unauthorized authority in The Six Who Remained, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_refuge_executor_152": {
+     "scene": "The Refuge Executor",
+     "type": "boss",
+     "direction": "The Refuge Executor",
+     "prompt": "Epic cinematic boss battle music, the refuge executor in The Six Who Remained, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "theron_s_last_testimony_152": {
+     "scene": "Theron's Last Testimony",
+     "type": "mystery",
+     "direction": "Theron's Last Testimony",
+     "prompt": "Mysterious cinematic exploration music, theron's last testimony in The Six Who Remained, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_unanswered_seat_152": {
+     "scene": "The unanswered seat",
+     "type": "mystery",
+     "direction": "The unanswered seat",
+     "prompt": "Mysterious cinematic exploration music, the unanswered seat in The Six Who Remained, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "153": {
+   "title": "The Silent Assembly",
+   "cues": {
+    "a_meeting_that_never_ended_153": {
+     "scene": "A meeting that never ended",
+     "type": "mystery",
+     "direction": "A meeting that never ended",
+     "prompt": "Mysterious cinematic exploration music, a meeting that never ended in The Silent Assembly, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "reach_the_central_chamber_153": {
+     "scene": "Reach the Central Chamber",
+     "type": "tension",
+     "direction": "Reach the Central Chamber",
+     "prompt": "Cinematic tension, reach the central chamber in The Silent Assembly, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "reconstruct_the_final_meetin_153": {
+     "scene": "Reconstruct the Final Meeting",
+     "type": "mystery",
+     "direction": "Reconstruct the Final Meeting",
+     "prompt": "Mysterious cinematic exploration music, reconstruct the final meeting in The Silent Assembly, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "find_the_seventh_voice_153": {
+     "scene": "Find the Seventh Voice",
+     "type": "mystery",
+     "direction": "Find the Seventh Voice",
+     "prompt": "Mysterious cinematic exploration music, find the seventh voice in The Silent Assembly, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_chamber_beneath_the_cham_153": {
+     "scene": "The Chamber Beneath the Chamber",
+     "type": "mystery",
+     "direction": "The Chamber Beneath the Chamber",
+     "prompt": "Mysterious cinematic exploration music, the chamber beneath the chamber in The Silent Assembly, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "confront_the_assembly_s_defe_153": {
+     "scene": "Confront the Assembly's Defense",
+     "type": "action",
+     "direction": "Confront the Assembly's Defense",
+     "prompt": "Driving hybrid orchestral combat music, confront the assembly's defense in The Silent Assembly, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_assembly_arbiter_153": {
+     "scene": "The Assembly Arbiter",
+     "type": "boss",
+     "direction": "The Assembly Arbiter",
+     "prompt": "Epic cinematic boss battle music, the assembly arbiter in The Silent Assembly, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "hear_vael_s_recording_153": {
+     "scene": "Hear Vael's Recording",
+     "type": "mystery",
+     "direction": "Hear Vael's Recording",
+     "prompt": "Mysterious cinematic exploration music, hear vael's recording in The Silent Assembly, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_missing_custodian_153": {
+     "scene": "The missing custodian",
+     "type": "mystery",
+     "direction": "The missing custodian",
+     "prompt": "Mysterious cinematic exploration music, the missing custodian in The Silent Assembly, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "154": {
+   "title": "The Last Observatory",
+   "cues": {
+    "the_observatory_in_the_storm_154": {
+     "scene": "The observatory in the storm",
+     "type": "mystery",
+     "direction": "The observatory in the storm",
+     "prompt": "Mysterious cinematic exploration music, the observatory in the storm in The Last Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restore_the_observatory_154": {
+     "scene": "Restore the Observatory",
+     "type": "mystery",
+     "direction": "Restore the Observatory",
+     "prompt": "Mysterious cinematic exploration music, restore the observatory in The Last Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_vael_s_research_154": {
+     "scene": "Recover Vael's Research",
+     "type": "mystery",
+     "direction": "Recover Vael's Research",
+     "prompt": "Mysterious cinematic exploration music, recover vael's research in The Last Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "descend_to_the_lower_array_154": {
+     "scene": "Descend to the Lower Array",
+     "type": "tension",
+     "direction": "Descend to the Lower Array",
+     "prompt": "Cinematic tension, descend to the lower array in The Last Observatory, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "separate_vael_s_instructions_154": {
+     "scene": "Separate Vael's Instructions from the Network",
+     "type": "mystery",
+     "direction": "Separate Vael's Instructions from the Network",
+     "prompt": "Mysterious cinematic exploration music, separate vael's instructions from the network in The Last Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_celestial_surveyor_154": {
+     "scene": "The Celestial Surveyor",
+     "type": "boss",
+     "direction": "The Celestial Surveyor",
+     "prompt": "Epic cinematic boss battle music, the celestial surveyor in The Last Observatory, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "find_vael_154": {
+     "scene": "Find Vael",
+     "type": "mystery",
+     "direction": "Find Vael",
+     "prompt": "Mysterious cinematic exploration music, find vael in The Last Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_signal_predates_everythi_154": {
+     "scene": "The signal predates everything",
+     "type": "mystery",
+     "direction": "The signal predates everything",
+     "prompt": "Mysterious cinematic exploration music, the signal predates everything in The Last Observatory, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "155": {
+   "title": "The Unmoored Gate",
+   "cues": {
+    "beyond_the_known_map_155": {
+     "scene": "Beyond the known map",
+     "type": "grand",
+     "direction": "Beyond the known map",
+     "prompt": "Grand cinematic orchestral finale, beyond the known map in The Unmoored Gate, swelling brass and choir, wide and vast, 70 bpm, loopable"
+    },
+    "reach_the_outer_gate_155": {
+     "scene": "Reach the Outer Gate",
+     "type": "tension",
+     "direction": "Reach the Outer Gate",
+     "prompt": "Cinematic tension, reach the outer gate in The Unmoored Gate, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "restore_the_three_anchors_155": {
+     "scene": "Restore the Three Anchors",
+     "type": "mystery",
+     "direction": "Restore the Three Anchors",
+     "prompt": "Mysterious cinematic exploration music, restore the three anchors in The Unmoored Gate, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "discover_the_original_inscri_155": {
+     "scene": "Discover the Original Inscription",
+     "type": "mystery",
+     "direction": "Discover the Original Inscription",
+     "prompt": "Mysterious cinematic exploration music, discover the original inscription in The Unmoored Gate, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_gate_155": {
+     "scene": "Enter the Gate",
+     "type": "tension",
+     "direction": "Enter the Gate",
+     "prompt": "Cinematic tension, enter the gate in The Unmoored Gate, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "find_vael_155": {
+     "scene": "Find Vael",
+     "type": "mystery",
+     "direction": "Find Vael",
+     "prompt": "Mysterious cinematic exploration music, find vael in The Unmoored Gate, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_unmoored_guardian_155": {
+     "scene": "The Unmoored Guardian",
+     "type": "boss",
+     "direction": "The Unmoored Guardian",
+     "prompt": "Epic cinematic boss battle music, the unmoored guardian in The Unmoored Gate, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_truth_beneath_the_signal_155": {
+     "scene": "The Truth Beneath the Signal",
+     "type": "mystery",
+     "direction": "The Truth Beneath the Signal",
+     "prompt": "Mysterious cinematic exploration music, the truth beneath the signal in The Unmoored Gate, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_gate_remembers_155": {
+     "scene": "The Gate remembers",
+     "type": "emotional",
+     "direction": "The Gate remembers",
+     "prompt": "Restrained emotional cinematic underscore, the gate remembers in The Unmoored Gate, soft strings and piano, slow, loopable"
+    }
+   }
+  },
+  "156": {
+   "title": "The Origin Witness",
+   "cues": {
+    "seven_positions_156": {
+     "scene": "Seven positions",
+     "type": "mystery",
+     "direction": "Seven positions",
+     "prompt": "Mysterious cinematic exploration music, seven positions in The Origin Witness, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recover_the_two_testimonies_156": {
+     "scene": "Recover the Two Testimonies",
+     "type": "mystery",
+     "direction": "Recover the Two Testimonies",
+     "prompt": "Mysterious cinematic exploration music, recover the two testimonies in The Origin Witness, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "stabilize_the_six_independen_156": {
+     "scene": "Stabilize the Six Independent Fields",
+     "type": "mystery",
+     "direction": "Stabilize the Six Independent Fields",
+     "prompt": "Mysterious cinematic exploration music, stabilize the six independent fields in The Origin Witness, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "acknowledge_the_seventh_witn_156": {
+     "scene": "Acknowledge the Seventh Witness",
+     "type": "mystery",
+     "direction": "Acknowledge the Seventh Witness",
+     "prompt": "Mysterious cinematic exploration music, acknowledge the seventh witness in The Origin Witness, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_first_arrival_arch_156": {
+     "scene": "Enter the First Arrival Archive",
+     "type": "tension",
+     "direction": "Enter the First Arrival Archive",
+     "prompt": "Cinematic tension, enter the first arrival archive in The Origin Witness, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "defend_the_origin_archive_156": {
+     "scene": "Defend the Origin Archive",
+     "type": "action",
+     "direction": "Defend the Origin Archive",
+     "prompt": "Driving hybrid orchestral combat music, defend the origin archive in The Origin Witness, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_first_witness_guardian_156": {
+     "scene": "The First Witness Guardian",
+     "type": "boss",
+     "direction": "The First Witness Guardian",
+     "prompt": "Epic cinematic boss battle music, the first witness guardian in The Origin Witness, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "hear_the_origin_witness_156": {
+     "scene": "Hear the Origin Witness",
+     "type": "mystery",
+     "direction": "Hear the Origin Witness",
+     "prompt": "Mysterious cinematic exploration music, hear the origin witness in The Origin Witness, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_first_threshold_156": {
+     "scene": "The first threshold",
+     "type": "mystery",
+     "direction": "The first threshold",
+     "prompt": "Mysterious cinematic exploration music, the first threshold in The Origin Witness, glassy synth textures, low strings, slow, curious, loopable"
     }
    }
   },
