@@ -77,6 +77,12 @@ func setup(id: String, environment: Environment, is_winter: bool) -> void:
 			var cv: Variant = (sm as ShaderMaterial).get_shader_parameter("cover")
 			if cv != null:
 				_base.cover = float(cv)
+			var pa: Variant = (sm as ShaderMaterial).get_shader_parameter("pano_amt")
+			if pa != null:
+				_base.pano = float(pa)
+			var sa: Variant = (sm as ShaderMaterial).get_shader_parameter("star_amt")
+			if sa != null:
+				_base.stars = float(sa)
 	if sun == null and get_parent():
 		for c in get_parent().get_children():
 			if c is DirectionalLight3D:
@@ -309,7 +315,21 @@ func _sky(wind: Vector4) -> void:
 			(_sky_mat as ShaderMaterial).set_shader_parameter("zenith", top)
 			(_sky_mat as ShaderMaterial).set_shader_parameter("horizon", hor)
 			if _base.has("cover"):
-				(_sky_mat as ShaderMaterial).set_shader_parameter("cover", lerpf(float(_base.cover), 1.0, cloud))
+				# `cover` is the deck's threshold (lower = more cloud): it was pushed toward 1.0 by cloud, so the more
+				# overcast the weather the fewer clouds drawn (Dec 26 fix; his guide: "raise cloud_coverage to thicken")
+				(_sky_mat as ShaderMaterial).set_shader_parameter("cover", lerpf(float(_base.cover), 0.12, cloud))
+			# the owner's sky dome (street_slice.gd day_sky): the deck darker as the weather turns (his preset "dark":
+			# clear 0.1, rain 0.62, storm 0.84), pushed by the wind, lit by the lightning; the stars go behind the cloud
+			var sm := _sky_mat as ShaderMaterial
+			if sm.get_shader_parameter("cloud_darkness") != null:
+				sm.set_shader_parameter("cloud_darkness", clampf(0.1 + cloud * 0.35 + wet * 0.45 + float(shown.bolt) * 0.15, 0.0, 0.9))
+				sm.set_shader_parameter("wind_vel", Vector2(wind.x, wind.y) * float(current.get("wind", 2.0)) * (0.6 + wind.w * 0.6) * 0.0015)
+				sm.set_shader_parameter("lightning_flash", _flash_on())
+				# the photographed fair-weather sky gives way to the weather's own deck as the cloud builds
+				if _base.has("pano"):
+					sm.set_shader_parameter("pano_amt", float(_base.pano) * clampf(1.0 - (cloud - 0.2) * 1.4, 0.0, 1.0))
+				if _base.has("stars"):
+					sm.set_shader_parameter("star_amt", float(_base.stars) * clampf(1.0 - cloud * 1.1, 0.0, 1.0))
 	env.fog_enabled = bool(_base.fog_on) or fog > 0.02
 	env.fog_light_color = tint
 	env.fog_density = float(_base.fog_d) + fog * fog * 0.022 + float(shown.rain) * 0.002 + cloud * 0.0008

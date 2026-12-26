@@ -1326,11 +1326,6 @@ func _environment() -> void:
 		sun.light_energy = 0.22
 		sun.rotation_degrees = Vector3(-38.0, 120.0, 0.0)
 		sun.light_volumetric_fog_energy = 0.3
-		sky_mat.sky_top_color = Color(0.02, 0.025, 0.06)
-		sky_mat.sky_horizon_color = Color(0.22, 0.12, 0.28)
-		sky_mat.ground_horizon_color = Color(0.12, 0.08, 0.14)
-		sky_mat.ground_bottom_color = Color(0.02, 0.02, 0.03)
-		sky_mat.sun_angle_max = 2.0
 		# the owner's references are a lit night: a violet-cyan city bounce, not crushed darks (AGENTS: Neon City's
 		# cyberpunk comes from colour), so the ambient is a fixed colour at full energy and the moon is stronger
 		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -1350,6 +1345,14 @@ func _environment() -> void:
 		NightFX.grade(env, sun, sky, style == "neon")
 		# the wet walks and road mirror the lit city, not the dark sky (baked once, like the day probe)
 		_day_probe()
+	# the sun and moon carry on moving through the hour (world/day_cycle.gd, his cycle math)
+	var cyc := preload("res://scripts/world/day_cycle.gd").new()
+	cyc.name = "DayCycle"
+	add_child(cyc)
+	var hr := float(Time.get_datetime_dict_from_system().hour) + float(Time.get_datetime_dict_from_system().minute) / 60.0
+	if OS.get_environment("CITY_HOUR") != "":
+		hr = float(OS.get_environment("CITY_HOUR"))
+	cyc.setup(sun, sky.sky_material as ShaderMaterial, hr)
 
 ## the day sky over Nexus City: a deep zenith blue to a pale horizon, white cumulus drifting slowly (two fbm octave
 ## sets, lit on the sun side), the sun disc. Cheap: a few noise taps per sky pixel, and the radiance map is small.
@@ -1378,6 +1381,7 @@ func _calibrate_day(env: Environment, sun: DirectionalLight3D, sky: Sky) -> void
 	env.fog_light_color = Color(0.74, 0.8, 0.88)
 	env.fog_sun_scatter = 0.25
 	env.fog_aerial_perspective = 0.5
+	env.fog_sky_affect = 0.3          # the sky keeps its own clouds; the weather adds to this (region_weather.gd)
 	env.glow_enabled = true
 	env.glow_hdr_threshold = 1.3
 	env.glow_intensity = 0.35
@@ -1395,6 +1399,14 @@ uniform vec3 zenith : source_color = vec3(0.13, 0.34, 0.72);
 uniform vec3 horizon : source_color = vec3(0.62, 0.78, 0.95);
 uniform vec3 ground : source_color = vec3(0.30, 0.31, 0.33);
 uniform float cover = 0.48;
+// the owner's sky dome (Dec 25 weather & day/night guide, his uniform names): at dusk the stars fading in (the night
+// itself has night_fx.gd's moon sky), two cloud layers drifting with the wind at different speeds (parallax), darker under weather, the
+// lightning lighting the deck from inside (world/region_weather.gd and world/day_cycle.gd drive them)
+uniform float is_night = 0.0;
+uniform float star_amt = 0.0;
+uniform float cloud_darkness = 0.1;
+uniform vec2 wind_vel = vec2(0.004, 0.002);
+uniform float lightning_flash = 0.0;
 // the photographed sky under the painted one (vfx/hdri_sky.gd, Dec 6), turned so its sun sits on LIGHT0
 uniform sampler2D pano : filter_linear, repeat_enable;
 uniform float pano_amt = 0.0;
@@ -1412,15 +1424,36 @@ void sky() {
 		vec3 c = mix(zenith, horizon, t);
 		vec3 sd = LIGHT0_DIRECTION;
 		float sun = max(dot(d, sd), 0.0);
-		c += LIGHT0_COLOR * (pow(sun, 900.0) * 30.0 + pow(sun, 8.0) * 0.18);
-		// clouds on a plane above: denser toward the horizon, thinned overhead
-		vec2 uv = d.xz / (d.y + 0.12) * 1.6 + vec2(TIME * 0.004, TIME * 0.002);
+		if (is_night > 0.5) {
+			// the moon: a pale disc with a soft halo where the night light comes from
+			c += vec3(0.85, 0.9, 1.0) * (smoothstep(0.99955, 0.99975, sun) * 3.0 + pow(sun, 60.0) * 0.12);
+		} else {
+			c += LIGHT0_COLOR * (pow(sun, 900.0) * 30.0 + pow(sun, 8.0) * 0.18);
+		}
+		// the stars: a hashed field on the dome, twinkling, gone toward the horizon haze
+		if (star_amt > 0.0) {
+			vec2 sp = vec2(atan(d.x, d.z) * 180.0, d.y * 260.0);
+			vec2 cell = floor(sp);
+			float hs = h(cell);
+			float st = step(0.985, hs) * smoothstep(0.55, 0.0, length(fract(sp) - 0.5) * 2.2);
+			st *= 0.6 + 0.4 * sin(TIME * (1.0 + hs * 3.0) + hs * 40.0);
+			c += vec3(st) * star_amt * smoothstep(0.05, 0.3, d.y) * 1.4;
+		}
+		// two cloud layers on planes above (his "two parallax layers"): the low one faster with the wind, denser toward
+		// the horizon, darker under weather; the lightning lights them from inside
+		vec2 base = d.xz / (d.y + 0.12);
+		vec2 uv = base * 1.6 + wind_vel * TIME;
+		vec2 uv2 = base * 0.85 + wind_vel * TIME * 0.45 + vec2(31.7, 11.3);
 		float cl = smoothstep(cover, cover + 0.22, fbm(uv));
+		float cl2 = smoothstep(cover + 0.08, cover + 0.34, fbm(uv2)) * 0.7;
 		float shade = fbm(uv + sd.xz * 0.25);
-		vec3 cc = mix(vec3(1.0), vec3(0.72, 0.76, 0.84), clamp((shade - cl * 0.4) * 1.2, 0.0, 1.0));
-		cl *= smoothstep(0.0, 0.08, d.y);
-		vec3 painted = mix(c, cc * (1.0 + 0.25 * sun), cl * 0.9);
-		if (pano_amt > 0.0) {
+		vec3 lit = mix(vec3(1.0), vec3(0.72, 0.76, 0.84), clamp((shade - cl * 0.4) * 1.2, 0.0, 1.0));
+		lit = mix(lit, vec3(0.32, 0.34, 0.38), cloud_darkness);
+		if (is_night > 0.5) { lit = lit * 0.08 + horizon * 0.25; }
+		vec3 cc = lit + vec3(0.7, 0.75, 1.0) * lightning_flash * 1.6;
+		float deck = max(cl, cl2) * smoothstep(0.0, 0.08, d.y);
+		vec3 painted = mix(c, cc * (1.0 + 0.25 * sun * (1.0 - is_night)), deck * 0.9);
+		if (pano_amt > 0.0 && is_night < 0.5) {
 			float rot = pano_sun_u - (atan(sd.x, -sd.z) / 6.2831853 + 0.5);
 			vec2 pu = vec2(fract(atan(d.x, -d.z) / 6.2831853 + 0.5 + rot), acos(clamp(d.y, -1.0, 1.0)) / 3.14159265);
 			vec3 pc = min(texture(pano, pu).rgb * pano_gain, vec3(8.0));
@@ -1432,6 +1465,17 @@ void sky() {
 """
 	var m := ShaderMaterial.new()
 	m.shader = sh
+	# set, not left at the shader's defaults: an unset parameter reads back null, and region_weather.gd only drives the
+	# ones it can read (Dec 26: the weather never reached the cloud deck)
+	m.set_shader_parameter("zenith", Color(0.13, 0.34, 0.72))
+	m.set_shader_parameter("horizon", Color(0.62, 0.78, 0.95))
+	m.set_shader_parameter("cover", 0.48)
+	m.set_shader_parameter("is_night", 0.0)
+	m.set_shader_parameter("star_amt", 0.0)
+	m.set_shader_parameter("cloud_darkness", 0.1)
+	m.set_shader_parameter("wind_vel", Vector2(0.004, 0.002))
+	m.set_shader_parameter("lightning_flash", 0.0)
+	m.set_shader_parameter("pano_amt", 0.0)
 	var Hdri := preload("res://scripts/vfx/hdri_sky.gd")
 	var pn := "kloofendal_48d_partly_cloudy_puresky"
 	var pt: Texture2D = Hdri.texture(pn) if OS.get_environment("NOHDRI") != "1" else null
@@ -1861,14 +1905,14 @@ func _splashes(rate: float) -> void:
 		return
 	if _splash == null:
 		_splash = GPUParticles3D.new()
-		_splash.amount = 900
+		_splash.amount = 420
 		_splash.lifetime = 0.45
 		_splash.local_coords = false
 		_splash.fixed_fps = 30
 		_splash.visibility_aabb = AABB(Vector3(-26, -1, -26), Vector3(52, 3, 52))
 		var pm := ParticleProcessMaterial.new()
 		pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-		pm.emission_box_extents = Vector3(18, 0.0, 18)
+		pm.emission_box_extents = Vector3(9, 0.0, 9)        # near only: far rings blur into a white wash
 		pm.gravity = Vector3.ZERO
 		pm.initial_velocity_min = 0.0
 		pm.initial_velocity_max = 0.0
@@ -1878,10 +1922,10 @@ func _splashes(rate: float) -> void:
 		var ct := CurveTexture.new()
 		ct.curve = grow
 		pm.scale_curve = ct
-		pm.scale_min = 0.18
-		pm.scale_max = 0.32
+		pm.scale_min = 0.1
+		pm.scale_max = 0.2
 		var fade := Gradient.new()
-		fade.set_color(0, Color(1, 1, 1, 0.55))
+		fade.set_color(0, Color(1, 1, 1, 0.3))
 		fade.set_color(1, Color(1, 1, 1, 0.0))
 		var gt := GradientTexture1D.new()
 		gt.gradient = fade
@@ -1915,7 +1959,7 @@ func _splashes(rate: float) -> void:
 	if c:
 		var f := -c.global_basis.z
 		f.y = 0.0
-		var at := c.global_position + (f.normalized() * 10.0 if f.length() > 0.01 else Vector3.ZERO)
+		var at := c.global_position + (f.normalized() * 6.0 if f.length() > 0.01 else Vector3.ZERO)
 		_splash.global_position = Vector3(at.x, floor_y_at(at) + 0.03, at.z)
 
 func floor_y_at(_p: Vector3) -> float:

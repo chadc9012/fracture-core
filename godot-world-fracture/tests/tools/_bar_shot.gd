@@ -33,13 +33,19 @@ func _process(_d: float) -> void:
 		var fwd := Vector3(sin(yaw), 0, cos(yaw))
 		var at := Vector3(float(OS.get_environment("X")) if OS.get_environment("X") != "" else 1.6, 1.9, -40.0)
 		_at = at
-		_look = at + fwd * 50.0 + Vector3(0, 4.0, 0)
+		_look = at + fwd * 50.0 + Vector3(0, float(OS.get_environment("LOOK_UP")) if OS.get_environment("LOOK_UP") != "" else 4.0, 0)
 	if _n >= 40 and OS.get_environment("ROAD_SNOW") != "":
 		_main.street.road_snow = float(OS.get_environment("ROAD_SNOW"))
 	if _n >= 40 and _cam:
 		_cam.global_position = _at
 		_cam.look_at(_look)
 	if _n == 69 and OS.get_environment("DEBUG") != "":
+		var env: Environment = _main.street.get_viewport().world_3d.environment if _main.street.get_viewport().world_3d.environment else null
+		for we in _main.street.find_children("*", "WorldEnvironment", true, false):
+			env = (we as WorldEnvironment).environment
+		if env:
+			var skm = env.sky.sky_material if env.sky else null
+			print("SKYDBG fog_mode=", env.fog_mode, " dens=", env.fog_density, " sky_aff=", env.fog_sky_affect, " cover=", skm.get_shader_parameter("cover") if skm is ShaderMaterial else "-", " pano=", skm.get_shader_parameter("pano_amt") if skm is ShaderMaterial else "-", " dark=", skm.get_shader_parameter("cloud_darkness") if skm is ShaderMaterial else "-")
 		var rm: ShaderMaterial = _main.street._road_mat
 		print("ROADDBG snow=", rm.get_shader_parameter("snow_amount"), " rain=", rm.get_shader_parameter("rain_rate"), " road_snow=", _main.street.road_snow, " weather=", _main.street.weather)
 		for mi in _main.street.find_children("*", "MeshInstance3D", true, false):
