@@ -656,8 +656,42 @@ func restyle(saved: Dictionary, armour_style := "") -> void:
 		if gp.get("player") == self and gp.has_method("remount"):
 			gp.remount()
 
+## First-person on foot (owner's spec, Dec 25: a first-person controller, Destiny's own view): the camera sits at the eyes
+## and turns with the look, the body is hidden from it (it still casts its shadow) and the gun in the hands stays in view.
+## Settings "First-person view on foot", F5 switches. The third-person camera comes back as it was.
+const FP_LAYER := 1 << 18          # the body's meshes go here while first-person; the camera leaves the layer out
+var first_person := false
+var _fp_sweep := 0
+func set_first_person(on: bool) -> void:
+	first_person = on
+	_fp_layers()
+	if cam:
+		cam.cull_mask = (0xFFFFF & ~FP_LAYER) if on else 0xFFFFF
+		_cam_len = -1.0
+
+## every mesh of the body onto the hidden layer (or back), except the gun in the hands (gunplay marks it fp_keep)
+func _fp_layers() -> void:
+	if rig == null:
+		return
+	for g in rig.find_children("*", "GeometryInstance3D", true, false):
+		var keep := false
+		var n: Node = g
+		while n != null and n != rig:
+			if n.has_meta("fp_keep"):
+				keep = true
+				break
+			n = n.get_parent()
+		var gi := g as GeometryInstance3D
+		gi.layers = (gi.layers | FP_LAYER) & ~1 if first_person and not keep else (gi.layers | 1) & ~FP_LAYER
+
+func _unhandled_key_input(e: InputEvent) -> void:
+	if cam and e is InputEventKey and (e as InputEventKey).pressed and not (e as InputEventKey).echo and (e as InputEventKey).keycode == KEY_F5:
+		set_first_person(not first_person)
+		load("res://scripts/front/settings_store.gd").set_value("first_person", first_person)
+
 func attach_camera(c: Camera3D) -> void:
 	cam = c
+	first_person = bool(load("res://scripts/front/settings_store.gd").get_value("first_person"))
 	parkour = true
 	_fov_applied = 0.0     # the kick lives on the camera it was put on; a new camera starts clean
 	fov_by_gun = false
@@ -665,6 +699,7 @@ func attach_camera(c: Camera3D) -> void:
 	add_to_group("operator_body")    # the character menu (front/character_menu.gd) re-dresses the player's own body
 	cam_yaw = heading + PI    # behind the body
 	_place_camera(1.0)
+	set_first_person(first_person)
 
 ## `move`: x right / y forward on the screen, relative to the camera; `look`: drag in px; `crouch` the crouch input
 ## (held or toggled by the controls — touch_controls.gd `crouch`)
@@ -1148,6 +1183,9 @@ func _place_camera(dt: float) -> void:
 		dist = lerpf(_hand_dist, cam_dist, e)
 	_last_pivot = pivot
 	_last_dist = dist
+	if first_person:
+		_place_eyes(dt)
+		return
 	var pitch := clampf(cam_pitch + recoil, -0.9, 0.6)
 	var back := Vector3(sin(cam_yaw) * cos(pitch), -sin(pitch), cos(cam_yaw) * cos(pitch))
 	var side := Vector3(cos(cam_yaw), 0, -sin(cam_yaw)) * CAM_SIDE
@@ -1182,6 +1220,30 @@ func _place_camera(dt: float) -> void:
 		_shake_t += maxf(dt, 0.016)
 		var s := shake * shake
 		cam.position += cam.global_transform.basis * Vector3(sin(_shake_t * 61.0) * 0.18, cos(_shake_t * 53.0) * 0.14, 0.0) * s
+		cam.rotate_object_local(Vector3(0, 0, 1), sin(_shake_t * 47.0) * 0.035 * s)
+		cam.rotate_object_local(Vector3(1, 0, 0), cos(_shake_t * 39.0) * 0.02 * s)
+		shake = maxf(0.0, shake - (2.2 * dt if dt < 1.0 else shake))
+
+## the first-person camera: at the eyes (lower in a crouch or a slide), a little bob with the stride, turned by the look and
+## kicked by the recoil and the landing spring; the shake rides on top as in third person
+var _bob_t := 0.0
+func _place_eyes(dt: float) -> void:
+	_fp_sweep += 1
+	if _fp_sweep % 30 == 0:
+		_fp_layers()      # a gun swap or a re-dress brings new meshes
+	var flat := Vector2(velocity.x, velocity.z).length()
+	_bob_t += minf(dt, 0.1) * flat * 1.6 if grounded else 0.0
+	var bob := Vector3(cos(_bob_t * 0.5) * 0.025, absf(sin(_bob_t)) * 0.035, 0.0) * clampf(flat / 6.0, 0.0, 1.0)
+	var at := position + Vector3(0, EYE - 0.55 * _crouch_k + _dip, 0)
+	var yaw_b := Basis(Vector3.UP, cam_yaw)
+	cam.position = at + yaw_b * bob + yaw_b * Vector3(0, 0, -0.12)
+	cam.rotation = Vector3(clampf(cam_pitch + recoil, -1.3, 1.3), cam_yaw, 0.0)
+	if absf(_vk_roll) > 0.0002:
+		cam.rotate_object_local(Vector3(0, 0, 1), _vk_roll)
+		_vk_roll *= exp(-16.0 * minf(dt, 0.1))
+	if shake > 0.001:
+		_shake_t += maxf(dt, 0.016)
+		var s := shake * shake
 		cam.rotate_object_local(Vector3(0, 0, 1), sin(_shake_t * 47.0) * 0.035 * s)
 		cam.rotate_object_local(Vector3(1, 0, 0), cos(_shake_t * 39.0) * 0.02 * s)
 		shake = maxf(0.0, shake - (2.2 * dt if dt < 1.0 else shake))

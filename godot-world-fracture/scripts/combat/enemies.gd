@@ -283,6 +283,12 @@ func spawn(type: String, at: Vector3, beat: Array = [], team := -1) -> Enemy:
 	if e.target.shield_max > 0.0:
 		_shield_n += 1    # (its own count, not the shared rng: the fights' rolls stay as they were)
 		e.target.shield_element = String(e.def.get("shield_el", SHIELD_ELEMENTS[(_shield_n + absi(String(type).hash())) % SHIELD_ELEMENTS.size()]))
+		# the shell that lights up where a shot strikes it (the owner's Fresnel shield, vfx/energy_shield.gd)
+		if e.mover:
+			var sz: Vector3 = e.target.box.size
+			var shell: MeshInstance3D = preload("res://scripts/vfx/energy_shield.gd").make(sz, Weapons.element_of(e.target.shield_element).color)
+			e.mover.add_child(shell)
+			e.target.set_meta("shield_fx", shell)
 	# what it bleeds (gunplay.spark): machines coolant, people red
 	e.target.set_meta("blood", Color(0.2, 0.9, 1.0) if type in ["drone", "sentinel", "turret"] else Color(0.85, 0.1, 0.08))
 	if e.def.has("outfit"):

@@ -123,6 +123,7 @@ func _ready() -> void:
 	iap = IAP.get_for(get_tree())
 	iap.changed.connect(_on_iap)
 	_build_ui()
+	_build_tip()
 	_build_stage()
 	show_tab("CHARACTER")
 	var online: bool = load("res://scripts/front/pause_menu.gd").is_online(get_tree())
@@ -367,7 +368,82 @@ func _dress_model() -> void:
 	if not civ and _model.rig:
 		OutfitLook.apply(_model.rig, Gear.outfit(str(gear.get("outfit", ""))))
 
+## the item tooltip (owner's spec, Dec 25: "Make the tooltip follow the mouse cursor with a slight offset and stay clamped
+## inside the viewport"): the piece's name, its rarity in its colour, power, slot and element, and each perk with what it
+## does; it never takes the mouse (MOUSE_FILTER_IGNORE)
+var tip: PanelContainer
+var _tip_text: RichTextLabel
+var tip_id := ""
+func _build_tip() -> void:
+	tip = PanelContainer.new()
+	tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tip.visible = false
+	tip.z_index = 50
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.04, 0.05, 0.07, 0.94)
+	sb.border_color = Color(0.6, 0.6, 0.65)
+	sb.set_border_width_all(1)
+	sb.border_width_top = 4
+	sb.set_corner_radius_all(3)
+	sb.content_margin_left = 12
+	sb.content_margin_right = 12
+	sb.content_margin_top = 8
+	sb.content_margin_bottom = 10
+	tip.add_theme_stylebox_override("panel", sb)
+	_tip_text = RichTextLabel.new()
+	_tip_text.bbcode_enabled = true
+	_tip_text.fit_content = true
+	_tip_text.scroll_active = false
+	_tip_text.custom_minimum_size = Vector2(280, 0)
+	_tip_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tip_text.add_theme_font_size_override("normal_font_size", 13)
+	_tip_text.add_theme_font_size_override("bold_font_size", 16)
+	tip.add_child(_tip_text)
+	add_child(tip)
+
+func show_tip(id: String) -> void:
+	var it := _item(id)
+	if it.is_empty() or tip == null:
+		return
+	tip_id = id
+	var rar := Gear.rarity_of(it)
+	var rc: Color = RARITY.get(rar, RARITY.common)
+	(tip.get_theme_stylebox("panel") as StyleBoxFlat).border_color = rc
+	var lines: PackedStringArray = []
+	lines.append("[b]%s[/b]" % String(it.name))
+	lines.append("[color=#%s]%s[/color]  ·  %s" % [rc.to_html(false), Gear.rarity_label(rar).to_upper(), String(Gear.SLOT_NAME.get(String(it.slot), String(it.slot)))])
+	lines.append("✦ %d power%s" % [int(it.get("power", 0)), ("  ·  " + String(it.get("element", "")).capitalize()) if String(it.get("element", "")) != "" and String(it.slot) in Gear.WEAPON_SLOTS else ""])
+	if String(it.slot) in ["primary", "secondary", "heavy"]:
+		for pk in Weapons.item_perks(String(it.id), Weapons.frame_for(it), rar.to_lower(), String(it.name)):
+			var info: Dictionary = Weapons.PERKS.get(String(pk), {})
+			lines.append("[color=#e8c45a]%s[/color] — %s" % [String(info.get("name", String(pk).capitalize())), String(info.get("text", ""))])
+	_tip_text.text = "\n".join(lines)
+	tip.visible = true
+	tip.reset_size()
+	_place_tip()
+
+func hide_tip() -> void:
+	tip_id = ""
+	if tip:
+		tip.visible = false
+
+## beside the cursor, a little down and right, kept inside the screen
+func _place_tip() -> void:
+	if tip == null or not tip.visible:
+		return
+	var vp := get_viewport()
+	var m := vp.get_mouse_position()
+	var size := tip.get_combined_minimum_size()
+	var view := vp.get_visible_rect().size
+	var at := m + Vector2(18, 18)
+	if at.x + size.x > view.x - 4.0:
+		at.x = m.x - size.x - 12.0
+	if at.y + size.y > view.y - 4.0:
+		at.y = view.y - size.y - 4.0
+	tip.position = Vector2(maxf(4.0, at.x), maxf(4.0, at.y))
+
 func _process(dt: float) -> void:
+	_place_tip()
 	if _model and not _drag:
 		_spin += dt * 0.3
 	if _model:
@@ -406,6 +482,7 @@ func show_tab(t: String) -> void:
 	_scroll.scroll_vertical = 0
 
 func _refresh() -> void:
+	hide_tip()
 	var level := Progression.level_for(int(profile.get("xp", 0)))
 	var frame := Catalog.find("frames", String(look.get("frame", "goliath")))
 	var name_s := String(look.get("name", "")).strip_edges()
@@ -1242,6 +1319,10 @@ func _card(it: Dictionary, act := Callable()) -> Button:
 	var tag := "EQUIPPED" if on else (String(Gear.SLOT_NAME[it.slot]) if tab != "CHARACTER" else Gear.rarity_label(rar))
 	b.text = "%s\n✦ %d%s\n%s%s" % [it.name, int(it.power), arrow, tag, "  · LOCKED" if bool(it.get("locked", false)) else ""]
 	_with_icon(b, sb, it, 44)
+	# the hover card with a mouse (owner's spec, Dec 25: name, rarity, power, perks, following the cursor)
+	var hid := String(it.id)
+	b.mouse_entered.connect(func() -> void: show_tip(hid))
+	b.mouse_exited.connect(func() -> void: hide_tip())
 	if act.is_valid():
 		b.pressed.connect(act)
 	else:

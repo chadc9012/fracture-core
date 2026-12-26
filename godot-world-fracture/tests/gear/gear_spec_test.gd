@@ -69,5 +69,30 @@ func _ready() -> void:
 	check("walking up to it, it drifts in and is picked up", got[0])
 	# --- the enemies' tell
 	check("a gunner's burst waits half a second behind a muzzle glint", is_equal_approx(Enemies.TELL_S, 0.5))
+	# --- first person: the camera at the eyes, the body off the camera's layers, the gun kept
+	var op: Node3D = preload("res://scripts/player/operator_player.gd").new()
+	add_child(op)
+	var c3 := Camera3D.new()
+	add_child(c3)
+	op.attach_camera(c3)
+	op.set_first_person(true)
+	op.cam_yaw = 0.0
+	op.cam_pitch = 0.2
+	op._place_camera(1.0)
+	var eye_y: float = op.position.y + 1.55
+	check("first person: the camera at the eyes (%.2f m up), looking where the look points" % c3.position.y, absf(c3.position.y - eye_y) < 0.1 and Vector2(c3.position.x - op.position.x, c3.position.z - op.position.z).length() < 0.3 and absf(c3.rotation.x - 0.2) < 0.01)
+	check("and the body is off its layers", (c3.cull_mask & op.FP_LAYER) == 0)
+	op.set_first_person(false)
+	op._place_camera(1.0)
+	check("third person again: the camera back behind", Vector2(c3.position.x - op.position.x, c3.position.z - op.position.z).length() > 1.0 and (c3.cull_mask & op.FP_LAYER) != 0)
+	# --- the energy shield: a hit lights it where it struck, then it fades back out
+	var sh: MeshInstance3D = preload("res://scripts/vfx/energy_shield.gd").make(Vector3(0.8, 1.8, 0.8), Color(0.4, 0.9, 1.0))
+	add_child(sh)
+	check("an enemy's shield shell is unseen until struck", not sh.visible)
+	sh.flash_at(Vector3(0.3, 1.2, 0.4), 0.7)
+	check("a hit lights it at the point struck", sh.visible and sh.mat.get_shader_parameter("hit_pos") == Vector3(0.3, 1.2, 0.4))
+	for i in 40:
+		sh._process(1.0 / 60.0)
+	check("and it fades back out", not sh.visible)
 	print("gear_spec: %d failed" % fails)
 	get_tree().quit(1 if fails > 0 else 0)

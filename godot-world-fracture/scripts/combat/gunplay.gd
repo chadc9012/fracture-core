@@ -364,6 +364,7 @@ func _mount() -> void:
 	# the bone's world scale is undone so the gun stays metric (OperatorModel.tsx attachWeapons)
 	var ws := _hand.global_transform.basis.get_scale().y
 	_held = Node3D.new()
+	_held.set_meta("fp_keep", true)    # the gun stays in a first-person view (operator_player.gd set_first_person)
 	_held.scale = Vector3.ONE / maxf(ws, 1e-4)
 	_held.rotation.y = PI
 	_hand.add_child(_held)
@@ -1161,6 +1162,8 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 			_element(hit_t, g, end)
 		if float(res.shield) > 0.0:
 			_shield_flash(hit_t, bool(res.broke))
+			if hit_t.has_meta("shield_fx") and is_instance_valid(hit_t.get_meta("shield_fx")):
+				hit_t.get_meta("shield_fx").flash_at(end, hit_t.shield / maxf(hit_t.shield_max, 0.001))
 			if bool(res.broke) and matched:
 				shield_burst(hit_t, g.element)
 		if cover:

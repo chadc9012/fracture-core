@@ -66,6 +66,15 @@ func _ready() -> void:
 	cine.button_pressed = bool(s.get("cinematic", true))
 	cine.toggled.connect(func(on: bool): Store.set_value("cinematic", on))
 	box.add_child(cine)
+	var fpv := CheckButton.new()
+	fpv.text = "First-person view on foot (F5 switches)"
+	fpv.button_pressed = bool(s.get("first_person", false))
+	fpv.toggled.connect(func(on: bool):
+		Store.set_value("first_person", on)
+		for op in get_tree().get_nodes_in_group("operator_body"):
+			if op.has_method("set_first_person"):
+				op.set_first_person(on))
+	box.add_child(fpv)
 	# screen orientation
 	box.add_child(_label("SCREEN"))
 	var orow := HBoxContainer.new()

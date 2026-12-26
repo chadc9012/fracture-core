@@ -76,6 +76,14 @@ func _ready() -> void:
 	m.picking = true
 	m._refresh()
 	check("a slot's bag pops up", m._picker.visible and m._picker.get_child_count() > 0)
+	# the hover card (owner's spec, Dec 25): name, rarity, power and perks by the cursor, inside the screen, never in the way
+	var tip_on := String(Gear.in_slot(m.gear, "primary")[0].id)
+	m.show_tip(tip_on)
+	check("a hovered piece's tooltip shows its name and its perks", m.tip.visible and m._tip_text.text.contains(String(m._item(tip_on).name)) and m._tip_text.text.contains(" — "))
+	var vr := m.get_viewport().get_visible_rect()
+	check("inside the screen, and the mouse goes through it", vr.encloses(Rect2(m.tip.position, m.tip.get_combined_minimum_size())) and m.tip.mouse_filter == Control.MOUSE_FILTER_IGNORE)
+	m.hide_tip()
+	check("and goes when the mouse leaves", not m.tip.visible)
 	m.inspect_id = String(Gear.in_slot(m.gear, "primary")[0].id)
 	m._refresh()
 	await get_tree().process_frame
