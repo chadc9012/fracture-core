@@ -97,7 +97,6 @@ var _cannon_held := false
 var _missiles := false
 var _f_was := false
 ## the hit marker over the crosshair (CoD / Fortnite style): white on a hit, yellow on a head, red on a kill
-var _hitmark: Control
 ## the kill confirm under the crosshair (feel.gd, CoD) and the super's moment (Destiny)
 var _confirm: Label
 var _confirm_t := 0.0
@@ -108,7 +107,6 @@ var _super_col := Color.WHITE
 const CONFIRM_S := 1.4
 const SUPER_S := 1.6
 var _hit_t := 0.0
-var _hit_col := Color.WHITE
 
 func cannon() -> bool:
 	return _cannon_held or (not touch_ui and fire)
@@ -212,14 +210,17 @@ func show_kit(list: Array) -> void:
 				BoardHud.tile(b, rr, b.get_meta("tile", {}), 0, "", ThemeDB.fallback_font))
 		b.queue_redraw()
 
-## the hit markers (Dec 3, "hitmarkers … better then call of duty"): every hit pops the X out and it settles back; a body
-## hit white, a shield hit blue, a headshot gold and heavier, a shield broken blue with a ring bursting out, a kill red,
-## bigger, held longer. A lesser mark never covers a greater one landed in the same instant (the killing shot's hit).
+## the hit markers (Dec 3, "hitmarkers … better then call of duty"; Dec 26 the owner's combat_feedback_hud.gd draws them):
+## a body hit white, a headshot red (his crit), a kill gold and bigger; a shield hit blue and a shield broken with a ring
+## bursting out (Dec 3's tiers, kept as a tint). A lesser mark never covers a greater one landed in the same instant.
 const HIT_RANK := { "hit": 0, "shield": 1, "head": 2, "break": 3, "kill": 4 }
-const HIT_DUR := { "hit": 0.16, "shield": 0.16, "head": 0.22, "break": 0.3, "kill": 0.34 }
-const HIT_COL := { "head": Color(1.0, 0.82, 0.2), "kill": Color(1.0, 0.22, 0.18), "shield": Color(0.55, 0.92, 1.0), "break": Color(0.62, 0.97, 1.0) }
+const HIT_DUR := { "hit": 0.15, "shield": 0.15, "head": 0.15, "break": 0.15, "kill": 0.24 }
+const SHIELD_TINT := Color(0.55, 0.92, 1.0)
 var _hit_kind := "hit"
-var _hit_dur := 0.16
+var _hit_dur := 0.15
+const DynCross := preload("res://scripts/player/dynamic_crosshair.gd")
+const Feedback := preload("res://scripts/player/combat_feedback_hud.gd")
+var feedback: Control
 
 func hit_marker(kind: String) -> void:
 	if not HIT_RANK.has(kind):
@@ -229,27 +230,33 @@ func hit_marker(kind: String) -> void:
 	_hit_kind = kind
 	_hit_dur = float(HIT_DUR[kind])
 	_hit_t = _hit_dur
-	_hit_col = HIT_COL.get(kind, Color.WHITE)
-	if _hitmark:
-		_hitmark.queue_redraw()
+	if feedback:
+		feedback.show_hit_marker(kind == "head" or kind == "break", kind == "kill",
+			SHIELD_TINT if kind == "shield" or kind == "break" else Color(0, 0, 0, 0), kind == "break")
 
-## damage direction (CoD): `rel` is the shooter's bearing from where the camera looks (rad, + to the left); a red arc on
-## a ring round the crosshair points at it and fades over HURT_DIR_S. Up to four at once; one from the same side refreshes.
-const HURT_DIR_S := 1.6
-var _hurt_dirs: Array = []    # {a, t, w}
-var _hurt_dir_node: Control
+## damage direction: the owner's pooled arcs on a ring round the crosshair, each pointing at the world spot the hit came
+## from (turning keeps it on the shooter). `damage_from` takes that spot; `hurt_from(rel)` (a bearing from where the
+## camera looks, + to the left) is turned into one 20 m out.
+func damage_from(world_pos: Vector3, damage := 10.0) -> void:
+	if feedback:
+		feedback.register_damage_from(world_pos, clampf(0.9 + damage * 0.01, 0.9, 1.3))
 
 func hurt_from(rel: float, damage := 10.0) -> void:
-	var w := clampf(0.35 + damage * 0.012, 0.35, 0.7)
-	for h in _hurt_dirs:
-		if absf(wrapf(float(h.a) - rel, -PI, PI)) < 0.35:
-			h.a = rel
-			h.t = HURT_DIR_S
-			h.w = maxf(float(h.w), w)
-			return
-	_hurt_dirs.append({ "a": rel, "t": HURT_DIR_S, "w": w })
-	if _hurt_dirs.size() > 4:
-		_hurt_dirs.pop_front()
+	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
+	if cam == null:
+		return
+	var f := -cam.global_transform.basis.z
+	f.y = 0.0
+	f = f.normalized().rotated(Vector3.UP, rel) if f.length() > 0.001 else Vector3.FORWARD
+	damage_from(cam.global_position + f * 20.0, damage)
+
+## the gun's feel feeds the HUD each frame (gunplay.gd): the crosshair reads its spread and sights, the feedback the camera
+func feed_weapon(controller: Node, cam: Camera3D) -> void:
+	if crosshair and "weapon_controller" in crosshair:
+		crosshair.weapon_controller = controller
+		crosshair.camera = cam
+	if feedback:
+		feedback.camera = cam
 
 ## the GAS pedal held (driving)
 func gas() -> bool:
@@ -594,60 +601,17 @@ func open_map() -> void:
 
 ## crosshair, the weapon's name and its magazine
 func _hud() -> void:
-	var cross := Control.new()
+	# the owner's dynamic crosshair (Dec 26, dynamic_crosshair.gd): ticks spread with the gun's spread, faded down the sights
+	var cross: Control = DynCross.new()
 	cross.set_anchors_preset(Control.PRESET_CENTER)
-	cross.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cross.draw.connect(func():
-		var c := Color(1, 1, 1, 0.85)
-		for d in [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]:
-			cross.draw_line(d * 5.0, d * 14.0, c, 2.0)
-		cross.draw_circle(Vector2.ZERO, 1.6, c))
 	add_child(cross)
+	cross.build()
 	crosshair = cross
-	_hitmark = Control.new()
-	_hitmark.set_anchors_preset(Control.PRESET_CENTER)
-	_hitmark.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_hitmark.draw.connect(func():
-		if _hit_t <= 0.0:
-			return
-		var k := clampf(_hit_t / maxf(_hit_dur, 0.01), 0.0, 1.0)      # 1 → 0
-		var a := clampf(_hit_t / 0.1, 0.0, 1.0)
-		var c := Color(_hit_col.r, _hit_col.g, _hit_col.b, a)
-		var big: float = { "kill": 1.45, "break": 1.2, "head": 1.15 }.get(_hit_kind, 1.0)
-		var pop := 1.0 + 0.45 * pow(k, 6.0)     # out on the hit, settled within a tenth of a second
-		var w: float = { "kill": 3.4, "head": 3.0, "break": 3.0 }.get(_hit_kind, 2.6)
-		var i0 := 7.0 * big * pop
-		var i1 := 17.0 * big * pop
-		for d in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
-			var dn: Vector2 = d.normalized()
-			_hitmark.draw_line(dn * i0, dn * i1, Color(0, 0, 0, a * 0.55), w + 2.2)
-			_hitmark.draw_line(dn * i0, dn * i1, c, w)
-		if _hit_kind == "break":
-			# the shield gone: a ring bursting out from the mark
-			var r := lerpf(14.0, 34.0, 1.0 - k)
-			_hitmark.draw_arc(Vector2.ZERO, r, 0.0, TAU, 40, Color(0, 0, 0, 0.45 * k), 5.0, true)
-			_hitmark.draw_arc(Vector2.ZERO, r, 0.0, TAU, 40, Color(c.r, c.g, c.b, k), 3.0, true))
-	add_child(_hitmark)
-	# the damage-direction ring (hurt_from): drawn round the crosshair, under the mark
-	_hurt_dir_node = Control.new()
-	_hurt_dir_node.set_anchors_preset(Control.PRESET_CENTER)
-	_hurt_dir_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_hurt_dir_node.draw.connect(func():
-		var r := clampf(minf(size.x, size.y) * 0.17, 90.0, 170.0)
-		for h in _hurt_dirs:
-			var f := clampf(float(h.t) / HURT_DIR_S, 0.0, 1.0)
-			var al := 0.85 * minf(1.0, f * 2.5)
-			# screen angle clockwise from up: a shooter to the left (+rel) draws on the left
-			var mid := -float(h.a) - PI * 0.5
-			var half := float(h.w) * 0.5
-			_hurt_dir_node.draw_arc(Vector2.ZERO, r, mid - half, mid + half, 24, Color(0, 0, 0, al * 0.5), 12.0, true)
-			_hurt_dir_node.draw_arc(Vector2.ZERO, r, mid - half, mid + half, 24, Color(1.0, 0.16, 0.12, al), 8.0, true)
-			var tip := Vector2(cos(mid), sin(mid)) * (r + 14.0)
-			var side := Vector2(-sin(mid), cos(mid)) * 9.0
-			var back := Vector2(cos(mid), sin(mid)) * (r + 2.0)
-			_hurt_dir_node.draw_colored_polygon(PackedVector2Array([tip, back + side, back - side]), Color(1.0, 0.16, 0.12, al)))
-	add_child(_hurt_dir_node)
-	move_child(_hurt_dir_node, _hitmark.get_index())
+	# the owner's combat feedback (Dec 26, combat_feedback_hud.gd): the hit marker over the crosshair and the damage arcs
+	feedback = Feedback.new()
+	feedback.set_anchors_preset(Control.PRESET_CENTER)
+	add_child(feedback)
+	feedback.build()
 	# the perk buffs running on the drawn gun, under the weapon card (weapons.gd Gun.active_buffs; show_buffs)
 	buffs = Label.new()
 	buffs.set_anchors_preset(Control.PRESET_TOP_LEFT)
@@ -1180,17 +1144,6 @@ func _process(_dt: float) -> void:
 			_wheel.open_on(g)
 	if _hit_t > 0.0:
 		_hit_t -= _dt
-		if _hitmark:
-			_hitmark.queue_redraw()
-	if not _hurt_dirs.is_empty():
-		var keep: Array = []
-		for h in _hurt_dirs:
-			h.t = float(h.t) - _dt
-			if float(h.t) > 0.0:
-				keep.append(h)
-		_hurt_dirs = keep
-		if _hurt_dir_node:
-			_hurt_dir_node.queue_redraw()
 	if _confirm and _confirm_t > 0.0:
 		_confirm_t -= _dt
 		_confirm.modulate.a = clampf(_confirm_t / 0.35, 0.0, 1.0)

@@ -22,6 +22,9 @@ const Gear := preload("res://scripts/gear/gear_store.gd")
 const Gunsmith := preload("res://scripts/gear/gunsmith.gd")
 const Feel := preload("res://scripts/combat/feel.gd")
 const AimAssist := preload("res://scripts/combat/aim_assist.gd")
+## the owner's ADS & recoil controller (Dec 26, ads_recoil_controller.gd): each weapon's learnable recoil pattern, the
+## spring back once the trigger rests, the spread's bloom, the sights' slower look; `recoil_ctl` is it
+const AdsRecoil := preload("res://scripts/combat/ads_recoil_controller.gd")
 ## Tracer's mark: a marked Target takes this much more from every bolt and grenade
 const MARK_MULT := 1.33
 const MODELS := "res://models/weapons/"
@@ -302,6 +305,10 @@ func setup(p: Node3D, boxes: Array[AABB]) -> void:
 	ordnance.shake = func(a: float) -> void:
 		if player and player.has_method("add_shake"):
 			player.add_shake(a)
+	recoil_ctl = AdsRecoil.new()
+	recoil_ctl.ads_source = self
+	recoil_ctl.drive_camera = false
+	add_child(recoil_ctl)
 	hit.connect(_hit_feedback)
 	killed.connect(func(t: Target) -> void:
 		if not (t.has_meta("cover_box") or t.has_meta("prop")):
@@ -954,6 +961,39 @@ func _step_ads(dt: float, cam: Camera3D) -> void:
 			kick = float(player.fov_kick)
 		cam.fov = lerpf(_base_fov, _base_fov * float(g.def().get("zoom", 0.8)), ads) + kick
 
+var recoil_ctl: Node3D
+var _recoil_frame := ""
+var _recoil_yaw_applied := 0.0
+
+## the owner's controller each frame: the drawn gun's pattern loaded when it changes; its recoil added to the mover's
+## pitch (`recoil`, an offset over the player's own aim) and yaw (by the change, so it springs back too); the look
+## slowed down the sights; the HUD fed (the crosshair reads the spread, the hit feedback the camera)
+func _step_recoil(dt: float, cam: Camera3D) -> void:
+	if recoil_ctl == null:
+		return
+	var g: Weapons.Gun = gun()
+	var key := g.frame + "/" + g.arch
+	if key != _recoil_frame:
+		_recoil_frame = key
+		var d: Dictionary = g.def()
+		# the gun's own cone (its shots' spread is a normal spread of `spread` rad: ~2 sigma holds most of them)
+		var hip := rad_to_deg(float(d.spread) * 2.0)
+		recoil_ctl.configure(g.frame, hip, hip * float(d.ads_spread))
+	recoil_ctl.step(dt)
+	if player:
+		var cur: Vector2 = recoil_ctl._current_recoil
+		if "recoil" in player:
+			player.recoil = deg_to_rad(cur.y)
+		if "cam_yaw" in player:
+			var y := deg_to_rad(cur.x)
+			player.cam_yaw -= y - _recoil_yaw_applied     # + yaw is to the right; the mover's yaw turns left
+			_recoil_yaw_applied = y
+		if "ads_look" in player:
+			player.ads_look = recoil_ctl.get_look_sensitivity_multiplier()
+	var c := _controls()
+	if c and c.has_method("feed_weapon"):
+		c.feed_weapon(recoil_ctl, cam if cam and is_instance_valid(cam) else null)
+
 func step(dt: float, cam: Camera3D, trigger: bool, reload: bool, moving_speed: float) -> void:
 	warm += dt
 	# primary ammo never runs dry (Destiny): the bag holds at least a magazine behind the one loaded
@@ -963,6 +1003,7 @@ func step(dt: float, cam: Camera3D, trigger: bool, reload: bool, moving_speed: f
 	_step_bricks(dt)
 	_gun_kick = move_toward(_gun_kick, 0.0, dt * 9.0)
 	_step_ads(dt, cam)
+	_step_recoil(dt, cam)
 	if player and "armed_pose" in player:
 		player.armed_pose = not holstered
 	_assist(dt, cam, moving_speed)
@@ -1091,7 +1132,9 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 	spread *= lerpf(1.0, float(feats.get("ads_spread", 1.0)), ads)    # the Deadeye holds steadier down the sights
 	if player and bool(player.get("blind_fire")):
 		spread = spread * 2.5 + 0.03      # fired blind over the cover: wide
-	spread *= 1.0 + minf(gun().shot_i, 8) * 0.03 * (1.0 - float(d.get("stability", 50)) / 100.0)
+	# the string's bloom (the owner's controller): each shot opens the cone, it settles once the trigger rests
+	if recoil_ctl:
+		spread += deg_to_rad(recoil_ctl.bloom_deg()) * 0.5
 	var side := dir.cross(Vector3.UP).normalized()
 	var up := side.cross(dir)
 	dir = (dir + side * _rng.randfn(0.0, spread) + up * _rng.randfn(0.0, spread)).normalized()
@@ -1258,11 +1301,21 @@ var _sway_prev := Vector3.ZERO   # last frame's camera forward
 
 func _kick() -> void:
 	var g: Weapons.Gun = gun()
-	var k := Weapons.recoil_kick(g.frame, g.shot_i, ads > 0.5, g.stability_bonus(), g.arch)
-	if "crouched" in player and bool(player.crouched):
-		k *= 0.8
-	player.recoil = minf(player.recoil + k.y, 0.25)
-	player.cam_yaw += k.x * 0.6
+	# the camera's kick is the owner's controller's pattern (_step_recoil adds it to the aim); without one, the old kick
+	if recoil_ctl:
+		var before: Vector2 = recoil_ctl._target_recoil
+		recoil_ctl.register_shot()
+		# kept from before: crouched the kick is a fifth less (Dec 3), and a stability perk steadies it
+		var m := 1.0 - clampf(g.stability_bonus(), 0.0, 40.0) / 100.0
+		if "crouched" in player and bool(player.crouched):
+			m *= 0.8
+		recoil_ctl._target_recoil = before + (recoil_ctl._target_recoil - before) * m
+	else:
+		var k := Weapons.recoil_kick(g.frame, g.shot_i, ads > 0.5, g.stability_bonus(), g.arch)
+		if "crouched" in player and bool(player.crouched):
+			k *= 0.8
+		player.recoil = minf(player.recoil + k.y, 0.25)
+		player.cam_yaw += k.x * 0.6
 	var punch := float(GUN_PUNCH.get(g.frame, 0.5))
 	_gun_kick = minf(1.0, _gun_kick + punch)
 	if player.has_method("visual_kick"):

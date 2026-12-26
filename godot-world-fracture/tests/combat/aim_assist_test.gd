@@ -60,14 +60,7 @@ func _init() -> void:
 	_check("a fresh hit replaces a mark that is fading", c._hit_kind == "head")
 	c.hit_marker("nonsense")
 	_check("an unknown mark is a plain hit", c._hit_kind == "hit" or c._hit_kind == "head")
-	# --- damage direction: arcs stack up to four, the same side refreshes, they fade
-	c.hurt_from(0.0, 20.0)
-	c.hurt_from(0.1, 20.0)          # same side: refreshes, no new arc
-	c.hurt_from(PI * 0.5, 20.0)
-	c.hurt_from(PI, 20.0)
-	c.hurt_from(-PI * 0.5, 20.0)
-	c.hurt_from(2.4, 20.0)
-	_check("damage arcs: one per side, at most four", c._hurt_dirs.size() == 4, str(c._hurt_dirs.size()))
+	# --- damage direction: the owner's pooled arcs (combat_feedback_hud.gd) — tests/combat/owner_feel_test.gd
 	c.free()
 
 	print("Aim assist test: ", ok)

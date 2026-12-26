@@ -1060,7 +1060,11 @@ func _hit_operator(damage: float, src := Vector3.INF, melee := false, attacker: 
 	# where it came from (touch_controls.gd hurt_from): a red arc round the crosshair pointing at the shooter
 	if src != Vector3.INF and gunplay and gunplay.has_method("_controls"):
 		var cc: Node = gunplay._controls()
-		if cc and cc.has_method("hurt_from") and "cam_yaw" in player:
+		if cc and cc.has_method("damage_from"):
+			var to := src - player.position
+			if Vector2(to.x, to.z).length() > 0.3:
+				cc.damage_from(src, damage)       # the owner's arcs keep pointing at that spot as the camera turns
+		elif cc and cc.has_method("hurt_from") and "cam_yaw" in player:
 			var to := src - player.position
 			if Vector2(to.x, to.z).length() > 0.3:
 				cc.hurt_from(wrapf(atan2(-to.x, -to.z) - float(player.cam_yaw), -PI, PI), damage)

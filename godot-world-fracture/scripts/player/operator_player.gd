@@ -218,6 +218,8 @@ var _last_dist := 0.0
 var _punch := 0.0
 ## the aim assist's slowdown (gunplay.gd sets it each frame from aim_assist.gd; 1 = untouched) and this frame's look drag
 var look_scale := 1.0
+## the sights' slower look (the owner's ADS controller, set by gunplay each frame: 1.0 at the hip, 0.62 down the sights)
+var ads_look := 1.0
 ## a shot's camera roll (gunplay.gd visual kick): rad, eases back at once; never moves where the crosshair points
 var _vk_roll := 0.0
 
@@ -714,7 +716,7 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 	if parkour:
 		_gather_near()
 	# look
-	var sens := Settings.sensitivity() * look_scale
+	var sens := Settings.sensitivity() * look_scale * ads_look
 	look_in = look
 	cam_yaw -= look.x * 0.0045 * sens
 	cam_pitch = clampf(cam_pitch - look.y * 0.0035 * sens * (-1.0 if Settings.invert() else 1.0), -0.9, 0.45)
