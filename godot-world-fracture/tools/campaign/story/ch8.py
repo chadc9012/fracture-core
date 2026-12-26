@@ -76,7 +76,7 @@ MISSIONS = cole_lives_on_as([
     {"id": "95", "title": 'The Farther Reach', "region": 'Outer Expanse — The Farther Reach', "world": "shattered-reefs",
      "beat": "From the owner's script", "chapters": [
         {"id": "95A", "title": 'A Passage Beyond the Map', "location": 'OUTER EXPANSE — THE FARTHER REACH', "kind": "cutscene", "start": "sr-drift", "music": "a_passage_beyond_the_map", "open": R(95, "1", CONV6), "close": []},
-        {"id": "95B", "title": 'Gameplay Sequence', "location": 'OUTER EXPANSE — THE FARTHER REACH', "kind": "trace", "to": "sr-fracture", "label": 'Gameplay sequence', "music": "gameplay_sequence", "open": [], "close": []},
+        {"id": "95B", "title": 'Gameplay Sequence', "location": 'OUTER EXPANSE — THE FARTHER REACH', "kind": "trace", "to": "sr-fracture", "label": 'Cross the open ground to the first marker', "music": "gameplay_sequence", "open": [], "close": []},
         {"id": "95C", "title": 'Cross the Threshold', "location": 'OUTER EXPANSE — THE FARTHER REACH', "kind": "survive", "to": "sr-echo", "amount": 70, "label": 'Cross the threshold', "music": "cross_the_threshold", "open": [], "radio": R(95, "4", CONV6), "close": []},
         {"id": "95D", "title": 'Secure the Landing Structure', "location": 'OUTER EXPANSE — THE FARTHER REACH', "kind": "trace", "to": "sr-vault", "label": 'Secure the landing structure', "music": "secure_the_landing_structure", "open": [], "close": R(95, "5", CONV6)},
         {"id": "95E", "title": 'Restore the Navigation Platform', "location": 'OUTER EXPANSE — THE FARTHER REACH', "kind": "hack", "to": "sr-spire", "amount": 3, "label": 'Restore the navigation platform', "music": "restore_the_navigation_platf", "open": [], "close": []},
@@ -88,7 +88,7 @@ MISSIONS = cole_lives_on_as([
     {"id": "96", "title": 'The Silent Meridian', "region": 'The Farther Reach — Silent Meridian', "world": "shattered-reefs",
      "beat": "From the owner's script", "chapters": [
         {"id": "96A", "title": 'The Meridian Wakes', "location": 'THE FARTHER REACH — SILENT MERIDIAN', "kind": "cutscene", "start": "sr-drift", "music": "the_meridian_wakes", "open": R(96, "1", CONV6), "close": []},
-        {"id": "96B", "title": 'Gameplay Sequence', "location": 'THE FARTHER REACH — SILENT MERIDIAN', "kind": "trace", "to": "sr-fracture", "label": 'Gameplay sequence', "music": "gameplay_sequence", "open": [], "close": []},
+        {"id": "96B", "title": 'Gameplay Sequence', "location": 'THE FARTHER REACH — SILENT MERIDIAN', "kind": "trace", "to": "sr-fracture", "label": 'Follow the meridian line to the sealed gate', "music": "gameplay_sequence", "open": [], "close": []},
         {"id": "96C", "title": 'Enter the Meridian', "location": 'THE FARTHER REACH — SILENT MERIDIAN', "kind": "reach", "to": "sr-echo", "label": 'Enter the Meridian', "music": "enter_the_meridian", "open": [], "close": R(96, "4", CONV6)},
         {"id": "96D", "title": 'Find the Isolation Records', "location": 'THE FARTHER REACH — SILENT MERIDIAN', "kind": "trace", "to": "sr-vault", "label": 'Find the isolation records', "music": "find_the_isolation_records", "open": [], "close": R(96, "5", CONV6)},
         {"id": "96E", "title": 'Restore the Central Archive', "location": 'THE FARTHER REACH — SILENT MERIDIAN', "kind": "hack", "to": "sr-spire", "amount": 3, "label": 'Restore the central archive', "music": "restore_the_central_archive", "open": [], "close": []},
@@ -100,7 +100,7 @@ MISSIONS = cole_lives_on_as([
     {"id": "97", "title": 'The Unanswered Shore', "region": 'The Farther Reach — The Unanswered Shore', "world": "shattered-reefs",
      "beat": "From the owner's script", "chapters": [
         {"id": "97A", "title": 'The Shore Beyond Silence', "location": 'THE FARTHER REACH — THE UNANSWERED SHORE', "kind": "cutscene", "start": "sr-drift", "music": "the_shore_beyond_silence", "open": R(97, "1", CONV6), "close": []},
-        {"id": "97B", "title": 'Gameplay Sequence', "location": 'THE FARTHER REACH — THE UNANSWERED SHORE', "kind": "trace", "to": "sr-fracture", "label": 'Gameplay sequence', "music": "gameplay_sequence", "open": [], "close": []},
+        {"id": "97B", "title": 'Gameplay Sequence', "location": 'THE FARTHER REACH — THE UNANSWERED SHORE', "kind": "trace", "to": "sr-fracture", "label": 'Work along the shore to the first signal', "music": "gameplay_sequence", "open": [], "close": []},
         {"id": "97C", "title": 'Establish a Forward Position', "location": 'THE FARTHER REACH — THE UNANSWERED SHORE', "kind": "trace", "to": "sr-echo", "label": 'Establish a forward position', "music": "establish_a_forward_position", "open": [], "close": R(97, "4", CONV6)},
         {"id": "97D", "title": 'Locate the First Transmission Tower', "location": 'THE FARTHER REACH — THE UNANSWERED SHORE', "kind": "trace", "to": "sr-vault", "label": 'Locate the first transmission tower', "music": "locate_the_first_transmissio", "open": [], "close": R(97, "5", CONV6)},
         {"id": "97E", "title": 'Recover the Expedition Logs', "location": 'THE FARTHER REACH — THE UNANSWERED SHORE', "kind": "trace", "to": "sr-spire", "label": 'Recover the expedition logs', "music": "recover_the_expedition_logs", "open": [], "close": []},
@@ -112,7 +112,7 @@ MISSIONS = cole_lives_on_as([
     {"id": "98", "title": 'The Archive of First Contact', "region": 'The Farther Reach — Archive of First Contact', "world": "shattered-reefs",
      "beat": "From the owner's script", "chapters": [
         {"id": "98A", "title": 'The Library Beyond Time', "location": 'THE FARTHER REACH — ARCHIVE OF FIRST CONTACT', "kind": "cutscene", "start": "sr-drift", "music": "the_library_beyond_time", "open": R(98, "1", CONV6), "close": []},
-        {"id": "98B", "title": 'Gameplay Sequence', "location": 'THE FARTHER REACH — ARCHIVE OF FIRST CONTACT', "kind": "trace", "to": "sr-fracture", "label": 'Gameplay sequence', "music": "gameplay_sequence", "open": [], "close": []},
+        {"id": "98B", "title": 'Gameplay Sequence', "location": 'THE FARTHER REACH — ARCHIVE OF FIRST CONTACT', "kind": "trace", "to": "sr-fracture", "label": "Trace the archive's outer corridor", "music": "gameplay_sequence", "open": [], "close": []},
         {"id": "98C", "title": 'Enter the Central Archive', "location": 'THE FARTHER REACH — ARCHIVE OF FIRST CONTACT', "kind": "reach", "to": "sr-echo", "label": 'Enter the central archive', "music": "enter_the_central_archive", "open": [], "close": []},
         {"id": "98D", "title": 'Reconstruct the First-contact Sequence', "location": 'THE FARTHER REACH — ARCHIVE OF FIRST CONTACT', "kind": "hack", "to": "sr-vault", "amount": 3, "label": 'Reconstruct the first-contact sequence', "music": "reconstruct_the_first_contac", "open": [], "close": R(98, "5", CONV6)},
         {"id": "98E", "title": 'Open the Restricted Record Chamber', "location": 'THE FARTHER REACH — ARCHIVE OF FIRST CONTACT', "kind": "hack", "to": "sr-spire", "amount": 3, "label": 'Open the restricted record chamber', "music": "open_the_restricted_record_c", "open": [], "close": []},
@@ -124,7 +124,7 @@ MISSIONS = cole_lives_on_as([
     {"id": "99", "title": 'The Witness Gallery', "region": 'The Farther Reach — Witness Gallery', "world": "shattered-reefs",
      "beat": "From the owner's script", "chapters": [
         {"id": "99A", "title": 'The People Who Saw It', "location": 'THE FARTHER REACH — WITNESS GALLERY', "kind": "cutscene", "start": "sr-drift", "music": "the_people_who_saw_it", "open": R(99, "1", CONV6), "close": []},
-        {"id": "99B", "title": 'Gameplay Sequence', "location": 'THE FARTHER REACH — WITNESS GALLERY', "kind": "trace", "to": "sr-fracture", "label": 'Gameplay sequence', "music": "gameplay_sequence", "open": [], "close": []},
+        {"id": "99B", "title": 'Gameplay Sequence', "location": 'THE FARTHER REACH — WITNESS GALLERY', "kind": "trace", "to": "sr-fracture", "label": 'Cross the gallery floor to the witness chambers', "music": "gameplay_sequence", "open": [], "close": []},
         {"id": "99C", "title": 'Activate the Witness Chambers', "location": 'THE FARTHER REACH — WITNESS GALLERY', "kind": "hack", "to": "sr-echo", "amount": 3, "label": 'Activate the witness chambers', "music": "activate_the_witness_chamber", "open": [], "close": []},
         {"id": "99D", "title": 'Follow the Altered Records', "location": 'THE FARTHER REACH — WITNESS GALLERY', "kind": "reach", "to": "sr-vault", "label": 'Follow the altered records', "music": "follow_the_altered_records", "open": [], "close": R(99, "5", CONV6)},
         {"id": "99E", "title": 'Reach the Central Gallery', "location": 'THE FARTHER REACH — WITNESS GALLERY', "kind": "reach", "to": "sr-spire", "label": 'Reach the central gallery', "music": "reach_the_central_gallery", "open": [], "close": []},
@@ -136,7 +136,7 @@ MISSIONS = cole_lives_on_as([
     {"id": "100", "title": 'The Chamber of the Unnamed', "region": 'The Farther Reach — Chamber of the Unnamed', "world": "shattered-reefs",
      "beat": "From the owner's script", "chapters": [
         {"id": "100A", "title": 'A Name Removed', "location": 'THE FARTHER REACH — CHAMBER OF THE UNNAMED', "kind": "cutscene", "start": "sr-drift", "music": "a_name_removed", "open": R(100, "1", CONV6), "close": []},
-        {"id": "100B", "title": 'Gameplay Sequence', "location": 'THE FARTHER REACH — CHAMBER OF THE UNNAMED', "kind": "trace", "to": "sr-fracture", "label": 'Gameplay sequence', "music": "gameplay_sequence", "open": [], "close": []},
+        {"id": "100B", "title": 'Gameplay Sequence', "location": 'THE FARTHER REACH — CHAMBER OF THE UNNAMED', "kind": "trace", "to": "sr-fracture", "label": 'Follow the unnamed trail into the chamber', "music": "gameplay_sequence", "open": [], "close": []},
         {"id": "100C", "title": 'Restore the Authorization Sequence', "location": 'THE FARTHER REACH — CHAMBER OF THE UNNAMED', "kind": "hack", "to": "sr-echo", "amount": 3, "label": 'Restore the authorization sequence', "music": "restore_the_authorization_se", "open": [], "close": R(100, "4", CONV6)},
         {"id": "100D", "title": 'Access the Lower Chamber', "location": 'THE FARTHER REACH — CHAMBER OF THE UNNAMED', "kind": "trace", "to": "sr-vault", "label": 'Access the lower chamber', "music": "access_the_lower_chamber", "open": [], "close": []},
         {"id": "100E", "title": 'Recover the Issuing Record', "location": 'THE FARTHER REACH — CHAMBER OF THE UNNAMED', "kind": "trace", "to": "sr-spire", "label": 'Recover the issuing record', "music": "recover_the_issuing_record", "open": [], "close": R(100, "6", CONV6)},
