@@ -8,6 +8,9 @@ var _cam: Camera3D
 var _at := Vector3.ZERO
 var _look := Vector3.ZERO
 func _ready() -> void:
+	# WEATHER=rain|snow|… holds that weather everywhere (the settings' Weather option); ROAD_SNOW=0..1 lays the snow at once
+	if OS.get_environment("WEATHER") != "":
+		load("res://scripts/front/settings_store.gd").set_value("weather", OS.get_environment("WEATHER"))
 	process_priority = 10000          # after the street and the operator have placed their camera: ours wins the frame
 	_main = load("res://scenes/main.tscn").instantiate()
 	add_child(_main)
@@ -31,9 +34,18 @@ func _process(_d: float) -> void:
 		var at := Vector3(float(OS.get_environment("X")) if OS.get_environment("X") != "" else 1.6, 1.9, -40.0)
 		_at = at
 		_look = at + fwd * 50.0 + Vector3(0, 4.0, 0)
+	if _n >= 40 and OS.get_environment("ROAD_SNOW") != "":
+		_main.street.road_snow = float(OS.get_environment("ROAD_SNOW"))
 	if _n >= 40 and _cam:
 		_cam.global_position = _at
 		_cam.look_at(_look)
-	if _n == 52:
+	if _n == 69 and OS.get_environment("DEBUG") != "":
+		var rm: ShaderMaterial = _main.street._road_mat
+		print("ROADDBG snow=", rm.get_shader_parameter("snow_amount"), " rain=", rm.get_shader_parameter("rain_rate"), " road_snow=", _main.street.road_snow, " weather=", _main.street.weather)
+		for mi in _main.street.find_children("*", "MeshInstance3D", true, false):
+			var m3 := mi as MeshInstance3D
+			if m3.material_override is ShaderMaterial and (m3.material_override as ShaderMaterial).shader == rm.shader:
+				print("ROADDBG road mesh ", m3.name, " same=", m3.material_override == rm, " at ", m3.global_position)
+	if _n == 70:
 		get_viewport().get_texture().get_image().save_png(OS.get_environment("OUT"))
 		get_tree().quit()

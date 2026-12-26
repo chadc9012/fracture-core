@@ -157,6 +157,19 @@ uniform vec3 neon_a = vec3(1.0, 0.25, 0.65);
 uniform vec3 neon_b = vec3(0.2, 0.8, 1.0);
 uniform float dirt = 0.0;
 uniform float faked_light = 1.0;
+// the weather on the road (owner, Dec 25 18:21: road_weather_compat, rain ripples, snow tire tracks — his code, with the
+// kit's own fbm standing in for his noise_tex): all 0 = the road as before
+uniform float rain_rate = 0.0;                         // rain falling now: rings in the puddles
+uniform vec2 wind_dir = vec2(0.85, 0.52);
+uniform float wind_speed = 3.0;
+uniform float snow_amount = 0.0;
+uniform vec3 snow_color : source_color = vec3(0.84, 0.88, 0.93);
+uniform float snow_roughness = 0.86;
+uniform sampler2D track_tex : hint_default_black, filter_linear_mipmap;
+uniform float has_tracks = 0.0;
+uniform vec2 track_origin = vec2(0.0);
+uniform float track_world_size = 128.0;
+uniform float track_carve_strength = 0.85;
 varying vec3 wpos;
 
 void vertex() { wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
@@ -167,6 +180,24 @@ float vnoise(vec2 p) {
 	return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
 }
 float fbm(vec2 p) { return vnoise(p) * 0.55 + vnoise(p * 2.03 + 7.1) * 0.3 + vnoise(p * 4.11 + 3.7) * 0.15; }
+
+// the owner's rain-impact rings (water_rain_ripples), as given
+vec2 rain_ripple_normal(vec2 world_xz, float time, float intensity, vec2 wdir, float wspeed) {
+	vec2 p = world_xz * 1.35 + wdir * (time * wspeed * 0.04);
+	vec2 cell = floor(p);
+	vec2 f = fract(p) - 0.5;
+	float h = fract(sin(dot(cell, vec2(127.1, 311.7))) * 43758.5453);
+	float h2 = fract(sin(dot(cell, vec2(269.5, 183.3))) * 43758.5453);
+	vec2 center = (vec2(h, h2) - 0.5) * 0.55;
+	float dist = length(f - center);
+	float phase = fract(time * (0.9 + h * 0.8) + h2);
+	float radius = phase * 0.55;
+	float ring_band = exp(-pow((dist - radius) * 26.0, 2.0));
+	float fade = (1.0 - phase) * smoothstep(0.55, 0.0, dist);
+	vec2 dir = normalize(f - center + vec2(0.0001));
+	float wave = sin((dist - radius) * 48.0) * ring_band * fade;
+	return dir * wave * intensity;
+}
 
 // a painted band from a to b across (metres), anti-aliased
 float band(float x, float a, float b) {
@@ -318,6 +349,26 @@ void fragment() {
 	col *= mix(1.0, 0.55, damp * (1.0 - paint * 0.5));
 	rough = mix(rough, 0.06, max(puddle, wet * 0.55));
 
+	// ---- snow (his road_weather_compat): clumped drifts over the asphalt and the paint, packed ruts where wheels ran
+	float snow_mask = 0.0;
+	if (snow_amount > 0.001) {
+		float n_snow = fbm(wp * 0.12 + vec2(17.3, 9.1)) * 0.7 + fbm(wp * 0.9) * 0.3;
+		float s_thresh = mix(0.88, 0.18, snow_amount);
+		snow_mask = smoothstep(s_thresh - 0.16, s_thresh + 0.14, n_snow) * clamp(snow_amount * 1.35, 0.0, 1.0);
+	}
+	float track_mask = 0.0;
+	if (has_tracks > 0.5 && snow_mask > 0.0) {
+		vec2 track_uv = (wpos.xz - track_origin) / track_world_size + vec2(0.5);
+		float in_bounds = step(0.0, track_uv.x) * step(track_uv.x, 1.0) * step(0.0, track_uv.y) * step(track_uv.y, 1.0);
+		track_mask = texture(track_tex, track_uv).r * in_bounds * track_carve_strength;
+	}
+	puddle *= (1.0 - snow_mask * 0.85);
+	vec3 packed_snow_col = mix(snow_color, col * 0.65, 0.65);
+	col = mix(col, snow_color, snow_mask);
+	col = mix(col, packed_snow_col, snow_mask * track_mask);
+	rough = mix(rough, snow_roughness, snow_mask);
+	rough = mix(rough, mix(snow_roughness, 0.58, 0.7), track_mask * snow_mask);
+
 	ALBEDO = col;
 	// road paint carries glass beads: at night it throws the headlights back (a faint glow keeps the lines readable)
 	EMISSION = paint_col * paint * night * 0.55;
@@ -339,10 +390,23 @@ void fragment() {
 		EMISSION += (nc * streak + vec3(1.0, 0.78, 0.5) * lamp * 0.6) * (wet * 0.35 + puddle * 1.2) * 0.45;
 	}
 	ROUGHNESS = clamp(rough, 0.04, 1.0);
-	SPECULAR = mix(0.45, 0.8, damp);
-	if (has_grain > 0.5) {
-		NORMAL_MAP = mix(texture(grain_n, wp * 0.33).xyz, vec3(0.5, 0.5, 1.0), clamp(puddle * 1.2 + paint * 0.4, 0.0, 1.0));
-		NORMAL_MAP_DEPTH = 1.0;
+	SPECULAR = mix(0.45, 0.8, damp) * (1.0 - snow_mask * 0.5);
+	vec3 flat_n = vec3(0.5, 0.5, 1.0);
+	vec3 n_out = has_grain > 0.5 ? mix(texture(grain_n, wp * 0.33).xyz, flat_n, clamp(puddle * 1.2 + paint * 0.4, 0.0, 1.0)) : flat_n;
+	// rain rings in the puddles, near the camera only (far ones would sparkle into noise down the avenue)
+	float cam_dist = length(CAMERA_POSITION_WORLD - wpos);
+	float ripple_dist_fade = 1.0 - smoothstep(10.0, 42.0, cam_dist);
+	if (rain_rate > 0.05 && ripple_dist_fade > 0.01 && puddle > 0.01) {
+		vec2 r1 = rain_ripple_normal(wpos.xz, TIME, 0.55 * rain_rate, wind_dir, wind_speed);
+		vec2 r2 = rain_ripple_normal(wpos.xz * 0.62 + vec2(13.7, -5.2), TIME * 0.83, 0.45 * rain_rate, wind_dir, wind_speed);
+		vec2 ripple_xy = (r1 + r2) * puddle * ripple_dist_fade;
+		vec3 ripple_n = normalize(vec3(ripple_xy.x, ripple_xy.y, 1.0)) * 0.5 + 0.5;
+		n_out = mix(n_out, ripple_n, 0.45 * puddle);
+	}
+	n_out = mix(n_out, flat_n, snow_mask * 0.7);
+	if (has_grain > 0.5 || rain_rate > 0.05 || snow_mask > 0.0) {
+		NORMAL_MAP = n_out;
+		NORMAL_MAP_DEPTH = mix(1.0, 0.25, snow_mask);
 	}
 	}
 }

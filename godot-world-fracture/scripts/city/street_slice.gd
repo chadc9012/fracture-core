@@ -1787,8 +1787,8 @@ var _wet_check := -1.0
 
 func _apply_wet(w: float) -> void:
 	road_wet = clampf(w, 0.0, 1.0)
-	if _road_mat:
-		_road_mat.set_shader_parameter("wet", road_wet)
+	for rm: ShaderMaterial in road_materials():
+		rm.set_shader_parameter("wet", road_wet)
 	if night or style == "nexus":
 		for sm: ShaderMaterial in _pavings:
 			_wet_paving(sm, road_wet)
@@ -1799,6 +1799,124 @@ func _apply_wet(w: float) -> void:
 			mi.visible = road_wet > 0.02
 			m.set_shader_parameter("strength", float(o[2]) * road_wet)
 			m.set_shader_parameter("base_wet", float(o[3]) * road_wet)
+
+## every material wearing the road kit's surface in the slice: static_batch.gd folds the road boxes into batch meshes
+## with their own copy of the material, so setting `_road_mat` alone never reached the screen (the road never got
+## wet, Dec 25). Rescanned every few seconds as tiles stream in.
+var _road_mats: Array[ShaderMaterial] = []
+var _road_scan := 0.0
+func road_materials() -> Array[ShaderMaterial]:
+	var now := Time.get_ticks_msec() / 1000.0
+	if _road_mats.is_empty() or now - _road_scan > 4.0:
+		_road_scan = now
+		_road_mats.clear()
+		if _road_mat:
+			_road_mats.append(_road_mat)
+		var sh := RoadKit.shader()
+		for mi in (world if world else self).find_children("*", "MeshInstance3D", true, false):
+			var m := (mi as MeshInstance3D).material_override as ShaderMaterial
+			if m and m.shader == sh and not _road_mats.has(m):
+				_road_mats.append(m)
+	return _road_mats
+
+## the road under the weather (owner, Dec 25: his road_weather / ripple / tire-track guides): rings in the puddles while
+## it rains, pushed by the wind; snow settling on the asphalt while it snows (SNOW_SETTLE s to cover it) and melting
+## after (SNOW_MELT s); wheels pack ruts in it (snow_tracks.gd)
+const SNOW_SETTLE := 90.0
+const SNOW_MELT := 240.0
+var road_snow := 0.0
+var snow_tracks: Node = null
+func _road_weather(dt: float, st: Dictionary) -> void:
+	if not _road_mat:
+		return
+	var falling := float(st.get("snow", 0.0))
+	road_snow = move_toward(road_snow, falling, dt / (SNOW_SETTLE if falling > road_snow else SNOW_MELT))
+	var wd: Vector2 = st.get("wind_dir", Vector2(0.85, 0.52))
+	var rain := clampf(float(st.get("rain", 0.0)) + float(st.get("hail", 0.0)) * 0.5, 0.0, 1.0)
+	for rm: ShaderMaterial in road_materials():
+		rm.set_shader_parameter("rain_rate", rain)
+		rm.set_shader_parameter("wind_dir", wd)
+		rm.set_shader_parameter("wind_speed", float(st.get("wind", 3.0)))
+		rm.set_shader_parameter("snow_amount", road_snow)
+	if road_snow > 0.05 and snow_tracks == null:
+		snow_tracks = preload("res://scripts/world/snow_tracks.gd").new()
+		snow_tracks.road_materials = road_materials()
+		add_child(snow_tracks)
+	_splashes(clampf(float(st.get("rain", 0.0)) + float(st.get("hail", 0.0)) * 0.5, 0.0, 1.0) * road_wet)
+	if snow_tracks:
+		snow_tracks.snow_amount = road_snow
+		snow_tracks.follow_target = driving_car.node if driving_car else operator
+		snow_tracks.on_wheels = driving_car != null
+
+## rain hitting the wet street (his water_rain_ripples guide, "Spawn camera-locked splash rings"): flat rings that pop and
+## fade on the road and the walks, world-space (local_coords off), in a box round the camera pinned to the ground
+var _splash: GPUParticles3D
+func _splashes(rate: float) -> void:
+	if rate < 0.04:
+		if _splash:
+			_splash.emitting = false
+		return
+	if _splash == null:
+		_splash = GPUParticles3D.new()
+		_splash.amount = 900
+		_splash.lifetime = 0.45
+		_splash.local_coords = false
+		_splash.fixed_fps = 30
+		_splash.visibility_aabb = AABB(Vector3(-26, -1, -26), Vector3(52, 3, 52))
+		var pm := ParticleProcessMaterial.new()
+		pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+		pm.emission_box_extents = Vector3(18, 0.0, 18)
+		pm.gravity = Vector3.ZERO
+		pm.initial_velocity_min = 0.0
+		pm.initial_velocity_max = 0.0
+		var grow := Curve.new()
+		grow.add_point(Vector2(0, 0.15))
+		grow.add_point(Vector2(1, 1.0))
+		var ct := CurveTexture.new()
+		ct.curve = grow
+		pm.scale_curve = ct
+		pm.scale_min = 0.18
+		pm.scale_max = 0.32
+		var fade := Gradient.new()
+		fade.set_color(0, Color(1, 1, 1, 0.55))
+		fade.set_color(1, Color(1, 1, 1, 0.0))
+		var gt := GradientTexture1D.new()
+		gt.gradient = fade
+		pm.color_ramp = gt
+		_splash.process_material = pm
+		var q := QuadMesh.new()
+		q.size = Vector2(1, 1)
+		q.orientation = PlaneMesh.FACE_Y
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.vertex_color_use_as_albedo = true
+		m.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+		var ring := Gradient.new()
+		ring.offsets = PackedFloat32Array([0.0, 0.62, 0.78, 0.9, 1.0])
+		ring.colors = PackedColorArray([Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(0.85, 0.9, 0.95, 0.9), Color(1, 1, 1, 0), Color(1, 1, 1, 0)])
+		var rt := GradientTexture2D.new()
+		rt.gradient = ring
+		rt.fill = GradientTexture2D.FILL_RADIAL
+		rt.fill_from = Vector2(0.5, 0.5)
+		rt.fill_to = Vector2(1.0, 0.5)
+		rt.width = 64
+		rt.height = 64
+		m.albedo_texture = rt
+		q.material = m
+		_splash.draw_pass_1 = q
+		world.add_child(_splash)
+	_splash.emitting = true
+	_splash.amount_ratio = rate
+	var c := get_viewport().get_camera_3d()
+	if c:
+		var f := -c.global_basis.z
+		f.y = 0.0
+		var at := c.global_position + (f.normalized() * 10.0 if f.length() > 0.01 else Vector3.ZERO)
+		_splash.global_position = Vector3(at.x, floor_y_at(at) + 0.03, at.z)
+
+func floor_y_at(_p: Vector3) -> float:
+	return 0.0
 
 ## the weather's hold on the street this frame
 func _weather_step(dt: float) -> void:
@@ -1817,6 +1935,7 @@ func _weather_step(dt: float) -> void:
 	if enemies:
 		enemies.sight_mult = WeatherRules.sight(st)
 	_fog_step(dt, float(st.get("fog", 0.0)))
+	_road_weather(dt, st)
 	if driving_car:
 		driving_car.road_grip = WeatherRules.grip(st, road_wet if not st.is_empty() else 0.0)
 		driving_car.wind_push = WeatherRules.crosswind(st)
