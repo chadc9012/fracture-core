@@ -105,6 +105,7 @@ func _ready() -> void:
 	controls = TouchControls.new()
 	add_child(controls)
 	(load("res://scripts/front/coach.gd") as GDScript).call("attach", self, controls)   # the first-hour lessons (front/coach_rules.gd)
+	(load("res://scripts/front/photo_mode.gd") as GDScript).call("attach", self)   # PHOTO chip (front/photo_mode.gd)
 	beacon = load("res://scripts/nav/waypoint_beacon.gd").new()
 	region.world().add_child(beacon)
 	beacon.setup(region, controls, id)
