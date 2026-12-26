@@ -143,6 +143,12 @@ func _ready() -> void:
 	_sub_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_sub.add_child(_sub_name)
 	_sub.add_child(_sub_text)
+	# the accessibility settings (front/access.gd): subtitles on/off and their size
+	var acc := load("res://scripts/front/access.gd") as GDScript
+	_sub.visible = bool(acc.call("subtitles_on"))
+	var sz := int(acc.call("subtitle_size"))
+	_sub_text.add_theme_font_size_override("font_size", sz)
+	_sub_name.add_theme_font_size_override("font_size", maxi(15, sz - 6))
 	_caption = PanelContainer.new()
 	var cs := StyleBoxFlat.new()
 	cs.bg_color = Color(0.98, 0.95, 0.85)

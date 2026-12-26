@@ -208,6 +208,12 @@ func _game_tab(online: bool) -> void:
 	_row(rows, "Weather", wx)
 	_row(rows, "Gore", _choice("gore", ["off", "reduced", "full"]))
 	_row(rows, "Street language", _choice("language", ["strong", "clean"]))
+	# ACCESSIBILITY (front/access.gd): a colour-blind filter over the whole game, and the subtitles
+	var cb := _choice("colorblind", ["off", "protan", "deutan", "tritan"], ["OFF", "RED-WEAK (PROTAN)", "GREEN-WEAK (DEUTAN)", "BLUE-WEAK (TRITAN)"])
+	cb.item_selected.connect(func(_i: int) -> void: (load("res://scripts/front/access.gd") as GDScript).call("apply", get_tree()))
+	_row(rows, "Colour-blind", cb)
+	_row(rows, "Subtitles", _check("subtitles", "Show subtitles in cutscenes"))
+	_row(rows, "Subtitle size", _choice("subtitle_size", ["normal", "large", "xlarge"], ["NORMAL", "LARGE", "EXTRA LARGE"]))
 	_row(rows, "HUD", _check("simple_hud", "Simple phone HUD (move, look, fire, enter)"))
 	_row(rows, "Readout", _check("perf_readout", "Frame-time readout (fps · ms · draws · tris · vram)"))
 
