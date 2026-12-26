@@ -13,7 +13,7 @@ memory; at these caps the APK went from 2.06 GB of imports to 1.48 GB with no vi
 
 --phone (the APK builds only, on the build machine's checkout; Dec 26: the APK had grown to 2325 MB and no phone build
 had been published since Dec 6): the phone's tighter caps, so the computer keeps its full-size textures —
-    every model texture 1024 (the close-up characters, operators and weapons too), normal maps 1024
+    every model texture 1024 (the close-up characters, operators and weapons too), normal maps 512
     the Poly Haven scenery (models/ph) 512
     textures/pbr GPU-compressed (some imported lossless)
     the photographed skies (textures/hdri, textures/sky) 512 wide (a phone sky is a few hundred pixels of soft cloud)
@@ -38,7 +38,7 @@ PHONE = "--phone" in sys.argv
 
 def cap_for(rel: str) -> int:
     if PHONE:
-        return 512 if rel.startswith("models/ph/") else 1024
+        return 512 if rel.startswith("models/ph/") or is_normal(os.path.basename(rel)) else 1024
     close = rel.startswith(CLOSE)
     normal = is_normal(os.path.basename(rel))
     if close and not normal:
