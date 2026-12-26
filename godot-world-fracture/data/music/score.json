@@ -2281,6 +2281,195 @@
     }
    }
   },
+  "132": {
+   "title": "The Far Meridian",
+   "cues": {
+    "the_coordinates": {
+     "scene": "The Coordinates",
+     "type": "mystery",
+     "direction": "The approach begins with low strings, distant atmospheric percussion, and a restrained variation of the Chapter 11 sixnote motif. Each pylon encounter introduces a different rhythmic layer. The final entrance activation brings in the full orchestral theme, then cuts to silence as the doors open.",
+     "prompt": "Mysterious cinematic exploration music, the coordinates in The Far Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "reach_far_meridian": {
+     "scene": "Reach the Far Meridian",
+     "type": "mystery",
+     "direction": "The approach begins with low strings, distant atmospheric percussion, and a restrained variation of the Chapter 11 sixnote motif. Each pylon encounter introduces a different rhythmic layer. The final entrance activation brings in the full orchestral theme, then cuts to silence as the doors open.",
+     "prompt": "Mysterious cinematic exploration music, reach the far meridian in The Far Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "observation_facility": {
+     "scene": "The Observation Facility",
+     "type": "mystery",
+     "direction": "The approach begins with low strings, distant atmospheric percussion, and a restrained variation of the Chapter 11 sixnote motif. Each pylon encounter introduces a different rhythmic layer. The final entrance activation brings in the full orchestral theme, then cuts to silence as the doors open.",
+     "prompt": "Mysterious cinematic exploration music, the observation facility in The Far Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_observers": {
+     "scene": "The Observers",
+     "type": "action",
+     "direction": "The approach begins with low strings, distant atmospheric percussion, and a restrained variation of the Chapter 11 sixnote motif. Each pylon encounter introduces a different rhythmic layer. The final entrance activation brings in the full orchestral theme, then cuts to silence as the doors open.",
+     "prompt": "Driving hybrid orchestral combat music, the observers in The Far Meridian, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "restricted_observation": {
+     "scene": "The Restricted Observation Chamber",
+     "type": "mystery",
+     "direction": "The approach begins with low strings, distant atmospheric percussion, and a restrained variation of the Chapter 11 sixnote motif. Each pylon encounter introduces a different rhythmic layer. The final entrance activation brings in the full orchestral theme, then cuts to silence as the doors open.",
+     "prompt": "Mysterious cinematic exploration music, the restricted observation chamber in The Far Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "meridian_curator": {
+     "scene": "The Meridian Curator",
+     "type": "boss",
+     "direction": "Phase One: restrained orchestral tension and mechanical percussion. Phase Two: faster strings, distorted pulses, and shifting rhythmic patterns. Phase Three: full hybrid orchestral action theme, incorporating the sixnote motif and the Far Meridian's new threenote signal. Final strike: music drops to silence. After the boss falls: a quiet piano and low strings introduce the next revelation.",
+     "prompt": "Epic cinematic boss battle music, the meridian curator in The Far Meridian, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "maintenance_network": {
+     "scene": "The Maintenance Network",
+     "type": "mystery",
+     "direction": "The approach begins with low strings, distant atmospheric percussion, and a restrained variation of the Chapter 11 sixnote motif. Each pylon encounter introduces a different rhythmic layer. The final entrance activation brings in the full orchestral theme, then cuts to silence as the doors open.",
+     "prompt": "Mysterious cinematic exploration music, the maintenance network in The Far Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "secondary_point": {
+     "scene": "The Secondary Observation Point",
+     "type": "mystery",
+     "direction": "The approach begins with low strings, distant atmospheric percussion, and a restrained variation of the Chapter 11 sixnote motif. Each pylon encounter introduces a different rhythmic layer. The final entrance activation brings in the full orchestral theme, then cuts to silence as the doors open.",
+     "prompt": "Mysterious cinematic exploration music, the secondary observation point in The Far Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "record_never_sent": {
+     "scene": "The Record That Was Never Sent",
+     "type": "mystery",
+     "direction": "The approach begins with low strings, distant atmospheric percussion, and a restrained variation of the Chapter 11 sixnote motif. Each pylon encounter introduces a different rhythmic layer. The final entrance activation brings in the full orchestral theme, then cuts to silence as the doors open.",
+     "prompt": "Mysterious cinematic exploration music, the record that was never sent in The Far Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "133": {
+   "title": "The Original Witness",
+   "cues": {
+    "original_witness_opening": {
+     "scene": "The Original Witness",
+     "type": "mystery",
+     "direction": "The Original Witness",
+     "prompt": "Mysterious cinematic exploration music, the original witness in The Witness Sanctuary, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "sanctuary_arrival": {
+     "scene": "Arrival at the Witness Sanctuary",
+     "type": "tension",
+     "direction": "Arrival at the Witness Sanctuary",
+     "prompt": "Cinematic tension, arrival at the witness sanctuary in The Witness Sanctuary, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "sanctuary_entrance": {
+     "scene": "Restore the Sanctuary Entrance",
+     "type": "mystery",
+     "direction": "Restore the Sanctuary Entrance",
+     "prompt": "Mysterious cinematic exploration music, restore the sanctuary entrance in The Witness Sanctuary, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "hall_of_testimony": {
+     "scene": "The Hall of Testimony",
+     "type": "mystery",
+     "direction": "The Hall of Testimony",
+     "prompt": "Mysterious cinematic exploration music, the hall of testimony in The Witness Sanctuary, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "redaction_division": {
+     "scene": "The Redaction Division",
+     "type": "action",
+     "direction": "The Redaction Division",
+     "prompt": "Driving hybrid orchestral combat music, the redaction division in The Witness Sanctuary, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "witness_chamber": {
+     "scene": "The Original Witness Chamber",
+     "type": "mystery",
+     "direction": "The Original Witness Chamber",
+     "prompt": "Mysterious cinematic exploration music, the original witness chamber in The Witness Sanctuary, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "witness_sentinel": {
+     "scene": "The Witness Sentinel",
+     "type": "boss",
+     "direction": "The Witness Sentinel",
+     "prompt": "Epic cinematic boss battle music, the witness sentinel in The Witness Sanctuary, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "original_testimony_133": {
+     "scene": "Recover the Original Testimony",
+     "type": "mystery",
+     "direction": "Recover the Original Testimony",
+     "prompt": "Mysterious cinematic exploration music, recover the original testimony in The Witness Sanctuary, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "discover_witness_index": {
+     "scene": "The Witness Index",
+     "type": "mystery",
+     "direction": "The Witness Index",
+     "prompt": "Mysterious cinematic exploration music, the witness index in The Witness Sanctuary, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "distant_witness": {
+     "scene": "The Distant Witness",
+     "type": "mystery",
+     "direction": "The Distant Witness",
+     "prompt": "Mysterious cinematic exploration music, the distant witness in The Witness Sanctuary, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "134": {
+   "title": "The Witness Index",
+   "cues": {
+    "registration_pattern": {
+     "scene": "The Registration Pattern",
+     "type": "mystery",
+     "direction": "The Registration Pattern",
+     "prompt": "Mysterious cinematic exploration music, the registration pattern in The Witness Index, beneath the Dominion's northern mountain range, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_witness_index": {
+     "scene": "Enter the Witness Index",
+     "type": "tension",
+     "direction": "Enter the Witness Index",
+     "prompt": "Cinematic tension, enter the witness index in The Witness Index, beneath the Dominion's northern mountain range, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "three_registries": {
+     "scene": "Restore the Three Registration Systems",
+     "type": "mystery",
+     "direction": "Restore the Three Registration Systems",
+     "prompt": "Mysterious cinematic exploration music, restore the three registration systems in The Witness Index, beneath the Dominion's northern mountain range, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "witness_network": {
+     "scene": "The Original Witness Network",
+     "type": "mystery",
+     "direction": "The Original Witness Network",
+     "prompt": "Mysterious cinematic exploration music, the original witness network in The Witness Index, beneath the Dominion's northern mountain range, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "archive_breach": {
+     "scene": "The Archive Breach",
+     "type": "action",
+     "direction": "The Archive Breach",
+     "prompt": "Driving hybrid orchestral combat music, the archive breach in The Witness Index, beneath the Dominion's northern mountain range, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "index_keeper": {
+     "scene": "The Index Keeper",
+     "type": "mystery",
+     "direction": "The Index Keeper",
+     "prompt": "Mysterious cinematic exploration music, the index keeper in The Witness Index, beneath the Dominion's northern mountain range, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "continuation_route": {
+     "scene": "The Continuation Route",
+     "type": "mystery",
+     "direction": "The Continuation Route",
+     "prompt": "Mysterious cinematic exploration music, the continuation route in The Witness Index, beneath the Dominion's northern mountain range, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "archive_sovereign": {
+     "scene": "The Archive Sovereign",
+     "type": "boss",
+     "direction": "The Archive Sovereign",
+     "prompt": "Epic cinematic boss battle music, the archive sovereign in The Witness Index, beneath the Dominion's northern mountain range, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "surviving_index": {
+     "scene": "The Surviving Witness Index",
+     "type": "mystery",
+     "direction": "The Surviving Witness Index",
+     "prompt": "Mysterious cinematic exploration music, the surviving witness index in The Witness Index, beneath the Dominion's northern mountain range, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "maintenance_witness": {
+     "scene": "The Maintenance Witness",
+     "type": "mystery",
+     "direction": "The Maintenance Witness",
+     "prompt": "Mysterious cinematic exploration music, the maintenance witness in The Witness Index, beneath the Dominion's northern mountain range, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
   "14": {
    "title": "Beneath the Burning Sky",
    "cues": {

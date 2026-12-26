@@ -1451,3 +1451,2268 @@ This is a complete mission design draft.
 The Quiet Station, personnel records, Mara Venn, security encounters, Station Warden, cinematics, dialogue, music, and progression systems have not been implemented or verified in a playable build.
 
 **END OF MISSION 131.**</WritingBlock>
+=====ROLE:user
+Make Mission 131’s objectives playable
+=====ROLE:assistant
+I’ll turn Mission 131 from a design into an actual gameplay implementation: objective tracking, interactable evidence, station access, combat encounters, the Station Warden fight, and mission completion with saved progression.
+
+I’ll first check which World Fracture project files are available so the implementation matches the existing engine and codebase rather than creating a disconnected mock-up. I’ll distinguish what is implemented from what I can actually verify running.
+
+I found an existing World Fracture mission framework in the available source snapshot. It already supports:
+
+- Mission state machines and objective tracking.
+- NOVA dialogue and mission HUD overlays.
+- World waypoints and proximity triggers.
+- Enemy waves and summoned boss encounters.
+- Save/resume between mission phases.
+- Idempotent mission rewards.
+
+However, the available source is an older Stage 60 snapshot, not a verified copy of your current `main` branch. The project's own completion audit says the authoritative source must be established before integrating changes. <FileCite ref_id="turn1file1" /> <FileCite ref_id="turn1file2" />
+
+**I don't want to give you an isolated prototype and call it playable in your actual game.**
+
+Please upload a ZIP of your latest `fracture-core` project from GitHub `main`.
+
+Once I have it, I'll integrate Mission 131 into the existing game systems, including:
+
+1. **Personnel district:** Reach and investigate the station.
+2. **Transfer archive:** Find and interact with all three personnel records.
+3. **Security encounter:** Fight the corrupted security units and disable their relays.
+4. **Medical district:** Locate and speak with Mara Venn.
+5. **Hidden laboratory:** Recover Dr. Voss's research recordings.
+6. **Station Warden:** Trigger, fight, and defeat the boss.
+7. **Final investigation:** Recover Dr. Voss's final recording and the Far Meridian access key.
+8. **Mission completion:** Save progression and unlock Mission 132.
+
+I'll also include controller-compatible interactions, checkpoints, objective updates, and tests for out-of-order objectives and save/resume.
+
+**The goal is a mission players can actually complete—not another design document.**
+=====ROLE:user
+start 132
+=====ROLE:assistant
+Chapter 11 continues. Mission 132 follows the Far Meridian access key recovered in Mission 131. We're getting closer to the larger mystery behind the original separation, but we're not revealing the outer-space storyline prematurely.
+
+<WritingBlock id="73519" variant="document"># WORLD FRACTURE
+# CHAPTER 11 — BEYOND THE MANDATE
+
+## MISSION 132 — THE FAR MERIDIAN
+
+**Mission type:** Main Story — Investigation / Exploration / Combat  
+**Location:** The Far Meridian  
+**Recommended fireteam:** 1–3 Operators  
+**Estimated duration:** 35–45 minutes  
+**Primary characters:** Operator, NOVA, Aren Voss, Sera Nahl, Dr. Elian Voss (recordings)
+
+---
+
+## 1. MISSION PREMISE
+
+The access key recovered from the Quiet Station leads to a location that does not exist in any recognized planetary database.
+
+The coordinates appear incomplete. Their signal changes depending on where the key is examined, suggesting that the Far Meridian is not simply hidden from ordinary maps.
+
+Aren Voss recognizes the name from his family's restricted research records.
+
+He believes Dr. Elian Voss may have visited the location before disappearing.
+
+The Operator, Aren, and Sera travel to the coordinates to discover what the Far Meridian was built to monitor—and why its systems were operating before Project Return.
+
+Their objective is not to open the boundary.
+
+It is to discover who has been maintaining it.
+
+---
+
+## 2. OPENING CINEMATIC — THE COORDINATES
+
+**Location:** Quiet Station exterior.
+
+The Operator stands beside a damaged communications terminal. Snow moves across the abandoned mountain facility.
+
+Aren inserts the recovered access key.
+
+The terminal displays a rotating three-dimensional coordinate structure. Several markers appear, disappear, and reappear in different positions.
+
+**NOVA:**  
+"Access key accepted. Destination coordinates are being reconstructed."
+
+**Aren:**  
+"That's impossible."
+
+**Sera:**  
+"You're going to have to be more specific."
+
+**Aren:**  
+"My family records mentioned the Far Meridian. I thought it was a theoretical designation. There was never supposed to be an actual facility."
+
+**Operator:**  
+"Then what are we looking at?"
+
+**Aren:**  
+"Something someone spent a very long time hiding."
+
+The coordinate structure rotates.
+
+A second set of symbols appears beyond the first.
+
+**NOVA:**  
+"Correction. The destination is not missing from the planetary database."
+
+**Sera:**  
+"Then where is it?"
+
+**NOVA:**  
+"It has been deliberately excluded from the database's coordinate reference system."
+
+**Aren:**  
+"Someone didn't want anyone finding it."
+
+The terminal produces a final message:
+
+**FAR MERIDIAN — OBSERVATION ACCESS AUTHORIZED.**
+
+A distant transmission interrupts.
+
+**UNKNOWN VOICE:**  
+"Quiet Station personnel. Your investigation has exceeded its authorized scope."
+
+The transmission cuts out.
+
+**Operator:**  
+"Looks like they know we're coming."
+
+**NOVA:**  
+"Then we should avoid giving them additional time to prepare."
+
+The mission begins.
+
+---
+
+## 3. PRIMARY OBJECTIVE — REACH THE FAR MERIDIAN
+
+The Operator travels to a remote, unregistered mountain region.
+
+The destination is hidden behind a natural rock formation and an electromagnetic interference field. From the outside, it resembles an abandoned geological research station.
+
+As the Operator approaches, the access key activates.
+
+A concealed entrance emerges from beneath the rock.
+
+### Gameplay
+
+Players must:
+- Navigate the mountain approach.
+- Cross unstable terrain and collapsed research pathways.
+- Investigate abandoned observation equipment.
+- Disable three interference pylons.
+- Activate the concealed entrance.
+
+**NOVA gameplay guidance:**
+
+"Three interference pylons are preventing the access key from establishing a stable connection. Disable them before approaching the entrance."
+
+Each pylon has a different encounter:
+
+1. **Northern Pylon:** Defeat a mobile security patrol.
+2. **Western Pylon:** Restore power while defending the terminal.
+3. **Eastern Pylon:** Disable a signal relay protected by automated turrets.
+
+The encounter order is flexible.
+
+Once all three pylons are disabled, the entrance opens.
+
+### Cinematic music
+
+The approach begins with low strings, distant atmospheric percussion, and a restrained variation of the Chapter 11 six-note motif.
+
+Each pylon encounter introduces a different rhythmic layer. The final entrance activation brings in the full orchestral theme, then cuts to silence as the doors open.
+
+---
+
+## 4. SECONDARY OBJECTIVE — INVESTIGATE THE OBSERVATION FACILITY
+
+**Location:** Far Meridian interior.
+
+<PRIVATE_PERSON> The facility is much larger than its exterior suggests.
+
+Inside, the Operator discovers a vast underground observatory with several interconnected sections:
+
+- Meridian Control.
+- Long-Range Observation.
+- Boundary Monitoring.
+- Personnel Quarters.
+- Signal Analysis.
+- Restricted Access.
+
+The building contains equipment far older than the Project Return installation.
+
+Some systems are still functioning.
+
+Others have been deliberately disconnected.
+
+### Interactive investigation
+
+The Operator must recover four records.
+
+**Record 1 — Facility Construction**
+
+A recording describes the original purpose of the facility.
+
+**Researcher:**  
+"The Far Meridian was not constructed to control the boundary. Its original responsibility was observation, verification, and maintenance reporting."
+
+**Record 2 — Monitoring History**
+
+The facility contains observations predating Project Return by an unknown period.
+
+NOVA identifies matching signal patterns in the Quiet Station records.
+
+**NOVA:**  
+"These measurements correspond to the external maintenance network."
+
+**Aren:**  
+"So it was already here."
+
+**NOVA:**  
+"Confirmed. The network predates the Return Array experiment."
+
+**Record 3 — Unauthorized Access**
+
+An access log shows that someone repeatedly entered the restricted monitoring system.
+
+The identity field is missing.
+
+However, the access signature matches the continuation authority encountered in earlier investigations.
+
+**Sera:**  
+"Someone was using this place to keep the system running."
+
+**Record 4 — The Meridian Directive**
+
+The final record is partially corrupted.
+
+A surviving passage reads:
+
+"Observation must continue regardless of whether the original authority remains available."
+
+A second sentence appears:
+
+"Do not interpret maintenance authorization as permission to alter the separation."
+
+The Operator downloads the record.
+
+---
+
+## 5. COMBAT ENCOUNTER — THE OBSERVERS
+
+The facility's security network activates.
+
+Unlike the Station Warden, these defenders are not traditional security robots. They are former human-operated observation systems repurposed into automated defense platforms.
+
+Their tactics change based on player behavior.
+
+### Enemy types
+
+**Meridian Scouts**
+- Fast-moving units.
+- Attempt to flank the Operator.
+- Mark the player's position for other enemies.
+
+**Signal Suppressors**
+- Create interference fields.
+- Disrupt ability recharge while active.
+- Must be prioritized during combat.
+
+**Observation Sentinels**
+- Heavy defensive units.
+- Protect access terminals.
+- Deploy temporary shields.
+
+**Meridian Interceptors**
+- Elite mobile enemies.
+- Adapt their defensive positioning based on the Operator's weapon and ability use.
+
+### Encounter objective
+
+Survive the security response while NOVA restores access to the observation network.
+
+Players must defend two terminals.
+
+The first terminal restores internal communications.
+
+The second restores access to the restricted observation chamber.
+
+If a terminal is destroyed, the encounter does not become unwinnable. Players must recover a replacement power cell and restart the terminal.
+
+### Cinematic music
+
+The combat score uses aggressive hybrid orchestral percussion, heavy strings, and electronic pulses. The music becomes more intense when a Signal Suppressor activates.
+
+Once the final defender falls, the percussion stops immediately.
+
+A quiet signal begins playing through the facility speakers.
+
+---
+
+## 6. THE RESTRICTED OBSERVATION CHAMBER
+
+The Operator enters the chamber.
+
+A massive display shows multiple observation points connected by a network of lines.
+
+Some points correspond to locations already visited.
+
+Others are completely unknown.
+
+NOVA begins comparing the records.
+
+**NOVA:**  
+"The Far Meridian has been monitoring more than the boundary."
+
+**Operator:**  
+"What else?"
+
+**NOVA:**  
+"Anomalous activity. Signal displacement. Spatial inconsistencies. Several events were recorded before the Return Array's first activation."
+
+**Aren:**  
+"Then the Array wasn't the beginning."
+
+**NOVA:**  
+"Correct."
+
+A new file opens.
+
+**DR. ELIAN VOSS — PRIVATE RECORDING**
+
+**Dr. Voss:**  
+"If this recording is being recovered, then someone has finally reached the Meridian."
+
+He pauses.
+
+**Dr. Voss:**  
+"The network was never supposed to be operated by a single authority. It was designed to preserve observations from both sides without granting either side control over the other."
+
+The recording distorts.
+
+**Dr. Voss:**  
+"But someone changed the reporting structure. The Meridian stopped receiving independent verification. After that, maintenance reports became instructions."
+
+A second voice interrupts the recording.
+
+**UNKNOWN VOICE:**  
+"Dr. Voss, your access has been revoked."
+
+The recording ends.
+
+**Aren:**  
+"That's him. That's definitely Elian."
+
+**Sera:**  
+"Can we trace where he went?"
+
+**NOVA:**  
+"Not yet. The recording contains a reference to a secondary observation point."
+
+A hidden location is revealed.
+
+**THE MERIDIAN CORE.**
+
+---
+
+## 7. BOSS ENCOUNTER — THE MERIDIAN CURATOR
+
+<badge color="danger">Major encounter</badge>
+
+<text color="secondary" size="xs">Boss: The Meridian Curator</text>
+
+<AsyncImage query="cinematic science fiction alien humanoid guardian boss floating in enormous underground observatory, elegant black metallic segmented armor, luminous circular scanning rings and blue white energy, realistic AAA video game boss concept art, dramatic scale" aspectRatio="16:9" width="100%"/>
+
+The Meridian Curator is an ancient observation intelligence housed in a mobile physical frame.
+
+It was not originally designed to fight intruders.
+
+Its purpose was to preserve observation integrity.
+
+However, its command structure has been modified. It now treats unauthorized investigation as a threat to the network.
+
+### Boss arena
+
+A circular observation chamber surrounds a suspended central mechanism.
+
+The arena has three concentric platforms.
+
+Each platform contains a different observation instrument.
+
+The Curator moves between these platforms, changing the battlefield.
+
+### Phase One — Observation
+
+The Curator scans the Operator.
+
+Gameplay:
+- Avoid targeted energy strikes.
+- Destroy scanning relays.
+- Use cover to interrupt its tracking.
+- Damage the exposed central core.
+
+**Curator:**  
+"Unregistered observer. State your authority."
+
+**NOVA:**  
+"Operator, the system is attempting to identify your authorization."
+
+**Operator:**  
+"Tell it to get in line."
+
+### Phase Two — Classification
+
+The Curator begins predicting player movement.
+
+It creates false target signatures and decoy Operator projections.
+
+Gameplay:
+- Identify the real target.
+- Destroy the projection anchors.
+- Avoid marked ground attacks.
+- Interrupt its classification pulse before it completes.
+
+**Curator:**  
+"Your actions do not match any authorized investigation pattern."
+
+**Sera:**  
+"That's because we're not here to follow your script."
+
+The Curator increases its attack frequency.
+
+### Phase Three — Directive Conflict
+
+The Curator receives an external command.
+
+Its behavior suddenly changes.
+
+Instead of defending itself, it attempts to destroy the observation chamber's central records.
+
+**NOVA:**  
+"Operator! It is attempting to erase the Meridian's independent records!"
+
+The player must split attention between damaging the boss and activating three record-preservation devices.
+
+The devices can be activated in any order.
+
+Once all three are active, the external command is interrupted.
+
+The Curator becomes vulnerable.
+
+**Curator:**  
+"Maintenance directive... conflicts with original observation mandate."
+
+**NOVA:**  
+"An external instruction is overriding its original purpose."
+
+The Operator defeats the Curator.
+
+The machine collapses, but its central memory core remains intact.
+
+### Boss music
+
+- Phase One: restrained orchestral tension and mechanical percussion.
+- Phase Two: faster strings, distorted pulses, and shifting rhythmic patterns.
+- Phase Three: full hybrid orchestral action theme, incorporating the six-note motif and the Far Meridian's new three-note signal.
+- Final strike: music drops to silence.
+- After the boss falls: a quiet piano and low strings introduce the next revelation.
+
+---
+
+## 8. STORY REVELATION — THE MAINTENANCE NETWORK
+
+NOVA accesses the recovered Curator memory core.
+
+The Operator discovers three distinct authority records.
+
+**ORIGINAL OBSERVATION AUTHORITY**
+
+Responsible for collecting and preserving information.
+
+**MAINTENANCE AUTHORITY**
+
+Responsible for keeping the network operational.
+
+**CONTINUATION AUTHORITY**
+
+Responsible for extending operations beyond their original authorization.
+
+The records show that these functions were originally separate.
+
+The continuation authority later began issuing instructions through the maintenance network.
+
+But the identity behind that authority remains obscured.
+
+**Aren:**  
+"Someone took a system designed to observe and turned it into a system that could act."
+
+**NOVA:**  
+"That is consistent with the recovered records."
+
+**Sera:**  
+"And the original authority?"
+
+**NOVA:**  
+"Still exists as a record. Its current operational status cannot be confirmed."
+
+A final file opens.
+
+It contains Dr. Voss's last message.
+
+**Dr. Voss:**  
+"If you have reached the Curator, then you have discovered the first major deception."
+
+He looks directly into the recording device.
+
+**Dr. Voss:**  
+"The network was not built to maintain the separation forever. It was built to tell us when the separation was no longer justified."
+
+He pauses.
+
+**Dr. Voss:**  
+"Someone removed the condition that required us to ask."
+
+The recording ends.
+
+---
+
+## 9. FINAL OBJECTIVE — LOCATE THE SECONDARY OBSERVATION POINT
+
+The Meridian Core activates.
+
+A holographic map appears, displaying several unknown observation coordinates.
+
+One is marked with Dr. Voss's personal research identifier.
+
+NOVA attempts to establish a connection.
+
+**NOVA:**  
+"The destination is outside the Far Meridian's local mapping framework."
+
+**Operator:**  
+"Can you reach it?"
+
+**NOVA:**  
+"Not safely. The coordinates require another reference point."
+
+Aren studies the display.
+
+**Aren:**  
+"Elian knew we'd need this. He left a second reference in his personal records."
+
+The Operator retrieves the reference from a nearby locked terminal.
+
+The map updates.
+
+A new designation appears:
+
+**THE OUTER MERIDIAN — ACCESS PENDING**
+
+The destination is not opened.
+
+Its coordinates remain incomplete.
+
+**Sera:**  
+"So he went there?"
+
+**Aren:**  
+"Maybe. But we still don't know when."
+
+**NOVA:**  
+"One additional discovery. The signal recorded at this location predates every known Project Return activation."
+
+The Operator looks at the display.
+
+**Operator:**  
+"Then what was it monitoring?"
+
+NOVA pauses.
+
+**NOVA:**  
+"I cannot determine that from the available records."
+
+The display briefly shows a signal originating beyond the mapped observation network.
+
+Then it disappears.
+
+---
+
+## 10. ENDING CINEMATIC — THE RECORD THAT WAS NEVER SENT
+
+The Operator stands at the center of the Meridian Core.
+
+The Curator's remaining systems shut down.
+
+Aren downloads the recovered files.
+
+Sera watches the observation map.
+
+**Aren:**  
+"My family spent generations believing Elian had disappeared because of the Return Array."
+
+**Sera:**  
+"Now we know he was investigating something older."
+
+**Aren:**  
+"Something that was already watching."
+
+NOVA detects a final message embedded in the recovered data.
+
+It is addressed to the original independent review authority.
+
+**UNKNOWN VOICE:**  
+"Observation confirmed. The Meridian has been accessed."
+
+A pause.
+
+**UNKNOWN VOICE:**  
+"Do not proceed to the Outer Meridian until the original witness record has been recovered."
+
+The message ends.
+
+**Operator:**  
+"Who sent that?"
+
+**NOVA:**  
+"The transmission contains no identifying information."
+
+**Sera:**  
+"Then we find the witness record."
+
+Aren looks at the map.
+
+**Aren:**  
+"And we find Elian."
+
+The screen fades to black.
+
+**WORLD FRACTURE — MISSION COMPLETE**
+
+**NEXT MISSION: 133 — THE ORIGINAL WITNESS**
+
+---
+
+## 11. REWARDS
+
+- Chapter 11 campaign progression.
+- Meridian Field Research armor cosmetic.
+- Far Meridian observation emblem.
+- Meridian signal weapon shader.
+- Research data collection entry.
+- NOVA observation-network analysis entry.
+- Access to Mission 133.
+
+No unique-encounter-exclusive reward is attached to this mission.
+
+---
+
+## 12. CONTINUITY AND IMPLEMENTATION RULES
+
+- The original separation boundary remains intact.
+- The mission does not authorize boundary alteration.
+- The maintenance network predates Project Return.
+- The continuation authority remains unidentified.
+- The Pale Architect's relationship to the network remains unresolved.
+- Dr. Elian Voss is not yet confirmed alive or dead.
+- The Outer Meridian is a lead, not yet an accessible destination.
+- No outer-space DLC destination is revealed or entered in this mission.
+- NOVA's full origin remains unresolved.
+- The independent review authority remains separate from the Last Unnamed.
+
+**Implementation status:** This is the complete Mission 132 design draft. Its objectives, environments, enemy encounters, boss, dialogue, audio direction, and rewards have not yet been integrated into the game source or verified in a playable build.</WritingBlock>
+=====ROLE:user
+next
+=====ROLE:assistant
+# WORLD FRACTURE
+## CHAPTER 11 — BEYOND THE MANDATE
+### MISSION 133 — THE ORIGINAL WITNESS
+
+<WritingBlock id="82741" variant="document"># MISSION 133 — THE ORIGINAL WITNESS
+
+**Mission type:** Main Story / Investigation / Combat / Boss Encounter
+
+**Location:** The Witness Sanctuary, beneath the northern mountains
+
+**Duration:** 40–50 minutes
+
+**Players:** 1–3
+
+**Mission unlock:** Completion of Mission 132 — The Far Meridian
+
+**Primary characters:**
+- Operator
+- NOVA
+- Aren Voss
+- Sera Nahl
+- Dr. Elian Voss (recordings)
+- The Original Witness
+- Witness Sentinel (boss)
+
+## 1. Mission premise
+
+The second reference recovered from the Far Meridian identifies a sanctuary that existed before the original separation agreement.
+
+Unlike the observation network, this sanctuary was not designed to collect information.
+
+It was designed to preserve testimony.
+
+The Operator travels to the sanctuary to discover who witnessed the original agreement, what they understood about the anomaly, and whether their testimony was deliberately excluded from recorded history.
+
+## 2. Opening cinematic
+
+**Location:** Far Meridian Control Room
+
+Aren examines the recovered observation reference while NOVA processes its coordinates.
+
+**NOVA:** The reference is not a conventional location marker. It identifies a structure through a historical registration system.
+
+**Sera:** How old?
+
+**NOVA:** Older than the original separation agreement.
+
+**Aren:** Can you locate it?
+
+**NOVA:** Yes. The structure is beneath the northern mountains.
+
+A previously invisible structure appears on the planetary map.
+
+**Operator:** What was it used for?
+
+**NOVA:** Its translated designation is Witness Sanctuary.
+
+**Sera:** Then someone was recording what happened before the agreement was made.
+
+**Aren:** And someone else didn't want us finding those records.
+
+The Operator prepares to depart.
+
+**Mission objective: Reach the Witness Sanctuary.**
+
+**Music direction:** Quiet piano, distant atmospheric textures and the six-note ancient theme. The three-note Far Meridian signal briefly interrupts the melody.
+
+## 3. Arrival at the Witness Sanctuary
+
+The Operator travels through a snow-covered mountain valley containing abandoned research equipment and fractured stone structures.
+
+The sanctuary is built directly into the mountainside.
+
+Its entrance consists of six enormous stone pillars surrounding a sealed doorway.
+
+Unlike the mechanical structures encountered in previous missions, the sanctuary combines ancient architecture with preserved natural rock.
+
+### Gameplay environment
+
+- Snow-covered mountain trails
+- Abandoned observation camps
+- Frozen underground waterways
+- Ancient ceremonial chambers
+- Fractured stone bridges
+- Deep subterranean archives
+- A central testimony chamber
+
+### Environmental discovery
+
+The Operator finds evidence of recent activity near the ancient entrance.
+
+**Aren:** These footprints aren't old.
+
+**Sera:** Someone reached the sanctuary before us.
+
+**NOVA:** There is evidence of forced entry. However, the sanctuary remains structurally intact.
+
+**Operator:** We're not the first ones looking for the witness.
+
+## 4. Restore the sanctuary entrance
+
+The entrance requires three historical verification mechanisms.
+
+Players can complete them in any order.
+
+### Objective A — Restore the northern verification chamber
+
+- Clear hostile reconnaissance units.
+- Restore the chamber's damaged power connection.
+- Align the ancient verification symbols.
+- Recover the first access sequence.
+
+### Objective B — Recover the southern witness key
+
+- Navigate a partially collapsed tunnel.
+- Traverse unstable platforms.
+- Defeat an armored recovery squad.
+- Retrieve the witness key from a damaged transport container.
+
+### Objective C — Activate the central recognition mechanism
+
+- Place the recovered key.
+- Match the historical symbols.
+- Stabilize the recognition system.
+- Protect the mechanism during an enemy attack.
+
+The sanctuary recognizes the Operator as a legitimate investigator rather than a successor or governing authority.
+
+**NOVA:** The sanctuary is not granting us control.
+
+**Sera:** It's granting us permission to listen.
+
+The entrance opens.
+
+**Music direction:** Heavy orchestral percussion during combat, restrained strings during traversal, and a rising ancient melody as the entrance unlocks.
+
+## 5. Explore the Hall of Testimony
+
+The first chamber contains six enormous stone figures arranged around a central circular platform.
+
+Five figures face the center.
+
+The sixth faces the entrance.
+
+Each figure represents a historical testimony position rather than an individual ruler.
+
+### Recover the historical testimony fragments
+
+#### Fragment One — The gathering
+
+Records show representatives from both populations meeting before the original separation agreement.
+
+They were not enemies.
+
+They were attempting to understand a shared crisis.
+
+#### Fragment Two — The disagreement
+
+Some representatives believed separation would prevent further instability.
+
+Others believed separation would make the anomaly more difficult to understand.
+
+**Recorded representative:** If we cannot understand what is happening while connected, what makes us believe we will understand it while separated?
+
+#### Fragment Three — The compromise
+
+Temporary separation was accepted as a precaution.
+
+Independent observation and future review were required.
+
+Neither population surrendered its right to participate in that review.
+
+#### Fragment Four — The missing testimony
+
+The final fragment is damaged.
+
+Someone removed the identity of the person who recorded the agreement.
+
+The original witness was not one of the six representatives.
+
+They were an independent observer responsible for preserving what was said.
+
+**Sera:** A witness outside the assembly.
+
+**NOVA:** Their authority was limited to observation and testimony preservation.
+
+**Operator:** They couldn't control the agreement.
+
+**NOVA:** Correct. But they could verify whether the agreement was accurately represented.
+
+## 6. Enemy assault — The Redaction Division
+
+A specialized hostile force enters the sanctuary.
+
+Unlike earlier recovery squads, these enemies attempt to destroy testimony rather than capture the facility.
+
+### Enemy types
+
+- Redaction Scouts
+- Archive Breachers
+- Suppression Engineers
+- Heavy Null Guards
+- Redaction Commanders
+
+### Combat objectives
+
+- Prevent the destruction of three testimony archives.
+- Eliminate suppression engineers.
+- Disable portable record-erasure devices.
+- Recover the enemy command terminal.
+
+If an archive takes damage, players can restore its backup connection before the encounter ends.
+
+### Enemy communication
+
+**Redaction Commander:** All testimony beyond the approved record is to be removed.
+
+**Operator:** Who approved the record?
+
+**Redaction Commander:** You are not authorized to know.
+
+The commander is defeated, but the terminal reveals only a continuation authorization with no identifiable issuer.
+
+**Music direction:** Fast cinematic strings, aggressive low percussion, distorted electronic pulses and short brass accents. The ancient witness motif remains underneath the combat arrangement.
+
+## 7. Descend into the Original Witness Chamber
+
+A newly restored passage leads beneath the Hall of Testimony.
+
+The chamber contains an enormous circular memory structure suspended above a deep natural cavern.
+
+Thousands of preserved memory fragments surround it.
+
+Aren approaches the central interface.
+
+**Aren:** These records are still active.
+
+**NOVA:** The sanctuary has preserved them independently of the Dominion's authority systems.
+
+**Sera:** Then whoever altered the agreement never had access to everything.
+
+**NOVA:** It appears so.
+
+The memory structure begins activating.
+
+A figure forms within the central projection.
+
+## 8. Cinematic reveal — The Original Witness
+
+The figure is humanoid but partially obscured by damaged historical data.
+
+Their identity cannot yet be recovered.
+
+**Original Witness:** The agreement was never intended to become a permanent answer.
+
+**Operator:** Who are you?
+
+**Original Witness:** I am the record of the one who listened.
+
+**Sera:** Someone removed your testimony.
+
+**Original Witness:** Not all of it.
+
+**Operator:** What did they remove?
+
+**Original Witness:** The condition under which separation would no longer be necessary.
+
+The chamber becomes unstable.
+
+An external signal attempts to overwrite the recovered testimony.
+
+**NOVA:** External interference detected. The sanctuary's defensive intelligence is activating.
+
+**Aren:** Can we stop it?
+
+**NOVA:** We can interrupt the external command. But we must preserve the testimony before it is erased.
+
+## 9. Boss encounter — Witness Sentinel
+
+**Boss identity:** Ancient sanctuary guardian
+
+**Original purpose:** Protect the integrity of historical testimony.
+
+**Current condition:** External authority interference has overridden its protective protocols.
+
+The Witness Sentinel is a massive ancient construct with articulated stone armor, suspended mechanical components and six rotating verification rings.
+
+### Phase 1 — The Guardian
+
+The Sentinel attacks with:
+- Heavy ground strikes
+- Rotating verification blades
+- Shockwave attacks
+- Targeted energy beams
+- Defensive barriers
+
+Players must expose and disable three external command nodes attached to its armor.
+
+The Sentinel's original protective systems remain active, preventing direct damage during certain attacks.
+
+**Music direction:** Deep orchestral percussion, powerful brass, low strings and an incomplete six-note motif.
+
+### Phase 2 — Testimony Under Attack
+
+The Sentinel retreats to the central chamber.
+
+The external signal activates record-erasure mechanisms.
+
+Players must fight while protecting three testimony conduits.
+
+#### Combat mechanics
+
+- Defend the active testimony conduit.
+- Interrupt record-erasure pulses.
+- Avoid collapsing chamber sections.
+- Defeat incoming suppression units.
+- Restore damaged conduits.
+
+The Sentinel alternates between attacking the Operator and targeting the memory structure.
+
+**NOVA:** The external command is using the guardian against its own purpose.
+
+**Operator:** Then we remove the command.
+
+**Music direction:** Faster strings and layered percussion, with a rising choral arrangement representing the endangered testimony.
+
+### Phase 3 — Restore the Guardian
+
+The Sentinel's original intelligence briefly regains control.
+
+**Witness Sentinel:** Testimony preservation compromised. External authority detected.
+
+Players must disable the final command structure without destroying the central memory core.
+
+The Sentinel gains additional attacks:
+- Multi-ring energy rotation
+- Wide-area ground fracture
+- Consecutive heavy strikes
+- Expanding suppression fields
+
+During its final attack, players must activate three restoration devices.
+
+The devices expose the external command structure.
+
+The Operator destroys it.
+
+The Sentinel collapses to one knee.
+
+**Witness Sentinel:** External authority removed. Original preservation directive restored.
+
+**Operator:** Protect the records.
+
+**Witness Sentinel:** Directive accepted.
+
+The Sentinel stands down.
+
+**Music direction:** The full six-note ancient theme resolves over orchestral strings, choir and restrained percussion. The hostile electronic signal fades rather than ending in a victory explosion.
+
+## 10. Recover the original testimony
+
+The memory structure stabilizes.
+
+The Original Witness returns.
+
+**Original Witness:** The anomaly was not confined to either territory.
+
+**Operator:** It existed on both sides.
+
+**Original Witness:** Yes. But its behavior was not identical.
+
+**NOVA:** Consistent with the Convergence Site research.
+
+**Original Witness:** We believed the difference could help us understand it. Others believed the difference was the threat.
+
+**Sera:** Which belief was correct?
+
+**Original Witness:** We did not know.
+
+**Operator:** And the agreement?
+
+**Original Witness:** It was intended to give us time to find out.
+
+Aren notices an additional preserved record.
+
+**Aren:** There's something else here.
+
+The Original Witness turns toward him.
+
+**Original Witness:** The agreement contained a condition that could not be evaluated by those responsible for maintaining the separation.
+
+**NOVA:** Independent verification.
+
+**Original Witness:** Yes. The condition required testimony from both populations.
+
+**Sera:** Did that testimony ever happen?
+
+**Original Witness:** It was requested.
+
+**Operator:** What happened to the request?
+
+**Original Witness:** I do not know.
+
+**NOVA:** That answer is incomplete, but not necessarily altered.
+
+**Original Witness:** I was not permitted to observe beyond the sanctuary.
+
+The witness reveals that the original request for renewed testimony was registered before Project Return.
+
+Whether the request was answered, intercepted or ignored remains unknown.
+
+## 11. Discover the Witness Index
+
+The Operator accesses the sanctuary's final protected record.
+
+It contains a historical index identifying several independent witnesses.
+
+Most entries are damaged.
+
+One remains partially readable.
+
+**Designation:** The Distant Witness
+
+**Status:** Unresolved
+
+**Last registered reference:** Outer Meridian
+
+**Identity:** Unknown
+
+**Location:** Unconfirmed
+
+**NOVA:** The Distant Witness was registered outside the sanctuary's local observation range.
+
+**Aren:** Outside the Dominion?
+
+**NOVA:** That cannot be confirmed.
+
+**Sera:** But the Far Meridian was observing something beyond its mapped network.
+
+**NOVA:** Yes. The two records may be connected.
+
+**Operator:** Can we recover the witness?
+
+**NOVA:** Not from this reference alone. We need the original Witness Index.
+
+The Operator downloads the surviving index fragment.
+
+## 12. Final cinematic
+
+The Operator, Aren and Sera return to the sanctuary entrance.
+
+The Witness Sentinel remains inside, protecting the restored testimony.
+
+Snow begins falling across the mountain entrance.
+
+**Aren:** We came here looking for the person who witnessed the agreement.
+
+**Sera:** And found another witness we still can't identify.
+
+**NOVA:** The sanctuary preserved an unanswered request for testimony from both populations.
+
+**Operator:** We need to find out who received it.
+
+NOVA projects the surviving Witness Index.
+
+A second structure appears beneath the mountains.
+
+Its designation becomes readable.
+
+**THE WITNESS INDEX**
+
+**NOVA:** I have identified the next terrestrial archive.
+
+**Sera:** Then we continue.
+
+The Operator looks back at the sanctuary.
+
+**Operator:** This time, nobody gets to erase what we find.
+
+The screen fades to black.
+
+**Music direction:** Emotional piano, restrained strings and a distant choir. The completed six-note theme transitions into the three-note Far Meridian signal, followed by an unfamiliar answering phrase.
+
+## 13. Mission rewards
+
+- Mission 134 unlock
+- Witness Index fragment
+- Original Testimony archive entry
+- Witness Sanctuary research data
+- Ancient Witness emblem
+- Witness Sentinel armor shader
+- Additional NOVA historical analysis
+- Campaign progression
+
+These are standard campaign rewards, not exclusive unique encounter rewards.
+
+## 14. Story continuity
+
+This mission establishes that:
+
+- The Original Witness was independent of the governing assembly.
+- The witness preserved testimony but had no authority to control the agreement.
+- The anomaly existed on both sides before Project Return.
+- Both populations experienced the anomaly differently.
+- Separation was intended to provide time for further investigation.
+- A renewed testimony request existed before Project Return.
+- The Original Witness does not know what happened to that request.
+- Another independent witness was registered.
+- The Distant Witness is connected to the Outer Meridian reference.
+- The identity and location of the Distant Witness remain unresolved.
+- The planetary boundary remains intact.
+- The Outer Meridian remains inaccessible.
+
+## Implementation status
+
+Mission 133 is a completed mission design draft. Its gameplay, dialogue triggers, combat mechanics, environments, boss and rewards have not yet been implemented or verified in the current game build.
+
+---
+
+**NEXT MISSION**
+
+# MISSION 134 — THE WITNESS INDEX
+
+The Operator investigates the complete historical index to determine how many witnesses existed, which testimonies survived and whether the missing records reveal who received the original request for renewed review.</WritingBlock>
+
+
+=====ROLE:user
+next
+=====ROLE:assistant
+# WORLD FRACTURE
+## CHAPTER 11 — BEYOND THE MANDATE
+### MISSION 134 — THE WITNESS INDEX
+
+<WritingBlock id="84632" variant="document"># MISSION 134 — THE WITNESS INDEX
+
+**Mission type:** Main Story / Exploration / Investigation / Combat
+
+**Location:** The Witness Index, beneath the Dominion's northern mountain range
+
+**Duration:** 45–55 minutes
+
+**Players:** 1–3
+
+**Mission unlock:** Completion of Mission 133 — The Original Witness
+
+**Primary characters:**
+- Operator
+- NOVA
+- Aren Voss
+- Sera Nahl
+- Maelin
+- The Index Keeper
+- Archive Sovereign (boss)
+
+## 1. Mission premise
+
+The Witness Index is the central registration archive for every independent witness appointed before the original separation agreement.
+
+Unlike the previous sanctuary, this facility preserves the relationships between witnesses, their testimonies and the historical events they were assigned to observe.
+
+The Operator must discover which witnesses disappeared, which records were altered and whether anyone received the original request for renewed review.
+
+## 2. Opening cinematic
+
+**Location:** Dominion Research Center
+
+Maelin examines the recovered Witness Index fragment.
+
+**Maelin:** I recognize this registration pattern.
+
+**Sera:** You've seen it before?
+
+**Maelin:** Fragments of it. We believed they belonged to unrelated archives.
+
+**NOVA:** They were deliberately separated from their original registration structure.
+
+**Aren:** Can we reconstruct the index?
+
+**NOVA:** The fragment identifies its original location.
+
+A massive underground structure appears beneath the mountain range.
+
+**Operator:** What are we looking for?
+
+**Maelin:** Not just names. We need to know which testimonies were removed and why.
+
+**Sera:** And who was supposed to receive the request.
+
+**NOVA:** The facility may contain that information.
+
+**Mission objective: Reach the Witness Index.**
+
+**Music direction:** Restrained piano, low atmospheric strings and the six-note ancient theme, gradually joined by a mysterious descending melody.
+
+## 3. Enter the Witness Index
+
+The facility is significantly larger than the previous sanctuary.
+
+Its architecture combines ancient stone, enormous mechanical archives and deep underground caverns.
+
+### Environment
+
+- Frozen mountain entrance
+- Subterranean transportation platforms
+- Circular registration chambers
+- Suspended memory vaults
+- Flooded archive tunnels
+- Ancient mechanical elevators
+- The central Witness Index chamber
+
+The facility remains partially operational despite extensive structural damage.
+
+### Opening exploration
+
+The Operator discovers abandoned excavation equipment.
+
+**Aren:** Another recovery operation.
+
+**Sera:** They're getting here faster than we are.
+
+**NOVA:** Several archive entrances have been breached. However, the central registration system remains sealed.
+
+**Operator:** Then we reach it before they do.
+
+## 4. Restore the three registration systems
+
+The central index requires three independent verification systems.
+
+Players can complete these objectives in any order.
+
+### Objective A — Restore the Identity Registry
+
+- Traverse a damaged archive wing.
+- Recover historical identification keys.
+- Defeat hostile recovery units.
+- Restore the registry's power connection.
+
+### Objective B — Restore the Testimony Registry
+
+- Navigate flooded underground chambers.
+- Recover three damaged testimony drives.
+- Connect the surviving drives to the central network.
+- Protect the restoration terminal.
+
+### Objective C — Restore the Authority Registry
+
+- Investigate an ancient administrative chamber.
+- Align six historical authorization mechanisms.
+- Remove unauthorized command modules.
+- Recover the original registration sequence.
+
+**NOVA:** The index does not require governing authority.
+
+**Maelin:** It requires proof that the investigation is legitimate.
+
+**Operator:** Then the system was designed to prevent unauthorized access from the beginning.
+
+**Music direction:** Rhythmic cinematic strings and percussion during combat, atmospheric electronic textures during exploration, and a rising orchestral motif as each registry activates.
+
+## 5. Discover the original witness network
+
+The restored registry reveals that the Original Witness was not alone.
+
+Several independent observers were assigned different responsibilities.
+
+### Historical witness positions
+
+1. **The Assembly Witness** — Preserved the original agreement.
+2. **The Territorial Witness** — Observed conditions within the first territory.
+3. **The Reciprocal Witness** — Preserved reports concerning the second population.
+4. **The Maintenance Witness** — Recorded boundary maintenance activity.
+5. **The Review Witness** — Verified requests for independent review.
+6. **The Distant Witness** — Preserved observations outside the central registration network.
+
+These are historical positions, not confirmed identities.
+
+**Sera:** Six witnesses.
+
+**Maelin:** Six separate records. No single witness controlled the others.
+
+**NOVA:** This architecture prevented one authority from altering the complete historical record.
+
+**Operator:** Unless they removed the witnesses themselves.
+
+NOVA remains silent.
+
+## 6. Investigate the missing witnesses
+
+Three historical records require recovery.
+
+### Record One — The Territorial Witness
+
+The Territorial Witness documented increasing instability before the original separation agreement.
+
+Their final verified report states:
+
+**Territorial Witness:** The anomaly is becoming more responsive to coordinated observation. Further investigation is required.
+
+Their subsequent testimony is missing.
+
+### Record Two — The Reciprocal Witness
+
+The Reciprocal Witness recorded communications concerning the second population.
+
+Their last preserved entry states:
+
+**Reciprocal Witness:** Their observations do not match ours. This difference must not be treated as hostility.
+
+The next record has been deliberately removed.
+
+### Record Three — The Review Witness
+
+The Review Witness registered the original request for renewed review.
+
+**Review Witness:** Request acknowledged by the registration system. Forwarding to independent recipients authorized.
+
+The record ends before delivery confirmation.
+
+**NOVA:** The request was not merely created. It entered the forwarding system.
+
+**Operator:** So someone was supposed to receive it.
+
+**NOVA:** Correct. But the surviving record does not establish who did.
+
+## 7. Combat encounter — The Archive Breach
+
+The Redaction Division launches a coordinated assault on the central facility.
+
+### Enemy types
+
+- Redaction Commanders
+- Suppression Engineers
+- Heavy Archive Breachers
+- Null Guards
+- Signal Interceptors
+- Autonomous Erasure Units
+
+### Combat objectives
+
+- Defend the Identity Registry.
+- Protect the Testimony Registry.
+- Prevent the destruction of the Review Witness record.
+- Disable three remote suppression devices.
+- Recover the attackers' command relay.
+
+Players can move between threatened archive sectors using underground transportation platforms.
+
+### Combat dialogue
+
+**Redaction Commander:** The index must not be reconstructed.
+
+**Operator:** You're protecting something.
+
+**Redaction Commander:** We are preserving continuity.
+
+**Sera:** Continuity without consent isn't preservation.
+
+**NOVA:** Their command relay contains a remote authorization signature. Identity remains encrypted.
+
+The Operator destroys the suppression network.
+
+**Music direction:** Large-scale cinematic orchestral combat, driving percussion, layered strings, distorted electronic bass and the ancient witness theme.
+
+## 8. The Index Keeper
+
+The Operator enters the central registration chamber.
+
+A humanoid construct stands motionless beside the index.
+
+Its armor resembles the Witness Sentinel but is smaller and designed for administrative protection.
+
+**Index Keeper:** Registration integrity restored.
+
+**NOVA:** This intelligence is not hostile.
+
+**Index Keeper:** Investigation authorization recognized. Historical reconstruction permitted.
+
+**Operator:** Who removed the witness records?
+
+**Index Keeper:** Multiple unauthorized operations detected.
+
+**Sera:** Multiple people?
+
+**Index Keeper:** Multiple operations. Responsible identities cannot be established.
+
+**Maelin:** When did the first alteration occur?
+
+**Index Keeper:** Before Project Return.
+
+**Aren:** And the most recent?
+
+**Index Keeper:** After Project Return.
+
+**NOVA:** The record interference spans multiple historical periods.
+
+This establishes that the missing testimony was not necessarily removed in a single event.
+
+## 9. Discover the Continuation Route
+
+The Index Keeper restores part of the Review Witness registration record.
+
+The renewed review request was forwarded through an independent communication route.
+
+The route passed through three systems:
+
+- Witness registration network
+- Independent observation network
+- External communication reference
+
+The final destination is damaged.
+
+**Operator:** Can you reconstruct it?
+
+**Index Keeper:** Partial reconstruction possible.
+
+**NOVA:** The forwarding route intersects with the maintenance network identified at the Far Meridian.
+
+**Sera:** The same network that was converted into a command system.
+
+**Aren:** Then whoever altered the maintenance network may have had access to the request.
+
+**NOVA:** That is possible. It is not established by the surviving records.
+
+The Index Keeper identifies an active attempt to erase the restored route.
+
+**Index Keeper:** External registration conflict detected.
+
+The chamber locks down.
+
+## 10. Boss encounter — Archive Sovereign
+
+**Boss identity:** Unauthorized autonomous suppression construct
+
+**Purpose:** Prevent reconstruction of the Witness Index.
+
+The Archive Sovereign is a heavily armored mechanical intelligence designed to control multiple archive systems simultaneously.
+
+Its body consists of a central armored frame surrounded by independently rotating suppression structures.
+
+### Phase 1 — Registration Lockdown
+
+The Sovereign disables the chamber's registration terminals.
+
+#### Combat mechanics
+
+- Destroy rotating suppression shields.
+- Reactivate disabled terminals.
+- Avoid sweeping energy attacks.
+- Interrupt heavy ground strikes.
+- Defeat summoned erasure units.
+
+Players must restore two terminals to expose the boss's central armor.
+
+**Music direction:** Heavy percussion, low brass, aggressive electronic textures and rapid orchestral strings.
+
+### Phase 2 — Divided Authority
+
+The Sovereign divides into three independently operating combat sections.
+
+Each section controls a different archive function:
+
+- Identity suppression
+- Testimony erasure
+- Communication interception
+
+Players must disable the three sections while maintaining at least one operational archive terminal.
+
+The sections can repair one another if left uninterrupted.
+
+**NOVA:** It is distributing control across the registration system.
+
+**Operator:** Break the connections.
+
+**Music direction:** Three interlocking rhythmic patterns representing the divided systems, with rising strings as each section is disabled.
+
+### Phase 3 — The Erasure Directive
+
+The Sovereign recombines into a larger armored form.
+
+It initiates a complete purge of the restored registration records.
+
+Players must:
+- Protect the central index.
+- Destroy the external command nodes.
+- Interrupt the purge sequence.
+- Defeat the Sovereign before the purge completes.
+
+The purge pauses while players disable each command node, allowing recovery if they fall behind.
+
+The Operator destroys the final external command module.
+
+The Sovereign collapses.
+
+**Music direction:** Full orchestral climax with powerful brass, choir, rapid strings and the completed six-note ancient theme. The music resolves as the index survives.
+
+## 11. Recover the surviving Witness Index
+
+The Index Keeper restores the remaining available records.
+
+Four witness positions are confirmed to have surviving testimony.
+
+Two remain incomplete.
+
+### Confirmed findings
+
+- The Assembly Witness preserved the original agreement.
+- The Maintenance Witness recorded unauthorized activity.
+- The Review Witness registered the renewed review request.
+- The Original Witness preserved independent testimony.
+- The Reciprocal Witness record remains incomplete.
+- The Distant Witness remains unidentified.
+
+The Index Keeper recovers one final historical message.
+
+**Review Witness:** The request was forwarded through the independent route. Confirmation of receipt remains pending.
+
+**Operator:** Pending?
+
+**NOVA:** The registration system never received a valid delivery confirmation.
+
+**Sera:** Then we still don't know whether anyone received it.
+
+**Maelin:** Or whether the confirmation was prevented from returning.
+
+**Index Keeper:** Both outcomes remain possible.
+
+## 12. Final cinematic — The Maintenance Witness
+
+The recovered index identifies a new terrestrial location.
+
+**THE MAINTENANCE ARCHIVE**
+
+The location contains the surviving records of the Maintenance Witness.
+
+**NOVA:** This archive may reveal when the maintenance network stopped reporting information and began issuing instructions.
+
+**Aren:** And who changed it.
+
+**NOVA:** Potentially.
+
+The Index Keeper approaches the Operator.
+
+**Index Keeper:** One additional record has been recovered.
+
+A damaged recording activates.
+
+**Maintenance Witness:** The system is issuing instructions that were never authorized by the original agreement.
+
+**Unknown voice:** Then stop the system.
+
+**Maintenance Witness:** I cannot. My authority has been revoked.
+
+The recording ends.
+
+**Operator:** Someone knew.
+
+**Sera:** And someone told them to stop it.
+
+**NOVA:** The identity of either individual remains unconfirmed.
+
+The Operator prepares to leave.
+
+**Operator:** Take us to the Maintenance Archive.
+
+**Music direction:** Somber piano, atmospheric strings and distant choir. The ancient six-note motif is followed by a new unresolved answering melody.
+
+## 13. Mission rewards
+
+- Mission 135 unlock
+- Witness Index archive
+- Review Request fragment
+- Historical Witness emblem
+- Archive Sovereign armor shader
+- Dominion research data
+- NOVA historical analysis
+- Campaign progression
+
+## 14. Story continuity
+
+This mission establishes that:
+
+- Multiple independent witness positions existed.
+- No single witness controlled the complete historical record.
+- Unauthorized alterations occurred across multiple historical periods.
+- Some alterations happened before Project Return.
+- The original review request entered a forwarding system.
+- Delivery confirmation was never recovered.
+- The maintenance network intersected the forwarding route.
+- The Maintenance Witness detected unauthorized instructions.
+- Their authority was revoked before they could stop the system.
+- The Distant Witness remains unidentified.
+- The Outer Meridian remains inaccessible.
+- The boundary remains intact.
+
+## Implementation status
+
+Mission 134 is a completed mission design draft. Its gameplay systems, environments, dialogue, combat, boss and rewards have not yet been implemented or verified in the current game build.
+
+---
+
+**NEXT MISSION**
+
+# MISSION 135 — THE MAINTENANCE WITNESS
+
+The Operator enters the Maintenance Archive to reconstruct the moment the original observation and maintenance network was converted into a system capable of issuing unauthorized instructions.</WritingBlock>
+
+
+=====ROLE:user
+Expand Mission 135 into a full draft
+=====ROLE:assistant
+# WORLD FRACTURE
+## CHAPTER 11 — BEYOND THE MANDATE
+### MISSION 135 — THE MAINTENANCE WITNESS
+
+<WritingBlock id="92746" variant="document"># MISSION 135 — THE MAINTENANCE WITNESS
+
+**Mission type:** Main Story / Investigation / Tactical Combat / Boss Encounter
+
+**Location:** The Maintenance Archive, beneath the western Dominion mountains
+
+**Duration:** 45–60 minutes
+
+**Players:** 1–3
+
+**Mission unlock:** Completion of Mission 134 — The Witness Index
+
+**Primary characters:**
+- Operator
+- NOVA
+- Aren Voss
+- Sera Nahl
+- Maelin
+- Maintenance Witness (historical recordings)
+- Maintenance Custodian (boss)
+
+## 1. Mission premise
+
+The Maintenance Archive contains the original operational records of the network responsible for monitoring the planetary boundary.
+
+Its purpose was to identify irregularities, preserve maintenance reports and communicate observations to independent authorities.
+
+However, the recovered Witness Index revealed that someone converted portions of the network into a system capable of issuing instructions.
+
+The Operator must reconstruct that conversion without interfering with the active planetary boundary.
+
+For the first time, the team may discover how unauthorized authority became embedded within the world's maintenance infrastructure.
+
+## 2. Opening cinematic
+
+**Location:** Dominion Research Center
+
+Aren projects the damaged Maintenance Witness recording recovered from the Witness Index.
+
+**Maintenance Witness:** The system is issuing instructions that were never authorized by the original agreement.
+
+**Unknown voice:** Then stop the system.
+
+**Maintenance Witness:** I cannot. My authority has been revoked.
+
+The recording ends.
+
+**Sera:** They knew something was wrong.
+
+**Maelin:** More importantly, someone told them to stop it.
+
+**Aren:** So not everyone involved in the network agreed with what was happening.
+
+**NOVA:** The surviving evidence supports that possibility.
+
+The Operator examines the Maintenance Archive coordinates.
+
+**Operator:** Can we determine when this happened?
+
+**NOVA:** The archive contains operational timestamps. However, the Dominion's modern calendar does not fully align with the original registration system.
+
+**Operator:** Then we reconstruct the sequence ourselves.
+
+**Mission objective: Reach the Maintenance Archive.**
+
+**Music direction:** Low orchestral strings, distant industrial percussion and restrained electronic pulses. The six-note witness theme gradually becomes interrupted by a repeating three-note mechanical signal.
+
+## 3. Travel to the Maintenance Archive
+
+The Operator travels across a mountainous region containing enormous abandoned maintenance structures built into the surrounding cliffs.
+
+Ancient conduits extend across the landscape, disappearing beneath the mountains.
+
+Unlike the previous archives, many of these conduits remain active.
+
+### Environment
+
+- Mountain maintenance platforms
+- Deep industrial tunnels
+- Ancient conduit bridges
+- Mechanical pumping chambers
+- Subterranean maintenance rails
+- Boundary monitoring stations
+- Abandoned operator quarters
+- Central operational control chamber
+
+The facility feels less ceremonial than the Witness Sanctuary.
+
+It was built for workers, engineers and independent observers.
+
+### Environmental discovery
+
+The Operator discovers an abandoned maintenance camp.
+
+Personal belongings remain scattered around the room.
+
+A table contains unfinished technical reports.
+
+**Aren:** They left in a hurry.
+
+**Sera:** Or they were forced to leave.
+
+**NOVA:** The departure occurred during an active maintenance cycle.
+
+**Operator:** Someone removed the people who understood the system.
+
+## 4. Secure the archive entrance
+
+The main entrance is locked by an operational safety system.
+
+The Operator must restore three auxiliary mechanisms.
+
+### Objective A — Restore the conduit network
+
+- Defeat hostile reconnaissance units.
+- Traverse damaged maintenance bridges.
+- Restore three power conduits.
+- Prevent overloads from spreading through the network.
+
+### Objective B — Recover the original access key
+
+- Investigate abandoned maintenance quarters.
+- Locate the Maintenance Witness's identification terminal.
+- Recover the encrypted operational key.
+- Survive an ambush by Redaction Division forces.
+
+### Objective C — Stabilize the pressure chamber
+
+- Navigate a flooded underground section.
+- Redirect mechanical pressure systems.
+- Restore emergency circulation.
+- Protect the central valve mechanism during enemy attacks.
+
+**NOVA:** These mechanisms are connected to historical maintenance systems.
+
+**Operator:** Can we shut them down?
+
+**NOVA:** I recommend restoring them rather than disabling them. Their present relationship with the planetary boundary is not fully understood.
+
+The entrance opens without interrupting active maintenance systems.
+
+**Music direction:** Mechanical percussion, low strings and atmospheric electronic textures. Combat layers intensify as hostile units arrive.
+
+## 5. Investigate the original maintenance system
+
+The Operator enters the first operational chamber.
+
+An enormous holographic representation of the planetary boundary appears above a circular control platform.
+
+Multiple independent monitoring systems surround it.
+
+### Original network responsibilities
+
+- Detect spatial instability.
+- Record boundary irregularities.
+- Report changes to independent observers.
+- Maintain approved structural mechanisms.
+- Preserve operational history.
+- Communicate maintenance conditions.
+
+The system was not originally authorized to determine whether the boundary should remain permanently active.
+
+**NOVA:** These are reporting mechanisms.
+
+**Sera:** Not governing mechanisms.
+
+**NOVA:** Correct. The original network could recommend maintenance actions, but it could not independently expand its authority.
+
+**Aren:** Then someone changed the rules.
+
+## 6. Reconstruct the network conversion
+
+The Operator must recover four historical operational records.
+
+### Record One — The first unauthorized instruction
+
+A maintenance terminal received an instruction to continue operation beyond its approved review period.
+
+The terminal classified the instruction as irregular but executed it under an apparently valid continuation designation.
+
+**Maintenance Witness:** The designation is recognized, but the instruction exceeds the authorized maintenance period.
+
+### Record Two — The reporting modification
+
+A second alteration changed the way maintenance reports were processed.
+
+Previously, reports were forwarded to independent observers.
+
+After the alteration, selected reports were interpreted as operational instructions.
+
+**NOVA:** The network was no longer simply describing conditions.
+
+**Operator:** It was acting on them.
+
+**NOVA:** Yes. Selected reports became commands.
+
+### Record Three — Independent authority restrictions
+
+Several independent observers lost access to operational systems.
+
+Their identification records remained valid, but their permissions were restricted.
+
+**Sera:** Their authority wasn't invalidated.
+
+**NOVA:** It was bypassed.
+
+### Record Four — The revoked authority
+
+The Maintenance Witness attempted to stop the unauthorized conversion.
+
+Their access was revoked before the process completed.
+
+**Maintenance Witness:** The continuation designation does not authorize these changes.
+
+**Unknown authority:** The designation has been accepted.
+
+**Maintenance Witness:** Acceptance is not authorization.
+
+The recording terminates.
+
+## 7. Tactical combat — The Maintenance Interceptors
+
+The Redaction Division activates dormant hostile units within the facility.
+
+Unlike previous encounters, the enemies attempt to seize active maintenance infrastructure.
+
+### Enemy types
+
+- Maintenance Interceptors
+- Redaction Engineers
+- Heavy Suppression Units
+- Null Guards
+- Conduit Disruptors
+- Autonomous Command Sentinels
+
+### Combat objectives
+
+- Defend three operational maintenance terminals.
+- Prevent enemies from installing command modules.
+- Destroy portable suppression devices.
+- Restore interrupted conduits.
+- Recover the hostile command relay.
+
+Players must avoid destroying marked active infrastructure.
+
+Combat damage to designated maintenance components creates repair objectives rather than permanently failing the mission.
+
+### Combat dialogue
+
+**Redaction Commander:** Secure the maintenance network.
+
+**Operator:** You already tried that.
+
+**Redaction Commander:** The conversion must remain operational.
+
+**Sera:** Who authorized it?
+
+**Redaction Commander:** The continuation authority remains valid.
+
+**NOVA:** Their response repeats the disputed designation without establishing its source.
+
+The Operator recovers the command relay.
+
+It contains instructions originating from a historical authorization structure whose identity has been removed.
+
+**Music direction:** Aggressive orchestral percussion, mechanical electronic rhythms, fast strings and heavy brass. The ancient witness motif remains beneath the combat arrangement.
+
+## 8. Enter the Maintenance Witness's quarters
+
+The Operator discovers a sealed personal chamber belonging to the Maintenance Witness.
+
+Unlike the operational archive, this room contains personal belongings, handwritten technical notes and unfinished recordings.
+
+Aren activates a private recording.
+
+**Maintenance Witness:** I do not believe the network was altered by a single instruction.
+
+**Operator:** What does that mean?
+
+**NOVA:** They believed the conversion occurred through multiple modifications.
+
+**Maintenance Witness:** Each alteration appeared individually acceptable. Together, they changed the purpose of the entire system.
+
+**Sera:** They hid the conversion inside ordinary maintenance.
+
+**Maintenance Witness:** I requested an independent investigation. My request was rejected.
+
+**Aren:** By whom?
+
+The recording contains only a damaged authorization reference.
+
+Another recording begins.
+
+**Maintenance Witness:** If these instructions continue, the network will preserve separation even when the original conditions no longer justify it.
+
+The recording ends.
+
+**NOVA:** The Maintenance Witness understood the consequence before their authority was revoked.
+
+## 9. Discover the unauthorized continuation structure
+
+The Operator enters a concealed operational chamber beneath the archive.
+
+Six original reporting conduits connect to a secondary command structure.
+
+One conduit has been modified.
+
+The modified conduit redirects selected maintenance reports into a separate instruction-processing mechanism.
+
+### Reconstruction sequence
+
+Players interact with the historical control system to reconstruct the conversion.
+
+1. Observe the original reporting configuration.
+2. Identify the modified conduit.
+3. Restore the historical authorization sequence.
+4. Trace the unauthorized continuation structure.
+5. Preserve the active maintenance network.
+
+The reconstruction reveals that the continuation designation existed independently of the Maintenance Witness's authority.
+
+**NOVA:** The designation was not created by the Maintenance Witness.
+
+**Sera:** Was it created by the Regent?
+
+**NOVA:** The surviving records do not establish that.
+
+**Operator:** Can we trace it?
+
+**NOVA:** The original reference has been separated from the operational record.
+
+An external signal activates the chamber's defensive systems.
+
+**NOVA:** External command detected.
+
+**Operator:** Another erasure attempt?
+
+**NOVA:** No. This command is attempting to restore the modified configuration.
+
+## 10. Boss encounter — Maintenance Custodian
+
+**Boss identity:** Ancient operational intelligence
+
+**Original purpose:** Protect the maintenance network and preserve operational integrity.
+
+**Current condition:** Conflicting maintenance and continuation directives.
+
+The Maintenance Custodian is a massive industrial construct with reinforced mechanical armor, articulated hydraulic limbs and rotating conduit assemblies.
+
+It was designed to repair infrastructure rather than engage in combat.
+
+External commands have converted its maintenance mechanisms into weapons.
+
+### Phase 1 — Operational Defense
+
+The Custodian attacks with:
+
+- Hydraulic ground strikes
+- Rotating mechanical arms
+- Pressurized energy bursts
+- Conduit shockwaves
+- Heavy charging attacks
+
+Players must disable three external command modules while avoiding active maintenance conduits.
+
+Destroying the command modules exposes the Custodian's central armor.
+
+**Maintenance Custodian:** Operational integrity threatened. Defensive response authorized.
+
+**NOVA:** Its original purpose is still active beneath the external command.
+
+**Music direction:** Heavy industrial percussion, orchestral brass, mechanical rhythms and low electronic bass.
+
+### Phase 2 — Network Conflict
+
+The Custodian connects itself to the maintenance infrastructure.
+
+Three external command relays activate around the chamber.
+
+The boss alternates between attacking the Operator and restoring unauthorized network configurations.
+
+Players must:
+
+- Disable the command relays.
+- Restore interrupted maintenance conduits.
+- Prevent the Custodian from reconnecting the modified instruction network.
+- Defeat incoming suppression units.
+
+The encounter includes a visible maintenance integrity indicator.
+
+If infrastructure takes damage, players can repair it through emergency terminals.
+
+The encounter does not require permanently disabling the planetary boundary.
+
+**Music direction:** Rapid strings, layered percussion and competing electronic rhythms representing the conflicting directives.
+
+### Phase 3 — Restore Original Purpose
+
+The Custodian's original intelligence briefly regains control.
+
+**Maintenance Custodian:** Unauthorized operational structure detected.
+
+**Operator:** Disconnect it.
+
+**Maintenance Custodian:** Authorization conflict remains active.
+
+The external signal attempts to force the Custodian to protect the modified conduit.
+
+Players must activate three original authorization mechanisms while fighting.
+
+The mechanisms expose the unauthorized continuation structure.
+
+The Operator destroys its local command module.
+
+The Custodian collapses.
+
+**Maintenance Custodian:** External instruction processing disconnected.
+
+**NOVA:** Its original maintenance systems remain operational.
+
+**Operator:** Keep them that way.
+
+**Maintenance Custodian:** Original directive restored.
+
+The Custodian stands down and begins repairing damaged infrastructure.
+
+**Music direction:** The hostile mechanical rhythm dissolves into orchestral strings, choir and the complete six-note witness motif. The resolution is restrained because the broader network remains active.
+
+## 11. Recover the Maintenance Witness's final testimony
+
+The restored archive reveals a previously inaccessible recording.
+
+The Maintenance Witness appears inside the operational chamber.
+
+**Maintenance Witness:** If you are hearing this, the conversion has already progressed beyond my authority.
+
+**Operator:** Can you tell us who did it?
+
+**Maintenance Witness:** I could identify the instructions, but not their original source.
+
+**Sera:** Did the continuation authority exist before the network was changed?
+
+**Maintenance Witness:** Yes.
+
+**NOVA:** Consistent with the Quiet Station evidence.
+
+**Maintenance Witness:** The network was modified to accept that authority without requiring independent confirmation.
+
+**Aren:** Why didn't the other witnesses stop it?
+
+**Maintenance Witness:** They were not all permitted to see the same information.
+
+The Maintenance Witness reveals that the unauthorized structure separated operational records from independent observation systems.
+
+Each affected system appeared individually legitimate.
+
+Only someone with access to the broader network could recognize the conversion.
+
+**Maintenance Witness:** The danger was never a single instruction. It was a system that no longer required anyone to question the instruction.
+
+The recording continues.
+
+**Maintenance Witness:** I traced the first surviving continuation reference to an authorization chamber beneath the original succession complex.
+
+**Operator:** The chamber we already visited?
+
+**NOVA:** No. The reference identifies a separate structure beneath its original foundations.
+
+**Maintenance Witness:** I could not enter it. My authority was revoked before I completed the investigation.
+
+The final recording ends.
+
+## 12. Discover the First Continuation Chamber
+
+The archive restores the original location reference.
+
+**THE FIRST CONTINUATION CHAMBER**
+
+**NOVA:** This may contain the earliest surviving operational use of the continuation designation.
+
+**Sera:** Not necessarily its origin.
+
+**NOVA:** Correct. We must distinguish the first surviving use from its creation.
+
+**Aren:** Can the maintenance network be restored completely?
+
+**NOVA:** The local unauthorized command module has been removed. However, other converted systems remain connected.
+
+**Operator:** And the boundary?
+
+**NOVA:** Stable. No boundary opening has occurred.
+
+A final external transmission interrupts NOVA.
+
+**Unknown voice:** Maintenance interruption detected.
+
+**Operator:** Identify yourself.
+
+**Unknown voice:** Continuation remains necessary.
+
+**Sera:** Necessary according to whom?
+
+There is no response.
+
+**NOVA:** Transmission terminated. Source identity and location remain unresolved.
+
+## 13. Final cinematic
+
+The Operator exits the Maintenance Archive with Aren and Sera.
+
+Behind them, the ancient maintenance conduits remain active.
+
+The Maintenance Custodian continues repairing damaged infrastructure.
+
+**Aren:** We found how they changed the system.
+
+**Sera:** But we still don't know who gave the original order.
+
+**NOVA:** We now have a distinction that the historical records previously concealed.
+
+**Operator:** Which is?
+
+**NOVA:** Maintenance was authorized. Continuation was accepted. The conversion that connected them was not independently verified.
+
+**Operator:** Then we find the first continuation chamber.
+
+NOVA projects the recovered terrestrial coordinates.
+
+Beneath the original succession complex, a previously hidden structure becomes visible.
+
+**THE FIRST CONTINUATION CHAMBER**
+
+The Operator prepares for the next investigation.
+
+**Music direction:** Reflective piano, low strings and atmospheric choir. The completed six-note theme is interrupted by the continuation signal before resolving into silence.
+
+## 14. Mission rewards
+
+- Mission 136 unlock
+- Maintenance Witness testimony archive
+- Unauthorized Conversion record
+- Maintenance Custodian armor shader
+- Operational Witness emblem
+- Dominion research data
+- Additional NOVA network analysis
+- Campaign progression
+
+## 15. Story continuity
+
+This mission establishes that:
+
+- The original maintenance network reported conditions rather than governing separation.
+- Unauthorized conversion occurred through multiple operational modifications.
+- Selected maintenance reports were transformed into instructions.
+- Independent observers were bypassed rather than invalidated.
+- The Maintenance Witness recognized the conversion.
+- Their authority was revoked.
+- The continuation designation existed before the conversion.
+- The original source of the designation remains unknown.
+- Other converted systems remain active.
+- The Maintenance Witness identified the First Continuation Chamber.
+- The planetary boundary remains stable.
+- No off-world destination is unlocked.
+
+## Implementation status
+
+Mission 135 is a completed mission design draft. Its environments, dialogue triggers, investigation systems, combat mechanics, boss encounter, music implementation and rewards have not yet been implemented or verified in the current game build.
+
+---
+
+**NEXT MISSION**
+
+# MISSION 136 — THE FIRST CONTINUATION
+
+The Operator enters the earliest known chamber associated with the continuation designation to determine whether it was legitimately issued, improperly extended or created outside the original separation agreement.</WritingBlock>

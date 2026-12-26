@@ -126,7 +126,10 @@
   "128-the-convergence-warden": "relay-guardian",
   "129-the-array-executor": "fracture-executioner",
   "130-the-vault-anomaly": "astravore",
-  "131-the-station-warden": "lockdown-warden"
+  "131-the-station-warden": "lockdown-warden",
+  "132-the-meridian-curator": "research-guardian",
+  "133-the-witness-sentinel": "watcher-sentinel",
+  "134-the-archive-sovereign": "archive-warden"
  },
  "source": "The owner's Chapter 1 screenplays (Nov 22), Missions 2–7, every spoken line verbatim in the script's order (tools/campaign/aftershock.py); Missions 8 onward from tools/campaign/story/ch*.py. Mission 1 is Mission 01 (scripts/mission/mission_01.gd).",
  "missions": [
@@ -20342,6 +20345,617 @@
      ],
      "close": [],
      "stage": "desert_road"
+    }
+   ]
+  },
+  {
+   "id": "132",
+   "title": "The Far Meridian",
+   "region": "The Far Meridian",
+   "world": "wastelands",
+   "beat": "Expedition / investigation / combat / boss / revelation",
+   "chapter": [
+    11,
+    "Beyond the Mandate"
+   ],
+   "chapters": [
+    {
+     "id": "A132A",
+     "title": "The Coordinates",
+     "location": "THE QUIET STATION",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "the_coordinates",
+     "open": [
+      "A132_001",
+      "A132_002",
+      "A132_003",
+      "A132_004",
+      "A132_005",
+      "A132_006",
+      "A132_007",
+      "A132_008",
+      "A132_009",
+      "A132_010",
+      "A132_011",
+      "A132_012",
+      "A132_013"
+     ],
+     "close": [],
+     "stage": "village"
+    },
+    {
+     "id": "A132B",
+     "title": "Reach the Far Meridian",
+     "location": "THE APPROACH TO THE FAR MERIDIAN",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Disable the three interference pylons",
+     "music": "reach_far_meridian",
+     "open": [
+      "A132_014"
+     ],
+     "close": [],
+     "stage": "desert_road"
+    },
+    {
+     "id": "A132C",
+     "title": "The Observation Facility",
+     "location": "THE FAR MERIDIAN — THE OBSERVATION FACILITY",
+     "kind": "trace",
+     "to": "vault-gate",
+     "label": "Investigate the observation facility",
+     "music": "observation_facility",
+     "open": [],
+     "close": [
+      "A132_015",
+      "A132_016",
+      "A132_017",
+      "A132_018",
+      "A132_019"
+     ],
+     "stage": "observatory"
+    },
+    {
+     "id": "A132D",
+     "title": "The Observers",
+     "location": "THE FAR MERIDIAN",
+     "kind": "kills",
+     "amount": 9,
+     "to": "wl-crater",
+     "label": "Defeat the Observers",
+     "music": "the_observers",
+     "open": [],
+     "close": [],
+     "stage": "battlefield"
+    },
+    {
+     "id": "A132E",
+     "title": "The Restricted Observation Chamber",
+     "location": "THE RESTRICTED OBSERVATION CHAMBER",
+     "kind": "cutscene",
+     "music": "restricted_observation",
+     "open": [
+      "A132_020",
+      "A132_021",
+      "A132_022",
+      "A132_023",
+      "A132_024",
+      "A132_025",
+      "A132_026",
+      "A132_027",
+      "A132_028",
+      "A132_029",
+      "A132_030",
+      "A132_031"
+     ],
+     "close": [],
+     "stage": "observatory"
+    },
+    {
+     "id": "A132F",
+     "title": "The Meridian Curator",
+     "location": "THE RESTRICTED OBSERVATION CHAMBER",
+     "kind": "boss",
+     "boss": "132-the-meridian-curator",
+     "boss_name": "The Meridian Curator",
+     "label": "Defeat the Meridian Curator",
+     "music": "meridian_curator",
+     "open": [
+      "A132_032",
+      "A132_033",
+      "A132_034"
+     ],
+     "close": [
+      "A132_035",
+      "A132_036",
+      "A132_037"
+     ],
+     "radio": [
+      "A132_038",
+      "A132_039"
+     ],
+     "stage": "observatory"
+    },
+    {
+     "id": "A132G",
+     "title": "The Maintenance Network",
+     "location": "THE FAR MERIDIAN",
+     "kind": "cutscene",
+     "music": "maintenance_network",
+     "open": [
+      "A132_040",
+      "A132_041",
+      "A132_042",
+      "A132_043",
+      "A132_044",
+      "A132_045",
+      "A132_046"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A132H",
+     "title": "The Secondary Observation Point",
+     "location": "THE FAR MERIDIAN",
+     "kind": "cutscene",
+     "music": "secondary_point",
+     "open": [
+      "A132_047",
+      "A132_048",
+      "A132_049",
+      "A132_050",
+      "A132_051",
+      "A132_052",
+      "A132_053",
+      "A132_054",
+      "A132_055"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A132I",
+     "title": "The Record That Was Never Sent",
+     "location": "THE FAR MERIDIAN",
+     "kind": "cutscene",
+     "music": "record_never_sent",
+     "open": [
+      "A132_056",
+      "A132_057",
+      "A132_058",
+      "A132_059",
+      "A132_060",
+      "A132_061",
+      "A132_062",
+      "A132_063",
+      "A132_064"
+     ],
+     "close": [],
+     "stage": "desert_road"
+    }
+   ]
+  },
+  {
+   "id": "133",
+   "title": "The Original Witness",
+   "region": "The Witness Sanctuary",
+   "world": "wastelands",
+   "beat": "Exploration / sanctuary puzzle / combat / boss / revelation",
+   "chapter": [
+    11,
+    "Beyond the Mandate"
+   ],
+   "chapters": [
+    {
+     "id": "A133A",
+     "title": "The Original Witness",
+     "location": "THE WITNESS SANCTUARY",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "original_witness_opening",
+     "open": [
+      "A133_001",
+      "A133_002",
+      "A133_003",
+      "A133_004",
+      "A133_005",
+      "A133_006",
+      "A133_007",
+      "A133_008",
+      "A133_009"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A133B",
+     "title": "Arrival at the Witness Sanctuary",
+     "location": "THE WITNESS SANCTUARY",
+     "kind": "reach",
+     "to": "vault-gate",
+     "label": "Reach the sanctuary entrance",
+     "music": "sanctuary_arrival",
+     "open": [],
+     "close": [
+      "A133_010",
+      "A133_011",
+      "A133_012",
+      "A133_013"
+     ],
+     "stage": "desert_road"
+    },
+    {
+     "id": "A133C",
+     "title": "Restore the Sanctuary Entrance",
+     "location": "THE WITNESS SANCTUARY",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Restore the verification chamber, the witness key and the recognition mechanism",
+     "music": "sanctuary_entrance",
+     "open": [],
+     "close": [
+      "A133_014",
+      "A133_015"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A133D",
+     "title": "The Hall of Testimony",
+     "location": "THE HALL OF TESTIMONY",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Recover the four testimony fragments",
+     "music": "hall_of_testimony",
+     "open": [],
+     "close": [
+      "A133_016",
+      "A133_017",
+      "A133_018",
+      "A133_019",
+      "A133_020"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A133E",
+     "title": "The Redaction Division",
+     "location": "THE HALL OF TESTIMONY",
+     "kind": "survive",
+     "amount": 75,
+     "label": "Hold off the Redaction Division",
+     "music": "redaction_division",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A133_021",
+      "A133_022",
+      "A133_023"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A133F",
+     "title": "The Original Witness Chamber",
+     "location": "THE ORIGINAL WITNESS CHAMBER",
+     "kind": "cutscene",
+     "music": "witness_chamber",
+     "open": [
+      "A133_024",
+      "A133_025",
+      "A133_026",
+      "A133_027",
+      "A133_028",
+      "A133_029",
+      "A133_030",
+      "A133_031",
+      "A133_032",
+      "A133_033",
+      "A133_034",
+      "A133_035",
+      "A133_036",
+      "A133_037"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A133G",
+     "title": "The Witness Sentinel",
+     "location": "THE ORIGINAL WITNESS CHAMBER",
+     "kind": "boss",
+     "boss": "133-the-witness-sentinel",
+     "boss_name": "The Witness Sentinel",
+     "label": "Restore the Witness Sentinel",
+     "music": "witness_sentinel",
+     "open": [],
+     "close": [
+      "A133_038",
+      "A133_039",
+      "A133_040",
+      "A133_041"
+     ],
+     "radio": [
+      "A133_042",
+      "A133_043"
+     ],
+     "stage": "shaft"
+    },
+    {
+     "id": "A133H",
+     "title": "Recover the Original Testimony",
+     "location": "THE ORIGINAL WITNESS CHAMBER",
+     "kind": "cutscene",
+     "music": "original_testimony_133",
+     "open": [
+      "A133_044",
+      "A133_045",
+      "A133_046",
+      "A133_047",
+      "A133_048",
+      "A133_049",
+      "A133_050",
+      "A133_051",
+      "A133_052",
+      "A133_053",
+      "A133_054",
+      "A133_055",
+      "A133_056",
+      "A133_057",
+      "A133_058",
+      "A133_059",
+      "A133_060",
+      "A133_061",
+      "A133_062"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A133I",
+     "title": "The Witness Index",
+     "location": "THE ORIGINAL WITNESS CHAMBER",
+     "kind": "cutscene",
+     "music": "discover_witness_index",
+     "open": [
+      "A133_063",
+      "A133_064",
+      "A133_065",
+      "A133_066",
+      "A133_067",
+      "A133_068",
+      "A133_069"
+     ],
+     "close": [],
+     "stage": "vault"
+    },
+    {
+     "id": "A133J",
+     "title": "The Distant Witness",
+     "location": "THE WITNESS SANCTUARY",
+     "kind": "cutscene",
+     "music": "distant_witness",
+     "open": [
+      "A133_070",
+      "A133_071",
+      "A133_072",
+      "A133_073",
+      "A133_074",
+      "A133_075",
+      "A133_076"
+     ],
+     "close": [],
+     "stage": "desert_road"
+    }
+   ]
+  },
+  {
+   "id": "134",
+   "title": "The Witness Index",
+   "region": "The Witness Index, beneath the Dominion's northern mountain range",
+   "world": "wastelands",
+   "beat": "Exploration / registration puzzle / combat / boss / revelation",
+   "chapter": [
+    11,
+    "Beyond the Mandate"
+   ],
+   "chapters": [
+    {
+     "id": "A134A",
+     "title": "The Registration Pattern",
+     "location": "THE DOMINION RESEARCH CENTER",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "registration_pattern",
+     "open": [
+      "A134_001",
+      "A134_002",
+      "A134_003",
+      "A134_004",
+      "A134_005",
+      "A134_006",
+      "A134_007",
+      "A134_008",
+      "A134_009",
+      "A134_010"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A134B",
+     "title": "Enter the Witness Index",
+     "location": "THE WITNESS INDEX — THE FROZEN MOUNTAIN ENTRANCE",
+     "kind": "reach",
+     "to": "vault-gate",
+     "label": "Enter the Witness Index",
+     "music": "enter_witness_index",
+     "open": [],
+     "close": [
+      "A134_011",
+      "A134_012",
+      "A134_013",
+      "A134_014"
+     ],
+     "stage": "shaft"
+    },
+    {
+     "id": "A134C",
+     "title": "Restore the Three Registration Systems",
+     "location": "THE WITNESS INDEX — THE REGISTRATION CHAMBERS",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Restore the identity, testimony and authority registries",
+     "music": "three_registries",
+     "open": [],
+     "close": [
+      "A134_015",
+      "A134_016",
+      "A134_017"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A134D",
+     "title": "The Original Witness Network",
+     "location": "THE WITNESS INDEX",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Investigate the missing witnesses",
+     "music": "witness_network",
+     "open": [
+      "A134_018",
+      "A134_019",
+      "A134_020",
+      "A134_021"
+     ],
+     "close": [
+      "A134_022",
+      "A134_023",
+      "A134_024",
+      "A134_025",
+      "A134_026",
+      "A134_027"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A134E",
+     "title": "The Archive Breach",
+     "location": "THE WITNESS INDEX — THE SUSPENDED MEMORY VAULTS",
+     "kind": "survive",
+     "amount": 75,
+     "label": "Stop the archive breach",
+     "music": "archive_breach",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A134_028",
+      "A134_029",
+      "A134_030",
+      "A134_031",
+      "A134_032"
+     ],
+     "stage": "tubes"
+    },
+    {
+     "id": "A134F",
+     "title": "The Index Keeper",
+     "location": "THE CENTRAL WITNESS INDEX CHAMBER",
+     "kind": "cutscene",
+     "music": "index_keeper",
+     "open": [
+      "A134_033",
+      "A134_034",
+      "A134_035",
+      "A134_036",
+      "A134_037",
+      "A134_038",
+      "A134_039",
+      "A134_040",
+      "A134_041",
+      "A134_042",
+      "A134_043",
+      "A134_044"
+     ],
+     "close": [],
+     "stage": "observatory"
+    },
+    {
+     "id": "A134G",
+     "title": "The Continuation Route",
+     "location": "THE CENTRAL WITNESS INDEX CHAMBER",
+     "kind": "cutscene",
+     "music": "continuation_route",
+     "open": [
+      "A134_045",
+      "A134_046",
+      "A134_047",
+      "A134_048",
+      "A134_049",
+      "A134_050",
+      "A134_051"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A134H",
+     "title": "The Archive Sovereign",
+     "location": "THE CENTRAL WITNESS INDEX CHAMBER",
+     "kind": "boss",
+     "boss": "134-the-archive-sovereign",
+     "boss_name": "The Archive Sovereign",
+     "label": "Defeat the Archive Sovereign",
+     "music": "archive_sovereign",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A134_052",
+      "A134_053"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A134I",
+     "title": "The Surviving Witness Index",
+     "location": "THE CENTRAL WITNESS INDEX CHAMBER",
+     "kind": "cutscene",
+     "music": "surviving_index",
+     "open": [
+      "A134_054",
+      "A134_055",
+      "A134_056",
+      "A134_057",
+      "A134_058",
+      "A134_059"
+     ],
+     "close": [],
+     "stage": "vault"
+    },
+    {
+     "id": "A134J",
+     "title": "The Maintenance Witness",
+     "location": "THE WITNESS INDEX",
+     "kind": "cutscene",
+     "music": "maintenance_witness",
+     "open": [
+      "A134_060",
+      "A134_061",
+      "A134_062",
+      "A134_063",
+      "A134_064",
+      "A134_065",
+      "A134_066",
+      "A134_067",
+      "A134_068",
+      "A134_069",
+      "A134_070"
+     ],
+     "close": [],
+     "stage": "memory"
     }
    ]
   }
@@ -61026,6 +61640,1266 @@
    "mission": "131",
    "speaker": "PLAYER",
    "text": "It always did."
+  },
+  {
+   "id": "A132_001",
+   "mission": "132",
+   "speaker": "NOVA",
+   "text": "Access key accepted. Destination coordinates are being reconstructed."
+  },
+  {
+   "id": "A132_002",
+   "mission": "132",
+   "speaker": "AREN",
+   "text": "That's impossible."
+  },
+  {
+   "id": "A132_003",
+   "mission": "132",
+   "speaker": "SERA NAHL",
+   "text": "You're going to have to be more specific."
+  },
+  {
+   "id": "A132_004",
+   "mission": "132",
+   "speaker": "AREN",
+   "text": "My family records mentioned the Far Meridian. I thought it was a theoretical designation. There was never supposed to be an actual facility."
+  },
+  {
+   "id": "A132_005",
+   "mission": "132",
+   "speaker": "PLAYER",
+   "text": "Then what are we looking at?"
+  },
+  {
+   "id": "A132_006",
+   "mission": "132",
+   "speaker": "AREN",
+   "text": "Something someone spent a very long time hiding."
+  },
+  {
+   "id": "A132_007",
+   "mission": "132",
+   "speaker": "NOVA",
+   "text": "Correction. The destination is not missing from the planetary database."
+  },
+  {
+   "id": "A132_008",
+   "mission": "132",
+   "speaker": "SERA NAHL",
+   "text": "Then where is it?"
+  },
+  {
+   "id": "A132_009",
+   "mission": "132",
+   "speaker": "NOVA",
+   "text": "It has been deliberately excluded from the database's coordinate reference system."
+  },
+  {
+   "id": "A132_010",
+   "mission": "132",
+   "speaker": "AREN",
+   "text": "Someone didn't want anyone finding it."
+  },
+  {
+   "id": "A132_011",
+   "mission": "132",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Quiet Station personnel. Your investigation has exceeded its authorized scope."
+  },
+  {
+   "id": "A132_012",
+   "mission": "132",
+   "speaker": "PLAYER",
+   "text": "Looks like they know we're coming."
+  },
+  {
+   "id": "A132_013",
+   "mission": "132",
+   "speaker": "NOVA",
+   "text": "Then we should avoid giving them additional time to prepare."
+  },
+  {
+   "id": "A132_014",
+   "mission": "132",
+   "speaker": "NOVA",
+   "text": "Three interference pylons are preventing the access key from establishing a stable connection. Disable them before approaching the entrance."
+  },
+  {
+   "id": "A132_015",
+   "mission": "132",
+   "speaker": "RESEARCHER",
+   "text": "The Far Meridian was not constructed to control the boundary. Its original responsibility was observation, verification, and maintenance reporting."
+  },
+  {
+   "id": "A132_016",
+   "mission": "132",
+   "speaker": "NOVA",
+   "text": "These measurements correspond to the external maintenance network."
+  },
+  {
+   "id": "A132_017",
+   "mission": "132",
+   "speaker": "AREN",
+   "text": "So it was already here."
+  },
+  {
+   "id": "A132_018",
+   "mission": "132",
+   "speaker": "NOVA",
+   "text": "Confirmed. The network predates the Return Array experiment."
+  },
+  {
+   "id": "A132_019",
+   "mission": "132",
+   "speaker": "SERA NAHL",
+   "text": "Someone was using this place to keep the system running."
+  },
+  {
+   "id": "A132_020",
+   "mission": "132",
+   "speaker": "NOVA",
+   "text": "The Far Meridian has been monitoring more than the boundary."
+  },
+  {
+   "id": "A132_021",
+   "mission": "132",
+   "speaker": "PLAYER",
+   "text": "What else?"
+  },
+  {
+   "id": "A132_022",
+   "mission": "132",
+   "speaker": "NOVA",
+   "text": "Anomalous activity. Signal displacement. Spatial inconsistencies. Several events were recorded before the Return Array's first activation."
+  },
+  {
+   "id": "A132_023",
+   "mission": "132",
+   "speaker": "AREN",
+   "text": "Then the Array wasn't the beginning."
+  },
+  {
+   "id": "A132_024",
+   "mission": "132",
+   "speaker": "NOVA",
+   "text": "Correct."
+  },
+  {
+   "id": "A132_025",
+   "mission": "132",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "If this recording is being recovered, then someone has finally reached the Meridian."
+  },
+  {
+   "id": "A132_026",
+   "mission": "132",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The network was never supposed to be operated by a single authority. It was designed to preserve observations from both sides without granting either side control over the other."
+  },
+  {
+   "id": "A132_027",
+   "mission": "132",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "But someone changed the reporting structure. The Meridian stopped receiving independent verification. After that, maintenance reports became instructions."
+  },
+  {
+   "id": "A132_028",
+   "mission": "132",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Dr. Voss, your access has been revoked."
+  },
+  {
+   "id": "A132_029",
+   "mission": "132",
+   "speaker": "AREN",
+   "text": "That's him. That's definitely Elian."
+  },
+  {
+   "id": "A132_030",
+   "mission": "132",
+   "speaker": "SERA NAHL",
+   "text": "Can we trace where he went?"
+  },
+  {
+   "id": "A132_031",
+   "mission": "132",
+   "speaker": "NOVA",
+   "text": "Not yet. The recording contains a reference to a secondary observation point."
+  },
+  {
+   "id": "A132_032",
+   "mission": "132",
+   "speaker": "CURATOR",
+   "text": "Unregistered observer. State your authority."
+  },
+  {
+   "id": "A132_033",
+   "mission": "132",
+   "speaker": "NOVA",
+   "text": "Operator, the system is attempting to identify your authorization."
+  },
+  {
+   "id": "A132_034",
+   "mission": "132",
+   "speaker": "PLAYER",
+   "text": "Tell it to get in line."
+  },
+  {
+   "id": "A132_035",
+   "mission": "132",
+   "speaker": "NOVA",
+   "text": "Operator! It is attempting to erase the Meridian's independent records!"
+  },
+  {
+   "id": "A132_036",
+   "mission": "132",
+   "speaker": "CURATOR",
+   "text": "Maintenance directive... conflicts with original observation mandate."
+  },
+  {
+   "id": "A132_037",
+   "mission": "132",
+   "speaker": "NOVA",
+   "text": "An external instruction is overriding its original purpose."
+  },
+  {
+   "id": "A132_038",
+   "mission": "132",
+   "speaker": "CURATOR",
+   "text": "Your actions do not match any authorized investigation pattern."
+  },
+  {
+   "id": "A132_039",
+   "mission": "132",
+   "speaker": "SERA NAHL",
+   "text": "That's because we're not here to follow your script."
+  },
+  {
+   "id": "A132_040",
+   "mission": "132",
+   "speaker": "AREN",
+   "text": "Someone took a system designed to observe and turned it into a system that could act."
+  },
+  {
+   "id": "A132_041",
+   "mission": "132",
+   "speaker": "NOVA",
+   "text": "That is consistent with the recovered records."
+  },
+  {
+   "id": "A132_042",
+   "mission": "132",
+   "speaker": "SERA NAHL",
+   "text": "And the original authority?"
+  },
+  {
+   "id": "A132_043",
+   "mission": "132",
+   "speaker": "NOVA",
+   "text": "Still exists as a record. Its current operational status cannot be confirmed."
+  },
+  {
+   "id": "A132_044",
+   "mission": "132",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "If you have reached the Curator, then you have discovered the first major deception."
+  },
+  {
+   "id": "A132_045",
+   "mission": "132",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The network was not built to maintain the separation forever. It was built to tell us when the separation was no longer justified."
+  },
+  {
+   "id": "A132_046",
+   "mission": "132",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Someone removed the condition that required us to ask."
+  },
+  {
+   "id": "A132_047",
+   "mission": "132",
+   "speaker": "NOVA",
+   "text": "The destination is outside the Far Meridian's local mapping framework."
+  },
+  {
+   "id": "A132_048",
+   "mission": "132",
+   "speaker": "PLAYER",
+   "text": "Can you reach it?"
+  },
+  {
+   "id": "A132_049",
+   "mission": "132",
+   "speaker": "NOVA",
+   "text": "Not safely. The coordinates require another reference point."
+  },
+  {
+   "id": "A132_050",
+   "mission": "132",
+   "speaker": "AREN",
+   "text": "Elian knew we'd need this. He left a second reference in his personal records."
+  },
+  {
+   "id": "A132_051",
+   "mission": "132",
+   "speaker": "SERA NAHL",
+   "text": "So he went there?"
+  },
+  {
+   "id": "A132_052",
+   "mission": "132",
+   "speaker": "AREN",
+   "text": "Maybe. But we still don't know when."
+  },
+  {
+   "id": "A132_053",
+   "mission": "132",
+   "speaker": "NOVA",
+   "text": "One additional discovery. The signal recorded at this location predates every known Project Return activation."
+  },
+  {
+   "id": "A132_054",
+   "mission": "132",
+   "speaker": "PLAYER",
+   "text": "Then what was it monitoring?"
+  },
+  {
+   "id": "A132_055",
+   "mission": "132",
+   "speaker": "NOVA",
+   "text": "I cannot determine that from the available records."
+  },
+  {
+   "id": "A132_056",
+   "mission": "132",
+   "speaker": "AREN",
+   "text": "My family spent generations believing Elian had disappeared because of the Return Array."
+  },
+  {
+   "id": "A132_057",
+   "mission": "132",
+   "speaker": "SERA NAHL",
+   "text": "Now we know he was investigating something older."
+  },
+  {
+   "id": "A132_058",
+   "mission": "132",
+   "speaker": "AREN",
+   "text": "Something that was already watching."
+  },
+  {
+   "id": "A132_059",
+   "mission": "132",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Observation confirmed. The Meridian has been accessed."
+  },
+  {
+   "id": "A132_060",
+   "mission": "132",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Do not proceed to the Outer Meridian until the original witness record has been recovered."
+  },
+  {
+   "id": "A132_061",
+   "mission": "132",
+   "speaker": "PLAYER",
+   "text": "Who sent that?"
+  },
+  {
+   "id": "A132_062",
+   "mission": "132",
+   "speaker": "NOVA",
+   "text": "The transmission contains no identifying information."
+  },
+  {
+   "id": "A132_063",
+   "mission": "132",
+   "speaker": "SERA NAHL",
+   "text": "Then we find the witness record."
+  },
+  {
+   "id": "A132_064",
+   "mission": "132",
+   "speaker": "AREN",
+   "text": "And we find Elian."
+  },
+  {
+   "id": "A133_001",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "The reference is not a conventional location marker. It identifies a structure through a historical registration system."
+  },
+  {
+   "id": "A133_002",
+   "mission": "133",
+   "speaker": "SERA NAHL",
+   "text": "How old?"
+  },
+  {
+   "id": "A133_003",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "Older than the original separation agreement."
+  },
+  {
+   "id": "A133_004",
+   "mission": "133",
+   "speaker": "AREN",
+   "text": "Can you locate it?"
+  },
+  {
+   "id": "A133_005",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "Yes. The structure is beneath the northern mountains."
+  },
+  {
+   "id": "A133_006",
+   "mission": "133",
+   "speaker": "PLAYER",
+   "text": "What was it used for?"
+  },
+  {
+   "id": "A133_007",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "Its translated designation is Witness Sanctuary."
+  },
+  {
+   "id": "A133_008",
+   "mission": "133",
+   "speaker": "SERA NAHL",
+   "text": "Then someone was recording what happened before the agreement was made."
+  },
+  {
+   "id": "A133_009",
+   "mission": "133",
+   "speaker": "AREN",
+   "text": "And someone else didn't want us finding those records."
+  },
+  {
+   "id": "A133_010",
+   "mission": "133",
+   "speaker": "AREN",
+   "text": "These footprints aren't old."
+  },
+  {
+   "id": "A133_011",
+   "mission": "133",
+   "speaker": "SERA NAHL",
+   "text": "Someone reached the sanctuary before us."
+  },
+  {
+   "id": "A133_012",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "There is evidence of forced entry. However, the sanctuary remains structurally intact."
+  },
+  {
+   "id": "A133_013",
+   "mission": "133",
+   "speaker": "PLAYER",
+   "text": "We're not the first ones looking for the witness."
+  },
+  {
+   "id": "A133_014",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "The sanctuary is not granting us control."
+  },
+  {
+   "id": "A133_015",
+   "mission": "133",
+   "speaker": "SERA NAHL",
+   "text": "It's granting us permission to listen."
+  },
+  {
+   "id": "A133_016",
+   "mission": "133",
+   "speaker": "RECORDED REPRESENTATIVE",
+   "text": "If we cannot understand what is happening while connected, what makes us believe we will understand it while separated?"
+  },
+  {
+   "id": "A133_017",
+   "mission": "133",
+   "speaker": "SERA NAHL",
+   "text": "A witness outside the assembly."
+  },
+  {
+   "id": "A133_018",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "Their authority was limited to observation and testimony preservation."
+  },
+  {
+   "id": "A133_019",
+   "mission": "133",
+   "speaker": "PLAYER",
+   "text": "They couldn't control the agreement."
+  },
+  {
+   "id": "A133_020",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "Correct. But they could verify whether the agreement was accurately represented."
+  },
+  {
+   "id": "A133_021",
+   "mission": "133",
+   "speaker": "REDACTION COMMANDER",
+   "text": "All testimony beyond the approved record is to be removed."
+  },
+  {
+   "id": "A133_022",
+   "mission": "133",
+   "speaker": "PLAYER",
+   "text": "Who approved the record?"
+  },
+  {
+   "id": "A133_023",
+   "mission": "133",
+   "speaker": "REDACTION COMMANDER",
+   "text": "You are not authorized to know."
+  },
+  {
+   "id": "A133_024",
+   "mission": "133",
+   "speaker": "AREN",
+   "text": "These records are still active."
+  },
+  {
+   "id": "A133_025",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "The sanctuary has preserved them independently of the Dominion's authority systems."
+  },
+  {
+   "id": "A133_026",
+   "mission": "133",
+   "speaker": "SERA NAHL",
+   "text": "Then whoever altered the agreement never had access to everything."
+  },
+  {
+   "id": "A133_027",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "It appears so."
+  },
+  {
+   "id": "A133_028",
+   "mission": "133",
+   "speaker": "ORIGINAL WITNESS",
+   "text": "The agreement was never intended to become a permanent answer."
+  },
+  {
+   "id": "A133_029",
+   "mission": "133",
+   "speaker": "PLAYER",
+   "text": "Who are you?"
+  },
+  {
+   "id": "A133_030",
+   "mission": "133",
+   "speaker": "ORIGINAL WITNESS",
+   "text": "I am the record of the one who listened."
+  },
+  {
+   "id": "A133_031",
+   "mission": "133",
+   "speaker": "SERA NAHL",
+   "text": "Someone removed your testimony."
+  },
+  {
+   "id": "A133_032",
+   "mission": "133",
+   "speaker": "ORIGINAL WITNESS",
+   "text": "Not all of it."
+  },
+  {
+   "id": "A133_033",
+   "mission": "133",
+   "speaker": "PLAYER",
+   "text": "What did they remove?"
+  },
+  {
+   "id": "A133_034",
+   "mission": "133",
+   "speaker": "ORIGINAL WITNESS",
+   "text": "The condition under which separation would no longer be necessary."
+  },
+  {
+   "id": "A133_035",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "External interference detected. The sanctuary's defensive intelligence is activating."
+  },
+  {
+   "id": "A133_036",
+   "mission": "133",
+   "speaker": "AREN",
+   "text": "Can we stop it?"
+  },
+  {
+   "id": "A133_037",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "We can interrupt the external command. But we must preserve the testimony before it is erased."
+  },
+  {
+   "id": "A133_038",
+   "mission": "133",
+   "speaker": "WITNESS SENTINEL",
+   "text": "Testimony preservation compromised. External authority detected."
+  },
+  {
+   "id": "A133_039",
+   "mission": "133",
+   "speaker": "WITNESS SENTINEL",
+   "text": "External authority removed. Original preservation directive restored."
+  },
+  {
+   "id": "A133_040",
+   "mission": "133",
+   "speaker": "PLAYER",
+   "text": "Protect the records."
+  },
+  {
+   "id": "A133_041",
+   "mission": "133",
+   "speaker": "WITNESS SENTINEL",
+   "text": "Directive accepted."
+  },
+  {
+   "id": "A133_042",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "The external command is using the guardian against its own purpose."
+  },
+  {
+   "id": "A133_043",
+   "mission": "133",
+   "speaker": "PLAYER",
+   "text": "Then we remove the command."
+  },
+  {
+   "id": "A133_044",
+   "mission": "133",
+   "speaker": "ORIGINAL WITNESS",
+   "text": "The anomaly was not confined to either territory."
+  },
+  {
+   "id": "A133_045",
+   "mission": "133",
+   "speaker": "PLAYER",
+   "text": "It existed on both sides."
+  },
+  {
+   "id": "A133_046",
+   "mission": "133",
+   "speaker": "ORIGINAL WITNESS",
+   "text": "Yes. But its behavior was not identical."
+  },
+  {
+   "id": "A133_047",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "Consistent with the Convergence Site research."
+  },
+  {
+   "id": "A133_048",
+   "mission": "133",
+   "speaker": "ORIGINAL WITNESS",
+   "text": "We believed the difference could help us understand it. Others believed the difference was the threat."
+  },
+  {
+   "id": "A133_049",
+   "mission": "133",
+   "speaker": "SERA NAHL",
+   "text": "Which belief was correct?"
+  },
+  {
+   "id": "A133_050",
+   "mission": "133",
+   "speaker": "ORIGINAL WITNESS",
+   "text": "We did not know."
+  },
+  {
+   "id": "A133_051",
+   "mission": "133",
+   "speaker": "PLAYER",
+   "text": "And the agreement?"
+  },
+  {
+   "id": "A133_052",
+   "mission": "133",
+   "speaker": "ORIGINAL WITNESS",
+   "text": "It was intended to give us time to find out."
+  },
+  {
+   "id": "A133_053",
+   "mission": "133",
+   "speaker": "AREN",
+   "text": "There's something else here."
+  },
+  {
+   "id": "A133_054",
+   "mission": "133",
+   "speaker": "ORIGINAL WITNESS",
+   "text": "The agreement contained a condition that could not be evaluated by those responsible for maintaining the separation."
+  },
+  {
+   "id": "A133_055",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "Independent verification."
+  },
+  {
+   "id": "A133_056",
+   "mission": "133",
+   "speaker": "ORIGINAL WITNESS",
+   "text": "Yes. The condition required testimony from both populations."
+  },
+  {
+   "id": "A133_057",
+   "mission": "133",
+   "speaker": "SERA NAHL",
+   "text": "Did that testimony ever happen?"
+  },
+  {
+   "id": "A133_058",
+   "mission": "133",
+   "speaker": "ORIGINAL WITNESS",
+   "text": "It was requested."
+  },
+  {
+   "id": "A133_059",
+   "mission": "133",
+   "speaker": "PLAYER",
+   "text": "What happened to the request?"
+  },
+  {
+   "id": "A133_060",
+   "mission": "133",
+   "speaker": "ORIGINAL WITNESS",
+   "text": "I do not know."
+  },
+  {
+   "id": "A133_061",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "That answer is incomplete, but not necessarily altered."
+  },
+  {
+   "id": "A133_062",
+   "mission": "133",
+   "speaker": "ORIGINAL WITNESS",
+   "text": "I was not permitted to observe beyond the sanctuary."
+  },
+  {
+   "id": "A133_063",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "The Distant Witness was registered outside the sanctuary's local observation range."
+  },
+  {
+   "id": "A133_064",
+   "mission": "133",
+   "speaker": "AREN",
+   "text": "Outside the Dominion?"
+  },
+  {
+   "id": "A133_065",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "That cannot be confirmed."
+  },
+  {
+   "id": "A133_066",
+   "mission": "133",
+   "speaker": "SERA NAHL",
+   "text": "But the Far Meridian was observing something beyond its mapped network."
+  },
+  {
+   "id": "A133_067",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "Yes. The two records may be connected."
+  },
+  {
+   "id": "A133_068",
+   "mission": "133",
+   "speaker": "PLAYER",
+   "text": "Can we recover the witness?"
+  },
+  {
+   "id": "A133_069",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "Not from this reference alone. We need the original Witness Index."
+  },
+  {
+   "id": "A133_070",
+   "mission": "133",
+   "speaker": "AREN",
+   "text": "We came here looking for the person who witnessed the agreement."
+  },
+  {
+   "id": "A133_071",
+   "mission": "133",
+   "speaker": "SERA NAHL",
+   "text": "And found another witness we still can't identify."
+  },
+  {
+   "id": "A133_072",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "The sanctuary preserved an unanswered request for testimony from both populations."
+  },
+  {
+   "id": "A133_073",
+   "mission": "133",
+   "speaker": "PLAYER",
+   "text": "We need to find out who received it."
+  },
+  {
+   "id": "A133_074",
+   "mission": "133",
+   "speaker": "NOVA",
+   "text": "I have identified the next terrestrial archive."
+  },
+  {
+   "id": "A133_075",
+   "mission": "133",
+   "speaker": "SERA NAHL",
+   "text": "Then we continue."
+  },
+  {
+   "id": "A133_076",
+   "mission": "133",
+   "speaker": "PLAYER",
+   "text": "This time, nobody gets to erase what we find."
+  },
+  {
+   "id": "A134_001",
+   "mission": "134",
+   "speaker": "MAELIN",
+   "text": "I recognize this registration pattern."
+  },
+  {
+   "id": "A134_002",
+   "mission": "134",
+   "speaker": "SERA NAHL",
+   "text": "You've seen it before?"
+  },
+  {
+   "id": "A134_003",
+   "mission": "134",
+   "speaker": "MAELIN",
+   "text": "Fragments of it. We believed they belonged to unrelated archives."
+  },
+  {
+   "id": "A134_004",
+   "mission": "134",
+   "speaker": "NOVA",
+   "text": "They were deliberately separated from their original registration structure."
+  },
+  {
+   "id": "A134_005",
+   "mission": "134",
+   "speaker": "AREN",
+   "text": "Can we reconstruct the index?"
+  },
+  {
+   "id": "A134_006",
+   "mission": "134",
+   "speaker": "NOVA",
+   "text": "The fragment identifies its original location."
+  },
+  {
+   "id": "A134_007",
+   "mission": "134",
+   "speaker": "PLAYER",
+   "text": "What are we looking for?"
+  },
+  {
+   "id": "A134_008",
+   "mission": "134",
+   "speaker": "MAELIN",
+   "text": "Not just names. We need to know which testimonies were removed and why."
+  },
+  {
+   "id": "A134_009",
+   "mission": "134",
+   "speaker": "SERA NAHL",
+   "text": "And who was supposed to receive the request."
+  },
+  {
+   "id": "A134_010",
+   "mission": "134",
+   "speaker": "NOVA",
+   "text": "The facility may contain that information."
+  },
+  {
+   "id": "A134_011",
+   "mission": "134",
+   "speaker": "AREN",
+   "text": "Another recovery operation."
+  },
+  {
+   "id": "A134_012",
+   "mission": "134",
+   "speaker": "SERA NAHL",
+   "text": "They're getting here faster than we are."
+  },
+  {
+   "id": "A134_013",
+   "mission": "134",
+   "speaker": "NOVA",
+   "text": "Several archive entrances have been breached. However, the central registration system remains sealed."
+  },
+  {
+   "id": "A134_014",
+   "mission": "134",
+   "speaker": "PLAYER",
+   "text": "Then we reach it before they do."
+  },
+  {
+   "id": "A134_015",
+   "mission": "134",
+   "speaker": "NOVA",
+   "text": "The index does not require governing authority."
+  },
+  {
+   "id": "A134_016",
+   "mission": "134",
+   "speaker": "MAELIN",
+   "text": "It requires proof that the investigation is legitimate."
+  },
+  {
+   "id": "A134_017",
+   "mission": "134",
+   "speaker": "PLAYER",
+   "text": "Then the system was designed to prevent unauthorized access from the beginning."
+  },
+  {
+   "id": "A134_018",
+   "mission": "134",
+   "speaker": "SERA NAHL",
+   "text": "Six witnesses."
+  },
+  {
+   "id": "A134_019",
+   "mission": "134",
+   "speaker": "MAELIN",
+   "text": "Six separate records. No single witness controlled the others."
+  },
+  {
+   "id": "A134_020",
+   "mission": "134",
+   "speaker": "NOVA",
+   "text": "This architecture prevented one authority from altering the complete historical record."
+  },
+  {
+   "id": "A134_021",
+   "mission": "134",
+   "speaker": "PLAYER",
+   "text": "Unless they removed the witnesses themselves."
+  },
+  {
+   "id": "A134_022",
+   "mission": "134",
+   "speaker": "TERRITORIAL WITNESS",
+   "text": "The anomaly is becoming more responsive to coordinated observation. Further investigation is required."
+  },
+  {
+   "id": "A134_023",
+   "mission": "134",
+   "speaker": "RECIPROCAL WITNESS",
+   "text": "Their observations do not match ours. This difference must not be treated as hostility."
+  },
+  {
+   "id": "A134_024",
+   "mission": "134",
+   "speaker": "REVIEW WITNESS",
+   "text": "Request acknowledged by the registration system. Forwarding to independent recipients authorized."
+  },
+  {
+   "id": "A134_025",
+   "mission": "134",
+   "speaker": "NOVA",
+   "text": "The request was not merely created. It entered the forwarding system."
+  },
+  {
+   "id": "A134_026",
+   "mission": "134",
+   "speaker": "PLAYER",
+   "text": "So someone was supposed to receive it."
+  },
+  {
+   "id": "A134_027",
+   "mission": "134",
+   "speaker": "NOVA",
+   "text": "Correct. But the surviving record does not establish who did."
+  },
+  {
+   "id": "A134_028",
+   "mission": "134",
+   "speaker": "REDACTION COMMANDER",
+   "text": "The index must not be reconstructed."
+  },
+  {
+   "id": "A134_029",
+   "mission": "134",
+   "speaker": "PLAYER",
+   "text": "You're protecting something."
+  },
+  {
+   "id": "A134_030",
+   "mission": "134",
+   "speaker": "REDACTION COMMANDER",
+   "text": "We are preserving continuity."
+  },
+  {
+   "id": "A134_031",
+   "mission": "134",
+   "speaker": "SERA NAHL",
+   "text": "Continuity without consent isn't preservation."
+  },
+  {
+   "id": "A134_032",
+   "mission": "134",
+   "speaker": "NOVA",
+   "text": "Their command relay contains a remote authorization signature. Identity remains encrypted."
+  },
+  {
+   "id": "A134_033",
+   "mission": "134",
+   "speaker": "INDEX KEEPER",
+   "text": "Registration integrity restored."
+  },
+  {
+   "id": "A134_034",
+   "mission": "134",
+   "speaker": "NOVA",
+   "text": "This intelligence is not hostile."
+  },
+  {
+   "id": "A134_035",
+   "mission": "134",
+   "speaker": "INDEX KEEPER",
+   "text": "Investigation authorization recognized. Historical reconstruction permitted."
+  },
+  {
+   "id": "A134_036",
+   "mission": "134",
+   "speaker": "PLAYER",
+   "text": "Who removed the witness records?"
+  },
+  {
+   "id": "A134_037",
+   "mission": "134",
+   "speaker": "INDEX KEEPER",
+   "text": "Multiple unauthorized operations detected."
+  },
+  {
+   "id": "A134_038",
+   "mission": "134",
+   "speaker": "SERA NAHL",
+   "text": "Multiple people?"
+  },
+  {
+   "id": "A134_039",
+   "mission": "134",
+   "speaker": "INDEX KEEPER",
+   "text": "Multiple operations. Responsible identities cannot be established."
+  },
+  {
+   "id": "A134_040",
+   "mission": "134",
+   "speaker": "MAELIN",
+   "text": "When did the first alteration occur?"
+  },
+  {
+   "id": "A134_041",
+   "mission": "134",
+   "speaker": "INDEX KEEPER",
+   "text": "Before Project Return."
+  },
+  {
+   "id": "A134_042",
+   "mission": "134",
+   "speaker": "AREN",
+   "text": "And the most recent?"
+  },
+  {
+   "id": "A134_043",
+   "mission": "134",
+   "speaker": "INDEX KEEPER",
+   "text": "After Project Return."
+  },
+  {
+   "id": "A134_044",
+   "mission": "134",
+   "speaker": "NOVA",
+   "text": "The record interference spans multiple historical periods."
+  },
+  {
+   "id": "A134_045",
+   "mission": "134",
+   "speaker": "PLAYER",
+   "text": "Can you reconstruct it?"
+  },
+  {
+   "id": "A134_046",
+   "mission": "134",
+   "speaker": "INDEX KEEPER",
+   "text": "Partial reconstruction possible."
+  },
+  {
+   "id": "A134_047",
+   "mission": "134",
+   "speaker": "NOVA",
+   "text": "The forwarding route intersects with the maintenance network identified at the Far Meridian."
+  },
+  {
+   "id": "A134_048",
+   "mission": "134",
+   "speaker": "SERA NAHL",
+   "text": "The same network that was converted into a command system."
+  },
+  {
+   "id": "A134_049",
+   "mission": "134",
+   "speaker": "AREN",
+   "text": "Then whoever altered the maintenance network may have had access to the request."
+  },
+  {
+   "id": "A134_050",
+   "mission": "134",
+   "speaker": "NOVA",
+   "text": "That is possible. It is not established by the surviving records."
+  },
+  {
+   "id": "A134_051",
+   "mission": "134",
+   "speaker": "INDEX KEEPER",
+   "text": "External registration conflict detected."
+  },
+  {
+   "id": "A134_052",
+   "mission": "134",
+   "speaker": "NOVA",
+   "text": "It is distributing control across the registration system."
+  },
+  {
+   "id": "A134_053",
+   "mission": "134",
+   "speaker": "PLAYER",
+   "text": "Break the connections."
+  },
+  {
+   "id": "A134_054",
+   "mission": "134",
+   "speaker": "REVIEW WITNESS",
+   "text": "The request was forwarded through the independent route. Confirmation of receipt remains pending."
+  },
+  {
+   "id": "A134_055",
+   "mission": "134",
+   "speaker": "PLAYER",
+   "text": "Pending?"
+  },
+  {
+   "id": "A134_056",
+   "mission": "134",
+   "speaker": "NOVA",
+   "text": "The registration system never received a valid delivery confirmation."
+  },
+  {
+   "id": "A134_057",
+   "mission": "134",
+   "speaker": "SERA NAHL",
+   "text": "Then we still don't know whether anyone received it."
+  },
+  {
+   "id": "A134_058",
+   "mission": "134",
+   "speaker": "MAELIN",
+   "text": "Or whether the confirmation was prevented from returning."
+  },
+  {
+   "id": "A134_059",
+   "mission": "134",
+   "speaker": "INDEX KEEPER",
+   "text": "Both outcomes remain possible."
+  },
+  {
+   "id": "A134_060",
+   "mission": "134",
+   "speaker": "NOVA",
+   "text": "This archive may reveal when the maintenance network stopped reporting information and began issuing instructions."
+  },
+  {
+   "id": "A134_061",
+   "mission": "134",
+   "speaker": "AREN",
+   "text": "And who changed it."
+  },
+  {
+   "id": "A134_062",
+   "mission": "134",
+   "speaker": "NOVA",
+   "text": "Potentially."
+  },
+  {
+   "id": "A134_063",
+   "mission": "134",
+   "speaker": "INDEX KEEPER",
+   "text": "One additional record has been recovered."
+  },
+  {
+   "id": "A134_064",
+   "mission": "134",
+   "speaker": "MAINTENANCE WITNESS",
+   "text": "The system is issuing instructions that were never authorized by the original agreement."
+  },
+  {
+   "id": "A134_065",
+   "mission": "134",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Then stop the system."
+  },
+  {
+   "id": "A134_066",
+   "mission": "134",
+   "speaker": "MAINTENANCE WITNESS",
+   "text": "I cannot. My authority has been revoked."
+  },
+  {
+   "id": "A134_067",
+   "mission": "134",
+   "speaker": "PLAYER",
+   "text": "Someone knew."
+  },
+  {
+   "id": "A134_068",
+   "mission": "134",
+   "speaker": "SERA NAHL",
+   "text": "And someone told them to stop it."
+  },
+  {
+   "id": "A134_069",
+   "mission": "134",
+   "speaker": "NOVA",
+   "text": "The identity of either individual remains unconfirmed."
+  },
+  {
+   "id": "A134_070",
+   "mission": "134",
+   "speaker": "PLAYER",
+   "text": "Take us to the Maintenance Archive."
   }
  ]
 }

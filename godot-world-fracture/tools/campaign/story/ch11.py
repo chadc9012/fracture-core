@@ -1,4 +1,4 @@
-"""Chapter 11 — Beyond the Mandate, Missions 125–131: the owner's full scripts from conv-8-chapter-10.txt (CONV8, 125–130) and conv-9-chapter-11.txt (CONV9, 131)
+"""Chapter 11 — Beyond the Mandate, Missions 125–134: the owner's full scripts from conv-8-chapter-10.txt (CONV8, 125–130) and conv-9-chapter-11.txt (CONV9, 131–134)
 (Dec 25, docs/story/fracture-descent/), every spoken line verbatim and in the script's order, read by place through
 R(…, CONV8). Every boss is a campaign boss (never a one-claim unique encounter)."""
 from common import *
@@ -181,11 +181,84 @@ MISSIONS = _mara_venn(cole_lives_on_as([
         {"id": "131J", "title": "The Far Meridian", "location": "THE QUIET STATION", "kind": "cutscene", "music": "far_meridian",
          "open": R(131, "27", CONV9), "close": []},
     ]},
+    # =========================================================================================== MISSION 132
+    {"id": "132", "title": "The Far Meridian", "region": "The Far Meridian", "world": "wastelands",
+     "beat": "Expedition / investigation / combat / boss / revelation", "chapters": [
+        {"id": "132A", "title": "The Coordinates", "location": "THE QUIET STATION", "kind": "cutscene", "start": "wl-old-highway",
+         "music": "the_coordinates", "open": R(132, "2", CONV9), "close": []},
+        {"id": "132B", "title": "Reach the Far Meridian", "location": "THE APPROACH TO THE FAR MERIDIAN", "kind": "hack", "amount": 3,
+         "label": "Disable the three interference pylons", "music": "reach_far_meridian", "open": R(132, "4", CONV9), "close": []},
+        {"id": "132C", "title": "The Observation Facility", "location": "THE FAR MERIDIAN — THE OBSERVATION FACILITY", "kind": "trace", "to": "vault-gate",
+         "label": "Investigate the observation facility", "music": "observation_facility", "open": [], "close": R(132, "7", CONV9)},
+        {"id": "132D", "title": "The Observers", "location": "THE FAR MERIDIAN", "kind": "kills", "amount": 9, "to": "wl-crater",
+         "label": "Defeat the Observers", "music": "the_observers", "open": [], "close": []},
+        {"id": "132E", "title": "The Restricted Observation Chamber", "location": "THE RESTRICTED OBSERVATION CHAMBER", "kind": "cutscene", "music": "restricted_observation",
+         "open": R(132, "12", CONV9), "close": []},
+        {"id": "132F", "title": "The Meridian Curator", "location": "THE RESTRICTED OBSERVATION CHAMBER", "kind": "boss",
+         "boss": "132-the-meridian-curator", "boss_name": "The Meridian Curator", "label": "Defeat the Meridian Curator", "music": "meridian_curator",
+         "open": R(132, "15", CONV9), "radio": R(132, "16", CONV9), "close": R(132, "17", CONV9)},
+        {"id": "132G", "title": "The Maintenance Network", "location": "THE FAR MERIDIAN", "kind": "cutscene", "music": "maintenance_network",
+         "open": R(132, "19", CONV9), "close": []},
+        {"id": "132H", "title": "The Secondary Observation Point", "location": "THE FAR MERIDIAN", "kind": "cutscene", "music": "secondary_point",
+         "open": R(132, "20", CONV9), "close": []},
+        {"id": "132I", "title": "The Record That Was Never Sent", "location": "THE FAR MERIDIAN", "kind": "cutscene", "music": "record_never_sent",
+         "open": R(132, "21", CONV9), "close": []},
+    ]},
+    # =========================================================================================== MISSION 133
+    {"id": "133", "title": "The Original Witness", "region": "The Witness Sanctuary", "world": "wastelands",
+     "beat": "Exploration / sanctuary puzzle / combat / boss / revelation", "chapters": [
+        {"id": "133A", "title": "The Original Witness", "location": "THE WITNESS SANCTUARY", "kind": "cutscene", "start": "wl-old-highway",
+         "music": "original_witness_opening", "open": R(133, "2", CONV9), "close": []},
+        {"id": "133B", "title": "Arrival at the Witness Sanctuary", "location": "THE WITNESS SANCTUARY", "kind": "reach", "to": "vault-gate",
+         "label": "Reach the sanctuary entrance", "music": "sanctuary_arrival", "open": [], "close": R(133, "5", CONV9)},
+        {"id": "133C", "title": "Restore the Sanctuary Entrance", "location": "THE WITNESS SANCTUARY", "kind": "hack", "amount": 3,
+         "label": "Restore the verification chamber, the witness key and the recognition mechanism", "music": "sanctuary_entrance", "open": [], "close": R(133, "9", CONV9)},
+        {"id": "133D", "title": "The Hall of Testimony", "location": "THE HALL OF TESTIMONY", "kind": "trace", "to": "sr-vault",
+         "label": "Recover the four testimony fragments", "music": "hall_of_testimony", "open": [], "close": R(133, "13,15", CONV9)},
+        {"id": "133E", "title": "The Redaction Division", "location": "THE HALL OF TESTIMONY", "kind": "survive", "amount": 75,
+         "label": "Hold off the Redaction Division", "music": "redaction_division", "open": [], "radio": R(133, "19", CONV9), "close": []},
+        {"id": "133F", "title": "The Original Witness Chamber", "location": "THE ORIGINAL WITNESS CHAMBER", "kind": "cutscene", "music": "witness_chamber",
+         "open": R(133, "20,21", CONV9), "close": []},
+        {"id": "133G", "title": "The Witness Sentinel", "location": "THE ORIGINAL WITNESS CHAMBER", "kind": "boss",
+         "boss": "133-the-witness-sentinel", "boss_name": "The Witness Sentinel", "label": "Restore the Witness Sentinel", "music": "witness_sentinel",
+         "open": [], "radio": R(133, "25", CONV9), "close": R(133, "26", CONV9)},
+        {"id": "133H", "title": "Recover the Original Testimony", "location": "THE ORIGINAL WITNESS CHAMBER", "kind": "cutscene", "music": "original_testimony_133",
+         "open": R(133, "27", CONV9), "close": []},
+        {"id": "133I", "title": "The Witness Index", "location": "THE ORIGINAL WITNESS CHAMBER", "kind": "cutscene", "music": "discover_witness_index",
+         "open": R(133, "28", CONV9), "close": []},
+        {"id": "133J", "title": "The Distant Witness", "location": "THE WITNESS SANCTUARY", "kind": "cutscene", "music": "distant_witness",
+         "open": R(133, "29", CONV9), "close": []},
+    ]},
+    # =========================================================================================== MISSION 134
+    {"id": "134", "title": "The Witness Index", "region": "The Witness Index, beneath the Dominion's northern mountain range", "world": "wastelands",
+     "beat": "Exploration / registration puzzle / combat / boss / revelation", "chapters": [
+        {"id": "134A", "title": "The Registration Pattern", "location": "THE DOMINION RESEARCH CENTER", "kind": "cutscene", "start": "wl-old-highway",
+         "music": "registration_pattern", "open": R(134, "2", CONV9), "close": []},
+        {"id": "134B", "title": "Enter the Witness Index", "location": "THE WITNESS INDEX — THE FROZEN MOUNTAIN ENTRANCE", "kind": "reach", "to": "vault-gate",
+         "label": "Enter the Witness Index", "music": "enter_witness_index", "open": [], "close": R(134, "5", CONV9)},
+        {"id": "134C", "title": "Restore the Three Registration Systems", "location": "THE WITNESS INDEX — THE REGISTRATION CHAMBERS", "kind": "hack", "amount": 3,
+         "label": "Restore the identity, testimony and authority registries", "music": "three_registries", "open": [], "close": R(134, "9", CONV9)},
+        {"id": "134D", "title": "The Original Witness Network", "location": "THE WITNESS INDEX", "kind": "trace", "to": "sr-vault",
+         "label": "Investigate the missing witnesses", "music": "witness_network", "open": R(134, "11", CONV9), "close": R(134, "13,14,15", CONV9)},
+        {"id": "134E", "title": "The Archive Breach", "location": "THE WITNESS INDEX — THE SUSPENDED MEMORY VAULTS", "kind": "survive", "amount": 75,
+         "label": "Stop the archive breach", "music": "archive_breach", "open": [], "radio": R(134, "19", CONV9), "close": []},
+        {"id": "134F", "title": "The Index Keeper", "location": "THE CENTRAL WITNESS INDEX CHAMBER", "kind": "cutscene", "music": "index_keeper",
+         "open": R(134, "20", CONV9), "close": []},
+        {"id": "134G", "title": "The Continuation Route", "location": "THE CENTRAL WITNESS INDEX CHAMBER", "kind": "cutscene", "music": "continuation_route",
+         "open": R(134, "21", CONV9), "close": []},
+        {"id": "134H", "title": "The Archive Sovereign", "location": "THE CENTRAL WITNESS INDEX CHAMBER", "kind": "boss",
+         "boss": "134-the-archive-sovereign", "boss_name": "The Archive Sovereign", "label": "Defeat the Archive Sovereign", "music": "archive_sovereign",
+         "open": [], "radio": R(134, "25", CONV9), "close": []},
+        {"id": "134I", "title": "The Surviving Witness Index", "location": "THE CENTRAL WITNESS INDEX CHAMBER", "kind": "cutscene", "music": "surviving_index",
+         "open": R(134, "28", CONV9), "close": []},
+        {"id": "134J", "title": "The Maintenance Witness", "location": "THE WITNESS INDEX", "kind": "cutscene", "music": "maintenance_witness",
+         "open": R(134, "29", CONV9), "close": []},
+    ]},
 ]))
 
-STAGES = {'128A': 'desert_road', '128B': 'village', '128C': 'command_post', '128D': 'observatory', '128E': 'tubes', '128F': 'memory', '128G': 'shaft', '128H': 'memory', '128I': 'void', '128J': 'desert_road', '129A': 'desert_road', '129B': 'observatory', '129C': 'battlefield', '129D': 'observatory', '129E': 'shaft', '129F': 'memory', '129G': 'memory', '129H': 'void', '129I': 'observatory', '130A': 'vault', '130B': 'vault', '130C': 'command_post', '130D': 'memory', '130E': 'tubes', '130F': 'vault', '130G': 'void', '130H': 'memory', '130I': 'void', '130J': 'vault', '131A': 'village', '131B': 'village', '131C': 'command_post', '131D': 'street', '131E': 'village', '131F': 'memory', '131G': 'shaft', '131H': 'memory', '131I': 'village', '131J': 'desert_road', '125A': 'palace', '125B': 'vault', '125C': 'observatory', '125D': 'vault', '125E': 'memory', '125F': 'vault', '125G': 'void',
+STAGES = {'132A': 'village', '132B': 'desert_road', '132C': 'observatory', '132D': 'battlefield', '132E': 'observatory', '132F': 'observatory', '132G': 'memory', '132H': 'command_post', '132I': 'desert_road', '133A': 'command_post', '133B': 'desert_road', '133C': 'vault', '133D': 'vault', '133E': 'vault', '133F': 'memory', '133G': 'shaft', '133H': 'memory', '133I': 'vault', '133J': 'desert_road', '134A': 'command_post', '134B': 'shaft', '134C': 'vault', '134D': 'vault', '134E': 'tubes', '134F': 'observatory', '134G': 'memory', '134H': 'vault', '134I': 'vault', '134J': 'memory', '128A': 'desert_road', '128B': 'village', '128C': 'command_post', '128D': 'observatory', '128E': 'tubes', '128F': 'memory', '128G': 'shaft', '128H': 'memory', '128I': 'void', '128J': 'desert_road', '129A': 'desert_road', '129B': 'observatory', '129C': 'battlefield', '129D': 'observatory', '129E': 'shaft', '129F': 'memory', '129G': 'memory', '129H': 'void', '129I': 'observatory', '130A': 'vault', '130B': 'vault', '130C': 'command_post', '130D': 'memory', '130E': 'tubes', '130F': 'vault', '130G': 'void', '130H': 'memory', '130I': 'void', '130J': 'vault', '131A': 'village', '131B': 'village', '131C': 'command_post', '131D': 'street', '131E': 'village', '131F': 'memory', '131G': 'shaft', '131H': 'memory', '131I': 'village', '131J': 'desert_road', '125A': 'palace', '125B': 'vault', '125C': 'observatory', '125D': 'vault', '125E': 'memory', '125F': 'vault', '125G': 'void',
           '126A': 'desert_road', '126B': 'desert_road', '126C': 'observatory', '126D': 'memory', '126E': 'battlefield', '126F': 'shaft', '126G': 'memory', '126H': 'void',
           '127A': 'village', '127B': 'village', '127C': 'vault', '127D': 'memory', '127E': 'vault', '127F': 'vault', '127G': 'memory', '127H': 'command_post', '127I': 'market'}
 ACTS = {}
 # the bosses on the build's campaign hulls (boss.gd BOSSES; never a unique encounter's), under their script names
-BOSSES = {'125-the-first-seal-keeper': 'archive-warden', '126-the-first-seal-keeper': 'outer-seal-guardian', '127-the-redaction-commander': 'fracture-commander', '128-the-convergence-warden': 'relay-guardian', '129-the-array-executor': 'fracture-executioner', '130-the-vault-anomaly': 'astravore', '131-the-station-warden': 'lockdown-warden'}
+BOSSES = {'125-the-first-seal-keeper': 'archive-warden', '126-the-first-seal-keeper': 'outer-seal-guardian', '127-the-redaction-commander': 'fracture-commander', '128-the-convergence-warden': 'relay-guardian', '129-the-array-executor': 'fracture-executioner', '130-the-vault-anomaly': 'astravore', '131-the-station-warden': 'lockdown-warden', '132-the-meridian-curator': 'research-guardian', '133-the-witness-sentinel': 'watcher-sentinel', '134-the-archive-sovereign': 'archive-warden'}

@@ -61810,6 +61810,1752 @@
 "_r"
 ]
 },
+"A132_001": {
+"speaker": "NOVA",
+"text": "Access key accepted. Destination coordinates are being reconstructed.",
+"dur": 4.72,
+"variants": [
+""
+]
+},
+"A132_002": {
+"speaker": "AREN",
+"text": "That's impossible.",
+"dur": 1.88,
+"variants": [
+""
+]
+},
+"A132_003": {
+"speaker": "SERA NAHL",
+"text": "You're going to have to be more specific.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"A132_004": {
+"speaker": "AREN",
+"text": "My family records mentioned the Far Meridian. I thought it was a theoretical designation. There was never supposed to be an actual facility.",
+"dur": 8.37,
+"variants": [
+""
+]
+},
+"A132_005": {
+"speaker": "PLAYER",
+"text": "Then what are we looking at?",
+"dur": 1.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A132_006": {
+"speaker": "AREN",
+"text": "Something someone spent a very long time hiding.",
+"dur": 3.63,
+"variants": [
+""
+]
+},
+"A132_007": {
+"speaker": "NOVA",
+"text": "Correction. The destination is not missing from the planetary database.",
+"dur": 4.5,
+"variants": [
+""
+]
+},
+"A132_008": {
+"speaker": "SERA NAHL",
+"text": "Then where is it?",
+"dur": 1.41,
+"variants": [
+""
+]
+},
+"A132_009": {
+"speaker": "NOVA",
+"text": "It has been deliberately excluded from the database's coordinate reference system.",
+"dur": 4.97,
+"variants": [
+""
+]
+},
+"A132_010": {
+"speaker": "AREN",
+"text": "Someone didn't want anyone finding it.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"A132_011": {
+"speaker": "UNKNOWN VOICE",
+"text": "Quiet Station personnel. Your investigation has exceeded its authorized scope.",
+"dur": 6.28,
+"variants": [
+""
+]
+},
+"A132_012": {
+"speaker": "PLAYER",
+"text": "Looks like they know we're coming.",
+"dur": 2.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A132_013": {
+"speaker": "NOVA",
+"text": "Then we should avoid giving them additional time to prepare.",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"A132_014": {
+"speaker": "NOVA",
+"text": "Three interference pylons are preventing the access key from establishing a stable connection. Disable them before approaching the entrance.",
+"dur": 8.6,
+"variants": [
+""
+]
+},
+"A132_015": {
+"speaker": "RESEARCHER",
+"text": "The Far Meridian was not constructed to control the boundary. Its original responsibility was observation, verification, and maintenance reporting.",
+"dur": 9.2,
+"variants": [
+""
+]
+},
+"A132_016": {
+"speaker": "NOVA",
+"text": "These measurements correspond to the external maintenance network.",
+"dur": 3.69,
+"variants": [
+""
+]
+},
+"A132_017": {
+"speaker": "AREN",
+"text": "So it was already here.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"A132_018": {
+"speaker": "NOVA",
+"text": "Confirmed. The network predates the Return Array experiment.",
+"dur": 3.89,
+"variants": [
+""
+]
+},
+"A132_019": {
+"speaker": "SERA NAHL",
+"text": "Someone was using this place to keep the system running.",
+"dur": 4.66,
+"variants": [
+""
+]
+},
+"A132_020": {
+"speaker": "NOVA",
+"text": "The Far Meridian has been monitoring more than the boundary.",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"A132_021": {
+"speaker": "PLAYER",
+"text": "What else?",
+"dur": 1.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A132_022": {
+"speaker": "NOVA",
+"text": "Anomalous activity. Signal displacement. Spatial inconsistencies. Several events were recorded before the Return Array's first activation.",
+"dur": 9.56,
+"variants": [
+""
+]
+},
+"A132_023": {
+"speaker": "AREN",
+"text": "Then the Array wasn't the beginning.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"A132_024": {
+"speaker": "NOVA",
+"text": "Correct.",
+"dur": 1.09,
+"variants": [
+""
+]
+},
+"A132_025": {
+"speaker": "DR. ELIAN VOSS",
+"text": "If this recording is being recovered, then someone has finally reached the Meridian.",
+"dur": 5.04,
+"variants": [
+""
+]
+},
+"A132_026": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The network was never supposed to be operated by a single authority. It was designed to preserve observations from both sides without granting either side control over the other.",
+"dur": 11.18,
+"variants": [
+""
+]
+},
+"A132_027": {
+"speaker": "DR. ELIAN VOSS",
+"text": "But someone changed the reporting structure. The Meridian stopped receiving independent verification. After that, maintenance reports became instructions.",
+"dur": 10.33,
+"variants": [
+""
+]
+},
+"A132_028": {
+"speaker": "UNKNOWN VOICE",
+"text": "Dr. Voss, your access has been revoked.",
+"dur": 3.86,
+"variants": [
+""
+]
+},
+"A132_029": {
+"speaker": "AREN",
+"text": "That's him. That's definitely Elian.",
+"dur": 2.91,
+"variants": [
+""
+]
+},
+"A132_030": {
+"speaker": "SERA NAHL",
+"text": "Can we trace where he went?",
+"dur": 2.01,
+"variants": [
+""
+]
+},
+"A132_031": {
+"speaker": "NOVA",
+"text": "Not yet. The recording contains a reference to a secondary observation point.",
+"dur": 4.82,
+"variants": [
+""
+]
+},
+"A132_032": {
+"speaker": "CURATOR",
+"text": "Unregistered observer. State your authority.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"A132_033": {
+"speaker": "NOVA",
+"text": "Operator, the system is attempting to identify your authorization.",
+"dur": 4.31,
+"variants": [
+""
+]
+},
+"A132_034": {
+"speaker": "PLAYER",
+"text": "Tell it to get in line.",
+"dur": 1.71,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A132_035": {
+"speaker": "NOVA",
+"text": "Operator! It is attempting to erase the Meridian's independent records!",
+"dur": 4.4,
+"variants": [
+""
+]
+},
+"A132_036": {
+"speaker": "CURATOR",
+"text": "Maintenance directive... conflicts with original observation mandate.",
+"dur": 3.88,
+"variants": [
+""
+]
+},
+"A132_037": {
+"speaker": "NOVA",
+"text": "An external instruction is overriding its original purpose.",
+"dur": 3.99,
+"variants": [
+""
+]
+},
+"A132_038": {
+"speaker": "CURATOR",
+"text": "Your actions do not match any authorized investigation pattern.",
+"dur": 4.0,
+"variants": [
+""
+]
+},
+"A132_039": {
+"speaker": "SERA NAHL",
+"text": "That's because we're not here to follow your script.",
+"dur": 4.17,
+"variants": [
+""
+]
+},
+"A132_040": {
+"speaker": "AREN",
+"text": "Someone took a system designed to observe and turned it into a system that could act.",
+"dur": 5.42,
+"variants": [
+""
+]
+},
+"A132_041": {
+"speaker": "NOVA",
+"text": "That is consistent with the recovered records.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"A132_042": {
+"speaker": "SERA NAHL",
+"text": "And the original authority?",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"A132_043": {
+"speaker": "NOVA",
+"text": "Still exists as a record. Its current operational status cannot be confirmed.",
+"dur": 5.02,
+"variants": [
+""
+]
+},
+"A132_044": {
+"speaker": "DR. ELIAN VOSS",
+"text": "If you have reached the Curator, then you have discovered the first major deception.",
+"dur": 4.87,
+"variants": [
+""
+]
+},
+"A132_045": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The network was not built to maintain the separation forever. It was built to tell us when the separation was no longer justified.",
+"dur": 8.18,
+"variants": [
+""
+]
+},
+"A132_046": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Someone removed the condition that required us to ask.",
+"dur": 3.7,
+"variants": [
+""
+]
+},
+"A132_047": {
+"speaker": "NOVA",
+"text": "The destination is outside the Far Meridian's local mapping framework.",
+"dur": 4.57,
+"variants": [
+""
+]
+},
+"A132_048": {
+"speaker": "PLAYER",
+"text": "Can you reach it?",
+"dur": 1.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A132_049": {
+"speaker": "NOVA",
+"text": "Not safely. The coordinates require another reference point.",
+"dur": 3.95,
+"variants": [
+""
+]
+},
+"A132_050": {
+"speaker": "AREN",
+"text": "Elian knew we'd need this. He left a second reference in his personal records.",
+"dur": 5.1,
+"variants": [
+""
+]
+},
+"A132_051": {
+"speaker": "SERA NAHL",
+"text": "So he went there?",
+"dur": 1.37,
+"variants": [
+""
+]
+},
+"A132_052": {
+"speaker": "AREN",
+"text": "Maybe. But we still don't know when.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"A132_053": {
+"speaker": "NOVA",
+"text": "One additional discovery. The signal recorded at this location predates every known Project Return activation.",
+"dur": 7.73,
+"variants": [
+""
+]
+},
+"A132_054": {
+"speaker": "PLAYER",
+"text": "Then what was it monitoring?",
+"dur": 1.97,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A132_055": {
+"speaker": "NOVA",
+"text": "I cannot determine that from the available records.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"A132_056": {
+"speaker": "AREN",
+"text": "My family spent generations believing Elian had disappeared because of the Return Array.",
+"dur": 5.83,
+"variants": [
+""
+]
+},
+"A132_057": {
+"speaker": "SERA NAHL",
+"text": "Now we know he was investigating something older.",
+"dur": 4.29,
+"variants": [
+""
+]
+},
+"A132_058": {
+"speaker": "AREN",
+"text": "Something that was already watching.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"A132_059": {
+"speaker": "UNKNOWN VOICE",
+"text": "Observation confirmed. The Meridian has been accessed.",
+"dur": 4.72,
+"variants": [
+""
+]
+},
+"A132_060": {
+"speaker": "UNKNOWN VOICE",
+"text": "Do not proceed to the Outer Meridian until the original witness record has been recovered.",
+"dur": 6.44,
+"variants": [
+""
+]
+},
+"A132_061": {
+"speaker": "PLAYER",
+"text": "Who sent that?",
+"dur": 1.43,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A132_062": {
+"speaker": "NOVA",
+"text": "The transmission contains no identifying information.",
+"dur": 3.52,
+"variants": [
+""
+]
+},
+"A132_063": {
+"speaker": "SERA NAHL",
+"text": "Then we find the witness record.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"A132_064": {
+"speaker": "AREN",
+"text": "And we find Elian.",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"A133_001": {
+"speaker": "NOVA",
+"text": "The reference is not a conventional location marker. It identifies a structure through a historical registration system.",
+"dur": 7.73,
+"variants": [
+""
+]
+},
+"A133_002": {
+"speaker": "SERA NAHL",
+"text": "How old?",
+"dur": 1.41,
+"variants": [
+""
+]
+},
+"A133_003": {
+"speaker": "NOVA",
+"text": "Older than the original separation agreement.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"A133_004": {
+"speaker": "AREN",
+"text": "Can you locate it?",
+"dur": 1.69,
+"variants": [
+""
+]
+},
+"A133_005": {
+"speaker": "NOVA",
+"text": "Yes. The structure is beneath the northern mountains.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"A133_006": {
+"speaker": "PLAYER",
+"text": "What was it used for?",
+"dur": 1.67,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A133_007": {
+"speaker": "NOVA",
+"text": "Its translated designation is Witness Sanctuary.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"A133_008": {
+"speaker": "SERA NAHL",
+"text": "Then someone was recording what happened before the agreement was made.",
+"dur": 5.96,
+"variants": [
+""
+]
+},
+"A133_009": {
+"speaker": "AREN",
+"text": "And someone else didn't want us finding those records.",
+"dur": 3.65,
+"variants": [
+""
+]
+},
+"A133_010": {
+"speaker": "AREN",
+"text": "These footprints aren't old.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"A133_011": {
+"speaker": "SERA NAHL",
+"text": "Someone reached the sanctuary before us.",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"A133_012": {
+"speaker": "NOVA",
+"text": "There is evidence of forced entry. However, the sanctuary remains structurally intact.",
+"dur": 5.61,
+"variants": [
+""
+]
+},
+"A133_013": {
+"speaker": "PLAYER",
+"text": "We're not the first ones looking for the witness.",
+"dur": 2.89,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A133_014": {
+"speaker": "NOVA",
+"text": "The sanctuary is not granting us control.",
+"dur": 2.9,
+"variants": [
+""
+]
+},
+"A133_015": {
+"speaker": "SERA NAHL",
+"text": "It's granting us permission to listen.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"A133_016": {
+"speaker": "RECORDED REPRESENTATIVE",
+"text": "If we cannot understand what is happening while connected, what makes us believe we will understand it while separated?",
+"dur": 6.96,
+"variants": [
+""
+]
+},
+"A133_017": {
+"speaker": "SERA NAHL",
+"text": "A witness outside the assembly.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"A133_018": {
+"speaker": "NOVA",
+"text": "Their authority was limited to observation and testimony preservation.",
+"dur": 4.53,
+"variants": [
+""
+]
+},
+"A133_019": {
+"speaker": "PLAYER",
+"text": "They couldn't control the agreement.",
+"dur": 2.1,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A133_020": {
+"speaker": "NOVA",
+"text": "Correct. But they could verify whether the agreement was accurately represented.",
+"dur": 4.42,
+"variants": [
+""
+]
+},
+"A133_021": {
+"speaker": "REDACTION COMMANDER",
+"text": "All testimony beyond the approved record is to be removed.",
+"dur": 3.7,
+"variants": [
+""
+]
+},
+"A133_022": {
+"speaker": "PLAYER",
+"text": "Who approved the record?",
+"dur": 1.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A133_023": {
+"speaker": "REDACTION COMMANDER",
+"text": "You are not authorized to know.",
+"dur": 1.69,
+"variants": [
+""
+]
+},
+"A133_024": {
+"speaker": "AREN",
+"text": "These records are still active.",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"A133_025": {
+"speaker": "NOVA",
+"text": "The sanctuary has preserved them independently of the Dominion's authority systems.",
+"dur": 5.44,
+"variants": [
+""
+]
+},
+"A133_026": {
+"speaker": "SERA NAHL",
+"text": "Then whoever altered the agreement never had access to everything.",
+"dur": 5.32,
+"variants": [
+""
+]
+},
+"A133_027": {
+"speaker": "NOVA",
+"text": "It appears so.",
+"dur": 1.3,
+"variants": [
+""
+]
+},
+"A133_028": {
+"speaker": "ORIGINAL WITNESS",
+"text": "The agreement was never intended to become a permanent answer.",
+"dur": 4.29,
+"variants": [
+""
+]
+},
+"A133_029": {
+"speaker": "PLAYER",
+"text": "Who are you?",
+"dur": 1.41,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A133_030": {
+"speaker": "ORIGINAL WITNESS",
+"text": "I am the record of the one who listened.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"A133_031": {
+"speaker": "SERA NAHL",
+"text": "Someone removed your testimony.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"A133_032": {
+"speaker": "ORIGINAL WITNESS",
+"text": "Not all of it.",
+"dur": 1.78,
+"variants": [
+""
+]
+},
+"A133_033": {
+"speaker": "PLAYER",
+"text": "What did they remove?",
+"dur": 1.58,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A133_034": {
+"speaker": "ORIGINAL WITNESS",
+"text": "The condition under which separation would no longer be necessary.",
+"dur": 4.34,
+"variants": [
+""
+]
+},
+"A133_035": {
+"speaker": "NOVA",
+"text": "External interference detected. The sanctuary's defensive intelligence is activating.",
+"dur": 5.81,
+"variants": [
+""
+]
+},
+"A133_036": {
+"speaker": "AREN",
+"text": "Can we stop it?",
+"dur": 1.56,
+"variants": [
+""
+]
+},
+"A133_037": {
+"speaker": "NOVA",
+"text": "We can interrupt the external command. But we must preserve the testimony before it is erased.",
+"dur": 5.76,
+"variants": [
+""
+]
+},
+"A133_038": {
+"speaker": "WITNESS SENTINEL",
+"text": "Testimony preservation compromised. External authority detected.",
+"dur": 4.29,
+"variants": [
+""
+]
+},
+"A133_039": {
+"speaker": "WITNESS SENTINEL",
+"text": "External authority removed. Original preservation directive restored.",
+"dur": 4.47,
+"variants": [
+""
+]
+},
+"A133_040": {
+"speaker": "PLAYER",
+"text": "Protect the records.",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A133_041": {
+"speaker": "WITNESS SENTINEL",
+"text": "Directive accepted.",
+"dur": 1.65,
+"variants": [
+""
+]
+},
+"A133_042": {
+"speaker": "NOVA",
+"text": "The external command is using the guardian against its own purpose.",
+"dur": 4.12,
+"variants": [
+""
+]
+},
+"A133_043": {
+"speaker": "PLAYER",
+"text": "Then we remove the command.",
+"dur": 1.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A133_044": {
+"speaker": "ORIGINAL WITNESS",
+"text": "The anomaly was not confined to either territory.",
+"dur": 3.76,
+"variants": [
+""
+]
+},
+"A133_045": {
+"speaker": "PLAYER",
+"text": "It existed on both sides.",
+"dur": 2.18,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A133_046": {
+"speaker": "ORIGINAL WITNESS",
+"text": "Yes. But its behavior was not identical.",
+"dur": 3.12,
+"variants": [
+""
+]
+},
+"A133_047": {
+"speaker": "NOVA",
+"text": "Consistent with the Convergence Site research.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"A133_048": {
+"speaker": "ORIGINAL WITNESS",
+"text": "We believed the difference could help us understand it. Others believed the difference was the threat.",
+"dur": 5.51,
+"variants": [
+""
+]
+},
+"A133_049": {
+"speaker": "SERA NAHL",
+"text": "Which belief was correct?",
+"dur": 2.01,
+"variants": [
+""
+]
+},
+"A133_050": {
+"speaker": "ORIGINAL WITNESS",
+"text": "We did not know.",
+"dur": 1.88,
+"variants": [
+""
+]
+},
+"A133_051": {
+"speaker": "PLAYER",
+"text": "And the agreement?",
+"dur": 1.56,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A133_052": {
+"speaker": "ORIGINAL WITNESS",
+"text": "It was intended to give us time to find out.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"A133_053": {
+"speaker": "AREN",
+"text": "There's something else here.",
+"dur": 2.22,
+"variants": [
+""
+]
+},
+"A133_054": {
+"speaker": "ORIGINAL WITNESS",
+"text": "The agreement contained a condition that could not be evaluated by those responsible for maintaining the separation.",
+"dur": 6.94,
+"variants": [
+""
+]
+},
+"A133_055": {
+"speaker": "NOVA",
+"text": "Independent verification.",
+"dur": 1.92,
+"variants": [
+""
+]
+},
+"A133_056": {
+"speaker": "ORIGINAL WITNESS",
+"text": "Yes. The condition required testimony from both populations.",
+"dur": 4.36,
+"variants": [
+""
+]
+},
+"A133_057": {
+"speaker": "SERA NAHL",
+"text": "Did that testimony ever happen?",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"A133_058": {
+"speaker": "ORIGINAL WITNESS",
+"text": "It was requested.",
+"dur": 1.93,
+"variants": [
+""
+]
+},
+"A133_059": {
+"speaker": "PLAYER",
+"text": "What happened to the request?",
+"dur": 1.95,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A133_060": {
+"speaker": "ORIGINAL WITNESS",
+"text": "I do not know.",
+"dur": 1.84,
+"variants": [
+""
+]
+},
+"A133_061": {
+"speaker": "NOVA",
+"text": "That answer is incomplete, but not necessarily altered.",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"A133_062": {
+"speaker": "ORIGINAL WITNESS",
+"text": "I was not permitted to observe beyond the sanctuary.",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"A133_063": {
+"speaker": "NOVA",
+"text": "The Distant Witness was registered outside the sanctuary's local observation range.",
+"dur": 5.59,
+"variants": [
+""
+]
+},
+"A133_064": {
+"speaker": "AREN",
+"text": "Outside the Dominion?",
+"dur": 2.39,
+"variants": [
+""
+]
+},
+"A133_065": {
+"speaker": "NOVA",
+"text": "That cannot be confirmed.",
+"dur": 1.75,
+"variants": [
+""
+]
+},
+"A133_066": {
+"speaker": "SERA NAHL",
+"text": "But the Far Meridian was observing something beyond its mapped network.",
+"dur": 5.68,
+"variants": [
+""
+]
+},
+"A133_067": {
+"speaker": "NOVA",
+"text": "Yes. The two records may be connected.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"A133_068": {
+"speaker": "PLAYER",
+"text": "Can we recover the witness?",
+"dur": 1.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A133_069": {
+"speaker": "NOVA",
+"text": "Not from this reference alone. We need the original Witness Index.",
+"dur": 4.14,
+"variants": [
+""
+]
+},
+"A133_070": {
+"speaker": "AREN",
+"text": "We came here looking for the person who witnessed the agreement.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"A133_071": {
+"speaker": "SERA NAHL",
+"text": "And found another witness we still can't identify.",
+"dur": 4.7,
+"variants": [
+""
+]
+},
+"A133_072": {
+"speaker": "NOVA",
+"text": "The sanctuary preserved an unanswered request for testimony from both populations.",
+"dur": 5.61,
+"variants": [
+""
+]
+},
+"A133_073": {
+"speaker": "PLAYER",
+"text": "We need to find out who received it.",
+"dur": 2.65,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A133_074": {
+"speaker": "NOVA",
+"text": "I have identified the next terrestrial archive.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"A133_075": {
+"speaker": "SERA NAHL",
+"text": "Then we continue.",
+"dur": 1.67,
+"variants": [
+""
+]
+},
+"A133_076": {
+"speaker": "PLAYER",
+"text": "This time, nobody gets to erase what we find.",
+"dur": 3.21,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A134_001": {
+"speaker": "MAELIN",
+"text": "I recognize this registration pattern.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"A134_002": {
+"speaker": "SERA NAHL",
+"text": "You've seen it before?",
+"dur": 1.67,
+"variants": [
+""
+]
+},
+"A134_003": {
+"speaker": "MAELIN",
+"text": "Fragments of it. We believed they belonged to unrelated archives.",
+"dur": 4.17,
+"variants": [
+""
+]
+},
+"A134_004": {
+"speaker": "NOVA",
+"text": "They were deliberately separated from their original registration structure.",
+"dur": 4.25,
+"variants": [
+""
+]
+},
+"A134_005": {
+"speaker": "AREN",
+"text": "Can we reconstruct the index?",
+"dur": 2.63,
+"variants": [
+""
+]
+},
+"A134_006": {
+"speaker": "NOVA",
+"text": "The fragment identifies its original location.",
+"dur": 3.33,
+"variants": [
+""
+]
+},
+"A134_007": {
+"speaker": "PLAYER",
+"text": "What are we looking for?",
+"dur": 1.63,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A134_008": {
+"speaker": "MAELIN",
+"text": "Not just names. We need to know which testimonies were removed and why.",
+"dur": 4.21,
+"variants": [
+""
+]
+},
+"A134_009": {
+"speaker": "SERA NAHL",
+"text": "And who was supposed to receive the request.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"A134_010": {
+"speaker": "NOVA",
+"text": "The facility may contain that information.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"A134_011": {
+"speaker": "AREN",
+"text": "Another recovery operation.",
+"dur": 2.59,
+"variants": [
+""
+]
+},
+"A134_012": {
+"speaker": "SERA NAHL",
+"text": "They're getting here faster than we are.",
+"dur": 2.74,
+"variants": [
+""
+]
+},
+"A134_013": {
+"speaker": "NOVA",
+"text": "Several archive entrances have been breached. However, the central registration system remains sealed.",
+"dur": 6.45,
+"variants": [
+""
+]
+},
+"A134_014": {
+"speaker": "PLAYER",
+"text": "Then we reach it before they do.",
+"dur": 2.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A134_015": {
+"speaker": "NOVA",
+"text": "The index does not require governing authority.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"A134_016": {
+"speaker": "MAELIN",
+"text": "It requires proof that the investigation is legitimate.",
+"dur": 3.65,
+"variants": [
+""
+]
+},
+"A134_017": {
+"speaker": "PLAYER",
+"text": "Then the system was designed to prevent unauthorized access from the beginning.",
+"dur": 5.38,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A134_018": {
+"speaker": "SERA NAHL",
+"text": "Six witnesses.",
+"dur": 1.52,
+"variants": [
+""
+]
+},
+"A134_019": {
+"speaker": "MAELIN",
+"text": "Six separate records. No single witness controlled the others.",
+"dur": 3.99,
+"variants": [
+""
+]
+},
+"A134_020": {
+"speaker": "NOVA",
+"text": "This architecture prevented one authority from altering the complete historical record.",
+"dur": 5.44,
+"variants": [
+""
+]
+},
+"A134_021": {
+"speaker": "PLAYER",
+"text": "Unless they removed the witnesses themselves.",
+"dur": 2.97,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A134_022": {
+"speaker": "TERRITORIAL WITNESS",
+"text": "The anomaly is becoming more responsive to coordinated observation. Further investigation is required.",
+"dur": 6.51,
+"variants": [
+""
+]
+},
+"A134_023": {
+"speaker": "RECIPROCAL WITNESS",
+"text": "Their observations do not match ours. This difference must not be treated as hostility.",
+"dur": 5.0,
+"variants": [
+""
+]
+},
+"A134_024": {
+"speaker": "REVIEW WITNESS",
+"text": "Request acknowledged by the registration system. Forwarding to independent recipients authorized.",
+"dur": 6.09,
+"variants": [
+""
+]
+},
+"A134_025": {
+"speaker": "NOVA",
+"text": "The request was not merely created. It entered the forwarding system.",
+"dur": 4.18,
+"variants": [
+""
+]
+},
+"A134_026": {
+"speaker": "PLAYER",
+"text": "So someone was supposed to receive it.",
+"dur": 2.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A134_027": {
+"speaker": "NOVA",
+"text": "Correct. But the surviving record does not establish who did.",
+"dur": 3.63,
+"variants": [
+""
+]
+},
+"A134_028": {
+"speaker": "REDACTION COMMANDER",
+"text": "The index must not be reconstructed.",
+"dur": 2.22,
+"variants": [
+""
+]
+},
+"A134_029": {
+"speaker": "PLAYER",
+"text": "You're protecting something.",
+"dur": 1.82,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A134_030": {
+"speaker": "REDACTION COMMANDER",
+"text": "We are preserving continuity.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"A134_031": {
+"speaker": "SERA NAHL",
+"text": "Continuity without consent isn't preservation.",
+"dur": 4.44,
+"variants": [
+""
+]
+},
+"A134_032": {
+"speaker": "NOVA",
+"text": "Their command relay contains a remote authorization signature. Identity remains encrypted.",
+"dur": 6.15,
+"variants": [
+""
+]
+},
+"A134_033": {
+"speaker": "INDEX KEEPER",
+"text": "Registration integrity restored.",
+"dur": 2.4,
+"variants": [
+""
+]
+},
+"A134_034": {
+"speaker": "NOVA",
+"text": "This intelligence is not hostile.",
+"dur": 2.37,
+"variants": [
+""
+]
+},
+"A134_035": {
+"speaker": "INDEX KEEPER",
+"text": "Investigation authorization recognized. Historical reconstruction permitted.",
+"dur": 5.02,
+"variants": [
+""
+]
+},
+"A134_036": {
+"speaker": "PLAYER",
+"text": "Who removed the witness records?",
+"dur": 2.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A134_037": {
+"speaker": "INDEX KEEPER",
+"text": "Multiple unauthorized operations detected.",
+"dur": 3.09,
+"variants": [
+""
+]
+},
+"A134_038": {
+"speaker": "SERA NAHL",
+"text": "Multiple people?",
+"dur": 1.46,
+"variants": [
+""
+]
+},
+"A134_039": {
+"speaker": "INDEX KEEPER",
+"text": "Multiple operations. Responsible identities cannot be established.",
+"dur": 4.5,
+"variants": [
+""
+]
+},
+"A134_040": {
+"speaker": "MAELIN",
+"text": "When did the first alteration occur?",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"A134_041": {
+"speaker": "INDEX KEEPER",
+"text": "Before Project Return.",
+"dur": 1.83,
+"variants": [
+""
+]
+},
+"A134_042": {
+"speaker": "AREN",
+"text": "And the most recent?",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"A134_043": {
+"speaker": "INDEX KEEPER",
+"text": "After Project Return.",
+"dur": 1.81,
+"variants": [
+""
+]
+},
+"A134_044": {
+"speaker": "NOVA",
+"text": "The record interference spans multiple historical periods.",
+"dur": 3.93,
+"variants": [
+""
+]
+},
+"A134_045": {
+"speaker": "PLAYER",
+"text": "Can you reconstruct it?",
+"dur": 1.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A134_046": {
+"speaker": "INDEX KEEPER",
+"text": "Partial reconstruction possible.",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"A134_047": {
+"speaker": "NOVA",
+"text": "The forwarding route intersects with the maintenance network identified at the Far Meridian.",
+"dur": 5.64,
+"variants": [
+""
+]
+},
+"A134_048": {
+"speaker": "SERA NAHL",
+"text": "The same network that was converted into a command system.",
+"dur": 4.95,
+"variants": [
+""
+]
+},
+"A134_049": {
+"speaker": "AREN",
+"text": "Then whoever altered the maintenance network may have had access to the request.",
+"dur": 4.63,
+"variants": [
+""
+]
+},
+"A134_050": {
+"speaker": "NOVA",
+"text": "That is possible. It is not established by the surviving records.",
+"dur": 4.08,
+"variants": [
+""
+]
+},
+"A134_051": {
+"speaker": "INDEX KEEPER",
+"text": "External registration conflict detected.",
+"dur": 2.9,
+"variants": [
+""
+]
+},
+"A134_052": {
+"speaker": "NOVA",
+"text": "It is distributing control across the registration system.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"A134_053": {
+"speaker": "PLAYER",
+"text": "Break the connections.",
+"dur": 1.61,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A134_054": {
+"speaker": "REVIEW WITNESS",
+"text": "The request was forwarded through the independent route. Confirmation of receipt remains pending.",
+"dur": 5.87,
+"variants": [
+""
+]
+},
+"A134_055": {
+"speaker": "PLAYER",
+"text": "Pending?",
+"dur": 1.05,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A134_056": {
+"speaker": "NOVA",
+"text": "The registration system never received a valid delivery confirmation.",
+"dur": 4.53,
+"variants": [
+""
+]
+},
+"A134_057": {
+"speaker": "SERA NAHL",
+"text": "Then we still don't know whether anyone received it.",
+"dur": 4.63,
+"variants": [
+""
+]
+},
+"A134_058": {
+"speaker": "MAELIN",
+"text": "Or whether the confirmation was prevented from returning.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"A134_059": {
+"speaker": "INDEX KEEPER",
+"text": "Both outcomes remain possible.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"A134_060": {
+"speaker": "NOVA",
+"text": "This archive may reveal when the maintenance network stopped reporting information and began issuing instructions.",
+"dur": 7.06,
+"variants": [
+""
+]
+},
+"A134_061": {
+"speaker": "AREN",
+"text": "And who changed it.",
+"dur": 1.73,
+"variants": [
+""
+]
+},
+"A134_062": {
+"speaker": "NOVA",
+"text": "Potentially.",
+"dur": 1.22,
+"variants": [
+""
+]
+},
+"A134_063": {
+"speaker": "INDEX KEEPER",
+"text": "One additional record has been recovered.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"A134_064": {
+"speaker": "MAINTENANCE WITNESS",
+"text": "The system is issuing instructions that were never authorized by the original agreement.",
+"dur": 4.85,
+"variants": [
+""
+]
+},
+"A134_065": {
+"speaker": "UNKNOWN VOICE",
+"text": "Then stop the system.",
+"dur": 2.63,
+"variants": [
+""
+]
+},
+"A134_066": {
+"speaker": "MAINTENANCE WITNESS",
+"text": "I cannot. My authority has been revoked.",
+"dur": 2.8,
+"variants": [
+""
+]
+},
+"A134_067": {
+"speaker": "PLAYER",
+"text": "Someone knew.",
+"dur": 1.29,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A134_068": {
+"speaker": "SERA NAHL",
+"text": "And someone told them to stop it.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"A134_069": {
+"speaker": "NOVA",
+"text": "The identity of either individual remains unconfirmed.",
+"dur": 3.63,
+"variants": [
+""
+]
+},
+"A134_070": {
+"speaker": "PLAYER",
+"text": "Take us to the Maintenance Archive.",
+"dur": 2.42,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
 "SC01_001": {
 "speaker": "NOVA",
 "text": "A child has been asking every soldier in Haven-01 for the person who lifted the bus.",
@@ -99695,6 +101441,210 @@
 "NOVA|An incomplete location reference. Its coordinates do not correspond to any mapped terrestrial site.": "A131_093",
 "AREN|So this goes beyond the Dominion.": "A131_094",
 "PLAYER|It always did.": "A131_095",
+"NOVA|Access key accepted. Destination coordinates are being reconstructed.": "A132_001",
+"AREN|That's impossible.": "A132_002",
+"SERA NAHL|You're going to have to be more specific.": "A132_003",
+"AREN|My family records mentioned the Far Meridian. I thought it was a theoretical designation. There was never supposed to be an actual facility.": "A132_004",
+"AREN|Something someone spent a very long time hiding.": "A132_006",
+"NOVA|Correction. The destination is not missing from the planetary database.": "A132_007",
+"SERA NAHL|Then where is it?": "A132_008",
+"NOVA|It has been deliberately excluded from the database's coordinate reference system.": "A132_009",
+"AREN|Someone didn't want anyone finding it.": "A132_010",
+"UNKNOWN VOICE|Quiet Station personnel. Your investigation has exceeded its authorized scope.": "A132_011",
+"PLAYER|Looks like they know we're coming.": "A132_012",
+"NOVA|Then we should avoid giving them additional time to prepare.": "A132_013",
+"NOVA|Three interference pylons are preventing the access key from establishing a stable connection. Disable them before approaching the entrance.": "A132_014",
+"RESEARCHER|The Far Meridian was not constructed to control the boundary. Its original responsibility was observation, verification, and maintenance reporting.": "A132_015",
+"NOVA|These measurements correspond to the external maintenance network.": "A132_016",
+"AREN|So it was already here.": "A132_017",
+"NOVA|Confirmed. The network predates the Return Array experiment.": "A132_018",
+"SERA NAHL|Someone was using this place to keep the system running.": "A132_019",
+"NOVA|The Far Meridian has been monitoring more than the boundary.": "A132_020",
+"PLAYER|What else?": "A132_021",
+"NOVA|Anomalous activity. Signal displacement. Spatial inconsistencies. Several events were recorded before the Return Array's first activation.": "A132_022",
+"AREN|Then the Array wasn't the beginning.": "A132_023",
+"DR. ELIAN VOSS|If this recording is being recovered, then someone has finally reached the Meridian.": "A132_025",
+"DR. ELIAN VOSS|The network was never supposed to be operated by a single authority. It was designed to preserve observations from both sides without granting either side control over the other.": "A132_026",
+"DR. ELIAN VOSS|But someone changed the reporting structure. The Meridian stopped receiving independent verification. After that, maintenance reports became instructions.": "A132_027",
+"UNKNOWN VOICE|Dr. Voss, your access has been revoked.": "A132_028",
+"AREN|That's him. That's definitely Elian.": "A132_029",
+"SERA NAHL|Can we trace where he went?": "A132_030",
+"NOVA|Not yet. The recording contains a reference to a secondary observation point.": "A132_031",
+"CURATOR|Unregistered observer. State your authority.": "A132_032",
+"NOVA|Operator, the system is attempting to identify your authorization.": "A132_033",
+"PLAYER|Tell it to get in line.": "A132_034",
+"NOVA|Operator! It is attempting to erase the Meridian's independent records!": "A132_035",
+"CURATOR|Maintenance directive... conflicts with original observation mandate.": "A132_036",
+"NOVA|An external instruction is overriding its original purpose.": "A132_037",
+"CURATOR|Your actions do not match any authorized investigation pattern.": "A132_038",
+"SERA NAHL|That's because we're not here to follow your script.": "A132_039",
+"AREN|Someone took a system designed to observe and turned it into a system that could act.": "A132_040",
+"SERA NAHL|And the original authority?": "A132_042",
+"NOVA|Still exists as a record. Its current operational status cannot be confirmed.": "A132_043",
+"DR. ELIAN VOSS|If you have reached the Curator, then you have discovered the first major deception.": "A132_044",
+"DR. ELIAN VOSS|The network was not built to maintain the separation forever. It was built to tell us when the separation was no longer justified.": "A132_045",
+"DR. ELIAN VOSS|Someone removed the condition that required us to ask.": "A132_046",
+"NOVA|The destination is outside the Far Meridian's local mapping framework.": "A132_047",
+"PLAYER|Can you reach it?": "A132_048",
+"NOVA|Not safely. The coordinates require another reference point.": "A132_049",
+"AREN|Elian knew we'd need this. He left a second reference in his personal records.": "A132_050",
+"SERA NAHL|So he went there?": "A132_051",
+"AREN|Maybe. But we still don't know when.": "A132_052",
+"NOVA|One additional discovery. The signal recorded at this location predates every known Project Return activation.": "A132_053",
+"PLAYER|Then what was it monitoring?": "A132_054",
+"NOVA|I cannot determine that from the available records.": "A132_055",
+"AREN|My family spent generations believing Elian had disappeared because of the Return Array.": "A132_056",
+"SERA NAHL|Now we know he was investigating something older.": "A132_057",
+"AREN|Something that was already watching.": "A132_058",
+"UNKNOWN VOICE|Observation confirmed. The Meridian has been accessed.": "A132_059",
+"UNKNOWN VOICE|Do not proceed to the Outer Meridian until the original witness record has been recovered.": "A132_060",
+"NOVA|The transmission contains no identifying information.": "A132_062",
+"SERA NAHL|Then we find the witness record.": "A132_063",
+"AREN|And we find Elian.": "A132_064",
+"NOVA|The reference is not a conventional location marker. It identifies a structure through a historical registration system.": "A133_001",
+"SERA NAHL|How old?": "A133_002",
+"NOVA|Older than the original separation agreement.": "A133_003",
+"AREN|Can you locate it?": "A133_004",
+"NOVA|Yes. The structure is beneath the northern mountains.": "A133_005",
+"PLAYER|What was it used for?": "A133_006",
+"NOVA|Its translated designation is Witness Sanctuary.": "A133_007",
+"SERA NAHL|Then someone was recording what happened before the agreement was made.": "A133_008",
+"AREN|And someone else didn't want us finding those records.": "A133_009",
+"AREN|These footprints aren't old.": "A133_010",
+"SERA NAHL|Someone reached the sanctuary before us.": "A133_011",
+"NOVA|There is evidence of forced entry. However, the sanctuary remains structurally intact.": "A133_012",
+"PLAYER|We're not the first ones looking for the witness.": "A133_013",
+"NOVA|The sanctuary is not granting us control.": "A133_014",
+"SERA NAHL|It's granting us permission to listen.": "A133_015",
+"RECORDED REPRESENTATIVE|If we cannot understand what is happening while connected, what makes us believe we will understand it while separated?": "A133_016",
+"SERA NAHL|A witness outside the assembly.": "A133_017",
+"NOVA|Their authority was limited to observation and testimony preservation.": "A133_018",
+"PLAYER|They couldn't control the agreement.": "A133_019",
+"NOVA|Correct. But they could verify whether the agreement was accurately represented.": "A133_020",
+"REDACTION COMMANDER|All testimony beyond the approved record is to be removed.": "A133_021",
+"PLAYER|Who approved the record?": "A133_022",
+"REDACTION COMMANDER|You are not authorized to know.": "A133_023",
+"AREN|These records are still active.": "A133_024",
+"NOVA|The sanctuary has preserved them independently of the Dominion's authority systems.": "A133_025",
+"SERA NAHL|Then whoever altered the agreement never had access to everything.": "A133_026",
+"NOVA|It appears so.": "A133_027",
+"ORIGINAL WITNESS|The agreement was never intended to become a permanent answer.": "A133_028",
+"ORIGINAL WITNESS|I am the record of the one who listened.": "A133_030",
+"SERA NAHL|Someone removed your testimony.": "A133_031",
+"ORIGINAL WITNESS|Not all of it.": "A133_032",
+"PLAYER|What did they remove?": "A133_033",
+"ORIGINAL WITNESS|The condition under which separation would no longer be necessary.": "A133_034",
+"NOVA|External interference detected. The sanctuary's defensive intelligence is activating.": "A133_035",
+"AREN|Can we stop it?": "A133_036",
+"NOVA|We can interrupt the external command. But we must preserve the testimony before it is erased.": "A133_037",
+"WITNESS SENTINEL|Testimony preservation compromised. External authority detected.": "A133_038",
+"WITNESS SENTINEL|External authority removed. Original preservation directive restored.": "A133_039",
+"PLAYER|Protect the records.": "A133_040",
+"WITNESS SENTINEL|Directive accepted.": "A133_041",
+"NOVA|The external command is using the guardian against its own purpose.": "A133_042",
+"PLAYER|Then we remove the command.": "A133_043",
+"ORIGINAL WITNESS|The anomaly was not confined to either territory.": "A133_044",
+"PLAYER|It existed on both sides.": "A133_045",
+"ORIGINAL WITNESS|Yes. But its behavior was not identical.": "A133_046",
+"NOVA|Consistent with the Convergence Site research.": "A133_047",
+"ORIGINAL WITNESS|We believed the difference could help us understand it. Others believed the difference was the threat.": "A133_048",
+"SERA NAHL|Which belief was correct?": "A133_049",
+"ORIGINAL WITNESS|We did not know.": "A133_050",
+"PLAYER|And the agreement?": "A133_051",
+"ORIGINAL WITNESS|It was intended to give us time to find out.": "A133_052",
+"AREN|There's something else here.": "A133_053",
+"ORIGINAL WITNESS|The agreement contained a condition that could not be evaluated by those responsible for maintaining the separation.": "A133_054",
+"NOVA|Independent verification.": "A133_055",
+"ORIGINAL WITNESS|Yes. The condition required testimony from both populations.": "A133_056",
+"SERA NAHL|Did that testimony ever happen?": "A133_057",
+"ORIGINAL WITNESS|It was requested.": "A133_058",
+"PLAYER|What happened to the request?": "A133_059",
+"ORIGINAL WITNESS|I do not know.": "A133_060",
+"NOVA|That answer is incomplete, but not necessarily altered.": "A133_061",
+"ORIGINAL WITNESS|I was not permitted to observe beyond the sanctuary.": "A133_062",
+"NOVA|The Distant Witness was registered outside the sanctuary's local observation range.": "A133_063",
+"AREN|Outside the Dominion?": "A133_064",
+"NOVA|That cannot be confirmed.": "A133_065",
+"SERA NAHL|But the Far Meridian was observing something beyond its mapped network.": "A133_066",
+"NOVA|Yes. The two records may be connected.": "A133_067",
+"PLAYER|Can we recover the witness?": "A133_068",
+"NOVA|Not from this reference alone. We need the original Witness Index.": "A133_069",
+"AREN|We came here looking for the person who witnessed the agreement.": "A133_070",
+"SERA NAHL|And found another witness we still can't identify.": "A133_071",
+"NOVA|The sanctuary preserved an unanswered request for testimony from both populations.": "A133_072",
+"PLAYER|We need to find out who received it.": "A133_073",
+"NOVA|I have identified the next terrestrial archive.": "A133_074",
+"SERA NAHL|Then we continue.": "A133_075",
+"PLAYER|This time, nobody gets to erase what we find.": "A133_076",
+"MAELIN|I recognize this registration pattern.": "A134_001",
+"SERA NAHL|You've seen it before?": "A134_002",
+"MAELIN|Fragments of it. We believed they belonged to unrelated archives.": "A134_003",
+"NOVA|They were deliberately separated from their original registration structure.": "A134_004",
+"AREN|Can we reconstruct the index?": "A134_005",
+"NOVA|The fragment identifies its original location.": "A134_006",
+"PLAYER|What are we looking for?": "A134_007",
+"MAELIN|Not just names. We need to know which testimonies were removed and why.": "A134_008",
+"SERA NAHL|And who was supposed to receive the request.": "A134_009",
+"NOVA|The facility may contain that information.": "A134_010",
+"AREN|Another recovery operation.": "A134_011",
+"SERA NAHL|They're getting here faster than we are.": "A134_012",
+"NOVA|Several archive entrances have been breached. However, the central registration system remains sealed.": "A134_013",
+"PLAYER|Then we reach it before they do.": "A134_014",
+"NOVA|The index does not require governing authority.": "A134_015",
+"MAELIN|It requires proof that the investigation is legitimate.": "A134_016",
+"PLAYER|Then the system was designed to prevent unauthorized access from the beginning.": "A134_017",
+"SERA NAHL|Six witnesses.": "A134_018",
+"MAELIN|Six separate records. No single witness controlled the others.": "A134_019",
+"NOVA|This architecture prevented one authority from altering the complete historical record.": "A134_020",
+"PLAYER|Unless they removed the witnesses themselves.": "A134_021",
+"TERRITORIAL WITNESS|The anomaly is becoming more responsive to coordinated observation. Further investigation is required.": "A134_022",
+"RECIPROCAL WITNESS|Their observations do not match ours. This difference must not be treated as hostility.": "A134_023",
+"REVIEW WITNESS|Request acknowledged by the registration system. Forwarding to independent recipients authorized.": "A134_024",
+"NOVA|The request was not merely created. It entered the forwarding system.": "A134_025",
+"PLAYER|So someone was supposed to receive it.": "A134_026",
+"NOVA|Correct. But the surviving record does not establish who did.": "A134_027",
+"REDACTION COMMANDER|The index must not be reconstructed.": "A134_028",
+"PLAYER|You're protecting something.": "A134_029",
+"REDACTION COMMANDER|We are preserving continuity.": "A134_030",
+"SERA NAHL|Continuity without consent isn't preservation.": "A134_031",
+"NOVA|Their command relay contains a remote authorization signature. Identity remains encrypted.": "A134_032",
+"INDEX KEEPER|Registration integrity restored.": "A134_033",
+"NOVA|This intelligence is not hostile.": "A134_034",
+"INDEX KEEPER|Investigation authorization recognized. Historical reconstruction permitted.": "A134_035",
+"PLAYER|Who removed the witness records?": "A134_036",
+"INDEX KEEPER|Multiple unauthorized operations detected.": "A134_037",
+"SERA NAHL|Multiple people?": "A134_038",
+"INDEX KEEPER|Multiple operations. Responsible identities cannot be established.": "A134_039",
+"MAELIN|When did the first alteration occur?": "A134_040",
+"INDEX KEEPER|Before Project Return.": "A134_041",
+"AREN|And the most recent?": "A134_042",
+"INDEX KEEPER|After Project Return.": "A134_043",
+"NOVA|The record interference spans multiple historical periods.": "A134_044",
+"INDEX KEEPER|Partial reconstruction possible.": "A134_046",
+"NOVA|The forwarding route intersects with the maintenance network identified at the Far Meridian.": "A134_047",
+"SERA NAHL|The same network that was converted into a command system.": "A134_048",
+"AREN|Then whoever altered the maintenance network may have had access to the request.": "A134_049",
+"NOVA|That is possible. It is not established by the surviving records.": "A134_050",
+"INDEX KEEPER|External registration conflict detected.": "A134_051",
+"NOVA|It is distributing control across the registration system.": "A134_052",
+"PLAYER|Break the connections.": "A134_053",
+"REVIEW WITNESS|The request was forwarded through the independent route. Confirmation of receipt remains pending.": "A134_054",
+"PLAYER|Pending?": "A134_055",
+"NOVA|The registration system never received a valid delivery confirmation.": "A134_056",
+"SERA NAHL|Then we still don't know whether anyone received it.": "A134_057",
+"MAELIN|Or whether the confirmation was prevented from returning.": "A134_058",
+"INDEX KEEPER|Both outcomes remain possible.": "A134_059",
+"NOVA|This archive may reveal when the maintenance network stopped reporting information and began issuing instructions.": "A134_060",
+"AREN|And who changed it.": "A134_061",
+"NOVA|Potentially.": "A134_062",
+"INDEX KEEPER|One additional record has been recovered.": "A134_063",
+"MAINTENANCE WITNESS|The system is issuing instructions that were never authorized by the original agreement.": "A134_064",
+"UNKNOWN VOICE|Then stop the system.": "A134_065",
+"MAINTENANCE WITNESS|I cannot. My authority has been revoked.": "A134_066",
+"PLAYER|Someone knew.": "A134_067",
+"SERA NAHL|And someone told them to stop it.": "A134_068",
+"NOVA|The identity of either individual remains unconfirmed.": "A134_069",
+"PLAYER|Take us to the Maintenance Archive.": "A134_070",
 "NOVA|A child has been asking every soldier in Haven-01 for the person who lifted the bus.": "SC01_001",
 "PLAYER|Daniel.": "SC01_002",
 "DANIEL|You came! I drew you. That's you, and that's the bus, and that's the monster. The monster's smaller than it was because you won.": "SC01_003",

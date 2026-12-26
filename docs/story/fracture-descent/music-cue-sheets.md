@@ -1796,6 +1796,157 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 - **Direction (your script):** Opening: Restrained cinematic strings with distant mechanical textures. Personnel district: Emotional piano and orchestral ambience, emphasizing the lives of the people who stayed. Security encounter: Industrial percussion and aggressive low brass, with a dynamic shift when the original defense system is restored. Mara's testimony: Intimate strings and sparse piano, allowing the emotional dialogue
 - **Prompt:** Mysterious cinematic exploration music, the far meridian in The Quiet Station, glassy synth textures, low strings, slow, curious, loopable
 
+## Mission 132 — The Far Meridian
+
+### the_coordinates — The Coordinates
+- **File:** `godot-world-fracture/audio/score/m132/the_coordinates.ogg`
+- **Direction (your script):** The approach begins with low strings, distant atmospheric percussion, and a restrained variation of the Chapter 11 sixnote motif. Each pylon encounter introduces a different rhythmic layer. The final entrance activation brings in the full orchestral theme, then cuts to silence as the doors open.
+- **Prompt:** Mysterious cinematic exploration music, the coordinates in The Far Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+### reach_far_meridian — Reach the Far Meridian
+- **File:** `godot-world-fracture/audio/score/m132/reach_far_meridian.ogg`
+- **Direction (your script):** The approach begins with low strings, distant atmospheric percussion, and a restrained variation of the Chapter 11 sixnote motif. Each pylon encounter introduces a different rhythmic layer. The final entrance activation brings in the full orchestral theme, then cuts to silence as the doors open.
+- **Prompt:** Mysterious cinematic exploration music, reach the far meridian in The Far Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+### observation_facility — The Observation Facility
+- **File:** `godot-world-fracture/audio/score/m132/observation_facility.ogg`
+- **Direction (your script):** The approach begins with low strings, distant atmospheric percussion, and a restrained variation of the Chapter 11 sixnote motif. Each pylon encounter introduces a different rhythmic layer. The final entrance activation brings in the full orchestral theme, then cuts to silence as the doors open.
+- **Prompt:** Mysterious cinematic exploration music, the observation facility in The Far Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+### the_observers — The Observers
+- **File:** `godot-world-fracture/audio/score/m132/the_observers.ogg`
+- **Direction (your script):** The approach begins with low strings, distant atmospheric percussion, and a restrained variation of the Chapter 11 sixnote motif. Each pylon encounter introduces a different rhythmic layer. The final entrance activation brings in the full orchestral theme, then cuts to silence as the doors open.
+- **Prompt:** Driving hybrid orchestral combat music, the observers in The Far Meridian, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### restricted_observation — The Restricted Observation Chamber
+- **File:** `godot-world-fracture/audio/score/m132/restricted_observation.ogg`
+- **Direction (your script):** The approach begins with low strings, distant atmospheric percussion, and a restrained variation of the Chapter 11 sixnote motif. Each pylon encounter introduces a different rhythmic layer. The final entrance activation brings in the full orchestral theme, then cuts to silence as the doors open.
+- **Prompt:** Mysterious cinematic exploration music, the restricted observation chamber in The Far Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+### meridian_curator — The Meridian Curator
+- **File:** `godot-world-fracture/audio/score/m132/meridian_curator.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** Phase One: restrained orchestral tension and mechanical percussion. Phase Two: faster strings, distorted pulses, and shifting rhythmic patterns. Phase Three: full hybrid orchestral action theme, incorporating the sixnote motif and the Far Meridian's new threenote signal. Final strike: music drops to silence. After the boss falls: a quiet piano and low strings introduce the next revelation.
+- **Prompt:** Epic cinematic boss battle music, the meridian curator in The Far Meridian, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### maintenance_network — The Maintenance Network
+- **File:** `godot-world-fracture/audio/score/m132/maintenance_network.ogg`
+- **Direction (your script):** The approach begins with low strings, distant atmospheric percussion, and a restrained variation of the Chapter 11 sixnote motif. Each pylon encounter introduces a different rhythmic layer. The final entrance activation brings in the full orchestral theme, then cuts to silence as the doors open.
+- **Prompt:** Mysterious cinematic exploration music, the maintenance network in The Far Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+### secondary_point — The Secondary Observation Point
+- **File:** `godot-world-fracture/audio/score/m132/secondary_point.ogg`
+- **Direction (your script):** The approach begins with low strings, distant atmospheric percussion, and a restrained variation of the Chapter 11 sixnote motif. Each pylon encounter introduces a different rhythmic layer. The final entrance activation brings in the full orchestral theme, then cuts to silence as the doors open.
+- **Prompt:** Mysterious cinematic exploration music, the secondary observation point in The Far Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+### record_never_sent — The Record That Was Never Sent
+- **File:** `godot-world-fracture/audio/score/m132/record_never_sent.ogg`
+- **Direction (your script):** The approach begins with low strings, distant atmospheric percussion, and a restrained variation of the Chapter 11 sixnote motif. Each pylon encounter introduces a different rhythmic layer. The final entrance activation brings in the full orchestral theme, then cuts to silence as the doors open.
+- **Prompt:** Mysterious cinematic exploration music, the record that was never sent in The Far Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 133 — The Original Witness
+
+### original_witness_opening — The Original Witness
+- **File:** `godot-world-fracture/audio/score/m133/original_witness_opening.ogg`
+- **Direction (your script):** The Original Witness
+- **Prompt:** Mysterious cinematic exploration music, the original witness in The Witness Sanctuary, glassy synth textures, low strings, slow, curious, loopable
+
+### sanctuary_arrival — Arrival at the Witness Sanctuary
+- **File:** `godot-world-fracture/audio/score/m133/sanctuary_arrival.ogg`
+- **Direction (your script):** Arrival at the Witness Sanctuary
+- **Prompt:** Cinematic tension, arrival at the witness sanctuary in The Witness Sanctuary, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### sanctuary_entrance — Restore the Sanctuary Entrance
+- **File:** `godot-world-fracture/audio/score/m133/sanctuary_entrance.ogg`
+- **Direction (your script):** Restore the Sanctuary Entrance
+- **Prompt:** Mysterious cinematic exploration music, restore the sanctuary entrance in The Witness Sanctuary, glassy synth textures, low strings, slow, curious, loopable
+
+### hall_of_testimony — The Hall of Testimony
+- **File:** `godot-world-fracture/audio/score/m133/hall_of_testimony.ogg`
+- **Direction (your script):** The Hall of Testimony
+- **Prompt:** Mysterious cinematic exploration music, the hall of testimony in The Witness Sanctuary, glassy synth textures, low strings, slow, curious, loopable
+
+### redaction_division — The Redaction Division
+- **File:** `godot-world-fracture/audio/score/m133/redaction_division.ogg`
+- **Direction (your script):** The Redaction Division
+- **Prompt:** Driving hybrid orchestral combat music, the redaction division in The Witness Sanctuary, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### witness_chamber — The Original Witness Chamber
+- **File:** `godot-world-fracture/audio/score/m133/witness_chamber.ogg`
+- **Direction (your script):** The Original Witness Chamber
+- **Prompt:** Mysterious cinematic exploration music, the original witness chamber in The Witness Sanctuary, glassy synth textures, low strings, slow, curious, loopable
+
+### witness_sentinel — The Witness Sentinel
+- **File:** `godot-world-fracture/audio/score/m133/witness_sentinel.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Witness Sentinel
+- **Prompt:** Epic cinematic boss battle music, the witness sentinel in The Witness Sanctuary, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### original_testimony_133 — Recover the Original Testimony
+- **File:** `godot-world-fracture/audio/score/m133/original_testimony_133.ogg`
+- **Direction (your script):** Recover the Original Testimony
+- **Prompt:** Mysterious cinematic exploration music, recover the original testimony in The Witness Sanctuary, glassy synth textures, low strings, slow, curious, loopable
+
+### discover_witness_index — The Witness Index
+- **File:** `godot-world-fracture/audio/score/m133/discover_witness_index.ogg`
+- **Direction (your script):** The Witness Index
+- **Prompt:** Mysterious cinematic exploration music, the witness index in The Witness Sanctuary, glassy synth textures, low strings, slow, curious, loopable
+
+### distant_witness — The Distant Witness
+- **File:** `godot-world-fracture/audio/score/m133/distant_witness.ogg`
+- **Direction (your script):** The Distant Witness
+- **Prompt:** Mysterious cinematic exploration music, the distant witness in The Witness Sanctuary, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 134 — The Witness Index
+
+### registration_pattern — The Registration Pattern
+- **File:** `godot-world-fracture/audio/score/m134/registration_pattern.ogg`
+- **Direction (your script):** The Registration Pattern
+- **Prompt:** Mysterious cinematic exploration music, the registration pattern in The Witness Index, beneath the Dominion's northern mountain range, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_witness_index — Enter the Witness Index
+- **File:** `godot-world-fracture/audio/score/m134/enter_witness_index.ogg`
+- **Direction (your script):** Enter the Witness Index
+- **Prompt:** Cinematic tension, enter the witness index in The Witness Index, beneath the Dominion's northern mountain range, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### three_registries — Restore the Three Registration Systems
+- **File:** `godot-world-fracture/audio/score/m134/three_registries.ogg`
+- **Direction (your script):** Restore the Three Registration Systems
+- **Prompt:** Mysterious cinematic exploration music, restore the three registration systems in The Witness Index, beneath the Dominion's northern mountain range, glassy synth textures, low strings, slow, curious, loopable
+
+### witness_network — The Original Witness Network
+- **File:** `godot-world-fracture/audio/score/m134/witness_network.ogg`
+- **Direction (your script):** The Original Witness Network
+- **Prompt:** Mysterious cinematic exploration music, the original witness network in The Witness Index, beneath the Dominion's northern mountain range, glassy synth textures, low strings, slow, curious, loopable
+
+### archive_breach — The Archive Breach
+- **File:** `godot-world-fracture/audio/score/m134/archive_breach.ogg`
+- **Direction (your script):** The Archive Breach
+- **Prompt:** Driving hybrid orchestral combat music, the archive breach in The Witness Index, beneath the Dominion's northern mountain range, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### index_keeper — The Index Keeper
+- **File:** `godot-world-fracture/audio/score/m134/index_keeper.ogg`
+- **Direction (your script):** The Index Keeper
+- **Prompt:** Mysterious cinematic exploration music, the index keeper in The Witness Index, beneath the Dominion's northern mountain range, glassy synth textures, low strings, slow, curious, loopable
+
+### continuation_route — The Continuation Route
+- **File:** `godot-world-fracture/audio/score/m134/continuation_route.ogg`
+- **Direction (your script):** The Continuation Route
+- **Prompt:** Mysterious cinematic exploration music, the continuation route in The Witness Index, beneath the Dominion's northern mountain range, glassy synth textures, low strings, slow, curious, loopable
+
+### archive_sovereign — The Archive Sovereign
+- **File:** `godot-world-fracture/audio/score/m134/archive_sovereign.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Archive Sovereign
+- **Prompt:** Epic cinematic boss battle music, the archive sovereign in The Witness Index, beneath the Dominion's northern mountain range, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### surviving_index — The Surviving Witness Index
+- **File:** `godot-world-fracture/audio/score/m134/surviving_index.ogg`
+- **Direction (your script):** The Surviving Witness Index
+- **Prompt:** Mysterious cinematic exploration music, the surviving witness index in The Witness Index, beneath the Dominion's northern mountain range, glassy synth textures, low strings, slow, curious, loopable
+
+### maintenance_witness — The Maintenance Witness
+- **File:** `godot-world-fracture/audio/score/m134/maintenance_witness.ogg`
+- **Direction (your script):** The Maintenance Witness
+- **Prompt:** Mysterious cinematic exploration music, the maintenance witness in The Witness Index, beneath the Dominion's northern mountain range, glassy synth textures, low strings, slow, curious, loopable
+
 ## Mission 14 — Beneath the Burning Sky
 
 ### burning_sky — Coordinates in the Sand

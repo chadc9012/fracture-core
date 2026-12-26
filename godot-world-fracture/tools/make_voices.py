@@ -65,6 +65,16 @@ CAST = {
     "MEDICAL OFFICER": (LT, 366, "plain"),
     "TECHNICIAN": (LT, 374, "plain"),
     "EMERGENCY BROADCAST": (LT, 412, "radio"),
+    # Missions 132-134 (Dec 26, conv-9)
+    "INDEX KEEPER": ("en-gb-alan-low", None, "fracture"),
+    "CURATOR": ("en-gb-alan-low", None, "fracture"),
+    "WITNESS SENTINEL": ("en-gb-alan-low", None, "fracture"),
+    "ORIGINAL WITNESS": (LT, 74, "tv"),
+    "REDACTION COMMANDER": (LT, 139, "radio"),
+    "REVIEW WITNESS": (LT, 197, "tv"),
+    "MAINTENANCE WITNESS": (LT, 251, "tv"),
+    "TERRITORIAL WITNESS": (LT, 304, "tv"),
+    "RECIPROCAL WITNESS": (LT, 396, "tv"),
     # Missions 128-131 (Dec 25, conv-8/conv-9)
     "FACILITY INTELLIGENCE": ("en-gb-alan-low", None, "fracture"),
     "VAULT INTELLIGENCE": ("en-gb-alan-low", None, "fracture"),

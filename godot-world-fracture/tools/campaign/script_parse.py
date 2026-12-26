@@ -26,12 +26,16 @@ NAMES = {
     "harbinger": "THE HARBINGER", "the harbinger": "THE HARBINGER",
     "captain cole's recorded voice": "COLE", "recorded voice — captain cole": "COLE", "recorded voice — mara": "MARA",
     "recorded voice — unknown child": "CHILD",
-    "sera nahl": "SERA NAHL", "sera": "SERA NAHL", "aren voss": "AREN", "marshal kael": "KAEL", "regent": "NAMELESS REGENT", "last unnamed": "THE LAST UNNAMED", "regent, recorded": "NAMELESS REGENT", "sixth participant — historical recording": "SIXTH PARTICIPANT",
+    "sera nahl": "SERA NAHL", "sera": "SERA NAHL", "aren voss": "AREN", "marshal kael": "KAEL", "regent": "NAMELESS REGENT", "dr. voss": "DR. ELIAN VOSS", "dr. elian voss": "DR. ELIAN VOSS", "nova gameplay guidance": "NOVA", "redaction commander": "REDACTION COMMANDER", "original witness": "ORIGINAL WITNESS", "witness sentinel": "WITNESS SENTINEL", "index keeper": "INDEX KEEPER", "territorial witness": "TERRITORIAL WITNESS", "reciprocal witness": "RECIPROCAL WITNESS", "review witness": "REVIEW WITNESS", "maintenance witness": "MAINTENANCE WITNESS", "last unnamed": "THE LAST UNNAMED", "regent, recorded": "NAMELESS REGENT", "sixth participant — historical recording": "SIXTH PARTICIPANT",
     "the listener": "LISTENER", "listener": "LISTENER",
     "dr. sen": "ILYRA SEN", "dr. ilyra sen": "ILYRA SEN", "ilyra sen": "ILYRA SEN", "ilyra": "ILYRA SEN",
 }
 
 _cache = {}
+
+
+# speakers already cast (tools/make_voices.py CAST): a bold label that names one of them opens a line even unquoted
+KNOWN = set(re.findall(r'^\s+"([^"]+)": \(', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "make_voices.py")).read(), re.M)) | {"PLAYER"}
 
 
 def speaker(raw):
@@ -60,7 +64,8 @@ def mission_text(path, mid):
     # the heading that opens the script itself: the first one followed by a section heading soon after
     start = starts[0]
     for s in starts:
-        if "# 1." in text[s:s + 3000] or "## Mission premise" in text[s:s + 3000]:
+        win = text[s:s + 3000].split("=====ROLE:")[0]      # a heading in a summary must not borrow the next turn's sections
+        if "# 1." in win or "## Mission premise" in win:
             start = s
             break
     nxt = re.compile(r"^(?:<WritingBlock[^>]*>)?#{1,3}\s*(?:World Fracture\s*[—-]\s*)?(?:MISSION|Mission)\s*0*(\d+)\b|^=====ROLE:|^:::\s*$|</WritingBlock>", re.M)
@@ -95,6 +100,8 @@ def sections(path, mid):
             rest = m.group(2).strip()
             if rest and rest[0] in "\"“":
                 out[-1]["lines"].append((who, _clean(rest)))
+            elif rest and (m.group(1).strip().lower() in NAMES or who in KNOWN):
+                out[-1]["lines"].append((who, _clean(rest)))    # "**Maelin:** I recognize…" (unquoted, conv-9 from Mission 133)
             elif rest:
                 who = None      # "**Objective:** …": not a speaker
             continue
