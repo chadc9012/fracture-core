@@ -2529,6 +2529,210 @@
      ]
     }
    ]
+  },
+  {
+   "id": "H01",
+   "title": "Glass Ceiling",
+   "giver": "ROOK",
+   "region": "Neon City",
+   "world": "neon-city",
+   "after": "18",
+   "beat": "A first job on the Grand Casino: in through the service door, out with the night's float",
+   "category": "heist",
+   "chapters": [
+    {
+     "id": "SH01A",
+     "title": "Case the Joint",
+     "location": "NEON CITY — THE GRAND CASINO",
+     "kind": "reach",
+     "label": "Reach the casino's service entrance",
+     "start": "neon-mods",
+     "to": "neon-underground",
+     "open": [],
+     "close": [],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SH01B",
+     "title": "Blind the Floor",
+     "location": "NEON CITY — THE GRAND CASINO",
+     "kind": "hack",
+     "label": "Tap the three floor security nodes",
+     "amount": 3,
+     "open": [],
+     "close": [],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SH01C",
+     "title": "The Vault",
+     "location": "NEON CITY — THE GRAND CASINO VAULT",
+     "kind": "hack",
+     "label": "Crack the count-room vault",
+     "amount": 1,
+     "open": [],
+     "close": [],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SH01D",
+     "title": "The Getaway",
+     "location": "NEON CITY — THE GRAND CASINO",
+     "kind": "survive",
+     "label": "Hold the loading dock until the van arrives",
+     "amount": 45,
+     "open": [],
+     "close": [],
+     "stage": "neon_street"
+    }
+   ]
+  },
+  {
+   "id": "H02",
+   "title": "The Penthouse Ledger",
+   "giver": "ROOK",
+   "region": "Neon City",
+   "world": "neon-city",
+   "after": "40",
+   "beat": "The house keeps two sets of books; the real one is in the penthouse safe",
+   "category": "heist",
+   "chapters": [
+    {
+     "id": "SH02A",
+     "title": "Dress Code",
+     "location": "NEON CITY — THE GRAND CASINO",
+     "kind": "reach",
+     "label": "Get inside through the staff entrance",
+     "start": "neon-mods",
+     "to": "neon-dealer",
+     "open": [],
+     "close": [],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SH02B",
+     "title": "Kill the Cameras",
+     "location": "NEON CITY — THE GRAND CASINO",
+     "kind": "hack",
+     "label": "Take the two camera hubs",
+     "amount": 2,
+     "open": [],
+     "close": [],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SH02C",
+     "title": "Up the Service Lift",
+     "location": "NEON CITY — THE GRAND CASINO",
+     "kind": "kills",
+     "label": "Clear the guards on the way up",
+     "amount": 10,
+     "open": [],
+     "close": [],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SH02D",
+     "title": "The Safe",
+     "location": "NEON CITY — THE PENTHOUSE",
+     "kind": "hack",
+     "label": "Crack the penthouse safe",
+     "amount": 1,
+     "open": [],
+     "close": [],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SH02E",
+     "title": "Rooftop Pad",
+     "location": "NEON CITY — THE GRAND CASINO",
+     "kind": "survive",
+     "label": "Hold the roof pad until the lift-out",
+     "amount": 60,
+     "open": [],
+     "close": [],
+     "stage": "neon_street"
+    }
+   ]
+  },
+  {
+   "id": "H03",
+   "title": "Last Chip on the Table",
+   "giver": "ROOK",
+   "region": "Neon City",
+   "world": "neon-city",
+   "after": "66",
+   "beat": "The whole house at once: every floor, the vault and the clock",
+   "category": "heist",
+   "chapters": [
+    {
+     "id": "SH03A",
+     "title": "The Long Con",
+     "location": "NEON CITY — THE GRAND CASINO",
+     "kind": "reach",
+     "label": "Walk in through the front doors",
+     "start": "neon-mods",
+     "to": "neon-underground",
+     "open": [],
+     "close": [],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SH03B",
+     "title": "Cut the Power",
+     "location": "NEON CITY — THE GRAND CASINO",
+     "kind": "hack",
+     "label": "Take the three power relays",
+     "amount": 3,
+     "open": [],
+     "close": [],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SH03C",
+     "title": "House Security",
+     "location": "NEON CITY — THE GRAND CASINO",
+     "kind": "kills",
+     "label": "Clear the floor security",
+     "amount": 14,
+     "open": [],
+     "close": [],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SH03D",
+     "title": "Open the Vault",
+     "location": "NEON CITY — THE GRAND CASINO VAULT",
+     "kind": "hack",
+     "label": "Crack the main vault",
+     "amount": 1,
+     "open": [],
+     "close": [],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SH03E",
+     "title": "Out the Back",
+     "location": "NEON CITY — THE GRAND CASINO",
+     "kind": "trace",
+     "label": "Carry the take to the service tunnel",
+     "to": "neon-dealer",
+     "open": [],
+     "close": [],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SH03F",
+     "title": "Last Stand",
+     "location": "NEON CITY — THE GRAND CASINO",
+     "kind": "survive",
+     "label": "Hold the tunnel mouth until the van is clear",
+     "amount": 75,
+     "open": [],
+     "close": [],
+     "stage": "neon_street"
+    }
+   ]
   }
  ],
  "lines": [

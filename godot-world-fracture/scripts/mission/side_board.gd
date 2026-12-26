@@ -9,7 +9,7 @@ signal closed
 const SideMission := preload("res://scripts/mission/side_mission.gd")
 const Army := preload("res://scripts/military/army.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
-const TITLES := { "character": "CHARACTER QUESTS", "faction": "FACTION MISSIONS", "army": "THE ARMY · FRONTIER DEFENSE INITIATIVE (optional)", "event": "WORLD EVENTS" }
+const TITLES := { "character": "CHARACTER QUESTS", "faction": "FACTION MISSIONS", "army": "THE ARMY · FRONTIER DEFENSE INITIATIVE (optional)", "event": "WORLD EVENTS", "heist": "HEISTS · THE GRAND CASINO" }
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -44,7 +44,7 @@ func _ready() -> void:
 	var p: Dictionary = SideMission._profile()
 	var story_done: Array = p.get("aftershock_done", [])
 	var choice := String(p.get("a05_choice", ""))
-	for cat in ["character", "faction", "army", "event"]:
+	for cat in ["character", "faction", "army", "event", "heist"]:
 		var h := Label.new()
 		h.text = TITLES[cat]
 		h.add_theme_font_size_override("font_size", 18)
