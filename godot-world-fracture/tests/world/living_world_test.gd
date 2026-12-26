@@ -196,5 +196,31 @@ func _ready() -> void:
 			sway._process_modification()
 			var moved: float = sk.get_bone_pose_rotation(b).angle_to(rest)
 			check("in a strong wind the coat's tip swings (%.2f rad)" % moved, moved > 0.05)
+	# --- monkeys up in the trees: they go about their business, and leap away tree to tree from a player who comes close
+	var pts: Array = []
+	for gx in range(-5, 6):
+		for gz in range(-5, 6):
+			pts.append(Vector2(gx * 6.0, gz * 6.0))
+	var tm: Node3D = preload("res://scripts/wildlife/tree_monkeys.gd").new()
+	add_child(tm)
+	var walker := Node3D.new()
+	add_child(walker)
+	walker.global_position = Vector3(100, 0, 100)
+	tm.setup(walker, pts, func(_x: float, _z: float) -> float: return 0.0, 5)
+	walker.global_position = Vector3(30, 0, 30)
+	tm.step(0.016)
+	check("a troop sits up in the trees (%d monkeys, %.1f m up)" % [tm.monkeys.size(), tm.monkeys[0].node.position.y if tm.monkeys.size() > 0 else 0.0], tm.monkeys.size() >= 4 and tm.monkeys[0].node.position.y > 4.0)
+	var leaps0: int = tm.leaps
+	for i in 60 * 40:
+		tm.step(1.0 / 60.0)
+	check("left alone they move about the canopy (%d leaps in 40 s)" % (tm.leaps - leaps0), tm.leaps - leaps0 >= 2)
+	# walk up under one
+	var mk = tm.monkeys[0]
+	var pos0: Vector3 = mk.node.position
+	walker.global_position = Vector3(pos0.x + 3.0, 0, pos0.z)
+	for i in 60 * 4:
+		tm.step(1.0 / 60.0)
+	var gone: float = Vector2(mk.node.position.x - walker.global_position.x, mk.node.position.z - walker.global_position.z).length()
+	check("one the player walks up to leaps away through the trees (%.1f m off now)" % gone, gone > 9.0)
 	print("living_world: %d failed" % fails)
 	get_tree().quit(1 if fails > 0 else 0)

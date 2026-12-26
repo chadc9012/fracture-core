@@ -53,6 +53,7 @@ var _panel: Control
 var beacon: Node3D     # the map's waypoint (waypoint_beacon.gd)
 var wildlife: Node3D   # the land's own animals (wildlife_view.gd populate_land), round the player, re-centred as they travel
 var _wild_centre := Vector2.INF
+var monkeys: Node3D    # the tropical lands' troop in the trees (wildlife/tree_monkeys.gd)
 var map_id := ""
 # the Unique Scenarios (scenario_runner.gd, Nov 28): the land you flew to has its own; they bring their own foes, so this
 # view keeps an enemies node (empty until a scenario runs). `world_id`, `boss`, `coop` are what the runner reads.
@@ -749,6 +750,12 @@ func _wild_step(dt: float) -> void:
 		_wild_centre = at
 	if wildlife:
 		wildlife.step(dt)
+	# monkeys up in the trees of the tropical lands (wildlife/tree_monkeys.gd): a troop round the player, re-laid as they go
+	if monkeys == null and String(WILD_KIND.get(map_id, "")) == "tropical" and not region._tree_pts.is_empty() \
+			and preload("res://scripts/phone.gd").crowd() > 0.05:
+		monkeys = preload("res://scripts/wildlife/tree_monkeys.gd").new()
+		region.world().add_child(monkeys)
+		monkeys.setup(operator, region._tree_pts, func(x: float, z: float) -> float: return region.ground(x, z), 11)
 
 ## a kill's drop (gear_store.gd roll_drop, rolled at the operator's power) as an engram on the ground (engram_drop.gd);
 ## wildlife and broken cover drop nothing
