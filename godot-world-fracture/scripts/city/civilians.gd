@@ -28,6 +28,8 @@ const Outfits := preload("res://scripts/character/outfits.gd")
 const CASUAL := [Color(0.35, 0.4, 0.5), Color(0.6, 0.25, 0.25), Color(0.25, 0.45, 0.3), Color(0.5, 0.5, 0.55), Color(0.7, 0.6, 0.35), Color(0.2, 0.2, 0.25), Color(0.75, 0.75, 0.78)]
 
 class Walker:
+	## seconds of its own step put off while it is far from the player (the owner's AI distance tick, Dec 26)
+	var lag := 0.0
 	var mover: Node3D
 	var dir := 1.0               # +1 walks +z
 	var side := 1.0              # which sidewalk
@@ -298,11 +300,28 @@ func danger(at: Vector3, vel: Vector3) -> void:
 ## give each other room and slow behind someone slower, see a box (a bench, a lamp, a planter) coming and step round it
 ## instead of walking into it and turning back, and jump clear of a car (danger). Before the pass (operators and NPCs,
 ## Nov 28) they walked through each other and turned round at every lamp post.
-func step(dt: float) -> void:
-	_clock += dt
-	_miss_cool = maxf(0.0, _miss_cool - dt)
+## the owner's AI distance tick (Dec 26: "run pathfinding every frame only for pedestrians within 40m of the player;
+## 40m-150m every 5-10 physics frames"): a walker past NEAR_M steps on one frame in FAR_EVERY (its own turn, so the
+## work spreads over the frames) with the time it skipped, so it keeps the same pace
+const NEAR_M := 40.0
+const FAR_EVERY := 5
+var focus := Vector3(0, -10000, 0)     # the player (on foot or in the car); the street sets it before each step
+var _tick := 0
+func step(dt_frame: float) -> void:
+	_clock += dt_frame
+	_miss_cool = maxf(0.0, _miss_cool - dt_frame)
+	_tick += 1
+	var idx := -1
 	for w in walkers:
+		idx += 1
 		var m: Node3D = w.mover
+		var dt := dt_frame
+		if focus.y > -9000.0 and w.scare <= 0.0 and m.position.distance_to(focus) > NEAR_M:
+			w.lag += dt_frame
+			if (_tick + idx) % FAR_EVERY != 0:
+				continue
+			dt = minf(w.lag, 0.25)
+		w.lag = 0.0
 		w.scare = maxf(0.0, w.scare - dt)
 		w.swerve = maxf(0.0, w.swerve - dt)
 		_voice_step(w, dt)

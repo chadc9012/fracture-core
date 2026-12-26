@@ -34,6 +34,8 @@ class Car:
 	## the player's car coming at it fast (head-on in its lane, or up its tail): it eases toward the kerb and brakes,
 	## for SHY_S seconds, and leans on the horn (owner, Dec 5 list: traffic weaving — the line through it is a read)
 	var shy := 0.0
+	## gunfire close by (owner, Dec 26: his traffic_car_ai `_on_gunshot_heard`): seconds left floored, running the reds
+	var panic := 0.0
 
 var cars: Array[Car] = []
 var obstacles: Array[AABB]
@@ -60,6 +62,12 @@ var _world: Node3D
 ## a driver held up by the operator long enough leans on the horn (street_slice.gd: the horn, then the driver's word)
 signal honked(at: Vector3)
 const HONK_AFTER := 2.2
+## his panic numbers, scaled to our street (his cruise 14 / panic 24 m/s; ours cruises at 9): floored to PANIC, stopping
+## only for something within PANIC_STOP m, for PANIC_S s after a shot within GUNSHOT_R m
+const PANIC := 15.5
+const PANIC_S := 6.0
+const PANIC_STOP := 4.0
+const GUNSHOT_R := 50.0
 
 func setup(world: Node3D, boxes: Array[AABB], b: Rect2, ground: Callable, street_length: float, budget := 8, seed := 5) -> void:
 	_world = world
@@ -161,7 +169,23 @@ func step(dt: float) -> void:
 		var n: Node3D = c.sc.node
 		n.visible = n.position.z >= vis_lo and n.position.z <= vis_hi
 
-## how far ahead the lane is clear: the nearest car, the operator or the player's car within the lane's width
+## a shot at `origin`: every car within `radius` panics (his `_on_gunshot_heard`), and leans on the horn
+func gunshot(origin: Vector3, radius := GUNSHOT_R) -> int:
+	var n := 0
+	for c in cars:
+		if c.wreck > 0.0:
+			continue
+		var cn: Node3D = c.sc.node
+		if cn.position.distance_to(origin) <= radius:
+			if c.panic <= 0.0 and c.honk_cool <= 0.0 and cn.visible:
+				c.honk_cool = 4.0
+				honked.emit(cn.position)
+			c.panic = PANIC_S
+			n += 1
+	return n
+
+## how far ahead the lane is clear: the nearest car, the operator or the player's car within the lane's width (a
+## panicking driver runs the reds)
 func clear_ahead(c: Car) -> float:
 	var n: Node3D = c.sc.node
 	var best := LOOK
@@ -175,7 +199,7 @@ func clear_ahead(c: Car) -> float:
 	var pz := (watch_point.z - n.position.z) * c.dir
 	if pz > 0.0 and absf(watch_point.x - c.lane_x) < 2.0:
 		best = minf(best, pz - StreetCar.HALF_LENGTH - 0.6)
-	for rz in red_lines:
+	for rz in (red_lines if c.panic <= 0.0 else []):
 		var d := (float(rz) - n.position.z) * c.dir - 7.0
 		if d > 0.5 and d < LOOK:
 			best = minf(best, d)
@@ -199,6 +223,10 @@ func _drive(c: Car, dt: float) -> void:
 		c.sc.speed = 0.0
 	var ahead := clear_ahead(c)
 	var want := CRUISE * clampf((ahead - GAP) / 8.0, 0.0, 1.0)
+	# gunfire: floored, stopping only for what is within PANIC_STOP m (his "don't stop unless within 4 meters")
+	c.panic = maxf(0.0, c.panic - dt)
+	if c.panic > 0.0:
+		want = PANIC * clampf((ahead - PANIC_STOP) / 4.0, 0.0, 1.0)
 	var spd: float = c.sc.speed
 	# held up by the operator: on foot in the lane just ahead, or their car across it
 	c.honk_cool = maxf(0.0, c.honk_cool - dt)
@@ -226,7 +254,7 @@ func _drive(c: Car, dt: float) -> void:
 			c.shy = SHY_S
 	if c.shy > 0.0:
 		want *= 0.5
-	var throttle := clampf((want - spd) / 3.0, -1.0, 1.0)
+	var throttle := clampf((want - spd) / (1.5 if c.panic > 0.0 else 3.0), -1.0, 1.0)
 	var brake := 1.0 if (want < 0.5 and spd > 0.3) else 0.0
 	# hold the lane: the heading error plus the lane offset
 	var heading := 0.0 if c.dir < 0 else PI

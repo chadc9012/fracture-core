@@ -53,5 +53,37 @@ func _init() -> void:
 	var r5: bool = boxes[0].has_point(n0.position + Vector3(0, 0.5, 0))
 	print("boxes move with them: ", r5)
 	ok = ok and r5
+	# gunfire (owner, Dec 26: his traffic panic): a car held at a red light is floored through it after a shot nearby,
+	# and leans on the horn; a car beyond GUNSHOT_R is left alone
+	t.watch_point = Vector3(0, -100, 0)
+	var c1: Traffic.Car = t.cars[1]
+	var n1: Node3D = c1.sc.node
+	t.red_lines = [n1.position.z + c1.dir * 12.0]
+	for i in 60 * 4:
+		t.step(1.0 / 60.0)
+	var held_z := n1.position.z
+	var rr: bool = c1.sc.speed < 0.5
+	print("held at the red: ", rr, " speed ", c1.sc.speed)
+	ok = ok and rr
+	var before := honks.size()
+	var far_cars := 0
+	for c in t.cars:
+		if c.sc.node.position.distance_to(n1.position + Vector3(0, 0, 3)) > Traffic.GUNSHOT_R:
+			far_cars += 1
+	var hit := t.gunshot(n1.position + Vector3(0, 0, 3))
+	var rp: bool = hit >= 1 and hit == t.cars.size() - far_cars and c1.panic > 0.0 and honks.size() > before
+	print("a shot panics the cars in reach and the horn goes: ", rp, " ", hit, " of ", t.cars.size())
+	ok = ok and rp
+	for i in 60 * 2:
+		t.step(1.0 / 60.0)
+	var ran := (n1.position.z - held_z) * c1.dir
+	var rf: bool = ran > 8.0 and c1.sc.speed > Traffic.CRUISE
+	print("floored through the red: ", rf, " ran ", ran, " m at ", c1.sc.speed)
+	ok = ok and rf
+	for i in 60 * 7:
+		t.step(1.0 / 60.0)
+	var rc: bool = c1.panic <= 0.0
+	print("calms after six seconds: ", rc)
+	ok = ok and rc
 	print("Traffic test: ", ok)
 	quit(0 if ok else 1)

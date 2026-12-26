@@ -1035,6 +1035,7 @@ func _process(dt: float) -> void:
 		if driving_car and absf(float(driving_car.speed)) > 4.0:
 			var cn: Node3D = driving_car.node
 			civilians.danger(cn.position, -cn.global_transform.basis.z * float(driving_car.speed))
+		civilians.focus = driving_car.node.position if driving_car else operator.position
 		civilians.step(minf(dt, 0.05))
 		# a gun pointed at someone: hands up
 		if gunplay and gunplay.aiming and cam:
@@ -1044,6 +1045,8 @@ func _process(dt: float) -> void:
 			street_event("gunfire", operator.position)
 			if npcs:
 				npcs.gunfire(operator.position)
+			if traffic:
+				traffic.gunshot(operator.position)
 			# shots in public with no hostiles about are a crime (world/wanted.gd); a firefight with troopers isn't
 			var at_range := range_spots.any(func(r: Vector3) -> bool: return r.distance_to(operator.position) < 25.0)
 			if wanted_view and enemies and not at_range and not enemies.hostile_near(operator.position, 45.0):
