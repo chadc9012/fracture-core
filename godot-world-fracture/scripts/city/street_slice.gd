@@ -507,6 +507,7 @@ func _fit_menu() -> void:
 func _spawn_player() -> void:
 	controls = TouchControls.new()
 	add_child(controls)
+	(load("res://scripts/front/coach.gd") as GDScript).call("attach", self, controls)   # the first-hour lessons (front/coach_rules.gd)
 	if controls.hud:
 		controls.hud.set("place", {"neon": "Neon City • Grand Avenue", "nexus": "Nexus City • Central Avenue", "coast": "Neon Coast • Resort Strip"}.get(style, ""))
 	operator = OperatorPlayer.new()

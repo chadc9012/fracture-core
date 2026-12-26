@@ -104,6 +104,7 @@ func _ready() -> void:
 	mouth = CaveMouths.build(region, id, taken)
 	controls = TouchControls.new()
 	add_child(controls)
+	(load("res://scripts/front/coach.gd") as GDScript).call("attach", self, controls)   # the first-hour lessons (front/coach_rules.gd)
 	beacon = load("res://scripts/nav/waypoint_beacon.gd").new()
 	region.world().add_child(beacon)
 	beacon.setup(region, controls, id)
