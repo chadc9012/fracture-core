@@ -445,6 +445,10 @@ func _operator_card() -> void:
 	goals.modulate = DIM
 	goals.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_card.add_child(goals)
+	# the ladder's one next thing (progress/ladder.gd)
+	var nx: Label = preload("res://scripts/front/ladder_strip.gd").next_line(p, gear, story_line(p), 12)
+	nx.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_card.add_child(nx)
 
 static func _thousands(n: int) -> String:
 	var s := str(absi(n))

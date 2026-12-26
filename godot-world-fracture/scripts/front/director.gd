@@ -180,6 +180,9 @@ func _top_bar() -> Control:
 	rule.color = RULE
 	rule.custom_minimum_size = Vector2(0, 1)
 	v.add_child(rule)
+	# the ladder: the one next thing and the three tracks (progress/ladder.gd)
+	var Strip := preload("res://scripts/front/ladder_strip.gd")
+	v.add_child(Strip.strip(profile, Gear.load_save(), float(power), SYSTEMS, preload("res://scripts/front/title.gd").story_line(profile)))
 	return v
 
 func _show(t: String) -> void:
