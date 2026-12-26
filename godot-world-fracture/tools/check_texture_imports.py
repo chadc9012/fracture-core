@@ -10,6 +10,13 @@ memory; at these caps the APK went from 2.06 GB of imports to 1.48 GB with no vi
 
     python3 tools/check_texture_imports.py          report what breaks the budget (exit 1 if anything)
     python3 tools/check_texture_imports.py --fix    rewrite those .import files, then run godot --headless --import
+
+--phone (the APK builds only, on the build machine's checkout; Dec 26: the APK had grown to 2325 MB and no phone build
+had been published since Dec 6): the phone's tighter caps, so the computer keeps its full-size textures —
+    every model texture 1024 (the close-up characters, operators and weapons too), normal maps 1024
+    the Poly Haven scenery (models/ph) 512
+    textures/pbr GPU-compressed (some imported lossless)
+    the photographed skies (textures/hdri, textures/sky) 512 wide (a phone sky is a few hundred pixels of soft cloud)
 """
 import os
 import re
@@ -26,7 +33,12 @@ def is_normal(name: str) -> bool:
     return "normal" in n or "_nor_gl" in n or "_nor_dx" in n or re.search(r"_nor(\.|_)", n) is not None
 
 
+PHONE = "--phone" in sys.argv
+
+
 def cap_for(rel: str) -> int:
+    if PHONE:
+        return 512 if rel.startswith("models/ph/") else 1024
     close = rel.startswith(CLOSE)
     normal = is_normal(os.path.basename(rel))
     if close and not normal:
@@ -59,8 +71,42 @@ def check(fix: bool) -> int:
                 print(("fixed " if fix else "over budget ") + rel)
                 if fix:
                     open(p, "w", encoding="utf-8").write(new)
+    if PHONE:
+        bad += _phone_textures(fix)
     print("texture imports: %d %s" % (bad, "fixed" if fix else "over budget"))
     return bad
+
+
+def _phone_textures(fix: bool) -> int:
+    """the phone build's ground surfaces and skies (see --phone above)"""
+    n = 0
+    for folder, sky in (("textures/pbr", False), ("textures/hdri", True), ("textures/sky", True)):
+        d = os.path.join(ROOT, folder)
+        if not os.path.isdir(d):
+            continue
+        for f in sorted(os.listdir(d)):
+            if not f.endswith(".import"):
+                continue
+            p = os.path.join(d, f)
+            t = open(p, encoding="utf-8").read()
+            if 'importer="texture"' not in t:
+                continue
+            new = t
+            if sky:
+                m = re.search(r"process/size_limit=(\d+)", new)
+                if m and (int(m.group(1)) == 0 or int(m.group(1)) > 512):
+                    new = new.replace(m.group(0), "process/size_limit=512")
+            else:
+                new = re.sub(r"compress/mode=[01]", "compress/mode=2", new)
+                new = new.replace("mipmaps/generate=false", "mipmaps/generate=true")
+                if is_normal(f[: -len(".import")]):
+                    new = new.replace("compress/normal_map=0", "compress/normal_map=1")
+            if new != t:
+                n += 1
+                print(("fixed " if fix else "over budget ") + folder + "/" + f[: -len(".import")])
+                if fix:
+                    open(p, "w", encoding="utf-8").write(new)
+    return n
 
 
 if __name__ == "__main__":

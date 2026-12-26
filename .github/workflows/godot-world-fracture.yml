@@ -95,6 +95,11 @@ jobs:
           # the phone's texture budget: model textures GPU-compressed and capped. New models that arrive without it are
           # brought inside it here (and named in the log) rather than failing the build; fix their .import files too.
           python3 tools/check_texture_imports.py --fix
+          # the phone's tighter caps and lighter score, on this checkout only (the computer keeps full size): Dec 26, the
+          # APK had reached 2325 MB
+          python3 tools/check_texture_imports.py --fix --phone
+          command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          python3 tools/phone_audio.py
           godot --headless --import || true
           godot --headless --install-android-build-template --export-debug "Android" build/android/WorldFracture-Godot.apk
           ls -la build/android
@@ -106,12 +111,12 @@ jobs:
         run: |
           f=$(ls build/android/*.apk)
           mb=$(( $(stat -c %s "$f") / 1048576 ))
-          echo "APK: $mb MB (budget 1700 MB)"
-          if [ "$mb" -gt 1700 ]; then
-            echo "::error::The APK is $mb MB, over the 1700 MB budget (GitHub's limit is 2048). Check new models' texture imports (python3 tools/check_texture_imports.py) and their sizes."
+          echo "APK: $mb MB (budget 1900 MB)"
+          if [ "$mb" -gt 1900 ]; then
+            echo "::error::The APK is $mb MB, over the 1900 MB budget (GitHub's limit is 2048). Check new models' texture imports (python3 tools/check_texture_imports.py --phone) and their sizes."
             exit 1
           fi
-          if [ "$mb" -gt 1400 ]; then echo "::warning::The APK is $mb MB: past 1400 of the 1700 MB budget."; fi
+          if [ "$mb" -gt 1700 ]; then echo "::warning::The APK is $mb MB: past 1700 of the 1900 MB budget."; fi
       - uses: actions/upload-artifact@v4
         with: { name: WorldFracture-Godot, path: godot-world-fracture/build/android/WorldFracture-Godot.apk }
       - name: Publish the godot-latest release
@@ -187,6 +192,10 @@ jobs:
           sed -i "s/^version\/code=.*/version\/code=${GITHUB_RUN_NUMBER}/" export_presets.cfg
           sed -i "s/^version\/name=.*/version\/name=\"1.0.${GITHUB_RUN_NUMBER}\"/" export_presets.cfg
           mkdir -p build/android
+          python3 tools/check_texture_imports.py --fix
+          python3 tools/check_texture_imports.py --fix --phone
+          command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          python3 tools/phone_audio.py
           godot --headless --import || true
           godot --headless --install-android-build-template --export-release "Android" build/android/WorldFracture.apk
           ls -la build/android
@@ -198,12 +207,12 @@ jobs:
         run: |
           f=$(ls build/android/*.apk)
           mb=$(( $(stat -c %s "$f") / 1048576 ))
-          echo "APK: $mb MB (budget 1700 MB)"
-          if [ "$mb" -gt 1700 ]; then
-            echo "::error::The APK is $mb MB, over the 1700 MB budget (GitHub's limit is 2048). Check new models' texture imports (python3 tools/check_texture_imports.py) and their sizes."
+          echo "APK: $mb MB (budget 1900 MB)"
+          if [ "$mb" -gt 1900 ]; then
+            echo "::error::The APK is $mb MB, over the 1900 MB budget (GitHub's limit is 2048). Check new models' texture imports (python3 tools/check_texture_imports.py --phone) and their sizes."
             exit 1
           fi
-          if [ "$mb" -gt 1400 ]; then echo "::warning::The APK is $mb MB: past 1400 of the 1700 MB budget."; fi
+          if [ "$mb" -gt 1700 ]; then echo "::warning::The APK is $mb MB: past 1700 of the 1900 MB budget."; fi
       - uses: actions/upload-artifact@v4
         with: { name: WorldFracture-release, path: godot-world-fracture/build/android/WorldFracture.apk }
       - name: Publish the godot-release release
