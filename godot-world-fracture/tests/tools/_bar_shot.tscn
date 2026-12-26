@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/tools/_bar_shot.gd" id="1"]
+
+[node name="BarShot" type="Node"]
+script = ExtResource("1")

@@ -1292,25 +1292,30 @@ func _environment() -> void:
 		env.adjustment_contrast = 1.08
 		env.adjustment_saturation = 1.18
 		_day_probe()
+	if not night:
+		_calibrate_day(env, sun, sky)
 	if golden and not night:
-		# the golden hour over either city: the sun low in the west raking the fronts amber, long shadows down the avenue,
-		# a peach horizon, the shade filled warm, a touch more glow on the glass
-		sun.light_color = Color(1.0, 0.76, 0.5)
-		sun.light_energy = 2.5
-		sun.rotation_degrees = Vector3(-13.0, 250.0, 0.0)
+		# the golden hour (the owner's quality bar, docs/reference/quality-bar/01): the sun low at the end of the avenue,
+		# shining down it toward the camera a little off the axis, so one side of the canyon catches it and the other
+		# drops into cool shade; a bright warm haze at the street's end that the towers' edges still cut
+		sun.light_color = Color(1.0, 0.86, 0.66)
+		sun.light_energy = 2.4
+		sun.rotation_degrees = Vector3(-22.0, 14.0, 0.0)
 		if sky.sky_material is ShaderMaterial:
-			(sky.sky_material as ShaderMaterial).set_shader_parameter("horizon", Color(1.0, 0.76, 0.52))
-			(sky.sky_material as ShaderMaterial).set_shader_parameter("zenith", Color(0.2, 0.42, 0.78))
-		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-		env.ambient_light_color = Color(0.72, 0.6, 0.55)
-		env.ambient_light_energy = 0.6
-		env.fog_light_color = Color(0.95, 0.72, 0.52)
-		env.fog_density = 0.0005
-		env.tonemap_exposure = 1.05
-		env.fog_sun_scatter = 0.35
-		env.glow_intensity = 0.55
-		env.glow_hdr_threshold = 1.15
-		env.adjustment_saturation = 1.15
+			(sky.sky_material as ShaderMaterial).set_shader_parameter("horizon", Color(0.98, 0.82, 0.62))
+			(sky.sky_material as ShaderMaterial).set_shader_parameter("zenith", Color(0.42, 0.52, 0.66))
+		# backlit: the shade is filled by the bright low sky (the bar's shaded fronts stay readable warm grey), and the
+		# distance goes into a warm haze the sun glows through — but from 60 m on, so the near street stays crisp
+		env.ambient_light_sky_contribution = 0.75
+		env.ambient_light_energy = 0.8
+		env.tonemap_exposure = 1.0
+		env.fog_light_color = Color(0.96, 0.8, 0.62)
+		env.fog_sun_scatter = 0.7
+		env.fog_depth_begin = 60.0
+		env.fog_depth_end = 520.0
+		env.fog_depth_curve = 1.25
+		env.fog_density = 0.6         # depth mode: the fog's full strength at fog_depth_end
+		env.glow_hdr_threshold = 1.25
 	if night:
 		sun.light_color = Color(0.55, 0.62, 0.9)
 		sun.light_energy = 0.22
@@ -1343,6 +1348,40 @@ func _environment() -> void:
 
 ## the day sky over Nexus City: a deep zenith blue to a pale horizon, white cumulus drifting slowly (two fbm octave
 ## sets, lit on the sun side), the sun disc. Cheap: a few noise taps per sky pixel, and the radiance map is small.
+## the owner's daylight calibration (Dec 25 18:21, "Fix washed-out fog and flat lighting"), as given: the sun a crisp warm
+## off-white at Energy 2.2 well above the ambient; ambient from the sky (contribution 0.55, energy 0.45) instead of a flat
+## override, so shade reads 3–5x darker and cool; ACES at exposure 0.95; depth fog that begins past the foreground
+## (80 m) at low density with a cooler tint, so the mid-ground keeps its dark faces; glow only on real light (threshold
+## 1.3, low intensity) — no bloom haze. Golden hour and the coast adjust on top.
+func _calibrate_day(env: Environment, sun: DirectionalLight3D, sky: Sky) -> void:
+	sun.light_color = Color("#FFF2DC")
+	sun.light_energy = 2.2
+	sun.shadow_enabled = true
+	if sun.rotation_degrees.x > -25.0 or sun.rotation_degrees.x < -40.0:
+		sun.rotation_degrees.x = -35.0          # 25–40° up: relief on facades, curbs and car roofs
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_sky_contribution = 0.55
+	env.ambient_light_energy = 0.45
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.tonemap_exposure = 0.95
+	env.fog_enabled = true
+	env.fog_mode = Environment.FOG_MODE_DEPTH
+	env.fog_depth_begin = 80.0
+	env.fog_depth_end = 900.0
+	env.fog_depth_curve = 1.6
+	env.fog_density = 0.35            # depth mode: the fog's full strength at fog_depth_end (his "low density")
+	env.fog_light_color = Color(0.74, 0.8, 0.88)
+	env.fog_sun_scatter = 0.25
+	env.fog_aerial_perspective = 0.5
+	env.glow_enabled = true
+	env.glow_hdr_threshold = 1.3
+	env.glow_intensity = 0.35
+	env.glow_bloom = 0.0
+	env.adjustment_contrast = 1.05
+	env.adjustment_saturation = 1.06
+	if sky.sky_material is ShaderMaterial:
+		(sky.sky_material as ShaderMaterial).set_shader_parameter("zenith", Color(0.27, 0.44, 0.66))   # slate blue
+
 static func day_sky() -> ShaderMaterial:
 	var sh := Shader.new()
 	sh.code = """
