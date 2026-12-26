@@ -1390,9 +1390,7 @@ func _finish() -> void:
 				season_lines += "\nNEXT: ROUND %d · %s" % [season_result.round + 1, String(Track.def_of(champ.next_round()).get("name", ""))]
 		else:
 			season_lines = "\nPRACTICE · this round is already scored"
-	var w := FileAccess.open(PROFILE, FileAccess.WRITE)
-	if w:
-		w.store_string(JSON.stringify(profile))
+	(load("res://scripts/progress/safe_save.gd") as GDScript).write(PROFILE, JSON.stringify(profile))   # crash-safe (progress/safe_save.gd)
 	finish_panel = PanelContainer.new()
 	finish_panel.set_anchors_preset(Control.PRESET_CENTER)
 	finish_panel.position = Vector2(-170, -90)

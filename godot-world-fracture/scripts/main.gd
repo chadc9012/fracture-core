@@ -57,6 +57,9 @@ var garage: Control
 var driving: Control
 
 func _ready() -> void:
+	# a save cut off by a crash is put back from its newest good backup before anything reads it (progress/safe_save.gd)
+	for sp in ["user://profile.json", "user://inventory.json"]:
+		(load("res://scripts/progress/safe_save.gd") as GDScript).call("recover", sp)
 	preload("res://scripts/front/settings_store.gd").apply_orientation()   # the player's saved screen orientation
 	preload("res://scripts/phone.gd").apply_global()   # the tier's shadow filter (realism pass, Nov 24)
 	# the UI is laid out for a 540 px wide portrait phone; turned sideways the same rule would shrink every button to half

@@ -456,9 +456,7 @@ static func _profile() -> Dictionary:
 	return {}
 
 static func _profile_save(p: Dictionary) -> void:
-	var f := FileAccess.open(PROFILE, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(p))
+	(load("res://scripts/progress/safe_save.gd") as GDScript).write(PROFILE, JSON.stringify(p))   # crash-safe (progress/safe_save.gd)
 
 ## where the profile keeps the finished missions and a mission's choice (a story line of its own keeps its own)
 func _done_key() -> String:

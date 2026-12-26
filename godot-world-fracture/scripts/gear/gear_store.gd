@@ -105,9 +105,7 @@ static func load_save() -> Dictionary:
 
 static func save(d: Dictionary) -> void:
 	settle(d)
-	var f := FileAccess.open(PATH, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(d))
+	(load("res://scripts/progress/safe_save.gd") as GDScript).write(PATH, JSON.stringify(d))   # crash-safe (progress/safe_save.gd)
 
 ## drops unknown slots and dangling equips
 static func clean(d: Dictionary) -> Dictionary:
@@ -1047,9 +1045,7 @@ static func profile_load() -> Dictionary:
 static func profile_save(p: Dictionary) -> void:
 	# the trophies (trophies.gd): every save checks what's newly earned and pays it into this profile before it's written
 	load("res://scripts/progress/trophies.gd").sweep(p)
-	var f := FileAccess.open(PROFILE, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(p))
+	(load("res://scripts/progress/safe_save.gd") as GDScript).write(PROFILE, JSON.stringify(p))   # crash-safe (progress/safe_save.gd)
 
 ## buys an outfit with the profile's Nex and wears it; returns a line for the shop. Already owned: just wears it.
 static func buy_outfit(d: Dictionary, profile: Dictionary, id: String) -> String:

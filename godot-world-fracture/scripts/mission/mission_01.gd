@@ -308,9 +308,7 @@ func _load_profile() -> void:
 			profile.merge(d, true)
 
 func _save_profile() -> void:
-	var f := FileAccess.open(PROFILE, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(profile))
+	(load("res://scripts/progress/safe_save.gd") as GDScript).write(PROFILE, JSON.stringify(profile))   # crash-safe (progress/safe_save.gd)
 
 static func done_before() -> bool:
 	var f := FileAccess.open(SAVE, FileAccess.READ)
