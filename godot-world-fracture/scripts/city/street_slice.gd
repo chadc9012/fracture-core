@@ -3889,7 +3889,7 @@ func exit_car() -> void:
 			operator.rig.look.wear = wear
 			operator.rig._wear()
 	_bike = false
-	operator.cam_dist = 4.2
+	operator.cam_dist = operator.FOOT_CAM
 	operator.cam_pivot = Vector3(0, 1.55, 0)
 	controls.set_armed_vehicle(false)
 	controls.set_mode("foot")
@@ -4091,7 +4091,14 @@ func _drive(dt: float) -> void:
 		# the gunner's view: free look (it does not swing back behind the hull), pitch on the drag too
 		operator.cam_pitch = clampf(operator.cam_pitch - look.y * 0.003 * (-1.0 if Settings.invert() else 1.0), -0.6, 0.15)
 	else:
-		operator.cam_yaw = lerp_angle(operator.cam_yaw, c.rotation.y, minf(1.0, 2.5 * dt) if look.x == 0.0 else 0.0)
+		# the chase camera swings in behind the way the car is going (its travel, so in a slide it watches the car come
+		# round rather than spinning with the nose), looking a little into the turn the wheel is winding into (Dec 26 feel)
+		var aim_yaw: float = c.rotation.y
+		if absf(car.speed) > 3.0 and not is_nan(car.travel):
+			aim_yaw = car.travel
+		if car.get("steer_s") != null:
+			aim_yaw += float(car.steer_s) * 0.14 * clampf(absf(car.speed) / 12.0, 0.0, 1.0)
+		operator.cam_yaw = lerp_angle(operator.cam_yaw, aim_yaw, minf(1.0, 2.8 * dt) if look.x == 0.0 else 0.0)
 	var top_v: float = maxf(float(car.profile.get("max_speed", 28.0)), 1.0)
 	operator.drive_top = top_v
 	operator.drive_boost = car.boosting

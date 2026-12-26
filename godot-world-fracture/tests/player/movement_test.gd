@@ -144,7 +144,7 @@ func _init() -> void:
 	_check("a walker never crouches or vaults", not p.crouched and not p.traversing() and absf(p.aim_y() - 1.1) < 1e-3)
 	p.queue_free()
 
-	# --- weight (Nov 28, "floaty, no weight"): a run is built up over most of a second, a sprint stops over half a second
+	# --- weight (Nov 28, "floaty, no weight"; quickened Dec 26): a run is built up over a third of a second, a sprint stops in under half
 	# and more, and a hard turn at a sprint swings round in an arc instead of snapping
 	p = _body([])
 	var t_run := 0
@@ -160,7 +160,9 @@ func _init() -> void:
 		if Vector2(p.velocity.x, p.velocity.z).length() < 0.1:
 			t_stop = i
 			break
-	_check("builds speed and sheds it with weight", t_run * DT > 0.5 and t_run * DT < 1.0 and t_stop * DT > 0.5 and t_stop * DT < 0.9, "run in %.2f s, sprint stops in %.2f s" % [t_run * DT, t_stop * DT])
+	# (Dec 26, "stiff … doesn't feel like destiny's movement or GTA's": weight kept, the answer to the stick quicker —
+	# between Destiny's ~0.15 s and GTA's ~0.35 s to a run, a sprint stopping in under half a second)
+	_check("builds speed and sheds it with weight, quickly", t_run * DT > 0.25 and t_run * DT < 0.5 and t_stop * DT > 0.3 and t_stop * DT < 0.55, "run in %.2f s, sprint stops in %.2f s" % [t_run * DT, t_stop * DT])
 	_run(p, 120, Vector2(0, 1), -1, true)
 	var h0: float = p.heading
 	_run(p, 6, Vector2(1, 0), -1, true)

@@ -66,7 +66,10 @@ var _shake_t := 0.0
 func add_shake(amount: float) -> void:
 	shake = minf(1.6, shake + amount)
 const RECOIL_SETTLE := 1.2
-var cam_dist := 4.2
+## the chase camera on foot: closer than it was (4.2 m) so the body fills more of the frame, the way Destiny's and GTA's
+## third-person cameras hold it (owner, Dec 26: "stiff … doesn't feel like destiny's movement or GTA's")
+const FOOT_CAM := 3.6
+var cam_dist := FOOT_CAM
 var cam_pivot := Vector3(0, 1.55, 0)
 const CAM_SIDE := 0.45       # over the right shoulder
 
@@ -310,7 +313,7 @@ const MOCAP_SPEED := { "vault": 1.5, "mantle_low": 1.5, "mantle_high": 2.0, "led
 ## brakes first. Walkers and bots keep ACCEL / DECEL / TURN.
 const P_ACCEL := Feel.ACCEL          # m/s² from a stand up to RUN (feel.gd: Destiny × CoD, Dec 1)
 const P_SPRINT_ACCEL := Feel.SPRINT_ACCEL   # m/s² from RUN up to SPRINT
-const P_DECEL := 11.0         # m/s² braking with the stick let go
+const P_DECEL := 16.0         # m/s² braking with the stick let go: a sprint stops in ~0.45 s over ~1.6 m (was 11: 0.62 s, a 2 m glide on running feet)
 const P_TURN_SLOW := 9.0      # rad/s the travel direction swings at walking pace
 const P_TURN_FAST := 2.8      # … and at a full sprint
 const P_REVERSE := 2.0        # rad: a change of direction past this at speed brakes before it turns
@@ -1187,6 +1190,14 @@ func _place_camera(dt: float) -> void:
 		_place_eyes(dt)
 		return
 	var pitch := clampf(cam_pitch + recoil, -0.9, 0.6)
+	# (Dec 26 feel) on foot the camera rides the stride a little — a soft rise and fall with each step at a run, more at a
+	# sprint — so the run has a rhythm instead of gliding on rails; nothing while driving, aiming or standing
+	if drive_top <= 0.0 and grounded:
+		var fs := Vector2(velocity.x, velocity.z).length()
+		_cam_bob_t += minf(dt, 0.1) * fs * 1.75
+		var k_bob := smoothstep(2.0, SPRINT, fs) * (1.0 - ads_blend)
+		pivot.y += absf(sin(_cam_bob_t)) * 0.045 * k_bob - 0.02 * k_bob
+		pivot += Vector3(cos(cam_yaw), 0, -sin(cam_yaw)) * sin(_cam_bob_t) * 0.018 * k_bob
 	var back := Vector3(sin(cam_yaw) * cos(pitch), -sin(pitch), cos(cam_yaw) * cos(pitch))
 	var side := Vector3(cos(cam_yaw), 0, -sin(cam_yaw)) * CAM_SIDE
 	var want := pivot + back * dist * (1.0 - 0.4 * ads_blend) + side * (1.0 + 0.3 * ads_blend)
@@ -1212,6 +1223,10 @@ func _place_camera(dt: float) -> void:
 	if not cam.is_inside_tree():
 		return   # a camera not yet in a scene (a headless test): placed, not aimed
 	cam.look_at(pivot + side * 0.6 + Vector3(0, 0.1, 0))
+	# …and tilts a touch with the body as it leans into a turn at speed (a third of its roll), on foot only
+	if drive_top <= 0.0 and rig:
+		_cam_roll = lerpf(_cam_roll, -_lean.y * 0.3 * (1.0 - ads_blend), 1.0 - exp(-6.0 * minf(dt, 0.1)))
+		cam.rotate_object_local(Vector3(0, 0, 1), _cam_roll)
 	if absf(_vk_roll) > 0.0002:
 		cam.rotate_object_local(Vector3(0, 0, 1), _vk_roll)   # roll about the view axis: the crosshair's point stays put
 		_vk_roll *= exp(-16.0 * minf(dt, 0.1))
@@ -1227,6 +1242,8 @@ func _place_camera(dt: float) -> void:
 ## the first-person camera: at the eyes (lower in a crouch or a slide), a little bob with the stride, turned by the look and
 ## kicked by the recoil and the landing spring; the shake rides on top as in third person
 var _bob_t := 0.0
+var _cam_bob_t := 0.0
+var _cam_roll := 0.0
 func _place_eyes(dt: float) -> void:
 	_fp_sweep += 1
 	if _fp_sweep % 30 == 0:

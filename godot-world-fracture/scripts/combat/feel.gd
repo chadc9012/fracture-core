@@ -15,7 +15,7 @@ extends RefCounted
 ##    cooldown rings, and the super lands as a moment.
 
 # ------------------------------------------------------------------------------------------------- movement (CoD)
-const ACCEL := 9.5               # m/s² from a stand up to a run (was 7.8; kept over half a second — the Nov 28 "weight" pass)
+const ACCEL := 15.0              # m/s² from a stand up to a run: ~0.36 s (was 9.5, 0.55 s — the Nov 28 "weight" pass read as stiff and sluggish on Dec 26; Destiny is ~0.15 s, GTA ~0.35 s)
 const SPRINT_ACCEL := 8.0        # m/s² from a run to a sprint (was 3.6: two seconds to full sprint)
 const TAC_SPRINT := 8.9          # m/s, the tactical sprint (the sprint is 7.2)
 const TAC_SECONDS := 3.2         # how long one lasts
