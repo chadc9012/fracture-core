@@ -20,6 +20,8 @@ extends RefCounted
 const Phone := preload("res://scripts/phone.gd")
 const Materials := preload("res://scripts/city/materials.gd")
 const StaticBatch := preload("res://scripts/static_batch.gd")
+const PhProps := preload("res://scripts/city/ph_props.gd")
+const Burnt := preload("res://scripts/fx/burnt.gd")
 const ROAD_HALF := 8.0
 const FACADE := 15.0           # ROAD_W / 2 + WALK_W
 const MOUTH_HALF := 9.0        # half the side street's width
@@ -416,9 +418,10 @@ func _fractured() -> void:
 	rng.seed = 9172 + k * 31 + int(side)
 	var burnt := facade(Color(0.16, 0.17, 0.19), 0.05, 0.5, Color(0.1, 0.1, 0.11), 3.4, 1.7, Color(1.0, 0.55, 0.25), 0.3)
 	var burnt2 := facade(Color(0.22, 0.2, 0.19), 0.08, 0.5, Color(0.14, 0.13, 0.12), 3.4, 1.9, Color(1.0, 0.6, 0.3), 0.3)
-	var conc := flat(Color(0.34, 0.33, 0.32), 0.95, 0.0)
-	var dark := flat(Color(0.12, 0.12, 0.13), 0.9, 0.1)
-	var rust := flat(Color(0.32, 0.17, 0.1), 0.8, 0.7)
+	# real PBR sets (Poly Haven: cracked concrete, burnt ground, rust) in place of flat colour
+	var conc: Material = Materials.surface("cracked_concrete_wall", Color(0.78, 0.76, 0.74), 3.0) if Materials.has("cracked_concrete_wall") else flat(Color(0.34, 0.33, 0.32), 0.95, 0.0)
+	var dark: Material = Materials.surface("burned_ground_01", Color(0.55, 0.55, 0.57), 2.5) if Materials.has("burned_ground_01") else flat(Color(0.12, 0.12, 0.13), 0.9, 0.1)
+	var rust: Material = Materials.surface("rusty_metal_02", Color(1, 0.85, 0.75), 1.5, 1.0, 0.8) if Materials.has("rusty_metal_02") else flat(Color(0.32, 0.17, 0.1), 0.8, 0.7)
 	var seam := neon(accent, 5.0)
 	var amber := neon(Color(1.0, 0.55, 0.12), 3.0)
 	_frame(burnt, 26.0, burnt2, 34.0)
@@ -476,11 +479,34 @@ func _fractured() -> void:
 		rub.rotation_degrees = Vector3(rng.randf() * 30.0, rng.randf() * 180.0, rng.randf() * 30.0)
 		if i % 9 == 0:
 			s._box(Vector3(0.5, 0.15, 0.5), at(dd, zz, 0.3 + sz3.y * 0.8), amber)
-	# wrecks: burnt hulls, one on its side
+	# scanned boulders heaped as fallen masonry (Poly Haven), at the foot of the towers and across the court
+	var rocks := ["boulder_01", "coast_rocks_05", "namaqualand_boulder_02", "namaqualand_boulder_05"]
+	for i in 26:
+		var rn: String = rocks[i % rocks.size()]
+		if not PhProps.has(rn):
+			break
+		var r: Node3D = PhProps.make(rn)
+		var heap := i < 14
+		var dd: float = (COURT_OUT - 6.0 - rng.randf() * 16.0) if heap else (44.0 + rng.randf() * 70.0)
+		var zz: float = (zs[i % 4] + (rng.randf() - 0.5) * 22.0) if heap else ((rng.randf() - 0.5) * COURT_HALF * 1.6)
+		r.position = at(dd, zz, 0.15)
+		r.scale = Vector3.ONE * (2.2 + rng.randf() * 2.4 if heap else 0.8 + rng.randf() * 1.4)
+		r.rotation_degrees = Vector3(rng.randf() * 14.0, rng.randf() * 360.0, rng.randf() * 14.0)
+		s._root().add_child(r)
+	# wrecks: real burnt-out fleet cars (fx/burnt.gd), one on its side
 	for i in 3:
-		var wk: MeshInstance3D = s._box(Vector3(4.2, 1.4, 1.9), at(54.0 + i * 17.0, -22.0 + i * 20.0, 0.9), dark)
-		wk.rotation_degrees = Vector3(0.0, 30.0 + i * 50.0, 90.0 if i == 1 else 0.0)
-		marker(Vector3(4.2, 1.4, 4.2), 54.0 + i * 17.0, -22.0 + i * 20.0)
+		var wk: Node3D = Burnt.burnt_car(int(side * 17.0) + k * 5 + i, i == 0)
+		wk.position = at(54.0 + i * 17.0, -22.0 + i * 20.0, 0.18)
+		wk.rotation_degrees = Vector3(0.0, 30.0 + i * 50.0, 80.0 if i == 1 else 0.0)
+		s._root().add_child(wk)
+		marker(Vector3(4.6, 1.6, 4.6), 54.0 + i * 17.0, -22.0 + i * 20.0)
+	# concrete road barriers closing off the wreck zone either side of the walking line
+	if PhProps.has("concrete_road_barrier"):
+		for bz: float in [-12.0, -7.0, 7.0, 12.0]:
+			var bar: Node3D = PhProps.make("concrete_road_barrier")
+			bar.position = at(42.0, bz, 0.18)
+			bar.rotation_degrees.y = 90.0 + (bz * 3.0)
+			s._root().add_child(bar)
 	# hazard lamps on pylons and tape across the mouth
 	for zz: float in [-28.0, -17.0, 17.0, 28.0]:   # clear of the walking line down the middle of the court
 		block(Vector3(0.3, 7.0, 0.3), 48.0, zz, dark)
