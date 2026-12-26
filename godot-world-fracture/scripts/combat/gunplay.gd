@@ -1096,8 +1096,10 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 	var up := side.cross(dir)
 	dir = (dir + side * _rng.randfn(0.0, spread) + up * _rng.randfn(0.0, spread)).normalized()
 	_kick()
-	# the body squares up to where it shoots
-	player.heading = lerp_angle(player.heading, atan2(dir.x, dir.z), 0.6)
+	# (the body squares up to where it shoots through combat_hold: operator_player.gd turns it to the camera's aim at its
+	# own rate. It used to be yanked 60% of the way to each bullet's line here — a line from the muzzle off the shoulder,
+	# with the shot's spread in it — so every shot of a burst twitched the body ~25° and it eased back: the owner's Dec 26
+	# "stiff … shooting")
 	# the first thing along the bolt: an obstacle or a target
 	var dist := 400.0
 	var hit_t: Target = null
@@ -1278,7 +1280,6 @@ func _launch(cam: Camera3D) -> void:
 	if String(proj.kind) == "gl":
 		dir = (dir + Vector3(0, 0.12, 0)).normalized()     # a lob over the crosshair, the shell drops onto it
 	_kick()
-	player.heading = lerp_angle(player.heading, atan2(dir.x, dir.z), 0.6)
 	var dmg: float = Weapons.BASE_DAMAGE * float(g.def().damage) * g.damage_mult()
 	ordnance.fire_launch(from, dir, proj, dmg, { "cluster": g.has_perk("cluster_bomb") })
 

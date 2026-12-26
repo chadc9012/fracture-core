@@ -136,7 +136,7 @@ func step(dt: float, throttle: float, steer: float, brake: float, boost := false
 	# a slick road: the back steps out, the travel lags the heading (the old cars too)
 	if road_grip < 1.0 and not hover:
 		slide = maxf(slide, (1.0 - road_grip) * 0.9)
-	node.rotation.y += Physics.yaw_delta(speed, steer, prof, dt) * (1.0 + slide * 0.35 * clampf(absf(speed) / 20.0, 0.0, 1.0)) * (1.35 if drifting else 1.0)
+	node.rotation.y += _yaw_rate(dt, steer, prof) * dt * (1.0 + slide * 0.35 * clampf(absf(speed) / 20.0, 0.0, 1.0)) * (1.35 if drifting else 1.0)
 	# the travel direction follows the heading at the grip's rate (instant on the old cars: no drift parts, no change)
 	if is_nan(travel):
 		travel = node.rotation.y
@@ -177,6 +177,42 @@ func step(dt: float, throttle: float, steer: float, brake: float, boost := false
 	node.position = p
 	_lean(dt, steer, slide)
 	_gears()
+
+# ------------------------------------------------------------------------------- steering (owner, Dec 26: "driving …
+# stiff … doesn't feel like … GTA's")
+## The wheel: it winds on toward the stick at STEER_IN a second and comes back to centre faster (STEER_OUT), so a dab
+## is a dab and a full lock builds — the stick no longer snaps the front wheels round in a frame. The car turns the way a
+## car does: its yaw rate is the speed over the wheelbase times the tangent of the wheels' angle (tight at a crawl, a
+## U-turn in a street), the lock it may use shrinking with speed (speed-sensitive steering, so the motorway is steady), and
+## never more than the tyres' grip holds (LAT_G sideways). It used to be one fixed turn rate at any speed over 8 m/s: wide
+## and lazy in town (a 17 m circle at 30 km/h), twitchy flat out.
+const STEER_IN := 5.5
+const STEER_OUT := 8.0
+const WHEELBASE := 2.7
+const LOCK := 0.6                  # rad, the front wheels' full lock at a crawl (~34°)
+const LOCK_FADE := 24.0            # m/s at which the usable lock has halved
+const LAT_G := 13.0                # m/s², the grip's cap on cornering (arcade-high: ~1.3 g)
+var steer_s := 0.0
+## the player's car (true): the wheel winds on and the car turns on the bicycle model above; an AI's (traffic, the racers:
+## false) keeps the old fixed turn rate its own lane- and line-holding were tuned on
+var smooth_wheel := true
+
+func _yaw_rate(dt: float, steer: float, prof: Dictionary) -> float:
+	var want := clampf(steer, -1.0, 1.0)
+	var back := absf(want) < absf(steer_s) or (signf(want) != signf(steer_s) and absf(steer_s) > 0.01)
+	steer_s = move_toward(steer_s, want, (STEER_OUT if back else STEER_IN) * dt) if smooth_wheel else want
+	# a tracked machine turns on the spot, a hovercraft swings on its fans, an AI drives on the old rate: their own rule
+	if bool(prof.get("pivot", false)) or bool(prof.get("hover", false)) or not smooth_wheel:
+		return Physics.yaw_delta(speed, steer_s, prof, 1.0)
+	var k := clampf(float(prof.get("steering", 1.0)), 0.5, 1.8)
+	# (in a drift the wheel's full lock is there to throw the car round: no speed fade)
+	var lock := LOCK * k / (1.0 if drifting else (1.0 + pow(absf(speed) / LOCK_FADE, 2.0)))
+	var rate := speed / WHEELBASE * tan(lock * steer_s)
+	var cap := LAT_G * (0.6 + 0.4 * road_grip) * (0.85 + 0.15 * k) / maxf(absf(speed), 1.0)
+	if drifting:
+		# a drift is the rear tyres letting go: the car rotates past what the grip would hold
+		cap *= 4.5
+	return clampf(rate, -cap, cap)
 
 ## the body on its springs: fore-aft and cornering acceleration lean it, a critically damped spring settles it
 func _lean(dt: float, steer: float, slide: float) -> void:

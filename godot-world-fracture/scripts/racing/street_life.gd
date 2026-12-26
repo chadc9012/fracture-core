@@ -613,6 +613,7 @@ static func _soft_dot() -> Texture2D:
 
 func _new_car(node: Node3D, perf: Dictionary) -> RefCounted:
 	var sc := StreetCar.new(node, "", perf)
+	sc.smooth_wheel = false      # (a racer on the AI: the old turn rate its line is tuned on)
 	sc.bounds = slice.operator.bounds
 	sc.ground_at = slice.operator.ground_at
 	sc.obstacles = slice.operator.obstacles

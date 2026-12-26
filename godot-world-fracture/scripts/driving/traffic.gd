@@ -111,6 +111,7 @@ func _spawn(dir: float, z: float) -> Car:
 	CarDetail.dress(node, (cars.size() * 5 + 3) % CarDetail.PALETTE.size())
 	_world.add_child(node)
 	c.sc = StreetCar.new(node, "", { "max_speed": 14.0, "acceleration": 6.0, "steering": 1.1, "braking": 14.0 })
+	c.sc.smooth_wheel = false      # (an AI driver: the old turn rate its lane-holding is tuned on)
 	c.sc.bounds = bounds
 	c.sc.ground_at = ground_at
 	c.sc.obstacles = obstacles
