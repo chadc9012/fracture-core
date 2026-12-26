@@ -68,6 +68,9 @@ const DOORS := [
 	# down to the Underline (Nexus) or the Neon Undercity
 	{ "id": "drain", "label": "STORM DRAIN · THE UNDERLINE", "x": 1.0, "z": -470.0, "color": Color(0.7, 0.85, 0.6), "kind": "stop", "style": "nexus" },
 	{ "id": "drain", "label": "STORM DRAIN · THE NEON UNDERCITY", "x": 1.0, "z": -470.0, "color": Color(1.0, 0.4, 0.85), "kind": "stop", "style": "neon" },
+	# the Emberlands (owner, Dec 26: "Mad Max feel in the desert environment, districts in … Neon City"; wasteland.gd):
+	# the Ember Run convoy out to Neon City's desert edge
+	{ "id": "wasteland", "label": "THE EMBER RUN · THE EMBERLANDS", "x": 1.0, "z": 470.0, "color": Color(1.0, 0.5, 0.15), "kind": "stop", "style": "neon" },
 	{ "id": "metro", "label": "METRO · CENTRAL LINE", "x": 1.0, "z": -118.0, "color": Color(0.3, 0.75, 1.0), "kind": "metro", "style": "any" },
 ]
 var _door_spots: Array = []     # [{id, label, pos}]
