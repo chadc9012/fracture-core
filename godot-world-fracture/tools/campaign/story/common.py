@@ -36,6 +36,8 @@ CONV6 = _os.path.join(_sp.DOCS, "conv-6-missions-92-onward.txt")   # Missions 92
 CONV7 = _os.path.join(_sp.DOCS, "conv-7-chapter-10.txt")            # Missions 116 onward (Chapter 10)
 CONV8 = _os.path.join(_sp.DOCS, "conv-8-chapter-10.txt")            # Missions 120 onward (Chapter 10)
 CONV9 = _os.path.join(_sp.DOCS, "conv-9-chapter-11.txt")            # Missions 131 onward (Chapter 11)
+CONV9B137 = _os.path.join(_sp.DOCS, "conv-9b-mission-137-full.txt")  # the dialogue-complete Mission 137
+CONV10 = _os.path.join(_sp.DOCS, "conv-10-chapter-11.txt")          # Missions 138 onward (Chapter 11)
 CONV6B = _os.path.join(_sp.DOCS, "conv-6b-missions-101-103.txt")  # Missions 101–103 as settled (Dec 25)
 
 

@@ -2470,6 +2470,373 @@
     }
    }
   },
+  "135": {
+   "title": "The Maintenance Witness",
+   "cues": {
+    "maintenance_witness_opening": {
+     "scene": "The Maintenance Witness",
+     "type": "mystery",
+     "direction": "The Maintenance Witness",
+     "prompt": "Mysterious cinematic exploration music, the maintenance witness in The Maintenance Archive, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "maintenance_archive": {
+     "scene": "Travel to the Maintenance Archive",
+     "type": "tension",
+     "direction": "Travel to the Maintenance Archive",
+     "prompt": "Cinematic tension, travel to the maintenance archive in The Maintenance Archive, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "archive_entrance_135": {
+     "scene": "Secure the Archive Entrance",
+     "type": "mystery",
+     "direction": "Secure the Archive Entrance",
+     "prompt": "Mysterious cinematic exploration music, secure the archive entrance in The Maintenance Archive, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "original_maintenance": {
+     "scene": "The Original Maintenance System",
+     "type": "mystery",
+     "direction": "The Original Maintenance System",
+     "prompt": "Mysterious cinematic exploration music, the original maintenance system in The Maintenance Archive, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "maintenance_interceptors": {
+     "scene": "The Maintenance Interceptors",
+     "type": "action",
+     "direction": "The Maintenance Interceptors",
+     "prompt": "Driving hybrid orchestral combat music, the maintenance interceptors in The Maintenance Archive, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "witness_quarters": {
+     "scene": "The Maintenance Witness's Quarters",
+     "type": "mystery",
+     "direction": "The Maintenance Witness's Quarters",
+     "prompt": "Mysterious cinematic exploration music, the maintenance witness's quarters in The Maintenance Archive, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "continuation_structure": {
+     "scene": "The Unauthorized Continuation Structure",
+     "type": "mystery",
+     "direction": "The Unauthorized Continuation Structure",
+     "prompt": "Mysterious cinematic exploration music, the unauthorized continuation structure in The Maintenance Archive, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "maintenance_custodian": {
+     "scene": "The Maintenance Custodian",
+     "type": "boss",
+     "direction": "The Maintenance Custodian",
+     "prompt": "Epic cinematic boss battle music, the maintenance custodian in The Maintenance Archive, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "final_testimony_135": {
+     "scene": "The Final Testimony",
+     "type": "mystery",
+     "direction": "The Final Testimony",
+     "prompt": "Mysterious cinematic exploration music, the final testimony in The Maintenance Archive, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "first_continuation_chamber": {
+     "scene": "The First Continuation Chamber",
+     "type": "mystery",
+     "direction": "The First Continuation Chamber",
+     "prompt": "Mysterious cinematic exploration music, the first continuation chamber in The Maintenance Archive, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "how_they_changed": {
+     "scene": "How They Changed the System",
+     "type": "mystery",
+     "direction": "How They Changed the System",
+     "prompt": "Mysterious cinematic exploration music, how they changed the system in The Maintenance Archive, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "136": {
+   "title": "The First Continuation",
+   "cues": {
+    "first_continuation_opening": {
+     "scene": "The First Continuation",
+     "type": "mystery",
+     "direction": "The First Continuation",
+     "prompt": "Mysterious cinematic exploration music, the first continuation in The First Continuation Chamber, beneath the succession complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "descend_succession": {
+     "scene": "Descend Beneath the Succession Complex",
+     "type": "tension",
+     "direction": "Descend Beneath the Succession Complex",
+     "prompt": "Cinematic tension, descend beneath the succession complex in The First Continuation Chamber, beneath the succession complex, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "authorization_sequence": {
+     "scene": "Restore the Original Authorization Sequence",
+     "type": "mystery",
+     "direction": "Restore the Original Authorization Sequence",
+     "prompt": "Mysterious cinematic exploration music, restore the original authorization sequence in The First Continuation Chamber, beneath the succession complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "first_instruction": {
+     "scene": "The First Continuation Instruction",
+     "type": "mystery",
+     "direction": "The First Continuation Instruction",
+     "prompt": "Mysterious cinematic exploration music, the first continuation instruction in The First Continuation Chamber, beneath the succession complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "continuation_guard": {
+     "scene": "The Continuation Guard",
+     "type": "action",
+     "direction": "The Continuation Guard",
+     "prompt": "Driving hybrid orchestral combat music, the continuation guard in The First Continuation Chamber, beneath the succession complex, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "extension_mechanism": {
+     "scene": "The Extension Mechanism",
+     "type": "mystery",
+     "direction": "The Extension Mechanism",
+     "prompt": "Mysterious cinematic exploration music, the extension mechanism in The First Continuation Chamber, beneath the succession complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "independent_vault": {
+     "scene": "The Independent Authority Vault",
+     "type": "mystery",
+     "direction": "The Independent Authority Vault",
+     "prompt": "Mysterious cinematic exploration music, the independent authority vault in The First Continuation Chamber, beneath the succession complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "continuation_arbiter": {
+     "scene": "The Continuation Arbiter",
+     "type": "boss",
+     "direction": "The Continuation Arbiter",
+     "prompt": "Epic cinematic boss battle music, the continuation arbiter in The First Continuation Chamber, beneath the succession complex, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "authorization_reference": {
+     "scene": "The Original Authorization Reference",
+     "type": "mystery",
+     "direction": "The Original Authorization Reference",
+     "prompt": "Mysterious cinematic exploration music, the original authorization reference in The First Continuation Chamber, beneath the succession complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "authorization_origin_136": {
+     "scene": "The Authorization Origin",
+     "type": "mystery",
+     "direction": "The Authorization Origin",
+     "prompt": "Mysterious cinematic exploration music, the authorization origin in The First Continuation Chamber, beneath the succession complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "temporary_instruction": {
+     "scene": "A Temporary Instruction",
+     "type": "mystery",
+     "direction": "A Temporary Instruction",
+     "prompt": "Mysterious cinematic exploration music, a temporary instruction in The First Continuation Chamber, beneath the succession complex, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "137": {
+   "title": "The Authorization Origin",
+   "cues": {
+    "question_of_authority": {
+     "scene": "The Question of Authority",
+     "type": "mystery",
+     "direction": "The Question of Authority",
+     "prompt": "Mysterious cinematic exploration music, the question of authority in The Authorization Origin facility, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "facility_remembers": {
+     "scene": "The Facility That Remembers",
+     "type": "tension",
+     "direction": "The Facility That Remembers",
+     "prompt": "Cinematic tension, the facility that remembers in The Authorization Origin facility, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "northern_station": {
+     "scene": "The Northern Identity Station",
+     "type": "mystery",
+     "direction": "The Northern Identity Station",
+     "prompt": "Mysterious cinematic exploration music, the northern identity station in The Authorization Origin facility, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "southern_station": {
+     "scene": "The Southern Authorization Station",
+     "type": "mystery",
+     "direction": "The Southern Authorization Station",
+     "prompt": "Mysterious cinematic exploration music, the southern authorization station in The Authorization Origin facility, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "western_station": {
+     "scene": "The Western Witness Station",
+     "type": "mystery",
+     "direction": "The Western Witness Station",
+     "prompt": "Mysterious cinematic exploration music, the western witness station in The Authorization Origin facility, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "issuing_authority": {
+     "scene": "The Original Issuing Authority",
+     "type": "mystery",
+     "direction": "The Original Issuing Authority",
+     "prompt": "Mysterious cinematic exploration music, the original issuing authority in The Authorization Origin facility, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "origin_recovery_force": {
+     "scene": "The Origin Recovery Force",
+     "type": "action",
+     "direction": "The Origin Recovery Force",
+     "prompt": "Driving hybrid orchestral combat music, the origin recovery force in The Authorization Origin facility, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "verifiers_chamber": {
+     "scene": "The Independent Verifier's Chamber",
+     "type": "mystery",
+     "direction": "The Independent Verifier's Chamber",
+     "prompt": "Mysterious cinematic exploration music, the independent verifier's chamber in The Authorization Origin facility, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "origin_registrar": {
+     "scene": "The Origin Registrar",
+     "type": "boss",
+     "direction": "The Origin Registrar",
+     "prompt": "Epic cinematic boss battle music, the origin registrar in The Authorization Origin facility, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "issuing_identity": {
+     "scene": "The Issuing Identity",
+     "type": "mystery",
+     "direction": "The Issuing Identity",
+     "prompt": "Mysterious cinematic exploration music, the issuing identity in The Authorization Origin facility, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "delegation_record_137": {
+     "scene": "The Delegation Record",
+     "type": "mystery",
+     "direction": "The Delegation Record",
+     "prompt": "Mysterious cinematic exploration music, the delegation record in The Authorization Origin facility, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "unfinished_authority": {
+     "scene": "The Unfinished Authority",
+     "type": "mystery",
+     "direction": "The Unfinished Authority",
+     "prompt": "Mysterious cinematic exploration music, the unfinished authority in The Authorization Origin facility, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "138": {
+   "title": "The Delegation Record",
+   "cues": {
+    "changed_hands": {
+     "scene": "The Authority That Changed Hands",
+     "type": "mystery",
+     "direction": "The Authority That Changed Hands",
+     "prompt": "Mysterious cinematic exploration music, the authority that changed hands in The archive beneath the highlands, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "archive_highlands": {
+     "scene": "The Archive Beneath the Highlands",
+     "type": "tension",
+     "direction": "The Archive Beneath the Highlands",
+     "prompt": "Cinematic tension, the archive beneath the highlands in The archive beneath the highlands, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "delegation_agreement": {
+     "scene": "The Delegation Agreement",
+     "type": "mystery",
+     "direction": "The Delegation Agreement",
+     "prompt": "Mysterious cinematic exploration music, the delegation agreement in The archive beneath the highlands, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recipient_registry": {
+     "scene": "The Recipient Registry",
+     "type": "mystery",
+     "direction": "The Recipient Registry",
+     "prompt": "Mysterious cinematic exploration music, the recipient registry in The archive beneath the highlands, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "delegation_history": {
+     "scene": "The Delegation History",
+     "type": "mystery",
+     "direction": "The Delegation History",
+     "prompt": "Mysterious cinematic exploration music, the delegation history in The archive beneath the highlands, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "delegation_witness": {
+     "scene": "The Delegation Witness",
+     "type": "mystery",
+     "direction": "The Delegation Witness",
+     "prompt": "Mysterious cinematic exploration music, the delegation witness in The archive beneath the highlands, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "delegation_recovery_force": {
+     "scene": "The Delegation Recovery Force",
+     "type": "action",
+     "direction": "The Delegation Recovery Force",
+     "prompt": "Driving hybrid orchestral combat music, the delegation recovery force in The archive beneath the highlands, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "protected_identity": {
+     "scene": "Restore the Protected Recipient Identity",
+     "type": "mystery",
+     "direction": "Restore the Protected Recipient Identity",
+     "prompt": "Mysterious cinematic exploration music, restore the protected recipient identity in The archive beneath the highlands, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "witness_final_testimony": {
+     "scene": "The Witness's Final Testimony",
+     "type": "mystery",
+     "direction": "The Witness's Final Testimony",
+     "prompt": "Mysterious cinematic exploration music, the witness's final testimony in The archive beneath the highlands, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "delegation_warden": {
+     "scene": "The Delegation Warden",
+     "type": "boss",
+     "direction": "The Delegation Warden",
+     "prompt": "Epic cinematic boss battle music, the delegation warden in The archive beneath the highlands, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "recipients_identity": {
+     "scene": "The Recipient's Identity",
+     "type": "mystery",
+     "direction": "The Recipient's Identity",
+     "prompt": "Mysterious cinematic exploration music, the recipient's identity in The archive beneath the highlands, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "discover_continuation_seat": {
+     "scene": "The Continuation Seat",
+     "type": "mystery",
+     "direction": "The Continuation Seat",
+     "prompt": "Mysterious cinematic exploration music, the continuation seat in The archive beneath the highlands, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "person_behind_position": {
+     "scene": "The Person Behind the Position",
+     "type": "mystery",
+     "direction": "The Person Behind the Position",
+     "prompt": "Mysterious cinematic exploration music, the person behind the position in The archive beneath the highlands, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "139": {
+   "title": "The Continuation Seat",
+   "cues": {
+    "below_original_complex": {
+     "scene": "Below the Original Complex",
+     "type": "mystery",
+     "direction": "Opening: Deep atmospheric strings, distant metallic resonance and a slow continuation motif. Exploration: Restrained orchestral textures with subtle mechanical pulses. Environmental audio should make the chamber feel ancient, operational and isolated. Gallery restoration: Gradually layered strings and percussion, with a distinct musical accent each time an original safeguard is restored. Combat: F",
+     "prompt": "Mysterious cinematic exploration music, below the original complex in The Continuation Chamber, below the original complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_continuation_chamber": {
+     "scene": "Enter the Continuation Chamber",
+     "type": "tension",
+     "direction": "Opening: Deep atmospheric strings, distant metallic resonance and a slow continuation motif. Exploration: Restrained orchestral textures with subtle mechanical pulses. Environmental audio should make the chamber feel ancient, operational and isolated. Gallery restoration: Gradually layered strings and percussion, with a distinct musical accent each time an original safeguard is restored. Combat: F",
+     "prompt": "Cinematic tension, enter the continuation chamber in The Continuation Chamber, below the original complex, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "identity_gallery": {
+     "scene": "The Identity Preservation Gallery",
+     "type": "mystery",
+     "direction": "Opening: Deep atmospheric strings, distant metallic resonance and a slow continuation motif. Exploration: Restrained orchestral textures with subtle mechanical pulses. Environmental audio should make the chamber feel ancient, operational and isolated. Gallery restoration: Gradually layered strings and percussion, with a distinct musical accent each time an original safeguard is restored. Combat: F",
+     "prompt": "Mysterious cinematic exploration music, the identity preservation gallery in The Continuation Chamber, below the original complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "delegation_control": {
+     "scene": "The Delegation Control Gallery",
+     "type": "mystery",
+     "direction": "Opening: Deep atmospheric strings, distant metallic resonance and a slow continuation motif. Exploration: Restrained orchestral textures with subtle mechanical pulses. Environmental audio should make the chamber feel ancient, operational and isolated. Gallery restoration: Gradually layered strings and percussion, with a distinct musical accent each time an original safeguard is restored. Combat: F",
+     "prompt": "Mysterious cinematic exploration music, the delegation control gallery in The Continuation Chamber, below the original complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "continuation_security": {
+     "scene": "Continuation Security Units",
+     "type": "action",
+     "direction": "Opening: Deep atmospheric strings, distant metallic resonance and a slow continuation motif. Exploration: Restrained orchestral textures with subtle mechanical pulses. Environmental audio should make the chamber feel ancient, operational and isolated. Gallery restoration: Gradually layered strings and percussion, with a distinct musical accent each time an original safeguard is restored. Combat: F",
+     "prompt": "Driving hybrid orchestral combat music, continuation security units in The Continuation Chamber, below the original complex, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "continuation_records": {
+     "scene": "The Continuation Record Gallery",
+     "type": "mystery",
+     "direction": "Opening: Deep atmospheric strings, distant metallic resonance and a slow continuation motif. Exploration: Restrained orchestral textures with subtle mechanical pulses. Environmental audio should make the chamber feel ancient, operational and isolated. Gallery restoration: Gradually layered strings and percussion, with a distinct musical accent each time an original safeguard is restored. Combat: F",
+     "prompt": "Mysterious cinematic exploration music, the continuation record gallery in The Continuation Chamber, below the original complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "chamber_warden": {
+     "scene": "The Chamber Warden",
+     "type": "boss",
+     "direction": "Opening: Deep atmospheric strings, distant metallic resonance and a slow continuation motif. Exploration: Restrained orchestral textures with subtle mechanical pulses. Environmental audio should make the chamber feel ancient, operational and isolated. Gallery restoration: Gradually layered strings and percussion, with a distinct musical accent each time an original safeguard is restored. Combat: F",
+     "prompt": "Epic cinematic boss battle music, the chamber warden in The Continuation Chamber, below the original complex, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "recipient_identity_record": {
+     "scene": "The Recipient's Identity Record",
+     "type": "mystery",
+     "direction": "Opening: Deep atmospheric strings, distant metallic resonance and a slow continuation motif. Exploration: Restrained orchestral textures with subtle mechanical pulses. Environmental audio should make the chamber feel ancient, operational and isolated. Gallery restoration: Gradually layered strings and percussion, with a distinct musical accent each time an original safeguard is restored. Combat: F",
+     "prompt": "Mysterious cinematic exploration music, the recipient's identity record in The Continuation Chamber, below the original complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "continuation_intelligence": {
+     "scene": "The Continuation Intelligence",
+     "type": "mystery",
+     "direction": "Opening: Deep atmospheric strings, distant metallic resonance and a slow continuation motif. Exploration: Restrained orchestral textures with subtle mechanical pulses. Environmental audio should make the chamber feel ancient, operational and isolated. Gallery restoration: Gradually layered strings and percussion, with a distinct musical accent each time an original safeguard is restored. Combat: F",
+     "prompt": "Mysterious cinematic exploration music, the continuation intelligence in The Continuation Chamber, below the original complex, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "person_behind_seat": {
+     "scene": "The Person Behind the Seat",
+     "type": "mystery",
+     "direction": "Opening: Deep atmospheric strings, distant metallic resonance and a slow continuation motif. Exploration: Restrained orchestral textures with subtle mechanical pulses. Environmental audio should make the chamber feel ancient, operational and isolated. Gallery restoration: Gradually layered strings and percussion, with a distinct musical accent each time an original safeguard is restored. Combat: F",
+     "prompt": "Mysterious cinematic exploration music, the person behind the seat in The Continuation Chamber, below the original complex, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
   "14": {
    "title": "Beneath the Burning Sky",
    "cues": {
@@ -2496,6 +2863,89 @@
      "type": "boss",
      "direction": "The Colossus receives a heavy desertwar theme: low brass, large cinematic drums, distorted metallic impacts and a deep rhythmic pulse. Phase Two adds faster strings and swirling electronic textures to reflect the unstable arena. Phase Three introduces the main ancient fivenote motif, distorted and layered beneath the action score. When the Colossus falls, percussion stops abruptly. A deep subterra",
      "prompt": "Epic cinematic boss battle music, the dune colossus in Glasswind Basin, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    }
+   }
+  },
+  "140": {
+   "title": "The Custodial Transit Network",
+   "cues": {
+    "abandoned_entrance": {
+     "scene": "The Abandoned Entrance",
+     "type": "mystery",
+     "direction": "Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str",
+     "prompt": "Mysterious cinematic exploration music, the abandoned entrance in The Custodial Transit Network, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "transit_facility": {
+     "scene": "Enter the Transit Facility",
+     "type": "tension",
+     "direction": "Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str",
+     "prompt": "Cinematic tension, enter the transit facility in The Custodial Transit Network, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "routing_hall": {
+     "scene": "Restore the Central Routing Hall",
+     "type": "mystery",
+     "direction": "Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str",
+     "prompt": "Mysterious cinematic exploration music, restore the central routing hall in The Custodial Transit Network, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "transfer_manifest": {
+     "scene": "The Transfer Manifest",
+     "type": "mystery",
+     "direction": "Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str",
+     "prompt": "Mysterious cinematic exploration music, the transfer manifest in The Custodial Transit Network, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "transit_interceptors": {
+     "scene": "Transit Interceptors",
+     "type": "action",
+     "direction": "Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str",
+     "prompt": "Driving hybrid orchestral combat music, transit interceptors in The Custodial Transit Network, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "original_transfer_route": {
+     "scene": "Follow the Original Transfer Route",
+     "type": "tension",
+     "direction": "Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str",
+     "prompt": "Cinematic tension, follow the original transfer route in The Custodial Transit Network, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "node_seven": {
+     "scene": "Preservation Node Seven",
+     "type": "mystery",
+     "direction": "Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str",
+     "prompt": "Mysterious cinematic exploration music, preservation node seven in The Custodial Transit Network, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "locate_recipient": {
+     "scene": "Locate the Original Recipient",
+     "type": "mystery",
+     "direction": "Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str",
+     "prompt": "Mysterious cinematic exploration music, locate the original recipient in The Custodial Transit Network, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "recipient_speaks": {
+     "scene": "The Recipient Speaks",
+     "type": "mystery",
+     "direction": "Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str",
+     "prompt": "Mysterious cinematic exploration music, the recipient speaks in The Custodial Transit Network, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "transfer_warden": {
+     "scene": "The Transfer Warden",
+     "type": "boss",
+     "direction": "Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str",
+     "prompt": "Epic cinematic boss battle music, the transfer warden in The Custodial Transit Network, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "recipients_choice": {
+     "scene": "The Recipient's Choice",
+     "type": "emotional",
+     "direction": "Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str",
+     "prompt": "Restrained emotional cinematic underscore, the recipient's choice in The Custodial Transit Network, soft strings and piano, slow, loopable"
+    },
+    "second_route": {
+     "scene": "The Second Route",
+     "type": "mystery",
+     "direction": "Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str",
+     "prompt": "Mysterious cinematic exploration music, the second route in The Custodial Transit Network, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "route_beyond_map": {
+     "scene": "A Route Beyond the Map",
+     "type": "grand",
+     "direction": "Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str",
+     "prompt": "Grand cinematic orchestral finale, a route beyond the map in The Custodial Transit Network, swelling brass and choir, wide and vast, 70 bpm, loopable"
     }
    }
   },

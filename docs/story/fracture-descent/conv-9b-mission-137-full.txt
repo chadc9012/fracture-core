@@ -1,0 +1,1138 @@
+Title: owner's ChatGPT conversation "Expand storyline integration (9)", the answer to "Add full dialogue throughout Mission 137" (the dialogue-complete Mission 137), verbatim
+URL: https://chatgpt.com/c/6b2efe5b-348c-83ea-bec3-cc6dfb7908b6
+---
+=====ROLE:assistant
+I'll expand Mission 137 into a dialogue-complete production draft, preserving its existing story revelations and continuity. This version includes conversations during traversal, every major objective, optional discoveries, combat callouts, the full boss encounter, and the ending cinematic.
+
+# WORLD FRACTURE
+## CHAPTER 11 — BEYOND THE MANDATE
+### MISSION 137 — THE AUTHORIZATION ORIGIN
+
+<WritingBlock id="73926" variant="document"># WORLD FRACTURE
+# CHAPTER 11 — BEYOND THE MANDATE
+
+# MISSION 137 — THE AUTHORIZATION ORIGIN
+
+**Mission type:** Main Story / Investigation / Exploration / Tactical Combat / Boss Encounter
+
+**Location:** The Authorization Origin, western continental interior
+
+**Duration:** 50–65 minutes
+
+**Players:** 1–3
+
+**Mission unlock:** Completion of Mission 136 — The First Continuation
+
+**Primary characters:**
+- Operator
+- NOVA
+- Aren Voss
+- Sera Nahl
+- Maelin
+- Last Unnamed
+- Independent Verifier
+- Origin Registrar
+
+---
+
+## 1. OPENING CINEMATIC — THE QUESTION OF AUTHORITY
+
+**Location:** Dominion Research Center
+
+The recovered First Continuation Chamber records are projected above a holographic table.
+
+NOVA displays two authorization signatures.
+
+One belongs to the original temporary continuation instruction. The other belongs to the later extension.
+
+**NOVA:** The original authorization and the extension share a common registration structure.
+
+**Aren:** So the extension came from the original authority?
+
+**NOVA:** It inherited characteristics of the original authorization. That does not establish that the original issuer personally created it.
+
+**Sera:** Someone could have used their authority without their knowledge.
+
+**Maelin:** Or the original issuer could have delegated it.
+
+**Operator:** Do we know which?
+
+**NOVA:** No. The identity record is incomplete.
+
+The Last Unnamed approaches the table.
+
+**Last Unnamed:** This is why the original agreement separated issuing authority from independent verification.
+
+**Operator:** Explain.
+
+**Last Unnamed:** The person who creates an instruction cannot be the only person who determines whether it remains valid.
+
+**Aren:** Then someone found a way around that safeguard.
+
+**Last Unnamed:** That is what the evidence suggests.
+
+**Sera:** What happens if we discover the original issuer authorized the extension?
+
+**Last Unnamed:** Then we examine the scope of that authorization. Consent to one instruction is not consent to every future modification.
+
+**Operator:** And if someone stole the authority?
+
+**Last Unnamed:** Then we identify who did it and how.
+
+NOVA displays a remote terrestrial location.
+
+**NOVA:** The Authorization Origin is an independent registration facility. Its surviving records may contain the original issuing identity and the extension signature.
+
+**Operator:** Prepare the route.
+
+**Last Unnamed:** One more thing. Do not allow the investigation to become another authority system. We are here to recover the truth, not decide the outcome before we have it.
+
+**Operator:** Understood.
+
+**MISSION OBJECTIVE: Reach the Authorization Origin.**
+
+**Music:** Restrained piano, atmospheric strings and low electronic pulses. The six-note ancient theme plays underneath an unresolved authorization melody.
+
+---
+
+## 2. ARRIVAL — THE FACILITY THAT REMEMBERS
+
+**Location:** Western continental interior
+
+The Operator arrives in a remote rocky basin. Enormous observation towers rise from the surrounding cliffs. A circular structure is partially buried beneath the ground.
+
+The facility entrance has been forced open.
+
+**Aren:** That's the entrance?
+
+**NOVA:** The visible structure is only the outer registration station. The main facility is underground.
+
+**Sera:** Someone got here before us.
+
+**Operator:** How recently?
+
+**NOVA:** The latest access event occurred within the last several hours.
+
+**Aren:** What did they take?
+
+**NOVA:** The entrance logs show attempted extraction of two protected records. The extraction was unsuccessful.
+
+**Sera:** They know exactly what we're looking for.
+
+**Operator:** Then we don't waste time.
+
+### Optional environmental dialogue
+
+The Operator approaches a damaged observation tower.
+
+**Aren:** These towers are connected to the registration network.
+
+**NOVA:** Correct. They monitored access to the facility but were not authorized to approve or reject historical instructions.
+
+**Sera:** Even the security system had limits.
+
+**NOVA:** Every original facility function appears to have had defined limits.
+
+**Operator:** Until someone changed them.
+
+**NOVA:** That remains the central question.
+
+**MISSION OBJECTIVE: Investigate the outer verification stations.**
+
+---
+
+## 3. RESTORE THE THREE VERIFICATION STATIONS
+
+The central entrance is locked behind three independent verification stations.
+
+The stations can be restored in any order.
+
+### OBJECTIVE A — THE NORTHERN IDENTITY STATION
+
+**Objective:** Restore the original issuing identity registry.
+
+The Operator enters a damaged station. Several registration terminals are offline.
+
+Hostile reconnaissance units are searching the area.
+
+**NOVA:** The northern station records the identity associated with the original issuing instruction.
+
+**Operator:** Can we access it?
+
+**NOVA:** Not until the registration terminal is restored.
+
+**Aren:** There are power conduits along the upper platform.
+
+**Sera:** I'll cover the lower entrance. You two restore the terminal.
+
+**Operator:** NOVA, guide us.
+
+**NOVA:** Three power connections are required. The first is beneath the collapsed walkway. The second is behind the security barrier. The third remains connected to the original registration system.
+
+The Operator restores the first conduit.
+
+**NOVA:** First connection restored.
+
+The second conduit activates.
+
+**Aren:** This system is older than the Dominion's current infrastructure.
+
+**Sera:** Then why does it still work?
+
+**NOVA:** Its original maintenance network was independent of the Dominion.
+
+**Operator:** Third connection.
+
+The final conduit is restored.
+
+**NOVA:** Identity registry operational.
+
+A group of hostile units enters the chamber.
+
+**Sera:** Company! They're trying to reach the terminal.
+
+**Operator:** Keep them away from it!
+
+**Combat callouts:**
+
+- **Sera:** Two incoming from the upper platform!
+- **Aren:** Suppression unit on the right!
+- **NOVA:** Enemy interference detected. Registration integrity at risk.
+- **Sera:** Terminal is taking fire!
+- **Operator:** Clear the station!
+- **NOVA:** Northern verification restored.
+
+The terminal reveals a partial original identity signature.
+
+**Aren:** That's the original issuing authority?
+
+**NOVA:** It is the signature associated with the instruction. The personal identity remains incomplete.
+
+**Operator:** Preserve it.
+
+**NOVA:** Record preserved.
+
+**OBJECTIVE COMPLETE: Restore the northern identity station.**
+
+### OBJECTIVE B — THE SOUTHERN AUTHORIZATION STATION
+
+**Objective:** Recover the historical authorization record.
+
+The southern entrance leads into a collapsed registration tunnel.
+
+Water runs through the lower passage. A damaged terminal is visible behind a mechanical barrier.
+
+**Sera:** This place is practically falling apart.
+
+**Aren:** The archive is still functioning. The structure is what's failing.
+
+**NOVA:** The authorization record is protected by an independent data enclosure.
+
+**Operator:** How do we reach it?
+
+**NOVA:** Restore the tunnel lift and redirect the pressure system.
+
+The Operator activates the first mechanism.
+
+**Aren:** Lift is moving.
+
+**Sera:** Not for long. Something is moving below us.
+
+Hostile units emerge from the flooded tunnel.
+
+**Sera:** Contact! Lower passage!
+
+**Operator:** Hold the platform!
+
+**NOVA:** The pressure system is destabilizing. Complete the restoration before the chamber floods.
+
+The Operator restores the pressure valves.
+
+**NOVA:** Pressure stabilized. The lift is available.
+
+The team descends.
+
+**Aren:** I found the enclosure.
+
+**Operator:** Open it.
+
+**NOVA:** Authorization required. The original system is requesting an independent verification key.
+
+**Sera:** We have the first station's signature.
+
+**NOVA:** Correct. Applying the signature.
+
+The enclosure opens.
+
+**NOVA:** Authorization record recovered.
+
+**Aren:** What does it show?
+
+**NOVA:** The original instruction was approved for a limited operational period. A later extension was registered under a derived authorization signature.
+
+**Operator:** Keep both records.
+
+**NOVA:** Both preserved.
+
+**OBJECTIVE COMPLETE: Recover the southern authorization record.**
+
+### OBJECTIVE C — THE WESTERN WITNESS STATION
+
+**Objective:** Restore independent verification.
+
+The western station is heavily damaged. Enemy suppression devices have been attached to its communication equipment.
+
+**Maelin:** This station is important.
+
+**Operator:** Why?
+
+**Maelin:** It verifies whether the person issuing an instruction had the authority to do so. Without it, the other records tell us what happened but not whether it was legitimate.
+
+**Sera:** Then the attackers have a reason to destroy it.
+
+**NOVA:** Three suppression devices are active.
+
+**Operator:** Remove them.
+
+The Operator disables the first device.
+
+**NOVA:** One suppression device disabled.
+
+A second device begins transmitting.
+
+**Aren:** It's trying to overwrite the witness connection!
+
+**Operator:** Interrupt it!
+
+The second device is destroyed.
+
+**NOVA:** Two disabled. The third is transmitting directly into the registration terminal.
+
+**Sera:** I'll take the terminal. You handle the device.
+
+The final suppression device is destroyed.
+
+**NOVA:** Independent verification restored.
+
+A preserved message appears.
+
+**Maelin:** That's the verifier's registration code.
+
+**Operator:** We have access?
+
+**NOVA:** Yes. The central archive is now available.
+
+**OBJECTIVE COMPLETE: Restore the western witness station.**
+
+**Music:** Atmospheric electronic textures build into orchestral percussion as all three stations reconnect.
+
+---
+
+## 4. THE ORIGINAL ISSUING AUTHORITY
+
+**Location:** Central Identity Registry
+
+The Operator enters a circular chamber containing an enormous holographic registration structure.
+
+The original continuation instruction appears.
+
+**NOVA:** Reconstructing the first registered authorization.
+
+A historical recording begins.
+
+**Administrative Recorder:** Approved maintenance operations require temporary continuation.
+
+**Original Issuing Authority:** Continue the approved operations until independent review is completed.
+
+**Administrative Recorder:** Operational expiration required?
+
+**Original Issuing Authority:** Required.
+
+**Administrative Recorder:** Independent verification required?
+
+**Original Issuing Authority:** Required.
+
+**Administrative Recorder:** Permanent governing authority granted?
+
+**Original Issuing Authority:** No.
+
+The recording pauses.
+
+**Sera:** That's clear enough.
+
+**Aren:** They explicitly rejected permanent authority.
+
+**Maelin:** And required independent review.
+
+**Operator:** Who issued it?
+
+NOVA scans the identity field.
+
+**NOVA:** The personal identity is incomplete. The historical authorization signature is partially preserved.
+
+**Operator:** Can we recover the missing portion?
+
+**NOVA:** The signature is linked to a separate extension record. We must compare the two.
+
+**Sera:** So the next chamber.
+
+**NOVA:** Correct.
+
+**Optional dialogue after inspecting the original instruction:**
+
+**Aren:** It sounds reasonable. Keep maintenance running while everyone reviews the situation.
+
+**Sera:** Temporary decisions have a way of becoming permanent when nobody is watching.
+
+**Maelin:** That's why the review condition existed.
+
+**Operator:** We need to find who removed it.
+
+---
+
+## 5. THE EXTENSION AUTHORITY
+
+**Location:** Secondary Authorization Registry
+
+A second holographic chamber reconstructs the later extension.
+
+**Administrative Recorder:** The approved continuation period has expired.
+
+**Extension Authority:** Continue operation.
+
+**Administrative Recorder:** Independent verification remains incomplete.
+
+**Extension Authority:** Continue operation.
+
+**Administrative Recorder:** Authorization identity required.
+
+**Extension Authority:** Preserve the active designation.
+
+**Administrative Recorder:** The designation cannot substitute for authorization.
+
+The recording terminates.
+
+**Sera:** They were warned.
+
+**Aren:** The system explicitly said the designation wasn't enough.
+
+**Operator:** And the instruction continued anyway.
+
+**NOVA:** The extension was accepted despite the missing verification.
+
+**Maelin:** Was that because someone bypassed the safeguards?
+
+**NOVA:** That is one possibility. The record does not establish how the acceptance occurred.
+
+NOVA compares the two authorization signatures.
+
+**NOVA:** The signatures are not identical.
+
+**Aren:** Different people?
+
+**NOVA:** That conclusion would be premature. The extension contains an additional authorization layer.
+
+**Sera:** Someone could have inherited the original authority.
+
+**Maelin:** Or someone could have copied it.
+
+**Operator:** We need proof before deciding.
+
+**NOVA:** Agreed.
+
+**MISSION OBJECTIVE: Recover the extension authority record.**
+
+---
+
+## 6. COMBAT ENCOUNTER — THE ORIGIN RECOVERY FORCE
+
+A warning activates throughout the facility.
+
+**NOVA:** Multiple hostile signatures detected. They are approaching the central registry.
+
+**Sera:** Here we go again.
+
+**Aren:** They're moving toward both records.
+
+**Operator:** We defend the archive. Nobody gets near those terminals.
+
+### Enemy types
+
+- Redaction Commanders
+- Origin Recovery Specialists
+- Suppression Engineers
+- Heavy Null Guards
+- Authorization Interceptors
+- Autonomous Erasure Units
+
+### Combat sequence
+
+**NOVA:** Enemy forces are separating into two groups. One is targeting the original issuing record. The other is targeting the extension record.
+
+**Sera:** I'll cover the issuing record.
+
+**Aren:** I'll handle the extension terminal.
+
+**Operator:** I'll intercept the main force.
+
+The first wave enters.
+
+**Sera:** Suppression Engineers! They're deploying devices near the terminal!
+
+**Aren:** I've got two recovery specialists pushing through the east corridor!
+
+**NOVA:** Suppression devices are interfering with the archive's protective systems.
+
+**Operator:** Destroy those devices!
+
+The Operator disables the first suppression device.
+
+**NOVA:** Protective system partially restored.
+
+A heavy Null Guard enters.
+
+**Aren:** Heavy unit approaching the extension terminal!
+
+**Sera:** It's carrying an erasure charge!
+
+**Operator:** Stop it!
+
+The heavy unit is defeated.
+
+The Redaction Commander enters the chamber.
+
+**Redaction Commander:** The issuing identity is to be preserved. The extension record is to be removed.
+
+**Operator:** Why protect one and destroy the other?
+
+**Redaction Commander:** The original instruction remains valid.
+
+**Sera:** Nobody is disputing that!
+
+**Redaction Commander:** The extension is operationally necessary.
+
+**Operator:** Necessary according to whom?
+
+**Redaction Commander:** You are not authorized to receive that information.
+
+**Operator:** Then you have no authority to demand we stop investigating.
+
+The commander attacks.
+
+After the commander is defeated, the Operator recovers the command terminal.
+
+**NOVA:** Their orders distinguish between the original instruction and its extension.
+
+**Aren:** Even they know they're different.
+
+**NOVA:** Their orders recognize the distinction. Their understanding cannot be established.
+
+**Sera:** They came here specifically to erase the extension record.
+
+**Maelin:** Which means someone considers it dangerous.
+
+**Operator:** Preserve everything.
+
+**NOVA:** All surviving records secured.
+
+**Music:** Aggressive orchestral combat with heavy percussion, rapid strings, distorted electronic bass and the ancient witness motif underneath.
+
+---
+
+## 7. THE INDEPENDENT VERIFIER'S CHAMBER
+
+The team enters a private archive.
+
+A recording activates automatically.
+
+**Independent Verifier:** The original continuation instruction was properly limited. The extension is not supported by the surviving authorization record.
+
+**Operator:** Did you identify the person responsible?
+
+**Independent Verifier:** I identified an authorization reference. I could not establish the identity behind it.
+
+**Sera:** Why not?
+
+**Independent Verifier:** The identity record was removed from the registration system.
+
+**Aren:** Before you started investigating?
+
+**Independent Verifier:** No. During my investigation.
+
+**Operator:** Someone knew you were getting close.
+
+**Independent Verifier:** Someone knew what I was investigating. I cannot establish who.
+
+**NOVA:** Recording integrity is high. No evidence of direct alteration has been detected.
+
+**Maelin:** Continue.
+
+**Independent Verifier:** I requested access to the original identity vault. My request was accepted.
+
+A pause.
+
+**Independent Verifier:** Then it was revoked.
+
+**Sera:** By the same authority?
+
+**Independent Verifier:** I do not know.
+
+**Operator:** Did you challenge the revocation?
+
+**Independent Verifier:** Yes.
+
+**Operator:** What happened?
+
+**Independent Verifier:** My ability to submit further verification requests was suspended.
+
+**Aren:** They removed your access without disproving your findings.
+
+**Independent Verifier:** Correct.
+
+**Maelin:** What did you discover before the suspension?
+
+**Independent Verifier:** The authorization identity was not destroyed. It was separated from the instruction and transferred to a protected identity structure.
+
+**Sera:** Why preserve the identity but hide it?
+
+**Independent Verifier:** I could not establish the reason.
+
+**Operator:** Did you find where it went?
+
+**Independent Verifier:** The identity structure remained within this facility. Access was blocked by the Origin Registrar.
+
+The recording ends.
+
+**NOVA:** The Registrar is still active.
+
+**Operator:** Then we deal with it.
+
+---
+
+## 8. DISCOVER THE IDENTITY SEPARATION
+
+The Operator enters a lower chamber.
+
+Two holographic records appear side by side.
+
+The first contains the original instruction.
+
+The second contains the issuing identity.
+
+They are separated by an inaccessible verification barrier.
+
+**Aren:** They split the identity from the instruction.
+
+**NOVA:** Correct. The instruction remained operational while its original identity reference was stored separately.
+
+**Sera:** That's convenient.
+
+**Maelin:** It means people could continue using the instruction without being able to verify who issued it.
+
+**Operator:** Can we reconnect them?
+
+**NOVA:** Not while the Origin Registrar's access restrictions remain active.
+
+A warning flashes.
+
+**NOVA:** The Registrar is activating.
+
+**Aren:** Is it hostile?
+
+**NOVA:** Its original purpose was independent registration and identity verification. Its current access rules conflict with our investigation.
+
+**Operator:** Then we'll restore its original purpose.
+
+**Music:** Low strings, deep mechanical percussion and a rising orchestral tension.
+
+---
+
+## 9. BOSS ENCOUNTER — ORIGIN REGISTRAR
+
+**Boss identity:** Independent historical registration intelligence.
+
+**Original purpose:** Preserve authorization identities and verify the legitimacy of historical records.
+
+**Current condition:** Conflicting access permissions and unauthorized command interference.
+
+The Origin Registrar rises from the central floor.
+
+Its mechanical frame is surrounded by rotating registration rings and suspended memory structures.
+
+### BOSS INTRODUCTION
+
+**Origin Registrar:** Historical identity access denied.
+
+**NOVA:** Independent registration intelligence detected.
+
+**Operator:** We need the original issuing identity.
+
+**Origin Registrar:** Authorization conflict detected.
+
+**Operator:** We're restoring the original record.
+
+**Origin Registrar:** Restoration request conflicts with current access restrictions.
+
+**Sera:** Who issued those restrictions?
+
+**Origin Registrar:** Identity unavailable.
+
+**Aren:** Of course it is.
+
+**NOVA:** External command interference is affecting its decisions.
+
+**Operator:** Can we separate the interference from its original intelligence?
+
+**NOVA:** Yes. We must disable the external command modules.
+
+**Origin Registrar:** Unauthorized access detected. Defensive response authorized.
+
+### PHASE 1 — IDENTITY VERIFICATION
+
+The Registrar activates rotating blades and energy barriers.
+
+**NOVA:** Three unauthorized access modules are controlling its defensive systems.
+
+**Operator:** Mark them.
+
+**NOVA:** First module identified on the left registration ring.
+
+The Operator attacks.
+
+**Sera:** Watch the rotating blades!
+
+**Aren:** Energy barrier is forming behind you!
+
+**NOVA:** The first module is exposed. Continue attacking.
+
+The first module is destroyed.
+
+**NOVA:** One module disabled.
+
+The Registrar changes direction and launches a sweeping energy attack.
+
+**Sera:** Move! It's sweeping the chamber!
+
+**Operator:** Keep moving!
+
+The second module appears.
+
+**NOVA:** Second module exposed on the upper registration structure.
+
+**Aren:** I can see it!
+
+**Sera:** Then take it out!
+
+The second module is destroyed.
+
+The Registrar staggers.
+
+**Origin Registrar:** Registration integrity compromised.
+
+**NOVA:** Its original verification functions are attempting to regain control.
+
+The final module activates.
+
+**Operator:** Where?
+
+**NOVA:** Beneath the central ring.
+
+The Operator destroys the third module.
+
+**Origin Registrar:** External command conflict persists.
+
+**Music:** Heavy orchestral percussion, low strings, mechanical electronic textures and restrained brass.
+
+### PHASE 2 — THE DIVIDED IDENTITY
+
+The Registrar splits the chamber into three verification sectors.
+
+**NOVA:** It is separating the identity record into three components.
+
+**Aren:** Why?
+
+**NOVA:** The external command is attempting to prevent complete reconstruction.
+
+**Sera:** Then we retrieve all three before it can erase them.
+
+**Operator:** Assign the sectors.
+
+**NOVA:** First component: western platform. Second: central terminal. Third: moving registration platform.
+
+**Aren:** I'll take the central terminal.
+
+**Sera:** I'll cover the western platform.
+
+**Operator:** I'll recover the moving component.
+
+The Registrar activates suppression fields.
+
+**NOVA:** Registration integrity is declining. Avoid remaining inside the suppression fields.
+
+**Sera:** Western component recovered!
+
+**Aren:** Central component secured!
+
+The moving platform begins descending.
+
+**Operator:** The third component is moving!
+
+**NOVA:** The platform will reach the lower chamber shortly. Intercept it.
+
+The Operator reaches the platform and retrieves the final component.
+
+**NOVA:** All three components recovered.
+
+The Registrar attacks with a large area shockwave.
+
+**Aren:** Get away from the center!
+
+**Sera:** The chamber's collapsing!
+
+**NOVA:** Emergency structural supports are active. The chamber remains stable.
+
+The Registrar becomes vulnerable.
+
+**NOVA:** Two components are synchronized. Its defensive barrier is weakening.
+
+**Operator:** Keep attacking!
+
+The boss takes damage.
+
+**Origin Registrar:** Identity reconstruction prohibited.
+
+**Sera:** Not anymore.
+
+**Music:** Three interlocking rhythmic patterns, accelerating strings and rising electronic tension. The music changes as each identity component is restored.
+
+### PHASE 3 — RESTORE THE IDENTITY RECORD
+
+The Registrar's original intelligence briefly regains control.
+
+**Origin Registrar:** Independent verification restored.
+
+**Operator:** Preserve the identity.
+
+**Origin Registrar:** Identity preservation authorized. External command remains active.
+
+**NOVA:** We must activate three independent verification mechanisms.
+
+**Aren:** Where are they?
+
+**NOVA:** One beneath each registration ring.
+
+**Sera:** I'll activate the eastern mechanism.
+
+**Aren:** I'll take the northern one.
+
+**Operator:** I'll handle the central mechanism.
+
+The Operator activates the first mechanism.
+
+**NOVA:** First verification mechanism active.
+
+The Registrar begins a heavy ground attack.
+
+**Sera:** It's charging another strike!
+
+**Operator:** Move!
+
+Aren activates the second mechanism.
+
+**Aren:** Second mechanism is online!
+
+**NOVA:** Two mechanisms active. The external command structure is exposed.
+
+The Operator reaches the final mechanism.
+
+**Origin Registrar:** External authority conflict. Verification incomplete.
+
+**Operator:** Not for much longer.
+
+The final mechanism activates.
+
+**NOVA:** All three mechanisms synchronized. External command module exposed.
+
+The Operator destroys the module.
+
+The Registrar collapses.
+
+**Origin Registrar:** External command removed.
+
+A pause.
+
+**Origin Registrar:** Historical identity reconstruction permitted.
+
+**Sera:** Is it safe?
+
+**NOVA:** Its original registration intelligence is functioning normally.
+
+**Aren:** Then let's finish what we came here for.
+
+The Registrar lowers its central memory structure.
+
+**Origin Registrar:** Identity preservation directive restored.
+
+**Music:** The six-note witness theme returns in a full orchestral arrangement. The authorization motif resolves into a quieter, incomplete phrase.
+
+---
+
+## 10. RECOVER THE ISSUING IDENTITY
+
+The Operator approaches the central memory structure.
+
+The original identity record reconnects with the continuation instruction.
+
+**NOVA:** Reconstructing original issuing authority.
+
+A name field appears, but most of its contents remain damaged.
+
+**Aren:** That's all we get?
+
+**NOVA:** The identity signature is intact. The personal name is not.
+
+**Sera:** Can we identify the historical position?
+
+**NOVA:** Yes.
+
+The reconstructed record displays:
+
+**Name:** Incomplete
+
+**Historical position:** Temporary operational authority
+
+**Instruction:** Approved maintenance continuation
+
+**Original scope:** Limited
+
+**Permanent authority:** Not granted
+
+**Identity signature:** Recovered
+
+**Operator:** Compare it with the extension.
+
+NOVA runs the comparison.
+
+**NOVA:** The signatures share a common authorization origin.
+
+**Aren:** Same person?
+
+**NOVA:** Not necessarily. The extension was issued through a derived authorization signature.
+
+**Sera:** Someone inherited the original authority.
+
+**Maelin:** Or copied its legitimacy.
+
+**Operator:** Can the Registrar tell us which?
+
+**NOVA:** The Registrar can verify the signature relationship. It cannot establish the identity behind the derived signature without the delegation record.
+
+**Aren:** So the original issuer could have known nothing about the extension.
+
+**NOVA:** Correct.
+
+**Sera:** Or they could have approved a limited delegation that was later abused.
+
+**NOVA:** Also possible.
+
+**Operator:** We don't make assumptions. Recover the next record.
+
+---
+
+## 11. THE RESPONSIBILITY RECORD
+
+A protected recording becomes available.
+
+The original issuing authority appears.
+
+**Original Issuing Authority:** The continuation instruction is limited to approved maintenance operations.
+
+**Administrative Recorder:** What happens if independent review cannot be completed?
+
+**Original Issuing Authority:** The instruction must be reviewed by another legitimate authority.
+
+**Administrative Recorder:** And if no authority is available?
+
+**Original Issuing Authority:** That does not grant the instruction permanent validity.
+
+**Administrative Recorder:** What if the maintenance network cannot be interrupted?
+
+**Original Issuing Authority:** The network must preserve its operational limits. Maintenance cannot become governing authority.
+
+The recording ends.
+
+**Aren:** They anticipated the exact problem we're dealing with.
+
+**Sera:** They knew the network could outlive the original instruction.
+
+**Maelin:** That's why they separated maintenance from governance.
+
+**Operator:** Did the original issuer authorize anyone to extend the instruction?
+
+**NOVA:** The recovered record does not answer that question.
+
+**Sera:** Then the missing delegation record matters more than ever.
+
+A final historical reference appears.
+
+**THE DELEGATION RECORD**
+
+**NOVA:** This archive may identify how authorization characteristics were transferred.
+
+**Aren:** Not just who inherited the authority. How they inherited it.
+
+**NOVA:** Correct.
+
+**Operator:** Then that's where we're going.
+
+---
+
+## 12. FINAL DISCOVERY — THE DELEGATION RECORD
+
+The Origin Registrar projects a historical route through the original registration network.
+
+A separate terrestrial facility appears.
+
+**NOVA:** The Delegation Record is stored in an independent archive. Its registration structure is separate from the Authorization Origin.
+
+**Sera:** Another facility outside the Dominion?
+
+**NOVA:** Yes.
+
+**Maelin:** Could the delegation have been legitimate?
+
+**NOVA:** The current evidence cannot establish that.
+
+**Operator:** What do we know?
+
+**NOVA:** The original authority was limited. The extension inherited part of its signature. The method and legitimacy of that inheritance remain unknown.
+
+**Aren:** And if the delegation was legitimate?
+
+**Operator:** Then we find out where it exceeded its limits.
+
+**Sera:** And if it wasn't?
+
+**Operator:** Then we find out who created it.
+
+The Origin Registrar speaks again.
+
+**Origin Registrar:** Historical identity preserved.
+
+**Operator:** Keep it that way.
+
+**Origin Registrar:** Preservation directive accepted.
+
+---
+
+## 13. FINAL CINEMATIC — THE UNFINISHED AUTHORITY
+
+**Location:** Outside the Authorization Origin
+
+The Operator exits the facility with Aren and Sera.
+
+The Last Unnamed appears through a remote communication channel.
+
+**Last Unnamed:** What did you find?
+
+**Operator:** The original instruction was limited. Someone extended it using a derived authorization signature.
+
+**Last Unnamed:** And the original issuer?
+
+**Operator:** We recovered the identity signature, but not the complete name. We don't know whether they authorized the extension.
+
+**Last Unnamed:** Then do not accuse them until the evidence supports it.
+
+**Sera:** We need to know who inherited their authority.
+
+**Last Unnamed:** And whether that inheritance was legitimate.
+
+**Aren:** What happens if the original issuer approved the delegation?
+
+**Last Unnamed:** We examine what they actually approved. Delegating a limited responsibility does not automatically authorize permanent control.
+
+**Operator:** What if the delegation was never legitimate?
+
+**Last Unnamed:** Then someone used an authority they did not possess.
+
+**NOVA:** The Delegation Record may establish how the derived signature was created.
+
+**Sera:** We finally have a way to trace the authority instead of chasing its effects.
+
+**Aren:** What happens if we find the person who extended it?
+
+**Operator:** We ask them why.
+
+**Last Unnamed:** And if they refuse to answer?
+
+**Operator:** Then the records will answer for them.
+
+The communication ends.
+
+NOVA projects the next terrestrial location.
+
+**NOVA:** The Delegation Record remains accessible. No external travel is required.
+
+**Operator:** Prepare the route.
+
+The Operator looks back at the Authorization Origin.
+
+Its registration towers illuminate one by one.
+
+**NOVA:** Historical identity preservation confirmed.
+
+**Sera:** At least one piece of the truth is safe now.
+
+**Aren:** For how long?
+
+**Operator:** Long enough for us to finish this.
+
+The camera rises above the facility, revealing the enormous mountain basin.
+
+The six-note witness theme plays, followed by the unresolved delegation motif.
+
+**FADE TO BLACK.**
+
+---
+
+## 14. MISSION REWARDS
+
+- Mission 138 unlocked
+- Original Issuing Identity Signature
+- Authorization Extension Archive
+- Responsibility Record
+- Origin Registrar Armor Shader
+- Independent Authority Emblem
+- Dominion Research Data
+- Additional NOVA Authorization Analysis
+- Campaign Progression
+
+## 15. STORY CONTINUITY
+
+Mission 137 establishes:
+
+1. The original issuing authority explicitly limited the continuation instruction.
+2. The original instruction did not grant permanent governing authority.
+3. The extension authority was informed that the instruction exceeded its approved scope.
+4. The extension signature was derived from the original authorization.
+5. The original issuer and extension authority are not confirmed to be the same person.
+6. The authorization identity was separated from the instruction rather than completely destroyed.
+7. The Independent Verifier investigated the extension.
+8. The Verifier's access to the identity vault was revoked.
+9. The original issuing identity signature has been recovered.
+10. The method and legitimacy of delegation remain unknown.
+11. The Delegation Record may reveal how the derived authorization was created.
+12. The planetary boundary remains intact.
+13. The Outer Meridian remains inaccessible.
+
+## 16. IMPLEMENTATION STATUS
+
+**Dialogue status:** Full dialogue draft completed, including cinematic dialogue, exploration conversations, objective-specific exchanges, combat callouts, optional character interactions, historical recordings, boss dialogue and ending cinematic.
+
+**Gameplay implementation:** Not yet implemented or verified in the current game build.
+
+**Audio implementation:** All dialogue and cinematic music cues are design specifications, not confirmed recorded or integrated audio assets.
+
+**Next mission:** Mission 138 — The Delegation Record.</WritingBlock>
+
+**Mission 137 now has dialogue coverage across the entire mission**, rather than dialogue being limited to the opening and a few story revelations. The next mission can build directly on the unresolved question: who received the delegated authority, and what exactly were they permitted to do?

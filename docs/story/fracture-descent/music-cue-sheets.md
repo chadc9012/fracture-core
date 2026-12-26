@@ -1947,6 +1947,301 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 - **Direction (your script):** The Maintenance Witness
 - **Prompt:** Mysterious cinematic exploration music, the maintenance witness in The Witness Index, beneath the Dominion's northern mountain range, glassy synth textures, low strings, slow, curious, loopable
 
+## Mission 135 — The Maintenance Witness
+
+### maintenance_witness_opening — The Maintenance Witness
+- **File:** `godot-world-fracture/audio/score/m135/maintenance_witness_opening.ogg`
+- **Direction (your script):** The Maintenance Witness
+- **Prompt:** Mysterious cinematic exploration music, the maintenance witness in The Maintenance Archive, glassy synth textures, low strings, slow, curious, loopable
+
+### maintenance_archive — Travel to the Maintenance Archive
+- **File:** `godot-world-fracture/audio/score/m135/maintenance_archive.ogg`
+- **Direction (your script):** Travel to the Maintenance Archive
+- **Prompt:** Cinematic tension, travel to the maintenance archive in The Maintenance Archive, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### archive_entrance_135 — Secure the Archive Entrance
+- **File:** `godot-world-fracture/audio/score/m135/archive_entrance_135.ogg`
+- **Direction (your script):** Secure the Archive Entrance
+- **Prompt:** Mysterious cinematic exploration music, secure the archive entrance in The Maintenance Archive, glassy synth textures, low strings, slow, curious, loopable
+
+### original_maintenance — The Original Maintenance System
+- **File:** `godot-world-fracture/audio/score/m135/original_maintenance.ogg`
+- **Direction (your script):** The Original Maintenance System
+- **Prompt:** Mysterious cinematic exploration music, the original maintenance system in The Maintenance Archive, glassy synth textures, low strings, slow, curious, loopable
+
+### maintenance_interceptors — The Maintenance Interceptors
+- **File:** `godot-world-fracture/audio/score/m135/maintenance_interceptors.ogg`
+- **Direction (your script):** The Maintenance Interceptors
+- **Prompt:** Driving hybrid orchestral combat music, the maintenance interceptors in The Maintenance Archive, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### witness_quarters — The Maintenance Witness's Quarters
+- **File:** `godot-world-fracture/audio/score/m135/witness_quarters.ogg`
+- **Direction (your script):** The Maintenance Witness's Quarters
+- **Prompt:** Mysterious cinematic exploration music, the maintenance witness's quarters in The Maintenance Archive, glassy synth textures, low strings, slow, curious, loopable
+
+### continuation_structure — The Unauthorized Continuation Structure
+- **File:** `godot-world-fracture/audio/score/m135/continuation_structure.ogg`
+- **Direction (your script):** The Unauthorized Continuation Structure
+- **Prompt:** Mysterious cinematic exploration music, the unauthorized continuation structure in The Maintenance Archive, glassy synth textures, low strings, slow, curious, loopable
+
+### maintenance_custodian — The Maintenance Custodian
+- **File:** `godot-world-fracture/audio/score/m135/maintenance_custodian.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Maintenance Custodian
+- **Prompt:** Epic cinematic boss battle music, the maintenance custodian in The Maintenance Archive, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### final_testimony_135 — The Final Testimony
+- **File:** `godot-world-fracture/audio/score/m135/final_testimony_135.ogg`
+- **Direction (your script):** The Final Testimony
+- **Prompt:** Mysterious cinematic exploration music, the final testimony in The Maintenance Archive, glassy synth textures, low strings, slow, curious, loopable
+
+### first_continuation_chamber — The First Continuation Chamber
+- **File:** `godot-world-fracture/audio/score/m135/first_continuation_chamber.ogg`
+- **Direction (your script):** The First Continuation Chamber
+- **Prompt:** Mysterious cinematic exploration music, the first continuation chamber in The Maintenance Archive, glassy synth textures, low strings, slow, curious, loopable
+
+### how_they_changed — How They Changed the System
+- **File:** `godot-world-fracture/audio/score/m135/how_they_changed.ogg`
+- **Direction (your script):** How They Changed the System
+- **Prompt:** Mysterious cinematic exploration music, how they changed the system in The Maintenance Archive, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 136 — The First Continuation
+
+### first_continuation_opening — The First Continuation
+- **File:** `godot-world-fracture/audio/score/m136/first_continuation_opening.ogg`
+- **Direction (your script):** The First Continuation
+- **Prompt:** Mysterious cinematic exploration music, the first continuation in The First Continuation Chamber, beneath the succession complex, glassy synth textures, low strings, slow, curious, loopable
+
+### descend_succession — Descend Beneath the Succession Complex
+- **File:** `godot-world-fracture/audio/score/m136/descend_succession.ogg`
+- **Direction (your script):** Descend Beneath the Succession Complex
+- **Prompt:** Cinematic tension, descend beneath the succession complex in The First Continuation Chamber, beneath the succession complex, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### authorization_sequence — Restore the Original Authorization Sequence
+- **File:** `godot-world-fracture/audio/score/m136/authorization_sequence.ogg`
+- **Direction (your script):** Restore the Original Authorization Sequence
+- **Prompt:** Mysterious cinematic exploration music, restore the original authorization sequence in The First Continuation Chamber, beneath the succession complex, glassy synth textures, low strings, slow, curious, loopable
+
+### first_instruction — The First Continuation Instruction
+- **File:** `godot-world-fracture/audio/score/m136/first_instruction.ogg`
+- **Direction (your script):** The First Continuation Instruction
+- **Prompt:** Mysterious cinematic exploration music, the first continuation instruction in The First Continuation Chamber, beneath the succession complex, glassy synth textures, low strings, slow, curious, loopable
+
+### continuation_guard — The Continuation Guard
+- **File:** `godot-world-fracture/audio/score/m136/continuation_guard.ogg`
+- **Direction (your script):** The Continuation Guard
+- **Prompt:** Driving hybrid orchestral combat music, the continuation guard in The First Continuation Chamber, beneath the succession complex, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### extension_mechanism — The Extension Mechanism
+- **File:** `godot-world-fracture/audio/score/m136/extension_mechanism.ogg`
+- **Direction (your script):** The Extension Mechanism
+- **Prompt:** Mysterious cinematic exploration music, the extension mechanism in The First Continuation Chamber, beneath the succession complex, glassy synth textures, low strings, slow, curious, loopable
+
+### independent_vault — The Independent Authority Vault
+- **File:** `godot-world-fracture/audio/score/m136/independent_vault.ogg`
+- **Direction (your script):** The Independent Authority Vault
+- **Prompt:** Mysterious cinematic exploration music, the independent authority vault in The First Continuation Chamber, beneath the succession complex, glassy synth textures, low strings, slow, curious, loopable
+
+### continuation_arbiter — The Continuation Arbiter
+- **File:** `godot-world-fracture/audio/score/m136/continuation_arbiter.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Continuation Arbiter
+- **Prompt:** Epic cinematic boss battle music, the continuation arbiter in The First Continuation Chamber, beneath the succession complex, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### authorization_reference — The Original Authorization Reference
+- **File:** `godot-world-fracture/audio/score/m136/authorization_reference.ogg`
+- **Direction (your script):** The Original Authorization Reference
+- **Prompt:** Mysterious cinematic exploration music, the original authorization reference in The First Continuation Chamber, beneath the succession complex, glassy synth textures, low strings, slow, curious, loopable
+
+### authorization_origin_136 — The Authorization Origin
+- **File:** `godot-world-fracture/audio/score/m136/authorization_origin_136.ogg`
+- **Direction (your script):** The Authorization Origin
+- **Prompt:** Mysterious cinematic exploration music, the authorization origin in The First Continuation Chamber, beneath the succession complex, glassy synth textures, low strings, slow, curious, loopable
+
+### temporary_instruction — A Temporary Instruction
+- **File:** `godot-world-fracture/audio/score/m136/temporary_instruction.ogg`
+- **Direction (your script):** A Temporary Instruction
+- **Prompt:** Mysterious cinematic exploration music, a temporary instruction in The First Continuation Chamber, beneath the succession complex, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 137 — The Authorization Origin
+
+### question_of_authority — The Question of Authority
+- **File:** `godot-world-fracture/audio/score/m137/question_of_authority.ogg`
+- **Direction (your script):** The Question of Authority
+- **Prompt:** Mysterious cinematic exploration music, the question of authority in The Authorization Origin facility, glassy synth textures, low strings, slow, curious, loopable
+
+### facility_remembers — The Facility That Remembers
+- **File:** `godot-world-fracture/audio/score/m137/facility_remembers.ogg`
+- **Direction (your script):** The Facility That Remembers
+- **Prompt:** Cinematic tension, the facility that remembers in The Authorization Origin facility, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### northern_station — The Northern Identity Station
+- **File:** `godot-world-fracture/audio/score/m137/northern_station.ogg`
+- **Direction (your script):** The Northern Identity Station
+- **Prompt:** Mysterious cinematic exploration music, the northern identity station in The Authorization Origin facility, glassy synth textures, low strings, slow, curious, loopable
+
+### southern_station — The Southern Authorization Station
+- **File:** `godot-world-fracture/audio/score/m137/southern_station.ogg`
+- **Direction (your script):** The Southern Authorization Station
+- **Prompt:** Mysterious cinematic exploration music, the southern authorization station in The Authorization Origin facility, glassy synth textures, low strings, slow, curious, loopable
+
+### western_station — The Western Witness Station
+- **File:** `godot-world-fracture/audio/score/m137/western_station.ogg`
+- **Direction (your script):** The Western Witness Station
+- **Prompt:** Mysterious cinematic exploration music, the western witness station in The Authorization Origin facility, glassy synth textures, low strings, slow, curious, loopable
+
+### issuing_authority — The Original Issuing Authority
+- **File:** `godot-world-fracture/audio/score/m137/issuing_authority.ogg`
+- **Direction (your script):** The Original Issuing Authority
+- **Prompt:** Mysterious cinematic exploration music, the original issuing authority in The Authorization Origin facility, glassy synth textures, low strings, slow, curious, loopable
+
+### origin_recovery_force — The Origin Recovery Force
+- **File:** `godot-world-fracture/audio/score/m137/origin_recovery_force.ogg`
+- **Direction (your script):** The Origin Recovery Force
+- **Prompt:** Driving hybrid orchestral combat music, the origin recovery force in The Authorization Origin facility, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### verifiers_chamber — The Independent Verifier's Chamber
+- **File:** `godot-world-fracture/audio/score/m137/verifiers_chamber.ogg`
+- **Direction (your script):** The Independent Verifier's Chamber
+- **Prompt:** Mysterious cinematic exploration music, the independent verifier's chamber in The Authorization Origin facility, glassy synth textures, low strings, slow, curious, loopable
+
+### origin_registrar — The Origin Registrar
+- **File:** `godot-world-fracture/audio/score/m137/origin_registrar.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Origin Registrar
+- **Prompt:** Epic cinematic boss battle music, the origin registrar in The Authorization Origin facility, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### issuing_identity — The Issuing Identity
+- **File:** `godot-world-fracture/audio/score/m137/issuing_identity.ogg`
+- **Direction (your script):** The Issuing Identity
+- **Prompt:** Mysterious cinematic exploration music, the issuing identity in The Authorization Origin facility, glassy synth textures, low strings, slow, curious, loopable
+
+### delegation_record_137 — The Delegation Record
+- **File:** `godot-world-fracture/audio/score/m137/delegation_record_137.ogg`
+- **Direction (your script):** The Delegation Record
+- **Prompt:** Mysterious cinematic exploration music, the delegation record in The Authorization Origin facility, glassy synth textures, low strings, slow, curious, loopable
+
+### unfinished_authority — The Unfinished Authority
+- **File:** `godot-world-fracture/audio/score/m137/unfinished_authority.ogg`
+- **Direction (your script):** The Unfinished Authority
+- **Prompt:** Mysterious cinematic exploration music, the unfinished authority in The Authorization Origin facility, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 138 — The Delegation Record
+
+### changed_hands — The Authority That Changed Hands
+- **File:** `godot-world-fracture/audio/score/m138/changed_hands.ogg`
+- **Direction (your script):** The Authority That Changed Hands
+- **Prompt:** Mysterious cinematic exploration music, the authority that changed hands in The archive beneath the highlands, glassy synth textures, low strings, slow, curious, loopable
+
+### archive_highlands — The Archive Beneath the Highlands
+- **File:** `godot-world-fracture/audio/score/m138/archive_highlands.ogg`
+- **Direction (your script):** The Archive Beneath the Highlands
+- **Prompt:** Cinematic tension, the archive beneath the highlands in The archive beneath the highlands, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### delegation_agreement — The Delegation Agreement
+- **File:** `godot-world-fracture/audio/score/m138/delegation_agreement.ogg`
+- **Direction (your script):** The Delegation Agreement
+- **Prompt:** Mysterious cinematic exploration music, the delegation agreement in The archive beneath the highlands, glassy synth textures, low strings, slow, curious, loopable
+
+### recipient_registry — The Recipient Registry
+- **File:** `godot-world-fracture/audio/score/m138/recipient_registry.ogg`
+- **Direction (your script):** The Recipient Registry
+- **Prompt:** Mysterious cinematic exploration music, the recipient registry in The archive beneath the highlands, glassy synth textures, low strings, slow, curious, loopable
+
+### delegation_history — The Delegation History
+- **File:** `godot-world-fracture/audio/score/m138/delegation_history.ogg`
+- **Direction (your script):** The Delegation History
+- **Prompt:** Mysterious cinematic exploration music, the delegation history in The archive beneath the highlands, glassy synth textures, low strings, slow, curious, loopable
+
+### delegation_witness — The Delegation Witness
+- **File:** `godot-world-fracture/audio/score/m138/delegation_witness.ogg`
+- **Direction (your script):** The Delegation Witness
+- **Prompt:** Mysterious cinematic exploration music, the delegation witness in The archive beneath the highlands, glassy synth textures, low strings, slow, curious, loopable
+
+### delegation_recovery_force — The Delegation Recovery Force
+- **File:** `godot-world-fracture/audio/score/m138/delegation_recovery_force.ogg`
+- **Direction (your script):** The Delegation Recovery Force
+- **Prompt:** Driving hybrid orchestral combat music, the delegation recovery force in The archive beneath the highlands, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### protected_identity — Restore the Protected Recipient Identity
+- **File:** `godot-world-fracture/audio/score/m138/protected_identity.ogg`
+- **Direction (your script):** Restore the Protected Recipient Identity
+- **Prompt:** Mysterious cinematic exploration music, restore the protected recipient identity in The archive beneath the highlands, glassy synth textures, low strings, slow, curious, loopable
+
+### witness_final_testimony — The Witness's Final Testimony
+- **File:** `godot-world-fracture/audio/score/m138/witness_final_testimony.ogg`
+- **Direction (your script):** The Witness's Final Testimony
+- **Prompt:** Mysterious cinematic exploration music, the witness's final testimony in The archive beneath the highlands, glassy synth textures, low strings, slow, curious, loopable
+
+### delegation_warden — The Delegation Warden
+- **File:** `godot-world-fracture/audio/score/m138/delegation_warden.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Delegation Warden
+- **Prompt:** Epic cinematic boss battle music, the delegation warden in The archive beneath the highlands, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### recipients_identity — The Recipient's Identity
+- **File:** `godot-world-fracture/audio/score/m138/recipients_identity.ogg`
+- **Direction (your script):** The Recipient's Identity
+- **Prompt:** Mysterious cinematic exploration music, the recipient's identity in The archive beneath the highlands, glassy synth textures, low strings, slow, curious, loopable
+
+### discover_continuation_seat — The Continuation Seat
+- **File:** `godot-world-fracture/audio/score/m138/discover_continuation_seat.ogg`
+- **Direction (your script):** The Continuation Seat
+- **Prompt:** Mysterious cinematic exploration music, the continuation seat in The archive beneath the highlands, glassy synth textures, low strings, slow, curious, loopable
+
+### person_behind_position — The Person Behind the Position
+- **File:** `godot-world-fracture/audio/score/m138/person_behind_position.ogg`
+- **Direction (your script):** The Person Behind the Position
+- **Prompt:** Mysterious cinematic exploration music, the person behind the position in The archive beneath the highlands, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 139 — The Continuation Seat
+
+### below_original_complex — Below the Original Complex
+- **File:** `godot-world-fracture/audio/score/m139/below_original_complex.ogg`
+- **Direction (your script):** Opening: Deep atmospheric strings, distant metallic resonance and a slow continuation motif. Exploration: Restrained orchestral textures with subtle mechanical pulses. Environmental audio should make the chamber feel ancient, operational and isolated. Gallery restoration: Gradually layered strings and percussion, with a distinct musical accent each time an original safeguard is restored. Combat: F
+- **Prompt:** Mysterious cinematic exploration music, below the original complex in The Continuation Chamber, below the original complex, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_continuation_chamber — Enter the Continuation Chamber
+- **File:** `godot-world-fracture/audio/score/m139/enter_continuation_chamber.ogg`
+- **Direction (your script):** Opening: Deep atmospheric strings, distant metallic resonance and a slow continuation motif. Exploration: Restrained orchestral textures with subtle mechanical pulses. Environmental audio should make the chamber feel ancient, operational and isolated. Gallery restoration: Gradually layered strings and percussion, with a distinct musical accent each time an original safeguard is restored. Combat: F
+- **Prompt:** Cinematic tension, enter the continuation chamber in The Continuation Chamber, below the original complex, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### identity_gallery — The Identity Preservation Gallery
+- **File:** `godot-world-fracture/audio/score/m139/identity_gallery.ogg`
+- **Direction (your script):** Opening: Deep atmospheric strings, distant metallic resonance and a slow continuation motif. Exploration: Restrained orchestral textures with subtle mechanical pulses. Environmental audio should make the chamber feel ancient, operational and isolated. Gallery restoration: Gradually layered strings and percussion, with a distinct musical accent each time an original safeguard is restored. Combat: F
+- **Prompt:** Mysterious cinematic exploration music, the identity preservation gallery in The Continuation Chamber, below the original complex, glassy synth textures, low strings, slow, curious, loopable
+
+### delegation_control — The Delegation Control Gallery
+- **File:** `godot-world-fracture/audio/score/m139/delegation_control.ogg`
+- **Direction (your script):** Opening: Deep atmospheric strings, distant metallic resonance and a slow continuation motif. Exploration: Restrained orchestral textures with subtle mechanical pulses. Environmental audio should make the chamber feel ancient, operational and isolated. Gallery restoration: Gradually layered strings and percussion, with a distinct musical accent each time an original safeguard is restored. Combat: F
+- **Prompt:** Mysterious cinematic exploration music, the delegation control gallery in The Continuation Chamber, below the original complex, glassy synth textures, low strings, slow, curious, loopable
+
+### continuation_security — Continuation Security Units
+- **File:** `godot-world-fracture/audio/score/m139/continuation_security.ogg`
+- **Direction (your script):** Opening: Deep atmospheric strings, distant metallic resonance and a slow continuation motif. Exploration: Restrained orchestral textures with subtle mechanical pulses. Environmental audio should make the chamber feel ancient, operational and isolated. Gallery restoration: Gradually layered strings and percussion, with a distinct musical accent each time an original safeguard is restored. Combat: F
+- **Prompt:** Driving hybrid orchestral combat music, continuation security units in The Continuation Chamber, below the original complex, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### continuation_records — The Continuation Record Gallery
+- **File:** `godot-world-fracture/audio/score/m139/continuation_records.ogg`
+- **Direction (your script):** Opening: Deep atmospheric strings, distant metallic resonance and a slow continuation motif. Exploration: Restrained orchestral textures with subtle mechanical pulses. Environmental audio should make the chamber feel ancient, operational and isolated. Gallery restoration: Gradually layered strings and percussion, with a distinct musical accent each time an original safeguard is restored. Combat: F
+- **Prompt:** Mysterious cinematic exploration music, the continuation record gallery in The Continuation Chamber, below the original complex, glassy synth textures, low strings, slow, curious, loopable
+
+### chamber_warden — The Chamber Warden
+- **File:** `godot-world-fracture/audio/score/m139/chamber_warden.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** Opening: Deep atmospheric strings, distant metallic resonance and a slow continuation motif. Exploration: Restrained orchestral textures with subtle mechanical pulses. Environmental audio should make the chamber feel ancient, operational and isolated. Gallery restoration: Gradually layered strings and percussion, with a distinct musical accent each time an original safeguard is restored. Combat: F
+- **Prompt:** Epic cinematic boss battle music, the chamber warden in The Continuation Chamber, below the original complex, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### recipient_identity_record — The Recipient's Identity Record
+- **File:** `godot-world-fracture/audio/score/m139/recipient_identity_record.ogg`
+- **Direction (your script):** Opening: Deep atmospheric strings, distant metallic resonance and a slow continuation motif. Exploration: Restrained orchestral textures with subtle mechanical pulses. Environmental audio should make the chamber feel ancient, operational and isolated. Gallery restoration: Gradually layered strings and percussion, with a distinct musical accent each time an original safeguard is restored. Combat: F
+- **Prompt:** Mysterious cinematic exploration music, the recipient's identity record in The Continuation Chamber, below the original complex, glassy synth textures, low strings, slow, curious, loopable
+
+### continuation_intelligence — The Continuation Intelligence
+- **File:** `godot-world-fracture/audio/score/m139/continuation_intelligence.ogg`
+- **Direction (your script):** Opening: Deep atmospheric strings, distant metallic resonance and a slow continuation motif. Exploration: Restrained orchestral textures with subtle mechanical pulses. Environmental audio should make the chamber feel ancient, operational and isolated. Gallery restoration: Gradually layered strings and percussion, with a distinct musical accent each time an original safeguard is restored. Combat: F
+- **Prompt:** Mysterious cinematic exploration music, the continuation intelligence in The Continuation Chamber, below the original complex, glassy synth textures, low strings, slow, curious, loopable
+
+### person_behind_seat — The Person Behind the Seat
+- **File:** `godot-world-fracture/audio/score/m139/person_behind_seat.ogg`
+- **Direction (your script):** Opening: Deep atmospheric strings, distant metallic resonance and a slow continuation motif. Exploration: Restrained orchestral textures with subtle mechanical pulses. Environmental audio should make the chamber feel ancient, operational and isolated. Gallery restoration: Gradually layered strings and percussion, with a distinct musical accent each time an original safeguard is restored. Combat: F
+- **Prompt:** Mysterious cinematic exploration music, the person behind the seat in The Continuation Chamber, below the original complex, glassy synth textures, low strings, slow, curious, loopable
+
 ## Mission 14 — Beneath the Burning Sky
 
 ### burning_sky — Coordinates in the Sand
@@ -1968,6 +2263,73 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 - **File:** `godot-world-fracture/audio/score/m14/dune_colossus.ogg`  (+ `_p2`, `_p3` for the boss phases)
 - **Direction (your script):** The Colossus receives a heavy desertwar theme: low brass, large cinematic drums, distorted metallic impacts and a deep rhythmic pulse. Phase Two adds faster strings and swirling electronic textures to reflect the unstable arena. Phase Three introduces the main ancient fivenote motif, distorted and layered beneath the action score. When the Colossus falls, percussion stops abruptly. A deep subterra
 - **Prompt:** Epic cinematic boss battle music, the dune colossus in Glasswind Basin, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+## Mission 140 — The Custodial Transit Network
+
+### abandoned_entrance — The Abandoned Entrance
+- **File:** `godot-world-fracture/audio/score/m140/abandoned_entrance.ogg`
+- **Direction (your script):** Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str
+- **Prompt:** Mysterious cinematic exploration music, the abandoned entrance in The Custodial Transit Network, glassy synth textures, low strings, slow, curious, loopable
+
+### transit_facility — Enter the Transit Facility
+- **File:** `godot-world-fracture/audio/score/m140/transit_facility.ogg`
+- **Direction (your script):** Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str
+- **Prompt:** Cinematic tension, enter the transit facility in The Custodial Transit Network, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### routing_hall — Restore the Central Routing Hall
+- **File:** `godot-world-fracture/audio/score/m140/routing_hall.ogg`
+- **Direction (your script):** Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str
+- **Prompt:** Mysterious cinematic exploration music, restore the central routing hall in The Custodial Transit Network, glassy synth textures, low strings, slow, curious, loopable
+
+### transfer_manifest — The Transfer Manifest
+- **File:** `godot-world-fracture/audio/score/m140/transfer_manifest.ogg`
+- **Direction (your script):** Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str
+- **Prompt:** Mysterious cinematic exploration music, the transfer manifest in The Custodial Transit Network, glassy synth textures, low strings, slow, curious, loopable
+
+### transit_interceptors — Transit Interceptors
+- **File:** `godot-world-fracture/audio/score/m140/transit_interceptors.ogg`
+- **Direction (your script):** Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str
+- **Prompt:** Driving hybrid orchestral combat music, transit interceptors in The Custodial Transit Network, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### original_transfer_route — Follow the Original Transfer Route
+- **File:** `godot-world-fracture/audio/score/m140/original_transfer_route.ogg`
+- **Direction (your script):** Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str
+- **Prompt:** Cinematic tension, follow the original transfer route in The Custodial Transit Network, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### node_seven — Preservation Node Seven
+- **File:** `godot-world-fracture/audio/score/m140/node_seven.ogg`
+- **Direction (your script):** Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str
+- **Prompt:** Mysterious cinematic exploration music, preservation node seven in The Custodial Transit Network, glassy synth textures, low strings, slow, curious, loopable
+
+### locate_recipient — Locate the Original Recipient
+- **File:** `godot-world-fracture/audio/score/m140/locate_recipient.ogg`
+- **Direction (your script):** Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str
+- **Prompt:** Mysterious cinematic exploration music, locate the original recipient in The Custodial Transit Network, glassy synth textures, low strings, slow, curious, loopable
+
+### recipient_speaks — The Recipient Speaks
+- **File:** `godot-world-fracture/audio/score/m140/recipient_speaks.ogg`
+- **Direction (your script):** Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str
+- **Prompt:** Mysterious cinematic exploration music, the recipient speaks in The Custodial Transit Network, glassy synth textures, low strings, slow, curious, loopable
+
+### transfer_warden — The Transfer Warden
+- **File:** `godot-world-fracture/audio/score/m140/transfer_warden.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str
+- **Prompt:** Epic cinematic boss battle music, the transfer warden in The Custodial Transit Network, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### recipients_choice — The Recipient's Choice
+- **File:** `godot-world-fracture/audio/score/m140/recipients_choice.ogg`
+- **Direction (your script):** Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str
+- **Prompt:** Restrained emotional cinematic underscore, the recipient's choice in The Custodial Transit Network, soft strings and piano, slow, loopable
+
+### second_route — The Second Route
+- **File:** `godot-world-fracture/audio/score/m140/second_route.ogg`
+- **Direction (your script):** Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str
+- **Prompt:** Mysterious cinematic exploration music, the second route in The Custodial Transit Network, glassy synth textures, low strings, slow, curious, loopable
+
+### route_beyond_map — A Route Beyond the Map
+- **File:** `godot-world-fracture/audio/score/m140/route_beyond_map.ogg`
+- **Direction (your script):** Opening: Low orchestral strings, distant metallic echoes and an understated transit rhythm. Routing restoration: Gradual percussion and rising strings. Each recovered system adds a new musical layer. Transit sequence: Expansive cinematic orchestration, subtle electronic textures and a sense of impossible distance. Avoid generic synthetic loops. Preservation Node exploration: Sparse piano, warm str
+- **Prompt:** Grand cinematic orchestral finale, a route beyond the map in The Custodial Transit Network, swelling brass and choir, wide and vast, 70 bpm, loopable
 
 ## Mission 15 — The Enemy Beneath
 
