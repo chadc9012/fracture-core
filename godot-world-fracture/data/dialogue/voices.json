@@ -58818,6 +58818,2998 @@
 "_r"
 ]
 },
+"A128_001": {
+"speaker": "AREN",
+"text": "Whatever happened here, they built this place to last.",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"A128_002": {
+"speaker": "SERA NAHL",
+"text": "Look at the towers. They're not defensive.",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"A128_003": {
+"speaker": "PLAYER",
+"text": "What were they observing?",
+"dur": 1.63,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_004": {
+"speaker": "NOVA",
+"text": "Multiple energy-monitoring systems. Geological sensors. Atmospheric measurement equipment. And one additional category I cannot identify.",
+"dur": 9.71,
+"variants": [
+""
+]
+},
+"A128_005": {
+"speaker": "PLAYER",
+"text": "Can you access the facility?",
+"dur": 2.16,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_006": {
+"speaker": "NOVA",
+"text": "Not without its original research authorization.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"A128_007": {
+"speaker": "AREN",
+"text": "Then let's find out who still has it.",
+"dur": 2.8,
+"variants": [
+""
+]
+},
+"A128_008": {
+"speaker": "FACILITY INTELLIGENCE",
+"text": "Research personnel not recognized.",
+"dur": 2.47,
+"variants": [
+""
+]
+},
+"A128_009": {
+"speaker": "PLAYER",
+"text": "We're here to recover the original investigation.",
+"dur": 3.53,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_010": {
+"speaker": "FACILITY INTELLIGENCE",
+"text": "Investigation remains incomplete.",
+"dur": 2.66,
+"variants": [
+""
+]
+},
+"A128_011": {
+"speaker": "NOVA",
+"text": "These records predate the first separation agreement.",
+"dur": 3.05,
+"variants": [
+""
+]
+},
+"A128_012": {
+"speaker": "PLAYER",
+"text": "So the problem existed before the boundary.",
+"dur": 2.97,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_013": {
+"speaker": "NOVA",
+"text": "Correct.",
+"dur": 1.09,
+"variants": [
+""
+]
+},
+"A128_014": {
+"speaker": "PLAYER",
+"text": "And they couldn't understand it.",
+"dur": 2.01,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_015": {
+"speaker": "NOVA",
+"text": "That appears to be the case.",
+"dur": 1.69,
+"variants": [
+""
+]
+},
+"A128_016": {
+"speaker": "NOVA",
+"text": "The facility is distinguishing between observation and intervention.",
+"dur": 4.21,
+"variants": [
+""
+]
+},
+"A128_017": {
+"speaker": "PLAYER",
+"text": "It doesn't want us repeating the original mistake.",
+"dur": 3.38,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_018": {
+"speaker": "NOVA",
+"text": "That is a reasonable interpretation.",
+"dur": 2.56,
+"variants": [
+""
+]
+},
+"A128_019": {
+"speaker": "RESEARCHER ONE",
+"text": "The readings are changing again.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"A128_020": {
+"speaker": "RESEARCHER TWO",
+"text": "Not on our side.",
+"dur": 1.63,
+"variants": [
+""
+]
+},
+"A128_021": {
+"speaker": "RESEARCHER ONE",
+"text": "Then we're not observing the same event.",
+"dur": 2.89,
+"variants": [
+""
+]
+},
+"A128_022": {
+"speaker": "RESEARCHER TWO",
+"text": "We are. The measurements are connected, but the response is different.",
+"dur": 3.78,
+"variants": [
+""
+]
+},
+"A128_023": {
+"speaker": "THIRD RESEARCHER",
+"text": "Stop trying to synchronize the systems. We need to understand why they disagree.",
+"dur": 5.19,
+"variants": [
+""
+]
+},
+"A128_024": {
+"speaker": "PLAYER",
+"text": "Is this the Fracture?",
+"dur": 1.69,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_025": {
+"speaker": "NOVA",
+"text": "The energy behavior has similarities to modern Fracture activity.",
+"dur": 4.33,
+"variants": [
+""
+]
+},
+"A128_026": {
+"speaker": "PLAYER",
+"text": "How similar?",
+"dur": 1.35,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_027": {
+"speaker": "NOVA",
+"text": "Insufficient data to establish direct causation.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"A128_028": {
+"speaker": "NOVA",
+"text": "This is the first documented observation of the central anomaly.",
+"dur": 4.38,
+"variants": [
+""
+]
+},
+"A128_029": {
+"speaker": "FACILITY INTELLIGENCE",
+"text": "Containment integrity declining.",
+"dur": 2.34,
+"variants": [
+""
+]
+},
+"A128_030": {
+"speaker": "PLAYER",
+"text": "NOVA, what happens if it fails?",
+"dur": 2.27,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_031": {
+"speaker": "NOVA",
+"text": "I cannot establish the consequences.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A128_032": {
+"speaker": "PLAYER",
+"text": "Then we don't let it fail.",
+"dur": 1.88,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_033": {
+"speaker": "FACILITY INTELLIGENCE",
+"text": "Original research status: suspended.",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"A128_034": {
+"speaker": "PLAYER",
+"text": "Why was it suspended?",
+"dur": 1.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_035": {
+"speaker": "FACILITY INTELLIGENCE",
+"text": "Uncontrolled interaction risk exceeded approved limits.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"A128_036": {
+"speaker": "NOVA",
+"text": "The original research team stopped experimenting voluntarily.",
+"dur": 4.18,
+"variants": [
+""
+]
+},
+"A128_037": {
+"speaker": "PLAYER",
+"text": "They knew it was dangerous.",
+"dur": 1.93,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_038": {
+"speaker": "NOVA",
+"text": "Yes.",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"A128_039": {
+"speaker": "LEAD RESEARCHER",
+"text": "We have spent years trying to establish whether the anomaly is a source, a consequence, or a connection.",
+"dur": 6.13,
+"variants": [
+""
+]
+},
+"A128_040": {
+"speaker": "SECOND RESEARCHER",
+"text": "And what have we established?",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"A128_041": {
+"speaker": "LEAD RESEARCHER",
+"text": "That it responds to observation, but not consistently.",
+"dur": 4.04,
+"variants": [
+""
+]
+},
+"A128_042": {
+"speaker": "SECOND RESEARCHER",
+"text": "Then we cannot control it.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A128_043": {
+"speaker": "LEAD RESEARCHER",
+"text": "We were never authorized to control it.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"A128_044": {
+"speaker": "NOVA",
+"text": "The external signal is forcing the Warden to combine its defensive systems.",
+"dur": 4.7,
+"variants": [
+""
+]
+},
+"A128_045": {
+"speaker": "PLAYER",
+"text": "Can we stop it?",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_046": {
+"speaker": "NOVA",
+"text": "Yes. Disable the external control nodes.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"A128_047": {
+"speaker": "CONVERGENCE WARDEN",
+"text": "Observation restored.",
+"dur": 1.77,
+"variants": [
+""
+]
+},
+"A128_048": {
+"speaker": "PLAYER",
+"text": "What were you protecting?",
+"dur": 1.67,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_049": {
+"speaker": "CONVERGENCE WARDEN",
+"text": "Unresolved condition.",
+"dur": 1.75,
+"variants": [
+""
+]
+},
+"A128_050": {
+"speaker": "PLAYER",
+"text": "So they separated because they couldn't safely study it together.",
+"dur": 4.02,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_051": {
+"speaker": "NOVA",
+"text": "That is consistent with the available evidence.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"A128_052": {
+"speaker": "PLAYER",
+"text": "Did separation stop it?",
+"dur": 2.01,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_053": {
+"speaker": "NOVA",
+"text": "The records do not establish that.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"A128_054": {
+"speaker": "LEAD RESEARCHER",
+"text": "We cannot promise that separation will resolve the condition.",
+"dur": 4.31,
+"variants": [
+""
+]
+},
+"A128_055": {
+"speaker": "SECOND RESEARCHER",
+"text": "Then why recommend it?",
+"dur": 2.01,
+"variants": [
+""
+]
+},
+"A128_056": {
+"speaker": "LEAD RESEARCHER",
+"text": "Because continued forced interaction is making the condition less predictable.",
+"dur": 5.02,
+"variants": [
+""
+]
+},
+"A128_057": {
+"speaker": "THIRD RESEARCHER",
+"text": "And if separation becomes permanent?",
+"dur": 2.74,
+"variants": [
+""
+]
+},
+"A128_058": {
+"speaker": "LEAD RESEARCHER",
+"text": "Then future generations must have the right to reconsider it.",
+"dur": 4.12,
+"variants": [
+""
+]
+},
+"A128_059": {
+"speaker": "PLAYER",
+"text": "They never knew whether the boundary would solve anything.",
+"dur": 3.29,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_060": {
+"speaker": "NOVA",
+"text": "Correct. It was a precaution, not a confirmed cure.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"A128_061": {
+"speaker": "PLAYER",
+"text": "Who restarted it?",
+"dur": 1.65,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_062": {
+"speaker": "NOVA",
+"text": "The identity record has been removed.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"A128_063": {
+"speaker": "PLAYER",
+"text": "Was that when the modern Fracture began?",
+"dur": 2.65,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_064": {
+"speaker": "NOVA",
+"text": "The timing is consistent with a later disturbance, but this recording alone cannot establish that connection.",
+"dur": 6.79,
+"variants": [
+""
+]
+},
+"A128_065": {
+"speaker": "PLAYER",
+"text": "Can you trace the control system?",
+"dur": 2.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_066": {
+"speaker": "NOVA",
+"text": "It uses an authority structure related to the external network identified at the First Seal.",
+"dur": 6.1,
+"variants": [
+""
+]
+},
+"A128_067": {
+"speaker": "UNKNOWN VOICE",
+"text": "You have entered the original research chamber.",
+"dur": 3.98,
+"variants": [
+""
+]
+},
+"A128_068": {
+"speaker": "PLAYER",
+"text": "Who are you?",
+"dur": 1.41,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_069": {
+"speaker": "UNKNOWN VOICE",
+"text": "Someone who remembers why it was closed.",
+"dur": 3.7,
+"variants": [
+""
+]
+},
+"A128_070": {
+"speaker": "PLAYER",
+"text": "What happened here?",
+"dur": 1.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_071": {
+"speaker": "UNKNOWN VOICE",
+"text": "We believed observation would be enough.",
+"dur": 3.63,
+"variants": [
+""
+]
+},
+"A128_072": {
+"speaker": "PLAYER",
+"text": "Was it?",
+"dur": 1.05,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_073": {
+"speaker": "UNKNOWN VOICE",
+"text": "No.",
+"dur": 1.25,
+"variants": [
+""
+]
+},
+"A128_074": {
+"speaker": "PLAYER",
+"text": "Did the boundary stop the anomaly?",
+"dur": 2.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_075": {
+"speaker": "UNKNOWN VOICE",
+"text": "It stopped our direct interaction. That was all we could prove.",
+"dur": 4.86,
+"variants": [
+""
+]
+},
+"A128_076": {
+"speaker": "PLAYER",
+"text": "Then why maintain it for so long?",
+"dur": 2.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_077": {
+"speaker": "UNKNOWN VOICE",
+"text": "Because no one had established whether the original condition had changed.",
+"dur": 5.47,
+"variants": [
+""
+]
+},
+"A128_078": {
+"speaker": "PLAYER",
+"text": "Has it?",
+"dur": 1.09,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_079": {
+"speaker": "UNKNOWN VOICE",
+"text": "You have already seen the answer.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"A128_080": {
+"speaker": "NOVA",
+"text": "The signal contained an additional data fragment.",
+"dur": 3.05,
+"variants": [
+""
+]
+},
+"A128_081": {
+"speaker": "PLAYER",
+"text": "What does it show?",
+"dur": 1.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_082": {
+"speaker": "MAELIN",
+"text": "The separation was never proven to be a permanent solution.",
+"dur": 3.65,
+"variants": [
+""
+]
+},
+"A128_083": {
+"speaker": "THE LAST UNNAMED",
+"text": "And someone restarted the original experiment without authorization.",
+"dur": 4.04,
+"variants": [
+""
+]
+},
+"A128_084": {
+"speaker": "SERA NAHL",
+"text": "Could that have caused the Fracture?",
+"dur": 2.12,
+"variants": [
+""
+]
+},
+"A128_085": {
+"speaker": "NOVA",
+"text": "It may be connected. The evidence is not sufficient to establish causation.",
+"dur": 4.76,
+"variants": [
+""
+]
+},
+"A128_086": {
+"speaker": "PLAYER",
+"text": "What is Project Return?",
+"dur": 1.99,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_087": {
+"speaker": "NOVA",
+"text": "An experimental authorization sequence. Its original purpose remains encrypted.",
+"dur": 5.29,
+"variants": [
+""
+]
+},
+"A128_088": {
+"speaker": "THE LAST UNNAMED",
+"text": "Then we have to find the Return Array.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"A128_089": {
+"speaker": "MAELIN",
+"text": "Carefully. We still do not know what the original researchers were trying to prevent.",
+"dur": 4.49,
+"variants": [
+""
+]
+},
+"A128_090": {
+"speaker": "PLAYER",
+"text": "We're not going to repeat their mistake.",
+"dur": 2.67,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_091": {
+"speaker": "NOVA",
+"text": "Operator. Something just responded to the research archive.",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"A128_092": {
+"speaker": "PLAYER",
+"text": "From where?",
+"dur": 1.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A128_093": {
+"speaker": "NOVA",
+"text": "Unknown.",
+"dur": 1.16,
+"variants": [
+""
+]
+},
+"A129_001": {
+"speaker": "AREN",
+"text": "That thing looks like it was built to communicate with something.",
+"dur": 4.14,
+"variants": [
+""
+]
+},
+"A129_002": {
+"speaker": "SERA NAHL",
+"text": "Or bring something here.",
+"dur": 1.69,
+"variants": [
+""
+]
+},
+"A129_003": {
+"speaker": "PLAYER",
+"text": "Let's hope we're wrong.",
+"dur": 1.71,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_004": {
+"speaker": "NOVA",
+"text": "The Array is drawing power from underground sources.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"A129_005": {
+"speaker": "PLAYER",
+"text": "Is it active?",
+"dur": 1.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_006": {
+"speaker": "NOVA",
+"text": "Partially. One tower is operating above its historical limits.",
+"dur": 4.06,
+"variants": [
+""
+]
+},
+"A129_007": {
+"speaker": "PLAYER",
+"text": "Can you shut it down?",
+"dur": 1.69,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_008": {
+"speaker": "NOVA",
+"text": "Not without knowing which systems are maintaining containment.",
+"dur": 3.69,
+"variants": [
+""
+]
+},
+"A129_009": {
+"speaker": "ARRAY INTELLIGENCE",
+"text": "Project Return authorization detected.",
+"dur": 2.81,
+"variants": [
+""
+]
+},
+"A129_010": {
+"speaker": "PLAYER",
+"text": "That wasn't us.",
+"dur": 1.41,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_011": {
+"speaker": "NOVA",
+"text": "Correct.",
+"dur": 1.09,
+"variants": [
+""
+]
+},
+"A129_012": {
+"speaker": "ARRAY INTELLIGENCE",
+"text": "Awaiting final authorization.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A129_013": {
+"speaker": "PLAYER",
+"text": "Someone extended the authorization.",
+"dur": 2.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_014": {
+"speaker": "NOVA",
+"text": "Yes. The extension does not include the required independent review.",
+"dur": 4.25,
+"variants": [
+""
+]
+},
+"A129_015": {
+"speaker": "PLAYER",
+"text": "Same pattern as the Dominion.",
+"dur": 2.18,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_016": {
+"speaker": "NOVA",
+"text": "Structurally similar. The issuing authority is different.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"A129_017": {
+"speaker": "AREN",
+"text": "So someone used the same trick in two completely separate systems.",
+"dur": 4.61,
+"variants": [
+""
+]
+},
+"A129_018": {
+"speaker": "PLAYER",
+"text": "Or the systems were never as separate as we thought.",
+"dur": 3.35,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_019": {
+"speaker": "NOVA",
+"text": "The external signal is modifying the defense network.",
+"dur": 3.5,
+"variants": [
+""
+]
+},
+"A129_020": {
+"speaker": "PLAYER",
+"text": "Can you separate the original commands from the new ones?",
+"dur": 3.55,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_021": {
+"speaker": "NOVA",
+"text": "Yes. But the modified systems will remain hostile until their control relays are disabled.",
+"dur": 5.98,
+"variants": [
+""
+]
+},
+"A129_022": {
+"speaker": "LEAD RESEARCHER",
+"text": "The original agreement was never intended to erase the connection between our populations.",
+"dur": 5.83,
+"variants": [
+""
+]
+},
+"A129_023": {
+"speaker": "SECOND RESEARCHER",
+"text": "Then what does Project Return do?",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"A129_024": {
+"speaker": "LEAD RESEARCHER",
+"text": "It tests whether communication can be restored without forcing synchronization.",
+"dur": 5.21,
+"variants": [
+""
+]
+},
+"A129_025": {
+"speaker": "SECOND RESEARCHER",
+"text": "And if the system responds?",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"A129_026": {
+"speaker": "LEAD RESEARCHER",
+"text": "We observe. We do not compel.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"A129_027": {
+"speaker": "LATER RESEARCHER",
+"text": "The anomaly has changed. The Array is receiving a response from beyond the original observation field.",
+"dur": 6.3,
+"variants": [
+""
+]
+},
+"A129_028": {
+"speaker": "ASSISTANT",
+"text": "Should we terminate the experiment?",
+"dur": 2.27,
+"variants": [
+""
+]
+},
+"A129_029": {
+"speaker": "LATER RESEARCHER",
+"text": "Yes. Until we understand what is answering.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"A129_030": {
+"speaker": "PLAYER",
+"text": "Someone activated this after they knew it was responding.",
+"dur": 3.97,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_031": {
+"speaker": "NOVA",
+"text": "That is what the records suggest.",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"A129_032": {
+"speaker": "UNKNOWN SIGNAL",
+"text": "Return process must continue.",
+"dur": 2.23,
+"variants": [
+""
+]
+},
+"A129_033": {
+"speaker": "NOVA",
+"text": "The command does not originate from the Array.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"A129_034": {
+"speaker": "ARRAY EXECUTOR",
+"text": "Original limits restored.",
+"dur": 1.93,
+"variants": [
+""
+]
+},
+"A129_035": {
+"speaker": "PLAYER",
+"text": "Someone turned a communication test into something else.",
+"dur": 3.55,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_036": {
+"speaker": "NOVA",
+"text": "Yes. The later continuation order expanded the experiment beyond its original scope.",
+"dur": 5.72,
+"variants": [
+""
+]
+},
+"A129_037": {
+"speaker": "PLAYER",
+"text": "Did they open anything?",
+"dur": 1.82,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_038": {
+"speaker": "NOVA",
+"text": "The records indicate that the experiment produced a temporary response.",
+"dur": 4.25,
+"variants": [
+""
+]
+},
+"A129_039": {
+"speaker": "PLAYER",
+"text": "What kind?",
+"dur": 1.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_040": {
+"speaker": "NOVA",
+"text": "The Array recorded a spatial disturbance.",
+"dur": 2.63,
+"variants": [
+""
+]
+},
+"A129_041": {
+"speaker": "PLAYER",
+"text": "Is that the Fracture?",
+"dur": 1.63,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_042": {
+"speaker": "NOVA",
+"text": "It shares characteristics with modern Fracture events. Direct causation remains unconfirmed.",
+"dur": 6.04,
+"variants": [
+""
+]
+},
+"A129_043": {
+"speaker": "UNKNOWN RESEARCHER",
+"text": "The Return experiment was not supposed to be repeated.",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"A129_044": {
+"speaker": "PLAYER",
+"text": "Who are you?",
+"dur": 1.41,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_045": {
+"speaker": "UNKNOWN RESEARCHER",
+"text": "The first activation produced a response. The second produced an arrival.",
+"dur": 4.76,
+"variants": [
+""
+]
+},
+"A129_046": {
+"speaker": "UNKNOWN RESEARCHER",
+"text": "We believed we were reconnecting two separated populations.",
+"dur": 3.93,
+"variants": [
+""
+]
+},
+"A129_047": {
+"speaker": "UNKNOWN RESEARCHER",
+"text": "We were wrong.",
+"dur": 1.46,
+"variants": [
+""
+]
+},
+"A129_048": {
+"speaker": "PLAYER",
+"text": "An arrival?",
+"dur": 1.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_049": {
+"speaker": "NOVA",
+"text": "The record does not identify what arrived.",
+"dur": 2.73,
+"variants": [
+""
+]
+},
+"A129_050": {
+"speaker": "PLAYER",
+"text": "Can you recover the second activation?",
+"dur": 2.61,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_051": {
+"speaker": "NOVA",
+"text": "The relevant data was transferred elsewhere.",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"A129_052": {
+"speaker": "UNKNOWN VOICE",
+"text": "You have discovered Project Return.",
+"dur": 3.58,
+"variants": [
+""
+]
+},
+"A129_053": {
+"speaker": "PLAYER",
+"text": "You knew about it.",
+"dur": 1.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_054": {
+"speaker": "UNKNOWN VOICE",
+"text": "We knew the first experiment was incomplete.",
+"dur": 3.93,
+"variants": [
+""
+]
+},
+"A129_055": {
+"speaker": "PLAYER",
+"text": "Who authorized the second activation?",
+"dur": 2.57,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_056": {
+"speaker": "UNKNOWN VOICE",
+"text": "Someone who believed the agreement was no longer necessary.",
+"dur": 4.79,
+"variants": [
+""
+]
+},
+"A129_057": {
+"speaker": "PLAYER",
+"text": "Who?",
+"dur": 0.92,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_058": {
+"speaker": "UNKNOWN VOICE",
+"text": "The name was removed from our records.",
+"dur": 3.53,
+"variants": [
+""
+]
+},
+"A129_059": {
+"speaker": "PLAYER",
+"text": "What arrived?",
+"dur": 1.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_060": {
+"speaker": "UNKNOWN VOICE",
+"text": "That is why we stopped answering.",
+"dur": 3.22,
+"variants": [
+""
+]
+},
+"A129_061": {
+"speaker": "NOVA",
+"text": "The source of the communication is moving.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"A129_062": {
+"speaker": "PLAYER",
+"text": "Moving where?",
+"dur": 1.35,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_063": {
+"speaker": "NOVA",
+"text": "The signal is no longer following the same route.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"A129_064": {
+"speaker": "PLAYER",
+"text": "Can you track it?",
+"dur": 1.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_065": {
+"speaker": "NOVA",
+"text": "Not reliably.",
+"dur": 1.37,
+"variants": [
+""
+]
+},
+"A129_066": {
+"speaker": "THE LAST UNNAMED",
+"text": "The experiment was never approved to open the boundary.",
+"dur": 3.21,
+"variants": [
+""
+]
+},
+"A129_067": {
+"speaker": "MAELIN",
+"text": "And someone continued it after the original researchers stopped.",
+"dur": 3.87,
+"variants": [
+""
+]
+},
+"A129_068": {
+"speaker": "SERA NAHL",
+"text": "Could that have brought the Fracture here?",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"A129_069": {
+"speaker": "NOVA",
+"text": "The evidence suggests a possible relationship. We cannot yet prove that the second activation caused the modern Fracture.",
+"dur": 7.64,
+"variants": [
+""
+]
+},
+"A129_070": {
+"speaker": "PLAYER",
+"text": "Then we find the Arrival Vault.",
+"dur": 2.12,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_071": {
+"speaker": "AREN",
+"text": "What do you think arrived?",
+"dur": 1.88,
+"variants": [
+""
+]
+},
+"A129_072": {
+"speaker": "NOVA",
+"text": "Operator, the record contains a second presence.",
+"dur": 3.12,
+"variants": [
+""
+]
+},
+"A129_073": {
+"speaker": "PLAYER",
+"text": "Identify it.",
+"dur": 1.58,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A129_074": {
+"speaker": "NOVA",
+"text": "I cannot.",
+"dur": 1.18,
+"variants": [
+""
+]
+},
+"A130_001": {
+"speaker": "AREN",
+"text": "Whoever built this didn't want anyone wandering inside.",
+"dur": 3.78,
+"variants": [
+""
+]
+},
+"A130_002": {
+"speaker": "SERA NAHL",
+"text": "Look at the doors. There aren't any handles.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"A130_003": {
+"speaker": "NOVA",
+"text": "The facility recognizes the Project Return designation.",
+"dur": 3.76,
+"variants": [
+""
+]
+},
+"A130_004": {
+"speaker": "PLAYER",
+"text": "Can you open it?",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_005": {
+"speaker": "NOVA",
+"text": "Not yet. It requires an arrival record.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"A130_006": {
+"speaker": "VAULT INTELLIGENCE",
+"text": "Historical authorization recognized.",
+"dur": 2.75,
+"variants": [
+""
+]
+},
+"A130_007": {
+"speaker": "VAULT INTELLIGENCE",
+"text": "Arrival record remains restricted.",
+"dur": 2.44,
+"variants": [
+""
+]
+},
+"A130_008": {
+"speaker": "PLAYER",
+"text": "Who restricted it?",
+"dur": 1.67,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_009": {
+"speaker": "VAULT INTELLIGENCE",
+"text": "Research authority designation unavailable.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"A130_010": {
+"speaker": "NOVA",
+"text": "Operator, I detect no active life-support systems.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"A130_011": {
+"speaker": "PLAYER",
+"text": "Then who is maintaining the facility?",
+"dur": 2.44,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_012": {
+"speaker": "NOVA",
+"text": "I don't know.",
+"dur": 1.24,
+"variants": [
+""
+]
+},
+"A130_013": {
+"speaker": "PLAYER",
+"text": "Someone erased a member of the research team.",
+"dur": 3.01,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_014": {
+"speaker": "NOVA",
+"text": "Yes. The removal occurred after the photograph was recorded.",
+"dur": 3.65,
+"variants": [
+""
+]
+},
+"A130_015": {
+"speaker": "PLAYER",
+"text": "Can you recover the original image?",
+"dur": 2.42,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_016": {
+"speaker": "NOVA",
+"text": "Not from this archive.",
+"dur": 1.62,
+"variants": [
+""
+]
+},
+"A130_017": {
+"speaker": "LEAD RESEARCHER",
+"text": "Begin the second observation.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"A130_018": {
+"speaker": "TECHNICIAN",
+"text": "Signal established.",
+"dur": 1.39,
+"variants": [
+""
+]
+},
+"A130_019": {
+"speaker": "LEAD RESEARCHER",
+"text": "Keep both channels independent.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"A130_020": {
+"speaker": "TECHNICIAN",
+"text": "Understood.",
+"dur": 1.09,
+"variants": [
+""
+]
+},
+"A130_021": {
+"speaker": "RESEARCHER TWO",
+"text": "That's not the original signal.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"A130_022": {
+"speaker": "LEAD RESEARCHER",
+"text": "Terminate the experiment.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A130_023": {
+"speaker": "TECHNICIAN",
+"text": "Authorization override detected.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"A130_024": {
+"speaker": "RESEARCHER TWO",
+"text": "Who authorized that?",
+"dur": 1.84,
+"variants": [
+""
+]
+},
+"A130_025": {
+"speaker": "LEAD RESEARCHER",
+"text": "That's not a communication response.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"A130_026": {
+"speaker": "RESEARCHER TWO",
+"text": "Then what is it?",
+"dur": 1.63,
+"variants": [
+""
+]
+},
+"A130_027": {
+"speaker": "LEAD RESEARCHER",
+"text": "Something is coming through.",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A130_028": {
+"speaker": "PLAYER",
+"text": "NOVA, what did we just see?",
+"dur": 1.88,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_029": {
+"speaker": "NOVA",
+"text": "I cannot identify the object.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"A130_030": {
+"speaker": "PLAYER",
+"text": "Was it alive?",
+"dur": 1.56,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_031": {
+"speaker": "NOVA",
+"text": "The recording does not provide enough evidence.",
+"dur": 2.8,
+"variants": [
+""
+]
+},
+"A130_032": {
+"speaker": "NOVA",
+"text": "The defense network is receiving contradictory commands.",
+"dur": 3.65,
+"variants": [
+""
+]
+},
+"A130_033": {
+"speaker": "PLAYER",
+"text": "Can you restore the original command?",
+"dur": 2.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_034": {
+"speaker": "NOVA",
+"text": "Yes, but I need access to the central authorization system.",
+"dur": 3.72,
+"variants": [
+""
+]
+},
+"A130_035": {
+"speaker": "NOVA",
+"text": "The containment structure was breached.",
+"dur": 2.24,
+"variants": [
+""
+]
+},
+"A130_036": {
+"speaker": "PLAYER",
+"text": "When?",
+"dur": 0.94,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_037": {
+"speaker": "NOVA",
+"text": "The exact date is unavailable. The damage predates the modern Dominion record system.",
+"dur": 5.7,
+"variants": [
+""
+]
+},
+"A130_038": {
+"speaker": "PLAYER",
+"text": "Did whatever arrived escape?",
+"dur": 2.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_039": {
+"speaker": "NOVA",
+"text": "Unknown.",
+"dur": 1.16,
+"variants": [
+""
+]
+},
+"A130_040": {
+"speaker": "UNKNOWN RESEARCHER",
+"text": "We thought the experiment had brought something into the chamber.",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"A130_041": {
+"speaker": "UNKNOWN RESEARCHER",
+"text": "But the readings suggest something was already here.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"A130_042": {
+"speaker": "PLAYER",
+"text": "Already here?",
+"dur": 1.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_043": {
+"speaker": "NOVA",
+"text": "The statement may indicate that the arrival was not a physical entrance.",
+"dur": 4.21,
+"variants": [
+""
+]
+},
+"A130_044": {
+"speaker": "PLAYER",
+"text": "Explain.",
+"dur": 1.26,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_045": {
+"speaker": "NOVA",
+"text": "It may have been a change in the relationship between two existing systems rather than the arrival of a separate object.",
+"dur": 7.09,
+"variants": [
+""
+]
+},
+"A130_046": {
+"speaker": "VAULT INTELLIGENCE",
+"text": "Containment restored.",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"A130_047": {
+"speaker": "PLAYER",
+"text": "What was that?",
+"dur": 1.29,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_048": {
+"speaker": "NOVA",
+"text": "I cannot classify it.",
+"dur": 1.77,
+"variants": [
+""
+]
+},
+"A130_049": {
+"speaker": "PLAYER",
+"text": "Can it come back?",
+"dur": 1.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_050": {
+"speaker": "NOVA",
+"text": "Yes. The containment system is damaged and cannot guarantee permanent isolation.",
+"dur": 5.34,
+"variants": [
+""
+]
+},
+"A130_051": {
+"speaker": "AREN",
+"text": "Voss?",
+"dur": 1.05,
+"variants": [
+""
+]
+},
+"A130_052": {
+"speaker": "PLAYER",
+"text": "Does that mean anything to you?",
+"dur": 2.1,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_053": {
+"speaker": "AREN",
+"text": "No. But the name appears in my family's oldest records.",
+"dur": 4.1,
+"variants": [
+""
+]
+},
+"A130_054": {
+"speaker": "SERA NAHL",
+"text": "Your family?",
+"dur": 1.48,
+"variants": [
+""
+]
+},
+"A130_055": {
+"speaker": "AREN",
+"text": "My ancestors kept records of the old Dominion settlements. There was a story about a researcher who disappeared after an experiment.",
+"dur": 7.96,
+"variants": [
+""
+]
+},
+"A130_056": {
+"speaker": "PLAYER",
+"text": "Was it this one?",
+"dur": 1.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_057": {
+"speaker": "AREN",
+"text": "I don't know. But I want to find out.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"A130_058": {
+"speaker": "PLAYER",
+"text": "Someone transferred the researcher after the experiment.",
+"dur": 3.61,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_059": {
+"speaker": "AREN",
+"text": "Then we find out where.",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"A130_060": {
+"speaker": "UNKNOWN VOICE",
+"text": "You have entered the chamber.",
+"dur": 2.77,
+"variants": [
+""
+]
+},
+"A130_061": {
+"speaker": "PLAYER",
+"text": "You knew what was here.",
+"dur": 1.58,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_062": {
+"speaker": "UNKNOWN VOICE",
+"text": "We knew what happened.",
+"dur": 2.08,
+"variants": [
+""
+]
+},
+"A130_063": {
+"speaker": "PLAYER",
+"text": "What arrived?",
+"dur": 1.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_064": {
+"speaker": "UNKNOWN VOICE",
+"text": "Do not assume that arrival means entrance.",
+"dur": 3.86,
+"variants": [
+""
+]
+},
+"A130_065": {
+"speaker": "PLAYER",
+"text": "Then explain it.",
+"dur": 1.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_066": {
+"speaker": "UNKNOWN VOICE",
+"text": "The experiment changed the relationship between places that were never supposed to be connected in that way.",
+"dur": 7.37,
+"variants": [
+""
+]
+},
+"A130_067": {
+"speaker": "PLAYER",
+"text": "Did it create the Fracture?",
+"dur": 1.93,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_068": {
+"speaker": "UNKNOWN VOICE",
+"text": "It created an opportunity.",
+"dur": 3.17,
+"variants": [
+""
+]
+},
+"A130_069": {
+"speaker": "PLAYER",
+"text": "For what?",
+"dur": 1.18,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_070": {
+"speaker": "UNKNOWN VOICE",
+"text": "For something that had been waiting.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"A130_071": {
+"speaker": "PLAYER",
+"text": "Waiting where?",
+"dur": 1.41,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_072": {
+"speaker": "NOVA",
+"text": "The voice may have deliberately avoided describing the entity.",
+"dur": 3.76,
+"variants": [
+""
+]
+},
+"A130_073": {
+"speaker": "PLAYER",
+"text": "Or they don't know what it is.",
+"dur": 1.93,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_074": {
+"speaker": "NOVA",
+"text": "Both possibilities remain.",
+"dur": 1.86,
+"variants": [
+""
+]
+},
+"A130_075": {
+"speaker": "THE LAST UNNAMED",
+"text": "The second activation changed something. We still don't know exactly what.",
+"dur": 4.27,
+"variants": [
+""
+]
+},
+"A130_076": {
+"speaker": "MAELIN",
+"text": "And the missing researcher may have witnessed the event directly.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"A130_077": {
+"speaker": "PLAYER",
+"text": "The record says they were transferred.",
+"dur": 2.18,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_078": {
+"speaker": "AREN",
+"text": "Someone moved them after the evacuation.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"A130_079": {
+"speaker": "SERA NAHL",
+"text": "Where?",
+"dur": 1.09,
+"variants": [
+""
+]
+},
+"A130_080": {
+"speaker": "NOVA",
+"text": "The transfer route leads to a facility outside the original research network.",
+"dur": 4.82,
+"variants": [
+""
+]
+},
+"A130_081": {
+"speaker": "PLAYER",
+"text": "Name?",
+"dur": 1.01,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_082": {
+"speaker": "AREN",
+"text": "That place appears in my family's records, too.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"A130_083": {
+"speaker": "PLAYER",
+"text": "Then we'll go there.",
+"dur": 1.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A130_084": {
+"speaker": "UNKNOWN VOICE",
+"text": "That was not the first arrival.",
+"dur": 3.24,
+"variants": [
+""
+]
+},
+"A131_001": {
+"speaker": "AREN",
+"text": "My family records mention this place. They called it a station where people went when they needed to disappear.",
+"dur": 6.3,
+"variants": [
+""
+]
+},
+"A131_002": {
+"speaker": "PLAYER",
+"text": "Disappear from whom?",
+"dur": 1.73,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_003": {
+"speaker": "AREN",
+"text": "That's the part nobody wrote down.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"A131_004": {
+"speaker": "SERA NAHL",
+"text": "Someone's been here recently.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"A131_005": {
+"speaker": "NOVA",
+"text": "The facility has maintained internal power for an extended period.",
+"dur": 4.29,
+"variants": [
+""
+]
+},
+"A131_006": {
+"speaker": "PLAYER",
+"text": "How long?",
+"dur": 1.22,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_007": {
+"speaker": "NOVA",
+"text": "At least several generations.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"A131_008": {
+"speaker": "PLAYER",
+"text": "Then why does nobody know it's here?",
+"dur": 2.35,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_009": {
+"speaker": "NOVA",
+"text": "That is what we need to determine.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"A131_010": {
+"speaker": "STATION INTELLIGENCE",
+"text": "Personnel transfer authorization recognized.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"A131_011": {
+"speaker": "PLAYER",
+"text": "We're here for Dr. Elian Voss.",
+"dur": 2.67,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_012": {
+"speaker": "STATION INTELLIGENCE",
+"text": "Personnel status: unresolved.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"A131_013": {
+"speaker": "PLAYER",
+"text": "NOVA, what does this represent?",
+"dur": 2.27,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_014": {
+"speaker": "NOVA",
+"text": "The drawing predates the Dominion's modern records. I cannot determine its meaning.",
+"dur": 5.02,
+"variants": [
+""
+]
+},
+"A131_015": {
+"speaker": "AREN",
+"text": "Elian Voss.",
+"dur": 1.61,
+"variants": [
+""
+]
+},
+"A131_016": {
+"speaker": "PLAYER",
+"text": "You recognize the handwriting?",
+"dur": 2.07,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_017": {
+"speaker": "AREN",
+"text": "No. But this name appears in my family's records beside a warning.",
+"dur": 4.53,
+"variants": [
+""
+]
+},
+"A131_018": {
+"speaker": "PLAYER",
+"text": "What warning?",
+"dur": 1.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_019": {
+"speaker": "PLAYER",
+"text": "Someone moved them here to keep them safe.",
+"dur": 2.61,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_020": {
+"speaker": "NOVA",
+"text": "That is one interpretation of the record.",
+"dur": 2.56,
+"variants": [
+""
+]
+},
+"A131_021": {
+"speaker": "AREN",
+"text": "Or to keep them away from everyone else.",
+"dur": 2.91,
+"variants": [
+""
+]
+},
+"A131_022": {
+"speaker": "STATION INTELLIGENCE",
+"text": "Unauthorized access detected.",
+"dur": 2.38,
+"variants": [
+""
+]
+},
+"A131_023": {
+"speaker": "PLAYER",
+"text": "We're looking for a missing researcher.",
+"dur": 2.25,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_024": {
+"speaker": "STATION INTELLIGENCE",
+"text": "Personnel privacy must be maintained.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"A131_025": {
+"speaker": "NOVA",
+"text": "The system is interpreting your request as a security breach.",
+"dur": 3.72,
+"variants": [
+""
+]
+},
+"A131_026": {
+"speaker": "PLAYER",
+"text": "Can you convince it otherwise?",
+"dur": 2.12,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_027": {
+"speaker": "NOVA",
+"text": "I can restore its original personnel protection rules.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"A131_028": {
+"speaker": "MARA VENN",
+"text": "You're not supposed to be here.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"A131_029": {
+"speaker": "PLAYER",
+"text": "We're looking for Dr. Elian Voss.",
+"dur": 2.74,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_030": {
+"speaker": "MARA VENN",
+"text": "Who sent you?",
+"dur": 1.31,
+"variants": [
+""
+]
+},
+"A131_031": {
+"speaker": "PLAYER",
+"text": "No one. We found the transfer record.",
+"dur": 2.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_032": {
+"speaker": "MARA VENN",
+"text": "Then you've opened something that was meant to stay closed.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"A131_033": {
+"speaker": "PLAYER",
+"text": "What happened here?",
+"dur": 1.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_034": {
+"speaker": "MARA VENN",
+"text": "You're a Voss.",
+"dur": 1.26,
+"variants": [
+""
+]
+},
+"A131_035": {
+"speaker": "AREN",
+"text": "You knew my family?",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"A131_036": {
+"speaker": "MARA VENN",
+"text": "I knew the name.",
+"dur": 1.41,
+"variants": [
+""
+]
+},
+"A131_037": {
+"speaker": "MARA VENN",
+"text": "They believed the experiment had caused the anomaly.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"A131_038": {
+"speaker": "PLAYER",
+"text": "Did they prove it?",
+"dur": 1.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_039": {
+"speaker": "MARA VENN",
+"text": "No. They discovered something worse.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"A131_040": {
+"speaker": "PLAYER",
+"text": "What?",
+"dur": 0.9,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_041": {
+"speaker": "MARA VENN",
+"text": "The anomaly was changing before the experiment.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A131_042": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The first researchers believed they were studying a connection between two populations.",
+"dur": 5.17,
+"variants": [
+""
+]
+},
+"A131_043": {
+"speaker": "DR. ELIAN VOSS",
+"text": "But the evidence suggests they were studying the effects of something much larger.",
+"dur": 4.76,
+"variants": [
+""
+]
+},
+"A131_044": {
+"speaker": "ASSISTANT",
+"text": "Are you saying the anomaly existed before the boundary?",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"A131_045": {
+"speaker": "DR. ELIAN VOSS",
+"text": "I'm saying our records are too incomplete to establish when it began.",
+"dur": 4.38,
+"variants": [
+""
+]
+},
+"A131_046": {
+"speaker": "ASSISTANT",
+"text": "Then what did Project Return do?",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"A131_047": {
+"speaker": "DR. ELIAN VOSS",
+"text": "It gave the anomaly a way to respond.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"A131_048": {
+"speaker": "PLAYER",
+"text": "Can we find Dr. Voss?",
+"dur": 2.18,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_049": {
+"speaker": "NOVA",
+"text": "The transfer records indicate that the researcher left the Quiet Station.",
+"dur": 4.38,
+"variants": [
+""
+]
+},
+"A131_050": {
+"speaker": "PLAYER",
+"text": "Where?",
+"dur": 0.97,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_051": {
+"speaker": "NOVA",
+"text": "The destination is partially encrypted.",
+"dur": 2.63,
+"variants": [
+""
+]
+},
+"A131_052": {
+"speaker": "AREN",
+"text": "My family records mention a second name connected to this station.",
+"dur": 4.7,
+"variants": [
+""
+]
+},
+"A131_053": {
+"speaker": "PLAYER",
+"text": "What name?",
+"dur": 1.26,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_054": {
+"speaker": "AREN",
+"text": "The Far Meridian.",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A131_055": {
+"speaker": "UNKNOWN AUTHORITY",
+"text": "Prevent personnel record recovery.",
+"dur": 2.74,
+"variants": [
+""
+]
+},
+"A131_056": {
+"speaker": "STATION WARDEN",
+"text": "Conflicting with personnel protection.",
+"dur": 2.34,
+"variants": [
+""
+]
+},
+"A131_057": {
+"speaker": "NOVA",
+"text": "The new command is attempting to override its original purpose.",
+"dur": 3.97,
+"variants": [
+""
+]
+},
+"A131_058": {
+"speaker": "STATION WARDEN",
+"text": "Personnel protection restored.",
+"dur": 2.17,
+"variants": [
+""
+]
+},
+"A131_059": {
+"speaker": "PLAYER",
+"text": "Who issued that command?",
+"dur": 2.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_060": {
+"speaker": "STATION WARDEN",
+"text": "Authorization unavailable.",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"A131_061": {
+"speaker": "DR. ELIAN VOSS",
+"text": "If someone is watching this, the station has finally allowed access to the restricted records.",
+"dur": 5.77,
+"variants": [
+""
+]
+},
+"A131_062": {
+"speaker": "DR. ELIAN VOSS",
+"text": "I was transferred because I refused to certify the second activation as an accident.",
+"dur": 5.72,
+"variants": [
+""
+]
+},
+"A131_063": {
+"speaker": "PLAYER",
+"text": "Who authorized it?",
+"dur": 1.67,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_064": {
+"speaker": "DR. ELIAN VOSS",
+"text": "I never discovered the identity. But I found evidence that the continuation authority was already operating before the Return Array was activated.",
+"dur": 10.1,
+"variants": [
+""
+]
+},
+"A131_065": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The experiment did not begin the interference. It exposed a system that had already been working behind the original agreement.",
+"dur": 7.9,
+"variants": [
+""
+]
+},
+"A131_066": {
+"speaker": "PLAYER",
+"text": "What system?",
+"dur": 1.31,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_067": {
+"speaker": "DR. ELIAN VOSS",
+"text": "An external maintenance network. It was not created by our researchers, and it was not part of the original separation agreement.",
+"dur": 7.94,
+"variants": [
+""
+]
+},
+"A131_068": {
+"speaker": "DR. ELIAN VOSS",
+"text": "If you find the Far Meridian, do not trust its designation.",
+"dur": 4.04,
+"variants": [
+""
+]
+},
+"A131_069": {
+"speaker": "NOVA",
+"text": "The Far Meridian appears to be another research facility.",
+"dur": 3.59,
+"variants": [
+""
+]
+},
+"A131_070": {
+"speaker": "AREN",
+"text": "Then why did Dr. Voss warn us?",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"A131_071": {
+"speaker": "PLAYER",
+"text": "Because it might not be what the records say it is.",
+"dur": 3.06,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_072": {
+"speaker": "MARA VENN",
+"text": "Elian didn't leave alone.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"A131_073": {
+"speaker": "PLAYER",
+"text": "Who went with them?",
+"dur": 1.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_074": {
+"speaker": "MARA VENN",
+"text": "Several people. They believed the station was being monitored.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"A131_075": {
+"speaker": "AREN",
+"text": "By the external network?",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A131_076": {
+"speaker": "MARA VENN",
+"text": "That's what they thought.",
+"dur": 1.67,
+"variants": [
+""
+]
+},
+"A131_077": {
+"speaker": "PLAYER",
+"text": "Did they find the source?",
+"dur": 1.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_078": {
+"speaker": "MARA VENN",
+"text": "They found a location that should not have existed in our records.",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"A131_079": {
+"speaker": "PLAYER",
+"text": "The Far Meridian?",
+"dur": 1.56,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_080": {
+"speaker": "MARA VENN",
+"text": "Yes.",
+"dur": 0.94,
+"variants": [
+""
+]
+},
+"A131_081": {
+"speaker": "MARA VENN",
+"text": "Elian wanted this to reach someone who would ask questions instead of issuing orders.",
+"dur": 4.46,
+"variants": [
+""
+]
+},
+"A131_082": {
+"speaker": "PLAYER",
+"text": "Why didn't you leave?",
+"dur": 1.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_083": {
+"speaker": "MARA VENN",
+"text": "Someone had to keep the station alive.",
+"dur": 2.59,
+"variants": [
+""
+]
+},
+"A131_084": {
+"speaker": "SERA NAHL",
+"text": "What did you find?",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"A131_085": {
+"speaker": "PLAYER",
+"text": "Dr. Voss was transferred again. They discovered an external network operating before Project Return.",
+"dur": 7.32,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_086": {
+"speaker": "AREN",
+"text": "And the next location is the Far Meridian.",
+"dur": 3.38,
+"variants": [
+""
+]
+},
+"A131_087": {
+"speaker": "NOVA",
+"text": "The Far Meridian is not recorded in any modern territorial database.",
+"dur": 5.02,
+"variants": [
+""
+]
+},
+"A131_088": {
+"speaker": "PLAYER",
+"text": "Then how did Dr. Voss find it?",
+"dur": 2.78,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_089": {
+"speaker": "NOVA",
+"text": "I cannot determine that.",
+"dur": 1.73,
+"variants": [
+""
+]
+},
+"A131_090": {
+"speaker": "PLAYER",
+"text": "Did you see that?",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_091": {
+"speaker": "NOVA",
+"text": "Yes.",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"A131_092": {
+"speaker": "PLAYER",
+"text": "What was it?",
+"dur": 1.29,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A131_093": {
+"speaker": "NOVA",
+"text": "An incomplete location reference. Its coordinates do not correspond to any mapped terrestrial site.",
+"dur": 6.32,
+"variants": [
+""
+]
+},
+"A131_094": {
+"speaker": "AREN",
+"text": "So this goes beyond the Dominion.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"A131_095": {
+"speaker": "PLAYER",
+"text": "It always did.",
+"dur": 1.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
 "SC01_001": {
 "speaker": "NOVA",
 "text": "A child has been asking every soldier in Haven-01 for the person who lifted the bus.",
@@ -96390,6 +99382,319 @@
 "NOVA|An ancient terrestrial research complex. Designation: The Convergence Site.": "A127_085",
 "THE LAST UNNAMED|That would be where both populations studied the condition before separation.": "A127_086",
 "PLAYER|Then that's where we find out what they were afraid of.": "A127_087",
+"AREN|Whatever happened here, they built this place to last.": "A128_001",
+"SERA NAHL|Look at the towers. They're not defensive.": "A128_002",
+"PLAYER|What were they observing?": "A128_003",
+"NOVA|Multiple energy-monitoring systems. Geological sensors. Atmospheric measurement equipment. And one additional category I cannot identify.": "A128_004",
+"PLAYER|Can you access the facility?": "A128_005",
+"NOVA|Not without its original research authorization.": "A128_006",
+"AREN|Then let's find out who still has it.": "A128_007",
+"FACILITY INTELLIGENCE|Research personnel not recognized.": "A128_008",
+"PLAYER|We're here to recover the original investigation.": "A128_009",
+"FACILITY INTELLIGENCE|Investigation remains incomplete.": "A128_010",
+"NOVA|These records predate the first separation agreement.": "A128_011",
+"PLAYER|So the problem existed before the boundary.": "A128_012",
+"PLAYER|And they couldn't understand it.": "A128_014",
+"NOVA|That appears to be the case.": "A128_015",
+"NOVA|The facility is distinguishing between observation and intervention.": "A128_016",
+"PLAYER|It doesn't want us repeating the original mistake.": "A128_017",
+"RESEARCHER ONE|The readings are changing again.": "A128_019",
+"RESEARCHER TWO|Not on our side.": "A128_020",
+"RESEARCHER ONE|Then we're not observing the same event.": "A128_021",
+"RESEARCHER TWO|We are. The measurements are connected, but the response is different.": "A128_022",
+"THIRD RESEARCHER|Stop trying to synchronize the systems. We need to understand why they disagree.": "A128_023",
+"PLAYER|Is this the Fracture?": "A128_024",
+"NOVA|The energy behavior has similarities to modern Fracture activity.": "A128_025",
+"PLAYER|How similar?": "A128_026",
+"NOVA|Insufficient data to establish direct causation.": "A128_027",
+"NOVA|This is the first documented observation of the central anomaly.": "A128_028",
+"FACILITY INTELLIGENCE|Containment integrity declining.": "A128_029",
+"PLAYER|NOVA, what happens if it fails?": "A128_030",
+"NOVA|I cannot establish the consequences.": "A128_031",
+"PLAYER|Then we don't let it fail.": "A128_032",
+"FACILITY INTELLIGENCE|Original research status: suspended.": "A128_033",
+"PLAYER|Why was it suspended?": "A128_034",
+"FACILITY INTELLIGENCE|Uncontrolled interaction risk exceeded approved limits.": "A128_035",
+"NOVA|The original research team stopped experimenting voluntarily.": "A128_036",
+"PLAYER|They knew it was dangerous.": "A128_037",
+"LEAD RESEARCHER|We have spent years trying to establish whether the anomaly is a source, a consequence, or a connection.": "A128_039",
+"SECOND RESEARCHER|And what have we established?": "A128_040",
+"LEAD RESEARCHER|That it responds to observation, but not consistently.": "A128_041",
+"SECOND RESEARCHER|Then we cannot control it.": "A128_042",
+"LEAD RESEARCHER|We were never authorized to control it.": "A128_043",
+"NOVA|The external signal is forcing the Warden to combine its defensive systems.": "A128_044",
+"NOVA|Yes. Disable the external control nodes.": "A128_046",
+"CONVERGENCE WARDEN|Observation restored.": "A128_047",
+"PLAYER|What were you protecting?": "A128_048",
+"CONVERGENCE WARDEN|Unresolved condition.": "A128_049",
+"PLAYER|So they separated because they couldn't safely study it together.": "A128_050",
+"NOVA|That is consistent with the available evidence.": "A128_051",
+"PLAYER|Did separation stop it?": "A128_052",
+"NOVA|The records do not establish that.": "A128_053",
+"LEAD RESEARCHER|We cannot promise that separation will resolve the condition.": "A128_054",
+"SECOND RESEARCHER|Then why recommend it?": "A128_055",
+"LEAD RESEARCHER|Because continued forced interaction is making the condition less predictable.": "A128_056",
+"THIRD RESEARCHER|And if separation becomes permanent?": "A128_057",
+"LEAD RESEARCHER|Then future generations must have the right to reconsider it.": "A128_058",
+"PLAYER|They never knew whether the boundary would solve anything.": "A128_059",
+"NOVA|Correct. It was a precaution, not a confirmed cure.": "A128_060",
+"PLAYER|Who restarted it?": "A128_061",
+"NOVA|The identity record has been removed.": "A128_062",
+"PLAYER|Was that when the modern Fracture began?": "A128_063",
+"NOVA|The timing is consistent with a later disturbance, but this recording alone cannot establish that connection.": "A128_064",
+"PLAYER|Can you trace the control system?": "A128_065",
+"NOVA|It uses an authority structure related to the external network identified at the First Seal.": "A128_066",
+"UNKNOWN VOICE|You have entered the original research chamber.": "A128_067",
+"UNKNOWN VOICE|Someone who remembers why it was closed.": "A128_069",
+"PLAYER|What happened here?": "A128_070",
+"UNKNOWN VOICE|We believed observation would be enough.": "A128_071",
+"PLAYER|Did the boundary stop the anomaly?": "A128_074",
+"UNKNOWN VOICE|It stopped our direct interaction. That was all we could prove.": "A128_075",
+"PLAYER|Then why maintain it for so long?": "A128_076",
+"UNKNOWN VOICE|Because no one had established whether the original condition had changed.": "A128_077",
+"PLAYER|Has it?": "A128_078",
+"UNKNOWN VOICE|You have already seen the answer.": "A128_079",
+"NOVA|The signal contained an additional data fragment.": "A128_080",
+"PLAYER|What does it show?": "A128_081",
+"MAELIN|The separation was never proven to be a permanent solution.": "A128_082",
+"THE LAST UNNAMED|And someone restarted the original experiment without authorization.": "A128_083",
+"SERA NAHL|Could that have caused the Fracture?": "A128_084",
+"NOVA|It may be connected. The evidence is not sufficient to establish causation.": "A128_085",
+"PLAYER|What is Project Return?": "A128_086",
+"NOVA|An experimental authorization sequence. Its original purpose remains encrypted.": "A128_087",
+"THE LAST UNNAMED|Then we have to find the Return Array.": "A128_088",
+"MAELIN|Carefully. We still do not know what the original researchers were trying to prevent.": "A128_089",
+"PLAYER|We're not going to repeat their mistake.": "A128_090",
+"NOVA|Operator. Something just responded to the research archive.": "A128_091",
+"AREN|That thing looks like it was built to communicate with something.": "A129_001",
+"SERA NAHL|Or bring something here.": "A129_002",
+"PLAYER|Let's hope we're wrong.": "A129_003",
+"NOVA|The Array is drawing power from underground sources.": "A129_004",
+"PLAYER|Is it active?": "A129_005",
+"NOVA|Partially. One tower is operating above its historical limits.": "A129_006",
+"NOVA|Not without knowing which systems are maintaining containment.": "A129_008",
+"ARRAY INTELLIGENCE|Project Return authorization detected.": "A129_009",
+"PLAYER|That wasn't us.": "A129_010",
+"ARRAY INTELLIGENCE|Awaiting final authorization.": "A129_012",
+"PLAYER|Someone extended the authorization.": "A129_013",
+"NOVA|Yes. The extension does not include the required independent review.": "A129_014",
+"PLAYER|Same pattern as the Dominion.": "A129_015",
+"NOVA|Structurally similar. The issuing authority is different.": "A129_016",
+"AREN|So someone used the same trick in two completely separate systems.": "A129_017",
+"PLAYER|Or the systems were never as separate as we thought.": "A129_018",
+"NOVA|The external signal is modifying the defense network.": "A129_019",
+"PLAYER|Can you separate the original commands from the new ones?": "A129_020",
+"NOVA|Yes. But the modified systems will remain hostile until their control relays are disabled.": "A129_021",
+"LEAD RESEARCHER|The original agreement was never intended to erase the connection between our populations.": "A129_022",
+"SECOND RESEARCHER|Then what does Project Return do?": "A129_023",
+"LEAD RESEARCHER|It tests whether communication can be restored without forcing synchronization.": "A129_024",
+"SECOND RESEARCHER|And if the system responds?": "A129_025",
+"LEAD RESEARCHER|We observe. We do not compel.": "A129_026",
+"LATER RESEARCHER|The anomaly has changed. The Array is receiving a response from beyond the original observation field.": "A129_027",
+"ASSISTANT|Should we terminate the experiment?": "A129_028",
+"LATER RESEARCHER|Yes. Until we understand what is answering.": "A129_029",
+"PLAYER|Someone activated this after they knew it was responding.": "A129_030",
+"NOVA|That is what the records suggest.": "A129_031",
+"UNKNOWN SIGNAL|Return process must continue.": "A129_032",
+"NOVA|The command does not originate from the Array.": "A129_033",
+"ARRAY EXECUTOR|Original limits restored.": "A129_034",
+"PLAYER|Someone turned a communication test into something else.": "A129_035",
+"NOVA|Yes. The later continuation order expanded the experiment beyond its original scope.": "A129_036",
+"PLAYER|Did they open anything?": "A129_037",
+"NOVA|The records indicate that the experiment produced a temporary response.": "A129_038",
+"PLAYER|What kind?": "A129_039",
+"NOVA|The Array recorded a spatial disturbance.": "A129_040",
+"PLAYER|Is that the Fracture?": "A129_041",
+"NOVA|It shares characteristics with modern Fracture events. Direct causation remains unconfirmed.": "A129_042",
+"UNKNOWN RESEARCHER|The Return experiment was not supposed to be repeated.": "A129_043",
+"UNKNOWN RESEARCHER|The first activation produced a response. The second produced an arrival.": "A129_045",
+"UNKNOWN RESEARCHER|We believed we were reconnecting two separated populations.": "A129_046",
+"UNKNOWN RESEARCHER|We were wrong.": "A129_047",
+"PLAYER|An arrival?": "A129_048",
+"NOVA|The record does not identify what arrived.": "A129_049",
+"PLAYER|Can you recover the second activation?": "A129_050",
+"NOVA|The relevant data was transferred elsewhere.": "A129_051",
+"UNKNOWN VOICE|You have discovered Project Return.": "A129_052",
+"UNKNOWN VOICE|We knew the first experiment was incomplete.": "A129_054",
+"PLAYER|Who authorized the second activation?": "A129_055",
+"UNKNOWN VOICE|Someone who believed the agreement was no longer necessary.": "A129_056",
+"UNKNOWN VOICE|The name was removed from our records.": "A129_058",
+"PLAYER|What arrived?": "A129_059",
+"UNKNOWN VOICE|That is why we stopped answering.": "A129_060",
+"NOVA|The source of the communication is moving.": "A129_061",
+"NOVA|The signal is no longer following the same route.": "A129_063",
+"PLAYER|Can you track it?": "A129_064",
+"NOVA|Not reliably.": "A129_065",
+"THE LAST UNNAMED|The experiment was never approved to open the boundary.": "A129_066",
+"MAELIN|And someone continued it after the original researchers stopped.": "A129_067",
+"SERA NAHL|Could that have brought the Fracture here?": "A129_068",
+"NOVA|The evidence suggests a possible relationship. We cannot yet prove that the second activation caused the modern Fracture.": "A129_069",
+"PLAYER|Then we find the Arrival Vault.": "A129_070",
+"AREN|What do you think arrived?": "A129_071",
+"NOVA|Operator, the record contains a second presence.": "A129_072",
+"PLAYER|Identify it.": "A129_073",
+"AREN|Whoever built this didn't want anyone wandering inside.": "A130_001",
+"SERA NAHL|Look at the doors. There aren't any handles.": "A130_002",
+"NOVA|The facility recognizes the Project Return designation.": "A130_003",
+"NOVA|Not yet. It requires an arrival record.": "A130_005",
+"VAULT INTELLIGENCE|Historical authorization recognized.": "A130_006",
+"VAULT INTELLIGENCE|Arrival record remains restricted.": "A130_007",
+"PLAYER|Who restricted it?": "A130_008",
+"VAULT INTELLIGENCE|Research authority designation unavailable.": "A130_009",
+"NOVA|Operator, I detect no active life-support systems.": "A130_010",
+"PLAYER|Then who is maintaining the facility?": "A130_011",
+"PLAYER|Someone erased a member of the research team.": "A130_013",
+"NOVA|Yes. The removal occurred after the photograph was recorded.": "A130_014",
+"PLAYER|Can you recover the original image?": "A130_015",
+"NOVA|Not from this archive.": "A130_016",
+"LEAD RESEARCHER|Begin the second observation.": "A130_017",
+"TECHNICIAN|Signal established.": "A130_018",
+"LEAD RESEARCHER|Keep both channels independent.": "A130_019",
+"TECHNICIAN|Understood.": "A130_020",
+"RESEARCHER TWO|That's not the original signal.": "A130_021",
+"LEAD RESEARCHER|Terminate the experiment.": "A130_022",
+"TECHNICIAN|Authorization override detected.": "A130_023",
+"RESEARCHER TWO|Who authorized that?": "A130_024",
+"LEAD RESEARCHER|That's not a communication response.": "A130_025",
+"RESEARCHER TWO|Then what is it?": "A130_026",
+"LEAD RESEARCHER|Something is coming through.": "A130_027",
+"PLAYER|NOVA, what did we just see?": "A130_028",
+"NOVA|I cannot identify the object.": "A130_029",
+"PLAYER|Was it alive?": "A130_030",
+"NOVA|The recording does not provide enough evidence.": "A130_031",
+"NOVA|The defense network is receiving contradictory commands.": "A130_032",
+"PLAYER|Can you restore the original command?": "A130_033",
+"NOVA|Yes, but I need access to the central authorization system.": "A130_034",
+"NOVA|The containment structure was breached.": "A130_035",
+"NOVA|The exact date is unavailable. The damage predates the modern Dominion record system.": "A130_037",
+"PLAYER|Did whatever arrived escape?": "A130_038",
+"UNKNOWN RESEARCHER|We thought the experiment had brought something into the chamber.": "A130_040",
+"UNKNOWN RESEARCHER|But the readings suggest something was already here.": "A130_041",
+"PLAYER|Already here?": "A130_042",
+"NOVA|The statement may indicate that the arrival was not a physical entrance.": "A130_043",
+"NOVA|It may have been a change in the relationship between two existing systems rather than the arrival of a separate object.": "A130_045",
+"VAULT INTELLIGENCE|Containment restored.": "A130_046",
+"NOVA|I cannot classify it.": "A130_048",
+"PLAYER|Can it come back?": "A130_049",
+"NOVA|Yes. The containment system is damaged and cannot guarantee permanent isolation.": "A130_050",
+"AREN|Voss?": "A130_051",
+"PLAYER|Does that mean anything to you?": "A130_052",
+"AREN|No. But the name appears in my family's oldest records.": "A130_053",
+"SERA NAHL|Your family?": "A130_054",
+"AREN|My ancestors kept records of the old Dominion settlements. There was a story about a researcher who disappeared after an experiment.": "A130_055",
+"PLAYER|Was it this one?": "A130_056",
+"AREN|I don't know. But I want to find out.": "A130_057",
+"PLAYER|Someone transferred the researcher after the experiment.": "A130_058",
+"AREN|Then we find out where.": "A130_059",
+"UNKNOWN VOICE|You have entered the chamber.": "A130_060",
+"PLAYER|You knew what was here.": "A130_061",
+"UNKNOWN VOICE|We knew what happened.": "A130_062",
+"UNKNOWN VOICE|Do not assume that arrival means entrance.": "A130_064",
+"UNKNOWN VOICE|The experiment changed the relationship between places that were never supposed to be connected in that way.": "A130_066",
+"PLAYER|Did it create the Fracture?": "A130_067",
+"UNKNOWN VOICE|It created an opportunity.": "A130_068",
+"UNKNOWN VOICE|For something that had been waiting.": "A130_070",
+"PLAYER|Waiting where?": "A130_071",
+"NOVA|The voice may have deliberately avoided describing the entity.": "A130_072",
+"PLAYER|Or they don't know what it is.": "A130_073",
+"NOVA|Both possibilities remain.": "A130_074",
+"THE LAST UNNAMED|The second activation changed something. We still don't know exactly what.": "A130_075",
+"MAELIN|And the missing researcher may have witnessed the event directly.": "A130_076",
+"PLAYER|The record says they were transferred.": "A130_077",
+"AREN|Someone moved them after the evacuation.": "A130_078",
+"SERA NAHL|Where?": "A130_079",
+"NOVA|The transfer route leads to a facility outside the original research network.": "A130_080",
+"PLAYER|Name?": "A130_081",
+"AREN|That place appears in my family's records, too.": "A130_082",
+"PLAYER|Then we'll go there.": "A130_083",
+"UNKNOWN VOICE|That was not the first arrival.": "A130_084",
+"AREN|My family records mention this place. They called it a station where people went when they needed to disappear.": "A131_001",
+"PLAYER|Disappear from whom?": "A131_002",
+"AREN|That's the part nobody wrote down.": "A131_003",
+"SERA NAHL|Someone's been here recently.": "A131_004",
+"NOVA|The facility has maintained internal power for an extended period.": "A131_005",
+"NOVA|At least several generations.": "A131_007",
+"PLAYER|Then why does nobody know it's here?": "A131_008",
+"NOVA|That is what we need to determine.": "A131_009",
+"STATION INTELLIGENCE|Personnel transfer authorization recognized.": "A131_010",
+"PLAYER|We're here for Dr. Elian Voss.": "A131_011",
+"STATION INTELLIGENCE|Personnel status: unresolved.": "A131_012",
+"PLAYER|NOVA, what does this represent?": "A131_013",
+"NOVA|The drawing predates the Dominion's modern records. I cannot determine its meaning.": "A131_014",
+"AREN|Elian Voss.": "A131_015",
+"PLAYER|You recognize the handwriting?": "A131_016",
+"AREN|No. But this name appears in my family's records beside a warning.": "A131_017",
+"PLAYER|What warning?": "A131_018",
+"PLAYER|Someone moved them here to keep them safe.": "A131_019",
+"NOVA|That is one interpretation of the record.": "A131_020",
+"AREN|Or to keep them away from everyone else.": "A131_021",
+"STATION INTELLIGENCE|Unauthorized access detected.": "A131_022",
+"PLAYER|We're looking for a missing researcher.": "A131_023",
+"STATION INTELLIGENCE|Personnel privacy must be maintained.": "A131_024",
+"NOVA|The system is interpreting your request as a security breach.": "A131_025",
+"PLAYER|Can you convince it otherwise?": "A131_026",
+"NOVA|I can restore its original personnel protection rules.": "A131_027",
+"MARA VENN|You're not supposed to be here.": "A131_028",
+"PLAYER|We're looking for Dr. Elian Voss.": "A131_029",
+"MARA VENN|Who sent you?": "A131_030",
+"PLAYER|No one. We found the transfer record.": "A131_031",
+"MARA VENN|Then you've opened something that was meant to stay closed.": "A131_032",
+"MARA VENN|You're a Voss.": "A131_034",
+"AREN|You knew my family?": "A131_035",
+"MARA VENN|I knew the name.": "A131_036",
+"MARA VENN|They believed the experiment had caused the anomaly.": "A131_037",
+"PLAYER|Did they prove it?": "A131_038",
+"MARA VENN|No. They discovered something worse.": "A131_039",
+"MARA VENN|The anomaly was changing before the experiment.": "A131_041",
+"DR. ELIAN VOSS|The first researchers believed they were studying a connection between two populations.": "A131_042",
+"DR. ELIAN VOSS|But the evidence suggests they were studying the effects of something much larger.": "A131_043",
+"ASSISTANT|Are you saying the anomaly existed before the boundary?": "A131_044",
+"DR. ELIAN VOSS|I'm saying our records are too incomplete to establish when it began.": "A131_045",
+"ASSISTANT|Then what did Project Return do?": "A131_046",
+"DR. ELIAN VOSS|It gave the anomaly a way to respond.": "A131_047",
+"PLAYER|Can we find Dr. Voss?": "A131_048",
+"NOVA|The transfer records indicate that the researcher left the Quiet Station.": "A131_049",
+"NOVA|The destination is partially encrypted.": "A131_051",
+"AREN|My family records mention a second name connected to this station.": "A131_052",
+"PLAYER|What name?": "A131_053",
+"AREN|The Far Meridian.": "A131_054",
+"UNKNOWN AUTHORITY|Prevent personnel record recovery.": "A131_055",
+"STATION WARDEN|Conflicting with personnel protection.": "A131_056",
+"NOVA|The new command is attempting to override its original purpose.": "A131_057",
+"STATION WARDEN|Personnel protection restored.": "A131_058",
+"PLAYER|Who issued that command?": "A131_059",
+"STATION WARDEN|Authorization unavailable.": "A131_060",
+"DR. ELIAN VOSS|If someone is watching this, the station has finally allowed access to the restricted records.": "A131_061",
+"DR. ELIAN VOSS|I was transferred because I refused to certify the second activation as an accident.": "A131_062",
+"PLAYER|Who authorized it?": "A131_063",
+"DR. ELIAN VOSS|I never discovered the identity. But I found evidence that the continuation authority was already operating before the Return Array was activated.": "A131_064",
+"DR. ELIAN VOSS|The experiment did not begin the interference. It exposed a system that had already been working behind the original agreement.": "A131_065",
+"PLAYER|What system?": "A131_066",
+"DR. ELIAN VOSS|An external maintenance network. It was not created by our researchers, and it was not part of the original separation agreement.": "A131_067",
+"DR. ELIAN VOSS|If you find the Far Meridian, do not trust its designation.": "A131_068",
+"NOVA|The Far Meridian appears to be another research facility.": "A131_069",
+"AREN|Then why did Dr. Voss warn us?": "A131_070",
+"PLAYER|Because it might not be what the records say it is.": "A131_071",
+"MARA VENN|Elian didn't leave alone.": "A131_072",
+"PLAYER|Who went with them?": "A131_073",
+"MARA VENN|Several people. They believed the station was being monitored.": "A131_074",
+"AREN|By the external network?": "A131_075",
+"MARA VENN|That's what they thought.": "A131_076",
+"PLAYER|Did they find the source?": "A131_077",
+"MARA VENN|They found a location that should not have existed in our records.": "A131_078",
+"PLAYER|The Far Meridian?": "A131_079",
+"MARA VENN|Yes.": "A131_080",
+"MARA VENN|Elian wanted this to reach someone who would ask questions instead of issuing orders.": "A131_081",
+"PLAYER|Why didn't you leave?": "A131_082",
+"MARA VENN|Someone had to keep the station alive.": "A131_083",
+"SERA NAHL|What did you find?": "A131_084",
+"PLAYER|Dr. Voss was transferred again. They discovered an external network operating before Project Return.": "A131_085",
+"AREN|And the next location is the Far Meridian.": "A131_086",
+"NOVA|The Far Meridian is not recorded in any modern territorial database.": "A131_087",
+"PLAYER|Then how did Dr. Voss find it?": "A131_088",
+"NOVA|An incomplete location reference. Its coordinates do not correspond to any mapped terrestrial site.": "A131_093",
+"AREN|So this goes beyond the Dominion.": "A131_094",
+"PLAYER|It always did.": "A131_095",
 "NOVA|A child has been asking every soldier in Haven-01 for the person who lifted the bus.": "SC01_001",
 "PLAYER|Daniel.": "SC01_002",
 "DANIEL|You came! I drew you. That's you, and that's the bus, and that's the monster. The monster's smaller than it was because you won.": "SC01_003",

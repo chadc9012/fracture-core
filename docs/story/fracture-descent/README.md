@@ -36,9 +36,10 @@ Owner decisions (Dec 6):
 | conv-6b-missions-101-103.txt | Chapter 9 The First Keeper, Missions 101–103 as conversation (6) settled them (Dec 25: 102 is 'The Keeper's Observatory'; the cut-off 'Refuge' draft left out) | 101–103 in ch9.py |
 | conv-6-missions-92-onward.txt (Dec 25 read) | also Missions 104–115: the rest of Chapter 9 (to 112, The First Keeper) and Chapter 10 The Dominion of the Unnamed 113–115 | 104–112 in ch9.py, 113–115 in ch10.py |
 | conv-7-chapter-10.txt | conversation (7): a summary of 101–112, a second draft of 113–114 (not used: conv-6's 113–115 are), then Chapter 10 Missions 116–119 | 116–119 in ch10.py |
-| conv-8-chapter-10.txt | conversation (8): Missions 120–127 (120 repeats conv-7's last answer; Chapter 11 starts at 125) | 120–124 in ch10.py, 125–127 in ch11.py |
+| conv-8-chapter-10.txt | conversation (8): Missions 120–130 (120 repeats conv-7's last answer; Chapter 11 starts at 125) | 120–124 in ch10.py, 125–130 in ch11.py |
+| conv-9-chapter-11.txt | conversation (9): Missions 130–131 (130 repeats conv-8's last answer) | 131 in ch11.py |
 
-Built through Mission 127 (Dec 6, from the owner's ChatGPT conversations). Chapter 2 is 11–16, Chapter 3 is 17–25, Chapter 4 is 26–40, Chapter 5 is 41–52, Chapter 6 is 53–70, Chapter 7 is 71–88, Chapter 8 is 89 on.
+Built through Mission 131 (Dec 6, from the owner's ChatGPT conversations). Chapter 2 is 11–16, Chapter 3 is 17–25, Chapter 4 is 26–40, Chapter 5 is 41–52, Chapter 6 is 53–70, Chapter 7 is 71–88, Chapter 8 is 89 on.
 Note: in the new story Dr. Ilyra Sen is a researcher (Missions 16, 19); the old Missions 11–12 made Ilyra Sen a singing keeper.
 The older story is now fully replaced (Dec 6: the owner's 65+ come from conversation (5)). Owner Dec 6: Overseer Vey (43–45) and Ilyan (49–53) are two different people of Thalassia until scripts for them come. Chapter files read the conversations' lines by place:
 `python3 godot-world-fracture/tools/campaign/script_parse.py conv-3-missions-08-onward.txt <mission>` prints the numbering.
@@ -51,3 +52,4 @@ Dec 25: Captain Cole dies in Mission 06 and stays dead (the owner's bible), but 
 
 The Regent of Chapter 9 (Missions 109–111) and the Nameless Regent of Chapter 10 are one character, with one voice (Dec 25).
 In Mission 123 the candidate, the unknown person and the Last Unnamed are one person and share one voice.
+Mission 131's Mara is Mara Venn, the Quiet Station's medical officer, not Lieutenant Mara Voss; she has her own speaker and voice, as does Dr. Elian Voss.

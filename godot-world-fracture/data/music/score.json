@@ -1986,6 +1986,130 @@
     }
    }
   },
+  "128": {
+   "title": "The Convergence Site",
+   "cues": {
+    "place_left_behind": {
+     "scene": "The Place They Left Behind",
+     "type": "mystery",
+     "direction": "Surface arrival: Expansive orchestral exploration theme with low brass, strings, and restrained electronic textures. Research discoveries: Scientific mystery score built around evolving piano notes and layered string harmonics. Central observation: The sixnote motif returns with a new unresolved harmonic layer. Containment failure: Urgent cinematic percussion, aggressive strings, and metallic rhyt",
+     "prompt": "Mysterious cinematic exploration music, the place they left behind in The Convergence Site — the last research facility, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "last_research_team": {
+     "scene": "The Last Research Team",
+     "type": "mystery",
+     "direction": "Surface arrival: Expansive orchestral exploration theme with low brass, strings, and restrained electronic textures. Research discoveries: Scientific mystery score built around evolving piano notes and layered string harmonics. Central observation: The sixnote motif returns with a new unresolved harmonic layer. Containment failure: Urgent cinematic percussion, aggressive strings, and metallic rhyt",
+     "prompt": "Mysterious cinematic exploration music, the last research team in The Convergence Site — the last research facility, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "two_sided_authorization": {
+     "scene": "Two-Sided Authorization",
+     "type": "mystery",
+     "direction": "Surface arrival: Expansive orchestral exploration theme with low brass, strings, and restrained electronic textures. Research discoveries: Scientific mystery score built around evolving piano notes and layered string harmonics. Central observation: The sixnote motif returns with a new unresolved harmonic layer. Containment failure: Urgent cinematic percussion, aggressive strings, and metallic rhyt",
+     "prompt": "Mysterious cinematic exploration music, two-sided authorization in The Convergence Site — the last research facility, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "first_observation": {
+     "scene": "The First Observation",
+     "type": "mystery",
+     "direction": "Surface arrival: Expansive orchestral exploration theme with low brass, strings, and restrained electronic textures. Research discoveries: Scientific mystery score built around evolving piano notes and layered string harmonics. Central observation: The sixnote motif returns with a new unresolved harmonic layer. Containment failure: Urgent cinematic percussion, aggressive strings, and metallic rhyt",
+     "prompt": "Mysterious cinematic exploration music, the first observation in The Convergence Site — the last research facility, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "containment_failure": {
+     "scene": "The Containment Failure",
+     "type": "action",
+     "direction": "Surface arrival: Expansive orchestral exploration theme with low brass, strings, and restrained electronic textures. Research discoveries: Scientific mystery score built around evolving piano notes and layered string harmonics. Central observation: The sixnote motif returns with a new unresolved harmonic layer. Containment failure: Urgent cinematic percussion, aggressive strings, and metallic rhyt",
+     "prompt": "Driving hybrid orchestral combat music, the containment failure in The Convergence Site — the last research facility, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "deep_research_chamber": {
+     "scene": "The Deep Research Chamber",
+     "type": "mystery",
+     "direction": "Surface arrival: Expansive orchestral exploration theme with low brass, strings, and restrained electronic textures. Research discoveries: Scientific mystery score built around evolving piano notes and layered string harmonics. Central observation: The sixnote motif returns with a new unresolved harmonic layer. Containment failure: Urgent cinematic percussion, aggressive strings, and metallic rhyt",
+     "prompt": "Mysterious cinematic exploration music, the deep research chamber in The Convergence Site — the last research facility, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "convergence_warden": {
+     "scene": "The Convergence Warden",
+     "type": "boss",
+     "direction": "Surface arrival: Expansive orchestral exploration theme with low brass, strings, and restrained electronic textures. Research discoveries: Scientific mystery score built around evolving piano notes and layered string harmonics. Central observation: The sixnote motif returns with a new unresolved harmonic layer. Containment failure: Urgent cinematic percussion, aggressive strings, and metallic rhyt",
+     "prompt": "Epic cinematic boss battle music, the convergence warden in The Convergence Site — the last research facility, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "original_discovery": {
+     "scene": "The Original Discovery",
+     "type": "mystery",
+     "direction": "Surface arrival: Expansive orchestral exploration theme with low brass, strings, and restrained electronic textures. Research discoveries: Scientific mystery score built around evolving piano notes and layered string harmonics. Central observation: The sixnote motif returns with a new unresolved harmonic layer. Containment failure: Urgent cinematic percussion, aggressive strings, and metallic rhyt",
+     "prompt": "Mysterious cinematic exploration music, the original discovery in The Convergence Site — the last research facility, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "voice_other_side": {
+     "scene": "The Voice From the Other Side",
+     "type": "mystery",
+     "direction": "Surface arrival: Expansive orchestral exploration theme with low brass, strings, and restrained electronic textures. Research discoveries: Scientific mystery score built around evolving piano notes and layered string harmonics. Central observation: The sixnote motif returns with a new unresolved harmonic layer. Containment failure: Urgent cinematic percussion, aggressive strings, and metallic rhyt",
+     "prompt": "Mysterious cinematic exploration music, the voice from the other side in The Convergence Site — the last research facility, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "project_return_128": {
+     "scene": "Project Return",
+     "type": "mystery",
+     "direction": "Surface arrival: Expansive orchestral exploration theme with low brass, strings, and restrained electronic textures. Research discoveries: Scientific mystery score built around evolving piano notes and layered string harmonics. Central observation: The sixnote motif returns with a new unresolved harmonic layer. Containment failure: Urgent cinematic percussion, aggressive strings, and metallic rhyt",
+     "prompt": "Mysterious cinematic exploration music, project return in The Convergence Site — the last research facility, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "129": {
+   "title": "Project Return",
+   "cues": {
+    "the_array": {
+     "scene": "The Array",
+     "type": "mystery",
+     "direction": "Opening: Expansive cinematic orchestration with heavy low brass, distant choir, and restrained percussion. Sixtower investigation: Six evolving musical phrases, each introducing a different instrument associated with its research function. Authorization fraud reveal: The music becomes colder and more restrained, using distorted versions of the Dominion's ancient motif. Array defense battle: Aggres",
+     "prompt": "Mysterious cinematic exploration music, the array in The Return Array, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "six_towers": {
+     "scene": "Investigate the Six Towers",
+     "type": "mystery",
+     "direction": "Opening: Expansive cinematic orchestration with heavy low brass, distant choir, and restrained percussion. Sixtower investigation: Six evolving musical phrases, each introducing a different instrument associated with its research function. Authorization fraud reveal: The music becomes colder and more restrained, using distorted versions of the Dominion's ancient motif. Array defense battle: Aggres",
+     "prompt": "Mysterious cinematic exploration music, investigate the six towers in The Return Array, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "arrays_defenders": {
+     "scene": "The Array's Defenders",
+     "type": "action",
+     "direction": "Opening: Expansive cinematic orchestration with heavy low brass, distant choir, and restrained percussion. Sixtower investigation: Six evolving musical phrases, each introducing a different instrument associated with its research function. Authorization fraud reveal: The music becomes colder and more restrained, using distorted versions of the Dominion's ancient motif. Array defense battle: Aggres",
+     "prompt": "Driving hybrid orchestral combat music, the array's defenders in The Return Array, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "tower_six": {
+     "scene": "Tower Six — The Return Process",
+     "type": "mystery",
+     "direction": "Opening: Expansive cinematic orchestration with heavy low brass, distant choir, and restrained percussion. Sixtower investigation: Six evolving musical phrases, each introducing a different instrument associated with its research function. Authorization fraud reveal: The music becomes colder and more restrained, using distorted versions of the Dominion's ancient motif. Array defense battle: Aggres",
+     "prompt": "Mysterious cinematic exploration music, tower six — the return process in The Return Array, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "array_executor": {
+     "scene": "The Array Executor",
+     "type": "boss",
+     "direction": "Opening: Expansive cinematic orchestration with heavy low brass, distant choir, and restrained percussion. Sixtower investigation: Six evolving musical phrases, each introducing a different instrument associated with its research function. Authorization fraud reveal: The music becomes colder and more restrained, using distorted versions of the Dominion's ancient motif. Array defense battle: Aggres",
+     "prompt": "Epic cinematic boss battle music, the array executor in The Return Array, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "real_purpose": {
+     "scene": "The Real Purpose of Project Return",
+     "type": "mystery",
+     "direction": "Opening: Expansive cinematic orchestration with heavy low brass, distant choir, and restrained percussion. Sixtower investigation: Six evolving musical phrases, each introducing a different instrument associated with its research function. Authorization fraud reveal: The music becomes colder and more restrained, using distorted versions of the Dominion's ancient motif. Array defense battle: Aggres",
+     "prompt": "Mysterious cinematic exploration music, the real purpose of project return in The Return Array, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "seventh_record": {
+     "scene": "The Seventh Record",
+     "type": "mystery",
+     "direction": "Opening: Expansive cinematic orchestration with heavy low brass, distant choir, and restrained percussion. Sixtower investigation: Six evolving musical phrases, each introducing a different instrument associated with its research function. Authorization fraud reveal: The music becomes colder and more restrained, using distorted versions of the Dominion's ancient motif. Array defense battle: Aggres",
+     "prompt": "Mysterious cinematic exploration music, the seventh record in The Return Array, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "other_population_responds": {
+     "scene": "The Other Population Responds",
+     "type": "mystery",
+     "direction": "Opening: Expansive cinematic orchestration with heavy low brass, distant choir, and restrained percussion. Sixtower investigation: Six evolving musical phrases, each introducing a different instrument associated with its research function. Authorization fraud reveal: The music becomes colder and more restrained, using distorted versions of the Dominion's ancient motif. Array defense battle: Aggres",
+     "prompt": "Mysterious cinematic exploration music, the other population responds in The Return Array, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_arrival_129": {
+     "scene": "The Arrival",
+     "type": "mystery",
+     "direction": "Opening: Expansive cinematic orchestration with heavy low brass, distant choir, and restrained percussion. Sixtower investigation: Six evolving musical phrases, each introducing a different instrument associated with its research function. Authorization fraud reveal: The music becomes colder and more restrained, using distorted versions of the Dominion's ancient motif. Array defense battle: Aggres",
+     "prompt": "Mysterious cinematic exploration music, the arrival in The Return Array, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
   "13": {
    "title": "The Silent Witness",
    "cues": {
@@ -2024,6 +2148,136 @@
      "type": "boss",
      "direction": "The Witness needs its own musical identity. Its opening theme begins with isolated high strings, low choir and a repeating fivenote pattern. The music should feel intelligent, unsettling and deliberate rather than simply aggressive. Phase One introduces measured percussion and pulsing electronic textures. Phase Two adds faster strings, irregular percussion and shifting musical patterns to reflect ",
      "prompt": "Epic cinematic boss battle music, the witness in Frost Spire, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    }
+   }
+  },
+  "130": {
+   "title": "The Arrival Vault",
+   "cues": {
+    "locked_door": {
+     "scene": "The Locked Door",
+     "type": "mystery",
+     "direction": "The Locked Door",
+     "prompt": "Mysterious cinematic exploration music, the locked door in The Arrival Vault, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "missing_research_team": {
+     "scene": "The Missing Research Team",
+     "type": "mystery",
+     "direction": "The Missing Research Team",
+     "prompt": "Mysterious cinematic exploration music, the missing research team in The Arrival Vault, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "reconstruct_arrival": {
+     "scene": "Reconstruct the Arrival",
+     "type": "mystery",
+     "direction": "Reconstruct the Arrival",
+     "prompt": "Mysterious cinematic exploration music, reconstruct the arrival in The Arrival Vault, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "arrival_record": {
+     "scene": "The Arrival Record",
+     "type": "mystery",
+     "direction": "The Arrival Record",
+     "prompt": "Mysterious cinematic exploration music, the arrival record in The Arrival Vault, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "vault_defenses": {
+     "scene": "The Vault's Resident Defenses",
+     "type": "action",
+     "direction": "The Vault's Resident Defenses",
+     "prompt": "Driving hybrid orchestral combat music, the vault's resident defenses in The Arrival Vault, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "empty_containment": {
+     "scene": "The Empty Containment Chamber",
+     "type": "mystery",
+     "direction": "The Empty Containment Chamber",
+     "prompt": "Mysterious cinematic exploration music, the empty containment chamber in The Arrival Vault, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "vault_anomaly": {
+     "scene": "The Vault Anomaly",
+     "type": "boss",
+     "direction": "The Vault Anomaly",
+     "prompt": "Epic cinematic boss battle music, the vault anomaly in The Arrival Vault, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "missing_researcher": {
+     "scene": "The Identity of the Missing Researcher",
+     "type": "mystery",
+     "direction": "The Identity of the Missing Researcher",
+     "prompt": "Mysterious cinematic exploration music, the identity of the missing researcher in The Arrival Vault, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "unknown_voice_warning": {
+     "scene": "The Unknown Voice — A Warning",
+     "type": "dark",
+     "direction": "The Unknown Voice — A Warning",
+     "prompt": "Dark minimal cinematic cue, the unknown voice — a warning in The Arrival Vault, low drone, distant brass, near silence, slow, ominous, loopable"
+    },
+    "transferred_researcher": {
+     "scene": "The Transferred Researcher",
+     "type": "mystery",
+     "direction": "The Transferred Researcher",
+     "prompt": "Mysterious cinematic exploration music, the transferred researcher in The Arrival Vault, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "131": {
+   "title": "The Quiet Station",
+   "cues": {
+    "place_doesnt_answer": {
+     "scene": "The Place That Doesn't Answer",
+     "type": "mystery",
+     "direction": "Opening: Restrained cinematic strings with distant mechanical textures. Personnel district: Emotional piano and orchestral ambience, emphasizing the lives of the people who stayed. Security encounter: Industrial percussion and aggressive low brass, with a dynamic shift when the original defense system is restored. Mara's testimony: Intimate strings and sparse piano, allowing the emotional dialogue",
+     "prompt": "Mysterious cinematic exploration music, the place that doesn't answer in The Quiet Station, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "people_who_stayed": {
+     "scene": "The People Who Stayed",
+     "type": "mystery",
+     "direction": "Opening: Restrained cinematic strings with distant mechanical textures. Personnel district: Emotional piano and orchestral ambience, emphasizing the lives of the people who stayed. Security encounter: Industrial percussion and aggressive low brass, with a dynamic shift when the original defense system is restored. Mara's testimony: Intimate strings and sparse piano, allowing the emotional dialogue",
+     "prompt": "Mysterious cinematic exploration music, the people who stayed in The Quiet Station, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "personnel_archive": {
+     "scene": "The Personnel Transfer Archive",
+     "type": "mystery",
+     "direction": "Opening: Restrained cinematic strings with distant mechanical textures. Personnel district: Emotional piano and orchestral ambience, emphasizing the lives of the people who stayed. Security encounter: Industrial percussion and aggressive low brass, with a dynamic shift when the original defense system is restored. Mara's testimony: Intimate strings and sparse piano, allowing the emotional dialogue",
+     "prompt": "Mysterious cinematic exploration music, the personnel transfer archive in The Quiet Station, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "station_security": {
+     "scene": "The Station's Security",
+     "type": "action",
+     "direction": "Opening: Restrained cinematic strings with distant mechanical textures. Personnel district: Emotional piano and orchestral ambience, emphasizing the lives of the people who stayed. Security encounter: Industrial percussion and aggressive low brass, with a dynamic shift when the original defense system is restored. Mara's testimony: Intimate strings and sparse piano, allowing the emotional dialogue",
+     "prompt": "Driving hybrid orchestral combat music, the station's security in The Quiet Station, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "a_survivor": {
+     "scene": "A Survivor",
+     "type": "tension",
+     "direction": "Opening: Restrained cinematic strings with distant mechanical textures. Personnel district: Emotional piano and orchestral ambience, emphasizing the lives of the people who stayed. Security encounter: Industrial percussion and aggressive low brass, with a dynamic shift when the original defense system is restored. Mara's testimony: Intimate strings and sparse piano, allowing the emotional dialogue",
+     "prompt": "Cinematic tension, a survivor in The Quiet Station, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "hidden_research_room": {
+     "scene": "The Hidden Research Room",
+     "type": "mystery",
+     "direction": "Opening: Restrained cinematic strings with distant mechanical textures. Personnel district: Emotional piano and orchestral ambience, emphasizing the lives of the people who stayed. Security encounter: Industrial percussion and aggressive low brass, with a dynamic shift when the original defense system is restored. Mara's testimony: Intimate strings and sparse piano, allowing the emotional dialogue",
+     "prompt": "Mysterious cinematic exploration music, the hidden research room in The Quiet Station, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "station_warden": {
+     "scene": "The Station Warden",
+     "type": "boss",
+     "direction": "Opening: Restrained cinematic strings with distant mechanical textures. Personnel district: Emotional piano and orchestral ambience, emphasizing the lives of the people who stayed. Security encounter: Industrial percussion and aggressive low brass, with a dynamic shift when the original defense system is restored. Mara's testimony: Intimate strings and sparse piano, allowing the emotional dialogue",
+     "prompt": "Epic cinematic boss battle music, the station warden in The Quiet Station, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "elian_voss_recording": {
+     "scene": "Dr. Elian Voss — The Last Recording",
+     "type": "mystery",
+     "direction": "Opening: Restrained cinematic strings with distant mechanical textures. Personnel district: Emotional piano and orchestral ambience, emphasizing the lives of the people who stayed. Security encounter: Industrial percussion and aggressive low brass, with a dynamic shift when the original defense system is restored. Mara's testimony: Intimate strings and sparse piano, allowing the emotional dialogue",
+     "prompt": "Mysterious cinematic exploration music, dr. elian voss — the last recording in The Quiet Station, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "maras_testimony": {
+     "scene": "Mara's Final Testimony",
+     "type": "mystery",
+     "direction": "Opening: Restrained cinematic strings with distant mechanical textures. Personnel district: Emotional piano and orchestral ambience, emphasizing the lives of the people who stayed. Security encounter: Industrial percussion and aggressive low brass, with a dynamic shift when the original defense system is restored. Mara's testimony: Intimate strings and sparse piano, allowing the emotional dialogue",
+     "prompt": "Mysterious cinematic exploration music, mara's final testimony in The Quiet Station, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "far_meridian": {
+     "scene": "The Far Meridian",
+     "type": "mystery",
+     "direction": "Opening: Restrained cinematic strings with distant mechanical textures. Personnel district: Emotional piano and orchestral ambience, emphasizing the lives of the people who stayed. Security encounter: Industrial percussion and aggressive low brass, with a dynamic shift when the original defense system is restored. Mara's testimony: Intimate strings and sparse piano, allowing the emotional dialogue",
+     "prompt": "Mysterious cinematic exploration music, the far meridian in The Quiet Station, glassy synth textures, low strings, slow, curious, loopable"
     }
    }
   },

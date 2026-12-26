@@ -122,7 +122,11 @@
   "124-the-authority-avatar": "subject-zero",
   "125-the-first-seal-keeper": "archive-warden",
   "126-the-first-seal-keeper": "outer-seal-guardian",
-  "127-the-redaction-commander": "fracture-commander"
+  "127-the-redaction-commander": "fracture-commander",
+  "128-the-convergence-warden": "relay-guardian",
+  "129-the-array-executor": "fracture-executioner",
+  "130-the-vault-anomaly": "astravore",
+  "131-the-station-warden": "lockdown-warden"
  },
  "source": "The owner's Chapter 1 screenplays (Nov 22), Missions 2–7, every spoken line verbatim in the script's order (tools/campaign/aftershock.py); Missions 8 onward from tools/campaign/story/ch*.py. Mission 1 is Mission 01 (scripts/mission/mission_01.gd).",
  "missions": [
@@ -19464,6 +19468,880 @@
      ],
      "close": [],
      "stage": "market"
+    }
+   ]
+  },
+  {
+   "id": "128",
+   "title": "The Convergence Site",
+   "region": "The Convergence Site — the last research facility",
+   "world": "wastelands",
+   "beat": "Exploration / authorization puzzle / containment combat / boss / revelation",
+   "chapter": [
+    11,
+    "Beyond the Mandate"
+   ],
+   "chapters": [
+    {
+     "id": "A128A",
+     "title": "The Place They Left Behind",
+     "location": "THE CONVERGENCE SITE",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "place_left_behind",
+     "open": [
+      "A128_001",
+      "A128_002",
+      "A128_003",
+      "A128_004",
+      "A128_005",
+      "A128_006",
+      "A128_007",
+      "A128_008",
+      "A128_009",
+      "A128_010"
+     ],
+     "close": [],
+     "stage": "desert_road"
+    },
+    {
+     "id": "A128B",
+     "title": "The Last Research Team",
+     "location": "THE CONVERGENCE SITE — THE SURFACE RESEARCH DISTRICT",
+     "kind": "trace",
+     "to": "vault-gate",
+     "label": "Search the research districts",
+     "music": "last_research_team",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A128_011",
+      "A128_012",
+      "A128_013",
+      "A128_014",
+      "A128_015"
+     ],
+     "stage": "village"
+    },
+    {
+     "id": "A128C",
+     "title": "Two-Sided Authorization",
+     "location": "THE CONVERGENCE SITE — THE AUTHORIZATION STATIONS",
+     "kind": "hack",
+     "amount": 2,
+     "label": "Restore both authorization stations",
+     "music": "two_sided_authorization",
+     "open": [],
+     "close": [
+      "A128_016",
+      "A128_017",
+      "A128_018"
+     ],
+     "stage": "command_post"
+    },
+    {
+     "id": "A128D",
+     "title": "The First Observation",
+     "location": "THE CENTRAL OBSERVATION CHAMBER",
+     "kind": "cutscene",
+     "music": "first_observation",
+     "open": [
+      "A128_019",
+      "A128_020",
+      "A128_021",
+      "A128_022",
+      "A128_023",
+      "A128_024",
+      "A128_025",
+      "A128_026",
+      "A128_027",
+      "A128_028"
+     ],
+     "close": [],
+     "stage": "observatory"
+    },
+    {
+     "id": "A128E",
+     "title": "The Containment Failure",
+     "location": "THE SUBTERRANEAN RESEARCH DISTRICT",
+     "kind": "survive",
+     "amount": 75,
+     "label": "Survive the containment failure",
+     "music": "containment_failure",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A128_029",
+      "A128_030",
+      "A128_031",
+      "A128_032"
+     ],
+     "stage": "tubes"
+    },
+    {
+     "id": "A128F",
+     "title": "The Deep Research Chamber",
+     "location": "THE DEEP RESEARCH CHAMBER",
+     "kind": "cutscene",
+     "music": "deep_research_chamber",
+     "open": [
+      "A128_033",
+      "A128_034",
+      "A128_035",
+      "A128_036",
+      "A128_037",
+      "A128_038",
+      "A128_039",
+      "A128_040",
+      "A128_041",
+      "A128_042",
+      "A128_043"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A128G",
+     "title": "The Convergence Warden",
+     "location": "THE DEEP RESEARCH CHAMBER",
+     "kind": "boss",
+     "boss": "128-the-convergence-warden",
+     "boss_name": "The Convergence Warden",
+     "label": "Defeat the Convergence Warden",
+     "music": "convergence_warden",
+     "open": [],
+     "close": [
+      "A128_044",
+      "A128_045",
+      "A128_046",
+      "A128_047",
+      "A128_048",
+      "A128_049"
+     ],
+     "stage": "shaft"
+    },
+    {
+     "id": "A128H",
+     "title": "The Original Discovery",
+     "location": "THE DEEP RESEARCH CHAMBER",
+     "kind": "cutscene",
+     "music": "original_discovery",
+     "open": [
+      "A128_050",
+      "A128_051",
+      "A128_052",
+      "A128_053",
+      "A128_054",
+      "A128_055",
+      "A128_056",
+      "A128_057",
+      "A128_058",
+      "A128_059",
+      "A128_060",
+      "A128_061",
+      "A128_062",
+      "A128_063",
+      "A128_064",
+      "A128_065",
+      "A128_066"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A128I",
+     "title": "The Voice From the Other Side",
+     "location": "THE DEEP RESEARCH CHAMBER",
+     "kind": "cutscene",
+     "music": "voice_other_side",
+     "open": [
+      "A128_067",
+      "A128_068",
+      "A128_069",
+      "A128_070",
+      "A128_071",
+      "A128_072",
+      "A128_073",
+      "A128_074",
+      "A128_075",
+      "A128_076",
+      "A128_077",
+      "A128_078",
+      "A128_079",
+      "A128_080",
+      "A128_081"
+     ],
+     "close": [],
+     "stage": "void"
+    },
+    {
+     "id": "A128J",
+     "title": "Project Return",
+     "location": "THE CONVERGENCE SITE",
+     "kind": "cutscene",
+     "music": "project_return_128",
+     "open": [
+      "A128_082",
+      "A128_083",
+      "A128_084",
+      "A128_085",
+      "A128_086",
+      "A128_087",
+      "A128_088",
+      "A128_089",
+      "A128_090",
+      "A128_091",
+      "A128_092",
+      "A128_093"
+     ],
+     "close": [],
+     "stage": "desert_road"
+    }
+   ]
+  },
+  {
+   "id": "129",
+   "title": "Project Return",
+   "region": "The Return Array",
+   "world": "wastelands",
+   "beat": "Investigation / six towers / combat / boss / revelation",
+   "chapter": [
+    11,
+    "Beyond the Mandate"
+   ],
+   "chapters": [
+    {
+     "id": "A129A",
+     "title": "The Array",
+     "location": "THE RETURN ARRAY",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "the_array",
+     "open": [
+      "A129_001",
+      "A129_002",
+      "A129_003",
+      "A129_004",
+      "A129_005",
+      "A129_006",
+      "A129_007",
+      "A129_008",
+      "A129_009",
+      "A129_010",
+      "A129_011",
+      "A129_012"
+     ],
+     "close": [],
+     "stage": "desert_road"
+    },
+    {
+     "id": "A129B",
+     "title": "Investigate the Six Towers",
+     "location": "THE RETURN ARRAY — THE SIX TOWERS",
+     "kind": "hack",
+     "amount": 5,
+     "label": "Investigate the first five towers",
+     "music": "six_towers",
+     "open": [],
+     "close": [
+      "A129_013",
+      "A129_014",
+      "A129_015",
+      "A129_016",
+      "A129_017",
+      "A129_018"
+     ],
+     "stage": "observatory"
+    },
+    {
+     "id": "A129C",
+     "title": "The Array's Defenders",
+     "location": "THE RETURN ARRAY",
+     "kind": "kills",
+     "amount": 10,
+     "to": "vault-gate",
+     "label": "Break through the Array's defenders",
+     "music": "arrays_defenders",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A129_019",
+      "A129_020",
+      "A129_021"
+     ],
+     "stage": "battlefield"
+    },
+    {
+     "id": "A129D",
+     "title": "Tower Six — The Return Process",
+     "location": "THE RETURN ARRAY — TOWER SIX",
+     "kind": "cutscene",
+     "music": "tower_six",
+     "open": [
+      "A129_022",
+      "A129_023",
+      "A129_024",
+      "A129_025",
+      "A129_026",
+      "A129_027",
+      "A129_028",
+      "A129_029",
+      "A129_030",
+      "A129_031"
+     ],
+     "close": [],
+     "stage": "observatory"
+    },
+    {
+     "id": "A129E",
+     "title": "The Array Executor",
+     "location": "THE CENTRAL ARRAY",
+     "kind": "boss",
+     "boss": "129-the-array-executor",
+     "boss_name": "The Array Executor",
+     "label": "Defeat the Array Executor",
+     "music": "array_executor",
+     "open": [],
+     "close": [
+      "A129_032",
+      "A129_033",
+      "A129_034"
+     ],
+     "stage": "shaft"
+    },
+    {
+     "id": "A129F",
+     "title": "The Real Purpose of Project Return",
+     "location": "THE CENTRAL ARRAY",
+     "kind": "cutscene",
+     "music": "real_purpose",
+     "open": [
+      "A129_035",
+      "A129_036",
+      "A129_037",
+      "A129_038",
+      "A129_039",
+      "A129_040",
+      "A129_041",
+      "A129_042"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A129G",
+     "title": "The Seventh Record",
+     "location": "THE CENTRAL ARRAY",
+     "kind": "cutscene",
+     "music": "seventh_record",
+     "open": [
+      "A129_043",
+      "A129_044",
+      "A129_045",
+      "A129_046",
+      "A129_047",
+      "A129_048",
+      "A129_049",
+      "A129_050",
+      "A129_051"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A129H",
+     "title": "The Other Population Responds",
+     "location": "THE CENTRAL ARRAY",
+     "kind": "cutscene",
+     "music": "other_population_responds",
+     "open": [
+      "A129_052",
+      "A129_053",
+      "A129_054",
+      "A129_055",
+      "A129_056",
+      "A129_057",
+      "A129_058",
+      "A129_059",
+      "A129_060",
+      "A129_061",
+      "A129_062",
+      "A129_063",
+      "A129_064",
+      "A129_065"
+     ],
+     "close": [],
+     "stage": "void"
+    },
+    {
+     "id": "A129I",
+     "title": "The Arrival",
+     "location": "THE RETURN ARRAY",
+     "kind": "cutscene",
+     "music": "the_arrival_129",
+     "open": [
+      "A129_066",
+      "A129_067",
+      "A129_068",
+      "A129_069",
+      "A129_070",
+      "A129_071",
+      "A129_072",
+      "A129_073",
+      "A129_074"
+     ],
+     "close": [],
+     "stage": "observatory"
+    }
+   ]
+  },
+  {
+   "id": "130",
+   "title": "The Arrival Vault",
+   "region": "The Arrival Vault",
+   "world": "wastelands",
+   "beat": "Investigation / reconstruction / combat / boss / revelation",
+   "chapter": [
+    11,
+    "Beyond the Mandate"
+   ],
+   "chapters": [
+    {
+     "id": "A130A",
+     "title": "The Locked Door",
+     "location": "THE ARRIVAL VAULT — THE EXTERIOR ENTRANCE",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "locked_door",
+     "open": [
+      "A130_001",
+      "A130_002",
+      "A130_003",
+      "A130_004",
+      "A130_005",
+      "A130_006",
+      "A130_007",
+      "A130_008",
+      "A130_009",
+      "A130_010",
+      "A130_011",
+      "A130_012"
+     ],
+     "close": [],
+     "stage": "vault"
+    },
+    {
+     "id": "A130B",
+     "title": "The Missing Research Team",
+     "location": "THE ARRIVAL VAULT — THE UPPER ARCHIVE",
+     "kind": "trace",
+     "to": "vault-gate",
+     "label": "Recover the five research logs",
+     "music": "missing_research_team",
+     "open": [],
+     "close": [
+      "A130_013",
+      "A130_014",
+      "A130_015",
+      "A130_016"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A130C",
+     "title": "Reconstruct the Arrival",
+     "location": "THE ARRIVAL VAULT",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Restore the before, during and after systems",
+     "music": "reconstruct_arrival",
+     "open": [],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A130D",
+     "title": "The Arrival Record",
+     "location": "THE CENTRAL ARRIVAL CHAMBER",
+     "kind": "cutscene",
+     "music": "arrival_record",
+     "open": [
+      "A130_017",
+      "A130_018",
+      "A130_019",
+      "A130_020",
+      "A130_021",
+      "A130_022",
+      "A130_023",
+      "A130_024",
+      "A130_025",
+      "A130_026",
+      "A130_027",
+      "A130_028",
+      "A130_029",
+      "A130_030",
+      "A130_031"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A130E",
+     "title": "The Vault's Resident Defenses",
+     "location": "THE LOWER CONTAINMENT DISTRICT",
+     "kind": "survive",
+     "amount": 75,
+     "label": "Survive the vault's defenses",
+     "music": "vault_defenses",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A130_032",
+      "A130_033",
+      "A130_034"
+     ],
+     "stage": "tubes"
+    },
+    {
+     "id": "A130F",
+     "title": "The Empty Containment Chamber",
+     "location": "THE LOWER CONTAINMENT DISTRICT",
+     "kind": "cutscene",
+     "music": "empty_containment",
+     "open": [
+      "A130_035",
+      "A130_036",
+      "A130_037",
+      "A130_038",
+      "A130_039",
+      "A130_040",
+      "A130_041",
+      "A130_042",
+      "A130_043",
+      "A130_044",
+      "A130_045"
+     ],
+     "close": [],
+     "stage": "vault"
+    },
+    {
+     "id": "A130G",
+     "title": "The Vault Anomaly",
+     "location": "THE CENTRAL ARRIVAL CHAMBER",
+     "kind": "boss",
+     "boss": "130-the-vault-anomaly",
+     "boss_name": "The Vault Anomaly",
+     "label": "Defeat the Vault Anomaly",
+     "music": "vault_anomaly",
+     "open": [],
+     "close": [
+      "A130_046",
+      "A130_047",
+      "A130_048",
+      "A130_049",
+      "A130_050"
+     ],
+     "stage": "void"
+    },
+    {
+     "id": "A130H",
+     "title": "The Identity of the Missing Researcher",
+     "location": "THE CENTRAL ARRIVAL CHAMBER",
+     "kind": "cutscene",
+     "music": "missing_researcher",
+     "open": [
+      "A130_051",
+      "A130_052",
+      "A130_053",
+      "A130_054",
+      "A130_055",
+      "A130_056",
+      "A130_057",
+      "A130_058",
+      "A130_059"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A130I",
+     "title": "The Unknown Voice — A Warning",
+     "location": "THE CENTRAL ARRIVAL CHAMBER",
+     "kind": "cutscene",
+     "music": "unknown_voice_warning",
+     "open": [
+      "A130_060",
+      "A130_061",
+      "A130_062",
+      "A130_063",
+      "A130_064",
+      "A130_065",
+      "A130_066",
+      "A130_067",
+      "A130_068",
+      "A130_069",
+      "A130_070",
+      "A130_071",
+      "A130_072",
+      "A130_073",
+      "A130_074"
+     ],
+     "close": [],
+     "stage": "void"
+    },
+    {
+     "id": "A130J",
+     "title": "The Transferred Researcher",
+     "location": "THE ARRIVAL VAULT",
+     "kind": "cutscene",
+     "music": "transferred_researcher",
+     "open": [
+      "A130_075",
+      "A130_076",
+      "A130_077",
+      "A130_078",
+      "A130_079",
+      "A130_080",
+      "A130_081",
+      "A130_082",
+      "A130_083",
+      "A130_084"
+     ],
+     "close": [],
+     "stage": "vault"
+    }
+   ]
+  },
+  {
+   "id": "131",
+   "title": "The Quiet Station",
+   "region": "The Quiet Station",
+   "world": "wastelands",
+   "beat": "Exploration / personnel archive / combat / survivor / boss / revelation",
+   "chapter": [
+    11,
+    "Beyond the Mandate"
+   ],
+   "chapters": [
+    {
+     "id": "A131A",
+     "title": "The Place That Doesn't Answer",
+     "location": "THE QUIET STATION",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "place_doesnt_answer",
+     "open": [
+      "A131_001",
+      "A131_002",
+      "A131_003",
+      "A131_004",
+      "A131_005",
+      "A131_006",
+      "A131_007",
+      "A131_008",
+      "A131_009",
+      "A131_010",
+      "A131_011",
+      "A131_012"
+     ],
+     "close": [],
+     "stage": "village"
+    },
+    {
+     "id": "A131B",
+     "title": "The People Who Stayed",
+     "location": "THE QUIET STATION — THE PERSONNEL DISTRICT",
+     "kind": "trace",
+     "to": "vault-gate",
+     "label": "Search the personnel district",
+     "music": "people_who_stayed",
+     "open": [],
+     "close": [
+      "A131_013",
+      "A131_014",
+      "A131_015",
+      "A131_016",
+      "A131_017",
+      "A131_018"
+     ],
+     "stage": "village"
+    },
+    {
+     "id": "A131C",
+     "title": "The Personnel Transfer Archive",
+     "location": "THE QUIET STATION — THE RESTRICTED DISTRICT",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Recover the arrival, identity and destination records",
+     "music": "personnel_archive",
+     "open": [],
+     "close": [
+      "A131_019",
+      "A131_020",
+      "A131_021"
+     ],
+     "stage": "command_post"
+    },
+    {
+     "id": "A131D",
+     "title": "The Station's Security",
+     "location": "THE QUIET STATION",
+     "kind": "kills",
+     "amount": 9,
+     "to": "wl-crater",
+     "label": "Get past the station's security",
+     "music": "station_security",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A131_022",
+      "A131_023",
+      "A131_024",
+      "A131_025",
+      "A131_026",
+      "A131_027"
+     ],
+     "stage": "street"
+    },
+    {
+     "id": "A131E",
+     "title": "A Survivor",
+     "location": "THE QUIET STATION — THE MEDICAL DISTRICT",
+     "kind": "talk",
+     "who": "MARA VENN",
+     "label": "Find the survivor",
+     "music": "a_survivor",
+     "open": [],
+     "close": [
+      "A131_028",
+      "A131_029",
+      "A131_030",
+      "A131_031",
+      "A131_032",
+      "A131_033",
+      "A131_034",
+      "A131_035",
+      "A131_036",
+      "A131_037",
+      "A131_038",
+      "A131_039",
+      "A131_040",
+      "A131_041"
+     ],
+     "stage": "village"
+    },
+    {
+     "id": "A131F",
+     "title": "The Hidden Research Room",
+     "location": "THE QUIET STATION — THE HIDDEN RESEARCH ROOM",
+     "kind": "cutscene",
+     "music": "hidden_research_room",
+     "open": [
+      "A131_042",
+      "A131_043",
+      "A131_044",
+      "A131_045",
+      "A131_046",
+      "A131_047",
+      "A131_048",
+      "A131_049",
+      "A131_050",
+      "A131_051",
+      "A131_052",
+      "A131_053",
+      "A131_054"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A131G",
+     "title": "The Station Warden",
+     "location": "THE CENTRAL STATION",
+     "kind": "boss",
+     "boss": "131-the-station-warden",
+     "boss_name": "The Station Warden",
+     "label": "Defeat the Station Warden",
+     "music": "station_warden",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A131_055",
+      "A131_056",
+      "A131_057",
+      "A131_058",
+      "A131_059",
+      "A131_060"
+     ],
+     "stage": "shaft"
+    },
+    {
+     "id": "A131H",
+     "title": "Dr. Elian Voss — The Last Recording",
+     "location": "THE CENTRAL STATION",
+     "kind": "cutscene",
+     "music": "elian_voss_recording",
+     "open": [
+      "A131_061",
+      "A131_062",
+      "A131_063",
+      "A131_064",
+      "A131_065",
+      "A131_066",
+      "A131_067",
+      "A131_068",
+      "A131_069",
+      "A131_070",
+      "A131_071"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A131I",
+     "title": "Mara's Final Testimony",
+     "location": "THE QUIET STATION — THE MEDICAL DISTRICT",
+     "kind": "cutscene",
+     "music": "maras_testimony",
+     "open": [
+      "A131_072",
+      "A131_073",
+      "A131_074",
+      "A131_075",
+      "A131_076",
+      "A131_077",
+      "A131_078",
+      "A131_079",
+      "A131_080",
+      "A131_081",
+      "A131_082",
+      "A131_083"
+     ],
+     "close": [],
+     "stage": "village"
+    },
+    {
+     "id": "A131J",
+     "title": "The Far Meridian",
+     "location": "THE QUIET STATION",
+     "kind": "cutscene",
+     "music": "far_meridian",
+     "open": [
+      "A131_084",
+      "A131_085",
+      "A131_086",
+      "A131_087",
+      "A131_088",
+      "A131_089",
+      "A131_090",
+      "A131_091",
+      "A131_092",
+      "A131_093",
+      "A131_094",
+      "A131_095"
+     ],
+     "close": [],
+     "stage": "desert_road"
     }
    ]
   }
@@ -58072,6 +58950,2082 @@
    "mission": "127",
    "speaker": "PLAYER",
    "text": "Then that's where we find out what they were afraid of."
+  },
+  {
+   "id": "A128_001",
+   "mission": "128",
+   "speaker": "AREN",
+   "text": "Whatever happened here, they built this place to last."
+  },
+  {
+   "id": "A128_002",
+   "mission": "128",
+   "speaker": "SERA NAHL",
+   "text": "Look at the towers. They're not defensive."
+  },
+  {
+   "id": "A128_003",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "What were they observing?"
+  },
+  {
+   "id": "A128_004",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "Multiple energy-monitoring systems. Geological sensors. Atmospheric measurement equipment. And one additional category I cannot identify."
+  },
+  {
+   "id": "A128_005",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "Can you access the facility?"
+  },
+  {
+   "id": "A128_006",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "Not without its original research authorization."
+  },
+  {
+   "id": "A128_007",
+   "mission": "128",
+   "speaker": "AREN",
+   "text": "Then let's find out who still has it."
+  },
+  {
+   "id": "A128_008",
+   "mission": "128",
+   "speaker": "FACILITY INTELLIGENCE",
+   "text": "Research personnel not recognized."
+  },
+  {
+   "id": "A128_009",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "We're here to recover the original investigation."
+  },
+  {
+   "id": "A128_010",
+   "mission": "128",
+   "speaker": "FACILITY INTELLIGENCE",
+   "text": "Investigation remains incomplete."
+  },
+  {
+   "id": "A128_011",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "These records predate the first separation agreement."
+  },
+  {
+   "id": "A128_012",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "So the problem existed before the boundary."
+  },
+  {
+   "id": "A128_013",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "Correct."
+  },
+  {
+   "id": "A128_014",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "And they couldn't understand it."
+  },
+  {
+   "id": "A128_015",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "That appears to be the case."
+  },
+  {
+   "id": "A128_016",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "The facility is distinguishing between observation and intervention."
+  },
+  {
+   "id": "A128_017",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "It doesn't want us repeating the original mistake."
+  },
+  {
+   "id": "A128_018",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "That is a reasonable interpretation."
+  },
+  {
+   "id": "A128_019",
+   "mission": "128",
+   "speaker": "RESEARCHER ONE",
+   "text": "The readings are changing again."
+  },
+  {
+   "id": "A128_020",
+   "mission": "128",
+   "speaker": "RESEARCHER TWO",
+   "text": "Not on our side."
+  },
+  {
+   "id": "A128_021",
+   "mission": "128",
+   "speaker": "RESEARCHER ONE",
+   "text": "Then we're not observing the same event."
+  },
+  {
+   "id": "A128_022",
+   "mission": "128",
+   "speaker": "RESEARCHER TWO",
+   "text": "We are. The measurements are connected, but the response is different."
+  },
+  {
+   "id": "A128_023",
+   "mission": "128",
+   "speaker": "THIRD RESEARCHER",
+   "text": "Stop trying to synchronize the systems. We need to understand why they disagree."
+  },
+  {
+   "id": "A128_024",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "Is this the Fracture?"
+  },
+  {
+   "id": "A128_025",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "The energy behavior has similarities to modern Fracture activity."
+  },
+  {
+   "id": "A128_026",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "How similar?"
+  },
+  {
+   "id": "A128_027",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "Insufficient data to establish direct causation."
+  },
+  {
+   "id": "A128_028",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "This is the first documented observation of the central anomaly."
+  },
+  {
+   "id": "A128_029",
+   "mission": "128",
+   "speaker": "FACILITY INTELLIGENCE",
+   "text": "Containment integrity declining."
+  },
+  {
+   "id": "A128_030",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "NOVA, what happens if it fails?"
+  },
+  {
+   "id": "A128_031",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "I cannot establish the consequences."
+  },
+  {
+   "id": "A128_032",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "Then we don't let it fail."
+  },
+  {
+   "id": "A128_033",
+   "mission": "128",
+   "speaker": "FACILITY INTELLIGENCE",
+   "text": "Original research status: suspended."
+  },
+  {
+   "id": "A128_034",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "Why was it suspended?"
+  },
+  {
+   "id": "A128_035",
+   "mission": "128",
+   "speaker": "FACILITY INTELLIGENCE",
+   "text": "Uncontrolled interaction risk exceeded approved limits."
+  },
+  {
+   "id": "A128_036",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "The original research team stopped experimenting voluntarily."
+  },
+  {
+   "id": "A128_037",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "They knew it was dangerous."
+  },
+  {
+   "id": "A128_038",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "Yes."
+  },
+  {
+   "id": "A128_039",
+   "mission": "128",
+   "speaker": "LEAD RESEARCHER",
+   "text": "We have spent years trying to establish whether the anomaly is a source, a consequence, or a connection."
+  },
+  {
+   "id": "A128_040",
+   "mission": "128",
+   "speaker": "SECOND RESEARCHER",
+   "text": "And what have we established?"
+  },
+  {
+   "id": "A128_041",
+   "mission": "128",
+   "speaker": "LEAD RESEARCHER",
+   "text": "That it responds to observation, but not consistently."
+  },
+  {
+   "id": "A128_042",
+   "mission": "128",
+   "speaker": "SECOND RESEARCHER",
+   "text": "Then we cannot control it."
+  },
+  {
+   "id": "A128_043",
+   "mission": "128",
+   "speaker": "LEAD RESEARCHER",
+   "text": "We were never authorized to control it."
+  },
+  {
+   "id": "A128_044",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "The external signal is forcing the Warden to combine its defensive systems."
+  },
+  {
+   "id": "A128_045",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "Can we stop it?"
+  },
+  {
+   "id": "A128_046",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "Yes. Disable the external control nodes."
+  },
+  {
+   "id": "A128_047",
+   "mission": "128",
+   "speaker": "CONVERGENCE WARDEN",
+   "text": "Observation restored."
+  },
+  {
+   "id": "A128_048",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "What were you protecting?"
+  },
+  {
+   "id": "A128_049",
+   "mission": "128",
+   "speaker": "CONVERGENCE WARDEN",
+   "text": "Unresolved condition."
+  },
+  {
+   "id": "A128_050",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "So they separated because they couldn't safely study it together."
+  },
+  {
+   "id": "A128_051",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "That is consistent with the available evidence."
+  },
+  {
+   "id": "A128_052",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "Did separation stop it?"
+  },
+  {
+   "id": "A128_053",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "The records do not establish that."
+  },
+  {
+   "id": "A128_054",
+   "mission": "128",
+   "speaker": "LEAD RESEARCHER",
+   "text": "We cannot promise that separation will resolve the condition."
+  },
+  {
+   "id": "A128_055",
+   "mission": "128",
+   "speaker": "SECOND RESEARCHER",
+   "text": "Then why recommend it?"
+  },
+  {
+   "id": "A128_056",
+   "mission": "128",
+   "speaker": "LEAD RESEARCHER",
+   "text": "Because continued forced interaction is making the condition less predictable."
+  },
+  {
+   "id": "A128_057",
+   "mission": "128",
+   "speaker": "THIRD RESEARCHER",
+   "text": "And if separation becomes permanent?"
+  },
+  {
+   "id": "A128_058",
+   "mission": "128",
+   "speaker": "LEAD RESEARCHER",
+   "text": "Then future generations must have the right to reconsider it."
+  },
+  {
+   "id": "A128_059",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "They never knew whether the boundary would solve anything."
+  },
+  {
+   "id": "A128_060",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "Correct. It was a precaution, not a confirmed cure."
+  },
+  {
+   "id": "A128_061",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "Who restarted it?"
+  },
+  {
+   "id": "A128_062",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "The identity record has been removed."
+  },
+  {
+   "id": "A128_063",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "Was that when the modern Fracture began?"
+  },
+  {
+   "id": "A128_064",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "The timing is consistent with a later disturbance, but this recording alone cannot establish that connection."
+  },
+  {
+   "id": "A128_065",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "Can you trace the control system?"
+  },
+  {
+   "id": "A128_066",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "It uses an authority structure related to the external network identified at the First Seal."
+  },
+  {
+   "id": "A128_067",
+   "mission": "128",
+   "speaker": "UNKNOWN VOICE",
+   "text": "You have entered the original research chamber."
+  },
+  {
+   "id": "A128_068",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "Who are you?"
+  },
+  {
+   "id": "A128_069",
+   "mission": "128",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Someone who remembers why it was closed."
+  },
+  {
+   "id": "A128_070",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "What happened here?"
+  },
+  {
+   "id": "A128_071",
+   "mission": "128",
+   "speaker": "UNKNOWN VOICE",
+   "text": "We believed observation would be enough."
+  },
+  {
+   "id": "A128_072",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "Was it?"
+  },
+  {
+   "id": "A128_073",
+   "mission": "128",
+   "speaker": "UNKNOWN VOICE",
+   "text": "No."
+  },
+  {
+   "id": "A128_074",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "Did the boundary stop the anomaly?"
+  },
+  {
+   "id": "A128_075",
+   "mission": "128",
+   "speaker": "UNKNOWN VOICE",
+   "text": "It stopped our direct interaction. That was all we could prove."
+  },
+  {
+   "id": "A128_076",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "Then why maintain it for so long?"
+  },
+  {
+   "id": "A128_077",
+   "mission": "128",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Because no one had established whether the original condition had changed."
+  },
+  {
+   "id": "A128_078",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "Has it?"
+  },
+  {
+   "id": "A128_079",
+   "mission": "128",
+   "speaker": "UNKNOWN VOICE",
+   "text": "You have already seen the answer."
+  },
+  {
+   "id": "A128_080",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "The signal contained an additional data fragment."
+  },
+  {
+   "id": "A128_081",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "What does it show?"
+  },
+  {
+   "id": "A128_082",
+   "mission": "128",
+   "speaker": "MAELIN",
+   "text": "The separation was never proven to be a permanent solution."
+  },
+  {
+   "id": "A128_083",
+   "mission": "128",
+   "speaker": "THE LAST UNNAMED",
+   "text": "And someone restarted the original experiment without authorization."
+  },
+  {
+   "id": "A128_084",
+   "mission": "128",
+   "speaker": "SERA NAHL",
+   "text": "Could that have caused the Fracture?"
+  },
+  {
+   "id": "A128_085",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "It may be connected. The evidence is not sufficient to establish causation."
+  },
+  {
+   "id": "A128_086",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "What is Project Return?"
+  },
+  {
+   "id": "A128_087",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "An experimental authorization sequence. Its original purpose remains encrypted."
+  },
+  {
+   "id": "A128_088",
+   "mission": "128",
+   "speaker": "THE LAST UNNAMED",
+   "text": "Then we have to find the Return Array."
+  },
+  {
+   "id": "A128_089",
+   "mission": "128",
+   "speaker": "MAELIN",
+   "text": "Carefully. We still do not know what the original researchers were trying to prevent."
+  },
+  {
+   "id": "A128_090",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "We're not going to repeat their mistake."
+  },
+  {
+   "id": "A128_091",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "Operator. Something just responded to the research archive."
+  },
+  {
+   "id": "A128_092",
+   "mission": "128",
+   "speaker": "PLAYER",
+   "text": "From where?"
+  },
+  {
+   "id": "A128_093",
+   "mission": "128",
+   "speaker": "NOVA",
+   "text": "Unknown."
+  },
+  {
+   "id": "A129_001",
+   "mission": "129",
+   "speaker": "AREN",
+   "text": "That thing looks like it was built to communicate with something."
+  },
+  {
+   "id": "A129_002",
+   "mission": "129",
+   "speaker": "SERA NAHL",
+   "text": "Or bring something here."
+  },
+  {
+   "id": "A129_003",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "Let's hope we're wrong."
+  },
+  {
+   "id": "A129_004",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "The Array is drawing power from underground sources."
+  },
+  {
+   "id": "A129_005",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "Is it active?"
+  },
+  {
+   "id": "A129_006",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "Partially. One tower is operating above its historical limits."
+  },
+  {
+   "id": "A129_007",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "Can you shut it down?"
+  },
+  {
+   "id": "A129_008",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "Not without knowing which systems are maintaining containment."
+  },
+  {
+   "id": "A129_009",
+   "mission": "129",
+   "speaker": "ARRAY INTELLIGENCE",
+   "text": "Project Return authorization detected."
+  },
+  {
+   "id": "A129_010",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "That wasn't us."
+  },
+  {
+   "id": "A129_011",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "Correct."
+  },
+  {
+   "id": "A129_012",
+   "mission": "129",
+   "speaker": "ARRAY INTELLIGENCE",
+   "text": "Awaiting final authorization."
+  },
+  {
+   "id": "A129_013",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "Someone extended the authorization."
+  },
+  {
+   "id": "A129_014",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "Yes. The extension does not include the required independent review."
+  },
+  {
+   "id": "A129_015",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "Same pattern as the Dominion."
+  },
+  {
+   "id": "A129_016",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "Structurally similar. The issuing authority is different."
+  },
+  {
+   "id": "A129_017",
+   "mission": "129",
+   "speaker": "AREN",
+   "text": "So someone used the same trick in two completely separate systems."
+  },
+  {
+   "id": "A129_018",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "Or the systems were never as separate as we thought."
+  },
+  {
+   "id": "A129_019",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "The external signal is modifying the defense network."
+  },
+  {
+   "id": "A129_020",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "Can you separate the original commands from the new ones?"
+  },
+  {
+   "id": "A129_021",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "Yes. But the modified systems will remain hostile until their control relays are disabled."
+  },
+  {
+   "id": "A129_022",
+   "mission": "129",
+   "speaker": "LEAD RESEARCHER",
+   "text": "The original agreement was never intended to erase the connection between our populations."
+  },
+  {
+   "id": "A129_023",
+   "mission": "129",
+   "speaker": "SECOND RESEARCHER",
+   "text": "Then what does Project Return do?"
+  },
+  {
+   "id": "A129_024",
+   "mission": "129",
+   "speaker": "LEAD RESEARCHER",
+   "text": "It tests whether communication can be restored without forcing synchronization."
+  },
+  {
+   "id": "A129_025",
+   "mission": "129",
+   "speaker": "SECOND RESEARCHER",
+   "text": "And if the system responds?"
+  },
+  {
+   "id": "A129_026",
+   "mission": "129",
+   "speaker": "LEAD RESEARCHER",
+   "text": "We observe. We do not compel."
+  },
+  {
+   "id": "A129_027",
+   "mission": "129",
+   "speaker": "LATER RESEARCHER",
+   "text": "The anomaly has changed. The Array is receiving a response from beyond the original observation field."
+  },
+  {
+   "id": "A129_028",
+   "mission": "129",
+   "speaker": "ASSISTANT",
+   "text": "Should we terminate the experiment?"
+  },
+  {
+   "id": "A129_029",
+   "mission": "129",
+   "speaker": "LATER RESEARCHER",
+   "text": "Yes. Until we understand what is answering."
+  },
+  {
+   "id": "A129_030",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "Someone activated this after they knew it was responding."
+  },
+  {
+   "id": "A129_031",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "That is what the records suggest."
+  },
+  {
+   "id": "A129_032",
+   "mission": "129",
+   "speaker": "UNKNOWN SIGNAL",
+   "text": "Return process must continue."
+  },
+  {
+   "id": "A129_033",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "The command does not originate from the Array."
+  },
+  {
+   "id": "A129_034",
+   "mission": "129",
+   "speaker": "ARRAY EXECUTOR",
+   "text": "Original limits restored."
+  },
+  {
+   "id": "A129_035",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "Someone turned a communication test into something else."
+  },
+  {
+   "id": "A129_036",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "Yes. The later continuation order expanded the experiment beyond its original scope."
+  },
+  {
+   "id": "A129_037",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "Did they open anything?"
+  },
+  {
+   "id": "A129_038",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "The records indicate that the experiment produced a temporary response."
+  },
+  {
+   "id": "A129_039",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "What kind?"
+  },
+  {
+   "id": "A129_040",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "The Array recorded a spatial disturbance."
+  },
+  {
+   "id": "A129_041",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "Is that the Fracture?"
+  },
+  {
+   "id": "A129_042",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "It shares characteristics with modern Fracture events. Direct causation remains unconfirmed."
+  },
+  {
+   "id": "A129_043",
+   "mission": "129",
+   "speaker": "UNKNOWN RESEARCHER",
+   "text": "The Return experiment was not supposed to be repeated."
+  },
+  {
+   "id": "A129_044",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "Who are you?"
+  },
+  {
+   "id": "A129_045",
+   "mission": "129",
+   "speaker": "UNKNOWN RESEARCHER",
+   "text": "The first activation produced a response. The second produced an arrival."
+  },
+  {
+   "id": "A129_046",
+   "mission": "129",
+   "speaker": "UNKNOWN RESEARCHER",
+   "text": "We believed we were reconnecting two separated populations."
+  },
+  {
+   "id": "A129_047",
+   "mission": "129",
+   "speaker": "UNKNOWN RESEARCHER",
+   "text": "We were wrong."
+  },
+  {
+   "id": "A129_048",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "An arrival?"
+  },
+  {
+   "id": "A129_049",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "The record does not identify what arrived."
+  },
+  {
+   "id": "A129_050",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "Can you recover the second activation?"
+  },
+  {
+   "id": "A129_051",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "The relevant data was transferred elsewhere."
+  },
+  {
+   "id": "A129_052",
+   "mission": "129",
+   "speaker": "UNKNOWN VOICE",
+   "text": "You have discovered Project Return."
+  },
+  {
+   "id": "A129_053",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "You knew about it."
+  },
+  {
+   "id": "A129_054",
+   "mission": "129",
+   "speaker": "UNKNOWN VOICE",
+   "text": "We knew the first experiment was incomplete."
+  },
+  {
+   "id": "A129_055",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "Who authorized the second activation?"
+  },
+  {
+   "id": "A129_056",
+   "mission": "129",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Someone who believed the agreement was no longer necessary."
+  },
+  {
+   "id": "A129_057",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "Who?"
+  },
+  {
+   "id": "A129_058",
+   "mission": "129",
+   "speaker": "UNKNOWN VOICE",
+   "text": "The name was removed from our records."
+  },
+  {
+   "id": "A129_059",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "What arrived?"
+  },
+  {
+   "id": "A129_060",
+   "mission": "129",
+   "speaker": "UNKNOWN VOICE",
+   "text": "That is why we stopped answering."
+  },
+  {
+   "id": "A129_061",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "The source of the communication is moving."
+  },
+  {
+   "id": "A129_062",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "Moving where?"
+  },
+  {
+   "id": "A129_063",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "The signal is no longer following the same route."
+  },
+  {
+   "id": "A129_064",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "Can you track it?"
+  },
+  {
+   "id": "A129_065",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "Not reliably."
+  },
+  {
+   "id": "A129_066",
+   "mission": "129",
+   "speaker": "THE LAST UNNAMED",
+   "text": "The experiment was never approved to open the boundary."
+  },
+  {
+   "id": "A129_067",
+   "mission": "129",
+   "speaker": "MAELIN",
+   "text": "And someone continued it after the original researchers stopped."
+  },
+  {
+   "id": "A129_068",
+   "mission": "129",
+   "speaker": "SERA NAHL",
+   "text": "Could that have brought the Fracture here?"
+  },
+  {
+   "id": "A129_069",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "The evidence suggests a possible relationship. We cannot yet prove that the second activation caused the modern Fracture."
+  },
+  {
+   "id": "A129_070",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "Then we find the Arrival Vault."
+  },
+  {
+   "id": "A129_071",
+   "mission": "129",
+   "speaker": "AREN",
+   "text": "What do you think arrived?"
+  },
+  {
+   "id": "A129_072",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "Operator, the record contains a second presence."
+  },
+  {
+   "id": "A129_073",
+   "mission": "129",
+   "speaker": "PLAYER",
+   "text": "Identify it."
+  },
+  {
+   "id": "A129_074",
+   "mission": "129",
+   "speaker": "NOVA",
+   "text": "I cannot."
+  },
+  {
+   "id": "A130_001",
+   "mission": "130",
+   "speaker": "AREN",
+   "text": "Whoever built this didn't want anyone wandering inside."
+  },
+  {
+   "id": "A130_002",
+   "mission": "130",
+   "speaker": "SERA NAHL",
+   "text": "Look at the doors. There aren't any handles."
+  },
+  {
+   "id": "A130_003",
+   "mission": "130",
+   "speaker": "NOVA",
+   "text": "The facility recognizes the Project Return designation."
+  },
+  {
+   "id": "A130_004",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "Can you open it?"
+  },
+  {
+   "id": "A130_005",
+   "mission": "130",
+   "speaker": "NOVA",
+   "text": "Not yet. It requires an arrival record."
+  },
+  {
+   "id": "A130_006",
+   "mission": "130",
+   "speaker": "VAULT INTELLIGENCE",
+   "text": "Historical authorization recognized."
+  },
+  {
+   "id": "A130_007",
+   "mission": "130",
+   "speaker": "VAULT INTELLIGENCE",
+   "text": "Arrival record remains restricted."
+  },
+  {
+   "id": "A130_008",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "Who restricted it?"
+  },
+  {
+   "id": "A130_009",
+   "mission": "130",
+   "speaker": "VAULT INTELLIGENCE",
+   "text": "Research authority designation unavailable."
+  },
+  {
+   "id": "A130_010",
+   "mission": "130",
+   "speaker": "NOVA",
+   "text": "Operator, I detect no active life-support systems."
+  },
+  {
+   "id": "A130_011",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "Then who is maintaining the facility?"
+  },
+  {
+   "id": "A130_012",
+   "mission": "130",
+   "speaker": "NOVA",
+   "text": "I don't know."
+  },
+  {
+   "id": "A130_013",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "Someone erased a member of the research team."
+  },
+  {
+   "id": "A130_014",
+   "mission": "130",
+   "speaker": "NOVA",
+   "text": "Yes. The removal occurred after the photograph was recorded."
+  },
+  {
+   "id": "A130_015",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "Can you recover the original image?"
+  },
+  {
+   "id": "A130_016",
+   "mission": "130",
+   "speaker": "NOVA",
+   "text": "Not from this archive."
+  },
+  {
+   "id": "A130_017",
+   "mission": "130",
+   "speaker": "LEAD RESEARCHER",
+   "text": "Begin the second observation."
+  },
+  {
+   "id": "A130_018",
+   "mission": "130",
+   "speaker": "TECHNICIAN",
+   "text": "Signal established."
+  },
+  {
+   "id": "A130_019",
+   "mission": "130",
+   "speaker": "LEAD RESEARCHER",
+   "text": "Keep both channels independent."
+  },
+  {
+   "id": "A130_020",
+   "mission": "130",
+   "speaker": "TECHNICIAN",
+   "text": "Understood."
+  },
+  {
+   "id": "A130_021",
+   "mission": "130",
+   "speaker": "RESEARCHER TWO",
+   "text": "That's not the original signal."
+  },
+  {
+   "id": "A130_022",
+   "mission": "130",
+   "speaker": "LEAD RESEARCHER",
+   "text": "Terminate the experiment."
+  },
+  {
+   "id": "A130_023",
+   "mission": "130",
+   "speaker": "TECHNICIAN",
+   "text": "Authorization override detected."
+  },
+  {
+   "id": "A130_024",
+   "mission": "130",
+   "speaker": "RESEARCHER TWO",
+   "text": "Who authorized that?"
+  },
+  {
+   "id": "A130_025",
+   "mission": "130",
+   "speaker": "LEAD RESEARCHER",
+   "text": "That's not a communication response."
+  },
+  {
+   "id": "A130_026",
+   "mission": "130",
+   "speaker": "RESEARCHER TWO",
+   "text": "Then what is it?"
+  },
+  {
+   "id": "A130_027",
+   "mission": "130",
+   "speaker": "LEAD RESEARCHER",
+   "text": "Something is coming through."
+  },
+  {
+   "id": "A130_028",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "NOVA, what did we just see?"
+  },
+  {
+   "id": "A130_029",
+   "mission": "130",
+   "speaker": "NOVA",
+   "text": "I cannot identify the object."
+  },
+  {
+   "id": "A130_030",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "Was it alive?"
+  },
+  {
+   "id": "A130_031",
+   "mission": "130",
+   "speaker": "NOVA",
+   "text": "The recording does not provide enough evidence."
+  },
+  {
+   "id": "A130_032",
+   "mission": "130",
+   "speaker": "NOVA",
+   "text": "The defense network is receiving contradictory commands."
+  },
+  {
+   "id": "A130_033",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "Can you restore the original command?"
+  },
+  {
+   "id": "A130_034",
+   "mission": "130",
+   "speaker": "NOVA",
+   "text": "Yes, but I need access to the central authorization system."
+  },
+  {
+   "id": "A130_035",
+   "mission": "130",
+   "speaker": "NOVA",
+   "text": "The containment structure was breached."
+  },
+  {
+   "id": "A130_036",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "When?"
+  },
+  {
+   "id": "A130_037",
+   "mission": "130",
+   "speaker": "NOVA",
+   "text": "The exact date is unavailable. The damage predates the modern Dominion record system."
+  },
+  {
+   "id": "A130_038",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "Did whatever arrived escape?"
+  },
+  {
+   "id": "A130_039",
+   "mission": "130",
+   "speaker": "NOVA",
+   "text": "Unknown."
+  },
+  {
+   "id": "A130_040",
+   "mission": "130",
+   "speaker": "UNKNOWN RESEARCHER",
+   "text": "We thought the experiment had brought something into the chamber."
+  },
+  {
+   "id": "A130_041",
+   "mission": "130",
+   "speaker": "UNKNOWN RESEARCHER",
+   "text": "But the readings suggest something was already here."
+  },
+  {
+   "id": "A130_042",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "Already here?"
+  },
+  {
+   "id": "A130_043",
+   "mission": "130",
+   "speaker": "NOVA",
+   "text": "The statement may indicate that the arrival was not a physical entrance."
+  },
+  {
+   "id": "A130_044",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "Explain."
+  },
+  {
+   "id": "A130_045",
+   "mission": "130",
+   "speaker": "NOVA",
+   "text": "It may have been a change in the relationship between two existing systems rather than the arrival of a separate object."
+  },
+  {
+   "id": "A130_046",
+   "mission": "130",
+   "speaker": "VAULT INTELLIGENCE",
+   "text": "Containment restored."
+  },
+  {
+   "id": "A130_047",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "What was that?"
+  },
+  {
+   "id": "A130_048",
+   "mission": "130",
+   "speaker": "NOVA",
+   "text": "I cannot classify it."
+  },
+  {
+   "id": "A130_049",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "Can it come back?"
+  },
+  {
+   "id": "A130_050",
+   "mission": "130",
+   "speaker": "NOVA",
+   "text": "Yes. The containment system is damaged and cannot guarantee permanent isolation."
+  },
+  {
+   "id": "A130_051",
+   "mission": "130",
+   "speaker": "AREN",
+   "text": "Voss?"
+  },
+  {
+   "id": "A130_052",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "Does that mean anything to you?"
+  },
+  {
+   "id": "A130_053",
+   "mission": "130",
+   "speaker": "AREN",
+   "text": "No. But the name appears in my family's oldest records."
+  },
+  {
+   "id": "A130_054",
+   "mission": "130",
+   "speaker": "SERA NAHL",
+   "text": "Your family?"
+  },
+  {
+   "id": "A130_055",
+   "mission": "130",
+   "speaker": "AREN",
+   "text": "My ancestors kept records of the old Dominion settlements. There was a story about a researcher who disappeared after an experiment."
+  },
+  {
+   "id": "A130_056",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "Was it this one?"
+  },
+  {
+   "id": "A130_057",
+   "mission": "130",
+   "speaker": "AREN",
+   "text": "I don't know. But I want to find out."
+  },
+  {
+   "id": "A130_058",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "Someone transferred the researcher after the experiment."
+  },
+  {
+   "id": "A130_059",
+   "mission": "130",
+   "speaker": "AREN",
+   "text": "Then we find out where."
+  },
+  {
+   "id": "A130_060",
+   "mission": "130",
+   "speaker": "UNKNOWN VOICE",
+   "text": "You have entered the chamber."
+  },
+  {
+   "id": "A130_061",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "You knew what was here."
+  },
+  {
+   "id": "A130_062",
+   "mission": "130",
+   "speaker": "UNKNOWN VOICE",
+   "text": "We knew what happened."
+  },
+  {
+   "id": "A130_063",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "What arrived?"
+  },
+  {
+   "id": "A130_064",
+   "mission": "130",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Do not assume that arrival means entrance."
+  },
+  {
+   "id": "A130_065",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "Then explain it."
+  },
+  {
+   "id": "A130_066",
+   "mission": "130",
+   "speaker": "UNKNOWN VOICE",
+   "text": "The experiment changed the relationship between places that were never supposed to be connected in that way."
+  },
+  {
+   "id": "A130_067",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "Did it create the Fracture?"
+  },
+  {
+   "id": "A130_068",
+   "mission": "130",
+   "speaker": "UNKNOWN VOICE",
+   "text": "It created an opportunity."
+  },
+  {
+   "id": "A130_069",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "For what?"
+  },
+  {
+   "id": "A130_070",
+   "mission": "130",
+   "speaker": "UNKNOWN VOICE",
+   "text": "For something that had been waiting."
+  },
+  {
+   "id": "A130_071",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "Waiting where?"
+  },
+  {
+   "id": "A130_072",
+   "mission": "130",
+   "speaker": "NOVA",
+   "text": "The voice may have deliberately avoided describing the entity."
+  },
+  {
+   "id": "A130_073",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "Or they don't know what it is."
+  },
+  {
+   "id": "A130_074",
+   "mission": "130",
+   "speaker": "NOVA",
+   "text": "Both possibilities remain."
+  },
+  {
+   "id": "A130_075",
+   "mission": "130",
+   "speaker": "THE LAST UNNAMED",
+   "text": "The second activation changed something. We still don't know exactly what."
+  },
+  {
+   "id": "A130_076",
+   "mission": "130",
+   "speaker": "MAELIN",
+   "text": "And the missing researcher may have witnessed the event directly."
+  },
+  {
+   "id": "A130_077",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "The record says they were transferred."
+  },
+  {
+   "id": "A130_078",
+   "mission": "130",
+   "speaker": "AREN",
+   "text": "Someone moved them after the evacuation."
+  },
+  {
+   "id": "A130_079",
+   "mission": "130",
+   "speaker": "SERA NAHL",
+   "text": "Where?"
+  },
+  {
+   "id": "A130_080",
+   "mission": "130",
+   "speaker": "NOVA",
+   "text": "The transfer route leads to a facility outside the original research network."
+  },
+  {
+   "id": "A130_081",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "Name?"
+  },
+  {
+   "id": "A130_082",
+   "mission": "130",
+   "speaker": "AREN",
+   "text": "That place appears in my family's records, too."
+  },
+  {
+   "id": "A130_083",
+   "mission": "130",
+   "speaker": "PLAYER",
+   "text": "Then we'll go there."
+  },
+  {
+   "id": "A130_084",
+   "mission": "130",
+   "speaker": "UNKNOWN VOICE",
+   "text": "That was not the first arrival."
+  },
+  {
+   "id": "A131_001",
+   "mission": "131",
+   "speaker": "AREN",
+   "text": "My family records mention this place. They called it a station where people went when they needed to disappear."
+  },
+  {
+   "id": "A131_002",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "Disappear from whom?"
+  },
+  {
+   "id": "A131_003",
+   "mission": "131",
+   "speaker": "AREN",
+   "text": "That's the part nobody wrote down."
+  },
+  {
+   "id": "A131_004",
+   "mission": "131",
+   "speaker": "SERA NAHL",
+   "text": "Someone's been here recently."
+  },
+  {
+   "id": "A131_005",
+   "mission": "131",
+   "speaker": "NOVA",
+   "text": "The facility has maintained internal power for an extended period."
+  },
+  {
+   "id": "A131_006",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "How long?"
+  },
+  {
+   "id": "A131_007",
+   "mission": "131",
+   "speaker": "NOVA",
+   "text": "At least several generations."
+  },
+  {
+   "id": "A131_008",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "Then why does nobody know it's here?"
+  },
+  {
+   "id": "A131_009",
+   "mission": "131",
+   "speaker": "NOVA",
+   "text": "That is what we need to determine."
+  },
+  {
+   "id": "A131_010",
+   "mission": "131",
+   "speaker": "STATION INTELLIGENCE",
+   "text": "Personnel transfer authorization recognized."
+  },
+  {
+   "id": "A131_011",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "We're here for Dr. Elian Voss."
+  },
+  {
+   "id": "A131_012",
+   "mission": "131",
+   "speaker": "STATION INTELLIGENCE",
+   "text": "Personnel status: unresolved."
+  },
+  {
+   "id": "A131_013",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "NOVA, what does this represent?"
+  },
+  {
+   "id": "A131_014",
+   "mission": "131",
+   "speaker": "NOVA",
+   "text": "The drawing predates the Dominion's modern records. I cannot determine its meaning."
+  },
+  {
+   "id": "A131_015",
+   "mission": "131",
+   "speaker": "AREN",
+   "text": "Elian Voss."
+  },
+  {
+   "id": "A131_016",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "You recognize the handwriting?"
+  },
+  {
+   "id": "A131_017",
+   "mission": "131",
+   "speaker": "AREN",
+   "text": "No. But this name appears in my family's records beside a warning."
+  },
+  {
+   "id": "A131_018",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "What warning?"
+  },
+  {
+   "id": "A131_019",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "Someone moved them here to keep them safe."
+  },
+  {
+   "id": "A131_020",
+   "mission": "131",
+   "speaker": "NOVA",
+   "text": "That is one interpretation of the record."
+  },
+  {
+   "id": "A131_021",
+   "mission": "131",
+   "speaker": "AREN",
+   "text": "Or to keep them away from everyone else."
+  },
+  {
+   "id": "A131_022",
+   "mission": "131",
+   "speaker": "STATION INTELLIGENCE",
+   "text": "Unauthorized access detected."
+  },
+  {
+   "id": "A131_023",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "We're looking for a missing researcher."
+  },
+  {
+   "id": "A131_024",
+   "mission": "131",
+   "speaker": "STATION INTELLIGENCE",
+   "text": "Personnel privacy must be maintained."
+  },
+  {
+   "id": "A131_025",
+   "mission": "131",
+   "speaker": "NOVA",
+   "text": "The system is interpreting your request as a security breach."
+  },
+  {
+   "id": "A131_026",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "Can you convince it otherwise?"
+  },
+  {
+   "id": "A131_027",
+   "mission": "131",
+   "speaker": "NOVA",
+   "text": "I can restore its original personnel protection rules."
+  },
+  {
+   "id": "A131_028",
+   "mission": "131",
+   "speaker": "MARA VENN",
+   "text": "You're not supposed to be here."
+  },
+  {
+   "id": "A131_029",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "We're looking for Dr. Elian Voss."
+  },
+  {
+   "id": "A131_030",
+   "mission": "131",
+   "speaker": "MARA VENN",
+   "text": "Who sent you?"
+  },
+  {
+   "id": "A131_031",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "No one. We found the transfer record."
+  },
+  {
+   "id": "A131_032",
+   "mission": "131",
+   "speaker": "MARA VENN",
+   "text": "Then you've opened something that was meant to stay closed."
+  },
+  {
+   "id": "A131_033",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "What happened here?"
+  },
+  {
+   "id": "A131_034",
+   "mission": "131",
+   "speaker": "MARA VENN",
+   "text": "You're a Voss."
+  },
+  {
+   "id": "A131_035",
+   "mission": "131",
+   "speaker": "AREN",
+   "text": "You knew my family?"
+  },
+  {
+   "id": "A131_036",
+   "mission": "131",
+   "speaker": "MARA VENN",
+   "text": "I knew the name."
+  },
+  {
+   "id": "A131_037",
+   "mission": "131",
+   "speaker": "MARA VENN",
+   "text": "They believed the experiment had caused the anomaly."
+  },
+  {
+   "id": "A131_038",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "Did they prove it?"
+  },
+  {
+   "id": "A131_039",
+   "mission": "131",
+   "speaker": "MARA VENN",
+   "text": "No. They discovered something worse."
+  },
+  {
+   "id": "A131_040",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "What?"
+  },
+  {
+   "id": "A131_041",
+   "mission": "131",
+   "speaker": "MARA VENN",
+   "text": "The anomaly was changing before the experiment."
+  },
+  {
+   "id": "A131_042",
+   "mission": "131",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The first researchers believed they were studying a connection between two populations."
+  },
+  {
+   "id": "A131_043",
+   "mission": "131",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "But the evidence suggests they were studying the effects of something much larger."
+  },
+  {
+   "id": "A131_044",
+   "mission": "131",
+   "speaker": "ASSISTANT",
+   "text": "Are you saying the anomaly existed before the boundary?"
+  },
+  {
+   "id": "A131_045",
+   "mission": "131",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "I'm saying our records are too incomplete to establish when it began."
+  },
+  {
+   "id": "A131_046",
+   "mission": "131",
+   "speaker": "ASSISTANT",
+   "text": "Then what did Project Return do?"
+  },
+  {
+   "id": "A131_047",
+   "mission": "131",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "It gave the anomaly a way to respond."
+  },
+  {
+   "id": "A131_048",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "Can we find Dr. Voss?"
+  },
+  {
+   "id": "A131_049",
+   "mission": "131",
+   "speaker": "NOVA",
+   "text": "The transfer records indicate that the researcher left the Quiet Station."
+  },
+  {
+   "id": "A131_050",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "Where?"
+  },
+  {
+   "id": "A131_051",
+   "mission": "131",
+   "speaker": "NOVA",
+   "text": "The destination is partially encrypted."
+  },
+  {
+   "id": "A131_052",
+   "mission": "131",
+   "speaker": "AREN",
+   "text": "My family records mention a second name connected to this station."
+  },
+  {
+   "id": "A131_053",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "What name?"
+  },
+  {
+   "id": "A131_054",
+   "mission": "131",
+   "speaker": "AREN",
+   "text": "The Far Meridian."
+  },
+  {
+   "id": "A131_055",
+   "mission": "131",
+   "speaker": "UNKNOWN AUTHORITY",
+   "text": "Prevent personnel record recovery."
+  },
+  {
+   "id": "A131_056",
+   "mission": "131",
+   "speaker": "STATION WARDEN",
+   "text": "Conflicting with personnel protection."
+  },
+  {
+   "id": "A131_057",
+   "mission": "131",
+   "speaker": "NOVA",
+   "text": "The new command is attempting to override its original purpose."
+  },
+  {
+   "id": "A131_058",
+   "mission": "131",
+   "speaker": "STATION WARDEN",
+   "text": "Personnel protection restored."
+  },
+  {
+   "id": "A131_059",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "Who issued that command?"
+  },
+  {
+   "id": "A131_060",
+   "mission": "131",
+   "speaker": "STATION WARDEN",
+   "text": "Authorization unavailable."
+  },
+  {
+   "id": "A131_061",
+   "mission": "131",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "If someone is watching this, the station has finally allowed access to the restricted records."
+  },
+  {
+   "id": "A131_062",
+   "mission": "131",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "I was transferred because I refused to certify the second activation as an accident."
+  },
+  {
+   "id": "A131_063",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "Who authorized it?"
+  },
+  {
+   "id": "A131_064",
+   "mission": "131",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "I never discovered the identity. But I found evidence that the continuation authority was already operating before the Return Array was activated."
+  },
+  {
+   "id": "A131_065",
+   "mission": "131",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The experiment did not begin the interference. It exposed a system that had already been working behind the original agreement."
+  },
+  {
+   "id": "A131_066",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "What system?"
+  },
+  {
+   "id": "A131_067",
+   "mission": "131",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "An external maintenance network. It was not created by our researchers, and it was not part of the original separation agreement."
+  },
+  {
+   "id": "A131_068",
+   "mission": "131",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "If you find the Far Meridian, do not trust its designation."
+  },
+  {
+   "id": "A131_069",
+   "mission": "131",
+   "speaker": "NOVA",
+   "text": "The Far Meridian appears to be another research facility."
+  },
+  {
+   "id": "A131_070",
+   "mission": "131",
+   "speaker": "AREN",
+   "text": "Then why did Dr. Voss warn us?"
+  },
+  {
+   "id": "A131_071",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "Because it might not be what the records say it is."
+  },
+  {
+   "id": "A131_072",
+   "mission": "131",
+   "speaker": "MARA VENN",
+   "text": "Elian didn't leave alone."
+  },
+  {
+   "id": "A131_073",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "Who went with them?"
+  },
+  {
+   "id": "A131_074",
+   "mission": "131",
+   "speaker": "MARA VENN",
+   "text": "Several people. They believed the station was being monitored."
+  },
+  {
+   "id": "A131_075",
+   "mission": "131",
+   "speaker": "AREN",
+   "text": "By the external network?"
+  },
+  {
+   "id": "A131_076",
+   "mission": "131",
+   "speaker": "MARA VENN",
+   "text": "That's what they thought."
+  },
+  {
+   "id": "A131_077",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "Did they find the source?"
+  },
+  {
+   "id": "A131_078",
+   "mission": "131",
+   "speaker": "MARA VENN",
+   "text": "They found a location that should not have existed in our records."
+  },
+  {
+   "id": "A131_079",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "The Far Meridian?"
+  },
+  {
+   "id": "A131_080",
+   "mission": "131",
+   "speaker": "MARA VENN",
+   "text": "Yes."
+  },
+  {
+   "id": "A131_081",
+   "mission": "131",
+   "speaker": "MARA VENN",
+   "text": "Elian wanted this to reach someone who would ask questions instead of issuing orders."
+  },
+  {
+   "id": "A131_082",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "Why didn't you leave?"
+  },
+  {
+   "id": "A131_083",
+   "mission": "131",
+   "speaker": "MARA VENN",
+   "text": "Someone had to keep the station alive."
+  },
+  {
+   "id": "A131_084",
+   "mission": "131",
+   "speaker": "SERA NAHL",
+   "text": "What did you find?"
+  },
+  {
+   "id": "A131_085",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "Dr. Voss was transferred again. They discovered an external network operating before Project Return."
+  },
+  {
+   "id": "A131_086",
+   "mission": "131",
+   "speaker": "AREN",
+   "text": "And the next location is the Far Meridian."
+  },
+  {
+   "id": "A131_087",
+   "mission": "131",
+   "speaker": "NOVA",
+   "text": "The Far Meridian is not recorded in any modern territorial database."
+  },
+  {
+   "id": "A131_088",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "Then how did Dr. Voss find it?"
+  },
+  {
+   "id": "A131_089",
+   "mission": "131",
+   "speaker": "NOVA",
+   "text": "I cannot determine that."
+  },
+  {
+   "id": "A131_090",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "Did you see that?"
+  },
+  {
+   "id": "A131_091",
+   "mission": "131",
+   "speaker": "NOVA",
+   "text": "Yes."
+  },
+  {
+   "id": "A131_092",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "What was it?"
+  },
+  {
+   "id": "A131_093",
+   "mission": "131",
+   "speaker": "NOVA",
+   "text": "An incomplete location reference. Its coordinates do not correspond to any mapped terrestrial site."
+  },
+  {
+   "id": "A131_094",
+   "mission": "131",
+   "speaker": "AREN",
+   "text": "So this goes beyond the Dominion."
+  },
+  {
+   "id": "A131_095",
+   "mission": "131",
+   "speaker": "PLAYER",
+   "text": "It always did."
   }
  ]
 }

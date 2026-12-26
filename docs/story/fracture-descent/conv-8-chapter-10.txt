@@ -6580,3 +6580,1416 @@ This is a complete mission design draft.
 The environment, dialogue, research puzzles, combat encounters, boss mechanics, rewards, and cinematic music have not yet been implemented or verified in the playable build.
 
 **END OF MISSION 128.**</WritingBlock>
+=====ROLE:user
+next
+=====ROLE:assistant
+# World Fracture — Chapter 11: Beyond the Mandate
+
+## Mission 129 — Project Return
+
+<badge>Mission design</badge> <text color="secondary" size="xs">Mission 129</text>
+
+<WritingBlock id="59381" variant="document"># WORLD FRACTURE
+# CHAPTER 11 — BEYOND THE MANDATE
+## MISSION 129 — PROJECT RETURN
+
+**Mission Type:** Main Story / Infiltration / Investigation / Large-Scale Combat / Boss Encounter  
+**Location:** The Return Array — Ancient Research Installation  
+**Estimated Playtime:** 50–65 minutes  
+**Primary Characters:** Operator, NOVA, Last Unnamed, Maelin, Aren Voss, Sera Nahl
+
+---
+
+## 1. STORY PREMISE
+
+The Convergence Site revealed that the original populations separated because an unexplained anomaly became increasingly unstable when they attempted to study it together.
+
+The separation was precautionary.
+
+It was never proven to be a permanent solution.
+
+The Operator also recovered evidence of an unauthorized experiment designated Project Return.
+
+The Return Array was built to conduct that experiment.
+
+Its systems remain partially operational, and someone has recently accessed its central control network.
+
+The Operator must discover what Project Return was intended to accomplish, who restarted it, and whether the experiment contributed to the modern Fracture.
+
+The objective is to recover the truth without activating the original experiment.
+
+---
+
+## 2. OPENING CINEMATIC — THE ARRAY
+
+**Location:** Remote terrestrial mountain plateau.
+
+The camera moves over a wide plateau surrounded by enormous rock formations.
+
+At its center stands a structure unlike anything seen in the Dominion.
+
+Six immense towers surround a circular central installation. Each tower is connected to the central structure through elevated energy conduits.
+
+Unlike the First Seal, the Return Array appears designed to conduct an experiment rather than preserve an agreement.
+
+The Operator arrives with Aren and Sera.
+
+**Aren:**  
+"That thing looks like it was built to communicate with something."
+
+**Sera:**  
+"Or bring something here."
+
+**Operator:**  
+"Let's hope we're wrong."
+
+NOVA scans the structure.
+
+**NOVA:**  
+"The Array is drawing power from underground sources."
+
+**Operator:**  
+"Is it active?"
+
+**NOVA:**  
+"Partially. One tower is operating above its historical limits."
+
+**Operator:**  
+"Can you shut it down?"
+
+**NOVA:**  
+"Not without knowing which systems are maintaining containment."
+
+The central structure illuminates.
+
+**Array Intelligence:**  
+"Project Return authorization detected."
+
+The Operator stops.
+
+**Operator:**  
+"That wasn't us."
+
+**NOVA:**  
+"Correct."
+
+The six towers begin activating in sequence.
+
+**Array Intelligence:**  
+"Awaiting final authorization."
+
+The entrance opens.
+
+**MISSION STARTS.**
+
+---
+
+## 3. ENVIRONMENT DESIGN — THE RETURN ARRAY
+
+The Return Array is a monumental ancient research installation.
+
+### Exterior district
+
+- Six enormous energy towers.
+- Elevated maintenance bridges.
+- Underground power conduits.
+- Ancient research buildings.
+- Abandoned transportation platforms.
+- Large geological observation equipment.
+- Ruined security installations.
+
+### Interior district
+
+- Research control rooms.
+- Experimental containment corridors.
+- Authorization chambers.
+- Historical data vaults.
+- Central observation platform.
+- Deep underground power facilities.
+
+### Central Array
+
+The centerpiece is a vast circular installation surrounded by six rotating structures.
+
+Each structure represents a separate experimental function.
+
+The design should be visually distinct from the Dominion's six-position assembly.
+
+These towers are scientific instruments, not political representatives.
+
+---
+
+## 4. GAMEPLAY — INVESTIGATE THE SIX TOWERS
+
+The Operator must investigate the six towers before entering the central Array.
+
+Each tower contains a different category of research.
+
+### Tower One — Observation
+
+Contains original measurements of the anomaly.
+
+### Tower Two — Synchronization
+
+Contains records of attempts to coordinate both populations' observations.
+
+### Tower Three — Containment
+
+Contains the original safety restrictions.
+
+### Tower Four — Authorization
+
+Contains evidence of the experiment's approval process.
+
+### Tower Five — Transmission
+
+Contains records of communication attempts.
+
+### Tower Six — Return
+
+Contains the experimental process itself.
+
+The player can investigate the towers in different orders, but all six must be examined before the central control system becomes accessible.
+
+Optional discoveries reveal that the experiment was originally designed to test whether the two populations could communicate safely without physically reconnecting.
+
+---
+
+## 5. THE AUTHORIZATION FRAUD
+
+Inside Tower Four, the Operator recovers the original authorization record.
+
+The experiment was approved for a limited observation test.
+
+It was not approved for activation.
+
+The Operator discovers two separate signatures:
+
+- An original research authorization.
+- A later continuation authorization.
+
+The second signature was added after the original approval expired.
+
+**Operator:**  
+"Someone extended the authorization."
+
+**NOVA:**  
+"Yes. The extension does not include the required independent review."
+
+**Operator:**  
+"Same pattern as the Dominion."
+
+**NOVA:**  
+"Structurally similar. The issuing authority is different."
+
+Aren examines the record.
+
+**Aren:**  
+"So someone used the same trick in two completely separate systems."
+
+**Operator:**  
+"Or the systems were never as separate as we thought."
+
+The player recovers the extension signature.
+
+It contains a designation:
+
+**CONTINUATION AUTHORITY: UNRESOLVED**
+
+---
+
+## 6. COMBAT ENCOUNTER — THE ARRAY'S DEFENDERS
+
+The Array detects the unauthorized access and activates its defense network.
+
+However, the defense systems are being controlled by the same external authorization signal found at the First Seal.
+
+### Enemy types
+
+- Array Security Constructs.
+- Heavy Containment Units.
+- Signal Disruption Drones.
+- Recovery Operatives.
+- Experimental Defense Walkers.
+
+### Objectives
+
+- Defend the authorization record.
+- Disable three external control relays.
+- Restore the Array's original safety limits.
+- Prevent the recovery force from reaching Tower Six.
+
+**NOVA:**  
+"The external signal is modifying the defense network."
+
+**Operator:**  
+"Can you separate the original commands from the new ones?"
+
+**NOVA:**  
+"Yes. But the modified systems will remain hostile until their control relays are disabled."
+
+The player fights through the maintenance district.
+
+Aren and Sera provide support, using cover and suppressive fire rather than becoming invulnerable scripted companions.
+
+---
+
+## 7. TOWER SIX — THE RETURN PROCESS
+
+The Operator reaches the sixth tower.
+
+Its central chamber contains a suspended energy structure.
+
+The player activates a historical reconstruction.
+
+A recording appears.
+
+**Lead Researcher:**  
+"The original agreement was never intended to erase the connection between our populations."
+
+**Second Researcher:**  
+"Then what does Project Return do?"
+
+**Lead Researcher:**  
+"It tests whether communication can be restored without forcing synchronization."
+
+**Second Researcher:**  
+"And if the system responds?"
+
+**Lead Researcher:**  
+"We observe. We do not compel."
+
+The recording changes.
+
+A later researcher speaks.
+
+**Later Researcher:**  
+"The anomaly has changed. The Array is receiving a response from beyond the original observation field."
+
+**Assistant:**  
+"Should we terminate the experiment?"
+
+**Later Researcher:**  
+"Yes. Until we understand what is answering."
+
+The recording ends.
+
+**Operator:**  
+"Someone activated this after they knew it was responding."
+
+**NOVA:**  
+"That is what the records suggest."
+
+---
+
+## 8. BOSS ENCOUNTER — THE ARRAY EXECUTOR
+
+The central Array activates its defense construct.
+
+### Boss: Array Executor
+
+**Visual design:**
+- Large ancient mechanical body.
+- Six rotating energy segments.
+- Independent targeting systems.
+- Exposed experimental core.
+- Research insignia across its armor.
+- Distinctive central containment ring.
+
+Unlike the Convergence Warden, this boss controls the environment and attempts to force the player into dangerous positions.
+
+### Phase One — Tower Coordination
+
+The Executor activates two towers at a time.
+
+Energy beams cross the arena, forcing the player to move between safe platforms.
+
+**Attacks:**
+- Rotating beam sweeps.
+- Ground-targeted energy strikes.
+- Mechanical arm attacks.
+- Deployable suppression fields.
+
+### Phase Two — Experimental Overload
+
+The Executor begins drawing energy from all six towers.
+
+The arena becomes increasingly unstable.
+
+The player must disable tower connections in the correct sequence while avoiding attacks.
+
+The order is discovered through environmental indicators, not arbitrary trial and error.
+
+### Phase Three — External Authorization
+
+A remote signal takes control of the Executor.
+
+**Unknown Signal:**  
+"Return process must continue."
+
+**NOVA:**  
+"The command does not originate from the Array."
+
+The Executor begins attacking the containment structures.
+
+The player must destroy its external control nodes before its core becomes exposed.
+
+Once the signal is disconnected, the Executor shuts down.
+
+**Array Executor:**  
+"Original limits restored."
+
+The Operator approaches the central system.
+
+---
+
+## 9. THE REAL PURPOSE OF PROJECT RETURN
+
+The central Array opens its historical archive.
+
+NOVA reconstructs the original experiment.
+
+The original Project Return was not designed to physically merge the two populations.
+
+It was intended to restore limited communication.
+
+The experiment had three approved objectives:
+
+1. Establish whether communication remained possible.
+2. Determine whether the anomaly had changed.
+3. Allow both populations to review the original separation agreement.
+
+The experiment was never authorized to open the boundary.
+
+The Operator examines the recovered records.
+
+**Operator:**  
+"Someone turned a communication test into something else."
+
+**NOVA:**  
+"Yes. The later continuation order expanded the experiment beyond its original scope."
+
+**Operator:**  
+"Did they open anything?"
+
+**NOVA:**  
+"The records indicate that the experiment produced a temporary response."
+
+**Operator:**  
+"What kind?"
+
+The central display activates.
+
+A vast irregular pattern appears.
+
+It is not an image of a person, place, or recognizable object.
+
+It resembles a region of space behaving differently from its surroundings.
+
+The display shows the anomaly responding to the experiment.
+
+**NOVA:**  
+"The Array recorded a spatial disturbance."
+
+**Operator:**  
+"Is that the Fracture?"
+
+**NOVA:**  
+"It shares characteristics with modern Fracture events. Direct causation remains unconfirmed."
+
+---
+
+## 10. THE SEVENTH RECORD
+
+A hidden data partition appears.
+
+It was not part of the original Project Return files.
+
+Its creation date is much later than the original research.
+
+The Operator opens it.
+
+A voice begins.
+
+**Unknown Researcher:**  
+"The Return experiment was not supposed to be repeated."
+
+**Operator:**  
+"Who are you?"
+
+The recording continues.
+
+**Unknown Researcher:**  
+"The first activation produced a response. The second produced an arrival."
+
+The recording becomes distorted.
+
+**Unknown Researcher:**  
+"We believed we were reconnecting two separated populations."
+
+A pause.
+
+**Unknown Researcher:**  
+"We were wrong."
+
+The file ends.
+
+**Operator:**  
+"An arrival?"
+
+**NOVA:**  
+"The record does not identify what arrived."
+
+**Operator:**  
+"Can you recover the second activation?"
+
+**NOVA:**  
+"The relevant data was transferred elsewhere."
+
+The Operator discovers a destination marker.
+
+It points toward an ancient terrestrial facility designated:
+
+**THE ARRIVAL VAULT**
+
+---
+
+## 11. THE OTHER POPULATION RESPONDS
+
+The Second Witness channel activates.
+
+The unknown voice returns.
+
+**Unknown Voice:**  
+"You have discovered Project Return."
+
+**Operator:**  
+"You knew about it."
+
+**Unknown Voice:**  
+"We knew the first experiment was incomplete."
+
+**Operator:**  
+"Who authorized the second activation?"
+
+Silence.
+
+**Unknown Voice:**  
+"Someone who believed the agreement was no longer necessary."
+
+**Operator:**  
+"Who?"
+
+**Unknown Voice:**  
+"The name was removed from our records."
+
+**Operator:**  
+"What arrived?"
+
+The signal distorts.
+
+**Unknown Voice:**  
+"That is why we stopped answering."
+
+The transmission ends.
+
+NOVA detects a final fragment.
+
+**NOVA:**  
+"The source of the communication is moving."
+
+**Operator:**  
+"Moving where?"
+
+**NOVA:**  
+"The signal is no longer following the same route."
+
+**Operator:**  
+"Can you track it?"
+
+**NOVA:**  
+"Not reliably."
+
+---
+
+## 12. ENDING CINEMATIC — THE ARRIVAL
+
+The Operator returns to the Dominion.
+
+The Last Unnamed studies the recovered authorization records.
+
+**Last Unnamed:**  
+"The experiment was never approved to open the boundary."
+
+**Maelin:**  
+"And someone continued it after the original researchers stopped."
+
+**Sera:**  
+"Could that have brought the Fracture here?"
+
+**NOVA:**  
+"The evidence suggests a possible relationship. We cannot yet prove that the second activation caused the modern Fracture."
+
+**Operator:**  
+"Then we find the Arrival Vault."
+
+Aren examines the recovered seventh record.
+
+**Aren:**  
+"What do you think arrived?"
+
+The Operator remains silent.
+
+NOVA displays the final recovered image.
+
+A dark, irregular shape appears within the spatial disturbance.
+
+It does not resemble the original anomaly.
+
+For a fraction of a second, a second signal appears behind it.
+
+The same unfamiliar musical interval heard at the Convergence Site.
+
+**NOVA:**  
+"Operator, the record contains a second presence."
+
+**Operator:**  
+"Identify it."
+
+**NOVA:**  
+"I cannot."
+
+The camera cuts to the Arrival Vault.
+
+Its exterior doors begin opening.
+
+Inside, a system that has remained inactive for generations powers on.
+
+A message appears:
+
+**ARRIVAL RECORD: RESTRICTED**
+
+**MISSION COMPLETE.**
+
+---
+
+## 13. CINEMATIC MUSIC DIRECTION
+
+**Opening:** Expansive cinematic orchestration with heavy low brass, distant choir, and restrained percussion.
+
+**Six-tower investigation:** Six evolving musical phrases, each introducing a different instrument associated with its research function.
+
+**Authorization fraud reveal:** The music becomes colder and more restrained, using distorted versions of the Dominion's ancient motif.
+
+**Array defense battle:** Aggressive orchestral percussion and mechanical electronic rhythms.
+
+**Array Executor:**
+- Phase One: Strong brass and driving percussion.
+- Phase Two: Rapid strings and layered electronic pulses.
+- Phase Three: Full orchestral escalation, with the unknown authority motif interrupting the established melody.
+
+**Project Return revelation:** A quieter orchestral arrangement with a gradually expanding string section.
+
+**Seventh record:** Music drops almost entirely away, leaving low atmospheric tones beneath the voice.
+
+**Arrival reveal:** A new, unfamiliar musical theme emerges. It should sound distinct from NOVA, the Dominion, and the Pale Architect.
+
+---
+
+## 14. REWARDS AND PROGRESSION
+
+**Guaranteed rewards:**
+- Project Return Research Archive.
+- Continuation Authority Record.
+- Array Executor equipment materials.
+- Ancient Researcher data collection.
+- Arrival Vault location.
+- Chapter 11 progression experience.
+
+**Optional discoveries:**
+- Six tower research logs.
+- Original Project Return safety documentation.
+- Evidence of unauthorized activation.
+- Additional experiment recordings.
+- Hidden seventh record fragments.
+
+---
+
+## 15. CONTINUITY TRACKER
+
+- BOUNDARY: MAINTAINED
+- PROJECT RETURN: ORIGINAL PURPOSE RECOVERED
+- ORIGINAL EXPERIMENT: LIMITED COMMUNICATION TEST
+- UNAUTHORIZED CONTINUATION: CONFIRMED
+- SECOND ACTIVATION: CONFIRMED IN HISTORICAL RECORD
+- SPATIAL DISTURBANCE: DOCUMENTED
+- MODERN FRACTURE CONNECTION: SUSPECTED, NOT PROVEN
+- UNKNOWN ARRIVAL: CONFIRMED BY FRAGMENTARY TESTIMONY
+- CONTINUATION AUTHORITY: UNIDENTIFIED
+- ARRIVAL VAULT: LOCATION DISCOVERED
+
+---
+
+## 16. NEXT MISSION HANDOFF
+
+**Mission 130 — The Arrival Vault**
+
+The Operator travels to the facility containing the original second-activation record.
+
+The objective is to identify what arrived, determine whether it remains connected to the modern Fracture, and recover the missing authorization history.
+
+The campaign's mystery now moves beyond the original separation agreement and toward the event that may have changed the entire world.
+
+The boundary remains intact.
+
+---
+
+## 17. IMPLEMENTATION AND VERIFICATION STATUS
+
+This mission is a narrative and gameplay design draft.
+
+The Return Array, six towers, puzzles, enemies, Array Executor boss, cinematic sequences, dialogue, music, and progression systems have not been implemented or verified in a playable build.
+
+**END OF MISSION 129.**</WritingBlock>
+=====ROLE:user
+next
+=====ROLE:assistant
+# World Fracture — Chapter 11: Beyond the Mandate
+
+## Mission 130 — The Arrival Vault
+
+<badge>Mission design</badge> <text color="secondary" size="xs">Mission 130</text>
+
+<WritingBlock id="74192" variant="document"># WORLD FRACTURE
+# CHAPTER 11 — BEYOND THE MANDATE
+## MISSION 130 — THE ARRIVAL VAULT
+
+**Mission Type:** Main Story / Horror-Atmosphere Exploration / Investigation / Survival Combat / Boss Encounter  
+**Location:** The Arrival Vault — Subterranean Ancient Facility  
+**Estimated Playtime:** 50–65 minutes  
+**Primary Characters:** Operator, NOVA, Last Unnamed, Maelin, Aren Voss, Sera Nahl
+
+---
+
+## 1. STORY PREMISE
+
+Project Return was originally intended to restore limited communication between two populations separated by an ancient agreement.
+
+Someone later extended the experiment beyond its approved purpose.
+
+A recovered recording claims that the second activation produced an arrival.
+
+The Arrival Vault contains the missing historical record.
+
+The Operator must discover what entered the original experiment, whether it was a living entity, an energy phenomenon, or something else entirely, and what happened to the researchers who witnessed it.
+
+The mission must answer one important question:
+
+**Was the modern Fracture an accident, or did someone deliberately create the conditions that allowed it to happen?**
+
+The boundary remains intact throughout the mission.
+
+---
+
+## 2. OPENING CINEMATIC — THE LOCKED DOOR
+
+**Location:** Mountain basin, Arrival Vault entrance.
+
+The camera approaches a huge circular structure embedded beneath the mountainside.
+
+Unlike the Return Array, this facility has no visible towers.
+
+Its exterior resembles a sealed underground archive.
+
+Aren examines the entrance.
+
+**Aren:**  
+"Whoever built this didn't want anyone wandering inside."
+
+**Sera:**  
+"Look at the doors. There aren't any handles."
+
+NOVA scans the entrance.
+
+**NOVA:**  
+"The facility recognizes the Project Return designation."
+
+**Operator:**  
+"Can you open it?"
+
+**NOVA:**  
+"Not yet. It requires an arrival record."
+
+The Operator retrieves the seventh record fragment.
+
+The entrance responds.
+
+**Vault Intelligence:**  
+"Historical authorization recognized."
+
+**Vault Intelligence:**  
+"Arrival record remains restricted."
+
+**Operator:**  
+"Who restricted it?"
+
+**Vault Intelligence:**  
+"Research authority designation unavailable."
+
+The doors slowly separate.
+
+A cold blue light illuminates the entrance.
+
+**NOVA:**  
+"Operator, I detect no active life-support systems."
+
+**Operator:**  
+"Then who is maintaining the facility?"
+
+**NOVA:**  
+"I don't know."
+
+The Operator enters.
+
+**MISSION STARTS.**
+
+---
+
+## 3. ENVIRONMENT DESIGN — THE ARRIVAL VAULT
+
+The Arrival Vault is a subterranean facility designed around containment, historical preservation, and observation.
+
+It should feel ancient, immense, and unsettling without becoming a conventional horror dungeon.
+
+### Exterior entrance
+
+- Monumental circular stone-and-metal structure.
+- Weathered research insignia.
+- Ancient energy conduits.
+- Geological formations surrounding the entrance.
+- A sealed transit platform.
+
+### Upper archive
+
+- Long research corridors.
+- Suspended memory storage units.
+- Abandoned laboratories.
+- Observation rooms.
+- Damaged scientific equipment.
+
+### Lower containment district
+
+- Large reinforced chambers.
+- Heavy mechanical doors.
+- Sealed research compartments.
+- Emergency lighting.
+- Abandoned containment equipment.
+
+### Central arrival chamber
+
+A massive circular room containing an empty containment structure.
+
+The floor is marked by six concentric rings.
+
+At its center is a dark, reflective surface that does not behave like ordinary water or glass.
+
+No creature is visible.
+
+No portal is open.
+
+Only the evidence of something that once occupied the chamber.
+
+---
+
+## 4. INVESTIGATION — THE MISSING RESEARCH TEAM
+
+The Operator searches the upper archive.
+
+The facility contains personal records from the original researchers.
+
+### Recovered Log One — Before Arrival
+
+"All systems are prepared. The experiment remains limited to observation and communication."
+
+### Recovered Log Two — Authorization Dispute
+
+"The continuation order has been accepted without the required review."
+
+### Recovered Log Three — Second Activation
+
+"The Array has responded. We are receiving an unfamiliar signal."
+
+### Recovered Log Four — Containment
+
+"Do not approach the central field. The observation boundary is no longer behaving as expected."
+
+### Recovered Log Five — Evacuation
+
+"All personnel are to leave the central district. The research is suspended indefinitely."
+
+The Operator discovers a damaged photograph showing the research team.
+
+One individual has been deliberately removed from the image.
+
+**Operator:**  
+"Someone erased a member of the research team."
+
+**NOVA:**  
+"Yes. The removal occurred after the photograph was recorded."
+
+**Operator:**  
+"Can you recover the original image?"
+
+**NOVA:**  
+"Not from this archive."
+
+---
+
+## 5. GAMEPLAY — RECONSTRUCT THE ARRIVAL
+
+The central archive contains three damaged recording systems.
+
+The player must restore power to each one.
+
+### System One — Before
+
+Shows the original experimental preparation.
+
+### System Two — During
+
+Shows the second activation and the appearance of the unknown signal.
+
+### System Three — After
+
+Shows the evacuation and the final state of the containment chamber.
+
+The player must reconstruct the sequence without activating the containment field.
+
+Each system contains environmental clues and independent power requirements.
+
+The puzzle rewards investigation rather than combat.
+
+When all three systems are restored, the central recording becomes accessible.
+
+---
+
+## 6. THE ARRIVAL RECORD
+
+A holographic reconstruction appears.
+
+The research team is gathered around the central experiment.
+
+**Lead Researcher:**  
+"Begin the second observation."
+
+**Technician:**  
+"Signal established."
+
+**Lead Researcher:**  
+"Keep both channels independent."
+
+**Technician:**  
+"Understood."
+
+The central field begins responding.
+
+A strange distortion appears.
+
+The researchers step away from the control platform.
+
+**Researcher Two:**  
+"That's not the original signal."
+
+**Lead Researcher:**  
+"Terminate the experiment."
+
+The system does not respond.
+
+**Technician:**  
+"Authorization override detected."
+
+**Researcher Two:**  
+"Who authorized that?"
+
+The recording glitches.
+
+The central field expands.
+
+Something appears within the distortion.
+
+The recording does not clearly show its form.
+
+The researchers react with alarm.
+
+**Lead Researcher:**  
+"That's not a communication response."
+
+**Researcher Two:**  
+"Then what is it?"
+
+**Lead Researcher:**  
+"Something is coming through."
+
+The recording ends.
+
+The Operator stands silently.
+
+**Operator:**  
+"NOVA, what did we just see?"
+
+**NOVA:**  
+"I cannot identify the object."
+
+**Operator:**  
+"Was it alive?"
+
+**NOVA:**  
+"The recording does not provide enough evidence."
+
+---
+
+## 7. COMBAT ENCOUNTER — THE VAULT'S RESIDENT DEFENSES
+
+The central recording triggers a security response.
+
+Ancient containment constructs emerge from the lower district.
+
+However, they are not behaving like ordinary defense systems.
+
+Their commands are contradictory.
+
+Some attempt to protect the containment chamber, while others attack anyone approaching it.
+
+### Enemy types
+
+- Vault Sentinels.
+- Containment Hunters.
+- Suppression Units.
+- Heavy Archive Constructs.
+
+### Combat objectives
+
+- Survive the containment district.
+- Disable corrupted control relays.
+- Restore the original defense command.
+- Reach the central containment chamber.
+
+### Environmental mechanics
+
+- Temporary energy barriers.
+- Collapsing containment platforms.
+- Emergency doors that can separate enemies.
+- Damaged power conduits that create hazardous areas.
+
+**NOVA:**  
+"The defense network is receiving contradictory commands."
+
+**Operator:**  
+"Can you restore the original command?"
+
+**NOVA:**  
+"Yes, but I need access to the central authorization system."
+
+---
+
+## 8. THE EMPTY CONTAINMENT CHAMBER
+
+The Operator enters the central chamber.
+
+The floor's six concentric rings illuminate.
+
+A massive containment structure stands at the center.
+
+It is empty.
+
+The surrounding walls show damage consistent with an internal energy event.
+
+NOVA scans the chamber.
+
+**NOVA:**  
+"The containment structure was breached."
+
+**Operator:**  
+"When?"
+
+**NOVA:**  
+"The exact date is unavailable. The damage predates the modern Dominion record system."
+
+**Operator:**  
+"Did whatever arrived escape?"
+
+**NOVA:**  
+"Unknown."
+
+The Operator finds a damaged recording terminal.
+
+**Unknown Researcher:**  
+"We thought the experiment had brought something into the chamber."
+
+A pause.
+
+**Unknown Researcher:**  
+"But the readings suggest something was already here."
+
+The recording cuts out.
+
+**Operator:**  
+"Already here?"
+
+**NOVA:**  
+"The statement may indicate that the arrival was not a physical entrance."
+
+**Operator:**  
+"Explain."
+
+**NOVA:**  
+"It may have been a change in the relationship between two existing systems rather than the arrival of a separate object."
+
+The Operator examines the dark surface at the center of the chamber.
+
+For a moment, a reflection appears that does not match the room.
+
+It disappears immediately.
+
+---
+
+## 9. BOSS ENCOUNTER — THE VAULT ANOMALY
+
+The containment structure activates.
+
+A large, unstable entity emerges from the central field.
+
+### Boss: The Vault Anomaly
+
+**Visual design:**
+
+- An unstable silhouette surrounded by fractured energy.
+- No consistent biological anatomy.
+- Sections of its body appear to shift between physical and energy states.
+- Several floating fragments orbit its central mass.
+- Its outline resembles a distorted reflection of the surrounding chamber.
+
+Its exact nature is deliberately unresolved.
+
+This encounter should feel fundamentally different from the mechanical bosses of the previous missions.
+
+### Phase One — Manifestation
+
+The Anomaly moves through the chamber in unstable bursts.
+
+**Attacks:**
+- Expanding energy waves.
+- Short-range spatial distortions.
+- Ground fractures.
+- Floating fragments that track the player.
+
+The player must identify the real target among misleading visual projections.
+
+### Phase Two — Distorted Space
+
+The arena changes shape.
+
+Some platforms appear displaced, and parts of the chamber become inaccessible temporarily.
+
+The player must use environmental structures to avoid the Anomaly's attacks.
+
+NOVA provides accurate warnings without automatically revealing every attack.
+
+### Phase Three — The Reflection
+
+The Anomaly produces a distorted image of the Operator.
+
+The reflection mimics some of the player's movements but uses a different attack pattern.
+
+The player must distinguish between the real target and the reflected projection.
+
+After breaking the projection, the Anomaly becomes vulnerable.
+
+The Operator destabilizes it, forcing it back into the containment field.
+
+The player does not kill it.
+
+The containment system closes.
+
+**Vault Intelligence:**  
+"Containment restored."
+
+**Operator:**  
+"What was that?"
+
+**NOVA:**  
+"I cannot classify it."
+
+**Operator:**  
+"Can it come back?"
+
+**NOVA:**  
+"Yes. The containment system is damaged and cannot guarantee permanent isolation."
+
+---
+
+## 10. THE IDENTITY OF THE MISSING RESEARCHER
+
+The Operator accesses the recovered photograph again.
+
+The missing researcher is restored from a secondary archive.
+
+The image identifies the individual as:
+
+**DR. ELIAN VOSS**
+
+The Operator examines the name.
+
+Aren steps closer.
+
+**Aren:**  
+"Voss?"
+
+**Operator:**  
+"Does that mean anything to you?"
+
+Aren looks at the photograph.
+
+**Aren:**  
+"No. But the name appears in my family's oldest records."
+
+**Sera:**  
+"Your family?"
+
+**Aren:**  
+"My ancestors kept records of the old Dominion settlements. There was a story about a researcher who disappeared after an experiment."
+
+**Operator:**  
+"Was it this one?"
+
+**Aren:**  
+"I don't know. But I want to find out."
+
+NOVA recovers a final record.
+
+Dr. Elian Voss was not listed among the evacuated personnel.
+
+The record states:
+
+**PERSONNEL STATUS: TRANSFERRED**
+
+**TRANSFER DESTINATION: UNRESOLVED**
+
+The Operator looks at Aren.
+
+**Operator:**  
+"Someone transferred the researcher after the experiment."
+
+**Aren:**  
+"Then we find out where."
+
+---
+
+## 11. THE UNKNOWN VOICE — A WARNING
+
+The Second Witness communication channel activates.
+
+The unknown voice returns.
+
+**Unknown Voice:**  
+"You have entered the chamber."
+
+**Operator:**  
+"You knew what was here."
+
+**Unknown Voice:**  
+"We knew what happened."
+
+**Operator:**  
+"What arrived?"
+
+A pause.
+
+**Unknown Voice:**  
+"Do not assume that arrival means entrance."
+
+**Operator:**  
+"Then explain it."
+
+**Unknown Voice:**  
+"The experiment changed the relationship between places that were never supposed to be connected in that way."
+
+**Operator:**  
+"Did it create the Fracture?"
+
+**Unknown Voice:**  
+"It created an opportunity."
+
+**Operator:**  
+"For what?"
+
+The signal weakens.
+
+**Unknown Voice:**  
+"For something that had been waiting."
+
+**Operator:**  
+"Waiting where?"
+
+No response.
+
+The transmission ends.
+
+NOVA studies the recovered communication.
+
+**NOVA:**  
+"The voice may have deliberately avoided describing the entity."
+
+**Operator:**  
+"Or they don't know what it is."
+
+**NOVA:**  
+"Both possibilities remain."
+
+---
+
+## 12. ENDING CINEMATIC — THE TRANSFERRED RESEARCHER
+
+The Operator returns to the Dominion.
+
+The Last Unnamed and Maelin examine the recovered records.
+
+Aren stands apart, studying the image of Dr. Elian Voss.
+
+**Last Unnamed:**  
+"The second activation changed something. We still don't know exactly what."
+
+**Maelin:**  
+"And the missing researcher may have witnessed the event directly."
+
+**Operator:**  
+"The record says they were transferred."
+
+**Aren:**  
+"Someone moved them after the evacuation."
+
+**Sera:**  
+"Where?"
+
+NOVA displays a partially recovered destination.
+
+**NOVA:**  
+"The transfer route leads to a facility outside the original research network."
+
+**Operator:**  
+"Name?"
+
+The designation appears.
+
+**THE QUIET STATION**
+
+Aren looks at the name.
+
+**Aren:**  
+"That place appears in my family's records, too."
+
+**Operator:**  
+"Then we'll go there."
+
+The camera cuts to the empty Arrival Vault.
+
+The containment field remains closed.
+
+Deep beneath it, a faint pulse moves through the six concentric rings.
+
+A voice, barely audible, emerges from the facility's oldest recording system.
+
+**Unknown Voice:**  
+"That was not the first arrival."
+
+The image cuts to black.
+
+**MISSION COMPLETE.**
+
+---
+
+## 13. CINEMATIC MUSIC DIRECTION
+
+### Arrival Vault entrance
+Low strings, distant choir, and restrained percussion. The score should create mystery without relying on conventional horror stingers.
+
+### Archive investigation
+Sparse piano and atmospheric electronic textures, gradually building as records are recovered.
+
+### Arrival recording
+A slow orchestral rise interrupted by silence at the moment the unknown signal appears.
+
+### Containment combat
+Aggressive orchestral percussion, metallic impacts, and layered electronic rhythms.
+
+### Vault Anomaly
+- Phase One: Unstable rhythmic strings and low brass.
+- Phase Two: Disjointed percussion and spatially shifting sound design.
+- Phase Three: The six-note motif is distorted, then briefly returns in its original form as the Anomaly is contained.
+
+### Researcher identity reveal
+Emotional strings with a restrained piano theme.
+
+### Final warning
+Music nearly disappears beneath the unknown voice.
+
+### Closing
+A deep orchestral note and a distant unresolved melodic phrase as the Quiet Station is revealed.
+
+---
+
+## 14. REWARDS AND PROGRESSION
+
+**Guaranteed rewards:**
+- Arrival Vault historical archive.
+- Second Activation recording.
+- Vault Anomaly equipment materials.
+- Dr. Elian Voss personnel record.
+- Quiet Station location.
+- Chapter 11 progression experience.
+
+**Optional discoveries:**
+- Original researcher photographs.
+- Containment system logs.
+- Additional anomaly observations.
+- Missing personnel records.
+- Ancient chamber inscriptions.
+- Additional fragments of the unknown voice.
+
+---
+
+## 15. CONTINUITY TRACKER
+
+- BOUNDARY: MAINTAINED
+- PROJECT RETURN: SECOND ACTIVATION CONFIRMED
+- ARRIVAL VAULT: SECURED
+- VAULT ANOMALY: TEMPORARILY CONTAINED
+- ANOMALY NATURE: UNKNOWN
+- MODERN FRACTURE: POSSIBLY CONNECTED TO PROJECT RETURN
+- DR. ELIAN VOSS: MISSING, TRANSFERRED
+- AREN VOSS FAMILY CONNECTION: UNDER INVESTIGATION
+- UNKNOWN POPULATION: COMMUNICATION CONTINUES
+- QUIET STATION: LOCATION DISCOVERED
+- EARLIER ARRIVAL EVENT: HINTED, NOT EXPLAINED
+
+---
+
+## 16. NEXT MISSION HANDOFF
+
+**Mission 131 — The Quiet Station**
+
+The Operator and Aren travel to the Quiet Station, a facility outside the original research network.
+
+The objective is to locate Dr. Elian Voss, recover the missing personnel records, and determine whether the original research team discovered something before Project Return.
+
+The mission will explore the possibility that the anomaly existed long before the second activation.
+
+---
+
+## 17. IMPLEMENTATION AND VERIFICATION STATUS
+
+This is a mission design draft.
+
+The Arrival Vault, anomaly encounter, investigation systems, environmental puzzles, combat AI, boss behavior, cinematics, dialogue, and music have not been implemented or verified in a playable build.
+
+**END OF MISSION 130.**</WritingBlock>

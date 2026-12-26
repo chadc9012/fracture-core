@@ -1561,6 +1561,105 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 - **Direction (your script):** The History Between Us
 - **Prompt:** Mysterious cinematic exploration music, the history between us in The Second Witness Chamber — the shared settlement, glassy synth textures, low strings, slow, curious, loopable
 
+## Mission 128 — The Convergence Site
+
+### place_left_behind — The Place They Left Behind
+- **File:** `godot-world-fracture/audio/score/m128/place_left_behind.ogg`
+- **Direction (your script):** Surface arrival: Expansive orchestral exploration theme with low brass, strings, and restrained electronic textures. Research discoveries: Scientific mystery score built around evolving piano notes and layered string harmonics. Central observation: The sixnote motif returns with a new unresolved harmonic layer. Containment failure: Urgent cinematic percussion, aggressive strings, and metallic rhyt
+- **Prompt:** Mysterious cinematic exploration music, the place they left behind in The Convergence Site — the last research facility, glassy synth textures, low strings, slow, curious, loopable
+
+### last_research_team — The Last Research Team
+- **File:** `godot-world-fracture/audio/score/m128/last_research_team.ogg`
+- **Direction (your script):** Surface arrival: Expansive orchestral exploration theme with low brass, strings, and restrained electronic textures. Research discoveries: Scientific mystery score built around evolving piano notes and layered string harmonics. Central observation: The sixnote motif returns with a new unresolved harmonic layer. Containment failure: Urgent cinematic percussion, aggressive strings, and metallic rhyt
+- **Prompt:** Mysterious cinematic exploration music, the last research team in The Convergence Site — the last research facility, glassy synth textures, low strings, slow, curious, loopable
+
+### two_sided_authorization — Two-Sided Authorization
+- **File:** `godot-world-fracture/audio/score/m128/two_sided_authorization.ogg`
+- **Direction (your script):** Surface arrival: Expansive orchestral exploration theme with low brass, strings, and restrained electronic textures. Research discoveries: Scientific mystery score built around evolving piano notes and layered string harmonics. Central observation: The sixnote motif returns with a new unresolved harmonic layer. Containment failure: Urgent cinematic percussion, aggressive strings, and metallic rhyt
+- **Prompt:** Mysterious cinematic exploration music, two-sided authorization in The Convergence Site — the last research facility, glassy synth textures, low strings, slow, curious, loopable
+
+### first_observation — The First Observation
+- **File:** `godot-world-fracture/audio/score/m128/first_observation.ogg`
+- **Direction (your script):** Surface arrival: Expansive orchestral exploration theme with low brass, strings, and restrained electronic textures. Research discoveries: Scientific mystery score built around evolving piano notes and layered string harmonics. Central observation: The sixnote motif returns with a new unresolved harmonic layer. Containment failure: Urgent cinematic percussion, aggressive strings, and metallic rhyt
+- **Prompt:** Mysterious cinematic exploration music, the first observation in The Convergence Site — the last research facility, glassy synth textures, low strings, slow, curious, loopable
+
+### containment_failure — The Containment Failure
+- **File:** `godot-world-fracture/audio/score/m128/containment_failure.ogg`
+- **Direction (your script):** Surface arrival: Expansive orchestral exploration theme with low brass, strings, and restrained electronic textures. Research discoveries: Scientific mystery score built around evolving piano notes and layered string harmonics. Central observation: The sixnote motif returns with a new unresolved harmonic layer. Containment failure: Urgent cinematic percussion, aggressive strings, and metallic rhyt
+- **Prompt:** Driving hybrid orchestral combat music, the containment failure in The Convergence Site — the last research facility, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### deep_research_chamber — The Deep Research Chamber
+- **File:** `godot-world-fracture/audio/score/m128/deep_research_chamber.ogg`
+- **Direction (your script):** Surface arrival: Expansive orchestral exploration theme with low brass, strings, and restrained electronic textures. Research discoveries: Scientific mystery score built around evolving piano notes and layered string harmonics. Central observation: The sixnote motif returns with a new unresolved harmonic layer. Containment failure: Urgent cinematic percussion, aggressive strings, and metallic rhyt
+- **Prompt:** Mysterious cinematic exploration music, the deep research chamber in The Convergence Site — the last research facility, glassy synth textures, low strings, slow, curious, loopable
+
+### convergence_warden — The Convergence Warden
+- **File:** `godot-world-fracture/audio/score/m128/convergence_warden.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** Surface arrival: Expansive orchestral exploration theme with low brass, strings, and restrained electronic textures. Research discoveries: Scientific mystery score built around evolving piano notes and layered string harmonics. Central observation: The sixnote motif returns with a new unresolved harmonic layer. Containment failure: Urgent cinematic percussion, aggressive strings, and metallic rhyt
+- **Prompt:** Epic cinematic boss battle music, the convergence warden in The Convergence Site — the last research facility, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### original_discovery — The Original Discovery
+- **File:** `godot-world-fracture/audio/score/m128/original_discovery.ogg`
+- **Direction (your script):** Surface arrival: Expansive orchestral exploration theme with low brass, strings, and restrained electronic textures. Research discoveries: Scientific mystery score built around evolving piano notes and layered string harmonics. Central observation: The sixnote motif returns with a new unresolved harmonic layer. Containment failure: Urgent cinematic percussion, aggressive strings, and metallic rhyt
+- **Prompt:** Mysterious cinematic exploration music, the original discovery in The Convergence Site — the last research facility, glassy synth textures, low strings, slow, curious, loopable
+
+### voice_other_side — The Voice From the Other Side
+- **File:** `godot-world-fracture/audio/score/m128/voice_other_side.ogg`
+- **Direction (your script):** Surface arrival: Expansive orchestral exploration theme with low brass, strings, and restrained electronic textures. Research discoveries: Scientific mystery score built around evolving piano notes and layered string harmonics. Central observation: The sixnote motif returns with a new unresolved harmonic layer. Containment failure: Urgent cinematic percussion, aggressive strings, and metallic rhyt
+- **Prompt:** Mysterious cinematic exploration music, the voice from the other side in The Convergence Site — the last research facility, glassy synth textures, low strings, slow, curious, loopable
+
+### project_return_128 — Project Return
+- **File:** `godot-world-fracture/audio/score/m128/project_return_128.ogg`
+- **Direction (your script):** Surface arrival: Expansive orchestral exploration theme with low brass, strings, and restrained electronic textures. Research discoveries: Scientific mystery score built around evolving piano notes and layered string harmonics. Central observation: The sixnote motif returns with a new unresolved harmonic layer. Containment failure: Urgent cinematic percussion, aggressive strings, and metallic rhyt
+- **Prompt:** Mysterious cinematic exploration music, project return in The Convergence Site — the last research facility, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 129 — Project Return
+
+### the_array — The Array
+- **File:** `godot-world-fracture/audio/score/m129/the_array.ogg`
+- **Direction (your script):** Opening: Expansive cinematic orchestration with heavy low brass, distant choir, and restrained percussion. Sixtower investigation: Six evolving musical phrases, each introducing a different instrument associated with its research function. Authorization fraud reveal: The music becomes colder and more restrained, using distorted versions of the Dominion's ancient motif. Array defense battle: Aggres
+- **Prompt:** Mysterious cinematic exploration music, the array in The Return Array, glassy synth textures, low strings, slow, curious, loopable
+
+### six_towers — Investigate the Six Towers
+- **File:** `godot-world-fracture/audio/score/m129/six_towers.ogg`
+- **Direction (your script):** Opening: Expansive cinematic orchestration with heavy low brass, distant choir, and restrained percussion. Sixtower investigation: Six evolving musical phrases, each introducing a different instrument associated with its research function. Authorization fraud reveal: The music becomes colder and more restrained, using distorted versions of the Dominion's ancient motif. Array defense battle: Aggres
+- **Prompt:** Mysterious cinematic exploration music, investigate the six towers in The Return Array, glassy synth textures, low strings, slow, curious, loopable
+
+### arrays_defenders — The Array's Defenders
+- **File:** `godot-world-fracture/audio/score/m129/arrays_defenders.ogg`
+- **Direction (your script):** Opening: Expansive cinematic orchestration with heavy low brass, distant choir, and restrained percussion. Sixtower investigation: Six evolving musical phrases, each introducing a different instrument associated with its research function. Authorization fraud reveal: The music becomes colder and more restrained, using distorted versions of the Dominion's ancient motif. Array defense battle: Aggres
+- **Prompt:** Driving hybrid orchestral combat music, the array's defenders in The Return Array, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### tower_six — Tower Six — The Return Process
+- **File:** `godot-world-fracture/audio/score/m129/tower_six.ogg`
+- **Direction (your script):** Opening: Expansive cinematic orchestration with heavy low brass, distant choir, and restrained percussion. Sixtower investigation: Six evolving musical phrases, each introducing a different instrument associated with its research function. Authorization fraud reveal: The music becomes colder and more restrained, using distorted versions of the Dominion's ancient motif. Array defense battle: Aggres
+- **Prompt:** Mysterious cinematic exploration music, tower six — the return process in The Return Array, glassy synth textures, low strings, slow, curious, loopable
+
+### array_executor — The Array Executor
+- **File:** `godot-world-fracture/audio/score/m129/array_executor.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** Opening: Expansive cinematic orchestration with heavy low brass, distant choir, and restrained percussion. Sixtower investigation: Six evolving musical phrases, each introducing a different instrument associated with its research function. Authorization fraud reveal: The music becomes colder and more restrained, using distorted versions of the Dominion's ancient motif. Array defense battle: Aggres
+- **Prompt:** Epic cinematic boss battle music, the array executor in The Return Array, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### real_purpose — The Real Purpose of Project Return
+- **File:** `godot-world-fracture/audio/score/m129/real_purpose.ogg`
+- **Direction (your script):** Opening: Expansive cinematic orchestration with heavy low brass, distant choir, and restrained percussion. Sixtower investigation: Six evolving musical phrases, each introducing a different instrument associated with its research function. Authorization fraud reveal: The music becomes colder and more restrained, using distorted versions of the Dominion's ancient motif. Array defense battle: Aggres
+- **Prompt:** Mysterious cinematic exploration music, the real purpose of project return in The Return Array, glassy synth textures, low strings, slow, curious, loopable
+
+### seventh_record — The Seventh Record
+- **File:** `godot-world-fracture/audio/score/m129/seventh_record.ogg`
+- **Direction (your script):** Opening: Expansive cinematic orchestration with heavy low brass, distant choir, and restrained percussion. Sixtower investigation: Six evolving musical phrases, each introducing a different instrument associated with its research function. Authorization fraud reveal: The music becomes colder and more restrained, using distorted versions of the Dominion's ancient motif. Array defense battle: Aggres
+- **Prompt:** Mysterious cinematic exploration music, the seventh record in The Return Array, glassy synth textures, low strings, slow, curious, loopable
+
+### other_population_responds — The Other Population Responds
+- **File:** `godot-world-fracture/audio/score/m129/other_population_responds.ogg`
+- **Direction (your script):** Opening: Expansive cinematic orchestration with heavy low brass, distant choir, and restrained percussion. Sixtower investigation: Six evolving musical phrases, each introducing a different instrument associated with its research function. Authorization fraud reveal: The music becomes colder and more restrained, using distorted versions of the Dominion's ancient motif. Array defense battle: Aggres
+- **Prompt:** Mysterious cinematic exploration music, the other population responds in The Return Array, glassy synth textures, low strings, slow, curious, loopable
+
+### the_arrival_129 — The Arrival
+- **File:** `godot-world-fracture/audio/score/m129/the_arrival_129.ogg`
+- **Direction (your script):** Opening: Expansive cinematic orchestration with heavy low brass, distant choir, and restrained percussion. Sixtower investigation: Six evolving musical phrases, each introducing a different instrument associated with its research function. Authorization fraud reveal: The music becomes colder and more restrained, using distorted versions of the Dominion's ancient motif. Array defense battle: Aggres
+- **Prompt:** Mysterious cinematic exploration music, the arrival in The Return Array, glassy synth textures, low strings, slow, curious, loopable
+
 ## Mission 13 — The Silent Witness
 
 ### frozen_signal — The Frozen Signal
@@ -1592,6 +1691,110 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 - **File:** `godot-world-fracture/audio/score/m13/the_witness.ogg`  (+ `_p2`, `_p3` for the boss phases)
 - **Direction (your script):** The Witness needs its own musical identity. Its opening theme begins with isolated high strings, low choir and a repeating fivenote pattern. The music should feel intelligent, unsettling and deliberate rather than simply aggressive. Phase One introduces measured percussion and pulsing electronic textures. Phase Two adds faster strings, irregular percussion and shifting musical patterns to reflect 
 - **Prompt:** Epic cinematic boss battle music, the witness in Frost Spire, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+## Mission 130 — The Arrival Vault
+
+### locked_door — The Locked Door
+- **File:** `godot-world-fracture/audio/score/m130/locked_door.ogg`
+- **Direction (your script):** The Locked Door
+- **Prompt:** Mysterious cinematic exploration music, the locked door in The Arrival Vault, glassy synth textures, low strings, slow, curious, loopable
+
+### missing_research_team — The Missing Research Team
+- **File:** `godot-world-fracture/audio/score/m130/missing_research_team.ogg`
+- **Direction (your script):** The Missing Research Team
+- **Prompt:** Mysterious cinematic exploration music, the missing research team in The Arrival Vault, glassy synth textures, low strings, slow, curious, loopable
+
+### reconstruct_arrival — Reconstruct the Arrival
+- **File:** `godot-world-fracture/audio/score/m130/reconstruct_arrival.ogg`
+- **Direction (your script):** Reconstruct the Arrival
+- **Prompt:** Mysterious cinematic exploration music, reconstruct the arrival in The Arrival Vault, glassy synth textures, low strings, slow, curious, loopable
+
+### arrival_record — The Arrival Record
+- **File:** `godot-world-fracture/audio/score/m130/arrival_record.ogg`
+- **Direction (your script):** The Arrival Record
+- **Prompt:** Mysterious cinematic exploration music, the arrival record in The Arrival Vault, glassy synth textures, low strings, slow, curious, loopable
+
+### vault_defenses — The Vault's Resident Defenses
+- **File:** `godot-world-fracture/audio/score/m130/vault_defenses.ogg`
+- **Direction (your script):** The Vault's Resident Defenses
+- **Prompt:** Driving hybrid orchestral combat music, the vault's resident defenses in The Arrival Vault, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### empty_containment — The Empty Containment Chamber
+- **File:** `godot-world-fracture/audio/score/m130/empty_containment.ogg`
+- **Direction (your script):** The Empty Containment Chamber
+- **Prompt:** Mysterious cinematic exploration music, the empty containment chamber in The Arrival Vault, glassy synth textures, low strings, slow, curious, loopable
+
+### vault_anomaly — The Vault Anomaly
+- **File:** `godot-world-fracture/audio/score/m130/vault_anomaly.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Vault Anomaly
+- **Prompt:** Epic cinematic boss battle music, the vault anomaly in The Arrival Vault, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### missing_researcher — The Identity of the Missing Researcher
+- **File:** `godot-world-fracture/audio/score/m130/missing_researcher.ogg`
+- **Direction (your script):** The Identity of the Missing Researcher
+- **Prompt:** Mysterious cinematic exploration music, the identity of the missing researcher in The Arrival Vault, glassy synth textures, low strings, slow, curious, loopable
+
+### unknown_voice_warning — The Unknown Voice — A Warning
+- **File:** `godot-world-fracture/audio/score/m130/unknown_voice_warning.ogg`
+- **Direction (your script):** The Unknown Voice — A Warning
+- **Prompt:** Dark minimal cinematic cue, the unknown voice — a warning in The Arrival Vault, low drone, distant brass, near silence, slow, ominous, loopable
+
+### transferred_researcher — The Transferred Researcher
+- **File:** `godot-world-fracture/audio/score/m130/transferred_researcher.ogg`
+- **Direction (your script):** The Transferred Researcher
+- **Prompt:** Mysterious cinematic exploration music, the transferred researcher in The Arrival Vault, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 131 — The Quiet Station
+
+### place_doesnt_answer — The Place That Doesn't Answer
+- **File:** `godot-world-fracture/audio/score/m131/place_doesnt_answer.ogg`
+- **Direction (your script):** Opening: Restrained cinematic strings with distant mechanical textures. Personnel district: Emotional piano and orchestral ambience, emphasizing the lives of the people who stayed. Security encounter: Industrial percussion and aggressive low brass, with a dynamic shift when the original defense system is restored. Mara's testimony: Intimate strings and sparse piano, allowing the emotional dialogue
+- **Prompt:** Mysterious cinematic exploration music, the place that doesn't answer in The Quiet Station, glassy synth textures, low strings, slow, curious, loopable
+
+### people_who_stayed — The People Who Stayed
+- **File:** `godot-world-fracture/audio/score/m131/people_who_stayed.ogg`
+- **Direction (your script):** Opening: Restrained cinematic strings with distant mechanical textures. Personnel district: Emotional piano and orchestral ambience, emphasizing the lives of the people who stayed. Security encounter: Industrial percussion and aggressive low brass, with a dynamic shift when the original defense system is restored. Mara's testimony: Intimate strings and sparse piano, allowing the emotional dialogue
+- **Prompt:** Mysterious cinematic exploration music, the people who stayed in The Quiet Station, glassy synth textures, low strings, slow, curious, loopable
+
+### personnel_archive — The Personnel Transfer Archive
+- **File:** `godot-world-fracture/audio/score/m131/personnel_archive.ogg`
+- **Direction (your script):** Opening: Restrained cinematic strings with distant mechanical textures. Personnel district: Emotional piano and orchestral ambience, emphasizing the lives of the people who stayed. Security encounter: Industrial percussion and aggressive low brass, with a dynamic shift when the original defense system is restored. Mara's testimony: Intimate strings and sparse piano, allowing the emotional dialogue
+- **Prompt:** Mysterious cinematic exploration music, the personnel transfer archive in The Quiet Station, glassy synth textures, low strings, slow, curious, loopable
+
+### station_security — The Station's Security
+- **File:** `godot-world-fracture/audio/score/m131/station_security.ogg`
+- **Direction (your script):** Opening: Restrained cinematic strings with distant mechanical textures. Personnel district: Emotional piano and orchestral ambience, emphasizing the lives of the people who stayed. Security encounter: Industrial percussion and aggressive low brass, with a dynamic shift when the original defense system is restored. Mara's testimony: Intimate strings and sparse piano, allowing the emotional dialogue
+- **Prompt:** Driving hybrid orchestral combat music, the station's security in The Quiet Station, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### a_survivor — A Survivor
+- **File:** `godot-world-fracture/audio/score/m131/a_survivor.ogg`
+- **Direction (your script):** Opening: Restrained cinematic strings with distant mechanical textures. Personnel district: Emotional piano and orchestral ambience, emphasizing the lives of the people who stayed. Security encounter: Industrial percussion and aggressive low brass, with a dynamic shift when the original defense system is restored. Mara's testimony: Intimate strings and sparse piano, allowing the emotional dialogue
+- **Prompt:** Cinematic tension, a survivor in The Quiet Station, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### hidden_research_room — The Hidden Research Room
+- **File:** `godot-world-fracture/audio/score/m131/hidden_research_room.ogg`
+- **Direction (your script):** Opening: Restrained cinematic strings with distant mechanical textures. Personnel district: Emotional piano and orchestral ambience, emphasizing the lives of the people who stayed. Security encounter: Industrial percussion and aggressive low brass, with a dynamic shift when the original defense system is restored. Mara's testimony: Intimate strings and sparse piano, allowing the emotional dialogue
+- **Prompt:** Mysterious cinematic exploration music, the hidden research room in The Quiet Station, glassy synth textures, low strings, slow, curious, loopable
+
+### station_warden — The Station Warden
+- **File:** `godot-world-fracture/audio/score/m131/station_warden.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** Opening: Restrained cinematic strings with distant mechanical textures. Personnel district: Emotional piano and orchestral ambience, emphasizing the lives of the people who stayed. Security encounter: Industrial percussion and aggressive low brass, with a dynamic shift when the original defense system is restored. Mara's testimony: Intimate strings and sparse piano, allowing the emotional dialogue
+- **Prompt:** Epic cinematic boss battle music, the station warden in The Quiet Station, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### elian_voss_recording — Dr. Elian Voss — The Last Recording
+- **File:** `godot-world-fracture/audio/score/m131/elian_voss_recording.ogg`
+- **Direction (your script):** Opening: Restrained cinematic strings with distant mechanical textures. Personnel district: Emotional piano and orchestral ambience, emphasizing the lives of the people who stayed. Security encounter: Industrial percussion and aggressive low brass, with a dynamic shift when the original defense system is restored. Mara's testimony: Intimate strings and sparse piano, allowing the emotional dialogue
+- **Prompt:** Mysterious cinematic exploration music, dr. elian voss — the last recording in The Quiet Station, glassy synth textures, low strings, slow, curious, loopable
+
+### maras_testimony — Mara's Final Testimony
+- **File:** `godot-world-fracture/audio/score/m131/maras_testimony.ogg`
+- **Direction (your script):** Opening: Restrained cinematic strings with distant mechanical textures. Personnel district: Emotional piano and orchestral ambience, emphasizing the lives of the people who stayed. Security encounter: Industrial percussion and aggressive low brass, with a dynamic shift when the original defense system is restored. Mara's testimony: Intimate strings and sparse piano, allowing the emotional dialogue
+- **Prompt:** Mysterious cinematic exploration music, mara's final testimony in The Quiet Station, glassy synth textures, low strings, slow, curious, loopable
+
+### far_meridian — The Far Meridian
+- **File:** `godot-world-fracture/audio/score/m131/far_meridian.ogg`
+- **Direction (your script):** Opening: Restrained cinematic strings with distant mechanical textures. Personnel district: Emotional piano and orchestral ambience, emphasizing the lives of the people who stayed. Security encounter: Industrial percussion and aggressive low brass, with a dynamic shift when the original defense system is restored. Mara's testimony: Intimate strings and sparse piano, allowing the emotional dialogue
+- **Prompt:** Mysterious cinematic exploration music, the far meridian in The Quiet Station, glassy synth textures, low strings, slow, curious, loopable
 
 ## Mission 14 — Beneath the Burning Sky
 
