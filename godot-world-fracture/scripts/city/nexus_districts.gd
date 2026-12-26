@@ -33,7 +33,7 @@ const TOWER_H := 420.0
 
 const COURTS := {
 	-3: ["perimeter", "citadel"],
-	-2: ["spire", "spire"],
+	-2: ["fractured", "spire"],
 	-1: ["tower", "apex"],
 	1: ["rusty", "cylinder"],
 	2: ["warrens", "bazaar"],
@@ -43,6 +43,7 @@ const NAMES := {
 	"perimeter": "PERIMETER WALL & OPERATIONS",
 	"citadel": "SPEARHEAD COMMAND CITADEL",
 	"spire": "THE SPIRE DISTRICT",
+	"fractured": "THE FRACTURED QUARTER",
 	"tower": "TECH FACTION CENTRAL TOWER",
 	"apex": "APEX GEAR",
 	"rusty": "RUSTY TRIGGER",
@@ -56,6 +57,7 @@ const ACCENT := {
 	"perimeter": Color(1.0, 0.55, 0.12),
 	"citadel": Color(0.2, 0.85, 1.0),
 	"spire": Color(0.85, 0.95, 1.0),
+	"fractured": Color(0.25, 0.9, 1.0),
 	"tower": Color(0.3, 0.9, 1.0),
 	"apex": Color(0.3, 1.0, 0.6),
 	"rusty": Color(1.0, 0.18, 0.12),
@@ -269,6 +271,7 @@ func build() -> void:
 		"perimeter": _perimeter()
 		"citadel": _citadel()
 		"spire": _spire()
+		"fractured": _fractured()
 		"tower": _tower_plaza()
 		"apex": _apex()
 		"rusty": _rusty()
@@ -403,6 +406,87 @@ func _citadel() -> void:
 	vehicle("armored-muscle.glb", 5.0, 72.0, -46.0, 180.0)
 	lamp(86.0, 0.0, 8.0, accent, 2.6, 30.0)
 	lamp(60.0, 0.0, 10.0, Color(0.85, 0.9, 1.0), 1.6, 34.0)
+
+## THE FRACTURED QUARTER (owner, Dec 26: "destroyed building skyscrapers ... futurist sci-fi city"; pictures world-dec26 06/12/16):
+## the Fracture tore through this block. Scorched towers stand with their tops sheared off in steps, floor plates hanging
+## out of the break, slabs leaning on the stumps, rebar, rubble heaped at the foot, a collapsed overpass across the court,
+## wrecks, amber hazard lamps and a cyan seam of Fracture light running up the broken faces.
+func _fractured() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 9172 + k * 31 + int(side)
+	var burnt := facade(Color(0.16, 0.17, 0.19), 0.05, 0.5, Color(0.1, 0.1, 0.11), 3.4, 1.7, Color(1.0, 0.55, 0.25), 0.3)
+	var burnt2 := facade(Color(0.22, 0.2, 0.19), 0.08, 0.5, Color(0.14, 0.13, 0.12), 3.4, 1.9, Color(1.0, 0.6, 0.3), 0.3)
+	var conc := flat(Color(0.34, 0.33, 0.32), 0.95, 0.0)
+	var dark := flat(Color(0.12, 0.12, 0.13), 0.9, 0.1)
+	var rust := flat(Color(0.32, 0.17, 0.1), 0.8, 0.7)
+	var seam := neon(accent, 5.0)
+	var amber := neon(Color(1.0, 0.55, 0.12), 3.0)
+	_frame(burnt, 26.0, burnt2, 34.0)
+	# the corner blocks' sheared tops: stepped stumps and a leaning slab
+	for sz: float in [1.0, -1.0]:
+		var zc := sz * (MOUTH_HALF + (COURT_HALF - MOUTH_HALF) * 0.5)
+		s._box(Vector3(12.0, 5.0, 14.0), at(30.0, zc - sz * 6.0, 28.5), conc)
+		var lean: MeshInstance3D = s._box(Vector3(16.0, 0.8, 7.0), at(28.0, zc + sz * 4.0, 30.0), conc)
+		lean.rotation_degrees = Vector3(0.0, 0.0, side * 24.0)
+	# four broken towers across the back of the court, each sheared in steps with floor plates hanging from the break
+	var heights := [150.0, 112.0, 84.0, 132.0]
+	var zs := [-46.0, -15.0, 16.0, 47.0]
+	for i in 4:
+		var h: float = heights[i]
+		var zc: float = zs[i]
+		var w := 24.0 + rng.randf() * 4.0
+		var m: Material = burnt if i % 2 == 0 else burnt2
+		var base_h := h * 0.78
+		block(Vector3(w, base_h, 26.0), COURT_OUT + 14.0, zc, m)
+		# the break: three steps of shrinking height, each narrower and off-centre
+		var top := base_h
+		for st in 3:
+			var sh := 6.0 + rng.randf() * 10.0
+			var sw := w * (0.72 - st * 0.17)
+			s._box(Vector3(sw, sh, 22.0 - st * 4.0), at(COURT_OUT + 14.0 - 1.0 - st * 1.5, zc + (rng.randf() - 0.5) * 7.0, top + sh * 0.5), m)
+			top += sh * 0.6
+		# floor plates hanging out of the break, bent down
+		for f in 4:
+			var plate: MeshInstance3D = s._box(Vector3(10.0 + rng.randf() * 7.0, 0.45, 18.0), at(COURT_OUT + 4.5, zc + (rng.randf() - 0.5) * 8.0, base_h - 3.4 - f * 3.4), conc)
+			plate.rotation_degrees = Vector3(0.0, rng.randf() * 8.0 - 4.0, -side * (6.0 + rng.randf() * 22.0))
+		# the Fracture seam up the face, with its light
+		s._box(Vector3(0.22, base_h * 0.82, 0.5 + rng.randf()), at(COURT_OUT + 1.0, zc + rng.randf() * 6.0 - 3.0, base_h * 0.45), seam)
+		lamp(COURT_OUT - 3.0, zc, base_h * 0.3, accent, 3.0, 26.0)
+		# a leaning slab propped on the stump, and rebar spikes at the top
+		var slab: MeshInstance3D = s._box(Vector3(18.0, 0.9, 10.0), at(COURT_OUT - 3.0, zc, top * 0.55), conc)
+		slab.rotation_degrees = Vector3(0.0, rng.randf() * 20.0 - 10.0, -side * 62.0)
+		for r in 6:
+			s._box(Vector3(0.08, 3.0 + rng.randf() * 3.0, 0.08), at(COURT_OUT + 8.0 + rng.randf() * 10.0, zc + rng.randf() * 18.0 - 9.0, top + 1.5), rust).rotation_degrees.z = rng.randf() * 24.0 - 12.0
+	# the collapsed overpass: a slab down from a standing pier, its far end on the ground, a broken deck beyond
+	block(Vector3(3.0, 11.0, 3.0), 62.0, -24.0, conc)
+	block(Vector3(3.0, 11.0, 3.0), 62.0, 24.0, conc)
+	var ramp: MeshInstance3D = s._box(Vector3(58.0, 1.1, 14.0), at(90.0, 0.0, 5.8), conc)
+	ramp.rotation_degrees = Vector3(0.0, 0.0, -side * 11.0)   # high end on the pier, the far end down on the paving
+	for rz: float in [-6.5, 6.5]:
+		var rail: MeshInstance3D = s._box(Vector3(58.0, 0.9, 0.3), at(90.0, rz, 6.5), dark)
+		rail.rotation_degrees = Vector3(0.0, 0.0, -side * 11.0)
+	s._box(Vector3(12.0, 1.4, 14.0), at(60.5, 0.0, 11.4), dark)
+	s._box(Vector3(30.0, 0.15, 0.15), at(78.0, -6.9, 4.0), amber).rotation_degrees.z = -side * 11.0
+	# rubble heaps at the foot of the towers and in the court: seeded blocks, a few with a glow of embers
+	for i in 46:
+		var dd := 46.0 + rng.randf() * 84.0
+		var zz := (rng.randf() - 0.5) * COURT_HALF * 1.8
+		var sz3 := Vector3(0.6 + rng.randf() * 2.6, 0.4 + rng.randf() * 1.6, 0.6 + rng.randf() * 2.6)
+		var rub: MeshInstance3D = s._box(sz3, at(dd, zz, 0.2 + sz3.y * 0.4), conc if i % 3 else dark)
+		rub.rotation_degrees = Vector3(rng.randf() * 30.0, rng.randf() * 180.0, rng.randf() * 30.0)
+		if i % 9 == 0:
+			s._box(Vector3(0.5, 0.15, 0.5), at(dd, zz, 0.3 + sz3.y * 0.8), amber)
+	# wrecks: burnt hulls, one on its side
+	for i in 3:
+		var wk: MeshInstance3D = s._box(Vector3(4.2, 1.4, 1.9), at(54.0 + i * 17.0, -22.0 + i * 20.0, 0.9), dark)
+		wk.rotation_degrees = Vector3(0.0, 30.0 + i * 50.0, 90.0 if i == 1 else 0.0)
+		marker(Vector3(4.2, 1.4, 4.2), 54.0 + i * 17.0, -22.0 + i * 20.0)
+	# hazard lamps on pylons and tape across the mouth
+	for zz: float in [-28.0, -17.0, 17.0, 28.0]:   # clear of the walking line down the middle of the court
+		block(Vector3(0.3, 7.0, 0.3), 48.0, zz, dark)
+		s._box(Vector3(0.9, 0.5, 0.5), at(48.0, zz, 7.2), amber)
+		lamp(48.0, zz, 7.0, Color(1.0, 0.6, 0.2), 2.6, 22.0)
+	text("THE FRACTURED QUARTER", COURT_OUT - 0.3, 0.0, 14.0, accent, 140, 0.03)
 
 func _spire() -> void:
 	var lux := facade(Color(0.42, 0.55, 0.68), 0.22 if s.night else 0.06, 1.1, Color(0.7, 0.72, 0.75), 3.6, 1.8, Color(1.0, 0.9, 0.75), 0.9)

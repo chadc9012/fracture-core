@@ -69,7 +69,7 @@ func _run() -> void:
 			ok(inside == "", "%s: the operator stands in no box %s" % [id, inside])
 			ok(Nexus.area_at(p) == String(Nexus.NAMES[id]), "%s: the area reads %s" % [id, Nexus.area_at(p)])
 			seen[id] = true
-	ok(seen.size() == 11, "all eleven named districts are walkable (%d)" % seen.size())
+	ok(seen.size() == 12, "all twelve named districts are walkable (%d)" % seen.size())
 	# a car parked on any block can be taken (it leaves its block, so the block can unload behind it)
 	# most parked cars are someone's and locked (car_detail.gd): the door sets the alarm off instead of opening
 	var tile_car: Node3D = null

@@ -49,11 +49,11 @@ func _build() -> void:
 	_chip.text = "PHOTO"
 	_chip.focus_mode = Control.FOCUS_NONE
 	_chip.add_theme_font_size_override("font_size", 13)
-	_chip.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_chip.offset_left = -92.0
-	_chip.offset_right = -10.0
-	_chip.offset_top = 64.0
-	_chip.offset_bottom = 96.0
+	_chip.set_anchors_preset(Control.PRESET_TOP_LEFT)   # under the daily goals, clear of the menu and the minimap
+	_chip.offset_left = 12.0
+	_chip.offset_right = 94.0
+	_chip.offset_top = 318.0
+	_chip.offset_bottom = 350.0
 	_chip.modulate = Color(1, 1, 1, 0.8)
 	_chip.pressed.connect(open)
 	add_child(_chip)
