@@ -29,6 +29,26 @@ const SPECIES := {
 	"SONGBIRD": { "loco": Loco.BIRD, "walk": 0.5, "run": 8.0, "alert": 10.0, "flee": 7.0, "home": 34.0, "stride": 0.12, "stride_run": 1.0, "pause": [0.6, 2.4], "grazes": true, "predator": false, "night": false, "size": 1.0, "body": Vector3(0.22, 0.12, 0.2), "color": Color(0.6, 0.6, 0.65) },
 	"FISH": { "loco": Loco.FISH, "walk": 0.7, "run": 3.6, "alert": 10.0, "flee": 6.0, "home": 10.0, "stride": 0.5, "stride_run": 0.9, "pause": [1.0, 3.0], "grazes": false, "predator": false, "night": false, "size": 1.0, "body": Vector3(0.15, 0.2, 0.5), "color": Color(0.5, 0.65, 0.7) },
 	"SHARK": { "loco": Loco.FISH, "walk": 1.2, "run": 7.0, "alert": 0.0, "flee": 0.0, "home": 24.0, "stride": 1.0, "stride_run": 1.5, "pause": [2.0, 5.0], "grazes": false, "predator": true, "night": false, "sight": 26.0, "size": 1.0, "body": Vector3(0.6, 0.7, 3.4), "color": Color(0.3, 0.38, 0.45) },
+	# --- the Dec 26 animals (owner: "snakes alligator more birds dogs cats mountain lions bears polar bear", "Bunnies foxes
+	# deer", "Coyotes"; each land its own mix, wildlife_view.populate_land). "model" names the GLB when it is not the
+	# species' own name; "pet" animals are no quarry and no target; "soar_alt" is a soaring bird's height band;
+	# "slither" bends the body side to side as it goes (wildlife_view's slither shader)
+	"SNAKE": { "loco": Loco.GROUND, "walk": 0.45, "run": 2.6, "alert": 7.0, "flee": 3.5, "home": 9.0, "stride": 0.6, "stride_run": 0.9, "pause": [4.0, 12.0], "grazes": false, "predator": false, "night": false, "size": 1.0, "body": Vector3(0.3, 0.16, 1.5), "color": Color(0.55, 0.45, 0.3), "slither": true },
+	"ALLIGATOR": { "loco": Loco.GROUND, "walk": 0.5, "run": 4.8, "alert": 12.0, "flee": 0.0, "home": 14.0, "stride": 0.6, "stride_run": 1.4, "pause": [8.0, 18.0], "grazes": false, "predator": true, "night": false, "sight": 14.0, "size": 1.0, "body": Vector3(0.6, 0.5, 3.4), "color": Color(0.2, 0.24, 0.16), "bank": true },
+	"COUGAR": { "loco": Loco.GROUND, "walk": 1.2, "run": 13.5, "alert": 32.0, "flee": 9.0, "home": 50.0, "stride": 1.1, "stride_run": 3.4, "pause": [3.0, 9.0], "grazes": false, "predator": true, "night": true, "sight": 40.0, "size": 1.0, "body": Vector3(0.4, 0.75, 1.9), "color": Color(0.72, 0.55, 0.35) },
+	"POLAR_BEAR": { "loco": Loco.GROUND, "walk": 1.0, "run": 8.0, "alert": 28.0, "flee": 0.0, "home": 45.0, "stride": 1.3, "stride_run": 3.4, "pause": [4.0, 10.0], "grazes": false, "predator": true, "night": false, "sight": 34.0, "size": 1.0, "body": Vector3(1.0, 1.45, 2.5), "color": Color(0.92, 0.9, 0.84), "model": "polar_bear" },
+	"COYOTE": { "loco": Loco.GROUND, "walk": 1.3, "run": 10.5, "alert": 30.0, "flee": 12.0, "home": 45.0, "stride": 0.9, "stride_run": 2.8, "pause": [2.0, 5.0], "grazes": false, "predator": true, "night": true, "sight": 36.0, "size": 1.0, "body": Vector3(0.35, 0.62, 1.15), "color": Color(0.55, 0.48, 0.38) },
+	"SQUIRREL": { "loco": Loco.GROUND, "walk": 0.9, "run": 5.5, "alert": 9.0, "flee": 5.0, "home": 10.0, "stride": 0.3, "stride_run": 0.9, "pause": [1.0, 3.5], "grazes": true, "predator": false, "night": false, "size": 1.0, "body": Vector3(0.15, 0.22, 0.4), "color": Color(0.5, 0.32, 0.2) },
+	"RACCOON": { "loco": Loco.GROUND, "walk": 0.8, "run": 4.5, "alert": 12.0, "flee": 6.0, "home": 18.0, "stride": 0.5, "stride_run": 1.2, "pause": [2.0, 6.0], "grazes": true, "predator": false, "night": true, "size": 1.0, "body": Vector3(0.3, 0.35, 0.75), "color": Color(0.4, 0.4, 0.4) },
+	"DOG": { "loco": Loco.GROUND, "walk": 1.2, "run": 7.0, "alert": 8.0, "flee": 2.5, "home": 22.0, "stride": 0.8, "stride_run": 2.2, "pause": [2.0, 6.0], "grazes": true, "predator": false, "night": false, "size": 1.0, "body": Vector3(0.3, 0.65, 1.0), "color": Color(0.45, 0.33, 0.2), "model": "shepherd", "pet": true },
+	"TERRIER": { "loco": Loco.GROUND, "walk": 1.0, "run": 6.0, "alert": 7.0, "flee": 2.0, "home": 16.0, "stride": 0.45, "stride_run": 1.3, "pause": [1.5, 5.0], "grazes": true, "predator": false, "night": false, "size": 1.0, "body": Vector3(0.22, 0.36, 0.6), "color": Color(0.85, 0.8, 0.7), "pet": true },
+	"CAT": { "loco": Loco.GROUND, "walk": 0.7, "run": 6.5, "alert": 10.0, "flee": 5.0, "home": 14.0, "stride": 0.4, "stride_run": 1.4, "pause": [3.0, 10.0], "grazes": false, "predator": false, "night": false, "size": 1.0, "body": Vector3(0.18, 0.3, 0.55), "color": Color(0.4, 0.35, 0.3), "pet": true },
+	"PARROT": { "loco": Loco.BIRD, "walk": 0.4, "run": 9.0, "alert": 11.0, "flee": 8.0, "home": 38.0, "stride": 0.12, "stride_run": 1.0, "pause": [0.8, 3.0], "grazes": true, "predator": false, "night": false, "size": 1.0, "body": Vector3(0.3, 0.55, 0.3), "color": Color(0.85, 0.15, 0.1) },
+	"HERON": { "loco": Loco.BIRD, "walk": 0.3, "run": 6.5, "alert": 16.0, "flee": 11.0, "home": 20.0, "stride": 0.3, "stride_run": 1.0, "pause": [3.0, 9.0], "grazes": true, "predator": false, "night": false, "size": 1.0, "body": Vector3(0.4, 1.15, 0.7), "color": Color(0.5, 0.56, 0.62) },
+	"PIGEON": { "loco": Loco.BIRD, "walk": 0.5, "run": 8.0, "alert": 7.0, "flee": 4.5, "home": 24.0, "stride": 0.12, "stride_run": 1.0, "pause": [0.5, 2.0], "grazes": true, "predator": false, "night": false, "size": 1.0, "body": Vector3(0.2, 0.3, 0.3), "color": Color(0.5, 0.52, 0.58) },
+	"CROW": { "loco": Loco.BIRD, "walk": 0.5, "run": 8.5, "alert": 10.0, "flee": 6.0, "home": 30.0, "stride": 0.15, "stride_run": 1.0, "pause": [0.8, 3.0], "grazes": true, "predator": false, "night": false, "size": 1.0, "body": Vector3(0.25, 0.35, 0.45), "color": Color(0.08, 0.08, 0.1) },
+	"VULTURE": { "loco": Loco.SOAR, "walk": 0.0, "run": 8.0, "alert": 0.0, "flee": 0.0, "home": 70.0, "stride": 1.0, "stride_run": 1.0, "pause": [6.0, 12.0], "grazes": false, "predator": false, "night": false, "size": 1.0, "body": Vector3(1.8, 0.25, 0.7), "color": Color(0.15, 0.12, 0.1), "soar_alt": [38.0, 60.0] },
+	"OWL": { "loco": Loco.BIRD, "walk": 0.3, "run": 7.0, "alert": 14.0, "flee": 8.0, "home": 30.0, "stride": 0.12, "stride_run": 1.0, "pause": [4.0, 12.0], "grazes": false, "predator": false, "night": true, "size": 1.0, "body": Vector3(0.4, 0.55, 0.4), "color": Color(0.45, 0.38, 0.3) },
 }
 const DOWN_TIME := 40.0
 const RESPAWN := 150.0
@@ -79,7 +99,7 @@ func spawn(species: String, home: Vector2, group := "") -> Critter:
 	c.home_radius = float(p.home)
 	c.pos = home + Vector2(_rng.randf() - 0.5, _rng.randf() - 0.5) * 4.0
 	var loco: int = p.loco
-	c.alt = (30.0 + _rng.randf() * 15.0) if loco == Loco.SOAR else (-0.9 if loco == Loco.FISH else 0.0)
+	c.alt = _soar_alt(p) if loco == Loco.SOAR else (-0.9 if loco == Loco.FISH else 0.0)
 	c.heading = _rng.randf() * TAU
 	c.speed = float(p.run) if loco == Loco.SOAR else 0.0
 	c.state = St.SOAR if loco == Loco.SOAR else (St.SWIM if loco == Loco.FISH else (St.GROUND if loco == Loco.BIRD else St.IDLE))
@@ -98,6 +118,11 @@ func spawn_group(species: String, home: Vector2, n: int, spread := 6.0) -> Array
 		var c := spawn(species, home + Vector2(_rng.randf() - 0.5, _rng.randf() - 0.5) * spread * 2.0, g)
 		out.append(c)
 	return out
+
+## a soaring bird's next height: its own band ("soar_alt"), else the raptor's 26-48 m
+func _soar_alt(p: Dictionary) -> float:
+	var band: Array = p.get("soar_alt", [26.0, 48.0])
+	return float(band[0]) + _rng.randf() * (float(band[1]) - float(band[0]))
 
 static func _ease(v: float, to: float, rate: float, dt: float) -> float:
 	return v + (to - v) * minf(1.0, rate * dt)
@@ -265,6 +290,8 @@ func _hunt(c: Critter, p: Dictionary, dt: float, is_wet: Callable) -> bool:
 			for o in critters:
 				if o == c or o.down >= 0.0 or bool(SPECIES[o.species].predator) or int(SPECIES[o.species].loco) != Loco.GROUND:
 					continue
+				if bool(SPECIES[o.species].get("pet", false)) or not _fits(p, SPECIES[o.species]):
+					continue
 				var d := c.pos.distance_to(o.pos)
 				if d < best_d:
 					best_d = d
@@ -299,6 +326,12 @@ func _hunt(c: Critter, p: Dictionary, dt: float, is_wet: Callable) -> bool:
 	else:
 		c.state = St.STALK
 	return true
+
+## prey a hunter can take: no taller than 1.6 times the hunter's heft (its height, or 0.4 of a long body's length: the
+## crocodile's) — the wolf takes a deer, the coyote a rabbit, neither a horse
+static func _fits(hunter: Dictionary, prey: Dictionary) -> bool:
+	var hb: Vector3 = hunter.body
+	return (prey.body as Vector3).y <= maxf(hb.y, hb.z * 0.4) * 1.6
 
 func _bird(c: Critter, p: Dictionary, dt: float, tpos: Vector2, dist: float, moving: bool, reach: float, group_alarm: Variant, is_wet: Callable) -> void:
 	if c.state == St.GROUND:
@@ -344,7 +377,7 @@ func _bird(c: Critter, p: Dictionary, dt: float, tpos: Vector2, dist: float, mov
 func _soar(c: Critter, p: Dictionary, dt: float) -> void:
 	c.timer -= dt
 	if c.timer <= 0.0:
-		c.target_alt = 26.0 + _rng.randf() * 22.0
+		c.target_alt = _soar_alt(p)
 		c.timer = _pause(p)
 		# a hunt: the nearest rabbit within the range becomes the stoop target
 		if bool(p.predator) and _rng.randf() < 0.35:

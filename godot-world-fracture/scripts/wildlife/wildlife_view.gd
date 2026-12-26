@@ -111,6 +111,18 @@ func populate_land(kind: String, centre: Vector2, radius := 150.0, budget := 1.0
 				_one(species, at)
 			else:
 				_group(species, at, n.call(count), spread)
+	# by the water: where the bank is (the nearest dry ground round the nearest water), for the wading and basking animals
+	var pond: Vector2 = spot.call(20.0, radius, true)
+	var bank := Vector2.INF
+	if pond != Vector2.INF:
+		# walk from the water back towards the player until the ground is dry: the shore on this side
+		var dirn := (centre - pond).normalized()
+		for k in 60:
+			var q := pond + dirn * (2.0 * k)
+			if not bool(is_wet.call(q.x, q.y)):
+				bank = q + dirn * 1.5
+				break
+	var big := budget > 0.5
 	match kind:
 		"forest":
 			put.call("DEER", 35.0, radius, 4)
@@ -119,60 +131,114 @@ func populate_land(kind: String, centre: Vector2, radius := 150.0, budget := 1.0
 			put.call("RABBIT", 18.0, 70.0, 4, 3.0)
 			put.call("RABBIT", 25.0, 90.0, 3, 3.0)
 			put.call("FOX", 30.0, radius, 1)
+			put.call("SQUIRREL", 10.0, 45.0, 2, 4.0)
 			put.call("HORSE", 60.0, radius, 3, 6.0)
-			if budget > 0.5:
+			put.call("SNAKE", 15.0, 70.0, 1)
+			if big:
 				put.call("WOLF", 90.0, radius, 3, 3.0)
 				put.call("BEAR", 90.0, radius, 1)
+				put.call("COUGAR", 100.0, radius, 1)
+			if night:
+				put.call("RACCOON", 20.0, 80.0, 2, 3.0)
+				put.call("OWL", 15.0, 60.0, 1)
 			put.call("SONGBIRD", 12.0, 50.0, 6, 2.0)
 			put.call("SONGBIRD", 20.0, 70.0, 5, 2.0)
+			put.call("CROW", 25.0, 80.0, 3, 3.0)
 			_one("RAPTOR", centre)
 		"desert":
 			put.call("REPTILE", 10.0, 50.0, 1)
 			put.call("REPTILE", 15.0, 70.0, 1)
-			put.call("REPTILE", 20.0, 90.0, 1)
+			put.call("SNAKE", 10.0, 60.0, 1)
+			put.call("SNAKE", 20.0, 90.0, 1)
 			put.call("RABBIT", 25.0, 90.0, 3, 4.0)
+			put.call("RABBIT", 30.0, radius, 2, 4.0)
 			put.call("FOX", 40.0, radius, 1)
+			put.call("COYOTE", 60.0, radius, 3, 4.0)
 			put.call("HORSE", 70.0, radius, 3, 7.0)
+			if big:
+				put.call("COUGAR", 90.0, radius, 1)
 			_one("RAPTOR", centre)
+			_one("VULTURE", centre + Vector2(30, -20))
+			_one("VULTURE", centre + Vector2(-25, 35))
 			put.call("SONGBIRD", 15.0, 60.0, 4, 2.0)
 		"tropical":
-			put.call("SONGBIRD", 10.0, 45.0, 6, 2.0)
+			put.call("PARROT", 10.0, 45.0, 5, 2.5)
+			put.call("PARROT", 20.0, 70.0, 4, 2.5)
 			put.call("SONGBIRD", 15.0, 60.0, 5, 2.0)
 			put.call("REPTILE", 10.0, 50.0, 1)
 			put.call("REPTILE", 15.0, 60.0, 1)
+			put.call("SNAKE", 15.0, 70.0, 1)
 			put.call("RABBIT", 20.0, 70.0, 3, 3.0)
+			put.call("DEER", 50.0, radius, 3)
 			put.call("BOAR", 50.0, radius, 3)
-			if budget > 0.5:
+			if big:
 				put.call("PANTHER", 80.0, radius, 1)
 			_one("RAPTOR", centre)
+			if bank != Vector2.INF:
+				_one("HERON", bank + Vector2(3, 2))
+				if big:
+					_one("CROCODILE", bank)
+		"swamp":
+			put.call("SNAKE", 10.0, 50.0, 1)
+			put.call("SNAKE", 20.0, 80.0, 1)
+			put.call("REPTILE", 15.0, 60.0, 1)
+			put.call("BOAR", 50.0, radius, 3)
+			put.call("RACCOON", 20.0, 80.0, 2, 3.0)
+			put.call("RABBIT", 25.0, 80.0, 3, 3.0)
+			put.call("DEER", 60.0, radius, 2)
+			put.call("FOX", 40.0, radius, 1)
+			put.call("SONGBIRD", 15.0, 60.0, 5, 2.0)
+			put.call("CROW", 20.0, 70.0, 3, 3.0)
+			_one("VULTURE", centre + Vector2(20, 20))
+			if night:
+				put.call("OWL", 15.0, 60.0, 1)
+			if bank != Vector2.INF:
+				_one("HERON", bank + Vector2(3, 2))
+				_one("HERON", bank + Vector2(-4, 3))
+				_one("ALLIGATOR", bank)
+				if big:
+					_one("ALLIGATOR", bank + Vector2(-6, -4))
 		"cold":
 			put.call("DEER", 40.0, radius, 4)
 			put.call("RABBIT", 20.0, 80.0, 3, 3.0)
+			put.call("RABBIT", 30.0, radius, 2, 3.0)
 			put.call("FOX", 30.0, radius, 1)
-			if budget > 0.5:
+			put.call("FOX", 50.0, radius, 1)
+			if big:
 				put.call("WOLF", 80.0, radius, 4, 3.0)
-				put.call("BEAR", 90.0, radius, 1)
+				put.call("POLAR_BEAR", 90.0, radius, 1)
+				put.call("POLAR_BEAR", 110.0, radius, 1)
+			put.call("OWL", 20.0, 70.0, 1)
 			_one("RAPTOR", centre)
 		"volcanic":
 			put.call("REPTILE", 10.0, 60.0, 1)
 			put.call("REPTILE", 20.0, 80.0, 1)
+			put.call("SNAKE", 15.0, 70.0, 1)
+			_one("VULTURE", centre + Vector2(25, 10))
+			_one("VULTURE", centre + Vector2(-20, -30))
 			_one("RAPTOR", centre)
+		"town":
+			# the town lands: strays and the city's birds (the streets' own animals are street_slice's ANIMALS)
+			put.call("DOG", 15.0, 70.0, 1)
+			put.call("DOG", 30.0, radius, 2, 4.0)
+			put.call("TERRIER", 12.0, 60.0, 1)
+			put.call("CAT", 8.0, 40.0, 1)
+			put.call("CAT", 20.0, 80.0, 1)
+			put.call("PIGEON", 8.0, 40.0, 6, 2.0)
+			put.call("PIGEON", 20.0, 70.0, 5, 2.0)
+			put.call("CROW", 15.0, 60.0, 2, 3.0)
+			put.call("SQUIRREL", 10.0, 50.0, 2, 4.0)
+			put.call("SONGBIRD", 10.0, 50.0, 4, 2.0)
+			if night:
+				put.call("RACCOON", 15.0, 60.0, 2, 3.0)
 		_:
 			put.call("RABBIT", 20.0, 80.0, 3, 3.0)
 			put.call("FOX", 40.0, radius, 1)
 			put.call("SONGBIRD", 10.0, 50.0, 6, 2.0)
 			put.call("DEER", 60.0, radius, 3)
 	# water life wherever there is water near
-	var pond: Vector2 = spot.call(20.0, radius, true)
 	if pond != Vector2.INF:
 		_group("FISH", pond, n.call(6), 2.0)
-		if kind == "tropical" and budget > 0.5:
-			for k in 24:
-				var a := TAU * k / 24.0
-				var q := pond + Vector2(cos(a), sin(a)) * 6.0
-				if not bool(is_wet.call(q.x, q.y)):
-					_one("CROCODILE", q)
-					break
 	_dressing()
 
 func _one(species: String, at: Vector2) -> void:
@@ -186,7 +252,7 @@ func _body(c: Wildlife.Critter) -> void:
 	var p: Dictionary = Wildlife.profile(c.species)
 	var root := Node3D.new()
 	add_child(root)
-	var meshy := "res://models/animals/%s.glb" % c.species.to_lower()
+	var meshy := "res://models/animals/%s.glb" % String(p.get("model", c.species.to_lower()))
 	if c.species != "FOX" and ResourceLoader.exists(meshy):
 		# a Meshy animal (docs/reference/MESHY_UPGRADE.md batch 3): dropped in under the species' name, fitted to the
 		# rules' body height, nose +z; static unless it carries clips (the walk bob is the root's)
@@ -199,6 +265,8 @@ func _body(c: Wildlife.Critter) -> void:
 		var k := want / maxf(aabb.size.x if soars else aabb.size.y, 0.001)
 		body.scale = Vector3.ONE * k
 		body.position = Vector3(-(aabb.position.x + aabb.size.x * 0.5) * k, -aabb.position.y * k, -(aabb.position.z + aabb.size.z * 0.5) * k)
+		if bool(p.get("slither", false)):
+			_slither(body, root)
 		var ap2 := body.find_child("AnimationPlayer", true, false) as AnimationPlayer
 		if ap2 and ap2.get_animation_list().size() > 0:
 			var first := ap2.get_animation_list()[0]
@@ -246,12 +314,29 @@ func _body(c: Wildlife.Critter) -> void:
 				var wing := _box(Vector3(sz.x * 0.5, 0.04, sz.z * 0.5), Vector3(sx * sz.x * 0.4, sz.y * 0.6, 0), mat, root)
 				wing.name = "wing%d" % (0 if sx < 0 else 1)
 	bodies[c] = root
-	if gunplay and int(p.loco) == Wildlife.Loco.GROUND:
+	if gunplay and int(p.loco) == Wildlife.Loco.GROUND and not bool(p.get("pet", false)):
 		var sz2: Vector3 = p.body * c.size
 		var t := Gunplay.Target.new(AABB(Vector3.ZERO, sz2), 12.0 * sz2.y, root)
 		t.set_meta("blood", Color(0.3, 0.9, 0.3))   # the owner's board: green for the wild things
 		gunplay.targets.append(t)
 		_targets[c] = t
+
+## a snake's body bends side to side as it goes: its Meshy materials become the slither shader (the same textures), the
+## wave's strength set per snake from its speed in step() ("slither" instance uniform)
+const SLITHER := preload("res://shaders/slither.gdshader")
+func _slither(body: Node3D, root: Node3D) -> void:
+	for mi: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+		for si in mi.mesh.get_surface_count():
+			var src := mi.get_active_material(si) as BaseMaterial3D
+			var sm := ShaderMaterial.new()
+			sm.shader = SLITHER
+			if src:
+				sm.set_shader_parameter("albedo_tex", src.albedo_texture)
+				sm.set_shader_parameter("normal_tex", src.normal_texture)
+				sm.set_shader_parameter("orm_tex", src.roughness_texture)
+				sm.set_shader_parameter("has_normal", src.normal_texture != null)
+			mi.set_surface_override_material(si, sm)
+		root.set_meta("slither", true)
 
 func _box(size: Vector3, at: Vector3, mat: Material, parent: Node3D) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
@@ -298,6 +383,10 @@ func step(dt: float) -> void:
 			var wing := root.get_node_or_null("wing%d" % i) as MeshInstance3D
 			if wing:
 				wing.rotation.z = sin(c.phase) * 0.6 * (1.0 if i == 1 else -1.0)
+		if root.has_meta("slither"):
+			var amp := clampf(c.speed / 1.5, 0.15, 1.0)
+			for mi: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+				mi.set_instance_shader_parameter("slither", amp)
 		if root.has_meta("anim"):
 			var ap: AnimationPlayer = root.get_meta("anim")
 			var clip: String = "Run" if c.speed > 3.5 else ("Walk" if c.speed > 0.3 else "Survey")

@@ -723,7 +723,7 @@ func _exit_tree() -> void:
 const WILD_KIND := { "solara": "desert", "wastelands": "desert", "horizon-gate": "desert", "crystal-badlands": "desert",
 	"ember": "volcanic", "azure-isles": "tropical", "shattered-reefs": "tropical", "goldenreach": "tropical",
 	"frostveil": "cold", "frostspire": "cold", "aurora-gate": "cold", "storm": "cold",
-	"veridan": "forest", "eldergrove": "forest", "riverdale": "forest", "old-harrow": "forest", "swamps": "tropical",
+	"veridan": "forest", "eldergrove": "forest", "riverdale": "forest", "old-harrow": "forest", "swamps": "swamp",
 	"skyhaven": "forest", "nexus": "town", "neon-city": "town" }
 const WILD_RADIUS := 150.0
 
@@ -751,7 +751,7 @@ func _wild_step(dt: float) -> void:
 	if wildlife:
 		wildlife.step(dt)
 	# monkeys up in the trees of the tropical lands (wildlife/tree_monkeys.gd): a troop round the player, re-laid as they go
-	if monkeys == null and String(WILD_KIND.get(map_id, "")) == "tropical" and not region._tree_pts.is_empty() \
+	if monkeys == null and String(WILD_KIND.get(map_id, "")) in ["tropical", "swamp"] and not region._tree_pts.is_empty() \
 			and preload("res://scripts/phone.gd").crowd() > 0.05:
 		monkeys = preload("res://scripts/wildlife/tree_monkeys.gd").new()
 		region.world().add_child(monkeys)

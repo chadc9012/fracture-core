@@ -62,10 +62,11 @@ func _ready() -> void:
 		_walk(lp3, who, Vector3(-3, 0, 0), Vector3(3, 0, 0), 2.0, 200)
 		check("walking into a box pushes it along (%.1f m)" % box.node.position.x, box.node.position.x > 1.0)
 	# --- the open land's wildlife: a population that fits the land, round the player; they bolt when you run at them
-	for kind in ["forest", "desert", "tropical", "cold", "volcanic"]:
+	for kind in ["forest", "desert", "tropical", "swamp", "cold", "volcanic", "town"]:
 		var wv: Node3D = WildlifeView.new()
 		root.add_child(wv)
-		wv.setup(who, null, flat, func(_x: float, _z: float) -> bool: return false, 3)
+		# a lake east of x = 90 (the bank's animals need water near)
+		wv.setup(who, null, flat, func(x: float, _z: float) -> bool: return x > 90.0, 3)
 		wv.populate_land(kind, Vector2.ZERO, 150.0, 1.0)
 		var species := {}
 		for c in wv.rules.critters:
@@ -89,7 +90,48 @@ func _ready() -> void:
 			check("a deer bolts from the player running at it (%.1f m away now)" % (deer.pos.distance_to(Vector2(who.position.x, who.position.z))), deer.state == Wildlife.St.FLEE or deer.pos.distance_to(at) > 4.0)
 		if kind == "desert":
 			check("the desert has no deer", not species.has("DEER"))
+			check("the desert has rattlesnakes, a coyote pack and vultures overhead", species.has("SNAKE") and species.has("COYOTE") and species.has("VULTURE"))
+		var want := { "forest": ["SQUIRREL", "COUGAR", "CROW", "SNAKE"], "tropical": ["PARROT", "HERON", "SNAKE", "DEER"],
+			"swamp": ["ALLIGATOR", "HERON", "SNAKE", "RACCOON"], "cold": ["POLAR_BEAR", "OWL", "FOX", "RABBIT"],
+			"volcanic": ["SNAKE", "VULTURE"], "town": ["DOG", "TERRIER", "CAT", "PIGEON", "SQUIRREL"] }
+		if want.has(kind):
+			var missing: Array = (want[kind] as Array).filter(func(sp: String) -> bool: return not species.has(sp))
+			check("the %s land's own animals (%s) — missing: %s" % [kind, ", ".join(want[kind]), str(missing)], missing.is_empty())
+		if kind == "cold":
+			check("the cold lands have polar bears, not brown bears", species.has("POLAR_BEAR") and not species.has("BEAR"))
+		if kind == "swamp":
+			var gator = wv.rules.critters.filter(func(c) -> bool: return c.species == "ALLIGATOR")[0]
+			check("the alligator lies by the water (%.0f m east)" % gator.pos.x, gator.pos.x > 75.0)
 		wv.queue_free()
+	# by night the forest's owls and raccoons are out
+	var wn: Node3D = WildlifeView.new()
+	root.add_child(wn)
+	wn.setup(who, null, flat, func(_x: float, _z: float) -> bool: return false, 3)
+	wn.set_night(true)
+	wn.populate_land("forest", Vector2.ZERO, 150.0, 1.0)
+	var night_sp := {}
+	for c in wn.rules.critters:
+		night_sp[c.species] = true
+	check("by night the forest has owls and raccoons", night_sp.has("OWL") and night_sp.has("RACCOON"))
+	wn.queue_free()
+	# hunters take what fits them, never a pet: a coyote with a horse, a cat and a rabbit near goes for the rabbit
+	var hunt := Wildlife.new(5)
+	var coy: Wildlife.Critter = hunt.spawn("COYOTE", Vector2.ZERO)
+	var horse_c: Wildlife.Critter = hunt.spawn("HORSE", Vector2(4, 0))
+	var cat_c: Wildlife.Critter = hunt.spawn("CAT", Vector2(0, 5))
+	var rab: Wildlife.Critter = hunt.spawn("RABBIT", Vector2(-16, 0))
+	horse_c.home_radius = 0.1
+	cat_c.home_radius = 0.1
+	var far := { "pos": Vector2(500, 500), "speed": 0.0, "sprinting": false }
+	var picked := {}
+	for i in 600:
+		hunt.step_all(1.0 / 30.0, far, true, func(_x: float, _z: float) -> bool: return false)
+		if coy.quarry != null:
+			picked[coy.quarry.species] = true
+	check("the coyote hunts the rabbit, not the horse or the cat (%s)" % str(picked.keys()), picked.has("RABBIT") and not picked.has("HORSE") and not picked.has("CAT"))
+	# vultures ride high, owls hop and fly low: each bird's own height band
+	var vul: Wildlife.Critter = hunt.spawn("VULTURE", Vector2.ZERO)
+	check("a vulture circles high (%.0f m)" % vul.alt, vul.alt >= 38.0)
 	# --- a city pigeon flies off when you walk up to it, and comes back once you've gone
 	var pigeon := Street.Peck.new()
 	pigeon.kind = "bird"
