@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6ts8unwbii8"
-path="res://.godot/imported/arcade-pixelhaus_Image_0.jpg-6c668f971f56b7f9d5484d24bd4c267c.ctex"
+path.s3tc="res://.godot/imported/arcade-pixelhaus_Image_0.jpg-6c668f971f56b7f9d5484d24bd4c267c.s3tc.ctex"
+path.etc2="res://.godot/imported/arcade-pixelhaus_Image_0.jpg-6c668f971f56b7f9d5484d24bd4c267c.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2f1f0bbfd41341a8e3c7b9bda607756c"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/property/arcade-pixelhaus_Image_0.jpg"
-dest_files=["res://.godot/imported/arcade-pixelhaus_Image_0.jpg-6c668f971f56b7f9d5484d24bd4c267c.ctex"]
+dest_files=["res://.godot/imported/arcade-pixelhaus_Image_0.jpg-6c668f971f56b7f9d5484d24bd4c267c.s3tc.ctex", "res://.godot/imported/arcade-pixelhaus_Image_0.jpg-6c668f971f56b7f9d5484d24bd4c267c.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

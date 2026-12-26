@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://5af7ecu4265a"
-path="res://.godot/imported/steel_drum_drum_worn_col.png-ab7eb7660cfa634e6edee2e0ec571a75.ctex"
+path.s3tc="res://.godot/imported/steel_drum_drum_worn_col.png-ab7eb7660cfa634e6edee2e0ec571a75.s3tc.ctex"
+path.etc2="res://.godot/imported/steel_drum_drum_worn_col.png-ab7eb7660cfa634e6edee2e0ec571a75.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ec350d5bac9ea1d52dbaf690a1817b2e"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/props/steel_drum_drum_worn_col.png"
-dest_files=["res://.godot/imported/steel_drum_drum_worn_col.png-ab7eb7660cfa634e6edee2e0ec571a75.ctex"]
+dest_files=["res://.godot/imported/steel_drum_drum_worn_col.png-ab7eb7660cfa634e6edee2e0ec571a75.s3tc.ctex", "res://.godot/imported/steel_drum_drum_worn_col.png-ab7eb7660cfa634e6edee2e0ec571a75.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

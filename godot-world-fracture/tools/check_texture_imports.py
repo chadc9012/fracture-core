@@ -11,6 +11,16 @@ memory; at these caps the APK went from 2.06 GB of imports to 1.48 GB with no vi
     python3 tools/check_texture_imports.py          report what breaks the budget (exit 1 if anything)
     python3 tools/check_texture_imports.py --fix    rewrite those .import files, then run godot --headless --import
 
+The world textures outside models/ (owner's texture standards, Dec 26, docs/reference/owner-code-dec26/texture_standards.md)
+follow the same rules on every build: the tiling ground / bark / rock sets (textures/pbr), the water's wave normals, the
+tyre and foot tracks, the interior atlas and its mask, the cloth weave — GPU-compressed, mipmaps on (92 Poly Haven sets
+imported lossless with no mipmaps shimmered at a distance), normal maps flagged as normal maps, capped at 1024 (tiles)
+or 2048 (atlases). The UI pictures, the property listing photos and the skies stay as they are (2D / panoramas).
+Procedural noise (NoiseTexture2D) is power-of-two and seamless everywhere it tiles (checked by hand Dec 26).
+
+    python3 tools/check_texture_imports.py --albedo report base-colour textures with crushed blacks or blown whites
+                                                     (the standard's 0.04-0.82 range; a report, not a failure)
+
 --phone (the APK builds only, on the build machine's checkout; Dec 26: the APK had grown to 2325 MB and no phone build
 had been published since Dec 6): the phone's tighter caps, so the computer keeps its full-size textures —
     every model texture 1024 (the close-up characters, operators and weapons too), normal maps 512
@@ -71,10 +81,76 @@ def check(fix: bool) -> int:
                 print(("fixed " if fix else "over budget ") + rel)
                 if fix:
                     open(p, "w", encoding="utf-8").write(new)
+    bad += _world_textures(fix)
     if PHONE:
         bad += _phone_textures(fix)
     print("texture imports: %d %s" % (bad, "fixed" if fix else "over budget"))
     return bad
+
+
+WORLD = (("textures/pbr", 1024), ("textures/water", 1024), ("textures/tracks", 1024),
+         ("textures/interior_atlas.png", 2048), ("textures/interior_atlas_mask.png", 2048),
+         ("textures/cloth_weave_normal.png", 1024))
+
+
+def _world_textures(fix: bool) -> int:
+    """the world textures outside models/ (see the owner's standards above)"""
+    n = 0
+    for entry, cap in WORLD:
+        path = os.path.join(ROOT, entry)
+        if os.path.isdir(path):
+            imports = [os.path.join(path, f) for f in sorted(os.listdir(path)) if f.endswith(".import")]
+        else:
+            imports = [path + ".import"] if os.path.exists(path + ".import") else []
+        for p in imports:
+            t = open(p, encoding="utf-8").read()
+            if 'importer="texture"' not in t:
+                continue
+            rel = os.path.relpath(p, ROOT)[: -len(".import")]
+            new = re.sub(r"compress/mode=[01]", "compress/mode=2", t)
+            new = new.replace("mipmaps/generate=false", "mipmaps/generate=true")
+            m = re.search(r"process/size_limit=(\d+)", new)
+            if m and (int(m.group(1)) == 0 or int(m.group(1)) > cap) and not PHONE:
+                new = new.replace(m.group(0), "process/size_limit=%d" % cap)
+            if is_normal(os.path.basename(rel)):
+                new = new.replace("compress/normal_map=0", "compress/normal_map=1")
+            if new != t:
+                n += 1
+                print(("fixed " if fix else "off standard ") + rel)
+                if fix:
+                    open(p, "w", encoding="utf-8").write(new)
+    return n
+
+
+def albedo_report() -> int:
+    """base-colour textures whose darkest / brightest 1% fall outside 0.04-0.82 by a wide margin (pure black or white
+    painted in, or baked lighting): printed for an artist's pass, not failed"""
+    import cv2
+    n = 0
+    for root, _dirs, files in os.walk(ROOT):
+        if "/.godot" in root or "/textures/ui" in root or "/textures/sky" in root or "/textures/hdri" in root:
+            continue
+        for f in files:
+            low = f.lower()
+            if not low.endswith((".png", ".jpg", ".jpeg")) or is_normal(f):
+                continue
+            if not ("_diff" in low or "albedo" in low or "base" in low or "texture_0." in low or re.search(r"_0\.(jpg|png)$", low)):
+                continue
+            img = cv2.imread(os.path.join(root, f), cv2.IMREAD_GRAYSCALE)
+            if img is None:
+                continue
+            img = cv2.resize(img, (256, 256), interpolation=cv2.INTER_AREA)
+            # the atlas's empty space (Meshy fills unused UV space with black) is not painted surface
+            px = sorted(v for v in img.flatten() if v > 3)
+            if len(px) < 1000:
+                continue
+            p1 = float(px[len(px) // 100]) / 255.0
+            p99 = float(px[len(px) * 99 // 100]) / 255.0
+            if p99 > 0.97 or p1 < 0.02:
+                n += 1
+                print("albedo %s: 1%% %.2f  99%% %.2f" % (os.path.relpath(os.path.join(root, f), ROOT), p1, p99))
+    print("albedo report: %d outside the range" % n)
+    return 0
 
 
 def _phone_textures(fix: bool) -> int:
@@ -110,6 +186,8 @@ def _phone_textures(fix: bool) -> int:
 
 
 if __name__ == "__main__":
+    if "--albedo" in sys.argv:
+        sys.exit(albedo_report())
     fix = "--fix" in sys.argv
     n = check(fix)
     sys.exit(1 if n and not fix else 0)

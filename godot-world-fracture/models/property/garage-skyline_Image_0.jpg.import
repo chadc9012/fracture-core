@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://mdhcbgdqenlo"
-path="res://.godot/imported/garage-skyline_Image_0.jpg-625381c5f3cfdb68d64b5e6d32e4de78.ctex"
+path.s3tc="res://.godot/imported/garage-skyline_Image_0.jpg-625381c5f3cfdb68d64b5e6d32e4de78.s3tc.ctex"
+path.etc2="res://.godot/imported/garage-skyline_Image_0.jpg-625381c5f3cfdb68d64b5e6d32e4de78.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "213565a2e05cb45a61da00109f5a730f"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/property/garage-skyline_Image_0.jpg"
-dest_files=["res://.godot/imported/garage-skyline_Image_0.jpg-625381c5f3cfdb68d64b5e6d32e4de78.ctex"]
+dest_files=["res://.godot/imported/garage-skyline_Image_0.jpg-625381c5f3cfdb68d64b5e6d32e4de78.s3tc.ctex", "res://.godot/imported/garage-skyline_Image_0.jpg-625381c5f3cfdb68d64b5e6d32e4de78.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

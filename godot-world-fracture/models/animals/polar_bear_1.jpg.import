@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://byhip3xf5wqiy"
-path="res://.godot/imported/polar_bear_1.jpg-1bea465085b3b825dfa4f27e233b9a61.ctex"
+path.s3tc="res://.godot/imported/polar_bear_1.jpg-1bea465085b3b825dfa4f27e233b9a61.s3tc.ctex"
+path.etc2="res://.godot/imported/polar_bear_1.jpg-1bea465085b3b825dfa4f27e233b9a61.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "40a42382f102411d4114ca9bd0929743"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/animals/polar_bear_1.jpg"
-dest_files=["res://.godot/imported/polar_bear_1.jpg-1bea465085b3b825dfa4f27e233b9a61.ctex"]
+dest_files=["res://.godot/imported/polar_bear_1.jpg-1bea465085b3b825dfa4f27e233b9a61.s3tc.ctex", "res://.godot/imported/polar_bear_1.jpg-1bea465085b3b825dfa4f27e233b9a61.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

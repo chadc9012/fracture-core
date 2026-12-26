@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bv5svbxp8g7e4"
-path="res://.godot/imported/heron_0.jpg-98e78f080a2e1a1b793a29052ecf7413.ctex"
+path.s3tc="res://.godot/imported/heron_0.jpg-98e78f080a2e1a1b793a29052ecf7413.s3tc.ctex"
+path.etc2="res://.godot/imported/heron_0.jpg-98e78f080a2e1a1b793a29052ecf7413.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "096d2836810bee6d9b5bfdf83699cbeb"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/animals/heron_0.jpg"
-dest_files=["res://.godot/imported/heron_0.jpg-98e78f080a2e1a1b793a29052ecf7413.ctex"]
+dest_files=["res://.godot/imported/heron_0.jpg-98e78f080a2e1a1b793a29052ecf7413.s3tc.ctex", "res://.godot/imported/heron_0.jpg-98e78f080a2e1a1b793a29052ecf7413.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

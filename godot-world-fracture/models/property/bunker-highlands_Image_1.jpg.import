@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctvv706qn0pb2"
-path="res://.godot/imported/bunker-highlands_Image_1.jpg-8aee8085ddbe174c36c6a21e3151bce0.ctex"
+path.s3tc="res://.godot/imported/bunker-highlands_Image_1.jpg-8aee8085ddbe174c36c6a21e3151bce0.s3tc.ctex"
+path.etc2="res://.godot/imported/bunker-highlands_Image_1.jpg-8aee8085ddbe174c36c6a21e3151bce0.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "264699e0bd1bfe117861cc661fe0ff95"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/property/bunker-highlands_Image_1.jpg"
-dest_files=["res://.godot/imported/bunker-highlands_Image_1.jpg-8aee8085ddbe174c36c6a21e3151bce0.ctex"]
+dest_files=["res://.godot/imported/bunker-highlands_Image_1.jpg-8aee8085ddbe174c36c6a21e3151bce0.s3tc.ctex", "res://.godot/imported/bunker-highlands_Image_1.jpg-8aee8085ddbe174c36c6a21e3151bce0.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1
