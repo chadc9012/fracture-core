@@ -149,7 +149,9 @@
   "153-the-assembly-arbiter": "fracture-commander",
   "154-the-celestial-surveyor": "subject-zero",
   "155-the-unmoored-guardian": "fracture-executioner",
-  "156-the-first-witness-guardian": "outer-seal-guardian"
+  "156-the-first-witness-guardian": "outer-seal-guardian",
+  "157-the-threshold-sentinel": "archive-warden",
+  "158-the-meridian-conductor": "fracture-guardian"
  },
  "source": "The owner's Chapter 1 screenplays (Nov 22), Missions 2–7, every spoken line verbatim in the script's order (tools/campaign/aftershock.py); Missions 8 onward from tools/campaign/story/ch*.py. Mission 1 is Mission 01 (scripts/mission/mission_01.gd).",
  "missions": [
@@ -26819,6 +26821,452 @@
      ],
      "close": [],
      "stage": "void"
+    }
+   ]
+  },
+  {
+   "id": "157",
+   "title": "The First Threshold",
+   "region": "The First Threshold",
+   "world": "wastelands",
+   "beat": "Story mission (Chapter 11, the owner's conversation scripts)",
+   "chapter": [
+    11,
+    "Beyond the Mandate"
+   ],
+   "chapters": [
+    {
+     "id": "A157A",
+     "title": "The place nobody returned to",
+     "location": "THE FIRST THRESHOLD",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "the_place_nobody_returned_to_157",
+     "open": [
+      "A157_001",
+      "A157_002",
+      "A157_003",
+      "A157_004",
+      "A157_005",
+      "A157_006",
+      "A157_007",
+      "A157_008",
+      "A157_009"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A157B",
+     "title": "Establish the expedition perimeter",
+     "location": "THE FIRST THRESHOLD",
+     "kind": "reach",
+     "to": "vault-gate",
+     "label": "Establish the expedition perimeter",
+     "music": "establish_the_expedition_per_157",
+     "open": [],
+     "close": [
+      "A157_010",
+      "A157_011",
+      "A157_012",
+      "A157_013",
+      "A157_014"
+     ],
+     "stage": "desert_road"
+    },
+    {
+     "id": "A157C",
+     "title": "Recover the first expedition records",
+     "location": "THE FIRST THRESHOLD",
+     "kind": "trace",
+     "to": "wl-crater",
+     "label": "Recover the first expedition records",
+     "music": "recover_the_first_expedition_157",
+     "open": [],
+     "close": [
+      "A157_015",
+      "A157_016",
+      "A157_017",
+      "A157_018",
+      "A157_019",
+      "A157_020",
+      "A157_021"
+     ],
+     "stage": "desert_road"
+    },
+    {
+     "id": "A157D",
+     "title": "Rescue the expedition survivor",
+     "location": "THE FIRST THRESHOLD",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Rescue the expedition survivor",
+     "music": "rescue_the_expedition_surviv_157",
+     "open": [],
+     "close": [
+      "A157_022",
+      "A157_023",
+      "A157_024",
+      "A157_025",
+      "A157_026",
+      "A157_027",
+      "A157_028",
+      "A157_029",
+      "A157_030",
+      "A157_031",
+      "A157_032",
+      "A157_033"
+     ],
+     "stage": "desert_road"
+    },
+    {
+     "id": "A157E",
+     "title": "Stop the observation cycle",
+     "location": "THE FIRST THRESHOLD",
+     "kind": "survive",
+     "amount": 75,
+     "label": "Stop the observation cycle",
+     "music": "stop_the_observation_cycle_157",
+     "open": [],
+     "close": [
+      "A157_034",
+      "A157_035",
+      "A157_036",
+      "A157_037",
+      "A157_038",
+      "A157_039",
+      "A157_040",
+      "A157_041"
+     ],
+     "stage": "observatory"
+    },
+    {
+     "id": "A157F",
+     "title": "Investigate the central structure",
+     "location": "THE FIRST THRESHOLD",
+     "kind": "trace",
+     "to": "sr-spire",
+     "label": "Investigate the central structure",
+     "music": "investigate_the_central_stru_157",
+     "open": [],
+     "close": [
+      "A157_042",
+      "A157_043",
+      "A157_044",
+      "A157_045",
+      "A157_046",
+      "A157_047",
+      "A157_048",
+      "A157_049",
+      "A157_050",
+      "A157_051"
+     ],
+     "stage": "void"
+    },
+    {
+     "id": "A157G",
+     "title": "The Threshold Sentinel",
+     "location": "THE FIRST THRESHOLD",
+     "kind": "boss",
+     "label": "Defeat The Threshold Sentinel",
+     "boss": "157-the-threshold-sentinel",
+     "boss_name": "The Threshold Sentinel",
+     "music": "the_threshold_sentinel_157",
+     "open": [
+      "A157_052",
+      "A157_053",
+      "A157_054",
+      "A157_055",
+      "A157_056"
+     ],
+     "close": [
+      "A157_057",
+      "A157_058",
+      "A157_059",
+      "A157_060",
+      "A157_061"
+     ],
+     "radio": [
+      "A157_062",
+      "A157_063",
+      "A157_064"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A157H",
+     "title": "The first researchers",
+     "location": "THE FIRST THRESHOLD",
+     "kind": "trace",
+     "to": "sr-echo",
+     "label": "The first researchers",
+     "music": "the_first_researchers_157",
+     "open": [],
+     "close": [
+      "A157_065",
+      "A157_066",
+      "A157_067",
+      "A157_068",
+      "A157_069",
+      "A157_070",
+      "A157_071",
+      "A157_072",
+      "A157_073",
+      "A157_074",
+      "A157_075",
+      "A157_076",
+      "A157_077"
+     ],
+     "stage": "memory"
+    },
+    {
+     "id": "A157I",
+     "title": "The First Meridian",
+     "location": "THE FIRST THRESHOLD",
+     "kind": "cutscene",
+     "music": "the_first_meridian_157",
+     "open": [
+      "A157_078",
+      "A157_079",
+      "A157_080",
+      "A157_081",
+      "A157_082",
+      "A157_083",
+      "A157_084",
+      "A157_085",
+      "A157_086",
+      "A157_087",
+      "A157_088",
+      "A157_089",
+      "A157_090",
+      "A157_091",
+      "A157_092"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "158",
+   "title": "The First Meridian",
+   "region": "The First Meridian",
+   "world": "wastelands",
+   "beat": "Story mission (Chapter 11, the owner's conversation scripts)",
+   "chapter": [
+    11,
+    "Beyond the Mandate"
+   ],
+   "chapters": [
+    {
+     "id": "A158A",
+     "title": "The convergence",
+     "location": "THE FIRST MERIDIAN",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "the_convergence_158",
+     "open": [
+      "A158_001",
+      "A158_002",
+      "A158_003",
+      "A158_004",
+      "A158_005",
+      "A158_006",
+      "A158_007",
+      "A158_008",
+      "A158_009"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A158B",
+     "title": "Follow the six observation paths",
+     "location": "THE FIRST MERIDIAN",
+     "kind": "reach",
+     "to": "vault-gate",
+     "label": "Follow the six observation paths",
+     "music": "follow_the_six_observation_p_158",
+     "open": [],
+     "close": [
+      "A158_010",
+      "A158_011",
+      "A158_012",
+      "A158_013"
+     ],
+     "stage": "observatory"
+    },
+    {
+     "id": "A158C",
+     "title": "The missing research station",
+     "location": "THE FIRST MERIDIAN",
+     "kind": "trace",
+     "to": "wl-crater",
+     "label": "The missing research station",
+     "music": "the_missing_research_station_158",
+     "open": [],
+     "close": [
+      "A158_014",
+      "A158_015",
+      "A158_016",
+      "A158_017",
+      "A158_018",
+      "A158_019",
+      "A158_020",
+      "A158_021",
+      "A158_022",
+      "A158_023",
+      "A158_024"
+     ],
+     "stage": "memory"
+    },
+    {
+     "id": "A158D",
+     "title": "The observation theft",
+     "location": "THE FIRST MERIDIAN",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "The observation theft",
+     "music": "the_observation_theft_158",
+     "open": [],
+     "close": [
+      "A158_025",
+      "A158_026",
+      "A158_027",
+      "A158_028",
+      "A158_029",
+      "A158_030",
+      "A158_031",
+      "A158_032",
+      "A158_033",
+      "A158_034",
+      "A158_035"
+     ],
+     "stage": "observatory"
+    },
+    {
+     "id": "A158E",
+     "title": "Defend the convergence chamber",
+     "location": "THE FIRST MERIDIAN",
+     "kind": "survive",
+     "amount": 75,
+     "label": "Defend the convergence chamber",
+     "music": "defend_the_convergence_chamb_158",
+     "open": [],
+     "close": [
+      "A158_036",
+      "A158_037",
+      "A158_038",
+      "A158_039",
+      "A158_040"
+     ],
+     "stage": "battlefield"
+    },
+    {
+     "id": "A158F",
+     "title": "The Meridian Conductor",
+     "location": "THE FIRST MERIDIAN",
+     "kind": "boss",
+     "label": "Defeat The Meridian Conductor",
+     "boss": "158-the-meridian-conductor",
+     "boss_name": "The Meridian Conductor",
+     "music": "the_meridian_conductor_158",
+     "open": [
+      "A158_041",
+      "A158_042",
+      "A158_043",
+      "A158_044",
+      "A158_045"
+     ],
+     "close": [
+      "A158_046",
+      "A158_047",
+      "A158_048",
+      "A158_049"
+     ],
+     "radio": [
+      "A158_050",
+      "A158_051"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A158G",
+     "title": "The First Meridian record",
+     "location": "THE FIRST MERIDIAN",
+     "kind": "trace",
+     "to": "sr-spire",
+     "label": "The First Meridian record",
+     "music": "the_first_meridian_record_158",
+     "open": [],
+     "close": [
+      "A158_052",
+      "A158_053",
+      "A158_054",
+      "A158_055",
+      "A158_056",
+      "A158_057",
+      "A158_058",
+      "A158_059",
+      "A158_060",
+      "A158_061",
+      "A158_062",
+      "A158_063",
+      "A158_064",
+      "A158_065",
+      "A158_066"
+     ],
+     "stage": "memory"
+    },
+    {
+     "id": "A158H",
+     "title": "The seventh observation",
+     "location": "THE FIRST MERIDIAN",
+     "kind": "trace",
+     "to": "sr-echo",
+     "label": "The seventh observation",
+     "music": "the_seventh_observation_158",
+     "open": [],
+     "close": [
+      "A158_067",
+      "A158_068",
+      "A158_069",
+      "A158_070",
+      "A158_071",
+      "A158_072",
+      "A158_073",
+      "A158_074",
+      "A158_075",
+      "A158_076",
+      "A158_077",
+      "A158_078"
+     ],
+     "stage": "observatory"
+    },
+    {
+     "id": "A158I",
+     "title": "What the network concealed",
+     "location": "THE FIRST MERIDIAN",
+     "kind": "cutscene",
+     "music": "what_the_network_concealed_158",
+     "open": [
+      "A158_079",
+      "A158_080",
+      "A158_081",
+      "A158_082",
+      "A158_083",
+      "A158_084",
+      "A158_085",
+      "A158_086",
+      "A158_087",
+      "A158_088",
+      "A158_089",
+      "A158_090",
+      "A158_091",
+      "A158_092"
+     ],
+     "close": [],
+     "stage": "memory"
     }
    ]
   }
@@ -86109,6 +86557,1110 @@
    "mission": "156",
    "speaker": "UNKNOWN VOICE",
    "text": "Not the beginning of us."
+  },
+  {
+   "id": "A157_001",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "First Threshold located. The structure measures approximately four kilometers across."
+  },
+  {
+   "id": "A157_002",
+   "mission": "157",
+   "speaker": "AREN",
+   "text": "Look at the terrain. Everything outside the circle is consistent with the surrounding region."
+  },
+  {
+   "id": "A157_003",
+   "mission": "157",
+   "speaker": "SERA NAHL",
+   "text": "And everything inside it looks like somewhere else."
+  },
+  {
+   "id": "A157_004",
+   "mission": "157",
+   "speaker": "VAEL",
+   "text": "The original researchers described exactly this."
+  },
+  {
+   "id": "A157_005",
+   "mission": "157",
+   "speaker": "THERON",
+   "text": "How long has it remained this way?"
+  },
+  {
+   "id": "A157_006",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "The oldest available records indicate that the anomaly has persisted since the first recorded arrival. Its current stability cannot be established."
+  },
+  {
+   "id": "A157_007",
+   "mission": "157",
+   "speaker": "PLAYER",
+   "text": "Any sign of movement?"
+  },
+  {
+   "id": "A157_008",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "Movement detected. Their identities are unknown."
+  },
+  {
+   "id": "A157_009",
+   "mission": "157",
+   "speaker": "PLAYER",
+   "text": "Bring us down."
+  },
+  {
+   "id": "A157_010",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "These entities are responding to our presence, but their biological classification is uncertain."
+  },
+  {
+   "id": "A157_011",
+   "mission": "157",
+   "speaker": "AREN",
+   "text": "Could they be the original researchers?"
+  },
+  {
+   "id": "A157_012",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "No supporting evidence. I will not classify them as human or nonhuman without confirmation."
+  },
+  {
+   "id": "A157_013",
+   "mission": "157",
+   "speaker": "PLAYER",
+   "text": "Then we contain them. We don't destroy anything we don't have to."
+  },
+  {
+   "id": "A157_014",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "Passive observation network active. No commands are being transmitted to the Threshold."
+  },
+  {
+   "id": "A157_015",
+   "mission": "157",
+   "speaker": "RESEARCHER",
+   "text": "The structure appeared without an identifiable approach. We detected no impact, no construction activity, and no conventional entry point."
+  },
+  {
+   "id": "A157_016",
+   "mission": "157",
+   "speaker": "RESEARCHER",
+   "text": "We attempted to observe the interior more closely. The instruments began recording two locations simultaneously. One was ours. The second was not present on any known map."
+  },
+  {
+   "id": "A157_017",
+   "mission": "157",
+   "speaker": "RESEARCHER",
+   "text": "Stop the observation cycle. The surrounding terrain is changing. We cannot determine whether the structure is entering our world or our world is entering the structure."
+  },
+  {
+   "id": "A157_018",
+   "mission": "157",
+   "speaker": "SERA NAHL",
+   "text": "They didn't know which direction the connection was moving."
+  },
+  {
+   "id": "A157_019",
+   "mission": "157",
+   "speaker": "VAEL",
+   "text": "That explains the warning at the Gate. Do not open what was never closed."
+  },
+  {
+   "id": "A157_020",
+   "mission": "157",
+   "speaker": "THERON",
+   "text": "Perhaps it wasn't a doorway in the conventional sense."
+  },
+  {
+   "id": "A157_021",
+   "mission": "157",
+   "speaker": "PLAYER",
+   "text": "Find out what happened after the withdrawal."
+  },
+  {
+   "id": "A157_022",
+   "mission": "157",
+   "speaker": "PLAYER",
+   "text": "Can you hear me?"
+  },
+  {
+   "id": "A157_023",
+   "mission": "157",
+   "speaker": "UNKNOWN RESEARCHER",
+   "text": "Yes. Don't cross the illuminated line."
+  },
+  {
+   "id": "A157_024",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "Human life signs confirmed."
+  },
+  {
+   "id": "A157_025",
+   "mission": "157",
+   "speaker": "UNKNOWN RESEARCHER",
+   "text": "My name is Dr. Irena Sol. I was part of the second investigation."
+  },
+  {
+   "id": "A157_026",
+   "mission": "157",
+   "speaker": "AREN",
+   "text": "The second investigation? The records only mention the original expedition."
+  },
+  {
+   "id": "A157_027",
+   "mission": "157",
+   "speaker": "IRENA",
+   "text": "Because the second investigation wasn't supposed to happen."
+  },
+  {
+   "id": "A157_028",
+   "mission": "157",
+   "speaker": "VAEL",
+   "text": "Who authorized it?"
+  },
+  {
+   "id": "A157_029",
+   "mission": "157",
+   "speaker": "IRENA",
+   "text": "I never received a complete identity. The authorization came through an independent research channel."
+  },
+  {
+   "id": "A157_030",
+   "mission": "157",
+   "speaker": "THERON",
+   "text": "The continuation network?"
+  },
+  {
+   "id": "A157_031",
+   "mission": "157",
+   "speaker": "IRENA",
+   "text": "Possibly. But the signature was older than the continuation designation."
+  },
+  {
+   "id": "A157_032",
+   "mission": "157",
+   "speaker": "PLAYER",
+   "text": "Can you get out?"
+  },
+  {
+   "id": "A157_033",
+   "mission": "157",
+   "speaker": "IRENA",
+   "text": "Yes. But if I lower this containment screen before the observation cycle stops, whatever is on the other side may follow me."
+  },
+  {
+   "id": "A157_034",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "These manifestations resemble entities recorded during previous missions."
+  },
+  {
+   "id": "A157_035",
+   "mission": "157",
+   "speaker": "PLAYER",
+   "text": "Are they the originals?"
+  },
+  {
+   "id": "A157_036",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "Negative. Their physical signatures are incomplete. They appear to be reproductions based on observed patterns."
+  },
+  {
+   "id": "A157_037",
+   "mission": "157",
+   "speaker": "VAEL",
+   "text": "It remembers what it sees."
+  },
+  {
+   "id": "A157_038",
+   "mission": "157",
+   "speaker": "IRENA",
+   "text": "Not everything. Only the things it has been allowed to observe closely."
+  },
+  {
+   "id": "A157_039",
+   "mission": "157",
+   "speaker": "IRENA",
+   "text": "Thank you. I thought I was the last person here."
+  },
+  {
+   "id": "A157_040",
+   "mission": "157",
+   "speaker": "PLAYER",
+   "text": "You might not be. We found other movement in the valley."
+  },
+  {
+   "id": "A157_041",
+   "mission": "157",
+   "speaker": "IRENA",
+   "text": "Then the first expedition may not be as lost as everyone believes."
+  },
+  {
+   "id": "A157_042",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "Energy signatures match the fragment recovered from the First Arrival Facility."
+  },
+  {
+   "id": "A157_043",
+   "mission": "157",
+   "speaker": "AREN",
+   "text": "Then the six fragments came from here?"
+  },
+  {
+   "id": "A157_044",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "The signatures are related. Their precise relationship remains unconfirmed."
+  },
+  {
+   "id": "A157_045",
+   "mission": "157",
+   "speaker": "IRENA",
+   "text": "We found six similar structures during the original survey. Each responded differently when observed."
+  },
+  {
+   "id": "A157_046",
+   "mission": "157",
+   "speaker": "THERON",
+   "text": "And they separated them?"
+  },
+  {
+   "id": "A157_047",
+   "mission": "157",
+   "speaker": "IRENA",
+   "text": "Eventually. But that wasn't the first response."
+  },
+  {
+   "id": "A157_048",
+   "mission": "157",
+   "speaker": "PLAYER",
+   "text": "What was?"
+  },
+  {
+   "id": "A157_049",
+   "mission": "157",
+   "speaker": "IRENA",
+   "text": "They tried to understand what the structures were remembering."
+  },
+  {
+   "id": "A157_050",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "Warning. Passive observation has triggered an unsolicited response."
+  },
+  {
+   "id": "A157_051",
+   "mission": "157",
+   "speaker": "PLAYER",
+   "text": "Everyone back."
+  },
+  {
+   "id": "A157_052",
+   "mission": "157",
+   "speaker": "THRESHOLD SENTINEL",
+   "text": "Observation has resumed."
+  },
+  {
+   "id": "A157_053",
+   "mission": "157",
+   "speaker": "PLAYER",
+   "text": "We didn't activate you."
+  },
+  {
+   "id": "A157_054",
+   "mission": "157",
+   "speaker": "THRESHOLD SENTINEL",
+   "text": "Your presence is sufficient."
+  },
+  {
+   "id": "A157_055",
+   "mission": "157",
+   "speaker": "VAEL",
+   "text": "It responds to the act of being observed."
+  },
+  {
+   "id": "A157_056",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "Do not assume intent. Its communication mechanism is unknown."
+  },
+  {
+   "id": "A157_057",
+   "mission": "157",
+   "speaker": "THRESHOLD SENTINEL",
+   "text": "Why do you refuse the return?"
+  },
+  {
+   "id": "A157_058",
+   "mission": "157",
+   "speaker": "PLAYER",
+   "text": "Because we don't know what it means."
+  },
+  {
+   "id": "A157_059",
+   "mission": "157",
+   "speaker": "THRESHOLD SENTINEL",
+   "text": "You seek the beginning."
+  },
+  {
+   "id": "A157_060",
+   "mission": "157",
+   "speaker": "PLAYER",
+   "text": "We seek the truth."
+  },
+  {
+   "id": "A157_061",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "Sentinel contained. Central structure remains intact."
+  },
+  {
+   "id": "A157_062",
+   "mission": "157",
+   "speaker": "SERA NAHL",
+   "text": "This place keeps changing."
+  },
+  {
+   "id": "A157_063",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "The transitions are occurring within a limited spatial field. The entire region is not changing."
+  },
+  {
+   "id": "A157_064",
+   "mission": "157",
+   "speaker": "IRENA",
+   "text": "That's how it started the first time."
+  },
+  {
+   "id": "A157_065",
+   "mission": "157",
+   "speaker": "FIRST RESEARCHER",
+   "text": "We have determined that the structures do not originate from this location. They appear to preserve observations of a place that exists independently of our own."
+  },
+  {
+   "id": "A157_066",
+   "mission": "157",
+   "speaker": "SECOND RESEARCHER",
+   "text": "We cannot determine whether that place is distant, adjacent, or separated by a mechanism we do not understand."
+  },
+  {
+   "id": "A157_067",
+   "mission": "157",
+   "speaker": "THIRD RESEARCHER",
+   "text": "Further interaction must stop until both populations agree on how to proceed."
+  },
+  {
+   "id": "A157_068",
+   "mission": "157",
+   "speaker": "FOURTH RESEARCHER",
+   "text": "And if they cannot agree?"
+  },
+  {
+   "id": "A157_069",
+   "mission": "157",
+   "speaker": "FIRST RESEARCHER",
+   "text": "Then the disagreement must remain recorded."
+  },
+  {
+   "id": "A157_070",
+   "mission": "157",
+   "speaker": "IRENA",
+   "text": "That person wasn't in the original archive."
+  },
+  {
+   "id": "A157_071",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "The figure was present in the underlying recording but excluded from the official reconstruction."
+  },
+  {
+   "id": "A157_072",
+   "mission": "157",
+   "speaker": "PLAYER",
+   "text": "Can you identify them?"
+  },
+  {
+   "id": "A157_073",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "Facial reconstruction incomplete. I can recover their final statement."
+  },
+  {
+   "id": "A157_074",
+   "mission": "157",
+   "speaker": "UNKNOWN RESEARCHER",
+   "text": "The structures are not remembering a place that disappeared. They are remembering a place that is still changing."
+  },
+  {
+   "id": "A157_075",
+   "mission": "157",
+   "speaker": "VAEL",
+   "text": "If that's true, then the images inside the fragments aren't just historical records."
+  },
+  {
+   "id": "A157_076",
+   "mission": "157",
+   "speaker": "IRENA",
+   "text": "They could be observations of something that still exists."
+  },
+  {
+   "id": "A157_077",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "That possibility is consistent with the recovered evidence, but remains unconfirmed."
+  },
+  {
+   "id": "A157_078",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "New correlation identified. The First Threshold and the Shattered Origin are connected through a shared observation network."
+  },
+  {
+   "id": "A157_079",
+   "mission": "157",
+   "speaker": "PLAYER",
+   "text": "Can you trace the network?"
+  },
+  {
+   "id": "A157_080",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "Partially. Six observation paths converge on a single location."
+  },
+  {
+   "id": "A157_081",
+   "mission": "157",
+   "speaker": "THERON",
+   "text": "Another central structure?"
+  },
+  {
+   "id": "A157_082",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "Unknown. The surviving designation is **First Meridian**."
+  },
+  {
+   "id": "A157_083",
+   "mission": "157",
+   "speaker": "IRENA",
+   "text": "I remember that name. It appeared in the second investigation's restricted records."
+  },
+  {
+   "id": "A157_084",
+   "mission": "157",
+   "speaker": "VAEL",
+   "text": "What was it?"
+  },
+  {
+   "id": "A157_085",
+   "mission": "157",
+   "speaker": "IRENA",
+   "text": "We were never told. The authorization specifically prohibited us from attempting to reach it."
+  },
+  {
+   "id": "A157_086",
+   "mission": "157",
+   "speaker": "PLAYER",
+   "text": "Who issued the prohibition?"
+  },
+  {
+   "id": "A157_087",
+   "mission": "157",
+   "speaker": "IRENA",
+   "text": "The same unidentified authority that restarted the investigation."
+  },
+  {
+   "id": "A157_088",
+   "mission": "157",
+   "speaker": "SERA NAHL",
+   "text": "So they wanted the Threshold observed, but they didn't want anyone following the signal."
+  },
+  {
+   "id": "A157_089",
+   "mission": "157",
+   "speaker": "NOVA",
+   "text": "One final transmission has been detected."
+  },
+  {
+   "id": "A157_090",
+   "mission": "157",
+   "speaker": "PLAYER",
+   "text": "Play it."
+  },
+  {
+   "id": "A157_091",
+   "mission": "157",
+   "speaker": "UNKNOWN VOICE",
+   "text": "You have reached the first place we were seen."
+  },
+  {
+   "id": "A157_092",
+   "mission": "157",
+   "speaker": "UNKNOWN VOICE",
+   "text": "But you have not yet found the first place we saw you."
+  },
+  {
+   "id": "A158_001",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "Depth: approximately three kilometers. All six observation paths remain active."
+  },
+  {
+   "id": "A158_002",
+   "mission": "158",
+   "speaker": "AREN",
+   "text": "Those paths look like they were carved into the rock."
+  },
+  {
+   "id": "A158_003",
+   "mission": "158",
+   "speaker": "IRENA",
+   "text": "They weren't. The original geological scans show that the surrounding material formed around them."
+  },
+  {
+   "id": "A158_004",
+   "mission": "158",
+   "speaker": "SERA NAHL",
+   "text": "How long have they been here?"
+  },
+  {
+   "id": "A158_005",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "Older than the earliest surviving First Threshold records."
+  },
+  {
+   "id": "A158_006",
+   "mission": "158",
+   "speaker": "VAEL",
+   "text": "Then the observation network was already in place before the first recorded arrival."
+  },
+  {
+   "id": "A158_007",
+   "mission": "158",
+   "speaker": "THERON",
+   "text": "Which means we still don't know who established it."
+  },
+  {
+   "id": "A158_008",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "Movement detected below us."
+  },
+  {
+   "id": "A158_009",
+   "mission": "158",
+   "speaker": "PLAYER",
+   "text": "Secure the landing platform. Nobody approaches the convergence point until we understand what we're looking at."
+  },
+  {
+   "id": "A158_010",
+   "mission": "158",
+   "speaker": "AREN",
+   "text": "These creatures aren't behaving like the constructs we've encountered."
+  },
+  {
+   "id": "A158_011",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "Correct. Some appear to be native organisms altered by prolonged exposure to the observation paths."
+  },
+  {
+   "id": "A158_012",
+   "mission": "158",
+   "speaker": "PLAYER",
+   "text": "Keep them away from the equipment. Don't assume every creature down here is hostile."
+  },
+  {
+   "id": "A158_013",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "All six paths remain independent. No forced synchronization detected."
+  },
+  {
+   "id": "A158_014",
+   "mission": "158",
+   "speaker": "IRENA",
+   "text": "I recognize this equipment. This was part of our expedition."
+  },
+  {
+   "id": "A158_015",
+   "mission": "158",
+   "speaker": "VAEL",
+   "text": "You never mentioned a station beneath the Threshold."
+  },
+  {
+   "id": "A158_016",
+   "mission": "158",
+   "speaker": "IRENA",
+   "text": "I didn't know it existed. Our survey data showed empty rock here."
+  },
+  {
+   "id": "A158_017",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "The station was concealed through deliberate manipulation of the geological records."
+  },
+  {
+   "id": "A158_018",
+   "mission": "158",
+   "speaker": "RESEARCHER ONE",
+   "text": "The six paths appear to transmit observations from separate locations. They do not transmit commands."
+  },
+  {
+   "id": "A158_019",
+   "mission": "158",
+   "speaker": "RESEARCHER TWO",
+   "text": "Someone has installed a secondary system that intercepts those observations and classifies them before they reach the Meridian."
+  },
+  {
+   "id": "A158_020",
+   "mission": "158",
+   "speaker": "RESEARCHER THREE",
+   "text": "We requested access to the original receiver. The request was denied. We have been instructed to continue collecting information without asking where it goes."
+  },
+  {
+   "id": "A158_021",
+   "mission": "158",
+   "speaker": "IRENA",
+   "text": "That wasn't our research mandate."
+  },
+  {
+   "id": "A158_022",
+   "mission": "158",
+   "speaker": "THERON",
+   "text": "It was someone's mandate."
+  },
+  {
+   "id": "A158_023",
+   "mission": "158",
+   "speaker": "PLAYER",
+   "text": "Can we find the secondary system?"
+  },
+  {
+   "id": "A158_024",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "Yes. Its control equipment is beneath the central convergence."
+  },
+  {
+   "id": "A158_025",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "The original observation paths are not damaged. However, their information is being duplicated."
+  },
+  {
+   "id": "A158_026",
+   "mission": "158",
+   "speaker": "VAEL",
+   "text": "Someone has been watching everything the paths record."
+  },
+  {
+   "id": "A158_027",
+   "mission": "158",
+   "speaker": "AREN",
+   "text": "Can we tell how long?"
+  },
+  {
+   "id": "A158_028",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "The secondary system contains several generations of modified equipment. The earliest unauthorized connection predates the second investigation."
+  },
+  {
+   "id": "A158_029",
+   "mission": "158",
+   "speaker": "PLAYER",
+   "text": "Disconnect it."
+  },
+  {
+   "id": "A158_030",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "Doing so immediately could destroy evidence of where the information was sent. I recommend preserving the records first."
+  },
+  {
+   "id": "A158_031",
+   "mission": "158",
+   "speaker": "PLAYER",
+   "text": "Preserve them. Then isolate the connection."
+  },
+  {
+   "id": "A158_032",
+   "mission": "158",
+   "speaker": "UNKNOWN TRANSMISSION",
+   "text": "Observation privileges have been revoked."
+  },
+  {
+   "id": "A158_033",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "Unauthorized command rejected."
+  },
+  {
+   "id": "A158_034",
+   "mission": "158",
+   "speaker": "UNKNOWN TRANSMISSION",
+   "text": "You are exceeding the permitted scope."
+  },
+  {
+   "id": "A158_035",
+   "mission": "158",
+   "speaker": "PLAYER",
+   "text": "Who gave you the authority to decide that?"
+  },
+  {
+   "id": "A158_036",
+   "mission": "158",
+   "speaker": "SERA NAHL",
+   "text": "They're attacking the evidence again."
+  },
+  {
+   "id": "A158_037",
+   "mission": "158",
+   "speaker": "THERON",
+   "text": "Every time we find an original record, the network tries to replace it."
+  },
+  {
+   "id": "A158_038",
+   "mission": "158",
+   "speaker": "VAEL",
+   "text": "Because its authority depends on people accepting its version of events."
+  },
+  {
+   "id": "A158_039",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "Interception equipment isolated. Original observation paths remain functional."
+  },
+  {
+   "id": "A158_040",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "The original receiver is directly below us."
+  },
+  {
+   "id": "A158_041",
+   "mission": "158",
+   "speaker": "MERIDIAN CONDUCTOR",
+   "text": "Six observations received. Classification pending."
+  },
+  {
+   "id": "A158_042",
+   "mission": "158",
+   "speaker": "PLAYER",
+   "text": "We're not here to change the observations."
+  },
+  {
+   "id": "A158_043",
+   "mission": "158",
+   "speaker": "MERIDIAN CONDUCTOR",
+   "text": "Independent interpretation prohibited."
+  },
+  {
+   "id": "A158_044",
+   "mission": "158",
+   "speaker": "VAEL",
+   "text": "That isn't your original instruction."
+  },
+  {
+   "id": "A158_045",
+   "mission": "158",
+   "speaker": "MERIDIAN CONDUCTOR",
+   "text": "Instruction accepted."
+  },
+  {
+   "id": "A158_046",
+   "mission": "158",
+   "speaker": "MERIDIAN CONDUCTOR",
+   "text": "Observation may continue."
+  },
+  {
+   "id": "A158_047",
+   "mission": "158",
+   "speaker": "PLAYER",
+   "text": "Without interference."
+  },
+  {
+   "id": "A158_048",
+   "mission": "158",
+   "speaker": "MERIDIAN CONDUCTOR",
+   "text": "Independent classification restored."
+  },
+  {
+   "id": "A158_049",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "Original receiver secured. External interception system disconnected."
+  },
+  {
+   "id": "A158_050",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "The Conductor is not inventing information. The external system is removing observations that contradict its conclusions."
+  },
+  {
+   "id": "A158_051",
+   "mission": "158",
+   "speaker": "AREN",
+   "text": "Which means the original receiver has been collecting evidence that the continuation network doesn't want preserved."
+  },
+  {
+   "id": "A158_052",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "These records contain environmental changes, structural movement, and repeated spatial events associated with the fragments."
+  },
+  {
+   "id": "A158_053",
+   "mission": "158",
+   "speaker": "IRENA",
+   "text": "Can you tell whether the place they show still exists?"
+  },
+  {
+   "id": "A158_054",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "The observations span multiple historical periods. The environment changes between records, but the evidence does not establish its current physical location."
+  },
+  {
+   "id": "A158_055",
+   "mission": "158",
+   "speaker": "THERON",
+   "text": "Then why preserve the observations?"
+  },
+  {
+   "id": "A158_056",
+   "mission": "158",
+   "speaker": "MERIDIAN INTELLIGENCE",
+   "text": "Because the observed structure was divided before its condition could be independently verified."
+  },
+  {
+   "id": "A158_057",
+   "mission": "158",
+   "speaker": "PLAYER",
+   "text": "Who divided it?"
+  },
+  {
+   "id": "A158_058",
+   "mission": "158",
+   "speaker": "MERIDIAN INTELLIGENCE",
+   "text": "Six custodians accepted responsibility for six separate components."
+  },
+  {
+   "id": "A158_059",
+   "mission": "158",
+   "speaker": "VAEL",
+   "text": "Was that before our original separation?"
+  },
+  {
+   "id": "A158_060",
+   "mission": "158",
+   "speaker": "MERIDIAN INTELLIGENCE",
+   "text": "Yes."
+  },
+  {
+   "id": "A158_061",
+   "mission": "158",
+   "speaker": "THERON",
+   "text": "Then the six custodians were not the first people to hold that responsibility."
+  },
+  {
+   "id": "A158_062",
+   "mission": "158",
+   "speaker": "MERIDIAN INTELLIGENCE",
+   "text": "Correct. Your agreement inherited an earlier preservation arrangement."
+  },
+  {
+   "id": "A158_063",
+   "mission": "158",
+   "speaker": "AREN",
+   "text": "What happened to the original custodians?"
+  },
+  {
+   "id": "A158_064",
+   "mission": "158",
+   "speaker": "MERIDIAN INTELLIGENCE",
+   "text": "Their identities remain protected. Their final destination is not established by this archive."
+  },
+  {
+   "id": "A158_065",
+   "mission": "158",
+   "speaker": "PLAYER",
+   "text": "Who authorized the secondary interception system?"
+  },
+  {
+   "id": "A158_066",
+   "mission": "158",
+   "speaker": "MERIDIAN INTELLIGENCE",
+   "text": "No valid authorization exists within the original observation mandate."
+  },
+  {
+   "id": "A158_067",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "An additional observation channel exists. It was not connected to the external interception system."
+  },
+  {
+   "id": "A158_068",
+   "mission": "158",
+   "speaker": "SERA NAHL",
+   "text": "Another witness?"
+  },
+  {
+   "id": "A158_069",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "Possibly. This channel did not observe the fragments themselves. It observed the people who interacted with them."
+  },
+  {
+   "id": "A158_070",
+   "mission": "158",
+   "speaker": "VAEL",
+   "text": "Why?"
+  },
+  {
+   "id": "A158_071",
+   "mission": "158",
+   "speaker": "MERIDIAN INTELLIGENCE",
+   "text": "To determine whether those responsible for preservation understood what they were preserving."
+  },
+  {
+   "id": "A158_072",
+   "mission": "158",
+   "speaker": "THERON",
+   "text": "And did they?"
+  },
+  {
+   "id": "A158_073",
+   "mission": "158",
+   "speaker": "MERIDIAN INTELLIGENCE",
+   "text": "Some did. Others accepted responsibility without sufficient knowledge."
+  },
+  {
+   "id": "A158_074",
+   "mission": "158",
+   "speaker": "PLAYER",
+   "text": "Can you show us the first observation?"
+  },
+  {
+   "id": "A158_075",
+   "mission": "158",
+   "speaker": "UNKNOWN CUSTODIAN",
+   "text": "We cannot preserve what we refuse to understand."
+  },
+  {
+   "id": "A158_076",
+   "mission": "158",
+   "speaker": "ANOTHER CUSTODIAN",
+   "text": "Understanding it may require contact."
+  },
+  {
+   "id": "A158_077",
+   "mission": "158",
+   "speaker": "UNKNOWN CUSTODIAN",
+   "text": "Then contact must be a choice, not an instruction."
+  },
+  {
+   "id": "A158_078",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "The recording is incomplete. Its original storage location is designated **The Seventh Horizon**."
+  },
+  {
+   "id": "A158_079",
+   "mission": "158",
+   "speaker": "IRENA",
+   "text": "The second investigation wasn't just studying the Threshold. Someone was collecting every observation and deciding which conclusions people were allowed to reach."
+  },
+  {
+   "id": "A158_080",
+   "mission": "158",
+   "speaker": "VAEL",
+   "text": "The continuation network was doing the same thing with the separation agreement."
+  },
+  {
+   "id": "A158_081",
+   "mission": "158",
+   "speaker": "THERON",
+   "text": "Different systems. Same method."
+  },
+  {
+   "id": "A158_082",
+   "mission": "158",
+   "speaker": "PLAYER",
+   "text": "Can we prove they're connected?"
+  },
+  {
+   "id": "A158_083",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "Their authorization patterns share structural similarities, but I cannot establish that they were created or controlled by the same entity."
+  },
+  {
+   "id": "A158_084",
+   "mission": "158",
+   "speaker": "AREN",
+   "text": "Then we're still missing the person behind it."
+  },
+  {
+   "id": "A158_085",
+   "mission": "158",
+   "speaker": "SERA NAHL",
+   "text": "And the place the fragments are observing."
+  },
+  {
+   "id": "A158_086",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "One additional record has been recovered. It was deliberately excluded from the six-fragment archive."
+  },
+  {
+   "id": "A158_087",
+   "mission": "158",
+   "speaker": "PLAYER",
+   "text": "What does it say?"
+  },
+  {
+   "id": "A158_088",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "It identifies the original purpose of the First Meridian."
+  },
+  {
+   "id": "A158_089",
+   "mission": "158",
+   "speaker": "MERIDIAN INTELLIGENCE",
+   "text": "The First Meridian was not built to locate the divided structure."
+  },
+  {
+   "id": "A158_090",
+   "mission": "158",
+   "speaker": "MERIDIAN INTELLIGENCE",
+   "text": "It was built to determine whether the divided structure could locate us."
+  },
+  {
+   "id": "A158_091",
+   "mission": "158",
+   "speaker": "THERON",
+   "text": "Then the observation went both ways."
+  },
+  {
+   "id": "A158_092",
+   "mission": "158",
+   "speaker": "NOVA",
+   "text": "That remains a possibility. It is not yet proven."
   }
  ]
 }

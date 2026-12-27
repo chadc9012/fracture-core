@@ -3911,6 +3911,124 @@
     }
    }
   },
+  "157": {
+   "title": "The First Threshold",
+   "cues": {
+    "the_place_nobody_returned_to_157": {
+     "scene": "The place nobody returned to",
+     "type": "mystery",
+     "direction": "The place nobody returned to",
+     "prompt": "Mysterious cinematic exploration music, the place nobody returned to in The First Threshold, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "establish_the_expedition_per_157": {
+     "scene": "Establish the expedition perimeter",
+     "type": "tension",
+     "direction": "Establish the expedition perimeter",
+     "prompt": "Cinematic tension, establish the expedition perimeter in The First Threshold, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "recover_the_first_expedition_157": {
+     "scene": "Recover the first expedition records",
+     "type": "mystery",
+     "direction": "Recover the first expedition records",
+     "prompt": "Mysterious cinematic exploration music, recover the first expedition records in The First Threshold, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "rescue_the_expedition_surviv_157": {
+     "scene": "Rescue the expedition survivor",
+     "type": "mystery",
+     "direction": "Rescue the expedition survivor",
+     "prompt": "Mysterious cinematic exploration music, rescue the expedition survivor in The First Threshold, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "stop_the_observation_cycle_157": {
+     "scene": "Stop the observation cycle",
+     "type": "action",
+     "direction": "Stop the observation cycle",
+     "prompt": "Driving hybrid orchestral combat music, stop the observation cycle in The First Threshold, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "investigate_the_central_stru_157": {
+     "scene": "Investigate the central structure",
+     "type": "mystery",
+     "direction": "Investigate the central structure",
+     "prompt": "Mysterious cinematic exploration music, investigate the central structure in The First Threshold, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_threshold_sentinel_157": {
+     "scene": "The Threshold Sentinel",
+     "type": "boss",
+     "direction": "The Threshold Sentinel",
+     "prompt": "Epic cinematic boss battle music, the threshold sentinel in The First Threshold, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_first_researchers_157": {
+     "scene": "The first researchers",
+     "type": "mystery",
+     "direction": "The first researchers",
+     "prompt": "Mysterious cinematic exploration music, the first researchers in The First Threshold, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_first_meridian_157": {
+     "scene": "The First Meridian",
+     "type": "mystery",
+     "direction": "The First Meridian",
+     "prompt": "Mysterious cinematic exploration music, the first meridian in The First Threshold, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "158": {
+   "title": "The First Meridian",
+   "cues": {
+    "the_convergence_158": {
+     "scene": "The convergence",
+     "type": "mystery",
+     "direction": "The convergence",
+     "prompt": "Mysterious cinematic exploration music, the convergence in The First Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "follow_the_six_observation_p_158": {
+     "scene": "Follow the six observation paths",
+     "type": "tension",
+     "direction": "Follow the six observation paths",
+     "prompt": "Cinematic tension, follow the six observation paths in The First Meridian, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "the_missing_research_station_158": {
+     "scene": "The missing research station",
+     "type": "mystery",
+     "direction": "The missing research station",
+     "prompt": "Mysterious cinematic exploration music, the missing research station in The First Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_observation_theft_158": {
+     "scene": "The observation theft",
+     "type": "mystery",
+     "direction": "The observation theft",
+     "prompt": "Mysterious cinematic exploration music, the observation theft in The First Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_convergence_chamb_158": {
+     "scene": "Defend the convergence chamber",
+     "type": "action",
+     "direction": "Defend the convergence chamber",
+     "prompt": "Driving hybrid orchestral combat music, defend the convergence chamber in The First Meridian, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_meridian_conductor_158": {
+     "scene": "The Meridian Conductor",
+     "type": "boss",
+     "direction": "The Meridian Conductor",
+     "prompt": "Epic cinematic boss battle music, the meridian conductor in The First Meridian, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "the_first_meridian_record_158": {
+     "scene": "The First Meridian record",
+     "type": "mystery",
+     "direction": "The First Meridian record",
+     "prompt": "Mysterious cinematic exploration music, the first meridian record in The First Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_seventh_observation_158": {
+     "scene": "The seventh observation",
+     "type": "mystery",
+     "direction": "The seventh observation",
+     "prompt": "Mysterious cinematic exploration music, the seventh observation in The First Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "what_the_network_concealed_158": {
+     "scene": "What the network concealed",
+     "type": "mystery",
+     "direction": "What the network concealed",
+     "prompt": "Mysterious cinematic exploration music, what the network concealed in The First Meridian, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
   "16": {
    "title": "The Second Boundary",
    "cues": {

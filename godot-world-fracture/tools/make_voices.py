@@ -65,6 +65,15 @@ CAST = {
     "MEDICAL OFFICER": (LT, 366, "plain"),
     "TECHNICIAN": (LT, 374, "plain"),
     "EMERGENCY BROADCAST": (LT, 412, "radio"),
+    # Missions 157-158 (Dec 26, conv-12)
+    "MERIDIAN INTELLIGENCE": ("en-gb-alan-low", None, "fracture"),
+    "MERIDIAN CONDUCTOR": ("en-gb-alan-low", None, "fracture"),
+    "THRESHOLD SENTINEL": ("en-gb-alan-low", None, "fracture"),
+    "IRENA": (LT, 103, "plain"),
+    "UNKNOWN CUSTODIAN": (LT, 192, "tv"),
+    "FOURTH RESEARCHER": (LT, 269, "tv"),
+    "RESEARCHER THREE": (LT, 388, "tv"),
+    "ANOTHER CUSTODIAN": (LT, 455, "tv"),
     # Missions 141-156 (Dec 26, conv-10/conv-11)
     "ALL SIX CUSTODIANS": (LT, 89, "plain"),
     "ANCIENT INSCRIPTION": ("en-gb-alan-low", None, "fracture"),

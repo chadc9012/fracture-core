@@ -3098,6 +3098,100 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 - **Direction (your script):** The first threshold
 - **Prompt:** Mysterious cinematic exploration music, the first threshold in The Origin Witness, glassy synth textures, low strings, slow, curious, loopable
 
+## Mission 157 — The First Threshold
+
+### the_place_nobody_returned_to_157 — The place nobody returned to
+- **File:** `godot-world-fracture/audio/score/m157/the_place_nobody_returned_to_157.ogg`
+- **Direction (your script):** The place nobody returned to
+- **Prompt:** Mysterious cinematic exploration music, the place nobody returned to in The First Threshold, glassy synth textures, low strings, slow, curious, loopable
+
+### establish_the_expedition_per_157 — Establish the expedition perimeter
+- **File:** `godot-world-fracture/audio/score/m157/establish_the_expedition_per_157.ogg`
+- **Direction (your script):** Establish the expedition perimeter
+- **Prompt:** Cinematic tension, establish the expedition perimeter in The First Threshold, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### recover_the_first_expedition_157 — Recover the first expedition records
+- **File:** `godot-world-fracture/audio/score/m157/recover_the_first_expedition_157.ogg`
+- **Direction (your script):** Recover the first expedition records
+- **Prompt:** Mysterious cinematic exploration music, recover the first expedition records in The First Threshold, glassy synth textures, low strings, slow, curious, loopable
+
+### rescue_the_expedition_surviv_157 — Rescue the expedition survivor
+- **File:** `godot-world-fracture/audio/score/m157/rescue_the_expedition_surviv_157.ogg`
+- **Direction (your script):** Rescue the expedition survivor
+- **Prompt:** Mysterious cinematic exploration music, rescue the expedition survivor in The First Threshold, glassy synth textures, low strings, slow, curious, loopable
+
+### stop_the_observation_cycle_157 — Stop the observation cycle
+- **File:** `godot-world-fracture/audio/score/m157/stop_the_observation_cycle_157.ogg`
+- **Direction (your script):** Stop the observation cycle
+- **Prompt:** Driving hybrid orchestral combat music, stop the observation cycle in The First Threshold, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### investigate_the_central_stru_157 — Investigate the central structure
+- **File:** `godot-world-fracture/audio/score/m157/investigate_the_central_stru_157.ogg`
+- **Direction (your script):** Investigate the central structure
+- **Prompt:** Mysterious cinematic exploration music, investigate the central structure in The First Threshold, glassy synth textures, low strings, slow, curious, loopable
+
+### the_threshold_sentinel_157 — The Threshold Sentinel
+- **File:** `godot-world-fracture/audio/score/m157/the_threshold_sentinel_157.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Threshold Sentinel
+- **Prompt:** Epic cinematic boss battle music, the threshold sentinel in The First Threshold, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_first_researchers_157 — The first researchers
+- **File:** `godot-world-fracture/audio/score/m157/the_first_researchers_157.ogg`
+- **Direction (your script):** The first researchers
+- **Prompt:** Mysterious cinematic exploration music, the first researchers in The First Threshold, glassy synth textures, low strings, slow, curious, loopable
+
+### the_first_meridian_157 — The First Meridian
+- **File:** `godot-world-fracture/audio/score/m157/the_first_meridian_157.ogg`
+- **Direction (your script):** The First Meridian
+- **Prompt:** Mysterious cinematic exploration music, the first meridian in The First Threshold, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 158 — The First Meridian
+
+### the_convergence_158 — The convergence
+- **File:** `godot-world-fracture/audio/score/m158/the_convergence_158.ogg`
+- **Direction (your script):** The convergence
+- **Prompt:** Mysterious cinematic exploration music, the convergence in The First Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+### follow_the_six_observation_p_158 — Follow the six observation paths
+- **File:** `godot-world-fracture/audio/score/m158/follow_the_six_observation_p_158.ogg`
+- **Direction (your script):** Follow the six observation paths
+- **Prompt:** Cinematic tension, follow the six observation paths in The First Meridian, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### the_missing_research_station_158 — The missing research station
+- **File:** `godot-world-fracture/audio/score/m158/the_missing_research_station_158.ogg`
+- **Direction (your script):** The missing research station
+- **Prompt:** Mysterious cinematic exploration music, the missing research station in The First Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+### the_observation_theft_158 — The observation theft
+- **File:** `godot-world-fracture/audio/score/m158/the_observation_theft_158.ogg`
+- **Direction (your script):** The observation theft
+- **Prompt:** Mysterious cinematic exploration music, the observation theft in The First Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_convergence_chamb_158 — Defend the convergence chamber
+- **File:** `godot-world-fracture/audio/score/m158/defend_the_convergence_chamb_158.ogg`
+- **Direction (your script):** Defend the convergence chamber
+- **Prompt:** Driving hybrid orchestral combat music, defend the convergence chamber in The First Meridian, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_meridian_conductor_158 — The Meridian Conductor
+- **File:** `godot-world-fracture/audio/score/m158/the_meridian_conductor_158.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Meridian Conductor
+- **Prompt:** Epic cinematic boss battle music, the meridian conductor in The First Meridian, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_first_meridian_record_158 — The First Meridian record
+- **File:** `godot-world-fracture/audio/score/m158/the_first_meridian_record_158.ogg`
+- **Direction (your script):** The First Meridian record
+- **Prompt:** Mysterious cinematic exploration music, the first meridian record in The First Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+### the_seventh_observation_158 — The seventh observation
+- **File:** `godot-world-fracture/audio/score/m158/the_seventh_observation_158.ogg`
+- **Direction (your script):** The seventh observation
+- **Prompt:** Mysterious cinematic exploration music, the seventh observation in The First Meridian, glassy synth textures, low strings, slow, curious, loopable
+
+### what_the_network_concealed_158 — What the network concealed
+- **File:** `godot-world-fracture/audio/score/m158/what_the_network_concealed_158.ogg`
+- **Direction (your script):** What the network concealed
+- **Prompt:** Mysterious cinematic exploration music, what the network concealed in The First Meridian, glassy synth textures, low strings, slow, curious, loopable
+
 ## Mission 16 — The Second Boundary
 
 ### final_warning — The Final Warning

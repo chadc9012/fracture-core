@@ -87626,6 +87626,1538 @@
 ""
 ]
 },
+"A157_001": {
+"speaker": "NOVA",
+"text": "First Threshold located. The structure measures approximately four kilometers across.",
+"dur": 5.68,
+"variants": [
+""
+]
+},
+"A157_002": {
+"speaker": "AREN",
+"text": "Look at the terrain. Everything outside the circle is consistent with the surrounding region.",
+"dur": 5.81,
+"variants": [
+""
+]
+},
+"A157_003": {
+"speaker": "SERA NAHL",
+"text": "And everything inside it looks like somewhere else.",
+"dur": 4.17,
+"variants": [
+""
+]
+},
+"A157_004": {
+"speaker": "VAEL",
+"text": "The original researchers described exactly this.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"A157_005": {
+"speaker": "THERON",
+"text": "How long has it remained this way?",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"A157_006": {
+"speaker": "NOVA",
+"text": "The oldest available records indicate that the anomaly has persisted since the first recorded arrival. Its current stability cannot be established.",
+"dur": 9.3,
+"variants": [
+""
+]
+},
+"A157_007": {
+"speaker": "PLAYER",
+"text": "Any sign of movement?",
+"dur": 1.82,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A157_008": {
+"speaker": "NOVA",
+"text": "Movement detected. Their identities are unknown.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A157_009": {
+"speaker": "PLAYER",
+"text": "Bring us down.",
+"dur": 1.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A157_010": {
+"speaker": "NOVA",
+"text": "These entities are responding to our presence, but their biological classification is uncertain.",
+"dur": 6.06,
+"variants": [
+""
+]
+},
+"A157_011": {
+"speaker": "AREN",
+"text": "Could they be the original researchers?",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"A157_012": {
+"speaker": "NOVA",
+"text": "No supporting evidence. I will not classify them as human or nonhuman without confirmation.",
+"dur": 6.21,
+"variants": [
+""
+]
+},
+"A157_013": {
+"speaker": "PLAYER",
+"text": "Then we contain them. We don't destroy anything we don't have to.",
+"dur": 4.14,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A157_014": {
+"speaker": "NOVA",
+"text": "Passive observation network active. No commands are being transmitted to the Threshold.",
+"dur": 5.36,
+"variants": [
+""
+]
+},
+"A157_015": {
+"speaker": "RESEARCHER",
+"text": "The structure appeared without an identifiable approach. We detected no impact, no construction activity, and no conventional entry point.",
+"dur": 8.6,
+"variants": [
+""
+]
+},
+"A157_016": {
+"speaker": "RESEARCHER",
+"text": "We attempted to observe the interior more closely. The instruments began recording two locations simultaneously. One was ours. The second was not present on any known map.",
+"dur": 10.44,
+"variants": [
+""
+]
+},
+"A157_017": {
+"speaker": "RESEARCHER",
+"text": "Stop the observation cycle. The surrounding terrain is changing. We cannot determine whether the structure is entering our world or our world is entering the structure.",
+"dur": 9.26,
+"variants": [
+""
+]
+},
+"A157_018": {
+"speaker": "SERA NAHL",
+"text": "They didn't know which direction the connection was moving.",
+"dur": 4.49,
+"variants": [
+""
+]
+},
+"A157_019": {
+"speaker": "VAEL",
+"text": "That explains the warning at the Gate. Do not open what was never closed.",
+"dur": 4.68,
+"variants": [
+""
+]
+},
+"A157_020": {
+"speaker": "THERON",
+"text": "Perhaps it wasn't a doorway in the conventional sense.",
+"dur": 3.76,
+"variants": [
+""
+]
+},
+"A157_021": {
+"speaker": "PLAYER",
+"text": "Find out what happened after the withdrawal.",
+"dur": 2.93,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A157_022": {
+"speaker": "PLAYER",
+"text": "Can you hear me?",
+"dur": 1.61,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A157_023": {
+"speaker": "UNKNOWN RESEARCHER",
+"text": "Yes. Don't cross the illuminated line.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"A157_024": {
+"speaker": "NOVA",
+"text": "Human life signs confirmed.",
+"dur": 2.01,
+"variants": [
+""
+]
+},
+"A157_025": {
+"speaker": "UNKNOWN RESEARCHER",
+"text": "My name is Dr. Irena Sol. I was part of the second investigation.",
+"dur": 5.02,
+"variants": [
+""
+]
+},
+"A157_026": {
+"speaker": "AREN",
+"text": "The second investigation? The records only mention the original expedition.",
+"dur": 5.32,
+"variants": [
+""
+]
+},
+"A157_027": {
+"speaker": "IRENA",
+"text": "Because the second investigation wasn't supposed to happen.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"A157_028": {
+"speaker": "VAEL",
+"text": "Who authorized it?",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"A157_029": {
+"speaker": "IRENA",
+"text": "I never received a complete identity. The authorization came through an independent research channel.",
+"dur": 5.98,
+"variants": [
+""
+]
+},
+"A157_030": {
+"speaker": "THERON",
+"text": "The continuation network?",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"A157_031": {
+"speaker": "IRENA",
+"text": "Possibly. But the signature was older than the continuation designation.",
+"dur": 4.1,
+"variants": [
+""
+]
+},
+"A157_032": {
+"speaker": "PLAYER",
+"text": "Can you get out?",
+"dur": 1.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A157_033": {
+"speaker": "IRENA",
+"text": "Yes. But if I lower this containment screen before the observation cycle stops, whatever is on the other side may follow me.",
+"dur": 7.09,
+"variants": [
+""
+]
+},
+"A157_034": {
+"speaker": "NOVA",
+"text": "These manifestations resemble entities recorded during previous missions.",
+"dur": 4.72,
+"variants": [
+""
+]
+},
+"A157_035": {
+"speaker": "PLAYER",
+"text": "Are they the originals?",
+"dur": 1.75,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A157_036": {
+"speaker": "NOVA",
+"text": "Negative. Their physical signatures are incomplete. They appear to be reproductions based on observed patterns.",
+"dur": 6.83,
+"variants": [
+""
+]
+},
+"A157_037": {
+"speaker": "VAEL",
+"text": "It remembers what it sees.",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A157_038": {
+"speaker": "IRENA",
+"text": "Not everything. Only the things it has been allowed to observe closely.",
+"dur": 4.06,
+"variants": [
+""
+]
+},
+"A157_039": {
+"speaker": "IRENA",
+"text": "Thank you. I thought I was the last person here.",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"A157_040": {
+"speaker": "PLAYER",
+"text": "You might not be. We found other movement in the valley.",
+"dur": 3.7,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A157_041": {
+"speaker": "IRENA",
+"text": "Then the first expedition may not be as lost as everyone believes.",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"A157_042": {
+"speaker": "NOVA",
+"text": "Energy signatures match the fragment recovered from the First Arrival Facility.",
+"dur": 4.74,
+"variants": [
+""
+]
+},
+"A157_043": {
+"speaker": "AREN",
+"text": "Then the six fragments came from here?",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"A157_044": {
+"speaker": "NOVA",
+"text": "The signatures are related. Their precise relationship remains unconfirmed.",
+"dur": 4.97,
+"variants": [
+""
+]
+},
+"A157_045": {
+"speaker": "IRENA",
+"text": "We found six similar structures during the original survey. Each responded differently when observed.",
+"dur": 5.79,
+"variants": [
+""
+]
+},
+"A157_046": {
+"speaker": "THERON",
+"text": "And they separated them?",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"A157_047": {
+"speaker": "IRENA",
+"text": "Eventually. But that wasn't the first response.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"A157_048": {
+"speaker": "PLAYER",
+"text": "What was?",
+"dur": 1.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A157_049": {
+"speaker": "IRENA",
+"text": "They tried to understand what the structures were remembering.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"A157_050": {
+"speaker": "NOVA",
+"text": "Warning. Passive observation has triggered an unsolicited response.",
+"dur": 4.31,
+"variants": [
+""
+]
+},
+"A157_051": {
+"speaker": "PLAYER",
+"text": "Everyone back.",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A157_052": {
+"speaker": "THRESHOLD SENTINEL",
+"text": "Observation has resumed.",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A157_053": {
+"speaker": "PLAYER",
+"text": "We didn't activate you.",
+"dur": 1.82,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A157_054": {
+"speaker": "THRESHOLD SENTINEL",
+"text": "Your presence is sufficient.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"A157_055": {
+"speaker": "VAEL",
+"text": "It responds to the act of being observed.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"A157_056": {
+"speaker": "NOVA",
+"text": "Do not assume intent. Its communication mechanism is unknown.",
+"dur": 4.36,
+"variants": [
+""
+]
+},
+"A157_057": {
+"speaker": "THRESHOLD SENTINEL",
+"text": "Why do you refuse the return?",
+"dur": 1.85,
+"variants": [
+""
+]
+},
+"A157_058": {
+"speaker": "PLAYER",
+"text": "Because we don't know what it means.",
+"dur": 2.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A157_059": {
+"speaker": "THRESHOLD SENTINEL",
+"text": "You seek the beginning.",
+"dur": 1.5,
+"variants": [
+""
+]
+},
+"A157_060": {
+"speaker": "PLAYER",
+"text": "We seek the truth.",
+"dur": 1.65,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A157_061": {
+"speaker": "NOVA",
+"text": "Sentinel contained. Central structure remains intact.",
+"dur": 3.8,
+"variants": [
+""
+]
+},
+"A157_062": {
+"speaker": "SERA NAHL",
+"text": "This place keeps changing.",
+"dur": 2.12,
+"variants": [
+""
+]
+},
+"A157_063": {
+"speaker": "NOVA",
+"text": "The transitions are occurring within a limited spatial field. The entire region is not changing.",
+"dur": 6.0,
+"variants": [
+""
+]
+},
+"A157_064": {
+"speaker": "IRENA",
+"text": "That's how it started the first time.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A157_065": {
+"speaker": "FIRST RESEARCHER",
+"text": "We have determined that the structures do not originate from this location. They appear to preserve observations of a place that exists independently of our own.",
+"dur": 9.61,
+"variants": [
+""
+]
+},
+"A157_066": {
+"speaker": "SECOND RESEARCHER",
+"text": "We cannot determine whether that place is distant, adjacent, or separated by a mechanism we do not understand.",
+"dur": 7.09,
+"variants": [
+""
+]
+},
+"A157_067": {
+"speaker": "THIRD RESEARCHER",
+"text": "Further interaction must stop until both populations agree on how to proceed.",
+"dur": 5.19,
+"variants": [
+""
+]
+},
+"A157_068": {
+"speaker": "FOURTH RESEARCHER",
+"text": "And if they cannot agree?",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"A157_069": {
+"speaker": "FIRST RESEARCHER",
+"text": "Then the disagreement must remain recorded.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"A157_070": {
+"speaker": "IRENA",
+"text": "That person wasn't in the original archive.",
+"dur": 2.8,
+"variants": [
+""
+]
+},
+"A157_071": {
+"speaker": "NOVA",
+"text": "The figure was present in the underlying recording but excluded from the official reconstruction.",
+"dur": 5.78,
+"variants": [
+""
+]
+},
+"A157_072": {
+"speaker": "PLAYER",
+"text": "Can you identify them?",
+"dur": 1.99,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A157_073": {
+"speaker": "NOVA",
+"text": "Facial reconstruction incomplete. I can recover their final statement.",
+"dur": 4.61,
+"variants": [
+""
+]
+},
+"A157_074": {
+"speaker": "UNKNOWN RESEARCHER",
+"text": "The structures are not remembering a place that disappeared. They are remembering a place that is still changing.",
+"dur": 6.23,
+"variants": [
+""
+]
+},
+"A157_075": {
+"speaker": "VAEL",
+"text": "If that's true, then the images inside the fragments aren't just historical records.",
+"dur": 5.42,
+"variants": [
+""
+]
+},
+"A157_076": {
+"speaker": "IRENA",
+"text": "They could be observations of something that still exists.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"A157_077": {
+"speaker": "NOVA",
+"text": "That possibility is consistent with the recovered evidence, but remains unconfirmed.",
+"dur": 5.34,
+"variants": [
+""
+]
+},
+"A157_078": {
+"speaker": "NOVA",
+"text": "New correlation identified. The First Threshold and the Shattered Origin are connected through a shared observation network.",
+"dur": 7.81,
+"variants": [
+""
+]
+},
+"A157_079": {
+"speaker": "PLAYER",
+"text": "Can you trace the network?",
+"dur": 1.86,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A157_080": {
+"speaker": "NOVA",
+"text": "Partially. Six observation paths converge on a single location.",
+"dur": 4.53,
+"variants": [
+""
+]
+},
+"A157_081": {
+"speaker": "THERON",
+"text": "Another central structure?",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"A157_082": {
+"speaker": "NOVA",
+"text": "Unknown. The surviving designation is **First Meridian**.",
+"dur": 6.06,
+"variants": [
+""
+]
+},
+"A157_083": {
+"speaker": "IRENA",
+"text": "I remember that name. It appeared in the second investigation's restricted records.",
+"dur": 5.19,
+"variants": [
+""
+]
+},
+"A157_084": {
+"speaker": "VAEL",
+"text": "What was it?",
+"dur": 1.16,
+"variants": [
+""
+]
+},
+"A157_085": {
+"speaker": "IRENA",
+"text": "We were never told. The authorization specifically prohibited us from attempting to reach it.",
+"dur": 5.27,
+"variants": [
+""
+]
+},
+"A157_086": {
+"speaker": "PLAYER",
+"text": "Who issued the prohibition?",
+"dur": 2.14,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A157_087": {
+"speaker": "IRENA",
+"text": "The same unidentified authority that restarted the investigation.",
+"dur": 4.42,
+"variants": [
+""
+]
+},
+"A157_088": {
+"speaker": "SERA NAHL",
+"text": "So they wanted the Threshold observed, but they didn't want anyone following the signal.",
+"dur": 7.07,
+"variants": [
+""
+]
+},
+"A157_089": {
+"speaker": "NOVA",
+"text": "One final transmission has been detected.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"A157_090": {
+"speaker": "PLAYER",
+"text": "Play it.",
+"dur": 0.99,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A157_091": {
+"speaker": "UNKNOWN VOICE",
+"text": "You have reached the first place we were seen.",
+"dur": 3.65,
+"variants": [
+""
+]
+},
+"A157_092": {
+"speaker": "UNKNOWN VOICE",
+"text": "But you have not yet found the first place we saw you.",
+"dur": 4.14,
+"variants": [
+""
+]
+},
+"A158_001": {
+"speaker": "NOVA",
+"text": "Depth: approximately three kilometers. All six observation paths remain active.",
+"dur": 5.44,
+"variants": [
+""
+]
+},
+"A158_002": {
+"speaker": "AREN",
+"text": "Those paths look like they were carved into the rock.",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"A158_003": {
+"speaker": "IRENA",
+"text": "They weren't. The original geological scans show that the surrounding material formed around them.",
+"dur": 5.42,
+"variants": [
+""
+]
+},
+"A158_004": {
+"speaker": "SERA NAHL",
+"text": "How long have they been here?",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"A158_005": {
+"speaker": "NOVA",
+"text": "Older than the earliest surviving First Threshold records.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"A158_006": {
+"speaker": "VAEL",
+"text": "Then the observation network was already in place before the first recorded arrival.",
+"dur": 5.53,
+"variants": [
+""
+]
+},
+"A158_007": {
+"speaker": "THERON",
+"text": "Which means we still don't know who established it.",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"A158_008": {
+"speaker": "NOVA",
+"text": "Movement detected below us.",
+"dur": 2.12,
+"variants": [
+""
+]
+},
+"A158_009": {
+"speaker": "PLAYER",
+"text": "Secure the landing platform. Nobody approaches the convergence point until we understand what we're looking at.",
+"dur": 7.07,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A158_010": {
+"speaker": "AREN",
+"text": "These creatures aren't behaving like the constructs we've encountered.",
+"dur": 4.31,
+"variants": [
+""
+]
+},
+"A158_011": {
+"speaker": "NOVA",
+"text": "Correct. Some appear to be native organisms altered by prolonged exposure to the observation paths.",
+"dur": 6.47,
+"variants": [
+""
+]
+},
+"A158_012": {
+"speaker": "PLAYER",
+"text": "Keep them away from the equipment. Don't assume every creature down here is hostile.",
+"dur": 5.13,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A158_013": {
+"speaker": "NOVA",
+"text": "All six paths remain independent. No forced synchronization detected.",
+"dur": 4.76,
+"variants": [
+""
+]
+},
+"A158_014": {
+"speaker": "IRENA",
+"text": "I recognize this equipment. This was part of our expedition.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"A158_015": {
+"speaker": "VAEL",
+"text": "You never mentioned a station beneath the Threshold.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"A158_016": {
+"speaker": "IRENA",
+"text": "I didn't know it existed. Our survey data showed empty rock here.",
+"dur": 4.14,
+"variants": [
+""
+]
+},
+"A158_017": {
+"speaker": "NOVA",
+"text": "The station was concealed through deliberate manipulation of the geological records.",
+"dur": 5.29,
+"variants": [
+""
+]
+},
+"A158_018": {
+"speaker": "RESEARCHER ONE",
+"text": "The six paths appear to transmit observations from separate locations. They do not transmit commands.",
+"dur": 6.3,
+"variants": [
+""
+]
+},
+"A158_019": {
+"speaker": "RESEARCHER TWO",
+"text": "Someone has installed a secondary system that intercepts those observations and classifies them before they reach the Meridian.",
+"dur": 6.9,
+"variants": [
+""
+]
+},
+"A158_020": {
+"speaker": "RESEARCHER THREE",
+"text": "We requested access to the original receiver. The request was denied. We have been instructed to continue collecting information without asking where it goes.",
+"dur": 9.46,
+"variants": [
+""
+]
+},
+"A158_021": {
+"speaker": "IRENA",
+"text": "That wasn't our research mandate.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"A158_022": {
+"speaker": "THERON",
+"text": "It was someone's mandate.",
+"dur": 2.27,
+"variants": [
+""
+]
+},
+"A158_023": {
+"speaker": "PLAYER",
+"text": "Can we find the secondary system?",
+"dur": 2.39,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A158_024": {
+"speaker": "NOVA",
+"text": "Yes. Its control equipment is beneath the central convergence.",
+"dur": 4.12,
+"variants": [
+""
+]
+},
+"A158_025": {
+"speaker": "NOVA",
+"text": "The original observation paths are not damaged. However, their information is being duplicated.",
+"dur": 6.15,
+"variants": [
+""
+]
+},
+"A158_026": {
+"speaker": "VAEL",
+"text": "Someone has been watching everything the paths record.",
+"dur": 3.53,
+"variants": [
+""
+]
+},
+"A158_027": {
+"speaker": "AREN",
+"text": "Can we tell how long?",
+"dur": 2.12,
+"variants": [
+""
+]
+},
+"A158_028": {
+"speaker": "NOVA",
+"text": "The secondary system contains several generations of modified equipment. The earliest unauthorized connection predates the second investigation.",
+"dur": 9.6,
+"variants": [
+""
+]
+},
+"A158_029": {
+"speaker": "PLAYER",
+"text": "Disconnect it.",
+"dur": 1.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A158_030": {
+"speaker": "NOVA",
+"text": "Doing so immediately could destroy evidence of where the information was sent. I recommend preserving the records first.",
+"dur": 7.38,
+"variants": [
+""
+]
+},
+"A158_031": {
+"speaker": "PLAYER",
+"text": "Preserve them. Then isolate the connection.",
+"dur": 3.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A158_032": {
+"speaker": "UNKNOWN TRANSMISSION",
+"text": "Observation privileges have been revoked.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"A158_033": {
+"speaker": "NOVA",
+"text": "Unauthorized command rejected.",
+"dur": 2.12,
+"variants": [
+""
+]
+},
+"A158_034": {
+"speaker": "UNKNOWN TRANSMISSION",
+"text": "You are exceeding the permitted scope.",
+"dur": 2.01,
+"variants": [
+""
+]
+},
+"A158_035": {
+"speaker": "PLAYER",
+"text": "Who gave you the authority to decide that?",
+"dur": 2.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A158_036": {
+"speaker": "SERA NAHL",
+"text": "They're attacking the evidence again.",
+"dur": 2.42,
+"variants": [
+""
+]
+},
+"A158_037": {
+"speaker": "THERON",
+"text": "Every time we find an original record, the network tries to replace it.",
+"dur": 4.72,
+"variants": [
+""
+]
+},
+"A158_038": {
+"speaker": "VAEL",
+"text": "Because its authority depends on people accepting its version of events.",
+"dur": 4.78,
+"variants": [
+""
+]
+},
+"A158_039": {
+"speaker": "NOVA",
+"text": "Interception equipment isolated. Original observation paths remain functional.",
+"dur": 5.36,
+"variants": [
+""
+]
+},
+"A158_040": {
+"speaker": "NOVA",
+"text": "The original receiver is directly below us.",
+"dur": 3.05,
+"variants": [
+""
+]
+},
+"A158_041": {
+"speaker": "MERIDIAN CONDUCTOR",
+"text": "Six observations received. Classification pending.",
+"dur": 3.36,
+"variants": [
+""
+]
+},
+"A158_042": {
+"speaker": "PLAYER",
+"text": "We're not here to change the observations.",
+"dur": 2.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A158_043": {
+"speaker": "MERIDIAN CONDUCTOR",
+"text": "Independent interpretation prohibited.",
+"dur": 2.63,
+"variants": [
+""
+]
+},
+"A158_044": {
+"speaker": "VAEL",
+"text": "That isn't your original instruction.",
+"dur": 2.74,
+"variants": [
+""
+]
+},
+"A158_045": {
+"speaker": "MERIDIAN CONDUCTOR",
+"text": "Instruction accepted.",
+"dur": 1.68,
+"variants": [
+""
+]
+},
+"A158_046": {
+"speaker": "MERIDIAN CONDUCTOR",
+"text": "Observation may continue.",
+"dur": 2.02,
+"variants": [
+""
+]
+},
+"A158_047": {
+"speaker": "PLAYER",
+"text": "Without interference.",
+"dur": 1.67,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A158_048": {
+"speaker": "MERIDIAN CONDUCTOR",
+"text": "Independent classification restored.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"A158_049": {
+"speaker": "NOVA",
+"text": "Original receiver secured. External interception system disconnected.",
+"dur": 4.8,
+"variants": [
+""
+]
+},
+"A158_050": {
+"speaker": "NOVA",
+"text": "The Conductor is not inventing information. The external system is removing observations that contradict its conclusions.",
+"dur": 8.24,
+"variants": [
+""
+]
+},
+"A158_051": {
+"speaker": "AREN",
+"text": "Which means the original receiver has been collecting evidence that the continuation network doesn't want preserved.",
+"dur": 6.79,
+"variants": [
+""
+]
+},
+"A158_052": {
+"speaker": "NOVA",
+"text": "These records contain environmental changes, structural movement, and repeated spatial events associated with the fragments.",
+"dur": 8.13,
+"variants": [
+""
+]
+},
+"A158_053": {
+"speaker": "IRENA",
+"text": "Can you tell whether the place they show still exists?",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"A158_054": {
+"speaker": "NOVA",
+"text": "The observations span multiple historical periods. The environment changes between records, but the evidence does not establish its current physical location.",
+"dur": 10.2,
+"variants": [
+""
+]
+},
+"A158_055": {
+"speaker": "THERON",
+"text": "Then why preserve the observations?",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"A158_056": {
+"speaker": "MERIDIAN INTELLIGENCE",
+"text": "Because the observed structure was divided before its condition could be independently verified.",
+"dur": 5.65,
+"variants": [
+""
+]
+},
+"A158_057": {
+"speaker": "PLAYER",
+"text": "Who divided it?",
+"dur": 1.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A158_058": {
+"speaker": "MERIDIAN INTELLIGENCE",
+"text": "Six custodians accepted responsibility for six separate components.",
+"dur": 4.53,
+"variants": [
+""
+]
+},
+"A158_059": {
+"speaker": "VAEL",
+"text": "Was that before our original separation?",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"A158_060": {
+"speaker": "MERIDIAN INTELLIGENCE",
+"text": "Yes.",
+"dur": 1.01,
+"variants": [
+""
+]
+},
+"A158_061": {
+"speaker": "THERON",
+"text": "Then the six custodians were not the first people to hold that responsibility.",
+"dur": 5.21,
+"variants": [
+""
+]
+},
+"A158_062": {
+"speaker": "MERIDIAN INTELLIGENCE",
+"text": "Correct. Your agreement inherited an earlier preservation arrangement.",
+"dur": 4.5,
+"variants": [
+""
+]
+},
+"A158_063": {
+"speaker": "AREN",
+"text": "What happened to the original custodians?",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"A158_064": {
+"speaker": "MERIDIAN INTELLIGENCE",
+"text": "Their identities remain protected. Their final destination is not established by this archive.",
+"dur": 5.49,
+"variants": [
+""
+]
+},
+"A158_065": {
+"speaker": "PLAYER",
+"text": "Who authorized the secondary interception system?",
+"dur": 3.21,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A158_066": {
+"speaker": "MERIDIAN INTELLIGENCE",
+"text": "No valid authorization exists within the original observation mandate.",
+"dur": 4.6,
+"variants": [
+""
+]
+},
+"A158_067": {
+"speaker": "NOVA",
+"text": "An additional observation channel exists. It was not connected to the external interception system.",
+"dur": 6.23,
+"variants": [
+""
+]
+},
+"A158_068": {
+"speaker": "SERA NAHL",
+"text": "Another witness?",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"A158_069": {
+"speaker": "NOVA",
+"text": "Possibly. This channel did not observe the fragments themselves. It observed the people who interacted with them.",
+"dur": 6.68,
+"variants": [
+""
+]
+},
+"A158_070": {
+"speaker": "VAEL",
+"text": "Why?",
+"dur": 0.84,
+"variants": [
+""
+]
+},
+"A158_071": {
+"speaker": "MERIDIAN INTELLIGENCE",
+"text": "To determine whether those responsible for preservation understood what they were preserving.",
+"dur": 4.66,
+"variants": [
+""
+]
+},
+"A158_072": {
+"speaker": "THERON",
+"text": "And did they?",
+"dur": 1.19,
+"variants": [
+""
+]
+},
+"A158_073": {
+"speaker": "MERIDIAN INTELLIGENCE",
+"text": "Some did. Others accepted responsibility without sufficient knowledge.",
+"dur": 4.15,
+"variants": [
+""
+]
+},
+"A158_074": {
+"speaker": "PLAYER",
+"text": "Can you show us the first observation?",
+"dur": 2.65,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A158_075": {
+"speaker": "UNKNOWN CUSTODIAN",
+"text": "We cannot preserve what we refuse to understand.",
+"dur": 3.63,
+"variants": [
+""
+]
+},
+"A158_076": {
+"speaker": "ANOTHER CUSTODIAN",
+"text": "Understanding it may require contact.",
+"dur": 3.31,
+"variants": [
+""
+]
+},
+"A158_077": {
+"speaker": "UNKNOWN CUSTODIAN",
+"text": "Then contact must be a choice, not an instruction.",
+"dur": 3.72,
+"variants": [
+""
+]
+},
+"A158_078": {
+"speaker": "NOVA",
+"text": "The recording is incomplete. Its original storage location is designated **The Seventh Horizon**.",
+"dur": 9.03,
+"variants": [
+""
+]
+},
+"A158_079": {
+"speaker": "IRENA",
+"text": "The second investigation wasn't just studying the Threshold. Someone was collecting every observation and deciding which conclusions people were allowed to reach.",
+"dur": 9.05,
+"variants": [
+""
+]
+},
+"A158_080": {
+"speaker": "VAEL",
+"text": "The continuation network was doing the same thing with the separation agreement.",
+"dur": 5.08,
+"variants": [
+""
+]
+},
+"A158_081": {
+"speaker": "THERON",
+"text": "Different systems. Same method.",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"A158_082": {
+"speaker": "PLAYER",
+"text": "Can we prove they're connected?",
+"dur": 2.1,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A158_083": {
+"speaker": "NOVA",
+"text": "Their authorization patterns share structural similarities, but I cannot establish that they were created or controlled by the same entity.",
+"dur": 8.41,
+"variants": [
+""
+]
+},
+"A158_084": {
+"speaker": "AREN",
+"text": "Then we're still missing the person behind it.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"A158_085": {
+"speaker": "SERA NAHL",
+"text": "And the place the fragments are observing.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"A158_086": {
+"speaker": "NOVA",
+"text": "One additional record has been recovered. It was deliberately excluded from the six-fragment archive.",
+"dur": 6.32,
+"variants": [
+""
+]
+},
+"A158_087": {
+"speaker": "PLAYER",
+"text": "What does it say?",
+"dur": 1.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A158_088": {
+"speaker": "NOVA",
+"text": "It identifies the original purpose of the First Meridian.",
+"dur": 3.84,
+"variants": [
+""
+]
+},
+"A158_089": {
+"speaker": "MERIDIAN INTELLIGENCE",
+"text": "The First Meridian was not built to locate the divided structure.",
+"dur": 3.95,
+"variants": [
+""
+]
+},
+"A158_090": {
+"speaker": "MERIDIAN INTELLIGENCE",
+"text": "It was built to determine whether the divided structure could locate us.",
+"dur": 4.03,
+"variants": [
+""
+]
+},
+"A158_091": {
+"speaker": "THERON",
+"text": "Then the observation went both ways.",
+"dur": 3.12,
+"variants": [
+""
+]
+},
+"A158_092": {
+"speaker": "NOVA",
+"text": "That remains a possibility. It is not yet proven.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
 "SC01_001": {
 "speaker": "NOVA",
 "text": "A child has been asking every soldier in Haven-01 for the person who lifted the bus.",
@@ -128442,6 +129974,184 @@
 "NOVA|Unknown. The reference contains no coordinates.": "A156_078",
 "UNKNOWN VOICE|You have found the beginning of the record.": "A156_079",
 "UNKNOWN VOICE|Not the beginning of us.": "A156_080",
+"NOVA|First Threshold located. The structure measures approximately four kilometers across.": "A157_001",
+"AREN|Look at the terrain. Everything outside the circle is consistent with the surrounding region.": "A157_002",
+"SERA NAHL|And everything inside it looks like somewhere else.": "A157_003",
+"VAEL|The original researchers described exactly this.": "A157_004",
+"THERON|How long has it remained this way?": "A157_005",
+"NOVA|The oldest available records indicate that the anomaly has persisted since the first recorded arrival. Its current stability cannot be established.": "A157_006",
+"PLAYER|Any sign of movement?": "A157_007",
+"NOVA|Movement detected. Their identities are unknown.": "A157_008",
+"PLAYER|Bring us down.": "A157_009",
+"NOVA|These entities are responding to our presence, but their biological classification is uncertain.": "A157_010",
+"AREN|Could they be the original researchers?": "A157_011",
+"NOVA|No supporting evidence. I will not classify them as human or nonhuman without confirmation.": "A157_012",
+"PLAYER|Then we contain them. We don't destroy anything we don't have to.": "A157_013",
+"NOVA|Passive observation network active. No commands are being transmitted to the Threshold.": "A157_014",
+"RESEARCHER|The structure appeared without an identifiable approach. We detected no impact, no construction activity, and no conventional entry point.": "A157_015",
+"RESEARCHER|We attempted to observe the interior more closely. The instruments began recording two locations simultaneously. One was ours. The second was not present on any known map.": "A157_016",
+"RESEARCHER|Stop the observation cycle. The surrounding terrain is changing. We cannot determine whether the structure is entering our world or our world is entering the structure.": "A157_017",
+"SERA NAHL|They didn't know which direction the connection was moving.": "A157_018",
+"VAEL|That explains the warning at the Gate. Do not open what was never closed.": "A157_019",
+"THERON|Perhaps it wasn't a doorway in the conventional sense.": "A157_020",
+"PLAYER|Find out what happened after the withdrawal.": "A157_021",
+"PLAYER|Can you hear me?": "A157_022",
+"UNKNOWN RESEARCHER|Yes. Don't cross the illuminated line.": "A157_023",
+"NOVA|Human life signs confirmed.": "A157_024",
+"UNKNOWN RESEARCHER|My name is Dr. Irena Sol. I was part of the second investigation.": "A157_025",
+"AREN|The second investigation? The records only mention the original expedition.": "A157_026",
+"IRENA|Because the second investigation wasn't supposed to happen.": "A157_027",
+"VAEL|Who authorized it?": "A157_028",
+"IRENA|I never received a complete identity. The authorization came through an independent research channel.": "A157_029",
+"THERON|The continuation network?": "A157_030",
+"IRENA|Possibly. But the signature was older than the continuation designation.": "A157_031",
+"PLAYER|Can you get out?": "A157_032",
+"IRENA|Yes. But if I lower this containment screen before the observation cycle stops, whatever is on the other side may follow me.": "A157_033",
+"NOVA|These manifestations resemble entities recorded during previous missions.": "A157_034",
+"PLAYER|Are they the originals?": "A157_035",
+"NOVA|Negative. Their physical signatures are incomplete. They appear to be reproductions based on observed patterns.": "A157_036",
+"VAEL|It remembers what it sees.": "A157_037",
+"IRENA|Not everything. Only the things it has been allowed to observe closely.": "A157_038",
+"IRENA|Thank you. I thought I was the last person here.": "A157_039",
+"PLAYER|You might not be. We found other movement in the valley.": "A157_040",
+"IRENA|Then the first expedition may not be as lost as everyone believes.": "A157_041",
+"NOVA|Energy signatures match the fragment recovered from the First Arrival Facility.": "A157_042",
+"AREN|Then the six fragments came from here?": "A157_043",
+"NOVA|The signatures are related. Their precise relationship remains unconfirmed.": "A157_044",
+"IRENA|We found six similar structures during the original survey. Each responded differently when observed.": "A157_045",
+"THERON|And they separated them?": "A157_046",
+"IRENA|Eventually. But that wasn't the first response.": "A157_047",
+"PLAYER|What was?": "A157_048",
+"IRENA|They tried to understand what the structures were remembering.": "A157_049",
+"NOVA|Warning. Passive observation has triggered an unsolicited response.": "A157_050",
+"PLAYER|Everyone back.": "A157_051",
+"THRESHOLD SENTINEL|Observation has resumed.": "A157_052",
+"PLAYER|We didn't activate you.": "A157_053",
+"THRESHOLD SENTINEL|Your presence is sufficient.": "A157_054",
+"VAEL|It responds to the act of being observed.": "A157_055",
+"NOVA|Do not assume intent. Its communication mechanism is unknown.": "A157_056",
+"THRESHOLD SENTINEL|Why do you refuse the return?": "A157_057",
+"PLAYER|Because we don't know what it means.": "A157_058",
+"THRESHOLD SENTINEL|You seek the beginning.": "A157_059",
+"PLAYER|We seek the truth.": "A157_060",
+"NOVA|Sentinel contained. Central structure remains intact.": "A157_061",
+"SERA NAHL|This place keeps changing.": "A157_062",
+"NOVA|The transitions are occurring within a limited spatial field. The entire region is not changing.": "A157_063",
+"IRENA|That's how it started the first time.": "A157_064",
+"FIRST RESEARCHER|We have determined that the structures do not originate from this location. They appear to preserve observations of a place that exists independently of our own.": "A157_065",
+"SECOND RESEARCHER|We cannot determine whether that place is distant, adjacent, or separated by a mechanism we do not understand.": "A157_066",
+"THIRD RESEARCHER|Further interaction must stop until both populations agree on how to proceed.": "A157_067",
+"FOURTH RESEARCHER|And if they cannot agree?": "A157_068",
+"FIRST RESEARCHER|Then the disagreement must remain recorded.": "A157_069",
+"IRENA|That person wasn't in the original archive.": "A157_070",
+"NOVA|The figure was present in the underlying recording but excluded from the official reconstruction.": "A157_071",
+"NOVA|Facial reconstruction incomplete. I can recover their final statement.": "A157_073",
+"UNKNOWN RESEARCHER|The structures are not remembering a place that disappeared. They are remembering a place that is still changing.": "A157_074",
+"VAEL|If that's true, then the images inside the fragments aren't just historical records.": "A157_075",
+"IRENA|They could be observations of something that still exists.": "A157_076",
+"NOVA|That possibility is consistent with the recovered evidence, but remains unconfirmed.": "A157_077",
+"NOVA|New correlation identified. The First Threshold and the Shattered Origin are connected through a shared observation network.": "A157_078",
+"PLAYER|Can you trace the network?": "A157_079",
+"NOVA|Partially. Six observation paths converge on a single location.": "A157_080",
+"THERON|Another central structure?": "A157_081",
+"NOVA|Unknown. The surviving designation is **First Meridian**.": "A157_082",
+"IRENA|I remember that name. It appeared in the second investigation's restricted records.": "A157_083",
+"VAEL|What was it?": "A157_084",
+"IRENA|We were never told. The authorization specifically prohibited us from attempting to reach it.": "A157_085",
+"PLAYER|Who issued the prohibition?": "A157_086",
+"IRENA|The same unidentified authority that restarted the investigation.": "A157_087",
+"SERA NAHL|So they wanted the Threshold observed, but they didn't want anyone following the signal.": "A157_088",
+"UNKNOWN VOICE|You have reached the first place we were seen.": "A157_091",
+"UNKNOWN VOICE|But you have not yet found the first place we saw you.": "A157_092",
+"NOVA|Depth: approximately three kilometers. All six observation paths remain active.": "A158_001",
+"AREN|Those paths look like they were carved into the rock.": "A158_002",
+"IRENA|They weren't. The original geological scans show that the surrounding material formed around them.": "A158_003",
+"SERA NAHL|How long have they been here?": "A158_004",
+"NOVA|Older than the earliest surviving First Threshold records.": "A158_005",
+"VAEL|Then the observation network was already in place before the first recorded arrival.": "A158_006",
+"THERON|Which means we still don't know who established it.": "A158_007",
+"NOVA|Movement detected below us.": "A158_008",
+"PLAYER|Secure the landing platform. Nobody approaches the convergence point until we understand what we're looking at.": "A158_009",
+"AREN|These creatures aren't behaving like the constructs we've encountered.": "A158_010",
+"NOVA|Correct. Some appear to be native organisms altered by prolonged exposure to the observation paths.": "A158_011",
+"PLAYER|Keep them away from the equipment. Don't assume every creature down here is hostile.": "A158_012",
+"NOVA|All six paths remain independent. No forced synchronization detected.": "A158_013",
+"IRENA|I recognize this equipment. This was part of our expedition.": "A158_014",
+"VAEL|You never mentioned a station beneath the Threshold.": "A158_015",
+"IRENA|I didn't know it existed. Our survey data showed empty rock here.": "A158_016",
+"NOVA|The station was concealed through deliberate manipulation of the geological records.": "A158_017",
+"RESEARCHER ONE|The six paths appear to transmit observations from separate locations. They do not transmit commands.": "A158_018",
+"RESEARCHER TWO|Someone has installed a secondary system that intercepts those observations and classifies them before they reach the Meridian.": "A158_019",
+"RESEARCHER THREE|We requested access to the original receiver. The request was denied. We have been instructed to continue collecting information without asking where it goes.": "A158_020",
+"IRENA|That wasn't our research mandate.": "A158_021",
+"THERON|It was someone's mandate.": "A158_022",
+"PLAYER|Can we find the secondary system?": "A158_023",
+"NOVA|Yes. Its control equipment is beneath the central convergence.": "A158_024",
+"NOVA|The original observation paths are not damaged. However, their information is being duplicated.": "A158_025",
+"VAEL|Someone has been watching everything the paths record.": "A158_026",
+"AREN|Can we tell how long?": "A158_027",
+"NOVA|The secondary system contains several generations of modified equipment. The earliest unauthorized connection predates the second investigation.": "A158_028",
+"NOVA|Doing so immediately could destroy evidence of where the information was sent. I recommend preserving the records first.": "A158_030",
+"PLAYER|Preserve them. Then isolate the connection.": "A158_031",
+"UNKNOWN TRANSMISSION|Observation privileges have been revoked.": "A158_032",
+"NOVA|Unauthorized command rejected.": "A158_033",
+"UNKNOWN TRANSMISSION|You are exceeding the permitted scope.": "A158_034",
+"PLAYER|Who gave you the authority to decide that?": "A158_035",
+"SERA NAHL|They're attacking the evidence again.": "A158_036",
+"THERON|Every time we find an original record, the network tries to replace it.": "A158_037",
+"VAEL|Because its authority depends on people accepting its version of events.": "A158_038",
+"NOVA|Interception equipment isolated. Original observation paths remain functional.": "A158_039",
+"NOVA|The original receiver is directly below us.": "A158_040",
+"MERIDIAN CONDUCTOR|Six observations received. Classification pending.": "A158_041",
+"PLAYER|We're not here to change the observations.": "A158_042",
+"MERIDIAN CONDUCTOR|Independent interpretation prohibited.": "A158_043",
+"VAEL|That isn't your original instruction.": "A158_044",
+"MERIDIAN CONDUCTOR|Instruction accepted.": "A158_045",
+"MERIDIAN CONDUCTOR|Observation may continue.": "A158_046",
+"PLAYER|Without interference.": "A158_047",
+"MERIDIAN CONDUCTOR|Independent classification restored.": "A158_048",
+"NOVA|Original receiver secured. External interception system disconnected.": "A158_049",
+"NOVA|The Conductor is not inventing information. The external system is removing observations that contradict its conclusions.": "A158_050",
+"AREN|Which means the original receiver has been collecting evidence that the continuation network doesn't want preserved.": "A158_051",
+"NOVA|These records contain environmental changes, structural movement, and repeated spatial events associated with the fragments.": "A158_052",
+"IRENA|Can you tell whether the place they show still exists?": "A158_053",
+"NOVA|The observations span multiple historical periods. The environment changes between records, but the evidence does not establish its current physical location.": "A158_054",
+"THERON|Then why preserve the observations?": "A158_055",
+"MERIDIAN INTELLIGENCE|Because the observed structure was divided before its condition could be independently verified.": "A158_056",
+"MERIDIAN INTELLIGENCE|Six custodians accepted responsibility for six separate components.": "A158_058",
+"VAEL|Was that before our original separation?": "A158_059",
+"MERIDIAN INTELLIGENCE|Yes.": "A158_060",
+"THERON|Then the six custodians were not the first people to hold that responsibility.": "A158_061",
+"MERIDIAN INTELLIGENCE|Correct. Your agreement inherited an earlier preservation arrangement.": "A158_062",
+"AREN|What happened to the original custodians?": "A158_063",
+"MERIDIAN INTELLIGENCE|Their identities remain protected. Their final destination is not established by this archive.": "A158_064",
+"PLAYER|Who authorized the secondary interception system?": "A158_065",
+"MERIDIAN INTELLIGENCE|No valid authorization exists within the original observation mandate.": "A158_066",
+"NOVA|An additional observation channel exists. It was not connected to the external interception system.": "A158_067",
+"SERA NAHL|Another witness?": "A158_068",
+"NOVA|Possibly. This channel did not observe the fragments themselves. It observed the people who interacted with them.": "A158_069",
+"VAEL|Why?": "A158_070",
+"MERIDIAN INTELLIGENCE|To determine whether those responsible for preservation understood what they were preserving.": "A158_071",
+"THERON|And did they?": "A158_072",
+"MERIDIAN INTELLIGENCE|Some did. Others accepted responsibility without sufficient knowledge.": "A158_073",
+"PLAYER|Can you show us the first observation?": "A158_074",
+"UNKNOWN CUSTODIAN|We cannot preserve what we refuse to understand.": "A158_075",
+"ANOTHER CUSTODIAN|Understanding it may require contact.": "A158_076",
+"UNKNOWN CUSTODIAN|Then contact must be a choice, not an instruction.": "A158_077",
+"NOVA|The recording is incomplete. Its original storage location is designated **The Seventh Horizon**.": "A158_078",
+"IRENA|The second investigation wasn't just studying the Threshold. Someone was collecting every observation and deciding which conclusions people were allowed to reach.": "A158_079",
+"VAEL|The continuation network was doing the same thing with the separation agreement.": "A158_080",
+"THERON|Different systems. Same method.": "A158_081",
+"PLAYER|Can we prove they're connected?": "A158_082",
+"NOVA|Their authorization patterns share structural similarities, but I cannot establish that they were created or controlled by the same entity.": "A158_083",
+"AREN|Then we're still missing the person behind it.": "A158_084",
+"SERA NAHL|And the place the fragments are observing.": "A158_085",
+"NOVA|One additional record has been recovered. It was deliberately excluded from the six-fragment archive.": "A158_086",
+"NOVA|It identifies the original purpose of the First Meridian.": "A158_088",
+"MERIDIAN INTELLIGENCE|The First Meridian was not built to locate the divided structure.": "A158_089",
+"MERIDIAN INTELLIGENCE|It was built to determine whether the divided structure could locate us.": "A158_090",
+"THERON|Then the observation went both ways.": "A158_091",
+"NOVA|That remains a possibility. It is not yet proven.": "A158_092",
 "NOVA|A child has been asking every soldier in Haven-01 for the person who lifted the bus.": "SC01_001",
 "PLAYER|Daniel.": "SC01_002",
 "DANIEL|You came! I drew you. That's you, and that's the bus, and that's the monster. The monster's smaller than it was because you won.": "SC01_003",
