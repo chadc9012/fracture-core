@@ -222,6 +222,7 @@ func _graphics_tab() -> void:
 	var rows := _page("GRAPHICS")
 	_row(rows, "Quality", _choice("graphics", ["auto", "low", "medium", "high"]))
 	_row(rows, "Resolution", _check("full_res", "Full resolution (every pixel of the screen)"))
+	_row(rows, "Render at least", _choice("render_res", ["auto", "1080p", "1440p", "4k"], ["Auto", "1080p", "1440p", "4K (next scene)"]))
 	_row(rows, "Textures", _check("hd_textures", "HD textures (4K weapons)"))
 	_row(rows, "Street shading", _check("street_shading", "Extra shade where things meet, a colour grade"))
 	_row(rows, "Cinematic effects", _check("cinematic", "Sun rays, lens flare, heat haze, motion blur, soft distance"))

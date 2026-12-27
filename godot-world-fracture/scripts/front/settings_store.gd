@@ -3,7 +3,7 @@ extends RefCounted
 ## "auto" to the device (phone → medium); scripts/phone.gd and the views read it. Keep every option here, not in a view.
 
 const PATH := "user://settings.json"
-const DEFAULTS := { "graphics": "auto", "sensitivity": 1.0, "invert_look": false, "master": 0.8, "music": 0.7, "sfx": 0.9, "voices": 1.0, "simple_hud": true, "radio": "", "perf_readout": false, "gore": "reduced", "orientation": "auto", "full_res": false, "hd_textures": false, "street_shading": false, "cinematic": true, "first_person": false, "weather": "live", "language": "strong", "aim_assist": "standard", "colorblind": "off", "subtitles": true, "subtitle_size": "normal", "gps_voice": true }
+const DEFAULTS := { "graphics": "auto", "sensitivity": 1.0, "invert_look": false, "master": 0.8, "music": 0.7, "sfx": 0.9, "voices": 1.0, "simple_hud": true, "radio": "", "perf_readout": false, "gore": "reduced", "orientation": "auto", "full_res": false, "hd_textures": false, "street_shading": false, "cinematic": true, "first_person": false, "weather": "live", "language": "strong", "aim_assist": "standard", "colorblind": "off", "subtitles": true, "subtitle_size": "normal", "gps_voice": true, "render_res": "auto" }
 const TIERS := ["low", "medium", "high"]
 
 static var _cache: Dictionary = {}
@@ -44,6 +44,11 @@ static func tier() -> String:
 
 ## FULL RESOLUTION (owner, Nov 23: "push it as far as it will go"): the 3D scene drawn at every pixel of the screen
 ## instead of the tier's render scale (phones: 85 % upscaled), with sharper texture sampling. Costs frame rate and battery.
+## RENDER RESOLUTION floor for the 3D image (res_rules.gd): auto / 1080p / 1440p / 4k
+static func render_res() -> String:
+	var v := String(get_value("render_res"))
+	return v if v in ["auto", "1080p", "1440p", "4k"] else "auto"
+
 static func full_res() -> bool:
 	return bool(get_value("full_res"))
 

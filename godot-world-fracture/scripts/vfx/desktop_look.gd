@@ -104,6 +104,7 @@ func _light_viewport(vp: Viewport) -> void:
 	vp.use_taa = false   # FSR 2 does its own temporal anti-aliasing
 	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2
 	vp.scaling_3d_scale = 0.7
+	(load("res://scripts/phone.gd") as GDScript).apply_res(vp)     # unless the owner asked for a resolution floor (front/res_rules.gd)
 	light_viewports += 1
 
 var light_viewports := 0

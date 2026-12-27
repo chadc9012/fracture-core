@@ -8,6 +8,7 @@ static func on_phone() -> bool:
 	return OS.has_feature("mobile") or OS.get_name() in ["Android", "iOS"]
 
 const Settings := preload("res://scripts/front/settings_store.gd")
+const ResRules := preload("res://scripts/front/res_rules.gd")
 
 ## the graphics tier in force: the player's setting, or by device (settings_store.gd)
 static func tier() -> String:
@@ -91,6 +92,24 @@ static func fit_viewport(vp: SubViewport) -> void:
 		vp.scaling_3d_scale = 1.0
 		vp.texture_mipmap_bias = -0.35
 		vp.anisotropic_filtering_level = Viewport.ANISOTROPY_16X
+	apply_res(vp)
+
+## the owner's RENDER RESOLUTION floor (front/res_rules.gd) on top of whatever the tier chose: at least 1080p / 1440p / 4K on the
+## 3D image's short side; "auto" changes nothing. Above 1x the engine supersamples (bilinear: FSR cannot draw bigger than the screen).
+static func apply_res(vp: Viewport) -> void:
+	var sc: float = ResRules.scale(Settings.render_res(), _short_side())
+	if sc <= 0.0:
+		if vp.scaling_3d_scale > 1.0:        # back to Auto after a supersampling floor: undo it
+			vp.scaling_3d_scale = 1.0
+		return
+	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+	vp.scaling_3d_scale = sc
+
+static func _short_side() -> int:
+	var w := DisplayServer.window_get_size()
+	if w.x <= 0 or w.y <= 0:                  # no real window (headless): the project's design size
+		w = Vector2i(int(ProjectSettings.get_setting("display/window/size/viewport_width", 540)), int(ProjectSettings.get_setting("display/window/size/viewport_height", 1170)))
+	return mini(w.x, w.y)
 
 ## the model to load for `path`: its 4K version under res://models/hd/ when HD TEXTURES is on and one exists
 static func model_path(path: String) -> String:

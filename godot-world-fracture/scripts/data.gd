@@ -87,6 +87,7 @@ static func tune_viewport(vp: SubViewport) -> void:
 		vp.scaling_3d_scale = 0.8
 	else:
 		vp.msaa_3d = Viewport.MSAA_4X
+	(load("res://scripts/phone.gd") as GDScript).apply_res(vp)     # the owner's render-resolution floor (front/res_rules.gd)
 
 ## Screen-space and volumetric effects only where the renderer has them (on Mobile they are skipped with a warning each)
 static func pc_effects(env: Environment, ssr := true, ssao := true, ssil := true, fog := true) -> void:
