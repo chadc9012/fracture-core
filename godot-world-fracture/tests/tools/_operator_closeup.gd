@@ -1,6 +1,6 @@
 extends Node3D
 ## look-dev: the player operator up close (front, three-quarter, face) under a daylight sky — OUT_<view>.png. LOOK=hero
-## for the armoured hero suit
+## for the armoured hero suit; HAIR=<style id> for a hairstyle; GALE=1 a gale blowing from the left (the hair's wind)
 const _CS := preload("res://scripts/character/character_store.gd")
 const Player := preload("res://scripts/player/operator_player.gd")
 var op: Node3D
@@ -34,6 +34,8 @@ func _ready() -> void:
 	if OS.get_environment("LOOK") == "hero":
 		look.hero = true
 		look.frame = "goliath"
+	if OS.has_environment("HAIR"):
+		look.hair = OS.get_environment("HAIR")
 	op.build(look)
 	op.parkour = true
 	op.ground_at = func(_x: float, _z: float) -> float: return 0.0
@@ -43,6 +45,10 @@ func _go() -> void:
 	var out := OS.get_environment("OUT") if OS.has_environment("OUT") else "/tmp/op"
 	for i in 30:
 		op.step(1.0 / 60.0, Vector2.ZERO, Vector2.ZERO, false, false, false)
+		if OS.get_environment("GALE") == "1":
+			RenderingServer.global_shader_parameter_set("wind", Vector4(1.0, 0.0, 1.0, 1.0))
+		else:
+			RenderingServer.global_shader_parameter_set("wind", Vector4(1.0, 0.0, 0.0, 0.0))
 		await get_tree().process_frame
 	var views := { "front": [Vector3(0, 1.0, 3.4), Vector3(0, 0.95, 0)], "three": [Vector3(2.2, 1.3, 2.4), Vector3(0, 0.95, 0)],
 		"face": [Vector3(0.25, 1.68, 0.75), Vector3(0, 1.62, 0)] }

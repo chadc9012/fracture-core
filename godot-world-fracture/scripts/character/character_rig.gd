@@ -1421,7 +1421,23 @@ uniform float tuck = 0.0;
 uniform vec3 skull_c = vec3(0.0, 0.09, -0.005);
 uniform vec3 skull_r = vec3(0.085, 0.11, 0.1);
 uniform float tuck_k = 1.12;
+// the wind in loose hair (owner, Dec 26: "moves … hair"; the `wind` global, scripts/world/weather.gd): what hangs below
+// the skull's middle (long hair, a ponytail's tail) streams downwind and flutters, the ends most; hair cut close to
+// the scalp barely stirs; nothing moves indoors (interior_view calms the wind)
+global uniform vec4 wind;
+vec3 hair_wind(vec3 v, vec3 sc, mat4 model, float t) {
+	float hang = clamp((sc.y - 0.02 - v.y) / 0.25, 0.0, 1.0);
+	float m = length(model[0].xyz);
+	vec3 wl = inverse(mat3(model)) * vec3(wind.x, 0.0, wind.y);
+	wl = length(wl) > 1e-5 ? normalize(wl) : vec3(1.0, 0.0, 0.0);
+	float st = wind.z * (0.55 + 0.65 * wind.w);
+	float fl = sin(t * (5.0 + 6.0 * st) + v.y * 31.0 + v.x * 23.0) + 0.5 * sin(t * (8.5 + 7.0 * st) + v.z * 41.0);
+	return (wl * (st * 0.075 + fl * 0.007 * (0.3 + st)) + vec3(0.0, fl * 0.003 * st, 0.0)) * hang * hang / max(m, 1e-4);
+}
 void vertex() {
+	if (tuck < 0.5) {
+		VERTEX += hair_wind(VERTEX, skull_c, MODEL_MATRIX, TIME);
+	}
 	if (tuck > 0.5) {
 		vec3 v = VERTEX - skull_c;
 		float k = length(v / skull_r);
@@ -1465,11 +1481,26 @@ uniform vec3 tint : source_color = vec3(0.07);
 uniform float layer = 0.5;
 uniform float curly = 0.0;
 uniform float push = 0.007;
+uniform vec3 skull_c = vec3(0.0, 0.09, -0.005);
+// the wind in loose hair (owner, Dec 26: "moves … hair"; the `wind` global, scripts/world/weather.gd): what hangs below
+// the skull's middle (long hair, a ponytail's tail) streams downwind and flutters, the ends most; hair cut close to
+// the scalp barely stirs; nothing moves indoors (interior_view calms the wind)
+global uniform vec4 wind;
+vec3 hair_wind(vec3 v, vec3 sc, mat4 model, float t) {
+	float hang = clamp((sc.y - 0.02 - v.y) / 0.25, 0.0, 1.0);
+	float m = length(model[0].xyz);
+	vec3 wl = inverse(mat3(model)) * vec3(wind.x, 0.0, wind.y);
+	wl = length(wl) > 1e-5 ? normalize(wl) : vec3(1.0, 0.0, 0.0);
+	float st = wind.z * (0.55 + 0.65 * wind.w);
+	float fl = sin(t * (5.0 + 6.0 * st) + v.y * 31.0 + v.x * 23.0) + 0.5 * sin(t * (8.5 + 7.0 * st) + v.z * 41.0);
+	return (wl * (st * 0.075 + fl * 0.007 * (0.3 + st)) + vec3(0.0, fl * 0.003 * st, 0.0)) * hang * hang / max(m, 1e-4);
+}
+
 float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n1(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
 void vertex() {
-	VERTEX += NORMAL * push * layer;
+	VERTEX += NORMAL * push * layer + hair_wind(VERTEX, skull_c, MODEL_MATRIX, TIME);
 }
 void fragment() {
 	float straight = n1(vec2(UV.x * 520.0, UV.y * 7.0)) * 0.7 + n1(vec2(UV.x * 1300.0, UV.y * 15.0)) * 0.3;

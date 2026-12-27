@@ -20,6 +20,12 @@ const KIND := {
 	"steel_drum": { "mass": 45.0, "r": 0.32, "h": 0.88, "rolls": true },
 }
 const G := 9.8
+## the wind's hold on each (owner, Dec 26: "any loose item that a breeze can move"): a sail area for weather.gd's
+## `last_wind` — a cardboard box slides and a can lying on its side rolls along in a stiff wind or a gust; an upright
+## can, a crate or a drum never stirs; calm air moves nothing
+const SAIL := { "soda_can": 0.55, "bottle": 0.5, "cardboard_box": 5.5, "trash_bag": 4.0, "traffic_cone": 0.4 }
+const WeatherRules := preload("res://scripts/world/weather.gd")
+var wind_override := Vector4.INF     # tests
 const PLAYER_R := 0.32
 const PLAYER_MASS := 80.0
 
@@ -82,11 +88,25 @@ func _process(dt: float) -> void:
 		if _last_player != Vector3.INF:
 			pv = (pp - _last_player) / maxf(dt, 1e-4)
 		_last_player = pp
+	var w: Vector4 = wind_override if wind_override != Vector4.INF else WeatherRules.last_wind
+	var eff := w.z * (0.55 + 0.65 * w.w)
+	var wdir := Vector3(w.x, 0.0, w.y).normalized() if Vector2(w.x, w.y).length() > 0.001 else Vector3.ZERO
 	for p in props:
 		var n := p.node
 		var k: Dictionary = KIND[p.kind]
 		var m := float(k.mass)
 		var r := float(k.r)
+		# the wind on it: only past what holds it still (its friction on the ground, rolling or sliding)
+		var sail := float(SAIL.get(p.kind, 0.0))
+		if bool(k.rolls) and not p.on_side:
+			sail *= 0.15 if p.kind != "traffic_cone" else 1.0     # an upright can or bottle shows the wind almost nothing
+		if sail > 0.0 and wdir != Vector3.ZERO and absf(n.global_position.y - float(ground.call(n.position.x, n.position.z)) - (r if p.on_side else 0.0)) < 0.05:
+			var acc := sail * eff * eff * 4.0 / m
+			var hold := 3.5 if (bool(k.rolls) and p.on_side) else 7.0
+			# no faster than the gust could carry it along the ground (a box tumbles at a walk, a can rolls at a jog)
+			if acc > hold and p.vel.dot(wdir) < eff * (2.2 if p.on_side else 1.4):
+				p.vel += wdir * acc * dt      # the ground's friction (below) takes `hold` back off it
+				p.resting = false
 		# the player's body: a hit sends it off the foot (light) or leans on it (heavy)
 		if pp != Vector3.INF:
 			var d := Vector3(n.global_position.x - pp.x, 0.0, n.global_position.z - pp.z)

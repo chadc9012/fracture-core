@@ -141,6 +141,12 @@ func _ready() -> void:
 	var night: bool = float(region._style.get("night", 0.0)) > 0.5
 	cine.preset = "night" if night else ("desert" if region_id in ["solara", "wastelands", "horizon-gate", "crystal-badlands", "ember"] else ("city_day" if region_id in ["nexus", "neon-city"] else "day"))
 	region.camera().add_child(cine)
+	# leaves (and, in the towns, litter) the wind takes along the ground, leaves coming down in the woods (owner, Dec 26)
+	var lk := String({ "forest": "forest", "tropical": "tropical", "swamp": "tropical", "town": "street" }.get(String(WILD_KIND.get(map_id, "")), ""))
+	if lk != "":
+		var litter := preload("res://scripts/vfx/wind_litter.gd").new()
+		region.world().add_child(litter)
+		litter.setup(operator, operator.ground_at, lk)
 	# the air's dust: motes in the light everywhere, sand streaming low over the desert lands in the wind (owner, Dec 25)
 	if not night and preload("res://scripts/vfx/ambient_dust.gd").wanted():
 		var dust := preload("res://scripts/vfx/ambient_dust.gd").new()

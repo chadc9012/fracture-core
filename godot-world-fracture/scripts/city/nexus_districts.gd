@@ -17,6 +17,7 @@ extends RefCounted
 ## node with `size` meta, base at its origin — street_slice.gd `_tile_boxes` collects them). Building only, no rules:
 ## the avenue skips its own facades where a court opens (`has_court`).
 
+const WindCloth := preload("res://scripts/vfx/wind_cloth.gd")
 const Phone := preload("res://scripts/phone.gd")
 const Materials := preload("res://scripts/city/materials.gd")
 const StaticBatch := preload("res://scripts/static_batch.gd")
@@ -397,8 +398,11 @@ func _citadel() -> void:
 	for zz: float in [-48.0, -24.0, 24.0, 48.0]:
 		block(Vector3(0.35, 16.0, 0.35), 62.0, zz, flat(Color(0.7, 0.72, 0.75), 0.3, 0.8))
 		var flag: MeshInstance3D = s._box(Vector3(0.08, 2.4, 3.6), at(62.0, zz + 1.9 * signf(zz), 14.4), flat(Color(0.08, 0.2, 0.42), 0.8))
-		s._box(Vector3(0.1, 0.25, 3.6), at(62.0, zz + 1.9 * signf(zz), 13.3), neon(accent, 3.0))
+		var hem: MeshInstance3D = s._box(Vector3(0.1, 0.25, 3.6), at(62.0, zz + 1.9 * signf(zz), 13.3), neon(accent, 3.0))
 		flag.rotation_degrees.y = 0.0
+		# flying in the wind from the mast (owner, Dec 26), the lit hem with it
+		WindCloth.apply(flag, WindCloth.FLAG, Vector3(0, 0, -signf(zz)))
+		WindCloth.apply(hem, WindCloth.FLAG, Vector3(0, 0, -signf(zz)))
 	# guard turrets at the court corners and the Vanguard's vehicles
 	for zz: float in [-52.0, 52.0]:
 		block(Vector3(3.0, 3.0, 3.0), 48.0, zz, steel)
@@ -833,7 +837,7 @@ func _warrens() -> void:
 		var zz := -20.0 + i * 8.0
 		s._box(Vector3(46.0, 0.03, 0.03), at(MOUTH_OUT + 23.0 + 23.0, zz, y), rail)
 		for j in 7:
-			s._box(Vector3(0.9, 1.1, 0.04), at(MOUTH_OUT + 6.0 + j * 6.0 + 6.0, zz, y - 0.6), flat(cloth[(i + j) % cloth.size()], 0.9))
+			WindCloth.apply(s._box(Vector3(0.9, 1.1, 0.04), at(MOUTH_OUT + 6.0 + j * 6.0 + 6.0, zz, y - 0.6), flat(cloth[(i + j) % cloth.size()], 0.9)))
 	# the street-food stall under a warm awning, tables out front
 	block(Vector3(4.0, 2.4, 6.0), 56.0, -44.0, flat(Color(0.5, 0.2, 0.12), 0.6), 0.18)
 	s._box(Vector3(6.0, 0.15, 8.0), at(57.0, -44.0, 3.0), flat(Color(0.95, 0.6, 0.2), 0.7, 0.0, 0.6 if s.night else 0.0))

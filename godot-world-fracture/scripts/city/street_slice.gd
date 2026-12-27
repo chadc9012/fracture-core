@@ -1,4 +1,7 @@
 extends Control
+const WindCloth := preload("res://scripts/vfx/wind_cloth.gd")
+const Flora := preload("res://scripts/region_flora.gd")
+const WindLitter := preload("res://scripts/vfx/wind_litter.gd")
 const Progression := preload("res://scripts/progress/progression.gd")
 const ContactShadow := preload("res://scripts/vfx/contact_shadow.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
@@ -559,7 +562,11 @@ func _spawn_player() -> void:
 		var dust := preload("res://scripts/vfx/ambient_dust.gd").new()
 		add_child(dust)
 		dust.setup(operator, false, Color(1.0, 0.95, 0.85))
-	armed = force_armed or story_armed()
+	# litter and fallen leaves the wind takes along the road and the walks (owner, Dec 26: "trash on the street")
+	var litter := WindLitter.new()
+	world.add_child(litter)
+	var kerb := ROAD_W * 0.5
+	litter.setup(operator, func(x: float, _z: float) -> float: return 0.0 if absf(x) < kerb else 0.18, "street")
 	# two practice dummies by the garage, and the block's cyber troopers (enemies.gd) further down
 	for spot in [Vector3(half + 1.6, 0.18, 19.0), Vector3(half + 4.5, 0.18, -2.0)]:
 		gunplay.add_dummy(spot)
@@ -2027,6 +2034,8 @@ func prop(file: String, height: float, pos: Vector3, yaw_deg := 0.0) -> Node3D:
 	node.scale = Vector3.ONE * s
 	node.position = Vector3(-(aabb.position.x + aabb.size.x * 0.5) * s, -aabb.position.y * s, -(aabb.position.z + aabb.size.z * 0.5) * s)
 	_lod(path, node, holder)
+	if file.get_file().begins_with("palm"):
+		Flora.sway_model(holder)      # the palms bend and their fronds flutter in the wind (owner, Dec 26)
 	holder.position = pos
 	holder.rotation_degrees.y = yaw_deg
 	holder.set_meta("size", aabb.size * s)
@@ -3124,7 +3133,8 @@ func _dressing() -> void:
 				holder.position = Vector3(edge - side * 0.75, 4.9, zb)
 				holder.rotation_degrees.y = 90.0 if side < 0 else -90.0
 				_root().add_child(holder)
-				_box(Vector3(1.0, 2.6, 0.04), Vector3.ZERO, cloth, holder)
+				# tied to the post top and bottom: it billows in the wind (owner, Dec 26), the mark and name a hair in front
+				WindCloth.apply(_box(Vector3(1.0, 2.6, 0.04), Vector3.ZERO, cloth, holder), WindCloth.TIED)
 				_box(Vector3(1.06, 0.05, 0.05), Vector3(0, 1.32, 0), _neon_mat(violet, 4.0), holder)
 				var mark := Label3D.new()
 				mark.text = "▽"

@@ -7,6 +7,7 @@ extends RefCounted
 ## store, the fenced court, the vacant lot round a burn barrel, wires overhead on leaning poles, graffiti, trash, people
 ## hanging out. Original names only. ENTER: the bus back, the store, the hoops, the barrel.
 
+const WindCloth := preload("res://scripts/vfx/wind_cloth.gd")
 const Materials := preload("res://scripts/city/materials.gd")
 
 const NAME := { "nexus": "THE LOWLINE", "neon": "PALM HOLLOW", "coast": "PALM HOLLOW" }
@@ -272,7 +273,10 @@ static func _house(v, rng: RandomNumberGenerator, c: Vector3, w: float, d: float
 		seg(v, a, b, 0.02, v.mat(Color(0.85, 0.85, 0.82), 0.9))
 		for k in 3:
 			var cl: Color = [Color(0.85, 0.2, 0.2), Color(0.2, 0.4, 0.85), Color(0.95, 0.9, 0.8), Color(0.95, 0.75, 0.2)][rng.randi() % 4]
-			v.box(Vector3(0.5, 0.7, 0.04), a.lerp(b, 0.25 + k * 0.25) + Vector3(0, -0.4, 0), v.mat(cl, 0.95), false).rotation.y = PI * 0.5
+			# the washing blows on the line (owner, Dec 26: "moves loose clothing")
+			var shirt: MeshInstance3D = v.box(Vector3(0.5, 0.7, 0.04), a.lerp(b, 0.25 + k * 0.25) + Vector3(0, -0.4, 0), v.mat(cl, 0.95), false)
+			shirt.rotation.y = PI * 0.5
+			WindCloth.apply(shirt)
 	# graffiti on some fronts
 	if rng.randf() < 0.35:
 		var tags := ["fracture", "grind-kings", "neon-rats", "no-questions", "outlaw", "rush", "zap"]

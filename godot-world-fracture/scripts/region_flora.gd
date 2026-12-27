@@ -113,6 +113,20 @@ static var _sway_shaders := {}
 ## the leaves, and the trunk's own texels (the non-green ones, low on the tree) are replaced by it
 const BARK := {"conifer": ["pine_bark", Vector3(0.43, 0.33, 0.27)], "broadleaf": ["bark_willow_02", Vector3(0.36, 0.3, 0.25)]}
 
+## a placed model's trees in the wind (the city's street palms, the resort strip's, the mall's): every mesh in it takes
+## the swaying shader, measured from its own foot (owner, Dec 26: "trees leafs")
+static func sway_model(root: Node) -> void:
+	for mi: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+		var mesh := mi.mesh
+		if mesh == null or mesh.has_meta("sway"):
+			continue
+		var bb := mesh.get_aabb()
+		_sway(mesh, maxf(bb.size.y, 0.01))
+		for i in mesh.get_surface_count():
+			var sm := mesh.surface_get_material(i) as ShaderMaterial
+			if sm:
+				sm.set_shader_parameter("base_y", bb.position.y)
+
 static func _sway(mesh: Mesh, height: float, cards := false, kind := "") -> void:
 	if mesh == null or mesh.has_meta("sway"):
 		return
@@ -177,6 +191,7 @@ uniform sampler2D metal_tex : hint_default_white, filter_linear_mipmap, repeat_e
 uniform vec4 metal_chan = vec4(1.0, 0.0, 0.0, 0.0);
 uniform float scissor = 0.5;
 uniform float tree_h = 10.0;
+uniform float base_y = 0.0;   // where the trunk's foot is in the mesh (a model not built standing on its origin)
 // leaf cards (tools/tree_cards.py): the horizontal crown card samples the atlas's lower half (glTF flips V). Seen from
 // below or edge-on it read as black sheets through the forest (Nov 28 "clean up those scenes"): it shows only to a
 // camera looking down on it.
@@ -191,7 +206,7 @@ void vertex() {
 	ln = NORMAL;
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	float sc = length(MODEL_MATRIX[1].xyz);
-	float h = clamp(VERTEX.y / tree_h, 0.0, 1.3);
+	float h = clamp((VERTEX.y - base_y) / tree_h, 0.0, 1.3);
 	vec2 push = wind_push(MODEL_MATRIX[3].xyz, h, tree_h * sc);
 	// the leaves flutter on top of the lean
 	float fl = sin(TIME * (5.0 + wind.z * 6.0) + VERTEX.x * 3.1 + VERTEX.z * 2.7) * 0.015 * h * tree_h * sc * (0.2 + wind.z);

@@ -15,6 +15,7 @@ extends RefCounted
 ##              cold lands get the driftwood and rocks only; Ember's sand is black.
 ## Per land: KIND (warm / temperate / cold / black / none) and SAND colours.
 
+const Flora := preload("res://scripts/region_flora.gd")
 const SHORE_M := 38.0      # how far inland the beach profile reaches
 const SHELF_M := 42.0      # how far out the sandy shelf reaches
 const SAND_M := 30.0       # how far inland the sand itself runs (the rest of the profile greens back in)
@@ -579,6 +580,7 @@ static func dress(r: Node) -> Dictionary:
 		const PALM := "res://models/city/palm.glb"
 		if ResourceLoader.exists(PALM):
 			var sc := (load(PALM) as PackedScene).instantiate()
+			Flora.sway_model(sc)     # the beach palms bend and flutter in the wind (owner, Dec 26)
 			var mis := sc.find_children("*", "MeshInstance3D", true, false)
 			if not mis.is_empty():
 				var mesh: Mesh = (mis[0] as MeshInstance3D).mesh
