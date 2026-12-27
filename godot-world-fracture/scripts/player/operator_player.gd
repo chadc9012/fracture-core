@@ -236,6 +236,9 @@ var _air_t := 0.0
 ##   landing dip       a real fall pushes the camera down on a spring and it settles back (heavier falls dip deeper)
 ##   camera clearance  a wall or pillar pulls the camera in at once; it eases back out at CAM_OUT m/s instead of popping
 const COYOTE := 0.12
+## air control (the owner's game_feel_rig notes, Dec 26: "air control (lower, e.g., 0.25–0.4)"): off the ground the
+## stick moves the operator's flat speed this much as fast as it does on foot; a glide (a jump ability) steers fully
+const AIR_CONTROL := 0.35
 const JUMP_BUFFER := 0.13
 const FOV_SPRINT := 5.0
 const FOV_TAC := 8.5
@@ -830,6 +833,9 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 	var flat := Vector3(velocity.x, 0, velocity.z).move_toward(target, rate * dt)
 	if parkour and locked <= 0.0 and not guard and not (combat_hold > 0.0 and not sprint) and ads_blend < 0.5:
 		flat = _weighted(Vector3(velocity.x, 0, velocity.z), target, dt)
+	if not grounded and (jump_ability.is_empty() or not bool(jump_ability.glide)):
+		var was := Vector3(velocity.x, 0, velocity.z)
+		flat = was + (flat - was) * AIR_CONTROL
 	iframes = maxf(0.0, iframes - dt)
 	if dodge_t > 0.0:
 		dodge_t = maxf(0.0, dodge_t - dt)

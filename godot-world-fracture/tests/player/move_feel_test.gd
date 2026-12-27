@@ -127,5 +127,17 @@ func _init() -> void:
 	ok(absf(angle_difference(r.heading, r.cam_yaw + PI)) < 0.1, "and it ends square to the aim")
 	var src := FileAccess.get_file_as_string("res://scripts/combat/gunplay.gd")
 	ok(not src.contains("player.heading = lerp_angle(player.heading, atan2(dir.x, dir.z), 0.6)"), "no shot yanks the body toward its bullet's line")
+	# air control (the owner's game_feel_rig notes: 0.25–0.4): mid-jump, the stick pushes sideways a third as hard
+	var ga := _body()
+	var gb := _body()
+	gb.position = Vector3(10, 0, 0)
+	for i in 3:
+		gb.step(DT, Vector2.ZERO, Vector2.ZERO, i == 1, false)
+	ok(not gb.grounded, "the jumper is off the ground")
+	for i in 6:
+		ga.step(DT, Vector2(1, 0), Vector2.ZERO, false, false)
+		gb.step(DT, Vector2(1, 0), Vector2.ZERO, false, false)
+	ok(not gb.grounded and sp(gb) < sp(ga) * 0.45 and sp(gb) > sp(ga) * 0.2,
+		"mid-air the stick moves the operator %.0f%% as fast as on the ground (%.2f vs %.2f m/s)" % [sp(gb) / maxf(sp(ga), 0.001) * 100.0, sp(gb), sp(ga)])
 	print("move feel: %d failed" % fails)
 	quit(1 if fails else 0)
