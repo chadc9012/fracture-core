@@ -29,6 +29,7 @@ func _ready() -> void:
 	chat.setup()
 	chat.line.connect(_on_line)
 	chat.changed.connect(_refresh)
+	chat.changed.connect(func(): _said_shard = -1)       # someone joined or left: say the shard again
 	chat.full.connect(func(): _log.append_text("[color=#ff8866]That squad is full.[/color]\n"))
 	_chip = Button.new()
 	_chip.text = "SQUAD"
@@ -83,6 +84,20 @@ func _ready() -> void:
 			_say_in.clear())
 	v.add_child(_say_in)
 	_refresh()
+
+var _said_shard := -1
+var _ann_t := 0.0
+
+## the squad leader tells the squad which open-world shard it is in (again whenever someone joins, so late joiners follow)
+func _process(dt: float) -> void:
+	_ann_t += dt
+	if _ann_t < 1.0 or not chat.in_squad():
+		return
+	_ann_t = 0.0
+	var w: Node = get_parent().get("online") if get_parent() else null
+	if w != null and int(w.shard) != _said_shard:
+		_said_shard = int(w.shard)
+		chat.announce_shard(_said_shard)
 
 func _kind_name() -> String:
 	return String(Rules.KINDS.keys()[_kind.selected])

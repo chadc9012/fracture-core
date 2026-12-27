@@ -27,6 +27,7 @@ var _hud: Label
 var shard := 1               # which 100-player room of this city we are in (shard_rules.gd)
 var _settle := 0.0           # seconds since this shard was joined; judged once it passes Shards.SETTLE
 var _look: Dictionary
+var _tried_lead := 0
 
 func setup(s: Control, use_net: Node = null) -> void:
 	slice = s
@@ -67,6 +68,14 @@ func _judge_shard(dt: float) -> void:
 	if _settle < Shards.SETTLE:
 		return
 	_settle = -1.0e9                   # judged: not again for this shard
+	var lead := int(net.get("squad_shard") if net.get("squad_shard") != null else 0)
+	if lead > 0 and lead != shard and not Shards.is_full(0) and _tried_lead != lead:
+		_tried_lead = lead              # our squad leader is elsewhere: go there (once per announcement)
+		room.leave()
+		for id in players.keys():
+			_drop(id)
+		_enter(lead)
+		return
 	if Shards.is_full(room.members.size()) and shard < Shards.MAX_SHARDS:
 		room.leave()
 		for id in players.keys():
