@@ -14,6 +14,8 @@ const SAVE := "user://online.json"
 var rt: Node
 var id := ""
 var display := ""
+## the open-world shard our squad leader is in (squad_chat.gd), 0 = none; online_world.gd starts there
+var squad_shard := 0
 ## off: no socket at all (the headless tests that don't test online play, the settings toggle)
 static var enabled := true
 ## tests point the socket at a local stand-in

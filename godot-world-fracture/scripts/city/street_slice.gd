@@ -191,6 +191,7 @@ const CANNON_RELOAD := 1.7
 const MISSILE_RELOAD := 7.0
 const StreetLife = preload("res://scripts/racing/street_life.gd")
 const OnlineWorld = preload("res://scripts/net/online_world.gd")
+const SquadPanel = preload("res://scripts/front/squad_panel.gd")
 const Online = preload("res://scripts/net/online.gd")
 var life: Node
 var wanted_view: Node          # world/wanted_view.gd: the street's wanted level (the racing police's heat too)
@@ -678,6 +679,7 @@ func _after_enemies() -> void:
 		online = OnlineWorld.new()
 		add_child(online)
 		online.setup(self)
+		SquadPanel.attach(self)        # squad-only chat (net/squad_chat.gd)
 	life = StreetLife.new()
 	add_child(life)
 	life.setup(self)
