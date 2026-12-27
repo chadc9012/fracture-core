@@ -11,6 +11,7 @@ const ContactShadow := preload("res://scripts/vfx/contact_shadow.gd")
 const Player := preload("res://scripts/player/operator_player.gd")
 const StreetCar := preload("res://scripts/driving/street_car.gd")
 const CharacterStore := preload("res://scripts/character/character_store.gd")
+const Shards := preload("res://scripts/net/shard_rules.gd")
 const SEND_EVERY := 0.125
 const STALE := 6.0
 const DEFAULT_CAR := "res://models/fleet/street-racer-lod.glb"
@@ -23,18 +24,17 @@ var room: RefCounted
 var players := {}      # id -> {name, look, body, car, car_file, tag, to, yaw, spd, seen, driving}
 var _send_t := 0.0
 var _hud: Label
+var shard := 1               # which 100-player room of this city we are in (shard_rules.gd)
+var _settle := 0.0           # seconds since this shard was joined; judged once it passes Shards.SETTLE
+var _look: Dictionary
 
 func setup(s: Control, use_net: Node = null) -> void:
 	slice = s
 	net = use_net if use_net else Online.shared(s.get_tree())
-	room = net.room("world:" + String(s.style))
+	_look = CharacterStore.load_look()
+	_enter(Shards.first_shard(int(net.get("squad_shard") if net.get("squad_shard") != null else 0)))
 	if room == null:
 		return
-	var look := CharacterStore.load_look()
-	room.track({ "name": net.display, "look": look })
-	room.message.connect(_on_message)
-	room.joined.connect(func(k: String, meta: Dictionary): _ensure(k, meta))
-	room.left.connect(_drop)
 	_hud = Label.new()
 	_hud.add_theme_font_size_override("font_size", 12)
 	_hud.add_theme_color_override("font_color", Color(0.6, 1.0, 0.75))
@@ -46,6 +46,32 @@ func setup(s: Control, use_net: Node = null) -> void:
 	_hud.custom_minimum_size = Vector2(140, 0)
 	_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	s.add_child(_hud)
+
+## join shard n of this city: the room, our presence, and the other players' messages
+func _enter(n: int) -> void:
+	shard = n
+	_settle = 0.0
+	room = net.room(Shards.topic(String(slice.style), n))
+	if room == null:
+		return
+	room.track({ "name": net.display, "look": _look, "shard": n })
+	room.message.connect(_on_message)
+	room.joined.connect(func(k: String, meta: Dictionary): _ensure(k, meta))
+	room.left.connect(_drop)
+
+## after the presence list has had time to arrive: a shard holding 100 sends us on to the next one
+func _judge_shard(dt: float) -> void:
+	if room == null or not room.is_joined:
+		return
+	_settle += dt
+	if _settle < Shards.SETTLE:
+		return
+	_settle = -1.0e9                   # judged: not again for this shard
+	if Shards.is_full(room.members.size()) and shard < Shards.MAX_SHARDS:
+		room.leave()
+		for id in players.keys():
+			_drop(id)
+		_enter(Shards.next_shard(shard))
 
 func _exit_tree() -> void:
 	if room:
@@ -156,6 +182,9 @@ func _tag(pl: Dictionary) -> void:
 
 # --------------------------------------------------------------------------------------------- each frame
 func step(dt: float) -> void:
+	if room == null:
+		return
+	_judge_shard(dt)
 	if room == null:
 		return
 	_send_t -= dt
