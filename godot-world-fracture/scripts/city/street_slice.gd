@@ -9,6 +9,7 @@ const Settings := preload("res://scripts/front/settings_store.gd")
 const Radio := preload("res://scripts/audio/radio.gd")
 const Phone := preload("res://scripts/phone.gd")
 const WetNight := preload("res://scripts/city/wet_night.gd")
+const MonorailKit := preload("res://scripts/world/monorail_kit.gd")
 const NightFX := preload("res://scripts/city/night_fx.gd")
 const CoastFront := preload("res://scripts/city/coast_front.gd")
 ## Nexus City street slice: one block of a Nexus avenue at golden hour, built to chase the owner's concept frames (wet
@@ -1695,7 +1696,7 @@ func _street() -> void:
 	# the road kit's surface (owner, Dec 6: "take over and fix all the roads"): real asphalt with its wear, patches,
 	# cracks and wheel tracks, the paint drawn crisp in the shader — the double yellow down the middle, white edge
 	# lines in from the kerbs (the owner's city intersection picture) — and the wet the weather leaves (_apply_wet)
-	_road_mat = RoadKit.material_world("city", { "half_width": half, "lanes": 1, "night": night,
+	_road_mat = RoadKit.material_world("city", { "half_width": half, "lanes": 1, "night": night, "wet_lane": 0.0 if night else 0.45,
 		"neon": [Color(1.0, 0.3, 0.7), Color(0.25, 0.8, 1.0)] if style == "neon" else [Color(1.0, 0.75, 0.45), Color(0.6, 0.8, 1.0)] })
 	_box(Vector3(ROAD_W, 0.1, LENGTH), Vector3(0, -0.05, 0), _road_mat)
 	var pave := paving()
@@ -3203,19 +3204,15 @@ func _dressing() -> void:
 			zt += 36.0
 			k += 1
 	# the monorail: a beam at 13 m over the far lane on pylons every 30 m (the train runs on the hub block)
-	var steel := flat(Color(0.75, 0.78, 0.82), 0.35, 0.7)
 	var beam_x := -(half - 3.0)
-	_box(Vector3(2.2, 0.8, LENGTH), Vector3(beam_x, 13.0, 0), steel)
-	_box(Vector3(2.4, 0.08, LENGTH), Vector3(beam_x, 13.44, 0), _neon_mat(cyan, 2.5))
+	# the spine as a path-instanced kit (world/monorail_kit.gd): girders, flared piers, cyan strips and gantries over the avenue,
+	# four MultiMeshes for the whole tile (the owner's Dec 26 plan for picture 04)
+	MonorailKit.build(_root(), beam_x, 13.0, -LENGTH * 0.5, LENGTH * 0.5, { "cyan": cyan, "span": ROAD_W + 2.0 })
 	if style == "neon":
 		# the boards' elevated line wears a purple neon underline down both sides (Nov 18 Neon pass)
 		var underline := _neon_mat(Color(0.66, 0.22, 1.0), 3.5)
 		for sx: float in [-1.15, 1.15]:
 			_box(Vector3(0.1, 0.14, LENGTH), Vector3(beam_x + sx, 12.62, 0), underline)
-	var zp := -LENGTH * 0.5 + 15.0
-	while zp < LENGTH * 0.5:
-		_box(Vector3(1.2, 12.6, 1.2), Vector3(beam_x, 6.3, zp), steel)
-		zp += 30.0
 	_skybridge()
 
 ## the hub block only: the holo rings on the landmark spire, the district sign, billboards with the owner's art, the train

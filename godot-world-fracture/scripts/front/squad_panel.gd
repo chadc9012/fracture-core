@@ -34,13 +34,13 @@ func _ready() -> void:
 	_chip = Button.new()
 	_chip.text = "SQUAD"
 	_chip.focus_mode = Control.FOCUS_NONE
-	_chip.position = Vector2(12, 128)
+	_chip.position = Vector2(108, 318)
 	_chip.size = Vector2(76, 28)
 	_chip.pressed.connect(func(): _box.visible = not _box.visible)
 	add_child(_chip)
 	_box = PanelContainer.new()
 	_box.visible = false
-	_box.position = Vector2(12, 160)
+	_box.position = Vector2(12, 356)
 	_box.custom_minimum_size = Vector2(330, 0)
 	add_child(_box)
 	var v := VBoxContainer.new()

@@ -1239,7 +1239,7 @@ func _process(dt: float) -> void:
 	rhud.set_data({ "speed": player.speed, "top": float(player.profile.get("max_speed", 30.0)), "throttle": throttle,
 		"nos": player.nos_tank, "has_nos": float(player.profile.get("nos", 0.0)) > 0.0, "boosting": player.boosting,
 		"place": place, "cars": race.entries.size(), "lap": mini(me.laps + 1, race.laps_to_go), "laps": race.laps_to_go,
-		"lap_time": _fmt(race.time - me.lap_start), "best": _fmt(me.best_lap) if me.best_lap > 0.0 else "", "extra": _hud_extra }, dt)
+		"event": String(track.def.get("name", "")), "t_go": maxf(0.0, race.time), "lap_time": _fmt(race.time - me.lap_start), "best": _fmt(me.best_lap) if me.best_lap > 0.0 else "", "extra": _hud_extra }, dt)
 	var lines: Array = []
 	var i := 1
 	for e in race.order():

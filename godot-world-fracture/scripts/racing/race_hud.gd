@@ -47,6 +47,20 @@ func set_data(d: Dictionary, dt: float) -> void:
 	_flash += dt
 	queue_redraw()
 
+## the owner's Dec 26 plan: tabular numerals — every digit gets the same cell, so 0:03.9 never jitters sideways as it ticks
+static func tabular(s: String, cell: float) -> Array:
+	var out: Array = []
+	var x := 0.0
+	for ch in s:
+		var narrow := ch == ":" or ch == "." or ch == ","
+		out.append([ch, x])
+		x += cell * (0.45 if narrow else 1.0)
+	return out
+
+## the event banner's opacity: bright for 3 s after the start, then a dim steady read
+static func event_alpha(t_since_go: float) -> float:
+	return 0.9 if t_since_go < 3.0 else lerpf(0.9, 0.38, clampf((t_since_go - 3.0) / 2.0, 0.0, 1.0))
+
 func _txt(s: String, at: Vector2, size: int, c: Color, align := HORIZONTAL_ALIGNMENT_LEFT, w := -1.0) -> void:
 	draw_string(_font, at + Vector2(2, 2), s, align, w, size, Color(0, 0, 0, 0.7))
 	draw_string(_font, at, s, align, w, size, c)
@@ -123,7 +137,17 @@ func _draw() -> void:
 	_txt("/%d  POS" % int(data.get("cars", 1)), Vector2(x + (34.0 if int(data.get("place", 1)) < 10 else 60.0), y + 6), 18, Color(0.85, 0.85, 0.95))
 	if int(data.get("laps", 1)) > 1:
 		_txt("LAP %d/%d" % [int(data.get("lap", 1)), int(data.get("laps", 1))], Vector2(x + (34.0 if int(data.get("place", 1)) < 10 else 60.0), y + 26), 18, CYAN)
-	_txt(String(data.get("lap_time", "")), Vector2(x, y + 54), 20, Color(1, 1, 1))
+	var cell := 12.0
+	for g in tabular(String(data.get("lap_time", "")), cell):
+		_txt(String(g[0]), Vector2(x + float(g[1]), y + 54), 20, Color(1, 1, 1))
+	# bottom centre: the event's name in tracked caps over a low-alpha strip (picture 04's NEXUS GRAND PRIX)
+	var ev := String(data.get("event", "")).to_upper()
+	if ev != "":
+		var spaced := " ".join(Array(ev.split("")))
+		var a := event_alpha(float(data.get("t_go", 99.0)))
+		var w := 16.0 * 0.62 * spaced.length() + 36.0
+		draw_rect(Rect2(vs.x * 0.5 - w * 0.5, vs.y - 52.0, w, 26.0), Color(0, 0, 0, 0.28 * a))
+		draw_string(_font, Vector2(0, vs.y - 33.0), spaced, HORIZONTAL_ALIGNMENT_CENTER, vs.x, 16, Color(0.95, 0.97, 1.0, a))
 	if String(data.get("best", "")) != "":
 		_txt("BEST " + String(data.best), Vector2(x, y + 76), 15, Color(0.75, 0.8, 0.9))
 	if String(data.get("extra", "")) != "":

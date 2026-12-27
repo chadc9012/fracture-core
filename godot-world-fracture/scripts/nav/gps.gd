@@ -75,7 +75,7 @@ func _ready() -> void:
 	_voice_btn.name = "VoiceButton"
 	_voice_btn.focus_mode = Control.FOCUS_NONE
 	_voice_btn.add_theme_font_size_override("font_size", 10)
-	_voice_btn.position = Vector2(DIAM - 72.0, DIAM - 18.0)
+	_voice_btn.position = Vector2(-6.0, 4.0)
 	_voice_btn.size = Vector2(72.0, 22.0)
 	_voice_btn.mouse_filter = Control.MOUSE_FILTER_STOP
 	_voice_btn.pressed.connect(_toggle_voice)

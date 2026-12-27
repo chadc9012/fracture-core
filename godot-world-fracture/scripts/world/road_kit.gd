@@ -76,6 +76,7 @@ static func material(style := "city", opts := {}) -> ShaderMaterial:
 	m.set_shader_parameter("tone", float(st.tone))
 	m.set_shader_parameter("racing", 1.0 if bool(st.racing) else 0.0)
 	m.set_shader_parameter("wet", float(st.get("wet", 0.0)))
+	m.set_shader_parameter("wet_lane", float(st.get("wet_lane", 0.0)))
 	m.set_shader_parameter("seed", float(st.get("seed", 0.0)))
 	m.set_shader_parameter("night", 1.0 if bool(st.get("night", false)) else 0.0)
 	# the desktop renderer draws real reflections and real lamp light: the painted-on stand-ins are for the phone only
@@ -140,6 +141,7 @@ uniform float wear = 0.5;
 uniform float tone = 0.09;
 uniform float racing = 0.0;
 uniform float wet = 0.0;
+uniform float wet_lane = 0.0;   // the owner's Dec 26 plan: damp sheen at the kerb and the centre line, DRY tyre tracks between (0 = off)
 uniform float seed = 0.0;
 uniform vec3 tint = vec3(1.0);
 uniform float use_world = 0.0;
@@ -348,6 +350,15 @@ void fragment() {
 	float damp = clamp(wet * 0.75 + puddle, 0.0, 1.0);
 	col *= mix(1.0, 0.55, damp * (1.0 - paint * 0.5));
 	rough = mix(rough, 0.06, max(puddle, wet * 0.55));
+
+	// ---- damp lane band (cheap on Intel integrated: no reflections, only darker + glossier where cars do not run)
+	if (wet_lane > 0.0) {
+		float lat = clamp(ax / HW, 0.0, 1.0);
+		float band_m = smoothstep(0.62, 0.95, lat) * 0.9 + (1.0 - smoothstep(0.0, 0.1, lat)) * 0.6;
+		float lw = wet_lane * band_m * (1.0 - clamp(track_dark * 1.2, 0.0, 0.85)) * (0.55 + 0.45 * fbm(wp * 0.15 + 9.0));
+		col *= mix(1.0, 0.68, lw * (1.0 - paint * 0.6));
+		rough = mix(rough, 0.16, clamp(lw * 0.85, 0.0, 1.0));
+	}
 
 	// ---- snow (his road_weather_compat): clumped drifts over the asphalt and the paint, packed ruts where wheels ran
 	float snow_mask = 0.0;
