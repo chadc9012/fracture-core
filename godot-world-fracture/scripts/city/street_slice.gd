@@ -68,6 +68,8 @@ const DOORS := [
 	# down to the Underline (Nexus) or the Neon Undercity
 	{ "id": "drain", "label": "STORM DRAIN · THE UNDERLINE", "x": 1.0, "z": -470.0, "color": Color(0.7, 0.85, 0.6), "kind": "stop", "style": "nexus" },
 	{ "id": "drain", "label": "STORM DRAIN · THE NEON UNDERCITY", "x": 1.0, "z": -470.0, "color": Color(1.0, 0.4, 0.85), "kind": "stop", "style": "neon" },
+	# the Deep (owner, Dec 26: "underground city"; undercity.gd): the lift down to the city under Nexus
+	{ "id": "undercity", "label": "DEEP LIFT · THE UNDERCITY", "x": -1.0, "z": -470.0, "color": Color(0.25, 0.95, 1.0), "kind": "stop", "style": "nexus" },
 	# the Emberlands (owner, Dec 26: "Mad Max feel in the desert environment, districts in … Neon City"; wasteland.gd):
 	# the Ember Run convoy out to Neon City's desert edge
 	{ "id": "wasteland", "label": "THE EMBER RUN · THE EMBERLANDS", "x": 1.0, "z": 470.0, "color": Color(1.0, 0.5, 0.15), "kind": "stop", "style": "neon" },

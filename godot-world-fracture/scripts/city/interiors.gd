@@ -11,6 +11,7 @@ const Rides := preload("res://scripts/city/ride_interiors.gd")
 const Hood := preload("res://scripts/city/hood.gd")
 const Cave := preload("res://scripts/explore/cave_build.gd")
 const Wasteland := preload("res://scripts/city/wasteland.gd")
+const Undercity := preload("res://scripts/city/undercity.gd")
 
 const DOORS := {
 	"hospital": "MERIDIAN GENERAL HOSPITAL",
@@ -26,6 +27,7 @@ const DOORS := {
 	"tower": "HIGHWATCH · THE TERRACE",
 	"hood": "THE LOWLINE · SOUTHSIDE",
 	"wasteland": "THE EMBERLANDS",
+	"undercity": "THE DEEP",
 }
 
 ## the rooms you walk into from a 3D region's Street View rather than off a street slice's avenue (venue_interiors.gd;
@@ -63,6 +65,8 @@ static func title_of(kind: String, style: String) -> String:
 		return Cave.title(style)
 	if kind == "wasteland":
 		return Wasteland.title(style)
+	if kind == "undercity":
+		return Undercity.title(style)
 	if kind == "nightclub":
 		return "%s NIGHTCLUB" % String(CLUB.get(style, "PULSE"))
 	if kind == "police":
@@ -85,6 +89,7 @@ static func build(v) -> void:
 		"tower": _tower(v)
 		"hood": Hood.build(v)
 		"wasteland": Wasteland.build(v)
+		"undercity": Undercity.build(v)
 		"cave": Cave.build(v)
 		"cinema": Venues.cinema(v)
 		"theatre": Venues.theatre(v)
@@ -105,6 +110,8 @@ static func use(v, id: String) -> void:
 	if String(v.kind) == "hood" and Hood.use(v, id):
 		return
 	if String(v.kind) == "wasteland" and Wasteland.use(v, id):
+		return
+	if String(v.kind) == "undercity" and Undercity.use(v, id):
 		return
 	if String(v.kind) == "cave" and Cave.use(v, id):
 		return

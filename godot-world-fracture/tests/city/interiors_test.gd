@@ -90,7 +90,8 @@ func _run() -> void:
 			if Interiors.DOORS.has(String(d.id)):
 				labels.append(String(d.label))
 		# the Tower stands on Nexus City's avenue only, the Ember Run out to the Emberlands on Neon City's only
-		var want := Interiors.DOORS.size() - (1 if city != "nexus" else 0) - (1 if city != "neon" else 0)
+		# (and the Deep Lift down to the Undercity on Nexus City's only)
+		var want := Interiors.DOORS.size() - (2 if city != "nexus" else 0) - (1 if city != "neon" else 0)
 		ok(labels.size() == want, "%s's street has the %d doors" % [city, labels.size()])
 		main.street._enter_door("hospital" if city == "nexus" else "nightclub")
 		await frames(4)
