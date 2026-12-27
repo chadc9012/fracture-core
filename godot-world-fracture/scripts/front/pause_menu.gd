@@ -212,6 +212,7 @@ func _game_tab(online: bool) -> void:
 	var cb := _choice("colorblind", ["off", "protan", "deutan", "tritan"], ["OFF", "RED-WEAK (PROTAN)", "GREEN-WEAK (DEUTAN)", "BLUE-WEAK (TRITAN)"])
 	cb.item_selected.connect(func(_i: int) -> void: (load("res://scripts/front/access.gd") as GDScript).call("apply", get_tree()))
 	_row(rows, "Colour-blind", cb)
+	_row(rows, "GPS voice", _check("gps_voice", "Speak turn-by-turn directions"))
 	_row(rows, "Subtitles", _check("subtitles", "Show subtitles in cutscenes"))
 	_row(rows, "Subtitle size", _choice("subtitle_size", ["normal", "large", "xlarge"], ["NORMAL", "LARGE", "EXTRA LARGE"]))
 	_row(rows, "HUD", _check("simple_hud", "Simple phone HUD (move, look, fire, enter)"))

@@ -14,6 +14,8 @@ extends Control
 
 const Geo := preload("res://scripts/nav/world_geo.gd")
 const Waypoint := preload("res://scripts/nav/waypoint.gd")
+const VoiceNav := preload("res://scripts/nav/voice_nav.gd")
+const Settings := preload("res://scripts/front/settings_store.gd")
 
 const DIAM := 172.0
 var region: Node              # a region_3d.gd (or null)
@@ -33,6 +35,9 @@ var rings: Array = []
 var area := ""                             # the line under the dial when there is no region
 var opens_map := true                     # a tap opens the map (false: a tap zooms, as before)
 var _down_ms := -1
+var _voice := VoiceNav.new()               # spoken directions (nav/voice_nav.gd), switched by Settings `gps_voice`
+var _voice_t := 0.0
+var _voice_btn: Button
 var route_local := PackedVector2Array()    # the road route to the waypoint, in the region's local x / z
 var _route_key := ""
 var _route_t := 0.0
@@ -66,6 +71,16 @@ func _ready() -> void:
 	_mask.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
 	_mask.draw.connect(func(): _mask.draw_circle(_mask.size * 0.5, DIAM * 0.5 - 2.0, Color.WHITE))
 	add_child(_mask)
+	_voice_btn = Button.new()
+	_voice_btn.name = "VoiceButton"
+	_voice_btn.focus_mode = Control.FOCUS_NONE
+	_voice_btn.add_theme_font_size_override("font_size", 10)
+	_voice_btn.position = Vector2(DIAM - 72.0, DIAM - 18.0)
+	_voice_btn.size = Vector2(72.0, 22.0)
+	_voice_btn.mouse_filter = Control.MOUSE_FILTER_STOP
+	_voice_btn.pressed.connect(_toggle_voice)
+	add_child(_voice_btn)
+	_sync_voice_btn()
 	_bg = Control.new()     # the sea / slate under the map, apart from _ground so the map's shader never tones it
 	_bg.size = Vector2(DIAM, DIAM)
 	_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -184,6 +199,10 @@ func _process(_dt: float) -> void:
 	if _route_t <= 0.0:
 		_route_t = 1.0
 		_update_route()
+	_voice_t += _dt
+	if _voice_t >= 0.5:
+		_speak_directions(_voice_t)
+		_voice_t = 0.0
 	_dial.queue_redraw()
 	_bg.queue_redraw()
 	_ground.queue_redraw()
@@ -196,6 +215,40 @@ func _cam() -> Camera3D:
 	if region and region.camera():
 		return region.camera()
 	return get_viewport().get_camera_3d()
+
+## spoken directions along the route to the waypoint; silent when the voice is off (the button / Settings)
+func _speak_directions(dt: float) -> void:
+	if not bool(Settings.get_value("gps_voice")):
+		_voice.reset()
+		return
+	if route_local.size() < 2:
+		_voice.reset()
+		return
+	var line := _voice.step(route_local, _centre(), dt)
+	if line != "":
+		say(line)
+
+## the system voice; nothing when the device has none
+static func say(line: String) -> void:
+	var vs: PackedStringArray = DisplayServer.tts_get_voices_for_language("en")
+	if vs.is_empty():
+		return
+	DisplayServer.tts_speak(line, vs[0], 80, 1.0, 1.0, 0, true)
+
+func _toggle_voice() -> void:
+	var on := not bool(Settings.get_value("gps_voice"))
+	Settings.set_value("gps_voice", on)
+	_voice.reset()
+	_sync_voice_btn()
+	if on:
+		say("Voice directions on.")
+	else:
+		DisplayServer.tts_stop()
+
+func _sync_voice_btn() -> void:
+	if _voice_btn:
+		_voice_btn.text = "VOICE ON" if bool(Settings.get_value("gps_voice")) else "VOICE OFF"
+		_voice_btn.modulate = Color(1, 1, 1, 0.95) if bool(Settings.get_value("gps_voice")) else Color(1, 1, 1, 0.55)
 
 ## the compass heading the dial is turned to (what the camera looks along)
 func view_heading() -> float:
