@@ -9,10 +9,12 @@ signal flew(code: String)
 signal transit(map_id: String)   ## the Thalassia sub-dock's dive to another land (world/thalassia_habitat.gd)
 ## the Sky Sovereign came down (sky_sovereign.gd): main.gd hides this view and opens his fight
 signal unique_called(mission: String)
+signal job_called(kind: String, id: String)   ## a mission giver taken up out here (mission/world_jobs.gd): "story" / "side"
 
 const Air := preload("res://scripts/airport/airport.gd")
 const Region3D := preload("res://scripts/region_3d.gd")
 const Player := preload("res://scripts/player/operator_player.gd")
+const Stage := preload("res://scripts/mission/stage.gd")
 const TouchControls := preload("res://scripts/player/touch_controls.gd")
 const Gunplay := preload("res://scripts/combat/gunplay.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
@@ -123,6 +125,7 @@ func _ready() -> void:
 		func(p: Vector3) -> bool: return region.surface(p.x, p.z) == "step_sand",
 		float(preload("res://scripts/world/destination_switcher.gd").for_land(String(region.map_id)).get("wet_band", 1.35)))
 	operator.obstacles = region.building_boxes()
+	_jobs_build()
 	operator.position = region.stand_point()
 	if border:
 		operator.position = border_point()
@@ -284,6 +287,8 @@ func _process(dt: float) -> void:
 	if _step_gate(dt):
 		return
 	if _step_mouth():
+		return
+	if _step_jobs():
 		return
 	if map_id == "thalassia" and _step_tube(dt):
 		return
@@ -547,9 +552,124 @@ func _sovereign(dt: float) -> void:
 		controls.toast("The wind over the crater stops dead.")
 		get_tree().create_timer(1.5).timeout.connect(func(): unique_called.emit(Sovereign.MISSION))
 
+# ------------------------------------------------------------------------------------------------ mission givers
+## the missions that begin in this land (mission/world_jobs.gd, Dec 30): the giver stands at the mission's starting place
+## with its marker over them (gold for the story, teal for a side job) — the same node shows on the land's map. Walk up
+## and TALK starts it (main.gd `_job_called`); back from it, the givers are stood again for what is open now.
+const WorldJobs := preload("res://scripts/mission/world_jobs.gd")
+const NavMarkers := preload("res://scripts/nav/nav_markers.gd")
+const JOB_COL := { "story": Color(1.0, 0.82, 0.3), "side": Color(0.4, 0.92, 0.85) }
+var givers: Array = []        # [{job, node}]
+var _job_prompt := ""
+
+func _jobs_build() -> void:
+	for g in givers:
+		if is_instance_valid(g.node):
+			(g.node as Node).queue_free()
+	givers.clear()
+	if not region or not operator:
+		return
+	var org: Vector2 = region.origin()
+	var boxes: Array = region.building_boxes()
+	var placed: Array = []
+	for j in WorldJobs.jobs(map_id):
+		var l := _job_spot((j.map as Vector2) - org, boxes, placed)
+		placed.append(l)
+		var at := Vector3(l.x, region.ground(l.x, l.y), l.y)
+		var who := String(j.giver).to_upper()
+		var node: Node3D
+		if who != "":
+			var body := Player.new()
+			region.world().add_child(body)
+			body.position = at
+			body.ground_at = operator.ground_at
+			body.civilian = not Stage.is_operator(who)
+			body.build(Stage.look_of(who))
+			body.scale = Vector3.ONE * Stage.scale_of(who)
+			node = body
+		else:
+			node = Node3D.new()
+			region.world().add_child(node)
+			node.position = at
+		# a column of light over them, seen from afar like the dungeons' glow
+		var beam := MeshInstance3D.new()
+		var cm := CylinderMesh.new()
+		cm.top_radius = 0.18
+		cm.bottom_radius = 0.35
+		cm.height = 14.0
+		beam.mesh = cm
+		var mt := StandardMaterial3D.new()
+		mt.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mt.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mt.albedo_color = Color(JOB_COL[j.kind].r, JOB_COL[j.kind].g, JOB_COL[j.kind].b, 0.22)
+		mt.cull_mode = BaseMaterial3D.CULL_DISABLED
+		beam.material_override = mt
+		beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		beam.position = Vector3(0, 9.4, 0)       # from just over their head up, so the person stands clear of it
+		beam.name = "JobBeam"
+		node.add_child(beam)
+		node.set_meta("job", j)
+		NavMarkers.mark(node, String(j.title), JOB_COL[j.kind], "objective", 2.4)
+		givers.append({ "job": j, "node": node })
+
+## where a giver stands: the place itself when it is open ground, else the nearest open ground round it — out of the
+## buildings (a place's point is often the building itself), out of the water, a little apart from the other givers
+func _job_spot(l: Vector2, boxes: Array, placed: Array) -> Vector2:
+	var water: float = region.water_level()
+	for rad in [0.0, 4.0, 7.0, 10.0, 14.0, 19.0, 25.0, 32.0, 40.0]:
+		var n := 1 if rad == 0.0 else 12
+		for k in n:
+			var c := l + Vector2(cos(TAU * k / n), sin(TAU * k / n)) * float(rad)
+			if region.over_water(c.x, c.y) or region.ground(c.x, c.y) < water + 0.3:
+				continue
+			var foot := AABB(Vector3(c.x - 1.2, -1000, c.y - 1.2), Vector3(2.4, 3000, 2.4))
+			var clear := true
+			for b: AABB in boxes:
+				if b.intersects(foot):
+					clear = false
+					break
+			for q: Vector2 in placed:
+				if q.distance_to(c) < 3.0:
+					clear = false
+			if clear:
+				return c
+	return l
+
+## TALK at a giver: true when this frame started a mission
+func _step_jobs() -> bool:
+	var best: Dictionary = {}
+	var bd := WorldJobs.TALK_R
+	for g in givers:
+		var n: Node3D = g.node
+		if not is_instance_valid(n):
+			continue
+		var d := Vector2(operator.position.x - n.position.x, operator.position.z - n.position.z).length()
+		if d < 14.0 and n is Player:
+			# they look at you as you come up
+			(n as Player).rig.rotation.y = lerp_angle((n as Player).rig.rotation.y, atan2(operator.position.x - n.position.x, operator.position.z - n.position.z), 0.1)
+		if d < bd:
+			bd = d
+			best = g
+	var want := ""
+	if not best.is_empty():
+		var j: Dictionary = best.job
+		var gv := String(j.giver).capitalize()
+		want = ("TALK  ·  %s  ·  %s" % [gv, String(j.title)]) if gv != "" else ("BEGIN  ·  %s" % String(j.title))
+	if want != _job_prompt:
+		_job_prompt = want
+		controls.prompt(want)
+	if want != "" and controls.take_enter():
+		_job_prompt = ""
+		controls.prompt("")
+		var j2: Dictionary = best.job
+		job_called.emit(String(j2.kind), String(j2.id))
+		return true
+	return false
+
 ## back from his fight: the mark (or its absence) shows on the operator at once
 func refresh_mark() -> void:
 	_sov_read = 0.0
+	_jobs_build()     # back from a mission (or his fight): the givers for what is open now
 	if region:
 		region.camera().current = true
 	if operator and operator.get("rig"):

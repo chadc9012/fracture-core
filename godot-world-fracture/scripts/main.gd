@@ -457,6 +457,8 @@ func _show_from_street(view: Control) -> void:
 		view.story_next.connect(_roll_on.bind(view))
 	if view.has_signal("unique_called"):
 		view.unique_called.connect(_unique_called.bind(view))
+	if view.has_signal("job_called"):
+		view.job_called.connect(_job_called.bind(view))
 	add_child(view)
 
 func _airport_view(code: String, arriving: bool) -> Control:
@@ -620,6 +622,9 @@ func _director_launch(action: String, arg: String) -> void:
 			_open_descent()
 		"side":
 			_open_side_board()
+		"side_one":
+			# one side mission, from its giver's node on a land's map (mission/world_jobs.gd)
+			_open_side(arg)
 		"journal":
 			_open_journal()
 		"dungeon":
@@ -769,6 +774,24 @@ func _unique_called(mission: String, view: Control) -> void:
 	view.visible = false
 	view.process_mode = Node.PROCESS_MODE_DISABLED
 	_open_unique(mission, true)
+
+## a mission taken up from its giver out in a land (arrival_view.gd givers, mission/world_jobs.gd): the land sleeps under
+## the mission, as under the Sovereign's fight, and wakes with you where you stood
+func _job_called(kind: String, id: String, view: Control) -> void:
+	if descent or _from_street != view:
+		return
+	_under_unique = view
+	view.visible = false
+	view.process_mode = Node.PROCESS_MODE_DISABLED
+	if kind == "side":
+		_open_side(id)
+		return
+	descent = _story_view()
+	if descent.has_signal("closed"):
+		descent.closed.connect(_close_descent)
+	descent.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(descent)
+	_planet_live(false)
 
 func _close_descent() -> void:
 	if descent:

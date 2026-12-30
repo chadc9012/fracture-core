@@ -65,6 +65,7 @@ const ACT_KINDS := {
 	"patrol": { "label": "PATROL", "glyph": "◎", "color": Color(0.55, 1.0, 0.6) },
 	"strike": { "label": "SPEARHEAD OP", "glyph": "✦", "color": Color(0.55, 0.75, 1.0) },
 	"story": { "label": "STORY", "glyph": "◆", "color": Color(1.0, 0.82, 0.3) },
+	"side": { "label": "SIDE MISSION", "glyph": "◇", "color": Color(0.4, 0.92, 0.85) },     # mission/world_jobs.gd: a giver standing here
 	"event": { "label": "WORLD EVENT", "glyph": "!", "color": Color(1.0, 0.7, 0.25) },
 	"dungeon": { "label": "DUNGEON", "glyph": "∏", "color": Color(0.72, 0.5, 1.0) },     # dungeon_entrances.gd: once found
 	"cave": { "label": "CAVE", "glyph": "⌒", "color": Color(0.55, 0.9, 0.7) },     # explore/cave_mouths.gd: once found
@@ -978,6 +979,7 @@ func _show_card() -> void:
 			"patrol": go_txt = "LAUNCH PATROL"
 			"strike": go_txt = "LAUNCH STRIKE"
 			"story": go_txt = "LAUNCH"
+			"side": go_txt = "LAUNCH"
 			"dungeon": go_txt = "LAUNCH DUNGEON"
 		if go_txt != "" and not in_game:
 			var gb := _btn(go_txt)
@@ -1082,6 +1084,17 @@ static func activities(id: String, md: Dictionary) -> Array:
 		var stp := Vector2(float(st.x), float(st.z)) if not st.is_empty() else centre - Vector2(float(b.span) * 0.2, 0)
 		out.append({ "act": "story", "name": "FRACTURE DESCENT · " + String(STORY_LANDS[id]), "x": stp.x, "z": stp.y, "action": "descent", "arg": "",
 			"power": 0, "desc": "The story's road out of Nexus: the forest relays, the swamps, the Neon core and the Lockdown Warden." })
+	# the missions that begin here (mission/world_jobs.gd, Dec 30): the story's next one and the side missions open now,
+	# each where its giver stands
+	for j in load("res://scripts/mission/world_jobs.gd").jobs(id):
+		var jm: Vector2 = j.map
+		var gv := String(j.giver).capitalize()
+		if String(j.kind) == "story":
+			out.append({ "act": "story", "name": String(j.title), "x": jm.x, "z": jm.y, "action": "story", "arg": String(j.id), "power": 0,
+				"desc": ("The main story goes on here. %s is waiting." % gv) if gv != "" else "The main story goes on here." })
+		else:
+			out.append({ "act": "side", "name": String(j.title), "x": jm.x, "z": jm.y, "action": "side_one", "arg": String(j.id), "power": 0,
+				"desc": ("%s has a job for you. Find them here, or launch it from the map." % gv) if gv != "" else "A job waits here." })
 	# the land's dungeon, once its way in has been found out here (dungeon_entrances.gd, owner Dec 2)
 	var DE := load("res://scripts/dungeon/dungeon_entrances.gd")
 	if DE.LANDS.has(id) and DE.is_found(String(DE.LANDS[id].id)):
@@ -1364,7 +1377,7 @@ func show_panel(a: Dictionary) -> void:
 	if not in_game:
 		match act:
 			"landing": go_txt = "FAST TRAVEL" if bool(a.get("safe", false)) else "TRAVEL IN FROM THE BORDER"
-			"patrol", "strike", "story": go_txt = "LAUNCH"
+			"patrol", "strike", "story", "side": go_txt = "LAUNCH"
 	var wp_btn := _btn("◆ CLEAR WAYPOINT" if wp_here else "◆ SET WAYPOINT", WP_COL if go_txt == "" else Color(0, 0, 0, 0))
 	wp_btn.pressed.connect(func():
 		if wp_here:
