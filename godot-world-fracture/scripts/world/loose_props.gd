@@ -25,6 +25,19 @@ const G := 9.8
 ## can, a crate or a drum never stirs; calm air moves nothing
 const SAIL := { "soda_can": 0.55, "bottle": 0.5, "cardboard_box": 5.5, "trash_bag": 4.0, "traffic_cone": 0.4 }
 const WeatherRules := preload("res://scripts/world/weather.gd")
+const Sound := preload("res://scripts/audio/sound.gd")
+## what each sounds like (owner, Dec 29: "kicking a can, everything in the game needs a corresponding sound"): the kick,
+## the landing (each bounce), the roll — tools/make_world_sfx.py's cues
+const SOUNDS := {
+	"soda_can": { "kick": "can_kick", "land": "can_land", "roll": "can_roll", "db": -2.0 },
+	"bottle": { "kick": "bottle_clink", "land": "bottle_clink", "roll": "", "db": -4.0 },
+	"cardboard_box": { "kick": "box_thud", "land": "box_thud", "roll": "", "db": -8.0 },
+	"traffic_cone": { "kick": "box_thud", "land": "box_thud", "roll": "", "db": -6.0 },
+	"trash_bag": { "kick": "bag_rustle", "land": "bag_rustle", "roll": "", "db": -8.0 },
+	"wooden_crate": { "kick": "box_thud", "land": "box_thud", "roll": "", "db": -3.0 },
+	"steel_drum": { "kick": "metal_clang", "land": "metal_clang", "roll": "", "db": -2.0 },
+}
+var sounded: Array = []            # [cue, kind] of the sounds made (tests read it)
 var wind_override := Vector4.INF     # tests
 const PLAYER_R := 0.32
 const PLAYER_MASS := 80.0
@@ -36,6 +49,8 @@ class Prop:
 	var spin := Vector3.ZERO      # rad/s about world axes
 	var resting := true
 	var on_side := false
+	var hush := 0.0               # seconds before it can sound again (a lean is one sound, not sixty)
+	var rolled := 0.0
 
 var player: Node3D
 static var default_player: Node3D   # the player when the host had none yet at setup
@@ -94,6 +109,8 @@ func _process(dt: float) -> void:
 	for p in props:
 		var n := p.node
 		var k: Dictionary = KIND[p.kind]
+		p.hush = maxf(p.hush - dt, 0.0)
+		p.rolled = maxf(p.rolled - dt, 0.0)
 		var m := float(k.mass)
 		var r := float(k.r)
 		# the wind on it: only past what holds it still (its friction on the ground, rolling or sliding)
@@ -124,6 +141,8 @@ func _process(dt: float) -> void:
 					if m < 8.0:
 						add.y += closing * 0.35 * share   # a kick lifts it off the ground
 					p.vel += add
+					if p.hush <= 0.0 and add.length() > 0.25:
+						_sound(p, "kick", clampf(closing / 4.0, 0.3, 1.0), pp)
 					p.spin += Vector3(dir.z, randf_range(-0.6, 0.6), -dir.x) * closing * share * (4.0 if bool(k.rolls) else 2.0) / maxf(r * 4.0, 0.3) * (1.0 if m < 8.0 else 0.0)   # a heavy thing slides, it doesn't tumble
 					p.resting = false
 				# never inside the body: pushed out of it
@@ -140,6 +159,9 @@ func _process(dt: float) -> void:
 		var floor_y := gy + (r if p.on_side else 0.0)
 		if n.position.y < floor_y:
 			n.position.y = floor_y
+			# coming down onto the ground is heard, even a little drop (a can clinks down off a kick)
+			if p.vel.y < -0.6 and (p.hush <= 0.0 or p.kind == "soda_can"):
+				_sound(p, "land", clampf(-p.vel.y / 5.0, 0.25, 1.0), pp)
 			if p.vel.y < -1.2:
 				p.vel.y = -p.vel.y * (0.35 if m < 3.0 else 0.15)   # a can clatters, a crate thumps
 				p.spin *= 0.7
@@ -159,6 +181,9 @@ func _process(dt: float) -> void:
 					var hv := Vector3(p.vel.x, 0, p.vel.z)
 					if hv.length() > 0.05:
 						p.spin = Vector3(hv.z, 0, -hv.x) / maxf(r, 0.03) * 0.5
+					if hv.length() > 1.0 and p.rolled <= 0.0 and String(SOUNDS.get(p.kind, {}).get("roll", "")) != "":
+						p.rolled = 1.4
+						_sound(p, "roll", clampf(hv.length() / 4.0, 0.3, 1.0), pp)
 		if p.spin.length() > 0.01:
 			n.rotate(p.spin.normalized(), p.spin.length() * dt)
 		# lying down: a light round prop that has tumbled settles on its side; everything else settles back upright
@@ -178,3 +203,19 @@ func _process(dt: float) -> void:
 				n.global_transform.basis = Basis(Vector3.UP, yaw)
 				n.position.y = gy
 			p.resting = true
+
+## one of its sounds, as loud as the hit (`strength` 0..1), from where it is
+func _sound(p: Prop, what: String, strength: float, listener: Vector3) -> void:
+	var snd: Dictionary = SOUNDS.get(p.kind, {})
+	var cue := String(snd.get(what, ""))
+	if cue == "":
+		return
+	p.hush = 0.12 if what == "land" else 0.35
+	sounded.append([cue, p.kind])
+	if sounded.size() > 32:
+		sounded.pop_front()
+	var db := float(snd.get("db", 0.0)) + linear_to_db(clampf(strength, 0.05, 1.0))
+	if listener == Vector3.INF:
+		Sound.sfx(cue, db)
+	else:
+		Sound.sfx_at(cue, p.node.global_position if p.node.is_inside_tree() else p.node.position, listener, db)

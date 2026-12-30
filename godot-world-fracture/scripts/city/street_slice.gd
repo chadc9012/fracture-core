@@ -3917,7 +3917,7 @@ func enter_car(c: Node3D) -> void:
 	else:
 		controls.toast("Driving " + _car_name(c) + " · hold BRAKE to stop, EXIT to get out")
 	Sound.sfx("click", -6.0)
-	_bank = EngineBank.for_class(String(Catalog.vehicle(id).get("cls", "street")))
+	_bank = EngineBank.for_vehicle(id, String(Catalog.vehicle(id).get("cls", "street")), String(Catalog.vehicle(id).get("cat", "")))
 	Sound.loop("engine", "hover" if bool(perf.get("hover", false)) else String(_bank.sample), -9.0 + float(_bank.db), 0.5 if Handling.kind_of(id) == "TANK" else 0.8)
 	if tank:
 		Sound.loop("treads", "tank_tread", -60.0, 0.6)
@@ -3925,6 +3925,7 @@ func enter_car(c: Node3D) -> void:
 	if not bool(perf.get("hover", false)):
 		Sound.loop("tyres", "tyre_roll", -60.0, 0.6)
 		Sound.loop("skid", "tyre_skid", -60.0, 1.0)
+		Sound.loop("tyres_off", "tyre_gravel", -60.0, 1.0)     # off the asphalt: the beach's sand (Dec 30)
 	var saved := String(Settings.get_value("radio"))
 	if saved != "" and Radio.station_def(saved).size() > 0:
 		Sound.radio_on(saved)
@@ -3991,6 +3992,7 @@ func exit_car() -> void:
 	Sound.loop_stop("engine")
 	Sound.loop_stop("tyres")
 	Sound.loop_stop("skid")
+	Sound.loop_stop("tyres_off")
 	Sound.loop_stop("treads")
 	Sound.radio_off()
 	_radio_button.visible = false
@@ -4044,6 +4046,7 @@ func sound_off() -> void:
 	Sound.loop_stop("engine")
 	Sound.loop_stop("tyres")
 	Sound.loop_stop("skid")
+	Sound.loop_stop("tyres_off")
 	Sound.radio_off()
 
 func _exit_tree() -> void:
@@ -4054,6 +4057,14 @@ func _exit_tree() -> void:
 ## (facility.gd damage_through) and the garage repairs it
 const CRASH_SPEED := 10.0
 var crash_log: Array = []     # [vehicle id, damage added] per crash, for the tests
+var last_crash_cue := ""
+var tyre_ground := "asphalt"
+
+## the ground under the car's tyres, for their sound: the coast's beach past the promenade is sand, the rest is paved
+func tyre_ground_at(p: Vector3) -> String:
+	if style == "coast" and p.x > ROAD_W * 0.5 + WALK_W + 0.5:
+		return "sand"
+	return "asphalt"
 
 ## the benches on the loaded blocks, where a walker sits: "x,z" -> [seat (world), side]
 var bench_spots := {}
@@ -4155,6 +4166,11 @@ func _drive(dt: float) -> void:
 		_crash_damage(car, speed_was)
 	# a hit you feel (Dec 4 feel pass): the body knocks on its springs and the camera shakes with the speed lost
 	var lost: float = speed_was - absf(car.speed)
+	# the hit heard (Dec 30): a crunch with glass going at speed, a bump below it
+	if car.hits > hits_was and speed_was > 2.0:
+		var big := speed_was > CRASH_SPEED or lost > 8.0
+		last_crash_cue = "car_crash" if big else "car_bump"
+		Sound.sfx(last_crash_cue, clampf(-14.0 + speed_was * 0.5, -14.0, 0.0), 0.08)
 	if car.hits > hits_was and lost > 3.0:
 		car.jolt(clampf(lost / 25.0, 0.0, 1.0))
 		operator.add_shake(clampf(lost / 30.0, 0.15, 0.9))
@@ -4236,10 +4252,14 @@ func _drive(dt: float) -> void:
 		_last_throttle = throttle
 	var sp := absf(car.speed)
 	var roll := clampf(sp / 40.0, 0.0, 1.0)
-	Sound.loop_set("tyres", 0.6 + roll * 0.8, -60.0 if sp < 0.5 else -28.0 + roll * 16.0)
 	var skid := smoothstep(0.15, 0.55, car.slip_angle()) * clampf((sp - 4.0) / 10.0, 0.0, 1.0)
 	_skid = move_toward(_skid, skid, dt * 6.0)       # eased, so a twitch of the wheel doesn't chirp
-	Sound.loop_set("skid", 0.9 + _skid * 0.2, -60.0 if _skid < 0.02 else lerpf(-24.0, -5.0, _skid))
+	# what the tyres are on: the asphalt hums and squeals; the coast's sand hisses and crunches, and never squeals
+	tyre_ground = tyre_ground_at(c.position)
+	var paved := tyre_ground == "asphalt"
+	Sound.loop_set("tyres", 0.6 + roll * 0.8, -60.0 if sp < 0.5 or not paved else -28.0 + roll * 16.0)
+	Sound.loop_set("skid", 0.9 + _skid * 0.2, -60.0 if _skid < 0.02 or not paved else lerpf(-24.0, -5.0, _skid))
+	Sound.loop_set("tyres_off", 0.7 + roll * 0.6, -60.0 if sp < 0.5 or paved else -24.0 + roll * 14.0 + _skid * 6.0)
 	_radio_button.text = Sound.radio_line()
 
 

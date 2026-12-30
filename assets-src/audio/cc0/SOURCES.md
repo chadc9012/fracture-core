@@ -20,3 +20,14 @@ dedication) unless its row says otherwise: no attribution is required; the autho
 | bb-spring-blade-1.wav, bb-click-2.wav | "Smol Mechanisms" (May 2021; same repository; its README: public domain, CC0) | Ben Burnes | CC0 1.0 | reload |
 | fs401556-engine-low.wav, fs401552-engine-idle.wav, fs401551-engine-high.wav | Freesound 401556 / 401552 / 401551 via the Trackstorm project's CC0 derivatives (vehicle/low, idle, high) | GiocoSound | CC0 1.0 | engine |
 | rd-metal-hit-1.wav, rd-metal-hit-2.wav, rd-metal-hit-3.wav | "100 CC0 wood and metal SFX" (OpenGameArt; github.com/lavenderdotpet/CC0-Public-Domain-Sounds 100-CC0-wood-metal-SFX, metal_hit_01..03.ogg, mono) | rubberduck | CC0 1.0 | ladder_step (x3); rd-metal-close.wav also ladder_grab |
+| ad-dog-{1,2,3,5,6}.wav | "angerdog" (github.com/lavenderdotpet/CC0-Public-Domain-Sounds, angerdog/*.ogg, mono 44.1 kHz) | (the repository's CC0 collection) | CC0 1.0 | dog_bark, dog_bark_small, dog_far (single barks cut out by tools/make_world_sfx.py) |
+| bb-cat-meow-1..5.wav | "Micro Pack - Cat Meows" (same repository) | Ben Burnes | CC0 1.0 | cat_meow |
+| bb-can-*.wav (flick, tap, roll-1/2, clatter-1..3, drop, crush) | "Micro Pack - Small Can" (same repository) | Ben Burnes | CC0 1.0 | can_kick, can_roll, can_land |
+| bb-rustle.wav | "BB_Retail Therapy Sample Pack", Squeaky Rustling (same repository) | Ben Burnes | CC0 1.0 | bag_rustle |
+| boa-growl-1..3.wav | "beast_or_animal" Growl takes (same repository) | (the repository's CC0 collection) | CC0 1.0 | big_cat_growl, dog_growl, the bear's and the gator's under-layer |
+| cr-*.wav (roar-01..06, grunt-01..04, scream-01/02, cute-01..04, hurt-01..03, howl) | "80 CC0 creature SFX" 1 and 2 (same repository) | rubberduck | CC0 1.0 | bear_roar, bear_huff, gator_bellow, boar_grunt, fox_scream, big_cat_scream, monkey_chatter / _screech, raccoon_chitter, animal_hurt (re-pitched to each animal's size) |
+| bfh-*.wav (glass, wood, metal, rock hits, breaks, falls) | "75 CC0 breaking / falling / hit SFX" (same repository) | rubberduck | CC0 1.0 | glass_break, bottle_clink, metal_clang, box_thud, impact_*, car_crash, car_bump, glass_tinkle |
+| ki-impact*.wav | Kenney "Impact Sounds" (same repository, kenney_impactsounds) | Kenney | CC0 1.0 | box_thud, metal_clang, impact_*, rabbit_thump, shell_drop |
+| wf-ric-1/2.wav, wf-flesh-1/2.wav | Warfork's CC0 assets (same repository, warfork-cc0/sounds/weapons ric1, ric2, blade_hitflsh1/2) | the Warfork team | CC0 1.0 | ricochet, impact_concrete / _metal's ricochet tails, impact_flesh |
+| mud-01..06.wav | "25 CC0 mud SFX" (same repository) | rubberduck | CC0 1.0 | impact_dirt, impact_concrete's grit |
+| splash-01..06.wav | "40 CC0 water / splash / slime SFX" (same repository) | rubberduck | CC0 1.0 | impact_water, splash_small |

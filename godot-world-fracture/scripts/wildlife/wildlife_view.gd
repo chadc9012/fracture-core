@@ -7,6 +7,8 @@ extends Node3D
 
 const Wildlife := preload("res://scripts/wildlife/wildlife.gd")
 const Gunplay := preload("res://scripts/combat/gunplay.gd")
+const AnimalVoices := preload("res://scripts/audio/animal_voices.gd")
+const Sound := preload("res://scripts/audio/sound.gd")
 const FOX := "res://models/animals/fox.glb"
 
 var rules: Wildlife
@@ -20,6 +22,8 @@ var _targets := {}      # Critter -> Target
 var _player: Node3D
 var _last_pos := Vector3.ZERO
 var _speed := 0.0
+var voices := AnimalVoices.new()
+var heard: Array = []    # the last calls played (tests read it)
 
 func setup(player: Node3D, g: Node3D, ground: Callable, wet: Callable, seed := 7) -> void:
 	rules = Wildlife.new(seed)
@@ -361,6 +365,11 @@ func step(dt: float) -> void:
 	_last_pos = pos
 	var threat := { "pos": Vector2(pos.x, pos.z), "speed": _speed, "sprinting": _speed > 6.0 }
 	rules.step_all(dt, threat, night, is_wet)
+	# their voices (Dec 30 sound pass, audio/animal_voices.gd): calls, alarms, the charge, the hurt
+	var ear := (_player.global_position if _player and _player.is_inside_tree() else pos) + Vector3(0, 1.6, 0)
+	heard = voices.listen(rules.critters, ear, dt, night, ground_at)
+	for h in heard:
+		Sound.sfx_at(String(h[0]), (h[1] as Vector3) if not is_inside_tree() else to_global(h[1]), ear, float(h[2]))
 	for c in bodies:
 		var root: Node3D = bodies[c]
 		var p: Dictionary = Wildlife.profile(c.species)

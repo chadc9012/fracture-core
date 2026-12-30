@@ -14,6 +14,9 @@ const TROOP_R := 70.0         # trees within this of the player hold the troop
 const PER_TROOP := 6
 
 enum M { SIT, LEAP, DOWN, FORAGE, UP }
+const Sound := preload("res://scripts/audio/sound.gd")
+var calls := 0                # chatter / screeches played (the tests read it)
+var _chat := 4.0              # seconds to the troop's next chatter
 
 class Monkey:
 	var node: Node3D
@@ -122,12 +125,19 @@ func step(dt: float) -> void:
 	var at := Vector2(pp.x, pp.z)
 	if centre == Vector2.INF or centre.distance_to(at) > TROOP_R * 1.5:
 		lay(at)
+	# the troop talking among itself now and then, from one of them
+	_chat -= dt
+	if _chat <= 0.0 and not monkeys.is_empty():
+		_chat = _rng.randf_range(5.0, 14.0)
+		_call("monkey_chatter", monkeys[_rng.randi() % monkeys.size()], pp, -8.0)
 	for m in monkeys:
 		m.t += dt
 		m.phase += dt
 		var d := Vector2(m.node.position.x - pp.x, m.node.position.z - pp.z).length()
 		if d < FEAR and m.state in [M.SIT, M.FORAGE, M.DOWN, M.UP] and m.fleeing == 0:
 			m.fleeing = 3
+			# the alarm: a screech as it goes (the sound pass, Dec 30)
+			_call("monkey_screech", m, pp, -2.0)
 			if m.state != M.SIT:
 				# on the ground or climbing: straight back up its tree first
 				_go(m, M.UP, m.node.position, m.perch, 0.6)
@@ -222,3 +232,8 @@ func _leap_to(m: Monkey, p: Vector2) -> void:
 	var to := perch_of(p)
 	_go(m, M.LEAP, m.perch, to, 0.45 + m.perch.distance_to(to) * 0.05)
 	m.tree = p
+
+func _call(cue: String, m: Monkey, pp: Vector3, db: float) -> void:
+	calls += 1
+	var at := m.node.global_position if m.node.is_inside_tree() else m.node.position
+	Sound.sfx_at(cue, at, pp, db)

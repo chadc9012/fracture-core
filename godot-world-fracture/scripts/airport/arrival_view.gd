@@ -170,6 +170,8 @@ func _ready() -> void:
 	gunplay = Gunplay.new()
 	region.world().add_child(gunplay)
 	gunplay.setup(operator, operator.obstacles)
+	# what the rounds hit out here, for their sound (gunplay.impact_surface): rock and dirt in the wild, the street in town
+	gunplay.surface = String({ "town": "concrete", "volcanic": "concrete" }.get(String(WILD_KIND.get(map_id, "")), "dirt"))
 	if People.ROSTERS.has(dest) and region_id == "":
 		npcs = NpcStreet.new()
 		npcs.origin = Vector3(operator.position.x, 0, operator.position.z)
@@ -723,6 +725,7 @@ var _surf_t := 0.0
 func _exit_tree() -> void:
 	load("res://scripts/audio/sound.gd").space_pop(self)
 	load("res://scripts/audio/sound.gd").loop_stop("surf")
+	load("res://scripts/audio/sound.gd").loop_stop("life")
 
 # ------------------------------------------------------------------------------------------------ the land's animals
 ## which wildlife a land keeps (wildlife_view.gd populate_land)
@@ -756,12 +759,28 @@ func _wild_step(dt: float) -> void:
 		_wild_centre = at
 	if wildlife:
 		wildlife.step(dt)
+	_life_bed()
 	# monkeys up in the trees of the tropical lands (wildlife/tree_monkeys.gd): a troop round the player, re-laid as they go
 	if monkeys == null and String(WILD_KIND.get(map_id, "")) in ["tropical", "swamp"] and not region._tree_pts.is_empty() \
 			and preload("res://scripts/phone.gd").crowd() > 0.05:
 		monkeys = preload("res://scripts/wildlife/tree_monkeys.gd").new()
 		region.world().add_child(monkeys)
 		monkeys.setup(operator, region._tree_pts, func(x: float, z: float) -> float: return region.ground(x, z), 11)
+
+## the green lands' own life under everything (Dec 30 sound pass): birdsong by day, crickets by night
+var life_bed := ""
+func _life_bed() -> void:
+	var want := ""
+	if String(WILD_KIND.get(map_id, "")) in ["forest", "tropical", "swamp"]:
+		want = "crickets" if float(region._style.get("night", 0.0)) > 0.5 else "birds_day"
+	if want == life_bed:
+		return
+	life_bed = want
+	var snd := load("res://scripts/audio/sound.gd")
+	if want == "":
+		snd.loop_stop("life")
+	else:
+		snd.loop("life", want, -20.0 if want == "birds_day" else -22.0, 1.0)
 
 ## a kill's drop (gear_store.gd roll_drop, rolled at the operator's power) as an engram on the ground (engram_drop.gd);
 ## wildlife and broken cover drop nothing

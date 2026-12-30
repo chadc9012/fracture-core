@@ -10,6 +10,16 @@ extends Node3D
 ## One MultiMesh per look (paper / leaves): a few dozen quads, one draw each.
 const WeatherRules := preload("res://scripts/world/weather.gd")
 const Phone := preload("res://scripts/phone.gd")
+const Sound := preload("res://scripts/audio/sound.gd")
+## the sound of it (owner, Dec 29: "wind blowing leafs on the ground"): leaves skittering over the ground when a gust
+## moves the pieces near you (leaves_skitter, louder the more of them go), and in the woods the canopy hissing in the
+## wind (the leaves_wind loop, its level with the wind) — tools/make_world_sfx.py
+const HEAR := 9.0
+var skitters := 0           # skitter sounds played (tests)
+var canopy_db := -80.0      # the canopy loop's level now (tests)
+var _skit_wait := 0.0
+var _moving_was := 0
+var _canopy_on := false
 
 const RADIUS := 28.0        # the ring round the player the pieces live in
 const G := 9.8
@@ -228,7 +238,35 @@ func step(dt: float) -> void:
 		var d := Vector2(p.pos.x - centre.x, p.pos.z - centre.z)
 		if d.length() > RADIUS * 1.15 or (p.falling and not p.air and _rng.randf() < dt * 0.15):
 			_place(p, centre, false)
+	_sound(dt, eff, centre)
 	_draw()
+
+## the leaves on the ground and in the trees, heard
+func _sound(dt: float, eff: float, centre: Vector3) -> void:
+	var moving := 0
+	for p in pieces:
+		if not p.air and not p.falling and Vector3(p.vel.x, 0, p.vel.z).length() > 0.5 and Vector2(p.pos.x - centre.x, p.pos.z - centre.z).length() < HEAR:
+			moving += 1
+	_skit_wait = maxf(_skit_wait - dt, 0.0)
+	# a gust getting them going, or a run of them still going: a skitter, louder for more
+	if moving >= 2 and _skit_wait <= 0.0 and (moving > _moving_was or _rng.randf() < dt * 1.2):
+		_skit_wait = _rng.randf_range(0.5, 1.3)
+		skitters += 1
+		Sound.sfx("leaves_skitter", -20.0 + 8.0 * clampf(moving / 8.0, 0.0, 1.0), 0.12)
+	_moving_was = moving
+	if kind != "street" and is_inside_tree():
+		var want := -60.0 if eff < 0.08 else lerpf(-30.0, -12.0, clampf(eff, 0.0, 1.0))
+		if not _canopy_on:
+			_canopy_on = true
+			canopy_db = -60.0
+			Sound.loop("canopy", "leaves_wind", canopy_db, 1.0)
+		canopy_db = move_toward(canopy_db, want, 20.0 * dt)
+		Sound.loop_set("canopy", 0.9 + 0.2 * clampf(eff, 0.0, 1.0), canopy_db)
+
+func _exit_tree() -> void:
+	Sound.loop_stop("canopy")
+	canopy_db = -80.0
+	_canopy_on = false
 
 func _draw() -> void:
 	var idx := { "paper": 0, "leaf": 0 }

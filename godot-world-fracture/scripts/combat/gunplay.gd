@@ -1004,6 +1004,7 @@ func _step_recoil(dt: float, cam: Camera3D) -> void:
 
 func step(dt: float, cam: Camera3D, trigger: bool, reload: bool, moving_speed: float) -> void:
 	warm += dt
+	_brass_wait = maxf(_brass_wait - dt, 0.0)
 	# primary ammo never runs dry (Destiny): the bag holds at least a magazine behind the one loaded
 	for pg in guns:
 		if pg.ammo == "primary" and pg.reserve < pg.mag_max():
@@ -1069,6 +1070,11 @@ func step(dt: float, cam: Camera3D, trigger: bool, reload: bool, moving_speed: f
 				Sound.sfx(cue, -8.0, 0.05)
 			else:
 				Sound.gun(cue, -2.0)      # the shot with the action cycling under it (audio.gd)
+				# the brass: the spent case rings on the ground a beat later (a powder gun's, not a beam's or a bolt's)
+				if gun().element == "BALLISTIC" and not gun().frame in ["FUSION", "HEAVY"] and _brass_wait <= 0.0 and is_inside_tree():
+					_brass_wait = 0.11
+					brass += 1
+					get_tree().create_timer(0.38 + _rng.randf() * 0.12).timeout.connect(func(): Sound.sfx("shell_drop", -19.0, 0.12))
 		if gun().frame != "BOW":
 			_muzzle_flash(cam)
 		if gun().def().has("projectile"):
@@ -1182,6 +1188,12 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 		spark(end, hit_t != null, Color(hit_t.get_meta("blood", Color(0.85, 0.1, 0.08))) if hit_t != null else Color.WHITE)
 	if hit_t == null and gun().frame == "HEAVY":
 		_debris(end, 6, Color(0.42, 0.4, 0.38), 0.12)     # a cannon round throws up chunks of whatever it hit
+	# the round's sound where it lands (Dec 30 sound pass): a wall, a car, a tree, the dirt, the water, glass, a body
+	if dist < 399.0:
+		var mat := impact_surface(hit_t, hit_box, end, _hit_normal)
+		if mat != "":
+			last_impact = mat
+			Sound.sfx_at("impact_" + mat, end, from, -6.0 if mat != "flesh" else -9.0)
 	if hit_t:
 		# cover has no head, counts no kill and scavenges nothing; it stays down once broken
 		var head := not cover and end.y > hit_t.box.position.y + hit_t.box.size.y * 0.82
@@ -1666,6 +1678,43 @@ static func box_normal(box: AABB, p: Vector3) -> Vector3:
 	return n
 
 var _hit_normal := Vector3.UP
+## what a round hit, for its sound: a target's `material` meta when it has one ("metal", "wood", "glass", "flesh", …),
+## a body ("flesh", or "metal" for the machines, whose blood is coolant blue), cover ("wood" unless it says), the
+## world's `surface_of` (a host's own rule: the street says which boxes are cars and glass) or the scene's `surface`
+## ("concrete" in the city; the ground under the shot "dirt" when the scene says so); "" for a shield, which flashes
+var surface := "concrete"
+var brass := 0                 # cases dropped (tests)
+var _brass_wait := 0.0
+var surface_of: Callable = Callable()
+var last_impact := ""
+func impact_surface(t: Target, box: AABB, at: Vector3, normal: Vector3) -> String:
+	if t != null:
+		if t.has_meta("material"):
+			return String(t.get_meta("material"))
+		if t.has_meta("cover_box") or t.has_meta("prop"):
+			return "wood"
+		if t.shield > 0.0:
+			return ""
+		var b: Color = t.get_meta("blood", Color(0.85, 0.1, 0.08))
+		return "metal" if b.b > b.r + 0.2 else "flesh"
+	if surface_of.is_valid():
+		var m := String(surface_of.call(box, at, normal))
+		if m != "":
+			return m
+	return surface_by_shape(box, normal, surface)
+
+## the obstacles are only boxes; their shape says enough: a car-sized box is a vehicle (metal), a thin column is a post
+## or a pole (metal) in the city and a trunk (wood) in the wild, the top of a low box the ground's own surface
+static func surface_by_shape(box: AABB, normal: Vector3, ground_kind: String) -> String:
+	var s := box.size
+	var long := maxf(s.x, s.z)
+	var short := minf(s.x, s.z)
+	if s.y > 1.0 and s.y < 2.2 and long > 3.4 and long < 6.5 and short > 1.4 and short < 2.6:
+		return "metal"
+	if long < 0.7 and s.y > 2.0:
+		return "metal" if ground_kind == "concrete" else "wood"
+	return ground_kind
+
 func spark(at: Vector3, flesh: bool, blood := Color(0.85, 0.1, 0.08)) -> void:
 	var gore := String(Settings.get_value("gore"))
 	if not (flesh and gore == "off"):
