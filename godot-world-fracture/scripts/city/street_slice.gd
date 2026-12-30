@@ -2170,6 +2170,7 @@ func _buildings() -> void:
 				width = size.x
 				b.position.x = side * (half + size.z * 0.5)     # the facade sits on the back of the sidewalk
 				b.position.z = z + width * 0.5
+				_occlude(b.position, size)
 				if style == "coast":
 					CoastFront.pastel(b, k, side, size)
 				if String(pick[0]) == "casino.glb":
@@ -2179,6 +2180,22 @@ func _buildings() -> void:
 					_casino_front = CasinoFront.build(world, Vector3(side * half, 0.0, b.position.z), -side, size)
 			z += width + _rng.randf_range(0.0, 1.5)
 			k += 1
+
+## an occluder box inside each block (owner's Dec 29 steps): the engine skips drawing the streets behind a tower. Inset from
+## the walls so nothing pops at the edges. Used by Forward+ / Mobile (phones); the Compatibility renderer ignores occluders.
+static func occluder_size(size: Vector3) -> Vector3:
+	return Vector3(maxf(size.x - 2.0, 1.0), maxf(size.y * 0.9, 1.0), maxf(size.z - 2.0, 1.0))
+
+func _occlude(base: Vector3, size: Vector3) -> void:
+	var o := OccluderInstance3D.new()
+	var bo := BoxOccluder3D.new()
+	bo.size = occluder_size(size)
+	o.occluder = bo
+	o.position = base + Vector3(0.0, bo.size.y * 0.5, 0.0)
+	_root().add_child(o)
+	occluders += 1
+
+var occluders := 0          # for tests: how many blocks got one
 
 ## Night facades (Nov 22 benchmark, owner's plan: the Nexus street to target-nexus-night first). The authored blocks are
 ## white with planting and their windows are neutral grey panes in the texture; at night the white glowed and every

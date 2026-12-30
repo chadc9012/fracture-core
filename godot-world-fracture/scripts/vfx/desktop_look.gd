@@ -16,6 +16,7 @@ var envs := 0
 var suns := 0
 var fills := 0
 var lights := 0
+var _lod: Node
 
 ## integrated graphics (Intel): the lighter set
 static func integrated() -> bool:
@@ -43,6 +44,8 @@ func _upgrade_light(l: Light3D) -> void:
 	l.set_meta("light_planned", true)
 	var plan := light_plan(l is SpotLight3D, l.light_energy, l.has_meta("hero_light"))
 	l.shadow_enabled = bool(plan.shadow) and l.shadow_enabled
+	if bool(plan.shadow) and _lod != null:
+		_lod.register(l)             # hero lights: the manager keeps a shadow on only the nearest few
 	l.distance_fade_enabled = true
 	l.distance_fade_begin = float(plan.fade_begin)
 	l.distance_fade_length = float(plan.fade_length)
@@ -55,6 +58,9 @@ func _ready() -> void:
 		return
 	if integrated() and not compat():
 		_light_viewport(get_tree().root)
+	_lod = load("res://scripts/vfx/light_lod.gd").new()
+	_lod.name = "LightLod"
+	add_child(_lod)
 	get_tree().node_added.connect(_on_node)
 	_walk(get_tree().root)
 
