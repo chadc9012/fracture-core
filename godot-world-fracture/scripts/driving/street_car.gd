@@ -482,7 +482,10 @@ func _build_fx() -> void:
 		p.scale_amount_min = 0.6
 		p.scale_amount_max = 1.2
 		p.scale_amount_curve = _fade_curve(0.5, 3.0)
-		p.color_ramp = _fade_ramp(Color(0.85, 0.85, 0.85, 0.5), Color(0.9, 0.9, 0.9, 0.0))
+		# coloured smoke when the car carries it (catalog.gd `smoke`: the shop's tyre smoke), else the tyres' white-grey
+		var sc: Color = load("res://scripts/garage/catalog.gd").smoke_color(profile) if float(profile.get("smoke", 0.0)) > 0.0 else Color(0.85, 0.85, 0.85)
+		p.color_ramp = _fade_ramp(Color(sc.r, sc.g, sc.b, 0.55), Color(sc.r, sc.g, sc.b, 0.0))
+		p.set_meta("smoke", sc)
 		p.position = Vector3(sx, 0.15, HALF_LENGTH * 0.72)
 		p.local_coords = false
 		c.add_child(p)

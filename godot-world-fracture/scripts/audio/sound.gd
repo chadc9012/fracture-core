@@ -96,6 +96,11 @@ static func radio_next() -> void:
 	if inst:
 		inst.radio_next()
 
+## the car's sound system's bass (0..1; catalog.gd audio parts)
+static func radio_bass(k: float) -> void:
+	if inst:
+		inst.radio_bass(k)
+
 static func radio_off() -> void:
 	if inst:
 		inst.radio_off()

@@ -3926,6 +3926,7 @@ func enter_car(c: Node3D) -> void:
 		Sound.loop("tyres", "tyre_roll", -60.0, 0.6)
 		Sound.loop("skid", "tyre_skid", -60.0, 1.0)
 		Sound.loop("tyres_off", "tyre_gravel", -60.0, 1.0)     # off the asphalt: the beach's sand (Dec 30)
+	Sound.radio_bass(float(perf.get("bass", 0.0)))     # its sound system, if it has one (Dec 30)
 	var saved := String(Settings.get_value("radio"))
 	if saved != "" and Radio.station_def(saved).size() > 0:
 		Sound.radio_on(saved)
@@ -3993,6 +3994,7 @@ func exit_car() -> void:
 	Sound.loop_stop("tyres")
 	Sound.loop_stop("skid")
 	Sound.loop_stop("tyres_off")
+	Sound.radio_bass(0.0)
 	Sound.loop_stop("treads")
 	Sound.radio_off()
 	_radio_button.visible = false
@@ -4047,6 +4049,7 @@ func sound_off() -> void:
 	Sound.loop_stop("tyres")
 	Sound.loop_stop("skid")
 	Sound.loop_stop("tyres_off")
+	Sound.radio_bass(0.0)
 	Sound.radio_off()
 
 func _exit_tree() -> void:

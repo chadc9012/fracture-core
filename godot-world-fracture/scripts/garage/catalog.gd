@@ -154,10 +154,10 @@ static func id_for_model(path: String) -> String:
 ## the shops and what each specialises in (owner's planned garage types). `slots`: what it fits; `mult`: its price level;
 ## `rep`: reputation needed to deal with it at all; `accent`: its neon.
 const SHOPS := [
-	{ "id": "nexus-customs", "name": "Nexus Customs", "city": "Nexus City", "blurb": "Everyday repairs, body kits, paint and wheels.", "slots": ["front", "rear", "skirts", "fenders", "spoiler", "aero", "hood", "exhaust", "wheels", "tyres", "brakes", "decals", "interior", "paint", "finish", "tint"], "mult": 1.0, "rep": 0, "accent": "#3fd0ff", "repairs": true },
-	{ "id": "neon-performance", "name": "Neon Performance", "city": "Neon City", "blurb": "Racing upgrades, exotic body kits and lighting.", "slots": ["front", "rear", "skirts", "fenders", "spoiler", "aero", "exhaust", "wheels", "engine", "turbo", "gearbox", "brakes", "suspension", "tyres", "nitrous", "electronics", "underglow", "vinyl", "tint", "decals", "interior", "paint", "finish"], "mult": 1.15, "rep": 1, "accent": "#ff3fb4", "repairs": true },
-	{ "id": "ironworks", "name": "Ironworks Garage", "city": "The Wastelands", "blurb": "Off-road gear, armour and reinforced parts.", "slots": ["bullbar", "roof", "armor", "glass", "suspension", "tyres", "wheels", "paint", "finish"], "mult": 0.95, "rep": 1, "accent": "#ff9a2e", "repairs": true },
-	{ "id": "sunset-kustoms", "name": "Sunset Kustoms", "city": "Coastline", "blurb": "Candy paint, chrome wheels and low stance.", "slots": ["front", "rear", "skirts", "spoiler", "wheels", "suspension", "underglow", "tint", "vinyl", "decals", "interior", "paint", "finish"], "mult": 1.05, "rep": 0, "accent": "#ffb347", "repairs": true },
+	{ "id": "nexus-customs", "name": "Nexus Customs", "city": "Nexus City", "blurb": "Everyday repairs, body kits, paint and wheels.", "slots": ["front", "rear", "skirts", "fenders", "spoiler", "aero", "hood", "exhaust", "wheels", "tyres", "smoke", "engine", "gearbox", "brakes", "suspension", "nitrous", "decals", "interior", "audio", "underglow", "paint", "finish", "tint"], "mult": 1.0, "rep": 0, "accent": "#3fd0ff", "repairs": true },
+	{ "id": "neon-performance", "name": "Neon Performance", "city": "Neon City", "blurb": "Racing upgrades, exotic body kits and lighting.", "slots": ["front", "rear", "skirts", "fenders", "spoiler", "aero", "exhaust", "wheels", "engine", "turbo", "gearbox", "brakes", "suspension", "tyres", "smoke", "nitrous", "electronics", "underglow", "vinyl", "tint", "decals", "interior", "audio", "paint", "finish"], "mult": 1.15, "rep": 1, "accent": "#ff3fb4", "repairs": true },
+	{ "id": "ironworks", "name": "Ironworks Garage", "city": "The Wastelands", "blurb": "Off-road gear, armour and reinforced parts.", "slots": ["bullbar", "roof", "exhaust", "armor", "glass", "engine", "gearbox", "suspension", "tyres", "wheels", "nitrous", "audio", "paint", "finish"], "mult": 0.95, "rep": 1, "accent": "#ff9a2e", "repairs": true },
+	{ "id": "sunset-kustoms", "name": "Sunset Kustoms", "city": "Coastline", "blurb": "Candy paint, chrome wheels and low stance.", "slots": ["front", "rear", "skirts", "spoiler", "wheels", "tyres", "smoke", "suspension", "gearbox", "underglow", "tint", "vinyl", "decals", "interior", "audio", "paint", "finish"], "mult": 1.05, "rep": 0, "accent": "#ffb347", "repairs": true },
 	{ "id": "fracture-dynamics", "name": "Fracture Dynamics", "city": "Aegis Spire", "blurb": "Advanced futuristic modifications.", "slots": ["fracture", "shield", "engine", "underglow", "finish"], "mult": 1.35, "rep": 2, "accent": "#9f6bff", "repairs": false },
 ]
 
@@ -173,10 +173,11 @@ const SLOTS := {
 	"aero": ["BODY KIT", "Aero package"], "nitrous": ["PERFORMANCE", "Nitrous"], "electronics": ["PERFORMANCE", "Electronics"],
 	"decals": ["DECALS", "Decals and livery"], "vinyl": ["DECALS", "Vinyls"], "interior": ["INTERIOR", "Interior"],
 	"underglow": ["LIGHTS", "Underglow"], "tint": ["LIGHTS", "Window tint"],
+	"audio": ["SOUND SYSTEM", "Sound system"], "smoke": ["WHEELS", "Tyre smoke"],
 	"fracture": ["FRACTURE MODS", "Fracture core"], "shield": ["FRACTURE MODS", "Shield emitter"],
 	"paint": ["PAINT", "Colour"], "finish": ["PAINT", "Finish"],
 }
-const GROUPS := ["PAINT", "DECALS", "BODY KIT", "WHEELS", "PERFORMANCE", "INTERIOR", "ARMOUR", "LIGHTS", "FRACTURE MODS"]
+const GROUPS := ["PAINT", "DECALS", "BODY KIT", "WHEELS", "PERFORMANCE", "INTERIOR", "SOUND SYSTEM", "ARMOUR", "LIGHTS", "FRACTURE MODS"]
 ## the free TUNING tab (ride height, camber, rim size, the decal's text and colour) is open in any shop that sells wheels
 const TUNE_DEFAULT := { "ride": 0, "camber": 0, "rim": 19, "text": "WF", "decal_color": "#e8eaec" }
 const TUNE_LIMITS := { "ride": [-60, 60], "camber": [-10, 10], "rim": [15, 24] }
@@ -257,6 +258,36 @@ const PARTS := [
 	{ "id": "brakes-bbk", "slot": "brakes", "name": "Big brake kit", "price": 5200, "fits": CARS, "stats": { "handling": 7 }, "look": { "kind": "calipers", "color": "#ffd21a" } },
 	{ "id": "supercharger", "slot": "turbo", "name": "Supercharger", "price": 7200, "fits": CARS, "stats": { "accel": 6, "speed": 3 }, "look": {}, "rep": 1, "street": "ELITE" },
 	{ "id": "rims-deepdish", "slot": "wheels", "name": "Deep-dish wide lip", "price": 3200, "fits": ALL, "stats": {}, "look": { "kind": "rims", "color": "#cfd3d6", "metal": 1.0, "rough": 0.12 } },
+	# the GTA / Midnight Club upgrade menu (owner, Dec 30 08:50: "options like GTA and midnight club to upgrade my vehicles
+	# spoilers front bumpers rear bumpers side skirts interior under glow sound systems rims tires engine transmissions
+	# nitro suspension"): tiers in every street shop. Sound systems carry `bass` (audio.gd: the car radio's low end and
+	# loudness), tyre smoke `smoke` (street_car.gd: the colour of the slide's smoke)
+	{ "id": "audio-street", "slot": "audio", "name": "Street stereo", "price": 1200, "fits": ALL, "stats": {}, "look": {}, "tune": { "bass": 0.35 } },
+	{ "id": "audio-comp", "slot": "audio", "name": "Competition subwoofers", "price": 3800, "fits": CARS, "stats": {}, "look": {}, "tune": { "bass": 0.7 } },
+	{ "id": "audio-show", "slot": "audio", "name": "Show build: trunk wall of subs", "price": 9000, "fits": CARS, "stats": { "accel": -1 }, "look": {}, "tune": { "bass": 1.0 }, "rep": 1, "street": "STREET RACER" },
+	{ "id": "gearbox-street", "slot": "gearbox", "name": "Street transmission", "price": 1600, "fits": ALL, "stats": { "accel": 2 }, "look": {} },
+	{ "id": "gearbox-race", "slot": "gearbox", "name": "Race transmission", "price": 7800, "fits": ["street", "super", "muscle", "bike"], "stats": { "accel": 8, "speed": 1 }, "look": {}, "tune": { "launch": 0.4 }, "rep": 1 },
+	{ "id": "gearbox-crawler", "slot": "gearbox", "name": "Low-range crawler box", "price": 3400, "fits": ["offroad", "armored"], "stats": { "accel": 4, "handling": 2 }, "look": {} },
+	{ "id": "engine-4", "slot": "engine", "name": "Competition engine", "price": 22000, "fits": ["street", "super", "muscle", "bike"], "stats": { "speed": 13, "accel": 15, "handling": -2 }, "look": {}, "rep": 2, "street": "ELITE" },
+	{ "id": "engine-torque", "slot": "engine", "name": "High-torque diesel tune", "price": 8000, "fits": ["offroad", "armored"], "stats": { "speed": 4, "accel": 10 }, "look": {}, "rep": 1 },
+	{ "id": "nos-shot", "slot": "nitrous", "name": "Single-shot nitrous", "price": 1800, "fits": ALL, "stats": { "accel": 1 }, "look": {}, "tune": { "nos": 0.5 } },
+	{ "id": "susp-street", "slot": "suspension", "name": "Street suspension", "price": 1200, "fits": ["street", "super", "muscle", "bike"], "stats": { "handling": 2 }, "look": { "kind": "ride", "drop": -0.02 } },
+	{ "id": "susp-sport", "slot": "suspension", "name": "Sport suspension", "price": 2400, "fits": ["street", "super", "muscle", "bike"], "stats": { "handling": 4 }, "look": { "kind": "ride", "drop": -0.035 } },
+	{ "id": "susp-air", "slot": "suspension", "name": "Air ride", "price": 5200, "fits": ["street", "muscle", "offroad"], "stats": { "handling": 3 }, "look": { "kind": "ride", "drop": -0.08 } },
+	{ "id": "rims-split", "slot": "wheels", "name": "Split six-spoke", "price": 1500, "fits": ALL, "stats": {}, "look": { "kind": "rims", "color": "#c4c9ce", "metal": 1.0, "rough": 0.18 } },
+	{ "id": "rims-turbine", "slot": "wheels", "name": "Gunmetal turbine", "price": 1900, "fits": ALL, "stats": {}, "look": { "kind": "rims", "color": "#3c4045", "metal": 0.9, "rough": 0.3 } },
+	{ "id": "rims-white", "slot": "wheels", "name": "White mesh", "price": 1700, "fits": ALL, "stats": {}, "look": { "kind": "rims", "color": "#eef0f2", "metal": 0.2, "rough": 0.35 } },
+	{ "id": "rims-candy", "slot": "wheels", "name": "Candy red", "price": 2300, "fits": ALL, "stats": {}, "look": { "kind": "rims", "color": "#a8141e", "metal": 0.8, "rough": 0.15 } },
+	{ "id": "rims-carbon", "slot": "wheels", "name": "Carbon fibre", "price": 4600, "fits": ["street", "super", "muscle", "bike"], "stats": { "accel": 2 }, "look": { "kind": "rims", "color": "#1c1d20", "metal": 0.3, "rough": 0.3 }, "rep": 1 },
+	{ "id": "rims-beadlock", "slot": "wheels", "name": "Off-road beadlock", "price": 2200, "fits": ["offroad", "armored"], "stats": { "handling": 1 }, "look": { "kind": "rims", "color": "#26282b", "metal": 0.6, "rough": 0.5 } },
+	{ "id": "tyres-bulletproof", "slot": "tyres", "name": "Bulletproof tyres", "price": 4400, "fits": CARS, "stats": { "armor": 4 }, "look": {} },
+	{ "id": "tyres-whitewall", "slot": "tyres", "name": "Whitewall classics", "price": 1300, "fits": ["street", "muscle"], "stats": {}, "look": {} },
+	{ "id": "smoke-red", "slot": "smoke", "name": "Red tyre smoke", "price": 600, "fits": ALL, "stats": {}, "look": {}, "tune": { "smoke": 1.0 } },
+	{ "id": "smoke-blue", "slot": "smoke", "name": "Blue tyre smoke", "price": 600, "fits": ALL, "stats": {}, "look": {}, "tune": { "smoke": 2.0 } },
+	{ "id": "smoke-violet", "slot": "smoke", "name": "Violet tyre smoke", "price": 600, "fits": ALL, "stats": {}, "look": {}, "tune": { "smoke": 3.0 } },
+	{ "id": "smoke-yellow", "slot": "smoke", "name": "Yellow tyre smoke", "price": 600, "fits": ALL, "stats": {}, "look": {}, "tune": { "smoke": 4.0 } },
+	{ "id": "smoke-black", "slot": "smoke", "name": "Black tyre smoke", "price": 800, "fits": ALL, "stats": {}, "look": {}, "tune": { "smoke": 5.0 } },
+	{ "id": "smoke-green", "slot": "smoke", "name": "Toxic green tyre smoke", "price": 600, "fits": ALL, "stats": {}, "look": {}, "tune": { "smoke": 6.0 } },
 	{ "id": "decal-stripes", "slot": "decals", "name": "Racing stripes", "price": 900, "fits": CARS, "stats": {}, "look": { "kind": "decal", "style": "stripes" } },
 	{ "id": "decal-street", "slot": "decals", "name": "Street graphics", "price": 1800, "fits": ["street", "super", "muscle", "offroad", "armored", "bike"], "stats": {}, "look": { "kind": "decal", "style": "graphics" } },
 	{ "id": "decal-livery", "slot": "decals", "name": "Full race livery", "price": 3800, "fits": ["street", "super", "muscle", "offroad", "armored", "bike"], "stats": {}, "look": { "kind": "decal", "style": "livery" }, "rep": 1 },
@@ -376,3 +407,8 @@ static func tune_clean(t: Dictionary) -> Dictionary:
 	if t.has("decal_color") and String(t.decal_color) in DECAL_COLORS:
 		out.decal_color = String(t.decal_color)
 	return out
+
+## the slide's smoke colour a `smoke` tune picks (0 / none: the tyres' own grey)
+const SMOKE_COLORS := [Color(0.55, 0.55, 0.58), Color(0.95, 0.15, 0.12), Color(0.15, 0.45, 1.0), Color(0.6, 0.25, 1.0), Color(1.0, 0.85, 0.1), Color(0.06, 0.06, 0.07), Color(0.3, 1.0, 0.35)]
+static func smoke_color(tune: Dictionary) -> Color:
+	return SMOKE_COLORS[clampi(int(round(float(tune.get("smoke", 0.0)))), 0, SMOKE_COLORS.size() - 1)]

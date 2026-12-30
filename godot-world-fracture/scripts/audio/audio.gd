@@ -59,6 +59,7 @@ func _init() -> void:
 	_amb_a = _player("SFX")
 	_amb_b = _player("SFX")
 	_music = _player("Music")
+	_music_bus0 = _music.bus
 	_music.finished.connect(_on_music_finished)
 	_voice = _player("Voices")
 	_voice.finished.connect(func(): _duck(false))
@@ -360,8 +361,30 @@ func _gain_of(path: String) -> float:
 
 func radio_on(station: String) -> void:
 	radio.tune(station)
-	_music_base_db = -2.0
+	_music_base_db = -2.0 + 3.0 * radio_bass_k     # a sound system plays it louder
 	_play_on_air()
+
+## the car's sound system (catalog.gd audio parts, `bass` 0..1; owner Dec 30 "sound systems"): the radio runs through
+## the CarStereo bus, its low end lifted up to +9 dB and the whole a little louder; 0 takes it back to the plain radio
+var radio_bass_k := 0.0
+var _music_bus0 := "Master"
+func radio_bass(k: float) -> void:
+	radio_bass_k = clampf(k, 0.0, 1.0)
+	var i := AudioServer.get_bus_index("CarStereo")
+	if i < 0:
+		i = AudioServer.bus_count
+		AudioServer.add_bus(i)
+		AudioServer.set_bus_name(i, "CarStereo")
+		AudioServer.set_bus_send(i, "Music" if AudioServer.get_bus_index("Music") >= 0 else "Master")
+		AudioServer.add_bus_effect(i, AudioEffectEQ6.new())
+	var eq := AudioServer.get_bus_effect(i, 0) as AudioEffectEQ6
+	eq.set_band_gain_db(0, 9.0 * radio_bass_k)    # 32 Hz
+	eq.set_band_gain_db(1, 7.0 * radio_bass_k)    # 100 Hz
+	eq.set_band_gain_db(2, 2.0 * radio_bass_k)    # 320 Hz
+	_music.bus = "CarStereo" if radio_bass_k > 0.0 else _music_bus0
+	_music_base_db = -2.0 + 3.0 * radio_bass_k if radio.station != "" else _music_base_db
+	if _music.playing and radio.station != "":
+		_music.volume_db = _music_base_db + _gain_of(String(_music.stream.resource_path)) if _music.stream else _music.volume_db
 
 func radio_next() -> void:
 	var nxt := Radio.next_station(radio.station)
