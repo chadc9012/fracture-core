@@ -69,6 +69,13 @@ func _ready() -> void:
 			lands_with += 1
 	ok(lands_with >= 9, "with the story through, %d of 10 lands have jobs waiting" % lands_with)
 	Gear.profile_save(p)
+	# the story reaches the nine lands it never went to (Dec 30: 40 of the late missions moved out of the Reefs' and the
+	# Wastelands' long runs): each has its mission waiting when the story gets there
+	var reached: Array = []
+	for pair in [["storm", "73"], ["veridan", "78"], ["riverdale", "83"], ["swamps", "84"], ["azure-isles", "93"], ["goldenreach", "104"], ["crystal-badlands", "116"], ["frostspire", "130"], ["horizon-gate", "157"]]:
+		if WorldJobs.jobs(pair[0], p, pair[1]).filter(func(j): return j.kind == "story" and j.id == pair[1]).size() == 1:
+			reached.append(pair[0])
+	ok(reached.size() == 9, "the story reaches all nine lands it never visited (%s)" % [reached])
 	# 3 · the land's map
 	var acts := RegionMap.activities("neon-city", Data.map("neon-city"))
 	var side := acts.filter(func(a): return a.act == "side" and a.arg == "V01")
