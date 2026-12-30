@@ -137,7 +137,8 @@ def check_file(name, line_ids, chapter_ids, main_ids):
                 extra = set(bc) - set(opts)
                 if extra:
                     bad(where, "lines for options it doesn't offer: %s" % sorted(extra))
-            ids = list(c.get("open", [])) + list(c.get("close", []))
+            # the radio chatter during a chapter plays too (campaign.gd `radio`)
+            ids = list(c.get("open", [])) + list(c.get("close", [])) + list(c.get("radio", []))
             for v in c.get("by_choice", {}).values():
                 ids += v
             for lid in ids:
