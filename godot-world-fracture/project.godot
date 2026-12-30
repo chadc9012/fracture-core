@@ -44,6 +44,10 @@ player_pos={
 "type": "vec4",
 "value": Vector4(0, -10000, 0, 0)
 }
+wetness={
+"type": "float",
+"value": 0.0
+}
 
 [rendering]
 ; computers draw with the compatibility renderer (owner, Dec 25: his guides for the Intel MacBook Pro — baked light,
@@ -52,6 +56,8 @@ player_pos={
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="mobile"
 renderer/rendering_method.web="gl_compatibility"
+; the owner's Dec 29 steps: skip what the buildings hide (Forward+ / Mobile; the Compatibility renderer ignores it)
+occlusion_culling/use_occlusion_culling=true
 anti_aliasing/quality/msaa_3d=0
 anti_aliasing/quality/use_taa=true
 anti_aliasing/quality/use_debanding=true

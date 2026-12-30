@@ -1773,6 +1773,17 @@ func _day_probe() -> void:
 	rp.max_distance = 400.0
 	rp.intensity = 0.9
 	world.add_child(rp)
+	# and a tighter, box-projected one over the crossing, where the wet road and the glass fronts mirror the most
+	# (owner, Dec 29: probes at lobbies / underpasses / intersections: screen-space reflections are not on the Compatibility renderer)
+	var xp := ReflectionProbe.new()
+	xp.update_mode = ReflectionProbe.UPDATE_ONCE
+	xp.size = Vector3(60.0, 30.0, 50.0)
+	xp.position = Vector3(0.0, 6.0, Infra.CROSS_LZ)
+	xp.box_projection = true
+	xp.ambient_mode = ReflectionProbe.AMBIENT_ENVIRONMENT
+	xp.max_distance = 120.0
+	xp.intensity = 0.8
+	world.add_child(xp)
 
 ## the city's weather (owner, Nov 28 "Add wind a breeze and all weather types"; scripts/world/weather.gd): the same
 ## region_weather.gd node the regions use, over the street's own sun and sky — rain, fog, storms with lightning over

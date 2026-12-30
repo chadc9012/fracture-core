@@ -15,18 +15,45 @@ extends Node
 var envs := 0
 var suns := 0
 var fills := 0
+var lights := 0
 
 ## integrated graphics (Intel): the lighter set
 static func integrated() -> bool:
 	return RenderingServer.get_video_adapter_vendor().to_lower().contains("intel") or RenderingServer.get_video_adapter_name().to_lower().contains("intel")
 
 static func active() -> bool:
-	return RenderingServer.get_current_rendering_method() == "forward_plus"
+	return RenderingServer.get_current_rendering_method() == "forward_plus" or compat()
+
+## the Compatibility renderer on a computer (the Intel MacBook: project.godot since Dec 25). It has no SSR / SSAO / SSIL /
+## SDFGI / volumetric fog / FSR 2, so only what it can draw is applied (owner's Dec 29 steps): glow with a high threshold, a
+## contrast/saturation grade, four-cascade blended sun shadows out to 250-400 m, shadows only on hero lights with a distance fade
+static func compat() -> bool:
+	return RenderingServer.get_current_rendering_method() == "gl_compatibility" and not OS.has_feature("web")
+
+## the owner's light rule (Dec 29): a streetlight or lamp a block away is not worth a shadow map. Only hero lights (vehicle
+## headlights = spots with real energy, or a node marked `hero_light`) keep shadows; every light fades out at 40 m (+15 m)
+## so the GPU stops evaluating it blocks away. Returns { "shadow": bool, "fade_begin": float, "fade_length": float, "fade_shadow": float }
+static func light_plan(is_spot: bool, energy: float, hero_meta: bool) -> Dictionary:
+	var hero := hero_meta or (is_spot and energy >= 1.5)
+	return { "shadow": hero, "fade_begin": 40.0, "fade_length": 15.0, "fade_shadow": 25.0 if hero else 0.0 }
+
+func _upgrade_light(l: Light3D) -> void:
+	if not is_instance_valid(l) or l.has_meta("keep_look") or l.has_meta("light_planned"):
+		return
+	l.set_meta("light_planned", true)
+	var plan := light_plan(l is SpotLight3D, l.light_energy, l.has_meta("hero_light"))
+	l.shadow_enabled = bool(plan.shadow) and l.shadow_enabled
+	l.distance_fade_enabled = true
+	l.distance_fade_begin = float(plan.fade_begin)
+	l.distance_fade_length = float(plan.fade_length)
+	if bool(plan.shadow):
+		l.distance_fade_shadow = float(plan.fade_shadow)
+	lights += 1
 
 func _ready() -> void:
 	if not active():
 		return
-	if integrated():
+	if integrated() and not compat():
 		_light_viewport(get_tree().root)
 	get_tree().node_added.connect(_on_node)
 	_walk(get_tree().root)
@@ -37,7 +64,9 @@ func _walk(n: Node) -> void:
 		_walk(c)
 
 func _on_node(n: Node) -> void:
-	if n is SubViewport and integrated():
+	if n is OmniLight3D or n is SpotLight3D:
+		_upgrade_light.call_deferred(n)
+	elif n is SubViewport and integrated() and not compat():
 		# after its host has set it up (Data.tune_viewport / Phone.fit_viewport run right after creating it)
 		get_tree().process_frame.connect(_light_viewport.bind(n), CONNECT_ONE_SHOT)
 	elif n is WorldEnvironment:
@@ -60,6 +89,15 @@ func _upgrade_sun(sun: DirectionalLight3D) -> void:
 	if not is_instance_valid(sun) or sun.has_meta("keep_look"):
 		return
 	sun.shadow_enabled = true
+	if compat():
+		# Compatibility: each scene keeps its own key light; only the shadow quality is set (owner, Dec 29)
+		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+		sun.directional_shadow_max_distance = clampf(sun.directional_shadow_max_distance, 250.0 if integrated() else 400.0, 400.0)
+		sun.directional_shadow_blend_splits = true
+		sun.shadow_bias = maxf(sun.shadow_bias, 0.04)
+		sun.shadow_normal_bias = maxf(sun.shadow_normal_bias, 1.5)
+		suns += 1
+		return
 	# the owner's lighting steps (Dec 6 16:48): a daytime key light off-axis at 30-45 degrees elevation, energy 1.2-2.2,
 	# and a soft fill from the opposite side so the shadow side and silhouettes separate (a moon is left as it is)
 	var day := sun.light_energy >= 0.6
@@ -109,11 +147,31 @@ func _light_viewport(vp: Viewport) -> void:
 
 var light_viewports := 0
 
+## Compatibility: glow only on what is truly bright, a touch of contrast and saturation — each scene's own grade kept
+func _upgrade_env_compat(env: Environment) -> void:
+	var night := env.ambient_light_energy > 1.2 or (env.background_mode == Environment.BG_COLOR and env.background_color.get_luminance() < 0.1)
+	if not env.glow_enabled:
+		env.glow_enabled = true
+		env.glow_normalized = true
+		env.glow_intensity = 0.5 if night else 0.4
+		env.glow_strength = 0.8
+		env.glow_bloom = 0.0
+		env.glow_blend_mode = Environment.GLOW_BLEND_MODE_ADDITIVE if night else Environment.GLOW_BLEND_MODE_SOFTLIGHT
+		env.glow_hdr_threshold = 1.2
+	if not env.adjustment_enabled:
+		env.adjustment_enabled = true
+		env.adjustment_contrast = 1.10
+		env.adjustment_saturation = 1.05
+
 ## bring one Environment up to the current-generation look (idempotent: a second call changes nothing)
 func upgrade(env: Environment) -> void:
 	if env.has_meta("keep_look") or env.has_meta("desktop_look"):
 		return
 	env.set_meta("desktop_look", true)
+	if compat():
+		_upgrade_env_compat(env)
+		envs += 1
+		return
 	var night := env.ambient_light_energy > 1.2 or (env.background_mode == Environment.BG_COLOR and env.background_color.get_luminance() < 0.1)
 	# the owner's plan (Dec 6 16:47): no heavy real-time GI, and no volumetric fog on an Intel Mac — they stall its GPU.
 	# On a real graphics card the air itself is lit (owner, Dec 25: "Volumetric Fog / Volumetric light"): a thin
