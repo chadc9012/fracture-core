@@ -1392,6 +1392,7 @@ const HOLO_CATS := ["store", "mall", "university", "park", "entertainment", "cas
 static func landmark_fx(r: Node) -> void:
 	var id: String = r.map_id
 	var holos := 0
+	var vault_portal := Vector3.INF
 	var cols := [Color(0.3, 0.9, 1.0), Color(1.0, 0.35, 0.85), Color(1.0, 0.78, 0.3), Color(0.5, 1.0, 0.6)]
 	for p in r.m.pois:
 		var pid := String(p.id)
@@ -1407,6 +1408,8 @@ static func landmark_fx(r: Node) -> void:
 			po.position = Vector3(pp.x, minf(r._h(pp.x, pp.y), r._h(pp.x + 5.0, pp.y)) - 0.3, pp.y)
 			po.rotation.y = atan2(at.x - pp.x, at.y - pp.y)
 			r._world.add_child(po)
+			if pid == "vault-gate":
+				vault_portal = Vector3(pp.x, po.rotation.y, pp.y)
 		elif (cat == "research" or pid in FIELD_POIS) and not id in HOLO_CITIES:
 			# (never in a city: Neon City's base-02 is a garage, and an 80 m dome over its middle hid the downtown)
 			# the dome covers the station's buildings: the farthest one within 70 m, plus a margin
@@ -1437,6 +1440,9 @@ static func landmark_fx(r: Node) -> void:
 			hg.add_to_group("place_holo")   # the overlook's VIEW hides them: from the crag they read as white orbs over the city
 			r._world.add_child(hg)
 			holos += 1
+	# the Buried City's crown round the Vault Gate, the Ancient Site's ring (world/buried_city.gd, Dec 30)
+	if id == "wastelands":
+		preload("res://scripts/world/buried_city.gd").build(r, vault_portal)
 
 ## The fantasy & dimensional set (asset catalog part 2 §9, scripts/vfx/fracture_set.gd) placed in the Shattered
 ## Expanse regions (TASKBOARD §8, "still to place in the Shattered Expanse regions"): each place gets the pieces its
