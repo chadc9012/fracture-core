@@ -36,6 +36,7 @@ CAST = {
     "PLAYER_r": (LT, 90, "robot"),
     "NEWS": (LT, 764, "tv"),         # closest to the owner's news anchor (was 15)
     "RADIO": (LT, 330, "radio"),
+    "DIRECTORATE SCANNER": (LT, 330, "radio"),   # the police band (the underworld, Dec 29)
     "MOM": (LT, 255, "phone"),
     "LENA": (LT, 525, "plain"),      # the Mission 01 neighbour (was MARA until Dec 6: Lt. Mara Voss is someone else)
     # the owner's Chapter 1 cast from Mission 06 (Dec 6, docs/story/fracture-descent): voices nobody else uses,
@@ -662,7 +663,7 @@ def kokoro(model_dir, voice, text, out_wav, pace=1.0):
     # at 22.05 kHz like Piper's, so the treatments' asetrate pitch shifts come out the same
     raw = out_wav + ".24k.wav"
     sf.write(raw, y, sr)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-ar", "22050", "-ac", "1", out_wav], check=True)
+    subprocess.run(stdin=subprocess.DEVNULL, args=["ffmpeg", "-v", "error", "-y", "-i", raw, "-ar", "22050", "-ac", "1", out_wav], check=True)
     os.remove(raw)
 
 
@@ -727,13 +728,13 @@ def ffmpeg(src, out, af):
     # 0.12 s of air before and after, the treatment, then evened out in two passes: measure the speech's mean level,
     # gain it to -19 dB mean, and a limiter keeps the peaks under -1.5 dB (loudnorm pumps on clips under three seconds)
     tmp = out + ".tmp.wav"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-ac", "1", "-af", "adelay=120|120,apad=pad_dur=0.12," + af + ",aresample=22050",
+    subprocess.run(stdin=subprocess.DEVNULL, args=["ffmpeg", "-v", "error", "-y", "-i", src, "-ac", "1", "-af", "adelay=120|120,apad=pad_dur=0.12," + af + ",aresample=22050",
                     tmp], check=True)
-    r = subprocess.run(["ffmpeg", "-i", tmp, "-af", "silenceremove=stop_periods=-1:stop_threshold=-45dB,volumedetect", "-f", "null", "-"],
+    r = subprocess.run(stdin=subprocess.DEVNULL, args=["ffmpeg", "-i", tmp, "-af", "silenceremove=stop_periods=-1:stop_threshold=-45dB,volumedetect", "-f", "null", "-"],
                        capture_output=True, text=True)
     m = re.search(r"mean_volume: (-?[0-9.]+) dB", r.stderr)
     gain = -19.0 - float(m.group(1)) if m else 0.0
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", "volume=%.2fdB,alimiter=limit=0.84:attack=3:release=40" % gain,
+    subprocess.run(stdin=subprocess.DEVNULL, args=["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", "volume=%.2fdB,alimiter=limit=0.84:attack=3:release=40" % gain,
                     "-c:a", "libvorbis", "-q:a", "3", out], check=True)
     os.remove(tmp)
 
@@ -748,7 +749,7 @@ def audible(path):
 
 
 def duration(path):
-    r = subprocess.run(["ffprobe", "-v", "quiet", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+    r = subprocess.run(stdin=subprocess.DEVNULL, args=["ffprobe", "-v", "quiet", "-show_entries", "format=duration", "-of", "csv=p=0", path],
                        capture_output=True, text=True)
     return round(float(r.stdout.strip() or 0), 2)
 

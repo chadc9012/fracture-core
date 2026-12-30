@@ -9,7 +9,8 @@ signal closed
 const SideMission := preload("res://scripts/mission/side_mission.gd")
 const Army := preload("res://scripts/military/army.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
-const TITLES := { "character": "CHARACTER QUESTS", "faction": "FACTION MISSIONS", "army": "THE ARMY · FRONTIER DEFENSE INITIATIVE (optional)", "event": "WORLD EVENTS", "heist": "HEISTS · THE GRAND CASINO" }
+const Underworld := preload("res://scripts/progress/underworld.gd")
+const TITLES := { "underworld": "THE UNDERWORLD · heists, a gang, a syndicate (open from the start)", "character": "CHARACTER QUESTS", "faction": "FACTION MISSIONS", "army": "THE ARMY · FRONTIER DEFENSE INITIATIVE (optional)", "event": "WORLD EVENTS", "heist": "HEISTS · THE GRAND CASINO" }
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -44,7 +45,7 @@ func _ready() -> void:
 	var p: Dictionary = SideMission._profile()
 	var story_done: Array = p.get("aftershock_done", [])
 	var choice := String(p.get("a05_choice", ""))
-	for cat in ["character", "faction", "army", "event", "heist"]:
+	for cat in ["underworld", "character", "faction", "army", "event", "heist"]:
 		var h := Label.new()
 		h.text = TITLES[cat]
 		h.add_theme_font_size_override("font_size", 18)
@@ -52,6 +53,12 @@ func _ready() -> void:
 		list.add_child(h)
 		if cat == "army":
 			_army_row(list, p)
+		if cat == "underworld":
+			var ul := Label.new()
+			ul.text = "Your standing: %s. Skip the main story if you like: this road is yours from the first night." % Underworld.title(p)
+			ul.modulate = Color(0.95, 0.75, 0.6)
+			ul.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			list.add_child(ul)
 		for m in SideMission.missions():
 			if String(m.get("category", "")) != cat:
 				continue
@@ -61,7 +68,9 @@ func _ready() -> void:
 			var b := Button.new()
 			var who := String(m.get("giver", "")).capitalize()
 			var tag := ("✓ " if done else "") + String(m.title)
-			if not open:
+			if not open and String(m.get("needs", "")) != "" and not SideMission.is_done(String(m.needs)):
+				tag = "🔒 " + String(m.title) + "  · after " + String(SideMission.mission_of(String(m.needs)).get("title", m.needs))
+			elif not open:
 				tag = "🔒 " + String(m.title) + "  · after Mission " + String(m.get("after", "")).trim_prefix("0")
 			elif not ranked:
 				var a: Dictionary = m.get("army", {})

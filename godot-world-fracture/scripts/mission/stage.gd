@@ -90,6 +90,11 @@ const EXTRAS := {
 	"FALSE SAINT": ["npc-elder", "female", "slim", 1.0],
 	"DRILL SERGEANT KOVAC": ["npc-army", "male", "heavy", 1.0], "COLONEL ASHER": ["npc-army", "female", "athletic", 1.0],
 	"PRIVATE TEO MARSH": ["npc-army", "male", "slim", 1.0], "LIEUTENANT REYES": ["npc-army", "female", "athletic", 1.0],
+	# the underworld (Dec 29, tools/campaign/side/underworld.py): the crew, the Velvet Hand's boss, the salt road, the law
+	"DEX MORROW": ["npc-mechanic", "male", "athletic", 1.0], "JUNO ASARE": ["npc-hoodie-backpack", "female", "slim", 1.0],
+	"BRUNO KALE": ["npc-tank-cargo", "male", "heavy", 1.08], "SILK DELACROIX": ["npc-beige-suit", "male", "slim", 1.0],
+	"CAPTAIN VANCE": ["npc-fisherman", "female", "athletic", 1.0], "INSPECTOR OKAFOR": ["npc-police", "female", "athletic", 1.0],
+	"ENVOY CALLOW": ["npc-all-black", "male", "tall", 1.04],
 	"LIGHTHOUSE KEEPER": ["npc-fisherman", "male", "heavy", 1.0], "AUREN (MEMORY)": ["npc-hunter", "male", "athletic", 1.0],
 	"TUROG (MEMORY)": ["npc-leather", "male", "heavy", 1.0], "UNBOUND ELDER": ["npc-elder", "female", "slim", 1.0],
 	# the First War's legends as whole Meshy bodies (Nov 28, docs/story/first-war), rigged in Meshy with walk and run

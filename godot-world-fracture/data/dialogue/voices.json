@@ -93008,6 +93008,1374 @@
 ""
 ]
 },
+"SV01_001": {
+"speaker": "NOVA",
+"text": "You have a message from a number that does not exist. It says: Street Dealer. Two a.m. Come alone.",
+"dur": 6.36,
+"variants": [
+""
+]
+},
+"SV01_002": {
+"speaker": "PLAYER",
+"text": "Somebody wants to meet.",
+"dur": 1.78,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV01_003": {
+"speaker": "FIXER SABLE",
+"text": "You're the one who walked out of the Fracture with nothing. No name, no badge, nobody looking for you.",
+"dur": 5.77,
+"variants": [
+""
+]
+},
+"SV01_004": {
+"speaker": "FIXER SABLE",
+"text": "That's worth something in this city. Nobody looking for you.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"SV01_005": {
+"speaker": "PLAYER",
+"text": "What's the job?",
+"dur": 1.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV01_006": {
+"speaker": "FIXER SABLE",
+"text": "A courier van, parked at Glitch Mods. Its driver is asleep with his keys in his pocket and a debt to the wrong people.",
+"dur": 7.22,
+"variants": [
+""
+]
+},
+"SV01_007": {
+"speaker": "FIXER SABLE",
+"text": "Bring it to the harbour. Don't open the back. Don't get followed.",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"SV01_008": {
+"speaker": "NOVA",
+"text": "For the record, I am logging this as a vehicle relocation.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"SV01_009": {
+"speaker": "PLAYER",
+"text": "Log it however you want.",
+"dur": 1.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV01_010": {
+"speaker": "FIXER SABLE",
+"text": "Clean. No tail, no scratches, and you didn't open the back. I can tell.",
+"dur": 4.38,
+"variants": [
+""
+]
+},
+"SV01_011": {
+"speaker": "FIXER SABLE",
+"text": "Here. Your cut. Next time it'll be more interesting.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"SV01_012": {
+"speaker": "NOVA",
+"text": "She paid you in cash. Nobody pays in cash.",
+"dur": 3.12,
+"variants": [
+""
+]
+},
+"SV01_013": {
+"speaker": "PLAYER",
+"text": "Somebody does now.",
+"dur": 1.61,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV02_001": {
+"speaker": "FIXER SABLE",
+"text": "Lumière Atelier. Velvet Circuit. Their insurance pays out faster than their alarms go off.",
+"dur": 5.77,
+"variants": [
+""
+]
+},
+"SV02_002": {
+"speaker": "FIXER SABLE",
+"text": "Three cases. Smart glass. Pop the locks, take the stones, be gone before security wakes up.",
+"dur": 6.21,
+"variants": [
+""
+]
+},
+"SV02_003": {
+"speaker": "PLAYER",
+"text": "And if they wake up?",
+"dur": 1.63,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV02_004": {
+"speaker": "FIXER SABLE",
+"text": "Then you find out what you're made of.",
+"dur": 1.93,
+"variants": [
+""
+]
+},
+"SV02_005": {
+"speaker": "NOVA",
+"text": "Two guards inside, one in the back. The cases are on a wireless lock. I could open them. Hypothetically.",
+"dur": 6.81,
+"variants": [
+""
+]
+},
+"SV02_006": {
+"speaker": "NOVA",
+"text": "Hypothetically, the first case is open.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"SV02_007": {
+"speaker": "PLAYER",
+"text": "Keep going.",
+"dur": 1.26,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV02_008": {
+"speaker": "NOVA",
+"text": "That was the silent alarm. It was not silent for long.",
+"dur": 3.54,
+"variants": [
+""
+]
+},
+"SV02_009": {
+"speaker": "DIRECTORATE SCANNER",
+"text": "All units, armed robbery in progress, Velvet Circuit. Private security on scene.",
+"dur": 5.59,
+"variants": [
+""
+]
+},
+"SV02_010": {
+"speaker": "PLAYER",
+"text": "Ninety seconds, she said.",
+"dur": 1.9,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV02_011": {
+"speaker": "FIXER SABLE",
+"text": "You held. Most people run. Running gets you caught.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"SV02_012": {
+"speaker": "FIXER SABLE",
+"text": "Bring the stones to me. I know a man who doesn't ask where diamonds have been.",
+"dur": 4.12,
+"variants": [
+""
+]
+},
+"SV03_001": {
+"speaker": "FIXER SABLE",
+"text": "Solo work keeps you poor. You need a crew. I know two people who need somebody to follow.",
+"dur": 5.55,
+"variants": [
+""
+]
+},
+"SV03_002": {
+"speaker": "FIXER SABLE",
+"text": "The Underlink. Ask for the driver and the girl with the wires.",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"SV03_003": {
+"speaker": "DEX MORROW",
+"text": "Dex Morrow. I drive. Anything with wheels, anything with a pulse under the hood.",
+"dur": 4.17,
+"variants": [
+""
+]
+},
+"SV03_004": {
+"speaker": "JUNO ASARE",
+"text": "Juno Asare. People call me Wire. If it has a lock and a signal, it's mine.",
+"dur": 4.59,
+"variants": [
+""
+]
+},
+"SV03_005": {
+"speaker": "DEX MORROW",
+"text": "Sable says you held the Velvet Circuit for a minute and a half with store security on top of you.",
+"dur": 5.13,
+"variants": [
+""
+]
+},
+"SV03_006": {
+"speaker": "PLAYER",
+"text": "Closer to two.",
+"dur": 1.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV03_007": {
+"speaker": "JUNO ASARE",
+"text": "Then we're listening.",
+"dur": 1.69,
+"variants": [
+""
+]
+},
+"SV03_008": {
+"speaker": "JUNO ASARE",
+"text": "One thing. A crew needs a name. Something people whisper.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"SV03_009": {
+"speaker": "FIXER SABLE",
+"text": "Then it's done. Your name's on the wall now. Everybody who matters will know it by morning.",
+"dur": 5.19,
+"variants": [
+""
+]
+},
+"SV03_010": {
+"speaker": "FIXER SABLE",
+"text": "Including the Velvet Hand. They run every corner in this city, and they don't share.",
+"dur": 4.68,
+"variants": [
+""
+]
+},
+"SV03_011": {
+"speaker": "PLAYER",
+"text": "Neon Jackals.",
+"dur": 1.65,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV03_012": {
+"speaker": "DEX MORROW",
+"text": "Jackals. I like it. We eat what the big dogs leave and then we eat the big dogs.",
+"dur": 4.57,
+"variants": [
+""
+]
+},
+"SV03_013": {
+"speaker": "PLAYER",
+"text": "Redline Kings.",
+"dur": 1.43,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV03_014": {
+"speaker": "DEX MORROW",
+"text": "Now that's a name you can paint on a hood.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"SV03_015": {
+"speaker": "PLAYER",
+"text": "Ninth Street Ghosts.",
+"dur": 1.73,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV03_016": {
+"speaker": "JUNO ASARE",
+"text": "Ghosts. Good. I hate cameras anyway.",
+"dur": 2.74,
+"variants": [
+""
+]
+},
+"SV03_017": {
+"speaker": "JUNO ASARE",
+"text": "Velvet Hand collectors are shaking down the Undercity stalls right now. Eight of them.",
+"dur": 4.72,
+"variants": [
+""
+]
+},
+"SV03_018": {
+"speaker": "DEX MORROW",
+"text": "Want to say hello?",
+"dur": 1.65,
+"variants": [
+""
+]
+},
+"SV03_019": {
+"speaker": "PLAYER",
+"text": "Tell the stall owners they pay us now. Half of what they paid the Hand.",
+"dur": 4.34,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV03_020": {
+"speaker": "JUNO ASARE",
+"text": "Half. That's how you make friends.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"SV03_021": {
+"speaker": "NOVA",
+"text": "You have founded a criminal organisation. I would like it noted that I advised against it.",
+"dur": 5.53,
+"variants": [
+""
+]
+},
+"SV03_022": {
+"speaker": "PLAYER",
+"text": "Noted.",
+"dur": 1.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV04_001": {
+"speaker": "JUNO ASARE",
+"text": "Every club on the strip pays the Hand a cut. Every bartender, every bouncer, every cab rank.",
+"dur": 5.4,
+"variants": [
+""
+]
+},
+"SV04_002": {
+"speaker": "JUNO ASARE",
+"text": "Take the strip and we're not a crew anymore. We're a gang.",
+"dur": 3.35,
+"variants": [
+""
+]
+},
+"SV04_003": {
+"speaker": "PLAYER",
+"text": "Then let's go take it.",
+"dur": 1.75,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV04_004": {
+"speaker": "NOVA",
+"text": "Hand enforcers on the corners. They have seen you. They are making calls.",
+"dur": 4.42,
+"variants": [
+""
+]
+},
+"SV04_005": {
+"speaker": "DEX MORROW",
+"text": "Car's running at the end of the block if this goes sideways.",
+"dur": 3.33,
+"variants": [
+""
+]
+},
+"SV04_006": {
+"speaker": "PLAYER",
+"text": "It won't.",
+"dur": 1.16,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV04_007": {
+"speaker": "JUNO ASARE",
+"text": "Strip's ours. Two of their runners want to switch sides.",
+"dur": 3.23,
+"variants": [
+""
+]
+},
+"SV04_008": {
+"speaker": "PLAYER",
+"text": "Take them. Anybody who switches once can switch twice, so watch them.",
+"dur": 4.59,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV04_009": {
+"speaker": "NOVA",
+"text": "Your organisation now controls a district. Protection money will begin arriving.",
+"dur": 5.21,
+"variants": [
+""
+]
+},
+"SV05_001": {
+"speaker": "DEX MORROW",
+"text": "Armoured car. Twelve tonnes, run-flat tyres, two guards up front and a payroll in the back.",
+"dur": 4.98,
+"variants": [
+""
+]
+},
+"SV05_002": {
+"speaker": "DEX MORROW",
+"text": "It slows for the Cyan Loop crossing. We box it in there.",
+"dur": 3.59,
+"variants": [
+""
+]
+},
+"SV05_003": {
+"speaker": "PLAYER",
+"text": "You drive. I'll handle the guards.",
+"dur": 2.27,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV05_004": {
+"speaker": "DEX MORROW",
+"text": "Boxed in! Wire, you're up.",
+"dur": 1.9,
+"variants": [
+""
+]
+},
+"SV05_005": {
+"speaker": "JUNO ASARE",
+"text": "Two locks, two codes. Keep them off me for a minute.",
+"dur": 3.12,
+"variants": [
+""
+]
+},
+"SV05_006": {
+"speaker": "JUNO ASARE",
+"text": "Doors open. Oh. Oh, that's a lot of money.",
+"dur": 2.89,
+"variants": [
+""
+]
+},
+"SV05_007": {
+"speaker": "DIRECTORATE SCANNER",
+"text": "Armoured transport under attack, Cyan Loop. Tactical units responding.",
+"dur": 5.0,
+"variants": [
+""
+]
+},
+"SV05_008": {
+"speaker": "PLAYER",
+"text": "Load it. All of it.",
+"dur": 1.69,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV05_009": {
+"speaker": "DEX MORROW",
+"text": "Last bag's in. Go, go, go!",
+"dur": 2.27,
+"variants": [
+""
+]
+},
+"SV05_010": {
+"speaker": "NOVA",
+"text": "That was a Directorate tactical team. They will remember your face.",
+"dur": 4.14,
+"variants": [
+""
+]
+},
+"SV05_011": {
+"speaker": "PLAYER",
+"text": "Let them.",
+"dur": 1.18,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV06_001": {
+"speaker": "JUNO ASARE",
+"text": "Bruno Kale. Broke three Velvet Hand collectors' arms and never gave up a name. Eight years.",
+"dur": 5.32,
+"variants": [
+""
+]
+},
+"SV06_002": {
+"speaker": "JUNO ASARE",
+"text": "They're moving him from the Bastion to the island prison tonight. One transport, four guards.",
+"dur": 5.21,
+"variants": [
+""
+]
+},
+"SV06_003": {
+"speaker": "PLAYER",
+"text": "Then he's not getting on the boat.",
+"dur": 2.07,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV06_004": {
+"speaker": "NOVA",
+"text": "The transport is leaving the Bastion gate. Now or never.",
+"dur": 3.8,
+"variants": [
+""
+]
+},
+"SV06_005": {
+"speaker": "PLAYER",
+"text": "Hit them before they reach the highway.",
+"dur": 2.44,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV06_006": {
+"speaker": "BRUNO KALE",
+"text": "...Who are you?",
+"dur": 1.48,
+"variants": [
+""
+]
+},
+"SV06_007": {
+"speaker": "PLAYER",
+"text": "The one who's paying your lawyer from now on.",
+"dur": 2.65,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV06_008": {
+"speaker": "BRUNO KALE",
+"text": "I don't need a lawyer. I need a job.",
+"dur": 2.91,
+"variants": [
+""
+]
+},
+"SV06_009": {
+"speaker": "PLAYER",
+"text": "Then get in the car.",
+"dur": 1.58,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV06_010": {
+"speaker": "DIRECTORATE SCANNER",
+"text": "Prisoner escape, Bastion road. All units. Repeat, all units.",
+"dur": 4.63,
+"variants": [
+""
+]
+},
+"SV06_011": {
+"speaker": "BRUNO KALE",
+"text": "They'll close the bridges. Take the harbour road.",
+"dur": 3.23,
+"variants": [
+""
+]
+},
+"SV06_012": {
+"speaker": "BRUNO KALE",
+"text": "Eight years. And some kid I've never met drives me out the front gate.",
+"dur": 4.46,
+"variants": [
+""
+]
+},
+"SV06_013": {
+"speaker": "BRUNO KALE",
+"text": "I owe you. I don't say that.",
+"dur": 2.37,
+"variants": [
+""
+]
+},
+"SV06_014": {
+"speaker": "PLAYER",
+"text": "Then don't. Just stay.",
+"dur": 1.69,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV07_001": {
+"speaker": "SILK DELACROIX",
+"text": "You've been busy. My corners. My armoured car. My collectors in the hospital.",
+"dur": 5.15,
+"variants": [
+""
+]
+},
+"SV07_002": {
+"speaker": "SILK DELACROIX",
+"text": "I've had people killed for less. But I'm a businessman, so I'm offering you a conversation first.",
+"dur": 5.87,
+"variants": [
+""
+]
+},
+"SV07_003": {
+"speaker": "SILK DELACROIX",
+"text": "Come to Afterglow. Come alone. Leave the gangster in the car.",
+"dur": 4.31,
+"variants": [
+""
+]
+},
+"SV07_004": {
+"speaker": "BRUNO KALE",
+"text": "It's a trap.",
+"dur": 1.31,
+"variants": [
+""
+]
+},
+"SV07_005": {
+"speaker": "PLAYER",
+"text": "Of course it's a trap. I'm going anyway.",
+"dur": 3.06,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV07_006": {
+"speaker": "NOVA",
+"text": "Thirty signatures converging on your position. He did not want a conversation.",
+"dur": 4.97,
+"variants": [
+""
+]
+},
+"SV07_007": {
+"speaker": "BRUNO KALE",
+"text": "Told you. Hold on, we're coming.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"SV07_008": {
+"speaker": "BRUNO KALE",
+"text": "That's all of them. He's in the back, behind the bar. No more guards.",
+"dur": 4.25,
+"variants": [
+""
+]
+},
+"SV07_009": {
+"speaker": "SILK DELACROIX",
+"text": "Twenty years I built this. Every corner, every cop on the payroll, every judge.",
+"dur": 5.47,
+"variants": [
+""
+]
+},
+"SV07_010": {
+"speaker": "SILK DELACROIX",
+"text": "And you walked in from nowhere and took it in a month.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"SV07_011": {
+"speaker": "SILK DELACROIX",
+"text": "So. What happens now?",
+"dur": 2.22,
+"variants": [
+""
+]
+},
+"SV07_012": {
+"speaker": "NOVA",
+"text": "Your organisation now controls the industrial district. The city is noticing.",
+"dur": 5.42,
+"variants": [
+""
+]
+},
+"SV07_013": {
+"speaker": "JUNO ASARE",
+"text": "We're not a gang anymore. We're the gang.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"SV07_014": {
+"speaker": "PLAYER",
+"text": "Now you work for me.",
+"dur": 1.71,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV07_015": {
+"speaker": "SILK DELACROIX",
+"text": "...Smart. A dead man's contacts die with him. A living one's are yours.",
+"dur": 4.83,
+"variants": [
+""
+]
+},
+"SV07_016": {
+"speaker": "SILK DELACROIX",
+"text": "The Velvet Hand answers to you. I'll make the calls tonight.",
+"dur": 3.99,
+"variants": [
+""
+]
+},
+"SV07_017": {
+"speaker": "PLAYER",
+"text": "Now it's over.",
+"dur": 1.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV07_018": {
+"speaker": "SILK DELACROIX",
+"text": "Then I'll see you on the other side, kid. Save me a seat.",
+"dur": 3.97,
+"variants": [
+""
+]
+},
+"SV07_019": {
+"speaker": "BRUNO KALE",
+"text": "It's done. The Hand's finished. Every corner they had is up for grabs.",
+"dur": 4.42,
+"variants": [
+""
+]
+},
+"SV08_001": {
+"speaker": "DEX MORROW",
+"text": "Nothing comes into Neon City without going through the Azure Isles first. Guns, chips, medicine, all of it.",
+"dur": 6.17,
+"variants": [
+""
+]
+},
+"SV08_002": {
+"speaker": "DEX MORROW",
+"text": "Captain Vance runs the boats. She used to run them for Silk.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"SV08_003": {
+"speaker": "CAPTAIN VANCE",
+"text": "So you're the one who put Silk out of business. I'd say thank you, but he paid on time.",
+"dur": 4.78,
+"variants": [
+""
+]
+},
+"SV08_004": {
+"speaker": "PLAYER",
+"text": "I'll pay on time. And more.",
+"dur": 2.1,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV08_005": {
+"speaker": "CAPTAIN VANCE",
+"text": "Words are cheap on the water. A Directorate cutter's been sitting on my shipyard for three days.",
+"dur": 5.53,
+"variants": [
+""
+]
+},
+"SV08_006": {
+"speaker": "CAPTAIN VANCE",
+"text": "Get it off my back and the salt road is yours.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"SV08_007": {
+"speaker": "CAPTAIN VANCE",
+"text": "Boats go when you say. Keep that boarding party busy.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"SV08_008": {
+"speaker": "CAPTAIN VANCE",
+"text": "All six boats clear. You fight like you mean it.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"SV08_009": {
+"speaker": "CAPTAIN VANCE",
+"text": "Three beaches in Coral Bay. Mark them for your people. That's the salt road.",
+"dur": 4.74,
+"variants": [
+""
+]
+},
+"SV08_010": {
+"speaker": "CAPTAIN VANCE",
+"text": "The road's yours. Every crate that lands in Neon City lands in your hands first.",
+"dur": 4.7,
+"variants": [
+""
+]
+},
+"SV08_011": {
+"speaker": "NOVA",
+"text": "You now control the city's smuggling routes. This is what is called a syndicate.",
+"dur": 4.72,
+"variants": [
+""
+]
+},
+"SV09_001": {
+"speaker": "JUNO ASARE",
+"text": "Every judge, every councillor, every Directorate captain on the take keeps their money in one place.",
+"dur": 5.68,
+"variants": [
+""
+]
+},
+"SV09_002": {
+"speaker": "JUNO ASARE",
+"text": "The Crown Casino's vault. Two hundred million. And they can't report it stolen.",
+"dur": 4.29,
+"variants": [
+""
+]
+},
+"SV09_003": {
+"speaker": "PLAYER",
+"text": "Then it isn't stealing.",
+"dur": 1.71,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV09_004": {
+"speaker": "DEX MORROW",
+"text": "I'm at the loading dock. Bruno's on the floor. Wire's in their cameras. It's your show.",
+"dur": 4.51,
+"variants": [
+""
+]
+},
+"SV09_005": {
+"speaker": "JUNO ASARE",
+"text": "Three relays and the whole floor goes dark. Ninety seconds of nothing on the cameras.",
+"dur": 4.78,
+"variants": [
+""
+]
+},
+"SV09_006": {
+"speaker": "JUNO ASARE",
+"text": "Lights out. Go!",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"SV09_007": {
+"speaker": "BRUNO KALE",
+"text": "House security's coming down the stairs. I'll keep them busy. Open that door.",
+"dur": 5.08,
+"variants": [
+""
+]
+},
+"SV09_008": {
+"speaker": "JUNO ASARE",
+"text": "It's open. It's... all of it. It's all of it.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"SV09_009": {
+"speaker": "DEX MORROW",
+"text": "Vans are loading. Three trips. Hold the tunnel.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"SV09_010": {
+"speaker": "DEX MORROW",
+"text": "Last van's out! We're clear!",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"SV09_011": {
+"speaker": "NOVA",
+"text": "Two hundred million in untraceable money. Every powerful person in Neon City now owes you, fears you, or both.",
+"dur": 7.64,
+"variants": [
+""
+]
+},
+"SV09_012": {
+"speaker": "FIXER SABLE",
+"text": "I've done this thirty years. I have never seen a crew walk out of the Crown. The Grand Casino will be next, and everyone knows it.",
+"dur": 7.34,
+"variants": [
+""
+]
+},
+"SV10_001": {
+"speaker": "INSPECTOR OKAFOR",
+"text": "This is Inspector Renata Okafor, Directorate Organised Crime. The building is surrounded.",
+"dur": 9.03,
+"variants": [
+""
+]
+},
+"SV10_002": {
+"speaker": "INSPECTOR OKAFOR",
+"text": "I have a warrant for every person inside. Come out with your hands where I can see them.",
+"dur": 7.34,
+"variants": [
+""
+]
+},
+"SV10_003": {
+"speaker": "BRUNO KALE",
+"text": "Somebody talked.",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"SV10_004": {
+"speaker": "PLAYER",
+"text": "Then we find out who later. Right now, we hold.",
+"dur": 3.27,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV10_005": {
+"speaker": "JUNO ASARE",
+"text": "I need ninety seconds to wipe the servers. Everything we've got is on them.",
+"dur": 4.29,
+"variants": [
+""
+]
+},
+"SV10_006": {
+"speaker": "JUNO ASARE",
+"text": "Wiped. They've got nothing. Tunnel's open.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"SV10_007": {
+"speaker": "NOVA",
+"text": "There is one person at the metro exit. She is alone. She is waiting for you.",
+"dur": 5.0,
+"variants": [
+""
+]
+},
+"SV10_008": {
+"speaker": "INSPECTOR OKAFOR",
+"text": "I knew you'd come out this way. I've been reading your file for months.",
+"dur": 5.64,
+"variants": [
+""
+]
+},
+"SV10_009": {
+"speaker": "INSPECTOR OKAFOR",
+"text": "I can't prove a thing. Your hacker saw to that. But I know.",
+"dur": 5.51,
+"variants": [
+""
+]
+},
+"SV10_010": {
+"speaker": "PLAYER",
+"text": "Then why are you alone?",
+"dur": 1.75,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV10_011": {
+"speaker": "INSPECTOR OKAFOR",
+"text": "Because half my unit is on Silk's old payroll, and now it's yours. I wanted to see your face.",
+"dur": 9.31,
+"variants": [
+""
+]
+},
+"SV10_012": {
+"speaker": "INSPECTOR OKAFOR",
+"text": "Run your city. I'll be there the day you slip.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"SV11_001": {
+"speaker": "FIXER SABLE",
+"text": "The Ascendancy want a meeting. They don't ask twice. Go, and watch your back.",
+"dur": 4.63,
+"variants": [
+""
+]
+},
+"SV11_002": {
+"speaker": "ENVOY CALLOW",
+"text": "You've done in a season what took Silk Delacroix twenty years. The Ascendancy admires efficiency.",
+"dur": 6.62,
+"variants": [
+""
+]
+},
+"SV11_003": {
+"speaker": "ENVOY CALLOW",
+"text": "The world is breaking. Factions will rule what's left. We'd like you inside the tent, not outside it.",
+"dur": 6.47,
+"variants": [
+""
+]
+},
+"SV11_004": {
+"speaker": "ENVOY CALLOW",
+"text": "A captaincy. Our protection. Our reach. In exchange, Neon City answers to us, through you.",
+"dur": 6.19,
+"variants": [
+""
+]
+},
+"SV11_005": {
+"speaker": "ENVOY CALLOW",
+"text": "Take your time. Take the rest of your life, if you like. It may be short either way.",
+"dur": 5.32,
+"variants": [
+""
+]
+},
+"SV11_006": {
+"speaker": "BRUNO KALE",
+"text": "Whatever you picked, boss, the whole city heard about it before you left the building.",
+"dur": 4.7,
+"variants": [
+""
+]
+},
+"SV11_007": {
+"speaker": "PLAYER",
+"text": "Captain. I like the sound of that.",
+"dur": 2.42,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV11_008": {
+"speaker": "ENVOY CALLOW",
+"text": "Wise. The Ascendancy takes care of its own. Welcome to the table.",
+"dur": 4.51,
+"variants": [
+""
+]
+},
+"SV11_009": {
+"speaker": "NOVA",
+"text": "You are now a Captain of the Ascendancy. I hope you read the terms.",
+"dur": 4.01,
+"variants": [
+""
+]
+},
+"SV11_010": {
+"speaker": "PLAYER",
+"text": "Tell your masters Neon City has one already.",
+"dur": 3.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV11_011": {
+"speaker": "ENVOY CALLOW",
+"text": "Bold. The Ascendancy will remember this.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"SV11_012": {
+"speaker": "PLAYER",
+"text": "So will everyone else.",
+"dur": 1.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV11_013": {
+"speaker": "NOVA",
+"text": "You have founded your own faction. The Ascendancy now considers you a rival power.",
+"dur": 4.97,
+"variants": [
+""
+]
+},
+"SV12_001": {
+"speaker": "FIXER SABLE",
+"text": "Every crew you put out of business, every Hand loyalist, every rival who smelled weakness.",
+"dur": 5.47,
+"variants": [
+""
+]
+},
+"SV12_002": {
+"speaker": "FIXER SABLE",
+"text": "They've all picked tonight. They're coming for the Crown.",
+"dur": 2.74,
+"variants": [
+""
+]
+},
+"SV12_003": {
+"speaker": "JUNO ASARE",
+"text": "Forty, fifty of them. Maybe more.",
+"dur": 2.37,
+"variants": [
+""
+]
+},
+"SV12_004": {
+"speaker": "PLAYER",
+"text": "Then tonight the city finds out who runs it.",
+"dur": 2.93,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SV12_005": {
+"speaker": "BRUNO KALE",
+"text": "Front doors. I've got your back. I've always got your back.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"SV12_006": {
+"speaker": "DEX MORROW",
+"text": "They're falling back! They're running!",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"SV12_007": {
+"speaker": "JUNO ASARE",
+"text": "One more wave. Everything they've got left. Then it's over, one way or another.",
+"dur": 4.23,
+"variants": [
+""
+]
+},
+"SV12_008": {
+"speaker": "FIXER SABLE",
+"text": "Dawn. Look at that. Thirty years I've watched people try to own this city.",
+"dur": 4.53,
+"variants": [
+""
+]
+},
+"SV12_009": {
+"speaker": "FIXER SABLE",
+"text": "You're the first one who did it.",
+"dur": 1.73,
+"variants": [
+""
+]
+},
+"SV12_010": {
+"speaker": "DEX MORROW",
+"text": "Kingpin of Neon City. You want me to paint that on something?",
+"dur": 3.59,
+"variants": [
+""
+]
+},
+"SV12_011": {
+"speaker": "BRUNO KALE",
+"text": "Paint it on everything.",
+"dur": 1.9,
+"variants": [
+""
+]
+},
+"SV12_012": {
+"speaker": "NOVA",
+"text": "Every district, every corner, every route in and out. The city is yours.",
+"dur": 4.7,
+"variants": [
+""
+]
+},
+"SV12_013": {
+"speaker": "NOVA",
+"text": "I will be honest. I did not think you would live this long.",
+"dur": 3.31,
+"variants": [
+""
+]
+},
+"SV12_014": {
+"speaker": "PLAYER",
+"text": "Neither did they.",
+"dur": 1.41,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
 "U01_001": {
 "speaker": "NOVA",
 "text": "Idris Bello. Solar engineer. He's the one who noticed the noon loss.",
@@ -130608,6 +131976,168 @@
 "COLONEL ASHER|Captain. It suits you. Fort Kessler is as much yours as mine now.": "SR06_013",
 "SERGEANT IMANI|Told you the coffee was terrible. Told you the people were worth it. Congratulations, Captain.": "SR06_014",
 "PRIVATE TEO MARSH|Captain. Captain! My mum's going to cry again.": "SR06_015",
+"NOVA|You have a message from a number that does not exist. It says: Street Dealer. Two a.m. Come alone.": "SV01_001",
+"PLAYER|Somebody wants to meet.": "SV01_002",
+"FIXER SABLE|You're the one who walked out of the Fracture with nothing. No name, no badge, nobody looking for you.": "SV01_003",
+"FIXER SABLE|That's worth something in this city. Nobody looking for you.": "SV01_004",
+"PLAYER|What's the job?": "SV01_005",
+"FIXER SABLE|A courier van, parked at Glitch Mods. Its driver is asleep with his keys in his pocket and a debt to the wrong people.": "SV01_006",
+"FIXER SABLE|Bring it to the harbour. Don't open the back. Don't get followed.": "SV01_007",
+"NOVA|For the record, I am logging this as a vehicle relocation.": "SV01_008",
+"PLAYER|Log it however you want.": "SV01_009",
+"FIXER SABLE|Clean. No tail, no scratches, and you didn't open the back. I can tell.": "SV01_010",
+"FIXER SABLE|Here. Your cut. Next time it'll be more interesting.": "SV01_011",
+"NOVA|She paid you in cash. Nobody pays in cash.": "SV01_012",
+"PLAYER|Somebody does now.": "SV01_013",
+"FIXER SABLE|Lumière Atelier. Velvet Circuit. Their insurance pays out faster than their alarms go off.": "SV02_001",
+"FIXER SABLE|Three cases. Smart glass. Pop the locks, take the stones, be gone before security wakes up.": "SV02_002",
+"PLAYER|And if they wake up?": "SV02_003",
+"FIXER SABLE|Then you find out what you're made of.": "SV02_004",
+"NOVA|Two guards inside, one in the back. The cases are on a wireless lock. I could open them. Hypothetically.": "SV02_005",
+"NOVA|Hypothetically, the first case is open.": "SV02_006",
+"PLAYER|Keep going.": "SV02_007",
+"NOVA|That was the silent alarm. It was not silent for long.": "SV02_008",
+"DIRECTORATE SCANNER|All units, armed robbery in progress, Velvet Circuit. Private security on scene.": "SV02_009",
+"PLAYER|Ninety seconds, she said.": "SV02_010",
+"FIXER SABLE|You held. Most people run. Running gets you caught.": "SV02_011",
+"FIXER SABLE|Bring the stones to me. I know a man who doesn't ask where diamonds have been.": "SV02_012",
+"FIXER SABLE|Solo work keeps you poor. You need a crew. I know two people who need somebody to follow.": "SV03_001",
+"FIXER SABLE|The Underlink. Ask for the driver and the girl with the wires.": "SV03_002",
+"DEX MORROW|Dex Morrow. I drive. Anything with wheels, anything with a pulse under the hood.": "SV03_003",
+"JUNO ASARE|Juno Asare. People call me Wire. If it has a lock and a signal, it's mine.": "SV03_004",
+"DEX MORROW|Sable says you held the Velvet Circuit for a minute and a half with store security on top of you.": "SV03_005",
+"PLAYER|Closer to two.": "SV03_006",
+"JUNO ASARE|Then we're listening.": "SV03_007",
+"JUNO ASARE|One thing. A crew needs a name. Something people whisper.": "SV03_008",
+"FIXER SABLE|Then it's done. Your name's on the wall now. Everybody who matters will know it by morning.": "SV03_009",
+"FIXER SABLE|Including the Velvet Hand. They run every corner in this city, and they don't share.": "SV03_010",
+"PLAYER|Neon Jackals.": "SV03_011",
+"DEX MORROW|Jackals. I like it. We eat what the big dogs leave and then we eat the big dogs.": "SV03_012",
+"PLAYER|Redline Kings.": "SV03_013",
+"DEX MORROW|Now that's a name you can paint on a hood.": "SV03_014",
+"PLAYER|Ninth Street Ghosts.": "SV03_015",
+"JUNO ASARE|Ghosts. Good. I hate cameras anyway.": "SV03_016",
+"JUNO ASARE|Velvet Hand collectors are shaking down the Undercity stalls right now. Eight of them.": "SV03_017",
+"DEX MORROW|Want to say hello?": "SV03_018",
+"PLAYER|Tell the stall owners they pay us now. Half of what they paid the Hand.": "SV03_019",
+"JUNO ASARE|Half. That's how you make friends.": "SV03_020",
+"NOVA|You have founded a criminal organisation. I would like it noted that I advised against it.": "SV03_021",
+"PLAYER|Noted.": "SV03_022",
+"JUNO ASARE|Every club on the strip pays the Hand a cut. Every bartender, every bouncer, every cab rank.": "SV04_001",
+"JUNO ASARE|Take the strip and we're not a crew anymore. We're a gang.": "SV04_002",
+"PLAYER|Then let's go take it.": "SV04_003",
+"NOVA|Hand enforcers on the corners. They have seen you. They are making calls.": "SV04_004",
+"DEX MORROW|Car's running at the end of the block if this goes sideways.": "SV04_005",
+"PLAYER|It won't.": "SV04_006",
+"JUNO ASARE|Strip's ours. Two of their runners want to switch sides.": "SV04_007",
+"PLAYER|Take them. Anybody who switches once can switch twice, so watch them.": "SV04_008",
+"NOVA|Your organisation now controls a district. Protection money will begin arriving.": "SV04_009",
+"DEX MORROW|Armoured car. Twelve tonnes, run-flat tyres, two guards up front and a payroll in the back.": "SV05_001",
+"DEX MORROW|It slows for the Cyan Loop crossing. We box it in there.": "SV05_002",
+"PLAYER|You drive. I'll handle the guards.": "SV05_003",
+"DEX MORROW|Boxed in! Wire, you're up.": "SV05_004",
+"JUNO ASARE|Two locks, two codes. Keep them off me for a minute.": "SV05_005",
+"JUNO ASARE|Doors open. Oh. Oh, that's a lot of money.": "SV05_006",
+"DIRECTORATE SCANNER|Armoured transport under attack, Cyan Loop. Tactical units responding.": "SV05_007",
+"PLAYER|Load it. All of it.": "SV05_008",
+"DEX MORROW|Last bag's in. Go, go, go!": "SV05_009",
+"NOVA|That was a Directorate tactical team. They will remember your face.": "SV05_010",
+"PLAYER|Let them.": "SV05_011",
+"JUNO ASARE|Bruno Kale. Broke three Velvet Hand collectors' arms and never gave up a name. Eight years.": "SV06_001",
+"JUNO ASARE|They're moving him from the Bastion to the island prison tonight. One transport, four guards.": "SV06_002",
+"PLAYER|Then he's not getting on the boat.": "SV06_003",
+"NOVA|The transport is leaving the Bastion gate. Now or never.": "SV06_004",
+"PLAYER|Hit them before they reach the highway.": "SV06_005",
+"BRUNO KALE|...Who are you?": "SV06_006",
+"PLAYER|The one who's paying your lawyer from now on.": "SV06_007",
+"BRUNO KALE|I don't need a lawyer. I need a job.": "SV06_008",
+"PLAYER|Then get in the car.": "SV06_009",
+"DIRECTORATE SCANNER|Prisoner escape, Bastion road. All units. Repeat, all units.": "SV06_010",
+"BRUNO KALE|They'll close the bridges. Take the harbour road.": "SV06_011",
+"BRUNO KALE|Eight years. And some kid I've never met drives me out the front gate.": "SV06_012",
+"BRUNO KALE|I owe you. I don't say that.": "SV06_013",
+"PLAYER|Then don't. Just stay.": "SV06_014",
+"SILK DELACROIX|You've been busy. My corners. My armoured car. My collectors in the hospital.": "SV07_001",
+"SILK DELACROIX|I've had people killed for less. But I'm a businessman, so I'm offering you a conversation first.": "SV07_002",
+"SILK DELACROIX|Come to Afterglow. Come alone. Leave the gangster in the car.": "SV07_003",
+"BRUNO KALE|It's a trap.": "SV07_004",
+"PLAYER|Of course it's a trap. I'm going anyway.": "SV07_005",
+"NOVA|Thirty signatures converging on your position. He did not want a conversation.": "SV07_006",
+"BRUNO KALE|Told you. Hold on, we're coming.": "SV07_007",
+"BRUNO KALE|That's all of them. He's in the back, behind the bar. No more guards.": "SV07_008",
+"SILK DELACROIX|Twenty years I built this. Every corner, every cop on the payroll, every judge.": "SV07_009",
+"SILK DELACROIX|And you walked in from nowhere and took it in a month.": "SV07_010",
+"SILK DELACROIX|So. What happens now?": "SV07_011",
+"NOVA|Your organisation now controls the industrial district. The city is noticing.": "SV07_012",
+"JUNO ASARE|We're not a gang anymore. We're the gang.": "SV07_013",
+"PLAYER|Now you work for me.": "SV07_014",
+"SILK DELACROIX|...Smart. A dead man's contacts die with him. A living one's are yours.": "SV07_015",
+"SILK DELACROIX|The Velvet Hand answers to you. I'll make the calls tonight.": "SV07_016",
+"PLAYER|Now it's over.": "SV07_017",
+"SILK DELACROIX|Then I'll see you on the other side, kid. Save me a seat.": "SV07_018",
+"BRUNO KALE|It's done. The Hand's finished. Every corner they had is up for grabs.": "SV07_019",
+"DEX MORROW|Nothing comes into Neon City without going through the Azure Isles first. Guns, chips, medicine, all of it.": "SV08_001",
+"DEX MORROW|Captain Vance runs the boats. She used to run them for Silk.": "SV08_002",
+"CAPTAIN VANCE|So you're the one who put Silk out of business. I'd say thank you, but he paid on time.": "SV08_003",
+"PLAYER|I'll pay on time. And more.": "SV08_004",
+"CAPTAIN VANCE|Words are cheap on the water. A Directorate cutter's been sitting on my shipyard for three days.": "SV08_005",
+"CAPTAIN VANCE|Get it off my back and the salt road is yours.": "SV08_006",
+"CAPTAIN VANCE|Boats go when you say. Keep that boarding party busy.": "SV08_007",
+"CAPTAIN VANCE|All six boats clear. You fight like you mean it.": "SV08_008",
+"CAPTAIN VANCE|Three beaches in Coral Bay. Mark them for your people. That's the salt road.": "SV08_009",
+"CAPTAIN VANCE|The road's yours. Every crate that lands in Neon City lands in your hands first.": "SV08_010",
+"NOVA|You now control the city's smuggling routes. This is what is called a syndicate.": "SV08_011",
+"JUNO ASARE|Every judge, every councillor, every Directorate captain on the take keeps their money in one place.": "SV09_001",
+"JUNO ASARE|The Crown Casino's vault. Two hundred million. And they can't report it stolen.": "SV09_002",
+"PLAYER|Then it isn't stealing.": "SV09_003",
+"DEX MORROW|I'm at the loading dock. Bruno's on the floor. Wire's in their cameras. It's your show.": "SV09_004",
+"JUNO ASARE|Three relays and the whole floor goes dark. Ninety seconds of nothing on the cameras.": "SV09_005",
+"JUNO ASARE|Lights out. Go!": "SV09_006",
+"BRUNO KALE|House security's coming down the stairs. I'll keep them busy. Open that door.": "SV09_007",
+"JUNO ASARE|It's open. It's... all of it. It's all of it.": "SV09_008",
+"DEX MORROW|Vans are loading. Three trips. Hold the tunnel.": "SV09_009",
+"DEX MORROW|Last van's out! We're clear!": "SV09_010",
+"NOVA|Two hundred million in untraceable money. Every powerful person in Neon City now owes you, fears you, or both.": "SV09_011",
+"FIXER SABLE|I've done this thirty years. I have never seen a crew walk out of the Crown. The Grand Casino will be next, and everyone knows it.": "SV09_012",
+"INSPECTOR OKAFOR|This is Inspector Renata Okafor, Directorate Organised Crime. The building is surrounded.": "SV10_001",
+"INSPECTOR OKAFOR|I have a warrant for every person inside. Come out with your hands where I can see them.": "SV10_002",
+"BRUNO KALE|Somebody talked.": "SV10_003",
+"PLAYER|Then we find out who later. Right now, we hold.": "SV10_004",
+"JUNO ASARE|I need ninety seconds to wipe the servers. Everything we've got is on them.": "SV10_005",
+"JUNO ASARE|Wiped. They've got nothing. Tunnel's open.": "SV10_006",
+"NOVA|There is one person at the metro exit. She is alone. She is waiting for you.": "SV10_007",
+"INSPECTOR OKAFOR|I knew you'd come out this way. I've been reading your file for months.": "SV10_008",
+"INSPECTOR OKAFOR|I can't prove a thing. Your hacker saw to that. But I know.": "SV10_009",
+"PLAYER|Then why are you alone?": "SV10_010",
+"INSPECTOR OKAFOR|Because half my unit is on Silk's old payroll, and now it's yours. I wanted to see your face.": "SV10_011",
+"INSPECTOR OKAFOR|Run your city. I'll be there the day you slip.": "SV10_012",
+"FIXER SABLE|The Ascendancy want a meeting. They don't ask twice. Go, and watch your back.": "SV11_001",
+"ENVOY CALLOW|You've done in a season what took Silk Delacroix twenty years. The Ascendancy admires efficiency.": "SV11_002",
+"ENVOY CALLOW|The world is breaking. Factions will rule what's left. We'd like you inside the tent, not outside it.": "SV11_003",
+"ENVOY CALLOW|A captaincy. Our protection. Our reach. In exchange, Neon City answers to us, through you.": "SV11_004",
+"ENVOY CALLOW|Take your time. Take the rest of your life, if you like. It may be short either way.": "SV11_005",
+"BRUNO KALE|Whatever you picked, boss, the whole city heard about it before you left the building.": "SV11_006",
+"PLAYER|Captain. I like the sound of that.": "SV11_007",
+"ENVOY CALLOW|Wise. The Ascendancy takes care of its own. Welcome to the table.": "SV11_008",
+"NOVA|You are now a Captain of the Ascendancy. I hope you read the terms.": "SV11_009",
+"PLAYER|Tell your masters Neon City has one already.": "SV11_010",
+"ENVOY CALLOW|Bold. The Ascendancy will remember this.": "SV11_011",
+"PLAYER|So will everyone else.": "SV11_012",
+"NOVA|You have founded your own faction. The Ascendancy now considers you a rival power.": "SV11_013",
+"FIXER SABLE|Every crew you put out of business, every Hand loyalist, every rival who smelled weakness.": "SV12_001",
+"FIXER SABLE|They've all picked tonight. They're coming for the Crown.": "SV12_002",
+"JUNO ASARE|Forty, fifty of them. Maybe more.": "SV12_003",
+"PLAYER|Then tonight the city finds out who runs it.": "SV12_004",
+"BRUNO KALE|Front doors. I've got your back. I've always got your back.": "SV12_005",
+"DEX MORROW|They're falling back! They're running!": "SV12_006",
+"JUNO ASARE|One more wave. Everything they've got left. Then it's over, one way or another.": "SV12_007",
+"FIXER SABLE|Dawn. Look at that. Thirty years I've watched people try to own this city.": "SV12_008",
+"FIXER SABLE|You're the first one who did it.": "SV12_009",
+"DEX MORROW|Kingpin of Neon City. You want me to paint that on something?": "SV12_010",
+"BRUNO KALE|Paint it on everything.": "SV12_011",
+"NOVA|Every district, every corner, every route in and out. The city is yours.": "SV12_012",
+"NOVA|I will be honest. I did not think you would live this long.": "SV12_013",
+"PLAYER|Neither did they.": "SV12_014",
 "NOVA|Idris Bello. Solar engineer. He's the one who noticed the noon loss.": "U01_001",
 "IDRIS BELLO|You came. Good. Look at this graph. Every day at noon, a dip. Same shape, to the second.": "U01_002",
 "PLAYER|Weather?": "U01_003",

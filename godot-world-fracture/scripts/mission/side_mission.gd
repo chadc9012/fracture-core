@@ -7,6 +7,7 @@ extends "res://scripts/mission/campaign.gd"
 
 const SIDE_DATA := "res://data/dialogue/side_missions.json"
 const Army := preload("res://scripts/military/army.gd")
+const Underworld := preload("res://scripts/progress/underworld.gd")
 static var pending := ""
 var mission_id := ""
 
@@ -42,6 +43,13 @@ func _choice_key(mission: String) -> String:
 ## walking away leaves R01 off `side_done`, so the desk stays open to come back to
 func _mission_done(mission: String, title: String) -> void:
 	super(mission, title)
+	# the underworld (Dec 29): a crew, turf, a seat or a syndicate of your own, the rank (progress/underworld.gd)
+	var uw: Dictionary = mission_of(mission).get("underworld", {})
+	if not uw.is_empty():
+		var pu := _profile()
+		for l in Underworld.apply(pu, mission, uw, String(pu.get(_choice_key(mission), ""))):
+			controls.toast(String(l))
+		_profile_save(pu)
 	var a: Dictionary = mission_of(mission).get("army", {})
 	if a.is_empty():
 		return
@@ -94,6 +102,13 @@ static func mission_of(id: String) -> Dictionary:
 ## open when the main story has finished its `after` mission (a faction's own missions open three missions earlier,
 ## after Mission 5, for whoever stood with it), and not yet past its `until`
 static func is_open(m: Dictionary, story_done: Array, choice: String) -> bool:
+	# the underworld's chain: each mission opens when the one before it is done, story or no story
+	var needs := String(m.get("needs", ""))
+	if needs != "" and not is_done(needs):
+		return false
+	# the Grand Casino heists open to whoever emptied the Crown (underworld V09), wherever the story stands
+	if String(m.get("category", "")) == "heist" and Underworld.heists_open(_profile()):
+		return true
 	var after := String(m.get("after", ""))
 	if String(m.get("faction", "")) != "" and String(m.faction) == choice and story_done.has("05"):
 		after = "05" if after == "05" or after == "08" else after

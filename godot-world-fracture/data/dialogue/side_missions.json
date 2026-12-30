@@ -2733,6 +2733,879 @@
      "stage": "neon_street"
     }
    ]
+  },
+  {
+   "id": "V01",
+   "title": "Small Hours",
+   "giver": "FIXER SABLE",
+   "region": "Neon City",
+   "world": "neon-city",
+   "after": "",
+   "underworld": {
+    "rank": 1
+   },
+   "beat": "A fixer at the Neon Street Dealer has a job for somebody nobody knows",
+   "category": "underworld",
+   "chapters": [
+    {
+     "id": "SV01A",
+     "title": "The Fixer",
+     "location": "EXT. NEON CITY — THE STREET DEALER, 2 A.M.",
+     "kind": "talk",
+     "who": "FIXER SABLE",
+     "start": "neon-dealer",
+     "label": "Find Fixer Sable at the Street Dealer",
+     "open": [
+      "SV01_001",
+      "SV01_002"
+     ],
+     "close": [
+      "SV01_003",
+      "SV01_004",
+      "SV01_005",
+      "SV01_006",
+      "SV01_007"
+     ],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SV01B",
+     "title": "Wheels",
+     "location": "EXT. NEON CITY — GLITCH MODS TO THE HARBOUR",
+     "kind": "drive",
+     "start": "neon-mods",
+     "to": "neon-harbor",
+     "label": "Drive the courier van to the harbour",
+     "open": [
+      "SV01_008",
+      "SV01_009"
+     ],
+     "close": [
+      "SV01_010",
+      "SV01_011",
+      "SV01_012",
+      "SV01_013"
+     ],
+     "stage": "neon_street"
+    }
+   ]
+  },
+  {
+   "id": "V02",
+   "title": "Smash and Grab",
+   "giver": "FIXER SABLE",
+   "region": "Neon City",
+   "world": "neon-city",
+   "after": "",
+   "needs": "V01",
+   "underworld": {
+    "rank": 1
+   },
+   "beat": "A jewellery store on the Velvet Circuit, three display cases and ninety seconds",
+   "category": "underworld",
+   "chapters": [
+    {
+     "id": "SV02A",
+     "title": "Window Shopping",
+     "location": "EXT. NEON CITY — THE VELVET CIRCUIT",
+     "kind": "reach",
+     "start": "neon-dealer",
+     "to": "neon-velvet-circuit",
+     "label": "Case the store on the Velvet Circuit",
+     "open": [
+      "SV02_001",
+      "SV02_002",
+      "SV02_003",
+      "SV02_004"
+     ],
+     "close": [
+      "SV02_005"
+     ],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SV02B",
+     "title": "The Cases",
+     "location": "INT. LUMIÈRE ATELIER",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Pop the three display cases",
+     "stage": "backroom",
+     "open": [
+      "SV02_006",
+      "SV02_007"
+     ],
+     "close": [
+      "SV02_008"
+     ]
+    },
+    {
+     "id": "SV02C",
+     "title": "Ninety Seconds",
+     "location": "EXT. THE VELVET CIRCUIT",
+     "kind": "survive",
+     "amount": 45,
+     "label": "Hold off store security until the heat passes",
+     "open": [
+      "SV02_009",
+      "SV02_010"
+     ],
+     "close": [
+      "SV02_011",
+      "SV02_012"
+     ],
+     "stage": "neon_street"
+    }
+   ]
+  },
+  {
+   "id": "V03",
+   "title": "Name on the Wall",
+   "giver": "FIXER SABLE",
+   "region": "Neon City",
+   "world": "neon-city",
+   "after": "",
+   "needs": "V02",
+   "underworld": {
+    "rank": 2,
+    "crew": true
+   },
+   "beat": "Sable says you need a crew. She knows two people who need a boss",
+   "category": "underworld",
+   "chapters": [
+    {
+     "id": "SV03A",
+     "title": "The Underlink",
+     "location": "INT. NEON CITY — THE UNDERLINK",
+     "kind": "talk",
+     "who": "DEX MORROW",
+     "start": "neon-underground",
+     "label": "Meet Sable's people in the Underlink",
+     "open": [
+      "SV03_001",
+      "SV03_002"
+     ],
+     "close": [
+      "SV03_003",
+      "SV03_004",
+      "SV03_005",
+      "SV03_006",
+      "SV03_007"
+     ],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SV03B",
+     "title": "Colours",
+     "location": "INT. THE UNDERLINK — THE BACK ROOM",
+     "kind": "choice",
+     "stage": "backroom",
+     "prompt": "Dex and Wire wait for you to say what the crew is called.",
+     "options": [
+      [
+       "jackals",
+       "Neon Jackals",
+       "Fast, hungry, everywhere at once."
+      ],
+      [
+       "kings",
+       "Redline Kings",
+       "Wheels first, questions never."
+      ],
+      [
+       "ghosts",
+       "Ninth Street Ghosts",
+       "Nobody sees you coming. Nobody sees you leave."
+      ]
+     ],
+     "open": [
+      "SV03_008"
+     ],
+     "close": [
+      "SV03_009",
+      "SV03_010"
+     ],
+     "by_choice": {
+      "jackals": [
+       "SV03_011",
+       "SV03_012"
+      ],
+      "kings": [
+       "SV03_013",
+       "SV03_014"
+      ],
+      "ghosts": [
+       "SV03_015",
+       "SV03_016"
+      ]
+     }
+    },
+    {
+     "id": "SV03C",
+     "title": "First Blood",
+     "location": "EXT. NEON CITY — THE UNDERCITY",
+     "kind": "kills",
+     "amount": 8,
+     "to": "undercity",
+     "label": "Run the Velvet Hand's collectors out of the Undercity",
+     "open": [
+      "SV03_017",
+      "SV03_018"
+     ],
+     "close": [
+      "SV03_019",
+      "SV03_020",
+      "SV03_021",
+      "SV03_022"
+     ],
+     "stage": "neon_street"
+    }
+   ]
+  },
+  {
+   "id": "V04",
+   "title": "Protection",
+   "giver": "JUNO ASARE",
+   "region": "Neon City",
+   "world": "neon-city",
+   "after": "",
+   "needs": "V03",
+   "underworld": {
+    "rank": 2,
+    "turf": "Market Grid",
+    "recruit": 2
+   },
+   "beat": "The Nightlife District pays the Velvet Hand. It could pay you",
+   "category": "underworld",
+   "chapters": [
+    {
+     "id": "SV04A",
+     "title": "Their Corner",
+     "location": "EXT. NEON CITY — THE NIGHTLIFE DISTRICT",
+     "kind": "reach",
+     "start": "neon-underground",
+     "to": "neon-nightlife",
+     "label": "Walk into the Velvet Hand's district",
+     "open": [
+      "SV04_001",
+      "SV04_002",
+      "SV04_003"
+     ],
+     "close": [
+      "SV04_004"
+     ],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SV04B",
+     "title": "Eviction",
+     "location": "EXT. THE NIGHTLIFE STRIP",
+     "kind": "kills",
+     "amount": 12,
+     "label": "Clear the Velvet Hand off the strip",
+     "open": [
+      "SV04_005",
+      "SV04_006"
+     ],
+     "close": [
+      "SV04_007",
+      "SV04_008",
+      "SV04_009"
+     ],
+     "stage": "neon_street"
+    }
+   ]
+  },
+  {
+   "id": "V05",
+   "title": "Armoured Car",
+   "giver": "DEX MORROW",
+   "region": "Neon City",
+   "world": "neon-city",
+   "after": "",
+   "needs": "V04",
+   "underworld": {
+    "rank": 3
+   },
+   "beat": "The Cyan Loop's cash truck runs the same route every Thursday",
+   "category": "underworld",
+   "chapters": [
+    {
+     "id": "SV05A",
+     "title": "The Route",
+     "location": "EXT. NEON CITY — THE CYAN LOOP",
+     "kind": "drive",
+     "start": "neon-mods",
+     "to": "cyan-loop-st-0.31",
+     "label": "Cut off the armoured car at the Cyan Loop",
+     "open": [
+      "SV05_001",
+      "SV05_002",
+      "SV05_003"
+     ],
+     "close": [
+      "SV05_004"
+     ],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SV05B",
+     "title": "The Doors",
+     "location": "EXT. THE CYAN LOOP CROSSING",
+     "kind": "hack",
+     "amount": 2,
+     "label": "Crack the armoured car's two door locks",
+     "open": [
+      "SV05_005"
+     ],
+     "close": [
+      "SV05_006"
+     ],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SV05C",
+     "title": "Response Time",
+     "location": "EXT. THE CYAN LOOP",
+     "kind": "survive",
+     "amount": 60,
+     "label": "Hold the crossing while the crew loads the cash",
+     "open": [
+      "SV05_007",
+      "SV05_008"
+     ],
+     "close": [
+      "SV05_009",
+      "SV05_010",
+      "SV05_011"
+     ],
+     "stage": "neon_street"
+    }
+   ]
+  },
+  {
+   "id": "V06",
+   "title": "Inside Man",
+   "giver": "JUNO ASARE",
+   "region": "Nexus City",
+   "world": "nexus",
+   "after": "",
+   "needs": "V05",
+   "underworld": {
+    "rank": 3,
+    "recruit": 2
+   },
+   "beat": "Bruno Kale took the fall for half the Undercity. The Directorate is moving him tonight",
+   "category": "underworld",
+   "chapters": [
+    {
+     "id": "SV06A",
+     "title": "The Transfer",
+     "location": "EXT. NEXUS — THE BASTION",
+     "kind": "reach",
+     "start": "nexus-drive-hub",
+     "to": "nexus-bastion",
+     "label": "Intercept the prison transport at the Bastion",
+     "open": [
+      "SV06_001",
+      "SV06_002",
+      "SV06_003"
+     ],
+     "close": [
+      "SV06_004"
+     ],
+     "stage": "street"
+    },
+    {
+     "id": "SV06B",
+     "title": "Jailbreak",
+     "location": "EXT. NEXUS — THE BASTION ROAD",
+     "kind": "kills",
+     "amount": 10,
+     "label": "Take down the transport's escort",
+     "open": [
+      "SV06_005"
+     ],
+     "close": [
+      "SV06_006",
+      "SV06_007",
+      "SV06_008",
+      "SV06_009"
+     ],
+     "stage": "street"
+    },
+    {
+     "id": "SV06C",
+     "title": "Gone",
+     "location": "EXT. NEXUS — TO THE HARBOUR",
+     "kind": "drive",
+     "to": "nexus-harbor",
+     "label": "Lose the pursuit and reach the harbour",
+     "open": [
+      "SV06_010",
+      "SV06_011"
+     ],
+     "close": [
+      "SV06_012",
+      "SV06_013",
+      "SV06_014"
+     ],
+     "stage": "street"
+    }
+   ]
+  },
+  {
+   "id": "V07",
+   "title": "The Velvet Hand",
+   "giver": "BRUNO KALE",
+   "region": "Neon City",
+   "world": "neon-city",
+   "after": "",
+   "needs": "V06",
+   "underworld": {
+    "rank": 3,
+    "turf": "Industrial"
+   },
+   "beat": "Silk Delacroix has run Neon City's underworld for twenty years. He wants a word",
+   "category": "underworld",
+   "chapters": [
+    {
+     "id": "SV07A",
+     "title": "An Invitation",
+     "location": "EXT. NEON CITY — THE PULSE ARRAY",
+     "kind": "cutscene",
+     "start": "neon-pulse-array",
+     "open": [
+      "SV07_001",
+      "SV07_002",
+      "SV07_003",
+      "SV07_004",
+      "SV07_005"
+     ],
+     "close": [],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SV07B",
+     "title": "Afterglow",
+     "location": "EXT. NEON CITY — AFTERGLOW",
+     "kind": "survive",
+     "amount": 75,
+     "to": "neon-afterglow",
+     "label": "Survive the Velvet Hand's ambush",
+     "open": [
+      "SV07_006",
+      "SV07_007"
+     ],
+     "close": [
+      "SV07_008"
+     ],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SV07C",
+     "title": "Twenty Years",
+     "location": "INT. AFTERGLOW — THE BACK ROOM",
+     "kind": "choice",
+     "stage": "backroom",
+     "prompt": "Silk Delacroix sits alone in his back room, his hands flat on the table.",
+     "options": [
+      [
+       "spare",
+       "Spare him",
+       "He works for you now. His people, his contacts, his debts."
+      ],
+      [
+       "end",
+       "End him",
+       "No second chances. The Hand dies with its boss."
+      ]
+     ],
+     "open": [
+      "SV07_009",
+      "SV07_010",
+      "SV07_011"
+     ],
+     "close": [
+      "SV07_012",
+      "SV07_013"
+     ],
+     "by_choice": {
+      "spare": [
+       "SV07_014",
+       "SV07_015",
+       "SV07_016"
+      ],
+      "end": [
+       "SV07_017",
+       "SV07_018",
+       "SV07_019"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "V08",
+   "title": "The Salt Road",
+   "giver": "CAPTAIN VANCE",
+   "region": "Azure Isles",
+   "world": "azure-isles",
+   "after": "",
+   "needs": "V07",
+   "underworld": {
+    "rank": 4,
+    "recruit": 2
+   },
+   "beat": "Everything that comes into Neon City off the books comes up the salt road through the Azure Isles",
+   "category": "underworld",
+   "chapters": [
+    {
+     "id": "SV08A",
+     "title": "The Smuggler Queen",
+     "location": "EXT. AZURE ISLES — THE MARINA",
+     "kind": "talk",
+     "who": "CAPTAIN VANCE",
+     "start": "az-marina",
+     "label": "Meet Captain Vance at the Azure Marina",
+     "open": [
+      "SV08_001",
+      "SV08_002"
+     ],
+     "close": [
+      "SV08_003",
+      "SV08_004",
+      "SV08_005",
+      "SV08_006"
+     ],
+     "stage": "docks"
+    },
+    {
+     "id": "SV08B",
+     "title": "The Cutter",
+     "location": "EXT. AZURE ISLES — THE SHIPYARD",
+     "kind": "survive",
+     "amount": 60,
+     "to": "az-yard",
+     "label": "Hold the shipyard while Vance's boats slip out",
+     "open": [
+      "SV08_007"
+     ],
+     "close": [
+      "SV08_008"
+     ],
+     "stage": "docks"
+    },
+    {
+     "id": "SV08C",
+     "title": "Landing",
+     "location": "EXT. AZURE ISLES — CORAL BAY",
+     "kind": "trace",
+     "to": "az-bay",
+     "amount": 3,
+     "label": "Mark the three landing beaches in Coral Bay",
+     "open": [
+      "SV08_009"
+     ],
+     "close": [
+      "SV08_010",
+      "SV08_011"
+     ],
+     "stage": "docks"
+    }
+   ]
+  },
+  {
+   "id": "V09",
+   "title": "The House Always Loses",
+   "giver": "JUNO ASARE",
+   "region": "Neon City",
+   "world": "neon-city",
+   "after": "",
+   "needs": "V08",
+   "underworld": {
+    "rank": 4,
+    "heists": true
+   },
+   "beat": "The Crown Casino's vault holds the city's dirty money. All of it",
+   "category": "underworld",
+   "chapters": [
+    {
+     "id": "SV09A",
+     "title": "High Roller",
+     "location": "EXT. NEON CITY — THE CROWN CASINO",
+     "kind": "reach",
+     "start": "neon-casino-row",
+     "to": "neon-crown-casino",
+     "label": "Walk into the Crown Casino",
+     "open": [
+      "SV09_001",
+      "SV09_002",
+      "SV09_003"
+     ],
+     "close": [
+      "SV09_004"
+     ],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SV09B",
+     "title": "Lights Out",
+     "location": "INT. THE CROWN CASINO",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Take the three power relays",
+     "open": [
+      "SV09_005"
+     ],
+     "close": [
+      "SV09_006"
+     ],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SV09C",
+     "title": "The Vault",
+     "location": "INT. THE CROWN CASINO VAULT",
+     "kind": "hack",
+     "amount": 1,
+     "stage": "vault",
+     "label": "Crack the main vault",
+     "open": [
+      "SV09_007"
+     ],
+     "close": [
+      "SV09_008"
+     ]
+    },
+    {
+     "id": "SV09D",
+     "title": "Cash Out",
+     "location": "INT. THE SERVICE TUNNEL",
+     "kind": "survive",
+     "amount": 75,
+     "label": "Hold the tunnel until the last van is clear",
+     "open": [
+      "SV09_009"
+     ],
+     "close": [
+      "SV09_010",
+      "SV09_011",
+      "SV09_012"
+     ],
+     "stage": "neon_street"
+    }
+   ]
+  },
+  {
+   "id": "V10",
+   "title": "Heat",
+   "giver": "BRUNO KALE",
+   "region": "Neon City",
+   "world": "neon-city",
+   "after": "",
+   "needs": "V09",
+   "underworld": {
+    "rank": 4
+   },
+   "beat": "Inspector Okafor has wanted you since the armoured car. Tonight she has a warrant",
+   "category": "underworld",
+   "chapters": [
+    {
+     "id": "SV10A",
+     "title": "The Warrant",
+     "location": "INT. NEON CITY — THE UNDERCITY SAFEHOUSE",
+     "kind": "cutscene",
+     "start": "undercity",
+     "open": [
+      "SV10_001",
+      "SV10_002",
+      "SV10_003",
+      "SV10_004"
+     ],
+     "close": [],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SV10B",
+     "title": "Siege",
+     "location": "INT. THE UNDERCITY SAFEHOUSE",
+     "kind": "survive",
+     "amount": 90,
+     "label": "Hold the safehouse against the Directorate raid",
+     "open": [
+      "SV10_005"
+     ],
+     "close": [
+      "SV10_006"
+     ],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SV10C",
+     "title": "Face to Face",
+     "location": "EXT. THE UNDERCITY",
+     "kind": "talk",
+     "who": "INSPECTOR OKAFOR",
+     "to": "neon-metro",
+     "label": "Slip out through the metro",
+     "open": [
+      "SV10_007"
+     ],
+     "close": [
+      "SV10_008",
+      "SV10_009",
+      "SV10_010",
+      "SV10_011",
+      "SV10_012"
+     ],
+     "stage": "neon_street"
+    }
+   ]
+  },
+  {
+   "id": "V11",
+   "title": "A Seat at the Table",
+   "giver": "ENVOY CALLOW",
+   "region": "Neon City",
+   "world": "neon-city",
+   "after": "",
+   "needs": "V10",
+   "underworld": {
+    "rank": 5,
+    "faction": true
+   },
+   "beat": "The Ascendancy sends an envoy. They want to make you an offer",
+   "category": "underworld",
+   "chapters": [
+    {
+     "id": "SV11A",
+     "title": "The Envoy",
+     "location": "INT. NEON CITY — THE VELVET CIRCUIT PENTHOUSE",
+     "kind": "talk",
+     "who": "ENVOY CALLOW",
+     "start": "neon-velvet-circuit",
+     "label": "Meet the Ascendancy's envoy",
+     "open": [
+      "SV11_001"
+     ],
+     "close": [
+      "SV11_002",
+      "SV11_003",
+      "SV11_004"
+     ],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SV11B",
+     "title": "The Offer",
+     "location": "INT. THE PENTHOUSE",
+     "kind": "choice",
+     "stage": "backroom",
+     "prompt": "Envoy Callow slides an Ascendancy seal across the table.",
+     "options": [
+      [
+       "seat",
+       "Take the seat",
+       "Join the Ascendancy as a Captain. Their protection, their reach, their rules."
+      ],
+      [
+       "crown",
+       "Refuse it",
+       "Neon City answers to nobody but you. Found your own syndicate."
+      ]
+     ],
+     "open": [
+      "SV11_005"
+     ],
+     "close": [
+      "SV11_006"
+     ],
+     "by_choice": {
+      "seat": [
+       "SV11_007",
+       "SV11_008",
+       "SV11_009"
+      ],
+      "crown": [
+       "SV11_010",
+       "SV11_011",
+       "SV11_012",
+       "SV11_013"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "V12",
+   "title": "Kingpin",
+   "giver": "FIXER SABLE",
+   "region": "Neon City",
+   "world": "neon-city",
+   "after": "",
+   "needs": "V11",
+   "underworld": {
+    "rank": 6,
+    "turf": "Corporate Row",
+    "recruit": 2
+   },
+   "beat": "Everybody who wanted your city is coming for it on the same night",
+   "category": "underworld",
+   "chapters": [
+    {
+     "id": "SV12A",
+     "title": "The Long Night",
+     "location": "EXT. NEON CITY — CASINO ROW",
+     "kind": "cutscene",
+     "start": "neon-casino-row",
+     "open": [
+      "SV12_001",
+      "SV12_002",
+      "SV12_003",
+      "SV12_004"
+     ],
+     "close": [],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SV12B",
+     "title": "The Crown",
+     "location": "EXT. THE CROWN CASINO",
+     "kind": "kills",
+     "amount": 18,
+     "to": "neon-crown-casino",
+     "label": "Break the rival crews at the Crown Casino",
+     "open": [
+      "SV12_005"
+     ],
+     "close": [
+      "SV12_006"
+     ],
+     "stage": "neon_street"
+    },
+    {
+     "id": "SV12C",
+     "title": "Last Stand",
+     "location": "EXT. CASINO ROW",
+     "kind": "survive",
+     "amount": 90,
+     "label": "Hold Casino Row until dawn",
+     "open": [
+      "SV12_007"
+     ],
+     "close": [
+      "SV12_008",
+      "SV12_009",
+      "SV12_010",
+      "SV12_011",
+      "SV12_012",
+      "SV12_013",
+      "SV12_014"
+     ],
+     "stage": "neon_street"
+    }
+   ]
   }
  ],
  "lines": [
@@ -5501,6 +6374,978 @@
    "mission": "R06",
    "speaker": "PRIVATE TEO MARSH",
    "text": "Captain. Captain! My mum's going to cry again."
+  },
+  {
+   "id": "SV01_001",
+   "mission": "V01",
+   "speaker": "NOVA",
+   "text": "You have a message from a number that does not exist. It says: Street Dealer. Two a.m. Come alone."
+  },
+  {
+   "id": "SV01_002",
+   "mission": "V01",
+   "speaker": "PLAYER",
+   "text": "Somebody wants to meet."
+  },
+  {
+   "id": "SV01_003",
+   "mission": "V01",
+   "speaker": "FIXER SABLE",
+   "text": "You're the one who walked out of the Fracture with nothing. No name, no badge, nobody looking for you."
+  },
+  {
+   "id": "SV01_004",
+   "mission": "V01",
+   "speaker": "FIXER SABLE",
+   "text": "That's worth something in this city. Nobody looking for you."
+  },
+  {
+   "id": "SV01_005",
+   "mission": "V01",
+   "speaker": "PLAYER",
+   "text": "What's the job?"
+  },
+  {
+   "id": "SV01_006",
+   "mission": "V01",
+   "speaker": "FIXER SABLE",
+   "text": "A courier van, parked at Glitch Mods. Its driver is asleep with his keys in his pocket and a debt to the wrong people."
+  },
+  {
+   "id": "SV01_007",
+   "mission": "V01",
+   "speaker": "FIXER SABLE",
+   "text": "Bring it to the harbour. Don't open the back. Don't get followed."
+  },
+  {
+   "id": "SV01_008",
+   "mission": "V01",
+   "speaker": "NOVA",
+   "text": "For the record, I am logging this as a vehicle relocation."
+  },
+  {
+   "id": "SV01_009",
+   "mission": "V01",
+   "speaker": "PLAYER",
+   "text": "Log it however you want."
+  },
+  {
+   "id": "SV01_010",
+   "mission": "V01",
+   "speaker": "FIXER SABLE",
+   "text": "Clean. No tail, no scratches, and you didn't open the back. I can tell."
+  },
+  {
+   "id": "SV01_011",
+   "mission": "V01",
+   "speaker": "FIXER SABLE",
+   "text": "Here. Your cut. Next time it'll be more interesting."
+  },
+  {
+   "id": "SV01_012",
+   "mission": "V01",
+   "speaker": "NOVA",
+   "text": "She paid you in cash. Nobody pays in cash."
+  },
+  {
+   "id": "SV01_013",
+   "mission": "V01",
+   "speaker": "PLAYER",
+   "text": "Somebody does now."
+  },
+  {
+   "id": "SV02_001",
+   "mission": "V02",
+   "speaker": "FIXER SABLE",
+   "text": "Lumière Atelier. Velvet Circuit. Their insurance pays out faster than their alarms go off."
+  },
+  {
+   "id": "SV02_002",
+   "mission": "V02",
+   "speaker": "FIXER SABLE",
+   "text": "Three cases. Smart glass. Pop the locks, take the stones, be gone before security wakes up."
+  },
+  {
+   "id": "SV02_003",
+   "mission": "V02",
+   "speaker": "PLAYER",
+   "text": "And if they wake up?"
+  },
+  {
+   "id": "SV02_004",
+   "mission": "V02",
+   "speaker": "FIXER SABLE",
+   "text": "Then you find out what you're made of."
+  },
+  {
+   "id": "SV02_005",
+   "mission": "V02",
+   "speaker": "NOVA",
+   "text": "Two guards inside, one in the back. The cases are on a wireless lock. I could open them. Hypothetically."
+  },
+  {
+   "id": "SV02_006",
+   "mission": "V02",
+   "speaker": "NOVA",
+   "text": "Hypothetically, the first case is open."
+  },
+  {
+   "id": "SV02_007",
+   "mission": "V02",
+   "speaker": "PLAYER",
+   "text": "Keep going."
+  },
+  {
+   "id": "SV02_008",
+   "mission": "V02",
+   "speaker": "NOVA",
+   "text": "That was the silent alarm. It was not silent for long."
+  },
+  {
+   "id": "SV02_009",
+   "mission": "V02",
+   "speaker": "DIRECTORATE SCANNER",
+   "text": "All units, armed robbery in progress, Velvet Circuit. Private security on scene."
+  },
+  {
+   "id": "SV02_010",
+   "mission": "V02",
+   "speaker": "PLAYER",
+   "text": "Ninety seconds, she said."
+  },
+  {
+   "id": "SV02_011",
+   "mission": "V02",
+   "speaker": "FIXER SABLE",
+   "text": "You held. Most people run. Running gets you caught."
+  },
+  {
+   "id": "SV02_012",
+   "mission": "V02",
+   "speaker": "FIXER SABLE",
+   "text": "Bring the stones to me. I know a man who doesn't ask where diamonds have been."
+  },
+  {
+   "id": "SV03_001",
+   "mission": "V03",
+   "speaker": "FIXER SABLE",
+   "text": "Solo work keeps you poor. You need a crew. I know two people who need somebody to follow."
+  },
+  {
+   "id": "SV03_002",
+   "mission": "V03",
+   "speaker": "FIXER SABLE",
+   "text": "The Underlink. Ask for the driver and the girl with the wires."
+  },
+  {
+   "id": "SV03_003",
+   "mission": "V03",
+   "speaker": "DEX MORROW",
+   "text": "Dex Morrow. I drive. Anything with wheels, anything with a pulse under the hood."
+  },
+  {
+   "id": "SV03_004",
+   "mission": "V03",
+   "speaker": "JUNO ASARE",
+   "text": "Juno Asare. People call me Wire. If it has a lock and a signal, it's mine."
+  },
+  {
+   "id": "SV03_005",
+   "mission": "V03",
+   "speaker": "DEX MORROW",
+   "text": "Sable says you held the Velvet Circuit for a minute and a half with store security on top of you."
+  },
+  {
+   "id": "SV03_006",
+   "mission": "V03",
+   "speaker": "PLAYER",
+   "text": "Closer to two."
+  },
+  {
+   "id": "SV03_007",
+   "mission": "V03",
+   "speaker": "JUNO ASARE",
+   "text": "Then we're listening."
+  },
+  {
+   "id": "SV03_008",
+   "mission": "V03",
+   "speaker": "JUNO ASARE",
+   "text": "One thing. A crew needs a name. Something people whisper."
+  },
+  {
+   "id": "SV03_009",
+   "mission": "V03",
+   "speaker": "FIXER SABLE",
+   "text": "Then it's done. Your name's on the wall now. Everybody who matters will know it by morning."
+  },
+  {
+   "id": "SV03_010",
+   "mission": "V03",
+   "speaker": "FIXER SABLE",
+   "text": "Including the Velvet Hand. They run every corner in this city, and they don't share."
+  },
+  {
+   "id": "SV03_011",
+   "mission": "V03",
+   "speaker": "PLAYER",
+   "text": "Neon Jackals."
+  },
+  {
+   "id": "SV03_012",
+   "mission": "V03",
+   "speaker": "DEX MORROW",
+   "text": "Jackals. I like it. We eat what the big dogs leave and then we eat the big dogs."
+  },
+  {
+   "id": "SV03_013",
+   "mission": "V03",
+   "speaker": "PLAYER",
+   "text": "Redline Kings."
+  },
+  {
+   "id": "SV03_014",
+   "mission": "V03",
+   "speaker": "DEX MORROW",
+   "text": "Now that's a name you can paint on a hood."
+  },
+  {
+   "id": "SV03_015",
+   "mission": "V03",
+   "speaker": "PLAYER",
+   "text": "Ninth Street Ghosts."
+  },
+  {
+   "id": "SV03_016",
+   "mission": "V03",
+   "speaker": "JUNO ASARE",
+   "text": "Ghosts. Good. I hate cameras anyway."
+  },
+  {
+   "id": "SV03_017",
+   "mission": "V03",
+   "speaker": "JUNO ASARE",
+   "text": "Velvet Hand collectors are shaking down the Undercity stalls right now. Eight of them."
+  },
+  {
+   "id": "SV03_018",
+   "mission": "V03",
+   "speaker": "DEX MORROW",
+   "text": "Want to say hello?"
+  },
+  {
+   "id": "SV03_019",
+   "mission": "V03",
+   "speaker": "PLAYER",
+   "text": "Tell the stall owners they pay us now. Half of what they paid the Hand."
+  },
+  {
+   "id": "SV03_020",
+   "mission": "V03",
+   "speaker": "JUNO ASARE",
+   "text": "Half. That's how you make friends."
+  },
+  {
+   "id": "SV03_021",
+   "mission": "V03",
+   "speaker": "NOVA",
+   "text": "You have founded a criminal organisation. I would like it noted that I advised against it."
+  },
+  {
+   "id": "SV03_022",
+   "mission": "V03",
+   "speaker": "PLAYER",
+   "text": "Noted."
+  },
+  {
+   "id": "SV04_001",
+   "mission": "V04",
+   "speaker": "JUNO ASARE",
+   "text": "Every club on the strip pays the Hand a cut. Every bartender, every bouncer, every cab rank."
+  },
+  {
+   "id": "SV04_002",
+   "mission": "V04",
+   "speaker": "JUNO ASARE",
+   "text": "Take the strip and we're not a crew anymore. We're a gang."
+  },
+  {
+   "id": "SV04_003",
+   "mission": "V04",
+   "speaker": "PLAYER",
+   "text": "Then let's go take it."
+  },
+  {
+   "id": "SV04_004",
+   "mission": "V04",
+   "speaker": "NOVA",
+   "text": "Hand enforcers on the corners. They have seen you. They are making calls."
+  },
+  {
+   "id": "SV04_005",
+   "mission": "V04",
+   "speaker": "DEX MORROW",
+   "text": "Car's running at the end of the block if this goes sideways."
+  },
+  {
+   "id": "SV04_006",
+   "mission": "V04",
+   "speaker": "PLAYER",
+   "text": "It won't."
+  },
+  {
+   "id": "SV04_007",
+   "mission": "V04",
+   "speaker": "JUNO ASARE",
+   "text": "Strip's ours. Two of their runners want to switch sides."
+  },
+  {
+   "id": "SV04_008",
+   "mission": "V04",
+   "speaker": "PLAYER",
+   "text": "Take them. Anybody who switches once can switch twice, so watch them."
+  },
+  {
+   "id": "SV04_009",
+   "mission": "V04",
+   "speaker": "NOVA",
+   "text": "Your organisation now controls a district. Protection money will begin arriving."
+  },
+  {
+   "id": "SV05_001",
+   "mission": "V05",
+   "speaker": "DEX MORROW",
+   "text": "Armoured car. Twelve tonnes, run-flat tyres, two guards up front and a payroll in the back."
+  },
+  {
+   "id": "SV05_002",
+   "mission": "V05",
+   "speaker": "DEX MORROW",
+   "text": "It slows for the Cyan Loop crossing. We box it in there."
+  },
+  {
+   "id": "SV05_003",
+   "mission": "V05",
+   "speaker": "PLAYER",
+   "text": "You drive. I'll handle the guards."
+  },
+  {
+   "id": "SV05_004",
+   "mission": "V05",
+   "speaker": "DEX MORROW",
+   "text": "Boxed in! Wire, you're up."
+  },
+  {
+   "id": "SV05_005",
+   "mission": "V05",
+   "speaker": "JUNO ASARE",
+   "text": "Two locks, two codes. Keep them off me for a minute."
+  },
+  {
+   "id": "SV05_006",
+   "mission": "V05",
+   "speaker": "JUNO ASARE",
+   "text": "Doors open. Oh. Oh, that's a lot of money."
+  },
+  {
+   "id": "SV05_007",
+   "mission": "V05",
+   "speaker": "DIRECTORATE SCANNER",
+   "text": "Armoured transport under attack, Cyan Loop. Tactical units responding."
+  },
+  {
+   "id": "SV05_008",
+   "mission": "V05",
+   "speaker": "PLAYER",
+   "text": "Load it. All of it."
+  },
+  {
+   "id": "SV05_009",
+   "mission": "V05",
+   "speaker": "DEX MORROW",
+   "text": "Last bag's in. Go, go, go!"
+  },
+  {
+   "id": "SV05_010",
+   "mission": "V05",
+   "speaker": "NOVA",
+   "text": "That was a Directorate tactical team. They will remember your face."
+  },
+  {
+   "id": "SV05_011",
+   "mission": "V05",
+   "speaker": "PLAYER",
+   "text": "Let them."
+  },
+  {
+   "id": "SV06_001",
+   "mission": "V06",
+   "speaker": "JUNO ASARE",
+   "text": "Bruno Kale. Broke three Velvet Hand collectors' arms and never gave up a name. Eight years."
+  },
+  {
+   "id": "SV06_002",
+   "mission": "V06",
+   "speaker": "JUNO ASARE",
+   "text": "They're moving him from the Bastion to the island prison tonight. One transport, four guards."
+  },
+  {
+   "id": "SV06_003",
+   "mission": "V06",
+   "speaker": "PLAYER",
+   "text": "Then he's not getting on the boat."
+  },
+  {
+   "id": "SV06_004",
+   "mission": "V06",
+   "speaker": "NOVA",
+   "text": "The transport is leaving the Bastion gate. Now or never."
+  },
+  {
+   "id": "SV06_005",
+   "mission": "V06",
+   "speaker": "PLAYER",
+   "text": "Hit them before they reach the highway."
+  },
+  {
+   "id": "SV06_006",
+   "mission": "V06",
+   "speaker": "BRUNO KALE",
+   "text": "...Who are you?"
+  },
+  {
+   "id": "SV06_007",
+   "mission": "V06",
+   "speaker": "PLAYER",
+   "text": "The one who's paying your lawyer from now on."
+  },
+  {
+   "id": "SV06_008",
+   "mission": "V06",
+   "speaker": "BRUNO KALE",
+   "text": "I don't need a lawyer. I need a job."
+  },
+  {
+   "id": "SV06_009",
+   "mission": "V06",
+   "speaker": "PLAYER",
+   "text": "Then get in the car."
+  },
+  {
+   "id": "SV06_010",
+   "mission": "V06",
+   "speaker": "DIRECTORATE SCANNER",
+   "text": "Prisoner escape, Bastion road. All units. Repeat, all units."
+  },
+  {
+   "id": "SV06_011",
+   "mission": "V06",
+   "speaker": "BRUNO KALE",
+   "text": "They'll close the bridges. Take the harbour road."
+  },
+  {
+   "id": "SV06_012",
+   "mission": "V06",
+   "speaker": "BRUNO KALE",
+   "text": "Eight years. And some kid I've never met drives me out the front gate."
+  },
+  {
+   "id": "SV06_013",
+   "mission": "V06",
+   "speaker": "BRUNO KALE",
+   "text": "I owe you. I don't say that."
+  },
+  {
+   "id": "SV06_014",
+   "mission": "V06",
+   "speaker": "PLAYER",
+   "text": "Then don't. Just stay."
+  },
+  {
+   "id": "SV07_001",
+   "mission": "V07",
+   "speaker": "SILK DELACROIX",
+   "text": "You've been busy. My corners. My armoured car. My collectors in the hospital."
+  },
+  {
+   "id": "SV07_002",
+   "mission": "V07",
+   "speaker": "SILK DELACROIX",
+   "text": "I've had people killed for less. But I'm a businessman, so I'm offering you a conversation first."
+  },
+  {
+   "id": "SV07_003",
+   "mission": "V07",
+   "speaker": "SILK DELACROIX",
+   "text": "Come to Afterglow. Come alone. Leave the gangster in the car."
+  },
+  {
+   "id": "SV07_004",
+   "mission": "V07",
+   "speaker": "BRUNO KALE",
+   "text": "It's a trap."
+  },
+  {
+   "id": "SV07_005",
+   "mission": "V07",
+   "speaker": "PLAYER",
+   "text": "Of course it's a trap. I'm going anyway."
+  },
+  {
+   "id": "SV07_006",
+   "mission": "V07",
+   "speaker": "NOVA",
+   "text": "Thirty signatures converging on your position. He did not want a conversation."
+  },
+  {
+   "id": "SV07_007",
+   "mission": "V07",
+   "speaker": "BRUNO KALE",
+   "text": "Told you. Hold on, we're coming."
+  },
+  {
+   "id": "SV07_008",
+   "mission": "V07",
+   "speaker": "BRUNO KALE",
+   "text": "That's all of them. He's in the back, behind the bar. No more guards."
+  },
+  {
+   "id": "SV07_009",
+   "mission": "V07",
+   "speaker": "SILK DELACROIX",
+   "text": "Twenty years I built this. Every corner, every cop on the payroll, every judge."
+  },
+  {
+   "id": "SV07_010",
+   "mission": "V07",
+   "speaker": "SILK DELACROIX",
+   "text": "And you walked in from nowhere and took it in a month."
+  },
+  {
+   "id": "SV07_011",
+   "mission": "V07",
+   "speaker": "SILK DELACROIX",
+   "text": "So. What happens now?"
+  },
+  {
+   "id": "SV07_012",
+   "mission": "V07",
+   "speaker": "NOVA",
+   "text": "Your organisation now controls the industrial district. The city is noticing."
+  },
+  {
+   "id": "SV07_013",
+   "mission": "V07",
+   "speaker": "JUNO ASARE",
+   "text": "We're not a gang anymore. We're the gang."
+  },
+  {
+   "id": "SV07_014",
+   "mission": "V07",
+   "speaker": "PLAYER",
+   "text": "Now you work for me."
+  },
+  {
+   "id": "SV07_015",
+   "mission": "V07",
+   "speaker": "SILK DELACROIX",
+   "text": "...Smart. A dead man's contacts die with him. A living one's are yours."
+  },
+  {
+   "id": "SV07_016",
+   "mission": "V07",
+   "speaker": "SILK DELACROIX",
+   "text": "The Velvet Hand answers to you. I'll make the calls tonight."
+  },
+  {
+   "id": "SV07_017",
+   "mission": "V07",
+   "speaker": "PLAYER",
+   "text": "Now it's over."
+  },
+  {
+   "id": "SV07_018",
+   "mission": "V07",
+   "speaker": "SILK DELACROIX",
+   "text": "Then I'll see you on the other side, kid. Save me a seat."
+  },
+  {
+   "id": "SV07_019",
+   "mission": "V07",
+   "speaker": "BRUNO KALE",
+   "text": "It's done. The Hand's finished. Every corner they had is up for grabs."
+  },
+  {
+   "id": "SV08_001",
+   "mission": "V08",
+   "speaker": "DEX MORROW",
+   "text": "Nothing comes into Neon City without going through the Azure Isles first. Guns, chips, medicine, all of it."
+  },
+  {
+   "id": "SV08_002",
+   "mission": "V08",
+   "speaker": "DEX MORROW",
+   "text": "Captain Vance runs the boats. She used to run them for Silk."
+  },
+  {
+   "id": "SV08_003",
+   "mission": "V08",
+   "speaker": "CAPTAIN VANCE",
+   "text": "So you're the one who put Silk out of business. I'd say thank you, but he paid on time."
+  },
+  {
+   "id": "SV08_004",
+   "mission": "V08",
+   "speaker": "PLAYER",
+   "text": "I'll pay on time. And more."
+  },
+  {
+   "id": "SV08_005",
+   "mission": "V08",
+   "speaker": "CAPTAIN VANCE",
+   "text": "Words are cheap on the water. A Directorate cutter's been sitting on my shipyard for three days."
+  },
+  {
+   "id": "SV08_006",
+   "mission": "V08",
+   "speaker": "CAPTAIN VANCE",
+   "text": "Get it off my back and the salt road is yours."
+  },
+  {
+   "id": "SV08_007",
+   "mission": "V08",
+   "speaker": "CAPTAIN VANCE",
+   "text": "Boats go when you say. Keep that boarding party busy."
+  },
+  {
+   "id": "SV08_008",
+   "mission": "V08",
+   "speaker": "CAPTAIN VANCE",
+   "text": "All six boats clear. You fight like you mean it."
+  },
+  {
+   "id": "SV08_009",
+   "mission": "V08",
+   "speaker": "CAPTAIN VANCE",
+   "text": "Three beaches in Coral Bay. Mark them for your people. That's the salt road."
+  },
+  {
+   "id": "SV08_010",
+   "mission": "V08",
+   "speaker": "CAPTAIN VANCE",
+   "text": "The road's yours. Every crate that lands in Neon City lands in your hands first."
+  },
+  {
+   "id": "SV08_011",
+   "mission": "V08",
+   "speaker": "NOVA",
+   "text": "You now control the city's smuggling routes. This is what is called a syndicate."
+  },
+  {
+   "id": "SV09_001",
+   "mission": "V09",
+   "speaker": "JUNO ASARE",
+   "text": "Every judge, every councillor, every Directorate captain on the take keeps their money in one place."
+  },
+  {
+   "id": "SV09_002",
+   "mission": "V09",
+   "speaker": "JUNO ASARE",
+   "text": "The Crown Casino's vault. Two hundred million. And they can't report it stolen."
+  },
+  {
+   "id": "SV09_003",
+   "mission": "V09",
+   "speaker": "PLAYER",
+   "text": "Then it isn't stealing."
+  },
+  {
+   "id": "SV09_004",
+   "mission": "V09",
+   "speaker": "DEX MORROW",
+   "text": "I'm at the loading dock. Bruno's on the floor. Wire's in their cameras. It's your show."
+  },
+  {
+   "id": "SV09_005",
+   "mission": "V09",
+   "speaker": "JUNO ASARE",
+   "text": "Three relays and the whole floor goes dark. Ninety seconds of nothing on the cameras."
+  },
+  {
+   "id": "SV09_006",
+   "mission": "V09",
+   "speaker": "JUNO ASARE",
+   "text": "Lights out. Go!"
+  },
+  {
+   "id": "SV09_007",
+   "mission": "V09",
+   "speaker": "BRUNO KALE",
+   "text": "House security's coming down the stairs. I'll keep them busy. Open that door."
+  },
+  {
+   "id": "SV09_008",
+   "mission": "V09",
+   "speaker": "JUNO ASARE",
+   "text": "It's open. It's... all of it. It's all of it."
+  },
+  {
+   "id": "SV09_009",
+   "mission": "V09",
+   "speaker": "DEX MORROW",
+   "text": "Vans are loading. Three trips. Hold the tunnel."
+  },
+  {
+   "id": "SV09_010",
+   "mission": "V09",
+   "speaker": "DEX MORROW",
+   "text": "Last van's out! We're clear!"
+  },
+  {
+   "id": "SV09_011",
+   "mission": "V09",
+   "speaker": "NOVA",
+   "text": "Two hundred million in untraceable money. Every powerful person in Neon City now owes you, fears you, or both."
+  },
+  {
+   "id": "SV09_012",
+   "mission": "V09",
+   "speaker": "FIXER SABLE",
+   "text": "I've done this thirty years. I have never seen a crew walk out of the Crown. The Grand Casino will be next, and everyone knows it."
+  },
+  {
+   "id": "SV10_001",
+   "mission": "V10",
+   "speaker": "INSPECTOR OKAFOR",
+   "text": "This is Inspector Renata Okafor, Directorate Organised Crime. The building is surrounded."
+  },
+  {
+   "id": "SV10_002",
+   "mission": "V10",
+   "speaker": "INSPECTOR OKAFOR",
+   "text": "I have a warrant for every person inside. Come out with your hands where I can see them."
+  },
+  {
+   "id": "SV10_003",
+   "mission": "V10",
+   "speaker": "BRUNO KALE",
+   "text": "Somebody talked."
+  },
+  {
+   "id": "SV10_004",
+   "mission": "V10",
+   "speaker": "PLAYER",
+   "text": "Then we find out who later. Right now, we hold."
+  },
+  {
+   "id": "SV10_005",
+   "mission": "V10",
+   "speaker": "JUNO ASARE",
+   "text": "I need ninety seconds to wipe the servers. Everything we've got is on them."
+  },
+  {
+   "id": "SV10_006",
+   "mission": "V10",
+   "speaker": "JUNO ASARE",
+   "text": "Wiped. They've got nothing. Tunnel's open."
+  },
+  {
+   "id": "SV10_007",
+   "mission": "V10",
+   "speaker": "NOVA",
+   "text": "There is one person at the metro exit. She is alone. She is waiting for you."
+  },
+  {
+   "id": "SV10_008",
+   "mission": "V10",
+   "speaker": "INSPECTOR OKAFOR",
+   "text": "I knew you'd come out this way. I've been reading your file for months."
+  },
+  {
+   "id": "SV10_009",
+   "mission": "V10",
+   "speaker": "INSPECTOR OKAFOR",
+   "text": "I can't prove a thing. Your hacker saw to that. But I know."
+  },
+  {
+   "id": "SV10_010",
+   "mission": "V10",
+   "speaker": "PLAYER",
+   "text": "Then why are you alone?"
+  },
+  {
+   "id": "SV10_011",
+   "mission": "V10",
+   "speaker": "INSPECTOR OKAFOR",
+   "text": "Because half my unit is on Silk's old payroll, and now it's yours. I wanted to see your face."
+  },
+  {
+   "id": "SV10_012",
+   "mission": "V10",
+   "speaker": "INSPECTOR OKAFOR",
+   "text": "Run your city. I'll be there the day you slip."
+  },
+  {
+   "id": "SV11_001",
+   "mission": "V11",
+   "speaker": "FIXER SABLE",
+   "text": "The Ascendancy want a meeting. They don't ask twice. Go, and watch your back."
+  },
+  {
+   "id": "SV11_002",
+   "mission": "V11",
+   "speaker": "ENVOY CALLOW",
+   "text": "You've done in a season what took Silk Delacroix twenty years. The Ascendancy admires efficiency."
+  },
+  {
+   "id": "SV11_003",
+   "mission": "V11",
+   "speaker": "ENVOY CALLOW",
+   "text": "The world is breaking. Factions will rule what's left. We'd like you inside the tent, not outside it."
+  },
+  {
+   "id": "SV11_004",
+   "mission": "V11",
+   "speaker": "ENVOY CALLOW",
+   "text": "A captaincy. Our protection. Our reach. In exchange, Neon City answers to us, through you."
+  },
+  {
+   "id": "SV11_005",
+   "mission": "V11",
+   "speaker": "ENVOY CALLOW",
+   "text": "Take your time. Take the rest of your life, if you like. It may be short either way."
+  },
+  {
+   "id": "SV11_006",
+   "mission": "V11",
+   "speaker": "BRUNO KALE",
+   "text": "Whatever you picked, boss, the whole city heard about it before you left the building."
+  },
+  {
+   "id": "SV11_007",
+   "mission": "V11",
+   "speaker": "PLAYER",
+   "text": "Captain. I like the sound of that."
+  },
+  {
+   "id": "SV11_008",
+   "mission": "V11",
+   "speaker": "ENVOY CALLOW",
+   "text": "Wise. The Ascendancy takes care of its own. Welcome to the table."
+  },
+  {
+   "id": "SV11_009",
+   "mission": "V11",
+   "speaker": "NOVA",
+   "text": "You are now a Captain of the Ascendancy. I hope you read the terms."
+  },
+  {
+   "id": "SV11_010",
+   "mission": "V11",
+   "speaker": "PLAYER",
+   "text": "Tell your masters Neon City has one already."
+  },
+  {
+   "id": "SV11_011",
+   "mission": "V11",
+   "speaker": "ENVOY CALLOW",
+   "text": "Bold. The Ascendancy will remember this."
+  },
+  {
+   "id": "SV11_012",
+   "mission": "V11",
+   "speaker": "PLAYER",
+   "text": "So will everyone else."
+  },
+  {
+   "id": "SV11_013",
+   "mission": "V11",
+   "speaker": "NOVA",
+   "text": "You have founded your own faction. The Ascendancy now considers you a rival power."
+  },
+  {
+   "id": "SV12_001",
+   "mission": "V12",
+   "speaker": "FIXER SABLE",
+   "text": "Every crew you put out of business, every Hand loyalist, every rival who smelled weakness."
+  },
+  {
+   "id": "SV12_002",
+   "mission": "V12",
+   "speaker": "FIXER SABLE",
+   "text": "They've all picked tonight. They're coming for the Crown."
+  },
+  {
+   "id": "SV12_003",
+   "mission": "V12",
+   "speaker": "JUNO ASARE",
+   "text": "Forty, fifty of them. Maybe more."
+  },
+  {
+   "id": "SV12_004",
+   "mission": "V12",
+   "speaker": "PLAYER",
+   "text": "Then tonight the city finds out who runs it."
+  },
+  {
+   "id": "SV12_005",
+   "mission": "V12",
+   "speaker": "BRUNO KALE",
+   "text": "Front doors. I've got your back. I've always got your back."
+  },
+  {
+   "id": "SV12_006",
+   "mission": "V12",
+   "speaker": "DEX MORROW",
+   "text": "They're falling back! They're running!"
+  },
+  {
+   "id": "SV12_007",
+   "mission": "V12",
+   "speaker": "JUNO ASARE",
+   "text": "One more wave. Everything they've got left. Then it's over, one way or another."
+  },
+  {
+   "id": "SV12_008",
+   "mission": "V12",
+   "speaker": "FIXER SABLE",
+   "text": "Dawn. Look at that. Thirty years I've watched people try to own this city."
+  },
+  {
+   "id": "SV12_009",
+   "mission": "V12",
+   "speaker": "FIXER SABLE",
+   "text": "You're the first one who did it."
+  },
+  {
+   "id": "SV12_010",
+   "mission": "V12",
+   "speaker": "DEX MORROW",
+   "text": "Kingpin of Neon City. You want me to paint that on something?"
+  },
+  {
+   "id": "SV12_011",
+   "mission": "V12",
+   "speaker": "BRUNO KALE",
+   "text": "Paint it on everything."
+  },
+  {
+   "id": "SV12_012",
+   "mission": "V12",
+   "speaker": "NOVA",
+   "text": "Every district, every corner, every route in and out. The city is yours."
+  },
+  {
+   "id": "SV12_013",
+   "mission": "V12",
+   "speaker": "NOVA",
+   "text": "I will be honest. I did not think you would live this long."
+  },
+  {
+   "id": "SV12_014",
+   "mission": "V12",
+   "speaker": "PLAYER",
+   "text": "Neither did they."
   }
  ]
 }
