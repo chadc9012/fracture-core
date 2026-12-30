@@ -761,7 +761,7 @@
       "SC14_002",
       "SC14_003"
      ],
-     "stage": "street"
+     "stage": "reef"
     },
     {
      "id": "SC14B",
@@ -777,7 +777,7 @@
       "SC14_006",
       "SC14_007"
      ],
-     "stage": "street"
+     "stage": "reef"
     }
    ]
   },
@@ -3604,6 +3604,4914 @@
       "SV12_014"
      ],
      "stage": "neon_street"
+    }
+   ]
+  },
+  {
+   "id": "SK01",
+   "title": "The Bellringer's Silence",
+   "category": "character",
+   "giver": "BROTHER ANSEL",
+   "region": "Skyhaven",
+   "world": "skyhaven",
+   "after": "09",
+   "beat": "The abbey's bell stopped ringing the hour it was always rung",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Rope Gone Slack",
+     "location": "EXT. CLOUDREACH ABBEY — THE BELL TOWER",
+     "label": "Find Brother Ansel at the abbey",
+     "who": "BROTHER ANSEL",
+     "start": "sk-abbey",
+     "id": "SSK01A",
+     "open": [
+      "SSK01_001",
+      "SSK01_002"
+     ],
+     "close": [
+      "SSK01_003"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "kills",
+     "title": "What Hangs in the Bell",
+     "location": "INT. THE BELL TOWER — THE LOFT",
+     "label": "Clear the loft",
+     "amount": 7,
+     "id": "SSK01B",
+     "open": [
+      "SSK01_004"
+     ],
+     "close": [
+      "SSK01_005"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "talk",
+     "title": "One Clear Note",
+     "location": "EXT. CLOUDREACH ABBEY — THE BELL TOWER",
+     "label": "Tell Brother Ansel",
+     "who": "BROTHER ANSEL",
+     "to": "sk-abbey",
+     "id": "SSK01C",
+     "open": [],
+     "close": [
+      "SSK01_006",
+      "SSK01_007",
+      "SSK01_008"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "SK02",
+   "title": "Gale Turbine Nine",
+   "category": "character",
+   "giver": "FOREMAN TESS ARLO",
+   "region": "Skyhaven",
+   "world": "skyhaven",
+   "after": "09",
+   "beat": "A turbine spins backwards and the engineers are blaming each other",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "It Spins the Wrong Way",
+     "location": "EXT. THE GALE TURBINES — THE FOOT OF NINE",
+     "label": "Meet Foreman Arlo at the turbines",
+     "who": "FOREMAN TESS ARLO",
+     "start": "sk-wind",
+     "id": "SSK02A",
+     "open": [
+      "SSK02_001"
+     ],
+     "close": [
+      "SSK02_002"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "reach",
+     "title": "Up the Tower",
+     "location": "EXT. TURBINE NINE — THE LADDER",
+     "label": "Climb to the nacelle",
+     "id": "SSK02B",
+     "open": [
+      "SSK02_003"
+     ],
+     "close": [
+      "SSK02_004"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "kills",
+     "title": "Hold the Platform",
+     "location": "EXT. TURBINE NINE — THE NACELLE",
+     "label": "Keep the platform while the shard is cut loose",
+     "amount": 6,
+     "id": "SSK02C",
+     "open": [
+      "SSK02_005"
+     ],
+     "close": [
+      "SSK02_006"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "SK03",
+   "title": "Paper Kites",
+   "category": "character",
+   "giver": "MIRA",
+   "region": "Skyhaven",
+   "world": "skyhaven",
+   "after": "10",
+   "beat": "A girl flies kites over the Edge of the World to send messages to her father at sea",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Kite on the Wind",
+     "location": "EXT. THE EDGE OF THE WORLD — THE LOOKOUT",
+     "label": "Find Mira at the lookout",
+     "who": "MIRA",
+     "start": "sk-view",
+     "id": "SSK03A",
+     "open": [
+      "SSK03_001",
+      "SSK03_002"
+     ],
+     "close": [
+      "SSK03_003"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "trace",
+     "title": "Where They Go",
+     "location": "EXT. THE CLIFFS BELOW THE LOOKOUT",
+     "label": "Follow the kite strings down the cliff",
+     "id": "SSK03B",
+     "open": [
+      "SSK03_004"
+     ],
+     "close": [
+      "SSK03_005"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "talk",
+     "title": "Papa Writes Back",
+     "location": "EXT. THE EDGE OF THE WORLD — THE LOOKOUT",
+     "label": "Take the kites back to Mira",
+     "who": "MIRA",
+     "to": "sk-view",
+     "id": "SSK03C",
+     "open": [],
+     "close": [
+      "SSK03_006",
+      "SSK03_007"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "SK04",
+   "title": "The Gardener of Hanging Gardens",
+   "category": "character",
+   "giver": "OLD WREN",
+   "region": "Skyhaven",
+   "world": "skyhaven",
+   "after": "11",
+   "beat": "An old gardener refuses to leave terraces that are sliding off the mountain",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Roots",
+     "location": "EXT. THE HANGING GARDENS — THE UPPER TERRACE",
+     "label": "Visit Old Wren on the terraces",
+     "who": "OLD WREN",
+     "start": "sk-gardens",
+     "id": "SSK04A",
+     "open": [
+      "SSK04_001"
+     ],
+     "close": [
+      "SSK04_002"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "survive",
+     "title": "The Wall Holds",
+     "location": "EXT. THE HANGING GARDENS — THE NORTH WALL",
+     "label": "Hold the wall while the terrace is braced",
+     "amount": 40,
+     "id": "SSK04B",
+     "open": [
+      "SSK04_003"
+     ],
+     "close": [
+      "SSK04_004"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "talk",
+     "title": "Sixty-One Years",
+     "location": "EXT. THE HANGING GARDENS — THE UPPER TERRACE",
+     "label": "Tell Old Wren it holds",
+     "who": "OLD WREN",
+     "to": "sk-gardens",
+     "id": "SSK04C",
+     "open": [],
+     "close": [
+      "SSK04_005"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "SK05",
+   "title": "Dockmaster's Debt",
+   "category": "character",
+   "giver": "DOCKMASTER HALE",
+   "region": "Skyhaven",
+   "world": "skyhaven",
+   "after": "19",
+   "beat": "A dockmaster owes the wrong people for a cargo that never arrived",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Late Cargo",
+     "location": "EXT. THE SKY-DOCK — THE DOCKMASTER'S OFFICE",
+     "label": "Speak with Dockmaster Hale",
+     "who": "DOCKMASTER HALE",
+     "start": "sk-dock",
+     "id": "SSK05A",
+     "open": [
+      "SSK05_001"
+     ],
+     "close": [
+      "SSK05_002"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "drive",
+     "title": "Cargo Run",
+     "location": "EXT. THE HIGHLAND ROAD",
+     "label": "Drive to the crashed freighter",
+     "to": "sk-airport",
+     "id": "SSK05B",
+     "open": [
+      "SSK05_003"
+     ],
+     "close": [
+      "SSK05_004"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "talk",
+     "title": "Honest Weight",
+     "location": "EXT. THE SKY-DOCK — THE DOCKMASTER'S OFFICE",
+     "label": "Return the cargo to Hale",
+     "who": "DOCKMASTER HALE",
+     "to": "sk-dock",
+     "id": "SSK05C",
+     "open": [],
+     "close": [
+      "SSK05_005"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "SK06",
+   "title": "The Novices' Climb",
+   "category": "faction",
+   "giver": "SISTER OBA",
+   "region": "Skyhaven",
+   "world": "skyhaven",
+   "after": "19",
+   "beat": "Abbey novices are sent to prove their courage and one doesn't come back",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Seven Went Up",
+     "location": "EXT. CLOUDREACH ABBEY — THE GATE",
+     "label": "Meet Sister Oba at the gate",
+     "who": "SISTER OBA",
+     "start": "sk-abbey",
+     "id": "SSK06A",
+     "open": [
+      "SSK06_001"
+     ],
+     "close": [
+      "SSK06_002"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "trace",
+     "title": "Boot Prints in the Snow",
+     "location": "EXT. THE HIGH CAIRN TRAIL",
+     "label": "Follow the boy's tracks",
+     "id": "SSK06B",
+     "open": [
+      "SSK06_003"
+     ],
+     "close": [],
+     "stage": "camp"
+    },
+    {
+     "kind": "kills",
+     "title": "The Cairn",
+     "location": "EXT. THE HIGH CAIRN",
+     "label": "Drive off what circles the cairn",
+     "amount": 6,
+     "id": "SSK06C",
+     "open": [
+      "SSK06_004"
+     ],
+     "close": [
+      "SSK06_005",
+      "SSK06_006"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "SK07",
+   "title": "Wind Merchants",
+   "category": "faction",
+   "giver": "CAPTAIN LUCIA ROJAS",
+   "region": "Skyhaven",
+   "world": "skyhaven",
+   "after": "34",
+   "beat": "A caravan of airship traders is being bled by a toll nobody authorised",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Toll in the Sky",
+     "location": "EXT. THE SKY-DOCK — THE MOORING MAST",
+     "label": "Talk to Captain Rojas",
+     "who": "CAPTAIN LUCIA ROJAS",
+     "start": "sk-dock",
+     "id": "SSK07A",
+     "open": [
+      "SSK07_001"
+     ],
+     "close": [
+      "SSK07_002"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "kills",
+     "title": "The South Mast",
+     "location": "EXT. THE SOUTH MOORING MAST",
+     "label": "Clear the tollmen from the mast",
+     "amount": 6,
+     "id": "SSK07B",
+     "open": [
+      "SSK07_003"
+     ],
+     "close": [
+      "SSK07_004"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "talk",
+     "title": "A Clean Dock",
+     "location": "EXT. THE SKY-DOCK — THE MOORING MAST",
+     "label": "Bring the ledger to Rojas",
+     "who": "CAPTAIN LUCIA ROJAS",
+     "to": "sk-dock",
+     "id": "SSK07C",
+     "open": [],
+     "close": [
+      "SSK07_005",
+      "SSK07_006",
+      "SSK07_007"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "SK08",
+   "title": "Keepers of the Light",
+   "category": "faction",
+   "giver": "KEEPER VESPER",
+   "region": "Skyhaven",
+   "world": "skyhaven",
+   "after": "36",
+   "beat": "The lighthouse keepers need the great lamp relit before the airships arrive",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Dark Lamp",
+     "location": "EXT. SKYHAVEN LIGHT — THE GALLERY",
+     "label": "Climb to the lighthouse gallery",
+     "who": "KEEPER VESPER",
+     "start": "sk-light",
+     "id": "SSK08A",
+     "open": [
+      "SSK08_001"
+     ],
+     "close": [
+      "SSK08_002"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "kills",
+     "title": "The Cellar",
+     "location": "INT. SKYHAVEN LIGHT — THE OIL CELLAR",
+     "label": "Clear the cellar",
+     "amount": 7,
+     "id": "SSK08B",
+     "open": [
+      "SSK08_003"
+     ],
+     "close": [
+      "SSK08_004"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "survive",
+     "title": "Relight",
+     "location": "INT. SKYHAVEN LIGHT — THE LAMP ROOM",
+     "label": "Hold the lamp room while Vesper relights it",
+     "amount": 35,
+     "id": "SSK08C",
+     "open": [
+      "SSK08_005"
+     ],
+     "close": [
+      "SSK08_006"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "SK09",
+   "title": "Cloud Sea Fever",
+   "category": "event",
+   "giver": "RADIO — SKYHAVEN TOWER",
+   "region": "Skyhaven",
+   "world": "skyhaven",
+   "after": "40",
+   "beat": "A fog of Fracture dust rolls up the mountain and the town starts seeing doubles",
+   "chapters": [
+    {
+     "kind": "cutscene",
+     "title": "The Fog Climbs",
+     "location": "EXT. SKYHAVEN — THE MAIN STREET",
+     "label": "Watch the fog arrive",
+     "start": "sk-town",
+     "id": "SSK09A",
+     "open": [
+      "SSK09_001",
+      "SSK09_002"
+     ],
+     "close": [],
+     "stage": "camp"
+    },
+    {
+     "kind": "survive",
+     "title": "Two of Everyone",
+     "location": "EXT. SKYHAVEN — THE MAIN STREET",
+     "label": "Keep the streets calm until it burns off",
+     "amount": 45,
+     "id": "SSK09B",
+     "open": [
+      "SSK09_003"
+     ],
+     "close": [
+      "SSK09_004"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "SK10",
+   "title": "The Edge Walkers",
+   "category": "event",
+   "giver": "RANGER ISHA",
+   "region": "Skyhaven",
+   "world": "skyhaven",
+   "after": "50",
+   "beat": "A crowd gathers at the Edge of the World, drawn toward the drop",
+   "chapters": [
+    {
+     "kind": "reach",
+     "title": "A Crowd at the Cliff",
+     "location": "EXT. THE EDGE OF THE WORLD",
+     "label": "Reach the Edge before they step off",
+     "start": "sk-view",
+     "id": "SSK10A",
+     "open": [
+      "SSK10_001",
+      "SSK10_002"
+     ],
+     "close": [],
+     "stage": "camp"
+    },
+    {
+     "kind": "hack",
+     "title": "Silence the Singer",
+     "location": "EXT. THE EDGE OF THE WORLD — THE OLD RELAY",
+     "label": "Shut the relay that's carrying the call",
+     "id": "SSK10B",
+     "open": [
+      "SSK10_003"
+     ],
+     "close": [
+      "SSK10_004"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "kills",
+     "title": "What Sang",
+     "location": "EXT. THE EDGE OF THE WORLD — THE CLIFF PATH",
+     "label": "Drive off the singers",
+     "amount": 5,
+     "id": "SSK10C",
+     "open": [
+      "SSK10_005"
+     ],
+     "close": [
+      "SSK10_006"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "SK11",
+   "title": "Abbey Archives",
+   "category": "event",
+   "giver": "BROTHER ANSEL",
+   "region": "Skyhaven",
+   "world": "skyhaven",
+   "after": "52",
+   "beat": "A fire in the abbey library saves one book the monks never wrote",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Smoke from the Library",
+     "location": "EXT. CLOUDREACH ABBEY — THE LIBRARY",
+     "label": "Run to the abbey library",
+     "who": "BROTHER ANSEL",
+     "start": "sk-abbey",
+     "id": "SSK11A",
+     "open": [
+      "SSK11_001"
+     ],
+     "close": [
+      "SSK11_002"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "survive",
+     "title": "The Lower Stacks",
+     "location": "INT. THE ABBEY LIBRARY — THE LOWER STACKS",
+     "label": "Carry out what you can before the roof falls",
+     "amount": 40,
+     "id": "SSK11B",
+     "open": [
+      "SSK11_003"
+     ],
+     "close": [
+      "SSK11_004"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "talk",
+     "title": "A Book No One Wrote",
+     "location": "EXT. CLOUDREACH ABBEY — THE LIBRARY",
+     "label": "Show Brother Ansel the book",
+     "who": "BROTHER ANSEL",
+     "to": "sk-abbey",
+     "id": "SSK11C",
+     "open": [],
+     "close": [
+      "SSK11_005",
+      "SSK11_006"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "SK12",
+   "title": "Last Flight Out",
+   "category": "event",
+   "giver": "AIR TRAFFIC — SKYHAVEN",
+   "region": "Skyhaven",
+   "world": "skyhaven",
+   "after": "59",
+   "beat": "A last passenger flight must leave before the airfield is overrun",
+   "chapters": [
+    {
+     "kind": "cutscene",
+     "title": "The Tower Calls",
+     "location": "EXT. SKYHAVEN AIRPORT — THE APRON",
+     "label": "Reach the airfield",
+     "start": "sk-airport",
+     "id": "SSK12A",
+     "open": [
+      "SSK12_001",
+      "SSK12_002"
+     ],
+     "close": [],
+     "stage": "camp"
+    },
+    {
+     "kind": "survive",
+     "title": "Hold the Fence",
+     "location": "EXT. SKYHAVEN AIRPORT — THE PERIMETER",
+     "label": "Hold the fence until the flight lifts",
+     "amount": 50,
+     "id": "SSK12B",
+     "open": [
+      "SSK12_003"
+     ],
+     "close": [
+      "SSK12_004"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "AG01",
+   "title": "The Herder's Count",
+   "category": "character",
+   "giver": "HERDER TOMAS",
+   "region": "Aurora Gate",
+   "world": "aurora-gate",
+   "after": "23",
+   "beat": "A herder is two hundred sheep short and the night sky is the wrong colour",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Short of Sheep",
+     "location": "EXT. THE HERDERS' CAMP",
+     "label": "Find Herder Tomas at the camp",
+     "who": "HERDER TOMAS",
+     "start": "ag-camp",
+     "id": "SAG01A",
+     "open": [
+      "SAG01_001"
+     ],
+     "close": [
+      "SAG01_002"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "trace",
+     "title": "Hoof Prints to the Water",
+     "location": "EXT. LAKE LUMEN — THE SHORE",
+     "label": "Follow the flock's trail",
+     "id": "SAG01B",
+     "open": [
+      "SAG01_003"
+     ],
+     "close": [],
+     "stage": "camp"
+    },
+    {
+     "kind": "kills",
+     "title": "The Shepherd Light",
+     "location": "EXT. LAKE LUMEN — THE SHALLOWS",
+     "label": "Break the lights that are herding the flock",
+     "amount": 6,
+     "id": "SAG01C",
+     "open": [
+      "SAG01_004"
+     ],
+     "close": [
+      "SAG01_005"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "AG02",
+   "title": "A Star for Pilar",
+   "category": "character",
+   "giver": "PILAR",
+   "region": "Aurora Gate",
+   "world": "aurora-gate",
+   "after": "23",
+   "beat": "A girl wants to see her father's star through the observatory telescope before it sets",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Star Number Eleven",
+     "location": "EXT. AURORA OBSERVATORY — THE STEPS",
+     "label": "Meet Pilar on the observatory steps",
+     "who": "PILAR",
+     "start": "ag-observatory",
+     "id": "SAG02A",
+     "open": [
+      "SAG02_001"
+     ],
+     "close": [
+      "SAG02_002"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "hack",
+     "title": "The Locked Dome",
+     "location": "INT. AURORA OBSERVATORY — THE DOME CONTROL",
+     "label": "Unlock the dome",
+     "id": "SAG02B",
+     "open": [
+      "SAG02_003"
+     ],
+     "close": [
+      "SAG02_004"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "talk",
+     "title": "Her Star",
+     "location": "INT. AURORA OBSERVATORY — THE DOME",
+     "label": "Show Pilar the star",
+     "who": "PILAR",
+     "to": "ag-observatory",
+     "id": "SAG02C",
+     "open": [],
+     "close": [
+      "SAG02_005",
+      "SAG02_006"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "AG03",
+   "title": "Springs Run Cold",
+   "category": "character",
+   "giver": "BATHKEEPER NAMI",
+   "region": "Aurora Gate",
+   "world": "aurora-gate",
+   "after": "30",
+   "beat": "The hot springs have gone cold and the town's only income with them",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Cold Bath",
+     "location": "EXT. EMBER SPRINGS — THE POOLS",
+     "label": "Speak with Bathkeeper Nami",
+     "who": "BATHKEEPER NAMI",
+     "start": "ag-springs",
+     "id": "SAG03A",
+     "open": [
+      "SAG03_001"
+     ],
+     "close": [
+      "SAG03_002"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "kills",
+     "title": "The Plug",
+     "location": "EXT. EMBER SPRINGS — THE VENT CAVE",
+     "label": "Clear the vent cave",
+     "amount": 7,
+     "id": "SAG03B",
+     "open": [
+      "SAG03_003"
+     ],
+     "close": [
+      "SAG03_004"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "talk",
+     "title": "Steam Again",
+     "location": "EXT. EMBER SPRINGS — THE POOLS",
+     "label": "Tell Nami the water runs warm",
+     "who": "BATHKEEPER NAMI",
+     "to": "ag-springs",
+     "id": "SAG03C",
+     "open": [],
+     "close": [
+      "SAG03_005"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "AG04",
+   "title": "The Night Clerk",
+   "category": "character",
+   "giver": "CLERK DOUGAL",
+   "region": "Aurora Gate",
+   "world": "aurora-gate",
+   "after": "30",
+   "beat": "The airport's night clerk keeps logging flights that haven't landed yet",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Tomorrow's Arrivals",
+     "location": "INT. AURORA GATE AIRPORT — THE TERMINAL",
+     "label": "Find Clerk Dougal at the airport",
+     "who": "CLERK DOUGAL",
+     "start": "ag-airport",
+     "id": "SAG04A",
+     "open": [
+      "SAG04_001"
+     ],
+     "close": [
+      "SAG04_002"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "trace",
+     "title": "The Log Book",
+     "location": "INT. AURORA GATE AIRPORT — THE BACK OFFICE",
+     "label": "Follow the log to its source",
+     "id": "SAG04B",
+     "open": [
+      "SAG04_003"
+     ],
+     "close": [],
+     "stage": "camp"
+    },
+    {
+     "kind": "hack",
+     "title": "Cut the Line",
+     "location": "INT. AURORA GATE AIRPORT — THE RELAY ROOM",
+     "label": "Cut the line",
+     "id": "SAG04C",
+     "open": [
+      "SAG04_004"
+     ],
+     "close": [
+      "SAG04_005"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "AG05",
+   "title": "The Glass Heron",
+   "category": "character",
+   "giver": "RANGER BRIN",
+   "region": "Aurora Gate",
+   "world": "aurora-gate",
+   "after": "58",
+   "beat": "A ranger tracks a heron made of aurora light that lives on Lake Lumen",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Something on the Water",
+     "location": "EXT. LAKE LUMEN — THE JETTY",
+     "label": "Meet Ranger Brin at the jetty",
+     "who": "RANGER BRIN",
+     "start": "ag-lake",
+     "id": "SAG05A",
+     "open": [
+      "SAG05_001",
+      "SAG05_002"
+     ],
+     "close": [
+      "SAG05_003"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "kills",
+     "title": "The Poachers",
+     "location": "EXT. LAKE LUMEN — THE REED BEDS",
+     "label": "Stop the poachers",
+     "amount": 5,
+     "id": "SAG05B",
+     "open": [
+      "SAG05_004"
+     ],
+     "close": [
+      "SAG05_005"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "talk",
+     "title": "Dawn Over Lumen",
+     "location": "EXT. LAKE LUMEN — THE JETTY",
+     "label": "Walk the shore with Brin at dawn",
+     "who": "RANGER BRIN",
+     "to": "ag-lake",
+     "id": "SAG05C",
+     "open": [],
+     "close": [
+      "SAG05_006"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "AG06",
+   "title": "Keepers of the Dome",
+   "category": "faction",
+   "giver": "ASTRONOMER ELIAS VOSK",
+   "region": "Aurora Gate",
+   "world": "aurora-gate",
+   "after": "58",
+   "beat": "The observatory's astronomers want a stolen lens back before an eclipse",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Lens Is Missing",
+     "location": "INT. AURORA OBSERVATORY — THE LOBBY",
+     "label": "Visit Astronomer Vosk",
+     "who": "ELIAS VOSK",
+     "start": "ag-observatory",
+     "id": "SAG06A",
+     "open": [
+      "SAG06_001"
+     ],
+     "close": [
+      "SAG06_002"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "drive",
+     "title": "Up Skywatch Hill",
+     "location": "EXT. THE ROAD TO SKYWATCH HILL",
+     "label": "Drive after the cart",
+     "to": "ag-hill",
+     "id": "SAG06B",
+     "open": [
+      "SAG06_003"
+     ],
+     "close": [],
+     "stage": "camp"
+    },
+    {
+     "kind": "kills",
+     "title": "The Thieves",
+     "location": "EXT. SKYWATCH HILL — THE SUMMIT",
+     "label": "Take the lens back",
+     "amount": 6,
+     "id": "SAG06C",
+     "open": [
+      "SAG06_004"
+     ],
+     "close": [
+      "SAG06_005"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "AG07",
+   "title": "Herders' Truce",
+   "category": "faction",
+   "giver": "ELDER SAMUEL",
+   "region": "Aurora Gate",
+   "world": "aurora-gate",
+   "after": "64",
+   "beat": "Two herding families are going to war over the same spring pasture",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Fences in the Night",
+     "location": "EXT. THE HERDERS' CAMP — THE COUNCIL FIRE",
+     "label": "Meet Elder Samuel",
+     "who": "ELDER SAMUEL",
+     "start": "ag-camp",
+     "id": "SAG07A",
+     "open": [
+      "SAG07_001"
+     ],
+     "close": [
+      "SAG07_002"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "reach",
+     "title": "The Disputed Pasture",
+     "location": "EXT. THE UPPER PASTURE",
+     "label": "Reach the pasture before the families do",
+     "id": "SAG07B",
+     "open": [
+      "SAG07_003"
+     ],
+     "close": [],
+     "stage": "camp"
+    },
+    {
+     "kind": "choice",
+     "title": "Whose Grass",
+     "location": "EXT. THE UPPER PASTURE — THE FENCE LINE",
+     "label": "Settle the dispute",
+     "prompt": "Both families wait on your word.",
+     "options": [
+      [
+       "share",
+       "Share the pasture",
+       "Open the fence. Graze it by season, one family each half-year."
+      ],
+      [
+       "divide",
+       "Split it",
+       "Run a new fence down the middle and be done with it."
+      ]
+     ],
+     "id": "SAG07C",
+     "open": [
+      "SAG07_004"
+     ],
+     "close": [],
+     "by_choice": {
+      "share": [
+       "SAG07_005"
+      ],
+      "divide": [
+       "SAG07_006"
+      ]
+     },
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "AG08",
+   "title": "Night Shift at the Dome",
+   "category": "faction",
+   "giver": "TECH IMANI",
+   "region": "Aurora Gate",
+   "world": "aurora-gate",
+   "after": "64",
+   "beat": "The observatory's night crew must keep a Fracture signal logged without being pulled into it",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Signal at Midnight",
+     "location": "INT. AURORA OBSERVATORY — THE CONTROL ROOM",
+     "label": "Join Tech Imani in the control room",
+     "who": "TECH IMANI",
+     "start": "ag-observatory",
+     "id": "SAG08A",
+     "open": [
+      "SAG08_001"
+     ],
+     "close": [
+      "SAG08_002"
+     ],
+     "stage": "camp"
+    },
+    {
+     "kind": "survive",
+     "title": "Don't Answer",
+     "location": "INT. AURORA OBSERVATORY — THE CONTROL ROOM",
+     "label": "Keep Imani logging until the signal fades",
+     "amount": 40,
+     "id": "SAG08B",
+     "open": [
+      "SAG08_003"
+     ],
+     "close": [
+      "SAG08_004"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "AG09",
+   "title": "Aurora Storm",
+   "category": "event",
+   "giver": "RADIO — AURORA GATE",
+   "region": "Aurora Gate",
+   "world": "aurora-gate",
+   "after": "23",
+   "beat": "A solar storm lights the whole sky and the power fails across the valley",
+   "chapters": [
+    {
+     "kind": "cutscene",
+     "title": "The Sky Burns Green",
+     "location": "EXT. AURORA GATE — THE TOWN SQUARE",
+     "label": "Watch the sky",
+     "start": "ag-town",
+     "id": "SAG09A",
+     "open": [
+      "SAG09_001",
+      "SAG09_002"
+     ],
+     "close": [],
+     "stage": "camp"
+    },
+    {
+     "kind": "survive",
+     "title": "The Blackout",
+     "location": "EXT. AURORA GATE — THE TOWN SQUARE",
+     "label": "Keep the square safe in the dark",
+     "amount": 45,
+     "id": "SAG09B",
+     "open": [
+      "SAG09_003"
+     ],
+     "close": [
+      "SAG09_004"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "AG10",
+   "title": "The Frozen Lake",
+   "category": "event",
+   "giver": "RANGER BRIN",
+   "region": "Aurora Gate",
+   "world": "aurora-gate",
+   "after": "30",
+   "beat": "Lake Lumen freezes in an hour, trapping a ferry in the middle",
+   "chapters": [
+    {
+     "kind": "cutscene",
+     "title": "Ice in an Hour",
+     "location": "EXT. LAKE LUMEN — THE JETTY",
+     "label": "Reach the jetty",
+     "start": "ag-lake",
+     "id": "SAG10A",
+     "open": [
+      "SAG10_001",
+      "SAG10_002"
+     ],
+     "close": [],
+     "stage": "camp"
+    },
+    {
+     "kind": "drive",
+     "title": "Race the Ice",
+     "location": "EXT. LAKE LUMEN — THE SHORE ROAD",
+     "label": "Drive to the far shore",
+     "to": "ag-springs",
+     "id": "SAG10B",
+     "open": [
+      "SAG10_003"
+     ],
+     "close": [],
+     "stage": "camp"
+    },
+    {
+     "kind": "survive",
+     "title": "Hold the Gangway",
+     "location": "EXT. LAKE LUMEN — THE FAR LANDING",
+     "label": "Keep the gangway clear while the ferry unloads",
+     "amount": 40,
+     "id": "SAG10C",
+     "open": [
+      "SAG10_004"
+     ],
+     "close": [
+      "SAG10_005"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "AG11",
+   "title": "Skywatch Vigil",
+   "category": "event",
+   "giver": "ELDER SAMUEL",
+   "region": "Aurora Gate",
+   "world": "aurora-gate",
+   "after": "58",
+   "beat": "The whole valley climbs Skywatch Hill to watch a Fracture eclipse",
+   "chapters": [
+    {
+     "kind": "reach",
+     "title": "The Climb",
+     "location": "EXT. THE ROAD TO SKYWATCH HILL",
+     "label": "Climb Skywatch Hill",
+     "start": "ag-hill",
+     "id": "SAG11A",
+     "open": [
+      "SAG11_001",
+      "SAG11_002"
+     ],
+     "close": [],
+     "stage": "camp"
+    },
+    {
+     "kind": "kills",
+     "title": "Gatecrashers",
+     "location": "EXT. SKYWATCH HILL — THE SUMMIT",
+     "label": "Hold the summit",
+     "amount": 6,
+     "id": "SAG11B",
+     "open": [
+      "SAG11_003"
+     ],
+     "close": [
+      "SAG11_004"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "AG12",
+   "title": "The Gate Opens",
+   "category": "event",
+   "giver": "AIR TRAFFIC — AURORA GATE",
+   "region": "Aurora Gate",
+   "world": "aurora-gate",
+   "after": "64",
+   "beat": "A convoy of refugees arrives at the airport with no papers and no beds",
+   "chapters": [
+    {
+     "kind": "cutscene",
+     "title": "Strangers at the Terminal",
+     "location": "INT. AURORA GATE AIRPORT — THE TERMINAL",
+     "label": "Reach the terminal",
+     "start": "ag-airport",
+     "id": "SAG12A",
+     "open": [
+      "SAG12_001",
+      "SAG12_002"
+     ],
+     "close": [],
+     "stage": "camp"
+    },
+    {
+     "kind": "survive",
+     "title": "Find Them Beds",
+     "location": "EXT. AURORA GATE — THE TOWN",
+     "label": "Escort the convoy into town",
+     "amount": 45,
+     "id": "SAG12B",
+     "open": [
+      "SAG12_003"
+     ],
+     "close": [
+      "SAG12_004"
+     ],
+     "stage": "camp"
+    }
+   ]
+  },
+  {
+   "id": "SR01",
+   "title": "The Piermaster's Tide Table",
+   "category": "character",
+   "giver": "PIERMASTER OLU",
+   "region": "Shattered Reefs",
+   "world": "shattered-reefs",
+   "after": "37",
+   "beat": "The tides have stopped following the moon and the piermaster can't schedule a single boat",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Table Gone Wrong",
+     "location": "EXT. ECHO PIERS — THE HARBOUR OFFICE",
+     "label": "Meet Piermaster Olu",
+     "who": "PIERMASTER OLU",
+     "start": "sr-port",
+     "id": "SSR01A",
+     "open": [
+      "SSR01_001"
+     ],
+     "close": [
+      "SSR01_002"
+     ],
+     "stage": "reef"
+    },
+    {
+     "kind": "trace",
+     "title": "Where the Water Goes",
+     "location": "EXT. THE DRIFTMARKER SHALLOWS",
+     "label": "Follow the pull of the water",
+     "id": "SSR01B",
+     "open": [
+      "SSR01_003"
+     ],
+     "close": [],
+     "stage": "reef"
+    },
+    {
+     "kind": "kills",
+     "title": "The Drain",
+     "location": "EXT. DRIFTMARKER — THE WHIRLPOOL",
+     "label": "Clear what feeds the whirlpool",
+     "amount": 6,
+     "id": "SSR01C",
+     "open": [
+      "SSR01_004"
+     ],
+     "close": [
+      "SSR01_005"
+     ],
+     "stage": "reef"
+    }
+   ]
+  },
+  {
+   "id": "SR02",
+   "title": "Salvage Rights",
+   "category": "character",
+   "giver": "NERA THORNE",
+   "region": "Shattered Reefs",
+   "world": "shattered-reefs",
+   "after": "37",
+   "beat": "A salvager claims a wreck on the reef and a diver dies defending her claim",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Claim in Dispute",
+     "location": "EXT. ECHO PIERS — THE SALVAGE YARD",
+     "label": "Speak with Nera Thorne",
+     "who": "NERA THORNE",
+     "start": "sr-port",
+     "id": "SSR02A",
+     "open": [
+      "SSR02_001"
+     ],
+     "close": [
+      "SSR02_002"
+     ],
+     "stage": "reef"
+    },
+    {
+     "kind": "reach",
+     "title": "The Wreck",
+     "location": "EXT. THE REEF — THE WRECK OF THE HOLLOW GULL",
+     "label": "Dive the wreck",
+     "id": "SSR02B",
+     "open": [
+      "SSR02_003"
+     ],
+     "close": [],
+     "stage": "reef"
+    },
+    {
+     "kind": "kills",
+     "title": "In the Hold",
+     "location": "INT. THE HOLLOW GULL — THE CARGO HOLD",
+     "label": "Fight through the hold",
+     "amount": 7,
+     "id": "SSR02C",
+     "open": [
+      "SSR02_004"
+     ],
+     "close": [
+      "SSR02_005"
+     ],
+     "stage": "reef"
+    }
+   ]
+  },
+  {
+   "id": "SR03",
+   "title": "A Song in the Echo",
+   "category": "character",
+   "giver": "VESNA",
+   "region": "Shattered Reefs",
+   "world": "shattered-reefs",
+   "after": "40",
+   "beat": "A singer hears her own voice coming back in the ruins, singing words she never wrote",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Her Voice, Late",
+     "location": "EXT. ECHO ISLES — THE AMPHITHEATRE",
+     "label": "Find Vesna at the amphitheatre",
+     "who": "VESNA",
+     "start": "sr-echo",
+     "id": "SSR03A",
+     "open": [
+      "SSR03_001"
+     ],
+     "close": [
+      "SSR03_002"
+     ],
+     "stage": "reef"
+    },
+    {
+     "kind": "reach",
+     "title": "Into the Ruins",
+     "location": "EXT. ECHO RUINS — THE LOWER CHAMBER",
+     "label": "Follow the echo to its source",
+     "id": "SSR03B",
+     "open": [
+      "SSR03_003"
+     ],
+     "close": [],
+     "stage": "reef"
+    },
+    {
+     "kind": "talk",
+     "title": "Her Own Verse",
+     "location": "EXT. ECHO ISLES — THE AMPHITHEATRE",
+     "label": "Tell Vesna what you found",
+     "who": "VESNA",
+     "to": "sr-echo",
+     "id": "SSR03C",
+     "open": [],
+     "close": [
+      "SSR03_004",
+      "SSR03_005"
+     ],
+     "stage": "reef"
+    }
+   ]
+  },
+  {
+   "id": "SR04",
+   "title": "Little Brother, Big Reef",
+   "category": "character",
+   "giver": "DECKHAND MARCO",
+   "region": "Shattered Reefs",
+   "world": "shattered-reefs",
+   "after": "48",
+   "beat": "A boy dives for his brother's lost boat and won't leave the water until he finds it",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Waterlogged",
+     "location": "EXT. ECHO PIERS — THE LOWER DOCK",
+     "label": "Find Marco on the lower dock",
+     "who": "DECKHAND MARCO",
+     "start": "sr-port",
+     "id": "SSR04A",
+     "open": [
+      "SSR04_001"
+     ],
+     "close": [
+      "SSR04_002"
+     ],
+     "stage": "reef"
+    },
+    {
+     "kind": "reach",
+     "title": "The Sunken Hull",
+     "location": "EXT. THE REEF — THE SHALLOWS",
+     "label": "Reach the sunken hull",
+     "id": "SSR04B",
+     "open": [
+      "SSR04_003"
+     ],
+     "close": [],
+     "stage": "reef"
+    },
+    {
+     "kind": "kills",
+     "title": "The Air Pocket",
+     "location": "INT. THE SUNKEN HULL",
+     "label": "Clear what's circling the hull",
+     "amount": 5,
+     "id": "SSR04C",
+     "open": [
+      "SSR04_004"
+     ],
+     "close": [
+      "SSR04_005",
+      "SSR04_006"
+     ],
+     "stage": "reef"
+    }
+   ]
+  },
+  {
+   "id": "SR05",
+   "title": "The Vault Keeper's Cat",
+   "category": "character",
+   "giver": "MAREN",
+   "region": "Shattered Reefs",
+   "world": "shattered-reefs",
+   "after": "50",
+   "beat": "A vault keeper's cat has stolen the key to the Ancient Vault",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Missing Key",
+     "location": "EXT. THE ANCIENT VAULT — THE ENTRANCE",
+     "label": "Meet Maren at the Vault",
+     "who": "MAREN",
+     "start": "sr-vault",
+     "id": "SSR05A",
+     "open": [
+      "SSR05_001"
+     ],
+     "close": [
+      "SSR05_002"
+     ],
+     "stage": "reef"
+    },
+    {
+     "kind": "trace",
+     "title": "Pawprints",
+     "location": "EXT. THE VAULT HEIGHTS",
+     "label": "Follow Ledger",
+     "id": "SSR05B",
+     "open": [
+      "SSR05_003"
+     ],
+     "close": [],
+     "stage": "reef"
+    },
+    {
+     "kind": "talk",
+     "title": "Ledger Returns",
+     "location": "EXT. THE ANCIENT VAULT — THE ENTRANCE",
+     "label": "Return the key",
+     "who": "MAREN",
+     "to": "sr-vault",
+     "id": "SSR05C",
+     "open": [],
+     "close": [
+      "SSR05_004"
+     ],
+     "stage": "reef"
+    }
+   ]
+  },
+  {
+   "id": "SR06",
+   "title": "Harbour Guard Trial",
+   "category": "faction",
+   "giver": "CAPTAIN IRIS DOYLE",
+   "region": "Shattered Reefs",
+   "world": "shattered-reefs",
+   "after": "50",
+   "beat": "The Harbour Guard test a new recruit and need a stranger to play the villain",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Little Theatre",
+     "location": "EXT. ECHO PIERS — THE GUARD HOUSE",
+     "label": "Visit Captain Doyle",
+     "who": "CAPTAIN IRIS DOYLE",
+     "start": "sr-port",
+     "id": "SSR06A",
+     "open": [
+      "SSR06_001"
+     ],
+     "close": [
+      "SSR06_002"
+     ],
+     "stage": "reef"
+    },
+    {
+     "kind": "drive",
+     "title": "The Chase",
+     "location": "EXT. ECHO PIERS — THE DOCKSIDE",
+     "label": "Lead the chase",
+     "to": "sr-drift",
+     "id": "SSR06B",
+     "open": [
+      "SSR06_003"
+     ],
+     "close": [],
+     "stage": "reef"
+    },
+    {
+     "kind": "kills",
+     "title": "Real Trouble",
+     "location": "EXT. DRIFTMARKER — THE FLOATS",
+     "label": "Back up the recruit",
+     "amount": 5,
+     "id": "SSR06C",
+     "open": [
+      "SSR06_004"
+     ],
+     "close": [
+      "SSR06_005"
+     ],
+     "stage": "reef"
+    }
+   ]
+  },
+  {
+   "id": "SR07",
+   "title": "Reef Diplomacy",
+   "category": "faction",
+   "giver": "AMBASSADOR TEO HALVORSEN",
+   "region": "Shattered Reefs",
+   "world": "shattered-reefs",
+   "after": "62",
+   "beat": "Three island factions are about to sign a reef treaty, and someone is trying to stop it",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Table in the Sea",
+     "location": "EXT. ECHO ISLES — THE TREATY PAVILION",
+     "label": "Meet Ambassador Halvorsen",
+     "who": "TEO HALVORSEN",
+     "start": "sr-echo",
+     "id": "SSR07A",
+     "open": [
+      "SSR07_001"
+     ],
+     "close": [
+      "SSR07_002"
+     ],
+     "stage": "reef"
+    },
+    {
+     "kind": "survive",
+     "title": "The Night Before",
+     "location": "EXT. ECHO ISLES — THE TREATY PAVILION",
+     "label": "Guard the pavilion",
+     "amount": 40,
+     "id": "SSR07B",
+     "open": [
+      "SSR07_003"
+     ],
+     "close": [
+      "SSR07_004"
+     ],
+     "stage": "reef"
+    },
+    {
+     "kind": "talk",
+     "title": "Signed",
+     "location": "EXT. ECHO ISLES — THE TREATY PAVILION",
+     "label": "Witness the signing",
+     "who": "TEO HALVORSEN",
+     "to": "sr-echo",
+     "id": "SSR07C",
+     "open": [],
+     "close": [
+      "SSR07_005"
+     ],
+     "stage": "reef"
+    }
+   ]
+  },
+  {
+   "id": "SR08",
+   "title": "Divers' Union",
+   "category": "faction",
+   "giver": "FOREWOMAN KESA",
+   "region": "Shattered Reefs",
+   "world": "shattered-reefs",
+   "after": "62",
+   "beat": "Reef divers strike over a spire that makes their ears bleed",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "No Dive Today",
+     "location": "EXT. ECHO PIERS — THE DIVERS' HALL",
+     "label": "Speak with Foreman Kesa",
+     "who": "FOREWOMAN KESA",
+     "start": "sr-port",
+     "id": "SSR08A",
+     "open": [
+      "SSR08_001"
+     ],
+     "close": [
+      "SSR08_002"
+     ],
+     "stage": "reef"
+    },
+    {
+     "kind": "reach",
+     "title": "The Sunken Spire",
+     "location": "EXT. THE SUNKEN SPIRE",
+     "label": "Dive to the Spire",
+     "id": "SSR08B",
+     "open": [
+      "SSR08_003"
+     ],
+     "close": [],
+     "stage": "reef"
+    },
+    {
+     "kind": "hack",
+     "title": "Mute the Spire",
+     "location": "INT. THE SUNKEN SPIRE — THE TUNING CHAMBER",
+     "label": "Damp the resonator",
+     "id": "SSR08C",
+     "open": [
+      "SSR08_004"
+     ],
+     "close": [
+      "SSR08_005"
+     ],
+     "stage": "reef"
+    }
+   ]
+  },
+  {
+   "id": "SR09",
+   "title": "The Drifting Isle",
+   "category": "event",
+   "giver": "RADIO — DRIFTMARKER",
+   "region": "Shattered Reefs",
+   "world": "shattered-reefs",
+   "after": "37",
+   "beat": "A whole island is drifting toward the shipping lane",
+   "chapters": [
+    {
+     "kind": "cutscene",
+     "title": "An Island Underway",
+     "location": "EXT. DRIFTMARKER — THE LOOKOUT",
+     "label": "Reach the lookout",
+     "start": "sr-drift",
+     "id": "SSR09A",
+     "open": [
+      "SSR09_001",
+      "SSR09_002"
+     ],
+     "close": [],
+     "stage": "reef"
+    },
+    {
+     "kind": "survive",
+     "title": "Tow Line",
+     "location": "EXT. THE DRIFTING ISLE",
+     "label": "Hold the tow line while the tugs turn it",
+     "amount": 45,
+     "id": "SSR09B",
+     "open": [
+      "SSR09_003"
+     ],
+     "close": [
+      "SSR09_004"
+     ],
+     "stage": "reef"
+    }
+   ]
+  },
+  {
+   "id": "SR10",
+   "title": "Echo Storm",
+   "category": "event",
+   "giver": "RADIO — ECHO PIERS",
+   "region": "Shattered Reefs",
+   "world": "shattered-reefs",
+   "after": "48",
+   "beat": "Every sound made on the reef returns a hundred times louder",
+   "chapters": [
+    {
+     "kind": "cutscene",
+     "title": "A Shout Comes Back",
+     "location": "EXT. ECHO PIERS — THE QUAY",
+     "label": "Hear the storm roll in",
+     "start": "sr-port",
+     "id": "SSR10A",
+     "open": [
+      "SSR10_001",
+      "SSR10_002"
+     ],
+     "close": [],
+     "stage": "reef"
+    },
+    {
+     "kind": "hack",
+     "title": "Silence the Ruins",
+     "location": "EXT. ECHO RUINS — THE RESONATOR",
+     "label": "Reach the resonator and mute it",
+     "id": "SSR10B",
+     "open": [
+      "SSR10_003"
+     ],
+     "close": [
+      "SSR10_004"
+     ],
+     "stage": "reef"
+    },
+    {
+     "kind": "kills",
+     "title": "What the Echo Woke",
+     "location": "EXT. ECHO RUINS — THE LOWER COURT",
+     "label": "Hold the court",
+     "amount": 6,
+     "id": "SSR10C",
+     "open": [
+      "SSR10_005"
+     ],
+     "close": [],
+     "stage": "reef"
+    }
+   ]
+  },
+  {
+   "id": "SR11",
+   "title": "Deep Signal",
+   "category": "event",
+   "giver": "RADIO — THE DEEP",
+   "region": "Shattered Reefs",
+   "world": "shattered-reefs",
+   "after": "62",
+   "beat": "Something knocks on the hulls of ships passing over the Deep",
+   "chapters": [
+    {
+     "kind": "cutscene",
+     "title": "Knocking from Below",
+     "location": "EXT. THE DEEP — A FISHING BOAT",
+     "label": "Reach the fishing boat",
+     "start": "sr-deep",
+     "id": "SSR11A",
+     "open": [
+      "SSR11_001",
+      "SSR11_002"
+     ],
+     "close": [],
+     "stage": "reef"
+    },
+    {
+     "kind": "survive",
+     "title": "Answer in Kind",
+     "location": "EXT. THE DEEP — A FISHING BOAT",
+     "label": "Hold the deck while the knocking continues",
+     "amount": 40,
+     "id": "SSR11B",
+     "open": [
+      "SSR11_003"
+     ],
+     "close": [
+      "SSR11_004"
+     ],
+     "stage": "reef"
+    }
+   ]
+  },
+  {
+   "id": "SR12",
+   "title": "Vault Open Day",
+   "category": "event",
+   "giver": "MAREN",
+   "region": "Shattered Reefs",
+   "world": "shattered-reefs",
+   "after": "50",
+   "beat": "The Ancient Vault opens once a year and every thief on the reef knows the date",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Once a Year",
+     "location": "EXT. THE ANCIENT VAULT — THE ENTRANCE",
+     "label": "Meet Maren at the Vault",
+     "who": "MAREN",
+     "start": "sr-vault",
+     "id": "SSR12A",
+     "open": [
+      "SSR12_001"
+     ],
+     "close": [
+      "SSR12_002"
+     ],
+     "stage": "reef"
+    },
+    {
+     "kind": "survive",
+     "title": "Visiting Hours",
+     "location": "EXT. THE ANCIENT VAULT — THE ENTRANCE",
+     "label": "Keep the entrance until sundown",
+     "amount": 45,
+     "id": "SSR12B",
+     "open": [
+      "SSR12_003"
+     ],
+     "close": [
+      "SSR12_004"
+     ],
+     "stage": "reef"
+    }
+   ]
+  },
+  {
+   "id": "WL01",
+   "title": "Scrap Saint",
+   "category": "character",
+   "giver": "MOTHER CABLE",
+   "region": "The Wastelands",
+   "world": "wastelands",
+   "after": "20",
+   "beat": "A woman builds a chapel out of wrecks and wants one last bell",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Chapel of Cars",
+     "location": "EXT. THE SCRAPYARD — THE CHAPEL",
+     "label": "Visit Mother Cable",
+     "who": "MOTHER CABLE",
+     "start": "wl-scrapyard",
+     "id": "SWL01A",
+     "open": [
+      "SWL01_001"
+     ],
+     "close": [
+      "SWL01_002"
+     ],
+     "stage": "wasteland"
+    },
+    {
+     "kind": "drive",
+     "title": "The Bus on the Highway",
+     "location": "EXT. THE OLD HIGHWAY",
+     "label": "Drive to the crashed bus",
+     "to": "wl-old-highway",
+     "id": "SWL01B",
+     "open": [
+      "SWL01_003"
+     ],
+     "close": [],
+     "stage": "wasteland"
+    },
+    {
+     "kind": "kills",
+     "title": "Strip the Strippers",
+     "location": "EXT. THE OLD HIGHWAY — THE WRECK",
+     "label": "Clear the scavengers",
+     "amount": 6,
+     "id": "SWL01C",
+     "open": [
+      "SWL01_004"
+     ],
+     "close": [
+      "SWL01_005"
+     ],
+     "stage": "wasteland"
+    }
+   ]
+  },
+  {
+   "id": "WL02",
+   "title": "Dust Rose Rider",
+   "category": "character",
+   "giver": "ROSA CALDERON",
+   "region": "The Wastelands",
+   "world": "wastelands",
+   "after": "20",
+   "beat": "A racer wants to run the Dust Rose without a map, just to see what's out there",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "No Map",
+     "location": "EXT. DUST ROSE — THE STARTING LINE",
+     "label": "Meet Rosa Calderon",
+     "who": "ROSA CALDERON",
+     "start": "wl-dust-rose",
+     "id": "SWL02A",
+     "open": [
+      "SWL02_001"
+     ],
+     "close": [
+      "SWL02_002"
+     ],
+     "stage": "wasteland"
+    },
+    {
+     "kind": "drive",
+     "title": "Into the Bloom",
+     "location": "EXT. THE DUST ROSE",
+     "label": "Drive the Dust Rose",
+     "to": "wl-crater",
+     "id": "SWL02B",
+     "open": [
+      "SWL02_003"
+     ],
+     "close": [],
+     "stage": "wasteland"
+    },
+    {
+     "kind": "talk",
+     "title": "Her Story",
+     "location": "EXT. THE CRATER — THE RIM",
+     "label": "Share the view",
+     "who": "ROSA CALDERON",
+     "to": "wl-crater",
+     "id": "SWL02C",
+     "open": [],
+     "close": [
+      "SWL02_004",
+      "SWL02_005"
+     ],
+     "stage": "wasteland"
+    }
+   ]
+  },
+  {
+   "id": "WL03",
+   "title": "The Quartermaster's Ledger",
+   "category": "character",
+   "giver": "QUARTERMASTER VANE",
+   "region": "The Wastelands",
+   "world": "wastelands",
+   "after": "24",
+   "beat": "The Legion's quartermaster is short by twelve crates and knows who took them",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Twelve Crates",
+     "location": "EXT. THE LEGION QUARTERMASTER'S POST",
+     "label": "Meet Quartermaster Vane",
+     "who": "QUARTERMASTER VANE",
+     "start": "legion-quartermaster",
+     "id": "SWL03A",
+     "open": [
+      "SWL03_001"
+     ],
+     "close": [
+      "SWL03_002"
+     ],
+     "stage": "wasteland"
+    },
+    {
+     "kind": "trace",
+     "title": "A Trail of Crumbs",
+     "location": "EXT. THE WASTELAND TOWN — THE BACK STREETS",
+     "label": "Follow the ration crates",
+     "id": "SWL03B",
+     "open": [
+      "SWL03_003"
+     ],
+     "close": [],
+     "stage": "wasteland"
+    },
+    {
+     "kind": "talk",
+     "title": "Fourteen Children",
+     "location": "EXT. THE WASTELAND TOWN — THE OLD SCHOOL",
+     "label": "Tell Vane what you found",
+     "who": "QUARTERMASTER VANE",
+     "to": "legion-quartermaster",
+     "id": "SWL03C",
+     "open": [],
+     "close": [
+      "SWL03_004"
+     ],
+     "stage": "wasteland"
+    }
+   ]
+  },
+  {
+   "id": "WL04",
+   "title": "Garage Rules",
+   "category": "character",
+   "giver": "BIG DEE",
+   "region": "The Wastelands",
+   "world": "wastelands",
+   "after": "24",
+   "beat": "The Rust-Runner Garage's boss wants her best mechanic back from a rival crew",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Mechanic Short",
+     "location": "INT. THE RUST-RUNNER GARAGE",
+     "label": "Meet Big Dee",
+     "who": "BIG DEE",
+     "start": "waste-garage",
+     "id": "SWL04A",
+     "open": [
+      "SWL04_001"
+     ],
+     "close": [
+      "SWL04_002"
+     ],
+     "stage": "wasteland"
+    },
+    {
+     "kind": "reach",
+     "title": "The Crown's Pit",
+     "location": "EXT. THE HOLLOW CROWN",
+     "label": "Reach the Hollow Crown's pit",
+     "id": "SWL04B",
+     "open": [
+      "SWL04_003"
+     ],
+     "close": [],
+     "stage": "wasteland"
+    },
+    {
+     "kind": "kills",
+     "title": "Joss Decides",
+     "location": "EXT. THE HOLLOW CROWN — THE PIT",
+     "label": "Clear the guards",
+     "amount": 5,
+     "id": "SWL04C",
+     "open": [
+      "SWL04_004"
+     ],
+     "close": [
+      "SWL04_005"
+     ],
+     "stage": "wasteland"
+    }
+   ]
+  },
+  {
+   "id": "WL05",
+   "title": "The Last Rain",
+   "category": "character",
+   "giver": "OLD MARU",
+   "region": "The Wastelands",
+   "world": "wastelands",
+   "after": "39",
+   "beat": "An old woman wants to stand in rain one more time and has heard of a storm",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Cloud on the Horizon",
+     "location": "EXT. WASTELAND TOWN — THE WATER TOWER",
+     "label": "Visit Old Maru",
+     "who": "OLD MARU",
+     "start": "wl-town",
+     "id": "SWL05A",
+     "open": [
+      "SWL05_001"
+     ],
+     "close": [
+      "SWL05_002"
+     ],
+     "stage": "wasteland"
+    },
+    {
+     "kind": "drive",
+     "title": "To the Crater",
+     "location": "EXT. THE ROAD TO THE CRATER",
+     "label": "Drive Old Maru to the storm",
+     "to": "wl-crater",
+     "id": "SWL05B",
+     "open": [
+      "SWL05_003"
+     ],
+     "close": [],
+     "stage": "wasteland"
+    },
+    {
+     "kind": "survive",
+     "title": "Keep Her Dry of Danger",
+     "location": "EXT. THE CRATER — THE RIM",
+     "label": "Guard Old Maru while the storm passes",
+     "amount": 40,
+     "id": "SWL05C",
+     "open": [
+      "SWL05_004"
+     ],
+     "close": [
+      "SWL05_005"
+     ],
+     "stage": "wasteland"
+    }
+   ]
+  },
+  {
+   "id": "WL06",
+   "title": "Raider Parley",
+   "category": "faction",
+   "giver": "WARLORD HEX",
+   "region": "The Wastelands",
+   "world": "wastelands",
+   "after": "39",
+   "beat": "A raider boss wants to talk and nobody on the Frontier trusts her to keep it short",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A White Flag",
+     "location": "EXT. THE RAIDER CAMPS — THE GATE",
+     "label": "Meet Warlord Hex",
+     "who": "WARLORD HEX",
+     "start": "wl-raider-camps",
+     "id": "SWL06A",
+     "open": [
+      "SWL06_001"
+     ],
+     "close": [
+      "SWL06_002"
+     ],
+     "stage": "wasteland"
+    },
+    {
+     "kind": "choice",
+     "title": "Terms",
+     "location": "EXT. THE RAIDER CAMPS — THE COUNCIL TENT",
+     "label": "Carry her terms",
+     "prompt": "Hex offers to stop raiding if the Legion opens the south road for her people's convoys.",
+     "options": [
+      [
+       "carry",
+       "Carry the offer",
+       "Take the terms to the Legion and argue for her."
+      ],
+      [
+       "refuse",
+       "Refuse",
+       "Tell her the raids stop first, or there's no deal."
+      ]
+     ],
+     "id": "SWL06B",
+     "open": [
+      "SWL06_003"
+     ],
+     "close": [],
+     "by_choice": {
+      "carry": [
+       "SWL06_004"
+      ],
+      "refuse": [
+       "SWL06_005"
+      ]
+     },
+     "stage": "wasteland"
+    }
+   ]
+  },
+  {
+   "id": "WL07",
+   "title": "Convoy Escort",
+   "category": "faction",
+   "giver": "SERGEANT MIRA OKONKWO",
+   "region": "The Wastelands",
+   "world": "wastelands",
+   "after": "44",
+   "beat": "A Legion convoy needs an escort across the worst stretch of the Old Highway",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Eight Trucks",
+     "location": "EXT. THE OLD HIGHWAY — THE MUSTER POINT",
+     "label": "Meet Sergeant Okonkwo",
+     "who": "SERGEANT MIRA OKONKWO",
+     "start": "wl-old-highway",
+     "id": "SWL07A",
+     "open": [
+      "SWL07_001"
+     ],
+     "close": [
+      "SWL07_002"
+     ],
+     "stage": "wasteland"
+    },
+    {
+     "kind": "drive",
+     "title": "The Long Stretch",
+     "location": "EXT. THE OLD HIGHWAY",
+     "label": "Drive ahead of the convoy",
+     "to": "vault-gate",
+     "id": "SWL07B",
+     "open": [
+      "SWL07_003"
+     ],
+     "close": [],
+     "stage": "wasteland"
+    },
+    {
+     "kind": "kills",
+     "title": "The Barricade",
+     "location": "EXT. THE OLD HIGHWAY — THE BARRICADE",
+     "label": "Break the barricade",
+     "amount": 8,
+     "id": "SWL07C",
+     "open": [
+      "SWL07_004"
+     ],
+     "close": [
+      "SWL07_005"
+     ],
+     "stage": "wasteland"
+    }
+   ]
+  },
+  {
+   "id": "WL08",
+   "title": "Vault Gate Census",
+   "category": "faction",
+   "giver": "CENSUS CLERK EBO",
+   "region": "The Wastelands",
+   "world": "wastelands",
+   "after": "44",
+   "beat": "The Vault Gate's keepers want an honest count of everyone living above the underground city",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Head Count",
+     "location": "EXT. THE VAULT GATE — THE CENSUS TABLE",
+     "label": "Visit Clerk Ebo",
+     "who": "CLERK EBO",
+     "start": "vault-gate",
+     "id": "SWL08A",
+     "open": [
+      "SWL08_001"
+     ],
+     "close": [
+      "SWL08_002"
+     ],
+     "stage": "wasteland"
+    },
+    {
+     "kind": "reach",
+     "title": "Door to Door",
+     "location": "EXT. THE WASTELAND TOWN — THE LOWER STREETS",
+     "label": "Visit the lower streets",
+     "id": "SWL08B",
+     "open": [
+      "SWL08_003"
+     ],
+     "close": [],
+     "stage": "wasteland"
+    },
+    {
+     "kind": "survive",
+     "title": "A Rough Door",
+     "location": "EXT. THE WASTELAND TOWN — THE LOWER STREETS",
+     "label": "Hold the street when a door goes wrong",
+     "amount": 35,
+     "id": "SWL08C",
+     "open": [
+      "SWL08_004"
+     ],
+     "close": [
+      "SWL08_005"
+     ],
+     "stage": "wasteland"
+    }
+   ]
+  },
+  {
+   "id": "WL09",
+   "title": "Dust Wall",
+   "category": "event",
+   "giver": "RADIO — RUST PORT",
+   "region": "The Wastelands",
+   "world": "wastelands",
+   "after": "20",
+   "beat": "A wall of dust four miles high rolls toward Rust Port",
+   "chapters": [
+    {
+     "kind": "cutscene",
+     "title": "The Horizon Stands Up",
+     "location": "EXT. RUST HARBOUR — THE QUAY",
+     "label": "Watch the dust wall approach",
+     "start": "seaport:wastelands",
+     "id": "SWL09A",
+     "open": [
+      "SWL09_001",
+      "SWL09_002"
+     ],
+     "close": [],
+     "stage": "wasteland"
+    },
+    {
+     "kind": "survive",
+     "title": "Shelter Everyone",
+     "location": "EXT. RUST HARBOUR — THE QUAY",
+     "label": "Get the dockers under cover",
+     "amount": 45,
+     "id": "SWL09B",
+     "open": [
+      "SWL09_003"
+     ],
+     "close": [
+      "SWL09_004"
+     ],
+     "stage": "wasteland"
+    }
+   ]
+  },
+  {
+   "id": "WL10",
+   "title": "Fuel Fever",
+   "category": "event",
+   "giver": "RADIO — WASTELAND TOWN",
+   "region": "The Wastelands",
+   "world": "wastelands",
+   "after": "39",
+   "beat": "A fuel tanker has flipped and the whole town is running at it with buckets",
+   "chapters": [
+    {
+     "kind": "cutscene",
+     "title": "A Tanker on its Side",
+     "location": "EXT. WASTELAND TOWN — THE HIGHWAY EXIT",
+     "label": "Reach the tanker",
+     "start": "wl-town",
+     "id": "SWL10A",
+     "open": [
+      "SWL10_001",
+      "SWL10_002"
+     ],
+     "close": [],
+     "stage": "wasteland"
+    },
+    {
+     "kind": "survive",
+     "title": "Keep the Crowd Back",
+     "location": "EXT. WASTELAND TOWN — THE HIGHWAY EXIT",
+     "label": "Hold the crowd back from the spill",
+     "amount": 40,
+     "id": "SWL10B",
+     "open": [
+      "SWL10_003"
+     ],
+     "close": [
+      "SWL10_004"
+     ],
+     "stage": "wasteland"
+    }
+   ]
+  },
+  {
+   "id": "WL11",
+   "title": "Scrap Derby",
+   "category": "event",
+   "giver": "ANNOUNCER JACKS",
+   "region": "The Wastelands",
+   "world": "wastelands",
+   "after": "44",
+   "beat": "The wasteland's wildest derby needs a last-minute driver",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Driver Down",
+     "location": "EXT. DERBY ARENA — THE PITS",
+     "label": "Report to Announcer Jacks",
+     "who": "ANNOUNCER JACKS",
+     "start": "derby-arena",
+     "id": "SWL11A",
+     "open": [
+      "SWL11_001"
+     ],
+     "close": [
+      "SWL11_002"
+     ],
+     "stage": "wasteland"
+    },
+    {
+     "kind": "kills",
+     "title": "Last One Moving",
+     "location": "EXT. DERBY ARENA — THE RING",
+     "label": "Win the derby",
+     "amount": 6,
+     "id": "SWL11B",
+     "open": [
+      "SWL11_003"
+     ],
+     "close": [
+      "SWL11_004"
+     ],
+     "stage": "wasteland"
+    }
+   ]
+  },
+  {
+   "id": "WL12",
+   "title": "The Crater Sings",
+   "category": "event",
+   "giver": "MOTHER CABLE",
+   "region": "The Wastelands",
+   "world": "wastelands",
+   "after": "50",
+   "beat": "A low song rises out of the Crater every full moon and the scrapyard comes to listen",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Full Moon Mass",
+     "location": "EXT. THE SCRAPYARD — THE CHAPEL",
+     "label": "Join Mother Cable at the chapel",
+     "who": "MOTHER CABLE",
+     "start": "wl-scrapyard",
+     "id": "SWL12A",
+     "open": [
+      "SWL12_001"
+     ],
+     "close": [
+      "SWL12_002"
+     ],
+     "stage": "wasteland"
+    },
+    {
+     "kind": "reach",
+     "title": "The Rim at Night",
+     "location": "EXT. THE CRATER — THE RIM",
+     "label": "Climb to the rim",
+     "id": "SWL12B",
+     "open": [
+      "SWL12_003"
+     ],
+     "close": [],
+     "stage": "wasteland"
+    },
+    {
+     "kind": "survive",
+     "title": "Listen",
+     "location": "EXT. THE CRATER — THE RIM",
+     "label": "Keep the vigil until dawn",
+     "amount": 45,
+     "id": "SWL12C",
+     "open": [
+      "SWL12_004"
+     ],
+     "close": [
+      "SWL12_005"
+     ],
+     "stage": "wasteland"
+    }
+   ]
+  },
+  {
+   "id": "EM01",
+   "title": "The Forge Apprentice",
+   "category": "character",
+   "giver": "SMITH KALEB",
+   "region": "Obsidian Reach",
+   "world": "ember",
+   "after": "28",
+   "beat": "A master smith's apprentice is afraid of the fire he was born to work",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Afraid of the Heat",
+     "location": "EXT. THE ANCIENT FORGE — THE ANVIL",
+     "label": "Meet Smith Kaleb",
+     "who": "SMITH KALEB",
+     "start": "sp-ancient-forge",
+     "id": "SEM01A",
+     "open": [
+      "SEM01_001"
+     ],
+     "close": [
+      "SEM01_002"
+     ],
+     "stage": "lava_camp"
+    },
+    {
+     "kind": "reach",
+     "title": "The Cavern Vent",
+     "location": "INT. THE LAVA CAVERNS — THE VENT",
+     "label": "Escort Dara to the vent",
+     "id": "SEM01B",
+     "open": [
+      "SEM01_003"
+     ],
+     "close": [],
+     "stage": "lava_camp"
+    },
+    {
+     "kind": "kills",
+     "title": "Fire Sprites",
+     "location": "INT. THE LAVA CAVERNS — THE VENT",
+     "label": "Fend off the fire sprites",
+     "amount": 5,
+     "id": "SEM01C",
+     "open": [
+      "SEM01_004"
+     ],
+     "close": [
+      "SEM01_005"
+     ],
+     "stage": "lava_camp"
+    }
+   ]
+  },
+  {
+   "id": "EM02",
+   "title": "Ash Outpost Supper",
+   "category": "character",
+   "giver": "COOK PETRA",
+   "region": "Obsidian Reach",
+   "world": "ember",
+   "after": "28",
+   "beat": "The outpost cook needs ingredients from a market that went up in smoke",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Hungry Garrison",
+     "location": "EXT. ASH OUTPOST — THE MESS",
+     "label": "Talk to Cook Petra",
+     "who": "COOK PETRA",
+     "start": "sp-ash-outpost",
+     "id": "SEM02A",
+     "open": [
+      "SEM02_001"
+     ],
+     "close": [
+      "SEM02_002"
+     ],
+     "stage": "lava_camp"
+    },
+    {
+     "kind": "drive",
+     "title": "To the Docks",
+     "location": "EXT. LAVA DOCKS",
+     "label": "Drive to the docks",
+     "to": "seaport:ember",
+     "id": "SEM02B",
+     "open": [
+      "SEM02_003"
+     ],
+     "close": [],
+     "stage": "lava_camp"
+    },
+    {
+     "kind": "kills",
+     "title": "The Cellar Rats",
+     "location": "INT. LAVA DOCKS — THE ROOT CELLAR",
+     "label": "Clear the cellar",
+     "amount": 6,
+     "id": "SEM02C",
+     "open": [
+      "SEM02_004"
+     ],
+     "close": [
+      "SEM02_005"
+     ],
+     "stage": "lava_camp"
+    }
+   ]
+  },
+  {
+   "id": "EM03",
+   "title": "Obsidian Poet",
+   "category": "character",
+   "giver": "TALLIS",
+   "region": "Obsidian Reach",
+   "world": "ember",
+   "after": "55",
+   "beat": "A poet carves verse into obsidian and wants a stone that won't crack",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Glassy Verse",
+     "location": "EXT. OBSIDIAN RIDGE — THE QUARRY",
+     "label": "Meet Tallis the poet",
+     "who": "TALLIS",
+     "start": "obsidian-ridge",
+     "id": "SEM03A",
+     "open": [
+      "SEM03_001"
+     ],
+     "close": [
+      "SEM03_002"
+     ],
+     "stage": "lava_camp"
+    },
+    {
+     "kind": "reach",
+     "title": "The North Seam",
+     "location": "EXT. OBSIDIAN RIDGE — THE NORTH FACE",
+     "label": "Reach the seam",
+     "id": "SEM03B",
+     "open": [
+      "SEM03_003"
+     ],
+     "close": [],
+     "stage": "lava_camp"
+    },
+    {
+     "kind": "kills",
+     "title": "Seam Guard",
+     "location": "EXT. OBSIDIAN RIDGE — THE NORTH FACE",
+     "label": "Clear the seam's guards",
+     "amount": 6,
+     "id": "SEM03C",
+     "open": [
+      "SEM03_004"
+     ],
+     "close": [
+      "SEM03_005"
+     ],
+     "stage": "lava_camp"
+    }
+   ]
+  },
+  {
+   "id": "EM04",
+   "title": "The Lamp Lighter of the Spire",
+   "category": "character",
+   "giver": "OLD CASSIAN",
+   "region": "Obsidian Reach",
+   "world": "ember",
+   "after": "56",
+   "beat": "An old man climbs the Fire Spire every dusk to light a beacon he's forbidden to light",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Forbidden Flame",
+     "location": "EXT. THE FIRE SPIRE — THE FOOT",
+     "label": "Find Old Cassian at the Spire",
+     "who": "OLD CASSIAN",
+     "start": "sp-fire-spire",
+     "id": "SEM04A",
+     "open": [
+      "SEM04_001"
+     ],
+     "close": [
+      "SEM04_002"
+     ],
+     "stage": "lava_camp"
+    },
+    {
+     "kind": "reach",
+     "title": "A Thousand Steps",
+     "location": "EXT. THE FIRE SPIRE — THE STAIRS",
+     "label": "Climb the Spire",
+     "id": "SEM04B",
+     "open": [
+      "SEM04_003"
+     ],
+     "close": [],
+     "stage": "lava_camp"
+    },
+    {
+     "kind": "talk",
+     "title": "A Light for Her",
+     "location": "EXT. THE FIRE SPIRE — THE SUMMIT",
+     "label": "Light the beacon with Cassian",
+     "who": "OLD CASSIAN",
+     "to": "sp-fire-spire",
+     "id": "SEM04C",
+     "open": [],
+     "close": [
+      "SEM04_004",
+      "SEM04_005"
+     ],
+     "stage": "lava_camp"
+    }
+   ]
+  },
+  {
+   "id": "EM05",
+   "title": "Lava Fisher",
+   "category": "character",
+   "giver": "NAYA",
+   "region": "Obsidian Reach",
+   "world": "ember",
+   "after": "56",
+   "beat": "A girl fishes the lava flows and keeps pulling out things that shouldn't be there",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Fishing for Glass",
+     "location": "EXT. LAVA DOCKS — THE PIER",
+     "label": "Meet Naya on the pier",
+     "who": "NAYA",
+     "start": "seaport:ember",
+     "id": "SEM05A",
+     "open": [
+      "SEM05_001"
+     ],
+     "close": [
+      "SEM05_002"
+     ],
+     "stage": "lava_camp"
+    },
+    {
+     "kind": "trace",
+     "title": "The Waving Hand",
+     "location": "EXT. LAVA DOCKS — THE OUTFALL",
+     "label": "Follow the glass hand",
+     "id": "SEM05B",
+     "open": [
+      "SEM05_003"
+     ],
+     "close": [],
+     "stage": "lava_camp"
+    },
+    {
+     "kind": "talk",
+     "title": "A Glass Friend",
+     "location": "EXT. LAVA DOCKS — THE PIER",
+     "label": "Bring the figure to Naya",
+     "who": "NAYA",
+     "to": "seaport:ember",
+     "id": "SEM05C",
+     "open": [],
+     "close": [
+      "SEM05_004",
+      "SEM05_005"
+     ],
+     "stage": "lava_camp"
+    }
+   ]
+  },
+  {
+   "id": "EM06",
+   "title": "Foundry Rivals",
+   "category": "faction",
+   "giver": "FOREMAN GRAUN",
+   "region": "Obsidian Reach",
+   "world": "ember",
+   "after": "55",
+   "beat": "Two foundries fight over the last good coal seam",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Disputed Seam",
+     "location": "EXT. ASH OUTPOST — THE FOUNDRY ROW",
+     "label": "Meet Foreman Graun",
+     "who": "FOREMAN GRAUN",
+     "start": "sp-ash-outpost",
+     "id": "SEM06A",
+     "open": [
+      "SEM06_001"
+     ],
+     "close": [
+      "SEM06_002"
+     ],
+     "stage": "lava_camp"
+    },
+    {
+     "kind": "reach",
+     "title": "The Survey Line",
+     "location": "INT. THE LAVA CAVERNS — THE SEAM",
+     "label": "Survey the seam",
+     "id": "SEM06B",
+     "open": [
+      "SEM06_003"
+     ],
+     "close": [],
+     "stage": "lava_camp"
+    },
+    {
+     "kind": "kills",
+     "title": "Both Sides Armed",
+     "location": "INT. THE LAVA CAVERNS — THE SEAM",
+     "label": "Break up the standoff",
+     "amount": 6,
+     "id": "SEM06C",
+     "open": [
+      "SEM06_004"
+     ],
+     "close": [
+      "SEM06_005"
+     ],
+     "stage": "lava_camp"
+    }
+   ]
+  },
+  {
+   "id": "EM07",
+   "title": "Blacksite Clearing",
+   "category": "faction",
+   "giver": "COLONEL ADRIAN WEST",
+   "region": "Obsidian Reach",
+   "world": "ember",
+   "after": "56",
+   "beat": "The army needs a small team to clear a Dominion blacksite without being seen",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Quiet Job",
+     "location": "EXT. ASH OUTPOST — THE COMMAND TENT",
+     "label": "Meet Colonel West",
+     "who": "COLONEL ADRIAN WEST",
+     "start": "sp-ash-outpost",
+     "id": "SEM07A",
+     "open": [
+      "SEM07_001"
+     ],
+     "close": [
+      "SEM07_002"
+     ],
+     "stage": "lava_camp"
+    },
+    {
+     "kind": "reach",
+     "title": "The Blacksite",
+     "location": "EXT. OBSIDIAN RIDGE — THE BLACKSITE FENCE",
+     "label": "Reach the fence",
+     "id": "SEM07B",
+     "open": [
+      "SEM07_003"
+     ],
+     "close": [],
+     "stage": "lava_camp"
+    },
+    {
+     "kind": "hack",
+     "title": "The Data Core",
+     "location": "INT. THE BLACKSITE — THE SERVER ROOM",
+     "label": "Pull the data core",
+     "id": "SEM07C",
+     "open": [
+      "SEM07_004"
+     ],
+     "close": [
+      "SEM07_005"
+     ],
+     "stage": "lava_camp"
+    }
+   ]
+  },
+  {
+   "id": "EM08",
+   "title": "The Garrison Choir",
+   "category": "faction",
+   "giver": "SERGEANT LENA ORTEGA",
+   "region": "Obsidian Reach",
+   "world": "ember",
+   "after": "28",
+   "beat": "A garrison's soldiers want to hold a concert before they ship out",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Songs Before the Storm",
+     "location": "EXT. ASH OUTPOST — THE PARADE GROUND",
+     "label": "Talk to Sergeant Ortega",
+     "who": "SERGEANT LENA ORTEGA",
+     "start": "sp-ash-outpost",
+     "id": "SEM08A",
+     "open": [
+      "SEM08_001"
+     ],
+     "close": [
+      "SEM08_002"
+     ],
+     "stage": "lava_camp"
+    },
+    {
+     "kind": "kills",
+     "title": "Clear the Floor",
+     "location": "EXT. THE ANCIENT FORGE — THE FLOOR",
+     "label": "Clear whatever's squatting in the forge",
+     "amount": 6,
+     "id": "SEM08B",
+     "open": [
+      "SEM08_003"
+     ],
+     "close": [],
+     "stage": "lava_camp"
+    },
+    {
+     "kind": "survive",
+     "title": "The Concert",
+     "location": "EXT. THE ANCIENT FORGE — THE FLOOR",
+     "label": "Guard the concert",
+     "amount": 40,
+     "id": "SEM08C",
+     "open": [
+      "SEM08_004"
+     ],
+     "close": [
+      "SEM08_005"
+     ],
+     "stage": "lava_camp"
+    }
+   ]
+  },
+  {
+   "id": "EM09",
+   "title": "Magma Surge",
+   "category": "event",
+   "giver": "RADIO — LAVA DOCKS",
+   "region": "Obsidian Reach",
+   "world": "ember",
+   "after": "28",
+   "beat": "The docks' lava channel rises faster than it should",
+   "chapters": [
+    {
+     "kind": "cutscene",
+     "title": "The Channel Rises",
+     "location": "EXT. LAVA DOCKS — THE CHANNEL",
+     "label": "Reach the docks",
+     "start": "seaport:ember",
+     "id": "SEM09A",
+     "open": [
+      "SEM09_001",
+      "SEM09_002"
+     ],
+     "close": [],
+     "stage": "lava_camp"
+    },
+    {
+     "kind": "survive",
+     "title": "Move the Barges",
+     "location": "EXT. LAVA DOCKS — THE CHANNEL",
+     "label": "Move the barges clear",
+     "amount": 40,
+     "id": "SEM09B",
+     "open": [
+      "SEM09_003"
+     ],
+     "close": [
+      "SEM09_004"
+     ],
+     "stage": "lava_camp"
+    }
+   ]
+  },
+  {
+   "id": "EM10",
+   "title": "Ash Fall",
+   "category": "event",
+   "giver": "RADIO — ASH OUTPOST",
+   "region": "Obsidian Reach",
+   "world": "ember",
+   "after": "55",
+   "beat": "A black snow of ash falls for a day and the whole Reach goes still",
+   "chapters": [
+    {
+     "kind": "cutscene",
+     "title": "A Day of Dark Snow",
+     "location": "EXT. ASH OUTPOST — THE YARD",
+     "label": "Watch the ash arrive",
+     "start": "sp-ash-outpost",
+     "id": "SEM10A",
+     "open": [
+      "SEM10_001",
+      "SEM10_002"
+     ],
+     "close": [],
+     "stage": "lava_camp"
+    },
+    {
+     "kind": "kills",
+     "title": "Ash Walkers",
+     "location": "EXT. ASH OUTPOST — THE YARD",
+     "label": "Fight off the ash walkers",
+     "amount": 7,
+     "id": "SEM10B",
+     "open": [
+      "SEM10_003"
+     ],
+     "close": [
+      "SEM10_004"
+     ],
+     "stage": "lava_camp"
+    }
+   ]
+  },
+  {
+   "id": "EM11",
+   "title": "Forge Night",
+   "category": "event",
+   "giver": "SMITH KALEB",
+   "region": "Obsidian Reach",
+   "world": "ember",
+   "after": "56",
+   "beat": "Once a year the Ancient Forge lights itself and everyone brings a blade",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Bring a Blade",
+     "location": "EXT. THE ANCIENT FORGE — THE ANVIL",
+     "label": "Join Smith Kaleb",
+     "who": "SMITH KALEB",
+     "start": "sp-ancient-forge",
+     "id": "SEM11A",
+     "open": [
+      "SEM11_001"
+     ],
+     "close": [
+      "SEM11_002"
+     ],
+     "stage": "lava_camp"
+    },
+    {
+     "kind": "survive",
+     "title": "A Thousand Blades",
+     "location": "EXT. THE ANCIENT FORGE",
+     "label": "Keep order through the night",
+     "amount": 40,
+     "id": "SEM11B",
+     "open": [
+      "SEM11_003"
+     ],
+     "close": [
+      "SEM11_004"
+     ],
+     "stage": "lava_camp"
+    }
+   ]
+  },
+  {
+   "id": "EM12",
+   "title": "The Spire Burns Blue",
+   "category": "event",
+   "giver": "OLD CASSIAN",
+   "region": "Obsidian Reach",
+   "world": "ember",
+   "after": "56",
+   "beat": "The Fire Spire flares blue and the whole mountain hums",
+   "chapters": [
+    {
+     "kind": "reach",
+     "title": "A Blue Fire",
+     "location": "EXT. THE FIRE SPIRE — THE FOOT",
+     "label": "Reach the Spire",
+     "start": "sp-fire-spire",
+     "id": "SEM12A",
+     "open": [
+      "SEM12_001",
+      "SEM12_002"
+     ],
+     "close": [],
+     "stage": "lava_camp"
+    },
+    {
+     "kind": "survive",
+     "title": "The Fire Answers",
+     "location": "EXT. THE FIRE SPIRE — THE SUMMIT",
+     "label": "Hold the summit until the flare passes",
+     "amount": 40,
+     "id": "SEM12B",
+     "open": [
+      "SEM12_003"
+     ],
+     "close": [
+      "SEM12_004"
+     ],
+     "stage": "lava_camp"
+    }
+   ]
+  },
+  {
+   "id": "SO01",
+   "title": "Water for the Dune Gate",
+   "category": "character",
+   "giver": "WELL-MASTER YUSRA",
+   "region": "Solara Desert",
+   "world": "solara",
+   "after": "14",
+   "beat": "The Dune Gate well is dry and the well-master won't leave it",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Dry Well",
+     "location": "EXT. DUNE GATE OUTPOST — THE WELL",
+     "label": "Talk to Well-Master Yusra",
+     "who": "WELL-MASTER YUSRA",
+     "start": "solara-dunegate",
+     "id": "SSO01A",
+     "open": [
+      "SSO01_001"
+     ],
+     "close": [
+      "SSO01_002"
+     ],
+     "stage": "desert_camp"
+    },
+    {
+     "kind": "reach",
+     "title": "Down the Shaft",
+     "location": "INT. THE DUNE GATE WELL — THE SHAFT",
+     "label": "Descend the well",
+     "id": "SSO01B",
+     "open": [
+      "SSO01_003"
+     ],
+     "close": [],
+     "stage": "desert_camp"
+    },
+    {
+     "kind": "kills",
+     "title": "The Plug",
+     "location": "INT. THE DUNE GATE WELL — THE BOTTOM",
+     "label": "Clear what's blocking the spring",
+     "amount": 5,
+     "id": "SSO01C",
+     "open": [
+      "SSO01_004"
+     ],
+     "close": [
+      "SSO01_005"
+     ],
+     "stage": "desert_camp"
+    }
+   ]
+  },
+  {
+   "id": "SO02",
+   "title": "The Ribcage Guide",
+   "category": "character",
+   "giver": "GUIDE SAMIRA",
+   "region": "Solara Desert",
+   "world": "solara",
+   "after": "14",
+   "beat": "A desert guide takes tourists through the Ribcage and one never comes back",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Tourist Short",
+     "location": "EXT. THE RIBCAGE — THE TRAILHEAD",
+     "label": "Meet Guide Samira",
+     "who": "GUIDE SAMIRA",
+     "start": "ribcage",
+     "id": "SSO02A",
+     "open": [
+      "SSO02_001"
+     ],
+     "close": [
+      "SSO02_002"
+     ],
+     "stage": "desert_camp"
+    },
+    {
+     "kind": "trace",
+     "title": "A City Shoe in the Sand",
+     "location": "EXT. THE RIBCAGE — THE WINDWORN HALLS",
+     "label": "Find the missing tourist",
+     "id": "SSO02B",
+     "open": [
+      "SSO02_003"
+     ],
+     "close": [],
+     "stage": "desert_camp"
+    },
+    {
+     "kind": "kills",
+     "title": "Dune Wolves",
+     "location": "EXT. THE RIBCAGE — THE INNER COURT",
+     "label": "Rescue the banker",
+     "amount": 5,
+     "id": "SSO02C",
+     "open": [
+      "SSO02_004"
+     ],
+     "close": [
+      "SSO02_005"
+     ],
+     "stage": "desert_camp"
+    }
+   ]
+  },
+  {
+   "id": "SO03",
+   "title": "The Sun Singer",
+   "category": "character",
+   "giver": "ILEANA",
+   "region": "Solara Desert",
+   "world": "solara",
+   "after": "15",
+   "beat": "A woman sings to the Sun Colonnade at dawn and the stones sing back",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Stone Choir",
+     "location": "EXT. THE SUN COLONNADE — THE STEPS",
+     "label": "Meet Ileana at the Colonnade",
+     "who": "ILEANA",
+     "start": "colonnade",
+     "id": "SSO03A",
+     "open": [
+      "SSO03_001"
+     ],
+     "close": [
+      "SSO03_002"
+     ],
+     "stage": "desert_camp"
+    },
+    {
+     "kind": "hack",
+     "title": "Re-tune the Columns",
+     "location": "EXT. THE SUN COLONNADE — THE CAPITALS",
+     "label": "Re-tune the crystal at the top of the columns",
+     "id": "SSO03B",
+     "open": [
+      "SSO03_003"
+     ],
+     "close": [],
+     "stage": "desert_camp"
+    },
+    {
+     "kind": "talk",
+     "title": "Dawn",
+     "location": "EXT. THE SUN COLONNADE — THE STEPS",
+     "label": "Listen at dawn",
+     "who": "ILEANA",
+     "to": "colonnade",
+     "id": "SSO03C",
+     "open": [],
+     "close": [
+      "SSO03_004"
+     ],
+     "stage": "desert_camp"
+    }
+   ]
+  },
+  {
+   "id": "SO04",
+   "title": "Garage Hands",
+   "category": "character",
+   "giver": "MECHANIC TARIK",
+   "region": "Solara Desert",
+   "world": "solara",
+   "after": "16",
+   "beat": "A convoy mechanic loses his tools and can't repair the one truck that matters",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "No Wrench",
+     "location": "INT. THE CONVOY WORKSHOP",
+     "label": "Meet Mechanic Tarik",
+     "who": "MECHANIC TARIK",
+     "start": "solara-garage",
+     "id": "SSO04A",
+     "open": [
+      "SSO04_001"
+     ],
+     "close": [
+      "SSO04_002"
+     ],
+     "stage": "desert_camp"
+    },
+    {
+     "kind": "trace",
+     "title": "Market Rumours",
+     "location": "EXT. THE DUNE PORT — THE MARKET",
+     "label": "Find the stall that sells wrenches",
+     "id": "SSO04B",
+     "open": [
+      "SSO04_003"
+     ],
+     "close": [],
+     "stage": "desert_camp"
+    },
+    {
+     "kind": "kills",
+     "title": "Take It Back",
+     "location": "EXT. THE DUNE PORT — THE BACK ALLEY",
+     "label": "Take the toolbox back",
+     "amount": 5,
+     "id": "SSO04C",
+     "open": [
+      "SSO04_004"
+     ],
+     "close": [
+      "SSO04_005"
+     ],
+     "stage": "desert_camp"
+    }
+   ]
+  },
+  {
+   "id": "SO05",
+   "title": "Solar Array Alpha",
+   "category": "character",
+   "giver": "TECH RIVKA",
+   "region": "Solara Desert",
+   "world": "solara",
+   "after": "57",
+   "beat": "A technician's panels turn at night, facing a sun nobody sees",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Panels at Midnight",
+     "location": "EXT. SOLAR ARRAY ALPHA",
+     "label": "Meet Tech Rivka",
+     "who": "TECH RIVKA",
+     "start": "solar-array",
+     "id": "SSO05A",
+     "open": [
+      "SSO05_001"
+     ],
+     "close": [
+      "SSO05_002"
+     ],
+     "stage": "desert_camp"
+    },
+    {
+     "kind": "trace",
+     "title": "What the Panels See",
+     "location": "EXT. SOLAR ARRAY ALPHA — THE EAST ROW",
+     "label": "Follow the line of the panels",
+     "id": "SSO05B",
+     "open": [
+      "SSO05_003"
+     ],
+     "close": [],
+     "stage": "desert_camp"
+    },
+    {
+     "kind": "talk",
+     "title": "A Second Sun",
+     "location": "EXT. SOLAR ARRAY ALPHA",
+     "label": "Tell Rivka what you saw",
+     "who": "TECH RIVKA",
+     "to": "solar-array",
+     "id": "SSO05C",
+     "open": [],
+     "close": [
+      "SSO05_004",
+      "SSO05_005"
+     ],
+     "stage": "desert_camp"
+    }
+   ]
+  },
+  {
+   "id": "SO06",
+   "title": "Caravan Law",
+   "category": "faction",
+   "giver": "CARAVAN-MASTER HADI",
+   "region": "Solara Desert",
+   "world": "solara",
+   "after": "15",
+   "beat": "A caravan master wants the old road rules re-learned by a new generation of drivers",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "The Old Rules",
+     "location": "EXT. DUNE GATE OUTPOST — THE CARAVAN YARD",
+     "label": "Visit Caravan-Master Hadi",
+     "who": "CARAVAN-MASTER HADI",
+     "start": "solara-dunegate",
+     "id": "SSO06A",
+     "open": [
+      "SSO06_001"
+     ],
+     "close": [
+      "SSO06_002"
+     ],
+     "stage": "desert_camp"
+    },
+    {
+     "kind": "drive",
+     "title": "Out on the Sand",
+     "location": "EXT. THE GLASS FLATS",
+     "label": "Lead the apprentices across the dunes",
+     "to": "quicksand-basin",
+     "id": "SSO06B",
+     "open": [
+      "SSO06_003"
+     ],
+     "close": [],
+     "stage": "desert_camp"
+    },
+    {
+     "kind": "survive",
+     "title": "A Stranded Truck",
+     "location": "EXT. THE QUICKSAND BASIN",
+     "label": "Help the stranded truck",
+     "amount": 40,
+     "id": "SSO06C",
+     "open": [
+      "SSO06_004"
+     ],
+     "close": [
+      "SSO06_005"
+     ],
+     "stage": "desert_camp"
+    }
+   ]
+  },
+  {
+   "id": "SO07",
+   "title": "Arcology Claims",
+   "category": "faction",
+   "giver": "SURVEYOR TOLLIVER",
+   "region": "Solara Desert",
+   "world": "solara",
+   "after": "57",
+   "beat": "Three factions each demand the sunken arcology's first salvage rights",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Race to the Vaults",
+     "location": "EXT. THE SUNKEN ARCOLOGY — THE RIM",
+     "label": "Talk to Surveyor Tolliver",
+     "who": "SURVEYOR TOLLIVER",
+     "start": "sunken-arcology",
+     "id": "SSO07A",
+     "open": [
+      "SSO07_001"
+     ],
+     "close": [
+      "SSO07_002"
+     ],
+     "stage": "desert_camp"
+    },
+    {
+     "kind": "drive",
+     "title": "Race to the Vault",
+     "location": "EXT. THE SUNKEN ARCOLOGY — THE DUNES",
+     "label": "Race to the Vault door",
+     "to": "sunken-arcology",
+     "id": "SSO07B",
+     "open": [
+      "SSO07_003"
+     ],
+     "close": [],
+     "stage": "desert_camp"
+    },
+    {
+     "kind": "kills",
+     "title": "Door Guards",
+     "location": "EXT. THE SUNKEN ARCOLOGY — THE VAULT DOOR",
+     "label": "Hold the door",
+     "amount": 6,
+     "id": "SSO07C",
+     "open": [
+      "SSO07_004"
+     ],
+     "close": [
+      "SSO07_005"
+     ],
+     "stage": "desert_camp"
+    }
+   ]
+  },
+  {
+   "id": "SO08",
+   "title": "Refraction Run",
+   "category": "faction",
+   "giver": "COURIER LEILA",
+   "region": "Solara Desert",
+   "world": "solara",
+   "after": "57",
+   "beat": "A courier crew must carry a crystal across the Refraction City's shifting streets",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Fragile",
+     "location": "EXT. REFRACTION CITY — THE CRYSTAL GATE",
+     "label": "Meet Courier Leila",
+     "who": "COURIER LEILA",
+     "start": "cb-refraction-city",
+     "id": "SSO08A",
+     "open": [
+      "SSO08_001"
+     ],
+     "close": [
+      "SSO08_002"
+     ],
+     "stage": "desert_camp"
+    },
+    {
+     "kind": "drive",
+     "title": "Smooth Hands",
+     "location": "EXT. REFRACTION CITY — THE MAIN STREET",
+     "label": "Drive the crystal through the city",
+     "to": "cb-crystal-spire",
+     "id": "SSO08B",
+     "open": [
+      "SSO08_003"
+     ],
+     "close": [],
+     "stage": "desert_camp"
+    },
+    {
+     "kind": "survive",
+     "title": "Don't Let It Sing",
+     "location": "EXT. THE CRYSTAL SPIRE",
+     "label": "Hold at the Spire until it settles",
+     "amount": 35,
+     "id": "SSO08C",
+     "open": [
+      "SSO08_004"
+     ],
+     "close": [
+      "SSO08_005"
+     ],
+     "stage": "desert_camp"
+    }
+   ]
+  },
+  {
+   "id": "SO09",
+   "title": "Sandstorm Season",
+   "category": "event",
+   "giver": "RADIO — SOLARA",
+   "region": "Solara Desert",
+   "world": "solara",
+   "after": "14",
+   "beat": "The first sandstorm of the year arrives with something in it",
+   "chapters": [
+    {
+     "kind": "cutscene",
+     "title": "A Wall of Orange",
+     "location": "EXT. DUNE GATE OUTPOST",
+     "label": "Watch it arrive",
+     "start": "solara-dunegate",
+     "id": "SSO09A",
+     "open": [
+      "SSO09_001",
+      "SSO09_002"
+     ],
+     "close": [],
+     "stage": "desert_camp"
+    },
+    {
+     "kind": "survive",
+     "title": "Shelter In Place",
+     "location": "EXT. DUNE GATE OUTPOST",
+     "label": "Hold the shelter doors",
+     "amount": 45,
+     "id": "SSO09B",
+     "open": [
+      "SSO09_003"
+     ],
+     "close": [
+      "SSO09_004"
+     ],
+     "stage": "desert_camp"
+    }
+   ]
+  },
+  {
+   "id": "SO10",
+   "title": "Mirage City",
+   "category": "event",
+   "giver": "RANGER YASIR",
+   "region": "Solara Desert",
+   "world": "solara",
+   "after": "16",
+   "beat": "A shimmering city appears in the dunes and half the garrison walks into it",
+   "chapters": [
+    {
+     "kind": "cutscene",
+     "title": "A City on the Horizon",
+     "location": "EXT. THE GLASS FLATS",
+     "label": "Reach the flats",
+     "start": "solara-dunegate",
+     "id": "SSO10A",
+     "open": [
+      "SSO10_001",
+      "SSO10_002"
+     ],
+     "close": [],
+     "stage": "desert_camp"
+    },
+    {
+     "kind": "kills",
+     "title": "Into the Mirage",
+     "location": "EXT. THE MIRAGE CITY",
+     "label": "Pull the garrison out",
+     "amount": 7,
+     "id": "SSO10B",
+     "open": [
+      "SSO10_003"
+     ],
+     "close": [
+      "SSO10_004"
+     ],
+     "stage": "desert_camp"
+    }
+   ]
+  },
+  {
+   "id": "SO11",
+   "title": "The Quicksand Rescue",
+   "category": "event",
+   "giver": "RANGER YASIR",
+   "region": "Solara Desert",
+   "world": "solara",
+   "after": "57",
+   "beat": "A whole pilgrim column sinks into the Moving Quicksand Basin",
+   "chapters": [
+    {
+     "kind": "cutscene",
+     "title": "Sinking",
+     "location": "EXT. THE QUICKSAND BASIN",
+     "label": "Reach the basin",
+     "start": "quicksand-basin",
+     "id": "SSO11A",
+     "open": [
+      "SSO11_001",
+      "SSO11_002"
+     ],
+     "close": [],
+     "stage": "desert_camp"
+    },
+    {
+     "kind": "survive",
+     "title": "Ropes and Planks",
+     "location": "EXT. THE QUICKSAND BASIN",
+     "label": "Hold the line while they are pulled out",
+     "amount": 40,
+     "id": "SSO11B",
+     "open": [
+      "SSO11_003"
+     ],
+     "close": [
+      "SSO11_004"
+     ],
+     "stage": "desert_camp"
+    }
+   ]
+  },
+  {
+   "id": "SO12",
+   "title": "Sun Festival",
+   "category": "event",
+   "giver": "ILEANA",
+   "region": "Solara Desert",
+   "world": "solara",
+   "after": "57",
+   "beat": "The Sun Colonnade's annual festival needs a safe night",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Festival Eve",
+     "location": "EXT. THE SUN COLONNADE — THE STEPS",
+     "label": "Join Ileana at the Colonnade",
+     "who": "ILEANA",
+     "start": "colonnade",
+     "id": "SSO12A",
+     "open": [
+      "SSO12_001"
+     ],
+     "close": [
+      "SSO12_002"
+     ],
+     "stage": "desert_camp"
+    },
+    {
+     "kind": "survive",
+     "title": "A Thousand Lanterns",
+     "location": "EXT. THE SUN COLONNADE",
+     "label": "Keep the festival safe until dawn",
+     "amount": 45,
+     "id": "SSO12B",
+     "open": [
+      "SSO12_003"
+     ],
+     "close": [
+      "SSO12_004"
+     ],
+     "stage": "desert_camp"
+    }
+   ]
+  },
+  {
+   "id": "FV01",
+   "title": "Station Cook's Secret",
+   "category": "character",
+   "giver": "COOK BENEDIKT",
+   "region": "Frostveil",
+   "world": "frostveil",
+   "after": "13",
+   "beat": "The station cook hides a pantry of real fruit in a place of ice",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Lemon",
+     "location": "INT. FROSTVEIL STATION — THE GALLEY",
+     "label": "Meet Cook Benedikt",
+     "who": "COOK BENEDIKT",
+     "start": "fv-station",
+     "id": "SFV01A",
+     "open": [
+      "SFV01_001"
+     ],
+     "close": [
+      "SFV01_002"
+     ],
+     "stage": "snow_camp"
+    },
+    {
+     "kind": "reach",
+     "title": "The Glacier Cave",
+     "location": "INT. THE GLACIER CAVE",
+     "label": "Reach the cave",
+     "id": "SFV01B",
+     "open": [
+      "SFV01_003"
+     ],
+     "close": [],
+     "stage": "snow_camp"
+    },
+    {
+     "kind": "kills",
+     "title": "Ice Gnawers",
+     "location": "INT. THE GLACIER CAVE — THE CACHE",
+     "label": "Clear whatever has gnawed the cache",
+     "amount": 6,
+     "id": "SFV01C",
+     "open": [
+      "SFV01_004"
+     ],
+     "close": [
+      "SFV01_005"
+     ],
+     "stage": "snow_camp"
+    }
+   ]
+  },
+  {
+   "id": "FV02",
+   "title": "Nomad Names",
+   "category": "character",
+   "giver": "ELDER ISARA",
+   "region": "Frostveil",
+   "world": "frostveil",
+   "after": "13",
+   "beat": "A nomad elder wants her people's names carved before the ice takes them",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Wall of Names",
+     "location": "EXT. THE NOMAD CAMP — THE ELDER'S TENT",
+     "label": "Visit Elder Isara",
+     "who": "ELDER ISARA",
+     "start": "fv-camp",
+     "id": "SFV02A",
+     "open": [
+      "SFV02_001"
+     ],
+     "close": [
+      "SFV02_002"
+     ],
+     "stage": "snow_camp"
+    },
+    {
+     "kind": "reach",
+     "title": "The Black Spine",
+     "location": "EXT. THE BLACK SPINE",
+     "label": "Escort the carvers",
+     "id": "SFV02B",
+     "open": [
+      "SFV02_003"
+     ],
+     "close": [],
+     "stage": "snow_camp"
+    },
+    {
+     "kind": "survive",
+     "title": "Carve",
+     "location": "EXT. THE BLACK SPINE",
+     "label": "Guard the carvers",
+     "amount": 40,
+     "id": "SFV02C",
+     "open": [
+      "SFV02_004"
+     ],
+     "close": [
+      "SFV02_005"
+     ],
+     "stage": "snow_camp"
+    }
+   ]
+  },
+  {
+   "id": "FV03",
+   "title": "Relay Ghost",
+   "category": "character",
+   "giver": "TECH SIGRID",
+   "region": "Frostveil",
+   "world": "frostveil",
+   "after": "27",
+   "beat": "A relay technician hears her late brother on the buried relay",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Voice on the Line",
+     "location": "INT. FROSTVEIL STATION — THE RADIO ROOM",
+     "label": "Meet Tech Sigrid",
+     "who": "TECH SIGRID",
+     "start": "fv-station",
+     "id": "SFV03A",
+     "open": [
+      "SFV03_001"
+     ],
+     "close": [
+      "SFV03_002"
+     ],
+     "stage": "snow_camp"
+    },
+    {
+     "kind": "reach",
+     "title": "The Buried Relay",
+     "location": "EXT. THE BURIED RELAY",
+     "label": "Dig to the relay",
+     "id": "SFV03B",
+     "open": [
+      "SFV03_003"
+     ],
+     "close": [],
+     "stage": "snow_camp"
+    },
+    {
+     "kind": "talk",
+     "title": "A Last Word",
+     "location": "EXT. THE BURIED RELAY",
+     "label": "Tell Sigrid what you heard",
+     "who": "TECH SIGRID",
+     "to": "fv-relay",
+     "id": "SFV03C",
+     "open": [],
+     "close": [
+      "SFV03_004",
+      "SFV03_005"
+     ],
+     "stage": "snow_camp"
+    }
+   ]
+  },
+  {
+   "id": "FV04",
+   "title": "The Sled Dog",
+   "category": "character",
+   "giver": "MIKKEL",
+   "region": "Frostveil",
+   "world": "frostveil",
+   "after": "27",
+   "beat": "A boy's sled dog goes missing in the crevasse fields",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Gone Past the Flags",
+     "location": "EXT. THE NOMAD CAMP — THE DOG LINES",
+     "label": "Meet Mikkel in the dog lines",
+     "who": "MIKKEL",
+     "start": "fv-camp",
+     "id": "SFV04A",
+     "open": [
+      "SFV04_001"
+     ],
+     "close": [
+      "SFV04_002"
+     ],
+     "stage": "snow_camp"
+    },
+    {
+     "kind": "trace",
+     "title": "Paw Prints on Blue Ice",
+     "location": "EXT. THE CREVASSE FIELDS",
+     "label": "Follow the paw prints",
+     "id": "SFV04B",
+     "open": [
+      "SFV04_003"
+     ],
+     "close": [],
+     "stage": "snow_camp"
+    },
+    {
+     "kind": "kills",
+     "title": "Aska Found",
+     "location": "EXT. THE CREVASSE FIELDS — THE LEDGE",
+     "label": "Clear the ledge",
+     "amount": 5,
+     "id": "SFV04C",
+     "open": [
+      "SFV04_004"
+     ],
+     "close": [
+      "SFV04_005",
+      "SFV04_006"
+     ],
+     "stage": "snow_camp"
+    }
+   ]
+  },
+  {
+   "id": "FV05",
+   "title": "Shelf Surveyor",
+   "category": "character",
+   "giver": "DR. AMARA FJELL",
+   "region": "Frostveil",
+   "world": "frostveil",
+   "after": "31",
+   "beat": "A surveyor measures the Ice Shelf and finds it has moved overnight",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Mile in a Night",
+     "location": "EXT. THE ICE SHELF — THE SURVEY MARKER",
+     "label": "Meet Dr. Fjell",
+     "who": "DR. AMARA FJELL",
+     "start": "fv-shelf",
+     "id": "SFV05A",
+     "open": [
+      "SFV05_001"
+     ],
+     "close": [
+      "SFV05_002"
+     ],
+     "stage": "snow_camp"
+    },
+    {
+     "kind": "survive",
+     "title": "Setting Markers",
+     "location": "EXT. THE ICE SHELF",
+     "label": "Guard the survey while markers are set",
+     "amount": 40,
+     "id": "SFV05B",
+     "open": [
+      "SFV05_003"
+     ],
+     "close": [
+      "SFV05_004"
+     ],
+     "stage": "snow_camp"
+    }
+   ]
+  },
+  {
+   "id": "FV06",
+   "title": "Ranger's Rations",
+   "category": "faction",
+   "giver": "RANGER ULLA",
+   "region": "Frostveil",
+   "world": "frostveil",
+   "after": "31",
+   "beat": "A ranger post is running out of food and the supply sled is lost",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Sled Gone Missing",
+     "location": "EXT. FROSTVEIL STATION — THE RANGER POST",
+     "label": "Talk to Ranger Ulla",
+     "who": "RANGER ULLA",
+     "start": "fv-station",
+     "id": "SFV06A",
+     "open": [
+      "SFV06_001"
+     ],
+     "close": [
+      "SFV06_002"
+     ],
+     "stage": "snow_camp"
+    },
+    {
+     "kind": "drive",
+     "title": "Along the Shelf Road",
+     "location": "EXT. THE SHELF ROAD",
+     "label": "Drive along the shelf road",
+     "to": "fv-shelf",
+     "id": "SFV06B",
+     "open": [
+      "SFV06_003"
+     ],
+     "close": [],
+     "stage": "snow_camp"
+    },
+    {
+     "kind": "kills",
+     "title": "The Sled Thieves",
+     "location": "EXT. THE ICE SHELF — THE SLED",
+     "label": "Recover the sled",
+     "amount": 6,
+     "id": "SFV06C",
+     "open": [
+      "SFV06_004"
+     ],
+     "close": [
+      "SFV06_005"
+     ],
+     "stage": "snow_camp"
+    }
+   ]
+  },
+  {
+   "id": "FV07",
+   "title": "The Quiet Observers",
+   "category": "faction",
+   "giver": "OBSERVER TEIJO",
+   "region": "Frostveil",
+   "world": "frostveil",
+   "after": "31",
+   "beat": "The silent observatory crew want company for one night of listening",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Listening Post",
+     "location": "INT. FROSTVEIL STATION — THE OBSERVATORY",
+     "label": "Join Observer Teijo",
+     "who": "OBSERVER TEIJO",
+     "start": "fv-station",
+     "id": "SFV07A",
+     "open": [
+      "SFV07_001"
+     ],
+     "close": [
+      "SFV07_002"
+     ],
+     "stage": "snow_camp"
+    },
+    {
+     "kind": "survive",
+     "title": "Don't Answer",
+     "location": "INT. FROSTVEIL STATION — THE OBSERVATORY",
+     "label": "Keep the watch until dawn",
+     "amount": 45,
+     "id": "SFV07B",
+     "open": [
+      "SFV07_003"
+     ],
+     "close": [
+      "SFV07_004"
+     ],
+     "stage": "snow_camp"
+    }
+   ]
+  },
+  {
+   "id": "FV08",
+   "title": "Guides' Guild",
+   "category": "faction",
+   "giver": "GUILD-MASTER ODDNY",
+   "region": "Frostveil",
+   "world": "frostveil",
+   "after": "46",
+   "beat": "The guides' guild needs a path through the crevasse fields marked before the thaw",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Safe Line",
+     "location": "EXT. THE NOMAD CAMP — THE GUIDES' TENT",
+     "label": "Meet Guild-Master Oddny",
+     "who": "GUILD-MASTER ODDNY",
+     "start": "fv-camp",
+     "id": "SFV08A",
+     "open": [
+      "SFV08_001"
+     ],
+     "close": [
+      "SFV08_002"
+     ],
+     "stage": "snow_camp"
+    },
+    {
+     "kind": "reach",
+     "title": "The Line",
+     "location": "EXT. THE CREVASSE FIELDS",
+     "label": "Walk the safe line",
+     "id": "SFV08B",
+     "open": [
+      "SFV08_003"
+     ],
+     "close": [],
+     "stage": "snow_camp"
+    },
+    {
+     "kind": "kills",
+     "title": "Ice Stalkers",
+     "location": "EXT. THE CREVASSE FIELDS — THE FAR EDGE",
+     "label": "Clear the stalkers",
+     "amount": 6,
+     "id": "SFV08C",
+     "open": [
+      "SFV08_004"
+     ],
+     "close": [
+      "SFV08_005"
+     ],
+     "stage": "snow_camp"
+    }
+   ]
+  },
+  {
+   "id": "FV09",
+   "title": "Whiteout",
+   "category": "event",
+   "giver": "RADIO — FROSTVEIL STATION",
+   "region": "Frostveil",
+   "world": "frostveil",
+   "after": "13",
+   "beat": "A whiteout cuts the station off from the nomad camp",
+   "chapters": [
+    {
+     "kind": "cutscene",
+     "title": "The World Goes White",
+     "location": "EXT. FROSTVEIL STATION",
+     "label": "Watch the whiteout arrive",
+     "start": "fv-station",
+     "id": "SFV09A",
+     "open": [
+      "SFV09_001",
+      "SFV09_002"
+     ],
+     "close": [],
+     "stage": "snow_camp"
+    },
+    {
+     "kind": "survive",
+     "title": "Guide Them In",
+     "location": "EXT. FROSTVEIL STATION — THE BEACON",
+     "label": "Keep the beacon lit while the whiteout lasts",
+     "amount": 45,
+     "id": "SFV09B",
+     "open": [
+      "SFV09_003"
+     ],
+     "close": [
+      "SFV09_004"
+     ],
+     "stage": "snow_camp"
+    }
+   ]
+  },
+  {
+   "id": "FV10",
+   "title": "Aurora Over the Spine",
+   "category": "event",
+   "giver": "ELDER ISARA",
+   "region": "Frostveil",
+   "world": "frostveil",
+   "after": "27",
+   "beat": "The aurora comes down to the Black Spine and the nomads gather to watch",
+   "chapters": [
+    {
+     "kind": "reach",
+     "title": "A Green Curtain",
+     "location": "EXT. THE BLACK SPINE",
+     "label": "Climb to the Spine",
+     "start": "fv-camp",
+     "id": "SFV10A",
+     "open": [
+      "SFV10_001",
+      "SFV10_002"
+     ],
+     "close": [],
+     "stage": "snow_camp"
+    },
+    {
+     "kind": "survive",
+     "title": "The Sky Sings",
+     "location": "EXT. THE BLACK SPINE",
+     "label": "Guard the gathering",
+     "amount": 40,
+     "id": "SFV10B",
+     "open": [
+      "SFV10_003"
+     ],
+     "close": [
+      "SFV10_004"
+     ],
+     "stage": "snow_camp"
+    }
+   ]
+  },
+  {
+   "id": "FV11",
+   "title": "Glacier Calving",
+   "category": "event",
+   "giver": "DR. AMARA FJELL",
+   "region": "Frostveil",
+   "world": "frostveil",
+   "after": "46",
+   "beat": "A glacier sheds a block the size of a city and a camp sits in its path",
+   "chapters": [
+    {
+     "kind": "cutscene",
+     "title": "A Roar in the Ice",
+     "location": "EXT. THE GLACIER CAVE — THE MOUTH",
+     "label": "Reach the camp below",
+     "start": "fv-cave",
+     "id": "SFV11A",
+     "open": [
+      "SFV11_001",
+      "SFV11_002"
+     ],
+     "close": [],
+     "stage": "snow_camp"
+    },
+    {
+     "kind": "survive",
+     "title": "Move the Camp",
+     "location": "EXT. THE GLACIER FOOT",
+     "label": "Move the camp clear",
+     "amount": 35,
+     "id": "SFV11B",
+     "open": [
+      "SFV11_003"
+     ],
+     "close": [
+      "SFV11_004"
+     ],
+     "stage": "snow_camp"
+    }
+   ]
+  },
+  {
+   "id": "FV12",
+   "title": "The Long Night's End",
+   "category": "event",
+   "giver": "COOK BENEDIKT",
+   "region": "Frostveil",
+   "world": "frostveil",
+   "after": "46",
+   "beat": "The last night of polar winter, and the station hosts the whole camp",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Midwinter Feast",
+     "location": "INT. FROSTVEIL STATION — THE GALLEY",
+     "label": "Join the feast",
+     "who": "COOK BENEDIKT",
+     "start": "fv-station",
+     "id": "SFV12A",
+     "open": [
+      "SFV12_001",
+      "SFV12_002"
+     ],
+     "close": [
+      "SFV12_003"
+     ],
+     "stage": "snow_camp"
+    },
+    {
+     "kind": "survive",
+     "title": "Dawn",
+     "location": "EXT. FROSTVEIL STATION — THE DOOR",
+     "label": "Guard the station until sunrise",
+     "amount": 45,
+     "id": "SFV12B",
+     "open": [
+      "SFV12_004"
+     ],
+     "close": [
+      "SFV12_005"
+     ],
+     "stage": "snow_camp"
+    }
+   ]
+  },
+  {
+   "id": "TH01",
+   "title": "The Palace Gardener",
+   "category": "character",
+   "giver": "GARDENER ILON",
+   "region": "Thalassia",
+   "world": "thalassia",
+   "after": "12",
+   "beat": "The palace gardener grows one flower that only blooms for the sad",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Flower for the Queen",
+     "location": "EXT. THE ROYAL PALACE — THE GARDEN",
+     "label": "Meet Gardener Ilon",
+     "who": "GARDENER ILON",
+     "start": "th-royal-palace",
+     "id": "STH01A",
+     "open": [
+      "STH01_001"
+     ],
+     "close": [
+      "STH01_002"
+     ],
+     "stage": "dome"
+    },
+    {
+     "kind": "reach",
+     "title": "The First Plant",
+     "location": "EXT. THE GARDEN DISTRICT",
+     "label": "Reach the first plant",
+     "id": "STH01B",
+     "open": [
+      "STH01_003"
+     ],
+     "close": [],
+     "stage": "dome"
+    },
+    {
+     "kind": "kills",
+     "title": "Greenhouse Pests",
+     "location": "EXT. THE GARDEN DISTRICT — THE GREENHOUSE",
+     "label": "Clear the greenhouse",
+     "amount": 6,
+     "id": "STH01C",
+     "open": [
+      "STH01_004"
+     ],
+     "close": [
+      "STH01_005"
+     ],
+     "stage": "dome"
+    }
+   ]
+  },
+  {
+   "id": "TH02",
+   "title": "Market Day Pickpocket",
+   "category": "character",
+   "giver": "STALLHOLDER RENEE",
+   "region": "Thalassia",
+   "world": "thalassia",
+   "after": "12",
+   "beat": "A stallholder's takings are stolen by a thief too quick to catch",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Four Hundred Missing",
+     "location": "EXT. THE MARKET DISTRICT — THE FISH STALLS",
+     "label": "Talk to Stallholder Renee",
+     "who": "STALLHOLDER RENEE",
+     "start": "th-market",
+     "id": "STH02A",
+     "open": [
+      "STH02_001"
+     ],
+     "close": [
+      "STH02_002"
+     ],
+     "stage": "dome"
+    },
+    {
+     "kind": "drive",
+     "title": "Chase",
+     "location": "EXT. THE MARKET DISTRICT",
+     "label": "Chase the thief through the market",
+     "to": "th-port",
+     "id": "STH02B",
+     "open": [
+      "STH02_003"
+     ],
+     "close": [],
+     "stage": "dome"
+    },
+    {
+     "kind": "talk",
+     "title": "Her Reasons",
+     "location": "EXT. NEXUS PORT — THE LOWER DOCK",
+     "label": "Speak to the thief",
+     "who": "RENEE",
+     "to": "th-market",
+     "id": "STH02C",
+     "open": [],
+     "close": [
+      "STH02_004",
+      "STH02_005"
+     ],
+     "stage": "dome"
+    }
+   ]
+  },
+  {
+   "id": "TH03",
+   "title": "Understudy",
+   "category": "character",
+   "giver": "ACTRESS CLEO",
+   "region": "Thalassia",
+   "world": "thalassia",
+   "after": "22",
+   "beat": "A star actress needs someone to cover a fight scene on opening night",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Opening Night",
+     "location": "EXT. THE ENTERTAINMENT DISTRICT — THE THEATRE",
+     "label": "Meet Actress Cleo",
+     "who": "ACTRESS CLEO",
+     "start": "th-entertainment",
+     "id": "STH03A",
+     "open": [
+      "STH03_001"
+     ],
+     "close": [
+      "STH03_002"
+     ],
+     "stage": "dome"
+    },
+    {
+     "kind": "kills",
+     "title": "Stage Combat",
+     "location": "EXT. THE ENTERTAINMENT DISTRICT — THE STAGE",
+     "label": "Perform the fight",
+     "amount": 5,
+     "id": "STH03B",
+     "open": [
+      "STH03_003"
+     ],
+     "close": [
+      "STH03_004"
+     ],
+     "stage": "dome"
+    }
+   ]
+  },
+  {
+   "id": "TH04",
+   "title": "Research Leak",
+   "category": "character",
+   "giver": "DR. HALDOR VANCE",
+   "region": "Thalassia",
+   "world": "thalassia",
+   "after": "22",
+   "beat": "A scientist fears his lab has leaked something into the aqua farms",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Strange Sample",
+     "location": "EXT. THE RESEARCH DISTRICT — THE LAB ENTRANCE",
+     "label": "Meet Dr. Vance",
+     "who": "DR. HALDOR VANCE",
+     "start": "th-research",
+     "id": "STH04A",
+     "open": [
+      "STH04_001"
+     ],
+     "close": [
+      "STH04_002"
+     ],
+     "stage": "dome"
+    },
+    {
+     "kind": "trace",
+     "title": "Contamination",
+     "location": "EXT. THE AQUA FARMS — THE TANKS",
+     "label": "Trace the culture",
+     "id": "STH04B",
+     "open": [
+      "STH04_003"
+     ],
+     "close": [],
+     "stage": "dome"
+    },
+    {
+     "kind": "kills",
+     "title": "Burn It Out",
+     "location": "EXT. THE AQUA FARMS — TANK NINE",
+     "label": "Clear the glowing growth",
+     "amount": 6,
+     "id": "STH04C",
+     "open": [
+      "STH04_004"
+     ],
+     "close": [
+      "STH04_005"
+     ],
+     "stage": "dome"
+    }
+   ]
+  },
+  {
+   "id": "TH05",
+   "title": "Arcadia After Hours",
+   "category": "character",
+   "giver": "NIGHT GUARD BUCK",
+   "region": "Thalassia",
+   "world": "thalassia",
+   "after": "32",
+   "beat": "A night guard swears the mall's mannequins rearrange themselves",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "They Move",
+     "location": "INT. ARCADIA MALL — THE ATRIUM",
+     "label": "Meet Night Guard Buck",
+     "who": "NIGHT GUARD BUCK",
+     "start": "th-arcadia",
+     "id": "STH05A",
+     "open": [
+      "STH05_001"
+     ],
+     "close": [
+      "STH05_002"
+     ],
+     "stage": "dome"
+    },
+    {
+     "kind": "survive",
+     "title": "Midnight Shift",
+     "location": "INT. ARCADIA MALL — THE ATRIUM",
+     "label": "Keep the watch till dawn",
+     "amount": 40,
+     "id": "STH05B",
+     "open": [
+      "STH05_003"
+     ],
+     "close": [
+      "STH05_004"
+     ],
+     "stage": "dome"
+    }
+   ]
+  },
+  {
+   "id": "TH06",
+   "title": "Port Authority",
+   "category": "faction",
+   "giver": "HARBOURMASTER LYRA",
+   "region": "Thalassia",
+   "world": "thalassia",
+   "after": "22",
+   "beat": "The port authority needs a quiet hand in a smuggling inspection",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Suspect Cargo",
+     "location": "EXT. NEXUS PORT — THE HARBOURMASTER'S OFFICE",
+     "label": "Meet Harbourmaster Lyra",
+     "who": "HARBOURMASTER LYRA",
+     "start": "th-port",
+     "id": "STH06A",
+     "open": [
+      "STH06_001"
+     ],
+     "close": [
+      "STH06_002"
+     ],
+     "stage": "dome"
+    },
+    {
+     "kind": "reach",
+     "title": "Pier Six",
+     "location": "EXT. NEXUS PORT — PIER SIX",
+     "label": "Reach the container",
+     "id": "STH06B",
+     "open": [
+      "STH06_003"
+     ],
+     "close": [],
+     "stage": "dome"
+    },
+    {
+     "kind": "kills",
+     "title": "Container Guards",
+     "location": "EXT. NEXUS PORT — PIER SIX",
+     "label": "Clear the guards",
+     "amount": 6,
+     "id": "STH06C",
+     "open": [
+      "STH06_004"
+     ],
+     "close": [
+      "STH06_005"
+     ],
+     "stage": "dome"
+    }
+   ]
+  },
+  {
+   "id": "TH07",
+   "title": "Palace Etiquette",
+   "category": "faction",
+   "giver": "CHAMBERLAIN ODILE",
+   "region": "Thalassia",
+   "world": "thalassia",
+   "after": "32",
+   "beat": "A palace chamberlain needs a visitor to pass a state dinner without a scandal",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Seat at the Table",
+     "location": "EXT. THE ROYAL PALACE — THE STATE ENTRANCE",
+     "label": "Meet Chamberlain Odile",
+     "who": "CHAMBERLAIN ODILE",
+     "start": "th-royal-palace",
+     "id": "STH07A",
+     "open": [
+      "STH07_001"
+     ],
+     "close": [
+      "STH07_002"
+     ],
+     "stage": "dome"
+    },
+    {
+     "kind": "survive",
+     "title": "The Dinner",
+     "location": "INT. THE ROYAL PALACE — THE BANQUET HALL",
+     "label": "Get through the dinner",
+     "amount": 40,
+     "id": "STH07B",
+     "open": [
+      "STH07_003"
+     ],
+     "close": [
+      "STH07_004"
+     ],
+     "stage": "dome"
+    }
+   ]
+  },
+  {
+   "id": "TH08",
+   "title": "Guild of the Deep Divers",
+   "category": "faction",
+   "giver": "DIVE CAPTAIN MARU",
+   "region": "Thalassia",
+   "world": "thalassia",
+   "after": "43",
+   "beat": "The deep divers need an escort to the trench station",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "Descent",
+     "location": "EXT. THALASSIA SUB-DOCK",
+     "label": "Meet Dive Captain Maru",
+     "who": "DIVE CAPTAIN MARU",
+     "start": "base-04",
+     "id": "STH08A",
+     "open": [
+      "STH08_001"
+     ],
+     "close": [
+      "STH08_002"
+     ],
+     "stage": "dome"
+    },
+    {
+     "kind": "reach",
+     "title": "The Trench Station",
+     "location": "EXT. THE SOUTHERN TRENCH",
+     "label": "Reach the trench station",
+     "id": "STH08B",
+     "open": [
+      "STH08_003"
+     ],
+     "close": [],
+     "stage": "dome"
+    },
+    {
+     "kind": "kills",
+     "title": "The Silent Crew",
+     "location": "INT. THE TRENCH STATION",
+     "label": "Fight through the station",
+     "amount": 6,
+     "id": "STH08C",
+     "open": [
+      "STH08_004"
+     ],
+     "close": [
+      "STH08_005"
+     ],
+     "stage": "dome"
+    }
+   ]
+  },
+  {
+   "id": "TH09",
+   "title": "Tide Festival",
+   "category": "event",
+   "giver": "RADIO — THALASSIA",
+   "region": "Thalassia",
+   "world": "thalassia",
+   "after": "12",
+   "beat": "The annual tide festival floods the plaza on purpose",
+   "chapters": [
+    {
+     "kind": "cutscene",
+     "title": "The Plaza Floods",
+     "location": "EXT. CENTRAL PLAZA",
+     "label": "Watch the festival begin",
+     "start": "th-central-plaza",
+     "id": "STH09A",
+     "open": [
+      "STH09_001",
+      "STH09_002"
+     ],
+     "close": [],
+     "stage": "dome"
+    },
+    {
+     "kind": "survive",
+     "title": "Knee Deep",
+     "location": "EXT. CENTRAL PLAZA",
+     "label": "Keep the plaza safe through the festival",
+     "amount": 40,
+     "id": "STH09B",
+     "open": [
+      "STH09_003"
+     ],
+     "close": [
+      "STH09_004"
+     ],
+     "stage": "dome"
+    }
+   ]
+  },
+  {
+   "id": "TH10",
+   "title": "Blackout on the Strip",
+   "category": "event",
+   "giver": "RADIO — ENTERTAINMENT DISTRICT",
+   "region": "Thalassia",
+   "world": "thalassia",
+   "after": "22",
+   "beat": "The district's neon dies and the crowd riots in the dark",
+   "chapters": [
+    {
+     "kind": "cutscene",
+     "title": "Lights Out",
+     "location": "EXT. THE ENTERTAINMENT DISTRICT",
+     "label": "Reach the district",
+     "start": "th-entertainment",
+     "id": "STH10A",
+     "open": [
+      "STH10_001",
+      "STH10_002"
+     ],
+     "close": [],
+     "stage": "dome"
+    },
+    {
+     "kind": "hack",
+     "title": "The Substation",
+     "location": "INT. THE DISTRICT SUBSTATION",
+     "label": "Restart the substation",
+     "id": "STH10B",
+     "open": [
+      "STH10_003"
+     ],
+     "close": [
+      "STH10_004"
+     ],
+     "stage": "dome"
+    }
+   ]
+  },
+  {
+   "id": "TH11",
+   "title": "Aqua Farm Harvest",
+   "category": "event",
+   "giver": "FARMER SOLEDAD",
+   "region": "Thalassia",
+   "world": "thalassia",
+   "after": "32",
+   "beat": "The aqua farms' biggest harvest of the year is ready, and raiders have heard",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Heavy Net",
+     "location": "EXT. THE AQUA FARMS — THE HARVEST DOCK",
+     "label": "Meet Farmer Soledad",
+     "who": "FARMER SOLEDAD",
+     "start": "th-aqua-farms",
+     "id": "STH11A",
+     "open": [
+      "STH11_001"
+     ],
+     "close": [
+      "STH11_002"
+     ],
+     "stage": "dome"
+    },
+    {
+     "kind": "survive",
+     "title": "Load the Trucks",
+     "location": "EXT. THE AQUA FARMS — THE HARVEST DOCK",
+     "label": "Hold the dock until the trucks leave",
+     "amount": 40,
+     "id": "STH11B",
+     "open": [
+      "STH11_003"
+     ],
+     "close": [
+      "STH11_004"
+     ],
+     "stage": "dome"
+    }
+   ]
+  },
+  {
+   "id": "TH12",
+   "title": "The Queen's Walk",
+   "category": "event",
+   "giver": "CHAMBERLAIN ODILE",
+   "region": "Thalassia",
+   "world": "thalassia",
+   "after": "43",
+   "beat": "The Queen walks the city on foot for the first time in a decade",
+   "chapters": [
+    {
+     "kind": "talk",
+     "title": "A Surprise Procession",
+     "location": "EXT. THE ROYAL PALACE — THE STATE ENTRANCE",
+     "label": "Meet Chamberlain Odile",
+     "who": "CHAMBERLAIN ODILE",
+     "start": "th-royal-palace",
+     "id": "STH12A",
+     "open": [
+      "STH12_001"
+     ],
+     "close": [
+      "STH12_002"
+     ],
+     "stage": "dome"
+    },
+    {
+     "kind": "survive",
+     "title": "Walk With Her",
+     "location": "EXT. THALASSIA — THE PROMENADE",
+     "label": "Guard the Queen's walk",
+     "amount": 45,
+     "id": "STH12B",
+     "open": [
+      "STH12_003"
+     ],
+     "close": [
+      "STH12_004"
+     ],
+     "stage": "dome"
     }
    ]
   }
@@ -7346,6 +12254,2778 @@
    "mission": "V12",
    "speaker": "PLAYER",
    "text": "Neither did they."
+  },
+  {
+   "id": "SSK01_001",
+   "mission": "SK01",
+   "speaker": "BROTHER ANSEL",
+   "text": "Four hundred years that bell has marked the hour. Yesterday it rang once, wrong, and stopped."
+  },
+  {
+   "id": "SSK01_002",
+   "mission": "SK01",
+   "speaker": "NOVA",
+   "text": "The bell is humming at a pitch I can't place. It isn't metal making that sound."
+  },
+  {
+   "id": "SSK01_003",
+   "mission": "SK01",
+   "speaker": "BROTHER ANSEL",
+   "text": "Someone has to climb up. I'm too old, and the novices won't go."
+  },
+  {
+   "id": "SSK01_004",
+   "mission": "SK01",
+   "speaker": "NOVA",
+   "text": "Fracture sprites. They've nested in the bell and they're singing back to it."
+  },
+  {
+   "id": "SSK01_005",
+   "mission": "SK01",
+   "speaker": "NOVA",
+   "text": "The clapper's cracked clean through. Not from fighting. From listening."
+  },
+  {
+   "id": "SSK01_006",
+   "mission": "SK01",
+   "speaker": "BROTHER ANSEL",
+   "text": "You rang it? Then I will hear the hour again. Thank you, stranger."
+  },
+  {
+   "id": "SSK01_007",
+   "mission": "SK01",
+   "speaker": "PLAYER",
+   "text": "It sounds a little different now."
+  },
+  {
+   "id": "SSK01_008",
+   "mission": "SK01",
+   "speaker": "BROTHER ANSEL",
+   "text": "So do we all."
+  },
+  {
+   "id": "SSK02_001",
+   "mission": "SK02",
+   "speaker": "FOREMAN TESS ARLO",
+   "text": "Nine is turning against the wind. Five hundred tonnes of blade, fighting the weather like it has a grudge."
+  },
+  {
+   "id": "SSK02_002",
+   "mission": "SK02",
+   "speaker": "FOREMAN TESS ARLO",
+   "text": "The nacelle's two hundred metres up and my crew won't go near it. Will you?"
+  },
+  {
+   "id": "SSK02_003",
+   "mission": "SK02",
+   "speaker": "NOVA",
+   "text": "Climb. And don't look at the horizon. It's leaning."
+  },
+  {
+   "id": "SSK02_004",
+   "mission": "SK02",
+   "speaker": "NOVA",
+   "text": "There's a Fracture shard wedged in the gearbox, humming. It's turning the blades to match its own pulse."
+  },
+  {
+   "id": "SSK02_005",
+   "mission": "SK02",
+   "speaker": "NOVA",
+   "text": "Things are coming up the outside of the tower. Quickly."
+  },
+  {
+   "id": "SSK02_006",
+   "mission": "SK02",
+   "speaker": "FOREMAN TESS ARLO",
+   "text": "Nine's turning the right way. Our grandmothers would've called that a miracle."
+  },
+  {
+   "id": "SSK03_001",
+   "mission": "SK03",
+   "speaker": "MIRA",
+   "text": "I write on the kite and let it go. The wind takes it down to the sea where Papa's boat is."
+  },
+  {
+   "id": "SSK03_002",
+   "mission": "SK03",
+   "speaker": "NOVA",
+   "text": "It's sweet. And it won't work."
+  },
+  {
+   "id": "SSK03_003",
+   "mission": "SK03",
+   "speaker": "MIRA",
+   "text": "This one came back. Something's catching them. Will you look?"
+  },
+  {
+   "id": "SSK03_004",
+   "mission": "SK03",
+   "speaker": "NOVA",
+   "text": "Dozens of kites snagged on the same ledge. Someone's been collecting them."
+  },
+  {
+   "id": "SSK03_005",
+   "mission": "SK03",
+   "speaker": "NOVA",
+   "text": "A Choir listener. It's been reading her letters. It doesn't understand why anyone would write to the sea."
+  },
+  {
+   "id": "SSK03_006",
+   "mission": "SK03",
+   "speaker": "MIRA",
+   "text": "They're all here! Some of them are wet. Do you think that means he read them?"
+  },
+  {
+   "id": "SSK03_007",
+   "mission": "SK03",
+   "speaker": "PLAYER",
+   "text": "I think it means he did."
+  },
+  {
+   "id": "SSK04_001",
+   "mission": "SK04",
+   "speaker": "OLD WREN",
+   "text": "They want me down in the town. I've tended these beds for sixty years. The mountain can take me with them."
+  },
+  {
+   "id": "SSK04_002",
+   "mission": "SK04",
+   "speaker": "OLD WREN",
+   "text": "Hold the north wall for me, will you? Without it I've no argument left."
+  },
+  {
+   "id": "SSK04_003",
+   "mission": "SK04",
+   "speaker": "NOVA",
+   "text": "Fracture tremors. The wall is shifting a hand's width a minute."
+  },
+  {
+   "id": "SSK04_004",
+   "mission": "SK04",
+   "speaker": "NOVA",
+   "text": "The beds are stable. She'll keep her terraces for another winter."
+  },
+  {
+   "id": "SSK04_005",
+   "mission": "SK04",
+   "speaker": "OLD WREN",
+   "text": "Then I'll plant the winter beans. Here. Take some seed. A gardener never lets a guest leave empty-handed."
+  },
+  {
+   "id": "SSK05_001",
+   "mission": "SK05",
+   "speaker": "DOCKMASTER HALE",
+   "text": "A freighter of medicine went missing over the clouds. I put my name on it. Now the people who paid want it, or me."
+  },
+  {
+   "id": "SSK05_002",
+   "mission": "SK05",
+   "speaker": "DOCKMASTER HALE",
+   "text": "Find it, or find a good lie. I'll take either."
+  },
+  {
+   "id": "SSK05_003",
+   "mission": "SK05",
+   "speaker": "NOVA",
+   "text": "There's a beacon on the old highland road. The freighter put down hard."
+  },
+  {
+   "id": "SSK05_004",
+   "mission": "SK05",
+   "speaker": "NOVA",
+   "text": "The crates survived. The crew didn't, but they're not the ones who'll complain."
+  },
+  {
+   "id": "SSK05_005",
+   "mission": "SK05",
+   "speaker": "DOCKMASTER HALE",
+   "text": "All of it, signed and sealed? Then I owe you a favour the size of a freighter."
+  },
+  {
+   "id": "SSK06_001",
+   "mission": "SK06",
+   "speaker": "SISTER OBA",
+   "text": "Seven novices climbed to the high cairn this morning. Six returned. The seventh is a boy of fourteen, and the weather has turned."
+  },
+  {
+   "id": "SSK06_002",
+   "mission": "SK06",
+   "speaker": "SISTER OBA",
+   "text": "The abbey cannot go. The rule says the climb is theirs alone. But no rule forbids a stranger."
+  },
+  {
+   "id": "SSK06_003",
+   "mission": "SK06",
+   "speaker": "NOVA",
+   "text": "One set of small prints. Then a larger, wrong set joins them."
+  },
+  {
+   "id": "SSK06_004",
+   "mission": "SK06",
+   "speaker": "NOVA",
+   "text": "Gale wraiths. They're drawn to fear. He must be terrified."
+  },
+  {
+   "id": "SSK06_005",
+   "mission": "SK06",
+   "speaker": "BOY",
+   "text": "I didn't leave the cairn. The rule said stay until dawn, so I stayed."
+  },
+  {
+   "id": "SSK06_006",
+   "mission": "SK06",
+   "speaker": "NOVA",
+   "text": "I like him."
+  },
+  {
+   "id": "SSK07_001",
+   "mission": "SK07",
+   "speaker": "CAPTAIN LUCIA ROJAS",
+   "text": "Somebody on the south mast takes a tenth of every hold. No uniform, no ledger. Just a smile and a gun."
+  },
+  {
+   "id": "SSK07_002",
+   "mission": "SK07",
+   "speaker": "CAPTAIN LUCIA ROJAS",
+   "text": "I want the tollmen gone. Not killed, if you can help it. Gone."
+  },
+  {
+   "id": "SSK07_003",
+   "mission": "SK07",
+   "speaker": "NOVA",
+   "text": "Six armed men on a platform. They're nervous. That's useful."
+  },
+  {
+   "id": "SSK07_004",
+   "mission": "SK07",
+   "speaker": "NOVA",
+   "text": "Their ledger shows who they answered to. A name I didn't expect: a customs officer in the town."
+  },
+  {
+   "id": "SSK07_005",
+   "mission": "SK07",
+   "speaker": "CAPTAIN LUCIA ROJAS",
+   "text": "The customs officer. Of course. I'll take this to the town council myself."
+  },
+  {
+   "id": "SSK07_006",
+   "mission": "SK07",
+   "speaker": "PLAYER",
+   "text": "Don't go alone."
+  },
+  {
+   "id": "SSK07_007",
+   "mission": "SK07",
+   "speaker": "CAPTAIN LUCIA ROJAS",
+   "text": "Operator, I've flown through storms. I'll manage a clerk."
+  },
+  {
+   "id": "SSK08_001",
+   "mission": "SK08",
+   "speaker": "KEEPER VESPER",
+   "text": "The lamp went dark at dusk. A hundred hulls come in on that beam. I have three hours."
+  },
+  {
+   "id": "SSK08_002",
+   "mission": "SK08",
+   "speaker": "KEEPER VESPER",
+   "text": "The lens oil is in the cellar and something's living in the cellar."
+  },
+  {
+   "id": "SSK08_003",
+   "mission": "SK08",
+   "speaker": "NOVA",
+   "text": "Seven of them, small, slow, and very hungry."
+  },
+  {
+   "id": "SSK08_004",
+   "mission": "SK08",
+   "speaker": "NOVA",
+   "text": "Oil's intact. Carry it up."
+  },
+  {
+   "id": "SSK08_005",
+   "mission": "SK08",
+   "speaker": "KEEPER VESPER",
+   "text": "Don't let anything near the lens. Not for a minute."
+  },
+  {
+   "id": "SSK08_006",
+   "mission": "SK08",
+   "speaker": "KEEPER VESPER",
+   "text": "There. Do you see it? Go to the window and see how far it reaches."
+  },
+  {
+   "id": "SSK09_001",
+   "mission": "SK09",
+   "speaker": "RADIO",
+   "text": "Skyhaven Tower to all residents. A cloud bank is climbing the south face. It is not weather. Stay indoors."
+  },
+  {
+   "id": "SSK09_002",
+   "mission": "SK09",
+   "speaker": "NOVA",
+   "text": "Everyone in it is seeing someone they know. Twice."
+  },
+  {
+   "id": "SSK09_003",
+   "mission": "SK09",
+   "speaker": "NOVA",
+   "text": "The doubles are copies drawn from memory. They'll fade. Make sure no one follows them off the edge."
+  },
+  {
+   "id": "SSK09_004",
+   "mission": "SK09",
+   "speaker": "NOVA",
+   "text": "It's lifting. A woman is sitting on the kerb beside her own double, holding its hand. Neither is afraid."
+  },
+  {
+   "id": "SSK10_001",
+   "mission": "SK10",
+   "speaker": "RANGER ISHA",
+   "text": "Dozens of them. Quiet, smiling, walking toward the drop like it's a doorway."
+  },
+  {
+   "id": "SSK10_002",
+   "mission": "SK10",
+   "speaker": "NOVA",
+   "text": "It's a call. Low, under hearing. Someone is singing to them."
+  },
+  {
+   "id": "SSK10_003",
+   "mission": "SK10",
+   "speaker": "NOVA",
+   "text": "The old signal relay is amplifying it. Cut it."
+  },
+  {
+   "id": "SSK10_004",
+   "mission": "SK10",
+   "speaker": "NOVA",
+   "text": "They're waking up. Confused. Some of them are crying."
+  },
+  {
+   "id": "SSK10_005",
+   "mission": "SK10",
+   "speaker": "NOVA",
+   "text": "The singers are still here. Not many."
+  },
+  {
+   "id": "SSK10_006",
+   "mission": "SK10",
+   "speaker": "RANGER ISHA",
+   "text": "Nobody went over. I'll hold that thought for a long time."
+  },
+  {
+   "id": "SSK11_001",
+   "mission": "SK11",
+   "speaker": "BROTHER ANSEL",
+   "text": "The archive is burning. Four hundred years of ledgers. Please, whatever you can carry."
+  },
+  {
+   "id": "SSK11_002",
+   "mission": "SK11",
+   "speaker": "BROTHER ANSEL",
+   "text": "Go. The lower stacks first. They're the oldest."
+  },
+  {
+   "id": "SSK11_003",
+   "mission": "SK11",
+   "speaker": "NOVA",
+   "text": "Fracture-flame. It burns paper and nothing else. Careful, it's not hot, it only feels like it is."
+  },
+  {
+   "id": "SSK11_004",
+   "mission": "SK11",
+   "speaker": "NOVA",
+   "text": "A book I don't recognise. It isn't in the catalogue. It's written in someone's hand, and she's still alive."
+  },
+  {
+   "id": "SSK11_005",
+   "mission": "SK11",
+   "speaker": "BROTHER ANSEL",
+   "text": "The hand is the abbot's. But she died before this was dated."
+  },
+  {
+   "id": "SSK11_006",
+   "mission": "SK11",
+   "speaker": "NOVA",
+   "text": "Then it was written afterward. The Fracture writes back."
+  },
+  {
+   "id": "SSK12_001",
+   "mission": "SK12",
+   "speaker": "AIR TRAFFIC",
+   "text": "Skyhaven approach. One flight left on the apron, one hundred and twelve souls, and a Fracture storm at the fence."
+  },
+  {
+   "id": "SSK12_002",
+   "mission": "SK12",
+   "speaker": "NOVA",
+   "text": "We have until the storm crosses the runway."
+  },
+  {
+   "id": "SSK12_003",
+   "mission": "SK12",
+   "speaker": "NOVA",
+   "text": "It's coming through the fence in three places."
+  },
+  {
+   "id": "SSK12_004",
+   "mission": "SK12",
+   "speaker": "AIR TRAFFIC",
+   "text": "Wheels up. All one hundred and twelve. Skyhaven, you did that."
+  },
+  {
+   "id": "SAG01_001",
+   "mission": "AG01",
+   "speaker": "HERDER TOMAS",
+   "text": "Two hundred and six ewes went out. Two hundred and six. I counted them in. I counted them out. Four are home."
+  },
+  {
+   "id": "SAG01_002",
+   "mission": "AG01",
+   "speaker": "HERDER TOMAS",
+   "text": "They went up toward the lake. I'm too lame to follow. Please."
+  },
+  {
+   "id": "SAG01_003",
+   "mission": "AG01",
+   "speaker": "NOVA",
+   "text": "Hundreds of hooves, all heading one way, all in step. They're being led."
+  },
+  {
+   "id": "SAG01_004",
+   "mission": "AG01",
+   "speaker": "NOVA",
+   "text": "Aurora wisps. They've mistaken the sheep for the first people they ever protected."
+  },
+  {
+   "id": "SAG01_005",
+   "mission": "AG01",
+   "speaker": "NOVA",
+   "text": "The flock's whole. They'll walk home by themselves now."
+  },
+  {
+   "id": "SAG02_001",
+   "mission": "AG02",
+   "speaker": "PILAR",
+   "text": "My father named a star for me before he died. They say the big telescope can see it. But the doors are shut."
+  },
+  {
+   "id": "SAG02_002",
+   "mission": "AG02",
+   "speaker": "PILAR",
+   "text": "Can you open them? Please. It sets in an hour."
+  },
+  {
+   "id": "SAG02_003",
+   "mission": "AG02",
+   "speaker": "NOVA",
+   "text": "The dome's locked down by the Fracture alarm. The lock is old, and stubborn."
+  },
+  {
+   "id": "SAG02_004",
+   "mission": "AG02",
+   "speaker": "NOVA",
+   "text": "It's turning. Slowly."
+  },
+  {
+   "id": "SAG02_005",
+   "mission": "AG02",
+   "speaker": "PILAR",
+   "text": "That one. The small one? It's... it's winking at me."
+  },
+  {
+   "id": "SAG02_006",
+   "mission": "AG02",
+   "speaker": "NOVA",
+   "text": "That's a binary. Two stars close together. Tell her it's him and a friend."
+  },
+  {
+   "id": "SAG03_001",
+   "mission": "AG03",
+   "speaker": "BATHKEEPER NAMI",
+   "text": "Ember Springs hasn't been cold in nine hundred years. Yesterday I put my hand in and it was ice."
+  },
+  {
+   "id": "SAG03_002",
+   "mission": "AG03",
+   "speaker": "NAMI",
+   "text": "Something plugged the vent. Please. I've guests booked into spring."
+  },
+  {
+   "id": "SAG03_003",
+   "mission": "AG03",
+   "speaker": "NOVA",
+   "text": "The vent is sealed with a cluster of Fracture ice. It's feeding on the heat."
+  },
+  {
+   "id": "SAG03_004",
+   "mission": "AG03",
+   "speaker": "NOVA",
+   "text": "Break it. Carefully. It's holding in a pressure."
+  },
+  {
+   "id": "SAG03_005",
+   "mission": "AG03",
+   "speaker": "NAMI",
+   "text": "I can feel it from here. The whole hillside's breathing out. Come in sometime. On the house. All your life."
+  },
+  {
+   "id": "SAG04_001",
+   "mission": "AG04",
+   "speaker": "CLERK DOUGAL",
+   "text": "I log them in at night. A seven-forty from Skyhaven. A nine-ten from Nexus. They haven't taken off. They all do, the next day, right on time."
+  },
+  {
+   "id": "SAG04_002",
+   "mission": "AG04",
+   "speaker": "CLERK DOUGAL",
+   "text": "I'm not mad. I'm just scared of what else I've written down."
+  },
+  {
+   "id": "SAG04_003",
+   "mission": "AG04",
+   "speaker": "NOVA",
+   "text": "It's a signal. It's writing into the terminal a day ahead. Someone's reading the future off the sky."
+  },
+  {
+   "id": "SAG04_004",
+   "mission": "AG04",
+   "speaker": "NOVA",
+   "text": "Cut it. A day's warning isn't a gift when it's all disasters."
+  },
+  {
+   "id": "SAG04_005",
+   "mission": "AG04",
+   "speaker": "CLERK DOUGAL",
+   "text": "The log's blank. Oh, bless you. It's blank."
+  },
+  {
+   "id": "SAG05_001",
+   "mission": "AG05",
+   "speaker": "RANGER BRIN",
+   "text": "Every dawn there's a heron out there. Tall as a man. I could see through it."
+  },
+  {
+   "id": "SAG05_002",
+   "mission": "AG05",
+   "speaker": "NOVA",
+   "text": "An aurora echo. A memory of a bird, kept alive by light."
+  },
+  {
+   "id": "SAG05_003",
+   "mission": "AG05",
+   "speaker": "RANGER BRIN",
+   "text": "Poachers are after it. They've heard the glass fetches a price."
+  },
+  {
+   "id": "SAG05_004",
+   "mission": "AG05",
+   "speaker": "NOVA",
+   "text": "Five of them with nets. Don't let them close the nets."
+  },
+  {
+   "id": "SAG05_005",
+   "mission": "AG05",
+   "speaker": "NOVA",
+   "text": "The heron's watching from the far bank. It hasn't moved."
+  },
+  {
+   "id": "SAG05_006",
+   "mission": "AG05",
+   "speaker": "RANGER BRIN",
+   "text": "There. Look. It's standing in the sun. Not afraid of us at all."
+  },
+  {
+   "id": "SAG06_001",
+   "mission": "AG06",
+   "speaker": "ELIAS VOSK",
+   "text": "The four-metre lens, gone. The eclipse is in three days, and without it we won't see the thing we're waiting for."
+  },
+  {
+   "id": "SAG06_002",
+   "mission": "AG06",
+   "speaker": "ELIAS VOSK",
+   "text": "A trader saw a cart heading up Skywatch Hill. Please."
+  },
+  {
+   "id": "SAG06_003",
+   "mission": "AG06",
+   "speaker": "NOVA",
+   "text": "There. The cart's overturned. They left in a hurry."
+  },
+  {
+   "id": "SAG06_004",
+   "mission": "AG06",
+   "speaker": "NOVA",
+   "text": "They're trying to carry it down the far side. It's heavy. They're slow."
+  },
+  {
+   "id": "SAG06_005",
+   "mission": "AG06",
+   "speaker": "NOVA",
+   "text": "Not a scratch. It's still perfect."
+  },
+  {
+   "id": "SAG07_001",
+   "mission": "AG07",
+   "speaker": "ELDER SAMUEL",
+   "text": "The Brannigans put up a fence. The Ostrows tore it down. Now it's guns. I'm too old to stop it. They don't listen to the old."
+  },
+  {
+   "id": "SAG07_002",
+   "mission": "AG07",
+   "speaker": "ELDER SAMUEL",
+   "text": "They might listen to you."
+  },
+  {
+   "id": "SAG07_003",
+   "mission": "AG07",
+   "speaker": "NOVA",
+   "text": "Two groups heading for the same ridge. About two minutes."
+  },
+  {
+   "id": "SAG07_004",
+   "mission": "AG07",
+   "speaker": "NOVA",
+   "text": "It's up to you. They'll accept whatever you say."
+  },
+  {
+   "id": "SAG07_005",
+   "mission": "AG07",
+   "speaker": "ELDER SAMUEL",
+   "text": "A shared pasture. It's what their grandfathers did. They'll hate it for a year, then forget why."
+  },
+  {
+   "id": "SAG07_006",
+   "mission": "AG07",
+   "speaker": "ELDER SAMUEL",
+   "text": "A fence down the middle. Clean. They'll resent it equally, and that's the beginning of peace."
+  },
+  {
+   "id": "SAG08_001",
+   "mission": "AG08",
+   "speaker": "TECH IMANI",
+   "text": "It's the same signal the Dominion used. It hits the dome at midnight and I have to log it. But it gets under your skin."
+  },
+  {
+   "id": "SAG08_002",
+   "mission": "AG08",
+   "speaker": "TECH IMANI",
+   "text": "Stay with me. If I start answering it, pull me back."
+  },
+  {
+   "id": "SAG08_003",
+   "mission": "AG08",
+   "speaker": "NOVA",
+   "text": "It's trying to get her to key her mic. Don't let her."
+  },
+  {
+   "id": "SAG08_004",
+   "mission": "AG08",
+   "speaker": "TECH IMANI",
+   "text": "Forty minutes. I logged all of it. Look. It was a name. Just one name. Over and over."
+  },
+  {
+   "id": "SAG09_001",
+   "mission": "AG09",
+   "speaker": "RADIO",
+   "text": "All of Aurora Gate. The sky is not on fire. Repeat, the sky is not on fire. Power will fail shortly."
+  },
+  {
+   "id": "SAG09_002",
+   "mission": "AG09",
+   "speaker": "NOVA",
+   "text": "The light is Fracture-charged. It will knock out every circuit in the valley."
+  },
+  {
+   "id": "SAG09_003",
+   "mission": "AG09",
+   "speaker": "NOVA",
+   "text": "The dark's drawing things in from the hills."
+  },
+  {
+   "id": "SAG09_004",
+   "mission": "AG09",
+   "speaker": "NOVA",
+   "text": "Power's back. The sky's calming. Listen. Everyone's talking at once."
+  },
+  {
+   "id": "SAG10_001",
+   "mission": "AG10",
+   "speaker": "RANGER BRIN",
+   "text": "The ferry's halfway across. And the ice is crossing faster than it can turn."
+  },
+  {
+   "id": "SAG10_002",
+   "mission": "AG10",
+   "speaker": "NOVA",
+   "text": "It's Fracture frost. It will crack the hull in minutes."
+  },
+  {
+   "id": "SAG10_003",
+   "mission": "AG10",
+   "speaker": "NOVA",
+   "text": "Reach the ferry's landing and drop the ramp before the ice does."
+  },
+  {
+   "id": "SAG10_004",
+   "mission": "AG10",
+   "speaker": "NOVA",
+   "text": "Frost wraiths coming off the ice."
+  },
+  {
+   "id": "SAG10_005",
+   "mission": "AG10",
+   "speaker": "RANGER BRIN",
+   "text": "Every one of them. Sixty-one aboard and sixty-one ashore."
+  },
+  {
+   "id": "SAG11_001",
+   "mission": "AG11",
+   "speaker": "ELDER SAMUEL",
+   "text": "Everyone goes up for the eclipse. It's a tradition older than the Fracture. Come. The whole valley's waiting."
+  },
+  {
+   "id": "SAG11_002",
+   "mission": "AG11",
+   "speaker": "NOVA",
+   "text": "Something else is coming up the hill with them."
+  },
+  {
+   "id": "SAG11_003",
+   "mission": "AG11",
+   "speaker": "NOVA",
+   "text": "Raiders. They've come for the crowd."
+  },
+  {
+   "id": "SAG11_004",
+   "mission": "AG11",
+   "speaker": "NOVA",
+   "text": "Quiet. The moon's going over the sun. Look up."
+  },
+  {
+   "id": "SAG12_001",
+   "mission": "AG12",
+   "speaker": "AIR TRAFFIC",
+   "text": "Four planes in an hour. Three hundred people, no manifests, no passports. They're from the Dominion border."
+  },
+  {
+   "id": "SAG12_002",
+   "mission": "AG12",
+   "speaker": "NOVA",
+   "text": "They're scared. And there isn't enough of anything."
+  },
+  {
+   "id": "SAG12_003",
+   "mission": "AG12",
+   "speaker": "NOVA",
+   "text": "Some of the town's afraid of them. Make sure no one throws a stone."
+  },
+  {
+   "id": "SAG12_004",
+   "mission": "AG12",
+   "speaker": "NOVA",
+   "text": "Every door in Aurora Gate opened. I don't think anyone told them to."
+  },
+  {
+   "id": "SSR01_001",
+   "mission": "SR01",
+   "speaker": "PIERMASTER OLU",
+   "text": "Forty years I've read the tide. This week it comes in at noon, goes out at one, comes in again at two. Like it's breathing wrong."
+  },
+  {
+   "id": "SSR01_002",
+   "mission": "SR01",
+   "speaker": "PIERMASTER OLU",
+   "text": "Something under the water's pulling it. Find what."
+  },
+  {
+   "id": "SSR01_003",
+   "mission": "SR01",
+   "speaker": "NOVA",
+   "text": "The currents all point at one spot. Like a drain."
+  },
+  {
+   "id": "SSR01_004",
+   "mission": "SR01",
+   "speaker": "NOVA",
+   "text": "Reef leviathan young. They're swimming in circles. Breaking the pattern should stop it."
+  },
+  {
+   "id": "SSR01_005",
+   "mission": "SR01",
+   "speaker": "NOVA",
+   "text": "Tide's turning on time. Listen to the harbour bell. Slow. Steady."
+  },
+  {
+   "id": "SSR02_001",
+   "mission": "SR02",
+   "speaker": "NERA THORNE",
+   "text": "It's my wreck. I found it, I staked it, I paid the fee. Now Harbour Guard says it's evidence. A man died on it. A man I hired."
+  },
+  {
+   "id": "SSR02_002",
+   "mission": "SR02",
+   "speaker": "NERA THORNE",
+   "text": "I want to know what killed him before I dive it again."
+  },
+  {
+   "id": "SSR02_003",
+   "mission": "SR02",
+   "speaker": "NOVA",
+   "text": "It's a cargo ship. Pre-Fracture. The hold is open."
+  },
+  {
+   "id": "SSR02_004",
+   "mission": "SR02",
+   "speaker": "NOVA",
+   "text": "Something nested in the cargo. It's defending a clutch."
+  },
+  {
+   "id": "SSR02_005",
+   "mission": "SR02",
+   "speaker": "NOVA",
+   "text": "Eggs. Hundreds of them. He died protecting that nest from men who wanted it for the market."
+  },
+  {
+   "id": "SSR03_001",
+   "mission": "SR03",
+   "speaker": "VESNA",
+   "text": "I sing, and the ruins sing back. Not the same song. A verse I haven't written. Every night, a new one."
+  },
+  {
+   "id": "SSR03_002",
+   "mission": "SR03",
+   "speaker": "VESNA",
+   "text": "I need to know whose words they are."
+  },
+  {
+   "id": "SSR03_003",
+   "mission": "SR03",
+   "speaker": "NOVA",
+   "text": "The stone remembers. The Echo Ruins keep a recording of everyone who ever sang in them."
+  },
+  {
+   "id": "SSR03_004",
+   "mission": "SR03",
+   "speaker": "NOVA",
+   "text": "The words are hers. Years from now, she'll write them. The stone heard her sing them first."
+  },
+  {
+   "id": "SSR03_005",
+   "mission": "SR03",
+   "speaker": "VESNA",
+   "text": "Then I'd better write them well."
+  },
+  {
+   "id": "SSR04_001",
+   "mission": "SR04",
+   "speaker": "DECKHAND MARCO",
+   "text": "Enzo's boat went out in the storm. They found the sail. Not him. I'm going down till I find the hull."
+  },
+  {
+   "id": "SSR04_002",
+   "mission": "SR04",
+   "speaker": "DECKHAND MARCO",
+   "text": "I can't hold my breath long enough. Will you go?"
+  },
+  {
+   "id": "SSR04_003",
+   "mission": "SR04",
+   "speaker": "NOVA",
+   "text": "It's in forty feet. There's an air pocket. Someone's inside."
+  },
+  {
+   "id": "SSR04_004",
+   "mission": "SR04",
+   "speaker": "NOVA",
+   "text": "Reef jackals. They've been waiting for the air to run out."
+  },
+  {
+   "id": "SSR04_005",
+   "mission": "SR04",
+   "speaker": "ENZO",
+   "text": "I stayed with the engine. It was dry. You're not the harbour guard."
+  },
+  {
+   "id": "SSR04_006",
+   "mission": "SR04",
+   "speaker": "PLAYER",
+   "text": "No. Your brother sent us."
+  },
+  {
+   "id": "SSR05_001",
+   "mission": "SR05",
+   "speaker": "MAREN",
+   "text": "I've kept this door shut twenty years. Last night my cat took the key. She's black, she's called Ledger, and she loves to climb."
+  },
+  {
+   "id": "SSR05_002",
+   "mission": "SR05",
+   "speaker": "MAREN",
+   "text": "She went into the rocks. Please be gentle."
+  },
+  {
+   "id": "SSR05_003",
+   "mission": "SR05",
+   "speaker": "NOVA",
+   "text": "Small prints. A few drops of wet. She's very pleased with herself."
+  },
+  {
+   "id": "SSR05_004",
+   "mission": "SR05",
+   "speaker": "MAREN",
+   "text": "There you are, you thief. And here's my key. Thank you. Truly."
+  },
+  {
+   "id": "SSR06_001",
+   "mission": "SR06",
+   "speaker": "CAPTAIN IRIS DOYLE",
+   "text": "My recruit's nervous. I want her blooded. I need a stranger to run through the docks, make a mess and let her catch you."
+  },
+  {
+   "id": "SSR06_002",
+   "mission": "SR06",
+   "speaker": "CAPTAIN DOYLE",
+   "text": "Nothing real. Rubber rounds. Mostly."
+  },
+  {
+   "id": "SSR06_003",
+   "mission": "SR06",
+   "speaker": "NOVA",
+   "text": "Don't make it too easy."
+  },
+  {
+   "id": "SSR06_004",
+   "mission": "SR06",
+   "speaker": "NOVA",
+   "text": "Those aren't Doyle's people. Someone else saw the chase and thought they'd join in."
+  },
+  {
+   "id": "SSR06_005",
+   "mission": "SR06",
+   "speaker": "CAPTAIN IRIS DOYLE",
+   "text": "She held. Under real fire, she held. Good."
+  },
+  {
+   "id": "SSR07_001",
+   "mission": "SR07",
+   "speaker": "TEO HALVORSEN",
+   "text": "Three delegations arrive tomorrow. One poisoned wine glass and it falls apart."
+  },
+  {
+   "id": "SSR07_002",
+   "mission": "SR07",
+   "speaker": "TEO HALVORSEN",
+   "text": "Stand watch. Quietly."
+  },
+  {
+   "id": "SSR07_003",
+   "mission": "SR07",
+   "speaker": "NOVA",
+   "text": "Boats at the jetty. Not delegates."
+  },
+  {
+   "id": "SSR07_004",
+   "mission": "SR07",
+   "speaker": "NOVA",
+   "text": "That's the last of them. The saboteurs had a boat and a plan. They don't have either now."
+  },
+  {
+   "id": "SSR07_005",
+   "mission": "SR07",
+   "speaker": "TEO HALVORSEN",
+   "text": "Three signatures. And one witness. If you want your name on it, there's room."
+  },
+  {
+   "id": "SSR08_001",
+   "mission": "SR08",
+   "speaker": "FOREWOMAN KESA",
+   "text": "We're not going down near the Spire. The sound it makes burst two of my crew's eardrums. The owners say go anyway."
+  },
+  {
+   "id": "SSR08_002",
+   "mission": "SR08",
+   "speaker": "FOREWOMAN KESA",
+   "text": "Find out what it is. Then we'll talk."
+  },
+  {
+   "id": "SSR08_003",
+   "mission": "SR08",
+   "speaker": "NOVA",
+   "text": "It's resonating. At a pitch just under hearing. It's tuning itself to something."
+  },
+  {
+   "id": "SSR08_004",
+   "mission": "SR08",
+   "speaker": "NOVA",
+   "text": "An old tuning fork the size of a tower. Dampen it."
+  },
+  {
+   "id": "SSR08_005",
+   "mission": "SR08",
+   "speaker": "NOVA",
+   "text": "Quiet. The divers can go back."
+  },
+  {
+   "id": "SSR09_001",
+   "mission": "SR09",
+   "speaker": "RADIO",
+   "text": "Driftmarker to all vessels. An island is moving. Yes, an island. Heading north-north-east at six knots."
+  },
+  {
+   "id": "SSR09_002",
+   "mission": "SR09",
+   "speaker": "NOVA",
+   "text": "It's a Fracture-grown reef raft. It's heading for the shipping lane."
+  },
+  {
+   "id": "SSR09_003",
+   "mission": "SR09",
+   "speaker": "NOVA",
+   "text": "Tugs are hooked up. Keep everything off the line."
+  },
+  {
+   "id": "SSR09_004",
+   "mission": "SR09",
+   "speaker": "NOVA",
+   "text": "It's turning. Slowly. The shipping lane is clear."
+  },
+  {
+   "id": "SSR10_001",
+   "mission": "SR10",
+   "speaker": "RADIO",
+   "text": "Echo Piers to all hands. Do not shout. Do not whistle. Anything you say will come back, and louder."
+  },
+  {
+   "id": "SSR10_002",
+   "mission": "SR10",
+   "speaker": "NOVA",
+   "text": "It's the ruins. They're repeating everything."
+  },
+  {
+   "id": "SSR10_003",
+   "mission": "SR10",
+   "speaker": "NOVA",
+   "text": "It's a sound amplifier. A very old one. Quietly now."
+  },
+  {
+   "id": "SSR10_004",
+   "mission": "SR10",
+   "speaker": "NOVA",
+   "text": "Quiet. And the quiet's very beautiful."
+  },
+  {
+   "id": "SSR10_005",
+   "mission": "SR10",
+   "speaker": "NOVA",
+   "text": "Everything shouted for a day drew them out of the water."
+  },
+  {
+   "id": "SSR11_001",
+   "mission": "SR11",
+   "speaker": "RADIO",
+   "text": "Fishing vessel Marguerite to Echo Piers. Something's knocking on the hull. Three taps. Three taps. Three taps."
+  },
+  {
+   "id": "SSR11_002",
+   "mission": "SR11",
+   "speaker": "NOVA",
+   "text": "It's a pattern. Someone is asking for a reply."
+  },
+  {
+   "id": "SSR11_003",
+   "mission": "SR11",
+   "speaker": "NOVA",
+   "text": "Whatever's below it doesn't want us gone. It wants to be heard."
+  },
+  {
+   "id": "SSR11_004",
+   "mission": "SR11",
+   "speaker": "NOVA",
+   "text": "It stopped. And left a gift: a smooth, white shell. As big as a door."
+  },
+  {
+   "id": "SSR12_001",
+   "mission": "SR12",
+   "speaker": "MAREN",
+   "text": "One day a year the door unlocks itself. Tourists come to look. So do thieves. Help me keep the peace."
+  },
+  {
+   "id": "SSR12_002",
+   "mission": "SR12",
+   "speaker": "MAREN",
+   "text": "I'll watch the door. You watch everyone else."
+  },
+  {
+   "id": "SSR12_003",
+   "mission": "SR12",
+   "speaker": "NOVA",
+   "text": "Thieves and tourists, and they look exactly the same."
+  },
+  {
+   "id": "SSR12_004",
+   "mission": "SR12",
+   "speaker": "MAREN",
+   "text": "Sundown. The door's shut. Nothing taken. For the first time in nineteen years."
+  },
+  {
+   "id": "SWL01_001",
+   "mission": "WL01",
+   "speaker": "MOTHER CABLE",
+   "text": "I've been welding a chapel for ten years out of whatever the dust gave me. All it lacks is a bell."
+  },
+  {
+   "id": "SWL01_002",
+   "mission": "WL01",
+   "speaker": "MOTHER CABLE",
+   "text": "There's a church bell in a crashed bus on the Old Highway. I can't lift it. You can."
+  },
+  {
+   "id": "SWL01_003",
+   "mission": "WL01",
+   "speaker": "NOVA",
+   "text": "Raiders have been stripping it for scrap. They haven't found the bell yet."
+  },
+  {
+   "id": "SWL01_004",
+   "mission": "WL01",
+   "speaker": "NOVA",
+   "text": "Six of them. They'll melt the bell for the brass."
+  },
+  {
+   "id": "SWL01_005",
+   "mission": "WL01",
+   "speaker": "NOVA",
+   "text": "It's heavy. Beautiful, though. The clapper's still on."
+  },
+  {
+   "id": "SWL02_001",
+   "mission": "WL02",
+   "speaker": "ROSA CALDERON",
+   "text": "The Dust Rose is where the wasteland blooms, they say. Nobody who goes out comes back with the same story. I want to see it for myself."
+  },
+  {
+   "id": "SWL02_002",
+   "mission": "WL02",
+   "speaker": "ROSA CALDERON",
+   "text": "I need a second pair of eyes. And a second gun."
+  },
+  {
+   "id": "SWL02_003",
+   "mission": "WL02",
+   "speaker": "NOVA",
+   "text": "The ground's turned red. It's the dust. A Fracture bloom, flowering in the sand."
+  },
+  {
+   "id": "SWL02_004",
+   "mission": "WL02",
+   "speaker": "ROSA CALDERON",
+   "text": "It's a flower. A whole valley of them. Made out of rust."
+  },
+  {
+   "id": "SWL02_005",
+   "mission": "WL02",
+   "speaker": "NOVA",
+   "text": "Tell no one. They'll want to build on it."
+  },
+  {
+   "id": "SWL03_001",
+   "mission": "WL03",
+   "speaker": "QUARTERMASTER VANE",
+   "text": "Twelve crates of rations vanished from my store. The thief left a note: 'Sorry. The kids were hungry.'"
+  },
+  {
+   "id": "SWL03_002",
+   "mission": "WL03",
+   "speaker": "QUARTERMASTER VANE",
+   "text": "I don't want him punished. I want to know how many kids."
+  },
+  {
+   "id": "SWL03_003",
+   "mission": "WL03",
+   "speaker": "NOVA",
+   "text": "A small cart, one wheel bent. Heading for the old school."
+  },
+  {
+   "id": "SWL03_004",
+   "mission": "WL03",
+   "speaker": "QUARTERMASTER VANE",
+   "text": "Fourteen. And a teacher with a bad leg. Then they eat as long as I'm quartermaster. Lose the crates from the books."
+  },
+  {
+   "id": "SWL04_001",
+   "mission": "WL04",
+   "speaker": "BIG DEE",
+   "text": "Joss was the best wrench in the wastes. Last week the Hollow Crown crew offered him double. He took it."
+  },
+  {
+   "id": "SWL04_002",
+   "mission": "WL04",
+   "speaker": "BIG DEE",
+   "text": "I don't want to beat him up. I want to ask him why."
+  },
+  {
+   "id": "SWL04_003",
+   "mission": "WL04",
+   "speaker": "NOVA",
+   "text": "He's on the pit floor, working. There's a guard behind him."
+  },
+  {
+   "id": "SWL04_004",
+   "mission": "WL04",
+   "speaker": "JOSS",
+   "text": "I didn't take their money to leave. I took it to pay Dee's debts. Tell her I'll be home by Friday."
+  },
+  {
+   "id": "SWL04_005",
+   "mission": "WL04",
+   "speaker": "NOVA",
+   "text": "That's a very expensive way to be loyal."
+  },
+  {
+   "id": "SWL05_001",
+   "mission": "WL05",
+   "speaker": "OLD MARU",
+   "text": "There's a storm out over the Crater. A real one. Forty years since I felt rain. I want to be standing in it."
+  },
+  {
+   "id": "SWL05_002",
+   "mission": "WL05",
+   "speaker": "OLD MARU",
+   "text": "I can't walk that far. Carry me? Please."
+  },
+  {
+   "id": "SWL05_003",
+   "mission": "WL05",
+   "speaker": "NOVA",
+   "text": "The storm's real. It's unusual enough to be a Fracture rain. It'll taste of metal."
+  },
+  {
+   "id": "SWL05_004",
+   "mission": "WL05",
+   "speaker": "NOVA",
+   "text": "Raiders have smelled the water. They'll want to collect it."
+  },
+  {
+   "id": "SWL05_005",
+   "mission": "WL05",
+   "speaker": "OLD MARU",
+   "text": "It tastes like rust. Isn't it wonderful?"
+  },
+  {
+   "id": "SWL06_001",
+   "mission": "WL06",
+   "speaker": "WARLORD HEX",
+   "text": "I'm told you're the only Operator they'll let in. I want to talk. Ten minutes, no shooting."
+  },
+  {
+   "id": "SWL06_002",
+   "mission": "WL06",
+   "speaker": "WARLORD HEX",
+   "text": "My people are hungry. The Legion's closed the roads. I can't feed them without raiding."
+  },
+  {
+   "id": "SWL06_003",
+   "mission": "WL06",
+   "speaker": "NOVA",
+   "text": "The Legion will listen if you ask. But she may be lying."
+  },
+  {
+   "id": "SWL06_004",
+   "mission": "WL06",
+   "speaker": "WARLORD HEX",
+   "text": "You'll tell them? I didn't think you would. Tell them I keep my word. Ask the dust."
+  },
+  {
+   "id": "SWL06_005",
+   "mission": "WL06",
+   "speaker": "WARLORD HEX",
+   "text": "Raids stop first. Hmm. Fair. My people won't like it, but they'll like starving less."
+  },
+  {
+   "id": "SWL07_001",
+   "mission": "WL07",
+   "speaker": "SERGEANT OKONKWO",
+   "text": "Eight trucks, forty tonnes of water, one road. Raiders know every mile. We could use someone fast and cheerful."
+  },
+  {
+   "id": "SWL07_002",
+   "mission": "WL07",
+   "speaker": "SERGEANT OKONKWO",
+   "text": "Go ahead. I'll bring up the rear."
+  },
+  {
+   "id": "SWL07_003",
+   "mission": "WL07",
+   "speaker": "NOVA",
+   "text": "Road's clear for two miles. Then a barricade."
+  },
+  {
+   "id": "SWL07_004",
+   "mission": "WL07",
+   "speaker": "NOVA",
+   "text": "Eight raiders behind a burning truck."
+  },
+  {
+   "id": "SWL07_005",
+   "mission": "WL07",
+   "speaker": "SERGEANT OKONKWO",
+   "text": "Eight trucks. Eight. Not one scratch. The Legion owes you a drink."
+  },
+  {
+   "id": "SWL08_001",
+   "mission": "WL08",
+   "speaker": "CLERK EBO",
+   "text": "We want to count everyone living on the surface. Nobody wants to be counted. They think it's a tax."
+  },
+  {
+   "id": "SWL08_002",
+   "mission": "WL08",
+   "speaker": "CLERK EBO",
+   "text": "You're trusted. Knock on a few doors. Tell them it's for the water ration."
+  },
+  {
+   "id": "SWL08_003",
+   "mission": "WL08",
+   "speaker": "NOVA",
+   "text": "Forty doors. Half of them won't open."
+  },
+  {
+   "id": "SWL08_004",
+   "mission": "WL08",
+   "speaker": "NOVA",
+   "text": "One of the households has a crew of looters in the cellar. They're not happy."
+  },
+  {
+   "id": "SWL08_005",
+   "mission": "WL08",
+   "speaker": "CLERK EBO",
+   "text": "Two hundred and seven. More than we guessed. We'll need more water."
+  },
+  {
+   "id": "SWL09_001",
+   "mission": "WL09",
+   "speaker": "RADIO",
+   "text": "Rust Port to everyone. Dust wall at four miles, moving at forty. Get indoors. Repeat, get indoors."
+  },
+  {
+   "id": "SWL09_002",
+   "mission": "WL09",
+   "speaker": "NOVA",
+   "text": "It's a full Fracture haboob. We have twenty minutes."
+  },
+  {
+   "id": "SWL09_003",
+   "mission": "WL09",
+   "speaker": "NOVA",
+   "text": "Open the warehouse doors. Everyone inside."
+  },
+  {
+   "id": "SWL09_004",
+   "mission": "WL09",
+   "speaker": "NOVA",
+   "text": "It's passed. The harbour is under a foot of orange sand and nobody's missing."
+  },
+  {
+   "id": "SWL10_001",
+   "mission": "WL10",
+   "speaker": "RADIO",
+   "text": "Tanker down on the town road. Everyone's going for the fuel. Someone's going to light a cigarette."
+  },
+  {
+   "id": "SWL10_002",
+   "mission": "WL10",
+   "speaker": "NOVA",
+   "text": "Eighty thousand litres. And a hundred people with buckets."
+  },
+  {
+   "id": "SWL10_003",
+   "mission": "WL10",
+   "speaker": "NOVA",
+   "text": "Don't shoot anyone. Do shout."
+  },
+  {
+   "id": "SWL10_004",
+   "mission": "WL10",
+   "speaker": "NOVA",
+   "text": "The Legion's tanker crew is here to pump it out. Nobody lit anything."
+  },
+  {
+   "id": "SWL11_001",
+   "mission": "WL11",
+   "speaker": "ANNOUNCER JACKS",
+   "text": "The headliner's got a broken arm. Two thousand people in the stands. You. You'll do."
+  },
+  {
+   "id": "SWL11_002",
+   "mission": "WL11",
+   "speaker": "ANNOUNCER JACKS",
+   "text": "It's a wreck-everything derby. Last one moving wins."
+  },
+  {
+   "id": "SWL11_003",
+   "mission": "WL11",
+   "speaker": "NOVA",
+   "text": "Six cars, no rules. Don't get cornered."
+  },
+  {
+   "id": "SWL11_004",
+   "mission": "WL11",
+   "speaker": "ANNOUNCER JACKS",
+   "text": "The crowd's on its feet. Thirty thousand eyes can't be wrong."
+  },
+  {
+   "id": "SWL12_001",
+   "mission": "WL12",
+   "speaker": "MOTHER CABLE",
+   "text": "Tonight the Crater sings. Everyone goes up to the rim to listen. Come. It's the only church I trust."
+  },
+  {
+   "id": "SWL12_002",
+   "mission": "WL12",
+   "speaker": "MOTHER CABLE",
+   "text": "Be still when you hear it."
+  },
+  {
+   "id": "SWL12_003",
+   "mission": "WL12",
+   "speaker": "NOVA",
+   "text": "It's a resonance. The crater is a bell and the wind is the clapper."
+  },
+  {
+   "id": "SWL12_004",
+   "mission": "WL12",
+   "speaker": "NOVA",
+   "text": "Raiders have heard the congregation. Don't let them break the silence."
+  },
+  {
+   "id": "SWL12_005",
+   "mission": "WL12",
+   "speaker": "MOTHER CABLE",
+   "text": "Did you hear it? Underneath? A name. Whose name, d'you think?"
+  },
+  {
+   "id": "SEM01_001",
+   "mission": "EM01",
+   "speaker": "SMITH KALEB",
+   "text": "My apprentice Dara flinches at every spark. In Obsidian Reach, that's like a sailor afraid of water."
+  },
+  {
+   "id": "SEM01_002",
+   "mission": "EM01",
+   "speaker": "SMITH KALEB",
+   "text": "Take her to the cavern vent. She needs to see the fire isn't an enemy."
+  },
+  {
+   "id": "SEM01_003",
+   "mission": "EM01",
+   "speaker": "NOVA",
+   "text": "Stay close to her. She's shaking."
+  },
+  {
+   "id": "SEM01_004",
+   "mission": "EM01",
+   "speaker": "DARA",
+   "text": "They're so bright. They're just... bright. They're not cruel at all."
+  },
+  {
+   "id": "SEM01_005",
+   "mission": "EM01",
+   "speaker": "DARA",
+   "text": "I'll hold the tongs myself tomorrow."
+  },
+  {
+   "id": "SEM02_001",
+   "mission": "EM02",
+   "speaker": "COOK PETRA",
+   "text": "Sixty soldiers, a stew, and not a single onion. The depot burned. I need whatever's left."
+  },
+  {
+   "id": "SEM02_002",
+   "mission": "EM02",
+   "speaker": "COOK PETRA",
+   "text": "There's a root cellar by the old docks. They'll have kept some."
+  },
+  {
+   "id": "SEM02_003",
+   "mission": "EM02",
+   "speaker": "NOVA",
+   "text": "The cellar's under a collapsed warehouse."
+  },
+  {
+   "id": "SEM02_004",
+   "mission": "EM02",
+   "speaker": "NOVA",
+   "text": "Fracture rats. The size of dogs. They guard the onions."
+  },
+  {
+   "id": "SEM02_005",
+   "mission": "EM02",
+   "speaker": "COOK PETRA",
+   "text": "Onions! Real onions! I could kiss you."
+  },
+  {
+   "id": "SEM03_001",
+   "mission": "EM03",
+   "speaker": "TALLIS",
+   "text": "I write my poems in black glass. If the stone cracks, the poem dies. Every block I get is flawed."
+  },
+  {
+   "id": "SEM03_002",
+   "mission": "EM03",
+   "speaker": "TALLIS",
+   "text": "There's a perfect seam on the north ridge. Rumoured. Guarded."
+  },
+  {
+   "id": "SEM03_003",
+   "mission": "EM03",
+   "speaker": "NOVA",
+   "text": "It's real. A single sheet of obsidian, clean as a mirror."
+  },
+  {
+   "id": "SEM03_004",
+   "mission": "EM03",
+   "speaker": "NOVA",
+   "text": "Dominion remnants. They want the glass for lens-making."
+  },
+  {
+   "id": "SEM03_005",
+   "mission": "EM03",
+   "speaker": "TALLIS",
+   "text": "It rings when you tap it. Like a bell. Thank you. I'll write you the first line."
+  },
+  {
+   "id": "SEM04_001",
+   "mission": "EM04",
+   "speaker": "OLD CASSIAN",
+   "text": "My wife died when the Spire went dark. I light it every dusk so she can find her way home. The garrison says it draws bombers."
+  },
+  {
+   "id": "SEM04_002",
+   "mission": "EM04",
+   "speaker": "OLD CASSIAN",
+   "text": "Help an old man up the stairs?"
+  },
+  {
+   "id": "SEM04_003",
+   "mission": "EM04",
+   "speaker": "NOVA",
+   "text": "It's seven hundred steps. He's done it every night for two years."
+  },
+  {
+   "id": "SEM04_004",
+   "mission": "EM04",
+   "speaker": "OLD CASSIAN",
+   "text": "There. She'll see it. Do you think the garrison will mind?"
+  },
+  {
+   "id": "SEM04_005",
+   "mission": "EM04",
+   "speaker": "PLAYER",
+   "text": "Not tonight."
+  },
+  {
+   "id": "SEM05_001",
+   "mission": "EM05",
+   "speaker": "NAYA",
+   "text": "I cast into the lava. Cooled in the sea, the bait comes out glass. Last week I pulled out a ring."
+  },
+  {
+   "id": "SEM05_002",
+   "mission": "EM05",
+   "speaker": "NAYA",
+   "text": "Today I pulled out a hand. A glass hand. It waved."
+  },
+  {
+   "id": "SEM05_003",
+   "mission": "EM05",
+   "speaker": "NOVA",
+   "text": "A figure made of cooled glass, walking along the outfall. Following."
+  },
+  {
+   "id": "SEM05_004",
+   "mission": "EM05",
+   "speaker": "NAYA",
+   "text": "It's shy. It wants to stay with me. Can it?"
+  },
+  {
+   "id": "SEM05_005",
+   "mission": "EM05",
+   "speaker": "NOVA",
+   "text": "It's harmless. It's a memory in glass."
+  },
+  {
+   "id": "SEM06_001",
+   "mission": "EM06",
+   "speaker": "FOREMAN GRAUN",
+   "text": "There's one seam left under the Reach. Orlan's crew says it's theirs. I say it's ours. They've got guns. I've got a long memory."
+  },
+  {
+   "id": "SEM06_002",
+   "mission": "EM06",
+   "speaker": "FOREMAN GRAUN",
+   "text": "Go and look at the seam. Tell me whose side of the line it's on."
+  },
+  {
+   "id": "SEM06_003",
+   "mission": "EM06",
+   "speaker": "NOVA",
+   "text": "It straddles the line exactly. Half in each claim."
+  },
+  {
+   "id": "SEM06_004",
+   "mission": "EM06",
+   "speaker": "NOVA",
+   "text": "They've both brought crews. Stop it before it starts."
+  },
+  {
+   "id": "SEM06_005",
+   "mission": "EM06",
+   "speaker": "NOVA",
+   "text": "Seam shared. Both foundries burning the same coal. It'll hold as long as the coal does."
+  },
+  {
+   "id": "SEM07_001",
+   "mission": "EM07",
+   "speaker": "COLONEL WEST",
+   "text": "A satellite site. Project Dominion. Eleven personnel, we think, all of them armed. I want it quiet."
+  },
+  {
+   "id": "SEM07_002",
+   "mission": "EM07",
+   "speaker": "COLONEL WEST",
+   "text": "You'll have two minutes before the next patrol."
+  },
+  {
+   "id": "SEM07_003",
+   "mission": "EM07",
+   "speaker": "NOVA",
+   "text": "Cameras at each corner. We can slip between sweeps."
+  },
+  {
+   "id": "SEM07_004",
+   "mission": "EM07",
+   "speaker": "NOVA",
+   "text": "It's all here. Names, shipments, orders."
+  },
+  {
+   "id": "SEM07_005",
+   "mission": "EM07",
+   "speaker": "COLONEL WEST",
+   "text": "This changes things. Good. I'll take it from here."
+  },
+  {
+   "id": "SEM08_001",
+   "mission": "EM08",
+   "speaker": "SERGEANT ORTEGA",
+   "text": "We ship out Friday. Half of us won't be back. We want to sing. We just need a stage."
+  },
+  {
+   "id": "SEM08_002",
+   "mission": "EM08",
+   "speaker": "SERGEANT ORTEGA",
+   "text": "The old forge floor's big enough. But it's full of crates."
+  },
+  {
+   "id": "SEM08_003",
+   "mission": "EM08",
+   "speaker": "NOVA",
+   "text": "Fire sprites are nesting in the old crates."
+  },
+  {
+   "id": "SEM08_004",
+   "mission": "EM08",
+   "speaker": "NOVA",
+   "text": "The sound will draw things. Keep them away."
+  },
+  {
+   "id": "SEM08_005",
+   "mission": "EM08",
+   "speaker": "SERGEANT ORTEGA",
+   "text": "Every verse. Every one. Thank you."
+  },
+  {
+   "id": "SEM09_001",
+   "mission": "EM09",
+   "speaker": "RADIO",
+   "text": "Docks to all hands. The channel's overtopping. Move the barges. Move everything."
+  },
+  {
+   "id": "SEM09_002",
+   "mission": "EM09",
+   "speaker": "NOVA",
+   "text": "The pressure's building. Something is pushing from below."
+  },
+  {
+   "id": "SEM09_003",
+   "mission": "EM09",
+   "speaker": "NOVA",
+   "text": "Don't let anyone stay on the lower quay."
+  },
+  {
+   "id": "SEM09_004",
+   "mission": "EM09",
+   "speaker": "NOVA",
+   "text": "The channel's crested. It's falling. Everyone's clear."
+  },
+  {
+   "id": "SEM10_001",
+   "mission": "EM10",
+   "speaker": "RADIO",
+   "text": "All Ash Outpost, masks on. The ash is heavy. Don't breathe it. Don't light fires."
+  },
+  {
+   "id": "SEM10_002",
+   "mission": "EM10",
+   "speaker": "NOVA",
+   "text": "It's falling in sheets. Something is walking in it."
+  },
+  {
+   "id": "SEM10_003",
+   "mission": "EM10",
+   "speaker": "NOVA",
+   "text": "Silhouettes. Made of the ash itself."
+  },
+  {
+   "id": "SEM10_004",
+   "mission": "EM10",
+   "speaker": "NOVA",
+   "text": "When the ash settles, it's very quiet. And very white. Like the world is clean."
+  },
+  {
+   "id": "SEM11_001",
+   "mission": "EM11",
+   "speaker": "SMITH KALEB",
+   "text": "Forge Night. Everyone brings something that needs mending. The fire here takes any flaw out of any steel."
+  },
+  {
+   "id": "SEM11_002",
+   "mission": "EM11",
+   "speaker": "SMITH KALEB",
+   "text": "Mind the crowd. And mind the sparks."
+  },
+  {
+   "id": "SEM11_003",
+   "mission": "EM11",
+   "speaker": "NOVA",
+   "text": "A long queue and a short temper in every line."
+  },
+  {
+   "id": "SEM11_004",
+   "mission": "EM11",
+   "speaker": "SMITH KALEB",
+   "text": "Dawn. Every blade mended. I think there's something for you on the anvil."
+  },
+  {
+   "id": "SEM12_001",
+   "mission": "EM12",
+   "speaker": "OLD CASSIAN",
+   "text": "It's burning blue. I never lit it blue. It's her. It's her answering."
+  },
+  {
+   "id": "SEM12_002",
+   "mission": "EM12",
+   "speaker": "NOVA",
+   "text": "It's a Fracture resonance. And it's not hostile."
+  },
+  {
+   "id": "SEM12_003",
+   "mission": "EM12",
+   "speaker": "NOVA",
+   "text": "Don't touch the flame. It's listening."
+  },
+  {
+   "id": "SEM12_004",
+   "mission": "EM12",
+   "speaker": "OLD CASSIAN",
+   "text": "She says she's well. That she's not alone. Thank you for coming up with me."
+  },
+  {
+   "id": "SSO01_001",
+   "mission": "SO01",
+   "speaker": "WELL-MASTER YUSRA",
+   "text": "Sixty years it's given water. Yesterday it gave sand. I'll not leave it till I know why."
+  },
+  {
+   "id": "SSO01_002",
+   "mission": "SO01",
+   "speaker": "WELL-MASTER YUSRA",
+   "text": "Climb down. Look. My knees can't."
+  },
+  {
+   "id": "SSO01_003",
+   "mission": "SO01",
+   "speaker": "NOVA",
+   "text": "The shaft's blocked at the bottom by something solid and warm."
+  },
+  {
+   "id": "SSO01_004",
+   "mission": "SO01",
+   "speaker": "NOVA",
+   "text": "A burrower. A big one. It's sleeping on the spring."
+  },
+  {
+   "id": "SSO01_005",
+   "mission": "SO01",
+   "speaker": "NOVA",
+   "text": "The water's running again. Cold and sweet."
+  },
+  {
+   "id": "SSO02_001",
+   "mission": "SO02",
+   "speaker": "GUIDE SAMIRA",
+   "text": "I took eleven in. I brought ten out. He wandered off while I was pointing at a rock."
+  },
+  {
+   "id": "SSO02_002",
+   "mission": "SO02",
+   "speaker": "GUIDE SAMIRA",
+   "text": "He's a banker. He'll hate it. Please."
+  },
+  {
+   "id": "SSO02_003",
+   "mission": "SO02",
+   "speaker": "NOVA",
+   "text": "Polished leather. It's a very expensive shoe."
+  },
+  {
+   "id": "SSO02_004",
+   "mission": "SO02",
+   "speaker": "BANKER",
+   "text": "I'm an excellent negotiator, but these animals refuse to be reasoned with."
+  },
+  {
+   "id": "SSO02_005",
+   "mission": "SO02",
+   "speaker": "NOVA",
+   "text": "He tipped Samira in advance. Generously."
+  },
+  {
+   "id": "SSO03_001",
+   "mission": "SO03",
+   "speaker": "ILEANA",
+   "text": "I sing at dawn. The columns hum a note. My mother did this. And her mother."
+  },
+  {
+   "id": "SSO03_002",
+   "mission": "SO03",
+   "speaker": "ILEANA",
+   "text": "Last week the columns went silent. I think they're waiting for something."
+  },
+  {
+   "id": "SSO03_003",
+   "mission": "SO03",
+   "speaker": "NOVA",
+   "text": "There's a resonator in each capital. Dust has clogged them."
+  },
+  {
+   "id": "SSO03_004",
+   "mission": "SO03",
+   "speaker": "ILEANA",
+   "text": "Can you hear it? The whole Colonnade. Thank you."
+  },
+  {
+   "id": "SSO04_001",
+   "mission": "SO04",
+   "speaker": "MECHANIC TARIK",
+   "text": "Someone took my toolbox. Forty years of tools. The convoy leaves at dawn and the lead truck is dead."
+  },
+  {
+   "id": "SSO04_002",
+   "mission": "SO04",
+   "speaker": "MECHANIC TARIK",
+   "text": "A thief doesn't carry that far. Try the dune market."
+  },
+  {
+   "id": "SSO04_003",
+   "mission": "SO04",
+   "speaker": "NOVA",
+   "text": "A stall selling suspiciously familiar spanners."
+  },
+  {
+   "id": "SSO04_004",
+   "mission": "SO04",
+   "speaker": "NOVA",
+   "text": "The thieves aren't happy about losing a sale."
+  },
+  {
+   "id": "SSO04_005",
+   "mission": "SO04",
+   "speaker": "MECHANIC TARIK",
+   "text": "Every tool. In order. Even the one I lost in 1998."
+  },
+  {
+   "id": "SSO05_001",
+   "mission": "SO05",
+   "speaker": "TECH RIVKA",
+   "text": "At midnight, the whole array turns east. Away from the dunes. Like it's tracking a second sun."
+  },
+  {
+   "id": "SSO05_002",
+   "mission": "SO05",
+   "speaker": "TECH RIVKA",
+   "text": "I can't tell the colonel. He'll think I've cracked."
+  },
+  {
+   "id": "SSO05_003",
+   "mission": "SO05",
+   "speaker": "NOVA",
+   "text": "They're all pointed at a patch of sky over the sunken arcology."
+  },
+  {
+   "id": "SSO05_004",
+   "mission": "SO05",
+   "speaker": "TECH RIVKA",
+   "text": "A signal from beneath the sand. The arcology is awake?"
+  },
+  {
+   "id": "SSO05_005",
+   "mission": "SO05",
+   "speaker": "NOVA",
+   "text": "Not yet. Only dreaming."
+  },
+  {
+   "id": "SSO06_001",
+   "mission": "SO06",
+   "speaker": "CARAVAN-MASTER HADI",
+   "text": "Never drive past a stranded truck. Never take the last water. Never leave a stranger in the sand. The young ones don't know them."
+  },
+  {
+   "id": "SSO06_002",
+   "mission": "SO06",
+   "speaker": "CARAVAN-MASTER HADI",
+   "text": "Show them. Take them out. Let them see why."
+  },
+  {
+   "id": "SSO06_003",
+   "mission": "SO06",
+   "speaker": "NOVA",
+   "text": "Four young drivers behind you. Don't lose them."
+  },
+  {
+   "id": "SSO06_004",
+   "mission": "SO06",
+   "speaker": "NOVA",
+   "text": "Lesson one. Everyone stops."
+  },
+  {
+   "id": "SSO06_005",
+   "mission": "SO06",
+   "speaker": "CARAVAN-MASTER HADI",
+   "text": "Now they know. Thank you."
+  },
+  {
+   "id": "SSO07_001",
+   "mission": "SO07",
+   "speaker": "SURVEYOR TOLLIVER",
+   "text": "The Legion, the Ascendancy and the Dune Gate Compact all say they have rights. I'm the only one with a map."
+  },
+  {
+   "id": "SSO07_002",
+   "mission": "SO07",
+   "speaker": "SURVEYOR TOLLIVER",
+   "text": "Get to the Vault door first. It'll decide who gets in."
+  },
+  {
+   "id": "SSO07_003",
+   "mission": "SO07",
+   "speaker": "NOVA",
+   "text": "Two other convoys on the same dune."
+  },
+  {
+   "id": "SSO07_004",
+   "mission": "SO07",
+   "speaker": "NOVA",
+   "text": "Both convoys have brought guns."
+  },
+  {
+   "id": "SSO07_005",
+   "mission": "SO07",
+   "speaker": "SURVEYOR TOLLIVER",
+   "text": "First in. Fair and square. I'll write the ledger."
+  },
+  {
+   "id": "SSO08_001",
+   "mission": "SO08",
+   "speaker": "COURIER LEILA",
+   "text": "One crystal, the size of my fist. It sings if you jostle it. If it sings, everything in the city turns to glass."
+  },
+  {
+   "id": "SSO08_002",
+   "mission": "SO08",
+   "speaker": "COURIER LEILA",
+   "text": "Smooth driving, please."
+  },
+  {
+   "id": "SSO08_003",
+   "mission": "SO08",
+   "speaker": "NOVA",
+   "text": "It's humming a little. Easy."
+  },
+  {
+   "id": "SSO08_004",
+   "mission": "SO08",
+   "speaker": "NOVA",
+   "text": "It's trying to resonate with the Spire. Keep it quiet."
+  },
+  {
+   "id": "SSO08_005",
+   "mission": "SO08",
+   "speaker": "COURIER LEILA",
+   "text": "Delivered, whole, and silent. Mother of mercy."
+  },
+  {
+   "id": "SSO09_001",
+   "mission": "SO09",
+   "speaker": "RADIO",
+   "text": "Solara Control to all. Sandstorm. Fifteen minutes. Everyone to the shelters."
+  },
+  {
+   "id": "SSO09_002",
+   "mission": "SO09",
+   "speaker": "NOVA",
+   "text": "There's more in it than sand. Voices."
+  },
+  {
+   "id": "SSO09_003",
+   "mission": "SO09",
+   "speaker": "NOVA",
+   "text": "The voices want in."
+  },
+  {
+   "id": "SSO09_004",
+   "mission": "SO09",
+   "speaker": "NOVA",
+   "text": "It's passed. A little girl's asking whose voices those were. I don't know."
+  },
+  {
+   "id": "SSO10_001",
+   "mission": "SO10",
+   "speaker": "RANGER YASIR",
+   "text": "Towers, domes, lights. Where there was nothing yesterday. And forty of our people just walked in."
+  },
+  {
+   "id": "SSO10_002",
+   "mission": "SO10",
+   "speaker": "NOVA",
+   "text": "It's a Fracture mirage. It feeds on the people inside."
+  },
+  {
+   "id": "SSO10_003",
+   "mission": "SO10",
+   "speaker": "NOVA",
+   "text": "The streets look real. The things walking them aren't."
+  },
+  {
+   "id": "SSO10_004",
+   "mission": "SO10",
+   "speaker": "RANGER YASIR",
+   "text": "Forty and one. The extra one's a boy who joined them for the free ice cream."
+  },
+  {
+   "id": "SSO11_001",
+   "mission": "SO11",
+   "speaker": "RANGER YASIR",
+   "text": "The Moving Basin's shifted. A pilgrim column of sixty is in it up to the knees."
+  },
+  {
+   "id": "SSO11_002",
+   "mission": "SO11",
+   "speaker": "NOVA",
+   "text": "Hurry. It's a slow fall. But it doesn't stop."
+  },
+  {
+   "id": "SSO11_003",
+   "mission": "SO11",
+   "speaker": "NOVA",
+   "text": "Raiders have noticed. They want the pilgrims' donations."
+  },
+  {
+   "id": "SSO11_004",
+   "mission": "SO11",
+   "speaker": "RANGER YASIR",
+   "text": "Sixty alive. I will tell that story at my wedding."
+  },
+  {
+   "id": "SSO12_001",
+   "mission": "SO12",
+   "speaker": "ILEANA",
+   "text": "Midsummer. A thousand lanterns. Everyone dances on the steps. And somebody always starts a fight."
+  },
+  {
+   "id": "SSO12_002",
+   "mission": "SO12",
+   "speaker": "ILEANA",
+   "text": "Keep the peace, please. Gently."
+  },
+  {
+   "id": "SSO12_003",
+   "mission": "SO12",
+   "speaker": "NOVA",
+   "text": "They're lighting the lanterns. Beautiful. And very flammable."
+  },
+  {
+   "id": "SSO12_004",
+   "mission": "SO12",
+   "speaker": "ILEANA",
+   "text": "Dawn. Every lantern lit and every dancer home. What a year."
+  },
+  {
+   "id": "SFV01_001",
+   "mission": "FV01",
+   "speaker": "COOK BENEDIKT",
+   "text": "One lemon. I've kept it three years in the ice, for a day someone needs it. Today the doctor says someone does."
+  },
+  {
+   "id": "SFV01_002",
+   "mission": "FV01",
+   "speaker": "COOK BENEDIKT",
+   "text": "It's in the glacier cave. It's been moved. Please."
+  },
+  {
+   "id": "SFV01_003",
+   "mission": "FV01",
+   "speaker": "NOVA",
+   "text": "It's cold enough to freeze breath. The cache is a hundred metres in."
+  },
+  {
+   "id": "SFV01_004",
+   "mission": "FV01",
+   "speaker": "NOVA",
+   "text": "Small, white, and very fast."
+  },
+  {
+   "id": "SFV01_005",
+   "mission": "FV01",
+   "speaker": "NOVA",
+   "text": "The lemon's whole. Frozen solid, like a little sun."
+  },
+  {
+   "id": "SFV02_001",
+   "mission": "FV02",
+   "speaker": "ELDER ISARA",
+   "text": "We carve each child's name on the standing ice. Four years the ice has been moving. The first names are gone."
+  },
+  {
+   "id": "SFV02_002",
+   "mission": "FV02",
+   "speaker": "ELDER ISARA",
+   "text": "There's a stable face on the Black Spine. We need a guard while we carve."
+  },
+  {
+   "id": "SFV02_003",
+   "mission": "FV02",
+   "speaker": "NOVA",
+   "text": "The face is a mirror. Smooth, straight, and permanent."
+  },
+  {
+   "id": "SFV02_004",
+   "mission": "FV02",
+   "speaker": "NOVA",
+   "text": "Whiteout wraiths. They hate words."
+  },
+  {
+   "id": "SFV02_005",
+   "mission": "FV02",
+   "speaker": "ELDER ISARA",
+   "text": "Two hundred and nine names. Safe, for a thousand winters."
+  },
+  {
+   "id": "SFV03_001",
+   "mission": "FV03",
+   "speaker": "TECH SIGRID",
+   "text": "Every night at three, the buried relay carries my brother's voice. He died on the shelf six winters ago."
+  },
+  {
+   "id": "SFV03_002",
+   "mission": "FV03",
+   "speaker": "TECH SIGRID",
+   "text": "Is it him? Or something wearing him?"
+  },
+  {
+   "id": "SFV03_003",
+   "mission": "FV03",
+   "speaker": "NOVA",
+   "text": "It's half under the snow. We'll hear it from here."
+  },
+  {
+   "id": "SFV03_004",
+   "mission": "FV03",
+   "speaker": "NOVA",
+   "text": "It was the Choir. A listener. It learned his voice from the old recordings."
+  },
+  {
+   "id": "SFV03_005",
+   "mission": "FV03",
+   "speaker": "TECH SIGRID",
+   "text": "Then I'll hear him say goodnight one more time. And let it be the last."
+  },
+  {
+   "id": "SFV04_001",
+   "mission": "FV04",
+   "speaker": "MIKKEL",
+   "text": "Aska ran past the flags this morning. She never does. She was following a sound."
+  },
+  {
+   "id": "SFV04_002",
+   "mission": "FV04",
+   "speaker": "MIKKEL",
+   "text": "I can't go past the flags. It's the rule. You can."
+  },
+  {
+   "id": "SFV04_003",
+   "mission": "FV04",
+   "speaker": "NOVA",
+   "text": "Small prints. Then a big bear's. They're walking side by side."
+  },
+  {
+   "id": "SFV04_004",
+   "mission": "FV04",
+   "speaker": "NOVA",
+   "text": "She's on a ledge. Something's circling her. And she isn't afraid."
+  },
+  {
+   "id": "SFV04_005",
+   "mission": "FV04",
+   "speaker": "MIKKEL",
+   "text": "Aska! She brought a friend home?"
+  },
+  {
+   "id": "SFV04_006",
+   "mission": "FV04",
+   "speaker": "NOVA",
+   "text": "A tiny snow fox. I think it chose her."
+  },
+  {
+   "id": "SFV05_001",
+   "mission": "FV05",
+   "speaker": "DR. FJELL",
+   "text": "My markers are a mile from where I put them. The shelf is walking."
+  },
+  {
+   "id": "SFV05_002",
+   "mission": "FV05",
+   "speaker": "DR. FJELL",
+   "text": "I need more markers. And someone to hold the line while I set them."
+  },
+  {
+   "id": "SFV05_003",
+   "mission": "FV05",
+   "speaker": "NOVA",
+   "text": "The ice is groaning. Things are coming up out of the cracks."
+  },
+  {
+   "id": "SFV05_004",
+   "mission": "FV05",
+   "speaker": "DR. FJELL",
+   "text": "It's moving toward the Black Spine. Toward something. Why?"
+  },
+  {
+   "id": "SFV06_001",
+   "mission": "FV06",
+   "speaker": "RANGER ULLA",
+   "text": "The supply sled left the station six days ago. It never arrived at the post. We've got three days of food."
+  },
+  {
+   "id": "SFV06_002",
+   "mission": "FV06",
+   "speaker": "RANGER ULLA",
+   "text": "It followed the shelf road. You can track it by the runners."
+  },
+  {
+   "id": "SFV06_003",
+   "mission": "FV06",
+   "speaker": "NOVA",
+   "text": "There. Runner marks. The sled swerved off here."
+  },
+  {
+   "id": "SFV06_004",
+   "mission": "FV06",
+   "speaker": "NOVA",
+   "text": "A crew of scavengers has taken it."
+  },
+  {
+   "id": "SFV06_005",
+   "mission": "FV06",
+   "speaker": "RANGER ULLA",
+   "text": "Every crate. Every tin. We eat tomorrow."
+  },
+  {
+   "id": "SFV07_001",
+   "mission": "FV07",
+   "speaker": "OBSERVER TEIJO",
+   "text": "We listen to the ice. Nothing speaks. Tonight it might. I'd rather not be alone."
+  },
+  {
+   "id": "SFV07_002",
+   "mission": "FV07",
+   "speaker": "OBSERVER TEIJO",
+   "text": "Sit. Be still. And please, whatever you hear, don't answer."
+  },
+  {
+   "id": "SFV07_003",
+   "mission": "FV07",
+   "speaker": "NOVA",
+   "text": "It's a voice. Many voices. Under the ice."
+  },
+  {
+   "id": "SFV07_004",
+   "mission": "FV07",
+   "speaker": "OBSERVER TEIJO",
+   "text": "Dawn. Not one of us said a word. We'll talk about this over the best coffee I own."
+  },
+  {
+   "id": "SFV08_001",
+   "mission": "FV08",
+   "speaker": "GUILD-MASTER ODDNY",
+   "text": "Three guides lost in the fields last winter. We need a marked line before the thaw. Flags every fifty paces."
+  },
+  {
+   "id": "SFV08_002",
+   "mission": "FV08",
+   "speaker": "ODDNY",
+   "text": "You walk first. We follow and flag."
+  },
+  {
+   "id": "SFV08_003",
+   "mission": "FV08",
+   "speaker": "NOVA",
+   "text": "Left of the blue ice. Right of the hollow. Straight, then straight again."
+  },
+  {
+   "id": "SFV08_004",
+   "mission": "FV08",
+   "speaker": "NOVA",
+   "text": "They've been following us the whole way."
+  },
+  {
+   "id": "SFV08_005",
+   "mission": "FV08",
+   "speaker": "ODDNY",
+   "text": "A flagged line. All the way across. We'll name it after you."
+  },
+  {
+   "id": "SFV09_001",
+   "mission": "FV09",
+   "speaker": "RADIO",
+   "text": "Station to camp. We have a whiteout. Visibility zero. Do not move."
+  },
+  {
+   "id": "SFV09_002",
+   "mission": "FV09",
+   "speaker": "NOVA",
+   "text": "There's someone out in it, calling."
+  },
+  {
+   "id": "SFV09_003",
+   "mission": "FV09",
+   "speaker": "NOVA",
+   "text": "Fire the flares. Keep the beacon burning."
+  },
+  {
+   "id": "SFV09_004",
+   "mission": "FV09",
+   "speaker": "NOVA",
+   "text": "It's lifting. The last of the herders are in. Every one."
+  },
+  {
+   "id": "SFV10_001",
+   "mission": "FV10",
+   "speaker": "ELDER ISARA",
+   "text": "It happens once in a generation. The sky comes down and sings."
+  },
+  {
+   "id": "SFV10_002",
+   "mission": "FV10",
+   "speaker": "NOVA",
+   "text": "It's a Fracture. A gentle one."
+  },
+  {
+   "id": "SFV10_003",
+   "mission": "FV10",
+   "speaker": "NOVA",
+   "text": "Raiders have smelled the crowd."
+  },
+  {
+   "id": "SFV10_004",
+   "mission": "FV10",
+   "speaker": "ELDER ISARA",
+   "text": "We'll tell our grandchildren. And they won't believe us."
+  },
+  {
+   "id": "SFV11_001",
+   "mission": "FV11",
+   "speaker": "DR. FJELL",
+   "text": "It's calving. The whole face. A camp of forty is directly below."
+  },
+  {
+   "id": "SFV11_002",
+   "mission": "FV11",
+   "speaker": "NOVA",
+   "text": "Four minutes."
+  },
+  {
+   "id": "SFV11_003",
+   "mission": "FV11",
+   "speaker": "NOVA",
+   "text": "Go. Faster."
+  },
+  {
+   "id": "SFV11_004",
+   "mission": "FV11",
+   "speaker": "NOVA",
+   "text": "The face came down. Where the camp was is a field of blue ice. Every tent is empty."
+  },
+  {
+   "id": "SFV12_001",
+   "mission": "FV12",
+   "speaker": "COOK BENEDIKT",
+   "text": "The sun comes up tomorrow for the first time in four months. We eat. We sing. We watch the horizon."
+  },
+  {
+   "id": "SFV12_002",
+   "mission": "FV12",
+   "speaker": "NOVA",
+   "text": "Something's out there, too. Watching."
+  },
+  {
+   "id": "SFV12_003",
+   "mission": "FV12",
+   "speaker": "COOK BENEDIKT",
+   "text": "Guard the door. Just for tonight."
+  },
+  {
+   "id": "SFV12_004",
+   "mission": "FV12",
+   "speaker": "NOVA",
+   "text": "Whatever it is, it wants in."
+  },
+  {
+   "id": "SFV12_005",
+   "mission": "FV12",
+   "speaker": "COOK BENEDIKT",
+   "text": "There. The first sliver of sun. Four months in the dark. Lovely."
+  },
+  {
+   "id": "STH01_001",
+   "mission": "TH01",
+   "speaker": "GARDENER ILON",
+   "text": "My blue lotus only opens when someone nearby is truly grieving. It's opened for the Queen every night since the Fracture."
+  },
+  {
+   "id": "STH01_002",
+   "mission": "TH01",
+   "speaker": "GARDENER ILON",
+   "text": "It's dying. I need a cutting from the first plant. It's in the Garden District."
+  },
+  {
+   "id": "STH01_003",
+   "mission": "TH01",
+   "speaker": "NOVA",
+   "text": "A single blue lotus in a cracked pot. Forgotten."
+  },
+  {
+   "id": "STH01_004",
+   "mission": "TH01",
+   "speaker": "NOVA",
+   "text": "Fracture aphids. The size of cats."
+  },
+  {
+   "id": "STH01_005",
+   "mission": "TH01",
+   "speaker": "GARDENER ILON",
+   "text": "You got it! Oh, look, it's already opening. Someone nearby is sad. It's me."
+  },
+  {
+   "id": "STH02_001",
+   "mission": "TH02",
+   "speaker": "STALLHOLDER RENEE",
+   "text": "Four hundred in a morning, gone. The thief's quicker than my eyes. It's the third time."
+  },
+  {
+   "id": "STH02_002",
+   "mission": "TH02",
+   "speaker": "RENEE",
+   "text": "Catch her. Don't hurt her."
+  },
+  {
+   "id": "STH02_003",
+   "mission": "TH02",
+   "speaker": "NOVA",
+   "text": "There. Blue hood. She's cutting through the stalls."
+  },
+  {
+   "id": "STH02_004",
+   "mission": "TH02",
+   "speaker": "THIEF",
+   "text": "My brother's ship is held at the port. They want a bond. I only needed four hundred."
+  },
+  {
+   "id": "STH02_005",
+   "mission": "TH02",
+   "speaker": "RENEE",
+   "text": "Four hundred? Child. I'd have lent it."
+  },
+  {
+   "id": "STH03_001",
+   "mission": "TH03",
+   "speaker": "ACTRESS CLEO",
+   "text": "The stage fight is the whole third act. My stunt double has sprained her ankle. I need someone who can look like they know what they're doing."
+  },
+  {
+   "id": "STH03_002",
+   "mission": "TH03",
+   "speaker": "CLEO",
+   "text": "Don't actually fight. Just look dangerous."
+  },
+  {
+   "id": "STH03_003",
+   "mission": "TH03",
+   "speaker": "NOVA",
+   "text": "And in the wings: real raiders. They've come for the box office."
+  },
+  {
+   "id": "STH03_004",
+   "mission": "TH03",
+   "speaker": "CLEO",
+   "text": "The audience gave a standing ovation. Nobody noticed the real ones."
+  },
+  {
+   "id": "STH04_001",
+   "mission": "TH04",
+   "speaker": "DR. HALDOR VANCE",
+   "text": "An experimental culture is missing from the lab. If it's in the aqua farms, it will grow."
+  },
+  {
+   "id": "STH04_002",
+   "mission": "TH04",
+   "speaker": "DR. HALDOR VANCE",
+   "text": "Please. Quietly. I'd lose my post."
+  },
+  {
+   "id": "STH04_003",
+   "mission": "TH04",
+   "speaker": "NOVA",
+   "text": "A faint glow in tank nine. It's spreading."
+  },
+  {
+   "id": "STH04_004",
+   "mission": "TH04",
+   "speaker": "NOVA",
+   "text": "It's already hatching."
+  },
+  {
+   "id": "STH04_005",
+   "mission": "TH04",
+   "speaker": "DR. HALDOR VANCE",
+   "text": "Contained. Thank God. I'll write the report honestly."
+  },
+  {
+   "id": "STH05_001",
+   "mission": "TH05",
+   "speaker": "NIGHT GUARD BUCK",
+   "text": "Every morning the mannequins are in new poses. Last night they were all looking at the exit."
+  },
+  {
+   "id": "STH05_002",
+   "mission": "TH05",
+   "speaker": "BUCK",
+   "text": "You think I'm mad. Wait here till midnight."
+  },
+  {
+   "id": "STH05_003",
+   "mission": "TH05",
+   "speaker": "NOVA",
+   "text": "They're Fracture constructs. Imitating shoppers."
+  },
+  {
+   "id": "STH05_004",
+   "mission": "TH05",
+   "speaker": "BUCK",
+   "text": "I wasn't mad. Thank God. I wasn't mad."
+  },
+  {
+   "id": "STH06_001",
+   "mission": "TH06",
+   "speaker": "HARBOURMASTER LYRA",
+   "text": "A container on pier six is listed as fish. It hums. Fish don't hum."
+  },
+  {
+   "id": "STH06_002",
+   "mission": "TH06",
+   "speaker": "LYRA",
+   "text": "Open it before my inspector does. I don't trust him."
+  },
+  {
+   "id": "STH06_003",
+   "mission": "TH06",
+   "speaker": "NOVA",
+   "text": "It's sealed with a Dominion seal. It's warm."
+  },
+  {
+   "id": "STH06_004",
+   "mission": "TH06",
+   "speaker": "NOVA",
+   "text": "They've been waiting for a buyer."
+  },
+  {
+   "id": "STH06_005",
+   "mission": "TH06",
+   "speaker": "LYRA",
+   "text": "Dominion cargo. In my harbour. I'll make a call."
+  },
+  {
+   "id": "STH07_001",
+   "mission": "TH07",
+   "speaker": "CHAMBERLAIN ODILE",
+   "text": "A delegation arrives tonight. I need a guest of honour with the right manners and the wrong reputation."
+  },
+  {
+   "id": "STH07_002",
+   "mission": "TH07",
+   "speaker": "ODILE",
+   "text": "Don't smash anything. And don't answer when the minister insults you."
+  },
+  {
+   "id": "STH07_003",
+   "mission": "TH07",
+   "speaker": "NOVA",
+   "text": "Assassins in the kitchen. Quietly."
+  },
+  {
+   "id": "STH07_004",
+   "mission": "TH07",
+   "speaker": "ODILE",
+   "text": "The delegation left charmed. Nobody noticed the kitchen. You're hired for life."
+  },
+  {
+   "id": "STH08_001",
+   "mission": "TH08",
+   "speaker": "DIVE CAPTAIN MARU",
+   "text": "The trench station's gone quiet. We need a team down there. You're the only one the Guild trusts who can fight."
+  },
+  {
+   "id": "STH08_002",
+   "mission": "TH08",
+   "speaker": "DIVE CAPTAIN MARU",
+   "text": "Suit up. Seventy atmospheres. Lovely."
+  },
+  {
+   "id": "STH08_003",
+   "mission": "TH08",
+   "speaker": "NOVA",
+   "text": "It's dark. And there are eyes."
+  },
+  {
+   "id": "STH08_004",
+   "mission": "TH08",
+   "speaker": "NOVA",
+   "text": "The crew's been replaced by something that looks like them."
+  },
+  {
+   "id": "STH08_005",
+   "mission": "TH08",
+   "speaker": "DIVE CAPTAIN MARU",
+   "text": "They're gone. All of them. We'll hold a service on the surface."
+  },
+  {
+   "id": "STH09_001",
+   "mission": "TH09",
+   "speaker": "RADIO",
+   "text": "Tide Festival is beginning. The plaza will flood to knee depth. Please remain calm."
+  },
+  {
+   "id": "STH09_002",
+   "mission": "TH09",
+   "speaker": "NOVA",
+   "text": "The Fracture noticed. It's attracted."
+  },
+  {
+   "id": "STH09_003",
+   "mission": "TH09",
+   "speaker": "NOVA",
+   "text": "Things are swimming in the flood."
+  },
+  {
+   "id": "STH09_004",
+   "mission": "TH09",
+   "speaker": "NOVA",
+   "text": "It ebbs. A thousand paper boats float away. They're beautiful."
+  },
+  {
+   "id": "STH10_001",
+   "mission": "TH10",
+   "speaker": "RADIO",
+   "text": "Power's out across the whole strip. Crowds are pushing. Someone's going to get hurt."
+  },
+  {
+   "id": "STH10_002",
+   "mission": "TH10",
+   "speaker": "NOVA",
+   "text": "Restore the grid before the crowd breaks."
+  },
+  {
+   "id": "STH10_003",
+   "mission": "TH10",
+   "speaker": "NOVA",
+   "text": "The breaker's fused. Bypass it."
+  },
+  {
+   "id": "STH10_004",
+   "mission": "TH10",
+   "speaker": "NOVA",
+   "text": "The neon's back. Every sign at once. It's like the sun coming up."
+  },
+  {
+   "id": "STH11_001",
+   "mission": "TH11",
+   "speaker": "FARMER SOLEDAD",
+   "text": "Forty tonnes of kelp, ready today. The market opens in an hour. And a raider crew has been watching from the roof."
+  },
+  {
+   "id": "STH11_002",
+   "mission": "TH11",
+   "speaker": "SOLEDAD",
+   "text": "Hold the dock while we load."
+  },
+  {
+   "id": "STH11_003",
+   "mission": "TH11",
+   "speaker": "NOVA",
+   "text": "They're coming over the roof."
+  },
+  {
+   "id": "STH11_004",
+   "mission": "TH11",
+   "speaker": "SOLEDAD",
+   "text": "Every tonne to market. Dinner's on me for a year."
+  },
+  {
+   "id": "STH12_001",
+   "mission": "TH12",
+   "speaker": "CHAMBERLAIN ODILE",
+   "text": "She wants to walk to the port. No carriage. No guard. I've lost the argument. Please, stay close."
+  },
+  {
+   "id": "STH12_002",
+   "mission": "TH12",
+   "speaker": "ODILE",
+   "text": "Just don't be obvious."
+  },
+  {
+   "id": "STH12_003",
+   "mission": "TH12",
+   "speaker": "NOVA",
+   "text": "Every eye in the city on her."
+  },
+  {
+   "id": "STH12_004",
+   "mission": "TH12",
+   "speaker": "ODILE",
+   "text": "She waved to a child. She hasn't done that in years. Thank you."
   }
  ]
 }

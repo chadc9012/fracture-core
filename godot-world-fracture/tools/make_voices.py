@@ -36,6 +36,7 @@ CAST = {
     "PLAYER_r": (LT, 90, "robot"),
     "NEWS": (LT, 764, "tv"),         # closest to the owner's news anchor (was 15)
     "RADIO": (LT, 330, "radio"),
+    "AIR TRAFFIC": (LT, 330, "radio"),   # the airfield towers of the regional side missions (Dec 30)
     "DIRECTORATE SCANNER": (LT, 330, "radio"),   # the police band (the underworld, Dec 29)
     "MOM": (LT, 255, "phone"),
     "LENA": (LT, 525, "plain"),      # the Mission 01 neighbour (was MARA until Dec 6: Lt. Mara Voss is someone else)
@@ -529,6 +530,37 @@ VOICE_POOLS = {
 }
 
 
+_EXTRAS = {}
+
+
+def stage_extras():
+    """speaker -> (body, scale) from scripts/mission/stage.gd EXTRAS: the people of the side missions have no people.json row, so
+    their voice pool is picked from the body their stage look wears (Dec 30)"""
+    if not _EXTRAS:
+        src = open(os.path.join(ROOT, "scripts", "mission", "stage.gd"), encoding="utf-8").read()
+        block = src[src.index("const EXTRAS := {"):]
+        block = block[:block.index("\n}")]
+        for m in re.finditer(r'"([^"]+)": \["[a-z-]+", "(male|female)", "[a-z]+", ([0-9.]+)', block):
+            _EXTRAS[m.group(1)] = (m.group(2), float(m.group(3)))
+    return _EXTRAS
+
+
+def side_person(l):
+    """the voice-pool facts of a side-mission speaker that has no cast row: body, age band from the title, and the name"""
+    sp = l["speaker"]
+    table = stage_extras()
+    ex = table.get(sp)
+    if not ex:
+        # a short name in the lines ("ODILE", "CAPTAIN DOYLE") is the same person as the full name the talk chapter has
+        last = sp.split()[-1]
+        hits = [k for k in table if k.split()[-1] == last and k != sp]
+        if len(hits) != 1:
+            return l
+        ex, sp = table[hits[0]], hits[0]
+    age = 12 if ex[1] < 0.8 else (62 if any(sp.startswith(k) for k in ("OLD ", "ELDER ", "MOTHER ", "BROTHER ", "SISTER ", "KEEPER ")) else 35)
+    return dict(l, body=ex[0], age=age, person=sp)
+
+
 def person_voice(l):
     body = "female" if str(l.get("body", "")).startswith("f") else "male"
     age = int(l.get("age", 35))
@@ -839,6 +871,8 @@ def main():
                 elif prov and var == "_r":
                     ffmpeg(os.path.join(PROVIDED, prov), out, FX["robot"])
                 else:
+                    if key not in CAST and not l.get("body"):
+                        l = side_person(l)
                     model, spk, fx = CAST.get(key, person_voice(l) if l.get("body") else FALLBACK)
                     # the Dec 6 re-voice: every LibriTTS voice goes to its Kokoro casting (tools/kokoro_cast.py); the
                     # machine voices (Piper's alan / amy) stay as they are

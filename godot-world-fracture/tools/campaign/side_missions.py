@@ -11,19 +11,21 @@ import importlib.util, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "side")
+sys.path.insert(0, HERE)
 KINDS = {"reach", "kills", "survive", "trace", "hack", "core", "talk", "choice", "boss", "race", "drive", "cutscene"}
 BOSSES = {"iron-brute": "colossus", "mangrove-stalker": "rift-hound"}
 # the set each kind of place plays on (scripts/mission/stage.gd), by the mission's world
 STAGE_BY_WORLD = {"nexus": "street", "neon-city": "neon_street", "wastelands": "wasteland", "eldergrove": "forest", "goldenreach": "camp",
                   "solara": "desert_camp", "thalassia": "dome", "veridan": "forest", "swamps": "camp", "crystal-badlands": "reef",
                   "riverdale": "harrow", "azure-isles": "docks", "storm": "reef", "ember": "lava_camp", "frostveil": "snow_camp",
-                  "old-harrow": "harrow"}
+                  "old-harrow": "harrow", "skyhaven": "camp", "aurora-gate": "camp", "shattered-reefs": "reef"}
 
 
 def main():
     out = {"version": 1, "source": "tools/campaign/side/*.py (character quests, faction missions, world events)",
            "bosses": BOSSES, "missions": [], "lines": []}
-    for name in ("characters", "keepers", "factions", "events", "army", "heists", "underworld"):
+    for name in ("characters", "keepers", "factions", "events", "army", "heists", "underworld",
+                 "sky", "aurora", "reefs", "waste", "ember", "solara", "frost", "thal"):
         spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, name + ".py"))
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)

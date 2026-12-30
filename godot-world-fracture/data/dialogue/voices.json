@@ -94376,6 +94376,3712 @@
 "_r"
 ]
 },
+"SSK01_001": {
+"speaker": "BROTHER ANSEL",
+"text": "Four hundred years that bell has marked the hour. Yesterday it rang once, wrong, and stopped.",
+"dur": 4.85,
+"variants": [
+""
+]
+},
+"SSK01_002": {
+"speaker": "NOVA",
+"text": "The bell is humming at a pitch I can't place. It isn't metal making that sound.",
+"dur": 4.5,
+"variants": [
+""
+]
+},
+"SSK01_003": {
+"speaker": "BROTHER ANSEL",
+"text": "Someone has to climb up. I'm too old, and the novices won't go.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"SSK01_004": {
+"speaker": "NOVA",
+"text": "Fracture sprites. They've nested in the bell and they're singing back to it.",
+"dur": 3.99,
+"variants": [
+""
+]
+},
+"SSK01_005": {
+"speaker": "NOVA",
+"text": "The clapper's cracked clean through. Not from fighting. From listening.",
+"dur": 3.89,
+"variants": [
+""
+]
+},
+"SSK01_006": {
+"speaker": "BROTHER ANSEL",
+"text": "You rang it? Then I will hear the hour again. Thank you, stranger.",
+"dur": 3.53,
+"variants": [
+""
+]
+},
+"SSK01_007": {
+"speaker": "PLAYER",
+"text": "It sounds a little different now.",
+"dur": 2.16,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SSK01_008": {
+"speaker": "BROTHER ANSEL",
+"text": "So do we all.",
+"dur": 1.5,
+"variants": [
+""
+]
+},
+"SSK02_001": {
+"speaker": "FOREMAN TESS ARLO",
+"text": "Nine is turning against the wind. Five hundred tonnes of blade, fighting the weather like it has a grudge.",
+"dur": 9.69,
+"variants": [
+""
+]
+},
+"SSK02_002": {
+"speaker": "FOREMAN TESS ARLO",
+"text": "The nacelle's two hundred metres up and my crew won't go near it. Will you?",
+"dur": 6.96,
+"variants": [
+""
+]
+},
+"SSK02_003": {
+"speaker": "NOVA",
+"text": "Climb. And don't look at the horizon. It's leaning.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"SSK02_004": {
+"speaker": "NOVA",
+"text": "There's a Fracture shard wedged in the gearbox, humming. It's turning the blades to match its own pulse.",
+"dur": 6.0,
+"variants": [
+""
+]
+},
+"SSK02_005": {
+"speaker": "NOVA",
+"text": "Things are coming up the outside of the tower. Quickly.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"SSK02_006": {
+"speaker": "FOREMAN TESS ARLO",
+"text": "Nine's turning the right way. Our grandmothers would've called that a miracle.",
+"dur": 6.21,
+"variants": [
+""
+]
+},
+"SSK03_001": {
+"speaker": "MIRA",
+"text": "I write on the kite and let it go. The wind takes it down to the sea where Papa's boat is.",
+"dur": 5.34,
+"variants": [
+""
+]
+},
+"SSK03_002": {
+"speaker": "NOVA",
+"text": "It's sweet. And it won't work.",
+"dur": 1.94,
+"variants": [
+""
+]
+},
+"SSK03_003": {
+"speaker": "MIRA",
+"text": "This one came back. Something's catching them. Will you look?",
+"dur": 3.59,
+"variants": [
+""
+]
+},
+"SSK03_004": {
+"speaker": "NOVA",
+"text": "Dozens of kites snagged on the same ledge. Someone's been collecting them.",
+"dur": 4.4,
+"variants": [
+""
+]
+},
+"SSK03_005": {
+"speaker": "NOVA",
+"text": "A Choir listener. It's been reading her letters. It doesn't understand why anyone would write to the sea.",
+"dur": 6.08,
+"variants": [
+""
+]
+},
+"SSK03_006": {
+"speaker": "MIRA",
+"text": "They're all here! Some of them are wet. Do you think that means he read them?",
+"dur": 4.12,
+"variants": [
+""
+]
+},
+"SSK03_007": {
+"speaker": "PLAYER",
+"text": "I think it means he did.",
+"dur": 1.88,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SSK04_001": {
+"speaker": "OLD WREN",
+"text": "They want me down in the town. I've tended these beds for sixty years. The mountain can take me with them.",
+"dur": 6.19,
+"variants": [
+""
+]
+},
+"SSK04_002": {
+"speaker": "OLD WREN",
+"text": "Hold the north wall for me, will you? Without it I've no argument left.",
+"dur": 4.4,
+"variants": [
+""
+]
+},
+"SSK04_003": {
+"speaker": "NOVA",
+"text": "Fracture tremors. The wall is shifting a hand's width a minute.",
+"dur": 3.72,
+"variants": [
+""
+]
+},
+"SSK04_004": {
+"speaker": "NOVA",
+"text": "The beds are stable. She'll keep her terraces for another winter.",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"SSK04_005": {
+"speaker": "OLD WREN",
+"text": "Then I'll plant the winter beans. Here. Take some seed. A gardener never lets a guest leave empty-handed.",
+"dur": 6.58,
+"variants": [
+""
+]
+},
+"SSK05_001": {
+"speaker": "DOCKMASTER HALE",
+"text": "A freighter of medicine went missing over the clouds. I put my name on it. Now the people who paid want it, or me.",
+"dur": 6.41,
+"variants": [
+""
+]
+},
+"SSK05_002": {
+"speaker": "DOCKMASTER HALE",
+"text": "Find it, or find a good lie. I'll take either.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"SSK05_003": {
+"speaker": "NOVA",
+"text": "There's a beacon on the old highland road. The freighter put down hard.",
+"dur": 4.06,
+"variants": [
+""
+]
+},
+"SSK05_004": {
+"speaker": "NOVA",
+"text": "The crates survived. The crew didn't, but they're not the ones who'll complain.",
+"dur": 4.53,
+"variants": [
+""
+]
+},
+"SSK05_005": {
+"speaker": "DOCKMASTER HALE",
+"text": "All of it, signed and sealed? Then I owe you a favour the size of a freighter.",
+"dur": 4.25,
+"variants": [
+""
+]
+},
+"SSK06_001": {
+"speaker": "SISTER OBA",
+"text": "Seven novices climbed to the high cairn this morning. Six returned. The seventh is a boy of fourteen, and the weather has turned.",
+"dur": 7.75,
+"variants": [
+""
+]
+},
+"SSK06_002": {
+"speaker": "SISTER OBA",
+"text": "The abbey cannot go. The rule says the climb is theirs alone. But no rule forbids a stranger.",
+"dur": 5.91,
+"variants": [
+""
+]
+},
+"SSK06_003": {
+"speaker": "NOVA",
+"text": "One set of small prints. Then a larger, wrong set joins them.",
+"dur": 4.16,
+"variants": [
+""
+]
+},
+"SSK06_004": {
+"speaker": "NOVA",
+"text": "Gale wraiths. They're drawn to fear. He must be terrified.",
+"dur": 3.54,
+"variants": [
+""
+]
+},
+"SSK06_005": {
+"speaker": "BOY",
+"text": "I didn't leave the cairn. The rule said stay until dawn, so I stayed.",
+"dur": 4.12,
+"variants": [
+""
+]
+},
+"SSK06_006": {
+"speaker": "NOVA",
+"text": "I like him.",
+"dur": 1.22,
+"variants": [
+""
+]
+},
+"SSK07_001": {
+"speaker": "CAPTAIN LUCIA ROJAS",
+"text": "Somebody on the south mast takes a tenth of every hold. No uniform, no ledger. Just a smile and a gun.",
+"dur": 6.62,
+"variants": [
+""
+]
+},
+"SSK07_002": {
+"speaker": "CAPTAIN LUCIA ROJAS",
+"text": "I want the tollmen gone. Not killed, if you can help it. Gone.",
+"dur": 3.76,
+"variants": [
+""
+]
+},
+"SSK07_003": {
+"speaker": "NOVA",
+"text": "Six armed men on a platform. They're nervous. That's useful.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"SSK07_004": {
+"speaker": "NOVA",
+"text": "Their ledger shows who they answered to. A name I didn't expect: a customs officer in the town.",
+"dur": 5.93,
+"variants": [
+""
+]
+},
+"SSK07_005": {
+"speaker": "CAPTAIN LUCIA ROJAS",
+"text": "The customs officer. Of course. I'll take this to the town council myself.",
+"dur": 4.83,
+"variants": [
+""
+]
+},
+"SSK07_006": {
+"speaker": "PLAYER",
+"text": "Don't go alone.",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SSK07_007": {
+"speaker": "CAPTAIN LUCIA ROJAS",
+"text": "Operator, I've flown through storms. I'll manage a clerk.",
+"dur": 3.59,
+"variants": [
+""
+]
+},
+"SSK08_001": {
+"speaker": "KEEPER VESPER",
+"text": "The lamp went dark at dusk. A hundred hulls come in on that beam. I have three hours.",
+"dur": 5.1,
+"variants": [
+""
+]
+},
+"SSK08_002": {
+"speaker": "KEEPER VESPER",
+"text": "The lens oil is in the cellar and something's living in the cellar.",
+"dur": 3.93,
+"variants": [
+""
+]
+},
+"SSK08_003": {
+"speaker": "NOVA",
+"text": "Seven of them, small, slow, and very hungry.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"SSK08_004": {
+"speaker": "NOVA",
+"text": "Oil's intact. Carry it up.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"SSK08_005": {
+"speaker": "KEEPER VESPER",
+"text": "Don't let anything near the lens. Not for a minute.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"SSK08_006": {
+"speaker": "KEEPER VESPER",
+"text": "There. Do you see it? Go to the window and see how far it reaches.",
+"dur": 3.99,
+"variants": [
+""
+]
+},
+"SSK09_001": {
+"speaker": "RADIO",
+"text": "Skyhaven Tower to all residents. A cloud bank is climbing the south face. It is not weather. Stay indoors.",
+"dur": 7.17,
+"variants": [
+""
+]
+},
+"SSK09_002": {
+"speaker": "NOVA",
+"text": "Everyone in it is seeing someone they know. Twice.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"SSK09_003": {
+"speaker": "NOVA",
+"text": "The doubles are copies drawn from memory. They'll fade. Make sure no one follows them off the edge.",
+"dur": 5.74,
+"variants": [
+""
+]
+},
+"SSK09_004": {
+"speaker": "NOVA",
+"text": "It's lifting. A woman is sitting on the kerb beside her own double, holding its hand. Neither is afraid.",
+"dur": 6.49,
+"variants": [
+""
+]
+},
+"SSK10_001": {
+"speaker": "RANGER ISHA",
+"text": "Dozens of them. Quiet, smiling, walking toward the drop like it's a doorway.",
+"dur": 5.1,
+"variants": [
+""
+]
+},
+"SSK10_002": {
+"speaker": "NOVA",
+"text": "It's a call. Low, under hearing. Someone is singing to them.",
+"dur": 3.5,
+"variants": [
+""
+]
+},
+"SSK10_003": {
+"speaker": "NOVA",
+"text": "The old signal relay is amplifying it. Cut it.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"SSK10_004": {
+"speaker": "NOVA",
+"text": "They're waking up. Confused. Some of them are crying.",
+"dur": 3.31,
+"variants": [
+""
+]
+},
+"SSK10_005": {
+"speaker": "NOVA",
+"text": "The singers are still here. Not many.",
+"dur": 2.39,
+"variants": [
+""
+]
+},
+"SSK10_006": {
+"speaker": "RANGER ISHA",
+"text": "Nobody went over. I'll hold that thought for a long time.",
+"dur": 4.1,
+"variants": [
+""
+]
+},
+"SSK11_001": {
+"speaker": "BROTHER ANSEL",
+"text": "The archive is burning. Four hundred years of ledgers. Please, whatever you can carry.",
+"dur": 4.83,
+"variants": [
+""
+]
+},
+"SSK11_002": {
+"speaker": "BROTHER ANSEL",
+"text": "Go. The lower stacks first. They're the oldest.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"SSK11_003": {
+"speaker": "NOVA",
+"text": "Fracture-flame. It burns paper and nothing else. Careful, it's not hot, it only feels like it is.",
+"dur": 6.36,
+"variants": [
+""
+]
+},
+"SSK11_004": {
+"speaker": "NOVA",
+"text": "A book I don't recognise. It isn't in the catalogue. It's written in someone's hand, and she's still alive.",
+"dur": 6.28,
+"variants": [
+""
+]
+},
+"SSK11_005": {
+"speaker": "BROTHER ANSEL",
+"text": "The hand is the abbot's. But she died before this was dated.",
+"dur": 3.7,
+"variants": [
+""
+]
+},
+"SSK11_006": {
+"speaker": "NOVA",
+"text": "Then it was written afterward. The Fracture writes back.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"SSK12_001": {
+"speaker": "AIR TRAFFIC",
+"text": "Skyhaven approach. One flight left on the apron, one hundred and twelve souls, and a Fracture storm at the fence.",
+"dur": 6.7,
+"variants": [
+""
+]
+},
+"SSK12_002": {
+"speaker": "NOVA",
+"text": "We have until the storm crosses the runway.",
+"dur": 2.58,
+"variants": [
+""
+]
+},
+"SSK12_003": {
+"speaker": "NOVA",
+"text": "It's coming through the fence in three places.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"SSK12_004": {
+"speaker": "AIR TRAFFIC",
+"text": "Wheels up. All one hundred and twelve. Skyhaven, you did that.",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"SAG01_001": {
+"speaker": "HERDER TOMAS",
+"text": "Two hundred and six ewes went out. Two hundred and six. I counted them in. I counted them out. Four are home.",
+"dur": 7.47,
+"variants": [
+""
+]
+},
+"SAG01_002": {
+"speaker": "HERDER TOMAS",
+"text": "They went up toward the lake. I'm too lame to follow. Please.",
+"dur": 3.93,
+"variants": [
+""
+]
+},
+"SAG01_003": {
+"speaker": "NOVA",
+"text": "Hundreds of hooves, all heading one way, all in step. They're being led.",
+"dur": 4.23,
+"variants": [
+""
+]
+},
+"SAG01_004": {
+"speaker": "NOVA",
+"text": "Aurora wisps. They've mistaken the sheep for the first people they ever protected.",
+"dur": 4.78,
+"variants": [
+""
+]
+},
+"SAG01_005": {
+"speaker": "NOVA",
+"text": "The flock's whole. They'll walk home by themselves now.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"SAG02_001": {
+"speaker": "PILAR",
+"text": "My father named a star for me before he died. They say the big telescope can see it. But the doors are shut.",
+"dur": 6.51,
+"variants": [
+""
+]
+},
+"SAG02_002": {
+"speaker": "PILAR",
+"text": "Can you open them? Please. It sets in an hour.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"SAG02_003": {
+"speaker": "NOVA",
+"text": "The dome's locked down by the Fracture alarm. The lock is old, and stubborn.",
+"dur": 4.8,
+"variants": [
+""
+]
+},
+"SAG02_004": {
+"speaker": "NOVA",
+"text": "It's turning. Slowly.",
+"dur": 1.77,
+"variants": [
+""
+]
+},
+"SAG02_005": {
+"speaker": "PILAR",
+"text": "That one. The small one? It's... it's winking at me.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"SAG02_006": {
+"speaker": "NOVA",
+"text": "That's a binary. Two stars close together. Tell her it's him and a friend.",
+"dur": 4.63,
+"variants": [
+""
+]
+},
+"SAG03_001": {
+"speaker": "BATHKEEPER NAMI",
+"text": "Ember Springs hasn't been cold in nine hundred years. Yesterday I put my hand in and it was ice.",
+"dur": 5.91,
+"variants": [
+""
+]
+},
+"SAG03_002": {
+"speaker": "NAMI",
+"text": "Something plugged the vent. Please. I've guests booked into spring.",
+"dur": 3.85,
+"variants": [
+""
+]
+},
+"SAG03_003": {
+"speaker": "NOVA",
+"text": "The vent is sealed with a cluster of Fracture ice. It's feeding on the heat.",
+"dur": 4.53,
+"variants": [
+""
+]
+},
+"SAG03_004": {
+"speaker": "NOVA",
+"text": "Break it. Carefully. It's holding in a pressure.",
+"dur": 2.88,
+"variants": [
+""
+]
+},
+"SAG03_005": {
+"speaker": "NAMI",
+"text": "I can feel it from here. The whole hillside's breathing out. Come in sometime. On the house. All your life.",
+"dur": 6.0,
+"variants": [
+""
+]
+},
+"SAG04_001": {
+"speaker": "CLERK DOUGAL",
+"text": "I log them in at night. A seven-forty from Skyhaven. A nine-ten from Nexus. They haven't taken off. They all do, the next day, right on time.",
+"dur": 9.26,
+"variants": [
+""
+]
+},
+"SAG04_002": {
+"speaker": "CLERK DOUGAL",
+"text": "I'm not mad. I'm just scared of what else I've written down.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"SAG04_003": {
+"speaker": "NOVA",
+"text": "It's a signal. It's writing into the terminal a day ahead. Someone's reading the future off the sky.",
+"dur": 6.02,
+"variants": [
+""
+]
+},
+"SAG04_004": {
+"speaker": "NOVA",
+"text": "Cut it. A day's warning isn't a gift when it's all disasters.",
+"dur": 3.76,
+"variants": [
+""
+]
+},
+"SAG04_005": {
+"speaker": "CLERK DOUGAL",
+"text": "The log's blank. Oh, bless you. It's blank.",
+"dur": 2.44,
+"variants": [
+""
+]
+},
+"SAG05_001": {
+"speaker": "RANGER BRIN",
+"text": "Every dawn there's a heron out there. Tall as a man. I could see through it.",
+"dur": 4.19,
+"variants": [
+""
+]
+},
+"SAG05_002": {
+"speaker": "NOVA",
+"text": "An aurora echo. A memory of a bird, kept alive by light.",
+"dur": 4.12,
+"variants": [
+""
+]
+},
+"SAG05_003": {
+"speaker": "RANGER BRIN",
+"text": "Poachers are after it. They've heard the glass fetches a price.",
+"dur": 3.7,
+"variants": [
+""
+]
+},
+"SAG05_004": {
+"speaker": "NOVA",
+"text": "Five of them with nets. Don't let them close the nets.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"SAG05_005": {
+"speaker": "NOVA",
+"text": "The heron's watching from the far bank. It hasn't moved.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"SAG05_006": {
+"speaker": "RANGER BRIN",
+"text": "There. Look. It's standing in the sun. Not afraid of us at all.",
+"dur": 3.55,
+"variants": [
+""
+]
+},
+"SAG06_001": {
+"speaker": "ELIAS VOSK",
+"text": "The four-metre lens, gone. The eclipse is in three days, and without it we won't see the thing we're waiting for.",
+"dur": 6.53,
+"variants": [
+""
+]
+},
+"SAG06_002": {
+"speaker": "ELIAS VOSK",
+"text": "A trader saw a cart heading up Skywatch Hill. Please.",
+"dur": 4.08,
+"variants": [
+""
+]
+},
+"SAG06_003": {
+"speaker": "NOVA",
+"text": "There. The cart's overturned. They left in a hurry.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"SAG06_004": {
+"speaker": "NOVA",
+"text": "They're trying to carry it down the far side. It's heavy. They're slow.",
+"dur": 3.95,
+"variants": [
+""
+]
+},
+"SAG06_005": {
+"speaker": "NOVA",
+"text": "Not a scratch. It's still perfect.",
+"dur": 2.22,
+"variants": [
+""
+]
+},
+"SAG07_001": {
+"speaker": "ELDER SAMUEL",
+"text": "The Brannigans put up a fence. The Ostrows tore it down. Now it's guns. I'm too old to stop it. They don't listen to the old.",
+"dur": 8.26,
+"variants": [
+""
+]
+},
+"SAG07_002": {
+"speaker": "ELDER SAMUEL",
+"text": "They might listen to you.",
+"dur": 1.61,
+"variants": [
+""
+]
+},
+"SAG07_003": {
+"speaker": "NOVA",
+"text": "Two groups heading for the same ridge. About two minutes.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"SAG07_004": {
+"speaker": "NOVA",
+"text": "It's up to you. They'll accept whatever you say.",
+"dur": 2.63,
+"variants": [
+""
+]
+},
+"SAG07_005": {
+"speaker": "ELDER SAMUEL",
+"text": "A shared pasture. It's what their grandfathers did. They'll hate it for a year, then forget why.",
+"dur": 6.19,
+"variants": [
+""
+]
+},
+"SAG07_006": {
+"speaker": "ELDER SAMUEL",
+"text": "A fence down the middle. Clean. They'll resent it equally, and that's the beginning of peace.",
+"dur": 5.59,
+"variants": [
+""
+]
+},
+"SAG08_001": {
+"speaker": "TECH IMANI",
+"text": "It's the same signal the Dominion used. It hits the dome at midnight and I have to log it. But it gets under your skin.",
+"dur": 7.11,
+"variants": [
+""
+]
+},
+"SAG08_002": {
+"speaker": "TECH IMANI",
+"text": "Stay with me. If I start answering it, pull me back.",
+"dur": 3.31,
+"variants": [
+""
+]
+},
+"SAG08_003": {
+"speaker": "NOVA",
+"text": "It's trying to get her to key her mic. Don't let her.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"SAG08_004": {
+"speaker": "TECH IMANI",
+"text": "Forty minutes. I logged all of it. Look. It was a name. Just one name. Over and over.",
+"dur": 5.04,
+"variants": [
+""
+]
+},
+"SAG09_001": {
+"speaker": "RADIO",
+"text": "All of Aurora Gate. The sky is not on fire. Repeat, the sky is not on fire. Power will fail shortly.",
+"dur": 6.96,
+"variants": [
+""
+]
+},
+"SAG09_002": {
+"speaker": "NOVA",
+"text": "The light is Fracture-charged. It will knock out every circuit in the valley.",
+"dur": 4.53,
+"variants": [
+""
+]
+},
+"SAG09_003": {
+"speaker": "NOVA",
+"text": "The dark's drawing things in from the hills.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"SAG09_004": {
+"speaker": "NOVA",
+"text": "Power's back. The sky's calming. Listen. Everyone's talking at once.",
+"dur": 4.4,
+"variants": [
+""
+]
+},
+"SAG10_001": {
+"speaker": "RANGER BRIN",
+"text": "The ferry's halfway across. And the ice is crossing faster than it can turn.",
+"dur": 4.61,
+"variants": [
+""
+]
+},
+"SAG10_002": {
+"speaker": "NOVA",
+"text": "It's Fracture frost. It will crack the hull in minutes.",
+"dur": 3.05,
+"variants": [
+""
+]
+},
+"SAG10_003": {
+"speaker": "NOVA",
+"text": "Reach the ferry's landing and drop the ramp before the ice does.",
+"dur": 3.8,
+"variants": [
+""
+]
+},
+"SAG10_004": {
+"speaker": "NOVA",
+"text": "Frost wraiths coming off the ice.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"SAG10_005": {
+"speaker": "RANGER BRIN",
+"text": "Every one of them. Sixty-one aboard and sixty-one ashore.",
+"dur": 3.87,
+"variants": [
+""
+]
+},
+"SAG11_001": {
+"speaker": "ELDER SAMUEL",
+"text": "Everyone goes up for the eclipse. It's a tradition older than the Fracture. Come. The whole valley's waiting.",
+"dur": 7.0,
+"variants": [
+""
+]
+},
+"SAG11_002": {
+"speaker": "NOVA",
+"text": "Something else is coming up the hill with them.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"SAG11_003": {
+"speaker": "NOVA",
+"text": "Raiders. They've come for the crowd.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"SAG11_004": {
+"speaker": "NOVA",
+"text": "Quiet. The moon's going over the sun. Look up.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"SAG12_001": {
+"speaker": "AIR TRAFFIC",
+"text": "Four planes in an hour. Three hundred people, no manifests, no passports. They're from the Dominion border.",
+"dur": 5.56,
+"variants": [
+""
+]
+},
+"SAG12_002": {
+"speaker": "NOVA",
+"text": "They're scared. And there isn't enough of anything.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"SAG12_003": {
+"speaker": "NOVA",
+"text": "Some of the town's afraid of them. Make sure no one throws a stone.",
+"dur": 3.8,
+"variants": [
+""
+]
+},
+"SAG12_004": {
+"speaker": "NOVA",
+"text": "Every door in Aurora Gate opened. I don't think anyone told them to.",
+"dur": 4.29,
+"variants": [
+""
+]
+},
+"SSR01_001": {
+"speaker": "PIERMASTER OLU",
+"text": "Forty years I've read the tide. This week it comes in at noon, goes out at one, comes in again at two. Like it's breathing wrong.",
+"dur": 7.83,
+"variants": [
+""
+]
+},
+"SSR01_002": {
+"speaker": "PIERMASTER OLU",
+"text": "Something under the water's pulling it. Find what.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"SSR01_003": {
+"speaker": "NOVA",
+"text": "The currents all point at one spot. Like a drain.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"SSR01_004": {
+"speaker": "NOVA",
+"text": "Reef leviathan young. They're swimming in circles. Breaking the pattern should stop it.",
+"dur": 5.08,
+"variants": [
+""
+]
+},
+"SSR01_005": {
+"speaker": "NOVA",
+"text": "Tide's turning on time. Listen to the harbour bell. Slow. Steady.",
+"dur": 4.29,
+"variants": [
+""
+]
+},
+"SSR02_001": {
+"speaker": "NERA THORNE",
+"text": "It's my wreck. I found it, I staked it, I paid the fee. Now Harbour Guard says it's evidence. A man died on it. A man I hired.",
+"dur": 7.73,
+"variants": [
+""
+]
+},
+"SSR02_002": {
+"speaker": "NERA THORNE",
+"text": "I want to know what killed him before I dive it again.",
+"dur": 3.31,
+"variants": [
+""
+]
+},
+"SSR02_003": {
+"speaker": "NOVA",
+"text": "It's a cargo ship. Pre-Fracture. The hold is open.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"SSR02_004": {
+"speaker": "NOVA",
+"text": "Something nested in the cargo. It's defending a clutch.",
+"dur": 3.35,
+"variants": [
+""
+]
+},
+"SSR02_005": {
+"speaker": "NOVA",
+"text": "Eggs. Hundreds of them. He died protecting that nest from men who wanted it for the market.",
+"dur": 5.4,
+"variants": [
+""
+]
+},
+"SSR03_001": {
+"speaker": "VESNA",
+"text": "I sing, and the ruins sing back. Not the same song. A verse I haven't written. Every night, a new one.",
+"dur": 5.94,
+"variants": [
+""
+]
+},
+"SSR03_002": {
+"speaker": "VESNA",
+"text": "I need to know whose words they are.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"SSR03_003": {
+"speaker": "NOVA",
+"text": "The stone remembers. The Echo Ruins keep a recording of everyone who ever sang in them.",
+"dur": 5.25,
+"variants": [
+""
+]
+},
+"SSR03_004": {
+"speaker": "NOVA",
+"text": "The words are hers. Years from now, she'll write them. The stone heard her sing them first.",
+"dur": 5.17,
+"variants": [
+""
+]
+},
+"SSR03_005": {
+"speaker": "VESNA",
+"text": "Then I'd better write them well.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"SSR04_001": {
+"speaker": "DECKHAND MARCO",
+"text": "Enzo's boat went out in the storm. They found the sail. Not him. I'm going down till I find the hull.",
+"dur": 6.13,
+"variants": [
+""
+]
+},
+"SSR04_002": {
+"speaker": "DECKHAND MARCO",
+"text": "I can't hold my breath long enough. Will you go?",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"SSR04_003": {
+"speaker": "NOVA",
+"text": "It's in forty feet. There's an air pocket. Someone's inside.",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"SSR04_004": {
+"speaker": "NOVA",
+"text": "Reef jackals. They've been waiting for the air to run out.",
+"dur": 3.33,
+"variants": [
+""
+]
+},
+"SSR04_005": {
+"speaker": "ENZO",
+"text": "I stayed with the engine. It was dry. You're not the harbour guard.",
+"dur": 4.02,
+"variants": [
+""
+]
+},
+"SSR04_006": {
+"speaker": "PLAYER",
+"text": "No. Your brother sent us.",
+"dur": 1.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SSR05_001": {
+"speaker": "MAREN",
+"text": "I've kept this door shut twenty years. Last night my cat took the key. She's black, she's called Ledger, and she loves to climb.",
+"dur": 7.11,
+"variants": [
+""
+]
+},
+"SSR05_002": {
+"speaker": "MAREN",
+"text": "She went into the rocks. Please be gentle.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"SSR05_003": {
+"speaker": "NOVA",
+"text": "Small prints. A few drops of wet. She's very pleased with herself.",
+"dur": 4.14,
+"variants": [
+""
+]
+},
+"SSR05_004": {
+"speaker": "MAREN",
+"text": "There you are, you thief. And here's my key. Thank you. Truly.",
+"dur": 3.85,
+"variants": [
+""
+]
+},
+"SSR06_001": {
+"speaker": "CAPTAIN IRIS DOYLE",
+"text": "My recruit's nervous. I want her blooded. I need a stranger to run through the docks, make a mess and let her catch you.",
+"dur": 6.47,
+"variants": [
+""
+]
+},
+"SSR06_002": {
+"speaker": "CAPTAIN DOYLE",
+"text": "Nothing real. Rubber rounds. Mostly.",
+"dur": 2.37,
+"variants": [
+""
+]
+},
+"SSR06_003": {
+"speaker": "NOVA",
+"text": "Don't make it too easy.",
+"dur": 1.6,
+"variants": [
+""
+]
+},
+"SSR06_004": {
+"speaker": "NOVA",
+"text": "Those aren't Doyle's people. Someone else saw the chase and thought they'd join in.",
+"dur": 4.27,
+"variants": [
+""
+]
+},
+"SSR06_005": {
+"speaker": "CAPTAIN IRIS DOYLE",
+"text": "She held. Under real fire, she held. Good.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"SSR07_001": {
+"speaker": "TEO HALVORSEN",
+"text": "Three delegations arrive tomorrow. One poisoned wine glass and it falls apart.",
+"dur": 4.85,
+"variants": [
+""
+]
+},
+"SSR07_002": {
+"speaker": "TEO HALVORSEN",
+"text": "Stand watch. Quietly.",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"SSR07_003": {
+"speaker": "NOVA",
+"text": "Boats at the jetty. Not delegates.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"SSR07_004": {
+"speaker": "NOVA",
+"text": "That's the last of them. The saboteurs had a boat and a plan. They don't have either now.",
+"dur": 5.04,
+"variants": [
+""
+]
+},
+"SSR07_005": {
+"speaker": "TEO HALVORSEN",
+"text": "Three signatures. And one witness. If you want your name on it, there's room.",
+"dur": 4.12,
+"variants": [
+""
+]
+},
+"SSR08_001": {
+"speaker": "FOREWOMAN KESA",
+"text": "We're not going down near the Spire. The sound it makes burst two of my crew's eardrums. The owners say go anyway.",
+"dur": 6.83,
+"variants": [
+""
+]
+},
+"SSR08_002": {
+"speaker": "FOREWOMAN KESA",
+"text": "Find out what it is. Then we'll talk.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"SSR08_003": {
+"speaker": "NOVA",
+"text": "It's resonating. At a pitch just under hearing. It's tuning itself to something.",
+"dur": 4.97,
+"variants": [
+""
+]
+},
+"SSR08_004": {
+"speaker": "NOVA",
+"text": "An old tuning fork the size of a tower. Dampen it.",
+"dur": 3.5,
+"variants": [
+""
+]
+},
+"SSR08_005": {
+"speaker": "NOVA",
+"text": "Quiet. The divers can go back.",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"SSR09_001": {
+"speaker": "RADIO",
+"text": "Driftmarker to all vessels. An island is moving. Yes, an island. Heading north-north-east at six knots.",
+"dur": 7.09,
+"variants": [
+""
+]
+},
+"SSR09_002": {
+"speaker": "NOVA",
+"text": "It's a Fracture-grown reef raft. It's heading for the shipping lane.",
+"dur": 3.8,
+"variants": [
+""
+]
+},
+"SSR09_003": {
+"speaker": "NOVA",
+"text": "Tugs are hooked up. Keep everything off the line.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"SSR09_004": {
+"speaker": "NOVA",
+"text": "It's turning. Slowly. The shipping lane is clear.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"SSR10_001": {
+"speaker": "RADIO",
+"text": "Echo Piers to all hands. Do not shout. Do not whistle. Anything you say will come back, and louder.",
+"dur": 6.43,
+"variants": [
+""
+]
+},
+"SSR10_002": {
+"speaker": "NOVA",
+"text": "It's the ruins. They're repeating everything.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"SSR10_003": {
+"speaker": "NOVA",
+"text": "It's a sound amplifier. A very old one. Quietly now.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"SSR10_004": {
+"speaker": "NOVA",
+"text": "Quiet. And the quiet's very beautiful.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"SSR10_005": {
+"speaker": "NOVA",
+"text": "Everything shouted for a day drew them out of the water.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"SSR11_001": {
+"speaker": "RADIO",
+"text": "Fishing vessel Marguerite to Echo Piers. Something's knocking on the hull. Three taps. Three taps. Three taps.",
+"dur": 6.92,
+"variants": [
+""
+]
+},
+"SSR11_002": {
+"speaker": "NOVA",
+"text": "It's a pattern. Someone is asking for a reply.",
+"dur": 3.12,
+"variants": [
+""
+]
+},
+"SSR11_003": {
+"speaker": "NOVA",
+"text": "Whatever's below it doesn't want us gone. It wants to be heard.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"SSR11_004": {
+"speaker": "NOVA",
+"text": "It stopped. And left a gift: a smooth, white shell. As big as a door.",
+"dur": 4.61,
+"variants": [
+""
+]
+},
+"SSR12_001": {
+"speaker": "MAREN",
+"text": "One day a year the door unlocks itself. Tourists come to look. So do thieves. Help me keep the peace.",
+"dur": 6.06,
+"variants": [
+""
+]
+},
+"SSR12_002": {
+"speaker": "MAREN",
+"text": "I'll watch the door. You watch everyone else.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"SSR12_003": {
+"speaker": "NOVA",
+"text": "Thieves and tourists, and they look exactly the same.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"SSR12_004": {
+"speaker": "MAREN",
+"text": "Sundown. The door's shut. Nothing taken. For the first time in nineteen years.",
+"dur": 4.81,
+"variants": [
+""
+]
+},
+"SWL01_001": {
+"speaker": "MOTHER CABLE",
+"text": "I've been welding a chapel for ten years out of whatever the dust gave me. All it lacks is a bell.",
+"dur": 5.04,
+"variants": [
+""
+]
+},
+"SWL01_002": {
+"speaker": "MOTHER CABLE",
+"text": "There's a church bell in a crashed bus on the Old Highway. I can't lift it. You can.",
+"dur": 4.55,
+"variants": [
+""
+]
+},
+"SWL01_003": {
+"speaker": "NOVA",
+"text": "Raiders have been stripping it for scrap. They haven't found the bell yet.",
+"dur": 3.86,
+"variants": [
+""
+]
+},
+"SWL01_004": {
+"speaker": "NOVA",
+"text": "Six of them. They'll melt the bell for the brass.",
+"dur": 2.8,
+"variants": [
+""
+]
+},
+"SWL01_005": {
+"speaker": "NOVA",
+"text": "It's heavy. Beautiful, though. The clapper's still on.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"SWL02_001": {
+"speaker": "ROSA CALDERON",
+"text": "The Dust Rose is where the wasteland blooms, they say. Nobody who goes out comes back with the same story. I want to see it for myself.",
+"dur": 7.83,
+"variants": [
+""
+]
+},
+"SWL02_002": {
+"speaker": "ROSA CALDERON",
+"text": "I need a second pair of eyes. And a second gun.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"SWL02_003": {
+"speaker": "NOVA",
+"text": "The ground's turned red. It's the dust. A Fracture bloom, flowering in the sand.",
+"dur": 4.97,
+"variants": [
+""
+]
+},
+"SWL02_004": {
+"speaker": "ROSA CALDERON",
+"text": "It's a flower. A whole valley of them. Made out of rust.",
+"dur": 3.31,
+"variants": [
+""
+]
+},
+"SWL02_005": {
+"speaker": "NOVA",
+"text": "Tell no one. They'll want to build on it.",
+"dur": 2.44,
+"variants": [
+""
+]
+},
+"SWL03_001": {
+"speaker": "QUARTERMASTER VANE",
+"text": "Twelve crates of rations vanished from my store. The thief left a note: 'Sorry. The kids were hungry.'",
+"dur": 6.04,
+"variants": [
+""
+]
+},
+"SWL03_002": {
+"speaker": "QUARTERMASTER VANE",
+"text": "I don't want him punished. I want to know how many kids.",
+"dur": 3.5,
+"variants": [
+""
+]
+},
+"SWL03_003": {
+"speaker": "NOVA",
+"text": "A small cart, one wheel bent. Heading for the old school.",
+"dur": 3.65,
+"variants": [
+""
+]
+},
+"SWL03_004": {
+"speaker": "QUARTERMASTER VANE",
+"text": "Fourteen. And a teacher with a bad leg. Then they eat as long as I'm quartermaster. Lose the crates from the books.",
+"dur": 6.49,
+"variants": [
+""
+]
+},
+"SWL04_001": {
+"speaker": "BIG DEE",
+"text": "Joss was the best wrench in the wastes. Last week the Hollow Crown crew offered him double. He took it.",
+"dur": 9.8,
+"variants": [
+""
+]
+},
+"SWL04_002": {
+"speaker": "BIG DEE",
+"text": "I don't want to beat him up. I want to ask him why.",
+"dur": 4.25,
+"variants": [
+""
+]
+},
+"SWL04_003": {
+"speaker": "NOVA",
+"text": "He's on the pit floor, working. There's a guard behind him.",
+"dur": 3.63,
+"variants": [
+""
+]
+},
+"SWL04_004": {
+"speaker": "JOSS",
+"text": "I didn't take their money to leave. I took it to pay Dee's debts. Tell her I'll be home by Friday.",
+"dur": 5.57,
+"variants": [
+""
+]
+},
+"SWL04_005": {
+"speaker": "NOVA",
+"text": "That's a very expensive way to be loyal.",
+"dur": 2.58,
+"variants": [
+""
+]
+},
+"SWL05_001": {
+"speaker": "OLD MARU",
+"text": "There's a storm out over the Crater. A real one. Forty years since I felt rain. I want to be standing in it.",
+"dur": 6.62,
+"variants": [
+""
+]
+},
+"SWL05_002": {
+"speaker": "OLD MARU",
+"text": "I can't walk that far. Carry me? Please.",
+"dur": 3.21,
+"variants": [
+""
+]
+},
+"SWL05_003": {
+"speaker": "NOVA",
+"text": "The storm's real. It's unusual enough to be a Fracture rain. It'll taste of metal.",
+"dur": 5.14,
+"variants": [
+""
+]
+},
+"SWL05_004": {
+"speaker": "NOVA",
+"text": "Raiders have smelled the water. They'll want to collect it.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"SWL05_005": {
+"speaker": "OLD MARU",
+"text": "It tastes like rust. Isn't it wonderful?",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"SWL06_001": {
+"speaker": "WARLORD HEX",
+"text": "I'm told you're the only Operator they'll let in. I want to talk. Ten minutes, no shooting.",
+"dur": 5.38,
+"variants": [
+""
+]
+},
+"SWL06_002": {
+"speaker": "WARLORD HEX",
+"text": "My people are hungry. The Legion's closed the roads. I can't feed them without raiding.",
+"dur": 4.78,
+"variants": [
+""
+]
+},
+"SWL06_003": {
+"speaker": "NOVA",
+"text": "The Legion will listen if you ask. But she may be lying.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"SWL06_004": {
+"speaker": "WARLORD HEX",
+"text": "You'll tell them? I didn't think you would. Tell them I keep my word. Ask the dust.",
+"dur": 4.44,
+"variants": [
+""
+]
+},
+"SWL06_005": {
+"speaker": "WARLORD HEX",
+"text": "Raids stop first. Hmm. Fair. My people won't like it, but they'll like starving less.",
+"dur": 5.06,
+"variants": [
+""
+]
+},
+"SWL07_001": {
+"speaker": "SERGEANT OKONKWO",
+"text": "Eight trucks, forty tonnes of water, one road. Raiders know every mile. We could use someone fast and cheerful.",
+"dur": 6.58,
+"variants": [
+""
+]
+},
+"SWL07_002": {
+"speaker": "SERGEANT OKONKWO",
+"text": "Go ahead. I'll bring up the rear.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"SWL07_003": {
+"speaker": "NOVA",
+"text": "Road's clear for two miles. Then a barricade.",
+"dur": 2.9,
+"variants": [
+""
+]
+},
+"SWL07_004": {
+"speaker": "NOVA",
+"text": "Eight raiders behind a burning truck.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"SWL07_005": {
+"speaker": "SERGEANT OKONKWO",
+"text": "Eight trucks. Eight. Not one scratch. The Legion owes you a drink.",
+"dur": 4.1,
+"variants": [
+""
+]
+},
+"SWL08_001": {
+"speaker": "CLERK EBO",
+"text": "We want to count everyone living on the surface. Nobody wants to be counted. They think it's a tax.",
+"dur": 5.94,
+"variants": [
+""
+]
+},
+"SWL08_002": {
+"speaker": "CLERK EBO",
+"text": "You're trusted. Knock on a few doors. Tell them it's for the water ration.",
+"dur": 4.17,
+"variants": [
+""
+]
+},
+"SWL08_003": {
+"speaker": "NOVA",
+"text": "Forty doors. Half of them won't open.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"SWL08_004": {
+"speaker": "NOVA",
+"text": "One of the households has a crew of looters in the cellar. They're not happy.",
+"dur": 4.23,
+"variants": [
+""
+]
+},
+"SWL08_005": {
+"speaker": "CLERK EBO",
+"text": "Two hundred and seven. More than we guessed. We'll need more water.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"SWL09_001": {
+"speaker": "RADIO",
+"text": "Rust Port to everyone. Dust wall at four miles, moving at forty. Get indoors. Repeat, get indoors.",
+"dur": 6.87,
+"variants": [
+""
+]
+},
+"SWL09_002": {
+"speaker": "NOVA",
+"text": "It's a full Fracture haboob. We have twenty minutes.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"SWL09_003": {
+"speaker": "NOVA",
+"text": "Open the warehouse doors. Everyone inside.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"SWL09_004": {
+"speaker": "NOVA",
+"text": "It's passed. The harbour is under a foot of orange sand and nobody's missing.",
+"dur": 4.65,
+"variants": [
+""
+]
+},
+"SWL10_001": {
+"speaker": "RADIO",
+"text": "Tanker down on the town road. Everyone's going for the fuel. Someone's going to light a cigarette.",
+"dur": 5.98,
+"variants": [
+""
+]
+},
+"SWL10_002": {
+"speaker": "NOVA",
+"text": "Eighty thousand litres. And a hundred people with buckets.",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"SWL10_003": {
+"speaker": "NOVA",
+"text": "Don't shoot anyone. Do shout.",
+"dur": 2.09,
+"variants": [
+""
+]
+},
+"SWL10_004": {
+"speaker": "NOVA",
+"text": "The Legion's tanker crew is here to pump it out. Nobody lit anything.",
+"dur": 4.18,
+"variants": [
+""
+]
+},
+"SWL11_001": {
+"speaker": "ANNOUNCER JACKS",
+"text": "The headliner's got a broken arm. Two thousand people in the stands. You. You'll do.",
+"dur": 5.21,
+"variants": [
+""
+]
+},
+"SWL11_002": {
+"speaker": "ANNOUNCER JACKS",
+"text": "It's a wreck-everything derby. Last one moving wins.",
+"dur": 3.65,
+"variants": [
+""
+]
+},
+"SWL11_003": {
+"speaker": "NOVA",
+"text": "Six cars, no rules. Don't get cornered.",
+"dur": 2.9,
+"variants": [
+""
+]
+},
+"SWL11_004": {
+"speaker": "ANNOUNCER JACKS",
+"text": "The crowd's on its feet. Thirty thousand eyes can't be wrong.",
+"dur": 4.06,
+"variants": [
+""
+]
+},
+"SWL12_001": {
+"speaker": "MOTHER CABLE",
+"text": "Tonight the Crater sings. Everyone goes up to the rim to listen. Come. It's the only church I trust.",
+"dur": 5.62,
+"variants": [
+""
+]
+},
+"SWL12_002": {
+"speaker": "MOTHER CABLE",
+"text": "Be still when you hear it.",
+"dur": 1.9,
+"variants": [
+""
+]
+},
+"SWL12_003": {
+"speaker": "NOVA",
+"text": "It's a resonance. The crater is a bell and the wind is the clapper.",
+"dur": 4.01,
+"variants": [
+""
+]
+},
+"SWL12_004": {
+"speaker": "NOVA",
+"text": "Raiders have heard the congregation. Don't let them break the silence.",
+"dur": 4.14,
+"variants": [
+""
+]
+},
+"SWL12_005": {
+"speaker": "MOTHER CABLE",
+"text": "Did you hear it? Underneath? A name. Whose name, d'you think?",
+"dur": 3.35,
+"variants": [
+""
+]
+},
+"SEM01_001": {
+"speaker": "SMITH KALEB",
+"text": "My apprentice Dara flinches at every spark. In Obsidian Reach, that's like a sailor afraid of water.",
+"dur": 5.96,
+"variants": [
+""
+]
+},
+"SEM01_002": {
+"speaker": "SMITH KALEB",
+"text": "Take her to the cavern vent. She needs to see the fire isn't an enemy.",
+"dur": 4.04,
+"variants": [
+""
+]
+},
+"SEM01_003": {
+"speaker": "NOVA",
+"text": "Stay close to her. She's shaking.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"SEM01_004": {
+"speaker": "DARA",
+"text": "They're so bright. They're just... bright. They're not cruel at all.",
+"dur": 5.62,
+"variants": [
+""
+]
+},
+"SEM01_005": {
+"speaker": "DARA",
+"text": "I'll hold the tongs myself tomorrow.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"SEM02_001": {
+"speaker": "COOK PETRA",
+"text": "Sixty soldiers, a stew, and not a single onion. The depot burned. I need whatever's left.",
+"dur": 5.62,
+"variants": [
+""
+]
+},
+"SEM02_002": {
+"speaker": "COOK PETRA",
+"text": "There's a root cellar by the old docks. They'll have kept some.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"SEM02_003": {
+"speaker": "NOVA",
+"text": "The cellar's under a collapsed warehouse.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"SEM02_004": {
+"speaker": "NOVA",
+"text": "Fracture rats. The size of dogs. They guard the onions.",
+"dur": 3.65,
+"variants": [
+""
+]
+},
+"SEM02_005": {
+"speaker": "COOK PETRA",
+"text": "Onions! Real onions! I could kiss you.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"SEM03_001": {
+"speaker": "TALLIS",
+"text": "I write my poems in black glass. If the stone cracks, the poem dies. Every block I get is flawed.",
+"dur": 6.42,
+"variants": [
+""
+]
+},
+"SEM03_002": {
+"speaker": "TALLIS",
+"text": "There's a perfect seam on the north ridge. Rumoured. Guarded.",
+"dur": 4.01,
+"variants": [
+""
+]
+},
+"SEM03_003": {
+"speaker": "NOVA",
+"text": "It's real. A single sheet of obsidian, clean as a mirror.",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"SEM03_004": {
+"speaker": "NOVA",
+"text": "Dominion remnants. They want the glass for lens-making.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"SEM03_005": {
+"speaker": "TALLIS",
+"text": "It rings when you tap it. Like a bell. Thank you. I'll write you the first line.",
+"dur": 4.45,
+"variants": [
+""
+]
+},
+"SEM04_001": {
+"speaker": "OLD CASSIAN",
+"text": "My wife died when the Spire went dark. I light it every dusk so she can find her way home. The garrison says it draws bombers.",
+"dur": 7.17,
+"variants": [
+""
+]
+},
+"SEM04_002": {
+"speaker": "OLD CASSIAN",
+"text": "Help an old man up the stairs?",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"SEM04_003": {
+"speaker": "NOVA",
+"text": "It's seven hundred steps. He's done it every night for two years.",
+"dur": 3.8,
+"variants": [
+""
+]
+},
+"SEM04_004": {
+"speaker": "OLD CASSIAN",
+"text": "There. She'll see it. Do you think the garrison will mind?",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"SEM04_005": {
+"speaker": "PLAYER",
+"text": "Not tonight.",
+"dur": 1.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SEM05_001": {
+"speaker": "NAYA",
+"text": "I cast into the lava. Cooled in the sea, the bait comes out glass. Last week I pulled out a ring.",
+"dur": 5.72,
+"variants": [
+""
+]
+},
+"SEM05_002": {
+"speaker": "NAYA",
+"text": "Today I pulled out a hand. A glass hand. It waved.",
+"dur": 3.59,
+"variants": [
+""
+]
+},
+"SEM05_003": {
+"speaker": "NOVA",
+"text": "A figure made of cooled glass, walking along the outfall. Following.",
+"dur": 4.23,
+"variants": [
+""
+]
+},
+"SEM05_004": {
+"speaker": "NAYA",
+"text": "It's shy. It wants to stay with me. Can it?",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"SEM05_005": {
+"speaker": "NOVA",
+"text": "It's harmless. It's a memory in glass.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"SEM06_001": {
+"speaker": "FOREMAN GRAUN",
+"text": "There's one seam left under the Reach. Orlan's crew says it's theirs. I say it's ours. They've got guns. I've got a long memory.",
+"dur": 8.05,
+"variants": [
+""
+]
+},
+"SEM06_002": {
+"speaker": "FOREMAN GRAUN",
+"text": "Go and look at the seam. Tell me whose side of the line it's on.",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"SEM06_003": {
+"speaker": "NOVA",
+"text": "It straddles the line exactly. Half in each claim.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"SEM06_004": {
+"speaker": "NOVA",
+"text": "They've both brought crews. Stop it before it starts.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"SEM06_005": {
+"speaker": "NOVA",
+"text": "Seam shared. Both foundries burning the same coal. It'll hold as long as the coal does.",
+"dur": 5.53,
+"variants": [
+""
+]
+},
+"SEM07_001": {
+"speaker": "COLONEL WEST",
+"text": "A satellite site. Project Dominion. Eleven personnel, we think, all of them armed. I want it quiet.",
+"dur": 6.32,
+"variants": [
+""
+]
+},
+"SEM07_002": {
+"speaker": "COLONEL WEST",
+"text": "You'll have two minutes before the next patrol.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"SEM07_003": {
+"speaker": "NOVA",
+"text": "Cameras at each corner. We can slip between sweeps.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"SEM07_004": {
+"speaker": "NOVA",
+"text": "It's all here. Names, shipments, orders.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"SEM07_005": {
+"speaker": "COLONEL WEST",
+"text": "This changes things. Good. I'll take it from here.",
+"dur": 3.55,
+"variants": [
+""
+]
+},
+"SEM08_001": {
+"speaker": "SERGEANT ORTEGA",
+"text": "We ship out Friday. Half of us won't be back. We want to sing. We just need a stage.",
+"dur": 4.59,
+"variants": [
+""
+]
+},
+"SEM08_002": {
+"speaker": "SERGEANT ORTEGA",
+"text": "The old forge floor's big enough. But it's full of crates.",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"SEM08_003": {
+"speaker": "NOVA",
+"text": "Fire sprites are nesting in the old crates.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"SEM08_004": {
+"speaker": "NOVA",
+"text": "The sound will draw things. Keep them away.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"SEM08_005": {
+"speaker": "SERGEANT ORTEGA",
+"text": "Every verse. Every one. Thank you.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"SEM09_001": {
+"speaker": "RADIO",
+"text": "Docks to all hands. The channel's overtopping. Move the barges. Move everything.",
+"dur": 4.95,
+"variants": [
+""
+]
+},
+"SEM09_002": {
+"speaker": "NOVA",
+"text": "The pressure's building. Something is pushing from below.",
+"dur": 3.2,
+"variants": [
+""
+]
+},
+"SEM09_003": {
+"speaker": "NOVA",
+"text": "Don't let anyone stay on the lower quay.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"SEM09_004": {
+"speaker": "NOVA",
+"text": "The channel's crested. It's falling. Everyone's clear.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"SEM10_001": {
+"speaker": "RADIO",
+"text": "All Ash Outpost, masks on. The ash is heavy. Don't breathe it. Don't light fires.",
+"dur": 5.1,
+"variants": [
+""
+]
+},
+"SEM10_002": {
+"speaker": "NOVA",
+"text": "It's falling in sheets. Something is walking in it.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"SEM10_003": {
+"speaker": "NOVA",
+"text": "Silhouettes. Made of the ash itself.",
+"dur": 2.24,
+"variants": [
+""
+]
+},
+"SEM10_004": {
+"speaker": "NOVA",
+"text": "When the ash settles, it's very quiet. And very white. Like the world is clean.",
+"dur": 4.5,
+"variants": [
+""
+]
+},
+"SEM11_001": {
+"speaker": "SMITH KALEB",
+"text": "Forge Night. Everyone brings something that needs mending. The fire here takes any flaw out of any steel.",
+"dur": 5.68,
+"variants": [
+""
+]
+},
+"SEM11_002": {
+"speaker": "SMITH KALEB",
+"text": "Mind the crowd. And mind the sparks.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"SEM11_003": {
+"speaker": "NOVA",
+"text": "A long queue and a short temper in every line.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"SEM11_004": {
+"speaker": "SMITH KALEB",
+"text": "Dawn. Every blade mended. I think there's something for you on the anvil.",
+"dur": 4.06,
+"variants": [
+""
+]
+},
+"SEM12_001": {
+"speaker": "OLD CASSIAN",
+"text": "It's burning blue. I never lit it blue. It's her. It's her answering.",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"SEM12_002": {
+"speaker": "NOVA",
+"text": "It's a Fracture resonance. And it's not hostile.",
+"dur": 2.9,
+"variants": [
+""
+]
+},
+"SEM12_003": {
+"speaker": "NOVA",
+"text": "Don't touch the flame. It's listening.",
+"dur": 2.39,
+"variants": [
+""
+]
+},
+"SEM12_004": {
+"speaker": "OLD CASSIAN",
+"text": "She says she's well. That she's not alone. Thank you for coming up with me.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"SSO01_001": {
+"speaker": "WELL-MASTER YUSRA",
+"text": "Sixty years it's given water. Yesterday it gave sand. I'll not leave it till I know why.",
+"dur": 5.64,
+"variants": [
+""
+]
+},
+"SSO01_002": {
+"speaker": "WELL-MASTER YUSRA",
+"text": "Climb down. Look. My knees can't.",
+"dur": 2.42,
+"variants": [
+""
+]
+},
+"SSO01_003": {
+"speaker": "NOVA",
+"text": "The shaft's blocked at the bottom by something solid and warm.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"SSO01_004": {
+"speaker": "NOVA",
+"text": "A burrower. A big one. It's sleeping on the spring.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"SSO01_005": {
+"speaker": "NOVA",
+"text": "The water's running again. Cold and sweet.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"SSO02_001": {
+"speaker": "GUIDE SAMIRA",
+"text": "I took eleven in. I brought ten out. He wandered off while I was pointing at a rock.",
+"dur": 5.13,
+"variants": [
+""
+]
+},
+"SSO02_002": {
+"speaker": "GUIDE SAMIRA",
+"text": "He's a banker. He'll hate it. Please.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"SSO02_003": {
+"speaker": "NOVA",
+"text": "Polished leather. It's a very expensive shoe.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"SSO02_004": {
+"speaker": "BANKER",
+"text": "I'm an excellent negotiator, but these animals refuse to be reasoned with.",
+"dur": 4.95,
+"variants": [
+""
+]
+},
+"SSO02_005": {
+"speaker": "NOVA",
+"text": "He tipped Samira in advance. Generously.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"SSO03_001": {
+"speaker": "ILEANA",
+"text": "I sing at dawn. The columns hum a note. My mother did this. And her mother.",
+"dur": 4.19,
+"variants": [
+""
+]
+},
+"SSO03_002": {
+"speaker": "ILEANA",
+"text": "Last week the columns went silent. I think they're waiting for something.",
+"dur": 4.08,
+"variants": [
+""
+]
+},
+"SSO03_003": {
+"speaker": "NOVA",
+"text": "There's a resonator in each capital. Dust has clogged them.",
+"dur": 3.65,
+"variants": [
+""
+]
+},
+"SSO03_004": {
+"speaker": "ILEANA",
+"text": "Can you hear it? The whole Colonnade. Thank you.",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"SSO04_001": {
+"speaker": "MECHANIC TARIK",
+"text": "Someone took my toolbox. Forty years of tools. The convoy leaves at dawn and the lead truck is dead.",
+"dur": 5.7,
+"variants": [
+""
+]
+},
+"SSO04_002": {
+"speaker": "MECHANIC TARIK",
+"text": "A thief doesn't carry that far. Try the dune market.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"SSO04_003": {
+"speaker": "NOVA",
+"text": "A stall selling suspiciously familiar spanners.",
+"dur": 2.9,
+"variants": [
+""
+]
+},
+"SSO04_004": {
+"speaker": "NOVA",
+"text": "The thieves aren't happy about losing a sale.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"SSO04_005": {
+"speaker": "MECHANIC TARIK",
+"text": "Every tool. In order. Even the one I lost in 1998.",
+"dur": 4.19,
+"variants": [
+""
+]
+},
+"SSO05_001": {
+"speaker": "TECH RIVKA",
+"text": "At midnight, the whole array turns east. Away from the dunes. Like it's tracking a second sun.",
+"dur": 5.36,
+"variants": [
+""
+]
+},
+"SSO05_002": {
+"speaker": "TECH RIVKA",
+"text": "I can't tell the colonel. He'll think I've cracked.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"SSO05_003": {
+"speaker": "NOVA",
+"text": "They're all pointed at a patch of sky over the sunken arcology.",
+"dur": 3.97,
+"variants": [
+""
+]
+},
+"SSO05_004": {
+"speaker": "TECH RIVKA",
+"text": "A signal from beneath the sand. The arcology is awake?",
+"dur": 3.63,
+"variants": [
+""
+]
+},
+"SSO05_005": {
+"speaker": "NOVA",
+"text": "Not yet. Only dreaming.",
+"dur": 1.88,
+"variants": [
+""
+]
+},
+"SSO06_001": {
+"speaker": "CARAVAN-MASTER HADI",
+"text": "Never drive past a stranded truck. Never take the last water. Never leave a stranger in the sand. The young ones don't know them.",
+"dur": 8.13,
+"variants": [
+""
+]
+},
+"SSO06_002": {
+"speaker": "CARAVAN-MASTER HADI",
+"text": "Show them. Take them out. Let them see why.",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"SSO06_003": {
+"speaker": "NOVA",
+"text": "Four young drivers behind you. Don't lose them.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"SSO06_004": {
+"speaker": "NOVA",
+"text": "Lesson one. Everyone stops.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"SSO06_005": {
+"speaker": "CARAVAN-MASTER HADI",
+"text": "Now they know. Thank you.",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"SSO07_001": {
+"speaker": "SURVEYOR TOLLIVER",
+"text": "The Legion, the Ascendancy and the Dune Gate Compact all say they have rights. I'm the only one with a map.",
+"dur": 6.51,
+"variants": [
+""
+]
+},
+"SSO07_002": {
+"speaker": "SURVEYOR TOLLIVER",
+"text": "Get to the Vault door first. It'll decide who gets in.",
+"dur": 3.8,
+"variants": [
+""
+]
+},
+"SSO07_003": {
+"speaker": "NOVA",
+"text": "Two other convoys on the same dune.",
+"dur": 2.24,
+"variants": [
+""
+]
+},
+"SSO07_004": {
+"speaker": "NOVA",
+"text": "Both convoys have brought guns.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"SSO07_005": {
+"speaker": "SURVEYOR TOLLIVER",
+"text": "First in. Fair and square. I'll write the ledger.",
+"dur": 3.31,
+"variants": [
+""
+]
+},
+"SSO08_001": {
+"speaker": "COURIER LEILA",
+"text": "One crystal, the size of my fist. It sings if you jostle it. If it sings, everything in the city turns to glass.",
+"dur": 7.19,
+"variants": [
+""
+]
+},
+"SSO08_002": {
+"speaker": "COURIER LEILA",
+"text": "Smooth driving, please.",
+"dur": 1.86,
+"variants": [
+""
+]
+},
+"SSO08_003": {
+"speaker": "NOVA",
+"text": "It's humming a little. Easy.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"SSO08_004": {
+"speaker": "NOVA",
+"text": "It's trying to resonate with the Spire. Keep it quiet.",
+"dur": 3.22,
+"variants": [
+""
+]
+},
+"SSO08_005": {
+"speaker": "COURIER LEILA",
+"text": "Delivered, whole, and silent. Mother of mercy.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"SSO09_001": {
+"speaker": "RADIO",
+"text": "Solara Control to all. Sandstorm. Fifteen minutes. Everyone to the shelters.",
+"dur": 5.19,
+"variants": [
+""
+]
+},
+"SSO09_002": {
+"speaker": "NOVA",
+"text": "There's more in it than sand. Voices.",
+"dur": 2.58,
+"variants": [
+""
+]
+},
+"SSO09_003": {
+"speaker": "NOVA",
+"text": "The voices want in.",
+"dur": 1.54,
+"variants": [
+""
+]
+},
+"SSO09_004": {
+"speaker": "NOVA",
+"text": "It's passed. A little girl's asking whose voices those were. I don't know.",
+"dur": 4.33,
+"variants": [
+""
+]
+},
+"SSO10_001": {
+"speaker": "RANGER YASIR",
+"text": "Towers, domes, lights. Where there was nothing yesterday. And forty of our people just walked in.",
+"dur": 4.85,
+"variants": [
+""
+]
+},
+"SSO10_002": {
+"speaker": "NOVA",
+"text": "It's a Fracture mirage. It feeds on the people inside.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"SSO10_003": {
+"speaker": "NOVA",
+"text": "The streets look real. The things walking them aren't.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"SSO10_004": {
+"speaker": "RANGER YASIR",
+"text": "Forty and one. The extra one's a boy who joined them for the free ice cream.",
+"dur": 4.12,
+"variants": [
+""
+]
+},
+"SSO11_001": {
+"speaker": "RANGER YASIR",
+"text": "The Moving Basin's shifted. A pilgrim column of sixty is in it up to the knees.",
+"dur": 4.68,
+"variants": [
+""
+]
+},
+"SSO11_002": {
+"speaker": "NOVA",
+"text": "Hurry. It's a slow fall. But it doesn't stop.",
+"dur": 2.9,
+"variants": [
+""
+]
+},
+"SSO11_003": {
+"speaker": "NOVA",
+"text": "Raiders have noticed. They want the pilgrims' donations.",
+"dur": 3.5,
+"variants": [
+""
+]
+},
+"SSO11_004": {
+"speaker": "RANGER YASIR",
+"text": "Sixty alive. I will tell that story at my wedding.",
+"dur": 3.12,
+"variants": [
+""
+]
+},
+"SSO12_001": {
+"speaker": "ILEANA",
+"text": "Midsummer. A thousand lanterns. Everyone dances on the steps. And somebody always starts a fight.",
+"dur": 5.83,
+"variants": [
+""
+]
+},
+"SSO12_002": {
+"speaker": "ILEANA",
+"text": "Keep the peace, please. Gently.",
+"dur": 1.9,
+"variants": [
+""
+]
+},
+"SSO12_003": {
+"speaker": "NOVA",
+"text": "They're lighting the lanterns. Beautiful. And very flammable.",
+"dur": 3.52,
+"variants": [
+""
+]
+},
+"SSO12_004": {
+"speaker": "ILEANA",
+"text": "Dawn. Every lantern lit and every dancer home. What a year.",
+"dur": 3.65,
+"variants": [
+""
+]
+},
+"SFV01_001": {
+"speaker": "COOK BENEDIKT",
+"text": "One lemon. I've kept it three years in the ice, for a day someone needs it. Today the doctor says someone does.",
+"dur": 6.36,
+"variants": [
+""
+]
+},
+"SFV01_002": {
+"speaker": "COOK BENEDIKT",
+"text": "It's in the glacier cave. It's been moved. Please.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"SFV01_003": {
+"speaker": "NOVA",
+"text": "It's cold enough to freeze breath. The cache is a hundred metres in.",
+"dur": 4.18,
+"variants": [
+""
+]
+},
+"SFV01_004": {
+"speaker": "NOVA",
+"text": "Small, white, and very fast.",
+"dur": 2.12,
+"variants": [
+""
+]
+},
+"SFV01_005": {
+"speaker": "NOVA",
+"text": "The lemon's whole. Frozen solid, like a little sun.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"SFV02_001": {
+"speaker": "ELDER ISARA",
+"text": "We carve each child's name on the standing ice. Four years the ice has been moving. The first names are gone.",
+"dur": 6.85,
+"variants": [
+""
+]
+},
+"SFV02_002": {
+"speaker": "ELDER ISARA",
+"text": "There's a stable face on the Black Spine. We need a guard while we carve.",
+"dur": 4.83,
+"variants": [
+""
+]
+},
+"SFV02_003": {
+"speaker": "NOVA",
+"text": "The face is a mirror. Smooth, straight, and permanent.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"SFV02_004": {
+"speaker": "NOVA",
+"text": "Whiteout wraiths. They hate words.",
+"dur": 2.39,
+"variants": [
+""
+]
+},
+"SFV02_005": {
+"speaker": "ELDER ISARA",
+"text": "Two hundred and nine names. Safe, for a thousand winters.",
+"dur": 4.42,
+"variants": [
+""
+]
+},
+"SFV03_001": {
+"speaker": "TECH SIGRID",
+"text": "Every night at three, the buried relay carries my brother's voice. He died on the shelf six winters ago.",
+"dur": 6.7,
+"variants": [
+""
+]
+},
+"SFV03_002": {
+"speaker": "TECH SIGRID",
+"text": "Is it him? Or something wearing him?",
+"dur": 2.89,
+"variants": [
+""
+]
+},
+"SFV03_003": {
+"speaker": "NOVA",
+"text": "It's half under the snow. We'll hear it from here.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"SFV03_004": {
+"speaker": "NOVA",
+"text": "It was the Choir. A listener. It learned his voice from the old recordings.",
+"dur": 4.44,
+"variants": [
+""
+]
+},
+"SFV03_005": {
+"speaker": "TECH SIGRID",
+"text": "Then I'll hear him say goodnight one more time. And let it be the last.",
+"dur": 4.51,
+"variants": [
+""
+]
+},
+"SFV04_001": {
+"speaker": "MIKKEL",
+"text": "Aska ran past the flags this morning. She never does. She was following a sound.",
+"dur": 4.83,
+"variants": [
+""
+]
+},
+"SFV04_002": {
+"speaker": "MIKKEL",
+"text": "I can't go past the flags. It's the rule. You can.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"SFV04_003": {
+"speaker": "NOVA",
+"text": "Small prints. Then a big bear's. They're walking side by side.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"SFV04_004": {
+"speaker": "NOVA",
+"text": "She's on a ledge. Something's circling her. And she isn't afraid.",
+"dur": 3.65,
+"variants": [
+""
+]
+},
+"SFV04_005": {
+"speaker": "MIKKEL",
+"text": "Aska! She brought a friend home?",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"SFV04_006": {
+"speaker": "NOVA",
+"text": "A tiny snow fox. I think it chose her.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"SFV05_001": {
+"speaker": "DR. FJELL",
+"text": "My markers are a mile from where I put them. The shelf is walking.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"SFV05_002": {
+"speaker": "DR. FJELL",
+"text": "I need more markers. And someone to hold the line while I set them.",
+"dur": 3.93,
+"variants": [
+""
+]
+},
+"SFV05_003": {
+"speaker": "NOVA",
+"text": "The ice is groaning. Things are coming up out of the cracks.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"SFV05_004": {
+"speaker": "DR. FJELL",
+"text": "It's moving toward the Black Spine. Toward something. Why?",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"SFV06_001": {
+"speaker": "RANGER ULLA",
+"text": "The supply sled left the station six days ago. It never arrived at the post. We've got three days of food.",
+"dur": 6.81,
+"variants": [
+""
+]
+},
+"SFV06_002": {
+"speaker": "RANGER ULLA",
+"text": "It followed the shelf road. You can track it by the runners.",
+"dur": 3.55,
+"variants": [
+""
+]
+},
+"SFV06_003": {
+"speaker": "NOVA",
+"text": "There. Runner marks. The sled swerved off here.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"SFV06_004": {
+"speaker": "NOVA",
+"text": "A crew of scavengers has taken it.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"SFV06_005": {
+"speaker": "RANGER ULLA",
+"text": "Every crate. Every tin. We eat tomorrow.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"SFV07_001": {
+"speaker": "OBSERVER TEIJO",
+"text": "We listen to the ice. Nothing speaks. Tonight it might. I'd rather not be alone.",
+"dur": 4.59,
+"variants": [
+""
+]
+},
+"SFV07_002": {
+"speaker": "OBSERVER TEIJO",
+"text": "Sit. Be still. And please, whatever you hear, don't answer.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"SFV07_003": {
+"speaker": "NOVA",
+"text": "It's a voice. Many voices. Under the ice.",
+"dur": 2.73,
+"variants": [
+""
+]
+},
+"SFV07_004": {
+"speaker": "OBSERVER TEIJO",
+"text": "Dawn. Not one of us said a word. We'll talk about this over the best coffee I own.",
+"dur": 4.78,
+"variants": [
+""
+]
+},
+"SFV08_001": {
+"speaker": "GUILD-MASTER ODDNY",
+"text": "Three guides lost in the fields last winter. We need a marked line before the thaw. Flags every fifty paces.",
+"dur": 7.02,
+"variants": [
+""
+]
+},
+"SFV08_002": {
+"speaker": "ODDNY",
+"text": "You walk first. We follow and flag.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"SFV08_003": {
+"speaker": "NOVA",
+"text": "Left of the blue ice. Right of the hollow. Straight, then straight again.",
+"dur": 4.12,
+"variants": [
+""
+]
+},
+"SFV08_004": {
+"speaker": "NOVA",
+"text": "They've been following us the whole way.",
+"dur": 2.22,
+"variants": [
+""
+]
+},
+"SFV08_005": {
+"speaker": "ODDNY",
+"text": "A flagged line. All the way across. We'll name it after you.",
+"dur": 3.76,
+"variants": [
+""
+]
+},
+"SFV09_001": {
+"speaker": "RADIO",
+"text": "Station to camp. We have a whiteout. Visibility zero. Do not move.",
+"dur": 4.29,
+"variants": [
+""
+]
+},
+"SFV09_002": {
+"speaker": "NOVA",
+"text": "There's someone out in it, calling.",
+"dur": 1.86,
+"variants": [
+""
+]
+},
+"SFV09_003": {
+"speaker": "NOVA",
+"text": "Fire the flares. Keep the beacon burning.",
+"dur": 2.73,
+"variants": [
+""
+]
+},
+"SFV09_004": {
+"speaker": "NOVA",
+"text": "It's lifting. The last of the herders are in. Every one.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"SFV10_001": {
+"speaker": "ELDER ISARA",
+"text": "It happens once in a generation. The sky comes down and sings.",
+"dur": 4.66,
+"variants": [
+""
+]
+},
+"SFV10_002": {
+"speaker": "NOVA",
+"text": "It's a Fracture. A gentle one.",
+"dur": 2.26,
+"variants": [
+""
+]
+},
+"SFV10_003": {
+"speaker": "NOVA",
+"text": "Raiders have smelled the crowd.",
+"dur": 1.88,
+"variants": [
+""
+]
+},
+"SFV10_004": {
+"speaker": "ELDER ISARA",
+"text": "We'll tell our grandchildren. And they won't believe us.",
+"dur": 3.53,
+"variants": [
+""
+]
+},
+"SFV11_001": {
+"speaker": "DR. FJELL",
+"text": "It's calving. The whole face. A camp of forty is directly below.",
+"dur": 4.08,
+"variants": [
+""
+]
+},
+"SFV11_002": {
+"speaker": "NOVA",
+"text": "Four minutes.",
+"dur": 1.18,
+"variants": [
+""
+]
+},
+"SFV11_003": {
+"speaker": "NOVA",
+"text": "Go. Faster.",
+"dur": 1.45,
+"variants": [
+""
+]
+},
+"SFV11_004": {
+"speaker": "NOVA",
+"text": "The face came down. Where the camp was is a field of blue ice. Every tent is empty.",
+"dur": 5.46,
+"variants": [
+""
+]
+},
+"SFV12_001": {
+"speaker": "COOK BENEDIKT",
+"text": "The sun comes up tomorrow for the first time in four months. We eat. We sing. We watch the horizon.",
+"dur": 6.3,
+"variants": [
+""
+]
+},
+"SFV12_002": {
+"speaker": "NOVA",
+"text": "Something's out there, too. Watching.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"SFV12_003": {
+"speaker": "COOK BENEDIKT",
+"text": "Guard the door. Just for tonight.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"SFV12_004": {
+"speaker": "NOVA",
+"text": "Whatever it is, it wants in.",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"SFV12_005": {
+"speaker": "COOK BENEDIKT",
+"text": "There. The first sliver of sun. Four months in the dark. Lovely.",
+"dur": 4.12,
+"variants": [
+""
+]
+},
+"STH01_001": {
+"speaker": "GARDENER ILON",
+"text": "My blue lotus only opens when someone nearby is truly grieving. It's opened for the Queen every night since the Fracture.",
+"dur": 7.22,
+"variants": [
+""
+]
+},
+"STH01_002": {
+"speaker": "GARDENER ILON",
+"text": "It's dying. I need a cutting from the first plant. It's in the Garden District.",
+"dur": 4.27,
+"variants": [
+""
+]
+},
+"STH01_003": {
+"speaker": "NOVA",
+"text": "A single blue lotus in a cracked pot. Forgotten.",
+"dur": 3.31,
+"variants": [
+""
+]
+},
+"STH01_004": {
+"speaker": "NOVA",
+"text": "Fracture aphids. The size of cats.",
+"dur": 2.63,
+"variants": [
+""
+]
+},
+"STH01_005": {
+"speaker": "GARDENER ILON",
+"text": "You got it! Oh, look, it's already opening. Someone nearby is sad. It's me.",
+"dur": 4.29,
+"variants": [
+""
+]
+},
+"STH02_001": {
+"speaker": "STALLHOLDER RENEE",
+"text": "Four hundred in a morning, gone. The thief's quicker than my eyes. It's the third time.",
+"dur": 4.74,
+"variants": [
+""
+]
+},
+"STH02_002": {
+"speaker": "RENEE",
+"text": "Catch her. Don't hurt her.",
+"dur": 1.93,
+"variants": [
+""
+]
+},
+"STH02_003": {
+"speaker": "NOVA",
+"text": "There. Blue hood. She's cutting through the stalls.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"STH02_004": {
+"speaker": "THIEF",
+"text": "My brother's ship is held at the port. They want a bond. I only needed four hundred.",
+"dur": 4.93,
+"variants": [
+""
+]
+},
+"STH02_005": {
+"speaker": "RENEE",
+"text": "Four hundred? Child. I'd have lent it.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"STH03_001": {
+"speaker": "ACTRESS CLEO",
+"text": "The stage fight is the whole third act. My stunt double has sprained her ankle. I need someone who can look like they know what they're doing.",
+"dur": 7.66,
+"variants": [
+""
+]
+},
+"STH03_002": {
+"speaker": "CLEO",
+"text": "Don't actually fight. Just look dangerous.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"STH03_003": {
+"speaker": "NOVA",
+"text": "And in the wings: real raiders. They've come for the box office.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"STH03_004": {
+"speaker": "CLEO",
+"text": "The audience gave a standing ovation. Nobody noticed the real ones.",
+"dur": 4.31,
+"variants": [
+""
+]
+},
+"STH04_001": {
+"speaker": "DR. HALDOR VANCE",
+"text": "An experimental culture is missing from the lab. If it's in the aqua farms, it will grow.",
+"dur": 5.83,
+"variants": [
+""
+]
+},
+"STH04_002": {
+"speaker": "DR. HALDOR VANCE",
+"text": "Please. Quietly. I'd lose my post.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"STH04_003": {
+"speaker": "NOVA",
+"text": "A faint glow in tank nine. It's spreading.",
+"dur": 2.73,
+"variants": [
+""
+]
+},
+"STH04_004": {
+"speaker": "NOVA",
+"text": "It's already hatching.",
+"dur": 1.52,
+"variants": [
+""
+]
+},
+"STH04_005": {
+"speaker": "DR. HALDOR VANCE",
+"text": "Contained. Thank God. I'll write the report honestly.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"STH05_001": {
+"speaker": "NIGHT GUARD BUCK",
+"text": "Every morning the mannequins are in new poses. Last night they were all looking at the exit.",
+"dur": 5.47,
+"variants": [
+""
+]
+},
+"STH05_002": {
+"speaker": "BUCK",
+"text": "You think I'm mad. Wait here till midnight.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"STH05_003": {
+"speaker": "NOVA",
+"text": "They're Fracture constructs. Imitating shoppers.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"STH05_004": {
+"speaker": "BUCK",
+"text": "I wasn't mad. Thank God. I wasn't mad.",
+"dur": 3.23,
+"variants": [
+""
+]
+},
+"STH06_001": {
+"speaker": "HARBOURMASTER LYRA",
+"text": "A container on pier six is listed as fish. It hums. Fish don't hum.",
+"dur": 4.46,
+"variants": [
+""
+]
+},
+"STH06_002": {
+"speaker": "LYRA",
+"text": "Open it before my inspector does. I don't trust him.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"STH06_003": {
+"speaker": "NOVA",
+"text": "It's sealed with a Dominion seal. It's warm.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"STH06_004": {
+"speaker": "NOVA",
+"text": "They've been waiting for a buyer.",
+"dur": 1.88,
+"variants": [
+""
+]
+},
+"STH06_005": {
+"speaker": "LYRA",
+"text": "Dominion cargo. In my harbour. I'll make a call.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"STH07_001": {
+"speaker": "CHAMBERLAIN ODILE",
+"text": "A delegation arrives tonight. I need a guest of honour with the right manners and the wrong reputation.",
+"dur": 9.2,
+"variants": [
+""
+]
+},
+"STH07_002": {
+"speaker": "ODILE",
+"text": "Don't smash anything. And don't answer when the minister insults you.",
+"dur": 5.74,
+"variants": [
+""
+]
+},
+"STH07_003": {
+"speaker": "NOVA",
+"text": "Assassins in the kitchen. Quietly.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"STH07_004": {
+"speaker": "ODILE",
+"text": "The delegation left charmed. Nobody noticed the kitchen. You're hired for life.",
+"dur": 7.69,
+"variants": [
+""
+]
+},
+"STH08_001": {
+"speaker": "DIVE CAPTAIN MARU",
+"text": "The trench station's gone quiet. We need a team down there. You're the only one the Guild trusts who can fight.",
+"dur": 5.94,
+"variants": [
+""
+]
+},
+"STH08_002": {
+"speaker": "DIVE CAPTAIN MARU",
+"text": "Suit up. Seventy atmospheres. Lovely.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"STH08_003": {
+"speaker": "NOVA",
+"text": "It's dark. And there are eyes.",
+"dur": 1.9,
+"variants": [
+""
+]
+},
+"STH08_004": {
+"speaker": "NOVA",
+"text": "The crew's been replaced by something that looks like them.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"STH08_005": {
+"speaker": "DIVE CAPTAIN MARU",
+"text": "They're gone. All of them. We'll hold a service on the surface.",
+"dur": 3.5,
+"variants": [
+""
+]
+},
+"STH09_001": {
+"speaker": "RADIO",
+"text": "Tide Festival is beginning. The plaza will flood to knee depth. Please remain calm.",
+"dur": 5.34,
+"variants": [
+""
+]
+},
+"STH09_002": {
+"speaker": "NOVA",
+"text": "The Fracture noticed. It's attracted.",
+"dur": 2.37,
+"variants": [
+""
+]
+},
+"STH09_003": {
+"speaker": "NOVA",
+"text": "Things are swimming in the flood.",
+"dur": 1.84,
+"variants": [
+""
+]
+},
+"STH09_004": {
+"speaker": "NOVA",
+"text": "It ebbs. A thousand paper boats float away. They're beautiful.",
+"dur": 3.93,
+"variants": [
+""
+]
+},
+"STH10_001": {
+"speaker": "RADIO",
+"text": "Power's out across the whole strip. Crowds are pushing. Someone's going to get hurt.",
+"dur": 4.72,
+"variants": [
+""
+]
+},
+"STH10_002": {
+"speaker": "NOVA",
+"text": "Restore the grid before the crowd breaks.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"STH10_003": {
+"speaker": "NOVA",
+"text": "The breaker's fused. Bypass it.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"STH10_004": {
+"speaker": "NOVA",
+"text": "The neon's back. Every sign at once. It's like the sun coming up.",
+"dur": 4.06,
+"variants": [
+""
+]
+},
+"STH11_001": {
+"speaker": "FARMER SOLEDAD",
+"text": "Forty tonnes of kelp, ready today. The market opens in an hour. And a raider crew has been watching from the roof.",
+"dur": 6.66,
+"variants": [
+""
+]
+},
+"STH11_002": {
+"speaker": "SOLEDAD",
+"text": "Hold the dock while we load.",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"STH11_003": {
+"speaker": "NOVA",
+"text": "They're coming over the roof.",
+"dur": 1.62,
+"variants": [
+""
+]
+},
+"STH11_004": {
+"speaker": "SOLEDAD",
+"text": "Every tonne to market. Dinner's on me for a year.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"STH12_001": {
+"speaker": "CHAMBERLAIN ODILE",
+"text": "She wants to walk to the port. No carriage. No guard. I've lost the argument. Please, stay close.",
+"dur": 9.86,
+"variants": [
+""
+]
+},
+"STH12_002": {
+"speaker": "ODILE",
+"text": "Just don't be obvious.",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"STH12_003": {
+"speaker": "NOVA",
+"text": "Every eye in the city on her.",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"STH12_004": {
+"speaker": "ODILE",
+"text": "She waved to a child. She hasn't done that in years. Thank you.",
+"dur": 5.79,
+"variants": [
+""
+]
+},
 "U01_001": {
 "speaker": "NOVA",
 "text": "Idris Bello. Solar engineer. He's the one who noticed the noon loss.",
@@ -132138,6 +135844,468 @@
 "NOVA|Every district, every corner, every route in and out. The city is yours.": "SV12_012",
 "NOVA|I will be honest. I did not think you would live this long.": "SV12_013",
 "PLAYER|Neither did they.": "SV12_014",
+"BROTHER ANSEL|Four hundred years that bell has marked the hour. Yesterday it rang once, wrong, and stopped.": "SSK01_001",
+"NOVA|The bell is humming at a pitch I can't place. It isn't metal making that sound.": "SSK01_002",
+"BROTHER ANSEL|Someone has to climb up. I'm too old, and the novices won't go.": "SSK01_003",
+"NOVA|Fracture sprites. They've nested in the bell and they're singing back to it.": "SSK01_004",
+"NOVA|The clapper's cracked clean through. Not from fighting. From listening.": "SSK01_005",
+"BROTHER ANSEL|You rang it? Then I will hear the hour again. Thank you, stranger.": "SSK01_006",
+"PLAYER|It sounds a little different now.": "SSK01_007",
+"BROTHER ANSEL|So do we all.": "SSK01_008",
+"FOREMAN TESS ARLO|Nine is turning against the wind. Five hundred tonnes of blade, fighting the weather like it has a grudge.": "SSK02_001",
+"FOREMAN TESS ARLO|The nacelle's two hundred metres up and my crew won't go near it. Will you?": "SSK02_002",
+"NOVA|Climb. And don't look at the horizon. It's leaning.": "SSK02_003",
+"NOVA|There's a Fracture shard wedged in the gearbox, humming. It's turning the blades to match its own pulse.": "SSK02_004",
+"NOVA|Things are coming up the outside of the tower. Quickly.": "SSK02_005",
+"FOREMAN TESS ARLO|Nine's turning the right way. Our grandmothers would've called that a miracle.": "SSK02_006",
+"MIRA|I write on the kite and let it go. The wind takes it down to the sea where Papa's boat is.": "SSK03_001",
+"NOVA|It's sweet. And it won't work.": "SSK03_002",
+"MIRA|This one came back. Something's catching them. Will you look?": "SSK03_003",
+"NOVA|Dozens of kites snagged on the same ledge. Someone's been collecting them.": "SSK03_004",
+"NOVA|A Choir listener. It's been reading her letters. It doesn't understand why anyone would write to the sea.": "SSK03_005",
+"MIRA|They're all here! Some of them are wet. Do you think that means he read them?": "SSK03_006",
+"PLAYER|I think it means he did.": "SSK03_007",
+"OLD WREN|They want me down in the town. I've tended these beds for sixty years. The mountain can take me with them.": "SSK04_001",
+"OLD WREN|Hold the north wall for me, will you? Without it I've no argument left.": "SSK04_002",
+"NOVA|Fracture tremors. The wall is shifting a hand's width a minute.": "SSK04_003",
+"NOVA|The beds are stable. She'll keep her terraces for another winter.": "SSK04_004",
+"OLD WREN|Then I'll plant the winter beans. Here. Take some seed. A gardener never lets a guest leave empty-handed.": "SSK04_005",
+"DOCKMASTER HALE|A freighter of medicine went missing over the clouds. I put my name on it. Now the people who paid want it, or me.": "SSK05_001",
+"DOCKMASTER HALE|Find it, or find a good lie. I'll take either.": "SSK05_002",
+"NOVA|There's a beacon on the old highland road. The freighter put down hard.": "SSK05_003",
+"NOVA|The crates survived. The crew didn't, but they're not the ones who'll complain.": "SSK05_004",
+"DOCKMASTER HALE|All of it, signed and sealed? Then I owe you a favour the size of a freighter.": "SSK05_005",
+"SISTER OBA|Seven novices climbed to the high cairn this morning. Six returned. The seventh is a boy of fourteen, and the weather has turned.": "SSK06_001",
+"SISTER OBA|The abbey cannot go. The rule says the climb is theirs alone. But no rule forbids a stranger.": "SSK06_002",
+"NOVA|One set of small prints. Then a larger, wrong set joins them.": "SSK06_003",
+"NOVA|Gale wraiths. They're drawn to fear. He must be terrified.": "SSK06_004",
+"BOY|I didn't leave the cairn. The rule said stay until dawn, so I stayed.": "SSK06_005",
+"NOVA|I like him.": "SSK06_006",
+"CAPTAIN LUCIA ROJAS|Somebody on the south mast takes a tenth of every hold. No uniform, no ledger. Just a smile and a gun.": "SSK07_001",
+"CAPTAIN LUCIA ROJAS|I want the tollmen gone. Not killed, if you can help it. Gone.": "SSK07_002",
+"NOVA|Six armed men on a platform. They're nervous. That's useful.": "SSK07_003",
+"NOVA|Their ledger shows who they answered to. A name I didn't expect: a customs officer in the town.": "SSK07_004",
+"CAPTAIN LUCIA ROJAS|The customs officer. Of course. I'll take this to the town council myself.": "SSK07_005",
+"PLAYER|Don't go alone.": "SSK07_006",
+"CAPTAIN LUCIA ROJAS|Operator, I've flown through storms. I'll manage a clerk.": "SSK07_007",
+"KEEPER VESPER|The lamp went dark at dusk. A hundred hulls come in on that beam. I have three hours.": "SSK08_001",
+"KEEPER VESPER|The lens oil is in the cellar and something's living in the cellar.": "SSK08_002",
+"NOVA|Seven of them, small, slow, and very hungry.": "SSK08_003",
+"NOVA|Oil's intact. Carry it up.": "SSK08_004",
+"KEEPER VESPER|Don't let anything near the lens. Not for a minute.": "SSK08_005",
+"KEEPER VESPER|There. Do you see it? Go to the window and see how far it reaches.": "SSK08_006",
+"RADIO|Skyhaven Tower to all residents. A cloud bank is climbing the south face. It is not weather. Stay indoors.": "SSK09_001",
+"NOVA|Everyone in it is seeing someone they know. Twice.": "SSK09_002",
+"NOVA|The doubles are copies drawn from memory. They'll fade. Make sure no one follows them off the edge.": "SSK09_003",
+"NOVA|It's lifting. A woman is sitting on the kerb beside her own double, holding its hand. Neither is afraid.": "SSK09_004",
+"RANGER ISHA|Dozens of them. Quiet, smiling, walking toward the drop like it's a doorway.": "SSK10_001",
+"NOVA|It's a call. Low, under hearing. Someone is singing to them.": "SSK10_002",
+"NOVA|The old signal relay is amplifying it. Cut it.": "SSK10_003",
+"NOVA|They're waking up. Confused. Some of them are crying.": "SSK10_004",
+"NOVA|The singers are still here. Not many.": "SSK10_005",
+"RANGER ISHA|Nobody went over. I'll hold that thought for a long time.": "SSK10_006",
+"BROTHER ANSEL|The archive is burning. Four hundred years of ledgers. Please, whatever you can carry.": "SSK11_001",
+"BROTHER ANSEL|Go. The lower stacks first. They're the oldest.": "SSK11_002",
+"NOVA|Fracture-flame. It burns paper and nothing else. Careful, it's not hot, it only feels like it is.": "SSK11_003",
+"NOVA|A book I don't recognise. It isn't in the catalogue. It's written in someone's hand, and she's still alive.": "SSK11_004",
+"BROTHER ANSEL|The hand is the abbot's. But she died before this was dated.": "SSK11_005",
+"NOVA|Then it was written afterward. The Fracture writes back.": "SSK11_006",
+"AIR TRAFFIC|Skyhaven approach. One flight left on the apron, one hundred and twelve souls, and a Fracture storm at the fence.": "SSK12_001",
+"NOVA|We have until the storm crosses the runway.": "SSK12_002",
+"NOVA|It's coming through the fence in three places.": "SSK12_003",
+"AIR TRAFFIC|Wheels up. All one hundred and twelve. Skyhaven, you did that.": "SSK12_004",
+"HERDER TOMAS|Two hundred and six ewes went out. Two hundred and six. I counted them in. I counted them out. Four are home.": "SAG01_001",
+"HERDER TOMAS|They went up toward the lake. I'm too lame to follow. Please.": "SAG01_002",
+"NOVA|Hundreds of hooves, all heading one way, all in step. They're being led.": "SAG01_003",
+"NOVA|Aurora wisps. They've mistaken the sheep for the first people they ever protected.": "SAG01_004",
+"NOVA|The flock's whole. They'll walk home by themselves now.": "SAG01_005",
+"PILAR|My father named a star for me before he died. They say the big telescope can see it. But the doors are shut.": "SAG02_001",
+"PILAR|Can you open them? Please. It sets in an hour.": "SAG02_002",
+"NOVA|The dome's locked down by the Fracture alarm. The lock is old, and stubborn.": "SAG02_003",
+"NOVA|It's turning. Slowly.": "SAG02_004",
+"PILAR|That one. The small one? It's... it's winking at me.": "SAG02_005",
+"NOVA|That's a binary. Two stars close together. Tell her it's him and a friend.": "SAG02_006",
+"BATHKEEPER NAMI|Ember Springs hasn't been cold in nine hundred years. Yesterday I put my hand in and it was ice.": "SAG03_001",
+"NAMI|Something plugged the vent. Please. I've guests booked into spring.": "SAG03_002",
+"NOVA|The vent is sealed with a cluster of Fracture ice. It's feeding on the heat.": "SAG03_003",
+"NOVA|Break it. Carefully. It's holding in a pressure.": "SAG03_004",
+"NAMI|I can feel it from here. The whole hillside's breathing out. Come in sometime. On the house. All your life.": "SAG03_005",
+"CLERK DOUGAL|I log them in at night. A seven-forty from Skyhaven. A nine-ten from Nexus. They haven't taken off. They all do, the next day, right on time.": "SAG04_001",
+"CLERK DOUGAL|I'm not mad. I'm just scared of what else I've written down.": "SAG04_002",
+"NOVA|It's a signal. It's writing into the terminal a day ahead. Someone's reading the future off the sky.": "SAG04_003",
+"NOVA|Cut it. A day's warning isn't a gift when it's all disasters.": "SAG04_004",
+"CLERK DOUGAL|The log's blank. Oh, bless you. It's blank.": "SAG04_005",
+"RANGER BRIN|Every dawn there's a heron out there. Tall as a man. I could see through it.": "SAG05_001",
+"NOVA|An aurora echo. A memory of a bird, kept alive by light.": "SAG05_002",
+"RANGER BRIN|Poachers are after it. They've heard the glass fetches a price.": "SAG05_003",
+"NOVA|Five of them with nets. Don't let them close the nets.": "SAG05_004",
+"NOVA|The heron's watching from the far bank. It hasn't moved.": "SAG05_005",
+"RANGER BRIN|There. Look. It's standing in the sun. Not afraid of us at all.": "SAG05_006",
+"ELIAS VOSK|The four-metre lens, gone. The eclipse is in three days, and without it we won't see the thing we're waiting for.": "SAG06_001",
+"ELIAS VOSK|A trader saw a cart heading up Skywatch Hill. Please.": "SAG06_002",
+"NOVA|There. The cart's overturned. They left in a hurry.": "SAG06_003",
+"NOVA|They're trying to carry it down the far side. It's heavy. They're slow.": "SAG06_004",
+"NOVA|Not a scratch. It's still perfect.": "SAG06_005",
+"ELDER SAMUEL|The Brannigans put up a fence. The Ostrows tore it down. Now it's guns. I'm too old to stop it. They don't listen to the old.": "SAG07_001",
+"ELDER SAMUEL|They might listen to you.": "SAG07_002",
+"NOVA|Two groups heading for the same ridge. About two minutes.": "SAG07_003",
+"NOVA|It's up to you. They'll accept whatever you say.": "SAG07_004",
+"ELDER SAMUEL|A shared pasture. It's what their grandfathers did. They'll hate it for a year, then forget why.": "SAG07_005",
+"ELDER SAMUEL|A fence down the middle. Clean. They'll resent it equally, and that's the beginning of peace.": "SAG07_006",
+"TECH IMANI|It's the same signal the Dominion used. It hits the dome at midnight and I have to log it. But it gets under your skin.": "SAG08_001",
+"TECH IMANI|Stay with me. If I start answering it, pull me back.": "SAG08_002",
+"NOVA|It's trying to get her to key her mic. Don't let her.": "SAG08_003",
+"TECH IMANI|Forty minutes. I logged all of it. Look. It was a name. Just one name. Over and over.": "SAG08_004",
+"RADIO|All of Aurora Gate. The sky is not on fire. Repeat, the sky is not on fire. Power will fail shortly.": "SAG09_001",
+"NOVA|The light is Fracture-charged. It will knock out every circuit in the valley.": "SAG09_002",
+"NOVA|The dark's drawing things in from the hills.": "SAG09_003",
+"NOVA|Power's back. The sky's calming. Listen. Everyone's talking at once.": "SAG09_004",
+"RANGER BRIN|The ferry's halfway across. And the ice is crossing faster than it can turn.": "SAG10_001",
+"NOVA|It's Fracture frost. It will crack the hull in minutes.": "SAG10_002",
+"NOVA|Reach the ferry's landing and drop the ramp before the ice does.": "SAG10_003",
+"NOVA|Frost wraiths coming off the ice.": "SAG10_004",
+"RANGER BRIN|Every one of them. Sixty-one aboard and sixty-one ashore.": "SAG10_005",
+"ELDER SAMUEL|Everyone goes up for the eclipse. It's a tradition older than the Fracture. Come. The whole valley's waiting.": "SAG11_001",
+"NOVA|Something else is coming up the hill with them.": "SAG11_002",
+"NOVA|Raiders. They've come for the crowd.": "SAG11_003",
+"NOVA|Quiet. The moon's going over the sun. Look up.": "SAG11_004",
+"AIR TRAFFIC|Four planes in an hour. Three hundred people, no manifests, no passports. They're from the Dominion border.": "SAG12_001",
+"NOVA|They're scared. And there isn't enough of anything.": "SAG12_002",
+"NOVA|Some of the town's afraid of them. Make sure no one throws a stone.": "SAG12_003",
+"NOVA|Every door in Aurora Gate opened. I don't think anyone told them to.": "SAG12_004",
+"PIERMASTER OLU|Forty years I've read the tide. This week it comes in at noon, goes out at one, comes in again at two. Like it's breathing wrong.": "SSR01_001",
+"PIERMASTER OLU|Something under the water's pulling it. Find what.": "SSR01_002",
+"NOVA|The currents all point at one spot. Like a drain.": "SSR01_003",
+"NOVA|Reef leviathan young. They're swimming in circles. Breaking the pattern should stop it.": "SSR01_004",
+"NOVA|Tide's turning on time. Listen to the harbour bell. Slow. Steady.": "SSR01_005",
+"NERA THORNE|It's my wreck. I found it, I staked it, I paid the fee. Now Harbour Guard says it's evidence. A man died on it. A man I hired.": "SSR02_001",
+"NERA THORNE|I want to know what killed him before I dive it again.": "SSR02_002",
+"NOVA|It's a cargo ship. Pre-Fracture. The hold is open.": "SSR02_003",
+"NOVA|Something nested in the cargo. It's defending a clutch.": "SSR02_004",
+"NOVA|Eggs. Hundreds of them. He died protecting that nest from men who wanted it for the market.": "SSR02_005",
+"VESNA|I sing, and the ruins sing back. Not the same song. A verse I haven't written. Every night, a new one.": "SSR03_001",
+"VESNA|I need to know whose words they are.": "SSR03_002",
+"NOVA|The stone remembers. The Echo Ruins keep a recording of everyone who ever sang in them.": "SSR03_003",
+"NOVA|The words are hers. Years from now, she'll write them. The stone heard her sing them first.": "SSR03_004",
+"VESNA|Then I'd better write them well.": "SSR03_005",
+"DECKHAND MARCO|Enzo's boat went out in the storm. They found the sail. Not him. I'm going down till I find the hull.": "SSR04_001",
+"DECKHAND MARCO|I can't hold my breath long enough. Will you go?": "SSR04_002",
+"NOVA|It's in forty feet. There's an air pocket. Someone's inside.": "SSR04_003",
+"NOVA|Reef jackals. They've been waiting for the air to run out.": "SSR04_004",
+"ENZO|I stayed with the engine. It was dry. You're not the harbour guard.": "SSR04_005",
+"PLAYER|No. Your brother sent us.": "SSR04_006",
+"MAREN|I've kept this door shut twenty years. Last night my cat took the key. She's black, she's called Ledger, and she loves to climb.": "SSR05_001",
+"MAREN|She went into the rocks. Please be gentle.": "SSR05_002",
+"NOVA|Small prints. A few drops of wet. She's very pleased with herself.": "SSR05_003",
+"MAREN|There you are, you thief. And here's my key. Thank you. Truly.": "SSR05_004",
+"CAPTAIN IRIS DOYLE|My recruit's nervous. I want her blooded. I need a stranger to run through the docks, make a mess and let her catch you.": "SSR06_001",
+"CAPTAIN DOYLE|Nothing real. Rubber rounds. Mostly.": "SSR06_002",
+"NOVA|Don't make it too easy.": "SSR06_003",
+"NOVA|Those aren't Doyle's people. Someone else saw the chase and thought they'd join in.": "SSR06_004",
+"CAPTAIN IRIS DOYLE|She held. Under real fire, she held. Good.": "SSR06_005",
+"TEO HALVORSEN|Three delegations arrive tomorrow. One poisoned wine glass and it falls apart.": "SSR07_001",
+"TEO HALVORSEN|Stand watch. Quietly.": "SSR07_002",
+"NOVA|Boats at the jetty. Not delegates.": "SSR07_003",
+"NOVA|That's the last of them. The saboteurs had a boat and a plan. They don't have either now.": "SSR07_004",
+"TEO HALVORSEN|Three signatures. And one witness. If you want your name on it, there's room.": "SSR07_005",
+"FOREWOMAN KESA|We're not going down near the Spire. The sound it makes burst two of my crew's eardrums. The owners say go anyway.": "SSR08_001",
+"FOREWOMAN KESA|Find out what it is. Then we'll talk.": "SSR08_002",
+"NOVA|It's resonating. At a pitch just under hearing. It's tuning itself to something.": "SSR08_003",
+"NOVA|An old tuning fork the size of a tower. Dampen it.": "SSR08_004",
+"NOVA|Quiet. The divers can go back.": "SSR08_005",
+"RADIO|Driftmarker to all vessels. An island is moving. Yes, an island. Heading north-north-east at six knots.": "SSR09_001",
+"NOVA|It's a Fracture-grown reef raft. It's heading for the shipping lane.": "SSR09_002",
+"NOVA|Tugs are hooked up. Keep everything off the line.": "SSR09_003",
+"NOVA|It's turning. Slowly. The shipping lane is clear.": "SSR09_004",
+"RADIO|Echo Piers to all hands. Do not shout. Do not whistle. Anything you say will come back, and louder.": "SSR10_001",
+"NOVA|It's the ruins. They're repeating everything.": "SSR10_002",
+"NOVA|It's a sound amplifier. A very old one. Quietly now.": "SSR10_003",
+"NOVA|Quiet. And the quiet's very beautiful.": "SSR10_004",
+"NOVA|Everything shouted for a day drew them out of the water.": "SSR10_005",
+"RADIO|Fishing vessel Marguerite to Echo Piers. Something's knocking on the hull. Three taps. Three taps. Three taps.": "SSR11_001",
+"NOVA|It's a pattern. Someone is asking for a reply.": "SSR11_002",
+"NOVA|Whatever's below it doesn't want us gone. It wants to be heard.": "SSR11_003",
+"NOVA|It stopped. And left a gift: a smooth, white shell. As big as a door.": "SSR11_004",
+"MAREN|One day a year the door unlocks itself. Tourists come to look. So do thieves. Help me keep the peace.": "SSR12_001",
+"MAREN|I'll watch the door. You watch everyone else.": "SSR12_002",
+"NOVA|Thieves and tourists, and they look exactly the same.": "SSR12_003",
+"MAREN|Sundown. The door's shut. Nothing taken. For the first time in nineteen years.": "SSR12_004",
+"MOTHER CABLE|I've been welding a chapel for ten years out of whatever the dust gave me. All it lacks is a bell.": "SWL01_001",
+"MOTHER CABLE|There's a church bell in a crashed bus on the Old Highway. I can't lift it. You can.": "SWL01_002",
+"NOVA|Raiders have been stripping it for scrap. They haven't found the bell yet.": "SWL01_003",
+"NOVA|Six of them. They'll melt the bell for the brass.": "SWL01_004",
+"NOVA|It's heavy. Beautiful, though. The clapper's still on.": "SWL01_005",
+"ROSA CALDERON|The Dust Rose is where the wasteland blooms, they say. Nobody who goes out comes back with the same story. I want to see it for myself.": "SWL02_001",
+"ROSA CALDERON|I need a second pair of eyes. And a second gun.": "SWL02_002",
+"NOVA|The ground's turned red. It's the dust. A Fracture bloom, flowering in the sand.": "SWL02_003",
+"ROSA CALDERON|It's a flower. A whole valley of them. Made out of rust.": "SWL02_004",
+"NOVA|Tell no one. They'll want to build on it.": "SWL02_005",
+"QUARTERMASTER VANE|Twelve crates of rations vanished from my store. The thief left a note: 'Sorry. The kids were hungry.'": "SWL03_001",
+"QUARTERMASTER VANE|I don't want him punished. I want to know how many kids.": "SWL03_002",
+"NOVA|A small cart, one wheel bent. Heading for the old school.": "SWL03_003",
+"QUARTERMASTER VANE|Fourteen. And a teacher with a bad leg. Then they eat as long as I'm quartermaster. Lose the crates from the books.": "SWL03_004",
+"BIG DEE|Joss was the best wrench in the wastes. Last week the Hollow Crown crew offered him double. He took it.": "SWL04_001",
+"BIG DEE|I don't want to beat him up. I want to ask him why.": "SWL04_002",
+"NOVA|He's on the pit floor, working. There's a guard behind him.": "SWL04_003",
+"JOSS|I didn't take their money to leave. I took it to pay Dee's debts. Tell her I'll be home by Friday.": "SWL04_004",
+"NOVA|That's a very expensive way to be loyal.": "SWL04_005",
+"OLD MARU|There's a storm out over the Crater. A real one. Forty years since I felt rain. I want to be standing in it.": "SWL05_001",
+"OLD MARU|I can't walk that far. Carry me? Please.": "SWL05_002",
+"NOVA|The storm's real. It's unusual enough to be a Fracture rain. It'll taste of metal.": "SWL05_003",
+"NOVA|Raiders have smelled the water. They'll want to collect it.": "SWL05_004",
+"OLD MARU|It tastes like rust. Isn't it wonderful?": "SWL05_005",
+"WARLORD HEX|I'm told you're the only Operator they'll let in. I want to talk. Ten minutes, no shooting.": "SWL06_001",
+"WARLORD HEX|My people are hungry. The Legion's closed the roads. I can't feed them without raiding.": "SWL06_002",
+"NOVA|The Legion will listen if you ask. But she may be lying.": "SWL06_003",
+"WARLORD HEX|You'll tell them? I didn't think you would. Tell them I keep my word. Ask the dust.": "SWL06_004",
+"WARLORD HEX|Raids stop first. Hmm. Fair. My people won't like it, but they'll like starving less.": "SWL06_005",
+"SERGEANT OKONKWO|Eight trucks, forty tonnes of water, one road. Raiders know every mile. We could use someone fast and cheerful.": "SWL07_001",
+"SERGEANT OKONKWO|Go ahead. I'll bring up the rear.": "SWL07_002",
+"NOVA|Road's clear for two miles. Then a barricade.": "SWL07_003",
+"NOVA|Eight raiders behind a burning truck.": "SWL07_004",
+"SERGEANT OKONKWO|Eight trucks. Eight. Not one scratch. The Legion owes you a drink.": "SWL07_005",
+"CLERK EBO|We want to count everyone living on the surface. Nobody wants to be counted. They think it's a tax.": "SWL08_001",
+"CLERK EBO|You're trusted. Knock on a few doors. Tell them it's for the water ration.": "SWL08_002",
+"NOVA|Forty doors. Half of them won't open.": "SWL08_003",
+"NOVA|One of the households has a crew of looters in the cellar. They're not happy.": "SWL08_004",
+"CLERK EBO|Two hundred and seven. More than we guessed. We'll need more water.": "SWL08_005",
+"RADIO|Rust Port to everyone. Dust wall at four miles, moving at forty. Get indoors. Repeat, get indoors.": "SWL09_001",
+"NOVA|It's a full Fracture haboob. We have twenty minutes.": "SWL09_002",
+"NOVA|Open the warehouse doors. Everyone inside.": "SWL09_003",
+"NOVA|It's passed. The harbour is under a foot of orange sand and nobody's missing.": "SWL09_004",
+"RADIO|Tanker down on the town road. Everyone's going for the fuel. Someone's going to light a cigarette.": "SWL10_001",
+"NOVA|Eighty thousand litres. And a hundred people with buckets.": "SWL10_002",
+"NOVA|Don't shoot anyone. Do shout.": "SWL10_003",
+"NOVA|The Legion's tanker crew is here to pump it out. Nobody lit anything.": "SWL10_004",
+"ANNOUNCER JACKS|The headliner's got a broken arm. Two thousand people in the stands. You. You'll do.": "SWL11_001",
+"ANNOUNCER JACKS|It's a wreck-everything derby. Last one moving wins.": "SWL11_002",
+"NOVA|Six cars, no rules. Don't get cornered.": "SWL11_003",
+"ANNOUNCER JACKS|The crowd's on its feet. Thirty thousand eyes can't be wrong.": "SWL11_004",
+"MOTHER CABLE|Tonight the Crater sings. Everyone goes up to the rim to listen. Come. It's the only church I trust.": "SWL12_001",
+"MOTHER CABLE|Be still when you hear it.": "SWL12_002",
+"NOVA|It's a resonance. The crater is a bell and the wind is the clapper.": "SWL12_003",
+"NOVA|Raiders have heard the congregation. Don't let them break the silence.": "SWL12_004",
+"MOTHER CABLE|Did you hear it? Underneath? A name. Whose name, d'you think?": "SWL12_005",
+"SMITH KALEB|My apprentice Dara flinches at every spark. In Obsidian Reach, that's like a sailor afraid of water.": "SEM01_001",
+"SMITH KALEB|Take her to the cavern vent. She needs to see the fire isn't an enemy.": "SEM01_002",
+"NOVA|Stay close to her. She's shaking.": "SEM01_003",
+"DARA|They're so bright. They're just... bright. They're not cruel at all.": "SEM01_004",
+"DARA|I'll hold the tongs myself tomorrow.": "SEM01_005",
+"COOK PETRA|Sixty soldiers, a stew, and not a single onion. The depot burned. I need whatever's left.": "SEM02_001",
+"COOK PETRA|There's a root cellar by the old docks. They'll have kept some.": "SEM02_002",
+"NOVA|The cellar's under a collapsed warehouse.": "SEM02_003",
+"NOVA|Fracture rats. The size of dogs. They guard the onions.": "SEM02_004",
+"COOK PETRA|Onions! Real onions! I could kiss you.": "SEM02_005",
+"TALLIS|I write my poems in black glass. If the stone cracks, the poem dies. Every block I get is flawed.": "SEM03_001",
+"TALLIS|There's a perfect seam on the north ridge. Rumoured. Guarded.": "SEM03_002",
+"NOVA|It's real. A single sheet of obsidian, clean as a mirror.": "SEM03_003",
+"NOVA|Dominion remnants. They want the glass for lens-making.": "SEM03_004",
+"TALLIS|It rings when you tap it. Like a bell. Thank you. I'll write you the first line.": "SEM03_005",
+"OLD CASSIAN|My wife died when the Spire went dark. I light it every dusk so she can find her way home. The garrison says it draws bombers.": "SEM04_001",
+"OLD CASSIAN|Help an old man up the stairs?": "SEM04_002",
+"NOVA|It's seven hundred steps. He's done it every night for two years.": "SEM04_003",
+"OLD CASSIAN|There. She'll see it. Do you think the garrison will mind?": "SEM04_004",
+"PLAYER|Not tonight.": "SEM04_005",
+"NAYA|I cast into the lava. Cooled in the sea, the bait comes out glass. Last week I pulled out a ring.": "SEM05_001",
+"NAYA|Today I pulled out a hand. A glass hand. It waved.": "SEM05_002",
+"NOVA|A figure made of cooled glass, walking along the outfall. Following.": "SEM05_003",
+"NAYA|It's shy. It wants to stay with me. Can it?": "SEM05_004",
+"NOVA|It's harmless. It's a memory in glass.": "SEM05_005",
+"FOREMAN GRAUN|There's one seam left under the Reach. Orlan's crew says it's theirs. I say it's ours. They've got guns. I've got a long memory.": "SEM06_001",
+"FOREMAN GRAUN|Go and look at the seam. Tell me whose side of the line it's on.": "SEM06_002",
+"NOVA|It straddles the line exactly. Half in each claim.": "SEM06_003",
+"NOVA|They've both brought crews. Stop it before it starts.": "SEM06_004",
+"NOVA|Seam shared. Both foundries burning the same coal. It'll hold as long as the coal does.": "SEM06_005",
+"COLONEL WEST|A satellite site. Project Dominion. Eleven personnel, we think, all of them armed. I want it quiet.": "SEM07_001",
+"COLONEL WEST|You'll have two minutes before the next patrol.": "SEM07_002",
+"NOVA|Cameras at each corner. We can slip between sweeps.": "SEM07_003",
+"NOVA|It's all here. Names, shipments, orders.": "SEM07_004",
+"COLONEL WEST|This changes things. Good. I'll take it from here.": "SEM07_005",
+"SERGEANT ORTEGA|We ship out Friday. Half of us won't be back. We want to sing. We just need a stage.": "SEM08_001",
+"SERGEANT ORTEGA|The old forge floor's big enough. But it's full of crates.": "SEM08_002",
+"NOVA|Fire sprites are nesting in the old crates.": "SEM08_003",
+"NOVA|The sound will draw things. Keep them away.": "SEM08_004",
+"SERGEANT ORTEGA|Every verse. Every one. Thank you.": "SEM08_005",
+"RADIO|Docks to all hands. The channel's overtopping. Move the barges. Move everything.": "SEM09_001",
+"NOVA|The pressure's building. Something is pushing from below.": "SEM09_002",
+"NOVA|Don't let anyone stay on the lower quay.": "SEM09_003",
+"NOVA|The channel's crested. It's falling. Everyone's clear.": "SEM09_004",
+"RADIO|All Ash Outpost, masks on. The ash is heavy. Don't breathe it. Don't light fires.": "SEM10_001",
+"NOVA|It's falling in sheets. Something is walking in it.": "SEM10_002",
+"NOVA|Silhouettes. Made of the ash itself.": "SEM10_003",
+"NOVA|When the ash settles, it's very quiet. And very white. Like the world is clean.": "SEM10_004",
+"SMITH KALEB|Forge Night. Everyone brings something that needs mending. The fire here takes any flaw out of any steel.": "SEM11_001",
+"SMITH KALEB|Mind the crowd. And mind the sparks.": "SEM11_002",
+"NOVA|A long queue and a short temper in every line.": "SEM11_003",
+"SMITH KALEB|Dawn. Every blade mended. I think there's something for you on the anvil.": "SEM11_004",
+"OLD CASSIAN|It's burning blue. I never lit it blue. It's her. It's her answering.": "SEM12_001",
+"NOVA|It's a Fracture resonance. And it's not hostile.": "SEM12_002",
+"NOVA|Don't touch the flame. It's listening.": "SEM12_003",
+"OLD CASSIAN|She says she's well. That she's not alone. Thank you for coming up with me.": "SEM12_004",
+"WELL-MASTER YUSRA|Sixty years it's given water. Yesterday it gave sand. I'll not leave it till I know why.": "SSO01_001",
+"WELL-MASTER YUSRA|Climb down. Look. My knees can't.": "SSO01_002",
+"NOVA|The shaft's blocked at the bottom by something solid and warm.": "SSO01_003",
+"NOVA|A burrower. A big one. It's sleeping on the spring.": "SSO01_004",
+"NOVA|The water's running again. Cold and sweet.": "SSO01_005",
+"GUIDE SAMIRA|I took eleven in. I brought ten out. He wandered off while I was pointing at a rock.": "SSO02_001",
+"GUIDE SAMIRA|He's a banker. He'll hate it. Please.": "SSO02_002",
+"NOVA|Polished leather. It's a very expensive shoe.": "SSO02_003",
+"BANKER|I'm an excellent negotiator, but these animals refuse to be reasoned with.": "SSO02_004",
+"NOVA|He tipped Samira in advance. Generously.": "SSO02_005",
+"ILEANA|I sing at dawn. The columns hum a note. My mother did this. And her mother.": "SSO03_001",
+"ILEANA|Last week the columns went silent. I think they're waiting for something.": "SSO03_002",
+"NOVA|There's a resonator in each capital. Dust has clogged them.": "SSO03_003",
+"ILEANA|Can you hear it? The whole Colonnade. Thank you.": "SSO03_004",
+"MECHANIC TARIK|Someone took my toolbox. Forty years of tools. The convoy leaves at dawn and the lead truck is dead.": "SSO04_001",
+"MECHANIC TARIK|A thief doesn't carry that far. Try the dune market.": "SSO04_002",
+"NOVA|A stall selling suspiciously familiar spanners.": "SSO04_003",
+"NOVA|The thieves aren't happy about losing a sale.": "SSO04_004",
+"MECHANIC TARIK|Every tool. In order. Even the one I lost in 1998.": "SSO04_005",
+"TECH RIVKA|At midnight, the whole array turns east. Away from the dunes. Like it's tracking a second sun.": "SSO05_001",
+"TECH RIVKA|I can't tell the colonel. He'll think I've cracked.": "SSO05_002",
+"NOVA|They're all pointed at a patch of sky over the sunken arcology.": "SSO05_003",
+"TECH RIVKA|A signal from beneath the sand. The arcology is awake?": "SSO05_004",
+"NOVA|Not yet. Only dreaming.": "SSO05_005",
+"CARAVAN-MASTER HADI|Never drive past a stranded truck. Never take the last water. Never leave a stranger in the sand. The young ones don't know them.": "SSO06_001",
+"CARAVAN-MASTER HADI|Show them. Take them out. Let them see why.": "SSO06_002",
+"NOVA|Four young drivers behind you. Don't lose them.": "SSO06_003",
+"NOVA|Lesson one. Everyone stops.": "SSO06_004",
+"CARAVAN-MASTER HADI|Now they know. Thank you.": "SSO06_005",
+"SURVEYOR TOLLIVER|The Legion, the Ascendancy and the Dune Gate Compact all say they have rights. I'm the only one with a map.": "SSO07_001",
+"SURVEYOR TOLLIVER|Get to the Vault door first. It'll decide who gets in.": "SSO07_002",
+"NOVA|Two other convoys on the same dune.": "SSO07_003",
+"NOVA|Both convoys have brought guns.": "SSO07_004",
+"SURVEYOR TOLLIVER|First in. Fair and square. I'll write the ledger.": "SSO07_005",
+"COURIER LEILA|One crystal, the size of my fist. It sings if you jostle it. If it sings, everything in the city turns to glass.": "SSO08_001",
+"COURIER LEILA|Smooth driving, please.": "SSO08_002",
+"NOVA|It's humming a little. Easy.": "SSO08_003",
+"NOVA|It's trying to resonate with the Spire. Keep it quiet.": "SSO08_004",
+"COURIER LEILA|Delivered, whole, and silent. Mother of mercy.": "SSO08_005",
+"RADIO|Solara Control to all. Sandstorm. Fifteen minutes. Everyone to the shelters.": "SSO09_001",
+"NOVA|There's more in it than sand. Voices.": "SSO09_002",
+"NOVA|The voices want in.": "SSO09_003",
+"NOVA|It's passed. A little girl's asking whose voices those were. I don't know.": "SSO09_004",
+"RANGER YASIR|Towers, domes, lights. Where there was nothing yesterday. And forty of our people just walked in.": "SSO10_001",
+"NOVA|It's a Fracture mirage. It feeds on the people inside.": "SSO10_002",
+"NOVA|The streets look real. The things walking them aren't.": "SSO10_003",
+"RANGER YASIR|Forty and one. The extra one's a boy who joined them for the free ice cream.": "SSO10_004",
+"RANGER YASIR|The Moving Basin's shifted. A pilgrim column of sixty is in it up to the knees.": "SSO11_001",
+"NOVA|Hurry. It's a slow fall. But it doesn't stop.": "SSO11_002",
+"NOVA|Raiders have noticed. They want the pilgrims' donations.": "SSO11_003",
+"RANGER YASIR|Sixty alive. I will tell that story at my wedding.": "SSO11_004",
+"ILEANA|Midsummer. A thousand lanterns. Everyone dances on the steps. And somebody always starts a fight.": "SSO12_001",
+"ILEANA|Keep the peace, please. Gently.": "SSO12_002",
+"NOVA|They're lighting the lanterns. Beautiful. And very flammable.": "SSO12_003",
+"ILEANA|Dawn. Every lantern lit and every dancer home. What a year.": "SSO12_004",
+"COOK BENEDIKT|One lemon. I've kept it three years in the ice, for a day someone needs it. Today the doctor says someone does.": "SFV01_001",
+"COOK BENEDIKT|It's in the glacier cave. It's been moved. Please.": "SFV01_002",
+"NOVA|It's cold enough to freeze breath. The cache is a hundred metres in.": "SFV01_003",
+"NOVA|Small, white, and very fast.": "SFV01_004",
+"NOVA|The lemon's whole. Frozen solid, like a little sun.": "SFV01_005",
+"ELDER ISARA|We carve each child's name on the standing ice. Four years the ice has been moving. The first names are gone.": "SFV02_001",
+"ELDER ISARA|There's a stable face on the Black Spine. We need a guard while we carve.": "SFV02_002",
+"NOVA|The face is a mirror. Smooth, straight, and permanent.": "SFV02_003",
+"NOVA|Whiteout wraiths. They hate words.": "SFV02_004",
+"ELDER ISARA|Two hundred and nine names. Safe, for a thousand winters.": "SFV02_005",
+"TECH SIGRID|Every night at three, the buried relay carries my brother's voice. He died on the shelf six winters ago.": "SFV03_001",
+"TECH SIGRID|Is it him? Or something wearing him?": "SFV03_002",
+"NOVA|It's half under the snow. We'll hear it from here.": "SFV03_003",
+"NOVA|It was the Choir. A listener. It learned his voice from the old recordings.": "SFV03_004",
+"TECH SIGRID|Then I'll hear him say goodnight one more time. And let it be the last.": "SFV03_005",
+"MIKKEL|Aska ran past the flags this morning. She never does. She was following a sound.": "SFV04_001",
+"MIKKEL|I can't go past the flags. It's the rule. You can.": "SFV04_002",
+"NOVA|Small prints. Then a big bear's. They're walking side by side.": "SFV04_003",
+"NOVA|She's on a ledge. Something's circling her. And she isn't afraid.": "SFV04_004",
+"MIKKEL|Aska! She brought a friend home?": "SFV04_005",
+"NOVA|A tiny snow fox. I think it chose her.": "SFV04_006",
+"DR. FJELL|My markers are a mile from where I put them. The shelf is walking.": "SFV05_001",
+"DR. FJELL|I need more markers. And someone to hold the line while I set them.": "SFV05_002",
+"NOVA|The ice is groaning. Things are coming up out of the cracks.": "SFV05_003",
+"DR. FJELL|It's moving toward the Black Spine. Toward something. Why?": "SFV05_004",
+"RANGER ULLA|The supply sled left the station six days ago. It never arrived at the post. We've got three days of food.": "SFV06_001",
+"RANGER ULLA|It followed the shelf road. You can track it by the runners.": "SFV06_002",
+"NOVA|There. Runner marks. The sled swerved off here.": "SFV06_003",
+"NOVA|A crew of scavengers has taken it.": "SFV06_004",
+"RANGER ULLA|Every crate. Every tin. We eat tomorrow.": "SFV06_005",
+"OBSERVER TEIJO|We listen to the ice. Nothing speaks. Tonight it might. I'd rather not be alone.": "SFV07_001",
+"OBSERVER TEIJO|Sit. Be still. And please, whatever you hear, don't answer.": "SFV07_002",
+"NOVA|It's a voice. Many voices. Under the ice.": "SFV07_003",
+"OBSERVER TEIJO|Dawn. Not one of us said a word. We'll talk about this over the best coffee I own.": "SFV07_004",
+"GUILD-MASTER ODDNY|Three guides lost in the fields last winter. We need a marked line before the thaw. Flags every fifty paces.": "SFV08_001",
+"ODDNY|You walk first. We follow and flag.": "SFV08_002",
+"NOVA|Left of the blue ice. Right of the hollow. Straight, then straight again.": "SFV08_003",
+"NOVA|They've been following us the whole way.": "SFV08_004",
+"ODDNY|A flagged line. All the way across. We'll name it after you.": "SFV08_005",
+"RADIO|Station to camp. We have a whiteout. Visibility zero. Do not move.": "SFV09_001",
+"NOVA|There's someone out in it, calling.": "SFV09_002",
+"NOVA|Fire the flares. Keep the beacon burning.": "SFV09_003",
+"NOVA|It's lifting. The last of the herders are in. Every one.": "SFV09_004",
+"ELDER ISARA|It happens once in a generation. The sky comes down and sings.": "SFV10_001",
+"NOVA|It's a Fracture. A gentle one.": "SFV10_002",
+"NOVA|Raiders have smelled the crowd.": "SFV10_003",
+"ELDER ISARA|We'll tell our grandchildren. And they won't believe us.": "SFV10_004",
+"DR. FJELL|It's calving. The whole face. A camp of forty is directly below.": "SFV11_001",
+"NOVA|Four minutes.": "SFV11_002",
+"NOVA|Go. Faster.": "SFV11_003",
+"NOVA|The face came down. Where the camp was is a field of blue ice. Every tent is empty.": "SFV11_004",
+"COOK BENEDIKT|The sun comes up tomorrow for the first time in four months. We eat. We sing. We watch the horizon.": "SFV12_001",
+"NOVA|Something's out there, too. Watching.": "SFV12_002",
+"COOK BENEDIKT|Guard the door. Just for tonight.": "SFV12_003",
+"NOVA|Whatever it is, it wants in.": "SFV12_004",
+"COOK BENEDIKT|There. The first sliver of sun. Four months in the dark. Lovely.": "SFV12_005",
+"GARDENER ILON|My blue lotus only opens when someone nearby is truly grieving. It's opened for the Queen every night since the Fracture.": "STH01_001",
+"GARDENER ILON|It's dying. I need a cutting from the first plant. It's in the Garden District.": "STH01_002",
+"NOVA|A single blue lotus in a cracked pot. Forgotten.": "STH01_003",
+"NOVA|Fracture aphids. The size of cats.": "STH01_004",
+"GARDENER ILON|You got it! Oh, look, it's already opening. Someone nearby is sad. It's me.": "STH01_005",
+"STALLHOLDER RENEE|Four hundred in a morning, gone. The thief's quicker than my eyes. It's the third time.": "STH02_001",
+"RENEE|Catch her. Don't hurt her.": "STH02_002",
+"NOVA|There. Blue hood. She's cutting through the stalls.": "STH02_003",
+"THIEF|My brother's ship is held at the port. They want a bond. I only needed four hundred.": "STH02_004",
+"RENEE|Four hundred? Child. I'd have lent it.": "STH02_005",
+"ACTRESS CLEO|The stage fight is the whole third act. My stunt double has sprained her ankle. I need someone who can look like they know what they're doing.": "STH03_001",
+"CLEO|Don't actually fight. Just look dangerous.": "STH03_002",
+"NOVA|And in the wings: real raiders. They've come for the box office.": "STH03_003",
+"CLEO|The audience gave a standing ovation. Nobody noticed the real ones.": "STH03_004",
+"DR. HALDOR VANCE|An experimental culture is missing from the lab. If it's in the aqua farms, it will grow.": "STH04_001",
+"DR. HALDOR VANCE|Please. Quietly. I'd lose my post.": "STH04_002",
+"NOVA|A faint glow in tank nine. It's spreading.": "STH04_003",
+"NOVA|It's already hatching.": "STH04_004",
+"DR. HALDOR VANCE|Contained. Thank God. I'll write the report honestly.": "STH04_005",
+"NIGHT GUARD BUCK|Every morning the mannequins are in new poses. Last night they were all looking at the exit.": "STH05_001",
+"BUCK|You think I'm mad. Wait here till midnight.": "STH05_002",
+"NOVA|They're Fracture constructs. Imitating shoppers.": "STH05_003",
+"BUCK|I wasn't mad. Thank God. I wasn't mad.": "STH05_004",
+"HARBOURMASTER LYRA|A container on pier six is listed as fish. It hums. Fish don't hum.": "STH06_001",
+"LYRA|Open it before my inspector does. I don't trust him.": "STH06_002",
+"NOVA|It's sealed with a Dominion seal. It's warm.": "STH06_003",
+"NOVA|They've been waiting for a buyer.": "STH06_004",
+"LYRA|Dominion cargo. In my harbour. I'll make a call.": "STH06_005",
+"CHAMBERLAIN ODILE|A delegation arrives tonight. I need a guest of honour with the right manners and the wrong reputation.": "STH07_001",
+"ODILE|Don't smash anything. And don't answer when the minister insults you.": "STH07_002",
+"NOVA|Assassins in the kitchen. Quietly.": "STH07_003",
+"ODILE|The delegation left charmed. Nobody noticed the kitchen. You're hired for life.": "STH07_004",
+"DIVE CAPTAIN MARU|The trench station's gone quiet. We need a team down there. You're the only one the Guild trusts who can fight.": "STH08_001",
+"DIVE CAPTAIN MARU|Suit up. Seventy atmospheres. Lovely.": "STH08_002",
+"NOVA|It's dark. And there are eyes.": "STH08_003",
+"NOVA|The crew's been replaced by something that looks like them.": "STH08_004",
+"DIVE CAPTAIN MARU|They're gone. All of them. We'll hold a service on the surface.": "STH08_005",
+"RADIO|Tide Festival is beginning. The plaza will flood to knee depth. Please remain calm.": "STH09_001",
+"NOVA|The Fracture noticed. It's attracted.": "STH09_002",
+"NOVA|Things are swimming in the flood.": "STH09_003",
+"NOVA|It ebbs. A thousand paper boats float away. They're beautiful.": "STH09_004",
+"RADIO|Power's out across the whole strip. Crowds are pushing. Someone's going to get hurt.": "STH10_001",
+"NOVA|Restore the grid before the crowd breaks.": "STH10_002",
+"NOVA|The breaker's fused. Bypass it.": "STH10_003",
+"NOVA|The neon's back. Every sign at once. It's like the sun coming up.": "STH10_004",
+"FARMER SOLEDAD|Forty tonnes of kelp, ready today. The market opens in an hour. And a raider crew has been watching from the roof.": "STH11_001",
+"SOLEDAD|Hold the dock while we load.": "STH11_002",
+"NOVA|They're coming over the roof.": "STH11_003",
+"SOLEDAD|Every tonne to market. Dinner's on me for a year.": "STH11_004",
+"CHAMBERLAIN ODILE|She wants to walk to the port. No carriage. No guard. I've lost the argument. Please, stay close.": "STH12_001",
+"ODILE|Just don't be obvious.": "STH12_002",
+"NOVA|Every eye in the city on her.": "STH12_003",
+"ODILE|She waved to a child. She hasn't done that in years. Thank you.": "STH12_004",
 "NOVA|Idris Bello. Solar engineer. He's the one who noticed the noon loss.": "U01_001",
 "IDRIS BELLO|You came. Good. Look at this graph. Every day at noon, a dip. Same shape, to the second.": "U01_002",
 "PLAYER|Weather?": "U01_003",
