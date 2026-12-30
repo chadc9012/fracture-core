@@ -10,6 +10,9 @@ const Radio := preload("res://scripts/audio/radio.gd")
 const Phone := preload("res://scripts/phone.gd")
 const WetNight := preload("res://scripts/city/wet_night.gd")
 const MonorailKit := preload("res://scripts/world/monorail_kit.gd")
+const PaintedGround := preload("res://scripts/world/painted_ground.gd")
+const StreetDecals := preload("res://scripts/vfx/street_decals.gd")
+const StreetCables := preload("res://scripts/vfx/street_cables.gd")
 const NightFX := preload("res://scripts/city/night_fx.gd")
 const CoastFront := preload("res://scripts/city/coast_front.gd")
 ## Nexus City street slice: one block of a Nexus avenue at golden hour, built to chase the owner's concept frames (wet
@@ -1712,6 +1715,9 @@ func _street() -> void:
 	var kerb := flat(Color(0.62, 0.61, 0.58), 0.6)
 	for side: float in [-1.0, 1.0]:
 		_box(Vector3(WALK_W, 0.18, LENGTH), Vector3(side * (half + WALK_W * 0.5), 0.09, 0), pave)
+		if style == "nexus" and not night:
+			# the vertex-painted layering shader (owner, Dec 29): dirt along the kerb and the facades, a worn pavement under it
+			PaintedGround.build(_root(), Vector3(side * (half + WALK_W * 0.5), 0.184, 0.0), Vector2(WALK_W, LENGTH), "concrete_pavement", "dirty_concrete", _tile_k * 2 + (1 if side > 0.0 else 0))
 		_box(Vector3(0.3, 0.2, LENGTH), Vector3(side * (half + 0.15), 0.1, 0), kerb)
 		# the corners where surfaces meet, shaded as the sky is blocked there (vfx/contact_shadow.gd): the foot of the
 		# buildings along the walk's back edge, and the gutter along the kerb
@@ -1723,7 +1729,10 @@ func _street() -> void:
 	while x < half - 0.5:
 		_box(Vector3(0.9, 0.012, 4.0), Vector3(x, 0.006, -62.0), paint)
 		x += 1.8
+	# contact decals (vfx/street_decals.gd, owner Dec 29): manholes, oil stains, tar patches, a blast mark — seeded per tile
+	decals += StreetDecals.scatter(_root(), 1000 + _tile_k, half - 0.8, -LENGTH * 0.5, LENGTH * 0.5, 14, [-62.0, Infra.CROSS_LZ]).size()
 
+var decals := 0       # contact decals laid (they are static-batched afterwards, so the meta does not survive)
 const RoadKit := preload("res://scripts/world/road_kit.gd")
 var _road_mat: ShaderMaterial
 
@@ -2181,6 +2190,31 @@ func _buildings() -> void:
 			z += width + _rng.randf_range(0.0, 1.5)
 			k += 1
 
+var _lamp_tops: Array = []        # the tops of the lamp posts of this tile, for the overhead cables
+
+## overhead cables (vfx/street_cables.gd, owner Dec 29: wind on cables): along each kerb from post to post, and across the
+## avenue between posts that face each other every other time; they sway in the global wind
+func _wire_lamps() -> void:
+	if _lamp_tops.size() < 2:
+		return
+	var pairs: Array = []
+	var left: Array = _lamp_tops.filter(func(p): return p.x < 0.0)
+	var right: Array = _lamp_tops.filter(func(p): return p.x > 0.0)
+	for side_posts in [left, right]:
+		side_posts.sort_custom(func(a, b): return a.z < b.z)
+		for i in range(side_posts.size() - 1):
+			if side_posts[i + 1].z - side_posts[i].z < 30.0:
+				pairs.append([side_posts[i], side_posts[i + 1] + Vector3(0, -0.5, 0)])
+	var n := 0
+	for a in left:
+		for b in right:
+			if absf(a.z - b.z) < 5.0:
+				n += 1
+				if n % 2 == 0:
+					pairs.append([a + Vector3(0, 0.4, 0), b + Vector3(0, 0.4, 0)])
+	if not pairs.is_empty():
+		StreetCables.runs(_root(), pairs, 1.1)
+
 ## an occluder box inside each block (owner's Dec 29 steps): the engine skips drawing the streets behind a tower. Inset from
 ## the walls so nothing pops at the edges. Used by Forward+ / Mobile (phones); the Compatibility renderer ignores occluders.
 static func occluder_size(size: Vector3) -> Vector3:
@@ -2225,6 +2259,7 @@ static func _night_facade_material(src: StandardMaterial3D) -> ShaderMaterial:
 		_night_shader.code = """
 shader_type spatial;
 #include "res://shaders/interior_rooms.gdshaderinc"
+global uniform float wetness;
 uniform float night = 1.0;
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap, repeat_enable;
@@ -2271,10 +2306,18 @@ void fragment() {
 	interior_world(wpos, wn, CAMERA_POSITION_WORLD, vec2(2.8, 3.4), 4.5, 0.0, night, 0.0, TIME, 2.0, 0.35, room, glow, cover);
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);
 	float refl = clamp(mix(0.18, 1.0, fres) * 0.7, 0.0, 1.0) * mix(1.0, 0.45, night);
-	ALBEDO = mix(a * mix(1.0, wall, night), a * mix(0.25, 0.6, refl), glass);
+	// weathering in world space (owner, Dec 29: grime / wetness without unique UVs): the foot of a wall is dirtier and, in the
+	// rain (global `wetness`), damp and glossier; pale streaks run down the face from the sills; glass is left alone
+	float foot = 1.0 - smoothstep(0.0, 5.0, wpos.y);
+	float drip = smoothstep(0.6, 1.0, h21(vec2(floor(along * 1.9), 7.0))) * (1.0 - smoothstep(0.0, 16.0, wpos.y)) * smoothstep(0.0, 1.5, wpos.y);
+	float grime = clamp(foot * 0.75 + drip * 0.5, 0.0, 1.0) * (1.0 - glass) * upright;
+	float damp = clamp(foot + 0.25, 0.0, 1.0) * wetness * (1.0 - glass) * upright;
+	vec3 aw = a * (1.0 - grime * 0.4) * (1.0 - damp * 0.3);
+	ALBEDO = mix(aw * mix(1.0, wall, night), a * mix(0.25, 0.6, refl), glass);
 	EMISSION = (room + glow) * glass * (1.0 - refl * 0.7);
 	ROUGHNESS = has_orm ? texture(orm_tex, UV).g : 0.7;
 	ROUGHNESS = mix(ROUGHNESS, 0.12, glass);
+	ROUGHNESS = mix(ROUGHNESS, min(ROUGHNESS, 0.3), damp);
 	METALLIC = has_orm ? texture(orm_tex, UV).b : 0.0;
 	if (has_n) { NORMAL_MAP = texture(normal_tex, UV).xyz; }
 }
@@ -2540,6 +2583,7 @@ func _props() -> void:
 				var post := Node3D.new()
 				post.add_child(CleanProps.lamp_post(night, -side))
 				post.position = Vector3(edge, 0.18, z)
+				_lamp_tops.append(Vector3(edge, 6.4, z))
 				post.set_meta("size", Vector3(0.6, 6.6, 0.6))
 				post.set_meta("file", "street-lamp.glb")
 				_root().add_child(post)
@@ -2556,6 +2600,7 @@ func _props() -> void:
 				prop("planter.glb", 2.2, Vector3(edge, 0.18, z + 5.5), 0.0)
 			z += 12.0
 			i += 1
+	_wire_lamps()
 		# a café terrace along the shopfronts on the near side (the hub block only)
 	if _tile_k != 0:
 		return

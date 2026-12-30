@@ -304,6 +304,7 @@ func _sky(wind: Vector4) -> void:
 	# the sky itself goes grey (darker in rain), the cloud deck closes over
 	if _sky_mat and _base.has("top"):
 		var wet := clampf(float(shown.rain) + float(shown.hail) * 0.5, 0.0, 1.0)
+		RenderingServer.global_shader_parameter_set("wetness", wet)     # the layered ground / facade shaders darken and gloss with it
 		var grey := Color(0.5, 0.53, 0.57) * (1.0 - wet * 0.35)
 		var top: Color = Color(_base.top).lerp(grey * day + Color(_base.top) * (1.0 - day) * 0.6, cloud * 0.8)
 		var hor: Color = Color(_base.hor).lerp(grey.lightened(0.15) * day + Color(_base.hor) * (1.0 - day) * 0.7, cloud * 0.75)
