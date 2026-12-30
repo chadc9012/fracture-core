@@ -41,6 +41,14 @@ func freeze_at(name: String, clip: Dictionary, u: float) -> void:
 	c.fired = 999
 	frozen = true
 
+## a clip whose moment the caller sets every frame (u 0..1, its clock stopped): started on the first call, faded in as
+## any action is; another play() or stop() ends it
+func scrub(name: String, clip: Dictionary, u: float) -> void:
+	if current() != name:
+		play(name, clip, 0.0)
+	var c: Dictionary = _ch.action
+	c.t = fposmod(u, 1.0) * float(c.len) if bool(clip.get("loop", false)) else clampf(u, 0.0, 1.0) * float(c.len)
+
 func _sk() -> Skeleton3D:
 	var sk := get_skeleton()
 	return sk if sk else get_parent() as Skeleton3D

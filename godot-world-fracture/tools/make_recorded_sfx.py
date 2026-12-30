@@ -300,6 +300,25 @@ CUES["reload"] = reload_cue
 CUES["land"] = land_cue
 CUES["door"] = lambda: ms.finish(fade(load("rd-door-1.wav"), 0.001, 0.1), peak=0.9, drive=1.8)
 CUES["engine"] = engine_cue
+# ladders (owner, Dec 29): a boot on a steel rung (three takes), the hands taking hold, the rails hissing under a slide
+for _i in range(3):
+    CUES["ladder_step" if _i == 0 else "ladder_step_%d" % (_i + 1)] = (lambda i=_i: ms.finish(fade(ms.lp(pitch(load("rd-metal-hit-%d.wav" % (i + 1)), 0.82 + 0.07 * i)[: int(0.32 * SR)], 4200, 2), 0.001, 0.14) * 0.8, peak=0.8, drive=1.4))
+CUES["ladder_grab"] = lambda: ms.finish(fade(ms.lp(load("rd-metal-close.wav")[: int(0.35 * SR)], 5000, 2), 0.001, 0.12), peak=0.85, drive=1.5)
+
+
+def ladder_slide():
+    """hands and boots sliding down steel rails: a bright friction hiss over the rails' ring and a low rumble, 0.5 s"""
+    d = 0.5
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    hiss = ms.bp(ms.noise(d), 1800, 6200) * (0.75 + 0.25 * np.sin(2 * np.pi * 9 * t))
+    ring = sum(np.sin(2 * np.pi * f * t) * a for f, a in ((1240, 0.10), (2310, 0.06), (3480, 0.04)))
+    rumble = ms.lp(ms.noise(d), 260, 2) * 0.8
+    x = hiss + ring + rumble
+    return ms.finish(fade(x, 0.02, 0.12), peak=0.75, drive=1.3)
+
+
+CUES["ladder_slide"] = ladder_slide
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or list(CUES):

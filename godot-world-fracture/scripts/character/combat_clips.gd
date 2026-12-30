@@ -85,6 +85,16 @@ const SHARED := {
 		[0.3, { "drop": 0.12, "lean": 26, "side": 14, "hr": -14, "rt": [70, 22], "lt": [62, 24], "rk": 90, "lk": 96, "la": [72, 10, 4], "le": 8, "ra": [20, 0, 50], "re": 30 }],
 		[0.62, { "drop": 0.08, "lean": 16, "side": 10, "hr": -10, "rt": [50, 18], "lt": [30, 20], "rk": 40, "lk": 70, "la": [60, 8, 10], "le": 10, "ra": [20, 0, 46], "re": 30 }],
 		[1.0, { "drop": 0.14, "lean": 12, "side": 0, "hr": 0, "rt": [30, 4], "lt": [10, 4], "rk": 40, "lk": 30, "la": [10, 0, 6], "le": 20, "ra": [10, 0, 6], "re": 20 }]] },
+	# a ladder (owner, Dec 29: "Climb up ladders"): hand over hand, the opposite knee up — scrubbed by the climb itself
+	# (operator_player.gd: one cycle every two rungs), so the hands and feet keep to the rungs and stop when the body does
+	"ladder": { "len": 1.0, "mask": "full", "loop": true, "keys": [
+		[0.0, { "lean": 10, "head": -14, "ra": [165, 0, 14], "re": 38, "la": [105, 0, 16], "le": 84, "rt": [58, 6], "rk": 96, "lt": [14, 6], "lk": 22 }],
+		[0.5, { "lean": 10, "head": -14, "ra": [105, 0, 16], "re": 84, "la": [165, 0, 14], "le": 38, "rt": [14, 6], "rk": 22, "lt": [58, 6], "lk": 96 }],
+		[1.0, { "lean": 10, "head": -14, "ra": [165, 0, 14], "re": 38, "la": [105, 0, 16], "le": 84, "rt": [58, 6], "rk": 96, "lt": [14, 6], "lk": 22 }]] },
+	# sliding down it: both hands round the rails, the feet off the rungs against the rails' outsides
+	"ladder_slide": { "len": 0.2, "mask": "full", "hold": true, "keys": [
+		[0.0, { "lean": 8, "head": 18, "ra": [125, 0, 24], "re": 34, "la": [125, 0, 24], "le": 34, "rt": [30, 20], "rk": 34, "lt": [30, 20], "lk": 34 }],
+		[1.0, { "lean": 8, "head": 18, "ra": [125, 0, 24], "re": 34, "la": [125, 0, 24], "le": 34, "rt": [30, 20], "rk": 34, "lt": [30, 20], "lk": 34 }]] },
 	# the mantle: both hands up on the edge, the body hauled up, the right knee onto the top, standing
 	"mantle": { "len": 0.78, "mask": "full", "keys": [
 		[0.0, { "drop": 0.1, "lean": 6, "head": -20, "ra": [150, 0, 20], "la": [150, 0, 20], "re": 20, "le": 20, "rt": [10, 0], "lt": [0, 0], "rk": 20, "lk": 10 }],

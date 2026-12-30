@@ -8,6 +8,7 @@ extends RefCounted
 ## hanging out. Original names only. ENTER: the bus back, the store, the hoops, the barrel.
 
 const WindCloth := preload("res://scripts/vfx/wind_cloth.gd")
+const Ladder := preload("res://scripts/world/ladder.gd")
 const Materials := preload("res://scripts/city/materials.gd")
 
 const NAME := { "nexus": "THE LOWLINE", "neon": "PALM HOLLOW", "coast": "PALM HOLLOW" }
@@ -227,6 +228,15 @@ static func _house(v, rng: RandomNumberGenerator, c: Vector3, w: float, d: float
 		r.rotation.z = side * 0.08
 	else:
 		v.box(Vector3(d + 0.1, 0.5, w + 0.1), c + Vector3(0, h + 0.25, 0), wall, false)
+		# every other flat roof has a steel ladder up its side wall (owner, Dec 29: "Climb up ladders"): the roofs are
+		# walkable, the tanks and the views up there (picked by the house's place, not the dice: the street stays as it was)
+		if int(absf(c.x * 7.0 + c.z * 3.0)) % 2 == 0:
+			var lad := Ladder.new()
+			lad.height = h
+			var sz := 1.0 if int(absf(c.z)) % 2 == 0 else -1.0
+			lad.position = c + Vector3(-side * d * 0.2, 0, sz * (w * 0.5 + 0.03))
+			lad.rotation.y = 0.0 if sz > 0.0 else PI
+			v.world.add_child(lad)
 		# a rooftop water tank on legs, black plastic
 		if rng.randf() < 0.6:
 			var tp := c + Vector3(rng.randf_range(-d * 0.25, d * 0.25), h + 0.5, rng.randf_range(-w * 0.25, w * 0.25))

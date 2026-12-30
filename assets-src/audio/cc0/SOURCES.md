@@ -19,3 +19,4 @@ dedication) unless its row says otherwise: no attribution is required; the autho
 | rd-metal-open.wav, rd-metal-close.wav, rd-metal-spring.wav | "100 CC0 wood and metal SFX" (OpenGameArt; same repository, 100-CC0-wood-metal-SFX) | rubberduck | CC0 1.0 | reload |
 | bb-spring-blade-1.wav, bb-click-2.wav | "Smol Mechanisms" (May 2021; same repository; its README: public domain, CC0) | Ben Burnes | CC0 1.0 | reload |
 | fs401556-engine-low.wav, fs401552-engine-idle.wav, fs401551-engine-high.wav | Freesound 401556 / 401552 / 401551 via the Trackstorm project's CC0 derivatives (vehicle/low, idle, high) | GiocoSound | CC0 1.0 | engine |
+| rd-metal-hit-1.wav, rd-metal-hit-2.wav, rd-metal-hit-3.wav | "100 CC0 wood and metal SFX" (OpenGameArt; github.com/lavenderdotpet/CC0-Public-Domain-Sounds 100-CC0-wood-metal-SFX, metal_hit_01..03.ogg, mono) | rubberduck | CC0 1.0 | ladder_step (x3); rd-metal-close.wav also ladder_grab |

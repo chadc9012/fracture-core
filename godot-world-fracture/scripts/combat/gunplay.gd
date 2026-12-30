@@ -281,6 +281,8 @@ func gun() -> Weapons.Gun:
 func setup(p: Node3D, boxes: Array[AABB]) -> void:
 	add_to_group("gunplay")
 	player = p
+	if "gunplay_holster" in player:
+		player.gunplay_holster = set_holstered     # the gun goes away on a ladder (operator_player.gd)
 	obstacles = boxes
 	for f in Weapons.ORDER:
 		guns.append(Weapons.Gun.new(f))

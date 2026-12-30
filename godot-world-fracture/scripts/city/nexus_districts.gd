@@ -18,6 +18,7 @@ extends RefCounted
 ## the avenue skips its own facades where a court opens (`has_court`).
 
 const WindCloth := preload("res://scripts/vfx/wind_cloth.gd")
+const Ladder := preload("res://scripts/world/ladder.gd")
 const Phone := preload("res://scripts/phone.gd")
 const Materials := preload("res://scripts/city/materials.gd")
 const StaticBatch := preload("res://scripts/static_batch.gd")
@@ -923,6 +924,14 @@ func _docks() -> void:
 				s._box(Vector3(2.6, 2.6, 12.0), at(dd, zz + 4.0, 0.18 + 1.3 + t * 2.6), flat(box_cols[i % box_cols.size()], 0.75, 0.3))
 				i += 1
 			marker(Vector3(2.6, 2.6 * stack, 12.0), dd, zz + 4.0, 0.18)
+			# a ladder up the end of each stack two or more high (owner, Dec 29: "Climb up ladders"): the top of the yard
+			if stack >= 2:
+				var lad := Ladder.new()
+				lad.height = 2.6 * stack
+				lad.top_lip = 0.9
+				lad.colour = Color(0.85, 0.7, 0.12)
+				lad.position = at(dd, zz + 4.0 + 6.03, 0.18)
+				s._root().add_child(lad)
 	# the gantry crane over the stacks
 	for zz: float in [-56.0, 30.0]:
 		for dd: float in [82.0, 124.0]:

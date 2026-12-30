@@ -364,6 +364,138 @@ var _tr_exit := 0.0          # flat speed carried on after it
 ## (a 3.8 s ledge pull-up) and a fight wants them quicker, so the move's time is the clip's length over this
 var _tr_clip := ""
 const MOCAP_SPEED := { "vault": 1.5, "mantle_low": 1.5, "mantle_high": 2.0, "ledge_catch": 1.1 }
+## --- ladders (owner, Dec 29: "Climb up ladders … Let players have a option to slide down ladders for quicker movement
+## instead of Climbing down"): any ladder in the "ladders" group (scripts/world/ladder.gd). Walk into its foot (or, up
+## top, walk off the edge over it) and the body takes hold; forward climbs, back climbs down, SPRINT or CROUCH while going
+## down lets go of the rungs and slides down the rails, fast; JUMP pushes off it. At the top the body is hauled over onto
+## the roof (the mantle); at the foot it steps off — off a slide, landing with a thump.
+const LADDER_UP := 2.6           # m/s climbing
+const LADDER_DOWN := 2.3         # m/s climbing down
+const LADDER_SLIDE := 8.0        # m/s sliding (reached at LADDER_SLIDE_ACCEL)
+const LADDER_SLIDE_ACCEL := 16.0
+const LADDER_GRAB := 0.75        # how near its foot (or its top edge) the body takes hold
+const LADDER_OFF := 0.42         # the body's distance from the rungs
+var ladder: Node3D = null
+## the gun put away while on a ladder (gunplay.gd sets this: its set_holstered)
+var gunplay_holster := Callable()
+var ladder_sliding := false
+var _ladder_v := 0.0
+var _ladder_climbed := 0.0       # metres climbed (the climbing cycle follows it)
+
+## a ladder to take hold of, walking `dir` (flat, unit): its foot when you walk into it, its top when you walk off the
+## edge above it; {} when none
+func ladder_near(dir: Vector3) -> Dictionary:
+	if not is_inside_tree() or dir.length() < 0.1:
+		return {}
+	for l: Node3D in get_tree().get_nodes_in_group("ladders"):
+		if not l.is_visible_in_tree():
+			continue
+		var f: Vector3 = l.foot()
+		if absf(f.x - position.x) > 6.0 or absf(f.z - position.z) > 6.0:
+			continue
+		var o: Vector3 = l.out()
+		var top: float = l.top_y()
+		var spot := f + o * LADDER_OFF
+		var flat := Vector2(position.x - spot.x, position.z - spot.z).length()
+		# at the foot (or anywhere up its height, off a ledge beside it), walking at it
+		if flat < LADDER_GRAB and position.y > f.y - 0.6 and position.y < top - 1.0 and dir.dot(-o) > 0.55:
+			return { "ladder": l, "at": "foot" }
+		# up top, at the edge above it, walking out over it
+		var lip := f - o * 0.35
+		if absf(position.y - top) < 0.45 and Vector2(position.x - lip.x, position.z - lip.z).length() < LADDER_GRAB + 0.15 and dir.dot(o) > 0.55:
+			return { "ladder": l, "at": "top" }
+	return {}
+
+func on_ladder() -> bool:
+	return ladder != null and is_instance_valid(ladder)
+
+func ladder_on(l: Node3D, at := "foot") -> void:
+	ladder = l
+	ladder_sliding = false
+	_ladder_v = 0.0
+	_ladder_climbed = 0.0
+	slide_t = 0.0
+	crouched = false
+	grounded = false
+	y_vel = 0.0
+	velocity = Vector3.ZERO
+	var o: Vector3 = l.out()
+	var f: Vector3 = l.foot()
+	var spot := f + o * LADDER_OFF
+	var y := clampf(position.y, f.y, l.top_y() - 1.05)
+	if at == "top":
+		y = l.top_y() - 1.05     # stepped down over the edge onto the top rungs
+	position = Vector3(spot.x, y, spot.z)
+	heading = atan2(-o.x, -o.z)
+	if gunplay_holster.is_valid():
+		gunplay_holster.call(true)
+	if cam:
+		Sound.sfx("ladder_grab", -8.0, 0.08)
+
+func ladder_off(push := Vector3.ZERO) -> void:
+	ladder = null
+	ladder_sliding = false
+	if rig and rig.action:
+		rig.action.stop(0.15)
+	if gunplay_holster.is_valid():
+		gunplay_holster.call(false)
+	velocity = push
+	y_vel = push.y
+	velocity.y = 0.0
+
+func _step_ladder(dt: float, move: Vector2, jump: bool, sprint: bool, crouch: bool) -> void:
+	var l := ladder
+	var o: Vector3 = l.out()
+	var f: Vector3 = l.foot()
+	var top: float = l.top_y()
+	if jump:
+		ladder_off(o * 3.2 + Vector3(0, 3.0, 0))
+		grounded = false
+		return
+	var going := move.y
+	ladder_sliding = going < -0.3 and (sprint or crouch)
+	var want := 0.0
+	if ladder_sliding:
+		_ladder_v = maxf(_ladder_v - LADDER_SLIDE_ACCEL * dt, -LADDER_SLIDE)
+	else:
+		want = going * (LADDER_UP if going > 0.0 else LADDER_DOWN)
+		_ladder_v = move_toward(_ladder_v, want, 14.0 * dt)
+	var y := position.y + _ladder_v * dt
+	_ladder_climbed += absf(_ladder_v) * dt
+	var spot := f + o * LADDER_OFF
+	position = Vector3(spot.x, y, spot.z)
+	heading = atan2(-o.x, -o.z)
+	velocity = Vector3(0, _ladder_v, 0)
+	# the body on the rungs: the climbing cycle, one every two rungs climbed; the slide's grip on the rails
+	if rig:
+		rig.rotation = Vector3(0, heading, 0)
+		if rig.has_method("scrub"):
+			if ladder_sliding:
+				if rig.action and rig.action.current() != "ladder_slide":
+					rig.act("ladder_slide")
+			else:
+				rig.scrub("ladder", _ladder_climbed / 0.6)
+	if cam and not ladder_sliding and absf(_ladder_v) > 0.2 and fmod(_ladder_climbed, 0.6) < absf(_ladder_v) * dt:
+		Sound.sfx("ladder_step", -14.0, 0.15)
+	if ladder_sliding and cam and Engine.get_process_frames() % 6 == 0:
+		Sound.sfx("ladder_slide", -12.0, 0.1)
+	# the top: hauled over onto the roof
+	if y >= top - 1.0 and going > 0.3:
+		ladder_off()
+		var onto := Vector3(f.x, top, f.z) - o * 0.75
+		_start_traverse("mantle", onto, top + 0.25, MANTLE_T, 0.0, "mantle_low")
+		return
+	# the foot: off it (a slide lands with a thump)
+	if y <= f.y + 0.02 and _ladder_v <= 0.0:
+		var hit := -_ladder_v
+		position.y = f.y
+		ladder_off()
+		grounded = true
+		if hit > 5.0:
+			landed.emit(hit)
+			if cam:
+				Sound.sfx("land", -6.0, 0.1)
+
 ## --- weight (owner, Nov 28: "floaty, no weight"): the player's own body (parkour) builds speed and sheds it like a
 ## person, not a cursor — a run is reached in ~0.7 s and a sprint ~1 s after that, a sprint takes ~0.6 s to stop, the
 ## direction of travel swings round at a rate that falls with speed (a wide arc at a sprint) and a hard reversal at speed
@@ -878,6 +1010,15 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 		if rig:
 			rig.rotation.y = heading
 		_animate(GRAPPLE_V, true)
+		_place_camera(dt)
+		return
+	# on a ladder: the climb (or the slide) is the whole move
+	if parkour and not on_ladder() and not traversing() and locked <= 0.0 and dodge_t <= 0.0 and mag > 0.5:
+		var lad := ladder_near(want.normalized())
+		if not lad.is_empty():
+			ladder_on(lad.ladder, lad.at)
+	if on_ladder():
+		_step_ladder(dt, move, jump, sprint, crouch)
 		_place_camera(dt)
 		return
 	# a vault or a mantle carries the body on its own path until it lands

@@ -350,6 +350,15 @@ func act(name: String, seconds := -1.0) -> bool:
 	action.play(name, clip, CombatClips.speed_of(cls), seconds)
 	return true
 
+## a clip held at a moment the caller sets each frame (u 0..1): the ladder cycle, scrubbed by the climb
+func scrub(name: String, u: float) -> void:
+	if not action:
+		return
+	var clip: Dictionary = CombatClips.variant(combat_class(), name)
+	if clip.is_empty():
+		return
+	action.scrub(name, clip, u)
+
 ## the reload for a gun frame, stretched to its reload time
 func act_reload(frame: String, seconds: float) -> void:
 	if action:

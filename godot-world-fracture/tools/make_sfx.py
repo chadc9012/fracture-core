@@ -542,7 +542,7 @@ def seam_existing():
 RECORDED = ["explosion", "explosion_2", "explosion_3", "explosion_big", "car_explode", "tyre_skid", "tyre_roll",
             "rifle", "smg", "lmg", "sidearm", "sniper", "shotgun", "heavy", "rain", "water", "waterfall",
             "step", "step_grass", "step_dirt", "step_sand", "step_snow", "step_water", "punch", "reload", "land", "door",
-            "engine", "gun_mech", "gun_mech_2", "gun_mech_3"]
+            "engine", "gun_mech", "gun_mech_2", "gun_mech_3", "ladder_step", "ladder_step_2", "ladder_step_3", "ladder_grab", "ladder_slide"]
 
 
 if __name__ == "__main__":
