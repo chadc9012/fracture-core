@@ -34,6 +34,33 @@ const ENCOUNTER_SET := {
 	"last-dispatcher": "last-dispatcher", "the-hush": "the-hush",
 }
 
+## each encounter's own exotic weapon (catalogue class via "unique", src/game/weapon-catalog.ts), paid with the armour on the first clear;
+## Vyrak pays Vyrak's Fang through mission_weapons.gd already
+const ENCOUNTER_WEAPON := {
+	"unbroken-glass": "cat-unbroken-shard",
+	"system-core": "cat-core-lattice-rifle",
+	"rime-alpha": "cat-rime-alpha-s-fang",
+	"dark-knight": "cat-null-sovereign-staff",
+	"hollow-saint": "cat-hollow-censer",
+	"drowned-monarch": "cat-tidecaller-trident",
+	"vaelith": "cat-vaelith-s-remembrance",
+	"red-ronin": "cat-red-ronin-s-edge",
+	"hollow-colossus": "cat-quakebreaker-maul",
+	"exiled-architect": "cat-architect-s-drafting-rail",
+	"verdant-sovereign": "cat-biome-bow",
+	"eternal-huntress": "cat-huntress-s-last-arrow",
+	"black-market-phantom": "cat-phantom-broker-s-six",
+	"the-hush": "cat-quiet-hour",
+	"king-beneath": "cat-undercity-crown-cannon",
+	"clockwork-saint": "cat-saint-s-mainspring",
+	"abyssal-leviathan": "cat-leviathan-s-toll",
+	"iron-behemoth": "cat-behemoth-siege-cannon",
+	"gale-regent": "cat-regent-s-tempest",
+	"lightweaver": "cat-lightweaver-s-loom",
+	"vault-warden": "cat-warden-s-oathkeeper",
+	"last-dispatcher": "cat-dispatcher-s-signal",
+}
+
 static var _data: Dictionary = {}
 static var _pois := {}     # world -> {poi id: Vector2 map position}
 
@@ -291,7 +318,11 @@ static func _grant_armor(p: Dictionary, eid: String, ename: String) -> Array:
 	var inv := Gear.load_save()
 	var power := Gear.operator_power(inv, int(p.get("level", 1))) + 30.0
 	var got := Gear.grant_set(inv, set_id, power, "Unique: " + ename)
+	var wline := _grant_weapon(inv, eid, power - 30.0)
 	if got.is_empty():
+		if wline != "":
+			Gear.save(inv)
+			return [wline]
 		return []
 	# and a rune for the gunsmith's bench (gear/gunsmith.gd), the same one for the same encounter
 	var Smith := load("res://scripts/gear/gunsmith.gd")
@@ -299,7 +330,21 @@ static func _grant_armor(p: Dictionary, eid: String, ename: String) -> Array:
 	Smith.give_rune(inv, rune)
 	Gear.save(inv)
 	var st := Gear.armor_set(set_id)
-	return ["ARMOUR · the %s set — all five pieces (%d power)" % [String(st.get("name", set_id)), int(power)], "RUNE · a %s for the gunsmith's bench" % String(Smith.RUNES[rune].name)]
+	var out: Array = ["ARMOUR · the %s set — all five pieces (%d power)" % [String(st.get("name", set_id)), int(power)], "RUNE · a %s for the gunsmith's bench" % String(Smith.RUNES[rune].name)]
+	if wline != "":
+		out.insert(1, wline)
+	return out
+
+## the encounter's exotic weapon into the bag (power +60 over the operator's, once: the item id is the key); "" when none
+static func _grant_weapon(inv: Dictionary, eid: String, op_power: float) -> String:
+	var wid := String(ENCOUNTER_WEAPON.get(eid, ""))
+	if wid == "":
+		return ""
+	var MW := load("res://scripts/gear/mission_weapons.gd")
+	var it: Dictionary = MW.grant_unique(inv, wid, op_power)
+	if it.is_empty():
+		return ""
+	return "WEAPON · %s (%s, %d power)" % [String(it.name), String(it.rarity), int(it.power)]
 
 ## the journal's counts: discovered / done / all
 ## the count the journal shows: a Unique (sky_sovereign.gd, `unique: true`) is never counted — nobody is told it exists

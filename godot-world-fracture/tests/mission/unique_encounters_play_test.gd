@@ -50,6 +50,22 @@ func _story_to(n: int) -> Array:
 
 func _rules() -> void:
 	ok(Encounters.all().size() == 23, "twenty-three encounters")
+	# every encounter except the Unique pays its own exotic weapon, and it is in the catalogue
+	var W: Dictionary = Encounters.ENCOUNTER_WEAPON
+	var wids := {}
+	for w in Gear.data().weapons:
+		wids[String(w.id)] = String(w.get("via", ""))
+	var wbad := 0
+	for e2 in Encounters.all():
+		var eid2 := String(e2.id)
+		if eid2 == "vyrak":
+			continue
+		if not W.has(eid2) or wids.get(String(W.get(eid2, "")), "") != "unique":
+			wbad += 1
+	ok(wbad == 0 and W.size() == 22, "22 encounters pay their own unique weapon (%d missing from the catalogue)" % wbad)
+	var winv := { "items": [] }
+	var got: String = Encounters._grant_weapon(winv, "iron-behemoth", 100.0)
+	ok(got.begins_with("WEAPON") and winv.items.size() == 1 and Encounters._grant_weapon(winv, "iron-behemoth", 100.0) == "", "a weapon pays once")
 	var ids := {}
 	for e in Encounters.all():
 		ids[String(e.id)] = true
