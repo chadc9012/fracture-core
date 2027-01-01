@@ -173,6 +173,7 @@ func launch() -> void:
 	_travel.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(_travel)
 	_travel.draw.connect(_draw_travel)
+	_ship_pass()
 	var col: Color = info.get("col", GOLD)
 	var v := VBoxContainer.new()
 	v.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
@@ -188,15 +189,72 @@ func launch() -> void:
 	var l3 := _lbl(String(act.get("name", "")).to_upper(), 13, col)
 	l3.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(l3)
+	var Flair = load("res://scripts/gear/flair.gd")
+	var l4 := _lbl("ABOARD THE " + String(Flair.ship_name(String(info.get("ship", Flair.ship(load("res://scripts/gear/gear_store.gd").profile_load()))))).to_upper(), 11, DIM)
+	l4.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l4.name = "Aboard"
+	v.add_child(l4)
 	_bar = ColorRect.new()
 	_bar.color = col
 	_bar.custom_minimum_size = Vector2(0, 3)
 	v.add_child(_bar)
 
+## your jumpship (gear/flair.gd) across the jump: the ship in its own little 3D stage over the stars, banking past
+var ship: Node3D
+var ship_id := ""
+func _ship_pass() -> void:
+	var Flair = load("res://scripts/gear/flair.gd")
+	ship_id = String(info.get("ship", Flair.ship(load("res://scripts/gear/gear_store.gd").profile_load())))
+	var path: String = Flair.ship_model(ship_id)
+	if not ResourceLoader.exists(path):
+		return
+	var svc := SubViewportContainer.new()
+	svc.name = "ShipPass"
+	svc.stretch = true
+	svc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	svc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_travel.add_child(svc)
+	_travel.move_child(svc, 0)
+	var sv := SubViewport.new()
+	sv.transparent_bg = true
+	sv.own_world_3d = true
+	svc.add_child(sv)
+	var cam := Camera3D.new()
+	cam.position = Vector3(0, 1.5, 14)
+	cam.fov = 50
+	sv.add_child(cam)
+	var sun := DirectionalLight3D.new()
+	sun.rotation = Vector3(-0.6, 0.5, 0)
+	sun.light_energy = 1.6
+	sv.add_child(sun)
+	ship = (load(path) as PackedScene).instantiate() as Node3D
+	# its size fitted to the stage whatever its length
+	var box := _bounds(ship)
+	var k := 8.0 / maxf(0.01, maxf(box.size.x, box.size.z))
+	ship.scale = Vector3.ONE * k
+	sv.add_child(ship)
+
+static func _bounds(n: Node) -> AABB:
+	var out := AABB()
+	var first := true
+	for m in n.find_children("*", "MeshInstance3D", true, false):
+		var mi := m as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		var b := mi.transform * mi.mesh.get_aabb()
+		out = b if first else out.merge(b)
+		first = false
+	return out
+
 func _process(dt: float) -> void:
 	if not travelling:
 		return
 	_t += dt
+	if ship:
+		# it comes in from behind, passes under the camera and away into the streaks, banking as it goes
+		var k := clampf(_t / TRAVEL_T, 0.0, 1.0)
+		ship.position = Vector3(lerpf(-6.0, 3.0, k), lerpf(-2.5, 0.5, k), lerpf(10.0, -30.0, k * k))
+		ship.rotation = Vector3(0.05, PI * 0.5 + lerpf(0.5, -0.2, k), lerpf(0.35, -0.15, k))
 	if _travel:
 		_travel.queue_redraw()
 	if _bar:

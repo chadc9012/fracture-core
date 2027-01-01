@@ -224,6 +224,15 @@ func _ready() -> void:
 	fl.custom_minimum_size = Vector2(64 if upright else 110, 44)
 	fl.pressed.connect(_flights)
 	row.add_child(fl)
+	# your ride (Jan 1): RIDE, or V, brings your personal vehicle by transmat (world/land_ride.gd)
+	ride = LandRide.new()
+	ride.host = self
+	add_child(ride)
+	var rb := Button.new()
+	rb.text = "⛟ RIDE"
+	rb.custom_minimum_size = Vector2(64 if upright else 84, 44)
+	rb.pressed.connect(call_ride)
+	row.add_child(rb)
 	# the land's map, Destiny's way (owner, Dec 1): its activities and the live event; set a waypoint and come back
 	map_button = Button.new()
 	map_button.text = "◈ MAP"
@@ -283,13 +292,16 @@ func _process(dt: float) -> void:
 			npcs.gunfire(operator.position)
 	if overlook and overlook.step(dt):
 		return
-	operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
-	if _step_gate(dt):
-		return
-	if _step_mouth():
-		return
-	if _step_jobs():
-		return
+	# your ride (world/land_ride.gd, Jan 1): while you drive it the drive moves you, and the doorways and circles wait
+	var riding: bool = ride != null and ride.step(dt)
+	if not riding:
+		operator.step(dt, controls.move, controls.take_look(), controls.take_jump(), controls.sprint, controls.crouch)
+		if _step_gate(dt):
+			return
+		if _step_mouth():
+			return
+		if _step_jobs():
+			return
 	if map_id == "thalassia" and _step_tube(dt):
 		return
 	if beacon:
@@ -763,6 +775,24 @@ func _job_begin(j: Dictionary) -> void:
 	tw.tween_callback(func():
 		job_called.emit(String(j.kind), String(j.id))
 		_job_going = false)
+
+const LandRide := preload("res://scripts/world/land_ride.gd")
+var ride: Node = null
+
+## RIDE (the button, or V): not in a fight's lock, not in a patrol or strike's opening, not mid-job
+func call_ride() -> void:
+	var why := ""
+	if _job_going:
+		why = "Not now"
+	elif strike and strike.has_method("locked") and strike.locked():
+		why = "Not in the middle of a fight"
+	var r: String = ride.request(why)
+	if r != "":
+		controls.toast(r)
+
+func _unhandled_key_input(e: InputEvent) -> void:
+	if e is InputEventKey and e.pressed and not e.echo and (e as InputEventKey).keycode == KEY_V and ride and not ride.driving():
+		call_ride()
 
 ## back from his fight: the mark (or its absence) shows on the operator at once
 func refresh_mark() -> void:

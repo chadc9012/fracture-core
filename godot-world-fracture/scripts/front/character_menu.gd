@@ -1596,6 +1596,23 @@ func _inventory_tab() -> void:
 		var eg := _grid(_list)
 		for it: Dictionary in eng:
 			eg.add_child(_engram_card(it))
+	# FLAIR (Jan 1): your jumpship and the ride RIDE brings — a tap moves to the next one (gear/flair.gd)
+	_heading("FLAIR")
+	var Flair = load("res://scripts/gear/flair.gd")
+	var sh: String = Flair.ship(profile)
+	var sb := _row("JUMPSHIP   %s   (%d)  ›" % [Flair.ship_name(sh), Flair.ships(profile).size()], false, RARITY.legendary, func() -> void:
+		_note.text = Flair.set_ship(profile, Flair.next_of(Flair.ships(profile), Flair.ship(profile)))
+		Gear.profile_save(profile)
+		show_tab("INVENTORY"), 46)
+	sb.name = "FlairShip"
+	var rd: String = Flair.ride(profile)
+	var rb := _row("PERSONAL RIDE   %s   (%d)  ›" % [Flair.ride_name(rd), Flair.rides(profile).size()], false, RARITY.rare, func() -> void:
+		var nx: String = Flair.next_of(Flair.rides(profile), Flair.ride(profile))
+		if nx != "":
+			_note.text = load("res://scripts/garage/vehicle_request.gd").set_personal(profile, nx)
+			Gear.profile_save(profile)
+		show_tab("INVENTORY"), 46)
+	rb.name = "FlairRide"
 	_heading("CURRENCIES")
 	_line("Nex", str(int(profile.get("nex", 0))))
 	_line("Shards", str(int(profile.get("shards", 0))))
