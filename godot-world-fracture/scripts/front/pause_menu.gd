@@ -220,7 +220,7 @@ func _game_tab(online: bool) -> void:
 
 func _graphics_tab() -> void:
 	var rows := _page("GRAPHICS")
-	_row(rows, "Quality", _choice("graphics", ["auto", "low", "medium", "high"]))
+	_row(rows, "Quality", _choice("graphics", ["auto", "low", "medium", "high", "ultra"]))
 	_row(rows, "Resolution", _check("full_res", "Full resolution (every pixel of the screen)"))
 	_row(rows, "Render at least", _choice("render_res", ["auto", "1080p", "1440p", "4k"], ["Auto", "1080p", "1440p", "4K (next scene)"]))
 	_row(rows, "Textures", _check("hd_textures", "HD textures (4K weapons)"))
@@ -228,7 +228,7 @@ func _graphics_tab() -> void:
 	_row(rows, "Cinematic effects", _check("cinematic", "Sun rays, lens flare, heat haze, motion blur, soft distance"))
 	_row(rows, "Screen", _choice("orientation", Store.ORIENTATIONS))
 	var n := Label.new()
-	n.text = "Quality applies when you next enter a place. In force now: %s." % Store.tier().to_upper()
+	n.text = "Quality applies when you next enter a place. In force now: %s. ULTRA (computers): Forward+ with reflections, ambient occlusion, volumetric fog and global illumination — restart the game to switch renderer (now: %s)." % [Store.tier().to_upper(), Store.renderer_now()]
 	n.modulate = Color(0.7, 0.74, 0.8, 0.85)
 	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rows.add_child(n)

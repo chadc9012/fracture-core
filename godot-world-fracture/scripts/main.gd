@@ -63,6 +63,10 @@ func _ready() -> void:
 	(load("res://scripts/front/access.gd") as GDScript).call("apply", get_tree())   # the saved colour-blind filter
 	preload("res://scripts/front/settings_store.gd").apply_orientation()   # the player's saved screen orientation
 	preload("res://scripts/phone.gd").apply_global()   # the tier's shadow filter (realism pass, Nov 24)
+	# every shader compiled once behind the title, so the first shot / rain / blast never hitches (Jan 1, vfx/shader_warmup.gd)
+	var warm: Node = load("res://scripts/vfx/shader_warmup.gd").new()
+	warm.name = "ShaderWarmup"
+	add_child(warm)
 	# the UI is laid out for a 540 px wide portrait phone; turned sideways the same rule would shrink every button to half
 	# its size, so the design size turns with the screen (540 × 1170 upright, 1170 × 540 on its side)
 	get_tree().root.size_changed.connect(_fit_design_size)

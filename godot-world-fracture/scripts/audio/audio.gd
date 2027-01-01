@@ -20,6 +20,11 @@ const SFX_DIR := "res://audio/sfx/"
 const AMBIENCE_DIR := "res://audio/ambience/"
 const VOICE_DIR := "res://audio/voices/"
 const POOL := 24             # a tank salvo, a burst and the hit ticks at once (Nov 11)
+## voice limiting (owner, Jan 1: "Voice limiting at least 10 voices at once"): POOL voices in all (24 ≥ his 10), and no
+## one cue holds more than PER_CUE of them — the seventh copy of a gun replaces its own oldest copy instead of taking a
+## voice from the explosions, the hits or the speech
+const PER_CUE := 6
+var _cue_of: Dictionary = {}    # player -> the cue name it is playing
 const HEAR_FULL := 4.0        # m: no attenuation inside
 const HEAR_FAR := 90.0        # m: silent beyond
 const DUCK_DB := -9.0
@@ -179,6 +184,18 @@ func sfx(name: String, volume_db := 0.0, jitter := 0.08) -> void:
 		played.pop_front()
 	if s == null:
 		return
+	# the cue's own cap: at PER_CUE copies playing, the oldest of them takes the new one
+	var mine: Array = []
+	for q in _pool:
+		if q.playing and _cue_of.get(q, "") == name:
+			mine.append(q)
+	if mine.size() >= PER_CUE:
+		var oldest: AudioStreamPlayer = mine[0]
+		for q in mine:
+			if q.get_playback_position() > oldest.get_playback_position():
+				oldest = q
+		_start(oldest, s, name, volume_db, jitter)
+		return
 	# a free player if there is one, else the one that started longest ago — except a footstep, which never cuts off
 	# another sound (a squad sprinting must not steal the gunfire's voices)
 	var p := _pool[_pool_i % POOL]
@@ -193,10 +210,14 @@ func sfx(name: String, volume_db := 0.0, jitter := 0.08) -> void:
 	if not free and name.begins_with("step"):
 		return
 	_pool_i += 1
+	_start(p, s, name, volume_db, jitter)
+
+func _start(p: AudioStreamPlayer, s: AudioStream, name: String, volume_db: float, jitter: float) -> void:
 	p.stream = s
 	p.bus = bus_for(name)
 	p.volume_db = volume_db
 	p.pitch_scale = 1.0 + randf_range(-jitter, jitter)
+	_cue_of[p] = name
 	p.play()
 
 ## a cue in the world: quieter with distance from the listener (the operator or the camera)

@@ -34,10 +34,42 @@ static func set_value(key: String, v: Variant) -> void:
 	var s := load_all()
 	s[key] = v
 	save(s)
+	if key == "graphics":
+		apply_renderer()
+
+## ULTRA (owner, Jan 1: "volumetric … global illumination, screen space reflection … ambient occlusion"; asked: a quality
+## setting for both): the Compatibility renderer stays the computers' default (his Dec 25 pick for the Intel Mac); ULTRA
+## switches a computer to Forward+, where desktop_look.gd turns on SSR, SSAO, SSIL, volumetric fog and — on a real
+## graphics card — SDFGI. Godot reads the renderer at start, so it is written to RENDERER_OVERRIDE (project.godot
+## application/config/project_settings_override) and takes effect at the next launch. Phones and the web never change.
+const RENDERER_OVERRIDE := "user://graphics_override.cfg"
+static func ultra() -> bool:
+	return String(get_value("graphics")) == "ultra"
+
+static func apply_renderer() -> void:
+	if OS.has_feature("mobile") or OS.has_feature("web"):
+		return
+	if ultra():
+		var f := FileAccess.open(RENDERER_OVERRIDE, FileAccess.WRITE)
+		if f:
+			f.store_string("[rendering]\n\nrenderer/rendering_method=\"forward_plus\"\n")
+	elif FileAccess.file_exists(RENDERER_OVERRIDE):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(RENDERER_OVERRIDE))
+
+## the renderer the game is drawing with right now, and whether a restart would change it
+static func renderer_now() -> String:
+	return String(RenderingServer.get_current_rendering_method())
+
+static func restart_needed() -> bool:
+	if OS.has_feature("mobile") or OS.has_feature("web"):
+		return false
+	return (renderer_now() == "forward_plus") != ultra()
 
 ## the graphics tier in force: the saved one, or by device when "auto"
 static func tier() -> String:
 	var g := String(get_value("graphics"))
+	if g == "ultra":
+		return "high"
 	if g in TIERS:
 		return g
 	return "medium" if (OS.has_feature("mobile") or OS.get_name() in ["Android", "iOS"]) else "high"

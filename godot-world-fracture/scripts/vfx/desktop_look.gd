@@ -1,4 +1,5 @@
 extends Node
+const Settings := preload("res://scripts/front/settings_store.gd")
 ## The current-generation look on a computer (owner, Dec 6 15:43: "your still making my game look like something from
 ## the 90s early 2000s ... give clean updated best quality now re do everything lighting" -> "fix the game with the best
 ## graphics now"). The game draws with Godot's desktop renderer (Forward+) on PC / Mac (project.godot; phones keep the
@@ -182,7 +183,11 @@ func upgrade(env: Environment) -> void:
 	# the owner's plan (Dec 6 16:47): no heavy real-time GI, and no volumetric fog on an Intel Mac — they stall its GPU.
 	# On a real graphics card the air itself is lit (owner, Dec 25: "Volumetric Fog / Volumetric light"): a thin
 	# volumetric fog the sun shines through, shafts behind trees and buildings, lamps glowing in it at night
-	env.sdfgi_enabled = false
+	# SDFGI only on ULTRA with a real graphics card (owner, Jan 1; his Dec 6 rule: never on the Intel Mac)
+	env.sdfgi_enabled = Settings.ultra() and not integrated()
+	if env.sdfgi_enabled:
+		env.sdfgi_use_occlusion = true
+		env.sdfgi_cascades = 4
 	env.volumetric_fog_enabled = not integrated()
 	if env.volumetric_fog_enabled:
 		env.volumetric_fog_density = 0.006 if night else 0.0035
