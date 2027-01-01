@@ -1624,6 +1624,19 @@ func _inventory_tab() -> void:
 		Gear.profile_save(profile)
 		show_tab("INVENTORY"), 46)
 	nb.name = "FlairShell"
+	# colour sets for the guns and the armour (gear/colour_sets.gd)
+	var CS = load("res://scripts/gear/colour_sets.gd")
+	for kind in CS.KINDS:
+		var k: String = kind
+		var cs: Dictionary = CS.chosen(profile, k)
+		var tint_col: Color = Color(String(cs.main)) if String(cs.main) != "" else RARITY.common
+		var cb := _row("%s   %s   (%d of %d)  ›" % ["GUN COLOURS" if k == "weapons" else "ARMOUR COLOURS", String(cs.name), CS.owned(profile).size(), CS.SETS.size()], false, tint_col, func() -> void:
+			_note.text = CS.choose(profile, k, CS.next_id(profile, k))
+			Gear.profile_save(profile)
+			gear_dirty = true         # on close the guns re-tint (gunplay reload_gear) and the body restyles
+			look_dirty = true
+			show_tab("INVENTORY"), 46)
+		cb.name = "FlairColours_" + k
 	_heading("CURRENCIES")
 	_line("Nex", str(int(profile.get("nex", 0))))
 	_line("Shards", str(int(profile.get("shards", 0))))

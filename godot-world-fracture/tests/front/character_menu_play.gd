@@ -134,12 +134,12 @@ func _ready() -> void:
 	await get_tree().process_frame
 	_press(m._picker, "CHANGE")
 	await get_tree().process_frame
-	check("CHANGE lists the mods that fit", m.modding and _find(m._picker, "Backup Mag") != null)
+	check("CHANGE lists the mods that fit", m.modding and _find(m._picker, "Deep Magazine") != null)
 	if OS.has_environment("OUT"):
 		for i in 4:
 			await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png("%s_mods.png" % OS.get_environment("OUT"))
-	_press(m._picker, "Backup Mag")
+	_press(m._picker, "Deep Magazine")
 	check("tapping one slots it", String(Gear.find_any(Gear.load_save(), other).item.get("mod", "")) == "backup_mag")
 	m.slot_mod(String(m.gear.equipped.chest), "dampener")
 	m.show_tab("LOCKER")
@@ -373,7 +373,7 @@ func _ready() -> void:
 	check("the gear save holds the new primary", String(Gear.load_save().equipped.get("primary", "")) == other)
 	check("the view's own gear copy was refreshed in place", String(gear.equipped.get("primary", "")) == other)
 	check("the gun in hand is the new one (%s)" % gp.gun().label, String(gp.gun().label) == name_of)
-	check("with its Backup Mag (%d rounds, %d without)" % [gp.gun().mag_max(), int(gp.gun().def().mag)], gp.gun().mag_max() > int(gp.gun().def().mag) and gp.gun().mod == "backup_mag")
+	check("with its Deep Magazine (%d rounds, %d without)" % [gp.gun().mag_max(), int(gp.gun().def().mag)], gp.gun().mag_max() > int(gp.gun().def().mag) and gp.gun().mod == "backup_mag")
 	check("and the chest's Dampener in the feats", is_equal_approx(float(gp.feats.get("taken", 1.0)), 0.9 * (1.0 - 0.012 * Gear.stat_tiers(Gear.load_save()).resilience)))
 	var kit_ids: Array = gp.close.abilities.kit().map(func(a: Dictionary) -> String: return String(a.id))
 	check("the abilities run the new subclass (%s)" % str(kit_ids), kit_ids == ["bulwark", "arc_surge", "resonance"])

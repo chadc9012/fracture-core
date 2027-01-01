@@ -613,20 +613,21 @@ static func cost_text(cost: Array) -> String:
 ## Destiny's way. Weapon mods change the gun (Weapons.Gun: mag, reload, handling, damage); armour mods add to the class's
 ## feats (gunplay.feats, feats.gd keys — the views and combat already read them) through `apply_mods`, `hull_add` through
 ## hull_bonus. COLLECTIONS (`collected`) remembers every piece you've owned and gets it back for Nex at its first power.
+## mods (Jan 1: renamed off Destiny's own names — CLAUDE.md, our names only; the ids stay, so saves keep their mods)
 const MODS := {
-	"backup_mag": { "name": "Backup Mag", "kind": "weapon", "text": "+30% magazine", "mag": 1.3 },
-	"loader": { "name": "Loader", "kind": "weapon", "text": "reloads 18% faster", "reload": 0.82 },
-	"freehand": { "name": "Freehand Grip", "kind": "weapon", "text": "+25 handling: draws and aims faster", "handling": 25.0 },
-	"spec": { "name": "Major Spec", "kind": "weapon", "text": "+7.7% damage", "damage": 1.077 },
-	"optics": { "name": "Targeting Optics", "kind": "helmet", "text": "headshots +10%", "head": 1.1 },
-	"ashes": { "name": "Ashes to Assets", "kind": "helmet", "text": "the super charges 20% faster", "super": 1.2 },
-	"induction": { "name": "Impact Induction", "kind": "gauntlets", "text": "melee +15%", "melee": 1.15 },
-	"kickstart": { "name": "Grenade Kickstart", "kind": "gauntlets", "text": "grenades recharge 20% faster", "grenade_rate": 1.2 },
-	"dampener": { "name": "Concussive Dampener", "kind": "chest", "text": "10% less damage taken", "taken": 0.9 },
-	"unbreakable": { "name": "Unbreakable", "kind": "chest", "text": "the guard holds 25% more", "guard": 1.25 },
-	"recuperation": { "name": "Recuperation", "kind": "legs", "text": "the shield starts recharging 25% sooner", "shield_delay": 0.75 },
-	"dexterity": { "name": "Dexterity", "kind": "legs", "text": "+15 handling on every weapon", "handling": 15.0 },
-	"resilience": { "name": "Resilience", "kind": "classItem", "text": "+15 hull", "hull_add": 15.0 },
+	"backup_mag": { "name": "Deep Magazine", "kind": "weapon", "text": "+30% magazine", "mag": 1.3 },
+	"loader": { "name": "Quickfeed", "kind": "weapon", "text": "reloads 18% faster", "reload": 0.82 },
+	"freehand": { "name": "Steady Grip", "kind": "weapon", "text": "+25 handling: draws and aims faster", "handling": 25.0 },
+	"spec": { "name": "Heavy Hitter", "kind": "weapon", "text": "+7.7% damage", "damage": 1.077 },
+	"optics": { "name": "Headhunter Optics", "kind": "helmet", "text": "headshots +10%", "head": 1.1 },
+	"ashes": { "name": "Overcharge Capacitor", "kind": "helmet", "text": "the super charges 20% faster", "super": 1.2 },
+	"induction": { "name": "Knuckle Coil", "kind": "gauntlets", "text": "melee +15%", "melee": 1.15 },
+	"kickstart": { "name": "Primer Cell", "kind": "gauntlets", "text": "grenades recharge 20% faster", "grenade_rate": 1.2 },
+	"dampener": { "name": "Shock Padding", "kind": "chest", "text": "10% less damage taken", "taken": 0.9 },
+	"unbreakable": { "name": "Hardened Guard", "kind": "chest", "text": "the guard holds 25% more", "guard": 1.25 },
+	"recuperation": { "name": "Field Mender", "kind": "legs", "text": "the shield starts recharging 25% sooner", "shield_delay": 0.75 },
+	"dexterity": { "name": "Nimble Hands", "kind": "legs", "text": "+15 handling on every weapon", "handling": 15.0 },
+	"resilience": { "name": "Plated Lining", "kind": "classItem", "text": "+15 hull", "hull_add": 15.0 },
 	"rush": { "name": "Rush", "kind": "classItem", "text": "the dodge recharges 20% faster", "dodge_cool": 0.8 },
 }
 ## the feats keys an armour mod multiplies (the rest — hull_add, handling — add)

@@ -138,7 +138,7 @@ func _super_moment(k: Dictionary) -> void:
 func on_damage(dmg: float) -> void:
 	energy = minf(SUPER_COST, energy + dmg * SUPER_PER_DAMAGE * _super_rate())
 
-## the helmet's Ashes to Assets (gear_store.gd MODS, in gunplay.feats)
+## the helmet's Overcharge Capacitor (gear_store.gd MODS, in gunplay.feats)
 func _super_rate() -> float:
 	var g := _gunplay() if close else null
 	return float(g.feats.get("super", 1.0)) if g and g.feats is Dictionary else 1.0

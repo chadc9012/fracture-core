@@ -83,7 +83,7 @@ func _init() -> void:
 	Gear.unlock_mod(g2, "resilience")
 	check("an armour mod won't go in a weapon", Gear.socket(g2, wp, "dampener") != "")
 	var chest := String(g2.equipped.chest)
-	check("the chest takes Concussive Dampener", Gear.socket(g2, chest, "dampener") == "")
+	check("the chest takes Shock Padding", Gear.socket(g2, chest, "dampener") == "")
 	var hull0 := Gear.hull_bonus(g2)
 	var ci := { "id": "ci-1", "name": "Bond", "slot": "classItem", "power": 80, "mod": "resilience" }
 	g2.items.append(ci)
@@ -95,7 +95,7 @@ func _init() -> void:
 	check("the loadout carries the gun's mod", Gear.loadout(g2)[0].mod == "backup_mag")
 	var gun := preload("res://scripts/combat/weapons.gd").Gun.new("AUTO")
 	gun.mag_bonus = 1.3
-	check("Backup Mag: a 32-round auto rifle holds %d" % gun.mag_max(), gun.mag_max() == 42)
+	check("Deep Magazine: a 32-round auto rifle holds %d" % gun.mag_max(), gun.mag_max() == 42)
 	# a shop sells two mods a day
 	var stock := Gear.shop_stock("apex", 100).filter(func(o: Dictionary) -> bool: return o.kind == "mod")
 	check("Apex Gear has two mods today", stock.size() == 2)

@@ -1110,7 +1110,7 @@ func _hit_operator(damage: float, src := Vector3.INF, melee := false, attacker: 
 		damage *= player.cover_mult(src, melee)     # behind cover (cover.gd): a shot from the far side mostly lands on the wall
 	damage *= level_damage(level)   # the hostile's level (a boss's too: it hits through here)
 	if gunplay and gunplay.feats is Dictionary:
-		damage *= float(gunplay.feats.get("taken", 1.0))     # the chest's Concussive Dampener (gear_store.gd MODS)
+		damage *= float(gunplay.feats.get("taken", 1.0))     # the chest's Shock Padding (gear_store.gd MODS)
 	_operator_flinch(damage, src, melee)
 	# where it came from (touch_controls.gd hurt_from): a red arc round the crosshair pointing at the shooter
 	if src != Vector3.INF and gunplay and gunplay.has_method("_controls"):

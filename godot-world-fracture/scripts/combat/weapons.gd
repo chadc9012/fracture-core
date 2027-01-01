@@ -391,7 +391,7 @@ class Gun:
 	var element := "BALLISTIC"
 	var perks: Array = []
 	var rarity := ""
-	## the piece's mod (gear_store.gd MODS: mag / reload / handling / damage) and the legs' Dexterity, set by gunplay's loadout
+	## the piece's mod (gear_store.gd MODS: mag / reload / handling / damage) and the legs' Nimble Hands, set by gunplay's loadout
 	var mod := ""
 	var mag_bonus := 1.0
 	var reload_bonus := 1.0
@@ -515,7 +515,7 @@ class Gun:
 		if _def.is_empty():
 			_def = _weapons().spec(frame, arch)
 		return _def
-	## the magazine's size with its mod (Backup Mag)
+	## the magazine's size with its mod (Deep Magazine)
 	func mag_max() -> int:
 		return maxi(1, int(round(int(def().mag) * mag_bonus)))
 	## advances timers; returns how many bolts leave the barrel this step (the rest of a burst, or the first of a new pull)

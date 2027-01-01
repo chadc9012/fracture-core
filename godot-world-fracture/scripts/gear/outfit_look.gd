@@ -11,6 +11,12 @@ static func apply(rig: Node3D, outfit: Dictionary) -> void:
 	if not outfit.is_empty():
 		tint = Color(String(outfit.armor)).lerp(Color(String(outfit.cloth)), 0.35)
 		strength = 0.75
+	# your armour's colour set (gear/colour_sets.gd, Jan 1) over the outfit's colours
+	var aset: Dictionary = load("res://scripts/gear/colour_sets.gd").chosen(load("res://scripts/gear/gear_store.gd").profile_load(), "armour")
+	if String(aset.main) != "":
+		tint = Color(String(aset.main)).lerp(Color(String(aset.second)), 0.3)
+		strength = 0.8
+	rig.set_meta("colour_set", String(aset.id))
 	for c in rig.body_root.find_children("*", "MeshInstance3D", true, false):
 		var mi := c as MeshInstance3D
 		if mi == rig.head_mesh or mi == rig.hair_mesh:

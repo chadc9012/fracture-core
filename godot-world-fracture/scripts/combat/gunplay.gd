@@ -728,6 +728,13 @@ func _show_current() -> void:
 		_ensure_model(g.frame)
 		_ensure_item_model(g)
 		carried[key_of(g)] = true
+	# your guns' colour set (gear/colour_sets.gd, Jan 1): every gun carried, re-tinted when the set changes
+	var CS = load("res://scripts/gear/colour_sets.gd")
+	var wset: Dictionary = CS.chosen(Gear.profile_load(), "weapons")
+	for f in _models:
+		var gm: Node3D = _models[f]
+		if String(gm.get_meta("colour_set", "factory")) != String(wset.id):
+			CS.tint(gm, wset)
 	var back_taken := false
 	var thigh_taken := false
 	for f in _models:
@@ -774,7 +781,7 @@ func set_loadout(list: Array) -> void:
 		g.element = String(w.get("element", "BALLISTIC")).to_upper()
 		g.rarity = String(w.get("rarity", ""))
 		g.perks = Weapons.item_perks(String(w.get("id", w.name)), f, g.rarity, String(w.name))
-		# the piece's mod and the legs' Dexterity (gear_store.gd MODS, folded into feats by apply_mods)
+		# the piece's mod and the legs' Nimble Hands (gear_store.gd MODS, folded into feats by apply_mods)
 		var md: Dictionary = Gear.MODS.get(String(w.get("mod", "")), {})
 		g.mod = String(w.get("mod", ""))
 		g.mag_bonus = float(md.get("mag", 1.0))
