@@ -101,8 +101,29 @@ func _ready() -> void:
 		await _frames(3)
 		ok(String(v._job_prompt).begins_with("TALK"), "walking up offers TALK (%s)" % v._job_prompt)
 		v.controls._enter = true
+		await get_tree().create_timer(0.8).timeout
+		ok(called.size() == 1 and called[0][1] == "V01", "taking it starts the job, after the fade (%s)" % [called])
+		ok(v._job_fade != null and v._job_fade.color.a > 0.9, "the screen went to black first")
+		# GTA's circle: stand in it a moment and the job begins, no key
+		ok(n.get_node_or_null("JobCircle") != null, "a circle on the ground round the giver")
+		ok(String(n.get_meta("nav_letter", "")) == "F", "the GPS shows the contact's letter (%s)" % String(n.get_meta("nav_letter", "")))
+		v.refresh_mark()
 		await _frames(3)
-		ok(called.size() == 1 and called[0][1] == "V01", "taking it starts the job (%s)" % [called])
+		var g2: Array = v.givers.filter(func(x): return String(x.job.id) == "V01")
+		var n2: Node3D = g2[0].node if g2.size() == 1 else n
+		called.clear()
+		v.operator.position = n2.position + Vector3(0.6, 0, 0)
+		await get_tree().create_timer(1.2).timeout
+		ok(called.is_empty(), "back from a job in the circle: nothing starts until you step out (%s)" % [called])
+		v.operator.position = n2.position + Vector3(8.0, 0, 0)
+		await _frames(4)
+		var p_in := n2.position + Vector3(0.9, 0, 0.5)
+		v.operator.position = p_in
+		await get_tree().create_timer(0.3).timeout
+		v.operator.position = p_in
+		ok(called.is_empty(), "running through it does nothing")
+		await get_tree().create_timer(1.0).timeout
+		ok(called.size() == 1 and called[0][1] == "V01", "standing in it starts the job (%s)" % [called])
 	v.queue_free()
 	Gear.profile_save(saved)
 	print("world jobs: %d failed" % fails)

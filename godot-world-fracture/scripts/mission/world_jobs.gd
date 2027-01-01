@@ -13,6 +13,13 @@ extends RefCounted
 const STORY_DATA := "res://data/dialogue/aftershock.json"
 const SIDE_DATA := "res://data/dialogue/side_missions.json"
 const TALK_R := 3.2           # metres from the giver: TALK
+## what a side job pays, by its kind (the launch card's REWARDS; `%s` the giver)
+const SIDE_REWARDS := {
+	"underworld": "Nex  ·  underworld standing  ·  turf and crew",
+	"heist": "A big Nex payout  ·  the crew's cut",
+	"faction": "XP  ·  Nex  ·  faction standing",
+	"army": "XP  ·  Nex  ·  rank",
+}
 
 static var _cache := {}
 
@@ -77,7 +84,8 @@ static func jobs(land: String, profile: Variant = null, next_story: Variant = nu
 				var st := String((m.chapters as Array)[0].get("start", ""))
 				if pois.has(st):
 					out.append({ "kind": "story", "id": nxt, "title": "MISSION %s · %s" % [nxt.trim_prefix("0"), String(m.title).to_upper()],
-						"giver": first_giver(m, _lines(STORY_DATA)), "poi": st, "map": pois[st], "land": land })
+						"giver": first_giver(m, _lines(STORY_DATA)), "poi": st, "map": pois[st], "land": land, "place": String(m.get("region", "")),
+						"power": int((load("res://scripts/mission/ops.gd") as GDScript).recommended_power(nxt)) })
 				break
 	# the side missions open now
 	var story_done: Array = p.get("aftershock_done", [])
@@ -90,8 +98,13 @@ static func jobs(land: String, profile: Variant = null, next_story: Variant = nu
 		var st2 := String((m.chapters as Array)[0].get("start", ""))
 		if not pois.has(st2):
 			continue
+		var cat := String(m.get("category", ""))
+		var gv := first_giver(m, _lines(SIDE_DATA)).capitalize()
+		var after := String(m.get("after", ""))
 		out.append({ "kind": "side", "id": String(m.id), "title": String(m.title).to_upper(), "giver": first_giver(m, _lines(SIDE_DATA)),
-			"poi": st2, "map": pois[st2], "land": land, "category": String(m.get("category", "")) })
+			"poi": st2, "map": pois[st2], "land": land, "category": cat, "place": String(m.get("region", "")),
+			"power": int((load("res://scripts/mission/ops.gd") as GDScript).recommended_power(after if after != "" else "02")),
+			"rewards": String(SIDE_REWARDS.get(cat, "XP  ·  Nex  ·  %s's standing")).replace("%s", gv if gv != "" else "the giver") })
 	# several at one place: round it, a few metres apart, the story's first
 	var at_poi := {}
 	for j in out:

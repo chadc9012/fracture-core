@@ -985,7 +985,7 @@ func _show_card() -> void:
 			var gb := _btn(go_txt)
 			gb.add_theme_color_override("font_color", (ACT_KINDS[String(_picked.act)].color as Color).lightened(0.2))
 			var pa: Dictionary = _picked
-			gb.pressed.connect(func(): launch.emit(String(pa.action), String(pa.arg)))
+			gb.pressed.connect(func(): (launch.emit(String(pa.action), String(pa.arg)) if String(pa.act) == "landing" else open_launch(pa)))
 			row.add_child(gb)
 	var w := Waypoint.get_waypoint()
 	var here_w: bool = String(w.get("map", "")) == map_id and Vector2(float(w.x), float(w.z)).distance_to(at) < 1.0
@@ -1090,10 +1090,10 @@ static func activities(id: String, md: Dictionary) -> Array:
 		var jm: Vector2 = j.map
 		var gv := String(j.giver).capitalize()
 		if String(j.kind) == "story":
-			out.append({ "act": "story", "name": String(j.title), "x": jm.x, "z": jm.y, "action": "story", "arg": String(j.id), "power": 0,
+			out.append({ "act": "story", "name": String(j.title), "x": jm.x, "z": jm.y, "action": "story", "arg": String(j.id), "power": int(j.power), "rewards": "XP  ·  Nex  ·  a Legendary Cipher  ·  the story goes on",
 				"desc": ("The main story goes on here. %s is waiting." % gv) if gv != "" else "The main story goes on here." })
 		else:
-			out.append({ "act": "side", "name": String(j.title), "x": jm.x, "z": jm.y, "action": "side_one", "arg": String(j.id), "power": 0,
+			out.append({ "act": "side", "name": String(j.title), "x": jm.x, "z": jm.y, "action": "side_one", "arg": String(j.id), "power": int(j.power), "rewards": String(j.rewards),
 				"desc": ("%s has a job for you. Find them here, or launch it from the map." % gv) if gv != "" else "A job waits here." })
 	# the land's dungeon, once its way in has been found out here (dungeon_entrances.gd, owner Dec 2)
 	var DE := load("res://scripts/dungeon/dungeon_entrances.gd")
@@ -1286,6 +1286,42 @@ func _lbl(t: String, sz: int, c: Color, spaced := true) -> Label:
 
 ## Destiny's LAUNCH panel for an activity: sideways it stands down the right of the map, upright it rises over the
 ## bottom of it; the map stays live round it (a tap on the map closes it)
+## LAUNCH on a mission's node: Destiny's full launch card (front/launch_card.gd), the land's map round the place as its
+## art; its LAUNCH travels, then `launch` goes out as before
+const LaunchCard := preload("res://scripts/front/launch_card.gd")
+const REWARDS := { "patrol": "XP  ·  Nex  ·  Ciphers", "strike": "Legendary Ciphers  ·  Relic chance  ·  the job's chest",
+	"dungeon": "Relic chance  ·  the dungeon's own gear", "cave": "Materials  ·  Ciphers" }
+var launch_card: Control
+
+func open_launch(a: Dictionary) -> void:
+	if is_instance_valid(launch_card):
+		launch_card.queue_free()
+	var kd: Dictionary = ACT_KINDS.get(String(a.act), ACT_KINDS["story"])
+	var b: Dictionary = m.get("bounds", {})
+	var uv := Rect2(0, 0, 1, 1)
+	if not b.is_empty():
+		var span := float(b.span)
+		var u := (float(a.x) - float(b.x0)) / span
+		var v := (float(a.z) - float(b.z0)) / span
+		var half := clampf(360.0 / span, 0.04, 0.5)
+		uv = Rect2(u - half, v - half * 0.62, half * 2.0, half * 1.24)
+	var mine := 0
+	var mods: Array = []
+	if String(a.act) in ["patrol", "strike", "story"]:
+		var Director = load("res://scripts/front/director.gd")
+		var Ops = load("res://scripts/mission/ops.gd")
+		for k in Director.today_modifiers():
+			mods.append([String(Ops.MODIFIERS[k].name), String(Ops.MODIFIERS[k].say)])
+	if int(a.get("power", 0)) > 0:
+		var gear := Gear.load_save()
+		var prof := Gear.profile_load()
+		mine = int(Gear.operator_power(gear, int(prof.get("level", Progression.level_for(int(prof.get("xp", 0)))))))
+	var info := { "kind": String(kd.label), "glyph": String(kd.glyph), "col": kd.color, "land": String(m.get("name", map_id)),
+		"sub": String(a.get("place", "")), "tex": _map_tex, "uv": uv, "power": int(a.get("power", 0)), "mine": mine, "mods": mods,
+		"rewards": String(a.get("rewards", REWARDS.get(String(a.act), ""))) }
+	var pa := a
+	launch_card = LaunchCard.open(self, a, info, func(): launch.emit(String(pa.action), String(pa.arg)))
+
 func show_panel(a: Dictionary) -> void:
 	if panel:
 		panel.queue_free()
@@ -1392,7 +1428,7 @@ func show_panel(a: Dictionary) -> void:
 		var go := _btn(go_txt, col)
 		go.custom_minimum_size = Vector2(0, 58)
 		go.add_theme_font_size_override("font_size", 20)
-		go.pressed.connect(func(): launch.emit(String(a.action), String(a.arg)))
+		go.pressed.connect(func(): (launch.emit(String(a.action), String(a.arg)) if act == "landing" else open_launch(a)))
 		box.add_child(go)
 	else:
 		wp_btn.custom_minimum_size = Vector2(0, 54)

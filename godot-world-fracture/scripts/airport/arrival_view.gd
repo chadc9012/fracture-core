@@ -610,7 +610,13 @@ func _jobs_build() -> void:
 		node.add_child(beam)
 		node.set_meta("job", j)
 		NavMarkers.mark(node, String(j.title), JOB_COL[j.kind], "objective", 2.4)
-		givers.append({ "job": j, "node": node })
+		# the GPS shows them as their contact's letter (S for Sable), the story's with a star
+		node.set_meta("nav_letter", "★" if String(j.kind) == "story" else (who.substr(0, 1) if who != "" else "?"))
+		# the GTA circle on the ground round them: walk in and stay a moment, and the job begins
+		var ring := _job_ring(JOB_COL[j.kind])
+		ring.name = "JobCircle"
+		node.add_child(ring)
+		givers.append({ "job": j, "node": node, "ring": ring })
 
 ## where a giver stands: the place itself when it is open ground, else the nearest open ground round it — out of the
 ## buildings (a place's point is often the building itself), out of the water, a little apart from the other givers
@@ -635,8 +641,66 @@ func _job_spot(l: Vector2, boxes: Array, placed: Array) -> Vector2:
 				return c
 	return l
 
-## TALK at a giver: true when this frame started a mission
+const CIRCLE_R := 2.3           # the circle on the ground (m)
+const CIRCLE_HOLD := 0.6        # seconds stood in it (not just run through) before the job begins
+const FADE_T := 0.45
+var _in_circle := 0.0
+var _job_fade: ColorRect
+var _job_going := false
+var _circle_armed := true      # back from a job you may be standing in a circle: step out first
+
+## the circle: a glowing rim and a faint floor in the job's colour (the story gold, a side job teal), drawn on top of
+## the sand so slopes don't swallow it
+func _job_ring(col: Color) -> Node3D:
+	var r := Node3D.new()
+	var rim := MeshInstance3D.new()
+	var tm := TorusMesh.new()
+	tm.inner_radius = CIRCLE_R - 0.16
+	tm.outer_radius = CIRCLE_R
+	tm.rings = 48
+	rim.mesh = tm
+	rim.scale = Vector3(1, 0.25, 1)
+	var rm := StandardMaterial3D.new()
+	rm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	rm.albedo_color = Color(col.r, col.g, col.b, 0.9)
+	rm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	rm.emission_enabled = true
+	rm.emission = col
+	rm.emission_energy_multiplier = 2.0
+	rim.material_override = rm
+	rim.position.y = 0.08
+	rim.name = "Rim"
+	r.add_child(rim)
+	var disc := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = CIRCLE_R - 0.1
+	cm.bottom_radius = CIRCLE_R - 0.1
+	cm.height = 0.02
+	cm.radial_segments = 48
+	disc.mesh = cm
+	var dm := StandardMaterial3D.new()
+	dm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	dm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	dm.albedo_color = Color(col.r, col.g, col.b, 0.18)
+	dm.no_depth_test = false
+	disc.material_override = dm
+	disc.position.y = 0.06
+	disc.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	disc.name = "Floor"
+	r.add_child(disc)
+	return r
+
+## TALK at a giver, or walk into their circle: true when this frame started a mission
 func _step_jobs() -> bool:
+	if _job_going:
+		return true
+	# the circles breathe
+	var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * 3.0)
+	for g in givers:
+		if g.has("ring") and is_instance_valid(g.ring):
+			var fl := (g.ring as Node3D).get_node_or_null("Floor") as MeshInstance3D
+			if fl:
+				(fl.material_override as StandardMaterial3D).albedo_color.a = 0.1 + 0.14 * pulse
 	var best: Dictionary = {}
 	var bd := WorldJobs.TALK_R
 	for g in givers:
@@ -651,25 +715,62 @@ func _step_jobs() -> bool:
 			bd = d
 			best = g
 	var want := ""
-	if not best.is_empty():
-		var j: Dictionary = best.job
+	# in a circle (the nearest giver's): hold a moment and it starts
+	var inside: Dictionary = {}
+	for g in givers:
+		var n2: Node3D = g.node
+		if is_instance_valid(n2) and Vector2(operator.position.x - n2.position.x, operator.position.z - n2.position.z).length() < CIRCLE_R:
+			inside = g
+			break
+	if inside.is_empty():
+		_circle_armed = true
+	_in_circle = _in_circle + get_process_delta_time() if not inside.is_empty() and _circle_armed else 0.0
+	if not best.is_empty() or not inside.is_empty():
+		var j: Dictionary = (inside if not inside.is_empty() else best).job
 		var gv := String(j.giver).capitalize()
 		want = ("TALK  ·  %s  ·  %s" % [gv, String(j.title)]) if gv != "" else ("BEGIN  ·  %s" % String(j.title))
 	if want != _job_prompt:
 		_job_prompt = want
 		controls.prompt(want)
-	if want != "" and controls.take_enter():
-		_job_prompt = ""
-		controls.prompt("")
-		var j2: Dictionary = best.job
-		job_called.emit(String(j2.kind), String(j2.id))
-		return true
-	return false
+	var go: Dictionary = {}
+	if not inside.is_empty() and _in_circle >= CIRCLE_HOLD:
+		go = inside
+	elif want != "" and controls.take_enter():
+		go = inside if not inside.is_empty() else best
+	if go.is_empty():
+		return false
+	_job_prompt = ""
+	controls.prompt("")
+	_in_circle = 0.0
+	_job_begin(go.job)
+	return true
+
+## GTA's way in: the screen fades to black, then the job begins (its opening plays in the mission)
+func _job_begin(j: Dictionary) -> void:
+	_job_going = true
+	if _job_fade == null:
+		var cl := CanvasLayer.new()
+		cl.layer = 90
+		add_child(cl)
+		_job_fade = ColorRect.new()
+		_job_fade.color = Color(0, 0, 0, 0)
+		_job_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_job_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		cl.add_child(_job_fade)
+	_job_fade.color.a = 0.0
+	var tw := create_tween()
+	tw.tween_property(_job_fade, "color:a", 1.0, FADE_T)
+	tw.tween_callback(func():
+		job_called.emit(String(j.kind), String(j.id))
+		_job_going = false)
 
 ## back from his fight: the mark (or its absence) shows on the operator at once
 func refresh_mark() -> void:
 	_sov_read = 0.0
 	_jobs_build()     # back from a mission (or his fight): the givers for what is open now
+	_circle_armed = false
+	if _job_fade:
+		create_tween().tween_property(_job_fade, "color:a", 0.0, 0.6)     # and the picture comes back up
 	if region:
 		region.camera().current = true
 	if operator and operator.get("rig"):

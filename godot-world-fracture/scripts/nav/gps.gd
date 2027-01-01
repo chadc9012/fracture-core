@@ -451,11 +451,20 @@ func _draw_dial() -> void:
 		var gp := n3.global_position
 		var dp := to_dial(Vector2(gp.x, gp.z))
 		var ev := String(n3.get_meta("nav_kind", "")) == "event"
+		var letter := String(n3.get_meta("nav_letter", ""))
 		if dp.distance_to(c) > r - 9.0:
-			if not ev:
+			if not ev and letter == "":
 				continue
 			dp = c + (dp - c).limit_length(r - 9.0)
 		var nc: Color = n3.get_meta("nav_color", Color(1, 0.85, 0.35))
+		# a mission giver: their letter in a disc, GTA's contact blips (S for Sable), pinned to the rim when off the dial
+		if letter != "":
+			_dial.draw_circle(dp, 7.5, Color(0, 0, 0, 0.85))
+			_dial.draw_circle(dp, 6.5, nc)
+			var lf := ThemeDB.fallback_font
+			var lw := lf.get_string_size(letter, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+			_dial.draw_string(lf, dp + Vector2(-lw * 0.5, 4.0), letter, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.05, 0.05, 0.06))
+			continue
 		var q := 6.0 if ev else 4.5
 		var dia := PackedVector2Array([dp + Vector2(0, -q), dp + Vector2(q, 0), dp + Vector2(0, q), dp + Vector2(-q, 0)])
 		_dial.draw_colored_polygon(dia, nc)
