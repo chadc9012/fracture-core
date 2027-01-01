@@ -188,6 +188,23 @@ func _ready() -> void:
 		if String((l as Label).text).begins_with("STATS · TOTAL"):
 			stat_head = true
 	check("an armour piece's card shows its stats", stat_head)
+	# a relic armour piece's card shows its perk (Jan 1)
+	var relic := Gear.exotic_piece(Gear.exotic_armor("bulwark-heart"))
+	relic.id = "relic-test"
+	relic.power = 150
+	relic.level = 1
+	(m.gear.items as Array).append(relic)
+	m.inspect_id = "relic-test"
+	m._refresh()
+	var perk := m._picker.find_child("RelicPerk", true, false) as Label
+	check("a relic armour piece's card shows its perk", perk != null and perk.text.contains("Stonewall"))
+	if OS.has_environment("OUT"):
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s_relic.png" % OS.get_environment("OUT"))
+	(m.gear.items as Array).erase(relic)
+	m.inspect_id = String(m.gear.equipped.chest)
+	m._refresh()
 	if OS.has_environment("OUT"):
 		for i in 4:
 			await get_tree().process_frame

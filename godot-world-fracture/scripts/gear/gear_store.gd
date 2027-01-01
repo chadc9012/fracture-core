@@ -269,8 +269,52 @@ static func equip(d: Dictionary, id: String) -> bool:
 	var it := item(d, id)
 	if it.is_empty():
 		return false
+	# one relic armour piece at a time (Destiny's exotic armour rule): putting one on takes the other off
+	if exo_of(it) != "":
+		for slot in ARMOR_SLOTS:
+			if slot != String(it.slot) and exo_of(worn(d, slot)) != "":
+				d.equipped.erase(slot)
 	d.equipped[it.slot] = id
 	return true
+
+# --------------------------------------------------------------------------------------------- relic armour
+## (owner, Jan 1: the Destiny gaps, "Start" — exotic armour). A relic armour piece (data/gear.json "exoticArmor", its
+## id on the item as "exo") carries a perk that changes how you play; only one is worn at a time (equip). Its effects
+## fold into gunplay.feats with the mods and stats (apply_mods): multipliers, save the ADD keys (summed) and the FLAG keys.
+const EXO_ADD := ["dodge", "handling", "finisher_heal"]
+const EXO_FLAG := ["dodge_refund"]
+
+static func exo_of(it: Dictionary) -> String:
+	return String(it.get("exo", "")) if not it.is_empty() else ""
+
+static func exotic_armor(id: String) -> Dictionary:
+	for e in data().get("exoticArmor", []):
+		if String(e.id) == id:
+			return e
+	return {}
+
+## the relic armour piece worn ({} for none)
+static func worn_exotic(d: Dictionary) -> Dictionary:
+	for slot in ARMOR_SLOTS:
+		var e := exotic_armor(exo_of(worn(d, slot)))
+		if not e.is_empty():
+			return e
+	return {}
+
+## a fresh relic armour piece as an item (no id yet)
+static func exotic_piece(e: Dictionary) -> Dictionary:
+	return { "name": e.name, "slot": e.slot, "element": "BALLISTIC", "exo": e.id, "frame": "", "cls": "", "rarity": "exotic" }
+
+## folds the worn relic piece's perk into a feats dictionary (in place)
+static func apply_exotic(feats: Dictionary, d: Dictionary) -> void:
+	var fx: Dictionary = worn_exotic(d).get("effects", {})
+	for k in fx:
+		if k in EXO_FLAG:
+			feats[k] = bool(fx[k])
+		elif k in EXO_ADD:
+			feats[k] = float(feats.get(k, 0.0)) + float(fx[k])
+		else:
+			feats[k] = float(feats.get(k, 1.0)) * float(fx[k])
 
 static func unequip(d: Dictionary, slot: String) -> void:
 	d.equipped.erase(slot)
@@ -381,10 +425,15 @@ static func roll_drop(d: Dictionary, source: String, roll: float, op_power: floa
 	var r := RandomNumberGenerator.new()
 	r.seed = rng_seed
 	var it: Dictionary
-	if r.randf() < 0.33 and not sets.is_empty():
+	var exos: Array = data().get("exoticArmor", [])
+	var armour_roll := r.randf()
+	if armour_roll < 0.33 and not sets.is_empty():
 		var s: Dictionary = sets[r.randi() % sets.size()]
 		var slot: String = ARMOR_SLOTS[r.randi() % ARMOR_SLOTS.size()]
 		it = { "name": s.pieces[slot], "slot": slot, "element": s.element, "set": s.id, "frame": "", "cls": "" }
+		# a boss's armour drop is a relic piece one time in four, an elite's one in twelve
+		if not exos.is_empty() and r.randf() < (0.25 if source == "boss" else (0.08 if source == "elite" else 0.0)):
+			it = exotic_piece(exos[r.randi() % exos.size()])
 	elif not pool.is_empty():
 		var w: Dictionary = pool[r.randi() % pool.size()]
 		it = { "name": w.name, "slot": w.slot, "element": w.element, "frame": w.frame, "cls": w.cls, "rarity": w.rarity }
@@ -698,6 +747,7 @@ static func apply_mods(feats: Dictionary, d: Dictionary) -> void:
 		elif k == "handling":
 			feats[k] = float(feats.get(k, 0.0)) + float(am[k])
 	preload("res://scripts/combat/subclass.gd").apply_feats(feats, build())     # aspects and fragments
+	apply_exotic(feats, d)
 	apply_stats(feats, d)
 
 # --------------------------------------------------------------------------------------------- engrams
@@ -738,10 +788,13 @@ static func engram_of(d: Dictionary, rarity: String, op_power: float, rng_seed: 
 	r.seed = rng_seed
 	var it: Dictionary
 	var sets: Array = data().get("armorSets", [])
+	var exos: Array = data().get("exoticArmor", [])
 	if rarity != "exotic" and r.randf() < 0.4 and not sets.is_empty():
 		var s: Dictionary = sets[r.randi() % sets.size()]
 		var slot: String = ARMOR_SLOTS[r.randi() % ARMOR_SLOTS.size()]
 		it = { "name": s.pieces[slot], "slot": slot, "element": s.element, "set": s.id, "frame": "", "cls": "" }
+	elif rarity == "exotic" and not exos.is_empty() and r.randf() < 0.5:
+		it = exotic_piece(exos[r.randi() % exos.size()])      # half the relic engrams are relic armour
 	else:
 		var want := "exotic" if rarity == "exotic" else "epic"
 		var pool: Array = data().get("weapons", []).filter(func(w: Dictionary) -> bool: return String(w.rarity) == want)
@@ -984,7 +1037,8 @@ static func collect(d: Dictionary) -> void:
 			var key := collect_key(it)
 			if not d.collected.has(key):
 				d.collected[key] = { "name": it.get("name", ""), "slot": it.get("slot", ""), "element": it.get("element", "BALLISTIC"),
-					"rarity": it.get("rarity", ""), "set": it.get("set", ""), "frame": it.get("frame", ""), "cls": it.get("cls", ""), "power": int(it.get("power", 100)) }
+					"rarity": it.get("rarity", ""), "set": it.get("set", ""), "frame": it.get("frame", ""), "cls": it.get("cls", ""), "power": int(it.get("power", 100)),
+					"exo": it.get("exo", "") }
 
 ## what pulling a piece from Collections costs
 static func collect_price(entry: Dictionary) -> int:
@@ -1006,6 +1060,8 @@ static func pull_collection(d: Dictionary, profile: Dictionary, key: String) -> 
 		it.set = e.set
 	if String(e.get("rarity", "")) != "":
 		it.rarity = e.rarity
+	if String(e.get("exo", "")) != "":
+		it.exo = e.exo
 	d.next_id = int(d.next_id) + 1
 	d.items.append(it)
 	settle(d)

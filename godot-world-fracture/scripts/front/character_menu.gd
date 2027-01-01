@@ -1395,6 +1395,24 @@ func _inspect(body: VBoxContainer, it: Dictionary) -> void:
 				l.modulate = RARITY.exotic
 			body.add_child(l)
 	else:
+		# a relic armour piece's perk, and the one-at-a-time rule (gear_store.gd equip)
+		var exo := Gear.exotic_armor(Gear.exo_of(it))
+		if not exo.is_empty():
+			_heading("RELIC PERK", body)
+			var pl := Label.new()
+			pl.name = "RelicPerk"
+			pl.text = "◆ %s — %s" % [exo.perk, exo.text]
+			pl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			pl.add_theme_font_size_override("font_size", 13)
+			pl.modulate = RARITY.exotic
+			body.add_child(pl)
+			var other := Gear.worn_exotic(gear)
+			if not on and not other.is_empty() and String(other.id) != String(exo.id):
+				var nl := Label.new()
+				nl.text = "One relic armour piece at a time: equipping this takes off %s." % other.name
+				nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				nl.add_theme_font_size_override("font_size", 12)
+				body.add_child(nl)
 		var ps := Gear.piece_stats(it)
 		var wsx := Gear.piece_stats(worn) if not (worn.is_empty() or on) else {}
 		_heading("STATS · TOTAL %d%s" % [Gear.piece_total(it), "" if wsx.is_empty() else "   (worn: %d)" % Gear.piece_total(worn)], body)
