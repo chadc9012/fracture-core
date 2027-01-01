@@ -31,6 +31,7 @@ const ENCOUNTER_SET := {
 	"verdant-sovereign": "sovereign-grove", "black-market-phantom": "phantom-broker", "king-beneath": "undercity-king",
 	"clockwork-saint": "clockwork-saint", "abyssal-leviathan": "abyssal-warden", "eternal-huntress": "eternal-huntress",
 	"iron-behemoth": "iron-behemoth", "gale-regent": "gale-regent", "lightweaver": "lightweaver", "vault-warden": "vault-warden",
+	"last-dispatcher": "last-dispatcher", "the-hush": "the-hush",
 }
 
 static var _data: Dictionary = {}

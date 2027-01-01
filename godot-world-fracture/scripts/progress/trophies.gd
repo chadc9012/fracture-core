@@ -38,7 +38,7 @@ static func list() -> Array:
 		# the unique encounters
 		["first-encounter", "Something Out There", "Defeat your first unique encounter.", "bronze", false, "enc_count", 1, ""],
 		["six-encounters", "Hunter of Legends", "Defeat six unique encounters.", "silver", false, "enc_count", 6, ""],
-		["all-encounters", "Nothing Left Unseen", "Defeat every unique encounter in the world.", "gold", false, "enc_count", 20, "Legend Hunter"],
+		["all-encounters", "Nothing Left Unseen", "Defeat every unique encounter in the world.", "gold", false, "enc_count", 22, "Legend Hunter"],
 		["dark-knight", "Last Oath Broken", "Defeat the Dark Knight in the Wastelands.", "silver", false, "enc", "dark-knight", ""],
 		["drowned-monarch", "The Court Adjourns", "Defeat the Drowned Monarch beneath Thalassia.", "silver", false, "enc", "drowned-monarch", ""],
 		["hollow-saint", "False Saints", "Find the real Hollow Saint and defeat it.", "silver", false, "enc", "hollow-saint", ""],
@@ -50,6 +50,8 @@ static func list() -> Array:
 		["gale-regent", "Calm After the Storm", "Bring the Gale Regent down from the clouds above Skyhaven.", "silver", false, "enc", "gale-regent", ""],
 		["lightweaver", "Loose Threads", "Defeat the Lightweaver on Skywatch Hill.", "silver", false, "enc", "lightweaver", ""],
 		["vault-warden", "Promise Kept", "Release the Vault Warden beneath the Shattered Reefs.", "silver", false, "enc", "vault-warden", ""],
+		["last-dispatcher", "End of Shift", "Retire the Last Dispatcher at the Nexus Drive Hub.", "silver", false, "enc", "last-dispatcher", ""],
+		["the-hush", "Heard", "Answer the Hush beneath the Frostveil relay and defeat it.", "silver", false, "enc", "the-hush", ""],
 		["king-beneath", "Long Live the King", "Defeat the King Beneath the City.", "bronze", false, "enc", "king-beneath", ""],
 		["vyrak", "Sky Sovereign", "Slay the Sky Sovereign. Nobody was told it exists.", "gold", true, "enc", "vyrak", ""],
 		["world-claim", "The Whole World Knows", "Be the one operator in the world to claim a unique encounter.", "gold", true, "title_claim", 0, ""],

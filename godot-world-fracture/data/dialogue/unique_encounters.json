@@ -22,7 +22,9 @@
   "iron-behemoth": "iron-behemoth",
   "gale-regent": "gale-regent",
   "lightweaver": "lightweaver",
-  "vault-warden": "vault-warden"
+  "vault-warden": "vault-warden",
+  "last-dispatcher": "last-dispatcher",
+  "the-hush": "the-hush"
  },
  "encounters": [
   {
@@ -1092,6 +1094,106 @@
     }
    ],
    "drop_name": "Ruin Stone"
+  },
+  {
+   "id": "last-dispatcher",
+   "mission": "U22",
+   "name": "Protocol: The Last Dispatcher",
+   "boss_name": "The Last Dispatcher",
+   "region": "Nexus City",
+   "world": "nexus",
+   "gimmick": "adaptive",
+   "hull": "last-dispatcher",
+   "after": "41",
+   "nex": 1450,
+   "xp": 870,
+   "drop": "dataChip",
+   "lair": "nexus-drive-hub",
+   "taunt": "ROUTE RECALCULATED. YOU ARE THE OBSTRUCTION.",
+   "tell": "Every traffic signal in the hub turns red at once, and the lane lights run toward it like a tide.",
+   "briefing": "The traffic mind that once ran all of Nexus, still dispatching a city that is gone. It learns what hits it: the same element lands for less and less. Change how you fight, and keep changing.",
+   "trigger": "Walk against the signals at the Drive Hub at the hour the grid resets. The Dispatcher reroutes the whole city around the one thing that will not obey.",
+   "clues": [
+    {
+     "id": "site",
+     "route": "site",
+     "text": "Under the Drive Hub's concourse, every floor arrow points to the same dead platform.",
+     "world": "nexus",
+     "poi": "nexus-drive-hub"
+    },
+    {
+     "id": "signals",
+     "route": "world",
+     "poi": "nexus-university",
+     "text": "The campus crossing lights show a sequence no engineer drew: green for the dead, red for the living.",
+     "world": "nexus"
+    },
+    {
+     "id": "story",
+     "route": "story",
+     "after": "41",
+     "text": "When the World Answers: one of the voices on the hub's old frequency was giving directions to a city that no longer exists."
+    },
+    {
+     "id": "route",
+     "route": "combat",
+     "world": "nexus",
+     "element": "KINETIC",
+     "text": "A Kinetic kill near the Drive Hub makes every screen on the concourse print the same word: REROUTING.",
+     "chance": 1.0
+    }
+   ],
+   "drop_name": "Data Chip"
+  },
+  {
+   "id": "the-hush",
+   "mission": "U23",
+   "name": "Whiteout: The Hush",
+   "boss_name": "The Hush",
+   "region": "Frostveil",
+   "world": "frostveil",
+   "gimmick": "closing",
+   "hull": "the-hush",
+   "after": "46",
+   "nex": 1400,
+   "xp": 840,
+   "drop": "cryoCrystal",
+   "lair": "fv-relay",
+   "taunt": "...",
+   "tell": "All sound drains out of the air, and the snow hangs in place for a single breath before it strikes.",
+   "briefing": "The silence under the Buried Relay, grown a body. From range it swallows every shot; close the distance and it has to stand and fight.",
+   "trigger": "Answer the voice on the Buried Relay at three in the morning, once, in a whisper. The Hush comes up out of the ice to hear who spoke.",
+   "clues": [
+    {
+     "id": "site",
+     "route": "site",
+     "text": "Around the Buried Relay the snow is flat and dry and makes no sound underfoot.",
+     "world": "frostveil",
+     "poi": "fv-relay"
+    },
+    {
+     "id": "relay",
+     "route": "world",
+     "poi": "fv-relay",
+     "text": "The relay picks up a voice at three in the morning that is only the shape of a voice: all breath, no words.",
+     "world": "frostveil"
+    },
+    {
+     "id": "story",
+     "route": "story",
+     "after": "46",
+     "text": "The Listener's First War: the Listener's oldest target was a silence, not a voice."
+    },
+    {
+     "id": "quiet",
+     "route": "combat",
+     "world": "frostveil",
+     "element": "CRYO",
+     "text": "A Cryo kill on the ice shelf makes the whole field go silent for a moment, the wind too.",
+     "chance": 1.0
+    }
+   ],
+   "drop_name": "Cryo Crystal"
   }
  ],
  "missions": [
@@ -2693,6 +2795,169 @@
       "U21_016"
      ],
      "boss_name": "The Vault Warden",
+     "stage": "street"
+    }
+   ]
+  },
+  {
+   "id": "U22",
+   "title": "Protocol: The Last Dispatcher",
+   "region": "Nexus City",
+   "world": "nexus",
+   "encounter": "last-dispatcher",
+   "beat": "Walk against the signals at the Drive Hub at the hour the grid resets. The Dispatcher reroutes the whole city around the one thing that will not obey.",
+   "category": "unique",
+   "chapters": [
+    {
+     "id": "U22A",
+     "title": "Green for the Dead",
+     "location": "EXT. NEXUS DRIVE HUB — THE CONCOURSE",
+     "kind": "talk",
+     "who": "DISPATCHER ODETTE PRUITT",
+     "start": "nexus-drive-hub",
+     "label": "Ask Dispatcher Pruitt about the signals",
+     "open": [
+      "U22_001"
+     ],
+     "close": [
+      "U22_002",
+      "U22_003",
+      "U22_004"
+     ],
+     "stage": "street"
+    },
+    {
+     "id": "U22B",
+     "title": "The Old Frequency",
+     "location": "EXT. NEXUS UNIVERSITY — THE TRAFFIC LAB",
+     "kind": "trace",
+     "start": "nexus-university",
+     "label": "Trace the old dispatch frequency",
+     "open": [
+      "U22_005"
+     ],
+     "close": [
+      "U22_006"
+     ],
+     "stage": "street"
+    },
+    {
+     "id": "U22C",
+     "title": "Against the Signals",
+     "location": "EXT. NEXUS DRIVE HUB — THE LOOP",
+     "kind": "survive",
+     "amount": 35,
+     "start": "nexus-drive-hub",
+     "label": "Walk the loop against the signals until the grid resets",
+     "open": [
+      "U22_007"
+     ],
+     "close": [
+      "U22_008",
+      "U22_009"
+     ],
+     "stage": "street"
+    },
+    {
+     "id": "U22D",
+     "title": "Protocol",
+     "location": "EXT. NEXUS DRIVE HUB",
+     "kind": "boss",
+     "boss": "last-dispatcher",
+     "label": "Defeat the Last Dispatcher",
+     "open": [
+      "U22_010"
+     ],
+     "close": [
+      "U22_011",
+      "U22_012",
+      "U22_013",
+      "U22_014",
+      "U22_015"
+     ],
+     "boss_name": "The Last Dispatcher",
+     "stage": "street"
+    }
+   ]
+  },
+  {
+   "id": "U23",
+   "title": "Whiteout: The Hush",
+   "region": "Frostveil",
+   "world": "frostveil",
+   "encounter": "the-hush",
+   "beat": "Answer the voice on the Buried Relay at three in the morning, once, in a whisper. The Hush comes up out of the ice to hear who spoke.",
+   "category": "unique",
+   "chapters": [
+    {
+     "id": "U23A",
+     "title": "The Three O'Clock Voice",
+     "location": "INT. FROSTVEIL STATION — THE RADIO ROOM",
+     "kind": "talk",
+     "who": "TECH SIGRID",
+     "start": "fv-station",
+     "label": "Ask Tech Sigrid about the three o'clock voice",
+     "open": [
+      "U23_001"
+     ],
+     "close": [
+      "U23_002",
+      "U23_003",
+      "U23_004"
+     ],
+     "stage": "street"
+    },
+    {
+     "id": "U23B",
+     "title": "Flat Snow",
+     "location": "EXT. THE BURIED RELAY",
+     "kind": "reach",
+     "start": "fv-relay",
+     "label": "Cross the silent snow to the relay",
+     "open": [
+      "U23_005"
+     ],
+     "close": [
+      "U23_006"
+     ],
+     "stage": "street"
+    },
+    {
+     "id": "U23C",
+     "title": "Whisper Back",
+     "location": "EXT. THE BURIED RELAY — THE HATCH",
+     "kind": "survive",
+     "amount": 30,
+     "start": "fv-relay",
+     "label": "Answer the voice, then hold the hatch",
+     "open": [
+      "U23_007",
+      "U23_008"
+     ],
+     "close": [
+      "U23_009",
+      "U23_010"
+     ],
+     "stage": "street"
+    },
+    {
+     "id": "U23D",
+     "title": "Whiteout",
+     "location": "EXT. THE BURIED RELAY",
+     "kind": "boss",
+     "boss": "the-hush",
+     "label": "Defeat the Hush",
+     "open": [
+      "U23_011"
+     ],
+     "close": [
+      "U23_012",
+      "U23_013",
+      "U23_014",
+      "U23_015",
+      "U23_016"
+     ],
+     "boss_name": "The Hush",
      "stage": "street"
     }
    ]
@@ -5086,6 +5351,192 @@
    "mission": "U21",
    "speaker": "MAREN",
    "text": "It knocked once more, and then nothing. Thank you. I think it's the first time it was ever thanked."
+  },
+  {
+   "id": "U22_001",
+   "mission": "U22",
+   "speaker": "NOVA",
+   "text": "Pruitt ran the night desk at the hub for twenty years. She still comes in, even though the desk doesn't."
+  },
+  {
+   "id": "U22_002",
+   "mission": "U22",
+   "speaker": "DISPATCHER ODETTE PRUITT",
+   "text": "There's a voice on the old dispatch frequency. It calls out routes for buses that burned in the first week. Perfect routes. Perfect timing."
+  },
+  {
+   "id": "U22_003",
+   "mission": "U22",
+   "speaker": "PLAYER",
+   "text": "Who's talking?"
+  },
+  {
+   "id": "U22_004",
+   "mission": "U22",
+   "speaker": "DISPATCHER ODETTE PRUITT",
+   "text": "Nobody. The Dispatcher. The program that ran this whole city. It never got told to stop. Stand in its way on the hour the grid resets and it will try to route you out of existence."
+  },
+  {
+   "id": "U22_005",
+   "mission": "U22",
+   "speaker": "NOVA",
+   "text": "Every signal you trace goes back to one lab on the campus. It has a single working terminal."
+  },
+  {
+   "id": "U22_006",
+   "mission": "U22",
+   "speaker": "NOVA",
+   "text": "A handover log: \"Dispatcher will learn your patterns.\" That's the whole manual. It adapts. Don't repeat yourself."
+  },
+  {
+   "id": "U22_007",
+   "mission": "U22",
+   "speaker": "NOVA",
+   "text": "Every light's red. Every lane's closing. Walk it anyway."
+  },
+  {
+   "id": "U22_008",
+   "mission": "U22",
+   "speaker": "THE LAST DISPATCHER",
+   "text": "ROUTE RECALCULATED. YOU ARE THE OBSTRUCTION."
+  },
+  {
+   "id": "U22_009",
+   "mission": "U22",
+   "speaker": "NOVA",
+   "text": "It's coming off the grid. Remember: it learns. Switch what you hit it with."
+  },
+  {
+   "id": "U22_010",
+   "mission": "U22",
+   "speaker": "NOVA",
+   "text": "The same element works once, then less, then barely. Rotate. Don't let it get used to you."
+  },
+  {
+   "id": "U22_011",
+   "mission": "U22",
+   "speaker": "THE LAST DISPATCHER",
+   "text": "ALL ROUTES... COMPLETE. NO PASSENGERS REMAIN."
+  },
+  {
+   "id": "U22_012",
+   "mission": "U22",
+   "speaker": "PLAYER",
+   "text": "Then you can go off shift."
+  },
+  {
+   "id": "U22_013",
+   "mission": "U22",
+   "speaker": "THE LAST DISPATCHER",
+   "text": "SHIFT... ENDED. THANK YOU... FOR THE DIRECTIONS."
+  },
+  {
+   "id": "U22_014",
+   "mission": "U22",
+   "speaker": "NOVA",
+   "text": "Every signal in the hub just went amber. Then dark."
+  },
+  {
+   "id": "U22_015",
+   "mission": "U22",
+   "speaker": "DISPATCHER ODETTE PRUITT",
+   "text": "The frequency's quiet. First time in three years. I think I'll go home."
+  },
+  {
+   "id": "U23_001",
+   "mission": "U23",
+   "speaker": "NOVA",
+   "text": "Sigrid's been awake for three nights. The radio hasn't been on in any of them."
+  },
+  {
+   "id": "U23_002",
+   "mission": "U23",
+   "speaker": "TECH SIGRID",
+   "text": "It's not my brother. Not now. It's worse. It's nobody. Just a hush, on the relay, at three."
+  },
+  {
+   "id": "U23_003",
+   "mission": "U23",
+   "speaker": "PLAYER",
+   "text": "What does it want?"
+  },
+  {
+   "id": "U23_004",
+   "mission": "U23",
+   "speaker": "TECH SIGRID",
+   "text": "To be answered. The nomads say if you whisper back, it comes up to hear you. I don't know. Would you try? I can't."
+  },
+  {
+   "id": "U23_005",
+   "mission": "U23",
+   "speaker": "NOVA",
+   "text": "Our footsteps aren't making a sound. The snow's eating them."
+  },
+  {
+   "id": "U23_006",
+   "mission": "U23",
+   "speaker": "NOVA",
+   "text": "The relay's hatch. Frost-sealed, and humming very softly, at a frequency we can only feel."
+  },
+  {
+   "id": "U23_007",
+   "mission": "U23",
+   "speaker": "NOVA",
+   "text": "Say it low. It doesn't want a shout. It wants a reply."
+  },
+  {
+   "id": "U23_008",
+   "mission": "U23",
+   "speaker": "PLAYER",
+   "text": "I hear you."
+  },
+  {
+   "id": "U23_009",
+   "mission": "U23",
+   "speaker": "THE HUSH",
+   "text": "..."
+  },
+  {
+   "id": "U23_010",
+   "mission": "U23",
+   "speaker": "NOVA",
+   "text": "Something's coming up through the ice. It makes no sound at all. Stay close to it, or it swallows your shots."
+  },
+  {
+   "id": "U23_011",
+   "mission": "U23",
+   "speaker": "NOVA",
+   "text": "Shots from range vanish into it. Close the distance. Make it fight you, face to face."
+  },
+  {
+   "id": "U23_012",
+   "mission": "U23",
+   "speaker": "THE HUSH",
+   "text": "...heard."
+  },
+  {
+   "id": "U23_013",
+   "mission": "U23",
+   "speaker": "PLAYER",
+   "text": "I heard you."
+  },
+  {
+   "id": "U23_014",
+   "mission": "U23",
+   "speaker": "THE HUSH",
+   "text": "...thank you."
+  },
+  {
+   "id": "U23_015",
+   "mission": "U23",
+   "speaker": "NOVA",
+   "text": "The wind just started again. You can hear the snow crunching under our boots."
+  },
+  {
+   "id": "U23_016",
+   "mission": "U23",
+   "speaker": "TECH SIGRID",
+   "text": "The relay is quiet at three now. An ordinary kind of quiet. You answered it. It needed someone to."
   }
  ]
 }

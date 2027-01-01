@@ -41,7 +41,7 @@ const BOSSES := {
 		"blurb": "Grid-Iron Flats' world boss, a walking foundry. Every step is a shockwave; the core glows when it staggers." },
 }
 
-## the 21 hidden unique encounters (tools/campaign/unique/encounters.py → unique_encounter.gd): their hulls, on the
+## the 23 hidden unique encounters (tools/campaign/unique/encounters.py → unique_encounter.gd): their hulls, on the
 ## authored boss models already in models/bosses (no new models). The Abyssal Leviathan fights on its row above.
 ## Vyrak is here and nowhere else (owner, Nov 23: a hidden unique encounter only — not the Rift Gate, not the story). `reward` here is only the fallback: the encounter pays its own (encounters.gd `clear`).
 const UNIQUE := {
@@ -77,12 +77,16 @@ const UNIQUE := {
 		"blurb": "The guardian of a stopped hour." },
 	"eternal-huntress": { "name": "The Eternal Huntress", "model": "aberration-elite.glb", "size": 3.0, "hull": 1.0, "speed": 7.0, "range": 20.0, "attacks": ["VOLLEY", "VOLLEY", "CHARGE", "SPIKES"], "adds": ["scout", 2], "reward": [1300, 800],
 		"blurb": "A phantom archer older than the Mistwood's trees." },
-	"gale-regent": { "name": "The Gale Regent", "model": "skyborn-boss.glb", "size": 6.0, "hull": 1.2, "speed": 5.2, "range": 18.0, "attacks": ["VOLLEY", "CHARGE", "BREATH", "SWEEP"], "adds": ["scout", 2], "reward": [1400, 850],
+	"gale-regent": { "name": "The Gale Regent", "model": "skyborn-boss.glb", "size": 6.0, "hull": 1.15, "speed": 4.6, "range": 18.0, "attacks": ["VOLLEY", "CHARGE", "BREATH", "SWEEP"], "adds": ["scout", 2], "reward": [1400, 850],
 		"blurb": "The storm the turbines were built to bleed, grown a body and a crown." },
-	"lightweaver": { "name": "The Lightweaver", "model": "crystal-stalker.glb", "size": 3.8, "hull": 1.0, "speed": 4.4, "range": 16.0, "attacks": ["VOLLEY", "SPIKES", "BREATH", "VOLLEY"], "adds": ["drone", 2], "reward": [1350, 820],
+	"lightweaver": { "name": "The Lightweaver", "model": "crystal-stalker.glb", "size": 3.8, "hull": 1.0, "speed": 4.0, "range": 15.0, "attacks": ["VOLLEY", "SPIKES", "BREATH", "VOLLEY"], "adds": ["drone", 2], "reward": [1350, 820],
 		"blurb": "A woven mind that spins the aurora into threads." },
 	"vault-warden": { "name": "The Vault Warden", "model": "archive-warden.glb", "size": 6.5, "hull": 1.5, "speed": 2.2, "range": 12.0, "attacks": ["SLAM", "SWEEP", "SLAM", "SUMMON"], "adds": ["executor", 2], "reward": [1500, 900],
 		"blurb": "What the Ancient Vault's door was built to keep in, or to keep out." },
+	"last-dispatcher": { "name": "The Last Dispatcher", "model": "ascendant-construct.glb", "size": 5.0, "hull": 1.2, "speed": 4.2, "range": 16.0, "attacks": ["VOLLEY", "CHARGE", "SUMMON", "SWEEP"], "adds": ["drone", 2], "reward": [1450, 870],
+		"blurb": "The traffic mind that ran all of Nexus, still dispatching a city that is gone." },
+	"the-hush": { "name": "The Hush", "model": "harbinger.glb", "size": 4.2, "hull": 1.05, "speed": 4.8, "range": 16.0, "attacks": ["VOLLEY", "CHARGE", "BREATH", "SPIKES"], "adds": ["scout", 2], "reward": [1400, 840],
+		"blurb": "The silence under the Buried Relay, grown a body." },
 	"iron-behemoth": { "name": "The Iron Behemoth", "model": "guardian-boss.glb", "size": 9.0, "hull": 1.5, "speed": 2.4, "range": 20.0, "attacks": ["VOLLEY", "SLAM", "VOLLEY", "SUMMON"], "adds": ["executor", 2], "reward": [1500, 900],
 		"blurb": "A siege engine still fighting a war nobody remembers." },
 }

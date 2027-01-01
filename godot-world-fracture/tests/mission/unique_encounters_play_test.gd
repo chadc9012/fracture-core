@@ -31,8 +31,8 @@ func _ready() -> void:
 		await _play(e)
 	var p := Gear.profile_load()
 	var t := Encounters.tally(p)
-	# Vyrak is a Unique (sky_sovereign.gd, Nov 23): the tally never counts him, so it is 20 of 20 — and he was cleared too
-	ok(int(t.all) == 20 and int(t.done) == 20 and Encounters.is_done(p, "vyrak"), "every encounter cleared: %d of %d (and the Unique)" % [int(t.done), int(t.all)])
+	# Vyrak is a Unique (sky_sovereign.gd, Nov 23): the tally never counts him, so it is 22 of 22 — and he was cleared too
+	ok(int(t.all) == 22 and int(t.done) == 22 and Encounters.is_done(p, "vyrak"), "every encounter cleared: %d of %d (and the Unique)" % [int(t.done), int(t.all)])
 	for k in saves:
 		if _kept[k] == null:
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(k))
@@ -49,7 +49,7 @@ func _story_to(n: int) -> Array:
 	return a
 
 func _rules() -> void:
-	ok(Encounters.all().size() == 21, "twenty-one encounters")
+	ok(Encounters.all().size() == 23, "twenty-three encounters")
 	var ids := {}
 	for e in Encounters.all():
 		ids[String(e.id)] = true

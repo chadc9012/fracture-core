@@ -101282,6 +101282,264 @@
 ""
 ]
 },
+"U22_001": {
+"speaker": "NOVA",
+"text": "Pruitt ran the night desk at the hub for twenty years. She still comes in, even though the desk doesn't.",
+"dur": 5.76,
+"variants": [
+""
+]
+},
+"U22_002": {
+"speaker": "DISPATCHER ODETTE PRUITT",
+"text": "There's a voice on the old dispatch frequency. It calls out routes for buses that burned in the first week. Perfect routes. Perfect timing.",
+"dur": 8.3,
+"variants": [
+""
+]
+},
+"U22_003": {
+"speaker": "PLAYER",
+"text": "Who's talking?",
+"dur": 1.39,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"U22_004": {
+"speaker": "DISPATCHER ODETTE PRUITT",
+"text": "Nobody. The Dispatcher. The program that ran this whole city. It never got told to stop. Stand in its way on the hour the grid resets and it will try to route you out of existence.",
+"dur": 10.01,
+"variants": [
+""
+]
+},
+"U22_005": {
+"speaker": "NOVA",
+"text": "Every signal you trace goes back to one lab on the campus. It has a single working terminal.",
+"dur": 5.61,
+"variants": [
+""
+]
+},
+"U22_006": {
+"speaker": "NOVA",
+"text": "A handover log: \"Dispatcher will learn your patterns.\" That's the whole manual. It adapts. Don't repeat yourself.",
+"dur": 6.66,
+"variants": [
+""
+]
+},
+"U22_007": {
+"speaker": "NOVA",
+"text": "Every light's red. Every lane's closing. Walk it anyway.",
+"dur": 3.65,
+"variants": [
+""
+]
+},
+"U22_008": {
+"speaker": "THE LAST DISPATCHER",
+"text": "ROUTE RECALCULATED. YOU ARE THE OBSTRUCTION.",
+"dur": 3.33,
+"variants": [
+""
+]
+},
+"U22_009": {
+"speaker": "NOVA",
+"text": "It's coming off the grid. Remember: it learns. Switch what you hit it with.",
+"dur": 4.33,
+"variants": [
+""
+]
+},
+"U22_010": {
+"speaker": "NOVA",
+"text": "The same element works once, then less, then barely. Rotate. Don't let it get used to you.",
+"dur": 5.55,
+"variants": [
+""
+]
+},
+"U22_011": {
+"speaker": "THE LAST DISPATCHER",
+"text": "ALL ROUTES... COMPLETE. NO PASSENGERS REMAIN.",
+"dur": 3.31,
+"variants": [
+""
+]
+},
+"U22_012": {
+"speaker": "PLAYER",
+"text": "Then you can go off shift.",
+"dur": 1.99,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"U22_013": {
+"speaker": "THE LAST DISPATCHER",
+"text": "SHIFT... ENDED. THANK YOU... FOR THE DIRECTIONS.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"U22_014": {
+"speaker": "NOVA",
+"text": "Every signal in the hub just went amber. Then dark.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"U22_015": {
+"speaker": "DISPATCHER ODETTE PRUITT",
+"text": "The frequency's quiet. First time in three years. I think I'll go home.",
+"dur": 4.46,
+"variants": [
+""
+]
+},
+"U23_001": {
+"speaker": "NOVA",
+"text": "Sigrid's been awake for three nights. The radio hasn't been on in any of them.",
+"dur": 4.46,
+"variants": [
+""
+]
+},
+"U23_002": {
+"speaker": "TECH SIGRID",
+"text": "It's not my brother. Not now. It's worse. It's nobody. Just a hush, on the relay, at three.",
+"dur": 5.89,
+"variants": [
+""
+]
+},
+"U23_003": {
+"speaker": "PLAYER",
+"text": "What does it want?",
+"dur": 1.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"U23_004": {
+"speaker": "TECH SIGRID",
+"text": "To be answered. The nomads say if you whisper back, it comes up to hear you. I don't know. Would you try? I can't.",
+"dur": 6.23,
+"variants": [
+""
+]
+},
+"U23_005": {
+"speaker": "NOVA",
+"text": "Our footsteps aren't making a sound. The snow's eating them.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"U23_006": {
+"speaker": "NOVA",
+"text": "The relay's hatch. Frost-sealed, and humming very softly, at a frequency we can only feel.",
+"dur": 5.68,
+"variants": [
+""
+]
+},
+"U23_007": {
+"speaker": "NOVA",
+"text": "Say it low. It doesn't want a shout. It wants a reply.",
+"dur": 3.5,
+"variants": [
+""
+]
+},
+"U23_008": {
+"speaker": "PLAYER",
+"text": "I hear you.",
+"dur": 1.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"U23_009": {
+"speaker": "THE HUSH",
+"text": "...",
+"dur": 1.07,
+"variants": [
+""
+]
+},
+"U23_010": {
+"speaker": "NOVA",
+"text": "Something's coming up through the ice. It makes no sound at all. Stay close to it, or it swallows your shots.",
+"dur": 6.28,
+"variants": [
+""
+]
+},
+"U23_011": {
+"speaker": "NOVA",
+"text": "Shots from range vanish into it. Close the distance. Make it fight you, face to face.",
+"dur": 5.59,
+"variants": [
+""
+]
+},
+"U23_012": {
+"speaker": "THE HUSH",
+"text": "...heard.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"U23_013": {
+"speaker": "PLAYER",
+"text": "I heard you.",
+"dur": 1.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"U23_014": {
+"speaker": "THE HUSH",
+"text": "...thank you.",
+"dur": 1.87,
+"variants": [
+""
+]
+},
+"U23_015": {
+"speaker": "NOVA",
+"text": "The wind just started again. You can hear the snow crunching under our boots.",
+"dur": 4.44,
+"variants": [
+""
+]
+},
+"U23_016": {
+"speaker": "TECH SIGRID",
+"text": "The relay is quiet at three now. An ordinary kind of quiet. You answered it. It needed someone to.",
+"dur": 6.32,
+"variants": [
+""
+]
+},
 "D_teo_start_range_1": {
 "speaker": "PRIVATE TEO MARSH",
 "text": "Range day. Try not to show me up too badly, boss.",
@@ -137072,6 +137330,36 @@
 "THE VAULT WARDEN|THEN I MAY... REST.": "U21_014",
 "NOVA|The hum is gone. Listen. The reef is just the sea again.": "U21_015",
 "MAREN|It knocked once more, and then nothing. Thank you. I think it's the first time it was ever thanked.": "U21_016",
+"NOVA|Pruitt ran the night desk at the hub for twenty years. She still comes in, even though the desk doesn't.": "U22_001",
+"DISPATCHER ODETTE PRUITT|There's a voice on the old dispatch frequency. It calls out routes for buses that burned in the first week. Perfect routes. Perfect timing.": "U22_002",
+"PLAYER|Who's talking?": "U22_003",
+"DISPATCHER ODETTE PRUITT|Nobody. The Dispatcher. The program that ran this whole city. It never got told to stop. Stand in its way on the hour the grid resets and it will try to route you out of existence.": "U22_004",
+"NOVA|Every signal you trace goes back to one lab on the campus. It has a single working terminal.": "U22_005",
+"NOVA|A handover log: \"Dispatcher will learn your patterns.\" That's the whole manual. It adapts. Don't repeat yourself.": "U22_006",
+"NOVA|Every light's red. Every lane's closing. Walk it anyway.": "U22_007",
+"THE LAST DISPATCHER|ROUTE RECALCULATED. YOU ARE THE OBSTRUCTION.": "U22_008",
+"NOVA|It's coming off the grid. Remember: it learns. Switch what you hit it with.": "U22_009",
+"NOVA|The same element works once, then less, then barely. Rotate. Don't let it get used to you.": "U22_010",
+"THE LAST DISPATCHER|ALL ROUTES... COMPLETE. NO PASSENGERS REMAIN.": "U22_011",
+"PLAYER|Then you can go off shift.": "U22_012",
+"THE LAST DISPATCHER|SHIFT... ENDED. THANK YOU... FOR THE DIRECTIONS.": "U22_013",
+"NOVA|Every signal in the hub just went amber. Then dark.": "U22_014",
+"DISPATCHER ODETTE PRUITT|The frequency's quiet. First time in three years. I think I'll go home.": "U22_015",
+"NOVA|Sigrid's been awake for three nights. The radio hasn't been on in any of them.": "U23_001",
+"TECH SIGRID|It's not my brother. Not now. It's worse. It's nobody. Just a hush, on the relay, at three.": "U23_002",
+"PLAYER|What does it want?": "U23_003",
+"TECH SIGRID|To be answered. The nomads say if you whisper back, it comes up to hear you. I don't know. Would you try? I can't.": "U23_004",
+"NOVA|Our footsteps aren't making a sound. The snow's eating them.": "U23_005",
+"NOVA|The relay's hatch. Frost-sealed, and humming very softly, at a frequency we can only feel.": "U23_006",
+"NOVA|Say it low. It doesn't want a shout. It wants a reply.": "U23_007",
+"THE HUSH|...": "U23_009",
+"NOVA|Something's coming up through the ice. It makes no sound at all. Stay close to it, or it swallows your shots.": "U23_010",
+"NOVA|Shots from range vanish into it. Close the distance. Make it fight you, face to face.": "U23_011",
+"THE HUSH|...heard.": "U23_012",
+"PLAYER|I heard you.": "U23_013",
+"THE HUSH|...thank you.": "U23_014",
+"NOVA|The wind just started again. You can hear the snow crunching under our boots.": "U23_015",
+"TECH SIGRID|The relay is quiet at three now. An ordinary kind of quiet. You answered it. It needed someone to.": "U23_016",
 "PRIVATE TEO MARSH|Range day. Try not to show me up too badly, boss.": "D_teo_start_range_1",
 "PRIVATE TEO MARSH|Kovac says I'm still a disgrace on the range. I'm a smaller disgrace now.": "D_teo_start_range_2",
 "PRIVATE DANA KIM|Lanes are hot. Short bursts, call your reloads.": "D_kim_start_range_1",
