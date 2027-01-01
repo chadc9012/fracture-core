@@ -598,3 +598,21 @@ static func _outpost(world: Node3D) -> void:
 			var p: Vector3 = sp[1]
 			holder.position = Vector3(p.x * side, p.y, p.z * side)
 			holder.rotation.y = float(sp[2]) + (PI if side < 0.0 else 0.0)
+
+## the dressing's answers to arena_view (the same calls every realistic map's dressing answers)
+static func has_model(kind: String) -> bool:
+	return COVER_MODELS.has(kind)
+
+static func ledge_material(b: AABB, concrete: Material) -> Material:
+	# the sheds are galvanised cladding (a real scan); the Underground's retaining walls and the parapets cast concrete
+	if b.position.y < 19.0 or b.size.y < 3.0:
+		return concrete
+	return Materials.pbr("corrugated_iron", Color(0.66, 0.64, 0.6), 2.5, 0.6, 0.5) if Materials.has("corrugated_iron") else concrete
+
+static func ramp_material() -> Material:
+	return Materials.pbr("concrete_floor_worn_001", Color(0.85, 0.78, 0.68), 3.0) if Materials.has("concrete_floor_worn_001") else _flat(Color(0.5, 0.46, 0.4))
+
+static func cover_overrides(mats: Dictionary) -> void:
+	# a container in faded desert paint, the rock stacks in sandstone (arena_look loaded here: it preloads this file)
+	mats.container = load("res://scripts/killbox/arena_look.gd").ribbed(Color(0.48, 0.42, 0.32))
+	mats.pillar = sandstone(0.0)

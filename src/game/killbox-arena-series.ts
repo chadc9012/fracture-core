@@ -233,4 +233,94 @@ export const SOLARA_CANYON: KillboxArena = {
   modes: MODES,
 };
 
-export const SERIES = [NEON_SKYLINE, SOLARA_CANYON] as const;
+/* ---------------- Verdant Ruins ---------------- */
+// Eldergrove: an overgrown temple complex on a forest plateau, 104 x 88 m, morning sun slanting through the canopy (the
+// owner's world reference 06: moss and vines on cut stone, a great stone arch, glyph monoliths glowing cyan, waterfalls
+// pouring into a chasm). A shallow stream (half a metre down, wade it anywhere) crosses the map at z 0 and pours off the
+// west edge into the chasm; three lanes:
+//  west   the Forest Trail: old trees, boulders and a fallen log, and the Waterfall Path, a rock shelf 3.5 m up over the
+//         chasm beside the falls, climbed by steps from your spawn
+//  mid    the Ruined Courtyard round the old stone footbridge (zone B): the great arch over its approach, broken columns,
+//         glyph monoliths, low ruin walls
+//  east   your Temple: roofless walls 6 m high, an altar dais, a rampart along its east wall up a stair (zone A inside)
+// Their side is the same turned round the centre.
+const VR_GROUND: ArenaRoof[] = [
+  { id: "glade-n", name: "North Glade", x0: -52, x1: 52, z0: 3, z1: 44, top: 20 },
+  { id: "glade-s", name: "South Glade", x0: -52, x1: 52, z0: -44, z1: -3, top: 20 },
+  { id: "stream", name: "The Stream", x0: -52, x1: 52, z0: -3, z1: 3, top: 19.5 },
+  { id: "footbridge", name: "Old Footbridge", x0: -3, x1: 3, z0: -3, z1: 3, top: 20 },
+];
+const VR_ROOFS_HALF: ArenaRoof[] = [
+  { id: "shelf", name: "Waterfall Path", x0: -52, x1: -43, z0: 10, z1: 28, top: 23.5 },
+  { id: "rampart", name: "Temple Rampart", x0: 28, x1: 32, z0: 14, z1: 32, top: 24 },
+  { id: "altar", name: "Altar Dais", x0: 18, x1: 24, z0: 17, z1: 22, top: 20.5 },
+];
+const VR_WALKS_HALF: ArenaWalk[] = [
+  // the rock steps up to the Waterfall Path from your spawn
+  { id: "shelf-steps", x: -47.5, z: 33, along: "z", length: 10, width: 4, top: 23.5, topB: 20, rails: false },
+  // the stair inside the temple up to the rampart
+  { id: "rampart-stair", x: 24, z: 26.5, along: "x", length: 8, width: 3, top: 20, topB: 24, rails: false },
+];
+const VR_LEDGES_HALF: ArenaWall[] = [
+  // the Temple: roofless walls, doors to the stream, your spawn and the courtyard
+  ...ring(12, 32, 14, 32, 19.5, 26, [{ side: "n", from: 19, to: 23 }, { side: "s", from: 15, to: 18 }, { side: "w", from: 22, to: 26 }]),
+  // the rampart's face over the temple floor, open where its stair arrives
+  { ax: 28, az: 14, bx: 28, bz: 25, base: 19.5, top: 24 }, { ax: 28, az: 28, bx: 28, bz: 32, base: 19.5, top: 24 },
+  // the Waterfall Path's stone face over the trail
+  { ax: -43, az: 10, bx: -43, bz: 28, base: 19.5, top: 23.5 },
+  // broken ruin walls: waist and chest high
+  { ax: -10, az: 8, bx: -4, bz: 8, base: 19.5, top: 21.3 },
+  { ax: 4, az: 16, bx: 4, bz: 22, base: 19.5, top: 22.2 },
+  { ax: -18, az: 26, bx: -12, bz: 26, base: 19.5, top: 21.5 },
+];
+const VR_COVER_HALF: ArenaCover[] = [
+  // the spawn screen: an old wall
+  { id: "spawn-wall", kind: "wall", x: -20, z: 36.5, w: 8, d: 0.8, h: 3 },
+  // the Forest Trail: old trees, boulders, a fallen log
+  { id: "tree-1", kind: "tree", x: -36, z: 16, w: 1.2, d: 1.2, h: 9 },
+  { id: "tree-2", kind: "tree", x: -30, z: 24, w: 1.4, d: 1.4, h: 10 },
+  { id: "tree-3", kind: "tree", x: -22, z: 13, w: 1.1, d: 1.1, h: 8 },
+  { id: "tree-4", kind: "tree", x: -16, z: 20, w: 1.3, d: 1.3, h: 9 },
+  { id: "tree-5", kind: "tree", x: -38, z: 34, w: 1.2, d: 1.2, h: 9 },
+  { id: "tree-6", kind: "tree", x: -8, z: 31, w: 1.1, d: 1.1, h: 8 },
+  { id: "tree-7", kind: "tree", x: 42, z: 9, w: 1.3, d: 1.3, h: 9 },
+  { id: "tree-8", kind: "tree", x: 44, z: 37, w: 1.2, d: 1.2, h: 9 },
+  { id: "tree-9", kind: "tree", x: 6, z: 38, w: 1.1, d: 1.1, h: 8 },
+  { id: "boulder-1", kind: "rock", x: -21, z: 6, w: 2.6, d: 2, h: 1.4 },
+  { id: "boulder-2", kind: "rock", x: 36, z: 6, w: 2.4, d: 2.2, h: 1.3 },
+  { id: "boulder-3", kind: "rock", x: -40, z: 5.5, w: 2.2, d: 1.8, h: 1.2 },
+  { id: "log", kind: "log", x: -29, z: 8.5, w: 6, d: 1, h: 0.9 },
+  // the Ruined Courtyard: the great arch's two piers over the approach, broken columns, the glyph monoliths
+  { id: "arch-w", kind: "arch", x: -6.5, z: 9, w: 2, d: 2, h: 7 },
+  { id: "arch-e", kind: "arch", x: 6.5, z: 9, w: 2, d: 2, h: 7 },
+  { id: "column-w", kind: "pillar", x: -5, z: 4.5, w: 1, d: 1, h: 4 },
+  { id: "column-e", kind: "pillar", x: 5.5, z: 5, w: 1, d: 1, h: 2.4 },
+  { id: "column-n", kind: "pillar", x: -2, z: 15, w: 1, d: 1, h: 3.2 },
+  { id: "glyph-w", kind: "monolith", x: -13, z: 5.5, w: 1.4, d: 1.4, h: 5 },
+  { id: "glyph-e", kind: "monolith", x: 12, z: 12, w: 1.4, d: 1.4, h: 5.5 },
+  // the Temple: rubble by the altar, a fallen block on the rampart
+  { id: "temple-rubble", kind: "rock", x: 15, z: 18, w: 2, d: 1.6, h: 1.1 },
+  { id: "rampart-block", kind: "rock", x: 30, z: 19, w: 1.6, d: 1.4, h: 1 },
+];
+const VR_SHIFTERS_HALF: ArenaShifter[] = [
+  // roots burst up across the ford in the spore storm
+  { id: "roots", x: 7, z: 0, w: 1, d: 5, h: 2.2, phase: "down" },
+];
+
+export const VERDANT_RUINS: KillboxArena = {
+  id: "verdant-ruins", name: "Verdant Ruins", region: "Eldergrove · Ancient Forest Ruins", size: "large",
+  blurb: "An overgrown temple complex on a forest plateau, split by a shallow stream that pours off the edge into a chasm. Fight through the Forest Trail and up the Waterfall Path, across the Ruined Courtyard under the great arch and the glyph monoliths, or hold your Temple and its rampart. In a spore storm sight drops and roots burst up across the ford.",
+  site: { x: 3800, z: 1180 }, base: BASE, look: "verdant-ruins",
+  roofs: [...VR_GROUND, ...roofs(VR_ROOFS_HALF)],
+  walks: walks(VR_WALKS_HALF), cover: cover(VR_COVER_HALF), ledges: walls(VR_LEDGES_HALF), shifters: shifters(VR_SHIFTERS_HALF),
+  spawns: {
+    us: [[-34, 40], [-16, 41], [0, 41], [14, 40], [36, 40], [-46, 41]],
+    them: [[34, -40], [16, -41], [0, -41], [-14, -40], [-36, -40], [46, -41]],
+  },
+  zones: [{ id: "A", dx: 17, dz: 27 }, { id: "B", dx: 0, dz: 0 }, { id: "C", dx: -17, dz: -27 }], objective: [0, 0],
+  killPlane: 10,
+  fracture: { name: "Spore Storm", brief: "The grove exhales: a storm of spores drops sight to a few metres and roots burst up across the ford.", first: 90, every: 150, length: 25, warn: 10, visibility: 0.55 },
+  modes: MODES,
+};
+
+export const SERIES = [NEON_SKYLINE, SOLARA_CANYON, VERDANT_RUINS] as const;
