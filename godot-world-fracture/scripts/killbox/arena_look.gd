@@ -14,6 +14,7 @@ const SCENES := {
 	"neon-yard": { "kind": "city", "ground": Color(0.04, 0.04, 0.06), "sun": Color(0.5, 0.55, 0.9), "sun_e": 0.7, "amb": Color(0.25, 0.2, 0.4), "amb_e": 1.3, "stars": 0.5 },
 	"glass-spire": { "kind": "city", "ground": Color(0.03, 0.04, 0.07), "sun": Color(0.55, 0.65, 0.95), "sun_e": 0.8, "amb": Color(0.2, 0.24, 0.42), "amb_e": 1.3, "stars": 0.9, "far": true },
 	"riverfront": { "kind": "city", "ground": Color(0.02, 0.05, 0.09), "sun": Color(0.5, 0.55, 0.9), "sun_e": 0.7, "amb": Color(0.25, 0.2, 0.4), "amb_e": 1.3, "stars": 0.5, "water": true },
+	"frost-spire": { "kind": "arctic", "dress": "frost", "grade": { "exposure": 0.9, "haze": Color(0.8, 0.86, 0.94), "haze_density": 0.0022, "saturation": 0.86, "contrast": 1.06, "glow": 0.35 }, "day": true, "ground": Color(0.85, 0.88, 0.94), "sun": Color(1.0, 0.86, 0.68), "sun_e": 1.5, "amb": Color(0.5, 0.6, 0.78), "amb_e": 0.5, "stars": 0.0 },
 	"verdant-ruins": { "kind": "forest", "dress": "forest", "grade": { "exposure": 0.95, "haze": Color(0.7, 0.74, 0.72), "haze_density": 0.004, "saturation": 0.9, "contrast": 1.1, "glow": 0.5 }, "day": true, "ground": Color(0.16, 0.19, 0.11), "sun": Color(1.0, 0.9, 0.72), "sun_e": 1.5, "amb": Color(0.46, 0.54, 0.56), "amb_e": 0.45, "stars": 0.0 },
 	"solara-canyon": { "kind": "desert", "canyon": true, "dress": "canyon", "grade": { "exposure": 0.92, "haze": Color(0.78, 0.7, 0.6), "haze_density": 0.0016, "saturation": 0.88, "contrast": 1.08 }, "day": true, "ledge": "ribbed", "ground": Color(0.55, 0.4, 0.27), "sun": Color(1.0, 0.9, 0.74), "sun_e": 1.7, "amb": Color(0.5, 0.56, 0.68), "amb_e": 0.42, "stars": 0.0 },
 	"solara-outpost": { "kind": "desert", "ground": Color(0.78, 0.63, 0.42), "sun": Color(1.0, 0.93, 0.8), "sun_e": 1.25, "amb": Color(0.6, 0.66, 0.78), "amb_e": 0.6, "stars": 0.0 },
@@ -44,6 +45,8 @@ const ORBS := {
 	"solara-canyon": [Vector3(0.5, 0.55, -0.65), Color(3.0, 2.7, 2.0), 0.045, 0.0],
 	# the broken world hanging in the sky over the grove (reference picture 06): a big pale planet, cracked
 	"verdant-ruins": [Vector3(0.15, 0.42, -0.9), Color(0.78, 0.72, 0.68), 0.16, 0.0],
+	# a low winter sun over the peaks
+	"frost-spire": [Vector3(0.6, 0.22, -0.77), Color(3.0, 2.6, 2.0), 0.045, 0.0],
 	"frostveil-ring": [Vector3(-0.35, 0.42, -0.85), Color(0.75, 0.82, 1.0), 0.13, 1.0],
 	"void-rift": [Vector3(0.0, 0.45, -0.9), Color(0.1, 0.02, 0.16), 0.16, 0.0],
 	"foundry": [Vector3(0.5, 0.62, -0.6), Color(3.0, 2.8, 2.3), 0.04, 0.0],

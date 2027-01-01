@@ -323,4 +323,79 @@ export const VERDANT_RUINS: KillboxArena = {
   modes: MODES,
 };
 
-export const SERIES = [NEON_SKYLINE, SOLARA_CANYON, VERDANT_RUINS] as const;
+/* ---------------- Frost Spire ---------------- */
+// Frostveil: an arctic research complex on a snowfield under mountains, 112 x 92 m, a low winter sun. Indoor and outdoor
+// fights on three lanes (the map's card on docs/reference/pvp-arena-series.png):
+//  west   your Research Lab (zone A): a roofed building (its roof is looks only, out of reach), two labs split by a wall,
+//         benches to fight over, doors to the snowfield, your spawn and the flank
+//  mid    the frozen lake (zone B): open ice round a comms mast, drifts, supply crates and barriers
+//  east   the Dish Deck, 4.5 m up with the big satellite dish, a stair from your spawn and steps down to the mid; below it
+//         the Ice Tunnel, a covered corridor along the east edge to the centre line
+// Their side is the same turned round the centre. In a blizzard sight drops to metres and the lab's blast door seals.
+const FS_HALF_ROOFS: ArenaRoof[] = [
+  { id: "dish-deck", name: "Dish Deck", x0: 18, x1: 36, z0: 16, z1: 30, top: 24.5 },
+];
+const FS_WALKS_HALF: ArenaWalk[] = [
+  { id: "deck-stair", x: 32, z: 35, along: "z", length: 10, width: 4, top: 24.5, topB: 20, rails: true },
+  { id: "deck-steps", x: 14, z: 20, along: "x", length: 8, width: 3, top: 20, topB: 24.5, rails: true },
+];
+const FS_LEDGES_HALF: ArenaWall[] = [
+  // the Research Lab: 6 m walls, doors to the mid, your spawn, the flank and the deck side; a wall between its two labs
+  ...ring(-42, -18, 12, 30, 19.5, 26, [{ side: "n", from: -26, to: -22 }, { side: "s", from: -34, to: -30 }, { side: "w", from: 22, to: 25 }, { side: "e", from: 18, to: 22 }]),
+  { ax: -30, az: 12, bx: -30, bz: 19, base: 19.5, top: 26 }, { ax: -30, az: 23, bx: -30, bz: 30, base: 19.5, top: 26 },
+  // the Dish Deck: walled from below, open where its stair and steps arrive, a rail round its top
+  ...ring(18, 36, 16, 30, 19.5, 24.5, [{ side: "s", from: 30, to: 34 }, { side: "w", from: 18.5, to: 21.5 }]),
+  { ax: 18, az: 16, bx: 36, bz: 16, base: 24.4, top: 25.6 },
+  // the Ice Tunnel along the east edge
+  { ax: 44, az: 2, bx: 44, bz: 30, base: 19.5, top: 24 }, { ax: 50, az: 2, bx: 50, bz: 30, base: 19.5, top: 24 },
+];
+const FS_COVER_HALF: ArenaCover[] = [
+  // your spawn
+  { id: "spawn-container", kind: "container", x: -6, z: 37, w: 6, d: 2.4, h: 2.6 },
+  { id: "spawn-barrier", kind: "barrier", x: 20, z: 40.5, w: 4, d: 1, h: 1.2 },
+  // the Research Lab: benches in both labs, crates outside its north door
+  { id: "bench-w1", kind: "console", x: -37, z: 16, w: 3, d: 1, h: 1.1 },
+  { id: "bench-w2", kind: "console", x: -37, z: 26, w: 3, d: 1, h: 1.1 },
+  { id: "bench-e1", kind: "console", x: -24.5, z: 27, w: 3, d: 1, h: 1.1 },
+  { id: "bench-e2", kind: "console", x: -21.5, z: 15.5, w: 1, d: 3, h: 1.1 },
+  { id: "lab-crates", kind: "crate", x: -28, z: 8, w: 1.6, d: 1.6, h: 1.2 },
+  // the frozen lake: the comms mast, drifts, supply crates, barriers, a fuel tank
+  { id: "mast", kind: "pillar", x: 0, z: 16, w: 1.2, d: 1.2, h: 7 },
+  { id: "lake-crates", kind: "crate", x: -8, z: 8, w: 1.6, d: 1.6, h: 1.2 },
+  { id: "mid-crates", kind: "crate", x: 9, z: 12, w: 2, d: 2, h: 1.3 },
+  { id: "drift-w", kind: "rock", x: -15, z: 4, w: 3, d: 2, h: 1.3 },
+  { id: "lake-barrier", kind: "barrier", x: 3, z: 5, w: 3, d: 1, h: 1.2 },
+  { id: "fuel-tank", kind: "tank", x: 15, z: 6, w: 3, d: 3, h: 3 },
+  // the Dish Deck: the dish on its pedestal, a console
+  { id: "dish", kind: "dish", x: 31, z: 25, w: 3, d: 3, h: 3 },
+  { id: "deck-console", kind: "console", x: 22, z: 19, w: 2, d: 1, h: 1.1 },
+  // the Ice Tunnel: crates down its length
+  { id: "tunnel-crate-s", kind: "crate", x: 47, z: 11, w: 1.4, d: 1.4, h: 1.2 },
+  { id: "tunnel-crate-n", kind: "crate", x: 47, z: 23, w: 1.4, d: 1.4, h: 1.2 },
+  // the flanks
+  { id: "east-container", kind: "container", x: 46, z: 36, w: 2.4, d: 6, h: 2.6 },
+  { id: "west-drift", kind: "rock", x: -50, z: 12, w: 2.6, d: 2.2, h: 1.4 },
+  { id: "west-crates", kind: "crate", x: -48, z: 36, w: 2, d: 2, h: 1.3 },
+];
+const FS_SHIFTERS_HALF: ArenaShifter[] = [
+  // the lab's blast door seals in a blizzard
+  { id: "lab-blast-door", x: -18, z: 20, w: 0.6, d: 4, h: 3, phase: "down" },
+];
+
+export const FROST_SPIRE: KillboxArena = {
+  id: "frost-spire", name: "Frost Spire", region: "Frostveil · Arctic Research Complex", size: "large",
+  blurb: "An arctic research complex on a snowfield under the mountains. Fight room to room through the Research Lab, across the open frozen lake round the comms mast, up on the Dish Deck under the great satellite dish, or down the covered Ice Tunnel on the flank. In a blizzard sight drops to metres and the lab's blast door seals.",
+  site: { x: 4100, z: 1180 }, base: BASE, look: "frost-spire",
+  roofs: [{ id: "snowfield", name: "Snowfield", x0: -56, x1: 56, z0: -46, z1: 46, top: 20 }, ...roofs(FS_HALF_ROOFS)],
+  walks: walks(FS_WALKS_HALF), cover: cover(FS_COVER_HALF), ledges: walls(FS_LEDGES_HALF), shifters: shifters(FS_SHIFTERS_HALF),
+  spawns: {
+    us: [[-36, 42], [-18, 42], [0, 42], [14, 43], [38, 42], [-50, 41]],
+    them: [[36, -42], [18, -42], [0, -42], [-14, -43], [-38, -42], [50, -41]],
+  },
+  zones: [{ id: "A", dx: -24, dz: 21 }, { id: "B", dx: 0, dz: 0 }, { id: "C", dx: 24, dz: -21 }], objective: [0, 0],
+  killPlane: 10,
+  fracture: { name: "Blizzard", brief: "A blizzard comes down off the peaks: sight drops to a few metres and the lab's blast door seals.", first: 90, every: 150, length: 25, warn: 10, visibility: 0.4 },
+  modes: MODES,
+};
+
+export const SERIES = [NEON_SKYLINE, SOLARA_CANYON, VERDANT_RUINS, FROST_SPIRE] as const;
