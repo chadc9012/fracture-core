@@ -100890,6 +100890,398 @@
 ""
 ]
 },
+"U19_001": {
+"speaker": "NOVA",
+"text": "Arlo's crew have stopped trusting the wind. You can hear it in how quietly they work.",
+"dur": 4.91,
+"variants": [
+""
+]
+},
+"U19_002": {
+"speaker": "FOREMAN TESS ARLO",
+"text": "Nine turned backwards once. You fixed it. Now all of them do it, at dusk, together. That isn't a fault. That's something leaning on them.",
+"dur": 13.3,
+"variants": [
+""
+]
+},
+"U19_003": {
+"speaker": "PLAYER",
+"text": "Something?",
+"dur": 1.07,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"U19_004": {
+"speaker": "FOREMAN TESS ARLO",
+"text": "The old abbey calls it the Regent. Stop every blade, they say, and it has to come down and ask why. Nobody's ever been fool enough to try.",
+"dur": 13.62,
+"variants": [
+""
+]
+},
+"U19_005": {
+"speaker": "NOVA",
+"text": "The library burned once. What survived is the page about the weather.",
+"dur": 4.42,
+"variants": [
+""
+]
+},
+"U19_006": {
+"speaker": "NOVA",
+"text": "\"Bleed its wind and it will take a body. Meet it where it stands. It cannot turn the blade of a man it can see.\" Close the distance, then. Shots from range won't reach it.",
+"dur": 10.31,
+"variants": [
+""
+]
+},
+"U19_007": {
+"speaker": "NOVA",
+"text": "Nine brakes, one after another, and the ridge goes silent. Nothing has ever been this quiet up here.",
+"dur": 6.08,
+"variants": [
+""
+]
+},
+"U19_008": {
+"speaker": "PLAYER",
+"text": "It'll feel that.",
+"dur": 1.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"U19_009": {
+"speaker": "THE GALE REGENT",
+"text": "Who stopped my breath?",
+"dur": 2.01,
+"variants": [
+""
+]
+},
+"U19_010": {
+"speaker": "NOVA",
+"text": "It's coming. Down the ridge, wrapped in its own wind.",
+"dur": 3.05,
+"variants": [
+""
+]
+},
+"U19_011": {
+"speaker": "NOVA",
+"text": "Don't shoot from range. The wind takes it. Get inside its reach and stay there.",
+"dur": 4.7,
+"variants": [
+""
+]
+},
+"U19_012": {
+"speaker": "THE GALE REGENT",
+"text": "I was... only the weather. I was only ever... asked to blow.",
+"dur": 4.13,
+"variants": [
+""
+]
+},
+"U19_013": {
+"speaker": "PLAYER",
+"text": "Then blow. Just not on them.",
+"dur": 2.1,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"U19_014": {
+"speaker": "THE GALE REGENT",
+"text": "Then I will be... a breeze.",
+"dur": 2.34,
+"variants": [
+""
+]
+},
+"U19_015": {
+"speaker": "NOVA",
+"text": "The clouds are parting. You can see the whole sea from here.",
+"dur": 3.31,
+"variants": [
+""
+]
+},
+"U19_016": {
+"speaker": "FOREMAN TESS ARLO",
+"text": "Operator, every blade just started turning the right way. All nine. You did that. Take whatever it left.",
+"dur": 10.03,
+"variants": [
+""
+]
+},
+"U20_001": {
+"speaker": "NOVA",
+"text": "Vosk has a chart pinned to the wall of the dome. It is a drawing of a loom.",
+"dur": 4.65,
+"variants": [
+""
+]
+},
+"U20_002": {
+"speaker": "ASTRONOMER ELIAS VOSK",
+"text": "Eleven winters, I logged the same shape. Tonight, it wove a lens. The one we had stolen. Returned, cleaned, polished.",
+"dur": 6.54,
+"variants": [
+""
+]
+},
+"U20_003": {
+"speaker": "PLAYER",
+"text": "Who returned it?",
+"dur": 1.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"U20_004": {
+"speaker": "ASTRONOMER ELIAS VOSK",
+"text": "It isn't who. It's what. The old herders call it the Weaver. Stand on Skywatch Hill and listen. It answers to people who listen.",
+"dur": 7.18,
+"variants": [
+""
+]
+},
+"U20_005": {
+"speaker": "NOVA",
+"text": "A hundred metres up and the wind has stopped. So has everything else.",
+"dur": 4.06,
+"variants": [
+""
+]
+},
+"U20_006": {
+"speaker": "NOVA",
+"text": "The grass is braided. Every blade. Someone has been up here for a very long time, weaving.",
+"dur": 5.55,
+"variants": [
+""
+]
+},
+"U20_007": {
+"speaker": "NOVA",
+"text": "Stand still and don't answer with a weapon. It's deciding whether you are a thread or a hand.",
+"dur": 5.64,
+"variants": [
+""
+]
+},
+"U20_008": {
+"speaker": "THE LIGHTWEAVER",
+"text": "A listener. How rare. Let me finish your colour.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"U20_009": {
+"speaker": "NOVA",
+"text": "It's coming down the light. The halo's forming. Watch the halo.",
+"dur": 3.86,
+"variants": [
+""
+]
+},
+"U20_010": {
+"speaker": "NOVA",
+"text": "Whatever element its halo burns, that's the only one that lands. Answer the halo, or your shots slide off the light.",
+"dur": 7.45,
+"variants": [
+""
+]
+},
+"U20_011": {
+"speaker": "THE LIGHTWEAVER",
+"text": "Unfinished. It was always meant... to stay unfinished.",
+"dur": 4.03,
+"variants": [
+""
+]
+},
+"U20_012": {
+"speaker": "PLAYER",
+"text": "Some things are.",
+"dur": 1.43,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"U20_013": {
+"speaker": "THE LIGHTWEAVER",
+"text": "Then take a thread. Wear it. The sky will remember you.",
+"dur": 3.65,
+"variants": [
+""
+]
+},
+"U20_014": {
+"speaker": "NOVA",
+"text": "The aurora is back to normal. Loose, green, and a little bit wild.",
+"dur": 4.33,
+"variants": [
+""
+]
+},
+"U20_015": {
+"speaker": "ASTRONOMER ELIAS VOSK",
+"text": "The loom is gone from the chart. In its place: a perfectly ordinary aurora. Thank you, Operator. I'll miss logging it.",
+"dur": 6.53,
+"variants": [
+""
+]
+},
+"U21_001": {
+"speaker": "NOVA",
+"text": "Maren keeps the Vault door. Today she hasn't slept.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"U21_002": {
+"speaker": "MAREN",
+"text": "Three knocks, a pause, three knocks. From inside. Twenty years I've kept that door shut and it's never once knocked back.",
+"dur": 7.11,
+"variants": [
+""
+]
+},
+"U21_003": {
+"speaker": "PLAYER",
+"text": "What's in there?",
+"dur": 1.35,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"U21_004": {
+"speaker": "MAREN",
+"text": "A Warden. The oldest record says so. It was placed to guard a promise, and no one told it the promise ended. If the door opens all the way, it'll think the whole reef is trespass.",
+"dur": 10.14,
+"variants": [
+""
+]
+},
+"U21_005": {
+"speaker": "NOVA",
+"text": "A deep note, repeating. The stone was tuned to it, long ago.",
+"dur": 3.69,
+"variants": [
+""
+]
+},
+"U21_006": {
+"speaker": "NOVA",
+"text": "A carving: a seated figure, its hand on a door. Beneath it, a promise, worn almost smooth. \"Until I am released.\"",
+"dur": 7.32,
+"variants": [
+""
+]
+},
+"U21_007": {
+"speaker": "NOVA",
+"text": "The door only opens all the way on the one day it is allowed. Today. The lock's waiting.",
+"dur": 5.59,
+"variants": [
+""
+]
+},
+"U21_008": {
+"speaker": "PLAYER",
+"text": "Then let it see who's here.",
+"dur": 1.82,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"U21_009": {
+"speaker": "THE VAULT WARDEN",
+"text": "THE DOOR WAS SHUT FOR A REASON.",
+"dur": 2.09,
+"variants": [
+""
+]
+},
+"U21_010": {
+"speaker": "NOVA",
+"text": "It's coming out. Everything on the reef just went quiet.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"U21_011": {
+"speaker": "NOVA",
+"text": "When the seals down its spine glow white and the hum stops, it's open. That's the window.",
+"dur": 5.25,
+"variants": [
+""
+]
+},
+"U21_012": {
+"speaker": "THE VAULT WARDEN",
+"text": "PROMISE... KEPT. RELEASE... REQUESTED.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"U21_013": {
+"speaker": "PLAYER",
+"text": "Released. You did your duty.",
+"dur": 2.07,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"U21_014": {
+"speaker": "THE VAULT WARDEN",
+"text": "THEN I MAY... REST.",
+"dur": 1.84,
+"variants": [
+""
+]
+},
+"U21_015": {
+"speaker": "NOVA",
+"text": "The hum is gone. Listen. The reef is just the sea again.",
+"dur": 3.8,
+"variants": [
+""
+]
+},
+"U21_016": {
+"speaker": "MAREN",
+"text": "It knocked once more, and then nothing. Thank you. I think it's the first time it was ever thanked.",
+"dur": 5.47,
+"variants": [
+""
+]
+},
 "D_teo_start_range_1": {
 "speaker": "PRIVATE TEO MARSH",
 "text": "Range day. Try not to show me up too badly, boss.",
@@ -136634,6 +137026,52 @@
 "THE IRON BEHEMOTH|ACKNOWLEDGED.": "U18_015",
 "NOVA|It shut itself off. It accepted the order.": "U18_016",
 "MARSHAL DRAEV|Operator, my lookouts say the complex went quiet. You did it. Bring back some of that alloy, would you. We've earned it.": "U18_017",
+"NOVA|Arlo's crew have stopped trusting the wind. You can hear it in how quietly they work.": "U19_001",
+"FOREMAN TESS ARLO|Nine turned backwards once. You fixed it. Now all of them do it, at dusk, together. That isn't a fault. That's something leaning on them.": "U19_002",
+"FOREMAN TESS ARLO|The old abbey calls it the Regent. Stop every blade, they say, and it has to come down and ask why. Nobody's ever been fool enough to try.": "U19_004",
+"NOVA|The library burned once. What survived is the page about the weather.": "U19_005",
+"NOVA|\"Bleed its wind and it will take a body. Meet it where it stands. It cannot turn the blade of a man it can see.\" Close the distance, then. Shots from range won't reach it.": "U19_006",
+"NOVA|Nine brakes, one after another, and the ridge goes silent. Nothing has ever been this quiet up here.": "U19_007",
+"PLAYER|It'll feel that.": "U19_008",
+"THE GALE REGENT|Who stopped my breath?": "U19_009",
+"NOVA|It's coming. Down the ridge, wrapped in its own wind.": "U19_010",
+"NOVA|Don't shoot from range. The wind takes it. Get inside its reach and stay there.": "U19_011",
+"THE GALE REGENT|I was... only the weather. I was only ever... asked to blow.": "U19_012",
+"PLAYER|Then blow. Just not on them.": "U19_013",
+"THE GALE REGENT|Then I will be... a breeze.": "U19_014",
+"NOVA|The clouds are parting. You can see the whole sea from here.": "U19_015",
+"FOREMAN TESS ARLO|Operator, every blade just started turning the right way. All nine. You did that. Take whatever it left.": "U19_016",
+"NOVA|Vosk has a chart pinned to the wall of the dome. It is a drawing of a loom.": "U20_001",
+"ASTRONOMER ELIAS VOSK|Eleven winters, I logged the same shape. Tonight, it wove a lens. The one we had stolen. Returned, cleaned, polished.": "U20_002",
+"PLAYER|Who returned it?": "U20_003",
+"ASTRONOMER ELIAS VOSK|It isn't who. It's what. The old herders call it the Weaver. Stand on Skywatch Hill and listen. It answers to people who listen.": "U20_004",
+"NOVA|A hundred metres up and the wind has stopped. So has everything else.": "U20_005",
+"NOVA|The grass is braided. Every blade. Someone has been up here for a very long time, weaving.": "U20_006",
+"NOVA|Stand still and don't answer with a weapon. It's deciding whether you are a thread or a hand.": "U20_007",
+"THE LIGHTWEAVER|A listener. How rare. Let me finish your colour.": "U20_008",
+"NOVA|It's coming down the light. The halo's forming. Watch the halo.": "U20_009",
+"NOVA|Whatever element its halo burns, that's the only one that lands. Answer the halo, or your shots slide off the light.": "U20_010",
+"THE LIGHTWEAVER|Unfinished. It was always meant... to stay unfinished.": "U20_011",
+"PLAYER|Some things are.": "U20_012",
+"THE LIGHTWEAVER|Then take a thread. Wear it. The sky will remember you.": "U20_013",
+"NOVA|The aurora is back to normal. Loose, green, and a little bit wild.": "U20_014",
+"ASTRONOMER ELIAS VOSK|The loom is gone from the chart. In its place: a perfectly ordinary aurora. Thank you, Operator. I'll miss logging it.": "U20_015",
+"NOVA|Maren keeps the Vault door. Today she hasn't slept.": "U21_001",
+"MAREN|Three knocks, a pause, three knocks. From inside. Twenty years I've kept that door shut and it's never once knocked back.": "U21_002",
+"PLAYER|What's in there?": "U21_003",
+"MAREN|A Warden. The oldest record says so. It was placed to guard a promise, and no one told it the promise ended. If the door opens all the way, it'll think the whole reef is trespass.": "U21_004",
+"NOVA|A deep note, repeating. The stone was tuned to it, long ago.": "U21_005",
+"NOVA|A carving: a seated figure, its hand on a door. Beneath it, a promise, worn almost smooth. \"Until I am released.\"": "U21_006",
+"NOVA|The door only opens all the way on the one day it is allowed. Today. The lock's waiting.": "U21_007",
+"PLAYER|Then let it see who's here.": "U21_008",
+"THE VAULT WARDEN|THE DOOR WAS SHUT FOR A REASON.": "U21_009",
+"NOVA|It's coming out. Everything on the reef just went quiet.": "U21_010",
+"NOVA|When the seals down its spine glow white and the hum stops, it's open. That's the window.": "U21_011",
+"THE VAULT WARDEN|PROMISE... KEPT. RELEASE... REQUESTED.": "U21_012",
+"PLAYER|Released. You did your duty.": "U21_013",
+"THE VAULT WARDEN|THEN I MAY... REST.": "U21_014",
+"NOVA|The hum is gone. Listen. The reef is just the sea again.": "U21_015",
+"MAREN|It knocked once more, and then nothing. Thank you. I think it's the first time it was ever thanked.": "U21_016",
 "PRIVATE TEO MARSH|Range day. Try not to show me up too badly, boss.": "D_teo_start_range_1",
 "PRIVATE TEO MARSH|Kovac says I'm still a disgrace on the range. I'm a smaller disgrace now.": "D_teo_start_range_2",
 "PRIVATE DANA KIM|Lanes are hot. Short bursts, call your reloads.": "D_kim_start_range_1",

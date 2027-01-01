@@ -818,4 +818,122 @@ ENCOUNTERS = [
          + L(N, "It shut itself off. It accepted the order.")
          + L("MARSHAL DRAEV", "Operator, my lookouts say the complex went quiet. You did it. Bring back some of that alloy, would you. We've earned it.")},
      ]},
+
+    # ------------------------------------------------------------------------------------------------ 19-21 (Jan 1: owner "unique encounters first" - the three maps that had none)
+    {"id": "gale-regent", "mission": "U19", "name": "Tempest: The Gale Regent", "boss_name": "The Gale Regent",
+     "region": "Skyhaven", "world": "skyhaven", "gimmick": "closing", "hull": "gale-regent", "after": "34",
+     "nex": 1400, "xp": 850, "drop": "relicFragment", "lair": "sk-wind",
+     "taunt": "Every wind that ever blew bows to me.",
+     "tell": "The turbines stop dead, then every blade leans the same way, toward it, a heartbeat before the gale lands.",
+     "briefing": "The storm the Gale Turbines were built to bleed, grown a body and a crown. From range the wind turns every shot aside; close the distance and it has to stand and fight.",
+     "trigger": "Stop all nine turbines and the storm has nowhere to go. It comes down out of the cloud to find what took its wind.",
+     "clues": [
+        {"id": "site", "route": "site", "text": "At the foot of Turbine Nine the grass lies flat in a ring, pointing at the tower, though the air is dead still."},
+        {"id": "blades", "route": "world", "poi": "sk-wind", "text": "Every turbine blade on the ridge is turning the same way, against the wind, slowly, like a congregation bowing."},
+        {"id": "story", "route": "story", "after": "34", "text": "The Beginning Beneath the Beginning: the summit abbey's records speak of a Regent who is \"the weather's first word.\""},
+        {"id": "gale", "route": "combat", "world": "skyhaven", "element": "ARC", "text": "An Arc kill above the cloud line makes the whole sky answer with thunder, exactly once."},
+     ],
+     "chapters": [
+        {"id": "U19A", "title": "Nine Blades Against the Wind", "location": "EXT. THE GALE TURBINES — THE FOOT OF NINE", "kind": "talk", "who": "FOREMAN TESS ARLO", "start": "sk-wind",
+         "label": "Ask Foreman Arlo about the turbines",
+         "open": L(N, "Arlo's crew have stopped trusting the wind. You can hear it in how quietly they work."),
+         "close": L("FOREMAN TESS ARLO", "Nine turned backwards once. You fixed it. Now all of them do it, at dusk, together. That isn't a fault. That's something leaning on them.")
+         + L(O, "Something?")
+         + L("FOREMAN TESS ARLO", "The old abbey calls it the Regent. Stop every blade, they say, and it has to come down and ask why. Nobody's ever been fool enough to try.")},
+        {"id": "U19B", "title": "The Abbey Record", "location": "EXT. CLOUDREACH ABBEY — THE LIBRARY", "kind": "reach", "start": "sk-abbey",
+         "label": "Read the abbey's record of the Regent",
+         "open": L(N, "The library burned once. What survived is the page about the weather."),
+         "close": L(N, "\"Bleed its wind and it will take a body. Meet it where it stands. It cannot turn the blade of a man it can see.\" Close the distance, then. Shots from range won't reach it.")},
+        {"id": "U19C", "title": "Still the Blades", "location": "EXT. THE GALE TURBINES — THE CONTROL HUT", "kind": "hack", "start": "sk-wind",
+         "label": "Brake all nine turbines",
+         "open": L(N, "Nine brakes, one after another, and the ridge goes silent. Nothing has ever been this quiet up here.")
+         + L(O, "It'll feel that."),
+         "close": L("THE GALE REGENT", "Who stopped my breath?")
+         + L(N, "It's coming. Down the ridge, wrapped in its own wind.")},
+        {"id": "U19D", "title": "Tempest", "location": "EXT. THE GALE TURBINES — THE RIDGE", "kind": "boss", "boss": "gale-regent",
+         "label": "Defeat the Gale Regent",
+         "open": L(N, "Don't shoot from range. The wind takes it. Get inside its reach and stay there."),
+         "close": L("THE GALE REGENT", "I was... only the weather. I was only ever... asked to blow.")
+         + L(O, "Then blow. Just not on them.")
+         + L("THE GALE REGENT", "Then I will be... a breeze.")
+         + L(N, "The clouds are parting. You can see the whole sea from here.")
+         + L("FOREMAN TESS ARLO", "Operator, every blade just started turning the right way. All nine. You did that. Take whatever it left.")},
+     ]},
+    {"id": "lightweaver", "mission": "U20", "name": "Aurora: The Lightweaver", "boss_name": "The Lightweaver",
+     "region": "Aurora Gate", "world": "aurora-gate", "gimmick": "attune", "hull": "lightweaver", "after": "58",
+     "nex": 1350, "xp": 820, "drop": "cryoCrystal", "lair": "ag-hill",
+     "taunt": "Hold still. I am almost finished with your colour.",
+     "tell": "The ribbons of aurora across the sky pull tight into a single halo, a heartbeat before it strikes.",
+     "briefing": "A woven mind that spins the aurora into threads. Only the element of its halo lands cleanly; anything else slides off the light. Read the halo and answer in kind.",
+     "trigger": "Stand on Skywatch Hill when the sky is quiet and speak the sky's name back to it. The Lightweaver only steps down for someone who has been listening.",
+     "clues": [
+        {"id": "site", "route": "site", "text": "On Skywatch Hill the grass is woven: every blade braided with its neighbour, as if by patient hands."},
+        {"id": "threads", "route": "world", "poi": "ag-lake", "text": "On a windless night the aurora over Lake Lumen hangs in the shape of a loom."},
+        {"id": "story", "route": "story", "after": "58", "text": "The First Respondent: the observatory's old logs record a shape in the aurora that answered a message before it was sent."},
+        {"id": "weave", "route": "combat", "world": "aurora-gate", "element": "", "chance": 0.25, "text": "After a fight in the valley, a single thread of green light is tied around your wrist. It fades by morning."},
+     ],
+     "chapters": [
+        {"id": "U20A", "title": "A Shape in the Aurora", "location": "INT. AURORA OBSERVATORY — THE DOME", "kind": "talk", "who": "ASTRONOMER ELIAS VOSK", "start": "ag-observatory",
+         "label": "Ask Astronomer Vosk about the loom in the sky",
+         "open": L(N, "Vosk has a chart pinned to the wall of the dome. It is a drawing of a loom."),
+         "close": L("ASTRONOMER ELIAS VOSK", "Eleven winters, I logged the same shape. Tonight, it wove a lens. The one we had stolen. Returned, cleaned, polished.")
+         + L(O, "Who returned it?")
+         + L("ASTRONOMER ELIAS VOSK", "It isn't who. It's what. The old herders call it the Weaver. Stand on Skywatch Hill and listen. It answers to people who listen.")},
+        {"id": "U20B", "title": "Skywatch at Dusk", "location": "EXT. SKYWATCH HILL", "kind": "reach", "start": "ag-hill",
+         "label": "Climb Skywatch Hill at dusk",
+         "open": L(N, "A hundred metres up and the wind has stopped. So has everything else."),
+         "close": L(N, "The grass is braided. Every blade. Someone has been up here for a very long time, weaving.")},
+        {"id": "U20C", "title": "Speak the Sky's Name", "location": "EXT. SKYWATCH HILL — THE SUMMIT", "kind": "survive", "amount": 30, "start": "ag-hill",
+         "label": "Hold the summit while the sky listens",
+         "open": L(N, "Stand still and don't answer with a weapon. It's deciding whether you are a thread or a hand."),
+         "close": L("THE LIGHTWEAVER", "A listener. How rare. Let me finish your colour.")
+         + L(N, "It's coming down the light. The halo's forming. Watch the halo.")},
+        {"id": "U20D", "title": "Aurora", "location": "EXT. SKYWATCH HILL", "kind": "boss", "boss": "lightweaver",
+         "label": "Defeat the Lightweaver",
+         "open": L(N, "Whatever element its halo burns, that's the only one that lands. Answer the halo, or your shots slide off the light."),
+         "close": L("THE LIGHTWEAVER", "Unfinished. It was always meant... to stay unfinished.")
+         + L(O, "Some things are.")
+         + L("THE LIGHTWEAVER", "Then take a thread. Wear it. The sky will remember you.")
+         + L(N, "The aurora is back to normal. Loose, green, and a little bit wild.")
+         + L("ASTRONOMER ELIAS VOSK", "The loom is gone from the chart. In its place: a perfectly ordinary aurora. Thank you, Operator. I'll miss logging it.")},
+     ]},
+    {"id": "vault-warden", "mission": "U21", "name": "Vault: The Vault Warden", "boss_name": "The Vault Warden",
+     "region": "Shattered Reefs", "world": "shattered-reefs", "gimmick": "poise", "hull": "vault-warden", "after": "48",
+     "nex": 1500, "xp": 900, "drop": "ruinStone", "lair": "sr-vault",
+     "taunt": "The door was shut for a reason.",
+     "tell": "The seals down its spine crack white and the reef hums before each blow, and for a moment it is open.",
+     "briefing": "The thing the Ancient Vault's door was built to keep in, or to keep out. Its plating barely registers damage until the seals open and the hum fades. Strike in the opening.",
+     "trigger": "On the one day a year the Vault door unlocks itself, open it all the way. Whatever guards the inside treats the whole reef as trespass.",
+     "clues": [
+        {"id": "site", "route": "site", "text": "Before the Ancient Vault's door, the stone is worn into two shallow hollows. Something has stood sentry in the same place for a very long time."},
+        {"id": "hum", "route": "world", "poi": "sr-ruins", "text": "The Echo Ruins repeat one sound every night at the same minute: a single deep note, like a door closing."},
+        {"id": "story", "route": "story", "after": "48", "text": "The Voice Behind the Signal: the reef's first archive names a Warden who was placed at the Vault to keep a promise."},
+        {"id": "seal", "route": "combat", "world": "shattered-reefs", "element": "KINETIC", "text": "A Kinetic kill near the Vault makes the door answer with a knock. Three taps. Then a pause."},
+     ],
+     "chapters": [
+        {"id": "U21A", "title": "Three Taps", "location": "EXT. THE ANCIENT VAULT — THE ENTRANCE", "kind": "talk", "who": "MAREN", "start": "sr-vault",
+         "label": "Ask Maren about the knocking",
+         "open": L(N, "Maren keeps the Vault door. Today she hasn't slept."),
+         "close": L("MAREN", "Three knocks, a pause, three knocks. From inside. Twenty years I've kept that door shut and it's never once knocked back.")
+         + L(O, "What's in there?")
+         + L("MAREN", "A Warden. The oldest record says so. It was placed to guard a promise, and no one told it the promise ended. If the door opens all the way, it'll think the whole reef is trespass.")},
+        {"id": "U21B", "title": "The Promise in the Ruins", "location": "EXT. ECHO RUINS — THE LOWER COURT", "kind": "reach", "start": "sr-ruins",
+         "label": "Follow the Ruins' single note",
+         "open": L(N, "A deep note, repeating. The stone was tuned to it, long ago."),
+         "close": L(N, "A carving: a seated figure, its hand on a door. Beneath it, a promise, worn almost smooth. \"Until I am released.\"")},
+        {"id": "U21C", "title": "Open It All the Way", "location": "EXT. THE ANCIENT VAULT — THE DOOR", "kind": "hack", "start": "sr-vault",
+         "label": "Open the Vault door fully",
+         "open": L(N, "The door only opens all the way on the one day it is allowed. Today. The lock's waiting.")
+         + L(O, "Then let it see who's here."),
+         "close": L("THE VAULT WARDEN", "THE DOOR WAS SHUT FOR A REASON.")
+         + L(N, "It's coming out. Everything on the reef just went quiet.")},
+        {"id": "U21D", "title": "The Warden", "location": "EXT. THE ANCIENT VAULT", "kind": "boss", "boss": "vault-warden",
+         "label": "Defeat the Vault Warden",
+         "open": L(N, "When the seals down its spine glow white and the hum stops, it's open. That's the window."),
+         "close": L("THE VAULT WARDEN", "PROMISE... KEPT. RELEASE... REQUESTED.")
+         + L(O, "Released. You did your duty.")
+         + L("THE VAULT WARDEN", "THEN I MAY... REST.")
+         + L(N, "The hum is gone. Listen. The reef is just the sea again.")
+         + L("MAREN", "It knocked once more, and then nothing. Thank you. I think it's the first time it was ever thanked.")},
+     ]},
 ]

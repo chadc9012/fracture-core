@@ -106,6 +106,9 @@ const FAMILIES: Record<ArmorFamily, { slots: [string, string, string, string, st
     ["clockwork-saint", "Clockwork Saint", "#b8f0ff", "Frost-rimed gears that tick a breath behind the world.", "CRYO", ["Stopped Clock", { abilityRecharge: 0.1 }], ["Borrowed Hour", { abilityRecharge: 0.1, regen: 1 }], ["unique-encounter"], null, "reality"],
     ["eternal-huntress", "Eternal Huntress", "#3a6a4a", "The Mistwood huntress's cloak and bone-light armour. It never rustles.", "BIO", ["Mistwalk", { moveSpeed: 0.07 }], ["The Long Hunt", { weaponDamage: 0.1, moveSpeed: 0.04 }], ["unique-encounter"], null, "ranger"],
     ["iron-behemoth", "Iron Behemoth", "#5a6068", "War-machine plate torn off the Behemoth, still scorched.", "KINETIC", ["Armour Plating", { resist: 0.1 }], ["Warzone", { resist: 0.08, weaponDamage: 0.08 }], ["unique-encounter"], null, "heavy"],
+    ["gale-regent", "Gale Regent", "#9fd6ff", "Cloud-silk and storm-iron from the Regent's crown. The hem never stops moving.", "ARC", ["Tailwind", { moveSpeed: 0.07 }], ["Eye of the Storm", { moveSpeed: 0.05, abilityRecharge: 0.08 }], ["unique-encounter"], null, "reality"],
+    ["lightweaver", "Lightweaver", "#7dffb8", "Woven aurora, fine as thread and warm as breath. It shifts colour when you turn.", "CRYO", ["Warp and Weft", { abilityRecharge: 0.08 }], ["Finished Colour", { abilityRecharge: 0.08, weaponDamage: 0.07 }], ["unique-encounter"], null, "reality"],
+    ["vault-warden", "Vault Warden", "#6f8a8e", "Reef-stone plate from the Warden's post. Weathered, patient, and very hard to move.", "KINETIC", ["Sentry", { resist: 0.1 }], ["Promise Kept", { resist: 0.08, regen: 0.8 }], ["unique-encounter"], null, "heavy"],
   ] },
   // the story's own armour (owner, Dec 25: "make everything fit with the main storyline"): one set for each chapter of the
   // Fracture Descent, handed over whole when the chapter's last mission is done (godot story_rewards.gd). Never sold.

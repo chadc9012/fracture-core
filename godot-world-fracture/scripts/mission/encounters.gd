@@ -30,7 +30,7 @@ const ENCOUNTER_SET := {
 	"vyrak": "dragonite", "hollow-colossus": "colossus-ruin", "exiled-architect": "exiled-architect",
 	"verdant-sovereign": "sovereign-grove", "black-market-phantom": "phantom-broker", "king-beneath": "undercity-king",
 	"clockwork-saint": "clockwork-saint", "abyssal-leviathan": "abyssal-warden", "eternal-huntress": "eternal-huntress",
-	"iron-behemoth": "iron-behemoth",
+	"iron-behemoth": "iron-behemoth", "gale-regent": "gale-regent", "lightweaver": "lightweaver", "vault-warden": "vault-warden",
 }
 
 static var _data: Dictionary = {}
