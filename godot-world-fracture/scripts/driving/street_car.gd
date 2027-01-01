@@ -60,6 +60,8 @@ func _init(car: Node3D, vehicle_id: String, perf: Dictionary) -> void:
 	node = car
 	id = vehicle_id
 	profile = perf
+	# it can be damaged: dents, glass, tyres, fire (driving/vehicle_damage.gd; owner Jan 1)
+	car.add_to_group("damageable_vehicles")
 
 func yaw() -> float:
 	return node.rotation.y
@@ -133,6 +135,19 @@ func step(dt: float, throttle: float, steer: float, brake: float, boost := false
 			prof.max_speed = float(profile.get("max_speed", 30.0)) * (1.0 + 0.1 * nos)
 		if _launch_t > 0.0:
 			prof.acceleration = float(prof.get("acceleration", 8.0)) * 1.35
+	# flat tyres (driving/vehicle_damage.gd): slower, less grip, pulling to the flat side, the rims sparking
+	var flats := int(node.get_meta("flats", 0))
+	if flats > 0:
+		if is_same(prof, profile):
+			prof = profile.duplicate()
+		prof.max_speed = float(prof.get("max_speed", 30.0)) * maxf(0.35, 1.0 - 0.17 * flats)
+		prof.acceleration = float(prof.get("acceleration", 8.0)) * maxf(0.4, 1.0 - 0.14 * flats)
+		steer = clampf(steer + float(node.get_meta("pull", 0.0)) * clampf(absf(speed) / 12.0, 0.0, 1.0), -1.0, 1.0)
+		if node.has_meta("vdmg"):
+			node.get_meta("vdmg").rolling(speed)
+	if node.has_meta("vdmg") and bool(node.get_meta("vdmg").wrecked):
+		throttle = 0.0
+		brake = 1.0
 	if rig:
 		rig.drive(self, dt, throttle, steer, brake)
 		rig.sync(self, dt)

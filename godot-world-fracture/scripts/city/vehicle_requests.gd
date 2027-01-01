@@ -162,6 +162,7 @@ func _park(car: Node3D) -> void:
 	car.set_meta("box_index", street.operator.obstacles.size())
 	street.operator.obstacles.append(street.PARKED_BOX)
 	street.parked.append(car)
+	car.add_to_group("damageable_vehicles")
 
 func _unpark(car: Node3D) -> void:
 	if car == null or not is_instance_valid(car):

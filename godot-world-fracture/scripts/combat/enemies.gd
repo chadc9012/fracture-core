@@ -164,6 +164,14 @@ const LEVEL_CAP := 50
 const LEVEL_DAMAGE := 0.021
 const LEVEL_HULL := 0.01
 var level := 1
+## so a burning car going up can reach you (driving/vehicle_damage.gd explode)
+func _enter_tree() -> void:
+	add_to_group("enemy_director")
+
+## the operator caught in a blast that isn't a hostile's (a car's tank): `damage` as it lands, not by a level
+func blast_operator(damage: float, src: Vector3) -> void:
+	_hit_operator(damage / maxf(level_damage(level), 0.01), src, false)
+
 static func level_damage(l: int) -> float:
 	return 1.0 + LEVEL_DAMAGE * float(clampi(l, 1, LEVEL_CAP) - 1)
 static func level_hull(l: int) -> float:
@@ -1125,6 +1133,9 @@ func _hit_operator(damage: float, src := Vector3.INF, melee := false, attacker: 
 	damage *= level_damage(level)   # the hostile's level (a boss's too: it hits through here)
 	if gunplay and gunplay.feats is Dictionary:
 		damage *= float(gunplay.feats.get("taken", 1.0))     # the chest's Shock Padding (gear_store.gd MODS)
+		# Phase Guard (a set's 4-piece perk): 40% less for 2 seconds after a dodge
+		if gunplay.has_method("has_set_perk") and gunplay.has_set_perk("phase_guard") and Feats.now_s() - float(Feats.live.get("dodge_at", -99.0)) <= 2.0:
+			damage *= 0.6
 	_operator_flinch(damage, src, melee)
 	# where it came from (touch_controls.gd hurt_from): a red arc round the crosshair pointing at the shooter
 	if src != Vector3.INF and gunplay and gunplay.has_method("_controls"):

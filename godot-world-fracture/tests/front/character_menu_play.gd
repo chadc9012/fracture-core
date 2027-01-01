@@ -391,7 +391,7 @@ func _ready() -> void:
 	check("the view's own gear copy was refreshed in place", String(gear.equipped.get("primary", "")) == other)
 	check("the gun in hand is the new one (%s)" % gp.gun().label, String(gp.gun().label) == name_of)
 	check("with its Deep Magazine (%d rounds, %d without)" % [gp.gun().mag_max(), int(gp.gun().def().mag)], gp.gun().mag_max() > int(gp.gun().def().mag) and gp.gun().mod == "backup_mag")
-	check("and the chest's Dampener in the feats", is_equal_approx(float(gp.feats.get("taken", 1.0)), 0.9 * (1.0 - 0.012 * Gear.stat_tiers(Gear.load_save()).resilience)))
+	check("and the chest's Dampener in the feats", is_equal_approx(float(gp.feats.get("taken", 1.0)), 0.9 * (1.0 - 0.012 * float(Gear.stat_totals(Gear.load_save()).resilience) / 10.0)))
 	var kit_ids: Array = gp.close.abilities.kit().map(func(a: Dictionary) -> String: return String(a.id))
 	check("the abilities run the new subclass (%s)" % str(kit_ids), kit_ids == ["bulwark", "arc_surge", "resonance"])
 	check("Overcharge widens the Resonance Blast (%.1f m)" % float(gp.close.abilities.kit()[2].radius), is_equal_approx(float(gp.close.abilities.kit()[2].radius), 14.0))

@@ -663,6 +663,9 @@ func _after_enemies() -> void:
 	heavy.listener = func() -> Vector3: return cam.global_position
 	heavy.shake = func(a: float) -> void: operator.add_shake(a)
 	heavy.exploded.connect(func(at: Vector3, _r: float) -> void: street_event("explosion", at))
+	# the tank's rounds take the parked cars and yours too; a car going up puts you out of it (vehicle_damage.gd)
+	heavy.exploded.connect(func(at: Vector3, r: float) -> void: VehicleDamage.blast_all(get_tree(), at, r))
+	add_to_group(VehicleDamage.LISTENERS)
 	# civilians (civilians.gd): sixteen walkers dressed from the NPC lineup on the sidewalks of the active blocks
 	civilians = Civilians.new()
 	world.add_child(civilians)
@@ -901,6 +904,7 @@ func _apply_district(changes: Dictionary) -> void:
 					if c.has_meta("car") and c.has_meta("box_slot"):
 						c.set_meta("box_index", int(t.slots[int(c.get_meta("box_slot"))]))
 						parked.append(c as Node3D)
+						(c as Node3D).add_to_group("damageable_vehicles")     # it can be damaged (driving/vehicle_damage.gd)
 		elif want == District.State.SIMULATED:
 			if (t.slots as Array).is_empty():
 				# coming from frozen: the boxes come from a build that is dropped straight away
@@ -2648,6 +2652,7 @@ func _cars() -> void:
 			hull.set_meta("locked", false)    # put out for the operator (asset catalog), never locked
 			world.add_child(hull)
 			parked.append(hull)
+			(hull).add_to_group("damageable_vehicles")     # it can be damaged (driving/vehicle_damage.gd)
 	while z < LENGTH * 0.5 - 20.0:
 		var side := 1.0 if i % 2 == 0 else -1.0
 		var f: String = files[(i + _tile_k * 7) % files.size()]
@@ -2705,6 +2710,7 @@ func _cars() -> void:
 				car.set_meta("vehicle", vid)
 				world.add_child(car)
 				parked.append(car)
+				(car).add_to_group("damageable_vehicles")     # it can be damaged (driving/vehicle_damage.gd)
 		z += _rng.randf_range(9.0, 16.0)
 		i += 1
 
@@ -3643,6 +3649,7 @@ func drive_out(id: String) -> void:
 	car.set_meta("box_index", operator.obstacles.size())
 	operator.obstacles.append(PARKED_BOX)
 	parked.append(car)
+	(car).add_to_group("damageable_vehicles")     # it can be damaged (driving/vehicle_damage.gd)
 	operator.position = Vector3(x0 - 5.0, 0.18, GARAGE_Z)
 	enter_car(car)
 
@@ -3859,6 +3866,9 @@ func _car_name(c: Node3D) -> String:
 ## the operator gets in: the car drives with its garage build, the operator rides along (hidden) so the enemies and the
 ## camera follow the car; the car's box stops being an obstacle to itself
 func enter_car(c: Node3D) -> void:
+	if c.has_meta("vdmg") and bool(c.get_meta("vdmg").wrecked):
+		controls.toast("It's a burnt-out wreck")
+		return
 	if c.get_parent() != world:
 		# a car from a streamed block: it leaves the block (which may unload behind it) and gets a box slot of its own
 		var old := int(c.get_meta("box_index", -1))
@@ -4137,6 +4147,29 @@ func _driver_yell(at: Vector3) -> void:
 	if lid != "":
 		Sound.bark(LinesDb.path(lid), at, operator.position)
 
+## the crash on the bodies (driving/vehicle_damage.gd, owner Jan 1 15:20): a dent where your car struck, glass and tyres
+## in the hard ones — and whatever it struck (a traffic car, a parked one) takes it too
+const VehicleDamage := preload("res://scripts/driving/vehicle_damage.gd")
+func crash_vehicles(car: RefCounted, speed: float) -> void:
+	var c: Node3D = car.node
+	var f: Vector3 = car.forward() * (1.0 if car.speed >= -0.5 else -1.0)
+	var contact := c.global_position + f * StreetCar.HALF_LENGTH + Vector3(0, 0.6, 0)
+	VehicleDamage.of(c).crash(contact, speed)
+	var other: RefCounted = VehicleDamage.find_at(get_tree(), contact + f * 0.5, 0.9)
+	if other and other.node != c:
+		other.crash(contact, speed * 0.85)
+
+## a car wrecked (its tank gone): if it's yours you're thrown out and hurt; a traffic car stops there, burning
+func vehicle_wrecked(n: Node3D) -> void:
+	if driving_car and driving_car.node == n:
+		exit_car()
+		controls.toast("Your car's gone up — get clear")
+	if traffic and traffic.has_method("wreck"):
+		for tc in traffic.cars:
+			if tc.sc.node == n and tc.wreck <= 0.0:
+				tc.wreck = 6.0
+				tc.sc.speed = 0.0
+
 func _crash_damage(car: RefCounted, speed: float) -> void:
 	var id := String(car.id)
 	var st := GarageState.load_or_fresh()
@@ -4179,6 +4212,7 @@ func _drive(dt: float) -> void:
 		var big := speed_was > CRASH_SPEED or lost > 8.0
 		last_crash_cue = "car_crash" if big else "car_bump"
 		Sound.sfx(last_crash_cue, clampf(-14.0 + speed_was * 0.5, -14.0, 0.0), 0.08)
+		crash_vehicles(car, speed_was)
 	if car.hits > hits_was and lost > 3.0:
 		car.jolt(clampf(lost / 25.0, 0.0, 1.0))
 		operator.add_shake(clampf(lost / 30.0, 0.15, 0.9))

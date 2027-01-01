@@ -91,7 +91,7 @@ func _init() -> void:
 	check("Bulwark adds 15 hull to the armour's", is_equal_approx(float(Gear.armour_mods(g2).get("hull_add", 0.0)), 15.0) and Gear.hull_bonus(g2) >= 15.0)
 	var feats := { "shield_delay": 1.0 }
 	Gear.apply_mods(feats, g2)
-	check("the dampener makes the feats take 10%% less (%s)" % str(feats), is_equal_approx(float(feats.get("taken", 1.0)), 0.9 * (1.0 - 0.012 * Gear.stat_tiers(g2).resilience)))
+	check("the dampener makes the feats take 10%% less (%s)" % str(feats), is_equal_approx(float(feats.get("taken", 1.0)), 0.9 * (1.0 - 0.012 * float(Gear.stat_totals(g2).resilience) / 10.0)))
 	check("the loadout carries the gun's mod", Gear.loadout(g2)[0].mod == "backup_mag")
 	var gun := preload("res://scripts/combat/weapons.gd").Gun.new("AUTO")
 	gun.mag_bonus = 1.3
@@ -124,23 +124,24 @@ func _init() -> void:
 	var in_range := true
 	for k in r1:
 		tot += int(r1[k])
-		in_range = in_range and int(r1[k]) >= 2 and int(r1[k]) <= 30
-	check("each stat 2..30, the total in the legendary band (%d)" % tot, in_range and tot >= 52 and tot <= 64)
+		in_range = in_range and int(r1[k]) >= 0 and int(r1[k]) <= 30
+	# Armor 3.0 (Jan 1): a legendary piece with no tier of its own is Tier 4, 65..72
+	check("each stat 0..30, the total in Tier 4's band (%d)" % tot, in_range and tot >= 65 and tot <= 72)
 	var bands_ok := true
 	for i in 200:
 		var t := Gear.piece_total({ "id": "x%d" % i, "slot": "legs", "rarity": "exotic" })
-		bands_ok = bands_ok and t >= 58 and t <= 68
-	check("200 exotic rolls stay in their band", bands_ok)
+		bands_ok = bands_ok and t >= 73 and t <= 75
+	check("200 exotic rolls stay in Tier 5's band", bands_ok)
 	check("weapons have no armour stats", Gear.piece_stats({ "id": "w", "slot": "primary" }).is_empty())
 	helm.stats = { "mobility": 30, "resilience": 30, "recovery": 30, "discipline": 30, "intellect": 30, "strength": 30 }
 	Gear.equip(g4, String(helm.id))
 	var tot4 := Gear.stat_totals(g4)
-	check("worn pieces add up, capped at 100 (%s)" % str(tot4), int(tot4.mobility) >= 30 and int(tot4.mobility) <= 100)
-	check("tier is every 10", Gear.stat_tier(47) == 4 and Gear.stat_tier(100) == 10 and Gear.stat_tier(250) == 10)
+	check("worn pieces add up, capped at 200 (%s)" % str(tot4), int(tot4.mobility) >= 30 and int(tot4.mobility) <= 200)
+	check("the tens for the bars", Gear.stat_tier(47) == 4 and Gear.stat_tier(100) == 10 and Gear.stat_tier(250) == 20)
 	var f4 := {}
 	Gear.apply_stats(f4, g4)
 	var t4 := Gear.stat_tiers(g4)
-	check("Surge charges the super (%s)" % str(f4.super), is_equal_approx(float(f4.super), 1.0 + 0.04 * t4.intellect) and float(f4.super) > 1.0)
+	check("Surge charges the super (%s)" % str(f4.super), is_equal_approx(float(f4.super), 1.0 + 0.04 * float(Gear.stat_totals(g4).intellect) / 10.0) and float(f4.super) > 1.0)
 	check("Bulwark takes less damage", float(f4.taken) < 1.0)
 	check("Stride runs faster", float(f4.speed) > 1.0)
 	var f5 := {}
