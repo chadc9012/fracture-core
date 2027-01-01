@@ -49,5 +49,12 @@ func _initialize() -> void:
 		seen[Gear.model_for({ "name": "Test Shotgun %d" % i, "frame": "SHOTGUN", "slot": "primary", "rarity": "rare" })] = true
 	check(seen.has("shotgun-combat.glb") and seen.has("shotgun.glb"), "shotguns use both models " + str(seen.keys()))
 	check(Gear.model_for({ "name": "Hollow Star Lens", "frame": "SNIPER", "slot": "primary" }) == "relic-rifle.glb", "Hollow Star Lens is the relic rifle")
+	# every melee weapon shows its own class's blade, exotics too (never the relic rifle)
+	for w in Gear.data().weapons:
+		if str(w.slot) == "melee":
+			var mf := Gear.model_for(w)
+			var want := { "sword": "sword.glb", "greatsword": "sword.glb", "katana": "katana.glb", "dagger": "katana.glb", "axe": "axe.glb", "warhammer": "axe.glb", "polearm": "spear.glb" }
+			if want.has(str(w.cls)):
+				check(mf == want[str(w.cls)], "%s (%s) shows %s, not %s" % [w.name, w.cls, want[str(w.cls)], mf])
 	print("Weapon models test: ", fails == 0, " (", have, " models, ", fails, " fails)")
 	quit(0 if fails == 0 else 1)
