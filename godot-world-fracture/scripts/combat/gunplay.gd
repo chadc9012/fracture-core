@@ -291,6 +291,8 @@ func setup(p: Node3D, boxes: Array[AABB]) -> void:
 	Gear.apply_mods(feats, Gear.load_save())     # the worn armour's mods (gear_store.gd MODS)
 	if "speed_mult" in p:
 		p.speed_mult = float(feats.get("speed", 1.0))
+	if "slide_mult" in p:
+		p.slide_mult = float(feats.get("slide", 1.0))
 	_mount()
 	grenades = Grenades.new()
 	add_child(grenades)
@@ -327,6 +329,8 @@ func reload_gear() -> void:
 	feats.merge(f)
 	if player and "speed_mult" in player:
 		player.speed_mult = float(feats.get("speed", 1.0))     # Stride (gear_store.gd apply_stats)
+	if player and "slide_mult" in player:
+		player.slide_mult = float(feats.get("slide", 1.0))     # an armour set's slide bonus (apply_sets)
 	# the subclass sheet may have changed the light: the kit and the grenade family again
 	if close and close.get("abilities"):
 		close.abilities.refresh_kit()
@@ -1222,7 +1226,7 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 			# the hidden class / techniques (feats.gd): Deadeye and Crown Shot on the head, Last Stand and the Bulwark's weight
 			if head:
 				dmg *= float(feats.get("head", 1.0))
-			dmg *= feat_out()
+			dmg *= feat_out() * float(feats.get("weapon_damage", 1.0))     # the armour sets' bonus (gear_store.gd apply_sets)
 		var energy: bool = g.frame == "FUSION" or g.element != "BALLISTIC"
 		var shield_k: float = float(el.shield) if g.element != "BALLISTIC" else 1.5
 		var matched := shield_matches(hit_t, g.element)

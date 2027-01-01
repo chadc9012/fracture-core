@@ -305,6 +305,52 @@ static func worn_exotic(d: Dictionary) -> Dictionary:
 static func exotic_piece(e: Dictionary) -> Dictionary:
 	return { "name": e.name, "slot": e.slot, "element": "BALLISTIC", "exo": e.id, "frame": "", "cls": "", "rarity": "exotic" }
 
+# --------------------------------------------------------------------------------------------- set bonuses in play
+## (owner, Jan 1: "Yes" — the armour sets' 2- and 4-piece bonuses had shown on the card and done nothing). The worn
+## pieces of each set counted; a set's "two" bonus is live at 2, its "four" too at 4 (the four is "more", on top).
+## Their effects, summed over every live bonus, fold into gunplay.feats (apply_sets):
+##   weaponDamage → weapon_damage ×(1+v) (the guns' damage, gunplay.gd)   resist → taken ×(1−v)
+##   moveSpeed → speed ×(1+v)      slideBoost → slide ×(1+v) (the slide's carry, operator_player.gd)
+##   abilityRecharge → grenade_rate ×(1+v) and dodge_cool ×(1−v)       regen → hull_regen +v hull a second (enemies.gd)
+static func set_counts(d: Dictionary) -> Dictionary:
+	var count := {}
+	for slot in ARMOR_SLOTS:
+		var it := worn(d, slot)
+		if not it.is_empty() and String(it.get("set", "")) != "":
+			count[it.set] = int(count.get(it.set, 0)) + 1
+	return count
+
+## the live bonuses' effects, summed: {effect: total}
+static func set_effects(d: Dictionary) -> Dictionary:
+	var out := {}
+	var count := set_counts(d)
+	for id in count:
+		var st := armor_set(String(id))
+		for k in ["two", "four"]:
+			if int(count[id]) < (2 if k == "two" else 4):
+				continue
+			var fx: Dictionary = st.get(k, {}).get("effects", {})
+			for e in fx:
+				out[e] = float(out.get(e, 0.0)) + float(fx[e])
+	return out
+
+static func apply_sets(feats: Dictionary, d: Dictionary) -> void:
+	var fx := set_effects(d)
+	var v := func(k: String) -> float: return float(fx.get(k, 0.0))
+	if v.call("weaponDamage") != 0.0:
+		feats["weapon_damage"] = float(feats.get("weapon_damage", 1.0)) * (1.0 + v.call("weaponDamage"))
+	if v.call("resist") != 0.0:
+		feats["taken"] = float(feats.get("taken", 1.0)) * maxf(0.3, 1.0 - v.call("resist"))
+	if v.call("moveSpeed") != 0.0:
+		feats["speed"] = float(feats.get("speed", 1.0)) * (1.0 + v.call("moveSpeed"))
+	if v.call("slideBoost") != 0.0:
+		feats["slide"] = float(feats.get("slide", 1.0)) * (1.0 + v.call("slideBoost"))
+	if v.call("abilityRecharge") != 0.0:
+		feats["grenade_rate"] = float(feats.get("grenade_rate", 1.0)) * (1.0 + v.call("abilityRecharge"))
+		feats["dodge_cool"] = float(feats.get("dodge_cool", 1.0)) * maxf(0.3, 1.0 - v.call("abilityRecharge"))
+	if v.call("regen") != 0.0:
+		feats["hull_regen"] = float(feats.get("hull_regen", 0.0)) + v.call("regen")
+
 ## folds the worn relic piece's perk into a feats dictionary (in place)
 static func apply_exotic(feats: Dictionary, d: Dictionary) -> void:
 	var fx: Dictionary = worn_exotic(d).get("effects", {})
@@ -748,6 +794,7 @@ static func apply_mods(feats: Dictionary, d: Dictionary) -> void:
 			feats[k] = float(feats.get(k, 0.0)) + float(am[k])
 	preload("res://scripts/combat/subclass.gd").apply_feats(feats, build())     # aspects and fragments
 	apply_exotic(feats, d)
+	apply_sets(feats, d)
 	apply_stats(feats, d)
 
 # --------------------------------------------------------------------------------------------- engrams

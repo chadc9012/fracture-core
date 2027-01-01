@@ -586,6 +586,9 @@ func step(dt: float) -> void:
 		shield = minf(shield_max, shield + SHIELD_RATE * dt)
 	elif since_hit > 4.0:
 		hull = minf(hull_max, hull + 12.0 * dt)
+	# an armour set's steady hull regeneration (gear_store.gd apply_sets), under fire too — but not while down
+	if down <= 0.0 and hull < hull_max and gunplay and gunplay.feats is Dictionary:
+		hull = minf(hull_max, hull + float(gunplay.feats.get("hull_regen", 0.0)) * dt)
 	_wear_step(dt)
 	_checkpoint_step(dt)
 	if tactics:

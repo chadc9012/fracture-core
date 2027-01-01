@@ -203,6 +203,7 @@ var ads_blend := 0.0
 ## the worn hidden class's pace (feats.gd: the Bulwark is slower, the Riftwalker quicker); set by gunplay for the
 ## player's own body only
 var speed_mult := 1.0
+var slide_mult := 1.0     # how far a slide carries (an armour set's bonus, gear_store.gd apply_sets)
 ## Destiny × CoD (feel.gd, Dec 1): the tactical sprint (a second SPRINT press) and the frame's jump in the air (the second
 ## JUMP press: GOLIATH Lift, NYX double jump, CIPHER glide). Only the player's own body: `jump_ability` stays empty for
 ## walkers and bots, and the tactical sprint needs `parkour`.
@@ -921,7 +922,7 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 		if crouch_edge and grounded and slide_t <= 0.0 and not traversing() and locked <= 0.0 and dodge_t <= 0.0 and run_speed > RUN * 0.9:
 			slide_t = SLIDE_T
 			_slide_dir = Vector3(velocity.x, 0, velocity.z).normalized()
-			_slide_v = maxf(run_speed * SLIDE_BOOST, SPRINT) * (Feel.TAC_SLIDE if tactical else 1.0)
+			_slide_v = maxf(run_speed * SLIDE_BOOST, SPRINT) * (Feel.TAC_SLIDE if tactical else 1.0) * slide_mult
 			tac_stop()
 			if _mocap_play("slide", SLIDE_CLIP_SPEED, 0.08, SLIDE_CLIP_FROM):
 				pass   # the captured slide (Running Slide): from the drop to the rise, stretched over SLIDE_T
