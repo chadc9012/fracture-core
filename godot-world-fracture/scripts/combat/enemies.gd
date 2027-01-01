@@ -199,9 +199,46 @@ func respawn_point(fallback: Vector3) -> Vector3:
 const TEAM_COLORS := [Color(1.0, 0.25, 0.25), Color(0.25, 0.6, 1.0), Color(1.0, 0.7, 0.2), Color(0.3, 1.0, 0.5), Color(0.85, 0.35, 1.0), Color(0.2, 0.95, 0.95), Color(1.0, 0.45, 0.75), Color(0.95, 0.95, 0.4), Color(0.6, 0.4, 0.2), Color(0.5, 0.75, 1.0), Color(1.0, 0.55, 0.3), Color(0.7, 1.0, 0.7)]
 const OPERATOR_HIT := -2
 
+## the shared flow field (owner, Jan 1; ai/flow_field.gd): a FLOW_WINDOW-metre square round the operator with
+## FLOW_CELL-metre cells, moved with them when they leave its middle; filled only while some bot is hunting out of sight
+## (one search for the whole squad). And the spatial grid (ai/spatial_grid.gd) every foe search asks first.
+const FlowField := preload("res://scripts/ai/flow_field.gd")
+const SpatialGrid := preload("res://scripts/ai/spatial_grid.gd")
+const FLOW_WINDOW := 96.0
+const FLOW_CELL := 1.5
+const FOE_NEAR := 60.0
+var flow: FlowField
+var grid: SpatialGrid
+var _flow_center := Vector3(INF, 0, INF)
+var _hunters := 0
+
+func _flow_keep(dt: float) -> void:
+	if _hunters == 0 and flow != null:
+		return
+	var at: Vector3 = player.position
+	if flow == null or Vector2(at.x - _flow_center.x, at.z - _flow_center.z).length() > FLOW_WINDOW * 0.25:
+		_flow_center = at
+		var win := Rect2(at.x - FLOW_WINDOW * 0.5, at.z - FLOW_WINDOW * 0.5, FLOW_WINDOW, FLOW_WINDOW)
+		var mine: Array = []
+		for b in player.obstacles:
+			var ab := b as AABB
+			if ab.end.x >= win.position.x and ab.position.x <= win.end.x and ab.end.z >= win.position.y and ab.position.z <= win.end.y:
+				mine.append(ab)
+		if flow == null:
+			flow = FlowField.new()
+		flow.cell = FLOW_CELL
+		flow.origin = win.position
+		flow.w = ceili(FLOW_WINDOW / FLOW_CELL)
+		flow.h = flow.w
+		flow.blocked.resize(flow.w * flow.h)
+		flow.cost.resize(flow.w * flow.h)
+		flow.stamp(mine, player.ground_at)
+	flow.update(at, dt)
+
 func setup(p: Node3D, g: Node3D) -> void:
 	player = p
 	gunplay = g
+	grid = SpatialGrid.new(8.0, func(a) -> Vector3: return a.mover.position)
 	_rng.seed = 19
 	g.killed.connect(_on_target_killed)
 	if "roster" in g:
@@ -545,6 +582,10 @@ func step(dt: float) -> void:
 		if _squad_t <= 0.0:
 			_squad_t = SQUAD_TICK
 			_squad()
+	if grid:
+		grid.rebuild(enemies)
+	_flow_keep(dt)
+	_hunters = 0
 	for e in enemies:
 		_step_enemy(e, dt)
 		e.target.box = _box(e)
@@ -723,7 +764,10 @@ func _step_enemy(e: Enemy, dt: float) -> void:
 				if dg.length() > 1.5:
 					move = _toward(dg) * 0.8
 			elif e.has_meta("hunting") and not sees:
-				move = fwd * float(e.def.speed)
+				# round the buildings by the shared flow field (straight at the operator when it has no answer yet)
+				_hunters += 1
+				var fd := flow.dir_at(m.position) if flow and flow.reachable(m.position) else Vector3.ZERO
+				move = (_toward(fd) if fd != Vector3.ZERO else fwd) * float(e.def.speed)
 				sprint = true
 				# a wave member lost a long while far off (caught behind a building with no way round): it comes back in
 				# from the edge of the fight, so an objective can never hang on one bot wedged out of reach
@@ -912,7 +956,18 @@ func _foe(e: Enemy) -> Variant:
 	var best_d := INF
 	if e.team != operator_team and down <= 0.0:
 		best_d = e.mover.position.distance_to(player.position)
-	for o in enemies:
+	# the spatial grid first: only the bots in the buckets round this one (exact when one lies within the circle)
+	var pool: Array = enemies
+	if grid and grid.bucket_count() > 0:
+		var near := grid.near(e.mover.position, minf(best_d, FOE_NEAR))
+		var hit := false
+		for o in near:
+			if o != e and o.team != e.team and o.target.alive() and e.mover.position.distance_to(o.mover.position) <= minf(best_d, FOE_NEAR):
+				hit = true
+				break
+		if hit or best_d <= FOE_NEAR:
+			pool = near
+	for o in pool:
 		if o == e or o.team == e.team or not o.target.alive():
 			continue
 		var d := e.mover.position.distance_to(o.mover.position)
