@@ -1613,6 +1613,17 @@ func _inventory_tab() -> void:
 			Gear.profile_save(profile)
 		show_tab("INVENTORY"), 46)
 	rb.name = "FlairRide"
+	var Shells = load("res://scripts/gear/nova_shells.gd")
+	var cur: Dictionary = Shells.current(profile)
+	var nb := _row("NOVA SHELL   %s   · %s   (%d of %d)  ›" % [String(cur.name), String(cur.says), Shells.owned(profile).size(), Shells.SHELLS.size()], false, cur.color, func() -> void:
+		var own: Array = Shells.owned(profile)
+		_note.text = Shells.equip(profile, String(own[(own.find(String(Shells.current(profile).id)) + 1) % own.size()]))
+		var nxt_locked: Array = Shells.SHELLS.filter(func(x): return not own.has(String(x.id)))
+		if not nxt_locked.is_empty():
+			_note.text += "   ·   next: %s at level %d" % [String(nxt_locked[0].name), int(nxt_locked[0].level)]
+		Gear.profile_save(profile)
+		show_tab("INVENTORY"), 46)
+	nb.name = "FlairShell"
 	_heading("CURRENCIES")
 	_line("Nex", str(int(profile.get("nex", 0))))
 	_line("Shards", str(int(profile.get("shards", 0))))

@@ -54,7 +54,9 @@ func request(blocked := "") -> String:
 		return blocked
 	if car != null:
 		return "Already riding"
-	var wait := COOLDOWN - (_now() - last_call)
+	# NOVA's Wayfinder Prism halves it (gear/nova_shells.gd)
+	var cool := COOLDOWN * (0.5 if load("res://scripts/gear/nova_shells.gd").perk(Gear.profile_load()) == "wayfinder" else 1.0)
+	var wait := cool - (_now() - last_call)
 	if wait > 0.0:
 		return "Ride recharging — %ds" % ceili(wait)
 	var id := pick(Gear.profile_load())

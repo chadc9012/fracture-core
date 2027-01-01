@@ -63,6 +63,8 @@ func _ready() -> void:
 	(load("res://scripts/front/access.gd") as GDScript).call("apply", get_tree())   # the saved colour-blind filter
 	preload("res://scripts/front/settings_store.gd").apply_orientation()   # the player's saved screen orientation
 	preload("res://scripts/phone.gd").apply_global()   # the tier's shadow filter (realism pass, Nov 24)
+	# NOVA's shell perk switched on from the save (gear/nova_shells.gd, Jan 1)
+	(load("res://scripts/gear/nova_shells.gd") as GDScript).call("apply", (load("res://scripts/gear/gear_store.gd") as GDScript).call("profile_load"))
 	# every shader compiled once behind the title, so the first shot / rain / blast never hitches (Jan 1, vfx/shader_warmup.gd)
 	var warm: Node = load("res://scripts/vfx/shader_warmup.gd").new()
 	warm.name = "ShaderWarmup"

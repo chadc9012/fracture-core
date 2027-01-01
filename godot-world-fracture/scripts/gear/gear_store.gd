@@ -362,8 +362,12 @@ static func loadout(d: Dictionary) -> Array:
 
 ## a drop from the catalogue: enemies roll the loot pool, elites and bosses the boss pool too; `roll` is one uniform 0..1.
 ## Chance 18% / 40% / 100%; the power band sits around the operator's own. Returns the item added, or {} for no drop.
+## NOVA's shell perks (gear/nova_shells.gd apply): Cipherglass lifts the drop chance, Salvage Lattice the dismantle pay
+static var drop_bonus := 1.0
+static var dismantle_bonus := 1.0
+
 static func roll_drop(d: Dictionary, source: String, roll: float, op_power: float, rng_seed: int) -> Dictionary:
-	var chance := 1.0 if source == "boss" else (0.4 if source == "elite" else 0.18)
+	var chance := minf(1.0, (1.0 if source == "boss" else (0.4 if source == "elite" else 0.18)) * drop_bonus)
 	if roll >= chance:
 		return {}
 	var pool: Array = []
@@ -547,7 +551,7 @@ static func dismantle(d: Dictionary, profile: Dictionary, id: String) -> Diction
 	var pay: Array = DISMANTLE[rarity_of(at.item)]
 	_take(d, id)
 	_mark_gone(d, id)
-	profile.nex = int(profile.get("nex", 0)) + int(pay[0])
+	profile.nex = int(profile.get("nex", 0)) + int(round(int(pay[0]) * dismantle_bonus))
 	add_material(d, "modules", int(pay[1]))
 	add_material(d, "cores", int(pay[2]))
 	return { "ok": true, "why": "", "nex": int(pay[0]), "modules": int(pay[1]), "cores": int(pay[2]) }

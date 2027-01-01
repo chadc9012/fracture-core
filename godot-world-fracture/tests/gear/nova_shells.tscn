@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/gear/nova_shells_test.gd" id="1"]
+
+[node name="NovaShells" type="Node"]
+script = ExtResource("1")

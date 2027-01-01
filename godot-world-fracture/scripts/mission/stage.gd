@@ -1915,6 +1915,9 @@ func _figure(s: String, at: Vector3) -> Node3D:
 func _make_nova() -> void:
 	if _nova or operator == null:
 		return
+	# her shell (gear/nova_shells.gd, Jan 1): its colour, and a figure of light or an orb in rings
+	var shell: Dictionary = (load("res://scripts/gear/nova_shells.gd") as GDScript).call("current", (load("res://scripts/gear/gear_store.gd") as GDScript).call("profile_load"))
+	var sc: Color = shell.get("color", Color(0.55, 0.85, 1.0))
 	var b := Player.new()
 	_root.add_child(b)
 	b.civilian = true
@@ -1925,9 +1928,33 @@ func _make_nova() -> void:
 	var to_op := operator.global_position - b.global_position
 	b.heading = atan2(to_op.x, to_op.z) + 0.6
 	b.rig.rotation.y = b.heading
-	_holo(b, Color(0.55, 0.85, 1.0))
+	_holo(b, sc)
+	if String(shell.get("form", "figure")) == "orb":
+		# the orb: her figure folded away into a core of light with two rings turning round it
+		b.rig.visible = false
+		var orb := Node3D.new()
+		orb.name = "NovaOrb"
+		b.add_child(orb)
+		orb.position = Vector3(0, 2.6, 0)
+		var core := MeshInstance3D.new()
+		var sm := SphereMesh.new()
+		sm.radius = 0.55
+		sm.height = 1.1
+		core.mesh = sm
+		orb.add_child(core)
+		for k in 2:
+			var ring := MeshInstance3D.new()
+			var tm := TorusMesh.new()
+			tm.inner_radius = 0.85 + k * 0.3
+			tm.outer_radius = 0.95 + k * 0.3
+			ring.mesh = tm
+			ring.rotation = Vector3(0.9 + k * 0.7, k * 1.1, 0.3)
+			orb.add_child(ring)
+		_holo(orb, sc)
+		var spin := orb.create_tween().set_loops()
+		spin.tween_property(orb, "rotation:y", TAU, 3.0).from(0.0)
 	var l := OmniLight3D.new()
-	l.light_color = Color(0.5, 0.85, 1.0)
+	l.light_color = sc
 	l.light_energy = 1.0
 	l.omni_range = 3.0
 	b.add_child(l)

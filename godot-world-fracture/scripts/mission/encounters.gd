@@ -222,10 +222,13 @@ static func places(world: String) -> Array:
 	return out
 
 ## the place clues within reach of `map_pos` (no profile read): the caller then records them with `sense`
+## NOVA's Seeker's Lantern (gear/nova_shells.gd): clues sensed from further
+static var sense_mult := 1.0
+
 static func near(world: String, map_pos: Vector2) -> Array:
 	var out := []
 	for pl in places(world):
-		if map_pos.distance_to(pl.at) <= float(pl.r):
+		if map_pos.distance_to(pl.at) <= float(pl.r) * sense_mult:
 			out.append(pl)
 	return out
 
