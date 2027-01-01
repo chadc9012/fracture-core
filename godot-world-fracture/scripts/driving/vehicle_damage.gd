@@ -15,6 +15,9 @@ extends RefCounted
 ##                  beside it, the car thrown up and left a burnt-out wreck (fx/burnt.gd: charred, lamps dead, sitting
 ##                  on burst tyres, burning). The driver is put out first: every view in LISTENERS gets
 ##                  `vehicle_wrecked(node)` (the street, a land's ride).
+## The cars built in Blender (tools/blender/car_builder.py) carry their real parts — Glass_* panes, Wheel_* nodes with a
+## Tyre_* each — and then those are used: the pane hit is the one that crazes and goes (hidden, its shards falling), the
+## tyre that pops is the one squashed flat.
 const Burnt := preload("res://scripts/fx/burnt.gd")
 const CombatFx := preload("res://scripts/vfx/combat_fx.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
@@ -42,6 +45,8 @@ var _orig := {}                                 # the model's parts' transforms 
 var _meshes := {}                               # a dented mesh instance -> its mesh as built
 var _smoke: Node3D
 var _sparks: Array = []
+var real_panes := {}                            # a Blender car's "Glass_*" -> [mesh instance, its box in the node frame]
+var real_wheels: Array = []                     # a Blender car's wheels, FL FR RL RR: [wheel node, its tyre]
 
 static func of(n: Node3D) -> RefCounted:
 	if n.has_meta("vdmg"):
@@ -80,6 +85,49 @@ func _init(n: Node3D) -> void:
 	box = _model_box(n)
 	if box.size.length() < 0.5:
 		box = AABB(Vector3(-0.95, 0.0, -2.2), Vector3(1.9, 1.45, 4.4))
+	_find_parts()
+
+## the real glass and wheels, when the model has them (the Blender cars)
+func _find_parts() -> void:
+	var wheels: Array = []
+	for m in node.find_children("Glass_*", "MeshInstance3D", true, false):
+		var mi := m as MeshInstance3D
+		if mi.mesh:
+			real_panes[String(mi.name)] = [mi, _rel(mi) * mi.mesh.get_aabb()]
+	for w in node.find_children("Wheel_*", "Node3D", true, false):
+		var tyres := (w as Node).find_children("Tyre_*", "MeshInstance3D", true, false)
+		if tyres:
+			wheels.append([w, tyres[0], _rel(w as Node3D).origin])
+	if wheels.size() == 4:
+		# front pair first (the nose at -z), then left before right
+		wheels.sort_custom(func(a, b): return a[2].z < b[2].z)
+		var fr := wheels.slice(0, 2)
+		var rr := wheels.slice(2, 4)
+		fr.sort_custom(func(a, b): return a[2].x < b[2].x)
+		rr.sort_custom(func(a, b): return a[2].x < b[2].x)
+		real_wheels = fr + rr
+
+## every window of this car: its real panes, or the eight cells of the window band
+func all_panes() -> Array:
+	if real_panes:
+		return real_panes.keys()
+	return ["front", "back", "left0", "left1", "left2", "right0", "right1", "right2"]
+
+## the real pane a point is on or nearest (within 12 cm), or ""
+func _real_pane(l: Vector3) -> String:
+	var best := ""
+	var bd := 0.12
+	for k in real_panes:
+		var b: AABB = real_panes[k][1]
+		var d := 0.0 if b.grow(0.03).has_point(l) else _aabb_dist(b, l)
+		if d < bd:
+			bd = d
+			best = k
+	return best
+
+static func _aabb_dist(b: AABB, p: Vector3) -> float:
+	var q := p.clamp(b.position, b.end)
+	return q.distance_to(p)
 
 static func _model_box(n: Node3D) -> AABB:
 	var out := AABB()
@@ -102,6 +150,8 @@ static func _model_box(n: Node3D) -> AABB:
 # ------------------------------------------------------------------------------------------------ where things are
 ## a wheel's spot, in the node's frame: 0 front-left, 1 front-right, 2 rear-left, 3 rear-right (the nose at -z)
 func wheel(i: int) -> Vector3:
+	if real_wheels.size() == 4:
+		return real_wheels[i][2]
 	var len := box.size.z
 	var c := box.get_center()
 	var z := c.z + (-1.0 if i < 2 else 1.0) * len * 0.33
@@ -110,11 +160,17 @@ func wheel(i: int) -> Vector3:
 
 ## the windows: the band of the body above the doors and below the roof
 func in_glass(l: Vector3) -> bool:
+	if real_panes:
+		return _real_pane(l) != ""
 	var h := box.size.y
 	return l.y > box.position.y + h * 0.56 and l.y < box.position.y + h * 0.93
 
 ## which window a point is on: its side (front, back, left, right) and a slot along it
 func pane_of(l: Vector3) -> String:
+	if real_panes:
+		var rp := _real_pane(l)
+		if rp != "":
+			return rp
 	var c := box.get_center()
 	var rx := (l.x - c.x) / maxf(box.size.x * 0.5, 0.1)
 	var rz := (l.z - c.z) / maxf(box.size.z * 0.5, 0.1)
@@ -126,6 +182,15 @@ func pane_of(l: Vector3) -> String:
 func _face(l: Vector3) -> Array:
 	var c := box.get_center()
 	var p := pane_of(l)
+	if real_panes.has(p):
+		# out from the car's middle through the pane, on its thin side
+		var b: AABB = real_panes[p][1]
+		var bc := b.get_center()
+		var out := bc - c
+		var n3 := Vector3(signf(out.x), 0, 0) if b.size.x < b.size.z else Vector3(0, 0, signf(out.z))
+		if p == "Glass_front" or p == "Glass_back":
+			n3 = Vector3(0, 0.6, signf(out.z)).normalized()
+		return [l + n3 * 0.02, n3]
 	var nrm := Vector3(0, 0, -1) if p == "front" else (Vector3(0, 0, 1) if p == "back" else (Vector3(-1, 0, 0) if p.begins_with("left") else Vector3(1, 0, 0)))
 	var on := l
 	if absf(nrm.x) > 0.5:
@@ -183,7 +248,7 @@ func blast(at: Vector3, radius: float) -> void:
 	var l := node.to_local(at)
 	dent(Vector3(clampf(l.x, box.position.x, box.end.x), box.position.y + box.size.y * 0.5, clampf(l.z, box.position.z, box.end.z)), k)
 	if k > 0.3:
-		for p in ["front", "back", "left0", "left1", "left2", "right0", "right1", "right2"]:
+		for p in all_panes():
 			if panes.get(p, "") != "gone":
 				_pane_out(p)
 	if k > 0.55:
@@ -228,7 +293,7 @@ func explode() -> void:
 	Sound.sfx_at("car_explode", at, _ears(), 2.0)
 	Burnt.char_car(node)
 	CarDetail.set_lamps(node, 0.0)
-	for p in ["front", "back", "left0", "left1", "left2", "right0", "right1", "right2"]:
+	for p in all_panes():
 		if panes.get(p, "") != "gone":
 			_pane_out(p, true)
 	for i in 4:
@@ -316,6 +381,9 @@ static func repair(n: Node3D) -> void:
 	for c in d._orig:
 		if is_instance_valid(c):
 			(c as Node3D).transform = d._orig[c]
+	for k in d.real_panes:
+		if is_instance_valid(d.real_panes[k][0]):
+			(d.real_panes[k][0] as Node3D).visible = true
 	for ch in n.get_children():
 		if String(ch.name).begins_with("VD"):
 			ch.queue_free()
@@ -360,8 +428,14 @@ func _pane_out(p: String, quiet := false) -> void:
 	var old := node.get_node_or_null("VDCrack_" + p)
 	if old:
 		old.queue_free()
-	var hole := _quad(Vector2(0.95 if p.length() > 5 else 1.25, 0.46), _hole_mat(), fc[0], fc[1])
-	hole.name = "VDHole_" + p
+	if real_panes.has(p):
+		var rm: MeshInstance3D = real_panes[p][0]
+		rm.visible = false
+		at = (real_panes[p][1] as AABB).get_center()
+		fc = [at + (fc[1] as Vector3) * 0.03, fc[1]]
+	else:
+		var hole := _quad(Vector2(0.95 if p.length() > 5 else 1.25, 0.46), _hole_mat(), fc[0], fc[1])
+		hole.name = "VDHole_" + p
 	# the glass falls: bright shards down the side
 	var sh := CPUParticles3D.new()
 	sh.name = "VDShards"
@@ -399,6 +473,11 @@ func pop(i: int) -> void:
 		return
 	flats[i] = true
 	events.append("tyre")
+	if real_wheels.size() == 4:
+		var ty: MeshInstance3D = real_wheels[i][1]
+		if not _orig.has(ty):
+			_orig[ty] = ty.transform
+		ty.scale = Vector3(ty.scale.x, ty.scale.y * 0.84, ty.scale.z)      # down on its rim
 	var w := wheel(i)
 	Sound.sfx_at("tyre_pop", node.to_global(w), _ears(), 0.0)
 	var puff := CPUParticles3D.new()
