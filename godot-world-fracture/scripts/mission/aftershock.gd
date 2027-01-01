@@ -28,6 +28,8 @@ func _done_key() -> String:
 
 ## a story mission's first clear pays its weapon (gear/mission_weapons.gd): the bag also gets any earlier clear's it is missing
 func _mission_done(mission: String, title: String) -> void:
+	if mission == "146" and slice:
+		slice.finish()
 	super(mission, title)
 	var done: Array = _profile().get(_done_key(), [])
 	var gear := Gear.load_save()
@@ -71,6 +73,65 @@ func _begin(id: String) -> void:
 				_chapter_card(was, now, id)
 			return
 	super(id)
+	_slice_sync()
+
+# --------------------------------------------------------------------------------------------- Mission 146, played for real
+## Mission 146 — The Origin's Memory — is played in its own place on its own mechanics (m146/memory_slice.gd, owner Jan 1):
+## its chapters carry `slice`, and the slice plays them in the Memory Vault; any other mission tears the vault down
+const MemorySlice := preload("res://scripts/mission/m146/memory_slice.gd")
+var slice: Node
+
+func _slice_sync() -> void:
+	if quest.is_empty():
+		return
+	var mission := String(quest.get("mission", ""))
+	if MemorySlice.wants(quest):
+		if slice == null:
+			slice = MemorySlice.new(self)
+			add_child(slice)
+		if quest.has("slice"):
+			slice.opened()
+			slice.begin(quest)
+		else:
+			slice.ensure_vault()
+			slice.scene_chapter(String(quest.id))
+	elif slice != null:
+		# the mission just ended (its last chapter done): its results are written before the vault comes down
+		if (progress.done as Array).has("A146J") and not slice.done:
+			slice.finish()
+		slice.teardown()
+		slice.queue_free()
+		slice = null
+	if mission == "147" and String(quest.id).ends_with("A") and controls:
+		var line := MemorySlice.later_line(_profile())
+		if line != "":
+			controls.toast(line)
+
+## the opening of a Mission 146 chapter plays in the vault: it is built (and the operator put in it) first
+func _opening(id: String) -> void:
+	if not _in_begin and MemorySlice.wants(_quest_def(id)):
+		if slice == null:
+			slice = MemorySlice.new(self)
+			add_child(slice)
+		slice.ensure_vault()
+	super(id)
+
+func _process(dt: float) -> void:
+	super(dt)
+	if slice:
+		# the vault's look for everyone in it; its mechanics on the fireteam's leader only
+		slice.step(dt, authority())
+
+func _refresh() -> void:
+	if slice and not quest.is_empty() and String(quest.kind) == "slice":
+		slice.refresh()
+		return
+	super()
+
+func _respawn_point() -> Vector3:
+	if slice and slice.vault:
+		return slice.respawn_point()
+	return super()
 
 const DescentRun := preload("res://scripts/mission/descent.gd")
 

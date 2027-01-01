@@ -36,7 +36,7 @@ ACTS = {}
 KNOWN_BOSSES = {"vyrak", "crownkeeper", "fracture-heart", "convergence", "fracture-commander", "subject-zero",
                 "fracture-executioner", "siege-beast", "harbinger", "archive-warden"}
 
-KINDS = {"reach", "kills", "survive", "trace", "hack", "core", "talk", "choice", "boss", "race", "drive", "cutscene"}
+KINDS = {"reach", "kills", "survive", "trace", "hack", "core", "talk", "choice", "boss", "race", "drive", "cutscene", "slice"}
 
 
 def load_story():
@@ -85,10 +85,13 @@ def main():
         mo["chapters"] = []
         for c in m["chapters"]:
             assert c["kind"] in KINDS, c["kind"]
-            co = {k: v for k, v in c.items() if k not in ("open", "close", "by_choice", "radio")}
+            co = {k: v for k, v in c.items() if k not in ("open", "close", "by_choice", "radio", "parts")}
             co["id"] = "A" + c["id"]
             co["open"] = ids(c["open"])
             co["close"] = ids(c["close"])
+            if c.get("parts"):
+                # named groups of lines a `slice` mission plays at its own moments (scripts/mission/m146/memory_slice.gd)
+                co["parts"] = {k: ids(v) for k, v in c["parts"].items()}
             if c.get("radio"):
                 co["radio"] = ids(c["radio"])   # called out during the objective (campaign.gd `_radio_step`)
             if "by_choice" in c:

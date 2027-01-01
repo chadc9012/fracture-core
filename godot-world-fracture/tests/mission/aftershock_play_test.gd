@@ -73,13 +73,15 @@ func _data_checks() -> void:
 		var ids: Array = c.get("open", []) + c.get("close", []) + c.get("radio", [])   # radio: the callouts during the fight
 		for branch in (c.get("by_choice", {}) as Dictionary).values():
 			ids += branch
+		for part in (c.get("parts", {}) as Dictionary).values():
+			ids += part       # a `slice` chapter's lines played at its own moments (Mission 146's chambers and boss phases)
 		for lid in ids:
 			lines += 1
 			if not Lines.has(String(lid)):
 				unvoiced.append(lid)
 		if String(c.kind) == "talk" and not (String(c.who) in Stage.ROSTER or Stage.EXTRAS.has(String(c.who))):
 			people.append(c.who)
-		if String(c.kind) == "boss" and not Campaign.BOSS_FOR.has(String(c.boss)) and not (story.get("bosses", {}) as Dictionary).has(String(c.boss)):
+		if (String(c.kind) == "boss" or (String(c.kind) == "slice" and c.has("boss"))) and not Campaign.BOSS_FOR.has(String(c.boss)) and not (story.get("bosses", {}) as Dictionary).has(String(c.boss)):
 			bosses.append(c.boss)
 	ok(lines == (story.lines as Array).size() and unvoiced.is_empty(), "every one of the %d lines is voiced%s" % [lines, "" if unvoiced.is_empty() else ": not " + str(unvoiced.slice(0, 6))])
 	ok(people.is_empty(), "every talk chapter's person has a look (the roster or the story's)" + ("" if people.is_empty() else ": missing " + str(people)))

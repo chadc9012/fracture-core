@@ -299,6 +299,11 @@ var timer := 0.0
 var clock := 0.0
 var attack_t := 0.0       # time inside the current ATTACK (breath lasts)
 var dead := false
+## a fight's own mechanics can hold the hull (Mission 146's Memory Eater, memory_slice.gd): `floor_frac` — the hull does
+## not go under this fraction of its max while it is set; `immune` — no damage at all; `damage_mult` on every hit
+var floor_frac := 0.0
+var immune := false
+var damage_mult := 1.0
 ## events for the view, drained each frame: {"kind": "phase"|"stagger"|"recover"|"telegraph"|"attack"|"summon"|"dead", ...}
 var events: Array = []
 var summoned := 0
@@ -333,6 +338,9 @@ static func phase_for(fraction: float) -> int:
 func hit(damage: float, kind := "", dist := 0.0) -> float:
 	if dead:
 		return 0.0
+	if immune:
+		return 0.0
+	damage *= damage_mult
 	var g := gimmick_mult(kind, dist)
 	if warded:
 		g *= WARD_MULT
@@ -344,7 +352,7 @@ func hit(damage: float, kind := "", dist := 0.0) -> float:
 	habits.note_damage(kind, damage)
 	var mult := (STAGGER_MULT if staggered() else (WEAK_MULT if weak_point() else 1.0)) * g * resist_mult(kind)
 	var dealt := damage * mult
-	hull = maxf(0.0, hull - dealt)
+	hull = maxf(hull_max * floor_frac if hull > hull_max * floor_frac else hull, hull - dealt)
 	# poise: never during a stagger, nor in the refractory after one
 	if not staggered() and clock >= stagger_until + POISE_REFRACTORY:
 		poise += damage * POISE_PER_DAMAGE

@@ -140,7 +140,7 @@
   "143-the-threshold-guardian": "relay-guardian",
   "144-the-first-arrival": "archive-warden",
   "145-the-origin-custodian": "fracture-guardian",
-  "146-the-memory-eater": "ascendant-construct",
+  "146-the-memory-eater": "fracture-guardian",
   "147-the-false-witness": "colossus",
   "148-the-ledger-executor": "watcher-sentinel",
   "149-the-council-breaker": "research-guardian",
@@ -24539,7 +24539,7 @@
     {
      "id": "A146A",
      "title": "The Door That Remembers",
-     "location": "THE ORIGIN’S MEMORY",
+     "location": "THE SHATTERED ORIGIN — THE OUTER CHAMBER",
      "kind": "cutscene",
      "start": "wl-old-highway",
      "music": "the_door_that_remembers_146",
@@ -24559,28 +24559,15 @@
       "A146_013",
       "A146_014"
      ],
-     "close": [],
-     "stage": "memory"
+     "close": []
     },
     {
      "id": "A146B",
      "title": "Enter The Memory Vault",
-     "location": "THE ORIGIN’S MEMORY",
-     "kind": "reach",
-     "to": "vault-gate",
-     "label": "Enter The Memory Vault",
-     "music": "enter_the_memory_vault_146",
-     "open": [],
-     "close": [],
-     "stage": "memory"
-    },
-    {
-     "id": "A146C",
-     "title": "Enter The Memory Vault — Combat",
-     "location": "THE ORIGIN’S MEMORY",
-     "kind": "survive",
-     "amount": 60,
-     "label": "Survive the attack",
+     "location": "THE MEMORY VAULT — THE CENTRAL ARCHIVE",
+     "kind": "slice",
+     "slice": "conduits",
+     "label": "Activate the three memory conduits",
      "music": "enter_the_memory_vault_comba_146",
      "open": [],
      "close": [],
@@ -24589,16 +24576,16 @@
       "A146_016",
       "A146_017",
       "A146_018"
-     ],
-     "stage": "memory"
+     ]
     },
     {
-     "id": "A146D",
+     "id": "A146C",
      "title": "Recover The First Memory",
-     "location": "THE ORIGIN’S MEMORY",
-     "kind": "trace",
-     "to": "wl-crater",
-     "label": "Recover The First Memory",
+     "location": "THE MEMORY VAULT — THE CENTRAL ARCHIVE",
+     "kind": "slice",
+     "slice": "goto",
+     "to_point": "platform",
+     "label": "Step onto the central crystalline platform",
      "music": "recover_the_first_memory_146",
      "open": [],
      "close": [
@@ -24618,44 +24605,53 @@
       "A146_032",
       "A146_033",
       "A146_034"
-     ],
-     "stage": "memory"
+     ]
+    },
+    {
+     "id": "A146D",
+     "title": "Find The Internal Breach",
+     "location": "THE MEMORY VAULT — THE MEMORY CHAMBERS",
+     "kind": "slice",
+     "slice": "chambers",
+     "label": "Enter the three memory chambers",
+     "music": "find_the_internal_breach_146",
+     "open": [],
+     "close": [],
+     "parts": {
+      "a": [
+       "A146_035",
+       "A146_036",
+       "A146_037"
+      ],
+      "b": [
+       "A146_038",
+       "A146_039",
+       "A146_040",
+       "A146_041",
+       "A146_042"
+      ],
+      "c": [
+       "A146_043",
+       "A146_044",
+       "A146_045",
+       "A146_046",
+       "A146_047",
+       "A146_048",
+       "A146_049"
+      ]
+     }
     },
     {
      "id": "A146E",
-     "title": "Find The Internal Breach",
-     "location": "THE ORIGIN’S MEMORY",
-     "kind": "trace",
-     "to": "vault-gate",
-     "label": "Find The Internal Breach",
-     "music": "find_the_internal_breach_146",
+     "title": "Locate Dr. Voss",
+     "location": "THE MEMORY VAULT — THE DAMAGED TERMINAL",
+     "kind": "slice",
+     "slice": "goto",
+     "to_point": "terminal",
+     "label": "Find Dr. Voss's damaged terminal",
+     "music": "locate_dr_voss_146",
      "open": [],
      "close": [
-      "A146_035",
-      "A146_036",
-      "A146_037",
-      "A146_038",
-      "A146_039",
-      "A146_040",
-      "A146_041",
-      "A146_042",
-      "A146_043",
-      "A146_044",
-      "A146_045",
-      "A146_046",
-      "A146_047",
-      "A146_048",
-      "A146_049"
-     ],
-     "stage": "desert_road"
-    },
-    {
-     "id": "A146F",
-     "title": "Locate Dr. Voss",
-     "location": "THE ORIGIN’S MEMORY",
-     "kind": "cutscene",
-     "music": "locate_dr_voss_146",
-     "open": [
       "A146_050",
       "A146_051",
       "A146_052",
@@ -24667,37 +24663,35 @@
       "A146_058",
       "A146_059",
       "A146_060"
-     ],
-     "close": [],
-     "stage": "memory"
+     ]
     },
     {
-     "id": "A146G",
+     "id": "A146F",
      "title": "Defend The Original Memory",
-     "location": "THE ORIGIN’S MEMORY",
-     "kind": "survive",
-     "amount": 75,
-     "label": "Defend The Original Memory",
+     "location": "THE MEMORY VAULT — THE CENTRAL ARCHIVE",
+     "kind": "slice",
+     "slice": "anchors",
+     "label": "Restore the three memory anchors, one at a time",
      "music": "defend_the_original_memory_146",
-     "open": [],
-     "close": [
+     "open": [
       "A146_061",
       "A146_062"
      ],
+     "close": [],
      "radio": [
       "A146_063",
       "A146_064",
       "A146_065",
       "A146_066"
-     ],
-     "stage": "memory"
+     ]
     },
     {
-     "id": "A146H",
+     "id": "A146G",
      "title": "The Memory Eater",
-     "location": "THE ORIGIN’S MEMORY",
-     "kind": "boss",
-     "label": "Defeat The Memory Eater",
+     "location": "THE MEMORY VAULT — THE INNER MEMORY CHAMBER",
+     "kind": "slice",
+     "slice": "boss",
+     "label": "Contain the Memory Eater",
      "boss": "146-the-memory-eater",
      "boss_name": "The Memory Eater",
      "music": "the_memory_eater_146",
@@ -24717,17 +24711,20 @@
       "A146_077",
       "A146_078"
      ],
-     "radio": [
-      "A146_079",
-      "A146_080",
-      "A146_081"
-     ],
-     "stage": "vault"
+     "parts": {
+      "p1": [
+       "A146_079"
+      ],
+      "p2": [
+       "A146_080",
+       "A146_081"
+      ]
+     }
     },
     {
-     "id": "A146I",
+     "id": "A146H",
      "title": "Access The Final Memory",
-     "location": "THE ORIGIN’S MEMORY",
+     "location": "THE MEMORY VAULT — THE INNER MEMORY CHAMBER",
      "kind": "cutscene",
      "music": "access_the_final_memory_146",
      "open": [
@@ -24739,13 +24736,12 @@
       "A146_087",
       "A146_088"
      ],
-     "close": [],
-     "stage": "memory"
+     "close": []
     },
     {
-     "id": "A146J",
+     "id": "A146I",
      "title": "The Second Memory",
-     "location": "THE ORIGIN’S MEMORY",
+     "location": "THE MEMORY VAULT — THE INNER MEMORY CHAMBER",
      "kind": "cutscene",
      "music": "the_second_memory_146",
      "open": [
@@ -24761,13 +24757,12 @@
       "A146_098",
       "A146_099"
      ],
-     "close": [],
-     "stage": "memory"
+     "close": []
     },
     {
-     "id": "A146K",
+     "id": "A146J",
      "title": "The Memory Survives",
-     "location": "THE ORIGIN’S MEMORY",
+     "location": "THE SHATTERED ORIGIN — THE OUTER CHAMBER",
      "kind": "cutscene",
      "music": "the_memory_survives_146",
      "open": [
@@ -24787,8 +24782,7 @@
       "A146_113",
       "A146_114"
      ],
-     "close": [],
-     "stage": "memory"
+     "close": []
     }
    ]
   },
