@@ -303,7 +303,7 @@ static func worn_exotic(d: Dictionary) -> Dictionary:
 
 ## a fresh relic armour piece as an item (no id yet)
 static func exotic_piece(e: Dictionary) -> Dictionary:
-	return { "name": e.name, "slot": e.slot, "element": "BALLISTIC", "exo": e.id, "frame": "", "cls": "", "rarity": "exotic" }
+	return { "name": e.name, "slot": e.slot, "element": "BALLISTIC", "exo": e.id, "frame": "", "cls": "", "rarity": "exotic", "atier": 5 }
 
 # --------------------------------------------------------------------------------------------- set bonuses in play
 ## (owner, Jan 1: "Yes" — the armour sets' 2- and 4-piece bonuses had shown on the card and done nothing). The worn
@@ -334,7 +334,28 @@ static func set_effects(d: Dictionary) -> Dictionary:
 				out[e] = float(out.get(e, 0.0)) + float(fx[e])
 	return out
 
+## the triggered perks of the sets worn at four pieces (Armor 3.0's 4-piece perks, owner Jan 1 15:26 "Add everything we
+## are missing"): ids from data/gear.json "setPerks", each set's "four" naming one as its "trigger"; gunplay.gd fires them
+static func set_perks(d: Dictionary) -> Array:
+	var out: Array = []
+	var count := set_counts(d)
+	for id in count:
+		if int(count[id]) >= 4:
+			var t := String(armor_set(String(id)).get("four", {}).get("trigger", ""))
+			if t != "" and t not in out:
+				out.append(t)
+	return out
+
+static func set_perk(id: String) -> Dictionary:
+	for e in data().get("setPerks", []):
+		if String(e.id) == id:
+			return e
+	return {}
+
 static func apply_sets(feats: Dictionary, d: Dictionary) -> void:
+	var perks := set_perks(d)
+	if not perks.is_empty():
+		feats["set_perks"] = perks
 	var fx := set_effects(d)
 	var v := func(k: String) -> float: return float(fx.get(k, 0.0))
 	if v.call("weaponDamage") != 0.0:
@@ -480,6 +501,8 @@ static func roll_drop(d: Dictionary, source: String, roll: float, op_power: floa
 		# a boss's armour drop is a relic piece one time in four, an elite's one in twelve
 		if not exos.is_empty() and r.randf() < (0.25 if source == "boss" else (0.08 if source == "elite" else 0.0)):
 			it = exotic_piece(exos[r.randi() % exos.size()])
+		else:
+			it.atier = drop_tier(source, r.randf())      # Armor 3.0's gear tier, by where it dropped
 	elif not pool.is_empty():
 		var w: Dictionary = pool[r.randi() % pool.size()]
 		it = { "name": w.name, "slot": w.slot, "element": w.element, "frame": w.frame, "cls": w.cls, "rarity": w.rarity }
@@ -839,7 +862,8 @@ static func engram_of(d: Dictionary, rarity: String, op_power: float, rng_seed: 
 	if rarity != "exotic" and r.randf() < 0.4 and not sets.is_empty():
 		var s: Dictionary = sets[r.randi() % sets.size()]
 		var slot: String = ARMOR_SLOTS[r.randi() % ARMOR_SLOTS.size()]
-		it = { "name": s.pieces[slot], "slot": slot, "element": s.element, "set": s.id, "frame": "", "cls": "" }
+		it = { "name": s.pieces[slot], "slot": slot, "element": s.element, "set": s.id, "frame": "", "cls": "",
+			"atier": int(TIER_OF_RARITY.get(rarity, 3)) }
 	elif rarity == "exotic" and not exos.is_empty() and r.randf() < 0.5:
 		it = exotic_piece(exos[r.randi() % exos.size()])      # half the relic engrams are relic armour
 	else:
@@ -869,7 +893,7 @@ static func grant_set(d: Dictionary, set_id: String, power: float, source: Strin
 	var out: Array = []
 	for slot in ARMOR_SLOTS:
 		var it := { "name": st.pieces[slot], "slot": slot, "element": st.element, "set": st.id, "frame": "", "cls": "",
-			"rarity": "exotic", "power": int(clampf(power, 80.0, 500.0)), "level": 1, "source": source }
+			"rarity": "exotic", "power": int(clampf(power, 80.0, 500.0)), "level": 1, "source": source, "atier": 5 }
 		it.id = "drop-%d" % int(d.next_id)
 		d.next_id = int(d.next_id) + 1
 		(d.items as Array).append(it)
@@ -953,44 +977,87 @@ const STATS := ["mobility", "resilience", "recovery", "discipline", "intellect",
 ## their names are ours (owner Jan 1 14:56: Destiny's own six renamed by what each does); the ids stay, so saves keep rolls
 const STAT_NAME := { "mobility": "Stride", "resilience": "Bulwark", "recovery": "Reboot", "discipline": "Ordnance", "intellect": "Surge", "strength": "Impact" }
 const STAT_TEXT := {
-	"mobility": "run 1.2% faster and dodge 3% sooner a tier",
-	"resilience": "take 1.2% less damage and +1.5 hull a tier",
-	"recovery": "the shield starts back 4% sooner a tier",
-	"discipline": "grenades recharge 5% faster a tier",
-	"intellect": "the super charges 4% faster a tier",
-	"strength": "melee hits 3% harder a tier",
+	"mobility": "run 1.2% faster and dodge 3% sooner every 10",
+	"resilience": "take 1.2% less damage and +1.5 hull every 10",
+	"recovery": "the shield starts back 4% sooner every 10",
+	"discipline": "grenades recharge 5% faster every 10",
+	"intellect": "the super charges 4% faster every 10",
+	"strength": "melee hits 3% harder every 10",
 }
-const STAT_CAP := 100
-## a piece's stat total by rarity [low, high]
-const STAT_TOTAL := { "common": [34, 42], "uncommon": [40, 48], "rare": [46, 56], "epic": [52, 64], "legendary": [52, 64], "exotic": [58, 68] }
+## Armor 3.0 (owner Jan 1 15:26, "Add everything we are missing"): every point counts (no tiers of ten) up to 200 a stat
+const STAT_CAP := 200
+## a piece's stat total by its gear tier [low, high] (Destiny's five tiers)
+const TIER_TOTAL := { 1: [48, 53], 2: [53, 58], 3: [59, 64], 4: [65, 72], 5: [73, 75] }
+## the tier a piece has when it carries none (pieces from before tiers): by rarity
+const TIER_OF_RARITY := { "common": 1, "uncommon": 2, "rare": 3, "epic": 4, "legendary": 4, "exotic": 5 }
+## a rarity's old stat band, kept for anything that still asks
+const STAT_TOTAL := { "common": [48, 53], "uncommon": [53, 58], "rare": [59, 64], "epic": [65, 72], "legendary": [65, 72], "exotic": [73, 75] }
+## the archetypes (Armor 3.0's): which stat a piece rolls highest, which second; our own names
+const ARCHETYPES := {
+	"brawler":   { "name": "Brawler",   "primary": "strength",   "secondary": "resilience" },
+	"grenadier": { "name": "Grenadier", "primary": "discipline", "secondary": "intellect" },
+	"sentinel":  { "name": "Sentinel",  "primary": "resilience", "secondary": "recovery" },
+	"paragon":   { "name": "Paragon",   "primary": "intellect",  "secondary": "strength" },
+	"runner":    { "name": "Runner",    "primary": "mobility",   "secondary": "discipline" },
+	"medic":     { "name": "Medic",     "primary": "recovery",   "secondary": "intellect" },
+	"skirmisher":{ "name": "Skirmisher","primary": "mobility",   "secondary": "strength" },
+	"anchor":    { "name": "Anchor",    "primary": "resilience", "secondary": "discipline" },
+	"tactician": { "name": "Tactician", "primary": "recovery",   "secondary": "discipline" },
+}
+## a Tier 5 piece can be tuned: +TUNE to one stat, -TUNE from another
+const TUNE := 5
 
-## rolls a piece's six stats from a seed: two groups of three (mobility/resilience/recovery, discipline/intellect/strength)
-## share the total, each stat 2..30, Destiny's spread
-static func roll_stats(seed_text: String, rarity: String, slot: String) -> Dictionary:
+static func tier_of(it: Dictionary) -> int:
+	var t: Variant = it.get("atier", null)
+	if t != null:
+		return clampi(int(t), 1, 5)
+	return int(TIER_OF_RARITY.get(rarity_of(it), 3))
+
+static func archetype_of(it: Dictionary) -> String:
+	var a := String(it.get("arch", ""))
+	if ARCHETYPES.has(a):
+		return a
+	var keys := ARCHETYPES.keys()
+	return String(keys[absi(hash("arch:" + String(it.get("id", it.get("name", ""))))) % keys.size()])
+
+## a drop's tier by where it came from: plain foes 1-2, elites 2-3, bosses 3-4 (Tier 5 one time in seven)
+static func drop_tier(source: String, roll: float) -> int:
+	match source:
+		"boss":
+			return 5 if roll < 0.15 else (4 if roll < 0.65 else 3)
+		"elite":
+			return 3 if roll < 0.4 else 2
+	return 2 if roll < 0.3 else 1
+
+## rolls a piece's six stats from a seed (Armor 3.0): the tier sets the total, the archetype puts the most in its
+## primary (to 30) and the next in its secondary (to 25), a third stat takes most of the rest (to 20), the others a point
+## or two
+static func roll_stats(seed_text: String, tier: int, slot: String, arch := "") -> Dictionary:
 	var out := {}
-	if slot == "classItem":
-		for k in STATS:
-			out[k] = 2
-		return out
+	for k in STATS:
+		out[k] = 0
 	var r := RandomNumberGenerator.new()
-	r.seed = hash("stats:" + seed_text)
-	var band: Array = STAT_TOTAL.get(rarity, STAT_TOTAL.rare)
+	r.seed = hash("stats3:" + seed_text)
+	var band: Array = TIER_TOTAL.get(clampi(tier, 1, 5), TIER_TOTAL[3])
 	var total := r.randi_range(int(band[0]), int(band[1]))
-	var halves := [total / 2, total - total / 2]
-	for g in 2:
-		var left: int = halves[g]
-		var keys: Array = STATS.slice(g * 3, g * 3 + 3)
-		var a := r.randi_range(maxi(2, left - 60), mini(30, left - 4))
-		var b := r.randi_range(maxi(2, left - a - 30), mini(30, left - a - 2))
-		var vals := [a, b, left - a - b]
-		# shuffle which stat gets the big roll
-		for i in range(2, 0, -1):
-			var j := r.randi_range(0, i)
-			var t: int = vals[i]
-			vals[i] = vals[j]
-			vals[j] = t
-		for i in 3:
-			out[keys[i]] = int(vals[i])
+	var a: Dictionary = ARCHETYPES.get(arch, ARCHETYPES.brawler)
+	var p := mini(30, int(round(total * 0.41)))
+	var s2 := mini(25, int(round(total * 0.34)))
+	out[a.primary] = p
+	out[a.secondary] = s2
+	var rest := total - p - s2
+	var others: Array = STATS.filter(func(k: String) -> bool: return k != a.primary and k != a.secondary)
+	var third: String = others[r.randi() % others.size()]
+	var t3 := mini(20, rest)
+	out[third] = t3
+	rest -= t3
+	var i := 0
+	while rest > 0:
+		var k: String = others[i % others.size()]
+		if int(out[k]) < 30:
+			out[k] = int(out[k]) + 1
+			rest -= 1
+		i += 1
 	return out
 
 ## a piece's stats ({} for weapons)
@@ -999,9 +1066,34 @@ static func piece_stats(it: Dictionary) -> Dictionary:
 	if slot not in ARMOR_SLOTS:
 		return {}
 	var st: Variant = it.get("stats")
+	var out: Dictionary
 	if st is Dictionary and (st as Dictionary).size() == STATS.size():
-		return st
-	return roll_stats(String(it.get("id", it.get("name", ""))), rarity_of(it), slot)
+		out = (st as Dictionary).duplicate()
+	else:
+		out = roll_stats(String(it.get("id", it.get("name", ""))), tier_of(it), slot, archetype_of(it))
+	# a Tier 5 piece's tuning: +5 to one stat, -5 from another
+	var tu: Variant = it.get("tune")
+	if tier_of(it) >= 5 and tu is Dictionary and out.has(String(tu.get("up", ""))) and out.has(String(tu.get("down", ""))) and tu.up != tu.down:
+		out[tu.up] = int(out[tu.up]) + TUNE
+		var give := mini(TUNE, int(out[tu.down]))      # never a free point: what comes off is what goes on
+		out[tu.down] = int(out[tu.down]) - give
+		out[tu.up] = int(out[tu.up]) - TUNE + give
+	return out
+
+## tunes a Tier 5 piece: +5 to `up`, -5 from `down` ("" for either clears it); "" or why not
+static func tune(d: Dictionary, id: String, up: String, down: String) -> String:
+	var at := find_any(d, id)
+	if at.is_empty():
+		return "It's gone."
+	if tier_of(at.item) < 5:
+		return "Only Tier 5 armour can be tuned."
+	if up == "" or down == "":
+		(at.item as Dictionary).erase("tune")
+		return ""
+	if up == down or up not in STATS or down not in STATS:
+		return "Pick two different stats."
+	at.item.tune = { "up": up, "down": down }
+	return ""
 
 static func piece_total(it: Dictionary) -> int:
 	var t := 0
@@ -1032,8 +1124,9 @@ static func stat_totals(d: Dictionary, bonus: Variant = null) -> Dictionary:
 		out[k] = clampi(int(out[k]), 0, STAT_CAP)
 	return out
 
+## a stat's tens (for the bars' notches); the effects themselves count every point (apply_stats)
 static func stat_tier(v: int) -> int:
-	return clampi(v / 10, 0, 10)
+	return clampi(v / 10, 0, STAT_CAP / 10)
 
 static func stat_tiers(d: Dictionary) -> Dictionary:
 	var t := stat_totals(d)
@@ -1044,7 +1137,11 @@ static func stat_tiers(d: Dictionary) -> Dictionary:
 
 ## folds the tiers into a feats dictionary (in place)
 static func apply_stats(feats: Dictionary, d: Dictionary) -> void:
-	var t := stat_tiers(d)
+	# every point counts (Armor 3.0): a stat's effect is its points / 10, no rounding down to tiers
+	var t := {}
+	var tot := stat_totals(d)
+	for k in tot:
+		t[k] = float(tot[k]) / 10.0
 	feats["speed"] = float(feats.get("speed", 1.0)) * (1.0 + 0.012 * t.mobility)
 	feats["dodge_cool"] = float(feats.get("dodge_cool", 1.0)) * (1.0 - 0.03 * t.mobility)
 	feats["taken"] = float(feats.get("taken", 1.0)) * (1.0 - 0.012 * t.resilience)
@@ -1054,7 +1151,7 @@ static func apply_stats(feats: Dictionary, d: Dictionary) -> void:
 	feats["melee"] = float(feats.get("melee", 1.0)) * (1.0 + 0.03 * t.strength)
 
 static func stat_hull(d: Dictionary) -> float:
-	return 1.5 * float(stat_tiers(d).resilience)
+	return 1.5 * float(stat_totals(d).resilience) / 10.0
 
 ## sometimes a drop brings a mod with it (one not yet unlocked); returns its id or ""
 static func roll_mod(d: Dictionary, source: String, roll: float, pick: float) -> String:
@@ -1085,7 +1182,7 @@ static func collect(d: Dictionary) -> void:
 			if not d.collected.has(key):
 				d.collected[key] = { "name": it.get("name", ""), "slot": it.get("slot", ""), "element": it.get("element", "BALLISTIC"),
 					"rarity": it.get("rarity", ""), "set": it.get("set", ""), "frame": it.get("frame", ""), "cls": it.get("cls", ""), "power": int(it.get("power", 100)),
-					"exo": it.get("exo", "") }
+					"exo": it.get("exo", ""), "atier": it.get("atier", null), "arch": it.get("arch", "") }
 
 ## what pulling a piece from Collections costs
 static func collect_price(entry: Dictionary) -> int:
@@ -1109,6 +1206,8 @@ static func pull_collection(d: Dictionary, profile: Dictionary, key: String) -> 
 		it.rarity = e.rarity
 	if String(e.get("exo", "")) != "":
 		it.exo = e.exo
+	if e.get("atier", null) != null:
+		it.atier = int(e.atier)      # Collections hands back the tier it was found at
 	d.next_id = int(d.next_id) + 1
 	d.items.append(it)
 	settle(d)

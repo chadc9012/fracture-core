@@ -1111,13 +1111,14 @@ func pick_grenade(frame: String, kind: String) -> void:
 	gear_dirty = true
 	_refresh()
 
-## Destiny's six armour stats: the worn total, its tier (every 10) as ten pips; tap one for what it does
+## the six armour stats (Armor 3.0, Jan 1): the worn total out of 200, every point counting, as a bar of ten notches
+## of 20; tap one for what it does
 func _armour_stats() -> void:
 	var tot := Gear.stat_totals(gear)
-	var tiers := 0
+	var sum := 0
 	for k in tot:
-		tiers += Gear.stat_tier(int(tot[k]))
-	_heading("ARMOUR STATS · TIER %d" % tiers)
+		sum += int(tot[k])
+	_heading("ARMOUR STATS · TOTAL %d" % sum)
 	var grid := GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 6)
@@ -1126,7 +1127,7 @@ func _armour_stats() -> void:
 	_list.add_child(grid)
 	for k in Gear.STATS:
 		var v := int(tot[k])
-		var t := Gear.stat_tier(v)
+		var t := v / 20          # notches of 20 up to the cap of 200
 		var b := Button.new()
 		b.focus_mode = Control.FOCUS_NONE
 		b.flat = true
@@ -1139,7 +1140,7 @@ func _armour_stats() -> void:
 		v2.add_theme_constant_override("separation", 3)
 		b.add_child(v2)
 		var l := Label.new()
-		l.text = "%s  %d  ·  T%d" % [String(Gear.STAT_NAME[k]).to_upper(), v, t]
+		l.text = "%s  %d / %d" % [String(Gear.STAT_NAME[k]).to_upper(), v, Gear.STAT_CAP]
 		l.add_theme_font_override("font", _spaced)
 		l.add_theme_font_size_override("font_size", 10)
 		l.add_theme_color_override("font_color", Color(0.96, 0.82, 0.4) if t >= 10 else Color(0.88, 0.9, 0.94))
@@ -1158,7 +1159,7 @@ func _armour_stats() -> void:
 			pips.add_child(p)
 		var kk := String(k)
 		b.pressed.connect(func() -> void:
-			_note.text = "%s %d (tier %d): %s." % [Gear.STAT_NAME[kk], int(Gear.stat_totals(gear)[kk]), Gear.stat_tier(int(Gear.stat_totals(gear)[kk])), Gear.STAT_TEXT[kk]])
+			_note.text = "%s %d of %d: %s — every point counts." % [Gear.STAT_NAME[kk], int(Gear.stat_totals(gear)[kk]), Gear.STAT_CAP, Gear.STAT_TEXT[kk]])
 		grid.add_child(b)
 
 ## the armour sets' bonuses that are live (Destiny's set bonuses): two pieces, four pieces
@@ -1173,8 +1174,9 @@ func _set_bonus_text() -> String:
 		var st := Gear.armor_set(String(id))
 		var n: int = count[id]
 		if n >= 2:
-			lines.append("%s %d/5 · %s%s" % [st.get("name", id), n, String(st.get("two", {}).get("name", "")),
-				(" + " + String(st.get("four", {}).get("name", ""))) if n >= 4 else ""])
+			var sp := Gear.set_perk(String(st.get("four", {}).get("trigger", ""))) if n >= 4 else {}
+			lines.append("%s %d/5 · %s%s%s" % [st.get("name", id), n, String(st.get("two", {}).get("name", "")),
+				(" + " + String(st.get("four", {}).get("name", ""))) if n >= 4 else "", (" + " + String(sp.name)) if not sp.is_empty() else ""])
 	return "\n".join(lines) if not lines.is_empty() else "No set bonus — wear 2 pieces of a set."
 
 # --- the bag and the inspect card (CHARACTER) ---------------------------------------------------------------------------
@@ -1415,6 +1417,14 @@ func _inspect(body: VBoxContainer, it: Dictionary) -> void:
 				body.add_child(nl)
 		var ps := Gear.piece_stats(it)
 		var wsx := Gear.piece_stats(worn) if not (worn.is_empty() or on) else {}
+		# Armor 3.0: the gear tier and the archetype
+		var tl := Label.new()
+		tl.name = "ArmourTier"
+		var arch: Dictionary = Gear.ARCHETYPES[Gear.archetype_of(it)]
+		tl.text = "TIER %d  ·  %s — high %s, then %s" % [Gear.tier_of(it), arch.name, Gear.STAT_NAME[arch.primary], Gear.STAT_NAME[arch.secondary]]
+		tl.add_theme_font_size_override("font_size", 13)
+		tl.modulate = RARITY.exotic if Gear.tier_of(it) >= 5 else Color(0.86, 0.9, 0.96)
+		body.add_child(tl)
 		_heading("STATS · TOTAL %d%s" % [Gear.piece_total(it), "" if wsx.is_empty() else "   (worn: %d)" % Gear.piece_total(worn)], body)
 		for k in Gear.STATS:
 			body.add_child(_stat_bar(String(Gear.STAT_NAME[k]), int(ps.get(k, 0)), int(wsx.get(k, -1)), 30.0))
@@ -1425,11 +1435,45 @@ func _inspect(body: VBoxContainer, it: Dictionary) -> void:
 				var bonus: Dictionary = st.get(k, {})
 				var l := Label.new()
 				l.text = "%s · %s — %s" % ["2 pieces" if k == "two" else "4 pieces", bonus.get("name", ""), bonus.get("description", "")]
+				# the 4-piece's triggered perk (gear_store.gd set_perks)
+				var sp := Gear.set_perk(String(bonus.get("trigger", "")))
+				if not sp.is_empty():
+					l.text += "\n      + %s: %s" % [sp.name, sp.text]
 				l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				l.add_theme_font_size_override("font_size", 13)
 				body.add_child(l)
+	if Gear.tier_of(it) >= 5 and slot in Gear.ARMOR_SLOTS:
+		_tune_row(body, it)
 	_mod_row(body, it)
 	_actions(body, it, on)
+
+## a Tier 5 piece's tuning (Armor 3.0): +5 to one stat, -5 from another; each tap moves the + to the next stat, the -
+## coming from the piece's lowest other stat
+func _tune_row(body: VBoxContainer, it: Dictionary) -> void:
+	var tu: Dictionary = it.get("tune", {}) if it.get("tune") is Dictionary else {}
+	var row := HBoxContainer.new()
+	body.add_child(row)
+	var l := Label.new()
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.add_theme_font_size_override("font_size", 12)
+	l.text = "TUNED · +%d %s, -%d %s" % [Gear.TUNE, Gear.STAT_NAME[tu.up], Gear.TUNE, Gear.STAT_NAME[tu.down]] if not tu.is_empty() else "TUNING · Tier 5: move 5 points between two stats"
+	row.add_child(l)
+	var id := String(it.id)
+	var b := _small(row, "TUNE", func() -> void:
+		var i := (Gear.STATS.find(String(tu.get("up", ""))) + 1) % (Gear.STATS.size() + 1)
+		if i >= Gear.STATS.size():
+			Gear.tune(gear, id, "", "")
+		else:
+			var up: String = Gear.STATS[i]
+			var base := Gear.piece_stats(Gear.find_any(gear, id).item.duplicate().merged({ "tune": null }, true))
+			var down := ""
+			for k in Gear.STATS:      # the lowest other stat that can give up the full 5
+				if k != up and int(base[k]) >= Gear.TUNE and (down == "" or int(base[k]) < int(base[down])):
+					down = k
+			Gear.tune(gear, id, up, down)
+		gear_dirty = true
+		_refresh())
+	b.name = "TuneButton"
 
 ## the inspect card's buttons, Destiny's: EQUIP / TAKE OFF (or TO THE BAG from the vault and the Postmaster), then LOCK,
 ## VAULT, INFUSE and DISMANTLE (two taps; the second shows what it gives)

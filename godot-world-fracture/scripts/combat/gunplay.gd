@@ -1020,6 +1020,12 @@ func _step_recoil(dt: float, cam: Camera3D) -> void:
 
 func step(dt: float, cam: Camera3D, trigger: bool, reload: bool, moving_speed: float) -> void:
 	warm += dt
+	_momentum_t = maxf(0.0, _momentum_t - dt)
+	# Slide Load (a set's 4-piece perk): a slide's start reloads the gun in hand from its reserve
+	var sliding := player != null and "slide_t" in player and float(player.slide_t) > 0.0
+	if sliding and not _was_sliding and has_set_perk("slide_reload"):
+		_top_up(gun(), 1.0)
+	_was_sliding = sliding
 	_brass_wait = maxf(_brass_wait - dt, 0.0)
 	# primary ammo never runs dry (Destiny): the bag holds at least a magazine behind the one loaded
 	for pg in guns:
@@ -1238,6 +1244,8 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 			if head:
 				dmg *= float(feats.get("head", 1.0))
 			dmg *= feat_out() * float(feats.get("weapon_damage", 1.0))     # the armour sets' bonus (gear_store.gd apply_sets)
+			if _momentum_t > 0.0:
+				dmg *= 1.15     # Momentum (a set's 4-piece perk): a kill's damage surge
 		var energy: bool = g.frame == "FUSION" or g.element != "BALLISTIC"
 		var shield_k: float = float(el.shield) if g.element != "BALLISTIC" else 1.5
 		var matched := shield_matches(hit_t, g.element)
@@ -1642,6 +1650,46 @@ func _feat_kill(t: Target, kind: String, head: bool) -> void:
 			player.punch_fov(-2.6 if head else -1.6)
 		if close and bool(feats.get("dodge_refund", false)) and Feats.now_s() - float(Feats.live.dodge_at) <= 2.0:
 			close.refund_dodge()
+		_set_perk_kill(kind, head)
+
+# --- the armour sets' 4-piece perks (gear_store.gd set_perks; owner Jan 1 15:26: Armor 3.0's triggered set perks) -------
+var _momentum_t := 0.0
+var _was_sliding := false
+
+func has_set_perk(id: String) -> bool:
+	return feats is Dictionary and id in (feats.get("set_perks", []) as Array)
+
+## a magazine topped up by `frac` of a full one, out of the reserve
+func _top_up(g: Weapons.Gun, frac: float) -> void:
+	if g == null:
+		return
+	var want := mini(g.mag_max() - g.mag, int(ceil(float(g.mag_max()) * frac)))
+	var take := mini(want, g.reserve)
+	if take > 0:
+		g.mag += take
+		g.reserve -= take
+
+## what each perk does on a kill: kind is GUN, GRENADE, MELEE or FINISHER
+func _set_perk_kill(kind: String, head: bool) -> void:
+	if not (feats is Dictionary) or (feats.get("set_perks", []) as Array).is_empty():
+		return
+	var r: Node = roster
+	if has_set_perk("rearm") and kind == "GUN" and head and grenades:
+		Grenades.step_pouch(grenades.pouch, float(grenades.def().cooldown) * 0.25)
+	if has_set_perk("blast_echo") and kind == "GRENADE" and grenades:
+		Grenades.step_pouch(grenades.pouch, float(grenades.def().cooldown) * 0.4)
+	if has_set_perk("bloodline") and kind in ["MELEE", "FINISHER"] and r and float(r.down) <= 0.0:
+		r.hull = minf(float(r.hull_max), float(r.hull) + 30.0)
+	if has_set_perk("resupply") and kind == "FINISHER":
+		for g in guns:
+			if g.ammo == "special":
+				g.reserve = maxi(g.reserve, Weapons.start_reserve(g.frame, g.arch))
+	if has_set_perk("second_skin") and r and float(r.hull) < float(r.hull_max) * 0.3:
+		r.shield = float(r.shield_max)
+	if has_set_perk("momentum"):
+		_momentum_t = 4.0
+	if has_set_perk("chain_reload") and kind == "GUN":
+		_top_up(gun(), 1.0 / 3.0)
 
 func tracer(from: Vector3, to: Vector3, col := Color(1.0, 0.85, 0.55)) -> void:
 	var mi := MeshInstance3D.new()

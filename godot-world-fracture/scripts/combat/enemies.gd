@@ -1133,6 +1133,9 @@ func _hit_operator(damage: float, src := Vector3.INF, melee := false, attacker: 
 	damage *= level_damage(level)   # the hostile's level (a boss's too: it hits through here)
 	if gunplay and gunplay.feats is Dictionary:
 		damage *= float(gunplay.feats.get("taken", 1.0))     # the chest's Shock Padding (gear_store.gd MODS)
+		# Phase Guard (a set's 4-piece perk): 40% less for 2 seconds after a dodge
+		if gunplay.has_method("has_set_perk") and gunplay.has_set_perk("phase_guard") and Feats.now_s() - float(Feats.live.get("dodge_at", -99.0)) <= 2.0:
+			damage *= 0.6
 	_operator_flinch(damage, src, melee)
 	# where it came from (touch_controls.gd hurt_from): a red arc round the crosshair pointing at the shooter
 	if src != Vector3.INF and gunplay and gunplay.has_method("_controls"):
