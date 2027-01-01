@@ -109,6 +109,8 @@ const FAMILIES: Record<ArmorFamily, { slots: [string, string, string, string, st
     ["gale-regent", "Gale Regent", "#9fd6ff", "Cloud-silk and storm-iron from the Regent's crown. The hem never stops moving.", "ARC", ["Tailwind", { moveSpeed: 0.07 }], ["Eye of the Storm", { moveSpeed: 0.05, abilityRecharge: 0.08 }], ["unique-encounter"], null, "reality"],
     ["lightweaver", "Lightweaver", "#7dffb8", "Woven aurora, fine as thread and warm as breath. It shifts colour when you turn.", "CRYO", ["Warp and Weft", { abilityRecharge: 0.08 }], ["Finished Colour", { abilityRecharge: 0.08, weaponDamage: 0.07 }], ["unique-encounter"], null, "reality"],
     ["vault-warden", "Vault Warden", "#6f8a8e", "Reef-stone plate from the Warden's post. Weathered, patient, and very hard to move.", "KINETIC", ["Sentry", { resist: 0.1 }], ["Promise Kept", { resist: 0.08, regen: 0.8 }], ["unique-encounter"], null, "heavy"],
+    ["last-dispatcher", "Last Dispatcher", "#ffb347", "Amber lane-light plating from the hub's old dispatch mind. It always points the way out.", "ARC", ["Green Wave", { moveSpeed: 0.07 }], ["Rerouted", { moveSpeed: 0.05, abilityRecharge: 0.08 }], ["unique-encounter"], null, "tech"],
+    ["the-hush", "The Hush", "#dfe9f0", "Silence-lined rime plate. Nothing you wear in it makes a sound.", "CRYO", ["Muffled", { resist: 0.07 }], ["Heard", { resist: 0.07, weaponDamage: 0.07 }], ["unique-encounter"], null, "stealth"],
   ] },
   // the story's own armour (owner, Dec 25: "make everything fit with the main storyline"): one set for each chapter of the
   // Fracture Descent, handed over whole when the chapter's last mission is done (godot story_rewards.gd). Never sold.

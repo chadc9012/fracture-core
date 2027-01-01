@@ -513,7 +513,7 @@ CAST = {
     "VAELITH": (LT, 270, "vyrak"), "THE RED RONIN": (LT, 380, "plain"), "THE BLACK MARKET PHANTOM": (LT, 15, "comms"),
     "THE CLOCKWORK SAINT": ("en-gb-alan-low", None, "tv"), "THE ETERNAL HUNTRESS": (LT, 255, "crown"),
     "THE EXILED ARCHITECT": (LT, 750, "plain"), "THE IRON BEHEMOTH": ("en-gb-alan-low", None, "robot"),
-    "THE GALE REGENT": (LT, 330, "crown"), "THE LIGHTWEAVER": (LT, 255, "crown"), "THE VAULT WARDEN": (LT, 330, "robot"),
+    "THE GALE REGENT": (LT, 330, "crown"), "THE LAST DISPATCHER": (LT, 330, "robot"), "THE HUSH": (LT, 255, "crown"), "THE LIGHTWEAVER": (LT, 255, "crown"), "THE VAULT WARDEN": (LT, 330, "robot"),
     "THE KING BENEATH THE CITY": (LT, 645, "robot"), "THE VERDANT SOVEREIGN": (LT, 690, "fracture"),
 }
 FALLBACK = (LT, 885, "plain")

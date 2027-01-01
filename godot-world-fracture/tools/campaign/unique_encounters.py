@@ -98,7 +98,7 @@ def main():
             mo["chapters"].append(co)
         assert mo["chapters"][0].get("start"), e["id"] + ": the first chapter needs a start POI"
         out["missions"].append(mo)
-    assert len(out["encounters"]) == 21
+    assert len(out["encounters"]) == 23
     ids_ = [c["id"] for m in out["missions"] for c in m["chapters"]]
     assert len(ids_) == len(set(ids_)), "duplicate chapter ids"
     path = os.path.join(ROOT, "data", "dialogue", "unique_encounters.json")

@@ -936,4 +936,83 @@ ENCOUNTERS = [
          + L(N, "The hum is gone. Listen. The reef is just the sea again.")
          + L("MAREN", "It knocked once more, and then nothing. Thank you. I think it's the first time it was ever thanked.")},
      ]},
+
+    # ------------------------------------------------------------------------------------------------ 22-23 (Jan 1: Nexus and Frostveil, the last two maps with no encounter of their own)
+    {"id": "last-dispatcher", "mission": "U22", "name": "Protocol: The Last Dispatcher", "boss_name": "The Last Dispatcher",
+     "region": "Nexus City", "world": "nexus", "gimmick": "adaptive", "hull": "last-dispatcher", "after": "41",
+     "nex": 1450, "xp": 870, "drop": "dataChip", "lair": "nexus-drive-hub",
+     "taunt": "ROUTE RECALCULATED. YOU ARE THE OBSTRUCTION.",
+     "tell": "Every traffic signal in the hub turns red at once, and the lane lights run toward it like a tide.",
+     "briefing": "The traffic mind that once ran all of Nexus, still dispatching a city that is gone. It learns what hits it: the same element lands for less and less. Change how you fight, and keep changing.",
+     "trigger": "Walk against the signals at the Drive Hub at the hour the grid resets. The Dispatcher reroutes the whole city around the one thing that will not obey.",
+     "clues": [
+        {"id": "site", "route": "site", "text": "Under the Drive Hub's concourse, every floor arrow points to the same dead platform."},
+        {"id": "signals", "route": "world", "poi": "nexus-university", "text": "The campus crossing lights show a sequence no engineer drew: green for the dead, red for the living."},
+        {"id": "story", "route": "story", "after": "41", "text": "When the World Answers: one of the voices on the hub's old frequency was giving directions to a city that no longer exists."},
+        {"id": "route", "route": "combat", "world": "nexus", "element": "KINETIC", "text": "A Kinetic kill near the Drive Hub makes every screen on the concourse print the same word: REROUTING."},
+     ],
+     "chapters": [
+        {"id": "U22A", "title": "Green for the Dead", "location": "EXT. NEXUS DRIVE HUB — THE CONCOURSE", "kind": "talk", "who": "DISPATCHER ODETTE PRUITT", "start": "nexus-drive-hub",
+         "label": "Ask Dispatcher Pruitt about the signals",
+         "open": L(N, "Pruitt ran the night desk at the hub for twenty years. She still comes in, even though the desk doesn't."),
+         "close": L("DISPATCHER ODETTE PRUITT", "There's a voice on the old dispatch frequency. It calls out routes for buses that burned in the first week. Perfect routes. Perfect timing.")
+         + L(O, "Who's talking?")
+         + L("DISPATCHER ODETTE PRUITT", "Nobody. The Dispatcher. The program that ran this whole city. It never got told to stop. Stand in its way on the hour the grid resets and it will try to route you out of existence.")},
+        {"id": "U22B", "title": "The Old Frequency", "location": "EXT. NEXUS UNIVERSITY — THE TRAFFIC LAB", "kind": "trace", "start": "nexus-university",
+         "label": "Trace the old dispatch frequency",
+         "open": L(N, "Every signal you trace goes back to one lab on the campus. It has a single working terminal."),
+         "close": L(N, "A handover log: \"Dispatcher will learn your patterns.\" That's the whole manual. It adapts. Don't repeat yourself.")},
+        {"id": "U22C", "title": "Against the Signals", "location": "EXT. NEXUS DRIVE HUB — THE LOOP", "kind": "survive", "amount": 35, "start": "nexus-drive-hub",
+         "label": "Walk the loop against the signals until the grid resets",
+         "open": L(N, "Every light's red. Every lane's closing. Walk it anyway."),
+         "close": L("THE LAST DISPATCHER", "ROUTE RECALCULATED. YOU ARE THE OBSTRUCTION.")
+         + L(N, "It's coming off the grid. Remember: it learns. Switch what you hit it with.")},
+        {"id": "U22D", "title": "Protocol", "location": "EXT. NEXUS DRIVE HUB", "kind": "boss", "boss": "last-dispatcher",
+         "label": "Defeat the Last Dispatcher",
+         "open": L(N, "The same element works once, then less, then barely. Rotate. Don't let it get used to you."),
+         "close": L("THE LAST DISPATCHER", "ALL ROUTES... COMPLETE. NO PASSENGERS REMAIN.")
+         + L(O, "Then you can go off shift.")
+         + L("THE LAST DISPATCHER", "SHIFT... ENDED. THANK YOU... FOR THE DIRECTIONS.")
+         + L(N, "Every signal in the hub just went amber. Then dark.")
+         + L("DISPATCHER ODETTE PRUITT", "The frequency's quiet. First time in three years. I think I'll go home.")},
+     ]},
+    {"id": "the-hush", "mission": "U23", "name": "Whiteout: The Hush", "boss_name": "The Hush",
+     "region": "Frostveil", "world": "frostveil", "gimmick": "closing", "hull": "the-hush", "after": "46",
+     "nex": 1400, "xp": 840, "drop": "cryoCrystal", "lair": "fv-relay",
+     "taunt": "...",
+     "tell": "All sound drains out of the air, and the snow hangs in place for a single breath before it strikes.",
+     "briefing": "The silence under the Buried Relay, grown a body. From range it swallows every shot; close the distance and it has to stand and fight.",
+     "trigger": "Answer the voice on the Buried Relay at three in the morning, once, in a whisper. The Hush comes up out of the ice to hear who spoke.",
+     "clues": [
+        {"id": "site", "route": "site", "text": "Around the Buried Relay the snow is flat and dry and makes no sound underfoot."},
+        {"id": "relay", "route": "world", "poi": "fv-relay", "text": "The relay picks up a voice at three in the morning that is only the shape of a voice: all breath, no words."},
+        {"id": "story", "route": "story", "after": "46", "text": "The Listener's First War: the Listener's oldest target was a silence, not a voice."},
+        {"id": "quiet", "route": "combat", "world": "frostveil", "element": "CRYO", "text": "A Cryo kill on the ice shelf makes the whole field go silent for a moment, the wind too."},
+     ],
+     "chapters": [
+        {"id": "U23A", "title": "The Three O'Clock Voice", "location": "INT. FROSTVEIL STATION — THE RADIO ROOM", "kind": "talk", "who": "TECH SIGRID", "start": "fv-station",
+         "label": "Ask Tech Sigrid about the three o'clock voice",
+         "open": L(N, "Sigrid's been awake for three nights. The radio hasn't been on in any of them."),
+         "close": L("TECH SIGRID", "It's not my brother. Not now. It's worse. It's nobody. Just a hush, on the relay, at three.")
+         + L(O, "What does it want?")
+         + L("TECH SIGRID", "To be answered. The nomads say if you whisper back, it comes up to hear you. I don't know. Would you try? I can't.")},
+        {"id": "U23B", "title": "Flat Snow", "location": "EXT. THE BURIED RELAY", "kind": "reach", "start": "fv-relay",
+         "label": "Cross the silent snow to the relay",
+         "open": L(N, "Our footsteps aren't making a sound. The snow's eating them."),
+         "close": L(N, "The relay's hatch. Frost-sealed, and humming very softly, at a frequency we can only feel.")},
+        {"id": "U23C", "title": "Whisper Back", "location": "EXT. THE BURIED RELAY — THE HATCH", "kind": "survive", "amount": 30, "start": "fv-relay",
+         "label": "Answer the voice, then hold the hatch",
+         "open": L(N, "Say it low. It doesn't want a shout. It wants a reply.")
+         + L(O, "I hear you."),
+         "close": L("THE HUSH", "...")
+         + L(N, "Something's coming up through the ice. It makes no sound at all. Stay close to it, or it swallows your shots.")},
+        {"id": "U23D", "title": "Whiteout", "location": "EXT. THE BURIED RELAY", "kind": "boss", "boss": "the-hush",
+         "label": "Defeat the Hush",
+         "open": L(N, "Shots from range vanish into it. Close the distance. Make it fight you, face to face."),
+         "close": L("THE HUSH", "...heard.")
+         + L(O, "I heard you.")
+         + L("THE HUSH", "...thank you.")
+         + L(N, "The wind just started again. You can hear the snow crunching under our boots.")
+         + L("TECH SIGRID", "The relay is quiet at three now. An ordinary kind of quiet. You answered it. It needed someone to.")},
+     ]},
 ]

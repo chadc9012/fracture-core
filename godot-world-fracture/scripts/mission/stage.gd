@@ -102,6 +102,7 @@ const EXTRAS := {
 	# the First Consciousness: silver locks and beard, white and gold robes, a warm gold light about him (_person)
 	"THE ECHO": ["", "male", "athletic", 1.0, "echo-before-names"],
 	# Dec 30 (owner: spread out the side missions): the people of the new regional quests
+	"DISPATCHER ODETTE PRUITT": ["npc-business", "female", "athletic", 1.0],
 	"FIXER SABLE": ["npc-all-black", "female", "slim", 1.0],
 	"BANKER": ["npc-business", "male", "heavy", 1.0], "DARA": ["npc-engineer", "female", "slim", 1.0], "ENZO": ["npc-fisherman", "male", "athletic", 1.0],
 	"JOSS": ["npc-engineer", "male", "athletic", 1.0], "THIEF": ["npc-hoodie-backpack", "female", "slim", 1.0],
