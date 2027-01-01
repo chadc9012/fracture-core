@@ -51,6 +51,12 @@ wetness={
 "value": 0.0
 }
 
+[physics]
+
+; Jolt (owner, Jan 1: "Jolt physics"): Godot 4.6's built-in Jolt for the few nodes on the physics server — the
+; raycast car rig, Mission 1's walker, the road sampler's rays, the zones. Most collision is the game's own boxes.
+3d/physics_engine="Jolt Physics"
+
 [rendering]
 ; computers draw with the compatibility renderer (owner, Dec 25: his guides for the Intel MacBook Pro — baked light,
 ; reflection probes, PBR contrast, no heavy real-time GI; was forward_plus since Dec 6, scripts/vfx/desktop_look.gd only
