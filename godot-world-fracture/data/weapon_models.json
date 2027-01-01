@@ -1,5 +1,5 @@
 {
-  "_about": "Which model each worn weapon shows (gear_store.gd model_for): an item takes `names[item name]` if listed, else the exotic model for an exotic of these frames, else one of `frames[frame]` picked by a hash of its name, so every item of a frame keeps the same look and different items differ. Files are models/weapons/<file>; a file that is not there yet falls back to the frame's own model (weapons.gd FRAMES). Melee items show holstered (gunplay.gd _melee). Nov 28 2026, owner: \"i want more weapons and armor\".",
+  "_about": "Which model each worn weapon shows (gear_store.gd model_for): an item takes `names[item name]` if listed, else the exotic model for an exotic of these frames, else one of `frames[frame]` picked by a hash of its name, so every item of a frame keeps the same look and different items differ. Files are models/weapons/<file>; a file that is not there yet falls back to the frame's own model (weapons.gd FRAMES). Melee items show holstered (gunplay.gd _melee). Nov 28 2026, owner: \"i want more weapons and armor\". Jan 1 2027: keyed by the frame the gun fires as (Weapons.frame_for) — hand cannons the revolver, plain sidearms the pistol, scouts their own list.",
   "frames": {
     "AUTO": [
       "rifle.glb",
@@ -18,7 +18,6 @@
       "smg-plasma.glb"
     ],
     "SIDEARM": [
-      "pistol.glb",
       "revolver.glb"
     ],
     "FUSION": [
@@ -65,11 +64,17 @@
       "launcher.glb"
     ],
     "GL": [
-      "grenade-launcher.glb",
-      "launcher.glb"
+      "grenade-launcher.glb"
     ],
     "melee:energy_blade": [
       "energy-sword.glb"
+    ],
+    "PISTOL": [
+      "pistol.glb"
+    ],
+    "MARKSMAN": [
+      "rifle-sniper.glb",
+      "bullpup.glb"
     ]
   },
   "exotic": {

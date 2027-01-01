@@ -336,10 +336,12 @@ static func model_for(it: Dictionary) -> String:
 	var pick := ""
 	if (_wm.get("names", {}) as Dictionary).has(name):
 		pick = str(_wm.names[name])
-	elif rarity_of(it) == "exotic" and str(it.get("frame", "")) in (_wm.get("exotic", {}).get("frames", []) as Array):
+	elif rarity_of(it) == "exotic" and str(it.get("slot", "")) != "melee" and Weapons.frame_for(it) in (_wm.get("exotic", {}).get("frames", []) as Array):
 		pick = str(_wm.exotic.file)
 	else:
-		var key := "melee" if str(it.get("slot", "")) == "melee" else str(it.get("frame", ""))
+		# by the frame the gun fires as (a scout is a MARKSMAN, a hand cannon a SIDEARM and a plain sidearm a PISTOL,
+		# whatever coarse frame the catalogue gave it), so each type shows its own model (Jan 1)
+		var key := "melee" if str(it.get("slot", "")) == "melee" else Weapons.frame_for(it)
 		# a melee class with models of its own (the energy blade, Dec 5) shows one of those
 		if key == "melee" and (_wm.get("frames", {}) as Dictionary).has("melee:" + str(it.get("cls", ""))):
 			key = "melee:" + str(it.get("cls", ""))

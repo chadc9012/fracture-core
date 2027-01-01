@@ -127,6 +127,9 @@ const ARCHETYPES := {
 	},
 	"GL": {
 		"wave":        { "family": "Wave", "*damage": 0.8, "projectile": { "kind": "gl", "speed": 26.0, "gravity": 18.0, "radius": 6.0 }, "label": "Short lob · wide blast" },
+		# Jan 1: two more special-ammo families, so the grenade launcher has a spread like the other types
+		"compact":     { "family": "Compact", "fire_rate": 0.55, "*damage": 0.85, "*handling": 1.3, "projectile": { "kind": "gl", "speed": 34.0, "gravity": 14.0, "radius": 3.8 }, "label": "Quick lobs · tight blast" },
+		"breach":      { "family": "Breach", "fire_rate": 0.9, "*damage": 1.25, "*recoil": 1.3, "projectile": { "kind": "gl", "speed": 44.0, "gravity": 7.0, "radius": 5.0 }, "label": "Flat, fast shell · hits hard" },
 		"drum":        { "family": "Drum", "name": "Heavy Grenade Launcher", "category": "Heavy Grenade Launcher", "ammo": "heavy", "fire_rate": 0.5, "damage": 7.2, "mag": 6, "reserve": 18,
 			"projectile": { "kind": "gl", "speed": 34.0, "gravity": 12.0, "radius": 5.5 }, "label": "Six-round drum · heavy" },
 	},
@@ -173,6 +176,9 @@ static func arch_for(item: Dictionary) -> String:
 	var named := String(item.get("arch", ""))
 	if named != "":
 		return named if fams.has(named) else ""
+	# a grenade launcher carried in the heavy slot is the heavy drum kind (its heavy ammo goes with the slot)
+	if frame == "GL" and String(item.get("slot", "")) == "heavy":
+		return "drum"
 	var pool: Array = []
 	for k in fams:
 		if not (fams[k] as Dictionary).has("ammo"):
@@ -260,10 +266,15 @@ static func frame_for(item: Dictionary) -> String:
 		return "BOW"
 	if f == "ROCKET":
 		return "ROCKET"
-	if cls == "launcher" or name.contains(" gl") or name.ends_with("gl"):
-		return "GL"
-	if String(item.get("slot", "")) == "heavy" and (name.contains("rocket") or name.contains("cataclysm") or name.contains("ender") or name.contains("launcher")):
+	# a heavy launcher named for rockets fires rockets (Jan 1: Cataclysm, World Ender, Tankbuster RL and Swarm Pod had been
+	# lobbing grenades on special ammo out of the heavy slot); any other heavy launcher is a drum grenade launcher
+	# (arch_for gives it the drum family, so it keeps heavy ammo)
+	var words := name.replace("-", " ").split(" ", false)
+	if String(item.get("slot", "")) == "heavy" and (cls == "launcher" or f == "HEAVY") \
+			and (name.contains("rocket") or "rl" in words or name.contains("cataclysm") or name.contains("ender") or name.contains("swarm")):
 		return "ROCKET"
+	if cls == "launcher" or "gl" in words:
+		return "GL"
 	if cls == "pistol" and not (name.contains("cannon") or name.contains("slugger") or name.contains("magnum") or name.contains("revolver")):
 		return "PISTOL"
 	if (cls in ["ar", "auto"] or f == "AUTO") and (name.contains("marksman") or name.contains("scout") or name.contains("dmr") or name.contains("longshot")):

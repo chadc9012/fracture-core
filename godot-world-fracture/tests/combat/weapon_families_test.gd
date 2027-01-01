@@ -116,7 +116,39 @@ func _init() -> void:
 	_check("the catalogue's %d auto rifles spread over the families" % autos.size(), spread.size() == 4 and not spread.has(""), str(spread))
 	_check("a gun's family never changes", stable)
 	var fus: Array = (data.weapons as Array).filter(func(w): return Weapons.frame_for(w) in ["FUSION", "GL"] and not w.has("arch"))
-	_check("no unnamed gun is moved to heavy by its family", fus.all(func(w): return Weapons.arch_for(w) not in ["linear", "drum"]))
+	_check("no unnamed gun is moved to heavy by its family (save a launcher carried in the heavy slot: a drum)",
+		fus.all(func(w): return Weapons.arch_for(w) != "linear" and (Weapons.arch_for(w) != "drum" or String(w.slot) == "heavy")))
+
+	# --- Jan 1 (owner "Start" on the Destiny gaps): the four types filled out, the heavy launchers fixed, each type's model
+	var count := {}
+	for w in data.weapons:
+		if String(w.get("slot", "")) == "melee":
+			continue
+		var f := Weapons.frame_for(w)
+		var k := f if f != "GL" else ("GL:heavy" if Weapons.arch_for(w) == "drum" else "GL:special")
+		count[k] = int(count.get(k, 0)) + 1
+	_check("hand cannons, scouts, pulses and both grenade launchers have at least eight guns each",
+		int(count.get("SIDEARM", 0)) >= 8 and int(count.get("MARKSMAN", 0)) >= 8 and int(count.get("PULSE", 0)) >= 8 and int(count.get("GL:special", 0)) >= 6 and int(count.get("GL:heavy", 0)) >= 8, str(count))
+	var rockets: Array = []
+	var heavy_wrong: Array = []
+	for w in data.weapons:
+		if String(w.get("cls", "")) == "launcher" and String(w.get("slot", "")) == "heavy":
+			var f := Weapons.frame_for(w)
+			var g := Weapons.Gun.new(f, Weapons.arch_for(w))
+			if f == "ROCKET":
+				rockets.append(w.name)
+			if g.ammo != "heavy":
+				heavy_wrong.append("%s %s:%s %s" % [w.name, f, Weapons.arch_for(w), g.ammo])
+	_check("the rockets fire rockets", rockets.has("Cataclysm") and rockets.has("World Ender") and rockets.has("Tankbuster RL") and rockets.has("Swarm Pod"), str(rockets))
+	_check("every launcher in the heavy slot fires heavy ammo", heavy_wrong.is_empty(), str(heavy_wrong))
+	_check("a glaive is not a grenade launcher", Weapons.frame_for({"name": "Arc Glaive", "cls": "polearm", "slot": "melee", "frame": "AUTO"}) != "GL")
+	_check("the two new special families fly their own way", float(Weapons.spec("GL", "breach").projectile.gravity) < float(Weapons.spec("GL").projectile.gravity) and float(Weapons.spec("GL", "compact").projectile.radius) < float(Weapons.spec("GL").projectile.radius))
+	var hc := Gear.model_for({"name": "Brass Verdict", "cls": "handcannon", "frame": "SIDEARM", "slot": "primary", "rarity": "common"})
+	var pi := Gear.model_for({"name": "Plain Nine", "cls": "pistol", "frame": "SIDEARM", "slot": "primary", "rarity": "common"})
+	var sc := Gear.model_for({"name": "Far Lantern", "cls": "scout", "frame": "MARKSMAN", "slot": "primary", "rarity": "rare"})
+	var gl := Gear.model_for({"name": "Storm Drain GL", "cls": "launcher", "frame": "GL", "slot": "secondary", "rarity": "rare"})
+	var rk := Gear.model_for({"name": "Cataclysm", "cls": "launcher", "frame": "HEAVY", "slot": "heavy", "rarity": "epic"})
+	_check("each type shows its own model", hc == "revolver.glb" and pi == "pistol.glb" and sc in ["rifle-sniper.glb", "bullpup.glb"] and gl == "grenade-launcher.glb" and rk in ["rocket-launcher.glb", "launcher.glb"], "%s %s %s %s %s" % [hc, pi, sc, gl, rk])
 
 	print("Weapon families test: ", ok)
 	quit(0 if ok else 1)
