@@ -218,7 +218,7 @@ const District = preload("res://scripts/city/district.gd")
 const Civilians = preload("res://scripts/city/civilians.gd")
 const NpcStreet = preload("res://scripts/npc/npc_street.gd")
 const Crowd = preload("res://scripts/city/crowd.gd")
-var crowd: MultiMeshInstance3D
+var crowd: Node3D          # crowd.gd (the built figure) or vat_crowd.gd (the owner's Meshy people, baked walks)
 const StaticBatch = preload("res://scripts/static_batch.gd")
 ## Nexus City's district courts off the avenue (nexus_districts.gd): built with their tile, the Central Tower with the hub
 const Nexus = preload("res://scripts/city/nexus_districts.gd")
@@ -328,9 +328,14 @@ func _ready() -> void:
 	if night:
 		_wet_night()
 	# the sidewalk crowd (crowd.gd): one MultiMesh walking in the shader, denser on a desktop; the district narrows it
-	crowd = Crowd.new()
+	# the real Meshy people with their walks baked (vat_crowd.gd, Jan 1) on a computer; the built figure on a phone and on
+	# the coast (its summer colours are that figure's)
+	var Vat := preload("res://scripts/city/vat_crowd.gd")
+	crowd = Vat.new() if (Vat.available() and not Phone.on_phone() and style != "coast") else Crowd.new()
 	world.add_child(crowd)
-	crowd.setup(90 if Phone.on_phone() else 160, -LENGTH * 0.5, LENGTH * 0.5, ROAD_W * 0.5 + WALK_W * 0.5, WALK_W)
+	# 240 of the baked people on a computer (~4.5k vertices each) in a 240 m window round the player (vat_crowd.gd):
+	# the quality bar's busy walks; 160 / 90 built figures elsewhere
+	crowd.setup(90 if Phone.on_phone() else (240 if crowd.get_script() == Vat else 160), -LENGTH * 0.5, LENGTH * 0.5, ROAD_W * 0.5 + WALK_W * 0.5, WALK_W)
 	if style == "coast":
 		CoastFront.summer(crowd)      # Ocean Drive's walkers in summer colours (GTA 6's Vice City, owner Dec 5)
 	_buildings()

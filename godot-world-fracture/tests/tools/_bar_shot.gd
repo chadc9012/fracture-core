@@ -34,6 +34,9 @@ func _process(_d: float) -> void:
 		var at := Vector3(float(OS.get_environment("X")) if OS.get_environment("X") != "" else 1.6, 1.9, -40.0)
 		_at = at
 		_look = at + fwd * 50.0 + Vector3(0, float(OS.get_environment("LOOK_UP")) if OS.get_environment("LOOK_UP") != "" else 4.0, 0)
+		if OS.get_environment("TOP") == "1":
+			_at = Vector3(0, 60, -20)
+			_look = Vector3(0.01, 0, 0)
 	if _n >= 40 and OS.get_environment("ROAD_SNOW") != "":
 		_main.street.road_snow = float(OS.get_environment("ROAD_SNOW"))
 	if _n >= 40 and _cam:
@@ -46,6 +49,12 @@ func _process(_d: float) -> void:
 		if env:
 			var skm = env.sky.sky_material if env.sky else null
 			print("SKYDBG fog_mode=", env.fog_mode, " dens=", env.fog_density, " sky_aff=", env.fog_sky_affect, " cover=", skm.get_shader_parameter("cover") if skm is ShaderMaterial else "-", " pano=", skm.get_shader_parameter("pano_amt") if skm is ShaderMaterial else "-", " dark=", skm.get_shader_parameter("cloud_darkness") if skm is ShaderMaterial else "-")
+		var cr = _main.street.crowd
+		print("CROWDDBG ", cr.get_script().resource_path, " layers=", cr.layers.size() if "layers" in cr else -1, " counts=", cr.layers.map(func(l): return l.multimesh.instance_count) if "layers" in cr else [], " vis=", cr.visible)
+		if "layers" in cr:
+			var l0: MultiMeshInstance3D = cr.layers[0]
+			var m0 := l0.multimesh.mesh.surface_get_material(0) as ShaderMaterial
+			print("CROWDDBG walking=", m0.get_shader_parameter("walking"), " span=", m0.get_shader_parameter("span"), " t0=", l0.multimesh.get_instance_transform(0).origin, " global=", l0.global_position, " inside_vp=", l0.get_viewport())
 		var rm: ShaderMaterial = _main.street._road_mat
 		print("ROADDBG snow=", rm.get_shader_parameter("snow_amount"), " rain=", rm.get_shader_parameter("rain_rate"), " road_snow=", _main.street.road_snow, " weather=", _main.street.weather)
 		for mi in _main.street.find_children("*", "MeshInstance3D", true, false):
