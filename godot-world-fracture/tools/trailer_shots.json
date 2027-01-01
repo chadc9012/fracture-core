@@ -3,27 +3,159 @@
   "music": {
     "intro": "audio/score/placeholder/m15/enemy_territory.ogg",
     "action": "audio/score/placeholder/m44/foundation_warden_p3.ogg",
-    "turn": 21.0,
+    "turn": 16.5,
     "intro_gain": 1.0,
     "action_gain": 1.0
   },
   "sequence": [
-    { "card": "KINGDREAM STUDIOS", "sub": "presents", "secs": 2.6, "hit": "audio/cinema/dawn.ogg", "hit_db": -8 },
-    { "name": "title", "secs": 3.5, "env": { "SPOT": "title", "WAIT": 40 } },
-    { "card": "THE SIMULATION IS BREAKING", "secs": 2.4, "hit": "audio/cinema/fracture.ogg", "hit_db": -4 },
-    { "name": "planet", "secs": 3.5, "env": { "SPOT": "menu", "WAIT": 40 } },
-    { "name": "nexus_day", "secs": 4.0, "env": { "SPOT": "street:nexus:day", "CAM": "dolly", "FROM": "0,3,6", "TO": "0,5,-18", "LOOK": "0,6,-70", "HUD": 0, "WAIT": 70 } },
-    { "name": "neon_rain", "secs": 4.0, "env": { "SPOT": "street:neon:night", "ACT": "rain", "CAM": "dolly", "FROM": "-2,2,4", "TO": "2,3,-14", "LOOK": "0,4,-60", "HUD": 0, "WAIT": 70 } },
-    { "card": "OWN THE STREETS", "secs": 1.8, "hit": "audio/cinema/blast.ogg", "hit_db": -6 },
-    { "name": "drive", "secs": 4.0, "skip": 1.0, "env": { "SPOT": "street:neon:night", "ACT": "drive", "HUD": 1, "WAIT": 70 } },
-    { "name": "drive_chase", "secs": 3.5, "skip": 1.5, "env": { "SPOT": "street:nexus:day", "ACT": "drive", "CAM": "game", "HUD": 0, "WAIT": 70 } },
-    { "card": "FIGHT FOR EVERY DISTRICT", "secs": 1.8, "hit": "audio/cinema/blast.ogg", "hit_db": -6 },
-    { "name": "fight", "secs": 4.0, "skip": 1.0, "env": { "SPOT": "street:nexus:night", "ACT": "fight", "HUD": 1, "WAIT": 70 } },
-    { "name": "rift_boss", "secs": 4.0, "skip": 1.0, "env": { "SPOT": "go:strike:rift", "HUD": 1, "WAIT": 70 } },
-    { "card": "A WORLD TO EXPLORE", "secs": 1.8, "hit": "audio/cinema/disturb.ogg", "hit_db": -6 },
-    { "name": "land", "secs": 4.0, "env": { "SPOT": "go:patrol:thalassia", "CAM": "crane", "FROM": "0,2,3", "TO": "0,14,16", "HUD": 0, "WAIT": 80 } },
-    { "name": "land2", "secs": 3.5, "env": { "SPOT": "go:patrol:eldergrove", "CAM": "orbit", "FROM": "0,5,12", "LOOK": "0,1,0", "DEG": 50, "HUD": 0, "WAIT": 80 } },
-    { "card": "WORLD FRACTURE", "sub": "Open-world  ·  Neon cities  ·  Racing  ·  Raids", "secs": 4.5, "bg": "public/menu/fracture-city.jpg", "hit": "audio/cinema/fracture.ogg", "hit_db": -3 },
-    { "card": "COMING TO GOOGLE PLAY", "sub": "Kingdream Studios", "secs": 2.5 }
+    {
+      "card": "KINGDREAM STUDIOS",
+      "sub": "presents",
+      "secs": 2.6,
+      "hit": "audio/cinema/dawn.ogg",
+      "hit_db": -8
+    },
+    {
+      "name": "title",
+      "secs": 3.5,
+      "env": {
+        "SPOT": "title",
+        "WAIT": 40
+      }
+    },
+    {
+      "card": "THE SIMULATION IS BREAKING",
+      "secs": 2.4,
+      "hit": "audio/cinema/fracture.ogg",
+      "hit_db": -4
+    },
+    {
+      "name": "nexus_day",
+      "secs": 4.0,
+      "env": {
+        "SPOT": "street:nexus:day",
+        "CAM": "dolly",
+        "FROM": "0,3,6",
+        "TO": "0,5,-18",
+        "LOOK": "0,6,-70",
+        "HUD": 0,
+        "WAIT": 70
+      }
+    },
+    {
+      "name": "neon_rain",
+      "secs": 4.0,
+      "env": {
+        "SPOT": "street:neon:night",
+        "WEATHER": "rain",
+        "CAM": "dolly",
+        "FROM": "-1,7,8",
+        "TO": "1,8,-14",
+        "LOOK": "0,3,-60",
+        "HUD": 0,
+        "WAIT": 10
+      },
+      "grade": "eq=contrast=1.18:saturation=1.25:gamma=0.88"
+    },
+    {
+      "card": "OWN THE STREETS",
+      "secs": 1.8,
+      "hit": "audio/cinema/blast.ogg",
+      "hit_db": -6
+    },
+    {
+      "name": "drive",
+      "secs": 3.5,
+      "skip": 0.5,
+      "env": {
+        "SPOT": "street:neon:night",
+        "ACT": "drive",
+        "CAM": "game",
+        "HUD": 0,
+        "WAIT": 10
+      },
+      "grade": "eq=contrast=1.12:saturation=1.15:gamma=0.92"
+    },
+    {
+      "name": "drive_chase",
+      "secs": 3.5,
+      "skip": 0.5,
+      "env": {
+        "SPOT": "street:nexus:day",
+        "ACT": "drive",
+        "CAM": "follow",
+        "FROM": "-3.2,0.9,3",
+        "TO": "-2.6,1.1,-2.5",
+        "LOOK": "0,0.9,-8",
+        "HUD": 0,
+        "WAIT": 10
+      }
+    },
+    {
+      "card": "FIGHT FOR EVERY DISTRICT",
+      "secs": 1.8,
+      "hit": "audio/cinema/blast.ogg",
+      "hit_db": -6
+    },
+    {
+      "name": "rift_boss",
+      "secs": 4.0,
+      "skip": 1.0,
+      "env": {
+        "SPOT": "boss:rift-hound",
+        "ACT": "fight",
+        "CAM": "game",
+        "HUD": 0,
+        "WAIT": 5,
+        "FRAMES": 200
+      }
+    },
+    {
+      "card": "A WORLD TO EXPLORE",
+      "secs": 1.8,
+      "hit": "audio/cinema/disturb.ogg",
+      "hit_db": -6
+    },
+    {
+      "name": "land",
+      "secs": 4.0,
+      "env": {
+        "SPOT": "land:old-harrow:2",
+        "CAM": "dolly",
+        "FROM": "0,1.8,3",
+        "TO": "0,8,-10",
+        "LOOK": "0,3,-50",
+        "HUD": 0,
+        "WAIT": 5,
+        "FRAMES": 150
+      }
+    },
+    {
+      "name": "land2",
+      "secs": 3.5,
+      "env": {
+        "SPOT": "land:nexus:3",
+        "CAM": "dolly",
+        "FROM": "0,4,6",
+        "TO": "0,32,22",
+        "LOOK": "0,0,-70",
+        "HUD": 0,
+        "WAIT": 5,
+        "FRAMES": 150
+      }
+    },
+    {
+      "card": "WORLD FRACTURE",
+      "sub": "Open-world  \u00b7  Neon cities  \u00b7  Racing  \u00b7  Raids",
+      "secs": 4.5,
+      "bg": "public/menu/fracture-city.jpg",
+      "hit": "audio/cinema/fracture.ogg",
+      "hit_db": -3
+    },
+    {
+      "card": "COMING TO GOOGLE PLAY",
+      "sub": "Kingdream Studios",
+      "secs": 2.5
+    }
   ]
 }

@@ -14,6 +14,7 @@ extends Node
 const Weather := preload("res://scripts/world/weather.gd")
 
 var _main: Node
+var _scene: Node                  # a boss arena or a land, when the spot is one (it has operator / controls / gunplay)
 var _cam: Camera3D
 var _anchor := Transform3D.IDENTITY
 
@@ -26,22 +27,29 @@ func _vec(k: String, d: String) -> Vector3:
 
 func _ready() -> void:
 	var act := _env("ACT", "none")
+	if act == "fight":
+		load("res://scripts/city/street_slice.gd").force_armed = true
 	if act == "rain":
 		Weather.forced = "thunderstorm"
 	elif _env("WEATHER", "") != "":
 		Weather.forced = _env("WEATHER", "")
 	var spot := _env("SPOT", "title")
-	_main = load("res://scenes/main.tscn").instantiate()
-	get_tree().root.add_child.call_deferred(_main)
-	await _settle(30, 5.0)
 	var parts := spot.split(":")
 	var kind := parts[0]
-	if kind != "title":
-		if _main.has_method("_close_title"):
-			_main._close_title()
-		if _main.get("creator"):
-			_main._close_creator()
-		await _settle(5, 1.0)
+	# a land or a boss is opened on its own, as the look-dev tools do (not inside the main scene)
+	if kind in ["land", "boss"]:
+		_main = Node.new()
+		add_child(_main)
+	else:
+		_main = load("res://scenes/main.tscn").instantiate()
+		get_tree().root.add_child.call_deferred(_main)
+		await _settle(30, 5.0)
+		if kind != "title":
+			if _main.has_method("_close_title"):
+				_main._close_title()
+			if _main.get("creator"):
+				_main._close_creator()
+			await _settle(5, 1.0)
 	match kind:
 		"menu":
 			_main._open_director()
@@ -55,22 +63,46 @@ func _ready() -> void:
 			await _settle(40, 20.0)
 			if _main.street:
 				_main.street._enter_door(parts[1])
+		"boss":
+			# straight into a Rift Gate boss (combat/boss_arena.gd with the boss picked)
+			var ba: Control = load("res://scripts/combat/boss_arena.gd").new()
+			ba.boss_id = parts[1] if parts.size() > 1 else "rift-hound"
+			_main.add_child(ba)
+			_scene = ba
+		"land":
+			# a land on foot at one of its town streets (as tests/tools/_city_shot.gd), else where it sets you down
+			var v: Control = load("res://scripts/airport/arrival_view.gd").new()
+			v.dest = "NXC"
+			v.region_id = parts[1] if parts.size() > 1 else "old-harrow"
+			_main.add_child(v)
+			await _settle(10, 1.0)
+			_place_on_street(v, int(parts[2]) if parts.size() > 2 else 0)
+			_scene = v
 	await _settle(int(_env("FRAMES", "300")), float(_env("WAIT", "10")))
-	var st: Node = _main.get("street")
+	var st: Node = _main.get("street") if _main.get("street") else null
+	if _scene:
+		st = _scene
 	if act == "drive" and st:
 		_drive(st)
 		await _settle(20, 0.0)
-	if act == "fight" and st and st.get("enemies"):
+	if act == "fight" and st and st.get("enemies") and _scene == null:
 		_fight(st)
 		await _settle(10, 0.0)
 	if _env("HUD", "1") == "0":
 		_hide_hud(get_tree().root)
 	_camera()
+	if _env("DEBUG", "") != "":
+		for svc in get_tree().root.find_children("*", "SubViewportContainer", true, false):
+			print("SVC ", svc.get_path(), " visible ", (svc as Control).is_visible_in_tree())
+		var gc := _game_cam()
+		print("CAM ", gc.get_path() if gc else "none")
 	var secs := float(_env("SECS", "4"))
 	var n := int(secs * 30.0)
 	var out := _env("OUT", "clip")
 	DirAccess.make_dir_recursive_absolute(out)
 	for i in n:
+		_hold_line(st)
+		_fight_beat(st, i)
 		_step_cam(float(i) / maxf(1.0, n - 1.0), st)
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png("%s/%04d.png" % [out, i])
@@ -78,6 +110,28 @@ func _ready() -> void:
 	print("TRAILER wrote ", n, " frames of ", spot)
 	Weather.forced = ""
 	get_tree().quit(0)
+
+func _place_on_street(v: Control, pick: int) -> void:
+	var reg: Node = v.get("region")
+	var op: Node3D = v.get("operator")
+	if reg == null or op == null:
+		return
+	var pts: Array = []
+	for road in (reg.m.get("roads", []) as Array):
+		if not String(road.get("cls", "")) in ["street", "main"]:
+			continue
+		var p: Array = road.pts
+		for k in range(1, p.size() - 1, 3):
+			var a: Vector2 = reg._loc(float(p[k][0]), float(p[k][1]))
+			var b: Vector2 = reg._loc(float(p[k + 1][0]), float(p[k + 1][1]))
+			if reg.cover_at(a.x, a.y) in ["urban", "paved", "town"]:
+				pts.append({ "p": a, "d": (b - a).normalized() })
+	if pts.is_empty():
+		return
+	var sp: Dictionary = pts[(pick * maxi(1, pts.size() / 7)) % pts.size()]
+	op.position = Vector3(sp.p.x, reg.ground(sp.p.x, sp.p.y) + 0.1, sp.p.y)
+	op.heading = atan2(sp.d.x, sp.d.y)
+	op.cam_yaw = op.heading + PI
 
 ## at least `frames` frames and `secs` real seconds. No GPU here: while waiting nothing is drawn (the render loop off —
 ## needs --fixed-fps, so each frame is still 1/30 s of game time; remove if the game gets GPU particles), and the last
@@ -119,7 +173,12 @@ func _hide_under(n: Node, keep: Dictionary) -> void:
 ## the camera the game is filming with: the root's, or the current one inside a SubViewport (the street draws there)
 func _game_cam() -> Camera3D:
 	var best: Camera3D = null
+	# only the viewports drawn on screen (a SubViewport in a visible SubViewportContainer), not the ones inside a world
+	# (mirrors, minimaps)
 	for vp in get_tree().root.find_children("*", "SubViewport", true, false):
+		var svc: Node = vp.get_parent()
+		if not (svc is SubViewportContainer) or not (svc as Control).is_visible_in_tree():
+			continue
 		var c := (vp as SubViewport).get_camera_3d()
 		if c and (vp as SubViewport).render_target_update_mode != SubViewport.UPDATE_DISABLED:
 			best = c
@@ -138,15 +197,52 @@ func _drive(st: Node) -> void:
 	st.enter_car(best)
 	st.controls.scripted = true
 	st.controls.move = Vector2(0.0, 1.0)
+	# down the middle of the avenue, between the two lanes of traffic, the long way: held on that line while filming
+	var car: RefCounted = st.driving_car
+	if car:
+		var half := float(st.LENGTH) * 0.5
+		_drive_dir = -1.0 if car.node.position.z > 0.0 else 1.0
+		car.node.position = Vector3(0.0, car.node.position.y, clampf(car.node.position.z, -half * 0.8, half * 0.8))
+		car.node.rotation = Vector3(0.0, 0.0 if _drive_dir < 0.0 else PI, 0.0)
+		car.speed = 18.0
 
-## the troopers come for you: a squad called down the street
+var _drive_dir := 0.0
+func _hold_line(st: Node) -> void:
+	var car: RefCounted = st.get("driving_car") if st else null
+	if car == null or _drive_dir == 0.0:
+		return
+	car.node.rotation.y = 0.0 if _drive_dir < 0.0 else PI
+	car.node.position.x = lerpf(car.node.position.x, 0.0, 0.2)
+
+## the troopers come for you: a squad straight down the camera's line, 14–24 m out; the filming fires on them, throws
+## a grenade at 1 s and lands the super at 2.3 s (`_fight_beat`)
 func _fight(st: Node) -> void:
 	var en: Node = st.enemies
 	var op: Vector3 = st.operator.position
-	for i in 4:
-		var at := op + Vector3(randf_range(-6.0, 6.0), 0, -18.0 - i * 3.0)
+	var cam := _game_cam()
+	var fwd := -cam.global_transform.basis.z if cam else Vector3.FORWARD
+	fwd.y = 0.0
+	fwd = fwd.normalized()
+	var right := fwd.cross(Vector3.UP)
+	for i in 5:
+		var at := op + fwd * (14.0 + i * 2.5) + right * (float(i % 3) - 1.0) * 2.5
 		if en.has_method("spawn"):
 			en.spawn("soldier", at, [at, op], 2)
+
+func _fight_beat(st: Node, i: int) -> void:
+	if st == null or _env("ACT", "") != "fight" or st.get("controls") == null:
+		return
+	st.controls.scripted = true
+	st.controls.fire = i % 40 < 28             # bursts
+	var gp: Variant = st.get("gunplay")
+	var ab: Variant = gp.close.abilities if gp and gp.get("close") and gp.close.get("abilities") else null
+	if ab == null:
+		return
+	if i == 30:
+		ab.cast(0)
+	if i == 69:
+		ab.energy = 999.0
+		ab.cast(2)
 
 func _camera() -> void:
 	var mode := _env("CAM", "game")
@@ -175,6 +271,14 @@ func _step_cam(t: float, st: Node) -> void:
 	var mode := _env("CAM", "game")
 	var look := _anchor * _vec("LOOK", "0,0,-30")
 	var at: Vector3
+	var car: RefCounted = st.get("driving_car") if st else null
+	if mode == "follow" and car:
+		# beside the car you drive, in its frame (x right, y up, z back), sliding FROM → TO
+		var ct: Transform3D = (car.node as Node3D).global_transform
+		_cam.current = true
+		_cam.global_position = ct * _vec("FROM", "-3,1,2").lerp(_vec("TO", "-3,1,-2"), e)
+		_cam.look_at(ct * _vec("LOOK", "0,0.8,-6"), Vector3.UP)
+		return
 	match mode:
 		"orbit":
 			var from := _vec("FROM", "0,6,14")
