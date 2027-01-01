@@ -380,7 +380,7 @@ func _ready() -> void:
 	check("Overcharge widens the Resonance Blast (%.1f m)" % float(gp.close.abilities.kit()[2].radius), is_equal_approx(float(gp.close.abilities.kit()[2].radius), 14.0))
 	check("Livewire and Volt Lens charge the super faster (%.3f)" % float(gp.feats.get("super", 1.0)), float(gp.feats.get("super", 1.0)) >= 1.15 * 1.1 - 0.001)
 	check("and throw its grenade (%s)" % gp.grenades.pouch.kind, String(gp.grenades.pouch.kind) == "arc-chain")
-	check("Mobility sets the body's speed (%.3f)" % op.speed_mult, is_equal_approx(op.speed_mult, float(gp.feats.get("speed", 1.0))))
+	check("Stride sets the body's speed (%.3f)" % op.speed_mult, is_equal_approx(op.speed_mult, float(gp.feats.get("speed", 1.0))))
 	check("the look save holds the new hair", String(Store.load_look().hair) == new_hair)
 	check("the body in the view wears it", String(op.rig.look.hair) == new_hair)
 	if glasses != "":

@@ -71,7 +71,7 @@ func _free(stack: Array) -> void:
 	for n in stack:
 		n.queue_free()
 
-## the worn armour's own stats move the same numbers (gear_store.gd apply_stats: Mobility, Discipline …): the classes are
+## the worn armour's own stats move the same numbers (gear_store.gd apply_stats: Stride, Ordnance …): the classes are
 ## checked against a stack with no class, worn in the same gear
 var _base := {}
 

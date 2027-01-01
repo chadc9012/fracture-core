@@ -62,7 +62,7 @@ func _init() -> void:
 	en.shield = en.shield_max
 	en.spawn_guard = 0.0
 	en._hit_operator(10.0)
-	# what the worn armour takes off (Resilience, the chest mods: gear_store.gd apply_stats) applies on top of the level
+	# what the worn armour takes off (Bulwark, the chest mods: gear_store.gd apply_stats) applies on top of the level
 	var taken := float(g.feats.get("taken", 1.0)) if g.feats is Dictionary else 1.0
 	ok(absf((en.shield_max - en.shield) - 10.0 * Enemies.level_damage(20) * taken) < 0.01, "and its hits land ×%.2f (×%.3f after the armour)" % [Enemies.level_damage(20), taken])
 	var b2 := BossView.new()

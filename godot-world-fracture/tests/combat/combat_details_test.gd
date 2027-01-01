@@ -54,7 +54,7 @@ func _run() -> void:
 	# the operator's shield, then the hull, then the recharge
 	en.shield = en.shield_max
 	en.hull = en.hull_max
-	# a hit lands as 25 × the hostile's level × what the worn armour takes off (Resilience and the chest mods,
+	# a hit lands as 25 × the hostile's level × what the worn armour takes off (Bulwark and the chest mods,
 	# gear_store.gd apply_stats: 071e9574), so the numbers are worked from the operator's own multipliers
 	var taken := float(gp.feats.get("taken", 1.0)) if gp.feats is Dictionary else 1.0
 	var hit: float = 25.0 * en.level_damage(en.level) * taken

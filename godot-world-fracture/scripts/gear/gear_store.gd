@@ -845,12 +845,13 @@ static func apply_loadout(d: Dictionary, i: int) -> Dictionary:
 # --------------------------------------------------------------------------------------------- armour stats
 ## (owner, Dec 1: "make more like destiny" → Armour stats). Every armour piece rolls Destiny's six stats; the worn pieces add
 ## up (capped at STAT_CAP), every 10 points is a TIER (0..10), and each tier does something real through the feats
-## (`apply_stats`, called from apply_mods so every place that reads gunplay.feats gets it): Mobility runs faster and dodges
-## sooner, Resilience takes less damage and adds hull, Recovery starts the shield back sooner, Discipline recharges
-## grenades, Intellect charges the super, Strength hits harder in melee. A piece keeps `stats` when it has them; otherwise
+## (`apply_stats`, called from apply_mods so every place that reads gunplay.feats gets it): Stride (mobility) runs faster
+## and dodges sooner, Bulwark (resilience) takes less damage and adds hull, Reboot (recovery) starts the shield back sooner,
+## Ordnance (discipline) recharges grenades, Surge (intellect) charges the super, Impact (strength) hits harder in melee. A piece keeps `stats` when it has them; otherwise
 ## they're rolled from its id, so every piece ever saved has the same roll for good. The class item gives +2 to each.
 const STATS := ["mobility", "resilience", "recovery", "discipline", "intellect", "strength"]
-const STAT_NAME := { "mobility": "Mobility", "resilience": "Resilience", "recovery": "Recovery", "discipline": "Discipline", "intellect": "Intellect", "strength": "Strength" }
+## their names are ours (owner Jan 1 14:56: Destiny's own six renamed by what each does); the ids stay, so saves keep rolls
+const STAT_NAME := { "mobility": "Stride", "resilience": "Bulwark", "recovery": "Reboot", "discipline": "Ordnance", "intellect": "Surge", "strength": "Impact" }
 const STAT_TEXT := {
 	"mobility": "run 1.2% faster and dodge 3% sooner a tier",
 	"resilience": "take 1.2% less damage and +1.5 hull a tier",

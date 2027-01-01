@@ -326,7 +326,7 @@ func reload_gear() -> void:
 	feats.clear()
 	feats.merge(f)
 	if player and "speed_mult" in player:
-		player.speed_mult = float(feats.get("speed", 1.0))     # Mobility (gear_store.gd apply_stats)
+		player.speed_mult = float(feats.get("speed", 1.0))     # Stride (gear_store.gd apply_stats)
 	# the subclass sheet may have changed the light: the kit and the grenade family again
 	if close and close.get("abilities"):
 		close.abilities.refresh_kit()

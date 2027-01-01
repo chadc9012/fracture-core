@@ -88,7 +88,7 @@ func _init() -> void:
 	var ci := { "id": "ci-1", "name": "Bond", "slot": "classItem", "power": 80, "mod": "resilience" }
 	g2.items.append(ci)
 	g2.equipped.classItem = "ci-1"
-	check("Resilience adds 15 hull to the armour's", is_equal_approx(float(Gear.armour_mods(g2).get("hull_add", 0.0)), 15.0) and Gear.hull_bonus(g2) >= 15.0)
+	check("Bulwark adds 15 hull to the armour's", is_equal_approx(float(Gear.armour_mods(g2).get("hull_add", 0.0)), 15.0) and Gear.hull_bonus(g2) >= 15.0)
 	var feats := { "shield_delay": 1.0 }
 	Gear.apply_mods(feats, g2)
 	check("the dampener makes the feats take 10%% less (%s)" % str(feats), is_equal_approx(float(feats.get("taken", 1.0)), 0.9 * (1.0 - 0.012 * Gear.stat_tiers(g2).resilience)))
@@ -140,13 +140,13 @@ func _init() -> void:
 	var f4 := {}
 	Gear.apply_stats(f4, g4)
 	var t4 := Gear.stat_tiers(g4)
-	check("Intellect charges the super (%s)" % str(f4.super), is_equal_approx(float(f4.super), 1.0 + 0.04 * t4.intellect) and float(f4.super) > 1.0)
-	check("Resilience takes less damage", float(f4.taken) < 1.0)
-	check("Mobility runs faster", float(f4.speed) > 1.0)
+	check("Surge charges the super (%s)" % str(f4.super), is_equal_approx(float(f4.super), 1.0 + 0.04 * t4.intellect) and float(f4.super) > 1.0)
+	check("Bulwark takes less damage", float(f4.taken) < 1.0)
+	check("Stride runs faster", float(f4.speed) > 1.0)
 	var f5 := {}
 	Gear.apply_mods(f5, g4)
 	check("apply_mods carries the stats too", is_equal_approx(float(f5.get("grenade_rate", 1.0)), float(f4.grenade_rate)))
-	check("Resilience adds hull", Gear.stat_hull(g4) > 0.0)
+	check("Bulwark adds hull", Gear.stat_hull(g4) > 0.0)
 	# loadouts (owner, Dec 1: "start" → Loadouts)
 	var g6 := Gear.fresh()
 	var p1 := _piece(g6, "primary", 140)

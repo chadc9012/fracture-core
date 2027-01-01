@@ -42,7 +42,7 @@ func _init() -> void:
 	check("Seismic Slam 84 damage, back in 11.2 s", is_equal_approx(float(slam.dmg), 84.0) and is_equal_approx(float(slam.cool), 11.2))
 	check("the tables themselves untouched", is_equal_approx(float(Abilities.by_id("slam").dmg), 60.0))
 	var st := Sub.stat_bonus(c)
-	check("Cinder Grit +10 Resilience, Cinder Scorch -10 Mobility (%s)" % str(st), int(st.get("resilience", 0)) == 10 and int(st.get("mobility", 0)) == -10)
+	check("Cinder Grit +10 Bulwark, Cinder Scorch -10 Stride (%s)" % str(st), int(st.get("resilience", 0)) == 10 and int(st.get("mobility", 0)) == -10)
 	var feats := {}
 	Sub.apply_feats(feats, c)
 	check("Cinder Scorch into the feats: grenades 15% faster", is_equal_approx(float(feats.get("grenade_rate", 1.0)), 1.15))
@@ -86,5 +86,5 @@ func _init() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(Sub.SAVE))
 	else:
 		FileAccess.open(Sub.SAVE, FileAccess.WRITE).store_string(String(kept))
-	print("Discipline test: ", ok)
+	print("Ordnance test: ", ok)
 	quit(0 if ok else 1)
