@@ -17,6 +17,7 @@ const DebrisRules := preload("res://scripts/fx/debris_rules.gd")
 const Grenades := preload("res://scripts/combat/grenades.gd")
 const CloseCombat := preload("res://scripts/combat/close_combat.gd")
 const HeavyWeapons := preload("res://scripts/combat/heavy_weapons.gd")
+const VehicleDamage := preload("res://scripts/driving/vehicle_damage.gd")
 const Feats := preload("res://scripts/progress/feats.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
 const Gunsmith := preload("res://scripts/gear/gunsmith.gd")
@@ -303,6 +304,10 @@ func setup(p: Node3D, boxes: Array[AABB]) -> void:
 	ordnance = HeavyWeapons.new()
 	add_child(ordnance)
 	ordnance.gunplay = self
+	# a rocket or a shell going off takes the vehicles near it too (driving/vehicle_damage.gd)
+	ordnance.exploded.connect(func(at: Vector3, r: float) -> void:
+		if is_inside_tree():
+			VehicleDamage.blast_all(get_tree(), at, r))
 	ordnance.obstacles = obstacles
 	ordnance.ground_at = p.ground_at
 	ordnance.listener = func() -> Vector3: return player.position if player else Vector3.ZERO
@@ -1202,6 +1207,12 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 	# the round's sound where it lands (Dec 30 sound pass): a wall, a car, a tree, the dirt, the water, glass, a body
 	if dist < 399.0:
 		var mat := impact_surface(hit_t, hit_box, end, _hit_normal)
+		# a vehicle the round struck: its tyre, its glass or its body (driving/vehicle_damage.gd, owner Jan 1)
+		if hit_t == null and is_inside_tree():
+			var vd: RefCounted = VehicleDamage.find_at(get_tree(), end)
+			if vd:
+				var what: String = vd.shot(end, Weapons.damage(gun().frame, dist, false, gun().arch) * gun().damage_mult())
+				mat = "glass" if what == "glass" else ("" if what == "tyre" else "metal")
 		if mat != "":
 			last_impact = mat
 			Sound.sfx_at("impact_" + mat, end, from, -6.0 if mat != "flesh" else -9.0)

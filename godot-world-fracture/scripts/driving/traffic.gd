@@ -316,6 +316,7 @@ func _tumble(c: Car, dt: float) -> void:
 	if c.wreck <= 0.0:
 		# towed: clean, upright, back in at the far end of its lane
 		Burnt.unchar(n)
+		load("res://scripts/driving/vehicle_damage.gd").repair(n)     # dents, glass, tyres too
 		if n.has_node("Fire"):
 			n.get_node("Fire").queue_free()
 		n.rotation = Vector3(0, 0.0 if c.dir < 0 else PI, 0)

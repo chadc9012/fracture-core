@@ -624,6 +624,34 @@ CUES["engine_vtwin"] = engine_vtwin
 CUES["engine_v12"] = engine_v12
 
 
+# vehicle damage (owner, Jan 1 15:20): a tyre going, a car catching fire
+def tyre_pop(k):
+    """a tyre bursting: a hard crack, then the air rushing out and the rubber flapping"""
+    crack = ms.bp(noise(0.05), 300, 6000) * shape(0.05, 0.001, 0.04)
+    thump = ms.lp(noise(0.12), 180, 2) * shape(0.12, 0.002, 0.1)
+    d = 0.7 + 0.15 * k
+    rush = ms.bp(noise(d), 800, 5000) * shape(d, 0.01, 0.5) * np.exp(-t(d) * 3.0)
+    flap = ms.lp(noise(0.5), 400, 1) * (np.sin(2 * np.pi * 14 * t(0.5)) > 0.3) * np.exp(-t(0.5) * 5)
+    return fin(room(place(d + 0.1, (0, crack, 1.0), (0, thump, 1.2), (0.03, rush, 0.5), (0.05, flap, 0.35)), 0.4, 0.2), 0.95, 2.0)
+
+
+def fire_catch(k):
+    """fuel catching: a soft low whoomph, the flames' roar swelling and a crackle in it"""
+    d = 1.6
+    whoomph = ms.lp(noise(d), 160 + 40 * k, 2) * shape(d, 0.08, 1.0) * np.exp(-t(d) * 1.2)
+    roar = ms.bp(noise(d), 200, 1800) * shape(d, 0.3, 0.8) * 0.5
+    crackle = np.zeros(int(d * SR))
+    for i in range(60):
+        a = int(rng.uniform(0.2, d - 0.02) * SR)
+        n = int(rng.uniform(0.002, 0.006) * SR)
+        crackle[a:a + n] += ms.hp(rng.standard_normal(n), 2000, 1) * rng.uniform(0.2, 0.8)
+    return fin(room(whoomph * 1.4 + roar + crackle * 0.4, 0.8, 0.25), 0.9, 1.6, 0.3)
+
+
+add("tyre_pop", tyre_pop, 3)
+add("fire_catch", fire_catch, 2)
+
+
 if __name__ == "__main__":
     for n in sys.argv[1:] or list(CUES):
         x = CUES[n]()

@@ -164,6 +164,14 @@ const LEVEL_CAP := 50
 const LEVEL_DAMAGE := 0.021
 const LEVEL_HULL := 0.01
 var level := 1
+## so a burning car going up can reach you (driving/vehicle_damage.gd explode)
+func _enter_tree() -> void:
+	add_to_group("enemy_director")
+
+## the operator caught in a blast that isn't a hostile's (a car's tank): `damage` as it lands, not by a level
+func blast_operator(damage: float, src: Vector3) -> void:
+	_hit_operator(damage / maxf(level_damage(level), 0.01), src, false)
+
 static func level_damage(l: int) -> float:
 	return 1.0 + LEVEL_DAMAGE * float(clampi(l, 1, LEVEL_CAP) - 1)
 static func level_hull(l: int) -> float:

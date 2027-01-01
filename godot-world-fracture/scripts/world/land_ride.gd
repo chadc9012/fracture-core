@@ -18,6 +18,7 @@ const Gear := preload("res://scripts/gear/gear_store.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 const Settings := preload("res://scripts/front/settings_store.gd")
 const Radio := preload("res://scripts/audio/radio.gd")
+const VehicleDamage := preload("res://scripts/driving/vehicle_damage.gd")
 
 const COOLDOWN := 8.0
 const GET_IN_R := 3.2
@@ -173,6 +174,9 @@ func step(dt: float) -> bool:
 	car.step(dt, throttle, steer, controls.brake(), controls.nitro())
 	if car.hits > hits_was and speed_was > 2.0:
 		Sound.sfx("car_crash" if speed_was > 14.0 else "car_bump", clampf(-14.0 + speed_was * 0.5, -14.0, 0.0), 0.08)
+		# the dent, the glass, the tyres (driving/vehicle_damage.gd)
+		var fw: Vector3 = car.forward() * (1.0 if car.speed >= -0.5 else -1.0)
+		VehicleDamage.of(car.node).crash(car.node.global_position + fw * StreetCar.HALF_LENGTH + Vector3(0, 0.6, 0), speed_was)
 		op.add_shake(clampf((speed_was - absf(car.speed)) / 30.0, 0.1, 0.8))
 	car.drive_fx(dt)
 	var c: Node3D = car.node
@@ -208,7 +212,7 @@ func step(dt: float) -> bool:
 ## on foot: GET IN when you walk up to it
 func _foot() -> void:
 	var want := ""
-	if parked and is_instance_valid(parked):
+	if parked and is_instance_valid(parked) and not (parked.has_meta("vdmg") and bool(parked.get_meta("vdmg").wrecked)):
 		var op = host.operator
 		if Vector2(op.position.x - parked.position.x, op.position.z - parked.position.z).length() < GET_IN_R:
 			want = "GET IN  ·  " + String(Catalog.vehicle(String(parked.get_meta("vehicle", ""))).get("name", "your ride"))
@@ -243,6 +247,17 @@ func _transmat(at: Vector3, col: Color) -> void:
 	tw.tween_property(beam, "scale", Vector3(0.2, 1.6, 0.2), 0.55)
 	tw.tween_property(m, "albedo_color:a", 0.0, 0.55)
 	tw.chain().tween_callback(beam.queue_free)
+
+func _enter_tree() -> void:
+	add_to_group(VehicleDamage.LISTENERS)
+
+## your ride went up: out you come
+func vehicle_wrecked(n: Node3D) -> void:
+	if car != null and car.node == n:
+		get_out()
+		host.controls.toast("Your ride's gone up — get clear")
+	if parked == n:
+		parked = null
 
 func _exit_tree() -> void:
 	if car != null:
