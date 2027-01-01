@@ -398,4 +398,102 @@ export const FROST_SPIRE: KillboxArena = {
   modes: MODES,
 };
 
-export const SERIES = [NEON_SKYLINE, SOLARA_CANYON, VERDANT_RUINS, FROST_SPIRE] as const;
+/* ---------------- Azure Isles ---------------- */
+// An island resort round a yacht marina, 112 x 92 m, midday sun (the owner's world references 15 tropical cove, 11 marina,
+// 16/17 shore water: white sand, turquoise shallows over sand with dark boulders, leaning palms; wooden piers on pilings,
+// moored boats, a promenade with café umbrellas). The marina basin (deep water: a fall is a drowning) fills the middle;
+// three lanes:
+//  west   your Beachfront: sand, a beach bar, loungers and palms, the shallows to wade along the sea edge
+//  mid    the marina: the main pier across the basin (zone B) and finger piers among the moored boats
+//  east   your Resort (zone A): the lobby (a roofed room), and beside it the pool terrace 4 m up with a wading pool,
+//         stairs from your spawn and from the marina
+// Their side is the same turned round the centre. In a storm surge sight drops and the pier's storm gates close.
+const AI_GROUND: ArenaRoof[] = [
+  { id: "shore-n", name: "North Shore", x0: -48, x1: 56, z0: 10, z1: 46, top: 20 },
+  { id: "shallows-n", name: "Shallows", x0: -56, x1: -48, z0: 10, z1: 46, top: 19.5 },
+  { id: "shore-s", name: "South Shore", x0: -56, x1: 48, z0: -46, z1: -10, top: 20 },
+  { id: "shallows-s", name: "Shallows", x0: 48, x1: 56, z0: -46, z1: -10, top: 19.5 },
+  { id: "quay-w", name: "West Quay", x0: -48, x1: -20, z0: -10, z1: 10, top: 20 },
+  { id: "shallows-w", name: "Shallows", x0: -56, x1: -48, z0: -10, z1: 10, top: 19.5 },
+  { id: "quay-e", name: "East Quay", x0: 20, x1: 48, z0: -10, z1: 10, top: 20 },
+  { id: "shallows-e", name: "Shallows", x0: 48, x1: 56, z0: -10, z1: 10, top: 19.5 },
+  { id: "pier", name: "Main Pier", x0: -3, x1: 3, z0: -10, z1: 10, top: 20 },
+];
+const AI_ROOFS_HALF: ArenaRoof[] = [
+  { id: "finger-a", name: "Finger Pier", x0: -14, x1: -12.5, z0: 1, z1: 10, top: 20 },
+  { id: "finger-b", name: "Finger Pier", x0: 8, x1: 9.5, z0: 2, z1: 10, top: 20 },
+  // the pool terrace round its wading pool
+  { id: "terrace-s", name: "Pool Terrace", x0: 28, x1: 42, z0: 14, z1: 20, top: 24 },
+  { id: "terrace-n", name: "Pool Terrace", x0: 28, x1: 42, z0: 28, z1: 32, top: 24 },
+  { id: "terrace-w", name: "Pool Terrace", x0: 28, x1: 32, z0: 20, z1: 28, top: 24 },
+  { id: "terrace-e", name: "Pool Terrace", x0: 40, x1: 42, z0: 20, z1: 28, top: 24 },
+  { id: "pool", name: "Infinity Pool", x0: 32, x1: 40, z0: 20, z1: 28, top: 23.5 },
+];
+const AI_WALKS_HALF: ArenaWalk[] = [
+  { id: "terrace-stair", x: 38, z: 36, along: "z", length: 8, width: 3, top: 24, topB: 20, rails: true },
+  { id: "marina-stair", x: 34, z: 10, along: "z", length: 8, width: 3, top: 20, topB: 24, rails: true },
+];
+const AI_LEDGES_HALF: ArenaWall[] = [
+  // the Resort lobby: 6 m walls, doors to the marina, the promenade and your spawn
+  ...ring(14, 28, 18, 32, 19.5, 26, [{ side: "w", from: 22, to: 26 }, { side: "s", from: 18, to: 22 }, { side: "n", from: 20, to: 24 }]),
+  // the terrace: solid under, glass balustrade round its top, open where its stairs arrive
+  ...ring(28, 42, 14, 32, 19.5, 24, []),
+  { ax: 28, az: 14, bx: 32.5, bz: 14, base: 23.9, top: 25.1 }, { ax: 35.5, az: 14, bx: 42, bz: 14, base: 23.9, top: 25.1 },
+  { ax: 42, az: 14, bx: 42, bz: 32, base: 23.9, top: 25.1 },
+  { ax: 28, az: 32, bx: 36.5, bz: 32, base: 23.9, top: 25.1 }, { ax: 39.5, az: 32, bx: 42, bz: 32, base: 23.9, top: 25.1 },
+];
+const AI_COVER_HALF: ArenaCover[] = [
+  // your spawn: a hedge and a planter
+  { id: "spawn-hedge", kind: "wall", x: 18, z: 38.5, w: 6, d: 1, h: 2.2 },
+  { id: "spawn-planter", kind: "planter", x: -8, z: 38, w: 3, d: 1.2, h: 1 },
+  // the promenade: planters, crates at the quay edge
+  { id: "prom-planter-a", kind: "planter", x: 6, z: 16, w: 2.4, d: 1.2, h: 1 },
+  { id: "prom-planter-b", kind: "planter", x: -10, z: 21, w: 2.4, d: 1.2, h: 1 },
+  { id: "quay-crates-a", kind: "crate", x: 10, z: 12.5, w: 1.6, d: 1.6, h: 1.2 },
+  { id: "quay-crates-b", kind: "crate", x: -6, z: 12.5, w: 1.4, d: 1.4, h: 1.1 },
+  { id: "quay-bollard", kind: "crate", x: 26, z: 4, w: 1.6, d: 1.6, h: 1.2 },
+  // the pier: dock crates
+  { id: "pier-crate", kind: "crate", x: -1, z: 4, w: 1.2, d: 1.2, h: 1.1 },
+  // the lobby: the reception desk, a sofa
+  { id: "reception", kind: "console", x: 21, z: 22, w: 4, d: 1, h: 1.1 },
+  { id: "sofa", kind: "lounger", x: 17, z: 29, w: 2.2, d: 0.9, h: 0.8 },
+  // the terrace: loungers by the pool, the pool bar
+  { id: "terrace-lounger-a", kind: "lounger", x: 30, z: 17, w: 0.8, d: 2, h: 0.5 },
+  { id: "terrace-lounger-b", kind: "lounger", x: 36, z: 30, w: 2, d: 0.8, h: 0.5 },
+  { id: "pool-bar", kind: "bar", x: 40.5, z: 16.5, w: 2.4, d: 1.4, h: 1.2 },
+  // the Beachfront: the beach bar, loungers, palms, boulders in the shallows
+  { id: "beach-bar", kind: "bar", x: -38, z: 24, w: 4, d: 2, h: 1.2 },
+  { id: "palm-a", kind: "palm", x: -44, z: 14, w: 0.7, d: 0.7, h: 7 },
+  { id: "palm-b", kind: "palm", x: -30, z: 36, w: 0.7, d: 0.7, h: 7 },
+  { id: "palm-c", kind: "palm", x: -46, z: 32, w: 0.7, d: 0.7, h: 7 },
+  { id: "palm-d", kind: "palm", x: -24, z: 13, w: 0.7, d: 0.7, h: 7 },
+  { id: "palm-e", kind: "palm", x: 12, z: 35, w: 0.7, d: 0.7, h: 7 },
+  { id: "lounger-a", kind: "lounger", x: -34, z: 15, w: 0.8, d: 2, h: 0.5 },
+  { id: "lounger-b", kind: "lounger", x: -31, z: 15, w: 0.8, d: 2, h: 0.5 },
+  { id: "lounger-c", kind: "lounger", x: -40, z: 38, w: 0.8, d: 2, h: 0.5 },
+  { id: "rock-a", kind: "rock", x: -52, z: 22, w: 2.4, d: 2, h: 1.2 },
+  { id: "rock-b", kind: "rock", x: -53, z: 36, w: 2, d: 1.8, h: 1.1 },
+  { id: "rock-c", kind: "rock", x: -51, z: 4, w: 2.2, d: 2, h: 1.2 },
+];
+const AI_SHIFTERS_HALF: ArenaShifter[] = [
+  // the pier's storm gate closes in a surge
+  { id: "pier-gate", x: 0, z: 9.4, w: 6, d: 0.6, h: 2.5, phase: "down" },
+];
+
+export const AZURE_ISLES: KillboxArena = {
+  id: "azure-isles", name: "Azure Isles", region: "Azure Isles · Coastal Resort Complex", size: "large",
+  blurb: "An island resort round a yacht marina. Fight along the Beachfront and its shallows, across the main pier and the finger piers among the moored boats, or hold your Resort lobby and its pool terrace. In a storm surge sight drops and the pier's storm gates close.",
+  site: { x: 4400, z: 1180 }, base: BASE, look: "azure-isles",
+  roofs: [...AI_GROUND, ...roofs(AI_ROOFS_HALF)],
+  walks: walks(AI_WALKS_HALF), cover: cover(AI_COVER_HALF), ledges: walls(AI_LEDGES_HALF), shifters: shifters(AI_SHIFTERS_HALF),
+  spawns: {
+    us: [[-40, 42], [-20, 42], [0, 42], [16, 43], [30, 43], [48, 40]],
+    them: [[40, -42], [20, -42], [0, -42], [-16, -43], [-30, -43], [-48, -40]],
+  },
+  zones: [{ id: "A", dx: 21, dz: 26 }, { id: "B", dx: 0, dz: 0 }, { id: "C", dx: -21, dz: -26 }], objective: [0, 0],
+  killPlane: 10,
+  fracture: { name: "Storm Surge", brief: "A squall comes in off the sea: sight drops and the pier's storm gates slam shut.", first: 90, every: 150, length: 25, warn: 10, visibility: 0.6 },
+  modes: MODES,
+};
+
+export const SERIES = [NEON_SKYLINE, SOLARA_CANYON, VERDANT_RUINS, FROST_SPIRE, AZURE_ISLES] as const;
