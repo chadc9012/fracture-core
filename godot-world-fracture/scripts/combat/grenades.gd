@@ -232,20 +232,31 @@ func _fly(gr: Dictionary, dt: float) -> void:
 	var g: Dictionary = GRENADES[gr.kind]
 	gr.vel.y -= float(THROW.gravity) * dt
 	var next: Vector3 = gr.pos + gr.vel * dt
-	# a wall: bounce off it (the box face it came through)
+	# a wall: bounce off it (the box face it came through). Swept (owner, Jan 1: "Weapons use continuous collision
+	# detection"): the whole step from here to `next` is tested against each box, so a hard throw cannot pass clean
+	# through a thin wall between two frames
 	for b in gunplay.obstacles:
-		if (b as AABB).has_point(next) and not (b as AABB).has_point(gr.pos):
-			if g.sticky:
-				gr.vel = Vector3.ZERO
-				gr.rest = true
-				return
-			var bx := Vector3(next.x, gr.pos.y, gr.pos.z)
-			if (b as AABB).has_point(bx):
-				gr.vel.x = -gr.vel.x * float(THROW.bounce)
-			else:
-				gr.vel.z = -gr.vel.z * float(THROW.bounce)
-			next = gr.pos
-			break
+		var ab := b as AABB
+		if ab.has_point(gr.pos):
+			continue
+		var cross: Variant = ab.intersects_segment(gr.pos, next)
+		if cross == null:
+			continue
+		if g.sticky:
+			gr.pos = cross
+			gr.vel = Vector3.ZERO
+			gr.rest = true
+			return
+		# the face it met: the one the contact point lies on (x sides or z sides)
+		var c: Vector3 = cross
+		var dx := minf(absf(c.x - ab.position.x), absf(c.x - ab.end.x))
+		var dz := minf(absf(c.z - ab.position.z), absf(c.z - ab.end.z))
+		if dx <= dz:
+			gr.vel.x = -gr.vel.x * float(THROW.bounce)
+		else:
+			gr.vel.z = -gr.vel.z * float(THROW.bounce)
+		next = gr.pos
+		break
 	gr.pos = next
 	var floor_y := _ground(gr.pos.x, gr.pos.z) + 0.12
 	if gr.pos.y <= floor_y:

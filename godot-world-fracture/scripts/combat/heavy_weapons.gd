@@ -402,26 +402,65 @@ func _shake_at(at: Vector3, amount: float) -> void:
 
 # ------------------------------------------------------------------------------------------------ effect pieces
 ## a ball that grows from `r0` to `r1` over `life`, drifts with `vel` and fades; `hot` ones glow
+## object pooling (owner, Jan 1: "Spawn spikes use object pooling"): a rocket's trail lays a puff every 12–30 ms, and
+## each was a new node and a new material freed a moment later. Spent puffs are parked by their material key (each
+## keeps its own material, since every puff fades its own alpha) and the next one with that key takes one back; the
+## flash lights the same. POOL_MAX per key, so a long fight cannot grow them without end.
+const POOL_MAX := 96
+var _puff_pool: Dictionary = {}     # material key -> Array[MeshInstance3D] parked, hidden
+var _light_pool: Array[OmniLight3D] = []
+var pooled_new := 0                 # for tests: nodes made fresh vs taken back
+var pooled_reused := 0
+
 func _puff(at: Vector3, col: Color, r0: float, r1: float, life: float, hot := false, vel := Vector3.ZERO, glow := 4.0, falls := false) -> void:
 	if _fx.size() >= FX_MAX and r1 < 1.0:
 		return
-	var n := MeshInstance3D.new()
-	n.mesh = _sphere
-	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var key := "puff%s%.2f,%.2f,%.2f,%.2f" % ["h" if hot else "s", col.r, col.g, col.b, col.a]
-	n.material_override = (_mat(key, col, glow if hot else 0.0, hot) as StandardMaterial3D).duplicate()
-	add_child(n)
+	var parked: Array = _puff_pool.get(key, [])
+	var n: MeshInstance3D
+	if not parked.is_empty():
+		n = parked.pop_back()
+		n.visible = true
+		var m := n.material_override as StandardMaterial3D
+		m.albedo_color = (_mat(key, col, glow if hot else 0.0, hot) as StandardMaterial3D).albedo_color
+		pooled_reused += 1
+	else:
+		n = MeshInstance3D.new()
+		n.mesh = _sphere
+		n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		n.material_override = (_mat(key, col, glow if hot else 0.0, hot) as StandardMaterial3D).duplicate()
+		add_child(n)
+		pooled_new += 1
 	n.global_position = at
 	n.scale = Vector3.ONE * r0 * 2.0
-	_fx.append({ "node": n, "t": 0.0, "life": life, "from": r0 * 2.0, "to": r1 * 2.0, "fade": true, "vel": vel, "falls": falls, "a": col.a })
+	_fx.append({ "node": n, "t": 0.0, "life": life, "from": r0 * 2.0, "to": r1 * 2.0, "fade": true, "vel": vel, "falls": falls, "a": col.a, "pool": key })
+
+## a spent pooled node back to its pool (or freed past POOL_MAX)
+func _park(f: Dictionary) -> void:
+	var n: MeshInstance3D = f.node
+	if not f.has("pool"):
+		n.queue_free()
+		return
+	var parked: Array = _puff_pool.get(f.pool, [])
+	if parked.size() >= POOL_MAX:
+		n.queue_free()
+		return
+	n.visible = false
+	parked.append(n)
+	_puff_pool[f.pool] = parked
 
 func _light(at: Vector3, col: Color, energy: float, rng: float, life: float) -> void:
-	var l := OmniLight3D.new()
+	var l: OmniLight3D
+	if not _light_pool.is_empty():
+		l = _light_pool.pop_back()
+		l.visible = true
+	else:
+		l = OmniLight3D.new()
+		add_child(l)
 	l.light_color = col
 	l.light_energy = energy
 	l.omni_range = rng
 	l.shadow_enabled = false
-	add_child(l)
 	l.global_position = at
 	_lights.append({ "node": l, "t": life, "life": life, "e": energy })
 
@@ -432,7 +471,7 @@ func _step_fx(dt: float) -> void:
 		var n: MeshInstance3D = f.node
 		var k := clampf(float(f.t) / float(f.life), 0.0, 1.0)
 		if k >= 1.0:
-			n.queue_free()
+			_park(f)
 			continue
 		var e := 1.0 - pow(1.0 - k, 3.0)
 		var s := lerpf(float(f.from), float(f.to), e)
@@ -459,7 +498,11 @@ func _step_fx(dt: float) -> void:
 		l.t = float(l.t) - dt
 		var ln: OmniLight3D = l.node
 		if float(l.t) <= 0.0:
-			ln.queue_free()
+			if _light_pool.size() < POOL_MAX:
+				ln.visible = false
+				_light_pool.append(ln)
+			else:
+				ln.queue_free()
 			continue
 		ln.light_energy = float(l.e) * pow(float(l.t) / float(l.life), 2.0)
 		lk.append(l)

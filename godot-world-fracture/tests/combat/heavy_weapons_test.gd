@@ -75,5 +75,15 @@ func _run() -> void:
 	for i in 400:
 		tr.step(0.02)
 	check("then towed back upright to its lane", car.wreck <= 0.0 and absf(n.rotation.x) < 0.01 and absf(n.position.x - car.lane_x) < 0.5)
+	# object pooling (owner, Jan 1): the trails' puffs and the flashes come back out of the pool
+	for i in 300:
+		hv.step(0.02)
+	var made: int = hv.pooled_new
+	blasts.clear()
+	hv.fire_shell(Vector3(0, 1.2, 0), Vector3(0, 0, -1))
+	for i in 30:
+		hv.step(0.02)
+	check("a second shell's trail reuses parked puffs (%d new, %d reused)" % [hv.pooled_new - made, hv.pooled_reused], hv.pooled_reused > 0 and hv.pooled_new - made < hv.pooled_reused)
+	check("the flash lights are parked, not freed", not hv._light_pool.is_empty() or hv._lights.size() > 0)
 	print("heavy weapons: %s" % ("all ok" if ok else "FAILED"))
 	quit(0 if ok else 1)

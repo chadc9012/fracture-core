@@ -176,6 +176,17 @@ func _init() -> void:
 	check("⟳ / K cycles to the next of the frame's own", gr.pouch.kind == "rift-well")
 	check("the HUD line reads the grenade", c.grenade_label != null and c.grenade_label.text.begins_with("RIFT WELL"))
 	print("Grenades test: ", ok)
+	# continuous collision (owner, Jan 1): a fast throw at a 5 cm wall bounces off it, never through it
+	gr.live.clear()
+	g.obstacles.append(AABB(Vector3(20.0, 0.0, -5.0), Vector3(0.05, 4.0, 10.0)))
+	gr.pouch = Grenades.new_pouch("breacher")
+	gr.throw_along(Vector3(18.5, 1.0, 0.0), Vector3(1, 0, 0))   # steps land at 19.5 then 20.5: over the wall
+	var fast: Dictionary = gr.live[gr.live.size() - 1]
+	fast.vel = Vector3(60.0, 0.0, 0.0)          # a metre a frame at 60 fps: past the wall in one step without the sweep
+	fast.fuse = 5.0
+	for i in 20:
+		gr.step(1.0 / 60.0, null)
+	check("a 60 m/s grenade bounces off a 5 cm wall (x %.2f)" % float(fast.pos.x), float(fast.pos.x) < 20.0)
 	quit(0 if ok else 1)
 
 ## a grenade of `kind` dropped onto `at` and run until it goes off (`extra` more seconds after)
