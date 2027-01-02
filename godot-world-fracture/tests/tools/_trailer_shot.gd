@@ -76,7 +76,10 @@ func _ready() -> void:
 			v.region_id = parts[1] if parts.size() > 1 else "old-harrow"
 			_main.add_child(v)
 			await _settle(10, 1.0)
-			_place_on_street(v, int(parts[2]) if parts.size() > 2 else 0)
+			if parts.size() > 3 and parts[2] == "poi":
+				_place_at_poi(v, parts[3])
+			else:
+				_place_on_street(v, int(parts[2]) if parts.size() > 2 else 0)
 			_scene = v
 	await _settle(int(_env("FRAMES", "300")), float(_env("WAIT", "10")))
 	var st: Node = _main.get("street") if _main.get("street") else null
@@ -115,6 +118,18 @@ func _ready() -> void:
 	print("TRAILER wrote ", n, " frames of ", spot)
 	Weather.forced = ""
 	get_tree().quit(0)
+
+## on one of the land's named places (its map's pois: a village, a crater, falls, a shelf), for CAM=around
+func _place_at_poi(v: Control, poi: String) -> void:
+	var reg: Node = v.get("region")
+	var op: Node3D = v.get("operator")
+	if reg == null or op == null:
+		return
+	for pp in (reg.m.get("pois", []) as Array):
+		if String(pp.get("id", "")) == poi:
+			var q: Vector2 = reg._loc(float(pp.x), float(pp.z))
+			op.position = Vector3(q.x, reg.ground(q.x, q.y) + 0.1, q.y)
+			return
 
 func _place_on_street(v: Control, pick: int) -> void:
 	var reg: Node = v.get("region")
@@ -261,7 +276,7 @@ func _squad(st: Node, boss: bool) -> void:
 	fwd = fwd.normalized()
 	var right := fwd.cross(Vector3.UP)
 	for k in 2:
-		var at := op + right * (3.0 if k == 0 else -3.0) - fwd * 1.0
+		var at := op + right * (2.4 if k == 0 else -2.4) - fwd * 0.6
 		var a: Variant = en.spawn("elite" if k == 0 else "executor", at, [], int(en.operator_team))
 		if a:
 			a.set_meta("squad", true)
@@ -271,7 +286,7 @@ func _squad(st: Node, boss: bool) -> void:
 		return
 	var types := ["raider", "raider", "brute", "raider", "captain", "raider", "raider"]
 	for i in types.size():
-		var at2 := op + fwd * (14.0 + (i % 3) * 3.5) + right * (float(i % 4) - 1.5) * 3.0
+		var at2 := op + fwd * (9.0 + (i % 3) * 2.5) + right * (float(i % 4) - 1.5) * 2.6
 		var f: Variant = en.spawn(String(types[i]), at2, [at2, op], 0)
 		if f:
 			_foes.append(f)
@@ -385,8 +400,9 @@ func _step_cam(t: float, st: Node) -> void:
 	var look := _anchor * _vec("LOOK", "0,0,-30")
 	var at: Vector3
 	var car: RefCounted = st.get("driving_car") if st else null
-	if mode == "boss" and st and st.get("boss"):
-		var bp: Vector3 = (st.boss as Node3D).global_position
+	if (mode == "boss" and st and st.get("boss")) or (mode == "around" and st and st.get("operator")):
+		# round the boss, or round where you stand (a land's named place): FROM's distance and height, DEG of arc
+		var bp: Vector3 = (st.boss as Node3D).global_position if mode == "boss" else (st.operator as Node3D).global_position
 		var from := _vec("FROM", "0,5,13")
 		var ang := atan2(_anchor.origin.x - bp.x, _anchor.origin.z - bp.z) + deg_to_rad(float(_env("DEG", "50"))) * (e - 0.5)
 		var r := Vector2(from.x, from.z).length()

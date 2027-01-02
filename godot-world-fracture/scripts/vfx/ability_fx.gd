@@ -66,6 +66,46 @@ void fragment() { vec2 p = UV - vec2(0.5); float r = length(p) * 2.0;
 	vec3 c = mix(base.rgb, col.rgb * 2.5, fl * (1.0 - k));
 	ALBEDO = c; ALPHA = clamp(mask * opacity * (1.0 - k) + fl * (1.0 - k), 0.0, 1.0); }"
 
+## a barricade (the Goliath's BULWARK): an energy wall — a hex lattice, a bright frame and base line, a shimmer running
+## up it, the faces faint between — rising out of the ground as `rise` goes 0 → 1
+const BARRIER := "shader_type spatial; render_mode unshaded, blend_add, cull_disabled, depth_draw_never;
+uniform vec4 col : source_color; uniform float rise = 1.0; uniform vec3 size = vec3(3.6, 2.2, 0.5);
+varying vec3 lp;
+void vertex() { lp = VERTEX; }
+float hexd(vec2 p) { vec2 r = vec2(1.0, 1.732); vec2 h = r * 0.5; vec2 a = mod(p, r) - h; vec2 b = mod(p - h, r) - h;
+	vec2 g = dot(a, a) < dot(b, b) ? a : b; vec2 q = abs(g); return max(q.x * 0.866 + q.y * 0.5, q.y); }
+void fragment() {
+	vec2 p = (size.x >= size.z ? lp.xy : lp.zy) * 3.2;
+	float hx = smoothstep(0.40, 0.47, hexd(p));
+	vec3 e = abs(lp) / (size * 0.5);
+	float ew = size.x >= size.z ? e.x : e.z;
+	float frame = smoothstep(0.92, 1.0, max(ew, e.y));
+	float base = smoothstep(0.93, 1.0, -lp.y / (size.y * 0.5));
+	float shimmer = smoothstep(0.82, 1.0, sin(lp.y * 3.0 - TIME * 4.0 + p.x * 0.3));
+	float up = step(lp.y + size.y * 0.5, size.y * rise);
+	float a = (0.07 + hx * 0.32 + frame * 0.85 + base * 1.2 + shimmer * 0.12) * up;
+	ALBEDO = col.rgb * a * 2.0; ALPHA = clamp(a, 0.0, 1.0); }"
+
+static func barrier(parent: Node3D, centre: Vector3, size: Vector3, col: Color) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = size
+	mi.mesh = bm
+	var m := _mat(BARRIER, { "col": col, "rise": 0.0, "size": size })
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(mi)
+	mi.global_position = centre
+	mi.create_tween().tween_method(func(v: float) -> void: m.set_shader_parameter("rise", v), 0.0, 1.0, 0.25).set_ease(Tween.EASE_OUT)
+	# the slam it rises with: a shockwave along the ground
+	var sm := _mat(SHOCK, { "col": col, "hot": Color(1, 0.95, 0.8), "k": 0.0 })
+	var sh := _plane_fx(parent, centre - Vector3(0, size.y * 0.5 - 0.06, 0), 0.4, sm)
+	var ts := sh.create_tween()
+	ts.tween_property(sh, "scale", Vector3.ONE * maxf(size.x, size.z) * 0.9, 0.3).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	ts.parallel().tween_method(func(v: float) -> void: sm.set_shader_parameter("k", v), 0.0, 1.0, 0.35)
+	_free_later(sh, 0.5)
+	return mi
+
 ## per element: [main colour, hot core, shockwave, ground mark base, fleck, particle colour]
 const ELEMENTS := {
 	"solar": { "col": Color(1.0, 0.45, 0.08), "hot": Color(1.0, 0.92, 0.6), "mark": Color(0.05, 0.03, 0.02), "fleck": 1.0, "spark": Color(1.0, 0.62, 0.2), "rim": 0.0 },

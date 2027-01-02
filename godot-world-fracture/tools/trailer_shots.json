@@ -105,9 +105,9 @@
         "SPOT": "land:crystal-badlands:1",
         "ACT": "squad",
         "CAM": "dolly",
-        "FROM": "4,2.4,5",
-        "TO": "-3,3.2,3",
-        "LOOK": "0,1,-16",
+        "FROM": "3,2.0,4",
+        "TO": "-2.5,2.6,2.5",
+        "LOOK": "0,1.2,-11",
         "HUD": 0,
         "WAIT": 5,
         "FRAMES": 150
@@ -157,33 +157,19 @@
       "hit_db": -6
     },
     {
-      "name": "c_frostspire",
-      "secs": 2.3,
-      "skip": 0.2,
-      "env": {
-        "SPOT": "land:frostspire:1",
-        "CAM": "dolly",
-        "FROM": "0,6,8",
-        "TO": "0,18,20",
-        "LOOK": "0,2,-70",
-        "HUD": 0,
-        "WAIT": 5,
-        "FRAMES": 150
-      }
-    },
-    {
       "name": "c_ember",
       "secs": 2.3,
       "skip": 0.2,
       "env": {
-        "SPOT": "land:ember:1",
+        "SPOT": "land:ember:2",
         "CAM": "dolly",
-        "FROM": "0,6,8",
-        "TO": "0,18,20",
+        "FROM": "0,3,5",
+        "TO": "0,4.5,-7",
         "LOOK": "0,2,-70",
         "HUD": 0,
         "WAIT": 5,
-        "FRAMES": 150
+        "FRAMES": 150,
+        "CITY_HOUR": 16
       }
     },
     {
@@ -191,56 +177,43 @@
       "secs": 2.3,
       "skip": 0.2,
       "env": {
-        "SPOT": "land:crystal-badlands:3",
+        "SPOT": "land:crystal-badlands:4",
         "CAM": "dolly",
-        "FROM": "0,6,8",
-        "TO": "0,18,20",
+        "FROM": "0,3,5",
+        "TO": "0,4.5,-7",
         "LOOK": "0,2,-70",
         "HUD": 0,
         "WAIT": 5,
-        "FRAMES": 150
+        "FRAMES": 150,
+        "CITY_HOUR": 16
       }
     },
     {
-      "name": "c_azure-isles",
-      "secs": 2.3,
+      "name": "c_frostspire",
+      "secs": 2.0,
       "skip": 0.2,
       "env": {
-        "SPOT": "land:azure-isles:1",
+        "SPOT": "land:frostspire:2",
         "CAM": "dolly",
-        "FROM": "0,6,8",
-        "TO": "0,18,20",
+        "FROM": "0,3,5",
+        "TO": "0,4.5,-7",
         "LOOK": "0,2,-70",
         "HUD": 0,
         "WAIT": 5,
-        "FRAMES": 150
+        "FRAMES": 150,
+        "CITY_HOUR": 16
       }
     },
     {
-      "name": "c_eldergrove",
-      "secs": 2.3,
+      "name": "land",
+      "secs": 2.5,
       "skip": 0.2,
       "env": {
-        "SPOT": "land:eldergrove:1",
+        "SPOT": "land:old-harrow:2",
         "CAM": "dolly",
-        "FROM": "0,6,8",
-        "TO": "0,18,20",
-        "LOOK": "0,2,-70",
-        "HUD": 0,
-        "WAIT": 5,
-        "FRAMES": 150
-      }
-    },
-    {
-      "name": "c_frostveil",
-      "secs": 2.3,
-      "skip": 0.2,
-      "env": {
-        "SPOT": "land:frostveil:1",
-        "CAM": "dolly",
-        "FROM": "0,6,8",
-        "TO": "0,18,20",
-        "LOOK": "0,2,-70",
+        "FROM": "0,1.8,3",
+        "TO": "0,8,-10",
+        "LOOK": "0,3,-50",
         "HUD": 0,
         "WAIT": 5,
         "FRAMES": 150

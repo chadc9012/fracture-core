@@ -317,21 +317,8 @@ func _bulwark(k: Dictionary) -> void:
 	var side := Vector3(-fwd.z, 0, fwd.x)
 	var half := side.abs() * 1.8 + fwd.abs() * 0.25 + Vector3(0, 1.1, 0)
 	var box := AABB(c - Vector3(half.x, 0, half.z), Vector3(half.x * 2.0, 2.2, half.z * 2.0))
-	var mi := MeshInstance3D.new()
-	var bm := BoxMesh.new()
-	bm.size = box.size
-	mi.mesh = bm
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.albedo_color = Color(k.color.r, k.color.g, k.color.b, 0.35)
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.emission_enabled = true
-	m.emission = k.color
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	mi.material_override = m
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	g.add_child(mi)
-	mi.global_position = box.get_center()
+	# an energy wall, as a Titan's barricade reads (vfx/ability_fx.gd `barrier`), not the flat translucent box it was
+	var mi := AbilityFx.barrier(g, box.get_center(), box.size, k.color)
 	g.obstacles.append(box)
 	_wall = { "node": mi, "index": g.obstacles.size() - 1, "t": 8.0 }
 	Sound.sfx("shield", -2.0)
