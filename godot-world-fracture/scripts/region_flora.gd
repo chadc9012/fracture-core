@@ -934,8 +934,12 @@ varying vec3 ln;
 varying float foot;
 varying vec3 wpos;
 void vertex() {
-	lp = VERTEX; ln = NORMAL;
+	// the pattern and the triplanar maps run in metres (world space about the prop's origin), not object units: the
+	// region boards' big formations are small meshes scaled 10-40x, and in object space their beds, varnish and rock
+	// texture stretched into smooth wavy smears (region-vs-reference pass, Jan 2)
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	lp = wpos - MODEL_MATRIX[3].xyz;
+	ln = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	foot = wpos.y - MODEL_MATRIX[3].y;   // metres above where the prop stands
 }
 void fragment() {
@@ -944,7 +948,10 @@ void fragment() {
 	float bed = lp.y * 1.1 + sin(lp.x * 0.35 + lp.z * 0.2) * 0.9;
 	float strata = 0.8 + 0.14 * sin(bed) + 0.08 * sin(bed * 4.7 + 1.3) + 0.04 * sin(bed * 13.0);
 	float g = 0.5 + 0.25 * sin(lp.x * 2.3 + sin(lp.z * 1.7)) * sin(lp.z * 2.9 + lp.y * 1.3);   // smooth: cell hash read as square tiles
-	float streak = smoothstep(0.55, 0.9, 0.5 + 0.5 * sin(lp.x * 1.9 + sin(lp.z * 2.3) * 1.2)) * smoothstep(-1.0, 6.0, lp.y) * 0.22;
+	// desert varnish: dark streaks run down from the rim — broken up along their length and across (a single sine read as
+	// smooth vertical smears the height of a mesa; region-vs-reference pass, Jan 2)
+	float sv = sin(lp.x * 1.9 + sin(lp.z * 2.3) * 1.2 + sin(lp.y * 0.21) * 1.7) * sin(lp.z * 0.7 + lp.x * 0.4);
+	float streak = smoothstep(0.35, 0.85, sv) * smoothstep(-1.0, 6.0, lp.y) * (0.5 + 0.5 * sin(lp.y * 0.37 + lp.x * 0.11)) * 0.15;
 	vec3 wn = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz;
 	vec3 grain = vec3(1.0);
 	if (rtex_on > 0.0) {
@@ -978,7 +985,7 @@ void fragment() {
 		tz = vec3(tz.xy + on.xy, abs(tz.z) * on.z);
 		vec3 nobj = normalize(tx.zyx * bw3.x + ty.xzy * bw3.y + tz.xyz * bw3.z);
 		nobj = normalize(mix(on, nobj, cracks_on * (1.0 - seam)));
-		NORMAL = normalize((VIEW_MATRIX * (MODEL_MATRIX * vec4(nobj, 0.0))).xyz);
+		NORMAL = normalize((VIEW_MATRIX * vec4(nobj, 0.0)).xyz);
 		vec2 o = texture(corm, ux).rg * bw3.x + texture(corm, uy).rg * bw3.y + texture(corm, uz).rg * bw3.z;
 		float occ = mix(1.0, o.r, cracks_on * (1.0 - seam * 0.7));
 		a *= mix(1.0, occ, 0.6);        // the gaps read dark in the albedo even out of the sun...

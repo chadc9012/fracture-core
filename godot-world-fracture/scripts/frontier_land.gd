@@ -19,7 +19,7 @@ const LANDS := {
 	"veridan": {"rock": Color(0.58, 0.57, 0.5), "cap": Color(0.27, 0.37, 0.15), "spires": 22, "arches": 2, "islets": 4, "terraces": 1, "gorge": ""},
 	"eldergrove": {"rock": Color(0.55, 0.55, 0.48), "cap": Color(0.26, 0.36, 0.14), "spires": 18, "arches": 2, "islets": 3, "terraces": 1, "gorge": ""},
 	"riverdale": {"rock": Color(0.6, 0.58, 0.52), "cap": Color(0.3, 0.39, 0.17), "spires": 12, "arches": 1, "islets": 2, "terraces": 1, "gorge": ""},
-	"solara": {"rock": Color(0.76, 0.42, 0.26), "cap": Color(0.62, 0.5, 0.3), "spires": 16, "arches": 3, "islets": 0, "terraces": 0, "gorge": "amber"},
+	"solara": {"rock": Color(0.74, 0.54, 0.34), "cap": Color(0.78, 0.62, 0.4), "spires": 16, "arches": 3, "islets": 0, "terraces": 0, "gorge": "amber"},
 	"frostspire": {"rock": Color(0.5, 0.53, 0.58), "cap": Color(0.92, 0.95, 1.0), "spires": 14, "arches": 1, "islets": 0, "terraces": 0, "gorge": "ice"},
 	"frostveil": {"rock": Color(0.5, 0.53, 0.58), "cap": Color(0.92, 0.95, 1.0), "spires": 12, "arches": 1, "islets": 0, "terraces": 0, "gorge": "ice"},
 	"crystal-badlands": {"rock": Color(0.36, 0.33, 0.4), "cap": Color(0.28, 0.34, 0.18), "spires": 16, "arches": 2, "islets": 4, "terraces": 0, "gorge": "violet"},
@@ -243,10 +243,19 @@ void fragment() {
 	float ang = atan(wn.z, wn.x);
 	float around = (wp.x * wn.z - wp.z * wn.x);
 	float far = clamp(length(VERTEX) / 400.0, 0.0, 1.0);
-	float flute = vn(vec2(around * 0.35, wp.y * 0.02)) * 0.7 + vn(vec2(around * 1.3, wp.y * 0.06)) * 0.3 * (1.0 - far);
-	float bed = 0.5 + 0.5 * sin(wp.y * 0.45 + vn(wp.xz * 0.05) * 4.0);
-	float shade = 0.72 + 0.28 * flute;
-	shade *= 0.9 + 0.12 * bed * (1.0 - far * 0.7);
+	// flutes run down the faces but only a few times taller than wide: stretched 50:1 (the old 0.02) they read as poured
+	// taffy from the ground (region-vs-reference pass, Jan 2, Solara's spires against its key art)
+	float flute = vn(vec2(around * 0.35, wp.y * 0.09)) * 0.6 + vn(vec2(around * 1.3, wp.y * 0.3)) * 0.4 * (1.0 - far);
+	// the beds are what the eye reads first on weathered sandstone: uneven thickness, a thin dark parting under each
+	// harder bed, the harder beds paler and standing out
+	float bh = wp.y * 0.55 + vn(vec2(around * 0.04, wp.y * 0.02)) * 3.0;
+	float bed = 0.5 + 0.5 * sin(bh) * 0.6 + 0.2 * sin(bh * 2.7 + 1.3);
+	float part = smoothstep(0.9, 0.99, fract(bh / 6.2832 + vn(vec2(around * 0.1, 0.0)) * 0.15));
+	float hard = step(0.55, vn(vec2(floor(bh / 6.2832), 3.0)));
+	float grit = vn(vec2(around * 4.0, wp.y * 4.0)) * (1.0 - far);
+	float shade = 0.74 + 0.22 * flute;
+	shade *= (0.86 + 0.2 * bed + 0.1 * hard) * (1.0 - 0.35 * part * (1.0 - far));
+	shade *= 0.93 + 0.14 * grit;
 	shade *= mix(0.75, 1.0, smoothstep(0.0, 40.0, wp.y));
 	vec3 c = col * shade;
 	float up = smoothstep(0.45, 0.8, wn.y) * (0.6 + 0.4 * vn(wp.xz * 0.2));

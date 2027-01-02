@@ -165,25 +165,45 @@ static func _solara(r: Node, rng: RandomNumberGenerator) -> void:
 static func _mesa(r: Node, parent: Node3D, at: Vector2, rad: float, h: float, mat: Material, rng: RandomNumberGenerator) -> float:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	const N := 22
+	# region-vs-reference pass (owner, Jan 2): 22 sides and 8 rings read as a smooth moulded column; the boards' mesas are
+	# eroded — fluted buttresses, gullies, bedding ledges stepping in and out, a ragged cap. 48 sides, a ring every ~2.5 m
+	const N := 48
 	var radii: Array[float] = []
 	var ph := rng.randf() * TAU
 	for k in N:
 		var t := TAU * k / N
-		radii.append(rad * (0.78 + 0.16 * sin(t * 2.0 + ph) + 0.1 * sin(t * 5.0 + ph * 2.0) + rng.randf_range(-0.06, 0.06)))
-	# rings up the side: the base flares, the beds step in, the cap's lip
-	var levels := [[-8.0, 1.12], [0.0, 1.08], [h * 0.3, 1.0], [h * 0.34, 0.94], [h * 0.62, 0.92], [h * 0.66, 0.85], [h * 0.97, 0.83], [h, 0.8]]
+		var gully := 0.07 * pow(absf(sin(t * 7.0 + ph * 3.0)), 6.0)       # deep notches where water cut down the face
+		radii.append(rad * (0.78 + 0.15 * sin(t * 2.0 + ph) + 0.09 * sin(t * 5.0 + ph * 2.0) + 0.04 * sin(t * 13.0 + ph)
+			- gully + rng.randf_range(-0.05, 0.05)))
+	# rings up the side: the flared talus foot, then beds — each a hard ledge that juts and a softer band that recedes
+	var levels: Array = [[-8.0, 1.16], [0.0, 1.1], [h * 0.06, 1.04]]
+	var y := h * 0.06
+	var inset := 1.0
+	while y < h * 0.94:
+		var bed := rng.randf_range(1.6, 3.4)
+		y = minf(y + bed, h * 0.94)
+		inset *= rng.randf_range(0.975, 0.997)
+		var jut := rng.randf_range(0.0, 0.05) if rng.randf() < 0.4 else -rng.randf_range(0.0, 0.035)
+		levels.append([y, inset * (1.0 + jut)])
+	levels.append([h * 0.97, inset * 0.96])
+	levels.append([h, inset * 0.92])
 	var low := INF
 	for k in N:
 		var t := TAU * k / N
 		low = minf(low, r._h(at.x + cos(t) * radii[k], at.y + sin(t) * radii[k]))
 	low = minf(low, r._h(at.x, at.y))
+	var noise := FastNoiseLite.new()
+	noise.seed = rng.randi()
+	noise.frequency = 0.09
 	for li in levels.size():
 		for k in N:
 			var t := TAU * k / N
-			var rr: float = radii[k] * float(levels[li][1]) * (1.0 + rng.randf_range(-0.025, 0.025))
-			st.set_uv(Vector2(float(k) / N, float(levels[li][0]) / h))
-			st.add_vertex(Vector3(cos(t) * rr, float(levels[li][0]), sin(t) * rr))
+			var yy := float(levels[li][0])
+			# a little of the face's own roughness, the same at each height so the ledges line up round the mesa
+			var rough := 1.0 + 0.035 * noise.get_noise_2d(float(k) * 3.0, yy * 0.5)
+			var rr: float = radii[k] * float(levels[li][1]) * rough
+			st.set_uv(Vector2(float(k) / N, yy / h))
+			st.add_vertex(Vector3(cos(t) * rr, yy, sin(t) * rr))
 	for li in levels.size() - 1:
 		for k in N:
 			var a0 := li * N + k
