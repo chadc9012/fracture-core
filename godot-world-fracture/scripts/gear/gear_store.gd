@@ -474,11 +474,65 @@ static func hull_bonus(d: Dictionary) -> float:
 const WEAPON_MODELS := "res://data/weapon_models.json"
 const WEAPON_DIR := "res://models/weapons/"
 static var _wm: Dictionary = {}
+# --------------------------------------------------------------------------------------------- ornaments
+## (owner, Jan 1 22:02 "start": Destiny's ornaments). A weapon ornament is a new look for one kind of gun: its own model
+## (any of the kind's family — a scout can wear a pulse rifle's body) and finish, some with a glow. Bought once with Nex
+## (profile.ornaments), worn by any gun of those kinds (the item's "orn"); gunplay.gd tints the gun with the ornament's
+## finish in place of your gun colour set. Armour's looks are the transmog (set_transmog) and the colour sets.
+static func ornaments_for(it: Dictionary) -> Array:
+	var key := "melee" if str(it.get("slot", "")) == "melee" else Weapons.frame_for(it)
+	return (data().get("ornaments", []) as Array).filter(func(o: Dictionary) -> bool: return key in (o.frames as Array))
+
+static func ornament(id: String) -> Dictionary:
+	for o in data().get("ornaments", []):
+		if String(o.id) == id:
+			return o
+	return {}
+
+## the ornament an item wears ({} for none, or one that doesn't fit it)
+static func ornament_of(it: Dictionary) -> Dictionary:
+	var o := ornament(String(it.get("orn", "")))
+	return o if not o.is_empty() and ornaments_for(it).any(func(x: Dictionary) -> bool: return x.id == o.id) else {}
+
+static func ornament_owned(profile: Dictionary, id: String) -> bool:
+	return id in (profile.get("ornaments", []) as Array)
+
+## buys an ornament with Nex: "" or why not
+static func buy_ornament(profile: Dictionary, id: String) -> String:
+	var o := ornament(id)
+	if o.is_empty():
+		return "No such ornament."
+	if ornament_owned(profile, id):
+		return ""
+	if int(profile.get("nex", 0)) < int(o.cost):
+		return "%s costs %d Nex." % [o.name, int(o.cost)]
+	profile.nex = int(profile.nex) - int(o.cost)
+	if not (profile.get("ornaments") is Array):
+		profile.ornaments = []
+	(profile.ornaments as Array).append(id)
+	return ""
+
+## puts an ornament on a gun ("" takes it off); the caller has checked it's owned
+static func set_ornament(d: Dictionary, item_id: String, orn_id: String) -> String:
+	var at := find_any(d, item_id)
+	if at.is_empty():
+		return "It's gone."
+	if orn_id == "":
+		(at.item as Dictionary).erase("orn")
+		return ""
+	if not ornaments_for(at.item).any(func(x: Dictionary) -> bool: return x.id == orn_id):
+		return "That ornament doesn't fit this gun."
+	at.item.orn = orn_id
+	return ""
+
 static func model_for(it: Dictionary) -> String:
 	if _wm.is_empty():
 		var f := FileAccess.open(WEAPON_MODELS, FileAccess.READ)
 		var d: Variant = JSON.parse_string(f.get_as_text()) if f else null
 		_wm = d if d is Dictionary else { "frames": {} }
+	var orn := ornament_of(it)
+	if not orn.is_empty() and ResourceLoader.exists(WEAPON_DIR + String(orn.model)):
+		return String(orn.model)
 	var name := str(it.get("name", ""))
 	var pick := ""
 	if (_wm.get("names", {}) as Dictionary).has(name):
@@ -505,7 +559,7 @@ static func loadout(d: Dictionary) -> Array:
 		var it := worn(d, slot)
 		if not it.is_empty():
 			out.append({ "slot": slot, "id": it.id, "name": it.name, "frame": str(it.get("frame", "AUTO")), "power": float(it.power), "mult": damage_mult(float(it.power)), "cls": str(it.get("cls", "")),
-				"element": str(it.get("element", "BALLISTIC")), "rarity": str(it.get("rarity", "")), "mod": str(it.get("mod", "")), "model": model_for(it), "arch": str(it.get("arch", "")),
+				"element": str(it.get("element", "BALLISTIC")), "rarity": str(it.get("rarity", "")), "mod": str(it.get("mod", "")), "model": model_for(it), "orn": String(ornament_of(it).get("id", "")), "arch": str(it.get("arch", "")),
 				"runes": (it.get("runes", []) as Array).duplicate() if it.get("runes") is Array else [], "evo": int(it.get("evo", 0)) })
 	return out
 

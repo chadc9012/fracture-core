@@ -945,6 +945,66 @@ func _artifact_panel(body: VBoxContainer) -> void:
 	var rb := _small(row2, "RESET", artifact_reset)
 	rb.name = "ArtifactReset"
 
+## a gun's ornaments (gear_store.gd ornaments): ◀ ▶ through the ones that fit it and "none"; an owned one goes on at
+## once, one not owned shows BUY with its Nex price
+var _orn_view := {}      # item id → the ornament id being looked at
+var _orn_said := ""
+func _ornament_row(body: VBoxContainer, it: Dictionary) -> void:
+	var id := String(it.id)
+	var list: Array = [""]
+	for o in Gear.ornaments_for(it):
+		list.append(String(o.id))
+	var cur := String(_orn_view.get(id, String(it.get("orn", ""))))
+	if cur not in list:
+		cur = ""
+	_heading("ORNAMENT", body)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	body.add_child(row)
+	var step := func(dir: int) -> void:
+		var i := (list.find(cur) + dir + list.size()) % list.size()
+		var nid: String = list[i]
+		_orn_view[id] = nid
+		_orn_said = ""
+		if nid == "" or Gear.ornament_owned(profile, nid):
+			Gear.set_ornament(gear, id, nid)
+			gear_dirty = true
+		_refresh()
+	var prev := _small(row, "◀", func() -> void: step.call(-1))
+	prev.name = "OrnPrev"
+	var l := Label.new()
+	l.name = "OrnName"
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.add_theme_font_size_override("font_size", 13)
+	var o := Gear.ornament(cur)
+	if o.is_empty():
+		l.text = "None — the gun as it comes"
+	else:
+		var worn := String(it.get("orn", "")) == cur
+		l.text = "%s%s" % [o.name, "  ·  WORN" if worn else ("" if Gear.ornament_owned(profile, cur) else "  ·  %d NEX" % int(o.cost))]
+		if String(o.get("glow", "")) != "":
+			l.modulate = Color(String(o.glow)).lightened(0.35)
+	row.add_child(l)
+	var nxt := _small(row, "▶", func() -> void: step.call(1))
+	nxt.name = "OrnNext"
+	if not o.is_empty() and not Gear.ornament_owned(profile, cur):
+		var buy := _small(row, "BUY", func() -> void:
+			var why := Gear.buy_ornament(profile, cur)
+			if why == "":
+				Gear.profile_save(profile)
+				Gear.set_ornament(gear, id, cur)
+				gear_dirty = true
+				_orn_said = "%s bought and worn." % Gear.ornament(cur).name
+			else:
+				_orn_said = why
+			_refresh())
+		buy.name = "OrnBuy"
+	if _orn_said != "":
+		var nl := Label.new()
+		nl.text = _orn_said
+		nl.add_theme_font_size_override("font_size", 11)
+		body.add_child(nl)
+
 var _art_said := ""
 func artifact_tap(id: String) -> void:
 	if id in Artifact.picks(profile):
@@ -1488,6 +1548,8 @@ func _inspect(body: VBoxContainer, it: Dictionary) -> void:
 		bar.max_value = Gear.catalyst_goal(it)
 		bar.value = int(it.get("cat_kills", 0))
 		body.add_child(bar)
+	if not Gear.ornaments_for(it).is_empty() and (slot in Gear.WEAPON_SLOTS or slot == "melee"):
+		_ornament_row(body, it)
 	if slot not in Gear.WEAPON_SLOTS:
 		# a relic armour piece's perk, and the one-at-a-time rule (gear_store.gd equip)
 		var exo := Gear.exotic_armor(Gear.exo_of(it))

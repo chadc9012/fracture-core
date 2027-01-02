@@ -743,10 +743,18 @@ func _show_current() -> void:
 	# your guns' colour set (gear/colour_sets.gd, Jan 1): every gun carried, re-tinted when the set changes
 	var CS = load("res://scripts/gear/colour_sets.gd")
 	var wset: Dictionary = CS.chosen(Gear.profile_load(), "weapons")
+	# a gun wearing an ornament takes the ornament's finish instead (gear_store.gd ornaments)
+	var finish := {}
+	for g in guns:
+		if g.orn != "":
+			var o := Gear.ornament(g.orn)
+			if not o.is_empty():
+				finish[key_of(g)] = { "id": "orn:" + String(o.id), "main": o.main, "second": o.second, "metal": o.metal, "glow": o.get("glow", "") }
 	for f in _models:
 		var gm: Node3D = _models[f]
-		if String(gm.get_meta("colour_set", "factory")) != String(wset.id):
-			CS.tint(gm, wset)
+		var want: Dictionary = finish.get(f, wset)
+		if String(gm.get_meta("colour_set", "factory")) != String(want.id):
+			CS.tint(gm, want)
 	var back_taken := false
 	var thigh_taken := false
 	for f in _models:
@@ -813,6 +821,7 @@ func set_loadout(list: Array) -> void:
 		g.mag = g.mag_max()
 		g.reserve = Weapons.start_reserve(f, g.arch)
 		g.model = String(w.get("model", ""))
+		g.orn = String(w.get("orn", ""))
 		g.runes = (w.get("runes", []) as Array).duplicate()
 		g.evo = int(w.get("evo", 0))
 		guns.append(g)

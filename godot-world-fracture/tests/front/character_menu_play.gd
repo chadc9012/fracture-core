@@ -203,6 +203,26 @@ func _ready() -> void:
 			await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png("%s_relic.png" % OS.get_environment("OUT"))
 	(m.gear.items as Array).erase(relic)
+	# a weapon's ornaments (Jan 1 22:02): ▶ to one, BUY with Nex, worn
+	m.inspect_id = String(m.gear.equipped.primary)
+	m._refresh()
+	check("the primary's card has an ORNAMENT row", m._picker.find_child("OrnNext", true, false) != null)
+	m.profile.nex = int(m.profile.get("nex", 0)) + 5000
+	(m._picker.find_child("OrnNext", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	var ob := m._picker.find_child("OrnBuy", true, false) as Button
+	check("an unowned ornament shows BUY", ob != null)
+	if ob:
+		var nx := int(m.profile.nex)
+		ob.pressed.emit()
+		await get_tree().process_frame
+		var worn_orn := String(Gear.find_any(m.gear, String(m.gear.equipped.primary)).item.get("orn", ""))
+		check("bought and worn (%s, %d → %d Nex)" % [worn_orn, nx, int(m.profile.nex)], worn_orn != "" and int(m.profile.nex) < nx and Gear.ornament_owned(Gear.profile_load(), worn_orn))
+		if OS.has_environment("OUT"):
+			for i in 4:
+				await get_tree().process_frame
+			get_viewport().get_texture().get_image().save_png("%s_ornament.png" % OS.get_environment("OUT"))
+		Gear.set_ornament(m.gear, String(m.gear.equipped.primary), "")
 	m.inspect_id = String(m.gear.equipped.chest)
 	m._refresh()
 	if OS.has_environment("OUT"):

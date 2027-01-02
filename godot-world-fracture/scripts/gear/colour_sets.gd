@@ -76,5 +76,10 @@ static func tint(root: Node, s: Dictionary) -> void:
 			m.albedo_color = Color(1, 1, 1).lerp(col * 1.5, 0.78)
 			m.metallic = lerpf(m.metallic, float(s.metal), 0.7)
 			m.roughness = lerpf(m.roughness, 0.55 - float(s.metal) * 0.35, 0.5)
+			# an ornament's glow (gear_store.gd ornaments) on the main surfaces
+			if String(s.get("glow", "")) != "" and lum >= 0.3:
+				m.emission_enabled = true
+				m.emission = Color(String(s.glow))
+				m.emission_energy_multiplier = 0.55
 			mi.set_surface_override_material(i, m)
 	root.set_meta("colour_set", String(s.get("id", "factory")))

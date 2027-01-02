@@ -413,6 +413,7 @@ class Gun:
 	## the worn item's name and damage multiplier (gear_store.gd loadout); the frame's own when bare
 	var label := ""
 	var item_id := ""            # the gear item it was loaded from (a relic's catalyst counts its kills)
+	var orn := ""                # the ornament it wears (gear_store.gd ornaments): its finish in place of the colour set
 	var mult := 1.0
 	## the item's element and perks (gear), the perks' live state, the recoil string and the draw after a swap
 	var element := "BALLISTIC"
