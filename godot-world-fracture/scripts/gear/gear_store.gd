@@ -23,8 +23,8 @@ const SLOT_NAME := { "primary": "Primary", "secondary": "Special", "heavy": "Hea
 ## guns, heavy cannons, rockets). An item's slot follows its frame: the catalogue and old saves are sorted on load.
 const SLOT_FRAMES := {
 	"primary": ["AUTO", "SMG", "SIDEARM", "PISTOL", "MARKSMAN", "BOW", "PULSE"],
-	"secondary": ["SHOTGUN", "SNIPER", "FUSION", "GL", "COMBAT_SHOTGUN", "AUTO_SHOTGUN", "TRACE"],
-	"heavy": ["LMG", "HEAVY", "ROCKET", "HEAVY_SNIPER", "RAILGUN", "MINIGUN"],
+	"secondary": ["SHOTGUN", "SNIPER", "FUSION", "GL", "COMBAT_SHOTGUN", "AUTO_SHOTGUN", "TRACE", "GLAIVE"],
+	"heavy": ["LMG", "HEAVY", "ROCKET", "HEAVY_SNIPER", "RAILGUN", "MINIGUN", "HEAVY_SWORD"],
 }
 ## the ammo each slot fires, and its colour on the HUD and the bricks (white / green / purple)
 const AMMO := { "primary": "primary", "secondary": "special", "heavy": "heavy" }

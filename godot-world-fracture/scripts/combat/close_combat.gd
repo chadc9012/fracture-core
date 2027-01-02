@@ -298,6 +298,15 @@ func _light(i: int) -> void:
 	_start("melee_%d" % (combo + 1), (kit.light as Array)[combo])
 	Sound.sfx("swing", -6.0, 0.12)
 
+## a heavy sword's swing (gunplay.gd _sword_step): the heavy strike, `mult` times as hard and `reach` further
+func sword_swing(mult: float, reach: float) -> bool:
+	if busy():
+		return false
+	next_mult = mult
+	next_reach = reach
+	_heavy()
+	return true
+
 func _heavy() -> void:
 	phase = "heavy"
 	combo = 0
@@ -477,10 +486,19 @@ func _finisher_target() -> Variant:
 	return best
 
 ## the blow lands: every foe inside the reach and the arc
+## a glaive in hand strikes harder and further (gunplay.gd sets these while one is held); a heavy sword's swing sets
+## next_mult for the one strike it throws
+var hold_mult := 1.0
+var hold_reach := 0.0
+var next_mult := 1.0
+var next_reach := 0.0
+
 func _land() -> void:
 	var spec := _spec
-	var dmg: float = float(spec.dmg) * float(weapon.get("damage", 1.0)) * (float(feats.get("counter", 2.0)) if counter > 0.0 else 1.0) * (float(abilities.melee_mult()) if abilities else 1.0) * flow.mult() * float(feats.get("melee", 1.0))
-	var reach := float(spec.get("reach", FINISH_REACH)) + float(weapon.get("reach", 0.0)) * 0.6
+	var dmg: float = float(spec.dmg) * float(weapon.get("damage", 1.0)) * hold_mult * next_mult * (float(feats.get("counter", 2.0)) if counter > 0.0 else 1.0) * (float(abilities.melee_mult()) if abilities else 1.0) * flow.mult() * float(feats.get("melee", 1.0))
+	var reach := float(spec.get("reach", FINISH_REACH)) + float(weapon.get("reach", 0.0)) * 0.6 + hold_reach + next_reach
+	next_mult = 1.0
+	next_reach = 0.0
 	var arc := deg_to_rad(float(spec.get("arc", 120.0))) * 0.5
 	var fwd := _fwd()
 	var landed := 0

@@ -25,7 +25,9 @@ def main():
     out = {"version": 1, "source": "tools/campaign/side/*.py (character quests, faction missions, world events)",
            "bosses": BOSSES, "missions": [], "lines": []}
     for name in ("characters", "keepers", "factions", "events", "army", "heists", "underworld",
-                 "sky", "aurora", "reefs", "waste", "ember", "solara", "frost", "thal"):
+                 "sky", "aurora", "reefs", "waste", "ember", "solara", "frost", "thal",
+                 "eldergrove", "old_harrow", "veridan", "swamps_small", "crystal_badlands", "azure_small", "goldenreach_small",
+                 "riverdale_small", "storm_small"):
         spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, name + ".py"))
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)

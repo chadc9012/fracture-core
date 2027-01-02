@@ -519,10 +519,15 @@ const SE_HALF_ROOFS: ArenaRoof[] = [
   { id: "walk-edge", name: "Edge Walkway", x0: -38, x1: -32, z0: -6, z1: 6, top: 20 },
   { id: "basalt-shelf", name: "Basalt Shelf", x0: -43, x1: -35, z0: 20, z1: 30, top: 23.5 },
   { id: "crescent", name: "Crescent", x0: 37, x1: 45, z0: 8, z1: 17, top: 23 },
+  // the card's height: a ruined tower of rock on each side platform, 6 m up a long ramp, looking over the core
+  { id: "float-tower", name: "Shattered Tower", x0: -34, x1: -28, z0: 26, z1: 32, top: 26 },
+  { id: "grav-tower", name: "Gravity Spire", x0: 38, x1: 45, z0: 21, z1: 29, top: 26 },
 ];
 const SE_WALKS_HALF: ArenaWalk[] = [
   { id: "shelf-ramp", x: -39, z: 16, along: "z", length: 8, width: 4, top: 20, topB: 23.5, rails: false },
   { id: "crescent-ramp", x: 33, z: 12.5, along: "x", length: 8, width: 4, top: 20, topB: 23, rails: false },
+  { id: "float-tower-ramp", x: -31, z: 19.5, along: "z", length: 13, width: 4, top: 20, topB: 26, rails: false },
+  { id: "grav-tower-ramp", x: 32, z: 25, along: "x", length: 12, width: 4, top: 20, topB: 26, rails: false },
 ];
 const SE_COVER_HALF: ArenaCover[] = [
   // the Fracture Core: the ring's two piers, shards and boulders round it
@@ -533,13 +538,15 @@ const SE_COVER_HALF: ArenaCover[] = [
   { id: "spawn-rock-w", kind: "rock", x: -12, z: 38, w: 3, d: 1.6, h: 1.6 },
   { id: "spawn-pillar", kind: "pillar", x: 12, z: 38.5, w: 1.6, d: 1.6, h: 3.5 },
   // the Floating Platform: boulders, a monolith, shards; crates of rock on the shelf
-  { id: "float-monolith", kind: "monolith", x: -30, z: 24, w: 1.6, d: 1.6, h: 5.5 },
-  { id: "float-rock-a", kind: "rock", x: -31, z: 9, w: 2.8, d: 2.2, h: 1.4 },
-  { id: "float-shards", kind: "shard", x: -28, z: 14, w: 1.8, d: 1.8, h: 2.4 },
+  { id: "float-monolith", kind: "monolith", x: -26, z: 24, w: 1.6, d: 1.6, h: 5.5 },
+  { id: "float-rock-a", kind: "rock", x: -36, z: 9, w: 2.8, d: 2.2, h: 1.4 },
+  { id: "float-shards", kind: "shard", x: -26, z: 12, w: 1.8, d: 1.8, h: 2.4 },
+  { id: "tower-rock-w", kind: "rock", x: -32.5, z: 30.5, w: 2, d: 1.4, h: 1.1 },
   { id: "shelf-rock", kind: "rock", x: -38, z: 27, w: 2, d: 1.6, h: 1.1 },
   // the Gravity Shift Zone: shards, a pillar, boulders; a rock on the crescent
-  { id: "grav-shards", kind: "shard", x: 30, z: 22, w: 2, d: 2, h: 2.6 },
-  { id: "grav-pillar", kind: "pillar", x: 40, z: 25, w: 1.6, d: 1.6, h: 3.2 },
+  { id: "grav-shards", kind: "shard", x: 30, z: 18.5, w: 2, d: 2, h: 2.6 },
+  { id: "grav-pillar", kind: "pillar", x: 34, z: 20, w: 1.6, d: 1.6, h: 3.2 },
+  { id: "tower-rock-e", kind: "rock", x: 43.5, z: 27.5, w: 2, d: 1.4, h: 1.1 },
   { id: "grav-rock", kind: "rock", x: 28, z: 9, w: 2.4, d: 2, h: 1.3 },
   { id: "crescent-rock", kind: "rock", x: 41, z: 14, w: 1.8, d: 1.4, h: 1 },
   // a shard on the long walkway, and one on the edge walkway
@@ -554,7 +561,7 @@ const SE_SHIFTERS_HALF: ArenaShifter[] = [
 
 export const SHATTERED_EXPANSE: KillboxArena = {
   id: "shattered-expanse", name: "Shattered Expanse", region: "The Fracture · Unstable Reality Zone", size: "large",
-  blurb: "Floating platforms of shattered rock over the void, round the Fracture Core and its standing ring. Fight across the long Shard Walkway, hold your Floating Platform and its basalt shelf, or the raised crescent in the Gravity Shift Zone; the edge walkways lead round to their side. When reality shifts sight drops and shard walls rise across the walkways.",
+  blurb: "Floating platforms of shattered rock over the void, round the Fracture Core and its standing ring. Fight across the long Shard Walkway, hold your Floating Platform, its basalt shelf and the Shattered Tower, or the raised crescent and the Gravity Spire in the Gravity Shift Zone; the edge walkways lead round to their side. When reality shifts sight drops and shard walls rise across the walkways.",
   site: { x: 4700, z: 1180 }, base: BASE, look: "shattered-expanse",
   roofs: [{ id: "core", name: "Fracture Core", x0: -12, x1: 12, z0: -12, z1: 12, top: 20 }, ...roofs(SE_HALF_ROOFS)],
   walks: walks(SE_WALKS_HALF), cover: cover(SE_COVER_HALF), ledges: [], shifters: shifters(SE_SHIFTERS_HALF),

@@ -145,27 +145,115 @@ def mat(name, color, metal=0.0, rough=0.5, coat=0.0, emit=None, estr=0.0, alpha=
     return m
 
 
-def materials(spec):
+TEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "textures")
+
+
+def tex_mat(name, color=(0.5, 0.5, 0.5), metal=0.0, rough=0.5, col=None, nrm=None, orm=None, em=None, nstr=1.0, estr=1.0,
+            coat=0.0, alpha=1.0):
+    """a material from the texture maps (car_textures.py): colour, normal, ORM (roughness in G, metal in B), emission —
+    wired as the glTF exporter reads them, so the game gets the same maps"""
+    m = mat(name, color, metal, rough, coat=coat, alpha=alpha)
+    nt = m.node_tree
+    p = nt.nodes.get("Principled BSDF")
+
+    def img(fn, data):
+        n = nt.nodes.new("ShaderNodeTexImage")
+        n.image = bpy.data.images.load(os.path.join(TEX, fn), check_existing=True)
+        if data:
+            n.image.colorspace_settings.name = "Non-Color"
+        return n
+    if col:
+        nt.links.new(img(col, False).outputs["Color"], p.inputs["Base Color"])
+    if nrm:
+        nm = nt.nodes.new("ShaderNodeNormalMap")
+        nm.inputs["Strength"].default_value = nstr
+        nt.links.new(img(nrm, True).outputs["Color"], nm.inputs["Color"])
+        nt.links.new(nm.outputs["Normal"], p.inputs["Normal"])
+    if orm:
+        sep = nt.nodes.new("ShaderNodeSeparateColor")
+        nt.links.new(img(orm, True).outputs["Color"], sep.inputs["Color"])
+        nt.links.new(sep.outputs["Green"], p.inputs["Roughness"])
+        nt.links.new(sep.outputs["Blue"], p.inputs["Metallic"])
+    if em:
+        nt.links.new(img(em, False).outputs["Color"], p.inputs["Emission Color"])
+        p.inputs["Emission Strength"].default_value = estr
+    return m
+
+
+def materials(spec, key):
+    disc = "drilled" if not spec.get("offroad") else "plain"
     return dict(
-        paint=mat("Paint", spec["paint"], spec["metallic"], spec["paint_rough"], coat=1.0),
-        trim=mat("Trim", (0.018, 0.018, 0.02), 0.0, 0.45),
-        plastic=mat("Plastic", (0.03, 0.03, 0.032), 0.0, 0.72),
+        paint=tex_mat("Paint", spec["paint"], spec["metallic"], spec["paint_rough"], nrm="flake_nrm.png", nstr=0.12, coat=1.0),
+        trim=mat("Trim", (0.018, 0.018, 0.02), 0.0, 0.32, coat=0.5),
+        plastic=tex_mat("Plastic", (0.03, 0.03, 0.032), 0.0, 0.72, nrm="grain_nrm.png", nstr=0.6),
         chrome=mat("Chrome", (0.9, 0.9, 0.92), 1.0, 0.06),
         glass=mat("Glass", (0.006, 0.007, 0.009), 0.0, 0.015, alpha=0.86),
-        rubber=mat("Rubber", (0.006, 0.006, 0.006), 0.0, 0.7),
-        rim=mat("RimMetal", spec["rim_color"], 0.9, 0.22),
-        disc=mat("Brake", (0.35, 0.35, 0.36), 1.0, 0.35),
+        frit=mat("GlassFrit", (0.008, 0.008, 0.009), 0.0, 0.12),
+        rubber=tex_mat("Rubber", (0.02, 0.02, 0.02), 0.0, 0.7, col="tyre_%s_col.jpg" % key, nrm="tyre_%s_nrm.png" % key,
+                       orm="tyre_%s_orm.jpg" % key, nstr=1.0),
+        spare_rubber=mat("RubberPlain", (0.008, 0.008, 0.008), 0.0, 0.75),
+        rim=mat("RimMetal", spec["rim_color"], 0.9, 0.2, coat=0.4),
+        disc=tex_mat("Brake", (0.35, 0.35, 0.36), 1.0, 0.35, col="disc_%s_col.jpg" % disc, nrm="disc_%s_nrm.png" % disc,
+                     orm="disc_%s_orm.jpg" % disc),
         caliper=mat("Caliper", spec["caliper"], 0.1, 0.35, coat=0.6),
-        interior=mat("Interior", (0.025, 0.024, 0.023), 0.0, 0.8),
-        head_lens=mat("HeadLens", (0.9, 0.92, 0.95), 0.0, 0.03, alpha=0.5),
-        head_inner=mat("HeadInner", (0.55, 0.56, 0.58), 1.0, 0.12),
-        drl=mat("Light_head", (1, 1, 1), 0.0, 0.2, emit=(1.0, 0.97, 0.9), estr=6.0),
-        tail=mat("Light_tail", (0.35, 0.01, 0.01), 0.0, 0.08, emit=(1.0, 0.02, 0.01), estr=1.2),
-        tail_lens=mat("TailLens", (0.25, 0.0, 0.0), 0.0, 0.03),
+        interior=tex_mat("Interior", (0.03, 0.028, 0.027), 0.0, 0.75, nrm="grain_nrm.png", nstr=0.8),
+        leather=tex_mat("Leather", (0.05, 0.035, 0.028) if not spec.get("offroad") else (0.06, 0.05, 0.04), 0.0, 0.55,
+                        nrm="grain_nrm.png", nstr=1.5),
+        screen=tex_mat("Screen", (0.01, 0.01, 0.012), 0.0, 0.1, em="screen_em.jpg", estr=1.5),
+        head_lens=mat("HeadLens", (0.9, 0.92, 0.95), 0.0, 0.0, alpha=0.12),
+        head_inner=mat("HeadInner", (0.7, 0.71, 0.73), 1.0, 0.08),
+        head_house=mat("HeadHousing", (0.02, 0.02, 0.022), 0.0, 0.35),
+        drl=mat("Light_head", (1, 1, 1), 0.0, 0.2, emit=(1.0, 0.97, 0.9), estr=8.0),
+        proj_glass=mat("ProjectorGlass", (0.2, 0.22, 0.25), 0.0, 0.0, alpha=0.5),
+        tail=tex_mat("Light_tail", (0.35, 0.01, 0.01), 0.0, 0.08, col="tail_col.jpg", em="tail_em.jpg", nrm="tail_nrm.png",
+                     estr=2.5),
+        tail_lens=mat("TailLens", (0.25, 0.0, 0.0), 0.0, 0.0, alpha=0.35),
         amber=mat("Amber", (0.9, 0.35, 0.02), 0.0, 0.08, emit=(1.0, 0.4, 0.02), estr=0.6),
-        plate=mat("Plate", (0.85, 0.86, 0.84), 0.0, 0.4),
+        plate=tex_mat("Plate", (0.85, 0.86, 0.84), 0.0, 0.4, col="plate_%s_col.jpg" % key, nrm="plate_%s_nrm.png" % key),
+        badge=tex_mat("Badge", (0.8, 0.8, 0.8), 1.0, 0.1, col="badge_%s_col.jpg" % key, nrm="badge_%s_nrm.png" % key,
+                      orm="badge_%s_orm.jpg" % key),
+        grille=tex_mat("GrilleMesh", (0.02, 0.02, 0.02), 0.0, 0.5, col="grille_col.jpg", nrm="grille_nrm.png",
+                       orm="grille_orm.jpg"),
         steel=mat("Steel", (0.25, 0.25, 0.26), 0.9, 0.35),
+        wiper=mat("Wiper", (0.012, 0.012, 0.012), 0.0, 0.55),
     )
+
+
+def planar_uv(ob, axes="xz", scale=None, fit=True):
+    """UVs from two axes of the object's coordinates: fitted to 0..1 over its extent (a patch, a plate), or `scale` units
+    per metre (tiling maps)"""
+    me = ob.data
+    if not me.uv_layers:
+        me.uv_layers.new(name="UVMap")
+    uv = me.uv_layers.active.data
+    ia, ib = "xyz".index(axes[0]), "xyz".index(axes[1])
+    cs = [v.co for v in me.vertices]
+    if not cs:
+        return
+    a0, a1 = min(c[ia] for c in cs), max(c[ia] for c in cs)
+    b0, b1 = min(c[ib] for c in cs), max(c[ib] for c in cs)
+    for poly in me.polygons:
+        for li in poly.loop_indices:
+            c = me.vertices[me.loops[li].vertex_index].co
+            if scale:
+                uv[li].uv = (c[ia] * scale, c[ib] * scale)
+            else:
+                uv[li].uv = ((c[ia] - a0) / max(a1 - a0, 1e-6), (c[ib] - b0) / max(b1 - b0, 1e-6))
+
+
+def box_uv(ob, scale):
+    """box-projected UVs (each face by its main axis), `scale` units per metre, for the tiling flake and grain maps"""
+    me = ob.data
+    if not me.uv_layers:
+        me.uv_layers.new(name="UVMap")
+    uv = me.uv_layers.active.data
+    for poly in me.polygons:
+        n = poly.normal
+        ax = max(range(3), key=lambda i: abs(n[i]))
+        a, b = [(1, 2), (0, 2), (0, 1)][ax]
+        for li in poly.loop_indices:
+            c = me.vertices[me.loops[li].vertex_index].co
+            uv[li].uv = (c[a] * scale, c[b] * scale)
 
 
 def link(obj, coll=None):
@@ -312,7 +400,48 @@ def outline_patch(name, outline, y, material, facing=-1, res=1):
     if res:
         bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=res, use_grid_fill=True)
     ob = from_bmesh(name, bm, material)
+    planar_uv(ob, "xz")
+    if facing > 0:
+        # seen from behind: the map reads left to right from there
+        for d in ob.data.uv_layers.active.data:
+            d.uv = (1.0 - d.uv[0], d.uv[1])
     return ob
+
+
+def lamp(body, name, ol, y, facing, house_mat, lens_mat, res, lens_off, skirt_mat, house_off=0.003):
+    """a light unit with depth: its back (the housing, or the lit face) on the body, a clear lens standing proud over it,
+    and the wall between them, so it reads as a lamp set into the car and not a sticker"""
+    d = 1 if facing < 0 else -1
+    house = outline_patch(name + "House", ol, y, house_mat, facing, res)
+    lens = outline_patch(name + "Lens", ol, y, lens_mat, facing, res)
+    wrap_onto(house, body, house_off, d)
+    wrap_onto(lens, body, lens_off, d)
+    hm, lm = house.data, lens.data
+    cnt = {}
+    for e in hm.edges:
+        cnt[e.key] = 0
+    for poly in hm.polygons:
+        for k in poly.edge_keys:
+            cnt[k] = cnt.get(k, 0) + 1
+    bm = bmesh.new()
+    for (a, b), n in cnt.items():
+        if n != 1:
+            continue
+        va, vb = hm.vertices[a].co, hm.vertices[b].co
+        la, lb = lm.vertices[a].co, lm.vertices[b].co
+        vs = [bm.verts.new(va), bm.verts.new(vb), bm.verts.new(lb), bm.verts.new(la)]
+        bm.faces.new(vs)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    skirt = from_bmesh(name + "Skirt", bm, skirt_mat)
+    return [house, lens, skirt]
+
+
+def surface_hit(body, x, z, facing):
+    """where a line along y at (x, z) meets the body (front or back), and the surface's normal there"""
+    o = Vector((x, -2.0 if facing < 0 else 10.0, z))
+    dvec = Vector((0, 1 if facing < 0 else -1, 0))
+    hit, loc, nrm, _ = body.ray_cast(o, dvec)
+    return (loc, nrm) if hit else (None, None)
 
 
 def rounded_rect(cx, cz, w, h, r, n=5):
@@ -594,10 +723,15 @@ def tyre_mesh(name, r, w, side_h, tread, offroad, material):
                 rr += 0.012        # shoulder lugs
             ring.append(bm.verts.new((x, rr * math.cos(a), rr * math.sin(a))))
         rings.append(ring)
+    uvl = bm.loops.layers.uv.new("UVMap")
+    tv = [0.0, 0.08, 0.17, 0.25, 0.3, 0.38, 0.46, 0.54, 0.62, 0.7, 0.75, 0.82, 0.92, 1.0]      # car_textures.TYRE_V
     for k in range(segs):
         a, b = rings[k], rings[(k + 1) % segs]
         for j in range(len(prof) - 1):
-            bm.faces.new((a[j], b[j], b[j + 1], a[j + 1]))
+            f = bm.faces.new((a[j], b[j], b[j + 1], a[j + 1]))
+            u0, u1 = k / segs, (k + 1) / segs
+            for loop, uv in zip(f.loops, ((u0, tv[j]), (u1, tv[j]), (u1, tv[j + 1]), (u0, tv[j + 1]))):
+                loop[uvl].uv = uv
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     ob = from_bmesh(name, bm, material)
     smooth(ob, math.radians(35))
@@ -642,7 +776,8 @@ def rim_mesh(name, spec, M, r_rim, w):
             a = 2 * math.pi * i / 16
             parts.append(cylinder(name + "_bolt%d" % i, 0.008, 0.02, (out + 0.03, (r_rim + 0.01) * math.cos(a),
                                                                        (r_rim + 0.01) * math.sin(a)), "X", M["chrome"], 6))
-    disc = cylinder(name + "_disc", r_rim * 0.8, 0.028, (-w * 0.05, 0, 0), "X", M["disc"], 48)
+    disc = cylinder(name + "_disc", r_rim * 0.8, 0.028, (-w * 0.05, 0, 0), "X", M["disc"], 64)
+    planar_uv(disc, "yz")
     parts.append(disc)
     for p in parts:
         bpy.context.view_layer.update()
@@ -803,6 +938,32 @@ def cut_seams(body, B, s):
         y = B.L - 0.06
         for sx in (-1, 1):
             cs.append(box("Seam", (g, 0.3, B.zs(y) - B.zb(y) - 0.1), (sx * B.w(y) * 0.86, y, (B.zs(y) + B.zb(y)) / 2 + 0.02), None))
+    # the bumpers' top lines, front and back, wrapping round the corners
+    L = B.L
+    zr_ = B.zb(L - 0.1) + (0.36 if not s.get("offroad") else 0.3)
+    cs.append(box("Seam", (B.w(L - 0.3) * 2 + 0.3, 0.55, g), (0, L - 0.2, zr_), None))
+    zf_ = B.zs(0.25) - 0.1 + s.get("head_dz", 0.0) - 0.085
+    cs.append(box("Seam", (B.w(0.2) * 2 + 0.3, 0.5, g), (0, 0.13, zf_), None))
+    # the fuel door: a thin ring cut through the skin above the right rear wheel
+    yf = s["pillars"]["C"] + 0.2
+    zf = B.zs(yf) - 0.14
+    xf = B.side_x(yf, zf)
+    bm = bmesh.new()
+    ro, ri, segs = 0.085, 0.081, 40
+    rings = []
+    for x in (xf - 0.06, xf + 0.06):
+        for r in (ro, ri):
+            rings.append([bm.verts.new((x, yf + r * math.cos(2 * math.pi * k / segs), zf + r * math.sin(2 * math.pi * k / segs)))
+                          for k in range(segs)])
+    o0, i0, o1, i1 = rings
+    for k in range(segs):
+        j = (k + 1) % segs
+        bm.faces.new((o0[k], o0[j], o1[j], o1[k]))
+        bm.faces.new((i0[j], i0[k], i1[k], i1[j]))
+        bm.faces.new((o0[j], o0[k], i0[k], i0[j]))
+        bm.faces.new((o1[k], o1[j], i1[j], i1[k]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    cs.append(from_bmesh("FuelCut", bm))
     for c in cs:
         bpy.context.view_layer.update()
         c.data.transform(c.matrix_basis)
@@ -830,11 +991,22 @@ def split_glass(body, B, M, s):
         bm.normal_update()
         for v in bm.verts:
             v.co -= v.normal * 0.006
+        # the black dotted border round the fixed glass (front and back): the faces on the pane's edge
+        frit = set()
+        if pane in ("front", "back"):
+            edge_v = {v for e in bm.edges if len(e.link_faces) == 1 for v in e.verts}
+            for f in bm.faces:
+                if any(v in edge_v for v in f.verts):
+                    frit.add(f.index)
+        bm.faces.index_update()
+        frit_idx = [f.index for f in bm.faces if f.index in frit]
         g = from_bmesh("Glass_" + pane, bm)
         g.data.materials.clear()
         g.data.materials.append(M["glass"])
+        g.data.materials.append(M["frit"])
+        fs = set(frit_idx)
         for p_ in g.data.polygons:
-            p_.material_index = 0
+            p_.material_index = 1 if p_.index in fs else 0
         smooth(g)
         out.append(g)
     bm = bmesh.new()
@@ -861,6 +1033,7 @@ def interior(body, B, M, s):
     parts.append(inner)
     a = s["pillars"]["A_end"]
     wc = s["wc"]
+    Lm = M["leather"]
     seat_rows = [a + 0.55] + ([a + 1.3] if s["pillars"].get("B") else [a + 1.2])
     for i, y in enumerate(seat_rows):
         zf = B.zb(y) + 0.1
@@ -869,14 +1042,45 @@ def interior(body, B, M, s):
             wdt = 0.5 if i == 0 else wc * 1.5
             x = sx * wc * 0.5
             zc = zf + 0.22
-            parts.append(box("Seat", (wdt, 0.48, 0.13), (x, y, zc), M["interior"], 0.03))
+            parts.append(box("Seat", (wdt, 0.48, 0.11), (x, y, zc), Lm, 0.035, 3))
             back_h = max(0.2, top - 0.2 - zc)
-            parts.append(box("SeatBack", (wdt, 0.13, back_h), (x, y + 0.26, zc + back_h / 2), M["interior"], 0.04))
-            parts.append(box("Headrest", (0.24 if i == 0 else wdt * 0.8, 0.09, 0.15), (x, y + 0.28, top - 0.08), M["interior"], 0.03))
-    parts.append(box("Dash", (wc * 2.1, 0.45, 0.2), (0, a + 0.05, B.zs(a) - 0.02), M["interior"], 0.04))
-    sw = cylinder("Wheelrim", 0.19, 0.03, (-wc * 0.52, a + 0.3, B.zs(a) + 0.06), "Y", M["interior"], 24)
-    sw.rotation_euler = (math.radians(-25), 0, 0)
-    parts.append(sw)
+            back = box("SeatBack", (wdt, 0.11, back_h), (x, y + 0.27, zc + back_h / 2 + 0.02), Lm, 0.04, 3)
+            back.rotation_euler = (math.radians(-12), 0, 0)
+            parts.append(back)
+            if i == 0:
+                for bx in (-1, 1):
+                    parts.append(box("Bolster", (0.07, 0.44, 0.09), (x + bx * (wdt / 2 - 0.03), y, zc + 0.06), Lm, 0.03, 3))
+                    bb = box("BackBolster", (0.07, 0.12, back_h * 0.8), (x + bx * (wdt / 2 - 0.03), y + 0.25, zc + back_h * 0.45), Lm, 0.03, 3)
+                    bb.rotation_euler = (math.radians(-12), 0, 0)
+                    parts.append(bb)
+            parts.append(box("Headrest", (0.24 if i == 0 else wdt * 0.8, 0.09, 0.15), (x, y + 0.34, top - 0.08), Lm, 0.035, 3))
+    zd = B.zs(a) - 0.02
+    parts.append(box("Dash", (wc * 2.1, 0.45, 0.2), (0, a + 0.05, zd), M["interior"], 0.05, 3))
+    parts.append(box("DashPad", (wc * 2.0, 0.3, 0.05), (0, a - 0.02, zd + 0.11), Lm, 0.02))
+    parts.append(box("Console", (0.22, 0.9, 0.18), (0, a + 0.65, B.zb(a + 0.6) + 0.35), M["interior"], 0.03))
+    # the cluster behind the wheel and the centre screen
+    cl = box("Cluster", (0.3, 0.012, 0.11), (wc * 0.5, a + 0.2, zd + 0.1), M["screen"], 0.004)
+    cl.rotation_euler = (math.radians(-15), 0, 0)
+    parts.append(cl)
+    sc_ = box("CentreScreen", (0.26, 0.012, 0.15), (0, a + 0.12, zd + 0.19), M["screen"], 0.004)
+    sc_.rotation_euler = (math.radians(-12), 0, 0)
+    parts.append(sc_)
+    # the wheel: rim, three spokes, hub
+    wx, wy, wz = wc * 0.5, a + 0.36, zd + 0.06
+    ring = tube("WheelRim", [(wx + 0.17 * math.cos(t), wy, wz + 0.17 * math.sin(t)) for t in
+                             [2 * math.pi * k / 32 for k in range(33)]], 0.016, Lm)
+    parts.append(ring)
+    parts.append(cylinder("WheelHub", 0.06, 0.05, (wx, wy + 0.01, wz), "Y", M["interior"], 24))
+    for t in (0, math.pi, -math.pi / 2):
+        parts.append(tube("Spoke", [(wx, wy + 0.01, wz), (wx + 0.16 * math.cos(t), wy, wz + 0.16 * math.sin(t))], 0.012, M["interior"]))
+    col_ = tube("Column", [(wx, wy + 0.03, wz), (wx, wy - 0.25, wz - 0.12)], 0.03, M["interior"])
+    parts.append(col_)
+    wheel_parts = parts[-6:]
+    piv = Vector((wx, wy, wz))
+    for o in wheel_parts:
+        o.data.transform(o.matrix_basis)
+        o.matrix_basis = Matrix.Identity(4)
+        o.data.transform(Matrix.Translation(piv) @ Matrix.Rotation(math.radians(-22), 4, "X") @ Matrix.Translation(-piv))
     for p in parts:
         bpy.context.view_layer.update()
         p.data.transform(p.matrix_basis)
@@ -892,47 +1096,47 @@ def front_details(body, B, M, s):
     head = s["head"]
     hz = zs0 - 0.1 + s.get("head_dz", 0.0)
     for sx in (-1, 1):
+        rv = (-1 if sx > 0 else 1)
         if head == "swept":
             ol = [(sx * w * 0.93, hz + 0.035), (sx * w * 0.76, hz + 0.08), (sx * w * 0.5, hz + 0.072), (sx * w * 0.36, hz + 0.02),
                   (sx * w * 0.4, hz - 0.035), (sx * w * 0.68, hz - 0.052), (sx * w * 0.92, hz - 0.035)]
-            if sx > 0:
-                ol = list(reversed(ol))
-            lens = outline_patch("HeadLens", ol, -0.3, M["head_lens"], res=3)
-            inner = outline_patch("HeadInner", ol, -0.3, M["head_inner"], res=3)
-            drl = outline_patch("DRL", [(sx * w * 0.9, hz - 0.026), (sx * w * 0.68, hz - 0.04), (sx * w * 0.45, hz - 0.024),
-                                        (sx * w * 0.44, hz - 0.01), (sx * w * 0.68, hz - 0.026), (sx * w * 0.9, hz - 0.013)][::(-1 if sx > 0 else 1)],
-                                -0.3, M["drl"], res=2)
-            proj = join([outline_patch("Proj", ellipse(sx * w * (0.6 + 0.2 * k), hz + 0.03, 0.036, 0.034, 16)[::(-1 if sx > 0 else 1)], -0.3,
-                                       M["drl"], res=1) for k in (0, 1)], "Proj")
+            drl_ol = [(sx * w * 0.9, hz - 0.026), (sx * w * 0.68, hz - 0.04), (sx * w * 0.45, hz - 0.024),
+                      (sx * w * 0.44, hz - 0.01), (sx * w * 0.68, hz - 0.026), (sx * w * 0.9, hz - 0.013)]
+            projs = [(sx * w * 0.6, hz + 0.028, 0.034), (sx * w * 0.8, hz + 0.028, 0.03)]
         elif head == "quad":
             ol = rounded_rect(sx * w * 0.66, hz + 0.01, w * 0.5, 0.11, 0.03)
-            if sx > 0:
-                ol = list(reversed(ol))
-            lens = outline_patch("HeadLens", ol, -0.3, M["head_lens"], res=2)
-            inner = outline_patch("HeadInner", ol, -0.3, M["trim"], res=2)
-            drl = None
-            proj = join([outline_patch("Proj", ellipse(sx * w * (0.52 + 0.27 * k), hz + 0.01, 0.042, 0.042, 20)[::(-1 if sx > 0 else 1)],
-                                       -0.3, M["drl"], res=1) for k in (0, 1)], "Proj")
+            drl_ol = None
+            projs = [(sx * w * 0.52, hz + 0.01, 0.042), (sx * w * 0.79, hz + 0.01, 0.042)]
         else:  # round
             ol = ellipse(sx * w * 0.56, hz - 0.02, 0.092, 0.092, 28)
-            if sx > 0:
-                ol = list(reversed(ol))
-            lens = outline_patch("HeadLens", ol, -0.3, M["head_lens"], res=2)
-            inner = outline_patch("HeadInner", ol, -0.3, M["head_inner"], res=2)
-            drl = None
-            proj = outline_patch("Proj", ellipse(sx * w * 0.56, hz - 0.02, 0.04, 0.04, 16)[::(-1 if sx > 0 else 1)], -0.3, M["drl"], res=1)
-        wrap_onto(inner, body, 0.003, 1)
-        wrap_onto(lens, body, 0.009, 1)
-        out += [inner, lens]
-        if drl:
-            wrap_onto(drl, body, 0.006, 1)
+            drl_ol = None
+            projs = [(sx * w * 0.56, hz - 0.02, 0.05)]
+        if sx > 0:
+            ol = list(reversed(ol))
+        out += lamp(body, "Head", ol, -0.3, -1, M["head_house"], M["head_lens"], 3, 0.034, M["head_house"])
+        inner = outline_patch("HeadInner", [(x * 0.97 + (sum(p_[0] for p_ in ol) / len(ol)) * 0.03, z) for x, z in ol], -0.3,
+                              M["head_inner"], res=3)
+        wrap_onto(inner, body, 0.006, 1)
+        out.append(inner)
+        for (px, pz, pr) in projs:
+            loc, nrm = surface_hit(body, px, pz, -1)
+            if loc is None:
+                continue
+            bowl = cylinder("Bowl", pr, 0.03, (0, 0, 0), "Y", M["head_inner"], 32, r2=pr * 0.55)
+            bowl.data.transform(Matrix.Translation(loc + Vector((0, -0.012, 0))))
+            dome = cylinder("Projector", pr * 0.78, 0.014, (0, 0, 0), "Y", M["proj_glass"], 32, r2=pr * 0.6)
+            dome.data.transform(Matrix.Translation(loc + Vector((0, -0.024, 0))))
+            ring_ = cylinder("ProjRing", pr * 0.9, 0.006, (0, 0, 0), "Y", M["drl"], 32)
+            ring_.data.transform(Matrix.Translation(loc + Vector((0, -0.018, 0))))
+            out += [bowl, dome, ring_]
+        if drl_ol:
+            drl = outline_patch("DRL", drl_ol[::rv], -0.3, M["drl"], res=2)
+            wrap_onto(drl, body, 0.012, 1)
             out.append(drl)
-        wrap_onto(proj, body, 0.005, 1)
-        out.append(proj)
         # the amber side marker
         am = outline_patch("Amber", rounded_rect(0, 0, 0.06, 0.025, 0.01), 0, M["amber"])
         am.rotation_euler = (0, 0, math.pi / 2 * sx)
-        am.location = (sx * (B.w(0.35) + 0.2), 0.35, hz - 0.08)
+        am.location = (sx * (B.w(0.5) + 0.06), 0.5, hz - 0.06)
         bpy.context.view_layer.update()
         am.data.transform(am.matrix_basis)
         am.matrix_basis = Matrix.Identity(4)
@@ -943,26 +1147,26 @@ def front_details(body, B, M, s):
     gz = hz - 0.03
     gw = w * (0.62 if g != "slots" else 0.8)
     grille = outline_patch("Grille", rounded_rect(0, gz, gw * (1.35 if g == "bars" else 1.0), 0.15 if g != "slots" else 0.26, 0.04),
-                           -0.3, M["trim"], res=2)
+                           -0.3, M["grille"] if g != "slots" else M["trim"], res=2)
     wrap_onto(grille, body, 0.003, 1)
     out.append(grille)
     bars = []
     if g == "mesh":
-        for j in range(5):
-            bars.append(outline_patch("GrilleBar", rounded_rect(0, gz - 0.056 + j * 0.028, gw * (0.92 - 0.04 * abs(j - 2)), 0.009, 0.004),
-                                      -0.3, M["chrome"] if j == 2 else M["steel"], res=1))
+        bars.append(outline_patch("GrilleBar", rounded_rect(0, gz + 0.0, gw * 0.96, 0.012, 0.005), -0.3, M["chrome"], res=1))
     elif g == "bars":
-        for j in range(3):
-            bars.append(outline_patch("GrilleBar", rounded_rect(0, gz - 0.045 + j * 0.045, gw * 1.25, 0.012, 0.005), -0.3, M["steel"], res=1))
+        for j in range(2):
+            bars.append(outline_patch("GrilleBar", rounded_rect(0, gz - 0.03 + j * 0.06, gw * 1.25, 0.01, 0.004), -0.3, M["trim"], res=1))
     else:
         for i in range(7):
             bars.append(outline_patch("GrilleSlot", rounded_rect(-gw * 0.42 + i * gw * 0.14, gz, 0.035, 0.2, 0.012), -0.3, M["paint"], res=1))
-    for b in bars:
-        wrap_onto(b, body, 0.0065, 1)
+    for b_ in bars:
+        wrap_onto(b_, body, 0.0065, 1)
     if bars:
         out.append(join(bars, "GrilleBars"))
+    out.append(badge_patch(body, M, 0.0, gz + (0.1 if g != "slots" else 0.0), -1, 0.075 if g != "slots" else 0.09,
+                           0.009 if g != "slots" else 0.012))
     lz = B.zb(0.1) + 0.1
-    intake = outline_patch("Intake", rounded_rect(0, lz, w * 1.1, 0.09, 0.03), -0.3, M["trim"], res=2)
+    intake = outline_patch("Intake", rounded_rect(0, lz, w * 1.1, 0.09, 0.03), -0.3, M["grille"], res=2)
     wrap_onto(intake, body, 0.003, 1)
     out.append(intake)
     plate = outline_patch("PlateF", rounded_rect(0, lz + 0.1, 0.5, 0.12, 0.01), -0.3, M["plate"], res=1)
@@ -1006,17 +1210,11 @@ def rear_details(body, B, M, s):
             ol = rounded_rect(sx * w * 0.8, zt - 0.12, 0.12, 0.34, 0.02)
         if sx < 0:
             ol = list(reversed(ol))
-        lens = outline_patch("TailLens", ol, y, M["tail_lens"], facing=1, res=3)
-        cx = sum(p_[0] for p_ in ol) / len(ol)
-        cz = sum(p_[1] for p_ in ol) / len(ol)
-        glow_ol = [(cx + (x - cx) * 0.82, cz + (z - cz) * 0.7) for x, z in ol]
-        glow = outline_patch("Light_tail", glow_ol, y, M["tail"], facing=1, res=3)
-        wrap_onto(lens, body, 0.004, -1)
-        wrap_onto(glow, body, 0.007, -1)
-        glow.data.materials.clear()
-        glow.data.materials.append(M["tail"])
-        out += [lens, glow]
+        parts_ = lamp(body, "Tail", ol, y, 1, M["tail"], M["tail_lens"], 3, 0.02, M["tail_lens"], house_off=0.004)
+        parts_[0].name = "Light_tail"
+        out += parts_
     pz = B.zb(L - 0.1) + 0.2 if not s.get("offroad") else B.zb(L - 0.1) + 0.12
+    out.append(badge_patch(body, M, 0.0, pz + 0.15 if not s.get("offroad") else zt + 0.06, 1, 0.07, 0.006))
     plate = outline_patch("PlateR", rounded_rect(0, pz, 0.5, 0.12, 0.01), y, M["plate"], facing=1, res=1)
     wrap_onto(plate, body, 0.006, -1)
     out.append(plate)
@@ -1063,7 +1261,8 @@ def side_details(body, B, M, s):
         arm = box("MirrorArm", (0.12, 0.05, 0.03), (sx * (xm + 0.05), ym, zm - 0.04), M["trim"], 0.01)
         shell = box("Mirror", (0.2, 0.09, 0.12), (sx * (xm + 0.15), ym + 0.02, zm), M["paint"], 0.035, 3)
         glassm = box("MirrorGlass", (0.17, 0.01, 0.09), (sx * (xm + 0.15), ym + 0.068, zm), M["chrome"], 0.005)
-        out += [arm, shell, glassm]
+        ind = box("MirrorIndicator", (0.12, 0.012, 0.018), (sx * (xm + 0.17), ym - 0.026, zm - 0.03), M["amber"], 0.004)
+        out += [arm, shell, glassm, ind]
         # handles
         doors = s["doors"]
         for d0, d1 in zip(doors, doors[1:]):
@@ -1086,6 +1285,23 @@ def side_details(body, B, M, s):
                 out.append(tube("Snorkel", [(xs, ys + 0.08, B.zs(ys) - 0.25), (xs, ys + 0.08, B.zs(ys) + 0.1),
                                             (xs - 0.03, ys + 0.04, top - 0.2), (xs - 0.05, ys + 0.02, top + 0.05)], 0.045, M["plastic"]))
                 out.append(box("SnorkelHead", (0.12, 0.16, 0.1), (xs - 0.05, ys - 0.02, top + 0.08), M["plastic"], 0.02))
+    out += wipers(B, M, s)
+    if not s.get("offroad"):
+        # the shark-fin aerial at the back of the roof
+        yf = s["pillars"]["back"] - 0.12
+        bm = bmesh.new()
+        bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=10, radius=1.0)
+        bmesh.ops.scale(bm, vec=(0.032, 0.11, 0.06), verts=bm.verts)
+        for v in bm.verts:
+            if v.co.y > 0:
+                v.co.z *= 1.0 - v.co.y / 0.11 * 0.6        # swept back
+        fin = from_bmesh("Aerial", bm, M["paint"])
+        fin.data.transform(Matrix.Translation((0, yf, B.zr(yf) + s["crown"] * 0.6 - 0.01)))
+        smooth(fin)
+        out.append(fin)
+    else:
+        w0 = B.w(0.5)
+        out.append(tube("Whip", [(w0 * 0.86, 0.55, B.zs(0.55) + 0.01), (w0 * 0.86, 0.6, B.zs(0.55) + 1.0)], 0.003, M["trim"]))
     if s.get("offroad"):
         r0, r1 = B.axles[0] + 0.55, B.L - 0.35
         top = B.zr(2.6)
@@ -1098,7 +1314,61 @@ def side_details(body, B, M, s):
             yy = r0 + 0.1 + k * (r1 - r0 - 0.2) / 5
             rails.append(tube("Cross", [(-wc, yy, top + 0.1), (wc, yy, top + 0.1)], 0.016, M["trim"]))
         out.append(join(rails, "RoofRack"))
+        # an LED bar across the rack's front: reflector cups behind a clear lens
+        lb_y = r0 - 0.02
+        lb_z = top + 0.16
+        out.append(box("LightBar", (wc * 1.7, 0.09, 0.09), (0, lb_y + 0.03, lb_z), M["trim"], 0.015))
+        for k in range(14):
+            x = -wc * 0.78 + k * wc * 1.56 / 13
+            out.append(cylinder("BarCup", 0.03, 0.02, (x, lb_y - 0.02, lb_z), "Y", M["head_inner"], 20, r2=0.018))
+            out.append(cylinder("BarLed", 0.008, 0.004, (x, lb_y - 0.031, lb_z), "Y", M["drl"], 12))
+        out.append(box("BarLens", (wc * 1.66, 0.006, 0.075), (0, lb_y - 0.036, lb_z), M["head_lens"], 0.003))
+        for sx in (-1, 1):
+            out.append(tube("BarMount", [(sx * wc * 0.8, lb_y + 0.03, lb_z - 0.04), (sx * wc, r0 + 0.02, top + 0.1)], 0.012, M["trim"]))
     return out
+
+
+def wipers(B, M, s):
+    """two wiper arms parked along the foot of the windscreen, each with its blade"""
+    out = []
+    y0 = B.r0 + (0.07 if not s.get("offroad") else 0.03)
+    wc = s["wc"]
+    for px, length in ((-wc * 0.62, wc * 0.95), (wc * 0.12, wc * 0.82)):
+        pts, blade = [], []
+        for k in range(9):
+            t = k / 8
+            x = px + length * t
+            y = y0 + 0.08 * t
+            z = B.zr(y) + 0.014
+            pts.append((x, y, z))
+            yb = y + 0.02
+            blade.append((x + 0.03, yb, B.zr(yb) + 0.02))
+        out.append(tube("WiperArm", pts, 0.006, M["wiper"]))
+        out.append(tube("WiperBlade", blade[1:], 0.007, M["wiper"]))
+        out.append(cylinder("WiperPivot", 0.018, 0.03, pts[0], "Z", M["wiper"], 16))
+    return out
+
+
+def badge_patch(body, M, cx, cz, facing, size, off):
+    """the marque's shield (car_textures.badge) on the nose or the tail"""
+    S = 512.0
+    shield = [(S * 0.1, S * 0.08), (S * 0.9, S * 0.08), (S * 0.9, S * 0.5), (S * 0.5, S * 0.95), (S * 0.1, S * 0.5)]
+    # finer outline: the shield's sides as many points so the patch follows the curve
+    pts = []
+    for (a0, b0), (a1, b1) in zip(shield, shield[1:] + shield[:1]):
+        for k in range(6):
+            t = k / 6
+            pts.append((a0 + (a1 - a0) * t, b0 + (b1 - b0) * t))
+    ol = [(cx + (px / S - 0.5) * size, cz - (py / S - 0.5) * size) for px, py in pts]
+    if facing < 0:
+        ol = list(reversed(ol))
+    y = -0.3 if facing < 0 else 10.0
+    ob = outline_patch("Badge", ol, y, M["badge"], facing=facing, res=2)
+    # the map's shield fills 0.1..0.9 across and 0.05..0.92 up
+    for d in ob.data.uv_layers.active.data:
+        d.uv = (0.1 + 0.8 * d.uv[0], 0.05 + 0.87 * d.uv[1])
+    wrap_onto(ob, body, off, 1 if facing < 0 else -1)
+    return ob
 
 
 def flare(B, s, ay, sx, material):
@@ -1129,13 +1399,14 @@ def flare(B, s, ay, sx, material):
 def build(key):
     s = SPECS[key]
     reset()
-    M = materials(s)
+    M = materials(s, key)
     B = Body(s)
     body = B.build()
     wells = cut_arches(body, B, M, s)
     cut_seams(body, B, s)
     glass = split_glass(body, B, M, s)
     smooth(body, math.radians(38))
+    box_uv(body, 4.0)
 
     inside = interior(body, B, M, s)
     ws = wheels(body, B, M, s)
@@ -1147,7 +1418,13 @@ def build(key):
     rest = [o for o in parts if o not in heads and o not in tails]
     hd = join(heads, "Light_head") if heads else None
     tl = join(tails, "Light_tail") if tails else None
+    for o in rest:
+        if o.data and not o.data.uv_layers:
+            box_uv(o, 4.0)
     trim = join(rest, "Details")
+    box_uv(wells, 4.0)
+    if not inside.data.uv_layers:
+        box_uv(inside, 6.0)
     for o in [body, wells, inside, trim, hd, tl] + glass:
         if o:
             o.parent = root
@@ -1169,41 +1446,73 @@ def export_glb(path):
 
 # ---------------------------------------------------------------- render (for the owner to judge)
 
-def stage(B):
+HDRI = {"street": ("san_giuseppe_bridge_2k.hdr", 200, "asphalt"), "muscle": ("venice_sunset_1k.hdr", 60, "asphalt"),
+        "offroad": ("quarry_01_1k.hdr", 250, "dirt")}
+
+
+def ground_mat(kind):
+    """the ground under the car, for the renders only: asphalt (grains, wear, a little oil) or packed dirt"""
+    m = bpy.data.materials.new("Ground_" + kind)
+    m.use_nodes = True
+    nt = m.node_tree
+    p = nt.nodes.get("Principled BSDF")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    fine = nt.nodes.new("ShaderNodeTexNoise")
+    fine.inputs["Scale"].default_value = 900 if kind == "asphalt" else 300
+    fine.inputs["Detail"].default_value = 6
+    big = nt.nodes.new("ShaderNodeTexNoise")
+    big.inputs["Scale"].default_value = 0.35
+    big.inputs["Detail"].default_value = 3
+    for n in (fine, big):
+        nt.links.new(tc.outputs["Object"], n.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    if kind == "asphalt":
+        ramp.color_ramp.elements[0].color = (0.035, 0.035, 0.037, 1)
+        ramp.color_ramp.elements[1].color = (0.14, 0.14, 0.145, 1)
+    else:
+        ramp.color_ramp.elements[0].color = (0.16, 0.12, 0.085, 1)
+        ramp.color_ramp.elements[1].color = (0.36, 0.29, 0.21, 1)
+    nt.links.new(fine.outputs["Fac"], ramp.inputs["Fac"])
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.blend_type = "MULTIPLY"
+    nt.links.new(big.outputs["Fac"], mix.inputs[0])
+    nt.links.new(ramp.outputs["Color"], mix.inputs[6])
+    mix.inputs[7].default_value = (0.75, 0.75, 0.75, 1)
+    nt.links.new(mix.outputs[2], p.inputs["Base Color"])
+    rr = nt.nodes.new("ShaderNodeMapRange")
+    rr.inputs[3].default_value = 0.55 if kind == "asphalt" else 0.8
+    rr.inputs[4].default_value = 0.85 if kind == "asphalt" else 0.98
+    nt.links.new(big.outputs["Fac"], rr.inputs[0])
+    nt.links.new(rr.outputs[0], p.inputs["Roughness"])
+    bmp = nt.nodes.new("ShaderNodeBump")
+    bmp.inputs["Strength"].default_value = 0.35 if kind == "asphalt" else 0.6
+    bmp.inputs["Distance"].default_value = 0.004
+    nt.links.new(fine.outputs["Fac"], bmp.inputs["Height"])
+    nt.links.new(bmp.outputs["Normal"], p.inputs["Normal"])
+    return m
+
+
+def stage(B, key):
     sc = bpy.context.scene
     world = bpy.data.worlds.new("World")
     sc.world = world
     world.use_nodes = True
     nt = world.node_tree
     bg = nt.nodes.get("Background")
-    sky = nt.nodes.new("ShaderNodeTexSky")
-    for t in ("MULTIPLE_SCATTERING", "NISHITA", "SINGLE_SCATTERING", "HOSEK_WILKIE"):
-        try:
-            sky.sky_type = t
-            break
-        except Exception:
-            continue
-    try:
-        sky.sun_elevation = math.radians(18)
-        sky.sun_rotation = math.radians(215)
-    except Exception:
-        pass
-    nt.links.new(sky.outputs[0], bg.inputs[0])
-    bg.inputs[1].default_value = 0.35
-    sun = link(bpy.data.objects.new("Sun", bpy.data.lights.new("Sun", "SUN")))
-    sun.data.energy = 3.2
-    sun.data.angle = math.radians(1.5)
-    sun.rotation_euler = (math.radians(68), 0, math.radians(215))
-    # a big soft box overhead for the paint's reflections
-    soft = link(bpy.data.objects.new("Soft", bpy.data.lights.new("Soft", "AREA")))
-    soft.data.shape = "RECTANGLE"
-    soft.data.size, soft.data.size_y = 6, 3
-    soft.data.energy = 380
-    soft.location = (0, 0, 4.5)
-    # ground: dry asphalt
+    fn, rot, ground = HDRI[key]
+    env = nt.nodes.new("ShaderNodeTexEnvironment")
+    env.image = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hdri", fn))
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Rotation"].default_value = (0, 0, math.radians(rot))
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"])
+    nt.links.new(mp.outputs["Vector"], env.inputs["Vector"])
+    nt.links.new(env.outputs["Color"], bg.inputs["Color"])
+    bg.inputs["Strength"].default_value = 1.0
     bm = bmesh.new()
-    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=60)
-    g = from_bmesh("Ground", bm, mat("Asphalt", (0.09, 0.09, 0.092), 0.0, 0.6))
+    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=120)
+    g = from_bmesh("Ground", bm, ground_mat(ground))
     return sc
 
 
@@ -1216,8 +1525,8 @@ def camera(name, loc, target, lens=55):
     return cam
 
 
-def render(prefix, B, samples):
-    sc = stage(B)
+def render(prefix, B, samples, key):
+    sc = stage(B, key)
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
     sc.cycles.samples = samples
@@ -1229,20 +1538,23 @@ def render(prefix, B, samples):
     sc.render.film_transparent = False
     try:
         sc.view_settings.view_transform = "AgX"
-        sc.view_settings.look = "AgX - Punchy"
-        sc.view_settings.exposure = -1.25
+        sc.view_settings.look = "AgX - Medium High Contrast"
+        sc.view_settings.exposure = EXPOSURE
     except Exception:
         pass
     top = max(v for _, v in B.s["roof"])
-    h = 0.62 * top / 1.44
-    k = max(1.0, top / 1.5)             # a tall truck: the camera stands back
+    h = 0.6 * top / 1.44
+    k = max(1.0, top / 1.5) * 1.4          # a 70 mm lens stands further back; a tall truck further still
     only = ONLY
-    shots = [("front34", (-5.2 * k, -5.6 * k, 1.25 * k), (0, -0.2, h)), ("rear34", (4.9 * k, 5.6 * k, 1.45 * k), (0, 0.2, h)),
-             ("side", (-8.5 * k, 0.0, 0.85 * k), (0, 0, h))]
+    shots = [("front34", (-5.0 * k, -5.9 * k, 1.0 * k), (0, -0.25, h)), ("rear34", (4.8 * k, 5.8 * k, 1.2 * k), (0, 0.25, h)),
+             ("side", (-8.3 * k, 0.3, 0.75 * k), (0, 0, h))]
     for nm, loc, tgt in shots:
         if only and nm not in only:
             continue
-        cam = camera(nm, loc, tgt, 50 if nm != "side" else 60)
+        cam = camera(nm, loc, tgt, 70)
+        cam.data.dof.use_dof = True
+        cam.data.dof.focus_distance = (Vector(loc) - Vector(tgt)).length
+        cam.data.dof.aperture_fstop = 4.0
         sc.camera = cam
         sc.render.filepath = "%s_%s.png" % (prefix, nm)
         bpy.ops.render.render(write_still=True)
@@ -1250,6 +1562,7 @@ def render(prefix, B, samples):
 
 RES = (1600, 900)
 ONLY = []
+EXPOSURE = 0.0
 
 if __name__ == "__main__":
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
@@ -1265,5 +1578,7 @@ if __name__ == "__main__":
         bpy.ops.wm.save_as_mainfile(filepath=argv[argv.index("--blend") + 1])
     if "--render" in argv:
         samples = int(argv[argv.index("--samples") + 1]) if "--samples" in argv else 96
-        render(argv[argv.index("--render") + 1], B, samples)
+        if "--exposure" in argv:
+            EXPOSURE = float(argv[argv.index("--exposure") + 1])
+        render(argv[argv.index("--render") + 1], B, samples, key)
     print("built", key, SPECS[key]["title"])

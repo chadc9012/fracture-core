@@ -149,6 +149,39 @@ func _init() -> void:
 	var gl := Gear.model_for({"name": "Storm Drain GL", "cls": "launcher", "frame": "GL", "slot": "secondary", "rarity": "rare"})
 	var rk := Gear.model_for({"name": "Cataclysm", "cls": "launcher", "frame": "HEAVY", "slot": "heavy", "rarity": "epic"})
 	_check("each type shows its own model", hc == "revolver.glb" and pi == "pistol.glb" and sc in ["rifle-sniper.glb", "bullpup.glb"] and gl == "grenade-launcher.glb" and rk in ["rocket-launcher.glb", "launcher.glb"], "%s %s %s %s %s" % [hc, pi, sc, gl, rk])
+	# --- Jan 1 19:13 (owner "Next"): linear fusions, trace rifles, glaives, heavy swords
+	var c2 := {}
+	for w in data.weapons:
+		if String(w.get("slot", "")) == "melee":
+			continue
+		var f := Weapons.frame_for(w)
+		var k := "LINEAR" if (f == "FUSION" and Weapons.arch_for(w) == "linear") else f
+		c2[k] = int(c2.get(k, 0)) + 1
+	_check("six or more linear fusions, trace rifles, glaives and heavy swords",
+		int(c2.get("LINEAR", 0)) >= 6 and int(c2.get("TRACE", 0)) >= 6 and int(c2.get("GLAIVE", 0)) >= 6 and int(c2.get("HEAVY_SWORD", 0)) >= 6, str(c2))
+	_check("a glaive is special ammo in the special slot, a sword heavy in the heavy slot",
+		Weapons.ammo_for("GLAIVE") == "special" and Gear.slot_for_frame("GLAIVE") == "secondary" and Weapons.ammo_for("HEAVY_SWORD") == "heavy" and Gear.slot_for_frame("HEAVY_SWORD") == "heavy")
+	_check("a glaive fires bolts and strikes harder up close", Weapons.spec("GLAIVE").has("projectile") and float(Weapons.spec("GLAIVE").melee_mult) > 1.0)
+	_check("trace rifles have families", Weapons.spec("TRACE", "focused").damage > Weapons.spec("TRACE").damage and Weapons.spec("TRACE", "rapid").damage < Weapons.spec("TRACE").damage)
+	_check("the glaive and sword show their own models", Gear.model_for({"name": "Harbor Pike", "frame": "GLAIVE", "slot": "secondary", "rarity": "common"}) == "spear.glb"
+		and Gear.model_for({"name": "Iron Tithe", "frame": "HEAVY_SWORD", "slot": "heavy", "rarity": "common"}) in ["sword.glb", "energy-sword.glb"])
+	var gp = load("res://scripts/combat/gunplay.gd").new()
+	var sw := Weapons.Gun.new("HEAVY_SWORD")
+	sw.mag = 2
+	sw.reserve = 8
+	gp.guns = [sw]
+	gp.current = 0
+	var fake := FakeClose.new()
+	gp.close = fake
+	gp._sword_step(true)
+	gp._sword_step(true)      # held: no second swing
+	gp._sword_step(false)
+	gp._sword_step(true)
+	_check("each pull of a sword's trigger is one swing at three times the damage (%d swings, %d left)" % [fake.swings, sw.mag], fake.swings == 2 and sw.mag == 0 and is_equal_approx(fake.mult, 3.0))
+	gp._sword_step(false)
+	_check("an empty blade takes eight swings from the reserve", sw.mag == 8 and sw.reserve == 0)
+	gp.close = null
+	gp.free()
 
 	print("Weapon families test: ", ok)
 	quit(0 if ok else 1)
@@ -156,3 +189,16 @@ func _init() -> void:
 func _check_frame_known(frame: String, bad: Array) -> void:
 	if not Weapons.FRAMES.has(frame):
 		bad.append("no type " + frame)
+
+
+class FakeClose extends Node3D:
+	var swings := 0
+	var mult := 0.0
+	var hold_mult := 1.0
+	var hold_reach := 0.0
+	func sword_swing(m: float, _r: float) -> bool:
+		swings += 1
+		mult = m
+		return true
+	func busy() -> bool:
+		return false

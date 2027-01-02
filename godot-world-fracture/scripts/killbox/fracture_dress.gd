@@ -38,6 +38,18 @@ void fragment() {
 	vec3 ash = texture(ash_d, p / 3.0).rgb * vec3(0.62, 0.58, 0.62);
 	float n = vn(p * 0.15) * 0.6 + vn(p * 0.9) * 0.4;
 	vec3 col = mix(rock, ash, smoothstep(0.45, 0.7, n));
+	// the old world's paving (the card's dark stone slabs): staggered flagstones, each its own shade, worn joints, raw
+	// rock breaking up through them where the noise is high
+	vec2 sp = p / vec2(2.4, 1.6);
+	sp.x += floor(sp.y) * 0.5;
+	vec2 cell = floor(sp);
+	vec2 fr = fract(sp);
+	float joint = min(min(fr.x, 1.0 - fr.x) * 2.4, min(fr.y, 1.0 - fr.y) * 1.6);
+	float paved = 1.0 - smoothstep(0.42, 0.62, vn(p * 0.07 + 11.0));
+	float slab = smoothstep(0.03, 0.09, joint);
+	vec3 stone = texture(rock_d, p / 6.0 + h21(cell) * 3.0).rgb * vec3(0.5, 0.47, 0.54) * (0.75 + 0.45 * h21(cell + 5.0));
+	stone = mix(stone, ash * 0.9, 0.35 * vn(p * 1.3));
+	col = mix(col, mix(stone * 0.35, stone, slab), paved);
 	// fissures: the big crack network and a finer one, the coordinates warped so the cells break up into real cracks
 	vec2 q = p + vec2(vn(p * 0.09) - 0.5, vn(p * 0.09 + 31.0) - 0.5) * 9.0 + vec2(vn(p * 0.5) - 0.5, vn(p * 0.5 + 9.0) - 0.5) * 1.6;
 	float c1 = cracks(q * 0.16);
@@ -49,9 +61,17 @@ void fragment() {
 	// a dark rim round each crack so the rock reads broken, not painted
 	col *= 1.0 - 0.35 * (1.0 - smoothstep(0.0, 0.12, c1)) * smoothstep(0.35, 0.6, vn(p * 0.05 + 3.0));
 	ALBEDO = col;
-	NORMAL_MAP = texture(rock_n, p / 4.0).rgb;
+	// the joints read as cut: a normal tipped into each groove
+	vec3 nm = texture(rock_n, p / 4.0).rgb;
+	vec2 gx = vec2(fr.x < 0.5 ? 1.0 : -1.0, fr.y < 0.5 ? 1.0 : -1.0) * (1.0 - slab) * paved;
+	nm.xy = clamp(nm.xy + gx * 0.35, 0.0, 1.0);
+	NORMAL_MAP = nm;
 	NORMAL_MAP_DEPTH = 1.6;
-	ROUGHNESS = 0.9;
+	// polished slabs catch the violet light, raw rock and ash stay dull
+	ROUGHNESS = mix(0.92, 0.62 + 0.2 * vn(p * 0.6), paved * slab);
+	AO = mix(0.55, 1.0, slab * paved + (1.0 - paved)) * (1.0 - 0.4 * (1.0 - smoothstep(0.0, 0.12, c1)));
+	AO_LIGHT_AFFECT = 0.5;
+	SPECULAR = 0.5;
 	EMISSION = glow * fis * 1.2 * pulse;
 }
 """
@@ -65,6 +85,7 @@ uniform sampler2D rock_n : hint_normal, filter_linear_mipmap_anisotropic, repeat
 uniform vec3 glow : source_color = vec3(0.62, 0.22, 1.0);
 uniform float leak = 1.0;
 uniform float top = 20.0;
+uniform float floor_y = 20.0;
 varying vec3 wp;
 varying vec3 wn;
 float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -85,7 +106,12 @@ void fragment() {
 	float strata = vn(vec2(wp.y * 0.6, (wp.x + wp.z) * 0.02));
 	col *= 0.8 + 0.35 * strata;
 	float vein = (1.0 - smoothstep(0.0, 0.025, abs(vn(vec2((wp.x + wp.z) * 0.35, wp.y * 0.25)) - 0.5))) * smoothstep(top - 2.0, top - 12.0, wp.y);
-	ALBEDO = col * (1.0 - vein * 0.7);
+	// contact shadow: rock darkens toward where it meets a floor (platforms at 20 m), and in its crevices
+	float contact = mix(0.45, 1.0, smoothstep(floor_y, floor_y + 1.4, wp.y)) * step(floor_y - 0.5, wp.y) + (1.0 - step(floor_y - 0.5, wp.y));
+	float crevice = mix(0.6, 1.0, smoothstep(0.2, 0.75, tri(rock_d, wp / 5.0, n).g * 1.6));
+	AO = contact * crevice;
+	AO_LIGHT_AFFECT = 0.6;
+	ALBEDO = col * (1.0 - vein * 0.7) * mix(0.75, 1.0, contact);
 	NORMAL_MAP = tri(rock_n, wp / 5.0, n);
 	NORMAL_MAP_DEPTH = 1.5;
 	ROUGHNESS = 0.92;
@@ -127,6 +153,49 @@ void fragment() {
 	float edge = smoothstep(0.7, 1.0, r) * (1.0 - smoothstep(0.98, 1.0, r));
 	float inner = (1.0 - smoothstep(0.0, 1.0, r)) * swirl;
 	ALBEDO = glow * (inner * 0.22 + edge * 0.7) * step(r, 1.0);
+}
+"""
+
+## a column of light standing up out of an energy well into the sky: bright at the foot, fading up, flickering bands
+const BEAM := """
+shader_type spatial;
+render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
+uniform vec3 glow : source_color = vec3(0.7, 0.35, 1.0);
+uniform float strength = 1.0;
+uniform float half_height = 45.0;
+varying float up;
+void vertex() { up = clamp((VERTEX.y + half_height) / (2.0 * half_height), 0.0, 1.0); }
+void fragment() {
+	float face = abs(dot(normalize(NORMAL), normalize(VIEW)));
+	float bands = 0.8 + 0.2 * sin(up * 60.0 - TIME * 3.0);
+	ALBEDO = glow * (0.25 + 1.2 * pow(face, 3.0)) * bands * pow(1.0 - up, 1.4) * 1.6 * strength;
+}
+"""
+
+## the glow of an energy well lying on the ground: a bright ring and a soft pool, pulsing
+const WELL := """
+shader_type spatial;
+render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
+uniform vec3 glow : source_color = vec3(0.7, 0.3, 1.0);
+void fragment() {
+	float r = length(UV - 0.5) * 2.0;
+	float pulse = 0.8 + 0.2 * sin(TIME * 2.0);
+	float ring = exp(-pow((r - 0.55) * 14.0, 2.0));
+	float pool = (1.0 - smoothstep(0.0, 1.0, r)) * 0.45;
+	float ripple = 0.5 + 0.5 * sin(r * 30.0 - TIME * 4.0);
+	ALBEDO = glow * (ring * 1.4 + pool * (0.6 + 0.4 * ripple)) * pulse * step(r, 1.0);
+}
+"""
+
+## a lightning bolt: hot white core, violet halo
+const BOLT := """
+shader_type spatial;
+render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
+uniform float flash = 0.0;
+void fragment() {
+	float x = abs(UV.x - 0.5) * 2.0;
+	vec3 c = mix(vec3(1.0, 0.92, 1.0), vec3(0.6, 0.25, 1.0), smoothstep(0.0, 0.5, x)) * (1.0 - smoothstep(0.4, 1.0, x));
+	ALBEDO = c * 3.0 * flash;
 }
 """
 
@@ -215,7 +284,7 @@ static func ledge_material(_b: AABB, _concrete: Material) -> Material:
 	return _cached("nothing", NOTHING)   # the platforms' edges: invisible walls
 
 static func ramp_material() -> Material:
-	return _rock(24.0, 0.0)
+	return _ground()
 
 static func cover_overrides(_mats: Dictionary) -> void:
 	pass
@@ -347,6 +416,8 @@ static func build(view: Node) -> void:
 	_mist(world)
 	_spires(world)
 	_chunks(world)
+	_effects(view, world)
+	_ruins(world)
 
 ## each platform as a floating island: its top in the fissured basalt, a rim of broken rock, and a jagged root of rock
 ## hanging beneath it; raised floors are solid rock masses standing on their platform
@@ -372,7 +443,12 @@ static func _islands(arena: RefCounted, world: Node3D) -> void:
 		world.add_child(tmi)
 		if top > 21.0:
 			# a raised floor: a rock mass from the platform up
-			_part(world, _box(Vector3(w, top - 20.0, d)), _rock(top, 0.0), Vector3(c.x, (top + 20.0) * 0.5, c.z))
+			var cliff := MeshInstance3D.new()
+			cliff.mesh = _cliff(Vector3(x0, 20.0, z0), Vector3(x1, top, z1), k)
+			cliff.material_override = _rock(top, 0.6)
+			world.add_child(cliff)
+			_rim(world, x0, x1, z0, z1, top, k)
+			_rubble(world, x0, x1, z0, z1, top, k)
 			continue
 		# the root: the Blender underside (a flat top on the platform, broken cliff faces hanging to a point), stretched
 		# to the platform; a procedural cone if the kit is missing
@@ -388,6 +464,125 @@ static func _islands(arena: RefCounted, world: Node3D) -> void:
 		rmi.position = Vector3(c.x, top - 0.05, c.z)
 		rmi.rotation.y = PI if k % 3 == 0 else 0.0
 		rmi.scale = Vector3(w * 1.04, depth / 1.2, d * 1.04)
+		_rim(world, x0, x1, z0, z1, top, k)
+		_rubble(world, x0, x1, z0, z1, top, k)
+
+## a raised floor's walls as broken rock faces: each side a grid of facets pushed out by noise (never in, so the wall
+## stays outside the solid), flat at the top edge where you step off, ledges of strata every metre or so
+static func _cliff(lo: Vector3, hi: Vector3, seed: int) -> ArrayMesh:
+	var noise := FastNoiseLite.new()
+	noise.seed = 500 + seed
+	noise.frequency = 0.35
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var h := hi.y - lo.y
+	var rows := maxi(2, int(ceil(h / 0.9)))
+	# four sides: origin corner, along vector, outward normal
+	var sides := [
+		[Vector3(lo.x, 0, hi.z), Vector3(hi.x - lo.x, 0, 0), Vector3(0, 0, 1)],
+		[Vector3(hi.x, 0, lo.z), Vector3(lo.x - hi.x, 0, 0), Vector3(0, 0, -1)],
+		[Vector3(lo.x, 0, lo.z), Vector3(0, 0, hi.z - lo.z), Vector3(-1, 0, 0)],
+		[Vector3(hi.x, 0, hi.z), Vector3(0, 0, lo.z - hi.z), Vector3(1, 0, 0)],
+	]
+	for sd in sides:
+		var o: Vector3 = sd[0]
+		var along: Vector3 = sd[1]
+		var out: Vector3 = sd[2]
+		var cols := maxi(2, int(ceil(along.length() / 0.9)))
+		var g: Array = []
+		for r in rows + 1:
+			var t := float(r) / rows
+			var y := lerpf(lo.y - 0.3, hi.y, t)
+			var row: Array = []
+			for cidx in cols + 1:
+				var u := float(cidx) / cols
+				var p := o + along * u + Vector3(0, y, 0)
+				var push := 0.0
+				if r < rows and cidx > 0 and cidx < cols:
+					push = (noise.get_noise_3d(p.x, p.y * 1.6, p.z) * 0.5 + 0.5) * 0.55
+					# strata: a ledge every so often
+					push += 0.18 if fposmod(y * 0.55 + seed * 0.3, 1.0) > 0.5 else 0.0
+				elif r < rows:
+					push = 0.15
+				row.append(p + out * push + Vector3(0, (noise.get_noise_2d(p.x * 3.0, p.z * 3.0) * 0.12 if r > 0 and r < rows else 0.0), 0))
+			g.append(row)
+		for r in rows:
+			for cidx in cols:
+				var a: Vector3 = g[r][cidx]
+				var b: Vector3 = g[r][cidx + 1]
+				var cc: Vector3 = g[r + 1][cidx + 1]
+				var dd: Vector3 = g[r + 1][cidx]
+				var tri := [a, b, cc, a, cc, dd]
+				# wind each face outward
+				if (b - a).cross(dd - a).dot(out) < 0.0:
+					tri = [a, cc, b, a, dd, cc]
+				for v in tri:
+					st.add_vertex(v)
+	st.generate_normals()
+	return st.commit()
+
+## a platform's edge broken up: slabs of rock fallen against it just below the lip, so the outline reads shattered,
+## never above the floor where you walk
+static func _rim(world: Node3D, x0: float, x1: float, z0: float, z1: float, top: float, seed: int) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 900 + seed
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = _kit("chunk-a")
+	if mm.mesh == null:
+		return
+	var xs: Array = []
+	var per := 1.6
+	for edge in 4:
+		var length := (x1 - x0) if edge < 2 else (z1 - z0)
+		var n := int(length / per)
+		for i in n:
+			var u := (float(i) + rng.randf_range(0.2, 0.8)) / n
+			var s := rng.randf_range(0.9, 2.0)
+			var p: Vector3
+			match edge:
+				0: p = Vector3(lerpf(x0, x1, u), 0, z0 - s * 0.18)
+				1: p = Vector3(lerpf(x0, x1, u), 0, z1 + s * 0.18)
+				2: p = Vector3(x0 - s * 0.18, 0, lerpf(z0, z1, u))
+				_: p = Vector3(x1 + s * 0.18, 0, lerpf(z0, z1, u))
+			p.y = top - s * 0.45 - 0.06
+			var b := Basis.from_euler(Vector3(rng.randf() * TAU, rng.randf() * TAU, rng.randf() * TAU)).scaled(Vector3(s, s * 0.8, s))
+			xs.append(Transform3D(b, p))
+	mm.instance_count = xs.size()
+	for i in xs.size():
+		mm.set_instance_transform(i, xs[i])
+	var mi := MultiMeshInstance3D.new()
+	mi.multimesh = mm
+	mi.material_override = _rock(top, 0.5)
+	world.add_child(mi)
+
+## loose stones and grit on a floor, too small to stand on or trip over (under 25 cm)
+static func _rubble(world: Node3D, x0: float, x1: float, z0: float, z1: float, top: float, seed: int) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1300 + seed
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = _kit("chunk-b")
+	if mm.mesh == null:
+		return
+	var n := int((x1 - x0) * (z1 - z0) / 7.0)
+	var xs: Array = []
+	for i in n:
+		# in clusters toward the edges, where the rock breaks
+		var p := Vector3(rng.randf_range(x0 + 0.3, x1 - 0.3), top, rng.randf_range(z0 + 0.3, z1 - 0.3))
+		var edge := minf(minf(p.x - x0, x1 - p.x), minf(p.z - z0, z1 - p.z))
+		if edge > 3.0 and rng.randf() < 0.65:
+			continue
+		var s := rng.randf_range(0.12, 0.45)
+		var b := Basis.from_euler(Vector3(rng.randf() * TAU, rng.randf() * TAU, rng.randf() * TAU)).scaled(Vector3(s, s * 0.5, s))
+		xs.append(Transform3D(b, p + Vector3(0, s * 0.12, 0)))
+	mm.instance_count = xs.size()
+	for i in xs.size():
+		mm.set_instance_transform(i, xs[i])
+	var mi := MultiMeshInstance3D.new()
+	mi.multimesh = mm
+	mi.material_override = _rock(top + 30.0, 0.0)
+	world.add_child(mi)
 
 ## a piece of the rock kit (scripts/build-fracture-rocks.py, models/fracture/): its mesh, loaded once
 static var _kit_cache := {}
@@ -410,47 +605,289 @@ static func _kit(name: String) -> Mesh:
 ## the Fracture Core's ring: a great ring of dark alloy hanging over the core between its pylons, its rim lit violet, a
 ## swirling membrane inside it, light falling on the platform
 static func _core_ring(view: Node, world: Node3D) -> void:
-	var c := Vector3(0, 33.0, 0)
+	# as on the card: a great ring standing over the core, higher than the platforms' heads, its rim lit, rings of light
+	# turning inside it round a swirling heart, and light falling on the core
+	var c := Vector3(0, 41.0, 0)
+	var holder := Node3D.new()
+	holder.position = c
+	world.add_child(holder)
 	var tor := TorusMesh.new()
-	tor.inner_radius = 10.6
-	tor.outer_radius = 12.2
-	tor.rings = 64
-	tor.ring_segments = 14
+	tor.inner_radius = 15.2
+	tor.outer_radius = 17.6
+	tor.rings = 96
+	tor.ring_segments = 16
 	var ring := MeshInstance3D.new()
 	ring.mesh = tor
-	ring.material_override = _flat(Color(0.14, 0.13, 0.16), 0.3, 0.9)
+	ring.material_override = _flat(Color(0.13, 0.12, 0.15), 0.3, 0.9)
 	ring.rotation.x = PI * 0.5
-	ring.position = c
-	world.add_child(ring)
-	var rim := TorusMesh.new()
-	rim.inner_radius = 10.4
-	rim.outer_radius = 10.75
-	rim.rings = 64
-	rim.ring_segments = 8
-	var rm := MeshInstance3D.new()
-	rm.mesh = rim
-	rm.material_override = _flat(Color(0.62, 0.22, 1.0), 0.3, 0.0, 3.0)
-	rm.rotation.x = PI * 0.5
-	rm.position = c
-	world.add_child(rm)
-	view.signs.append(rm)
+	holder.add_child(ring)
+	# blocks of alloy set round the ring, like the card's segmented frame
+	for i in 16:
+		var a := TAU * i / 16.0
+		var seg := MeshInstance3D.new()
+		seg.mesh = _box(Vector3(2.0, 3.4, 3.2))
+		seg.material_override = _flat(Color(0.1, 0.09, 0.12), 0.35, 0.85)
+		seg.position = Vector3(cos(a) * 16.4, sin(a) * 16.4, 0)
+		seg.rotation.z = a
+		holder.add_child(seg)
+	for spec in [[14.9, 15.3, 3.0], [11.6, 11.9, 2.2], [7.8, 8.05, 2.0]]:
+		var rim := TorusMesh.new()
+		rim.inner_radius = spec[0]
+		rim.outer_radius = spec[1]
+		rim.rings = 96
+		rim.ring_segments = 8
+		var rm := MeshInstance3D.new()
+		rm.mesh = rim
+		rm.material_override = _flat(Color(0.7, 0.32, 1.0), 0.3, 0.0, spec[2])
+		rm.rotation.x = PI * 0.5
+		holder.add_child(rm)
+		view.signs.append(rm)
+		if spec[0] < 14.0:
+			# the inner rings tilt and turn
+			var piv := Node3D.new()
+			holder.add_child(piv)
+			rm.reparent(piv, false)
+			# a slow rocking of each inner ring about its own axis
+			var sway := 0.22 if spec[0] > 10.0 else -0.3
+			var tw := piv.create_tween().set_loops()
+			tw.tween_property(piv, "rotation:x", sway, 5.0 if spec[0] > 10.0 else 3.6).set_trans(Tween.TRANS_SINE)
+			tw.tween_property(piv, "rotation:x", -sway, 5.0 if spec[0] > 10.0 else 3.6).set_trans(Tween.TRANS_SINE)
 	var q := QuadMesh.new()
-	q.size = Vector2(21.0, 21.0)
+	q.size = Vector2(31.0, 31.0)
 	var portal := MeshInstance3D.new()
 	portal.mesh = q
 	portal.material_override = _cached("portal", PORTAL)
-	portal.position = c
-	world.add_child(portal)
+	holder.add_child(portal)
 	view.signs.append(portal)
 	var l := OmniLight3D.new()
-	l.light_color = Color(0.65, 0.3, 1.0)
-	l.light_energy = 2.5
-	l.omni_range = 30.0
-	l.position = c
-	world.add_child(l)
-	# a slow turn
-	var spin := ring.create_tween().set_loops()
-	spin.tween_property(ring, "rotation:y", TAU, 60.0).from(0.0)
+	l.light_color = Color(0.7, 0.35, 1.0)
+	l.light_energy = 3.0
+	l.omni_range = 40.0
+	holder.add_child(l)
+	# the ring's slow turn
+	var spin := holder.create_tween().set_loops()
+	spin.tween_property(holder, "rotation:y", TAU, 90.0).from(0.0)
+
+## the card's effects: columns of light out of energy wells at the zones and out in the void, lightning in the clouds,
+## embers rising through the arena
+static func _effects(view: Node, world: Node3D) -> void:
+	var arena: RefCounted = view.arena
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 77
+	var wells: Array = []
+	for z in arena.def.get("zones", []):
+		var top: float = arena.surface_at(float(z.dx), float(z.dz))
+		if top != -INF:
+			wells.append([Vector3(float(z.dx), top, float(z.dz)), String(z.id) != "B"])
+	for i in 7:
+		var a := rng.randf() * TAU
+		var r := rng.randf_range(80.0, 220.0)
+		wells.append([Vector3(cos(a) * r, rng.randf_range(-10.0, 15.0), sin(a) * r), true])
+	for w in wells:
+		var at: Vector3 = w[0]
+		var disc := QuadMesh.new()
+		disc.size = Vector2(9.0, 9.0)
+		var dm := MeshInstance3D.new()
+		dm.mesh = disc
+		dm.material_override = _cached("well", WELL)
+		dm.rotation.x = -PI * 0.5
+		dm.position = at + Vector3(0, 0.08, 0)
+		world.add_child(dm)
+		view.signs.append(dm)
+		if w[1]:
+			var cyl := CylinderMesh.new()
+			cyl.top_radius = 1.4
+			cyl.bottom_radius = 1.1
+			cyl.height = 90.0
+			cyl.cap_top = false
+			cyl.cap_bottom = false
+			cyl.radial_segments = 16
+			var bm := MeshInstance3D.new()
+			bm.mesh = cyl
+			var m := _shader_mat(BEAM)
+			m.set_shader_parameter("strength", 0.9 if at.y > 18.0 else 0.6)
+			bm.material_override = m
+			bm.position = at + Vector3(0, 45.0, 0)
+			world.add_child(bm)
+			view.signs.append(bm)
+		var ol := OmniLight3D.new()
+		ol.light_color = Color(0.72, 0.35, 1.0)
+		ol.light_energy = 2.0
+		ol.omni_range = 12.0
+		ol.position = at + Vector3(0, 1.5, 0)
+		world.add_child(ol)
+	# lightning among the clouds and down onto the far spires
+	for i in 6:
+		var a := rng.randf_range(-2.6, -0.5) if i < 4 else rng.randf() * TAU
+		var r := rng.randf_range(140.0, 320.0)
+		var from := Vector3(cos(a) * r, rng.randf_range(150.0, 210.0), sin(a) * r)
+		var to := from + Vector3(rng.randf_range(-40.0, 40.0), -rng.randf_range(90.0, 160.0), rng.randf_range(-20.0, 20.0))
+		var bolt := _bolt(from, to, rng)
+		world.add_child(bolt)
+		var m := bolt.material_override as ShaderMaterial
+		var fl := OmniLight3D.new()
+		fl.light_color = Color(0.8, 0.6, 1.0)
+		fl.omni_range = 260.0
+		fl.light_energy = 0.0
+		fl.position = (from + to) * 0.5
+		world.add_child(fl)
+		var tw := bolt.create_tween().set_loops()
+		tw.tween_interval(0.5 if i == 0 else rng.randf_range(2.0, 7.0))
+		for f in [1.0, 0.0, 0.8, 0.3, 0.0]:
+			tw.tween_callback(func() -> void:
+				m.set_shader_parameter("flash", f)
+				fl.light_energy = f * 1.6)
+			tw.tween_interval(0.06)
+		tw.tween_interval(rng.randf_range(3.0, 9.0))
+	# embers: violet sparks rising through the arena
+	var em := CPUParticles3D.new()
+	em.amount = 500
+	em.lifetime = 9.0
+	em.preprocess = 9.0
+	em.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	em.emission_box_extents = Vector3(70.0, 8.0, 60.0)
+	em.position = Vector3(0, 14.0, 0)
+	em.direction = Vector3.UP
+	em.spread = 25.0
+	em.gravity = Vector3(0.3, 0.6, 0.0)
+	em.initial_velocity_min = 0.6
+	em.initial_velocity_max = 2.2
+	em.scale_amount_min = 0.5
+	em.scale_amount_max = 1.2
+	var qm := QuadMesh.new()
+	qm.size = Vector2(0.08, 0.08)
+	var pm := StandardMaterial3D.new()
+	pm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	pm.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	pm.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	pm.albedo_color = Color(1.0, 0.55, 1.0)
+	pm.disable_fog = true
+	pm.vertex_color_use_as_albedo = true
+	var dot := GradientTexture2D.new()
+	dot.fill = GradientTexture2D.FILL_RADIAL
+	dot.fill_from = Vector2(0.5, 0.5)
+	dot.fill_to = Vector2(1.0, 0.5)
+	var dg := Gradient.new()
+	dg.set_color(0, Color(1, 1, 1, 1))
+	dg.set_color(1, Color(1, 1, 1, 0))
+	dot.gradient = dg
+	pm.albedo_texture = dot
+	pm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	qm.material = pm
+	em.mesh = qm
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color(1.0, 0.7, 1.0, 0.0))
+	ramp.add_point(0.15, Color(0.9, 0.5, 1.0, 1.0))
+	ramp.set_color(ramp.get_point_count() - 1, Color(0.5, 0.2, 1.0, 0.0))
+	em.color_ramp = ramp
+	world.add_child(em)
+
+## the card's height: islands hanging at different heights round the arena, out of reach, each carrying a ruin of the
+## old world (broken basalt columns, a standing arch, a snapped lintel) with light in its cracks
+static func _ruins(world: Node3D) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4242
+	var stone := _rock(60.0, 0.9)
+	for i in 10:
+		var a := TAU * i / 10.0 + rng.randf_range(-0.2, 0.2)
+		var r := rng.randf_range(62.0, 92.0)
+		var top := rng.randf_range(24.0, 48.0)
+		var c := Vector3(cos(a) * r * 1.15, top, sin(a) * r)
+		var w := rng.randf_range(9.0, 16.0)
+		var d := rng.randf_range(8.0, 14.0)
+		var under := _kit("underside-a" if i % 2 == 0 else "underside-b")
+		if under == null:
+			return
+		var isl := Node3D.new()
+		isl.position = c
+		isl.rotation.y = rng.randf() * TAU
+		world.add_child(isl)
+		var um := MeshInstance3D.new()
+		um.mesh = under
+		um.material_override = _rock(top, 1.0)
+		um.scale = Vector3(w, (w + d) * 0.45, d)
+		isl.add_child(um)
+		var q := PlaneMesh.new()
+		q.size = Vector2(w * 0.96, d * 0.96)
+		var tm := MeshInstance3D.new()
+		tm.mesh = q
+		tm.material_override = _ground()
+		tm.position.y = 0.03
+		isl.add_child(tm)
+		# broken columns in a row, one or two joined by a lintel
+		var n := rng.randi_range(2, 4)
+		var hs: Array = []
+		for k in n:
+			var h := rng.randf_range(5.0, 16.0)
+			hs.append(h)
+			var col := CylinderMesh.new()
+			col.top_radius = rng.randf_range(0.8, 1.1)
+			col.bottom_radius = col.top_radius * 1.15
+			col.height = h
+			col.radial_segments = 6
+			var cm := MeshInstance3D.new()
+			cm.mesh = col
+			cm.material_override = stone
+			cm.position = Vector3(lerpf(-w * 0.35, w * 0.35, float(k) / maxf(n - 1, 1)), h * 0.5, rng.randf_range(-1.0, 1.0))
+			cm.rotation = Vector3(rng.randf_range(-0.08, 0.08), rng.randf() * TAU, rng.randf_range(-0.08, 0.08))
+			isl.add_child(cm)
+		if n >= 2 and rng.randf() < 0.7:
+			var h := minf(hs[0], hs[1])
+			var x0 := -w * 0.35
+			var x1 := lerpf(-w * 0.35, w * 0.35, 1.0 / maxf(n - 1, 1))
+			var lm := MeshInstance3D.new()
+			lm.mesh = _box(Vector3(x1 - x0 + 3.0, 1.4, 2.2))
+			lm.material_override = stone
+			lm.position = Vector3((x0 + x1) * 0.5, h + 0.5, 0)
+			lm.rotation.z = rng.randf_range(-0.12, 0.12)
+			isl.add_child(lm)
+		# rubble on the top
+		for k in 3:
+			var rm := MeshInstance3D.new()
+			rm.mesh = _kit(["chunk-a", "chunk-b", "chunk-c"][k])
+			rm.material_override = stone
+			rm.scale = Vector3.ONE * rng.randf_range(1.2, 2.6)
+			rm.position = Vector3(rng.randf_range(-w, w) * 0.4, 0.4, rng.randf_range(-d, d) * 0.4)
+			rm.rotation = Vector3(rng.randf(), rng.randf() * TAU, rng.randf())
+			isl.add_child(rm)
+		var bob := isl.create_tween().set_loops()
+		bob.tween_property(isl, "position:y", top + rng.randf_range(0.8, 1.8), rng.randf_range(7.0, 11.0)).set_trans(Tween.TRANS_SINE)
+		bob.tween_property(isl, "position:y", top, rng.randf_range(7.0, 11.0)).set_trans(Tween.TRANS_SINE)
+
+## a forked bolt as a ribbon of quads facing the arena
+static func _bolt(from: Vector3, to: Vector3, rng: RandomNumberGenerator) -> MeshInstance3D:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var pts: Array = [from]
+	var n := 14
+	for i in range(1, n):
+		var t := float(i) / n
+		pts.append(from.lerp(to, t) + Vector3(rng.randf_range(-7.0, 7.0), rng.randf_range(-2.0, 2.0), rng.randf_range(-3.0, 3.0)))
+	pts.append(to)
+	var strands: Array = [[pts, 2.2]]
+	# a fork or two
+	for f in 2:
+		var k := rng.randi_range(3, n - 5)
+		var fork: Array = [pts[k]]
+		var dir: Vector3 = (to - from).normalized().rotated(Vector3.FORWARD, rng.randf_range(-0.7, 0.7))
+		for j in 5:
+			fork.append(fork[-1] + dir * rng.randf_range(8.0, 14.0) + Vector3(rng.randf_range(-4.0, 4.0), 0, 0))
+		strands.append([fork, 1.2])
+	for sd in strands:
+		var line: Array = sd[0]
+		var wdt: float = sd[1]
+		for i in line.size() - 1:
+			var p0: Vector3 = line[i]
+			var p1: Vector3 = line[i + 1]
+			var side := (p1 - p0).cross(Vector3(p0.x, 0, p0.z).normalized()).normalized() * wdt
+			for v in [[p0 - side, 0.0], [p0 + side, 1.0], [p1 + side, 1.0], [p0 - side, 0.0], [p1 + side, 1.0], [p1 - side, 0.0]]:
+				st.set_uv(Vector2(v[1], 0))
+				st.add_vertex(v[0])
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = _shader_mat(BOLT)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi
 
 ## violet mist lying in the void under the platforms
 static func _mist(world: Node3D) -> void:
@@ -475,9 +912,12 @@ static func _spires(world: Node3D) -> void:
 	rng.seed = 1818
 	var kinds := ["spire-a", "spire-b", "spire-c"]
 	var heights := [3.0, 2.2, 4.0]
-	for i in 46:
+	for i in 70:
 		var near := i < 12
 		var a := rng.randf() * TAU
+		if i >= 46:
+			# the crowd of spires standing behind the core on the card, north and south of the arena
+			a = (PI * 1.5 if i % 2 == 0 else PI * 0.5) + rng.randf_range(-0.55, 0.55)
 		var r := rng.randf_range(70.0, 110.0) if near else rng.randf_range(120.0, 430.0)
 		var base := Vector3(cos(a) * r * 1.2, -24.0, sin(a) * r)
 		var h := (rng.randf_range(70.0, 120.0) if near else rng.randf_range(60.0, 150.0)) * (1.0 + r / 700.0)
@@ -489,7 +929,7 @@ static func _spires(world: Node3D) -> void:
 		var mi := MeshInstance3D.new()
 		mi.mesh = mesh
 		mi.material_override = _rock(base.y + h * 0.35, 0.7)
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if near else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		world.add_child(mi)
 		mi.position = base
 		mi.rotation = Vector3(rng.randf_range(-0.06, 0.06), rng.randf() * TAU, rng.randf_range(-0.06, 0.06))

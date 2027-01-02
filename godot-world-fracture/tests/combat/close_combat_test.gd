@@ -162,6 +162,30 @@ func _init() -> void:
 	check("MELEE held: the heavy floors a scout", close.phase == "" and floored)
 	run(2.5)
 
+	# --- a heavy sword's swing (Jan 1 19:13): the heavy strike at three times the damage, once
+	var dummy = en.spawn("scout", p.position + Vector3(0, 0, -1.7))
+	dummy.state = Enemies.State.PATROL
+	dummy.target.hp = 100000.0
+	dummy.target.shield = 0.0
+	var hp_a: float = dummy.target.hp
+	close._heavy()
+	run(1.4)
+	var plain := hp_a - float(dummy.target.hp)
+	dummy.target.hp = 0.0
+	run(1.0)
+	var dummy2 = en.spawn("scout", p.position + Vector3(0, 0, -1.7))
+	dummy2.state = Enemies.State.PATROL
+	dummy2.target.hp = 100000.0
+	dummy2.target.shield = 0.0
+	var hp_b: float = dummy2.target.hp
+	check("the sword swings", close.sword_swing(3.0, 1.0))
+	run(1.4)
+	var swung := hp_b - float(dummy2.target.hp)
+	dummy = dummy2
+	check("a sword swing hits about three times a plain heavy (%.1f vs %.1f)" % [swung, plain], plain > 0.0 and swung > plain * 2.4 and is_equal_approx(close.next_mult, 1.0))
+	dummy.target.hp = 0.0
+	run(1.0)
+
 	# --- the finisher: a foe below a quarter hull in reach goes in one move, the operator untouchable meanwhile
 	var victim = en.spawn("scout", p.position + Vector3(0, 0, -1.6))
 	victim.target.hp = victim.target.max_hp * 0.2

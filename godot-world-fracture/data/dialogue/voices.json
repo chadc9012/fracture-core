@@ -98082,6 +98082,4440 @@
 ""
 ]
 },
+"SEG01_001": {
+"speaker": "RANGER TOBIN HALE",
+"text": "I log every night. Eleven years, never a gap. Then three blank pages, in my own hand, and I remember nothing.",
+"dur": 6.64,
+"variants": [
+""
+]
+},
+"SEG01_002": {
+"speaker": "NOVA",
+"text": "Blank pages in a careful man's book. Somebody took those nights from him.",
+"dur": 4.5,
+"variants": [
+""
+]
+},
+"SEG01_003": {
+"speaker": "RANGER TOBIN HALE",
+"text": "Check the perimeter posts. If I walked, the posts will remember.",
+"dur": 4.06,
+"variants": [
+""
+]
+},
+"SEG01_004": {
+"speaker": "NOVA",
+"text": "His boots, all the way round the station. Walking in a circle, in his sleep, for three nights.",
+"dur": 5.57,
+"variants": [
+""
+]
+},
+"SEG01_005": {
+"speaker": "NOVA",
+"text": "Something kept him walking. The posts are scratched with a pattern, a tally he doesn't remember cutting.",
+"dur": 5.96,
+"variants": [
+""
+]
+},
+"SEG01_006": {
+"speaker": "RANGER TOBIN HALE",
+"text": "A tally. Counting down. Then I'll put the pages back as they are: blank, and marked. Let the next ranger wonder.",
+"dur": 6.75,
+"variants": [
+""
+]
+},
+"SEG02_001": {
+"speaker": "MARGIT LOWE",
+"text": "Forty lamps behind the water. My mother lit them, and hers. Somebody's been putting them out before I reach the end.",
+"dur": 6.92,
+"variants": [
+""
+]
+},
+"SEG02_002": {
+"speaker": "NOVA",
+"text": "Forty lamps and one thing in the dark that doesn't like light.",
+"dur": 3.59,
+"variants": [
+""
+]
+},
+"SEG02_003": {
+"speaker": "MARGIT LOWE",
+"text": "I can't fight it. You can. Please.",
+"dur": 2.1,
+"variants": [
+""
+]
+},
+"SEG02_004": {
+"speaker": "NOVA",
+"text": "Mist-walkers. They feed on warmth and they're drawn to flame. The lamps are bait and she never knew.",
+"dur": 5.61,
+"variants": [
+""
+]
+},
+"SEG02_005": {
+"speaker": "NOVA",
+"text": "That's the last of them. The lamps can burn.",
+"dur": 2.73,
+"variants": [
+""
+]
+},
+"SEG02_006": {
+"speaker": "MARGIT LOWE",
+"text": "Every one lit, and nothing tried to snuff them. My mother would have wept. I think I will, a little.",
+"dur": 5.59,
+"variants": [
+""
+]
+},
+"SEG03_001": {
+"speaker": "WARDEN ISOLDE FENN",
+"text": "The oldest tree in Eldergrove is singing. Not a sound you hear with the ears. You feel it in your back teeth.",
+"dur": 5.59,
+"variants": [
+""
+]
+},
+"SEG03_002": {
+"speaker": "NOVA",
+"text": "I feel it too. It isn't distress. It's a question.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"SEG03_003": {
+"speaker": "WARDEN ISOLDE FENN",
+"text": "Stand at the heart and answer it. I don't know with what. Try honesty.",
+"dur": 3.85,
+"variants": [
+""
+]
+},
+"SEG03_004": {
+"speaker": "NOVA",
+"text": "Closer. It's quieter here. Like holding your breath together.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"SEG03_005": {
+"speaker": "NOVA",
+"text": "It wanted someone to stand beside it. That's all. It was lonely, or something close.",
+"dur": 4.97,
+"variants": [
+""
+]
+},
+"SEG03_006": {
+"speaker": "WARDEN ISOLDE FENN",
+"text": "The stones have stopped cracking. What did you say to it?",
+"dur": 3.21,
+"variants": [
+""
+]
+},
+"SEG03_007": {
+"speaker": "PLAYER",
+"text": "Nothing. I just stayed.",
+"dur": 1.67,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"SEG03_008": {
+"speaker": "WARDEN ISOLDE FENN",
+"text": "Then it's better company than most of us.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"SEG04_001": {
+"speaker": "SHRINEKEEPER LYSANDRA",
+"text": "Every dawn the offering bowls are bare. Not a crumb, not a coin. The pilgrims think it's the moon's blessing. It is not.",
+"dur": 6.68,
+"variants": [
+""
+]
+},
+"SEG04_002": {
+"speaker": "NOVA",
+"text": "Moon doesn't leave boot prints. These are bare, narrow, and too many.",
+"dur": 3.95,
+"variants": [
+""
+]
+},
+"SEG04_003": {
+"speaker": "SHRINEKEEPER LYSANDRA",
+"text": "Watch tonight. Don't frighten whatever comes. Unless it deserves it.",
+"dur": 4.12,
+"variants": [
+""
+]
+},
+"SEG04_004": {
+"speaker": "NOVA",
+"text": "Movement in the trees. Small figures. Quiet. Hungry.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"SEG04_005": {
+"speaker": "NOVA",
+"text": "Scavenger children from the lowland. Cold and hungry, and very sorry. The ones who came with knives were not children.",
+"dur": 7.56,
+"variants": [
+""
+]
+},
+"SEG04_006": {
+"speaker": "SHRINEKEEPER LYSANDRA",
+"text": "Children. Then the bowls were never stolen; they were answered. I'll put out twice as much. The moon will not mind.",
+"dur": 6.3,
+"variants": [
+""
+]
+},
+"SEG05_001": {
+"speaker": "SURVEYOR ALDOUS PRYCE",
+"text": "Twelve stones. Twelve, I swear, in the spring survey. Thirteen today, and the thirteenth is wet, as if it just came up from the ground.",
+"dur": 8.11,
+"variants": [
+""
+]
+},
+"SEG05_002": {
+"speaker": "NOVA",
+"text": "It did. Something is being added to the circle.",
+"dur": 2.73,
+"variants": [
+""
+]
+},
+"SEG05_003": {
+"speaker": "SURVEYOR ALDOUS PRYCE",
+"text": "I'd like to know what the thirteenth one is for. But not alone.",
+"dur": 3.53,
+"variants": [
+""
+]
+},
+"SEG05_004": {
+"speaker": "NOVA",
+"text": "The new stone is a doorway the others were built to keep shut. Things are climbing out of it.",
+"dur": 5.23,
+"variants": [
+""
+]
+},
+"SEG05_005": {
+"speaker": "NOVA",
+"text": "The circle's sealed again. The thirteenth stone is plain rock now. It will stay that way unless someone counts wrong.",
+"dur": 6.81,
+"variants": [
+""
+]
+},
+"SEG05_006": {
+"speaker": "SURVEYOR ALDOUS PRYCE",
+"text": "Thirteen in my notes, and thirteen in the ground. I'll record it as an anomaly, and ask no one to believe me.",
+"dur": 6.85,
+"variants": [
+""
+]
+},
+"SEG06_001": {
+"speaker": "FISHERMAN BEN ODARA",
+"text": "Three weeks, nothing but perch. Then this morning a brass bell, a child's shoe, and a radio still playing. Under the water.",
+"dur": 7.88,
+"variants": [
+""
+]
+},
+"SEG06_002": {
+"speaker": "NOVA",
+"text": "The lake is giving things back. Things from somewhere it shouldn't have been.",
+"dur": 3.93,
+"variants": [
+""
+]
+},
+"SEG06_003": {
+"speaker": "FISHERMAN BEN ODARA",
+"text": "The radio said a name. My brother's. He drowned there twenty years ago.",
+"dur": 4.23,
+"variants": [
+""
+]
+},
+"SEG06_004": {
+"speaker": "NOVA",
+"text": "Footprints coming out of the lake. One set, bare, walking up to the reeds and back again.",
+"dur": 5.25,
+"variants": [
+""
+]
+},
+"SEG06_005": {
+"speaker": "NOVA",
+"text": "A figure at the edge of the reeds who isn't quite there. It means no harm. It's looking for someone.",
+"dur": 5.87,
+"variants": [
+""
+]
+},
+"SEG06_006": {
+"speaker": "FISHERMAN BEN ODARA",
+"text": "He's been looking for me all this time. I'll go out to the reeds and say hello. Thank you for not making it a fight.",
+"dur": 6.98,
+"variants": [
+""
+]
+},
+"SEG07_001": {
+"speaker": "CAPTAIN RUTH KESTREL",
+"text": "The forest is reclaiming my runway a metre a night. And the plane brings insulin for the village.",
+"dur": 5.49,
+"variants": [
+""
+]
+},
+"SEG07_002": {
+"speaker": "NOVA",
+"text": "Those aren't weeds. They're Fracture vines, and they move when you turn your back.",
+"dur": 4.33,
+"variants": [
+""
+]
+},
+"SEG07_003": {
+"speaker": "CAPTAIN RUTH KESTREL",
+"text": "Cut the ends back. Keep them off until she lands. Please.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"SEG07_004": {
+"speaker": "NOVA",
+"text": "She's on approach. The vines are thickening.",
+"dur": 2.56,
+"variants": [
+""
+]
+},
+"SEG07_005": {
+"speaker": "NOVA",
+"text": "Wheels down, smooth. The insulin crates are out before the vines can close.",
+"dur": 4.95,
+"variants": [
+""
+]
+},
+"SEG07_006": {
+"speaker": "CAPTAIN RUTH KESTREL",
+"text": "Landed and unloaded. I'll plant something else here, something that doesn't move.",
+"dur": 4.57,
+"variants": [
+""
+]
+},
+"SEG08_001": {
+"speaker": "HERBALIST OONA BRISCOE",
+"text": "Three people followed the lights last week and came back at noon, soaked and smiling, with no memory of where they'd been.",
+"dur": 7.26,
+"variants": [
+""
+]
+},
+"SEG08_002": {
+"speaker": "NOVA",
+"text": "Lanternmoths. Pretty, harmless alone. Something is steering the swarm.",
+"dur": 4.25,
+"variants": [
+""
+]
+},
+"SEG08_003": {
+"speaker": "HERBALIST OONA BRISCOE",
+"text": "Whatever's calling them lives deep in the wood. Find it before the next dusk.",
+"dur": 4.44,
+"variants": [
+""
+]
+},
+"SEG08_004": {
+"speaker": "NOVA",
+"text": "An old signal beacon, half-buried, pulsing on the moths' favourite wavelength. Shut it off.",
+"dur": 5.64,
+"variants": [
+""
+]
+},
+"SEG08_005": {
+"speaker": "NOVA",
+"text": "The swarm is scattering. They'll drift back to being moths.",
+"dur": 3.33,
+"variants": [
+""
+]
+},
+"SEG08_006": {
+"speaker": "HERBALIST OONA BRISCOE",
+"text": "A beacon. Of course it was a machine and not a spirit. It's always a machine these days. Have some tea, operator.",
+"dur": 6.62,
+"variants": [
+""
+]
+},
+"SEG09_001": {
+"speaker": "GRIMSBY TAM",
+"text": "My grandfather burned charcoal here and so did his. The trees around my kiln are turning to glass, a branch at a time. I'm not leaving.",
+"dur": 9.31,
+"variants": [
+""
+]
+},
+"SEG09_002": {
+"speaker": "NOVA",
+"text": "He knows it's dangerous. That isn't the reason he's staying.",
+"dur": 3.52,
+"variants": [
+""
+]
+},
+"SEG09_003": {
+"speaker": "GRIMSBY TAM",
+"text": "But something's been hitting my stacks at night. I'd like that stopped. The trees I can mourn on my own.",
+"dur": 6.49,
+"variants": [
+""
+]
+},
+"SEG09_004": {
+"speaker": "NOVA",
+"text": "Glass-skinned things, drawn to the heat of the kiln. They're the trees, in a way. What they become.",
+"dur": 5.42,
+"variants": [
+""
+]
+},
+"SEG09_005": {
+"speaker": "NOVA",
+"text": "That's the last. He can keep his kilns a little longer.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"SEG09_006": {
+"speaker": "GRIMSBY TAM",
+"text": "One more burn, then. Take a sack for the road. Black and honest, and it'll keep you warm when the glass comes for you too.",
+"dur": 7.41,
+"variants": [
+""
+]
+},
+"SOH01_001": {
+"speaker": "WARDEN EDMUND CROWE",
+"text": "Fourpence a head, a shilling a cart. The town never voted it, and the toll-taker wears no badge.",
+"dur": 6.13,
+"variants": [
+""
+]
+},
+"SOH01_002": {
+"speaker": "NOVA",
+"text": "A toll on a bridge that's stood four hundred years. Bold.",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"SOH01_003": {
+"speaker": "WARDEN EDMUND CROWE",
+"text": "I'd like the money back and the man gone. In that order, if it can be done quietly.",
+"dur": 5.3,
+"variants": [
+""
+]
+},
+"SOH01_004": {
+"speaker": "NOVA",
+"text": "Six of them under the middle arch, counting coins. Not a soldier among them.",
+"dur": 4.74,
+"variants": [
+""
+]
+},
+"SOH01_005": {
+"speaker": "NOVA",
+"text": "The strongbox is heavy. Whoever ran this didn't trust banks.",
+"dur": 3.52,
+"variants": [
+""
+]
+},
+"SOH01_006": {
+"speaker": "WARDEN EDMUND CROWE",
+"text": "Every penny goes back to the market stalls. The bridge is free again, as it was meant to be.",
+"dur": 5.57,
+"variants": [
+""
+]
+},
+"SOH02_001": {
+"speaker": "PRECENTOR HESTER WYN",
+"text": "Twenty singers, and not one can hold a note this morning. They open their mouths and a sound like wind comes out.",
+"dur": 6.62,
+"variants": [
+""
+]
+},
+"SOH02_002": {
+"speaker": "NOVA",
+"text": "That isn't illness. Something in the nave is tuning them to a different pitch.",
+"dur": 4.27,
+"variants": [
+""
+]
+},
+"SOH02_003": {
+"speaker": "PRECENTOR HESTER WYN",
+"text": "Please, look at the organ. It's been playing itself since midnight.",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"SOH02_004": {
+"speaker": "NOVA",
+"text": "There's a resonator wired behind the pipes, broadcasting a low tone. It's drowning the choir out.",
+"dur": 6.17,
+"variants": [
+""
+]
+},
+"SOH02_005": {
+"speaker": "NOVA",
+"text": "Quiet. The air feels clean again.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"SOH02_006": {
+"speaker": "PRECENTOR HESTER WYN",
+"text": "They found their voices the moment it stopped. We'll sing the dawn in, late, and twice as glad.",
+"dur": 5.57,
+"variants": [
+""
+]
+},
+"SOH03_001": {
+"speaker": "GARETH IRONSIDE",
+"text": "My apprentice took my father's hammer last night and ran for the mill. He's fifteen. I'm not angry. I'm afraid.",
+"dur": 5.87,
+"variants": [
+""
+]
+},
+"SOH03_002": {
+"speaker": "NOVA",
+"text": "The hammer's ordinary. The boy isn't the one to worry about. Something's been following him.",
+"dur": 5.34,
+"variants": [
+""
+]
+},
+"SOH03_003": {
+"speaker": "GARETH IRONSIDE",
+"text": "Bring him back. The hammer's the lesser matter.",
+"dur": 2.59,
+"variants": [
+""
+]
+},
+"SOH03_004": {
+"speaker": "NOVA",
+"text": "Small boots, running. A second set, heavier, keeping pace behind him.",
+"dur": 4.46,
+"variants": [
+""
+]
+},
+"SOH03_005": {
+"speaker": "NOVA",
+"text": "There. In the mill yard. He's cornered and holding the hammer like a sword.",
+"dur": 4.29,
+"variants": [
+""
+]
+},
+"SOH03_006": {
+"speaker": "GARETH IRONSIDE",
+"text": "You saw him off whatever was chasing him? Then the hammer's his. If he wants it, he'll have to earn the right to swing it.",
+"dur": 5.53,
+"variants": [
+""
+]
+},
+"SOH04_001": {
+"speaker": "MILLER DOROTHEA PIKE",
+"text": "The flour's glowing. A little. Enough that the bakers won't touch it, and the town will be hungry by Friday.",
+"dur": 6.04,
+"variants": [
+""
+]
+},
+"SOH04_002": {
+"speaker": "NOVA",
+"text": "Lightmoths in the grain. They're not poison. But nobody's going to eat bread that shines.",
+"dur": 5.55,
+"variants": [
+""
+]
+},
+"SOH04_003": {
+"speaker": "MILLER DOROTHEA PIKE",
+"text": "Clear the store before the next sack is opened.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"SOH04_004": {
+"speaker": "NOVA",
+"text": "Larger than moths. They've been breeding in the bins.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"SOH04_005": {
+"speaker": "NOVA",
+"text": "Done. The grain's clean. It'll take a night to air.",
+"dur": 3.12,
+"variants": [
+""
+]
+},
+"SOH04_006": {
+"speaker": "MILLER DOROTHEA PIKE",
+"text": "Clean flour, and bread on every table by Friday. You'll find a loaf at the inn with your name on it.",
+"dur": 5.96,
+"variants": [
+""
+]
+},
+"SOH05_001": {
+"speaker": "INNKEEPER BARNABY SOOT",
+"text": "Silver pennies, old ones, stamped with a king nobody remembers. Every night someone pays with them and I never see who.",
+"dur": 7.13,
+"variants": [
+""
+]
+},
+"SOH05_002": {
+"speaker": "NOVA",
+"text": "Coins from a reign that never happened. The Fracture minted them.",
+"dur": 3.89,
+"variants": [
+""
+]
+},
+"SOH05_003": {
+"speaker": "INNKEEPER BARNABY SOOT",
+"text": "Stay the night and watch the door. Bring the customer to me, if you can.",
+"dur": 4.4,
+"variants": [
+""
+]
+},
+"SOH05_004": {
+"speaker": "NOVA",
+"text": "The door opens. Nobody comes in. A glass slides across the bar anyway.",
+"dur": 5.06,
+"variants": [
+""
+]
+},
+"SOH05_005": {
+"speaker": "NOVA",
+"text": "A sad, patient thing. It isn't dangerous. It just wants a drink and someone to talk to.",
+"dur": 5.53,
+"variants": [
+""
+]
+},
+"SOH05_006": {
+"speaker": "INNKEEPER BARNABY SOOT",
+"text": "A ghost who pays. I've served worse. Leave its stool empty, and I'll see it has a tab.",
+"dur": 5.32,
+"variants": [
+""
+]
+},
+"SOH06_001": {
+"speaker": "GUILDMASTER ROSALIND VANE",
+"text": "Three parties walked into ambushes last month. The contracts were forged, and my seal is on every one.",
+"dur": 6.17,
+"variants": [
+""
+]
+},
+"SOH06_002": {
+"speaker": "NOVA",
+"text": "Somebody with access to the guild's own wax. An insider, or someone very patient.",
+"dur": 5.42,
+"variants": [
+""
+]
+},
+"SOH06_003": {
+"speaker": "GUILDMASTER ROSALIND VANE",
+"text": "Find where the forgeries were printed. Discreetly.",
+"dur": 3.35,
+"variants": [
+""
+]
+},
+"SOH06_004": {
+"speaker": "NOVA",
+"text": "Ink on the cobbles, a fine blue-black. It leads to a shuttered printing house.",
+"dur": 4.8,
+"variants": [
+""
+]
+},
+"SOH06_005": {
+"speaker": "NOVA",
+"text": "Here. A press, a drawer of false seals, and a ledger listing who paid for each ambush.",
+"dur": 5.61,
+"variants": [
+""
+]
+},
+"SOH06_006": {
+"speaker": "GUILDMASTER ROSALIND VANE",
+"text": "Names I know. Some are on my own council. Thank you, operator. This will be a difficult winter for the guild, and a better spring.",
+"dur": 6.98,
+"variants": [
+""
+]
+},
+"SOH07_001": {
+"speaker": "CASTELLAN HUGO ASH",
+"text": "The crypt door was bricked up in my grandfather's day. It opened from the inside last night.",
+"dur": 5.51,
+"variants": [
+""
+]
+},
+"SOH07_002": {
+"speaker": "NOVA",
+"text": "From the inside. Yes. That's worse than the other way.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"SOH07_003": {
+"speaker": "CASTELLAN HUGO ASH",
+"text": "I have six guards and none will go down. Will you?",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"SOH07_004": {
+"speaker": "NOVA",
+"text": "The king's guard, or the shape of them. Armour with nothing in it, stamped from memory.",
+"dur": 4.97,
+"variants": [
+""
+]
+},
+"SOH07_005": {
+"speaker": "NOVA",
+"text": "The bones are quiet again. The Fracture wrote the guard back, but it forgot to tell them to stay dead.",
+"dur": 5.85,
+"variants": [
+""
+]
+},
+"SOH07_006": {
+"speaker": "CASTELLAN HUGO ASH",
+"text": "I'll have masons brick it up again tomorrow, with a better mortar. And a note, in case anyone is tempted.",
+"dur": 6.49,
+"variants": [
+""
+]
+},
+"SOH08_001": {
+"speaker": "WIDOW MARGERY BELL",
+"text": "Thirty years of pennies, in a knitted purse, gone in the time it took to squeeze a melon. And this in its place. 'I'm sorry. I'll bring it back.'",
+"dur": 8.09,
+"variants": [
+""
+]
+},
+"SOH08_002": {
+"speaker": "NOVA",
+"text": "Apologetic thieves are rare. Probably a child, or someone desperate.",
+"dur": 4.7,
+"variants": [
+""
+]
+},
+"SOH08_003": {
+"speaker": "WIDOW MARGERY BELL",
+"text": "I don't want him hanged. I want to know why.",
+"dur": 2.39,
+"variants": [
+""
+]
+},
+"SOH08_004": {
+"speaker": "NOVA",
+"text": "The note's wax is the clock-winder's. The tower.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"SOH08_005": {
+"speaker": "NOVA",
+"text": "He's on the top landing, with a feverish child and a purse he hasn't opened. He's been crying.",
+"dur": 5.72,
+"variants": [
+""
+]
+},
+"SOH08_006": {
+"speaker": "WIDOW MARGERY BELL",
+"text": "A sick little girl. Oh, the fool. I'll bring her broth and keep my pennies. Some things are worth more than thirty years.",
+"dur": 6.81,
+"variants": [
+""
+]
+},
+"SOH09_001": {
+"speaker": "REEVE ALDRIC THORNE",
+"text": "Bramblecote has fed Harrow apples for three hundred years. Now the trees are grey, and I say Ashford's poisoning our water.",
+"dur": 7.58,
+"variants": [
+""
+]
+},
+"SOH09_002": {
+"speaker": "NOVA",
+"text": "It isn't Ashford. Something under the ground is feeding on the roots.",
+"dur": 3.97,
+"variants": [
+""
+]
+},
+"SOH09_003": {
+"speaker": "REEVE ALDRIC THORNE",
+"text": "If not Ashford, then what? Find it before the harvest.",
+"dur": 3.78,
+"variants": [
+""
+]
+},
+"SOH09_004": {
+"speaker": "NOVA",
+"text": "Fracture burrowers. They tunnel along the root lines and drink the trees dry.",
+"dur": 4.63,
+"variants": [
+""
+]
+},
+"SOH09_005": {
+"speaker": "NOVA",
+"text": "That's the nest burnt out. The trees might come back.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"SOH09_006": {
+"speaker": "REEVE ALDRIC THORNE",
+"text": "Not Ashford. I owe them a barrel of cider and an apology, and it'll be hard to find the words for both.",
+"dur": 6.19,
+"variants": [
+""
+]
+},
+"SOH10_001": {
+"speaker": "WARDEN GRACE PELLOW",
+"text": "We were lowering old Tom Hargreave, and the grave answered. Knocking, from underneath, steady as a heartbeat.",
+"dur": 6.23,
+"variants": [
+""
+]
+},
+"SOH10_002": {
+"speaker": "NOVA",
+"text": "Not a body. A Fracture echo in the earth, mimicking what it heard.",
+"dur": 4.01,
+"variants": [
+""
+]
+},
+"SOH10_003": {
+"speaker": "WARDEN GRACE PELLOW",
+"text": "Don't dig. Put it to rest the way it wants.",
+"dur": 2.42,
+"variants": [
+""
+]
+},
+"SOH10_004": {
+"speaker": "NOVA",
+"text": "The echo answers the mourners. Keep them calm and give it nothing to copy.",
+"dur": 4.55,
+"variants": [
+""
+]
+},
+"SOH10_005": {
+"speaker": "NOVA",
+"text": "The knocking slows. It's fading into the ground, like a tired child.",
+"dur": 4.27,
+"variants": [
+""
+]
+},
+"SOH10_006": {
+"speaker": "WARDEN GRACE PELLOW",
+"text": "Lowered proper at last. He'd have laughed at the fuss. Thank you for keeping it quiet.",
+"dur": 4.98,
+"variants": [
+""
+]
+},
+"SVD01_001": {
+"speaker": "ROPEWRIGHT ELSPETH NAIRN",
+"text": "I replace a span a week. This month I've replaced nine. Something is cutting them, or something is eating them.",
+"dur": 6.47,
+"variants": [
+""
+]
+},
+"SVD01_002": {
+"speaker": "NOVA",
+"text": "Clean cuts and ragged chews. Two different culprits.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"SVD01_003": {
+"speaker": "ROPEWRIGHT ELSPETH NAIRN",
+"text": "Deal with the eaters. The cutters I'll handle with a sharp word.",
+"dur": 3.7,
+"variants": [
+""
+]
+},
+"SVD01_004": {
+"speaker": "NOVA",
+"text": "Ropeworms, long and pale, the width of your wrist. They love tarred hemp.",
+"dur": 4.31,
+"variants": [
+""
+]
+},
+"SVD01_005": {
+"speaker": "NOVA",
+"text": "The spans are clean. Tell her to switch to wire.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"SVD01_006": {
+"speaker": "ROPEWRIGHT ELSPETH NAIRN",
+"text": "Wire, woven with hemp so it keeps its charm. Clever. You'd make a passable ropewright yourself.",
+"dur": 5.74,
+"variants": [
+""
+]
+},
+"SVD02_001": {
+"speaker": "LUMINIST ORSOLA BELL",
+"text": "The falls have glowed blue every night since before the village. Three nights ago it stopped. The children won't sleep.",
+"dur": 6.58,
+"variants": [
+""
+]
+},
+"SVD02_002": {
+"speaker": "NOVA",
+"text": "The glow is living algae. Something upstream poisoned it, or starved it.",
+"dur": 4.46,
+"variants": [
+""
+]
+},
+"SVD02_003": {
+"speaker": "LUMINIST ORSOLA BELL",
+"text": "Follow the water up. Whatever's wrong is at the top.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"SVD02_004": {
+"speaker": "NOVA",
+"text": "The water runs clear and dead. Not a glimmer in it.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"SVD02_005": {
+"speaker": "NOVA",
+"text": "A Fracture shard lodged in the spring, leaching something bitter. Pull it free.",
+"dur": 4.68,
+"variants": [
+""
+]
+},
+"SVD02_006": {
+"speaker": "LUMINIST ORSOLA BELL",
+"text": "It's coming back. A glimmer in the spray. Oh, listen to the children cheering.",
+"dur": 4.57,
+"variants": [
+""
+]
+},
+"SVD03_001": {
+"speaker": "DIVER NAOMI FLINT",
+"text": "A hundred years of undisturbed oysters and a tide that only opens the mouth for an hour a day. Half of it is mine and half is yours, if you'll keep the door.",
+"dur": 8.99,
+"variants": [
+""
+]
+},
+"SVD03_002": {
+"speaker": "NOVA",
+"text": "An hour. Guard the cave mouth, and don't let anything in behind her.",
+"dur": 4.16,
+"variants": [
+""
+]
+},
+"SVD03_003": {
+"speaker": "DIVER NAOMI FLINT",
+"text": "I'm going in. Shout when the water turns.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"SVD03_004": {
+"speaker": "NOVA",
+"text": "Creatures drawn by her splashing. Keep them off the entrance.",
+"dur": 3.69,
+"variants": [
+""
+]
+},
+"SVD03_005": {
+"speaker": "NOVA",
+"text": "Tide's turning. She's coming out with a full net.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"SVD03_006": {
+"speaker": "DIVER NAOMI FLINT",
+"text": "A full half, as promised. I'll keep the best one for my daughter. You keep the rest and a friend in the village.",
+"dur": 6.04,
+"variants": [
+""
+]
+},
+"SVD04_001": {
+"speaker": "OLD MOSS HARKER",
+"text": "I've pinned a letter to the bark every spring for forty years. This morning there was one pinned back. In my own handwriting.",
+"dur": 7.02,
+"variants": [
+""
+]
+},
+"SVD04_002": {
+"speaker": "NOVA",
+"text": "The Fracture copies what it's shown. The Tree has been collecting his letters.",
+"dur": 4.44,
+"variants": [
+""
+]
+},
+"SVD04_003": {
+"speaker": "OLD MOSS HARKER",
+"text": "I want to know what it wrote. But I'm afraid it'll be what I'd have said.",
+"dur": 4.23,
+"variants": [
+""
+]
+},
+"SVD04_004": {
+"speaker": "NOVA",
+"text": "A hollow in the trunk, stuffed with paper. Every letter he's ever written, alive and quietly rearranged.",
+"dur": 6.49,
+"variants": [
+""
+]
+},
+"SVD04_005": {
+"speaker": "NOVA",
+"text": "The reply's simple. 'I am listening.' That's all it says.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"SVD04_006": {
+"speaker": "OLD MOSS HARKER",
+"text": "'I am listening.' Well. That's more than most folk manage. I'll write again in spring, and say more.",
+"dur": 5.83,
+"variants": [
+""
+]
+},
+"SVD05_001": {
+"speaker": "MOOTMASTER JOLYON FARR",
+"text": "Tonight's the feast, two hundred guests, and the cellars are full of growling. Not rats.",
+"dur": 5.34,
+"variants": [
+""
+]
+},
+"SVD05_002": {
+"speaker": "NOVA",
+"text": "Cellar hounds. They nest under old stone and come up when the floors are warm.",
+"dur": 4.48,
+"variants": [
+""
+]
+},
+"SVD05_003": {
+"speaker": "MOOTMASTER JOLYON FARR",
+"text": "I'd rather not ruin the evening by getting eaten.",
+"dur": 2.74,
+"variants": [
+""
+]
+},
+"SVD05_004": {
+"speaker": "NOVA",
+"text": "Six, maybe seven. Don't make it loud; the guests are arriving.",
+"dur": 4.08,
+"variants": [
+""
+]
+},
+"SVD05_005": {
+"speaker": "NOVA",
+"text": "Cellar's clear. The feast can go ahead.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"SVD05_006": {
+"speaker": "MOOTMASTER JOLYON FARR",
+"text": "Two hundred guests, and not one of them the wiser. You'll sit at my table. I insist.",
+"dur": 5.23,
+"variants": [
+""
+]
+},
+"SVD06_001": {
+"speaker": "QUARTERMASTER DELIA MARSH",
+"text": "Antibiotics, bandages, and the good coffee. In that order. The depot at the port has it, but the forest road's cut.",
+"dur": 6.92,
+"variants": [
+""
+]
+},
+"SVD06_002": {
+"speaker": "NOVA",
+"text": "Cut by what? She'll tell you on the way.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"SVD06_003": {
+"speaker": "QUARTERMASTER DELIA MARSH",
+"text": "Drive it yourself. I can't spare an escort.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"SVD06_004": {
+"speaker": "NOVA",
+"text": "The road's clear for now. The ambush site is the second bridge.",
+"dur": 3.84,
+"variants": [
+""
+]
+},
+"SVD06_005": {
+"speaker": "NOVA",
+"text": "You made it through. The crates are intact.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"SVD06_006": {
+"speaker": "QUARTERMASTER DELIA MARSH",
+"text": "Antibiotics and coffee. You may be my favourite person in the forest, operator.",
+"dur": 4.91,
+"variants": [
+""
+]
+},
+"SVD07_001": {
+"speaker": "ARCHAEOLOGIST PIERS DELANEY",
+"text": "The ruins were a temple of some kind. Every night the walls rearrange themselves, a little. My survey is wrong by morning.",
+"dur": 7.81,
+"variants": [
+""
+]
+},
+"SVD07_002": {
+"speaker": "NOVA",
+"text": "The Fracture is redesigning the building. Badly.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"SVD07_003": {
+"speaker": "ARCHAEOLOGIST PIERS DELANEY",
+"text": "Get a reading from the inner sanctum before it shuts itself.",
+"dur": 3.38,
+"variants": [
+""
+]
+},
+"SVD07_004": {
+"speaker": "NOVA",
+"text": "An old sensor array under the altar. It still works. Jack in.",
+"dur": 4.04,
+"variants": [
+""
+]
+},
+"SVD07_005": {
+"speaker": "NOVA",
+"text": "Done. The reading shows the temple was built to keep something shut. The Fracture is undoing it.",
+"dur": 5.44,
+"variants": [
+""
+]
+},
+"SVD07_006": {
+"speaker": "ARCHAEOLOGIST PIERS DELANEY",
+"text": "A ward, not a temple. Something was kept here, and now the ward is coming apart. I'd better write this up before I lose my nerve.",
+"dur": 8.13,
+"variants": [
+""
+]
+},
+"SVD08_001": {
+"speaker": "BEEKEEPER LUCINDA FROST",
+"text": "A hundred hives and not one bee. They left in the night, all together. Bees don't do that.",
+"dur": 5.68,
+"variants": [
+""
+]
+},
+"SVD08_002": {
+"speaker": "NOVA",
+"text": "They were driven out. Something in the grove is scaring them.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"SVD08_003": {
+"speaker": "BEEKEEPER LUCINDA FROST",
+"text": "Find what frightened them. Then I'll call them home.",
+"dur": 3.63,
+"variants": [
+""
+]
+},
+"SVD08_004": {
+"speaker": "NOVA",
+"text": "A line of dead blossoms. Something is souring the pollen.",
+"dur": 3.72,
+"variants": [
+""
+]
+},
+"SVD08_005": {
+"speaker": "NOVA",
+"text": "A sickly, glowing fungus on the oldest oaks. It's the source. Burn it out.",
+"dur": 4.8,
+"variants": [
+""
+]
+},
+"SVD08_006": {
+"speaker": "BEEKEEPER LUCINDA FROST",
+"text": "Listen. That's them, coming back. The whole hum, rising. Thank you. I'll send a pot of honey to the outpost in your name.",
+"dur": 7.11,
+"variants": [
+""
+]
+},
+"SVD09_001": {
+"speaker": "CONTROLLER NIALL STRAND",
+"text": "Six planes circling and the fog's thick as wool. The radar sees shapes in it that aren't aircraft.",
+"dur": 5.4,
+"variants": [
+""
+]
+},
+"SVD09_002": {
+"speaker": "NOVA",
+"text": "Fracture mist. It wears memories like coats. The shapes are old pilots, flying old routes.",
+"dur": 6.15,
+"variants": [
+""
+]
+},
+"SVD09_003": {
+"speaker": "CONTROLLER NIALL STRAND",
+"text": "I need the runway clear and the beacons lit. Please.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"SVD09_004": {
+"speaker": "NOVA",
+"text": "The shapes are drifting toward the runway lights. They want to land.",
+"dur": 3.63,
+"variants": [
+""
+]
+},
+"SVD09_005": {
+"speaker": "NOVA",
+"text": "It's thinning. The last of them vanished over the trees. They seem at peace.",
+"dur": 4.27,
+"variants": [
+""
+]
+},
+"SVD09_006": {
+"speaker": "CONTROLLER NIALL STRAND",
+"text": "Six planes down safe. And one more, a ghost, that thanked me over the radio. I'll log it. I think I'll log it.",
+"dur": 5.7,
+"variants": [
+""
+]
+},
+"SVD10_001": {
+"speaker": "HARBOURMASTER LENA OKONKWO",
+"text": "Timber doesn't hum. Three crates did, last night, and the manifest says oak.",
+"dur": 4.66,
+"variants": [
+""
+]
+},
+"SVD10_002": {
+"speaker": "NOVA",
+"text": "Raw shards. Unregulated, and dangerous to ship.",
+"dur": 3.5,
+"variants": [
+""
+]
+},
+"SVD10_003": {
+"speaker": "HARBOURMASTER LENA OKONKWO",
+"text": "The crates are in a warehouse by the quay. Guarded. Take them quietly.",
+"dur": 4.27,
+"variants": [
+""
+]
+},
+"SVD10_004": {
+"speaker": "NOVA",
+"text": "Seven guards, all armed, all paid not to ask questions.",
+"dur": 4.01,
+"variants": [
+""
+]
+},
+"SVD10_005": {
+"speaker": "NOVA",
+"text": "The crates are sealed. The manifest's signature is a familiar hand: a shipping agent in the town.",
+"dur": 5.96,
+"variants": [
+""
+]
+},
+"SVD10_006": {
+"speaker": "HARBOURMASTER LENA OKONKWO",
+"text": "The agent's signed his own warrant. I'll see the shards safely stored. The port stays honest, one inspection at a time.",
+"dur": 7.28,
+"variants": [
+""
+]
+},
+"SSW01_001": {
+"speaker": "FERRYMAN ABEL DRUMM",
+"text": "Every fare this week's been paid in green, slimy old coin. Fine by me, silver's silver. But the payers never step off the other side.",
+"dur": 8.39,
+"variants": [
+""
+]
+},
+"SSW01_002": {
+"speaker": "NOVA",
+"text": "The passengers aren't arriving. They're being taken somewhere between the banks.",
+"dur": 4.36,
+"variants": [
+""
+]
+},
+"SSW01_003": {
+"speaker": "FERRYMAN ABEL DRUMM",
+"text": "Ride the evening crossing with me. I'd like a witness.",
+"dur": 3.53,
+"variants": [
+""
+]
+},
+"SSW01_004": {
+"speaker": "NOVA",
+"text": "Bubbles. Something large keeps pace with the hull, just under the surface.",
+"dur": 4.36,
+"variants": [
+""
+]
+},
+"SSW01_005": {
+"speaker": "NOVA",
+"text": "It let go. Whatever it was, it's full, and it isn't coming back tonight.",
+"dur": 4.21,
+"variants": [
+""
+]
+},
+"SSW01_006": {
+"speaker": "FERRYMAN ABEL DRUMM",
+"text": "A river-thing with a coin habit. Well, everybody's got a vice. I'll not charge you, and I'll not ask what you did to it.",
+"dur": 6.77,
+"variants": [
+""
+]
+},
+"SSW02_001": {
+"speaker": "TOWNWARDEN PRUDENCE CREEK",
+"text": "A plank a night, gone under. The tide's the same as ever. Something is pulling from below.",
+"dur": 5.3,
+"variants": [
+""
+]
+},
+"SSW02_002": {
+"speaker": "NOVA",
+"text": "Hooked roots, threaded through the piles. They're pulling the town down, slowly.",
+"dur": 4.4,
+"variants": [
+""
+]
+},
+"SSW02_003": {
+"speaker": "TOWNWARDEN PRUDENCE CREEK",
+"text": "Cut them out from the piles. I'll keep the folk off the walks.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"SSW02_004": {
+"speaker": "NOVA",
+"text": "Living roots with a thousand small teeth. Fire works. So does a blade.",
+"dur": 4.59,
+"variants": [
+""
+]
+},
+"SSW02_005": {
+"speaker": "NOVA",
+"text": "The piles are clean. They'll hold.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"SSW02_006": {
+"speaker": "TOWNWARDEN PRUDENCE CREEK",
+"text": "Solid underfoot again. I'll have the carpenters out tomorrow. You've saved a whole town from wet feet.",
+"dur": 6.02,
+"variants": [
+""
+]
+},
+"SSW03_001": {
+"speaker": "PRIESTESS SABINE VARGA",
+"text": "The temple repeats everything said within. Lately it repeats things no one has said. Words I don't know. A child's name.",
+"dur": 6.96,
+"variants": [
+""
+]
+},
+"SSW03_002": {
+"speaker": "NOVA",
+"text": "The temple's picking up an older speech. Something drowned there and is trying to talk.",
+"dur": 4.68,
+"variants": [
+""
+]
+},
+"SSW03_003": {
+"speaker": "PRIESTESS SABINE VARGA",
+"text": "Go inside and listen. I can't. I'm afraid I'd know the name.",
+"dur": 4.04,
+"variants": [
+""
+]
+},
+"SSW03_004": {
+"speaker": "NOVA",
+"text": "Quiet now. Wait. The water's speaking.",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"SSW03_005": {
+"speaker": "NOVA",
+"text": "'Mama.' That's all it says. A child, drowned, calling a mother who never came.",
+"dur": 4.68,
+"variants": [
+""
+]
+},
+"SSW03_006": {
+"speaker": "PRIESTESS SABINE VARGA",
+"text": "I know that voice. My sister's child, lost in the flood. I'll sit with her tonight, and say her name aloud until the walls have learned it.",
+"dur": 7.9,
+"variants": [
+""
+]
+},
+"SSW04_001": {
+"speaker": "HUBMASTER DEKKER SLOANE",
+"text": "Someone cut the marker buoys and greased the props of the favourites. The race is in an hour and I'm short of honest racers.",
+"dur": 6.64,
+"variants": [
+""
+]
+},
+"SSW04_002": {
+"speaker": "NOVA",
+"text": "You're an honest racer, apparently. Congratulations.",
+"dur": 3.63,
+"variants": [
+""
+]
+},
+"SSW04_003": {
+"speaker": "HUBMASTER DEKKER SLOANE",
+"text": "Run the course. Win it, and the crooks lose their bets.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"SSW04_004": {
+"speaker": "NOVA",
+"text": "Fast, and don't clip the reeds. They're thicker than they look.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"SSW04_005": {
+"speaker": "NOVA",
+"text": "First across the line. The crowd is losing its mind.",
+"dur": 3.54,
+"variants": [
+""
+]
+},
+"SSW04_006": {
+"speaker": "HUBMASTER DEKKER SLOANE",
+"text": "First place, and the crooked bookies will be paying me, not you. Here's the purse. Don't spend it all on fuel.",
+"dur": 5.59,
+"variants": [
+""
+]
+},
+"SSW05_001": {
+"speaker": "DEALER OSWIN PERCH",
+"text": "I sold a brass compass last week. It came back on its own this morning, ticking. Third time. I'm beginning to think it wants to be here.",
+"dur": 8.69,
+"variants": [
+""
+]
+},
+"SSW05_002": {
+"speaker": "NOVA",
+"text": "An object tied to a place. It keeps returning to whatever it was buried with.",
+"dur": 4.68,
+"variants": [
+""
+]
+},
+"SSW05_003": {
+"speaker": "DEALER OSWIN PERCH",
+"text": "Find where it came from. Put it back. Please.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"SSW05_004": {
+"speaker": "NOVA",
+"text": "The needle points at a sunk skiff half a mile out. It's leading you there.",
+"dur": 4.06,
+"variants": [
+""
+]
+},
+"SSW05_005": {
+"speaker": "NOVA",
+"text": "A grave. A sailor, with an empty hand, waiting for his compass.",
+"dur": 4.04,
+"variants": [
+""
+]
+},
+"SSW05_006": {
+"speaker": "DEALER OSWIN PERCH",
+"text": "Not returned, then, but delivered. Good. I'll mark the chest 'not for sale' and sleep properly for once.",
+"dur": 6.55,
+"variants": [
+""
+]
+},
+"SSW06_001": {
+"speaker": "GUIDE MARISOL TEAGUE",
+"text": "A family of four, forty hours ago. The maze moves but it never held anyone this long. I've walked every channel and found nothing.",
+"dur": 7.75,
+"variants": [
+""
+]
+},
+"SSW06_002": {
+"speaker": "NOVA",
+"text": "It's not the maze. It's a Fracture fold. They're here but a step to the side.",
+"dur": 4.5,
+"variants": [
+""
+]
+},
+"SSW06_003": {
+"speaker": "GUIDE MARISOL TEAGUE",
+"text": "Find them. Please. The youngest is six.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"SSW06_004": {
+"speaker": "NOVA",
+"text": "The air ripples there, between two trunks. Step through carefully. Together.",
+"dur": 4.44,
+"variants": [
+""
+]
+},
+"SSW06_005": {
+"speaker": "NOVA",
+"text": "Four people, frightened and hungry but whole. They've been walking in a circle for two days.",
+"dur": 5.17,
+"variants": [
+""
+]
+},
+"SSW06_006": {
+"speaker": "GUIDE MARISOL TEAGUE",
+"text": "All four, alive. I'll never take a tour through the heart again. Thank you. The little one wants to say thanks herself.",
+"dur": 6.53,
+"variants": [
+""
+]
+},
+"SSW07_001": {
+"speaker": "SURVEYOR IMOGEN CALDER",
+"text": "The flood is due in a day. Everything below the causeway goes under for a season. I'd like it mapped first. I'd like to be alive afterwards.",
+"dur": 8.65,
+"variants": [
+""
+]
+},
+"SSW07_002": {
+"speaker": "NOVA",
+"text": "Reasonable ambitions. I'll watch your back.",
+"dur": 2.73,
+"variants": [
+""
+]
+},
+"SSW07_003": {
+"speaker": "SURVEYOR IMOGEN CALDER",
+"text": "Stay close. I'll call the marks, you keep the teeth off me.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"SSW07_004": {
+"speaker": "NOVA",
+"text": "Things in the water, drawn by the tripod's tapping.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"SSW07_005": {
+"speaker": "NOVA",
+"text": "That's all eight markers. She's got her map.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"SSW07_006": {
+"speaker": "SURVEYOR IMOGEN CALDER",
+"text": "A complete chart, and the water's already rising. You'll be named in the margin. Small print, but permanent.",
+"dur": 6.49,
+"variants": [
+""
+]
+},
+"SSW08_001": {
+"speaker": "PORTMASTER AGATHA BROOM",
+"text": "Nine boats this month, and not a crate on any manifest. They land at night at the old jetty and the carters never come back for a second load.",
+"dur": 8.09,
+"variants": [
+""
+]
+},
+"SSW08_002": {
+"speaker": "NOVA",
+"text": "The cargo's Fracture-active. Lit, warm, humming.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"SSW08_003": {
+"speaker": "PORTMASTER AGATHA BROOM",
+"text": "Catch them at the jetty. I want the lot.",
+"dur": 2.27,
+"variants": [
+""
+]
+},
+"SSW08_004": {
+"speaker": "NOVA",
+"text": "Seven of them, armed and nervous.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"SSW08_005": {
+"speaker": "NOVA",
+"text": "The crates are sealed shards, the raw kind. Whoever buys them has a use for a lot of power.",
+"dur": 5.64,
+"variants": [
+""
+]
+},
+"SSW08_006": {
+"speaker": "PORTMASTER AGATHA BROOM",
+"text": "Confiscated and catalogued. Nine boats' worth of trouble, off my quay. You've my gratitude and a standing invitation to the customs dinner.",
+"dur": 8.79,
+"variants": [
+""
+]
+},
+"SSW09_001": {
+"speaker": "RANGER CORMAC BLYTHE",
+"text": "My patrol boat went into the sink with two of my crew. It didn't sink. It went sideways. The radio still works, barely.",
+"dur": 7.22,
+"variants": [
+""
+]
+},
+"SSW09_002": {
+"speaker": "NOVA",
+"text": "The Sink folds space. They're alive. Somewhere.",
+"dur": 3.05,
+"variants": [
+""
+]
+},
+"SSW09_003": {
+"speaker": "RANGER CORMAC BLYTHE",
+"text": "Can you get them out?",
+"dur": 1.52,
+"variants": [
+""
+]
+},
+"SSW09_004": {
+"speaker": "NOVA",
+"text": "Tune the set to the fold. It's a faint carrier, but it's theirs.",
+"dur": 3.72,
+"variants": [
+""
+]
+},
+"SSW09_005": {
+"speaker": "NOVA",
+"text": "Got them. They're coming back through, bow first.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"SSW09_006": {
+"speaker": "RANGER CORMAC BLYTHE",
+"text": "Both of them, wet and angry and alive. Fix the radio, they said. They'll be telling that one for years.",
+"dur": 6.28,
+"variants": [
+""
+]
+},
+"SSW10_001": {
+"speaker": "MECHANIC ROSALIE DUNN",
+"text": "A cargo plane, nose-down in the reeds. Good engines, if I can get at them before the scavengers do.",
+"dur": 6.41,
+"variants": [
+""
+]
+},
+"SSW10_002": {
+"speaker": "NOVA",
+"text": "And before the things that live in the reeds get curious.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"SSW10_003": {
+"speaker": "MECHANIC ROSALIE DUNN",
+"text": "I'll work. You keep the reeds clear.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"SSW10_004": {
+"speaker": "NOVA",
+"text": "Movement in the water on all sides. She needs another quarter hour.",
+"dur": 4.18,
+"variants": [
+""
+]
+},
+"SSW10_005": {
+"speaker": "NOVA",
+"text": "Both engines out and on the sled.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"SSW10_006": {
+"speaker": "MECHANIC ROSALIE DUNN",
+"text": "Two good engines and a fuselage for scrap. I'll run the hangar lights on them for a month. Swing by and take your pick of the spares.",
+"dur": 7.71,
+"variants": [
+""
+]
+},
+"SCB01_001": {
+"speaker": "SCAVENGER TEMPEST RUIZ",
+"text": "Clear crystal's worth a fortune this season. Cracked, it's worth nothing and the edges take your hands off. I need six clean blocks, and a second pair of eyes.",
+"dur": 9.35,
+"variants": [
+""
+]
+},
+"SCB01_002": {
+"speaker": "NOVA",
+"text": "Clean glass, in a field that shatters underfoot. Step lightly.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"SCB01_003": {
+"speaker": "SCAVENGER TEMPEST RUIZ",
+"text": "The winds turn at dusk. Be quick.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"SCB01_004": {
+"speaker": "NOVA",
+"text": "The seam's ahead. The ground rings like a bell under your boots.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"SCB01_005": {
+"speaker": "NOVA",
+"text": "Six blocks, flawless. Carry them carefully.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"SCB01_006": {
+"speaker": "SCAVENGER TEMPEST RUIZ",
+"text": "Flawless. Not a fleck. Half the price is yours, and I'll bring you in on the next run if you'll have me.",
+"dur": 5.21,
+"variants": [
+""
+]
+},
+"SCB02_001": {
+"speaker": "PRISMWARDEN HALVARD CROSS",
+"text": "The Prism has always split sunlight into seven colours. This morning I counted eight. The eighth one I can't name, and it makes my teeth ache.",
+"dur": 7.83,
+"variants": [
+""
+]
+},
+"SCB02_002": {
+"speaker": "NOVA",
+"text": "A colour that isn't in the spectrum. That shouldn't exist, and it's casting shadows.",
+"dur": 4.76,
+"variants": [
+""
+]
+},
+"SCB02_003": {
+"speaker": "PRISMWARDEN HALVARD CROSS",
+"text": "Whatever's making it is behind the crystal. Please look.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"SCB02_004": {
+"speaker": "NOVA",
+"text": "Light-feeders. They bend the beams to make the new colour, and they're multiplying.",
+"dur": 4.76,
+"variants": [
+""
+]
+},
+"SCB02_005": {
+"speaker": "NOVA",
+"text": "The eighth colour's fading. The Prism is back to seven.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"SCB02_006": {
+"speaker": "PRISMWARDEN HALVARD CROSS",
+"text": "Seven. I counted twice. It's a relief, and a little disappointing. I'd like to have named the eighth.",
+"dur": 4.98,
+"variants": [
+""
+]
+},
+"SCB03_001": {
+"speaker": "FOREMAN BRANWELL DAY",
+"text": "Eleven men behind a fallen seam, a hundred metres down. They have air for six hours, and the tunnel won't take another blast.",
+"dur": 7.34,
+"variants": [
+""
+]
+},
+"SCB03_002": {
+"speaker": "NOVA",
+"text": "The crystals are singing. Any loud noise brings down more. We go in quietly.",
+"dur": 4.93,
+"variants": [
+""
+]
+},
+"SCB03_003": {
+"speaker": "FOREMAN BRANWELL DAY",
+"text": "Reach them by the old ventilation shaft. It's narrow, and it's not empty.",
+"dur": 4.93,
+"variants": [
+""
+]
+},
+"SCB03_004": {
+"speaker": "NOVA",
+"text": "Crystal-skinned crawlers. They nest where the stone is warm.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"SCB03_005": {
+"speaker": "NOVA",
+"text": "The shaft's clear. Eleven lamps, ahead. They're waving.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"SCB03_006": {
+"speaker": "FOREMAN BRANWELL DAY",
+"text": "Eleven men, every one of them. My hands are shaking. I'll say it again later, when I can hold a cup: thank you.",
+"dur": 6.51,
+"variants": [
+""
+]
+},
+"SCB04_001": {
+"speaker": "MUSICIAN CALLIOPE REED",
+"text": "The canyons sing back in chords, if you hit the right note. I want to record it. The best spot is three bends in, where the bandits gather.",
+"dur": 7.43,
+"variants": [
+""
+]
+},
+"SCB04_002": {
+"speaker": "NOVA",
+"text": "She'll need a guard, and a quiet moment.",
+"dur": 2.44,
+"variants": [
+""
+]
+},
+"SCB04_003": {
+"speaker": "MUSICIAN CALLIOPE REED",
+"text": "Just hold them off for one song. Four minutes. I promise to make them worth it.",
+"dur": 4.44,
+"variants": [
+""
+]
+},
+"SCB04_004": {
+"speaker": "NOVA",
+"text": "The bandits are coming in waves. She's singing. Don't stop her.",
+"dur": 3.86,
+"variants": [
+""
+]
+},
+"SCB04_005": {
+"speaker": "NOVA",
+"text": "Take's done. It's the strangest, most beautiful chord I've ever heard.",
+"dur": 4.18,
+"variants": [
+""
+]
+},
+"SCB04_006": {
+"speaker": "MUSICIAN CALLIOPE REED",
+"text": "One take, perfect. I'll play it at the next festival and say it was written by the canyon and a stranger.",
+"dur": 5.89,
+"variants": [
+""
+]
+},
+"SCB05_001": {
+"speaker": "NOMAD TESS AMBER",
+"text": "A city on the horizon, domes and towers, in the same place every noon. Four caravans followed it last month. Two turned up. Half of each.",
+"dur": 8.2,
+"variants": [
+""
+]
+},
+"SCB05_002": {
+"speaker": "NOVA",
+"text": "The valley bends the light into bait. Something is feeding on the travellers who follow it.",
+"dur": 5.06,
+"variants": [
+""
+]
+},
+"SCB05_003": {
+"speaker": "NOMAD TESS AMBER",
+"text": "Find the thing at the centre of the mirage. Not the city. The hunger.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"SCB05_004": {
+"speaker": "NOVA",
+"text": "The heat shimmer bends toward one spot. A crater, glittering.",
+"dur": 3.86,
+"variants": [
+""
+]
+},
+"SCB05_005": {
+"speaker": "NOVA",
+"text": "Crystal lure-beast, half-buried. It sings the mirage up. Kill the lure and the city goes with it.",
+"dur": 5.98,
+"variants": [
+""
+]
+},
+"SCB05_006": {
+"speaker": "NOMAD TESS AMBER",
+"text": "No more city. Just heat and honest sand. The next caravans will pass by, and none of them will know what you saved them from.",
+"dur": 7.11,
+"variants": [
+""
+]
+},
+"SCB06_001": {
+"speaker": "ENGINEER ODALYS MERCER",
+"text": "The Spire's lens is a quarter-degree off, enough to throw the beam into the dunes. Ships and convoys use it. I need it re-aligned by hand from the top.",
+"dur": 9.5,
+"variants": [
+""
+]
+},
+"SCB06_002": {
+"speaker": "NOVA",
+"text": "A climb, and a hack at the top.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"SCB06_003": {
+"speaker": "ENGINEER ODALYS MERCER",
+"text": "I'll hold the base. You go up.",
+"dur": 2.27,
+"variants": [
+""
+]
+},
+"SCB06_004": {
+"speaker": "NOVA",
+"text": "The control panel is frost-burned. Nudge the alignment in small steps.",
+"dur": 4.63,
+"variants": [
+""
+]
+},
+"SCB06_005": {
+"speaker": "NOVA",
+"text": "Locked true. The beam is steady, and lovely.",
+"dur": 2.73,
+"variants": [
+""
+]
+},
+"SCB06_006": {
+"speaker": "ENGINEER ODALYS MERCER",
+"text": "I can see it from here, a clean white line on the horizon. Convoys will sleep easy. Thanks for the climb.",
+"dur": 6.73,
+"variants": [
+""
+]
+},
+"SCB07_001": {
+"speaker": "PROFESSOR ULRIKA SANDE",
+"text": "Six graduate students at the lip of the Rifts. Their generator hums, their radio's silent, and I can see their lamps. They haven't moved in two days.",
+"dur": 8.33,
+"variants": [
+""
+]
+},
+"SCB07_002": {
+"speaker": "NOVA",
+"text": "Caught in a stillness. The rifts stop time in places. Go gently.",
+"dur": 4.21,
+"variants": [
+""
+]
+},
+"SCB07_003": {
+"speaker": "PROFESSOR ULRIKA SANDE",
+"text": "I can't go. I've a weak heart. Bring them home, please.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"SCB07_004": {
+"speaker": "NOVA",
+"text": "There they are. Six of them, mid-step. The air around them's thick as syrup.",
+"dur": 4.31,
+"variants": [
+""
+]
+},
+"SCB07_005": {
+"speaker": "NOVA",
+"text": "They're moving again the moment you cross the line. Bewildered, and unhurt.",
+"dur": 4.36,
+"variants": [
+""
+]
+},
+"SCB07_006": {
+"speaker": "PROFESSOR ULRIKA SANDE",
+"text": "All six. They say they only blinked. The rest of the grant can wait; I'm taking them home for hot soup.",
+"dur": 5.85,
+"variants": [
+""
+]
+},
+"SCB08_001": {
+"speaker": "HARBOURER JONAH MAC",
+"text": "Twelve men with guns on my jetty. The boats can't land, the scavengers can't eat. I'm a harbourer, not a soldier.",
+"dur": 6.47,
+"variants": [
+""
+]
+},
+"SCB08_002": {
+"speaker": "NOVA",
+"text": "Twelve is a lot, but most of them are hired cheap. Break the leaders and the rest will scatter.",
+"dur": 5.64,
+"variants": [
+""
+]
+},
+"SCB08_003": {
+"speaker": "HARBOURER JONAH MAC",
+"text": "Please, before the next tide. I've a hundred mouths waiting.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"SCB08_004": {
+"speaker": "NOVA",
+"text": "Eight on the planks and the rest on the boats. Clean and quick.",
+"dur": 3.63,
+"variants": [
+""
+]
+},
+"SCB08_005": {
+"speaker": "NOVA",
+"text": "The pirate flag's down. The jetty is yours again.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"SCB08_006": {
+"speaker": "HARBOURER JONAH MAC",
+"text": "First boat's already in. Fish for the whole of Scavenger's Rest tonight. You'll get the first plate, operator.",
+"dur": 5.83,
+"variants": [
+""
+]
+},
+"SCB09_001": {
+"speaker": "HERMIT LAZARUS QUILL",
+"text": "There's a crystal in the eighth gallery the size of a house, and it breathes. Slowly. I've counted the breaths for twenty years.",
+"dur": 7.19,
+"variants": [
+""
+]
+},
+"SCB09_002": {
+"speaker": "NOVA",
+"text": "Twenty years of watching a rock. He's either mad or the only sane man in the Badlands.",
+"dur": 5.32,
+"variants": [
+""
+]
+},
+"SCB09_003": {
+"speaker": "HERMIT LAZARUS QUILL",
+"text": "Somebody's digging toward it. Stop them before they wake it.",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"SCB09_004": {
+"speaker": "NOVA",
+"text": "Hired diggers with a charge. The crystal is humming, as if it knows.",
+"dur": 4.27,
+"variants": [
+""
+]
+},
+"SCB09_005": {
+"speaker": "NOVA",
+"text": "The charge is defused. The crystal is still breathing. Slowly, slowly.",
+"dur": 4.65,
+"variants": [
+""
+]
+},
+"SCB09_006": {
+"speaker": "HERMIT LAZARUS QUILL",
+"text": "Asleep. Good. Twenty more years of counting, if it lets me. If it wakes, I hope it's kind.",
+"dur": 5.32,
+"variants": [
+""
+]
+},
+"SCB10_001": {
+"speaker": "CARAVAN-MASTER ISOLT BREY",
+"text": "A wind full of glass needles. Three of my wagons are pinned in the open, and the drivers can't see to move.",
+"dur": 6.17,
+"variants": [
+""
+]
+},
+"SCB10_002": {
+"speaker": "NOVA",
+"text": "The needles cut lightly, but a lot of light cuts add up. Guide them out.",
+"dur": 4.36,
+"variants": [
+""
+]
+},
+"SCB10_003": {
+"speaker": "CARAVAN-MASTER ISOLT BREY",
+"text": "I'll drive the lead wagon. Clear the path, and keep the needles off the mules.",
+"dur": 4.25,
+"variants": [
+""
+]
+},
+"SCB10_004": {
+"speaker": "NOVA",
+"text": "Headlights on. Follow the road markers, ignore the mirages.",
+"dur": 3.8,
+"variants": [
+""
+]
+},
+"SCB10_005": {
+"speaker": "NOVA",
+"text": "Clear of the storm. All three wagons behind you.",
+"dur": 3.2,
+"variants": [
+""
+]
+},
+"SCB10_006": {
+"speaker": "CARAVAN-MASTER ISOLT BREY",
+"text": "Three wagons, no casualties, and the glass intact. I'll tell every caravan to ask for you by name.",
+"dur": 5.98,
+"variants": [
+""
+]
+},
+"SAZ01_001": {
+"speaker": "BOATWRIGHT KAI LOMBARD",
+"text": "I've a commission for a racing sloop and the best keel timber sank in the lagoon forty years ago. I can't dive it. The water's wrong.",
+"dur": 8.5,
+"variants": [
+""
+]
+},
+"SAZ01_002": {
+"speaker": "NOVA",
+"text": "Wrong how? Dead still, and glowing at the edges.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"SAZ01_003": {
+"speaker": "BOATWRIGHT KAI LOMBARD",
+"text": "Mark the log for me. I'll fetch it with the winch once it's safe.",
+"dur": 3.78,
+"variants": [
+""
+]
+},
+"SAZ01_004": {
+"speaker": "NOVA",
+"text": "Lagoon-stalkers. They hang in the shallows like glass and bite when you step.",
+"dur": 4.31,
+"variants": [
+""
+]
+},
+"SAZ01_005": {
+"speaker": "NOVA",
+"text": "The log is there, heart-oak, black with age. Tie it off.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"SAZ01_006": {
+"speaker": "BOATWRIGHT KAI LOMBARD",
+"text": "Heart-oak, perfectly preserved. She'll sail like a dream. I'll name her after something brave.",
+"dur": 6.0,
+"variants": [
+""
+]
+},
+"SAZ02_001": {
+"speaker": "COMMODORE JUNO FAIRBANKS",
+"text": "Forty boats, a thousand spectators, and the starting-line buoys keep sinking. Something is pulling them down from below.",
+"dur": 6.66,
+"variants": [
+""
+]
+},
+"SAZ02_002": {
+"speaker": "NOVA",
+"text": "Fracture eels, probably. They're drawn to the marina's lights.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"SAZ02_003": {
+"speaker": "COMMODORE JUNO FAIRBANKS",
+"text": "Clear the line before noon. I'd hate to cancel.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"SAZ02_004": {
+"speaker": "NOVA",
+"text": "Bright, slippery, and angry. Work fast.",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"SAZ02_005": {
+"speaker": "NOVA",
+"text": "The buoys are bobbing again. The line is clean.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"SAZ02_006": {
+"speaker": "COMMODORE JUNO FAIRBANKS",
+"text": "The regatta goes ahead. I'll dedicate the first race to you, and not tell a soul why.",
+"dur": 4.83,
+"variants": [
+""
+]
+},
+"SAZ03_001": {
+"speaker": "KEEPER MIRABEL STORME",
+"text": "My daughter says the lamp blinks back at her. Three long, two short. I thought it was imagination. Then I saw it myself.",
+"dur": 7.15,
+"variants": [
+""
+]
+},
+"SAZ03_002": {
+"speaker": "NOVA",
+"text": "Morse? Let me listen. It's asking for help. It's the ship that foundered here in the storm.",
+"dur": 5.36,
+"variants": [
+""
+]
+},
+"SAZ03_003": {
+"speaker": "KEEPER MIRABEL STORME",
+"text": "What do they want?",
+"dur": 1.75,
+"variants": [
+""
+]
+},
+"SAZ03_004": {
+"speaker": "NOVA",
+"text": "A hull wedged in the rocks below the gallery. A lantern still burns in the wheelhouse.",
+"dur": 5.21,
+"variants": [
+""
+]
+},
+"SAZ03_005": {
+"speaker": "NOVA",
+"text": "The crew's log, under glass. It names a missing child. They want the family told.",
+"dur": 5.14,
+"variants": [
+""
+]
+},
+"SAZ03_006": {
+"speaker": "KEEPER MIRABEL STORME",
+"text": "I'll send word to the port authority tonight. The lamp can rest, and so can they. Thank you.",
+"dur": 5.72,
+"variants": [
+""
+]
+},
+"SAZ04_001": {
+"speaker": "CURATOR EZEKIEL PRIOR",
+"text": "Every morning, the cannon face a new direction, the flags have swapped places, and the muskets are stacked like firewood. The guard says he's seen nobody.",
+"dur": 8.65,
+"variants": [
+""
+]
+},
+"SAZ04_002": {
+"speaker": "NOVA",
+"text": "The fort's memory is replaying. Garrison routines, centuries old.",
+"dur": 4.53,
+"variants": [
+""
+]
+},
+"SAZ04_003": {
+"speaker": "CURATOR EZEKIEL PRIOR",
+"text": "Lay them to rest, would you? Gently.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"SAZ04_004": {
+"speaker": "NOVA",
+"text": "The garrison's forming up. Don't fire. Let them finish.",
+"dur": 3.35,
+"variants": [
+""
+]
+},
+"SAZ04_005": {
+"speaker": "NOVA",
+"text": "Dismissed, at last. The bugle fades.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"SAZ04_006": {
+"speaker": "CURATOR EZEKIEL PRIOR",
+"text": "Every exhibit in its place this morning, for the first time in a month. The ghosts have finished their watch.",
+"dur": 6.06,
+"variants": [
+""
+]
+},
+"SAZ05_001": {
+"speaker": "DIVEMASTER ANAIS ROUX",
+"text": "Six divers in the caves, tide's turned, and the exit is closing. They have forty minutes of air.",
+"dur": 5.85,
+"variants": [
+""
+]
+},
+"SAZ05_002": {
+"speaker": "NOVA",
+"text": "The cave mouth's guarded. Something large has moved into it.",
+"dur": 3.72,
+"variants": [
+""
+]
+},
+"SAZ05_003": {
+"speaker": "DIVEMASTER ANAIS ROUX",
+"text": "Clear it, and I'll lead them out. Go!",
+"dur": 2.44,
+"variants": [
+""
+]
+},
+"SAZ05_004": {
+"speaker": "NOVA",
+"text": "A reef-hound, and its pups. Fast, and angry.",
+"dur": 3.22,
+"variants": [
+""
+]
+},
+"SAZ05_005": {
+"speaker": "NOVA",
+"text": "The mouth's clear. Bubbles, coming up.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"SAZ05_006": {
+"speaker": "DIVEMASTER ANAIS ROUX",
+"text": "Six on the deck, coughing and grinning. I'll do the safety briefing again, slower.",
+"dur": 4.76,
+"variants": [
+""
+]
+},
+"SAZ06_001": {
+"speaker": "STALLHOLDER PENNY OYELARAN",
+"text": "Every Friday my catch turns in an hour. Fresh at dawn, green by nine. My neighbours say it's the heat. I say it's somebody's hand.",
+"dur": 7.9,
+"variants": [
+""
+]
+},
+"SAZ06_002": {
+"speaker": "NOVA",
+"text": "A chemical on the ice. Somebody is dosing it.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"SAZ06_003": {
+"speaker": "STALLHOLDER PENNY OYELARAN",
+"text": "Watch the stalls tonight. I'll bet you a fish supper I'm right.",
+"dur": 3.8,
+"variants": [
+""
+]
+},
+"SAZ06_004": {
+"speaker": "NOVA",
+"text": "Footprints in the wet. A man in waders, carrying a flask.",
+"dur": 3.78,
+"variants": [
+""
+]
+},
+"SAZ06_005": {
+"speaker": "NOVA",
+"text": "Caught. He's the rival's nephew, and he's crying into his flask. He owes a debt.",
+"dur": 4.72,
+"variants": [
+""
+]
+},
+"SAZ06_006": {
+"speaker": "STALLHOLDER PENNY OYELARAN",
+"text": "A debt, and a desperate boy. I'll pay half of it, if he'll work my stall. Better a friend than an enemy.",
+"dur": 5.83,
+"variants": [
+""
+]
+},
+"SAZ07_001": {
+"speaker": "VOLCANOLOGIST RAFAEL ORTEGA",
+"text": "The vent's spitting a cloud that glassifies metal. My sensors turned to crystal last night. Good news, it's not a true eruption. Bad news, it could become one.",
+"dur": 10.46,
+"variants": [
+""
+]
+},
+"SAZ07_002": {
+"speaker": "NOVA",
+"text": "The vent's choked by a Fracture shard. Clear it and it'll settle.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"SAZ07_003": {
+"speaker": "VOLCANOLOGIST RAFAEL ORTEGA",
+"text": "I'll cover you from the rim. Go.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"SAZ07_004": {
+"speaker": "NOVA",
+"text": "The old release valve's glassed over, but the override still works.",
+"dur": 3.99,
+"variants": [
+""
+]
+},
+"SAZ07_005": {
+"speaker": "NOVA",
+"text": "Pressure's dropping. It's venting clean.",
+"dur": 2.58,
+"variants": [
+""
+]
+},
+"SAZ07_006": {
+"speaker": "VOLCANOLOGIST RAFAEL ORTEGA",
+"text": "Readings are flat. The mountain will sleep for another thousand years. I'll frame one of the glass sensors in your honour.",
+"dur": 7.05,
+"variants": [
+""
+]
+},
+"SAZ08_001": {
+"speaker": "SHOP STEWARD LOLA BANKS",
+"text": "He's been using half the rivets on every hull. We found out when a launch split in the slip. We won't work till he's gone.",
+"dur": 6.92,
+"variants": [
+""
+]
+},
+"SAZ08_002": {
+"speaker": "NOVA",
+"text": "Half-riveted hulls. People would have died at sea.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"SAZ08_003": {
+"speaker": "SHOP STEWARD LOLA BANKS",
+"text": "He's hiding in the boiler shed with the ledgers. Get them.",
+"dur": 4.29,
+"variants": [
+""
+]
+},
+"SAZ08_004": {
+"speaker": "NOVA",
+"text": "His private guards. Six of them, edgy.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"SAZ08_005": {
+"speaker": "NOVA",
+"text": "The ledgers show the payments. The owner's name is on all of them.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"SAZ08_006": {
+"speaker": "SHOP STEWARD LOLA BANKS",
+"text": "Proof, in his own hand. We go back to work tomorrow, and every hull gets a full count. Thank you, operator.",
+"dur": 6.68,
+"variants": [
+""
+]
+},
+"SAZ09_001": {
+"speaker": "PILOT CASSIUS WREN",
+"text": "I put her down in the lagoon and she's going under. Five passengers, none on my manifest. One of them's hurt.",
+"dur": 7.11,
+"variants": [
+""
+]
+},
+"SAZ09_002": {
+"speaker": "NOVA",
+"text": "Unknown passengers, a crash, and a lagoon full of eels. Go.",
+"dur": 4.36,
+"variants": [
+""
+]
+},
+"SAZ09_003": {
+"speaker": "PILOT CASSIUS WREN",
+"text": "Get them to shore. I'll stay with the plane.",
+"dur": 2.91,
+"variants": [
+""
+]
+},
+"SAZ09_004": {
+"speaker": "NOVA",
+"text": "There she is, floating tail-up. Swing alongside.",
+"dur": 3.2,
+"variants": [
+""
+]
+},
+"SAZ09_005": {
+"speaker": "NOVA",
+"text": "Five aboard, one bleeding. Head for the marina.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"SAZ09_006": {
+"speaker": "PILOT CASSIUS WREN",
+"text": "All five ashore, and the wounded one's stable. Whoever they are, they're alive. I'll sort the paperwork once I've stopped shaking.",
+"dur": 8.09,
+"variants": [
+""
+]
+},
+"SAZ10_001": {
+"speaker": "OLD TIDE MORGAN PELL",
+"text": "Fifty years I've sung the tide in. Lately it sings back, in my wife's voice. She's been gone since the flood.",
+"dur": 6.7,
+"variants": [
+""
+]
+},
+"SAZ10_002": {
+"speaker": "NOVA",
+"text": "The water's mimicking what it's heard. Not her. But it's comforting him.",
+"dur": 4.04,
+"variants": [
+""
+]
+},
+"SAZ10_003": {
+"speaker": "OLD TIDE MORGAN PELL",
+"text": "Tell me if I'm foolish to keep singing.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"SAZ10_004": {
+"speaker": "NOVA",
+"text": "The water rises and falls with the tune. It isn't a threat. Just a lonely sea.",
+"dur": 5.02,
+"variants": [
+""
+]
+},
+"SAZ10_005": {
+"speaker": "NOVA",
+"text": "The song fades with the dawn. It's done, for now.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"SAZ10_006": {
+"speaker": "OLD TIDE MORGAN PELL",
+"text": "Not foolish. Just old. I'll go on singing, and the sea can answer with whatever voice it likes.",
+"dur": 5.79,
+"variants": [
+""
+]
+},
+"SGR01_001": {
+"speaker": "FARMER HANNAH ASHBY",
+"text": "Nineteen scarecrows in the barley. Every morning there are fewer in their posts and more footprints between the rows.",
+"dur": 6.68,
+"variants": [
+""
+]
+},
+"SGR01_002": {
+"speaker": "NOVA",
+"text": "Fracture-animated straw. They're harmless alone. Together, they trample.",
+"dur": 4.55,
+"variants": [
+""
+]
+},
+"SGR01_003": {
+"speaker": "FARMER HANNAH ASHBY",
+"text": "Put them down, would you? I'll not sleep until my fields are still.",
+"dur": 4.34,
+"variants": [
+""
+]
+},
+"SGR01_004": {
+"speaker": "NOVA",
+"text": "Straw and turnip heads, creaking in the wind. They won't bleed.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"SGR01_005": {
+"speaker": "NOVA",
+"text": "That's the last of them. The barley's mostly intact.",
+"dur": 3.22,
+"variants": [
+""
+]
+},
+"SGR01_006": {
+"speaker": "FARMER HANNAH ASHBY",
+"text": "Nineteen tidy piles. I'll burn them at harvest, with a thank-you to each. It's only right.",
+"dur": 5.83,
+"variants": [
+""
+]
+},
+"SGR02_001": {
+"speaker": "MILLWRIGHT SAMSON TIBB",
+"text": "The ridge mill lost two sails in the gale. Without it, three villages have no flour. I've the cloth, I've the poles, I need a fourth pair of hands.",
+"dur": 8.39,
+"variants": [
+""
+]
+},
+"SGR02_002": {
+"speaker": "NOVA",
+"text": "And someone to keep the crows off. Big ones.",
+"dur": 2.9,
+"variants": [
+""
+]
+},
+"SGR02_003": {
+"speaker": "MILLWRIGHT SAMSON TIBB",
+"text": "Hold the ridge while I rig.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"SGR02_004": {
+"speaker": "NOVA",
+"text": "Carrion birds, Fracture-grown, and the size of dogs.",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"SGR02_005": {
+"speaker": "NOVA",
+"text": "Last sail's up. The mill turns.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"SGR02_006": {
+"speaker": "MILLWRIGHT SAMSON TIBB",
+"text": "Listen to her go. Flour by tomorrow, and bread by Sunday. I'll send the first loaf your way.",
+"dur": 5.87,
+"variants": [
+""
+]
+},
+"SGR03_001": {
+"speaker": "RANCHER DOLORES VEGA",
+"text": "Two hundred head in a panic, and the village is in the path. Something upwind has scared them witless.",
+"dur": 5.57,
+"variants": [
+""
+]
+},
+"SGR03_002": {
+"speaker": "NOVA",
+"text": "Predator scent, Fracture-grown. Get between them and the village.",
+"dur": 3.86,
+"variants": [
+""
+]
+},
+"SGR03_003": {
+"speaker": "RANCHER DOLORES VEGA",
+"text": "Drive them round the old mill. I'll turn them with the riders.",
+"dur": 3.38,
+"variants": [
+""
+]
+},
+"SGR03_004": {
+"speaker": "NOVA",
+"text": "Keep to the left flank. Crowd them toward the mill.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"SGR03_005": {
+"speaker": "NOVA",
+"text": "They're turning. The herd's past the village and slowing.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"SGR03_006": {
+"speaker": "RANCHER DOLORES VEGA",
+"text": "Two hundred, and not a calf lost. The village is safe, the beasts are home, and I owe you a saddle.",
+"dur": 5.49,
+"variants": [
+""
+]
+},
+"SGR04_001": {
+"speaker": "WIDOWER ELIAS MERRICK",
+"text": "Every dusk, she hums in the wheelhouse. The tune she hummed when we first met. It isn't her, is it?",
+"dur": 5.79,
+"variants": [
+""
+]
+},
+"SGR04_002": {
+"speaker": "NOVA",
+"text": "I'm sorry. It's an echo, recorded in the stone. But it isn't cruel.",
+"dur": 4.25,
+"variants": [
+""
+]
+},
+"SGR04_003": {
+"speaker": "WIDOWER ELIAS MERRICK",
+"text": "Is there any harm in it? Tell me honestly.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"SGR04_004": {
+"speaker": "NOVA",
+"text": "Listen. It's coming from the beam. An old music box, wedged in the wood.",
+"dur": 4.61,
+"variants": [
+""
+]
+},
+"SGR04_005": {
+"speaker": "NOVA",
+"text": "A music box, a gift once given. It's been playing itself for years. Nothing more.",
+"dur": 5.44,
+"variants": [
+""
+]
+},
+"SGR04_006": {
+"speaker": "WIDOWER ELIAS MERRICK",
+"text": "I gave it to her on our wedding day. I thought I'd lost it. It's been here all along, waiting to be found. Thank you.",
+"dur": 6.75,
+"variants": [
+""
+]
+},
+"SGR05_001": {
+"speaker": "ORCHARDIST BEATRIX SUNFALL",
+"text": "My pickers are robbed every evening at the lower gate. Fruit, wages, shoes. I'd like to know who would rob a person of their shoes.",
+"dur": 7.24,
+"variants": [
+""
+]
+},
+"SGR05_002": {
+"speaker": "NOVA",
+"text": "A gang. Probably fencing the fruit in the next town.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"SGR05_003": {
+"speaker": "ORCHARDIST BEATRIX SUNFALL",
+"text": "Send them on their way. Firmly, if you please.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"SGR05_004": {
+"speaker": "NOVA",
+"text": "Seven of them, in the shadows. They're not even armed well.",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"SGR05_005": {
+"speaker": "NOVA",
+"text": "That's the gang. The shoes are in a sack, somewhat worn.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"SGR05_006": {
+"speaker": "ORCHARDIST BEATRIX SUNFALL",
+"text": "Shoes and all returned. The pickers are smiling again. I'll put a crate of apples on your doorstep, wherever that is.",
+"dur": 6.62,
+"variants": [
+""
+]
+},
+"SGR06_001": {
+"speaker": "FISHERMAN TOBY CLARKE",
+"text": "The lake has two skies. The one above's blue. The one in the water is dusk, with two moons. My boat won't go out on it.",
+"dur": 6.94,
+"variants": [
+""
+]
+},
+"SGR06_002": {
+"speaker": "NOVA",
+"text": "A window, not a reflection. Something is looking up at us from somewhere else.",
+"dur": 4.61,
+"variants": [
+""
+]
+},
+"SGR06_003": {
+"speaker": "FISHERMAN TOBY CLARKE",
+"text": "I'd like it shut. The moons give me nightmares.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"SGR06_004": {
+"speaker": "NOVA",
+"text": "An antique marker buoy with a faulty resonator. It's been holding the window open.",
+"dur": 4.93,
+"variants": [
+""
+]
+},
+"SGR06_005": {
+"speaker": "NOVA",
+"text": "Shut. The water's one sky again.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"SGR06_006": {
+"speaker": "FISHERMAN TOBY CLARKE",
+"text": "One sky, one moon. I'll put my boat out tomorrow at dawn, and the perch had better be biting.",
+"dur": 5.74,
+"variants": [
+""
+]
+},
+"SGR07_001": {
+"speaker": "SIGNALMAN ARCHIE LOWRY",
+"text": "Every night at eleven the signals change for a train that doesn't exist. I switch the points and the whistle blows and nothing comes.",
+"dur": 7.07,
+"variants": [
+""
+]
+},
+"SGR07_002": {
+"speaker": "NOVA",
+"text": "A ghost train, stuck in a loop. The Fracture replays it.",
+"dur": 3.5,
+"variants": [
+""
+]
+},
+"SGR07_003": {
+"speaker": "SIGNALMAN ARCHIE LOWRY",
+"text": "Help it arrive. It's been waiting a long time.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"SGR07_004": {
+"speaker": "NOVA",
+"text": "Lights on the line. The ghost train's coming in.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"SGR07_005": {
+"speaker": "NOVA",
+"text": "It's at the platform. The passengers are stepping off, one by one, and fading in the lamplight.",
+"dur": 5.72,
+"variants": [
+""
+]
+},
+"SGR07_006": {
+"speaker": "SIGNALMAN ARCHIE LOWRY",
+"text": "Forty years of late trains, and it finally pulled in. I'll switch the points one last time. Goodnight, passengers.",
+"dur": 6.49,
+"variants": [
+""
+]
+},
+"SGR08_001": {
+"speaker": "FAIRWARDEN CLEMENTINE BRIGHT",
+"text": "It was a normal pumpkin on Monday. By Thursday it blocked the lane. Today it's eating the bunting.",
+"dur": 5.7,
+"variants": [
+""
+]
+},
+"SGR08_002": {
+"speaker": "NOVA",
+"text": "Fracture soil. It's a very hungry pumpkin.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"SGR08_003": {
+"speaker": "FAIRWARDEN CLEMENTINE BRIGHT",
+"text": "Shrink it, or burst it. Whatever works. The fair opens at noon.",
+"dur": 4.19,
+"variants": [
+""
+]
+},
+"SGR08_004": {
+"speaker": "NOVA",
+"text": "The vines are its guards, and they lash. Cut them first.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"SGR08_005": {
+"speaker": "NOVA",
+"text": "The core's exposed. It sags and settles. The pumpkin deflates to the size of a cart.",
+"dur": 5.87,
+"variants": [
+""
+]
+},
+"SGR08_006": {
+"speaker": "FAIRWARDEN CLEMENTINE BRIGHT",
+"text": "A cart-sized pumpkin and still the prize. I'll give you a slice of the first pie. The rest goes in the soup.",
+"dur": 6.36,
+"variants": [
+""
+]
+},
+"SGR09_001": {
+"speaker": "DRIVER JOSIAH PELHAM",
+"text": "They took the truck at the second bend, with the week's flour for three villages. They went toward the halt.",
+"dur": 5.83,
+"variants": [
+""
+]
+},
+"SGR09_002": {
+"speaker": "NOVA",
+"text": "A chase, then. They've a head start but a heavy load.",
+"dur": 3.12,
+"variants": [
+""
+]
+},
+"SGR09_003": {
+"speaker": "DRIVER JOSIAH PELHAM",
+"text": "Catch them before the halt. I'll ride with you.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"SGR09_004": {
+"speaker": "NOVA",
+"text": "Taillights, ahead. Catch them on the straight.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"SGR09_005": {
+"speaker": "NOVA",
+"text": "They've stopped. The truck's abandoned at the halt.",
+"dur": 2.8,
+"variants": [
+""
+]
+},
+"SGR09_006": {
+"speaker": "DRIVER JOSIAH PELHAM",
+"text": "All the flour, intact. Three villages will eat this week. I'll tell my children about the night we caught the hijackers.",
+"dur": 7.47,
+"variants": [
+""
+]
+},
+"SGR10_001": {
+"speaker": "FARMER HANNAH ASHBY",
+"text": "The hay loft's alight and the wind's turning toward the grain. Two hundred sacks, the whole season's work.",
+"dur": 6.21,
+"variants": [
+""
+]
+},
+"SGR10_002": {
+"speaker": "NOVA",
+"text": "Fracture ignition. It burns cold to the touch and hot to the wood.",
+"dur": 4.14,
+"variants": [
+""
+]
+},
+"SGR10_003": {
+"speaker": "FARMER HANNAH ASHBY",
+"text": "Hold the firebreak. I'll bring the buckets.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"SGR10_004": {
+"speaker": "NOVA",
+"text": "Embers, carrying on the wind. Stamp them out before they land.",
+"dur": 3.76,
+"variants": [
+""
+]
+},
+"SGR10_005": {
+"speaker": "NOVA",
+"text": "The fire's burning itself out. The grain store is safe.",
+"dur": 3.63,
+"variants": [
+""
+]
+},
+"SGR10_006": {
+"speaker": "FARMER HANNAH ASHBY",
+"text": "The barn's gone but the harvest is safe. Barns can be rebuilt. Come eat with us tonight, operator.",
+"dur": 6.32,
+"variants": [
+""
+]
+},
+"SGR11_001": {
+"speaker": "WIRELESS-MAN FELIX QUAYLE",
+"text": "Every wireless in the valley, one voice, counting names. My own came up at the end of the list.",
+"dur": 5.1,
+"variants": [
+""
+]
+},
+"SGR11_002": {
+"speaker": "NOVA",
+"text": "A census. Something is counting the valley, and it hasn't finished.",
+"dur": 3.93,
+"variants": [
+""
+]
+},
+"SGR11_003": {
+"speaker": "WIRELESS-MAN FELIX QUAYLE",
+"text": "The broadcast's coming from the ridge. Stop it.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"SGR11_004": {
+"speaker": "NOVA",
+"text": "An old relay, repurposed. Shut it down from the mast.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"SGR11_005": {
+"speaker": "NOVA",
+"text": "Silence. The census is over, and nobody was named at the last.",
+"dur": 4.18,
+"variants": [
+""
+]
+},
+"SGR11_006": {
+"speaker": "WIRELESS-MAN FELIX QUAYLE",
+"text": "Static, and then the evening music. I've never been so glad to hear a polka. Thank you.",
+"dur": 4.63,
+"variants": [
+""
+]
+},
+"SRD01_001": {
+"speaker": "SKIPPER NELL HARGROVE",
+"text": "Two crews, one landing, and a rule from a hundred years ago that neither can find. Somebody's going to get thrown in the river.",
+"dur": 7.79,
+"variants": [
+""
+]
+},
+"SRD01_002": {
+"speaker": "NOVA",
+"text": "Somebody already has.",
+"dur": 1.65,
+"variants": [
+""
+]
+},
+"SRD01_003": {
+"speaker": "SKIPPER NELL HARGROVE",
+"text": "Find the old charter. It'll be in the town archive.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"SRD01_004": {
+"speaker": "NOVA",
+"text": "Dust, ledgers, and a tin box behind the stove. Try that.",
+"dur": 3.95,
+"variants": [
+""
+]
+},
+"SRD01_005": {
+"speaker": "NOVA",
+"text": "A landing rota, alternating by the day. Neither crew was right, and both were half right.",
+"dur": 5.51,
+"variants": [
+""
+]
+},
+"SRD01_006": {
+"speaker": "SKIPPER NELL HARGROVE",
+"text": "Alternate days. Of course. A hundred years of fighting over a rota. Bless whoever wrote it down.",
+"dur": 5.96,
+"variants": [
+""
+]
+},
+"SRD02_001": {
+"speaker": "SEXTON THEODORE LARK",
+"text": "Our bell was stolen in my father's day. Now it's ringing down there, in the race, at the turn of every hour. Muffled, but true.",
+"dur": 7.09,
+"variants": [
+""
+]
+},
+"SRD02_002": {
+"speaker": "NOVA",
+"text": "An echo, or the bell itself, rung by something living in the channel.",
+"dur": 4.12,
+"variants": [
+""
+]
+},
+"SRD02_003": {
+"speaker": "SEXTON THEODORE LARK",
+"text": "Fish it out, or at least find out who rings it.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"SRD02_004": {
+"speaker": "NOVA",
+"text": "River-eels. They coil round the bell and knock it with their heads. They think it's music.",
+"dur": 4.85,
+"variants": [
+""
+]
+},
+"SRD02_005": {
+"speaker": "NOVA",
+"text": "The bell's clean. They'll leave it alone.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"SRD02_006": {
+"speaker": "SEXTON THEODORE LARK",
+"text": "It'll hang in the tower again by Sunday. The whole town will know its voice. You've given us back a piece of ourselves.",
+"dur": 6.73,
+"variants": [
+""
+]
+},
+"SRD03_001": {
+"speaker": "MAYOR PERPETUA GRIGG",
+"text": "The hat. Green velvet, with a feather. It's been worn by every mayor since the flood. It was on its stand last night and it's gone this morning.",
+"dur": 7.92,
+"variants": [
+""
+]
+},
+"SRD03_002": {
+"speaker": "NOVA",
+"text": "A hat. Truly, a world-ending crisis.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"SRD03_003": {
+"speaker": "MAYOR PERPETUA GRIGG",
+"text": "Don't laugh. The parade is at noon, and the town won't march without it.",
+"dur": 4.17,
+"variants": [
+""
+]
+},
+"SRD03_004": {
+"speaker": "NOVA",
+"text": "Green fluff on the cobbles. A magpie, probably. A Fracture-grown one, the size of a goose.",
+"dur": 6.02,
+"variants": [
+""
+]
+},
+"SRD03_005": {
+"speaker": "NOVA",
+"text": "Up on the chapel roof. The hat's in its nest, with a great many buttons.",
+"dur": 4.33,
+"variants": [
+""
+]
+},
+"SRD03_006": {
+"speaker": "MAYOR PERPETUA GRIGG",
+"text": "On my head in time for the march. I hereby declare you an honorary citizen of Riverdale, and owner of all the buttons.",
+"dur": 7.45,
+"variants": [
+""
+]
+},
+"SRD04_001": {
+"speaker": "RIVERWARDEN OSWALD KNIGHT",
+"text": "The river's up three feet overnight, with no rain. Something upstream is pushing water our way.",
+"dur": 5.13,
+"variants": [
+""
+]
+},
+"SRD04_002": {
+"speaker": "NOVA",
+"text": "Probably a Fracture dam. We can't stop it, but we can hold the wall.",
+"dur": 4.1,
+"variants": [
+""
+]
+},
+"SRD04_003": {
+"speaker": "RIVERWARDEN OSWALD KNIGHT",
+"text": "Every hand. Every sandbag.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"SRD04_004": {
+"speaker": "NOVA",
+"text": "The water's lapping at the top course. Keep the bags stacked.",
+"dur": 3.54,
+"variants": [
+""
+]
+},
+"SRD04_005": {
+"speaker": "NOVA",
+"text": "It's cresting. The wall's held.",
+"dur": 2.09,
+"variants": [
+""
+]
+},
+"SRD04_006": {
+"speaker": "RIVERWARDEN OSWALD KNIGHT",
+"text": "Dry streets and dry cellars. We'll hold a supper for every pair of hands that stacked a bag tonight.",
+"dur": 5.38,
+"variants": [
+""
+]
+},
+"SRD05_001": {
+"speaker": "BAKER WILHELMINA CRUST",
+"text": "Forty years of the best loaf on the river, and this month it tastes like paper. I won't say what I changed. I didn't change anything.",
+"dur": 7.41,
+"variants": [
+""
+]
+},
+"SRD05_002": {
+"speaker": "NOVA",
+"text": "The yeast is dead. The culture her grandmother started is gone.",
+"dur": 3.93,
+"variants": [
+""
+]
+},
+"SRD05_003": {
+"speaker": "BAKER WILHELMINA CRUST",
+"text": "The old starter lived in a crock in the cellar. Look there.",
+"dur": 3.97,
+"variants": [
+""
+]
+},
+"SRD05_004": {
+"speaker": "NOVA",
+"text": "Rats, big as cats, drawn to the dough. They've fouled the crock.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"SRD05_005": {
+"speaker": "NOVA",
+"text": "The crock's cracked, but the starter is alive in the bottom. Salvageable.",
+"dur": 4.42,
+"variants": [
+""
+]
+},
+"SRD05_006": {
+"speaker": "BAKER WILHELMINA CRUST",
+"text": "Alive, and bubbling. The first loaf tomorrow will taste like my grandmother's kitchen. Here, warm from the oven. Try it.",
+"dur": 7.17,
+"variants": [
+""
+]
+},
+"SRD06_001": {
+"speaker": "BRIDGEKEEPER SILAS PENHALE",
+"text": "At two in the morning, a procession. Forty lights, crossing slowly, each one carried by nobody. They vanish at the far end.",
+"dur": 7.64,
+"variants": [
+""
+]
+},
+"SRD06_002": {
+"speaker": "NOVA",
+"text": "A march. A memory from the flood. They're walking home.",
+"dur": 3.33,
+"variants": [
+""
+]
+},
+"SRD06_003": {
+"speaker": "BRIDGEKEEPER SILAS PENHALE",
+"text": "I'd like to know where they go. And why they never arrive.",
+"dur": 3.21,
+"variants": [
+""
+]
+},
+"SRD06_004": {
+"speaker": "NOVA",
+"text": "They're stopping here. At a field of stones I didn't know was a graveyard.",
+"dur": 4.21,
+"variants": [
+""
+]
+},
+"SRD06_005": {
+"speaker": "NOVA",
+"text": "The flood's dead. They were carried across here, and were never counted. They just want to be named.",
+"dur": 5.42,
+"variants": [
+""
+]
+},
+"SRD06_006": {
+"speaker": "BRIDGEKEEPER SILAS PENHALE",
+"text": "Forty names, to be carved on the bridge. It's the least we can do. The lights can finish their walk.",
+"dur": 6.0,
+"variants": [
+""
+]
+},
+"SRD07_001": {
+"speaker": "TEACHER MARIGOLD BIRCH",
+"text": "Eighty crows on the roof, and they caw the answers before the children can. Today they wrote on the blackboard.",
+"dur": 6.41,
+"variants": [
+""
+]
+},
+"SRD07_002": {
+"speaker": "NOVA",
+"text": "Crows that write. The Fracture has made them smart.",
+"dur": 3.05,
+"variants": [
+""
+]
+},
+"SRD07_003": {
+"speaker": "TEACHER MARIGOLD BIRCH",
+"text": "Please don't hurt them. Just move them on.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"SRD07_004": {
+"speaker": "NOVA",
+"text": "The biggest ones first. The rest will follow.",
+"dur": 2.8,
+"variants": [
+""
+]
+},
+"SRD07_005": {
+"speaker": "NOVA",
+"text": "They're gone. One left a note on the blackboard: 'Sorry.'",
+"dur": 3.35,
+"variants": [
+""
+]
+},
+"SRD07_006": {
+"speaker": "TEACHER MARIGOLD BIRCH",
+"text": "Class is back in session, and the children are delighted. One wants to know if the crows can come back for show and tell.",
+"dur": 6.98,
+"variants": [
+""
+]
+},
+"SRD08_001": {
+"speaker": "CONSTABLE BARNABY SHAW",
+"text": "A boy came in with a scrap of paper. 'Market Saturday, the cash-cart.' Twelve men, apparently. I've two deputies and a goat.",
+"dur": 7.34,
+"variants": [
+""
+]
+},
+"SRD08_002": {
+"speaker": "NOVA",
+"text": "The goat's probably braver than the deputies.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"SRD08_003": {
+"speaker": "CONSTABLE BARNABY SHAW",
+"text": "Stay close to the cash-cart. When they move, I'll need you.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"SRD08_004": {
+"speaker": "NOVA",
+"text": "Here they come, in twos and threes. Keep the crowd back.",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"SRD08_005": {
+"speaker": "NOVA",
+"text": "That's the last. The market's barely noticed.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"SRD08_006": {
+"speaker": "CONSTABLE BARNABY SHAW",
+"text": "Twelve men in cells, and the market sold out by noon. I'll buy the goat a medal.",
+"dur": 5.04,
+"variants": [
+""
+]
+},
+"SRD09_001": {
+"speaker": "FESTIVAL-WARDEN ROSE FAIRWEATHER",
+"text": "Six hundred paper lanterns, and every one sputters out after ten minutes. The town is heartbroken.",
+"dur": 6.06,
+"variants": [
+""
+]
+},
+"SRD09_002": {
+"speaker": "NOVA",
+"text": "Something's drawing the flame. A wind that doesn't move the leaves.",
+"dur": 3.84,
+"variants": [
+""
+]
+},
+"SRD09_003": {
+"speaker": "FESTIVAL-WARDEN ROSE FAIRWEATHER",
+"text": "Find the draught and close it.",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"SRD09_004": {
+"speaker": "NOVA",
+"text": "A cold spot, centred on the washhouse. Something stands in the doorway, drinking heat.",
+"dur": 5.23,
+"variants": [
+""
+]
+},
+"SRD09_005": {
+"speaker": "NOVA",
+"text": "A hollow thing, frightened of the noise. It's been lost since the flood.",
+"dur": 4.14,
+"variants": [
+""
+]
+},
+"SRD09_006": {
+"speaker": "FESTIVAL-WARDEN ROSE FAIRWEATHER",
+"text": "Six hundred lanterns, floating down the river like stars. And one extra, small and quiet, that nobody lit.",
+"dur": 6.53,
+"variants": [
+""
+]
+},
+"SRD10_001": {
+"speaker": "CLERK ANTHONY VALE",
+"text": "A hundred and forty loans, all to the same lender: 'the Fenwick Trust.' Nobody's heard of it. And the repayments are real.",
+"dur": 7.28,
+"variants": [
+""
+]
+},
+"SRD10_002": {
+"speaker": "NOVA",
+"text": "Real money flowing to a shell. Someone is skimming the town.",
+"dur": 3.72,
+"variants": [
+""
+]
+},
+"SRD10_003": {
+"speaker": "CLERK ANTHONY VALE",
+"text": "The trust's office is upstairs. I've no key.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"SRD10_004": {
+"speaker": "NOVA",
+"text": "An old terminal, password-locked. Break it.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"SRD10_005": {
+"speaker": "NOVA",
+"text": "The payments route to one account. The bank's own manager.",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"SRD10_006": {
+"speaker": "CLERK ANTHONY VALE",
+"text": "The manager. I've trusted him twenty years. I'll take this to the council myself, before I lose my nerve.",
+"dur": 6.43,
+"variants": [
+""
+]
+},
+"SRD11_001": {
+"speaker": "POET ISADORA WREN",
+"text": "I'm to read the names of the flood's dead. Three hundred and twelve. Last year, the river answered once. This year it's answering every name.",
+"dur": 7.98,
+"variants": [
+""
+]
+},
+"SRD11_002": {
+"speaker": "NOVA",
+"text": "The river's listening. And speaking back.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"SRD11_003": {
+"speaker": "POET ISADORA WREN",
+"text": "I'll read. You guard the square. Something else is coming for the names.",
+"dur": 4.1,
+"variants": [
+""
+]
+},
+"SRD11_004": {
+"speaker": "NOVA",
+"text": "Shapes rising from the river. Not hostile, but drawn to the names. Keep the crowd calm.",
+"dur": 5.61,
+"variants": [
+""
+]
+},
+"SRD11_005": {
+"speaker": "NOVA",
+"text": "The last name. The river's quiet. They've been heard.",
+"dur": 3.05,
+"variants": [
+""
+]
+},
+"SRD11_006": {
+"speaker": "POET ISADORA WREN",
+"text": "Three hundred and twelve. I'll write it down tonight, all of it. Thank you for standing with us.",
+"dur": 5.3,
+"variants": [
+""
+]
+},
+"SST01_001": {
+"speaker": "DOCKBOSS TAMSIN ROOK",
+"text": "Four cranes down this month. Every one struck by lightning, at a joint, on a clear day. My drivers say it's cursed.",
+"dur": 6.83,
+"variants": [
+""
+]
+},
+"SST01_002": {
+"speaker": "NOVA",
+"text": "Not a curse. Something charged is circling the cranes, drawing the bolts.",
+"dur": 4.55,
+"variants": [
+""
+]
+},
+"SST01_003": {
+"speaker": "DOCKBOSS TAMSIN ROOK",
+"text": "Find it and bring it down.",
+"dur": 1.88,
+"variants": [
+""
+]
+},
+"SST01_004": {
+"speaker": "NOVA",
+"text": "Storm-skates. Winged, charged, hungry for current.",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"SST01_005": {
+"speaker": "NOVA",
+"text": "The cranes are calm. They'll hold.",
+"dur": 2.12,
+"variants": [
+""
+]
+},
+"SST01_006": {
+"speaker": "DOCKBOSS TAMSIN ROOK",
+"text": "The drivers are climbing again. I'll tell them the curse is broken. It's the truth, more or less.",
+"dur": 5.23,
+"variants": [
+""
+]
+},
+"SST02_001": {
+"speaker": "KEEPER ZEPHYR LANE",
+"text": "Eight months alone. I thought I'd been flashing weather reports. The log says otherwise: a message, every night, in a code I don't know.",
+"dur": 7.73,
+"variants": [
+""
+]
+},
+"SST02_002": {
+"speaker": "NOVA",
+"text": "Someone else is using his lamp. Or something else is using his hands.",
+"dur": 4.1,
+"variants": [
+""
+]
+},
+"SST02_003": {
+"speaker": "KEEPER ZEPHYR LANE",
+"text": "Tell me what I've been saying.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"SST02_004": {
+"speaker": "NOVA",
+"text": "It's a repeating loop, a distress call. Not from him. Through him.",
+"dur": 3.8,
+"variants": [
+""
+]
+},
+"SST02_005": {
+"speaker": "NOVA",
+"text": "It's from a ship lost in the storm three years ago. The crew's asking for a beacon.",
+"dur": 4.95,
+"variants": [
+""
+]
+},
+"SST02_006": {
+"speaker": "KEEPER ZEPHYR LANE",
+"text": "I'll light the beacon tonight, properly, and say a name for each of them. Eight months of madness, with a purpose after all.",
+"dur": 7.24,
+"variants": [
+""
+]
+},
+"SST03_001": {
+"speaker": "PILGRIM ASTRID VOSS-REY",
+"text": "The wind at the gate says your name, and it says it sadly. Half of us turned back.",
+"dur": 4.93,
+"variants": [
+""
+]
+},
+"SST03_002": {
+"speaker": "NOVA",
+"text": "It says names it's heard. It's a gatekeeper that's forgotten its purpose.",
+"dur": 4.27,
+"variants": [
+""
+]
+},
+"SST03_003": {
+"speaker": "PILGRIM ASTRID VOSS-REY",
+"text": "Walk through. If it speaks to you, answer.",
+"dur": 2.8,
+"variants": [
+""
+]
+},
+"SST03_004": {
+"speaker": "NOVA",
+"text": "It's whispering. Don't listen to the words. Listen to the tone.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"SST03_005": {
+"speaker": "NOVA",
+"text": "It's not grief. It's welcome. It just didn't know how to say it.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"SST03_006": {
+"speaker": "PILGRIM ASTRID VOSS-REY",
+"text": "I heard it too, at the end. 'Welcome.' I'll tell the others the gate is kind, if strange.",
+"dur": 5.62,
+"variants": [
+""
+]
+},
+"SST04_001": {
+"speaker": "NATURALIST ORLA DUNMORE",
+"text": "Thunder-birds breed here once in a generation. If I can count the clutch, I can tell how many we can expect next year. The parents won't like me there.",
+"dur": 8.5,
+"variants": [
+""
+]
+},
+"SST04_002": {
+"speaker": "NOVA",
+"text": "Parents who throw lightning. I'd say she's right.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"SST04_003": {
+"speaker": "NATURALIST ORLA DUNMORE",
+"text": "Keep the adults busy. I only need five minutes.",
+"dur": 3.35,
+"variants": [
+""
+]
+},
+"SST04_004": {
+"speaker": "NOVA",
+"text": "Draw them off. Every strike you dodge buys her another second.",
+"dur": 3.72,
+"variants": [
+""
+]
+},
+"SST04_005": {
+"speaker": "NOVA",
+"text": "She's counted. She's signalling. Time to go.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"SST04_006": {
+"speaker": "NATURALIST ORLA DUNMORE",
+"text": "Eleven eggs. The biggest clutch on record. Next year, the skies will be full. Thank you for not making them angry.",
+"dur": 6.51,
+"variants": [
+""
+]
+},
+"SST05_001": {
+"speaker": "ACOLYTE BRIONY FELL",
+"text": "The surge is coming. The others have fled. I can't leave the flame. If it goes out, it's the end of the order.",
+"dur": 5.91,
+"variants": [
+""
+]
+},
+"SST05_002": {
+"speaker": "NOVA",
+"text": "She's seventeen and very brave. And very foolish.",
+"dur": 3.31,
+"variants": [
+""
+]
+},
+"SST05_003": {
+"speaker": "ACOLYTE BRIONY FELL",
+"text": "Help me shelter it. Then I'll leave.",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"SST05_004": {
+"speaker": "NOVA",
+"text": "The surge is a wall of static. Keep the flame lit behind the screen.",
+"dur": 4.18,
+"variants": [
+""
+]
+},
+"SST05_005": {
+"speaker": "NOVA",
+"text": "The surge is passing. The flame is flickering but alive.",
+"dur": 3.63,
+"variants": [
+""
+]
+},
+"SST05_006": {
+"speaker": "ACOLYTE BRIONY FELL",
+"text": "It's still burning. I'll carry a coal down with me, and start it again somewhere safe. The order will live.",
+"dur": 5.83,
+"variants": [
+""
+]
+},
+"SST06_001": {
+"speaker": "DIVER KESTREL AMES",
+"text": "My partner jumped four hours ago. Forty-minute flight. He's not at the landing. The winds up here don't let go.",
+"dur": 6.92,
+"variants": [
+""
+]
+},
+"SST06_002": {
+"speaker": "NOVA",
+"text": "He may have been caught in a vortex. Follow his flight line.",
+"dur": 3.54,
+"variants": [
+""
+]
+},
+"SST06_003": {
+"speaker": "DIVER KESTREL AMES",
+"text": "He'd have tried for the Thunder Nest's updraft. Look there.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"SST06_004": {
+"speaker": "NOVA",
+"text": "A scrap of red fabric, snagged on a ledge. His.",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"SST06_005": {
+"speaker": "NOVA",
+"text": "There. On a narrow ledge, cold and bruised, but breathing. He's waving.",
+"dur": 4.18,
+"variants": [
+""
+]
+},
+"SST06_006": {
+"speaker": "DIVER KESTREL AMES",
+"text": "Bruised and embarrassed, and home. I owe you a very large drink.",
+"dur": 3.85,
+"variants": [
+""
+]
+},
+"SST07_001": {
+"speaker": "CUSTOMS-MAN ELIAN BRAND",
+"text": "Nothing lands at the Dock during a lightning storm. The pilots won't risk it. Someone is landing in the worst of it anyway, and unloading into the dark.",
+"dur": 9.5,
+"variants": [
+""
+]
+},
+"SST07_002": {
+"speaker": "NOVA",
+"text": "A crew with no fear of lightning, or with a way to shield the hull.",
+"dur": 3.86,
+"variants": [
+""
+]
+},
+"SST07_003": {
+"speaker": "CUSTOMS-MAN ELIAN BRAND",
+"text": "Be at the far jetty at the next storm.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"SST07_004": {
+"speaker": "NOVA",
+"text": "They've a hull shield. Clever. But not against you.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"SST07_005": {
+"speaker": "NOVA",
+"text": "The cargo is stolen aether cells. Unmarked, and worth a fortune.",
+"dur": 4.29,
+"variants": [
+""
+]
+},
+"SST07_006": {
+"speaker": "CUSTOMS-MAN ELIAN BRAND",
+"text": "Seized and logged. I'll sleep through the next storm, for the first time in a month.",
+"dur": 5.0,
+"variants": [
+""
+]
+},
+"SST08_001": {
+"speaker": "LINESWOMAN PAOLA KETTLE",
+"text": "Ice, a metre thick, up the whole mast. In the middle of a heatwave. It's pulling the mast off its bolts.",
+"dur": 9.61,
+"variants": [
+""
+]
+},
+"SST08_002": {
+"speaker": "NOVA",
+"text": "A cold bloom. It's growing from a shard at the top. Break it.",
+"dur": 3.97,
+"variants": [
+""
+]
+},
+"SST08_003": {
+"speaker": "LINESWOMAN PAOLA KETTLE",
+"text": "I'll hold the lines. Climb.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"SST08_004": {
+"speaker": "NOVA",
+"text": "The ice cracks underfoot. The shard's at the top, cold as a star.",
+"dur": 4.21,
+"variants": [
+""
+]
+},
+"SST08_005": {
+"speaker": "NOVA",
+"text": "Shattered. The ice is melting, fast.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"SST08_006": {
+"speaker": "LINESWOMAN PAOLA KETTLE",
+"text": "Dripping, and the mast's upright. You've saved the Spire and given me a week's wet boots.",
+"dur": 7.92,
+"variants": [
+""
+]
+},
+"SST09_001": {
+"speaker": "HISTORIAN CORNELIUS BRACK",
+"text": "A lantern in a sealed vault, burning for a thousand years. I've the vault door, the key, and very poor nerve.",
+"dur": 5.74,
+"variants": [
+""
+]
+},
+"SST09_002": {
+"speaker": "NOVA",
+"text": "Brave enough to come up here, at least.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"SST09_003": {
+"speaker": "HISTORIAN CORNELIUS BRACK",
+"text": "I'll open the vault. You go in first, if you'd be so kind.",
+"dur": 3.35,
+"variants": [
+""
+]
+},
+"SST09_004": {
+"speaker": "NOVA",
+"text": "Stone guardians, awake, and annoyed. They've been waiting a thousand years.",
+"dur": 4.48,
+"variants": [
+""
+]
+},
+"SST09_005": {
+"speaker": "NOVA",
+"text": "The lantern's burning on its pedestal. Small, steady, gold.",
+"dur": 4.01,
+"variants": [
+""
+]
+},
+"SST09_006": {
+"speaker": "HISTORIAN CORNELIUS BRACK",
+"text": "It's still burning. My life's work, a flame. I'll record it, and leave it exactly where it stands.",
+"dur": 5.23,
+"variants": [
+""
+]
+},
+"SST10_001": {
+"speaker": "WARDEN NADIA COLLIER",
+"text": "Raiders, twenty of them, with cages and climbing gear. Thunder-bird eggs fetch a fortune in the black market.",
+"dur": 6.28,
+"variants": [
+""
+]
+},
+"SST10_002": {
+"speaker": "NOVA",
+"text": "And they'll be killed by the parents before they escape. Stop them first.",
+"dur": 4.01,
+"variants": [
+""
+]
+},
+"SST10_003": {
+"speaker": "WARDEN NADIA COLLIER",
+"text": "I'll ring the alarm. Hold the ledge.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"SST10_004": {
+"speaker": "NOVA",
+"text": "Climbing ropes, hooks, and men. They're coming up all sides.",
+"dur": 3.59,
+"variants": [
+""
+]
+},
+"SST10_005": {
+"speaker": "NOVA",
+"text": "The last raider's fled. The eggs are safe.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"SST10_006": {
+"speaker": "WARDEN NADIA COLLIER",
+"text": "Eleven eggs, safe. Next spring the sky will be full of wings. Thank you, operator.",
+"dur": 4.87,
+"variants": [
+""
+]
+},
+"SST11_001": {
+"speaker": "STORMWATCHER RAVEN HOLT",
+"text": "The Eye has been shut for ten years. This morning, it opened. Clear sky, dead calm, and a shape at the centre looking back at us.",
+"dur": 7.88,
+"variants": [
+""
+]
+},
+"SST11_002": {
+"speaker": "NOVA",
+"text": "It's not hostile. It's curious. And it's enormous.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"SST11_003": {
+"speaker": "STORMWATCHER RAVEN HOLT",
+"text": "Somebody should go and say hello. Preferably not me.",
+"dur": 3.35,
+"variants": [
+""
+]
+},
+"SST11_004": {
+"speaker": "NOVA",
+"text": "The silence is enormous. It's been waiting for someone to see it.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"SST11_005": {
+"speaker": "NOVA",
+"text": "It's a storm-spirit, the oldest of the islands. It wants the sky to remember it. That's all.",
+"dur": 5.46,
+"variants": [
+""
+]
+},
+"SST11_006": {
+"speaker": "STORMWATCHER RAVEN HOLT",
+"text": "The Eye's closing again. Gently, like a sigh. We'll remember it. All of us.",
+"dur": 4.53,
+"variants": [
+""
+]
+},
 "U01_001": {
 "speaker": "NOVA",
 "text": "Idris Bello. Solar engineer. He's the one who noticed the noon loss.",
@@ -136956,6 +141390,560 @@
 "ODILE|Just don't be obvious.": "STH12_002",
 "NOVA|Every eye in the city on her.": "STH12_003",
 "ODILE|She waved to a child. She hasn't done that in years. Thank you.": "STH12_004",
+"RANGER TOBIN HALE|I log every night. Eleven years, never a gap. Then three blank pages, in my own hand, and I remember nothing.": "SEG01_001",
+"NOVA|Blank pages in a careful man's book. Somebody took those nights from him.": "SEG01_002",
+"RANGER TOBIN HALE|Check the perimeter posts. If I walked, the posts will remember.": "SEG01_003",
+"NOVA|His boots, all the way round the station. Walking in a circle, in his sleep, for three nights.": "SEG01_004",
+"NOVA|Something kept him walking. The posts are scratched with a pattern, a tally he doesn't remember cutting.": "SEG01_005",
+"RANGER TOBIN HALE|A tally. Counting down. Then I'll put the pages back as they are: blank, and marked. Let the next ranger wonder.": "SEG01_006",
+"MARGIT LOWE|Forty lamps behind the water. My mother lit them, and hers. Somebody's been putting them out before I reach the end.": "SEG02_001",
+"NOVA|Forty lamps and one thing in the dark that doesn't like light.": "SEG02_002",
+"MARGIT LOWE|I can't fight it. You can. Please.": "SEG02_003",
+"NOVA|Mist-walkers. They feed on warmth and they're drawn to flame. The lamps are bait and she never knew.": "SEG02_004",
+"NOVA|That's the last of them. The lamps can burn.": "SEG02_005",
+"MARGIT LOWE|Every one lit, and nothing tried to snuff them. My mother would have wept. I think I will, a little.": "SEG02_006",
+"WARDEN ISOLDE FENN|The oldest tree in Eldergrove is singing. Not a sound you hear with the ears. You feel it in your back teeth.": "SEG03_001",
+"NOVA|I feel it too. It isn't distress. It's a question.": "SEG03_002",
+"WARDEN ISOLDE FENN|Stand at the heart and answer it. I don't know with what. Try honesty.": "SEG03_003",
+"NOVA|Closer. It's quieter here. Like holding your breath together.": "SEG03_004",
+"NOVA|It wanted someone to stand beside it. That's all. It was lonely, or something close.": "SEG03_005",
+"WARDEN ISOLDE FENN|The stones have stopped cracking. What did you say to it?": "SEG03_006",
+"PLAYER|Nothing. I just stayed.": "SEG03_007",
+"WARDEN ISOLDE FENN|Then it's better company than most of us.": "SEG03_008",
+"SHRINEKEEPER LYSANDRA|Every dawn the offering bowls are bare. Not a crumb, not a coin. The pilgrims think it's the moon's blessing. It is not.": "SEG04_001",
+"NOVA|Moon doesn't leave boot prints. These are bare, narrow, and too many.": "SEG04_002",
+"SHRINEKEEPER LYSANDRA|Watch tonight. Don't frighten whatever comes. Unless it deserves it.": "SEG04_003",
+"NOVA|Movement in the trees. Small figures. Quiet. Hungry.": "SEG04_004",
+"NOVA|Scavenger children from the lowland. Cold and hungry, and very sorry. The ones who came with knives were not children.": "SEG04_005",
+"SHRINEKEEPER LYSANDRA|Children. Then the bowls were never stolen; they were answered. I'll put out twice as much. The moon will not mind.": "SEG04_006",
+"SURVEYOR ALDOUS PRYCE|Twelve stones. Twelve, I swear, in the spring survey. Thirteen today, and the thirteenth is wet, as if it just came up from the ground.": "SEG05_001",
+"NOVA|It did. Something is being added to the circle.": "SEG05_002",
+"SURVEYOR ALDOUS PRYCE|I'd like to know what the thirteenth one is for. But not alone.": "SEG05_003",
+"NOVA|The new stone is a doorway the others were built to keep shut. Things are climbing out of it.": "SEG05_004",
+"NOVA|The circle's sealed again. The thirteenth stone is plain rock now. It will stay that way unless someone counts wrong.": "SEG05_005",
+"SURVEYOR ALDOUS PRYCE|Thirteen in my notes, and thirteen in the ground. I'll record it as an anomaly, and ask no one to believe me.": "SEG05_006",
+"FISHERMAN BEN ODARA|Three weeks, nothing but perch. Then this morning a brass bell, a child's shoe, and a radio still playing. Under the water.": "SEG06_001",
+"NOVA|The lake is giving things back. Things from somewhere it shouldn't have been.": "SEG06_002",
+"FISHERMAN BEN ODARA|The radio said a name. My brother's. He drowned there twenty years ago.": "SEG06_003",
+"NOVA|Footprints coming out of the lake. One set, bare, walking up to the reeds and back again.": "SEG06_004",
+"NOVA|A figure at the edge of the reeds who isn't quite there. It means no harm. It's looking for someone.": "SEG06_005",
+"FISHERMAN BEN ODARA|He's been looking for me all this time. I'll go out to the reeds and say hello. Thank you for not making it a fight.": "SEG06_006",
+"CAPTAIN RUTH KESTREL|The forest is reclaiming my runway a metre a night. And the plane brings insulin for the village.": "SEG07_001",
+"NOVA|Those aren't weeds. They're Fracture vines, and they move when you turn your back.": "SEG07_002",
+"CAPTAIN RUTH KESTREL|Cut the ends back. Keep them off until she lands. Please.": "SEG07_003",
+"NOVA|She's on approach. The vines are thickening.": "SEG07_004",
+"NOVA|Wheels down, smooth. The insulin crates are out before the vines can close.": "SEG07_005",
+"CAPTAIN RUTH KESTREL|Landed and unloaded. I'll plant something else here, something that doesn't move.": "SEG07_006",
+"HERBALIST OONA BRISCOE|Three people followed the lights last week and came back at noon, soaked and smiling, with no memory of where they'd been.": "SEG08_001",
+"NOVA|Lanternmoths. Pretty, harmless alone. Something is steering the swarm.": "SEG08_002",
+"HERBALIST OONA BRISCOE|Whatever's calling them lives deep in the wood. Find it before the next dusk.": "SEG08_003",
+"NOVA|An old signal beacon, half-buried, pulsing on the moths' favourite wavelength. Shut it off.": "SEG08_004",
+"NOVA|The swarm is scattering. They'll drift back to being moths.": "SEG08_005",
+"HERBALIST OONA BRISCOE|A beacon. Of course it was a machine and not a spirit. It's always a machine these days. Have some tea, operator.": "SEG08_006",
+"GRIMSBY TAM|My grandfather burned charcoal here and so did his. The trees around my kiln are turning to glass, a branch at a time. I'm not leaving.": "SEG09_001",
+"NOVA|He knows it's dangerous. That isn't the reason he's staying.": "SEG09_002",
+"GRIMSBY TAM|But something's been hitting my stacks at night. I'd like that stopped. The trees I can mourn on my own.": "SEG09_003",
+"NOVA|Glass-skinned things, drawn to the heat of the kiln. They're the trees, in a way. What they become.": "SEG09_004",
+"NOVA|That's the last. He can keep his kilns a little longer.": "SEG09_005",
+"GRIMSBY TAM|One more burn, then. Take a sack for the road. Black and honest, and it'll keep you warm when the glass comes for you too.": "SEG09_006",
+"WARDEN EDMUND CROWE|Fourpence a head, a shilling a cart. The town never voted it, and the toll-taker wears no badge.": "SOH01_001",
+"NOVA|A toll on a bridge that's stood four hundred years. Bold.": "SOH01_002",
+"WARDEN EDMUND CROWE|I'd like the money back and the man gone. In that order, if it can be done quietly.": "SOH01_003",
+"NOVA|Six of them under the middle arch, counting coins. Not a soldier among them.": "SOH01_004",
+"NOVA|The strongbox is heavy. Whoever ran this didn't trust banks.": "SOH01_005",
+"WARDEN EDMUND CROWE|Every penny goes back to the market stalls. The bridge is free again, as it was meant to be.": "SOH01_006",
+"PRECENTOR HESTER WYN|Twenty singers, and not one can hold a note this morning. They open their mouths and a sound like wind comes out.": "SOH02_001",
+"NOVA|That isn't illness. Something in the nave is tuning them to a different pitch.": "SOH02_002",
+"PRECENTOR HESTER WYN|Please, look at the organ. It's been playing itself since midnight.": "SOH02_003",
+"NOVA|There's a resonator wired behind the pipes, broadcasting a low tone. It's drowning the choir out.": "SOH02_004",
+"NOVA|Quiet. The air feels clean again.": "SOH02_005",
+"PRECENTOR HESTER WYN|They found their voices the moment it stopped. We'll sing the dawn in, late, and twice as glad.": "SOH02_006",
+"GARETH IRONSIDE|My apprentice took my father's hammer last night and ran for the mill. He's fifteen. I'm not angry. I'm afraid.": "SOH03_001",
+"NOVA|The hammer's ordinary. The boy isn't the one to worry about. Something's been following him.": "SOH03_002",
+"GARETH IRONSIDE|Bring him back. The hammer's the lesser matter.": "SOH03_003",
+"NOVA|Small boots, running. A second set, heavier, keeping pace behind him.": "SOH03_004",
+"NOVA|There. In the mill yard. He's cornered and holding the hammer like a sword.": "SOH03_005",
+"GARETH IRONSIDE|You saw him off whatever was chasing him? Then the hammer's his. If he wants it, he'll have to earn the right to swing it.": "SOH03_006",
+"MILLER DOROTHEA PIKE|The flour's glowing. A little. Enough that the bakers won't touch it, and the town will be hungry by Friday.": "SOH04_001",
+"NOVA|Lightmoths in the grain. They're not poison. But nobody's going to eat bread that shines.": "SOH04_002",
+"MILLER DOROTHEA PIKE|Clear the store before the next sack is opened.": "SOH04_003",
+"NOVA|Larger than moths. They've been breeding in the bins.": "SOH04_004",
+"NOVA|Done. The grain's clean. It'll take a night to air.": "SOH04_005",
+"MILLER DOROTHEA PIKE|Clean flour, and bread on every table by Friday. You'll find a loaf at the inn with your name on it.": "SOH04_006",
+"INNKEEPER BARNABY SOOT|Silver pennies, old ones, stamped with a king nobody remembers. Every night someone pays with them and I never see who.": "SOH05_001",
+"NOVA|Coins from a reign that never happened. The Fracture minted them.": "SOH05_002",
+"INNKEEPER BARNABY SOOT|Stay the night and watch the door. Bring the customer to me, if you can.": "SOH05_003",
+"NOVA|The door opens. Nobody comes in. A glass slides across the bar anyway.": "SOH05_004",
+"NOVA|A sad, patient thing. It isn't dangerous. It just wants a drink and someone to talk to.": "SOH05_005",
+"INNKEEPER BARNABY SOOT|A ghost who pays. I've served worse. Leave its stool empty, and I'll see it has a tab.": "SOH05_006",
+"GUILDMASTER ROSALIND VANE|Three parties walked into ambushes last month. The contracts were forged, and my seal is on every one.": "SOH06_001",
+"NOVA|Somebody with access to the guild's own wax. An insider, or someone very patient.": "SOH06_002",
+"GUILDMASTER ROSALIND VANE|Find where the forgeries were printed. Discreetly.": "SOH06_003",
+"NOVA|Ink on the cobbles, a fine blue-black. It leads to a shuttered printing house.": "SOH06_004",
+"NOVA|Here. A press, a drawer of false seals, and a ledger listing who paid for each ambush.": "SOH06_005",
+"GUILDMASTER ROSALIND VANE|Names I know. Some are on my own council. Thank you, operator. This will be a difficult winter for the guild, and a better spring.": "SOH06_006",
+"CASTELLAN HUGO ASH|The crypt door was bricked up in my grandfather's day. It opened from the inside last night.": "SOH07_001",
+"NOVA|From the inside. Yes. That's worse than the other way.": "SOH07_002",
+"CASTELLAN HUGO ASH|I have six guards and none will go down. Will you?": "SOH07_003",
+"NOVA|The king's guard, or the shape of them. Armour with nothing in it, stamped from memory.": "SOH07_004",
+"NOVA|The bones are quiet again. The Fracture wrote the guard back, but it forgot to tell them to stay dead.": "SOH07_005",
+"CASTELLAN HUGO ASH|I'll have masons brick it up again tomorrow, with a better mortar. And a note, in case anyone is tempted.": "SOH07_006",
+"WIDOW MARGERY BELL|Thirty years of pennies, in a knitted purse, gone in the time it took to squeeze a melon. And this in its place. 'I'm sorry. I'll bring it back.'": "SOH08_001",
+"NOVA|Apologetic thieves are rare. Probably a child, or someone desperate.": "SOH08_002",
+"WIDOW MARGERY BELL|I don't want him hanged. I want to know why.": "SOH08_003",
+"NOVA|The note's wax is the clock-winder's. The tower.": "SOH08_004",
+"NOVA|He's on the top landing, with a feverish child and a purse he hasn't opened. He's been crying.": "SOH08_005",
+"WIDOW MARGERY BELL|A sick little girl. Oh, the fool. I'll bring her broth and keep my pennies. Some things are worth more than thirty years.": "SOH08_006",
+"REEVE ALDRIC THORNE|Bramblecote has fed Harrow apples for three hundred years. Now the trees are grey, and I say Ashford's poisoning our water.": "SOH09_001",
+"NOVA|It isn't Ashford. Something under the ground is feeding on the roots.": "SOH09_002",
+"REEVE ALDRIC THORNE|If not Ashford, then what? Find it before the harvest.": "SOH09_003",
+"NOVA|Fracture burrowers. They tunnel along the root lines and drink the trees dry.": "SOH09_004",
+"NOVA|That's the nest burnt out. The trees might come back.": "SOH09_005",
+"REEVE ALDRIC THORNE|Not Ashford. I owe them a barrel of cider and an apology, and it'll be hard to find the words for both.": "SOH09_006",
+"WARDEN GRACE PELLOW|We were lowering old Tom Hargreave, and the grave answered. Knocking, from underneath, steady as a heartbeat.": "SOH10_001",
+"NOVA|Not a body. A Fracture echo in the earth, mimicking what it heard.": "SOH10_002",
+"WARDEN GRACE PELLOW|Don't dig. Put it to rest the way it wants.": "SOH10_003",
+"NOVA|The echo answers the mourners. Keep them calm and give it nothing to copy.": "SOH10_004",
+"NOVA|The knocking slows. It's fading into the ground, like a tired child.": "SOH10_005",
+"WARDEN GRACE PELLOW|Lowered proper at last. He'd have laughed at the fuss. Thank you for keeping it quiet.": "SOH10_006",
+"ROPEWRIGHT ELSPETH NAIRN|I replace a span a week. This month I've replaced nine. Something is cutting them, or something is eating them.": "SVD01_001",
+"NOVA|Clean cuts and ragged chews. Two different culprits.": "SVD01_002",
+"ROPEWRIGHT ELSPETH NAIRN|Deal with the eaters. The cutters I'll handle with a sharp word.": "SVD01_003",
+"NOVA|Ropeworms, long and pale, the width of your wrist. They love tarred hemp.": "SVD01_004",
+"NOVA|The spans are clean. Tell her to switch to wire.": "SVD01_005",
+"ROPEWRIGHT ELSPETH NAIRN|Wire, woven with hemp so it keeps its charm. Clever. You'd make a passable ropewright yourself.": "SVD01_006",
+"LUMINIST ORSOLA BELL|The falls have glowed blue every night since before the village. Three nights ago it stopped. The children won't sleep.": "SVD02_001",
+"NOVA|The glow is living algae. Something upstream poisoned it, or starved it.": "SVD02_002",
+"LUMINIST ORSOLA BELL|Follow the water up. Whatever's wrong is at the top.": "SVD02_003",
+"NOVA|The water runs clear and dead. Not a glimmer in it.": "SVD02_004",
+"NOVA|A Fracture shard lodged in the spring, leaching something bitter. Pull it free.": "SVD02_005",
+"LUMINIST ORSOLA BELL|It's coming back. A glimmer in the spray. Oh, listen to the children cheering.": "SVD02_006",
+"DIVER NAOMI FLINT|A hundred years of undisturbed oysters and a tide that only opens the mouth for an hour a day. Half of it is mine and half is yours, if you'll keep the door.": "SVD03_001",
+"NOVA|An hour. Guard the cave mouth, and don't let anything in behind her.": "SVD03_002",
+"DIVER NAOMI FLINT|I'm going in. Shout when the water turns.": "SVD03_003",
+"NOVA|Creatures drawn by her splashing. Keep them off the entrance.": "SVD03_004",
+"NOVA|Tide's turning. She's coming out with a full net.": "SVD03_005",
+"DIVER NAOMI FLINT|A full half, as promised. I'll keep the best one for my daughter. You keep the rest and a friend in the village.": "SVD03_006",
+"OLD MOSS HARKER|I've pinned a letter to the bark every spring for forty years. This morning there was one pinned back. In my own handwriting.": "SVD04_001",
+"NOVA|The Fracture copies what it's shown. The Tree has been collecting his letters.": "SVD04_002",
+"OLD MOSS HARKER|I want to know what it wrote. But I'm afraid it'll be what I'd have said.": "SVD04_003",
+"NOVA|A hollow in the trunk, stuffed with paper. Every letter he's ever written, alive and quietly rearranged.": "SVD04_004",
+"NOVA|The reply's simple. 'I am listening.' That's all it says.": "SVD04_005",
+"OLD MOSS HARKER|'I am listening.' Well. That's more than most folk manage. I'll write again in spring, and say more.": "SVD04_006",
+"MOOTMASTER JOLYON FARR|Tonight's the feast, two hundred guests, and the cellars are full of growling. Not rats.": "SVD05_001",
+"NOVA|Cellar hounds. They nest under old stone and come up when the floors are warm.": "SVD05_002",
+"MOOTMASTER JOLYON FARR|I'd rather not ruin the evening by getting eaten.": "SVD05_003",
+"NOVA|Six, maybe seven. Don't make it loud; the guests are arriving.": "SVD05_004",
+"NOVA|Cellar's clear. The feast can go ahead.": "SVD05_005",
+"MOOTMASTER JOLYON FARR|Two hundred guests, and not one of them the wiser. You'll sit at my table. I insist.": "SVD05_006",
+"QUARTERMASTER DELIA MARSH|Antibiotics, bandages, and the good coffee. In that order. The depot at the port has it, but the forest road's cut.": "SVD06_001",
+"NOVA|Cut by what? She'll tell you on the way.": "SVD06_002",
+"QUARTERMASTER DELIA MARSH|Drive it yourself. I can't spare an escort.": "SVD06_003",
+"NOVA|The road's clear for now. The ambush site is the second bridge.": "SVD06_004",
+"NOVA|You made it through. The crates are intact.": "SVD06_005",
+"QUARTERMASTER DELIA MARSH|Antibiotics and coffee. You may be my favourite person in the forest, operator.": "SVD06_006",
+"ARCHAEOLOGIST PIERS DELANEY|The ruins were a temple of some kind. Every night the walls rearrange themselves, a little. My survey is wrong by morning.": "SVD07_001",
+"NOVA|The Fracture is redesigning the building. Badly.": "SVD07_002",
+"ARCHAEOLOGIST PIERS DELANEY|Get a reading from the inner sanctum before it shuts itself.": "SVD07_003",
+"NOVA|An old sensor array under the altar. It still works. Jack in.": "SVD07_004",
+"NOVA|Done. The reading shows the temple was built to keep something shut. The Fracture is undoing it.": "SVD07_005",
+"ARCHAEOLOGIST PIERS DELANEY|A ward, not a temple. Something was kept here, and now the ward is coming apart. I'd better write this up before I lose my nerve.": "SVD07_006",
+"BEEKEEPER LUCINDA FROST|A hundred hives and not one bee. They left in the night, all together. Bees don't do that.": "SVD08_001",
+"NOVA|They were driven out. Something in the grove is scaring them.": "SVD08_002",
+"BEEKEEPER LUCINDA FROST|Find what frightened them. Then I'll call them home.": "SVD08_003",
+"NOVA|A line of dead blossoms. Something is souring the pollen.": "SVD08_004",
+"NOVA|A sickly, glowing fungus on the oldest oaks. It's the source. Burn it out.": "SVD08_005",
+"BEEKEEPER LUCINDA FROST|Listen. That's them, coming back. The whole hum, rising. Thank you. I'll send a pot of honey to the outpost in your name.": "SVD08_006",
+"CONTROLLER NIALL STRAND|Six planes circling and the fog's thick as wool. The radar sees shapes in it that aren't aircraft.": "SVD09_001",
+"NOVA|Fracture mist. It wears memories like coats. The shapes are old pilots, flying old routes.": "SVD09_002",
+"CONTROLLER NIALL STRAND|I need the runway clear and the beacons lit. Please.": "SVD09_003",
+"NOVA|The shapes are drifting toward the runway lights. They want to land.": "SVD09_004",
+"NOVA|It's thinning. The last of them vanished over the trees. They seem at peace.": "SVD09_005",
+"CONTROLLER NIALL STRAND|Six planes down safe. And one more, a ghost, that thanked me over the radio. I'll log it. I think I'll log it.": "SVD09_006",
+"HARBOURMASTER LENA OKONKWO|Timber doesn't hum. Three crates did, last night, and the manifest says oak.": "SVD10_001",
+"NOVA|Raw shards. Unregulated, and dangerous to ship.": "SVD10_002",
+"HARBOURMASTER LENA OKONKWO|The crates are in a warehouse by the quay. Guarded. Take them quietly.": "SVD10_003",
+"NOVA|Seven guards, all armed, all paid not to ask questions.": "SVD10_004",
+"NOVA|The crates are sealed. The manifest's signature is a familiar hand: a shipping agent in the town.": "SVD10_005",
+"HARBOURMASTER LENA OKONKWO|The agent's signed his own warrant. I'll see the shards safely stored. The port stays honest, one inspection at a time.": "SVD10_006",
+"FERRYMAN ABEL DRUMM|Every fare this week's been paid in green, slimy old coin. Fine by me, silver's silver. But the payers never step off the other side.": "SSW01_001",
+"NOVA|The passengers aren't arriving. They're being taken somewhere between the banks.": "SSW01_002",
+"FERRYMAN ABEL DRUMM|Ride the evening crossing with me. I'd like a witness.": "SSW01_003",
+"NOVA|Bubbles. Something large keeps pace with the hull, just under the surface.": "SSW01_004",
+"NOVA|It let go. Whatever it was, it's full, and it isn't coming back tonight.": "SSW01_005",
+"FERRYMAN ABEL DRUMM|A river-thing with a coin habit. Well, everybody's got a vice. I'll not charge you, and I'll not ask what you did to it.": "SSW01_006",
+"TOWNWARDEN PRUDENCE CREEK|A plank a night, gone under. The tide's the same as ever. Something is pulling from below.": "SSW02_001",
+"NOVA|Hooked roots, threaded through the piles. They're pulling the town down, slowly.": "SSW02_002",
+"TOWNWARDEN PRUDENCE CREEK|Cut them out from the piles. I'll keep the folk off the walks.": "SSW02_003",
+"NOVA|Living roots with a thousand small teeth. Fire works. So does a blade.": "SSW02_004",
+"NOVA|The piles are clean. They'll hold.": "SSW02_005",
+"TOWNWARDEN PRUDENCE CREEK|Solid underfoot again. I'll have the carpenters out tomorrow. You've saved a whole town from wet feet.": "SSW02_006",
+"PRIESTESS SABINE VARGA|The temple repeats everything said within. Lately it repeats things no one has said. Words I don't know. A child's name.": "SSW03_001",
+"NOVA|The temple's picking up an older speech. Something drowned there and is trying to talk.": "SSW03_002",
+"PRIESTESS SABINE VARGA|Go inside and listen. I can't. I'm afraid I'd know the name.": "SSW03_003",
+"NOVA|Quiet now. Wait. The water's speaking.": "SSW03_004",
+"NOVA|'Mama.' That's all it says. A child, drowned, calling a mother who never came.": "SSW03_005",
+"PRIESTESS SABINE VARGA|I know that voice. My sister's child, lost in the flood. I'll sit with her tonight, and say her name aloud until the walls have learned it.": "SSW03_006",
+"HUBMASTER DEKKER SLOANE|Someone cut the marker buoys and greased the props of the favourites. The race is in an hour and I'm short of honest racers.": "SSW04_001",
+"NOVA|You're an honest racer, apparently. Congratulations.": "SSW04_002",
+"HUBMASTER DEKKER SLOANE|Run the course. Win it, and the crooks lose their bets.": "SSW04_003",
+"NOVA|Fast, and don't clip the reeds. They're thicker than they look.": "SSW04_004",
+"NOVA|First across the line. The crowd is losing its mind.": "SSW04_005",
+"HUBMASTER DEKKER SLOANE|First place, and the crooked bookies will be paying me, not you. Here's the purse. Don't spend it all on fuel.": "SSW04_006",
+"DEALER OSWIN PERCH|I sold a brass compass last week. It came back on its own this morning, ticking. Third time. I'm beginning to think it wants to be here.": "SSW05_001",
+"NOVA|An object tied to a place. It keeps returning to whatever it was buried with.": "SSW05_002",
+"DEALER OSWIN PERCH|Find where it came from. Put it back. Please.": "SSW05_003",
+"NOVA|The needle points at a sunk skiff half a mile out. It's leading you there.": "SSW05_004",
+"NOVA|A grave. A sailor, with an empty hand, waiting for his compass.": "SSW05_005",
+"DEALER OSWIN PERCH|Not returned, then, but delivered. Good. I'll mark the chest 'not for sale' and sleep properly for once.": "SSW05_006",
+"GUIDE MARISOL TEAGUE|A family of four, forty hours ago. The maze moves but it never held anyone this long. I've walked every channel and found nothing.": "SSW06_001",
+"NOVA|It's not the maze. It's a Fracture fold. They're here but a step to the side.": "SSW06_002",
+"GUIDE MARISOL TEAGUE|Find them. Please. The youngest is six.": "SSW06_003",
+"NOVA|The air ripples there, between two trunks. Step through carefully. Together.": "SSW06_004",
+"NOVA|Four people, frightened and hungry but whole. They've been walking in a circle for two days.": "SSW06_005",
+"GUIDE MARISOL TEAGUE|All four, alive. I'll never take a tour through the heart again. Thank you. The little one wants to say thanks herself.": "SSW06_006",
+"SURVEYOR IMOGEN CALDER|The flood is due in a day. Everything below the causeway goes under for a season. I'd like it mapped first. I'd like to be alive afterwards.": "SSW07_001",
+"NOVA|Reasonable ambitions. I'll watch your back.": "SSW07_002",
+"SURVEYOR IMOGEN CALDER|Stay close. I'll call the marks, you keep the teeth off me.": "SSW07_003",
+"NOVA|Things in the water, drawn by the tripod's tapping.": "SSW07_004",
+"NOVA|That's all eight markers. She's got her map.": "SSW07_005",
+"SURVEYOR IMOGEN CALDER|A complete chart, and the water's already rising. You'll be named in the margin. Small print, but permanent.": "SSW07_006",
+"PORTMASTER AGATHA BROOM|Nine boats this month, and not a crate on any manifest. They land at night at the old jetty and the carters never come back for a second load.": "SSW08_001",
+"NOVA|The cargo's Fracture-active. Lit, warm, humming.": "SSW08_002",
+"PORTMASTER AGATHA BROOM|Catch them at the jetty. I want the lot.": "SSW08_003",
+"NOVA|Seven of them, armed and nervous.": "SSW08_004",
+"NOVA|The crates are sealed shards, the raw kind. Whoever buys them has a use for a lot of power.": "SSW08_005",
+"PORTMASTER AGATHA BROOM|Confiscated and catalogued. Nine boats' worth of trouble, off my quay. You've my gratitude and a standing invitation to the customs dinner.": "SSW08_006",
+"RANGER CORMAC BLYTHE|My patrol boat went into the sink with two of my crew. It didn't sink. It went sideways. The radio still works, barely.": "SSW09_001",
+"NOVA|The Sink folds space. They're alive. Somewhere.": "SSW09_002",
+"RANGER CORMAC BLYTHE|Can you get them out?": "SSW09_003",
+"NOVA|Tune the set to the fold. It's a faint carrier, but it's theirs.": "SSW09_004",
+"NOVA|Got them. They're coming back through, bow first.": "SSW09_005",
+"RANGER CORMAC BLYTHE|Both of them, wet and angry and alive. Fix the radio, they said. They'll be telling that one for years.": "SSW09_006",
+"MECHANIC ROSALIE DUNN|A cargo plane, nose-down in the reeds. Good engines, if I can get at them before the scavengers do.": "SSW10_001",
+"NOVA|And before the things that live in the reeds get curious.": "SSW10_002",
+"MECHANIC ROSALIE DUNN|I'll work. You keep the reeds clear.": "SSW10_003",
+"NOVA|Movement in the water on all sides. She needs another quarter hour.": "SSW10_004",
+"NOVA|Both engines out and on the sled.": "SSW10_005",
+"MECHANIC ROSALIE DUNN|Two good engines and a fuselage for scrap. I'll run the hangar lights on them for a month. Swing by and take your pick of the spares.": "SSW10_006",
+"SCAVENGER TEMPEST RUIZ|Clear crystal's worth a fortune this season. Cracked, it's worth nothing and the edges take your hands off. I need six clean blocks, and a second pair of eyes.": "SCB01_001",
+"NOVA|Clean glass, in a field that shatters underfoot. Step lightly.": "SCB01_002",
+"SCAVENGER TEMPEST RUIZ|The winds turn at dusk. Be quick.": "SCB01_003",
+"NOVA|The seam's ahead. The ground rings like a bell under your boots.": "SCB01_004",
+"NOVA|Six blocks, flawless. Carry them carefully.": "SCB01_005",
+"SCAVENGER TEMPEST RUIZ|Flawless. Not a fleck. Half the price is yours, and I'll bring you in on the next run if you'll have me.": "SCB01_006",
+"PRISMWARDEN HALVARD CROSS|The Prism has always split sunlight into seven colours. This morning I counted eight. The eighth one I can't name, and it makes my teeth ache.": "SCB02_001",
+"NOVA|A colour that isn't in the spectrum. That shouldn't exist, and it's casting shadows.": "SCB02_002",
+"PRISMWARDEN HALVARD CROSS|Whatever's making it is behind the crystal. Please look.": "SCB02_003",
+"NOVA|Light-feeders. They bend the beams to make the new colour, and they're multiplying.": "SCB02_004",
+"NOVA|The eighth colour's fading. The Prism is back to seven.": "SCB02_005",
+"PRISMWARDEN HALVARD CROSS|Seven. I counted twice. It's a relief, and a little disappointing. I'd like to have named the eighth.": "SCB02_006",
+"FOREMAN BRANWELL DAY|Eleven men behind a fallen seam, a hundred metres down. They have air for six hours, and the tunnel won't take another blast.": "SCB03_001",
+"NOVA|The crystals are singing. Any loud noise brings down more. We go in quietly.": "SCB03_002",
+"FOREMAN BRANWELL DAY|Reach them by the old ventilation shaft. It's narrow, and it's not empty.": "SCB03_003",
+"NOVA|Crystal-skinned crawlers. They nest where the stone is warm.": "SCB03_004",
+"NOVA|The shaft's clear. Eleven lamps, ahead. They're waving.": "SCB03_005",
+"FOREMAN BRANWELL DAY|Eleven men, every one of them. My hands are shaking. I'll say it again later, when I can hold a cup: thank you.": "SCB03_006",
+"MUSICIAN CALLIOPE REED|The canyons sing back in chords, if you hit the right note. I want to record it. The best spot is three bends in, where the bandits gather.": "SCB04_001",
+"NOVA|She'll need a guard, and a quiet moment.": "SCB04_002",
+"MUSICIAN CALLIOPE REED|Just hold them off for one song. Four minutes. I promise to make them worth it.": "SCB04_003",
+"NOVA|The bandits are coming in waves. She's singing. Don't stop her.": "SCB04_004",
+"NOVA|Take's done. It's the strangest, most beautiful chord I've ever heard.": "SCB04_005",
+"MUSICIAN CALLIOPE REED|One take, perfect. I'll play it at the next festival and say it was written by the canyon and a stranger.": "SCB04_006",
+"NOMAD TESS AMBER|A city on the horizon, domes and towers, in the same place every noon. Four caravans followed it last month. Two turned up. Half of each.": "SCB05_001",
+"NOVA|The valley bends the light into bait. Something is feeding on the travellers who follow it.": "SCB05_002",
+"NOMAD TESS AMBER|Find the thing at the centre of the mirage. Not the city. The hunger.": "SCB05_003",
+"NOVA|The heat shimmer bends toward one spot. A crater, glittering.": "SCB05_004",
+"NOVA|Crystal lure-beast, half-buried. It sings the mirage up. Kill the lure and the city goes with it.": "SCB05_005",
+"NOMAD TESS AMBER|No more city. Just heat and honest sand. The next caravans will pass by, and none of them will know what you saved them from.": "SCB05_006",
+"ENGINEER ODALYS MERCER|The Spire's lens is a quarter-degree off, enough to throw the beam into the dunes. Ships and convoys use it. I need it re-aligned by hand from the top.": "SCB06_001",
+"NOVA|A climb, and a hack at the top.": "SCB06_002",
+"ENGINEER ODALYS MERCER|I'll hold the base. You go up.": "SCB06_003",
+"NOVA|The control panel is frost-burned. Nudge the alignment in small steps.": "SCB06_004",
+"NOVA|Locked true. The beam is steady, and lovely.": "SCB06_005",
+"ENGINEER ODALYS MERCER|I can see it from here, a clean white line on the horizon. Convoys will sleep easy. Thanks for the climb.": "SCB06_006",
+"PROFESSOR ULRIKA SANDE|Six graduate students at the lip of the Rifts. Their generator hums, their radio's silent, and I can see their lamps. They haven't moved in two days.": "SCB07_001",
+"NOVA|Caught in a stillness. The rifts stop time in places. Go gently.": "SCB07_002",
+"PROFESSOR ULRIKA SANDE|I can't go. I've a weak heart. Bring them home, please.": "SCB07_003",
+"NOVA|There they are. Six of them, mid-step. The air around them's thick as syrup.": "SCB07_004",
+"NOVA|They're moving again the moment you cross the line. Bewildered, and unhurt.": "SCB07_005",
+"PROFESSOR ULRIKA SANDE|All six. They say they only blinked. The rest of the grant can wait; I'm taking them home for hot soup.": "SCB07_006",
+"HARBOURER JONAH MAC|Twelve men with guns on my jetty. The boats can't land, the scavengers can't eat. I'm a harbourer, not a soldier.": "SCB08_001",
+"NOVA|Twelve is a lot, but most of them are hired cheap. Break the leaders and the rest will scatter.": "SCB08_002",
+"HARBOURER JONAH MAC|Please, before the next tide. I've a hundred mouths waiting.": "SCB08_003",
+"NOVA|Eight on the planks and the rest on the boats. Clean and quick.": "SCB08_004",
+"NOVA|The pirate flag's down. The jetty is yours again.": "SCB08_005",
+"HARBOURER JONAH MAC|First boat's already in. Fish for the whole of Scavenger's Rest tonight. You'll get the first plate, operator.": "SCB08_006",
+"HERMIT LAZARUS QUILL|There's a crystal in the eighth gallery the size of a house, and it breathes. Slowly. I've counted the breaths for twenty years.": "SCB09_001",
+"NOVA|Twenty years of watching a rock. He's either mad or the only sane man in the Badlands.": "SCB09_002",
+"HERMIT LAZARUS QUILL|Somebody's digging toward it. Stop them before they wake it.": "SCB09_003",
+"NOVA|Hired diggers with a charge. The crystal is humming, as if it knows.": "SCB09_004",
+"NOVA|The charge is defused. The crystal is still breathing. Slowly, slowly.": "SCB09_005",
+"HERMIT LAZARUS QUILL|Asleep. Good. Twenty more years of counting, if it lets me. If it wakes, I hope it's kind.": "SCB09_006",
+"CARAVAN-MASTER ISOLT BREY|A wind full of glass needles. Three of my wagons are pinned in the open, and the drivers can't see to move.": "SCB10_001",
+"NOVA|The needles cut lightly, but a lot of light cuts add up. Guide them out.": "SCB10_002",
+"CARAVAN-MASTER ISOLT BREY|I'll drive the lead wagon. Clear the path, and keep the needles off the mules.": "SCB10_003",
+"NOVA|Headlights on. Follow the road markers, ignore the mirages.": "SCB10_004",
+"NOVA|Clear of the storm. All three wagons behind you.": "SCB10_005",
+"CARAVAN-MASTER ISOLT BREY|Three wagons, no casualties, and the glass intact. I'll tell every caravan to ask for you by name.": "SCB10_006",
+"BOATWRIGHT KAI LOMBARD|I've a commission for a racing sloop and the best keel timber sank in the lagoon forty years ago. I can't dive it. The water's wrong.": "SAZ01_001",
+"NOVA|Wrong how? Dead still, and glowing at the edges.": "SAZ01_002",
+"BOATWRIGHT KAI LOMBARD|Mark the log for me. I'll fetch it with the winch once it's safe.": "SAZ01_003",
+"NOVA|Lagoon-stalkers. They hang in the shallows like glass and bite when you step.": "SAZ01_004",
+"NOVA|The log is there, heart-oak, black with age. Tie it off.": "SAZ01_005",
+"BOATWRIGHT KAI LOMBARD|Heart-oak, perfectly preserved. She'll sail like a dream. I'll name her after something brave.": "SAZ01_006",
+"COMMODORE JUNO FAIRBANKS|Forty boats, a thousand spectators, and the starting-line buoys keep sinking. Something is pulling them down from below.": "SAZ02_001",
+"NOVA|Fracture eels, probably. They're drawn to the marina's lights.": "SAZ02_002",
+"COMMODORE JUNO FAIRBANKS|Clear the line before noon. I'd hate to cancel.": "SAZ02_003",
+"NOVA|Bright, slippery, and angry. Work fast.": "SAZ02_004",
+"NOVA|The buoys are bobbing again. The line is clean.": "SAZ02_005",
+"COMMODORE JUNO FAIRBANKS|The regatta goes ahead. I'll dedicate the first race to you, and not tell a soul why.": "SAZ02_006",
+"KEEPER MIRABEL STORME|My daughter says the lamp blinks back at her. Three long, two short. I thought it was imagination. Then I saw it myself.": "SAZ03_001",
+"NOVA|Morse? Let me listen. It's asking for help. It's the ship that foundered here in the storm.": "SAZ03_002",
+"KEEPER MIRABEL STORME|What do they want?": "SAZ03_003",
+"NOVA|A hull wedged in the rocks below the gallery. A lantern still burns in the wheelhouse.": "SAZ03_004",
+"NOVA|The crew's log, under glass. It names a missing child. They want the family told.": "SAZ03_005",
+"KEEPER MIRABEL STORME|I'll send word to the port authority tonight. The lamp can rest, and so can they. Thank you.": "SAZ03_006",
+"CURATOR EZEKIEL PRIOR|Every morning, the cannon face a new direction, the flags have swapped places, and the muskets are stacked like firewood. The guard says he's seen nobody.": "SAZ04_001",
+"NOVA|The fort's memory is replaying. Garrison routines, centuries old.": "SAZ04_002",
+"CURATOR EZEKIEL PRIOR|Lay them to rest, would you? Gently.": "SAZ04_003",
+"NOVA|The garrison's forming up. Don't fire. Let them finish.": "SAZ04_004",
+"NOVA|Dismissed, at last. The bugle fades.": "SAZ04_005",
+"CURATOR EZEKIEL PRIOR|Every exhibit in its place this morning, for the first time in a month. The ghosts have finished their watch.": "SAZ04_006",
+"DIVEMASTER ANAIS ROUX|Six divers in the caves, tide's turned, and the exit is closing. They have forty minutes of air.": "SAZ05_001",
+"NOVA|The cave mouth's guarded. Something large has moved into it.": "SAZ05_002",
+"DIVEMASTER ANAIS ROUX|Clear it, and I'll lead them out. Go!": "SAZ05_003",
+"NOVA|A reef-hound, and its pups. Fast, and angry.": "SAZ05_004",
+"NOVA|The mouth's clear. Bubbles, coming up.": "SAZ05_005",
+"DIVEMASTER ANAIS ROUX|Six on the deck, coughing and grinning. I'll do the safety briefing again, slower.": "SAZ05_006",
+"STALLHOLDER PENNY OYELARAN|Every Friday my catch turns in an hour. Fresh at dawn, green by nine. My neighbours say it's the heat. I say it's somebody's hand.": "SAZ06_001",
+"NOVA|A chemical on the ice. Somebody is dosing it.": "SAZ06_002",
+"STALLHOLDER PENNY OYELARAN|Watch the stalls tonight. I'll bet you a fish supper I'm right.": "SAZ06_003",
+"NOVA|Footprints in the wet. A man in waders, carrying a flask.": "SAZ06_004",
+"NOVA|Caught. He's the rival's nephew, and he's crying into his flask. He owes a debt.": "SAZ06_005",
+"STALLHOLDER PENNY OYELARAN|A debt, and a desperate boy. I'll pay half of it, if he'll work my stall. Better a friend than an enemy.": "SAZ06_006",
+"VOLCANOLOGIST RAFAEL ORTEGA|The vent's spitting a cloud that glassifies metal. My sensors turned to crystal last night. Good news, it's not a true eruption. Bad news, it could become one.": "SAZ07_001",
+"NOVA|The vent's choked by a Fracture shard. Clear it and it'll settle.": "SAZ07_002",
+"VOLCANOLOGIST RAFAEL ORTEGA|I'll cover you from the rim. Go.": "SAZ07_003",
+"NOVA|The old release valve's glassed over, but the override still works.": "SAZ07_004",
+"NOVA|Pressure's dropping. It's venting clean.": "SAZ07_005",
+"VOLCANOLOGIST RAFAEL ORTEGA|Readings are flat. The mountain will sleep for another thousand years. I'll frame one of the glass sensors in your honour.": "SAZ07_006",
+"SHOP STEWARD LOLA BANKS|He's been using half the rivets on every hull. We found out when a launch split in the slip. We won't work till he's gone.": "SAZ08_001",
+"NOVA|Half-riveted hulls. People would have died at sea.": "SAZ08_002",
+"SHOP STEWARD LOLA BANKS|He's hiding in the boiler shed with the ledgers. Get them.": "SAZ08_003",
+"NOVA|His private guards. Six of them, edgy.": "SAZ08_004",
+"NOVA|The ledgers show the payments. The owner's name is on all of them.": "SAZ08_005",
+"SHOP STEWARD LOLA BANKS|Proof, in his own hand. We go back to work tomorrow, and every hull gets a full count. Thank you, operator.": "SAZ08_006",
+"PILOT CASSIUS WREN|I put her down in the lagoon and she's going under. Five passengers, none on my manifest. One of them's hurt.": "SAZ09_001",
+"NOVA|Unknown passengers, a crash, and a lagoon full of eels. Go.": "SAZ09_002",
+"PILOT CASSIUS WREN|Get them to shore. I'll stay with the plane.": "SAZ09_003",
+"NOVA|There she is, floating tail-up. Swing alongside.": "SAZ09_004",
+"NOVA|Five aboard, one bleeding. Head for the marina.": "SAZ09_005",
+"PILOT CASSIUS WREN|All five ashore, and the wounded one's stable. Whoever they are, they're alive. I'll sort the paperwork once I've stopped shaking.": "SAZ09_006",
+"OLD TIDE MORGAN PELL|Fifty years I've sung the tide in. Lately it sings back, in my wife's voice. She's been gone since the flood.": "SAZ10_001",
+"NOVA|The water's mimicking what it's heard. Not her. But it's comforting him.": "SAZ10_002",
+"OLD TIDE MORGAN PELL|Tell me if I'm foolish to keep singing.": "SAZ10_003",
+"NOVA|The water rises and falls with the tune. It isn't a threat. Just a lonely sea.": "SAZ10_004",
+"NOVA|The song fades with the dawn. It's done, for now.": "SAZ10_005",
+"OLD TIDE MORGAN PELL|Not foolish. Just old. I'll go on singing, and the sea can answer with whatever voice it likes.": "SAZ10_006",
+"FARMER HANNAH ASHBY|Nineteen scarecrows in the barley. Every morning there are fewer in their posts and more footprints between the rows.": "SGR01_001",
+"NOVA|Fracture-animated straw. They're harmless alone. Together, they trample.": "SGR01_002",
+"FARMER HANNAH ASHBY|Put them down, would you? I'll not sleep until my fields are still.": "SGR01_003",
+"NOVA|Straw and turnip heads, creaking in the wind. They won't bleed.": "SGR01_004",
+"NOVA|That's the last of them. The barley's mostly intact.": "SGR01_005",
+"FARMER HANNAH ASHBY|Nineteen tidy piles. I'll burn them at harvest, with a thank-you to each. It's only right.": "SGR01_006",
+"MILLWRIGHT SAMSON TIBB|The ridge mill lost two sails in the gale. Without it, three villages have no flour. I've the cloth, I've the poles, I need a fourth pair of hands.": "SGR02_001",
+"NOVA|And someone to keep the crows off. Big ones.": "SGR02_002",
+"MILLWRIGHT SAMSON TIBB|Hold the ridge while I rig.": "SGR02_003",
+"NOVA|Carrion birds, Fracture-grown, and the size of dogs.": "SGR02_004",
+"NOVA|Last sail's up. The mill turns.": "SGR02_005",
+"MILLWRIGHT SAMSON TIBB|Listen to her go. Flour by tomorrow, and bread by Sunday. I'll send the first loaf your way.": "SGR02_006",
+"RANCHER DOLORES VEGA|Two hundred head in a panic, and the village is in the path. Something upwind has scared them witless.": "SGR03_001",
+"NOVA|Predator scent, Fracture-grown. Get between them and the village.": "SGR03_002",
+"RANCHER DOLORES VEGA|Drive them round the old mill. I'll turn them with the riders.": "SGR03_003",
+"NOVA|Keep to the left flank. Crowd them toward the mill.": "SGR03_004",
+"NOVA|They're turning. The herd's past the village and slowing.": "SGR03_005",
+"RANCHER DOLORES VEGA|Two hundred, and not a calf lost. The village is safe, the beasts are home, and I owe you a saddle.": "SGR03_006",
+"WIDOWER ELIAS MERRICK|Every dusk, she hums in the wheelhouse. The tune she hummed when we first met. It isn't her, is it?": "SGR04_001",
+"NOVA|I'm sorry. It's an echo, recorded in the stone. But it isn't cruel.": "SGR04_002",
+"WIDOWER ELIAS MERRICK|Is there any harm in it? Tell me honestly.": "SGR04_003",
+"NOVA|Listen. It's coming from the beam. An old music box, wedged in the wood.": "SGR04_004",
+"NOVA|A music box, a gift once given. It's been playing itself for years. Nothing more.": "SGR04_005",
+"WIDOWER ELIAS MERRICK|I gave it to her on our wedding day. I thought I'd lost it. It's been here all along, waiting to be found. Thank you.": "SGR04_006",
+"ORCHARDIST BEATRIX SUNFALL|My pickers are robbed every evening at the lower gate. Fruit, wages, shoes. I'd like to know who would rob a person of their shoes.": "SGR05_001",
+"NOVA|A gang. Probably fencing the fruit in the next town.": "SGR05_002",
+"ORCHARDIST BEATRIX SUNFALL|Send them on their way. Firmly, if you please.": "SGR05_003",
+"NOVA|Seven of them, in the shadows. They're not even armed well.": "SGR05_004",
+"NOVA|That's the gang. The shoes are in a sack, somewhat worn.": "SGR05_005",
+"ORCHARDIST BEATRIX SUNFALL|Shoes and all returned. The pickers are smiling again. I'll put a crate of apples on your doorstep, wherever that is.": "SGR05_006",
+"FISHERMAN TOBY CLARKE|The lake has two skies. The one above's blue. The one in the water is dusk, with two moons. My boat won't go out on it.": "SGR06_001",
+"NOVA|A window, not a reflection. Something is looking up at us from somewhere else.": "SGR06_002",
+"FISHERMAN TOBY CLARKE|I'd like it shut. The moons give me nightmares.": "SGR06_003",
+"NOVA|An antique marker buoy with a faulty resonator. It's been holding the window open.": "SGR06_004",
+"NOVA|Shut. The water's one sky again.": "SGR06_005",
+"FISHERMAN TOBY CLARKE|One sky, one moon. I'll put my boat out tomorrow at dawn, and the perch had better be biting.": "SGR06_006",
+"SIGNALMAN ARCHIE LOWRY|Every night at eleven the signals change for a train that doesn't exist. I switch the points and the whistle blows and nothing comes.": "SGR07_001",
+"NOVA|A ghost train, stuck in a loop. The Fracture replays it.": "SGR07_002",
+"SIGNALMAN ARCHIE LOWRY|Help it arrive. It's been waiting a long time.": "SGR07_003",
+"NOVA|Lights on the line. The ghost train's coming in.": "SGR07_004",
+"NOVA|It's at the platform. The passengers are stepping off, one by one, and fading in the lamplight.": "SGR07_005",
+"SIGNALMAN ARCHIE LOWRY|Forty years of late trains, and it finally pulled in. I'll switch the points one last time. Goodnight, passengers.": "SGR07_006",
+"FAIRWARDEN CLEMENTINE BRIGHT|It was a normal pumpkin on Monday. By Thursday it blocked the lane. Today it's eating the bunting.": "SGR08_001",
+"NOVA|Fracture soil. It's a very hungry pumpkin.": "SGR08_002",
+"FAIRWARDEN CLEMENTINE BRIGHT|Shrink it, or burst it. Whatever works. The fair opens at noon.": "SGR08_003",
+"NOVA|The vines are its guards, and they lash. Cut them first.": "SGR08_004",
+"NOVA|The core's exposed. It sags and settles. The pumpkin deflates to the size of a cart.": "SGR08_005",
+"FAIRWARDEN CLEMENTINE BRIGHT|A cart-sized pumpkin and still the prize. I'll give you a slice of the first pie. The rest goes in the soup.": "SGR08_006",
+"DRIVER JOSIAH PELHAM|They took the truck at the second bend, with the week's flour for three villages. They went toward the halt.": "SGR09_001",
+"NOVA|A chase, then. They've a head start but a heavy load.": "SGR09_002",
+"DRIVER JOSIAH PELHAM|Catch them before the halt. I'll ride with you.": "SGR09_003",
+"NOVA|Taillights, ahead. Catch them on the straight.": "SGR09_004",
+"NOVA|They've stopped. The truck's abandoned at the halt.": "SGR09_005",
+"DRIVER JOSIAH PELHAM|All the flour, intact. Three villages will eat this week. I'll tell my children about the night we caught the hijackers.": "SGR09_006",
+"FARMER HANNAH ASHBY|The hay loft's alight and the wind's turning toward the grain. Two hundred sacks, the whole season's work.": "SGR10_001",
+"NOVA|Fracture ignition. It burns cold to the touch and hot to the wood.": "SGR10_002",
+"FARMER HANNAH ASHBY|Hold the firebreak. I'll bring the buckets.": "SGR10_003",
+"NOVA|Embers, carrying on the wind. Stamp them out before they land.": "SGR10_004",
+"NOVA|The fire's burning itself out. The grain store is safe.": "SGR10_005",
+"FARMER HANNAH ASHBY|The barn's gone but the harvest is safe. Barns can be rebuilt. Come eat with us tonight, operator.": "SGR10_006",
+"WIRELESS-MAN FELIX QUAYLE|Every wireless in the valley, one voice, counting names. My own came up at the end of the list.": "SGR11_001",
+"NOVA|A census. Something is counting the valley, and it hasn't finished.": "SGR11_002",
+"WIRELESS-MAN FELIX QUAYLE|The broadcast's coming from the ridge. Stop it.": "SGR11_003",
+"NOVA|An old relay, repurposed. Shut it down from the mast.": "SGR11_004",
+"NOVA|Silence. The census is over, and nobody was named at the last.": "SGR11_005",
+"WIRELESS-MAN FELIX QUAYLE|Static, and then the evening music. I've never been so glad to hear a polka. Thank you.": "SGR11_006",
+"SKIPPER NELL HARGROVE|Two crews, one landing, and a rule from a hundred years ago that neither can find. Somebody's going to get thrown in the river.": "SRD01_001",
+"NOVA|Somebody already has.": "SRD01_002",
+"SKIPPER NELL HARGROVE|Find the old charter. It'll be in the town archive.": "SRD01_003",
+"NOVA|Dust, ledgers, and a tin box behind the stove. Try that.": "SRD01_004",
+"NOVA|A landing rota, alternating by the day. Neither crew was right, and both were half right.": "SRD01_005",
+"SKIPPER NELL HARGROVE|Alternate days. Of course. A hundred years of fighting over a rota. Bless whoever wrote it down.": "SRD01_006",
+"SEXTON THEODORE LARK|Our bell was stolen in my father's day. Now it's ringing down there, in the race, at the turn of every hour. Muffled, but true.": "SRD02_001",
+"NOVA|An echo, or the bell itself, rung by something living in the channel.": "SRD02_002",
+"SEXTON THEODORE LARK|Fish it out, or at least find out who rings it.": "SRD02_003",
+"NOVA|River-eels. They coil round the bell and knock it with their heads. They think it's music.": "SRD02_004",
+"NOVA|The bell's clean. They'll leave it alone.": "SRD02_005",
+"SEXTON THEODORE LARK|It'll hang in the tower again by Sunday. The whole town will know its voice. You've given us back a piece of ourselves.": "SRD02_006",
+"MAYOR PERPETUA GRIGG|The hat. Green velvet, with a feather. It's been worn by every mayor since the flood. It was on its stand last night and it's gone this morning.": "SRD03_001",
+"NOVA|A hat. Truly, a world-ending crisis.": "SRD03_002",
+"MAYOR PERPETUA GRIGG|Don't laugh. The parade is at noon, and the town won't march without it.": "SRD03_003",
+"NOVA|Green fluff on the cobbles. A magpie, probably. A Fracture-grown one, the size of a goose.": "SRD03_004",
+"NOVA|Up on the chapel roof. The hat's in its nest, with a great many buttons.": "SRD03_005",
+"MAYOR PERPETUA GRIGG|On my head in time for the march. I hereby declare you an honorary citizen of Riverdale, and owner of all the buttons.": "SRD03_006",
+"RIVERWARDEN OSWALD KNIGHT|The river's up three feet overnight, with no rain. Something upstream is pushing water our way.": "SRD04_001",
+"NOVA|Probably a Fracture dam. We can't stop it, but we can hold the wall.": "SRD04_002",
+"RIVERWARDEN OSWALD KNIGHT|Every hand. Every sandbag.": "SRD04_003",
+"NOVA|The water's lapping at the top course. Keep the bags stacked.": "SRD04_004",
+"NOVA|It's cresting. The wall's held.": "SRD04_005",
+"RIVERWARDEN OSWALD KNIGHT|Dry streets and dry cellars. We'll hold a supper for every pair of hands that stacked a bag tonight.": "SRD04_006",
+"BAKER WILHELMINA CRUST|Forty years of the best loaf on the river, and this month it tastes like paper. I won't say what I changed. I didn't change anything.": "SRD05_001",
+"NOVA|The yeast is dead. The culture her grandmother started is gone.": "SRD05_002",
+"BAKER WILHELMINA CRUST|The old starter lived in a crock in the cellar. Look there.": "SRD05_003",
+"NOVA|Rats, big as cats, drawn to the dough. They've fouled the crock.": "SRD05_004",
+"NOVA|The crock's cracked, but the starter is alive in the bottom. Salvageable.": "SRD05_005",
+"BAKER WILHELMINA CRUST|Alive, and bubbling. The first loaf tomorrow will taste like my grandmother's kitchen. Here, warm from the oven. Try it.": "SRD05_006",
+"BRIDGEKEEPER SILAS PENHALE|At two in the morning, a procession. Forty lights, crossing slowly, each one carried by nobody. They vanish at the far end.": "SRD06_001",
+"NOVA|A march. A memory from the flood. They're walking home.": "SRD06_002",
+"BRIDGEKEEPER SILAS PENHALE|I'd like to know where they go. And why they never arrive.": "SRD06_003",
+"NOVA|They're stopping here. At a field of stones I didn't know was a graveyard.": "SRD06_004",
+"NOVA|The flood's dead. They were carried across here, and were never counted. They just want to be named.": "SRD06_005",
+"BRIDGEKEEPER SILAS PENHALE|Forty names, to be carved on the bridge. It's the least we can do. The lights can finish their walk.": "SRD06_006",
+"TEACHER MARIGOLD BIRCH|Eighty crows on the roof, and they caw the answers before the children can. Today they wrote on the blackboard.": "SRD07_001",
+"NOVA|Crows that write. The Fracture has made them smart.": "SRD07_002",
+"TEACHER MARIGOLD BIRCH|Please don't hurt them. Just move them on.": "SRD07_003",
+"NOVA|The biggest ones first. The rest will follow.": "SRD07_004",
+"NOVA|They're gone. One left a note on the blackboard: 'Sorry.'": "SRD07_005",
+"TEACHER MARIGOLD BIRCH|Class is back in session, and the children are delighted. One wants to know if the crows can come back for show and tell.": "SRD07_006",
+"CONSTABLE BARNABY SHAW|A boy came in with a scrap of paper. 'Market Saturday, the cash-cart.' Twelve men, apparently. I've two deputies and a goat.": "SRD08_001",
+"NOVA|The goat's probably braver than the deputies.": "SRD08_002",
+"CONSTABLE BARNABY SHAW|Stay close to the cash-cart. When they move, I'll need you.": "SRD08_003",
+"NOVA|Here they come, in twos and threes. Keep the crowd back.": "SRD08_004",
+"NOVA|That's the last. The market's barely noticed.": "SRD08_005",
+"CONSTABLE BARNABY SHAW|Twelve men in cells, and the market sold out by noon. I'll buy the goat a medal.": "SRD08_006",
+"FESTIVAL-WARDEN ROSE FAIRWEATHER|Six hundred paper lanterns, and every one sputters out after ten minutes. The town is heartbroken.": "SRD09_001",
+"NOVA|Something's drawing the flame. A wind that doesn't move the leaves.": "SRD09_002",
+"FESTIVAL-WARDEN ROSE FAIRWEATHER|Find the draught and close it.": "SRD09_003",
+"NOVA|A cold spot, centred on the washhouse. Something stands in the doorway, drinking heat.": "SRD09_004",
+"NOVA|A hollow thing, frightened of the noise. It's been lost since the flood.": "SRD09_005",
+"FESTIVAL-WARDEN ROSE FAIRWEATHER|Six hundred lanterns, floating down the river like stars. And one extra, small and quiet, that nobody lit.": "SRD09_006",
+"CLERK ANTHONY VALE|A hundred and forty loans, all to the same lender: 'the Fenwick Trust.' Nobody's heard of it. And the repayments are real.": "SRD10_001",
+"NOVA|Real money flowing to a shell. Someone is skimming the town.": "SRD10_002",
+"CLERK ANTHONY VALE|The trust's office is upstairs. I've no key.": "SRD10_003",
+"NOVA|An old terminal, password-locked. Break it.": "SRD10_004",
+"NOVA|The payments route to one account. The bank's own manager.": "SRD10_005",
+"CLERK ANTHONY VALE|The manager. I've trusted him twenty years. I'll take this to the council myself, before I lose my nerve.": "SRD10_006",
+"POET ISADORA WREN|I'm to read the names of the flood's dead. Three hundred and twelve. Last year, the river answered once. This year it's answering every name.": "SRD11_001",
+"NOVA|The river's listening. And speaking back.": "SRD11_002",
+"POET ISADORA WREN|I'll read. You guard the square. Something else is coming for the names.": "SRD11_003",
+"NOVA|Shapes rising from the river. Not hostile, but drawn to the names. Keep the crowd calm.": "SRD11_004",
+"NOVA|The last name. The river's quiet. They've been heard.": "SRD11_005",
+"POET ISADORA WREN|Three hundred and twelve. I'll write it down tonight, all of it. Thank you for standing with us.": "SRD11_006",
+"DOCKBOSS TAMSIN ROOK|Four cranes down this month. Every one struck by lightning, at a joint, on a clear day. My drivers say it's cursed.": "SST01_001",
+"NOVA|Not a curse. Something charged is circling the cranes, drawing the bolts.": "SST01_002",
+"DOCKBOSS TAMSIN ROOK|Find it and bring it down.": "SST01_003",
+"NOVA|Storm-skates. Winged, charged, hungry for current.": "SST01_004",
+"NOVA|The cranes are calm. They'll hold.": "SST01_005",
+"DOCKBOSS TAMSIN ROOK|The drivers are climbing again. I'll tell them the curse is broken. It's the truth, more or less.": "SST01_006",
+"KEEPER ZEPHYR LANE|Eight months alone. I thought I'd been flashing weather reports. The log says otherwise: a message, every night, in a code I don't know.": "SST02_001",
+"NOVA|Someone else is using his lamp. Or something else is using his hands.": "SST02_002",
+"KEEPER ZEPHYR LANE|Tell me what I've been saying.": "SST02_003",
+"NOVA|It's a repeating loop, a distress call. Not from him. Through him.": "SST02_004",
+"NOVA|It's from a ship lost in the storm three years ago. The crew's asking for a beacon.": "SST02_005",
+"KEEPER ZEPHYR LANE|I'll light the beacon tonight, properly, and say a name for each of them. Eight months of madness, with a purpose after all.": "SST02_006",
+"PILGRIM ASTRID VOSS-REY|The wind at the gate says your name, and it says it sadly. Half of us turned back.": "SST03_001",
+"NOVA|It says names it's heard. It's a gatekeeper that's forgotten its purpose.": "SST03_002",
+"PILGRIM ASTRID VOSS-REY|Walk through. If it speaks to you, answer.": "SST03_003",
+"NOVA|It's whispering. Don't listen to the words. Listen to the tone.": "SST03_004",
+"NOVA|It's not grief. It's welcome. It just didn't know how to say it.": "SST03_005",
+"PILGRIM ASTRID VOSS-REY|I heard it too, at the end. 'Welcome.' I'll tell the others the gate is kind, if strange.": "SST03_006",
+"NATURALIST ORLA DUNMORE|Thunder-birds breed here once in a generation. If I can count the clutch, I can tell how many we can expect next year. The parents won't like me there.": "SST04_001",
+"NOVA|Parents who throw lightning. I'd say she's right.": "SST04_002",
+"NATURALIST ORLA DUNMORE|Keep the adults busy. I only need five minutes.": "SST04_003",
+"NOVA|Draw them off. Every strike you dodge buys her another second.": "SST04_004",
+"NOVA|She's counted. She's signalling. Time to go.": "SST04_005",
+"NATURALIST ORLA DUNMORE|Eleven eggs. The biggest clutch on record. Next year, the skies will be full. Thank you for not making them angry.": "SST04_006",
+"ACOLYTE BRIONY FELL|The surge is coming. The others have fled. I can't leave the flame. If it goes out, it's the end of the order.": "SST05_001",
+"NOVA|She's seventeen and very brave. And very foolish.": "SST05_002",
+"ACOLYTE BRIONY FELL|Help me shelter it. Then I'll leave.": "SST05_003",
+"NOVA|The surge is a wall of static. Keep the flame lit behind the screen.": "SST05_004",
+"NOVA|The surge is passing. The flame is flickering but alive.": "SST05_005",
+"ACOLYTE BRIONY FELL|It's still burning. I'll carry a coal down with me, and start it again somewhere safe. The order will live.": "SST05_006",
+"DIVER KESTREL AMES|My partner jumped four hours ago. Forty-minute flight. He's not at the landing. The winds up here don't let go.": "SST06_001",
+"NOVA|He may have been caught in a vortex. Follow his flight line.": "SST06_002",
+"DIVER KESTREL AMES|He'd have tried for the Thunder Nest's updraft. Look there.": "SST06_003",
+"NOVA|A scrap of red fabric, snagged on a ledge. His.": "SST06_004",
+"NOVA|There. On a narrow ledge, cold and bruised, but breathing. He's waving.": "SST06_005",
+"DIVER KESTREL AMES|Bruised and embarrassed, and home. I owe you a very large drink.": "SST06_006",
+"CUSTOMS-MAN ELIAN BRAND|Nothing lands at the Dock during a lightning storm. The pilots won't risk it. Someone is landing in the worst of it anyway, and unloading into the dark.": "SST07_001",
+"NOVA|A crew with no fear of lightning, or with a way to shield the hull.": "SST07_002",
+"CUSTOMS-MAN ELIAN BRAND|Be at the far jetty at the next storm.": "SST07_003",
+"NOVA|They've a hull shield. Clever. But not against you.": "SST07_004",
+"NOVA|The cargo is stolen aether cells. Unmarked, and worth a fortune.": "SST07_005",
+"CUSTOMS-MAN ELIAN BRAND|Seized and logged. I'll sleep through the next storm, for the first time in a month.": "SST07_006",
+"LINESWOMAN PAOLA KETTLE|Ice, a metre thick, up the whole mast. In the middle of a heatwave. It's pulling the mast off its bolts.": "SST08_001",
+"NOVA|A cold bloom. It's growing from a shard at the top. Break it.": "SST08_002",
+"LINESWOMAN PAOLA KETTLE|I'll hold the lines. Climb.": "SST08_003",
+"NOVA|The ice cracks underfoot. The shard's at the top, cold as a star.": "SST08_004",
+"NOVA|Shattered. The ice is melting, fast.": "SST08_005",
+"LINESWOMAN PAOLA KETTLE|Dripping, and the mast's upright. You've saved the Spire and given me a week's wet boots.": "SST08_006",
+"HISTORIAN CORNELIUS BRACK|A lantern in a sealed vault, burning for a thousand years. I've the vault door, the key, and very poor nerve.": "SST09_001",
+"NOVA|Brave enough to come up here, at least.": "SST09_002",
+"HISTORIAN CORNELIUS BRACK|I'll open the vault. You go in first, if you'd be so kind.": "SST09_003",
+"NOVA|Stone guardians, awake, and annoyed. They've been waiting a thousand years.": "SST09_004",
+"NOVA|The lantern's burning on its pedestal. Small, steady, gold.": "SST09_005",
+"HISTORIAN CORNELIUS BRACK|It's still burning. My life's work, a flame. I'll record it, and leave it exactly where it stands.": "SST09_006",
+"WARDEN NADIA COLLIER|Raiders, twenty of them, with cages and climbing gear. Thunder-bird eggs fetch a fortune in the black market.": "SST10_001",
+"NOVA|And they'll be killed by the parents before they escape. Stop them first.": "SST10_002",
+"WARDEN NADIA COLLIER|I'll ring the alarm. Hold the ledge.": "SST10_003",
+"NOVA|Climbing ropes, hooks, and men. They're coming up all sides.": "SST10_004",
+"NOVA|The last raider's fled. The eggs are safe.": "SST10_005",
+"WARDEN NADIA COLLIER|Eleven eggs, safe. Next spring the sky will be full of wings. Thank you, operator.": "SST10_006",
+"STORMWATCHER RAVEN HOLT|The Eye has been shut for ten years. This morning, it opened. Clear sky, dead calm, and a shape at the centre looking back at us.": "SST11_001",
+"NOVA|It's not hostile. It's curious. And it's enormous.": "SST11_002",
+"STORMWATCHER RAVEN HOLT|Somebody should go and say hello. Preferably not me.": "SST11_003",
+"NOVA|The silence is enormous. It's been waiting for someone to see it.": "SST11_004",
+"NOVA|It's a storm-spirit, the oldest of the islands. It wants the sky to remember it. That's all.": "SST11_005",
+"STORMWATCHER RAVEN HOLT|The Eye's closing again. Gently, like a sigh. We'll remember it. All of us.": "SST11_006",
 "NOVA|Idris Bello. Solar engineer. He's the one who noticed the noon loss.": "U01_001",
 "IDRIS BELLO|You came. Good. Look at this graph. Every day at noon, a dip. Same shape, to the second.": "U01_002",
 "PLAYER|Weather?": "U01_003",
